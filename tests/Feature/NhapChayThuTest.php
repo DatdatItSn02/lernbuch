@@ -154,7 +154,7 @@ it('ánh xạ bài, câu, động từ: khối, chỗ trống ____, sắp xếp 
 });
 
 it('bài tập trỏ bài ngữ pháp có sẵn (@slug): không có thì missing_ref; mọi câu cùng một bài thì bộ gắn với bài đó', function () {
-    (new NoiDungThuSeeder)->tao();
+    (new NoiDungThuSeeder)->tao()->taoLuyenTap();
 
     $kq = ChayThu::lap(fileMauNhap(function ($d) {
         foreach ($d->exercises as $x) {

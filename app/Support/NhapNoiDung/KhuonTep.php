@@ -188,7 +188,20 @@ final class KhuonTep
         }
 
         if (is_array($a) && is_array($b)) {
-            return count($a) === count($b) && array_values(array_map(fn ($x, $y) => self::bang($x, $y), $a, $b)) === array_fill(0, count($a), true);
+            $a = array_values($a);
+            $b = array_values($b);
+
+            if (count($a) !== count($b)) {
+                return false;
+            }
+
+            foreach ($a as $i => $x) {
+                if (! self::bang($x, $b[$i])) {
+                    return false;
+                }
+            }
+
+            return true;
         }
 
         if ($a instanceof stdClass && $b instanceof stdClass) {

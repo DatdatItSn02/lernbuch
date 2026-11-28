@@ -384,6 +384,7 @@ final class ChayThu
 
         $slugCo = array_values(array_unique(array_filter(array_map(fn ($x) => isset($x->grammar) && str_starts_with((string) $x->grammar, '@') ? substr((string) $x->grammar, 1) : null, $ds))));
         $baiCo = DB::table('grammar_lessons')->where('lang', NoiDung::LANG)->where('base_lang', 'vi')->whereNull('deleted_at')->whereIn('slug', $slugCo)->pluck('title', 'slug')->all();
+        /** @var array<string, array{i: int, cap: int, bai: list<string|null>, so: int}> $bo */
         $bo = [];
 
         foreach ($ds as $i => $x) {
@@ -397,12 +398,12 @@ final class ChayThu
                 }
             }
 
-            $b = &$bo[(string) $x->set];
-            $b ??= ['i' => $i, 'cap' => 9, 'bai' => [], 'so' => 0];
+            $khoaBo = (string) $x->set;
+            $b = $bo[$khoaBo] ?? ['i' => $i, 'cap' => 9, 'bai' => [], 'so' => 0];
             $b['cap'] = min($b['cap'], AnhXa::CAP[(string) $x->level]);
             $b['bai'][] = $bai;
             $b['so']++;
-            unset($b);
+            $bo[$khoaBo] = $b;
         }
 
         $boCo = DB::table('exercise_sets')->where('lang', NoiDung::LANG)->where('base_lang', 'vi')->whereNull('deleted_at')
