@@ -1,14 +1,14 @@
 workflow: windows  job: setup  status: failure
-commit: 2a7eb9a3a427b02e125dda33bad6bdd1ba6fac87  ref: work/g2-tuan4  run: 46191809071
+commit: 5ea6fb8e7062591114692c185a93835fb192eb36  ref: main  run: 46198557470
 
-✘ Định dạng PHP (Pint) (mã 1, 14.5 giây)
-✘ Phân tích tĩnh PHP (Larastan) (mã 1, 17.4 giây)
-✘ Test PHP (Pest, MySQL lernbuch_test) (mã 1, 171.3 giây)
-✔ Kiểu TypeScript (tsc) (6.4 giây)
-✔ ESLint (9.7 giây)
-✔ Test giao diện (Vitest) (24.7 giây)
-✔ Build giao diện (Vite) (1.7 giây)
-KẾT QUẢ: 4/7 bước đạt
+✔ Định dạng PHP (Pint) (20.3 giây)
+✔ Phân tích tĩnh PHP (Larastan) (20.7 giây)
+✘ Test PHP (Pest, MySQL lernbuch_test) (mã 1, 194.7 giây)
+✔ Kiểu TypeScript (tsc) (7.7 giây)
+✔ ESLint (11.2 giây)
+✔ Test giao diện (Vitest) (29.8 giây)
+✔ Build giao diện (Vite) (1.9 giây)
+KẾT QUẢ: 6/7 bước đạt
 ✔ test-cai-dat.ps1
 ✔ test-cap-nhat.ps1
 ✔ test-chung.ps1
@@ -17,98 +17,7 @@ KẾT QUẢ: 4/7 bước đạt
 KẾT QUẢ: 5/5 file test đạt
 
 ----- cuối log -----
-��─────────────────[39m
-  [41;1m FAILED [49;22m [1mTests\Feature\AiDanhSachThuTest[22m [90m>[39m it trang người học: có ai.manage thì cho thử và bỏ thử AI được, có nhật…
-[39;1m  Failed asserting that two arrays are identical.
---- Expected
-+++ Actual
-@@ @@
- Array &0 [
--    'before' => Array &1 [
--        'ai_thu' => false,
--    ],
--    'after' => Array &2 [
-+    'after' => Array &1 [
-         'ai_thu' => true,
-+    ],
-+    'before' => Array &2 [
-+        'ai_thu' => false,
-     ],
- ][39;22m
-
-  at [32mtests\Feature\AiDanhSachThuTest.php[39m:[32m87[39m
-     83▕         ->callAction('cho-thu-ai');
-     84▕     expect(DanhSachThu::co($hoc))->toBeTrue();
-     85▕     $dong = dongNhatKy('user.ai_thu');
-     86▕     expect($dong['actor_id'])->toBe($nguoi->id)
-  ➜  87▕         ->and(json_decode($dong['changes'], true))->toBe(['before' => ['ai_thu' => false], 'after' => ['ai_thu' => true]]);
-     88▕
-     89▕     Livewire::test(ViewNguoiHoc::class, ['record' => $hoc->public_id])
-     90▕         ->assertActionHidden('cho-thu-ai')
-     91▕         ->callAction('bo-thu-ai');
-
-  [33m1   [39m[39;1mtests\Feature\AiDanhSachThuTest.php[39;22m:[39;1m87[39;22m
-
-  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m
-  [41;1m FAILED [49;22m [1mTests\Feature\AiQuanTriPromptTest[22m [90m>[39m it Dùng bản này: lượt hỏi kế tiếp dùng chữ mới và prompt_id mới, khôn…
-[39;1m  Failed asserting that two arrays are identical.
---- Expected
-+++ Actual
-@@ @@
- Array &0 [
--    'before' => Array &1 [
--        'version' => 1,
--    ],
--    'after' => Array &2 [
-+    'after' => Array &1 [
-         'version' => 2,
-+    ],
-+    'before' => Array &2 [
-+        'version' => 1,
-     ],
- ][39;22m
-
-  at [32mtests\Feature\AiQuanTriPromptTest.php[39m:[32m129[39m
-    125▕     expect(aiGia()->daNhan)->toHaveCount(2)
-    126▕         ->and(aiGia()->daNhan[1]->nguoiDung)->toStartWith('Giải thích ngắn từ das Brötchen')
-    127▕         ->and((int) DB::table('ai_requests')->orderByDesc('id')->value('prompt_id'))->toBe($moi->id)
-    128▕         ->and(AiPrompt::query()->where('kind', 'word')->where('is_active', 1)->count())->toBe(1)
-  ➜ 129▕         ->and(json_decode(dongNhatKy('ai_prompt.dung')['changes'], true))->toBe(['before' => ['version' => 1], 'after' => ['version' => 2]]);
-    130▕ });
-    131▕
-    132▕ it('Quay lại bản trước: trả về bản cũ, có nhật ký; bản đầu tiên không có nút quay lại', function () {
-    133▕     $this->actingAs(nhanVien('admin'));
-
-  [33m1   [39m[39;1mtests\Feature\AiQuanTriPromptTest.php[39;22m:[39;1m129[39;22m
-
-  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m
-  [41;1m FAILED [49;22m [1mTests\Feature\AiQuanTriPromptTest[22m [90m>[39m it Quay lại bản trước: trả về bản cũ, có nhật ký; bản đầu tiên không…
-[39;1m  Failed asserting that two arrays are identical.
---- Expected
-+++ Actual
-@@ @@
- Array &0 [
--    'before' => Array &1 [
--        'version' => 2,
--    ],
--    'after' => Array &2 [
-+    'after' => Array &1 [
-         'version' => 1,
-+    ],
-+    'before' => Array &2 [
-+        'version' => 2,
-     ],
- ][39;22m
-
-  at [32mtests\Feature\AiQuanTriPromptTest.php[39m:[32m141[39m
-    137▕     PromptAi::dung($moi);
-    138▕     Livewire::test(ViewAiPrompt::class, ['record' => $moi->id])->assertActionVisible('quay-lai')->callAction('quay-lai');
-    139▕
-    140▕     expect(AiPrompt::dangDung('word')->id)->toBe($this->word->id)
-  ➜ 141▕         ->and(json_decode(dongNhatKy('ai_prompt.quay_lai')['changes'], true))->toBe(['before' => ['version' => 2], 'after' => ['version' => 1]]);
-    142▕ });
-    143▕
-    144▕ it('đổi model ở Cài đặt AI thì lượt kế tiếp gửi model mới', function () {
+� lượt kế tiếp gửi model mới', function () {
     145▕     $this->actingAs(nguoiHocAi());
 
   [33m1   [39m[39;1mtests\Feature\AiQuanTriPromptTest.php[39;22m:[39;1m141[39;22m
@@ -148,51 +57,87 @@ KẾT QUẢ: 5/5 file test đạt
   [33m1   [39m[39;1mtests\Feature\AiTuoiDongYTest.php[39;22m:[39;1m150[39;22m
 
   [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m
-  [41;1m FAILED [49;22m [1mTests\Feature\NhapChayThuTest[22m [90m>[39m it bài tập trỏ bài ngữ pháp có sẵn (@slug): không có thì missing_ref; mọi…
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapHoanTacTest[22m [90m>[39m it hoàn tác trước khi xuất bản: xoá đúng mọi dòng nháp và phần con, nguồn…
 [39;1m  Failed asserting that two arrays are identical.
 --- Expected
 +++ Actual
 @@ @@
--Array &0 []
-+Array &0 [
-+    0 => Array &1 [
-+        'kind' => 'error',
-+        'code' => 'missing_ref',
-+        'path' => 'exercises/0/grammar',
-+        'message' => 'bài ngữ pháp '@g-A1-22' không có trên web',
-+    ],
-+    1 => Array &2 [
-+        'kind' => 'error',
-+        'code' => 'missing_ref',
-+        'path' => 'exercises/1/grammar',
-+        'message' => 'bài ngữ pháp '@g-A1-22' không có trên web',
-+    ],
-+    2 => Array &3 [
-+        'kind' => 'error',
-+        'code' => 'missing_ref',
-+        'path' => 'exercises/2/grammar',
-+        'message' => 'bài ngữ pháp '@g-A1-22' không có trên web',
-+    ],
-+    3 => Array &4 [
-+        'kind' => 'error',
-+        'code' => 'missing_ref',
-+        'path' => 'exercises/3/grammar',
-+        'message' => 'bài ngữ pháp '@g-A1-22' không có trên web',
-+    ],
-+][39;22m
+ Array &0 [
+-    'xoa' => 16,
+     'an' => 0,
+-    'tra_ve' => 0,
+     'giu' => 0,
++    'xoa' => 16,
++    'tra_ve' => 0,
+ ][39;22m
 
-  at [32mtests\Feature\NhapChayThuTest.php[39m:[32m173[39m
-    169▕         foreach ($d->exercises as $x) {
-    170▕             $x->grammar = '@g-A1-22';
-    171▕         }
-    172▕     }));
-  ➜ 173▕     expect($kq['errors'])->toBe([])->and(mucChayThu($kq, 'set', 'a1-essen')['data']['dong'])->toMatchArray(['_bai' => 'g-A1-22', 'title' => 'Genus: der, die, das  ·  Giống: der, die, das']);
-    174▕
-    175▕     expect(maLoiChayThu(ChayThu::lap(fileMauNhap(fn ($d) => $d->exercises[0]->grammar = '@khong-co'))))->toBe([['missing_ref', 'exercises/0/grammar']]);
-    176▕ });
-    177▕
+  at [32mtests\Feature\NhapHoanTacTest.php[39m:[32m24[39m
+     20▕     LuotNhap::hoanTac($luot, $this->nv);
+     21▕     $luot->refresh();
+     22▕
+     23▕     expect($luot->status)->toBe('undone')
+  ➜  24▕         ->and($luot->meta['hoan_tac'])->toBe(['xoa' => 16, 'an' => 0, 'tra_ve' => 0, 'giu' => 0])
+     25▕         ->and(DB::table('content_sources')->where('code', 'tu-soan-a1-essen')->exists())->toBeFalse()
+     26▕         ->and(array_diff_assoc(demBangNoiDung(), $truoc))->toBe(['content_imports' => $truoc['content_imports'] + 1, 'content_import_items' => $truoc['content_import_items'] + 16])
+     27▕         ->and(ContentImportItem::query()->where('import_id', $luot->id)->pluck('state')->unique()->values()->all())->toBe(['reverted'])
+     28▕         ->and(dongNhatKy('nhap.hoan_tac')['subject_id'])->toBe($luot->id);
 
-  [33m1   [39m[39;1mtests\Feature\NhapChayThuTest.php[39;22m:[39;1m173[39;22m
+  [33m1   [39m[39;1mtests\Feature\NhapHoanTacTest.php[39;22m:[39;1m24[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapHoanTacTest[22m [90m>[39m it hoàn tác sau khi xuất bản: mục mới chuyển sang lưu trữ, người học khôn…
+[39;1m  Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    'xoa' => 0,
+     'an' => 15,
+-    'tra_ve' => 0,
+     'giu' => 0,
++    'xoa' => 0,
++    'tra_ve' => 0,
+ ][39;22m
+
+  at [32mtests\Feature\NhapHoanTacTest.php[39m:[32m51[39m
+     47▕     $id = (int) DB::table('cards')->where('card_key', 'de-apfel')->value('id');
+     48▕
+     49▕     LuotNhap::hoanTac($luot, $this->nv);
+     50▕
+  ➜  51▕     expect($luot->refresh()->meta['hoan_tac'])->toBe(['xoa' => 0, 'an' => 15, 'tra_ve' => 0, 'giu' => 0])
+     52▕         ->and(DB::table('cards')->where('card_key', 'like', 'de-%')->pluck('status')->unique()->all())->toBe(['archived'])
+     53▕         ->and(DB::table('verbs')->where('infinitive', 'essen')->value('status'))->toBe('archived')
+     54▕         ->and((int) DB::table('exercise_sets')->where('slug', 'a1-essen')->value('item_count'))->toBe(0);
+     55▕
+
+  [33m1   [39m[39;1mtests\Feature\NhapHoanTacTest.php[39;22m:[39;1m51[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapHoanTacTest[22m [90m>[39m it hoàn tác một lượt sửa đã xuất bản: thẻ trở về đúng từng cột, nghĩa, câ…
+[39;1m  Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    'xoa' => 0,
+     'an' => 0,
+-    'tra_ve' => 1,
+     'giu' => 0,
++    'xoa' => 0,
++    'tra_ve' => 1,
+ ][39;22m
+
+  at [32mtests\Feature\NhapHoanTacTest.php[39m:[32m80[39m
+     76▕     expect($chup())->not->toBe($truoc);
+     77▕
+     78▕     LuotNhap::hoanTac($sua, $this->nv);
+     79▕
+  ➜  80▕     expect($sua->refresh()->meta['hoan_tac'])->toBe(['xoa' => 0, 'an' => 0, 'tra_ve' => 1, 'giu' => 0])
+     81▕         ->and($chup())->toBe($truoc);
+     82▕ });
+     83▕
+
+  [33m1   [39m[39;1mtests\Feature\NhapHoanTacTest.php[39;22m:[39;1m80[39;22m
 
   [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m
   [41;1m FAILED [49;22m [1mTests\Feature\PhatAmCaiDatTest[22m [90m>[39m it lưu từng ô phát âm, có hiệu lực ngay và ghi nhật ký phat_am.cai_dat c…
@@ -220,6 +165,23 @@ KẾT QUẢ: 5/5 file test đạt
      30▕     Livewire::test(TrangCaiDatAi::class)->fillForm(['pron_trial_daily_cap' => 7])->call('save')->assertHasNoFormErrors();
 
   [33m1   [39m[39;1mtests\Feature\PhatAmCaiDatTest.php[39;22m:[39;1m26[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m
+  [41;1m FAILED [49;22m [1mTests\Feature\SaoLuuLenhTest[22m [90m>[39m it có migration chờ: gọi đúng một lần, mật khẩu ở file tạm 0600 rồi file t…
+[39;1m  Failed asserting that 438 is identical to 384.[39;22m
+
+  at [32mtests\Feature\SaoLuuLenhTest.php[39m:[32m99[39m
+     95▕         ->and($g->goi[0])->toContain('--single-transaction', '--quick', '--no-tablespaces', '--skip-lock-tables', '--default-character-set=utf8mb4')
+     96▕         ->and(end($g->goi[0]))->toBe((string) config('database.connections.'.config('database.default').'.database'))
+     97▕         ->and($dong)->not->toContain('p@ss')->not->toContain('nguoi_dung_bi_mat')->not->toContain('may-chu-bi-mat')
+     98▕         ->and($g->tam['ton_tai'])->toBeTrue()
+  ➜  99▕         ->and($g->tam['quyen'])->toBe(0600)
+    100▕         ->and($g->tam['chu'])->toContain('[client]')->toContain('password="p@ss \"w0rd\" \\\\ ;#x"')->toContain('user="nguoi_dung_bi_mat"')
+    101▕         ->and(is_file($g->tam['duong']))->toBeFalse();
+    102▕
+    103▕     $ban = banSaoLuu();
+
+  [33m1   [39m[39;1mtests\Feature\SaoLuuLenhTest.php[39;22m:[39;1m99[39;22m
 
   [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m
   [41;1m FAILED [49;22m [1mTests\Feature\TroGiupTest[22m [90m>[39m it thiếu content.edit thì 403; content_editor sửa được, có nhật ký số câu
@@ -254,8 +216,8 @@ KẾT QUẢ: 5/5 file test đạt
   [33m1   [39m[39;1mtests\Feature\TroGiupTest.php[39;22m:[39;1m55[39;22m
 
 
-  [90mTests:[39m    [31;1m8 failed[39;22m[90m,[39m[39m [39m[32;1m751 passed[39;22m[90m (7115 assertions)[39m
-  [90mDuration:[39m [39m170.43s[39m
+  [90mTests:[39m    [31;1m11 failed[39;22m[90m,[39m[39m [39m[32;1m792 passed[39;22m[90m (7478 assertions)[39m
+  [90mDuration:[39m [39m193.82s[39m
 
 
 ==> Kiểu TypeScript (tsc)
@@ -278,92 +240,98 @@ KẾT QUẢ: 5/5 file test đạt
 
 [1m[30m[46m RUN [49m[39m[22m [36mv5.1.1 [39m[90mD:/a/lernbuch/lernbuch[39m
 
- [32m✓[39m resources/js/app/screens/Hoc.test.tsx [2m([22m[2m24 tests[22m[2m)[22m[33m 1301[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/luyenTap/LuyenTap.test.tsx [2m([22m[2m17 tests[22m[2m)[22m[33m 1656[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/Hoc.test.tsx [2m([22m[2m24 tests[22m[2m)[22m[33m 1587[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/luyenTap/LuyenTap.test.tsx [2m([22m[2m17 tests[22m[2m)[22m[33m 1988[2mms[22m[39m
+   [32m✓[39m Ngữ pháp [2m(5)[22m
+     [33m[2m✓[22m[39m danh sách theo cấp và chương; chương 9 chỉ có tên; giáo trình gốc và chuyên đề riêng; số câu bài tập[33m 355[2mms[22m[39m
    [32m✓[39m Bảng động từ [2m(1)[22m
-     [33m[2m✓[22m[39m danh sách; mở bảng chia; tìm, lọc động từ tách; hiện thêm trang sau[33m 303[2mms[22m[39m
- [32m✓[39m resources/js/app/components/ai/ChamPhatAm.test.tsx [2m([22m[2m20 tests[22m[2m)[22m[33m 629[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/hoc/PhienLuyen.test.tsx [2m([22m[2m16 tests[22m[2m)[22m[33m 3735[2mms[22m[39m
+     [33m[2m✓[22m[39m danh sách; mở bảng chia; tìm, lọc động từ tách; hiện thêm trang sau[33m 342[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/ai/ChamPhatAm.test.tsx [2m([22m[2m20 tests[22m[2m)[22m[33m 685[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/hoc/PhienLuyen.test.tsx [2m([22m[2m16 tests[22m[2m)[22m[33m 3999[2mms[22m[39m
+   [32m✓[39m Quiz [2m(4)[22m
+     [33m[2m✓[22m[39m chọn bằng phím 1–4; sai thì thẻ quay lại để luyện nhưng chỉ lượt đầu được tính; tổng kết đúng số[33m 377[2mms[22m[39m
    [32m✓[39m Đặt câu [2m(3)[22m
-     [33m[2m✓[22m[39m chưa đủ chữ thì chưa kiểm được; Xem đáp án là Quên[33m 1532[2mms[22m[39m
+     [33m[2m✓[22m[39m chưa đủ chữ thì chưa kiểm được; Xem đáp án là Quên[33m 1536[2mms[22m[39m
    [32m✓[39m Ghép cặp và Hỗn hợp [2m(3)[22m
-     [33m[2m✓[22m[39m Ghép cặp: nối đúng thì khoá cặp; thẻ từng nối sai là Khó; xong vòng thì tổng kết[33m 1326[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/CaiDat.test.tsx [2m([22m[2m19 tests[22m[2m)[22m[33m 1381[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/offline.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 71[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/TheTu.test.tsx [2m([22m[2m16 tests[22m[2m)[22m[33m 2191[2mms[22m[39m
+     [33m[2m✓[22m[39m Ghép cặp: nối đúng thì khoá cặp; thẻ từng nối sai là Khó; xong vòng thì tổng kết[33m 1350[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/CaiDat.test.tsx [2m([22m[2m19 tests[22m[2m)[22m[33m 1949[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/offline.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 122[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/TheTu.test.tsx [2m([22m[2m16 tests[22m[2m)[22m[33m 2498[2mms[22m[39m
    [32m✓[39m Thẻ từ (API) [2m(16)[22m
-     [33m[2m✓[22m[39m ghi chú: ngừng gõ thì tự lưu; đếm chữ, tối đa 500; đổi tab rồi quay lại vẫn còn[33m 658[2mms[22m[39m
-     [33m[2m✓[22m[39m ghi chú lưu lỗi thì báo và có nút Lưu lại[33m 660[2mms[22m[39m
- [32m✓[39m resources/js/app/components/ai/AiTrongApp.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[33m 838[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/hoTro/HoTro.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[33m 1616[2mms[22m[39m
+     [33m[2m✓[22m[39m ghi chú: ngừng gõ thì tự lưu; đếm chữ, tối đa 500; đổi tab rồi quay lại vẫn còn[33m 694[2mms[22m[39m
+     [33m[2m✓[22m[39m ghi chú lưu lỗi thì báo và có nút Lưu lại[33m 689[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/ai/AiTrongApp.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[33m 999[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/hoTro/HoTro.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[33m 1898[2mms[22m[39m
    [32m✓[39m Liên hệ [2m(5)[22m
-     [33m[2m✓[22m[39m chưa có yêu cầu: báo danh sách rỗng; gửi form đúng thân rồi danh sách tải lại[33m 466[2mms[22m[39m
+     [33m[2m✓[22m[39m chưa có yêu cầu: báo danh sách rỗng; gửi form đúng thân rồi danh sách tải lại[33m 542[2mms[22m[39m
    [32m✓[39m Một yêu cầu [2m(3)[22m
-     [33m[2m✓[22m[39m luồng tin: tin của nhân viên ghi Lernbuch, giữ xuống dòng; gửi thêm tin[33m 373[2mms[22m[39m
+     [33m[2m✓[22m[39m luồng tin: tin của nhân viên ghi Lernbuch, giữ xuống dòng; gửi thêm tin[33m 368[2mms[22m[39m
    [32m✓[39m Trợ giúp [2m(3)[22m
-     [33m[2m✓[22m[39m mỗi câu một khối mở đóng được (summary là phần tử bấm được bằng bàn phím); cuối trang dẫn tới Liên hệ[33m 328[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/luyen.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 14[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/HomNay.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 586[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/ChuDe.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[33m 1752[2mms[22m[39m
+     [33m[2m✓[22m[39m mỗi câu một khối mở đóng được (summary là phần tử bấm được bằng bàn phím); cuối trang dẫn tới Liên hệ[33m 345[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/luyen.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/HomNay.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 853[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ChuDe.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[33m 1959[2mms[22m[39m
    [32m✓[39m Trang chủ đề (API): sổ từ hai cột [2m(13)[22m
-     [33m[2m✓[22m[39m phím / vào ô tìm; ngừng gõ thì máy chủ lọc (không dấu vẫn ra); Esc xoá chữ[33m 739[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/hangCho.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 262[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/ai/TroChuyen.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 640[2mms[22m[39m
+     [33m[2m✓[22m[39m đầu trang: vị trí trong cây, tên hai thứ tiếng, loại thẻ và số từ, ô học chủ đề[33m 307[2mms[22m[39m
+     [33m[2m✓[22m[39m phím / vào ô tìm; ngừng gõ thì máy chủ lọc (không dấu vẫn ra); Esc xoá chữ[33m 751[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/hangCho.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 363[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ai/TroChuyen.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 744[2mms[22m[39m
    [32m✓[39m Trò chuyện [2m(6)[22m
-     [33m[2m✓[22m[39m danh sách cuộc cũ; chọn tình huống rồi bắt đầu: tạo cuộc và mở cuộc đó[33m 403[2mms[22m[39m
- [32m✓[39m resources/js/app/state/taiKhoan.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 2088[2mms[22m[39m
+     [33m[2m✓[22m[39m danh sách cuộc cũ; chọn tình huống rồi bắt đầu: tạo cuộc và mở cuộc đó[33m 445[2mms[22m[39m
+ [32m✓[39m resources/js/app/state/taiKhoan.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 2287[2mms[22m[39m
    [32m✓[39m TaiKhoanProvider [2m(7)[22m
-     [33m[2m✓[22m[39m lưu lên máy chủ hỏng: báo rõ, cài đặt trên máy vẫn đổi[33m 558[2mms[22m[39m
-     [33m[2m✓[22m[39m đổi cài đặt khi hồ sơ chưa tải xong (mạng chậm): giữ lựa chọn của người dùng, bản máy chủ không đè, rồi gửi lên[33m 507[2mms[22m[39m
-     [33m[2m✓[22m[39m đổi rồi tải lại trang ngay (chưa kịp gửi): lần mở sau, phần chờ trên máy thắng và được gửi tiếp[33m 506[2mms[22m[39m
- [32m✓[39m resources/js/app/components/NutBaoLoi.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 556[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/ChuDeIndex.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 599[2mms[22m[39m
- [32m✓[39m resources/js/app/components/ai/CongAi.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 1021[2mms[22m[39m
+     [33m[2m✓[22m[39m mở app: áp cài đặt của tài khoản (máy khác đã đổi sang giao diện tối)[33m 337[2mms[22m[39m
+     [33m[2m✓[22m[39m lưu lên máy chủ hỏng: báo rõ, cài đặt trên máy vẫn đổi[33m 545[2mms[22m[39m
+     [33m[2m✓[22m[39m đổi cài đặt khi hồ sơ chưa tải xong (mạng chậm): giữ lựa chọn của người dùng, bản máy chủ không đè, rồi gửi lên[33m 496[2mms[22m[39m
+     [33m[2m✓[22m[39m đổi rồi tải lại trang ngay (chưa kịp gửi): lần mở sau, phần chờ trên máy thắng và được gửi tiếp[33m 537[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/NutBaoLoi.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 663[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ChuDeIndex.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 786[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/ai/CongAi.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 1201[2mms[22m[39m
    [32m✓[39m Cổng AI [2m(6)[22m
-     [33m[2m✓[22m[39m khai ngày sinh: chọn thiếu hay ngày không có thật thì báo ngay, không gọi API[33m 394[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/ai/TabHoiAi.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 962[2mms[22m[39m
+     [33m[2m✓[22m[39m khai ngày sinh: chọn thiếu hay ngày không có thật thì báo ngay, không gọi API[33m 450[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ai/TabHoiAi.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 1083[2mms[22m[39m
    [32m✓[39m Tab Hỏi AI [2m(6)[22m
-     [33m[2m✓[22m[39m bấm giải thích: đang trả lời rồi bốn phần; gửi đúng mã thẻ; số lượt còn lại từ máy chủ[33m 512[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/noiDung.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 452[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/ai/HoiAi.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 650[2mms[22m[39m
+     [33m[2m✓[22m[39m bấm giải thích: đang trả lời rồi bốn phần; gửi đúng mã thẻ; số lượt còn lại từ máy chủ[33m 556[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/noiDung.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 450[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ai/HoiAi.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 817[2mms[22m[39m
    [32m✓[39m Trang Hỏi AI [2m(5)[22m
-     [33m[2m✓[22m[39m AI chưa mở cho tài khoản: không có mục Hỏi AI, mở thẳng đường dẫn thì Không tìm thấy[33m 406[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/TraTu.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 1459[2mms[22m[39m
+     [33m[2m✓[22m[39m AI chưa mở cho tài khoản: không có mục Hỏi AI, mở thẳng đường dẫn thì Không tìm thấy[33m 455[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/TraTu.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 1629[2mms[22m[39m
    [32m✓[39m Tra từ [2m(8)[22m
-     [33m[2m✓[22m[39m ô trống thì hiện tra gần đây: mở lại thẻ đã xem, bấm chữ cũ để tra lại[33m 422[2mms[22m[39m
-     [33m[2m✓[22m[39m gõ rồi ngừng thì tra; từ khớp đúng đứng đầu; đếm kết quả; chữ tra nằm trên đường dẫn[33m 342[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/baiTap.test.ts [2m([22m[2m39 tests[22m[2m)[22m[32m 24[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/ai/BaiHocAi.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 628[2mms[22m[39m
-   [32m✓[39m Bài học AI [2m(5)[22m
-     [33m[2m✓[22m[39m danh sách bài kèm điểm; nút gợi ý điền chủ đề; soạn bài gửi đúng thân rồi mở bài[33m 479[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/amThanh.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 1704[2mms[22m[39m
+     [33m[2m✓[22m[39m ô trống thì hiện tra gần đây: mở lại thẻ đã xem, bấm chữ cũ để tra lại[33m 481[2mms[22m[39m
+     [33m[2m✓[22m[39m gõ rồi ngừng thì tra; từ khớp đúng đứng đầu; đếm kết quả; chữ tra nằm trên đường dẫn[33m 391[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/amThanh.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 1736[2mms[22m[39m
    [32m✓[39m nút nghe với file audio [2m(2)[22m
-     [33m[2m✓[22m[39m file lỗi, máy không có giọng Đức: nút báo nhẹ cách thêm giọng, trang vẫn dùng được[33m 1680[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/speech.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 11[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/nguPhap.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 13[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/SoTay.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 751[2mms[22m[39m
+     [33m[2m✓[22m[39m file lỗi, máy không có giọng Đức: nút báo nhẹ cách thêm giọng, trang vẫn dùng được[33m 1715[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/baiTap.test.ts [2m([22m[2m39 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ai/BaiHocAi.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 760[2mms[22m[39m
+   [32m✓[39m Bài học AI [2m(5)[22m
+     [33m[2m✓[22m[39m danh sách bài kèm điểm; nút gợi ý điền chủ đề; soạn bài gửi đúng thân rồi mở bài[33m 547[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/speech.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/nguPhap.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/SoTay.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 835[2mms[22m[39m
    [32m✓[39m Sổ tay [2m(4)[22m
-     [33m[2m✓[22m[39m tìm trong sổ tay: ngừng gõ thì hỏi máy chủ; không khớp thì báo[33m 361[2mms[22m[39m
- [32m✓[39m resources/js/app/components/TaiVeMay.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 266[2mms[22m[39m
- [32m✓[39m resources/js/app/App.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 392[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/api.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 30[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/srs.test.ts [2m([22m[2m51 tests[22m[2m)[22m[32m 42[2mms[22m[39m
- [32m✓[39m resources/js/app/state/store.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 26[2mms[22m[39m
- [32m✓[39m resources/js/app/components/AudioButton.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 131[2mms[22m[39m
- [32m✓[39m resources/js/app/components/ai/OHoiAi.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 135[2mms[22m[39m
- [32m✓[39m tests/js/chuVietThang.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 456[2mms[22m[39m
+     [33m[2m✓[22m[39m tìm trong sổ tay: ngừng gõ thì hỏi máy chủ; không khớp thì báo[33m 382[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/TaiVeMay.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 276[2mms[22m[39m
+ [32m✓[39m resources/js/app/App.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 494[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/api.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/AudioButton.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 158[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/srs.test.ts [2m([22m[2m51 tests[22m[2m)[22m[32m 60[2mms[22m[39m
+ [32m✓[39m resources/js/app/state/store.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/ai/OHoiAi.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 168[2mms[22m[39m
+ [32m✓[39m tests/js/chuVietThang.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 653[2mms[22m[39m
    [32m✓[39m app học không còn chữ viết thẳng [2m(1)[22m
-     [33m[2m✓[22m[39m mọi file trong resources/js/app[33m 441[2mms[22m[39m
- [32m✓[39m resources/js/app/i18n/i18n.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 198[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/wav.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+     [33m[2m✓[22m[39m mọi file trong resources/js/app[33m 629[2mms[22m[39m
+ [32m✓[39m resources/js/app/i18n/i18n.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 245[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/wav.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 12[2mms[22m[39m
  [32m✓[39m resources/js/app/lib/muiGio.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
 
 [2m Test Files [22m [1m[32m39 passed[39m[22m[90m (39)[39m
 [2m      Tests [22m [1m[32m449 passed[39m[22m[90m (449)[39m
-[2m   Start at [22m 21:35:16
-[2m   Duration [22m 24.10s[2m (tests 44%, environment 34%, import 10%, setup 8%, transform 4%)[22m
+[2m   Start at [22m 22:56:17
+[2m   Duration [22m 29.14s[2m (tests 42%, environment 35%, import 11%, setup 8%, transform 4%)[22m
 
-[2mEnvironment [22m [33mjsdom was created 39 times[39m[2m · 22.64s total, 34% of tracked time[22m
+[2mEnvironment [22m [33mjsdom was created 39 times[39m[2m · 28.28s total, 35% of tracked time[22m
 [2m            [22m [2mcreate it once per worker with [22m[33mpool: 'vmThreads'[39m[2m (keeps per-file isolation) or [22m[33misolate: false[39m[2m (shares it across files)[22m
 [2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#test-environments[22m
 
@@ -401,7 +369,7 @@ public/build/assets/be-vietnam-pro-latin-700-normal-DlW1Zbsh.woff2        22.15 
 public/build/assets/be-vietnam-pro-latin-800-normal-BpHZASpI.woff2        22.32 kB
 public/build/assets/patrick-hand-latin-400-normal-B7HHA2Vw.woff2          23.94 kB
 public/build/assets/app-DRpAtilE.css                                      54.31 kB │ gzip:  10.68 kB
-public/build/assets/theme-DiLImPuX.css                                   717.02 kB │ gzip:  73.18 kB
+public/build/assets/theme-DjGDAMoW.css                                   717.15 kB │ gzip:  73.23 kB
 public/build/assets/app-BvRk9kiK.js                                        0.00 kB │ gzip:   0.02 kB
 public/build/assets/TroGiup-DwaHZKNp.js                                    1.19 kB │ gzip:   0.59 kB
 public/build/assets/chung-DdmIOGD6.js                                      1.22 kB │ gzip:   0.69 kB
@@ -420,25 +388,25 @@ public/build/assets/main-BBACoqZq.js                                     501.85 
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
 [33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0mresources/js/app/screens/ai/TabHoiAi.tsx is dynamically imported by resources/js/app/screens/TheTu.tsx but also statically imported by resources/js/app/components/ai/NutGiaiThichTu.tsx, dynamic import will not move module into another chunk.
 [39m
-[32m✓ built in 1.06s[39m
+[32m✓ built in 1.31s[39m
 
 ==> TỔNG KẾT
-✘ Định dạng PHP (Pint) (mã 1, 14.5 giây)
-✘ Phân tích tĩnh PHP (Larastan) (mã 1, 17.4 giây)
-✘ Test PHP (Pest, MySQL lernbuch_test) (mã 1, 171.3 giây)
-✔ Kiểu TypeScript (tsc) (6.4 giây)
-✔ ESLint (9.7 giây)
-✔ Test giao diện (Vitest) (24.7 giây)
-✔ Build giao diện (Vite) (1.7 giây)
-KẾT QUẢ: 4/7 bước đạt
+✔ Định dạng PHP (Pint) (20.3 giây)
+✔ Phân tích tĩnh PHP (Larastan) (20.7 giây)
+✘ Test PHP (Pest, MySQL lernbuch_test) (mã 1, 194.7 giây)
+✔ Kiểu TypeScript (tsc) (7.7 giây)
+✔ ESLint (11.2 giây)
+✔ Test giao diện (Vitest) (29.8 giây)
+✔ Build giao diện (Vite) (1.9 giây)
+KẾT QUẢ: 6/7 bước đạt
 CÓ BƯỚC CHƯA QUA - báo Claude đọc setup\ket-qua-test.txt
 **********************
 Windows PowerShell transcript end
-End time: 20261128213542
+End time: 20261128225648
 **********************
 
 ===== setup/ket-qua-kiem-tra.txt
-=== Kiem tra moi truong Lernbuch Sat 11/28/2026 21:35:42.65
+=== Kiem tra moi truong Lernbuch Sat 11/28/2026 22:56:48.91
 --- PHP
 PHP 8.5.13 (cli) (built: Nov 18 2026 00:59:53) (NTS Visual C++ 2022 x64)
 Copyright (c) The PHP Group
@@ -512,7 +480,7 @@ performance_schema
 sys
 --- Git
 git version 2.56.1.windows.1
-2a7eb9a 2026-11-29 04:29:03 +0700 G2 tuần 4 đợt 1: bảng mục của lượt nhập, trình kiểm tra file nhập bằng PHP (24 ca dùng chung với bản Python), chạy thử: mỗi mục thành dòng nào, tạo, sửa hay giữ nguyên
+5ea6fb8 2026-11-29 05:40:48 +0700 G2 tuần 4: tích xong T6 đến T10, ghi chú các chỗ tự chọn [anh]
 --- Lernbuch
 Laravel Framework 13.44.1
 .env: co
@@ -622,7 +590,7 @@ PASS  file lạ: giữ nguyên nội dung
 PASS  bỏ file lạ thì cập nhật được
 PASS  không ở nhánh main: dừng và nêu tên nhánh
 PASS  máy có commit riêng: dừng
-fatal: 'C:\Users\runneradmin\AppData\Local\Temp\lernbuch-git-ef8a9292\khong-co.git' does not appear to be a git repository
+fatal: 'C:\Users\runneradmin\AppData\Local\Temp\lernbuch-git-0f9d8f55\khong-co.git' does not appear to be a git repository
 fatal: Could not read from remote repository.
 
 Please make sure you have the correct access rights
