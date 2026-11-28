@@ -548,6 +548,7 @@ dat	pest	-	tests/Feature/NguPhapDaDocTest.php	khách xem thử không ghi
 dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	tạo tài khoản chung, tài khoản học riêng cho mỗi cỡ màn hình và một nhân viên quản trị, đã xác minh; chạy lại không nhân đôi
 dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	tài khoản AI (12, 13) trong danh sách thử, chạy lại thì về lúc chưa khai ngày sinh, chưa đồng ý, chưa hỏi; AI bật cho danh sách thử
 dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	tài khoản 14, 15 dùng được AI ngay; chạy lại thì mất cuộc trò chuyện, bài học AI, câu đã viết, nhật ký AI
+dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	tài khoản 16 chấm phát âm được ngay; 16, 17 chạy lại thì mất lượt chấm, báo lỗi, yêu cầu Liên hệ, dấu đã đọc; tài khoản khác giữ nguyên
 dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	không tạo gì trên máy chủ thật, kể cả khi chạy db:seed --force
 dat	pest	-	tests/Feature/NhapLernbuchTest.php	chạy thử: đếm đúng theo loại, nguồn, cấp; bỏ thẻ đã tắt và dòng rỗng; không ghi gì
 dat	pest	-	tests/Feature/NhapLernbuchTest.php	ghi: thẻ, chủ đề 3 tầng, nghĩa, câu ví dụ, dạng từ, ngữ pháp, bài tập, động từ đúng nội dung
