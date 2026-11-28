@@ -3,24 +3,62 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Http\Middleware\KhachXemThu;
+use App\Models\User;
 use App\Support\LuyenTap\NguPhap;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
-/** Ngữ pháp: danh sách bài theo cấp và chương, nội dung một bài. Chỉ đọc. */
+/** Ngữ pháp: danh sách bài theo cấp và chương, nội dung một bài, đánh dấu bài đã đọc (riêng từng người). */
 class NguPhapController extends Controller
 {
     public function index(Request $request): JsonResponse
     {
-        $this->nguoiDung($request);
+        $user = $this->nguoiDung($request);
 
-        return response()->json(['data' => NguPhap::danhSach()]);
+        // Danh sách dùng chung cho mọi người; bài đã đọc của người này nằm riêng trong meta
+        return response()->json(['data' => NguPhap::danhSach(), 'meta' => ['read' => self::daDocCua($user)]]);
     }
 
     public function show(Request $request, string $slug): JsonResponse
     {
-        $this->nguoiDung($request);
+        $user = $this->nguoiDung($request);
+        $bai = NguPhap::bai($slug) ?? abort(404);
 
-        return response()->json(['data' => NguPhap::bai($slug) ?? abort(404)]);
+        return response()->json(['data' => $bai + ['read' => self::daDocBai($user, (int) $bai['id'])]]);
+    }
+
+    public function daDoc(Request $request, string $slug): JsonResponse
+    {
+        $user = $this->nguoiDung($request);
+        $id = NguPhap::cacBai()->where('slug', $slug)->value('id') ?? abort(404);
+        $doc = (bool) $request->validate(['read' => ['required', 'boolean']])['read'];
+
+        if (KhachXemThu::la($user)) {
+            return response()->json(['data' => ['read' => false]]);
+        }
+
+        if ($doc) {
+            // Đánh dấu lần hai giữ read_at của lần đầu
+            DB::table('user_lesson_progress')->insertOrIgnore(['user_id' => $user->id, 'lesson_id' => (int) $id, 'status' => 'read', 'read_at' => now()->getTimestamp()]);
+        } else {
+            DB::table('user_lesson_progress')->where('user_id', $user->id)->where('lesson_id', (int) $id)->delete();
+        }
+
+        return response()->json(['data' => ['read' => $doc]]);
+    }
+
+    /** @return list<string> slug các bài người này đã đánh dấu đọc */
+    private static function daDocCua(User $user): array
+    {
+        $ids = DB::table('user_lesson_progress')->where('user_id', $user->id)->pluck('lesson_id')->all();
+
+        return $ids === [] ? [] : NguPhap::cacBai()->whereIn('id', $ids)->orderBy('id')->pluck('slug')->map(fn ($s) => (string) $s)->values()->all();
+    }
+
+    private static function daDocBai(User $user, int $id): bool
+    {
+        return DB::table('user_lesson_progress')->where('user_id', $user->id)->where('lesson_id', $id)->exists();
     }
 }

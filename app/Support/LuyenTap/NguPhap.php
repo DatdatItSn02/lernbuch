@@ -100,6 +100,7 @@ final class NguPhap
         $khoi = json_decode((string) $b->blocks, true);
 
         return [
+            'id' => (int) $b->id,
             'slug' => (string) $b->slug,
             'title' => (string) $b->title,
             'level' => NoiDung::CAP[(int) $b->level] ?? null,

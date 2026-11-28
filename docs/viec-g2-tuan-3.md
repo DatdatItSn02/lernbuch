@@ -261,19 +261,19 @@ Làm theo thứ tự. Mỗi đợt một lần đẩy. Trong lúc CI chạy thì
   - `PhatAmDuPhongTest` (mục 14): `SoChu` với hoa thường, dấu câu, `ß`/`ss`, từ lặp, từ thừa, chuỗi rỗng; lưu dòng `browser` không có điểm; không ghi `ai_requests`; không trừ lượt; chế độ `azure` → 409.
   - `PhatAmKhongLuuTest` (mục 14): sau 20 lượt chấm (đủ `ok`, `empty`, `error`), thư mục `storage/` không có thêm file nào, không cột nào của `pronunciation_attempts`, `ai_requests` chứa `RIFF` hay 200 ký tự đầu của chuỗi base64; log không chứa chuỗi base64.
   - Thêm vào `AiCongTest` (mục 6, 7): hai đường phát âm × năm ca cổng. Thêm vào `AiDuLieuGuiTest` (mục 8): yêu cầu gửi Azure không có tên, email, `public_id`, IP của người học.
-- [ ] **Đẩy đợt 1.**
+- [x] **Đẩy đợt 1.**
 
 ### Đợt 2: hỗ trợ, ở máy chủ và quản trị
 
-- [ ] **T4. Báo lỗi.** Model, `BaoLoi`, `BaoLoiController`, `BaoLoiResource`, `id` trong `GET ngu-phap/{slug}` (1.8). File mẫu: `NhatKyAis/` (bảng có lọc), `ViewAiPrompt.php` (nút, nhật ký).
+- [x] **T4. Báo lỗi.** Model, `BaoLoi`, `BaoLoiController`, `BaoLoiResource`, `id` trong `GET ngu-phap/{slug}` (1.8). File mẫu: `NhatKyAis/` (bảng có lọc), `ViewAiPrompt.php` (nút, nhật ký).
   - `BaoLoiTest` (mục 15): gửi được ở cả 5 loại, gắn đúng mục; mục không có, thẻ của người khác, câu bài tập nháp → 404; loại lạ, lý do lạ, chữ 1.001 ký tự, `other` thiếu chữ → 422; lượt thứ 11 trong ngày bị chặn, sang ngày mới theo múi giờ người học gửi lại được; khách xem thử → 403.
   - `BaoLoiQuanTriTest`: thiếu `reports.handle` → 403; `content_editor` vào được; bảng mặc định không hiện mục đã xong; bốn nút đổi đúng trạng thái, `assigned_to`, `handled_at`, có nhật ký; Từ chối thiếu ghi chú báo lỗi ở ô; mục đã bị xoá vẫn mở được trang xem.
-- [ ] **T5. Liên hệ.** Hai model, `LienHe`, `LienHeController`, `HoTroResource`, `TraLoiHoTro`, nhóm `ho_tro` trong `lang/vi/thu.php` (1.9).
+- [x] **T5. Liên hệ.** Hai model, `LienHe`, `LienHeController`, `HoTroResource`, `TraLoiHoTro`, nhóm `ho_tro` trong `lang/vi/thu.php` (1.9).
   - `LienHeTest` (mục 15): gửi, xem danh sách, xem một yêu cầu, gửi thêm tin; của người khác → 404 ở ba đường; yêu cầu thứ 6 trong ngày bị chặn; chữ quá dài, toàn ký hiệu → 422; yêu cầu đã đóng không gửi thêm được; khách xem thử → 403.
   - `LienHeQuanTriTest`: thiếu `tickets.handle` → 403; Trả lời ghi tin, đổi trạng thái, gửi đúng một thư tới đúng địa chỉ (`Notification::fake`), thư có nội dung trả lời và liên kết; câu trả lời hiện ở `GET lien-he/{id}` của người học; người học không thấy tên nhân viên; nhật ký không chứa nội dung thư.
-- [ ] **T6. Câu hỏi thường gặp.** Model `Page`, `FaqMau`, migration, `TroGiup`, `TroGiupController`, `TrangTroGiup` (1.9).
+- [x] **T6. Câu hỏi thường gặp.** Model `Page`, `FaqMau`, migration, `TroGiup`, `TroGiupController`, `TrangTroGiup` (1.9).
   - `TroGiupTest`: database mới có `faq.vi` với 12 câu; chạy lại migration không nhân đôi, không ghi đè bản đã sửa; ngôn ngữ khác lùi về `faq.vi`; trang nháp → 404; thiếu `content.edit` → 403; lưu 0 câu hoặc 41 câu báo lỗi; lưu đúng thì API trả bản mới, có nhật ký.
-- [ ] **T7. Đã đọc.** `NguPhapController::daDoc`, `meta.read`, `read` (1.10).
+- [x] **T7. Đã đọc.** `NguPhapController::daDoc`, `meta.read`, `read` (1.10).
   - `NguPhapDaDocTest`: đánh dấu, bỏ đánh dấu, đánh dấu hai lần vẫn một dòng và giữ `read_at` cũ; người A không thấy dấu của người B; bài không có → 404; `read` không phải boolean → 422; khách xem thử không ghi.
 - [ ] **Đẩy đợt 2.**
 

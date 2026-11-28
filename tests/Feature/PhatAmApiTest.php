@@ -6,6 +6,7 @@ use App\Support\PhatAm\CaiDatPhatAm;
 use App\Support\PhatAm\KetQuaCham;
 use Database\Seeders\NoiDungThuSeeder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Testing\TestResponse;
 
 // Mục tự kiểm 13: POST ai/phat-am với bộ chấm giả: đọc đúng, sai, bỏ từ, im lặng, ồn, dài quá, sai định dạng, lỗi, hết lượt.
 
@@ -17,7 +18,7 @@ beforeEach(function () {
     $this->actingAs($this->user);
 });
 
-function chamThe(string $front = 'das Brötchen', ?string $audio = null): Illuminate\Testing\TestResponse
+function chamThe(string $front = 'das Brötchen', ?string $audio = null): TestResponse
 {
     return test()->postJson('/api/v1/ai/phat-am', ['card_id' => theMau($front), 'audio' => $audio ?? wav64()]);
 }

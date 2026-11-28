@@ -29,7 +29,7 @@ it('so chữ: hoa thường, dấu câu, ß và ss, giữ ä ö ü', function ()
 it('so chữ: từ sai, từ thừa, từ lặp đi đúng thứ tự, chuỗi rỗng', function () {
     expect(heard(SoChu::so('Ich möchte zwei Brötchen', 'ich möchte drei brötchen')))->toBe(['Ich+', 'möchte+', 'zwei-', 'Brötchen+'])
         ->and(heard(SoChu::so('das Brötchen', 'äh das das brötchen ja')))->toBe(['das+', 'Brötchen+'])
-        ->and(heard(SoChu::so('das das Brot', 'das brot')))->toBe(['das+', 'das-', 'Brot-'])
+        ->and(heard(SoChu::so('das das Brot', 'das brot')))->toBe(['das+', 'das-', 'Brot+'])
         ->and(heard(SoChu::so('das Brot', '')))->toBe(['das-', 'Brot-'])
         ->and(SoChu::rong(' ,. '))->toBeTrue();
 });

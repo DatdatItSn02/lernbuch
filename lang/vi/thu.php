@@ -18,4 +18,10 @@ return [
         'het_han' => 'Link này hết hạn sau :phut phút.',
         'loi_cuoi' => 'Nếu không phải bạn yêu cầu, cứ bỏ qua thư này; mật khẩu vẫn như cũ.',
     ],
+    'ho_tro' => [
+        'tieu_de' => 'Lernbuch trả lời yêu cầu: :chu_de',
+        'loi_dau' => 'Lernbuch đã trả lời yêu cầu bạn gửi ở trang Liên hệ:',
+        'nut' => 'Xem trong Lernbuch',
+        'loi_cuoi' => 'Bạn trả lời tiếp ngay trong trang Liên hệ của app, không trả lời thư này.',
+    ],
 ];

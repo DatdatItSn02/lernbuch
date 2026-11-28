@@ -5,15 +5,18 @@ use App\Http\Controllers\Api\V1\AiController;
 use App\Http\Controllers\Api\V1\AiPhatAmController;
 use App\Http\Controllers\Api\V1\AiTroChuyenController;
 use App\Http\Controllers\Api\V1\BaiTapController;
+use App\Http\Controllers\Api\V1\BaoLoiController;
 use App\Http\Controllers\Api\V1\CaiDatController;
 use App\Http\Controllers\Api\V1\DongTuController;
 use App\Http\Controllers\Api\V1\HocController;
+use App\Http\Controllers\Api\V1\LienHeController;
 use App\Http\Controllers\Api\V1\NguPhapController;
 use App\Http\Controllers\Api\V1\NoiDungController;
 use App\Http\Controllers\Api\V1\PhienController;
 use App\Http\Controllers\Api\V1\SoTayController;
 use App\Http\Controllers\Api\V1\ToiController;
 use App\Http\Controllers\Api\V1\TraTuController;
+use App\Http\Controllers\Api\V1\TroGiupController;
 use Illuminate\Support\Facades\Route;
 
 // API cho app học. Cần đăng nhập (cookie phiên của app cùng tên miền, hoặc token của app di động sau này)
@@ -53,6 +56,7 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     // Luyện tập: ngữ pháp, bài tập (kết quả máy chủ chấm lại, chống gửi trùng theo mã), Điền câu, động từ
     Route::get('ngu-phap', [NguPhapController::class, 'index']);
     Route::get('ngu-phap/{slug}', [NguPhapController::class, 'show'])->where('slug', '[A-Za-z0-9-]{1,160}');
+    Route::put('ngu-phap/{slug}/da-doc', [NguPhapController::class, 'daDoc'])->where('slug', '[A-Za-z0-9-]{1,160}');
     Route::get('bai-tap', [BaiTapController::class, 'index']);
     Route::get('bai-tap/phien', [BaiTapController::class, 'phien']);
     Route::post('bai-tap/ket-qua', [BaiTapController::class, 'ketQua']);
@@ -80,6 +84,12 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     Route::post('ai/viet-cau', [AiController::class, 'vietCau']);
     Route::post('ai/phat-am', [AiPhatAmController::class, 'cham']);
     Route::post('ai/phat-am/du-phong', [AiPhatAmController::class, 'duPhong']);
+    Route::post('bao-loi', [BaoLoiController::class, 'gui']);
+    Route::get('lien-he', [LienHeController::class, 'index']);
+    Route::post('lien-he', [LienHeController::class, 'gui']);
+    Route::get('lien-he/{id}', [LienHeController::class, 'show'])->whereNumber('id');
+    Route::post('lien-he/{id}/tin', [LienHeController::class, 'guiThem'])->whereNumber('id');
+    Route::get('tro-giup/faq', [TroGiupController::class, 'faq']);
     Route::get('ai/tro-chuyen', [AiTroChuyenController::class, 'index']);
     Route::post('ai/tro-chuyen', [AiTroChuyenController::class, 'store']);
     Route::get('ai/tro-chuyen/{ma}', [AiTroChuyenController::class, 'show'])->where('ma', '[0-9A-HJKMNP-TV-Z]{26}');
