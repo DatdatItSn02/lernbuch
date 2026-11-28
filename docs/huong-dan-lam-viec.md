@@ -41,6 +41,14 @@ python3 tools/ci/xem_ci.py --cho                   # chờ tới khi có kết q
 python3 tools/ci/xem_ci.py                         # xem ngay, không chờ
 python3 tools/ci/xem_ci.py --buoc php Pint         # log của một bước: Pint, Larastan, Pest, Vitest, Playwright…
 
+# Workflow khác, chạy trên nhánh đang làm (không đẩy nhánh nào ngoài work/**); kết quả ở nhánh ci-results
+gh workflow run nightly.yml --ref "$(git branch --show-current)"   # php trên MariaDB 10.11, 11.4, 11.8 (0–2), MySQL 8.4 (3), 9.7 (4)
+gh workflow run windows.yml --ref "$(git branch --show-current)"   # máy Windows, tính gấp đôi phút: chỉ khi cần
+git fetch -q origin ci-results && git show origin/ci-results:latest-nightly-php-mysql-4.txt | head -30   # dòng commit: phải là commit vừa đẩy
+
+# Bộ dò Impeccable trên một trang đã lưu (DOM của lần đẩy [anh], chay_impeccable.py chép vào ket-qua/dom): 3 giây một trang
+/root/.claude/skills/impeccable/scripts/impeccable detect --json --viewport 1280x800 "file://$PWD/ket-qua/dom/<trang>.html"
+
 # Tra cứu
 graphify explain "HoiAi"
 grep -n "^CREATE TABLE ai_requests " -A 26 database/sql/schema.sql
@@ -169,6 +177,9 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - Larastan: ghi đè `getEloquentQuery()` thì đừng ghi `@return Builder<Model>`; để như `NguoiHocResource`.
 - `ChonBoNoi::ten()` ngoài production tự về `fake` khi thiếu khoá: test cảnh báo "thiếu khoá" phải `app()->detectEnvironment(fn () => 'production')` rồi trả lại.
 - Test đổi `database.default` (vd sang sqlite) phải trả lại ở `afterEach`, không thì RefreshDatabase lùi transaction nhầm kết nối.
+- **MySQL xếp lại khoá của cột JSON** (ngắn trước, rồi theo chữ cái); MariaDB giữ thứ tự. CI chính là MariaDB, máy người dùng là MySQL 9.7: mảng có khoá chữ đọc từ cột JSON thì so bằng `toEqual`, không dùng `toBe`. Code không được dựa vào thứ tự khoá của cột JSON.
+- Test chạy cả trên Windows: quyền file (`chmod 0600`) không có ở đó, kiểm quyền thì bọc `PHP_OS_FAMILY !== 'Windows'`.
+- `ANALYZE TABLE`, `TRUNCATE` và mọi lệnh đổi cấu trúc tự commit: dùng trong test thì `RefreshDatabase` không lùi được, phải tự xoá dữ liệu trong `finally`.
 
 **App học và test**
 
@@ -195,4 +206,6 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 
 - `latest-ci-*.txt` trên nhánh `ci-results` là của lần chạy mới nhất, có thể là commit khác. `xem_ci.py` đã so mã commit.
 - Đẩy lần nữa lên cùng nhánh thì lần chạy trước bị huỷ.
+- Máy chủ alwaysdata có lúc chậm gấp vài chục lần (29/11: `du` mất 13 phút thay vì 11 giây, deploy bị huỷ hai lần). Lệnh chạy trên máy chủ trong deploy phải có giới hạn thời gian; deploy bị huỷ giữa chừng để lại thư mục dở trong `releases/`.
+- `xem_ci.py` chỉ đọc workflow `ci`. Workflow `windows`, `nightly`, `ai-thu`, `phat-am-thu`: đọc file `latest-<workflow>-<job>.txt` trên `ci-results`, hoặc `gh run list --workflow <tên> --limit 3`.
 - Script trong `setup\`: `.ps1` phải có BOM và CRLF, `.bat` chỉ chữ không dấu; sửa thì chạy workflow `windows`.
