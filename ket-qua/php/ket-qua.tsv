@@ -332,6 +332,7 @@ dat	pest	-	tests/Feature/AiQuanTriPromptTest.php	đổi model ở Cài đặt AI
 dat	pest	-	tests/Feature/AiQuanTriPromptTest.php	content_editor gọi thẳng hành động trên trang cũng bị từ chối
 dat	pest	-	tests/Feature/AiThongKeTest.php	từng cột của một ngày đúng số; lượt sát nửa đêm nằm đúng ngày; ngày không có lượt là 0
 dat	pest	-	tests/Feature/AiThongKeTest.php	theo loại 7 ngày; hôm nay so với trần chỉ đếm lượt tới nhà cung cấp
+dat	pest	-	tests/Feature/AiThongKeTest.php	chấm phát âm không tính vào lượt của Gemini; đếm riêng lượt hôm nay và phút Azure trong tháng (giờ UTC)
 dat	pest	-	tests/Feature/AiThongKeTest.php	trang mở được khi chưa có lượt nào và khi có số liệu
 dat	pest	-	tests/Feature/AiThuLenhTest.php	mọi câu đúng: gửi đúng 60 lượt, khoá chỉ ở đầu x-goog-api-key; hai file kết quả không chứa khoá; mã 0
 dat	pest	-	tests/Feature/AiThuLenhTest.php	37/40 đúng khuôn thì mã 1; 38/40 thì vẫn đạt with data set "(3, 1)"
@@ -493,9 +494,9 @@ dat	pest	-	tests/Feature/HocOfflineTest.php	service worker ở /sw.js: không c�
 dat	pest	-	tests/Feature/HocOfflineTest.php	tải chủ đề: mọi thẻ người học xem được theo thứ tự trong chủ đề, kèm câu ví dụ, mức, hạn ôn, đáp án nhiễu
 dat	pest	-	tests/Feature/HocOfflineTest.php	tải chủ đề: chủ đề không có, đã ẩn hay không phải chủ đề nhỏ thì 404; chưa đăng nhập thì 401; không ghi gì
 dat	pest	-	tests/Feature/HocOfflineTest.php	lượt chấm lúc mất mạng gửi sau, không có mã phiên: máy chủ nhận như lượt thường và trả mức mới để app sửa gói
-hong	pest	-	tests/Feature/LienHeQuanTriTest.php	thiếu tickets.handle thì 403; support và admin vào được
-hong	pest	-	tests/Feature/LienHeQuanTriTest.php	Trả lời: ghi tin của nhân viên, chờ người học, gửi đúng một thư tới đúng địa chỉ, người học thấy câu trả lời
-hong	pest	-	tests/Feature/LienHeQuanTriTest.php	Trả lời rỗng báo lỗi ở ô; Đã xong, Đóng, Mở lại đổi trạng thái và ghi nhật ký
+dat	pest	-	tests/Feature/LienHeQuanTriTest.php	thiếu tickets.handle thì 403; support và admin vào được
+dat	pest	-	tests/Feature/LienHeQuanTriTest.php	Trả lời: ghi tin của nhân viên, chờ người học, gửi đúng một thư tới đúng địa chỉ, người học thấy câu trả lời
+dat	pest	-	tests/Feature/LienHeQuanTriTest.php	Trả lời rỗng báo lỗi ở ô; Đã xong, Đóng, Mở lại đổi trạng thái và ghi nhật ký
 dat	pest	-	tests/Feature/LienHeQuanTriTest.php	bảng mặc định hiện yêu cầu đang mở và chờ người học, không hiện đã đóng
 dat	pest	-	tests/Feature/LienHeTest.php	gửi yêu cầu: lưu yêu cầu và tin đầu tiên, email của người gửi; danh sách và trang xem
 dat	pest	-	tests/Feature/LienHeTest.php	gửi thêm tin: thêm vào luồng, trạng thái về đang mở; yêu cầu đã đóng thì không gửi được
@@ -614,6 +615,18 @@ dat	pest	-	tests/Feature/PhatAmAzureTest.php	lỗi HTTP và mạng ra đúng lý
 dat	pest	-	tests/Feature/PhatAmAzureTest.php	lỗi HTTP và mạng ra đúng lý do; 401 ghi log cảnh báo nhưng không có khoá with data set "(500, 'http')"
 dat	pest	-	tests/Feature/PhatAmAzureTest.php	lỗi HTTP và mạng ra đúng lý do; 401 ghi log cảnh báo nhưng không có khoá with data set "dataset "hết giờ""
 dat	pest	-	tests/Feature/PhatAmAzureTest.php	trả 200 nhưng không phải JSON là lỗi http
+dat	pest	-	tests/Feature/PhatAmCaiDatTest.php	lưu từng ô phát âm, có hiệu lực ngay và ghi nhật ký phat_am.cai_dat chỉ với ô đã đổi
+dat	pest	-	tests/Feature/PhatAmCaiDatTest.php	giá trị phát âm sai báo lỗi đúng ô, không lưu gì with data set "dataset "cách chấm lạ""
+dat	pest	-	tests/Feature/PhatAmCaiDatTest.php	giá trị phát âm sai báo lỗi đúng ô, không lưu gì with data set "dataset "giây tối đa dưới 5""
+dat	pest	-	tests/Feature/PhatAmCaiDatTest.php	giá trị phát âm sai báo lỗi đúng ô, không lưu gì with data set "dataset "giây tối đa quá 30""
+dat	pest	-	tests/Feature/PhatAmCaiDatTest.php	giá trị phát âm sai báo lỗi đúng ô, không lưu gì with data set "dataset "lượt thử âm""
+dat	pest	-	tests/Feature/PhatAmCaiDatTest.php	giá trị phát âm sai báo lỗi đúng ô, không lưu gì with data set "dataset "lượt thử là chữ""
+dat	pest	-	tests/Feature/PhatAmCaiDatTest.php	giá trị phát âm sai báo lỗi đúng ô, không lưu gì with data set "dataset "giây miễn phí quá trần""
+dat	pest	-	tests/Feature/PhatAmCaiDatTest.php	giá trị phát âm sai báo lỗi đúng ô, không lưu gì with data set "dataset "ngưỡng lớn hơn giây miễn phí""
+dat	pest	-	tests/Feature/PhatAmCaiDatTest.php	lớp lưu cũng chặn ngưỡng lớn hơn giây miễn phí, kể cả khi gọi thẳng
+dat	pest	-	tests/Feature/PhatAmCaiDatTest.php	trang chỉ báo Đã có hoặc Chưa có, không bao giờ hiện khoá Azure
+dat	pest	-	tests/Feature/PhatAmCaiDatTest.php	chọn Tắt: /toi báo mode off và API chấm trả 503 ngay lượt kế tiếp
+dat	pest	-	tests/Feature/PhatAmCaiDatTest.php	người không có quyền ai.manage không lưu được cài đặt phát âm
 dat	pest	-	tests/Feature/PhatAmDuPhongTest.php	so chữ: hoa thường, dấu câu, ß và ss, giữ ä ö ü
 dat	pest	-	tests/Feature/PhatAmDuPhongTest.php	so chữ: từ sai, từ thừa, từ lặp đi đúng thứ tự, chuỗi rỗng
 dat	pest	-	tests/Feature/PhatAmDuPhongTest.php	lưu dòng browser không có điểm; không ghi ai_requests; không trừ lượt
@@ -627,6 +640,14 @@ dat	pest	-	tests/Feature/PhatAmHanMucTest.php	GET /toi: khối pron chỉ có kh
 dat	pest	-	tests/Feature/PhatAmHanMucTest.php	cài đặt sai bị bỏ qua: ngoài khoảng, sai kiểu, ngưỡng lớn hơn giây miễn phí
 dat	pest	-	tests/Feature/PhatAmHanMucTest.php	bộ chấm giả không được dùng ở production
 dat	pest	-	tests/Feature/PhatAmKhongLuuTest.php	sau 20 lượt chấm (ok, im lặng, lỗi) không có file mới, không cột nào chứa âm thanh, log không có chuỗi base64
+dat	pest	-	tests/Feature/PhatAmThuLenhTest.php	đủ 8 mẫu: gửi đúng 8 lượt, khoá chỉ ở đầu yêu cầu, bốn kết luận là có, hai file không chứa khoá; mã 0
+dat	pest	-	tests/Feature/PhatAmThuLenhTest.php	kết luận ra không khi Azure không trả điểm âm, không đánh dấu từ sai, bỏ sót, không chấm được khi thiếu câu mẫu
+dat	pest	-	tests/Feature/PhatAmThuLenhTest.php	một lượt trả 500 hoặc mất kết nối: vẫn chạy hết 8 lượt, mã 1 with data set "dataset "HTTP 500""
+dat	pest	-	tests/Feature/PhatAmThuLenhTest.php	một lượt trả 500 hoặc mất kết nối: vẫn chạy hết 8 lượt, mã 1 with data set "dataset "mất kết nối""
+dat	pest	-	tests/Feature/PhatAmThuLenhTest.php	thiếu khoá hoặc thiếu vùng: báo Chưa có AZURE_SPEECH_KEY, mã 2, không gọi mạng, không ghi file with data set "dataset "khoá rỗng""
+dat	pest	-	tests/Feature/PhatAmThuLenhTest.php	thiếu khoá hoặc thiếu vùng: báo Chưa có AZURE_SPEECH_KEY, mã 2, không gọi mạng, không ghi file with data set "dataset "không có vùng và địa chỉ""
+dat	pest	-	tests/Feature/PhatAmThuLenhTest.php	production: từ chối, mã 2, không gọi mạng
+dat	pest	-	tests/Feature/PhatAmThuLenhTest.php	không có danh-sach.json: mã 2, không gọi mạng
 dat	pest	-	tests/Feature/PhatAmWavTest.php	file đúng: độ dài, số byte, có tiếng
 dat	pest	-	tests/Feature/PhatAmWavTest.php	có khối LIST nằm trước khối data vẫn đọc đúng
 dat	pest	-	tests/Feature/PhatAmWavTest.php	sai định dạng: 8 kHz, hai kênh, 8 bit, không phải PCM, thiếu data, không phải base64, MP3 đổi đuôi, rỗng with data set "dataset "8 kHz""
