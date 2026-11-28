@@ -726,14 +726,14 @@ dat	pest	-	tests/Feature/QuyenLoiTest.php	gói đang chạy được tính, kể
 dat	pest	-	tests/Feature/QuyenLoiTest.php	gói trọn đời không kèm AI (0), nhưng đang mở tạm thì vẫn được 50; không có ngày hết hạn là trọn đời
 dat	pest	-	tests/Feature/QuyenLoiTest.php	-1 (không giới hạn) thắng mọi số; gói mở tạm trỏ tới gói không có thì bỏ qua; quyền lợi lạ là 0
 dat	pest	-	tests/Feature/SaoLuuLenhTest.php	không có migration chờ: không gọi công cụ, mã 0
-hong	pest	-	tests/Feature/SaoLuuLenhTest.php	có migration chờ: gọi đúng một lần, mật khẩu ở file tạm 0600 rồi file tạm bị xoá; file .gz giải nén ra đúng nội dung
-hong	pest	-	tests/Feature/SaoLuuLenhTest.php	không có mariadb-dump thì dùng mysqldump
-hong	pest	-	tests/Feature/SaoLuuLenhTest.php	công cụ thoát mã khác 0: mã 1, không để lại .sql hay .gz, file tạm vẫn bị xoá, không in lỗi của công cụ
-hong	pest	-	tests/Feature/SaoLuuLenhTest.php	file ra thiếu dòng "-- Dump completed", quá nhỏ hoặc không có: mã 1, không để lại file with data set "('thieu_dong_ket')"
-hong	pest	-	tests/Feature/SaoLuuLenhTest.php	file ra thiếu dòng "-- Dump completed", quá nhỏ hoặc không có: mã 1, không để lại file with data set "('qua_nho')"
-hong	pest	-	tests/Feature/SaoLuuLenhTest.php	file ra thiếu dòng "-- Dump completed", quá nhỏ hoặc không có: mã 1, không để lại file with data set "('khong_co_file')"
+dat	pest	-	tests/Feature/SaoLuuLenhTest.php	có migration chờ: gọi đúng một lần, mật khẩu ở file tạm 0600 rồi file tạm bị xoá; file .gz giải nén ra đúng nội dung
+dat	pest	-	tests/Feature/SaoLuuLenhTest.php	không có mariadb-dump thì dùng mysqldump
+dat	pest	-	tests/Feature/SaoLuuLenhTest.php	công cụ thoát mã khác 0: mã 1, không để lại .sql hay .gz, file tạm vẫn bị xoá, không in lỗi của công cụ
+dat	pest	-	tests/Feature/SaoLuuLenhTest.php	file ra thiếu dòng "-- Dump completed", quá nhỏ hoặc không có: mã 1, không để lại file with data set "('thieu_dong_ket')"
+dat	pest	-	tests/Feature/SaoLuuLenhTest.php	file ra thiếu dòng "-- Dump completed", quá nhỏ hoặc không có: mã 1, không để lại file with data set "('qua_nho')"
+dat	pest	-	tests/Feature/SaoLuuLenhTest.php	file ra thiếu dòng "-- Dump completed", quá nhỏ hoặc không có: mã 1, không để lại file with data set "('khong_co_file')"
 dat	pest	-	tests/Feature/SaoLuuLenhTest.php	thiếu cả hai công cụ: mã 1 và đúng câu báo
-hong	pest	-	tests/Feature/SaoLuuLenhTest.php	đang có 9 bản thì sau khi chạy còn 7 bản mới nhất
+dat	pest	-	tests/Feature/SaoLuuLenhTest.php	đang có 9 bản thì sau khi chạy còn 7 bản mới nhất
 dat	pest	-	tests/Feature/SaoLuuLenhTest.php	kết nối sqlite: bỏ qua, mã 0, không gọi gì
 dat	pest	-	tests/Feature/SoTayApiTest.php	đánh dấu sao rồi ghi chú: lưu theo tài khoản, thẻ từ và danh sách thẻ đều thấy
 dat	pest	-	tests/Feature/SoTayApiTest.php	gửi ô nào đổi ô đó; bỏ sao và xoá ghi chú thì xoá hẳn dòng
@@ -754,14 +754,14 @@ dat	pest	-	tests/Feature/TaiKhoanTest.php	sai mật khẩu 5 lần thì lần th
 dat	pest	-	tests/Feature/TaiKhoanTest.php	quên mật khẩu: gửi link, đặt mật khẩu mới, dùng lại link thì không được
 dat	pest	-	tests/Feature/TaiKhoanTest.php	thư xác minh và thư đặt lại mật khẩu viết bằng tiếng Việt, link tới đúng trang
 dat	pest	-	tests/Feature/TaiKhoanTest.php	đăng xuất thì về trang chào và ghi lịch sử
-hong	pest	-	tests/Feature/TongQuanTest.php	bốn khối số liệu đúng với dữ liệu dựng sẵn; người mới sát nửa đêm giờ Việt Nam nằm đúng ngày
-hong	pest	-	tests/Feature/TongQuanTest.php	người chỉ có tickets.handle chỉ thấy khối Hỗ trợ, không thấy cảnh báo của người khác
+dat	pest	-	tests/Feature/TongQuanTest.php	bốn khối số liệu đúng với dữ liệu dựng sẵn; người mới sát nửa đêm giờ Việt Nam nằm đúng ngày
+dat	pest	-	tests/Feature/TongQuanTest.php	người chỉ có tickets.handle chỉ thấy khối Hỗ trợ, không thấy cảnh báo của người khác
 dat	pest	-	tests/Feature/TongQuanTest.php	cảnh báo 1: AI báo lỗi cấu hình thì có; lượt trả lời được kế tiếp thì hết
 dat	pest	-	tests/Feature/TongQuanTest.php	cảnh báo 1: Azure trả 401 thì có; lượt chấm được kế tiếp thì hết
 dat	pest	-	tests/Feature/TongQuanTest.php	cảnh báo 2: AI bật, thiếu khoá, nhà cung cấp không phải AI giả (chỉ ở production)
 dat	pest	-	tests/Feature/TongQuanTest.php	cảnh báo 3: lượt bị chặn hôm nay thì có, hôm qua (giờ Thái Bình Dương) thì không; 80% trần lượt có, 79% không
 dat	pest	-	tests/Feature/TongQuanTest.php	cảnh báo 4: Azure dùng tới ngưỡng giây của tháng thì báo đang dùng bản dự phòng
-hong	pest	-	tests/Feature/TongQuanTest.php	cảnh báo 5: job lỗi và lượt nhập hỏng; không cảnh báo nào thì trang không có vùng alert; trang không lộ khoá
+dat	pest	-	tests/Feature/TongQuanTest.php	cảnh báo 5: job lỗi và lượt nhập hỏng; không cảnh báo nào thì trang không có vùng alert; trang không lộ khoá
 dat	pest	-	tests/Feature/TraTuApiTest.php	"zahlen" và "zählen": từ đúng từng chữ đứng đầu, rồi dạng khác (số nhiều), rồi từ gần giống
 dat	pest	-	tests/Feature/TraTuApiTest.php	gõ không dấu ở 4 thứ tiếng: Đức (ö → o hoặc oe), Việt, Anh, Trung; nghĩa trùng đứng trước nghĩa chứa
 dat	pest	-	tests/Feature/TraTuApiTest.php	chữ quá ngắn, ký tự đại diện, thẻ nháp và thẻ riêng của người khác không ra
