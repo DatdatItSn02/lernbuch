@@ -595,6 +595,14 @@ dat	pest	-	tests/Feature/NhapLernbuchTest.php	kiểm từ đơn của Từ vựn
 dat	pest	-	tests/Feature/NhapLernbuchTest.php	kiểm từ đơn của Từ vựng: bỏ mạo từ, ngoặc, sich; các cách viết ngăn bằng / with data set "('eine Tasse Kaffee', false)"
 dat	pest	-	tests/Feature/NhapLernbuchTest.php	kiểm từ đơn của Từ vựng: bỏ mạo từ, ngoặc, sich; các cách viết ngăn bằng / with data set "('zu Hause', false)"
 hong	pest	-	tests/Feature/NhapLernbuchTest.php	chạy lại bộ nhập Lernbuch cũ sau một lượt nhập file mới: nội dung của lượt nhập vẫn hiện, kể cả nguồn "chưa rõ quyền"
+dat	pest	-	tests/Feature/NhapQuanTriTest.php	thiếu content.edit thì 403 ở danh sách, trang tải, trang xem; biên tập viên vào được
+dat	pest	-	tests/Feature/NhapQuanTriTest.php	tải file mẫu: tạo lượt chờ duyệt rồi sang trang xem
+dat	pest	-	tests/Feature/NhapQuanTriTest.php	file không phải JSON, sai đuôi, quá 2 MB: báo lỗi ở ô file, không tạo lượt with data set "dataset "không phải JSON""
+dat	pest	-	tests/Feature/NhapQuanTriTest.php	file không phải JSON, sai đuôi, quá 2 MB: báo lỗi ở ô file, không tạo lượt with data set "dataset "sai đuôi""
+dat	pest	-	tests/Feature/NhapQuanTriTest.php	file không phải JSON, sai đuôi, quá 2 MB: báo lỗi ở ô file, không tạo lượt with data set "dataset "quá 2 MB""
+dat	pest	-	tests/Feature/NhapQuanTriTest.php	biên tập viên chỉ có content.edit: không thấy nút Chọn mục, Duyệt, Nhập, Xuất bản, Hoàn tác
+hong	pest	-	tests/Feature/NhapQuanTriTest.php	người duyệt đi hết Chọn mục, Duyệt, Nhập, Xuất bản, Hoàn tác; nút ẩn đúng theo trạng thái; lời hỏi xuất bản ghi số từ thiếu audio
+hong	pest	-	tests/Feature/NhapQuanTriTest.php	trang xem hiện khác biệt cũ → mới của mục sửa, chữ trong file đã thoát HTML
 dat	pest	-	tests/Feature/NoiDungApiTest.php	chưa đăng nhập thì 401, chưa xác minh email thì 403, không lộ nội dung
 dat	pest	-	tests/Feature/NoiDungApiTest.php	loại thẻ: chỉ loại có thẻ đã xuất bản, theo thứ tự, kèm số thẻ
 dat	pest	-	tests/Feature/NoiDungApiTest.php	cây chủ đề Từ vựng: nhóm › chủ đề vừa › chủ đề nhỏ theo thứ tự; bỏ chủ đề đã ẩn, thẻ nháp, thẻ riêng của người khác
@@ -736,6 +744,14 @@ dat	pest	-	tests/Feature/TaiKhoanTest.php	sai mật khẩu 5 lần thì lần th
 dat	pest	-	tests/Feature/TaiKhoanTest.php	quên mật khẩu: gửi link, đặt mật khẩu mới, dùng lại link thì không được
 dat	pest	-	tests/Feature/TaiKhoanTest.php	thư xác minh và thư đặt lại mật khẩu viết bằng tiếng Việt, link tới đúng trang
 dat	pest	-	tests/Feature/TaiKhoanTest.php	đăng xuất thì về trang chào và ghi lịch sử
+hong	pest	-	tests/Feature/TongQuanTest.php	bốn khối số liệu đúng với dữ liệu dựng sẵn; người mới sát nửa đêm giờ Việt Nam nằm đúng ngày
+hong	pest	-	tests/Feature/TongQuanTest.php	người chỉ có tickets.handle chỉ thấy khối Hỗ trợ, không thấy cảnh báo của người khác
+dat	pest	-	tests/Feature/TongQuanTest.php	cảnh báo 1: AI báo lỗi cấu hình thì có; lượt trả lời được kế tiếp thì hết
+dat	pest	-	tests/Feature/TongQuanTest.php	cảnh báo 1: Azure trả 401 thì có; lượt chấm được kế tiếp thì hết
+dat	pest	-	tests/Feature/TongQuanTest.php	cảnh báo 2: AI bật, thiếu khoá, nhà cung cấp không phải AI giả (chỉ ở production)
+dat	pest	-	tests/Feature/TongQuanTest.php	cảnh báo 3: lượt bị chặn hôm nay thì có, hôm qua (giờ Thái Bình Dương) thì không; 80% trần lượt có, 79% không
+dat	pest	-	tests/Feature/TongQuanTest.php	cảnh báo 4: Azure dùng tới ngưỡng giây của tháng thì báo đang dùng bản dự phòng
+hong	pest	-	tests/Feature/TongQuanTest.php	cảnh báo 5: job lỗi và lượt nhập hỏng; không cảnh báo nào thì trang không có vùng alert; trang không lộ khoá
 dat	pest	-	tests/Feature/TraTuApiTest.php	"zahlen" và "zählen": từ đúng từng chữ đứng đầu, rồi dạng khác (số nhiều), rồi từ gần giống
 dat	pest	-	tests/Feature/TraTuApiTest.php	gõ không dấu ở 4 thứ tiếng: Đức (ö → o hoặc oe), Việt, Anh, Trung; nghĩa trùng đứng trước nghĩa chứa
 dat	pest	-	tests/Feature/TraTuApiTest.php	chữ quá ngắn, ký tự đại diện, thẻ nháp và thẻ riêng của người khác không ra
@@ -751,6 +767,10 @@ dat	pest	-	tests/Feature/TroGiupTest.php	thiếu content.edit thì 403; content_
 dat	pest	-	tests/Feature/TroGiupTest.php	lưu 0 câu hoặc 41 câu báo lỗi, không đổi gì with data set "(0)"
 dat	pest	-	tests/Feature/TroGiupTest.php	lưu 0 câu hoặc 41 câu báo lỗi, không đổi gì with data set "(41)"
 dat	pest	-	tests/Feature/TroGiupTest.php	lớp xử lý từ chối câu rỗng và câu quá dài
+dat	pest	-	tests/Feature/TuHayTraTest.php	gộp theo từ gốc: số lần là tổng; Essen và essen là hai dòng; bản hết hạn, bản hỏng bị bỏ; từ đã có thẻ ghi rõ
+dat	pest	-	tests/Feature/TuHayTraTest.php	Tạo thẻ nháp: đúng mạo từ, nghĩa, câu ví dụ, nguồn AI soạn người duyệt; bấm lần hai không tạo thêm; người học không thấy
+dat	pest	-	tests/Feature/TuHayTraTest.php	trang: thiếu content.edit thì 403; bấm Tạo thẻ nháp chuyển tới trang sửa thẻ; lưu xuất bản khi chưa có chủ đề thì báo lỗi ở ô chủ đề
+dat	pest	-	tests/Feature/TuHayTraTest.php	chưa có lượt Tra từ AI nào: trang báo chưa có, không lỗi
 dat	pest	-	tests/Feature/Utf8DatabaseTest.php	ghi rồi đọc chữ có dấu qua database giữ nguyên with data set "('Brötchen')"
 dat	pest	-	tests/Feature/Utf8DatabaseTest.php	ghi rồi đọc chữ có dấu qua database giữ nguyên with data set "('Straße')"
 dat	pest	-	tests/Feature/Utf8DatabaseTest.php	ghi rồi đọc chữ có dấu qua database giữ nguyên with data set "('tiếng Việt')"
