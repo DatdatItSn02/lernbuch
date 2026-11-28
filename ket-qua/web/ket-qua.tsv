@@ -12,6 +12,17 @@ dat	vitest	-	resources/js/app/components/AudioButton.test.tsx	AudioButton: nút 
 dat	vitest	-	resources/js/app/components/AudioButton.test.tsx	AudioButton: nút nghe › bấm nút nghe khác khi đang đọc: nút trước thôi đọc, không nút nào hiện lỗi
 dat	vitest	-	resources/js/app/components/AudioButton.test.tsx	AudioButton: nút nghe › lỗi thật của trình duyệt vẫn báo dưới nút; bấm lại thì dòng báo mất
 dat	vitest	-	resources/js/app/components/AudioButton.test.tsx	AudioButton: nút nghe › máy không có giọng tiếng Đức thì báo cách thêm giọng
+dat	vitest	-	resources/js/app/components/NutBaoLoi.test.tsx	NutBaoLoi › card: gửi đúng target_type, target_id; xong thì đóng form và cảm ơn
+dat	vitest	-	resources/js/app/components/NutBaoLoi.test.tsx	NutBaoLoi › card_example: gửi đúng target_type, target_id; xong thì đóng form và cảm ơn
+dat	vitest	-	resources/js/app/components/NutBaoLoi.test.tsx	NutBaoLoi › exercise: gửi đúng target_type, target_id; xong thì đóng form và cảm ơn
+dat	vitest	-	resources/js/app/components/NutBaoLoi.test.tsx	NutBaoLoi › grammar_lesson: gửi đúng target_type, target_id; xong thì đóng form và cảm ơn
+dat	vitest	-	resources/js/app/components/NutBaoLoi.test.tsx	NutBaoLoi › verb: gửi đúng target_type, target_id; xong thì đóng form và cảm ơn
+dat	vitest	-	resources/js/app/components/NutBaoLoi.test.tsx	NutBaoLoi › không viết mô tả thì gửi message null
+dat	vitest	-	resources/js/app/components/NutBaoLoi.test.tsx	NutBaoLoi › Khác mà chưa viết mô tả thì nút gửi tắt; quá 1.000 ký tự thì báo và tắt
+dat	vitest	-	resources/js/app/components/NutBaoLoi.test.tsx	NutBaoLoi › 429: hiện câu báo của máy chủ, form vẫn mở
+dat	vitest	-	resources/js/app/components/NutBaoLoi.test.tsx	NutBaoLoi › Huỷ đóng form, không gửi gì
+dat	vitest	-	resources/js/app/components/NutBaoLoi.test.tsx	NutBaoLoi › khách xem thử không thấy nút
+dat	vitest	-	resources/js/app/components/NutBaoLoi.test.tsx	Báo lỗi trên thẻ từ › có nút cho thẻ và cho từng câu ví dụ; câu ví dụ gửi card_example với id của câu
 dat	vitest	-	resources/js/app/components/TaiVeMay.test.tsx	Tải chủ đề về máy để học khi không có mạng › bấm tải: báo đang tải, xong thì ghi đã tải lúc nào; audio vào kho audio; xoá khỏi máy thì tải lại được
 dat	vitest	-	resources/js/app/components/TaiVeMay.test.tsx	Tải chủ đề về máy để học khi không có mạng › đã tải từ trước thì mở trang là thấy ngay; tải lại bản mới thì xin máy chủ lần nữa
 dat	vitest	-	resources/js/app/components/TaiVeMay.test.tsx	Tải chủ đề về máy để học khi không có mạng › không tải được (mất mạng, máy chủ lỗi) thì báo, bấm lại được
@@ -190,6 +201,10 @@ dat	vitest	-	resources/js/app/lib/srs.test.ts	đầu ngày theo múi giờ › m
 dat	vitest	-	resources/js/app/lib/srs.test.ts	nút chấm › ghi khoảng ôn theo mức mới; Quên ôn lại sau 10 phút
 dat	vitest	-	resources/js/app/lib/srs.test.ts	nút chấm › báo lỗi khi mức hoặc kiểu chấm sai
 dat	vitest	-	resources/js/app/lib/srs.test.ts	nút chấm › ghi hạn ôn ngắn gọn
+dat	vitest	-	resources/js/app/lib/wav.test.ts	maHoaWav › đầu file đúng từng trường: 16.000 Hz, một kênh, 16 bit, độ dài
+dat	vitest	-	resources/js/app/lib/wav.test.ts	maHoaWav › mẫu ngoài khoảng −1 đến 1 bị kẹp; NaN thành 0
+dat	vitest	-	resources/js/app/lib/wav.test.ts	maHoaWav › mảng rỗng ra file 44 byte, dữ liệu dài 0
+dat	vitest	-	resources/js/app/lib/wav.test.ts	sangBase64 › đúng với 1, 2, 3 byte và với mảng lớn hơn một đoạn
 dat	vitest	-	resources/js/app/screens/CaiDat.test.tsx	Cài đặt › đổi giao diện tối: gắn data-theme lên html và lưu lại
 dat	vitest	-	resources/js/app/screens/CaiDat.test.tsx	Cài đặt › cỡ chữ, mùa, số từ mới, thứ tiếng của nghĩa đều lưu
 dat	vitest	-	resources/js/app/screens/CaiDat.test.tsx	Cài đặt › mở lại app thì dùng cài đặt đã lưu
@@ -334,6 +349,26 @@ dat	vitest	-	resources/js/app/components/ai/AiTrongApp.test.tsx	Giải thích t�
 dat	vitest	-	resources/js/app/components/ai/AiTrongApp.test.tsx	Viết câu › ô ở trang Bài tập khi AI mở; chấm câu: Gần đúng, chưa dùng từ được giao; hết lượt thì tổng kết
 dat	vitest	-	resources/js/app/components/ai/AiTrongApp.test.tsx	Viết câu › AI chưa mở: không có ô Viết câu
 dat	vitest	-	resources/js/app/components/ai/AiTrongApp.test.tsx	Cài đặt: AI tự giải thích khi sai › mặc định tắt; bấm thì lưu lên tài khoản rồi tải lại hồ sơ
+dat	vitest	-	resources/js/app/components/ai/ChamPhatAm.test.tsx	khi nào có nút › AI ẩn: không có nút
+dat	vitest	-	resources/js/app/components/ai/ChamPhatAm.test.tsx	khi nào có nút › chưa đồng ý: không có nút
+dat	vitest	-	resources/js/app/components/ai/ChamPhatAm.test.tsx	khi nào có nút › phát âm tắt: không có nút
+dat	vitest	-	resources/js/app/components/ai/ChamPhatAm.test.tsx	khi nào có nút › sẵn sàng nhưng thiếu khối pron: không có nút
+dat	vitest	-	resources/js/app/components/ai/ChamPhatAm.test.tsx	chấm bằng Azure › ghi rồi Dừng: gửi đúng thân (card_id, WAV base64), hiện bốn điểm và nhãn chữ ở từ sai, bỏ sót, đọc thừa; micro đã tắt
+dat	vitest	-	resources/js/app/components/ai/ChamPhatAm.test.tsx	chấm bằng Azure › câu ví dụ gửi example_id; tự dừng khi đủ giây thì gửi ngay; Đọc lại bắt đầu lượt mới
+dat	vitest	-	resources/js/app/components/ai/ChamPhatAm.test.tsx	chấm bằng Azure › kết quả rỗng (silence) hiện đúng câu
+dat	vitest	-	resources/js/app/components/ai/ChamPhatAm.test.tsx	chấm bằng Azure › kết quả rỗng (noise) hiện đúng câu
+dat	vitest	-	resources/js/app/components/ai/ChamPhatAm.test.tsx	chấm bằng Azure › micro báo tu-choi: hiện câu, không gửi gì
+dat	vitest	-	resources/js/app/components/ai/ChamPhatAm.test.tsx	chấm bằng Azure › micro báo khong-co: hiện câu, không gửi gì
+dat	vitest	-	resources/js/app/components/ai/ChamPhatAm.test.tsx	chấm bằng Azure › trình duyệt không có micro: báo ngay, không xin quyền
+dat	vitest	-	resources/js/app/components/ai/ChamPhatAm.test.tsx	chấm bằng Azure › 429 hết lượt: hiện câu của máy chủ và giờ có lượt mới
+dat	vitest	-	resources/js/app/components/ai/ChamPhatAm.test.tsx	chấm bằng Azure › 409 đổi cách chấm: tải lại hồ sơ
+dat	vitest	-	resources/js/app/components/ai/ChamPhatAm.test.tsx	chấm bằng Azure › rời trang khi đang ghi: huỷ phiên ghi (micro tắt), không gửi gì
+dat	vitest	-	resources/js/app/components/ai/ChamPhatAm.test.tsx	ghiAm (bản thật, micro và MediaRecorder giả) › tự dừng khi đủ giây, báo từng giây, trả bản ghi và tắt micro
+dat	vitest	-	resources/js/app/components/ai/ChamPhatAm.test.tsx	ghiAm (bản thật, micro và MediaRecorder giả) › dừng tay và huỷ đều tắt micro; từ chối quyền ném tu-choi
+dat	vitest	-	resources/js/app/components/ai/ChamPhatAm.test.tsx	ghiAm (bản thật, micro và MediaRecorder giả) › MediaRecorder báo lỗi giữa chừng: micro vẫn tắt, dung() ném lỗi
+dat	vitest	-	resources/js/app/components/ai/ChamPhatAm.test.tsx	bản dự phòng (trình duyệt nhận giọng) › có nhận giọng: gửi chữ nghe được tới du-phong, hiện chữ đó và nhãn "chưa nghe ra", không có điểm
+dat	vitest	-	resources/js/app/components/ai/ChamPhatAm.test.tsx	bản dự phòng (trình duyệt nhận giọng) › nhận giọng không nghe được gì: hiện câu im lặng, không gửi
+dat	vitest	-	resources/js/app/components/ai/ChamPhatAm.test.tsx	bản dự phòng (trình duyệt nhận giọng) › không có nhận giọng: báo tự so và có nút nghe mẫu, không có nút ghi
 dat	vitest	-	resources/js/app/components/ai/CongAi.test.tsx	Cổng AI › AI chưa mở cho tài khoản (hidden): thẻ từ không có tab Hỏi AI
 dat	vitest	-	resources/js/app/components/ai/CongAi.test.tsx	Cổng AI › chưa đủ tuổi từ trước: không có tab Hỏi AI
 dat	vitest	-	resources/js/app/components/ai/CongAi.test.tsx	Cổng AI › khai ngày sinh: chọn thiếu hay ngày không có thật thì báo ngay, không gọi API
@@ -366,6 +401,19 @@ dat	vitest	-	resources/js/app/screens/ai/TroChuyen.test.tsx	Trò chuyện › g�
 dat	vitest	-	resources/js/app/screens/ai/TroChuyen.test.tsx	Trò chuyện › AI lỗi: chữ vẫn còn trong ô, có nút Thử lại
 dat	vitest	-	resources/js/app/screens/ai/TroChuyen.test.tsx	Trò chuyện › cuộc không có (404): Không tìm thấy, có đường về danh sách
 dat	vitest	-	resources/js/app/screens/ai/TroChuyen.test.tsx	Trò chuyện › xoá: hỏi lại; Huỷ thì thôi; Xoá hẳn thì gọi xoá rồi về danh sách
+dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Liên hệ › chưa có yêu cầu: báo danh sách rỗng; gửi form đúng thân rồi danh sách tải lại
+dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Liên hệ › danh sách hiện trạng thái Đã trả lời, Đã xong, Đã đóng
+dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Liên hệ › lỗi 422 hiện ngay dưới ô; ô trống thì báo, không gửi
+dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Liên hệ › quá 2.000 ký tự: báo và tắt nút gửi
+dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Liên hệ › khách xem thử: câu mời đăng nhập thay cho form
+dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Một yêu cầu › luồng tin: tin của nhân viên ghi Lernbuch, giữ xuống dòng; gửi thêm tin
+dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Một yêu cầu › yêu cầu đã đóng: không có ô gửi thêm
+dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Một yêu cầu › yêu cầu không có (404) hoặc mã sai: Không tìm thấy, có đường về Liên hệ
+dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Trợ giúp › mỗi câu một khối mở đóng được (summary là phần tử bấm được bằng bàn phím); cuối trang dẫn tới Liên hệ
+dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Trợ giúp › chưa có câu hỏi (404): báo chưa có
+dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Trợ giúp › Cài đặt có mục Trợ giúp với hai liên kết
+dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Đánh dấu bài ngữ pháp đã đọc › danh sách có dấu tích ở bài đã đọc và dòng Đã đọc n/tong ở chương
+dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Đánh dấu bài ngữ pháp đã đọc › bấm Đánh dấu đã đọc: nút đổi ngay, gửi PUT; lỗi mạng thì trả nút về như cũ và báo
 dat	vitest	-	resources/js/app/screens/hoc/PhienLuyen.test.tsx	Quiz › chọn bằng phím 1–4; sai thì thẻ quay lại để luyện nhưng chỉ lượt đầu được tính; tổng kết đúng số
 dat	vitest	-	resources/js/app/screens/hoc/PhienLuyen.test.tsx	Quiz › Esc thoát về Hôm nay; chế độ lạ trên đường dẫn thì học Flashcard
 dat	vitest	-	resources/js/app/screens/hoc/PhienLuyen.test.tsx	Quiz › chế độ lạ trên đường dẫn thì xin phiên Flashcard
@@ -555,6 +603,12 @@ dat	playwright	may-tinh	tests/e2e/chu.spec.ts	trang chào và trang kiểm chữ
 dat	playwright	dien-thoai	tests/e2e/chu.spec.ts	trang chào và trang kiểm chữ không tràn ngang
 dat	playwright	may-tinh	tests/e2e/chu.spec.ts	thiếu file font: phép kiểm báo lỗi, chữ vẫn đọc được bằng font dự phòng
 dat	playwright	dien-thoai	tests/e2e/chu.spec.ts	thiếu file font: phép kiểm báo lỗi, chữ vẫn đọc được bằng font dự phòng
+dat	playwright	may-tinh	tests/e2e/ho-tro.spec.ts	báo lỗi một thẻ, nhân viên Nhận rồi Đã sửa
+dat	playwright	dien-thoai	tests/e2e/ho-tro.spec.ts	báo lỗi một thẻ, nhân viên Nhận rồi Đã sửa
+hong	playwright	may-tinh	tests/e2e/ho-tro.spec.ts	gửi yêu cầu Liên hệ, nhân viên trả lời, người học thấy câu trả lời
+hong	playwright	dien-thoai	tests/e2e/ho-tro.spec.ts	gửi yêu cầu Liên hệ, nhân viên trả lời, người học thấy câu trả lời
+dat	playwright	may-tinh	tests/e2e/ho-tro.spec.ts	Trợ giúp mở từng câu; đánh dấu bài ngữ pháp đã đọc rồi thấy dấu tích ở danh sách
+dat	playwright	dien-thoai	tests/e2e/ho-tro.spec.ts	Trợ giúp mở từng câu; đánh dấu bài ngữ pháp đã đọc rồi thấy dấu tích ở danh sách
 dat	playwright	may-tinh	tests/e2e/hoc.spec.ts	phiên học bằng bàn phím: Space lật, 1–4 chấm, ← xem lại, Esc thoát
 dat	playwright	dien-thoai	tests/e2e/hoc.spec.ts	phiên học bằng bàn phím: Space lật, 1–4 chấm, ← xem lại, Esc thoát
 dat	playwright	may-tinh	tests/e2e/hoc.spec.ts	đi hết một phiên, xem tổng kết, Học tiếp mở phiên mới với từ mới kế tiếp
@@ -591,12 +645,14 @@ dat	playwright	may-tinh	tests/e2e/noi-dung.spec.ts	Cấp độ: chọn cấp th�
 dat	playwright	dien-thoai	tests/e2e/noi-dung.spec.ts	Cấp độ: chọn cấp thì chỉ còn chủ đề có thẻ khớp, link sang trang chủ đề giữ bộ lọc
 dat	playwright	may-tinh	tests/e2e/noi-dung.spec.ts	điều hướng: Chủ đề sáng cả khi đang ở Cấp độ, Giao tiếp, thẻ từ; có Ngữ pháp, Bài tập; Sổ tay trên thanh trên
 dat	playwright	dien-thoai	tests/e2e/noi-dung.spec.ts	điều hướng: Chủ đề sáng cả khi đang ở Cấp độ, Giao tiếp, thẻ từ; có Ngữ pháp, Bài tập; Sổ tay trên thanh trên
+dat	playwright	may-tinh	tests/e2e/phat-am.spec.ts	thẻ từ: ghi 2 giây rồi Dừng thì thấy điểm và từng từ; đọc câu ví dụ; Đọc lại
+dat	playwright	dien-thoai	tests/e2e/phat-am.spec.ts	thẻ từ: ghi 2 giây rồi Dừng thì thấy điểm và từng từ; đọc câu ví dụ; Đọc lại
 dat	playwright	may-tinh	tests/e2e/pwa.spec.ts	cài app và học khi mất mạng › đủ điều kiện cài; mất mạng vẫn mở app và học tiếp chủ đề đã tải; có mạng lại thì gửi lượt chấm
 dat	playwright	dien-thoai	tests/e2e/pwa.spec.ts	cài app và học khi mất mạng › đủ điều kiện cài; mất mạng vẫn mở app và học tiếp chủ đề đã tải; có mạng lại thì gửi lượt chấm
 dat	playwright	may-tinh	tests/e2e/pwa.spec.ts	màn mới của PWA ở giao diện tối › ô tải chủ đề, dòng báo mất mạng, phiên học từ chủ đề đã tải, phần cài app: đạt WCAG 2.2 AA
 dat	playwright	dien-thoai	tests/e2e/pwa.spec.ts	màn mới của PWA ở giao diện tối › ô tải chủ đề, dòng báo mất mạng, phiên học từ chủ đề đã tải, phần cài app: đạt WCAG 2.2 AA
 dat	playwright	may-tinh	tests/e2e/quan-tri.spec.ts	trang quản trị (sáng): không lỗi, không tràn ngang, đạt WCAG 2.2 AA
-dat	playwright	dien-thoai	tests/e2e/quan-tri.spec.ts	trang quản trị (sáng): không lỗi, không tràn ngang, đạt WCAG 2.2 AA
+hong	playwright	dien-thoai	tests/e2e/quan-tri.spec.ts	trang quản trị (sáng): không lỗi, không tràn ngang, đạt WCAG 2.2 AA
 dat	playwright	may-tinh	tests/e2e/quan-tri.spec.ts	trang quản trị (tối): không lỗi, không tràn ngang, đạt WCAG 2.2 AA
 hong	playwright	dien-thoai	tests/e2e/quan-tri.spec.ts	trang quản trị (tối): không lỗi, không tràn ngang, đạt WCAG 2.2 AA
 dat	playwright	may-tinh	tests/e2e/tai-khoan-app.spec.ts	Cài đặt có phần tài khoản từ API: email, máy này; chọn mục tiêu thì gửi lên tài khoản
