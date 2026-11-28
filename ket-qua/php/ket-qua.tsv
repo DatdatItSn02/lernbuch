@@ -601,7 +601,7 @@ dat	pest	-	tests/Feature/NhapQuanTriTest.php	file không phải JSON, sai đuôi
 dat	pest	-	tests/Feature/NhapQuanTriTest.php	file không phải JSON, sai đuôi, quá 2 MB: báo lỗi ở ô file, không tạo lượt with data set "dataset "sai đuôi""
 dat	pest	-	tests/Feature/NhapQuanTriTest.php	file không phải JSON, sai đuôi, quá 2 MB: báo lỗi ở ô file, không tạo lượt with data set "dataset "quá 2 MB""
 dat	pest	-	tests/Feature/NhapQuanTriTest.php	biên tập viên chỉ có content.edit: không thấy nút Chọn mục, Duyệt, Nhập, Xuất bản, Hoàn tác
-hong	pest	-	tests/Feature/NhapQuanTriTest.php	người duyệt đi hết Chọn mục, Duyệt, Nhập, Xuất bản, Hoàn tác; nút ẩn đúng theo trạng thái; lời hỏi xuất bản ghi số từ thiếu audio
+dat	pest	-	tests/Feature/NhapQuanTriTest.php	người duyệt đi hết Chọn mục, Duyệt, Nhập, Xuất bản, Hoàn tác; nút ẩn đúng theo trạng thái; lời hỏi xuất bản ghi số từ thiếu audio
 dat	pest	-	tests/Feature/NhapQuanTriTest.php	trang xem hiện khác biệt cũ → mới của mục sửa, chữ trong file đã thoát HTML
 dat	pest	-	tests/Feature/NoiDungApiTest.php	chưa đăng nhập thì 401, chưa xác minh email thì 403, không lộ nội dung
 dat	pest	-	tests/Feature/NoiDungApiTest.php	loại thẻ: chỉ loại có thẻ đã xuất bản, theo thứ tự, kèm số thẻ
