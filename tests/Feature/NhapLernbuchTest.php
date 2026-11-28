@@ -351,3 +351,20 @@ it('kiểm từ đơn của Từ vựng: bỏ mạo từ, ngoặc, sich; các c�
     ['eine Tasse Kaffee', false],
     ['zu Hause', false],
 ]);
+
+it('chạy lại bộ nhập Lernbuch cũ sau một lượt nhập file mới: nội dung của lượt nhập vẫn hiện, kể cả nguồn "chưa rõ quyền"', function () {
+    $nguon = taoNguon();
+    nhap($nguon, true);
+    $nv = nhanVien('content_reviewer');
+    // Nguồn chưa rõ quyền vẫn nhập được khi mọi câu là tự viết (chỉ lấy dữ kiện): bộ nhập cũ không được xoá các dòng này
+    nhapLuot(luotMau(fn ($d) => $d->source->license = 'unknown', $nv), $nv);
+
+    nhap($nguon, true);
+
+    expect(DB::table('cards')->whereIn('card_key', ['de-apfel', 'de-milch', 'de-broetchen', 'de-bestellen'])->pluck('status')->all())->toBe(array_fill(0, 4, 'published'))
+        ->and(DB::table('topics')->where('code', 'like', 'n%')->pluck('status')->unique()->values()->all())->toBe(['published'])
+        ->and(DB::table('grammar_lessons')->where('slug', 'a1-artikel')->value('status'))->toBe('published')
+        ->and(DB::table('exercises')->where('sig', 'like', 'a1-essen-%')->count())->toBe(4)
+        ->and(DB::table('verbs')->where('infinitive', 'essen')->value('status'))->toBe('published')
+        ->and(DB::table('cards')->where('card_key', 'k-frau')->value('status'))->toBe('published');
+});

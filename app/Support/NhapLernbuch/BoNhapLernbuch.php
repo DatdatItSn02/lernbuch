@@ -3,6 +3,7 @@
 namespace App\Support\NhapLernbuch;
 
 use App\Models\ContentSource;
+use App\Support\NhapNoiDung\AnhXa;
 use App\Support\NoiDung;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -477,7 +478,10 @@ final class BoNhapLernbuch
 
         // Chủ đề không còn trong lần nhập này (vd thẻ của nó thuộc nguồn vừa đổi sang không có quyền): ẩn đi, giữ id
         $giu = [...array_keys($nhom), ...array_keys($vua), ...array_column($nho, 'ma')];
+        // Chủ đề của lượt nhập file mới (trang Nhập nội dung) và nhóm "Nội dung mới" không thuộc Lernbuch cũ: giữ nguyên
+        $giu[] = AnhXa::NHOM_MOI['code'];
         $an = DB::table('topics')->where('lang', self::LANG)->whereNotIn('code', $giu)->where('status', '!=', 'archived')
+            ->whereNotIn('id', self::cuaLuotNhap('topic'))
             ->update(['status' => 'archived', 'card_count' => 0, 'updated_at' => $this->bay]);
         $this->bc->ghiNhan('chu_de', 0, 0, $an);
 
@@ -532,7 +536,7 @@ final class BoNhapLernbuch
 
         // Thẻ hệ thống không còn trong nguồn (nguồn bị đổi sang không có quyền, hoặc Lernbuch bản mới đã bỏ):
         // nguồn không có quyền thì xoá hẳn; còn lại thì ẩn (giữ id và tiến độ học)
-        $nguonCam = array_values(array_filter($this->nguonId, fn ($id, $ma) => ! $this->duocBan($ma), ARRAY_FILTER_USE_BOTH));
+        $nguonCam = $this->nguonCam();
         $xoa = 0;
 
         if ($nguonCam !== []) {
@@ -548,8 +552,9 @@ final class BoNhapLernbuch
         }
 
         $an = 0;
+        $theNhap = array_flip(self::cuaLuotNhap('card'));
         foreach (DB::table('cards')->where('lang', self::LANG)->whereNull('owner_user_id')->where('status', 'published')->get(['id', 'collection', 'card_key'])->chunk(self::LO) as $ds) {
-            $bo = $ds->filter(fn ($c) => ! isset($khoaDaNhap[$c->collection][$c->card_key]))->pluck('id')->all();
+            $bo = $ds->filter(fn ($c) => ! isset($khoaDaNhap[$c->collection][$c->card_key]) && ! isset($theNhap[(int) $c->id]))->pluck('id')->all();
 
             if ($bo !== []) {
                 $an += DB::table('cards')->whereIn('id', $bo)->update(['status' => 'archived', 'updated_at' => $this->bay]);
@@ -983,9 +988,28 @@ final class BoNhapLernbuch
     }
 
     /** Xoá dòng nội dung của nguồn không có quyền dùng để bán (đã nhập ở lần trước). */
+    /**
+     * Id nguồn không có quyền dùng để bán, chỉ trong các nguồn của Lernbuch cũ: nguồn của lượt nhập file mới (trang Nhập
+     * nội dung) có thể ghi "chưa rõ quyền" mà vẫn hợp lệ (chỉ lấy dữ kiện, câu tự viết), bộ nhập cũ không được xoá.
+     *
+     * @return list<int>
+     */
+    private function nguonCam(): array
+    {
+        $cu = array_unique([...array_values(self::NGUON_THE), ...array_values(self::NGUON_BO_BAI_TAP), 'grammar_outline', 'german_slang']);
+
+        return array_values(array_filter($this->nguonId, fn ($id, $ma) => in_array($ma, $cu, true) && ! $this->duocBan($ma), ARRAY_FILTER_USE_BOTH));
+    }
+
+    /** @return list<int> id các dòng do lượt nhập file mới tạo hoặc sửa (content_import_items) */
+    private static function cuaLuotNhap(string $loai): array
+    {
+        return DB::table('content_import_items')->where('kind', $loai)->whereNotNull('target_id')->pluck('target_id')->map(fn ($v) => (int) $v)->unique()->values()->all();
+    }
+
     private function xoaTheoNguon(string $bang): int
     {
-        $cam = array_values(array_filter($this->nguonId, fn ($id, $ma) => ! $this->duocBan($ma), ARRAY_FILTER_USE_BOTH));
+        $cam = $this->nguonCam();
 
         if ($cam === []) {
             return 0;

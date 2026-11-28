@@ -46,6 +46,40 @@ final class AmThanh
         return trim((string) preg_replace('/\s+/u', ' ', $nfc === false ? $chu : $nfc));
     }
 
+    /**
+     * Chữ cần đọc mà giọng này chưa có file: mặt trước của thẻ hệ thống đã xuất bản, và (khi $caNhap) thẻ nháp của lượt
+     * nhập đang chờ xuất bản (content_import_items ở trạng thái drafted), để tạo audio trước khi xuất bản. Bỏ chữ trùng.
+     *
+     * @return \Generator<int, string>
+     */
+    public static function chuThieu(string $giong, bool $caNhap = true): \Generator
+    {
+        $daCo = DB::table('media_assets')->where('kind', self::LOAI)->where('voice', $giong)->pluck('hash')->flip();
+        $da = [];
+        $q = DB::table('cards')->where('lang', NoiDung::LANG)->whereNull('deleted_at')->whereNull('owner_user_id')
+            ->where(function ($query) use ($caNhap) {
+                $query->where('status', 'published');
+
+                if ($caNhap) {
+                    $query->orWhere(fn ($q) => $q->where('status', 'draft')->whereIn('id', DB::table('content_import_items')->select('target_id')->where('kind', 'card')->where('state', 'drafted')));
+                }
+            })
+            ->orderBy('id')->select(['id', 'front']);
+
+        foreach ($q->lazyById(2000) as $t) {
+            $chu = self::chuCanDoc((string) $t->front);
+            $ma = self::hash($giong, $chu);
+
+            if ($chu === '' || isset($da[$ma]) || isset($daCo[$ma])) {
+                continue;
+            }
+
+            $da[$ma] = true;
+
+            yield $chu;
+        }
+    }
+
     public static function hash(string $giong, string $chu): string
     {
         return sha1($giong.'|'.self::TOC_DO.'|'.self::chuanHoa($chu));

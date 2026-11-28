@@ -1,10 +1,12 @@
 <?php
 
+use App\Models\ContentImport;
 use App\Models\User;
 use App\Support\Ai\BoNoi\BoNoiGia;
 use App\Support\Ai\CaiDatAi;
 use App\Support\Ai\DanhSachThu;
 use App\Support\Ai\DongYAi;
+use App\Support\NhapNoiDung\LuotNhap;
 use App\Support\PhatAm\BoChamGia;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -222,3 +224,35 @@ function fileMauNhap(?Closure $sua = null): stdClass
     return $d;
 }
 
+
+/** Tải file mẫu (đã sửa bằng $sua) lên như một nhân viên duyệt nội dung (có đủ content.edit, review, publish). */
+function luotMau(?Closure $sua = null, ?User $nguoi = null): ContentImport
+{
+    $nguoi ??= nhanVien('content_reviewer');
+    test()->actingAs($nguoi, 'web');
+
+    return LuotNhap::taiLen($nguoi, 'vi-du-a1-essen.lernbuch.json', (string) json_encode(fileMauNhap($sua), JSON_UNESCAPED_UNICODE));
+}
+
+/** Duyệt, nhập (hàng đợi sync trong test), và xuất bản nếu $xuatBan. */
+function nhapLuot(ContentImport $luot, User $nguoi, bool $xuatBan = true): ContentImport
+{
+    LuotNhap::duyet($luot, $nguoi);
+    LuotNhap::nhap($luot->refresh(), $nguoi);
+
+    if ($xuatBan) {
+        LuotNhap::xuatBan($luot->refresh(), $nguoi);
+    }
+
+    return $luot->refresh();
+}
+
+/** Các bảng nội dung mà lượt nhập có thể đụng tới (đếm trước và sau). */
+const BANG_NOI_DUNG = ['topics', 'cards', 'card_translations', 'card_examples', 'word_forms', 'grammar_chapters', 'grammar_lessons',
+    'exercise_sets', 'exercises', 'verbs', 'content_sources', 'content_imports', 'content_import_items'];
+
+/** @return array<string, int> */
+function demBangNoiDung(): array
+{
+    return array_combine(BANG_NOI_DUNG, array_map(fn ($b) => DB::table($b)->count(), BANG_NOI_DUNG));
+}

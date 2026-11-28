@@ -220,12 +220,12 @@ Làm theo thứ tự. Mỗi đợt một lần đẩy. Trong lúc CI chạy thì
 
 ### Đợt 2: nhập, xuất bản, hoàn tác
 
-- [ ] **T4. Sáu bước ở máy chủ.** `LuotNhap`, `GhiNhap`, `ChayLuotNhap` (1.5, 1.6). Test dùng hàng đợi `sync`.
+- [x] **T4. Sáu bước ở máy chủ.** `LuotNhap`, `GhiNhap`, `ChayLuotNhap` (1.5, 1.6). Test dùng hàng đợi `sync`.
   - `NhapGhiTest` (mục 16): tải file mẫu → `checked`, số mục đúng; file lỗi → `invalid`, 0 mục, 0 dòng nội dung mới; Duyệt rồi Nhập: mọi dòng mới là `draft`, `GET /chu-de`, `GET /the/{id}`, `GET /ngu-phap`, `GET /bai-tap`, `GET /dong-tu` của người học chưa thấy gì mới; Xuất bản: người học thấy chủ đề, 4 thẻ (đủ nghĩa, câu ví dụ, tra được bằng dạng số nhiều), bài, bộ 4 câu (làm được, chấm đúng cả bốn kiểu qua `POST bai-tap/ket-qua` hoặc hàm chấm đang có), động từ; `card_count`, `item_count` đúng; mục `update` chỉ áp dụng lúc Xuất bản, `version` tăng 1, `before` có bản cũ; bỏ chọn một thẻ thì thẻ đó không vào; chủ đề chỉ có thẻ bị bỏ chọn thì không tạo; tải lại đúng file sau khi xuất bản → 0 tạo, 0 sửa; tải khi còn lượt dở cùng nguồn → bị từ chối; không còn mục nào để nhận → không Duyệt được; sai quyền ở từng bước → 403 hoặc ném lỗi quyền; gọi bước sai trạng thái → từ chối, không đổi gì; job ném lỗi giữa chừng → `failed`, không dòng nào được ghi (transaction), bấm lại thì xong; file có `origin: source` với nguồn `unknown` → `invalid`, mã `license`.
   - `NhapHoanTacTest` (mục 16): hoàn tác trước khi xuất bản xoá đúng số dòng nháp và phần con, nguồn mới cũng mất, các bảng trở về đúng số đếm ban đầu; hoàn tác sau khi xuất bản: dòng mới thành `archived`, dòng sửa trở về đúng từng cột và từng dòng con như trước, người học không còn thấy; ba số trả về khớp; dòng nháp đã bị sửa trạng thái bằng tay thì được giữ; hoàn tác hai lần → lần hai bị từ chối; nhật ký có đủ năm việc và không chứa nội dung thẻ.
-- [ ] **T5. Bộ nhập cũ và audio.** 1.7.
+- [x] **T5. Bộ nhập cũ và audio.** 1.7.
   - `NhapLernbuchTest` thêm ca ở 1.7. `NhapAudioTest` (mục 18): sau bước Nhập, `app:audio-can-tao` in đủ mặt trước của 4 thẻ nháp, không in chữ đã có file; đăng ký file cho 3 chữ (`app:audio-dang-ky` với manifest giả) thì `LuotNhap::audio` trả `co = 3` và đúng 1 chữ thiếu; xuất bản khi còn thiếu: `meta.thieu_audio` có chữ đó kèm lý do; `GET /the/{id}` của thẻ thiếu file trả `audio = null`, thẻ có file trả địa chỉ; chưa có lượt nhập thì kết quả `app:audio-can-tao` y như trước (test cũ `AmThanhTest` không sửa mà vẫn đạt); thẻ nháp không thuộc lượt nhập nào không bị tính.
-- [ ] **Đẩy đợt 2.**
+- [x] **Đẩy đợt 2.**
 
 ### Đợt 3: trang quản trị
 
@@ -277,3 +277,5 @@ Mỗi quyết định tự chọn ngoài file này ghi một dòng ở đây: ng
 - 29/11 (Fable): test trình duyệt không bấm Xuất bản (lý do ở T10). Sao lưu là bản dump nén trong `storage` dùng chung, tính vào 1 GB của gói Free; 7 bản ước khoảng 50 đến 70 MB, tuần 5 đo lại ở mục 21.
 - 29/11 (Opus): `@mã` ở thẻ trỏ mã chủ đề gốc như hướng dẫn cho Claude (`@f0123`), còn trên web chủ đề nhỏ mang đuôi loại thẻ (`f0123.v`): chạy thử tìm `@mã` + đuôi của loại thẻ trước, rồi mới tới đúng `@mã`. Schema không cho dấu chấm trong `@mã` nên không viết thẳng được `@f0123.v`.
 - 29/11 (Opus): sửa động từ đã có thì chỉ thay `pres` trong bảng chia và `vi` trong nghĩa, giữ các thì và thứ tiếng khác của bộ nhập cũ; thẻ sửa thì giữ nghĩa của thứ tiếng file không có.
+- 29/11 (Opus): `BoNhapLernbuch` xoá dòng của nguồn không có quyền bán ở mọi bảng; nguồn của lượt nhập file mới được ghi "chưa rõ quyền" (chỉ dữ kiện, câu tự viết) nên chạy lại bộ nhập cũ sẽ xoá mất. Sửa: bộ nhập cũ chỉ xoá theo các nguồn của chính nó (mã trong `NGUON_THE`, `NGUON_BO_BAI_TAP`).
+- 29/11 (Opus): nhật ký các bước ghi lúc nhân viên bấm (trong yêu cầu), không ghi trong job, vì job không có người đăng nhập.

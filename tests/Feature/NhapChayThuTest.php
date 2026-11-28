@@ -9,15 +9,6 @@ use Illuminate\Support\Facades\DB;
 
 beforeEach(fn () => $this->seed());
 
-const BANG_NOI_DUNG = ['topics', 'cards', 'card_translations', 'card_examples', 'word_forms', 'grammar_chapters', 'grammar_lessons',
-    'exercise_sets', 'exercises', 'verbs', 'content_sources', 'content_imports', 'content_import_items'];
-
-/** @return array<string, int> */
-function demBangNoiDung(): array
-{
-    return array_combine(BANG_NOI_DUNG, array_map(fn ($b) => DB::table($b)->count(), BANG_NOI_DUNG));
-}
-
 /** @param array<string, mixed> $kq */
 function mucChayThu(array $kq, string $loai, string $khoa): array
 {

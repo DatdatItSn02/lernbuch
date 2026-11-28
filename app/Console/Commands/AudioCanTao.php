@@ -3,7 +3,6 @@
 namespace App\Console\Commands;
 
 use App\Support\AmThanh;
-use App\Support\NoiDung;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -29,32 +28,22 @@ class AudioCanTao extends Command
             return self::FAILURE;
         }
 
-        $daCo = DB::table('media_assets')->where('kind', AmThanh::LOAI)->where('voice', $giong)->pluck('hash')->flip();
-        $da = [];
+        $daCo = DB::table('media_assets')->where('kind', AmThanh::LOAI)->where('voice', $giong)->count();
         $tong = 0;
 
-        // Thẻ hệ thống đã xuất bản (thẻ riêng của người dùng không tạo audio ở G1)
-        $q = DB::table('cards')->where('lang', NoiDung::LANG)->where('status', 'published')->whereNull('deleted_at')->whereNull('owner_user_id')
-            ->orderBy('id')->select(['id', 'front']);
-
-        foreach ($q->lazyById(2000) as $t) {
-            $chu = AmThanh::chuCanDoc((string) $t->front);
-            $ma = AmThanh::hash($giong, $chu);
-
-            if ($chu === '' || isset($da[$ma]) || isset($daCo[$ma])) {
-                continue;
-            }
-
-            $da[$ma] = true;
+        // Thẻ hệ thống đã xuất bản, và thẻ nháp của lượt nhập đang chờ xuất bản (thẻ riêng của người dùng không tạo audio)
+        foreach (AmThanh::chuThieu($giong) as $chu) {
             // In nguyên văn: chữ có dấu < > không bị hiểu là thẻ định dạng của console
             $this->output->writeln(json_encode(['text' => $chu], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), OutputInterface::OUTPUT_RAW);
 
-            if ($gioiHan > 0 && ++$tong >= $gioiHan) {
+            $tong++;
+
+            if ($gioiHan > 0 && $tong >= $gioiHan) {
                 break;
             }
         }
 
-        fwrite(STDERR, sprintf("Giọng %s: %d chữ cần tạo, %d đã có file.\n", $giong, count($da), count($daCo)));
+        fwrite(STDERR, sprintf("Giọng %s: %d chữ cần tạo, %d đã có file.\n", $giong, $tong, $daCo));
 
         return self::SUCCESS;
     }
