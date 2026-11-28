@@ -229,24 +229,24 @@ Làm theo thứ tự. Mỗi đợt một lần đẩy. Trong lúc CI chạy thì
 
 ### Đợt 3: trang quản trị
 
-- [ ] **T6. Nhập nội dung trong quản trị.** `LuotNhaps/` (1.8).
+- [x] **T6. Nhập nội dung trong quản trị.** `LuotNhaps/` (1.8).
   - `NhapQuanTriTest` (mục 16): thiếu `content.edit` → 403 ở danh sách, trang tải, trang xem; tải file mẫu bằng `UploadedFile::fake()->createWithContent` → sang trang xem, thấy số liệu; file không phải JSON, file quá 2 MB → lỗi ở ô file, không tạo lượt có mục; `content_editor` không thấy nút Duyệt, Nhập, Xuất bản (`assertActionHidden`); `content_reviewer` đi hết Chọn mục, Duyệt, Nhập, Xuất bản, Hoàn tác bằng `callAction`; nút ẩn đúng theo trạng thái; trang xem hiện khác biệt cũ → mới của mục `update` và đã thoát HTML (thẻ có `<b>` trong nghĩa hiện như chữ); lời hỏi của Xuất bản ghi số từ thiếu audio.
-- [ ] **T7. Từ hay được tra bằng AI.** 1.9.
+- [x] **T7. Từ hay được tra bằng AI.** 1.9.
   - `TuHayTraTest`: gộp hai bản cache cùng `lemma` khác trình độ, số lần = tổng; `Essen` và `essen` là hai dòng; bản hết hạn không tính; từ đã có trong `word_forms` ghi "Đã có thẻ", không có nút; Tạo thẻ nháp: thẻ `draft`, đúng mạo từ, nghĩa, câu ví dụ, nguồn `ai_reviewed`, có nhật ký; bấm lần hai không tạo thẻ thứ hai; người học không thấy thẻ; thiếu `content.edit` → 403; lưu thẻ `published` không có chủ đề → lỗi ở ô chủ đề; cache có `response` hỏng (thiếu `lemma`) bị bỏ qua, trang không lỗi.
-- [ ] **T8. Tổng quan.** 1.10.
+- [x] **T8. Tổng quan.** 1.10.
   - `TongQuanTest` (mục 1, 5 phần Tổng quan, và việc 10 của cổng nghiệm thu): từng số ở bốn khối đúng với dữ liệu dựng sẵn (người mới sát nửa đêm giờ Việt Nam nằm đúng ngày); người chỉ có `tickets.handle` chỉ thấy khối Hỗ trợ; bộ nối trả lỗi cấu hình qua `HoiAi` → có cảnh báo 1, lượt thành công kế tiếp → hết; Azure 401 → có cảnh báo, lượt chấm được → hết; AI bật, thiếu khoá, không phải AI giả → cảnh báo 2; một lượt `blocked` hôm nay → cảnh báo 3, lượt `blocked` hôm qua (giờ Thái Bình Dương) → không; 80% trần lượt → có, 79% → không; số giây tới ngưỡng → cảnh báo 4; một job lỗi, một lượt nhập `failed` → cảnh báo 5; không cảnh báo nào thì trang không có vùng `alert`; HTML của trang không chứa khoá (đặt khoá giả rồi `assertDontSee`).
-- [ ] **Đẩy đợt 3.**
+- [x] **Đẩy đợt 3.**
 
 ### Đợt 4: sao lưu, test trình duyệt, tài liệu
 
-- [ ] **T9. Sao lưu.** 1.11.
+- [x] **T9. Sao lưu.** 1.11.
   - `SaoLuuLenhTest` (`Process::fake()`): không có migration chờ → không gọi công cụ, mã 0; có → gọi đúng một lần, dòng lệnh không chứa mật khẩu (đặt mật khẩu giả có ký tự đặc biệt), file tạm đã bị xoá kể cả khi công cụ hỏng; công cụ thoát mã khác 0 → mã 1, không để lại file `.sql` hay `.gz` dở; file ra thiếu dòng `-- Dump completed` → mã 1; thiếu cả hai công cụ → mã 1 và đúng câu báo; đang có 9 bản thì sau khi chạy còn 7 bản mới nhất; file `.gz` giải nén ra đúng nội dung; kết nối sqlite → bỏ qua, mã 0; đầu ra không có host, user, mật khẩu.
   - `python3 -m unittest deploy/test_remote.py` ở máy này trước khi đẩy.
-- [ ] **T10. Test trình duyệt và tài liệu.**
+- [x] **T10. Test trình duyệt và tài liệu.**
   - `tests/e2e/quan-tri.spec.ts`: thêm `['nhap-noi-dung', '/admin/nhap-noi-dung', null]`, `['nhap-tai-len', '/admin/nhap-noi-dung/create', null]`, `['tu-hay-tra', '/admin/tu-hay-tra', null]`. Trang `tong-quan` đã có trong danh sách: phải đạt axe ở sáng, tối, hai cỡ.
   - `tests/e2e/nhap.spec.ts` (mục 16; chỉ chạy ở dự án `may-tinh`, vì hai cỡ màn hình dùng chung database và chung khoá của file mẫu): nhân viên thử tải `import/vi-du-a1-essen.lernbuch.json`, thấy số liệu, Duyệt, Nhập, thấy "Đã nhập (nháp)" và dòng audio (chọn file bằng `setInputFiles` trên `input[type=file]` của ô tải); axe sáng và tối ở trang xem; `chupDu`; rồi Hoàn tác. Không bấm Xuất bản trong test trình duyệt: nội dung mới hiện ra sẽ làm lệch các test khác đang chạy song song; phần xuất bản đã có ở `NhapGhiTest`.
   - `docs/nhap-noi-dung.md` (mới, cho người dùng, tối đa 60 dòng): sáu bước trong trang quản trị, ai bấm được nút nào, chạy workflow `audio` ở bước 5, hoàn tác làm gì trước và sau khi xuất bản, Từ hay được tra bằng AI. `import/huong-dan-claude.md`: thêm một dòng "Chủ đề tối đa 2 tầng; `@mã` của chủ đề cha phải là một nhóm, `@mã` ở thẻ phải là chủ đề nhỏ cùng loại thẻ". README: mục Nhập nội dung và mục Sao lưu, mỗi mục 3 đến 5 dòng. `docs/huong-dan-lam-viec.md`: thêm bảng "Có thêm từ tuần 4" vào mục 4 và các bẫy mới vào mục 5.
-- [ ] **Đẩy đợt 4**, thông điệp commit có `[anh]`.
+- [x] **Đẩy đợt 4**, thông điệp commit có `[anh]`.
 
 ## 3. Mục tự kiểm và file test
 
@@ -279,3 +279,7 @@ Mỗi quyết định tự chọn ngoài file này ghi một dòng ở đây: ng
 - 29/11 (Opus): sửa động từ đã có thì chỉ thay `pres` trong bảng chia và `vi` trong nghĩa, giữ các thì và thứ tiếng khác của bộ nhập cũ; thẻ sửa thì giữ nghĩa của thứ tiếng file không có.
 - 29/11 (Opus): `BoNhapLernbuch` xoá dòng của nguồn không có quyền bán ở mọi bảng; nguồn của lượt nhập file mới được ghi "chưa rõ quyền" (chỉ dữ kiện, câu tự viết) nên chạy lại bộ nhập cũ sẽ xoá mất. Sửa: bộ nhập cũ chỉ xoá theo các nguồn của chính nó (mã trong `NGUON_THE`, `NGUON_BO_BAI_TAP`).
 - 29/11 (Opus): nhật ký các bước ghi lúc nhân viên bấm (trong yêu cầu), không ghi trong job, vì job không có người đăng nhập.
+- 29/11 (Opus): form thẻ chưa có ô chủ đề, nên thẻ nháp tạo từ Từ hay được tra không bao giờ xuất bản được. Thêm ô "Chủ đề nhỏ" (chỉ chủ đề tầng 3), bắt buộc khi trạng thái là đã xuất bản; lưu thì đếm lại cả chủ đề cũ và mới.
+- 29/11 (Opus): thứ tự "xếp sau cùng" của chương mới là `30000 + n` (cột `grammar_chapters.sort` là SMALLINT, `90000` tràn); chủ đề, bài, bộ bài tập vẫn `90000 + n` (cột INT).
+- 29/11 (Opus): khối Tổng quan vẽ cùng trang (không tải sau) để cảnh báo hiện ngay; nút xoá giá trị của ô chọn kiểu Filament được nới lên 24px trong theme admin (axe `target-size` ở trang sửa thẻ); nút xác nhận của Duyệt có nhãn riêng "Duyệt ngay".
+- 29/11 (Opus): `app:sao-luu` đổi được thư mục bằng `config('sao_luu.thu_muc')` (chỉ test dùng); sao lưu hỏng thì không in lỗi của công cụ, chỉ mã thoát.
