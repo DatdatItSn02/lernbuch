@@ -18,12 +18,13 @@ async function datAxe(page: Page, ten: string) {
     expect.soft(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`), ten).toEqual([]);
 }
 
-/** Bấm nút trên đầu trang rồi nút xác nhận trong hộp hỏi. */
+/** Bấm nút trên đầu trang rồi nút xác nhận trong hộp hỏi (nhãn nút xác nhận đặt riêng nên chỉ có một). */
 async function bam(page: Page, nut: string, xacNhan: string) {
     await page.getByRole('button', { name: nut, exact: true }).click();
-    const hop = page.getByRole('dialog');
-    await hop.getByRole('button', { name: xacNhan }).click();
-    await expect(hop).toBeHidden();
+    const nutXacNhan = page.getByRole('button', { name: xacNhan, exact: true });
+    await nutXacNhan.click();
+    await expect(nutXacNhan).toBeHidden();
+    await page.waitForLoadState('networkidle');
 }
 
 test('nhập file mẫu: chạy thử, duyệt, nhập nháp, audio, hoàn tác; trang xem đạt WCAG ở sáng và tối', async ({ page }, info) => {
