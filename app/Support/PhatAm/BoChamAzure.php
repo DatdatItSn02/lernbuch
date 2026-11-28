@@ -3,6 +3,7 @@
 namespace App\Support\PhatAm;
 
 use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
@@ -13,6 +14,9 @@ use Illuminate\Support\Facades\Log;
 final class BoChamAzure implements BoCham
 {
     public const NGON_NGU = 'de-DE';
+
+    /** Khoá cache: Azure vừa từ chối khoá hoặc vùng (trang Tổng quan cảnh báo); lượt chấm được kế tiếp thì xoá. */
+    public const DAU_LOI_CAU_HINH = 'pron:loi_cau_hinh';
 
     private const LOI_TU = ['None' => 'none', 'Mispronunciation' => 'mispronounced', 'Omission' => 'omitted', 'Insertion' => 'inserted'];
 
@@ -65,6 +69,7 @@ final class BoChamAzure implements BoCham
 
         if (in_array($r->status(), [401, 403], true)) {
             Log::warning('Azure Speech từ chối khoá hoặc vùng', ['status' => $r->status()]);
+            Cache::put(self::DAU_LOI_CAU_HINH, ['luc' => now()->getTimestamp(), 'nha' => 'azure_speech'], 86400);
 
             return KetQuaCham::loi('config', true, $ms());
         }
@@ -74,6 +79,8 @@ final class BoChamAzure implements BoCham
         if ($r->failed() || ! is_array($j)) {
             return KetQuaCham::loi('http', true, $ms());
         }
+
+        Cache::forget(self::DAU_LOI_CAU_HINH);
 
         return self::docTraLoi($j)->voiMs($ms());
     }

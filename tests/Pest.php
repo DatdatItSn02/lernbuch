@@ -224,7 +224,6 @@ function fileMauNhap(?Closure $sua = null): stdClass
     return $d;
 }
 
-
 /** Tải file mẫu (đã sửa bằng $sua) lên như một nhân viên duyệt nội dung (có đủ content.edit, review, publish). */
 function luotMau(?Closure $sua = null, ?User $nguoi = null): ContentImport
 {
@@ -239,12 +238,14 @@ function nhapLuot(ContentImport $luot, User $nguoi, bool $xuatBan = true): Conte
 {
     LuotNhap::duyet($luot, $nguoi);
     LuotNhap::nhap($luot->refresh(), $nguoi);
+    expect($luot->refresh()->status)->not->toBe('failed', 'bước nhập hỏng: '.json_encode($luot->errors, JSON_UNESCAPED_UNICODE));
 
     if ($xuatBan) {
-        LuotNhap::xuatBan($luot->refresh(), $nguoi);
+        LuotNhap::xuatBan($luot, $nguoi);
+        expect($luot->refresh()->status)->not->toBe('failed', 'bước xuất bản hỏng: '.json_encode($luot->errors, JSON_UNESCAPED_UNICODE));
     }
 
-    return $luot->refresh();
+    return $luot;
 }
 
 /** Các bảng nội dung mà lượt nhập có thể đụng tới (đếm trước và sau). */

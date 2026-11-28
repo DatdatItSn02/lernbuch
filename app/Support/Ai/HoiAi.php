@@ -25,6 +25,9 @@ final class HoiAi
 
     public const TRICH_TOI_DA = 500;
 
+    /** Khoá cache ghi lần cuối nhà cung cấp báo lỗi cấu hình (khoá sai, thiếu khoá, sai model): trang Tổng quan cảnh báo. */
+    public const DAU_LOI_CAU_HINH = 'ai:loi_cau_hinh';
+
     private const LOI_BO_NOI = [
         LoiBoNoi::TAM_THOI => ['ai_loi_tam_thoi', 503],
         LoiBoNoi::CAU_HINH => ['ai_loi_cau_hinh', 503],
@@ -105,7 +108,13 @@ final class HoiAi
 
                 try {
                     $tl = self::goi(ChonBoNoi::boNoi(), $yc);
+                    // Nhà cung cấp trả lời được: cảnh báo lỗi cấu hình ở trang Tổng quan (nếu có) hết hiệu lực
+                    Cache::forget(self::DAU_LOI_CAU_HINH);
                 } catch (LoiBoNoi $e) {
+                    if ($e->loai === LoiBoNoi::CAU_HINH) {
+                        Cache::put(self::DAU_LOI_CAU_HINH, ['luc' => now()->getTimestamp(), 'nha' => ChonBoNoi::ten()], 86400);
+                    }
+
                     $ghi('error', $coSo + ['latency_ms' => now()->getTimestampMs() - $batDau]);
                     [$ma, $http] = self::LOI_BO_NOI[$e->loai] ?? self::LOI_BO_NOI[LoiBoNoi::TAM_THOI];
 

@@ -68,6 +68,10 @@ class EditThe extends EditRecord
             $this->luuCau($record, $cau);
             $record->tinhChuTim();
             Topic::demLaiThe($chuDeTruoc);
+
+            if ($record->topic_id !== $chuDeTruoc) {
+                Topic::demLaiThe($record->topic_id);
+            }
         });
 
         return $record;

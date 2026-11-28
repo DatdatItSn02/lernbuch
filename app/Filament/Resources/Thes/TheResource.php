@@ -15,6 +15,7 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
@@ -85,6 +86,12 @@ class TheResource extends Resource
                 TextInput::make('pos')->label('Loại từ')->maxLength(16)->datalist(['noun', 'verb', 'adj', 'adv', 'prep', 'pron', 'conj', 'num', 'phrase', 'sentence', 'other']),
                 TextInput::make('forms')->label('Dạng (số nhiều, dạng chia)')->maxLength(255)->columnSpan(2),
                 Select::make('source_id')->label('Nguồn')->relationship('source', 'name')->searchable()->preload(),
+                // Thẻ chỉ hiện với người học khi có chủ đề nhỏ (vd thẻ nháp tạo từ Từ hay được tra bằng AI chưa có chủ đề)
+                Select::make('topic_id')->label('Chủ đề nhỏ')
+                    ->relationship('topic', 'name_vi', fn (Builder $query) => $query->where('depth', 3)->whereNull('deleted_at')->orderBy('name_vi'))
+                    ->searchable()->columnSpan(2)
+                    ->required(fn (Get $get) => $get('status') === 'published')
+                    ->validationMessages(['required' => 'Thẻ đã xuất bản phải có chủ đề nhỏ.']),
                 Select::make('level')->label('Cấp')->options(QuyenNoiDung::CAP)->placeholder('Chưa xếp cấp'),
                 Select::make('level_min')->label('Cấp thấp nhất')->options(QuyenNoiDung::CAP)->placeholder('—'),
                 Select::make('level_max')->label('Cấp cao nhất')->options(QuyenNoiDung::CAP)->placeholder('—'),
