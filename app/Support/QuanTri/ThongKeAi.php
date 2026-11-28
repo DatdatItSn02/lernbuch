@@ -4,6 +4,7 @@ namespace App\Support\QuanTri;
 
 use App\Support\Ai\CaiDatAi;
 use App\Support\Ai\TranAi;
+use App\Support\PhatAm\HanMucPhatAm;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 
@@ -38,18 +39,21 @@ final class ThongKeAi
             ->values()->all();
     }
 
-    /** @return array{luot: int, tran_luot: int, chi_phi_micro: int, tran_chi_phi_usd: float} lượt tới nhà cung cấp và chi phí hôm nay so với trần */
+    /** @return array{luot: int, tran_luot: int, chi_phi_micro: int, tran_chi_phi_usd: float, phat_am_luot: int, phat_am_phut_thang: float} lượt tới nhà cung cấp và chi phí hôm nay so với trần; chấm phát âm hôm nay và trong tháng */
     public static function homNay(): array
     {
         $cd = CaiDatAi::tatCa();
         $dau = CarbonImmutable::now(TranAi::MUI_GIO_NGAY)->startOfDay()->getTimestamp();
-        $q = fn () => DB::table('ai_requests')->where('created_at', '>=', $dau)->where('cache_hit', 0)->whereIn('status', ['ok', 'error']);
+        // Chấm phát âm không tính vào trần của Gemini (như TranAi), đếm riêng
+        $q = fn () => DB::table('ai_requests')->where('created_at', '>=', $dau)->where('cache_hit', 0)->whereIn('status', ['ok', 'error'])->where('kind', '<>', 'pron');
 
         return [
             'luot' => $q()->count(),
             'tran_luot' => (int) $cd['rpd_cap'],
             'chi_phi_micro' => (int) $q()->sum('cost_micro_usd'),
             'tran_chi_phi_usd' => (float) $cd['daily_spend_cap_usd'],
+            'phat_am_luot' => DB::table('pronunciation_attempts')->where('created_at', '>=', $dau)->count(),
+            'phat_am_phut_thang' => round(HanMucPhatAm::giayThangNay() / 60, 1),
         ];
     }
 

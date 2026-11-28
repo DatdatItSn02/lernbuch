@@ -5,6 +5,9 @@ namespace App\Filament\Pages;
 use App\Support\Ai\BoNoi\ChonBoNoi;
 use App\Support\Ai\CaiDatAi;
 use App\Support\NhatKy;
+use App\Support\PhatAm\CaiDatPhatAm;
+use App\Support\PhatAm\ChonBoCham;
+use App\Support\PhatAm\HanMucPhatAm;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
@@ -47,6 +50,14 @@ class TrangCaiDatAi extends Page
 
     public const TEN_BO_NOI = ['fake' => 'AI giả (máy dev, test)', 'gemini' => 'Gemini', 'openai_compatible' => 'Dịch vụ kiểu OpenAI'];
 
+    public const CACH_CHAM = ['azure' => 'Azure', 'browser' => 'Chỉ trình duyệt', 'off' => 'Tắt'];
+
+    /** Ô của mục Chấm phát âm trong form → khoá của CaiDatPhatAm. */
+    private const O_PHAT_AM = [
+        'pron_provider' => 'provider', 'pron_max_seconds' => 'max_seconds', 'pron_trial_daily_cap' => 'trial_daily_cap',
+        'pron_monthly_free_seconds' => 'monthly_free_seconds', 'pron_switch_at_seconds' => 'switch_at_seconds',
+    ];
+
     /** @var array<string, mixed>|null */
     public ?array $data = [];
 
@@ -58,10 +69,12 @@ class TrangCaiDatAi extends Page
     public function mount(): void
     {
         $cd = CaiDatAi::tatCa();
+        $pa = CaiDatPhatAm::tatCa();
         $this->form->fill([
             ...$cd,
             'price_in' => $cd['price_usd_per_mtok']['in'],
             'price_out' => $cd['price_usd_per_mtok']['out'],
+            ...array_map(fn (string $k) => $pa[$k], self::O_PHAT_AM),
         ]);
     }
 
@@ -95,6 +108,20 @@ class TrangCaiDatAi extends Page
                     $nguyen('trial_daily_cap', 'Hạn mức giai đoạn thử (lượt mỗi người mỗi ngày)', 0, 500),
                     $so('price_in', 'Giá vào (USD cho 1 triệu token)', 0, 1000),
                     $so('price_out', 'Giá ra (USD cho 1 triệu token)', 0, 1000),
+                ]),
+            Section::make('Chấm phát âm')
+                ->description('Azure chấm điểm phát âm. Thiếu khoá Azure, hoặc tháng này đã dùng tới ngưỡng, thì tự chuyển sang bản dự phòng: trình duyệt nhận giọng, không có điểm số. Gói F0 của Azure miễn phí 5 giờ (18.000 giây) mỗi tháng.')
+                ->columns(2)
+                ->schema([
+                    Select::make('pron_provider')->label('Cách chấm')->options(self::CACH_CHAM)->required()->native(),
+                    $nguyen('pron_max_seconds', 'Số giây ghi âm tối đa', 5, CaiDatPhatAm::GIAY_TOI_DA),
+                    $nguyen('pron_trial_daily_cap', 'Hạn mức giai đoạn thử (lượt mỗi người mỗi ngày)', 0, 200),
+                    $nguyen('pron_monthly_free_seconds', 'Giây miễn phí mỗi tháng', 0, 360000),
+                    $nguyen('pron_switch_at_seconds', 'Tới số giây này thì chuyển sang bản dự phòng', 0, 360000)->lte('pron_monthly_free_seconds'),
+                    TextEntry::make('khoa_azure')->label('Khoá Azure')->state(fn () => ChonBoCham::coKhoa() ? 'Đã có' : 'Chưa có'),
+                    TextEntry::make('giay_thang')->label('Tháng này đã dùng')
+                        ->state(fn () => number_format(HanMucPhatAm::giayThangNay() / 60, 1, ',', '.').' phút trên '
+                            .number_format(CaiDatPhatAm::tatCa()['monthly_free_seconds'] / 60, 0, ',', '.').' phút miễn phí'),
                 ]),
             Section::make('Đang chạy')
                 ->columns(3)
@@ -138,6 +165,19 @@ class TrangCaiDatAi extends Page
             'trial_daily_cap' => (int) $d['trial_daily_cap'],
             'price_usd_per_mtok' => ['in' => self::so($d['price_in']), 'out' => self::so($d['price_out'])],
         ], $nguoi !== null ? (int) $nguoi : null);
+        $truocPa = CaiDatPhatAm::tatCa();
+        CaiDatPhatAm::luu(array_combine(array_values(self::O_PHAT_AM), array_map(
+            fn (string $o) => $o === 'pron_provider' ? (string) $d[$o] : (int) $d[$o],
+            array_keys(self::O_PHAT_AM),
+        )), $nguoi !== null ? (int) $nguoi : null);
+        $sauPa = CaiDatPhatAm::tatCa();
+
+        if ($sauPa !== $truocPa) {
+            $doiPa = array_keys(array_filter($sauPa, fn ($v, $k) => $v !== $truocPa[$k], ARRAY_FILTER_USE_BOTH));
+            $ten = array_map(fn ($k) => 'pron.'.$k, $doiPa);
+            NhatKy::ghi('phat_am.cai_dat', null, array_combine($ten, array_map(fn ($k) => $truocPa[$k], $doiPa)), array_combine($ten, array_map(fn ($k) => $sauPa[$k], $doiPa)));
+        }
+
         $sau = CaiDatAi::tatCa();
         $doi = array_keys(array_filter($sau, fn ($v, $k) => $v !== $truoc[$k], ARRAY_FILTER_USE_BOTH));
 

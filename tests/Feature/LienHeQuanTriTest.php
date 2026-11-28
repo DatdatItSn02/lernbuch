@@ -4,6 +4,7 @@ use App\Filament\Resources\HoTros\Pages\ListHoTros;
 use App\Filament\Resources\HoTros\Pages\ViewHoTro;
 use App\Models\SupportTicket;
 use App\Models\User;
+use App\Support\HoTro\LienHe;
 use App\Notifications\TraLoiHoTro;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
@@ -14,8 +15,8 @@ use Livewire\Livewire;
 beforeEach(function () {
     $this->seed();
     $this->nguoiHoc = User::factory()->create(['email' => 'hoc-vien@example.com']);
-    $this->actingAs($this->nguoiHoc);
-    $this->id = $this->postJson('/api/v1/lien-he', ['subject' => 'Quên cách đổi mật khẩu', 'category' => 'account', 'body' => 'Đổi mật khẩu ở đâu?'])->json('data.id');
+    // Tạo thẳng, không qua API: gọi API làm guard mặc định thành sanctum, actingAs sau đó không đổi người của guard web (nhật ký đọc guard web)
+    $this->id = LienHe::gui($this->nguoiHoc, ['subject' => 'Quên cách đổi mật khẩu', 'category' => 'account', 'body' => 'Đổi mật khẩu ở đâu?'])->id;
 });
 
 it('thiếu tickets.handle thì 403; support và admin vào được', function () {
@@ -23,7 +24,7 @@ it('thiếu tickets.handle thì 403; support và admin vào được', function 
         $this->actingAs(User::factory()->create())->get($trang)->assertForbidden();
         $this->actingAs(nhanVien('content_editor'))->get($trang)->assertForbidden();
         $this->actingAs(nhanVien('support'))->get($trang)->assertOk();
-        $this->actingAs(nhanVien('admin'))->get($trang)->assertOk()->assertSee('Đổi mật khẩu ở đâu?');
+        $this->actingAs(nhanVien('admin'))->get($trang)->assertOk()->assertSee($trang === '/admin/ho-tro' ? 'Quên cách đổi mật khẩu' : 'Đổi mật khẩu ở đâu?');
     }
 });
 

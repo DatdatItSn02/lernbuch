@@ -20,6 +20,7 @@
                 <dd style="font-size: 1.5rem; font-weight: 700">{{ ThongKeAi::usd($homNay['chi_phi_micro']) }} / {{ number_format($homNay['tran_chi_phi_usd'], 2, ',', '.') }}</dd>
             </div>
         </dl>
+        <p style="margin-top: .5rem">Chấm phát âm hôm nay: {{ $so($homNay['phat_am_luot']) }} lượt · tháng này: {{ number_format($homNay['phat_am_phut_thang'], 1, ',', '.') }} phút</p>
     </section>
 
     <section aria-labelledby="tk-ngay" tabindex="0" style="overflow-x: auto">

@@ -62,6 +62,15 @@ Web chạy ở `127.0.0.1:8001`, không dùng `localhost:8000` để không trù
 - Deploy điền `GEMINI_API_KEY` vào `.env` của máy chủ từ secret cùng tên (như `MAIL_PASSWORD`); thiếu secret thì để trống.
 - Đổi nhà cung cấp AI hoặc chuyển Gemini sang bậc trả tiền thì phải sửa lời đồng ý trong app (`resources/js/app/i18n/vi.ts`, nhóm `ai.dongY`) và tăng `DongYAi::PHIEN_BAN` cùng `PHIEN_BAN_DONG_Y` trong `resources/js/app/lib/ai.ts`: mọi người phải đồng ý lại.
 
+## Chấm phát âm (G2 tuần 3)
+
+- Người học bấm micro ở thẻ từ hoặc câu ví dụ; trình duyệt ghi WAV 16 kHz mono 16-bit (tối đa `pron.max_seconds` giây, trần 30) rồi gửi `POST /api/v1/ai/phat-am`. Máy chủ kiểm WAV (`app/Support/PhatAm/Wav.php`), lấy câu mẫu từ database (không tin câu do trình duyệt gửi), gọi Azure Pronunciation Assessment (REST, `de-DE`), trả điểm tổng, chính xác, trôi chảy, đầy đủ và điểm từng từ.
+- Ghi âm không lưu ở đâu cả: chỉ lưu điểm (`pronunciation_attempts`) và một dòng `ai_requests` (kind `pron`, cột `audio_ms`).
+- Ba chế độ (`app/Support/PhatAm/CheDoPhatAm.php`): `azure`; `browser` (trình duyệt tự nhận giọng, máy chủ so chữ qua `POST /api/v1/ai/phat-am/du-phong`, không tốn hạn mức); `off`. Tự sang `browser` khi chưa có khoá hoặc số giây đã dùng trong tháng (giờ UTC) chạm ngưỡng chuyển.
+- Biến môi trường: `PRON_DRIVER` (`fake` là bộ chấm giả cho test), `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION` (hoặc `AZURE_SPEECH_ENDPOINT`). Deploy điền hai biến Azure từ GitHub Secrets cùng tên; thiếu thì để trống.
+- Trang Cài đặt AI có mục Chấm phát âm: cách chấm, số giây tối đa, lượt thử mỗi ngày, số giây miễn phí mỗi tháng (bậc F0: 5 giờ = 18000 giây), ngưỡng chuyển sang dự phòng. Trang không bao giờ hiện khoá, chỉ báo đã có hay chưa. Thống kê AI có dòng lượt chấm hôm nay và số phút tháng này.
+- Thử Azure thật: workflow `phat-am-thu` (đẩy nhánh `phat-am/thu`) sinh 8 file WAV bằng Piper và ffmpeg rồi chạy `php artisan app:phat-am-thu`; kết quả ở nhánh `ci-results`, thư mục `phat-am-thu/`.
+
 ## Quy ước database
 
 Không khoá ngoại; thời gian lưu Unix timestamp (INT), trừ 10 bảng của Laravel; bảng có trang quản lý đủ cột `created_*`, `updated_*`, `deleted_*`. Đổi cấu trúc bằng migration mới, mỗi lần deploy chỉ thêm, không xoá cột.

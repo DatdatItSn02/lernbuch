@@ -1,0 +1,77 @@
+name: phat-am-thu
+# Thử Azure chấm phát âm thật (G2 tuần 3, mục tự kiểm 13): Piper (giọng de_DE-thorsten-medium) và ffmpeg tạo 8 file WAV
+# 16 kHz một kênh (tools/audio/tao_wav_thu.py), rồi php artisan app:phat-am-thu gọi thẳng Azure với secret AZURE_SPEECH_KEY
+# và AZURE_SPEECH_REGION. Kết quả ghi vào nhánh ci-results, thư mục phat-am-thu/: ket-qua.md để đọc, ket-qua.json nguyên văn.
+# Tám lượt tốn khoảng 1 phút trong 5 giờ miễn phí mỗi tháng của Azure: chạy tối đa 2 lần mỗi ngày.
+# Chạy: Actions → phat-am-thu → Run workflow (khi workflow đã ở main), hoặc đẩy nhánh phat-am/thu.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['phat-am/thu']
+
+permissions:
+  contents: write   # chỉ để ghi kết quả vào nhánh ci-results
+
+concurrency:
+  group: phat-am-thu
+  cancel-in-progress: false
+
+jobs:
+  phat-am-thu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      APP_ENV: testing
+      GIONG: de_DE-thorsten-medium
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, intl, pdo_mysql, zip, bcmath
+          tools: composer:v2
+          coverage: none
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/composer
+          key: composer-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-
+      - name: Cài PHP, Piper và ffmpeg
+        run: |
+          set -eo pipefail
+          { composer install --no-interaction --prefer-dist --no-progress
+            cp .env.example .env
+            php artisan key:generate --force -n
+            pip install --quiet "piper-tts>=1.2,<2"
+            python3 -c "import importlib.metadata as m; print('piper-tts', m.version('piper-tts'))"
+            command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+            ffmpeg -hide_banner -version | head -1; } 2>&1 | tee /tmp/phat-am-thu.log
+      - name: Tạo 8 file WAV
+        run: |
+          set -eo pipefail
+          mkdir -p /tmp/model
+          read -r onnx cau_hinh < <(python3 -c "import sys; sys.path.insert(0, 'tools/audio'); import giong; print(*giong.dia_chi_model(sys.argv[1]))" "$GIONG")
+          curl -fsSL --retry 3 -o "/tmp/model/$GIONG.onnx" "$onnx"
+          curl -fsSL --retry 3 -o "/tmp/model/$GIONG.onnx.json" "$cau_hinh"
+          python3 tools/audio/tao_wav_thu.py --model "/tmp/model/$GIONG.onnx" --ra /tmp/phat-am-vao 2>&1 | tee -a /tmp/phat-am-thu.log
+          for f in /tmp/phat-am-vao/*.wav; do
+            printf '%s %ss\n' "$(basename "$f")" "$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")"
+          done 2>&1 | tee -a /tmp/phat-am-thu.log
+      - name: Gửi 8 file tới Azure
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        run: |
+          set -o pipefail
+          mkdir -p /tmp/phat-am-thu
+          php artisan app:phat-am-thu --vao=/tmp/phat-am-vao --ra=/tmp/phat-am-thu -n 2>&1 | tee -a /tmp/phat-am-thu.log
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_FILES: /tmp/phat-am-thu
+          REPORT_FILES_TO: phat-am-thu
+        run: bash .github/scripts/report.sh phat-am-thu "${{ job.status }}" /tmp/phat-am-thu.log

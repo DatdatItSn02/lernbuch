@@ -37,11 +37,20 @@ class EnvProductionTest(unittest.TestCase):
         self.assertNotIn('__MAIL_PASSWORD__', out)
         self.assertIn('GEMINI_API_KEY=__GEMINI_API_KEY__', mau)
         self.assertNotIn('__GEMINI_API_KEY__', env_production.render(mau, {}))
+        self.assertIn('AZURE_SPEECH_KEY=__AZURE_SPEECH_KEY__', mau)
+        self.assertIn('AZURE_SPEECH_REGION=__AZURE_SPEECH_REGION__', mau)
+        self.assertNotIn('__AZURE_SPEECH_', env_production.render(mau, {}))
 
     def test_khoa_gemini_boc_nhay_thieu_thi_de_trong(self):
         mau = 'GEMINI_API_KEY=__GEMINI_API_KEY__\n'
         self.assertEqual(env_production.render(mau, {'GEMINI_API_KEY': 'AIza#x$y'}), "GEMINI_API_KEY='AIza#x$y'\n")
         self.assertEqual(env_production.render(mau, {}), 'GEMINI_API_KEY=\n')
+
+    def test_khoa_azure_boc_nhay_thieu_thi_de_trong(self):
+        mau = 'AZURE_SPEECH_KEY=__AZURE_SPEECH_KEY__\nAZURE_SPEECH_REGION=__AZURE_SPEECH_REGION__\n'
+        ra = env_production.render(mau, {'AZURE_SPEECH_KEY': "a#b$c'd", 'AZURE_SPEECH_REGION': 'westeurope'})
+        self.assertEqual(ra, 'AZURE_SPEECH_KEY="a#b\\$c\'d"\nAZURE_SPEECH_REGION=\'westeurope\'\n')
+        self.assertEqual(env_production.render(mau, {}), 'AZURE_SPEECH_KEY=\nAZURE_SPEECH_REGION=\n')
 
 
 if __name__ == '__main__':

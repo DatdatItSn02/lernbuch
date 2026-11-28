@@ -85,8 +85,8 @@ final class TroGiup
         $sach = [];
 
         foreach ($cau as $c) {
-            $q = trim((string) ($c['q'] ?? ''));
-            $a = trim((string) ($c['a'] ?? ''));
+            $q = trim($c['q']);
+            $a = trim($c['a']);
 
             if ($q === '' || $a === '' || mb_strlen($q) > self::HOI_TOI_DA || mb_strlen($a) > self::DAP_TOI_DA) {
                 throw new InvalidArgumentException('Mỗi câu cần có câu hỏi (tối đa 200 ký tự) và trả lời (tối đa 1.500 ký tự).');

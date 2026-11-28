@@ -3,6 +3,7 @@
 use App\Filament\Pages\TrangThongKeAi;
 use App\Support\QuanTri\ThongKeAi;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Facades\DB;
 use Livewire\Livewire;
 
 // Mục tự kiểm 17 (phần Thống kê AI): ngày theo giờ Thái Bình Dương, đúng từng cột.
@@ -46,7 +47,25 @@ it('theo loại 7 ngày; hôm nay so với trần chỉ đếm lượt tới nh�
     expect(ThongKeAi::theoLoai())->toBe([
         ['kind' => 'translate', 'luot' => 2, 'cache' => 0, 'loi' => 0, 'chi_phi_micro' => 2000],
         ['kind' => 'word', 'luot' => 2, 'cache' => 1, 'loi' => 0, 'chi_phi_micro' => 0],
-    ])->and(ThongKeAi::homNay())->toBe(['luot' => 2, 'tran_luot' => 500, 'chi_phi_micro' => 2000, 'tran_chi_phi_usd' => 20.0]);
+    ])->and(ThongKeAi::homNay())->toBe(['luot' => 2, 'tran_luot' => 500, 'chi_phi_micro' => 2000, 'tran_chi_phi_usd' => 20.0, 'phat_am_luot' => 0, 'phat_am_phut_thang' => 0.0]);
+});
+
+it('chấm phát âm không tính vào lượt của Gemini; đếm riêng lượt hôm nay và phút Azure trong tháng (giờ UTC)', function () {
+    $hoc = nguoiHocAi();
+    dongAi($hoc, 1, ['kind' => 'word', 'created_at' => lucLA('2026-11-28 08:00:00')]);
+    dongAi($hoc, 2, ['kind' => 'pron', 'provider' => 'azure_speech', 'created_at' => lucLA('2026-11-28 08:00:00')]);
+    $lan = fn (string $luc, string $ben, ?int $ms) => DB::table('pronunciation_attempts')->insert([
+        'user_id' => $hoc->id, 'reference_text' => 'das Brot', 'provider' => $ben, 'status' => 'ok', 'audio_ms' => $ms, 'created_at' => lucLA($luc),
+    ]);
+    $lan('2026-11-28 08:00:00', 'azure', 60000);
+    $lan('2026-11-28 09:00:00', 'browser', null);
+    $lan('2026-11-27 23:00:00', 'azure', 30000);
+    $lan('2026-10-31 10:00:00', 'azure', 600000);
+
+    expect(ThongKeAi::homNay())->toMatchArray(['luot' => 1, 'phat_am_luot' => 2, 'phat_am_phut_thang' => 1.5]);
+
+    $this->actingAs(nhanVien('admin'));
+    Livewire::test(TrangThongKeAi::class)->assertSee('Chấm phát âm hôm nay: 2 lượt · tháng này: 1,5 phút');
 });
 
 it('trang mở được khi chưa có lượt nào và khi có số liệu', function () {

@@ -275,13 +275,13 @@ Làm theo thứ tự. Mỗi đợt một lần đẩy. Trong lúc CI chạy thì
   - `TroGiupTest`: database mới có `faq.vi` với 12 câu; chạy lại migration không nhân đôi, không ghi đè bản đã sửa; ngôn ngữ khác lùi về `faq.vi`; trang nháp → 404; thiếu `content.edit` → 403; lưu 0 câu hoặc 41 câu báo lỗi; lưu đúng thì API trả bản mới, có nhật ký.
 - [x] **T7. Đã đọc.** `NguPhapController::daDoc`, `meta.read`, `read` (1.10).
   - `NguPhapDaDocTest`: đánh dấu, bỏ đánh dấu, đánh dấu hai lần vẫn một dòng và giữ `read_at` cũ; người A không thấy dấu của người B; bài không có → 404; `read` không phải boolean → 422; khách xem thử không ghi.
-- [ ] **Đẩy đợt 2.**
+- [x] **Đẩy đợt 2.**
 
 ### Đợt 3: quản trị phát âm, khoá, thử với Azure thật
 
-- [ ] **T8. Cài đặt và khoá.** Mục "Chấm phát âm" của `TrangCaiDatAi`, dòng mới ở `TrangThongKeAi`, hai khoá Azure trong deploy (1.11). README: thêm mục chấm phát âm (hai secret, workflow `phat-am-thu`, cách tắt).
+- [x] **T8. Cài đặt và khoá.** Mục "Chấm phát âm" của `TrangCaiDatAi`, dòng mới ở `TrangThongKeAi`, hai khoá Azure trong deploy (1.11). README: thêm mục chấm phát âm (hai secret, workflow `phat-am-thu`, cách tắt).
   - `PhatAmCaiDatTest`: lưu từng ô, giá trị ngoài khoảng báo lỗi đúng ô, ngưỡng lớn hơn giây miễn phí báo lỗi; trang không bao giờ chứa giá trị khoá; đổi sang "Tắt" thì `GET /toi` trả `mode = off` và API trả 503; có nhật ký. Thêm ca vào `test_env_production.py`.
-- [ ] **T9. `app:phat-am-thu` và workflow.** Theo 1.12. File mẫu: `AiThu.php`, `AiThuLenhTest.php`, `ai-thu.yml`, `audio.yml`.
+- [x] **T9. `app:phat-am-thu` và workflow.** Theo 1.12. File mẫu: `AiThu.php`, `AiThuLenhTest.php`, `ai-thu.yml`, `audio.yml`.
   - `PhatAmThuLenhTest` (`Http::fake`): gửi đúng 8 lượt; thiếu khoá → mã 2, 0 lượt; production → mã 2; một lượt 500 → mã 1; bốn câu kết luận ra đúng **có**/**không** theo dữ liệu giả; khoá không có trong hai file kết quả.
 - [ ] **Đẩy đợt 3.** Rồi đẩy nhánh `phat-am/thu` một lần: có secret thì đọc `phat-am-thu/ket-qua.md` trên `ci-results` và ghi bốn kết luận vào mục 5; chưa có secret thì ghi là đang chờ khoá. Tên trường của Azure khác với 1.4 thì sửa `BoChamAzure` và mẫu trong `azure-phat-am.json` cho khớp.
 

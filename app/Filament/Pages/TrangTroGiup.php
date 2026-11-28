@@ -85,12 +85,13 @@ class TrangTroGiup extends Page
     {
         abort_unless(static::canAccess(), 403);
 
-        /** @var array{cau: array<array{q: string, a: string}>} $data */
+        /** @var array{cau?: array<mixed>} $data */
         $data = $this->form->getState();
+        $cau = array_map(fn ($c) => ['q' => is_array($c) ? (string) ($c['q'] ?? '') : '', 'a' => is_array($c) ? (string) ($c['a'] ?? '') : ''], array_values($data['cau'] ?? []));
         $nguoi = auth()->id();
 
         try {
-            TroGiup::luu(array_values($data['cau']), $nguoi !== null ? (int) $nguoi : null);
+            TroGiup::luu($cau, $nguoi !== null ? (int) $nguoi : null);
         } catch (InvalidArgumentException $e) {
             Notification::make()->danger()->title($e->getMessage())->send();
 
