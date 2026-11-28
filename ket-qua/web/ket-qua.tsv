@@ -598,7 +598,7 @@ dat	playwright	dien-thoai	tests/e2e/pwa.spec.ts	màn mới của PWA ở giao di
 dat	playwright	may-tinh	tests/e2e/quan-tri.spec.ts	trang quản trị (sáng): không lỗi, không tràn ngang, đạt WCAG 2.2 AA
 dat	playwright	dien-thoai	tests/e2e/quan-tri.spec.ts	trang quản trị (sáng): không lỗi, không tràn ngang, đạt WCAG 2.2 AA
 dat	playwright	may-tinh	tests/e2e/quan-tri.spec.ts	trang quản trị (tối): không lỗi, không tràn ngang, đạt WCAG 2.2 AA
-dat	playwright	dien-thoai	tests/e2e/quan-tri.spec.ts	trang quản trị (tối): không lỗi, không tràn ngang, đạt WCAG 2.2 AA
+hong	playwright	dien-thoai	tests/e2e/quan-tri.spec.ts	trang quản trị (tối): không lỗi, không tràn ngang, đạt WCAG 2.2 AA
 dat	playwright	may-tinh	tests/e2e/tai-khoan-app.spec.ts	Cài đặt có phần tài khoản từ API: email, máy này; chọn mục tiêu thì gửi lên tài khoản
 dat	playwright	dien-thoai	tests/e2e/tai-khoan-app.spec.ts	Cài đặt có phần tài khoản từ API: email, máy này; chọn mục tiêu thì gửi lên tài khoản
 dat	playwright	may-tinh	tests/e2e/tai-khoan-app.spec.ts	API trả 401 khi không có phiên đăng nhập, không lộ dữ liệu
