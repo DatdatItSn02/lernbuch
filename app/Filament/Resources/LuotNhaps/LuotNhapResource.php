@@ -71,7 +71,6 @@ class LuotNhapResource extends Resource
         return false;
     }
 
-    /** @return Builder<ContentImport> */
     public static function getEloquentQuery(): Builder
     {
         return parent::getEloquentQuery()->where('kind', LuotNhap::KIEU);

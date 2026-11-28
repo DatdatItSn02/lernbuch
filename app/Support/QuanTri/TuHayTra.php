@@ -97,7 +97,7 @@ final class TuHayTra
         $cap = AnhXa::CAP[(string) ($kq['level'] ?? '')] ?? null;
         $bay = now()->getTimestamp();
 
-        $the = DB::transaction(function () use ($khoa, $front, $gioi, $pos, $forms, $nghia, $cap, $kq, $hash, $nguoi, $bay, $lemma) {
+        $the = DB::transaction(function () use ($khoa, $front, $gioi, $pos, $forms, $nghia, $cap, $kq, $hash, $nguoi, $bay) {
             $id = (int) DB::table('cards')->insertGetId([
                 'lang' => NoiDung::LANG, 'collection' => 'vocab', 'card_key' => $khoa, 'owner_user_id' => null, 'topic_id' => null, 'front' => $front,
                 'article' => $gioi !== null ? self::MAO_TU[$gioi] : null, 'gender' => $gioi, 'pos' => $pos, 'forms' => $forms, 'level' => $cap,

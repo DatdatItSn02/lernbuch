@@ -37,6 +37,8 @@ class DungLuong extends Command
             $this->line('Nội dung: không đếm được');
         }
 
+        $this->line(SaoLuu::tomTat());
+
         return self::SUCCESS;
     }
 

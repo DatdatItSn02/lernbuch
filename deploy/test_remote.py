@@ -14,9 +14,10 @@ HERE = Path(__file__).resolve().parent
 
 PHP_GIA = """#!/usr/bin/env bash
 # php giả: ghi lại lệnh, cho migrate hỏng khi có biến MIGRATE_HONG, seed hỏng khi có SEED_HONG,
-# không đo được database khi có DUNG_LUONG_HONG
+# sao lưu hỏng khi có SAO_LUU_HONG, không đo được database khi có DUNG_LUONG_HONG
 echo "$*" >> "$HOME/php.log"
 case "$*" in
+  *"app:sao-luu"*) [ -n "${SAO_LUU_HONG:-}" ] && { echo "✘ Máy chủ không có mariadb-dump hay mysqldump"; exit 1; } ;;
   *"migrate"*) [ -n "${MIGRATE_HONG:-}" ] && { echo "migrate hỏng"; exit 1; } ;;
   *"db:seed"*) [ -n "${SEED_HONG:-}" ] && { echo "seed hỏng"; exit 1; } ;;
   *"app:dung-luong"*) [ -n "${DUNG_LUONG_HONG:-}" ] && { echo "Database: không đo được"; exit 1; }
@@ -136,6 +137,9 @@ class RemoteScriptsTest(unittest.TestCase):
         lenh = (self.home / "php.log").read_text().splitlines()
         self.assertIn("artisan db:seed --force -n", lenh)
         self.assertEqual(lenh.index("artisan db:seed --force -n"), lenh.index("artisan migrate --force -n") + 1)
+        # Sao lưu (khi có migration mới) đứng ngay trước migrate, mang tên bản
+        sao_luu = f"artisan app:sao-luu --neu-co-migration --ten={name} -n"
+        self.assertEqual(lenh.index(sao_luu) + 1, lenh.index("artisan migrate --force -n"))
 
     def test_deploy_khong_do_duoc_database_van_xong(self):
         self.ban("20260101000000-aaaaaaa", tot=True)
@@ -170,6 +174,19 @@ class RemoteScriptsTest(unittest.TestCase):
         self.assertIn("giữ nguyên bản đang chạy: 20260101000000-aaaaaaa", r.stdout)
         self.assertEqual(self.current(), "20260101000000-aaaaaaa")
         self.assertFalse((self.app / "releases" / name).exists())
+
+    def test_deploy_sao_luu_hong_thi_khong_migrate_giu_ban_dang_chay(self):
+        self.ban("20260101000000-aaaaaaa", tot=True)
+        self.dat_current("20260101000000-aaaaaaa")
+        name = "20260102000000-bbbbbbb"
+        self.goi_ban(name)
+        r = self.chay("remote-deploy.sh", name, SAO_LUU_HONG="1")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("Máy chủ không có mariadb-dump hay mysqldump", r.stdout)
+        self.assertIn("giữ nguyên bản đang chạy: 20260101000000-aaaaaaa", r.stdout)
+        self.assertEqual(self.current(), "20260101000000-aaaaaaa")
+        self.assertFalse((self.app / "releases" / name).exists())
+        self.assertNotIn("artisan migrate --force -n", (self.home / "php.log").read_text().splitlines())
 
     def test_deploy_seed_hong_giu_ban_dang_chay(self):
         self.ban("20260101000000-aaaaaaa", tot=True)

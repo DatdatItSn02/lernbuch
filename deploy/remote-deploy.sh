@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Chạy trên alwaysdata. Dùng: remote-deploy.sh <tên-bản>
 # Cần sẵn: ~/lernbuch/incoming/<tên-bản>.tgz và ~/lernbuch/incoming/<tên-bản>.env (từ workflow deploy).
-# Migration chạy trên bản mới trước khi đổi current: lỗi thì dừng, bản đang chạy giữ nguyên.
+# Sao lưu (khi có migration mới) rồi migration chạy trên bản mới trước khi đổi current: lỗi thì dừng, bản đang chạy giữ nguyên.
 set -euo pipefail
 NAME="$1"
 APP="$HOME/lernbuch"
@@ -36,6 +36,10 @@ mv -f "$APP/shared/.env.new" "$APP/shared/.env"
 ln -sfn "$APP/shared/.env" "$REL/.env"
 cd "$REL"
 if [ -z "$KEY" ]; then php artisan key:generate --force -n; fi
+
+# Có migration mới thì sao lưu database trước (storage/app/sao-luu, giữ 7 bản); sao lưu hỏng thì dừng, không migrate
+echo "== Sao lưu database (khi có migration mới, giữ 7 bản)"
+php artisan app:sao-luu --neu-co-migration --ten="$NAME" -n
 
 echo "== Migration"
 php artisan migrate --force -n

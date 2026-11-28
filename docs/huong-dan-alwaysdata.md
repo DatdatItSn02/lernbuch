@@ -73,3 +73,14 @@ Web gửi qua `smtp-lernbuch.alwaysdata.net`, cổng 465 (SSL/TLS), tên đăng 
 ## Quay lại bản trước
 
 GitHub → Actions → rollback → Run workflow. Workflow đổi `current` về bản tốt gần nhất trước bản đang chạy, chờ trang chủ báo đúng bản đó rồi kiểm `/up`; log ghi `Sau khi quay lại: web chạy Bản …, /up trả 200`. Database giữ nguyên. Muốn về bản mới: Actions → ci → Run workflow trên nhánh `main`.
+
+## Sao lưu và khôi phục database
+
+Mỗi lần deploy có migration mới, máy chủ tự sao lưu database trước khi migrate (`php artisan app:sao-luu`), giữ 7 bản mới nhất. Sao lưu hỏng (ví dụ máy chủ không có `mariadb-dump` hay `mysqldump`) thì deploy dừng, bản đang chạy giữ nguyên, database chưa bị đổi. Dòng `Sao lưu: N bản, X MB` trong log deploy cho biết đang giữ bao nhiêu (bản sao lưu tính vào 1 GB của gói Free).
+
+Khôi phục (ghi đè toàn bộ dữ liệu hiện tại bằng dữ liệu lúc sao lưu; mọi thứ ghi sau lúc đó sẽ mất):
+
+1. Đăng nhập SSH vào alwaysdata, xem các bản: `ls -lh ~/lernbuch/shared/storage/app/sao-luu` (tên file bắt đầu bằng ngày giờ, phần cuối là tên bản deploy).
+2. Nếu cần, quay code về bản trước bằng workflow rollback (mục trên) để code khớp với database cũ.
+3. Tự gõ lệnh, thay `<file>`, `<user>`, `<database>`; mật khẩu database do bạn nhập khi được hỏi:
+   `gunzip -c ~/lernbuch/shared/storage/app/sao-luu/<file> | mysql -h mysql-lernbuch.alwaysdata.net -u <user> -p <database>`

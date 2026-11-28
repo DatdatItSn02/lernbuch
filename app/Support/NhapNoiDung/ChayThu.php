@@ -359,7 +359,7 @@ final class ChayThu
 
         foreach (array_unique(array_map(fn ($g) => $daCo[$g->level.'|'.mb_strtolower((string) $g->chapter)], $ds)) as $ma) {
             $moi = isset($chuongMoi[$ma]);
-            $dong = ['code' => $ma, 'name_vi' => $moi ? $chuongMoi[$ma]['name_vi'] : null, 'sort' => 90000 + $thuTu];
+            $dong = ['code' => $ma, 'name_vi' => $moi ? $chuongMoi[$ma]['name_vi'] : null, 'sort' => 30000 + $thuTu];
             $id = $moi ? null : (int) array_search($ma, $maTheoId, true);
             $this->them('chapter', $ma, $thuTu++, $id, $dong, ['code' => $ma], $moi ? null : ['code' => $ma], null);
         }

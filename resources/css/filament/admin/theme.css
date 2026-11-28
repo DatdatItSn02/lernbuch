@@ -23,3 +23,12 @@
 .dark .fi-select-input-placeholder {
     color: var(--gray-400);
 }
+
+/* Nút xoá giá trị của ô chọn (vd ô Chủ đề nhỏ của thẻ): Filament vẽ khoảng 16px, dưới cỡ chạm 24px của WCAG 2.5.8. */
+.fi-select-input-value-remove-btn {
+    min-width: 1.5rem;
+    min-height: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}

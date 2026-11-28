@@ -136,7 +136,13 @@ final class TongQuan
         return $ra;
     }
 
-    /** @template T @param callable(): T $f @param T $macDinh @return T */
+    /**
+     * @template T
+     *
+     * @param  callable(): T  $f
+     * @param  T  $macDinh
+     * @return T
+     */
     private static function thu(callable $f, mixed $macDinh): mixed
     {
         try {
