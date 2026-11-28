@@ -1,0 +1,179 @@
+<?php
+
+namespace App\Support\NhapNoiDung;
+
+use App\Support\NhapLernbuch\BoNhapLernbuch;
+use App\Support\NoiDung;
+use stdClass;
+
+/**
+ * Đổi một mục của file lernbuch-import thành dòng sẽ ghi (hàm thuần, không đọc database). Tham chiếu giữa các mục ghi bằng
+ * khoá, có tiền tố "_" (vd "_chu_de" là mã chủ đề nhỏ), vì lúc chạy thử dòng đích có thể chưa có id; GhiNhap đổi sang id.
+ */
+final class AnhXa
+{
+    public const CAP = ['A1' => 1, 'A2' => 2, 'B1' => 3, 'B2' => 4, 'C1' => 5, 'C2' => 6];
+
+    public const NHOM_MOI = ['code' => 'n-moi', 'slug' => 'noi-dung-moi', 'name_vi' => 'Nội dung mới'];
+
+    private const LOAI_TU = ['noun', 'verb', 'adj', 'adv', 'phrase'];
+
+    /** Tên loại từ kiểu Lernbuch cũ, để dùng lại BoNhapLernbuch::cacDang (số nhiều, dạng chia). */
+    private const LOAI_TU_CU = ['noun' => 'Noun', 'verb' => 'Verb', 'adj' => 'Adj', 'adv' => 'Adv.', 'phrase' => 'Phrase'];
+
+    /** Mã chủ đề vừa của một chủ đề gốc trong file. */
+    public static function maChuDe(string $khoa): string
+    {
+        return 'n'.sprintf('%08x', crc32($khoa));
+    }
+
+    /** Mã chủ đề nhỏ: chủ đề trong file + loại thẻ. */
+    public static function maChuDeNho(string $khoa, string $loai): string
+    {
+        return self::maChuDe($khoa).'.'.BoNhapLernbuch::DUOI_LOAI[$loai];
+    }
+
+    /**
+     * @return array{dong: array<string, mixed>, con: array{dich: array<string, string>, vi_du: list<array{sentence: string, translations: array<string, string>, is_manual: int}>, dang: list<array{string, string}>}}
+     */
+    public static function the(stdClass $c, string $maChuDeNho): array
+    {
+        $front = (string) $c->front;
+        $dau = mb_strtolower(explode(' ', $front, 2)[0]);
+        $maoTu = in_array($dau, ['der', 'die', 'das'], true) && str_contains($front, ' ') ? $dau : null;
+        $pos = isset($c->pos) ? (in_array($c->pos, self::LOAI_TU, true) ? (string) $c->pos : 'other') : null;
+        $forms = null;
+
+        if (isset($c->forms) && $c->forms instanceof stdClass && get_object_vars($c->forms) !== []) {
+            $forms = implode(' · ', array_map('strval', array_values(get_object_vars($c->forms))));
+        } elseif (isset($c->plural)) {
+            $forms = (string) $c->plural;
+        }
+
+        if ($pos === 'noun' && isset($c->plural)) {
+            $forms = (string) $c->plural;
+        }
+
+        $extra = array_filter([
+            'lemma' => $c->lemma ?? null,
+            'tags' => isset($c->tags) && $c->tags !== [] ? array_values($c->tags) : null,
+            'source_ref' => $c->source_ref ?? null,
+            'origin' => $c->origin ?? null,
+        ], fn ($v) => $v !== null);
+        $dich = array_filter([
+            'vi' => implode('; ', $c->meanings->vi ?? []),
+            'en' => implode('; ', $c->meanings->en ?? []),
+        ], fn ($v) => $v !== '');
+        $viDu = array_map(fn (stdClass $v) => [
+            'sentence' => (string) $v->de,
+            'translations' => ['vi' => (string) $v->vi],
+            'is_manual' => $v->origin === 'written' ? 1 : 0,
+        ], array_values($c->examples));
+        $dang = BoNhapLernbuch::cacDang((string) $c->collection, $front, $forms, $pos !== null ? (self::LOAI_TU_CU[$pos] ?? 'Other') : null);
+
+        if (isset($c->lemma) && $c->lemma !== '') {
+            $l = mb_strtolower(NoiDung::catDauCau((string) $c->lemma));
+
+            if (! in_array([$l, 'lemma'], $dang, true)) {
+                $dang[] = [$l, 'lemma'];
+            }
+        }
+
+        return [
+            'dong' => [
+                'collection' => (string) $c->collection, 'card_key' => (string) $c->key, '_chu_de' => $maChuDeNho,
+                'front' => $front, 'article' => $maoTu, 'gender' => isset($c->gender) ? ($c->gender === 'pl' ? 'p' : (string) $c->gender) : null,
+                'pos' => $pos, 'forms' => $forms, 'level' => self::CAP[(string) $c->level],
+                'note' => isset($c->note_vi) ? (string) $c->note_vi : null, 'extra' => $extra,
+                'search_text' => NoiDung::chuTim($front, $forms, $dich),
+            ],
+            'con' => ['dich' => $dich, 'vi_du' => $viDu, 'dang' => $dang],
+        ];
+    }
+
+    /**
+     * Khối của bài: text tách theo dòng trống (bỏ dấu ** vì app tự tô đậm thuật ngữ), example, table (ô [chữ, 1, 1]).
+     *
+     * @param  list<stdClass>  $khoi
+     * @return list<array<string, mixed>>
+     */
+    public static function khoi(array $khoi): array
+    {
+        $ra = [];
+
+        foreach ($khoi as $k) {
+            if ($k->type === 'text') {
+                foreach (preg_split('/\R\s*\R/u', str_replace('**', '', (string) $k->md)) ?: [] as $doan) {
+                    if (trim($doan) !== '') {
+                        $ra[] = ['t' => 'p', 'x' => trim($doan)];
+                    }
+                }
+            } elseif ($k->type === 'example') {
+                $ra[] = ['t' => 'ex', 'x' => (string) $k->de, 'L' => ['vi' => (string) $k->vi]];
+            } else {
+                $ra[] = ['t' => 'tbl', 'rows' => array_map(fn (array $hang) => array_map(fn ($o) => [(string) $o, 1, 1], $hang), $k->rows)];
+            }
+        }
+
+        return $ra;
+    }
+
+    /** @return array<string, mixed> */
+    public static function bai(stdClass $g, string $maChuong, int $thuTu): array
+    {
+        return [
+            'slug' => (string) $g->key, 'title' => (string) $g->title_vi, 'level' => self::CAP[(string) $g->level],
+            'blocks' => self::khoi($g->blocks), '_chuong' => $maChuong, 'sort' => 90000 + $thuTu,
+        ];
+    }
+
+    /**
+     * Câu bài tập: choice → mc, gap → fill, order → order (mảnh câu xếp theo bảng chữ cái), translate → fill có nhãn.
+     *
+     * @return array<string, mixed>
+     */
+    public static function cau(stdClass $x, int $thuTu): array
+    {
+        $de = str_replace('___', '____', (string) $x->prompt);
+        $dapAn = array_map('strval', $x->answers);
+        $extra = [];
+        $kieu = ['choice' => 'mc', 'gap' => 'fill', 'order' => 'order', 'translate' => 'fill'][(string) $x->type];
+
+        if ($x->type === 'order') {
+            $dapAn = array_map(fn ($a) => (string) preg_replace('/[.!?]+$/u', '', trim($a)), $dapAn);
+            $manh = preg_split('/\s+/u', $dapAn[0]) ?: [];
+            sort($manh, SORT_STRING);
+            $extra = ['label' => mb_substr($de, 0, 160), 'tokens' => $manh];
+            $de = '';
+        } elseif ($x->type === 'translate') {
+            $extra = ['label' => 'Dịch sang tiếng Đức'];
+        }
+
+        return [
+            'sig' => (string) $x->key, 'kind' => $kieu, 'prompt' => $de, 'answers' => array_values($dapAn),
+            'choices' => $x->type === 'choice' ? array_map('strval', $x->choices) : null,
+            'explanation' => isset($x->explain_vi) ? (string) $x->explain_vi : null,
+            'extra' => $extra !== [] ? $extra : null, '_bo' => (string) $x->set, 'sort' => $thuTu,
+        ];
+    }
+
+    /** @return array<string, mixed> */
+    public static function dongTu(stdClass $v): array
+    {
+        $p = $v->conjugation->praesens;
+        $perf = (string) $v->conjugation->perfekt;
+
+        return [
+            'infinitive' => (string) $v->infinitive, 'level' => self::CAP[(string) $v->level],
+            'meanings' => ['vi' => implode('; ', $v->meanings_vi)],
+            'form_du' => (string) $p->du, 'form_er' => (string) $p->er,
+            'preterite' => (string) $v->conjugation->praeteritum, 'perfect' => $perf,
+            'auxiliary' => match (true) {
+                str_starts_with($perf, 'hat ') => 'haben',
+                str_starts_with($perf, 'ist ') => 'sein',
+                default => null,
+            },
+            'conjugation' => ['pres' => [(string) $p->ich, (string) $p->du, (string) $p->er, (string) $p->wir, (string) $p->ihr, (string) $p->sie]],
+        ];
+    }
+}

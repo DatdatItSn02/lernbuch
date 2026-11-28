@@ -1,0 +1,410 @@
+[
+ {
+  "ten": "file mẫu đạt, không cảnh báo",
+  "sua": [],
+  "loi": [],
+  "canh_bao": []
+ },
+ {
+  "ten": "thiếu source",
+  "sua": [
+   {
+    "op": "xoa",
+    "duong": "source"
+   }
+  ],
+  "loi": [
+   [
+    "schema",
+    "(gốc)"
+   ]
+  ],
+  "canh_bao": []
+ },
+ {
+  "ten": "cấp sai",
+  "sua": [
+   {
+    "op": "dat",
+    "duong": "cards/0/level",
+    "gia_tri": "A3"
+   }
+  ],
+  "loi": [
+   [
+    "schema",
+    "cards/0/level"
+   ]
+  ],
+  "canh_bao": []
+ },
+ {
+  "ten": "trường lạ",
+  "sua": [
+   {
+    "op": "dat",
+    "duong": "cards/0/meaning",
+    "gia_tri": "quả táo"
+   }
+  ],
+  "loi": [
+   [
+    "schema",
+    "cards/0"
+   ]
+  ],
+  "canh_bao": []
+ },
+ {
+  "ten": "khoá thẻ trùng",
+  "sua": [
+   {
+    "op": "chep",
+    "duong": "cards/0",
+    "doi": {}
+   }
+  ],
+  "loi": [
+   [
+    "dup_key",
+    "cards/4/key"
+   ]
+  ],
+  "canh_bao": [
+   [
+    "dup_front",
+    "cards/4/front"
+   ]
+  ]
+ },
+ {
+  "ten": "thẻ trỏ chủ đề không có",
+  "sua": [
+   {
+    "op": "dat",
+    "duong": "cards/0/topic",
+    "gia_tri": "khong-co"
+   }
+  ],
+  "loi": [
+   [
+    "missing_ref",
+    "cards/0/topic"
+   ]
+  ],
+  "canh_bao": []
+ },
+ {
+  "ten": "thẻ trỏ chủ đề có sẵn trên web",
+  "sua": [
+   {
+    "op": "dat",
+    "duong": "cards/0/topic",
+    "gia_tri": "@f0001"
+   }
+  ],
+  "loi": [],
+  "canh_bao": []
+ },
+ {
+  "ten": "chủ đề là cha của chính nó",
+  "sua": [
+   {
+    "op": "dat",
+    "duong": "topics/0/parent",
+    "gia_tri": "a1-essen"
+   }
+  ],
+  "loi": [
+   [
+    "missing_ref",
+    "topics/0/parent"
+   ]
+  ],
+  "canh_bao": []
+ },
+ {
+  "ten": "mạo từ và giống không khớp",
+  "sua": [
+   {
+    "op": "dat",
+    "duong": "cards/0/gender",
+    "gia_tri": "f"
+   }
+  ],
+  "loi": [
+   [
+    "gender",
+    "cards/0/gender"
+   ]
+  ],
+  "canh_bao": []
+ },
+ {
+  "ten": "danh từ thiếu giống",
+  "sua": [
+   {
+    "op": "xoa",
+    "duong": "cards/1/gender"
+   }
+  ],
+  "loi": [
+   [
+    "gender",
+    "cards/1/gender"
+   ]
+  ],
+  "canh_bao": []
+ },
+ {
+  "ten": "chép nguyên văn từ nguồn chưa có quyền",
+  "sua": [
+   {
+    "op": "dat",
+    "duong": "source/kind",
+    "gia_tri": "book"
+   },
+   {
+    "op": "dat",
+    "duong": "source/license",
+    "gia_tri": "unknown"
+   },
+   {
+    "op": "dat",
+    "duong": "cards/0/examples/0/origin",
+    "gia_tri": "source"
+   }
+  ],
+  "loi": [
+   [
+    "license",
+    "cards/0/examples/0"
+   ]
+  ],
+  "canh_bao": []
+ },
+ {
+  "ten": "chép nguyên văn từ nguồn đã mua quyền",
+  "sua": [
+   {
+    "op": "dat",
+    "duong": "source/kind",
+    "gia_tri": "book"
+   },
+   {
+    "op": "dat",
+    "duong": "source/license",
+    "gia_tri": "licensed"
+   },
+   {
+    "op": "dat",
+    "duong": "cards/0/examples/0/origin",
+    "gia_tri": "source"
+   }
+  ],
+  "loi": [],
+  "canh_bao": []
+ },
+ {
+  "ten": "đáp án không nằm trong lựa chọn",
+  "sua": [
+   {
+    "op": "dat",
+    "duong": "exercises/0/answers",
+    "gia_tri": [
+     "den"
+    ]
+   }
+  ],
+  "loi": [
+   [
+    "choice",
+    "exercises/0/answers"
+   ]
+  ],
+  "canh_bao": []
+ },
+ {
+  "ten": "bài chọn đáp án thiếu choices",
+  "sua": [
+   {
+    "op": "xoa",
+    "duong": "exercises/0/choices"
+   }
+  ],
+  "loi": [
+   [
+    "choice",
+    "exercises/0"
+   ]
+  ],
+  "canh_bao": []
+ },
+ {
+  "ten": "bài điền từ thiếu chỗ trống",
+  "sua": [
+   {
+    "op": "dat",
+    "duong": "exercises/1/prompt",
+    "gia_tri": "Ich möchte zwei Brötchen."
+   }
+  ],
+  "loi": [
+   [
+    "gap",
+    "exercises/1/prompt"
+   ]
+  ],
+  "canh_bao": []
+ },
+ {
+  "ten": "động từ thiếu một ngôi",
+  "sua": [
+   {
+    "op": "xoa",
+    "duong": "verbs/0/conjugation/praesens/ihr"
+   }
+  ],
+  "loi": [
+   [
+    "schema",
+    "verbs/0/conjugation/praesens"
+   ]
+  ],
+  "canh_bao": []
+ },
+ {
+  "ten": "câu ví dụ không chứa từ: chỉ cảnh báo",
+  "sua": [
+   {
+    "op": "dat",
+    "duong": "cards/0/examples/0/de",
+    "gia_tri": "Ich trinke Wasser."
+   }
+  ],
+  "loi": [],
+  "canh_bao": [
+   [
+    "example_lemma",
+    "cards/0/examples/0"
+   ]
+  ]
+ },
+ {
+  "ten": "mặt trước trùng: chỉ cảnh báo",
+  "sua": [
+   {
+    "op": "chep",
+    "duong": "cards/0",
+    "doi": {
+     "key": "de-apfel-2"
+    }
+   }
+  ],
+  "loi": [],
+  "canh_bao": [
+   [
+    "dup_front",
+    "cards/4/front"
+   ]
+  ]
+ },
+ {
+  "ten": "không phải JSON",
+  "tho": "{ không phải json",
+  "loi": [
+   [
+    "json",
+    "(gốc)"
+   ]
+  ],
+  "canh_bao": []
+ },
+ {
+  "ten": "khối ngữ pháp thiếu md",
+  "sua": [
+   {
+    "op": "dat",
+    "duong": "grammar/0/blocks/0",
+    "gia_tri": {
+     "type": "text"
+    }
+   }
+  ],
+  "loi": [
+   [
+    "schema",
+    "grammar/0/blocks/0"
+   ]
+  ],
+  "canh_bao": []
+ },
+ {
+  "ten": "chủ đề cha là số",
+  "sua": [
+   {
+    "op": "dat",
+    "duong": "topics/0/parent",
+    "gia_tri": 5
+   }
+  ],
+  "loi": [
+   [
+    "schema",
+    "topics/0/parent"
+   ]
+  ],
+  "canh_bao": []
+ },
+ {
+  "ten": "phiên bản 2",
+  "sua": [
+   {
+    "op": "dat",
+    "duong": "version",
+    "gia_tri": 2
+   }
+  ],
+  "loi": [
+   [
+    "schema",
+    "version"
+   ]
+  ],
+  "canh_bao": []
+ },
+ {
+  "ten": "nghĩa tiếng Việt rỗng",
+  "sua": [
+   {
+    "op": "dat",
+    "duong": "cards/0/meanings/vi",
+    "gia_tri": []
+   }
+  ],
+  "loi": [
+   [
+    "schema",
+    "cards/0/meanings/vi"
+   ]
+  ],
+  "canh_bao": []
+ },
+ {
+  "ten": "dạng từ dài 81 ký tự",
+  "sua": [
+   {
+    "op": "dat",
+    "duong": "cards/3/forms/er",
+    "gia_tri": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   }
+  ],
+  "loi": [
+   [
+    "schema",
+    "cards/3/forms/er"
+   ]
+  ],
+  "canh_bao": []
+ }
+]

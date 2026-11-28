@@ -125,5 +125,52 @@ class ValidateImportTest(unittest.TestCase):
             bad_path.unlink()
 
 
+def _cha(d, duong):
+    *dau, cuoi = duong.split("/")
+    o = d
+    for k in dau:
+        o = o[int(k)] if isinstance(o, list) else o[k]
+    return o, (int(cuoi) if isinstance(o, list) else cuoi)
+
+
+def ap_dung(data, sua):
+    """Các thao tác của tests/chung/nhap-kiem-tra.json (dat, xoa, chep), bản PHP ở NhapKiemTepTest làm y như vậy."""
+    d = copy.deepcopy(data)
+    for s in sua:
+        o, k = _cha(d, s["duong"])
+        if s["op"] == "dat":
+            o[k] = s["gia_tri"]
+        elif s["op"] == "xoa":
+            o.pop(k)
+        else:  # chep: chép phần tử, đổi vài trường, thêm vào cuối danh sách của nó
+            x = copy.deepcopy(o[k])
+            x.update(s.get("doi", {}))
+            o.append(x)
+    return d
+
+
+class SharedCasesTest(unittest.TestCase):
+    """Ca dùng chung với bản PHP (KiemTep): cùng tập [mã, đường dẫn] ở lỗi và ở cảnh báo."""
+
+    def test_shared_cases(self):
+        cases = json.loads((HERE.parent / "tests" / "chung" / "nhap-kiem-tra.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(cases), 24)
+        pair = lambda ds: [list(x) for x in sorted({(i["code"], i["path"]) for i in ds})]
+        for c in cases:
+            with self.subTest(c["ten"]):
+                if "tho" in c:
+                    path = HERE / "_tmp_tho.json"
+                    path.write_text(c["tho"], encoding="utf-8")
+                    try:
+                        r = subprocess.run([sys.executable, str(HERE / "validate_import.py"), str(path)], capture_output=True, text=True)
+                        self.assertEqual(r.returncode, 1)
+                    finally:
+                        path.unlink()
+                    continue
+                errors, warnings = validate(ap_dung(SAMPLE, c["sua"]))
+                self.assertEqual(pair(errors), c["loi"])
+                self.assertEqual(pair(warnings), c["canh_bao"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -209,14 +209,14 @@ Làm theo thứ tự. Mỗi đợt một lần đẩy. Trong lúc CI chạy thì
 
 ### Đợt 1: kiểm tra và chạy thử
 
-- [ ] **T1. Migration và model.** 1.2. Hai model mới.
+- [x] **T1. Migration và model.** 1.2. Hai model mới.
   - Kiểm bằng CI: bước "Khớp với schema.sql" và "Quy ước LoWo" phải đạt.
-- [ ] **T2. Trình kiểm tra.** `KhuonTep`, `KiemTep`, `tests/chung/nhap-kiem-tra.json`, test Python đọc file chung (1.3).
+- [x] **T2. Trình kiểm tra.** `KhuonTep`, `KiemTep`, `tests/chung/nhap-kiem-tra.json`, test Python đọc file chung (1.3).
   - `NhapKiemTepTest` (mục 16): 24 ca của file chung, mỗi ca so đúng tập `[mã, đường dẫn]` của lỗi và của cảnh báo; file mẫu đạt, 0 cảnh báo; file 2 MB + 1 byte → `too_big`; gốc là mảng → `json`; schema có từ khoá lạ thì `KhuonTep` ném lỗi; mọi câu chữ không rỗng.
   - Chạy `cd import && python3 -m unittest test_validate_import.py` ở máy này trước khi đẩy.
-- [ ] **T3. Chạy thử.** `AnhXa`, `ChayThu` (1.4).
+- [x] **T3. Chạy thử.** `AnhXa`, `ChayThu` (1.4).
   - `NhapChayThuTest` (mục 16): file mẫu trên database chỉ có `seed.sql`: 4 thẻ, 1 bài, 4 câu, 1 động từ, 1 bộ, 1 chương, 1 nhóm, 1 chủ đề vừa, 2 chủ đề nhỏ đều là `create`; chạy thử không đổi dòng nào ở mọi bảng nội dung (đếm trước và sau); đổi nghĩa một thẻ đã có → `update` với đúng một trường trong `diff`; thẻ giống hệt → `same`; `@mã` không có → `missing_ref`; `@mã` khác loại thẻ → `topic_collection`; ba tầng chủ đề → `topic_depth`; `course` lạ → `course`; nguồn đã có với quyền khác → `source_license`; `slug` bị chiếm → `slug_taken`; từng dòng của hai bảng ánh xạ thẻ và bài tập có một khẳng định (`pl` → `p`, `___` → `____`, `order` có `tokens`, `translate` thành `fill`).
-- [ ] **Đẩy đợt 1.**
+- [x] **Đẩy đợt 1.**
 
 ### Đợt 2: nhập, xuất bản, hoàn tác
 
@@ -275,3 +275,5 @@ Mỗi quyết định tự chọn ngoài file này ghi một dòng ở đây: ng
 - 29/11 (Fable): `title_de` của chủ đề, `origin` của câu ví dụ chưa có cột; giữ nguyên văn trong `content_import_items.data.goc`, không mất. Thêm cột khi G3 làm đa ngôn ngữ.
 - 29/11 (Fable): kiểu `translate` lưu thành `fill` vì app chưa có kiểu câu dịch. Bảng chia của động từ nhập mới chỉ có Präsens đủ sáu ngôi, hai thì kia chỉ có một dạng.
 - 29/11 (Fable): test trình duyệt không bấm Xuất bản (lý do ở T10). Sao lưu là bản dump nén trong `storage` dùng chung, tính vào 1 GB của gói Free; 7 bản ước khoảng 50 đến 70 MB, tuần 5 đo lại ở mục 21.
+- 29/11 (Opus): `@mã` ở thẻ trỏ mã chủ đề gốc như hướng dẫn cho Claude (`@f0123`), còn trên web chủ đề nhỏ mang đuôi loại thẻ (`f0123.v`): chạy thử tìm `@mã` + đuôi của loại thẻ trước, rồi mới tới đúng `@mã`. Schema không cho dấu chấm trong `@mã` nên không viết thẳng được `@f0123.v`.
+- 29/11 (Opus): sửa động từ đã có thì chỉ thay `pres` trong bảng chia và `vi` trong nghĩa, giữ các thì và thứ tiếng khác của bộ nhập cũ; thẻ sửa thì giữ nghĩa của thứ tiếng file không có.

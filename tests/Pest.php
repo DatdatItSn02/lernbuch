@@ -209,3 +209,16 @@ function viDuMau(string $front): int
 {
     return (int) DB::table('card_examples')->where('card_id', theMau($front))->orderBy('sort')->value('id');
 }
+
+/** File nhập mẫu A1 Essen (import/vi-du-a1-essen.lernbuch.json), dạng đối tượng để giữ được {} khác []; $sua đổi vài chỗ. */
+function fileMauNhap(?Closure $sua = null): stdClass
+{
+    $d = json_decode((string) file_get_contents(base_path('import/vi-du-a1-essen.lernbuch.json')), false);
+
+    if ($sua !== null) {
+        $sua($d);
+    }
+
+    return $d;
+}
+

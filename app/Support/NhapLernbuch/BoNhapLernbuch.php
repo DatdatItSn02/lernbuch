@@ -43,9 +43,9 @@ final class BoNhapLernbuch
     ];
 
     /** Mã chủ đề nhỏ = mã chủ đề cũ + đuôi theo loại thẻ (một chủ đề cũ có thẻ của nhiều loại). */
-    private const DUOI_LOAI = ['vocab' => 'v', 'phrase' => 'p', 'comm' => 'c', 'pattern' => 'm', 'verbprep' => 'g', 'sepverb' => 't', 'name' => 'n'];
+    public const DUOI_LOAI = ['vocab' => 'v', 'phrase' => 'p', 'comm' => 'c', 'pattern' => 'm', 'verbprep' => 'g', 'sepverb' => 't', 'name' => 'n'];
 
-    private const SLUG_LOAI = ['vocab' => 'tu-vung', 'phrase' => 'cum-cau', 'comm' => 'giao-tiep', 'pattern' => 'mau-cau', 'verbprep' => 'dong-tu-gioi-tu', 'sepverb' => 'dong-tu-tach', 'name' => 'ten-rieng'];
+    public const SLUG_LOAI = ['vocab' => 'tu-vung', 'phrase' => 'cum-cau', 'comm' => 'giao-tiep', 'pattern' => 'mau-cau', 'verbprep' => 'dong-tu-gioi-tu', 'sepverb' => 'dong-tu-tach', 'name' => 'ten-rieng'];
 
     private const CAP = ['A1' => 1, 'A2' => 2, 'B1' => 3, 'B2' => 4, 'C1' => 5, 'C2' => 6];
 
@@ -121,7 +121,7 @@ final class BoNhapLernbuch
     }
 
     /** @return list<string> các cách viết, đã bỏ ngoặc, mạo từ, "sich" */
-    private static function cacCachViet(string $front): array
+    public static function cacCachViet(string $front): array
     {
         $s = preg_replace('/\([^)]*\)/u', '', $front) ?? $front;
         $ra = [];
@@ -662,7 +662,7 @@ final class BoNhapLernbuch
      *
      * @return list<array{string, string}> [dạng viết thường, kiểu]
      */
-    private static function cacDang(string $loai, string $front, ?string $forms, ?string $pos): array
+    public static function cacDang(string $loai, string $front, ?string $forms, ?string $pos): array
     {
         $ra = [];
         $them = function (string $dang, string $kieu) use (&$ra): void {
