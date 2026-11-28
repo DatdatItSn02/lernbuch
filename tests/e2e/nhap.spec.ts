@@ -32,9 +32,11 @@ test('nhập file mẫu: chạy thử, duyệt, nhập nháp, audio, hoàn tác;
     page.on('pageerror', (e) => loi.push(String(e)));
 
     await page.goto('/admin/nhap-noi-dung/create');
-    await page.locator('input[type=file]').setInputFiles('import/vi-du-a1-essen.lernbuch.json');
+    // Ô tải là FilePond: chờ nó dựng xong rồi đưa file vào ô chọn file của nó (ô gốc bị thay khi FilePond khởi tạo)
+    await expect(page.locator('.filepond--root')).toBeVisible();
+    await page.locator('input.filepond--browser').setInputFiles('import/vi-du-a1-essen.lernbuch.json');
     // Ô tải gửi file lên tạm (Livewire) xong thì mới bấm được: thấy tên file, mạng yên
-    await expect(page.getByText('vi-du-a1-essen.lernbuch.json').first()).toBeVisible();
+    await expect(page.locator('.filepond--file-info-main').first()).toHaveText('vi-du-a1-essen.lernbuch.json', { timeout: 15_000 });
     await page.waitForLoadState('networkidle');
     await page.getByRole('button', { name: 'Kiểm tra và chạy thử' }).click();
 
