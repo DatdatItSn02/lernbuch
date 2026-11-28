@@ -23,7 +23,7 @@ it('lưu từng ô phát âm, có hiệu lực ngay và ghi nhật ký phat_am.c
     expect(CaiDatPhatAm::tatCa())->toBe(['provider' => 'browser', 'max_seconds' => 20, 'trial_daily_cap' => 5, 'monthly_free_seconds' => 9000, 'switch_at_seconds' => 8000])
         ->and(DB::table('settings')->where('name', 'pron.max_seconds')->value('updated_by'))->toBe($nguoi->id);
     $thay = json_decode(dongNhatKy('phat_am.cai_dat')['changes'], true);
-    expect($thay['before'])->toBe(['pron.provider' => 'azure', 'pron.max_seconds' => 15, 'pron.trial_daily_cap' => 20, 'pron.monthly_free_seconds' => 18000, 'pron.switch_at_seconds' => 16200])
+    expect($thay['before'])->toEqual(['pron.provider' => 'azure', 'pron.max_seconds' => 15, 'pron.trial_daily_cap' => 20, 'pron.monthly_free_seconds' => 18000, 'pron.switch_at_seconds' => 16200])
         ->and($thay['after']['pron.provider'])->toBe('browser')
         ->and(DB::table('audit_logs')->where('action', 'setting.update')->count())->toBe(0);
 

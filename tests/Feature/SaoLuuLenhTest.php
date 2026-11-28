@@ -96,7 +96,8 @@ it('có migration chờ: gọi đúng một lần, mật khẩu ở file tạm 0
         ->and(end($g->goi[0]))->toBe((string) config('database.connections.'.config('database.default').'.database'))
         ->and($dong)->not->toContain('p@ss')->not->toContain('nguoi_dung_bi_mat')->not->toContain('may-chu-bi-mat')
         ->and($g->tam['ton_tai'])->toBeTrue()
-        ->and($g->tam['quyen'])->toBe(0600)
+        // Windows không có quyền kiểu Unix: chỉ kiểm 0600 ở Linux, macOS
+        ->and(PHP_OS_FAMILY === 'Windows' || $g->tam['quyen'] === 0600)->toBeTrue('file tạm phải có quyền 0600')
         ->and($g->tam['chu'])->toContain('[client]')->toContain('password="p@ss \"w0rd\" \\\\ ;#x"')->toContain('user="nguoi_dung_bi_mat"')
         ->and(is_file($g->tam['duong']))->toBeFalse();
 

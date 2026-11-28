@@ -17,7 +17,9 @@ it('hỏi lại cùng thẻ: chỉ gọi AI một lần, lần hai lấy từ ca
     $this->actingAs(nguoiHocAi());
 
     $mot = giaiThich(theMau('das Brötchen'))->assertOk()->assertJsonPath('meta.cached', false)->json('data');
-    giaiThich(theMau('das Brötchen'))->assertOk()->assertJsonPath('meta.cached', true)->assertJsonPath('meta.used', 1)->assertJsonPath('data', $mot);
+    $hai = giaiThich(theMau('das Brötchen'))->assertOk()->assertJsonPath('meta.cached', true)->assertJsonPath('meta.used', 1)->json('data');
+    // MySQL xếp lại khoá của cột JSON (ai_cache.response): so nội dung, không so thứ tự khoá
+    expect($hai)->toEqual($mot);
 
     expect(aiGia()->daNhan)->toHaveCount(1)
         ->and((int) DB::table('ai_cache')->value('hits'))->toBe(1)

@@ -18,9 +18,20 @@ php -r 'exit(version_compare(PHP_VERSION, "8.4.0", ">=") ? 0 : 1);' || {
 # Lỗi ở bất kỳ bước nào trước khi đổi current thì xoá bản dở dang, để lần quay lại sau không chọn nhầm nó
 trap 'echo "✘ Deploy dừng, giữ nguyên bản đang chạy: $(basename "$(readlink -f "$APP/current")")"; rm -rf "$REL"' ERR
 
+# Bản dở: mới hơn bản đang chạy mà chưa qua kiểm /up (deploy bị ngắt giữa chừng, hoặc hỏng /up rồi bị quay lại)
+if [ -L "$APP/current" ]; then
+  CUR=$(basename "$(readlink -f "$APP/current")")
+  for r in $(ls -1 "$APP/releases" | sort); do
+    if [[ "$r" > "$CUR" ]] && [ "$r" != "$NAME" ] && [ ! -f "$APP/releases/$r/.da-kiem" ]; then
+      echo "Xoá bản dở: $r"
+      rm -rf "${APP:?}/releases/$r"
+    fi
+  done
+fi
+
 echo "== Giải nén $NAME"
 rm -rf "$REL" && mkdir -p "$REL"
-tar xzf "$IN/$NAME.tgz" -C "$REL"
+timeout 600 tar xzf "$IN/$NAME.tgz" -C "$REL"
 rm -rf "$REL/storage" && ln -s "$APP/shared/storage" "$REL/storage"
 # Audio Piper: một thư mục dùng chung cho mọi bản (workflow audio chép file vào đó), web đọc thẳng ở /audio
 mkdir -p "$REL/public" && ln -sfn "$APP/shared/audio" "$REL/public/audio"
@@ -64,7 +75,17 @@ rm -f "$IN/$NAME.tgz" "$IN/$NAME.env"
 
 # Gói Free tính chung 1 GB cho file, mail và database: ghi cả ba để theo dõi (tools/tu-kiem đọc các dòng này)
 echo "== Dung lượng (gói Free: 1 GB tính chung file, mail và database)"
-echo "Thư mục app: $(du -sh "$APP" 2>/dev/null | cut -f1)"
-echo "Cả thư mục nhà: $(du -sh "$HOME" 2>/dev/null | cut -f1)"
+# Máy chủ chậm thì du có thể chạy rất lâu: quá giờ thì bỏ hai dòng số (công cụ tự kiểm đọc số ở hai dòng này), vẫn xong
+DU_TOI_DA="${DU_TOI_DA:-60}"
+# du báo lỗi ở thư mục không đọc được nhưng vẫn in tổng; quá giờ thì không in gì
+APP_DU=$(timeout "$DU_TOI_DA" du -sh "$APP" 2>/dev/null | cut -f1 || true)
+NHA_DU=""
+[ -n "$APP_DU" ] && NHA_DU=$(timeout "$DU_TOI_DA" du -sh "$HOME" 2>/dev/null | cut -f1 || true)
+if [ -n "$APP_DU" ] && [ -n "$NHA_DU" ]; then
+  echo "Thư mục app: $APP_DU"
+  echo "Cả thư mục nhà: $NHA_DU"
+else
+  echo "Chưa đo được dung lượng (quá $DU_TOI_DA giây)"
+fi
 php artisan app:dung-luong -n 2>/dev/null || true
 echo "Xong: $NAME"

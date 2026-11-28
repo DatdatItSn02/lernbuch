@@ -84,7 +84,7 @@ it('trang người học: có ai.manage thì cho thử và bỏ thử AI đượ
     expect(DanhSachThu::co($hoc))->toBeTrue();
     $dong = dongNhatKy('user.ai_thu');
     expect($dong['actor_id'])->toBe($nguoi->id)
-        ->and(json_decode($dong['changes'], true))->toBe(['before' => ['ai_thu' => false], 'after' => ['ai_thu' => true]]);
+        ->and(json_decode($dong['changes'], true))->toEqual(['before' => ['ai_thu' => false], 'after' => ['ai_thu' => true]]);
 
     Livewire::test(ViewNguoiHoc::class, ['record' => $hoc->public_id])
         ->assertActionHidden('cho-thu-ai')

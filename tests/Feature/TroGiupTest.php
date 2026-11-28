@@ -52,7 +52,7 @@ it('thiếu content.edit thì 403; content_editor sửa được, có nhật ký
 
     $this->getJson('/api/v1/tro-giup/faq')->assertJsonCount(2, 'data.items')->assertJsonPath('data.items.0.a', "Trả lời\nhai dòng.");
     $nk = dongNhatKy('tro_giup.sua');
-    expect(json_decode((string) $nk['changes'], true))->toBe(['before' => ['so_cau' => 12], 'after' => ['so_cau' => 2]]);
+    expect(json_decode((string) $nk['changes'], true))->toEqual(['before' => ['so_cau' => 12], 'after' => ['so_cau' => 2]]);
 });
 
 it('lưu 0 câu hoặc 41 câu báo lỗi, không đổi gì', function (int $so) {

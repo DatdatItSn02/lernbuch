@@ -21,7 +21,7 @@ it('hoàn tác trước khi xuất bản: xoá đúng mọi dòng nháp và ph�
     $luot->refresh();
 
     expect($luot->status)->toBe('undone')
-        ->and($luot->meta['hoan_tac'])->toBe(['xoa' => 16, 'an' => 0, 'tra_ve' => 0, 'giu' => 0])
+        ->and($luot->meta['hoan_tac'])->toEqual(['xoa' => 16, 'an' => 0, 'tra_ve' => 0, 'giu' => 0])
         ->and(DB::table('content_sources')->where('code', 'tu-soan-a1-essen')->exists())->toBeFalse()
         ->and(array_diff_assoc(demBangNoiDung(), $truoc))->toBe(['content_imports' => $truoc['content_imports'] + 1, 'content_import_items' => $truoc['content_import_items'] + 16])
         ->and(ContentImportItem::query()->where('import_id', $luot->id)->pluck('state')->unique()->values()->all())->toBe(['reverted'])
@@ -48,7 +48,7 @@ it('hoàn tác sau khi xuất bản: mục mới chuyển sang lưu trữ, ngư�
 
     LuotNhap::hoanTac($luot, $this->nv);
 
-    expect($luot->refresh()->meta['hoan_tac'])->toBe(['xoa' => 0, 'an' => 15, 'tra_ve' => 0, 'giu' => 0])
+    expect($luot->refresh()->meta['hoan_tac'])->toEqual(['xoa' => 0, 'an' => 15, 'tra_ve' => 0, 'giu' => 0])
         ->and(DB::table('cards')->where('card_key', 'like', 'de-%')->pluck('status')->unique()->all())->toBe(['archived'])
         ->and(DB::table('verbs')->where('infinitive', 'essen')->value('status'))->toBe('archived')
         ->and((int) DB::table('exercise_sets')->where('slug', 'a1-essen')->value('item_count'))->toBe(0);
@@ -77,6 +77,6 @@ it('hoàn tác một lượt sửa đã xuất bản: thẻ trở về đúng t�
 
     LuotNhap::hoanTac($sua, $this->nv);
 
-    expect($sua->refresh()->meta['hoan_tac'])->toBe(['xoa' => 0, 'an' => 0, 'tra_ve' => 1, 'giu' => 0])
+    expect($sua->refresh()->meta['hoan_tac'])->toEqual(['xoa' => 0, 'an' => 0, 'tra_ve' => 1, 'giu' => 0])
         ->and($chup())->toBe($truoc);
 });

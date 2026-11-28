@@ -147,7 +147,7 @@ it('trang người học: có users.manage thì sửa được ngày sinh, có n
     expect($hoc->fresh()->birth_date)->toBe(gmmktime(0, 0, 0, 3, 11, 2000));
     $dong = dongNhatKy('user.ngay_sinh');
     expect($dong['actor_id'])->toBe($nguoi->id)
-        ->and(json_decode($dong['changes'], true))->toBe(['before' => ['birth_date' => '2010-03-11'], 'after' => ['birth_date' => '2000-03-11', 'ly_do' => 'Người học gửi giấy tờ']]);
+        ->and(json_decode($dong['changes'], true))->toEqual(['before' => ['birth_date' => '2010-03-11'], 'after' => ['birth_date' => '2000-03-11', 'ly_do' => 'Người học gửi giấy tờ']]);
 
     // xem được người học (users.view) nhưng không có users.manage
     $chiXem = nhanVien('content_editor');

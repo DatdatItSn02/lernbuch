@@ -126,7 +126,7 @@ it('Dùng bản này: lượt hỏi kế tiếp dùng chữ mới và prompt_id 
         ->and(aiGia()->daNhan[1]->nguoiDung)->toStartWith('Giải thích ngắn từ das Brötchen')
         ->and((int) DB::table('ai_requests')->orderByDesc('id')->value('prompt_id'))->toBe($moi->id)
         ->and(AiPrompt::query()->where('kind', 'word')->where('is_active', 1)->count())->toBe(1)
-        ->and(json_decode(dongNhatKy('ai_prompt.dung')['changes'], true))->toBe(['before' => ['version' => 1], 'after' => ['version' => 2]]);
+        ->and(json_decode(dongNhatKy('ai_prompt.dung')['changes'], true))->toEqual(['before' => ['version' => 1], 'after' => ['version' => 2]]);
 });
 
 it('Quay lại bản trước: trả về bản cũ, có nhật ký; bản đầu tiên không có nút quay lại', function () {
@@ -138,7 +138,7 @@ it('Quay lại bản trước: trả về bản cũ, có nhật ký; bản đầ
     Livewire::test(ViewAiPrompt::class, ['record' => $moi->id])->assertActionVisible('quay-lai')->callAction('quay-lai');
 
     expect(AiPrompt::dangDung('word')->id)->toBe($this->word->id)
-        ->and(json_decode(dongNhatKy('ai_prompt.quay_lai')['changes'], true))->toBe(['before' => ['version' => 2], 'after' => ['version' => 1]]);
+        ->and(json_decode(dongNhatKy('ai_prompt.quay_lai')['changes'], true))->toEqual(['before' => ['version' => 2], 'after' => ['version' => 1]]);
 });
 
 it('đổi model ở Cài đặt AI thì lượt kế tiếp gửi model mới', function () {

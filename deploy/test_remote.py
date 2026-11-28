@@ -60,6 +60,12 @@ class RemoteScriptsTest(unittest.TestCase):
     def current(self):
         return Path(os.readlink(self.app / "current")).name
 
+    def du_cham(self, giay):
+        """du giả ngủ $giay giây rồi mới in (như máy chủ chậm)."""
+        du = self.home / "bin" / "du"
+        du.write_text(f"#!/usr/bin/env bash\nsleep {giay}\necho \"1.0M\t$2\"\n")
+        du.chmod(0o755)
+
     def chay(self, script, *args, **extra):
         return subprocess.run(["bash", str(HERE / script), *args], env={**self.env, **extra},
                               capture_output=True, text=True)
@@ -198,6 +204,48 @@ class RemoteScriptsTest(unittest.TestCase):
         self.assertIn("seed hỏng", r.stdout)
         self.assertEqual(self.current(), "20260101000000-aaaaaaa")
         self.assertFalse((self.app / "releases" / name).exists())
+
+    def test_deploy_xoa_ban_do_moi_hon_ban_dang_chay(self):
+        self.ban("20260101000000-aaaaaaa", tot=True)
+        self.ban("20260102000000-bbbbbbb")            # cũ hơn bản đang chạy, chưa qua kiểm: giữ
+        self.ban("20260103000000-ccccccc", tot=True)  # đang chạy
+        self.ban("20260104000000-ddddddd")            # dở: deploy bị ngắt
+        self.ban("20260105000000-eeeeeee", tot=True)  # mới hơn nhưng đã qua kiểm: giữ
+        self.dat_current("20260103000000-ccccccc")
+        name = "20260106000000-fffffff"
+        self.goi_ban(name)
+        r = self.chay("remote-deploy.sh", name)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("Xoá bản dở: 20260104000000-ddddddd", r.stdout)
+        self.assertEqual(r.stdout.count("Xoá bản dở:"), 1)
+        self.assertLess(r.stdout.index("Xoá bản dở:"), r.stdout.index("== Giải nén"))
+        con = sorted(p.name for p in (self.app / "releases").iterdir())
+        self.assertNotIn("20260104000000-ddddddd", con)
+        for giu in ("20260103000000-ccccccc", "20260105000000-eeeeeee", name):
+            self.assertIn(giu, con)
+
+    def test_deploy_chua_co_current_thi_khong_xoa_gi(self):
+        self.ban("20260101000000-aaaaaaa")
+        name = "20260102000000-bbbbbbb"
+        self.goi_ban(name)
+        r = self.chay("remote-deploy.sh", name)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertNotIn("Xoá bản dở", r.stdout)
+        self.assertTrue((self.app / "releases" / "20260101000000-aaaaaaa").is_dir())
+        self.assertEqual(self.current(), name)
+
+    def test_deploy_du_qua_cham_van_xong_khong_in_so(self):
+        self.ban("20260101000000-aaaaaaa", tot=True)
+        self.dat_current("20260101000000-aaaaaaa")
+        self.du_cham(5)
+        name = "20260102000000-bbbbbbb"
+        self.goi_ban(name)
+        r = self.chay("remote-deploy.sh", name, DU_TOI_DA="1")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("Chưa đo được dung lượng (quá 1 giây)", r.stdout)
+        self.assertNotRegex(r.stdout, r"(?m)^(Thư mục app|Cả thư mục nhà):")
+        self.assertIn(f"Xong: {name}", r.stdout)
+        self.assertEqual(self.current(), name)
 
     def test_deploy_thieu_goi_thi_dung(self):
         self.ban("20260101000000-aaaaaaa", tot=True)
