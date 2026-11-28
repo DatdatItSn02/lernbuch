@@ -550,6 +550,19 @@ dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	tài khoản AI (12, 13) tron
 dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	tài khoản 14, 15 dùng được AI ngay; chạy lại thì mất cuộc trò chuyện, bài học AI, câu đã viết, nhật ký AI
 dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	tài khoản 16 chấm phát âm được ngay; 16, 17 chạy lại thì mất lượt chấm, báo lỗi, yêu cầu Liên hệ, dấu đã đọc; tài khoản khác giữ nguyên
 dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	không tạo gì trên máy chủ thật, kể cả khi chạy db:seed --force
+dat	pest	-	tests/Feature/NhapChayThuTest.php	file mẫu trên database trống: mọi mục là tạo mới, đúng số mục từng loại, không ghi dòng nào
+dat	pest	-	tests/Feature/NhapChayThuTest.php	thẻ giống hệt là giữ nguyên; đổi một nghĩa là sửa với đúng một trường khác
+dat	pest	-	tests/Feature/NhapChayThuTest.php	chủ đề có sẵn trên web: @mã tìm chủ đề nhỏ cùng loại thẻ; không có thì missing_ref, khác loại thì topic_collection
+dat	pest	-	tests/Feature/NhapChayThuTest.php	lỗi của chạy thử: ba tầng chủ đề, khoá học lạ, nguồn đã có với quyền khác, đường dẫn bị chiếm
+dat	pest	-	tests/Feature/NhapChayThuTest.php	ánh xạ thẻ: mạo từ, giống (pl → p), số nhiều, dạng chia, nghĩa, câu ví dụ, dạng để tra, phần thêm
+dat	pest	-	tests/Feature/NhapChayThuTest.php	ánh xạ bài, câu, động từ: khối, chỗ trống ____, sắp xếp có mảnh câu, câu dịch thành điền từ, bảng chia Präsens
+hong	pest	-	tests/Feature/NhapChayThuTest.php	bài tập trỏ bài ngữ pháp có sẵn (@slug): không có thì missing_ref; mọi câu cùng một bài thì bộ gắn với bài đó
+dat	pest	-	tests/Feature/NhapKiemTepTest.php	24 ca dùng chung: cùng tập [mã, đường dẫn] ở lỗi và cảnh báo như bản Python
+dat	pest	-	tests/Feature/NhapKiemTepTest.php	file mẫu đạt, không cảnh báo; đọc được cả file có BOM
+dat	pest	-	tests/Feature/NhapKiemTepTest.php	file quá 2 MB là too_big; gốc là mảng hay chữ thường là json
+dat	pest	-	tests/Feature/NhapKiemTepTest.php	hơn 300 thẻ thì cảnh báo big_file, không phải lỗi
+dat	pest	-	tests/Feature/NhapKiemTepTest.php	schema có từ khoá lạ thì KhuonTep ném lỗi, không lặng lẽ bỏ qua
+dat	pest	-	tests/Feature/NhapKiemTepTest.php	số nguyên nhận cả 1.0, true không phải 1; thiếu và thừa trường báo ở object chứa nó
 dat	pest	-	tests/Feature/NhapLernbuchTest.php	chạy thử: đếm đúng theo loại, nguồn, cấp; bỏ thẻ đã tắt và dòng rỗng; không ghi gì
 dat	pest	-	tests/Feature/NhapLernbuchTest.php	ghi: thẻ, chủ đề 3 tầng, nghĩa, câu ví dụ, dạng từ, ngữ pháp, bài tập, động từ đúng nội dung
 dat	pest	-	tests/Feature/NhapLernbuchTest.php	dạng từ "–" (danh từ không có số nhiều) giữ nguyên, khác với để trống; chữ tìm có bản bỏ dấu và bản viết ae, oe, ue
