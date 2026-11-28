@@ -92,7 +92,7 @@ test('gửi yêu cầu Liên hệ, nhân viên trả lời, người học thấ
     await page.reload();
     await page.getByRole('link', { name: chuDe }).click();
     await expect(page.getByText('Đúng rồi bạn nhé.')).toBeVisible();
-    await expect(page.getByText('Lernbuch', { exact: true })).toBeVisible();
+    await expect(page.locator('#noi-dung').getByText('Lernbuch', { exact: true })).toBeVisible();
     await expect(page.getByText('Đã trả lời')).toBeVisible();
     await kiem(page, info, 'yeu-cau');
 });

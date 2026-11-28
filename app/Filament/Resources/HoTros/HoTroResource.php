@@ -100,7 +100,7 @@ class HoTroResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('created_at')->label('Lúc gửi')->formatStateUsing(fn ($state) => NhatKyAiResource::luc($state)),
+                TextColumn::make('created_at')->label('Lúc gửi')->formatStateUsing(fn ($state) => NhatKyAiResource::luc($state))->sortable(),
                 TextColumn::make('subject')->label('Chủ đề')->limit(60)->searchable(),
                 TextColumn::make('category')->label('Loại')->formatStateUsing(fn (?string $state) => LienHe::LOAI[(string) $state] ?? (string) $state)->placeholder('Không'),
                 TextColumn::make('email')->label('Email người gửi')->placeholder('Không'),

@@ -88,7 +88,7 @@ class BaoLoiResource extends Resource
         return $table
             ->modifyQueryUsing(fn (Builder $query) => $query->with(['user:id,email', 'nguoiNhan:id,email']))
             ->columns([
-                TextColumn::make('created_at')->label('Lúc gửi')->formatStateUsing(fn ($state) => NhatKyAiResource::luc($state)),
+                TextColumn::make('created_at')->label('Lúc gửi')->formatStateUsing(fn ($state) => NhatKyAiResource::luc($state))->sortable(),
                 TextColumn::make('target_type')->label('Loại mục')->formatStateUsing(fn (string $state) => BaoLoi::LOAI[$state] ?? $state),
                 TextColumn::make('muc')->label('Mục')->state(fn (ContentReport $record) => self::tenMuc($record)),
                 TextColumn::make('reason')->label('Lý do')->formatStateUsing(fn (string $state) => BaoLoi::LY_DO[$state] ?? $state),
