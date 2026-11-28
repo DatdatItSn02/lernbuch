@@ -71,6 +71,18 @@ Web chạy ở `127.0.0.1:8001`, không dùng `localhost:8000` để không trù
 - Trang Cài đặt AI có mục Chấm phát âm: cách chấm, số giây tối đa, lượt thử mỗi ngày, số giây miễn phí mỗi tháng (bậc F0: 5 giờ = 18000 giây), ngưỡng chuyển sang dự phòng. Trang không bao giờ hiện khoá, chỉ báo đã có hay chưa. Thống kê AI có dòng lượt chấm hôm nay và số phút tháng này.
 - Thử Azure thật: workflow `phat-am-thu` (đẩy nhánh `phat-am/thu`) sinh 8 file WAV bằng Piper và ffmpeg rồi chạy `php artisan app:phat-am-thu`; kết quả ở nhánh `ci-results`, thư mục `phat-am-thu/`.
 
+## Nhập nội dung (G2 tuần 4)
+
+- File JSON `lernbuch-import v1` (`import/`), nhập ở trang quản trị **Nhập nội dung** theo sáu bước: kiểm tra, chạy thử (không ghi gì), duyệt (bỏ chọn mục không nhận), nhập nháp, audio (workflow `audio`), xuất bản. Hoàn tác được cả lượt, trước hay sau khi xuất bản.
+- Code: `app/Support/NhapNoiDung/` (`KiemTep`, `ChayThu`, `GhiNhap`, `LuotNhap`), job `ChayLuotNhap`, trang `app/Filament/Resources/LuotNhaps/`; bảng `content_imports`, `content_import_items`.
+- Trang **Từ hay được tra bằng AI** tạo thẻ nháp từ kết quả Tra từ AI. Hướng dẫn cho người dùng: `docs/nhap-noi-dung.md`.
+
+## Sao lưu database
+
+- Deploy có migration mới thì chạy `php artisan app:sao-luu --neu-co-migration` ngay trước `migrate`: `mariadb-dump` (hoặc `mysqldump`) ra `storage/app/sao-luu/<ngày giờ>-<bản>.sql.gz`, giữ 7 bản. Sao lưu hỏng thì deploy dừng, không migrate.
+- Mật khẩu đi qua file tạm quyền 0600 (`--defaults-extra-file`), không lên dòng lệnh, không vào log. `app:dung-luong` in thêm số bản và dung lượng.
+- Khôi phục: `docs/huong-dan-alwaysdata.md`, mục Sao lưu và khôi phục database.
+
 ## Quy ước database
 
 Không khoá ngoại; thời gian lưu Unix timestamp (INT), trừ 10 bảng của Laravel; bảng có trang quản lý đủ cột `created_*`, `updated_*`, `deleted_*`. Đổi cấu trúc bằng migration mới, mỗi lần deploy chỉ thêm, không xoá cột.

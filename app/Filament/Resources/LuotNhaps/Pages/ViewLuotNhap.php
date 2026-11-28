@@ -84,6 +84,7 @@ class ViewLuotNhap extends ViewRecord
                 ->requiresConfirmation()
                 ->modalHeading('Duyệt lượt nhập này?')
                 ->modalDescription(fn () => 'Nhận '.LuotNhap::soMucNhan($this->luot()).' mục (thẻ, bài ngữ pháp, câu bài tập, động từ).')
+                ->modalSubmitActionLabel('Duyệt ngay')
                 ->action(fn () => $this->lam(fn () => LuotNhap::duyet($this->luot(), $this->nhanVien()), 'Đã duyệt')),
 
             Action::make('nhap')->label('Nhập')->icon(Heroicon::OutlinedArrowDownTray)

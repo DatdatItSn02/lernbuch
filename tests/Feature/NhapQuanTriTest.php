@@ -84,7 +84,9 @@ it('người duyệt đi hết Chọn mục, Duyệt, Nhập, Xuất bản, Hoà
     $mo()->assertActionHidden('duyet')->assertActionVisible('nhap')->callAction('nhap');
     expect($luot->refresh()->status)->toBe('imported');
 
-    $mo()->assertActionHidden('nhap')->mountAction('xuat_ban')->assertSee('Còn 3 từ chưa có audio');
+    $thieu = count(LuotNhap::audio($luot)['thieu']);
+    expect($thieu)->toBe(3);
+    $mo()->assertActionHidden('nhap')->mountAction('xuat_ban')->assertSee("Còn {$thieu} từ chưa có audio");
     $mo()->callAction('xuat_ban');
     expect($luot->refresh()->status)->toBe('published');
 

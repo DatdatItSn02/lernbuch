@@ -15,6 +15,9 @@ class TongQuanWidget extends Widget
 
     protected static ?int $sort = -1;
 
+    /** Vẽ cùng trang (không tải sau): cảnh báo hiện ngay, test đọc được trong HTML của trang. */
+    protected static bool $isLazy = false;
+
     /** @return array<string, mixed> */
     protected function getViewData(): array
     {

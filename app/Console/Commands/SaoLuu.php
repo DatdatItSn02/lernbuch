@@ -4,7 +4,6 @@ namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Database\Migrations\Migrator;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Process;
 use Throwable;
 
@@ -135,8 +134,12 @@ class SaoLuu extends Command
     private static function timCongCu(): ?string
     {
         foreach (self::CONG_CU as $ten) {
-            if (Process::run(['sh', '-c', 'command -v '.$ten])->successful()) {
-                return $ten;
+            try {
+                if (Process::run(['sh', '-c', 'command -v '.$ten])->successful()) {
+                    return $ten;
+                }
+            } catch (Throwable) {
+                // không chạy được sh: coi như không có công cụ này
             }
         }
 

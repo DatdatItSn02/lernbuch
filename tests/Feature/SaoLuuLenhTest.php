@@ -18,8 +18,6 @@ beforeEach(function () {
     $ket = config('database.default');
     config(["database.connections.{$ket}.host" => 'may-chu-bi-mat.vidu', "database.connections.{$ket}.username" => 'nguoi_dung_bi_mat',
         "database.connections.{$ket}.password" => MAT_KHAU_GIA]);
-    $this->goi = [];
-    $this->tamTrongLuc = null;
     $this->ketNoiChinh = $ket;
 });
 
@@ -36,27 +34,33 @@ function coMigrationCho(): void
 }
 
 /**
- * Giả lập công cụ: $co là công cụ có trên máy; $dump(path) viết file kết quả, trả mã thoát.
+ * Giả lập công cụ: $co là công cụ có trên máy; $dump(path) viết file kết quả, trả mã thoát. Trả về chỗ ghi lại các lần
+ * gọi công cụ dump ($g->goi) và file tạm lúc công cụ chạy ($g->tam). (Không ghi vào thuộc tính của test: test() trả một
+ * proxy, gán thêm phần tử vào mảng qua proxy thì PHP báo lỗi.)
  *
  * @param  list<string>  $co
  */
-function giaCongCu(array $co, ?Closure $dump = null): void
+function giaCongCu(array $co, ?Closure $dump = null): stdClass
 {
-    $t = test();
-    Process::fake(function (PendingProcess $p) use ($co, $dump, $t) {
-        $lenh = is_array($p->command) ? $p->command : [$p->command];
+    $g = (object) ['goi' => [], 'tam' => null];
+    Process::fake(function (PendingProcess $p) use ($co, $dump, $g) {
+        // Lệnh có thể là mảng hoặc chuỗi đã thoát (tuỳ bản Laravel): quy về mảng
+        $lenh = is_array($p->command) ? array_values($p->command) : array_map(fn ($x) => trim($x, "'\""), preg_split('/\s+/', trim($p->command)) ?: []);
+        $chuoi = implode(' ', $lenh);
 
-        if ($lenh[0] === 'sh') {
-            return Process::result(exitCode: in_array(substr($lenh[2], strlen('command -v ')), $co, true) ? 0 : 1);
+        if (preg_match('/command -v ([\w-]+)/', $chuoi, $m)) {
+            return Process::result(exitCode: in_array($m[1], $co, true) ? 0 : 1);
         }
 
-        $t->goi[] = $lenh;
-        $tam = substr((string) collect($lenh)->first(fn ($x) => str_starts_with($x, '--defaults-extra-file=')), strlen('--defaults-extra-file='));
-        $t->tamTrongLuc = ['ton_tai' => is_file($tam), 'quyen' => is_file($tam) ? fileperms($tam) & 0777 : null, 'chu' => is_file($tam) ? file_get_contents($tam) : '', 'duong' => $tam];
-        $ra = substr((string) collect($lenh)->first(fn ($x) => str_starts_with($x, '--result-file=')), strlen('--result-file='));
+        $g->goi[] = $lenh;
+        $thamSo = fn (string $ten) => preg_match('/--'.$ten.'=(\S+)/', $chuoi, $m) ? $m[1] : '';
+        $tam = $thamSo('defaults-extra-file');
+        $g->tam = ['ton_tai' => is_file($tam), 'quyen' => is_file($tam) ? fileperms($tam) & 0777 : null, 'chu' => is_file($tam) ? (string) file_get_contents($tam) : '', 'duong' => $tam];
 
-        return Process::result(exitCode: $dump !== null ? $dump($ra) : 0);
+        return Process::result(exitCode: $dump !== null ? $dump($thamSo('result-file')) : 0);
     });
+
+    return $g;
 }
 
 function dumpTot(string $ra): int
@@ -72,29 +76,29 @@ function banSaoLuu(): array
 }
 
 it('không có migration chờ: không gọi công cụ, mã 0', function () {
-    giaCongCu(['mariadb-dump'], fn ($ra) => dumpTot($ra));
+    $g = giaCongCu(['mariadb-dump'], fn ($ra) => dumpTot($ra));
 
     $this->artisan('app:sao-luu', ['--neu-co-migration' => true])->expectsOutputToContain('Không có migration mới, không sao lưu')->assertSuccessful();
-    expect($this->goi)->toBe([])->and(banSaoLuu())->toBe([]);
+    expect($g->goi)->toBe([])->and(banSaoLuu())->toBe([]);
 });
 
 it('có migration chờ: gọi đúng một lần, mật khẩu ở file tạm 0600 rồi file tạm bị xoá; file .gz giải nén ra đúng nội dung', function () {
     coMigrationCho();
-    giaCongCu(['mariadb-dump', 'mysqldump'], fn ($ra) => dumpTot($ra));
+    $g = giaCongCu(['mariadb-dump', 'mysqldump'], fn ($ra) => dumpTot($ra));
 
     expect(Artisan::call('app:sao-luu', ['--neu-co-migration' => true, '--ten' => '20261129-abc1234']))->toBe(0);
     $ra = Artisan::output();
-    $dong = implode(' ', $this->goi[0]);
+    $dong = implode(' ', $g->goi[0]);
 
-    expect($this->goi)->toHaveCount(1)
-        ->and($this->goi[0][0])->toBe('mariadb-dump')
-        ->and($this->goi[0])->toContain('--single-transaction', '--quick', '--no-tablespaces', '--skip-lock-tables', '--default-character-set=utf8mb4')
-        ->and(end($this->goi[0]))->toBe((string) config('database.connections.'.config('database.default').'.database'))
+    expect($g->goi)->toHaveCount(1)
+        ->and($g->goi[0][0])->toBe('mariadb-dump')
+        ->and($g->goi[0])->toContain('--single-transaction', '--quick', '--no-tablespaces', '--skip-lock-tables', '--default-character-set=utf8mb4')
+        ->and(end($g->goi[0]))->toBe((string) config('database.connections.'.config('database.default').'.database'))
         ->and($dong)->not->toContain('p@ss')->not->toContain('nguoi_dung_bi_mat')->not->toContain('may-chu-bi-mat')
-        ->and($this->tamTrongLuc['ton_tai'])->toBeTrue()
-        ->and($this->tamTrongLuc['quyen'])->toBe(0600)
-        ->and($this->tamTrongLuc['chu'])->toContain('[client]')->toContain('password="p@ss \"w0rd\" \\\\ ;#x"')->toContain('user="nguoi_dung_bi_mat"')
-        ->and(is_file($this->tamTrongLuc['duong']))->toBeFalse();
+        ->and($g->tam['ton_tai'])->toBeTrue()
+        ->and($g->tam['quyen'])->toBe(0600)
+        ->and($g->tam['chu'])->toContain('[client]')->toContain('password="p@ss \"w0rd\" \\\\ ;#x"')->toContain('user="nguoi_dung_bi_mat"')
+        ->and(is_file($g->tam['duong']))->toBeFalse();
 
     $ban = banSaoLuu();
     expect($ban)->toHaveCount(1)->and($ban[0])->toMatch('/^\d{14}-20261129-abc1234\.sql\.gz$/')
@@ -104,25 +108,25 @@ it('có migration chờ: gọi đúng một lần, mật khẩu ở file tạm 0
 });
 
 it('không có mariadb-dump thì dùng mysqldump', function () {
-    giaCongCu(['mysqldump'], fn ($ra) => dumpTot($ra));
+    $g = giaCongCu(['mysqldump'], fn ($ra) => dumpTot($ra));
 
     $this->artisan('app:sao-luu')->assertSuccessful();
-    expect($this->goi[0][0])->toBe('mysqldump');
+    expect($g->goi[0][0])->toBe('mysqldump');
 });
 
 it('công cụ thoát mã khác 0: mã 1, không để lại .sql hay .gz, file tạm vẫn bị xoá, không in lỗi của công cụ', function () {
-    giaCongCu(['mariadb-dump'], function (string $ra) {
+    $g = giaCongCu(['mariadb-dump'], function (string $ra) {
         file_put_contents($ra, '-- dở');
 
         return 2;
     });
 
     $this->artisan('app:sao-luu')->expectsOutputToContain('mariadb-dump thoát mã 2')->doesntExpectOutputToContain('may-chu-bi-mat')->assertFailed();
-    expect(banSaoLuu())->toBe([])->and(is_file($this->tamTrongLuc['duong']))->toBeFalse();
+    expect(banSaoLuu())->toBe([])->and(is_file($g->tam['duong']))->toBeFalse();
 });
 
 it('file ra thiếu dòng "-- Dump completed", quá nhỏ hoặc không có: mã 1, không để lại file', function (string $kieu) {
-    giaCongCu(['mariadb-dump'], function (string $ra) use ($kieu) {
+    $g = giaCongCu(['mariadb-dump'], function (string $ra) use ($kieu) {
         match ($kieu) {
             'thieu_dong_ket' => file_put_contents($ra, str_repeat("INSERT INTO t VALUES (1);\n", 100)),
             'qua_nho' => file_put_contents($ra, "-- Dump completed\n"),
@@ -137,10 +141,10 @@ it('file ra thiếu dòng "-- Dump completed", quá nhỏ hoặc không có: mã
 })->with(['thieu_dong_ket', 'qua_nho', 'khong_co_file']);
 
 it('thiếu cả hai công cụ: mã 1 và đúng câu báo', function () {
-    giaCongCu([]);
+    $g = giaCongCu([]);
 
     $this->artisan('app:sao-luu')->expectsOutputToContain('✘ Máy chủ không có mariadb-dump hay mysqldump')->assertFailed();
-    expect($this->goi)->toBe([]);
+    expect($g->goi)->toBe([]);
 });
 
 it('đang có 9 bản thì sau khi chạy còn 7 bản mới nhất', function () {
@@ -148,7 +152,7 @@ it('đang có 9 bản thì sau khi chạy còn 7 bản mới nhất', function (
     foreach (range(1, 9) as $i) {
         file_put_contents($this->thuMuc.sprintf('/2026010%d000000-cu.sql.gz', $i), 'x');
     }
-    giaCongCu(['mariadb-dump'], fn ($ra) => dumpTot($ra));
+    $g = giaCongCu(['mariadb-dump'], fn ($ra) => dumpTot($ra));
 
     $this->artisan('app:sao-luu', ['--ten' => 'moi'])->expectsOutputToContain('đang giữ 7 bản')->assertSuccessful();
     $ban = banSaoLuu();
@@ -157,10 +161,10 @@ it('đang có 9 bản thì sau khi chạy còn 7 bản mới nhất', function (
 });
 
 it('kết nối sqlite: bỏ qua, mã 0, không gọi gì', function () {
-    giaCongCu(['mariadb-dump'], fn ($ra) => dumpTot($ra));
+    $g = giaCongCu(['mariadb-dump'], fn ($ra) => dumpTot($ra));
     config(['database.connections.sqlite_thu' => ['driver' => 'sqlite', 'database' => ':memory:'], 'database.default' => 'sqlite_thu']);
 
     $this->artisan('app:sao-luu', ['--neu-co-migration' => true])->expectsOutputToContain('bỏ qua')->assertSuccessful();
-    expect($this->goi)->toBe([]);
+    expect($g->goi)->toBe([]);
     Process::assertNothingRan();
 });

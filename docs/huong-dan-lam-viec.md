@@ -121,6 +121,19 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | App: ghi âm, hỗ trợ | `lib/ghiAm.ts`, `lib/wav.ts`, `lib/phatAm.ts`, `components/ai/ChamPhatAm.tsx`, `components/NutBaoLoi.tsx`, `lib/hoTro.ts`, `screens/hoTro/` | Chữ ở nhóm `phatAm`, `hoTro` của `vi.ts` |
 | Tài khoản thử | `NguoiHocThuSeeder`: 16 (phát âm), 17 (báo lỗi, liên hệ, đã đọc) | Micro giả của Chromium bật sẵn trong `playwright.config.ts` |
 
+**Có thêm từ tuần 4 của G2** (nhập nội dung, Tổng quan, sao lưu)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Kiểm file nhập | `app/Support/NhapNoiDung/KiemTep.php` (`doc`, `kiem`), `KhuonTep.php` (tập con JSON Schema) | 24 ca dùng chung với `import/validate_import.py`: `tests/chung/nhap-kiem-tra.json` |
+| Chạy thử, ánh xạ | `ChayThu::lap($data)` → `{items, errors, stats}`; `AnhXa` (`maChuDe`, `maChuDeNho`, `the`, `bai`, `cau`, `dongTu`, `CAP`, `NHOM_MOI`) | Tham chiếu giữa mục bằng khoá có `_` (`_chu_de`, `_cha`, `_chuong`, `_bo`, `_bai`) |
+| Ghi, xuất bản, hoàn tác | `GhiNhap::nhap/xuatBan/hoanTac` trong job `ChayLuotNhap` (một transaction, khoá `nhap-noi-dung`) | Hỏng thì lượt `failed`, `meta.buoc_hong`, lỗi mã `job` |
+| Các bước và quyền | `LuotNhap`: `taiLen`, `chonMuc`, `duyet`, `nhap`, `xuatBan`, `hoanTac`, `duocBam($luot, $buoc)`, `audio($luot)` | Ghi nhật ký `nhap.*` lúc bấm |
+| Hàm test nhập | `tests/Pest.php`: `fileMauNhap(fn ($d) => …)`, `luotMau($sua, $nguoi)`, `nhapLuot($luot, $nguoi, $xuatBan)`, `demBangNoiDung()` | `nhapLuot` báo luôn lỗi của job khi bước hỏng |
+| Từ hay được tra | `app/Support/QuanTri/TuHayTra.php` (`danhSach`, `taoThe`), `TrangTuHayTra` | Thẻ tạo ra là nháp, `card_key` `ai-<slug>` |
+| Tổng quan | `app/Support/QuanTri/TongQuan.php` (`so`, `canhBao`), `app/Filament/Widgets/TongQuanWidget.php` | Lỗi cấu hình: cache `HoiAi::DAU_LOI_CAU_HINH`, `BoChamAzure::DAU_LOI_CAU_HINH` |
+| Sao lưu | `app/Console/Commands/SaoLuu.php` (`thuMuc`, `tomTat`), bước trong `deploy/remote-deploy.sh` | Test bằng `Process::fake(fn (PendingProcess $p) => …)`; thư mục đổi bằng `config('sao_luu.thu_muc')` |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**
@@ -150,6 +163,12 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - Nút gửi trong hộp thoại của một hành động trùng tên với nút mở nó: đặt `->modalSubmitActionLabel('…')` riêng để test trình duyệt bấm đúng.
 - Larastan báo `nullCoalesce.offset` khi dùng `??` trên khoá mà kiểu `@param` đã ghi là luôn có: bỏ `??`, hoặc nới kiểu.
 - Pint xếp `use` theo bảng chữ cái cả phần sau dấu `\`: `App\Notifications\…` đứng trước `App\Support\…`.
+- Cột `sort` của `grammar_chapters` (và vài bảng cũ) là SMALLINT có dấu, tối đa 32767: số thứ tự "xếp sau cùng" của chương mới dùng `30000 + n`, không dùng `90000`. Xem kiểu cột trong `schema.sql` trước khi đặt số lớn.
+- Pest: giá trị kiểu `Closure` trong `->with([...])` bị Pest gọi để lấy dữ liệu; muốn truyền một hàm thì truyền tên ca (chuỗi) rồi `match` trong test.
+- Larastan đọc sai docblock một dòng có nhiều thẻ (`/** @template T @param … */`): viết mỗi thẻ một dòng.
+- Larastan: ghi đè `getEloquentQuery()` thì đừng ghi `@return Builder<Model>`; để như `NguoiHocResource`.
+- `ChonBoNoi::ten()` ngoài production tự về `fake` khi thiếu khoá: test cảnh báo "thiếu khoá" phải `app()->detectEnvironment(fn () => 'production')` rồi trả lại.
+- Test đổi `database.default` (vd sang sqlite) phải trả lại ở `afterEach`, không thì RefreshDatabase lùi transaction nhầm kết nối.
 
 **App học và test**
 
@@ -167,6 +186,8 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - Gói Free chỉ có 3 lượt AI mỗi ngày: tài khoản thử cần nhiều lượt thì seeder cấp gói `premium_12m`.
 - Playwright: chữ "Lernbuch" có cả ở thanh đầu trang; tìm chữ trong nội dung thì bắt đầu từ `page.locator('#noi-dung')`.
 - Test trình duyệt nào làm nội dung mới hiện ra với người học thì làm lệch test khác đang chạy song song: giữ nội dung ở trạng thái nháp, phần xuất bản kiểm bằng Pest.
+- Ô chọn kiểu Filament có nút xoá giá trị (`.fi-select-input-value-remove-btn`) nhỏ hơn 24px: theme admin đã nới cỡ nút; ô chọn mới vẫn nên kiểm `target-size` ở `quan-tri.spec.ts`.
+- `nhap.spec.ts` chỉ chạy ở dự án `may-tinh` và không bấm Xuất bản (hai cỡ màn hình dùng chung database và chung khoá của file mẫu).
 - `quan-tri.spec.ts` từng hỏng một lần vì chuyển trang khi trang sửa nguồn chưa nạp xong script (`textareaFormComponent is not defined`); gặp lại thì chờ `networkidle` trước khi rời trang đó.
 - **Từ 29/11:** giao diện mặc định sẽ là tiếng Anh (làm ở G3), tiếng Việt là lựa chọn. Chưa đổi gì bây giờ, nhưng mọi chữ mới của app học phải nằm trong `i18n/vi.ts`, chữ của email trong `lang/vi/thu.php`, và nội dung do quản trị soạn (trang trợ giúp) phải lưu kèm mã ngôn ngữ.
 

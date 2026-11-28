@@ -37,6 +37,10 @@ const MAN: [string, string, RegExp | null][] = [
     ['bao-loi', '/admin/bao-loi', null],
     ['ho-tro', '/admin/ho-tro', null],
     ['tro-giup', '/admin/tro-giup', null],
+    // Lượt nhập nội dung: nhap.spec.ts tạo rồi hoàn tác lượt của nó, danh sách có thể trống; Từ hay được tra có thể trống
+    ['nhap-noi-dung', '/admin/nhap-noi-dung', null],
+    ['nhap-tai-len', '/admin/nhap-noi-dung/create', null],
+    ['tu-hay-tra', '/admin/tu-hay-tra', null],
 ];
 
 /** Mở trang quản trị bằng phiên của nhân viên thử, ở giao diện sáng hay tối (Filament đọc localStorage "filament:theme:mode"). */
