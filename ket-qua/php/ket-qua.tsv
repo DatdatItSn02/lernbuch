@@ -224,6 +224,8 @@ dat	pest	-	tests/Feature/AiCongTest.php	tắt công tắc giữa hai lượt th�
 dat	pest	-	tests/Feature/AiCongTest.php	tắt công tắc giữa hai lượt thì lượt sau bị chặn ở mọi đường; bật lại thì dùng tiếp with data set "('viet-cau')"
 dat	pest	-	tests/Feature/AiCongTest.php	tắt công tắc giữa hai lượt thì lượt sau bị chặn ở mọi đường; bật lại thì dùng tiếp with data set "('tro-chuyen')"
 dat	pest	-	tests/Feature/AiCongTest.php	tắt công tắc giữa hai lượt thì lượt sau bị chặn ở mọi đường; bật lại thì dùng tiếp with data set "('bai-hoc')"
+dat	pest	-	tests/Feature/AiCongTest.php	chấm phát âm và bản dự phòng × năm ca cổng: đúng mã, không gọi bộ chấm, không ghi gì with data set "('ai/phat-am')"
+dat	pest	-	tests/Feature/AiCongTest.php	chấm phát âm và bản dự phòng × năm ca cổng: đúng mã, không gọi bộ chấm, không ghi gì with data set "('ai/phat-am/du-phong')"
 dat	pest	-	tests/Feature/AiDanhSachThuTest.php	công tắc tắt: ai_tam_tat cho mọi người, khối ai là hidden
 dat	pest	-	tests/Feature/AiDanhSachThuTest.php	giai đoạn thử: ngoài danh sách thì ai_chua_mo và hidden; trong danh sách thì dùng được
 dat	pest	-	tests/Feature/AiDanhSachThuTest.php	mở cho mọi người từ 18 tuổi: người ngoài danh sách cũng dùng được
@@ -246,6 +248,7 @@ dat	pest	-	tests/Feature/AiDuLieuGuiTest.php	cả 10 đường gọi AI: chữ g
 dat	pest	-	tests/Feature/AiDuLieuGuiTest.php	cả 10 đường gọi AI: chữ gửi đi không có tên, email, mã tài khoản của người học with data set "('viet-cau')"
 dat	pest	-	tests/Feature/AiDuLieuGuiTest.php	cả 10 đường gọi AI: chữ gửi đi không có tên, email, mã tài khoản của người học with data set "('tro-chuyen')"
 dat	pest	-	tests/Feature/AiDuLieuGuiTest.php	cả 10 đường gọi AI: chữ gửi đi không có tên, email, mã tài khoản của người học with data set "('bai-hoc')"
+dat	pest	-	tests/Feature/AiDuLieuGuiTest.php	chấm phát âm: yêu cầu gửi Azure chỉ có file ghi âm, câu mẫu, mã ngôn ngữ; không có tên, email, mã tài khoản, IP
 dat	pest	-	tests/Feature/AiGiaiThichTuApiTest.php	trả đúng khuôn và số lượt; nhật ký ghi loại, thẻ, token và chi phí quy đổi
 dat	pest	-	tests/Feature/AiGiaiThichTuApiTest.php	AI nhận đúng từ và nghĩa tiếng Việt của thẻ, gói trong prompt đang dùng
 dat	pest	-	tests/Feature/AiGiaiThichTuApiTest.php	trình độ trong prompt: trình độ tự chọn, chưa chọn thì cấp của thẻ, không có thì A1
@@ -549,6 +552,60 @@ dat	pest	-	tests/Feature/PagesTest.php	có manifest đủ điều kiện cài ap
 dat	pest	-	tests/Feature/PagesTest.php	trang kiểm chữ có đủ vai trò chữ và không cho máy tìm kiếm lập chỉ mục
 dat	pest	-	tests/Feature/PagesTest.php	/up trả 500 khi một kiểm tra sức khoẻ lỗi (để workflow deploy tự quay lại)
 dat	pest	-	tests/Feature/PagesTest.php	/up không lỗi trên máy dev dù có kiểm tra cố ý hỏng chỉ dành cho bản phát hành
+dat	pest	-	tests/Feature/PhatAmApiTest.php	đọc đúng: trả điểm và từng từ, câu mẫu lấy từ thẻ, lưu một dòng chấm và một dòng nhật ký
+dat	pest	-	tests/Feature/PhatAmApiTest.php	sai một từ và bỏ một từ: lỗi từng từ khớp dữ liệu bộ chấm trả
+dat	pest	-	tests/Feature/PhatAmApiTest.php	theo câu ví dụ: câu mẫu là câu ví dụ, ngữ cảnh card_example
+dat	pest	-	tests/Feature/PhatAmApiTest.php	im lặng: không gọi bộ chấm, không trừ lượt, không tính giây của tháng
+dat	pest	-	tests/Feature/PhatAmApiTest.php	tiếng ồn: trả empty, noise; không trừ lượt
+dat	pest	-	tests/Feature/PhatAmApiTest.php	quá 15 giây, không phải WAV, quá lớn: 422 đúng mã, không gọi bộ chấm, không ghi gì with data set "dataset "dài""
+dat	pest	-	tests/Feature/PhatAmApiTest.php	quá 15 giây, không phải WAV, quá lớn: 422 đúng mã, không gọi bộ chấm, không ghi gì with data set "dataset "không phải WAV""
+dat	pest	-	tests/Feature/PhatAmApiTest.php	quá 15 giây, không phải WAV, quá lớn: 422 đúng mã, không gọi bộ chấm, không ghi gì with data set "dataset "lớn""
+dat	pest	-	tests/Feature/PhatAmApiTest.php	số giây tối đa đổi trong cài đặt thì đổi theo
+dat	pest	-	tests/Feature/PhatAmApiTest.php	bộ chấm lỗi: 503, không trừ lượt, lưu dòng error
+dat	pest	-	tests/Feature/PhatAmApiTest.php	hết lượt: 429 kèm reset_at, bộ chấm không bị gọi, nhật ký quota
+dat	pest	-	tests/Feature/PhatAmApiTest.php	thẻ riêng của người khác, câu ví dụ không có: 404, không gọi bộ chấm
+dat	pest	-	tests/Feature/PhatAmApiTest.php	có cả hai mã, thiếu cả hai, thiếu audio: 422 with data set "dataset "cả hai""
+dat	pest	-	tests/Feature/PhatAmApiTest.php	có cả hai mã, thiếu cả hai, thiếu audio: 422 with data set "dataset "thiếu cả hai""
+dat	pest	-	tests/Feature/PhatAmApiTest.php	có cả hai mã, thiếu cả hai, thiếu audio: 422 with data set "dataset "thiếu audio""
+dat	pest	-	tests/Feature/PhatAmApiTest.php	cách chấm là trình duyệt thì 409; tắt thì 503
+dat	pest	-	tests/Feature/PhatAmAzureTest.php	gửi đúng địa chỉ, tham số, bốn đầu và nguyên file WAV
+dat	pest	-	tests/Feature/PhatAmAzureTest.php	đầu Pronunciation-Assessment giữ nguyên chữ có dấu (UTF-8, không \u-escape)
+dat	pest	-	tests/Feature/PhatAmAzureTest.php	AZURE_SPEECH_ENDPOINT thắng vùng; thiếu cả hai thì không gọi
+dat	pest	-	tests/Feature/PhatAmAzureTest.php	sáu câu trả lời mẫu ra đúng kết quả
+dat	pest	-	tests/Feature/PhatAmAzureTest.php	Success mà không có NBest hay Words là im lặng; Error là lỗi; từ đọc thừa
+dat	pest	-	tests/Feature/PhatAmAzureTest.php	lỗi HTTP và mạng ra đúng lý do; 401 ghi log cảnh báo nhưng không có khoá with data set "(401, 'config')"
+dat	pest	-	tests/Feature/PhatAmAzureTest.php	lỗi HTTP và mạng ra đúng lý do; 401 ghi log cảnh báo nhưng không có khoá with data set "(403, 'config')"
+dat	pest	-	tests/Feature/PhatAmAzureTest.php	lỗi HTTP và mạng ra đúng lý do; 401 ghi log cảnh báo nhưng không có khoá with data set "(400, 'http')"
+dat	pest	-	tests/Feature/PhatAmAzureTest.php	lỗi HTTP và mạng ra đúng lý do; 401 ghi log cảnh báo nhưng không có khoá with data set "(429, 'http')"
+dat	pest	-	tests/Feature/PhatAmAzureTest.php	lỗi HTTP và mạng ra đúng lý do; 401 ghi log cảnh báo nhưng không có khoá with data set "(500, 'http')"
+dat	pest	-	tests/Feature/PhatAmAzureTest.php	lỗi HTTP và mạng ra đúng lý do; 401 ghi log cảnh báo nhưng không có khoá with data set "dataset "hết giờ""
+dat	pest	-	tests/Feature/PhatAmAzureTest.php	trả 200 nhưng không phải JSON là lỗi http
+dat	pest	-	tests/Feature/PhatAmDuPhongTest.php	so chữ: hoa thường, dấu câu, ß và ss, giữ ä ö ü
+hong	pest	-	tests/Feature/PhatAmDuPhongTest.php	so chữ: từ sai, từ thừa, từ lặp đi đúng thứ tự, chuỗi rỗng
+dat	pest	-	tests/Feature/PhatAmDuPhongTest.php	lưu dòng browser không có điểm; không ghi ai_requests; không trừ lượt
+dat	pest	-	tests/Feature/PhatAmDuPhongTest.php	không nghe được gì thì status empty; theo câu ví dụ
+dat	pest	-	tests/Feature/PhatAmDuPhongTest.php	cách chấm là Azure thì 409; tắt thì 503; chữ quá 600 ký tự thì 422
+dat	pest	-	tests/Feature/PhatAmHanMucTest.php	cách chấm: tắt; bộ chấm giả; có khoá; thiếu khoá; thiếu vùng; chọn chỉ trình duyệt
+dat	pest	-	tests/Feature/PhatAmHanMucTest.php	tháng này đã dùng tới ngưỡng thì tự chuyển sang bản dự phòng
+dat	pest	-	tests/Feature/PhatAmHanMucTest.php	giây của tháng: không tính tháng trước, bản dự phòng, dòng không gửi đi; làm tròn lên
+dat	pest	-	tests/Feature/PhatAmHanMucTest.php	lượt mỗi ngày: chỉ đếm Azure chấm được; giai đoạn thử lấy số nhỏ hơn; qua nửa đêm của người học thì có lượt mới
+dat	pest	-	tests/Feature/PhatAmHanMucTest.php	GET /toi: khối pron chỉ có khi AI sẵn sàng
+dat	pest	-	tests/Feature/PhatAmHanMucTest.php	cài đặt sai bị bỏ qua: ngoài khoảng, sai kiểu, ngưỡng lớn hơn giây miễn phí
+dat	pest	-	tests/Feature/PhatAmHanMucTest.php	bộ chấm giả không được dùng ở production
+dat	pest	-	tests/Feature/PhatAmKhongLuuTest.php	sau 20 lượt chấm (ok, im lặng, lỗi) không có file mới, không cột nào chứa âm thanh, log không có chuỗi base64
+dat	pest	-	tests/Feature/PhatAmWavTest.php	file đúng: độ dài, số byte, có tiếng
+dat	pest	-	tests/Feature/PhatAmWavTest.php	có khối LIST nằm trước khối data vẫn đọc đúng
+dat	pest	-	tests/Feature/PhatAmWavTest.php	sai định dạng: 8 kHz, hai kênh, 8 bit, không phải PCM, thiếu data, không phải base64, MP3 đổi đuôi, rỗng with data set "dataset "8 kHz""
+dat	pest	-	tests/Feature/PhatAmWavTest.php	sai định dạng: 8 kHz, hai kênh, 8 bit, không phải PCM, thiếu data, không phải base64, MP3 đổi đuôi, rỗng with data set "dataset "hai kênh""
+dat	pest	-	tests/Feature/PhatAmWavTest.php	sai định dạng: 8 kHz, hai kênh, 8 bit, không phải PCM, thiếu data, không phải base64, MP3 đổi đuôi, rỗng with data set "dataset "8 bit""
+dat	pest	-	tests/Feature/PhatAmWavTest.php	sai định dạng: 8 kHz, hai kênh, 8 bit, không phải PCM, thiếu data, không phải base64, MP3 đổi đuôi, rỗng with data set "dataset "không phải PCM""
+dat	pest	-	tests/Feature/PhatAmWavTest.php	sai định dạng: 8 kHz, hai kênh, 8 bit, không phải PCM, thiếu data, không phải base64, MP3 đổi đuôi, rỗng with data set "dataset "thiếu data""
+dat	pest	-	tests/Feature/PhatAmWavTest.php	sai định dạng: 8 kHz, hai kênh, 8 bit, không phải PCM, thiếu data, không phải base64, MP3 đổi đuôi, rỗng with data set "dataset "không phải base64""
+dat	pest	-	tests/Feature/PhatAmWavTest.php	sai định dạng: 8 kHz, hai kênh, 8 bit, không phải PCM, thiếu data, không phải base64, MP3 đổi đuôi, rỗng with data set "dataset "MP3 đổi đuôi""
+dat	pest	-	tests/Feature/PhatAmWavTest.php	sai định dạng: 8 kHz, hai kênh, 8 bit, không phải PCM, thiếu data, không phải base64, MP3 đổi đuôi, rỗng with data set "dataset "data rỗng""
+dat	pest	-	tests/Feature/PhatAmWavTest.php	15,4 giây qua; 15,6 giây là quá dài
+dat	pest	-	tests/Feature/PhatAmWavTest.php	chuỗi quá dài bị chặn trước khi giải mã
+dat	pest	-	tests/Feature/PhatAmWavTest.php	im lặng, tiếng rất nhỏ và bản ghi dưới 0,3 giây là im lặng
 dat	pest	-	tests/Feature/QuanTriNguoiHocTest.php	cần quyền xem người dùng; chỉ liệt kê người học (không có nhân viên), tìm theo email; không có trang tạo, sửa
 dat	pest	-	tests/Feature/QuanTriNguoiHocTest.php	xem tiến độ: cùng số liệu với trang Hôm nay của người học (thẻ theo mức, đã ôn hôm nay, chuỗi, xu, phiên học)
 dat	pest	-	tests/Feature/QuanTriNguoiHocTest.php	khoá: đăng xuất mọi máy, API trả 403, trang app về đăng nhập, không đăng nhập lại được; mở khoá thì vào lại; ghi nhật ký có lý do
