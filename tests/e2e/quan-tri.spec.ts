@@ -33,6 +33,10 @@ const MAN: [string, string, RegExp | null][] = [
     ['ai-prompt', '/admin/ai-prompt', /\/admin\/ai-prompt\/\d+$/],
     ['thong-ke-ai', '/admin/thong-ke-ai', null],
     ['nhat-ky-ai', '/admin/nhat-ky-ai', null],
+    // Hàng chờ báo lỗi và yêu cầu có thể trống (ho-tro.spec.ts chạy song song): chỉ kiểm danh sách
+    ['bao-loi', '/admin/bao-loi', null],
+    ['ho-tro', '/admin/ho-tro', null],
+    ['tro-giup', '/admin/tro-giup', null],
 ];
 
 /** Mở trang quản trị bằng phiên của nhân viên thử, ở giao diện sáng hay tối (Filament đọc localStorage "filament:theme:mode"). */

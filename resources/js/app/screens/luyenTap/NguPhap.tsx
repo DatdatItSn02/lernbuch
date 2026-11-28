@@ -1,6 +1,6 @@
 // Ngữ pháp theo Lernbuch (viewGrammar, viewDoc): danh sách theo cấp và chương, tìm bài; trang bài có mục lục,
 // nội dung theo khối, nút luyện tập bài này, bài trước và bài sau.
-import { ArrowLeft, ArrowRight, Search } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Search } from 'lucide-react';
 import { useDeferredValue, useMemo, useState, type MouseEvent, type ReactNode } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { HoiNguPhap } from '../../components/ai/HoiNguPhap';
@@ -10,7 +10,7 @@ import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import type { BaiNguPhap as BaiApi, BaiNguPhapTomTat, Chuong, DanhSachNguPhap } from '../../lib/baiTap';
 import { fold } from '../../lib/luyen';
-import { chuMucLuc, tachTenBai } from '../../lib/nguPhap';
+import { chuMucLuc, danhDauDaDoc, tachTenBai } from '../../lib/nguPhap';
 import { tenCap, truyVan } from '../../lib/noiDung';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
@@ -19,13 +19,14 @@ import { useTaiKhoan } from '../../state/taiKhoan';
 import { coTabAi } from '../../lib/ai';
 import { so, t } from '../../i18n';
 import { CAC_CAP, NutLink } from './chung';
+import { NutBaoLoi } from '../../components/NutBaoLoi';
 
 const TEN_CAP = CAC_CAP.map((c) => tenCap(c));
 
 /** Tên chương như Lernbuch: "3. Động từ"; chương 9 (bổ trợ) chỉ có tên. */
 const tenChuong = (c: Chuong) => (c.no === 9 ? c.name : t('nguPhap.chuong', { so: c.no, ten: c.name }));
 
-function DongBai({ b }: { b: BaiNguPhapTomTat }) {
+function DongBai({ b, doc = false }: { b: BaiNguPhapTomTat; doc?: boolean }) {
     const ten = tachTenBai(b.title);
     return (
         <li>
@@ -42,7 +43,15 @@ function DongBai({ b }: { b: BaiNguPhapTomTat }) {
                         <span className="font-semibold">{b.title}</span>
                     )}
                 </span>
-                {b.exercises > 0 && <span className="shrink-0 text-label text-ink-2 tabular-nums">{t('nguPhap.soCau', { n: so(b.exercises) })}</span>}
+                <span className="flex shrink-0 items-center gap-2 text-label text-ink-2 tabular-nums">
+                    {doc && (
+                        <span className="inline-flex items-center text-tim">
+                            <Check size={18} aria-hidden="true" />
+                            <span className="sr-only">{t('nguPhap.daDoc')}</span>
+                        </span>
+                    )}
+                    {b.exercises > 0 && t('nguPhap.soCau', { n: so(b.exercises) })}
+                </span>
             </Link>
         </li>
     );
@@ -70,7 +79,10 @@ export function NguPhap() {
     const capChon = TEN_CAP.includes(params.get('cap') ?? '') ? (params.get('cap') as string) : '';
     const [tim, setTim] = useState('');
     const timTre = useDeferredValue(tim);
-    const { duLieu, loi, taiLai } = useApi<{ data: DanhSachNguPhap }>('/ngu-phap');
+    const { duLieu, loi, taiLai } = useApi<{ data: DanhSachNguPhap; meta?: { read?: string[] } }>('/ngu-phap');
+    const daDoc = useMemo(() => new Set(duLieu?.meta?.read ?? []), [duLieu]);
+    const phuChuong = (bai: BaiNguPhapTomTat[]) =>
+        `${t('nguPhap.soBai', { n: so(bai.length) })} · ${t('nguPhap.daDocSo', { n: so(bai.filter((b) => daDoc.has(b.slug)).length), tong: so(bai.length) })}`;
 
     const nhom = useMemo(() => {
         if (!duLieu) return null;
@@ -146,16 +158,16 @@ export function NguPhap() {
                                 <span className="text-label text-ink-2">{t('nguPhap.soDiem', { n: so(x.soMoi) })}</span>
                             </h2>
                             {x.cacChuong.map(({ c, bai }) => (
-                                <Mo key={c.code} tieuDe={tenChuong(c)} phu={t('nguPhap.soBai', { n: so(bai.length) })} mo={!!timTre || x.cacChuong.length <= 3}>
+                                <Mo key={c.code} tieuDe={tenChuong(c)} phu={phuChuong(bai)} mo={!!timTre || x.cacChuong.length <= 3}>
                                     {bai.map((b) => (
-                                        <DongBai key={b.slug} b={b} />
+                                        <DongBai key={b.slug} b={b} doc={daDoc.has(b.slug)} />
                                     ))}
                                 </Mo>
                             ))}
                             {x.cu.length > 0 && (
-                                <Mo tieuDe={t('nguPhap.giaoTrinhGoc')} phu={t('nguPhap.soBai', { n: so(x.cu.length) })} mo={!!timTre}>
+                                <Mo tieuDe={t('nguPhap.giaoTrinhGoc')} phu={phuChuong(x.cu)} mo={!!timTre}>
                                     {x.cu.map((b) => (
-                                        <DongBai key={b.slug} b={b} />
+                                        <DongBai key={b.slug} b={b} doc={daDoc.has(b.slug)} />
                                     ))}
                                 </Mo>
                             )}
@@ -168,7 +180,7 @@ export function NguPhap() {
                             </h2>
                             <ul>
                                 {nhom.chuyenDe.map((b) => (
-                                    <DongBai key={b.slug} b={b} />
+                                    <DongBai key={b.slug} b={b} doc={daDoc.has(b.slug)} />
                                 ))}
                             </ul>
                         </section>
@@ -183,7 +195,8 @@ export function NguPhap() {
 export function BaiNguPhap() {
     const { slug = '' } = useParams();
     const { settings } = useStore();
-    const coAi = coTabAi(useTaiKhoan().toi?.ai);
+    const { toi } = useTaiKhoan();
+    const coAi = coTabAi(toi?.ai);
     const { duLieu, loi, taiLai } = useApi<{ data: BaiApi }>(`/ngu-phap/${encodeURIComponent(slug)}`);
     const bai = duLieu?.data.slug === slug ? duLieu.data : undefined;
     useTitle(bai?.title ?? t('khung.nguPhap'));
@@ -258,6 +271,8 @@ export function BaiNguPhap() {
                                 sauTieuDe={coAi ? (so, ten) => <HoiNguPhap slug={bai.slug} phan={so} ten={ten} /> : undefined}
                             />
                         </article>
+                        {!toi?.guest && <NutDaDoc key={bai.slug} slug={bai.slug} read={!!bai.read} />}
+                        {bai.id !== undefined && <NutBaoLoi loai="grammar_lesson" ma={bai.id} />}
 
                         <nav aria-label={t('nguPhap.chuyenBai')} className="mt-10 flex flex-wrap justify-between gap-3 border-t border-line pt-4">
                             {bai.prev ? (
@@ -279,5 +294,48 @@ export function BaiNguPhap() {
                 )}
             </div>
         </Sheet>
+    );
+}
+
+/** Nút Đánh dấu đã đọc ở cuối bài (key theo slug: sang bài khác là nút mới): đổi ngay, lưu ở máy chủ; lưu hỏng thì trả về trạng thái cũ và báo. */
+function NutDaDoc({ slug, read }: { slug: string; read: boolean }) {
+    const [doc, setDoc] = useState(read);
+    const [dangLuu, setDangLuu] = useState(false);
+    const [loi, setLoi] = useState(false);
+
+    const doi = async () => {
+        const moi = !doc;
+        setDoc(moi);
+        setLoi(false);
+        setDangLuu(true);
+        try {
+            const r = await danhDauDaDoc(slug, moi);
+            setDoc(r.data.read);
+        } catch {
+            setDoc(!moi);
+            setLoi(true);
+        } finally {
+            setDangLuu(false);
+        }
+    };
+
+    return (
+        <div className="mt-8">
+            <button
+                type="button"
+                aria-pressed={doc}
+                disabled={dangLuu}
+                onClick={() => void doi()}
+                className="inline-flex min-h-12 items-center gap-2 rounded-md border border-line-strong px-5 font-semibold transition-colors duration-200 hover:bg-sunken disabled:opacity-60"
+            >
+                {doc && <Check size={18} aria-hidden="true" />}
+                {doc ? t('nguPhap.boDanhDau') : t('nguPhap.danhDauDaDoc')}
+            </button>
+            {loi && (
+                <p role="alert" className="mt-2 text-label font-semibold text-danger">
+                    {t('nguPhap.luuDocLoi')}
+                </p>
+            )}
+        </div>
     );
 }

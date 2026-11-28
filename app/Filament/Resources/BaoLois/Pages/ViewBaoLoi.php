@@ -71,6 +71,7 @@ class ViewBaoLoi extends ViewRecord
                 ->visible(fn () => in_array($this->baoLoi()->status, ['open', 'accepted'], true))
                 ->modalHeading('Đánh dấu đã sửa')
                 ->schema([Textarea::make('ghi_chu')->label('Ghi chú (không bắt buộc)')->maxLength(500)->rows(3)])
+                ->modalSubmitActionLabel('Lưu đã sửa')
                 ->action(fn (array $data) => $this->lam(fn () => BaoLoi::daSua($this->baoLoi(), $this->nhanVien(), $data['ghi_chu'] ?? null), 'Đã đánh dấu đã sửa')),
 
             Action::make('tu-choi')->label('Từ chối')->icon(Heroicon::OutlinedXMark)

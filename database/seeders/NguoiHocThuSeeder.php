@@ -28,15 +28,19 @@ class NguoiHocThuSeeder extends Seeder
 
     /**
      * 1–3: phiên Flashcard (tests/e2e/hoc.spec.ts); 4–10: mỗi chế độ học một tài khoản (tests/e2e/che-do.spec.ts);
-     * 11: học khi mất mạng (tests/e2e/pwa.spec.ts); 12, 13: AI (tests/e2e/ai.spec.ts); 14, 15: Hỏi AI (tests/e2e/hoi-ai.spec.ts).
+     * 11: học khi mất mạng (tests/e2e/pwa.spec.ts); 12, 13: AI (tests/e2e/ai.spec.ts); 14, 15: Hỏi AI (tests/e2e/hoi-ai.spec.ts);
+     * 16: chấm phát âm (tests/e2e/phat-am.spec.ts); 17: báo lỗi, liên hệ, đã đọc (tests/e2e/ho-tro.spec.ts).
      */
-    public const SO_TAI_KHOAN_HOC = 15;
+    public const SO_TAI_KHOAN_HOC = 17;
 
     /** Tài khoản học nằm trong danh sách thử AI; mỗi lần chạy seeder thì xoá ngày sinh, đồng ý và nhật ký AI của chúng. */
     public const TAI_KHOAN_AI = [12, 13];
 
     /** Tài khoản dùng được AI ngay (người lớn, đã đồng ý); mỗi lần chạy seeder thì xoá dữ liệu AI của chúng. */
-    public const TAI_KHOAN_AI_SAN = [14, 15];
+    public const TAI_KHOAN_AI_SAN = [14, 15, 16];
+
+    /** Tài khoản của test phát âm và hỗ trợ; mỗi lần chạy seeder thì xoá lượt chấm, báo lỗi, yêu cầu, dấu đã đọc của chúng. */
+    public const TAI_KHOAN_HO_TRO = [16, 17];
 
     public function run(): void
     {
@@ -61,6 +65,10 @@ class NguoiHocThuSeeder extends Seeder
                     $user->forceFill(['birth_date' => gmmktime(0, 0, 0, 1, 1, 1990)])->saveQuietly();
                     DongYAi::ghi($user, true);
                     $this->goiPremium($user);
+                }
+
+                if (in_array($i, self::TAI_KHOAN_HO_TRO, true)) {
+                    $this->datLaiHoTro($user);
                 }
             }
         }
@@ -96,6 +104,17 @@ class NguoiHocThuSeeder extends Seeder
         DB::table('user_ai_lessons')->where('user_id', $user->id)->delete();
         DB::table('writing_submissions')->where('user_id', $user->id)->delete();
         DanhSachThu::dat($user, true);
+    }
+
+    /** Xoá lượt chấm phát âm, báo lỗi, yêu cầu Liên hệ (cả tin) và dấu đã đọc bài ngữ pháp. */
+    private function datLaiHoTro(User $user): void
+    {
+        DB::table('pronunciation_attempts')->where('user_id', $user->id)->delete();
+        DB::table('content_reports')->where('user_id', $user->id)->delete();
+        $yeuCau = DB::table('support_tickets')->where('user_id', $user->id)->pluck('id');
+        DB::table('support_messages')->whereIn('ticket_id', $yeuCau)->delete();
+        DB::table('support_tickets')->whereIn('id', $yeuCau)->delete();
+        DB::table('user_lesson_progress')->where('user_id', $user->id)->delete();
     }
 
     /** Gói Premium cấp tay (50 lượt AI mỗi ngày, gói free chỉ 3): test trình duyệt hỏi AI nhiều lượt. */

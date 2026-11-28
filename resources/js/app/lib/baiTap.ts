@@ -28,6 +28,8 @@ export type Khoi =
     | { t: 'tbl'; rows: OBang[][] };
 
 export type BaiNguPhap = {
+    /** Mã bài (để báo lỗi). */
+    id?: number;
     slug: string;
     title: string;
     level: string | null;
@@ -36,6 +38,8 @@ export type BaiNguPhap = {
     sets: { slug: string; title: string; count: number }[];
     prev: { slug: string; title: string } | null;
     next: { slug: string; title: string } | null;
+    /** Người học đã đánh dấu đã đọc (khách xem thử luôn là false). */
+    read?: boolean;
 };
 
 // ---------------------------------------------------------------- bài tập
@@ -101,7 +105,7 @@ export type TheDienCau = TheTomTat & {
     box: number;
 };
 
-export type DongTuBang = DongTu & { level: string | null; meanings: Nghia; card_id: number | null };
+export type DongTuBang = DongTu & { id?: number; level: string | null; meanings: Nghia; card_id: number | null };
 
 /** Loại lượt làm bài: theo bộ, Luyện nhanh, Số nhiều, Ôn câu sai, Chia động từ (máy chủ: BaiTap::LOAI). */
 export type LoaiLuot = 'set' | 'quick' | 'plural' | 'wrong_review' | 'conjugate';

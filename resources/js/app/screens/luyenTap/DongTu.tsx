@@ -13,6 +13,7 @@ import { useTitle } from '../../lib/useTitle';
 import { useStore } from '../../state/store';
 import { so, t } from '../../i18n';
 import { LOP_CHIP, LocCap, NutLink } from './chung';
+import { NutBaoLoi } from '../../components/NutBaoLoi';
 
 const CHO_TIM_MS = 220;
 const NGOI = ['ich', 'du', 'er / sie / es', 'wir', 'ihr', 'sie / Sie'];
@@ -257,6 +258,7 @@ export function DongTuBang() {
                                                 <tr id={id} className="border-b border-line bg-sunken">
                                                     <td colSpan={7} className="px-3">
                                                         <BangChia v={v} />
+                                                        {v.id !== undefined && <NutBaoLoi loai="verb" ma={v.id} nhan={t('hoTro.baoLoiTu', { tu: v.infinitive })} />}
                                                     </td>
                                                 </tr>
                                             )}

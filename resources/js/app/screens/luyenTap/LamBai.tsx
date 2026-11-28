@@ -57,6 +57,7 @@ function useLuot<T>(dau: T[] | undefined) {
 
 const tuCau = (c: CauBaiTap): CauChay => ({
     khoa: String(c.id),
+    baoLoi: { loai: 'exercise', ma: c.id },
     kind: c.kind,
     prompt: c.prompt,
     answers: c.answers,

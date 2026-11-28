@@ -3,6 +3,7 @@ import { lazy, Suspense, useEffect, useId, useRef, useState, type KeyboardEvent 
 import { Link, useParams } from 'react-router';
 import { Article, DongDang, TuDuc } from '../components/Article';
 import { AudioButton } from '../components/AudioButton';
+import { NutPhatAm } from '../components/ai/ChamPhatAm';
 import { CauBamDuoc } from '../components/CauBamDuoc';
 import { Sheet } from '../components/Shell';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
@@ -15,6 +16,7 @@ import { useTaiKhoan } from '../state/taiKhoan';
 import { KhongThay } from './KhongThay';
 import { useTitle } from '../lib/useTitle';
 import { t, type Khoa } from '../i18n';
+import { NutBaoLoi } from '../components/NutBaoLoi';
 
 type TabId = 'nghia' | 'ngu-phap' | 'ghi-chu' | 'ai';
 type Tab = { id: TabId; readonly label: string };
@@ -158,6 +160,8 @@ function WordSheet({ id }: { id: string }) {
                         <AudioButton text={word.front} url={word.audio} />
                         <AudioButton text={word.front} url={word.audio} slow />
                     </div>
+                    <NutPhatAm cardId={word.id} chu={word.front} url={word.audio} />
+                    <NutBaoLoi loai="card" ma={word.id} />
                 </header>
 
                 <div ref={tabsRef} role="tablist" aria-label={t('theTu.thongTin')} onKeyDown={onTabKey} className="flex overflow-x-auto border-b border-line px-2 md:px-6">
@@ -304,6 +308,12 @@ function MeaningTab({ word }: { word: TheChiTiet }) {
                                             ) : null,
                                         )}
                                     />
+                                    {ex.id !== undefined && (
+                                        <>
+                                            <NutPhatAm exampleId={ex.id} chu={ex.sentence} nhan={t('phatAm.nutViDu')} />
+                                            <NutBaoLoi loai="card_example" ma={ex.id} nhan={t('hoTro.baoLoiCau', { cau: ex.sentence })} />
+                                        </>
+                                    )}
                                 </div>
                             </li>
                         ))}

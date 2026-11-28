@@ -24,6 +24,10 @@ import { TaiKhoanProvider } from './state/taiKhoan';
 const HoiAi = lazy(() => import('./screens/ai/HoiAi'));
 const CuocTroChuyen = lazy(() => import('./screens/ai/CuocTroChuyen'));
 const XemBaiHocAi = lazy(() => import('./screens/ai/XemBaiHocAi'));
+// Hỗ trợ: ít người mở, tải riêng
+const LienHe = lazy(() => import('./screens/hoTro/LienHe'));
+const YeuCau = lazy(() => import('./screens/hoTro/YeuCau'));
+const TroGiup = lazy(() => import('./screens/hoTro/TroGiup'));
 
 function Cho({ children }: { children: ReactNode }) {
     return (
@@ -87,6 +91,9 @@ export function AppRoutes() {
                 <Route path="hoi-ai" element={<Cho><HoiAi /></Cho>} />
                 <Route path="hoi-ai/tro-chuyen/:ma" element={<Cho><CuocTroChuyen /></Cho>} />
                 <Route path="hoi-ai/bai-hoc/:id" element={<Cho><XemBaiHocAi /></Cho>} />
+                <Route path="lien-he" element={<Cho><LienHe /></Cho>} />
+                <Route path="lien-he/:id" element={<Cho><YeuCau /></Cho>} />
+                <Route path="tro-giup" element={<Cho><TroGiup /></Cho>} />
                 <Route path="*" element={<KhongThay />} />
             </Route>
         </Routes>

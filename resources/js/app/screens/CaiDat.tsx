@@ -1,5 +1,6 @@
 import { Download } from 'lucide-react';
 import { useId, useState, type FormEvent } from 'react';
+import { Link } from 'react-router';
 import { chuLoi } from '../components/ai/CongAi';
 import { Choice } from '../components/Choice';
 import { MayDangNhap } from '../components/MayDangNhap';
@@ -256,6 +257,24 @@ function TaiKhoanPhan() {
                     />
                 </section>
             )}
+
+            <section aria-labelledby={`${uid}-tro-giup`} className="mt-10 border-t border-line pt-6">
+                <h2 id={`${uid}-tro-giup`} className="text-title font-bold">
+                    {t('hoTro.troGiup')}
+                </h2>
+                <ul className="mt-2">
+                    <li>
+                        <Link to="/tro-giup" className="inline-flex min-h-11 items-center font-semibold text-tim underline-offset-2 hover:underline">
+                            {t('hoTro.faq')}
+                        </Link>
+                    </li>
+                    <li>
+                        <Link to="/lien-he" className="inline-flex min-h-11 items-center font-semibold text-tim underline-offset-2 hover:underline">
+                            {t('hoTro.lienHe')}
+                        </Link>
+                    </li>
+                </ul>
+            </section>
 
             {toi.guest ? (
                 <section className="mt-10 border-t border-line pt-6">

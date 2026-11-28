@@ -56,6 +56,7 @@ class ViewHoTro extends ViewRecord
                 ->modalHeading('Trả lời yêu cầu')
                 ->modalDescription('Câu trả lời hiện ở trang Liên hệ của người học và được gửi tới email của yêu cầu.')
                 ->schema([Textarea::make('noi_dung')->label('Câu trả lời')->required()->maxLength(2000)->rows(6)])
+                ->modalSubmitActionLabel('Gửi trả lời')
                 ->action(fn (array $data) => $this->lam(fn () => LienHe::traLoi($this->yeuCau(), $this->nhanVien(), (string) $data['noi_dung']), 'Đã gửi câu trả lời')),
 
             Action::make('xong')->label('Đã xong')->icon(Heroicon::OutlinedCheck)

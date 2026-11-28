@@ -7,6 +7,11 @@ const port = Number(process.env.E2E_PORT ?? 8002);
 // Yêu cầu mạng của service worker cũng đi qua context.route và setOffline (tests/e2e/pwa.spec.ts giả mất mạng thật)
 process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS ??= '1';
 
+const MICRO_GIA = {
+    permissions: ['microphone'],
+    launchOptions: { args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] },
+};
+
 export default defineConfig({
     testDir: 'tests/e2e',
     fullyParallel: true,
@@ -21,15 +26,16 @@ export default defineConfig({
         // Máy không tải được Chromium của Playwright thì dùng Chrome đã cài: PW_CHANNEL=chrome
         ...(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {}),
     },
-    // App học cần đăng nhập: dự án dang-nhap đăng nhập một lần bằng tài khoản thử, hai cỡ màn hình dùng lại phiên đó
+    // App học cần đăng nhập: dự án dang-nhap đăng nhập một lần bằng tài khoản thử, hai cỡ màn hình dùng lại phiên đó.
+    // Micro giả của Chromium (tiếng bíp) cho test chấm phát âm: cho phép micro sẵn, không hiện hộp hỏi quyền.
     projects: [
         { name: 'dang-nhap', testMatch: /dang-nhap\.setup\.ts/ },
         {
             name: 'may-tinh',
-            use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 }, storageState: PHIEN_NGUOI_HOC },
+            use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 }, storageState: PHIEN_NGUOI_HOC, ...MICRO_GIA },
             dependencies: ['dang-nhap'],
         },
-        { name: 'dien-thoai', use: { ...devices['Pixel 7'], storageState: PHIEN_NGUOI_HOC }, dependencies: ['dang-nhap'] },
+        { name: 'dien-thoai', use: { ...devices['Pixel 7'], storageState: PHIEN_NGUOI_HOC, ...MICRO_GIA }, dependencies: ['dang-nhap'] },
     ],
     webServer: {
         command: `php artisan serve --host=127.0.0.1 --port=${port} --no-ansi`,

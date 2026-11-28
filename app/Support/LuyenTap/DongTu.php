@@ -89,6 +89,7 @@ final class DongTu
         $nghia = $v->meanings !== null ? json_decode((string) $v->meanings, true) : null;
 
         return [
+            'id' => (int) $v->id,
             'infinitive' => (string) $v->infinitive,
             'level' => NoiDung::CAP[(int) $v->level] ?? null,
             'is_separable' => (bool) $v->is_separable,

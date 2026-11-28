@@ -14,6 +14,7 @@ import { useTitle } from '../lib/useTitle';
 import { useStore } from '../state/store';
 import { useTaiKhoan } from '../state/taiKhoan';
 import { so, t } from '../i18n';
+import { NutPhatAm } from '../components/ai/ChamPhatAm';
 
 /** Ngừng gõ chừng này thì tra. */
 export const CHO_TRA_MS = 250;
@@ -179,6 +180,7 @@ function KetQua({ the, onMo, onSao }: { the: KetQuaTra; onMo: () => void; onSao:
                         {the.meanings[l]}
                     </span>
                 ))}
+                <NutPhatAm cardId={the.id} chu={the.front} url={the.audio} />
             </div>
             <button
                 type="button"

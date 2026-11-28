@@ -14,6 +14,8 @@ import { so, t } from '../../i18n';
 import { BaoKetQua, NutDay, laGo, laNut, phimNghe, useTieuDiemTiep } from '../hoc/chung';
 import { LOP_NUT_CHINH, LOP_NUT_PHU } from './chung';
 import { flushSync } from 'react-dom';
+import { NutBaoLoi } from '../../components/NutBaoLoi';
+import type { LoaiMuc } from '../../lib/hoTro';
 
 /** Một câu để làm: câu bài tập, câu chia động từ hay câu Điền câu, cùng một dạng. */
 export type CauChay = {
@@ -39,6 +41,8 @@ export type CauChay = {
     sau?: ReactNode;
     /** Câu bài tập điền từ, sửa lỗi: hỏi AI khi câu trả lời khác đáp án mẫu (Kiểm đáp án). */
     ai?: { exercise_id: number } | null;
+    /** Mục để báo lỗi sau khi trả lời (câu bài tập). */
+    baoLoi?: { loai: LoaiMuc; ma: number } | null;
 };
 
 export type KetQuaCau = { khoa: string; diem: Diem; traLoi: string };
@@ -92,6 +96,7 @@ function SauTraLoi({ c, diem, traLoi }: { c: CauChay; diem: Diem; traLoi: string
             )}
             {c.explanation && <p className="mt-1 text-ink-2">{c.explanation}</p>}
             {c.ai && diem < 2 && <KiemDapAn than={c.ai} traLoi={traLoi} tuDong={nenTuGiaiThich(toi, true)} />}
+            {c.baoLoi && <NutBaoLoi loai={c.baoLoi.loai} ma={c.baoLoi.ma} />}
             {c.nghe && (
                 <div className="mt-3 flex gap-2">
                     <AudioButton text={c.nghe.chu} url={c.nghe.url} label={t('lamBai.phatAm')} shortcut="P" />

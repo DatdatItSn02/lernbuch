@@ -5,6 +5,7 @@ use App\Support\Ai\CaiDatAi;
 use App\Support\Ai\DanhSachThu;
 use App\Support\Ai\DongYAi;
 use App\Support\Ai\TrangThaiAi;
+use App\Support\HoTro\LienHe;
 use Database\Seeders\NguoiHocThuSeeder;
 use Illuminate\Support\Facades\DB;
 
@@ -22,10 +23,10 @@ it('tạo tài khoản chung, tài khoản học riêng cho mỗi cỡ màn hìn
         }
     }
 
-    // Một tài khoản chung, 15 tài khoản học cho mỗi cỡ màn hình, một nhân viên (chỉ nhân viên này là nhân viên)
-    expect(count($emails))->toBe(32)
-        ->and(User::query()->count())->toBe(32)
-        ->and(User::query()->whereIn('email', $emails)->whereNotNull('email_verified_at')->count())->toBe(32)
+    // Một tài khoản chung, 17 tài khoản học cho mỗi cỡ màn hình, một nhân viên (chỉ nhân viên này là nhân viên)
+    expect(count($emails))->toBe(36)
+        ->and(User::query()->count())->toBe(36)
+        ->and(User::query()->whereIn('email', $emails)->whereNotNull('email_verified_at')->count())->toBe(36)
         ->and(User::query()->where('is_staff', true)->pluck('email')->all())->toBe([NguoiHocThuSeeder::EMAIL_QUAN_TRI])
         ->and(User::query()->where('email', NguoiHocThuSeeder::EMAIL_QUAN_TRI)->firstOrFail()->hasRole('super_admin'))->toBeTrue()
         ->and(NguoiHocThuSeeder::emailHoc('dien-thoai', 3))->toBe('hoc-dien-thoai-3@lernbuch.test');
@@ -76,6 +77,29 @@ it('tài khoản 14, 15 dùng được AI ngay; chạy lại thì mất cuộc t
         ->and(DB::table('user_ai_lessons')->where('user_id', $u->id)->count())->toBe(0)
         ->and(DB::table('writing_submissions')->where('user_id', $u->id)->count())->toBe(0)
         ->and(DB::table('ai_requests')->where('user_id', $u->id)->count())->toBe(0);
+});
+
+it('tài khoản 16 chấm phát âm được ngay; 16, 17 chạy lại thì mất lượt chấm, báo lỗi, yêu cầu Liên hệ, dấu đã đọc; tài khoản khác giữ nguyên', function () {
+    $this->seed();
+    $this->seed(NguoiHocThuSeeder::class);
+    $u16 = User::query()->where('email', NguoiHocThuSeeder::emailHoc('may-tinh', 16))->firstOrFail();
+    $u17 = User::query()->where('email', NguoiHocThuSeeder::emailHoc('dien-thoai', 17))->firstOrFail();
+    $khac = User::query()->where('email', NguoiHocThuSeeder::emailHoc('may-tinh', 3))->firstOrFail();
+    expect(TrangThaiAi::choToi($u16)['state'])->toBe('ready');
+
+    foreach ([$u16, $u17, $khac] as $u) {
+        DB::table('pronunciation_attempts')->insert(['user_id' => $u->id, 'reference_text' => 'das Brot', 'provider' => 'azure', 'status' => 'ok', 'created_at' => 1]);
+        DB::table('content_reports')->insert(['user_id' => $u->id, 'target_type' => 'card', 'target_id' => 1, 'reason' => 'typo', 'created_at' => 1]);
+        LienHe::gui($u, ['subject' => 'Hỏi', 'category' => 'other', 'body' => 'Nội dung']);
+        DB::table('user_lesson_progress')->insert(['user_id' => $u->id, 'lesson_id' => 1, 'status' => 'read', 'read_at' => 1]);
+    }
+
+    $this->seed(NguoiHocThuSeeder::class);
+
+    foreach (['pronunciation_attempts', 'content_reports', 'support_tickets', 'user_lesson_progress'] as $bang) {
+        expect(DB::table($bang)->pluck('user_id')->all())->toBe([$khac->id], $bang);
+    }
+    expect(DB::table('support_messages')->count())->toBe(1);
 });
 
 it('không tạo gì trên máy chủ thật, kể cả khi chạy db:seed --force', function () {

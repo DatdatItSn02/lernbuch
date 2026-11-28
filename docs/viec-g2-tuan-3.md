@@ -283,23 +283,23 @@ Làm theo thứ tự. Mỗi đợt một lần đẩy. Trong lúc CI chạy thì
   - `PhatAmCaiDatTest`: lưu từng ô, giá trị ngoài khoảng báo lỗi đúng ô, ngưỡng lớn hơn giây miễn phí báo lỗi; trang không bao giờ chứa giá trị khoá; đổi sang "Tắt" thì `GET /toi` trả `mode = off` và API trả 503; có nhật ký. Thêm ca vào `test_env_production.py`.
 - [x] **T9. `app:phat-am-thu` và workflow.** Theo 1.12. File mẫu: `AiThu.php`, `AiThuLenhTest.php`, `ai-thu.yml`, `audio.yml`.
   - `PhatAmThuLenhTest` (`Http::fake`): gửi đúng 8 lượt; thiếu khoá → mã 2, 0 lượt; production → mã 2; một lượt 500 → mã 1; bốn câu kết luận ra đúng **có**/**không** theo dữ liệu giả; khoá không có trong hai file kết quả.
-- [ ] **Đẩy đợt 3.** Rồi đẩy nhánh `phat-am/thu` một lần: có secret thì đọc `phat-am-thu/ket-qua.md` trên `ci-results` và ghi bốn kết luận vào mục 5; chưa có secret thì ghi là đang chờ khoá. Tên trường của Azure khác với 1.4 thì sửa `BoChamAzure` và mẫu trong `azure-phat-am.json` cho khớp.
+- [x] **Đẩy đợt 3.** Rồi đẩy nhánh `phat-am/thu` một lần: có secret thì đọc `phat-am-thu/ket-qua.md` trên `ci-results` và ghi bốn kết luận vào mục 5; chưa có secret thì ghi là đang chờ khoá. Tên trường của Azure khác với 1.4 thì sửa `BoChamAzure` và mẫu trong `azure-phat-am.json` cho khớp.
 
 ### Đợt 4: app học
 
-- [ ] **T10. Ghi âm.** `lib/wav.ts`, `ghiAm.ts`, `nhanGiong.ts`, `phatAm.ts` (1.7).
+- [x] **T10. Ghi âm.** `lib/wav.ts`, `ghiAm.ts`, `nhanGiong.ts`, `phatAm.ts` (1.7).
   - `wav.test.ts`: đầu file đúng từng trường (16.000 Hz, 1 kênh, 16 bit, độ dài); mẫu ngoài khoảng −1 đến 1 bị kẹp; mảng rỗng ra file 44 byte; base64 của 1, 2, 3 byte. `ghiAm`, `nhanGiong` kiểm ở test của thành phần bằng đối tượng giả.
-- [ ] **T11. Nút chấm phát âm.** `ChamPhatAm.tsx`, đặt vào `TheTu`, `TraTu` (1.7).
+- [x] **T11. Nút chấm phát âm.** `ChamPhatAm.tsx`, đặt vào `TheTu`, `TraTu` (1.7).
   - `ChamPhatAm.test.tsx`: `hidden`, `mode = off`, chưa `ready` thì không có nút; ghi rồi dừng gửi đúng thân; tự dừng khi đủ giây; kết quả hiện bốn điểm và nhãn chữ ở từ sai, bỏ sót, đọc thừa; `silence`, `noise` hiện đúng câu; từ chối micro, không có micro; 429 hiện giờ có lượt mới; 409 gọi `taiLaiToi`; chế độ `browser` có và không có nhận giọng; micro luôn được tắt sau mỗi lượt, kể cả khi lỗi và khi rời trang.
-- [ ] **T12. Nút báo lỗi.** `NutBaoLoi.tsx`, `lib/hoTro.ts`, đặt vào năm chỗ (1.8).
+- [x] **T12. Nút báo lỗi.** `NutBaoLoi.tsx`, `lib/hoTro.ts`, đặt vào năm chỗ (1.8).
   - `NutBaoLoi.test.tsx`: gửi đúng `target_type`, `target_id` ở từng chỗ; `Khác` thiếu chữ thì nút gửi tắt; quá 1.000 ký tự; 429 hiện câu báo; gửi xong hiện lời cảm ơn và đóng form; khách xem thử không thấy nút.
-- [ ] **T13. Liên hệ, Trợ giúp, đã đọc.** Ba màn mới, ba đường trong `App.tsx` (tải bằng `lazy`), mục Trợ giúp trong `CaiDat`, nút và dấu tích ở `NguPhap.tsx` (1.9, 1.10).
+- [x] **T13. Liên hệ, Trợ giúp, đã đọc.** Ba màn mới, ba đường trong `App.tsx` (tải bằng `lazy`), mục Trợ giúp trong `CaiDat`, nút và dấu tích ở `NguPhap.tsx` (1.9, 1.10).
   - Mỗi màn một file test: danh sách rỗng; gửi form; lỗi 422 hiện ở ô; yêu cầu không có hiện Không tìm thấy; tin của nhân viên ghi "Lernbuch"; yêu cầu đã đóng không có ô gửi; Trợ giúp mở và đóng từng câu bằng bàn phím; đánh dấu đã đọc đổi nút và dấu tích, lỗi mạng thì trả nút về trạng thái cũ.
-- [ ] **T14. Test trình duyệt và hoàn tất.** `playwright.config.ts`: hai dự án thêm `permissions: ['microphone']` và `launchOptions.args` `--use-fake-ui-for-media-stream`, `--use-fake-device-for-media-stream`. Job web của `ci.yml`: thêm `PRON_DRIVER: fake`. `NguoiHocThuSeeder`: `SO_TAI_KHOAN_HOC = 17`; tài khoản 16 như 14, 15 (dùng cho phát âm); tài khoản 17 dùng cho báo lỗi, liên hệ, đã đọc; mỗi lần chạy seeder xoá lượt chấm, báo lỗi, yêu cầu, dấu đã đọc của hai tài khoản đó. Sửa `NguoiHocThuSeederTest`.
+- [x] **T14. Test trình duyệt và hoàn tất.** `playwright.config.ts`: hai dự án thêm `permissions: ['microphone']` và `launchOptions.args` `--use-fake-ui-for-media-stream`, `--use-fake-device-for-media-stream`. Job web của `ci.yml`: thêm `PRON_DRIVER: fake`. `NguoiHocThuSeeder`: `SO_TAI_KHOAN_HOC = 17`; tài khoản 16 như 14, 15 (dùng cho phát âm); tài khoản 17 dùng cho báo lỗi, liên hệ, đã đọc; mỗi lần chạy seeder xoá lượt chấm, báo lỗi, yêu cầu, dấu đã đọc của hai tài khoản đó. Sửa `NguoiHocThuSeederTest`.
   - `tests/e2e/phat-am.spec.ts` (mục 13, hai cỡ màn hình, bộ chấm giả, micro giả của Chromium): trên một thẻ, ghi 2 giây rồi dừng, thấy điểm và từng từ; đọc câu ví dụ; Đọc lại; axe sáng và tối; ảnh.
   - `tests/e2e/ho-tro.spec.ts` (mục 15): báo lỗi một thẻ rồi thấy nó trong hàng chờ của quản trị, bấm Nhận, Đã sửa; gửi một yêu cầu, trả lời trong quản trị, thấy câu trả lời ở trang Liên hệ; mở Trợ giúp; đánh dấu một bài ngữ pháp đã đọc rồi thấy dấu tích ở danh sách; axe sáng và tối; ảnh.
   - Thêm ba slug `bao-loi`, `ho-tro`, `tro-giup` vào danh sách trang của `tests/e2e/quan-tri.spec.ts`.
-- [ ] **Đẩy đợt 4**, thông điệp commit có `[anh]`.
+- [x] **Đẩy đợt 4**, thông điệp commit có `[anh]`.
 
 ## 3. Mục tự kiểm và file test
 
@@ -327,6 +327,9 @@ Mỗi quyết định tự chọn ngoài file này ghi một dòng ở đây: ng
 
 - 29/11 (Fable, lúc soạn file): file ghi âm đi trong JSON dạng base64 để PHP không ghi file tạm; câu mẫu luôn lấy từ database; im lặng được nhận ra ở máy chủ nên không tốn giây của Azure; bản dự phòng không trừ lượt và không ghi `ai_requests`; trạng thái "tiếng ồn" lưu là `empty` vì cột `status` không có giá trị riêng; Câu hỏi thường gặp lưu JSON trong `pages.body` với mã ngôn ngữ trong slug; người gửi báo lỗi chưa được báo lại kết quả (để G3).
 - 29/11 (Fable): người dùng đã chốt giao diện mặc định tiếng Anh (làm ở G3), đổi sang FSRS (G3), sao lưu database khi deploy (tuần 4). Không việc nào trong ba việc này thuộc tuần 3.
+- 29/11 (Opus): `phat-am-thu` đã chạy một lần (nhánh `phat-am/thu`): 8 file WAV tạo được, lệnh dừng ở `✘ Chưa có AZURE_SPEECH_KEY`. Bốn kết luận đang chờ khoá; tên trường Azure chưa đối chiếu được.
+- 29/11 (Opus): `DongTu::mot` trả thêm `id` (nút Báo lỗi ở bảng động từ cần). Hai nút trong hộp thoại quản trị có nhãn riêng (`Gửi trả lời`, `Lưu đã sửa`) để test trình duyệt bấm đúng. Test của đợt 2 tạo yêu cầu bằng `LienHe::gui` thay cho gọi API: gọi API làm guard mặc định thành `sanctum`, `actingAs` sau đó không đổi người của guard `web` nên nhật ký không ghi.
+- 29/11 (Opus): lỗi `textareaFormComponent is not defined` ở `quan-tri.spec.ts` (tối, điện thoại) của commit 04db0b3 do trang sửa nguồn chưa nạp xong script đã chuyển trang; không lặp lại ở commit trước, chưa sửa.
 
 ## 6. Mười hai câu hỏi thường gặp (chép vào `FaqMau::CAU`)
 

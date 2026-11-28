@@ -300,6 +300,7 @@ it('bảng động từ: theo chữ cái, tìm nguyên mẫu hoặc nghĩa khôn
     $lesen = collect($r->json('data'))->firstWhere('infinitive', 'lesen');
     expect($lesen)->toMatchArray(['level' => 'A1', 'is_separable' => false, 'prefix' => null, 'auxiliary' => 'haben', 'form_du' => 'liest', 'form_er' => 'liest',
         'preterite' => 'las', 'perfect' => 'hat gelesen', 'card_id' => null])
+        ->and($lesen['id'])->toBe((int) DB::table('verbs')->where('infinitive', 'lesen')->value('id'))
         ->and($lesen['meanings'])->toEqual(['vi' => 'đọc', 'en' => 'to read'])
         ->and($lesen['conjugation']['pres'])->toBe(['lese', 'liest', 'liest', 'lesen', 'lest', 'lesen'])
         ->and(collect($r->json('data'))->firstWhere('infinitive', 'backen'))->toMatchArray(['card_id' => $this->m->the['backen'], 'level' => 'A2']);
