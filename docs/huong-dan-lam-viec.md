@@ -106,8 +106,20 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Trang Blade tự vẽ trong admin | `app/Filament/Pages/TrangThongKeAi.php`, `resources/views/filament/pages/thong-ke-ai.blade.php` | Bảng HTML có `caption`, `th scope` |
 | Lệnh thử với nhà cung cấp thật | `app/Console/Commands/AiThu.php`, `.github/workflows/ai-thu.yml` | Mẫu cho lệnh và workflow chỉ chạy khi có secret |
 | Khoá trong deploy | `.env.production.example`, `.github/scripts/env-production.py`, `test_env_production.py`, job deploy của `ci.yml` | Mẫu: `GEMINI_API_KEY` |
-| Tài khoản thử của test trình duyệt | `NguoiHocThuSeeder`: 12, 13 (cổng AI), 14, 15 (AI sẵn sàng, gói Premium) | Mỗi lần chạy seeder xoá dữ liệu AI của các tài khoản này |
+| Tài khoản thử của test trình duyệt | `NguoiHocThuSeeder`: 12, 13 (cổng AI), 14, 15, 16 (AI sẵn sàng, gói Premium) | Mỗi lần chạy seeder xoá dữ liệu AI của các tài khoản này |
 | Tài khoản khách xem thử | `App\Http\Middleware\KhachXemThu`, `KhachXemThu::la($user)` | Dùng chung cho mọi khách: không ghi dữ liệu riêng, không dùng AI |
+
+**Có thêm từ tuần 3 của G2** (chấm phát âm và hỗ trợ)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Chấm phát âm | `app/Support/PhatAm/`: `ChamPhatAm` (`cham`, `duPhong`, `choToi`), `CheDoPhatAm::cua()`, `HanMucPhatAm`, `CaiDatPhatAm`, `Wav`, `BoChamAzure`, `BoChamGia` | Chế độ `azure`, `browser`, `off`; ghi âm không lưu; `settings` khoá `pron.*` |
+| Hàm test phát âm | `tests/Pest.php`: `chamGia()->kich([...])`, `wavMau()`, `wav64()`, `viDuMau($front)` | Mẫu trả lời Azure: `tests/chung/azure-phat-am.json` |
+| Báo lỗi, Liên hệ, Trợ giúp | `app/Support/HoTro/`: `BaoLoi`, `LienHe`, `TroGiup`, `FaqMau` | Trang quản trị `BaoLois/`, `HoTros/`, `TrangTroGiup` |
+| Hàng chờ có nút xử lý | `app/Filament/Resources/BaoLois/` (`ViewBaoLoi`: nút có hộp thoại, nhãn nút gửi riêng) | Mẫu cho trang xem của lượt nhập |
+| Lệnh thử dịch vụ thật không qua cổng | `app/Console/Commands/PhatAmThu.php`, `.github/workflows/phat-am-thu.yml` | |
+| App: ghi âm, hỗ trợ | `lib/ghiAm.ts`, `lib/wav.ts`, `lib/phatAm.ts`, `components/ai/ChamPhatAm.tsx`, `components/NutBaoLoi.tsx`, `lib/hoTro.ts`, `screens/hoTro/` | Chữ ở nhóm `phatAm`, `hoTro` của `vi.ts` |
+| Tài khoản thử | `NguoiHocThuSeeder`: 16 (phát âm), 17 (báo lỗi, liên hệ, đã đọc) | Micro giả của Chromium bật sẵn trong `playwright.config.ts` |
 
 ## 5. Bẫy đã gặp
 
@@ -133,6 +145,11 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - Hàng của bảng bấm được mà có ô rỗng thì axe báo `link-name`: ô không có giá trị hiện chữ "Không".
 - Vùng cuộn ngang (bảng rộng trong trang Blade) cần `tabindex="0"`, không thì axe báo `scrollable-region-focusable`.
 - Trong test, sau một lượt gọi API (guard `sanctum`) mà muốn `NhatKy` ghi đúng nhân viên thì gọi `actingAs($nhanVien, 'web')` trước khi thao tác trang quản trị.
+- Chắc hơn nữa: trong test trang quản trị, dựng dữ liệu bằng lớp xử lý (`LienHe::gui(...)`), đừng gọi API trước: gọi API xong, `actingAs` không còn đổi người của guard `web`.
+- Bảng Filament rộng trên điện thoại là vùng cuộn ngang: cần ít nhất một cột `->sortable()` (tiêu đề cột thành nút nhận tiêu điểm), không thì axe báo `scrollable-region-focusable`.
+- Nút gửi trong hộp thoại của một hành động trùng tên với nút mở nó: đặt `->modalSubmitActionLabel('…')` riêng để test trình duyệt bấm đúng.
+- Larastan báo `nullCoalesce.offset` khi dùng `??` trên khoá mà kiểu `@param` đã ghi là luôn có: bỏ `??`, hoặc nới kiểu.
+- Pint xếp `use` theo bảng chữ cái cả phần sau dấu `\`: `App\Notifications\…` đứng trước `App\Support\…`.
 
 **App học và test**
 
@@ -148,6 +165,9 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - `giaApi` (`fakeApi.ts`) không trả được 204 có thân: ca xoá dùng mã 200 với `null`.
 - Nhãn nhìn thấy và tên trợ năng của nút phải khớp nhau (`label-content-name-mismatch`): phần thêm cho trình đọc màn hình đặt trong `span` lớp `sr-only` ở cuối.
 - Gói Free chỉ có 3 lượt AI mỗi ngày: tài khoản thử cần nhiều lượt thì seeder cấp gói `premium_12m`.
+- Playwright: chữ "Lernbuch" có cả ở thanh đầu trang; tìm chữ trong nội dung thì bắt đầu từ `page.locator('#noi-dung')`.
+- Test trình duyệt nào làm nội dung mới hiện ra với người học thì làm lệch test khác đang chạy song song: giữ nội dung ở trạng thái nháp, phần xuất bản kiểm bằng Pest.
+- `quan-tri.spec.ts` từng hỏng một lần vì chuyển trang khi trang sửa nguồn chưa nạp xong script (`textareaFormComponent is not defined`); gặp lại thì chờ `networkidle` trước khi rời trang đó.
 - **Từ 29/11:** giao diện mặc định sẽ là tiếng Anh (làm ở G3), tiếng Việt là lựa chọn. Chưa đổi gì bây giờ, nhưng mọi chữ mới của app học phải nằm trong `i18n/vi.ts`, chữ của email trong `lang/vi/thu.php`, và nội dung do quản trị soạn (trang trợ giúp) phải lưu kèm mã ngôn ngữ.
 
 **CI và máy người dùng**
