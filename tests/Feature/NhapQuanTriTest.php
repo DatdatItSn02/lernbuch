@@ -7,6 +7,7 @@ use App\Models\ContentImport;
 use App\Models\ContentImportItem;
 use App\Support\NhapNoiDung\ChayThu;
 use App\Support\NhapNoiDung\LuotNhap;
+use Filament\Actions\Action;
 use Illuminate\Http\UploadedFile;
 use Livewire\Livewire;
 
@@ -86,7 +87,8 @@ it('người duyệt đi hết Chọn mục, Duyệt, Nhập, Xuất bản, Hoà
 
     $thieu = count(LuotNhap::audio($luot)['thieu']);
     expect($thieu)->toBe(3);
-    $mo()->assertActionHidden('nhap')->mountAction('xuat_ban')->assertSee("Còn {$thieu} từ chưa có audio");
+    $mo()->assertActionHidden('nhap')
+        ->assertActionExists('xuat_ban', fn (Action $a) => str_contains((string) $a->getModalDescription(), "Còn {$thieu} từ chưa có audio"));
     $mo()->callAction('xuat_ban');
     expect($luot->refresh()->status)->toBe('published');
 
