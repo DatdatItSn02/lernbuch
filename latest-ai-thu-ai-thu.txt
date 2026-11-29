@@ -1,5 +1,5 @@
 workflow: ai-thu  job: ai-thu  status: failure
-commit: b5e81afe3c0cb8297ec0d3aac3ec25aa663b748b  ref: ai/thu  run: 46144040152
+commit: cab4be69ce0db896cbdd2081d4278b8d2db724fd  ref: work/g2-tuan5  run: 46206889403
 
 ✘ Chưa có GEMINI_API_KEY
 
@@ -287,26 +287,28 @@ Use the `composer fund` command to find out more!
 
    INFO  Preparing database.  
 
-  Creating migration table ...................................... 44.33ms DONE
+  Creating migration table ...................................... 15.84ms DONE
 
    INFO  Running migrations.  
 
-  2026_11_25_000001_create_identity_tables ..................... 178.62ms DONE
-  2026_11_25_000002_create_content_tables ...................... 716.31ms DONE
-  2026_11_25_000003_create_learning_tables ..................... 277.85ms DONE
-  2026_11_25_000004_create_ai_tables ........................... 114.20ms DONE
-  2026_11_25_000005_create_billing_tables ...................... 204.03ms DONE
-  2026_11_25_000006_create_engagement_tables .................... 61.42ms DONE
-  2026_11_25_000007_create_support_config_tables ............... 152.20ms DONE
-  2026_11_25_000008_create_classroom_tables ..................... 68.88ms DONE
-  2026_11_25_000009_create_framework_tables .................... 255.33ms DONE
-  2026_11_27_000001_add_base_lang_to_grammar_lessons_and_exercise_sets  29.18ms DONE
-  2026_11_27_000002_add_group_name_and_extra_to_exercises ........ 5.64ms DONE
-  2026_11_27_000003_mark_lernbuch_sources_allowed ................ 0.63ms DONE
-  2026_11_27_000004_change_exercises_sig_to_utf8mb4_bin .......... 5.90ms DONE
-  2026_11_27_000005_add_no_coin_reason_to_review_logs ............ 5.42ms DONE
-  2026_11_27_000006_add_exercise_progress_columns ............... 15.44ms DONE
-  2026_11_29_000001_ai_prompt_ban_2 .............................. 1.23ms DONE
+  2026_11_25_000001_create_identity_tables ..................... 177.83ms DONE
+  2026_11_25_000002_create_content_tables ...................... 381.50ms DONE
+  2026_11_25_000003_create_learning_tables ..................... 155.72ms DONE
+  2026_11_25_000004_create_ai_tables ........................... 101.11ms DONE
+  2026_11_25_000005_create_billing_tables ...................... 198.03ms DONE
+  2026_11_25_000006_create_engagement_tables .................... 58.57ms DONE
+  2026_11_25_000007_create_support_config_tables ............... 191.03ms DONE
+  2026_11_25_000008_create_classroom_tables ..................... 88.73ms DONE
+  2026_11_25_000009_create_framework_tables ..................... 62.99ms DONE
+  2026_11_27_000001_add_base_lang_to_grammar_lessons_and_exercise_sets  36.01ms DONE
+  2026_11_27_000002_add_group_name_and_extra_to_exercises ........ 6.80ms DONE
+  2026_11_27_000003_mark_lernbuch_sources_allowed ................ 0.75ms DONE
+  2026_11_27_000004_change_exercises_sig_to_utf8mb4_bin .......... 6.98ms DONE
+  2026_11_27_000005_add_no_coin_reason_to_review_logs ............ 6.43ms DONE
+  2026_11_27_000006_add_exercise_progress_columns ............... 16.72ms DONE
+  2026_11_29_000001_ai_prompt_ban_2 .............................. 1.70ms DONE
+  2026_11_30_000001_trang_tro_giup_mau ........................... 1.67ms DONE
+  2026_12_01_000001_nhap_noi_dung ............................... 57.35ms DONE
 
 
    INFO  Seeding database.  
