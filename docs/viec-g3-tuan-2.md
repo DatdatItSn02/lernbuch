@@ -2,7 +2,7 @@
 
 Viết 29/11/2026. Nhánh `work/g3-tuan2`, tách từ `main` (`f5da991`, web thật đang chạy bản này). Đọc `docs/huong-dan-lam-viec.md` trước. File này đủ để làm hết tuần 2: các chỗ cần sửa đã dò sẵn và ghi kèm tên file, không cần dò lại.
 
-**Xong tuần này thì có gì:** người mới vào thấy giao diện tiếng Anh, trừ khi trình duyệt của họ để tiếng Việt; ai cũng đổi được tiếng ở Cài đặt và ở trang đăng nhập, kể cả khách xem thử; chữ của app, trang tài khoản, thư, thông báo lỗi, câu hỏi thường gặp có đủ bản tiếng Anh; tên bài ngữ pháp có tên tiếng Anh; nghĩa trên thẻ ưu tiên tiếng đang chọn; AI được dặn trả lời bằng tiếng đang chọn; phần giải thích chỉ có tiếng Việt được báo rõ. Trang quản trị vẫn tiếng Việt.
+**Xong tuần này thì có gì:** người mới vào thấy giao diện tiếng Anh, trừ khi trình duyệt của họ để tiếng Việt; ai cũng đổi được tiếng ở Cài đặt và ở trang đăng nhập, kể cả khách xem thử; chữ của app, trang tài khoản, thư, thông báo lỗi, câu hỏi thường gặp có đủ bản tiếng Anh; tên bài ngữ pháp có tên tiếng Anh; nghĩa trên thẻ ưu tiên tiếng đang chọn; AI được dặn trả lời bằng tiếng đang chọn; phần giải thích chỉ có tiếng Việt được báo rõ; nút nghe của từ đọc bằng cùng giọng với câu ví dụ (giọng trình duyệt, ưu tiên giọng nữ), file Piper lùi xuống làm dự phòng. Trang quản trị vẫn tiếng Việt.
 
 **Không làm tuần này:** staging (chờ người dùng tạo site và database); mọi việc cần khoá Gemini hay Azure thật; dịch máy bài ngữ pháp và giải thích bài tập (tuần 3); tên tiếng Anh của nhóm bộ bài (`group_name_en`: tên nhóm chỉ có trong database thật, để tuần 3 hoặc sửa tay ở quản trị); ghi chú trên thẻ; tiếng Trung; đường dẫn theo tiếng (`/en/...`); quản trị tiếng Anh; cột hay bảng mới; gói PHP hay npm mới; đọc, ghi hay cầm khoá; tự đưa lên `main`; tự chạy `dien-goi.yml`.
 
@@ -27,6 +27,7 @@ Viết 29/11/2026. Nhánh `work/g3-tuan2`, tách từ `main` (`f5da991`, web th�
 | `resources/js/app/screens/CaiDat.tsx`, `state/store.tsx`, `state/taiKhoan.tsx`, `lib/luyen.ts`, màn bài ngữ pháp, màn làm bài, `BaiTap.tsx`, `BaiTap.php` | 1.5, 1.6 |
 | `app/Support/Ai/HoiAi.php`, `SoanLoiNhac.php`, `AiController.php` | 1.7 |
 | `database/du-lieu/goi-2911.json`, `app/Support/NhapNoiDung/DienGoi.php` | 1.8 |
+| `resources/js/app/lib/amThanh.ts`, `amThanh.test.ts`, `resources/js/test/fakeSpeech.ts`, `tests/e2e/che-do.spec.ts`, `docs/tao-audio.md` | giọng đọc của từ (1.10) |
 | `public/manifest.webmanifest`, `tests/e2e/tieng-anh.spec.ts` (mới), test ở mục 3, `docs/huong-dan-lam-viec.md` | mới, sửa |
 
 ### 1.2 Chọn tiếng giao diện
@@ -106,6 +107,15 @@ Viết 29/11/2026. Nhánh `work/g3-tuan2`, tách từ `main` (`f5da991`, web th�
 - `NgonNguTest` sửa theo luật mới, không xoá ca. `chuVietThang.test.ts`: cho phép `ngonNgu.tenRieng.vi` trong `en.ts`.
 - Test tiếng Anh trên trình duyệt dùng **tài khoản thử riêng** có `ui_locale = en` và phiên riêng (thêm vào chỗ đang tạo tài khoản thử và `dang-nhap.setup.ts`, `phien.ts`): các test đang chạy song song dùng chung một tài khoản, không được đổi tiếng của tài khoản đó.
 
+### 1.10 Giọng đọc của từ giống giọng đọc câu
+
+Người dùng yêu cầu lại ngày 30/11. Làm đúng theo `docs/viec-giong-doc.md` (đã soát lại với code hiện tại; mục 1.2 của file đó là luật, mục 2 là việc và 10 ca test bắt buộc). Tóm tắt:
+
+- `nghe()` trong `amThanh.ts`: đọc bằng giọng trình duyệt trước (`speak`, đã ưu tiên giọng nữ), nên từ và câu luôn cùng một giọng trên mỗi máy.
+- File Piper không bỏ, chỉ là dự phòng: dùng khi máy không có giọng tiếng Đức, trình duyệt không có `speechSynthesis`, giọng báo lỗi, hoặc máy mất mạng mà giọng là giọng qua mạng (`localService === false`).
+- `interrupted` không được rơi xuống file. Chức năng tải audio để học khi mất mạng giữ nguyên.
+- Không đổi `AUDIO_GIONG`, không chạy workflow `audio`, không sửa PHP.
+
 ## 2. Việc
 
 ### Đợt 1: máy chủ
@@ -119,6 +129,7 @@ Viết 29/11/2026. Nhánh `work/g3-tuan2`, tách từ `main` (`f5da991`, web th�
 
 - [ ] **T4. `en.ts`, số nhiều, tải lười.** 1.3.
 - [ ] **T5. Cài đặt, nghĩa trên thẻ, dòng "chỉ có tiếng Việt", nhãn loại câu, màn Bài tập.** 1.5.
+- [ ] **T10. Giọng đọc của từ.** 1.10, làm theo `docs/viec-giong-doc.md` (T1 đến T4 của file đó; tích ô ở cả hai file).
 - [ ] **Đẩy đợt 2.**
 
 ### Đợt 3: AI, dữ liệu, kiểm
@@ -142,12 +153,14 @@ Viết 29/11/2026. Nhánh `work/g3-tuan2`, tách từ `main` (`f5da991`, web th�
 | 7 | AI: `en` thì prompt hệ thống có câu ở 1.7 và khoá bộ nhớ khác với `vi`; `vi` thì prompt và khoá y như trước (so chuỗi với bản hiện tại). Dịch: đích là "tiếng Anh" khi `en` | `SoanLoiNhacTest` hoặc test AI đang có (thêm ca) |
 | 8 | `lesson_titles_en` đủ 219 slug trùng `lessons`; `--ghi` điền `title_en` trống, không đè tên đã sửa tay, chạy lại điền 0; file thật vẫn đúng các con số cũ; tám bảng tiến độ không đổi | `DienGoiLenhTest` (thêm ca) |
 
+| 9 | Từ và câu cùng một giọng (so `voice.name`); không giọng Đức, giọng lỗi, hoặc mất mạng với giọng qua mạng thì phát file; `interrupted` không tạo `Audio`; đủ 10 ca ở mục 2 của `viec-giong-doc.md` | `amThanh.test.ts`, `che-do.spec.ts` |
+
 ## 4. Xong tuần 2 khi
 
 1. Mọi ô ở mục 2 đã tích.
 2. `python3 tools/ci/xem_ci.py` báo php và web đạt trên commit code cuối; `nightly` đạt trên MySQL 8.4 và 9.7; Impeccable 0 lỗi.
 3. Không đọc hay ghi `.env`, không cầm giá trị khoá nào, chỉ đẩy `work/g3-tuan2`, không chạy `dien-goi.yml`.
-4. Báo người dùng tối đa 8 dòng: tám mục tự kiểm đạt hay chưa kèm số test; việc lệch ở mục 5; thứ tự đưa lên web thật (hỏi đưa lên `main`; lần này có migration dữ liệu nên sẽ sao lưu trước; deploy xong chạy `dien-goi` ở chế độ `chay-thu`, đọc báo cáo, được đồng ý mới chạy `ghi`: lần `ghi` này điền luôn phần của tuần 1 nếu chưa chạy); việc còn chờ người dùng (khoá Gemini để kiểm AI tiếng Anh thật, staging).
+4. Báo người dùng tối đa 8 dòng: chín mục tự kiểm đạt hay chưa kèm số test; việc lệch ở mục 5; thứ tự đưa lên web thật (hỏi đưa lên `main`; lần này có migration dữ liệu nên sẽ sao lưu trước; deploy xong chạy `dien-goi` ở chế độ `chay-thu`, đọc báo cáo, được đồng ý mới chạy `ghi`: lần `ghi` này điền luôn phần của tuần 1 nếu chưa chạy); việc còn chờ người dùng (khoá Gemini để kiểm AI tiếng Anh thật, staging, chọn giọng Piper nữ cho chỗ dự phòng nếu muốn). Danh sách đầy đủ việc của người dùng ở `docs/viec-cua-nguoi-dung.md`: việc nào xong hay phát sinh thì sửa file đó.
 
 ## 5. Ghi chú
 
@@ -159,4 +172,5 @@ Mỗi quyết định tự chọn ngoài file này ghi một dòng ở đây: ng
 - 29/11 (Fable): trang quản trị luôn tiếng Việt, nhận biết bằng đường dẫn hoặc `Referer` dưới `/admin` (không dựa vào API của Filament vì máy này không có `vendor` để kiểm).
 - 29/11 (Fable): AI theo tiếng làm bằng một câu nối vào prompt hệ thống thay vì phiên bản prompt mới, để không đụng prompt người dùng đã sửa ở quản trị; chưa kiểm được bằng model thật.
 - 29/11 (Fable): tên tiếng Anh của bài đặt vào `goi-2911.json` (trái với "không sửa" của tuần 1) để vẫn chỉ có một lệnh, một file, một lần chạy trên web thật.
+- 30/11 (Fable): thêm việc T10 (giọng đọc của từ) theo yêu cầu của người dùng; chi tiết để ở `docs/viec-giong-doc.md` cho khỏi lặp. Máy không có giọng tiếng Đức vẫn nghe file Piper giọng nam cho tới khi người dùng chọn giọng nữ và đồng ý tạo lại audio.
 - 29/11 (Fable): test hiện có giữ tiếng Việt bằng `Accept-Language: vi` thay vì đổi cấu hình riêng cho test, để test chạy đúng cấu hình của web thật.

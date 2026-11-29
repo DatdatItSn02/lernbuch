@@ -1,10 +1,10 @@
 # Việc lẻ: đọc từ bằng cùng giọng với câu (danh sách việc cho Opus)
 
-**TẠM HOÃN (29/11): người dùng bảo chưa cần chuyển. Không làm file này cho tới khi người dùng yêu cầu lại.**
+**LÀM TRONG G3 TUẦN 2 (30/11): người dùng đã yêu cầu lại. Đây là việc T10 của `docs/viec-g3-tuan-2.md`, làm trên nhánh `work/g3-tuan2`.**
 
-Viết 29/11/2026. Nhánh `work/g2-tuan2` (đã có commit `bf8d1b5`: giọng trình duyệt ưu tiên giọng nữ). Đọc `docs/huong-dan-lam-viec.md` trước. File này đủ để làm; không cần dò lại code ngoài các file nêu ở mục 2.
+Viết 29/11/2026, soát lại 30/11 với code ở `f5da991`: `nghe()` trong `amThanh.ts` vẫn như lúc viết, `speech.ts` đã ưu tiên giọng nữ và đã `export` `canSpeak`, `germanVoice`. Đọc `docs/huong-dan-lam-viec.md` trước. File này đủ để làm; không cần dò lại code ngoài các file nêu ở mục 2.
 
-**Người dùng yêu cầu (29/11):** nút nghe của **từ** đang phát file Piper giọng nam (thorsten), nút nghe của **câu ví dụ** đọc bằng giọng của trình duyệt (máy người dùng ra giọng nữ). Chuyển phần đọc từ sang đúng giọng đang đọc câu.
+**Người dùng yêu cầu (29/11, nhắc lại 30/11):** nút nghe của **từ** đang phát file Piper giọng nam (thorsten), nút nghe của **câu ví dụ** đọc bằng giọng của trình duyệt (máy người dùng ra giọng nữ). Chuyển phần đọc từ sang đúng giọng đang đọc câu.
 
 **Xong việc này thì có gì:** trên mỗi máy, từ và câu ví dụ đọc bằng cùng một giọng: giọng tiếng Đức của trình duyệt, ưu tiên giọng nữ. File Piper tạo sẵn không bị bỏ, chỉ lùi xuống làm dự phòng.
 
@@ -31,14 +31,14 @@ Viết 29/11/2026. Nhánh `work/g2-tuan2` (đã có commit `bf8d1b5`: giọng tr
    - `no-voice`, `unsupported`, `error`: có `url` thì `f = await phatFile(url, cham)`; `f` là `ok` hoặc `interrupted` thì trả `f`, còn lại trả `r` (để nút nghe hiện đúng lời nhắc của giọng trình duyệt, ví dụ cách thêm giọng Deutsch). Không có `url` thì trả `r`.
 4. `phatFile()` và `TOC_DO_CHAM` giữ nguyên (file vẫn nghe chậm ở 0,65; giọng trình duyệt chậm ở 0,6 như `speech.ts`).
 
-Không sửa `speech.ts` (đã ưu tiên giọng nữ ở `bf8d1b5`), trừ khi cần `export` thêm thứ đang dùng. Không sửa các chỗ gọi (`AudioButton.tsx`, `Hoc.tsx`, `PhienLuyen.tsx`, `hoc/chung.tsx`): chúng vẫn truyền `url` như cũ.
+Không sửa `speech.ts`. Không sửa các chỗ gọi (`AudioButton.tsx` dòng 27, `Hoc.tsx` dòng 190 đến 192): chúng vẫn truyền `url` như cũ.
 
 ### 1.3 Chữ và tài liệu sửa theo
 
 - Chú thích đầu file `amThanh.ts`, chú thích của `nghe()`, chú thích `AudioButton.tsx` dòng 18: ghi thứ tự mới.
 - `docs/tao-audio.md` đoạn mở đầu: file Piper là dự phòng khi máy không có giọng Đức, giọng lỗi, hoặc mất mạng với giọng mạng. Giữ nguyên phần còn lại.
 - `docs/huong-dan-lam-viec.md` mục bẫy đã gặp: thêm một dòng "đọc từ: giọng trình duyệt trước, file Piper sau; `interrupted` không rơi xuống file".
-- Chuỗi `docTieng.*` trong `i18n/vi.ts` giữ nguyên.
+- Chuỗi `docTieng.*` trong `i18n/vi.ts` giữ nguyên (bản tiếng Anh của chúng thuộc việc T4 của tuần 2).
 
 ## 2. Việc làm, theo thứ tự
 
@@ -58,18 +58,18 @@ Không sửa `speech.ts` (đã ưu tiên giọng nữ ở `bf8d1b5`), trừ khi 
   Khối `describe('nút nghe với file audio')`: sửa hai ca cho khớp (ca "có file: bấm nghe chậm" nay đọc bằng giọng trình duyệt ở 0,6; thêm ca nút nghe khi máy không có giọng Đức thì phát file).
 - [ ] **T3. Test trình duyệt.** `tests/e2e/che-do.spec.ts` đã dùng giọng giả có một giọng `de-DE` (`giaGiongDoc`), nên sau T1 mọi lần nghe từ sẽ vào `window.__daDoc`. Chạy lại file này; chỗ nào đang mong từ **không** được đọc bằng giọng trình duyệt thì sửa mong đợi. Thêm vào ca Flashcard: bấm P rồi E, hai lần đọc đều nằm trong `__daDoc` (từ và câu cùng một đường). `tests/e2e/hoc.spec.ts`: dò `audio` và `__daDoc`, sửa tương tự nếu có.
 - [ ] **T4. Chú thích và tài liệu.** Theo 1.3.
-- [ ] **T5. Chạy.** Từ gốc repo: `npx vitest run`, `npx tsc --noEmit -p tsconfig.json`, `npx eslint resources/js`. Đẩy `work/g2-tuan2`, xem CI bằng `python3 tools/ci/xem_ci.py --cho` (cần `web` đạt; `php` không đổi).
+- [ ] **T5. Chạy.** Từ gốc repo: `npx vitest run`, `npx tsc --noEmit -p tsconfig.json`, `npx eslint resources/js`. Đẩy cùng đợt 2 của tuần 2, xem CI bằng `python3 tools/ci/xem_ci.py --cho`.
 
 ## 3. Xong khi
 
 1. T1–T5 đánh dấu xong, CI xanh trên commit cuối.
-2. Không file PHP, workflow, migration nào đổi (`git diff --stat` chỉ có `resources/js/`, `tests/e2e/`, `docs/`).
-3. Báo người dùng tối đa 5 dòng: đã đổi gì; số test mới; **chưa lên web thật** (cần người dùng đồng ý đưa `work/g2-tuan2` lên `main`); nhắc việc còn chờ ở mục 4.
+2. Việc này không đổi file PHP, workflow, migration nào (commit của nó chỉ có `resources/js/`, `tests/e2e/`, `docs/`).
+3. Báo chung trong báo cáo tuần 2 (một dòng: đã đổi gì, số test mới), nhắc việc còn chờ ở mục 4.
 
 ## 4. Việc còn chờ người dùng (không làm, chỉ nhắc)
 
 - Máy không có giọng tiếng Đức vẫn nghe file Piper giọng **nam**. Muốn chỗ dự phòng này cũng là giọng nữ thì phải chọn một trong ba giọng nữ được phép bán (`de_DE-kerstin-low`, `de_DE-ramona-low`, `de_DE-eva_k-x_low`; file nghe thử ở nhánh `ci-results`, thư mục `audio-thu/`, run audio #5), tạo lại khoảng 12 nghìn file trên alwaysdata rồi đổi `AUDIO_GIONG`. Việc này chạm web thật: chỉ làm khi người dùng chọn giọng và đồng ý.
-- Đưa `work/g2-tuan2` lên `main`: hỏi người dùng.
+- Đưa lên `main`: đi cùng tuần 2, hỏi người dùng như mọi lần.
 
 ## 5. Ghi chú
 
