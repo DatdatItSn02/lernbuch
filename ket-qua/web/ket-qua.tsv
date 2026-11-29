@@ -21,6 +21,7 @@ dat	vitest	-	resources/js/app/components/NutBaoLoi.test.tsx	NutBaoLoi › không
 dat	vitest	-	resources/js/app/components/NutBaoLoi.test.tsx	NutBaoLoi › Khác mà chưa viết mô tả thì nút gửi tắt; quá 1.000 ký tự thì báo và tắt
 dat	vitest	-	resources/js/app/components/NutBaoLoi.test.tsx	NutBaoLoi › 429: hiện câu báo của máy chủ, form vẫn mở
 dat	vitest	-	resources/js/app/components/NutBaoLoi.test.tsx	NutBaoLoi › Huỷ đóng form, không gửi gì
+dat	vitest	-	resources/js/app/components/NutBaoLoi.test.tsx	NutBaoLoi › bàn phím: mở thì tiêu điểm ở lý do đầu tiên; Huỷ hay gửi xong thì tiêu điểm về nút Báo lỗi
 dat	vitest	-	resources/js/app/components/NutBaoLoi.test.tsx	NutBaoLoi › khách xem thử không thấy nút
 dat	vitest	-	resources/js/app/components/NutBaoLoi.test.tsx	Báo lỗi trên thẻ từ › có nút cho thẻ và cho từng câu ví dụ; câu ví dụ gửi card_example với id của câu
 dat	vitest	-	resources/js/app/components/TaiVeMay.test.tsx	Tải chủ đề về máy để học khi không có mạng › bấm tải: báo đang tải, xong thì ghi đã tải lúc nào; audio vào kho audio; xoá khỏi máy thì tải lại được
@@ -581,6 +582,10 @@ dat	playwright	may-tinh	tests/e2e/app.spec.ts	font của app học đã nạp: B
 dat	playwright	dien-thoai	tests/e2e/app.spec.ts	font của app học đã nạp: Be Vietnam Pro cho tiêu đề và chữ
 dat	playwright	may-tinh	tests/e2e/app.spec.ts	giao diện tối lưu lại sau khi tải lại trang
 dat	playwright	dien-thoai	tests/e2e/app.spec.ts	giao diện tối lưu lại sau khi tải lại trang
+dat	playwright	may-tinh	tests/e2e/ban-phim-g2.spec.ts	chỉ bàn phím: Dịch, đổi tab, Giải thích từ trên thẻ, chấm phát âm
+dat	playwright	dien-thoai	tests/e2e/ban-phim-g2.spec.ts	chỉ bàn phím: Dịch, đổi tab, Giải thích từ trên thẻ, chấm phát âm
+dat	playwright	may-tinh	tests/e2e/ban-phim-g2.spec.ts	chỉ bàn phím: báo lỗi một thẻ, gửi yêu cầu Liên hệ
+dat	playwright	dien-thoai	tests/e2e/ban-phim-g2.spec.ts	chỉ bàn phím: báo lỗi một thẻ, gửi yêu cầu Liên hệ
 dat	playwright	may-tinh	tests/e2e/che-do.spec.ts	Flashcard: Space lật, 1–4 chấm, P, S, E nghe, ← → xem lại, Esc thoát
 dat	playwright	dien-thoai	tests/e2e/che-do.spec.ts	Flashcard: Space lật, 1–4 chấm, P, S, E nghe, ← → xem lại, Esc thoát
 dat	playwright	may-tinh	tests/e2e/che-do.spec.ts	Quiz: phím 1–4 chọn, Enter và Space đi tiếp, P và S nghe; chọn sai thì câu quay lại sau 3 câu
