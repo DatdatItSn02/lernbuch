@@ -524,6 +524,7 @@ CREATE TABLE grammar_chapters (
   updated_by  BIGINT UNSIGNED NULL,
   deleted_at  INT UNSIGNED NULL,
   deleted_by  BIGINT UNSIGNED NULL,
+  subgroups   JSON NULL COMMENT 'nhóm con [{code, name_vi, name_en}], thứ tự mảng là thứ tự hiện',
   PRIMARY KEY (id),
   UNIQUE KEY uq_grammar_chapters (lang, code),
   KEY ix_gchap_created_by (created_by),
@@ -554,6 +555,11 @@ CREATE TABLE grammar_lessons (
   updated_by    BIGINT UNSIGNED NULL,
   deleted_at    INT UNSIGNED NULL,
   deleted_by    BIGINT UNSIGNED NULL,
+  role          VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'core' COMMENT 'core bài chính, reference tra cứu và ôn tổng hợp, functional giao tiếp',
+  subgroup      VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NULL COMMENT 'mã nhóm con trong subgroups của chương',
+  title_de      VARCHAR(200) NULL COMMENT 'tên tiếng Đức; NULL = bài chỉ có tên Việt',
+  title_vi      VARCHAR(200) NULL,
+  title_en      VARCHAR(200) NULL,
   PRIMARY KEY (id),
   UNIQUE KEY uq_grammar_lessons_slug (lang, base_lang, slug),
   KEY ix_glessons_browse (lang, base_lang, level, chapter_id, sort),
@@ -563,6 +569,28 @@ CREATE TABLE grammar_lessons (
   KEY ix_glessons_updated_by (updated_by),
   KEY ix_glessons_deleted_by (deleted_by)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Bài ngữ pháp';
+
+CREATE TABLE grammar_lesson_links (
+  id                INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  lesson_id         INT UNSIGNED NOT NULL,
+  kind              VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT 'topic, prerequisite, related, practice',
+  target_lesson_id  INT UNSIGNED NULL,
+  target_topic_id   INT UNSIGNED NULL,
+  sort              SMALLINT NOT NULL DEFAULT 0,
+  created_at        INT UNSIGNED NULL,
+  created_by        BIGINT UNSIGNED NULL,
+  updated_at        INT UNSIGNED NULL,
+  updated_by        BIGINT UNSIGNED NULL,
+  deleted_at        INT UNSIGNED NULL,
+  deleted_by        BIGINT UNSIGNED NULL,
+  PRIMARY KEY (id),
+  KEY ix_glinks_lesson (lesson_id, kind, sort),
+  KEY ix_glinks_target_lesson (target_lesson_id),
+  KEY ix_glinks_target_topic (target_topic_id),
+  KEY ix_glinks_created_by (created_by),
+  KEY ix_glinks_updated_by (updated_by),
+  KEY ix_glinks_deleted_by (deleted_by)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Liên kết của bài ngữ pháp: chủ đề từ vựng liên quan, bài cần học trước, bài liên quan';
 
 CREATE TABLE exercise_sets (
   id                 INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -587,6 +615,10 @@ CREATE TABLE exercise_sets (
   updated_by         BIGINT UNSIGNED NULL,
   deleted_at         INT UNSIGNED NULL,
   deleted_by         BIGINT UNSIGNED NULL,
+  title_en           VARCHAR(200) NULL,
+  group_name_en      VARCHAR(160) NULL,
+  needs_base_lang    VARCHAR(8) CHARACTER SET ascii COLLATE ascii_bin NULL COMMENT 'chỉ hiện cho người học qua tiếng này (vd bộ dịch Việt → Đức); NULL = mọi người',
+  session_size       TINYINT UNSIGNED NULL COMMENT 'số câu mỗi phiên ngắn; NULL = làm cả bộ',
   PRIMARY KEY (id),
   UNIQUE KEY uq_exercise_sets_slug (lang, base_lang, slug),
   KEY ix_exsets_browse (lang, base_lang, section, level, sort),

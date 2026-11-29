@@ -1,0 +1,48 @@
+name: dien-goi
+
+# Điền dữ liệu gói rà soát 29/11 (database/du-lieu/goi-2911.json) vào web thật bằng php artisan app:dien-goi trên alwaysdata.
+# Bấm chạy ở Actions → dien-goi → Run workflow. chay-thu (mặc định): chỉ in báo cáo, không ghi gì. ghi: điền các ô đang
+# trống trong một transaction (chạy lại không đổi gì thêm). Chạy sau khi deploy có migration G3 tuần 1; báo cáo ghi vào
+# nhánh ci-results (latest-dien-goi-dien-goi.txt).
+on:
+  workflow_dispatch:
+    inputs:
+      che_do:
+        description: 'chay-thu: chỉ in báo cáo; ghi: điền vào database của web thật'
+        type: choice
+        options: [chay-thu, ghi]
+        default: chay-thu
+
+permissions:
+  contents: write   # chỉ để ghi kết quả vào nhánh ci-results
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  dien-goi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SSH_HOST: ssh-lernbuch.alwaysdata.net
+      SSH_USER: lernbuch
+      CHE_DO: ${{ inputs.che_do }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Nạp khoá SSH
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.ALWAYSDATA_SSH_KEY }}" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+      - name: Chạy app:dien-goi trên máy chủ
+        run: |
+          set -o pipefail
+          co=""; [ "$CHE_DO" = ghi ] && co="--ghi"
+          echo "== app:dien-goi ($CHE_DO), bản $(ssh "$SSH_USER@$SSH_HOST" 'basename "$(readlink -f ~/lernbuch/current)"')" | tee /tmp/dien-goi.log
+          ssh "$SSH_USER@$SSH_HOST" "php ~/lernbuch/current/artisan app:dien-goi $co -n" 2>&1 | tee -a /tmp/dien-goi.log
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/report.sh dien-goi "${{ job.status }}" /tmp/dien-goi.log
