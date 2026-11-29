@@ -87,9 +87,7 @@ class NguPhapResource extends Resource
                 // Nhóm con lấy từ chương đang chọn; chương không có nhóm con thì ẩn (và lưu NULL)
                 Select::make('subgroup')->label('Nhóm con')->placeholder('Không thuộc nhóm nào')
                     ->options(fn (Get $get) => GrammarChapter::luaChonNhomCon($get('chapter_id')))
-                    ->visible(fn (Get $get) => GrammarChapter::luaChonNhomCon($get('chapter_id')) !== [])
-                    ->dehydrateStateUsing(fn (?string $state, Get $get) => array_key_exists((string) $state, GrammarChapter::luaChonNhomCon($get('chapter_id'))) ? $state : null)
-                    ->dehydratedWhenHidden(),
+                    ->visible(fn (Get $get) => GrammarChapter::luaChonNhomCon($get('chapter_id')) !== []),
             ]),
             Section::make('Tên theo tiếng')->description('Tên tiếng Đức là dòng chính trên trang người học; tên tiếng Việt, tiếng Anh là dòng phụ theo tiếng giao diện.')->columns(3)->schema([
                 TextInput::make('title_de')->label('Tên tiếng Đức')->maxLength(200),
