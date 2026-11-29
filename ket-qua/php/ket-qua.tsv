@@ -409,6 +409,10 @@ dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	đoán trình duyệt và loại m�
 dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	đoán trình duyệt và loại máy từ User-Agent with data set "dataset "Android máy tính bảng""
 dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	đoán trình duyệt và loại máy từ User-Agent with data set "dataset "trống""
 dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	tuỳ chọn AI tự giải thích khi sai: mặc định tắt, lưu được, giá trị không phải true/false thì 422
+dat	pest	-	tests/Feature/BaiTapPhienNganTest.php	danh sách: bộ có cỡ phiên, tên và nhóm theo tiếng; bộ chưa đặt cỡ phiên là null
+hong	pest	-	tests/Feature/BaiTapPhienNganTest.php	phiên n = cỡ phiên: không lặp câu, câu đang sai trước rồi câu chưa làm
+dat	pest	-	tests/Feature/BaiTapPhienNganTest.php	bộ chỉ cho người học qua tiếng Việt: ẩn ở danh sách, phiên, Luyện nhanh khi giao diện tiếng Anh; kết quả cũ không bị xoá
+dat	pest	-	tests/Feature/BaiTapPhienNganTest.php	empty_chapters: chương có bài chính đang xuất bản mà chưa có bộ bài nào
 dat	pest	-	tests/Feature/BanDichFilamentTest.php	mọi khoá dịch của Filament có tiếng Việt (của gói hoặc lang/vendor), trang quản trị không hiện mã khoá
 dat	pest	-	tests/Feature/BanDichFilamentTest.php	khoá không có thì cách kiểm báo thiếu (không lẫn với khoá có thật)
 dat	pest	-	tests/Feature/BanDichFilamentTest.php	trang quản trị không còn mã khoá dịch nào trong HTML
@@ -459,12 +463,12 @@ dat	pest	-	tests/Feature/CreateAdminCommandTest.php	từ chối mật khẩu ng�
 dat	pest	-	tests/Feature/DienGoiLenhTest.php	chạy thử: in số sẽ điền, đã có, không có trong database; không ghi gì vào bảng nào
 dat	pest	-	tests/Feature/DienGoiLenhTest.php	--ghi: điền đúng ô trống, ghi nhật ký; chạy lại lần hai điền 0 dòng; cột khác và tiến độ người học không đổi
 dat	pest	-	tests/Feature/DienGoiLenhTest.php	không đè chỗ người biên tập đã sửa: bài đã có tên Việt giữ nguyên cả vai trò, bộ đã có cỡ phiên giữ nguyên
-hong	pest	-	tests/Feature/DienGoiLenhTest.php	file hỏng: mã 1, báo lý do, không ghi gì with data set "dataset "không có file""
-hong	pest	-	tests/Feature/DienGoiLenhTest.php	file hỏng: mã 1, báo lý do, không ghi gì with data set "dataset "không phải JSON""
-hong	pest	-	tests/Feature/DienGoiLenhTest.php	file hỏng: mã 1, báo lý do, không ghi gì with data set "dataset "khoá lạ ở gốc""
-hong	pest	-	tests/Feature/DienGoiLenhTest.php	file hỏng: mã 1, báo lý do, không ghi gì with data set "dataset "vai trò lạ""
-hong	pest	-	tests/Feature/DienGoiLenhTest.php	file hỏng: mã 1, báo lý do, không ghi gì with data set "dataset "cỡ phiên 31""
-hong	pest	-	tests/Feature/DienGoiLenhTest.php	file hỏng: mã 1, báo lý do, không ghi gì with data set "dataset "cỡ phiên 4""
+dat	pest	-	tests/Feature/DienGoiLenhTest.php	file hỏng: mã 1, báo lý do, không ghi gì with data set "dataset "không có file""
+dat	pest	-	tests/Feature/DienGoiLenhTest.php	file hỏng: mã 1, báo lý do, không ghi gì with data set "dataset "không phải JSON""
+dat	pest	-	tests/Feature/DienGoiLenhTest.php	file hỏng: mã 1, báo lý do, không ghi gì with data set "dataset "khoá lạ ở gốc""
+dat	pest	-	tests/Feature/DienGoiLenhTest.php	file hỏng: mã 1, báo lý do, không ghi gì with data set "dataset "vai trò lạ""
+dat	pest	-	tests/Feature/DienGoiLenhTest.php	file hỏng: mã 1, báo lý do, không ghi gì with data set "dataset "cỡ phiên 31""
+dat	pest	-	tests/Feature/DienGoiLenhTest.php	file hỏng: mã 1, báo lý do, không ghi gì with data set "dataset "cỡ phiên 4""
 dat	pest	-	tests/Feature/DienGoiLenhTest.php	file thật của gói: đọc được, đúng các con số đã ghi trong danh sách việc; chạy thử trên dữ liệu thử không lỗi
 dat	pest	-	tests/Feature/DungLuongTest.php	in dung lượng database và số bảng, rồi số nội dung đã xuất bản, theo dạng deploy ghi lại
 dat	pest	-	tests/Feature/DungLuongTest.php	không đo được database thì báo lỗi mà không lộ chi tiết kết nối
@@ -518,10 +522,10 @@ dat	pest	-	tests/Feature/LienHeTest.php	chữ quá dài, toàn ký hiệu, loạ
 dat	pest	-	tests/Feature/LienHeTest.php	chữ quá dài, toàn ký hiệu, loại lạ, thiếu chủ đề: 422, không ghi gì with data set "dataset "loại lạ""
 dat	pest	-	tests/Feature/LienHeTest.php	chữ quá dài, toàn ký hiệu, loại lạ, thiếu chủ đề: 422, không ghi gì with data set "dataset "thiếu chủ đề""
 dat	pest	-	tests/Feature/LienHeTest.php	khách xem thử: không gửi được, danh sách rỗng
-dat	pest	-	tests/Feature/LuyenTapApiTest.php	danh sách ngữ pháp: bài theo thứ tự giáo trình, kèm chương và số câu bài tập; bài nháp không hiện
-dat	pest	-	tests/Feature/LuyenTapApiTest.php	một bài ngữ pháp: khối nội dung, bộ bài tập của bài, bài trước và bài sau cùng loại
+hong	pest	-	tests/Feature/LuyenTapApiTest.php	danh sách ngữ pháp: bài theo thứ tự giáo trình, kèm chương và số câu bài tập; bài nháp không hiện
+hong	pest	-	tests/Feature/LuyenTapApiTest.php	một bài ngữ pháp: khối nội dung, bộ bài tập của bài, bài trước và bài sau cùng loại
 dat	pest	-	tests/Feature/LuyenTapApiTest.php	bài nháp, bài không có, slug lạ thì 404; chưa đăng nhập thì 401
-dat	pest	-	tests/Feature/LuyenTapApiTest.php	danh sách bộ bài: theo thứ tự, kèm bài ngữ pháp, chương, số câu; bộ nháp và câu nháp không tính
+hong	pest	-	tests/Feature/LuyenTapApiTest.php	danh sách bộ bài: theo thứ tự, kèm bài ngữ pháp, chương, số câu; bộ nháp và câu nháp không tính
 dat	pest	-	tests/Feature/LuyenTapApiTest.php	phiên theo bộ có thứ tự: đúng thứ tự trong bộ, đủ thông tin để làm và chấm 4 dạng câu
 dat	pest	-	tests/Feature/LuyenTapApiTest.php	trắc nghiệm: lựa chọn đủ và trộn; đáp án lưu khác lựa chọn chỉ ở hoa thường thì dùng chữ của lựa chọn; "fixed" giữ thứ tự
 dat	pest	-	tests/Feature/LuyenTapApiTest.php	Luyện nhanh: không lấy bộ Ôn tập; lọc cấp thì bộ không có cấp (Số nhiều) hợp mọi cấp; n từ 3 đến 60
@@ -556,6 +560,11 @@ dat	pest	-	tests/Feature/NguPhapDaDocTest.php	đánh dấu, đánh dấu lần h
 dat	pest	-	tests/Feature/NguPhapDaDocTest.php	người A không thấy dấu của người B
 dat	pest	-	tests/Feature/NguPhapDaDocTest.php	bài không có, bài nháp: 404; read không phải boolean: 422
 dat	pest	-	tests/Feature/NguPhapDaDocTest.php	khách xem thử không ghi
+dat	pest	-	tests/Feature/NguPhapSapXepTest.php	danh sách trả vai trò, nhóm con, tên Đức, tên theo tiếng; chương có nhóm con theo thứ tự
+dat	pest	-	tests/Feature/NguPhapSapXepTest.php	tiếng Anh: tên bài là title_en, không có thì null; tên chương và nhóm con tiếng Anh
+dat	pest	-	tests/Feature/NguPhapSapXepTest.php	bài tra cứu không chương mở bằng slug; bài trước, bài sau của bài theo chương không đổi
+dat	pest	-	tests/Feature/NguPhapSapXepTest.php	liên kết bài và chủ đề hiện hai chiều; chủ đề đã ẩn không lộ; bài nháp không lộ ở trang chủ đề
+dat	pest	-	tests/Feature/NguPhapSapXepTest.php	liên kết đã xoá mềm không hiện
 dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	tạo tài khoản chung, tài khoản học riêng cho mỗi cỡ màn hình và một nhân viên quản trị, đã xác minh; chạy lại không nhân đôi
 dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	tài khoản AI (12, 13) trong danh sách thử, chạy lại thì về lúc chưa khai ngày sinh, chưa đồng ý, chưa hỏi; AI bật cho danh sách thử
 dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	tài khoản 14, 15 dùng được AI ngay; chạy lại thì mất cuộc trò chuyện, bài học AI, câu đã viết, nhật ký AI
