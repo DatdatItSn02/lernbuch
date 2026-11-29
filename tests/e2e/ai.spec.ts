@@ -65,7 +65,7 @@ test('khai ngày sinh, đồng ý, Giải thích từ; hỏi lại sau khi tải
     await page.getByRole('button', { name: 'Giải thích từ này' }).click();
     await expect(page.getByText(`Nghĩa của ${tu} (AI giả).`)).toBeVisible();
     for (const phan of ['Nghĩa', 'Cách dùng', 'Ví dụ', 'Lỗi hay gặp']) {
-        await expect(page.getByRole('heading', { level: 3, name: phan, exact: true })).toBeVisible();
+        await expect(page.getByRole('heading', { level: 2, name: phan, exact: true })).toBeVisible();
     }
     const conLuot = (await page.getByText(/^Còn \d+ lượt AI hôm nay\.$/).textContent()) ?? '';
     expect(conLuot).toMatch(/^Còn \d+ lượt/);

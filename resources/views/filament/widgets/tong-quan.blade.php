@@ -1,7 +1,9 @@
 @php
     use App\Support\QuanTri\ThongKeAi;
     $soDep = fn (int $n) => number_format($n, 0, ',', '.');
-    $o = 'padding: .375rem .75rem; text-align: right; border-bottom: 1px solid rgb(127 127 127 / .25); font-variant-numeric: tabular-nums;';
+    $o = 'padding: 0 .75rem; height: 2.25rem; text-align: right; border-bottom: 1px solid rgb(127 127 127 / .25); font-variant-numeric: tabular-nums;';
+    // Tiêu đề cột: không đệm trên, cao hơn ô dữ liệu, chữ nằm đáy
+    $dau = 'padding: 0 .75rem .5rem; height: 2.75rem; vertical-align: bottom; text-align: right; border-bottom: 1px solid rgb(127 127 127 / .25);';
 @endphp
 <x-filament-widgets::widget>
     <x-filament::section>
@@ -28,7 +30,7 @@
                             <caption style="text-align: left">Số người có học mỗi ngày (giờ Việt Nam)</caption>
                             <thead><tr>
                                 @foreach ($so['nguoi_hoc']['hoc_theo_ngay'] as $ngay => $n)
-                                    <th scope="col" style="{{ $o }}">{{ $ngay }}</th>
+                                    <th scope="col" style="{{ $dau }}">{{ $ngay }}</th>
                                 @endforeach
                             </tr></thead>
                             <tbody><tr>

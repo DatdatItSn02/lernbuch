@@ -110,13 +110,15 @@ class TrangCaiDatAi extends Page
                     $so('price_out', 'Giá ra (USD cho 1 triệu token)', 0, 1000),
                 ]),
             Section::make('Chấm phát âm')
-                ->description('Azure chấm điểm phát âm. Thiếu khoá Azure, hoặc tháng này đã dùng tới ngưỡng, thì tự chuyển sang bản dự phòng: trình duyệt nhận giọng, không có điểm số. Gói F0 của Azure miễn phí 5 giờ (18.000 giây) mỗi tháng.')
+                ->description('Azure chấm điểm; thiếu khoá hoặc hết giây thì dùng bản dự phòng.')
                 ->columns(2)
                 ->schema([
-                    Select::make('pron_provider')->label('Cách chấm')->options(self::CACH_CHAM)->required()->native(),
+                    Select::make('pron_provider')->label('Cách chấm')->options(self::CACH_CHAM)->required()->native()
+                        ->helperText('Bản dự phòng: trình duyệt nhận giọng, không có điểm số.'),
                     $nguyen('pron_max_seconds', 'Số giây ghi âm tối đa', 5, CaiDatPhatAm::GIAY_TOI_DA),
                     $nguyen('pron_trial_daily_cap', 'Hạn mức giai đoạn thử (lượt mỗi người mỗi ngày)', 0, 200),
-                    $nguyen('pron_monthly_free_seconds', 'Giây miễn phí mỗi tháng', 0, 360000),
+                    $nguyen('pron_monthly_free_seconds', 'Giây miễn phí mỗi tháng', 0, 360000)
+                        ->helperText('Gói F0 của Azure: 5 giờ (18.000 giây) mỗi tháng.'),
                     $nguyen('pron_switch_at_seconds', 'Tới số giây này thì chuyển sang bản dự phòng', 0, 360000)->lte('pron_monthly_free_seconds'),
                     TextEntry::make('khoa_azure')->label('Khoá Azure')->state(fn () => ChonBoCham::coKhoa() ? 'Đã có' : 'Chưa có'),
                     TextEntry::make('giay_thang')->label('Tháng này đã dùng')

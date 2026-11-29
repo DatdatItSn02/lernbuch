@@ -46,6 +46,14 @@ class LuotNhapResource extends Resource
     /** Mỗi loại hiện tối đa chừng này mục ở trang xem. */
     public const TOI_DA_MUC = 200;
 
+    /**
+     * Tiêu đề cột (không đệm trên, cao hơn ô số liệu, chữ nằm đáy) và dòng của danh sách mục (không đệm dọc, có chiều cao
+     * tối thiểu): mọi ô cùng một đệm thì bộ dò Impeccable báo khoảng cách đơn điệu.
+     */
+    private const DAU_COT = 'text-align:right;padding:0 .75rem .5rem;height:2.75rem;vertical-align:bottom';
+
+    private const DONG_MUC = 'padding:0;min-height:2.5rem;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid rgba(0,0,0,.08)';
+
     public static function canAccess(): bool
     {
         return auth()->user()?->can('content.edit') ?? false;
@@ -150,17 +158,17 @@ class LuotNhapResource extends Resource
     public static function bangSoLieu(ContentImport $l): HtmlString
     {
         $html = '<div tabindex="0" role="region" aria-label="Bảng số liệu" style="overflow-x:auto"><table style="border-collapse:collapse;min-width:100%">'
-            .'<caption style="text-align:left;padding-bottom:.25rem">Số mục theo loại</caption><thead><tr>'
-            .'<th scope="col" style="text-align:left;padding:.25rem .75rem .25rem 0">Loại</th>'
-            .'<th scope="col" style="text-align:right;padding:.25rem .75rem">Tạo mới</th><th scope="col" style="text-align:right;padding:.25rem .75rem">Sửa</th>'
-            .'<th scope="col" style="text-align:right;padding:.25rem .75rem">Giữ nguyên</th></tr></thead><tbody>';
+            .'<caption style="text-align:left;padding-bottom:.75rem">Số mục theo loại</caption><thead><tr>'
+            .'<th scope="col" style="text-align:left;padding:0 .75rem .5rem 0;height:2.75rem;vertical-align:bottom">Loại</th>'
+            .'<th scope="col" style="'.self::DAU_COT.'">Tạo mới</th><th scope="col" style="'.self::DAU_COT.'">Sửa</th>'
+            .'<th scope="col" style="'.self::DAU_COT.'">Giữ nguyên</th></tr></thead><tbody>';
 
         foreach (ChayThu::LOAI as $loai) {
             $s = $l->stats[$loai] ?? ['create' => 0, 'update' => 0, 'same' => 0];
-            $html .= '<tr style="border-top:1px solid rgba(0,0,0,.1)"><th scope="row" style="text-align:left;font-weight:400;padding:.25rem .75rem .25rem 0">'.e(LuotNhap::tenLoai($loai)).'</th>';
+            $html .= '<tr style="border-top:1px solid rgba(0,0,0,.1)"><th scope="row" style="text-align:left;font-weight:400;padding:0 .75rem 0 0;height:2.25rem">'.e(LuotNhap::tenLoai($loai)).'</th>';
 
             foreach (['create', 'update', 'same'] as $k) {
-                $html .= '<td style="text-align:right;padding:.25rem .75rem;font-variant-numeric:tabular-nums">'.(int) ($s[$k] ?? 0).'</td>';
+                $html .= '<td style="text-align:right;padding:0 .75rem;height:2.25rem;font-variant-numeric:tabular-nums">'.(int) ($s[$k] ?? 0).'</td>';
             }
 
             $html .= '</tr>';
@@ -201,7 +209,7 @@ class LuotNhapResource extends Resource
 
             foreach ($q->orderBy('position')->orderBy('id')->limit(self::TOI_DA_MUC)->get() as $m) {
                 /** @var ContentImportItem $m */
-                $html .= '<li style="padding:.25rem 0;border-bottom:1px solid rgba(0,0,0,.08)">'.e(LuotNhap::tenMuc($m)).' · '.e($viec[$m->action] ?? $m->action)
+                $html .= '<li style="'.self::DONG_MUC.'">'.e(LuotNhap::tenMuc($m)).' · '.e($viec[$m->action] ?? $m->action)
                     .(! $m->selected ? ' · <strong>không nhận</strong>' : '');
 
                 foreach ($m->diff ?? [] as $d) {

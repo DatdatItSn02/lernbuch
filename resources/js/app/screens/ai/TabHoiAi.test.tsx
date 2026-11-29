@@ -43,7 +43,7 @@ describe('Tab Hỏi AI', () => {
 
         expect(await screen.findByText('bánh mì nhỏ, ổ tròn')).toBeTruthy();
         const panel = screen.getByRole('tabpanel');
-        expect(within(panel).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['Nghĩa', 'Cách dùng', 'Ví dụ', 'Lỗi hay gặp']);
+        expect(within(panel).getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(['Nghĩa', 'Cách dùng', 'Ví dụ', 'Lỗi hay gặp']);
         expect(within(panel).getByText('Ich hätte gern zwei Brötchen.').getAttribute('lang')).toBe('de');
         expect(screen.getByText('Còn 46 lượt AI hôm nay.')).toBeTruthy();
         expect(screen.queryByText('AI đang trả lời…')).toBeNull();
@@ -59,7 +59,7 @@ describe('Tab Hỏi AI', () => {
         expect(await screen.findByText('<b>x</b><script>alert(1)</script>')).toBeTruthy();
         const panel = screen.getByRole('tabpanel');
         expect(panel.querySelector('script, b')).toBeNull();
-        expect(within(panel).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['Nghĩa']);
+        expect(within(panel).getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(['Nghĩa']);
     });
 
     it('hết lượt: chữ của máy chủ và giờ có lượt mới theo múi giờ tài khoản; không có nút Thử lại', async () => {

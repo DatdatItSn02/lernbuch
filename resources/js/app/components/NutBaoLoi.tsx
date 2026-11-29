@@ -1,7 +1,8 @@
 // Nút Báo lỗi ở thẻ, câu ví dụ, bài ngữ pháp, câu bài tập, động từ: mở form ngay tại chỗ (lý do, mô tả thêm), gửi tới hàng chờ
 // của quản trị. Khách xem thử không thấy nút.
 import { Flag } from 'lucide-react';
-import { useId, useState, type FormEvent } from 'react';
+import { useId, useRef, useState, type FormEvent } from 'react';
+import { flushSync } from 'react-dom';
 import { t, type Khoa } from '../i18n';
 import { LoiApi } from '../lib/api';
 import { baoLoi, GIOI_HAN_HO_TRO, LY_DO_BAO_LOI, type LoaiMuc, type LyDoBaoLoi } from '../lib/hoTro';
@@ -17,6 +18,8 @@ export function NutBaoLoi({ loai, ma, nhan }: Props) {
     const [mo, setMo] = useState(false);
     const [lyDo, setLyDo] = useState<LyDoBaoLoi | null>(null);
     const [moTa, setMoTa] = useState('');
+    const nutMo = useRef<HTMLButtonElement>(null);
+    const khung = useRef<HTMLFormElement>(null);
     const [dangGui, setDangGui] = useState(false);
     const [loi, setLoi] = useState<string | null>(null);
     const [daGui, setDaGui] = useState(false);
@@ -35,10 +38,13 @@ export function NutBaoLoi({ loai, ma, nhan }: Props) {
         setLoi(null);
         try {
             await baoLoi({ target_type: loai, target_id: ma, reason: lyDo, message: chu === '' ? null : chu });
-            setDaGui(true);
-            setMo(false);
-            setLyDo(null);
-            setMoTa('');
+            flushSync(() => {
+                setDaGui(true);
+                setMo(false);
+                setLyDo(null);
+                setMoTa('');
+            });
+            nutMo.current?.focus();
         } catch (er) {
             setLoi(er instanceof LoiApi ? (er.loiCua('message') ?? chuLoi(er)) : chuLoi(er));
         } finally {
@@ -46,12 +52,29 @@ export function NutBaoLoi({ loai, ma, nhan }: Props) {
         }
     };
 
+    // Mở thì tiêu điểm vào lý do đầu tiên; đóng (Huỷ hay gửi xong) thì về nút Báo lỗi, người dùng bàn phím không bị lạc
+    const moKhung = () => {
+        flushSync(() => {
+            setMo(true);
+            setDaGui(false);
+        });
+        khung.current?.querySelector<HTMLInputElement>('input[type="radio"]')?.focus();
+    };
+    const dong = () => {
+        flushSync(() => {
+            setMo(false);
+            setLoi(null);
+        });
+        nutMo.current?.focus();
+    };
+
     if (!mo) {
         return (
             <div className="mt-2">
                 <button
+                    ref={nutMo}
                     type="button"
-                    onClick={() => (setMo(true), setDaGui(false))}
+                    onClick={moKhung}
                     aria-label={nhan}
                     className="inline-flex min-h-11 items-center gap-2 rounded-md px-2 text-label text-ink-2 underline-offset-2 hover:underline"
                 >
@@ -70,7 +93,7 @@ export function NutBaoLoi({ loai, ma, nhan }: Props) {
     const baoO = quaDai ? t('hoTro.daiQua', { toiDa: GIOI_HAN_HO_TRO.moTa }) : thieuMoTa ? t('hoTro.moTaCan') : null;
 
     return (
-        <form onSubmit={gui} noValidate className="mt-2 rounded-md border border-line p-4" aria-label={nhan ?? t('hoTro.baoLoi')}>
+        <form ref={khung} onSubmit={gui} noValidate className="mt-2 border-y border-line py-3" aria-label={nhan ?? t('hoTro.baoLoi')}>
             <fieldset>
                 <legend className="text-label font-semibold">{t('hoTro.lyDo')}</legend>
                 <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
@@ -111,7 +134,7 @@ export function NutBaoLoi({ loai, ma, nhan }: Props) {
                 <button type="submit" disabled={!duocGui} className={NUT_AI}>
                     {dangGui ? t('hoTro.dangGui') : t('hoTro.guiBaoLoi')}
                 </button>
-                <button type="button" onClick={() => (setMo(false), setLoi(null))} className={NUT_PHU_AI}>
+                <button type="button" onClick={dong} className={NUT_PHU_AI}>
                     {t('hoTro.huy')}
                 </button>
             </div>

@@ -1,6 +1,8 @@
 @php
     use App\Filament\Resources\NhatKyAis\NhatKyAiResource;
-    $o = 'padding: .5rem .75rem; text-align: left; border-bottom: 1px solid rgb(127 127 127 / .25);';
+    $o = 'padding: 0 .75rem; height: 2.25rem; text-align: left; border-bottom: 1px solid rgb(127 127 127 / .25);';
+    // Tiêu đề cột: không đệm trên, cao hơn ô dữ liệu, chữ nằm đáy
+    $dau = 'padding: 0 .75rem .5rem; height: 2.75rem; vertical-align: bottom; text-align: left; border-bottom: 1px solid rgb(127 127 127 / .25);';
 @endphp
 <x-filament-panels::page>
     <p>Kết quả của Tra từ AI mà người học hay tra, gộp theo từ gốc. Từ chưa có thẻ thì tạo thẻ nháp, sửa lại, gắn chủ đề nhỏ rồi mới xuất bản: AI không tự đưa gì vào kho thẻ.</p>
@@ -13,12 +15,12 @@
                 <caption style="text-align: left; padding-bottom: .5rem">Xếp theo số lần tra, nhiều trước. Giờ Việt Nam.</caption>
                 <thead>
                     <tr>
-                        <th scope="col" style="{{ $o }}">Từ</th>
-                        <th scope="col" style="{{ $o }}">Loại từ</th>
-                        <th scope="col" style="{{ $o }}">Nghĩa đầu</th>
-                        <th scope="col" style="{{ $o }} text-align: right">Số lần tra</th>
-                        <th scope="col" style="{{ $o }}">Lần gần nhất</th>
-                        <th scope="col" style="{{ $o }}">Thẻ</th>
+                        <th scope="col" style="{{ $dau }}">Từ</th>
+                        <th scope="col" style="{{ $dau }}">Loại từ</th>
+                        <th scope="col" style="{{ $dau }}">Nghĩa đầu</th>
+                        <th scope="col" style="{{ $dau }} text-align: right">Số lần tra</th>
+                        <th scope="col" style="{{ $dau }}">Lần gần nhất</th>
+                        <th scope="col" style="{{ $dau }}">Thẻ</th>
                     </tr>
                 </thead>
                 <tbody>

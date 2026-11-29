@@ -27,6 +27,27 @@
         ],
         "createdAt": "2026-11-27T20:25:56.675Z",
         "reason": "Trang quản trị Filament: thanh bên đứng yên, form và bảng cuộn dài là bố cục chuẩn của trang quản trị"
+      },
+      {
+        "rule": "repeated-container-text",
+        "value": "*",
+        "files": [
+          "ket-qua/dom/bao-loi-form.html",
+          "ket-qua/dom/phat-am-the.html",
+          "ket-qua/dom/phat-am-cau.html",
+          "ket-qua/dom/ngu-phap-ai.html"
+        ],
+        "createdAt": "2026-11-29T00:30:00.000Z",
+        "reason": "Nội dung bài học: từ đang học lặp ở tiêu đề, câu ví dụ, bảng điểm từng từ của chấm phát âm; chữ \"Ví dụ\" là nhãn của từng ô ví dụ trong bài ngữ pháp"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "ket-qua/dom/quan-tri-*.html"
+        ],
+        "createdAt": "2026-11-29T00:30:00.000Z",
+        "reason": "Trang quản trị Filament: khung bảng fi-ta-ctn của Filament sát mép phải là bố cục chuẩn của bảng Filament, không phải khối tự vẽ"
       }
     ]
   }

@@ -10,7 +10,7 @@ import { chuLoi } from './CongAi';
 export const TIEU_DE_AI = 'text-label font-semibold text-ink-2';
 export const NUT_AI =
     'inline-flex min-h-12 items-center rounded-md bg-tim px-5 font-semibold text-on-tim transition-colors duration-200 hover:bg-tim-strong disabled:opacity-60';
-export const NUT_PHU_AI = 'inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong px-4 font-semibold transition-colors duration-200 hover:bg-sunken';
+export const NUT_PHU_AI = 'inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong px-4 py-2 font-semibold transition-colors duration-200 hover:bg-sunken';
 
 /** Hết lượt, mất mạng, chưa mở AI…: những lỗi này bấm lại ngay cũng vô ích, không hiện nút Thử lại. */
 export const KHONG_THU_LAI = ['ai_het_luot', 'ai_bi_tu_choi', 'ai_dap_an_khop_mau', 'ai_khong_ap_dung', 'ai_qua_nhieu_cuoc', 'ai_cuoc_day', ...MA_DOI_TRANG_THAI];
@@ -100,12 +100,16 @@ export function ConLuotAi({ meta }: { meta: MetaAi | null | undefined }) {
     );
 }
 
-/** Một phần của kết quả: tiêu đề nhỏ và nội dung; không có nội dung thì không hiện. */
-export function MucAiKq({ tieuDe, children, co = true }: { tieuDe: string; children: ReactNode; co?: boolean }) {
+/**
+ * Một phần của kết quả: tiêu đề nhỏ và nội dung; không có nội dung thì không hiện. Tiêu đề là h2 (ngay dưới h1 của màn);
+ * nằm trong một phần đã có h2 (Hỏi AI trong bài ngữ pháp) thì truyền cap 3, để thứ bậc tiêu đề không nhảy bậc.
+ */
+export function MucAiKq({ tieuDe, children, co = true, cap = 2 }: { tieuDe: string; children: ReactNode; co?: boolean; cap?: 2 | 3 }) {
     if (!co) return null;
+    const TieuDe = cap === 3 ? 'h3' : 'h2';
     return (
         <section>
-            <h3 className={TIEU_DE_AI}>{tieuDe}</h3>
+            <TieuDe className={TIEU_DE_AI}>{tieuDe}</TieuDe>
             <div className="mt-1">{children}</div>
         </section>
     );

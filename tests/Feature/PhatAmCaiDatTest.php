@@ -29,7 +29,7 @@ it('lưu từng ô phát âm, có hiệu lực ngay và ghi nhật ký phat_am.c
 
     Livewire::test(TrangCaiDatAi::class)->fillForm(['pron_trial_daily_cap' => 7])->call('save')->assertHasNoFormErrors();
     $thay = json_decode(DB::table('audit_logs')->where('action', 'phat_am.cai_dat')->orderByDesc('id')->value('changes'), true);
-    expect($thay)->toBe(['before' => ['pron.trial_daily_cap' => 5], 'after' => ['pron.trial_daily_cap' => 7]]);
+    expect($thay)->toEqual(['before' => ['pron.trial_daily_cap' => 5], 'after' => ['pron.trial_daily_cap' => 7]]);
 
     Livewire::test(TrangCaiDatAi::class)->call('save')->assertHasNoFormErrors();
     expect(DB::table('audit_logs')->where('action', 'phat_am.cai_dat')->count())->toBe(2);

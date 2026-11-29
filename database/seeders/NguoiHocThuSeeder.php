@@ -29,18 +29,19 @@ class NguoiHocThuSeeder extends Seeder
     /**
      * 1–3: phiên Flashcard (tests/e2e/hoc.spec.ts); 4–10: mỗi chế độ học một tài khoản (tests/e2e/che-do.spec.ts);
      * 11: học khi mất mạng (tests/e2e/pwa.spec.ts); 12, 13: AI (tests/e2e/ai.spec.ts); 14, 15: Hỏi AI (tests/e2e/hoi-ai.spec.ts);
-     * 16: chấm phát âm (tests/e2e/phat-am.spec.ts); 17: báo lỗi, liên hệ, đã đọc (tests/e2e/ho-tro.spec.ts).
+     * 16: chấm phát âm (tests/e2e/phat-am.spec.ts); 17: báo lỗi, liên hệ, đã đọc (tests/e2e/ho-tro.spec.ts);
+     * 18: chỉ dùng bàn phím ở các màn của G2 (tests/e2e/ban-phim-g2.spec.ts).
      */
-    public const SO_TAI_KHOAN_HOC = 17;
+    public const SO_TAI_KHOAN_HOC = 18;
 
     /** Tài khoản học nằm trong danh sách thử AI; mỗi lần chạy seeder thì xoá ngày sinh, đồng ý và nhật ký AI của chúng. */
     public const TAI_KHOAN_AI = [12, 13];
 
     /** Tài khoản dùng được AI ngay (người lớn, đã đồng ý); mỗi lần chạy seeder thì xoá dữ liệu AI của chúng. */
-    public const TAI_KHOAN_AI_SAN = [14, 15, 16];
+    public const TAI_KHOAN_AI_SAN = [14, 15, 16, 18];
 
     /** Tài khoản của test phát âm và hỗ trợ; mỗi lần chạy seeder thì xoá lượt chấm, báo lỗi, yêu cầu, dấu đã đọc của chúng. */
-    public const TAI_KHOAN_HO_TRO = [16, 17];
+    public const TAI_KHOAN_HO_TRO = [16, 17, 18];
 
     public function run(): void
     {

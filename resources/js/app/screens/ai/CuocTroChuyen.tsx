@@ -120,7 +120,7 @@ function TrongCuoc({ cuoc, tinDau }: { cuoc: Cuoc; tinDau: TinNhan[] }) {
 function TinCuaBan({ m, sau }: { m: TinNhan; sau: TinNhan | undefined }) {
     const loi = sau?.role === 'assistant' ? (sau.extra?.errors ?? []) : [];
     return (
-        <div className="ml-auto max-w-[85%] rounded-md border border-line bg-sunken px-4 py-3">
+        <div className="ml-auto max-w-[85%] rounded-md bg-sunken px-4 py-3">
             <p className="text-label font-semibold text-ink-2">{t('ai.troChuyen.ban')}</p>
             <p lang="de" className="whitespace-pre-line">
                 {m.content}
@@ -140,7 +140,7 @@ function TinCuaBan({ m, sau }: { m: TinNhan; sau: TinNhan | undefined }) {
 function TinCuaAi({ m }: { m: TinNhan }) {
     const [nghia, setNghia] = useState(false);
     return (
-        <div className="max-w-[85%] rounded-md border border-line bg-sheet px-4 py-3">
+        <div className="max-w-[85%] py-1">
             <p className="text-label font-semibold text-ink-2">{t('ai.troChuyen.ai')}</p>
             <p lang="de" className="whitespace-pre-line">
                 {m.content}

@@ -143,7 +143,7 @@ test('AI ở các màn đang có: Tra từ, bài ngữ pháp, Kiểm đáp án, 
     await go.fill('khong-phai');
     await go.press('Enter');
     await page.getByRole('button', { name: 'Giải thích từ này' }).click();
-    await expect(page.getByRole('heading', { level: 3, name: 'Nghĩa', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Nghĩa', exact: true })).toBeVisible();
     await kiem(page, info, 'phien-giai-thich');
 
     expect(errors).toEqual([]);

@@ -96,6 +96,20 @@ describe('NutBaoLoi', () => {
         expect(guiDi(goi)).toHaveLength(0);
     });
 
+    it('bàn phím: mở thì tiêu điểm ở lý do đầu tiên; Huỷ hay gửi xong thì tiêu điểm về nút Báo lỗi', async () => {
+        mo('card', 7);
+        fireEvent.click(await screen.findByRole('button', { name: 'Báo lỗi' }));
+        expect(document.activeElement).toBe(screen.getAllByRole('radio')[0]);
+        fireEvent.click(screen.getByRole('button', { name: 'Huỷ' }));
+        expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Báo lỗi' }));
+
+        fireEvent.click(screen.getByRole('button', { name: 'Báo lỗi' }));
+        fireEvent.click(screen.getByRole('radio', { name: 'Lỗi chính tả' }));
+        fireEvent.click(nutGui());
+        await screen.findByRole('status');
+        expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Báo lỗi' }));
+    });
+
     it('khách xem thử không thấy nút', async () => {
         const goi = mo('card', 7, {}, { guest: true });
         await waitFor(() => expect(goi.some((g) => g.url === '/api/v1/toi')).toBe(true));

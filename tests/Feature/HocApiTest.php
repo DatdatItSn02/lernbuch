@@ -135,7 +135,8 @@ it('mục 6: hai máy chấm cùng thẻ, lô tới lệch thứ tự: kết qu�
 
         return [
             (array) DB::table('card_progress')->where('user_id', $u->id)->first(['box', 'due_at', 'reps', 'lapses', 'last_rating', 'first_seen_at', 'last_seen_at']),
-            DB::table('review_logs')->where('user_id', $u->id)->orderBy('reviewed_at')->get(['rating', 'box_before', 'box_after'])->map(fn ($x) => (array) $x)->all(),
+            // Cùng giây thì xếp theo mã lượt, như máy chủ tính; chỉ orderBy(reviewed_at) thì MariaDB 10.11 trả hai lượt cùng giây lộn thứ tự
+            DB::table('review_logs')->where('user_id', $u->id)->orderBy('reviewed_at')->orderBy('client_uid')->get(['rating', 'box_before', 'box_after'])->map(fn ($x) => (array) $x)->all(),
         ];
     };
 

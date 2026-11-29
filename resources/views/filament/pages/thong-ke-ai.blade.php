@@ -1,8 +1,11 @@
 @php
     use App\Support\QuanTri\PromptAi;
     use App\Support\QuanTri\ThongKeAi;
-    $o = 'padding: .5rem .75rem; text-align: right; border-bottom: 1px solid rgb(127 127 127 / .25); white-space: nowrap;';
-    $oTrai = 'padding: .5rem .75rem; text-align: left; border-bottom: 1px solid rgb(127 127 127 / .25); white-space: nowrap;';
+    $o = 'padding: 0 .75rem; height: 2.25rem; text-align: right; border-bottom: 1px solid rgb(127 127 127 / .25); white-space: nowrap;';
+    $oTrai = 'padding: 0 .75rem; height: 2.25rem; text-align: left; border-bottom: 1px solid rgb(127 127 127 / .25); white-space: nowrap;';
+    // Tiêu đề cột: không đệm trên, cao hơn ô dữ liệu, chữ nằm đáy (mọi ô cùng một đệm thì bảng đơn điệu, khó tách đầu bảng)
+    $dau = 'padding: 0 .75rem .5rem; height: 2.75rem; vertical-align: bottom; text-align: right; border-bottom: 1px solid rgb(127 127 127 / .25); white-space: nowrap;';
+    $dauTrai = 'padding: 0 .75rem .5rem; height: 2.75rem; vertical-align: bottom; text-align: left; border-bottom: 1px solid rgb(127 127 127 / .25); white-space: nowrap;';
     $so = fn (int $n) => number_format($n, 0, ',', '.');
 @endphp
 <x-filament-panels::page>
@@ -29,18 +32,18 @@
             <caption style="text-align: left; padding-bottom: .5rem">Mỗi dòng một ngày, mới trước. Thời gian chờ (ms) chỉ tính lượt thành công không lấy từ cache.</caption>
             <thead>
                 <tr>
-                    <th scope="col" style="{{ $oTrai }}">Ngày</th>
-                    <th scope="col" style="{{ $o }}">Lượt</th>
-                    <th scope="col" style="{{ $o }}">Thành công</th>
-                    <th scope="col" style="{{ $o }}">Từ cache</th>
-                    <th scope="col" style="{{ $o }}">Lỗi</th>
-                    <th scope="col" style="{{ $o }}">Bị chặn</th>
-                    <th scope="col" style="{{ $o }}">Hết lượt</th>
-                    <th scope="col" style="{{ $o }}">Token vào</th>
-                    <th scope="col" style="{{ $o }}">Token ra</th>
-                    <th scope="col" style="{{ $o }}">Chi phí (USD)</th>
-                    <th scope="col" style="{{ $o }}">Chờ trung bình</th>
-                    <th scope="col" style="{{ $o }}">Chờ lâu nhất</th>
+                    <th scope="col" style="{{ $dauTrai }}">Ngày</th>
+                    <th scope="col" style="{{ $dau }}">Lượt</th>
+                    <th scope="col" style="{{ $dau }}">Thành công</th>
+                    <th scope="col" style="{{ $dau }}">Từ cache</th>
+                    <th scope="col" style="{{ $dau }}">Lỗi</th>
+                    <th scope="col" style="{{ $dau }}">Bị chặn</th>
+                    <th scope="col" style="{{ $dau }}">Hết lượt</th>
+                    <th scope="col" style="{{ $dau }}">Token vào</th>
+                    <th scope="col" style="{{ $dau }}">Token ra</th>
+                    <th scope="col" style="{{ $dau }}">Chi phí (USD)</th>
+                    <th scope="col" style="{{ $dau }}">Chờ trung bình</th>
+                    <th scope="col" style="{{ $dau }}">Chờ lâu nhất</th>
                 </tr>
             </thead>
             <tbody>
@@ -72,11 +75,11 @@
             <table style="width: 100%; border-collapse: collapse; margin-top: .5rem; font-size: .875rem">
                 <thead>
                     <tr>
-                        <th scope="col" style="{{ $oTrai }}">Loại</th>
-                        <th scope="col" style="{{ $o }}">Lượt</th>
-                        <th scope="col" style="{{ $o }}">Từ cache</th>
-                        <th scope="col" style="{{ $o }}">Lỗi</th>
-                        <th scope="col" style="{{ $o }}">Chi phí (USD)</th>
+                        <th scope="col" style="{{ $dauTrai }}">Loại</th>
+                        <th scope="col" style="{{ $dau }}">Lượt</th>
+                        <th scope="col" style="{{ $dau }}">Từ cache</th>
+                        <th scope="col" style="{{ $dau }}">Lỗi</th>
+                        <th scope="col" style="{{ $dau }}">Chi phí (USD)</th>
                     </tr>
                 </thead>
                 <tbody>
