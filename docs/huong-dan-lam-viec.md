@@ -142,6 +142,18 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Tổng quan | `app/Support/QuanTri/TongQuan.php` (`so`, `canhBao`), `app/Filament/Widgets/TongQuanWidget.php` | Lỗi cấu hình: cache `HoiAi::DAU_LOI_CAU_HINH`, `BoChamAzure::DAU_LOI_CAU_HINH` |
 | Sao lưu | `app/Console/Commands/SaoLuu.php` (`thuMuc`, `tomTat`), bước trong `deploy/remote-deploy.sh` | Test bằng `Process::fake(fn (PendingProcess $p) => …)`; thư mục đổi bằng `config('sao_luu.thu_muc')` |
 
+**Có thêm từ tuần 5 của G2** (rà soát, tự kiểm)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Đo hiệu năng | `doThoiGian($goi, $lan)` trong `tests/Pest.php`; bài đo ở `HieuNangHocTest`, `HieuNangAiTest` (nhóm `hieu-nang`) | In bảng `  <tên> p50 … ms   p95 … ms   max … ms` ra STDERR: công cụ tự kiểm đọc bảng này |
+| Đo dung lượng bảng | `HieuNangAiTest` (test 2): kết nối riêng `do_dung_luong`, `ANALYZE TABLE`, `information_schema.tables` | Không đo trong transaction của test |
+| Gói tải riêng | `tools/ci/kiem_goi.py` (đọc `public/build/manifest.json`), bước web "Mã Hỏi AI nằm trong gói tải riêng" | Màn AI mới tải sau thì thêm vào `MAN_AI` |
+| Chấm 22 mục G2 | `tools/tu-kiem/tu_kiem_g2.py` (`KIEM_TEST`, `tat_ca_spec`), `docs/tu-kiem-g2-tay.json` | Đổi tên test dẫn ra thì sửa công cụ: `test_tu_kiem_g2.py` bắt tên không còn |
+| Bộ dò Impeccable | `tools/tu-kiem/chay_impeccable.py`, bỏ qua có lý do ở `.impeccable/config.json`, kết quả `docs/impeccable-g2.json` | Thử nhanh một trang: lệnh ở mục 3 |
+| Tiêu đề kết quả AI | `MucAiKq` (`KetQuaAi.tsx`), `cap` 2 hoặc 3 | Mặc định h2 ngay dưới h1 của màn |
+| Test chỉ bàn phím | `tests/e2e/ban-phim-g2.spec.ts` (`tabToi`), tài khoản thử 18 | Không `.click()`, `.fill()` trong file này |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**
@@ -180,6 +192,9 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - **MySQL xếp lại khoá của cột JSON** (ngắn trước, rồi theo chữ cái); MariaDB giữ thứ tự. CI chính là MariaDB, máy người dùng là MySQL 9.7: mảng có khoá chữ đọc từ cột JSON thì so bằng `toEqual`, không dùng `toBe`. Code không được dựa vào thứ tự khoá của cột JSON.
 - Test chạy cả trên Windows: quyền file (`chmod 0600`) không có ở đó, kiểm quyền thì bọc `PHP_OS_FAMILY !== 'Windows'`.
 - `ANALYZE TABLE`, `TRUNCATE` và mọi lệnh đổi cấu trúc tự commit: dùng trong test thì `RefreshDatabase` không lùi được, phải tự xoá dữ liệu trong `finally`.
+- Bộ dò Impeccable báo `monotonous-spacing` khi mọi ô bảng cùng một đệm dọc: tiêu đề cột không đệm trên, có chiều cao, chữ nằm đáy; ô dữ liệu đệm dọc 0, đặt chiều cao (mẫu ở `tu-hay-tra.blade.php`). Thử trên bản DOM đã lưu trước khi sửa mã.
+- Nhập tĩnh một hàm từ file màn AI (`import { GiaiThich } from '../../screens/ai/TabHoiAi'`) kéo cả màn vào gói chính: dùng `lazy(() => import(...).then((m) => ({ default: m.Ten })))`.
+- Pest: tên test trong `KIEM_TEST` của công cụ tự kiểm phải khớp từng chữ, kể cả dấu ngoặc và dấu chấm phẩy.
 
 **App học và test**
 
@@ -197,6 +212,8 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - Gói Free chỉ có 3 lượt AI mỗi ngày: tài khoản thử cần nhiều lượt thì seeder cấp gói `premium_12m`.
 - Playwright: chữ "Lernbuch" có cả ở thanh đầu trang; tìm chữ trong nội dung thì bắt đầu từ `page.locator('#noi-dung')`.
 - Test trình duyệt nào làm nội dung mới hiện ra với người học thì làm lệch test khác đang chạy song song: giữ nội dung ở trạng thái nháp, phần xuất bản kiểm bằng Pest.
+- `MariaDB 10.11` trả các dòng có cùng giá trị `orderBy` theo thứ tự khác các bản mới: test so danh sách thì thêm cột phụ vào `orderBy` (như `client_uid`).
+- Vitest có lúc hỏng một test vì hết giờ khi máy bận; chạy lại cả bộ trước khi kết luận.
 - Ô chọn kiểu Filament có nút xoá giá trị (`.fi-select-input-value-remove-btn`) nhỏ hơn 24px: theme admin đã nới cỡ nút; ô chọn mới vẫn nên kiểm `target-size` ở `quan-tri.spec.ts`.
 - `nhap.spec.ts` chỉ chạy ở dự án `may-tinh` và không bấm Xuất bản (hai cỡ màn hình dùng chung database và chung khoá của file mẫu).
 - `quan-tri.spec.ts` từng hỏng một lần vì chuyển trang khi trang sửa nguồn chưa nạp xong script (`textareaFormComponent is not defined`); gặp lại thì chờ `networkidle` trước khi rời trang đó.

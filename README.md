@@ -58,6 +58,7 @@ Web chạy ở `127.0.0.1:8001`, không dùng `localhost:8000` để không trù
 - Trang quản trị Cài đặt AI (`/admin/cai-dat-ai`, quyền `ai.manage`): bật tắt, ai được dùng, model, lượt mỗi phút, mỗi ngày, chi phí mỗi ngày, lượt cùng lúc, hạn mức giai đoạn thử. Cho một người thử AI: trang người học, nút Cho thử AI.
 - Lệnh `php artisan app:ai-don` (lịch chạy mỗi ngày): xoá trắng đoạn trích câu hỏi quá 30 ngày, xoá cache AI hết hạn.
 - Ba trang quản trị nữa (quyền `ai.manage`): Prompt AI (`/admin/ai-prompt`: phiên bản, Tạo bản mới, Chạy thử, Dùng bản này, Quay lại bản trước), Thống kê AI (`/admin/thong-ke-ai`, ngày theo giờ Thái Bình Dương), Nhật ký AI (`/admin/nhat-ky-ai`, chỉ xem).
+- Hướng dẫn cho người quản trị (đặt khoá, bật tắt, người thử, model, hạn mức, bậc trả tiền, chấm phát âm, prompt): `docs/huong-dan-ai.md`.
 - Thử model thật: workflow `ai-thu` (bấm chạy ở Actions khi đã ở `main`, hoặc đẩy nhánh `ai/thu`) gọi `php artisan app:ai-thu` với secret `GEMINI_API_KEY`: 40 câu thường (`resources/ai/mau-thu.json`) và 20 câu chèn lệnh; kết quả ở nhánh `ci-results`, thư mục `ai-thu/`. Mỗi lần tốn 60 lượt của hạn mức ngày.
 - Deploy điền `GEMINI_API_KEY` vào `.env` của máy chủ từ secret cùng tên (như `MAIL_PASSWORD`); thiếu secret thì để trống.
 - Đổi nhà cung cấp AI hoặc chuyển Gemini sang bậc trả tiền thì phải sửa lời đồng ý trong app (`resources/js/app/i18n/vi.ts`, nhóm `ai.dongY`) và tăng `DongYAi::PHIEN_BAN` cùng `PHIEN_BAN_DONG_Y` trong `resources/js/app/lib/ai.ts`: mọi người phải đồng ý lại.
@@ -82,6 +83,7 @@ Web chạy ở `127.0.0.1:8001`, không dùng `localhost:8000` để không trù
 - Deploy có migration mới thì chạy `php artisan app:sao-luu --neu-co-migration` ngay trước `migrate`: `mariadb-dump` (hoặc `mysqldump`) ra `storage/app/sao-luu/<ngày giờ>-<bản>.sql.gz`, giữ 7 bản. Sao lưu hỏng thì deploy dừng, không migrate.
 - Mật khẩu đi qua file tạm quyền 0600 (`--defaults-extra-file`), không lên dòng lệnh, không vào log. `app:dung-luong` in thêm số bản và dung lượng.
 - Khôi phục: `docs/huong-dan-alwaysdata.md`, mục Sao lưu và khôi phục database.
+- Deploy chịu được máy chủ chậm: job 30 phút, lệnh đo dung lượng có giới hạn 60 giây, giải nén có giới hạn 10 phút; trước khi giải nén thì xoá bản dở (mới hơn bản đang chạy mà chưa qua kiểm `/up`, do deploy bị ngắt giữa chừng).
 
 ## Quy ước database
 
@@ -89,13 +91,14 @@ Không khoá ngoại; thời gian lưu Unix timestamp (INT), trừ 10 bảng c�
 
 ## CI
 
-GitHub Actions chạy mỗi lần đẩy code: Pint, Larastan, migrate lên và xuống, so khớp với `schema.sql`, seeder chạy hai lần, `test_schema.py`, Pest, đo hiệu năng với dữ liệu cỡ thật, TypeScript, ESLint, Vitest, build, tương phản màu, Playwright (cỡ máy tính và điện thoại, sáng và tối, axe WCAG 2.2 AA). Commit có `[anh]` thì Playwright chụp thêm ảnh mọi màn và lưu DOM để chạy bộ dò Impeccable; lần chạy thường không chụp thêm, cho nhánh `ci-results` khỏi phình. Workflow `windows` chạy bộ `setup\` trên Windows PowerShell 5.1 y như máy người dùng (cài PHP 8.5, Node.js 26, MySQL 9.7, cập nhật, chạy test, mở web thử), chỉ khi đổi `setup\`, gói thư viện, migration, seeder và mỗi tuần một lần (máy Windows tính gấp đôi phút CI). Mỗi đêm chạy lại trên MariaDB 10.11, 11.4, 11.8 và MySQL 8.4, 9.7. Tóm tắt kết quả ghi ở nhánh `ci-results`: log từng job, bảng kết quả từng test ở `ket-qua/php`, `ket-qua/web`, ảnh ở `anh/`.
+GitHub Actions chạy mỗi lần đẩy code: Pint, Larastan, migrate lên và xuống, so khớp với `schema.sql`, seeder chạy hai lần, `test_schema.py`, Pest, đo hiệu năng với dữ liệu cỡ thật (cả nhật ký AI 100.000 dòng), TypeScript, ESLint, Vitest, build, kiểm mã Hỏi AI nằm trong gói tải riêng (`tools/ci/kiem_goi.py`), tương phản màu, Playwright (cỡ máy tính và điện thoại, sáng và tối, axe WCAG 2.2 AA). Commit có `[anh]` thì Playwright chụp thêm ảnh mọi màn và lưu DOM để chạy bộ dò Impeccable; lần chạy thường không chụp thêm, cho nhánh `ci-results` khỏi phình. Workflow `windows` chạy bộ `setup\` trên Windows PowerShell 5.1 y như máy người dùng (cài PHP 8.5, Node.js 26, MySQL 9.7, cập nhật, chạy test, mở web thử), chỉ khi đổi `setup\`, gói thư viện, migration, seeder và mỗi tuần một lần (máy Windows tính gấp đôi phút CI). Mỗi đêm chạy lại trên MariaDB 10.11, 11.4, 11.8 và MySQL 8.4, 9.7. Tóm tắt kết quả ghi ở nhánh `ci-results`: log từng job, bảng kết quả từng test ở `ket-qua/php`, `ket-qua/web`, ảnh ở `anh/`.
 
-Chấm lại tự kiểm (16 mục G0, 19 mục G1):
+Chấm lại tự kiểm (16 mục G0, 19 mục G1, 22 mục G2):
 
 ```bash
 git clone --depth 1 -b ci-results https://github.com/DatdatItSn02/lernbuch.git /tmp/ci-results
 python3 tools/tu-kiem/lay_runs.py --out /tmp/runs.json
 python3 tools/tu-kiem/tu_kiem.py --ci /tmp/ci-results --runs /tmp/runs.json --tay docs/tu-kiem-g0-tay.json --out docs/tu-kiem-g0.json
 python3 tools/tu-kiem/tu_kiem_g1.py --ci /tmp/ci-results --tay docs/tu-kiem-g1-tay.json --out docs/tu-kiem-g1.json
+python3 tools/tu-kiem/tu_kiem_g2.py --ci /tmp/ci-results --tay docs/tu-kiem-g2-tay.json --out docs/tu-kiem-g2.json
 ```

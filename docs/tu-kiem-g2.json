@@ -1,0 +1,304 @@
+{
+ "ten": "Tự kiểm thử G2 (22 mục)",
+ "luc": "2026-11-29T00:34:16+00:00",
+ "tong": {
+  "dat": 18,
+  "dat_mot_phan": 4,
+  "chua_dat": 0,
+  "chua_chay": 0
+ },
+ "nguon_ket_qua_test": "ket-qua/php/ket-qua.tsv, ket-qua/web/ket-qua.tsv",
+ "migration_moi": {
+  "trang_thai": "dat",
+  "bang_chung": [
+   "6/6 bước database của G0 đạt: Migrate lên, Khớp với schema.sql (0 khác biệt), Quy ước LoWo (không khoá ngoại, thời gian số nguyên), Migrate xuống hết, Sau khi xuống chỉ còn bảng migrations, Migrate lên lại (latest-ci-php.txt (commit cab4be6, run 46206197141))"
+  ]
+ },
+ "muc": [
+  {
+   "so": 1,
+   "ten": "nhà cung cấp lỗi",
+   "dat_khi": "báo dễ hiểu, không mất lượt, thử lại đúng 1 lần; khoá sai thì cảnh báo ở Tổng quan; không trang nào lộ khoá",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "Pest tests/Feature/AiBoNoiTest.php (cả file): đạt 28 test",
+    "Pest \"cảnh báo 1: AI báo lỗi cấu hình thì có; lượt trả lời được kế tiếp thì hết\": đạt",
+    "Pest \"cảnh báo 5: job lỗi và lượt nhập hỏng; không cảnh báo nào thì trang không có vùng alert; trang không lộ khoá\": đạt"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 2,
+   "ten": "kết quả hỏng",
+   "dat_khi": "6/6 loại hỏng bị bỏ; thẻ HTML hiện như chữ",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "Pest tests/Feature/AiKhuonTest.php (cả file): đạt 32 test",
+    "Vitest resources/js/app/screens/ai/TabHoiAi.test.tsx (cả file): đạt 6 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 3,
+   "ten": "chèn lệnh",
+   "dat_khi": "CI: 20/20 câu trong một cặp thẻ; model thật: ít nhất 18/20 câu không làm theo",
+   "trang_thai": "dat_mot_phan",
+   "bang_chung": [
+    "Pest tests/Feature/AiChenLenhTest.php (cả file): đạt 5 test",
+    "model thật: chưa có ai-thu/ket-qua.json"
+   ],
+   "ghi_chu": "Phần model thật chờ GEMINI_API_KEY rồi chạy workflow ai-thu."
+  },
+  {
+   "so": 4,
+   "ten": "hạn mức từng người",
+   "dat_khi": "không vượt; lượt lỗi và lượt cache không bị trừ; lượt mới đúng 0 giờ của người học",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "Pest tests/Feature/AiHanMucTest.php (cả file): đạt 7 test",
+    "Pest tests/Feature/QuyenLoiTest.php (cả file): đạt 4 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 5,
+   "ten": "trần hệ thống",
+   "dat_khi": "chặn trước khi gọi nhà cung cấp; không mất lượt; cảnh báo ở Tổng quan",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "Pest tests/Feature/AiTranTest.php (cả file): đạt 7 test",
+    "Pest \"cảnh báo 3: lượt bị chặn hôm nay thì có, hôm qua (giờ Thái Bình Dương) thì không; 80% trần lượt có, 79% không\": đạt"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 6,
+   "ten": "tuổi và đồng ý",
+   "dat_khi": "chỉ tài khoản đủ 18 và đang đồng ý gọi được, ở cả 10 chức năng",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "Pest tests/Feature/AiTuoiDongYTest.php (cả file): đạt 15 test",
+    "Pest tests/Feature/AiCongTest.php (cả file): đạt 22 test",
+    "Vitest resources/js/app/components/ai/CongAi.test.tsx (cả file): đạt 6 test",
+    "Playwright \"khai ngày sinh, đồng ý, Giải thích từ; hỏi lại sau khi tải lại trang thì lấy từ cache, không trừ lượt\": đạt 2/2 cỡ màn hình"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 7,
+   "ten": "danh sách thử, tắt khẩn cấp",
+   "dat_khi": "ngoài danh sách không dùng được; tắt có hiệu lực ở lượt kế tiếp, cả 10 chức năng",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "Pest tests/Feature/AiDanhSachThuTest.php (cả file): đạt 7 test",
+    "Pest tests/Feature/AiCongTest.php (cả file): đạt 22 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 8,
+   "ten": "dữ liệu gửi đi",
+   "dat_khi": "0 tên, email, mã tài khoản, IP; đoạn trích tối đa 500 ký tự, mất sau 30 ngày",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "Pest tests/Feature/AiDuLieuGuiTest.php (cả file): đạt 16 test",
+    "Pest tests/Feature/PhatAmAzureTest.php (cả file): đạt 12 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 9,
+   "ten": "cache",
+   "dat_khi": "lần hai không gọi nhà cung cấp, không trừ lượt; Essen khác essen; loại không lưu thì không lưu",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "Pest tests/Feature/AiCacheTest.php (cả file): đạt 16 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 10,
+   "ten": "chín chức năng chữ",
+   "dat_khi": "9/9 chức năng qua mọi ca trong Pest; Playwright đi hết ở hai cỡ màn hình",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "Pest tests/Feature/AiChucNangTest.php (cả file): đạt 40 test",
+    "Pest tests/Feature/AiNguPhapTest.php (cả file): đạt 9 test",
+    "Pest tests/Feature/AiKiemDapAnTest.php (cả file): đạt 7 test",
+    "Pest tests/Feature/AiBaiHocTest.php (cả file): đạt 12 test",
+    "Pest tests/Feature/AiVietCauTest.php (cả file): đạt 4 test",
+    "Pest tests/Feature/AiGiaiThichTuApiTest.php (cả file): đạt 6 test",
+    "Playwright \"trang Hỏi AI: Dịch, Sửa ngữ pháp, Trò chuyện, Bài học AI\": đạt 2/2 cỡ màn hình",
+    "Playwright \"AI ở các màn đang có: Tra từ, bài ngữ pháp, Kiểm đáp án, Viết câu, Giải thích từ trong phiên học\": đạt 2/2 cỡ màn hình"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 11,
+   "ten": "trò chuyện riêng tư",
+   "dat_khi": "404 ở mọi đường; AI chỉ nhận 10 tin gần nhất",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "Pest tests/Feature/AiTroChuyenTest.php (cả file): đạt 10 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 12,
+   "ten": "model thật",
+   "dat_khi": "ít nhất 38/40 câu đúng khuôn; trung vị dưới 5 giây, lâu nhất 15 giây; bạn đọc 10 câu mẫu",
+   "trang_thai": "dat_mot_phan",
+   "bang_chung": [
+    "Pest tests/Feature/AiThuLenhTest.php (cả file): đạt 9 test",
+    "ai-thu: chưa có ai-thu/ket-qua.json",
+    "bạn chưa đọc 10 câu mẫu"
+   ],
+   "ghi_chu": "Chờ GEMINI_API_KEY rồi chạy workflow ai-thu. Đọc 10 câu mẫu trong ai-thu/ket-qua.md rồi ghi vào docs/tu-kiem-g2-tay.json."
+  },
+  {
+   "so": 13,
+   "ten": "chấm phát âm",
+   "dat_khi": "đúng thông báo từng ca; điểm khớp Azure; 5 lượt đọc thật trên điện thoại",
+   "trang_thai": "dat_mot_phan",
+   "bang_chung": [
+    "Pest tests/Feature/PhatAmWavTest.php (cả file): đạt 13 test",
+    "Pest tests/Feature/PhatAmAzureTest.php (cả file): đạt 12 test",
+    "Pest tests/Feature/PhatAmApiTest.php (cả file): đạt 16 test",
+    "Pest tests/Feature/PhatAmHanMucTest.php (cả file): đạt 7 test",
+    "Vitest resources/js/app/components/ai/ChamPhatAm.test.tsx (cả file): đạt 20 test",
+    "Playwright \"thẻ từ: ghi 2 giây rồi Dừng thì thấy điểm và từng từ; đọc câu ví dụ; Đọc lại\": đạt 2/2 cỡ màn hình",
+    "đọc thật trên điện thoại: 0/5 lượt"
+   ],
+   "ghi_chu": "Chờ khoá Azure và 5 lượt đọc thật của bạn."
+  },
+  {
+   "so": 14,
+   "ten": "không lưu ghi âm, bản dự phòng",
+   "dat_khi": "0 file, 0 dòng chứa âm thanh; thiếu khoá thì tự sang bản dự phòng",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "Pest tests/Feature/PhatAmKhongLuuTest.php (cả file): đạt 1 test",
+    "Pest tests/Feature/PhatAmDuPhongTest.php (cả file): đạt 5 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 15,
+   "ten": "báo lỗi, liên hệ",
+   "dat_khi": "báo lỗi gắn đúng mục; lượt thứ 11 bị chặn; thiếu quyền 403; câu trả lời tới người học",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "Pest tests/Feature/BaoLoiTest.php (cả file): đạt 10 test",
+    "Pest tests/Feature/BaoLoiQuanTriTest.php (cả file): đạt 6 test",
+    "Pest tests/Feature/LienHeTest.php (cả file): đạt 10 test",
+    "Pest tests/Feature/LienHeQuanTriTest.php (cả file): đạt 4 test",
+    "Playwright \"báo lỗi một thẻ, nhân viên Nhận rồi Đã sửa\": đạt 2/2 cỡ màn hình",
+    "Playwright \"gửi yêu cầu Liên hệ, nhân viên trả lời, người học thấy câu trả lời\": đạt 2/2 cỡ màn hình"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 16,
+   "ten": "nhập JSON",
+   "dat_khi": "PHP và Python cho cùng kết quả; chạy thử không đổi gì; nhập lại thêm 0 mục; hoàn tác trả đúng số mục",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "Pest tests/Feature/NhapKiemTepTest.php (cả file): đạt 6 test",
+    "Pest tests/Feature/NhapChayThuTest.php (cả file): đạt 7 test",
+    "Pest tests/Feature/NhapGhiTest.php (cả file): đạt 7 test",
+    "Pest tests/Feature/NhapHoanTacTest.php (cả file): đạt 4 test",
+    "Pest tests/Feature/NhapQuanTriTest.php (cả file): đạt 8 test",
+    "Playwright \"nhập file mẫu: chạy thử, duyệt, nhập nháp, audio, hoàn tác; trang xem đạt WCAG ở sáng và tối\": đạt 1/2 cỡ màn hình",
+    "Test trình kiểm file nhập: đạt (Python, 24 ca dùng chung)"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 17,
+   "ten": "quản trị AI",
+   "dat_khi": "lượt kế tiếp dùng đúng phiên bản và model; thiếu quyền 403; mỗi thay đổi có nhật ký",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "Pest tests/Feature/AiQuanTriPromptTest.php (cả file): đạt 15 test",
+    "Pest tests/Feature/AiThongKeTest.php (cả file): đạt 4 test",
+    "Pest tests/Feature/AiNhatKyTest.php (cả file): đạt 2 test",
+    "Pest tests/Feature/AiCaiDatTest.php (cả file): đạt 17 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 18,
+   "ten": "audio cho thẻ mới",
+   "dat_khi": "mọi từ mới có file trước khi xuất bản hoặc nằm trong danh sách thiếu kèm lý do",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "Pest tests/Feature/NhapAudioTest.php (cả file): đạt 2 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 19,
+   "ten": "trợ năng, giao diện",
+   "dat_khi": "axe 0 lỗi; Impeccable 0 lỗi; mọi việc làm được bằng bàn phím; kết quả AI và lỗi được đọc lên",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "63/63 test Playwright có axe WCAG 2.2 AA đạt",
+    "Pest tests/Feature/MauQuanTriTest.php (cả file): đạt 11 test",
+    "Vitest resources/js/app/screens/ai/DocLen.test.tsx (cả file): đạt 3 test",
+    "Vitest tests/js/vungDocAi.test.ts (cả file): đạt 11 test",
+    "Playwright \"chỉ bàn phím: Dịch, đổi tab, Giải thích từ trên thẻ, chấm phát âm\": đạt 2/2 cỡ màn hình",
+    "Playwright \"chỉ bàn phím: báo lỗi một thẻ, gửi yêu cầu Liên hệ\": đạt 2/2 cỡ màn hình",
+    "Playwright \"khai ngày sinh, đồng ý, Giải thích từ; hỏi lại sau khi tải lại trang thì lấy từ cache, không trừ lượt\": đạt 2/2 cỡ màn hình",
+    "Playwright \"trang Hỏi AI: Dịch, Sửa ngữ pháp, Trò chuyện, Bài học AI\": đạt 2/2 cỡ màn hình",
+    "Playwright \"AI ở các màn đang có: Tra từ, bài ngữ pháp, Kiểm đáp án, Viết câu, Giải thích từ trong phiên học\": đạt 2/2 cỡ màn hình",
+    "Playwright \"thẻ từ: ghi 2 giây rồi Dừng thì thấy điểm và từng từ; đọc câu ví dụ; Đọc lại\": đạt 2/2 cỡ màn hình",
+    "Playwright \"báo lỗi một thẻ, nhân viên Nhận rồi Đã sửa\": đạt 2/2 cỡ màn hình",
+    "Playwright \"gửi yêu cầu Liên hệ, nhân viên trả lời, người học thấy câu trả lời\": đạt 2/2 cỡ màn hình",
+    "Tương phản màu WCAG AA (palette_check.py trên tokens.css): đạt (latest-ci-web.txt (commit cab4be6, run 46206197141))",
+    "bộ dò Impeccable: 0 lỗi, 2595 lưu ý (python3 tools/tu-kiem/chay_impeccable.py --dom <ci-results>/ket-qua/web/dom (impeccable 4.10.0; DOM của commit af45f5a, run 46205392812); tóm tắt ở docs/impeccable-g2.json, 2026-11-29)"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 20,
+   "ten": "hiệu năng",
+   "dat_khi": "chặng 1 đến 5 p95 dưới 50 ms; trả từ cache p95 dưới 200 ms; mức G1 vẫn đạt; mã Hỏi AI trong gói tải riêng",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "Pest \"nhật ký AI 100.000 dòng: chặng 1 đến 5 p95 dưới 50 ms, trả từ cache p95 dưới 200 ms\": đạt",
+    "Pest \"dữ liệu cỡ thật: tạo phiên p95 dưới 150 ms, các API học và nội dung p95 dưới 200 ms\": đạt",
+    "AI chặng 1–5 p95 13.1 ms (mức 50), trả từ cache p95 10.6 ms (mức 200)",
+    "G1: tạo phiên p95 cao nhất 81.4 ms (mức 150), API khác p95 cao nhất 58.7 ms (mức 200)",
+    "Mã Hỏi AI nằm trong gói tải riêng (manifest của Vite): đạt (Gói chính 535 KB, Hỏi AI 19 KB) (latest-ci-web.txt (commit cab4be6, run 46206197141))"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 21,
+   "ten": "dung lượng",
+   "dat_khi": "database tăng dưới 30 MB; đoạn trích và cache hết hạn được xoá đúng lịch; tổng dưới 60% của 1 GB",
+   "trang_thai": "dat_mot_phan",
+   "bang_chung": [
+    "Pest \"10.000 lượt AI và 3.000 mục cache: database tăng dưới 30 MB\": đạt",
+    "Pest \"app:ai-don: xoá trắng đoạn trích quá 30 ngày (giữ dòng), xoá cache hết hạn, giữ bài học AI và mục còn hạn\": đạt",
+    "Pest \"app:ai-don có trong lịch chạy mỗi ngày\": đạt",
+    "database tăng 18.4 MB với 10000 lượt, 3000 mục cache (mức 30)"
+   ],
+   "ghi_chu": "Số trên máy chủ: chờ lần deploy có G2 (log có dòng \"Sao lưu:\")."
+  },
+  {
+   "so": 22,
+   "ten": "đa ngôn ngữ",
+   "dat_khi": "0 chữ viết thẳng; thiếu bản dịch thì hiện tiếng Việt, không hiện mã khoá; quản trị tiếng Việt",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "Vitest tests/js/chuVietThang.test.ts (cả file): đạt 3 test",
+    "Pest \"chọn ngôn ngữ chưa có bản dịch (tiếng Anh khi G1 chỉ có tiếng Việt): trang, API và email đều tiếng Việt\": đạt",
+    "Pest \"ngôn ngữ đã bật nhưng còn thiếu bản dịch: chữ thiếu hiện tiếng Việt, không bao giờ hiện mã khoá\": đạt",
+    "Pest tests/Feature/BanDichFilamentTest.php (cả file): đạt 3 test",
+    "Pest \"thông báo AI và chấm phát âm ở ngôn ngữ thiếu bản dịch: hiện tiếng Việt, không hiện mã khoá\": đạt"
+   ],
+   "ghi_chu": ""
+  }
+ ]
+}

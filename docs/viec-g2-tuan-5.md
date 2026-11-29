@@ -176,8 +176,8 @@ Làm theo thứ tự. Mỗi đợt một lần đẩy. Trong lúc CI chạy thì
 
 - [x] **T1. Deploy chịu được máy chủ chậm.** 1.2.
 - [x] **T2. Test xanh trên MySQL.** 1.3 (sửa 11 test trước, chạy `nightly` sau khi đẩy).
-- [ ] **Đẩy đợt 1.** CI xanh, `nightly` MySQL xanh, rồi `windows` một lần.
-- [ ] **Điểm dừng.** Báo người dùng tối đa 4 dòng (đã sửa gì, CI, MySQL, Windows) và hỏi một câu: có đưa `work/g2-tuan5` lên `main` để deploy tuần 4 kèm bản sửa này không. Được đồng ý thì đẩy `main`, theo dõi job deploy bằng `gh run view`, đọc trong log: `Xoá bản dở:`, `Đã sao lưu:` hoặc `Không có migration mới` hoặc `✘ Máy chủ không có mariadb-dump hay mysqldump`, `Xong:`, `/up trả 200`, ba dòng dung lượng. Sao lưu báo thiếu công cụ thì deploy tự dừng: báo người dùng, không sửa cho qua. Không được đồng ý thì làm tiếp đợt 2; lần đồng ý này không dùng cho commit sau.
+- [x] **Đẩy đợt 1.** CI xanh, `nightly` MySQL xanh, rồi `windows` một lần.
+- [x] **Điểm dừng.** Báo người dùng tối đa 4 dòng (đã sửa gì, CI, MySQL, Windows) và hỏi một câu: có đưa `work/g2-tuan5` lên `main` để deploy tuần 4 kèm bản sửa này không. Được đồng ý thì đẩy `main`, theo dõi job deploy bằng `gh run view`, đọc trong log: `Xoá bản dở:`, `Đã sao lưu:` hoặc `Không có migration mới` hoặc `✘ Máy chủ không có mariadb-dump hay mysqldump`, `Xong:`, `/up trả 200`, ba dòng dung lượng. Sao lưu báo thiếu công cụ thì deploy tự dừng: báo người dùng, không sửa cho qua. Không được đồng ý thì làm tiếp đợt 2; lần đồng ý này không dùng cho commit sau.
 
 ### Đợt 2: mục 19 đến 22
 
@@ -185,16 +185,16 @@ Làm theo thứ tự. Mỗi đợt một lần đẩy. Trong lúc CI chạy thì
 - [x] **T4. Bàn phím và trình đọc màn hình.** 1.4b, 1.4c.
 - [x] **T5. Hiệu năng, dung lượng, gói tải riêng.** 1.5, 1.6. Chạy `python3 -m unittest tools/ci/test_kiem_goi.py` ở máy này.
 - [x] **T6. Đa ngôn ngữ.** 1.7.
-- [ ] **Đẩy đợt 2**, thông điệp có `[anh]` (cần DOM mới cho Impeccable). CI xanh rồi:
+- [x] **Đẩy đợt 2**, thông điệp có `[anh]` (cần DOM mới cho Impeccable). CI xanh rồi:
   - `rm -rf /tmp/ci-results && git clone -q --depth 1 -b ci-results https://github.com/DatdatItSn02/lernbuch.git /tmp/ci-results`
   - `python3 tools/tu-kiem/chay_impeccable.py --dom /tmp/ci-results/ket-qua/web/dom --impeccable /root/.claude/skills/impeccable/scripts/impeccable --out docs/impeccable-g2.json` (mã 0: hết lỗi; mã 2: còn, sửa tiếp rồi đẩy `[anh]` lần nữa). Ghi mục 19 vào `docs/tu-kiem-g2-tay.json`.
 
 ### Đợt 3: tự kiểm, báo cáo
 
 - [x] **T7. `tu_kiem_g2.py` và test.** 1.8. Chạy `python3 -m unittest tools/tu-kiem/test_tu_kiem_g2.py tools/tu-kiem/test_tu_kiem_g1.py` ở máy này.
-- [ ] **T8. Model thật, một lần mỗi workflow.** `gh workflow run ai-thu.yml --ref work/g2-tuan5` và `gh workflow run phat-am-thu.yml --ref work/g2-tuan5`. Có kết quả thì đọc `ai-thu/ket-qua.md`, `phat-am-thu/ket-qua.md` trên `ci-results`; vẫn "Chưa có … KEY" thì ghi đang chờ khoá. Không chạy lại, không đẩy nhánh `ai/thu`.
-- [ ] **T9. Chấm 22 mục.** Sau lần CI cuối: clone lại `ci-results`, `python3 tools/tu-kiem/tu_kiem_g2.py --ci /tmp/ci-results --tay docs/tu-kiem-g2-tay.json --out docs/tu-kiem-g2.json`. Mục "chưa đạt" mà sửa được trong phạm vi tuần này thì sửa; còn lại ghi nguyên.
-- [ ] **T10. Báo cáo, hướng dẫn AI, README, ảnh, zip.** 1.10. Thêm bảng "Có thêm từ tuần 5" vào mục 4 và bẫy mới vào mục 5 của `docs/huong-dan-lam-viec.md`.
+- [x] **T8. Model thật, một lần mỗi workflow.** `gh workflow run ai-thu.yml --ref work/g2-tuan5` và `gh workflow run phat-am-thu.yml --ref work/g2-tuan5`. Có kết quả thì đọc `ai-thu/ket-qua.md`, `phat-am-thu/ket-qua.md` trên `ci-results`; vẫn "Chưa có … KEY" thì ghi đang chờ khoá. Không chạy lại, không đẩy nhánh `ai/thu`.
+- [x] **T9. Chấm 22 mục.** Sau lần CI cuối: clone lại `ci-results`, `python3 tools/tu-kiem/tu_kiem_g2.py --ci /tmp/ci-results --tay docs/tu-kiem-g2-tay.json --out docs/tu-kiem-g2.json`. Mục "chưa đạt" mà sửa được trong phạm vi tuần này thì sửa; còn lại ghi nguyên.
+- [x] **T10. Báo cáo, hướng dẫn AI, README, ảnh, zip.** 1.10. Thêm bảng "Có thêm từ tuần 5" vào mục 4 và bẫy mới vào mục 5 của `docs/huong-dan-lam-viec.md`.
 - [ ] **Đẩy đợt 3**, thông điệp có `[anh]`; chấm lại T9 trên lần CI này rồi commit `tu-kiem-g2.json` và báo cáo với `[skip ci]`.
 
 ## 3. Mục tự kiểm và file test của tuần này
@@ -225,3 +225,10 @@ Mỗi quyết định tự chọn ngoài file này ghi một dòng ở đây: ng
 - 29/11 (Fable): mục 20 đo chặng 1 đến 5 bằng cách gọi thẳng các lớp (không qua HTTP) vì mức 50 ms là của riêng năm chặng; trả từ cache đo qua API vì mức 200 ms là của cả lượt.
 - 29/11 (Fable): 42 lỗi Impeccable: sửa ở mã những gì là của mình (thứ bậc tiêu đề, khung lồng khung, nút chật, dòng dài, bảng tự vẽ); chỉ bỏ qua có lý do cho nội dung bài học lặp từ và khung bảng của Filament.
 - 29/11 (Fable): kiểm MySQL bằng `gh workflow run … --ref` trên nhánh đang làm, không đẩy nhánh `nightly/run`, để giữ luật chỉ đẩy `work/**`.
+- 29/11 (Opus): người dùng đã đồng ý deploy ngay trong câu giao việc ("làm tuần 5 … sau đó deploy"), nên bỏ qua điểm dừng của đợt 1 và deploy một lần sau đợt 3.
+- 29/11 (Opus): `nightly` trên `4857001` còn bắt thêm một test G1 hỏng ở MariaDB 10.11 (`HocApiTest` mục 6: hai lượt chấm cùng giây, `orderBy('reviewed_at')` không đủ để cố định thứ tự): thêm `orderBy('client_uid')` trong test. `PhatAmCaiDatTest` dòng 32 cũng so cột JSON bằng `toBe`, sửa cùng cách.
+- 29/11 (Opus): bảng quản trị tự vẽ: cách đã thử ở 1.4a (đệm của tiêu đề cột khác ô) không đủ cho bảng nhiều dòng (`thong-ke-ai` vẫn 96%). Dùng: tiêu đề cột không đệm trên, cao 2.75rem, chữ nằm đáy; ô dữ liệu đệm dọc 0, cao 2.25rem; dòng danh sách mục của trang xem lượt nhập đệm 0, cao tối thiểu 2.5rem. Hết lỗi ở cả bốn trang, hai cỡ.
+- 29/11 (Opus): `kiem_goi.py` lần đầu báo `TabHoiAi.tsx` không phải gói tải riêng: `NutGiaiThichTu` nhập thẳng `GiaiThich` từ file đó nên cả tab nằm trong gói chính. Đổi sang `lazy`. Gói chính 535 KB, Hỏi AI 19 KB.
+- 29/11 (Opus): mục 21 đo trên kết nối riêng `do_dung_luong` (không nằm trong transaction của test) thay cho cách kiểm bảng rỗng rồi tự xoá trên kết nối chính: `ANALYZE TABLE` trên kết nối chính sẽ commit luôn transaction của `RefreshDatabase`. 10.000 lượt và 3.000 mục cache: 18,4 MB.
+- 29/11 (Opus): T8: `ai-thu` (run 46206889403) và `phat-am-thu` (run 46206891467) đều dừng ở "Chưa có … KEY". Mục 3, 12, 13 đạt một phần, chờ khoá.
+

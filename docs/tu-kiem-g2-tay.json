@@ -1,0 +1,14 @@
+{
+ "ten": "Kết quả thử tay mà CI không có (đọc bằng tools/tu-kiem/tu_kiem_g2.py --tay)",
+ "ghi_chu": "Mục 19: bộ dò Impeccable chạy trên DOM đã vẽ của mọi màn (CI lưu ở ci-results ket-qua/web/dom khi commit có [anh]). Mục 12 (ban_doc_10_cau) và 13 (so_luot_doc_that) chỉ thêm khi bạn báo đã đọc 10 câu mẫu của ai-thu và đã đọc thử 5 lượt trên điện thoại.",
+ "muc": [
+  {
+   "so": 19,
+   "nguon": "python3 tools/tu-kiem/chay_impeccable.py --dom <ci-results>/ket-qua/web/dom (impeccable 4.10.0; DOM của commit af45f5a, run 46205392812); tóm tắt ở docs/impeccable-g2.json",
+   "luc": "2026-11-29",
+   "loi_impeccable": 0,
+   "luu_y_impeccable": 2595,
+   "ket_qua": "152 trang (app học, AI, phát âm, hỗ trợ, tài khoản, quản trị), sáng và tối, cỡ 1280x800 và 390x844: 0 lỗi; 2595 lưu ý về màu, bo góc ngoài bảng token của DESIGN.md. Trước khi sửa (DOM của 5ea6fb8): 42 lỗi ở các màn G2; bỏ qua có lý do 4 quy tắc (.impeccable/config.json)"
+  }
+ ]
+}
