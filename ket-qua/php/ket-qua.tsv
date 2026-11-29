@@ -731,7 +731,7 @@ dat	pest	-	tests/Feature/QuanTriNoiDungTest.php	sửa thẻ: dạng, nghĩa, câ
 dat	pest	-	tests/Feature/QuanTriNoiDungTest.php	người duyệt đổi trạng thái: thẻ ẩn thì người học không thấy, số thẻ của chủ đề đếm lại; thẻ riêng của người học không sửa được
 dat	pest	-	tests/Feature/QuanTriNoiDungTest.php	sửa chủ đề: đổi tên, ghi nhật ký; mã và đường dẫn không đổi
 dat	pest	-	tests/Feature/QuanTriNoiDungTest.php	sửa bài ngữ pháp: nội dung sai dạng thì báo, đúng thì lưu (tăng phiên bản, ghi nhật ký) và app đọc được ngay
-hong	pest	-	tests/Feature/QuanTriNoiDungTest.php	G3: bài ngữ pháp có vai trò, nhóm con theo chương, ba tên; lưu ghi nhật ký trước, sau
+dat	pest	-	tests/Feature/QuanTriNoiDungTest.php	G3: bài ngữ pháp có vai trò, nhóm con theo chương, ba tên; lưu ghi nhật ký trước, sau
 dat	pest	-	tests/Feature/QuanTriNoiDungTest.php	G3: bộ bài tập có tên tiếng Anh, tên nhóm tiếng Anh, "chỉ hiện cho", cỡ phiên 5 đến 30; lưu ghi nhật ký
 dat	pest	-	tests/Feature/QuanTriNoiDungTest.php	sửa câu bài tập: đáp án trắc nghiệm phải là một lựa chọn; lưu thì đếm lại số câu của bộ
 dat	pest	-	tests/Feature/QuanTriNoiDungTest.php	sửa động từ: bảng chia và nghĩa; giữ phần không có trên form, bảng để trống cả thì bỏ
