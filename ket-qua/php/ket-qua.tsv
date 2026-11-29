@@ -410,7 +410,7 @@ dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	đoán trình duyệt và loại m�
 dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	đoán trình duyệt và loại máy từ User-Agent with data set "dataset "trống""
 dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	tuỳ chọn AI tự giải thích khi sai: mặc định tắt, lưu được, giá trị không phải true/false thì 422
 dat	pest	-	tests/Feature/BaiTapPhienNganTest.php	danh sách: bộ có cỡ phiên, tên và nhóm theo tiếng; bộ chưa đặt cỡ phiên là null
-hong	pest	-	tests/Feature/BaiTapPhienNganTest.php	phiên n = cỡ phiên: không lặp câu, câu đang sai trước rồi câu chưa làm
+dat	pest	-	tests/Feature/BaiTapPhienNganTest.php	phiên n = cỡ phiên: không lặp câu, câu đang sai trước rồi câu chưa làm
 dat	pest	-	tests/Feature/BaiTapPhienNganTest.php	bộ chỉ cho người học qua tiếng Việt: ẩn ở danh sách, phiên, Luyện nhanh khi giao diện tiếng Anh; kết quả cũ không bị xoá
 dat	pest	-	tests/Feature/BaiTapPhienNganTest.php	empty_chapters: chương có bài chính đang xuất bản mà chưa có bộ bài nào
 dat	pest	-	tests/Feature/BanDichFilamentTest.php	mọi khoá dịch của Filament có tiếng Việt (của gói hoặc lang/vendor), trang quản trị không hiện mã khoá
@@ -508,6 +508,9 @@ dat	pest	-	tests/Feature/HocOfflineTest.php	service worker ở /sw.js: không c�
 dat	pest	-	tests/Feature/HocOfflineTest.php	tải chủ đề: mọi thẻ người học xem được theo thứ tự trong chủ đề, kèm câu ví dụ, mức, hạn ôn, đáp án nhiễu
 dat	pest	-	tests/Feature/HocOfflineTest.php	tải chủ đề: chủ đề không có, đã ẩn hay không phải chủ đề nhỏ thì 404; chưa đăng nhập thì 401; không ghi gì
 dat	pest	-	tests/Feature/HocOfflineTest.php	lượt chấm lúc mất mạng gửi sau, không có mã phiên: máy chủ nhận như lượt thường và trả mức mới để app sửa gói
+dat	pest	-	tests/Feature/KiemTraChatLuongTest.php	mỗi mã đúng số; mẫu tối đa 10 dòng, có liên kết sửa khi loại đó có trang sửa
+dat	pest	-	tests/Feature/KiemTraChatLuongTest.php	sửa cho hết lỗi thì số về 0
+dat	pest	-	tests/Feature/KiemTraChatLuongTest.php	trang cần content.edit: biên tập viên xem được, người học và nhân viên không có quyền thì 403
 dat	pest	-	tests/Feature/LienHeQuanTriTest.php	thiếu tickets.handle thì 403; support và admin vào được
 dat	pest	-	tests/Feature/LienHeQuanTriTest.php	Trả lời: ghi tin của nhân viên, chờ người học, gửi đúng một thư tới đúng địa chỉ, người học thấy câu trả lời
 dat	pest	-	tests/Feature/LienHeQuanTriTest.php	Trả lời rỗng báo lỗi ở ô; Đã xong, Đóng, Mở lại đổi trạng thái và ghi nhật ký
@@ -522,10 +525,10 @@ dat	pest	-	tests/Feature/LienHeTest.php	chữ quá dài, toàn ký hiệu, loạ
 dat	pest	-	tests/Feature/LienHeTest.php	chữ quá dài, toàn ký hiệu, loại lạ, thiếu chủ đề: 422, không ghi gì with data set "dataset "loại lạ""
 dat	pest	-	tests/Feature/LienHeTest.php	chữ quá dài, toàn ký hiệu, loại lạ, thiếu chủ đề: 422, không ghi gì with data set "dataset "thiếu chủ đề""
 dat	pest	-	tests/Feature/LienHeTest.php	khách xem thử: không gửi được, danh sách rỗng
-hong	pest	-	tests/Feature/LuyenTapApiTest.php	danh sách ngữ pháp: bài theo thứ tự giáo trình, kèm chương và số câu bài tập; bài nháp không hiện
-hong	pest	-	tests/Feature/LuyenTapApiTest.php	một bài ngữ pháp: khối nội dung, bộ bài tập của bài, bài trước và bài sau cùng loại
+dat	pest	-	tests/Feature/LuyenTapApiTest.php	danh sách ngữ pháp: bài theo thứ tự giáo trình, kèm chương và số câu bài tập; bài nháp không hiện
+dat	pest	-	tests/Feature/LuyenTapApiTest.php	một bài ngữ pháp: khối nội dung, bộ bài tập của bài, bài trước và bài sau cùng loại
 dat	pest	-	tests/Feature/LuyenTapApiTest.php	bài nháp, bài không có, slug lạ thì 404; chưa đăng nhập thì 401
-hong	pest	-	tests/Feature/LuyenTapApiTest.php	danh sách bộ bài: theo thứ tự, kèm bài ngữ pháp, chương, số câu; bộ nháp và câu nháp không tính
+dat	pest	-	tests/Feature/LuyenTapApiTest.php	danh sách bộ bài: theo thứ tự, kèm bài ngữ pháp, chương, số câu; bộ nháp và câu nháp không tính
 dat	pest	-	tests/Feature/LuyenTapApiTest.php	phiên theo bộ có thứ tự: đúng thứ tự trong bộ, đủ thông tin để làm và chấm 4 dạng câu
 dat	pest	-	tests/Feature/LuyenTapApiTest.php	trắc nghiệm: lựa chọn đủ và trộn; đáp án lưu khác lựa chọn chỉ ở hoa thường thì dùng chữ của lựa chọn; "fixed" giữ thứ tự
 dat	pest	-	tests/Feature/LuyenTapApiTest.php	Luyện nhanh: không lấy bộ Ôn tập; lọc cấp thì bộ không có cấp (Số nhiều) hợp mọi cấp; n từ 3 đến 60
@@ -728,6 +731,8 @@ dat	pest	-	tests/Feature/QuanTriNoiDungTest.php	sửa thẻ: dạng, nghĩa, câ
 dat	pest	-	tests/Feature/QuanTriNoiDungTest.php	người duyệt đổi trạng thái: thẻ ẩn thì người học không thấy, số thẻ của chủ đề đếm lại; thẻ riêng của người học không sửa được
 dat	pest	-	tests/Feature/QuanTriNoiDungTest.php	sửa chủ đề: đổi tên, ghi nhật ký; mã và đường dẫn không đổi
 dat	pest	-	tests/Feature/QuanTriNoiDungTest.php	sửa bài ngữ pháp: nội dung sai dạng thì báo, đúng thì lưu (tăng phiên bản, ghi nhật ký) và app đọc được ngay
+hong	pest	-	tests/Feature/QuanTriNoiDungTest.php	G3: bài ngữ pháp có vai trò, nhóm con theo chương, ba tên; lưu ghi nhật ký trước, sau
+dat	pest	-	tests/Feature/QuanTriNoiDungTest.php	G3: bộ bài tập có tên tiếng Anh, tên nhóm tiếng Anh, "chỉ hiện cho", cỡ phiên 5 đến 30; lưu ghi nhật ký
 dat	pest	-	tests/Feature/QuanTriNoiDungTest.php	sửa câu bài tập: đáp án trắc nghiệm phải là một lựa chọn; lưu thì đếm lại số câu của bộ
 dat	pest	-	tests/Feature/QuanTriNoiDungTest.php	sửa động từ: bảng chia và nghĩa; giữ phần không có trên form, bảng để trống cả thì bỏ
 dat	pest	-	tests/Feature/QuanTriNoiDungTest.php	thêm nguồn: mã không trùng, đúng dạng; ghi người tạo và nhật ký
