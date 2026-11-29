@@ -195,7 +195,7 @@ Làm theo thứ tự. Mỗi đợt một lần đẩy. Trong lúc CI chạy thì
 - [x] **T8. Model thật, một lần mỗi workflow.** `gh workflow run ai-thu.yml --ref work/g2-tuan5` và `gh workflow run phat-am-thu.yml --ref work/g2-tuan5`. Có kết quả thì đọc `ai-thu/ket-qua.md`, `phat-am-thu/ket-qua.md` trên `ci-results`; vẫn "Chưa có … KEY" thì ghi đang chờ khoá. Không chạy lại, không đẩy nhánh `ai/thu`.
 - [x] **T9. Chấm 22 mục.** Sau lần CI cuối: clone lại `ci-results`, `python3 tools/tu-kiem/tu_kiem_g2.py --ci /tmp/ci-results --tay docs/tu-kiem-g2-tay.json --out docs/tu-kiem-g2.json`. Mục "chưa đạt" mà sửa được trong phạm vi tuần này thì sửa; còn lại ghi nguyên.
 - [x] **T10. Báo cáo, hướng dẫn AI, README, ảnh, zip.** 1.10. Thêm bảng "Có thêm từ tuần 5" vào mục 4 và bẫy mới vào mục 5 của `docs/huong-dan-lam-viec.md`.
-- [ ] **Đẩy đợt 3**, thông điệp có `[anh]`; chấm lại T9 trên lần CI này rồi commit `tu-kiem-g2.json` và báo cáo với `[skip ci]`.
+- [x] **Đẩy đợt 3**, thông điệp có `[anh]`; chấm lại T9 trên lần CI này rồi commit `tu-kiem-g2.json` và báo cáo với `[skip ci]`.
 
 ## 3. Mục tự kiểm và file test của tuần này
 
@@ -232,3 +232,4 @@ Mỗi quyết định tự chọn ngoài file này ghi một dòng ở đây: ng
 - 29/11 (Opus): mục 21 đo trên kết nối riêng `do_dung_luong` (không nằm trong transaction của test) thay cho cách kiểm bảng rỗng rồi tự xoá trên kết nối chính: `ANALYZE TABLE` trên kết nối chính sẽ commit luôn transaction của `RefreshDatabase`. 10.000 lượt và 3.000 mục cache: 18,4 MB.
 - 29/11 (Opus): T8: `ai-thu` (run 46206889403) và `phat-am-thu` (run 46206891467) đều dừng ở "Chưa có … KEY". Mục 3, 12, 13 đạt một phần, chờ khoá.
 
+- 29/11 (Opus): deploy lên `main` (`c5baba4`, run 46207909852): `Xoá bản dở: 20261128225728-5ea6fb8`, `Đã sao lưu: … (3.4 MB), đang giữ 1 bản`, migration chạy, `/up` 200; đo dung lượng 21 giây (máy chủ đã nhanh lại). Chấm lại: 19 đạt, 3 đạt một phần.

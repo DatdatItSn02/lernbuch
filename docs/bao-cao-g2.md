@@ -5,7 +5,8 @@ Ngày 29/11/2026. Kết quả chi tiết từng mục: `docs/tu-kiem-g2.json`, c
 ## Tóm tắt
 
 - Xong cả 5 tuần: AI đi qua máy chủ, tám chặng (công tắc và danh sách thử, tuổi và đồng ý, hạn mức, cache dùng chung, trần hệ thống, nhà cung cấp, kiểm khuôn, nhật ký); mười chức năng AI (Giải thích từ, Dịch, Sửa ngữ pháp, Trò chuyện, Bài học AI, Tra từ AI, Hỏi AI trong bài ngữ pháp, Kiểm đáp án, Viết câu, tự giải thích khi sai); chấm phát âm bằng Azure, có bản dự phòng; báo lỗi nội dung, Liên hệ, Trợ giúp; nhập nội dung bằng file JSON qua sáu bước, hoàn tác được; Tổng quan có cảnh báo; sao lưu database trước migration.
-- Tự kiểm 22 mục: **18 đạt, 4 đạt một phần, 0 chưa đạt**. Bốn mục đạt một phần đều thiếu phần chỉ bạn làm được: khoá Gemini (mục 3, 12), khoá Azure và 5 lượt đọc thật (mục 13), số dung lượng trên máy chủ sau lần deploy có G2 (mục 21).
+- Tự kiểm 22 mục: **19 đạt, 3 đạt một phần, 0 chưa đạt**. Ba mục đạt một phần đều thiếu phần chỉ bạn làm được: khoá Gemini (mục 3, 12), khoá Azure và 5 lượt đọc thật (mục 13).
+- Đã lên `main` và deploy (29/11, bản `c5baba4`, run 46207909852, `/up` trả 200): sao lưu chạy lần đầu trước migration (3,4 MB), migration nhập nội dung chạy xong, bản dở của lần deploy hỏng trước đã được dọn; máy chủ 461 MB thư mục nhà cộng 41,7 MB database = 49% của 1 GB.
 - Lần chạy CI chấm tự kiểm (commit `cab4be6`, run 46206197141): php 19/19 bước (807 test Pest, kể cả 3 bài đo hiệu năng), web 10/10 bước (464 test Vitest, 228 test Playwright ở cỡ máy tính và điện thoại). Workflow `nightly` đạt trên MariaDB 10.11, 11.4, 11.8, MySQL 8.4, 9.7; workflow `windows` đạt (commit `4857001`).
 - Bộ dò Impeccable trên 152 trang, hai cỡ: 0 lỗi (trước khi rà: 42 lỗi ở các màn G2).
 
@@ -33,7 +34,7 @@ Ngày 29/11/2026. Kết quả chi tiết từng mục: `docs/tu-kiem-g2.json`, c
 | 18 | Audio cho thẻ mới | đạt | sau bước Nhập, từ mới có trong danh sách cần tạo; xuất bản khi thiếu file thì ghi chữ thiếu kèm lý do, thẻ đọc bằng giọng trình duyệt |
 | 19 | Trợ năng, giao diện | đạt | 63/63 test Playwright có axe WCAG 2.2 AA đạt, sáng và tối, hai cỡ; hai test chỉ dùng bàn phím ở hai cỡ; vùng đọc lên ở 10 màn AI; tương phản màu đạt; Impeccable 0 lỗi |
 | 20 | Hiệu năng | đạt | nhật ký AI 100.000 dòng: chặng 1 đến 5 p95 13,1 ms (mức 50), trả từ cache p95 10,6 ms (mức 200); G1 vẫn đạt: tạo phiên 81,4 ms, API khác 58,7 ms; mã Hỏi AI tải riêng (gói chính 535 KB, Hỏi AI 19 KB) |
-| 21 | Dung lượng | đạt một phần | 10.000 lượt AI và 3.000 mục cache làm database tăng 18,4 MB (mức 30); việc dọn theo lịch có test. Số trên máy chủ: chờ lần deploy có G2 |
+| 21 | Dung lượng | đạt | 10.000 lượt AI và 3.000 mục cache làm database tăng 18,4 MB (mức 30); việc dọn theo lịch có test; máy chủ sau deploy G2: 503 MB = 49% của 1 GB (mức 60%), kể cả 1 bản sao lưu |
 | 22 | Đa ngôn ngữ | đạt | 0 chữ viết thẳng trong mã giao diện; mọi thông báo AI và chấm phát âm ở ngôn ngữ thiếu bản dịch hiện tiếng Việt, không hiện mã khoá; quản trị tiếng Việt |
 
 Migration của G2 (một cái, tuần 4) qua đủ 6 bước database của G0: lên, khớp `schema.sql`, quy ước LoWo, xuống hết, chỉ còn bảng `migrations`, lên lại.
@@ -59,7 +60,7 @@ Migration của G2 (một cái, tuần 4) qua đủ 6 bước database của G0:
 1. **Khoá AI và Azure.** Thêm Secret `GEMINI_API_KEY`, và nếu muốn chấm điểm thật thì `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION` (mục 1 của `docs/huong-dan-ai.md`), rồi deploy lại.
 2. **Model thật.** Chạy workflow `ai-thu`, đọc 10 câu mẫu trong `ai-thu/ket-qua.md` (nhánh `ci-results`), báo mình kết quả. Chạy `phat-am-thu` khi có khoá Azure.
 3. **Bật AI cho bạn:** Cài đặt AI → Bật AI; trang người học của bạn → Cho thử AI. Rồi làm 10 việc của cổng nghiệm thu, đọc thử 5 lượt phát âm trên điện thoại.
-4. Sau đó mình chấm lại 22 mục một lần.
+4. Sau đó mình chấm lại 22 mục một lần (lệnh trong README).
 
 ## Cổng nghiệm thu G2
 

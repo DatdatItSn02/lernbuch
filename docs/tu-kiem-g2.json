@@ -1,9 +1,9 @@
 {
  "ten": "Tự kiểm thử G2 (22 mục)",
- "luc": "2026-11-29T00:34:16+00:00",
+ "luc": "2026-11-29T00:55:30+00:00",
  "tong": {
-  "dat": 18,
-  "dat_mot_phan": 4,
+  "dat": 19,
+  "dat_mot_phan": 3,
   "chua_dat": 0,
   "chua_chay": 0
  },
@@ -11,7 +11,7 @@
  "migration_moi": {
   "trang_thai": "dat",
   "bang_chung": [
-   "6/6 bước database của G0 đạt: Migrate lên, Khớp với schema.sql (0 khác biệt), Quy ước LoWo (không khoá ngoại, thời gian số nguyên), Migrate xuống hết, Sau khi xuống chỉ còn bảng migrations, Migrate lên lại (latest-ci-php.txt (commit cab4be6, run 46206197141))"
+   "6/6 bước database của G0 đạt: Migrate lên, Khớp với schema.sql (0 khác biệt), Quy ước LoWo (không khoá ngoại, thời gian số nguyên), Migrate xuống hết, Sau khi xuống chỉ còn bảng migrations, Migrate lên lại (latest-ci-php.txt (commit c5baba4, run 46207909852))"
   ]
  },
  "muc": [
@@ -254,7 +254,7 @@
     "Playwright \"thẻ từ: ghi 2 giây rồi Dừng thì thấy điểm và từng từ; đọc câu ví dụ; Đọc lại\": đạt 2/2 cỡ màn hình",
     "Playwright \"báo lỗi một thẻ, nhân viên Nhận rồi Đã sửa\": đạt 2/2 cỡ màn hình",
     "Playwright \"gửi yêu cầu Liên hệ, nhân viên trả lời, người học thấy câu trả lời\": đạt 2/2 cỡ màn hình",
-    "Tương phản màu WCAG AA (palette_check.py trên tokens.css): đạt (latest-ci-web.txt (commit cab4be6, run 46206197141))",
+    "Tương phản màu WCAG AA (palette_check.py trên tokens.css): đạt (latest-ci-web.txt (commit c5baba4, run 46207909852))",
     "bộ dò Impeccable: 0 lỗi, 2595 lưu ý (python3 tools/tu-kiem/chay_impeccable.py --dom <ci-results>/ket-qua/web/dom (impeccable 4.10.0; DOM của commit af45f5a, run 46205392812); tóm tắt ở docs/impeccable-g2.json, 2026-11-29)"
    ],
    "ghi_chu": ""
@@ -267,9 +267,9 @@
    "bang_chung": [
     "Pest \"nhật ký AI 100.000 dòng: chặng 1 đến 5 p95 dưới 50 ms, trả từ cache p95 dưới 200 ms\": đạt",
     "Pest \"dữ liệu cỡ thật: tạo phiên p95 dưới 150 ms, các API học và nội dung p95 dưới 200 ms\": đạt",
-    "AI chặng 1–5 p95 13.1 ms (mức 50), trả từ cache p95 10.6 ms (mức 200)",
-    "G1: tạo phiên p95 cao nhất 81.4 ms (mức 150), API khác p95 cao nhất 58.7 ms (mức 200)",
-    "Mã Hỏi AI nằm trong gói tải riêng (manifest của Vite): đạt (Gói chính 535 KB, Hỏi AI 19 KB) (latest-ci-web.txt (commit cab4be6, run 46206197141))"
+    "AI chặng 1–5 p95 9.7 ms (mức 50), trả từ cache p95 8.1 ms (mức 200)",
+    "G1: tạo phiên p95 cao nhất 61.9 ms (mức 150), API khác p95 cao nhất 47.0 ms (mức 200)",
+    "Mã Hỏi AI nằm trong gói tải riêng (manifest của Vite): đạt (Gói chính 535 KB, Hỏi AI 19 KB) (latest-ci-web.txt (commit c5baba4, run 46207909852))"
    ],
    "ghi_chu": ""
   },
@@ -277,14 +277,17 @@
    "so": 21,
    "ten": "dung lượng",
    "dat_khi": "database tăng dưới 30 MB; đoạn trích và cache hết hạn được xoá đúng lịch; tổng dưới 60% của 1 GB",
-   "trang_thai": "dat_mot_phan",
+   "trang_thai": "dat",
    "bang_chung": [
     "Pest \"10.000 lượt AI và 3.000 mục cache: database tăng dưới 30 MB\": đạt",
     "Pest \"app:ai-don: xoá trắng đoạn trích quá 30 ngày (giữ dòng), xoá cache hết hạn, giữ bài học AI và mục còn hạn\": đạt",
     "Pest \"app:ai-don có trong lịch chạy mỗi ngày\": đạt",
-    "database tăng 18.4 MB với 10000 lượt, 3000 mục cache (mức 30)"
+    "database tăng 18.4 MB với 10000 lượt, 3000 mục cache (mức 30)",
+    "thư mục nhà 461 MB (145-ci-deploy.txt, run 46207909852)",
+    "database 41.7 MB (145-ci-deploy.txt, run 46207909852)",
+    "tổng 503 MB = 49% của 1 GB"
    ],
-   "ghi_chu": "Số trên máy chủ: chờ lần deploy có G2 (log có dòng \"Sao lưu:\")."
+   "ghi_chu": ""
   },
   {
    "so": 22,
