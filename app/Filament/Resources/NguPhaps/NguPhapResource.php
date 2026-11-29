@@ -15,6 +15,7 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
@@ -78,10 +79,22 @@ class NguPhapResource extends Resource
                 Select::make('level')->label('Cấp')->options(self::CAP)->placeholder('Chuyên đề (không có cấp)'),
                 Select::make('chapter_id')->label('Chương')->relationship('chapter', 'name_vi')
                     ->getOptionLabelFromRecordUsing(fn (GrammarChapter $c) => $c->code.' · '.$c->name_vi)
-                    ->placeholder('Không thuộc chương'),
+                    ->placeholder('Không thuộc chương')->live(),
                 TextInput::make('sort')->label('Thứ tự')->integer()->required()->minValue(-100000)->maxValue(100000),
                 TextInput::make('summary')->label('Tóm tắt')->maxLength(500)->columnSpan(2),
                 QuyenNoiDung::oTrangThai(),
+                Select::make('role')->label('Vai trò')->options(GrammarLesson::VAI_TRO)->required()->selectablePlaceholder(false),
+                // Nhóm con lấy từ chương đang chọn; chương không có nhóm con thì ẩn (và lưu NULL)
+                Select::make('subgroup')->label('Nhóm con')->placeholder('Không thuộc nhóm nào')
+                    ->options(fn (Get $get) => GrammarChapter::luaChonNhomCon($get('chapter_id')))
+                    ->visible(fn (Get $get) => GrammarChapter::luaChonNhomCon($get('chapter_id')) !== [])
+                    ->dehydrateStateUsing(fn (?string $state, Get $get) => array_key_exists((string) $state, GrammarChapter::luaChonNhomCon($get('chapter_id'))) ? $state : null)
+                    ->dehydratedWhenHidden(),
+            ]),
+            Section::make('Tên theo tiếng')->description('Tên tiếng Đức là dòng chính trên trang người học; tên tiếng Việt, tiếng Anh là dòng phụ theo tiếng giao diện.')->columns(3)->schema([
+                TextInput::make('title_de')->label('Tên tiếng Đức')->maxLength(200),
+                TextInput::make('title_vi')->label('Tên tiếng Việt')->maxLength(200),
+                TextInput::make('title_en')->label('Tên tiếng Anh')->maxLength(200),
             ]),
             Section::make('Nội dung')->description('Danh sách khối dạng JSON, mỗi khối có t là loại: '.implode(', ', GrammarLesson::LOAI_KHOI).'.')->schema([
                 Textarea::make('blocks')->hiddenLabel()->rows(24)->required()
@@ -107,6 +120,7 @@ class NguPhapResource extends Resource
                 TextColumn::make('title')->label('Bài')->searchable(['title', 'slug'])->sortable()->description(fn (GrammarLesson $record) => $record->slug),
                 TextColumn::make('level')->label('Cấp')->formatStateUsing(fn (?int $state) => $state !== null ? (self::CAP[$state] ?? (string) $state) : null)->placeholder('Chuyên đề'),
                 TextColumn::make('chapter.code')->label('Chương')->placeholder('—'),
+                TextColumn::make('role')->label('Vai trò')->formatStateUsing(fn (string $state) => GrammarLesson::VAI_TRO[$state] ?? $state),
                 TextColumn::make('status')->label('Trạng thái')->badge()
                     ->formatStateUsing(fn (string $state) => QuyenNoiDung::TRANG_THAI[$state] ?? $state)
                     ->color(fn (string $state) => QuyenNoiDung::mauTrangThai($state)),
@@ -114,6 +128,7 @@ class NguPhapResource extends Resource
             ])
             ->filters([
                 SelectFilter::make('level')->label('Cấp')->options(self::CAP),
+                SelectFilter::make('role')->label('Vai trò')->options(GrammarLesson::VAI_TRO),
                 SelectFilter::make('status')->label('Trạng thái')->options(QuyenNoiDung::TRANG_THAI),
             ])
             ->defaultSort('sort')

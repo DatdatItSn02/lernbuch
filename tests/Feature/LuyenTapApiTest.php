@@ -39,13 +39,13 @@ it('danh sách ngữ pháp: bài theo thứ tự giáo trình, kèm chương và
 
     $d = $this->getJson('/api/v1/ngu-phap')->assertOk()->json('data');
 
-    expect($d['chapters'])->toBe([['code' => 'A1-1', 'level' => 'A1', 'no' => 1, 'name' => 'Danh từ & mạo từ']])
+    expect($d['chapters'])->toBe([['code' => 'A1-1', 'level' => 'A1', 'no' => 1, 'name' => 'Danh từ & mạo từ', 'subgroups' => []]])
         ->and($d['lessons'])->toBe([
-            ['slug' => 'a1-1', 'title' => 'Nền tảng: đại từ, mạo từ, chia động từ, trật tự câu', 'level' => 'A1', 'chapter' => null, 'exercises' => 0],
-            ['slug' => 'slang', 'title' => 'Tiếng lóng & tiếng Đức đời thường', 'level' => null, 'chapter' => null, 'exercises' => 0],
+            ['slug' => 'a1-1', 'title' => 'Nền tảng: đại từ, mạo từ, chia động từ, trật tự câu', 'level' => 'A1', 'chapter' => null, 'exercises' => 0, 'role' => 'core', 'subgroup' => null, 'title_de' => null, 'title_local' => null],
+            ['slug' => 'slang', 'title' => 'Tiếng lóng & tiếng Đức đời thường', 'level' => null, 'chapter' => null, 'exercises' => 0, 'role' => 'core', 'subgroup' => null, 'title_de' => null, 'title_local' => null],
             // 4 câu của bộ theo cấp (câu nháp không tính) và 3 câu của bộ Ôn tập ngữ pháp gắn với bài
-            ['slug' => 'g-A1-22', 'title' => 'Genus: der, die, das  ·  Giống: der, die, das', 'level' => 'A1', 'chapter' => 'A1-1', 'exercises' => 7],
-            ['slug' => 'g-A1-23', 'title' => 'Plural  ·  Số nhiều', 'level' => 'A1', 'chapter' => 'A1-1', 'exercises' => 3],
+            ['slug' => 'g-A1-22', 'title' => 'Genus: der, die, das  ·  Giống: der, die, das', 'level' => 'A1', 'chapter' => 'A1-1', 'exercises' => 7, 'role' => 'core', 'subgroup' => null, 'title_de' => null, 'title_local' => null],
+            ['slug' => 'g-A1-23', 'title' => 'Plural  ·  Số nhiều', 'level' => 'A1', 'chapter' => 'A1-1', 'exercises' => 3, 'role' => 'core', 'subgroup' => null, 'title_de' => null, 'title_local' => null],
         ]);
 });
 
@@ -55,7 +55,7 @@ it('một bài ngữ pháp: khối nội dung, bộ bài tập của bài, bài 
     $b = $this->getJson('/api/v1/ngu-phap/g-A1-22')->assertOk()->json('data');
     expect($b)->toMatchArray([
         'slug' => 'g-A1-22', 'level' => 'A1', 'prev' => null, 'next' => ['slug' => 'g-A1-23', 'title' => 'Plural  ·  Số nhiều'],
-        'chapter' => ['code' => 'A1-1', 'level' => 'A1', 'no' => 1, 'name' => 'Danh từ & mạo từ'],
+        'chapter' => ['code' => 'A1-1', 'level' => 'A1', 'no' => 1, 'name' => 'Danh từ & mạo từ', 'subgroups' => []],
         'sets' => [['slug' => 'bt-LB3', 'title' => 'Giống danh từ & mạo từ (der / die / das)', 'count' => 4], ['slug' => 'dx-g1-1A', 'title' => '1A · Điền der / die / das', 'count' => 3]],
     ])->and($b['blocks'])->toEqual(json_decode((string) DB::table('grammar_lessons')->where('slug', 'g-A1-22')->value('blocks'), true))
         ->and(array_column($b['blocks'], 't'))->toBe(['fm', 'tipl', 'h2', 'ex', 'ex', 'h2', 'tbl', 'recap']);
@@ -84,14 +84,15 @@ it('danh sách bộ bài: theo thứ tự, kèm bài ngữ pháp, chương, số
     $d = $this->getJson('/api/v1/bai-tap')->assertOk()->json('data');
 
     expect($d['sets'])->toBe([
-        ['slug' => 'bt-LB3', 'title' => 'Giống danh từ & mạo từ (der / die / das)', 'section' => 'level', 'level' => 'A1', 'lesson' => 'g-A1-22', 'group' => null, 'note' => null, 'count' => 4, 'done' => 0, 'weak' => 0],
-        ['slug' => 'dx-g1-1A', 'title' => '1A · Điền der / die / das', 'section' => 'level', 'level' => 'A1', 'lesson' => 'g-A1-22', 'group' => 'Chương 1 · Artikel & Genus', 'note' => 'Mạo từ xác định ở Nominativ: der, die, das.', 'count' => 3, 'done' => 0, 'weak' => 0],
-        ['slug' => 'dx-v1-1A', 'title' => '1A · Điền từ vào chỗ trống', 'section' => 'review', 'level' => null, 'lesson' => null, 'group' => 'Bài 1 · Person & Familie', 'note' => null, 'count' => 2, 'done' => 0, 'weak' => 0],
-        ['slug' => 'pl-e', 'title' => 'Số nhiều: Thêm -e', 'section' => 'plural', 'level' => null, 'lesson' => 'g-A1-23', 'group' => 'Số nhiều', 'note' => 'Việc cần làm: viết dạng số nhiều của danh từ. Quy tắc: nhiều danh từ giống đực và giống trung một âm tiết thêm -e.', 'count' => 3, 'done' => 0, 'weak' => 0],
+        ['slug' => 'bt-LB3', 'title' => 'Giống danh từ & mạo từ (der / die / das)', 'section' => 'level', 'level' => 'A1', 'lesson' => 'g-A1-22', 'group' => null, 'note' => null, 'count' => 4, 'done' => 0, 'weak' => 0, 'session' => null],
+        ['slug' => 'dx-g1-1A', 'title' => '1A · Điền der / die / das', 'section' => 'level', 'level' => 'A1', 'lesson' => 'g-A1-22', 'group' => 'Chương 1 · Artikel & Genus', 'note' => 'Mạo từ xác định ở Nominativ: der, die, das.', 'count' => 3, 'done' => 0, 'weak' => 0, 'session' => null],
+        ['slug' => 'dx-v1-1A', 'title' => '1A · Điền từ vào chỗ trống', 'section' => 'review', 'level' => null, 'lesson' => null, 'group' => 'Bài 1 · Person & Familie', 'note' => null, 'count' => 2, 'done' => 0, 'weak' => 0, 'session' => null],
+        ['slug' => 'pl-e', 'title' => 'Số nhiều: Thêm -e', 'section' => 'plural', 'level' => null, 'lesson' => 'g-A1-23', 'group' => 'Số nhiều', 'note' => 'Việc cần làm: viết dạng số nhiều của danh từ. Quy tắc: nhiều danh từ giống đực và giống trung một âm tiết thêm -e.', 'count' => 3, 'done' => 0, 'weak' => 0, 'session' => null],
     ])->and($d['lessons'])->toBe([
         ['slug' => 'g-A1-22', 'title' => 'Genus: der, die, das  ·  Giống: der, die, das', 'level' => 'A1', 'chapter' => 'A1-1'],
         ['slug' => 'g-A1-23', 'title' => 'Plural  ·  Số nhiều', 'level' => 'A1', 'chapter' => 'A1-1'],
-    ])->and($d['chapters'])->toBe([['code' => 'A1-1', 'level' => 'A1', 'no' => 1, 'name' => 'Danh từ & mạo từ']]);
+    ])->and($d['chapters'])->toBe([['code' => 'A1-1', 'level' => 'A1', 'no' => 1, 'name' => 'Danh từ & mạo từ', 'subgroups' => []]])
+        ->and($d['empty_chapters'])->toBe([]);
 });
 
 it('phiên theo bộ có thứ tự: đúng thứ tự trong bộ, đủ thông tin để làm và chấm 4 dạng câu', function () {

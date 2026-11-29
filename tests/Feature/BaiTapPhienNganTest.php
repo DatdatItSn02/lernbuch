@@ -53,10 +53,16 @@ it('phiên n = cỡ phiên: không lặp câu, câu đang sai trước rồi câ
     $ds = $this->getJson('/api/v1/bai-tap/phien?bo=bt-dai&n=10')->assertOk()->json('data');
     $ids = array_column($ds, 'id');
 
+    // Máy chủ chọn câu theo thứ tự ưu tiên rồi mới trộn: đủ 3 câu đang sai và 7 câu chưa làm, không câu đã thuộc nào
     expect($ds)->toHaveCount(10)
         ->and(array_unique($ids))->toHaveCount(10)
-        ->and(array_slice($ids, 0, 3))->toEqualCanonicalizing([$cau(1), $cau(2), $cau(3)])
-        ->and(array_slice($ids, 3))->toEqualCanonicalizing(array_map($cau, range(34, 40)));
+        ->and($ids)->toEqualCanonicalizing([$cau(1), $cau(2), $cau(3), ...array_map($cau, range(34, 40))]);
+
+    // Chỉ còn 2 câu chưa làm: 3 câu sai, 2 câu chưa làm, rồi 5 câu đã thuộc
+    DB::table('user_exercise_stats')->insert(array_map(fn (int $i) => ['user_id' => $this->user->id, 'exercise_id' => $cau($i), 'correct_streak' => 2, 'last_correct' => 1, 'last_at' => $bay], range(36, 40)));
+    $ids = array_column($this->getJson('/api/v1/bai-tap/phien?bo=bt-dai&n=10')->json('data'), 'id');
+    expect($ids)->toHaveCount(10)->and(array_unique($ids))->toHaveCount(10)
+        ->and(array_intersect($ids, [$cau(1), $cau(2), $cau(3), $cau(34), $cau(35)]))->toHaveCount(5);
 });
 
 it('bộ chỉ cho người học qua tiếng Việt: ẩn ở danh sách, phiên, Luyện nhanh khi giao diện tiếng Anh; kết quả cũ không bị xoá', function () {

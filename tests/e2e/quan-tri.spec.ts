@@ -41,6 +41,7 @@ const MAN: [string, string, RegExp | null][] = [
     ['nhap-noi-dung', '/admin/nhap-noi-dung', null],
     ['nhap-tai-len', '/admin/nhap-noi-dung/create', null],
     ['tu-hay-tra', '/admin/tu-hay-tra', null],
+    ['kiem-tra-chat-luong', '/admin/kiem-tra-chat-luong', null],
 ];
 
 /** Mở trang quản trị bằng phiên của nhân viên thử, ở giao diện sáng hay tối (Filament đọc localStorage "filament:theme:mode"). */

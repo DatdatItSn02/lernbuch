@@ -71,6 +71,13 @@ class BoBaiTapResource extends Resource
             Select::make('level')->label('Cấp')->options(NguPhapResource::CAP)->placeholder('Không có cấp'),
             TextInput::make('sort')->label('Thứ tự')->integer()->required()->minValue(-100000)->maxValue(100000),
             QuyenNoiDung::oTrangThai(),
+            TextInput::make('title_en')->label('Tên tiếng Anh')->maxLength(200)->columnSpan(2),
+            Select::make('needs_base_lang')->label('Chỉ hiện cho người học qua')->options(ExerciseSet::CHI_HIEN_CHO)->selectablePlaceholder(false)
+                ->formatStateUsing(fn (?string $state) => $state ?? 'moi')
+                ->dehydrateStateUsing(fn (?string $state) => $state === 'moi' || $state === null ? null : $state),
+            TextInput::make('group_name_en')->label('Tên nhóm tiếng Anh')->maxLength(160)->columnSpan(2),
+            TextInput::make('session_size')->label('Cỡ phiên (số câu)')->integer()->minValue(5)->maxValue(30)
+                ->helperText('5 đến 30; để trống là làm cả bộ'),
         ]);
     }
 

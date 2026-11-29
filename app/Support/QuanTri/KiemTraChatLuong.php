@@ -1,0 +1,120 @@
+<?php
+
+namespace App\Support\QuanTri;
+
+use App\Filament\Resources\BoBaiTaps\BoBaiTapResource;
+use App\Filament\Resources\ChuDes\ChuDeResource;
+use App\Filament\Resources\NguPhaps\NguPhapResource;
+use App\Filament\Resources\Thes\TheResource;
+use App\Support\LuyenTap\BaiTap;
+use App\Support\NoiDung;
+use Illuminate\Database\Query\Builder;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+use stdClass;
+
+/**
+ * Trang Kiểm tra chất lượng (G3): đếm chỗ nội dung còn thiếu hay lệch, kèm tối đa 10 dòng mẫu có liên kết tới trang sửa.
+ * Chỉ tính nội dung đang xuất bản, tiếng Đức, của hệ thống (thẻ riêng của người học không tính). Chỉ đọc.
+ */
+class KiemTraChatLuong
+{
+    public const SO_MAU = 10;
+
+    /**
+     * @return list<array{ma: string, ten: string, so: int, mau: list<array{nhan: string, url: string|null}>}>
+     */
+    public static function tatCa(): array
+    {
+        $the = fn (stdClass $r) => ['nhan' => (string) $r->front, 'url' => TheResource::getUrl('edit', ['record' => $r->id], panel: 'admin')];
+        $bo = fn (stdClass $r) => ['nhan' => $r->title.' ('.$r->slug.')', 'url' => BoBaiTapResource::getUrl('edit', ['record' => $r->id], panel: 'admin')];
+        $bai = fn (stdClass $r) => ['nhan' => $r->title.' ('.$r->slug.')', 'url' => NguPhapResource::getUrl('edit', ['record' => $r->id], panel: 'admin')];
+        $chuDe = fn (stdClass $r) => ['nhan' => $r->name_vi.' ('.$r->slug.')', 'url' => ChuDeResource::getUrl('edit', ['record' => $r->id], panel: 'admin')];
+        $trong = fn (Builder $q, string $cot) => $q->where(fn (Builder $w) => $w->whereNull($cot)->orWhere($cot, ''));
+
+        $ra = [
+            self::muc('danh_tu_thieu_mao_tu', 'Danh từ thiếu mạo từ', $trong(self::the()->where('pos', 'noun'), 'article'), $the),
+            self::muc('danh_tu_thieu_so_nhieu', 'Danh từ thiếu số nhiều', $trong(self::the()->where('pos', 'noun'), 'forms'), $the),
+            self::muc('the_chua_co_cap', 'Thẻ chưa xếp cấp', self::the()->whereNull('level'), $the),
+            self::muc('the_loai_other', 'Thẻ loại từ "khác"', self::the()->where('pos', 'other'), $the),
+            self::muc('the_loai_adj_adv', 'Thẻ loại từ "tính từ / trạng từ" (cần phân loại lại)', self::the()->where('pos', 'adj_adv'), $the),
+            self::muc('cau_thieu_giai_thich', 'Câu bài tập chưa có giải thích',
+                $trong(self::cau(), 'exercises.explanation')->select('exercises.id', 'exercises.prompt', 'exercise_sets.id as set_id', 'exercise_sets.slug'),
+                fn (stdClass $r) => ['nhan' => $r->slug.': '.Str::limit((string) $r->prompt, 70), 'url' => BoBaiTapResource::getUrl('edit', ['record' => $r->set_id], panel: 'admin')],
+                'exercises.id'),
+            self::muc('bo_lech_so_cau', 'Bộ bài có số câu đếm sẵn lệch với số câu đang xuất bản',
+                self::bo()->whereRaw('exercise_sets.item_count <> ('.self::demCau().')'), $bo),
+            self::muc('bai_chua_co_bo', 'Bài chính, bài giao tiếp chưa có bộ bài',
+                self::bai()->whereIn('role', ['core', 'functional'])->whereNotExists(fn (Builder $q) => $q->from('exercise_sets as s')
+                    ->whereColumn('s.grammar_lesson_id', 'grammar_lessons.id')->where('s.status', 'published')->whereNull('s.deleted_at')), $bai),
+        ];
+
+        $chuong = BaiTap::chuongChuaCoBo();
+        $ra[] = [
+            'ma' => 'chuong_trong', 'ten' => 'Chương có bài mà chưa có bộ bài nào', 'so' => count($chuong),
+            'mau' => array_map(fn (array $c) => ['nhan' => $c['code'].' · '.$c['name'].' ('.$c['lessons'].' bài)', 'url' => null], array_slice($chuong, 0, self::SO_MAU)),
+        ];
+
+        return [
+            ...$ra,
+            self::muc('chu_de_duoi_10', 'Chủ đề nhỏ dưới 10 thẻ', self::chuDe()->where('depth', 3)->where('card_count', '<', 10), $chuDe),
+            self::muc('chu_de_10_den_19', 'Chủ đề nhỏ từ 10 đến 19 thẻ', self::chuDe()->where('depth', 3)->whereBetween('card_count', [10, 19]), $chuDe),
+            self::muc('bo_on_tap_chua_noi', 'Bộ Ôn tập chưa nối chủ đề', self::bo()->where('section', 'review')->whereNull('topic_id'), $bo),
+            self::muc('thieu_ten_anh_chu_de', 'Chủ đề thiếu tên tiếng Anh', $trong(self::chuDe(), 'name_en'), $chuDe),
+            self::muc('thieu_ten_anh_chuong', 'Chương thiếu tên tiếng Anh',
+                $trong(DB::table('grammar_chapters')->where('lang', NoiDung::LANG)->whereNull('deleted_at'), 'name_en'),
+                fn (stdClass $r) => ['nhan' => $r->code.' · '.$r->name_vi, 'url' => null]),
+            self::muc('thieu_ten_anh_bo_bai', 'Bộ bài thiếu tên tiếng Anh', $trong(self::bo(), 'title_en'), $bo),
+            self::muc('thieu_ten_anh_bai', 'Bài ngữ pháp thiếu tên tiếng Anh', $trong(self::bai(), 'title_en'), $bai),
+        ];
+    }
+
+    /**
+     * Một mục: đếm, rồi lấy tối đa SO_MAU dòng đầu (theo khoá chính) làm mẫu.
+     *
+     * @param  callable(stdClass): array{nhan: string, url: string|null}  $nhan
+     * @return array{ma: string, ten: string, so: int, mau: list<array{nhan: string, url: string|null}>}
+     */
+    private static function muc(string $ma, string $ten, Builder $q, callable $nhan, string $khoa = 'id'): array
+    {
+        return [
+            'ma' => $ma,
+            'ten' => $ten,
+            'so' => (clone $q)->count(),
+            'mau' => $q->orderBy($khoa)->limit(self::SO_MAU)->get()->map(fn (stdClass $r) => $nhan($r))->values()->all(),
+        ];
+    }
+
+    private static function the(): Builder
+    {
+        return DB::table('cards')->where('lang', NoiDung::LANG)->where('status', 'published')->whereNull('deleted_at')->whereNull('owner_user_id');
+    }
+
+    private static function cau(): Builder
+    {
+        return DB::table('exercises')->join('exercise_sets', 'exercise_sets.id', '=', 'exercises.set_id')
+            ->where('exercise_sets.lang', NoiDung::LANG)->where('exercise_sets.status', 'published')->whereNull('exercise_sets.deleted_at')
+            ->where('exercises.status', 'published')->whereNull('exercises.deleted_at');
+    }
+
+    private static function bo(): Builder
+    {
+        return DB::table('exercise_sets')->where('lang', NoiDung::LANG)->where('status', 'published')->whereNull('deleted_at');
+    }
+
+    /** Số câu đang xuất bản của một bộ (câu con của truy vấn exercise_sets). */
+    private static function demCau(): string
+    {
+        return "SELECT COUNT(*) FROM exercises e WHERE e.set_id = exercise_sets.id AND e.status = 'published' AND e.deleted_at IS NULL";
+    }
+
+    private static function bai(): Builder
+    {
+        return DB::table('grammar_lessons')->where('lang', NoiDung::LANG)->where('status', 'published')->whereNull('deleted_at');
+    }
+
+    private static function chuDe(): Builder
+    {
+        return DB::table('topics')->where('lang', NoiDung::LANG)->where('status', 'published')->whereNull('deleted_at');
+    }
+}

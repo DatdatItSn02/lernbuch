@@ -32,3 +32,17 @@ Mỗi lần bấm được ghi vào Nhật ký thao tác (`nhap.tai_len`, `nhap.
 ## Từ hay được tra bằng AI
 
 Trang **Nội dung → Từ hay được tra bằng AI** (`/admin/tu-hay-tra`) gộp các lượt Tra từ AI của người học theo từ gốc, xếp theo số lần tra, và ghi rõ từ nào đã có thẻ. Bấm "Tạo thẻ nháp" để tạo một thẻ nháp từ kết quả của AI (mạo từ, số nhiều, nghĩa, câu ví dụ, nguồn "AI soạn, người duyệt"), rồi sửa lại, chọn **chủ đề nhỏ** và xuất bản. Thẻ đã xuất bản bắt buộc có chủ đề nhỏ. AI không tự đưa gì vào kho thẻ.
+
+## Điền dữ liệu gói 29/11
+
+Lệnh `app:dien-goi` điền các cột mới của G3 từ `database/du-lieu/goi-2911.json`: tên tiếng Anh của chủ đề và chương, nhóm con của chương, vai trò và ba tên (Đức, Việt, Anh) của bài ngữ pháp, tên tiếng Anh, "chỉ hiện cho" và cỡ phiên của bộ bài, liên kết bài ngữ pháp với chủ đề từ vựng. Lệnh **chỉ điền ô đang trống**: tên, vai trò đã sửa tay không bị đè, chạy lại lần hai điền 0 dòng.
+
+1. Chạy thử (không ghi gì): Actions → **dien-goi** → Run workflow, chế độ `chay-thu`. Log in từng phần: sẽ điền bao nhiêu, bao nhiêu đã có nên bỏ qua, khoá nào trong file không có trong database.
+2. Đọc báo cáo. Khoá không có trong database thường là bài, bộ chưa nhập: nhập trước rồi chạy lại.
+3. Đồng ý thì chạy lại với chế độ `ghi`. Lệnh chạy trong một transaction và ghi một dòng nhật ký `noi_dung.dien_goi`.
+
+Trên máy dev: `php artisan app:dien-goi` (chạy thử), `php artisan app:dien-goi --ghi`; `--tep=<file>` để dùng file khác, `--json=<file>` để lưu báo cáo. File hỏng (không phải JSON, khoá lạ, vai trò lạ, cỡ phiên ngoài 5 đến 30) thì lệnh báo `✘ <lý do>`, trả mã 1 và không ghi gì.
+
+## Kiểm tra chất lượng
+
+Trang **Nội dung → Kiểm tra chất lượng** (`/admin/kiem-tra-chat-luong`, cần quyền sửa nội dung, chỉ đọc) đếm chỗ nội dung còn thiếu: danh từ thiếu mạo từ hay số nhiều, thẻ chưa xếp cấp, thẻ loại "khác" hay "tính từ / trạng từ", câu bài tập chưa có giải thích, bộ có số câu lệch, bài chính chưa có bộ bài, chương chưa có bài luyện, chủ đề nhỏ dưới 10 và từ 10 đến 19 thẻ, bộ Ôn tập chưa nối chủ đề, chỗ thiếu tên tiếng Anh. Chỉ tính nội dung đang xuất bản. Mỗi dòng có tối đa 10 mẫu, bấm để mở trang sửa.

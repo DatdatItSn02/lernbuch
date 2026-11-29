@@ -167,6 +167,55 @@ it('sửa bài ngữ pháp: nội dung sai dạng thì báo, đúng thì lưu (t
     $this->actingAs(User::factory()->create())->getJson('/api/v1/ngu-phap/g-A1-23')->assertOk()->assertJsonPath('data.blocks.1.x', 'Ghi chú mới.');
 });
 
+it('G3: bài ngữ pháp có vai trò, nhóm con theo chương, ba tên; lưu ghi nhật ký trước, sau', function () {
+    $this->m->taoG3();
+    $id = $this->m->bai['g-B2-63'];
+    $this->actingAs(nhanVien('content_editor'));
+
+    Livewire::test(EditNguPhap::class, ['record' => $id])
+        ->assertFormFieldVisible('subgroup')
+        ->fillForm(['role' => 'functional', 'subgroup' => 'B2-6B', 'title_de' => 'Textverknüpfung', 'title_vi' => 'Nối câu trong văn bản', 'title_en' => 'Linking text'])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    expect((array) DB::table('grammar_lessons')->where('id', $id)->first(['role', 'subgroup', 'title_de', 'title_vi', 'title_en']))
+        ->toBe(['role' => 'functional', 'subgroup' => 'B2-6B', 'title_de' => 'Textverknüpfung', 'title_vi' => 'Nối câu trong văn bản', 'title_en' => 'Linking text']);
+    $doi = json_decode((string) dongNhatKy('grammar_lesson.update')['changes'], true);
+    expect($doi['before'])->toMatchArray(['role' => 'core', 'subgroup' => null, 'title_de' => 'Textkohärenz'])
+        ->and($doi['after'])->toMatchArray(['role' => 'functional', 'subgroup' => 'B2-6B', 'title_en' => 'Linking text']);
+
+    // Vai trò lạ bị từ chối; chương không có nhóm con thì ô ẩn, đổi sang chương đó thì nhóm con về NULL
+    Livewire::test(EditNguPhap::class, ['record' => $id])->fillForm(['role' => 'extra'])->call('save')->assertHasFormErrors(['role']);
+    Livewire::test(EditNguPhap::class, ['record' => $this->m->bai['g-A1-22']])->assertFormFieldHidden('subgroup');
+    $a11 = (int) DB::table('grammar_chapters')->where('code', 'A1-1')->value('id');
+    Livewire::test(EditNguPhap::class, ['record' => $id])->fillForm(['chapter_id' => $a11])->assertFormFieldHidden('subgroup')->call('save')->assertHasNoFormErrors();
+    expect(DB::table('grammar_lessons')->where('id', $id)->value('subgroup'))->toBeNull();
+});
+
+it('G3: bộ bài tập có tên tiếng Anh, tên nhóm tiếng Anh, "chỉ hiện cho", cỡ phiên 5 đến 30; lưu ghi nhật ký', function () {
+    $bo = $this->m->bo['bt-LB3'];
+    $this->actingAs(nhanVien('content_editor'));
+
+    foreach ([4, 31] as $sai) {
+        Livewire::test(EditBoBaiTap::class, ['record' => $bo])->fillForm(['session_size' => $sai])->call('save')->assertHasFormErrors(['session_size']);
+    }
+    expect(DB::table('exercise_sets')->where('id', $bo)->value('session_size'))->toBeNull();
+
+    Livewire::test(EditBoBaiTap::class, ['record' => $bo])
+        ->assertFormSet(['needs_base_lang' => 'moi'])
+        ->fillForm(['title_en' => 'Noun gender', 'group_name_en' => 'Chapter 1', 'needs_base_lang' => 'vi', 'session_size' => 10])
+        ->call('save')
+        ->assertHasNoFormErrors();
+    expect((array) DB::table('exercise_sets')->where('id', $bo)->first(['title_en', 'group_name_en', 'needs_base_lang', 'session_size']))
+        ->toEqual(['title_en' => 'Noun gender', 'group_name_en' => 'Chapter 1', 'needs_base_lang' => 'vi', 'session_size' => 10]);
+    expect(json_decode((string) dongNhatKy('exercise_set.update')['changes'], true))
+        ->toEqual(['before' => ['title_en' => null, 'group_name_en' => null, 'needs_base_lang' => null, 'session_size' => null], 'after' => ['title_en' => 'Noun gender', 'group_name_en' => 'Chapter 1', 'needs_base_lang' => 'vi', 'session_size' => 10]]);
+
+    // Về "Mọi người", xoá cỡ phiên: lưu NULL
+    Livewire::test(EditBoBaiTap::class, ['record' => $bo])->fillForm(['needs_base_lang' => 'moi', 'session_size' => null])->call('save')->assertHasNoFormErrors();
+    expect((array) DB::table('exercise_sets')->where('id', $bo)->first(['needs_base_lang', 'session_size']))->toBe(['needs_base_lang' => null, 'session_size' => null]);
+});
+
 it('sửa câu bài tập: đáp án trắc nghiệm phải là một lựa chọn; lưu thì đếm lại số câu của bộ', function () {
     $bo = ExerciseSet::query()->findOrFail($this->m->bo['bt-LB3']);
     $cau = $this->m->cau['lb3:2'];

@@ -154,6 +154,18 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Tiêu đề kết quả AI | `MucAiKq` (`KetQuaAi.tsx`), `cap` 2 hoặc 3 | Mặc định h2 ngay dưới h1 của màn |
 | Test chỉ bàn phím | `tests/e2e/ban-phim-g2.spec.ts` (`tabToi`), tài khoản thử 18 | Không `.click()`, `.fill()` trong file này |
 
+**Có thêm từ tuần 1 của G3** (nền dữ liệu gói 29/11, ngữ pháp và bài tập sắp lại, Kiểm tra chất lượng)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Điền gói 29/11 | `app/Support/NhapNoiDung/DienGoi.php` (`doc`, `chay`), lệnh `app:dien-goi`, workflow `dien-goi.yml` | Chỉ điền ô trống; bài chỉ điền khi `title_vi` NULL |
+| Tên bài theo tiếng | `NguPhap::truongTen`, `tenTheoTieng`; màn: `tenBai`, `chuTimBai` ở `lib/nguPhap.ts` | `title_de` là dòng chính (`lang="de"`); thiếu thì tách `title` cũ |
+| Nhóm con, Tra cứu | `NguPhap::cacChuong` (`subgroups`), `BaiTrongChuong` và phần `tra-cuu` ở `NguPhap.tsx` | Tra cứu = bài có cấp, không thuộc chương nào |
+| Liên kết bài, chủ đề | bảng `grammar_lesson_links`; `NguPhap::chuDeCuaBai`, `baiCuaChuDe` | Chỉ chủ đề tầng 3 đang xuất bản |
+| Bộ theo tiếng, phiên ngắn | `BaiTap::locBo` (`needs_base_lang`), `danhSach` (`session`, `empty_chapters`), `BaiTap::chuongChuaCoBo` | Màn: `DongBo`, `duongPhien` ở `BaiTap.tsx` |
+| Dữ liệu thử G3 | `NoiDungThuSeeder::taoG3()` (gọi sau `taoLuyenTap`) | Test cũ không gọi, số đếm cũ giữ nguyên |
+| Kiểm tra chất lượng | `app/Support/QuanTri/KiemTraChatLuong.php` (`tatCa`), `TrangKiemTraChatLuong`, view `kiem-tra-chat-luong.blade.php` | Thêm mã mới thì thêm vào `tatCa` và `KiemTraChatLuongTest` |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**
@@ -184,7 +196,9 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - Larastan báo `nullCoalesce.offset` khi dùng `??` trên khoá mà kiểu `@param` đã ghi là luôn có: bỏ `??`, hoặc nới kiểu.
 - Pint xếp `use` theo bảng chữ cái cả phần sau dấu `\`: `App\Notifications\…` đứng trước `App\Support\…`.
 - Cột `sort` của `grammar_chapters` (và vài bảng cũ) là SMALLINT có dấu, tối đa 32767: số thứ tự "xếp sau cùng" của chương mới dùng `30000 + n`, không dùng `90000`. Xem kiểu cột trong `schema.sql` trước khi đặt số lớn.
-- Pest: giá trị kiểu `Closure` trong `->with([...])` bị Pest gọi để lấy dữ liệu; muốn truyền một hàm thì truyền tên ca (chuỗi) rồi `match` trong test.
+- Pest: giá trị kiểu `Closure` trong `->with([...])` bị Pest gọi để lấy dữ liệu, trừ khi tham số của test khai kiểu `Closure` (khi đó Pest đưa nguyên hàm). Khai `Closure $tep` thì bọc một lớp `fn () => …`; bọc hai lớp thì test nhận một hàm trả về hàm. Chắc nhất: truyền tên ca (chuỗi) rồi `match` trong test.
+- Thêm trường vào API: test cũ so cả mảng bằng `toBe` (vd `LuyenTapApiTest`) sẽ hỏng; thêm trường mới vào mảng mong đợi, đừng đổi sang `toMatchArray`.
+- Phiên bài tập không theo thứ tự: máy chủ chọn câu theo ưu tiên (đang sai, chưa làm, …) rồi **trộn** (`tron`); test so tập câu (`toEqualCanonicalizing`), đừng so vị trí.
 - Larastan đọc sai docblock một dòng có nhiều thẻ (`/** @template T @param … */`): viết mỗi thẻ một dòng.
 - Larastan: ghi đè `getEloquentQuery()` thì đừng ghi `@return Builder<Model>`; để như `NguoiHocResource`.
 - `ChonBoNoi::ten()` ngoài production tự về `fake` khi thiếu khoá: test cảnh báo "thiếu khoá" phải `app()->detectEnvironment(fn () => 'production')` rồi trả lại.
@@ -197,6 +211,8 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - Pest: tên test trong `KIEM_TEST` của công cụ tự kiểm phải khớp từng chữ, kể cả dấu ngoặc và dấu chấm phẩy.
 
 **App học và test**
+
+- Repo không có cấu hình Prettier: `npx prettier --write` không tuỳ chọn đổi cả file (nháy kép, độ rộng 80). Chỉ chạy cho file mới, kèm `--print-width 160 --single-quote --tab-width 4`; file đang có thì sửa tay theo cách trình bày sẵn có.
 
 - Màn tải bằng `lazy` (tab Hỏi AI, trang Hỏi AI): trong Vitest phải `await waitFor`/`findBy…` trước khi tìm nội dung.
 - Thêm trường vào `Toi` thì sửa cả `toiMau()` trong `resources/js/test/fakeApi.ts`.
