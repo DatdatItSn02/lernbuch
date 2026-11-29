@@ -107,7 +107,8 @@ it('--ghi: điền đúng ô trống, ghi nhật ký; chạy lại lần hai đi
         ->and(DB::table('grammar_lesson_links')->where('lesson_id', $this->nd->bai['g-A1-22'])->get(['kind', 'target_topic_id'])->map(fn ($d) => (array) $d)->all())
         ->toEqual([['kind' => 'topic', 'target_topic_id' => $this->nd->chuDe['t-banh.v']]])
         ->and(json_decode((string) DB::table('audit_logs')->where('action', 'noi_dung.dien_goi')->value('changes'), true)['after'])
-        ->toBe(['chu_de' => 1, 'chuong' => 1, 'nhom_con' => 1, 'bai' => 2, 'bo_ten' => 1, 'bo_tieng' => 1, 'bo_phien' => 2, 'lien_ket' => 1])
+        // Đọc từ cột JSON: MySQL xếp lại khoá, so bằng toEqual
+        ->toEqual(['chu_de' => 1, 'chuong' => 1, 'nhom_con' => 1, 'bai' => 2, 'bo_ten' => 1, 'bo_tieng' => 1, 'bo_phien' => 2, 'lien_ket' => 1])
         ->and(bamCacBang(BANG_TIEN_DO))->toBe($tienDo);
 
     $sauLan1 = bamCacBang(['topics', 'grammar_chapters', 'grammar_lessons', 'exercise_sets', 'grammar_lesson_links']);
