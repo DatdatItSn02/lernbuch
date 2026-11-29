@@ -8,7 +8,7 @@
 
     <div tabindex="0" role="region" aria-label="Bảng kiểm tra chất lượng" style="overflow-x: auto">
         <table style="width: 100%; border-collapse: collapse; font-size: .875rem">
-            <caption style="text-align: left; padding-bottom: .5rem">Số 0 là đã ổn.</caption>
+            <caption style="text-align: left; padding-bottom: .75rem">Số 0 là đã ổn.</caption>
             <thead>
                 <tr>
                     <th scope="col" style="{{ $dau }}">Kiểm tra</th>
@@ -19,15 +19,16 @@
             <tbody>
                 @foreach ($ds as $d)
                     <tr data-ma="{{ $d['ma'] }}">
-                        <th scope="row" style="{{ $o }} font-weight: 600; vertical-align: top; padding-top: .5rem">{{ $d['ten'] }}</th>
-                        <td style="{{ $o }} text-align: right; vertical-align: top; padding-top: .5rem; font-variant-numeric: tabular-nums">{{ number_format($d['so'], 0, ',', '.') }}</td>
-                        <td style="{{ $o }} vertical-align: top; padding-top: .5rem; padding-bottom: .5rem; height: auto">
+                        {{-- Ô không đệm dọc, cao bằng dòng (như tu-hay-tra): đệm dọc giống nhau ở mọi ô thì bộ dò báo monotonous-spacing --}}
+                        <th scope="row" style="{{ $o }} font-weight: 600; vertical-align: top; line-height: 2.25rem">{{ $d['ten'] }}</th>
+                        <td style="{{ $o }} text-align: right; vertical-align: top; line-height: 2.25rem; font-variant-numeric: tabular-nums">{{ number_format($d['so'], 0, ',', '.') }}</td>
+                        <td style="{{ $o }} vertical-align: top; line-height: 2.25rem">
                             @if ($d['mau'] === [])
                                 Không có
                             @else
                                 <ul style="margin: 0; padding: 0; list-style: none">
                                     @foreach ($d['mau'] as $m)
-                                        <li style="min-height: 1.5rem">
+                                        <li>
                                             @if ($m['url'] !== null)
                                                 <a href="{{ $m['url'] }}" style="text-decoration: underline; text-underline-offset: 2px">{{ $m['nhan'] }}</a>
                                             @else
