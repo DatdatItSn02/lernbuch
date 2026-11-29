@@ -541,6 +541,7 @@ dat	pest	-	tests/Feature/NgonNguTest.php	trang app học đặt <html lang> theo
 dat	pest	-	tests/Feature/NgonNguTest.php	chọn ngôn ngữ chưa có bản dịch (tiếng Anh khi G1 chỉ có tiếng Việt): trang, API và email đều tiếng Việt
 dat	pest	-	tests/Feature/NgonNguTest.php	ngôn ngữ đã bật nhưng còn thiếu bản dịch: chữ thiếu hiện tiếng Việt, không bao giờ hiện mã khoá
 dat	pest	-	tests/Feature/NgonNguTest.php	bài ngữ pháp và bộ bài tập có ngôn ngữ giải thích, mặc định tiếng Việt; cùng slug được có bản giải thích khác
+dat	pest	-	tests/Feature/NgonNguTest.php	thông báo AI và chấm phát âm ở ngôn ngữ thiếu bản dịch: hiện tiếng Việt, không hiện mã khoá
 dat	pest	-	tests/Feature/NguPhapDaDocTest.php	đánh dấu, đánh dấu lần hai giữ read_at cũ, bỏ đánh dấu
 dat	pest	-	tests/Feature/NguPhapDaDocTest.php	người A không thấy dấu của người B
 dat	pest	-	tests/Feature/NguPhapDaDocTest.php	bài không có, bài nháp: 404; read không phải boolean: 422
@@ -801,4 +802,6 @@ dat	pest	-	tests/Feature/XemThuTest.php	bật: giới hạn số lần gọi API
 dat	pest	-	tests/Feature/XemThuTest.php	bật: tài khoản khách bị khoá thì app học đóng lại, không chuyển trang vòng quanh
 dat	pest	-	tests/Feature/XemThuTest.php	bật rồi tắt: người chưa đăng nhập lại phải đăng nhập, tài khoản khách còn đó nhưng không đăng nhập được
 dat	pest	-	tests/Feature/XemThuTest.php	bật: tài khoản khách chung không bao giờ dùng AI, không khai ngày sinh, không đồng ý thay ai được
+dat	pest	-	tests/Feature/HieuNangAiTest.php	nhật ký AI 100.000 dòng: chặng 1 đến 5 p95 dưới 50 ms, trả từ cache p95 dưới 200 ms
+dat	pest	-	tests/Feature/HieuNangAiTest.php	10.000 lượt AI và 3.000 mục cache: database tăng dưới 30 MB
 dat	pest	-	tests/Feature/HieuNangHocTest.php	dữ liệu cỡ thật: tạo phiên p95 dưới 150 ms, các API học và nội dung p95 dưới 200 ms
