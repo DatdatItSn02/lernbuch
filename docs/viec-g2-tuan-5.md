@@ -174,17 +174,17 @@ Làm theo thứ tự. Mỗi đợt một lần đẩy. Trong lúc CI chạy thì
 
 ### Đợt 1: deploy và MySQL
 
-- [ ] **T1. Deploy chịu được máy chủ chậm.** 1.2.
-- [ ] **T2. Test xanh trên MySQL.** 1.3 (sửa 11 test trước, chạy `nightly` sau khi đẩy).
+- [x] **T1. Deploy chịu được máy chủ chậm.** 1.2.
+- [x] **T2. Test xanh trên MySQL.** 1.3 (sửa 11 test trước, chạy `nightly` sau khi đẩy).
 - [ ] **Đẩy đợt 1.** CI xanh, `nightly` MySQL xanh, rồi `windows` một lần.
 - [ ] **Điểm dừng.** Báo người dùng tối đa 4 dòng (đã sửa gì, CI, MySQL, Windows) và hỏi một câu: có đưa `work/g2-tuan5` lên `main` để deploy tuần 4 kèm bản sửa này không. Được đồng ý thì đẩy `main`, theo dõi job deploy bằng `gh run view`, đọc trong log: `Xoá bản dở:`, `Đã sao lưu:` hoặc `Không có migration mới` hoặc `✘ Máy chủ không có mariadb-dump hay mysqldump`, `Xong:`, `/up trả 200`, ba dòng dung lượng. Sao lưu báo thiếu công cụ thì deploy tự dừng: báo người dùng, không sửa cho qua. Không được đồng ý thì làm tiếp đợt 2; lần đồng ý này không dùng cho commit sau.
 
 ### Đợt 2: mục 19 đến 22
 
-- [ ] **T3. Sửa 42 lỗi Impeccable.** Bảng 1.4a.
-- [ ] **T4. Bàn phím và trình đọc màn hình.** 1.4b, 1.4c.
-- [ ] **T5. Hiệu năng, dung lượng, gói tải riêng.** 1.5, 1.6. Chạy `python3 -m unittest tools/ci/test_kiem_goi.py` ở máy này.
-- [ ] **T6. Đa ngôn ngữ.** 1.7.
+- [x] **T3. Sửa 42 lỗi Impeccable.** Bảng 1.4a.
+- [x] **T4. Bàn phím và trình đọc màn hình.** 1.4b, 1.4c.
+- [x] **T5. Hiệu năng, dung lượng, gói tải riêng.** 1.5, 1.6. Chạy `python3 -m unittest tools/ci/test_kiem_goi.py` ở máy này.
+- [x] **T6. Đa ngôn ngữ.** 1.7.
 - [ ] **Đẩy đợt 2**, thông điệp có `[anh]` (cần DOM mới cho Impeccable). CI xanh rồi:
   - `rm -rf /tmp/ci-results && git clone -q --depth 1 -b ci-results https://github.com/DatdatItSn02/lernbuch.git /tmp/ci-results`
   - `python3 tools/tu-kiem/chay_impeccable.py --dom /tmp/ci-results/ket-qua/web/dom --impeccable /root/.claude/skills/impeccable/scripts/impeccable --out docs/impeccable-g2.json` (mã 0: hết lỗi; mã 2: còn, sửa tiếp rồi đẩy `[anh]` lần nữa). Ghi mục 19 vào `docs/tu-kiem-g2-tay.json`.

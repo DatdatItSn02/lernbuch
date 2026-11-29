@@ -2,7 +2,9 @@
 
 use App\Models\User;
 use App\Notifications\XacMinhEmail;
+use App\Support\LoiApi;
 use App\Support\NgonNgu;
+use Database\Seeders\NoiDungThuSeeder;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
@@ -59,4 +61,26 @@ it('bài ngữ pháp và bộ bài tập có ngôn ngữ giải thích, mặc đ
 
     DB::table('exercise_sets')->insert(['lang' => 'de', 'slug' => 'so-nhieu-1', 'title' => 'Số nhiều 1', 'section' => 'plural', 'created_at' => $bay]);
     expect(DB::table('exercise_sets')->value('base_lang'))->toBe('vi');
+});
+
+it('thông báo AI và chấm phát âm ở ngôn ngữ thiếu bản dịch: hiện tiếng Việt, không hiện mã khoá', function () {
+    config(['app.ngon_ngu_giao_dien' => ['vi', 'en']]);
+    $chuViet = require lang_path('vi/api.php');
+    $ma = array_values(array_filter(array_keys($chuViet), fn (string $k) => str_starts_with($k, 'ai_') || str_starts_with($k, 'phat_am_')));
+    expect(count($ma))->toBeGreaterThan(20);
+
+    App::setLocale('en');
+    foreach ($ma as $k) {
+        $message = LoiApi::json($k, 400)->getData(true)['message'];
+        expect($message)->toBe($chuViet[$k], $k)->not->toBe("api.{$k}");
+    }
+
+    // Một lượt thật qua API: AI tắt, người học chọn tiếng Anh
+    $this->seed();
+    (new NoiDungThuSeeder)->tao();
+    batAi(['enabled' => false]);
+    $this->actingAs(nguoiHocAi(['ui_locale' => 'en']));
+    giaiThich(theMau('das Brötchen'))->assertStatus(503)
+        ->assertJsonPath('code', 'ai_tam_tat')
+        ->assertJsonPath('message', 'AI đang tạm tắt. Phần học vẫn dùng bình thường.');
 });

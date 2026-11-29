@@ -18,6 +18,7 @@ step "ESLint" npm run --silent lint
 mkdir -p ket-qua-tho ket-qua
 step "Vitest" npm run --silent test -- --reporter=default --reporter=json --outputFile.json=ket-qua-tho/vitest.json
 step "Build Vite (app học, trang chào, theme quản trị)" npm run --silent build
+step "Mã Hỏi AI nằm trong gói tải riêng (manifest của Vite)" python3 tools/ci/kiem_goi.py
 step "Tương phản màu WCAG AA (palette_check.py trên tokens.css)" python3 design/palette_check.py
 step "Test palette_check (cả trường hợp lỗi)" python3 -m unittest design/test_palette_check.py
 step "Test sinh icon app (cả trường hợp lỗi)" bash -c "python3 -m pip install -q --user pillow fonttools brotli 2>/dev/null || python3 -m pip install -q --user --break-system-packages pillow fonttools brotli; python3 -m unittest design/test_icons.py"

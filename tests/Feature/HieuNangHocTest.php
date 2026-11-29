@@ -171,29 +171,6 @@ function dungLuyenTapLon(int $userId): array
     return ['bai' => 'bai-7', 'cau' => array_slice($cauId, 4000, 15)];
 }
 
-/**
- * Gọi 3 lần chạy nóng (nạp route, cấu hình, bộ đệm của database) rồi đo $lan lần.
- *
- * @param  callable(int): mixed  $goi  nhận số thứ tự lần gọi (lần chạy nóng là số âm)
- * @return array{p50: float, p95: float, max: float} mili giây
- */
-function doThoiGian(callable $goi, int $lan = 20): array
-{
-    for ($i = -3; $i < 0; $i++) {
-        $goi($i);
-    }
-
-    $ms = [];
-    for ($i = 0; $i < $lan; $i++) {
-        $bat = hrtime(true);
-        $goi($i);
-        $ms[] = (hrtime(true) - $bat) / 1e6;
-    }
-    sort($ms);
-
-    return ['p50' => round($ms[intdiv($lan, 2)], 1), 'p95' => round($ms[(int) ceil($lan * 0.95) - 1], 1), 'max' => round($ms[$lan - 1], 1)];
-}
-
 it('dữ liệu cỡ thật: tạo phiên p95 dưới 150 ms, các API học và nội dung p95 dưới 200 ms', function () {
     $this->seed();
     $this->travelTo(CarbonImmutable::parse('2026-11-27 09:00:00', 'Asia/Ho_Chi_Minh'));

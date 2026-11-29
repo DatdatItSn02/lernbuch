@@ -257,3 +257,28 @@ function demBangNoiDung(): array
 {
     return array_combine(BANG_NOI_DUNG, array_map(fn ($b) => DB::table($b)->count(), BANG_NOI_DUNG));
 }
+
+// Đo thời gian cho các bài hiệu năng (nhóm hieu-nang: HieuNangHocTest, HieuNangAiTest).
+
+/**
+ * Gọi 3 lần chạy nóng (nạp route, cấu hình, bộ đệm của database) rồi đo $lan lần.
+ *
+ * @param  callable(int): mixed  $goi  nhận số thứ tự lần gọi (lần chạy nóng là số âm)
+ * @return array{p50: float, p95: float, max: float} mili giây
+ */
+function doThoiGian(callable $goi, int $lan = 20): array
+{
+    for ($i = -3; $i < 0; $i++) {
+        $goi($i);
+    }
+
+    $ms = [];
+    for ($i = 0; $i < $lan; $i++) {
+        $bat = hrtime(true);
+        $goi($i);
+        $ms[] = (hrtime(true) - $bat) / 1e6;
+    }
+    sort($ms);
+
+    return ['p50' => round($ms[intdiv($lan, 2)], 1), 'p95' => round($ms[(int) ceil($lan * 0.95) - 1], 1), 'max' => round($ms[$lan - 1], 1)];
+}
