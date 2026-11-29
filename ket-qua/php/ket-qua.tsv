@@ -456,6 +456,16 @@ dat	pest	-	tests/Feature/CreateAdminCommandTest.php	tạo tài khoản quản tr
 dat	pest	-	tests/Feature/CreateAdminCommandTest.php	đã nạp seed.sql thì gán đúng vai trò có sẵn, không tạo vai trò trùng
 dat	pest	-	tests/Feature/CreateAdminCommandTest.php	từ chối email đã có, kể cả khác hoa thường
 dat	pest	-	tests/Feature/CreateAdminCommandTest.php	từ chối mật khẩu ngắn hơn 12 ký tự
+dat	pest	-	tests/Feature/DienGoiLenhTest.php	chạy thử: in số sẽ điền, đã có, không có trong database; không ghi gì vào bảng nào
+dat	pest	-	tests/Feature/DienGoiLenhTest.php	--ghi: điền đúng ô trống, ghi nhật ký; chạy lại lần hai điền 0 dòng; cột khác và tiến độ người học không đổi
+dat	pest	-	tests/Feature/DienGoiLenhTest.php	không đè chỗ người biên tập đã sửa: bài đã có tên Việt giữ nguyên cả vai trò, bộ đã có cỡ phiên giữ nguyên
+hong	pest	-	tests/Feature/DienGoiLenhTest.php	file hỏng: mã 1, báo lý do, không ghi gì with data set "dataset "không có file""
+hong	pest	-	tests/Feature/DienGoiLenhTest.php	file hỏng: mã 1, báo lý do, không ghi gì with data set "dataset "không phải JSON""
+hong	pest	-	tests/Feature/DienGoiLenhTest.php	file hỏng: mã 1, báo lý do, không ghi gì with data set "dataset "khoá lạ ở gốc""
+hong	pest	-	tests/Feature/DienGoiLenhTest.php	file hỏng: mã 1, báo lý do, không ghi gì with data set "dataset "vai trò lạ""
+hong	pest	-	tests/Feature/DienGoiLenhTest.php	file hỏng: mã 1, báo lý do, không ghi gì with data set "dataset "cỡ phiên 31""
+hong	pest	-	tests/Feature/DienGoiLenhTest.php	file hỏng: mã 1, báo lý do, không ghi gì with data set "dataset "cỡ phiên 4""
+dat	pest	-	tests/Feature/DienGoiLenhTest.php	file thật của gói: đọc được, đúng các con số đã ghi trong danh sách việc; chạy thử trên dữ liệu thử không lỗi
 dat	pest	-	tests/Feature/DungLuongTest.php	in dung lượng database và số bảng, rồi số nội dung đã xuất bản, theo dạng deploy ghi lại
 dat	pest	-	tests/Feature/DungLuongTest.php	không đo được database thì báo lỗi mà không lộ chi tiết kết nối
 dat	pest	-	tests/Feature/HangDoiTest.php	lịch có việc ghi nhịp chạy mỗi phút
