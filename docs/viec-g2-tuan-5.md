@@ -191,7 +191,7 @@ Làm theo thứ tự. Mỗi đợt một lần đẩy. Trong lúc CI chạy thì
 
 ### Đợt 3: tự kiểm, báo cáo
 
-- [ ] **T7. `tu_kiem_g2.py` và test.** 1.8. Chạy `python3 -m unittest tools/tu-kiem/test_tu_kiem_g2.py tools/tu-kiem/test_tu_kiem_g1.py` ở máy này.
+- [x] **T7. `tu_kiem_g2.py` và test.** 1.8. Chạy `python3 -m unittest tools/tu-kiem/test_tu_kiem_g2.py tools/tu-kiem/test_tu_kiem_g1.py` ở máy này.
 - [ ] **T8. Model thật, một lần mỗi workflow.** `gh workflow run ai-thu.yml --ref work/g2-tuan5` và `gh workflow run phat-am-thu.yml --ref work/g2-tuan5`. Có kết quả thì đọc `ai-thu/ket-qua.md`, `phat-am-thu/ket-qua.md` trên `ci-results`; vẫn "Chưa có … KEY" thì ghi đang chờ khoá. Không chạy lại, không đẩy nhánh `ai/thu`.
 - [ ] **T9. Chấm 22 mục.** Sau lần CI cuối: clone lại `ci-results`, `python3 tools/tu-kiem/tu_kiem_g2.py --ci /tmp/ci-results --tay docs/tu-kiem-g2-tay.json --out docs/tu-kiem-g2.json`. Mục "chưa đạt" mà sửa được trong phạm vi tuần này thì sửa; còn lại ghi nguyên.
 - [ ] **T10. Báo cáo, hướng dẫn AI, README, ảnh, zip.** 1.10. Thêm bảng "Có thêm từ tuần 5" vào mục 4 và bẫy mới vào mục 5 của `docs/huong-dan-lam-viec.md`.

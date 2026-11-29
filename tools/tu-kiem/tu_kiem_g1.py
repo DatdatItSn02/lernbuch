@@ -314,11 +314,16 @@ def muc_tro_nang(kq, logs, tay):
                 gop(ds, them), ev, '' if e and 'loi_impeccable' in e else 'Còn kết quả bộ dò Impeccable (ghi vào file --tay).')
 
 
+def bang_p95(php):
+    """Bảng đo của các bài hiệu năng in trong log php: [(tên, p50, p95)] (chuỗi số như in ra)."""
+    return re.findall(r'^\s+(\S.*?)\s+p50\s+([\d.]+) ms\s+p95\s+([\d.]+) ms', php.text, re.M) if php else []
+
+
 def muc_hieu_nang(kq, logs):
     """17. Test đạt, và bảng p95 in trong log php: tạo phiên dưới 150 ms, API khác dưới 200 ms."""
     php = logs.get('ci-php')
     ds = [bang_chung(kq, 'pest', PEST_HIEU_NANG)]
-    bang = re.findall(r'^\s+(\S.*?)\s+p50\s+([\d.]+) ms\s+p95\s+([\d.]+) ms', php.text, re.M) if php else []
+    bang = bang_p95(php)
     ev, them = [m for _, m in ds], []
     phien = [float(p95) for ten, _, p95 in bang if ten.startswith('POST hoc/phien')]
     khac = [float(p95) for ten, _, p95 in bang if not ten.startswith('POST hoc/phien')]
@@ -330,22 +335,21 @@ def muc_hieu_nang(kq, logs):
     return item(17, 'hiệu năng', '11.882 thẻ, 5.000 dòng tiến độ: tạo phiên dưới 150 ms, API p95 dưới 200 ms', gop(ds, them), ev)
 
 
-def muc_dung_luong(logs_may_chu):
-    """18. Thư mục nhà (log mới nhất có số này: deploy hay audio) cộng database (log deploy mới nhất)."""
-    ten, dat_khi = 'dung lượng', 'dưới 60% của 1 GB sau khi nhập và tạo audio'
+def muc_dung_luong(logs_may_chu, so=18, ten='dung lượng', dat_khi='dưới 60% của 1 GB sau khi nhập và tạo audio'):
+    """18. Thư mục nhà (log mới nhất có số này: deploy hay audio) cộng database (log deploy mới nhất). G2 dùng lại (mục 21)."""
     nha = next((l for l in reversed(logs_may_chu) if l.nha_mb is not None), None)
     db = next((l for l in reversed(logs_may_chu) if l.db_mb is not None), None)
     if not nha:
-        return item(18, ten, dat_khi, CHUA_CHAY, [], 'Chưa có log máy chủ ghi dung lượng.')
+        return item(so, ten, dat_khi, CHUA_CHAY, [], 'Chưa có log máy chủ ghi dung lượng.')
     dung = nha.nha_mb + (db.db_mb if db else 0)
     ev = [f'thư mục nhà {nha.nha_mb:.0f} MB ({nha.name}, run {nha.run})' + (f', trong đó audio {nha.audio_mb:.0f} MB' if nha.audio_mb else ''),
           f'database {db.db_mb:.1f} MB ({db.name}, run {db.run})' if db else 'database: chưa đo',
           f'tổng {dung:.0f} MB = {dung / GB:.0%} của 1 GB']
     if dung / GB >= 0.6:
-        return item(18, ten, dat_khi, CHUA_DAT, ev, f'Vượt mức: {dung / GB:.0%} (cần dưới 60%).')
+        return item(so, ten, dat_khi, CHUA_DAT, ev, f'Vượt mức: {dung / GB:.0%} (cần dưới 60%).')
     if not db or int(db.run or 0) < int(nha.run or 0):
-        return item(18, ten, dat_khi, MOT_PHAN, ev, 'Database đo trước lần đổi dung lượng gần nhất: lần deploy tới đo lại cả hai.')
-    return item(18, ten, dat_khi, DAT, ev)
+        return item(so, ten, dat_khi, MOT_PHAN, ev, 'Database đo trước lần đổi dung lượng gần nhất: lần deploy tới đo lại cả hai.')
+    return item(so, ten, dat_khi, DAT, ev)
 
 
 def check(kq, logs, logs_may_chu, tay):

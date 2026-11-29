@@ -1,7 +1,6 @@
 <?php
 
 use App\Models\AiPrompt;
-use App\Models\User;
 use App\Support\Ai\BoNhoAi;
 use App\Support\Ai\CaiDatAi;
 use App\Support\Ai\HanMucAi;
