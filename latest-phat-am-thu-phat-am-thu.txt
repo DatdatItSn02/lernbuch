@@ -1,5 +1,5 @@
 workflow: phat-am-thu  job: phat-am-thu  status: failure
-commit: 04db0b30403891eebe7eedef784bd893ab69c306  ref: phat-am/thu  run: 46185837068
+commit: cab4be69ce0db896cbdd2081d4278b8d2db724fd  ref: work/g2-tuan5  run: 46206891467
 
 ✘ Chưa có AZURE_SPEECH_KEY
 
@@ -459,11 +459,11 @@ Service restarts being deferred:
 No containers need to be restarted.
 
 User sessions running outdated binaries:
- runner @ user manager: (sd-pam)[1217]
+ runner @ user manager: (sd-pam)[1194]
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
 ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
-[0;93m2026-11-28 20:20:37.584594884 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-11-29 00:33:17.563782096 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
 · dung-cau dung-cau.wav
 · dung-tu dung-tu.wav
 · sai-tu sai-tu.wav
@@ -472,12 +472,12 @@ ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
 · on on.wav
 · khong-mau khong-mau.wav
 · dai dai.wav
-bo-tu.wav 1.451250s
+bo-tu.wav 1.137813s
 dai.wav 11.343000s
-dung-cau.wav 1.938875s
-dung-tu.wav 1.137813s
+dung-cau.wav 1.962125s
+dung-tu.wav 1.091375s
 im-lang.wav 3.000000s
-khong-mau.wav 2.705125s
+khong-mau.wav 2.914125s
 on.wav 3.000000s
-sai-tu.wav 1.834438s
+sai-tu.wav 1.799563s
 ✘ Chưa có AZURE_SPEECH_KEY
