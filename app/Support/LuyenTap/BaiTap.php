@@ -7,6 +7,7 @@ use App\Support\Hoc\LapLich;
 use App\Support\NoiDung;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Database\Query\JoinClause;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use stdClass;
@@ -65,19 +66,46 @@ final class BaiTap
 
     private static function locBo(Builder $q): Builder
     {
+        // Bộ chỉ dành cho người học qua một tiếng (vd dịch Việt → Đức) thì ẩn với người dùng giao diện tiếng khác
         return $q->where('exercise_sets.lang', NoiDung::LANG)->where('exercise_sets.base_lang', self::BASE_LANG)
-            ->where('exercise_sets.status', 'published')->whereNull('exercise_sets.deleted_at');
+            ->where('exercise_sets.status', 'published')->whereNull('exercise_sets.deleted_at')
+            ->where(fn (Builder $w) => $w->whereNull('exercise_sets.needs_base_lang')->orWhere('exercise_sets.needs_base_lang', App::getLocale()));
+    }
+
+    /**
+     * Chương có bài chính hay bài giao tiếp đang xuất bản mà không bộ bài nào (người học thấy được) gắn vào bài của chương.
+     *
+     * @return list<array{code: string, level: string|null, no: int, name: string, lessons: int}>
+     */
+    public static function chuongChuaCoBo(): array
+    {
+        $coBo = self::cacBo()->whereNotNull('grammar_lesson_id')->pluck('grammar_lesson_id')->map(fn ($x) => (int) $x)->all();
+        $theoChuong = NguPhap::cacBai()->whereNotNull('chapter_id')->whereIn('role', ['core', 'functional'])
+            ->get(['id', 'chapter_id'])->groupBy('chapter_id');
+        $ra = [];
+
+        foreach (NguPhap::cacChuong() as $c) {
+            $bai = $theoChuong[$c['id']] ?? null;
+
+            if ($bai === null || $bai->contains(fn ($b) => in_array((int) $b->id, $coBo, true))) {
+                continue;
+            }
+
+            $ra[] = ['code' => $c['code'], 'level' => $c['level'], 'no' => $c['no'], 'name' => $c['name'], 'lessons' => $bai->count()];
+        }
+
+        return $ra;
     }
 
     /**
      * Các bộ bài kèm tiến độ của người học (số câu, đã thuộc, đang sai), bài ngữ pháp và chương mà bộ gắn vào.
      *
-     * @return array{sets: list<array<string, mixed>>, lessons: list<array<string, mixed>>, chapters: list<array<string, mixed>>}
+     * @return array{sets: list<array<string, mixed>>, lessons: list<array<string, mixed>>, chapters: list<array<string, mixed>>, empty_chapters: list<array<string, mixed>>}
      */
     public static function danhSach(User $user): array
     {
         $bo = self::cacBo()->orderBy('sort')->orderBy('id')
-            ->get(['id', 'slug', 'title', 'section', 'level', 'grammar_lesson_id', 'description', 'group_name']);
+            ->get(['id', 'slug', 'title', 'title_en', 'section', 'level', 'grammar_lesson_id', 'description', 'group_name', 'group_name_en', 'session_size']);
         $cot = 'exercises.set_id, COUNT(*) AS n, SUM(CASE WHEN s.correct_streak >= ? THEN 1 ELSE 0 END) AS done, '
             .'SUM(CASE WHEN s.exercise_id IS NOT NULL AND s.correct_streak = 0 THEN 1 ELSE 0 END) AS weak';
         $dem = self::cacCau()
@@ -103,15 +131,16 @@ final class BaiTap
             $baiCua = $b->grammar_lesson_id !== null ? ($bai[$b->grammar_lesson_id] ?? null) : null;
             $sets[] = [
                 'slug' => (string) $b->slug,
-                'title' => (string) $b->title,
+                'title' => NoiDung::tenTheoNgonNgu($b->title, $b->title_en),
                 'section' => (string) $b->section,
                 'level' => NoiDung::CAP[(int) $b->level] ?? null,
                 'lesson' => $baiCua !== null ? (string) $baiCua->slug : null,
-                'group' => $b->group_name !== null ? (string) $b->group_name : null,
+                'group' => $b->group_name !== null ? NoiDung::tenTheoNgonNgu($b->group_name, $b->group_name_en) : null,
                 'note' => $b->description !== null ? (string) $b->description : null,
                 'count' => (int) $d->n,
                 'done' => (int) $d->done,
                 'weak' => (int) $d->weak,
+                'session' => $b->session_size !== null ? (int) $b->session_size : null,
             ];
         }
 
@@ -130,6 +159,7 @@ final class BaiTap
             'sets' => $sets,
             'lessons' => $lessons,
             'chapters' => array_map(fn (array $c) => array_diff_key($c, ['id' => 0]), $chuong),
+            'empty_chapters' => self::chuongChuaCoBo(),
         ];
     }
 

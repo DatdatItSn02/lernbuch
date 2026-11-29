@@ -1,7 +1,7 @@
 // Chữ trong bài ngữ pháp theo Lernbuch (exercises.js: rich, sentences, lines, split, cleanH2): tách câu dài thành dòng,
 // tô đậm điều cần nhớ (thuật ngữ, chữ trong ngoặc kép, chữ viết hoa hết), tách dòng nhiều thứ tiếng (EN · 中 · VI).
 import { api } from './api';
-import type { Nghia } from './baiTap';
+import type { Nghia, TenBai } from './baiTap';
 import { fold } from './luyen';
 
 const CJK = /[\u3000-\u9fff\uff00-\uffef]/;
@@ -111,6 +111,20 @@ export function tachTenBai(ten: string): { duc: string; viet: string | null } {
     const [duc, ...con] = ten.split('  ·  ');
     return { duc, viet: con.length > 0 ? con.join('  ·  ') : null };
 }
+
+/**
+ * Tên hiện của bài: có title_de thì dòng chính là tên Đức (duc = true), dòng phụ là tên theo tiếng giao diện;
+ * không có thì dòng chính là title_local, rồi tới title (title cũ "Đức  ·  Việt" vẫn tách như trước).
+ */
+export function tenBai(b: TenBai & { title: string }): { chinh: string; duc: boolean; phu: string | null } {
+    if (b.title_de) return { chinh: b.title_de, duc: true, phu: b.title_local ?? null };
+    if (b.title_local) return { chinh: b.title_local, duc: false, phu: null };
+    const ten = tachTenBai(b.title);
+    return ten.viet ? { chinh: ten.duc, duc: true, phu: ten.viet } : { chinh: b.title, duc: false, phu: null };
+}
+
+/** Chữ để tìm bài: khớp cả tên Đức và tên theo tiếng giao diện. */
+export const chuTimBai = (b: TenBai & { title: string }) => [b.title, b.title_de, b.title_local].filter(Boolean).join(' ');
 
 /** Đánh dấu (hoặc bỏ) bài ngữ pháp đã đọc. */
 export const danhDauDaDoc = (slug: string, read: boolean) => api.sua<{ data: { read: boolean } }>(`/ngu-phap/${encodeURIComponent(slug)}/da-doc`, { read });

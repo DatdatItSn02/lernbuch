@@ -8,7 +8,7 @@ import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { coTabAi } from '../../lib/ai';
 import { XU } from '../../lib/hoc';
-import { XU_CAU, XU_DONG_TU, docCachCham, ghiCachCham, type BoBai, type CachCham, type DanhSachBaiTap } from '../../lib/baiTap';
+import { XU_CAU, XU_DONG_TU, docCachCham, ghiCachCham, type BoBai, type CachCham, type Chuong, type DanhSachBaiTap } from '../../lib/baiTap';
 import { tachTenBai } from '../../lib/nguPhap';
 import { docCap, tenCap, truyVan } from '../../lib/noiDung';
 import { useApi } from '../../lib/useApi';
@@ -16,6 +16,8 @@ import { useTitle } from '../../lib/useTitle';
 import { useTaiKhoan } from '../../state/taiKhoan';
 import { so, t } from '../../i18n';
 import { LOP_CHIP, LocCap, NutLink, ThanhNho } from './chung';
+
+const tenChuong = (c: Chuong) => (c.no === 9 ? c.name : t('nguPhap.chuong', { so: c.no, ten: c.name }));
 
 type BaiCua = DanhSachBaiTap['lessons'][number];
 
@@ -26,14 +28,41 @@ function duongBo(s: BoBai, cham: CachCham, ve: string): string {
     return `/bai-tap/lam${truyVan(s.group ? { bo: s.slug, n: s.count, 'thu-tu': 1, cham: cham === 'sheet' ? 'phieu' : null, ve } : { bo: s.slug, n: 20, ve })}`;
 }
 
+/** Phiên ngắn của bộ dài: n = cỡ phiên, không theo thứ tự (máy chủ lấy câu đang sai trước, rồi câu chưa làm). */
+const duongPhien = (s: BoBai, n: number, ve: string) => `/bai-tap/lam${truyVan({ bo: s.slug, n, ve })}`;
+
 function DongBo({ s, cham, ve }: { s: BoBai; cham: CachCham; ve: string }) {
+    const tienDo = (
+        <>
+            <ThanhNho done={s.done} n={s.count} nhan={t('baiTap.tienDoBo', { done: so(s.done), n: so(s.count) })} />
+            <span className="w-14 shrink-0 text-right text-label text-ink-2 tabular-nums">{`${so(s.done)}/${so(s.count)}`}</span>
+            {s.weak > 0 && <span className="shrink-0 rounded-sm bg-danger-tint px-1.5 text-label font-semibold text-danger">{t('baiTap.sai', { n: so(s.weak) })}</span>}
+        </>
+    );
+    const phien = s.session ?? 0;
+    if (phien > 0 && s.count > phien) {
+        return (
+            <li className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1 py-1.5">
+                <span className="min-w-0 flex-1 break-words">{s.title}</span>
+                {tienDo}
+                <span className="flex shrink-0 gap-2">
+                    <Link to={duongPhien(s, phien, ve)} className={LOP_CHIP(true)}>
+                        <span>{t('baiTap.luyenPhien', { n: so(phien) })}</span>
+                        <span className="sr-only">{`: ${s.title}`}</span>
+                    </Link>
+                    <Link to={duongBo(s, cham, ve)} className={LOP_CHIP(false)}>
+                        <span>{t('baiTap.caBo', { n: so(s.count) })}</span>
+                        <span className="sr-only">{`: ${s.title}`}</span>
+                    </Link>
+                </span>
+            </li>
+        );
+    }
     return (
         <li>
             <Link to={duongBo(s, cham, ve)} className="flex min-h-11 items-center gap-3 py-1.5 hover:underline hover:underline-offset-2">
                 <span className="min-w-0 flex-1 break-words">{s.title}</span>
-                <ThanhNho done={s.done} n={s.count} nhan={t('baiTap.tienDoBo', { done: so(s.done), n: so(s.count) })} />
-                <span className="w-14 shrink-0 text-right text-label text-ink-2 tabular-nums">{`${so(s.done)}/${so(s.count)}`}</span>
-                {s.weak > 0 && <span className="shrink-0 rounded-sm bg-danger-tint px-1.5 text-label font-semibold text-danger">{t('baiTap.sai', { n: so(s.weak) })}</span>}
+                {tienDo}
             </Link>
         </li>
     );
@@ -144,11 +173,19 @@ function TheoCap({ d, capChon, cham }: { d: DanhSachBaiTap; capChon: number[]; c
             cacChuong.set(ma, cacBai);
             theoCap.set(cap, cacChuong);
         }
+        // Chương có bài mà chưa có bộ nào: hiện đúng chỗ theo thứ tự chương, không bấm được
+        const trong = (d.empty_chapters ?? []).filter((c) => c.level !== null && (tenChon.length === 0 || tenChon.includes(c.level)));
+        for (const c of trong) if (c.level !== null && !theoCap.has(c.level)) theoCap.set(c.level, new Map());
         return [...theoCap].sort((a, b) => a[0].localeCompare(b[0])).map(([cap, cacChuong]) => ({
             cap,
-            chuong: [...cacChuong]
-                .map(([ma, cacBai]) => ({ c: ma ? chuong.get(ma) : undefined, bai: [...cacBai.values()].sort((a, b) => (a.bai?.slug ?? '').localeCompare(b.bai?.slug ?? '')) }))
-                .sort((a, b) => (a.c?.no ?? 99) - (b.c?.no ?? 99)),
+            chuong: [
+                ...[...cacChuong].map(([ma, cacBai]) => ({
+                    c: ma ? chuong.get(ma) : undefined,
+                    bai: [...cacBai.values()].sort((a, b) => (a.bai?.slug ?? '').localeCompare(b.bai?.slug ?? '')),
+                    trong: false,
+                })),
+                ...trong.filter((c) => c.level === cap && !cacChuong.has(c.code)).map((c) => ({ c, bai: [] as { bai: BaiCua | null; ds: BoBai[] }[], trong: true })),
+            ].sort((a, b) => (a.c?.no ?? 99) - (b.c?.no ?? 99)),
         }));
     }, [d, capChon]);
 
@@ -163,12 +200,19 @@ function TheoCap({ d, capChon, cham }: { d: DanhSachBaiTap; capChon: number[]; c
                             <span className="text-title font-extrabold">{cap}</span>
                             <span className="text-label text-ink-2 tabular-nums">{t('baiTap.soBaiCau', { n: so(ds.length), cau: so(tong(ds).n) })}</span>
                         </h2>
-                        {chuong.map(({ c, bai }) => {
+                        {chuong.map(({ c, bai, trong }) => {
+                            if (trong && c)
+                                return (
+                                    <div key={c.code} className="flex min-h-12 flex-wrap items-center gap-x-3 gap-y-1 border-b border-line py-2 pl-6 text-ink-2">
+                                        <span className="min-w-0 flex-1 font-semibold">{tenChuong(c)}</span>
+                                        <span className="text-label">{t('baiTap.dangSoan')}</span>
+                                    </div>
+                                );
                             const cua = bai.flatMap((b) => b.ds);
                             return (
                                 <MucMo
                                     key={c?.code ?? 'tong-hop'}
-                                    tieuDe={c ? (c.no === 9 ? c.name : t('nguPhap.chuong', { so: c.no, ten: c.name })) : t('baiTap.tongHop')}
+                                    tieuDe={c ? tenChuong(c) : t('baiTap.tongHop')}
                                     phu={t('baiTap.soBaiCau', { n: so(cua.length), cau: so(tong(cua).n) })}
                                     ds={cua}
                                 >

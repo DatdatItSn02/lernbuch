@@ -29,7 +29,7 @@ afterEach(async () => {
 });
 
 describe('Ngữ pháp', () => {
-    it('danh sách theo cấp và chương; chương 9 chỉ có tên; giáo trình gốc và chuyên đề riêng; số câu bài tập', async () => {
+    it('danh sách theo cấp và chương; chương 9 chỉ có tên; bài không chương ở phần Tra cứu, chuyên đề riêng; số câu bài tập', async () => {
         giaApi({ 'GET /api/v1/ngu-phap': () => ({ json: { data: DS_NGU_PHAP } }) });
         renderApp('/ngu-phap');
 
@@ -37,7 +37,8 @@ describe('Ngữ pháp', () => {
         expect(screen.getByRole('heading', { level: 2, name: /A1/ }).textContent).toBe('A13 điểm ngữ pháp');
         expect(screen.getByText('1. Danh từ & mạo từ')).toBeTruthy();
         expect(screen.getByText('Bổ trợ: phát âm, số, giờ')).toBeTruthy();
-        expect(screen.getByText('Giáo trình gốc (tham khảo)')).toBeTruthy();
+        expect(screen.queryByText('Giáo trình gốc (tham khảo)')).toBeNull();
+        expect(within(screen.getByRole('region', { name: 'Tra cứu và ôn tổng hợp' })).getByRole('link', { name: /Nền tảng/ }).getAttribute('href')).toBe('/ngu-phap/a1-1');
         expect(screen.getByRole('heading', { level: 2, name: 'Chuyên đề' })).toBeTruthy();
         expect(lienKet(/Genus: der, die, das/)).toBe('/ngu-phap/g-A1-22');
         expect(screen.getByRole('link', { name: /Genus: der, die, das/ }).textContent).toContain('7 câu');

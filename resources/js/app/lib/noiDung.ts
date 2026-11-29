@@ -52,6 +52,8 @@ export type TrangChuDe = {
         /** Tiến độ của người học trong chủ đề: đến hạn hôm nay, chưa học, số thẻ theo 6 mức. */
         progress: { due: number; new: number; levels: number[] };
         cards: TheTomTat[];
+        /** Bài ngữ pháp đang xuất bản nối tới chủ đề này. */
+        grammar?: { slug: string; title: string; title_de: string | null; title_local: string | null }[];
     };
     meta: PhanTrang;
 };

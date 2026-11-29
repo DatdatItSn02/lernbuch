@@ -241,6 +241,66 @@ class NoiDungThuSeeder extends Seeder
     }
 
     /**
+     * Dữ liệu G3 (gọi sau taoLuyenTap, chỉ test mới gọi): một bài tra cứu không chương; chương B2-6 có hai nhóm con và ba bài
+     * (bài không nhóm xếp trước để thấy nó vẫn hiện sau cùng); chương A2-1 có một bài chính chưa có bộ bài;
+     * bộ chỉ cho người học qua tiếng Việt; bộ 40 câu cỡ phiên 10; liên kết bài → chủ đề Bánh mì (và một chủ đề đã ẩn, không được lộ).
+     */
+    public function taoG3(): static
+    {
+        $bay = time();
+        $chuong = fn (string $ma, string $vi, string $en, int $sort, ?array $nhom = null) => (int) DB::table('grammar_chapters')->insertGetId([
+            'lang' => 'de', 'code' => $ma, 'name_vi' => $vi, 'name_en' => $en, 'sort' => $sort,
+            'subgroups' => $nhom !== null ? json_encode($nhom, JSON_UNESCAPED_UNICODE) : null, 'created_at' => $bay, 'updated_at' => $bay,
+        ]);
+        $bai = function (string $slug, string $de, string $vi, ?string $en, ?int $cap, ?int $chuongId, int $sort, string $vaiTro = 'core', ?string $nhom = null) use ($bay): void {
+            $this->bai[$slug] = (int) DB::table('grammar_lessons')->insertGetId([
+                'lang' => 'de', 'base_lang' => 'vi', 'chapter_id' => $chuongId, 'slug' => $slug, 'level' => $cap, 'title' => $de !== '' ? $de.'  ·  '.$vi : $vi,
+                'blocks' => json_encode([['t' => 'p', 'x' => $vi]], JSON_UNESCAPED_UNICODE), 'status' => 'published', 'sort' => $sort, 'published_at' => $bay,
+                'role' => $vaiTro, 'subgroup' => $nhom, 'title_de' => $de !== '' ? $de : null, 'title_vi' => $vi, 'title_en' => $en,
+                'created_at' => $bay, 'updated_at' => $bay,
+            ]);
+        };
+
+        $bai('tra-nhanh', '', 'Tra nhanh: mạo từ, đại từ', 'Quick reference: articles, pronouns', 1, null, 2, 'reference');
+
+        $b26 = $chuong('B2-6', 'Từ nối và mệnh đề', 'Connectors and clauses', 406, [
+            ['code' => 'B2-6A', 'name_vi' => 'Nghĩa của từ nối', 'name_en' => 'Connector meaning'],
+            ['code' => 'B2-6B', 'name_vi' => 'Mục đích và điều kiện', 'name_en' => 'Purpose and condition'],
+        ]);
+        $bai('g-B2-63', 'Textkohärenz', 'Liên kết văn bản', 'Text cohesion', 4, $b26, 40600);
+        $bai('g-B2-61', 'Konnektoren', 'Từ nối', 'Connectors', 4, $b26, 40601, nhom: 'B2-6A');
+        $bai('g-B2-62', 'Finalsätze', 'Câu chỉ mục đích', 'Purpose clauses', 4, $b26, 40602, nhom: 'B2-6B');
+
+        $a21 = $chuong('A2-1', 'Động từ khuyết thiếu', 'Modal verbs', 201);
+        $bai('g-A2-11', 'Modalverben', 'Động từ khuyết thiếu', null, 2, $a21, 20111);
+
+        $bo = function (string $slug, string $tieuDe, ?string $tieuDeEn, ?int $cap, ?string $bai, array $them, int $soCau) use ($bay): void {
+            $this->bo[$slug] = (int) DB::table('exercise_sets')->insertGetId([
+                'lang' => 'de', 'base_lang' => 'vi', 'slug' => $slug, 'title' => $tieuDe, 'title_en' => $tieuDeEn, 'section' => 'level', 'level' => $cap,
+                'grammar_lesson_id' => $bai !== null ? $this->bai[$bai] : null, 'status' => 'published', 'sort' => 8000 + count($this->bo),
+                'created_at' => $bay, 'updated_at' => $bay, ...$them,
+            ]);
+            for ($i = 1; $i <= $soCau; $i++) {
+                $this->cau["$slug:$i"] = (int) DB::table('exercises')->insertGetId([
+                    'set_id' => $this->bo[$slug], 'sig' => "$slug:$i", 'kind' => 'fill', 'prompt' => "Câu $i: ____.", 'answers' => json_encode(["x$i"]),
+                    'explanation' => "Đáp án x$i.", 'extra' => json_encode(['label' => 'Điền vào chỗ trống'], JSON_UNESCAPED_UNICODE), 'sort' => $i, 'status' => 'published',
+                    'created_at' => $bay, 'updated_at' => $bay,
+                ]);
+            }
+        };
+        $bo('dich-vi', 'Dịch câu Việt → Đức', null, 1, null, ['needs_base_lang' => 'vi'], 3);
+        $bo('bt-dai', 'Từ nối: bộ dài', 'Connectors: long set', 4, 'g-B2-61', ['session_size' => 10, 'group_name' => 'Nhóm dài', 'group_name_en' => 'Long group'], 40);
+
+        foreach (['t-banh.v' => 1, 't-cu.v' => 2] as $chuDe => $sort) {
+            DB::table('grammar_lesson_links')->insert([
+                'lesson_id' => $this->bai['g-B2-61'], 'kind' => 'topic', 'target_topic_id' => $this->chuDe[$chuDe], 'sort' => $sort, 'created_at' => $bay, 'updated_at' => $bay,
+            ]);
+        }
+
+        return $this;
+    }
+
+    /**
      * @param  array<string, string>  $nghia
      * @param  array<string, list<string>>  $dang  kiểu → các dạng (viết thường)
      * @param  list<array{string, array<string, string>}>  $viDu

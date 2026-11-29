@@ -133,12 +133,12 @@ it('file hỏng: mã 1, báo lý do, không ghi gì', function (Closure $tep, st
         ->and(Artisan::output())->toContain('✘')->toContain($loi)->toContain('Không ghi gì.')
         ->and(bamCacBang(BANG_DIEN))->toBe($truoc);
 })->with([
-    'không có file' => [fn () => fn () => '/khong/co/goi.json', 'Không đọc được file'],
-    'không phải JSON' => [fn () => fn () => tepGoi(fn () => '{ hỏng'), 'không phải JSON'],
-    'khoá lạ ở gốc' => [fn () => fn () => tepGoi(fn ($d) => $d + ['cards' => []]), 'Khoá lạ ở gốc file: cards'],
-    'vai trò lạ' => [fn () => fn () => tepGoi(fn ($d) => array_replace_recursive($d, ['lessons' => ['a1-1' => ['role' => 'extra']]])), 'lessons.a1-1: vai trò lạ'],
-    'cỡ phiên 31' => [fn () => fn () => tepGoi(fn ($d) => array_replace_recursive($d, ['sets' => ['bt-LB3' => ['session_size' => 31]]])), 'sets.bt-LB3: cỡ phiên 31'],
-    'cỡ phiên 4' => [fn () => fn () => tepGoi(fn ($d) => array_replace_recursive($d, ['sets' => ['bt-LB3' => ['session_size' => 4]]])), 'sets.bt-LB3: cỡ phiên 4'],
+    'không có file' => [fn () => '/khong/co/goi.json', 'Không đọc được file'],
+    'không phải JSON' => [fn () => tepGoi(fn () => '{ hỏng'), 'không phải JSON'],
+    'khoá lạ ở gốc' => [fn () => tepGoi(fn ($d) => $d + ['cards' => []]), 'Khoá lạ ở gốc file: cards'],
+    'vai trò lạ' => [fn () => tepGoi(fn ($d) => array_replace_recursive($d, ['lessons' => ['a1-1' => ['role' => 'extra']]])), 'lessons.a1-1: vai trò lạ'],
+    'cỡ phiên 31' => [fn () => tepGoi(fn ($d) => array_replace_recursive($d, ['sets' => ['bt-LB3' => ['session_size' => 31]]])), 'sets.bt-LB3: cỡ phiên 31'],
+    'cỡ phiên 4' => [fn () => tepGoi(fn ($d) => array_replace_recursive($d, ['sets' => ['bt-LB3' => ['session_size' => 4]]])), 'sets.bt-LB3: cỡ phiên 4'],
 ]);
 
 it('file thật của gói: đọc được, đúng các con số đã ghi trong danh sách việc; chạy thử trên dữ liệu thử không lỗi', function () {

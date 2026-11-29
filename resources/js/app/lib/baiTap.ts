@@ -11,8 +11,12 @@ export type Nghia = Partial<Record<NgonNguNghia, string>>;
 
 // ---------------------------------------------------------------- ngữ pháp
 
-export type Chuong = { code: string; level: string | null; no: number; name: string };
-export type BaiNguPhapTomTat = { slug: string; title: string; level: string | null; chapter: string | null; exercises: number };
+/** subgroups: nhóm con của chương (vd B2-6A), theo thứ tự hiện. */
+export type Chuong = { code: string; level: string | null; no: number; name: string; subgroups?: { code: string; name: string }[] };
+/** core: bài chính; reference: bài tổng hợp, bảng tra; functional: bài giao tiếp. */
+export type VaiTroBai = 'core' | 'reference' | 'functional';
+export type TenBai = { role?: VaiTroBai; title_de?: string | null; title_local?: string | null };
+export type BaiNguPhapTomTat = TenBai & { slug: string; title: string; level: string | null; chapter: string | null; subgroup?: string | null; exercises: number };
 export type DanhSachNguPhap = { chapters: Chuong[]; lessons: BaiNguPhapTomTat[] };
 
 /** Ô bảng: [chữ, số cột gộp, kiểu] với kiểu 0 ô thường, 1 ô tiêu đề cột, 2 ô tiêu đề hàng. */
@@ -34,6 +38,11 @@ export type BaiNguPhap = {
     title: string;
     level: string | null;
     chapter: Chuong | null;
+    role?: VaiTroBai;
+    title_de?: string | null;
+    title_local?: string | null;
+    /** Chủ đề từ vựng liên quan (đang xuất bản). */
+    topics?: { slug: string; name: string }[];
     blocks: Khoi[];
     sets: { slug: string; title: string; count: number }[];
     prev: { slug: string; title: string } | null;
@@ -58,9 +67,18 @@ export type BoBai = {
     /** Câu đã thuộc (đúng 2 lần liên tiếp) và câu đang sai. */
     done: number;
     weak: number;
+    /** Cỡ phiên ngắn; có và nhỏ hơn số câu thì nút chính là "Luyện {session} câu". */
+    session?: number | null;
 };
 
-export type DanhSachBaiTap = { sets: BoBai[]; lessons: { slug: string; title: string; level: string | null; chapter: string | null }[]; chapters: Chuong[] };
+/** Chương có bài chính mà chưa có bộ bài nào (hiện "Đang soạn bài luyện"). */
+export type ChuongTrong = Chuong & { lessons: number };
+export type DanhSachBaiTap = {
+    sets: BoBai[];
+    lessons: { slug: string; title: string; level: string | null; chapter: string | null }[];
+    chapters: Chuong[];
+    empty_chapters?: ChuongTrong[];
+};
 
 export type CauBaiTap = {
     id: number;

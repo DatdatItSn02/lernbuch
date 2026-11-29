@@ -13,6 +13,7 @@ import type { TienDoChuDe } from '../lib/hoc';
 import { ChonCheDo } from '../components/ChonCheDo';
 import { useApi } from '../lib/useApi';
 import { useTitle } from '../lib/useTitle';
+import { tenBai } from '../lib/nguPhap';
 import { useStore } from '../state/store';
 import { KhongThay } from './KhongThay';
 import { so, t } from '../i18n';
@@ -147,6 +148,26 @@ function TopicPage({ slug }: { slug: string }) {
                 </p>
                 <HocChuDe slug={dl.topic.slug} tienDo={dl.progress} />
                 <TaiVeMay slug={dl.topic.slug} bo={bo} soThe={dl.topic.card_count} />
+                {dl.grammar && dl.grammar.length > 0 && (
+                    <section aria-labelledby="ngu-phap-lien-quan" className="mt-4">
+                        <h2 id="ngu-phap-lien-quan" className="text-label font-bold">
+                            {t('chuDe.nguPhapLienQuan')}
+                        </h2>
+                        <ul className="mt-1 flex flex-wrap gap-x-4">
+                            {dl.grammar.map((g) => {
+                                const ten = tenBai(g);
+                                return (
+                                    <li key={g.slug}>
+                                        <Link to={`/ngu-phap/${g.slug}`} className="inline-flex min-h-11 items-center gap-1.5 underline underline-offset-2 hover:text-tim">
+                                            <span lang={ten.duc ? 'de' : undefined}>{ten.chinh}</span>
+                                            {ten.phu && <span className="text-ink-2">{ten.phu}</span>}
+                                        </Link>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </section>
+                )}
 
                 {dl.levels.length > 1 && (
                     <div role="group" aria-label={t('chuDe.locCapThe')} className="mt-4 flex flex-wrap gap-1.5">

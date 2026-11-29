@@ -10,7 +10,7 @@ import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import type { BaiNguPhap as BaiApi, BaiNguPhapTomTat, Chuong, DanhSachNguPhap } from '../../lib/baiTap';
 import { fold } from '../../lib/luyen';
-import { chuMucLuc, danhDauDaDoc, tachTenBai } from '../../lib/nguPhap';
+import { chuMucLuc, chuTimBai, danhDauDaDoc, tenBai } from '../../lib/nguPhap';
 import { tenCap, truyVan } from '../../lib/noiDung';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
@@ -18,30 +18,30 @@ import { useStore } from '../../state/store';
 import { useTaiKhoan } from '../../state/taiKhoan';
 import { coTabAi } from '../../lib/ai';
 import { so, t } from '../../i18n';
-import { CAC_CAP, NutLink } from './chung';
+import { CAC_CAP, LOP_NUT_PHU, NutLink } from './chung';
 import { NutBaoLoi } from '../../components/NutBaoLoi';
 
 const TEN_CAP = CAC_CAP.map((c) => tenCap(c));
+
+/** Bấm liên kết trong trang: cuộn mượt tới phần có id đó. */
+const nhayToi = (id: string) => (e: MouseEvent) => {
+    e.preventDefault();
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
 
 /** Tên chương như Lernbuch: "3. Động từ"; chương 9 (bổ trợ) chỉ có tên. */
 const tenChuong = (c: Chuong) => (c.no === 9 ? c.name : t('nguPhap.chuong', { so: c.no, ten: c.name }));
 
 function DongBai({ b, doc = false }: { b: BaiNguPhapTomTat; doc?: boolean }) {
-    const ten = tachTenBai(b.title);
+    const ten = tenBai(b);
     return (
         <li>
             <Link to={`/ngu-phap/${b.slug}`} className="flex min-h-11 items-baseline justify-between gap-4 py-2 hover:underline hover:underline-offset-2">
                 <span className="min-w-0 break-words">
-                    {ten.viet ? (
-                        <>
-                            <span lang="de" className="font-semibold">
-                                {ten.duc}
-                            </span>
-                            <span className="text-ink-2">{` · ${ten.viet}`}</span>
-                        </>
-                    ) : (
-                        <span className="font-semibold">{b.title}</span>
-                    )}
+                    <span lang={ten.duc ? 'de' : undefined} className="font-semibold">
+                        {ten.chinh}
+                    </span>
+                    {ten.phu && <span className="text-ink-2">{` · ${ten.phu}`}</span>}
                 </span>
                 <span className="flex shrink-0 items-center gap-2 text-label text-ink-2 tabular-nums">
                     {doc && (
@@ -72,7 +72,31 @@ function Mo({ tieuDe, phu, mo, children }: { tieuDe: string; phu: string; mo: bo
     );
 }
 
-/** Danh sách ngữ pháp: lọc một cấp (hoặc tất cả), tìm theo tên bài (không cần dấu). */
+/** Bài của một chương: chương có nhóm con thì chia theo nhóm (theo thứ tự của chương), bài không nhóm hiện sau cùng. */
+function BaiTrongChuong({ c, bai, daDoc }: { c: Chuong; bai: BaiNguPhapTomTat[]; daDoc: Set<string> }) {
+    const nhomCon = c.subgroups ?? [];
+    const dong = (b: BaiNguPhapTomTat) => <DongBai key={b.slug} b={b} doc={daDoc.has(b.slug)} />;
+    if (nhomCon.length === 0) return <>{bai.map(dong)}</>;
+    const ma = new Set(nhomCon.map((g) => g.code));
+    return (
+        <>
+            {nhomCon.map((g) => {
+                const cua = bai.filter((b) => b.subgroup === g.code);
+                return (
+                    cua.length > 0 && (
+                        <li key={g.code} className="mt-2 first:mt-0">
+                            <h3 className="pt-1 text-label font-bold text-ink-2">{g.name}</h3>
+                            <ul>{cua.map(dong)}</ul>
+                        </li>
+                    )
+                );
+            })}
+            {bai.filter((b) => !b.subgroup || !ma.has(b.subgroup)).map(dong)}
+        </>
+    );
+}
+
+/** Danh sách ngữ pháp: lọc một cấp (hoặc tất cả), tìm theo tên bài (cả tên Đức, không cần dấu). Bài không thuộc chương nào ở phần Tra cứu cuối trang. */
 export function NguPhap() {
     useTitle(t('khung.nguPhap'));
     const [params, setParams] = useSearchParams();
@@ -88,19 +112,23 @@ export function NguPhap() {
         if (!duLieu) return null;
         const { lessons, chapters } = duLieu.data;
         const f = fold(timTre);
-        const khop = (b: BaiNguPhapTomTat) => !f || fold(b.title).includes(f);
+        const khop = (b: BaiNguPhapTomTat) => !f || fold(chuTimBai(b)).includes(f);
         const chuong = new Map(chapters.map((c) => [c.code, c]));
-        const theoCap = TEN_CAP.filter((c) => !capChon || c === capChon).map((cap) => {
-            const cua = lessons.filter((b) => b.level === cap && khop(b));
-            const moi = cua.filter((b) => b.chapter !== null);
+        const trongChuong = (b: BaiNguPhapTomTat) => b.chapter !== null && chuong.has(b.chapter);
+        const cacCap = TEN_CAP.filter((c) => !capChon || c === capChon);
+        const theoCap = cacCap.map((cap) => {
+            const moi = lessons.filter((b) => b.level === cap && trongChuong(b) && khop(b));
             const cacChuong = chapters
                 .filter((c) => c.level === cap)
                 .map((c) => ({ c, bai: moi.filter((b) => b.chapter === c.code) }))
                 .filter((x) => x.bai.length > 0);
-            return { cap, soMoi: moi.length, cacChuong, cu: cua.filter((b) => b.chapter === null || !chuong.has(b.chapter)) };
+            return { cap, soMoi: moi.length, cacChuong };
         });
+        const traCuu = cacCap.map((cap) => ({ cap, bai: lessons.filter((b) => b.level === cap && !trongChuong(b) && khop(b)) })).filter((x) => x.bai.length > 0);
         return {
-            theoCap: theoCap.filter((x) => x.cacChuong.length > 0 || x.cu.length > 0),
+            theoCap: theoCap.filter((x) => x.cacChuong.length > 0),
+            traCuu,
+            soTraCuu: traCuu.reduce((n, x) => n + x.bai.length, 0),
             chuyenDe: capChon ? [] : lessons.filter((b) => b.level === null && khop(b)),
             tong: lessons.length,
         };
@@ -113,6 +141,11 @@ export function NguPhap() {
                 <div className="flex flex-wrap gap-2">
                     <NutLink to="/dong-tu">{t('nguPhap.bangDongTu')}</NutLink>
                     <NutLink to="/so-nhieu">{t('nguPhap.soNhieu')}</NutLink>
+                    {nhom && nhom.soTraCuu > 0 && (
+                        <a href="#tra-cuu" onClick={nhayToi('tra-cuu')} className={LOP_NUT_PHU}>
+                            {t('nguPhap.traCuuSo', { n: so(nhom.soTraCuu) })}
+                        </a>
+                    )}
                     <NutLink to="/bai-tap" chinh>
                         {t('nguPhap.lamBaiTap')}
                     </NutLink>
@@ -145,7 +178,7 @@ export function NguPhap() {
                 loi ? <LoiTai loi={loi} taiLai={taiLai} /> : <DangTai />
             ) : nhom.tong === 0 ? (
                 <p className="mt-6 text-ink-2">{t('nguPhap.chuaCo')}</p>
-            ) : nhom.theoCap.length === 0 && nhom.chuyenDe.length === 0 ? (
+            ) : nhom.theoCap.length === 0 && nhom.traCuu.length === 0 && nhom.chuyenDe.length === 0 ? (
                 <p role="status" className="mt-6 text-ink-2">
                     {t('nguPhap.khongKhop')}
                 </p>
@@ -159,18 +192,9 @@ export function NguPhap() {
                             </h2>
                             {x.cacChuong.map(({ c, bai }) => (
                                 <Mo key={c.code} tieuDe={tenChuong(c)} phu={phuChuong(bai)} mo={!!timTre || x.cacChuong.length <= 3}>
-                                    {bai.map((b) => (
-                                        <DongBai key={b.slug} b={b} doc={daDoc.has(b.slug)} />
-                                    ))}
+                                    <BaiTrongChuong c={c} bai={bai} daDoc={daDoc} />
                                 </Mo>
                             ))}
-                            {x.cu.length > 0 && (
-                                <Mo tieuDe={t('nguPhap.giaoTrinhGoc')} phu={phuChuong(x.cu)} mo={!!timTre}>
-                                    {x.cu.map((b) => (
-                                        <DongBai key={b.slug} b={b} doc={daDoc.has(b.slug)} />
-                                    ))}
-                                </Mo>
-                            )}
                         </section>
                     ))}
                     {nhom.chuyenDe.length > 0 && (
@@ -183,6 +207,21 @@ export function NguPhap() {
                                     <DongBai key={b.slug} b={b} doc={daDoc.has(b.slug)} />
                                 ))}
                             </ul>
+                        </section>
+                    )}
+                    {nhom.traCuu.length > 0 && (
+                        <section aria-labelledby="tra-cuu" className="mt-7 scroll-mt-4">
+                            <h2 id="tra-cuu" className="border-b-2 border-ink pb-1 text-title font-extrabold">
+                                {t('nguPhap.traCuu')}
+                            </h2>
+                            <p className="mt-2 text-ink-2">{t('nguPhap.traCuuMoTa')}</p>
+                            {nhom.traCuu.map((x) => (
+                                <Mo key={x.cap} tieuDe={x.cap} phu={phuChuong(x.bai)} mo={!!timTre}>
+                                    {x.bai.map((b) => (
+                                        <DongBai key={b.slug} b={b} doc={daDoc.has(b.slug)} />
+                                    ))}
+                                </Mo>
+                            ))}
                         </section>
                     )}
                 </>
@@ -201,12 +240,8 @@ export function BaiNguPhap() {
     const bai = duLieu?.data.slug === slug ? duLieu.data : undefined;
     useTitle(bai?.title ?? t('khung.nguPhap'));
     const phan = useMemo(() => (bai ? cacPhan(bai.blocks) : []), [bai]);
-    const ten = bai ? tachTenBai(bai.title) : null;
-
-    const nhay = (id: string) => (e: MouseEvent) => {
-        e.preventDefault();
-        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    };
+    const ten = bai ? tenBai(bai) : null;
+    const nhay = nhayToi;
 
     return (
         <Sheet className="px-5 py-6 md:px-8">
@@ -227,8 +262,8 @@ export function BaiNguPhap() {
                     )
                 ) : (
                     <>
-                        <h1 className="mt-2 text-headline font-bold text-balance">{ten.viet ? <span lang="de">{ten.duc}</span> : bai.title}</h1>
-                        <p className="mt-1 text-ink-2">{[ten.viet, bai.level, bai.chapter ? tenChuong(bai.chapter) : null].filter(Boolean).join(' · ')}</p>
+                        <h1 className="mt-2 text-headline font-bold text-balance">{ten.duc ? <span lang="de">{ten.chinh}</span> : ten.chinh}</h1>
+                        <p className="mt-1 text-ink-2">{[ten.phu, bai.level, bai.chapter ? tenChuong(bai.chapter) : null].filter(Boolean).join(' · ')}</p>
 
                         {bai.sets.length > 0 && (
                             <section aria-labelledby="luyen-bai" className="mt-5 border-y border-line py-3">
@@ -242,6 +277,23 @@ export function BaiNguPhap() {
                                         </NutLink>
                                     ))}
                                 </div>
+                            </section>
+                        )}
+                        {bai.sets.length === 0 && bai.role !== undefined && bai.role !== 'reference' && (
+                            <p className="mt-5 border-y border-line py-3 text-ink-2">{t('nguPhap.chuaCoLuyen')}</p>
+                        )}
+                        {bai.topics && bai.topics.length > 0 && (
+                            <section aria-labelledby="tu-vung-lien-quan" className="mt-5">
+                                <h2 id="tu-vung-lien-quan" className="font-bold">
+                                    {t('nguPhap.tuVungLienQuan')}
+                                </h2>
+                                <ul className="mt-2 flex flex-wrap gap-2">
+                                    {bai.topics.map((c) => (
+                                        <li key={c.slug}>
+                                            <NutLink to={`/chu-de/${c.slug}`}>{c.name}</NutLink>
+                                        </li>
+                                    ))}
+                                </ul>
                             </section>
                         )}
 

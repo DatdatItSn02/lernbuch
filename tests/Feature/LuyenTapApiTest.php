@@ -62,7 +62,7 @@ it('một bài ngữ pháp: khối nội dung, bộ bài tập của bài, bài 
 
     // Bài cuối theo chương: bài nháp sau nó không tính
     expect($this->getJson('/api/v1/ngu-phap/g-A1-23')->json('data'))->toMatchArray(['prev' => ['slug' => 'g-A1-22', 'title' => 'Genus: der, die, das  ·  Giống: der, die, das'], 'next' => null]);
-    // Giáo trình gốc và chuyên đề nối với nhau, không nối với bài theo chương
+    // Bài không chương (phần Tra cứu) và chuyên đề nối với nhau, không nối với bài theo chương
     expect($this->getJson('/api/v1/ngu-phap/a1-1')->json('data'))->toMatchArray(['chapter' => null, 'sets' => [], 'prev' => null, 'next' => ['slug' => 'slang', 'title' => 'Tiếng lóng & tiếng Đức đời thường']])
         ->and($this->getJson('/api/v1/ngu-phap/slang')->json('data'))->toMatchArray(['level' => null, 'prev' => ['slug' => 'a1-1', 'title' => 'Nền tảng: đại từ, mạo từ, chia động từ, trật tự câu'], 'next' => null]);
 });

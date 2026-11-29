@@ -128,9 +128,9 @@ Làm theo thứ tự. Mỗi đợt một lần đẩy; trong lúc CI chạy thì
 
 ### Đợt 1: dữ liệu
 
-- [ ] **T1. Migration, `schema.sql`, test so khớp 93 bảng.** 1.2.
-- [ ] **T2. `app:dien-goi`, workflow `dien-goi.yml`, test.** 1.3.
-- [ ] **Đẩy đợt 1.** CI xanh (bước migrate lên, xuống, khớp `schema.sql`).
+- [x] **T1. Migration, `schema.sql`, test so khớp 93 bảng.** 1.2.
+- [x] **T2. `app:dien-goi`, workflow `dien-goi.yml`, test.** 1.3.
+- [x] **Đẩy đợt 1.** CI xanh (bước migrate lên, xuống, khớp `schema.sql`).
 
 ### Đợt 2: người học thấy gì
 
@@ -176,3 +176,9 @@ Mỗi quyết định tự chọn ngoài file này ghi một dòng ở đây: ng
 - 29/11 (Fable): "chưa duyệt" không lưu thành cột: tên tiếng Anh nào chưa có dòng duyệt trong `content_reviews` (bảng của tuần 7) thì là chưa duyệt.
 - 29/11 (Fable): gói không có dữ liệu bài cần học trước và bài liên quan (0 dòng); bảng `grammar_lesson_links` tuần này chỉ có 2 liên kết bài → chủ đề (g-A1-34 → Bộ phận cơ thể, g-A1-38 → Phương hướng & chỉ đường), do người soạn chọn theo tên.
 - 29/11 (Fable): staging để tuần 2 vì cần người dùng tạo trước trên alwaysdata: (1) Web → Sites → thêm site, địa chỉ `staging.lernbuch.alwaysdata.net`, thư mục gốc `lernbuch-staging/current/public`, PHP 8.4; (2) Databases → MySQL → thêm database `lernbuch_staging`; (3) thêm Secret `STAGING_DB_PASSWORD` trên GitHub. Gói Free cho tạo nhiều site và database; staging tốn thêm khoảng 160 MB (đang dùng 503 MB trên 1 GB).
+
+- 2026-11-29, đợt 1: dataset Pest dạng mảng không tự gọi closure bên trong, nên ca file hỏng dùng một lớp `fn () =>` (bọc hai lớp làm lệnh nhận Closure, chạy file mặc định).
+- 2026-11-29, T3: phần Tra cứu gồm mọi bài có cấp mà không thuộc chương nào (không riêng `role = reference`), để bài không chương còn vai trò mặc định `core` (dữ liệu thử cũ, bài chưa chạy `dien-goi`) không mất khỏi trang; trong gói 29/11 các bài đó đều là `reference`.
+- 2026-11-29, T3: câu "Bài này chưa có bài luyện" chỉ hiện khi API có `role` (bản cũ chưa có trường này thì không hiện).
+- 2026-11-29, T4: nút "Luyện {session} câu" không mang `cham=phieu` (phiên ngắn chấm từng câu); "Cả bộ" giữ đường cũ. Màn Bài tập vẫn tách tên bài từ `title` (API `bai-tap` chưa trả `title_de`), để tuần sau nếu cần.
+- 2026-11-29: repo không có cấu hình Prettier; chạy `prettier --write` không kèm tuỳ chọn sẽ đổi cả file (nháy kép, độ rộng 80). Chỉ dùng cho file mới, kèm `--print-width 160 --single-quote --tab-width 4`.

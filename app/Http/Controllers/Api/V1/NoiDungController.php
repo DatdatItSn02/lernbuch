@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Support\Hoc\PhienHoc;
+use App\Support\LuyenTap\NguPhap;
 use App\Support\NoiDung;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Http\JsonResponse;
@@ -133,6 +134,8 @@ class NoiDungController extends Controller
                 'pos' => NoiDung::demTheoLoaiTu($goc()),
                 'progress' => PhienHoc::tienDoChuDe($user, $t),
                 'cards' => NoiDung::tomTat($the, $user),
+                // Bài ngữ pháp liên quan (G3): chỉ bài đang xuất bản nối tới chủ đề này
+                'grammar' => NguPhap::baiCuaChuDe((int) $t->id),
             ],
             'meta' => ['page' => $trang, 'per_page' => NoiDung::MOI_TRANG, 'total' => $tong, 'pages' => $soTrang],
         ]);
