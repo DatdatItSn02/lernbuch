@@ -1,0 +1,2773 @@
+{
+ "ghi_chu": "Trích từ gói rà soát 29/11 (đề xuất của một AI khác, chưa có giáo viên duyệt). Chỉ gồm phần được dùng để điền cột mới: vai trò bài ngữ pháp, tên Đức và tên Việt tách từ tên bài, nhóm con B2-6, tên tiếng Anh nháp (224 chủ đề, 33 chương, 265 bộ bài; 99 tên bộ bài của gói bị bỏ vì chỉ là mã bộ hoặc chép lại tên gốc), cờ bộ dịch Việt→Đức, cỡ phiên. Tên tiếng Việt của nhóm con B2-6 do Claude dịch từ bản tiếng Anh của gói, cũng chưa duyệt. Lệnh đọc file: php artisan app:dien-goi.",
+ "topics": {
+  "con-nguoi-doi-song-ca-nhan": "People & Personal Life",
+  "ngoai-hinh-tinh-cach-cam-xuc-tam-ly": "Appearance, Personality, Emotions & Psychology",
+  "ngoai-hinh-voc-dang-tu-vung": "Appearance & Body Shape",
+  "tinh-cach-pham-chat-tu-vung": "Personality & Character Traits",
+  "cam-xuc-tam-trang-tu-vung": "Emotions & Moods",
+  "suy-nghi-tri-nho-hieu-biet-tu-vung": "Thought, Memory & Knowledge",
+  "y-kien-dong-y-phan-doi-tu-vung": "Opinions, Agreement & Disagreement",
+  "mong-muon-y-dinh-ke-hoach-tu-vung": "Wishes, Intentions & Plans",
+  "thanh-cong-that-bai-kho-khan-tu-vung": "Success, Failure & Difficulties",
+  "ly-do-dieu-kien-ket-qua-tu-vung": "Reasons, Conditions & Results",
+  "gia-dinh-cac-moi-quan-he-hon-nhan-nuoi-day-con": "Family, Relationships, Marriage & Parenting",
+  "con-nguoi-tuoi-tac-gioi-tinh-tu-vung": "People, Age & Gender",
+  "gia-dinh-ho-hang-tu-vung": "Family & Relatives",
+  "ban-be-hang-xom-tu-vung": "Friends & Neighbours",
+  "tinh-yeu-hon-nhan-tu-vung": "Love & Marriage",
+  "mang-thai-sinh-no-tu-vung": "Pregnancy & Childbirth",
+  "em-be-nuoi-day-con-tu-vung": "Babies & Parenting",
+  "suc-khoe-y-te-dinh-duong-the-chat-the-thao": "Health, Medicine, Nutrition, Fitness & Sports",
+  "bo-phan-co-the-tu-vung": "Body Parts",
+  "dau-mat-giac-quan-tu-vung": "Head, Face & Senses",
+  "xuong-noi-tang-tu-vung": "Bones & Internal Organs",
+  "benh-tat-trieu-chung-tu-vung": "Illnesses & Symptoms",
+  "chan-thuong-so-cuu-tu-vung": "Injuries & First Aid",
+  "kham-benh-dieu-tri-tu-vung": "Medical Appointments & Treatment",
+  "benh-vien-tu-vung": "Hospital",
+  "thuoc-hieu-thuoc-tu-vung": "Medicine & Pharmacy",
+  "nha-khoa-tu-vung": "Dentistry",
+  "mat-kinh-tu-vung": "Eyes & Glasses",
+  "lieu-phap-thay-the-tu-vung": "Complementary Therapies",
+  "dinh-duong-an-kieng-tu-vung": "Nutrition & Dieting",
+  "the-trang-giac-ngu-loi-song-tu-vung": "Fitness, Sleep & Lifestyle",
+  "the-thao-thi-dau-tu-vung": "Sports & Competitions",
+  "bong-da-the-thao-dong-doi-tu-vung": "Football & Team Sports",
+  "the-thao-dung-vot-tu-vung": "Racquet Sports",
+  "boi-loi-the-thao-duoi-nuoc-tu-vung": "Swimming & Water Sports",
+  "the-thao-mua-dong-tu-vung": "Winter Sports",
+  "vo-thuat-doi-khang-tu-vung": "Martial Arts & Combat Sports",
+  "dien-kinh-tu-vung": "Athletics",
+  "golf-tu-vung": "Golf",
+  "trang-phuc-thoi-trang-lam-dep-ve-sinh-ca-nhan": "Clothing, Fashion, Beauty & Personal Care",
+  "quan-ao-tu-vung": "Clothing",
+  "giay-dep-tui-phu-kien-tu-vung": "Shoes, Bags & Accessories",
+  "trang-suc-lam-dep-tu-vung": "Jewellery & Beauty",
+  "ve-sinh-ca-nhan-tu-vung": "Personal Hygiene",
+  "mau-sac-tu-vung": "Colours",
+  "sinh-hoat-giao-tiep-hang-ngay": "Everyday Life & Communication",
+  "nha-cua-do-gia-dung-thuemua-cho-o": "Home, Household Items, Renting & Buying Property",
+  "nha-loai-nha-o-tu-vung": "Homes & Types of Housing",
+  "phong-bo-phan-ngoi-nha-tu-vung": "Rooms & Parts of a House",
+  "phong-khach-phong-ngu-tu-vung": "Living Rooms & Bedrooms",
+  "phong-tam-nha-ve-sinh-tu-vung": "Bathrooms & Toilets",
+  "noi-that-tu-vung": "Furniture",
+  "do-dien-thiet-bi-gia-dung-tu-vung": "Electrical Appliances & Household Devices",
+  "do-dung-trong-nha-tu-vung": "Household Items",
+  "don-dep-giat-giu-tu-vung": "Cleaning & Laundry",
+  "thue-nha-mua-nha-chuyen-nha-tu-vung": "Renting, Buying & Moving Home",
+  "vuon-san-tu-vung": "Gardens & Yards",
+  "dung-cu-sua-chua-tu-vung": "Tools & Repairs",
+  "xay-dung-vat-lieu-tu-vung": "Construction & Materials",
+  "thoi-quen-hang-ngay-tu-vung": "Daily Routines",
+  "am-thuc-do-uong-nau-an-di-cho-nha-hang": "Food, Drinks, Cooking, Shopping & Restaurants",
+  "trai-cay-tu-vung": "Fruit",
+  "rau-cu-nam-tu-vung": "Vegetables & Mushrooms",
+  "thit-xuc-xich-tu-vung": "Meat & Sausages",
+  "ca-hai-san-tu-vung": "Fish & Seafood",
+  "sua-trung-pho-mai-tu-vung": "Dairy, Eggs & Cheese",
+  "banh-mi-banh-nuong-tu-vung": "Bread & Baked Goods",
+  "do-ngot-trang-mieng-tu-vung": "Sweets & Desserts",
+  "gao-mi-ngu-coc-tu-vung": "Rice, Pasta & Grains",
+  "gia-vi-nuoc-sot-tu-vung": "Spices & Sauces",
+  "do-uong-tu-vung": "Drinks",
+  "bia-ruou-tu-vung": "Beer & Alcoholic Drinks",
+  "bua-an-mon-an-tu-vung": "Meals & Dishes",
+  "do-an-nhanh-tu-vung": "Fast Food",
+  "nau-nuong-tu-vung": "Cooking",
+  "do-dung-nha-bep-tu-vung": "Kitchen Equipment",
+  "bat-dia-dung-cu-an-tu-vung": "Dishes & Tableware",
+  "mui-vi-doi-khat-tu-vung": "Taste, Hunger & Thirst",
+  "di-cho-sieu-thi-tu-vung": "Grocery Shopping & Supermarkets",
+  "nha-hang-quan-ca-phe-tu-vung": "Restaurants & Cafés",
+  "mua-sam-gia-ca-dich-vu-ngan-hang-tien-te": "Shopping, Prices, Services, Banking & Money",
+  "cua-hang-mua-sam-tu-vung": "Shops & Shopping",
+  "tien-gia-ca-tu-vung": "Money & Prices",
+  "ngan-hang-the-tu-vung": "Banks & Cards",
+  "hang-hoa-bao-bi-tu-vung": "Goods & Packaging",
+  "buu-dien-thu-tu-tu-vung": "Post Office & Mail",
+  "dich-vu-tiem-tu-vung": "Services & Shops",
+  "giao-thong-phuong-tien-di-lai-du-lich-khach-san-chi-duong": "Transport, Travel, Hotels & Directions",
+  "phuong-tien-giao-thong-tu-vung": "Means of Transport",
+  "xe-buyt-tau-dien-ve-tu-vung": "Buses, Trams, Metro & Tickets",
+  "tau-hoa-nha-ga-tu-vung": "Trains & Railway Stations",
+  "o-to-sua-xe-tu-vung": "Cars & Vehicle Repairs",
+  "lai-xe-duong-sa-tu-vung": "Driving & Roads",
+  "xe-dap-xe-may-tu-vung": "Bicycles & Motorcycles",
+  "san-bay-may-bay-tu-vung": "Airports & Airplanes",
+  "tau-thuyen-pha-tu-vung": "Boats, Ships & Ferries",
+  "di-lai-di-chuyen-tu-vung": "Getting Around & Mobility",
+  "phuong-huong-chi-duong-tu-vung": "Directions & Giving Directions",
+  "dia-diem-trong-thanh-pho-tu-vung": "Places in a City",
+  "du-lich-ky-nghi-tu-vung": "Travel & Holidays",
+  "khach-san-luu-tru-tu-vung": "Hotels & Accommodation",
+  "thang-canh-tham-quan-tu-vung": "Landmarks & Sightseeing",
+  "bai-bien-tu-vung": "Beaches",
+  "da-ngoai-cam-trai-leo-nui-tu-vung": "Outdoor Trips, Camping & Hiking",
+  "thoi-gian-ngay-thang-thoi-tiet-mua-trong-nam": "Time, Dates, Weather & Seasons",
+  "so-dem-so-thu-tu-tu-vung": "Cardinal & Ordinal Numbers",
+  "phep-tinh-do-luong-tu-vung": "Calculations & Measurement",
+  "gio-giac-buoi-trong-ngay-tu-vung": "Time & Parts of the Day",
+  "thu-ngay-thang-nam-tu-vung": "Weekdays, Dates & Months",
+  "thoi-diem-tan-suat-tu-vung": "Time Expressions & Frequency",
+  "thoi-tiet-mua-tu-vung": "Weather & Seasons",
+  "giao-tiep-co-ban-chao-hoi-hoi-dap-tu-noi": "Basic Communication, Questions & Linking Words",
+  "chao-hoi-cam-on-xin-loi-tu-vung": "Greetings, Thanks & Apologies",
+  "dap-loi-phan-ung-tu-vung": "Responses & Reactions",
+  "noi-hoi-tra-loi-tu-vung": "Speaking, Asking & Answering",
+  "tu-de-hoi-tu-vung": "Question Words",
+  "dai-tu-tu-vung": "Pronouns",
+  "gioi-tu-tu-vung": "Prepositions",
+  "lien-tu-tu-noi-tu-vung": "Conjunctions & Linking Words",
+  "trang-tu-chi-cach-thuc-muc-do-tu-vung": "Adverbs of Manner & Degree",
+  "trang-tu-chi-thai-do-kha-nang-tu-vung": "Adverbs of Attitude & Possibility",
+  "gap-go-moi-ung-xu-tu-vung": "Meeting People, Invitations & Etiquette",
+  "cho-nhan-giup-do-tu-vung": "Giving, Receiving & Helping",
+  "mo-ta-su-vat-hanh-dong-thuong-ngay": "Describing Things & Everyday Actions",
+  "kich-thuoc-hinh-dang-tu-vung": "Size & Shape",
+  "tot-xau-cam-nhan-tu-vung": "Good, Bad & Impressions",
+  "tien-loi-phu-hop-an-toan-tu-vung": "Convenience, Suitability & Safety",
+  "noi-tieng-quan-trong-tu-vung": "Fame & Importance",
+  "hien-dai-truyen-thong-dac-trung-tu-vung": "Modern, Traditional & Characteristic",
+  "so-luong-muc-do-tu-vung": "Quantity & Degree",
+  "trang-thai-tuoi-toc-do-tu-vung": "Condition, Age & Speed",
+  "de-kho-dung-sai-tu-vung": "Easy, Difficult, Correct & Incorrect",
+  "cam-giac-tinh-chat-vat-ly-tu-vung": "Sensations & Physical Properties",
+  "chat-lieu-tu-vung": "Materials",
+  "cam-dat-mo-dong-tu-vung": "Holding, Placing, Opening & Closing",
+  "lam-tao-hoan-thanh-tu-vung": "Doing, Creating & Completing",
+  "thay-doi-phat-trien-tu-vung": "Change & Development",
+  "ton-tai-so-huu-xay-ra-tu-vung": "Existence, Possession & Occurrence",
+  "bat-dau-tiep-tuc-ket-thuc-tu-vung": "Beginning, Continuing & Ending",
+  "nhin-nghe-cam-nhan-tu-vung": "Seeing, Hearing & Sensing",
+  "su-vat-loai-dac-diem-tu-vung": "Objects, Types & Characteristics",
+  "hoc-tap-cong-viec-kinh-te": "Education, Work & Economy",
+  "giao-duc-truong-hoc-thi-cu-nghien-cuu": "Education, Schools, Exams & Research",
+  "truong-hoc-lop-hoc-tu-vung": "Schools & Classrooms",
+  "hoc-day-tu-vung": "Learning & Teaching",
+  "do-dung-hoc-tap-van-phong-pham-tu-vung": "Study Materials & Stationery",
+  "mon-hoc-tu-vung": "School Subjects",
+  "thi-cu-bang-cap-tu-vung": "Exams & Qualifications",
+  "ngon-ngu-ngu-phap-tu-vung": "Language & Grammar",
+  "dai-hoc-nghien-cuu-tu-vung": "Universities & Research",
+  "nghe-nghiep-phong-van-moi-truong-lam-viec-ky-nang": "Careers, Job Interviews, Workplaces & Skills",
+  "nghe-nghiep-tu-vung": "Occupations & Professions",
+  "tim-viec-hop-dong-luong-tu-vung": "Job Search, Contracts & Salary",
+  "van-phong-cong-viec-tu-vung": "Office & Workplace",
+  "hop-thuyet-trinh-bao-cao-tu-vung": "Meetings, Presentations & Reports",
+  "hoc-nghe-dao-tao-tu-vung": "Vocational Training",
+  "ky-nang-kinh-nghiem-tu-vung": "Skills & Experience",
+  "kinh-doanh-khoi-nghiep-tai-chinh-dau-tu-thue-thuong-mai": "Business, Start-ups, Finance, Investment & Trade",
+  "kinh-doanh-thuong-mai-tu-vung": "Business & Trade",
+  "tai-chinh-thue-bao-hiem-tu-vung": "Finance, Tax & Insurance",
+  "nong-nghiep-cong-nghiep-san-xuat-chuoi-cung-ung": "Agriculture, Industry, Manufacturing & Supply Chains",
+  "nong-nghiep-tu-vung": "Agriculture",
+  "cong-nghiep-san-xuat-tu-vung": "Industry & Manufacturing",
+  "xa-hoi-phap-luat-chinh-tri": "Society, Law & Politics",
+  "chinh-phu-chinh-sach-bau-cu-quyen-cong-dan": "Government, Policy, Elections & Civic Rights",
+  "chinh-quyen-hanh-chinh-tu-vung": "Government & Public Administration",
+  "giay-to-thu-tuc-tu-vung": "Documents & Procedures",
+  "chinh-tri-bau-cu-tu-vung": "Politics & Elections",
+  "phap-luat-toa-an-toi-pham-an-ninh-trat-tu": "Law, Courts, Crime & Public Safety",
+  "luat-phap-toa-an-tu-vung": "Law & Courts",
+  "toi-pham-canh-sat-tu-vung": "Crime & Police",
+  "khan-cap-an-toan-tu-vung": "Emergencies & Safety",
+  "dan-so-do-thi-hoa-bat-binh-dang-phuc-loi-xa-hoi-tu-thien": "Demographics, Urbanization, Inequality & Social Welfare",
+  "xa-hoi-cong-dong-tu-vung": "Society & Community",
+  "phuc-loi-tu-thien-tu-vung": "Welfare & Charity",
+  "quoc-tich-di-cu-tu-vung": "Nationality & Migration",
+  "van-hoa-phong-tuc-ton-giao-le-hoi-lich-su": "Culture, Customs, Religion, Festivals & History",
+  "le-tet-phong-tuc-van-hoa-tu-vung": "Festivals, Customs & Culture",
+  "tiec-sinh-nhat-tu-vung": "Parties & Birthdays",
+  "su-kien-hoat-dong-tu-vung": "Events & Activities",
+  "ton-giao-tu-vung": "Religion",
+  "lich-su-chien-tranh-tu-vung": "History & War",
+  "nhan-vat-noi-tieng-tu-vung": "Famous People",
+  "khoa-hoc-cong-nghe-truyen-thong": "Science, Technology & Media",
+  "cong-nghe-thong-tin-tri-tue-nhan-tao-mang-xa-hoi-an-ninh-mang": "IT, Artificial Intelligence, Social Media & Cybersecurity",
+  "may-tinh-internet-tu-vung": "Computers & the Internet",
+  "dien-thoai-lien-lac-tu-vung": "Phones & Communication",
+  "may-moc-ky-thuat-tu-vung": "Machines & Engineering",
+  "khoa-hoc-tu-nhien-vat-ly-hoa-hoc-sinh-hoc-thien-van-hoc": "Natural Sciences: Physics, Chemistry, Biology & Astronomy",
+  "khoa-hoc-phat-minh-tu-vung": "Science & Inventions",
+  "vu-tru-thien-van-tu-vung": "Space & Astronomy",
+  "bao-chi-truyen-thong-quang-cao-xuat-ban": "Journalism, Media, Advertising & Publishing",
+  "bao-chi-tin-tuc-tu-vung": "Journalism & News",
+  "truyen-hinh-phat-thanh-tu-vung": "Television & Radio",
+  "quang-cao-xuat-ban-tu-vung": "Advertising & Publishing",
+  "nghe-thuat-giai-tri": "Arts & Entertainment",
+  "van-hoc-sach-bao-tho-ca": "Literature, Books & Poetry",
+  "doc-viet-sach-tu-vung": "Reading, Writing & Books",
+  "van-hoc-tho-ca-tu-vung": "Literature & Poetry",
+  "dien-anh-san-khau-nhiep-anh-hoi-hoa-dieu-khac": "Film, Theatre, Photography, Painting & Sculpture",
+  "dien-anh-tu-vung": "Film & Cinema",
+  "san-khau-bao-tang-trien-lam-tu-vung": "Theatre, Museums & Exhibitions",
+  "nhiep-anh-tu-vung": "Photography",
+  "hoi-hoa-thu-cong-tu-vung": "Painting & Crafts",
+  "am-nhac-nhac-cu-tro-choi-so-thich-ca-nhan": "Music, Instruments, Games & Hobbies",
+  "am-nhac-tu-vung": "Music",
+  "nhac-cu-tu-vung": "Musical Instruments",
+  "tro-choi-giai-tri-tu-vung": "Games & Entertainment",
+  "so-thich-thoi-gian-ranh-tu-vung": "Hobbies & Free Time",
+  "thien-nhien-moi-truong": "Nature & Environment",
+  "he-sinh-thai-dong-thuc-vat-dia-ly-dia-hinh": "Ecosystems, Animals, Plants, Geography & Landforms",
+  "thu-cung-vat-nuoi-tu-vung": "Pets & Domestic Animals",
+  "thu-hoang-da-tu-vung": "Wild Animals",
+  "chim-tu-vung": "Birds",
+  "con-trung-sau-bo-tu-vung": "Insects",
+  "bo-sat-luong-cu-tu-vung": "Reptiles & Amphibians",
+  "sinh-vat-bien-tu-vung": "Marine Life",
+  "cay-coi-hoa-tu-vung": "Plants & Flowers",
+  "dia-hinh-canh-quan-tu-vung": "Landforms & Landscapes",
+  "quoc-gia-chau-luc-vung-tu-vung": "Countries, Continents & Regions",
+  "thanh-pho-dia-danh-tu-vung": "Cities & Place Names",
+  "bien-doi-khi-hau-o-nhiem-nang-luong-bao-ton-tai-nguyen": "Climate Change, Pollution, Energy & Conservation",
+  "moi-truong-khi-hau-tu-vung": "Environment & Climate",
+  "nang-luong-tai-nguyen-tu-vung": "Energy & Natural Resources"
+ },
+ "chapters": {
+  "A1-1": "Nouns & Articles",
+  "A1-2": "Pronouns",
+  "A1-3": "Verbs",
+  "A1-4": "Tenses",
+  "A1-5": "Cases",
+  "A1-6": "Prepositions",
+  "A1-7": "Adjectives & Adverbs",
+  "A1-8": "Sentence Structure",
+  "A1-9": "Foundations: Pronunciation, Numbers & Time",
+  "A2-1": "Nouns",
+  "A2-2": "Pronouns & Quantifiers",
+  "A2-3": "Verbs",
+  "A2-4": "Tenses",
+  "A2-5": "Cases & Object Order",
+  "A2-6": "Prepositions",
+  "A2-7": "Adjectives",
+  "A2-8": "Subordinate Clauses & Sentence Structure",
+  "A2-9": "Additional Grammar",
+  "B1-1": "Nouns",
+  "B1-2": "Pronouns",
+  "B1-3": "Verbs",
+  "B1-4": "Tense, Voice & Konjunktiv",
+  "B1-5": "Genitive",
+  "B1-6": "Prepositions with Genitive",
+  "B1-7": "Participles, Adjectives & Adverbs",
+  "B1-8": "Clauses & Sentence Structure",
+  "B2-1": "Nominalisation, Compounds & Suffixes",
+  "B2-2": "Modal, Reflexive & Prefix Verbs",
+  "B2-3": "Tense, Passive & Konjunktiv",
+  "B2-4": "Advanced Genitive Prepositions & Postpositions",
+  "B2-5": "Participles & Extended Adjectival Structures",
+  "B2-6": "Sentence Structure & Connectors",
+  "B2-9": "Additional Grammar"
+ },
+ "lessons": {
+  "quick": {
+   "role": "reference",
+   "title_vi": "Tra nhanh: mạo từ, đại từ, giới từ, thì"
+  },
+  "a1-1": {
+   "role": "reference",
+   "title_vi": "Nền tảng: đại từ, mạo từ, chia động từ, trật tự câu"
+  },
+  "a1-2": {
+   "role": "reference",
+   "title_vi": "Perfekt, động từ tách, phủ định, sở hữu, số nhiều, giờ"
+  },
+  "gw-a1": {
+   "role": "reference",
+   "title_vi": "Từ chức năng A1: mạo từ, đại từ, giới từ, liên từ…"
+  },
+  "a2-l11": {
+   "role": "reference",
+   "title_vi": "Dativ, Imperativ, sollen"
+  },
+  "a2-l12": {
+   "role": "reference",
+   "title_vi": "Wo/Wohin, giới từ hai chiều, wenn, Wann?"
+  },
+  "a2-l13": {
+   "role": "reference",
+   "title_vi": "Tính từ sau der/die/das, Genitiv, câu hỏi gián tiếp"
+  },
+  "a2-l14": {
+   "role": "reference",
+   "title_vi": "Reflexivpronomen, tính từ sau ein, sollte"
+  },
+  "a2-l15": {
+   "role": "reference",
+   "title_vi": "aber/denn/sondern, Konjunktiv II, tính từ không mạo từ"
+  },
+  "a2-l16": {
+   "role": "reference",
+   "title_vi": "zu + Infinitiv, động từ + giới từ"
+  },
+  "a2-l17": {
+   "role": "reference",
+   "title_vi": "Mệnh đề quan hệ, mögen, n-Deklination"
+  },
+  "a2-l18": {
+   "role": "reference",
+   "title_vi": "Präteritum, als/wenn, obwohl"
+  },
+  "a2-l19": {
+   "role": "reference",
+   "title_vi": "während/bevor/seit, chỉ thời gian"
+  },
+  "a2-l20": {
+   "role": "reference",
+   "title_vi": "wenn (điều kiện), damit / um … zu, brauchen"
+  },
+  "sys-b1": {
+   "role": "reference",
+   "title_vi": "Tổng hợp: câu và cách kết hợp câu"
+  },
+  "sys-b2": {
+   "role": "reference",
+   "title_vi": "Tổng hợp: động từ"
+  },
+  "sys-b3": {
+   "role": "reference",
+   "title_vi": "Tổng hợp: danh từ (Genitiv, n-Deklination)"
+  },
+  "sys-b4": {
+   "role": "reference",
+   "title_vi": "Tổng hợp: mạo từ & tính từ"
+  },
+  "sys-b5": {
+   "role": "reference",
+   "title_vi": "Tổng hợp: đại từ"
+  },
+  "sys-a4": {
+   "role": "reference",
+   "title_vi": "Động từ theo mẫu đổi nguyên âm"
+  },
+  "b-l21": {
+   "role": "reference",
+   "title_vi": "So sánh hơn/nhất trước danh từ · Bị động hiện tại & Präteritum"
+  },
+  "b-l2130": {
+   "role": "reference",
+   "title_vi": "Khung câu (Satzklammer) B1"
+  },
+  "b-l22": {
+   "role": "reference",
+   "title_vi": "Trạng từ tình thái · Bị động với động từ khuyết thiếu"
+  },
+  "b-l23": {
+   "role": "reference",
+   "title_vi": "Động từ khuyết thiếu ở Perfekt · je … desto / umso (càng … càng)"
+  },
+  "b-l24": {
+   "role": "reference",
+   "title_vi": "Giới từ + Genitiv · Động từ + nguyên mẫu không zu"
+  },
+  "b-l25": {
+   "role": "reference",
+   "title_vi": "Phân từ làm tính từ · Tính từ làm danh từ"
+  },
+  "b-l26": {
+   "role": "reference",
+   "title_vi": "Lời nói gián tiếp (Konjunktiv I) · Mệnh đề quan hệ với was"
+  },
+  "b-l27": {
+   "role": "reference",
+   "title_vi": "Trạng từ chỉ nơi chốn / hướng · Konjunktiv II quá khứ"
+  },
+  "b-l28": {
+   "role": "reference",
+   "title_vi": "Chức năng của es · Bị động Perfekt · Chức năng của werden"
+  },
+  "b-l29": {
+   "role": "reference",
+   "title_vi": "Plusquamperfekt · Mệnh đề với nachdem"
+  },
+  "b-l30": {
+   "role": "reference",
+   "title_vi": "Vị trí tân ngữ Dativ & Akkusativ"
+  },
+  "gw-b1": {
+   "role": "reference",
+   "title_vi": "Từ chức năng B1: liên từ, trạng từ, tiểu từ"
+  },
+  "b-l1": {
+   "role": "reference",
+   "title_vi": "Hóa trị động từ · Cụm danh từ + động từ (Funktionsverben)"
+  },
+  "b-l112": {
+   "role": "reference",
+   "title_vi": "Tóm tắt trật tự câu B2"
+  },
+  "b-l2": {
+   "role": "reference",
+   "title_vi": "Bổ ngữ Dativ & Akkusativ trong Mittelfeld"
+  },
+  "b-l3": {
+   "role": "reference",
+   "title_vi": "Đối lập: während, jedoch, dagegen, hingegen, allerdings · entgegen, im Gegensatz zu"
+  },
+  "b-l4": {
+   "role": "reference",
+   "title_vi": "Biến cách tính từ (3 kiểu)"
+  },
+  "b-l5": {
+   "role": "reference",
+   "title_vi": "Liên từ hai vế · Từ thay thế & đại từ giới từ da(r)- / wo(r)-"
+  },
+  "b-l6": {
+   "role": "reference",
+   "title_vi": "Bị động: mọi dạng, tác nhân & bị động vô nhân xưng"
+  },
+  "b-l7": {
+   "role": "reference",
+   "title_vi": "Lời nói gián tiếp (Konjunktiv I) · sollen / wollen nghĩa chủ quan"
+  },
+  "b-l8": {
+   "role": "reference",
+   "title_vi": "Động từ khuyết thiếu: nghĩa khách quan & phủ định"
+  },
+  "b-l9": {
+   "role": "reference",
+   "title_vi": "Giới từ cố định với danh từ, động từ, tính từ"
+  },
+  "b-l10": {
+   "role": "reference",
+   "title_vi": "Phân từ làm tính từ: Partizip I & II (mở rộng)"
+  },
+  "b-l11": {
+   "role": "reference",
+   "title_vi": "Kết quả: sodass, so … dass, solch/derartig … dass, folglich, infolgedessen"
+  },
+  "b-l12": {
+   "role": "reference",
+   "title_vi": "Nachfeld: so sánh sau khung động từ"
+  },
+  "gw-b2": {
+   "role": "reference",
+   "title_vi": "Từ chức năng B2: liên từ, giới từ, trạng từ"
+  },
+  "slang": {
+   "role": "reference",
+   "title_vi": "Tiếng lóng & tiếng Đức đời thường"
+  },
+  "g-A1-22": {
+   "role": "core",
+   "title_de": "Genus: der, die, das",
+   "title_vi": "Giống: der, die, das"
+  },
+  "g-A1-23": {
+   "role": "core",
+   "title_de": "Plural",
+   "title_vi": "Số nhiều"
+  },
+  "g-A1-24": {
+   "role": "core",
+   "title_de": "Artikel: Nominativ & Akkusativ",
+   "title_vi": "Mạo từ: chủ cách & đối cách"
+  },
+  "g-A1-25": {
+   "role": "core",
+   "title_de": "Komposita (zusammengesetzte Nomen)",
+   "title_vi": "Danh từ ghép"
+  },
+  "g-A1-02": {
+   "role": "core",
+   "title_de": "Personalpronomen (Nominativ)",
+   "title_vi": "Đại từ nhân xưng (chủ cách)"
+  },
+  "g-A1-03": {
+   "role": "core",
+   "title_de": "du oder Sie? (Anrede)",
+   "title_vi": "du hay Sie? (cách xưng hô)"
+  },
+  "g-A1-26": {
+   "role": "core",
+   "title_de": "Personalpronomen im Akkusativ",
+   "title_vi": "Đại từ nhân xưng đối cách"
+  },
+  "g-A1-27": {
+   "role": "core",
+   "title_de": "Possessivartikel (mein, dein …)",
+   "title_vi": "Tính từ sở hữu (của tôi, của bạn…)"
+  },
+  "g-A1-29": {
+   "role": "core",
+   "title_de": "Demonstrativ-, Indefinit- & Fragewörter",
+   "title_vi": "Chỉ định, bất định & từ để hỏi"
+  },
+  "g-A1-33": {
+   "role": "core",
+   "title_de": "Possessivpronomen (meiner, meins, meine …)",
+   "title_vi": "Đại từ sở hữu (của tôi, của bạn …)"
+  },
+  "g-A1-04": {
+   "role": "core",
+   "title_de": "Präsens: regelmäßige Verben",
+   "title_vi": "Hiện tại: động từ có quy tắc"
+  },
+  "g-A1-05": {
+   "role": "core",
+   "title_de": "Verben mit Vokalwechsel",
+   "title_vi": "Động từ đổi nguyên âm"
+  },
+  "g-A1-06": {
+   "role": "core",
+   "title_de": "sein & haben",
+   "title_vi": "sein (là) & haben (có)"
+  },
+  "g-A1-07": {
+   "role": "core",
+   "title_de": "Modalverben: können, müssen, wollen, möchten, mögen",
+   "title_vi": "Động từ khuyết thiếu: können, müssen, wollen, möchten, mögen"
+  },
+  "g-A1-08": {
+   "role": "core",
+   "title_de": "Trennbare Verben",
+   "title_vi": "Động từ tách được"
+  },
+  "g-A1-09": {
+   "role": "core",
+   "title_de": "Imperativ (Befehl, Bitte)",
+   "title_vi": "Mệnh lệnh thức"
+  },
+  "g-A1-12": {
+   "role": "core",
+   "title_de": "„es gibt“ & unpersönliches „es“",
+   "title_vi": "„es gibt“ & „es“ vô nhân xưng"
+  },
+  "g-A1-X1": {
+   "role": "core",
+   "title_de": "Untrennbare Verben (be-, emp-, ent-, er-, ge-, miss-, ver-, zer-)",
+   "title_vi": "Động từ không tách (be-, emp-, ent-, er-, ge-, miss-, ver-, zer-)"
+  },
+  "g-A1-10": {
+   "role": "core",
+   "title_de": "Perfekt (Vergangenheit im Gespräch)",
+   "title_vi": "Perfekt (quá khứ trong hội thoại)"
+  },
+  "g-A1-11": {
+   "role": "core",
+   "title_de": "Präteritum von sein & haben",
+   "title_vi": "Quá khứ đơn của sein & haben"
+  },
+  "g-A1-28": {
+   "role": "core",
+   "title_de": "Dativ: Pronomen, Artikel & Verben",
+   "title_vi": "Dativ: đại từ, mạo từ & động từ"
+  },
+  "g-A1-35": {
+   "role": "core",
+   "title_de": "Präpositionen mit Akkusativ und Dativ",
+   "title_vi": "Giới từ + Akkusativ / Dativ"
+  },
+  "g-A1-36": {
+   "role": "core",
+   "title_de": "Wo? Wohin? Woher?",
+   "title_vi": "Ở đâu? Đi đâu? Từ đâu?"
+  },
+  "g-A1-37": {
+   "role": "core",
+   "title_de": "Zeitpräpositionen: am, um, im, von … bis, ab, seit, vor, nach, in",
+   "title_vi": "Giới từ chỉ thời gian"
+  },
+  "g-A1-30": {
+   "role": "core",
+   "title_de": "Adjektiv nach „sein“ (ohne Endung)",
+   "title_vi": "Tính từ sau \"sein\" (không đuôi)"
+  },
+  "g-A1-31": {
+   "role": "core",
+   "title_de": "Adjektivendungen – Einstieg (Nominativ & Akkusativ)",
+   "title_vi": "Đuôi tính từ – nhập môn (Nom. & Akk.)"
+  },
+  "g-A1-32": {
+   "role": "core",
+   "title_de": "Komparativ & Superlativ – Einstieg",
+   "title_vi": "So sánh hơn & so sánh nhất – nhập môn"
+  },
+  "g-A1-38": {
+   "role": "functional",
+   "title_de": "Wegbeschreibung & Richtungen",
+   "title_vi": "Chỉ đường & phương hướng"
+  },
+  "g-A1-41": {
+   "role": "core",
+   "title_de": "Häufigkeit & Zeitadverbien",
+   "title_vi": "Tần suất & trạng từ thời gian"
+  },
+  "g-A1-13": {
+   "role": "core",
+   "title_de": "Aussagesatz: Verb auf Position 2",
+   "title_vi": "Câu trần thuật: động từ ở vị trí 2"
+  },
+  "g-A1-14": {
+   "role": "core",
+   "title_de": "Inversion: Zeit oder Ort zuerst",
+   "title_vi": "Đảo ngữ: thời gian/nơi chốn lên đầu"
+  },
+  "g-A1-15": {
+   "role": "core",
+   "title_de": "W-Fragen",
+   "title_vi": "Câu hỏi với từ để hỏi"
+  },
+  "g-A1-16": {
+   "role": "core",
+   "title_de": "Ja/Nein-Fragen & Antworten",
+   "title_vi": "Câu hỏi Có/Không & trả lời"
+  },
+  "g-A1-17": {
+   "role": "core",
+   "title_de": "Satzklammer (Modalverb, Perfekt, trennbares Verb)",
+   "title_vi": "Khung động từ"
+  },
+  "g-A1-18": {
+   "role": "core",
+   "title_de": "Konjunktionen: und, oder, aber",
+   "title_vi": "Liên từ: und, oder, aber"
+  },
+  "g-A1-19": {
+   "role": "core",
+   "title_de": "Verneinung: nicht & kein",
+   "title_vi": "Phủ định: nicht & kein"
+  },
+  "g-A1-20": {
+   "role": "core",
+   "title_de": "Nebensatz – Einstieg: weil, dass, wenn",
+   "title_vi": "Mệnh đề phụ – nhập môn: weil, dass, wenn"
+  },
+  "g-A1-21": {
+   "role": "core",
+   "title_de": "Weitere Verneinungen & „doch“",
+   "title_vi": "Phủ định mở rộng & „doch“"
+  },
+  "g-A1-01": {
+   "role": "core",
+   "title_de": "Alphabet, Umlaute & wichtige Laute",
+   "title_vi": "Bảng chữ cái, Umlaut & âm quan trọng"
+  },
+  "g-A1-34": {
+   "role": "functional",
+   "title_de": "Körperteile & Schmerzen",
+   "title_vi": "Bộ phận cơ thể & cơn đau"
+  },
+  "g-A1-39": {
+   "role": "core",
+   "title_de": "Zahlen",
+   "title_vi": "Số đếm"
+  },
+  "g-A1-40": {
+   "role": "core",
+   "title_de": "Uhrzeit, Datum, Tage & Monate",
+   "title_vi": "Giờ, ngày tháng, thứ & tháng"
+  },
+  "g-A2-28": {
+   "role": "core",
+   "title_de": "N-Deklination (schwache Maskulina)",
+   "title_vi": "Biến cách -n (danh từ đực yếu)"
+  },
+  "g-A2-33": {
+   "role": "core",
+   "title_de": "Artikelwörter als Pronomen (einer, meiner, keiner)",
+   "title_vi": "Từ hạn định dùng như đại từ"
+  },
+  "g-A2-34": {
+   "role": "core",
+   "title_de": "Indefinitpronomen: man, jemand, niemand, etwas …",
+   "title_vi": "Đại từ bất định"
+  },
+  "g-A2-35": {
+   "role": "core",
+   "title_de": "welcher? · was für ein? · wie viel(e)?",
+   "title_vi": "nào? · loại gì? · bao nhiêu?"
+  },
+  "g-A2-37": {
+   "role": "core",
+   "title_de": "Possessivartikel in allen Fällen",
+   "title_vi": "Mạo từ sở hữu ở mọi cách"
+  },
+  "g-A2-03": {
+   "role": "core",
+   "title_de": "Modalverben: dürfen, sollen & sollte",
+   "title_vi": "Khuyết thiếu: dürfen, sollen & sollte"
+  },
+  "g-A2-04": {
+   "role": "core",
+   "title_de": "Imperativ erweitert",
+   "title_vi": "Mệnh lệnh: nâng cao"
+  },
+  "g-A2-05": {
+   "role": "core",
+   "title_de": "Reflexive Verben",
+   "title_vi": "Động từ phản thân"
+  },
+  "g-A2-07": {
+   "role": "core",
+   "title_de": "Verben mit Präpositionen",
+   "title_vi": "Động từ đi với giới từ"
+  },
+  "g-A2-08": {
+   "role": "core",
+   "title_de": "da(r)- und wo(r)- (Pronominaladverbien)",
+   "title_vi": "da(r)- và wo(r)-"
+  },
+  "g-A2-11": {
+   "role": "core",
+   "title_de": "werden als Vollverb",
+   "title_vi": "werden làm động từ chính"
+  },
+  "g-A2-26": {
+   "role": "core",
+   "title_de": "Verbvalenz: was ein Verb „braucht“",
+   "title_vi": "Hóa trị: động từ \"cần\" gì"
+  },
+  "g-A2-01": {
+   "role": "core",
+   "title_de": "Perfekt: alle Partizip-II-Typen",
+   "title_vi": "Perfekt: mọi loại Partizip II"
+  },
+  "g-A2-X1": {
+   "role": "core",
+   "title_de": "lassen",
+   "title_vi": "lassen (để, cho phép, nhờ làm, bỏ lại)"
+  },
+  "g-A2-02": {
+   "role": "core",
+   "title_de": "Präteritum (Erzählen & Schreiben)",
+   "title_vi": "Präteritum (kể chuyện & viết)"
+  },
+  "g-A2-X2": {
+   "role": "core",
+   "title_de": "Modalverben im Präteritum",
+   "title_vi": "Động từ khuyết thiếu ở Präteritum"
+  },
+  "g-A2-13": {
+   "role": "core",
+   "title_de": "Futur I – Einstieg: werden + Infinitiv",
+   "title_vi": "Futur I – nhập môn: werden + Infinitiv"
+  },
+  "g-A2-14": {
+   "role": "core",
+   "title_de": "Passiv Präsens – Einstieg",
+   "title_vi": "Bị động Präsens – nhập môn"
+  },
+  "g-A2-06": {
+   "role": "core",
+   "title_de": "Dativ-Verben & Dativ + Akkusativ",
+   "title_vi": "Động từ + Dativ & Dativ + Akkusativ"
+  },
+  "g-A2-15": {
+   "role": "core",
+   "title_de": "Stellung der Objekte (Dativ & Akkusativ)",
+   "title_vi": "Thứ tự tân ngữ (Dativ & Akkusativ)"
+  },
+  "g-A2-27": {
+   "role": "core",
+   "title_de": "Genitiv",
+   "title_vi": "Genitiv (sở hữu cách)"
+  },
+  "g-A2-36": {
+   "role": "core",
+   "title_de": "Die vier Fälle im Überblick",
+   "title_vi": "Tổng quan bốn cách"
+  },
+  "g-A2-12": {
+   "role": "core",
+   "title_de": "Wo/Wohin-Verbpaare: stehen–stellen …",
+   "title_vi": "Cặp động từ vị trí – đặt để"
+  },
+  "g-A2-38": {
+   "role": "core",
+   "title_de": "Wechselpräpositionen (9)",
+   "title_vi": "Giới từ hai chiều (9)"
+  },
+  "g-A2-39": {
+   "role": "core",
+   "title_de": "Temporale Präpositionen",
+   "title_vi": "Giới từ chỉ thời gian"
+  },
+  "g-A2-40": {
+   "role": "core",
+   "title_de": "Ortsadverbien & hin / her",
+   "title_vi": "Trạng từ nơi chốn & hin / her"
+  },
+  "g-A2-29": {
+   "role": "core",
+   "title_de": "Adjektivdeklination nach bestimmtem Artikel",
+   "title_vi": "Đuôi tính từ sau mạo từ xác định"
+  },
+  "g-A2-30": {
+   "role": "core",
+   "title_de": "Adjektivdeklination nach unbestimmtem Artikel",
+   "title_vi": "Đuôi tính từ sau ein-/kein-/mein-"
+  },
+  "g-A2-31": {
+   "role": "core",
+   "title_de": "Adjektivdeklination ohne Artikel",
+   "title_vi": "Đuôi tính từ khi không có mạo từ"
+  },
+  "g-A2-32": {
+   "role": "core",
+   "title_de": "Komparativ & Superlativ",
+   "title_vi": "So sánh hơn & so sánh nhất"
+  },
+  "g-A2-41": {
+   "role": "core",
+   "title_de": "Zeitadverbien (erweitert)",
+   "title_vi": "Trạng từ thời gian (mở rộng)"
+  },
+  "g-A2-09": {
+   "role": "core",
+   "title_de": "Konjunktiv II: Wunsch, Höflichkeit, Rat",
+   "title_vi": "Konjunktiv II: ước muốn, lịch sự, lời khuyên"
+  },
+  "g-A2-10": {
+   "role": "core",
+   "title_de": "zu + Infinitiv",
+   "title_vi": "zu + nguyên mẫu"
+  },
+  "g-A2-16": {
+   "role": "core",
+   "title_de": "Nebensatz: dass, weil, ob",
+   "title_vi": "Mệnh đề phụ: dass, weil, ob"
+  },
+  "g-A2-17": {
+   "role": "core",
+   "title_de": "wenn · als · wann",
+   "title_vi": "wenn · als · wann (khi)"
+  },
+  "g-A2-18": {
+   "role": "core",
+   "title_de": "obwohl · während · bevor · seit(dem) · bis",
+   "title_vi": "mặc dù · trong khi · trước khi · kể từ khi · cho đến khi"
+  },
+  "g-A2-19": {
+   "role": "core",
+   "title_de": "damit & um … zu (Zweck)",
+   "title_vi": "damit & um … zu (mục đích)"
+  },
+  "g-A2-20": {
+   "role": "core",
+   "title_de": "denn · sondern · entweder … oder",
+   "title_vi": "denn · sondern · entweder … oder"
+  },
+  "g-A2-21": {
+   "role": "core",
+   "title_de": "deshalb · darum · deswegen · trotzdem",
+   "title_vi": "vì vậy · tuy nhiên (dù vậy)"
+  },
+  "g-A2-22": {
+   "role": "core",
+   "title_de": "Indirekte Fragen",
+   "title_vi": "Câu hỏi gián tiếp"
+  },
+  "g-A2-23": {
+   "role": "core",
+   "title_de": "Relativsätze",
+   "title_vi": "Mệnh đề quan hệ"
+  },
+  "g-A2-24": {
+   "role": "core",
+   "title_de": "Wortstellung im Mittelfeld: TeKaMoLo",
+   "title_vi": "Trật tự ở giữa câu: TeKaMoLo"
+  },
+  "g-A2-25": {
+   "role": "core",
+   "title_de": "Satzmelodie & Betonung",
+   "title_vi": "Ngữ điệu & trọng âm"
+  },
+  "g-A2-42": {
+   "role": "core",
+   "title_de": "Ordnungszahlen, Datum & Jahreszahlen",
+   "title_vi": "Số thứ tự, ngày tháng & năm"
+  },
+  "g-B1-27": {
+   "role": "core",
+   "title_de": "Substantivierte Adjektive & Partizipien",
+   "title_vi": "Tính từ & phân từ danh từ hóa"
+  },
+  "g-B1-X1": {
+   "role": "core",
+   "title_de": "N-Deklination (vollständig)",
+   "title_vi": "Biến cách -n (đầy đủ)"
+  },
+  "g-B1-20": {
+   "role": "core",
+   "title_de": "Relativsätze: was, wo, dessen/deren",
+   "title_vi": "Mệnh đề quan hệ: was, wo, dessen/deren"
+  },
+  "g-B1-28": {
+   "role": "core",
+   "title_de": "Indefinitpronomen & Mengenwörter",
+   "title_vi": "Đại từ bất định & từ chỉ lượng"
+  },
+  "g-B1-29": {
+   "role": "core",
+   "title_de": "derselbe · der gleiche · jener",
+   "title_vi": "cùng một · giống · cái kia"
+  },
+  "g-B1-X3": {
+   "role": "core",
+   "title_de": "irgendwelche · irgendjemand · irgendetwas · sämtliche",
+   "title_vi": "irgendwelche · irgendjemand · irgendetwas · sämtliche"
+  },
+  "g-B1-05": {
+   "role": "core",
+   "title_de": "Modalverben im Perfekt (Ersatzinfinitiv)",
+   "title_vi": "Động từ khuyết thiếu ở Perfekt"
+  },
+  "g-B1-06": {
+   "role": "core",
+   "title_de": "Verben mit Infinitiv ohne „zu“",
+   "title_vi": "Động từ + nguyên mẫu không „zu“"
+  },
+  "g-B1-12": {
+   "role": "core",
+   "title_de": "Funktionen von „es“",
+   "title_vi": "Các chức năng của „es“"
+  },
+  "g-B1-14": {
+   "role": "core",
+   "title_de": "Reflexiv & reziprok: sich / einander",
+   "title_vi": "Phản thân & tương hỗ: sich / einander"
+  },
+  "g-B1-01": {
+   "role": "core",
+   "title_de": "Plusquamperfekt",
+   "title_vi": "Quá khứ hoàn thành"
+  },
+  "g-B1-02": {
+   "role": "core",
+   "title_de": "Futur I (Zukunft & Vermutung)",
+   "title_vi": "Futur I (tương lai & phỏng đoán)"
+  },
+  "g-B1-03": {
+   "role": "core",
+   "title_de": "Passiv: Präsens & Präteritum",
+   "title_vi": "Bị động: hiện tại & quá khứ đơn"
+  },
+  "g-B1-04": {
+   "role": "core",
+   "title_de": "Passiv: Modalverben & Perfekt",
+   "title_vi": "Bị động: với động từ khuyết thiếu & Perfekt"
+  },
+  "g-B1-X4": {
+   "role": "core",
+   "title_de": "brauchen + zu · sich lassen + Infinitiv · trennbar oder untrennbar?",
+   "title_vi": "brauchen + zu · sich lassen + Infinitiv · tách hay không tách?"
+  },
+  "g-B1-X5": {
+   "role": "core",
+   "title_de": "Verben mit Präpositionen (erweitert)",
+   "title_vi": "Động từ + giới từ (mở rộng)"
+  },
+  "g-B1-07": {
+   "role": "core",
+   "title_de": "Konjunktiv II Gegenwart: Bedingung, Wunsch, Vorschlag",
+   "title_vi": "Konjunktiv II hiện tại: điều kiện, ước muốn, đề nghị"
+  },
+  "g-B1-08": {
+   "role": "core",
+   "title_de": "Konjunktiv II Vergangenheit",
+   "title_vi": "Konjunktiv II quá khứ"
+  },
+  "g-B1-09": {
+   "role": "core",
+   "title_de": "als ob / als wenn",
+   "title_vi": "như thể (als ob / als wenn)"
+  },
+  "g-B1-10": {
+   "role": "core",
+   "title_de": "Indirekte Rede & Konjunktiv I",
+   "title_vi": "Lời nói gián tiếp & Konjunktiv I"
+  },
+  "g-B1-13": {
+   "role": "core",
+   "title_de": "Funktionen von „werden“",
+   "title_vi": "Các chức năng của „werden“"
+  },
+  "g-B1-X2": {
+   "role": "core",
+   "title_de": "Genitiv (vollständig)",
+   "title_vi": "Genitiv (đầy đủ)"
+  },
+  "g-B1-30": {
+   "role": "core",
+   "title_de": "Präpositionen mit Genitiv",
+   "title_vi": "Giới từ + Genitiv"
+  },
+  "g-B1-11": {
+   "role": "core",
+   "title_de": "Partizip I & II als Adjektiv",
+   "title_vi": "Phân từ làm tính từ"
+  },
+  "g-B1-22": {
+   "role": "core",
+   "title_de": "Modaladverbien",
+   "title_vi": "Trạng từ tình thái"
+  },
+  "g-B1-26": {
+   "role": "core",
+   "title_de": "Komparativ & Superlativ als Attribut",
+   "title_vi": "So sánh trước danh từ"
+  },
+  "g-B1-32": {
+   "role": "core",
+   "title_de": "Richtungsadverbien: hin- & her-",
+   "title_vi": "Trạng từ hướng: hin- & her-"
+  },
+  "g-B1-15": {
+   "role": "core",
+   "title_de": "nachdem & Temporalsätze",
+   "title_vi": "nachdem & mệnh đề thời gian"
+  },
+  "g-B1-16": {
+   "role": "core",
+   "title_de": "Kausal-, Konzessiv- & Konsekutivsätze",
+   "title_vi": "Mệnh đề nguyên nhân, nhượng bộ & kết quả"
+  },
+  "g-B1-17": {
+   "role": "core",
+   "title_de": "je … desto / umso",
+   "title_vi": "càng … càng …"
+  },
+  "g-B1-18": {
+   "role": "core",
+   "title_de": "Zweiteilige Konjunktionen",
+   "title_vi": "Liên từ hai phần"
+  },
+  "g-B1-19": {
+   "role": "core",
+   "title_de": "um … zu · ohne … zu · (an)statt … zu",
+   "title_vi": "để · mà không · thay vì"
+  },
+  "g-B1-21": {
+   "role": "core",
+   "title_de": "Mittelfeld: Objekte, Adverbien & „nicht“",
+   "title_vi": "Giữa câu: tân ngữ, trạng từ & „nicht“"
+  },
+  "g-B1-23": {
+   "role": "core",
+   "title_de": "Negation: Überblick",
+   "title_vi": "Phủ định: tổng quan"
+  },
+  "g-B1-24": {
+   "role": "core",
+   "title_de": "Exklamativ-, Wunsch- & verkürzte Sätze",
+   "title_vi": "Câu cảm thán, ước muốn & câu rút gọn"
+  },
+  "g-B1-25": {
+   "role": "core",
+   "title_de": "Verbstellung: Überblick",
+   "title_vi": "Vị trí động từ: tổng quan"
+  },
+  "g-B1-31": {
+   "role": "core",
+   "title_de": "Modalpartikeln",
+   "title_vi": "Tiểu từ tình thái"
+  },
+  "g-B2-02": {
+   "role": "core",
+   "title_de": "Funktionsverbgefüge",
+   "title_vi": "Cụm động từ chức năng"
+  },
+  "g-B2-36": {
+   "role": "core",
+   "title_de": "Komposita: Fugenelemente",
+   "title_vi": "Từ ghép: yếu tố nối"
+  },
+  "g-B2-37": {
+   "role": "core",
+   "title_de": "Nomen-Suffixe",
+   "title_vi": "Hậu tố danh từ"
+  },
+  "g-B2-38": {
+   "role": "core",
+   "title_de": "Adjektiv- & Verb-Suffixe",
+   "title_vi": "Hậu tố tính từ & động từ"
+  },
+  "g-B2-44": {
+   "role": "core",
+   "title_de": "Nominalisierung & Nominalstil",
+   "title_vi": "Danh từ hóa & văn phong danh từ"
+  },
+  "g-B2-01": {
+   "role": "core",
+   "title_de": "Verbvalenz: Akkusativ, Dativ, Genitiv, Präposition",
+   "title_vi": "Hóa trị: Akk, Dat, Gen, giới từ"
+  },
+  "g-B2-08": {
+   "role": "core",
+   "title_de": "Modalverben: objektive Bedeutung",
+   "title_vi": "Động từ khuyết thiếu: nghĩa khách quan"
+  },
+  "g-B2-09": {
+   "role": "core",
+   "title_de": "Modalverben: subjektive Bedeutung",
+   "title_vi": "Động từ khuyết thiếu: nghĩa chủ quan"
+  },
+  "g-B2-10": {
+   "role": "core",
+   "title_de": "Modalverben & Negation",
+   "title_vi": "Động từ khuyết thiếu & phủ định"
+  },
+  "g-B2-X1": {
+   "role": "core",
+   "title_de": "Doppelpräfixe: durch-, über-, um-, unter-, wider-, wieder-",
+   "title_vi": "Tiền tố đôi: durch-, über-, um-, unter-, wider-, wieder-"
+  },
+  "g-B2-X2": {
+   "role": "core",
+   "title_de": "Reflexive Verben: Akkusativ oder Dativ?",
+   "title_vi": "Động từ phản thân: Akkusativ hay Dativ?"
+  },
+  "g-B2-03": {
+   "role": "core",
+   "title_de": "Tempus-Überblick & Futur II",
+   "title_vi": "Tổng quan các thì & Futur II"
+  },
+  "g-B2-04": {
+   "role": "core",
+   "title_de": "Passiv: alle Formen, Zustands- & unpersönliches Passiv",
+   "title_vi": "Bị động: mọi dạng, bị động trạng thái & vô nhân xưng"
+  },
+  "g-B2-05": {
+   "role": "core",
+   "title_de": "Passiversatzformen",
+   "title_vi": "Các dạng thay thế bị động"
+  },
+  "g-B2-06": {
+   "role": "core",
+   "title_de": "Konjunktiv II komplett: Bedingung, Wunsch, Vergangenheit",
+   "title_vi": "Konjunktiv II đầy đủ"
+  },
+  "g-B2-07": {
+   "role": "core",
+   "title_de": "Konjunktiv I & indirekte Rede komplett",
+   "title_vi": "Konjunktiv I & lời nói gián tiếp đầy đủ"
+  },
+  "g-B2-13": {
+   "role": "core",
+   "title_de": "Höflichkeit: Bitten, Vorschläge, Ratschläge",
+   "title_vi": "Lịch sự: nhờ vả, đề nghị, lời khuyên"
+  },
+  "g-B2-41": {
+   "role": "core",
+   "title_de": "Präpositionen nach Funktion (Überblick)",
+   "title_vi": "Giới từ theo chức năng (tổng quan)"
+  },
+  "g-B2-X3": {
+   "role": "core",
+   "title_de": "Genitivpräpositionen (anspruchsvoll) & Postpositionen",
+   "title_vi": "Giới từ + Genitiv nâng cao & giới từ đứng sau"
+  },
+  "g-B2-11": {
+   "role": "core",
+   "title_de": "Partizipialattribute (erweitert)",
+   "title_vi": "Cụm phân từ mở rộng"
+  },
+  "g-B2-33": {
+   "role": "core",
+   "title_de": "Adjektivdeklination: Überblick & Sonderfälle",
+   "title_vi": "Biến cách tính từ: tổng quan & trường hợp đặc biệt"
+  },
+  "g-B2-40": {
+   "role": "core",
+   "title_de": "Feste Präpositionen (Nomen & Adjektive)",
+   "title_vi": "Giới từ cố định (danh từ & tính từ)"
+  },
+  "g-B2-45": {
+   "role": "core",
+   "title_de": "Attribute beim Nomen",
+   "title_vi": "Định ngữ của danh từ"
+  },
+  "g-B2-X4": {
+   "role": "core",
+   "title_de": "Partizipialsätze (verkürzte Nebensätze)",
+   "title_vi": "Câu phân từ (mệnh đề phụ rút gọn)"
+  },
+  "g-B2-12": {
+   "role": "core",
+   "subgroup": "B2-6F",
+   "title_de": "zu-Infinitiv: erweiterte Formen",
+   "title_vi": "zu + nguyên mẫu: dạng mở rộng"
+  },
+  "g-B2-14": {
+   "role": "core",
+   "subgroup": "B2-6A",
+   "title_de": "Haupt- & Nebensatz: Konnektoren im Überblick",
+   "title_vi": "Câu chính & phụ: tổng quan từ nối"
+  },
+  "g-B2-15": {
+   "role": "core",
+   "subgroup": "B2-6A",
+   "title_de": "Kausale Konnektoren",
+   "title_vi": "Từ nối nguyên nhân"
+  },
+  "g-B2-16": {
+   "role": "core",
+   "subgroup": "B2-6A",
+   "title_de": "Temporale Konnektoren, Adverbien & Präpositionen",
+   "title_vi": "Từ nối, trạng từ & giới từ thời gian"
+  },
+  "g-B2-17": {
+   "role": "core",
+   "subgroup": "B2-6A",
+   "title_de": "Adversative & alternative Sätze",
+   "title_vi": "Quan hệ đối lập & lựa chọn"
+  },
+  "g-B2-18": {
+   "role": "core",
+   "subgroup": "B2-6A",
+   "title_de": "Modale Nebensätze",
+   "title_vi": "Mệnh đề cách thức"
+  },
+  "g-B2-19": {
+   "role": "core",
+   "subgroup": "B2-6B",
+   "title_de": "Finalsätze (Zweck)",
+   "title_vi": "Mệnh đề mục đích"
+  },
+  "g-B2-20": {
+   "role": "core",
+   "subgroup": "B2-6B",
+   "title_de": "Konsekutivsätze (Folge)",
+   "title_vi": "Mệnh đề kết quả"
+  },
+  "g-B2-21": {
+   "role": "core",
+   "subgroup": "B2-6B",
+   "title_de": "Konzessivsätze (Einräumung)",
+   "title_vi": "Mệnh đề nhượng bộ"
+  },
+  "g-B2-22": {
+   "role": "core",
+   "subgroup": "B2-6B",
+   "title_de": "Konditionalsätze (Bedingung)",
+   "title_vi": "Mệnh đề điều kiện"
+  },
+  "g-B2-23": {
+   "role": "core",
+   "subgroup": "B2-6B",
+   "title_de": "Komparativsätze (Vergleiche)",
+   "title_vi": "Mệnh đề so sánh"
+  },
+  "g-B2-24": {
+   "role": "core",
+   "subgroup": "B2-6C",
+   "title_de": "Zweiteilige Konnektoren (komplett)",
+   "title_vi": "Cặp từ nối (đầy đủ)"
+  },
+  "g-B2-25": {
+   "role": "core",
+   "subgroup": "B2-6C",
+   "title_de": "Additive Adverbien",
+   "title_vi": "Trạng từ bổ sung"
+  },
+  "g-B2-26": {
+   "role": "core",
+   "subgroup": "B2-6D",
+   "title_de": "Relativsätze: wer, was, wo(r)-, weiterführend",
+   "title_vi": "Mệnh đề quan hệ: wer, was, wo(r)-, bổ sung"
+  },
+  "g-B2-27": {
+   "role": "core",
+   "subgroup": "B2-6E",
+   "title_de": "Mittelfeld & Thema–Rhema",
+   "title_vi": "Giữa câu & Thema–Rhema"
+  },
+  "g-B2-28": {
+   "role": "core",
+   "subgroup": "B2-6E",
+   "title_de": "Position von „nicht“",
+   "title_vi": "Vị trí của „nicht“"
+  },
+  "g-B2-29": {
+   "role": "core",
+   "subgroup": "B2-6E",
+   "title_de": "Fragen & Aufforderungen: besondere Formen",
+   "title_vi": "Câu hỏi & yêu cầu: dạng đặc biệt"
+  },
+  "g-B2-30": {
+   "role": "core",
+   "subgroup": "B2-6E",
+   "title_de": "Nachfeld (Ausklammerung)",
+   "title_vi": "Hậu trường câu (Nachfeld)"
+  },
+  "g-B2-31": {
+   "role": "core",
+   "subgroup": "B2-6E",
+   "title_de": "Satzgefüge: Nebensätze 1. und 2. Grades",
+   "title_vi": "Câu phức: mệnh đề phụ cấp 1 & cấp 2"
+  },
+  "g-B2-32": {
+   "role": "core",
+   "subgroup": "B2-6E",
+   "title_de": "Textverweise & Textzusammenhang (Kohäsion)",
+   "title_vi": "Từ tham chiếu & liên kết văn bản"
+  },
+  "g-B2-39": {
+   "role": "core",
+   "subgroup": "B2-6D",
+   "title_de": "Verweiswörter: da(r)-/wo(r)- & es (Korrelat)",
+   "title_vi": "Từ trỏ: da(r)-/wo(r)- & es (correlate)"
+  },
+  "g-B2-42": {
+   "role": "core",
+   "subgroup": "B2-6C",
+   "title_de": "Adverbarten (Überblick)",
+   "title_vi": "Các loại trạng từ (tổng quan)"
+  },
+  "g-B2-43": {
+   "role": "core",
+   "subgroup": "B2-6C",
+   "title_de": "Modal- & Gradpartikeln (erweitert)",
+   "title_vi": "Tiểu từ tình thái & mức độ (mở rộng)"
+  },
+  "g-B2-34": {
+   "role": "core",
+   "title_de": "Artikelwörter: derjenige, solch-, manch-, sämtlich-, beide",
+   "title_vi": "Từ hạn định: derjenige, solch-, manch-, sämtlich-, beide"
+  },
+  "g-B2-35": {
+   "role": "core",
+   "title_de": "man, jemand, niemand: Deklination",
+   "title_vi": "man, jemand, niemand: biến cách"
+  }
+ },
+ "subgroups": {
+  "B2-6": [
+   {
+    "code": "B2-6A",
+    "name_vi": "Nghĩa của từ nối và cấu trúc mệnh đề",
+    "name_en": "Connector meaning and clause architecture"
+   },
+   {
+    "code": "B2-6B",
+    "name_vi": "Mục đích, kết quả, nhượng bộ, điều kiện",
+    "name_en": "Purpose, result, concession and condition"
+   },
+   {
+    "code": "B2-6C",
+    "name_vi": "Từ nối và trạng từ nâng cao",
+    "name_en": "Advanced connectors and adverbs"
+   },
+   {
+    "code": "B2-6D",
+    "name_vi": "Mệnh đề quan hệ và cấu trúc quy chiếu",
+    "name_en": "Relative clauses and reference structures"
+   },
+   {
+    "code": "B2-6E",
+    "name_vi": "Trật tự thông tin và liên kết văn bản",
+    "name_en": "Information structure and text cohesion"
+   },
+   {
+    "code": "B2-6F",
+    "name_vi": "Cấu trúc nguyên mẫu với zu",
+    "name_en": "Infinitive constructions"
+   }
+  ]
+ },
+ "lesson_topics": {
+  "g-A1-34": [
+   "bo-phan-co-the-tu-vung"
+  ],
+  "g-A1-38": [
+   "phuong-huong-chi-duong-tu-vung"
+  ]
+ },
+ "sets": {
+  "bt-LB1": {
+   "session_size": 15,
+   "title_en": "Verb conjugation (present tense)"
+  },
+  "pr-1.2": {
+   "session_size": 15,
+   "title_en": "Personal pronouns & forms of address"
+  },
+  "bt-LB2": {
+   "session_size": 15,
+   "title_en": "Strong verbs with vowel changes (e→i, a→ä)"
+  },
+  "bt-LB3": {
+   "session_size": 15,
+   "title_en": "Noun gender & articles (der / die / das)"
+  },
+  "bt-LB4": {
+   "session_size": 15,
+   "title_en": "Separable & inseparable verbs"
+  },
+  "bt-LB5": {
+   "session_size": 15,
+   "title_en": "Possessive determiners (mein, dein…)"
+  },
+  "bt-LB7": {
+   "session_size": 15,
+   "title_en": "Word order & time adverbs"
+  },
+  "bt-TB5": {
+   "session_size": 15,
+   "title_en": "sein, haben, werden & modal verbs"
+  },
+  "bt-LB8": {
+   "session_size": 15,
+   "title_en": "Perfekt (conversational past)"
+  },
+  "pr-8.3": {
+   "session_size": 8,
+   "title_en": "Prepositions with the accusative"
+  },
+  "bt-LB6": {
+   "session_size": 15,
+   "title_en": "Articles & pronouns: nominative / accusative / dative"
+  },
+  "pr-6.3": {
+   "session_size": 8,
+   "title_en": "Imperative"
+  },
+  "pr-7.3": {
+   "session_size": 15,
+   "title_en": "Prepositions with accusative / dative"
+  },
+  "pr-5.2": {
+   "session_size": 8,
+   "title_en": "Präteritum of sein and haben"
+  },
+  "bt-TB4": {
+   "session_size": 15,
+   "title_en": "Adjective endings"
+  },
+  "bt-A2-11": {
+   "session_size": 15,
+   "title_en": "Dative, imperative and sollen"
+  },
+  "bt-A2-12": {
+   "session_size": 15,
+   "title_en": "Wo/Wohin, two-way prepositions, wenn and Wann?"
+  },
+  "bt-A2-13": {
+   "session_size": 15,
+   "title_en": "Adjectives after der/die/das, genitive and indirect questions"
+  },
+  "bt-A2-14": {
+   "session_size": 15,
+   "title_en": "Reflexive pronouns, adjectives after ein- and sollte"
+  },
+  "bt-A2-15": {
+   "session_size": 15,
+   "title_en": "aber/denn/sondern, Konjunktiv II and adjectives without an article"
+  },
+  "bt-A2-16": {
+   "session_size": 15,
+   "title_en": "zu-infinitive constructions and verbs with prepositions"
+  },
+  "bt-A2-17": {
+   "session_size": 15,
+   "title_en": "Relative clauses, mögen and n-declension"
+  },
+  "bt-A2-18": {
+   "session_size": 15,
+   "title_en": "Präteritum, als/wenn and obwohl"
+  },
+  "bt-A2-19": {
+   "session_size": 15,
+   "title_en": "während/bevor/seit and time expressions"
+  },
+  "bt-A2-20": {
+   "session_size": 15,
+   "title_en": "wenn (condition), damit / um … zu and brauchen"
+  },
+  "bt-C1": {
+   "session_size": 15,
+   "title_en": "Verbs with the dative"
+  },
+  "bt-C3": {
+   "session_size": 15
+  },
+  "bt-C4": {
+   "session_size": 15
+  },
+  "bt-C5": {
+   "session_size": 15,
+   "title_en": "ob and indirect questions"
+  },
+  "bt-C6": {
+   "session_size": 15
+  },
+  "bt-C7": {
+   "session_size": 15,
+   "title_en": "um…zu / damit and polite requests (Konjunktiv II)"
+  },
+  "bt-C8": {
+   "session_size": 15,
+   "title_en": "Comparative & superlative"
+  },
+  "bt-C10": {
+   "session_size": 15,
+   "title_en": "Genitive"
+  },
+  "bt-C11": {
+   "session_size": 15,
+   "title_en": "Relative clauses"
+  },
+  "bt-C12": {
+   "session_size": 15,
+   "title_en": "Reflexive verbs"
+  },
+  "dx-g1-1A": {
+   "session_size": 15,
+   "title_en": "1A · Complete der / die / das"
+  },
+  "dx-g1-1B": {
+   "session_size": 12,
+   "title_en": "1B · Complete ein / eine / kein / keine"
+  },
+  "dx-g1-1C": {
+   "session_size": 12,
+   "title_en": "1C · Predict noun gender from word endings"
+  },
+  "dx-g1-1D": {
+   "session_size": 10,
+   "title_en": "1D · Find and correct article errors"
+  },
+  "dx-g2-2A": {
+   "session_size": 15,
+   "title_en": "2A · Write the plural form"
+  },
+  "dx-g2-2B": {
+   "session_size": 12,
+   "title_en": "2B · Rewrite the whole sentence in the plural"
+  },
+  "dx-g2-2C": {
+   "session_size": 12,
+   "title_en": "2C · Choose the correct plural"
+  },
+  "dx-g2-2D": {
+   "session_size": 10,
+   "title_en": "2D · Complete the plural form of the word in brackets"
+  },
+  "dx-g2-2E": {
+   "session_size": 10,
+   "title_en": "2E · True or false?"
+  },
+  "dx-g3-3A": {
+   "session_size": 12,
+   "title_en": "3A · Complete the personal pronoun"
+  },
+  "dx-g3-3B": {
+   "session_size": 15,
+   "title_en": "3B · Conjugate regular verbs"
+  },
+  "dx-g3-3C": {
+   "session_size": 15,
+   "title_en": "3C · Complete the correct form of sein or haben"
+  },
+  "dx-g3-3D": {
+   "session_size": 10,
+   "title_en": "3D · Find and correct verb-conjugation errors"
+  },
+  "dx-g3-3E": {
+   "session_size": 8,
+   "title_en": "3E · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-g4-4A": {
+   "session_size": 15,
+   "title_en": "4A · Complete the correct verb form"
+  },
+  "dx-g4-4B": {
+   "session_size": 10
+  },
+  "dx-g4-4C": {
+   "session_size": 12,
+   "title_en": "4C · Choose the correct form"
+  },
+  "dx-g4-4D": {
+   "session_size": 10,
+   "title_en": "4D · Find and correct the mistakes"
+  },
+  "dx-g4-4E": {
+   "session_size": 8,
+   "title_en": "4E · Build a sentence from the prompts"
+  },
+  "dx-g5-5A": {
+   "session_size": 12,
+   "title_en": "5A · Reorder the words into a sentence"
+  },
+  "dx-g5-5B": {
+   "session_size": 10,
+   "title_en": "5B · Turn the statement into a yes/no question"
+  },
+  "dx-g5-5C": {
+   "session_size": 12,
+   "title_en": "5C · Complete the question word"
+  },
+  "dx-g5-5D": {
+   "session_size": 10,
+   "title_en": "5D · Ja / Nein / Doch responses"
+  },
+  "dx-g5-5E": {
+   "session_size": 10,
+   "title_en": "5E · Write a question for the highlighted phrase"
+  },
+  "dx-g6-6A": {
+   "session_size": 15,
+   "title_en": "6A · Complete the nominative / accusative article"
+  },
+  "dx-g6-6B": {
+   "session_size": 12,
+   "title_en": "6B · Replace the highlighted phrase with an accusative pronoun"
+  },
+  "dx-g6-6C": {
+   "session_size": 15,
+   "title_en": "6C · Complete kein- (with the correct ending) or nicht"
+  },
+  "dx-g6-6D": {
+   "session_size": 12,
+   "title_en": "6D · Make the sentence negative"
+  },
+  "dx-g6-6E": {
+   "session_size": 10,
+   "title_en": "6E · Find and correct the mistakes"
+  },
+  "dx-g7-7A": {
+   "session_size": 14,
+   "title_en": "7A · Complete the possessive determiner"
+  },
+  "dx-g7-7B": {
+   "session_size": 12,
+   "title_en": "7B · Add the correct ending"
+  },
+  "dx-g7-7C": {
+   "session_size": 10
+  },
+  "dx-g7-7D": {
+   "session_size": 8,
+   "title_en": "7D · Find and correct the mistakes"
+  },
+  "dx-g7-7E": {
+   "session_size": 8,
+   "title_en": "7E · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-g8-8A": {
+   "session_size": 15,
+   "title_en": "8A · Conjugate the modal verb"
+  },
+  "dx-g8-8B": {
+   "session_size": 12,
+   "title_en": "8B · Choose the modal verb that fits the meaning"
+  },
+  "dx-g8-8C": {
+   "session_size": 12,
+   "title_en": "8C · Add a modal verb to the sentence"
+  },
+  "dx-g8-8D": {
+   "session_size": 11
+  },
+  "dx-g8-8E": {
+   "session_size": 10,
+   "title_en": "8E · Find and correct the mistakes"
+  },
+  "dx-g9-9A": {
+   "session_size": 15,
+   "title_en": "9A · Conjugate the separable verb"
+  },
+  "dx-g9-9B": {
+   "session_size": 12,
+   "title_en": "9B · Separable or inseparable? Use the correct form"
+  },
+  "dx-g9-9C": {
+   "session_size": 10,
+   "title_en": "9C · Rewrite using a modal verb"
+  },
+  "dx-g9-9D": {
+   "session_size": 12,
+   "title_en": "9D · Write the past participle"
+  },
+  "dx-g9-9E": {
+   "session_size": 10,
+   "title_en": "9E · Find and correct the mistakes"
+  },
+  "dx-g10-10A": {
+   "session_size": 15,
+   "title_en": "10A · Transform into the imperative"
+  },
+  "dx-g10-10B": {
+   "session_size": 12,
+   "title_en": "10B · Complete the correct imperative form"
+  },
+  "dx-g10-10C": {
+   "session_size": 12,
+   "title_en": "10C · Rewrite sollen as an imperative"
+  },
+  "dx-g10-10D": {
+   "session_size": 12
+  },
+  "dx-g10-10E": {
+   "session_size": 10,
+   "title_en": "10E · Find and correct the mistakes"
+  },
+  "dx-g14-14A": {
+   "session_size": 15,
+   "title_en": "14A · Write the past participle"
+  },
+  "dx-g14-14B": {
+   "session_size": 15,
+   "title_en": "14B · Choose haben or sein"
+  },
+  "dx-g14-14C": {
+   "session_size": 14,
+   "title_en": "14C · Transform Präsens into Perfekt"
+  },
+  "dx-g14-14D": {
+   "session_size": 12,
+   "title_en": "14D · Find and correct the mistakes"
+  },
+  "dx-g14-14E": {
+   "session_size": 10
+  },
+  "dx-g16-16A": {
+   "session_size": 15,
+   "title_en": "16A · Write the numbers in words"
+  },
+  "dx-g16-16B": {
+   "session_size": 14,
+   "title_en": "16B · Write the time in everyday language"
+  },
+  "dx-g16-16C": {
+   "session_size": 10,
+   "title_en": "16C · Write the date using „am …“"
+  },
+  "dx-g16-16D": {
+   "session_size": 10
+  },
+  "dx-g16-16E": {
+   "session_size": 10,
+   "title_en": "16E · Find and correct the mistakes"
+  },
+  "dx-g36-36A": {
+   "session_size": 14,
+   "title_en": "36A · Personal pronouns: accusative / dative"
+  },
+  "dx-g36-36B": {
+   "session_size": 15,
+   "title_en": "36B · Possessive determiners with the correct ending"
+  },
+  "dx-g36-36C": {
+   "session_size": 15,
+   "title_en": "36C · Reflexive pronouns: accusative or dative?"
+  },
+  "dx-g36-36D": {
+   "session_size": 12,
+   "title_en": "36D · Question words: wer / wen / wem / wessen / was / welch- / was für ein"
+  },
+  "dx-g36-36E": {
+   "session_size": 13,
+   "title_en": "36E · Indefinite pronouns"
+  },
+  "dx-g36-36F": {
+   "session_size": 14,
+   "title_en": "36F · Demonstrative pronouns & determiners"
+  },
+  "dx-g36-36G": {
+   "session_size": 14,
+   "title_en": "36G · da(r)- / wo(r)- + preposition"
+  },
+  "dx-g36-36H": {
+   "session_size": 10,
+   "title_en": "36H · Find and correct the mistakes"
+  },
+  "bt-B1-Gram": {
+   "session_size": 15,
+   "title_en": "Mixed grammar review"
+  },
+  "bt-B1-Plur": {
+   "session_size": 15,
+   "title_en": "Noun plurals"
+  },
+  "bt-B1-Perf": {
+   "session_size": 15,
+   "title_en": "Perfekt (past participle)"
+  },
+  "bt-C9": {
+   "session_size": 15,
+   "title_en": "werden & passive voice"
+  },
+  "dx-g11-11A": {
+   "session_size": 15,
+   "title_en": "11A · Complete the dative article"
+  },
+  "dx-g11-11B": {
+   "session_size": 12,
+   "title_en": "11B · Replace the highlighted phrase with a dative pronoun"
+  },
+  "dx-g11-11C": {
+   "session_size": 12,
+   "title_en": "11C · Choose accusative or dative"
+  },
+  "dx-g11-11D": {
+   "session_size": 10,
+   "title_en": "11D · Rewrite using a pronoun"
+  },
+  "dx-g11-11E": {
+   "session_size": 10,
+   "title_en": "11E · Find and correct the mistakes"
+  },
+  "dx-g12-12A": {
+   "session_size": 15,
+   "title_en": "12A · Prepositions with accusative or dative: complete the article"
+  },
+  "dx-g12-12B": {
+   "session_size": 15,
+   "title_en": "12B · Two-way prepositions: Wo? or Wohin?"
+  },
+  "dx-g12-12C": {
+   "session_size": 10,
+   "title_en": "12C · Complete the contracted form"
+  },
+  "dx-g12-12D": {
+   "session_size": 12
+  },
+  "dx-g12-12E": {
+   "session_size": 10,
+   "title_en": "12E · Find and correct the mistakes"
+  },
+  "dx-g13-13A": {
+   "session_size": 15,
+   "title_en": "13A · Complete the time preposition"
+  },
+  "dx-g13-13B": {
+   "session_size": 12
+  },
+  "dx-g13-13C": {
+   "session_size": 14,
+   "title_en": "13C · Wo / Wohin / Woher: complete the preposition"
+  },
+  "dx-g13-13D": {
+   "session_size": 10,
+   "title_en": "13D · Complete the question word"
+  },
+  "dx-g13-13E": {
+   "session_size": 10,
+   "title_en": "13E · Find and correct the mistakes"
+  },
+  "dx-g15-15A": {
+   "session_size": 12,
+   "title_en": "15A · Präteritum of regular verbs"
+  },
+  "dx-g15-15B": {
+   "session_size": 15,
+   "title_en": "15B · Präteritum, third-person singular"
+  },
+  "dx-g15-15C": {
+   "session_size": 15,
+   "title_en": "15C · sein / haben / werden / modal verbs"
+  },
+  "dx-g15-15D": {
+   "session_size": 12,
+   "title_en": "15D · Transform Präsens into Präteritum"
+  },
+  "dx-g15-15E": {
+   "session_size": 10,
+   "title_en": "15E · Find and correct the mistakes"
+  },
+  "dx-g17-17A": {
+   "session_size": 15,
+   "title_en": "17A · After a definite article: add the ending"
+  },
+  "dx-g17-17B": {
+   "session_size": 15,
+   "title_en": "17B · After ein- / kein- / mein-: add the ending"
+  },
+  "dx-g17-17C": {
+   "session_size": 14,
+   "title_en": "17C · Without an article: add the ending"
+  },
+  "dx-g17-17D": {
+   "session_size": 15,
+   "title_en": "17D · Write the correct form of the adjective in brackets"
+  },
+  "dx-g17-17E": {
+   "session_size": 10,
+   "title_en": "17E · Find and correct the mistakes"
+  },
+  "dx-g18-18A": {
+   "session_size": 15,
+   "title_en": "18A · Transform positive – comparative – superlative forms"
+  },
+  "dx-g18-18B": {
+   "session_size": 14,
+   "title_en": "18B · Comparative or so … wie"
+  },
+  "dx-g18-18C": {
+   "session_size": 14,
+   "title_en": "18C · Superlative"
+  },
+  "dx-g18-18D": {
+   "session_size": 10,
+   "title_en": "18D · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-g18-18E": {
+   "session_size": 10,
+   "title_en": "18E · Find and correct the mistakes"
+  },
+  "dx-g19-19A": {
+   "session_size": 14
+  },
+  "dx-g19-19B": {
+   "session_size": 15
+  },
+  "dx-g19-19C": {
+   "session_size": 14,
+   "title_en": "19C · Combine into one sentence using the connector in brackets"
+  },
+  "dx-g19-19D": {
+   "session_size": 12,
+   "title_en": "19D · Move the subordinate clause to the beginning"
+  },
+  "dx-g19-19E": {
+   "session_size": 14,
+   "title_en": "19E · Reorder the words in the subordinate clause"
+  },
+  "dx-g19-19F": {
+   "session_size": 10,
+   "title_en": "19F · Find and correct the mistakes"
+  },
+  "dx-g20-20A": {
+   "session_size": 14
+  },
+  "dx-g20-20B": {
+   "session_size": 14
+  },
+  "dx-g20-20C": {
+   "session_size": 12
+  },
+  "dx-g20-20D": {
+   "session_size": 10,
+   "title_en": "20D · Reorder the words into a correct sentence"
+  },
+  "dx-g20-20E": {
+   "session_size": 12,
+   "title_en": "20E · Paired conjunctions"
+  },
+  "dx-g20-20F": {
+   "session_size": 10,
+   "title_en": "20F · Find and correct the mistakes"
+  },
+  "dx-g21-21A": {
+   "session_size": 15,
+   "title_en": "21A · Complete the reflexive pronoun (accusative)"
+  },
+  "dx-g21-21B": {
+   "session_size": 15,
+   "title_en": "21B · Accusative or dative? mich/mir, dich/dir"
+  },
+  "dx-g21-21C": {
+   "session_size": 14,
+   "title_en": "21C · Conjugate the reflexive verb"
+  },
+  "dx-g21-21D": {
+   "session_size": 14,
+   "title_en": "21D · Complete the required preposition"
+  },
+  "dx-g21-21E": {
+   "session_size": 10,
+   "title_en": "21E · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-g21-21F": {
+   "session_size": 10,
+   "title_en": "21F · Find and correct the mistakes"
+  },
+  "dx-g35-35A": {
+   "session_size": 12,
+   "title_en": "35A · Inversion: begin with the word in brackets"
+  },
+  "dx-g35-35B": {
+   "session_size": 15,
+   "title_en": "35B · Join the two sentences using the connector in brackets"
+  },
+  "dx-g35-35C": {
+   "session_size": 13,
+   "title_en": "35C · Replace the highlighted object with a pronoun"
+  },
+  "dx-g35-35D": {
+   "session_size": 12,
+   "title_en": "35D · Arrange elements using TeKaMoLo"
+  },
+  "dx-g35-35E": {
+   "session_size": 15,
+   "title_en": "35E · Negation: nicht or kein?"
+  },
+  "dx-g35-35F": {
+   "session_size": 12,
+   "title_en": "35F · Choose the correct sentence (a or b)"
+  },
+  "dx-g35-35G": {
+   "session_size": 12,
+   "title_en": "35G · Find and correct the mistakes"
+  },
+  "bt-B2-Gram": {
+   "session_size": 15,
+   "title_en": "Mixed grammar review"
+  },
+  "bt-B2-Plur": {
+   "session_size": 15,
+   "title_en": "Noun plurals"
+  },
+  "bt-B2-Perf": {
+   "session_size": 15,
+   "title_en": "Perfekt (past participle)"
+  },
+  "dx-g22-22A": {
+   "session_size": 15,
+   "title_en": "22A · zu or no zu?"
+  },
+  "dx-g22-22B": {
+   "session_size": 12,
+   "title_en": "22B · zu with separable / inseparable verbs"
+  },
+  "dx-g22-22C": {
+   "session_size": 14,
+   "title_en": "22C · um … zu or damit"
+  },
+  "dx-g22-22D": {
+   "session_size": 12
+  },
+  "dx-g22-22E": {
+   "session_size": 10,
+   "title_en": "22E · Reorder the words"
+  },
+  "dx-g22-22F": {
+   "session_size": 10,
+   "title_en": "22F · Find and correct the mistakes"
+  },
+  "dx-g23-23A": {
+   "session_size": 15,
+   "title_en": "23A · Relative pronouns: nominative & accusative"
+  },
+  "dx-g23-23B": {
+   "session_size": 15,
+   "title_en": "23B · Dative & prepositions"
+  },
+  "dx-g23-23C": {
+   "session_size": 10,
+   "title_en": "23C · Genitive: dessen / deren"
+  },
+  "dx-g23-23D": {
+   "session_size": 14,
+   "title_en": "23D · Combine the sentences using a relative clause"
+  },
+  "dx-g23-23E": {
+   "session_size": 10
+  },
+  "dx-g23-23F": {
+   "session_size": 10,
+   "title_en": "23F · Find and correct the mistakes"
+  },
+  "dx-g24-24A": {
+   "session_size": 15,
+   "title_en": "24A · Konjunktiv II forms, first person singular"
+  },
+  "dx-g24-24B": {
+   "session_size": 14,
+   "title_en": "24B · Complete the Konjunktiv II form"
+  },
+  "dx-g24-24C": {
+   "session_size": 12,
+   "title_en": "24C · Unreal conditional sentences"
+  },
+  "dx-g24-24D": {
+   "session_size": 10,
+   "title_en": "24D · Give advice"
+  },
+  "dx-g24-24E": {
+   "session_size": 10,
+   "title_en": "24E · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-g24-24F": {
+   "session_size": 10,
+   "title_en": "24F · Find and correct the mistakes"
+  },
+  "dx-g25-25A": {
+   "session_size": 15,
+   "title_en": "25A · Complete the correct preposition"
+  },
+  "dx-g25-25B": {
+   "session_size": 14,
+   "title_en": "25B · Complete the article in the correct case"
+  },
+  "dx-g25-25C": {
+   "session_size": 14,
+   "title_en": "25C · Question: Wor…? or preposition + wen/wem?"
+  },
+  "dx-g25-25D": {
+   "session_size": 14,
+   "title_en": "25D · Pronominal adverb or preposition + pronoun?"
+  },
+  "dx-g25-25E": {
+   "session_size": 10,
+   "title_en": "25E · Connect using da(r)- + dass / zu-infinitive"
+  },
+  "dx-g25-25F": {
+   "session_size": 10,
+   "title_en": "25F · Find and correct the mistakes"
+  },
+  "dx-g26-26A": {
+   "session_size": 15,
+   "title_en": "26A · Write the genitive phrase"
+  },
+  "dx-g26-26B": {
+   "session_size": 12,
+   "title_en": "26B · Proper names, von + dative and wessen"
+  },
+  "dx-g26-26C": {
+   "session_size": 15
+  },
+  "dx-g26-26D": {
+   "session_size": 14,
+   "title_en": "26D · Complete the genitive ending"
+  },
+  "dx-g26-26E": {
+   "session_size": 10,
+   "title_en": "26E · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-g26-26F": {
+   "session_size": 10,
+   "title_en": "26F · Find and correct the mistakes"
+  },
+  "dx-g27-27A": {
+   "session_size": 15,
+   "title_en": "27A · als or wenn?"
+  },
+  "dx-g27-27B": {
+   "session_size": 15
+  },
+  "dx-g27-27C": {
+   "session_size": 14
+  },
+  "dx-g27-27D": {
+   "session_size": 12,
+   "title_en": "27D · nachdem clauses"
+  },
+  "dx-g27-27E": {
+   "session_size": 12,
+   "title_en": "27E · Join using the connector in brackets (present tense)"
+  },
+  "dx-g27-27F": {
+   "session_size": 10,
+   "title_en": "27F · Find and correct the mistakes"
+  },
+  "dx-g28-28A": {
+   "session_size": 14,
+   "title_en": "28A · Active → passive (present tense)"
+  },
+  "dx-g28-28B": {
+   "session_size": 15,
+   "title_en": "28B · Passive voice across tenses"
+  },
+  "dx-g28-28C": {
+   "session_size": 12,
+   "title_en": "28C · Active → passive with von / durch"
+  },
+  "dx-g28-28D": {
+   "session_size": 12,
+   "title_en": "28D · Passive with modal verbs and in subordinate clauses"
+  },
+  "dx-g28-28E": {
+   "session_size": 12,
+   "title_en": "28E · wird or ist? (process vs. state passive)"
+  },
+  "dx-g28-28F": {
+   "session_size": 10,
+   "title_en": "28F · Find and correct the mistakes"
+  },
+  "dx-g29-29A": {
+   "session_size": 14
+  },
+  "dx-g29-29B": {
+   "session_size": 12,
+   "title_en": "29B · Futur I as a present-time assumption"
+  },
+  "dx-g29-29C": {
+   "session_size": 14
+  },
+  "dx-g29-29D": {
+   "session_size": 10,
+   "title_en": "29D · Order by degree of certainty"
+  },
+  "dx-g29-29E": {
+   "session_size": 12
+  },
+  "dx-g29-29F": {
+   "session_size": 10,
+   "title_en": "29F · Find and correct the mistakes"
+  },
+  "dx-g30-30A": {
+   "session_size": 15,
+   "title_en": "30A · Konjunktiv I, third-person singular"
+  },
+  "dx-g30-30B": {
+   "session_size": 14,
+   "title_en": "30B · Direct → indirect speech (Konjunktiv I)"
+  },
+  "dx-g30-30C": {
+   "session_size": 10,
+   "title_en": "30C · Replacement form (Konjunktiv II / würde)"
+  },
+  "dx-g30-30D": {
+   "session_size": 12,
+   "title_en": "30D · Questions & commands → indirect speech"
+  },
+  "dx-g30-30E": {
+   "session_size": 12,
+   "title_en": "30E · Indirect questions (indicative)"
+  },
+  "dx-g30-30F": {
+   "session_size": 10,
+   "title_en": "30F · Find and correct the mistakes"
+  },
+  "dx-g32-32A": {
+   "session_size": 15,
+   "title_en": "32A · Identify verb position: subordinate clause / main clause V2 / yes-no question"
+  },
+  "dx-g32-32B": {
+   "session_size": 14,
+   "title_en": "32B · Cause / concession"
+  },
+  "dx-g32-32C": {
+   "session_size": 14,
+   "title_en": "32C · Condition, purpose, manner and contrast"
+  },
+  "dx-g32-32D": {
+   "session_size": 12,
+   "title_en": "32D · Join two sentences using the given connector"
+  },
+  "dx-g32-32E": {
+   "session_size": 10,
+   "title_en": "32E · Language elements: complete the text"
+  },
+  "dx-g32-32F": {
+   "session_size": 10,
+   "title_en": "32F · Find and correct the mistakes"
+  },
+  "dx-g37-37A": {
+   "session_size": 14,
+   "title_en": "37A · Combine words and write the article"
+  },
+  "dx-g37-37B": {
+   "session_size": 15,
+   "title_en": "37B · Form nouns with suffixes and add the article"
+  },
+  "dx-g37-37C": {
+   "session_size": 14,
+   "title_en": "37C · Form an adjective to match the meaning"
+  },
+  "dx-g37-37D": {
+   "session_size": 14,
+   "title_en": "37D · Inseparable prefixes: be- / ent- / er- / ver- / zer-"
+  },
+  "dx-g37-37E": {
+   "session_size": 15,
+   "title_en": "37E · Perfekt: separable / inseparable verbs"
+  },
+  "dx-g37-37F": {
+   "session_size": 14,
+   "title_en": "37F · Complete the appropriate light verb"
+  },
+  "dx-g37-37G": {
+   "session_size": 12,
+   "title_en": "37G · Replace the light-verb construction with one simple verb"
+  },
+  "dx-g37-37H": {
+   "session_size": 10,
+   "title_en": "37H · Turn a verb / adjective into a noun"
+  },
+  "dx-g31-31A": {
+   "session_size": 14,
+   "title_en": "31A · Relative clause → present participle phrase"
+  },
+  "dx-g31-31B": {
+   "session_size": 14,
+   "title_en": "31B · Relative clause → past participle phrase"
+  },
+  "dx-g31-31C": {
+   "session_size": 15,
+   "title_en": "31C · Partizip I or II + ending"
+  },
+  "dx-g31-31D": {
+   "session_size": 12,
+   "title_en": "31D · Relative clause → extended participial attribute"
+  },
+  "dx-g31-31E": {
+   "session_size": 10,
+   "title_en": "31E · Participial attribute → relative clause"
+  },
+  "dx-g31-31F": {
+   "session_size": 10,
+   "title_en": "31F · Find and correct the mistakes"
+  },
+  "dx-g33-33A": {
+   "session_size": 15,
+   "title_en": "33A · Verb / adjective → noun + article"
+  },
+  "dx-g33-33B": {
+   "session_size": 14,
+   "title_en": "33B · Subordinate clause → nominal style"
+  },
+  "dx-g33-33C": {
+   "session_size": 14,
+   "title_en": "33C · B2 prepositions"
+  },
+  "dx-g33-33D": {
+   "session_size": 10,
+   "title_en": "33D · Nominal style → subordinate clause"
+  },
+  "dx-g33-33E": {
+   "session_size": 12,
+   "title_en": "33E · Form the noun from the verb / adjective in brackets"
+  },
+  "dx-g33-33F": {
+   "session_size": 10,
+   "title_en": "33F · Find and correct the mistakes"
+  },
+  "dx-g34-34A": {
+   "session_size": 15,
+   "title_en": "34A · Perfekt → past Konjunktiv II"
+  },
+  "dx-g34-34B": {
+   "session_size": 14,
+   "title_en": "34B · Unreal past condition"
+  },
+  "dx-g34-34C": {
+   "session_size": 12,
+   "title_en": "34C · Modal verbs: criticism / advice"
+  },
+  "dx-g34-34D": {
+   "session_size": 10,
+   "title_en": "34D · Wishes / regrets"
+  },
+  "dx-g34-34E": {
+   "session_size": 10
+  },
+  "dx-g34-34F": {
+   "session_size": 10,
+   "title_en": "34F · Find and correct the mistakes"
+  },
+  "dx-v1-1A": {
+   "session_size": 10
+  },
+  "dx-v1-1B": {
+   "session_size": 10
+  },
+  "dx-v1-1C": {
+   "session_size": 10
+  },
+  "dx-v1-1D": {
+   "session_size": 10,
+   "title_en": "1D · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-v2-2A": {
+   "session_size": 10
+  },
+  "dx-v2-2B": {
+   "session_size": 10
+  },
+  "dx-v2-2C": {
+   "session_size": 10
+  },
+  "dx-v2-2D": {
+   "session_size": 10,
+   "title_en": "2D · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-v3-3A": {
+   "session_size": 10
+  },
+  "dx-v3-3B": {
+   "session_size": 10
+  },
+  "dx-v3-3C": {
+   "session_size": 10
+  },
+  "dx-v3-3D": {
+   "session_size": 10,
+   "title_en": "3D · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-v4-4A": {
+   "session_size": 10
+  },
+  "dx-v4-4B": {
+   "session_size": 10
+  },
+  "dx-v4-4C": {
+   "session_size": 10
+  },
+  "dx-v4-4D": {
+   "session_size": 10,
+   "title_en": "4D · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-v5-5A": {
+   "session_size": 10
+  },
+  "dx-v5-5B": {
+   "session_size": 10
+  },
+  "dx-v5-5C": {
+   "session_size": 10
+  },
+  "dx-v5-5D": {
+   "session_size": 10,
+   "title_en": "5D · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-v6-6A": {
+   "session_size": 10
+  },
+  "dx-v6-6B": {
+   "session_size": 10
+  },
+  "dx-v6-6C": {
+   "session_size": 10
+  },
+  "dx-v6-6D": {
+   "session_size": 10,
+   "title_en": "6D · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-v7-7A": {
+   "session_size": 10
+  },
+  "dx-v7-7B": {
+   "session_size": 10
+  },
+  "dx-v7-7C": {
+   "session_size": 10
+  },
+  "dx-v7-7D": {
+   "session_size": 10,
+   "title_en": "7D · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-v8-8A": {
+   "session_size": 10
+  },
+  "dx-v8-8B": {
+   "session_size": 10
+  },
+  "dx-v8-8C": {
+   "session_size": 10
+  },
+  "dx-v8-8D": {
+   "session_size": 10,
+   "title_en": "8D · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-v9-9A": {
+   "session_size": 10
+  },
+  "dx-v9-9B": {
+   "session_size": 10
+  },
+  "dx-v9-9C": {
+   "session_size": 10
+  },
+  "dx-v9-9D": {
+   "session_size": 10,
+   "title_en": "9D · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-v10-10A": {
+   "session_size": 10
+  },
+  "dx-v10-10B": {
+   "session_size": 10
+  },
+  "dx-v10-10C": {
+   "session_size": 10
+  },
+  "dx-v10-10D": {
+   "session_size": 10,
+   "title_en": "10D · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-v11-11A": {
+   "session_size": 10
+  },
+  "dx-v11-11B": {
+   "session_size": 10
+  },
+  "dx-v11-11C": {
+   "session_size": 10
+  },
+  "dx-v11-11D": {
+   "session_size": 10,
+   "title_en": "11D · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-v12-12A": {
+   "session_size": 10
+  },
+  "dx-v12-12B": {
+   "session_size": 10
+  },
+  "dx-v12-12C": {
+   "session_size": 10
+  },
+  "dx-v12-12D": {
+   "session_size": 10,
+   "title_en": "12D · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-v13-13A": {
+   "session_size": 10
+  },
+  "dx-v13-13B": {
+   "session_size": 10
+  },
+  "dx-v13-13C": {
+   "session_size": 10
+  },
+  "dx-v13-13D": {
+   "session_size": 10,
+   "title_en": "13D · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-v14-14A": {
+   "session_size": 10
+  },
+  "dx-v14-14B": {
+   "session_size": 10
+  },
+  "dx-v14-14C": {
+   "session_size": 10
+  },
+  "dx-v14-14D": {
+   "session_size": 10,
+   "title_en": "14D · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-v15-15A": {
+   "session_size": 10
+  },
+  "dx-v15-15B": {
+   "session_size": 10
+  },
+  "dx-v15-15C": {
+   "session_size": 10
+  },
+  "dx-v15-15D": {
+   "session_size": 10,
+   "title_en": "15D · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-v16-16A": {
+   "session_size": 10
+  },
+  "dx-v16-16B": {
+   "session_size": 10
+  },
+  "dx-v16-16C": {
+   "session_size": 10
+  },
+  "dx-v16-16D": {
+   "session_size": 10,
+   "title_en": "16D · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-v17-17A": {
+   "session_size": 10
+  },
+  "dx-v17-17B": {
+   "session_size": 10
+  },
+  "dx-v17-17C": {
+   "session_size": 10
+  },
+  "dx-v17-17D": {
+   "session_size": 10,
+   "title_en": "17D · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-v18-18A": {
+   "session_size": 10
+  },
+  "dx-v18-18B": {
+   "session_size": 10
+  },
+  "dx-v18-18C": {
+   "session_size": 10
+  },
+  "dx-v18-18D": {
+   "session_size": 10,
+   "title_en": "18D · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-v19-19A": {
+   "session_size": 10
+  },
+  "dx-v19-19B": {
+   "session_size": 10
+  },
+  "dx-v19-19C": {
+   "session_size": 10
+  },
+  "dx-v19-19D": {
+   "session_size": 10,
+   "title_en": "19D · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-v20-20A": {
+   "session_size": 10
+  },
+  "dx-v20-20B": {
+   "session_size": 10
+  },
+  "dx-v20-20C": {
+   "session_size": 10
+  },
+  "dx-v20-20D": {
+   "session_size": 10,
+   "title_en": "20D · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-v21-21A": {
+   "session_size": 10
+  },
+  "dx-v21-21B": {
+   "session_size": 10
+  },
+  "dx-v21-21C": {
+   "session_size": 10,
+   "title_en": "21C · Complete the article in the correct case"
+  },
+  "dx-v21-21D": {
+   "session_size": 10,
+   "title_en": "21D · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-v22-22A": {
+   "session_size": 10
+  },
+  "dx-v22-22B": {
+   "session_size": 10
+  },
+  "dx-v22-22C": {
+   "session_size": 10
+  },
+  "dx-v22-22D": {
+   "session_size": 10,
+   "title_en": "22D · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-v23-23A": {
+   "session_size": 10
+  },
+  "dx-v23-23B": {
+   "session_size": 10
+  },
+  "dx-v23-23C": {
+   "session_size": 10
+  },
+  "dx-v23-23D": {
+   "session_size": 10,
+   "title_en": "23D · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "pl-e": {
+   "session_size": 15,
+   "title_en": "Plural: add -e"
+  },
+  "pl-ue": {
+   "session_size": 15,
+   "title_en": "Plural: add -e + umlaut"
+  },
+  "pl-er": {
+   "session_size": 15,
+   "title_en": "Plural: add -er"
+  },
+  "pl-uer": {
+   "session_size": 15,
+   "title_en": "Plural: add -er + umlaut"
+  },
+  "pl-n": {
+   "session_size": 15,
+   "title_en": "Plural: add -n / -en"
+  },
+  "pl-s": {
+   "session_size": 15,
+   "title_en": "Plural: add -s"
+  },
+  "pl-u": {
+   "session_size": 15,
+   "title_en": "Plural: umlaut change only"
+  },
+  "pl-0": {
+   "session_size": 15,
+   "title_en": "Plural: no change"
+  },
+  "pl-nen": {
+   "session_size": 15,
+   "title_en": "Plural: -in → -innen"
+  },
+  "pl-x": {
+   "session_size": 15,
+   "title_en": "Plural: irregular forms"
+  },
+  "dx-vr1-R1A": {
+   "session_size": 15
+  },
+  "dx-vr1-R1B": {
+   "session_size": 15,
+   "title_en": "R1B · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-vr2-R2A": {
+   "session_size": 15
+  },
+  "dx-vr2-R2B": {
+   "session_size": 15,
+   "title_en": "R2B · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-vr3-R3A": {
+   "session_size": 15
+  },
+  "dx-vr3-R3B": {
+   "session_size": 15,
+   "title_en": "R3B · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-vr4-R4A": {
+   "session_size": 15
+  },
+  "dx-vr4-R4B": {
+   "session_size": 15,
+   "title_en": "R4B · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-vr5-R5A": {
+   "session_size": 15
+  },
+  "dx-vr5-R5B": {
+   "session_size": 15,
+   "title_en": "R5B · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  },
+  "dx-vr6-R6A": {
+   "session_size": 15
+  },
+  "dx-vr6-R6B": {
+   "session_size": 15,
+   "title_en": "R6B · Translate from Vietnamese into German",
+   "needs_base_lang": "vi"
+  }
+ }
+}
