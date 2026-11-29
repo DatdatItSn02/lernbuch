@@ -140,10 +140,10 @@ Làm theo thứ tự. Mỗi đợt một lần đẩy; trong lúc CI chạy thì
 
 ### Đợt 3: quản trị, kiểm
 
-- [ ] **T5. Ô mới trong quản trị.** 1.6.
-- [ ] **T6. Kiểm tra chất lượng.** 1.7; thêm màn vào `quan-tri.spec.ts`.
-- [ ] **T7. Tài liệu, rà lại.** README hoặc `docs/nhap-noi-dung.md`; bảng và bẫy trong `docs/huong-dan-lam-viec.md`.
-- [ ] **Đẩy đợt 3**, thông điệp có `[anh]`. CI xanh rồi chạy bộ dò Impeccable: `rm -rf /tmp/ci-results && git clone -q --depth 1 -b ci-results https://github.com/DatdatItSn02/lernbuch.git /tmp/ci-results`, rồi `python3 tools/tu-kiem/chay_impeccable.py --dom /tmp/ci-results/ket-qua/web/dom --impeccable /root/.claude/skills/impeccable/scripts/impeccable --out /tmp/impeccable.json` (mã 0 là hết lỗi; mã 2 thì sửa và đẩy `[anh]` lại). `gh workflow run nightly.yml --ref work/g3-tuan1` một lần: MySQL 8.4 và 9.7 phải đạt.
+- [x] **T5. Ô mới trong quản trị.** 1.6.
+- [x] **T6. Kiểm tra chất lượng.** 1.7; thêm màn vào `quan-tri.spec.ts`.
+- [x] **T7. Tài liệu, rà lại.** README hoặc `docs/nhap-noi-dung.md`; bảng và bẫy trong `docs/huong-dan-lam-viec.md`.
+- [x] **Đẩy đợt 3**, thông điệp có `[anh]`. CI xanh rồi chạy bộ dò Impeccable: `rm -rf /tmp/ci-results && git clone -q --depth 1 -b ci-results https://github.com/DatdatItSn02/lernbuch.git /tmp/ci-results`, rồi `python3 tools/tu-kiem/chay_impeccable.py --dom /tmp/ci-results/ket-qua/web/dom --impeccable /root/.claude/skills/impeccable/scripts/impeccable --out /tmp/impeccable.json` (mã 0 là hết lỗi; mã 2 thì sửa và đẩy `[anh]` lại). `gh workflow run nightly.yml --ref work/g3-tuan1` một lần: MySQL 8.4 và 9.7 phải đạt.
 
 ## 3. Tự kiểm tuần 1 và file test
 
@@ -183,3 +183,5 @@ Mỗi quyết định tự chọn ngoài file này ghi một dòng ở đây: ng
 - 2026-11-29, T3: câu "Bài này chưa có bài luyện" chỉ hiện khi API có `role` (bản cũ chưa có trường này thì không hiện).
 - 2026-11-29, T4: nút "Luyện {session} câu" không mang `cham=phieu` (phiên ngắn chấm từng câu); "Cả bộ" giữ đường cũ. Màn Bài tập vẫn tách tên bài từ `title` (API `bai-tap` chưa trả `title_de`), để tuần sau nếu cần.
 - 2026-11-29: repo không có cấu hình Prettier; chạy `prettier --write` không kèm tuỳ chọn sẽ đổi cả file (nháy kép, độ rộng 80). Chỉ dùng cho file mới, kèm `--print-width 160 --single-quote --tab-width 4`.
+- 2026-11-29, T5: ô "Chỉ hiện cho người học qua" dùng giá trị `moi` cho "Mọi người" (lưu NULL), vì ô chọn của Filament coi chuỗi rỗng là chưa chọn. Nhóm con không thuộc chương đang chọn được đặt NULL ở `EditNguPhap::mutateFormDataBeforeSave`.
+- 2026-11-29, xong: CI php, web đạt ở `c0f894e`; nightly đạt cả MySQL 8.4, 9.7 và MariaDB 10.11, 11.4, 11.8; Impeccable 0 lỗi trên 154 trang.
