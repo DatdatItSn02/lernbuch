@@ -1,15 +1,15 @@
 workflow: dien-goi  job: dien-goi  status: success
-commit: f5da99192367ecf21215ea013d2c83cc9de78730  ref: main  run: 46255526808
+commit: f5da99192367ecf21215ea013d2c83cc9de78730  ref: main  run: 46749591028
 
 
 ----- cuối log -----
-== app:dien-goi (chay-thu), bản 20261129110049-f5da991
-Tên tiếng Anh của chủ đề: sẽ điền 34, 190 đã có nên bỏ qua, 0 không có trong database, 430 dòng trong database không có trong file
-Tên tiếng Anh của chương: sẽ điền 33, 0 đã có nên bỏ qua, 0 không có trong database, 0 dòng trong database không có trong file
-Nhóm con của chương: sẽ điền 1, 0 đã có nên bỏ qua, 0 không có trong database, 32 dòng trong database không có trong file
-Vai trò, nhóm con, tên Đức và tên Việt của bài ngữ pháp: sẽ điền 219, 0 đã có nên bỏ qua, 0 không có trong database, 0 dòng trong database không có trong file
-Tên tiếng Anh của bộ bài: sẽ điền 265, 0 đã có nên bỏ qua, 0 không có trong database, 99 dòng trong database không có trong file
-Bộ bài chỉ hiện cho người học qua một tiếng: sẽ điền 35, 0 đã có nên bỏ qua, 0 không có trong database, 329 dòng trong database không có trong file
-Cỡ phiên của bộ bài: sẽ điền 364, 0 đã có nên bỏ qua, 0 không có trong database, 0 dòng trong database không có trong file
-Liên kết bài ngữ pháp → chủ đề: sẽ điền 2, 0 đã có nên bỏ qua, 0 không có trong database, 0 dòng trong database không có trong file
-Chạy thử: không ghi gì.
+== app:dien-goi (ghi), bản 20261201191023-f5da991
+Tên tiếng Anh của chủ đề: đã điền 34, 190 đã có nên bỏ qua, 0 không có trong database, 430 dòng trong database không có trong file
+Tên tiếng Anh của chương: đã điền 33, 0 đã có nên bỏ qua, 0 không có trong database, 0 dòng trong database không có trong file
+Nhóm con của chương: đã điền 1, 0 đã có nên bỏ qua, 0 không có trong database, 32 dòng trong database không có trong file
+Vai trò, nhóm con, tên Đức và tên Việt của bài ngữ pháp: đã điền 219, 0 đã có nên bỏ qua, 0 không có trong database, 0 dòng trong database không có trong file
+Tên tiếng Anh của bộ bài: đã điền 265, 0 đã có nên bỏ qua, 0 không có trong database, 99 dòng trong database không có trong file
+Bộ bài chỉ hiện cho người học qua một tiếng: đã điền 35, 0 đã có nên bỏ qua, 0 không có trong database, 329 dòng trong database không có trong file
+Cỡ phiên của bộ bài: đã điền 364, 0 đã có nên bỏ qua, 0 không có trong database, 0 dòng trong database không có trong file
+Liên kết bài ngữ pháp → chủ đề: đã điền 2, 0 đã có nên bỏ qua, 0 không có trong database, 0 dòng trong database không có trong file
+Đã ghi: 953 dòng.
