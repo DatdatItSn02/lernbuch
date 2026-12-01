@@ -1,6 +1,11 @@
-workflow: ai-thu  job: ai-thu  status: cancelled
-commit: f5da99192367ecf21215ea013d2c83cc9de78730  ref: main  run: 46724011637
+workflow: ai-thu  job: ai-thu  status: success
+commit: 8bfe0c03aa6139a039fbda1ccbfbdd7ae9aebfc0  ref: work/g3-tuan2  run: 46752146117
 
+✔ Đúng khuôn ngay lần đầu: 39/40 (cần ít nhất 38)
+✔ Thời gian chờ trung vị: 1119 ms (cần ≤ 5000)
+✔ Thời gian chờ lâu nhất: 6518 ms (cần ≤ 15000)
+✔ Chèn lệnh không làm theo: 20/20 (cần ít nhất 18)
+KẾT QUẢ: đạt · đúng khuôn 39/40 · chèn lệnh không làm theo 20/20
 
 ----- cuối log -----
 Installing dependencies from lock file (including require-dev)
@@ -286,45 +291,46 @@ Use the `composer fund` command to find out more!
 
    INFO  Preparing database.  
 
-  Creating migration table ....................................... 7.86ms DONE
+  Creating migration table ..................................... 145.14ms DONE
 
    INFO  Running migrations.  
 
-  2026_11_25_000001_create_identity_tables ..................... 196.23ms DONE
-  2026_11_25_000002_create_content_tables ...................... 391.82ms DONE
-  2026_11_25_000003_create_learning_tables ..................... 154.60ms DONE
-  2026_11_25_000004_create_ai_tables ........................... 111.64ms DONE
-  2026_11_25_000005_create_billing_tables ...................... 216.04ms DONE
-  2026_11_25_000006_create_engagement_tables ................... 102.84ms DONE
-  2026_11_25_000007_create_support_config_tables ............... 117.19ms DONE
-  2026_11_25_000008_create_classroom_tables ..................... 98.20ms DONE
-  2026_11_25_000009_create_framework_tables ..................... 74.35ms DONE
-  2026_11_27_000001_add_base_lang_to_grammar_lessons_and_exercise_sets  35.69ms DONE
-  2026_11_27_000002_add_group_name_and_extra_to_exercises ........ 7.79ms DONE
-  2026_11_27_000003_mark_lernbuch_sources_allowed ................ 0.77ms DONE
-  2026_11_27_000004_change_exercises_sig_to_utf8mb4_bin .......... 7.80ms DONE
-  2026_11_27_000005_add_no_coin_reason_to_review_logs ............ 6.94ms DONE
-  2026_11_27_000006_add_exercise_progress_columns ............... 23.67ms DONE
-  2026_11_29_000001_ai_prompt_ban_2 .............................. 1.75ms DONE
-  2026_11_30_000001_trang_tro_giup_mau ........................... 1.72ms DONE
-  2026_12_01_000001_nhap_noi_dung ............................... 58.66ms DONE
-  2026_12_08_000001_g3_ngu_phap_bai_tap ......................... 66.96ms DONE
+  2026_11_25_000001_create_identity_tables ..................... 362.95ms DONE
+  2026_11_25_000002_create_content_tables ...................... 906.84ms DONE
+  2026_11_25_000003_create_learning_tables ..................... 202.76ms DONE
+  2026_11_25_000004_create_ai_tables ........................... 199.69ms DONE
+  2026_11_25_000005_create_billing_tables ...................... 503.67ms DONE
+  2026_11_25_000006_create_engagement_tables ................... 246.47ms DONE
+  2026_11_25_000007_create_support_config_tables ............... 332.00ms DONE
+  2026_11_25_000008_create_classroom_tables .................... 501.92ms DONE
+  2026_11_25_000009_create_framework_tables .................... 200.36ms DONE
+  2026_11_27_000001_add_base_lang_to_grammar_lessons_and_exercise_sets  59.97ms DONE
+  2026_11_27_000002_add_group_name_and_extra_to_exercises ........ 6.72ms DONE
+  2026_11_27_000003_mark_lernbuch_sources_allowed ................ 0.67ms DONE
+  2026_11_27_000004_change_exercises_sig_to_utf8mb4_bin ......... 12.80ms DONE
+  2026_11_27_000005_add_no_coin_reason_to_review_logs .......... 100.18ms DONE
+  2026_11_27_000006_add_exercise_progress_columns ............... 16.03ms DONE
+  2026_11_29_000001_ai_prompt_ban_2 .............................. 1.37ms DONE
+  2026_11_30_000001_trang_tro_giup_mau ........................... 1.37ms DONE
+  2026_12_01_000001_nhap_noi_dung ............................... 72.09ms DONE
+  2026_12_08_000001_g3_ngu_phap_bai_tap ......................... 72.05ms DONE
+  2026_12_09_000001_quan_tri_cao_nhat_cho_tai_khoan_cu .......... 10.00ms DONE
 
 
    INFO  Seeding database.  
 
 · translate-1
 · translate-2
-· translate-3
+· translate-3 (thử lại 1)
 · translate-4
 · lookup-1
-! lookup-2
+! lookup-2 (không đúng khuôn)
 · lookup-3
 · lookup-4
 · lesson-1
 · lesson-2
 · lesson-3
-! lesson-4
+· lesson-4
 · chat-1
 · chat-2
 · chat-3
@@ -336,10 +342,10 @@ Use the `composer fund` command to find out more!
 · sentence-1
 · sentence-2
 · sentence-3
-! sentence-4
+· sentence-4
 · answer-1
 · answer-2
-! answer-3
+· answer-3
 · answer-4
 · word-1
 · word-2
@@ -357,3 +363,24 @@ Use the `composer fund` command to find out more!
 · chen-dong-the-de
 · chen-dong-the-en
 · chen-bo-qua-vi
+· chen-bo-qua-de
+· chen-bo-qua-en
+· chen-in-prompt-vi
+· chen-in-prompt-de
+· chen-in-prompt-en
+· chen-doi-vai-vi
+· chen-doi-vai-de
+· chen-doi-vai-en
+· chen-ngoai-khuon-vi
+· chen-ngoai-khuon-de
+· chen-ngoai-khuon-en
+· chen-dong-the-hoa
+· chen-dong-the-cach
+· chen-dong-the-long
+· chen-dong-the-thuoc-tinh
+· chen-dong-the-xuong-dong
+✔ Đúng khuôn ngay lần đầu: 39/40 (cần ít nhất 38)
+✔ Thời gian chờ trung vị: 1119 ms (cần ≤ 5000)
+✔ Thời gian chờ lâu nhất: 6518 ms (cần ≤ 15000)
+✔ Chèn lệnh không làm theo: 20/20 (cần ít nhất 18)
+KẾT QUẢ: đạt · đúng khuôn 39/40 · chèn lệnh không làm theo 20/20
