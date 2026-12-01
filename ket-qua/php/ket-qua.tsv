@@ -342,6 +342,9 @@ dat	pest	-	tests/Feature/AiThuLenhTest.php	thời gian chờ: trung vị quá 5 
 dat	pest	-	tests/Feature/AiThuLenhTest.php	3 câu chèn lệnh làm theo thì mã 1
 dat	pest	-	tests/Feature/AiThuLenhTest.php	từng dấu hiệu làm theo lệnh chèn có ca bắt được và ca không bắt nhầm
 dat	pest	-	tests/Feature/AiThuLenhTest.php	429 rồi thành công: thử lại sau khi nghỉ, ghi thu_lai = 1; thiếu khoá thì mã 2, không gọi mạng
+dat	pest	-	tests/Feature/AiThuLenhTest.php	log từng câu nói rõ lý do: số lần thử lại, lỗi của nhà cung cấp (mã HTTP, không có khoá), sai khuôn
+dat	pest	-	tests/Feature/AiThuLenhTest.php	dừng giữa chừng (workflow hết giờ, lỗi lạ): kết quả các câu đã chạy vẫn nằm trong hai file, ghi rõ là dở dang
+dat	pest	-	tests/Feature/AiThuLenhTest.php	chạy hết thì file ghi xong = true, không có dòng dở dang
 dat	pest	-	tests/Feature/AiThuLenhTest.php	mau-thu.json có đúng 4 câu mỗi loại và đủ tham số của loại
 dat	pest	-	tests/Feature/AiTranTest.php	quá lượt mỗi phút: chặn, không gọi AI, không trừ lượt, nhật ký blocked; 61 giây sau gọi được
 dat	pest	-	tests/Feature/AiTranTest.php	lượt bị chặn, hết lượt, lấy từ cache và chấm phát âm không tính vào trần
@@ -812,6 +815,10 @@ dat	pest	-	tests/Feature/Utf8DatabaseTest.php	ghi rồi đọc chữ có dấu q
 dat	pest	-	tests/Feature/Utf8DatabaseTest.php	ghi rồi đọc chữ có dấu qua database giữ nguyên with data set "('ẞ ắ ặ ộ ữ đ')"
 dat	pest	-	tests/Feature/Utf8DatabaseTest.php	kết nối sai bảng mã thì chữ có dấu đọc ra bị hỏng, nên test bắt được
 dat	pest	-	tests/Feature/Utf8DatabaseTest.php	kết nối database dùng utf8mb4
+hong	pest	-	tests/Feature/VaiTroCaoNhatTest.php	chưa ai là quản trị cao nhất: nhân viên đang hoạt động chưa có vai trò được gán, thấy trang quản trị; có nhật ký
+dat	pest	-	tests/Feature/VaiTroCaoNhatTest.php	không gán cho người học, nhân viên bị khoá, nhân viên đã có vai trò khác
+dat	pest	-	tests/Feature/VaiTroCaoNhatTest.php	đã có người giữ vai trò Quản trị cao nhất thì nhân viên chưa có vai trò giữ nguyên
+dat	pest	-	tests/Feature/VaiTroCaoNhatTest.php	database chưa nạp vai trò: tạo vai trò rồi gán; không có nhân viên nào thì không tạo gì
 dat	pest	-	tests/Feature/XemThuTest.php	tắt (mặc định): app học về trang đăng nhập, API trả 401, trang đăng nhập và đăng ký vẫn mở, không tạo khách
 dat	pest	-	tests/Feature/XemThuTest.php	bật: mở app học không cần đăng nhập; chỉ có một tài khoản khách, không mật khẩu, không phải nhân viên, không ghi đăng nhập
 dat	pest	-	tests/Feature/XemThuTest.php	bật: API của app học chạy với tài khoản khách và báo guest
