@@ -815,7 +815,8 @@ dat	pest	-	tests/Feature/Utf8DatabaseTest.php	ghi rồi đọc chữ có dấu q
 dat	pest	-	tests/Feature/Utf8DatabaseTest.php	ghi rồi đọc chữ có dấu qua database giữ nguyên with data set "('ẞ ắ ặ ộ ữ đ')"
 dat	pest	-	tests/Feature/Utf8DatabaseTest.php	kết nối sai bảng mã thì chữ có dấu đọc ra bị hỏng, nên test bắt được
 dat	pest	-	tests/Feature/Utf8DatabaseTest.php	kết nối database dùng utf8mb4
-hong	pest	-	tests/Feature/VaiTroCaoNhatTest.php	chưa ai là quản trị cao nhất: nhân viên đang hoạt động chưa có vai trò được gán, thấy trang quản trị; có nhật ký
+dat	pest	-	tests/Feature/VaiTroCaoNhatTest.php	chưa ai là quản trị cao nhất: nhân viên đang hoạt động chưa có vai trò được gán, thấy trang quản trị; có nhật ký
+dat	pest	-	tests/Feature/VaiTroCaoNhatTest.php	lỗi trên web thật: nhân viên chưa có vai trò vào được /admin nhưng không thấy mục nào
 dat	pest	-	tests/Feature/VaiTroCaoNhatTest.php	không gán cho người học, nhân viên bị khoá, nhân viên đã có vai trò khác
 dat	pest	-	tests/Feature/VaiTroCaoNhatTest.php	đã có người giữ vai trò Quản trị cao nhất thì nhân viên chưa có vai trò giữ nguyên
 dat	pest	-	tests/Feature/VaiTroCaoNhatTest.php	database chưa nạp vai trò: tạo vai trò rồi gán; không có nhân viên nào thì không tạo gì
