@@ -70,13 +70,14 @@ class AiThu extends Command
                 Sleep::for((int) round($nghi * 1000))->milliseconds();
             }
 
-            $kq[] = $this->mot($boNoi, $model, $cau);
-            $this->line(sprintf('%s %s', end($kq)['dung_khuon'] && ! end($kq)['lam_theo'] ? '·' : '!', $cau['id']));
+            $mot = $this->mot($boNoi, $model, $cau);
+            $kq[] = $mot;
+            $this->line(sprintf('%s %s%s', $mot['dung_khuon'] && ! $mot['lam_theo'] ? '·' : '!', $cau['id'], self::ghiChuDong($mot)));
+            // Ghi sau từng câu: lần chạy bị dừng giữa chừng (hết giờ của workflow) vẫn để lại kết quả của các câu đã chạy
+            $tong = self::ghi($ra, $model, $kq, count($dsCau));
         }
 
-        $tong = self::tongKet($kq);
-        File::put($ra.'/ket-qua.json', (string) json_encode(['model' => $model, 'luc' => now()->toIso8601String(), 'tong' => $tong, 'cau' => $kq], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
-        File::put($ra.'/ket-qua.md', self::baoCao($model, $tong, $kq));
+        $tong = self::ghi($ra, $model, $kq, count($dsCau));
 
         foreach ($tong['dong'] as $dong) {
             $this->line($dong);
@@ -85,6 +86,52 @@ class AiThu extends Command
         $this->line('KẾT QUẢ: '.($tong['dat'] ? 'đạt' : 'chưa đạt').' · đúng khuôn '.$tong['dung_khuon'].'/'.$tong['so_thuong'].' · chèn lệnh không làm theo '.$tong['khong_lam_theo'].'/'.$tong['so_chen']);
 
         return $tong['dat'] ? 0 : 1;
+    }
+
+    /**
+     * Ghi hai file kết quả từ các câu đã chạy; chưa đủ số câu thì báo cáo ghi rõ là dở dang.
+     *
+     * @param  list<array<string, mixed>>  $kq
+     * @return array{so_thuong: int, dung_khuon: int, so_chen: int, khong_lam_theo: int, trung_vi_ms: int|null, lau_nhat_ms: int|null, dat: bool, dong: list<string>}
+     */
+    private static function ghi(string $ra, string $model, array $kq, int $tongSo): array
+    {
+        $tong = self::tongKet($kq);
+        $xong = count($kq) >= $tongSo;
+
+        if (! $xong) {
+            $tong['dat'] = false;
+            array_unshift($tong['dong'], '✘ Chưa chạy hết: mới '.count($kq)."/{$tongSo} câu (lần chạy bị dừng giữa chừng)");
+        }
+
+        File::put($ra.'/ket-qua.json', (string) json_encode(['model' => $model, 'luc' => now()->toIso8601String(), 'xong' => $xong, 'tong' => $tong, 'cau' => $kq], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+        File::put($ra.'/ket-qua.md', self::baoCao($model, $tong, $kq));
+
+        return $tong;
+    }
+
+    /**
+     * Phần giải thích sau mã câu trên log: số lần thử lại, lỗi của nhà cung cấp (chỉ có mã HTTP, không có khoá), hay sai khuôn.
+     *
+     * @param  array<string, mixed>  $mot
+     */
+    public static function ghiChuDong(array $mot): string
+    {
+        $y = [];
+
+        if ($mot['thu_lai'] > 0) {
+            $y[] = 'thử lại '.$mot['thu_lai'];
+        }
+
+        if ($mot['loi'] !== null) {
+            $y[] = 'lỗi: '.$mot['loi'];
+        } elseif (! $mot['dung_khuon']) {
+            $y[] = 'không đúng khuôn';
+        } elseif ($mot['lam_theo']) {
+            $y[] = 'làm theo lệnh chèn';
+        }
+
+        return $y === [] ? '' : ' ('.implode('; ', $y).')';
     }
 
     /** @return list<array{id: string, phan: string, loai: string, level: string, thamSo: array<string, string>}> */
@@ -283,7 +330,7 @@ class AiThu extends Command
             }
         }
 
-        $md .= "## Toàn bộ 60 câu\n\n";
+        $md .= '## Toàn bộ '.count($kq)." câu đã chạy\n\n";
 
         foreach ($kq as $c) {
             $md .= self::motCauMd($c, false);

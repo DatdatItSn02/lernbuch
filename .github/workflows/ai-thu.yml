@@ -24,7 +24,8 @@ concurrency:
 jobs:
   ai-thu:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # 60 câu cách nhau 6,5 giây là khoảng 10 phút; mỗi lần nhà cung cấp báo quá tải thì nghỉ 30 giây rồi thử lại (tối đa 2 lần mỗi câu)
+    timeout-minutes: 50
     services:
       db:
         image: mariadb:11.4

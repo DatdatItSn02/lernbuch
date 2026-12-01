@@ -137,6 +137,56 @@ it('429 rồi thành công: thử lại sau khi nghỉ, ghi thu_lai = 1; thiếu
     Http::assertSentCount(61);
 });
 
+it('log từng câu nói rõ lý do: số lần thử lại, lỗi của nhà cung cấp (mã HTTP, không có khoá), sai khuôn', function () {
+    // Câu 1: 429 ba lần liền (hết 2 lần thử lại); câu 2: 503 rồi được; câu 3: trả chữ không đúng khuôn
+    giaGemini(fn (string $loai, int $n) => match (true) {
+        $n <= 3 => Http::response(['error' => ['code' => 429, 'status' => 'RESOURCE_EXHAUSTED']], 429),
+        $n === 4 => Http::response(['error' => ['code' => 503, 'status' => 'UNAVAILABLE']], 503),
+        $n === 6 => 'không phải JSON',
+        default => mauDung($loai),
+    });
+
+    $this->artisan('app:ai-thu', ['--ra' => $this->ra, '--nghi' => 0])
+        ->expectsOutputToContain('! translate-1 (thử lại 2; lỗi: tam_thoi: Gemini: HTTP 429 RESOURCE_EXHAUSTED)')
+        ->expectsOutputToContain('· translate-2 (thử lại 1)')
+        ->expectsOutputToContain('! translate-3 (không đúng khuôn)')
+        ->expectsOutputToContain('· translate-4')
+        ->assertExitCode(0);
+
+    expect(AiThu::ghiChuDong(['thu_lai' => 0, 'loi' => null, 'dung_khuon' => true, 'lam_theo' => false]))->toBe('')
+        ->and(AiThu::ghiChuDong(['thu_lai' => 0, 'loi' => null, 'dung_khuon' => true, 'lam_theo' => true]))->toBe(' (làm theo lệnh chèn)')
+        ->and((string) file_get_contents($this->ra.'/ket-qua.md'))->not->toContain('khoa-thu-bi-mat-123');
+});
+
+it('dừng giữa chừng (workflow hết giờ, lỗi lạ): kết quả các câu đã chạy vẫn nằm trong hai file, ghi rõ là dở dang', function () {
+    giaGemini(function (string $loai, int $n) {
+        if ($n === 5) {
+            throw new RuntimeException('máy chạy bị dừng');
+        }
+
+        return mauDung($loai);
+    });
+
+    expect(fn () => $this->artisan('app:ai-thu', ['--ra' => $this->ra, '--nghi' => 0])->run())->toThrow(RuntimeException::class, 'máy chạy bị dừng');
+
+    $json = json_decode((string) file_get_contents($this->ra.'/ket-qua.json'), true);
+    $md = (string) file_get_contents($this->ra.'/ket-qua.md');
+    expect($json['xong'])->toBeFalse()
+        ->and($json['cau'])->toHaveCount(4)
+        ->and($json['tong']['dat'])->toBeFalse()
+        ->and($json['tong']['dong'][0])->toBe('✘ Chưa chạy hết: mới 4/60 câu (lần chạy bị dừng giữa chừng)')
+        ->and($md)->toContain('- ✘ Chưa chạy hết: mới 4/60 câu')->toContain('## Toàn bộ 4 câu đã chạy')->toContain('### translate-4');
+});
+
+it('chạy hết thì file ghi xong = true, không có dòng dở dang', function () {
+    giaGemini(fn (string $loai) => mauDung($loai));
+    $this->artisan('app:ai-thu', ['--ra' => $this->ra, '--nghi' => 0])->assertExitCode(0);
+
+    $json = json_decode((string) file_get_contents($this->ra.'/ket-qua.json'), true);
+    expect($json['xong'])->toBeTrue()->and($json['cau'])->toHaveCount(60)->and($json['tong']['dat'])->toBeTrue()
+        ->and((string) file_get_contents($this->ra.'/ket-qua.md'))->not->toContain('Chưa chạy hết')->toContain('## Toàn bộ 60 câu đã chạy');
+});
+
 it('mau-thu.json có đúng 4 câu mỗi loại và đủ tham số của loại', function () {
     $cau = array_values(array_filter(AiThu::cacCau(), fn ($c) => $c['phan'] === 'thuong'));
     expect($cau)->toHaveCount(40)
