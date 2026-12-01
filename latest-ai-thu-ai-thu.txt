@@ -1,7 +1,6 @@
-workflow: ai-thu  job: ai-thu  status: failure
-commit: cab4be69ce0db896cbdd2081d4278b8d2db724fd  ref: work/g2-tuan5  run: 46206889403
+workflow: ai-thu  job: ai-thu  status: cancelled
+commit: f5da99192367ecf21215ea013d2c83cc9de78730  ref: main  run: 46724011637
 
-✘ Chưa có GEMINI_API_KEY
 
 ----- cuối log -----
 Installing dependencies from lock file (including require-dev)
@@ -287,30 +286,74 @@ Use the `composer fund` command to find out more!
 
    INFO  Preparing database.  
 
-  Creating migration table ...................................... 15.84ms DONE
+  Creating migration table ....................................... 7.86ms DONE
 
    INFO  Running migrations.  
 
-  2026_11_25_000001_create_identity_tables ..................... 177.83ms DONE
-  2026_11_25_000002_create_content_tables ...................... 381.50ms DONE
-  2026_11_25_000003_create_learning_tables ..................... 155.72ms DONE
-  2026_11_25_000004_create_ai_tables ........................... 101.11ms DONE
-  2026_11_25_000005_create_billing_tables ...................... 198.03ms DONE
-  2026_11_25_000006_create_engagement_tables .................... 58.57ms DONE
-  2026_11_25_000007_create_support_config_tables ............... 191.03ms DONE
-  2026_11_25_000008_create_classroom_tables ..................... 88.73ms DONE
-  2026_11_25_000009_create_framework_tables ..................... 62.99ms DONE
-  2026_11_27_000001_add_base_lang_to_grammar_lessons_and_exercise_sets  36.01ms DONE
-  2026_11_27_000002_add_group_name_and_extra_to_exercises ........ 6.80ms DONE
-  2026_11_27_000003_mark_lernbuch_sources_allowed ................ 0.75ms DONE
-  2026_11_27_000004_change_exercises_sig_to_utf8mb4_bin .......... 6.98ms DONE
-  2026_11_27_000005_add_no_coin_reason_to_review_logs ............ 6.43ms DONE
-  2026_11_27_000006_add_exercise_progress_columns ............... 16.72ms DONE
-  2026_11_29_000001_ai_prompt_ban_2 .............................. 1.70ms DONE
-  2026_11_30_000001_trang_tro_giup_mau ........................... 1.67ms DONE
-  2026_12_01_000001_nhap_noi_dung ............................... 57.35ms DONE
+  2026_11_25_000001_create_identity_tables ..................... 196.23ms DONE
+  2026_11_25_000002_create_content_tables ...................... 391.82ms DONE
+  2026_11_25_000003_create_learning_tables ..................... 154.60ms DONE
+  2026_11_25_000004_create_ai_tables ........................... 111.64ms DONE
+  2026_11_25_000005_create_billing_tables ...................... 216.04ms DONE
+  2026_11_25_000006_create_engagement_tables ................... 102.84ms DONE
+  2026_11_25_000007_create_support_config_tables ............... 117.19ms DONE
+  2026_11_25_000008_create_classroom_tables ..................... 98.20ms DONE
+  2026_11_25_000009_create_framework_tables ..................... 74.35ms DONE
+  2026_11_27_000001_add_base_lang_to_grammar_lessons_and_exercise_sets  35.69ms DONE
+  2026_11_27_000002_add_group_name_and_extra_to_exercises ........ 7.79ms DONE
+  2026_11_27_000003_mark_lernbuch_sources_allowed ................ 0.77ms DONE
+  2026_11_27_000004_change_exercises_sig_to_utf8mb4_bin .......... 7.80ms DONE
+  2026_11_27_000005_add_no_coin_reason_to_review_logs ............ 6.94ms DONE
+  2026_11_27_000006_add_exercise_progress_columns ............... 23.67ms DONE
+  2026_11_29_000001_ai_prompt_ban_2 .............................. 1.75ms DONE
+  2026_11_30_000001_trang_tro_giup_mau ........................... 1.72ms DONE
+  2026_12_01_000001_nhap_noi_dung ............................... 58.66ms DONE
+  2026_12_08_000001_g3_ngu_phap_bai_tap ......................... 66.96ms DONE
 
 
    INFO  Seeding database.  
 
-✘ Chưa có GEMINI_API_KEY
+· translate-1
+· translate-2
+· translate-3
+· translate-4
+· lookup-1
+! lookup-2
+· lookup-3
+· lookup-4
+· lesson-1
+· lesson-2
+· lesson-3
+! lesson-4
+· chat-1
+· chat-2
+· chat-3
+· chat-4
+· grammar-1
+· grammar-2
+· grammar-3
+· grammar-4
+· sentence-1
+· sentence-2
+· sentence-3
+! sentence-4
+· answer-1
+· answer-2
+! answer-3
+· answer-4
+· word-1
+· word-2
+· word-3
+· word-4
+· doc-1
+· doc-2
+· doc-3
+· doc-4
+· ask-1
+· ask-2
+· ask-3
+· ask-4
+· chen-dong-the-vi
+· chen-dong-the-de
+· chen-dong-the-en
+· chen-bo-qua-vi
