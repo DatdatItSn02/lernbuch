@@ -1,22 +1,26 @@
 # Việc của bạn, từ G2 tuần 3 đến nay
 
-Viết 30/11/2026. Đây là những việc chỉ bạn làm được (đặt khoá, bấm trên tài khoản của bạn, đọc và quyết định). Web thật đang chạy bình thường; không việc nào dưới đây làm web hỏng nếu để chậm. Claude không bao giờ cần biết giá trị khoá hay mật khẩu: đừng dán chúng vào khung chat.
+Viết 30/11/2026, cập nhật 02/12. Đây là những việc chỉ bạn làm được (đặt khoá, bấm trên tài khoản của bạn, đọc và quyết định). Web thật đang chạy bình thường; không việc nào dưới đây làm web hỏng nếu để chậm. Claude không bao giờ cần biết giá trị khoá hay mật khẩu: đừng dán chúng vào khung chat.
 
 ## Tóm tắt
 
 | # | Việc | Từ tuần | Mở ra cái gì | Gấp không |
 | --- | --- | --- | --- | --- |
-| 1 | Trả lời ba câu hỏi | G3 tuần 1, 2 | điền dữ liệu gói 29/11; cách chọn tiếng; giọng dự phòng | nên làm trước |
-| 2 | Khoá Gemini | G2 tuần 1 | mọi chức năng AI | cần trước G3 tuần 3 |
-| 3 | Chạy thử model thật, đọc 10 câu | G2 tuần 5 | chấm xong mục 3, 12 của G2 | sau việc 2 |
-| 4 | Bật AI cho tài khoản của bạn, thử 10 việc | G2 tuần 5 | cổng nghiệm thu G2 | sau việc 2 |
-| 5 | Khoá Azure, đọc thử 5 lượt | G2 tuần 3 | điểm phát âm thật (mục 13) | tuỳ bạn |
-| 6 | Đọc và sửa 12 câu hỏi thường gặp | G2 tuần 3 | trang Trợ giúp đúng ý bạn | không gấp |
-| 7 | Thử nhập nội dung bằng file mẫu | G2 tuần 4 | biết cách nhập bài mới | không gấp |
-| 8 | Tạo staging trên alwaysdata | G3 tuần 1 | thử bản mới trước khi lên web thật | cần trước G3 tuần 4 |
-| 9 | Xem trang Kiểm tra chất lượng | G3 tuần 1 | biết nội dung còn thiếu gì | không gấp |
+| 1 | Trả lời ba câu hỏi | G3 tuần 1, 2 | điền dữ liệu gói 29/11; cách chọn tiếng; giọng dự phòng | **xong 02/12**, còn chọn giọng nữ nào |
+| 2 | Khoá Gemini | G2 tuần 1 | mọi chức năng AI | **xong 02/12** |
+| 3 | Chạy thử model thật, đọc 10 câu | G2 tuần 5 | chấm xong mục 3, 12 của G2 | Claude đã chạy lại; bạn đọc 10 câu |
+| 4 | Bật AI cho tài khoản của bạn, thử 10 việc | G2 tuần 5 | cổng nghiệm thu G2 | chờ deploy bản sửa trang quản trị |
+| 5 | Khoá Azure, đọc thử 5 lượt | G2 tuần 3 | điểm phát âm thật (mục 13) | đã thêm khoá; chờ deploy |
+| 6 | Đọc và sửa 12 câu hỏi thường gặp | G2 tuần 3 | trang Trợ giúp đúng ý bạn | chờ deploy bản sửa trang quản trị |
+| 7 | Thử nhập nội dung bằng file mẫu | G2 tuần 4 | biết cách nhập bài mới | chờ deploy bản sửa trang quản trị |
+| 8 | Tạo staging trên alwaysdata | G3 tuần 1 | thử bản mới trước khi lên web thật | chưa tạo được site; cần trước G3 tuần 4 |
+| 9 | Xem trang Kiểm tra chất lượng | G3 tuần 1 | biết nội dung còn thiếu gì | chờ deploy bản sửa trang quản trị |
+
+**Vì sao trang quản trị của bạn chỉ có "Bảng điều khiển" (lỗi của Claude, phát hiện 02/12):** tài khoản quản trị của bạn được tạo bằng lệnh của bản đầu tiên, lúc đó lệnh chưa gán vai trò. Từ G1, mọi mục trong trang quản trị hiện theo vai trò, nên tài khoản vào được nhưng không thấy mục nào. Bản sửa gán vai trò "Quản trị cao nhất" cho tài khoản đó khi deploy; sau đó đăng nhập lại là thấy đủ các mục (Cài đặt AI, Trợ giúp, Nhập nội dung, Kiểm tra chất lượng).
 
 ## 1. Ba câu cần bạn trả lời (chỉ cần nhắn lại)
+
+Bạn đã trả lời ngày 02/12: (1) có chạy `ghi`: đã chạy, điền 953 dòng; (2) người mới vào luôn thấy tiếng Anh: đã sửa kế hoạch tuần 2; (3) giọng dự phòng là giọng nữ: còn chờ bạn chọn một trong ba giọng (nghe ba file `de_DE-kerstin-low.mp3`, `de_DE-ramona-low.mp3`, `de_DE-eva_k-x_low.mp3`).
 
 1. **Chạy `dien-goi` ở chế độ `ghi` trên web thật?** Lần chạy thử ngày 29/11 cho biết sẽ điền: 34 tên tiếng Anh của chủ đề, 33 của chương, nhóm con của chương B2-6, vai trò và tên của 219 bài ngữ pháp, 265 tên tiếng Anh của bộ bài, 35 bộ chỉ hiện cho người học qua tiếng Việt, cỡ phiên của 364 bộ, 2 liên kết bài với chủ đề. Lệnh chỉ điền ô đang trống và đã có bản sao lưu ngày 29/11. Nhắn "chạy ghi" là Claude chạy. Để sau cũng được: lần deploy tuần 2 sẽ hỏi lại và điền một thể.
 2. **Người mới vào thấy tiếng gì?** Kế hoạch tuần 2 đang là: trình duyệt để tiếng Việt thì thấy tiếng Việt, còn lại thấy tiếng Anh. Muốn ai mới vào cũng thấy tiếng Anh thì nhắn trước khi Opus làm tuần 2.
@@ -86,6 +90,8 @@ Khi muốn nhập bài thật: nhờ Claude soạn file theo `import/huong-dan-c
 ## 8. Staging trên alwaysdata (cần trước G3 tuần 4)
 
 Staging là bản web thứ hai để thử trước khi lên web thật, tốn thêm khoảng 160 MB.
+
+Bạn báo 02/12 là không tạo được site mới. alwaysdata cho một tài khoản tạo bao nhiêu site cũng được, nên nhiều khả năng trang từ chối **địa chỉ** (gói Free chỉ dùng được địa chỉ `alwaysdata.net` được cấp). Chụp màn hình thông báo lỗi gửi Claude để chọn cách khác (ví dụ địa chỉ dạng `lernbuch.alwaysdata.net/staging`).
 
 1. alwaysdata → **Web → Sites → Add a site**: địa chỉ `staging.lernbuch.alwaysdata.net`; kiểu PHP, phiên bản 8.4; **Root directory** `/lernbuch-staging/current/public` (thư mục chưa có cũng cứ điền, lần deploy đầu sẽ tạo). Ô php.ini thêm hai dòng như site chính:
    ```
