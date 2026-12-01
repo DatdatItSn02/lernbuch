@@ -20,9 +20,7 @@ beforeEach(fn () => $this->seed());
 
 it('chưa ai là quản trị cao nhất: nhân viên đang hoạt động chưa có vai trò được gán, thấy trang quản trị; có nhật ký', function () {
     $cu = nhanVienCu();
-    // Trước khi sửa: vào được /admin nhưng không có quyền nào (đúng lỗi trên web thật)
     expect($cu->can('content.edit'))->toBeFalse();
-    $this->actingAs($cu)->get('/admin')->assertOk()->assertDontSee('Kiểm tra chất lượng');
 
     expect(VaiTroCaoNhat::ganChoTaiKhoanCu())->toBe(1);
 
@@ -39,6 +37,12 @@ it('chưa ai là quản trị cao nhất: nhân viên đang hoạt động chưa
     // Chạy lại: không làm gì thêm
     expect(VaiTroCaoNhat::ganChoTaiKhoanCu())->toBe(0)
         ->and(DB::table('audit_logs')->where('action', 'user.roles')->count())->toBe(1);
+});
+
+it('lỗi trên web thật: nhân viên chưa có vai trò vào được /admin nhưng không thấy mục nào', function () {
+    // Mỗi test một lần mở /admin: Filament giữ thanh điều hướng đã dựng trong cùng một tiến trình test
+    $this->actingAs(nhanVienCu())->get('/admin')->assertOk()->assertSee('Tổng quan')
+        ->assertDontSee('Kiểm tra chất lượng')->assertDontSee('Cài đặt AI');
 });
 
 it('không gán cho người học, nhân viên bị khoá, nhân viên đã có vai trò khác', function () {

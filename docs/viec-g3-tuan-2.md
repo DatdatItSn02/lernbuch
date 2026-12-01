@@ -1,16 +1,16 @@
 # G3 tuần 2: giao diện tiếng Anh mặc định, tiếng Việt là lựa chọn (danh sách việc)
 
-Viết 29/11/2026. Nhánh `work/g3-tuan2`, tách từ `main` (`f5da991`, web thật đang chạy bản này). Đọc `docs/huong-dan-lam-viec.md` trước. File này đủ để làm hết tuần 2: các chỗ cần sửa đã dò sẵn và ghi kèm tên file, không cần dò lại.
+Viết 29/11/2026, sửa 02/12 theo trả lời của người dùng. Nhánh `work/g3-tuan2`, tách từ `main` (`f5da991`); trên nhánh đã có commit sửa lỗi `9bd4910` (vai trò của tài khoản quản trị cũ, `app:ai-thu`), làm tiếp từ đầu nhánh. Đọc `docs/huong-dan-lam-viec.md` trước. File này đủ để làm hết tuần 2: các chỗ cần sửa đã dò sẵn và ghi kèm tên file, không cần dò lại.
 
-**Xong tuần này thì có gì:** người mới vào thấy giao diện tiếng Anh, trừ khi trình duyệt của họ để tiếng Việt; ai cũng đổi được tiếng ở Cài đặt và ở trang đăng nhập, kể cả khách xem thử; chữ của app, trang tài khoản, thư, thông báo lỗi, câu hỏi thường gặp có đủ bản tiếng Anh; tên bài ngữ pháp có tên tiếng Anh; nghĩa trên thẻ ưu tiên tiếng đang chọn; AI được dặn trả lời bằng tiếng đang chọn; phần giải thích chỉ có tiếng Việt được báo rõ; nút nghe của từ đọc bằng cùng giọng với câu ví dụ (giọng trình duyệt, ưu tiên giọng nữ), file Piper lùi xuống làm dự phòng. Trang quản trị vẫn tiếng Việt.
+**Xong tuần này thì có gì:** người mới vào thấy giao diện tiếng Anh (người dùng chốt 02/12: không dò tiếng của trình duyệt); ai cũng đổi được tiếng ở Cài đặt và ở trang đăng nhập, kể cả khách xem thử; chữ của app, trang tài khoản, thư, thông báo lỗi, câu hỏi thường gặp có đủ bản tiếng Anh; tên bài ngữ pháp có tên tiếng Anh; nghĩa trên thẻ ưu tiên tiếng đang chọn; AI được dặn trả lời bằng tiếng đang chọn; phần giải thích chỉ có tiếng Việt được báo rõ; nút nghe của từ đọc bằng cùng giọng với câu ví dụ (giọng trình duyệt, ưu tiên giọng nữ), file Piper lùi xuống làm dự phòng. Trang quản trị vẫn tiếng Việt.
 
 **Không làm tuần này:** staging (chờ người dùng tạo site và database); mọi việc cần khoá Gemini hay Azure thật; dịch máy bài ngữ pháp và giải thích bài tập (tuần 3); tên tiếng Anh của nhóm bộ bài (`group_name_en`: tên nhóm chỉ có trong database thật, để tuần 3 hoặc sửa tay ở quản trị); ghi chú trên thẻ; tiếng Trung; đường dẫn theo tiếng (`/en/...`); quản trị tiếng Anh; cột hay bảng mới; gói PHP hay npm mới; đọc, ghi hay cầm khoá; tự đưa lên `main`; tự chạy `dien-goi.yml`.
 
 ## 0. Tình trạng lúc soạn và việc còn treo
 
 - `main` ở `f5da991`, đã deploy 29/11 (migration tuần 1 đã chạy, có bản sao lưu).
-- **`dien-goi` trên web thật mới chạy thử, chưa chạy `ghi`** (người dùng chưa trả lời). Code tuần này phải chạy đúng cả khi các cột của tuần 1 còn trống.
-- Người dùng sẽ tự đặt khoá (Gemini, Azure) và tạo staging sau. Không việc nào tuần này chờ hai thứ đó.
+- `dien-goi` đã chạy `ghi` trên web thật ngày 02/12 (953 dòng). Code vẫn phải chạy đúng khi các cột của tuần 1 trống (database thử không có dữ liệu gói).
+- Người dùng đã đặt khoá Gemini và Azure (02/12); staging chưa tạo được. Không việc nào tuần này chờ hai thứ đó.
 - Lộ trình G3 (mục 0 file tuần 1) đổi hai chỗ: staging rời khỏi tuần 2, làm khi người dùng tạo xong; tuần 3 (dịch máy) cần khoá Gemini, chưa có khoá thì đổi chỗ với tuần 5.
 
 ## 1. Quyết định đã chốt
@@ -32,12 +32,12 @@ Viết 29/11/2026. Nhánh `work/g3-tuan2`, tách từ `main` (`f5da991`, web th�
 
 ### 1.2 Chọn tiếng giao diện
 
-- `config/app.php`: `'ngon_ngu_giao_dien' => ['en', 'vi']`; thêm `'ngon_ngu_mac_dinh' => 'en'` (ghi cứng, không lấy từ `.env`). Giữ nguyên `locale` và `fallback_locale` là `vi`: chữ thiếu bản dịch vẫn lùi về tiếng Việt; lệnh và job chạy ngoài request vẫn tiếng Việt.
+- `config/app.php`: `'ngon_ngu_giao_dien' => ['en', 'vi']`; thêm `'ngon_ngu_mac_dinh' => env('NGON_NGU_MAC_DINH', 'en')` (web thật không đặt biến này nên là `en`; chỉ test đặt, xem 1.9; không thêm vào `.github/scripts/env-production.py`). Giữ nguyên `locale` và `fallback_locale` là `vi`: chữ thiếu bản dịch vẫn lùi về tiếng Việt; lệnh và job chạy ngoài request vẫn tiếng Việt.
 - `NgonNgu::chon(?string)`: mã hợp lệ thì dùng, không thì `ngon_ngu_mac_dinh`. Thêm `NgonNgu::cuaRequest(Request): string`, theo thứ tự:
   1. đường dẫn hoặc `Referer` nằm dưới `/admin` → `vi` (trang quản trị luôn tiếng Việt, kể cả request cập nhật của Livewire; request từ app có `Referer` là `/app` nên không dính);
   2. người đã đăng nhập thật (không phải `KhachXemThu::la`) → `chon(ui_locale)`;
   3. cookie `ngon_ngu` hợp lệ;
-  4. `$request->getPreferredLanguage([mặc định, các tiếng còn lại])` (hàm của Symfony: `vi-VN` khớp `vi`; không khớp gì thì trả phần tử đầu, tức mặc định).
+  4. `ngon_ngu_mac_dinh`. **Không** đọc `Accept-Language`: trình duyệt để tiếng Việt vẫn thấy tiếng Anh cho tới khi tự đổi.
 - `DatNgonNgu`: `App::setLocale(NgonNgu::cuaRequest($request))`; nếu cookie `ngon_ngu` khác tiếng vừa chọn và không phải trường hợp 1 thì `Cookie::queue`: một năm, đường dẫn `/`, SameSite Lax, **không** HttpOnly (app đọc bằng JS), không mã hoá (`$middleware->encryptCookies(except: ['ngon_ngu'])` trong `bootstrap/app.php`).
 - Đổi tiếng, hai đường:
   - `PATCH /api/v1/toi` có `ui_locale` (đã có sẵn): người thật thì lưu vào tài khoản như cũ; **khách xem thử thì không lưu** (tài khoản khách dùng chung); cả hai đều đặt cookie. `ToiController::duLieu()['ui_locale']` trả `App::getLocale()`.
@@ -102,8 +102,8 @@ Viết 29/11/2026. Nhánh `work/g3-tuan2`, tách từ `main` (`f5da991`, web th�
 
 ### 1.9 Test hiện có vẫn chạy tiếng Việt
 
-- `tests/TestCase.php` `setUp()`: `$this->withHeader('Accept-Language', 'vi')` (Symfony mặc định gửi `en-us`, không thêm dòng này thì mọi test trang khách đổi sang tiếng Anh).
-- `playwright.config.ts`: `use.locale = 'vi-VN'`. Vitest không đổi (từ điển gốc vẫn là `vi`).
+- Test hiện có giữ tiếng Việt bằng biến `NGON_NGU_MAC_DINH=vi`: thêm `<env name="NGON_NGU_MAC_DINH" value="vi"/>` vào `phpunit.xml`, và `env: { NGON_NGU_MAC_DINH: 'vi' }` vào `webServer` của `playwright.config.ts`. Không sửa `tests/TestCase.php`. Vitest không đổi (từ điển gốc vẫn là `vi`).
+- Test của luật mới tự đặt `config(['app.ngon_ngu_mac_dinh' => 'en'])`; thêm một ca đọc chữ của `config/app.php` để chắc mặc định ghi trong file là `'en'`.
 - `NgonNguTest` sửa theo luật mới, không xoá ca. `chuVietThang.test.ts`: cho phép `ngonNgu.tenRieng.vi` trong `en.ts`.
 - Test tiếng Anh trên trình duyệt dùng **tài khoản thử riêng** có `ui_locale = en` và phiên riêng (thêm vào chỗ đang tạo tài khoản thử và `dang-nhap.setup.ts`, `phien.ts`): các test đang chạy song song dùng chung một tài khoản, không được đổi tiếng của tài khoản đó.
 
@@ -144,12 +144,12 @@ Người dùng yêu cầu lại ngày 30/11. Làm đúng theo `docs/viec-giong-d
 
 | # | Đạt khi | File |
 | --- | --- | --- |
-| 1 | Khách: không cookie, `Accept-Language: de` → `en`; `vi-VN,vi;q=0.9` → `vi`; có cookie thì theo cookie; cookie lạ bị bỏ qua. Người thật: theo `ui_locale`, cookie không thắng. `/admin` luôn `<html lang="vi">` dù nhân viên có `ui_locale = en`. Response có cookie `ngon_ngu` đúng tiếng, không mã hoá | `NgonNguTest` |
+| 1 | Khách, mặc định `en`: không cookie thì `en` dù `Accept-Language` là `vi-VN` hay `de`; có cookie thì theo cookie; cookie lạ bị bỏ qua. Mặc định ghi trong `config/app.php` là `en`. Người thật: theo `ui_locale`, cookie không thắng. `/admin` luôn `<html lang="vi">` dù nhân viên có `ui_locale = en`. Response có cookie `ngon_ngu` đúng tiếng, không mã hoá | `NgonNguTest` |
 | 2 | `PATCH /toi {ui_locale: en}`: người thật được lưu; khách xem thử **không** đổi dòng tài khoản khách nhưng có cookie; mã lạ 422. `POST /ngon-ngu` tương tự. Đăng ký khi đang `en` thì tài khoản mới có `ui_locale = en` và thư xác minh bằng tiếng Anh | `NgonNguTest`, `ApiTaiKhoanTest` (thêm ca) |
 | 3 | `lang/en` cùng khoá, cùng tham số với `lang/vi`; mọi chuỗi trong `__('...')` của view và `app/Actions` có trong `en.json`; trang đăng nhập, đăng ký, trang chủ hiện tiếng Anh khi `en`; `faq.en` có 12 câu, chạy `napMau()` hai lần không nhân đôi, `faq.vi` đã sửa không bị đè; quản trị sửa được bản tiếng Anh, có nhật ký | `BanDichMayChuTest` (mới), `TroGiupTest` |
 | 4 | `en.ts` đủ khoá (typecheck), cùng tập `{tham số}` với `vi.ts` ở từng khoá, không còn chữ có dấu tiếng Việt (trừ `ngonNgu.tenRieng.vi`); số nhiều đúng với 0, 1, 2; thiếu bản dịch thì lùi về `vi` | `i18n.test.ts` |
 | 5 | Cài đặt: chọn tiếng gọi `PATCH`, xoá `KHO_API`, tải lại; lỗi mạng thì không tải lại. `nghiaChinh` ưu tiên tiếng giao diện; mặc định `langs` theo 1.5, cài đặt đã lưu giữ nguyên. Dòng "chỉ có tiếng Việt" và `lang="vi"` hiện khi `en`, không hiện khi `vi`. Nhãn loại câu theo `kind` khi `en` | Vitest của `CaiDat.tsx`, `luyen.test.ts`, màn bài, màn làm bài |
-| 6 | Trình duyệt, tài khoản tiếng Anh, hai cỡ màn hình: Hôm nay, Chủ đề, một bài ngữ pháp, Bài tập, Cài đặt không còn chữ Việt ở phần khung (điều hướng, tiêu đề, nút), không tràn ngang, đạt axe. Trang đăng nhập với `locale: en-US` là tiếng Anh, bấm "Tiếng Việt" thì đổi. Năm màn tiếng Anh có trong bộ ảnh `[anh]`; Impeccable 0 lỗi | `tieng-anh.spec.ts` |
+| 6 | Trình duyệt, tài khoản tiếng Anh, hai cỡ màn hình: Hôm nay, Chủ đề, một bài ngữ pháp, Bài tập, Cài đặt không còn chữ Việt ở phần khung (điều hướng, tiêu đề, nút), không tràn ngang, đạt axe. Trang đăng nhập có cookie `ngon_ngu=en` là tiếng Anh, bấm "Tiếng Việt" thì đổi (máy chủ của test để mặc định `vi`, nên ca này tự thêm cookie). Năm màn tiếng Anh có trong bộ ảnh `[anh]`; Impeccable 0 lỗi | `tieng-anh.spec.ts` |
 | 7 | AI: `en` thì prompt hệ thống có câu ở 1.7 và khoá bộ nhớ khác với `vi`; `vi` thì prompt và khoá y như trước (so chuỗi với bản hiện tại). Dịch: đích là "tiếng Anh" khi `en` | `SoanLoiNhacTest` hoặc test AI đang có (thêm ca) |
 | 8 | `lesson_titles_en` đủ 219 slug trùng `lessons`; `--ghi` điền `title_en` trống, không đè tên đã sửa tay, chạy lại điền 0; file thật vẫn đúng các con số cũ; tám bảng tiến độ không đổi | `DienGoiLenhTest` (thêm ca) |
 
@@ -166,11 +166,11 @@ Người dùng yêu cầu lại ngày 30/11. Làm đúng theo `docs/viec-giong-d
 
 Mỗi quyết định tự chọn ngoài file này ghi một dòng ở đây: ngày, việc, chọn gì, vì sao.
 
-- 29/11 (Fable, lúc soạn): "mặc định tiếng Anh" hiểu là khi chưa biết gì về người dùng. Trình duyệt để tiếng Việt thì hiện tiếng Việt ngay, vì người học hiện nay là người Việt và phần giải thích mới chỉ có tiếng Việt. Muốn mọi người mới đều thấy tiếng Anh thì bỏ bước 4 ở 1.2 (một dòng).
+- 02/12 (người dùng chốt): người mới vào luôn thấy tiếng Anh, không dò tiếng của trình duyệt. Tài khoản đang có giữ `vi`. Vì thế test hiện có giữ tiếng Việt bằng biến `NGON_NGU_MAC_DINH=vi` (chỉ đặt trong `phpunit.xml` và máy chủ của Playwright), không bằng `Accept-Language`.
+- 02/12 (người dùng chốt): chỗ dự phòng (file Piper) sẽ đổi sang giọng nữ. Việc này không thuộc tuần 2: chờ người dùng chọn giọng, rồi Fable chạy workflow `audio` và đổi `AUDIO_GIONG`.
 - 29/11 (Fable): tiếng giao diện cũng là tiếng người học dùng để học (bộ `needs_base_lang`, nghĩa ưu tiên, AI). Chưa tách thành hai cài đặt.
 - 29/11 (Fable): khách xem thử đổi tiếng bằng cookie vì tài khoản khách dùng chung; cookie không mã hoá để app đọc được, chỉ chứa mã tiếng.
 - 29/11 (Fable): trang quản trị luôn tiếng Việt, nhận biết bằng đường dẫn hoặc `Referer` dưới `/admin` (không dựa vào API của Filament vì máy này không có `vendor` để kiểm).
 - 29/11 (Fable): AI theo tiếng làm bằng một câu nối vào prompt hệ thống thay vì phiên bản prompt mới, để không đụng prompt người dùng đã sửa ở quản trị; chưa kiểm được bằng model thật.
 - 29/11 (Fable): tên tiếng Anh của bài đặt vào `goi-2911.json` (trái với "không sửa" của tuần 1) để vẫn chỉ có một lệnh, một file, một lần chạy trên web thật.
 - 30/11 (Fable): thêm việc T10 (giọng đọc của từ) theo yêu cầu của người dùng; chi tiết để ở `docs/viec-giong-doc.md` cho khỏi lặp. Máy không có giọng tiếng Đức vẫn nghe file Piper giọng nam cho tới khi người dùng chọn giọng nữ và đồng ý tạo lại audio.
-- 29/11 (Fable): test hiện có giữ tiếng Việt bằng `Accept-Language: vi` thay vì đổi cấu hình riêng cho test, để test chạy đúng cấu hình của web thật.
