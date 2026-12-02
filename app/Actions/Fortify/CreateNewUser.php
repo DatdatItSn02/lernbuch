@@ -3,6 +3,8 @@
 namespace App\Actions\Fortify;
 
 use App\Models\User;
+use App\Support\NgonNgu;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -48,6 +50,8 @@ class CreateNewUser implements CreatesNewUsers
             'name' => trim($input['name']),
             'email' => $input['email'],
             'password' => $input['password'],
+            // Tiếng đang dùng lúc đăng ký (cookie hoặc mặc định): giao diện và thư xác minh theo tiếng này
+            'ui_locale' => NgonNgu::chon(App::getLocale()),
         ]);
     }
 }

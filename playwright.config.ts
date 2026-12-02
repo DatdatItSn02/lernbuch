@@ -39,6 +39,8 @@ export default defineConfig({
     ],
     webServer: {
         command: `php artisan serve --host=127.0.0.1 --port=${port} --no-ansi`,
+        // Web thật mặc định tiếng Anh; test trình duyệt mặc định tiếng Việt (test tiếng Anh dùng tài khoản hoặc cookie riêng)
+        env: { ...process.env, NGON_NGU_MAC_DINH: 'vi' } as Record<string, string>,
         url: `http://127.0.0.1:${port}/up`,
         reuseExistingServer: !process.env.CI,
         timeout: 60_000,

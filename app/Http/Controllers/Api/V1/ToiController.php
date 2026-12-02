@@ -16,6 +16,7 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
@@ -46,9 +47,15 @@ class ToiController extends Controller
             throw ValidationException::withMessages([array_key_first($mucTieu) => __('api.chua_co_khoa_hoc')]);
         }
 
-        // Khách xem thử dùng chung một tài khoản: không đổi tên, múi giờ, ngôn ngữ của tài khoản đó
+        // Khách xem thử dùng chung một tài khoản: không đổi tên, múi giờ, ngôn ngữ của tài khoản đó (tiếng chỉ ghi vào cookie)
         if (! KhachXemThu::la($user)) {
             $user->fill(array_intersect_key($hopLe, array_flip(['name', 'timezone', 'ui_locale'])))->save();
+        }
+
+        $tieng = isset($hopLe['ui_locale']) ? (string) $hopLe['ui_locale'] : null;
+
+        if ($tieng !== null) {
+            App::setLocale($tieng);
         }
 
         if ($khoa !== null && $mucTieu !== []) {
@@ -65,7 +72,9 @@ class ToiController extends Controller
             KhoaHoc::luuMucTieu($user, $khoa, $thayDoi);
         }
 
-        return response()->json(['data' => $this->duLieu($user)]);
+        $tra = response()->json(['data' => $this->duLieu($user)]);
+
+        return $tieng !== null ? $tra->withCookie(NgonNgu::cookie($tieng)) : $tra;
     }
 
     /**
@@ -119,7 +128,8 @@ class ToiController extends Controller
             'id' => $user->public_id,
             'name' => $user->name,
             'email' => $user->email,
-            'ui_locale' => NgonNgu::chon($user->ui_locale),
+            // Tiếng đang dùng của request (khách xem thử theo cookie, người thật theo tài khoản)
+            'ui_locale' => App::getLocale(),
             'timezone' => $user->timezone,
             'created_at' => $user->created_at?->getTimestamp(),
             'course' => KhoaHoc::choApi($user, KhoaHoc::hienTai($user)),

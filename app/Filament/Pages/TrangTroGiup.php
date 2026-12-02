@@ -6,6 +6,7 @@ use App\Support\HoTro\TroGiup;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
@@ -19,8 +20,8 @@ use InvalidArgumentException;
 use UnitEnum;
 
 /**
- * Câu hỏi thường gặp (trang Trợ giúp của app): sửa, thêm, bớt, kéo đổi thứ tự. Cần quyền content.edit; mỗi lần lưu ghi nhật ký
- * (chỉ ghi số câu trước và sau).
+ * Câu hỏi thường gặp (trang Trợ giúp của app): chọn bản tiếng, sửa, thêm, bớt, kéo đổi thứ tự. Cần quyền content.edit; mỗi lần lưu
+ * ghi nhật ký (bản tiếng, số câu trước và sau).
  *
  * @property-read Schema $form
  */
@@ -46,16 +47,28 @@ class TrangTroGiup extends Page
         return auth()->user()?->can('content.edit') ?? false;
     }
 
+    public const TEN_BAN = ['vi' => 'Tiếng Việt', 'en' => 'Tiếng Anh'];
+
     public function mount(): void
     {
         TroGiup::napMau();
-        $p = TroGiup::trang('vi');
-        $this->form->fill(['cau' => $p !== null ? TroGiup::cacCau($p) : []]);
+        $this->form->fill(['ban' => 'vi', 'cau' => $this->cauCua('vi')]);
+    }
+
+    /** @return list<array{q: string, a: string}> */
+    private function cauCua(string $ban): array
+    {
+        $p = TroGiup::cuaTieng($ban);
+
+        return $p !== null ? TroGiup::cacCau($p) : [];
     }
 
     public function form(Schema $schema): Schema
     {
         return $schema->statePath('data')->components([
+            // Đổi bản tiếng thì nạp câu của bản đó (chỗ đang sửa dở của bản trước bị bỏ)
+            Select::make('ban')->label('Bản tiếng')->options(self::TEN_BAN)->required()->native()->selectablePlaceholder(false)->live()
+                ->afterStateUpdated(fn (?string $state) => $this->data['cau'] = $this->cauCua(is_string($state) && isset(self::TEN_BAN[$state]) ? $state : 'vi')),
             Repeater::make('cau')->label('Các câu hỏi')
                 ->schema([
                     TextInput::make('q')->label('Câu hỏi')->required()->maxLength(TroGiup::HOI_TOI_DA),
@@ -85,13 +98,14 @@ class TrangTroGiup extends Page
     {
         abort_unless(static::canAccess(), 403);
 
-        /** @var array{cau?: array<mixed>} $data */
+        /** @var array{ban?: string, cau?: array<mixed>} $data */
         $data = $this->form->getState();
+        $ban = (string) ($data['ban'] ?? 'vi');
         $cau = array_map(fn ($c) => ['q' => is_array($c) ? (string) ($c['q'] ?? '') : '', 'a' => is_array($c) ? (string) ($c['a'] ?? '') : ''], array_values($data['cau'] ?? []));
         $nguoi = auth()->id();
 
         try {
-            TroGiup::luu($cau, $nguoi !== null ? (int) $nguoi : null);
+            TroGiup::luu($cau, $nguoi !== null ? (int) $nguoi : null, $ban);
         } catch (InvalidArgumentException $e) {
             Notification::make()->danger()->title($e->getMessage())->send();
 

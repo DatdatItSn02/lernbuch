@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Models\User;
+use App\Support\QuanTri\DangNhapWebsite;
 use Closure;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Request;
@@ -10,10 +11,11 @@ use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Chế độ xem thử (tạm thời, bật bằng XEM_THU=true): app học và API mở không cần đăng nhập. Ai chưa đăng nhập thì
+ * Chế độ xem thử (= đăng nhập của website đang tắt): app học và API mở không cần đăng nhập. Ai chưa đăng nhập thì
  * được coi là một tài khoản khách dùng chung, chỉ trong request đó: không tạo phiên đăng nhập, không ghi login_events.
  * Tài khoản khách không có mật khẩu, không phải nhân viên: không đăng nhập được, không vào được trang quản trị.
- * Người đã đăng nhập thật (ví dụ nhân viên) vẫn là chính họ. Tắt: đặt XEM_THU=false rồi deploy.
+ * Người đã đăng nhập thật (ví dụ nhân viên) vẫn là chính họ. Bật, tắt: trang quản trị "Đăng nhập của website"
+ * (App\Support\QuanTri\DangNhapWebsite); chưa ai bấm thì theo XEM_THU.
  */
 class KhachXemThu
 {
@@ -23,7 +25,7 @@ class KhachXemThu
 
     public static function bat(): bool
     {
-        return (bool) config('app.xem_thu', false);
+        return ! DangNhapWebsite::bat();
     }
 
     public static function la(mixed $user): bool

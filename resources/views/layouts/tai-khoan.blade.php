@@ -21,6 +21,7 @@
             <p role="status" class="mt-4 rounded-md border border-line bg-tim-tint px-4 py-3 text-body">{{ session('status') }}</p>
         @endif
         @yield('noi-dung')
+        <x-doi-ngon-ngu class="mt-10 border-t border-line pt-3" />
     </main>
 </body>
 </html>

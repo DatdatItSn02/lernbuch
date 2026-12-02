@@ -15,6 +15,9 @@ final class TroGiup
 {
     public const SLUG_MAC_DINH = 'faq.vi';
 
+    /** Các bản soạn sẵn theo tiếng: câu và tiêu đề. */
+    public const BAN = ['vi' => 'Câu hỏi thường gặp', 'en' => 'Frequently asked questions'];
+
     public const TOI_THIEU = 1;
 
     public const TOI_DA = 40;
@@ -23,19 +26,22 @@ final class TroGiup
 
     public const DAP_TOI_DA = 1500;
 
-    /** Thêm faq.vi từ FaqMau khi chưa có (chạy lại không nhân đôi, không ghi đè bản đã sửa). */
+    /** Thêm faq.vi, faq.en từ FaqMau khi chưa có (chạy lại không nhân đôi, không ghi đè bản đã sửa). */
     public static function napMau(): void
     {
-        if (DB::table('pages')->where('slug', self::SLUG_MAC_DINH)->exists()) {
-            return;
-        }
-
         $bay = now()->getTimestamp();
-        DB::table('pages')->insert([
-            'slug' => self::SLUG_MAC_DINH, 'kind' => 'help', 'title' => 'Câu hỏi thường gặp',
-            'body' => (string) json_encode(FaqMau::CAU, JSON_UNESCAPED_UNICODE), 'version' => '1', 'status' => 'published',
-            'published_at' => $bay, 'created_at' => $bay, 'updated_at' => $bay,
-        ]);
+
+        foreach (self::BAN as $ma => $tieuDe) {
+            if (DB::table('pages')->where('slug', 'faq.'.$ma)->exists()) {
+                continue;
+            }
+
+            DB::table('pages')->insert([
+                'slug' => 'faq.'.$ma, 'kind' => 'help', 'title' => $tieuDe,
+                'body' => (string) json_encode($ma === 'en' ? FaqMau::CAU_EN : FaqMau::CAU, JSON_UNESCAPED_UNICODE), 'version' => '1', 'status' => 'published',
+                'published_at' => $bay, 'created_at' => $bay, 'updated_at' => $bay,
+            ]);
+        }
     }
 
     /** @return list<array{q: string, a: string}> */
@@ -75,13 +81,23 @@ final class TroGiup
         return $p === null ? null : ['title' => $p->title, 'items' => self::cacCau($p), 'updated_at' => $p->updated_at];
     }
 
+    /** Trang của đúng một tiếng (quản trị sửa), không lùi về faq.vi. */
+    public static function cuaTieng(string $ngonNgu): ?Page
+    {
+        return Page::query()->where('slug', 'faq.'.$ngonNgu)->whereNull('deleted_at')->first();
+    }
+
     /**
-     * Lưu danh sách câu của faq.vi (quản trị). Ném InvalidArgumentException khi số câu hay độ dài sai.
+     * Lưu danh sách câu của một bản tiếng (quản trị). Ném InvalidArgumentException khi tiếng lạ, số câu hay độ dài sai.
      *
      * @param  list<array{q: string, a: string}>  $cau
      */
-    public static function luu(array $cau, ?int $nguoiSua): void
+    public static function luu(array $cau, ?int $nguoiSua, string $ngonNgu = 'vi'): void
     {
+        if (! array_key_exists($ngonNgu, self::BAN)) {
+            throw new InvalidArgumentException('Bản tiếng không hợp lệ.');
+        }
+
         $sach = [];
 
         foreach ($cau as $c) {
@@ -100,9 +116,9 @@ final class TroGiup
         }
 
         self::napMau();
-        $p = Page::query()->where('slug', self::SLUG_MAC_DINH)->firstOrFail();
+        $p = Page::query()->where('slug', 'faq.'.$ngonNgu)->firstOrFail();
         $truoc = count(self::cacCau($p));
         $p->forceFill(['body' => (string) json_encode($sach, JSON_UNESCAPED_UNICODE), 'updated_by' => $nguoiSua])->save();
-        NhatKy::ghi('tro_giup.sua', $p, ['so_cau' => $truoc], ['so_cau' => count($sach)]);
+        NhatKy::ghi('tro_giup.sua', $p, ['ngon_ngu' => $ngonNgu, 'so_cau' => $truoc], ['ngon_ngu' => $ngonNgu, 'so_cau' => count($sach)]);
     }
 }

@@ -26,6 +26,8 @@
     <php>
         <env name="APP_ENV" value="testing"/>
         <env name="APP_LOCALE" value="vi"/>
+        <!-- Web thật mặc định tiếng Anh; test cũ giữ tiếng Việt. Test của luật chọn tiếng tự đặt app.ngon_ngu_mac_dinh -->
+        <env name="NGON_NGU_MAC_DINH" value="vi"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="BROADCAST_CONNECTION" value="null"/>

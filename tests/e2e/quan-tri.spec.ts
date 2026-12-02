@@ -42,6 +42,8 @@ const MAN: [string, string, RegExp | null][] = [
     ['nhap-tai-len', '/admin/nhap-noi-dung/create', null],
     ['tu-hay-tra', '/admin/tu-hay-tra', null],
     ['kiem-tra-chat-luong', '/admin/kiem-tra-chat-luong', null],
+    // Chỉ mở xem, không bấm nút: đổi trạng thái đăng nhập làm hỏng các test khác đang chạy song song
+    ['dang-nhap-website', '/admin/dang-nhap-website', null],
 ];
 
 /** Mở trang quản trị bằng phiên của nhân viên thử, ở giao diện sáng hay tối (Filament đọc localStorage "filament:theme:mode"). */

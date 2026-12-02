@@ -91,15 +91,19 @@ return [
 
     'fallback_locale' => 'vi',
 
-    // Ngôn ngữ giao diện đã có bản dịch (lang/<mã>/, lang/<mã>.json và từ điển của app học).
-    // Người dùng chọn ngôn ngữ khác danh sách này thì vẫn thấy tiếng Việt. Thêm 'en', 'zh' khi đã dịch xong.
-    'ngon_ngu_giao_dien' => ['vi'],
+    // Ngôn ngữ giao diện đã có bản dịch (lang/<mã>/, lang/<mã>.json và từ điển của app học). Thêm 'zh' khi đã dịch xong.
+    'ngon_ngu_giao_dien' => ['en', 'vi'],
+
+    // Tiếng của người chưa chọn (chưa đăng nhập, chưa có cookie ngon_ngu): tiếng Anh, không dò tiếng của trình duyệt.
+    // Web thật không đặt NGON_NGU_MAC_DINH; chỉ test (phpunit.xml, máy chủ của Playwright) đặt 'vi' để test cũ giữ tiếng Việt.
+    'ngon_ngu_mac_dinh' => env('NGON_NGU_MAC_DINH', 'en'),
 
     // Số lần gọi API mỗi phút cho một người (chưa đăng nhập thì theo IP). Test trình duyệt cho nhiều test chạy song song
     // trên cùng một tài khoản thử nên đặt cao hơn qua API_MOI_PHUT.
     'api_moi_phut' => (int) env('API_MOI_PHUT', 120),
 
-    // Chế độ xem thử (tạm thời): app học mở không cần đăng nhập, các trang đăng nhập, đăng ký tắt. Xem App\Http\Middleware\KhachXemThu.
+    // Giá trị ban đầu của chế độ xem thử (đăng nhập tắt), dùng khi quản trị cao nhất chưa bấm nút ở trang "Đăng nhập của website".
+    // Xem App\Support\QuanTri\DangNhapWebsite và App\Http\Middleware\KhachXemThu.
     'xem_thu' => (bool) env('XEM_THU', false),
 
     // Audio đọc từ tiếng Đức tạo sẵn bằng Piper (workflow audio, tools/audio): giọng đang dùng và địa chỉ thư mục audio.

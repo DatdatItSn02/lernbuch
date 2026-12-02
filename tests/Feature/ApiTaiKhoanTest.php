@@ -74,7 +74,7 @@ it('hồ sơ sai thì báo đúng ô, không ghi gì', function () {
     $user = User::factory()->create(['name' => 'Lan', 'timezone' => 'Asia/Ho_Chi_Minh']);
 
     $this->actingAs($user)->putJson('/api/v1/toi/ho-so', [
-        'name' => '', 'timezone' => 'Sao Hoa/Thu Do', 'goal' => 'lam-giau', 'level' => 5, 'ui_locale' => 'en',
+        'name' => '', 'timezone' => 'Sao Hoa/Thu Do', 'goal' => 'lam-giau', 'level' => 5, 'ui_locale' => 'fr',
     ])->assertStatus(422)->assertJsonValidationErrors(['name', 'timezone', 'goal', 'level', 'ui_locale']);
     $this->putJson('/api/v1/toi/ho-so', ['name' => str_repeat('a', 101)])->assertStatus(422)->assertJsonValidationErrors('name');
 

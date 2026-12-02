@@ -151,10 +151,10 @@ Người dùng yêu cầu ngày 02/12. Hiện nay đăng nhập bật hay tắt 
 
 ### Đợt 1: máy chủ
 
-- [ ] **T1. Chọn tiếng.** 1.2, 1.9.
-- [ ] **T2. Chữ ở máy chủ, trang tài khoản, trang chủ.** 1.4 (trừ câu hỏi thường gặp).
-- [ ] **T3. Câu hỏi thường gặp tiếng Anh.** 1.4.
-- [ ] **T11. Nút bật, tắt đăng nhập của website.** 1.11, test ở mục 3 dòng 10. Thêm `['dang-nhap-website', '/admin/dang-nhap-website', null]` vào danh sách trang của `tests/e2e/quan-tri.spec.ts`; **không bấm nút trong test trình duyệt** (các test chạy song song dùng chung một máy chủ, đổi trạng thái sẽ làm hỏng test khác).
+- [x] **T1. Chọn tiếng.** 1.2, 1.9.
+- [x] **T2. Chữ ở máy chủ, trang tài khoản, trang chủ.** 1.4 (trừ câu hỏi thường gặp).
+- [x] **T3. Câu hỏi thường gặp tiếng Anh.** 1.4.
+- [x] **T11. Nút bật, tắt đăng nhập của website.** 1.11, test ở mục 3 dòng 10. Thêm `['dang-nhap-website', '/admin/dang-nhap-website', null]` vào danh sách trang của `tests/e2e/quan-tri.spec.ts`; **không bấm nút trong test trình duyệt** (các test chạy song song dùng chung một máy chủ, đổi trạng thái sẽ làm hỏng test khác).
 - [ ] **Đẩy đợt 1.** CI xanh.
 
 ### Đợt 2: app
@@ -209,3 +209,7 @@ Mỗi quyết định tự chọn ngoài file này ghi một dòng ở đây: ng
 - 29/11 (Fable): tên tiếng Anh của bài đặt vào `goi-2911.json` (trái với "không sửa" của tuần 1) để vẫn chỉ có một lệnh, một file, một lần chạy trên web thật.
 - 02/12 (Fable): thêm việc T11 (nút bật, tắt đăng nhập) theo yêu cầu của người dùng. Trạng thái lưu ở bảng `settings`, chưa có dòng thì theo `XEM_THU`, để lúc deploy web thật không tự đổi trạng thái: đăng nhập vẫn tắt cho tới khi người dùng bấm nút. Chỉ vai trò cao nhất thấy trang, đúng lời người dùng; không tạo quyền mới.
 - 30/11 (Fable): thêm việc T10 (giọng đọc của từ) theo yêu cầu của người dùng; chi tiết để ở `docs/viec-giong-doc.md` cho khỏi lặp. Máy không có giọng tiếng Đức vẫn nghe file Piper giọng nam cho tới khi người dùng chọn giọng nữ và đồng ý tạo lại audio.
+- 02/12 (Opus, T1): đổi tiếng qua API dùng đường có sẵn `PUT /api/v1/toi/ho-so` (file ghi `PATCH /toi`, đường này không có). Cookie `ngon_ngu` đặt thẳng lên response (`headers->setCookie`) thay vì `Cookie::queue`: request API không qua `AddQueuedCookiesToResponse` khi không đến từ app (test, app di động sau này).
+- 02/12 (Opus, T1): `NgonNgu::chon` với mã lạ lùi về tiếng mặc định (web thật: tiếng Anh), không còn về `app.locale`. Tài khoản đang có đều `vi` nên không ai đổi tiếng.
+- 02/12 (Opus, T2): hai chuỗi ở `CreateNewUser`, `UpdateUserPassword` đã bọc `__()` sẵn, chỉ thêm bản dịch. Chân trang chủ giữ nguyên chữ "Bản <tên bản>" ở mọi tiếng vì bước deploy dò chữ này.
+- 02/12 (Opus, T3): sửa câu 7 của `FaqMau::CAU` (tiếng Việt) cho khớp T10: từ và câu đều đọc bằng giọng trình duyệt. Chỉ đổi bản soạn sẵn cho database mới; `faq.vi` trên web thật giữ bản quản trị đang có. Nhật ký `tro_giup.sua` ghi thêm `ngon_ngu`.
