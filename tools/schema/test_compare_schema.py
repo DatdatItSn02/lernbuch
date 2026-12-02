@@ -41,7 +41,7 @@ class CompareSchemaTest(unittest.TestCase):
     def test_1_identical_databases_have_no_difference(self):
         diffs = cs.diff(cs.snapshot(self.cur, A), cs.snapshot(self.cur, B))
         self.assertEqual(diffs, [])
-        self.assertEqual(len(cs.snapshot(self.cur, A)), 93)
+        self.assertEqual(len(cs.snapshot(self.cur, A)), 94)
 
     def test_2_changed_column_type_is_reported_exactly(self):
         self.cur.execute(f"ALTER TABLE {B}.users MODIFY name VARCHAR(120) NOT NULL")

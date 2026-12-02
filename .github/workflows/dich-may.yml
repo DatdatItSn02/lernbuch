@@ -1,0 +1,62 @@
+name: dich-may
+
+# Dịch máy sang tiếng Anh các chuỗi nội dung chỉ có tiếng Việt (G3 tuần 3): php artisan app:dich-may trên alwaysdata, dùng
+# khoá Gemini đã có trong .env của máy chủ (workflow này không đụng khoá). Bấm chạy ở Actions → dich-may → Run workflow.
+#   chay-thu (mặc định): đếm theo loại, không gọi AI, không ghi gì.
+#   ghi: dịch theo lô (tối đa 30 chuỗi mỗi lô), lưu từng lô; dừng khi đủ toi_da lô hoặc khi đã dùng nửa hạn mức AI của ngày
+#        (để dành cho người học). Chạy lại thì làm tiếp phần còn lại. Mỗi lần ghi 40 lô mất khoảng 7 phút, tốn 40 lượt
+#        của hạn mức ngày.
+# Báo cáo ghi vào nhánh ci-results (latest-dich-may-dich-may.txt).
+on:
+  workflow_dispatch:
+    inputs:
+      che_do:
+        description: 'chay-thu: chỉ đếm; ghi: gọi AI và lưu bản dịch vào database của web thật'
+        type: choice
+        options: [chay-thu, ghi]
+        default: chay-thu
+      toi_da:
+        description: 'Số lô tối đa của lần ghi này (1 đến 100)'
+        required: false
+        default: '40'
+
+permissions:
+  contents: write   # chỉ để ghi kết quả vào nhánh ci-results
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  dich-may:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SSH_HOST: ssh-lernbuch.alwaysdata.net
+      SSH_USER: lernbuch
+      CHE_DO: ${{ inputs.che_do }}
+      TOI_DA: ${{ inputs.toi_da }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kiểm ô toi_da (chỉ nhận số 1 đến 100)
+        run: |
+          case "$TOI_DA" in
+            ''|*[!0-9]*) echo "✘ toi_da phải là số từ 1 đến 100" | tee /tmp/dich-may.log; exit 1 ;;
+          esac
+          if [ "$TOI_DA" -lt 1 ] || [ "$TOI_DA" -gt 100 ]; then echo "✘ toi_da phải là số từ 1 đến 100" | tee /tmp/dich-may.log; exit 1; fi
+      - name: Nạp khoá SSH
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.ALWAYSDATA_SSH_KEY }}" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+      - name: Chạy app:dich-may trên máy chủ
+        run: |
+          set -o pipefail
+          co=""; [ "$CHE_DO" = ghi ] && co="--ghi --toi-da=$TOI_DA"
+          echo "== app:dich-may ($CHE_DO), bản $(ssh "$SSH_USER@$SSH_HOST" 'basename "$(readlink -f ~/lernbuch/current)"')" | tee /tmp/dich-may.log
+          ssh "$SSH_USER@$SSH_HOST" "php ~/lernbuch/current/artisan app:dich-may $co -n" 2>&1 | tee -a /tmp/dich-may.log
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/report.sh dich-may "${{ job.status }}" /tmp/dich-may.log

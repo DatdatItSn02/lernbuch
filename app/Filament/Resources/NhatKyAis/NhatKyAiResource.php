@@ -109,7 +109,7 @@ class NhatKyAiResource extends Resource
                 TextColumn::make('input_excerpt')->label('Đoạn trích')->limit(80)->placeholder('—'),
             ])
             ->filters([
-                SelectFilter::make('kind')->label('Loại')->options(PromptAi::LOAI + ['pron' => 'Chấm phát âm']),
+                SelectFilter::make('kind')->label('Loại')->options(PromptAi::LOAI + PromptAi::LOAI_KHAC),
                 SelectFilter::make('status')->label('Trạng thái')->options(self::TRANG_THAI),
                 Filter::make('ngay')
                     ->schema([DatePicker::make('tu')->label('Từ ngày'), DatePicker::make('den')->label('Đến ngày')])

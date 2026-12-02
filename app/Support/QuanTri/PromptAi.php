@@ -34,9 +34,12 @@ final class PromptAi
         'sentence' => 'Viết câu',
     ];
 
+    /** Loại lượt AI không có prompt sửa được ở quản trị (chỉ hiện ở nhật ký và thống kê). */
+    public const LOAI_KHAC = ['pron' => 'Chấm phát âm', 'mt' => 'Dịch máy'];
+
     public static function tenLoai(string $loai): string
     {
-        return self::LOAI[$loai] ?? $loai;
+        return self::LOAI[$loai] ?? self::LOAI_KHAC[$loai] ?? $loai;
     }
 
     /** Lỗi của prompt hệ thống, null nếu đúng: phải có {level} và chữ JSON (khuôn kết quả). */

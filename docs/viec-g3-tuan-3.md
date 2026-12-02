@@ -164,11 +164,11 @@ Chữ mới (thêm ở cả `vi.ts` và `en.ts`): `chung.dichMay` "Bản dịch 
 
 ### Đợt 1: bảng, kho bản dịch, lệnh dịch
 
-- [ ] **T1. Migration, `schema.sql`, model.** 1.2. Test schema 94 bảng.
-- [ ] **T2. `KhoBanDich`.** 1.3.
-- [ ] **T3. `NguonDich`.** 1.4.
-- [ ] **T4. `DichMay` (lô, lời nhắc, khuôn, `hopLe`, lưu, ghi `ai_requests`) và lệnh `app:dich-may`.** 1.5, 1.6. `BoNoiGia` loại `mt`.
-- [ ] **T5. `dich-may.yml`.** 1.7. Không chạy.
+- [x] **T1. Migration, `schema.sql`, model.** 1.2. Test schema 94 bảng.
+- [x] **T2. `KhoBanDich`.** 1.3.
+- [x] **T3. `NguonDich`.** 1.4.
+- [x] **T4. `DichMay` (lô, lời nhắc, khuôn, `hopLe`, lưu, ghi `ai_requests`) và lệnh `app:dich-may`.** 1.5, 1.6. `BoNoiGia` loại `mt`.
+- [x] **T5. `dich-may.yml`.** 1.7. Không chạy.
 - [ ] **Đẩy đợt 1.** Xem cả `windows` (lần đầu sau khi sửa `thu-web.ps1`).
 
 ### Đợt 2: API và màn hình

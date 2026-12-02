@@ -3,6 +3,7 @@
 namespace App\Support\Ai\BoNoi;
 
 use Closure;
+use Illuminate\Support\Str;
 use Throwable;
 
 /**
@@ -127,9 +128,19 @@ final class BoNoiGia implements BoNoiAi
                 'examples' => [['de' => 'Heute lerne ich Deutsch.', 'vi' => 'Hôm nay tôi học tiếng Đức.']],
             ],
             'ask' => ['answer' => 'Câu trả lời mẫu của AI giả.', 'examples' => $vd],
+            // Dịch máy (app:dich-may): mỗi mục "EN: " + chuỗi đã bỏ dấu tiếng Việt; chữ Đức, ký hiệu, xuống dòng giữ nguyên
+            'mt' => ['items' => array_map(fn (array $m) => ['i' => $m['i'] ?? 0, 'en' => 'EN: '.self::boDauViet((string) ($m['text'] ?? ''))],
+                array_values(array_filter((array) json_decode($yc->thamSo['items'] ?? '[]', true), 'is_array')))],
             default => ['answer' => 'Câu trả lời mẫu của AI giả.'],
         };
 
         return (string) json_encode($kq, JSON_UNESCAPED_UNICODE);
+    }
+
+    /** Bỏ dấu của các chữ chỉ tiếng Việt dùng (giữ ä ö ü ß và mọi ký hiệu): bản dịch giả qua được bộ kiểm của DichMay. */
+    private static function boDauViet(string $chu): string
+    {
+        return (string) preg_replace_callback('/[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹãõĩũìòùàáèéìíòóùúý]/iu',
+            fn (array $m) => Str::ascii($m[0]), $chu);
     }
 }

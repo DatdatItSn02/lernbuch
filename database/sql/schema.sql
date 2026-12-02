@@ -419,6 +419,31 @@ CREATE TABLE card_translations (
   KEY ix_card_tr_updated_by (updated_by)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Nghĩa của thẻ theo từng thứ tiếng';
 
+CREATE TABLE content_translations (
+  id           BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  lang         VARCHAR(8) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT 'tiếng đích, vd en',
+  src_hash     CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT 'sha256 của chuỗi gốc đã chuẩn hoá (NFC, bỏ khoảng trắng hai đầu)',
+  src_text     TEXT NOT NULL COMMENT 'chuỗi gốc nguyên văn, cho người duyệt',
+  text         TEXT NOT NULL COMMENT 'bản dịch',
+  kind         VARCHAR(30) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT 'chỗ gặp chuỗi lần đầu: grammar_text, ex_explanation, card_note…',
+  ref          VARCHAR(160) NULL COMMENT 'slug bài, slug bộ hoặc card_key gặp lần đầu',
+  origin       VARCHAR(10) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'machine' COMMENT 'machine, human',
+  model        VARCHAR(60) CHARACTER SET ascii COLLATE ascii_bin NULL COMMENT 'model đã dịch',
+  reviewed_at  INT UNSIGNED NULL COMMENT 'NULL = chưa duyệt',
+  reviewed_by  BIGINT UNSIGNED NULL,
+  created_at   INT UNSIGNED NULL,
+  created_by   BIGINT UNSIGNED NULL,
+  updated_at   INT UNSIGNED NULL,
+  updated_by   BIGINT UNSIGNED NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_ctr_hash (lang, src_hash),
+  KEY ix_ctr_review (lang, reviewed_at),
+  KEY ix_ctr_kind (kind),
+  KEY ix_ctr_reviewed_by (reviewed_by),
+  KEY ix_ctr_created_by (created_by),
+  KEY ix_ctr_updated_by (updated_by)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Bản dịch của chuỗi nội dung chỉ có tiếng Việt, khoá theo chuỗi gốc; chưa duyệt thì hiện kèm nhãn';
+
 CREATE TABLE card_examples (
   id            BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   card_id       BIGINT UNSIGNED NOT NULL,
