@@ -46,14 +46,26 @@ dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngô
 dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › số viết theo tiếng Việt
 dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › từ điển tiếng Việt: mọi chữ khác rỗng, không thừa khoảng trắng đầu cuối
 dat	vitest	-	resources/js/app/i18n/i18n.test.ts	cả màn hình khi tài khoản đặt tiếng Anh mà chưa có bản dịch › Cài đặt vẫn hiện đủ chữ tiếng Việt
-dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: file audio Piper, dự phòng giọng trình duyệt › có file: phát file, không dùng giọng trình duyệt; nghe chậm phát ở 0,65, giữ cao độ
-dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: file audio Piper, dự phòng giọng trình duyệt › thẻ chưa có file: đọc bằng giọng trình duyệt
-dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: file audio Piper, dự phòng giọng trình duyệt › file trả 404 (lỗi tải): chuyển sang giọng trình duyệt, đọc chậm nếu đang nghe chậm
-dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: file audio Piper, dự phòng giọng trình duyệt › trình duyệt không cho phát (chưa bấm gì trên trang): cũng chuyển sang giọng trình duyệt
-dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: file audio Piper, dự phòng giọng trình duyệt › máy không có giọng tiếng Đức và file lỗi: báo no-voice, không ném lỗi
-dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: file audio Piper, dự phòng giọng trình duyệt › bấm nghe lần nữa khi file đang phát: lần trước dừng, báo interrupted (không phải lỗi)
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › cùng tập khoá với vi.ts và cùng tham số ở từng khoá (hai vế số nhiều cũng vậy)
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › không còn chữ có dấu tiếng Việt, trừ tên riêng "Tiếng Việt"; không rỗng
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › số nhiều đúng với 0, 1, 2, kể cả n đã qua so() (là chữ)
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › tiếng Việt không có "||" nên không bị cắt; khoá thiếu trong bản dịch thì lùi về tiếng Việt
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	chọn tiếng của trang và tải từ điển › maTrang: cookie hợp lệ thắng <html lang>; cookie lạ bị bỏ; lang có mã vùng; lạ hết thì vi
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	chọn tiếng của trang và tải từ điển › taiNgonNgu("en") nạp từ điển tiếng Anh và đặt <html lang>; "vi" không nạp gì
+dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 1. máy có giọng Đức, thẻ có file: đọc bằng giọng trình duyệt, không tạo Audio; nghe chậm ở 0,6
+dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 2. máy có giọng nam và nữ: từ và câu ví dụ cùng một giọng nữ
+dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 3. máy không có giọng Đức, có file: phát file; nghe chậm 0,65, giữ cao độ
+dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 4. trình duyệt không có speechSynthesis, có file: phát file ngay, không ném lỗi
+dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 5. giọng trình duyệt lỗi thật, có file: phát file
+dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 6. bấm nghe lần nữa khi đang đọc: lần trước interrupted, không rơi xuống file
+dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 7. không giọng Đức, file 404: trả no-voice (lời nhắc của giọng trình duyệt), không ném lỗi
+dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 8. không giọng Đức, không file: no-voice; trình duyệt chặn phát file cũng vậy
+dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 9. mất mạng với giọng qua mạng: phát file ngay; giọng cài trên máy thì vẫn đọc bằng giọng trình duyệt
+dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 9b. mất mạng, giọng qua mạng mà thẻ không có file: vẫn thử giọng trình duyệt
+dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 10. file dự phòng đang phát rồi bấm nghe lại: file dừng, lần trước interrupted
 dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nút nghe với file audio › file lỗi, máy không có giọng Đức: nút báo nhẹ cách thêm giọng, trang vẫn dùng được
-dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nút nghe với file audio › có file: bấm nghe chậm thì phát file ở tốc độ chậm
+dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nút nghe với file audio › có file và có giọng Đức: bấm nghe chậm thì đọc bằng giọng trình duyệt ở 0,6, không phát file
+dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nút nghe với file audio › có file, máy không có giọng Đức: nút phát file, không báo gì
 dat	vitest	-	resources/js/app/lib/api.test.ts	api: gọi /api/v1 › gửi JSON kèm mã XSRF lấy từ cookie, trả về dữ liệu
 dat	vitest	-	resources/js/app/lib/api.test.ts	api: gọi /api/v1 › 401: chuyển về trang đăng nhập và báo lỗi
 dat	vitest	-	resources/js/app/lib/api.test.ts	api: gọi /api/v1 › 403 chưa xác minh email: chuyển tới trang gửi lại thư
@@ -122,6 +134,9 @@ dat	vitest	-	resources/js/app/lib/luyen.test.ts	dựng câu hỏi › Quiz: 4 đ
 dat	vitest	-	resources/js/app/lib/luyen.test.ts	dựng câu hỏi › Ghép cặp: vòng đều nhau tối đa 6 cặp; vòng dưới 3 cặp thì thêm cặp nhiễu (không chấm) từ đáp án nhiễu
 dat	vitest	-	resources/js/app/lib/luyen.test.ts	dựng câu hỏi › Đặt câu: tách chữ theo khoảng trắng; thứ tự trộn khác thứ tự đúng (trừ câu một chữ)
 dat	vitest	-	resources/js/app/lib/luyen.test.ts	chế độ học và xu › 7 chế độ, xu mỗi chế độ khớp bảng dùng chung với máy chủ
+dat	vitest	-	resources/js/app/lib/luyen.test.ts	nghiaChinh theo tiếng giao diện › giao diện tiếng Anh: nghĩa tiếng Anh trước; tiếng Việt giữ thứ tự cũ
+dat	vitest	-	resources/js/app/lib/luyen.test.ts	nghiaChinh theo tiếng giao diện › tiếng giao diện bị tắt hoặc thẻ thiếu nghĩa đó: lấy tiếng bật kế theo thứ tự vi, en, zh
+dat	vitest	-	resources/js/app/lib/luyen.test.ts	nghiaChinh theo tiếng giao diện › tiếng giao diện lạ thì như cũ; không truyền thì theo ngôn ngữ đang đặt
 dat	vitest	-	resources/js/app/lib/muiGio.test.ts	múi giờ › tên cũ của trình duyệt đổi sang tên chuẩn, không trùng
 dat	vitest	-	resources/js/app/lib/muiGio.test.ts	múi giờ › múi giờ đang dùng không có trong danh sách thì vẫn hiện ở đầu
 dat	vitest	-	resources/js/app/lib/nguPhap.test.ts	chữ trong bài ngữ pháp › tô đậm thuật ngữ, chữ trong ngoặc kép, chữ viết hoa hết
@@ -236,6 +251,10 @@ dat	vitest	-	resources/js/app/screens/CaiDat.test.tsx	Cài đặt: cài app và 
 dat	vitest	-	resources/js/app/screens/CaiDat.test.tsx	Cài đặt: mục AI › AI chưa mở cho tài khoản: không có mục AI
 dat	vitest	-	resources/js/app/screens/CaiDat.test.tsx	Cài đặt: mục AI › đã đồng ý: bấm Rút đồng ý thì gửi granted false rồi hiện câu chưa đồng ý
 dat	vitest	-	resources/js/app/screens/CaiDat.test.tsx	Cài đặt: mục AI › chưa khai ngày sinh hay chưa đủ tuổi: một câu giải thích, không có nút
+dat	vitest	-	resources/js/app/screens/CaiDat.test.tsx	Cài đặt: tiếng giao diện › nhóm đầu trang, tên tiếng viết bằng chính tiếng đó và có lang
+dat	vitest	-	resources/js/app/screens/CaiDat.test.tsx	Cài đặt: tiếng giao diện › chọn English: lưu vào hồ sơ, ghi cookie, xoá bản API cũ (giữ âm thanh), rồi tải lại trang
+dat	vitest	-	resources/js/app/screens/CaiDat.test.tsx	Cài đặt: tiếng giao diện › máy chủ lỗi hoặc mất mạng: báo lỗi, không tải lại, không ghi cookie, vẫn chọn tiếng cũ
+dat	vitest	-	resources/js/app/screens/CaiDat.test.tsx	Cài đặt: tiếng giao diện › chưa đăng nhập: không gọi máy chủ, chỉ ghi cookie rồi tải lại; chọn lại tiếng đang dùng thì không làm gì
 dat	vitest	-	resources/js/app/screens/ChuDe.test.tsx	Trang chủ đề (API): sổ từ hai cột › đầu trang: vị trí trong cây, tên hai thứ tiếng, loại thẻ và số từ, ô học chủ đề
 dat	vitest	-	resources/js/app/screens/ChuDe.test.tsx	Trang chủ đề (API): sổ từ hai cột › bảng: mạo từ tách riêng, link sang thẻ, dòng dạng từ và cấp; "–" là không có số nhiều; thẻ chưa xếp cấp không ghi cấp
 dat	vitest	-	resources/js/app/screens/ChuDe.test.tsx	Trang chủ đề (API): sổ từ hai cột › lọc theo cấp: bấm chọn, bấm lần nữa bỏ; đường dẫn và câu hỏi máy chủ đổi theo
@@ -338,6 +357,8 @@ dat	vitest	-	resources/js/app/state/store.test.ts	mùa theo tháng › tháng 8 
 dat	vitest	-	resources/js/app/state/store.test.ts	mùa theo tháng › tháng 10 (đếm từ 0) là autumn
 dat	vitest	-	resources/js/app/state/store.test.ts	mùa theo tháng › tháng 11 (đếm từ 0) là winter
 dat	vitest	-	resources/js/app/state/store.test.ts	useStore ngoài StoreProvider thì báo lỗi rõ ràng
+dat	vitest	-	resources/js/app/state/store.test.ts	mặc định theo tiếng giao diện › máy chưa lưu, giao diện tiếng Anh: chỉ bật nghĩa tiếng Anh; tiếng Việt giữ mặc định cũ
+dat	vitest	-	resources/js/app/state/store.test.ts	mặc định theo tiếng giao diện › cài đặt đã lưu không bị đổi, kể cả khi giao diện là tiếng Anh; dữ liệu hỏng thì về mặc định của tiếng
 dat	vitest	-	resources/js/app/state/taiKhoan.test.tsx	đổi cài đặt giữa app và API › 0 từ mới mỗi lượt là "tất cả", ngôn ngữ nghĩa là danh sách mã
 dat	vitest	-	resources/js/app/state/taiKhoan.test.tsx	đổi cài đặt giữa app và API › giá trị lạ từ máy chủ về mặc định, không làm vỡ app
 dat	vitest	-	resources/js/app/state/taiKhoan.test.tsx	đổi cài đặt giữa app và API › chỉ gửi phần đã đổi; không đổi gì thì không gửi
@@ -471,6 +492,11 @@ dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Làm bài: ch�
 dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Làm cả phiếu rồi chấm › Enter sang câu sau, từ cho sẵn, Ctrl+Enter hỏi lại khi còn câu chưa làm, chấm và gửi, ghi nhớ, làm lại câu sai
 dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Điền câu và Chia động từ › Điền câu: mỗi câu trả lời lần đầu là một lượt chấm thẻ chế độ cloze (Tốt, Khó hay Quên); câu đầy đủ kèm bản dịch
 dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Điền câu và Chia động từ › Chia động từ: hỏi một dạng, nghe động từ sau khi trả lời; gửi theo mã câu, loại lượt chia động từ
+dat	vitest	-	resources/js/app/screens/luyenTap/TiengAnh.test.tsx	bài ngữ pháp: thân bài chỉ có tiếng Việt › giao diện tiếng Anh: có dòng báo phía trên và thân bài có lang="vi"
+dat	vitest	-	resources/js/app/screens/luyenTap/TiengAnh.test.tsx	bài ngữ pháp: thân bài chỉ có tiếng Việt › giao diện tiếng Việt: không có dòng báo, không gắn lang thêm
+dat	vitest	-	resources/js/app/screens/luyenTap/TiengAnh.test.tsx	làm bài: nhãn loại câu và giải thích › tiếng Anh: nhãn theo kind từ từ điển (bỏ nhãn tiếng Việt của dữ liệu); giải thích có lang="vi" và dòng báo
+dat	vitest	-	resources/js/app/screens/luyenTap/TiengAnh.test.tsx	làm bài: nhãn loại câu và giải thích › tiếng Việt: giữ nhãn của dữ liệu, giải thích không có dòng báo
+dat	vitest	-	resources/js/app/screens/luyenTap/TiengAnh.test.tsx	màn Bài tập: tên bài theo title_de và title_local › có tên theo tiếng thì là dòng chính, tên Đức là dòng phụ có lang="de"
 dat	playwright	dang-nhap	tests/e2e/dang-nhap.setup.ts	đăng nhập bằng tài khoản người học thử
 dat	playwright	dang-nhap	tests/e2e/dang-nhap.setup.ts	đăng nhập trang quản trị bằng nhân viên thử
 dat	playwright	may-tinh	tests/e2e/ai.spec.ts	khai ngày sinh, đồng ý, Giải thích từ; hỏi lại sau khi tải lại trang thì lấy từ cache, không trừ lượt
