@@ -1,0 +1,15 @@
+workflow: chuyen-fsrs  job: chuyen-fsrs  status: success
+commit: ebd12a355f87dac7d877c933d37832847ea53bff  ref: main  run: 46992720515
+
+
+----- cuối log -----
+== app:chuyen-fsrs (chay-thu), bản 20261202230955-ebd12a3
+Lịch đang dùng: 6 mức
+Tiến độ: 48 dòng, 48 thẻ đã học
+  mức 1: 12 thẻ cần chuyển
+  mức 2: 36 thẻ cần chuyển
+  mức 3: 0 thẻ cần chuyển
+  mức 4: 0 thẻ cần chuyển
+  mức 5: 0 thẻ cần chuyển
+Cần chuyển: 48 thẻ của 4 người
+Chạy thử: không ghi gì.
