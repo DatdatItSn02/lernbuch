@@ -1,8 +1,8 @@
 workflow: ci  job: deploy  status: success
-commit: b57529996994d0251521a6abd40bc4b0c4d6cead  ref: main  run: 46961257295
+commit: ebd12a355f87dac7d877c933d37832847ea53bff  ref: main  run: 46990385748
 
-✔ Web đã chạy bản 20261202202559-b575299 sau khoảng 0 giây
-✔ /up trả 200 (20261202202559-b575299)
+✔ Web đã chạy bản 20261202230955-ebd12a3 sau khoảng 0 giây
+✔ /up trả 200 (20261202230955-ebd12a3)
 
 ----- cuối log -----
 Installing dependencies from lock file
@@ -366,14 +366,14 @@ Generating optimized autoload files
 84 packages you are using are looking for funding.
 Use the `composer fund` command to find out more!
 
-added 303 packages in 6s
+added 303 packages in 5s
 
 > build
 > vite build
 
 [36mvite v8.3.8 [32mbuilding client environment for production...[36m[39m
 transforming...
-✓ 2316 modules transformed.
+✓ 2317 modules transformed.
 rendering chunks...
 computing gzip size...
 public/build/assets/be-vietnam-pro-vietnamese-400-normal-CRcqvyg1.woff2   11.53 kB
@@ -381,7 +381,7 @@ public/build/assets/patrick-hand-vietnamese-400-normal-65jA92mZ.woff2     11.57 
 public/build/assets/be-vietnam-pro-vietnamese-400-italic-CIY6FnMe.woff2   11.84 kB
 public/build/assets/be-vietnam-pro-vietnamese-500-normal-DREgrEoJ.woff2   12.17 kB
 public/build/assets/be-vietnam-pro-vietnamese-600-normal-nyU-ZL2p.woff2   12.17 kB
-public/build/manifest.json                                                12.20 kB │ gzip:   1.24 kB
+public/build/manifest.json                                                12.20 kB │ gzip:   1.23 kB
 public/build/assets/be-vietnam-pro-vietnamese-800-normal-D4LFh2W4.woff2   12.40 kB
 public/build/assets/be-vietnam-pro-vietnamese-700-normal-Csr0PCuG.woff2   12.46 kB
 public/build/assets/be-vietnam-pro-latin-ext-400-normal-CiZNW1ec.woff2    13.05 kB
@@ -401,42 +401,40 @@ public/build/assets/patrick-hand-latin-400-normal-B7HHA2Vw.woff2          23.94 
 public/build/assets/app-CL8bcxjs.css                                      51.57 kB │ gzip:  10.26 kB
 public/build/assets/theme-DjGDAMoW.css                                   717.15 kB │ gzip:  73.23 kB
 public/build/assets/app-BvRk9kiK.js                                        0.00 kB │ gzip:   0.02 kB
-public/build/assets/TroGiup-C2RVmdQN.js                                    1.19 kB │ gzip:   0.59 kB
+public/build/assets/TroGiup--q3NtPQ8.js                                    1.19 kB │ gzip:   0.59 kB
 public/build/assets/chung-BlIEtsgl.js                                      1.22 kB │ gzip:   0.69 kB
-public/build/assets/TabHoiAi-yWOH9CrJ.js                                   1.38 kB │ gzip:   0.65 kB
-public/build/assets/YeuCau-DtapV9cU.js                                     2.85 kB │ gzip:   1.33 kB
-public/build/assets/LienHe-NRHWqua2.js                                     3.55 kB │ gzip:   1.49 kB
-public/build/assets/XemBaiHocAi-DeQtPF3x.js                                4.26 kB │ gzip:   1.61 kB
-public/build/assets/CuocTroChuyen-C50sP0HN.js                              4.32 kB │ gzip:   1.64 kB
-public/build/assets/HoiAi-CN-hF_BY.js                                      9.77 kB │ gzip:   3.23 kB
+public/build/assets/TabHoiAi-BG1VQreO.js                                   1.38 kB │ gzip:   0.65 kB
+public/build/assets/YeuCau-D9YxniFz.js                                     2.85 kB │ gzip:   1.33 kB
+public/build/assets/LienHe-nQhBPYqr.js                                     3.55 kB │ gzip:   1.48 kB
+public/build/assets/XemBaiHocAi--Dr1sYGM.js                                4.26 kB │ gzip:   1.61 kB
+public/build/assets/CuocTroChuyen-B1h9aRQ7.js                              4.32 kB │ gzip:   1.63 kB
+public/build/assets/HoiAi-CaktFePQ.js                                      9.77 kB │ gzip:   3.23 kB
 public/build/assets/en-CygURKtn.js                                        28.29 kB │ gzip:  10.91 kB
 public/build/assets/taiKhoan-CcPMu-Hx.js                                  49.78 kB │ gzip:  19.39 kB
-public/build/assets/main-Bf0r6IVU.js                                     506.45 kB │ gzip: 149.76 kB
+public/build/assets/main-fyg3tnsK.js                                     508.79 kB │ gzip: 150.80 kB
 
 [33m[plugin builtin:vite-reporter] 
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 1.11s[39m
--rw-r--r-- 1 runner runner 16M Dec  2 20:26 /tmp/20261202202559-b575299.tgz
+[32m✓ built in 1.12s[39m
+-rw-r--r-- 1 runner runner 16M Dec  2 23:09 /tmp/20261202230955-ebd12a3.tgz
 Trước deploy: /up trả 200
-Bản đang chạy: 20261202192623-64d89f4
-Dung lượng: 120M	releases/20261201235837-4c9f148
+Bản đang chạy: 20261202202559-b575299
 Dung lượng: 120M	releases/20261202182042-e3a459e
 Dung lượng: 120M	releases/20261202192623-64d89f4
-Dung lượng: 153M	shared
+Dung lượng: 120M	releases/20261202202559-b575299
+Dung lượng: 157M	shared
 Dung lượng: 30M	.
-Nhịp trong 10 phút qua: 10/10 (cần ít nhất 9).
-== Giải nén 20261202202559-b575299
+Nhịp trong 10 phút qua: 9/10 (cần ít nhất 9).
+== Giải nén 20261202230955-ebd12a3
 == Cập nhật .env (giữ APP_KEY cũ)
 == Sao lưu database (khi có migration mới, giữ 7 bản)
-Đã sao lưu: 20261202202715-20261202202559-b575299.sql.gz (4.0 MB), đang giữ 5 bản
+Không có migration mới, không sao lưu
 == Migration
 
-   INFO  Running migrations.  
-
-  2026_12_22_000001_ban_dich_noi_dung ........................... 67.62ms DONE
+   INFO  Nothing to migrate.  
 
 == Dữ liệu khởi tạo (seed.sql: ngôn ngữ, khoá học, vai trò; chạy lại không nhân đôi, không đè chỗ đã sửa trong admin)
 
@@ -446,14 +444,14 @@ Nhịp trong 10 phút qua: 10/10 (cần ít nhất 9).
 
    INFO  Caching framework bootstrap, configuration, and metadata.  
 
-  config ........................................................ 73.76ms DONE
-  events ......................................................... 3.96ms DONE
-  routes ........................................................ 66.46ms DONE
+  config ........................................................ 99.71ms DONE
+  events ......................................................... 5.54ms DONE
+  routes ........................................................ 87.87ms DONE
   views .......................................................... 1 giây DONE
-  blade-icons .................................................... 4.15ms DONE
-  filament ....................................................... 7.82ms DONE
+  blade-icons .................................................... 4.67ms DONE
+  filament ....................................................... 8.39ms DONE
 
-== Đổi current sang 20261202202559-b575299
+== Đổi current sang 20261202230955-ebd12a3
 
    INFO  Broadcasting queue restart signal.  
 
@@ -461,9 +459,9 @@ Nhịp trong 10 phút qua: 10/10 (cần ít nhất 9).
 == Dung lượng (gói Free: 1 GB tính chung file, mail và database)
 Thư mục app: 545M
 Cả thư mục nhà: 550M
-Database: 47.1M (95 bảng)
+Database: 49.2M (95 bảng)
 Nội dung: 11882 thẻ, 620 chủ đề nhỏ, 219 bài ngữ pháp, 6887 câu bài tập, 889 động từ, 21750 file audio
 Sao lưu: 5 bản, 17.7 MB
-Xong: 20261202202559-b575299
-✔ Web đã chạy bản 20261202202559-b575299 sau khoảng 0 giây
-✔ /up trả 200 (20261202202559-b575299)
+Xong: 20261202230955-ebd12a3
+✔ Web đã chạy bản 20261202230955-ebd12a3 sau khoảng 0 giây
+✔ /up trả 200 (20261202230955-ebd12a3)
