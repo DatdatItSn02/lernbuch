@@ -42,6 +42,7 @@ function tepGoi(?Closure $sua = null): string
             'a1-1' => ['role' => 'reference', 'title_vi' => 'Nền tảng: đại từ, mạo từ, chia động từ, trật tự câu'],
             'khong-co-bai' => ['role' => 'core', 'title_vi' => 'Không có'],
         ],
+        'lesson_titles_en' => ['g-A1-22' => 'Gender: der, die, das', 'a1-1' => 'Basics: pronouns, articles', 'khong-co-bai' => 'Nothing'],
         'lesson_topics' => ['g-A1-22' => ['banh-mi-tu-vung', 'chu-de-da-an-tu-vung']],
         'sets' => [
             'bt-LB3' => ['session_size' => 10, 'title_en' => 'Noun gender & articles'],
@@ -70,6 +71,7 @@ it('chạy thử: in số sẽ điền, đã có, không có trong database; kh�
         ->toContain('không có trong database: khong-co-chu-de')
         ->toContain('Tên tiếng Anh của chương: sẽ điền 1, 0 đã có nên bỏ qua, 1 không có trong database')
         ->toContain('Vai trò, nhóm con, tên Đức và tên Việt của bài ngữ pháp: sẽ điền 2, 0 đã có nên bỏ qua, 1 không có')
+        ->toContain('Tên tiếng Anh của bài ngữ pháp: sẽ điền 2, 0 đã có nên bỏ qua, 1 không có')
         ->toContain('Bộ bài chỉ hiện cho người học qua một tiếng: sẽ điền 1')
         ->toContain('Cỡ phiên của bộ bài: sẽ điền 2, 0 đã có nên bỏ qua, 1 không có')
         ->toContain('Liên kết bài ngữ pháp → chủ đề: sẽ điền 1, 0 đã có nên bỏ qua, 1 không có')
@@ -86,13 +88,15 @@ it('--ghi: điền đúng ô trống, ghi nhật ký; chạy lại lần hai đi
     $boTruoc = $cot('exercise_sets', $this->nd->bo['bt-LB3']);
 
     expect(Artisan::call('app:dien-goi', ['--tep' => tepGoi(), '--ghi' => true]))->toBe(0)
-        ->and(Artisan::output())->toContain('Đã ghi: 10 dòng.');
+        ->and(Artisan::output())->toContain('Đã ghi: 12 dòng.');
 
     $bai = $cot('grammar_lessons', $this->nd->bai['g-A1-22']);
     expect($bai['role'])->toBe('core')->and($bai['subgroup'])->toBe('A1-1A')->and($bai['title_de'])->toBe('Genus: der, die, das')
-        ->and($bai['title_vi'])->toBe('Giống: der, die, das')->and($bai['title'])->toBe($baiTruoc['title'])
-        ->and(array_diff_key($bai, array_flip(['role', 'subgroup', 'title_de', 'title_vi', 'updated_at'])))
-        ->toBe(array_diff_key($baiTruoc, array_flip(['role', 'subgroup', 'title_de', 'title_vi', 'updated_at'])))
+        ->and($bai['title_vi'])->toBe('Giống: der, die, das')->and($bai['title_en'])->toBe('Gender: der, die, das')->and($bai['title'])->toBe($baiTruoc['title'])
+        ->and(array_diff_key($bai, array_flip(['role', 'subgroup', 'title_de', 'title_vi', 'title_en', 'updated_at'])))
+        ->toBe(array_diff_key($baiTruoc, array_flip(['role', 'subgroup', 'title_de', 'title_vi', 'title_en', 'updated_at'])))
+        ->and(DB::table('grammar_lessons')->where('slug', 'a1-1')->value('title_en'))->toBe('Basics: pronouns, articles')
+        ->and(DB::table('grammar_lessons')->where('slug', 'slang')->value('title_en'))->toBeNull()
         ->and(DB::table('grammar_lessons')->where('slug', 'a1-1')->value('role'))->toBe('reference')
         ->and(DB::table('grammar_lessons')->where('slug', 'slang')->value('title_vi'))->toBeNull()
         ->and(DB::table('topics')->where('slug', 'banh-mi-tu-vung')->value('name_en'))->toBe('Bread · cake')
@@ -108,7 +112,7 @@ it('--ghi: điền đúng ô trống, ghi nhật ký; chạy lại lần hai đi
         ->toEqual([['kind' => 'topic', 'target_topic_id' => $this->nd->chuDe['t-banh.v']]])
         ->and(json_decode((string) DB::table('audit_logs')->where('action', 'noi_dung.dien_goi')->value('changes'), true)['after'])
         // Đọc từ cột JSON: MySQL xếp lại khoá, so bằng toEqual
-        ->toEqual(['chu_de' => 1, 'chuong' => 1, 'nhom_con' => 1, 'bai' => 2, 'bo_ten' => 1, 'bo_tieng' => 1, 'bo_phien' => 2, 'lien_ket' => 1])
+        ->toEqual(['chu_de' => 1, 'chuong' => 1, 'nhom_con' => 1, 'bai' => 2, 'bai_ten_anh' => 2, 'bo_ten' => 1, 'bo_tieng' => 1, 'bo_phien' => 2, 'lien_ket' => 1])
         ->and(bamCacBang(BANG_TIEN_DO))->toBe($tienDo);
 
     $sauLan1 = bamCacBang(['topics', 'grammar_chapters', 'grammar_lessons', 'exercise_sets', 'grammar_lesson_links']);
@@ -119,12 +123,16 @@ it('--ghi: điền đúng ô trống, ghi nhật ký; chạy lại lần hai đi
 
 it('không đè chỗ người biên tập đã sửa: bài đã có tên Việt giữ nguyên cả vai trò, bộ đã có cỡ phiên giữ nguyên', function () {
     DB::table('grammar_lessons')->where('slug', 'a1-1')->update(['title_vi' => 'Tên sửa tay', 'role' => 'core']);
+    DB::table('grammar_lessons')->where('slug', 'g-A1-22')->update(['title_en' => 'Edited by hand']);
     DB::table('exercise_sets')->where('slug', 'bt-LB3')->update(['session_size' => 20]);
 
     Artisan::call('app:dien-goi', ['--tep' => tepGoi(), '--ghi' => true]);
 
     expect((array) DB::table('grammar_lessons')->where('slug', 'a1-1')->first(['title_vi', 'role', 'title_de']))->toBe(['title_vi' => 'Tên sửa tay', 'role' => 'core', 'title_de' => null])
-        ->and((array) DB::table('exercise_sets')->where('slug', 'bt-LB3')->first(['session_size', 'title_en']))->toEqual(['session_size' => 20, 'title_en' => 'Noun gender & articles']);
+        ->and((array) DB::table('exercise_sets')->where('slug', 'bt-LB3')->first(['session_size', 'title_en']))->toEqual(['session_size' => 20, 'title_en' => 'Noun gender & articles'])
+        // Tên tiếng Anh của bài: ô đã có giữ nguyên; bài đã có tên Việt (phần bài bỏ qua) vẫn được điền tên Anh còn trống
+        ->and(DB::table('grammar_lessons')->where('slug', 'g-A1-22')->value('title_en'))->toBe('Edited by hand')
+        ->and(DB::table('grammar_lessons')->where('slug', 'a1-1')->value('title_en'))->toBe('Basics: pronouns, articles');
 });
 
 it('file hỏng: mã 1, báo lý do, không ghi gì', function (Closure $tep, string $loi) {
@@ -140,6 +148,9 @@ it('file hỏng: mã 1, báo lý do, không ghi gì', function (Closure $tep, st
     'vai trò lạ' => [fn () => tepGoi(fn ($d) => array_replace_recursive($d, ['lessons' => ['a1-1' => ['role' => 'extra']]])), 'lessons.a1-1: vai trò lạ'],
     'cỡ phiên 31' => [fn () => tepGoi(fn ($d) => array_replace_recursive($d, ['sets' => ['bt-LB3' => ['session_size' => 31]]])), 'sets.bt-LB3: cỡ phiên 31'],
     'cỡ phiên 4' => [fn () => tepGoi(fn ($d) => array_replace_recursive($d, ['sets' => ['bt-LB3' => ['session_size' => 4]]])), 'sets.bt-LB3: cỡ phiên 4'],
+    'tên tiếng Anh của bài rỗng' => [fn () => tepGoi(fn ($d) => array_replace_recursive($d, ['lesson_titles_en' => ['a1-1' => '  ']])), 'lesson_titles_en.a1-1: tên phải là chữ'],
+    'tên tiếng Anh của bài quá 200 ký tự' => [fn () => tepGoi(fn ($d) => array_replace_recursive($d, ['lesson_titles_en' => ['a1-1' => str_repeat('a', 201)]])), 'lesson_titles_en.a1-1: tên phải là chữ'],
+    'tên tiếng Anh của bài không phải chữ' => [fn () => tepGoi(fn ($d) => array_replace_recursive($d, ['lesson_titles_en' => ['a1-1' => ['x']]])), 'lesson_titles_en.a1-1: tên phải là chữ'],
 ]);
 
 it('file thật của gói: đọc được, đúng các con số đã ghi trong danh sách việc; chạy thử trên dữ liệu thử không lỗi', function () {
@@ -155,6 +166,9 @@ it('file thật của gói: đọc được, đúng các con số đã ghi trong
         ->and(count($du['sets']))->toBe(364)
         ->and(count(array_filter($du['sets'], fn ($s) => isset($s['title_en']))))->toBe(265)
         ->and(count(array_filter($du['sets'], fn ($s) => ($s['needs_base_lang'] ?? null) === 'vi')))->toBe(35)
+        // Tên tiếng Anh: đủ 219 bài, cùng tập slug với lessons, không còn chữ có dấu tiếng Việt, không chấm cuối
+        ->and(array_keys($du['lesson_titles_en']))->toBe(array_keys($du['lessons']))
+        ->and(array_filter($du['lesson_titles_en'], fn ($t) => preg_match('/[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/iu', $t) === 1 || str_ends_with($t, '.')))->toBe([])
         ->and(Artisan::call('app:dien-goi'))->toBe(0)
         ->and(Artisan::output())->toContain('Chạy thử: không ghi gì.');
 });

@@ -24,7 +24,7 @@
 - Database: không khoá ngoại; thời gian là INT Unix (`$dateFormat = 'U'`), trừ bảng của Laravel; có cột audit. Đổi cấu trúc thì viết migration mới chỉ thêm, sửa `database/sql/schema.sql` cùng lúc.
 - Viết chức năng nào thì viết test chức năng đó, có ca lỗi, và chạy trước khi giao.
 - `composer.json` ghi PHP `^8.3`: không dùng hàm chỉ có từ 8.4 (`array_find`, `array_any`, `array_all`, `mb_trim`…).
-- Chữ giao diện của app học chỉ nằm trong `resources/js/app/i18n/vi.ts`; `tests/js/chuVietThang.test.ts` bắt chữ Việt viết thẳng trong mã. Trang quản trị viết tiếng Việt thẳng trong PHP.
+- Chữ giao diện của app học nằm trong hai từ điển `resources/js/app/i18n/vi.ts` (gốc) và `en.ts` (cùng khoá, kiểu `TuDien`); thêm khoá thì thêm ở cả hai. `tests/js/chuVietThang.test.ts` bắt chữ Việt viết thẳng trong mã, `i18n.test.ts` bắt `en.ts` thiếu khoá, lệch tham số hay còn chữ có dấu. Chữ của máy chủ: `lang/vi`, `lang/en`, `lang/en.json`. Trang quản trị viết tiếng Việt thẳng trong PHP và luôn tiếng Việt.
 - Commit: một dòng tiếng Việt nói việc đã làm, như các commit trước; hai dòng cuối theo system-reminder hiện hành. Không commit `graphify-out/`, `ket-qua/`, `test-results/`.
 
 ## 3. Lệnh hay dùng
@@ -76,7 +76,7 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Test PHP | `tests/Feature/*.php` (Pest, không chia thư mục con) | `beforeEach(fn () => $this->seed())`; hàm dùng chung ở `tests/Pest.php`: `nhanVien('admin')`, `dongNhatKy('viec')`, `lucHoc('2026-03-01 08:00')`; nội dung mẫu `(new NoiDungThuSeeder)->tao()` |
 | Dữ liệu thử dùng chung PHP và JS | `tests/chung/*.json` | |
 | Gọi API từ app | `resources/js/app/lib/api.ts`, `lib/useApi.ts` | `api.lay/sua/gui/xoa`; lỗi là `LoiApi` có `trangThai`, `ma`, `message` |
-| Chữ giao diện | `resources/js/app/i18n/vi.ts`, hàm `t('nhom.khoa', {thamSo})` | Kiểu `Khoa` bắt lỗi khoá sai lúc `typecheck` |
+| Chữ giao diện | `resources/js/app/i18n/vi.ts` và `en.ts` (tải lười, `taiNgonNgu()` trong `main.tsx`), hàm `t('nhom.khoa', {thamSo})` | Kiểu `Khoa` bắt lỗi khoá sai lúc `typecheck`; số nhiều `'một\|\|nhiều'` theo `n` |
 | Màn hình, thành phần | `resources/js/app/screens/`, `components/` | Trang vở `Sheet` ở `components/Shell.tsx`; đang tải và lỗi tải ở `components/TaiNoiDung.tsx` |
 | Test giao diện | `resources/js/test/fakeApi.ts` (`giaApi`, `toiMau`), `test/render.tsx` | Mẫu: `screens/TheTu.test.tsx` |
 | Test trình duyệt | `tests/e2e/*.spec.ts`, `tests/e2e/phien.ts` | Máy chủ PHP thật, database có `NguoiHocThuSeeder` và `NoiDungThuSeeder`. Mẫu có axe, sáng và tối: `tests/e2e/noi-dung.spec.ts` |
@@ -166,6 +166,22 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Dữ liệu thử G3 | `NoiDungThuSeeder::taoG3()` (gọi sau `taoLuyenTap`) | Test cũ không gọi, số đếm cũ giữ nguyên |
 | Kiểm tra chất lượng | `app/Support/QuanTri/KiemTraChatLuong.php` (`tatCa`), `TrangKiemTraChatLuong`, view `kiem-tra-chat-luong.blade.php` | Thêm mã mới thì thêm vào `tatCa` và `KiemTraChatLuongTest` |
 
+**Có thêm từ tuần 2 của G3** (giao diện tiếng Anh mặc định, giọng đọc từ, nút đăng nhập)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Chọn tiếng của request | `app/Support/NgonNgu.php` (`cuaRequest`, `cookie`), middleware `DatNgonNgu`, `POST /ngon-ngu` (`DoiNgonNguController`) | Thứ tự: quản trị → `vi`; người thật → `ui_locale`; cookie `ngon_ngu`; `config('app.ngon_ngu_mac_dinh')` (`en`, test `vi`) |
+| Nút đổi tiếng ở trang máy chủ | `<x-doi-ngon-ngu />` (`welcome`, `layouts/tai-khoan`) | Cookie `ngon_ngu` không mã hoá (`bootstrap/app.php`) |
+| Đổi tiếng trong app | `NgonNguGiaoDien` ở `CaiDat.tsx`; `maTrang`, `ghiCookieNgonNgu`, `trang.taiLai` ở `i18n/index.ts` | Có tài khoản riêng thì `PUT /toi/ho-so {ui_locale}`; xoá `KHO_API`, tải lại |
+| Nghĩa theo tiếng | `nghiaChinh` (`lib/luyen.ts`), `macDinhTheoTieng` (`state/store.tsx`) | Tiếng giao diện trước; máy chưa lưu mà `en` thì chỉ bật nghĩa `en` |
+| Nội dung chỉ có tiếng Việt | `DongChiCoTiengViet`, `GiaiThichViet` (`components/ChiCoTiengViet.tsx`) | Giao diện `vi` thì không hiện gì |
+| FAQ hai tiếng | `TroGiup` (`faq.vi`, `faq.en`, `cuaTieng`), `FaqMau::CAU_EN`, ô "Bản tiếng" ở trang quản trị Trợ giúp | |
+| AI theo tiếng | `HoiAi::hoiKem` thêm `lang`, `SoanLoiNhac::CAU_TIENG`, `AiController::nghiaTheoTieng` | Tiếng Việt: prompt và khoá bộ nhớ y như cũ |
+| Tên tiếng Anh của bài | khoá `lesson_titles_en` trong `goi-2911.json`, phần `bai_ten_anh` của `DienGoi` | Chỉ điền `title_en` còn trống |
+| Đọc từ | `nghe()` ở `lib/amThanh.ts` | Giọng trình duyệt trước, file Piper dự phòng |
+| Bật, tắt đăng nhập | `app/Support/QuanTri/DangNhapWebsite.php`, trang `TrangDangNhapWebsite` (chỉ Quản trị cao nhất) | Dòng `settings.he_thong.dang_nhap`; chưa có thì theo `XEM_THU` |
+| Tài khoản thử tiếng Anh | `NguoiHocThuSeeder` tài khoản 19 (`ui_locale = en`), `tests/e2e/tieng-anh.spec.ts` | |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**
@@ -233,7 +249,11 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - Ô chọn kiểu Filament có nút xoá giá trị (`.fi-select-input-value-remove-btn`) nhỏ hơn 24px: theme admin đã nới cỡ nút; ô chọn mới vẫn nên kiểm `target-size` ở `quan-tri.spec.ts`.
 - `nhap.spec.ts` chỉ chạy ở dự án `may-tinh` và không bấm Xuất bản (hai cỡ màn hình dùng chung database và chung khoá của file mẫu).
 - `quan-tri.spec.ts` từng hỏng một lần vì chuyển trang khi trang sửa nguồn chưa nạp xong script (`textareaFormComponent is not defined`); gặp lại thì chờ `networkidle` trước khi rời trang đó.
-- **Từ 29/11:** giao diện mặc định sẽ là tiếng Anh (làm ở G3), tiếng Việt là lựa chọn. Chưa đổi gì bây giờ, nhưng mọi chữ mới của app học phải nằm trong `i18n/vi.ts`, chữ của email trong `lang/vi/thu.php`, và nội dung do quản trị soạn (trang trợ giúp) phải lưu kèm mã ngôn ngữ.
+- **Từ G3 tuần 2:** giao diện mặc định là tiếng Anh, tiếng Việt là lựa chọn. Chữ mới của app học thêm vào cả `vi.ts` và `en.ts`; chữ của email thêm vào `lang/vi/thu.php` và `lang/en/thu.php`; chuỗi mới trong `__('...')` của view thêm một dòng vào `lang/en.json` (`BanDichMayChuTest` bắt thiếu). Nội dung do quản trị soạn lưu kèm mã ngôn ngữ.
+- Test PHP chạy với `NGON_NGU_MAC_DINH=vi` (`phpunit.xml`), test trình duyệt cũng vậy (`playwright.config.ts`), nên test cũ vẫn thấy tiếng Việt. Ca tiếng Anh tự đặt cookie hoặc dùng tài khoản `ui_locale = en`.
+- Pest: `getJson`/`postJson` không gửi cookie trừ khi gọi `withCredentials()` trước; `withUnencryptedCookie` giữ qua các request trong cùng test, xoá bằng `$this->unencryptedCookies = []`.
+- Số nhiều trong `en.ts` (`'một||nhiều'`): chỗ gọi thường truyền `n: so(x)` là chữ; `t()` coi `'1'` là số ít. Tiếng Việt không dùng `||`.
+- Đổi tên một test Pest có trong danh sách của công cụ tự kiểm (`tools/tu-kiem/tu_kiem_g1.py`, `tu_kiem_g2.py`) thì sửa tên ở đó luôn, không thì bước "Test công cụ tự kiểm" của CI hỏng.
 - Đọc từ (`nghe()` trong `amThanh.ts`, từ G3 tuần 2): giọng trình duyệt trước, file Piper sau; `interrupted` (bấm nghe lại) không rơi xuống file. Không có giọng trình duyệt, hoặc mất mạng với giọng qua mạng (`localService: false`), thì phát file ngay. `fakeSpeech()` nhận `localService` cho từng giọng.
 
 **CI và máy người dùng**

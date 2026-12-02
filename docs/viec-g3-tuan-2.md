@@ -162,14 +162,14 @@ Người dùng yêu cầu ngày 02/12. Hiện nay đăng nhập bật hay tắt 
 - [ ] **T4. `en.ts`, số nhiều, tải lười.** 1.3.
 - [x] **T5. Cài đặt, nghĩa trên thẻ, dòng "chỉ có tiếng Việt", nhãn loại câu, màn Bài tập.** 1.5.
 - [x] **T10. Giọng đọc của từ.** 1.10, làm theo `docs/viec-giong-doc.md` (T1 đến T4 của file đó; tích ô ở cả hai file).
-- [ ] **Đẩy đợt 2.**
+- [x] **Đẩy đợt 2.**
 
 ### Đợt 3: AI, dữ liệu, kiểm
 
-- [ ] **T6. AI theo tiếng.** 1.7.
-- [ ] **T7. Tên tiếng Anh của bài.** 1.8.
-- [ ] **T8. `tieng-anh.spec.ts`, manifest.** Mục 3 dòng 6.
-- [ ] **T9. Tài liệu.** `docs/huong-dan-lam-viec.md`: bảng "Có thêm từ tuần 2 của G3", bẫy mới; dòng "Chữ giao diện" ở mục 2 và mục 4 sửa thành hai từ điển. `docs/huong-dan-alwaysdata.md`: một đoạn "Bật, tắt đăng nhập của website" (bấm ở trang quản trị, thay cho sửa `XEM_THU` rồi deploy).
+- [x] **T6. AI theo tiếng.** 1.7.
+- [x] **T7. Tên tiếng Anh của bài.** 1.8.
+- [x] **T8. `tieng-anh.spec.ts`, manifest.** Mục 3 dòng 6.
+- [x] **T9. Tài liệu.** `docs/huong-dan-lam-viec.md`: bảng "Có thêm từ tuần 2 của G3", bẫy mới; dòng "Chữ giao diện" ở mục 2 và mục 4 sửa thành hai từ điển. `docs/huong-dan-alwaysdata.md`: một đoạn "Bật, tắt đăng nhập của website" (bấm ở trang quản trị, thay cho sửa `XEM_THU` rồi deploy).
 - [ ] **Đẩy đợt 3**, thông điệp có `[anh]`. CI xanh rồi chạy bộ dò Impeccable và `nightly` như tuần 1 (lệnh ở mục 2 file tuần 1, đổi tên nhánh).
 
 ## 3. Tự kiểm tuần 2 và file test
@@ -218,3 +218,6 @@ Mỗi quyết định tự chọn ngoài file này ghi một dòng ở đây: ng
 - 02/12 (Opus, T5): thân bài ngữ pháp gắn `lang="vi"` ở `<article>`; khối có sẵn bản tiếng Anh (`L.en`) vẫn có `lang` riêng ở từng dòng nên đọc đúng tiếng. Dòng "chỉ có tiếng Việt" vẫn hiện theo file, kể cả bài có vài khối tiếng Anh.
 - 02/12 (Opus, T5): màn Bài tập giữ cách trình bày cũ (tên theo tiếng là dòng đậm, tên Đức nhỏ có `lang="de"`), chỉ đổi nguồn sang `tenBai`.
 - 02/12 (Opus, T1): danh sách test bắt buộc của công cụ tự kiểm G1, G2 (`tools/tu-kiem/tu_kiem_g1.py`, `tu_kiem_g2.py`) đổi sang tên test mới, vì ba test cũ mô tả lúc chưa có tiếng Anh. `docs/tu-kiem-g1.json`, `tu-kiem-g2.json` là bản ghi cũ, để nguyên.
+- 02/12 (Opus, T6): nghĩa gửi AI theo tiếng giao diện ở cả ba chỗ của `AiController` (Giải thích từ, Kiểm đáp án, Viết câu), không chỉ dòng 155, cho cùng một cách; thiếu nghĩa tiếng đó thì dùng nghĩa tiếng Việt. Tiếng Việt vẫn y như cũ.
+- 02/12 (Opus, T7): tên tiếng Anh 219 bài do Claude dịch từ `title_vi` (và `title_de`), chưa duyệt. Tên cách và thì theo sách tiếng Anh (accusative, simple past, past perfect); Perfekt, Konjunktiv I/II, Mittelfeld, Nachfeld giữ tiếng Đức. File chỉ thêm dòng (`git diff --stat`: 221 dòng thêm, 0 dòng bớt).
+- 02/12 (Opus, T8): tài khoản tiếng Anh cho test trình duyệt là tài khoản học số 19 của `NguoiHocThuSeeder` (`ui_locale = en`, đặt lại mỗi lần seed); test đăng nhập trong `tieng-anh.spec.ts` bằng trang đăng nhập như các test có chấm thẻ.

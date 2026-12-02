@@ -11,9 +11,11 @@ use App\Support\LoiApi;
 use App\Support\LuyenTap\BaiTap;
 use App\Support\LuyenTap\ChamBaiTap;
 use App\Support\LuyenTap\NguPhap;
+use App\Support\NgonNgu;
 use App\Support\NoiDung;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -36,7 +38,7 @@ class AiController extends Controller
 
         return response()->json(HoiAi::hoi($user, 'word', [
             'word' => $tu,
-            'meaning' => NoiDung::nghia([$id])[$id]['vi'] ?? '?',
+            'meaning' => self::nghiaTheoTieng($id),
             'level' => TrinhDoAi::cua($user, self::cap($the)),
         ], $tu, 'card', $id));
     }
@@ -49,7 +51,7 @@ class AiController extends Controller
         $chu = ChuNhap::sach((string) $hopLe['text']);
 
         return response()->json(HoiAi::hoi($user, 'translate', [
-            'target' => $hopLe['target'] === 'de' ? 'tiếng Đức' : 'tiếng Việt',
+            'target' => $hopLe['target'] === 'de' ? 'tiếng Đức' : NgonNgu::tenTrongLoiNhac(),
             'text' => $chu,
             'level' => TrinhDoAi::cua($user),
         ], $chu));
@@ -152,7 +154,7 @@ class AiController extends Controller
 
         return response()->json(HoiAi::hoi($user, 'answer', [
             'expected' => (string) $the->front,
-            'prompt' => 'Viết từ tiếng Đức có nghĩa: '.(NoiDung::nghia([$id])[$id]['vi'] ?? '?'),
+            'prompt' => 'Viết từ tiếng Đức có nghĩa: '.self::nghiaTheoTieng($id),
             'text' => $chu,
             'level' => TrinhDoAi::cua($user, self::cap($the)),
         ], $chu, 'card', $id));
@@ -169,7 +171,7 @@ class AiController extends Controller
 
         $kq = HoiAi::hoiKem($user, 'sentence', [
             'word' => (string) $the->front,
-            'meaning' => NoiDung::nghia([$id])[$id]['vi'] ?? '?',
+            'meaning' => self::nghiaTheoTieng($id),
             'text' => $chu,
             'level' => TrinhDoAi::cua($user, self::cap($the)),
         ], $chu, 'card', $id);
@@ -196,5 +198,14 @@ class AiController extends Controller
     private static function bai(string $slug): stdClass
     {
         return NguPhap::cacBai()->where('slug', $slug)->first(['id', 'title', 'level', 'blocks']) ?? abort(404);
+    }
+
+    /** Nghĩa của thẻ gửi cho AI: theo tiếng giao diện, thiếu thì tiếng Việt. */
+    private static function nghiaTheoTieng(int $id): string
+    {
+        $nghia = NoiDung::nghia([$id])[$id] ?? [];
+        $chu = $nghia[App::getLocale()] ?? null;
+
+        return filled($chu) ? (string) $chu : (string) ($nghia['vi'] ?? '?');
     }
 }

@@ -43,6 +43,9 @@ it('có manifest đủ điều kiện cài app: tên, trang mở đầu, mở nh
     expect($manifest['start_url'])->toBe('/app')
         ->and($manifest['id'])->toBe('/app')
         ->and($manifest['name'])->toBe('Lernbuch')
+        // G3 tuần 2: giao diện mặc định tiếng Anh
+        ->and($manifest['lang'])->toBe('en')
+        ->and($manifest['description'])->toBe('Learn German from A1 to B2')
         ->and($manifest['display'])->toBe('standalone')
         ->and($manifest['icons'])->toHaveCount(3)
         ->and(array_column($manifest['icons'], 'sizes'))->toContain('192x192', '512x512')

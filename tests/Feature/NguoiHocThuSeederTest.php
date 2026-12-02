@@ -23,10 +23,10 @@ it('tạo tài khoản chung, tài khoản học riêng cho mỗi cỡ màn hìn
         }
     }
 
-    // Một tài khoản chung, 18 tài khoản học cho mỗi cỡ màn hình, một nhân viên (chỉ nhân viên này là nhân viên)
-    expect(count($emails))->toBe(38)
-        ->and(User::query()->count())->toBe(38)
-        ->and(User::query()->whereIn('email', $emails)->whereNotNull('email_verified_at')->count())->toBe(38)
+    // Một tài khoản chung, 19 tài khoản học cho mỗi cỡ màn hình, một nhân viên (chỉ nhân viên này là nhân viên)
+    expect(count($emails))->toBe(40)
+        ->and(User::query()->count())->toBe(40)
+        ->and(User::query()->whereIn('email', $emails)->whereNotNull('email_verified_at')->count())->toBe(40)
         ->and(User::query()->where('is_staff', true)->pluck('email')->all())->toBe([NguoiHocThuSeeder::EMAIL_QUAN_TRI])
         ->and(User::query()->where('email', NguoiHocThuSeeder::EMAIL_QUAN_TRI)->firstOrFail()->hasRole('super_admin'))->toBeTrue()
         ->and(NguoiHocThuSeeder::emailHoc('dien-thoai', 3))->toBe('hoc-dien-thoai-3@lernbuch.test');
@@ -110,4 +110,17 @@ it('không tạo gì trên máy chủ thật, kể cả khi chạy db:seed --for
         ->assertSuccessful();
 
     expect(User::query()->count())->toBe(0);
+});
+
+it('tài khoản 19 dùng giao diện tiếng Anh, chạy lại thì về tiếng Anh; tài khoản khác giữ tiếng Việt', function () {
+    $this->seed();
+    $this->seed(NguoiHocThuSeeder::class);
+    $anh = User::query()->where('email', NguoiHocThuSeeder::emailHoc('dien-thoai', 19))->firstOrFail();
+    $anh->forceFill(['ui_locale' => 'vi'])->save();
+
+    $this->seed(NguoiHocThuSeeder::class);
+
+    expect($anh->fresh()->ui_locale)->toBe('en')
+        ->and(User::query()->where('email', NguoiHocThuSeeder::emailHoc('may-tinh', 19))->value('ui_locale'))->toBe('en')
+        ->and(User::query()->where('email', NguoiHocThuSeeder::emailHoc('may-tinh', 18))->value('ui_locale'))->toBe('vi');
 });

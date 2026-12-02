@@ -58,7 +58,7 @@ Không sửa `speech.ts`. Không sửa các chỗ gọi (`AudioButton.tsx` dòng
   Khối `describe('nút nghe với file audio')`: sửa hai ca cho khớp (ca "có file: bấm nghe chậm" nay đọc bằng giọng trình duyệt ở 0,6; thêm ca nút nghe khi máy không có giọng Đức thì phát file).
 - [x] **T3. Test trình duyệt.** `tests/e2e/che-do.spec.ts` đã dùng giọng giả có một giọng `de-DE` (`giaGiongDoc`), nên sau T1 mọi lần nghe từ sẽ vào `window.__daDoc`. Chạy lại file này; chỗ nào đang mong từ **không** được đọc bằng giọng trình duyệt thì sửa mong đợi. Thêm vào ca Flashcard: bấm P rồi E, hai lần đọc đều nằm trong `__daDoc` (từ và câu cùng một đường). `tests/e2e/hoc.spec.ts`: dò `audio` và `__daDoc`, sửa tương tự nếu có.
 - [x] **T4. Chú thích và tài liệu.** Theo 1.3.
-- [ ] **T5. Chạy.** Từ gốc repo: `npx vitest run`, `npx tsc --noEmit -p tsconfig.json`, `npx eslint resources/js`. Đẩy cùng đợt 2 của tuần 2, xem CI bằng `python3 tools/ci/xem_ci.py --cho`.
+- [x] **T5. Chạy.** Từ gốc repo: `npx vitest run`, `npx tsc --noEmit -p tsconfig.json`, `npx eslint resources/js`. Đẩy cùng đợt 2 của tuần 2, xem CI bằng `python3 tools/ci/xem_ci.py --cho`.
 
 ## 3. Xong khi
 

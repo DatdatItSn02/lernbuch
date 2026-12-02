@@ -9,6 +9,7 @@ use App\Support\Ai\BoNoi\ChonBoNoi;
 use App\Support\Ai\BoNoi\LoiBoNoi;
 use App\Support\Ai\BoNoi\TraLoiAi;
 use App\Support\Ai\BoNoi\YeuCauAi;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
@@ -55,6 +56,12 @@ final class HoiAi
      */
     public static function hoiKem(User $user, string $loai, array $thamSo, string $trich, ?string $kieuNguCanh = null, ?int $maNguCanh = null): array
     {
+        // Giao diện khác tiếng Việt: AI trả lời theo tiếng đó (SoanLoiNhac::CAU_TIENG). Đặt trước khi tính khoá bộ nhớ,
+        // nên câu trả lời tiếng Việt đã lưu không bị dùng nhầm, còn khoá của tiếng Việt giữ y như cũ.
+        if (App::getLocale() !== 'vi') {
+            $thamSo['lang'] = App::getLocale();
+        }
+
         $cd = CaiDatAi::tatCa();
         TrangThaiAi::kiem($user, $cd);
 

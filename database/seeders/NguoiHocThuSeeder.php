@@ -30,9 +30,12 @@ class NguoiHocThuSeeder extends Seeder
      * 1–3: phiên Flashcard (tests/e2e/hoc.spec.ts); 4–10: mỗi chế độ học một tài khoản (tests/e2e/che-do.spec.ts);
      * 11: học khi mất mạng (tests/e2e/pwa.spec.ts); 12, 13: AI (tests/e2e/ai.spec.ts); 14, 15: Hỏi AI (tests/e2e/hoi-ai.spec.ts);
      * 16: chấm phát âm (tests/e2e/phat-am.spec.ts); 17: báo lỗi, liên hệ, đã đọc (tests/e2e/ho-tro.spec.ts);
-     * 18: chỉ dùng bàn phím ở các màn của G2 (tests/e2e/ban-phim-g2.spec.ts).
+     * 18: chỉ dùng bàn phím ở các màn của G2 (tests/e2e/ban-phim-g2.spec.ts); 19: giao diện tiếng Anh (tests/e2e/tieng-anh.spec.ts).
      */
-    public const SO_TAI_KHOAN_HOC = 18;
+    public const SO_TAI_KHOAN_HOC = 19;
+
+    /** Tài khoản dùng giao diện tiếng Anh; mỗi lần chạy seeder thì đặt lại ui_locale = en. */
+    public const TAI_KHOAN_TIENG_ANH = [19];
 
     /** Tài khoản học nằm trong danh sách thử AI; mỗi lần chạy seeder thì xoá ngày sinh, đồng ý và nhật ký AI của chúng. */
     public const TAI_KHOAN_AI = [12, 13];
@@ -70,6 +73,10 @@ class NguoiHocThuSeeder extends Seeder
 
                 if (in_array($i, self::TAI_KHOAN_HO_TRO, true)) {
                     $this->datLaiHoTro($user);
+                }
+
+                if (in_array($i, self::TAI_KHOAN_TIENG_ANH, true)) {
+                    $user->forceFill(['ui_locale' => 'en'])->saveQuietly();
                 }
             }
         }

@@ -18,11 +18,14 @@ final class DienGoi
     public const TEP_MAC_DINH = 'database/du-lieu/goi-2911.json';
 
     /** Các khoá được phép ở gốc file. */
-    public const KHOA = ['ghi_chu', 'topics', 'chapters', 'subgroups', 'lessons', 'lesson_topics', 'sets'];
+    public const KHOA = ['ghi_chu', 'topics', 'chapters', 'subgroups', 'lessons', 'lesson_titles_en', 'lesson_topics', 'sets'];
 
     public const VAI_TRO = ['core', 'reference', 'functional'];
 
     public const CO_PHIEN = [5, 30];
+
+    /** Độ dài tối đa của tên bài (cột title_en). */
+    public const TEN_TOI_DA = 200;
 
     /** Tên hiện của từng phần trong báo cáo, theo thứ tự chạy. */
     public const PHAN = [
@@ -30,6 +33,7 @@ final class DienGoi
         'chuong' => 'Tên tiếng Anh của chương',
         'nhom_con' => 'Nhóm con của chương',
         'bai' => 'Vai trò, nhóm con, tên Đức và tên Việt của bài ngữ pháp',
+        'bai_ten_anh' => 'Tên tiếng Anh của bài ngữ pháp',
         'bo_ten' => 'Tên tiếng Anh của bộ bài',
         'bo_tieng' => 'Bộ bài chỉ hiện cho người học qua một tiếng',
         'bo_phien' => 'Cỡ phiên của bộ bài',
@@ -85,6 +89,12 @@ final class DienGoi
             }
         }
 
+        foreach ((array) ($du['lesson_titles_en'] ?? []) as $slug => $ten) {
+            if (! is_string($ten) || trim($ten) === '' || mb_strlen($ten) > self::TEN_TOI_DA) {
+                throw new RuntimeException("lesson_titles_en.{$slug}: tên phải là chữ, không rỗng, tối đa ".self::TEN_TOI_DA.' ký tự');
+            }
+        }
+
         foreach ((array) ($du['sets'] ?? []) as $slug => $s) {
             $co = is_array($s) ? ($s['session_size'] ?? null) : false;
 
@@ -122,6 +132,9 @@ final class DienGoi
             $bai = fn () => DB::table('grammar_lessons')->where('lang', NoiDung::LANG)->where('base_lang', 'vi')->whereNull('deleted_at');
             $bc['bai'] = self::theoKhoa('grammar_lessons', $bai(), 'slug', (array) ($du['lessons'] ?? []), fn ($d) => $d->title_vi === null,
                 fn ($d, $b) => ['role' => $b['role'], 'subgroup' => $b['subgroup'] ?? null, 'title_de' => $b['title_de'] ?? null, 'title_vi' => $b['title_vi']], $ghi, $bay);
+            // Sau phần bài: tên tiếng Anh do người dịch, chưa duyệt; chỉ điền ô còn trống, không đè tên đã sửa ở quản trị
+            $bc['bai_ten_anh'] = self::theoKhoa('grammar_lessons', $bai(), 'slug', (array) ($du['lesson_titles_en'] ?? []), fn ($d) => blank($d->title_en),
+                fn ($d, $ten) => ['title_en' => $ten], $ghi, $bay);
 
             $bo = fn () => DB::table('exercise_sets')->where('lang', NoiDung::LANG)->where('base_lang', 'vi')->whereNull('deleted_at');
             $sets = (array) ($du['sets'] ?? []);

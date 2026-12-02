@@ -24,6 +24,11 @@ final class SoanLoiNhac
         'ask' => ['text'],
     ];
 
+    /** Câu nối vào cuối prompt hệ thống khi người học không dùng giao diện tiếng Việt (tham số lang, đặt ở HoiAi). */
+    public const CAU_TIENG = [
+        'en' => 'Người học đọc tiếng Anh, không đọc tiếng Việt: mọi lời giải thích, bản dịch và nghĩa viết bằng tiếng Anh, kể cả ở các trường có "vi" trong tên.',
+    ];
+
     /** Tham số có chữ do người học gõ (hoặc tin cũ của họ): mẫu câu phải đặt chúng giữa đúng một cặp thẻ <input>. */
     public const NGUOI_GO = ['text', 'history', 'topic', 'words'];
 
@@ -47,9 +52,13 @@ final class SoanLoiNhac
             $thay['{'.$ten.'}'] = self::lamSach((string) ($thamSo[$ten] ?? ''));
         }
 
-        return [
-            strtr($heThong, ['{level}' => self::lamSach((string) ($thamSo['level'] ?? 'A1'))]),
-            strtr($mau, $thay),
-        ];
+        $heThong = strtr($heThong, ['{level}' => self::lamSach((string) ($thamSo['level'] ?? 'A1'))]);
+        $cauTieng = self::CAU_TIENG[(string) ($thamSo['lang'] ?? 'vi')] ?? null;
+
+        if ($cauTieng !== null) {
+            $heThong = rtrim($heThong)."\n\n".$cauTieng;
+        }
+
+        return [$heThong, strtr($mau, $thay)];
     }
 }

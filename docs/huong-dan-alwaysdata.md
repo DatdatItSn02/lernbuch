@@ -58,6 +58,16 @@ Cuối cùng bật deploy: cùng trang đó, tab **Variables** → New repositor
 
 Mỗi lần deploy, log của job deploy (và nhánh `ci-results`) ghi thêm: số nhịp 10 phút qua trước khi deploy, dung lượng thư mục app, cả thư mục nhà và database sau khi dọn bản cũ. Gói Free có 1 GB tính chung file, mail và database.
 
+## Bật, tắt đăng nhập của website
+
+Từ G3 tuần 2, bật hay tắt đăng nhập bằng một nút ở trang quản trị, không cần sửa `XEM_THU` rồi deploy lại.
+
+1. Đăng nhập trang quản trị bằng tài khoản Quản trị cao nhất (chỉ vai trò này thấy trang).
+2. Mở Hệ thống → Đăng nhập của website, bấm "Tắt đăng nhập" hoặc "Bật đăng nhập", xác nhận.
+3. Tắt đăng nhập: khách vào thẳng chế độ xem thử, không cần tài khoản. Bật lại: người học phải đăng nhập như thường.
+
+Trạng thái lưu trong database (bảng `settings`, dòng `he_thong.dang_nhap`), có nhật ký ai đổi lúc nào. Chưa bấm lần nào thì web theo `XEM_THU` trong `.env` như trước; bấm rồi thì nút thắng, `XEM_THU` không còn tác dụng.
+
 ## 5. Hộp thư gửi email (cho G1)
 
 Web gửi email xác minh tài khoản và quên mật khẩu qua máy chủ thư của alwaysdata. Gói Free chưa có tên miền riêng nên không thêm được địa chỉ mới; mỗi tài khoản có sẵn một hộp thư `lernbuch@alwaysdata.net` (Emails → Addresses, dòng `lernbuch` dưới mục alwaysdata.net). Web gửi từ hộp thư này:
