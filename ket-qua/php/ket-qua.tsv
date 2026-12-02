@@ -444,6 +444,12 @@ dat	pest	-	tests/Feature/BanDichMayChuTest.php	trang chủ, đăng nhập, đăn
 dat	pest	-	tests/Feature/BanDichMayChuTest.php	trang chủ, đăng nhập, đăng ký, quên mật khẩu hiện tiếng Anh khi chọn tiếng Anh; có nút đổi tiếng with data set "('/quen-mat-khau', 'Send reset link')"
 dat	pest	-	tests/Feature/BanDichMayChuTest.php	trang chủ vẫn ghi "Bản <tên bản>" ở mọi tiếng (bước deploy dò chữ này)
 dat	pest	-	tests/Feature/BanDichMayChuTest.php	đăng nhập sai bằng tiếng Anh: thông báo lỗi tiếng Anh
+dat	pest	-	tests/Feature/BanDichQuanTriTest.php	trang cần content.edit: biên tập viên xem được, nhân viên hỗ trợ và người học thì 403
+dat	pest	-	tests/Feature/BanDichQuanTriTest.php	lọc theo trạng thái, theo loại; tìm theo chuỗi gốc và bản dịch
+dat	pest	-	tests/Feature/BanDichQuanTriTest.php	sửa: đổi chữ thì thành người sửa và đã duyệt, ghi nhật ký; không đổi chữ thì giữ nguyên; chuỗi gốc không sửa được
+dat	pest	-	tests/Feature/BanDichQuanTriTest.php	duyệt từng dòng và hàng loạt: không đổi chữ, không đổi nguồn; dòng đã duyệt không có nút Duyệt
+dat	pest	-	tests/Feature/BanDichQuanTriTest.php	xoá là xoá thật, có nhật ký; chuỗi đó lại thành cần dịch
+dat	pest	-	tests/Feature/BanDichQuanTriTest.php	tạo tay: khoá tính từ chuỗi gốc, người tạo là người duyệt; trùng khoá (kể cả khác khoảng trắng hai đầu) thì báo lỗi ở ô chuỗi gốc
 dat	pest	-	tests/Feature/BaoLoiQuanTriTest.php	thiếu reports.handle thì 403; content_editor và admin vào được
 dat	pest	-	tests/Feature/BaoLoiQuanTriTest.php	bảng mặc định chỉ hiện báo lỗi đang mở và đã nhận
 dat	pest	-	tests/Feature/BaoLoiQuanTriTest.php	Nhận, Đã sửa, Mở lại, Từ chối: đúng trạng thái, người nhận, giờ xử lý, nhật ký
@@ -594,6 +600,7 @@ dat	pest	-	tests/Feature/KhoBanDichTest.php	dich: đã duyệt ok, chưa duyệt
 dat	pest	-	tests/Feature/KiemTraChatLuongTest.php	mỗi mã đúng số; mẫu tối đa 10 dòng, có liên kết sửa khi loại đó có trang sửa
 dat	pest	-	tests/Feature/KiemTraChatLuongTest.php	sửa cho hết lỗi thì số về 0
 dat	pest	-	tests/Feature/KiemTraChatLuongTest.php	trang cần content.edit: biên tập viên xem được, người học và nhân viên không có quyền thì 403
+dat	pest	-	tests/Feature/KiemTraChatLuongTest.php	bản dịch: đếm chuỗi chưa dịch (nhớ 10 phút) và bản máy chưa duyệt, mẫu nối tới trang sửa
 dat	pest	-	tests/Feature/LienHeQuanTriTest.php	thiếu tickets.handle thì 403; support và admin vào được
 dat	pest	-	tests/Feature/LienHeQuanTriTest.php	Trả lời: ghi tin của nhân viên, chờ người học, gửi đúng một thư tới đúng địa chỉ, người học thấy câu trả lời
 dat	pest	-	tests/Feature/LienHeQuanTriTest.php	Trả lời rỗng báo lỗi ở ô; Đã xong, Đóng, Mở lại đổi trạng thái và ghi nhật ký
