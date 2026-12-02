@@ -151,7 +151,7 @@ Mẫu lệnh: `app/Console/Commands/DichMay.php`. Mẫu workflow: `dich-may.yml`
 - [x] **T8. `web-checks.sh`, test trình duyệt** (1.10): `hoc.spec.ts` thêm khẳng định nút của một thẻ mới ghi "2 ngày" (Tốt) và "8 ngày" (Dễ); `quan-tri.spec.ts` thấy "FSRS-6" ở Cài đặt học.
 - [x] **T9. Tài liệu.**
 - [x] **Đẩy đợt 2**, thông điệp có `[anh]`. CI xanh rồi chạy bộ dò Impeccable và `nightly` như tuần 3.
-- [ ] **T10. Diễn tập** (cần việc A đã ở `main`): `gh workflow run dien-tap.yml --ref work/g3-tuan4 -f lenh="app:chuyen-fsrs --ghi;app:chuyen-fsrs --ghi"`. Đọc báo cáo ở nhánh `ci-results`: lần một chuyển đủ số thẻ và các số trước, sau bằng nhau; lần hai chuyển 0; các trang trả 200. Chép các số đó vào báo cáo cuối tuần.
+- [x] **T10. Diễn tập** (cần việc A đã ở `main`): `gh workflow run dien-tap.yml --ref work/g3-tuan4 -f lenh="app:chuyen-fsrs --ghi;app:chuyen-fsrs --ghi"`. Đọc báo cáo ở nhánh `ci-results`: lần một chuyển đủ số thẻ và các số trước, sau bằng nhau; lần hai chuyển 0; các trang trả 200. Chép các số đó vào báo cáo cuối tuần.
 
 ## 3. Tự kiểm tuần 4 và file test
 
@@ -191,3 +191,4 @@ Mỗi quyết định tự chọn ngoài file này ghi một dòng ở đây: ng
 - 03/12 (Opus): `capNhatTuMayChu` bỏ khoá `fsrs` của thẻ trong gói khi máy chủ trả kết quả không có `fsrs` (lịch đã tắt), để app không tính theo FSRS sau khi tắt.
 - 03/12 (Opus): lệnh `app:chuyen-fsrs` ghi nhật ký thẳng vào `audit_logs` với `actor_id` null như `app:dich-may`; thời gian in theo giờ Việt Nam.
 - 03/12 (Opus): đợt 2 (`d7bdb64`): CI php và web đạt, `nightly` đạt trên 5 database, Impeccable 0 lỗi trên 167 trang. T10 chờ đưa lên `main` (GitHub chỉ chạy tay workflow đã có ở nhánh mặc định).
+- 03/12 (Opus): diễn tập và tuần 4 lên `main` (`ebd12a3`, người dùng đồng ý). Diễn tập trên bản sao (4,2 MB nén, nạp 4,9 giây): chuyển 48 thẻ của 4 người, 8 số trước, sau bằng nhau, chạy lại chuyển 0; chỉ `audit_logs` (+2) và `settings` (+1) đổi; 6 trang 200; database thử 47,8 MB. Chạy thử trên web thật: 48 thẻ (mức 1: 12, mức 2: 36) của 4 người. FSRS chưa bật, chờ người dùng.
