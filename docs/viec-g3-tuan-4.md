@@ -192,3 +192,4 @@ Mỗi quyết định tự chọn ngoài file này ghi một dòng ở đây: ng
 - 03/12 (Opus): lệnh `app:chuyen-fsrs` ghi nhật ký thẳng vào `audit_logs` với `actor_id` null như `app:dich-may`; thời gian in theo giờ Việt Nam.
 - 03/12 (Opus): đợt 2 (`d7bdb64`): CI php và web đạt, `nightly` đạt trên 5 database, Impeccable 0 lỗi trên 167 trang. T10 chờ đưa lên `main` (GitHub chỉ chạy tay workflow đã có ở nhánh mặc định).
 - 03/12 (Opus): diễn tập và tuần 4 lên `main` (`ebd12a3`, người dùng đồng ý). Diễn tập trên bản sao (4,2 MB nén, nạp 4,9 giây): chuyển 48 thẻ của 4 người, 8 số trước, sau bằng nhau, chạy lại chuyển 0; chỉ `audit_logs` (+2) và `settings` (+1) đổi; 6 trang 200; database thử 47,8 MB. Chạy thử trên web thật: 48 thẻ (mức 1: 12, mức 2: 36) của 4 người. FSRS chưa bật, chờ người dùng.
+- 03/12 (Opus): người dùng đồng ý; `chuyen-fsrs` chế độ `ghi` trên web thật: chuyển 48 thẻ của 4 người, 8 số trước, sau bằng nhau. FSRS-6 bật từ 03/12/2026 06:30 (giờ Việt Nam).
