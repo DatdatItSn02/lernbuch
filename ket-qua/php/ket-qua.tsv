@@ -419,6 +419,18 @@ dat	pest	-	tests/Feature/BaiTapPhienNganTest.php	empty_chapters: chương có b�
 dat	pest	-	tests/Feature/BanDichFilamentTest.php	mọi khoá dịch của Filament có tiếng Việt (của gói hoặc lang/vendor), trang quản trị không hiện mã khoá
 dat	pest	-	tests/Feature/BanDichFilamentTest.php	khoá không có thì cách kiểm báo thiếu (không lẫn với khoá có thật)
 dat	pest	-	tests/Feature/BanDichFilamentTest.php	trang quản trị không còn mã khoá dịch nào trong HTML
+dat	pest	-	tests/Feature/BanDichMayChuTest.php	lang/en có đủ năm file, cùng khoá và cùng tham số với lang/vi with data set "('api')"
+dat	pest	-	tests/Feature/BanDichMayChuTest.php	lang/en có đủ năm file, cùng khoá và cùng tham số với lang/vi with data set "('auth')"
+dat	pest	-	tests/Feature/BanDichMayChuTest.php	lang/en có đủ năm file, cùng khoá và cùng tham số với lang/vi with data set "('passwords')"
+dat	pest	-	tests/Feature/BanDichMayChuTest.php	lang/en có đủ năm file, cùng khoá và cùng tham số với lang/vi with data set "('thu')"
+dat	pest	-	tests/Feature/BanDichMayChuTest.php	lang/en có đủ năm file, cùng khoá và cùng tham số với lang/vi with data set "('validation')"
+dat	pest	-	tests/Feature/BanDichMayChuTest.php	mọi chuỗi __() của trang tài khoản, trang chủ và app/Actions có bản tiếng Anh, cùng tham số
+dat	pest	-	tests/Feature/BanDichMayChuTest.php	trang chủ, đăng nhập, đăng ký, quên mật khẩu hiện tiếng Anh khi chọn tiếng Anh; có nút đổi tiếng with data set "('/', 'Learn German from A1 to B2')"
+dat	pest	-	tests/Feature/BanDichMayChuTest.php	trang chủ, đăng nhập, đăng ký, quên mật khẩu hiện tiếng Anh khi chọn tiếng Anh; có nút đổi tiếng with data set "('/dang-nhap', 'Keep me signed in on this device')"
+dat	pest	-	tests/Feature/BanDichMayChuTest.php	trang chủ, đăng nhập, đăng ký, quên mật khẩu hiện tiếng Anh khi chọn tiếng Anh; có nút đổi tiếng with data set "('/dang-ky', 'Create an account')"
+dat	pest	-	tests/Feature/BanDichMayChuTest.php	trang chủ, đăng nhập, đăng ký, quên mật khẩu hiện tiếng Anh khi chọn tiếng Anh; có nút đổi tiếng with data set "('/quen-mat-khau', 'Send reset link')"
+dat	pest	-	tests/Feature/BanDichMayChuTest.php	trang chủ vẫn ghi "Bản <tên bản>" ở mọi tiếng (bước deploy dò chữ này)
+dat	pest	-	tests/Feature/BanDichMayChuTest.php	đăng nhập sai bằng tiếng Anh: thông báo lỗi tiếng Anh
 dat	pest	-	tests/Feature/BaoLoiQuanTriTest.php	thiếu reports.handle thì 403; content_editor và admin vào được
 dat	pest	-	tests/Feature/BaoLoiQuanTriTest.php	bảng mặc định chỉ hiện báo lỗi đang mở và đã nhận
 dat	pest	-	tests/Feature/BaoLoiQuanTriTest.php	Nhận, Đã sửa, Mở lại, Từ chối: đúng trạng thái, người nhận, giờ xử lý, nhật ký
@@ -463,6 +475,17 @@ dat	pest	-	tests/Feature/CreateAdminCommandTest.php	tạo tài khoản quản tr
 dat	pest	-	tests/Feature/CreateAdminCommandTest.php	đã nạp seed.sql thì gán đúng vai trò có sẵn, không tạo vai trò trùng
 dat	pest	-	tests/Feature/CreateAdminCommandTest.php	từ chối email đã có, kể cả khác hoa thường
 dat	pest	-	tests/Feature/CreateAdminCommandTest.php	từ chối mật khẩu ngắn hơn 12 ký tự
+dat	pest	-	tests/Feature/DangNhapWebsiteTest.php	chưa có dòng trong settings: theo XEM_THU, cả hai giá trị
+dat	pest	-	tests/Feature/DangNhapWebsiteTest.php	có dòng: dòng thắng cấu hình cả hai chiều
+dat	pest	-	tests/Feature/DangNhapWebsiteTest.php	giá trị lạ trong dòng thì theo cấu hình with data set "dataset "chuỗi""
+dat	pest	-	tests/Feature/DangNhapWebsiteTest.php	giá trị lạ trong dòng thì theo cấu hình with data set "dataset "số""
+dat	pest	-	tests/Feature/DangNhapWebsiteTest.php	giá trị lạ trong dòng thì theo cấu hình with data set "dataset "null""
+dat	pest	-	tests/Feature/DangNhapWebsiteTest.php	giá trị lạ trong dòng thì theo cấu hình with data set "dataset "mảng""
+dat	pest	-	tests/Feature/DangNhapWebsiteTest.php	quản trị cao nhất: mở được trang, thấy mục trong thanh điều hướng và trạng thái theo cấu hình ban đầu
+dat	pest	-	tests/Feature/DangNhapWebsiteTest.php	vai trò khác (kể cả admin có settings.manage) và người học: 403, không thấy mục
+dat	pest	-	tests/Feature/DangNhapWebsiteTest.php	bấm nút: đổi trạng thái, dòng settings có người sửa, nhật ký có trước và sau; bấm lần nữa đổi lại
+dat	pest	-	tests/Feature/DangNhapWebsiteTest.php	lưu bằng người không phải quản trị cao nhất: ném lỗi, không ghi gì; lưu cùng giá trị thì không ghi nhật ký
+dat	pest	-	tests/Feature/DangNhapWebsiteTest.php	đăng nhập của website đang tắt: trang đăng nhập quản trị vẫn mở; quản trị cao nhất vẫn bật lại được
 dat	pest	-	tests/Feature/DienGoiLenhTest.php	chạy thử: in số sẽ điền, đã có, không có trong database; không ghi gì vào bảng nào
 dat	pest	-	tests/Feature/DienGoiLenhTest.php	--ghi: điền đúng ô trống, ghi nhật ký; chạy lại lần hai điền 0 dòng; cột khác và tiến độ người học không đổi
 dat	pest	-	tests/Feature/DienGoiLenhTest.php	không đè chỗ người biên tập đã sửa: bài đã có tên Việt giữ nguyên cả vai trò, bộ đã có cỡ phiên giữ nguyên
@@ -558,10 +581,20 @@ dat	pest	-	tests/Feature/MauQuanTriTest.php	chữ màu (bậc 600 trên nền tr
 dat	pest	-	tests/Feature/MauQuanTriTest.php	chữ màu (bậc 600 trên nền trắng, bậc 400 trên nền tối slate-900, slate-800) đạt 4.5:1; bậc sáng dần đều with data set "('info')"
 dat	pest	-	tests/Feature/MauQuanTriTest.php	primary bậc 600 đúng mực tím của app; bảng Filament tự sinh từ mã màu thì nút ở giao diện tối dưới 4.5:1 (lý do phải đổi)
 dat	pest	-	tests/Feature/NgonNguTest.php	trang app học đặt <html lang> theo ngôn ngữ giao diện và có mã CSRF cho nút đăng xuất
-dat	pest	-	tests/Feature/NgonNguTest.php	chọn ngôn ngữ chưa có bản dịch (tiếng Anh khi G1 chỉ có tiếng Việt): trang, API và email đều tiếng Việt
-dat	pest	-	tests/Feature/NgonNguTest.php	ngôn ngữ đã bật nhưng còn thiếu bản dịch: chữ thiếu hiện tiếng Việt, không bao giờ hiện mã khoá
+dat	pest	-	tests/Feature/NgonNguTest.php	chọn ngôn ngữ chưa có bản dịch (vd tiếng Trung): trang, API và email theo tiếng mặc định
+dat	pest	-	tests/Feature/NgonNguTest.php	tiếng Anh: trang, API, email bằng tiếng Anh; chữ còn thiếu bản dịch hiện tiếng Việt, không bao giờ hiện mã khoá
 dat	pest	-	tests/Feature/NgonNguTest.php	bài ngữ pháp và bộ bài tập có ngôn ngữ giải thích, mặc định tiếng Việt; cùng slug được có bản giải thích khác
-dat	pest	-	tests/Feature/NgonNguTest.php	thông báo AI và chấm phát âm ở ngôn ngữ thiếu bản dịch: hiện tiếng Việt, không hiện mã khoá
+dat	pest	-	tests/Feature/NgonNguTest.php	thông báo AI và chấm phát âm bằng tiếng Anh: có đủ bản dịch, không hiện mã khoá
+dat	pest	-	tests/Feature/NgonNguTest.php	mặc định ghi trong config/app.php là tiếng Anh; test chạy với NGON_NGU_MAC_DINH=vi
+dat	pest	-	tests/Feature/NgonNguTest.php	khách chưa chọn: tiếng Anh dù trình duyệt để tiếng Việt hay tiếng Đức; ghi cookie ngon_ngu không mã hoá with data set "('vi-VN,vi;q=0.9')"
+dat	pest	-	tests/Feature/NgonNguTest.php	khách chưa chọn: tiếng Anh dù trình duyệt để tiếng Việt hay tiếng Đức; ghi cookie ngon_ngu không mã hoá with data set "('de-DE,de;q=0.9')"
+dat	pest	-	tests/Feature/NgonNguTest.php	khách có cookie: theo cookie, không ghi lại cookie; cookie lạ bị bỏ qua và ghi lại tiếng mặc định
+dat	pest	-	tests/Feature/NgonNguTest.php	người đã đăng nhập: theo tiếng của tài khoản, cookie không thắng; cookie được ghi lại cho khớp
+dat	pest	-	tests/Feature/NgonNguTest.php	trang quản trị luôn tiếng Việt, kể cả nhân viên chọn tiếng Anh; không ghi cookie
+dat	pest	-	tests/Feature/NgonNguTest.php	PUT /toi/ho-so đổi tiếng: người thật lưu vào tài khoản và có cookie; mã lạ 422
+hong	pest	-	tests/Feature/NgonNguTest.php	khách xem thử đổi tiếng: không đổi tài khoản khách dùng chung, chỉ ghi cookie; lần sau theo cookie
+dat	pest	-	tests/Feature/NgonNguTest.php	POST /ngon-ngu: khách thì ghi cookie rồi quay lại trang trước; người thật lưu vào tài khoản; mã lạ 422
+dat	pest	-	tests/Feature/NgonNguTest.php	đăng ký khi đang dùng tiếng Anh: tài khoản mới có ui_locale = en, thư xác minh bằng tiếng Anh
 dat	pest	-	tests/Feature/NguPhapDaDocTest.php	đánh dấu, đánh dấu lần hai giữ read_at cũ, bỏ đánh dấu
 dat	pest	-	tests/Feature/NguPhapDaDocTest.php	người A không thấy dấu của người B
 dat	pest	-	tests/Feature/NguPhapDaDocTest.php	bài không có, bài nháp: 404; read không phải boolean: 422
@@ -800,8 +833,11 @@ dat	pest	-	tests/Feature/TraTuApiTest.php	lịch sử tra sai dữ liệu thì 4
 dat	pest	-	tests/Feature/TraTuApiTest.php	xoá lịch sử: chỉ mục của mình; mục của người khác thì 404 và vẫn còn (mục tự kiểm 8)
 dat	pest	-	tests/Feature/TroGiupTest.php	database mới có faq.vi với 12 câu; API trả đủ
 dat	pest	-	tests/Feature/TroGiupTest.php	nạp lại không nhân đôi, không ghi đè bản đã sửa
-dat	pest	-	tests/Feature/TroGiupTest.php	ngôn ngữ giao diện khác lùi về faq.vi; trang nháp thì 404
+dat	pest	-	tests/Feature/TroGiupTest.php	ngôn ngữ giao diện chưa có bản câu hỏi riêng thì lùi về faq.vi; trang nháp thì 404
 dat	pest	-	tests/Feature/TroGiupTest.php	thiếu content.edit thì 403; content_editor sửa được, có nhật ký số câu
+dat	pest	-	tests/Feature/TroGiupTest.php	database mới có faq.en với 12 câu tiếng Anh; người học chọn tiếng Anh nhận bản này
+dat	pest	-	tests/Feature/TroGiupTest.php	nạp lại hai lần không nhân đôi faq.en; faq.vi đã sửa không bị đè; faq.en đã xoá thì nạp lại
+dat	pest	-	tests/Feature/TroGiupTest.php	quản trị chọn bản tiếng Anh, sửa, lưu: chỉ faq.en đổi, nhật ký ghi bản tiếng; bản tiếng lạ bị từ chối
 dat	pest	-	tests/Feature/TroGiupTest.php	lưu 0 câu hoặc 41 câu báo lỗi, không đổi gì with data set "(0)"
 dat	pest	-	tests/Feature/TroGiupTest.php	lưu 0 câu hoặc 41 câu báo lỗi, không đổi gì with data set "(41)"
 dat	pest	-	tests/Feature/TroGiupTest.php	lớp xử lý từ chối câu rỗng và câu quá dài
