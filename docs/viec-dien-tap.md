@@ -25,11 +25,11 @@ Khi lên gói trả tiền (cần trước khi bán, vì gói Free không gắn 
 
 ## 3. Việc
 
-- [ ] **T1. `.github/scripts/env-production.py --dien-tap`.** In `.env` cho bản diễn tập theo mục 2: `DB_DATABASE=lernbuch_staging`, `DB_USERNAME=lernbuch_staging`, `DB_PASSWORD` lấy từ biến `STAGING_DB_PASSWORD`; không có dòng `GEMINI_API_KEY`, `AZURE_*`, `MAIL_PASSWORD`. Thiếu `STAGING_DB_PASSWORD` thì báo lỗi, mã 1. Test trong `test_env_production.py`.
-- [ ] **T2. `app:sao-luu --ra=<file>`.** Ghi bản sao lưu ra đúng file đó, **không** tính vào 7 bản đang giữ và không xoá bản nào. Không có `--ra` thì như cũ. Test: file ra đúng chỗ, số bản trong `storage/app/sao-luu` không đổi.
-- [ ] **T3. `app:dem-bang {--json=}`.** Mỗi bảng của database đang nối một dòng `tên bảng, số dòng` (đếm thật bằng `COUNT(*)`), xếp theo tên; `--json` ghi `{bang: so}`. Chỉ đọc.
-- [ ] **T4. `app:thu-trang {--json=}`.** Gọi các trang sau **bên trong PHP** (qua HTTP kernel, như `deploy/remote-check.sh`), với tư cách khách: `/up`, `/`, `/app`, `/api/v1/chu-de`, `/api/v1/ngu-phap`, `/api/v1/bai-tap`. In mã HTTP và thời gian từng trang. Có trang trả từ 500 trở lên thì mã thoát 1. Chỉ gọi `GET`.
-- [ ] **T5. `deploy/remote-dien-tap.sh <tên-bản> [lệnh...]`.** Chạy trên alwaysdata, thư mục làm việc `~/lernbuch-thu`:
+- [x] **T1. `.github/scripts/env-production.py --dien-tap`.** In `.env` cho bản diễn tập theo mục 2: `DB_DATABASE=lernbuch_staging`, `DB_USERNAME=lernbuch_staging`, `DB_PASSWORD` lấy từ biến `STAGING_DB_PASSWORD`; không có dòng `GEMINI_API_KEY`, `AZURE_*`, `MAIL_PASSWORD`. Thiếu `STAGING_DB_PASSWORD` thì báo lỗi, mã 1. Test trong `test_env_production.py`.
+- [x] **T2. `app:sao-luu --ra=<file>`.** Ghi bản sao lưu ra đúng file đó, **không** tính vào 7 bản đang giữ và không xoá bản nào. Không có `--ra` thì như cũ. Test: file ra đúng chỗ, số bản trong `storage/app/sao-luu` không đổi.
+- [x] **T3. `app:dem-bang {--json=}`.** Mỗi bảng của database đang nối một dòng `tên bảng, số dòng` (đếm thật bằng `COUNT(*)`), xếp theo tên; `--json` ghi `{bang: so}`. Chỉ đọc.
+- [x] **T4. `app:thu-trang {--json=}`.** Gọi các trang sau **bên trong PHP** (qua HTTP kernel, như `deploy/remote-check.sh`), với tư cách khách: `/up`, `/`, `/app`, `/api/v1/chu-de`, `/api/v1/ngu-phap`, `/api/v1/bai-tap`. In mã HTTP và thời gian từng trang. Có trang trả từ 500 trở lên thì mã thoát 1. Chỉ gọi `GET`.
+- [x] **T5. `deploy/remote-dien-tap.sh <tên-bản> [lệnh...]`.** Chạy trên alwaysdata, thư mục làm việc `~/lernbuch-thu`:
   1. Giải nén `~/lernbuch/incoming/<tên-bản>.tgz` vào `~/lernbuch-thu/ban` (xoá bản diễn tập cũ nếu còn), tạo `storage` riêng bên trong, đặt `.env` từ `<tên-bản>.dien-tap.env`, chép `APP_KEY` từ `~/lernbuch/shared/.env`.
   2. Kiểm chốt ở mục 2.
   3. `php ~/lernbuch/current/artisan app:sao-luu --ra=~/lernbuch-thu/goc.sql.gz -n` (đọc database thật, không ghi gì vào nó).
@@ -40,9 +40,9 @@ Khi lên gói trả tiền (cần trước khi bán, vì gói Free không gắn 
   8. In báo cáo: migration đã chạy và thời gian; bảng nào đổi số dòng (trước, sau); kết quả từng lệnh; mã HTTP từng trang; dung lượng database thử.
   9. Xoá `~/lernbuch-thu/ban`, `goc.sql.gz` và hai file trong `incoming` (kể cả khi bước trước lỗi: dùng `trap`).
   Mã thoát khác 0 khi: chốt sai, migration lỗi, một lệnh lỗi, có trang trả từ 500.
-- [ ] **T6. `.github/workflows/dien-tap.yml`.** `workflow_dispatch`, ô `lenh` (không bắt buộc; nhiều lệnh cách nhau bằng dấu `;`), nhánh do người bấm chọn. `concurrency: deploy-production` (không chạy cùng lúc với deploy). Các bước đóng gói và nạp khoá SSH chép từ job `deploy` của `ci.yml`, rồi gọi `remote-dien-tap.sh`; kết quả ghi vào nhánh `ci-results` bằng `report.sh dien-tap`. Secret dùng: `ALWAYSDATA_SSH_KEY`, `STAGING_DB_PASSWORD`. Chưa có `STAGING_DB_PASSWORD` thì dừng ở bước đầu với câu "Chưa có secret STAGING_DB_PASSWORD: xem docs/viec-cua-nguoi-dung.md, việc 8".
-- [ ] **T7. Test của script.** Thêm vào `deploy/test_remote.py` (cùng cách dựng thư mục giả đang có): chốt sai tên database thì dừng và không gọi `db:wipe`; chạy xong `current` và `shared` không đổi một byte; lệnh không khớp mẫu bị từ chối; lỗi giữa chừng vẫn xoá `ban`; migration lỗi thì mã thoát khác 0.
-- [ ] **T8. Tài liệu.** `docs/huong-dan-alwaysdata.md`: mục "Diễn tập trước khi deploy" (khi nào chạy, đọc báo cáo thế nào). `docs/huong-dan-lam-viec.md`: thêm vào luật làm việc "tuần nào có migration đổi dữ liệu người học thì chạy `dien-tap` trên nhánh và đọc báo cáo trước khi hỏi người dùng đưa lên `main`".
+- [x] **T6. `.github/workflows/dien-tap.yml`.** `workflow_dispatch`, ô `lenh` (không bắt buộc; nhiều lệnh cách nhau bằng dấu `;`), nhánh do người bấm chọn. `concurrency: deploy-production` (không chạy cùng lúc với deploy). Các bước đóng gói và nạp khoá SSH chép từ job `deploy` của `ci.yml`, rồi gọi `remote-dien-tap.sh`; kết quả ghi vào nhánh `ci-results` bằng `report.sh dien-tap`. Secret dùng: `ALWAYSDATA_SSH_KEY`, `STAGING_DB_PASSWORD`. Chưa có `STAGING_DB_PASSWORD` thì dừng ở bước đầu với câu "Chưa có secret STAGING_DB_PASSWORD: xem docs/viec-cua-nguoi-dung.md, việc 8".
+- [x] **T7. Test của script.** Thêm vào `deploy/test_remote.py` (cùng cách dựng thư mục giả đang có): chốt sai tên database thì dừng và không gọi `db:wipe`; chạy xong `current` và `shared` không đổi một byte; lệnh không khớp mẫu bị từ chối; lỗi giữa chừng vẫn xoá `ban`; migration lỗi thì mã thoát khác 0.
+- [x] **T8. Tài liệu.** `docs/huong-dan-alwaysdata.md`: mục "Diễn tập trước khi deploy" (khi nào chạy, đọc báo cáo thế nào). `docs/huong-dan-lam-viec.md`: thêm vào luật làm việc "tuần nào có migration đổi dữ liệu người học thì chạy `dien-tap` trên nhánh và đọc báo cáo trước khi hỏi người dùng đưa lên `main`".
 - [ ] **T9. Chạy thật một lần**, sau khi T1 đến T8 đã lên `main` (GitHub chỉ cho chạy tay workflow đã có ở nhánh mặc định, và bước sao lưu gọi `app:sao-luu --ra` của bản đang chạy trên web thật): `gh workflow run dien-tap.yml --ref main`. Báo lỗi đăng nhập database thì dừng, báo người dùng kiểm lại tên database, tên người dùng và secret (không đoán, không thử mật khẩu). Đạt khi báo cáo có đủ các phần ở bước 8 của T5 và web thật vẫn `/up` 200, bản đang chạy không đổi.
 
 ## 4. Xong khi
@@ -54,3 +54,8 @@ Khi lên gói trả tiền (cần trước khi bán, vì gói Free không gắn 
 
 - 02/12 (Fable): giữ tên `lernbuch_staging` và `STAGING_DB_PASSWORD` như đã dặn người dùng, để người dùng không phải đổi gì nếu đã tạo.
 - 02/12 (Fable): bản sao lấy bằng `app:sao-luu` (đã dùng thật mỗi lần deploy) thay vì gọi `mysqldump` riêng, để không có thêm chỗ cầm mật khẩu database thật.
+- 03/12 (Opus): thêm lệnh `app:nap-sao-luu` cho bước nạp (bước 4 của T5): nạp bằng `mariadb`/`mysql` với mật khẩu qua file tạm 0600 như `app:sao-luu`, để script bash không phải đọc mật khẩu trong `.env`. Lệnh tự từ chối khi `APP_ENV=production` hoặc database là `lernbuch_app`.
+- 03/12 (Opus): `app:dem-bang --so-voi=<file>` in bảng đổi số dòng, để script không phải tự so hai file JSON. `app:thu-trang --trang=` chỉ để test ca trang lỗi.
+- 03/12 (Opus): chốt ở T5 kiểm thêm tên database do chính app của bản thử đọc ra (sau khi bỏ `bootstrap/cache/config.php` nếu gói có), không chỉ dòng trong `.env`.
+- 03/12 (Opus): lệnh hỏng thì bỏ các lệnh sau nhưng vẫn đếm bảng và gọi trang, để báo cáo đủ; migration hỏng thì bỏ mọi lệnh.
+

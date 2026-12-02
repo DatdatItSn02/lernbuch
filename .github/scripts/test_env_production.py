@@ -55,5 +55,41 @@ class EnvProductionTest(unittest.TestCase):
         self.assertEqual(env_production.render(mau, {}), 'AZURE_SPEECH_KEY=\nAZURE_SPEECH_REGION=\n')
 
 
+class DienTapTest(unittest.TestCase):
+    def mau(self):
+        return (HERE.parents[1] / '.env.production.example').read_text(encoding='utf-8')
+
+    def test_dien_tap_dung_database_thu_va_khong_co_khoa(self):
+        env = {'STAGING_DB_PASSWORD': "s#t$g'1", 'DB_PASSWORD': 'Mk-That-9', 'MAIL_PASSWORD': 'Mk-Mail-9', 'GEMINI_API_KEY': 'Mk-Gem-9',
+               'AZURE_SPEECH_KEY': 'Mk-Az-9', 'AZURE_SPEECH_REGION': 'Mk-Vung-9'}
+        out = env_production.render_dien_tap(self.mau(), env)
+        dong = dict(d.split('=', 1) for d in out.splitlines() if '=' in d and not d.startswith('#'))
+        self.assertEqual(dong['DB_DATABASE'], 'lernbuch_staging')
+        self.assertEqual(dong['DB_USERNAME'], 'lernbuch_staging')
+        self.assertEqual(dong['DB_PASSWORD'], '"s#t\\$g\'1"')
+        self.assertEqual(dong['APP_KEY'], '')
+        for k, v in {'APP_ENV': 'staging', 'AI_DRIVER': 'fake', 'PRON_DRIVER': 'fake', 'MAIL_MAILER': 'log',
+                     'QUEUE_CONNECTION': 'sync', 'SESSION_DRIVER': 'array', 'CACHE_STORE': 'array'}.items():
+            self.assertEqual(dong[k], v, k)
+        for k in ('GEMINI_API_KEY', 'AZURE_SPEECH_KEY', 'AZURE_SPEECH_REGION', 'MAIL_PASSWORD'):
+            self.assertNotIn(k, dong)
+        for bi_mat in ('Mk-That-9', 'Mk-Mail-9', 'Mk-Gem-9', 'Mk-Az-9', 'Mk-Vung-9', '__'):
+            self.assertNotIn(bi_mat, out)
+
+    def test_dien_tap_thieu_mat_khau_thi_loi(self):
+        with self.assertRaises(ValueError) as e:
+            env_production.render_dien_tap(self.mau(), {'DB_PASSWORD': 'THAT'})
+        self.assertIn('STAGING_DB_PASSWORD', str(e.exception))
+
+    def test_dien_tap_chay_lenh_thieu_mat_khau_ma_1(self):
+        import subprocess
+        import os
+        env = {k: v for k, v in os.environ.items() if k != 'STAGING_DB_PASSWORD'}
+        r = subprocess.run(['python3', str(HERE / 'env-production.py'), '--dien-tap'], env=env, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 1)
+        self.assertEqual(r.stdout, '')
+        self.assertIn('STAGING_DB_PASSWORD', r.stderr)
+
+
 if __name__ == '__main__':
     unittest.main()

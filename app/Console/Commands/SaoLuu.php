@@ -16,7 +16,8 @@ class SaoLuu extends Command
     protected $signature = 'app:sao-luu
         {--neu-co-migration : Chỉ sao lưu khi còn migration chưa chạy}
         {--ten= : Phần cuối tên file (vd tên bản deploy)}
-        {--giu=7 : Số bản mới nhất được giữ}';
+        {--giu=7 : Số bản mới nhất được giữ}
+        {--ra= : Ghi bản sao lưu ra đúng file này (đuôi .sql.gz); không tính vào các bản đang giữ, không xoá bản nào}';
 
     protected $description = 'Sao lưu database (mariadb-dump hoặc mysqldump, nén gzip), giữ một số bản mới nhất';
 
@@ -52,7 +53,15 @@ class SaoLuu extends Command
             return self::FAILURE;
         }
 
-        $thuMuc = self::thuMuc();
+        $raFile = trim((string) $this->option('ra'));
+
+        if ($raFile !== '' && ! str_ends_with($raFile, '.sql.gz')) {
+            $this->error('✘ --ra phải là file có đuôi .sql.gz');
+
+            return self::FAILURE;
+        }
+
+        $thuMuc = $raFile !== '' ? dirname($raFile) : self::thuMuc();
 
         if (! is_dir($thuMuc) && ! mkdir($thuMuc, 0700, true) && ! is_dir($thuMuc)) {
             $this->error('✘ Không tạo được thư mục sao lưu');
@@ -60,10 +69,15 @@ class SaoLuu extends Command
             return self::FAILURE;
         }
 
-        $ten = trim((string) preg_replace('/[^A-Za-z0-9._-]+/', '-', (string) $this->option('ten')), '-.');
-        $goc = $thuMuc.'/'.now()->format('YmdHis').'-'.($ten !== '' ? mb_substr($ten, 0, 80) : 'tay');
-        $sql = $goc.'.sql';
-        $gz = $goc.'.sql.gz';
+        if ($raFile !== '') {
+            $gz = $raFile;
+            $sql = substr($raFile, 0, -3);
+        } else {
+            $ten = trim((string) preg_replace('/[^A-Za-z0-9._-]+/', '-', (string) $this->option('ten')), '-.');
+            $goc = $thuMuc.'/'.now()->format('YmdHis').'-'.($ten !== '' ? mb_substr($ten, 0, 80) : 'tay');
+            $sql = $goc.'.sql';
+            $gz = $goc.'.sql.gz';
+        }
         $tam = self::fileMatKhau($cauHinh);
 
         try {
@@ -100,6 +114,13 @@ class SaoLuu extends Command
         }
 
         @unlink($sql);
+
+        if ($raFile !== '') {
+            $this->info(sprintf('Đã sao lưu ra %s (%.1f MB)', basename($gz), (int) filesize($gz) / 1048576));
+
+            return self::SUCCESS;
+        }
+
         $giu = self::donBanCu(max(1, (int) $this->option('giu')));
         $this->info(sprintf('Đã sao lưu: %s (%.1f MB), đang giữ %d bản', basename($gz), (int) filesize($gz) / 1048576, $giu));
 
@@ -131,9 +152,10 @@ class SaoLuu extends Command
         return array_diff(array_keys($files), $migrator->getRepository()->getRan()) !== [];
     }
 
-    private static function timCongCu(): ?string
+    /** @param  list<string>  $cacCongCu */
+    public static function timCongCu(array $cacCongCu = self::CONG_CU): ?string
     {
-        foreach (self::CONG_CU as $ten) {
+        foreach ($cacCongCu as $ten) {
             try {
                 if (Process::run(['sh', '-c', 'command -v '.$ten])->successful()) {
                     return $ten;
@@ -151,7 +173,7 @@ class SaoLuu extends Command
      *
      * @param  array<string, mixed>  $cauHinh
      */
-    private static function fileMatKhau(array $cauHinh): string
+    public static function fileMatKhau(array $cauHinh): string
     {
         $tam = (string) tempnam(sys_get_temp_dir(), 'saoluu');
         chmod($tam, 0600);

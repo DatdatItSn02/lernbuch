@@ -16,6 +16,7 @@
 10. **Tích ô ngay khi xong một việc** trong file tuần, commit cùng code. Phiên mới, hoặc sau khi ngữ cảnh bị nén: đọc lại hai file này rồi làm tiếp từ ô chưa tích.
 11. **Trả lời người dùng bằng tiếng Việt, ngắn.** Cuối mỗi đợt tối đa 5 dòng: xong gì, CI thế nào, còn gì. Không kể từng bước.
 12. Không gọi subagent. Không chạy prettier. Không sửa code ngoài phạm vi việc đang làm.
+13. **Tuần nào có migration đổi dữ liệu người học, hoặc lệnh dữ liệu lớn, thì chạy `dien-tap` trên nhánh và đọc báo cáo trước khi hỏi người dùng đưa lên `main`** (`gh workflow run dien-tap.yml --ref <nhánh> -f lenh="..."`; cách đọc ở `docs/huong-dan-alwaysdata.md`, mục "Diễn tập trước khi deploy").
 
 ## 2. Giới hạn bắt buộc
 
@@ -196,6 +197,14 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | AI giả | `BoNoiGia` loại `mt`: "EN: " + chuỗi bỏ dấu tiếng Việt | Giữ ü, ß, `→`, `____` để qua `hopLe` |
 | Dữ liệu thử | `NoiDungThuSeeder::taoBanDich()` (bài `g-A1-22`, câu `lb3:1`) | Chỉ `run()` gọi; test Pest cần thì tự gọi |
 
+**Có thêm từ việc diễn tập** (G3, giữa tuần 3 và tuần 4)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Diễn tập | `deploy/remote-dien-tap.sh`, `.github/workflows/dien-tap.yml`, test ở `deploy/test_remote.py` (`DienTapTest`) | Chốt: bản thử nối `lernbuch_staging` và khác database của web thật, không thì dừng trước khi ghi |
+| `.env` bản thử | `env-production.py --dien-tap` | Không có khoá nào; `AI_DRIVER=fake`, mail ghi log |
+| Lệnh dùng trong diễn tập | `app:sao-luu --ra=`, `app:nap-sao-luu` (chặn `lernbuch_app` và production), `app:dem-bang` (`--json`, `--so-voi`), `app:thu-trang` | Test: `DienTapLenhTest`, `SaoLuuLenhTest` |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**
@@ -205,6 +214,8 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - `settings.value` là cột JSON: ghi bằng `json_encode`, đọc bằng `json_decode((string) ..., true)`.
 - Chuỗi mẫu có ngoặc nhọn của JSON: thay `{ten}` bằng `strtr` với danh sách khoá rõ ràng, đừng dùng regex bắt mọi `{...}`.
 - `seed.sql` phải chạy hai lần không nhân đôi; CI đếm 5 gói, 40 quyền lợi, 10 prompt. Đừng thêm dòng vào ba bảng đó.
+- MySQL 8 trả tên cột của `information_schema` viết hoa (`TABLE_NAME`): luôn đặt bí danh (`selectRaw('table_name as ten')`).
+- Bash: `${*##mẫu}` cắt **từng** tham số rồi mới nối lại; muốn cắt cả chuỗi thì gán `a="$*"` trước.
 - Test chạy trên Windows nữa: tách dòng bằng `preg_split('/\R/', ...)`, đừng dùng `explode("\n")`.
 - Larastan báo "luôn sai" khi kiểm `null` một biến PHPStan đã biết không `null`, và báo `?->` đi với `??` là thừa: viết `$x === null ? 0 : $x->y`.
 - Mảng JSON có khoá `"0"`, `"1"` PHP vẫn coi là danh sách (`array_is_list`): test "trả lời sai khuôn" dùng khoá chữ.

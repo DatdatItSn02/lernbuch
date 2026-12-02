@@ -1,8 +1,9 @@
-"""Test remote-deploy.sh và remote-rollback.sh trên thư mục tạm, với lệnh `php` giả (không cần máy chủ thật).
+"""Test remote-deploy.sh, remote-rollback.sh và remote-dien-tap.sh trên thư mục tạm, với lệnh `php` giả (không cần máy chủ thật).
 
 Chạy: python3 -m unittest deploy/test_remote.py
 """
 
+import hashlib
 import os
 import subprocess
 import tarfile
@@ -254,6 +255,193 @@ class RemoteScriptsTest(unittest.TestCase):
         self.assertNotEqual(r.returncode, 0)
         self.assertEqual(self.current(), "20260101000000-aaaaaaa")
         self.assertFalse((self.app / "releases" / "20260102000000-khongco").exists())
+
+
+PHP_DIEN_TAP = """#!/usr/bin/env bash
+# php giả cho diễn tập: ghi "thư mục|lệnh"; DB_APP_GIA là database bản thử tự báo; *_HONG làm bước đó hỏng
+echo "$(basename "$PWD")|$*" >> "$HOME/php.log"
+case "$*" in
+  -r*) echo "${DB_APP_GIA-lernbuch_staging}" ;;
+  *"app:sao-luu"*) [ -n "${SAO_LUU_HONG:-}" ] && exit 1
+                   a="$*"; f="${a##*--ra=}"; f="${f%% *}"; echo gz > "$f" ;;
+  *"app:nap-sao-luu"*) [ -n "${NAP_HONG:-}" ] && { echo "✘ Nạp hỏng"; exit 1; } ;;
+  *"migrate --force"*) [ -n "${MIGRATE_HONG:-}" ] && { echo "migrate hỏng"; exit 1; } ;;
+  *"app:lenh-hong"*) exit 1 ;;
+  *"app:thu-trang"*) [ -n "${TRANG_HONG:-}" ] && { echo "✘ /: 500"; exit 1; }; echo "✔ /up: 200 (5 ms)" ;;
+  *"app:dem-bang"*) echo "Không bảng nào đổi số dòng" ;;
+  *"app:dung-luong"*) echo "Database: 9.0M (94 bảng)" ;;
+esac
+exit 0
+"""
+
+
+class DienTapTest(unittest.TestCase):
+    NAME = "20261203000000-abc1234-thu"
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.home = Path(self.tmp.name)
+        self.app = self.home / "lernbuch"
+        self.inc = self.app / "incoming"
+        for d in ("releases/20261201000000-aaaaaaa", "shared/storage/logs", "shared/audio", "incoming"):
+            (self.app / d).mkdir(parents=True)
+        (self.app / "releases/20261201000000-aaaaaaa/artisan").write_text("")
+        (self.app / "current").symlink_to(self.app / "releases/20261201000000-aaaaaaa")
+        (self.app / "shared/.env").write_text("APP_KEY=base64:KHOA/that+1=\nDB_DATABASE=lernbuch_app\nDB_PASSWORD=bimat\n")
+        (self.app / "shared/audio/a.mp3").write_text("am thanh")
+        bin_dir = self.home / "bin"
+        bin_dir.mkdir()
+        php = bin_dir / "php"
+        php.write_text(PHP_DIEN_TAP)
+        php.chmod(0o755)
+        self.env = {**os.environ, "HOME": str(self.home), "PATH": f"{bin_dir}:{os.environ['PATH']}"}
+        self.goi_ban()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def goi_ban(self, db="lernbuch_staging"):
+        src = self.home / "src"
+        (src / "bootstrap/cache").mkdir(parents=True, exist_ok=True)
+        (src / "artisan").write_text("")
+        (src / "bootstrap/cache/config.php").write_text("<?php return ['nho' => 'cau hinh cu'];")
+        with tarfile.open(self.inc / f"{self.NAME}.tgz", "w:gz") as t:
+            t.add(src, arcname=".")
+        (self.inc / f"{self.NAME}.dien-tap.env").write_text(f"APP_KEY=\nAPP_ENV=staging\nDB_DATABASE='{db}'\n")
+
+    def chay(self, *lenh, **extra):
+        return subprocess.run(["bash", str(HERE / "remote-dien-tap.sh"), self.NAME, *lenh], env={**self.env, **extra},
+                              capture_output=True, text=True)
+
+    def log(self):
+        f = self.home / "php.log"
+        return f.read_text().splitlines() if f.exists() else []
+
+    def dau_van(self):
+        """Băm mọi file và liên kết dưới current, shared, releases: phải giữ nguyên từng byte."""
+        h = hashlib.sha256()
+        for goc in ("current", "shared", "releases"):
+            for p in sorted((self.app / goc).rglob("*")) + [self.app / goc]:
+                h.update(str(p.relative_to(self.app)).encode())
+                if p.is_symlink():
+                    h.update(os.readlink(p).encode())
+                elif p.is_file():
+                    h.update(p.read_bytes())
+        return h.hexdigest()
+
+    def da_don(self):
+        self.assertFalse((self.home / "lernbuch-thu/ban").exists())
+        self.assertFalse((self.home / "lernbuch-thu/goc.sql.gz").exists())
+        self.assertEqual(list(self.inc.iterdir()), [])
+
+    def test_dat_chay_du_buoc_dung_thu_tu_web_that_khong_doi_va_don_sach(self):
+        truoc = self.dau_van()
+        r = self.chay("app:chuyen-fsrs --ghi", "app:chuyen-fsrs --ghi")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        lenh = [d.split("|", 1)[1] for d in self.log()]
+        thu_tu = ["app:sao-luu", "db:wipe", "app:nap-sao-luu", "app:dem-bang --json", "migrate --force",
+                  "app:chuyen-fsrs --ghi", "app:chuyen-fsrs --ghi", "app:dem-bang --json", "app:thu-trang", "app:dung-luong"]
+        vi_tri, i = [], 0
+        for l in lenh:
+            if i < len(thu_tu) and thu_tu[i] in l:
+                vi_tri.append(l)
+                i += 1
+        self.assertEqual(i, len(thu_tu), "\n".join(lenh))
+        # Sao lưu chạy bằng artisan của bản đang chạy, mọi lệnh ghi chạy trong bản thử
+        sao_luu = next(d for d in self.log() if "app:sao-luu" in d)
+        self.assertIn(str(self.app / "current/artisan"), sao_luu)
+        self.assertIn("--ra=" + str(self.home / "lernbuch-thu/goc.sql.gz"), sao_luu)
+        for d in self.log():
+            if any(k in d for k in ("db:wipe", "nap-sao-luu", "migrate --force", "chuyen-fsrs")):
+                self.assertTrue(d.startswith("ban|"), d)
+        self.assertIn("✔ Bản thử nối lernbuch_staging", r.stdout)
+        self.assertIn("✔ Migration xong", r.stdout)
+        self.assertIn("✔ app:chuyen-fsrs --ghi", r.stdout)
+        self.assertIn("Database: 9.0M (94 bảng)", r.stdout)
+        self.assertIn(f"✔ Diễn tập đạt: {self.NAME}", r.stdout)
+        self.assertNotIn("KHOA/that", r.stdout + r.stderr)
+        self.assertNotIn("bimat", r.stdout + r.stderr)
+        self.assertEqual(self.dau_van(), truoc)
+        self.da_don()
+
+    def test_chot_sai_ten_database_trong_env_thi_dung_truoc_khi_xoa(self):
+        (self.inc / f"{self.NAME}.dien-tap.env").write_text("DB_DATABASE=lernbuch_app\n")
+        truoc = self.dau_van()
+        r = self.chay()
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("Chốt sai", r.stdout)
+        self.assertFalse(any("db:wipe" in d or "app:sao-luu" in d for d in self.log()), self.log())
+        self.assertEqual(self.dau_van(), truoc)
+        self.da_don()
+
+    def test_chot_sai_khi_app_bao_database_khac_thi_dung(self):
+        r = self.chay(DB_APP_GIA="lernbuch_app")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("Chốt sai", r.stdout)
+        self.assertFalse(any("db:wipe" in d for d in self.log()))
+
+    def test_web_that_cung_dung_lernbuch_staging_thi_dung(self):
+        (self.app / "shared/.env").write_text("APP_KEY=base64:x\nDB_DATABASE=lernbuch_staging\n")
+        r = self.chay()
+        self.assertNotEqual(r.returncode, 0)
+        self.assertFalse(any("db:wipe" in d for d in self.log()))
+
+    def test_lenh_khong_khop_mau_bi_tu_choi_truoc_khi_lam_gi(self):
+        for xau in ("migrate:fresh --force", "app:x; rm -rf ~", "app:x --a=$(id)", "app:x  --a", "app:X"):
+            r = self.chay("app:dem-bang", xau)
+            self.assertNotEqual(r.returncode, 0, xau)
+            self.assertIn("Lệnh không được nhận", r.stdout)
+            self.assertEqual(self.log(), [], xau)
+            self.goi_ban()
+
+    def test_bo_cau_hinh_nho_san_va_chep_app_key_tu_web_that(self):
+        # Nạp hỏng để dừng giữa chừng, rồi xem bản thử trước khi bị xoá: dùng lệnh php giả chụp lại .env
+        (self.home / "bin/php").write_text(PHP_DIEN_TAP.replace('-r*) echo', '-r*) cp .env "$HOME/env-thu"; ls bootstrap/cache > "$HOME/cache-thu"; echo'))
+        r = self.chay(NAP_HONG="1")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("APP_KEY=base64:KHOA/that+1=", (self.home / "env-thu").read_text())
+        self.assertNotIn("config.php", (self.home / "cache-thu").read_text())
+        self.da_don()
+
+    def test_loi_giua_chung_van_xoa_ban_thu(self):
+        for hong in ("SAO_LUU_HONG", "NAP_HONG"):
+            r = self.chay(**{hong: "1"})
+            self.assertNotEqual(r.returncode, 0, hong)
+            self.assertFalse(any("migrate --force" in d for d in self.log()), hong)
+            self.da_don()
+            self.goi_ban()
+            (self.home / "php.log").unlink()
+
+    def test_migration_hong_thi_ma_khac_0_bo_lenh_nhung_van_dem_va_don(self):
+        r = self.chay("app:chuyen-fsrs --ghi", MIGRATE_HONG="1")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("✘ Migration hỏng", r.stdout)
+        self.assertFalse(any("chuyen-fsrs" in d for d in self.log()))
+        self.assertTrue(any("app:dem-bang --json" in d and "--so-voi" in d for d in self.log()))
+        self.assertIn("✘ Diễn tập không đạt", r.stdout)
+        self.da_don()
+
+    def test_lenh_hong_thi_bo_lenh_sau_va_ma_khac_0(self):
+        r = self.chay("app:lenh-hong", "app:chuyen-fsrs --ghi")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("✘ app:lenh-hong hỏng", r.stdout)
+        self.assertFalse(any("chuyen-fsrs" in d for d in self.log()))
+
+    def test_trang_tra_500_thi_ma_khac_0(self):
+        r = self.chay(TRANG_HONG="1")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("✘ Diễn tập không đạt", r.stdout)
+        self.da_don()
+
+    def test_ten_ban_xau_va_thieu_file(self):
+        r = subprocess.run(["bash", str(HERE / "remote-dien-tap.sh"), "../../x"], env=self.env, capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("Tên bản không hợp lệ", r.stdout)
+        (self.inc / f"{self.NAME}.tgz").unlink()
+        r = self.chay()
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("Thiếu", r.stdout)
+        self.assertEqual(self.log(), [])
 
 
 if __name__ == "__main__":

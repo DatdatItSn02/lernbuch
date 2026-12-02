@@ -94,3 +94,23 @@ Khôi phục (ghi đè toàn bộ dữ liệu hiện tại bằng dữ liệu l�
 2. Nếu cần, quay code về bản trước bằng workflow rollback (mục trên) để code khớp với database cũ.
 3. Tự gõ lệnh, thay `<file>`, `<user>`, `<database>`; mật khẩu database do bạn nhập khi được hỏi:
    `gunzip -c ~/lernbuch/shared/storage/app/sao-luu/<file> | mysql -h mysql-lernbuch.alwaysdata.net -u <user> -p <database>`
+
+## Diễn tập trước khi deploy
+
+Gói Free không có site thử, nên bản mới được **diễn tập**: chạy trên chính alwaysdata với một bản sao database của web thật, không có địa chỉ web, không đụng bản đang chạy.
+
+**Khi nào chạy:** trước khi đưa lên `main` một bản có migration đổi dữ liệu người học, hoặc có lệnh dữ liệu lớn (như `app:chuyen-fsrs`). Bản chỉ sửa giao diện thì không cần.
+
+**Cách chạy:** GitHub → **Actions → dien-tap → Run workflow**, chọn nhánh cần thử; ô `lenh` là các lệnh chạy sau migration, cách nhau bằng dấu `;` (vd `app:chuyen-fsrs --ghi;app:chuyen-fsrs --ghi`), để trống thì chỉ chạy migration. Chỉ nhận lệnh dạng `app:ten --co=gia-tri`. Workflow cần secret `STAGING_DB_PASSWORD` (database `lernbuch_staging`, người dùng `lernbuch_staging`).
+
+**Đọc báo cáo** ở nhánh `ci-results`, file `latest-dien-tap-dien-tap.txt`:
+
+1. "✔ Bản thử nối lernbuch_staging": chốt an toàn đạt. Thấy "✘ Chốt sai" thì không có gì bị ghi; kiểm lại tên database trong secret và `.env.production.example`.
+2. "Đã sao lưu ra goc.sql.gz" và "Đã nạp …": bản sao database thật, kèm dung lượng và thời gian nạp.
+3. Danh sách migration chưa chạy, "✔ Migration xong trong N giây": thời gian này gần với thời gian web thật sẽ tạm chậm lúc deploy.
+4. Kết quả từng lệnh.
+5. "Bảng đổi số dòng (trước → sau)": bảng nào thêm, bớt dòng. Bảng tiến độ của người học (`card_progress`, `review_logs`) mà đổi số dòng là dấu hiệu sai.
+6. Mã HTTP của `/up`, `/`, `/app` và ba API: phải dưới 500.
+7. Dung lượng database thử và "/up của web thật" sau diễn tập (phải 200).
+
+Dòng cuối "✔ Diễn tập đạt" hay "✘ Diễn tập không đạt". Xong thì bản thử và bản sao bị xoá; chỉ database `lernbuch_staging` ở lại (tốn thêm chừng bằng dung lượng database thật, xem ở **Databases**), lần sau bị ghi đè.

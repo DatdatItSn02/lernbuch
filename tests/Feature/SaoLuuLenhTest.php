@@ -169,3 +169,37 @@ it('kết nối sqlite: bỏ qua, mã 0, không gọi gì', function () {
     expect($g->goi)->toBe([]);
     Process::assertNothingRan();
 });
+
+it('--ra: ghi đúng file đó, không đụng các bản đang giữ dù đã đủ 7 bản', function () {
+    File::ensureDirectoryExists($this->thuMuc);
+    foreach (range(1, 7) as $i) {
+        file_put_contents($this->thuMuc.sprintf('/2026010%d000000-cu.sql.gz', $i), 'x');
+    }
+    $ra = sys_get_temp_dir().'/dien-tap-'.getmypid().'/goc.sql.gz';
+    File::deleteDirectory(dirname($ra));
+    $g = giaCongCu(['mariadb-dump'], fn ($f) => dumpTot($f));
+
+    $this->artisan('app:sao-luu', ['--ra' => $ra])->expectsOutputToContain('Đã sao lưu ra goc.sql.gz')->assertSuccessful();
+
+    expect(is_file($ra))->toBeTrue()
+        ->and(gzdecode((string) file_get_contents($ra)))->toContain('-- Dump completed')
+        ->and(is_file(substr($ra, 0, -3)))->toBeFalse()
+        ->and(banSaoLuu())->toHaveCount(7)
+        ->and($g->goi)->toHaveCount(1);
+    File::deleteDirectory(dirname($ra));
+});
+
+it('--ra sai đuôi: mã 1, không gọi công cụ; --ra mà công cụ hỏng thì không để lại file', function () {
+    $g = giaCongCu(['mariadb-dump'], function (string $f) {
+        file_put_contents($f, '-- dở');
+
+        return 2;
+    });
+
+    $this->artisan('app:sao-luu', ['--ra' => sys_get_temp_dir().'/goc.sql'])->expectsOutputToContain('đuôi .sql.gz')->assertFailed();
+    expect($g->goi)->toBe([]);
+
+    $ra = sys_get_temp_dir().'/dien-tap-hong-'.getmypid().'.sql.gz';
+    $this->artisan('app:sao-luu', ['--ra' => $ra])->assertFailed();
+    expect(is_file($ra))->toBeFalse()->and(is_file(substr($ra, 0, -3)))->toBeFalse();
+});
