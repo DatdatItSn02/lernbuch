@@ -169,12 +169,12 @@ Chữ mới (thêm ở cả `vi.ts` và `en.ts`): `chung.dichMay` "Bản dịch 
 - [x] **T3. `NguonDich`.** 1.4.
 - [x] **T4. `DichMay` (lô, lời nhắc, khuôn, `hopLe`, lưu, ghi `ai_requests`) và lệnh `app:dich-may`.** 1.5, 1.6. `BoNoiGia` loại `mt`.
 - [x] **T5. `dich-may.yml`.** 1.7. Không chạy.
-- [ ] **Đẩy đợt 1.** Xem cả `windows` (lần đầu sau khi sửa `thu-web.ps1`).
+- [x] **Đẩy đợt 1.** Xem cả `windows` (lần đầu sau khi sửa `thu-web.ps1`).
 
 ### Đợt 2: API và màn hình
 
-- [ ] **T6. API.** 1.8, 1.11.
-- [ ] **T7. Màn hình.** 1.9.
+- [x] **T6. API.** 1.8, 1.11.
+- [x] **T7. Màn hình.** 1.9.
 - [ ] **Đẩy đợt 2.**
 
 ### Đợt 3: quản trị, kiểm

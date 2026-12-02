@@ -18,7 +18,7 @@ import { useTitle } from '../../lib/useTitle';
 import { useStore } from '../../state/store';
 import { useTaiKhoan } from '../../state/taiKhoan';
 import { coTabAi } from '../../lib/ai';
-import { ngonNgu, so, t } from '../../i18n';
+import { so, t } from '../../i18n';
 import { CAC_CAP, LOP_NUT_PHU, NutLink } from './chung';
 import { NutBaoLoi } from '../../components/NutBaoLoi';
 
@@ -237,7 +237,10 @@ export function BaiNguPhap() {
     const { settings } = useStore();
     const { toi } = useTaiKhoan();
     const coAi = coTabAi(toi?.ai);
-    const { duLieu, loi, taiLai } = useApi<{ data: BaiApi }>(`/ngu-phap/${encodeURIComponent(slug)}`);
+    // Xem bản gốc tiếng Việt thay cho bản dịch máy (chỉ có nghĩa khi giao diện khác tiếng Việt); đổi bài thì về bản dịch
+    const [goc, setGoc] = useState<{ slug: string; bat: boolean }>({ slug, bat: false });
+    const xemGoc = goc.slug === slug && goc.bat;
+    const { duLieu, loi, taiLai } = useApi<{ data: BaiApi }>(`/ngu-phap/${encodeURIComponent(slug)}${xemGoc ? '?goc=1' : ''}`);
     const bai = duLieu?.data.slug === slug ? duLieu.data : undefined;
     useTitle(bai?.title ?? t('khung.nguPhap'));
     const phan = useMemo(() => (bai ? cacPhan(bai.blocks) : []), [bai]);
@@ -316,8 +319,12 @@ export function BaiNguPhap() {
                             </nav>
                         )}
 
-                        <DongChiCoTiengViet className="mt-4" />
-                        <article lang={ngonNgu() === 'vi' ? undefined : 'vi'} className="mt-4 text-pretty">
+                        <BanDichCuaBai
+                            translation={bai.translation ?? null}
+                            xemGoc={xemGoc}
+                            doi={() => setGoc({ slug, bat: !xemGoc })}
+                        />
+                        <article lang={xemGoc ? 'vi' : undefined} className="mt-4 text-pretty">
                             {coAi && phan.length === 0 && <HoiNguPhap slug={bai.slug} phan={0} ten="" />}
                             <KhoiNguPhap
                                 khoi={bai.blocks}
@@ -390,6 +397,30 @@ function NutDaDoc({ slug, read }: { slug: string; read: boolean }) {
                     {t('nguPhap.luuDocLoi')}
                 </p>
             )}
+        </div>
+    );
+}
+
+/** Dòng báo bản dịch máy của bài (kèm nút xem bản gốc hay xem lại bản dịch) và dòng báo phần còn chỉ có tiếng Việt. */
+function BanDichCuaBai({ translation, xemGoc, doi }: { translation: { machine: number; missing: number } | null; xemGoc: boolean; doi: () => void }) {
+    const coMay = xemGoc || (translation?.machine ?? 0) > 0;
+    const thieu = !xemGoc && (translation?.missing ?? 0) > 0;
+    if (!coMay && !thieu) return null;
+    return (
+        <div className="mt-4">
+            {coMay && (
+                <p className="flex flex-wrap items-center gap-x-2 text-label text-ink-2">
+                    <span>{t(xemGoc ? 'nguPhap.dangXemBanGoc' : 'chung.dichMay')}</span>
+                    <button
+                        type="button"
+                        onClick={doi}
+                        className="inline-flex min-h-11 items-center rounded-md px-2 font-semibold text-ink underline decoration-ink-3 underline-offset-4 transition-colors duration-200 hover:bg-sunken"
+                    >
+                        {t(xemGoc ? 'nguPhap.xemBanDich' : 'nguPhap.xemBanGoc')}
+                    </button>
+                </p>
+            )}
+            {thieu && <DongChiCoTiengViet />}
         </div>
     );
 }

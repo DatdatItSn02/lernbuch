@@ -23,13 +23,17 @@ export type DanhSachNguPhap = { chapters: Chuong[]; lessons: BaiNguPhapTomTat[] 
 export type OBang = [string, number, number];
 
 /** Khối nội dung bài ngữ pháp (Lernbuch: renderBlocks). L: cùng một ý theo nhiều thứ tiếng. */
-export type Khoi =
-    | { t: 'h2' | 'h3' | 'p' | 'li' | 'tip' | 'recap' | 'note'; x: string }
-    | { t: 'kv'; k?: string; x: string }
-    | { t: 'fm'; x: string; L?: Nghia }
-    | { t: 'tipl'; L?: Nghia }
-    | { t: 'ex'; x: string; L?: Nghia; tr?: string; who?: string }
-    | { t: 'tbl'; rows: OBang[][] };
+/** Cờ bản dịch máy (G3 tuần 3, chỉ có khi giao diện có bản dịch): mt = khối đang hiện bản chưa duyệt, vi = còn chữ tiếng Việt chưa dịch. */
+export type CoDich = { mt?: boolean; vi?: boolean };
+export type Khoi = CoDich &
+    (
+        | { t: 'h2' | 'h3' | 'p' | 'li' | 'tip' | 'recap' | 'note'; x: string }
+        | { t: 'kv'; k?: string; x: string }
+        | { t: 'fm'; x: string; L?: Nghia }
+        | { t: 'tipl'; L?: Nghia }
+        | { t: 'ex'; x: string; L?: Nghia; tr?: string; who?: string }
+        | { t: 'tbl'; rows: OBang[][] }
+    );
 
 export type BaiNguPhap = {
     /** Mã bài (để báo lỗi). */
@@ -44,6 +48,8 @@ export type BaiNguPhap = {
     /** Chủ đề từ vựng liên quan (đang xuất bản). */
     topics?: { slug: string; name: string }[];
     blocks: Khoi[];
+    /** Số khối đang hiện bản dịch máy chưa duyệt và số khối còn tiếng Việt; null khi giao diện tiếng Việt hoặc xem bản gốc. */
+    translation?: { machine: number; missing: number } | null;
     sets: { slug: string; title: string; count: number }[];
     prev: { slug: string; title: string } | null;
     next: { slug: string; title: string } | null;
@@ -100,6 +106,9 @@ export type CauBaiTap = {
     /** Sửa lỗi: câu có chứa đúng phần đã sửa cũng tính là đúng. */
     frag: string[];
     set: { slug: string; title: string; group: string | null; note: string | null };
+    /** Chỉ có khi giao diện có bản dịch máy: mt = có trường đang hiện bản chưa duyệt; vi = các trường còn tiếng Việt. */
+    mt?: boolean;
+    vi?: string[];
 };
 
 export type CauChiaDongTu = {

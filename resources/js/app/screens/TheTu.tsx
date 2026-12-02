@@ -282,7 +282,9 @@ function MeaningTab({ word }: { word: TheChiTiet }) {
             {word.note && (
                 <>
                     <h2 className="mt-6 text-label font-semibold text-ink-2">{t('theTu.ghiChuNoiDung')}</h2>
-                    <p className="mt-1 whitespace-pre-line">{word.note}</p>
+                    <p lang={word.vi?.includes('note') ? 'vi' : undefined} className="mt-1 whitespace-pre-line">
+                        {word.note}
+                    </p>
                 </>
             )}
 
@@ -322,11 +324,12 @@ function MeaningTab({ word }: { word: TheChiTiet }) {
             )}
 
             {word.tip && (
-                <p className="mt-5 rounded-md border border-dashed border-line-strong px-4 py-3 font-hand text-hand">
+                <p lang={word.vi?.includes('tip') ? 'vi' : undefined} className="mt-5 rounded-md border border-dashed border-line-strong px-4 py-3 font-hand text-hand">
                     <span className="sr-only">{t('theTu.meo')} </span>
                     {word.tip}
                 </p>
             )}
+            {word.mt && <p className="mt-2 text-label text-ink-2">{t('chung.dichMay')}</p>}
         </>
     );
 }

@@ -72,6 +72,8 @@ const tuCau = (c: CauBaiTap): CauChay => ({
     frag: c.frag,
     nhom: c.set.title,
     ai: c.kind === 'fill' || c.kind === 'fix' ? { exercise_id: c.id } : null,
+    mt: c.mt,
+    vi: c.vi,
 });
 
 /** Làm bộ bài: ?bo=…&n=&thu-tu=1&cham=phieu (một bộ theo thứ tự thì làm được cả phiếu), ?on=1 Ôn câu sai, không có bộ là Luyện nhanh. */
@@ -121,6 +123,7 @@ export function LamBai() {
                 tieuDe={dau.set.title.replace(/^\S+\s·\s/, '')}
                 phu={[dau.set.group, dau.set.title.split(' · ')[0]].filter(Boolean).join(' · ') || null}
                 loiDan={dau.instr}
+                loiDanVi={dau.vi?.includes('instr') ?? false}
                 ghiNho={dau.set.note}
                 ve={ve}
                 onXong={onXong}

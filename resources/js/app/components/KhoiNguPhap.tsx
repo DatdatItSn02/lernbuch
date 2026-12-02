@@ -83,7 +83,7 @@ const HOP: Record<'tip' | 'recap' | 'note', { khoa: Khoa; Icon: typeof Info }> =
     note: { khoa: 'nguPhap.luuY', Icon: Info },
 };
 
-function HopGhiChu({ loai, children }: { loai: keyof typeof HOP; children: ReactNode }) {
+function HopGhiChu({ loai, lang, children }: { loai: keyof typeof HOP; lang?: string; children: ReactNode }) {
     const { khoa, Icon } = HOP[loai];
     return (
         <aside className="mt-4 rounded-md bg-sunken px-4 py-3">
@@ -91,15 +91,17 @@ function HopGhiChu({ loai, children }: { loai: keyof typeof HOP; children: React
                 <Icon size={16} aria-hidden="true" />
                 {t(khoa)}
             </p>
-            <div className="mt-1">{children}</div>
+            <div lang={lang} className="mt-1">
+                {children}
+            </div>
         </aside>
     );
 }
 
 /** Bảng: ô [chữ, số cột gộp, kiểu]: kiểu 1 tiêu đề cột, 2 tiêu đề hàng, 0 ô thường. */
-function Bang({ rows }: { rows: Extract<Khoi, { t: 'tbl' }>['rows'] }) {
+function Bang({ rows, lang }: { rows: Extract<Khoi, { t: 'tbl' }>['rows']; lang?: string }) {
     return (
-        <div className="mt-4 overflow-x-auto">
+        <div lang={lang} className="mt-4 overflow-x-auto">
             <table className="border-collapse text-left">
                 <tbody>
                     {rows.map((hang, i) => (
@@ -140,6 +142,8 @@ export function KhoiNguPhap({ khoi, langs, sauTieuDe }: { khoi: Khoi[]; langs: L
 
     for (let i = 0; i < khoi.length; i++) {
         const k = khoi[i];
+        // Khối còn chữ tiếng Việt chưa dịch (giao diện khác tiếng Việt): gắn lang="vi" cho trình đọc màn hình
+        const lang = k.vi ? 'vi' : undefined;
         if (k.t === 'li' || k.t === 'kv') {
             // Gom các dòng liền nhau cùng kiểu thành một danh sách
             let j = i;
@@ -149,7 +153,9 @@ export function KhoiNguPhap({ khoi, langs, sauTieuDe }: { khoi: Khoi[]; langs: L
                 k.t === 'li' ? (
                     <ul key={i} className="mt-3 list-disc space-y-1 pl-6">
                         {nhom.map((x, n) => (
-                            <li key={n}>{'x' in x && <Chu chu={x.x} langs={langs} />}</li>
+                            <li key={n} lang={x.vi ? 'vi' : undefined}>
+                                {'x' in x && <Chu chu={x.x} langs={langs} />}
+                            </li>
                         ))}
                     </ul>
                 ) : (
@@ -159,8 +165,10 @@ export function KhoiNguPhap({ khoi, langs, sauTieuDe }: { khoi: Khoi[]; langs: L
                             const khoa = tachTieng(x.k ?? '');
                             return (
                                 <Fragment key={n}>
-                                    <dt className="font-semibold">{khoa.main ?? khoa.en ?? khoa.zh}</dt>
-                                    <dd className="mb-1 sm:mb-0">
+                                    <dt lang={x.vi ? 'vi' : undefined} className="font-semibold">
+                                        {khoa.main ?? khoa.en ?? khoa.zh}
+                                    </dt>
+                                    <dd lang={x.vi ? 'vi' : undefined} className="mb-1 sm:mb-0">
                                         <Chu chu={x.x} langs={langs} />
                                     </dd>
                                 </Fragment>
@@ -178,7 +186,7 @@ export function KhoiNguPhap({ khoi, langs, sauTieuDe }: { khoi: Khoi[]; langs: L
                 const so = soPhan++;
                 const p = phan[so];
                 ra.push(
-                    <h2 key={i} id={p.id} className="mt-8 scroll-mt-20 border-b border-line pb-1 text-title font-bold">
+                    <h2 key={i} id={p.id} lang={lang} className="mt-8 scroll-mt-20 border-b border-line pb-1 text-title font-bold">
                         {p.chu}
                     </h2>,
                 );
@@ -188,7 +196,7 @@ export function KhoiNguPhap({ khoi, langs, sauTieuDe }: { khoi: Khoi[]; langs: L
             case 'h3': {
                 const o = tachTieng(tieuDeNho(k.x));
                 ra.push(
-                    <h3 key={i} className="mt-5 font-bold">
+                    <h3 key={i} lang={lang} className="mt-5 font-bold">
                         {o.main !== undefined ? o.main : <CacTieng o={o} langs={langs} />}
                     </h3>,
                 );
@@ -196,7 +204,7 @@ export function KhoiNguPhap({ khoi, langs, sauTieuDe }: { khoi: Khoi[]; langs: L
             }
             case 'p':
                 ra.push(
-                    <div key={i} className="mt-3">
+                    <div key={i} lang={lang} className="mt-3">
                         <Chu chu={k.x} langs={langs} />
                     </div>,
                 );
@@ -205,7 +213,7 @@ export function KhoiNguPhap({ khoi, langs, sauTieuDe }: { khoi: Khoi[]; langs: L
             case 'recap':
             case 'note':
                 ra.push(
-                    <HopGhiChu key={i} loai={k.t}>
+                    <HopGhiChu key={i} loai={k.t} lang={lang}>
                         <Chu chu={k.x} langs={langs} />
                     </HopGhiChu>,
                 );
@@ -237,7 +245,7 @@ export function KhoiNguPhap({ khoi, langs, sauTieuDe }: { khoi: Khoi[]; langs: L
                     <CacTieng o={tr} langs={langs} phu />
                 ) : null;
                 ra.push(
-                    <div key={i} className="mt-2 border-l-[3px] border-line-strong py-0.5 pl-3">
+                    <div key={i} lang={lang} className="mt-2 border-l-[3px] border-line-strong py-0.5 pl-3">
                         <p lang="de" className="font-semibold break-words">
                             {k.x.split('\n').map((d, n) => (
                                 <span key={n} className="block">
@@ -252,7 +260,7 @@ export function KhoiNguPhap({ khoi, langs, sauTieuDe }: { khoi: Khoi[]; langs: L
                 break;
             }
             case 'tbl':
-                ra.push(<Bang key={i} rows={k.rows} />);
+                ra.push(<Bang key={i} rows={k.rows} lang={lang} />);
                 break;
             default:
                 break;

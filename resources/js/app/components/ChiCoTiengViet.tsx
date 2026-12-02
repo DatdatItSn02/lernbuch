@@ -7,13 +7,15 @@ export function DongChiCoTiengViet({ className = '' }: { className?: string }) {
     return <p className={`text-label text-ink-2 ${className}`}>{t('chung.chiCoTiengViet')}</p>;
 }
 
-/** Đoạn giải thích chỉ có tiếng Việt: giao diện khác tiếng Việt thì có dòng báo phía trên và lang="vi". */
-export function GiaiThichViet({ className = '', children }: { className?: string; children: ReactNode }) {
-    const khacViet = ngonNgu() !== 'vi';
+/**
+ * Đoạn giải thích: viet = còn tiếng Việt (API báo trong vi của câu, chỉ khi giao diện khác tiếng Việt và chưa có bản dịch):
+ * có dòng báo phía trên và lang="vi". Giải thích đã dịch hay vốn không phải tiếng Việt thì hiện thường.
+ */
+export function GiaiThichViet({ viet, className = '', children }: { viet: boolean; className?: string; children: ReactNode }) {
     return (
         <>
-            <DongChiCoTiengViet className="mt-1" />
-            <p lang={khacViet ? 'vi' : undefined} className={className}>
+            {viet && <DongChiCoTiengViet className="mt-1" />}
+            <p lang={viet ? 'vi' : undefined} className={className}>
                 {children}
             </p>
         </>

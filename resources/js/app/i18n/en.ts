@@ -91,6 +91,7 @@ export const en: TuDien = {
         dangTai: 'Loading…',
         huy: 'Cancel',
         chiCoTiengViet: 'Available in Vietnamese only for now.',
+        dichMay: 'Machine translation, not yet reviewed.',
     },
     noiDung: {
         chuDe: 'Topics',
@@ -485,6 +486,9 @@ export const en: TuDien = {
         b2: 'B2 · Upper intermediate',
     },
     nguPhap: {
+        xemBanGoc: 'Show original (Vietnamese)',
+        xemBanDich: 'Show translation',
+        dangXemBanGoc: 'Showing the original in Vietnamese.',
         timBai: 'Search grammar lessons',
         bangDongTu: 'Verb tables',
         soNhieu: 'Plurals',

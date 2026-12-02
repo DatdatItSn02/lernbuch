@@ -86,6 +86,9 @@ export type TheChiTiet = TheTomTat & {
     topic: TenGon | null;
     nav: { index: number; total: number; prev: { id: number; front: string } | null; next: { id: number; front: string } | null } | null;
     bookmark: SoTay;
+    /** Chỉ có khi giao diện có bản dịch máy: mt = ghi chú hay mẹo đang hiện bản chưa duyệt; vi = trường còn tiếng Việt. */
+    mt?: boolean;
+    vi?: ('note' | 'tip')[];
 };
 
 export type KetQuaTra = TheTomTat & { match: 'exact' | 'form' | 'close' | 'contains' };

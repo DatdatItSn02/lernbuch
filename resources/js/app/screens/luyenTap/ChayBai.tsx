@@ -11,7 +11,7 @@ import { Kbd } from '../../components/Kbd';
 import { chamCau, deTron, laTracNghiem, tachDe, type Diem, type LoaiCau } from '../../lib/baiTap';
 import { tron } from '../../lib/luyen';
 import { GiaiThichViet } from '../../components/ChiCoTiengViet';
-import { ngonNgu, so, t } from '../../i18n';
+import { so, t } from '../../i18n';
 import { BaoKetQua, NutDay, laGo, laNut, phimNghe, useTieuDiemTiep } from '../hoc/chung';
 import { LOP_NUT_CHINH, LOP_NUT_PHU } from './chung';
 import { flushSync } from 'react-dom';
@@ -44,6 +44,9 @@ export type CauChay = {
     ai?: { exercise_id: number } | null;
     /** Mục để báo lỗi sau khi trả lời (câu bài tập). */
     baoLoi?: { loai: LoaiMuc; ma: number } | null;
+    /** Bản dịch máy (giao diện khác tiếng Việt): mt = có trường đang hiện bản chưa duyệt; vi = các trường còn tiếng Việt. */
+    mt?: boolean;
+    vi?: string[];
 };
 
 export type KetQuaCau = { khoa: string; diem: Diem; traLoi: string };
@@ -54,7 +57,7 @@ export type DaGui = { xu: number | null; quaNhanh: boolean; chuaGui: boolean; lo
 const CHU_DAC_BIET = ['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'];
 
 const nhanCua = (c: CauChay) =>
-    (ngonNgu() === 'vi' ? c.label : null) ?? (laTracNghiem(c) ? t('lamBai.chonDapAn') : c.kind === 'order' ? t('lamBai.sapXep') : c.kind === 'fix' ? t('lamBai.suaLoi') : t('lamBai.dienChoTrong'));
+    (c.vi?.includes('label') ? null : c.label) ?? (laTracNghiem(c) ? t('lamBai.chonDapAn') : c.kind === 'order' ? t('lamBai.sapXep') : c.kind === 'fix' ? t('lamBai.suaLoi') : t('lamBai.dienChoTrong'));
 
 /** Đề có chỗ trống và chữ đậm; chỗ trống có thể thay bằng ô nhập (phiếu). */
 export function De({ chu, oTrong }: { chu: string; oTrong?: ReactNode }) {
@@ -95,7 +98,11 @@ function SauTraLoi({ c, diem, traLoi }: { c: CauChay; diem: Diem; traLoi: string
                     <span lang="de">{c.answers[0]}</span>
                 </p>
             )}
-            {c.explanation && <GiaiThichViet className="mt-1 text-ink-2">{c.explanation}</GiaiThichViet>}
+            {c.explanation && (
+                <GiaiThichViet viet={c.vi?.includes('explanation') ?? false} className="mt-1 text-ink-2">
+                    {c.explanation}
+                </GiaiThichViet>
+            )}
             {c.ai && diem < 2 && <KiemDapAn than={c.ai} traLoi={traLoi} tuDong={nenTuGiaiThich(toi, true)} />}
             {c.baoLoi && <NutBaoLoi loai={c.baoLoi.loai} ma={c.baoLoi.ma} />}
             {c.nghe && (
@@ -330,7 +337,11 @@ function MotCau({ c, onLai, onTraLoi, onTiep }: { c: CauChay; onLai: boolean; on
                         </p>
                     )}
                     {c.truoc}
-                    {c.hint && <p className="mt-2 text-ink-2">{c.hint}</p>}
+                    {c.hint && (
+                        <p lang={c.vi?.includes('hint') ? 'vi' : undefined} className="mt-2 text-ink-2">
+                            {c.hint}
+                        </p>
+                    )}
 
                     <div className="mt-4">
                         {tn ? (
@@ -374,6 +385,7 @@ function MotCau({ c, onLai, onTraLoi, onTiep }: { c: CauChay; onLai: boolean; on
                     </div>
 
                     {kq && <SauTraLoi c={c} diem={kq.diem} traLoi={kq.traLoi} />}
+                    {c.mt && <p className="mt-4 text-label text-ink-2">{t('chung.dichMay')}</p>}
                 </div>
             </article>
             {kq ? (
@@ -431,7 +443,11 @@ function DanhSachSai({ ds }: { ds: CauChay[] }) {
                         <p lang="de" className="font-bold">
                             {c.answers[0]}
                         </p>
-                        {c.explanation && <GiaiThichViet className="text-label text-ink-2">{c.explanation}</GiaiThichViet>}
+                        {c.explanation && (
+                            <GiaiThichViet viet={c.vi?.includes('explanation') ?? false} className="text-label text-ink-2">
+                                {c.explanation}
+                            </GiaiThichViet>
+                        )}
                     </li>
                 ))}
             </ul>
@@ -608,7 +624,11 @@ function DongPhieu({
         <li className="flex gap-3 border-b border-line py-3">
             <span className="w-7 shrink-0 pt-2 text-right font-semibold text-ink-2 tabular-nums">{thuTu}</span>
             <div className="min-w-0 flex-1">
-                {hienGoiY && c.hint && <p className="text-label text-ink-2">{c.hint}</p>}
+                {hienGoiY && c.hint && (
+                    <p lang={c.vi?.includes('hint') ? 'vi' : undefined} className="text-label text-ink-2">
+                        {c.hint}
+                    </p>
+                )}
                 {c.prompt && (
                     <p lang="de" className="break-words leading-loose">
                         <De chu={c.prompt} oTrong={motCho ? oNhap(false) : undefined} />
@@ -678,9 +698,14 @@ function DongPhieu({
                                 <span lang="de">{c.answers[0]}</span>
                             </p>
                         )}
-                        {c.explanation && <GiaiThichViet className="text-ink-2">{c.explanation}</GiaiThichViet>}
+                        {c.explanation && (
+                            <GiaiThichViet viet={c.vi?.includes('explanation') ?? false} className="text-ink-2">
+                                {c.explanation}
+                            </GiaiThichViet>
+                        )}
                     </div>
                 )}
+                {c.mt && <p className="mt-1 text-label text-ink-2">{t('chung.dichMay')}</p>}
             </div>
         </li>
     );
@@ -695,6 +720,7 @@ export function PhieuBai({
     tieuDe,
     phu,
     loiDan,
+    loiDanVi = false,
     ghiNho,
     ve,
     onXong,
@@ -704,6 +730,8 @@ export function PhieuBai({
     tieuDe: string;
     phu: string | null;
     loiDan: string | null;
+    /** Lời dặn còn tiếng Việt (chưa có bản dịch) khi giao diện khác tiếng Việt. */
+    loiDanVi?: boolean;
     ghiNho: string | null;
     ve: string;
     onXong: (kq: KetQuaCau[]) => Promise<DaGui>;
@@ -767,7 +795,11 @@ export function PhieuBai({
                     {tieuDe}
                 </h1>
                 {phu && <p className="text-ink-2">{phu}</p>}
-                {loiDan && <p className="mt-3 font-semibold">{loiDan}</p>}
+                {loiDan && (
+                    <p lang={loiDanVi ? 'vi' : undefined} className="mt-3 font-semibold">
+                        {loiDan}
+                    </p>
+                )}
 
                 {diem && (
                     <section aria-label={t('lamBai.ketQuaPhieu', { ok: so(dung.length), tong: so(cau.length) })} className="mt-4 border-y border-line py-3">

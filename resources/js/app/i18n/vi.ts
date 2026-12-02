@@ -88,6 +88,7 @@ export const vi = {
         dangTai: 'Đang tải…',
         huy: 'Huỷ',
         chiCoTiengViet: 'Hiện chỉ có tiếng Việt.',
+        dichMay: 'Bản dịch máy, chưa duyệt.',
     },
     noiDung: {
         chuDe: 'Chủ đề',
@@ -483,6 +484,9 @@ export const vi = {
         b2: 'B2 · Trung cao cấp',
     },
     nguPhap: {
+        xemBanGoc: 'Xem bản gốc (tiếng Việt)',
+        xemBanDich: 'Xem bản dịch',
+        dangXemBanGoc: 'Đang xem bản gốc tiếng Việt.',
         timBai: 'Tìm bài ngữ pháp',
         bangDongTu: 'Bảng động từ',
         soNhieu: 'Số nhiều',

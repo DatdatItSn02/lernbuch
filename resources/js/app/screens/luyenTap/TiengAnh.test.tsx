@@ -3,13 +3,14 @@ import { fireEvent, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { giaApi } from '../../../test/fakeApi';
 import { BAI_GIONG, CAU_LB3, DS_BAI_TAP, nhanKetQua } from '../../../test/luyenTapGia';
+import { giaNoiDung, tuyenThe } from '../../../test/noiDungGia';
 import { renderApp } from '../../../test/render';
 import { en } from '../../i18n/en';
 import { datNgonNgu, themBanDich } from '../../i18n';
 import type { DanhSachBaiTap } from '../../lib/baiTap';
 import { datLaiChoTest } from '../../lib/hangCho';
 
-// G3 tuần 2: giải thích chỉ có tiếng Việt, nhãn loại câu theo tiếng giao diện, tên bài ở màn Bài tập.
+// G3 tuần 2 và 3: bản dịch máy và phần còn tiếng Việt (cờ mt, vi, translation của API), nhãn loại câu, tên bài ở màn Bài tập.
 
 function tiengAnh() {
     themBanDich('en', en);
@@ -22,57 +23,124 @@ afterEach(async () => {
     await datLaiChoTest();
 });
 
-describe('bài ngữ pháp: thân bài chỉ có tiếng Việt', () => {
-    const mo = () => {
-        giaApi({ 'GET /api/v1/ngu-phap/g-A1-22': () => ({ json: { data: BAI_GIONG } }) });
+describe('bài ngữ pháp: bản dịch máy và phần còn tiếng Việt (G3 tuần 3)', () => {
+    // Khối 0 (công thức) đã có tiếng Anh; khối 2 ("Ví dụ") dịch máy chưa duyệt; khối 5 ("Bảng mạo từ") chưa có bản dịch
+    const banDich = (): typeof BAI_GIONG => ({
+        ...BAI_GIONG,
+        blocks: BAI_GIONG.blocks.map((k, i) => (i === 2 ? { t: 'h2', x: 'Examples', mt: true } : i === 6 ? { ...k, vi: true } : k)),
+        translation: { machine: 1, missing: 1 },
+    });
+    const mo = (bai: typeof BAI_GIONG) => {
+        const goi = giaApi({
+            'GET /api/v1/ngu-phap/g-A1-22': (_b, u) => ({ json: { data: u.searchParams.get('goc') === '1' ? { ...BAI_GIONG, translation: null } : bai } }),
+        });
         renderApp('/ngu-phap/g-A1-22');
+        return goi;
     };
 
-    it('giao diện tiếng Anh: có dòng báo phía trên và thân bài có lang="vi"', async () => {
+    it('tiếng Anh: dòng bản dịch máy kèm nút xem bản gốc; dòng "chỉ có tiếng Việt"; khối chưa dịch có lang="vi", thân bài không gắn lang', async () => {
         tiengAnh();
-        mo();
-        const dong = await screen.findByText('Available in Vietnamese only for now.');
-        const bai = document.querySelector('article');
-        expect(bai?.getAttribute('lang')).toBe('vi');
-        expect(dong.compareDocumentPosition(bai!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        mo(banDich());
+        expect(await screen.findByText('Machine translation, not yet reviewed.')).toBeTruthy();
+        expect(screen.getByRole('button', { name: 'Show original (Vietnamese)' })).toBeTruthy();
+        expect(screen.getByText('Available in Vietnamese only for now.')).toBeTruthy();
+        expect(screen.getByRole('heading', { level: 2, name: 'Examples' }).hasAttribute('lang')).toBe(false);
+        expect(document.querySelector('article')?.hasAttribute('lang')).toBe(false);
+        expect(document.querySelectorAll('article [lang="vi"]').length).toBeGreaterThan(0);
     });
 
-    it('giao diện tiếng Việt: không có dòng báo, không gắn lang thêm', async () => {
-        mo();
+    it('bấm xem bản gốc: tải ?goc=1, thân bài lang="vi", dòng đổi thành "đang xem bản gốc"; bấm xem bản dịch thì về', async () => {
+        tiengAnh();
+        const goi = mo(banDich());
+        fireEvent.click(await screen.findByRole('button', { name: 'Show original (Vietnamese)' }));
+        expect(await screen.findByText('Showing the original in Vietnamese.')).toBeTruthy();
+        expect(goi.some((g) => g.url === '/api/v1/ngu-phap/g-A1-22?goc=1')).toBe(true);
+        expect(document.querySelector('article')?.getAttribute('lang')).toBe('vi');
+        expect(screen.queryByText('Available in Vietnamese only for now.')).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: 'Show translation' }));
+        expect(await screen.findByText('Machine translation, not yet reviewed.')).toBeTruthy();
+        expect(document.querySelector('article')?.hasAttribute('lang')).toBe(false);
+    });
+
+    it('bản dịch đã duyệt hết (machine 0, missing 0): không có dòng nào, không có nút', async () => {
+        tiengAnh();
+        mo({ ...BAI_GIONG, translation: { machine: 0, missing: 0 } });
         await screen.findByRole('heading', { level: 1 });
+        expect(screen.queryByText('Machine translation, not yet reviewed.')).toBeNull();
+        expect(screen.queryByRole('button', { name: 'Show original (Vietnamese)' })).toBeNull();
+        expect(screen.queryByText('Available in Vietnamese only for now.')).toBeNull();
+    });
+
+    it('giao diện tiếng Việt (translation null): không có dòng báo, không gắn lang', async () => {
+        mo({ ...BAI_GIONG, translation: null });
+        await screen.findByRole('heading', { level: 1 });
+        expect(screen.queryByText('Bản dịch máy, chưa duyệt.')).toBeNull();
         expect(screen.queryByText('Hiện chỉ có tiếng Việt.')).toBeNull();
         expect(document.querySelector('article')?.hasAttribute('lang')).toBe(false);
+        // chỉ dòng nghĩa theo thứ tiếng (CacTieng) có lang; khối không bị gắn lang="vi"
+        expect(screen.getByRole('heading', { level: 2, name: 'Bảng mạo từ' }).hasAttribute('lang')).toBe(false);
     });
 });
 
-describe('làm bài: nhãn loại câu và giải thích', () => {
-    const mo = () => {
+describe('làm bài: nhãn loại câu, giải thích và bản dịch máy', () => {
+    const mo = (doi: Partial<(typeof CAU_LB3)[number]>) => {
         giaApi({
-            'GET /api/v1/bai-tap/phien': () => ({ json: { data: CAU_LB3 } }),
+            'GET /api/v1/bai-tap/phien': () => ({ json: { data: [{ ...CAU_LB3[0], ...doi }, ...CAU_LB3.slice(1)] } }),
             'POST /api/v1/bai-tap/ket-qua': () => nhanKetQua(),
             'GET /api/v1/bai-tap': () => ({ json: { data: DS_BAI_TAP } }),
         });
         renderApp('/bai-tap/lam?bo=bt-LB3&n=20');
     };
 
-    it('tiếng Anh: nhãn theo kind từ từ điển (bỏ nhãn tiếng Việt của dữ liệu); giải thích có lang="vi" và dòng báo', async () => {
+    it('tiếng Anh, giải thích đã dịch máy, nhãn chưa dịch: nhãn theo kind, giải thích không gắn lang, có dòng dịch máy', async () => {
         tiengAnh();
-        mo();
+        mo({ explanation: 'Tisch is masculine: der Tisch.', mt: true, vi: ['label'] });
         expect(await screen.findByRole('heading', { level: 1, name: 'Choose the right answer' })).toBeTruthy();
-        expect(screen.queryByText('Chọn đáp án đúng')).toBeNull();
+        expect(screen.getByText('Machine translation, not yet reviewed.')).toBeTruthy();
+        fireEvent.keyDown(window, { key: '2' });
+        const giai = await screen.findByText('Tisch is masculine: der Tisch.');
+        expect(giai.hasAttribute('lang')).toBe(false);
+        expect(screen.queryByText('Available in Vietnamese only for now.')).toBeNull();
+    });
+
+    it('tiếng Anh, giải thích chưa có bản dịch, nhãn đã dịch: nhãn của dữ liệu, giải thích có lang="vi" và dòng "chỉ có tiếng Việt"', async () => {
+        tiengAnh();
+        mo({ label: 'Choose the correct article', mt: false, vi: ['explanation'] });
+        expect(await screen.findByRole('heading', { level: 1, name: 'Choose the correct article' })).toBeTruthy();
+        expect(screen.queryByText('Machine translation, not yet reviewed.')).toBeNull();
         fireEvent.keyDown(window, { key: '2' });
         const giai = await screen.findByText('Tisch là giống đực: der Tisch.');
         expect(giai.getAttribute('lang')).toBe('vi');
         expect(screen.getByText('Available in Vietnamese only for now.')).toBeTruthy();
     });
 
-    it('tiếng Việt: giữ nhãn của dữ liệu, giải thích không có dòng báo', async () => {
-        mo();
+    it('tiếng Việt (không có mt, vi): giữ nhãn của dữ liệu, giải thích không có dòng báo', async () => {
+        mo({});
         expect(await screen.findByRole('heading', { level: 1, name: 'Chọn đáp án đúng' })).toBeTruthy();
         fireEvent.keyDown(window, { key: '2' });
         const giai = await screen.findByText('Tisch là giống đực: der Tisch.');
         expect(giai.hasAttribute('lang')).toBe(false);
         expect(screen.queryByText('Hiện chỉ có tiếng Việt.')).toBeNull();
+        expect(screen.queryByText('Bản dịch máy, chưa duyệt.')).toBeNull();
+    });
+});
+
+describe('thẻ từ: ghi chú, mẹo đã dịch hay còn tiếng Việt', () => {
+    it('tiếng Anh: ghi chú còn tiếng Việt có lang="vi"; mẹo dịch máy có dòng dịch máy', async () => {
+        tiengAnh();
+        giaNoiDung(tuyenThe(1, { note: 'Ghi chú chưa dịch.', tip: 'Same in the plural: ein Brötchen, zwei Brötchen.', mt: true, vi: ['note'] }));
+        renderApp('/tu/1');
+        const ghiChu = await screen.findByText('Ghi chú chưa dịch.');
+        expect(ghiChu.getAttribute('lang')).toBe('vi');
+        expect(screen.getByText('Same in the plural: ein Brötchen, zwei Brötchen.').closest('p')?.hasAttribute('lang')).toBe(false);
+        expect(screen.getByText('Machine translation, not yet reviewed.')).toBeTruthy();
+    });
+
+    it('tiếng Việt: không gắn lang, không có dòng dịch máy', async () => {
+        giaNoiDung(tuyenThe(1, { note: 'Ghi chú.' }));
+        renderApp('/tu/1');
+        expect((await screen.findByText('Ghi chú.')).hasAttribute('lang')).toBe(false);
+        expect(screen.queryByText('Bản dịch máy, chưa duyệt.')).toBeNull();
     });
 });
 
