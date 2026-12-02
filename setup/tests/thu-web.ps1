@@ -46,7 +46,8 @@ try {
     if (-not $up) { throw "php artisan serve không mở cổng $WebPort." }
     Out-Log "Máy chủ chạy ở $base"
 
-    Test-Page 'trang chào có chữ Việt' '/' 200 'Học tiếng Đức cho người Việt' | Out-Null
+    # Từ G3 tuần 2 người mới vào thấy tiếng Anh (NGON_NGU_MAC_DINH mặc định là en)
+    Test-Page 'trang chào tiếng Anh (mặc định)' '/' 200 'Learn German from A1 to B2' | Out-Null
     Test-Page 'trang chào có chữ Đức' '/' 200 'Straße' | Out-Null
     # App học cần đăng nhập: chưa đăng nhập thì về trang đăng nhập (Invoke-WebRequest đi theo chuyển hướng)
     Test-Page 'app học dẫn về trang đăng nhập' '/app/hom-nay' 200 'name="password"' | Out-Null

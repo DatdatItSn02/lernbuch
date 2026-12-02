@@ -15,7 +15,9 @@ Viết 30/11/2026, cập nhật 03/12. Đây là những việc chỉ bạn làm
 | 7 | Thử nhập nội dung bằng file mẫu | G2 tuần 4 | biết cách nhập bài mới | **làm được từ 02/12** |
 | 8 | Tạo database thử trên alwaysdata (không cần site) | G3 tuần 1 | diễn tập bản mới trên bản sao dữ liệu thật | cần trước G3 tuần 4 |
 | 9 | Xem trang Kiểm tra chất lượng | G3 tuần 1 | biết nội dung còn thiếu gì | **làm được từ 02/12** |
-| 10 | Bật lại đăng nhập khi muốn (nút ở trang quản trị) | G3 tuần 2 | không còn sửa `XEM_THU` rồi deploy | sau khi tuần 2 lên web |
+| 10 | Bật lại đăng nhập khi muốn (nút ở trang quản trị) | G3 tuần 2 | không còn sửa `XEM_THU` rồi deploy | **làm được từ 03/12** |
+| 11 | Đồng ý điền 219 tên tiếng Anh của bài ngữ pháp (`dien-goi`, chế độ ghi) | G3 tuần 2 | người dùng tiếng Anh thấy tên bài bằng tiếng Anh | nhắn "đồng ý ghi tên bài" |
+| 12 | Chọn người duyệt nội dung và bản dịch | G3 tuần 3, 8 | nhãn "chưa duyệt" được gỡ dần | trước tuần 8 |
 
 **Vì sao trang quản trị của bạn chỉ có "Bảng điều khiển" (lỗi của Claude, phát hiện 02/12):** tài khoản quản trị của bạn được tạo bằng lệnh của bản đầu tiên, lúc đó lệnh chưa gán vai trò. Từ G1, mọi mục trong trang quản trị hiện theo vai trò, nên tài khoản vào được nhưng không thấy mục nào. Bản sửa đã lên web thật ngày 02/12 và đã gán vai trò "Quản trị cao nhất" cho tài khoản đó: tải lại `/admin` là thấy đủ các mục (Cài đặt AI, Trợ giúp, Nhập nội dung, Kiểm tra chất lượng).
 
@@ -107,8 +109,16 @@ Khi nào bán thật thì cần lên gói trả tiền của alwaysdata (gói Fr
 
 `/admin` → **Nội dung → Kiểm tra chất lượng**: mỗi dòng là một loại thiếu sót (danh từ thiếu mạo từ, câu bài tập chưa có giải thích, bài chưa có bộ bài, chỗ thiếu tên tiếng Anh). Không cần sửa ngay; xem để biết khối lượng nội dung còn phải bổ sung, và báo Claude nếu số nào trông sai.
 
+## 10 đến 12. Việc mới từ G3 tuần 2 và tuần 3
+
+- **Tuần 2 đã lên web thật ngày 03/12** (có sao lưu trước). Người mới vào thấy tiếng Anh; đổi tiếng ở Cài đặt hoặc cuối trang đăng nhập. Tài khoản của bạn vẫn tiếng Việt.
+- **Bật lại đăng nhập:** `/admin` → **Hệ thống → Đăng nhập của website** → "Bật đăng nhập". Hiện đang tắt (khách vào thẳng bằng tài khoản xem thử).
+- **Tên tiếng Anh của bài ngữ pháp:** lần chạy thử ngày 03/12 báo sẽ điền 219 tên, không đụng gì khác. Tên do Claude dịch, chưa ai duyệt; sửa từng tên ở `/admin` → **Ngữ pháp**. Nhắn "đồng ý ghi tên bài" thì Claude chạy.
+- **Bản dịch máy (sau tuần 3):** Claude chạy thử trước, báo số chuỗi và số lượt gọi AI, bạn đồng ý rồi mới dịch. Dịch hết cần khoảng 190 lượt gọi Gemini. Lệnh chỉ dùng nửa hạn mức ngày (100 lượt) nên mất 2 ngày; muốn xong trong một ngày thì vào **Cài đặt AI** nâng "Lượt mỗi ngày" lên 500 trước khi chạy. Dịch xong, đọc và sửa ở `/admin` → **Nội dung → Bản dịch**; bấm "Duyệt" thì dòng "Machine translation, not yet reviewed" biến mất khỏi chỗ đó.
+- **Ai duyệt:** bạn, một giáo viên, hay để nhãn "chưa duyệt" tới khi có người. Chưa cần trả lời ngay.
+
 ## Nhắc thêm
 
-- Giao diện đăng nhập trên web thật vẫn đang tắt tạm theo yêu cầu của bạn (khách vào thẳng bằng tài khoản xem thử). Sau khi tuần 2 lên web thật, bạn tự bật tắt ở `/admin` → **Hệ thống → Đăng nhập của website** (chỉ tài khoản quản trị cao nhất thấy mục này). Trước lúc đó, muốn bật lại thì nhắn Claude.
+- Giao diện đăng nhập trên web thật vẫn đang tắt tạm theo yêu cầu của bạn (khách vào thẳng bằng tài khoản xem thử); bật lại theo mục 10.
 - Bản sao lưu database nằm trên alwaysdata, giữ 7 bản mới nhất. Cách khôi phục: `docs/huong-dan-alwaysdata.md`, mục "Sao lưu và khôi phục database".
 - Mỗi lần Opus làm xong một tuần, Claude sẽ hỏi bạn trước khi đưa lên web thật; trả lời "đồng ý" là đủ.

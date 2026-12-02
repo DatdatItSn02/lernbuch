@@ -8,6 +8,8 @@ Viết 29/11/2026. Nhánh `work/g3-tuan1`, tách từ `work/g2-tuan5` (`4881b0b`
 
 ## 0. G3 chia tuần (đề xuất của người soạn, chưa duyệt; chỉ tuần 1 là việc của file này)
 
+**Bảng dưới đã cũ: bản đang dùng ở `docs/lo-trinh-g3.md` (cập nhật 03/12).**
+
 | Tuần | Việc |
 | --- | --- |
 | 1 | nền dữ liệu của gói, ngữ pháp và bài tập sắp xếp lại, Kiểm tra chất lượng |
