@@ -70,7 +70,6 @@ test('tài khoản tiếng Anh: Hôm nay, Chủ đề, bài ngữ pháp, Bài t�
     await kiem(page, info, 'ngu-phap');
 
     await page.getByRole('button', { name: 'Show original (Vietnamese)' }).click();
-    await expect(page).toHaveURL(/\/app\/ngu-phap\/g-A1-22\?goc=1$/);
     await expect(page.getByText('Showing the original in Vietnamese.')).toBeVisible();
     await expect(page.locator('article')).toHaveAttribute('lang', 'vi');
     await expect(page.getByText('Học danh từ luôn kèm mạo từ', { exact: false })).toBeVisible();

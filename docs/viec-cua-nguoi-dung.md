@@ -1,22 +1,22 @@
 # Việc của bạn, từ G2 tuần 3 đến nay
 
-Viết 30/11/2026, cập nhật 03/12. Đây là những việc chỉ bạn làm được (đặt khoá, bấm trên tài khoản của bạn, đọc và quyết định). Web thật đang chạy bình thường; không việc nào dưới đây làm web hỏng nếu để chậm. Claude không bao giờ cần biết giá trị khoá hay mật khẩu: đừng dán chúng vào khung chat.
+Viết 30/11/2026, cập nhật 03/12 (sau G3 tuần 3). Đây là những việc chỉ bạn làm được (đặt khoá, bấm trên tài khoản của bạn, đọc và quyết định). Web thật đang chạy bình thường; không việc nào dưới đây làm web hỏng nếu để chậm. Claude không bao giờ cần biết giá trị khoá hay mật khẩu: đừng dán chúng vào khung chat.
 
 ## Tóm tắt
 
 | # | Việc | Từ tuần | Mở ra cái gì | Gấp không |
 | --- | --- | --- | --- | --- |
-| 1 | Trả lời ba câu hỏi | G3 tuần 1, 2 | điền dữ liệu gói 29/11; cách chọn tiếng; giọng dự phòng | **xong**: chọn giọng `kerstin` (02/12); còn đồng ý cho tạo lại audio (mục 1) |
+| 1 | Trả lời ba câu hỏi | G3 tuần 1, 2 | điền dữ liệu gói 29/11; cách chọn tiếng; giọng dự phòng | **xong**: giọng `kerstin`, audio đã tạo lại và đổi `AUDIO_GIONG` (03/12) |
 | 2 | Khoá Gemini | G2 tuần 1 | mọi chức năng AI | **xong 02/12** |
 | 3 | Chạy thử model thật, đọc 10 câu | G2 tuần 5 | chấm xong mục 3, 12 của G2 | Claude đã chạy lại; bạn đọc 10 câu |
 | 4 | Bật AI cho tài khoản của bạn, thử 10 việc | G2 tuần 5 | cổng nghiệm thu G2 | **làm được từ 02/12** |
 | 5 | Khoá Azure, đọc thử 5 lượt | G2 tuần 3 | điểm phát âm thật (mục 13) | khoá đã nạp 02/12; còn bước 6 đến 8 |
 | 6 | Đọc và sửa 12 câu hỏi thường gặp | G2 tuần 3 | trang Trợ giúp đúng ý bạn | **làm được từ 02/12**; bản tiếng Anh sau khi tuần 2 lên web |
 | 7 | Thử nhập nội dung bằng file mẫu | G2 tuần 4 | biết cách nhập bài mới | **làm được từ 02/12** |
-| 8 | Tạo database thử trên alwaysdata (không cần site) | G3 tuần 1 | diễn tập bản mới trên bản sao dữ liệu thật | cần trước G3 tuần 4 |
+| 8 | Tạo database thử trên alwaysdata (không cần site) | G3 tuần 1 | diễn tập bản mới trên bản sao dữ liệu thật | cần trước G3 tuần 4; cách làm ở mục 8 (Claude đã gửi các bước 03/12) |
 | 9 | Xem trang Kiểm tra chất lượng | G3 tuần 1 | biết nội dung còn thiếu gì | **làm được từ 02/12** |
 | 10 | Bật lại đăng nhập khi muốn (nút ở trang quản trị) | G3 tuần 2 | không còn sửa `XEM_THU` rồi deploy | **làm được từ 03/12** |
-| 11 | Đồng ý điền 219 tên tiếng Anh của bài ngữ pháp (`dien-goi`, chế độ ghi) | G3 tuần 2 | người dùng tiếng Anh thấy tên bài bằng tiếng Anh | nhắn "đồng ý ghi tên bài" |
+| 11 | Đồng ý điền 219 tên tiếng Anh của bài ngữ pháp (`dien-goi`, chế độ ghi) | G3 tuần 2 | người dùng tiếng Anh thấy tên bài bằng tiếng Anh | **xong 03/12** (219 tên); sửa từng tên ở Ngữ pháp |
 | 12 | Chọn người duyệt nội dung và bản dịch | G3 tuần 3, 8 | nhãn "chưa duyệt" được gỡ dần | trước tuần 8 |
 
 **Vì sao trang quản trị của bạn chỉ có "Bảng điều khiển" (lỗi của Claude, phát hiện 02/12):** tài khoản quản trị của bạn được tạo bằng lệnh của bản đầu tiên, lúc đó lệnh chưa gán vai trò. Từ G1, mọi mục trong trang quản trị hiện theo vai trò, nên tài khoản vào được nhưng không thấy mục nào. Bản sửa đã lên web thật ngày 02/12 và đã gán vai trò "Quản trị cao nhất" cho tài khoản đó: tải lại `/admin` là thấy đủ các mục (Cài đặt AI, Trợ giúp, Nhập nội dung, Kiểm tra chất lượng).
@@ -25,7 +25,7 @@ Viết 30/11/2026, cập nhật 03/12. Đây là những việc chỉ bạn làm
 
 Bạn đã trả lời ngày 02/12: (1) có chạy `ghi`: đã chạy, điền 953 dòng; (2) người mới vào luôn thấy tiếng Anh: đã sửa kế hoạch tuần 2; (3) giọng dự phòng là giọng nữ: còn chờ bạn chọn một trong ba giọng (nghe ba file `de_DE-kerstin-low.mp3`, `de_DE-ramona-low.mp3`, `de_DE-eva_k-x_low.mp3`).
 
-**Giọng `kerstin` (03/12):** tuần 2 đã xong phần code: từ và câu đọc bằng giọng trình duyệt, file Piper chỉ là dự phòng. Đổi file dự phòng sang `de_DE-kerstin-low` nghĩa là tạo lại khoảng 12 nghìn file trên alwaysdata (workflow `audio`, chế độ `tao-het`) rồi đổi `AUDIO_GIONG`. Việc này chạm web thật nên Claude chỉ làm khi bạn nhắn "đồng ý tạo lại audio kerstin".
+**Giọng `kerstin` (xong 03/12):** file dự phòng đã tạo lại bằng `de_DE-kerstin-low` và `AUDIO_GIONG` đã đổi trên web thật. Bộ file giọng cũ (khoảng 68 MB) vẫn nằm trên alwaysdata; muốn dọn thì nhắn Claude.
 
 1. **Chạy `dien-goi` ở chế độ `ghi` trên web thật?** Lần chạy thử ngày 29/11 cho biết sẽ điền: 34 tên tiếng Anh của chủ đề, 33 của chương, nhóm con của chương B2-6, vai trò và tên của 219 bài ngữ pháp, 265 tên tiếng Anh của bộ bài, 35 bộ chỉ hiện cho người học qua tiếng Việt, cỡ phiên của 364 bộ, 2 liên kết bài với chủ đề. Lệnh chỉ điền ô đang trống và đã có bản sao lưu ngày 29/11. Nhắn "chạy ghi" là Claude chạy. Để sau cũng được: lần deploy tuần 2 sẽ hỏi lại và điền một thể.
 2. **Người mới vào thấy tiếng gì?** Kế hoạch tuần 2 đang là: trình duyệt để tiếng Việt thì thấy tiếng Việt, còn lại thấy tiếng Anh. Muốn ai mới vào cũng thấy tiếng Anh thì nhắn trước khi Opus làm tuần 2.
@@ -113,8 +113,8 @@ Khi nào bán thật thì cần lên gói trả tiền của alwaysdata (gói Fr
 
 - **Tuần 2 đã lên web thật ngày 03/12** (có sao lưu trước). Người mới vào thấy tiếng Anh; đổi tiếng ở Cài đặt hoặc cuối trang đăng nhập. Tài khoản của bạn vẫn tiếng Việt.
 - **Bật lại đăng nhập:** `/admin` → **Hệ thống → Đăng nhập của website** → "Bật đăng nhập". Hiện đang tắt (khách vào thẳng bằng tài khoản xem thử).
-- **Tên tiếng Anh của bài ngữ pháp:** lần chạy thử ngày 03/12 báo sẽ điền 219 tên, không đụng gì khác. Tên do Claude dịch, chưa ai duyệt; sửa từng tên ở `/admin` → **Ngữ pháp**. Nhắn "đồng ý ghi tên bài" thì Claude chạy.
-- **Bản dịch máy (sau tuần 3):** Claude chạy thử trước, báo số chuỗi và số lượt gọi AI, bạn đồng ý rồi mới dịch. Dịch hết cần khoảng 190 lượt gọi Gemini. Lệnh chỉ dùng nửa hạn mức ngày (100 lượt) nên mất 2 ngày; muốn xong trong một ngày thì vào **Cài đặt AI** nâng "Lượt mỗi ngày" lên 500 trước khi chạy. Dịch xong, đọc và sửa ở `/admin` → **Nội dung → Bản dịch**; bấm "Duyệt" thì dòng "Machine translation, not yet reviewed" biến mất khỏi chỗ đó.
+- **Tên tiếng Anh của bài ngữ pháp (đã ghi 03/12):** 219 tên do Claude dịch, chưa ai duyệt; sửa từng tên ở `/admin` → **Ngữ pháp**.
+- **Bản dịch máy (tuần 3 xong code, chờ bạn đồng ý đưa lên web thật):** Claude chạy thử trước, báo số chuỗi và số lượt gọi AI, bạn đồng ý rồi mới dịch. Dịch hết cần khoảng 190 lượt gọi Gemini. Lệnh chỉ dùng nửa hạn mức ngày (100 lượt) nên mất 2 ngày; muốn xong trong một ngày thì vào **Cài đặt AI** nâng "Lượt mỗi ngày" lên 500 trước khi chạy. Dịch xong, đọc và sửa ở `/admin` → **Nội dung → Bản dịch**; bấm "Duyệt" thì dòng "Machine translation, not yet reviewed" biến mất khỏi chỗ đó.
 - **Ai duyệt:** bạn, một giáo viên, hay để nhãn "chưa duyệt" tới khi có người. Chưa cần trả lời ngay.
 
 ## Nhắc thêm

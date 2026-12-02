@@ -214,3 +214,10 @@ Mỗi quyết định tự chọn ngoài file này ghi một dòng ở đây: ng
 - 03/12 (Fable): số đo ở mục 0 cho thấy việc dịch nhỏ hơn tên gọi "dịch 219 bài" nhiều, vì phần lớn ví dụ đã có tiếng Anh. Dịch chạy trên web thật (nội dung chỉ có ở đó), bằng khoá Gemini đã đặt, có để dành nửa hạn mức ngày cho người học.
 - 03/12 (Fable): nhãn "chưa duyệt" đặt theo bài (một dòng đầu bài) và theo câu hỏi (một dòng), không gắn vào từng đoạn, để trang không rối. Tên bộ bài dịch máy không gắn nhãn, giống tên tiếng Anh nháp của gói 29/11.
 - 03/12 (Fable): "thẻ từ và tra từ mở rộng" rời khỏi tuần 3, thành tuần 6. Dữ liệu cho phần này hiện rất mỏng (50 thẻ có sắc thái, chưa có cụm đi kèm, chưa có mức ưu tiên), cần soạn riêng.
+- 03/12 (Opus): `BoNoiGia` loại `mt` chỉ bỏ dấu tiếng Việt (từng chữ qua `Str::ascii`), không `Str::ascii` cả chuỗi: cả chuỗi thì mất ü, ß, `→` và bản giả trượt `hopLe` (`chu_duc`, `ky_hieu`).
+- 03/12 (Opus): mỗi lượt gọi AI (kể cả lượt thử lại) có một dòng `ai_requests`, không chỉ mỗi lô: Thống kê AI đếm đúng số lượt đã tốn hạn mức.
+- 03/12 (Opus): thêm loại `tao_tay` ("Tạo tay") vào `NguonDich::LOAI` cho dòng tạo ở trang Bản dịch; `tatCa` không bao giờ trả loại này.
+- 03/12 (Opus): tên bộ bài trong bài ngữ pháp lùi theo cùng thứ tự với danh sách bộ: `title_en` → bản dịch → tiếng Việt.
+- 03/12 (Opus): trang Bản dịch ghi nhật ký qua `GhiNhatKy` của model (create, update, delete), không gọi `NhatKy::ghi` tay; lệnh dịch lưu bằng `insertOrIgnore` nên không sinh một dòng nhật ký cho mỗi bản dịch, chỉ một dòng tổng `noi_dung.dich_may`.
+- 03/12 (Opus): `chuoi_chua_dich` nhớ cả số và 10 mẫu (một khoá `kiem-tra-chat-luong:chuoi-chua-dich`), vì mẫu cũng phải đi hết nội dung.
+
