@@ -1,8 +1,8 @@
 workflow: ci  job: deploy  status: success
-commit: f5da99192367ecf21215ea013d2c83cc9de78730  ref: main  run: 46721348002
+commit: 4c9f1483d9f14db452286cfad51dd95f8764773b  ref: main  run: 46773709546
 
-✔ Web đã chạy bản 20261201191023-f5da991 sau khoảng 0 giây
-✔ /up trả 200 (20261201191023-f5da991)
+✔ Web đã chạy bản 20261201235837-4c9f148 sau khoảng 0 giây
+✔ /up trả 200 (20261201235837-4c9f148)
 
 ----- cuối log -----
 Installing dependencies from lock file
@@ -366,7 +366,7 @@ Generating optimized autoload files
 84 packages you are using are looking for funding.
 Use the `composer fund` command to find out more!
 
-added 303 packages in 4s
+added 303 packages in 5s
 
 > build
 > vite build
@@ -417,23 +417,26 @@ public/build/assets/main-COy5ACVh.js                                     505.14 
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 1.07s[39m
--rw-r--r-- 1 runner runner 16M Dec  1 19:10 /tmp/20261201191023-f5da991.tgz
+[32m✓ built in 1.11s[39m
+-rw-r--r-- 1 runner runner 16M Dec  1 23:58 /tmp/20261201235837-4c9f148.tgz
 Trước deploy: /up trả 200
-Bản đang chạy: 20261129110049-f5da991
-Dung lượng: 119M	releases/20261128210331-93a4a51
+Bản đang chạy: 20261201191023-f5da991
 Dung lượng: 119M	releases/20261129005247-c5baba4
 Dung lượng: 119M	releases/20261129110049-f5da991
+Dung lượng: 119M	releases/20261201191023-f5da991
 Dung lượng: 77M	shared
 Dung lượng: 30M	.
 Nhịp trong 10 phút qua: 10/10 (cần ít nhất 9).
-== Giải nén 20261201191023-f5da991
+== Giải nén 20261201235837-4c9f148
 == Cập nhật .env (giữ APP_KEY cũ)
 == Sao lưu database (khi có migration mới, giữ 7 bản)
-Không có migration mới, không sao lưu
+Đã sao lưu: 20261201235931-20261201235837-4c9f148.sql.gz (3.4 MB), đang giữ 3 bản
 == Migration
 
-   INFO  Nothing to migrate.  
+   INFO  Running migrations.  
+
+  2026_12_09_000001_quan_tri_cao_nhat_cho_tai_khoan_cu   Quản trị cao nhất: đã gán cho 1 tài khoản nhân viên chưa có vai trò.
+......... 116.59ms DONE
 
 == Dữ liệu khởi tạo (seed.sql: ngôn ngữ, khoá học, vai trò; chạy lại không nhân đôi, không đè chỗ đã sửa trong admin)
 
@@ -443,24 +446,24 @@ Không có migration mới, không sao lưu
 
    INFO  Caching framework bootstrap, configuration, and metadata.  
 
-  config ....................................................... 315.45ms DONE
-  events ......................................................... 4.61ms DONE
-  routes ........................................................ 97.12ms DONE
+  config ........................................................ 81.20ms DONE
+  events ......................................................... 3.78ms DONE
+  routes ....................................................... 394.47ms DONE
   views .......................................................... 1 giây DONE
-  blade-icons .................................................... 5.71ms DONE
-  filament ...................................................... 11.65ms DONE
+  blade-icons .................................................... 4.94ms DONE
+  filament ....................................................... 9.28ms DONE
 
-== Đổi current sang 20261201191023-f5da991
+== Đổi current sang 20261201235837-4c9f148
 
    INFO  Broadcasting queue restart signal.  
 
 == Giữ 3 bản gần nhất (và luôn giữ bản tốt gần nhất để còn chỗ quay lại)
 == Dung lượng (gói Free: 1 GB tính chung file, mail và database)
-Thư mục app: 463M
-Cả thư mục nhà: 468M
+Thư mục app: 467M
+Cả thư mục nhà: 470M
 Database: 42.8M (94 bảng)
 Nội dung: 11882 thẻ, 620 chủ đề nhỏ, 219 bài ngữ pháp, 6887 câu bài tập, 889 động từ, 10875 file audio
-Sao lưu: 2 bản, 6.8 MB
-Xong: 20261201191023-f5da991
-✔ Web đã chạy bản 20261201191023-f5da991 sau khoảng 0 giây
-✔ /up trả 200 (20261201191023-f5da991)
+Sao lưu: 3 bản, 10.3 MB
+Xong: 20261201235837-4c9f148
+✔ Web đã chạy bản 20261201235837-4c9f148 sau khoảng 0 giây
+✔ /up trả 200 (20261201235837-4c9f148)
