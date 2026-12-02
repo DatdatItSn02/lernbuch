@@ -330,6 +330,12 @@ dat	pest	-	tests/Feature/AiQuanTriPromptTest.php	Dùng bản này: lượt hỏi
 dat	pest	-	tests/Feature/AiQuanTriPromptTest.php	Quay lại bản trước: trả về bản cũ, có nhật ký; bản đầu tiên không có nút quay lại
 dat	pest	-	tests/Feature/AiQuanTriPromptTest.php	đổi model ở Cài đặt AI thì lượt kế tiếp gửi model mới
 dat	pest	-	tests/Feature/AiQuanTriPromptTest.php	content_editor gọi thẳng hành động trên trang cũng bị từ chối
+dat	pest	-	tests/Feature/AiTheoTiengTest.php	tiếng Việt: prompt hệ thống và lời nhắc y như trước (không có câu tiếng), khoá bộ nhớ không có lang
+dat	pest	-	tests/Feature/AiTheoTiengTest.php	tiếng Anh: prompt hệ thống có câu tiếng Anh ở cuối, nghĩa gửi đi là nghĩa tiếng Anh
+dat	pest	-	tests/Feature/AiTheoTiengTest.php	bộ nhớ: câu trả lời cho người học tiếng Việt không dùng cho người học tiếng Anh và ngược lại
+dat	pest	-	tests/Feature/AiTheoTiengTest.php	dịch: đích không phải tiếng Đức là tiếng Anh khi giao diện tiếng Anh, tiếng Việt khi giao diện tiếng Việt
+dat	pest	-	tests/Feature/AiTheoTiengTest.php	thẻ thiếu nghĩa tiếng Anh: gửi nghĩa tiếng Việt, không gửi chuỗi rỗng hay "?"
+dat	pest	-	tests/Feature/AiTheoTiengTest.php	SoanLoiNhac: lang vi, lạ hoặc không có thì prompt hệ thống không đổi; en thì nối đúng một câu
 dat	pest	-	tests/Feature/AiThongKeTest.php	từng cột của một ngày đúng số; lượt sát nửa đêm nằm đúng ngày; ngày không có lượt là 0
 dat	pest	-	tests/Feature/AiThongKeTest.php	theo loại 7 ngày; hôm nay so với trần chỉ đếm lượt tới nhà cung cấp
 dat	pest	-	tests/Feature/AiThongKeTest.php	chấm phát âm không tính vào lượt của Gemini; đếm riêng lượt hôm nay và phút Azure trong tháng (giờ UTC)
@@ -497,6 +503,9 @@ dat	pest	-	tests/Feature/DienGoiLenhTest.php	file hỏng: mã 1, báo lý do, kh
 dat	pest	-	tests/Feature/DienGoiLenhTest.php	file hỏng: mã 1, báo lý do, không ghi gì with data set "dataset "vai trò lạ""
 dat	pest	-	tests/Feature/DienGoiLenhTest.php	file hỏng: mã 1, báo lý do, không ghi gì with data set "dataset "cỡ phiên 31""
 dat	pest	-	tests/Feature/DienGoiLenhTest.php	file hỏng: mã 1, báo lý do, không ghi gì with data set "dataset "cỡ phiên 4""
+dat	pest	-	tests/Feature/DienGoiLenhTest.php	file hỏng: mã 1, báo lý do, không ghi gì with data set "dataset "tên tiếng Anh của bài rỗng""
+dat	pest	-	tests/Feature/DienGoiLenhTest.php	file hỏng: mã 1, báo lý do, không ghi gì with data set "dataset "tên tiếng Anh của bài quá 200 ký tự""
+dat	pest	-	tests/Feature/DienGoiLenhTest.php	file hỏng: mã 1, báo lý do, không ghi gì with data set "dataset "tên tiếng Anh của bài không phải chữ""
 dat	pest	-	tests/Feature/DienGoiLenhTest.php	file thật của gói: đọc được, đúng các con số đã ghi trong danh sách việc; chạy thử trên dữ liệu thử không lỗi
 dat	pest	-	tests/Feature/DungLuongTest.php	in dung lượng database và số bảng, rồi số nội dung đã xuất bản, theo dạng deploy ghi lại
 dat	pest	-	tests/Feature/DungLuongTest.php	không đo được database thì báo lỗi mà không lộ chi tiết kết nối
@@ -611,6 +620,7 @@ dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	tài khoản AI (12, 13) tron
 dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	tài khoản 14, 15 dùng được AI ngay; chạy lại thì mất cuộc trò chuyện, bài học AI, câu đã viết, nhật ký AI
 dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	tài khoản 16 chấm phát âm được ngay; 16, 17 chạy lại thì mất lượt chấm, báo lỗi, yêu cầu Liên hệ, dấu đã đọc; tài khoản khác giữ nguyên
 dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	không tạo gì trên máy chủ thật, kể cả khi chạy db:seed --force
+dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	tài khoản 19 dùng giao diện tiếng Anh, chạy lại thì về tiếng Anh; tài khoản khác giữ tiếng Việt
 dat	pest	-	tests/Feature/NhapAudioTest.php	sau bước Nhập: danh sách cần tạo có đủ 4 từ nháp của lượt, không có thẻ nháp khác; có file rồi thì không in nữa
 dat	pest	-	tests/Feature/NhapAudioTest.php	xuất bản khi còn thiếu file: ghi chữ thiếu kèm lý do; thẻ thiếu file trả audio rỗng, thẻ có file trả địa chỉ
 dat	pest	-	tests/Feature/NhapChayThuTest.php	file mẫu trên database trống: mọi mục là tạo mới, đúng số mục từng loại, không ghi dòng nào
