@@ -116,7 +116,7 @@ Khi nào bán thật thì cần lên gói trả tiền của alwaysdata (gói Fr
 - **Tên tiếng Anh của bài ngữ pháp (đã ghi 03/12):** 219 tên do Claude dịch, chưa ai duyệt; sửa từng tên ở `/admin` → **Ngữ pháp**.
 - **Bản dịch máy (tuần 3 xong code, chờ bạn đồng ý đưa lên web thật):** Claude chạy thử trước, báo số chuỗi và số lượt gọi AI, bạn đồng ý rồi mới dịch. Dịch hết cần khoảng 190 lượt gọi Gemini. Lệnh chỉ dùng nửa hạn mức ngày (100 lượt) nên mất 2 ngày; muốn xong trong một ngày thì vào **Cài đặt AI** nâng "Lượt mỗi ngày" lên 500 trước khi chạy. Dịch xong, đọc và sửa ở `/admin` → **Nội dung → Bản dịch**; bấm "Duyệt" thì dòng "Machine translation, not yet reviewed" biến mất khỏi chỗ đó.
 - **Ai duyệt:** bạn, một giáo viên, hay để nhãn "chưa duyệt" tới khi có người. Chưa cần trả lời ngay.
-- **Lịch ôn FSRS (tuần 4), ba lần Claude sẽ hỏi bạn:** (1) đưa phần diễn tập lên web thật (không đổi gì người học thấy); (2) đưa tuần 4 lên web thật: lịch ôn **vẫn như cũ**, chỉ thêm công tắc; (3) sau khi xem báo cáo diễn tập và số liệu chạy thử, đồng ý bật FSRS. Bật rồi vẫn tắt lại được; mức và hạn ôn của thẻ đang học không đổi lúc bật, chỉ khoảng ôn của những lần sau dài ngắn theo từng thẻ.
+- **Lịch ôn FSRS (tuần 4, code xong 03/12), Claude hỏi bạn hai lần:** (1) đưa diễn tập và tuần 4 lên web thật cùng lúc: không có migration, lịch ôn **vẫn như cũ**, chỉ thêm công tắc; sau đó Claude chạy diễn tập trên bản sao database và chạy thử lệnh chuyển, báo số; (2) xem số liệu đó rồi đồng ý bật FSRS. Bật rồi vẫn tắt lại được; mức và hạn ôn của thẻ đang học không đổi lúc bật, chỉ khoảng ôn của những lần sau dài ngắn theo từng thẻ.
 
 ## Nhắc thêm
 

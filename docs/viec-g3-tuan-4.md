@@ -141,7 +141,7 @@ Mẫu lệnh: `app/Console/Commands/DichMay.php`. Mẫu workflow: `dich-may.yml`
 - [x] **T2. `lib/fsrs.ts`, `chamThe`, `xemTruoc`** (1.7 phần tính) và `fsrs.test.ts` chạy hết `fsrs.json`. Chạy được ở máy này: làm T2 trước khi đẩy T1 để bắt lỗi chép công thức sớm.
 - [x] **T3. `LichOn`, `GhiLuotCham`** (1.4, 1.5).
 - [x] **T4. `theChoPhien`** (1.6).
-- [ ] **Đẩy đợt 1.**
+- [x] **Đẩy đợt 1.**
 
 ### Đợt 2: app, lệnh, quản trị
 
@@ -150,7 +150,7 @@ Mẫu lệnh: `app/Console/Commands/DichMay.php`. Mẫu workflow: `dich-may.yml`
 - [x] **T7. Khối "Lịch ôn" ở Cài đặt học** (1.9).
 - [x] **T8. `web-checks.sh`, test trình duyệt** (1.10): `hoc.spec.ts` thêm khẳng định nút của một thẻ mới ghi "2 ngày" (Tốt) và "8 ngày" (Dễ); `quan-tri.spec.ts` thấy "FSRS-6" ở Cài đặt học.
 - [x] **T9. Tài liệu.**
-- [ ] **Đẩy đợt 2**, thông điệp có `[anh]`. CI xanh rồi chạy bộ dò Impeccable và `nightly` như tuần 3.
+- [x] **Đẩy đợt 2**, thông điệp có `[anh]`. CI xanh rồi chạy bộ dò Impeccable và `nightly` như tuần 3.
 - [ ] **T10. Diễn tập** (cần việc A đã ở `main`): `gh workflow run dien-tap.yml --ref work/g3-tuan4 -f lenh="app:chuyen-fsrs --ghi;app:chuyen-fsrs --ghi"`. Đọc báo cáo ở nhánh `ci-results`: lần một chuyển đủ số thẻ và các số trước, sau bằng nhau; lần hai chuyển 0; các trang trả 200. Chép các số đó vào báo cáo cuối tuần.
 
 ## 3. Tự kiểm tuần 4 và file test
@@ -190,4 +190,4 @@ Mỗi quyết định tự chọn ngoài file này ghi một dòng ở đây: ng
 - 03/12 (Opus): `chamThe` của app cũng tự đổi thẻ `box ≥ 1` mà `s` null bằng `tuMuc` (như bản Python), dù máy chủ luôn gửi giá trị đã đổi.
 - 03/12 (Opus): `capNhatTuMayChu` bỏ khoá `fsrs` của thẻ trong gói khi máy chủ trả kết quả không có `fsrs` (lịch đã tắt), để app không tính theo FSRS sau khi tắt.
 - 03/12 (Opus): lệnh `app:chuyen-fsrs` ghi nhật ký thẳng vào `audit_logs` với `actor_id` null như `app:dich-may`; thời gian in theo giờ Việt Nam.
-
+- 03/12 (Opus): đợt 2 (`d7bdb64`): CI php và web đạt, `nightly` đạt trên 5 database, Impeccable 0 lỗi trên 167 trang. T10 chờ đưa lên `main` (GitHub chỉ chạy tay workflow đã có ở nhánh mặc định).
