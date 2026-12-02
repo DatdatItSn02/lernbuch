@@ -89,8 +89,8 @@ it('danh sách bộ bài: theo thứ tự, kèm bài ngữ pháp, chương, số
         ['slug' => 'dx-v1-1A', 'title' => '1A · Điền từ vào chỗ trống', 'section' => 'review', 'level' => null, 'lesson' => null, 'group' => 'Bài 1 · Person & Familie', 'note' => null, 'count' => 2, 'done' => 0, 'weak' => 0, 'session' => null],
         ['slug' => 'pl-e', 'title' => 'Số nhiều: Thêm -e', 'section' => 'plural', 'level' => null, 'lesson' => 'g-A1-23', 'group' => 'Số nhiều', 'note' => 'Việc cần làm: viết dạng số nhiều của danh từ. Quy tắc: nhiều danh từ giống đực và giống trung một âm tiết thêm -e.', 'count' => 3, 'done' => 0, 'weak' => 0, 'session' => null],
     ])->and($d['lessons'])->toBe([
-        ['slug' => 'g-A1-22', 'title' => 'Genus: der, die, das  ·  Giống: der, die, das', 'level' => 'A1', 'chapter' => 'A1-1'],
-        ['slug' => 'g-A1-23', 'title' => 'Plural  ·  Số nhiều', 'level' => 'A1', 'chapter' => 'A1-1'],
+        ['slug' => 'g-A1-22', 'title' => 'Genus: der, die, das  ·  Giống: der, die, das', 'title_de' => null, 'title_local' => null, 'level' => 'A1', 'chapter' => 'A1-1'],
+        ['slug' => 'g-A1-23', 'title' => 'Plural  ·  Số nhiều', 'title_de' => null, 'title_local' => null, 'level' => 'A1', 'chapter' => 'A1-1'],
     ])->and($d['chapters'])->toBe([['code' => 'A1-1', 'level' => 'A1', 'no' => 1, 'name' => 'Danh từ & mạo từ', 'subgroups' => []]])
         ->and($d['empty_chapters'])->toBe([]);
 });

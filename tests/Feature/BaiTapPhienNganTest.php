@@ -36,6 +36,22 @@ it('danh sách: bộ có cỡ phiên, tên và nhóm theo tiếng; bộ chưa đ
         ->and($bo['bt-LB3']['title'])->toBe('Giống danh từ & mạo từ (der / die / das)');
 });
 
+it('danh sách: bài gắn bộ có tên Đức và tên theo tiếng giao diện; tiếng Anh dùng title_en', function () {
+    $bai = collect($this->getJson('/api/v1/bai-tap')->json('data.lessons'))->keyBy('slug');
+    expect($bai['g-B2-61'])->toMatchArray(['title_de' => 'Konnektoren', 'title_local' => 'Từ nối', 'title' => 'Konnektoren  ·  Từ nối']);
+
+    $this->actingAs(nguoiHocTiengAnh());
+    $bai = collect($this->getJson('/api/v1/bai-tap')->json('data.lessons'))->keyBy('slug');
+    expect($bai['g-B2-61'])->toMatchArray(['title_de' => 'Konnektoren', 'title_local' => 'Connectors']);
+});
+
+it('danh sách: bài chưa có tên tiếng Anh thì title_local là null (app hiện title), không để chuỗi rỗng', function () {
+    DB::table('grammar_lessons')->where('id', $this->m->bai['g-B2-61'])->update(['title_en' => '']);
+    $this->actingAs(nguoiHocTiengAnh());
+    $bai = collect($this->getJson('/api/v1/bai-tap')->json('data.lessons'))->keyBy('slug');
+    expect($bai['g-B2-61']['title_local'])->toBeNull()->and($bai['g-B2-61']['title_de'])->toBe('Konnektoren');
+});
+
 it('phiên n = cỡ phiên: không lặp câu, câu đang sai trước rồi câu chưa làm', function () {
     $bay = time();
     $cau = fn (int $i) => $this->m->cau["bt-dai:$i"];

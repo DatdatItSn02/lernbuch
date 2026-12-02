@@ -115,7 +115,7 @@ final class BaiTap
             ->get()->keyBy('set_id');
 
         $baiIds = $bo->pluck('grammar_lesson_id')->filter()->unique()->values()->all();
-        $bai = NguPhap::cacBai()->whereIn('id', $baiIds)->orderBy('sort')->orderBy('id')->get(['id', 'slug', 'title', 'level', 'chapter_id'])->keyBy('id');
+        $bai = NguPhap::cacBai()->whereIn('id', $baiIds)->orderBy('sort')->orderBy('id')->get(['id', 'slug', 'title', 'level', 'chapter_id', ...NguPhap::COT_TEN])->keyBy('id');
         $chuong = NguPhap::cacChuong($bai->pluck('chapter_id')->filter()->unique()->values()->all());
         $maChuong = array_column($chuong, 'code', 'id');
 
@@ -150,6 +150,8 @@ final class BaiTap
             $lessons[] = [
                 'slug' => (string) $x->slug,
                 'title' => (string) $x->title,
+                'title_de' => NguPhap::truongTen($x)['title_de'],
+                'title_local' => NguPhap::tenTheoTieng($x),
                 'level' => NoiDung::CAP[(int) $x->level] ?? null,
                 'chapter' => $x->chapter_id !== null ? ($maChuong[(int) $x->chapter_id] ?? null) : null,
             ];

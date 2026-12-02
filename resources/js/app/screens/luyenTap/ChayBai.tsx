@@ -10,7 +10,8 @@ import { AudioButton } from '../../components/AudioButton';
 import { Kbd } from '../../components/Kbd';
 import { chamCau, deTron, laTracNghiem, tachDe, type Diem, type LoaiCau } from '../../lib/baiTap';
 import { tron } from '../../lib/luyen';
-import { so, t } from '../../i18n';
+import { GiaiThichViet } from '../../components/ChiCoTiengViet';
+import { ngonNgu, so, t } from '../../i18n';
 import { BaoKetQua, NutDay, laGo, laNut, phimNghe, useTieuDiemTiep } from '../hoc/chung';
 import { LOP_NUT_CHINH, LOP_NUT_PHU } from './chung';
 import { flushSync } from 'react-dom';
@@ -53,7 +54,7 @@ export type DaGui = { xu: number | null; quaNhanh: boolean; chuaGui: boolean; lo
 const CHU_DAC_BIET = ['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'];
 
 const nhanCua = (c: CauChay) =>
-    c.label ?? (laTracNghiem(c) ? t('lamBai.chonDapAn') : c.kind === 'order' ? t('lamBai.sapXep') : c.kind === 'fix' ? t('lamBai.suaLoi') : t('lamBai.dienChoTrong'));
+    (ngonNgu() === 'vi' ? c.label : null) ?? (laTracNghiem(c) ? t('lamBai.chonDapAn') : c.kind === 'order' ? t('lamBai.sapXep') : c.kind === 'fix' ? t('lamBai.suaLoi') : t('lamBai.dienChoTrong'));
 
 /** Đề có chỗ trống và chữ đậm; chỗ trống có thể thay bằng ô nhập (phiếu). */
 export function De({ chu, oTrong }: { chu: string; oTrong?: ReactNode }) {
@@ -94,7 +95,7 @@ function SauTraLoi({ c, diem, traLoi }: { c: CauChay; diem: Diem; traLoi: string
                     <span lang="de">{c.answers[0]}</span>
                 </p>
             )}
-            {c.explanation && <p className="mt-1 text-ink-2">{c.explanation}</p>}
+            {c.explanation && <GiaiThichViet className="mt-1 text-ink-2">{c.explanation}</GiaiThichViet>}
             {c.ai && diem < 2 && <KiemDapAn than={c.ai} traLoi={traLoi} tuDong={nenTuGiaiThich(toi, true)} />}
             {c.baoLoi && <NutBaoLoi loai={c.baoLoi.loai} ma={c.baoLoi.ma} />}
             {c.nghe && (
@@ -430,7 +431,7 @@ function DanhSachSai({ ds }: { ds: CauChay[] }) {
                         <p lang="de" className="font-bold">
                             {c.answers[0]}
                         </p>
-                        {c.explanation && <p className="text-label text-ink-2">{c.explanation}</p>}
+                        {c.explanation && <GiaiThichViet className="text-label text-ink-2">{c.explanation}</GiaiThichViet>}
                     </li>
                 ))}
             </ul>
@@ -677,7 +678,7 @@ function DongPhieu({
                                 <span lang="de">{c.answers[0]}</span>
                             </p>
                         )}
-                        {c.explanation && <p className="text-ink-2">{c.explanation}</p>}
+                        {c.explanation && <GiaiThichViet className="text-ink-2">{c.explanation}</GiaiThichViet>}
                     </div>
                 )}
             </div>

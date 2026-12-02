@@ -1,4 +1,5 @@
 // Chấm và dựng câu hỏi cho các chế độ luyện tập (Quiz, Listening, Typing, Ghép cặp, Hỗn hợp, Đặt câu), theo Lernbuch (modes.js).
+import { ngonNgu } from '../i18n';
 // Điểm mỗi thẻ: 0 Quên, 1 Khó, 2 Tốt, gửi lên máy chủ như lượt chấm Flashcard.
 import type { DapAnNhieu, TheHoc } from './hoc';
 import type { NgonNguNghia } from './noiDung';
@@ -90,9 +91,14 @@ export function tron<T>(ds: readonly T[], r: Rnd = Math.random): T[] {
     return a;
 }
 
-/** Nghĩa hiện cho người học: thứ tiếng bật đầu tiên (vi, en, zh); tắt hết thì lấy nghĩa đầu tiên có. */
-export function nghiaChinh(the: { meanings: Partial<Record<NgonNguNghia, string>> }, langs: Record<NgonNguNghia, boolean>): string {
-    const thu: NgonNguNghia[] = ['vi', 'en', 'zh'];
+/** Nghĩa hiện cho người học: tiếng giao diện trước, rồi vi, en, zh; chỉ lấy tiếng đang bật, tắt hết thì lấy nghĩa đầu tiên có. */
+export function nghiaChinh(
+    the: { meanings: Partial<Record<NgonNguNghia, string>> },
+    langs: Record<NgonNguNghia, boolean>,
+    giaoDien: string = ngonNgu(),
+): string {
+    const goc: NgonNguNghia[] = ['vi', 'en', 'zh'];
+    const thu = goc.includes(giaoDien as NgonNguNghia) ? [giaoDien as NgonNguNghia, ...goc.filter((l) => l !== giaoDien)] : goc;
     return thu.filter((l) => langs[l]).map((l) => the.meanings[l]).find(Boolean) ?? thu.map((l) => the.meanings[l]).find(Boolean) ?? '';
 }
 

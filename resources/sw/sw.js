@@ -21,8 +21,8 @@ const API_LUU = /^\/api\/v1\/(toi|toi\/cai-dat|hom-nay|bo-the|chu-de|chu-de\/[a-
 /** Lưu sẵn lúc cài, để lần mở đầu tiên khi mất mạng đã có hồ sơ, cài đặt, Hôm nay và danh sách chủ đề. */
 const API_LUU_SAN = ['/api/v1/toi', '/api/v1/hom-nay', '/api/v1/chu-de', '/api/v1/bo-the'];
 const FILE_GOC = ['/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png'];
-/** File vào của app học trong manifest của Vite (không lấy trang quản trị). */
-const LOI_VAO = ['resources/js/app/main.tsx', 'resources/css/app.css'];
+/** File vào của app học trong manifest của Vite (không lấy trang quản trị); từ điển tiếng Anh là gói tải sau nên ghi riêng. */
+const LOI_VAO = ['resources/js/app/main.tsx', 'resources/css/app.css', 'resources/js/app/i18n/en.ts'];
 const DAU_API = { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' };
 
 self.addEventListener('install', (event) => {

@@ -45,7 +45,7 @@ PEST_HIEU_NANG_AI = 'nhật ký AI 100.000 dòng: chặng 1 đến 5 p95 dưới
 PEST_DUNG_LUONG_AI = '10.000 lượt AI và 3.000 mục cache: database tăng dưới 30 MB'
 PEST_DON = ['app:ai-don: xoá trắng đoạn trích quá 30 ngày (giữ dòng), xoá cache hết hạn, giữ bài học AI và mục còn hạn',
             'app:ai-don có trong lịch chạy mỗi ngày']
-PEST_NGON_NGU_AI = 'thông báo AI và chấm phát âm ở ngôn ngữ thiếu bản dịch: hiện tiếng Việt, không hiện mã khoá'
+PEST_NGON_NGU_AI = 'thông báo AI và chấm phát âm bằng tiếng Anh: có đủ bản dịch, không hiện mã khoá'
 BUOC_KIEM_NHAP = 'Test trình kiểm file nhập'
 BUOC_GOI = 'Mã Hỏi AI nằm trong gói tải riêng (manifest của Vite)'
 # Test Playwright chỉ chạy ở một cỡ màn hình (cả hai cỡ dùng chung database và khoá của file mẫu)

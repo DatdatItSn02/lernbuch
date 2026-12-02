@@ -75,7 +75,7 @@ export type BoBai = {
 export type ChuongTrong = Chuong & { lessons: number };
 export type DanhSachBaiTap = {
     sets: BoBai[];
-    lessons: { slug: string; title: string; level: string | null; chapter: string | null }[];
+    lessons: (TenBai & { slug: string; title: string; level: string | null; chapter: string | null })[];
     chapters: Chuong[];
     empty_chapters?: ChuongTrong[];
 };

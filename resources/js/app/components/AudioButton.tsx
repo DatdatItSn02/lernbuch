@@ -15,7 +15,7 @@ type Props = {
     onResult?: (r: SpeakResult) => void;
 };
 
-/** Nút nghe: file audio của thẻ, dự phòng là giọng đọc của trình duyệt; báo rõ khi máy không có giọng tiếng Đức. Bấm lại khi đang đọc thì đọc lại từ đầu. */
+/** Nút nghe: giọng đọc tiếng Đức của trình duyệt (cùng giọng với câu ví dụ), dự phòng là file audio của thẻ; báo rõ khi máy không có giọng tiếng Đức. Bấm lại khi đang đọc thì đọc lại từ đầu. */
 export function AudioButton({ text, url = null, slow = false, label, shortcut, iconOnly = false, onResult }: Props) {
     const [state, setState] = useState<'idle' | 'busy' | keyof typeof SPEAK_MESSAGES>('idle');
     const lanBam = useRef(0);

@@ -32,7 +32,7 @@ export type Toi = {
     guest?: boolean;
 };
 
-export type HoSoMoi = Partial<{ name: string; timezone: string; goal: MucTieu | null; level: number | null }>;
+export type HoSoMoi = Partial<{ name: string; timezone: string; goal: MucTieu | null; level: number | null; ui_locale: 'en' | 'vi' }>;
 
 /** Cài đặt của máy chủ (snake_case, 0 từ mới = tất cả) sang cài đặt của app; giá trị lạ về mặc định. */
 export function tuApi(c: CaiDatApi): Settings {

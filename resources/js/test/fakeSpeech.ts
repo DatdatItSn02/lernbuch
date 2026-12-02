@@ -13,7 +13,9 @@ export class FakeUtterance {
     }
 }
 
-export function fakeSpeech(voices: { lang: string; name: string }[] = [{ lang: 'de-DE', name: 'Anna' }]) {
+export function fakeSpeech(dsGiong: { lang: string; name: string; localService?: boolean }[] = [{ lang: 'de-DE', name: 'Anna' }]) {
+    // Giọng thật có localService: true là giọng cài trên máy, false là giọng qua mạng (vd giọng Google của Chrome)
+    const voices = dsGiong.map((v) => ({ localService: true, ...v }));
     const spoken: FakeUtterance[] = [];
     let current: FakeUtterance | null = null;
     const end = (fn: (u: FakeUtterance) => void) => {

@@ -171,7 +171,7 @@ it('khách xem thử đổi tiếng: không đổi tài khoản khách dùng chu
     expect(User::query()->where('email', KhachXemThu::EMAIL)->value('ui_locale'))->toBe('vi');
 
     Auth::forgetGuards();
-    $this->withUnencryptedCookie('ngon_ngu', 'en')->getJson('/api/v1/toi')->assertJsonPath('data.ui_locale', 'en')->assertJsonPath('data.guest', true);
+    $this->withCredentials()->withUnencryptedCookie('ngon_ngu', 'en')->getJson('/api/v1/toi')->assertJsonPath('data.ui_locale', 'en')->assertJsonPath('data.guest', true);
     Auth::forgetGuards();
     $this->unencryptedCookies = [];
     $this->getJson('/api/v1/toi')->assertJsonPath('data.ui_locale', 'vi');

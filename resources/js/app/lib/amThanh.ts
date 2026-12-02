@@ -1,6 +1,7 @@
-// Nghe từ tiếng Đức: file audio Piper tạo sẵn (máy chủ cho địa chỉ trong thẻ), nghe chậm phát ở tốc độ 0,65.
-// Thẻ chưa có file, file trả lỗi (404, hỏng) hay trình duyệt không phát được thì đọc bằng giọng của trình duyệt.
-import { speak, type SpeakResult } from './speech';
+// Nghe từ tiếng Đức: đọc bằng giọng tiếng Đức của trình duyệt trước (cùng giọng với câu ví dụ, ưu tiên giọng nữ).
+// File audio Piper tạo sẵn (máy chủ cho địa chỉ trong thẻ) là dự phòng: máy không có giọng Đức, giọng lỗi,
+// hoặc mất mạng mà giọng sẽ dùng là giọng qua mạng. File nghe chậm phát ở tốc độ 0,65.
+import { canSpeak, germanVoice, speak, type SpeakResult } from './speech';
 
 /** Tốc độ nghe chậm khi phát file (giọng trình duyệt có tốc độ riêng trong speech.ts). */
 export const TOC_DO_CHAM = 0.65;
@@ -45,16 +46,23 @@ function phatFile(url: string, cham: boolean): Promise<SpeakResult> {
     });
 }
 
+/** Giọng trình duyệt sẽ dùng là giọng qua mạng mà máy đang mất mạng: giọng đó có lúc im lặng không báo lỗi. */
+function giongMangKhiMatMang(): boolean {
+    if (typeof navigator === 'undefined' || navigator.onLine !== false) return false;
+    return germanVoice()?.localService === false;
+}
+
 /**
- * Đọc một chữ: có địa chỉ file thì phát file, không có hoặc phát lỗi thì đọc bằng giọng trình duyệt.
- * Kết quả như speak(): máy không có giọng tiếng Đức thì 'no-voice' (nút nghe báo nhẹ, trang không lỗi).
+ * Đọc một chữ: giọng trình duyệt trước, file (nếu có) là dự phòng khi giọng trình duyệt không đọc được.
+ * Không có giọng trình duyệt, hoặc mất mạng với giọng qua mạng, thì phát file ngay.
+ * 'interrupted' (bấm nghe lại, bấm nút khác) không rơi xuống file. File cũng không phát được thì trả kết quả
+ * của giọng trình duyệt, để nút nghe hiện đúng lời nhắc (vd 'no-voice': cách thêm giọng Deutsch).
  */
 export async function nghe(chu: string, { url = null, cham = false }: { url?: string | null; cham?: boolean } = {}): Promise<SpeakResult> {
-    if (url) {
-        const r = await phatFile(url, cham);
-        if (r === 'ok' || r === 'interrupted') return r;
-    } else {
-        dungPhat();
-    }
-    return speak(chu, cham);
+    dungPhat();
+    if (url && (!canSpeak() || giongMangKhiMatMang())) return phatFile(url, cham);
+    const r = await speak(chu, cham);
+    if (r === 'ok' || r === 'interrupted' || !url) return r;
+    const f = await phatFile(url, cham);
+    return f === 'ok' || f === 'interrupted' ? f : r;
 }

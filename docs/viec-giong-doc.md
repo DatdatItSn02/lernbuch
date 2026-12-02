@@ -42,8 +42,8 @@ Không sửa `speech.ts`. Không sửa các chỗ gọi (`AudioButton.tsx` dòng
 
 ## 2. Việc làm, theo thứ tự
 
-- [ ] **T1. `amThanh.ts`.** Theo 1.2. `import { canSpeak, germanVoice, speak, type SpeakResult } from './speech'`.
-- [ ] **T2. `amThanh.test.ts`.** Viết lại khối `describe('nghe: …')` cho thứ tự mới; đổi tên khối thành "giọng trình duyệt trước, file Piper dự phòng". Dùng `fakeSpeech()` và `AudioGia` có sẵn. Các ca bắt buộc:
+- [x] **T1. `amThanh.ts`.** Theo 1.2. `import { canSpeak, germanVoice, speak, type SpeakResult } from './speech'`.
+- [x] **T2. `amThanh.test.ts`.** Viết lại khối `describe('nghe: …')` cho thứ tự mới; đổi tên khối thành "giọng trình duyệt trước, file Piper dự phòng". Dùng `fakeSpeech()` và `AudioGia` có sẵn. Các ca bắt buộc:
   1. máy có giọng Đức, thẻ có file: đọc bằng giọng trình duyệt, `AudioGia.cacLan` rỗng; nghe chậm thì `rate` 0,6;
   2. máy có cả giọng nam và nữ: từ đọc bằng giọng nữ (cùng giọng với câu: gọi `nghe(tu, {url})` và `nghe(cau)` rồi so `voice.name` của hai lần đọc);
   3. máy không có giọng Đức, có file: phát file; nghe chậm thì `playbackRate` 0,65;
@@ -56,8 +56,8 @@ Không sửa `speech.ts`. Không sửa các chỗ gọi (`AudioButton.tsx` dòng
   10. file dự phòng đang phát rồi bấm nghe lại: file dừng, lần trước `interrupted`.
   `fakeSpeech` nhận thêm `localService` cho giọng (tham số tuỳ chọn, mặc định `true`); sửa trong `resources/js/test/fakeSpeech.ts`.
   Khối `describe('nút nghe với file audio')`: sửa hai ca cho khớp (ca "có file: bấm nghe chậm" nay đọc bằng giọng trình duyệt ở 0,6; thêm ca nút nghe khi máy không có giọng Đức thì phát file).
-- [ ] **T3. Test trình duyệt.** `tests/e2e/che-do.spec.ts` đã dùng giọng giả có một giọng `de-DE` (`giaGiongDoc`), nên sau T1 mọi lần nghe từ sẽ vào `window.__daDoc`. Chạy lại file này; chỗ nào đang mong từ **không** được đọc bằng giọng trình duyệt thì sửa mong đợi. Thêm vào ca Flashcard: bấm P rồi E, hai lần đọc đều nằm trong `__daDoc` (từ và câu cùng một đường). `tests/e2e/hoc.spec.ts`: dò `audio` và `__daDoc`, sửa tương tự nếu có.
-- [ ] **T4. Chú thích và tài liệu.** Theo 1.3.
+- [x] **T3. Test trình duyệt.** `tests/e2e/che-do.spec.ts` đã dùng giọng giả có một giọng `de-DE` (`giaGiongDoc`), nên sau T1 mọi lần nghe từ sẽ vào `window.__daDoc`. Chạy lại file này; chỗ nào đang mong từ **không** được đọc bằng giọng trình duyệt thì sửa mong đợi. Thêm vào ca Flashcard: bấm P rồi E, hai lần đọc đều nằm trong `__daDoc` (từ và câu cùng một đường). `tests/e2e/hoc.spec.ts`: dò `audio` và `__daDoc`, sửa tương tự nếu có.
+- [x] **T4. Chú thích và tài liệu.** Theo 1.3.
 - [ ] **T5. Chạy.** Từ gốc repo: `npx vitest run`, `npx tsc --noEmit -p tsconfig.json`, `npx eslint resources/js`. Đẩy cùng đợt 2 của tuần 2, xem CI bằng `python3 tools/ci/xem_ci.py --cho`.
 
 ## 3. Xong khi
@@ -74,3 +74,7 @@ Không sửa `speech.ts`. Không sửa các chỗ gọi (`AudioButton.tsx` dòng
 ## 5. Ghi chú
 
 (Opus ghi ở đây những chỗ phải tự quyết khi làm.)
+
+- 02/12 (Opus): dữ liệu thử của test trình duyệt không có file audio, nên ca Flashcard trong `che-do.spec.ts` giả một địa chỉ file cho thẻ đầu (sửa response `/api/v1/hoc/phien`) và kiểm rằng P, S, E đều vào `__daDoc` mà không tải file. `hoc.spec.ts` không dò audio nên không sửa.
+- 02/12 (Opus): thêm ca 9b (mất mạng, giọng qua mạng, thẻ không có file: vẫn thử giọng trình duyệt) và ca nút nghe phát file khi máy không có giọng Đức.
+- 02/12 (Opus): người dùng đã chọn giọng dự phòng `de_DE-kerstin-low` (mục 4). Chưa làm: cần đồng ý riêng để tạo lại audio trên web thật.

@@ -19,7 +19,7 @@ export type TheTomTat = {
     level: string | null;
     image: string | null;
     meanings: Partial<Record<NgonNguNghia, string>>;
-    /** Địa chỉ file audio Piper của từ; null là chưa có, đọc bằng giọng của trình duyệt. */
+    /** Địa chỉ file audio Piper của từ, dự phòng khi giọng trình duyệt không đọc được (xem nghe() trong amThanh.ts); null là chưa có. */
     audio: string | null;
     starred: boolean;
 };

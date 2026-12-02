@@ -234,6 +234,7 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - `nhap.spec.ts` chỉ chạy ở dự án `may-tinh` và không bấm Xuất bản (hai cỡ màn hình dùng chung database và chung khoá của file mẫu).
 - `quan-tri.spec.ts` từng hỏng một lần vì chuyển trang khi trang sửa nguồn chưa nạp xong script (`textareaFormComponent is not defined`); gặp lại thì chờ `networkidle` trước khi rời trang đó.
 - **Từ 29/11:** giao diện mặc định sẽ là tiếng Anh (làm ở G3), tiếng Việt là lựa chọn. Chưa đổi gì bây giờ, nhưng mọi chữ mới của app học phải nằm trong `i18n/vi.ts`, chữ của email trong `lang/vi/thu.php`, và nội dung do quản trị soạn (trang trợ giúp) phải lưu kèm mã ngôn ngữ.
+- Đọc từ (`nghe()` trong `amThanh.ts`, từ G3 tuần 2): giọng trình duyệt trước, file Piper sau; `interrupted` (bấm nghe lại) không rơi xuống file. Không có giọng trình duyệt, hoặc mất mạng với giọng qua mạng (`localService: false`), thì phát file ngay. `fakeSpeech()` nhận `localService` cho từng giọng.
 
 **CI và máy người dùng**
 

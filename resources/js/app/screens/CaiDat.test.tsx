@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AppRoutes } from '../App';
+import { trang } from '../i18n';
 import { cacLuot, datLaiChoTest, themLuot } from '../lib/hangCho';
 import { KHO_API, cacGoi, datLaiOfflineChoTest, giuPhien, phamVi, phienDoCon, taiChuDe } from '../lib/offline';
 import { SETTINGS_KEY, StoreProvider } from '../state/store';
@@ -277,5 +278,69 @@ describe('Cài đặt: mục AI', () => {
         renderAppCoTaiKhoan('/cai-dat');
         expect(await screen.findByText(/Bạn chưa khai ngày sinh/)).toBeTruthy();
         expect(screen.queryByRole('button', { name: 'Rút đồng ý' })).toBeNull();
+    });
+});
+
+describe('Cài đặt: tiếng giao diện', () => {
+    afterEach(() => {
+        document.cookie = 'ngon_ngu=; path=/; max-age=0';
+    });
+
+    function moi(ketQua: { status?: number } = {}) {
+        const kho = giaCaches();
+        kho.set(KHO_API, new Map([['http://lernbuch.test/api/v1/chu-de', new Response('[]')]]));
+        kho.set('lernbuch-audio-v1', new Map());
+        const taiLai = vi.spyOn(trang, 'taiLai').mockImplementation(() => {});
+        const goi = giaApi({
+            'GET /api/v1/toi': () => ({ json: { data: toiMau() } }),
+            'GET /api/v1/toi/phien': () => ({ json: { data: [], supported: true } }),
+            'PUT /api/v1/toi/ho-so': () => (ketQua.status ? { status: ketQua.status, json: { message: 'x' } } : { json: { data: toiMau({ ui_locale: 'en' }) } }),
+        });
+        renderAppCoTaiKhoan('/cai-dat');
+        return { kho, taiLai, goi };
+    }
+
+    it('nhóm đầu trang, tên tiếng viết bằng chính tiếng đó và có lang', async () => {
+        moi();
+        const nhom = await screen.findByRole('group', { name: 'Ngôn ngữ giao diện' });
+        const en = screen.getByRole('radio', { name: 'English' });
+        expect(nhom.contains(en)).toBe(true);
+        expect(en.closest('label')?.querySelector('[lang="en"]')).toBeTruthy();
+        expect((screen.getByRole('radio', { name: 'Tiếng Việt' }) as HTMLInputElement).checked).toBe(true);
+        expect(document.querySelector('fieldset')?.textContent).toContain('Ngôn ngữ giao diện');
+    });
+
+    it('chọn English: lưu vào hồ sơ, ghi cookie, xoá bản API cũ (giữ âm thanh), rồi tải lại trang', async () => {
+        const { kho, taiLai, goi } = moi();
+        await screen.findByLabelText('Tên của bạn');
+        fireEvent.click(await screen.findByRole('radio', { name: 'English' }));
+        await waitFor(() => expect(taiLai).toHaveBeenCalledTimes(1));
+        expect(goi.filter((g) => g.method === 'PUT').map((g) => g.body)).toEqual([{ ui_locale: 'en' }]);
+        expect(document.cookie).toContain('ngon_ngu=en');
+        expect(kho.has(KHO_API)).toBe(false);
+        expect(kho.has('lernbuch-audio-v1')).toBe(true);
+    });
+
+    it('máy chủ lỗi hoặc mất mạng: báo lỗi, không tải lại, không ghi cookie, vẫn chọn tiếng cũ', async () => {
+        const { kho, taiLai } = moi({ status: 500 });
+        await screen.findByLabelText('Tên của bạn');
+        fireEvent.click(await screen.findByRole('radio', { name: 'English' }));
+        expect(await screen.findByRole('alert')).toHaveProperty('textContent', 'Chưa đổi được ngôn ngữ. Kiểm tra mạng rồi thử lại.');
+        expect(taiLai).not.toHaveBeenCalled();
+        expect(document.cookie).not.toContain('ngon_ngu=en');
+        expect(kho.has(KHO_API)).toBe(true);
+        expect((screen.getByRole('radio', { name: 'Tiếng Việt' }) as HTMLInputElement).checked).toBe(true);
+    });
+
+    it('chưa đăng nhập: không gọi máy chủ, chỉ ghi cookie rồi tải lại; chọn lại tiếng đang dùng thì không làm gì', async () => {
+        const taiLai = vi.spyOn(trang, 'taiLai').mockImplementation(() => {});
+        const goi = giaApi({});
+        renderApp('/cai-dat');
+        fireEvent.click(screen.getByRole('radio', { name: 'Tiếng Việt' }));
+        expect(taiLai).not.toHaveBeenCalled();
+        fireEvent.click(screen.getByRole('radio', { name: 'English' }));
+        await waitFor(() => expect(taiLai).toHaveBeenCalledTimes(1));
+        expect(goi.some((g) => g.method === 'PUT')).toBe(false);
+        expect(document.cookie).toContain('ngon_ngu=en');
     });
 });

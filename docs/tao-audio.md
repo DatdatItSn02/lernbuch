@@ -1,6 +1,6 @@
 # Tạo audio đọc từ tiếng Đức (Piper)
 
-App đọc từ bằng file MP3 tạo sẵn bằng Piper (gói Python `piper-tts`). Thẻ chưa có file, file lỗi, hay trình duyệt không phát được thì app đọc bằng giọng của trình duyệt. Câu ví dụ luôn đọc bằng giọng của trình duyệt (G1 chỉ tạo audio cho từ). Nghe chậm phát cùng file đó ở tốc độ 0,65, không có file riêng.
+Từ đọc bằng giọng tiếng Đức của trình duyệt trước (ưu tiên giọng nữ), nên từ và câu ví dụ cùng một giọng trên mỗi máy (đổi từ G3 tuần 2). File MP3 tạo sẵn bằng Piper (gói Python `piper-tts`) là dự phòng: dùng khi máy không có giọng tiếng Đức, giọng của trình duyệt báo lỗi, hoặc máy mất mạng mà giọng sẽ dùng là giọng qua mạng. Câu ví dụ luôn đọc bằng giọng của trình duyệt (chỉ có audio cho từ). File nghe chậm phát ở tốc độ 0,65, không có file riêng.
 
 ## Giọng được dùng
 

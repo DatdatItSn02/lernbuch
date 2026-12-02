@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import xuChung from '../../../../tests/chung/xu-che-do.json';
 import { theHoc } from '../../test/noiDungGia';
+import { datNgonNgu } from '../i18n';
 import { CAC_CHE_DO, XU, laCheDo, type TheHoc } from './hoc';
 import { chamGo, chiaVong, chonKieu, dapAnQuiz, fold, goiYChu, lev, nghiaChinh, tachCau, tachMaoTu, thuTuTron } from './luyen';
 
@@ -130,5 +131,31 @@ describe('chế độ học và xu', () => {
         expect(laCheDo('hack')).toBe(false);
         expect(laCheDo('cloze')).toBe(false);
         expect(laCheDo(null)).toBe(false);
+    });
+});
+
+describe('nghiaChinh theo tiếng giao diện', () => {
+    const the = { meanings: { vi: 'con mèo', en: 'cat', zh: '猫' } };
+    const bat = { vi: true, en: true, zh: true };
+
+    it('giao diện tiếng Anh: nghĩa tiếng Anh trước; tiếng Việt giữ thứ tự cũ', () => {
+        expect(nghiaChinh(the, bat, 'en')).toBe('cat');
+        expect(nghiaChinh(the, bat, 'vi')).toBe('con mèo');
+    });
+
+    it('tiếng giao diện bị tắt hoặc thẻ thiếu nghĩa đó: lấy tiếng bật kế theo thứ tự vi, en, zh', () => {
+        expect(nghiaChinh(the, { vi: true, en: false, zh: true }, 'en')).toBe('con mèo');
+        expect(nghiaChinh({ meanings: { vi: 'con mèo', zh: '猫' } }, bat, 'en')).toBe('con mèo');
+        expect(nghiaChinh({ meanings: { zh: '猫' } }, { vi: false, en: true, zh: false }, 'en')).toBe('猫');
+    });
+
+    it('tiếng giao diện lạ thì như cũ; không truyền thì theo ngôn ngữ đang đặt', () => {
+        expect(nghiaChinh(the, bat, 'fr')).toBe('con mèo');
+        datNgonNgu('en');
+        try {
+            expect(nghiaChinh(the, bat)).toBe('cat');
+        } finally {
+            datNgonNgu('vi');
+        }
     });
 });

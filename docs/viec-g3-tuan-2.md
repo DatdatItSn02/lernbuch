@@ -160,8 +160,8 @@ Người dùng yêu cầu ngày 02/12. Hiện nay đăng nhập bật hay tắt 
 ### Đợt 2: app
 
 - [ ] **T4. `en.ts`, số nhiều, tải lười.** 1.3.
-- [ ] **T5. Cài đặt, nghĩa trên thẻ, dòng "chỉ có tiếng Việt", nhãn loại câu, màn Bài tập.** 1.5.
-- [ ] **T10. Giọng đọc của từ.** 1.10, làm theo `docs/viec-giong-doc.md` (T1 đến T4 của file đó; tích ô ở cả hai file).
+- [x] **T5. Cài đặt, nghĩa trên thẻ, dòng "chỉ có tiếng Việt", nhãn loại câu, màn Bài tập.** 1.5.
+- [x] **T10. Giọng đọc của từ.** 1.10, làm theo `docs/viec-giong-doc.md` (T1 đến T4 của file đó; tích ô ở cả hai file).
 - [ ] **Đẩy đợt 2.**
 
 ### Đợt 3: AI, dữ liệu, kiểm
@@ -213,3 +213,8 @@ Mỗi quyết định tự chọn ngoài file này ghi một dòng ở đây: ng
 - 02/12 (Opus, T1): `NgonNgu::chon` với mã lạ lùi về tiếng mặc định (web thật: tiếng Anh), không còn về `app.locale`. Tài khoản đang có đều `vi` nên không ai đổi tiếng.
 - 02/12 (Opus, T2): hai chuỗi ở `CreateNewUser`, `UpdateUserPassword` đã bọc `__()` sẵn, chỉ thêm bản dịch. Chân trang chủ giữ nguyên chữ "Bản <tên bản>" ở mọi tiếng vì bước deploy dò chữ này.
 - 02/12 (Opus, T3): sửa câu 7 của `FaqMau::CAU` (tiếng Việt) cho khớp T10: từ và câu đều đọc bằng giọng trình duyệt. Chỉ đổi bản soạn sẵn cho database mới; `faq.vi` trên web thật giữ bản quản trị đang có. Nhật ký `tro_giup.sua` ghi thêm `ngon_ngu`.
+- 02/12 (Opus, T5): khách chưa đăng nhập và khách xem thử đổi tiếng ở Cài đặt chỉ ghi cookie trong trình duyệt (cùng dạng `NgonNgu::cookie`), không gọi API; người có tài khoản riêng gọi `PUT /toi/ho-so` trước, lỗi thì không ghi cookie, không tải lại. Hàm tải lại trang gom vào `trang.taiLai` (`i18n/index.ts`) để test thay được.
+- 02/12 (Opus, T5): số nhiều `'một||nhiều'` coi `n` là số ít khi `String(n) === '1'`, vì phần lớn chỗ gọi truyền `n: so(x)` (chữ, không phải số).
+- 02/12 (Opus, T5): thân bài ngữ pháp gắn `lang="vi"` ở `<article>`; khối có sẵn bản tiếng Anh (`L.en`) vẫn có `lang` riêng ở từng dòng nên đọc đúng tiếng. Dòng "chỉ có tiếng Việt" vẫn hiện theo file, kể cả bài có vài khối tiếng Anh.
+- 02/12 (Opus, T5): màn Bài tập giữ cách trình bày cũ (tên theo tiếng là dòng đậm, tên Đức nhỏ có `lang="de"`), chỉ đổi nguồn sang `tenBai`.
+- 02/12 (Opus, T1): danh sách test bắt buộc của công cụ tự kiểm G1, G2 (`tools/tu-kiem/tu_kiem_g1.py`, `tu_kiem_g2.py`) đổi sang tên test mới, vì ba test cũ mô tả lúc chưa có tiếng Anh. `docs/tu-kiem-g1.json`, `tu-kiem-g2.json` là bản ghi cũ, để nguyên.

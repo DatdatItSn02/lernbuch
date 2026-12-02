@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Check, Search } from 'lucide-react';
 import { useDeferredValue, useMemo, useState, type MouseEvent, type ReactNode } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { HoiNguPhap } from '../../components/ai/HoiNguPhap';
+import { DongChiCoTiengViet } from '../../components/ChiCoTiengViet';
 import { Choice } from '../../components/Choice';
 import { KhoiNguPhap, cacPhan } from '../../components/KhoiNguPhap';
 import { Sheet } from '../../components/Shell';
@@ -17,7 +18,7 @@ import { useTitle } from '../../lib/useTitle';
 import { useStore } from '../../state/store';
 import { useTaiKhoan } from '../../state/taiKhoan';
 import { coTabAi } from '../../lib/ai';
-import { so, t } from '../../i18n';
+import { ngonNgu, so, t } from '../../i18n';
 import { CAC_CAP, LOP_NUT_PHU, NutLink } from './chung';
 import { NutBaoLoi } from '../../components/NutBaoLoi';
 
@@ -315,7 +316,8 @@ export function BaiNguPhap() {
                             </nav>
                         )}
 
-                        <article className="mt-4 text-pretty">
+                        <DongChiCoTiengViet className="mt-4" />
+                        <article lang={ngonNgu() === 'vi' ? undefined : 'vi'} className="mt-4 text-pretty">
                             {coAi && phan.length === 0 && <HoiNguPhap slug={bai.slug} phan={0} ten="" />}
                             <KhoiNguPhap
                                 khoi={bai.blocks}

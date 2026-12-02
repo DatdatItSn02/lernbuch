@@ -87,6 +87,7 @@ export const vi = {
         tatCa: 'Tất cả',
         dangTai: 'Đang tải…',
         huy: 'Huỷ',
+        chiCoTiengViet: 'Hiện chỉ có tiếng Việt.',
     },
     noiDung: {
         chuDe: 'Chủ đề',
@@ -158,6 +159,11 @@ export const vi = {
         vi: 'Tiếng Việt',
         en: 'Tiếng Anh',
         zh: 'Tiếng Trung',
+        // Tên tiếng viết bằng chính tiếng đó (nút đổi tiếng): giống nhau ở mọi từ điển
+        tenRieng: {
+            en: 'English',
+            vi: 'Tiếng Việt',
+        },
     },
     hoc: {
         tieuDe: 'Học',
@@ -423,6 +429,8 @@ export const vi = {
         daLuu: 'Đã lưu.',
         luuLoi: 'Chưa lưu được lên tài khoản; đổi lại một lần nữa để thử lại.',
         luuTrenTrinhDuyet: 'Cài đặt lưu trên trình duyệt này.',
+        ngonNguGiaoDien: 'Ngôn ngữ giao diện',
+        doiNgonNguLoi: 'Chưa đổi được ngôn ngữ. Kiểm tra mạng rồi thử lại.',
         xemThu: 'Bạn đang xem thử, không cần đăng nhập. Tiến độ học ở đây dùng chung cho mọi người xem thử.',
         biChanLuu: 'Trình duyệt đang chặn lưu (có thể là chế độ riêng tư): cài đặt chỉ giữ đến khi tải lại trang.',
         giaoDien: 'Giao diện',

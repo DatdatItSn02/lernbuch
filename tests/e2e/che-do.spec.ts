@@ -163,6 +163,18 @@ test('Flashcard: Space lật, 1–4 chấm, P, S, E nghe, ← → xem lại, Esc
     const errors = ghiLoi(page);
     await giaGiongDoc(page);
     await dangNhap(page, emailHoc(info.project.name, 4));
+    // Từ có file Piper vẫn đọc bằng giọng trình duyệt, cùng đường với câu ví dụ (E); file chỉ là dự phòng nên không được tải
+    const taiFile: string[] = [];
+    await page.route('**/audio/thu/**', (r) => {
+        taiFile.push(r.request().url());
+        return r.fulfill({ status: 404 });
+    });
+    await page.route('**/api/v1/hoc/phien', async (r) => {
+        const res = await r.fetch();
+        const body = (await res.json()) as { data: { cards: { audio: string | null }[] } };
+        body.data.cards[0].audio = '/audio/thu/das-broetchen.mp3';
+        await r.fulfill({ response: res, json: body });
+    });
     const phien = await moPhien(page, '/app/hoc?chu-de=banh-mi-tu-vung');
     expect(phien.cards.map((c) => c.front)).toEqual(['das Brötchen', 'das Brot', 'das Mehl', 'backen', 'süß']);
     const tu = page.getByRole('heading', { level: 1 });
@@ -180,6 +192,7 @@ test('Flashcard: Space lật, 1–4 chấm, P, S, E nghe, ← → xem lại, Esc
             { text: 'das Brötchen', rate: CHAM },
             { text: 'Ich möchte zwei Brötchen, bitte.', rate: THUONG },
         ]);
+    expect(taiFile).toEqual([]);
 
     // Space lật; 1 Quên: từ mới quên thì vào mức Đang học, thẻ quay lại sau vài thẻ (Ôn lại)
     await page.keyboard.press('Space');

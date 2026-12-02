@@ -227,8 +227,9 @@ KIEM_TEST = {
     ]),
     19: ('chuẩn bị đa ngôn ngữ', 'không còn chữ viết thẳng trong code giao diện; thiếu bản dịch thì hiện tiếng Việt, không hiện mã khoá', [
         ('vitest-file', None, 'tests/js/chuVietThang.test.ts', 2),
-        ('pest', 'chọn ngôn ngữ chưa có bản dịch (tiếng Anh khi G1 chỉ có tiếng Việt): trang, API và email đều tiếng Việt'),
-        ('pest', 'ngôn ngữ đã bật nhưng còn thiếu bản dịch: chữ thiếu hiện tiếng Việt, không bao giờ hiện mã khoá'),
+        # G3 tuần 2 có bản tiếng Anh: hai test cũ đổi thành ca tiếng chưa có bản dịch (zh) và ca tiếng Anh
+        ('pest', 'chọn ngôn ngữ chưa có bản dịch (vd tiếng Trung): trang, API và email theo tiếng mặc định'),
+        ('pest', 'tiếng Anh: trang, API, email bằng tiếng Anh; chữ còn thiếu bản dịch hiện tiếng Việt, không bao giờ hiện mã khoá'),
         ('pest-file', None, 'tests/Feature/BanDichFilamentTest.php', 3),
     ]),
 }

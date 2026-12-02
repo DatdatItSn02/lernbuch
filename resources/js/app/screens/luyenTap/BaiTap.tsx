@@ -9,7 +9,7 @@ import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { coTabAi } from '../../lib/ai';
 import { XU } from '../../lib/hoc';
 import { XU_CAU, XU_DONG_TU, docCachCham, ghiCachCham, type BoBai, type CachCham, type Chuong, type DanhSachBaiTap } from '../../lib/baiTap';
-import { tachTenBai } from '../../lib/nguPhap';
+import { tenBai } from '../../lib/nguPhap';
 import { docCap, tenCap, truyVan } from '../../lib/noiDung';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
@@ -217,15 +217,15 @@ function TheoCap({ d, capChon, cham }: { d: DanhSachBaiTap; capChon: number[]; c
                                     ds={cua}
                                 >
                                     {bai.map(({ bai: b, ds: cacBo }) => {
-                                        const ten = b ? tachTenBai(b.title) : null;
+                                        const ten = b ? tenBai(b) : null;
                                         return (
                                             <div key={b?.slug ?? '-'} className="mt-2 first:mt-0">
                                                 {b && ten && (
                                                     <Link to={`/ngu-phap/${b.slug}`} className="inline-flex min-h-11 flex-wrap items-baseline gap-x-2 font-bold hover:underline hover:underline-offset-2">
-                                                        {ten.viet ?? b.title}
-                                                        {ten.viet && (
-                                                            <span lang="de" className="text-label font-normal text-ink-2">
-                                                                {ten.duc}
+                                                        {ten.phu ?? (ten.duc ? <span lang="de">{ten.chinh}</span> : ten.chinh)}
+                                                        {ten.phu && (
+                                                            <span lang={ten.duc ? 'de' : undefined} className="text-label font-normal text-ink-2">
+                                                                {ten.chinh}
                                                             </span>
                                                         )}
                                                     </Link>

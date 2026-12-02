@@ -1,6 +1,7 @@
 import { renderHook } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-import { SETTINGS_KEY, canPersist, defaultSettings, initialState, loadSettings, reducer, sanitizeSettings, seasonOf, useStore } from './store';
+import { afterEach, describe, expect, it } from 'vitest';
+import { datNgonNgu } from '../i18n';
+import { SETTINGS_KEY, canPersist, defaultSettings, initialState, loadSettings, macDinhTheoTieng, reducer, sanitizeSettings, seasonOf, useStore } from './store';
 
 describe('cài đặt lưu trên trình duyệt', () => {
     it('chưa lưu gì thì dùng mặc định', () => {
@@ -63,4 +64,23 @@ describe('mùa theo tháng', () => {
 
 it('useStore ngoài StoreProvider thì báo lỗi rõ ràng', () => {
     expect(() => renderHook(() => useStore())).toThrow('useStore cần nằm trong StoreProvider');
+});
+
+describe('mặc định theo tiếng giao diện', () => {
+    afterEach(() => datNgonNgu('vi'));
+
+    it('máy chưa lưu, giao diện tiếng Anh: chỉ bật nghĩa tiếng Anh; tiếng Việt giữ mặc định cũ', () => {
+        expect(macDinhTheoTieng('en').langs).toEqual({ vi: false, en: true, zh: false });
+        expect(macDinhTheoTieng('vi')).toEqual(defaultSettings);
+        datNgonNgu('en');
+        expect(loadSettings().langs).toEqual({ vi: false, en: true, zh: false });
+    });
+
+    it('cài đặt đã lưu không bị đổi, kể cả khi giao diện là tiếng Anh; dữ liệu hỏng thì về mặc định của tiếng', () => {
+        datNgonNgu('en');
+        window.localStorage.setItem(SETTINGS_KEY, JSON.stringify({ langs: { vi: true, en: true, zh: true } }));
+        expect(loadSettings().langs).toEqual({ vi: true, en: true, zh: true });
+        window.localStorage.setItem(SETTINGS_KEY, '{hỏng');
+        expect(loadSettings().langs).toEqual({ vi: false, en: true, zh: false });
+    });
 });

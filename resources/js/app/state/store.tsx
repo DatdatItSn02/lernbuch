@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useReducer, type ReactNode } from 'react';
+import { ngonNgu } from '../i18n';
 
 export type Theme = 'light' | 'dark';
 export type FontSize = 'sm' | 'md' | 'lg';
@@ -56,10 +57,15 @@ export function sanitizeSettings(raw: unknown): Settings {
 export function loadSettings(): Settings {
     try {
         const raw = window.localStorage.getItem(SETTINGS_KEY);
-        return raw ? sanitizeSettings(JSON.parse(raw)) : defaultSettings;
+        return raw ? sanitizeSettings(JSON.parse(raw)) : macDinhTheoTieng();
     } catch {
-        return defaultSettings;
+        return macDinhTheoTieng();
     }
+}
+
+/** Mặc định của máy chưa lưu cài đặt: giao diện tiếng Anh thì chỉ bật nghĩa tiếng Anh; tiếng khác giữ mặc định cũ. */
+export function macDinhTheoTieng(ma: string = ngonNgu()): Settings {
+    return ma === 'en' ? { ...defaultSettings, langs: { vi: false, en: true, zh: false } } : defaultSettings;
 }
 
 /** Trình duyệt có cho lưu không (chế độ riêng tư hoặc chặn cookie thì không). */

@@ -5,12 +5,12 @@ import { chuLoi } from '../components/ai/CongAi';
 import { Choice } from '../components/Choice';
 import { MayDangNhap } from '../components/MayDangNhap';
 import { Sheet } from '../components/Shell';
-import { t, type Khoa } from '../i18n';
+import { CAC_NGON_NGU, ghiCookieNgonNgu, laMaNgonNgu, ngonNgu, t, trang, type Khoa, type MaNgonNgu } from '../i18n';
 import { guiDongY } from '../lib/ai';
 import { api, LoiApi } from '../lib/api';
 import { useCaiApp } from '../lib/caiApp';
 import { cacMuiGio } from '../lib/muiGio';
-import { donMay } from '../lib/offline';
+import { donMay, KHO_API } from '../lib/offline';
 import { useTitle } from '../lib/useTitle';
 import { NEW_COUNTS, canPersist, useStore, type FontSize, type Lang, type NewCount, type Season, type Settings, type Theme } from '../state/store';
 import { MUC_TIEU, useTaiKhoan, type HoSoMoi, type MucTieu, type TrangThaiLuu } from '../state/taiKhoan';
@@ -60,6 +60,7 @@ export function CaiDat() {
             )}
 
             <div className="mt-6 space-y-6">
+                <NgonNguGiaoDien theoTaiKhoan={theoTaiKhoan} />
                 <Choice<Theme>
                     legend={t('caiDat.giaoDien')}
                     name={`${uid}-giao-dien`}
@@ -422,4 +423,44 @@ function DangXuat() {
 
 function maCsrf(): string {
     return document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content ?? '';
+}
+
+/** Tiếng giao diện: người có tài khoản riêng thì lưu vào hồ sơ, ai cũng được cookie; rồi bỏ bản API cũ và tải lại trang. */
+function NgonNguGiaoDien({ theoTaiKhoan }: { theoTaiKhoan: boolean }) {
+    const uid = useId();
+    const [dangDoi, setDangDoi] = useState<MaNgonNgu | null>(null);
+    const [loi, setLoi] = useState(false);
+    const hienTai = laMaNgonNgu(ngonNgu()) ? (ngonNgu() as MaNgonNgu) : 'vi';
+
+    const doi = async (ma: MaNgonNgu) => {
+        if (ma === hienTai || dangDoi) return;
+        setDangDoi(ma);
+        setLoi(false);
+        try {
+            if (theoTaiKhoan) await api.sua('/toi/ho-so', { ui_locale: ma });
+            ghiCookieNgonNgu(ma);
+            if (typeof caches !== 'undefined') await caches.delete(KHO_API).catch(() => false);
+            trang.taiLai();
+        } catch {
+            setDangDoi(null);
+            setLoi(true);
+        }
+    };
+
+    return (
+        <div>
+            <Choice<MaNgonNgu>
+                legend={t('caiDat.ngonNguGiaoDien')}
+                name={`${uid}-ngon-ngu`}
+                value={dangDoi ?? hienTai}
+                onChange={(ma) => void doi(ma)}
+                options={CAC_NGON_NGU.map((ma) => ({ value: ma, label: <span lang={ma}>{t(`ngonNgu.tenRieng.${ma}`)}</span> }))}
+            />
+            {loi && (
+                <p role="alert" className="mt-2 font-semibold text-danger">
+                    {t('caiDat.doiNgonNguLoi')}
+                </p>
+            )}
+        </div>
+    );
 }
