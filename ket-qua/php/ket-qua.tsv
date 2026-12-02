@@ -34,6 +34,59 @@ dat	pest	-	tests/Unit/ChamBaiTapTest.php	chấm đúng như bảng ca thử chun
 dat	pest	-	tests/Unit/ChamBaiTapTest.php	chấm đúng như bảng ca thử chung with data set "dataset "trắc nghiệm một lựa chọn: chấm như câu điền""
 dat	pest	-	tests/Unit/ChamBaiTapTest.php	bảng ca thử có đủ 4 dạng câu và đủ 3 mức điểm
 dat	pest	-	tests/Unit/ChamBaiTapTest.php	chữ để so: viết thường, ä ö ü ß thành ae oe ue ss, bỏ dấu tiếng Việt, dấu câu thành khoảng trắng
+dat	pest	-	tests/Unit/FsrsTest.php	hằng số, S và D của thẻ mới khớp bảng
+dat	pest	-	tests/Unit/FsrsTest.php	xác suất nhớ, khoảng ôn, mức, chuyển từ mức
+dat	pest	-	tests/Unit/FsrsTest.php	mọi bước công thức của bảng
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "thẻ mới, chấm Quên""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "thẻ mới, chấm Khó""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "thẻ mới, chấm Tốt""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "thẻ mới, chấm Dễ""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "thẻ mới, Tốt đúng hạn 7 lần liền""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "thẻ mới, Dễ đúng hạn tới khi chạm trần 365 ngày""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "thẻ mới: Quên, 10 phút sau Tốt (cùng ngày), hôm sau Tốt, rồi Khó, Dễ đúng hạn""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "cùng ngày chấm bốn lần: Tốt, Quên, Khó, Dễ""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "Quên lúc 23:55, ôn lại 00:10 hôm sau (đã qua 1 ngày lịch)""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "chấm buổi tối: hạn vẫn là đúng ngày chấm + số ngày (không còn luật quá trưa)""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "trễ hạn 20 ngày rồi Tốt, trễ 60 ngày rồi Quên, rồi Tốt đúng hạn""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "ôn sớm 1 ngày sau khi vừa lên khoảng dài""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "chuyển từ mức 1, chấm Quên đúng hạn""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "chuyển từ mức 1, chấm Khó đúng hạn""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "chuyển từ mức 1, chấm Tốt đúng hạn""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "chuyển từ mức 1, chấm Dễ đúng hạn""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "chuyển từ mức 2, chấm Quên đúng hạn""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "chuyển từ mức 2, chấm Khó đúng hạn""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "chuyển từ mức 2, chấm Tốt đúng hạn""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "chuyển từ mức 2, chấm Dễ đúng hạn""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "chuyển từ mức 3, chấm Quên đúng hạn""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "chuyển từ mức 3, chấm Khó đúng hạn""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "chuyển từ mức 3, chấm Tốt đúng hạn""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "chuyển từ mức 3, chấm Dễ đúng hạn""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "chuyển từ mức 4, chấm Quên đúng hạn""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "chuyển từ mức 4, chấm Khó đúng hạn""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "chuyển từ mức 4, chấm Tốt đúng hạn""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "chuyển từ mức 4, chấm Dễ đúng hạn""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "chuyển từ mức 5, chấm Quên đúng hạn""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "chuyển từ mức 5, chấm Khó đúng hạn""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "chuyển từ mức 5, chấm Tốt đúng hạn""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "chuyển từ mức 5, chấm Dễ đúng hạn""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "chuyển từ mức 3 đã quên 1 lần, Tốt rồi Tốt""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "chuyển từ mức 2 đã quên 3 lần, Khó""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "chuyển từ mức 5 đã quên 12 lần (chỉ tính 8), Quên rồi Tốt cùng ngày""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "chuyển từ mức 4, ôn ngay trong ngày vừa học (0 ngày đã qua)""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "thẻ đã có S, D: giữ nguyên, không chuyển lại từ mức""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "thẻ mức 1 không có giờ ôn cuối (dữ liệu thiếu): coi như 0 ngày đã qua""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "Berlin, đêm trước khi sang giờ mùa hè""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "Berlin, 01:30 ngày sang giờ mùa hè""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "Berlin, khoảng ôn qua ngày về giờ mùa đông""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "Berlin, ngày 25 giờ: sáng và tối cùng ngày là 0 ngày đã qua""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "New York, qua ngày sang giờ mùa hè""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "New York, qua ngày về giờ mùa đông""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "múi giờ: 22:00 và 02:00 UTC ở Asia/Ho_Chi_Minh""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "múi giờ: 22:00 và 02:00 UTC ở Europe/Berlin""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "múi giờ: 22:00 và 02:00 UTC ở America/Los_Angeles""
+dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "múi giờ: 22:00 và 02:00 UTC ở Pacific/Auckland""
+dat	pest	-	tests/Unit/FsrsTest.php	doc: một cột null thì cả hai null; giá trị đọc ra được làm tròn và kẹp
+dat	pest	-	tests/Unit/FsrsTest.php	mức hay cách chấm ngoài khoảng thì báo lỗi
 dat	pest	-	tests/Unit/LapLichTest.php	tính đúng như bảng ca thử chung with data set "dataset "mức 0, chấm Quên""
 dat	pest	-	tests/Unit/LapLichTest.php	tính đúng như bảng ca thử chung with data set "dataset "mức 0, chấm Khó""
 dat	pest	-	tests/Unit/LapLichTest.php	tính đúng như bảng ca thử chung with data set "dataset "mức 0, chấm Tốt""
@@ -606,6 +659,12 @@ dat	pest	-	tests/Feature/KiemTraChatLuongTest.php	mỗi mã đúng số; mẫu t
 dat	pest	-	tests/Feature/KiemTraChatLuongTest.php	sửa cho hết lỗi thì số về 0
 dat	pest	-	tests/Feature/KiemTraChatLuongTest.php	trang cần content.edit: biên tập viên xem được, người học và nhân viên không có quyền thì 403
 dat	pest	-	tests/Feature/KiemTraChatLuongTest.php	bản dịch: đếm chuỗi chưa dịch (nhớ 10 phút) và bản máy chưa duyệt, mẫu nối tới trang sửa
+dat	pest	-	tests/Feature/LichFsrsTest.php	tắt (mặc định): lượt chấm tính theo 6 mức, S và D là NULL, API không có khoá fsrs
+dat	pest	-	tests/Feature/LichFsrsTest.php	bật: thẻ mới chấm Tốt, Dễ, Quên ra đúng S, D, mức, hạn ôn; Quên rồi ôn lại cùng ngày; kết quả lô có fsrs
+dat	pest	-	tests/Feature/LichFsrsTest.php	bật: thẻ mức cũ (S NULL) tự đổi ở lượt đầu; quên thì cộng lapses; API gửi giá trị đổi từ mức
+dat	pest	-	tests/Feature/LichFsrsTest.php	lượt tới trễ vắt qua mốc bật: lô tới theo thứ tự nào cũng ra một kết quả, bằng tính lần lượt (6 mức rồi FSRS)
+dat	pest	-	tests/Feature/LichFsrsTest.php	tắt rồi chấm: về 6 mức, S và D về NULL; bật lại thì mốc mới, lượt sau mốc tính FSRS từ mức
+dat	pest	-	tests/Feature/LichFsrsTest.php	phiên học khi bật: thẻ mới có fsrs null, thẻ đã có S, D gửi đúng giá trị đã lưu
 dat	pest	-	tests/Feature/LienHeQuanTriTest.php	thiếu tickets.handle thì 403; support và admin vào được
 dat	pest	-	tests/Feature/LienHeQuanTriTest.php	Trả lời: ghi tin của nhân viên, chờ người học, gửi đúng một thư tới đúng địa chỉ, người học thấy câu trả lời
 dat	pest	-	tests/Feature/LienHeQuanTriTest.php	Trả lời rỗng báo lỗi ở ô; Đã xong, Đóng, Mở lại đổi trạng thái và ghi nhật ký
