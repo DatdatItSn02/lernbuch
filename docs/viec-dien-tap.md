@@ -1,6 +1,6 @@
 # Diễn tập trước khi deploy (thay cho site staging)
 
-Viết 02/12/2026. Làm **sau** tuần 2 của G3 và **trước** tuần đổi sang FSRS, trên nhánh `work/dien-tap` tách từ `main`. Đọc `docs/huong-dan-lam-viec.md` trước. File này đủ để làm; các file cần đọc đã ghi tên.
+Viết 02/12/2026, cập nhật 03/12: người dùng báo đã tạo database `lernbuch_staging` và secret `STAGING_DB_PASSWORD`; nhánh `work/dien-tap` đã có (kèm file việc tuần 4, xem mục 0 của `docs/viec-g3-tuan-4.md` về thứ tự). Làm **trước** tuần đổi sang FSRS, trên nhánh `work/dien-tap` tách từ `main`. Đọc `docs/huong-dan-lam-viec.md` trước. File này đủ để làm; các file cần đọc đã ghi tên.
 
 ## 1. Vì sao đổi cách
 
@@ -43,11 +43,11 @@ Khi lên gói trả tiền (cần trước khi bán, vì gói Free không gắn 
 - [ ] **T6. `.github/workflows/dien-tap.yml`.** `workflow_dispatch`, ô `lenh` (không bắt buộc; nhiều lệnh cách nhau bằng dấu `;`), nhánh do người bấm chọn. `concurrency: deploy-production` (không chạy cùng lúc với deploy). Các bước đóng gói và nạp khoá SSH chép từ job `deploy` của `ci.yml`, rồi gọi `remote-dien-tap.sh`; kết quả ghi vào nhánh `ci-results` bằng `report.sh dien-tap`. Secret dùng: `ALWAYSDATA_SSH_KEY`, `STAGING_DB_PASSWORD`. Chưa có `STAGING_DB_PASSWORD` thì dừng ở bước đầu với câu "Chưa có secret STAGING_DB_PASSWORD: xem docs/viec-cua-nguoi-dung.md, việc 8".
 - [ ] **T7. Test của script.** Thêm vào `deploy/test_remote.py` (cùng cách dựng thư mục giả đang có): chốt sai tên database thì dừng và không gọi `db:wipe`; chạy xong `current` và `shared` không đổi một byte; lệnh không khớp mẫu bị từ chối; lỗi giữa chừng vẫn xoá `ban`; migration lỗi thì mã thoát khác 0.
 - [ ] **T8. Tài liệu.** `docs/huong-dan-alwaysdata.md`: mục "Diễn tập trước khi deploy" (khi nào chạy, đọc báo cáo thế nào). `docs/huong-dan-lam-viec.md`: thêm vào luật làm việc "tuần nào có migration đổi dữ liệu người học thì chạy `dien-tap` trên nhánh và đọc báo cáo trước khi hỏi người dùng đưa lên `main`".
-- [ ] **T9. Chạy thật một lần** (cần người dùng đã tạo database và secret): `gh workflow run dien-tap.yml --ref work/dien-tap`. Đạt khi báo cáo có đủ các phần ở bước 8 của T5 và web thật vẫn `/up` 200, bản đang chạy không đổi.
+- [ ] **T9. Chạy thật một lần**, sau khi T1 đến T8 đã lên `main` (GitHub chỉ cho chạy tay workflow đã có ở nhánh mặc định, và bước sao lưu gọi `app:sao-luu --ra` của bản đang chạy trên web thật): `gh workflow run dien-tap.yml --ref main`. Báo lỗi đăng nhập database thì dừng, báo người dùng kiểm lại tên database, tên người dùng và secret (không đoán, không thử mật khẩu). Đạt khi báo cáo có đủ các phần ở bước 8 của T5 và web thật vẫn `/up` 200, bản đang chạy không đổi.
 
 ## 4. Xong khi
 
-1. T1 đến T8 tích xong, CI xanh; T9 chạy được hoặc ghi rõ đang chờ người dùng.
+1. T1 đến T8 tích xong, CI xanh, đã hỏi người dùng đưa lên `main`; T9 chạy được hoặc ghi rõ đang chờ người dùng.
 2. Báo người dùng tối đa 5 dòng: đã có gì, kết quả lần diễn tập đầu, dung lượng tốn thêm, cách đọc báo cáo.
 
 ## 5. Ghi chú

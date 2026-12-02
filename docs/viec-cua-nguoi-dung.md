@@ -13,7 +13,7 @@ Viết 30/11/2026, cập nhật 03/12 (sau G3 tuần 3). Đây là những việ
 | 5 | Khoá Azure, đọc thử 5 lượt | G2 tuần 3 | điểm phát âm thật (mục 13) | khoá đã nạp 02/12; còn bước 6 đến 8 |
 | 6 | Đọc và sửa 12 câu hỏi thường gặp | G2 tuần 3 | trang Trợ giúp đúng ý bạn | **làm được từ 02/12**; bản tiếng Anh sau khi tuần 2 lên web |
 | 7 | Thử nhập nội dung bằng file mẫu | G2 tuần 4 | biết cách nhập bài mới | **làm được từ 02/12** |
-| 8 | Tạo database thử trên alwaysdata (không cần site) | G3 tuần 1 | diễn tập bản mới trên bản sao dữ liệu thật | cần trước G3 tuần 4; cách làm ở mục 8 (Claude đã gửi các bước 03/12) |
+| 8 | Tạo database thử trên alwaysdata (không cần site) | G3 tuần 1 | diễn tập bản mới trên bản sao dữ liệu thật | **bạn báo xong 03/12**; lần diễn tập đầu sẽ kiểm |
 | 9 | Xem trang Kiểm tra chất lượng | G3 tuần 1 | biết nội dung còn thiếu gì | **làm được từ 02/12** |
 | 10 | Bật lại đăng nhập khi muốn (nút ở trang quản trị) | G3 tuần 2 | không còn sửa `XEM_THU` rồi deploy | **làm được từ 03/12** |
 | 11 | Đồng ý điền 219 tên tiếng Anh của bài ngữ pháp (`dien-goi`, chế độ ghi) | G3 tuần 2 | người dùng tiếng Anh thấy tên bài bằng tiếng Anh | **xong 03/12** (219 tên); sửa từng tên ở Ngữ pháp |
@@ -116,6 +116,7 @@ Khi nào bán thật thì cần lên gói trả tiền của alwaysdata (gói Fr
 - **Tên tiếng Anh của bài ngữ pháp (đã ghi 03/12):** 219 tên do Claude dịch, chưa ai duyệt; sửa từng tên ở `/admin` → **Ngữ pháp**.
 - **Bản dịch máy (tuần 3 xong code, chờ bạn đồng ý đưa lên web thật):** Claude chạy thử trước, báo số chuỗi và số lượt gọi AI, bạn đồng ý rồi mới dịch. Dịch hết cần khoảng 190 lượt gọi Gemini. Lệnh chỉ dùng nửa hạn mức ngày (100 lượt) nên mất 2 ngày; muốn xong trong một ngày thì vào **Cài đặt AI** nâng "Lượt mỗi ngày" lên 500 trước khi chạy. Dịch xong, đọc và sửa ở `/admin` → **Nội dung → Bản dịch**; bấm "Duyệt" thì dòng "Machine translation, not yet reviewed" biến mất khỏi chỗ đó.
 - **Ai duyệt:** bạn, một giáo viên, hay để nhãn "chưa duyệt" tới khi có người. Chưa cần trả lời ngay.
+- **Lịch ôn FSRS (tuần 4), ba lần Claude sẽ hỏi bạn:** (1) đưa phần diễn tập lên web thật (không đổi gì người học thấy); (2) đưa tuần 4 lên web thật: lịch ôn **vẫn như cũ**, chỉ thêm công tắc; (3) sau khi xem báo cáo diễn tập và số liệu chạy thử, đồng ý bật FSRS. Bật rồi vẫn tắt lại được; mức và hạn ôn của thẻ đang học không đổi lúc bật, chỉ khoảng ôn của những lần sau dài ngắn theo từng thẻ.
 
 ## Nhắc thêm
 

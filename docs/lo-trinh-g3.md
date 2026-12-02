@@ -1,18 +1,18 @@
 # Lộ trình G3 (bản rút gọn trong repo)
 
-Cập nhật 03/12/2026. Bản đầy đủ cho người dùng đọc: tài liệu "Kế hoạch G3: Hoàn thiện để mở beta" (https://claude.ai/artifact/HRZbs7ouHtYkpi2z39f7yV). File này thay bảng ở mục 0 của `docs/viec-g3-tuan-1.md`. Opus chỉ cần file việc của tuần đang làm; file này để biết việc nào thuộc tuần nào.
+Cập nhật 03/12/2026 (sau tuần 3). Bản đầy đủ cho người dùng đọc: tài liệu "Kế hoạch G3: Hoàn thiện để mở beta" (https://claude.ai/artifact/HRZbs7ouHtYkpi2z39f7yV). File này thay bảng ở mục 0 của `docs/viec-g3-tuan-1.md`. Opus chỉ cần file việc của tuần đang làm; file này để biết việc nào thuộc tuần nào.
 
 | Tuần | Việc | Tình trạng | File việc |
 | --- | --- | --- | --- |
 | 1 | nền dữ liệu của gói 29/11, ngữ pháp và bài tập sắp xếp lại, Kiểm tra chất lượng | xong, trên web từ 29/11 | `viec-g3-tuan-1.md` |
 | 2 | giao diện mặc định tiếng Anh, AI theo tiếng, giọng đọc của từ, nút bật tắt đăng nhập | xong, trên web từ 03/12 | `viec-g3-tuan-2.md`, `viec-giong-doc.md` |
-| 3 | bản dịch máy tiếng Anh cho phần chỉ có tiếng Việt, trang duyệt bản dịch | sắp làm | `viec-g3-tuan-3.md` |
-| việc lẻ | diễn tập trên bản sao database (thay site staging) | chờ người dùng tạo database thử; làm trước tuần 4 | `viec-dien-tap.md` |
-| 4 | FSRS: diễn tập trên bản sao, chuyển tiến độ đang có | chưa soạn | |
+| 3 | bản dịch máy tiếng Anh cho phần chỉ có tiếng Việt, trang duyệt bản dịch | xong, trên web từ 03/12; dịch máy đang chạy dần (hạn mức Gemini) | `viec-g3-tuan-3.md` |
+| việc lẻ | diễn tập trên bản sao database (thay site staging) | **việc kế tiếp**; người dùng đã tạo database thử và secret 03/12 | `viec-dien-tap.md` |
+| 4 | FSRS-6 thay 6 mức: công tắc, lệnh chuyển tiến độ, diễn tập trên bản sao | đã soạn, làm ngay sau việc lẻ | `viec-g3-tuan-4.md` |
 | 5 | Hôm nay và Cài đặt bổ sung, sổ tay câu sai, tạm ngưng thẻ | chưa soạn | |
 | 6 | thẻ từ và tra từ mở rộng (dời từ tuần 3) | chưa soạn | |
 | 7 | mục tiêu ngày, chuỗi, xu, huy hiệu; nhắc học qua email và web push | chưa soạn | |
 | 8 | đăng nhập Google, tải dữ liệu, xoá tài khoản, điều khoản và quyền riêng tư; duyệt theo cổng, sổ giấy phép, đo việc học | chưa soạn | |
 | 9 | học offline đầy đủ, Sentry, đo tải, khôi phục sao lưu ra máy mới, rà soát, tự kiểm, báo cáo, mở beta | chưa soạn | |
 
-Đổi so với bảng cũ (29/11): staging thành diễn tập (02/12, gói Free không thêm được địa chỉ web); tuần 3 tách đôi, phần thẻ từ và tra từ thành tuần 6, nên G3 có 9 tuần việc thay vì 8 (03/12). Chưa có database thử khi tới tuần 4 thì làm tuần 5 trước.
+Đổi so với bảng cũ (29/11): staging thành diễn tập (02/12, gói Free không thêm được địa chỉ web); tuần 3 tách đôi, phần thẻ từ và tra từ thành tuần 6, nên G3 có 9 tuần việc thay vì 8 (03/12). Tuần 4 không có migration: hai cột `stability`, `difficulty` có từ G0.
