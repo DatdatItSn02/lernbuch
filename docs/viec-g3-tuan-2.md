@@ -1,17 +1,17 @@
 # G3 tuần 2: giao diện tiếng Anh mặc định, tiếng Việt là lựa chọn (danh sách việc)
 
-Viết 29/11/2026, sửa 02/12 theo trả lời của người dùng. Nhánh `work/g3-tuan2`, tách từ `main` (`f5da991`); trên nhánh đã có commit sửa lỗi `9bd4910` (vai trò của tài khoản quản trị cũ, `app:ai-thu`), làm tiếp từ đầu nhánh. Đọc `docs/huong-dan-lam-viec.md` trước. File này đủ để làm hết tuần 2: các chỗ cần sửa đã dò sẵn và ghi kèm tên file, không cần dò lại.
+Viết 29/11/2026, sửa 02/12 theo trả lời của người dùng. Nhánh `work/g3-tuan2`, tách từ `main` (`f5da991`); các commit sửa lỗi ngày 02/12 (vai trò của tài khoản quản trị cũ, `app:ai-thu`) đã lên `main` ở `4c9f148`; làm tiếp từ đầu nhánh. Đọc `docs/huong-dan-lam-viec.md` trước. File này đủ để làm hết tuần 2: các chỗ cần sửa đã dò sẵn và ghi kèm tên file, không cần dò lại.
 
 **Xong tuần này thì có gì:** người mới vào thấy giao diện tiếng Anh (người dùng chốt 02/12: không dò tiếng của trình duyệt); ai cũng đổi được tiếng ở Cài đặt và ở trang đăng nhập, kể cả khách xem thử; chữ của app, trang tài khoản, thư, thông báo lỗi, câu hỏi thường gặp có đủ bản tiếng Anh; tên bài ngữ pháp có tên tiếng Anh; nghĩa trên thẻ ưu tiên tiếng đang chọn; AI được dặn trả lời bằng tiếng đang chọn; phần giải thích chỉ có tiếng Việt được báo rõ; nút nghe của từ đọc bằng cùng giọng với câu ví dụ (giọng trình duyệt, ưu tiên giọng nữ), file Piper lùi xuống làm dự phòng. Trang quản trị vẫn tiếng Việt.
 
-**Không làm tuần này:** staging (chờ người dùng tạo site và database); mọi việc cần khoá Gemini hay Azure thật; dịch máy bài ngữ pháp và giải thích bài tập (tuần 3); tên tiếng Anh của nhóm bộ bài (`group_name_en`: tên nhóm chỉ có trong database thật, để tuần 3 hoặc sửa tay ở quản trị); ghi chú trên thẻ; tiếng Trung; đường dẫn theo tiếng (`/en/...`); quản trị tiếng Anh; cột hay bảng mới; gói PHP hay npm mới; đọc, ghi hay cầm khoá; tự đưa lên `main`; tự chạy `dien-goi.yml`.
+**Không làm tuần này:** diễn tập thay staging (`docs/viec-dien-tap.md`, làm sau tuần này); mọi việc cần khoá Gemini hay Azure thật; dịch máy bài ngữ pháp và giải thích bài tập (tuần 3); tên tiếng Anh của nhóm bộ bài (`group_name_en`: tên nhóm chỉ có trong database thật, để tuần 3 hoặc sửa tay ở quản trị); ghi chú trên thẻ; tiếng Trung; đường dẫn theo tiếng (`/en/...`); quản trị tiếng Anh; cột hay bảng mới; gói PHP hay npm mới; đọc, ghi hay cầm khoá; tự đưa lên `main`; tự chạy `dien-goi.yml`.
 
 ## 0. Tình trạng lúc soạn và việc còn treo
 
-- `main` ở `f5da991`, đã deploy 29/11 (migration tuần 1 đã chạy, có bản sao lưu).
+- `main` ở `4c9f148`, đã deploy 02/12 (bản sửa vai trò quản trị, có bản sao lưu).
 - `dien-goi` đã chạy `ghi` trên web thật ngày 02/12 (953 dòng). Code vẫn phải chạy đúng khi các cột của tuần 1 trống (database thử không có dữ liệu gói).
-- Người dùng đã đặt khoá Gemini và Azure (02/12); staging chưa tạo được. Không việc nào tuần này chờ hai thứ đó.
-- Lộ trình G3 (mục 0 file tuần 1) đổi hai chỗ: staging rời khỏi tuần 2, làm khi người dùng tạo xong; tuần 3 (dịch máy) cần khoá Gemini, chưa có khoá thì đổi chỗ với tuần 5.
+- Người dùng đã đặt khoá Gemini và Azure (02/12); gói Free không tạo được site staging, nên đổi sang diễn tập trên bản sao database (`docs/viec-dien-tap.md`). Không việc nào tuần này chờ những thứ đó.
+- Lộ trình G3 (mục 0 file tuần 1) đổi hai chỗ: staging rời khỏi tuần 2 và đổi thành diễn tập (`docs/viec-dien-tap.md`), làm sau tuần 2, trước tuần FSRS; tuần 3 (dịch máy) cần khoá Gemini, chưa có khoá thì đổi chỗ với tuần 5.
 
 ## 1. Quyết định đã chốt
 
@@ -160,7 +160,7 @@ Người dùng yêu cầu lại ngày 30/11. Làm đúng theo `docs/viec-giong-d
 1. Mọi ô ở mục 2 đã tích.
 2. `python3 tools/ci/xem_ci.py` báo php và web đạt trên commit code cuối; `nightly` đạt trên MySQL 8.4 và 9.7; Impeccable 0 lỗi.
 3. Không đọc hay ghi `.env`, không cầm giá trị khoá nào, chỉ đẩy `work/g3-tuan2`, không chạy `dien-goi.yml`.
-4. Báo người dùng tối đa 8 dòng: chín mục tự kiểm đạt hay chưa kèm số test; việc lệch ở mục 5; thứ tự đưa lên web thật (hỏi đưa lên `main`; lần này có migration dữ liệu nên sẽ sao lưu trước; deploy xong chạy `dien-goi` ở chế độ `chay-thu`, đọc báo cáo, được đồng ý mới chạy `ghi`: lần `ghi` này điền luôn phần của tuần 1 nếu chưa chạy); việc còn chờ người dùng (khoá Gemini để kiểm AI tiếng Anh thật, staging, chọn giọng Piper nữ cho chỗ dự phòng nếu muốn). Danh sách đầy đủ việc của người dùng ở `docs/viec-cua-nguoi-dung.md`: việc nào xong hay phát sinh thì sửa file đó.
+4. Báo người dùng tối đa 8 dòng: chín mục tự kiểm đạt hay chưa kèm số test; việc lệch ở mục 5; thứ tự đưa lên web thật (hỏi đưa lên `main`; lần này có migration dữ liệu nên sẽ sao lưu trước; deploy xong chạy `dien-goi` ở chế độ `chay-thu`, đọc báo cáo, được đồng ý mới chạy `ghi`: lần `ghi` này điền luôn phần của tuần 1 nếu chưa chạy); việc còn chờ người dùng (database thử cho diễn tập, chọn giọng Piper nữ cho chỗ dự phòng). Danh sách đầy đủ việc của người dùng ở `docs/viec-cua-nguoi-dung.md`: việc nào xong hay phát sinh thì sửa file đó.
 
 ## 5. Ghi chú
 

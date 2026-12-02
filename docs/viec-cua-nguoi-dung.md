@@ -9,14 +9,14 @@ Viết 30/11/2026, cập nhật 02/12. Đây là những việc chỉ bạn làm
 | 1 | Trả lời ba câu hỏi | G3 tuần 1, 2 | điền dữ liệu gói 29/11; cách chọn tiếng; giọng dự phòng | **xong 02/12**, còn chọn giọng nữ nào |
 | 2 | Khoá Gemini | G2 tuần 1 | mọi chức năng AI | **xong 02/12** |
 | 3 | Chạy thử model thật, đọc 10 câu | G2 tuần 5 | chấm xong mục 3, 12 của G2 | Claude đã chạy lại; bạn đọc 10 câu |
-| 4 | Bật AI cho tài khoản của bạn, thử 10 việc | G2 tuần 5 | cổng nghiệm thu G2 | chờ deploy bản sửa trang quản trị |
-| 5 | Khoá Azure, đọc thử 5 lượt | G2 tuần 3 | điểm phát âm thật (mục 13) | đã thêm khoá; chờ deploy |
-| 6 | Đọc và sửa 12 câu hỏi thường gặp | G2 tuần 3 | trang Trợ giúp đúng ý bạn | chờ deploy bản sửa trang quản trị |
-| 7 | Thử nhập nội dung bằng file mẫu | G2 tuần 4 | biết cách nhập bài mới | chờ deploy bản sửa trang quản trị |
-| 8 | Tạo staging trên alwaysdata | G3 tuần 1 | thử bản mới trước khi lên web thật | chưa tạo được site; cần trước G3 tuần 4 |
-| 9 | Xem trang Kiểm tra chất lượng | G3 tuần 1 | biết nội dung còn thiếu gì | chờ deploy bản sửa trang quản trị |
+| 4 | Bật AI cho tài khoản của bạn, thử 10 việc | G2 tuần 5 | cổng nghiệm thu G2 | **làm được từ 02/12** |
+| 5 | Khoá Azure, đọc thử 5 lượt | G2 tuần 3 | điểm phát âm thật (mục 13) | khoá đã nạp 02/12; còn bước 6 đến 8 |
+| 6 | Đọc và sửa 12 câu hỏi thường gặp | G2 tuần 3 | trang Trợ giúp đúng ý bạn | **làm được từ 02/12** |
+| 7 | Thử nhập nội dung bằng file mẫu | G2 tuần 4 | biết cách nhập bài mới | **làm được từ 02/12** |
+| 8 | Tạo database thử trên alwaysdata (không cần site) | G3 tuần 1 | diễn tập bản mới trên bản sao dữ liệu thật | cần trước G3 tuần 4 |
+| 9 | Xem trang Kiểm tra chất lượng | G3 tuần 1 | biết nội dung còn thiếu gì | **làm được từ 02/12** |
 
-**Vì sao trang quản trị của bạn chỉ có "Bảng điều khiển" (lỗi của Claude, phát hiện 02/12):** tài khoản quản trị của bạn được tạo bằng lệnh của bản đầu tiên, lúc đó lệnh chưa gán vai trò. Từ G1, mọi mục trong trang quản trị hiện theo vai trò, nên tài khoản vào được nhưng không thấy mục nào. Bản sửa gán vai trò "Quản trị cao nhất" cho tài khoản đó khi deploy; sau đó đăng nhập lại là thấy đủ các mục (Cài đặt AI, Trợ giúp, Nhập nội dung, Kiểm tra chất lượng).
+**Vì sao trang quản trị của bạn chỉ có "Bảng điều khiển" (lỗi của Claude, phát hiện 02/12):** tài khoản quản trị của bạn được tạo bằng lệnh của bản đầu tiên, lúc đó lệnh chưa gán vai trò. Từ G1, mọi mục trong trang quản trị hiện theo vai trò, nên tài khoản vào được nhưng không thấy mục nào. Bản sửa đã lên web thật ngày 02/12 và đã gán vai trò "Quản trị cao nhất" cho tài khoản đó: tải lại `/admin` là thấy đủ các mục (Cài đặt AI, Trợ giúp, Nhập nội dung, Kiểm tra chất lượng).
 
 ## 1. Ba câu cần bạn trả lời (chỉ cần nhắn lại)
 
@@ -87,20 +87,18 @@ Gói F0 cho 18.000 giây mỗi tháng; gần hết thì web tự chuyển sang b
 
 Khi muốn nhập bài thật: nhờ Claude soạn file theo `import/huong-dan-claude.md`, rồi làm lại sáu bước.
 
-## 8. Staging trên alwaysdata (cần trước G3 tuần 4)
+## 8. Database thử trên alwaysdata (cần trước G3 tuần 4)
 
-Staging là bản web thứ hai để thử trước khi lên web thật, tốn thêm khoảng 160 MB.
+Gói Free không cho thêm địa chỉ web thứ hai, nên **không tạo site staging nữa**. Thay vào đó là "diễn tập": trước khi đưa một bản có thay đổi dữ liệu lên web thật, Claude chạy bản đó trên chính alwaysdata với một bản sao database, không có địa chỉ web, rồi đọc báo cáo cho bạn (migration có chạy được không, mất bao lâu, bảng nào đổi). Phần xem bằng mắt: bộ ảnh chụp màn hình của mỗi tuần, hoặc chạy trên máy Windows của bạn bằng `setup\cap-nhat.bat` rồi `setup\chay-web.bat`.
 
-Bạn báo 02/12 là không tạo được site mới. alwaysdata cho một tài khoản tạo bao nhiêu site cũng được, nên nhiều khả năng trang từ chối **địa chỉ** (gói Free chỉ dùng được địa chỉ `alwaysdata.net` được cấp). Chụp màn hình thông báo lỗi gửi Claude để chọn cách khác (ví dụ địa chỉ dạng `lernbuch.alwaysdata.net/staging`).
+Việc của bạn chỉ còn hai bước:
 
-1. alwaysdata → **Web → Sites → Add a site**: địa chỉ `staging.lernbuch.alwaysdata.net`; kiểu PHP, phiên bản 8.4; **Root directory** `/lernbuch-staging/current/public` (thư mục chưa có cũng cứ điền, lần deploy đầu sẽ tạo). Ô php.ini thêm hai dòng như site chính:
-   ```
-   opcache.revalidate_path = 1
-   realpath_cache_ttl = 1
-   ```
-2. **Databases → MySQL**: thêm database `lernbuch_staging`; thêm người dùng `lernbuch_staging`, đặt mật khẩu mạnh, chỉ cho quyền đầy đủ trên `lernbuch_staging` (không cho quyền trên `lernbuch_app`).
-3. GitHub → thêm secret `STAGING_DB_PASSWORD` là mật khẩu vừa đặt.
-4. Nhắn Claude "đã tạo staging". Phần còn lại (workflow deploy lên staging, chép dữ liệu thử) Claude đưa vào kế hoạch tuần kế tiếp.
+1. alwaysdata → **Databases → MySQL**: thêm database `lernbuch_staging`; thêm người dùng `lernbuch_staging`, đặt mật khẩu mạnh, chỉ cho quyền đầy đủ trên `lernbuch_staging` (không cho quyền trên `lernbuch_app`).
+2. GitHub → **Settings → Secrets and variables → Actions**: thêm secret `STAGING_DB_PASSWORD` là mật khẩu vừa đặt.
+
+Xong thì nhắn Claude "đã tạo database thử". Phần code (workflow `dien-tap`) nằm ở `docs/viec-dien-tap.md`, Opus làm sau tuần 2. Nếu trước đó bạn đã thử tạo site staging và còn sót site lỗi thì xoá đi.
+
+Khi nào bán thật thì cần lên gói trả tiền của alwaysdata (gói Free không gắn được tên miền riêng); lúc đó thêm site staging thật, dùng lại database này.
 
 ## 9. Trang Kiểm tra chất lượng
 
