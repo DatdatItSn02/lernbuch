@@ -1,8 +1,8 @@
 workflow: ci  job: deploy  status: success
-commit: e3a459efa63c58df915c6106fd4a19e5d9c6cdcc  ref: main  run: 46936162109
+commit: 64d89f4f10c2b582f906fa04867b62402438f1da  ref: main  run: 46949788954
 
-✔ Web đã chạy bản 20261202182042-e3a459e sau khoảng 0 giây
-✔ /up trả 200 (20261202182042-e3a459e)
+✔ Web đã chạy bản 20261202192623-64d89f4 sau khoảng 0 giây
+✔ /up trả 200 (20261202192623-64d89f4)
 
 ----- cuối log -----
 Installing dependencies from lock file
@@ -366,7 +366,7 @@ Generating optimized autoload files
 84 packages you are using are looking for funding.
 Use the `composer fund` command to find out more!
 
-added 303 packages in 5s
+added 303 packages in 6s
 
 > build
 > vite build
@@ -418,25 +418,23 @@ public/build/assets/main-nJCi-jR3.js                                     504.91 
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 1.18s[39m
--rw-r--r-- 1 runner runner 16M Dec  2 18:20 /tmp/20261202182042-e3a459e.tgz
+[32m✓ built in 1.08s[39m
+-rw-r--r-- 1 runner runner 16M Dec  2 19:26 /tmp/20261202192623-64d89f4.tgz
 Trước deploy: /up trả 200
-Bản đang chạy: 20261201235837-4c9f148
-Dung lượng: 119M	releases/20261129110049-f5da991
+Bản đang chạy: 20261202182042-e3a459e
 Dung lượng: 119M	releases/20261201191023-f5da991
 Dung lượng: 120M	releases/20261201235837-4c9f148
-Dung lượng: 80M	shared
+Dung lượng: 120M	releases/20261202182042-e3a459e
+Dung lượng: 153M	shared
 Dung lượng: 30M	.
-Nhịp trong 10 phút qua: 9/10 (cần ít nhất 9).
-== Giải nén 20261202182042-e3a459e
+Nhịp trong 10 phút qua: 10/10 (cần ít nhất 9).
+== Giải nén 20261202192623-64d89f4
 == Cập nhật .env (giữ APP_KEY cũ)
 == Sao lưu database (khi có migration mới, giữ 7 bản)
-Đã sao lưu: 20261202182144-20261202182042-e3a459e.sql.gz (3.5 MB), đang giữ 4 bản
+Không có migration mới, không sao lưu
 == Migration
 
-   INFO  Running migrations.  
-
-  2026_12_15_000001_faq_tieng_anh ................................ 9.89ms DONE
+   INFO  Nothing to migrate.  
 
 == Dữ liệu khởi tạo (seed.sql: ngôn ngữ, khoá học, vai trò; chạy lại không nhân đôi, không đè chỗ đã sửa trong admin)
 
@@ -446,24 +444,24 @@ Nhịp trong 10 phút qua: 9/10 (cần ít nhất 9).
 
    INFO  Caching framework bootstrap, configuration, and metadata.  
 
-  config ........................................................ 65.80ms DONE
-  events ......................................................... 4.18ms DONE
-  routes ........................................................ 79.02ms DONE
+  config ........................................................ 59.67ms DONE
+  events ......................................................... 3.66ms DONE
+  routes ....................................................... 427.54ms DONE
   views .......................................................... 1 giây DONE
-  blade-icons .................................................... 4.14ms DONE
-  filament ....................................................... 8.08ms DONE
+  blade-icons .................................................... 5.30ms DONE
+  filament ....................................................... 9.35ms DONE
 
-== Đổi current sang 20261202182042-e3a459e
+== Đổi current sang 20261202192623-64d89f4
 
    INFO  Broadcasting queue restart signal.  
 
 == Giữ 3 bản gần nhất (và luôn giữ bản tốt gần nhất để còn chỗ quay lại)
 == Dung lượng (gói Free: 1 GB tính chung file, mail và database)
-Thư mục app: 471M
-Cả thư mục nhà: 475M
-Database: 42.9M (94 bảng)
-Nội dung: 11882 thẻ, 620 chủ đề nhỏ, 219 bài ngữ pháp, 6887 câu bài tập, 889 động từ, 10875 file audio
+Thư mục app: 540M
+Cả thư mục nhà: 545M
+Database: 47.0M (94 bảng)
+Nội dung: 11882 thẻ, 620 chủ đề nhỏ, 219 bài ngữ pháp, 6887 câu bài tập, 889 động từ, 21750 file audio
 Sao lưu: 4 bản, 13.7 MB
-Xong: 20261202182042-e3a459e
-✔ Web đã chạy bản 20261202182042-e3a459e sau khoảng 0 giây
-✔ /up trả 200 (20261202182042-e3a459e)
+Xong: 20261202192623-64d89f4
+✔ Web đã chạy bản 20261202192623-64d89f4 sau khoảng 0 giây
+✔ /up trả 200 (20261202192623-64d89f4)
