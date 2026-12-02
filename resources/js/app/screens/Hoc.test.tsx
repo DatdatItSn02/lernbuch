@@ -93,6 +93,17 @@ describe('Học: phiên flashcard từ máy chủ', () => {
         expect(document.activeElement?.getAttribute('aria-label')).toBe('Đáp án');
     });
 
+    it('lịch FSRS (thẻ có fsrs): nút chấm của từ mới ghi 10 phút, 1, 2, 8 ngày; Dễ lên mức Khá', async () => {
+        const moi = { s: null, d: null, last: null };
+        moPhien('/hoc', phienMau([{ ...theHoc(9), fsrs: moi }, { ...theHoc(2), fsrs: moi }]));
+        await screen.findByRole('heading', { level: 1, name: 'zählen' });
+        key(' ');
+        const grades = within(screen.getByRole('group', { name: 'Tự chấm' })).getAllByRole('button');
+        expect(grades.map((b) => b.textContent)).toEqual(['Quên10 phút 1', 'Khó1 ngày 2', 'Tốt2 ngày 3', 'Dễ8 ngày 4']);
+        key('4');
+        expect(status()).toContain('zählen lên mức Khá');
+    });
+
     it('chưa lật thì phím 1–4 không chấm', async () => {
         moPhien();
         await screen.findByRole('heading', { level: 1, name: 'die Zahl' });

@@ -3,6 +3,7 @@
 use App\Filament\Pages\TrangCaiDatHoc;
 use App\Models\User;
 use App\Support\Hoc\CaiDatHoc;
+use App\Support\Hoc\LichOn;
 use Illuminate\Support\Facades\DB;
 use Livewire\Livewire;
 
@@ -89,4 +90,21 @@ it('xu theo chế độ khớp bảng dùng chung với app (tests/chung/xu-che-
         ->and(array_keys(CaiDatHoc::XU))->toBe(CaiDatHoc::CHE_DO_CHAM)
         ->and(array_keys(CaiDatHoc::NGUONG_MAC_DINH))->toBe(CaiDatHoc::CHE_DO_CHAM)
         ->and(array_keys(TrangCaiDatHoc::TEN_CHE_DO))->toBe(CaiDatHoc::CHE_DO_CHAM);
+});
+
+it('G3 tuần 4: khối Lịch ôn chỉ đọc, ghi lịch đang dùng và số thẻ đã có trạng thái FSRS', function () {
+    $nv = nhanVienHoc('super_admin');
+    $this->actingAs($nv)->get('/admin/cai-dat-hoc')->assertOk()->assertSee('Lịch ôn')->assertSee('6 mức cố định')
+        ->assertSee('0 / 0 thẻ đã học')->assertSee('chuyen-fsrs');
+
+    $u = User::factory()->create();
+    DB::table('card_progress')->insert([
+        ['user_id' => $u->id, 'card_id' => 1, 'box' => 2, 'due_at' => 1, 'reps' => 1, 'lapses' => 0, 'stability' => 3.0, 'difficulty' => 2.12],
+        ['user_id' => $u->id, 'card_id' => 2, 'box' => 1, 'due_at' => 1, 'reps' => 1, 'lapses' => 0, 'stability' => null, 'difficulty' => null],
+        ['user_id' => $u->id, 'card_id' => 3, 'box' => 0, 'due_at' => null, 'reps' => 0, 'lapses' => 0, 'stability' => null, 'difficulty' => null],
+    ]);
+    LichOn::bat(1_796_630_400, null); // 07/12/2026 15:00 giờ Việt Nam
+
+    $this->get('/admin/cai-dat-hoc')->assertOk()->assertSee('FSRS-6, từ 07/12/2026 15:00 (giờ Việt Nam)')->assertSee('1 / 2 thẻ đã học');
+    expect(TrangCaiDatHoc::lichDangDung())->toStartWith('FSRS-6');
 });

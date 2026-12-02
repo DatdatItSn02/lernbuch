@@ -6,7 +6,7 @@ import { boHetLuot, guiDi, khiNhanLo, type KetQuaLo } from './hangCho';
 import type { CheDo, PhienHoc, TheHoc } from './hoc';
 import { BANG_CHU_DE, BANG_PHIEN, giaoDich } from './khoMay';
 import type { TenGon } from './noiDung';
-import { cham, dauNgay, dauNgayMai, type SoCham } from './srs';
+import { chamThe, dauNgay, dauNgayMai, type SoCham } from './srs';
 
 /** Gói của một chủ đề đã tải (như máy chủ trả ở GET /api/v1/hoc/tai/{slug}). */
 export type GoiChuDe = {
@@ -141,7 +141,7 @@ export async function xoaChuDeTai(slug: string): Promise<void> {
 // ---------------------------------------------------------------- tiến độ trong gói
 
 /**
- * Một lượt chấm (có mạng hay không): đổi mức và hạn ôn của thẻ trong gói đã tải như máy chủ sẽ tính (srs.ts = LapLich.php),
+ * Một lượt chấm (có mạng hay không): đổi mức, hạn ôn (và trạng thái FSRS khi có) của thẻ trong gói đã tải như máy chủ sẽ tính (srs.ts = LapLich.php, Fsrs.php),
  * để phiên sau lập trên máy không hỏi lại thẻ vừa ôn. Máy chủ nhận lượt thì gửi lại mức thật (capNhatTuMayChu).
  */
 export function chamTrenMay(theId: number, soCham: SoCham, luc: number): Promise<void> {
@@ -149,9 +149,10 @@ export function chamTrenMay(theId: number, soCham: SoCham, luc: number): Promise
         for (const g of await cacGoi()) {
             const c = g.cards.find((x) => x.id === theId);
             if (!c) continue;
-            const kq = cham(c.box, soCham, luc, g.timezone);
+            const kq = chamThe(c, soCham, luc, g.timezone);
             c.box = kq.muc;
             c.due_at = kq.han;
+            if (kq.fsrs) c.fsrs = kq.fsrs;
             await ghiGoi(g);
         }
     }).catch(() => {});
@@ -169,6 +170,8 @@ export function capNhatTuMayChu(cards: KetQuaLo['cards']): Promise<void> {
                 if (!m) continue;
                 c.box = m.box;
                 c.due_at = m.due_at;
+                if (m.fsrs) c.fsrs = m.fsrs;
+                else delete c.fsrs;
                 doi = true;
             }
             if (doi) await ghiGoi(g);

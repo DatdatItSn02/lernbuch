@@ -1,5 +1,6 @@
 // Kiểu dữ liệu của API học (/api/v1/hom-nay, /hoc/phien, /hoc/con-lai, /hoc/luot-cham).
 import type { NgonNguNghia, TenGon, TheTomTat } from './noiDung';
+import type { Fsrs } from './srs';
 
 export type CheDo = 'flashcard' | 'quiz' | 'listening' | 'typing' | 'match' | 'mixed' | 'sentence';
 
@@ -23,6 +24,8 @@ export type TheHoc = TheTomTat & {
     topic: TenGon | null;
     box: number;
     due_at: number | null;
+    /** Trạng thái FSRS: chỉ có khi lịch FSRS đang bật (G3 tuần 4); không có thì app tính nút chấm theo 6 mức. */
+    fsrs?: Fsrs;
     /** Chỉ có ở Quiz, Ghép cặp, Hỗn hợp. */
     options?: DapAnNhieu[];
 };

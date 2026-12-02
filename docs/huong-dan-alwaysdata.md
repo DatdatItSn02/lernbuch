@@ -114,3 +114,13 @@ Gói Free không có site thử, nên bản mới được **diễn tập**: ch�
 7. Dung lượng database thử và "/up của web thật" sau diễn tập (phải 200).
 
 Dòng cuối "✔ Diễn tập đạt" hay "✘ Diễn tập không đạt". Xong thì bản thử và bản sao bị xoá; chỉ database `lernbuch_staging` ở lại (tốn thêm chừng bằng dung lượng database thật, xem ở **Databases**), lần sau bị ghi đè.
+
+## Đổi lịch ôn
+
+Từ G3 tuần 4, lịch ôn có hai cách: **6 mức cố định** (1, 3, 7, 14, 30 ngày; mặc định) và **FSRS-6** (khoảng ôn theo độ nhớ của từng thẻ). Deploy không đổi lịch; đổi bằng **Actions → chuyen-fsrs → Run workflow**:
+
+1. `chay-thu`: đếm số thẻ cần chuyển theo mức và số người. Không ghi gì.
+2. `ghi`: trong một lần, đổi trạng thái FSRS của mọi thẻ đã học từ mức và số lần quên đang có, rồi bật FSRS. Mức (Mới … Thành thạo), hạn ôn, số lượt, lịch sử ôn của từng thẻ **không đổi**; lệnh tự đếm trước và sau, lệch một số là lùi lại hết và báo `✘`. Chạy lại không đổi gì. Nên chạy `dien-tap` với `app:chuyen-fsrs --ghi` trước.
+3. `tat`: về 6 mức ngay. Trạng thái FSRS đã có được giữ, bật lại thì dùng tiếp.
+
+Lịch đang dùng xem ở `/admin` → **Hệ thống → Cài đặt học**, khối "Lịch ôn". Mỗi lần đổi có một dòng nhật ký (`hoc.chuyen_fsrs`, `hoc.tat_fsrs`).

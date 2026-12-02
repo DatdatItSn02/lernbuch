@@ -100,6 +100,8 @@ for (const theme of ['light', 'dark'] as const) {
         for (const [ten, duong, banGhi] of MAN) {
             await page.goto(duong);
             await expect(page.locator('h1').first()).toBeVisible();
+            // G3 tuần 4: database của test trình duyệt đã chạy app:chuyen-fsrs --ghi (web-checks.sh)
+            if (ten === 'cai-dat-hoc') await expect.soft(page.getByText(/FSRS-6, từ/)).toBeVisible();
             await kiem(page, `${ten} (${theme})`, loi);
             await chupDu(page, info, `quan-tri-${ten}-${theme}`);
             if (!banGhi) continue;

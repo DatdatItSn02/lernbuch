@@ -145,11 +145,11 @@ Mẫu lệnh: `app/Console/Commands/DichMay.php`. Mẫu workflow: `dich-may.yml`
 
 ### Đợt 2: app, lệnh, quản trị
 
-- [ ] **T5. Chỗ gọi trong app, gói tải về** (1.7).
-- [ ] **T6. Lệnh `app:chuyen-fsrs`, `chuyen-fsrs.yml`** (1.8). Không chạy workflow.
-- [ ] **T7. Khối "Lịch ôn" ở Cài đặt học** (1.9).
-- [ ] **T8. `web-checks.sh`, test trình duyệt** (1.10): `hoc.spec.ts` thêm khẳng định nút của một thẻ mới ghi "2 ngày" (Tốt) và "8 ngày" (Dễ); `quan-tri.spec.ts` thấy "FSRS-6" ở Cài đặt học.
-- [ ] **T9. Tài liệu.**
+- [x] **T5. Chỗ gọi trong app, gói tải về** (1.7).
+- [x] **T6. Lệnh `app:chuyen-fsrs`, `chuyen-fsrs.yml`** (1.8). Không chạy workflow.
+- [x] **T7. Khối "Lịch ôn" ở Cài đặt học** (1.9).
+- [x] **T8. `web-checks.sh`, test trình duyệt** (1.10): `hoc.spec.ts` thêm khẳng định nút của một thẻ mới ghi "2 ngày" (Tốt) và "8 ngày" (Dễ); `quan-tri.spec.ts` thấy "FSRS-6" ở Cài đặt học.
+- [x] **T9. Tài liệu.**
 - [ ] **Đẩy đợt 2**, thông điệp có `[anh]`. CI xanh rồi chạy bộ dò Impeccable và `nightly` như tuần 3.
 - [ ] **T10. Diễn tập** (cần việc A đã ở `main`): `gh workflow run dien-tap.yml --ref work/g3-tuan4 -f lenh="app:chuyen-fsrs --ghi;app:chuyen-fsrs --ghi"`. Đọc báo cáo ở nhánh `ci-results`: lần một chuyển đủ số thẻ và các số trước, sau bằng nhau; lần hai chuyển 0; các trang trả 200. Chép các số đó vào báo cáo cuối tuần.
 
@@ -186,3 +186,8 @@ Mỗi quyết định tự chọn ngoài file này ghi một dòng ở đây: ng
 - 03/12 (Fable): thẻ đang có đổi sang S, D từ mức và số lần quên, không tính lại từ toàn bộ nhật ký. Lý do: kết quả kiểm được bằng mắt (mức và hạn ôn không đổi) và trùng với cách `tinhLaiThe` tính lại khi có lượt tới trễ.
 - 03/12 (Fable): biết trước và chấp nhận: thẻ chưa từng quên có D thấp (2,12), nên sau lượt đúng hạn đầu tiên khoảng ôn dài hơn lịch cũ nhiều (mức 2: 15 ngày thay vì 7; mức 5: 111 ngày thay vì 30). Thẻ lên "Thành thạo" sau khoảng 3 lượt Tốt đúng hạn thay vì 5. Đây là cách FSRS-6 mặc định xếp lịch để giữ mức nhớ 90%.
 - 03/12 (Fable): biết trước và chấp nhận: tắt rồi bật lại nhiều lần thì chỉ `tu` mới nhất được nhớ; thẻ có lượt tới trễ nằm trong quãng bật trước đó sẽ được tính lại theo 6 mức cho quãng ấy.
+- 03/12 (Opus): `ketQua` (`screens/hoc/chung.tsx`) nhận thêm múi giờ; hook `useMuiGio` lấy `toi.timezone`, chưa tải xong tài khoản thì múi giờ của máy (`muiGioMay` ở `srs.ts`).
+- 03/12 (Opus): `chamThe` của app cũng tự đổi thẻ `box ≥ 1` mà `s` null bằng `tuMuc` (như bản Python), dù máy chủ luôn gửi giá trị đã đổi.
+- 03/12 (Opus): `capNhatTuMayChu` bỏ khoá `fsrs` của thẻ trong gói khi máy chủ trả kết quả không có `fsrs` (lịch đã tắt), để app không tính theo FSRS sau khi tắt.
+- 03/12 (Opus): lệnh `app:chuyen-fsrs` ghi nhật ký thẳng vào `audit_logs` với `actor_id` null như `app:dich-may`; thời gian in theo giờ Việt Nam.
+

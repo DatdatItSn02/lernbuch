@@ -205,6 +205,16 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | `.env` bản thử | `env-production.py --dien-tap` | Không có khoá nào; `AI_DRIVER=fake`, mail ghi log |
 | Lệnh dùng trong diễn tập | `app:sao-luu --ra=`, `app:nap-sao-luu` (chặn `lernbuch_app` và production), `app:dem-bang` (`--json`, `--so-voi`), `app:thu-trang` | Test: `DienTapLenhTest`, `SaoLuuLenhTest` |
 
+**Có thêm từ tuần 4 của G3** (lịch ôn FSRS-6)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Luật FSRS | bản tham chiếu `tools/hoc/sinh_ca_fsrs.py` (`--thu` để tính một ca), `app/Support/Hoc/Fsrs.php`, `resources/js/app/lib/fsrs.ts`; bảng chung `tests/chung/fsrs.json` | Ba bản cùng thứ tự phép tính; đổi luật thì sửa bản Python, sinh lại bảng, rồi sửa hai bản kia |
+| Công tắc | `LichOn` (`settings.hoc.lich_on`), lệnh `app:chuyen-fsrs` (`--ghi`, `--tat`), workflow `chuyen-fsrs.yml` | Lượt từ mốc bật trở đi tính FSRS; tắt thì như trước tuần 4 |
+| Chấm có FSRS | `GhiLuotCham::chamMot` (`$tu`), `PhienHoc::trangThaiFsrs` (khoá `fsrs` của thẻ), `chamThe`, `xemTruoc`, `ngayDaQua` ở `lib/srs.ts`, `useMuiGio` ở `screens/hoc/chung.tsx` | `box` vẫn ghi mỗi lượt (= `Fsrs::muc(S)`), nên Hôm nay, chủ đề, thống kê không đổi |
+| Quản trị | khối "Lịch ôn" ở `TrangCaiDatHoc` (chỉ đọc) | |
+| Test | `FsrsTest`, `LichFsrsTest`, `ChuyenFsrsLenhTest`, `fsrs.test.ts`, `srs.test.ts`; test trình duyệt chạy ở lịch FSRS (`web-checks.sh`) | Pest không bật công tắc trừ khi test gọi `LichOn::bat` |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**
@@ -214,6 +224,7 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - `settings.value` là cột JSON: ghi bằng `json_encode`, đọc bằng `json_decode((string) ..., true)`.
 - Chuỗi mẫu có ngoặc nhọn của JSON: thay `{ten}` bằng `strtr` với danh sách khoá rõ ràng, đừng dùng regex bắt mọi `{...}`.
 - `seed.sql` phải chạy hai lần không nhân đôi; CI đếm 5 gói, 40 quyền lợi, 10 prompt. Đừng thêm dòng vào ba bảng đó.
+- Cột `FLOAT` (stability, difficulty) đọc qua PDO ra `2.3099999…`: luôn đọc qua `Fsrs::doc`; test so thì `round(…, 2)`.
 - MySQL 8 trả tên cột của `information_schema` viết hoa (`TABLE_NAME`): luôn đặt bí danh (`selectRaw('table_name as ten')`).
 - Bash: `${*##mẫu}` cắt **từng** tham số rồi mới nối lại; muốn cắt cả chuỗi thì gán `a="$*"` trước.
 - Test chạy trên Windows nữa: tách dòng bằng `preg_split('/\R/', ...)`, đừng dùng `explode("\n")`.

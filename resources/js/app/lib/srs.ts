@@ -90,6 +90,9 @@ export function ngayDaQua(truoc: number | null, luc: number, muiGio: string): nu
     return Math.max(0, Math.round((dauNgay(luc, muiGio) - dauNgay(truoc, muiGio)) / 86400));
 }
 
+/** Múi giờ của máy (dùng khi chưa biết múi giờ của người học). */
+export const muiGioMay = () => Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+
 /** Chấm một thẻ: theo FSRS nếu thẻ có khoá fsrs, không thì theo 6 mức (`cham`). Giống Fsrs::cham của máy chủ. */
 export function chamThe(the: TheCham, soCham: number, luc: number, muiGio: string): KetQuaCham {
     if (!the.fsrs) {

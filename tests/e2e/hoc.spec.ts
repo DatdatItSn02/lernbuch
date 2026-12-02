@@ -33,6 +33,11 @@ test('phiên học bằng bàn phím: Space lật, 1–4 chấm, ← xem lại, 
     await expect(page.locator('h1')).toHaveText('zahlen');
     await page.keyboard.press('Space');
     await expect(page.getByText('trả tiền')).toBeVisible();
+    // Lịch FSRS-6 (G3 tuần 4, web-checks.sh bật trước khi chạy): nút của từ mới ghi 10 phút, 1, 2, 8 ngày
+    const nut = page.getByRole('group', { name: 'Tự chấm' });
+    await expect(nut.getByRole('button', { name: /^Quên/ })).toContainText('10 phút');
+    await expect(nut.getByRole('button', { name: /^Tốt/ })).toContainText('2 ngày');
+    await expect(nut.getByRole('button', { name: /^Dễ/ })).toContainText('8 ngày');
     // Sau khi lật mới chấm WCAG: lúc này có thêm 4 nút chấm và phần đáp án
     expect(await axe(page)).toEqual([]);
     await page.keyboard.press('3');

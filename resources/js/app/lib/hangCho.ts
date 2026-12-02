@@ -4,6 +4,7 @@
 import { useSyncExternalStore } from 'react';
 import { api, LoiApi } from './api';
 import type { CheDoCham } from './hoc';
+import type { Fsrs } from './srs';
 import { BANG_LUOT, giaoDich, xoaKhoChoTest } from './khoMay';
 import { quenDaTai } from './useApi';
 
@@ -23,7 +24,7 @@ export type KetQuaLo = {
     skipped: string[];
     coins: number;
     too_fast: number;
-    cards: { id: number; box: number; due_at: number | null }[];
+    cards: { id: number; box: number; due_at: number | null; fsrs?: Fsrs }[];
     today: { reviewed: number; goal: number; coins: number; streak: number };
 };
 

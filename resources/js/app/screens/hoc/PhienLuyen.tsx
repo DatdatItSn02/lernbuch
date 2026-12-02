@@ -30,7 +30,7 @@ import { nghe as ngheChu } from '../../lib/amThanh';
 import { levelName, stageName, type Grade } from '../../lib/srs';
 import { useStore } from '../../state/store';
 import { t, type Khoa } from '../../i18n';
-import { BaoKetQua, Empty, Header, NutDay, Summary, ketQua, laGo, laNut, phimNghe, useGhiLuot, useLucHien, useTieuDiemTiep, type Done } from './chung';
+import { BaoKetQua, Empty, Header, NutDay, Summary, ketQua, laGo, laNut, phimNghe, useGhiLuot, useLucHien, useMuiGio, useTieuDiemTiep, type Done } from './chung';
 import { flushSync } from 'react-dom';
 
 /** Thẻ sai quay lại trong phiên tối đa chừng này lần (để luyện, không tính vào tiến độ). */
@@ -64,6 +64,7 @@ function dungHang(phien: PhienHoc, langs: Langs): Muc[] {
 
 export function PhienLuyen({ phien, chuDe, chiOn, onExit }: { phien: PhienHoc; chuDe: string | null; chiOn: boolean; onExit: () => void }) {
     const { settings } = useStore();
+    const muiGio = useMuiGio();
     const cheDo = phien.mode;
     const byId = useMemo(() => new Map(phien.cards.map((c) => [c.id, c])), [phien]);
     const [hang, setHang] = useState<Muc[]>(() => dungHang(phien, settings.langs));
@@ -89,11 +90,11 @@ export function PhienLuyen({ phien, chuDe, chiOn, onExit }: { phien: PhienHoc; c
             const the = byId.get(id);
             if (!the) return;
             const g = DIEM_SANG_CHAM[diem];
-            const d = ketQua(the, g, levels[id] ?? 0, ghi(the, g, hienLuc));
+            const d = ketQua(the, g, levels[id] ?? 0, ghi(the, g, hienLuc), muiGio);
             setLevels((l) => ({ ...l, [id]: d.after }));
             setDone((x) => [...x, d]);
         },
-        [byId, levels, ghi],
+        [byId, levels, ghi, muiGio],
     );
 
     const tiep = useCallback(

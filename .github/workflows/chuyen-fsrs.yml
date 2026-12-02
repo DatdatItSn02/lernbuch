@@ -1,0 +1,56 @@
+name: chuyen-fsrs
+
+# Đổi lịch ôn sang FSRS-6 trên web thật (G3 tuần 4): php artisan app:chuyen-fsrs trên alwaysdata. Bấm chạy ở
+# Actions → chuyen-fsrs → Run workflow. Chỉ chạy sau khi người dùng đã xem báo cáo diễn tập và đồng ý.
+#   chay-thu (mặc định): đếm số thẻ cần chuyển theo mức, không ghi gì.
+#   ghi: trong một transaction, đổi trạng thái FSRS của thẻ đã học từ mức đang có, bật FSRS, kiểm mức, hạn ôn, số lượt,
+#        nhật ký ôn không đổi (sai thì lùi hết). Chạy lại không đổi gì.
+#   tat: về lịch 6 mức (giữ trạng thái FSRS đã có).
+# Báo cáo ghi vào nhánh ci-results (latest-chuyen-fsrs-chuyen-fsrs.txt).
+on:
+  workflow_dispatch:
+    inputs:
+      che_do:
+        description: 'chay-thu: chỉ đếm; ghi: chuyển và bật FSRS trên web thật; tat: về 6 mức'
+        type: choice
+        options: [chay-thu, ghi, tat]
+        default: chay-thu
+
+permissions:
+  contents: write   # chỉ để ghi kết quả vào nhánh ci-results
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  chuyen-fsrs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SSH_HOST: ssh-lernbuch.alwaysdata.net
+      SSH_USER: lernbuch
+      CHE_DO: ${{ inputs.che_do }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Nạp khoá SSH
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.ALWAYSDATA_SSH_KEY }}" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+      - name: Chạy app:chuyen-fsrs trên máy chủ
+        run: |
+          set -o pipefail
+          case "$CHE_DO" in
+            chay-thu) co="" ;;
+            ghi) co="--ghi" ;;
+            tat) co="--tat" ;;
+            *) echo "✘ che_do không hợp lệ" | tee /tmp/chuyen-fsrs.log; exit 1 ;;
+          esac
+          echo "== app:chuyen-fsrs ($CHE_DO), bản $(ssh "$SSH_USER@$SSH_HOST" 'basename "$(readlink -f ~/lernbuch/current)"')" | tee /tmp/chuyen-fsrs.log
+          ssh "$SSH_USER@$SSH_HOST" "php ~/lernbuch/current/artisan app:chuyen-fsrs $co -n" 2>&1 | tee -a /tmp/chuyen-fsrs.log
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/report.sh chuyen-fsrs "${{ job.status }}" /tmp/chuyen-fsrs.log

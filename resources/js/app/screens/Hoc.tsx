@@ -12,13 +12,13 @@ import { guiDi } from '../lib/hangCho';
 import { laCheDo, type CheDo, type PhienHoc, type TheHoc } from '../lib/hoc';
 import { nghe } from '../lib/amThanh';
 import { giuPhien, phamVi, phienKhiMatMang } from '../lib/offline';
-import { GRADES, formatInterval, grade as gradeCard, levelName, stageName, type Grade } from '../lib/srs';
+import { GRADES, formatInterval, levelName, stageName, xemTruoc, type Grade } from '../lib/srs';
 import { useStore } from '../state/store';
 import { useTaiKhoan } from '../state/taiKhoan';
 import { useTitle } from '../lib/useTitle';
 import { t } from '../i18n';
 import { tGhep } from '../i18n/ghep';
-import { Empty, Header, Summary, ketQua, useGhiLuot, type Done } from './hoc/chung';
+import { Empty, Header, Summary, ketQua, useGhiLuot, useMuiGio, type Done } from './hoc/chung';
 import { PhienLuyen } from './hoc/PhienLuyen';
 
 export { sessionLine } from './hoc/chung';
@@ -125,6 +125,7 @@ export function Hoc() {
 
 function Phien({ phien, chuDe, chiOn, onExit }: { phien: PhienHoc; chuDe: string | null; chiOn: boolean; onExit: () => void }) {
     const { settings } = useStore();
+    const muiGio = useMuiGio();
     const byId = useMemo(() => new Map(phien.cards.map((c) => [c.id, c])), [phien]);
     const [queue, setQueue] = useState<number[]>(() => phien.cards.map((c) => c.id));
     const [levels, setLevels] = useState<Record<number, number>>(() => Object.fromEntries(phien.cards.map((c) => [c.id, c.box])));
@@ -153,7 +154,7 @@ function Phien({ phien, chuDe, chiOn, onExit }: { phien: PhienHoc; chuDe: string
         (g: Grade) => {
             if (!card || reviewing || !revealed) return;
             const before = levels[card.id] ?? 0;
-            const d = ketQua(card, g, before, ghi(card, g, shownAt.current));
+            const d = ketQua(card, g, before, ghi(card, g, shownAt.current), muiGio);
             setLevels((l) => ({ ...l, [card.id]: d.after }));
             setDone((x) => [...x, d]);
             if (g === 'quen' && (requeued[card.id] ?? 0) < MAX_REQUEUE) {
@@ -167,7 +168,7 @@ function Phien({ phien, chuDe, chiOn, onExit }: { phien: PhienHoc; chuDe: string
             setPos((p) => p + 1);
             setRevealed(false);
         },
-        [card, reviewing, revealed, levels, ghi, requeued, pos],
+        [card, reviewing, revealed, levels, ghi, requeued, pos, muiGio],
     );
 
     // Gắn phím ngay khi thẻ hiện (layout effect chạy cùng lúc vẽ thẻ): bấm Space ngay lúc thẻ đầu vừa hiện không bị mất
@@ -229,6 +230,7 @@ function Phien({ phien, chuDe, chiOn, onExit }: { phien: PhienHoc; chuDe: string
                     key={`${card.id}-${pos}-${lookBack}`}
                     card={card}
                     level={level}
+                    muiGio={muiGio}
                     revealed={revealed || !!reviewing}
                     reviewing={reviewing}
                     onLai={onLai}
@@ -246,6 +248,7 @@ function Phien({ phien, chuDe, chiOn, onExit }: { phien: PhienHoc; chuDe: string
 function Card(props: {
     card: TheHoc;
     level: number;
+    muiGio: string;
     revealed: boolean;
     reviewing: Done | null;
     /** Thẻ quay lại sau khi Quên: lượt này chỉ để luyện, không đổi mức. */
@@ -258,6 +261,8 @@ function Card(props: {
     onBack: () => void;
 }) {
     const { card, level, revealed, reviewing, focusReveal, langs } = props;
+    // Giờ để tính hạn ôn ghi trên nút: lấy một lần khi thẻ hiện (mỗi thẻ dựng lại Card theo key)
+    const [bayGio] = useState(() => Math.floor(Date.now() / 1000));
     const example = card.example;
     const revealRef = useRef<HTMLButtonElement>(null);
     const answerRef = useRef<HTMLDivElement>(null);
@@ -367,7 +372,7 @@ function Card(props: {
                                 >
                                     <span className="font-bold">{g.label}</span>
                                     <span className="text-label tabular-nums">
-                                        {props.onLai ? (g.id === 'quen' ? t('hoc.latNua') : t('hoc.xong')) : formatInterval(gradeCard(level, g.id).intervalDays)}{' '}
+                                        {props.onLai ? (g.id === 'quen' ? t('hoc.latNua') : t('hoc.xong')) : formatInterval(xemTruoc({ ...card, box: level }, g.id, bayGio, props.muiGio).intervalDays)}{' '}
                                         <Kbd>{g.key}</Kbd>
                                     </span>
                                 </button>

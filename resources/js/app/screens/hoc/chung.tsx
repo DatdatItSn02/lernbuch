@@ -11,9 +11,10 @@ import { guiDi, themLuot, useHangCho } from '../../lib/hangCho';
 import type { CheDo, ConLai, TheHoc } from '../../lib/hoc';
 import { truyVan } from '../../lib/noiDung';
 import { boPhienDo, chamTrenMay, danhDauDaCham } from '../../lib/offline';
-import { GRADES, SO_CHAM, grade as gradeCard, levelName, type Grade } from '../../lib/srs';
+import { GRADES, SO_CHAM, levelName, muiGioMay, xemTruoc, type Grade } from '../../lib/srs';
 import { ulidTangDan } from '../../lib/ulid';
 import { useStore } from '../../state/store';
+import { useTaiKhoan } from '../../state/taiKhoan';
 import { t } from '../../i18n';
 
 /** Một lượt chấm trong phiên. ghi = lượt đầu của thẻ trong phiên (gửi lên máy chủ); lượt ôn lại sau khi Quên chỉ để luyện. */
@@ -73,9 +74,16 @@ export function useGhiLuot(phienId: number | null, cheDo: CheDo, finished: boole
     return { ghi, daGhi, daGuiHet };
 }
 
-/** Kết quả một lượt: mức sau khi chấm (lượt ôn lại giữ nguyên mức). */
-export function ketQua(the: TheHoc, g: Grade, before: number, ghi: boolean): Done {
-    return { id: the.id, grade: g, before, after: ghi ? gradeCard(before, g).level : before, ghi };
+/** Kết quả một lượt: mức sau khi chấm (lượt ôn lại giữ nguyên mức), theo lịch của thẻ (FSRS khi thẻ có trạng thái FSRS). */
+export function ketQua(the: TheHoc, g: Grade, before: number, ghi: boolean, muiGio: string): Done {
+    const after = ghi ? xemTruoc({ ...the, box: before }, g, Math.floor(Date.now() / 1000), muiGio).level : before;
+    return { id: the.id, grade: g, before, after, ghi };
+}
+
+/** Múi giờ của người học (chưa tải xong tài khoản thì múi giờ của máy). */
+export function useMuiGio(): string {
+    const { toi } = useTaiKhoan();
+    return toi?.timezone ?? muiGioMay();
 }
 
 export function Header(props: { onExit: () => void; pos: number; total: number; finished?: boolean; offline?: boolean }) {

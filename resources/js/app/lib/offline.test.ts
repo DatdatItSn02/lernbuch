@@ -165,6 +165,23 @@ describe('chủ đề đã tải', () => {
         expect((await goiCua('so'))!.cards[0]).toMatchObject({ box: 1, due_at: NOW + 60 });
     });
 
+    it('lịch FSRS (thẻ có fsrs): chấm trên máy tính S, D và hạn ôn theo FSRS-6; máy chủ gửi fsrs thì lấy, không gửi thì bỏ', async () => {
+        const moi = { s: null, d: null, last: null };
+        await taiGia(goi('so', [the(10, 0, null, { fsrs: moi }), the(8, 3, NOW - 86400, { fsrs: { s: 7, d: 7.4, last: NOW - 7 * 86400 } })]));
+
+        await chamTrenMay(10, 2, NOW);
+        await chamTrenMay(8, 2, NOW);
+        const sau = (await goiCua('so'))!.cards;
+        // Bảng chung (tests/chung/fsrs.json): thẻ mới Tốt → S 2,31, D 2,12, 2 ngày, mức 2; mức 3 đã quên 1 lần, Tốt sau 7 ngày → S 16,82, 17 ngày, mức 4
+        expect(sau[0]).toMatchObject({ box: 2, due_at: dauNgay(DAU_NGAY + 2 * 86400 + 43200, TZ), fsrs: { s: 2.31, d: 2.12, last: NOW } });
+        expect(sau[1]).toMatchObject({ box: 4, due_at: dauNgay(DAU_NGAY + 17 * 86400 + 43200, TZ), fsrs: { s: 16.82, d: 7.39, last: NOW } });
+
+        await capNhatTuMayChu([{ id: 10, box: 3, due_at: NOW + 60, fsrs: { s: 9, d: 2, last: NOW } }, { id: 8, box: 2, due_at: NOW + 60 }]);
+        const lai = (await goiCua('so'))!.cards;
+        expect(lai[0]).toMatchObject({ box: 3, fsrs: { s: 9, d: 2, last: NOW } });
+        expect(lai[1].fsrs).toBeUndefined();
+    });
+
     it('mở app (batDauOffline): mỗi lô lượt chấm máy chủ nhận xong thì sửa mức thẻ trong gói', async () => {
         await taiGia(goi('so', [the(10, 2, NOW - 86400)]));
         batDauOffline();

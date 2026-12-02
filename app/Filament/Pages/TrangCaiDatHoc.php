@@ -3,10 +3,12 @@
 namespace App\Filament\Pages;
 
 use App\Support\Hoc\CaiDatHoc;
+use App\Support\Hoc\LichOn;
 use App\Support\NhatKy;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Forms\Components\TextInput;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Schemas\Components\Actions;
@@ -15,10 +17,12 @@ use Filament\Schemas\Components\Form;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use UnitEnum;
 
 /**
- * Cài đặt của phần học: ngưỡng chấm tối thiểu theo chế độ. Chấm nhanh hơn ngưỡng thì vẫn ghi tiến độ nhưng không cộng xu.
+ * Cài đặt của phần học: lịch ôn đang dùng (chỉ đọc, G3 tuần 4), ngưỡng chấm tối thiểu theo chế độ. Chấm nhanh hơn ngưỡng thì vẫn ghi tiến độ nhưng không cộng xu.
  * Cần quyền settings.manage; mỗi lần lưu ghi nhật ký thao tác.
  *
  * @property-read Schema $form
@@ -71,11 +75,27 @@ class TrangCaiDatHoc extends Page
         }
 
         return $schema->statePath('data')->components([
+            Section::make('Lịch ôn')
+                ->description('Đổi lịch ôn bằng workflow chuyen-fsrs (docs/huong-dan-alwaysdata.md, mục "Đổi lịch ôn"); trang này chỉ để xem.')
+                ->columns(2)
+                ->schema([
+                    TextEntry::make('lich_dang_dung')->label('Đang dùng')->state(fn () => self::lichDangDung()),
+                    TextEntry::make('the_co_fsrs')->label('Thẻ đã có trạng thái FSRS')->state(fn () => sprintf('%s / %s thẻ đã học',
+                        number_format(DB::table('card_progress')->where('box', '>=', 1)->whereNotNull('stability')->count(), 0, ',', '.'),
+                        number_format(DB::table('card_progress')->where('box', '>=', 1)->count(), 0, ',', '.'))),
+                ]),
             Section::make('Ngưỡng chấm tối thiểu')
                 ->description('Chấm một thẻ nhanh hơn ngưỡng (tính từ lượt chấm trước, hoặc từ lúc thẻ hiện) thì vẫn ghi tiến độ nhưng không cộng xu. 0 là không chặn.')
                 ->columns(2)
                 ->schema($o),
         ]);
+    }
+
+    public static function lichDangDung(): string
+    {
+        $tu = LichOn::fsrsTu();
+
+        return $tu === null ? '6 mức cố định' : 'FSRS-6, từ '.Carbon::createFromTimestamp($tu, 'Asia/Ho_Chi_Minh')->format('d/m/Y H:i').' (giờ Việt Nam)';
     }
 
     public function content(Schema $schema): Schema
