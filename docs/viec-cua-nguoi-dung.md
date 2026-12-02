@@ -106,6 +106,6 @@ Khi nào bán thật thì cần lên gói trả tiền của alwaysdata (gói Fr
 
 ## Nhắc thêm
 
-- Giao diện đăng nhập trên web thật vẫn đang tắt tạm theo yêu cầu của bạn (khách vào thẳng bằng tài khoản xem thử). Khi muốn bật lại thì nhắn Claude.
+- Giao diện đăng nhập trên web thật vẫn đang tắt tạm theo yêu cầu của bạn (khách vào thẳng bằng tài khoản xem thử). Sau khi tuần 2 lên web thật, bạn tự bật tắt ở `/admin` → **Hệ thống → Đăng nhập của website** (chỉ tài khoản quản trị cao nhất thấy mục này). Trước lúc đó, muốn bật lại thì nhắn Claude.
 - Bản sao lưu database nằm trên alwaysdata, giữ 7 bản mới nhất. Cách khôi phục: `docs/huong-dan-alwaysdata.md`, mục "Sao lưu và khôi phục database".
 - Mỗi lần Opus làm xong một tuần, Claude sẽ hỏi bạn trước khi đưa lên web thật; trả lời "đồng ý" là đủ.

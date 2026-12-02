@@ -2,7 +2,7 @@
 
 Viết 29/11/2026, sửa 02/12 theo trả lời của người dùng. Nhánh `work/g3-tuan2`, tách từ `main` (`f5da991`); các commit sửa lỗi ngày 02/12 (vai trò của tài khoản quản trị cũ, `app:ai-thu`) đã lên `main` ở `4c9f148`; làm tiếp từ đầu nhánh. Đọc `docs/huong-dan-lam-viec.md` trước. File này đủ để làm hết tuần 2: các chỗ cần sửa đã dò sẵn và ghi kèm tên file, không cần dò lại.
 
-**Xong tuần này thì có gì:** người mới vào thấy giao diện tiếng Anh (người dùng chốt 02/12: không dò tiếng của trình duyệt); ai cũng đổi được tiếng ở Cài đặt và ở trang đăng nhập, kể cả khách xem thử; chữ của app, trang tài khoản, thư, thông báo lỗi, câu hỏi thường gặp có đủ bản tiếng Anh; tên bài ngữ pháp có tên tiếng Anh; nghĩa trên thẻ ưu tiên tiếng đang chọn; AI được dặn trả lời bằng tiếng đang chọn; phần giải thích chỉ có tiếng Việt được báo rõ; nút nghe của từ đọc bằng cùng giọng với câu ví dụ (giọng trình duyệt, ưu tiên giọng nữ), file Piper lùi xuống làm dự phòng. Trang quản trị vẫn tiếng Việt.
+**Xong tuần này thì có gì:** người mới vào thấy giao diện tiếng Anh (người dùng chốt 02/12: không dò tiếng của trình duyệt); ai cũng đổi được tiếng ở Cài đặt và ở trang đăng nhập, kể cả khách xem thử; chữ của app, trang tài khoản, thư, thông báo lỗi, câu hỏi thường gặp có đủ bản tiếng Anh; tên bài ngữ pháp có tên tiếng Anh; nghĩa trên thẻ ưu tiên tiếng đang chọn; AI được dặn trả lời bằng tiếng đang chọn; phần giải thích chỉ có tiếng Việt được báo rõ; nút nghe của từ đọc bằng cùng giọng với câu ví dụ (giọng trình duyệt, ưu tiên giọng nữ), file Piper lùi xuống làm dự phòng; quản trị cao nhất tự bật, tắt chức năng đăng nhập của website bằng một nút trong trang quản trị, không cần deploy. Trang quản trị vẫn tiếng Việt.
 
 **Không làm tuần này:** diễn tập thay staging (`docs/viec-dien-tap.md`, làm sau tuần này); mọi việc cần khoá Gemini hay Azure thật; dịch máy bài ngữ pháp và giải thích bài tập (tuần 3); tên tiếng Anh của nhóm bộ bài (`group_name_en`: tên nhóm chỉ có trong database thật, để tuần 3 hoặc sửa tay ở quản trị); ghi chú trên thẻ; tiếng Trung; đường dẫn theo tiếng (`/en/...`); quản trị tiếng Anh; cột hay bảng mới; gói PHP hay npm mới; đọc, ghi hay cầm khoá; tự đưa lên `main`; tự chạy `dien-goi.yml`.
 
@@ -28,6 +28,7 @@ Viết 29/11/2026, sửa 02/12 theo trả lời của người dùng. Nhánh `wo
 | `app/Support/Ai/HoiAi.php`, `SoanLoiNhac.php`, `AiController.php` | 1.7 |
 | `database/du-lieu/goi-2911.json`, `app/Support/NhapNoiDung/DienGoi.php` | 1.8 |
 | `resources/js/app/lib/amThanh.ts`, `amThanh.test.ts`, `resources/js/test/fakeSpeech.ts`, `tests/e2e/che-do.spec.ts`, `docs/tao-audio.md` | giọng đọc của từ (1.10) |
+| `app/Support/QuanTri/DangNhapWebsite.php`, `app/Filament/Pages/TrangDangNhapWebsite.php`, `resources/views/filament/pages/dang-nhap-website.blade.php` (mới), `app/Http/Middleware/KhachXemThu.php`, `tests/e2e/quan-tri.spec.ts` | nút bật, tắt đăng nhập (1.11) |
 | `public/manifest.webmanifest`, `tests/e2e/tieng-anh.spec.ts` (mới), test ở mục 3, `docs/huong-dan-lam-viec.md` | mới, sửa |
 
 ### 1.2 Chọn tiếng giao diện
@@ -116,6 +117,36 @@ Người dùng yêu cầu lại ngày 30/11. Làm đúng theo `docs/viec-giong-d
 - `interrupted` không được rơi xuống file. Chức năng tải audio để học khi mất mạng giữ nguyên.
 - Không đổi `AUDIO_GIONG`, không chạy workflow `audio`, không sửa PHP.
 
+### 1.11 Nút bật, tắt chức năng đăng nhập của website
+
+Người dùng yêu cầu ngày 02/12. Hiện nay đăng nhập bật hay tắt do biến `XEM_THU` trong `.env` quyết định (web thật đang để `true`: đăng nhập tắt, ai cũng vào bằng tài khoản khách dùng chung), muốn đổi phải deploy. Việc này cho quản trị cao nhất tự đổi trong trang quản trị. Mọi chỗ đọc trạng thái đã đi qua `KhachXemThu::bat()` (middleware, `FortifyServiceProvider` dòng 42), nên chỉ cần đổi nguồn của hàm đó.
+
+**Nguồn trạng thái**
+
+- `App\Support\QuanTri\DangNhapWebsite`:
+  - `TEN = 'he_thong.dang_nhap'` (một dòng trong bảng `settings`, `value` là JSON `true` hoặc `false`; `true` = đăng nhập bật).
+  - `bat(): bool`: có dòng và giá trị đúng là `true` hay `false` thì theo dòng đó; chưa có dòng, hoặc giá trị lạ, thì `! config('app.xem_thu')`. Nhờ vậy web thật giữ nguyên trạng thái hiện tại cho tới lần bấm đầu tiên, và các test đang đặt `config(['app.xem_thu' => true])` vẫn chạy như cũ.
+  - `nguon(): string`: `'quan_tri'` khi theo dòng trong `settings`, `'env'` khi theo cấu hình.
+  - `luu(bool $bat, User $nguoiSua): void`: người sửa không có vai trò `Role::CAO_NHAT` thì ném `AuthorizationException`; `upsert` dòng (mẫu: `CaiDatHoc::luuNguong`), ghi nhật ký `NhatKy::ghi('setting.update', null, [TEN => <trước>], [TEN => <sau>])`. Giá trị không đổi thì không ghi gì.
+- `KhachXemThu::bat()` trả `! DangNhapWebsite::bat()`. Sửa lời chú thích đầu lớp: bỏ chữ "tạm thời", ghi nơi bật tắt mới. Không sửa gì khác trong middleware, route, `FortifyServiceProvider`.
+- Hàm `bat()` được gọi một hai lần mỗi request: đọc thẳng database bằng khoá chính, không thêm cache.
+- Không sửa `.env.example`, `.env.production.example`, `env-production.py`: `XEM_THU` từ nay chỉ là giá trị ban đầu khi chưa ai bấm nút.
+
+**Trang quản trị**
+
+- `TrangDangNhapWebsite`: slug `dang-nhap-website` (không trùng `/admin/login`), tiêu đề và nhãn "Đăng nhập của website", nhóm "Hệ thống", xếp sau Cài đặt AI.
+- `canAccess()`: `auth()->user()?->hasRole(Role::CAO_NHAT) ?? false`. Chỉ vai trò cao nhất, **không** dùng quyền `settings.manage` (vai trò khác được gán quyền đó vẫn không thấy trang).
+- Nội dung trang (mẫu trình bày: `tu-hay-tra.blade.php`, không dùng bảng):
+  - Một dòng trạng thái có nhãn chữ, không chỉ dựa vào màu: "Đăng nhập đang **bật**: người học phải đăng ký, đăng nhập mới vào được app." hoặc "Đăng nhập đang **tắt**: ai cũng vào xem thử được bằng tài khoản khách dùng chung, không cần tài khoản."
+  - Khi `nguon()` là `'env'`: thêm dòng "Đang theo cấu hình ban đầu của máy chủ; sau lần đổi đầu tiên sẽ theo lựa chọn ở đây."
+  - Dòng cuối: ai sửa lần cuối và lúc nào (từ `updated_by`, `updated_at`; chưa ai sửa thì không hiện).
+  - Một nút (Filament `Action` ở đầu trang, có `requiresConfirmation()`): đang bật thì nút là "Tắt đăng nhập", đang tắt thì "Bật đăng nhập". Hộp xác nhận nói rõ hệ quả:
+    - Tắt: "Các trang đăng nhập, đăng ký, quên mật khẩu sẽ đóng. Người học đã có tài khoản không đăng nhập mới được cho tới khi bật lại; ai đang đăng nhập vẫn dùng tiếp. Trang quản trị không bị ảnh hưởng."
+    - Bật: "Người đang xem thử sẽ được đưa về trang đăng nhập ở lần bấm kế tiếp. Tiến độ của tài khoản khách dùng chung được giữ nguyên."
+  - Bấm xong: gọi `DangNhapWebsite::luu`, hiện thông báo "Đã bật đăng nhập" hoặc "Đã tắt đăng nhập", trang hiện trạng thái mới.
+- Trang quản trị (`/admin/login` của Filament) không phụ thuộc trạng thái này: tắt đăng nhập của website không bao giờ khoá quản trị ở ngoài.
+- Không làm: hẹn giờ bật tắt, bật tắt riêng đăng ký, thông báo cho người học, xoá tài khoản khách.
+
 ## 2. Việc
 
 ### Đợt 1: máy chủ
@@ -123,6 +154,7 @@ Người dùng yêu cầu lại ngày 30/11. Làm đúng theo `docs/viec-giong-d
 - [ ] **T1. Chọn tiếng.** 1.2, 1.9.
 - [ ] **T2. Chữ ở máy chủ, trang tài khoản, trang chủ.** 1.4 (trừ câu hỏi thường gặp).
 - [ ] **T3. Câu hỏi thường gặp tiếng Anh.** 1.4.
+- [ ] **T11. Nút bật, tắt đăng nhập của website.** 1.11, test ở mục 3 dòng 10. Thêm `['dang-nhap-website', '/admin/dang-nhap-website', null]` vào danh sách trang của `tests/e2e/quan-tri.spec.ts`; **không bấm nút trong test trình duyệt** (các test chạy song song dùng chung một máy chủ, đổi trạng thái sẽ làm hỏng test khác).
 - [ ] **Đẩy đợt 1.** CI xanh.
 
 ### Đợt 2: app
@@ -137,7 +169,7 @@ Người dùng yêu cầu lại ngày 30/11. Làm đúng theo `docs/viec-giong-d
 - [ ] **T6. AI theo tiếng.** 1.7.
 - [ ] **T7. Tên tiếng Anh của bài.** 1.8.
 - [ ] **T8. `tieng-anh.spec.ts`, manifest.** Mục 3 dòng 6.
-- [ ] **T9. Tài liệu.** `docs/huong-dan-lam-viec.md`: bảng "Có thêm từ tuần 2 của G3", bẫy mới; dòng "Chữ giao diện" ở mục 2 và mục 4 sửa thành hai từ điển.
+- [ ] **T9. Tài liệu.** `docs/huong-dan-lam-viec.md`: bảng "Có thêm từ tuần 2 của G3", bẫy mới; dòng "Chữ giao diện" ở mục 2 và mục 4 sửa thành hai từ điển. `docs/huong-dan-alwaysdata.md`: một đoạn "Bật, tắt đăng nhập của website" (bấm ở trang quản trị, thay cho sửa `XEM_THU` rồi deploy).
 - [ ] **Đẩy đợt 3**, thông điệp có `[anh]`. CI xanh rồi chạy bộ dò Impeccable và `nightly` như tuần 1 (lệnh ở mục 2 file tuần 1, đổi tên nhánh).
 
 ## 3. Tự kiểm tuần 2 và file test
@@ -155,12 +187,14 @@ Người dùng yêu cầu lại ngày 30/11. Làm đúng theo `docs/viec-giong-d
 
 | 9 | Từ và câu cùng một giọng (so `voice.name`); không giọng Đức, giọng lỗi, hoặc mất mạng với giọng qua mạng thì phát file; `interrupted` không tạo `Audio`; đủ 10 ca ở mục 2 của `viec-giong-doc.md` | `amThanh.test.ts`, `che-do.spec.ts` |
 
+| 10 | Chưa có dòng trong `settings`: theo `config('app.xem_thu')` (cả hai giá trị). Có dòng: dòng thắng cấu hình cả hai chiều (cấu hình tắt đăng nhập mà dòng bật thì app đòi đăng nhập, trang đăng nhập mở; và ngược lại khách vào được, trang đăng nhập về trang chủ). Giá trị lạ trong dòng thì theo cấu hình. Trang: quản trị cao nhất 200 và thấy mục trong thanh điều hướng; vai trò `admin`, `content_editor`, người học 403 và không thấy mục. Bấm nút (Livewire `callAction`): đổi trạng thái, dòng `settings` có `updated_by`, nhật ký `setting.update` có trước và sau; bấm lần nữa đổi lại. `DangNhapWebsite::luu` với người không phải cao nhất: ném lỗi, không ghi gì. Đăng nhập đang tắt: `GET /admin/login` vẫn 200 (không về trang chủ), quản trị cao nhất vẫn mở được trang và bật lại. `XemThuTest` hiện có đạt nguyên, không sửa ca nào | `DangNhapWebsiteTest` (mới), `quan-tri.spec.ts` |
+
 ## 4. Xong tuần 2 khi
 
 1. Mọi ô ở mục 2 đã tích.
 2. `python3 tools/ci/xem_ci.py` báo php và web đạt trên commit code cuối; `nightly` đạt trên MySQL 8.4 và 9.7; Impeccable 0 lỗi.
 3. Không đọc hay ghi `.env`, không cầm giá trị khoá nào, chỉ đẩy `work/g3-tuan2`, không chạy `dien-goi.yml`.
-4. Báo người dùng tối đa 8 dòng: chín mục tự kiểm đạt hay chưa kèm số test; việc lệch ở mục 5; thứ tự đưa lên web thật (hỏi đưa lên `main`; lần này có migration dữ liệu nên sẽ sao lưu trước; deploy xong chạy `dien-goi` ở chế độ `chay-thu`, đọc báo cáo, được đồng ý mới chạy `ghi`: lần `ghi` này điền luôn phần của tuần 1 nếu chưa chạy); việc còn chờ người dùng (database thử cho diễn tập, chọn giọng Piper nữ cho chỗ dự phòng). Danh sách đầy đủ việc của người dùng ở `docs/viec-cua-nguoi-dung.md`: việc nào xong hay phát sinh thì sửa file đó.
+4. Báo người dùng tối đa 8 dòng: mười mục tự kiểm đạt hay chưa kèm số test; việc lệch ở mục 5; thứ tự đưa lên web thật (hỏi đưa lên `main`; lần này có migration dữ liệu nên sẽ sao lưu trước; deploy xong chạy `dien-goi` ở chế độ `chay-thu`, đọc báo cáo, được đồng ý mới chạy `ghi`: lần `ghi` này điền luôn phần của tuần 1 nếu chưa chạy); việc còn chờ người dùng (database thử cho diễn tập, chọn giọng Piper nữ cho chỗ dự phòng). Danh sách đầy đủ việc của người dùng ở `docs/viec-cua-nguoi-dung.md`: việc nào xong hay phát sinh thì sửa file đó.
 
 ## 5. Ghi chú
 
@@ -173,4 +207,5 @@ Mỗi quyết định tự chọn ngoài file này ghi một dòng ở đây: ng
 - 29/11 (Fable): trang quản trị luôn tiếng Việt, nhận biết bằng đường dẫn hoặc `Referer` dưới `/admin` (không dựa vào API của Filament vì máy này không có `vendor` để kiểm).
 - 29/11 (Fable): AI theo tiếng làm bằng một câu nối vào prompt hệ thống thay vì phiên bản prompt mới, để không đụng prompt người dùng đã sửa ở quản trị; chưa kiểm được bằng model thật.
 - 29/11 (Fable): tên tiếng Anh của bài đặt vào `goi-2911.json` (trái với "không sửa" của tuần 1) để vẫn chỉ có một lệnh, một file, một lần chạy trên web thật.
+- 02/12 (Fable): thêm việc T11 (nút bật, tắt đăng nhập) theo yêu cầu của người dùng. Trạng thái lưu ở bảng `settings`, chưa có dòng thì theo `XEM_THU`, để lúc deploy web thật không tự đổi trạng thái: đăng nhập vẫn tắt cho tới khi người dùng bấm nút. Chỉ vai trò cao nhất thấy trang, đúng lời người dùng; không tạo quyền mới.
 - 30/11 (Fable): thêm việc T10 (giọng đọc của từ) theo yêu cầu của người dùng; chi tiết để ở `docs/viec-giong-doc.md` cho khỏi lặp. Máy không có giọng tiếng Đức vẫn nghe file Piper giọng nam cho tới khi người dùng chọn giọng nữ và đồng ý tạo lại audio.
