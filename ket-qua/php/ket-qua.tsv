@@ -547,6 +547,11 @@ dat	pest	-	tests/Feature/DienGoiLenhTest.php	file hỏng: mã 1, báo lý do, kh
 dat	pest	-	tests/Feature/DienGoiLenhTest.php	file hỏng: mã 1, báo lý do, không ghi gì with data set "dataset "tên tiếng Anh của bài quá 200 ký tự""
 dat	pest	-	tests/Feature/DienGoiLenhTest.php	file hỏng: mã 1, báo lý do, không ghi gì with data set "dataset "tên tiếng Anh của bài không phải chữ""
 dat	pest	-	tests/Feature/DienGoiLenhTest.php	file thật của gói: đọc được, đúng các con số đã ghi trong danh sách việc; chạy thử trên dữ liệu thử không lỗi
+dat	pest	-	tests/Feature/DienTapLenhTest.php	dem-bang: đếm thật mọi bảng, xếp theo tên, ghi JSON; không ghi gì vào database
+dat	pest	-	tests/Feature/DienTapLenhTest.php	dem-bang --so-voi: chỉ in bảng đổi số dòng, bảng mới, bảng mất; file không đọc được thì mã 1
+dat	pest	-	tests/Feature/DienTapLenhTest.php	thu-trang: gọi đủ sáu trang với tư cách khách, in mã và thời gian, mã 0 khi không trang nào từ 500
+dat	pest	-	tests/Feature/DienTapLenhTest.php	thu-trang: trang lỗi 500 (kể cả ném ngoại lệ) thì mã 1; trang sai dạng bị từ chối
+dat	pest	-	tests/Feature/DienTapLenhTest.php	nap-sao-luu: chặn web thật (production hoặc database lernbuch_app), thiếu --force, sai file; đủ điều kiện thì gọi công cụ với file tạm và nội dung giải nén
 dat	pest	-	tests/Feature/DungLuongTest.php	in dung lượng database và số bảng, rồi số nội dung đã xuất bản, theo dạng deploy ghi lại
 dat	pest	-	tests/Feature/DungLuongTest.php	không đo được database thì báo lỗi mà không lộ chi tiết kết nối
 dat	pest	-	tests/Feature/HangDoiTest.php	lịch có việc ghi nhịp chạy mỗi phút
@@ -865,6 +870,8 @@ dat	pest	-	tests/Feature/SaoLuuLenhTest.php	file ra thiếu dòng "-- Dump compl
 dat	pest	-	tests/Feature/SaoLuuLenhTest.php	thiếu cả hai công cụ: mã 1 và đúng câu báo
 dat	pest	-	tests/Feature/SaoLuuLenhTest.php	đang có 9 bản thì sau khi chạy còn 7 bản mới nhất
 dat	pest	-	tests/Feature/SaoLuuLenhTest.php	kết nối sqlite: bỏ qua, mã 0, không gọi gì
+dat	pest	-	tests/Feature/SaoLuuLenhTest.php	--ra: ghi đúng file đó, không đụng các bản đang giữ dù đã đủ 7 bản
+dat	pest	-	tests/Feature/SaoLuuLenhTest.php	--ra sai đuôi: mã 1, không gọi công cụ; --ra mà công cụ hỏng thì không để lại file
 dat	pest	-	tests/Feature/SoTayApiTest.php	đánh dấu sao rồi ghi chú: lưu theo tài khoản, thẻ từ và danh sách thẻ đều thấy
 dat	pest	-	tests/Feature/SoTayApiTest.php	gửi ô nào đổi ô đó; bỏ sao và xoá ghi chú thì xoá hẳn dòng
 dat	pest	-	tests/Feature/SoTayApiTest.php	dữ liệu sai thì 422 đúng ô, không ghi gì
