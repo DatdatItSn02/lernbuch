@@ -532,6 +532,7 @@ dat	pest	-	tests/Feature/CaiDatHocTest.php	ngưỡng âm, quá 10 giây hay khô
 dat	pest	-	tests/Feature/CaiDatHocTest.php	giá trị lưu hỏng trong bảng settings thì bỏ, dùng mặc định cho ô đó
 dat	pest	-	tests/Feature/CaiDatHocTest.php	xu mỗi lượt: Tốt, Dễ đủ xu của chế độ; Khó một nửa làm tròn xuống; Quên không có
 dat	pest	-	tests/Feature/CaiDatHocTest.php	xu theo chế độ khớp bảng dùng chung với app (tests/chung/xu-che-do.json), đủ 7 chế độ học và Điền câu
+dat	pest	-	tests/Feature/CaiDatHocTest.php	G3 tuần 4: khối Lịch ôn chỉ đọc, ghi lịch đang dùng và số thẻ đã có trạng thái FSRS
 dat	pest	-	tests/Feature/CheDoHocTest.php	Quiz: mỗi thẻ có 6 đáp án nhiễu; cùng loại từ, cùng chủ đề đứng trước; không trùng thẻ, mặt trước hay nghĩa
 dat	pest	-	tests/Feature/CheDoHocTest.php	chỉ Quiz, Ghép cặp, Hỗn hợp kèm đáp án nhiễu with data set "dataset "Flashcard""
 dat	pest	-	tests/Feature/CheDoHocTest.php	chỉ Quiz, Ghép cặp, Hỗn hợp kèm đáp án nhiễu with data set "dataset "Quiz""
@@ -543,6 +544,11 @@ dat	pest	-	tests/Feature/CheDoHocTest.php	chỉ Quiz, Ghép cặp, Hỗn hợp k
 dat	pest	-	tests/Feature/CheDoHocTest.php	Đặt câu: chỉ thẻ có câu ví dụ, cả ôn và mới; không đổi chủ đề đang học; Học tiếp đếm theo chế độ
 dat	pest	-	tests/Feature/CheDoHocTest.php	Đặt câu trong một chủ đề không có câu nào thì phiên rỗng; chế độ lạ ở Học tiếp thì 422
 dat	pest	-	tests/Feature/CheDoHocTest.php	lượt chấm ở các chế độ được xu theo chế độ: Hỗn hợp 20, Listening 15, Khó được nửa
+dat	pest	-	tests/Feature/ChuyenFsrsLenhTest.php	chạy thử: đếm theo mức, không đổi bảng nào, không bật
+dat	pest	-	tests/Feature/ChuyenFsrsLenhTest.php	--ghi: S, D đúng theo mức và số lần quên (0, 3, 8, 20), giữ dòng đã có; mức, hạn, lượt, nhật ký không đổi; bật; có nhật ký
+dat	pest	-	tests/Feature/ChuyenFsrsLenhTest.php	kiểm sau khi chuyển sai (một thẻ có mức khác mức suy từ S): lùi hết, công tắc vẫn tắt, mã 1
+dat	pest	-	tests/Feature/ChuyenFsrsLenhTest.php	--tat: về 6 mức, giữ S, D, có nhật ký; --ghi cùng --tat thì mã 1
+dat	pest	-	tests/Feature/ChuyenFsrsLenhTest.php	tắt rồi chấm (S về NULL) rồi bật lại: --ghi chuyển đúng các thẻ đó
 dat	pest	-	tests/Feature/CreateAdminCommandTest.php	tạo tài khoản quản trị bằng lệnh
 dat	pest	-	tests/Feature/CreateAdminCommandTest.php	đã nạp seed.sql thì gán đúng vai trò có sẵn, không tạo vai trò trùng
 dat	pest	-	tests/Feature/CreateAdminCommandTest.php	từ chối email đã có, kể cả khác hoa thường
