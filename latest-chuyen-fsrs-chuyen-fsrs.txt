@@ -1,9 +1,9 @@
 workflow: chuyen-fsrs  job: chuyen-fsrs  status: success
-commit: ebd12a355f87dac7d877c933d37832847ea53bff  ref: main  run: 46992720515
+commit: ebd12a355f87dac7d877c933d37832847ea53bff  ref: main  run: 46995138312
 
 
 ----- cuối log -----
-== app:chuyen-fsrs (chay-thu), bản 20261202230955-ebd12a3
+== app:chuyen-fsrs (ghi), bản 20261202230955-ebd12a3
 Lịch đang dùng: 6 mức
 Tiến độ: 48 dòng, 48 thẻ đã học
   mức 1: 12 thẻ cần chuyển
@@ -12,4 +12,16 @@ Tiến độ: 48 dòng, 48 thẻ đã học
   mức 4: 0 thẻ cần chuyển
   mức 5: 0 thẻ cần chuyển
 Cần chuyển: 48 thẻ của 4 người
-Chạy thử: không ghi gì.
++------------------------------+-------------+-------------+
+| Số                           | Trước       | Sau         |
++------------------------------+-------------+-------------+
+| card_progress: số dòng       | 48          | 48          |
+| card_progress: tổng mức      | 84          | 84          |
+| card_progress: tổng hạn ôn   | 86211557018 | 86211557018 |
+| card_progress: tổng lượt     | 65          | 65          |
+| card_progress: tổng lần quên | 6           | 6           |
+| thẻ đến hạn                  | 47          | 47          |
+| review_logs: số dòng         | 65          | 65          |
+| review_logs: mã cuối         | 65          | 65          |
++------------------------------+-------------+-------------+
+Đã chuyển 48 thẻ của 4 người. Lịch ôn: FSRS-6 từ 03/12/2026 06:30 (giờ Việt Nam).
