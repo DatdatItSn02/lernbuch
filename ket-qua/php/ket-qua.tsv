@@ -494,35 +494,6 @@ dat	pest	-	tests/Feature/DangNhapWebsiteTest.php	vai trò khác (kể cả admin
 dat	pest	-	tests/Feature/DangNhapWebsiteTest.php	bấm nút: đổi trạng thái, dòng settings có người sửa, nhật ký có trước và sau; bấm lần nữa đổi lại
 dat	pest	-	tests/Feature/DangNhapWebsiteTest.php	lưu bằng người không phải quản trị cao nhất: ném lỗi, không ghi gì; lưu cùng giá trị thì không ghi nhật ký
 dat	pest	-	tests/Feature/DangNhapWebsiteTest.php	đăng nhập của website đang tắt: trang đăng nhập quản trị vẫn mở; quản trị cao nhất vẫn bật lại được
-dat	pest	-	tests/Feature/DichMayLenhTest.php	chạy thử: in theo loại và tổng, không gọi AI, không bảng nào đổi
-dat	pest	-	tests/Feature/DichMayLenhTest.php	--ghi: lưu mọi chuỗi còn phải dịch, mỗi lô một dòng ai_requests loại mt, có nhật ký; chạy lại thì không gọi AI thêm
-dat	pest	-	tests/Feature/DichMayLenhTest.php	--toi-da=1 chỉ gọi một lô; --loai chỉ dịch một loại; giá trị lạ bị từ chối, không gọi AI
-dat	pest	-	tests/Feature/DichMayLenhTest.php	bản dịch không qua bộ kiểm thì không lưu và có trong báo cáo; lần chạy sau thử lại chuỗi đó
-dat	pest	-	tests/Feature/DichMayLenhTest.php	câu trả lời sai khuôn: lô đó không lưu gì, các lô sau vẫn chạy
-dat	pest	-	tests/Feature/DichMayLenhTest.php	lỗi tạm thời ba lần liền: dừng mã 0, giữ phần đã lưu, nghỉ 30 giây giữa các lần thử
-dat	pest	-	tests/Feature/DichMayLenhTest.php	lỗi cấu hình: dừng mã 1, không lưu gì; bị chặn thì bỏ lô đó và đi tiếp
-dat	pest	-	tests/Feature/DichMayLenhTest.php	đã dùng nửa hạn mức ngày (cả lượt của người học): dừng trước khi gọi, báo rõ
-dat	pest	-	tests/Feature/DichMayTest.php	hopLe: mỗi luật một ca trượt with data set "dataset "rỗng""
-dat	pest	-	tests/Feature/DichMayTest.php	hopLe: mỗi luật một ca trượt with data set "dataset "quá dài""
-dat	pest	-	tests/Feature/DichMayTest.php	hopLe: mỗi luật một ca trượt with data set "dataset "còn chữ Việt""
-dat	pest	-	tests/Feature/DichMayTest.php	hopLe: mỗi luật một ca trượt with data set "dataset "có chữ Hán""
-dat	pest	-	tests/Feature/DichMayTest.php	hopLe: mỗi luật một ca trượt with data set "dataset "lệch số xuống dòng""
-dat	pest	-	tests/Feature/DichMayTest.php	hopLe: mỗi luật một ca trượt with data set "dataset "mất chỗ trống""
-dat	pest	-	tests/Feature/DichMayTest.php	hopLe: mỗi luật một ca trượt with data set "dataset "mất mũi tên""
-dat	pest	-	tests/Feature/DichMayTest.php	hopLe: mỗi luật một ca trượt with data set "dataset "mất dấu cần nhớ""
-dat	pest	-	tests/Feature/DichMayTest.php	hopLe: mỗi luật một ca trượt with data set "dataset "mất từ có ü""
-dat	pest	-	tests/Feature/DichMayTest.php	hopLe: mỗi luật một ca trượt with data set "dataset "mất đoạn „…“""
-dat	pest	-	tests/Feature/DichMayTest.php	hopLe: mỗi luật một ca trượt with data set "dataset "đổi chữ ngoài ngoặc của đề""
-dat	pest	-	tests/Feature/DichMayTest.php	hopLe: các ca đạt (giữ ký hiệu, chữ Đức; đề chỉ đổi phần trong ngoặc; chuỗi ngắn được dài tới 40) with data set "dataset "ngắn""
-dat	pest	-	tests/Feature/DichMayTest.php	hopLe: các ca đạt (giữ ký hiệu, chữ Đức; đề chỉ đổi phần trong ngoặc; chuỗi ngắn được dài tới 40) with data set "dataset "giữ mũi tên, chữ Đức""
-dat	pest	-	tests/Feature/DichMayTest.php	hopLe: các ca đạt (giữ ký hiệu, chữ Đức; đề chỉ đổi phần trong ngoặc; chuỗi ngắn được dài tới 40) with data set "dataset "giữ xuống dòng, ****""
-dat	pest	-	tests/Feature/DichMayTest.php	hopLe: các ca đạt (giữ ký hiệu, chữ Đức; đề chỉ đổi phần trong ngoặc; chuỗi ngắn được dài tới 40) with data set "dataset "giữ chỗ trống""
-dat	pest	-	tests/Feature/DichMayTest.php	hopLe: các ca đạt (giữ ký hiệu, chữ Đức; đề chỉ đổi phần trong ngoặc; chuỗi ngắn được dài tới 40) with data set "dataset "giữ từ có ü""
-dat	pest	-	tests/Feature/DichMayTest.php	hopLe: các ca đạt (giữ ký hiệu, chữ Đức; đề chỉ đổi phần trong ngoặc; chuỗi ngắn được dài tới 40) with data set "dataset "đề chỉ đổi trong ngoặc""
-dat	pest	-	tests/Feature/DichMayTest.php	hopLe: các ca đạt (giữ ký hiệu, chữ Đức; đề chỉ đổi phần trong ngoặc; chuỗi ngắn được dài tới 40) with data set "dataset "à la carte vẫn được""
-dat	pest	-	tests/Feature/DichMayTest.php	chuDuc: lấy đoạn „…“ và từ có ä ö ü ß, bỏ dấu câu hai đầu, không trùng
-dat	pest	-	tests/Feature/DichMayTest.php	chiaLo: liền nhau cùng loại, tối đa 30 chuỗi và 5.000 ký tự; chuỗi quá dài đứng một mình
-dat	pest	-	tests/Feature/DichMayTest.php	docTraLoi: đọc đúng khuôn; bỏ mục thiếu i, i lạ, i trùng; không phải JSON hay sai khuôn thì null
 dat	pest	-	tests/Feature/DienGoiLenhTest.php	chạy thử: in số sẽ điền, đã có, không có trong database; không ghi gì vào bảng nào
 dat	pest	-	tests/Feature/DienGoiLenhTest.php	--ghi: điền đúng ô trống, ghi nhật ký; chạy lại lần hai điền 0 dòng; cột khác và tiến độ người học không đổi
 dat	pest	-	tests/Feature/DienGoiLenhTest.php	không đè chỗ người biên tập đã sửa: bài đã có tên Việt giữ nguyên cả vai trò, bộ đã có cỡ phiên giữ nguyên
@@ -574,18 +545,6 @@ dat	pest	-	tests/Feature/HocOfflineTest.php	service worker ở /sw.js: không c�
 dat	pest	-	tests/Feature/HocOfflineTest.php	tải chủ đề: mọi thẻ người học xem được theo thứ tự trong chủ đề, kèm câu ví dụ, mức, hạn ôn, đáp án nhiễu
 dat	pest	-	tests/Feature/HocOfflineTest.php	tải chủ đề: chủ đề không có, đã ẩn hay không phải chủ đề nhỏ thì 404; chưa đăng nhập thì 401; không ghi gì
 dat	pest	-	tests/Feature/HocOfflineTest.php	lượt chấm lúc mất mạng gửi sau, không có mã phiên: máy chủ nhận như lượt thường và trả mức mới để app sửa gói
-dat	pest	-	tests/Feature/KhoBanDichTest.php	laTiengViet: đúng với câu Việt (cả chữ hoa); sai với câu Đức, câu Anh, chữ Hán, chữ Pháp mượn with data set "dataset "câu Việt""
-dat	pest	-	tests/Feature/KhoBanDichTest.php	laTiengViet: đúng với câu Việt (cả chữ hoa); sai với câu Đức, câu Anh, chữ Hán, chữ Pháp mượn with data set "dataset "chữ hoa""
-dat	pest	-	tests/Feature/KhoBanDichTest.php	laTiengViet: đúng với câu Việt (cả chữ hoa); sai với câu Đức, câu Anh, chữ Hán, chữ Pháp mượn with data set "dataset "chỉ có ã""
-dat	pest	-	tests/Feature/KhoBanDichTest.php	laTiengViet: đúng với câu Việt (cả chữ hoa); sai với câu Đức, câu Anh, chữ Hán, chữ Pháp mượn with data set "dataset "tiếng Đức có ä ö ü ß""
-dat	pest	-	tests/Feature/KhoBanDichTest.php	laTiengViet: đúng với câu Việt (cả chữ hoa); sai với câu Đức, câu Anh, chữ Hán, chữ Pháp mượn with data set "dataset "tiếng Anh""
-dat	pest	-	tests/Feature/KhoBanDichTest.php	laTiengViet: đúng với câu Việt (cả chữ hoa); sai với câu Đức, câu Anh, chữ Hán, chữ Pháp mượn with data set "dataset "chữ Hán""
-dat	pest	-	tests/Feature/KhoBanDichTest.php	laTiengViet: đúng với câu Việt (cả chữ hoa); sai với câu Đức, câu Anh, chữ Hán, chữ Pháp mượn with data set "dataset "chữ Hán lẫn chữ Việt""
-dat	pest	-	tests/Feature/KhoBanDichTest.php	laTiengViet: đúng với câu Việt (cả chữ hoa); sai với câu Đức, câu Anh, chữ Hán, chữ Pháp mượn with data set "dataset "à la carte, Café""
-dat	pest	-	tests/Feature/KhoBanDichTest.php	laTiengViet: đúng với câu Việt (cả chữ hoa); sai với câu Đức, câu Anh, chữ Hán, chữ Pháp mượn with data set "dataset "rỗng""
-dat	pest	-	tests/Feature/KhoBanDichTest.php	khoa: giống nhau khi khác dạng Unicode hoặc khoảng trắng hai đầu; khác nhau khi khác một chữ hay khoảng trắng bên trong
-dat	pest	-	tests/Feature/KhoBanDichTest.php	tra: một truy vấn cho cả danh sách, đúng tiếng, đánh dấu đã duyệt; danh sách rỗng thì không truy vấn
-dat	pest	-	tests/Feature/KhoBanDichTest.php	dich: đã duyệt ok, chưa duyệt mt, thiếu mà là tiếng Việt vi, còn lại giữ nguyên; bat() chỉ khi giao diện tiếng Anh
 dat	pest	-	tests/Feature/KiemTraChatLuongTest.php	mỗi mã đúng số; mẫu tối đa 10 dòng, có liên kết sửa khi loại đó có trang sửa
 dat	pest	-	tests/Feature/KiemTraChatLuongTest.php	sửa cho hết lỗi thì số về 0
 dat	pest	-	tests/Feature/KiemTraChatLuongTest.php	trang cần content.edit: biên tập viên xem được, người học và nhân viên không có quyền thì 403
@@ -662,10 +621,6 @@ dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	tài khoản 14, 15 dùng đ�
 dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	tài khoản 16 chấm phát âm được ngay; 16, 17 chạy lại thì mất lượt chấm, báo lỗi, yêu cầu Liên hệ, dấu đã đọc; tài khoản khác giữ nguyên
 dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	không tạo gì trên máy chủ thật, kể cả khi chạy db:seed --force
 dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	tài khoản 19 dùng giao diện tiếng Anh, chạy lại thì về tiếng Anh; tài khoản khác giữ tiếng Việt
-dat	pest	-	tests/Feature/NguonDichTest.php	lấy đủ 12 loại theo đúng thứ tự dịch, kèm nơi gặp
-dat	pest	-	tests/Feature/NguonDichTest.php	bỏ: bài nháp, câu và bộ nháp, bộ chỉ cho người học qua tiếng Việt, khối ví dụ có L, chuỗi không phải tiếng Việt, đề bài có tiếng Việt ngoài ngoặc, bộ đã có title_en
-dat	pest	-	tests/Feature/NguonDichTest.php	canDich: bỏ trùng theo khoá (giữ chỗ gặp đầu), bỏ chuỗi đã có bản dịch dù chưa duyệt; lọc được theo loại
-dat	pest	-	tests/Feature/NguonDichTest.php	doiKhoi đổi đúng các trường, giữ khối có L và mọi trường khác; deTrongNgoac và boNgoac
 dat	pest	-	tests/Feature/NhapAudioTest.php	sau bước Nhập: danh sách cần tạo có đủ 4 từ nháp của lượt, không có thẻ nháp khác; có file rồi thì không in nữa
 dat	pest	-	tests/Feature/NhapAudioTest.php	xuất bản khi còn thiếu file: ghi chữ thiếu kèm lý do; thẻ thiếu file trả audio rỗng, thẻ có file trả địa chỉ
 dat	pest	-	tests/Feature/NhapChayThuTest.php	file mẫu trên database trống: mọi mục là tạo mới, đúng số mục từng loại, không ghi dòng nào
