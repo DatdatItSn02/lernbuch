@@ -1,0 +1,130 @@
+workflow: dich-may  job: dich-may  status: success
+commit: b57529996994d0251521a6abd40bc4b0c4d6cead  ref: main  run: 46967786443
+
+
+----- cuối log -----
+== app:dich-may (ghi), bản 20261202202559-b575299
+Lô 0 (grammar_text): lưu 30/30.
+Lô 1 (grammar_text): lưu 29/30.
+Lô 2 (grammar_text): lưu 19/22.
+Lô 3 (grammar_text): lưu 12/19.
+Lô 4 (grammar_text): lưu 23/30.
+Lô 5 (grammar_text): lưu 28/30.
+Lô 6 (grammar_text): lưu 24/30.
+Lô 7 (grammar_text): lưu 26/30.
+Lô 8 (grammar_text): lưu 29/30.
+Lô 9 (grammar_text): lưu 30/30.
+Lô 10 (grammar_text): lưu 28/30.
+Lô 11 (grammar_text): lưu 26/30.
+Lô 12 (grammar_text): lưu 30/30.
+Lô 13 (grammar_text): lưu 25/26.
+Lô 14 (grammar_cell): lưu 30/30.
+Lô 15 (grammar_cell): lưu 29/30.
+Lô 16 (grammar_cell): lưu 30/30.
+Lô 17 (grammar_cell): lưu 30/30.
+Lô 18 (grammar_cell): lưu 30/30.
+Lô 19 (grammar_cell): lưu 30/30.
+Lô 20 (grammar_cell): lưu 30/30.
+Lô 21 (grammar_cell): lưu 29/30.
+Lô 22 (grammar_cell): lưu 20/20.
+Lô 23 (grammar_cell): lưu 23/23.
+Lô 24 (grammar_cell): lưu 19/20.
+Lô 25 (grammar_cell): lưu 30/30.
+Lô 26 (grammar_cell): lưu 30/30.
+Lô 27 (grammar_cell): lưu 30/30.
+Lô 28 (grammar_cell): lưu 30/30.
+Lô 29 (grammar_cell): lưu 30/30.
+Lô 30 (grammar_cell): lưu 29/30.
+Lô 31 (grammar_cell): lưu 30/30.
+Lô 32 (grammar_cell): lưu 30/30.
+Lô 33: lỗi tạm thời, nghỉ 30 giây rồi thử lại.
+Lô 33 (grammar_cell): lưu 30/30.
+Lô 34 (grammar_cell): lưu 9/9.
+Lô 35 (ex_explanation): lưu 30/30.
+Lô 36 (ex_explanation): lưu 30/30.
+Lô 37 (ex_explanation): lưu 30/30.
+Lô 38 (ex_explanation): lưu 30/30.
+Lô 39 (ex_explanation): lưu 30/30.
+Lô 40 (ex_explanation): lưu 30/30.
+Lô 41 (ex_explanation): lưu 30/30.
+Lô 42 (ex_explanation): lưu 30/30.
+Lô 43 (ex_explanation): lưu 30/30.
+Lô 44 (ex_explanation): lưu 30/30.
+Lô 45 (ex_explanation): lưu 30/30.
+Lô 46: lỗi tạm thời, nghỉ 30 giây rồi thử lại.
+Lô 46 (ex_explanation): lưu 30/30.
+Lô 47 (ex_explanation): lưu 30/30.
+Lô 48 (ex_explanation): lưu 30/30.
+Lô 49 (ex_explanation): lưu 30/30.
+Lô 50 (ex_explanation): lưu 30/30.
+Lô 51 (ex_explanation): lưu 30/30.
+Lô 52 (ex_explanation): lưu 30/30.
+Lô 53 (ex_explanation): lưu 30/30.
+Lô 54 (ex_explanation): lưu 30/30.
+Lô 55: lỗi tạm thời, nghỉ 30 giây rồi thử lại.
+Lô 55 (ex_explanation): lưu 30/30.
+Lô 56 (ex_explanation): lưu 30/30.
+Lô 57 (ex_explanation): lưu 30/30.
+Lô 58 (ex_explanation): lưu 30/30.
+Lô 59 (ex_explanation): lưu 30/30.
+Lô 60 (ex_explanation): lưu 30/30.
+Lô 61 (ex_explanation): lưu 30/30.
+Lô 62 (ex_explanation): lưu 30/30.
+Lô 63 (ex_explanation): lưu 30/30.
+Lô 64 (ex_explanation): lưu 30/30.
+Lô 65 (ex_explanation): lưu 30/30.
+Lô 66 (ex_explanation): lưu 30/30.
+Lô 67: lỗi tạm thời, nghỉ 30 giây rồi thử lại.
+Lô 67 (ex_explanation): lưu 30/30.
+Lô 68: lỗi tạm thời, nghỉ 30 giây rồi thử lại.
+Lô 68 (ex_explanation): lưu 30/30.
+Lô 69 (ex_explanation): lưu 30/30.
+Lô 70 (ex_explanation): lưu 30/30.
+Lô 71 (ex_explanation): lưu 30/30.
+Lô 72 (ex_explanation): lưu 30/30.
+Lô 73 (ex_explanation): lưu 30/30.
+Lô 74 (ex_explanation): lưu 30/30.
+Lô 75 (ex_explanation): lưu 30/30.
+Lô 76 (ex_explanation): lưu 30/30.
+Lô 77 (ex_explanation): lưu 30/30.
+Lô 78 (ex_explanation): lưu 30/30.
+Lô 79 (ex_explanation): lưu 30/30.
+Lô 80 (ex_explanation): lưu 30/30.
+Lô 81 (ex_explanation): lưu 30/30.
+Lô 82 (ex_explanation): lưu 1/1.
+Lô 83 (ex_label): lưu 30/30.
+Lô 84 (ex_label): lưu 30/30.
+Lô 85 (ex_label): lưu 8/8.
+Lô 86 (ex_instr): lưu 30/30.
+Lô 87 (ex_instr): lưu 6/6.
+Lô 88: lỗi tạm thời, nghỉ 30 giây rồi thử lại.
+Lô 88 (set_title): lưu 30/30.
+Lô 89 (set_title): lưu 30/30.
+Lô 90 (set_title): lưu 20/20.
+Lô 91 (set_group): lưu 30/30.
+Lô 92 (set_group): lưu 14/14.
+Lô 93 (set_note): lưu 14/14.
+Đã gọi 94 lô (0 lô lỗi hoặc bị chặn).
+Bị loại (không lưu, sẽ thử lại lần sau): ky_hieu 30, chu_duc 10, con_viet 2
+  · [ky_hieu] Câu có „gefallen / schmecken / fehlen“: chủ ngữ (Nominativ) là vật gây cảm xúc, 
+  · [chu_duc] wir („chúng ta hãy …“): Infinitiv + wir: Gehen wir! Schauen wir uns das mal an.
+  · [chu_duc] A2 thêm sollen = „được bảo phải / nên“ (yêu cầu của người khác hoặc lời khuyên).
+  · [chu_duc] Lời khuyên với „Was soll man da machen?“ (S. 15): früher ins Bett gehen (đi ngủ 
+  · [ky_hieu] 2. Chín giới từ „hai chiều“: an, auf, in, hinter, neben, über, unter, vor, zwisc
+  · [ky_hieu] A1 nhắc lại để đối chiếu:  A1 đã gặp từng giới từ lẻ (in, auf, an) với Wo? → Dat
+  · [ky_hieu] Quy tắc vàng: Wo? (ở đâu – đứng yên/vị trí) → Dativ. Wohin? (đi tới đâu – có chu
+  · [ky_hieu] Ví dụ trong sách (S. 258): Heike Blütner … geht an die Bushaltestelle / steht je
+  · [ky_hieu] 📌 Cặp động từ „vị trí ↔ hành động“ (nhớ để chọn Dativ/Akkusativ): stehen (đứng, 
+  · [ky_hieu] A2 thêm: vor, nach, seit, bis, in, zwischen … để nói „trước / sau / từ khi / tro
+  · [ky_hieu] 📌 Quy tắc: r đứng sau nguyên âm (cuối từ/âm tiết) thường bị „nguyên âm hóa“ nghe
+  · [ky_hieu] 2. Cách Genitiv – „của“ (Der Genitiv) – S. 57, 63, 252–253
+  · [ky_hieu] A2 mới: Genitiv = „của“: des / der / des / der (+ -s / -es cho danh từ giống đực
+  · [ky_hieu] Ý chính: Genitiv diễn tả sở hữu / quan hệ (tiếng Việt: „của“), trả lời Wessen? (
+  · [ky_hieu] Ý chính: động từ phản thân là hành động quay về chính chủ ngữ („tự mình“): Ich w
+  · [ky_hieu] Ý chính: ein / kein / mein, dein, sein, ihr, unser, euer, Ihr ở một số ô không c
+  · [ky_hieu] A2 mới: sollte (Konjunktiv II của sollen) = „nên“ – lời khuyên nhẹ nhàng, lịch s
+  · [ky_hieu] sollte (hình thức Konjunktiv II của sollen) = „nên“ – lời khuyên nhẹ nhàng, lịch
+  · [chu_duc] Ý chính: các từ này vừa là Artikelwort (đứng trước danh từ) vừa là đại từ (đứng 
+  · [chu_duc] Ý chính: Konjunktiv II giúp nói điều mong muốn („tôi muốn / ước gì …“) và hỏi, n
+Đã dùng nửa hạn mức ngày, để phần còn lại cho người học. Chạy tiếp vào ngày mai hoặc nâng Lượt mỗi ngày ở Cài đặt AI.
+Đã lưu: 2.590 bản dịch. Còn lại: 1.913 chuỗi.
