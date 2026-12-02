@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import { chupDu, dangNhap, emailHoc } from './phien';
 
-// G3 tuần 2, mục tự kiểm 6: tài khoản giao diện tiếng Anh (NguoiHocThuSeeder, tài khoản 19), hai cỡ màn hình.
+// G3 tuần 2, mục tự kiểm 6 (tuần 3 thêm bản dịch máy của bài ngữ pháp): tài khoản giao diện tiếng Anh (NguoiHocThuSeeder, tài khoản 19), hai cỡ màn hình.
 // Năm màn không còn chữ Việt ở phần khung (điều hướng, tiêu đề, nút), không tràn ngang, đạt WCAG 2.2 AA sáng và tối.
 // Trang đăng nhập: có cookie ngon_ngu=en là tiếng Anh, bấm "Tiếng Việt" thì đổi (máy chủ test để mặc định tiếng Việt).
 
@@ -58,11 +58,26 @@ test('tài khoản tiếng Anh: Hôm nay, Chủ đề, bài ngữ pháp, Bài t�
     await expect(page.getByRole('heading', { level: 1, name: 'Topics' })).toBeVisible();
     await kiem(page, info, 'chu-de');
 
-    // Bài ngữ pháp: thân bài chỉ có tiếng Việt, có dòng báo và lang="vi"
+    // Bài ngữ pháp (G3 tuần 3, NoiDungThuSeeder::taoBanDich): khối recap có bản máy chưa duyệt, tiêu đề "Ví dụ" đã duyệt
+    // ("Examples"), "Bảng mạo từ" và ba ô bảng chưa dịch (lang="vi"). Bấm xem bản gốc thì cả bài tiếng Việt, rồi bấm về.
     await page.goto('/app/ngu-phap/g-A1-22');
+    await expect(page.getByText('Machine translation, not yet reviewed.')).toBeVisible();
     await expect(page.getByText('Available in Vietnamese only for now.')).toBeVisible();
-    await expect(page.locator('article')).toHaveAttribute('lang', 'vi');
+    await expect(page.getByText('Always learn a noun together with its article', { exact: false })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Examples' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Bảng mạo từ' })).toHaveAttribute('lang', 'vi');
+    await expect(page.locator('article')).not.toHaveAttribute('lang', 'vi');
     await kiem(page, info, 'ngu-phap');
+
+    await page.getByRole('button', { name: 'Show original (Vietnamese)' }).click();
+    await expect(page).toHaveURL(/\/app\/ngu-phap\/g-A1-22\?goc=1$/);
+    await expect(page.getByText('Showing the original in Vietnamese.')).toBeVisible();
+    await expect(page.locator('article')).toHaveAttribute('lang', 'vi');
+    await expect(page.getByText('Học danh từ luôn kèm mạo từ', { exact: false })).toBeVisible();
+    await expect(page.getByText('Available in Vietnamese only for now.')).toBeHidden();
+    await page.getByRole('button', { name: 'Show translation' }).click();
+    await expect(page.getByText('Machine translation, not yet reviewed.')).toBeVisible();
+    await expect(page.locator('article')).not.toHaveAttribute('lang', 'vi');
 
     await page.goto('/app/bai-tap');
     await expect(page.getByRole('heading', { level: 1, name: 'Exercises' })).toBeVisible();

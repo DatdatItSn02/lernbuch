@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\GhiNhatKy;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -22,6 +23,8 @@ use Illuminate\Database\Eloquent\Model;
  */
 class BanDich extends Model
 {
+    use GhiNhatKy;
+
     protected $table = 'content_translations';
 
     protected $dateFormat = 'U';

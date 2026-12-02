@@ -45,4 +45,26 @@ Trên máy dev: `php artisan app:dien-goi` (chạy thử), `php artisan app:dien
 
 ## Kiểm tra chất lượng
 
-Trang **Nội dung → Kiểm tra chất lượng** (`/admin/kiem-tra-chat-luong`, cần quyền sửa nội dung, chỉ đọc) đếm chỗ nội dung còn thiếu: danh từ thiếu mạo từ hay số nhiều, thẻ chưa xếp cấp, thẻ loại "khác" hay "tính từ / trạng từ", câu bài tập chưa có giải thích, bộ có số câu lệch, bài chính chưa có bộ bài, chương chưa có bài luyện, chủ đề nhỏ dưới 10 và từ 10 đến 19 thẻ, bộ Ôn tập chưa nối chủ đề, chỗ thiếu tên tiếng Anh. Chỉ tính nội dung đang xuất bản. Mỗi dòng có tối đa 10 mẫu, bấm để mở trang sửa.
+Trang **Nội dung → Kiểm tra chất lượng** (`/admin/kiem-tra-chat-luong`, cần quyền sửa nội dung, chỉ đọc) đếm chỗ nội dung còn thiếu: danh từ thiếu mạo từ hay số nhiều, thẻ chưa xếp cấp, thẻ loại "khác" hay "tính từ / trạng từ", câu bài tập chưa có giải thích, bộ có số câu lệch, bài chính chưa có bộ bài, chương chưa có bài luyện, chủ đề nhỏ dưới 10 và từ 10 đến 19 thẻ, bộ Ôn tập chưa nối chủ đề, chỗ thiếu tên tiếng Anh, chuỗi tiếng Việt chưa có bản tiếng Anh (số này nhớ 10 phút), bản dịch máy chưa duyệt. Chỉ tính nội dung đang xuất bản. Mỗi dòng có tối đa 10 mẫu, bấm để mở trang sửa.
+
+## Bản dịch máy
+
+Nội dung chỉ có tiếng Việt (đoạn văn, tiêu đề, ô bảng của bài ngữ pháp; giải thích, gợi ý, lời dặn, nhãn, phần trong ngoặc của đề bài; tên, nhóm, ghi chú của bộ bài; mẹo, ghi chú của thẻ) được dịch sang tiếng Anh bằng AI cho người học dùng giao diện tiếng Anh. Giao diện tiếng Việt không đổi gì.
+
+**Chạy dịch** (trên web thật, bằng khoá Gemini đã đặt):
+
+1. Actions → **dich-may** → Run workflow, chế độ `chay-thu`. Không gọi AI, không ghi gì; log in số chuỗi còn phải dịch theo từng loại và số lượt gọi cần.
+2. Đồng ý thì chạy lại với chế độ `ghi`, `toi_da` là số lô tối đa (1 đến 100, mỗi lô tối đa 30 chuỗi, 5.000 ký tự). Lệnh dừng khi đủ số lô hoặc khi đã dùng nửa hạn mức AI của ngày (nửa còn lại để dành cho người học); chạy lại hôm sau thì làm tiếp phần còn lại.
+3. Bản dịch bị loại (rỗng, quá dài, còn chữ Việt, mất ký hiệu như `____`, `→`, mất từ tiếng Đức) không được lưu; log in vài mẫu. Mỗi lần chạy ghi một dòng nhật ký `noi_dung.dich_may`; mỗi lượt gọi AI có một dòng ở Nhật ký AI, loại "Dịch máy".
+
+Trên máy dev: `php artisan app:dich-may` (chạy thử), `php artisan app:dich-may --ghi --toi-da=5`; `--loai=<loại>` để chỉ dịch một loại.
+
+**Duyệt** ở **Nội dung → Bản dịch** (`/admin/ban-dich`, cần quyền sửa nội dung). Bản máy chưa duyệt hiện cho người học kèm dòng "Machine translation, not yet reviewed."; người học bấm "Show original (Vietnamese)" để xem bản gốc.
+
+- Bản dịch đúng: bấm **Duyệt** (hoặc chọn nhiều dòng rồi **Duyệt các dòng đã chọn**). Chữ không đổi, dòng "chưa duyệt" không hiện nữa.
+- Bản dịch sai: sửa ô Bản dịch rồi lưu; dòng đó tính là người sửa và đã duyệt.
+- Xoá một dòng: chuỗi đó hiện lại tiếng Việt cho tới lần chạy dịch sau.
+- **Tạo**: nhập chuỗi gốc đúng nguyên văn và bản dịch; chuỗi đã có bản dịch thì báo lỗi, tìm dòng đó mà sửa.
+
+**Vì sao sửa nội dung xong lại thấy tiếng Việt?** Bản dịch gắn với nguyên văn chuỗi gốc (khoá băm). Sửa một chữ trong nội dung gốc là chuỗi mới: bản dịch cũ không còn khớp nên người học thấy tiếng Việt kèm dòng "Available in Vietnamese only for now." cho tới lần chạy `dich-may` sau (hoặc tạo tay bản dịch cho chuỗi mới). Nhờ vậy không bao giờ hiện bản dịch của câu đã đổi. Chuỗi giống nhau ở nhiều chỗ ("Ví dụ") chỉ dịch và duyệt một lần.
+

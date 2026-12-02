@@ -182,6 +182,20 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Bật, tắt đăng nhập | `app/Support/QuanTri/DangNhapWebsite.php`, trang `TrangDangNhapWebsite` (chỉ Quản trị cao nhất) | Dòng `settings.he_thong.dang_nhap`; chưa có thì theo `XEM_THU` |
 | Tài khoản thử tiếng Anh | `NguoiHocThuSeeder` tài khoản 19 (`ui_locale = en`), `tests/e2e/tieng-anh.spec.ts` | |
 
+**Có thêm từ tuần 3 của G3** (dịch máy nội dung chỉ có tiếng Việt)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Bảng bản dịch | `content_translations`, model `BanDich` (có `GhiNhatKy`) | Khoá `(lang, src_hash)`; không có `deleted_at`, xoá là xoá thật |
+| Đọc bản dịch | `app/Support/DichMay/KhoBanDich.php` (`bat`, `laTiengViet`, `khoa`, `tra`, `dich`) | `tra` một truy vấn; không truyền `lang` thì theo tiếng của request (test là `vi`) |
+| Gom chuỗi cần dịch | `NguonDich` (`LOAI`, `tatCa`, `canDich`, `doiKhoi`, `deTrongNgoac`) | Thứ tự `LOAI` là thứ tự dịch; `tao_tay` chỉ cho dòng tạo ở trang quản trị |
+| Dịch theo lô | `DichMay` (`chay`, `chayThu`, `hopLe`, `chiaLo`, `docTraLoi`), lệnh `app:dich-may`, workflow `dich-may.yml` | Gọi `ChonBoNoi` thẳng, loại AI `mt`; dùng tối đa nửa `rpd_cap`; lưu bằng `insertOrIgnore` (không qua model, không nhật ký từng dòng) |
+| API gắn bản dịch | `NguPhap::bai` (`translation`, `?goc=1`), `BaiTap::tenBo`, `dichCau` (cờ `mt`, `vi`), `NoiDungController::the` | Giao diện `vi`: kết quả y như trước tuần 3 |
+| Màn | `BanDichCuaBai` ở `NguPhap.tsx`; `chung.dichMay` ở `ChayBai.tsx`, `TheTu.tsx`; `lang="vi"` theo cờ `vi` ở `KhoiNguPhap.tsx` | |
+| Quản trị | `app/Filament/Resources/BanDichs/**` (`/admin/ban-dich`), hai mã `chuoi_chua_dich`, `ban_dich_chua_duyet` của `KiemTraChatLuong` | `chuoi_chua_dich` nhớ 10 phút (`KHOA_CHUA_DICH`) |
+| AI giả | `BoNoiGia` loại `mt`: "EN: " + chuỗi bỏ dấu tiếng Việt | Giữ ü, ß, `→`, `____` để qua `hopLe` |
+| Dữ liệu thử | `NoiDungThuSeeder::taoBanDich()` (bài `g-A1-22`, câu `lb3:1`) | Chỉ `run()` gọi; test Pest cần thì tự gọi |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**
@@ -192,6 +206,9 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - Chuỗi mẫu có ngoặc nhọn của JSON: thay `{ten}` bằng `strtr` với danh sách khoá rõ ràng, đừng dùng regex bắt mọi `{...}`.
 - `seed.sql` phải chạy hai lần không nhân đôi; CI đếm 5 gói, 40 quyền lợi, 10 prompt. Đừng thêm dòng vào ba bảng đó.
 - Test chạy trên Windows nữa: tách dòng bằng `preg_split('/\R/', ...)`, đừng dùng `explode("\n")`.
+- Larastan báo "luôn sai" khi kiểm `null` một biến PHPStan đã biết không `null`, và báo `?->` đi với `??` là thừa: viết `$x === null ? 0 : $x->y`.
+- Mảng JSON có khoá `"0"`, `"1"` PHP vẫn coi là danh sách (`array_is_list`): test "trả lời sai khuôn" dùng khoá chữ.
+- Ghi hàng loạt bằng `DB::table()->insert` không qua model nên không có nhật ký từng dòng: lệnh chạy lô tự ghi một dòng tổng (`noi_dung.dich_may`).
 
 **Filament 5.12**
 

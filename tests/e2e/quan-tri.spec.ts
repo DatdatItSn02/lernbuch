@@ -42,6 +42,9 @@ const MAN: [string, string, RegExp | null][] = [
     ['nhap-tai-len', '/admin/nhap-noi-dung/create', null],
     ['tu-hay-tra', '/admin/tu-hay-tra', null],
     ['kiem-tra-chat-luong', '/admin/kiem-tra-chat-luong', null],
+    // G3 tuần 3: bản dịch máy (NoiDungThuSeeder::taoBanDich có sẵn ba dòng)
+    ['ban-dich', '/admin/ban-dich', /\/admin\/ban-dich\/\d+\/edit$/],
+    ['ban-dich-them', '/admin/ban-dich/create', null],
     // Chỉ mở xem, không bấm nút: đổi trạng thái đăng nhập làm hỏng các test khác đang chạy song song
     ['dang-nhap-website', '/admin/dang-nhap-website', null],
 ];

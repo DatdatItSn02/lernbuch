@@ -2,9 +2,13 @@
 
 use App\Models\ExerciseSet;
 use App\Models\User;
+use App\Support\DichMay\KhoBanDich;
+use App\Support\DichMay\NguonDich;
 use App\Support\QuanTri\KiemTraChatLuong;
 use Database\Seeders\NoiDungThuSeeder;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 // G3 tuần 1, mục tự kiểm 5: trang Kiểm tra chất lượng. Mỗi mã đúng số với dữ liệu dựng sẵn (có dòng dính, có dòng không dính);
 // nội dung nháp không bị đếm; thiếu content.edit thì 403.
@@ -49,8 +53,9 @@ it('mỗi mã đúng số; mẫu tối đa 10 dòng, có liên kết sửa khi l
         'danh_tu_thieu_mao_tu', 'danh_tu_thieu_so_nhieu', 'the_chua_co_cap', 'the_loai_other', 'the_loai_adj_adv', 'cau_thieu_giai_thich',
         'bo_lech_so_cau', 'bai_chua_co_bo', 'chuong_trong', 'chu_de_duoi_10', 'chu_de_10_den_19', 'bo_on_tap_chua_noi',
         'thieu_ten_anh_chu_de', 'thieu_ten_anh_chuong', 'thieu_ten_anh_bo_bai', 'thieu_ten_anh_bai',
+        'chuoi_chua_dich', 'ban_dich_chua_duyet',
     ]);
-    expect($ds->map(fn ($d) => $d['so'])->all())->toBe([
+    expect($ds->except(['chuoi_chua_dich', 'ban_dich_chua_duyet'])->map(fn ($d) => $d['so'])->all())->toBe([
         'danh_tu_thieu_mao_tu' => 1,
         'danh_tu_thieu_so_nhieu' => 1,
         'the_chua_co_cap' => 1,          // süß (der Teig là nháp)
@@ -100,4 +105,34 @@ it('trang cần content.edit: biên tập viên xem được, người học và
 
     $this->actingAs(User::factory()->create())->get('/admin/kiem-tra-chat-luong')->assertForbidden();
     $this->actingAs(nhanVien('support'))->get('/admin/kiem-tra-chat-luong')->assertForbidden();
+});
+
+it('bản dịch: đếm chuỗi chưa dịch (nhớ 10 phút) và bản máy chưa duyệt, mẫu nối tới trang sửa', function () {
+    $ds = collect(KiemTraChatLuong::tatCa())->keyBy('ma');
+    $truoc = $ds['chuoi_chua_dich']['so'];
+
+    expect($truoc)->toBe(count(NguonDich::canDich('en')))->toBeGreaterThan(0)
+        ->and($ds['chuoi_chua_dich']['mau'])->toHaveCount(min($truoc, KiemTraChatLuong::SO_MAU))
+        ->and(array_column($ds['chuoi_chua_dich']['mau'], 'url'))->each->toBeNull()
+        ->and($ds['ban_dich_chua_duyet'])->toMatchArray(['so' => 0, 'mau' => []]);
+
+    // Một bản chưa duyệt, một bản đã duyệt, một bản tiếng khác: chỉ bản đầu bị đếm là chưa duyệt
+    $goc = NguonDich::canDich('en')[0]['text'];
+    $bay = time();
+    $id = DB::table('content_translations')->insertGetId(['lang' => 'en', 'src_hash' => KhoBanDich::khoa($goc), 'src_text' => $goc,
+        'text' => 'EN', 'kind' => 'grammar_text', 'origin' => 'machine', 'created_at' => $bay, 'updated_at' => $bay]);
+    DB::table('content_translations')->insert([
+        ['lang' => 'en', 'src_hash' => KhoBanDich::khoa('đã duyệt'), 'src_text' => 'đã duyệt', 'text' => 'reviewed', 'kind' => 'tao_tay',
+            'origin' => 'human', 'reviewed_at' => $bay, 'created_at' => $bay, 'updated_at' => $bay],
+        ['lang' => 'xx', 'src_hash' => KhoBanDich::khoa('tiếng khác'), 'src_text' => 'tiếng khác', 'text' => 'x', 'kind' => 'tao_tay',
+            'origin' => 'machine', 'reviewed_at' => null, 'created_at' => $bay, 'updated_at' => $bay],
+    ]);
+
+    $ds = collect(KiemTraChatLuong::tatCa())->keyBy('ma');
+    expect($ds['chuoi_chua_dich']['so'])->toBe($truoc)   // còn nhớ
+        ->and($ds['ban_dich_chua_duyet']['so'])->toBe(1)
+        ->and($ds['ban_dich_chua_duyet']['mau'])->toBe([['nhan' => Str::limit($goc, 80), 'url' => url('/admin/ban-dich/'.$id.'/edit')]]);
+
+    Cache::forget(KiemTraChatLuong::KHOA_CHUA_DICH);
+    expect(collect(KiemTraChatLuong::tatCa())->keyBy('ma')['chuoi_chua_dich']['so'])->toBe($truoc - 1);
 });

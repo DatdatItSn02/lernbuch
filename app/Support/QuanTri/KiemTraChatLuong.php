@@ -2,13 +2,16 @@
 
 namespace App\Support\QuanTri;
 
+use App\Filament\Resources\BanDichs\BanDichResource;
 use App\Filament\Resources\BoBaiTaps\BoBaiTapResource;
 use App\Filament\Resources\ChuDes\ChuDeResource;
 use App\Filament\Resources\NguPhaps\NguPhapResource;
 use App\Filament\Resources\Thes\TheResource;
+use App\Support\DichMay\NguonDich;
 use App\Support\LuyenTap\BaiTap;
 use App\Support\NoiDung;
 use Illuminate\Database\Query\Builder;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use stdClass;
@@ -20,6 +23,8 @@ use stdClass;
 class KiemTraChatLuong
 {
     public const SO_MAU = 10;
+
+    public const KHOA_CHUA_DICH = 'kiem-tra-chat-luong:chuoi-chua-dich';
 
     /**
      * @return list<array{ma: string, ten: string, so: int, mau: list<array{nhan: string, url: string|null}>}>
@@ -66,7 +71,31 @@ class KiemTraChatLuong
                 fn (stdClass $r) => ['nhan' => $r->code.' · '.$r->name_vi, 'url' => null]),
             self::muc('thieu_ten_anh_bo_bai', 'Bộ bài thiếu tên tiếng Anh', $trong(self::bo(), 'title_en'), $bo),
             self::muc('thieu_ten_anh_bai', 'Bài ngữ pháp thiếu tên tiếng Anh', $trong(self::bai(), 'title_en'), $bai),
+            self::chuoiChuaDich(),
+            self::muc('ban_dich_chua_duyet', 'Bản dịch máy chưa duyệt',
+                DB::table('content_translations')->where('lang', 'en')->whereNull('reviewed_at'),
+                fn (stdClass $r) => ['nhan' => Str::limit((string) $r->src_text, 80), 'url' => BanDichResource::getUrl('edit', ['record' => $r->id], panel: 'admin')]),
         ];
+    }
+
+    /**
+     * Chuỗi tiếng Việt của nội dung đang xuất bản chưa có dòng bản dịch tiếng Anh (G3 tuần 3). Phải đi hết nội dung nên nhớ 10 phút.
+     *
+     * @return array{ma: string, ten: string, so: int, mau: list<array{nhan: string, url: string|null}>}
+     */
+    private static function chuoiChuaDich(): array
+    {
+        /** @var array{so: int, mau: list<array{nhan: string, url: string|null}>} $kq */
+        $kq = Cache::remember(self::KHOA_CHUA_DICH, 600, function (): array {
+            $ds = NguonDich::canDich('en');
+
+            return [
+                'so' => count($ds),
+                'mau' => array_map(fn (array $c) => ['nhan' => Str::limit($c['text'], 80), 'url' => null], array_slice($ds, 0, self::SO_MAU)),
+            ];
+        });
+
+        return ['ma' => 'chuoi_chua_dich', 'ten' => 'Chuỗi tiếng Việt chưa có bản tiếng Anh', ...$kq];
     }
 
     /**

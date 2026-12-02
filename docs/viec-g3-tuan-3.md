@@ -175,13 +175,13 @@ Chữ mới (thêm ở cả `vi.ts` và `en.ts`): `chung.dichMay` "Bản dịch 
 
 - [x] **T6. API.** 1.8, 1.11.
 - [x] **T7. Màn hình.** 1.9.
-- [ ] **Đẩy đợt 2.**
+- [x] **Đẩy đợt 2.**
 
 ### Đợt 3: quản trị, kiểm
 
-- [ ] **T8. Trang Bản dịch, Kiểm tra chất lượng.** 1.10.
-- [ ] **T9. Test trình duyệt.** `tieng-anh.spec.ts`: bài `g-A1-22` thấy "Machine translation, not yet reviewed.", bấm "Show original (Vietnamese)" thì `article` có `lang="vi"` và chữ Việt hiện lại, bấm "Show translation" thì về; vẫn thấy dòng "Available in Vietnamese only for now." cho khối chưa dịch. `quan-tri.spec.ts`: thêm trang Bản dịch vào danh sách.
-- [ ] **T10. Tài liệu.** `docs/huong-dan-lam-viec.md`, `docs/nhap-noi-dung.md` (cách chạy `dich-may`, cách duyệt, vì sao chuỗi sửa xong hiện lại tiếng Việt).
+- [x] **T8. Trang Bản dịch, Kiểm tra chất lượng.** 1.10.
+- [x] **T9. Test trình duyệt.** `tieng-anh.spec.ts`: bài `g-A1-22` thấy "Machine translation, not yet reviewed.", bấm "Show original (Vietnamese)" thì `article` có `lang="vi"` và chữ Việt hiện lại, bấm "Show translation" thì về; vẫn thấy dòng "Available in Vietnamese only for now." cho khối chưa dịch. `quan-tri.spec.ts`: thêm trang Bản dịch vào danh sách.
+- [x] **T10. Tài liệu.** `docs/huong-dan-lam-viec.md`, `docs/nhap-noi-dung.md` (cách chạy `dich-may`, cách duyệt, vì sao chuỗi sửa xong hiện lại tiếng Việt).
 - [ ] **Đẩy đợt 3**, thông điệp có `[anh]`. CI xanh rồi chạy bộ dò Impeccable và `nightly` như tuần 2 (lệnh ở mục 2 file tuần 1, đổi tên nhánh).
 
 ## 3. Tự kiểm tuần 3 và file test
