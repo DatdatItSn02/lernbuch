@@ -17,6 +17,10 @@ use stdClass;
  *   nhưng không cộng xu; lý do ghi ở review_logs.no_coin_reason.
  * - Cộng xu (sổ xu ghi theo phiên), thống kê ngày, chuỗi ngày, số liệu tổng.
  * - Thẻ không xem được (đã gỡ, thẻ riêng của người khác) thì bỏ lượt đó; phiên của người khác thì báo 404.
+ * - Lịch ôn (G3 tuần 4): lượt có giờ chấm từ mốc bật FSRS (LichOn::fsrsTu) trở đi tính bằng Fsrs, lượt trước đó hoặc khi đang
+ *   tắt bằng LapLich (stability, difficulty về NULL). Thẻ đã học chưa có S, D thì lượt FSRS đầu tiên tự đổi (Fsrs::tuMuc).
+ *
+ * @phpstan-type TienDo array{box: int, due_at: int|null, reps: int, lapses: int, last_rating: int|null, first_seen_at: int|null, last_seen_at: int|null, stability: float|null, difficulty: float|null}
  */
 final class GhiLuotCham
 {
@@ -50,6 +54,7 @@ final class GhiLuotCham
     private static function trongGiaoDich(User $user, array $luot): array
     {
         $tz = $user->timezone;
+        $tu = LichOn::fsrsTu();
         $now = now();
         $giay = $now->getTimestamp();
         $nowMs = (int) $now->getTimestampMs();
@@ -84,7 +89,7 @@ final class GhiLuotCham
         }
 
         if ($moi === []) {
-            return self::ketQua($user, 0, $trung, $bo, 0, 0, []);
+            return self::ketQua($user, 0, $trung, $bo, 0, 0, [], $tu);
         }
 
         // 3. Giờ chấm: không trước lúc mở phiên, không quá xa giờ máy chủ; xếp theo giờ chấm, cùng giờ thì theo mã
@@ -143,7 +148,7 @@ final class GhiLuotCham
             foreach ($cacLuot as $i) {
                 $ds[$i]['truoc'] = $tt['box'];
                 $ds[$i]['moi'] = $tt['reps'] === 0;
-                $tt = self::chamMot($tt, $ds[$i], $tz);
+                $tt = self::chamMot($tt, $ds[$i], $tz, $tu);
                 $ds[$i]['sau'] = $tt['box'];
             }
 
@@ -174,14 +179,14 @@ final class GhiLuotCham
         }
 
         foreach ($tinhLai as $theId) {
-            $tienDo[$theId] = self::tinhLaiThe($user->id, $theId, $tz, $ds, $theoThe[$theId]);
+            $tienDo[$theId] = self::tinhLaiThe($user->id, $theId, $tz, $ds, $theoThe[$theId], $tu);
         }
 
         // 6. Ghi tiến độ, cập nhật phiên, thống kê ngày, số liệu tổng, sổ xu
         DB::table('card_progress')->upsert(
             array_map(fn (int $theId) => ['user_id' => $user->id, 'card_id' => $theId, ...$tienDo[$theId]], array_keys($tienDo)),
             ['user_id', 'card_id'],
-            ['box', 'due_at', 'reps', 'lapses', 'last_rating', 'first_seen_at', 'last_seen_at'],
+            ['box', 'due_at', 'reps', 'lapses', 'last_rating', 'first_seen_at', 'last_seen_at', 'stability', 'difficulty'],
         );
 
         self::capNhatPhien($user->id, $ds);
@@ -214,18 +219,21 @@ final class GhiLuotCham
 
         self::ghiSoXu($user->id, $ds, (int) $tong->coins_balance, $giay);
 
-        return self::ketQua($user, count($ds), $trung, $bo, $xu, $quaNhanh, $tienDo);
+        return self::ketQua($user, count($ds), $trung, $bo, $xu, $quaNhanh, $tienDo, $tu);
     }
 
-    /** @return array{box: int, due_at: int|null, reps: int, lapses: int, last_rating: int|null, first_seen_at: int|null, last_seen_at: int|null} */
+    /** @return TienDo */
     private static function trong(): array
     {
-        return ['box' => 0, 'due_at' => null, 'reps' => 0, 'lapses' => 0, 'last_rating' => null, 'first_seen_at' => null, 'last_seen_at' => null];
+        return ['box' => 0, 'due_at' => null, 'reps' => 0, 'lapses' => 0, 'last_rating' => null, 'first_seen_at' => null, 'last_seen_at' => null,
+            'stability' => null, 'difficulty' => null];
     }
 
-    /** @return array{box: int, due_at: int|null, reps: int, lapses: int, last_rating: int|null, first_seen_at: int|null, last_seen_at: int|null} */
+    /** @return TienDo */
     private static function tuDong(stdClass $p): array
     {
+        [$on, $kho] = Fsrs::doc($p->stability ?? null, $p->difficulty ?? null);
+
         return [
             'box' => (int) $p->box,
             'due_at' => $p->due_at !== null ? (int) $p->due_at : null,
@@ -234,21 +242,26 @@ final class GhiLuotCham
             'last_rating' => $p->last_rating !== null ? (int) $p->last_rating : null,
             'first_seen_at' => $p->first_seen_at !== null ? (int) $p->first_seen_at : null,
             'last_seen_at' => $p->last_seen_at !== null ? (int) $p->last_seen_at : null,
+            'stability' => $on,
+            'difficulty' => $kho,
         ];
     }
 
     /**
-     * @param  array{box: int, due_at: int|null, reps: int, lapses: int, last_rating: int|null, first_seen_at: int|null, last_seen_at: int|null}  $tt
+     * @param  TienDo  $tt
      * @param  array{rating: int, giay: int}  $l
-     * @return array{box: int, due_at: int|null, reps: int, lapses: int, last_rating: int|null, first_seen_at: int|null, last_seen_at: int|null}
+     * @return TienDo
      */
-    private static function chamMot(array $tt, array $l, string $tz): array
+    private static function chamMot(array $tt, array $l, string $tz, ?int $tu): array
     {
-        $kq = LapLich::cham($tt['box'], $l['rating'], $l['giay'], $tz);
+        $fsrs = $tu !== null && $l['giay'] >= $tu;
+        $kq = $fsrs ? Fsrs::cham($tt, $l['rating'], $l['giay'], $tz) : LapLich::cham($tt['box'], $l['rating'], $l['giay'], $tz);
 
         return [
             'box' => $kq['muc'],
             'due_at' => $kq['han'],
+            'stability' => $fsrs ? $kq['stability'] : null,
+            'difficulty' => $fsrs ? $kq['difficulty'] : null,
             'reps' => min(65535, $tt['reps'] + 1),
             'lapses' => min(65535, $tt['lapses'] + ($kq['quen'] ? 1 : 0)),
             'last_rating' => $l['rating'],
@@ -262,9 +275,9 @@ final class GhiLuotCham
      *
      * @param  list<array<string, mixed>>  $ds
      * @param  list<int>  $cacLuot
-     * @return array{box: int, due_at: int|null, reps: int, lapses: int, last_rating: int|null, first_seen_at: int|null, last_seen_at: int|null}
+     * @return TienDo
      */
-    private static function tinhLaiThe(int $userId, int $theId, string $tz, array &$ds, array $cacLuot): array
+    private static function tinhLaiThe(int $userId, int $theId, string $tz, array &$ds, array $cacLuot, ?int $tu): array
     {
         $tt = self::trong();
         $cuaLo = [];
@@ -278,7 +291,7 @@ final class GhiLuotCham
 
         foreach ($nhatKy as $n) {
             $truoc = $tt['box'];
-            $tt = self::chamMot($tt, ['rating' => (int) $n->rating, 'giay' => (int) $n->reviewed_at], $tz);
+            $tt = self::chamMot($tt, ['rating' => (int) $n->rating, 'giay' => (int) $n->reviewed_at], $tz, $tu);
 
             if ((int) $n->box_before !== $truoc || (int) $n->box_after !== $tt['box']) {
                 DB::table('review_logs')->where('id', $n->id)->where('reviewed_at', $n->reviewed_at)->update(['box_before' => $truoc, 'box_after' => $tt['box']]);
@@ -476,10 +489,10 @@ final class GhiLuotCham
     /**
      * @param  list<string>  $trung
      * @param  list<string>  $bo
-     * @param  array<int, array{box: int, due_at: int|null}>  $tienDo
+     * @param  array<int, TienDo>  $tienDo
      * @return array<string, mixed>
      */
-    private static function ketQua(User $user, int $nhan, array $trung, array $bo, int $xu, int $quaNhanh, array $tienDo): array
+    private static function ketQua(User $user, int $nhan, array $trung, array $bo, int $xu, int $quaNhanh, array $tienDo, ?int $tu): array
     {
         $tz = $user->timezone;
         $now = now()->getTimestamp();
@@ -494,7 +507,10 @@ final class GhiLuotCham
             'skipped' => $bo,
             'coins' => $xu,
             'too_fast' => $quaNhanh,
-            'cards' => array_map(fn (int $id) => ['id' => $id, 'box' => $tienDo[$id]['box'], 'due_at' => $tienDo[$id]['due_at']], array_keys($tienDo)),
+            // Lịch FSRS đang bật: kèm trạng thái để app tính đúng nút chấm của lần sau (tắt thì kết quả y như trước tuần 4)
+            'cards' => array_map(fn (int $id) => ['id' => $id, 'box' => $tienDo[$id]['box'], 'due_at' => $tienDo[$id]['due_at'],
+                ...($tu !== null ? ['fsrs' => ['s' => $tienDo[$id]['stability'], 'd' => $tienDo[$id]['difficulty'], 'last' => $tienDo[$id]['last_seen_at']]] : []),
+            ], array_keys($tienDo)),
             'today' => [
                 'reviewed' => $ngay !== null ? (int) $ngay->reviews + (int) $ngay->new_cards : 0,
                 'goal' => UserSetting::cua($user)['daily_goal'],

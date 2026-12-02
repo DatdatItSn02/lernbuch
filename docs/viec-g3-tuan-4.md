@@ -133,14 +133,14 @@ Mẫu lệnh: `app/Console/Commands/DichMay.php`. Mẫu workflow: `dich-may.yml`
 
 ### Việc A (nhánh `work/dien-tap`)
 
-- [ ] **A. `docs/viec-dien-tap.md` T1 đến T8**, CI xanh, báo người dùng và hỏi đưa lên `main`. T9 sau khi đã ở `main`.
+- [x] **A. `docs/viec-dien-tap.md` T1 đến T8**, CI xanh, báo người dùng và hỏi đưa lên `main`. T9 sau khi đã ở `main`.
 
 ### Đợt 1 (nhánh `work/g3-tuan4`): luật và máy chủ
 
-- [ ] **T1. `Fsrs.php`** (1.3) và `tests/Unit/FsrsTest.php` chạy hết `fsrs.json`.
-- [ ] **T2. `lib/fsrs.ts`, `chamThe`, `xemTruoc`** (1.7 phần tính) và `fsrs.test.ts` chạy hết `fsrs.json`. Chạy được ở máy này: làm T2 trước khi đẩy T1 để bắt lỗi chép công thức sớm.
-- [ ] **T3. `LichOn`, `GhiLuotCham`** (1.4, 1.5).
-- [ ] **T4. `theChoPhien`** (1.6).
+- [x] **T1. `Fsrs.php`** (1.3) và `tests/Unit/FsrsTest.php` chạy hết `fsrs.json`.
+- [x] **T2. `lib/fsrs.ts`, `chamThe`, `xemTruoc`** (1.7 phần tính) và `fsrs.test.ts` chạy hết `fsrs.json`. Chạy được ở máy này: làm T2 trước khi đẩy T1 để bắt lỗi chép công thức sớm.
+- [x] **T3. `LichOn`, `GhiLuotCham`** (1.4, 1.5).
+- [x] **T4. `theChoPhien`** (1.6).
 - [ ] **Đẩy đợt 1.**
 
 ### Đợt 2: app, lệnh, quản trị

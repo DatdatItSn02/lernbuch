@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import bangFsrs from '../../../../tests/chung/fsrs.json';
 import bang from '../../../../tests/chung/lap-lich.json';
-import { cham, dauNgay, dauNgayMai, formatInterval, gioDiaPhuong, grade, mucMoi, soNgay } from './srs';
+import { cham, chamThe, dauNgay, dauNgayMai, formatInterval, gioDiaPhuong, grade, mucMoi, soNgay, xemTruoc, type TheCham } from './srs';
 
 // Mục tự kiểm 3: cùng bảng ca thử với Pest (tests/Unit/LapLichTest.php), nên máy chủ và app luôn tính như nhau.
 
@@ -64,5 +65,52 @@ describe('nút chấm', () => {
         expect(formatInterval(10 / 1440)).toBe('10 phút');
         expect(formatInterval(1)).toBe('1 ngày');
         expect(formatInterval(30)).toBe('30 ngày');
+    });
+});
+
+describe('FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json)', () => {
+    it.each(bangFsrs.dong.map((x) => [x.ten, x] as const))('%s', (_ten, x) => {
+        let the: TheCham = {
+            box: x.dau.box,
+            lapses: x.dau.lapses,
+            fsrs: { s: x.dau.s, d: x.dau.d, last: x.dau.last === null ? null : giay(x.dau.last) },
+        };
+        for (const l of x.luot) {
+            const luc = giay(l.luc);
+            expect(gioDiaPhuong(luc, x.mui_gio)).toBe(l.luc_dia_phuong);
+            const kq = chamThe(the, l.cham, luc, x.mui_gio);
+            expect([kq.muc, kq.soNgay, gioDiaPhuong(kq.han, x.mui_gio), kq.quen, kq.fsrs?.s, kq.fsrs?.d]).toEqual([
+                l.muc,
+                l.so_ngay,
+                l.han,
+                l.quen,
+                l.s,
+                l.d,
+            ]);
+            the = { box: kq.muc, lapses: (the.lapses ?? 0) + (kq.quen ? 1 : 0), fsrs: kq.fsrs };
+        }
+    });
+
+    it('thẻ không có khoá fsrs: chamThe y như cham() của 6 mức', () => {
+        for (const ca of bang.ca) {
+            const luc = giay(ca.luc);
+            const kq = chamThe({ box: ca.muc }, ca.cham, luc, ca.mui_gio);
+            expect(kq).toEqual({ ...cham(ca.muc, ca.cham, luc, ca.mui_gio), soNgay: ca.so_ngay });
+            expect(kq.fsrs).toBeUndefined();
+        }
+    });
+
+    it('xemTruoc: chữ trên nút của thẻ mới là 10 phút, 1, 2, 8 ngày; thẻ không có fsrs như grade()', () => {
+        const luc = giay('2026-12-07T02:00:00Z');
+        const moi: TheCham = { box: 0, fsrs: { s: null, d: null, last: null } };
+        expect(['quen', 'kho', 'tot', 'de'].map((g) => formatInterval(xemTruoc(moi, g as 'tot', luc, 'Asia/Ho_Chi_Minh').intervalDays))).toEqual([
+            formatInterval(10 / 1440),
+            formatInterval(1),
+            formatInterval(2),
+            formatInterval(8),
+        ]);
+        expect(xemTruoc({ box: 3 }, 'tot', luc, 'Asia/Ho_Chi_Minh')).toEqual(grade(3, 'tot'));
+        expect(() => xemTruoc(moi, 'sai' as 'tot', luc, 'UTC')).toThrow(RangeError);
+        expect(() => chamThe({ box: 6, fsrs: { s: 1, d: 5, last: null } }, 2, luc, 'UTC')).toThrow(RangeError);
     });
 });

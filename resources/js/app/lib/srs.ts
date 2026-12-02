@@ -1,4 +1,5 @@
 import { so, t } from '../i18n';
+import { buoc, khoangNgay, muc as mucFsrs, tuMuc } from './fsrs';
 // Lặp lại ngắt quãng 6 mức, theo luật của Lernbuch (srs.py). Máy chủ tính thật (app/Support/Hoc/LapLich.php);
 // bản này tính y hệt để hiện hạn trên nút chấm và chạy khi mất mạng. tests/chung/lap-lich.json là bảng ca thử chung.
 // - Khoảng ôn theo mức mới: 1 → 1 ngày, 2 → 3, 3 → 7, 4 → 14, 5 → 30.
@@ -74,6 +75,45 @@ export function grade(level: number, g: Grade): GradeResult {
     if (c === undefined) throw new RangeError(`Cách chấm không hợp lệ: ${String(g)}`);
     const ngay = soNgay(level, c);
     return { level: mucMoi(level, c), intervalDays: ngay ?? RELEARN_MINUTES / 1440, lapsed: c === 0 && level >= 1 };
+}
+
+// ---------- FSRS-6 (G3 tuần 4): thẻ có khoá fsrs thì tính theo FSRS, không có thì theo 6 mức như trên ----------
+
+/** Trạng thái FSRS máy chủ gửi kèm thẻ khi lịch ôn FSRS đang bật: S, D (null là thẻ mới) và giờ chấm cuối (Unix, giây). */
+export type Fsrs = { s: number | null; d: number | null; last: number | null };
+export type TheCham = { box: number; lapses?: number; fsrs?: Fsrs };
+export type KetQuaCham = { muc: number; han: number; quen: boolean; soNgay: number | null; fsrs?: Fsrs };
+
+/** Số ngày lịch (theo múi giờ người học) từ lượt chấm trước tới lúc này; chưa có lượt trước thì 0. */
+export function ngayDaQua(truoc: number | null, luc: number, muiGio: string): number {
+    if (truoc === null) return 0;
+    return Math.max(0, Math.round((dauNgay(luc, muiGio) - dauNgay(truoc, muiGio)) / 86400));
+}
+
+/** Chấm một thẻ: theo FSRS nếu thẻ có khoá fsrs, không thì theo 6 mức (`cham`). Giống Fsrs::cham của máy chủ. */
+export function chamThe(the: TheCham, soCham: number, luc: number, muiGio: string): KetQuaCham {
+    if (!the.fsrs) {
+        const kq = cham(the.box, soCham, luc, muiGio);
+        return { ...kq, soNgay: soNgay(the.box, soCham) };
+    }
+    if (!Number.isInteger(the.box) || the.box < 0 || the.box > MAX_LEVEL) throw new RangeError(`Mức không hợp lệ: ${the.box}`);
+    let s = the.fsrs.s;
+    let d = the.fsrs.d;
+    if (the.box === 0) s = d = null;
+    else if (s === null || d === null) [s, d] = tuMuc(the.box, the.lapses ?? 0);
+    const t = the.box > 0 ? ngayDaQua(the.fsrs.last, luc, muiGio) : 0;
+    const [s2, d2] = buoc(s, d, t, soCham);
+    const n = khoangNgay(s2);
+    const han = soCham === 0 ? luc + HOC_LAI_GIAY : dauNgay(dauNgay(luc, muiGio) + n * 86400 + 43200, muiGio);
+    return { muc: mucFsrs(s2), han, quen: soCham === 0 && the.box >= 1, soNgay: soCham === 0 ? null : n, fsrs: { s: s2, d: d2, last: luc } };
+}
+
+/** Xem trước một nút chấm (chữ trên nút, mức sau khi chấm), theo đúng lịch của thẻ. */
+export function xemTruoc(the: TheCham, g: Grade, luc: number, muiGio: string): GradeResult {
+    const c = (SO_CHAM as Record<string, SoCham | undefined>)[g];
+    if (c === undefined) throw new RangeError(`Cách chấm không hợp lệ: ${String(g)}`);
+    const kq = chamThe(the, c, luc, muiGio);
+    return { level: kq.muc, intervalDays: kq.soNgay ?? RELEARN_MINUTES / 1440, lapsed: kq.quen };
 }
 
 /** Hạn ôn ghi ngắn trên nút chấm: "10 phút", "1 ngày", "30 ngày". */

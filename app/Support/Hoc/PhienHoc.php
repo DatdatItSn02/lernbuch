@@ -338,6 +338,29 @@ final class PhienHoc
     }
 
     /**
+     * Trạng thái FSRS gửi cho app (chỉ khi lịch FSRS đang bật): thẻ mới thì S, D null; thẻ đã học chưa có S, D thì gửi giá trị
+     * đổi từ mức (Fsrs::tuMuc), để app không phải biết luật đổi.
+     *
+     * @return array{s: float|null, d: float|null, last: int|null}
+     */
+    private static function trangThaiFsrs(?stdClass $p): array
+    {
+        $box = $p !== null ? (int) $p->box : 0;
+
+        if ($p === null || $box === 0) {
+            return ['s' => null, 'd' => null, 'last' => null];
+        }
+
+        [$s, $d] = Fsrs::doc($p->stability, $p->difficulty);
+
+        if ($s === null || $d === null) {
+            [$s, $d] = Fsrs::tuMuc($box, (int) $p->lapses);
+        }
+
+        return ['s' => $s, 'd' => $d, 'last' => $p->last_seen_at !== null ? (int) $p->last_seen_at : null];
+    }
+
+    /**
      * Thẻ của phiên theo đúng thứ tự: tóm tắt, câu ví dụ chính, chủ đề, mức hiện tại; chế độ cần chọn đáp án thì kèm đáp án nhiễu.
      *
      * @param  list<int>  $ids
@@ -353,7 +376,9 @@ final class PhienHoc
         $nhieu = in_array($cheDo, self::CHE_DO_CO_NHIEU, true) ? self::dapAnNhieu($user, $dong->values()->all()) : null;
         $tomTat = collect(NoiDung::tomTat($dong->values(), $user))->keyBy('id');
         $viDu = DB::table('card_examples')->whereIn('card_id', $ids)->where('sort', 0)->get(['card_id', 'sentence', 'translations'])->keyBy('card_id');
-        $tienDo = DB::table('card_progress')->where('user_id', $user->id)->whereIn('card_id', $ids)->get(['card_id', 'box', 'due_at'])->keyBy('card_id');
+        $tienDo = DB::table('card_progress')->where('user_id', $user->id)->whereIn('card_id', $ids)
+            ->get(['card_id', 'box', 'due_at', 'lapses', 'last_seen_at', 'stability', 'difficulty'])->keyBy('card_id');
+        $fsrs = LichOn::fsrsTu() !== null;
         $chuDe = NoiDung::cacChuDe()->whereIn('id', $dong->pluck('topic_id')->filter()->unique()->values()->all())->get()->keyBy('id');
         $ra = [];
 
@@ -371,6 +396,7 @@ final class PhienHoc
                 'topic' => $t !== null ? NoiDung::tenGon($t) : null,
                 'box' => $p !== null ? (int) $p->box : 0,
                 'due_at' => $p !== null && $p->due_at !== null ? (int) $p->due_at : null,
+                ...($fsrs ? ['fsrs' => self::trangThaiFsrs($p)] : []),
                 ...($nhieu !== null ? ['options' => $nhieu[$id] ?? []] : []),
             ];
         }
