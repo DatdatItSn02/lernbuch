@@ -170,6 +170,81 @@
     color-scheme: dark;
 }
 
+/* Tương phản cao (G3 tuần 5, Cài đặt → Trợ năng): chữ trên nền từ 7:1, viền và biểu tượng từ 4,5:1 (palette_check.py kiểm).
+   Khối bản sáng phải đứng trước khối bản tối: palette_check tìm khối theo lần gặp đầu tiên. */
+[data-contrast="high"] {
+    --color-paper: oklch(100% 0 0);
+    --color-sunken: oklch(96% 0.01 278);
+    --color-line: oklch(52% 0.04 280);
+    --color-line-strong: oklch(38% 0.05 280);
+    --color-ink: oklch(14% 0.03 285);
+    --color-ink-2: oklch(30% 0.04 282);
+    --color-ink-3: oklch(40% 0.035 282);
+    --color-tim: oklch(33% 0.17 285);
+    --color-tim-strong: oklch(26% 0.14 285);
+    --color-tim-tint: oklch(95.5% 0.02 285);
+    --color-pen: oklch(41% 0.165 27);
+    --color-box: oklch(24% 0.09 285);
+    --color-on-box: oklch(99% 0.004 285);
+    --color-box-pen: oklch(40% 0.165 27);
+    --color-danger: oklch(40% 0.16 25);
+    --color-warning-ink: oklch(36% 0.08 70);
+    --color-info: oklch(38% 0.11 250);
+    --color-focus: oklch(40% 0.13 255);
+    --color-der: oklch(36% 0.12 255);
+    --color-die: oklch(37% 0.155 350);
+    --color-das: oklch(36% 0.075 165);
+    --color-plural: oklch(37% 0.085 60);
+    --color-level-3: oklch(70% 0.1 285);
+    --color-level-4: oklch(42% 0.15 285);
+    --color-level-5: oklch(30% 0.14 286);
+    --color-on-level-0: oklch(14% 0.03 285);
+    --color-on-level-1: oklch(14% 0.03 285);
+    --color-on-level-2: oklch(14% 0.03 285);
+    --color-on-level-3: oklch(14% 0.03 285);
+}
+
+[data-theme="dark"][data-contrast="high"] {
+    --color-paper: oklch(11% 0.015 280);
+    --color-sheet: oklch(15% 0.02 280);
+    --color-sunken: oklch(8% 0.012 280);
+    --color-line: oklch(60% 0.03 280);
+    --color-line-strong: oklch(74% 0.03 280);
+    --color-ink: oklch(98.5% 0.004 280);
+    --color-ink-2: oklch(90% 0.012 280);
+    --color-ink-3: oklch(82% 0.015 280);
+    --color-tim: oklch(86% 0.07 285);
+    --color-tim-strong: oklch(91% 0.045 285);
+    --color-tim-tint: oklch(26% 0.06 285);
+    --color-on-tim: oklch(13% 0.03 285);
+    --color-pen: oklch(82% 0.1 27);
+    --color-pen-tint: oklch(24% 0.05 27);
+    --color-box: oklch(7% 0.02 282);
+    --color-on-box: oklch(97% 0.008 285);
+    --color-box-pen: oklch(40% 0.165 27);
+    --color-danger: oklch(83% 0.09 25);
+    --color-danger-tint: oklch(24% 0.05 25);
+    --color-warning-ink: oklch(90% 0.09 85);
+    --color-info: oklch(85% 0.075 250);
+    --color-focus: oklch(85% 0.075 255);
+    --color-der: oklch(86% 0.07 255);
+    --color-die: oklch(86% 0.08 350);
+    --color-das: oklch(87% 0.08 165);
+    --color-plural: oklch(88% 0.08 70);
+    --color-level-0: oklch(26% 0.02 280);
+    --color-level-1: oklch(33% 0.045 283);
+    --color-level-2: oklch(40% 0.07 284);
+    --color-level-3: oklch(76% 0.09 285);
+    --color-level-4: oklch(84% 0.07 285);
+    --color-level-5: oklch(92% 0.04 286);
+    --color-on-level-0: oklch(98.5% 0.004 280);
+    --color-on-level-1: oklch(98.5% 0.004 280);
+    --color-on-level-2: oklch(98.5% 0.004 280);
+    --color-on-level-3: oklch(12% 0.03 285);
+    --color-on-level-4: oklch(12% 0.03 285);
+    --color-on-level-5: oklch(12% 0.03 285);
+}
+
 [data-season="spring"] { --season: oklch(82% 0.08 350); }
 [data-season="summer"] { --season: oklch(86% 0.13 95); }
 [data-season="autumn"] { --season: oklch(70% 0.14 55); }

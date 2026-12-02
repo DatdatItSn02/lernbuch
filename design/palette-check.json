@@ -839,5 +839,845 @@
    }
   ]
  },
+ "light-hc": {
+  "hex": {
+   "paper": "#ffffff",
+   "sheet": "#ffffff",
+   "sunken": "#f0f1f9",
+   "line": "#646780",
+   "line-strong": "#3d3f5d",
+   "ink": "#080715",
+   "ink-2": "#2a2b42",
+   "ink-3": "#44465a",
+   "tim": "#341486",
+   "tim-strong": "#230863",
+   "tim-tint": "#eeeffe",
+   "on-tim": "#fdfdff",
+   "pen": "#8f030d",
+   "pen-tint": "#fdebe9",
+   "box": "#1d1547",
+   "on-box": "#fbfbfe",
+   "box-pen": "#8b0009",
+   "danger": "#8a0314",
+   "danger-tint": "#feebe9",
+   "warning": "#e6ac3d",
+   "warning-ink": "#573400",
+   "info": "#00447a",
+   "focus": "#02468b",
+   "der": "#003b7a",
+   "die": "#75004b",
+   "das": "#014933",
+   "plural": "#5f3302",
+   "level-0": "#e4e5f0",
+   "level-1": "#ccceee",
+   "level-2": "#adaee6",
+   "level-3": "#9896da",
+   "level-4": "#483a9a",
+   "level-5": "#2d176f",
+   "on-level-0": "#080715",
+   "on-level-1": "#080715",
+   "on-level-2": "#080715",
+   "on-level-3": "#080715",
+   "on-level-4": "#fdfdff",
+   "on-level-5": "#fdfdff",
+   "spring": "#edafcb",
+   "summer": "#ecd065",
+   "autumn": "#e0843e",
+   "winter": "#acd1e7"
+  },
+  "oklch": {
+   "paper": "oklch(100% 0 0)",
+   "sheet": "oklch(100% 0 0)",
+   "sunken": "oklch(96% 0.01 278)",
+   "line": "oklch(52% 0.04 280)",
+   "line-strong": "oklch(38% 0.05 280)",
+   "ink": "oklch(14% 0.03 285)",
+   "ink-2": "oklch(30% 0.04 282)",
+   "ink-3": "oklch(40% 0.035 282)",
+   "tim": "oklch(33% 0.17 285)",
+   "tim-strong": "oklch(26% 0.14 285)",
+   "tim-tint": "oklch(95.5% 0.02 285)",
+   "on-tim": "oklch(99.5% 0.002 285)",
+   "pen": "oklch(41% 0.165 27)",
+   "pen-tint": "oklch(95.5% 0.02 27)",
+   "box": "oklch(24% 0.09 285)",
+   "on-box": "oklch(99% 0.004 285)",
+   "box-pen": "oklch(40% 0.165 27)",
+   "danger": "oklch(40% 0.16 25)",
+   "danger-tint": "oklch(95.5% 0.02 25)",
+   "warning": "oklch(78% 0.14 80)",
+   "warning-ink": "oklch(36% 0.08 70)",
+   "info": "oklch(38% 0.11 250)",
+   "focus": "oklch(40% 0.13 255)",
+   "der": "oklch(36% 0.12 255)",
+   "die": "oklch(37% 0.155 350)",
+   "das": "oklch(36% 0.075 165)",
+   "plural": "oklch(37% 0.085 60)",
+   "level-0": "oklch(92.5% 0.014 280)",
+   "level-1": "oklch(86% 0.045 283)",
+   "level-2": "oklch(77% 0.08 284)",
+   "level-3": "oklch(70% 0.1 285)",
+   "level-4": "oklch(42% 0.15 285)",
+   "level-5": "oklch(30% 0.14 286)",
+   "on-level-0": "oklch(14% 0.03 285)",
+   "on-level-1": "oklch(14% 0.03 285)",
+   "on-level-2": "oklch(14% 0.03 285)",
+   "on-level-3": "oklch(14% 0.03 285)",
+   "on-level-4": "oklch(99.5% 0.002 285)",
+   "on-level-5": "oklch(99.5% 0.002 285)",
+   "spring": "oklch(82% 0.08 350)",
+   "summer": "oklch(86% 0.13 95)",
+   "autumn": "oklch(70% 0.14 55)",
+   "winter": "oklch(84% 0.05 235)"
+  },
+  "out_of_gamut": [],
+  "pairs": [
+   {
+    "fg": "ink",
+    "bg": "paper",
+    "ratio": 19.95,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "sheet",
+    "ratio": 19.95,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink-2",
+    "bg": "sheet",
+    "ratio": 13.74,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink-2",
+    "bg": "sunken",
+    "ratio": 12.22,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink-2",
+    "bg": "paper",
+    "ratio": 13.74,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink-3",
+    "bg": "sheet",
+    "ratio": 9.28,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "on-tim",
+    "bg": "tim",
+    "ratio": 12.98,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "on-tim",
+    "bg": "tim-strong",
+    "ratio": 16.09,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "tim",
+    "bg": "sheet",
+    "ratio": 13.17,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "tim-tint",
+    "ratio": 17.45,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "danger",
+    "bg": "sheet",
+    "ratio": 10.0,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "danger-tint",
+    "ratio": 17.39,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "warning-ink",
+    "bg": "sheet",
+    "ratio": 11.04,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "info",
+    "bg": "sheet",
+    "ratio": 10.01,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "focus",
+    "bg": "sheet",
+    "ratio": 9.32,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "focus",
+    "bg": "paper",
+    "ratio": 9.32,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "line-strong",
+    "bg": "sheet",
+    "ratio": 10.12,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "der",
+    "bg": "sheet",
+    "ratio": 10.97,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "die",
+    "bg": "sheet",
+    "ratio": 11.32,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "das",
+    "bg": "sheet",
+    "ratio": 10.47,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "plural",
+    "bg": "sheet",
+    "ratio": 10.7,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "level-5",
+    "bg": "sheet",
+    "ratio": 14.38,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "level-4",
+    "bg": "sheet",
+    "ratio": 8.97,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "pen",
+    "bg": "sheet",
+    "ratio": 9.61,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "pen",
+    "bg": "paper",
+    "ratio": 9.61,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "pen",
+    "bg": "pen-tint",
+    "ratio": 8.37,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "pen",
+    "bg": "tim-tint",
+    "ratio": 8.41,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "on-box",
+    "bg": "box",
+    "ratio": 16.34,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "box-pen",
+    "bg": "on-box",
+    "ratio": 9.67,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "on-level-0",
+    "bg": "level-0",
+    "ratio": 15.97,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "on-level-1",
+    "bg": "level-1",
+    "ratio": 12.95,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "on-level-2",
+    "bg": "level-2",
+    "ratio": 9.48,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "on-level-3",
+    "bg": "level-3",
+    "ratio": 7.3,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "on-level-4",
+    "bg": "level-4",
+    "ratio": 8.84,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "on-level-5",
+    "bg": "level-5",
+    "ratio": 14.18,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "tim",
+    "bg": "paper",
+    "ratio": 13.17,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "danger",
+    "bg": "paper",
+    "ratio": 10.0,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "warning-ink",
+    "bg": "paper",
+    "ratio": 11.04,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "der",
+    "bg": "paper",
+    "ratio": 10.97,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "die",
+    "bg": "paper",
+    "ratio": 11.32,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "das",
+    "bg": "paper",
+    "ratio": 10.47,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "plural",
+    "bg": "paper",
+    "ratio": 10.7,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "danger",
+    "bg": "danger-tint",
+    "ratio": 8.71,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "tim",
+    "bg": "tim-tint",
+    "ratio": 11.52,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "warning-ink",
+    "bg": "sunken",
+    "ratio": 9.82,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "tim",
+    "bg": "sunken",
+    "ratio": 11.71,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "ink-3",
+    "bg": "paper",
+    "ratio": 9.28,
+    "need": 4.5,
+    "ok": true
+   }
+  ]
+ },
+ "dark-hc": {
+  "hex": {
+   "paper": "#040409",
+   "sheet": "#090a13",
+   "sunken": "#010204",
+   "line": "#7c7f92",
+   "line-strong": "#a7a9be",
+   "ink": "#f9fafd",
+   "ink-2": "#dcdde6",
+   "ink-3": "#c2c3ce",
+   "tim": "#cbcbfe",
+   "tim-strong": "#dddeff",
+   "tim-tint": "#211f40",
+   "on-tim": "#060613",
+   "pen": "#feaba1",
+   "pen-tint": "#331512",
+   "box": "#010104",
+   "on-box": "#f4f4fa",
+   "box-pen": "#8b0009",
+   "danger": "#fdb1aa",
+   "danger-tint": "#331513",
+   "warning": "#e9b452",
+   "warning-ink": "#fada99",
+   "info": "#a9d2fe",
+   "focus": "#add1ff",
+   "der": "#b3d4ff",
+   "die": "#fabcd8",
+   "das": "#a2e6c7",
+   "plural": "#facf9e",
+   "level-0": "#22232e",
+   "level-1": "#32324c",
+   "level-2": "#43426c",
+   "level-3": "#aba9e8",
+   "level-4": "#c5c5f7",
+   "level-5": "#e2e1ff",
+   "on-level-0": "#f9fafd",
+   "on-level-1": "#f9fafd",
+   "on-level-2": "#f9fafd",
+   "on-level-3": "#050410",
+   "on-level-4": "#050410",
+   "on-level-5": "#050410"
+  },
+  "oklch": {
+   "paper": "oklch(11% 0.015 280)",
+   "sheet": "oklch(15% 0.02 280)",
+   "sunken": "oklch(8% 0.012 280)",
+   "line": "oklch(60% 0.03 280)",
+   "line-strong": "oklch(74% 0.03 280)",
+   "ink": "oklch(98.5% 0.004 280)",
+   "ink-2": "oklch(90% 0.012 280)",
+   "ink-3": "oklch(82% 0.015 280)",
+   "tim": "oklch(86% 0.07 285)",
+   "tim-strong": "oklch(91% 0.045 285)",
+   "tim-tint": "oklch(26% 0.06 285)",
+   "on-tim": "oklch(13% 0.03 285)",
+   "pen": "oklch(82% 0.1 27)",
+   "pen-tint": "oklch(24% 0.05 27)",
+   "box": "oklch(7% 0.02 282)",
+   "on-box": "oklch(97% 0.008 285)",
+   "box-pen": "oklch(40% 0.165 27)",
+   "danger": "oklch(83% 0.09 25)",
+   "danger-tint": "oklch(24% 0.05 25)",
+   "warning": "oklch(80% 0.13 80)",
+   "warning-ink": "oklch(90% 0.09 85)",
+   "info": "oklch(85% 0.075 250)",
+   "focus": "oklch(85% 0.075 255)",
+   "der": "oklch(86% 0.07 255)",
+   "die": "oklch(86% 0.08 350)",
+   "das": "oklch(87% 0.08 165)",
+   "plural": "oklch(88% 0.08 70)",
+   "level-0": "oklch(26% 0.02 280)",
+   "level-1": "oklch(33% 0.045 283)",
+   "level-2": "oklch(40% 0.07 284)",
+   "level-3": "oklch(76% 0.09 285)",
+   "level-4": "oklch(84% 0.07 285)",
+   "level-5": "oklch(92% 0.04 286)",
+   "on-level-0": "oklch(98.5% 0.004 280)",
+   "on-level-1": "oklch(98.5% 0.004 280)",
+   "on-level-2": "oklch(98.5% 0.004 280)",
+   "on-level-3": "oklch(12% 0.03 285)",
+   "on-level-4": "oklch(12% 0.03 285)",
+   "on-level-5": "oklch(12% 0.03 285)"
+  },
+  "out_of_gamut": [],
+  "pairs": [
+   {
+    "fg": "ink",
+    "bg": "paper",
+    "ratio": 19.59,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "sheet",
+    "ratio": 18.86,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink-2",
+    "bg": "sheet",
+    "ratio": 14.59,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink-2",
+    "bg": "sunken",
+    "ratio": 15.4,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink-2",
+    "bg": "paper",
+    "ratio": 15.16,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink-3",
+    "bg": "sheet",
+    "ratio": 11.26,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "on-tim",
+    "bg": "tim",
+    "ratio": 13.01,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "on-tim",
+    "bg": "tim-strong",
+    "ratio": 15.32,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "tim",
+    "bg": "sheet",
+    "ratio": 12.71,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "tim-tint",
+    "ratio": 15.07,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "danger",
+    "bg": "sheet",
+    "ratio": 11.27,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "danger-tint",
+    "ratio": 16.0,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "warning-ink",
+    "bg": "sheet",
+    "ratio": 14.57,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "info",
+    "bg": "sheet",
+    "ratio": 12.53,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "focus",
+    "bg": "sheet",
+    "ratio": 12.49,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "focus",
+    "bg": "paper",
+    "ratio": 12.98,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "line-strong",
+    "bg": "sheet",
+    "ratio": 8.5,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "der",
+    "bg": "sheet",
+    "ratio": 12.9,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "die",
+    "bg": "sheet",
+    "ratio": 12.45,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "das",
+    "bg": "sheet",
+    "ratio": 13.72,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "plural",
+    "bg": "sheet",
+    "ratio": 13.58,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "level-5",
+    "bg": "sheet",
+    "ratio": 15.45,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "level-4",
+    "bg": "sheet",
+    "ratio": 11.91,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "pen",
+    "bg": "sheet",
+    "ratio": 10.86,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "pen",
+    "bg": "paper",
+    "ratio": 11.29,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "pen",
+    "bg": "pen-tint",
+    "ratio": 9.21,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "pen",
+    "bg": "tim-tint",
+    "ratio": 8.68,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "on-box",
+    "bg": "box",
+    "ratio": 19.11,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "box-pen",
+    "bg": "on-box",
+    "ratio": 9.12,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "on-level-0",
+    "bg": "level-0",
+    "ratio": 14.92,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "on-level-1",
+    "bg": "level-1",
+    "ratio": 11.81,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "on-level-2",
+    "bg": "level-2",
+    "ratio": 8.99,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "on-level-3",
+    "bg": "level-3",
+    "ratio": 9.29,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "on-level-4",
+    "bg": "level-4",
+    "ratio": 12.29,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "on-level-5",
+    "bg": "level-5",
+    "ratio": 15.95,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "tim",
+    "bg": "paper",
+    "ratio": 13.21,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "danger",
+    "bg": "paper",
+    "ratio": 11.71,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "warning-ink",
+    "bg": "paper",
+    "ratio": 15.14,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "der",
+    "bg": "paper",
+    "ratio": 13.41,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "die",
+    "bg": "paper",
+    "ratio": 12.93,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "das",
+    "bg": "paper",
+    "ratio": 14.26,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "plural",
+    "bg": "paper",
+    "ratio": 14.11,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "danger",
+    "bg": "danger-tint",
+    "ratio": 9.56,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "tim",
+    "bg": "tim-tint",
+    "ratio": 10.16,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "warning-ink",
+    "bg": "sunken",
+    "ratio": 15.38,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "tim",
+    "bg": "sunken",
+    "ratio": 13.42,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "ink-3",
+    "bg": "paper",
+    "ratio": 11.7,
+    "need": 4.5,
+    "ok": true
+   }
+  ]
+ },
  "failures": []
 }

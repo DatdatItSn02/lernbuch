@@ -28,6 +28,31 @@ class PaletteCheckTest(unittest.TestCase):
         self.assertEqual(report["light"]["hex"]["tim"], "#442e9d")
         self.assertEqual(len(report["light"]["pairs"]), len(palette_check.PAIRS))
 
+    def test_bang_tuong_phan_cao_dat_muc_7_va_4_5(self):
+        report = palette_check.check(TOKENS)
+        for theme in ("light-hc", "dark-hc"):
+            pairs = report[theme]["pairs"]
+            self.assertEqual(len(pairs), len(palette_check.PAIRS))
+            self.assertTrue(all(p["need"] in (7.0, 4.5) and p["ok"] for p in pairs), theme)
+            self.assertEqual(report[theme]["out_of_gamut"], [])
+        # Màu không ghi đè thì lấy của bảng thường; màu ghi đè thì khác bảng thường
+        self.assertEqual(report["light-hc"]["hex"]["sheet"], report["light"]["hex"]["sheet"])
+        self.assertNotEqual(report["light-hc"]["hex"]["ink-2"], report["light"]["hex"]["ink-2"])
+        self.assertNotEqual(report["dark-hc"]["hex"]["ink-2"], report["dark"]["hex"]["ink-2"])
+
+    def test_tuong_phan_cao_lam_nhat_chu_phu_thi_bao_loi_o_bang_do(self):
+        bad = TOKENS.replace("--color-ink-2: oklch(30% 0.04 282);", "--color-ink-2: oklch(45% 0.04 282);", 1)
+        self.assertNotEqual(bad, TOKENS)
+        failures = palette_check.check(bad)["failures"]
+        self.assertTrue(failures)
+        self.assertTrue(all(f.startswith("light-hc: ink-2 trên") for f in failures), failures)
+
+    def test_chua_co_khoi_tuong_phan_cao_thi_chi_kiem_hai_bang_thuong(self):
+        cu = TOKENS[:TOKENS.index("/* Tương phản cao")] + TOKENS[TOKENS.index('[data-season="spring"]'):]
+        report = palette_check.check(cu)
+        self.assertNotIn("light-hc", report)
+        self.assertEqual(report["failures"], [])
+
     def test_co_y_lam_nhat_chu_phu_thi_bao_loi_dung_cap(self):
         bad = TOKENS.replace("--color-ink-2: oklch(45% 0.04 282);", "--color-ink-2: oklch(75% 0.04 282);", 1)
         self.assertNotEqual(bad, TOKENS)

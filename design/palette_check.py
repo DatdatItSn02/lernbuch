@@ -1,6 +1,7 @@
 """Kiểm bảng màu trong design/tokens.css: đổi OKLCH sang sRGB, kiểm gamut, tính tương phản WCAG 2.
 
-Đọc thẳng tokens.css (khối @theme cho bản sáng, [data-theme="dark"] cho bản tối, [data-season=…] cho màu mùa),
+Đọc thẳng tokens.css (khối @theme cho bản sáng, [data-theme="dark"] cho bản tối, [data-season=…] cho màu mùa,
+hai khối [data-contrast="high"] cho bảng tương phản cao: kiểm ở mức 7:1 cho chữ và 4,5:1 cho viền, biểu tượng),
 nên bảng màu và phép kiểm không lệch nhau. Ghi kết quả ra design/palette-check.json; có cặp không đạt thì thoát mã 1.
 
 Chạy: python design/palette_check.py [--tokens đường/dẫn/tokens.css] [--out đường/dẫn/kết-quả.json]
@@ -57,6 +58,25 @@ def parse_tokens(css: str):
     return light, dark, seasons
 
 
+HC_LIGHT, HC_DARK = '[data-contrast="high"]', '[data-theme="dark"][data-contrast="high"]'
+
+
+def parse_high_contrast(css: str):
+    """Bảng màu tương phản cao (sáng, tối): bảng thường đè bằng hai khối [data-contrast="high"]; chưa có khối thì None."""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    if HC_LIGHT not in css or HC_DARK not in css:
+        return None
+    light, dark, seasons = parse_tokens(css)
+    def colors(header):
+        return {m[0]: (float(m[1]) / 100, float(m[2]), float(m[3])) for m in OKLCH.findall(block(css, header))}
+    return {**light, **seasons, **colors(HC_LIGHT)}, {**dark, **colors(HC_DARK)}
+
+
+def need_high(need: float) -> float:
+    """Mức của bảng tương phản cao: chữ 4.5 → 7 (WCAG AAA), chữ lớn, viền, biểu tượng 3 → 4.5."""
+    return 7.0 if need >= 4.5 else 4.5
+
+
 def oklch_to_linear_srgb(L, C, h):
     a, b = C * math.cos(math.radians(h)), C * math.sin(math.radians(h))
     l_ = L + 0.3963377774 * a + 0.2158037573 * b
@@ -88,7 +108,11 @@ def contrast(a, b):
 def check(css: str):
     light, dark, seasons = parse_tokens(css)
     report, bad = {}, []
-    for theme, pal in (("light", {**light, **seasons}), ("dark", dark)):
+    themes = [("light", {**light, **seasons}, False), ("dark", dark, False)]
+    hc = parse_high_contrast(css)
+    if hc:
+        themes += [("light-hc", hc[0], True), ("dark-hc", hc[1], True)]
+    for theme, pal, cao in themes:
         lin = {k: oklch_to_linear_srgb(*v) for k, v in pal.items()}
         out_gamut = sorted(k for k, v in lin.items() if any(x < -0.001 or x > 1.001 for x in v))
         pairs = []
@@ -96,6 +120,7 @@ def check(css: str):
             if fg not in lin or bg not in lin:
                 bad.append(f"{theme}: thiếu màu {fg if fg not in lin else bg} trong tokens.css")
                 continue
+            need = need_high(need) if cao else need
             r = contrast(lin[fg], lin[bg])
             pairs.append({"fg": fg, "bg": bg, "ratio": round(r, 2), "need": need, "ok": r >= need})
             if r < need:
@@ -122,6 +147,10 @@ def main(argv=None):
     total = sum(len(report[t]["pairs"]) for t in ("light", "dark"))
     passed = sum(p["ok"] for t in ("light", "dark") for p in report[t]["pairs"])
     print(f"Tương phản: {passed}/{total} cặp đạt WCAG 2 AA (sáng và tối)")
+    if "light-hc" in report:
+        total = sum(len(report[t]["pairs"]) for t in ("light-hc", "dark-hc"))
+        passed = sum(p["ok"] for t in ("light-hc", "dark-hc") for p in report[t]["pairs"])
+        print(f"Tương phản cao: {passed}/{total} cặp đạt (chữ 7:1, viền và biểu tượng 4,5:1)")
     for f in report["failures"]:
         print("  ✘", f)
     return 1 if report["failures"] else 0
