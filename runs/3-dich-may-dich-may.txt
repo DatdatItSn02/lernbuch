@@ -1,0 +1,9 @@
+workflow: dich-may  job: dich-may  status: success
+commit: b57529996994d0251521a6abd40bc4b0c4d6cead  ref: main  run: 46972285238
+
+
+----- cuối log -----
+== app:dich-may (ghi), bản 20261202202559-b575299
+Đã gọi 0 lô (0 lô lỗi hoặc bị chặn).
+Đã dùng nửa hạn mức ngày, để phần còn lại cho người học. Chạy tiếp vào ngày mai hoặc nâng Lượt mỗi ngày ở Cài đặt AI.
+Đã lưu: 0 bản dịch. Còn lại: 1.913 chuỗi.
