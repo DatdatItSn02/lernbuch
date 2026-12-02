@@ -40,6 +40,8 @@ class EnvProductionTest(unittest.TestCase):
         self.assertIn('AZURE_SPEECH_KEY=__AZURE_SPEECH_KEY__', mau)
         self.assertIn('AZURE_SPEECH_REGION=__AZURE_SPEECH_REGION__', mau)
         self.assertNotIn('__AZURE_SPEECH_', env_production.render(mau, {}))
+        # Giọng audio dự phòng: giọng nữ kerstin (03/12), có giấy phép dùng để bán trong tools/audio/giong.json
+        self.assertIn('AUDIO_GIONG=de_DE-kerstin-low\n', env_production.render(mau, {}))
 
     def test_khoa_gemini_boc_nhay_thieu_thi_de_trong(self):
         mau = 'GEMINI_API_KEY=__GEMINI_API_KEY__\n'
