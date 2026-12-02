@@ -357,10 +357,6 @@ TXT;
                 }
             }
 
-            if ($tl === null) {
-                continue;
-            }
-
             $kq['lo']++;
             $ban = self::docTraLoi($tl->chu, count($lo));
 
@@ -443,9 +439,9 @@ TXT;
             'model' => substr($model, 0, 60),
             'context_type' => 'translation',
             'input_excerpt' => $lo[0]['kind'].', '.count($lo).' chuỗi',
-            'input_tokens' => $tl?->tokenVao ?? 0,
-            'cached_tokens' => $tl?->tokenCache ?? 0,
-            'output_tokens' => $tl?->tokenRa ?? 0,
+            'input_tokens' => $tl === null ? 0 : $tl->tokenVao,
+            'cached_tokens' => $tl === null ? 0 : $tl->tokenCache,
+            'output_tokens' => $tl === null ? 0 : $tl->tokenRa,
             'cost_micro_usd' => $tl !== null ? HoiAi::chiPhi($tl, $cd['price_usd_per_mtok']) : 0,
             'cache_hit' => 0,
             'status' => $trangThai,

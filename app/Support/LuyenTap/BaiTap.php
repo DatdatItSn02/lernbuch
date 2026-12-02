@@ -3,6 +3,8 @@
 namespace App\Support\LuyenTap;
 
 use App\Models\User;
+use App\Support\DichMay\KhoBanDich;
+use App\Support\DichMay\NguonDich;
 use App\Support\Hoc\LapLich;
 use App\Support\NoiDung;
 use Illuminate\Database\Query\Builder;
@@ -120,6 +122,7 @@ final class BaiTap
         $maChuong = array_column($chuong, 'code', 'id');
 
         $sets = [];
+        $banTen = self::banDichTenBo($bo->all());
 
         foreach ($bo as $b) {
             $d = $dem[$b->id] ?? null;
@@ -129,14 +132,15 @@ final class BaiTap
             }
 
             $baiCua = $b->grammar_lesson_id !== null ? ($bai[$b->grammar_lesson_id] ?? null) : null;
+            $ten = self::tenBo($b, $banTen);
             $sets[] = [
                 'slug' => (string) $b->slug,
-                'title' => NoiDung::tenTheoNgonNgu($b->title, $b->title_en),
+                'title' => $ten['title'],
                 'section' => (string) $b->section,
                 'level' => NoiDung::CAP[(int) $b->level] ?? null,
                 'lesson' => $baiCua !== null ? (string) $baiCua->slug : null,
-                'group' => $b->group_name !== null ? NoiDung::tenTheoNgonNgu($b->group_name, $b->group_name_en) : null,
-                'note' => $b->description !== null ? (string) $b->description : null,
+                'group' => $ten['group'],
+                'note' => $ten['note'],
                 'count' => (int) $d->n,
                 'done' => (int) $d->done,
                 'weak' => (int) $d->weak,
@@ -207,14 +211,19 @@ final class BaiTap
             'exercises.id', 'exercises.kind', 'exercises.prompt', 'exercises.answers', 'exercises.choices', 'exercises.hint',
             'exercises.explanation', 'exercises.extra', 'exercise_sets.slug as set_slug', 'exercise_sets.title as set_title',
             'exercise_sets.group_name as set_group', 'exercise_sets.description as set_note',
+            'exercise_sets.title_en as set_title_en', 'exercise_sets.group_name_en as set_group_en',
         ]);
 
         $ds = [];
+        $dich = KhoBanDich::bat();
+        $ban = $dich ? self::banDichPhien($dong->all()) : [];
 
         foreach ($dong as $e) {
             $cau = self::cauCham($e);
             $extra = self::extra($e);
-            $ds[] = [
+            $ten = self::tenBo((object) ['title' => $e->set_title, 'title_en' => $e->set_title_en, 'group_name' => $e->set_group,
+                'group_name_en' => $e->set_group_en, 'description' => $e->set_note], $ban);
+            $motCau = [
                 'id' => (int) $e->id,
                 'kind' => $cau['kind'],
                 'prompt' => $cau['prompt'],
@@ -231,14 +240,123 @@ final class BaiTap
                 'frag' => $cau['frag'],
                 'set' => [
                     'slug' => (string) $e->set_slug,
-                    'title' => (string) $e->set_title,
-                    'group' => $e->set_group !== null ? (string) $e->set_group : null,
-                    'note' => $e->set_note !== null ? (string) $e->set_note : null,
+                    'title' => $ten['title'],
+                    'group' => $ten['group'],
+                    'note' => $ten['note'],
                 ],
             ];
+            $ds[] = $dich ? self::dichCau($motCau, $ban) : $motCau;
         }
 
         return $theoBo ? $ds : self::tron($ds);
+    }
+
+    /** Trường chữ của một câu trong phiên được thay bằng bản dịch (đáp án, lựa chọn, mảnh câu không bao giờ đổi). */
+    public const TRUONG_DICH = ['prompt', 'explanation', 'hint', 'label', 'instr'];
+
+    /**
+     * Tên, nhóm, ghi chú của bộ theo tiếng giao diện. Tiếng Việt: như trước. Tiếng có bản dịch máy: tên tiếng Anh đã soạn nếu có,
+     * không thì bản dịch (đã duyệt hay chưa), không thì tiếng Việt; tên bộ không gắn cờ.
+     *
+     * @param  array<string, array{text: string, da_duyet: bool}>  $ban
+     * @return array{title: string, group: string|null, note: string|null}
+     */
+    public static function tenBo(object $bo, array $ban): array
+    {
+        $title = NoiDung::tenTheoNgonNgu($bo->title, $bo->title_en ?? null);
+        $group = $bo->group_name !== null ? NoiDung::tenTheoNgonNgu($bo->group_name, $bo->group_name_en ?? null) : null;
+        $note = $bo->description !== null ? (string) $bo->description : null;
+
+        if (! KhoBanDich::bat()) {
+            return ['title' => $title, 'group' => $group, 'note' => $note];
+        }
+
+        $dich = fn (?string $chu, ?string $soan) => $chu === null ? null : (filled($soan) ? (string) $soan : KhoBanDich::dich($chu, $ban)[0]);
+
+        return [
+            'title' => (string) $dich((string) $bo->title, $bo->title_en ?? null),
+            'group' => $dich($bo->group_name !== null ? (string) $bo->group_name : null, $bo->group_name_en ?? null),
+            'note' => $dich($note, null),
+        ];
+    }
+
+    /**
+     * Bản dịch cho tên, nhóm, ghi chú của các bộ (một truy vấn); giao diện không có bản dịch thì rỗng, không truy vấn.
+     *
+     * @param  list<object>  $bo
+     * @return array<string, array{text: string, da_duyet: bool}>
+     */
+    public static function banDichTenBo(array $bo): array
+    {
+        if (! KhoBanDich::bat()) {
+            return [];
+        }
+
+        return KhoBanDich::tra(self::chuoiViet(array_merge(...array_map(fn ($b) => [$b->title, $b->group_name, $b->description], $bo))));
+    }
+
+    /**
+     * @param  list<object>  $dong
+     * @return array<string, array{text: string, da_duyet: bool}>
+     */
+    private static function banDichPhien(array $dong): array
+    {
+        $chuoi = [];
+
+        foreach ($dong as $e) {
+            $x = self::extra($e);
+            array_push($chuoi, $e->set_title, $e->set_group, $e->set_note, $e->explanation, $e->hint, $x['label'] ?? null, $x['instr'] ?? null);
+
+            if (NguonDich::deTrongNgoac((string) $e->prompt)) {
+                $chuoi[] = $e->prompt;
+            }
+        }
+
+        return KhoBanDich::tra(self::chuoiViet($chuoi));
+    }
+
+    /**
+     * Thay các trường chữ của một câu bằng bản dịch; thêm mt (có trường đang hiện bản chưa duyệt) và vi (trường còn tiếng Việt).
+     *
+     * @param  array<string, mixed>  $cau
+     * @param  array<string, array{text: string, da_duyet: bool}>  $ban
+     * @return array<string, mixed>
+     */
+    private static function dichCau(array $cau, array $ban): array
+    {
+        $mt = false;
+        $vi = [];
+
+        foreach (self::TRUONG_DICH as $truong) {
+            if (! is_string($cau[$truong] ?? null)) {
+                continue;
+            }
+
+            if ($truong === 'prompt' && ! NguonDich::deTrongNgoac($cau['prompt'])) {
+                continue;
+            }
+
+            [$chu, $co] = KhoBanDich::dich($cau[$truong], $ban);
+            $cau[$truong] = $chu;
+            $mt = $mt || $co === 'mt';
+
+            if ($co === 'vi') {
+                $vi[] = $truong;
+            }
+        }
+
+        return $cau + ['mt' => $mt, 'vi' => $vi];
+    }
+
+    /**
+     * Các chuỗi tiếng Việt (bỏ null, bỏ trùng) để tra bản dịch.
+     *
+     * @param  list<mixed>  $chuoi
+     * @return list<string>
+     */
+    private static function chuoiViet(array $chuoi): array
+    {
+        return array_values(array_unique(array_filter(array_map(fn ($c) => is_string($c) ? $c : null, $chuoi), fn ($c) => $c !== null && KhoBanDich::laTiengViet($c))));
     }
 
     /**

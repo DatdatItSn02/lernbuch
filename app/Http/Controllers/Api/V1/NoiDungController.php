@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Support\DichMay\KhoBanDich;
 use App\Support\Hoc\PhienHoc;
 use App\Support\LuyenTap\NguPhap;
 use App\Support\NoiDung;
@@ -153,12 +154,31 @@ class NoiDungController extends Controller
         $chuDe = $t->topic_id !== null ? NoiDung::cacChuDe()->where('id', $t->topic_id)->first() : null;
         $soTay = DB::table('user_card_notes')->where('user_id', $user->id)->where('card_id', $t->id)->first();
         $extra = json_decode((string) $t->extra, true);
+        $chu = ['note' => $t->note, 'tip' => $t->tip];
+        $co = [];
+
+        // Giao diện có bản dịch máy: ghi chú, mẹo tiếng Việt hiện bản dịch (mt: còn bản chưa duyệt; vi: trường chưa có bản dịch)
+        if (KhoBanDich::bat()) {
+            $ban = KhoBanDich::tra(array_values(array_filter($chu, fn ($c) => is_string($c) && KhoBanDich::laTiengViet($c))));
+            $co = ['mt' => false, 'vi' => []];
+
+            foreach ($chu as $truong => $giaTri) {
+                if (is_string($giaTri)) {
+                    [$chu[$truong], $loai] = KhoBanDich::dich($giaTri, $ban);
+                    $co['mt'] = $co['mt'] || $loai === 'mt';
+
+                    if ($loai === 'vi') {
+                        $co['vi'][] = $truong;
+                    }
+                }
+            }
+        }
 
         return response()->json(['data' => [
             ...NoiDung::tomTat([$t], $user)[0],
             'collection_name' => NoiDung::boThe((string) $t->collection)['name'],
-            'note' => $t->note,
-            'tip' => $t->tip,
+            'note' => $chu['note'],
+            'tip' => $chu['tip'],
             'lektion' => $t->lektion,
             'extra' => is_array($extra) && $extra !== [] ? $extra : null,
             'examples' => $viDu,
@@ -166,6 +186,7 @@ class NoiDungController extends Controller
             'topic' => $chuDe !== null ? NoiDung::tenGon($chuDe) : null,
             'nav' => $chuDe !== null ? self::viTri($user, $t) : null,
             'bookmark' => ['starred' => (bool) ($soTay->is_starred ?? false), 'note' => $soTay->note ?? null],
+            ...$co,
         ]]);
     }
 

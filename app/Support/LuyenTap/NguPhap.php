@@ -2,6 +2,8 @@
 
 namespace App\Support\LuyenTap;
 
+use App\Support\DichMay\KhoBanDich;
+use App\Support\DichMay\NguonDich;
 use App\Support\NoiDung;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\App;
@@ -111,7 +113,7 @@ final class NguPhap
      *
      * @return array<string, mixed>|null
      */
-    public static function bai(string $slug): ?array
+    public static function bai(string $slug, bool $banGoc = false): ?array
     {
         $b = self::cacBai()->where('slug', $slug)->first(['id', 'slug', 'title', 'level', 'chapter_id', 'blocks', ...self::COT_TEN]);
 
@@ -121,15 +123,44 @@ final class NguPhap
 
         $chuong = $b->chapter_id !== null ? (self::cacChuong([(int) $b->chapter_id])[0] ?? null) : null;
         $boBai = BaiTap::cacCau()->where('exercise_sets.grammar_lesson_id', $b->id)
-            ->groupBy('exercise_sets.id', 'exercise_sets.slug', 'exercise_sets.title', 'exercise_sets.sort')
+            ->groupBy('exercise_sets.id', 'exercise_sets.slug', 'exercise_sets.title', 'exercise_sets.title_en', 'exercise_sets.sort')
             ->orderBy('exercise_sets.sort')->orderBy('exercise_sets.id')
-            ->get(['exercise_sets.slug', 'exercise_sets.title', DB::raw('COUNT(*) AS n')]);
+            ->get(['exercise_sets.slug', 'exercise_sets.title', 'exercise_sets.title_en', DB::raw('COUNT(*) AS n')]);
 
         $thuTu = self::cacBai()->when($b->chapter_id !== null, fn (Builder $q) => $q->whereNotNull('chapter_id'), fn (Builder $q) => $q->whereNull('chapter_id'))
             ->orderBy('sort')->orderBy('id')->get(['slug', 'title'])->values();
         $i = $thuTu->search(fn ($x) => $x->slug === $b->slug);
         $ben = fn (int $k) => isset($thuTu[$k]) ? ['slug' => (string) $thuTu[$k]->slug, 'title' => (string) $thuTu[$k]->title] : null;
         $khoi = json_decode((string) $b->blocks, true);
+        $khoi = is_array($khoi) ? array_values($khoi) : [];
+        $dich = null;
+        $banBo = [];
+
+        // Giao diện có bản dịch máy (và không xin xem bản gốc): thay chuỗi tiếng Việt của khối và tên bộ, một truy vấn bản dịch
+        if (KhoBanDich::bat()) {
+            $chuoi = $boBai->map(fn ($s) => (string) $s->title)->all();
+
+            if (! $banGoc) {
+                foreach ($khoi as $k) {
+                    if (is_array($k)) {
+                        NguonDich::doiKhoi($k, function (string $chu) use (&$chuoi): string {
+                            $chuoi[] = $chu;
+
+                            return $chu;
+                        });
+                    }
+                }
+            }
+
+            $banBo = KhoBanDich::tra(array_values(array_filter($chuoi, KhoBanDich::laTiengViet(...))));
+
+            if (! $banGoc) {
+                [$khoi, $dich] = self::dichKhoi($khoi, $banBo);
+            }
+        }
+
+        $tenBo = fn ($s) => filled($s->title_en) && App::getLocale() === 'en' ? (string) $s->title_en
+            : (KhoBanDich::bat() ? KhoBanDich::dich((string) $s->title, $banBo)[0] : (string) $s->title);
 
         return [
             'id' => (int) $b->id,
@@ -137,13 +168,55 @@ final class NguPhap
             'title' => (string) $b->title,
             'level' => NoiDung::CAP[(int) $b->level] ?? null,
             'chapter' => $chuong !== null ? array_diff_key($chuong, ['id' => 0]) : null,
-            'blocks' => is_array($khoi) ? array_values($khoi) : [],
-            'sets' => $boBai->map(fn ($s) => ['slug' => (string) $s->slug, 'title' => (string) $s->title, 'count' => (int) $s->n])->values()->all(),
+            'blocks' => $khoi,
+            'translation' => $dich,
+            'sets' => $boBai->map(fn ($s) => ['slug' => (string) $s->slug, 'title' => $tenBo($s), 'count' => (int) $s->n])->values()->all(),
             'prev' => $i !== false ? $ben($i - 1) : null,
             'next' => $i !== false ? $ben($i + 1) : null,
             ...self::truongTen($b),
             'topics' => self::chuDeCuaBai((int) $b->id),
         ];
+    }
+
+    /**
+     * Thay chuỗi tiếng Việt của các khối bằng bản dịch. Khối có chuỗi đang hiện bản chưa duyệt thêm mt: true; khối còn chuỗi
+     * tiếng Việt chưa dịch thêm vi: true. Trả kèm số khối mỗi loại.
+     *
+     * @param  list<mixed>  $khoi
+     * @param  array<string, array{text: string, da_duyet: bool}>  $ban
+     * @return array{0: list<mixed>, 1: array{machine: int, missing: int}}
+     */
+    private static function dichKhoi(array $khoi, array $ban): array
+    {
+        $dem = ['machine' => 0, 'missing' => 0];
+
+        foreach ($khoi as $i => $k) {
+            if (! is_array($k)) {
+                continue;
+            }
+
+            $co = [];
+            $moi = NguonDich::doiKhoi($k, function (string $chu) use ($ban, &$co): string {
+                [$ra, $loai] = KhoBanDich::dich($chu, $ban);
+                $co[(string) $loai] = true;
+
+                return $ra;
+            });
+
+            if (isset($co['mt'])) {
+                $moi['mt'] = true;
+                $dem['machine']++;
+            }
+
+            if (isset($co['vi'])) {
+                $moi['vi'] = true;
+                $dem['missing']++;
+            }
+
+            $khoi[$i] = $moi;
+        }
+
+        return [$khoi, $dem];
     }
 
     /**

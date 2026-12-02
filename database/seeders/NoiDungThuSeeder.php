@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Support\DichMay\KhoBanDich;
 use App\Support\NoiDung;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -54,7 +55,7 @@ class NoiDungThuSeeder extends Seeder
             return;
         }
 
-        $this->tao()->taoLuyenTap();
+        $this->tao()->taoLuyenTap()->taoBanDich();
     }
 
     /** Thêm nội dung mẫu; $chuTheRieng là người có một thẻ riêng (thẻ "der Hefezopf"), để test quyền xem. */
@@ -128,6 +129,27 @@ class NoiDungThuSeeder extends Seeder
      * 4 bộ bài tập (theo cấp, Ôn tập ngữ pháp gắn với bài, Ôn tập từ vựng, Số nhiều) đủ 4 dạng câu, 1 bộ nháp, 1 câu nháp;
      * thêm 2 động từ (một động từ tách); câu Điền câu cho vài thẻ (cả thẻ Giao tiếp và thẻ nháp, để test bỏ chúng).
      */
+    /**
+     * Bản dịch máy mẫu (G3 tuần 3, gọi sau taoLuyenTap; test Pest nào cần thì tự gọi): bài g-A1-22 có một khối dịch chưa duyệt
+     * (recap), một khối đã duyệt ("Ví dụ"), còn "Bảng mạo từ" và các ô bảng chưa có bản dịch; câu lb3:1 có giải thích dịch chưa duyệt.
+     */
+    public function taoBanDich(): static
+    {
+        $bay = time();
+        $dong = fn (string $goc, string $dich, string $kind, string $ref, bool $daDuyet) => [
+            'lang' => 'en', 'src_hash' => KhoBanDich::khoa($goc), 'src_text' => $goc, 'text' => $dich, 'kind' => $kind, 'ref' => $ref,
+            'origin' => $daDuyet ? 'human' : 'machine', 'model' => $daDuyet ? null : 'gemini-3.1-flash-lite', 'reviewed_at' => $daDuyet ? $bay : null,
+            'created_at' => $bay, 'updated_at' => $bay,
+        ];
+        DB::table('content_translations')->insert([
+            $dong('Học danh từ luôn kèm mạo từ: der Tisch, die Lampe, das Buch.', 'Always learn a noun together with its article: der Tisch, die Lampe, das Buch.', 'grammar_text', 'g-A1-22', false),
+            $dong('Ví dụ', 'Examples', 'grammar_text', 'g-A1-22', true),
+            $dong('Tisch là giống đực: der Tisch.', 'Tisch is masculine: der Tisch.', 'ex_explanation', 'bt-LB3', false),
+        ]);
+
+        return $this;
+    }
+
     public function taoLuyenTap(): static
     {
         $bay = time();

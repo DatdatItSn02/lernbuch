@@ -24,7 +24,7 @@ class NguPhapController extends Controller
     public function show(Request $request, string $slug): JsonResponse
     {
         $user = $this->nguoiDung($request);
-        $bai = NguPhap::bai($slug) ?? abort(404);
+        $bai = NguPhap::bai($slug, $request->boolean('goc')) ?? abort(404);
 
         return response()->json(['data' => $bai + ['read' => self::daDocBai($user, (int) $bai['id'])]]);
     }
