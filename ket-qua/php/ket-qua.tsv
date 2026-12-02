@@ -413,6 +413,8 @@ dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	đoán trình duyệt và loại m�
 dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	đoán trình duyệt và loại máy từ User-Agent with data set "dataset "trống""
 dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	tuỳ chọn AI tự giải thích khi sai: mặc định tắt, lưu được, giá trị không phải true/false thì 422
 dat	pest	-	tests/Feature/BaiTapPhienNganTest.php	danh sách: bộ có cỡ phiên, tên và nhóm theo tiếng; bộ chưa đặt cỡ phiên là null
+dat	pest	-	tests/Feature/BaiTapPhienNganTest.php	danh sách: bài gắn bộ có tên Đức và tên theo tiếng giao diện; tiếng Anh dùng title_en
+dat	pest	-	tests/Feature/BaiTapPhienNganTest.php	danh sách: bài chưa có tên tiếng Anh thì title_local là null (app hiện title), không để chuỗi rỗng
 dat	pest	-	tests/Feature/BaiTapPhienNganTest.php	phiên n = cỡ phiên: không lặp câu, câu đang sai trước rồi câu chưa làm
 dat	pest	-	tests/Feature/BaiTapPhienNganTest.php	bộ chỉ cho người học qua tiếng Việt: ẩn ở danh sách, phiên, Luyện nhanh khi giao diện tiếng Anh; kết quả cũ không bị xoá
 dat	pest	-	tests/Feature/BaiTapPhienNganTest.php	empty_chapters: chương có bài chính đang xuất bản mà chưa có bộ bài nào
@@ -592,7 +594,7 @@ dat	pest	-	tests/Feature/NgonNguTest.php	khách có cookie: theo cookie, không 
 dat	pest	-	tests/Feature/NgonNguTest.php	người đã đăng nhập: theo tiếng của tài khoản, cookie không thắng; cookie được ghi lại cho khớp
 dat	pest	-	tests/Feature/NgonNguTest.php	trang quản trị luôn tiếng Việt, kể cả nhân viên chọn tiếng Anh; không ghi cookie
 dat	pest	-	tests/Feature/NgonNguTest.php	PUT /toi/ho-so đổi tiếng: người thật lưu vào tài khoản và có cookie; mã lạ 422
-hong	pest	-	tests/Feature/NgonNguTest.php	khách xem thử đổi tiếng: không đổi tài khoản khách dùng chung, chỉ ghi cookie; lần sau theo cookie
+dat	pest	-	tests/Feature/NgonNguTest.php	khách xem thử đổi tiếng: không đổi tài khoản khách dùng chung, chỉ ghi cookie; lần sau theo cookie
 dat	pest	-	tests/Feature/NgonNguTest.php	POST /ngon-ngu: khách thì ghi cookie rồi quay lại trang trước; người thật lưu vào tài khoản; mã lạ 422
 dat	pest	-	tests/Feature/NgonNguTest.php	đăng ký khi đang dùng tiếng Anh: tài khoản mới có ui_locale = en, thư xác minh bằng tiếng Anh
 dat	pest	-	tests/Feature/NguPhapDaDocTest.php	đánh dấu, đánh dấu lần hai giữ read_at cũ, bỏ đánh dấu
