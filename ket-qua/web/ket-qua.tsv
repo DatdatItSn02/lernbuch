@@ -355,6 +355,7 @@ dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng th�
 dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › múi giờ: 22:00 và 02:00 UTC ở Pacific/Auckland
 dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › thẻ không có khoá fsrs: chamThe y như cham() của 6 mức
 dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › xemTruoc: chữ trên nút của thẻ mới là 10 phút, 1, 2, 8 ngày; thẻ không có fsrs như grade()
+dat	vitest	-	resources/js/app/lib/taiKhoanDuLieu.test.ts	tenFileTai › đọc tên file từ Content-Disposition, có hay không có nháy; thiếu thì tên mặc định
 dat	vitest	-	resources/js/app/lib/wav.test.ts	maHoaWav › đầu file đúng từng trường: 16.000 Hz, một kênh, 16 bit, độ dài
 dat	vitest	-	resources/js/app/lib/wav.test.ts	maHoaWav › mẫu ngoài khoảng −1 đến 1 bị kẹp; NaN thành 0
 dat	vitest	-	resources/js/app/lib/wav.test.ts	maHoaWav › mảng rỗng ra file 44 byte, dữ liệu dài 0
@@ -503,6 +504,17 @@ dat	vitest	-	resources/js/app/screens/Tuan7.test.tsx	Nhắc học ở Cài đặ
 dat	vitest	-	resources/js/app/screens/Tuan7.test.tsx	Nhắc học ở Cài đặt › trình duyệt không có push: báo cách dùng trên iPhone
 dat	vitest	-	resources/js/app/screens/Tuan7.test.tsx	Nhắc học ở Cài đặt › máy đã đăng ký từ trước: nút đang bật, gửi lại đăng ký một lần
 dat	vitest	-	resources/js/app/screens/Tuan7.test.tsx	Nhắc học ở Cài đặt › khách xem thử: không có khối Nhắc học
+dat	vitest	-	resources/js/app/screens/Tuan8.test.tsx	Cài đặt: tải dữ liệu của tôi › tải về: tên file theo Content-Disposition, báo đã tải
+dat	vitest	-	resources/js/app/screens/Tuan8.test.tsx	Cài đặt: tải dữ liệu của tôi › 429: báo tải quá nhiều; lỗi khác: báo lỗi chung
+dat	vitest	-	resources/js/app/screens/Tuan8.test.tsx	Cài đặt: tải dữ liệu của tôi › khách xem thử không có phần dữ liệu
+dat	vitest	-	resources/js/app/screens/Tuan8.test.tsx	Cài đặt: xoá tài khoản › mở, huỷ; gửi sai: lỗi dưới từng ô; đúng: cả trang thay bằng lời báo có ngày và link về trang chủ
+dat	vitest	-	resources/js/app/screens/Tuan8.test.tsx	Cài đặt: xoá tài khoản › tài khoản chỉ có Google: không có ô mật khẩu, không gửi password; có dòng đã liên kết Google
+dat	vitest	-	resources/js/app/screens/Tuan8.test.tsx	Cài đặt: xoá tài khoản › máy chủ lỗi khác (500): báo lỗi chung, vẫn ở form
+dat	vitest	-	resources/js/app/screens/Tuan8.test.tsx	Cài đặt: xoá tài khoản › không có Google thì không có dòng liên kết
+dat	vitest	-	resources/js/app/screens/Tuan8.test.tsx	Hôm nay: dải đồng ý điều khoản › chỉ hiện khi có legal; bấm thì gọi đúng API và dải biến mất
+dat	vitest	-	resources/js/app/screens/Tuan8.test.tsx	Hôm nay: dải đồng ý điều khoản › lỗi thì báo, dải còn; không có legal thì không có dải
+dat	vitest	-	resources/js/app/screens/Tuan8.test.tsx	Hôm nay: dải đồng ý điều khoản › không có legal: không có dải
+dat	vitest	-	resources/js/app/screens/Tuan8.test.tsx	Hôm nay: dải đồng ý điều khoản › tiếng Anh
 dat	vitest	-	resources/js/app/state/store.test.ts	cài đặt lưu trên trình duyệt › chưa lưu gì thì dùng mặc định
 dat	vitest	-	resources/js/app/state/store.test.ts	cài đặt lưu trên trình duyệt › JSON hỏng thì dùng mặc định
 dat	vitest	-	resources/js/app/state/store.test.ts	cài đặt lưu trên trình duyệt › giữ giá trị đúng, bỏ giá trị lạ
@@ -853,7 +865,7 @@ dat	playwright	may-tinh	tests/e2e/luyen-tap.spec.ts	làm cả phiếu rồi ch�
 dat	playwright	dien-thoai	tests/e2e/luyen-tap.spec.ts	làm cả phiếu rồi chấm: Enter sang câu sau, Ctrl+Enter chấm, ghi nhớ
 dat	playwright	may-tinh	tests/e2e/luyen-tap.spec.ts	Chia động từ và Điền câu: xem đáp án, câu quay lại, tổng kết
 dat	playwright	dien-thoai	tests/e2e/luyen-tap.spec.ts	Chia động từ và Điền câu: xem đáp án, câu quay lại, tổng kết
-dat	playwright	may-tinh	tests/e2e/nhap.spec.ts	nhập file mẫu: chạy thử, duyệt, nhập nháp, audio, hoàn tác; trang xem đạt WCAG ở sáng và tối
+hong	playwright	may-tinh	tests/e2e/nhap.spec.ts	nhập file mẫu: chạy thử, duyệt, nhập nháp, audio, hoàn tác; trang xem đạt WCAG ở sáng và tối
 bo_qua	playwright	dien-thoai	tests/e2e/nhap.spec.ts	nhập file mẫu: chạy thử, duyệt, nhập nháp, audio, hoàn tác; trang xem đạt WCAG ở sáng và tối
 dat	playwright	may-tinh	tests/e2e/noi-dung.spec.ts	thẻ từ danh từ và động từ (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA ở mọi tab
 dat	playwright	dien-thoai	tests/e2e/noi-dung.spec.ts	thẻ từ danh từ và động từ (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA ở mọi tab
@@ -907,3 +919,9 @@ dat	playwright	may-tinh	tests/e2e/tuan6.spec.ts	tra từ và thẻ từ mở r�
 dat	playwright	dien-thoai	tests/e2e/tuan6.spec.ts	tra từ và thẻ từ mở rộng: gợi ý, dạng động từ, sắc thái, lọc theo tiến độ
 dat	playwright	may-tinh	tests/e2e/tuan7.spec.ts	mục tiêu ngày, nhắc học, thành tích, chuỗi và huy hiệu
 dat	playwright	dien-thoai	tests/e2e/tuan7.spec.ts	mục tiêu ngày, nhắc học, thành tích, chuỗi và huy hiệu
+dat	playwright	may-tinh	tests/e2e/tuan8.spec.ts	chưa đồng ý điều khoản: Hôm nay có dải mời, đồng ý xong thì mất, tải lại không hiện lại
+dat	playwright	dien-thoai	tests/e2e/tuan8.spec.ts	chưa đồng ý điều khoản: Hôm nay có dải mời, đồng ý xong thì mất, tải lại không hiện lại
+dat	playwright	may-tinh	tests/e2e/tuan8.spec.ts	tải dữ liệu của tôi rồi xin xoá tài khoản; đăng nhập lại thì báo đang chờ xoá
+dat	playwright	dien-thoai	tests/e2e/tuan8.spec.ts	tải dữ liệu của tôi rồi xin xoá tài khoản; đăng nhập lại thì báo đang chờ xoá
+dat	playwright	may-tinh	tests/e2e/tuan8.spec.ts	đăng ký thiếu ô đồng ý thì bị chặn; hai trang pháp lý mở được và đạt WCAG; chưa có mã Google thì không có nút
+dat	playwright	dien-thoai	tests/e2e/tuan8.spec.ts	đăng ký thiếu ô đồng ý thì bị chặn; hai trang pháp lý mở được và đạt WCAG; chưa có mã Google thì không có nút
