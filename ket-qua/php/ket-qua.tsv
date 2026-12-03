@@ -1036,6 +1036,10 @@ dat	pest	-	tests/Feature/VaiTroCaoNhatTest.php	lỗi trên web thật: nhân vi�
 dat	pest	-	tests/Feature/VaiTroCaoNhatTest.php	không gán cho người học, nhân viên bị khoá, nhân viên đã có vai trò khác
 dat	pest	-	tests/Feature/VaiTroCaoNhatTest.php	đã có người giữ vai trò Quản trị cao nhất thì nhân viên chưa có vai trò giữ nguyên
 dat	pest	-	tests/Feature/VaiTroCaoNhatTest.php	database chưa nạp vai trò: tạo vai trò rồi gán; không có nhân viên nào thì không tạo gì
+dat	pest	-	tests/Feature/VapidTest.php	khoá công khai là điểm P-256 chưa nén 65 byte, base64url không đệm; mỗi lần tạo một khoá khác
+dat	pest	-	tests/Feature/VapidTest.php	JWT: đầu ES256, aud là gốc endpoint, hết hạn sau 12 giờ, chữ ký 64 byte xác minh được; sửa một byte thì hỏng
+dat	pest	-	tests/Feature/VapidTest.php	gốc của endpoint và tiêu đề Authorization
+dat	pest	-	tests/Feature/VapidTest.php	khoá không phải EC P-256, chữ ký DER hỏng thì báo lỗi rõ
 dat	pest	-	tests/Feature/XemThuTest.php	tắt (mặc định): app học về trang đăng nhập, API trả 401, trang đăng nhập và đăng ký vẫn mở, không tạo khách
 dat	pest	-	tests/Feature/XemThuTest.php	bật: mở app học không cần đăng nhập; chỉ có một tài khoản khách, không mật khẩu, không phải nhân viên, không ghi đăng nhập
 dat	pest	-	tests/Feature/XemThuTest.php	bật: API của app học chạy với tài khoản khách và báo guest
