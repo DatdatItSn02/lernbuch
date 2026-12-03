@@ -146,7 +146,7 @@ it('bỏ chọn ở bước duyệt: thẻ bỏ chọn không vào; chủ đề 
 
     $khac = luotMau(fn ($d) => $d->source->code = 'nguon-khac', $this->nv);
     LuotNhap::chonMuc($khac, $this->nv, []);
-    expect(fn () => LuotNhap::duyet($khac, $this->nv))->toThrow(InvalidArgumentException::class, 'Không còn mục nào để nhận')
+    expect(fn () => LuotNhap::duyet($khac, $this->nv, LuotNhap::KIEM_DU))->toThrow(InvalidArgumentException::class, 'Không còn mục nào để nhận')
         ->and($khac->refresh()->status)->toBe('checked');
 });
 
@@ -158,13 +158,13 @@ it('còn lượt dở cùng nguồn thì không tải được lượt mới; sa
         ->and(ContentImport::query()->count())->toBe($so);
 
     $bienTap = nhanVien('content_editor');
-    expect(fn () => LuotNhap::duyet($luot, $bienTap))->toThrow(AuthorizationException::class)
+    expect(fn () => LuotNhap::duyet($luot, $bienTap, LuotNhap::KIEM_DU))->toThrow(AuthorizationException::class)
         ->and(fn () => LuotNhap::taiLen(nhanVien('support'), 'x.json', '{}'))->toThrow(AuthorizationException::class)
         ->and(fn () => LuotNhap::xuatBan($luot, $this->nv))->toThrow(InvalidArgumentException::class)
         ->and(fn () => LuotNhap::nhap($luot, $this->nv))->toThrow(InvalidArgumentException::class)
         ->and($luot->refresh()->status)->toBe('checked');
 
-    LuotNhap::duyet($luot, $this->nv);
+    LuotNhap::duyet($luot, $this->nv, LuotNhap::KIEM_DU);
     LuotNhap::nhap($luot->refresh(), $this->nv);
     expect(fn () => LuotNhap::xuatBan($luot->refresh(), $bienTap))->toThrow(AuthorizationException::class)
         ->and($luot->refresh()->status)->toBe('imported');
@@ -172,7 +172,7 @@ it('còn lượt dở cùng nguồn thì không tải được lượt mới; sa
 
 it('job hỏng giữa chừng: lượt "Hỏng", không dòng nào được ghi; gỡ chỗ hỏng rồi bấm lại thì xong', function () {
     $luot = luotMau(nguoi: $this->nv);
-    LuotNhap::duyet($luot, $this->nv);
+    LuotNhap::duyet($luot, $this->nv, LuotNhap::KIEM_DU);
     // Một chủ đề mang đúng mã sẽ tạo xuất hiện sau bước chạy thử: lúc ghi trùng khoá, cả bước phải lùi lại
     DB::table('topics')->insert(['lang' => 'de', 'depth' => 3, 'collection' => 'vocab', 'code' => AnhXa::maChuDeNho('a1-essen', 'vocab'), 'slug' => 'chen-ngang', 'name_vi' => 'x', 'created_at' => 1]);
     $truoc = demBangNoiDung();

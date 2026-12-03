@@ -8,6 +8,7 @@ use App\Actions\Fortify\UpdateUserPassword;
 use App\Actions\Fortify\UpdateUserProfileInformation;
 use App\Http\Middleware\KhachXemThu;
 use App\Models\User;
+use App\Support\TaiKhoan\XoaTaiKhoan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\ServiceProvider;
@@ -32,7 +33,8 @@ class FortifyServiceProvider extends ServiceProvider
             }
 
             if ($user->status !== 'active') {
-                throw ValidationException::withMessages([Fortify::username() => __('auth.bi_khoa')]);
+                // Tài khoản đang chờ xoá (G3 tuần 8): chỉ đường giữ lại qua thư
+                throw ValidationException::withMessages([Fortify::username() => __($user->status === XoaTaiKhoan::CHO_XOA ? 'auth.cho_xoa' : 'auth.bi_khoa')]);
             }
 
             return $user;

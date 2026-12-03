@@ -4,6 +4,7 @@ namespace App\Actions\Fortify;
 
 use App\Models\User;
 use App\Support\NgonNgu;
+use App\Support\TaiKhoan\DongY;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Validator;
@@ -42,16 +43,22 @@ class CreateNewUser implements CreatesNewUsers
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'string', 'email', 'max:191', Rule::unique(User::class)],
             'password' => $this->passwordRules(),
-        ])->validate();
+            // Đồng ý Điều khoản và Quyền riêng tư (G3 tuần 8): ghi hai dòng consents ngay sau khi tạo
+            'dong_y' => ['accepted'],
+        ], ['dong_y.accepted' => __('auth.can_dong_y')])->validate();
 
         RateLimiter::hit($key, 3600);
 
-        return User::create([
+        $user = User::create([
             'name' => trim($input['name']),
             'email' => $input['email'],
             'password' => $input['password'],
             // Tiếng đang dùng lúc đăng ký (cookie hoặc mặc định): giao diện và thư xác minh theo tiếng này
             'ui_locale' => NgonNgu::chon(App::getLocale()),
         ]);
+
+        DongY::ghi($user, DongY::LOAI, 'web', request()->ip());
+
+        return $user;
     }
 }

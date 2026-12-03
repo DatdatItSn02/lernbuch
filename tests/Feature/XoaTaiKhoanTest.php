@@ -1,0 +1,216 @@
+<?php
+
+use App\Models\DataRequest;
+use App\Models\User;
+use App\Notifications\XoaTaiKhoanDaNhan;
+use App\Support\TaiKhoan\XoaTaiKhoan;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
+
+// G3 tuần 8, mục tự kiểm 6, 7, 8: xin xoá, giữ lại bằng đường dẫn trong thư, xoá hẳn sau 7 ngày.
+
+beforeEach(function () {
+    $this->seed();
+    Notification::fake();
+});
+
+function xinXoa(User $u, array $gui = []): Illuminate\Testing\TestResponse
+{
+    return test()->actingAs($u)->postJson('/api/v1/toi/xoa-tai-khoan', array_merge(['email' => $u->email, 'password' => 'password'], $gui));
+}
+
+/** Đường dẫn "Giữ tài khoản" trong thư đã gửi. */
+function duongGiu(User $u): string
+{
+    $duong = null;
+    Notification::assertSentTo($u, XoaTaiKhoanDaNhan::class, function (XoaTaiKhoanDaNhan $n) use ($u, &$duong) {
+        $duong = $n->toMail($u)->actionUrl;
+
+        return true;
+    });
+
+    return (string) $duong;
+}
+
+it('sai email, thiếu hay sai mật khẩu: 422 đúng ô, không đổi gì', function (array $gui, string $o) {
+    $u = User::factory()->create(['email' => 'xoa@example.com']);
+    xinXoa($u, $gui)->assertStatus(422)->assertJsonValidationErrors($o);
+    expect($u->refresh()->status)->toBe('active')->and(DataRequest::query()->count())->toBe(0);
+    Notification::assertNothingSent();
+})->with([
+    'email khác' => [['email' => 'khac@example.com'], 'email'],
+    'thiếu email' => [['email' => ''], 'email'],
+    'thiếu mật khẩu' => [['password' => ''], 'password'],
+    'sai mật khẩu' => [['password' => 'sai-roi-1'], 'password'],
+]);
+
+it('đạt: 202, chờ xoá, yêu cầu có hạn 7 ngày, push bị xoá, thư đúng tiếng có đường dẫn ký; phiên bị đăng xuất', function () {
+    $this->freezeTime();
+    $u = User::factory()->create(['email' => 'Xoa@Example.com', 'ui_locale' => 'en']);
+    dienDuLieuHoc($u);
+
+    $han = now()->addDays(7)->getTimestamp();
+    xinXoa($u, ['email' => ' xoa@example.COM '])->assertStatus(202)->assertJsonPath('data.due_at', $han);
+
+    $u->refresh();
+    expect($u->status)->toBe(XoaTaiKhoan::CHO_XOA)
+        ->and($u->deletion_requested_at)->not->toBeNull()
+        ->and(DataRequest::query()->where('user_id', $u->id)->first()?->only(['kind', 'status', 'due_at']))->toBe(['kind' => 'delete', 'status' => 'pending', 'due_at' => $han])
+        ->and(DB::table('push_subscriptions')->where('user_id', $u->id)->count())->toBe(0)
+        ->and(DB::table('audit_logs')->where('action', 'tai_khoan.xin_xoa')->where('subject_id', $u->id)->value('actor_id'))->toBe($u->id);
+
+    Notification::assertSentTo($u, XoaTaiKhoanDaNhan::class, function (XoaTaiKhoanDaNhan $n, array $kenh, User $nguoi, ?string $tieng) use ($u) {
+        $thu = $n->toMail($u);
+
+        return $tieng === 'en' && str_contains((string) $thu->subject, 'will delete your account')
+            && str_contains((string) $thu->actionUrl, '/tai-khoan/huy-xoa/'.$u->id) && str_contains((string) $thu->actionUrl, 'signature=');
+    });
+    $this->assertGuest('web');
+});
+
+it('tài khoản chỉ có Google: không cần mật khẩu', function () {
+    $u = User::factory()->create(['password' => null]);
+    xinXoa($u, ['password' => null])->assertStatus(202);
+    expect($u->refresh()->status)->toBe(XoaTaiKhoan::CHO_XOA);
+});
+
+it('khách xem thử 403, nhân viên 422', function () {
+    $nv = nhanVien('admin');
+    $this->actingAs($nv)->postJson('/api/v1/toi/xoa-tai-khoan', ['email' => $nv->email, 'password' => 'password'])
+        ->assertStatus(422)->assertJsonPath('code', 'nhan_vien_khong_xoa');
+    expect($nv->refresh()->status)->toBe('active');
+});
+
+it('khách xem thử không xin xoá được', function () {
+    config(['app.xem_thu' => true]);
+    $this->postJson('/api/v1/toi/xoa-tai-khoan', ['email' => 'khach-xem-thu@lernbuch.invalid'])->assertForbidden()->assertJsonPath('code', 'khach_khong_gui');
+});
+
+it('đang chờ xoá: đăng nhập bằng mật khẩu báo cho_xoa; phiên còn lại bị đăng xuất với cùng lời báo', function () {
+    $u = User::factory()->create(['email' => 'cho@example.com']);
+    XoaTaiKhoan::yeuCau($u);
+
+    $this->post('/dang-nhap', ['email' => 'cho@example.com', 'password' => 'password'])->assertSessionHasErrors(['email' => __('auth.cho_xoa')]);
+    $this->assertGuest();
+
+    $this->actingAs($u->refresh())->getJson('/api/v1/toi')->assertForbidden()->assertJsonPath('code', 'tai_khoan_bi_khoa');
+});
+
+it('giữ tài khoản: GET hiện nút, POST trả về active, yêu cầu canceled; lần hai báo không còn', function () {
+    $u = User::factory()->create(['email' => 'giu@example.com']);
+    XoaTaiKhoan::yeuCau($u);
+    $duong = duongGiu($u);
+
+    $this->get($duong)->assertOk()->assertSee('Giữ tài khoản giu@example.com?')->assertSee('<form method="POST"', false);
+    $this->post($duong)->assertOk()->assertSee('Đã giữ tài khoản');
+
+    expect($u->refresh()->status)->toBe('active')
+        ->and($u->deletion_requested_at)->toBeNull()
+        ->and(DataRequest::query()->where('user_id', $u->id)->value('status'))->toBe('canceled');
+
+    $this->get($duong)->assertOk()->assertSee('Không còn yêu cầu xoá nào');
+    $this->post($duong)->assertOk()->assertSee('Không còn yêu cầu xoá nào');
+
+    // Đăng nhập lại như thường
+    $this->post('/dang-nhap', ['email' => 'giu@example.com', 'password' => 'password'])->assertSessionHasNoErrors();
+});
+
+it('chữ ký sai, sửa mã người dùng, hết hạn: 403', function () {
+    $u = User::factory()->create();
+    $khac = User::factory()->create();
+    XoaTaiKhoan::yeuCau($u);
+    $duong = duongGiu($u);
+
+    $this->get($duong.'x')->assertForbidden();
+    $this->post(str_replace('/huy-xoa/'.$u->id, '/huy-xoa/'.$khac->id, $duong))->assertForbidden();
+
+    $this->travel(8)->days();
+    $this->get($duong)->assertForbidden();
+    $this->post($duong)->assertForbidden();
+    expect($u->refresh()->status)->toBe(XoaTaiKhoan::CHO_XOA);
+});
+
+it('xoá hẳn khi tới hạn: dữ liệu học của người này hết, người khác còn nguyên, sổ sách giữ lại, users ẩn danh; email đăng ký lại được', function () {
+    $u = User::factory()->create(['email' => 'het@example.com']);
+    $khac = User::factory()->create();
+    dienDuLieuHoc($u, 'u');
+    dienDuLieuHoc($khac, 'k');
+    XoaTaiKhoan::yeuCau($u);
+
+    $this->artisan('app:xoa-tai-khoan')->assertSuccessful()->expectsOutputToContain('Đã xoá 0 tài khoản');
+    expect(DB::table('review_logs')->where('user_id', $u->id)->count())->toBe(1);
+
+    $this->travel(7)->days();
+    $this->travel(1)->minutes();
+    $this->artisan('app:xoa-tai-khoan --thu')->assertSuccessful()->expectsOutputToContain('Sẽ xoá 1 tài khoản');
+    expect(DB::table('review_logs')->where('user_id', $u->id)->count())->toBe(1);
+
+    $this->artisan('app:xoa-tai-khoan')->assertSuccessful()->expectsOutputToContain('Đã xoá 1 tài khoản');
+
+    foreach (XoaTaiKhoan::BANG_XOA as $bang) {
+        expect(DB::table($bang)->where('user_id', $u->id)->count())->toBe(0, $bang);
+    }
+    expect(DB::table('decks')->where('owner_type', 'user')->where('owner_id', $u->id)->count())->toBe(0)
+        ->and(DB::table('ai_messages')->where('content', 'Hallo u')->count())->toBe(0)
+        ->and(DB::table('deck_cards')->where('card_id', 900000 + $u->id)->count())->toBe(0);
+
+    // Người khác còn nguyên
+    foreach (['review_logs', 'card_progress', 'login_events', 'push_subscriptions', 'ai_conversations', 'user_card_notes'] as $bang) {
+        expect(DB::table($bang)->where('user_id', $khac->id)->count())->toBeGreaterThan(0, $bang);
+    }
+    expect(DB::table('ai_messages')->where('content', 'Hallo k')->count())->toBe(1);
+
+    // Giữ lại: đồng ý, yêu cầu dữ liệu, hỗ trợ
+    expect(DB::table('consents')->where('user_id', $u->id)->count())->toBe(1)
+        ->and(DB::table('support_tickets')->where('user_id', $u->id)->count())->toBe(1)
+        ->and(DataRequest::query()->where('user_id', $u->id)->first()?->only(['status']))->toBe(['status' => 'done']);
+
+    $dong = DB::table('users')->where('id', $u->id)->first();
+    expect($dong->email)->toBe('da-xoa-'.$u->id.'@lernbuch.invalid')
+        ->and($dong->name)->toBe('Đã xoá')
+        ->and($dong->password)->toBeNull()
+        ->and($dong->deleted_at)->not->toBeNull()
+        ->and(DB::table('audit_logs')->where('action', 'tai_khoan.da_xoa')->where('subject_id', $u->id)->exists())->toBeTrue();
+
+    auth()->logout();
+    $this->post('/dang-ky', ['name' => 'Lại', 'email' => 'het@example.com', 'password' => 'hoc-tieng-duc-1', 'password_confirmation' => 'hoc-tieng-duc-1', 'dong_y' => '1'])
+        ->assertRedirect('/app/hom-nay');
+});
+
+it('người đã giữ tài khoản không bị xoá khi tới hạn', function () {
+    $u = User::factory()->create();
+    dienDuLieuHoc($u);
+    XoaTaiKhoan::yeuCau($u);
+    expect(XoaTaiKhoan::huy($u))->toBeTrue();
+
+    $this->travel(8)->days();
+    $this->artisan('app:xoa-tai-khoan')->assertSuccessful()->expectsOutputToContain('Đã xoá 0 tài khoản');
+    expect(DB::table('review_logs')->where('user_id', $u->id)->count())->toBe(1)->and($u->refresh()->status)->toBe('active');
+});
+
+it('lỗi giữa chừng: lùi lại cả người đó, yêu cầu về pending, lần sau thử lại được', function () {
+    $u = User::factory()->create();
+    dienDuLieuHoc($u);
+    XoaTaiKhoan::yeuCau($u);
+    $this->travel(8)->days();
+
+    $hong = true;
+    DB::listen(function ($q) use (&$hong) {
+        if ($hong && str_starts_with(strtolower($q->sql), 'update `users`')) {
+            throw new RuntimeException('giả lỗi');
+        }
+    });
+
+    $this->artisan('app:xoa-tai-khoan')->assertFailed()->expectsOutputToContain('lỗi 1');
+    expect(DB::table('review_logs')->where('user_id', $u->id)->count())->toBe(1)
+        ->and(DataRequest::query()->where('user_id', $u->id)->value('status'))->toBe('pending')
+        ->and($u->refresh()->status)->toBe(XoaTaiKhoan::CHO_XOA);
+
+    $hong = false;
+    $this->artisan('app:xoa-tai-khoan')->assertSuccessful()->expectsOutputToContain('Đã xoá 1 tài khoản');
+    expect(DB::table('review_logs')->where('user_id', $u->id)->count())->toBe(0);
+});
+
+it('lịch có xoa-tai-khoan mỗi ngày', function () {
+    $this->artisan('schedule:list')->assertSuccessful()->expectsOutputToContain('app:xoa-tai-khoan');
+});

@@ -29,6 +29,10 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     // AI: khai ngày sinh (một lần), đồng ý hay rút đồng ý gửi nội dung cho nhà cung cấp AI
     Route::put('toi/ngay-sinh', [ToiController::class, 'ngaySinh']);
     Route::put('toi/dong-y-ai', [ToiController::class, 'dongYAi']);
+    // G3 tuần 8: đồng ý điều khoản, tải dữ liệu, xin xoá tài khoản
+    Route::put('toi/dong-y-dieu-khoan', [ToiController::class, 'dongYDieuKhoan']);
+    Route::get('toi/du-lieu', [ToiController::class, 'taiDuLieu'])->middleware('throttle:3,60');
+    Route::post('toi/xoa-tai-khoan', [ToiController::class, 'xoa'])->middleware('throttle:5,1');
 
     Route::get('toi/cai-dat', [CaiDatController::class, 'show']);
     Route::put('toi/cai-dat', [CaiDatController::class, 'update']);

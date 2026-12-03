@@ -7,6 +7,7 @@ use App\Filament\Resources\Nguons\Pages\CreateNguon;
 use App\Filament\Resources\Nguons\Pages\EditNguon;
 use App\Filament\Resources\Nguons\Pages\ListNguons;
 use App\Models\ContentSource;
+use App\Support\QuanTri\SoGiayPhep;
 use BackedEnum;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
@@ -20,7 +21,6 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\DB;
 use UnitEnum;
 
 /**
@@ -86,9 +86,8 @@ class NguonResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn (Builder $query) => $query->addSelect([
-                'so_the' => DB::table('cards')->selectRaw('COUNT(*)')->whereColumn('cards.source_id', 'content_sources.id')->whereNull('cards.deleted_at'),
-            ]))
+            // Sổ giấy phép (G3 tuần 8): số thẻ, bài ngữ pháp, câu ví dụ đang dùng từng nguồn
+            ->modifyQueryUsing(fn (Builder $query) => $query->addSelect(SoGiayPhep::demCon()))
             ->columns([
                 TextColumn::make('name')->label('Nguồn')->searchable(['name', 'code'])->sortable()->description(fn (ContentSource $record) => $record->code),
                 TextColumn::make('license')->label('Giấy phép')->placeholder('—'),
@@ -100,6 +99,8 @@ class NguonResource extends Resource
                         default => 'warning',
                     }),
                 TextColumn::make('so_the')->label('Số thẻ')->numeric()->sortable(),
+                TextColumn::make('so_bai')->label('Số bài')->numeric()->sortable(),
+                TextColumn::make('so_vi_du')->label('Số ví dụ')->numeric()->sortable(),
             ])
             ->filters([
                 SelectFilter::make('commercial_use')->label('Dùng để bán')->options(self::QUYEN),

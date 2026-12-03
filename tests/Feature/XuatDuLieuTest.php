@@ -1,0 +1,88 @@
+<?php
+
+use App\Models\User;
+use App\Support\TaiKhoan\XuatDuLieu;
+use Illuminate\Support\Facades\DB;
+
+// G3 tuần 8, mục tự kiểm 5: tải dữ liệu của tôi (một file JSON).
+
+beforeEach(function () {
+    $this->seed();
+});
+
+/** @return array<string, mixed> */
+function taiVe(User $u): array
+{
+    $tra = test()->actingAs($u)->get('/api/v1/toi/du-lieu')->assertOk();
+    expect($tra->headers->get('Content-Disposition'))->toContain('attachment; filename=lernbuch-du-lieu-'.now()->format('Ymd').'.json')
+        ->and($tra->headers->get('Content-Type'))->toContain('application/json');
+
+    $d = json_decode($tra->streamedContent(), true, 512, JSON_THROW_ON_ERROR);
+    expect($d)->toBeArray();
+
+    return $d;
+}
+
+it('đủ khoá, đúng dạng, không lộ mật khẩu, mã 2FA, IP, endpoint push, user_id; ghi data_requests', function () {
+    $u = User::factory()->create(['email' => 'xuat@example.com', 'name' => 'Người Xuất']);
+    $u->forceFill(['two_factor_secret' => 'bi-mat-2fa', 'remember_token' => 'nho-toi-123'])->save();
+    dienDuLieuHoc($u, 'a');
+
+    $d = taiVe($u);
+    $chu = json_encode($d, JSON_UNESCAPED_UNICODE);
+
+    expect($d['format'])->toBe('lernbuch-export-1')
+        ->and($d['user'])->toMatchArray(['public_id' => $u->public_id, 'email' => 'xuat@example.com', 'name' => 'Người Xuất'])
+        ->and($d['user'])->not->toHaveKeys(['id', 'password'])
+        ->and(array_keys($d))->toContain(...array_keys(XuatDuLieu::BANG), ...['ai_conversations', 'support_tickets', 'decks', 'social_accounts', 'push_devices'])
+        ->and($d['card_progress'][0])->toMatchArray(['card_id' => 900000 + $u->id, 'box' => 2])->not->toHaveKey('user_id')
+        ->and($d['user_card_notes'][0]['note'])->toBe('ghi chú a')
+        ->and($d['login_events'][0])->toMatchArray(['event' => 'login', 'user_agent' => 'Trình duyệt a'])->not->toHaveKey('ip')
+        ->and($d['user_devices'][0])->not->toHaveKey('last_ip')
+        ->and($d['consents'][0])->not->toHaveKey('ip')
+        ->and($d['ai_conversations'][0]['messages'][0]['content'])->toBe('Hallo a')
+        ->and($d['support_tickets'][0]['messages'][0]['body'])->toBe('Nội dung a')
+        ->and($d['decks'][0]['card_ids'])->toBe([900000 + $u->id])
+        ->and($d['push_devices'])->toBe(1)
+        ->and($chu)->not->toContain('bi-mat-2fa')->not->toContain('nho-toi-123')->not->toContain('fcm.googleapis.com')
+        ->not->toContain('"user_id"')->not->toContain('$2y$');
+
+    expect(DB::table('data_requests')->where('user_id', $u->id)->first(['kind', 'status']))->toEqual((object) ['kind' => 'export', 'status' => 'done']);
+});
+
+it('không lộ dữ liệu của người khác', function () {
+    $a = User::factory()->create();
+    $b = User::factory()->create();
+    dienDuLieuHoc($a, 'cua-a');
+    dienDuLieuHoc($b, 'cua-b');
+
+    $chu = json_encode(taiVe($a), JSON_UNESCAPED_UNICODE);
+    expect($chu)->toContain('cua-a')->not->toContain('cua-b')->not->toContain($b->email);
+});
+
+it('người chưa có dữ liệu gì vẫn ra JSON hợp lệ, các bảng là mảng rỗng', function () {
+    $d = taiVe(User::factory()->create());
+    expect($d['review_logs'])->toBe([])->and($d['ai_conversations'])->toBe([])->and($d['decks'])->toBe([])->and($d['push_devices'])->toBe(0);
+});
+
+it('đọc theo lô: nhiều hơn một lô vẫn đủ dòng, không trùng', function () {
+    $u = User::factory()->create();
+    $bay = now()->getTimestamp();
+    DB::table('review_logs')->insert(array_map(fn (int $i) => ['user_id' => $u->id, 'card_id' => $i, 'mode' => 'flashcard', 'rating' => 2, 'box_before' => 0, 'box_after' => 1, 'reviewed_at' => $bay + $i], range(1, XuatDuLieu::LO + 5)));
+
+    $d = taiVe($u);
+    expect($d['review_logs'])->toHaveCount(XuatDuLieu::LO + 5)
+        ->and(collect($d['review_logs'])->pluck('card_id')->unique()->count())->toBe(XuatDuLieu::LO + 5);
+});
+
+it('khách xem thử 403; lần thứ 4 trong một giờ 429', function () {
+    config(['app.xem_thu' => true]);
+    $this->getJson('/api/v1/toi/du-lieu')->assertForbidden()->assertJsonPath('code', 'khach_khong_gui');
+
+    config(['app.xem_thu' => false]);
+    $u = User::factory()->create();
+    for ($i = 0; $i < 3; $i++) {
+        $this->actingAs($u)->get('/api/v1/toi/du-lieu')->assertOk();
+    }
+    $this->actingAs($u)->getJson('/api/v1/toi/du-lieu')->assertStatus(429);
+});

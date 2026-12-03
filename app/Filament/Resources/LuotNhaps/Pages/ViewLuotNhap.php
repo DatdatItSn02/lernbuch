@@ -3,12 +3,14 @@
 namespace App\Filament\Resources\LuotNhaps\Pages;
 
 use App\Filament\Resources\LuotNhaps\LuotNhapResource;
+use App\Filament\Resources\Nguons\NguonResource;
 use App\Models\ContentImport;
 use App\Models\ContentImportItem;
 use App\Models\User;
 use App\Support\NhapNoiDung\GhiNhap;
 use App\Support\NhapNoiDung\LuotNhap;
 use Filament\Actions\Action;
+use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ViewRecord;
@@ -40,6 +42,23 @@ class ViewLuotNhap extends ViewRecord
     private function co(string $quyen): bool
     {
         return $this->nhanVien()->can($quyen);
+    }
+
+    private function quyen(): string
+    {
+        return LuotNhap::quyenNguon($this->luot())['commercial_use'];
+    }
+
+    private function moTaDuyet(): string
+    {
+        $q = LuotNhap::quyenNguon($this->luot());
+        $nguon = 'Nguồn: '.($q['ten'] !== '' ? $q['ten'] : 'chưa ghi').' · giấy phép: '.($q['license'] ?? 'chưa ghi').' · dùng để bán: '.(NguonResource::QUYEN[$q['commercial_use']] ?? $q['commercial_use']).'.';
+
+        if ($q['commercial_use'] === 'forbidden') {
+            return $nguon.' Nguồn này không được phép dùng: sửa Sổ giấy phép (trang Nguồn) hoặc đổi nguồn rồi tải lại.';
+        }
+
+        return 'Nhận '.LuotNhap::soMucNhan($this->luot()).' mục (thẻ, bài ngữ pháp, câu bài tập, động từ). '.$nguon.' Đánh dấu từng mục đã kiểm.';
     }
 
     private function lam(callable $viec, string $xong): void
@@ -79,13 +98,21 @@ class ViewLuotNhap extends ViewRecord
                 ->modalSubmitActionLabel('Lưu lựa chọn')
                 ->action(fn (array $data) => $this->lam(fn () => LuotNhap::chonMuc($this->luot(), $this->nhanVien(), array_map('intval', $data['chon'] ?? [])), 'Đã lưu lựa chọn')),
 
+            // Duyệt theo cổng (G3 tuần 8): ba mục kiểm bắt buộc; nguồn chưa rõ quyền thêm ô xác nhận; nguồn cấm dùng thì không có nút xác nhận
             Action::make('duyet')->label('Duyệt')->icon(Heroicon::OutlinedCheckBadge)
                 ->visible(fn () => LuotNhap::duocBam($this->luot(), 'duyet') && $this->co('content.review'))
-                ->requiresConfirmation()
                 ->modalHeading('Duyệt lượt nhập này?')
-                ->modalDescription(fn () => 'Nhận '.LuotNhap::soMucNhan($this->luot()).' mục (thẻ, bài ngữ pháp, câu bài tập, động từ).')
+                ->modalDescription(fn () => $this->moTaDuyet())
+                ->schema(fn () => $this->quyen() === 'forbidden' ? [] : [
+                    Checkbox::make('ngon_ngu')->label('Ngôn ngữ: tiếng Đức, nghĩa, ví dụ đã đọc và đúng')->accepted(),
+                    Checkbox::make('su_pham')->label('Sư phạm: đúng trình độ, có ví dụ, không trùng mục đang có')->accepted(),
+                    Checkbox::make('giay_phep')->label('Giấy phép: nguồn ghi đúng và được phép dùng')->accepted(),
+                    Checkbox::make('chi_du_kien')->label('Nguồn chưa rõ quyền: chỉ lấy dữ kiện, không chép nguyên văn')->accepted()
+                        ->visible(fn () => $this->quyen() === 'unknown'),
+                ])
+                ->modalSubmitAction(fn (Action $a) => $this->quyen() === 'forbidden' ? false : $a)
                 ->modalSubmitActionLabel('Duyệt ngay')
-                ->action(fn () => $this->lam(fn () => LuotNhap::duyet($this->luot(), $this->nhanVien()), 'Đã duyệt')),
+                ->action(fn (array $data) => $this->lam(fn () => LuotNhap::duyet($this->luot(), $this->nhanVien(), array_map(fn ($v) => $v === true, $data)), 'Đã duyệt')),
 
             Action::make('nhap')->label('Nhập')->icon(Heroicon::OutlinedArrowDownTray)
                 ->visible(fn () => LuotNhap::duocBam($this->luot(), 'nhap') && $this->co('content.review'))

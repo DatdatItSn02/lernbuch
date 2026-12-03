@@ -6,6 +6,7 @@ use App\Filament\Resources\NguoiHocs\Pages\ListNguoiHocs;
 use App\Filament\Resources\NguoiHocs\Pages\ViewNguoiHoc;
 use App\Models\User;
 use App\Support\QuanTri\KhoaTaiKhoan;
+use App\Support\TaiKhoan\XoaTaiKhoan;
 use BackedEnum;
 use Filament\Actions\ViewAction;
 use Filament\Resources\Resource;
@@ -25,7 +26,7 @@ use UnitEnum;
  */
 class NguoiHocResource extends Resource
 {
-    public const TRANG_THAI = [KhoaTaiKhoan::DANG_HOC => 'Đang học', KhoaTaiKhoan::BI_KHOA => 'Đã khoá'];
+    public const TRANG_THAI = [KhoaTaiKhoan::DANG_HOC => 'Đang học', KhoaTaiKhoan::BI_KHOA => 'Đã khoá', XoaTaiKhoan::CHO_XOA => 'Chờ xoá'];
 
     protected static ?string $model = User::class;
 

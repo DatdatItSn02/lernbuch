@@ -28,8 +28,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [DatNgonNgu::class]);
         // Cookie chỉ chứa mã tiếng; app học đọc bằng JS trước khi vẽ nên không mã hoá
         $middleware->encryptCookies(except: ['ngon_ngu']);
-        // Tắt nhắc học từ đường dẫn có chữ ký trong thư (G3 tuần 7): chữ ký thay cho mã CSRF
-        $middleware->validateCsrfTokens(except: ['nhac-hoc/tat-email/*']);
+        // Tắt nhắc học (G3 tuần 7), giữ tài khoản chờ xoá (tuần 8) từ đường dẫn có chữ ký trong thư: chữ ký thay cho mã CSRF
+        $middleware->validateCsrfTokens(except: ['nhac-hoc/tat-email/*', 'tai-khoan/huy-xoa/*']);
         $middleware->alias(['da-xac-minh' => DaXacMinhEmail::class, 'ngon-ngu' => DatNgonNgu::class, 'con-hoat-dong' => ConHoatDong::class, 'khach-xem-thu' => KhachXemThu::class]);
         // Chế độ xem thử phải chạy trước bước kiểm đăng nhập (auth, auth:sanctum), sau khi phiên đã mở
         $middleware->prependToPriorityList(AuthenticatesRequests::class, KhachXemThu::class);

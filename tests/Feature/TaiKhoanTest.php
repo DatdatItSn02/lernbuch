@@ -22,6 +22,7 @@ function duLieuDangKy(array $doi = []): array
         'email' => 'Lan.Anh@Example.com',
         'password' => 'hoc-tieng-duc-1',
         'password_confirmation' => 'hoc-tieng-duc-1',
+        'dong_y' => '1',
     ], $doi);
 }
 

@@ -80,7 +80,7 @@ it('người duyệt đi hết Chọn mục, Duyệt, Nhập, Xuất bản, Hoà
         ->callAction('chon', data: ['chon' => $giu])->assertHasNoActionErrors();
     expect(LuotNhap::soMucNhan($luot))->toBe(count($giu));
 
-    $mo()->callAction('duyet');
+    $mo()->callAction('duyet', data: LuotNhap::KIEM_DU)->assertHasNoActionErrors();
     expect($luot->refresh()->status)->toBe('approved');
     $mo()->assertActionHidden('duyet')->assertActionVisible('nhap')->callAction('nhap');
     expect($luot->refresh()->status)->toBe('imported');

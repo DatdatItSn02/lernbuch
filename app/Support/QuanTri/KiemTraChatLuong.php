@@ -77,6 +77,35 @@ class KiemTraChatLuong
             self::muc('ban_dich_chua_duyet', 'Bản dịch máy chưa duyệt',
                 DB::table('content_translations')->where('lang', 'en')->whereNull('reviewed_at'),
                 fn (stdClass $r) => ['nhan' => Str::limit((string) $r->src_text, 80), 'url' => BanDichResource::getUrl('edit', ['record' => $r->id], panel: 'admin')]),
+            self::nguonChuaRoQuyen($the, $bai),
+        ];
+    }
+
+    /**
+     * Thẻ và bài ngữ pháp đang hiện mà nguồn chưa rõ quyền, cấm dùng, hoặc không ghi nguồn (G3 tuần 8, Sổ giấy phép). Chỉ đếm, không chặn.
+     *
+     * @param  callable(stdClass): array{nhan: string, url: string|null}  $the
+     * @param  callable(stdClass): array{nhan: string, url: string|null}  $bai
+     * @return array{ma: string, ten: string, so: int, mau: list<array{nhan: string, url: string|null}>}
+     */
+    private static function nguonChuaRoQuyen(callable $the, callable $bai): array
+    {
+        $chuaRo = fn (Builder $q, string $bang) => $q->where(fn (Builder $w) => $w->whereNull($bang.'.source_id')
+            ->orWhereIn($bang.'.source_id', DB::table('content_sources')->whereIn('commercial_use', ['unknown', 'forbidden'])->select('id')));
+        $qThe = $chuaRo(self::the(), 'cards');
+        $qBai = $chuaRo(self::bai(), 'grammar_lessons');
+        $mau = $qThe->clone()->orderBy('id')->limit(self::SO_MAU)->get()->map(fn (stdClass $r) => $the($r))->values()->all();
+        $con = self::SO_MAU - count($mau);
+
+        if ($con > 0) {
+            $mau = [...$mau, ...$qBai->clone()->orderBy('id')->limit($con)->get()->map(fn (stdClass $r) => $bai($r))->values()->all()];
+        }
+
+        return [
+            'ma' => 'nguon_chua_ro_quyen',
+            'ten' => 'Thẻ và bài ngữ pháp đang hiện từ nguồn chưa rõ quyền, cấm dùng hoặc không ghi nguồn (kiểm ở Sổ giấy phép, trang Nguồn)',
+            'so' => $qThe->clone()->count() + $qBai->clone()->count(),
+            'mau' => $mau,
         ];
     }
 

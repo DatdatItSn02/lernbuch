@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Http\Middleware\KhachXemThu;
+use App\Models\SocialAccount;
 use App\Models\User;
 use App\Models\UserSetting;
 use App\Support\Ai\DongYAi;
@@ -11,14 +12,22 @@ use App\Support\Ai\TrangThaiAi;
 use App\Support\KhoaHoc;
 use App\Support\LoiApi;
 use App\Support\NgonNgu;
+use App\Support\TaiKhoan\DangNhapGoogle;
+use App\Support\TaiKhoan\DongY;
+use App\Support\TaiKhoan\XoaTaiKhoan;
+use App\Support\TaiKhoan\XuatDuLieu;
 use Carbon\CarbonImmutable;
 use DateTimeImmutable;
 use DateTimeZone;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpFoundation\Response;
 
 /** Người đang đăng nhập: hồ sơ, khoá học đang học (mục tiêu, trình độ tự chọn) và cài đặt. */
 class ToiController extends Controller
@@ -126,6 +135,70 @@ class ToiController extends Controller
         return response()->json(['data' => $this->duLieu($user)]);
     }
 
+    /** Đồng ý Điều khoản và Quyền riêng tư phiên bản hiện tại (dải ở Hôm nay). */
+    public function dongYDieuKhoan(Request $request): Response
+    {
+        $user = $this->nguoiDung($request);
+
+        if (KhachXemThu::la($user)) {
+            return LoiApi::json('khach_khong_gui', 403);
+        }
+
+        DongY::ghi($user, DongY::LOAI, 'app', $request->ip());
+
+        return response()->noContent();
+    }
+
+    /** Tải dữ liệu của tôi: một file JSON (XuatDuLieu). */
+    public function taiDuLieu(Request $request): Response
+    {
+        $user = $this->nguoiDung($request);
+
+        if (KhachXemThu::la($user)) {
+            return LoiApi::json('khach_khong_gui', 403);
+        }
+
+        return XuatDuLieu::tai($user);
+    }
+
+    /** Xin xoá tài khoản: khoá ngay, xoá hẳn sau config('phap_ly.cho_xoa_ngay') ngày; đăng xuất phiên này. */
+    public function xoa(Request $request): JsonResponse
+    {
+        $user = $this->nguoiDung($request);
+
+        if (KhachXemThu::la($user)) {
+            return LoiApi::json('khach_khong_gui', 403);
+        }
+
+        if ($user->is_staff) {
+            return LoiApi::json('nhan_vien_khong_xoa', 422);
+        }
+
+        $hopLe = $request->validate([
+            'email' => ['required', 'string', 'max:191'],
+            'password' => [$user->password !== null ? 'required' : 'nullable', 'string', 'max:255'],
+        ]);
+
+        if (Str::lower(trim((string) $hopLe['email'])) !== Str::lower($user->email)) {
+            throw ValidationException::withMessages(['email' => __('api.xoa_sai_email')]);
+        }
+
+        if ($user->password !== null && ! Hash::check((string) $hopLe['password'], (string) $user->password)) {
+            throw ValidationException::withMessages(['password' => __('api.xoa_sai_mat_khau')]);
+        }
+
+        $han = XoaTaiKhoan::yeuCau($user);
+
+        Auth::guard('web')->logout();
+
+        if ($request->hasSession()) {
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+        }
+
+        return response()->json(['data' => ['due_at' => $han]], 202);
+    }
+
     /** @return array<string, mixed> */
     private function duLieu(User $user): array
     {
@@ -140,8 +213,14 @@ class ToiController extends Controller
             'course' => KhoaHoc::choApi($user, KhoaHoc::hienTai($user)),
             'settings' => UserSetting::cua($user),
             'ai' => TrangThaiAi::choToi($user),
+            // Có mật khẩu không (tài khoản chỉ đăng nhập Google thì không): app biết có hỏi mật khẩu khi xoá tài khoản
+            'has_password' => $user->password !== null,
             // Chỉ có khi đang là khách xem thử: app ẩn phần tài khoản, đăng xuất
             ...(KhachXemThu::la($user) ? ['guest' => true] : []),
+            // Chỉ có khi đã liên kết Google (G3 tuần 8)
+            ...(SocialAccount::query()->where('user_id', $user->id)->where('provider', DangNhapGoogle::NHA_CUNG_CAP)->exists() ? ['google' => true] : []),
+            // Chỉ có khi cần đồng ý Điều khoản và Quyền riêng tư phiên bản hiện tại (G3 tuần 8)
+            ...(DongY::canHoi($user) ? ['legal' => ['version' => DongY::phienBan()]] : []),
         ];
     }
 }

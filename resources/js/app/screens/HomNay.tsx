@@ -12,9 +12,11 @@ import { soOnHomNay, type HomNayData, type NgayHoc } from '../lib/hoc';
 import { tenCap } from '../lib/noiDung';
 import { tenHuyHieu } from '../lib/thanhTich';
 import { ChonCheDo } from '../components/ChonCheDo';
+import { dongYDieuKhoan } from '../lib/taiKhoanDuLieu';
 import { useApi } from '../lib/useApi';
 import { useTitle } from '../lib/useTitle';
 import { NEW_COUNTS, useStore, type NewCount } from '../state/store';
+import { useTaiKhoan } from '../state/taiKhoan';
 import { so, t } from '../i18n';
 import { tGhep } from '../i18n/ghep';
 
@@ -56,6 +58,7 @@ export function HomNay() {
 
     return (
         <Sheet className="overflow-hidden">
+            <DaiDieuKhoan />
             <div className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:divide-x md:divide-line">
                 <div className="pt-5 pb-6 md:pt-8 md:pb-8">
                     <Margin aside={<InkSprig season={season} size={40} />} className="pr-5 md:pr-8">
@@ -334,5 +337,56 @@ function ThemHomNay({ d }: { d: HomNayData }) {
                 <li key={i}>{x}</li>
             ))}
         </ul>
+    );
+}
+
+/**
+ * G3 tuần 8: người chưa đồng ý Điều khoản và Quyền riêng tư phiên bản hiện tại (khoá legal của GET /toi) thấy một dải mời
+ * đồng ý ở đầu Hôm nay. Không chặn học. Đồng ý xong thì bỏ legal khỏi hồ sơ trong máy, dải biến mất.
+ */
+function DaiDieuKhoan() {
+    const { toi, nhanToi } = useTaiKhoan();
+    const [dang, setDang] = useState(false);
+    const [loi, setLoi] = useState(false);
+    if (!toi?.legal) return null;
+
+    const dongY = async () => {
+        setDang(true);
+        setLoi(false);
+        try {
+            await dongYDieuKhoan();
+            const conLai = { ...toi };
+            delete conLai.legal;
+            nhanToi(conLai);
+        } catch {
+            setLoi(true);
+            setDang(false);
+        }
+    };
+    const lien = (href: string, chu: string) => (
+        <a href={href} target="_blank" rel="noopener" className="font-semibold text-tim underline underline-offset-2">
+            {chu}
+        </a>
+    );
+
+    return (
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line bg-tim-tint px-5 py-3 md:px-8">
+            <p className="flex-1 basis-64 text-body">
+                {tGhep('homNay.dieuKhoanMoi', { dieuKhoan: lien('/dieu-khoan', t('homNay.dieuKhoan')), riengTu: lien('/quyen-rieng-tu', t('homNay.riengTu')) })}
+            </p>
+            <button
+                type="button"
+                disabled={dang}
+                onClick={() => void dongY()}
+                className="min-h-11 rounded-md border border-line-strong bg-sheet px-4 font-semibold hover:bg-sunken disabled:opacity-60"
+            >
+                {t('homNay.dongY')}
+            </button>
+            {loi && (
+                <p role="alert" className="basis-full text-label font-semibold text-danger">
+                    {t('loi.chung')}
+                </p>
+            )}
+        </div>
     );
 }

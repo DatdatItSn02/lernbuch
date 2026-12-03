@@ -236,7 +236,7 @@ function luotMau(?Closure $sua = null, ?User $nguoi = null): ContentImport
 /** Duyệt, nhập (hàng đợi sync trong test), và xuất bản nếu $xuatBan. */
 function nhapLuot(ContentImport $luot, User $nguoi, bool $xuatBan = true): ContentImport
 {
-    LuotNhap::duyet($luot, $nguoi);
+    LuotNhap::duyet($luot, $nguoi, LuotNhap::KIEM_DU);
     LuotNhap::nhap($luot->refresh(), $nguoi);
     expect($luot->refresh()->status)->not->toBe('failed', 'bước nhập hỏng: '.json_encode($luot->errors, JSON_UNESCAPED_UNICODE));
 
@@ -281,4 +281,31 @@ function doThoiGian(callable $goi, int $lan = 20): array
     sort($ms);
 
     return ['p50' => round($ms[intdiv($lan, 2)], 1), 'p95' => round($ms[(int) ceil($lan * 0.95) - 1], 1), 'max' => round($ms[$lan - 1], 1)];
+}
+
+/**
+ * G3 tuần 8 (tải dữ liệu, xoá tài khoản): mỗi bảng có dữ liệu riêng của người học một dòng ($nhan khác nhau cho hai người).
+ * Thẻ dùng id 900001 trở đi (không cần có thẻ thật: bảng không có khoá ngoại).
+ */
+function dienDuLieuHoc(User $u, string $nhan = 'a'): void
+{
+    $bay = now()->getTimestamp();
+    $the = 900000 + $u->id;
+
+    DB::table('user_settings')->insert(['user_id' => $u->id, 'daily_goal' => 30, 'updated_at' => $bay]);
+    DB::table('card_progress')->insert(['user_id' => $u->id, 'card_id' => $the, 'box' => 2, 'due_at' => $bay + 86400, 'reps' => 1, 'lapses' => 0, 'first_seen_at' => $bay]);
+    DB::table('review_logs')->insert(['user_id' => $u->id, 'card_id' => $the, 'mode' => 'flashcard', 'rating' => 2, 'box_before' => 1, 'box_after' => 2, 'reviewed_at' => $bay]);
+    DB::table('user_daily_stats')->insert(['user_id' => $u->id, 'day_start' => $bay - ($bay % 86400), 'reviews' => 1]);
+    DB::table('user_card_notes')->insert(['user_id' => $u->id, 'card_id' => $the, 'is_starred' => 1, 'note' => 'ghi chú '.$nhan, 'created_at' => $bay]);
+    DB::table('search_history')->insert(['user_id' => $u->id, 'term' => 'Hund-'.$nhan, 'created_at' => $bay]);
+    DB::table('login_events')->insert(['user_id' => $u->id, 'event' => 'login', 'ip' => inet_pton('203.0.113.7'), 'user_agent' => 'Trình duyệt '.$nhan, 'created_at' => $bay]);
+    DB::table('user_devices')->insert(['user_id' => $u->id, 'device_uid' => Str::upper(Str::ulid()), 'name' => 'Máy '.$nhan, 'last_ip' => inet_pton('203.0.113.8'), 'created_at' => $bay]);
+    DB::table('push_subscriptions')->insert(['user_id' => $u->id, 'endpoint_hash' => hash('sha256', 'https://fcm.googleapis.com/fcm/send/'.$nhan), 'endpoint' => 'https://fcm.googleapis.com/fcm/send/'.$nhan, 'created_at' => $bay]);
+    DB::table('consents')->insert(['user_id' => $u->id, 'kind' => 'terms', 'document_version' => 'cu', 'granted' => 1, 'source' => 'web', 'ip' => inet_pton('203.0.113.9'), 'created_at' => $bay]);
+    $cuoc = DB::table('ai_conversations')->insertGetId(['public_id' => Str::upper(Str::ulid()), 'user_id' => $u->id, 'created_at' => $bay]);
+    DB::table('ai_messages')->insert(['conversation_id' => $cuoc, 'role' => 'user', 'content' => 'Hallo '.$nhan, 'created_at' => $bay]);
+    $ve = DB::table('support_tickets')->insertGetId(['user_id' => $u->id, 'email' => $u->email, 'subject' => 'Hỏi '.$nhan, 'created_at' => $bay]);
+    DB::table('support_messages')->insert(['ticket_id' => $ve, 'author_id' => $u->id, 'body' => 'Nội dung '.$nhan, 'created_at' => $bay]);
+    $bo = DB::table('decks')->insertGetId(['owner_type' => 'user', 'owner_id' => $u->id, 'lang' => 'de', 'name' => 'Bộ '.$nhan, 'created_at' => $bay]);
+    DB::table('deck_cards')->insert(['deck_id' => $bo, 'card_id' => $the, 'added_at' => $bay]);
 }

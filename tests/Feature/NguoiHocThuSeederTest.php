@@ -8,6 +8,8 @@ use App\Support\Ai\TrangThaiAi;
 use App\Support\HoTro\LienHe;
 use Database\Seeders\NguoiHocThuSeeder;
 use Database\Seeders\NoiDungThuSeeder;
+use App\Support\TaiKhoan\DongY;
+use App\Support\TaiKhoan\XoaTaiKhoan;
 use Illuminate\Support\Facades\DB;
 
 // Tài khoản người học thử cho test trình duyệt: một tài khoản chung, và tài khoản riêng cho test có chấm thẻ.
@@ -24,10 +26,10 @@ it('tạo tài khoản chung, tài khoản học riêng cho mỗi cỡ màn hìn
         }
     }
 
-    // Một tài khoản chung, 22 tài khoản học cho mỗi cỡ màn hình, một nhân viên (chỉ nhân viên này là nhân viên)
-    expect(count($emails))->toBe(46)
-        ->and(User::query()->count())->toBe(46)
-        ->and(User::query()->whereIn('email', $emails)->whereNotNull('email_verified_at')->count())->toBe(46)
+    // Một tài khoản chung, 24 tài khoản học cho mỗi cỡ màn hình, một nhân viên (chỉ nhân viên này là nhân viên)
+    expect(count($emails))->toBe(50)
+        ->and(User::query()->count())->toBe(50)
+        ->and(User::query()->whereIn('email', $emails)->whereNotNull('email_verified_at')->count())->toBe(50)
         ->and(User::query()->where('is_staff', true)->pluck('email')->all())->toBe([NguoiHocThuSeeder::EMAIL_QUAN_TRI])
         ->and(User::query()->where('email', NguoiHocThuSeeder::EMAIL_QUAN_TRI)->firstOrFail()->hasRole('super_admin'))->toBeTrue()
         ->and(NguoiHocThuSeeder::emailHoc('dien-thoai', 3))->toBe('hoc-dien-thoai-3@lernbuch.test');
@@ -50,7 +52,7 @@ it('tài khoản AI (12, 13) trong danh sách thử, chạy lại thì về lúc
     expect($ai->birth_date)->toBeNull()
         ->and(DanhSachThu::co($ai))->toBeTrue()
         ->and(DanhSachThu::co($thuong))->toBeFalse()
-        ->and(DB::table('consents')->where('user_id', $ai->id)->count())->toBe(0)
+        ->and(DB::table('consents')->where('user_id', $ai->id)->where('kind', 'ai_processing')->count())->toBe(0)
         ->and(DB::table('ai_requests')->where('user_id', $ai->id)->count())->toBe(0)
         ->and(CaiDatAi::tatCa()['enabled'])->toBeTrue()
         ->and(CaiDatAi::tatCa()['audience'])->toBe('testers');
@@ -189,4 +191,27 @@ it('G3 tuần 7: chạy lại seeder thì tài khoản 22 về 400 xu, không ch
     foreach (['user_achievements', 'push_subscriptions', 'user_settings'] as $bang) {
         expect(DB::table($bang)->where('user_id', $u->id)->exists())->toBeFalse();
     }
+});
+
+it('G3 tuần 8: tài khoản 1–23 và tài khoản chung đã đồng ý điều khoản phiên bản hiện tại, 24 thì chưa; 23 chờ xoá thì chạy lại về bình thường', function () {
+    $this->seed();
+    $this->seed(NguoiHocThuSeeder::class);
+    $tim = fn (int $so) => User::query()->where('email', NguoiHocThuSeeder::emailHoc('may-tinh', $so))->firstOrFail();
+
+    foreach ([1, 12, 14, 22, 23] as $so) {
+        expect(DongY::daDongY($tim($so)))->toBeTrue("tài khoản {$so}");
+    }
+    expect(DongY::daDongY(User::query()->where('email', NguoiHocThuSeeder::EMAIL)->firstOrFail()))->toBeTrue()
+        ->and(DongY::daDongY($tim(24)))->toBeFalse();
+
+    $u = $tim(23);
+    XoaTaiKhoan::yeuCau($u);
+    DongY::ghi($tim(24));
+    $this->seed(NguoiHocThuSeeder::class);
+
+    $u->refresh();
+    expect($u->status)->toBe('active')->and($u->deletion_requested_at)->toBeNull()
+        ->and(DB::table('data_requests')->where('user_id', $u->id)->exists())->toBeFalse()
+        ->and(DongY::daDongY($tim(24)))->toBeFalse()
+        ->and(DB::table('consents')->where('user_id', $tim(23)->id)->where('document_version', DongY::phienBan())->count())->toBe(2);
 });

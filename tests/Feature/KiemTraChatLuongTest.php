@@ -53,9 +53,9 @@ it('mỗi mã đúng số; mẫu tối đa 10 dòng, có liên kết sửa khi l
         'danh_tu_thieu_mao_tu', 'danh_tu_thieu_so_nhieu', 'the_chua_co_cap', 'the_loai_other', 'the_loai_adj_adv', 'dong_tu_thieu_dang', 'cau_thieu_giai_thich',
         'bo_lech_so_cau', 'bai_chua_co_bo', 'chuong_trong', 'chu_de_duoi_10', 'chu_de_10_den_19', 'bo_on_tap_chua_noi',
         'thieu_ten_anh_chu_de', 'thieu_ten_anh_chuong', 'thieu_ten_anh_bo_bai', 'thieu_ten_anh_bai',
-        'chuoi_chua_dich', 'ban_dich_chua_duyet',
+        'chuoi_chua_dich', 'ban_dich_chua_duyet', 'nguon_chua_ro_quyen',
     ]);
-    expect($ds->except(['chuoi_chua_dich', 'ban_dich_chua_duyet'])->map(fn ($d) => $d['so'])->all())->toBe([
+    expect($ds->except(['chuoi_chua_dich', 'ban_dich_chua_duyet', 'nguon_chua_ro_quyen'])->map(fn ($d) => $d['so'])->all())->toBe([
         'danh_tu_thieu_mao_tu' => 1,
         'danh_tu_thieu_so_nhieu' => 1,
         'the_chua_co_cap' => 1,          // süß (der Teig là nháp)
@@ -157,5 +157,33 @@ it('động từ chưa có dạng: thẻ động từ không dạng từ, không
         ]);
 
     DB::table('verbs')->where('infinitive', 'lesen')->update(['status' => 'draft']);
+    expect($tim()['so'])->toBe(3);
+});
+
+it('nguồn chưa rõ quyền (G3 tuần 8): đếm thẻ và bài đang hiện có nguồn unknown, forbidden hoặc không ghi nguồn; nguồn được phép, nháp, đã xoá thì không', function () {
+    $tim = fn () => collect(KiemTraChatLuong::tatCa())->firstWhere('ma', 'nguon_chua_ro_quyen');
+    $duoc = (int) DB::table('content_sources')->where('code', 'own')->value('id');
+    $chuaRo = DB::table('content_sources')->insertGetId(['code' => 'chua-ro', 'name' => 'Chưa rõ', 'commercial_use' => 'unknown', 'created_at' => time()]);
+    $cam = DB::table('content_sources')->insertGetId(['code' => 'cam', 'name' => 'Cấm', 'commercial_use' => 'forbidden', 'created_at' => time()]);
+
+    // Mọi thẻ và bài về nguồn được phép: không còn gì
+    DB::table('cards')->update(['source_id' => $duoc]);
+    DB::table('grammar_lessons')->update(['source_id' => $duoc]);
+    expect($tim()['so'])->toBe(0)->and($tim()['mau'])->toBe([]);
+
+    $m = $this->m;
+    DB::table('cards')->where('id', $m->the['das Brot'])->update(['source_id' => $chuaRo]);
+    DB::table('cards')->where('id', $m->the['die Zahl'])->update(['source_id' => $cam]);
+    DB::table('cards')->where('id', $m->the['süß'])->update(['source_id' => null]);
+    DB::table('cards')->where('id', $m->the['der Teig'])->update(['source_id' => $chuaRo]); // nháp: không tính
+    $bai = (int) DB::table('grammar_lessons')->where('status', 'published')->whereNull('deleted_at')->orderBy('id')->value('id');
+    DB::table('grammar_lessons')->where('id', $bai)->update(['source_id' => $cam]);
+
+    $d = $tim();
+    expect($d['so'])->toBe(4)
+        ->and(array_column($d['mau'], 'nhan'))->toContain('das Brot', 'die Zahl', 'süß')
+        ->and($d['mau'][3]['url'])->toBe(url('/admin/ngu-phap/'.$bai.'/edit'));
+
+    DB::table('cards')->where('id', $m->the['das Brot'])->update(['deleted_at' => time()]);
     expect($tim()['so'])->toBe(3);
 });

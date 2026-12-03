@@ -31,6 +31,15 @@ final class LuotNhap
 
     public const DANG_CHAY = ['importing', 'publishing', 'undoing'];
 
+    /** Ba mục người duyệt phải đánh dấu (G3 tuần 8). */
+    public const KIEM = ['ngon_ngu', 'su_pham', 'giay_phep'];
+
+    /** Bộ kiểm đủ, dùng ở test và lệnh. */
+    public const KIEM_DU = ['ngon_ngu' => true, 'su_pham' => true, 'giay_phep' => true];
+
+    /** Giá trị hợp lệ của commercial_use. */
+    public const QUYEN = ['allowed', 'licensed', 'forbidden', 'unknown'];
+
     /** Tải file lên: kiểm tra rồi chạy thử ngay trong yêu cầu. Còn lượt dở cùng nguồn thì từ chối, không tạo lượt. */
     public static function taiLen(User $nguoi, string $tenFile, string $chu): ContentImport
     {
@@ -115,7 +124,43 @@ final class LuotNhap
         return ContentImportItem::query()->where('import_id', $luot->id)->whereIn('kind', GhiNhap::CHON_DUOC)->whereIn('action', ['create', 'update'])->where('selected', 1)->count();
     }
 
-    public static function duyet(ContentImport $luot, User $nguoi): void
+    /**
+     * Quyền dùng của nguồn lượt này: theo Sổ giấy phép (content_sources) khi nguồn đã có, không thì theo khai báo trong file
+     * (source.license; nguồn mới chỉ được tạo ở bước Nhập). Thiếu hay lạ thì unknown.
+     *
+     * @return array{ten: string, license: string|null, commercial_use: string}
+     */
+    public static function quyenNguon(ContentImport $luot): array
+    {
+        $nguon = $luot->source_id !== null ? DB::table('content_sources')->where('id', $luot->source_id)->first(['name', 'license', 'commercial_use']) : null;
+
+        if ($nguon !== null) {
+            return ['ten' => (string) $nguon->name, 'license' => $nguon->license !== null ? (string) $nguon->license : null, 'commercial_use' => (string) $nguon->commercial_use];
+        }
+
+        $s = $luot->meta['source'] ?? [];
+        $quyen = is_array($s) && in_array($s['license'] ?? null, self::QUYEN, true) ? (string) $s['license'] : 'unknown';
+
+        return [
+            'ten' => is_array($s) ? (string) ($s['title'] ?? $s['code'] ?? '') : '',
+            'license' => is_array($s) && isset($s['license_note']) ? (string) $s['license_note'] : null,
+            'commercial_use' => $quyen,
+        ];
+    }
+
+    /** Nguồn chưa rõ quyền: người duyệt phải xác nhận chỉ lấy dữ kiện, không chép nguyên văn. */
+    public static function canChiDuKien(ContentImport $luot): bool
+    {
+        return self::quyenNguon($luot)['commercial_use'] === 'unknown';
+    }
+
+    /**
+     * Duyệt theo cổng (G3 tuần 8): người duyệt đánh dấu đủ ba mục kiểm (ngôn ngữ, sư phạm, giấy phép);
+     * nguồn cấm dùng thì không duyệt được; nguồn chưa rõ quyền thì phải xác nhận chi_du_kien.
+     *
+     * @param  array<string, mixed>  $kiem  ngon_ngu, su_pham, giay_phep, chi_du_kien
+     */
+    public static function duyet(ContentImport $luot, User $nguoi, array $kiem): void
     {
         self::can($nguoi, 'content.review');
         self::phaiLa($luot, ['checked']);
@@ -124,8 +169,33 @@ final class LuotNhap
             throw new InvalidArgumentException('Không còn mục nào để nhận: lượt này không thêm, không sửa gì.');
         }
 
-        $luot->update(['status' => 'approved', 'reviewed_by' => $nguoi->id, 'reviewed_at' => now()->getTimestamp()]);
-        NhatKy::ghi('nhap.duyet', $luot, ['status' => 'checked'], ['status' => 'approved', 'so_muc' => self::soMucNhan($luot)]);
+        foreach (self::KIEM as $muc) {
+            if (($kiem[$muc] ?? false) !== true) {
+                throw new InvalidArgumentException('Chưa đánh dấu đủ ba mục kiểm.');
+            }
+        }
+
+        $quyen = self::quyenNguon($luot)['commercial_use'];
+
+        if ($quyen === 'forbidden') {
+            throw new InvalidArgumentException('Nguồn này không được phép dùng: sửa Sổ giấy phép hoặc đổi nguồn.');
+        }
+
+        $daKiem = array_fill_keys(self::KIEM, true);
+
+        if ($quyen === 'unknown') {
+            if (($kiem['chi_du_kien'] ?? false) !== true) {
+                throw new InvalidArgumentException('Nguồn chưa rõ quyền: xác nhận chỉ lấy dữ kiện, không chép nguyên văn.');
+            }
+            $daKiem['chi_du_kien'] = true;
+        }
+
+        $bay = now()->getTimestamp();
+        $luot->update([
+            'status' => 'approved', 'reviewed_by' => $nguoi->id, 'reviewed_at' => $bay,
+            'meta' => [...($luot->meta ?? []), 'duyet' => [...$daKiem, 'nguoi' => $nguoi->id, 'luc' => $bay]],
+        ]);
+        NhatKy::ghi('nhap.duyet', $luot, ['status' => 'checked'], ['status' => 'approved', 'so_muc' => self::soMucNhan($luot), 'kiem' => $daKiem]);
     }
 
     public static function nhap(ContentImport $luot, User $nguoi): void

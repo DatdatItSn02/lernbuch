@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\DoiNgonNguController;
+use App\Http\Controllers\GoogleController;
+use App\Http\Controllers\HuyXoaController;
+use App\Http\Controllers\PhapLyController;
 use App\Http\Controllers\ServiceWorkerController;
 use App\Http\Controllers\TatNhacEmailController;
 use Illuminate\Support\Facades\Route;
@@ -22,3 +25,17 @@ Route::get('/sw.js', ServiceWorkerController::class)->name('sw');
 // Tắt nhắc học qua email từ đường dẫn trong thư (G3 tuần 7): có chữ ký, không cần đăng nhập, POST không cần CSRF (bootstrap/app.php).
 Route::get('/nhac-hoc/tat-email/{user}', [TatNhacEmailController::class, 'hoi'])->middleware(['signed', 'throttle:30,1'])->name('nhac-hoc.tat-email');
 Route::post('/nhac-hoc/tat-email/{user}', [TatNhacEmailController::class, 'tat'])->middleware(['signed', 'throttle:30,1']);
+
+// Đăng nhập Google (G3 tuần 8): chỉ chạy khi có mã của Google và đăng nhập của website đang bật, không thì 404.
+Route::middleware('throttle:20,1')->group(function () {
+    Route::get('/dang-nhap/google', [GoogleController::class, 'chuyen'])->name('google.chuyen');
+    Route::get('/dang-nhap/google/ve', [GoogleController::class, 've'])->name('google.ve');
+});
+
+// Điều khoản và Quyền riêng tư (G3 tuần 8): không cần đăng nhập, mở cả khi xem thử.
+Route::get('/dieu-khoan', [PhapLyController::class, 'dieuKhoan'])->name('dieu-khoan');
+Route::get('/quyen-rieng-tu', [PhapLyController::class, 'riengTu'])->name('quyen-rieng-tu');
+
+// Giữ tài khoản đang chờ xoá từ đường dẫn trong thư (G3 tuần 8): có chữ ký hết hạn lúc xoá hẳn, POST không cần CSRF.
+Route::get('/tai-khoan/huy-xoa/{user}', [HuyXoaController::class, 'hoi'])->middleware(['signed', 'throttle:30,1'])->name('tai-khoan.huy-xoa');
+Route::post('/tai-khoan/huy-xoa/{user}', [HuyXoaController::class, 'huy'])->middleware(['signed', 'throttle:30,1']);

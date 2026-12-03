@@ -1,0 +1,47 @@
+@extends('layouts.tai-khoan')
+
+@section('tieu-de', 'Privacy policy')
+
+@section('noi-dung')
+    @include('phap-ly._dau', ['nhanPhienBan' => 'Version', 'nhanNhap' => 'Draft, not yet reviewed by a lawyer.'])
+    <div class="phap-ly mt-6 space-y-4 text-body">
+        <h2 class="pt-4 text-title font-bold">What we store</h2>
+        <ul class="list-disc space-y-1 pl-6">
+            <li>Email, name, password (stored hashed only), time zone, interface language.</li>
+            <li>Date of birth, if you give it to use the AI features.</li>
+            <li>Study progress: cards learned, review schedule, exercise results, notes, lookup history, study streak, coins, badges.</li>
+            <li>What you send to the AI and its answers, including AI conversations.</li>
+            <li>Sign-in history (kept 90 days), IP address and browser name of signed-in devices.</li>
+            <li>Messages you send through Contact and Report a problem.</li>
+        </ul>
+        <p>Pronunciation recordings are only used for scoring and then discarded; they are not stored.</p>
+
+        <h2 class="pt-4 text-title font-bold">Why</h2>
+        <p>So you can study on any device, to schedule reviews, to send reminders if you turn them on, to answer when you contact us, to keep the website secure, and to see how it is used (totals only; no selling of data, no advertising).</p>
+
+        <h2 class="pt-4 text-title font-bold">Where it is stored, who helps process it</h2>
+        <ul class="list-disc space-y-1 pl-6">
+            <li>alwaysdata servers in France.</li>
+            <li>Google Gemini: what you send when using the AI, and lesson content for machine translation. On the free tier Google may use submitted content to improve its services; this is why the AI only opens after you agree.</li>
+            <li>Microsoft Azure: recordings when pronunciation is scored.</li>
+            <li>Google, when you sign in with Google: we only receive your name and email.</li>
+        </ul>
+
+        <h2 class="pt-4 text-title font-bold">Cookies</h2>
+        <p>Only the cookies needed to keep you signed in and remember your language. No advertising or tracking cookies.</p>
+
+        <h2 class="pt-4 text-title font-bold">Your rights</h2>
+        <ul class="list-disc space-y-1 pl-6">
+            <li>See and correct your profile in Settings.</li>
+            <li>Download all your data: Settings → Download my data.</li>
+            <li>Delete your account: Settings → Delete account. The account is locked at once and deleted permanently after {{ $choXoa }} days. Study data is deleted; we only keep consent records, order records and support messages, linked to an anonymised account.</li>
+            <li>Withdraw consent to the AI features in the AI section of the app.</li>
+        </ul>
+
+        <h2 class="pt-4 text-title font-bold">Age</h2>
+        <p>The AI features are only available from age 18.</p>
+
+        <h2 class="pt-4 text-title font-bold">Contact</h2>
+        <p>Questions about your data: <a href="mailto:{{ $lienHe }}" class="font-semibold text-tim underline underline-offset-4 hover:text-tim-strong">{{ $lienHe }}</a>. See also the <a href="{{ route('dieu-khoan') }}" class="font-semibold text-tim underline underline-offset-4 hover:text-tim-strong">Terms of use</a>.</p>
+    </div>
+@endsection

@@ -34,7 +34,16 @@ export type Toi = {
     ai: TrangThaiAi;
     /** Chế độ xem thử (tạm thời): đang dùng tài khoản khách chung, không có phần tài khoản và đăng xuất. */
     guest?: boolean;
+    /** G3 tuần 8: có mật khẩu không (tài khoản chỉ đăng nhập Google thì không); bản cũ không có khoá này thì coi là có. */
+    has_password?: boolean;
+    /** Chỉ có khi đã liên kết Google. */
+    google?: true;
+    /** Chỉ có khi cần đồng ý Điều khoản và Quyền riêng tư phiên bản hiện tại. */
+    legal?: { version: string };
 };
+
+/** Có hỏi mật khẩu khi xoá tài khoản không. */
+export const coMatKhau = (toi: Toi): boolean => toi.has_password !== false;
 
 export type HoSoMoi = Partial<{ name: string; timezone: string; goal: MucTieu | null; level: number | null; target_level: number | null; ui_locale: 'en' | 'vi' }>;
 

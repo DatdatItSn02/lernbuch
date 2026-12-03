@@ -31,6 +31,7 @@ test('đăng ký xong thì tới trang Xác minh email: đạt WCAG 2.2 AA, khô
     await page.getByLabel('Email').fill(`dang-ky-${info.project.name}-${Date.now()}@lernbuch.test`);
     await page.getByLabel('Mật khẩu', { exact: true }).fill(NGUOI_HOC_THU.matKhau);
     await page.getByLabel('Nhập lại mật khẩu').fill(NGUOI_HOC_THU.matKhau);
+    await page.getByRole('checkbox', { name: /Tôi đồng ý với/ }).check();
     await page.getByRole('button', { name: 'Tạo tài khoản' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Xác minh email' })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), 'tràn ngang (px)').toBeLessThanOrEqual(0);

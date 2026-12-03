@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Support\Ai\CaiDatAi;
 use App\Support\Ai\DanhSachThu;
 use App\Support\Ai\DongYAi;
+use App\Support\TaiKhoan\DongY;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -33,9 +34,16 @@ class NguoiHocThuSeeder extends Seeder
      * 18: chỉ dùng bàn phím ở các màn của G2 (tests/e2e/ban-phim-g2.spec.ts); 19: giao diện tiếng Anh (tests/e2e/tieng-anh.spec.ts);
      * 20: Cài đặt bổ sung, tạm ngưng, sổ tay câu sai của G3 tuần 5 (tests/e2e/tuan5.spec.ts);
      * 21: lọc theo tiến độ, dạng động từ, gợi ý tra từ của G3 tuần 6 (tests/e2e/tuan6.spec.ts; tiến độ mẫu ghi ở NoiDungThuSeeder::tienDoMau);
-     * 22: mục tiêu ngày, Thành tích, nhắc học của G3 tuần 7 (tests/e2e/tuan7.spec.ts).
+     * 22: mục tiêu ngày, Thành tích, nhắc học của G3 tuần 7 (tests/e2e/tuan7.spec.ts);
+     * 23: tải dữ liệu, xoá tài khoản; 24: chưa đồng ý điều khoản phiên bản hiện tại (G3 tuần 8, tests/e2e/tuan8.spec.ts).
      */
-    public const SO_TAI_KHOAN_HOC = 22;
+    public const SO_TAI_KHOAN_HOC = 24;
+
+    /** Tài khoản xin xoá trong tests/e2e/tuan8.spec.ts; mỗi lần chạy seeder thì về bình thường (đang học, không yêu cầu dữ liệu nào). */
+    public const TAI_KHOAN_XOA = [23];
+
+    /** Tài khoản chưa đồng ý điều khoản (dải ở Hôm nay); mọi tài khoản thử khác được ghi đồng ý phiên bản hiện tại. */
+    public const TAI_KHOAN_CHUA_DONG_Y = [24];
 
     /** Tài khoản của tests/e2e/tuan5.spec.ts và tuan6.spec.ts; mỗi lần chạy seeder thì xoá cài đặt, tiến độ thẻ, kết quả bài tập, số liệu ngày. */
     public const TAI_KHOAN_TUAN_5 = [20, 21];
@@ -65,7 +73,7 @@ class NguoiHocThuSeeder extends Seeder
             return;
         }
 
-        $this->tao(self::EMAIL, 'Người học thử');
+        $this->datDongY($this->tao(self::EMAIL, 'Người học thử'), true);
 
         foreach (self::CO_MAN_HINH as $co) {
             for ($i = 1; $i <= self::SO_TAI_KHOAN_HOC; $i++) {
@@ -104,6 +112,13 @@ class NguoiHocThuSeeder extends Seeder
                 if (in_array($i, self::TAI_KHOAN_TIENG_ANH, true)) {
                     $user->forceFill(['ui_locale' => 'en'])->saveQuietly();
                 }
+
+                if (in_array($i, self::TAI_KHOAN_XOA, true)) {
+                    $user->forceFill(['status' => 'active', 'deletion_requested_at' => null])->saveQuietly();
+                    DB::table('data_requests')->where('user_id', $user->id)->delete();
+                }
+
+                $this->datDongY($user, ! in_array($i, self::TAI_KHOAN_CHUA_DONG_Y, true));
             }
         }
 
@@ -126,11 +141,21 @@ class NguoiHocThuSeeder extends Seeder
         return "hoc-{$coManHinh}-{$so}@lernbuch.test";
     }
 
-    /** Về lại lúc chưa khai ngày sinh, chưa đồng ý, chưa hỏi AI lần nào; vẫn trong danh sách thử. */
+    /** Đồng ý điều khoản (G3 tuần 8): $co = true thì có đủ đồng ý phiên bản hiện tại (thêm nếu thiếu), false thì xoá đồng ý điều khoản. */
+    private function datDongY(User $user, bool $co): void
+    {
+        if (! $co) {
+            DB::table('consents')->where('user_id', $user->id)->whereIn('kind', DongY::LOAI)->delete();
+        } elseif (! DongY::daDongY($user)) {
+            DongY::ghi($user, DongY::LOAI, 'admin');
+        }
+    }
+
+    /** Về lại lúc chưa khai ngày sinh, chưa đồng ý AI, chưa hỏi AI lần nào; vẫn trong danh sách thử. */
     private function datLaiAi(User $user): void
     {
         $user->forceFill(['birth_date' => null])->saveQuietly();
-        DB::table('consents')->where('user_id', $user->id)->delete();
+        DB::table('consents')->where('user_id', $user->id)->where('kind', DongYAi::LOAI)->delete();
         DB::table('ai_requests')->where('user_id', $user->id)->delete();
         $cuoc = DB::table('ai_conversations')->where('user_id', $user->id)->pluck('id');
         DB::table('ai_messages')->whereIn('conversation_id', $cuoc)->delete();

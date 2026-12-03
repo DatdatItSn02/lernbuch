@@ -17,3 +17,6 @@ Schedule::command('app:ai-don')->dailyAt('03:17')->name('ai-don');
 
 // Nhắc học hằng ngày (G3 tuần 7): người đã chọn giờ nhắc, qua email và thông báo trình duyệt.
 Schedule::command('app:nhac-hoc')->everyTenMinutes()->withoutOverlapping(15)->name('nhac-hoc');
+
+// Xoá hẳn tài khoản đã quá 7 ngày chờ xoá (G3 tuần 8).
+Schedule::command('app:xoa-tai-khoan')->dailyAt('03:37')->name('xoa-tai-khoan');

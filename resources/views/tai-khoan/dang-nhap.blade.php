@@ -3,6 +3,7 @@
 @section('tieu-de', __('Đăng nhập'))
 
 @section('noi-dung')
+    <x-nut-google />
     <form method="POST" action="{{ route('login.store') }}" class="mt-6" novalidate>
         @csrf
         <x-o-nhap name="email" type="email" :label="__('Email')" autocomplete="email" autofocus required />

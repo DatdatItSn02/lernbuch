@@ -40,6 +40,9 @@ class EnvProductionTest(unittest.TestCase):
         self.assertIn('AZURE_SPEECH_KEY=__AZURE_SPEECH_KEY__', mau)
         self.assertIn('AZURE_SPEECH_REGION=__AZURE_SPEECH_REGION__', mau)
         self.assertNotIn('__AZURE_SPEECH_', env_production.render(mau, {}))
+        self.assertIn('GOOGLE_CLIENT_ID=__GOOGLE_CLIENT_ID__', mau)
+        self.assertIn('GOOGLE_CLIENT_SECRET=__GOOGLE_CLIENT_SECRET__', mau)
+        self.assertNotIn('__GOOGLE_', env_production.render(mau, {}))
         # Giọng audio dự phòng: giọng nữ kerstin (03/12), có giấy phép dùng để bán trong tools/audio/giong.json
         self.assertIn('AUDIO_GIONG=de_DE-kerstin-low\n', env_production.render(mau, {}))
 
@@ -55,13 +58,21 @@ class EnvProductionTest(unittest.TestCase):
         self.assertEqual(env_production.render(mau, {}), 'AZURE_SPEECH_KEY=\nAZURE_SPEECH_REGION=\n')
 
 
+    def test_khoa_google_boc_nhay_thieu_thi_de_trong(self):
+        mau = 'GOOGLE_CLIENT_ID=__GOOGLE_CLIENT_ID__\nGOOGLE_CLIENT_SECRET=__GOOGLE_CLIENT_SECRET__\n'
+        ra = env_production.render(mau, {'GOOGLE_CLIENT_ID': '123-abc.apps.googleusercontent.com', 'GOOGLE_CLIENT_SECRET': "GOC#x$y'z"})
+        self.assertEqual(ra, "GOOGLE_CLIENT_ID='123-abc.apps.googleusercontent.com'\nGOOGLE_CLIENT_SECRET=\"GOC#x\\$y'z\"\n")
+        self.assertEqual(env_production.render(mau, {}), 'GOOGLE_CLIENT_ID=\nGOOGLE_CLIENT_SECRET=\n')
+
+
 class DienTapTest(unittest.TestCase):
     def mau(self):
         return (HERE.parents[1] / '.env.production.example').read_text(encoding='utf-8')
 
     def test_dien_tap_dung_database_thu_va_khong_co_khoa(self):
         env = {'STAGING_DB_PASSWORD': "s#t$g'1", 'DB_PASSWORD': 'Mk-That-9', 'MAIL_PASSWORD': 'Mk-Mail-9', 'GEMINI_API_KEY': 'Mk-Gem-9',
-               'AZURE_SPEECH_KEY': 'Mk-Az-9', 'AZURE_SPEECH_REGION': 'Mk-Vung-9'}
+               'AZURE_SPEECH_KEY': 'Mk-Az-9', 'AZURE_SPEECH_REGION': 'Mk-Vung-9',
+               'GOOGLE_CLIENT_ID': 'Mk-Gid-9', 'GOOGLE_CLIENT_SECRET': 'Mk-Gsec-9'}
         out = env_production.render_dien_tap(self.mau(), env)
         dong = dict(d.split('=', 1) for d in out.splitlines() if '=' in d and not d.startswith('#'))
         self.assertEqual(dong['DB_DATABASE'], 'lernbuch_staging')
@@ -71,9 +82,9 @@ class DienTapTest(unittest.TestCase):
         for k, v in {'APP_ENV': 'staging', 'AI_DRIVER': 'fake', 'PRON_DRIVER': 'fake', 'MAIL_MAILER': 'log',
                      'QUEUE_CONNECTION': 'sync', 'SESSION_DRIVER': 'array', 'CACHE_STORE': 'array'}.items():
             self.assertEqual(dong[k], v, k)
-        for k in ('GEMINI_API_KEY', 'AZURE_SPEECH_KEY', 'AZURE_SPEECH_REGION', 'MAIL_PASSWORD'):
+        for k in ('GEMINI_API_KEY', 'AZURE_SPEECH_KEY', 'AZURE_SPEECH_REGION', 'MAIL_PASSWORD', 'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET'):
             self.assertNotIn(k, dong)
-        for bi_mat in ('Mk-That-9', 'Mk-Mail-9', 'Mk-Gem-9', 'Mk-Az-9', 'Mk-Vung-9', '__'):
+        for bi_mat in ('Mk-That-9', 'Mk-Mail-9', 'Mk-Gem-9', 'Mk-Az-9', 'Mk-Vung-9', 'Mk-Gid-9', 'Mk-Gsec-9', '__'):
             self.assertNotIn(bi_mat, out)
 
     def test_dien_tap_thieu_mat_khau_thi_loi(self):

@@ -35,4 +35,14 @@ return [
         'trang_nut' => 'Turn off email reminders',
         'trang_xong' => 'Done. You can turn them back on in the app Settings.',
     ],
+    'xoa_tai_khoan' => [
+        'tieu_de' => 'Lernbuch will delete your account on :ngay',
+        'than' => 'We received a request to delete the account :email. On :ngay, your progress and all your study data will be deleted permanently. If you did not ask for this, or you changed your mind, use the button below.',
+        'nut' => 'Keep my account',
+        'trang_tieu_de' => 'Keep my account',
+        'trang_hoi' => 'Keep the account :email?',
+        'trang_xong' => 'Your account is kept. You can sign in as usual.',
+        'trang_khong_con' => 'There is no pending deletion for this account.',
+        'trang_dang_nhap' => 'Sign in',
+    ],
 ];

@@ -9,6 +9,7 @@ import { CAC_NGON_NGU, ghiCookieNgonNgu, laMaNgonNgu, ngonNgu, t, trang, type Kh
 import { guiDongY } from '../lib/ai';
 import { api, LoiApi } from '../lib/api';
 import { useCaiApp } from '../lib/caiApp';
+import { taiDuLieu, xinXoa } from '../lib/taiKhoanDuLieu';
 import { batPush, dangCoPush, GIO_NHAC, guiLaiPush, tatPush, type KetQuaPush, type NhacHocApi } from '../lib/nhacHoc';
 import { cacMuiGio } from '../lib/muiGio';
 import { tenThu } from '../lib/thu';
@@ -16,7 +17,7 @@ import { donMay, KHO_API } from '../lib/offline';
 import { useApi } from '../lib/useApi';
 import { useTitle } from '../lib/useTitle';
 import { DAILY_GOALS, NEW_COUNTS, REVIEW_LIMITS, canPersist, useStore, type FontSize, type Lang, type NewCount, type ReviewLimit, type Season, type Settings, type Theme } from '../state/store';
-import { MUC_TIEU, useTaiKhoan, type HoSoMoi, type MucTieu, type TrangThaiLuu } from '../state/taiKhoan';
+import { coMatKhau, MUC_TIEU, useTaiKhoan, type HoSoMoi, type MucTieu, type TrangThaiLuu } from '../state/taiKhoan';
 
 const SEASON_NAME = { spring: 'caiDat.muaXuan', summer: 'caiDat.muaHa', autumn: 'caiDat.muaThu', winter: 'caiDat.muaDong' } as const satisfies Record<Exclude<Season, 'auto'>, Khoa>;
 const LANGS = [
@@ -45,6 +46,24 @@ export function CaiDat() {
     const coTaiKhoan = trangThai === 'xong' && toi !== null;
     // Khách xem thử dùng chung một tài khoản: cài đặt giao diện của mỗi người chỉ nằm trên trình duyệt
     const theoTaiKhoan = coTaiKhoan && !toi.guest;
+    // G3 tuần 8: vừa xin xoá tài khoản (phiên đã hết): chỉ còn lời báo và đường về trang chủ
+    const [daXoa, setDaXoa] = useState<number | null>(null);
+
+    if (daXoa !== null) {
+        return (
+            <Sheet className="mx-auto max-w-[720px] px-5 py-6 md:px-8">
+                <h1 className="text-headline font-bold">{t('caiDat.xoaTaiKhoan')}</h1>
+                <p role="status" className="mt-4 text-body">
+                    {t('caiDat.xoaDaNhan', { ngay: new Intl.DateTimeFormat(ngonNgu(), { dateStyle: 'long' }).format(new Date(daXoa * 1000)) })}
+                </p>
+                <p className="mt-6">
+                    <a href="/" className="inline-flex min-h-11 items-center font-semibold text-tim underline-offset-2 hover:underline">
+                        {t('caiDat.veTrangChu')}
+                    </a>
+                </p>
+            </Sheet>
+        );
+    }
 
     return (
         <Sheet className="mx-auto max-w-[720px] px-5 py-6 md:px-8">
@@ -130,7 +149,7 @@ export function CaiDat() {
             {theoTaiKhoan && <LichHoc />}
             {theoTaiKhoan && <NhacHocPhan email={toi.email} />}
             {theoTaiKhoan && <MucAi />}
-            {coTaiKhoan && <TaiKhoanPhan />}
+            {coTaiKhoan && <TaiKhoanPhan onDaXoa={setDaXoa} />}
         </Sheet>
     );
 }
@@ -315,7 +334,7 @@ function MucAi() {
 }
 
 /** Mục tiêu học, trình độ, hồ sơ, máy đang đăng nhập và nút đăng xuất: chỉ có khi đã tải được tài khoản. */
-function TaiKhoanPhan() {
+function TaiKhoanPhan({ onDaXoa }: { onDaXoa: (han: number) => void }) {
     const { toi, capNhatHoSo } = useTaiKhoan();
     const uid = useId();
     const [tin, setTin] = useState<{ loai: 'xong' | 'loi'; chu: string } | null>(null);
@@ -405,6 +424,7 @@ function TaiKhoanPhan() {
                         {t('caiDat.taiKhoan')}
                     </h2>
                     <p className="mt-2 text-ink-2">{t('caiDat.email', { email: toi.email })}</p>
+                    {toi.google && <p className="mt-1 text-ink-2">{t('caiDat.daLienKetGoogle')}</p>}
                     <form
                         className="mt-4 flex flex-wrap items-end gap-3"
                         onSubmit={async (e) => {
@@ -469,10 +489,161 @@ function TaiKhoanPhan() {
 
             {!toi.guest && <MayDangNhap />}
 
+            {!toi.guest && <DuLieuPhan email={toi.email} hoiMatKhau={coMatKhau(toi)} onDaXoa={onDaXoa} />}
+
             <CaiApp />
 
             {!toi.guest && <DangXuat />}
         </>
+    );
+}
+
+/**
+ * Dữ liệu của bạn (G3 tuần 8): tải một file JSON; xoá tài khoản (xác nhận tại chỗ bằng email và mật khẩu, không dùng hộp thoại
+ * của trình duyệt). Xin xoá xong thì dọn dữ liệu trên máy như khi đăng xuất, rồi cả trang Cài đặt thay bằng lời báo.
+ */
+function DuLieuPhan({ email, hoiMatKhau, onDaXoa }: { email: string; hoiMatKhau: boolean; onDaXoa: (han: number) => void }) {
+    const uid = useId();
+    const [tai, setTai] = useState<'yen' | 'dang' | 'xong' | 'loi' | 'qua-nhieu'>('yen');
+    const [moXoa, setMoXoa] = useState(false);
+    const [nhapEmail, setNhapEmail] = useState('');
+    const [matKhau, setMatKhau] = useState('');
+    const [dangXoa, setDangXoa] = useState(false);
+    const [loiO, setLoiO] = useState<{ email?: string; password?: string; chung?: string }>({});
+
+    const taiVe = async () => {
+        if (tai === 'dang') return;
+        setTai('dang');
+        try {
+            await taiDuLieu();
+            setTai('xong');
+        } catch (e) {
+            setTai(e instanceof LoiApi && e.trangThai === 429 ? 'qua-nhieu' : 'loi');
+        }
+    };
+
+    const xoa = async (e: FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        if (dangXoa) return;
+        setLoiO({});
+        setDangXoa(true);
+        try {
+            const han = await xinXoa(nhapEmail.trim(), hoiMatKhau ? matKhau : undefined);
+            await donMay().catch(() => {});
+            onDaXoa(han);
+        } catch (loi) {
+            if (loi instanceof LoiApi && loi.trangThai === 422 && (loi.loiCua('email') || loi.loiCua('password'))) {
+                setLoiO({ email: loi.loiCua('email'), password: loi.loiCua('password') });
+            } else {
+                setLoiO({ chung: loi instanceof LoiApi && loi.trangThai === 0 ? t('loi.matMang') : loi instanceof LoiApi && loi.message && loi.ma ? loi.message : t('loi.chung') });
+            }
+            setDangXoa(false);
+        }
+    };
+
+    const chuTai = { yen: '', dang: t('caiDat.dangTai'), xong: t('caiDat.daTai'), loi: t('loi.chung'), 'qua-nhieu': t('caiDat.taiDuLieuQuaNhieu') }[tai];
+    const oNhap = 'mt-1.5 block min-h-11 w-full max-w-sm rounded-md border border-line-strong bg-paper px-3 py-2 text-body';
+
+    return (
+        <section aria-labelledby={`${uid}-du-lieu`} className="mt-10 border-t border-line pt-6">
+            <h2 id={`${uid}-du-lieu`} className="text-title font-bold">
+                {t('caiDat.duLieu')}
+            </h2>
+            <p className="mt-2 text-ink-2">{t('caiDat.taiDuLieuMoTa')}</p>
+            <button
+                type="button"
+                onClick={() => void taiVe()}
+                aria-busy={tai === 'dang' || undefined}
+                className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong px-4 font-semibold hover:bg-sunken"
+            >
+                <Download size={18} aria-hidden="true" />
+                {t('caiDat.taiDuLieu')}
+            </button>
+            <p role="status" className={`mt-2 min-h-6 text-label ${tai === 'loi' || tai === 'qua-nhieu' ? 'font-semibold text-danger' : 'text-ink-2'}`}>
+                {chuTai}
+            </p>
+
+            {!moXoa ? (
+                <button
+                    type="button"
+                    onClick={() => setMoXoa(true)}
+                    className="mt-4 min-h-11 rounded-md border border-danger bg-sheet px-4 font-semibold text-danger hover:bg-danger-tint"
+                >
+                    {t('caiDat.xoaTaiKhoan')}
+                </button>
+            ) : (
+                <form onSubmit={(e) => void xoa(e)} noValidate className="mt-4 space-y-4 border-y border-line py-4">
+                    <p className="text-body">{t('caiDat.xoaMoTa', { ngay: 7 })}</p>
+                    <div>
+                        <label htmlFor={`${uid}-xoa-email`} className="block text-label font-semibold">
+                            {t('caiDat.xoaNhapEmail')}
+                        </label>
+                        <input
+                            id={`${uid}-xoa-email`}
+                            type="email"
+                            autoComplete="off"
+                            value={nhapEmail}
+                            placeholder={email}
+                            onChange={(e) => setNhapEmail(e.target.value)}
+                            aria-invalid={loiO.email ? true : undefined}
+                            aria-describedby={loiO.email ? `${uid}-xoa-email-loi` : undefined}
+                            className={oNhap}
+                        />
+                        {loiO.email && (
+                            <p id={`${uid}-xoa-email-loi`} className="mt-1.5 text-label text-danger">
+                                {loiO.email}
+                            </p>
+                        )}
+                    </div>
+                    {hoiMatKhau && (
+                        <div>
+                            <label htmlFor={`${uid}-xoa-mat-khau`} className="block text-label font-semibold">
+                                {t('caiDat.xoaMatKhau')}
+                            </label>
+                            <input
+                                id={`${uid}-xoa-mat-khau`}
+                                type="password"
+                                autoComplete="current-password"
+                                value={matKhau}
+                                onChange={(e) => setMatKhau(e.target.value)}
+                                aria-invalid={loiO.password ? true : undefined}
+                                aria-describedby={loiO.password ? `${uid}-xoa-mat-khau-loi` : undefined}
+                                className={oNhap}
+                            />
+                            {loiO.password && (
+                                <p id={`${uid}-xoa-mat-khau-loi`} className="mt-1.5 text-label text-danger">
+                                    {loiO.password}
+                                </p>
+                            )}
+                        </div>
+                    )}
+                    <div className="flex flex-wrap gap-3">
+                        <button
+                            type="submit"
+                            disabled={dangXoa}
+                            className="min-h-11 rounded-md border border-danger bg-sheet px-4 font-bold text-danger hover:bg-danger-tint disabled:opacity-60"
+                        >
+                            {t('caiDat.xoaXacNhan')}
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setMoXoa(false);
+                                setLoiO({});
+                            }}
+                            className="min-h-11 rounded-md border border-line-strong px-4 font-semibold hover:bg-sunken"
+                        >
+                            {t('caiDat.huy')}
+                        </button>
+                    </div>
+                    {loiO.chung && (
+                        <p role="alert" className="text-label font-semibold text-danger">
+                            {loiO.chung}
+                        </p>
+                    )}
+                </form>
+            )}
+        </section>
     );
 }
 

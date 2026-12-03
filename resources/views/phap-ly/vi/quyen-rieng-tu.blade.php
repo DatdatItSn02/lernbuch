@@ -1,0 +1,47 @@
+@extends('layouts.tai-khoan')
+
+@section('tieu-de', 'Quyền riêng tư')
+
+@section('noi-dung')
+    @include('phap-ly._dau', ['nhanPhienBan' => 'Phiên bản', 'nhanNhap' => 'Bản nháp, chưa có luật sư đọc.'])
+    <div class="phap-ly mt-6 space-y-4 text-body">
+        <h2 class="pt-4 text-title font-bold">Chúng tôi lưu gì</h2>
+        <ul class="list-disc space-y-1 pl-6">
+            <li>Email, tên, mật khẩu (chỉ lưu dạng đã băm), múi giờ, tiếng giao diện.</li>
+            <li>Ngày sinh, nếu bạn khai để dùng AI.</li>
+            <li>Tiến độ học: thẻ đã học, lịch ôn, kết quả bài tập, ghi chú, lịch sử tra từ, chuỗi ngày học, xu, huy hiệu.</li>
+            <li>Câu bạn gửi cho AI và câu trả lời, các cuộc trò chuyện với AI.</li>
+            <li>Lịch sử đăng nhập (giữ 90 ngày), địa chỉ IP và tên trình duyệt của các máy đang đăng nhập.</li>
+            <li>Tin bạn gửi qua Liên hệ và Báo lỗi.</li>
+        </ul>
+        <p>Ghi âm khi luyện phát âm chỉ dùng để chấm rồi bỏ, không lưu lại.</p>
+
+        <h2 class="pt-4 text-title font-bold">Dùng để làm gì</h2>
+        <p>Để bạn học được trên mọi máy, lập lịch ôn, nhắc học nếu bạn bật, trả lời khi bạn liên hệ, giữ web an toàn và biết web được dùng thế nào (chỉ đếm tổng, không bán dữ liệu, không quảng cáo).</p>
+
+        <h2 class="pt-4 text-title font-bold">Lưu ở đâu, ai xử lý giúp</h2>
+        <ul class="list-disc space-y-1 pl-6">
+            <li>Máy chủ của alwaysdata ở Pháp.</li>
+            <li>Google Gemini: câu bạn gửi khi dùng AI và nội dung bài học khi dịch máy. Ở bậc miễn phí, Google có thể dùng nội dung gửi lên để cải thiện dịch vụ; vì vậy AI chỉ mở khi bạn đồng ý.</li>
+            <li>Microsoft Azure: ghi âm khi chấm phát âm có điểm.</li>
+            <li>Google, khi bạn đăng nhập bằng Google: chúng tôi chỉ nhận tên và email.</li>
+        </ul>
+
+        <h2 class="pt-4 text-title font-bold">Cookie</h2>
+        <p>Chỉ có cookie cần để đăng nhập và nhớ tiếng giao diện. Không có cookie quảng cáo hay theo dõi.</p>
+
+        <h2 class="pt-4 text-title font-bold">Quyền của bạn</h2>
+        <ul class="list-disc space-y-1 pl-6">
+            <li>Xem và sửa hồ sơ trong Cài đặt.</li>
+            <li>Tải toàn bộ dữ liệu của bạn: Cài đặt → Tải dữ liệu của tôi.</li>
+            <li>Xoá tài khoản: Cài đặt → Xoá tài khoản. Tài khoản khoá ngay và xoá hẳn sau {{ $choXoa }} ngày. Dữ liệu học bị xoá; chỉ giữ lại bằng chứng đồng ý, sổ sách đơn hàng và tin hỗ trợ, gắn với một tài khoản đã ẩn danh.</li>
+            <li>Rút đồng ý dùng AI trong phần AI của app.</li>
+        </ul>
+
+        <h2 class="pt-4 text-title font-bold">Tuổi</h2>
+        <p>Chức năng AI chỉ mở cho người từ 18 tuổi.</p>
+
+        <h2 class="pt-4 text-title font-bold">Liên hệ</h2>
+        <p>Câu hỏi về dữ liệu của bạn: <a href="mailto:{{ $lienHe }}" class="font-semibold text-tim underline underline-offset-4 hover:text-tim-strong">{{ $lienHe }}</a>. Xem thêm <a href="{{ route('dieu-khoan') }}" class="font-semibold text-tim underline underline-offset-4 hover:text-tim-strong">Điều khoản sử dụng</a>.</p>
+    </div>
+@endsection

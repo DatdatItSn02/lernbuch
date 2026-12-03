@@ -192,7 +192,7 @@ it('đăng ký khi đang dùng tiếng Anh: tài khoản mới có ui_locale = e
     Notification::fake();
 
     $this->withUnencryptedCookie('ngon_ngu', 'en')->post('/dang-ky', [
-        'name' => 'Anna', 'email' => 'anna@example.com', 'password' => 'hoc-tieng-duc-1', 'password_confirmation' => 'hoc-tieng-duc-1',
+        'name' => 'Anna', 'email' => 'anna@example.com', 'password' => 'hoc-tieng-duc-1', 'password_confirmation' => 'hoc-tieng-duc-1', 'dong_y' => '1',
     ])->assertRedirect('/app/hom-nay');
 
     $user = User::query()->where('email', 'anna@example.com')->firstOrFail();
@@ -202,6 +202,6 @@ it('đăng ký khi đang dùng tiếng Anh: tài khoản mới có ui_locale = e
     // Đăng ký không có cookie (test mặc định tiếng Việt): tài khoản tiếng Việt
     Auth::logout();
     $this->unencryptedCookies = [];
-    $this->post('/dang-ky', ['name' => 'Lan', 'email' => 'lan@example.com', 'password' => 'hoc-tieng-duc-1', 'password_confirmation' => 'hoc-tieng-duc-1']);
+    $this->post('/dang-ky', ['name' => 'Lan', 'email' => 'lan@example.com', 'password' => 'hoc-tieng-duc-1', 'password_confirmation' => 'hoc-tieng-duc-1', 'dong_y' => '1']);
     expect(User::query()->where('email', 'lan@example.com')->value('ui_locale'))->toBe('vi');
 });

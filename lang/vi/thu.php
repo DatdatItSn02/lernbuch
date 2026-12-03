@@ -36,4 +36,14 @@ return [
         'trang_nut' => 'Tắt nhắc học qua email',
         'trang_xong' => 'Đã tắt. Bạn bật lại được trong Cài đặt của app.',
     ],
+    'xoa_tai_khoan' => [
+        'tieu_de' => 'Lernbuch sẽ xoá tài khoản của bạn ngày :ngay',
+        'than' => 'Chúng tôi đã nhận yêu cầu xoá tài khoản :email. Ngày :ngay, tiến độ học và mọi dữ liệu học của bạn sẽ bị xoá hẳn. Nếu không phải bạn yêu cầu, hoặc bạn đổi ý, bấm nút dưới đây.',
+        'nut' => 'Giữ tài khoản',
+        'trang_tieu_de' => 'Giữ tài khoản',
+        'trang_hoi' => 'Giữ tài khoản :email?',
+        'trang_xong' => 'Đã giữ tài khoản. Bạn đăng nhập lại như bình thường.',
+        'trang_khong_con' => 'Không còn yêu cầu xoá nào cho tài khoản này.',
+        'trang_dang_nhap' => 'Đăng nhập',
+    ],
 ];

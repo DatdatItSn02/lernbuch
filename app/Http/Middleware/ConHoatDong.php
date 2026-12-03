@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Models\User;
 use App\Support\LoiApi;
+use App\Support\TaiKhoan\XoaTaiKhoan;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -31,7 +32,7 @@ class ConHoatDong
             $request->session()->invalidate();
             $request->session()->regenerateToken();
             // Trang đăng nhập (app chuyển tới sau lỗi API, hoặc trang web chuyển thẳng) hiện lời báo bị khoá ở ô email
-            $request->session()->flash('errors', (new ViewErrorBag)->put('default', new MessageBag(['email' => [__('auth.bi_khoa')]])));
+            $request->session()->flash('errors', (new ViewErrorBag)->put('default', new MessageBag(['email' => [__($user->status === XoaTaiKhoan::CHO_XOA ? 'auth.cho_xoa' : 'auth.bi_khoa')]])));
         }
 
         if ($request->is('api/*') || $request->expectsJson()) {

@@ -4,5 +4,12 @@ return [
     'failed' => 'Email hoặc mật khẩu không đúng.',
     'password' => 'Mật khẩu không đúng.',
     'throttle' => 'Bạn nhập sai quá nhiều lần. Thử lại sau :seconds giây.',
+    'can_dong_y' => 'Bạn cần đồng ý với Điều khoản và Quyền riêng tư để tạo tài khoản.',
+    'cho_xoa' => 'Tài khoản này đang chờ xoá. Muốn giữ lại, hãy mở thư chúng tôi đã gửi và bấm "Giữ tài khoản".',
+    'google_loi' => 'Chưa đăng nhập được bằng Google. Thử lại sau ít phút.',
+    'google_huy' => 'Bạn đã huỷ đăng nhập bằng Google.',
+    'google_chua_xac_minh' => 'Email Google này chưa được xác minh.',
+    'google_nhan_vien' => 'Tài khoản nhân viên đăng nhập bằng mật khẩu và mã hai bước.',
+    'google_qua_nhieu' => 'Mạng này đã tạo quá nhiều tài khoản. Thử lại sau.',
     'bi_khoa' => 'Tài khoản này đã bị khoá. Nếu bạn nghĩ đây là nhầm lẫn, hãy liên hệ quản trị viên Lernbuch.',
 ];
