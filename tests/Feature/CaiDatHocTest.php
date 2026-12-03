@@ -108,3 +108,21 @@ it('G3 tuần 4: khối Lịch ôn chỉ đọc, ghi lịch đang dùng và số
     $this->get('/admin/cai-dat-hoc')->assertOk()->assertSee('FSRS-6, từ 07/12/2026 15:00 (giờ Việt Nam)')->assertSee('1 / 2 thẻ đã học');
     expect(TrangCaiDatHoc::lichDangDung())->toStartWith('FSRS-6');
 });
+
+it('G3 tuần 7: khối Nhắc học lưu công tắc và trần thư, ghi nhật ký; trần ngoài khoảng thì báo lỗi; giá trị hỏng thì dùng mặc định', function () {
+    expect(CaiDatHoc::nhac())->toBe(['bat' => true, 'email_moi_ngay' => 100]);
+    $this->actingAs(nhanVienHoc('super_admin'));
+
+    Livewire::test(TrangCaiDatHoc::class)->assertFormSet(['nhac' => ['bat' => true, 'email_moi_ngay' => 100]])
+        ->fillForm(['nhac' => ['bat' => false, 'email_moi_ngay' => 30]])->call('save')->assertHasNoFormErrors();
+    expect(CaiDatHoc::nhac())->toBe(['bat' => false, 'email_moi_ngay' => 30])
+        ->and(json_decode(DB::table('audit_logs')->where('action', 'setting.update')->latest('id')->value('changes'), true)['after'])
+        ->toEqual([CaiDatHoc::TEN_NHAC => ['bat' => false, 'email_moi_ngay' => 30]]);
+
+    Livewire::test(TrangCaiDatHoc::class)->fillForm(['nhac' => ['bat' => true, 'email_moi_ngay' => 2001]])->call('save')
+        ->assertHasFormErrors(['nhac.email_moi_ngay']);
+    expect(CaiDatHoc::nhac()['email_moi_ngay'])->toBe(30);
+
+    DB::table('settings')->where('name', CaiDatHoc::TEN_NHAC)->update(['value' => json_encode(['bat' => 'co', 'email_moi_ngay' => -4])]);
+    expect(CaiDatHoc::nhac())->toBe(['bat' => true, 'email_moi_ngay' => 100]);
+});

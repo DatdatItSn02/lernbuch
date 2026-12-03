@@ -23,4 +23,16 @@ return [
         'nut' => 'Open in Lernbuch',
         'loi_cuoi' => 'Reply on the Contact page of the app, not to this email.',
     ],
+    'nhac_hoc' => [
+        'tieu_de' => 'Time for your German',
+        'giu_chuoi' => 'Study today to keep your :n-day streak.',
+        'den_han' => 'Cards waiting for review: :n.',
+        'tu_moi' => 'Take a few minutes for new words today.',
+        'nut' => 'Study now',
+        'loi_cuoi' => 'You get this email because email reminders are on in your Lernbuch settings.',
+        'tat' => 'Turn off email reminders: :link',
+        'trang_hoi' => 'Turn off email reminders for :email?',
+        'trang_nut' => 'Turn off email reminders',
+        'trang_xong' => 'Done. You can turn them back on in the app Settings.',
+    ],
 ];

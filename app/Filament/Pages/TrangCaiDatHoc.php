@@ -8,6 +8,7 @@ use App\Support\NhatKy;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
@@ -57,7 +58,7 @@ class TrangCaiDatHoc extends Page
 
     public function mount(): void
     {
-        $this->form->fill(['nguong' => CaiDatHoc::nguong()]);
+        $this->form->fill(['nguong' => CaiDatHoc::nguong(), 'nhac' => CaiDatHoc::nhac()]);
     }
 
     public function form(Schema $schema): Schema
@@ -88,6 +89,13 @@ class TrangCaiDatHoc extends Page
                 ->description('Chấm một thẻ nhanh hơn ngưỡng (tính từ lượt chấm trước, hoặc từ lúc thẻ hiện) thì vẫn ghi tiến độ nhưng không cộng xu. 0 là không chặn.')
                 ->columns(2)
                 ->schema($o),
+            Section::make('Nhắc học')
+                ->description('Lệnh app:nhac-hoc chạy mười phút một lần, nhắc người đã bật nhắc học vào giờ họ chọn (mỗi ngày tối đa một lần). Trần thư: số thư nhắc tối đa mỗi ngày, hết trần thì chỉ còn thông báo trên máy.')
+                ->columns(2)
+                ->schema([
+                    Toggle::make('nhac.bat')->label('Bật nhắc học'),
+                    TextInput::make('nhac.email_moi_ngay')->label('Thư nhắc tối đa mỗi ngày')->required()->integer()->minValue(0)->maxValue(CaiDatHoc::EMAIL_MOI_NGAY_TOI_DA),
+                ]),
         ]);
     }
 
@@ -114,7 +122,7 @@ class TrangCaiDatHoc extends Page
     {
         abort_unless(static::canAccess(), 403);
 
-        /** @var array{nguong: array<string, int|string>} $data */
+        /** @var array{nguong: array<string, int|string>, nhac: array{bat: bool, email_moi_ngay: int|string}} $data */
         $data = $this->form->getState();
         $truoc = CaiDatHoc::nguong();
         $nguoi = auth()->id();
@@ -123,6 +131,14 @@ class TrangCaiDatHoc extends Page
 
         if ($sau !== $truoc) {
             NhatKy::ghi('setting.update', null, [CaiDatHoc::TEN_NGUONG => $truoc], [CaiDatHoc::TEN_NGUONG => $sau]);
+        }
+
+        $nhacTruoc = CaiDatHoc::nhac();
+        CaiDatHoc::luuNhac((bool) $data['nhac']['bat'], (int) $data['nhac']['email_moi_ngay'], $nguoi !== null ? (int) $nguoi : null);
+        $nhacSau = CaiDatHoc::nhac();
+
+        if ($nhacSau !== $nhacTruoc) {
+            NhatKy::ghi('setting.update', null, [CaiDatHoc::TEN_NHAC => $nhacTruoc], [CaiDatHoc::TEN_NHAC => $nhacSau]);
         }
 
         Notification::make()->success()->title('Đã lưu')->send();

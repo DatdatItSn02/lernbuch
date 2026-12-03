@@ -32,6 +32,40 @@ final class CaiDatHoc
     /** Lý do không cộng xu ghi vào review_logs.no_coin_reason. */
     public const CHAM_QUA_NHANH = 'too_fast';
 
+    /** Tên dòng settings của nhắc học (G3 tuần 7). */
+    public const TEN_NHAC = 'hoc.nhac_hoc';
+
+    public const NHAC_MAC_DINH = ['bat' => true, 'email_moi_ngay' => 100];
+
+    public const EMAIL_MOI_NGAY_TOI_DA = 2000;
+
+    /** @return array{bat: bool, email_moi_ngay: int} công tắc chung và trần thư nhắc mỗi ngày */
+    public static function nhac(): array
+    {
+        $v = json_decode((string) DB::table('settings')->where('name', self::TEN_NHAC)->value('value'), true);
+        $ra = self::NHAC_MAC_DINH;
+
+        if (is_array($v) && is_bool($v['bat'] ?? null)) {
+            $ra['bat'] = $v['bat'];
+        }
+
+        if (is_array($v) && is_int($v['email_moi_ngay'] ?? null) && $v['email_moi_ngay'] >= 0 && $v['email_moi_ngay'] <= self::EMAIL_MOI_NGAY_TOI_DA) {
+            $ra['email_moi_ngay'] = $v['email_moi_ngay'];
+        }
+
+        return $ra;
+    }
+
+    public static function luuNhac(bool $bat, int $emailMoiNgay, ?int $nguoiSua): void
+    {
+        $gia = ['bat' => $bat, 'email_moi_ngay' => max(0, min(self::EMAIL_MOI_NGAY_TOI_DA, $emailMoiNgay))];
+        DB::table('settings')->upsert(
+            [['name' => self::TEN_NHAC, 'value' => json_encode($gia), 'is_secret' => 0, 'updated_at' => now()->getTimestamp(), 'updated_by' => $nguoiSua]],
+            ['name'],
+            ['value', 'updated_at', 'updated_by'],
+        );
+    }
+
     /** @return array<string, int> ngưỡng (ms) theo chế độ: giá trị đã lưu, thiếu hoặc lạ thì lấy mặc định */
     public static function nguong(): array
     {

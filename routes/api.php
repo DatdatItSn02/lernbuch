@@ -13,6 +13,7 @@ use App\Http\Controllers\Api\V1\LienHeController;
 use App\Http\Controllers\Api\V1\NguPhapController;
 use App\Http\Controllers\Api\V1\NoiDungController;
 use App\Http\Controllers\Api\V1\PhienController;
+use App\Http\Controllers\Api\V1\NhacHocController;
 use App\Http\Controllers\Api\V1\SoTayController;
 use App\Http\Controllers\Api\V1\ThanhTichController;
 use App\Http\Controllers\Api\V1\ToiController;
@@ -49,6 +50,11 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     // G3 tuần 7: thành tích (xu, chuỗi, huy hiệu), nhắc học
     Route::get('thanh-tich', [ThanhTichController::class, 'show']);
     Route::post('thanh-tich/dong-bang', [ThanhTichController::class, 'muaDongBang'])->middleware('throttle:10,1');
+    Route::get('nhac-hoc', [NhacHocController::class, 'show']);
+    Route::put('nhac-hoc', [NhacHocController::class, 'update']);
+    Route::get('nhac-hoc/noi-dung', [NhacHocController::class, 'noiDung']);
+    Route::post('nhac-hoc/thiet-bi', [NhacHocController::class, 'dangKy'])->middleware('throttle:20,1');
+    Route::delete('nhac-hoc/thiet-bi', [NhacHocController::class, 'huyDangKy']);
 
     // Học: Hôm nay, phiên học, lượt chấm gửi theo lô (hàng chờ trên máy gửi lại khi có mạng)
     Route::get('hom-nay', [HocController::class, 'homNay']);

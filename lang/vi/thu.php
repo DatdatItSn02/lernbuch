@@ -24,4 +24,16 @@ return [
         'nut' => 'Xem trong Lernbuch',
         'loi_cuoi' => 'Bạn trả lời tiếp ngay trong trang Liên hệ của app, không trả lời thư này.',
     ],
+    'nhac_hoc' => [
+        'tieu_de' => 'Đến giờ học tiếng Đức',
+        'giu_chuoi' => 'Học hôm nay để giữ chuỗi :n ngày.',
+        'den_han' => 'Có :n thẻ đang chờ ôn.',
+        'tu_moi' => 'Dành vài phút cho từ mới hôm nay nhé.',
+        'nut' => 'Học ngay',
+        'loi_cuoi' => 'Bạn nhận thư này vì đã bật nhắc học qua email trong Cài đặt của Lernbuch.',
+        'tat' => 'Tắt nhắc học qua email: :link',
+        'trang_hoi' => 'Tắt nhắc học qua email cho :email?',
+        'trang_nut' => 'Tắt nhắc học qua email',
+        'trang_xong' => 'Đã tắt. Bạn bật lại được trong Cài đặt của app.',
+    ],
 ];

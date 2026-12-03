@@ -251,11 +251,11 @@ Máy chủ. `lang/*/api.php`: `khong_du_xu` (Chưa đủ xu. / Not enough coins.
 
 ### Đợt 2: máy chủ, phần nhắc học
 
-- [ ] **T6. `NhacHoc`, `NhacHocController`** (cài đặt, nội dung). 1.7.
-- [ ] **T7. `config/push.php`, `KhoaPush`, `GuiPush`, API thiết bị.** 1.7, 1.9.
-- [ ] **T8. `NhacHocHomNay`, `KenhPush`, lệnh `app:nhac-hoc`, lịch, trang tắt email.** 1.8. Test `HangDoiTest` so `schedule:list` bằng regex: thêm việc mới không được làm nó hỏng.
-- [ ] **T9. Quản trị.** 1.11.
-- [ ] **Đẩy đợt 2.**
+- [x] **T6. `NhacHoc`, `NhacHocController`** (cài đặt, nội dung). 1.7.
+- [x] **T7. `config/push.php`, `KhoaPush`, `GuiPush`, API thiết bị.** 1.7, 1.9.
+- [x] **T8. `NhacHocHomNay`, `KenhPush`, lệnh `app:nhac-hoc`, lịch, trang tắt email.** 1.8. Test `HangDoiTest` so `schedule:list` bằng regex: thêm việc mới không được làm nó hỏng.
+- [x] **T9. Quản trị.** 1.11.
+- [x] **Đẩy đợt 2.**
 
 ### Đợt 3: app
 

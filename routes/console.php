@@ -14,3 +14,7 @@ Schedule::job(new GhiNhip)->everyMinute()->name('ghi-nhip');
 
 // AI: xoá đoạn trích câu hỏi quá 30 ngày và cache AI đã hết hạn.
 Schedule::command('app:ai-don')->dailyAt('03:17')->name('ai-don');
+
+// Nhắc học hằng ngày (G3 tuần 7): người đã chọn giờ nhắc, qua email và thông báo trình duyệt.
+Schedule::command('app:nhac-hoc')->everyTenMinutes()->withoutOverlapping(15)->name('nhac-hoc');
+
