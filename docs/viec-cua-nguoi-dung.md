@@ -1,6 +1,6 @@
 # Việc của bạn, từ G2 tuần 3 đến nay
 
-Viết 30/11/2026, cập nhật 04/12 (soạn G3 tuần 8). Đây là những việc chỉ bạn làm được (đặt khoá, bấm trên tài khoản của bạn, đọc và quyết định). Web thật đang chạy bình thường; không việc nào dưới đây làm web hỏng nếu để chậm. Claude không bao giờ cần biết giá trị khoá hay mật khẩu: đừng dán chúng vào khung chat.
+Viết 30/11/2026, cập nhật 04/12 (G3 tuần 8 code xong). Đây là những việc chỉ bạn làm được (đặt khoá, bấm trên tài khoản của bạn, đọc và quyết định). Web thật đang chạy bình thường; không việc nào dưới đây làm web hỏng nếu để chậm. Claude không bao giờ cần biết giá trị khoá hay mật khẩu: đừng dán chúng vào khung chat.
 
 ## Tóm tắt
 
@@ -123,6 +123,7 @@ Khi nào bán thật thì cần lên gói trả tiền của alwaysdata (gói Fr
 - **Dịch máy, tới 03/12:** đã lưu thêm 1.267 bản dịch ở lượt chiều 03/12, còn 646 chuỗi chưa dịch. Muốn dịch nốt thì nhắn Claude (mỗi ngày dùng tối đa nửa hạn mức Gemini).
 - **Tuần 6: trên web thật từ 03/12** (bản `cd94e80`, không có migration). Thử Tra từ (gõ sai một từ, lọc Đang học, Đã thuộc), trang chủ đề (ô lọc theo tiến độ), thẻ động từ (dòng ba dạng chính). Ở `/admin` → **Kiểm tra chất lượng** có dòng mới "Động từ chưa có dạng" (ước chừng 570 thẻ): đây là việc nội dung, sửa dần ở trang sửa thẻ hoặc thêm vào bảng động từ.
 - **Tuần 7: trên web thật từ 04/12** (bản `64cbf5a`; database được sao lưu trước). mục tiêu ngày, chuỗi, đóng băng, huy hiệu, nhắc học; diễn tập đạt (thêm 1 cột, migration 29 ms). Sau khi lên web, bạn bật thử nhắc học trên điện thoại của mình (Cài đặt → Nhắc học; iPhone cần thêm Lernbuch vào Màn hình chính trước); trần số thư mỗi ngày và công tắc chung ở `/admin` → Cài đặt học → Nhắc học. Lưu ý: khi web còn ở chế độ xem thử (khách dùng chung), khách không bật được nhắc học, không nhận huy hiệu.
+- **Tuần 8: code xong, chờ bạn đồng ý đưa lên web** (nhánh `work/g3-tuan8`, không có migration, diễn tập đạt). Có: đăng nhập Google (nút chỉ hiện sau khi bạn làm mục 13 và khi đăng nhập của website đang bật), tải dữ liệu và xoá tài khoản ở Cài đặt, trang `/dieu-khoan` và `/quyen-rieng-tu` (bản nháp, mục 14), ô đồng ý khi đăng ký, dải mời đồng ý ở Hôm nay cho người cũ, nút Duyệt của lượt nhập đòi ba mục kiểm, Sổ giấy phép tải ra CSV (trang Nguồn), trang `/admin` → Người dùng → **Đo việc học**.
 
 ## 13. Mã đăng nhập Google (cho G3 tuần 8)
 

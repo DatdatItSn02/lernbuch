@@ -263,3 +263,6 @@ Nhãn quản trị (chỉ tiếng Việt): ba ô duyệt: "Ngôn ngữ: tiếng 
 - **Trang Đo việc học** đặt ở nhóm "Người dùng" (quyền `users.view`), không ở "Hệ thống".
 - **`datLaiAi` của seeder** chỉ xoá đồng ý AI (`ai_processing`), không xoá đồng ý điều khoản; test seeder sửa theo.
 - **Lệnh xoá thật bị lỗi giữa chừng** trả mã thoát 1 (lịch vẫn chạy lại hôm sau).
+- **Đường dẫn "Giữ tài khoản"** phải truyền hạn dạng thời điểm (`CarbonImmutable`): số nguyên bị `temporarySignedRoute` hiểu là số giây tính từ bây giờ (test hết hạn bắt được).
+- **Khoá `has_password`** làm test cũ `ApiTaiKhoanTest` (không được có chữ "password") hỏng: sửa test thành không có khoá `"password"` và không có mã băm `$2y$`.
+- **Kết quả kiểm (04/12, commit `2e5fed7`):** php 19/19, web 10/10 (có `[anh]`), nightly đạt, Impeccable 0 lỗi trên 6 màn mới. Diễn tập đạt: không migration, `app:xoa-tai-khoan --thu` sẽ xoá 0 tài khoản, `app:do-viec-hoc` chạy được trên bản sao dữ liệu thật (3 người học mới trong 30 ngày).
