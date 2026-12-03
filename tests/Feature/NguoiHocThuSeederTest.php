@@ -23,10 +23,10 @@ it('tạo tài khoản chung, tài khoản học riêng cho mỗi cỡ màn hìn
         }
     }
 
-    // Một tài khoản chung, 19 tài khoản học cho mỗi cỡ màn hình, một nhân viên (chỉ nhân viên này là nhân viên)
-    expect(count($emails))->toBe(40)
-        ->and(User::query()->count())->toBe(40)
-        ->and(User::query()->whereIn('email', $emails)->whereNotNull('email_verified_at')->count())->toBe(40)
+    // Một tài khoản chung, 20 tài khoản học cho mỗi cỡ màn hình, một nhân viên (chỉ nhân viên này là nhân viên)
+    expect(count($emails))->toBe(42)
+        ->and(User::query()->count())->toBe(42)
+        ->and(User::query()->whereIn('email', $emails)->whereNotNull('email_verified_at')->count())->toBe(42)
         ->and(User::query()->where('is_staff', true)->pluck('email')->all())->toBe([NguoiHocThuSeeder::EMAIL_QUAN_TRI])
         ->and(User::query()->where('email', NguoiHocThuSeeder::EMAIL_QUAN_TRI)->firstOrFail()->hasRole('super_admin'))->toBeTrue()
         ->and(NguoiHocThuSeeder::emailHoc('dien-thoai', 3))->toBe('hoc-dien-thoai-3@lernbuch.test');
@@ -123,4 +123,23 @@ it('tài khoản 19 dùng giao diện tiếng Anh, chạy lại thì về tiến
     expect($anh->fresh()->ui_locale)->toBe('en')
         ->and(User::query()->where('email', NguoiHocThuSeeder::emailHoc('may-tinh', 19))->value('ui_locale'))->toBe('en')
         ->and(User::query()->where('email', NguoiHocThuSeeder::emailHoc('may-tinh', 18))->value('ui_locale'))->toBe('vi');
+});
+
+it('G3 tuần 5: chạy lại seeder thì tài khoản 20 về lúc chưa đổi cài đặt, chưa có tiến độ, chưa có câu sai', function () {
+    $this->seed();
+    $this->seed(NguoiHocThuSeeder::class);
+    $u = User::query()->where('email', NguoiHocThuSeeder::emailHoc('may-tinh', 20))->firstOrFail();
+    $khac = User::query()->where('email', NguoiHocThuSeeder::emailHoc('may-tinh', 1))->firstOrFail();
+    foreach ([$u, $khac] as $x) {
+        DB::table('user_settings')->insert(['user_id' => $x->id, 'new_per_session' => 10, 'daily_goal' => 20, 'prefs' => '{"review_limit":50}', 'updated_at' => 1]);
+        DB::table('card_progress')->insert(['user_id' => $x->id, 'card_id' => 1, 'box' => 1, 'reps' => 1, 'lapses' => 0, 'suspended_at' => 1]);
+        DB::table('user_exercise_stats')->insert(['user_id' => $x->id, 'exercise_id' => 1, 'wrong_count' => 1]);
+    }
+
+    $this->seed(NguoiHocThuSeeder::class);
+
+    foreach (['user_settings', 'card_progress', 'user_exercise_stats'] as $bang) {
+        expect(DB::table($bang)->where('user_id', $u->id)->exists())->toBeFalse()
+            ->and(DB::table($bang)->where('user_id', $khac->id)->exists())->toBeTrue();
+    }
 });
