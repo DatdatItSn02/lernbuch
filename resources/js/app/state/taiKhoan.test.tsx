@@ -8,8 +8,43 @@ import { CHO_GUI_MS, CHO_KEY, khacNhau, tuApi, veApi } from './taiKhoan';
 describe('đổi cài đặt giữa app và API', () => {
     it('0 từ mới mỗi lượt là "tất cả", ngôn ngữ nghĩa là danh sách mã', () => {
         const s = tuApi({ new_per_session: 0, daily_goal: 20, theme: 'dark', font_size: 'lg', season: 'winter', meaning_langs: ['vi', 'zh'] });
-        expect(s).toEqual({ theme: 'dark', fontSize: 'lg', season: 'winter', newPerSession: 'all', langs: { vi: true, en: false, zh: true } });
-        expect(veApi(s)).toEqual({ theme: 'dark', font_size: 'lg', season: 'winter', new_per_session: 0, meaning_langs: ['vi', 'zh'] });
+        expect(s).toEqual({
+            theme: 'dark',
+            fontSize: 'lg',
+            season: 'winter',
+            newPerSession: 'all',
+            langs: { vi: true, en: false, zh: true },
+            highContrast: false,
+            reducedMotion: false,
+            studyDays: [1, 2, 3, 4, 5, 6, 7],
+            reviewLimit: 0,
+        });
+        expect(veApi(s)).toEqual({
+            theme: 'dark',
+            font_size: 'lg',
+            season: 'winter',
+            new_per_session: 0,
+            meaning_langs: ['vi', 'zh'],
+            high_contrast: false,
+            reduced_motion: false,
+            study_days: [1, 2, 3, 4, 5, 6, 7],
+            review_limit: 0,
+        });
+    });
+
+    it('G3 tuần 5: ngày học, giới hạn ôn, trợ năng qua lại với API; giá trị lạ về mặc định; khacNhau thấy từng khoá', () => {
+        const s = tuApi({ new_per_session: 10, daily_goal: 20, theme: 'light', font_size: 'md', season: 'auto', meaning_langs: ['vi'],
+            study_days: [6, 1, 1, 9], review_limit: 100, high_contrast: true, reduced_motion: true });
+        expect([s.studyDays, s.reviewLimit, s.highContrast, s.reducedMotion]).toEqual([[1, 6], 100, true, true]);
+        expect(tuApi({ new_per_session: 10, daily_goal: 20, theme: 'light', font_size: 'md', season: 'auto', meaning_langs: [], study_days: [], review_limit: 75 }))
+            .toMatchObject({ studyDays: [1, 2, 3, 4, 5, 6, 7], reviewLimit: 0, highContrast: false, reducedMotion: false });
+        expect(khacNhau(defaultSettings, { ...defaultSettings, studyDays: [1, 2, 3, 4, 5], reviewLimit: 50, highContrast: true })).toEqual({
+            studyDays: [1, 2, 3, 4, 5],
+            reviewLimit: 50,
+            highContrast: true,
+        });
+        expect(veApi({ studyDays: [2], reducedMotion: true })).toEqual({ study_days: [2], reduced_motion: true });
+        expect(khacNhau(defaultSettings, { ...defaultSettings, studyDays: [1, 2, 3, 4, 5, 6, 7] })).toBeNull();
     });
 
     it('giá trị lạ từ máy chủ về mặc định, không làm vỡ app', () => {

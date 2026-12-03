@@ -6,6 +6,8 @@ export type FontSize = 'sm' | 'md' | 'lg';
 export type Season = 'auto' | 'spring' | 'summer' | 'autumn' | 'winter';
 export type Lang = 'vi' | 'en' | 'zh';
 export type NewCount = 10 | 20 | 30 | 50 | 100 | 'all';
+/** Số thẻ ôn tối đa mỗi ngày; 0 = không giới hạn (G3 tuần 5). */
+export type ReviewLimit = 0 | 50 | 100 | 200;
 
 export type Settings = {
     theme: Theme;
@@ -13,6 +15,11 @@ export type Settings = {
     season: Season;
     langs: Record<Lang, boolean>;
     newPerSession: NewCount;
+    /** G3 tuần 5: trợ năng (lưu cả trên trình duyệt), ngày học trong tuần (1 = thứ Hai … 7 = Chủ nhật), giới hạn ôn. */
+    highContrast: boolean;
+    reducedMotion: boolean;
+    studyDays: number[];
+    reviewLimit: ReviewLimit;
 };
 
 // Tiến độ học, xu, sổ tay nằm ở máy chủ; ở đây chỉ còn cài đặt (đồng bộ theo tài khoản trong taiKhoan.tsx).
@@ -30,12 +37,24 @@ export const defaultSettings: Settings = {
     season: 'auto',
     langs: { vi: true, en: true, zh: true },
     newPerSession: 10,
+    highContrast: false,
+    reducedMotion: false,
+    studyDays: [1, 2, 3, 4, 5, 6, 7],
+    reviewLimit: 0,
 };
 
 const THEMES: readonly Theme[] = ['light', 'dark'];
 const FONT_SIZES: readonly FontSize[] = ['sm', 'md', 'lg'];
 const SEASONS: readonly Season[] = ['auto', 'spring', 'summer', 'autumn', 'winter'];
 export const NEW_COUNTS: readonly NewCount[] = [10, 20, 30, 50, 100, 'all'];
+export const REVIEW_LIMITS: readonly ReviewLimit[] = [50, 100, 200, 0];
+
+/** Ngày học hợp lệ: số nguyên 1–7, không trùng, xếp tăng, ít nhất một ngày; sai thì mọi ngày. */
+export function sanitizeStudyDays(v: unknown): number[] {
+    if (!Array.isArray(v)) return [...defaultSettings.studyDays];
+    const ngay = [...new Set(v.filter((x): x is number => Number.isInteger(x) && x >= 1 && x <= 7))].sort((a, b) => a - b);
+    return ngay.length > 0 ? ngay : [...defaultSettings.studyDays];
+}
 
 const pick = <T,>(v: unknown, allowed: readonly T[], fallback: T): T => ((allowed as readonly unknown[]).includes(v) ? (v as T) : fallback);
 
@@ -50,6 +69,10 @@ export function sanitizeSettings(raw: unknown): Settings {
         season: pick(s.season, SEASONS, defaultSettings.season),
         langs: { vi: lang('vi'), en: lang('en'), zh: lang('zh') },
         newPerSession: pick(s.newPerSession, NEW_COUNTS, defaultSettings.newPerSession),
+        highContrast: typeof s.highContrast === 'boolean' ? s.highContrast : false,
+        reducedMotion: typeof s.reducedMotion === 'boolean' ? s.reducedMotion : false,
+        studyDays: sanitizeStudyDays(s.studyDays),
+        reviewLimit: pick(s.reviewLimit, REVIEW_LIMITS, defaultSettings.reviewLimit),
     };
 }
 
@@ -101,6 +124,12 @@ export function initialState(settings: Settings = defaultSettings): State {
     return { settings };
 }
 
+/** Có nên giảm chuyển động không: bật trong Cài đặt, hoặc máy yêu cầu. */
+export function giamChuyenDong(): boolean {
+    if (document.documentElement.dataset.motion === 'reduce') return true;
+    return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 export function seasonOf(date: Date): Exclude<Season, 'auto'> {
     const m = date.getMonth() + 1;
     if (m >= 3 && m <= 5) return 'spring';
@@ -123,6 +152,11 @@ export function StoreProvider({ children, initial }: { children: ReactNode; init
         html.dataset.theme = state.settings.theme;
         html.dataset.fontSize = state.settings.fontSize;
         html.dataset.season = season;
+        // Tắt thì bỏ hẳn thuộc tính (CSS chỉ đọc khi có): tương phản cao, giảm chuyển động (G3 tuần 5)
+        if (state.settings.highContrast) html.dataset.contrast = 'high';
+        else delete html.dataset.contrast;
+        if (state.settings.reducedMotion) html.dataset.motion = 'reduce';
+        else delete html.dataset.motion;
     }, [state.settings, season]);
 
     useEffect(() => {

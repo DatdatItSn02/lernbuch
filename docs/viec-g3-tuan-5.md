@@ -176,20 +176,20 @@ Dải 14 ngày: ngày nghỉ (`rest`) có chữ "nghỉ" cho trình đọc màn 
 
 ### Đợt 1: máy chủ
 
-- [ ] **T1. Migration, `schema.sql`.** 1.2.
-- [ ] **T2. Cài đặt, cấp muốn đạt.** 1.3.
-- [ ] **T3. Tạm ngưng.** 1.4.
-- [ ] **T4. Sổ tay câu sai.** 1.5.
-- [ ] **T5. Hôm nay, giới hạn ôn.** 1.6.
-- [ ] **Đẩy đợt 1.**
+- [x] **T1. Migration, `schema.sql`.** 1.2.
+- [x] **T2. Cài đặt, cấp muốn đạt.** 1.3.
+- [x] **T3. Tạm ngưng.** 1.4.
+- [x] **T4. Sổ tay câu sai.** 1.5.
+- [x] **T5. Hôm nay, giới hạn ôn.** 1.6.
+- [x] **Đẩy đợt 1.**
 
 ### Đợt 2: app
 
-- [ ] **T6. Nền: store, tài khoản, blade, CSS.** 1.7.
-- [ ] **T7. Cài đặt.** 1.8.
-- [ ] **T8. Hôm nay.** 1.8.
-- [ ] **T9. Sổ tay và `CauSai`.** 1.9.
-- [ ] **T10. Trang thẻ, phiên flashcard, gói tải.** 1.9.
+- [x] **T6. Nền: store, tài khoản, blade, CSS.** 1.7.
+- [x] **T7. Cài đặt.** 1.8.
+- [x] **T8. Hôm nay.** 1.8.
+- [x] **T9. Sổ tay và `CauSai`.** 1.9.
+- [x] **T10. Trang thẻ, phiên flashcard, gói tải.** 1.9.
 - [ ] **Đẩy đợt 2.**
 
 ### Đợt 3: kiểm

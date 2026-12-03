@@ -10,9 +10,10 @@ import { guiDongY } from '../lib/ai';
 import { api, LoiApi } from '../lib/api';
 import { useCaiApp } from '../lib/caiApp';
 import { cacMuiGio } from '../lib/muiGio';
+import { tenThu } from '../lib/thu';
 import { donMay, KHO_API } from '../lib/offline';
 import { useTitle } from '../lib/useTitle';
-import { NEW_COUNTS, canPersist, useStore, type FontSize, type Lang, type NewCount, type Season, type Settings, type Theme } from '../state/store';
+import { NEW_COUNTS, REVIEW_LIMITS, canPersist, useStore, type FontSize, type Lang, type NewCount, type ReviewLimit, type Season, type Settings, type Theme } from '../state/store';
 import { MUC_TIEU, useTaiKhoan, type HoSoMoi, type MucTieu, type TrangThaiLuu } from '../state/taiKhoan';
 
 const SEASON_NAME = { spring: 'caiDat.muaXuan', summer: 'caiDat.muaHa', autumn: 'caiDat.muaThu', winter: 'caiDat.muaDong' } as const satisfies Record<Exclude<Season, 'auto'>, Khoa>;
@@ -96,6 +97,8 @@ export function CaiDat() {
                     ]}
                 />
 
+                <TroNang />
+
                 <fieldset>
                     <legend className="text-label font-semibold">{t('caiDat.nghiaTrenThe')}</legend>
                     <div className="mt-2 flex flex-wrap gap-x-6 gap-y-2">
@@ -122,9 +125,99 @@ export function CaiDat() {
                 />
             </div>
 
+            {theoTaiKhoan && <LichHoc />}
             {theoTaiKhoan && <MucAi />}
             {coTaiKhoan && <TaiKhoanPhan />}
         </Sheet>
+    );
+}
+
+/** Trợ năng (G3 tuần 5): tương phản cao, giảm chuyển động. Lưu như sáng, tối (khách xem thử: chỉ trên trình duyệt). */
+function TroNang() {
+    const { settings, dispatch } = useStore();
+    const uid = useId();
+    const o = [
+        { khoa: 'highContrast', ten: t('caiDat.tuongPhanCao'), moTa: t('caiDat.tuongPhanCaoMoTa') },
+        { khoa: 'reducedMotion', ten: t('caiDat.giamChuyenDong'), moTa: t('caiDat.giamChuyenDongMoTa') },
+    ] as const;
+
+    return (
+        <fieldset>
+            <legend className="text-label font-semibold">{t('caiDat.troNang')}</legend>
+            <div className="mt-2 space-y-2">
+                {o.map((x) => (
+                    <label key={x.khoa} className="flex min-h-11 cursor-pointer items-start gap-3">
+                        <input
+                            type="checkbox"
+                            checked={settings[x.khoa]}
+                            aria-describedby={`${uid}-${x.khoa}`}
+                            onChange={(e) => dispatch({ type: 'settings', patch: { [x.khoa]: e.target.checked } })}
+                            className="mt-1 size-5 shrink-0 accent-tim"
+                        />
+                        <span>
+                            <span className="font-semibold">{x.ten}</span>
+                            <span id={`${uid}-${x.khoa}`} className="block text-label text-ink-2">
+                                {x.moTa}
+                            </span>
+                        </span>
+                    </label>
+                ))}
+            </div>
+        </fieldset>
+    );
+}
+
+/** Lịch học (G3 tuần 5): ngày học trong tuần, số thẻ ôn tối đa mỗi ngày. Chỉ khi cài đặt lưu theo tài khoản. */
+function LichHoc() {
+    const { settings, dispatch } = useStore();
+    const uid = useId();
+    const ngay = settings.studyDays;
+    const doiNgay = (thu: number) => {
+        const moi = ngay.includes(thu) ? ngay.filter((d) => d !== thu) : [...ngay, thu].sort((a, b) => a - b);
+        if (moi.length > 0) dispatch({ type: 'settings', patch: { studyDays: moi } });
+    };
+
+    return (
+        <section aria-labelledby={`${uid}-lich`} className="mt-10 space-y-6 border-t border-line pt-6">
+            <h2 id={`${uid}-lich`} className="text-title font-bold">
+                {t('caiDat.lichHoc')}
+            </h2>
+            <fieldset aria-describedby={`${uid}-ngay-mo-ta`}>
+                <legend className="text-label font-semibold">{t('caiDat.ngayHocTrongTuan')}</legend>
+                <p id={`${uid}-ngay-mo-ta`} className="text-label text-ink-2">
+                    {t('caiDat.ngayHocMoTa')}
+                </p>
+                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                    {[1, 2, 3, 4, 5, 6, 7].map((thu) => {
+                        const chon = ngay.includes(thu);
+                        const cuoi = chon && ngay.length === 1;
+                        return (
+                            <label key={thu} className={`flex min-h-11 items-center gap-2 ${cuoi ? 'cursor-not-allowed' : 'cursor-pointer'}`}>
+                                <input
+                                    type="checkbox"
+                                    checked={chon}
+                                    disabled={cuoi}
+                                    aria-label={tenThu(thu, 'long')}
+                                    onChange={() => doiNgay(thu)}
+                                    className="size-5 accent-tim"
+                                />
+                                <span aria-hidden="true">{tenThu(thu, 'short')}</span>
+                            </label>
+                        );
+                    })}
+                </div>
+            </fieldset>
+            <div>
+                <Choice<ReviewLimit>
+                    legend={t('caiDat.onToiDa')}
+                    name={`${uid}-on-toi-da`}
+                    value={settings.reviewLimit}
+                    onChange={(reviewLimit) => dispatch({ type: 'settings', patch: { reviewLimit } })}
+                    options={REVIEW_LIMITS.map((n) => ({ value: n, label: n === 0 ? t('caiDat.khongGioiHan') : String(n) }))}
+                />
+                <p className="mt-1 text-label text-ink-2">{t('caiDat.onToiDaMoTa')}</p>
+            </div>
+        </section>
     );
 }
 
@@ -252,6 +345,15 @@ function TaiKhoanPhan() {
                         name={`${uid}-trinh-do`}
                         value={khoa.level ?? 0}
                         onChange={(level) => void luuHoSo({ level })}
+                        options={Object.entries(TRINH_DO)
+                            .map(([so, k]) => ({ value: Number(so), label: t(k) }))
+                            .filter((o) => o.value >= khoa.level_min && o.value <= khoa.level_max)}
+                    />
+                    <Choice<number>
+                        legend={t('caiDat.capMuonDat')}
+                        name={`${uid}-cap-muon-dat`}
+                        value={khoa.target_level ?? 0}
+                        onChange={(target_level) => void luuHoSo({ target_level })}
                         options={Object.entries(TRINH_DO)
                             .map(([so, k]) => ({ value: Number(so), label: t(k) }))
                             .filter((o) => o.value >= khoa.level_min && o.value <= khoa.level_max)}

@@ -88,3 +88,19 @@
         animation-name: lb-fade;
     }
 }
+
+/* Giảm chuyển động bật trong Cài đặt (G3 tuần 5) */
+[data-motion="reduce"] .lb-grow,
+[data-motion="reduce"] .lb-reveal {
+    animation-name: lb-fade;
+}
+
+[data-motion="reduce"] .animate-pulse {
+    animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-pulse {
+        animation: none;
+    }
+}

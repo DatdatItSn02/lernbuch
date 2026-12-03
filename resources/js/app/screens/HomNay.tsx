@@ -1,5 +1,5 @@
 import { ArrowRight, ChevronRight, Coins, Flame } from 'lucide-react';
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { CardBox } from '../components/CardBox';
 import { Choice } from '../components/Choice';
@@ -8,7 +8,8 @@ import { Sheet } from '../components/Shell';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
 import { InkSprig, Margin, PenTick } from '../components/Vo';
 import { khiNhanLo } from '../lib/hangCho';
-import type { HomNayData, NgayHoc } from '../lib/hoc';
+import { soOnHomNay, type HomNayData, type NgayHoc } from '../lib/hoc';
+import { tenCap } from '../lib/noiDung';
 import { ChonCheDo } from '../components/ChonCheDo';
 import { useApi } from '../lib/useApi';
 import { useTitle } from '../lib/useTitle';
@@ -50,6 +51,7 @@ export function HomNay() {
 
     const d = duLieu.data;
     const newNext = settings.newPerSession === 'all' ? (d.new_topic?.new ?? 0) : Math.min(settings.newPerSession, d.new_available);
+    const on = soOnHomNay(d);
 
     return (
         <Sheet className="overflow-hidden">
@@ -68,9 +70,9 @@ export function HomNay() {
                             </span>
                         </p>
                         <h1 className="mt-2 text-headline font-bold">
-                            {d.due === 0 && newNext === 0
+                            {on === 0 && newNext === 0
                                 ? t('homNay.daOnHet')
-                                : tGhep('homNay.homNayCo', { on: <Mark>{t('homNay.theCanOn', { n: d.due })}</Mark>, moi: <Mark>{t('homNay.tuMoiN', { n: newNext })}</Mark> })}
+                                : tGhep('homNay.homNayCo', { on: <Mark>{t('homNay.theCanOn', { n: on })}</Mark>, moi: <Mark>{t('homNay.tuMoiN', { n: newNext })}</Mark> })}
                         </h1>
                     </Margin>
 
@@ -169,7 +171,9 @@ function MuoiBonNgay({ days }: { days: NgayHoc[] }) {
                 {days.map((x, i) => {
                     const active = i === selected;
                     const p = phanNgay(x.date);
-                    const what = x.kind === 'future' ? t('homNay.seDenHan', { n: x.count }) : x.count === 0 ? t('homNay.khongHoc') : t('homNay.onN', { n: x.count });
+                    const what =
+                        (x.kind === 'future' ? t('homNay.seDenHan', { n: x.count }) : x.count === 0 ? t('homNay.khongHoc') : t('homNay.onN', { n: x.count })) +
+                        (x.rest ? ` (${t('homNay.nghi')})` : '');
                     return (
                         <button
                             key={x.date}
@@ -181,7 +185,7 @@ function MuoiBonNgay({ days }: { days: NgayHoc[] }) {
                             tabIndex={active ? 0 : -1}
                             onClick={() => setSelected(i)}
                             className={`relative flex min-h-16 min-w-0 flex-col items-center justify-between border-r border-line py-1.5 transition-colors duration-200 last:border-r-0 ${
-                                active ? 'bg-tim-tint' : 'hover:bg-sunken'
+                                active ? 'bg-tim-tint' : x.rest ? 'bg-sunken hover:bg-sunken' : 'hover:bg-sunken'
                             } text-ink-2`}
                         >
                             {/* Tên đọc ra bắt đầu bằng chữ nhìn thấy (T2 16), rồi tới ngày đủ và số thẻ */}
@@ -225,7 +229,8 @@ function MuoiBonNgay({ days }: { days: NgayHoc[] }) {
 
 function TodayPanel({ d, newNext }: { d: HomNayData; newNext: number }) {
     const pct = d.goal === 0 ? 100 : Math.min(100, Math.round((d.reviewed_today / d.goal) * 100));
-    const nothing = d.due === 0 && newNext === 0;
+    const on = soOnHomNay(d);
+    const nothing = on === 0 && newNext === 0;
     return (
         <>
             {nothing ? (
@@ -242,7 +247,7 @@ function TodayPanel({ d, newNext }: { d: HomNayData; newNext: number }) {
                 <Link to="/hoc" className="mt-4 flex min-h-14 w-full items-center justify-between gap-4 rounded-md bg-tim px-5 py-3 text-on-tim transition-colors duration-200 hover:bg-tim-strong">
                     <span className="text-title font-bold">{t('homNay.hocNgay')}</span>
                     <span className="flex items-center gap-2 text-label tabular-nums">
-                        {t('homNay.denHanVaMoi', { denHan: d.due, moi: newNext })}
+                        {t('homNay.denHanVaMoi', { denHan: on, moi: newNext })}
                         <ArrowRight size={20} aria-hidden="true" />
                     </span>
                 </Link>
@@ -272,6 +277,41 @@ function TodayPanel({ d, newNext }: { d: HomNayData; newNext: number }) {
                     <div className="h-full bg-tim transition-[width] duration-300" style={{ width: `${pct}%` }} />
                 </div>
             </div>
+            <ThemHomNay d={d} />
         </>
+    );
+}
+
+/** Các dòng của tuần 5 dưới mục tiêu ngày; dòng nào không áp dụng thì không hiện (người chưa đổi gì: không có dòng nào). */
+function ThemHomNay({ d }: { d: HomNayData }) {
+    const dong: ReactNode[] = [];
+    const link = 'font-semibold text-ink underline underline-offset-2';
+
+    if (d.rest_day) dong.push(t('homNay.ngayNghi'));
+    if (d.review_left !== null && d.review_left !== undefined && d.due > d.review_left) {
+        const de = d.due - d.review_left;
+        dong.push(d.review_left > 0 ? t('homNay.conOnToiDa', { n: d.review_left, de }) : t('homNay.daOnDuGioiHan', { n: d.review_limit ?? 0, de }));
+    }
+    if ((d.mistakes ?? 0) > 0)
+        dong.push(
+            <Link to="/so-tay?loc=cau-sai" className={link}>
+                {t('homNay.cauSaiCanOn', { n: d.mistakes ?? 0 })}
+            </Link>,
+        );
+    if ((d.suspended ?? 0) > 0)
+        dong.push(
+            <Link to="/so-tay?loc=tam-ngung" className={link}>
+                {t('homNay.theTamNgung', { n: d.suspended ?? 0 })}
+            </Link>,
+        );
+    if (d.target) dong.push(t('homNay.mucTieuCap', { cap: tenCap(d.target.level), da: so(d.target.learned), tong: so(d.target.total) }));
+
+    if (dong.length === 0) return null;
+    return (
+        <ul className="mt-4 space-y-1.5 text-label text-ink-2">
+            {dong.map((x, i) => (
+                <li key={i}>{x}</li>
+            ))}
+        </ul>
     );
 }

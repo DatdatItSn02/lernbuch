@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
+import { ChevronLeft, ChevronRight, PauseCircle, PlayCircle, Star } from 'lucide-react';
 import { lazy, Suspense, useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useParams } from 'react-router';
 import { Article, DongDang, TuDuc } from '../components/Article';
@@ -10,6 +10,7 @@ import { DangTai, LoiTai } from '../components/TaiNoiDung';
 import { api } from '../lib/api';
 import { coTabAi } from '../lib/ai';
 import { tenLoaiTu, type MaoTu, type SoTay, type TheChiTiet } from '../lib/noiDung';
+import { tamNgungTrenMay } from '../lib/offline';
 import { quenDaTai, useApi } from '../lib/useApi';
 import { useStore, type Lang } from '../state/store';
 import { useTaiKhoan } from '../state/taiKhoan';
@@ -152,6 +153,7 @@ function WordSheet({ id }: { id: string }) {
                             {t('theTu.luuLoi')}
                         </p>
                     )}
+                    <NutTamNgung theId={word.id} dangNgung={word.suspended === true} />
                     <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-label text-ink-2">
                         <span>{[word.collection_name, tenLoaiTu(word.pos), word.level ? t('theTu.cap', { cap: word.level }) : null].filter(Boolean).join(' · ')}</span>
                         {sacThai && <span>{t('theTu.sacThai', { ten: sacThai })}</span>}
@@ -580,5 +582,50 @@ function NoteTab({ word, onLuu }: { word: TheChiTiet; onLuu: (s: Partial<SoTay>)
                 )}
             </p>
         </>
+    );
+}
+
+/** Tạm ngưng hay học lại thẻ này (G3 tuần 5). Khách xem thử, hay chưa tải được tài khoản: không có nút. */
+function NutTamNgung({ theId, dangNgung }: { theId: number; dangNgung: boolean }) {
+    const { toi } = useTaiKhoan();
+    const [ngung, setNgung] = useState(dangNgung);
+    const [loi, setLoi] = useState(false);
+    const [dangGui, setDangGui] = useState(false);
+    if (!toi || toi.guest) return null;
+
+    const doi = async () => {
+        setLoi(false);
+        setDangGui(true);
+        try {
+            const r = await api.sua<{ data: { suspended: boolean } }>(`/the/${theId}/tam-ngung`, { suspended: !ngung });
+            setNgung(r.data.suspended);
+            void tamNgungTrenMay(theId, r.data.suspended);
+            quenDaTai();
+        } catch {
+            setLoi(true);
+        } finally {
+            setDangGui(false);
+        }
+    };
+
+    return (
+        <div className="mt-3">
+            <button
+                type="button"
+                aria-pressed={ngung}
+                disabled={dangGui}
+                onClick={() => void doi()}
+                className="inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong px-3 text-label font-semibold transition-colors duration-200 hover:bg-sunken disabled:opacity-60"
+            >
+                {ngung ? <PlayCircle size={18} aria-hidden="true" /> : <PauseCircle size={18} aria-hidden="true" />}
+                {ngung ? t('theTu.hocLaiThe') : t('theTu.tamNgungThe')}
+            </button>
+            {ngung && <p className="mt-1 text-label text-ink-2">{t('theTu.tamNgungMoTa')}</p>}
+            {loi && (
+                <p role="alert" className="mt-1 text-label text-danger">
+                    {t('theTu.luuLoi')}
+                </p>
+            )}
+        </div>
     );
 }

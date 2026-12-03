@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto';
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AppRoutes } from '../App';
@@ -108,8 +108,11 @@ describe('Cài đặt: phần tài khoản', () => {
         const goi = moi();
         fireEvent.click(await screen.findByRole('radio', { name: 'Đi làm' }));
         expect(await screen.findByText('Đã lưu.')).toBeTruthy();
-        fireEvent.click(screen.getByRole('radio', { name: 'A2 · Sơ cấp' }));
-        await vi.waitFor(() => expect(goi.filter((g) => g.method === 'PUT').map((g) => g.body)).toEqual([{ goal: 'work' }, { level: 2 }]));
+        const trinhDo = screen.getByRole('group', { name: 'Trình độ hiện tại (tự chọn)' });
+        fireEvent.click(within(trinhDo).getByRole('radio', { name: 'A2 · Sơ cấp' }));
+        // G3 tuần 5: cấp muốn đạt lưu vào target_level
+        fireEvent.click(within(screen.getByRole('group', { name: 'Cấp muốn đạt' })).getByRole('radio', { name: 'B1 · Trung cấp' }));
+        await vi.waitFor(() => expect(goi.filter((g) => g.method === 'PUT').map((g) => g.body)).toEqual([{ goal: 'work' }, { level: 2 }, { target_level: 3 }]));
     });
 
     it('tên để trống thì báo ngay, không gửi; máy chủ từ chối thì hiện lỗi của máy chủ', async () => {

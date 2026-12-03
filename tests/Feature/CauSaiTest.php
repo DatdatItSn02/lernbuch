@@ -7,7 +7,6 @@ use Database\Seeders\NoiDungThuSeeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
-
 // G3 tuần 5, mục tự kiểm 4: sổ tay câu sai. Câu từng sai, chưa thuộc, chưa bấm "Đã hiểu", câu và bộ đang xuất bản.
 
 beforeEach(function () {

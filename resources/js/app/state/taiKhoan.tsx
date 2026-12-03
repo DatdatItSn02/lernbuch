@@ -15,6 +15,10 @@ export type CaiDatApi = {
     meaning_langs: string[];
     /** AI tự giải thích khi trả lời sai (mỗi lần sai tốn một lượt AI); mặc định tắt. */
     ai_auto_explain?: boolean;
+    study_days?: number[];
+    review_limit?: number;
+    high_contrast?: boolean;
+    reduced_motion?: boolean;
 };
 
 export type Toi = {
@@ -24,7 +28,7 @@ export type Toi = {
     ui_locale: string;
     timezone: string;
     created_at: number | null;
-    course: { slug: string; level_min: number; level_max: number; goal: MucTieu | null; level: number | null } | null;
+    course: { slug: string; level_min: number; level_max: number; goal: MucTieu | null; level: number | null; target_level?: number | null } | null;
     settings: CaiDatApi;
     /** AI có mở cho người này không và còn thiếu bước nào (khai ngày sinh, đồng ý); xem lib/ai.ts. */
     ai: TrangThaiAi;
@@ -32,7 +36,7 @@ export type Toi = {
     guest?: boolean;
 };
 
-export type HoSoMoi = Partial<{ name: string; timezone: string; goal: MucTieu | null; level: number | null; ui_locale: 'en' | 'vi' }>;
+export type HoSoMoi = Partial<{ name: string; timezone: string; goal: MucTieu | null; level: number | null; target_level: number | null; ui_locale: 'en' | 'vi' }>;
 
 /** Cài đặt của máy chủ (snake_case, 0 từ mới = tất cả) sang cài đặt của app; giá trị lạ về mặc định. */
 export function tuApi(c: CaiDatApi): Settings {
@@ -43,6 +47,10 @@ export function tuApi(c: CaiDatApi): Settings {
         season: c.season,
         langs: { vi: nghia.includes('vi'), en: nghia.includes('en'), zh: nghia.includes('zh') },
         newPerSession: c.new_per_session === 0 ? 'all' : c.new_per_session,
+        highContrast: c.high_contrast,
+        reducedMotion: c.reduced_motion,
+        studyDays: c.study_days,
+        reviewLimit: c.review_limit,
     });
 }
 
@@ -54,6 +62,10 @@ export function veApi(s: Partial<Settings>): Partial<CaiDatApi> {
     if (s.season) kq.season = s.season;
     if (s.newPerSession !== undefined) kq.new_per_session = s.newPerSession === 'all' ? 0 : s.newPerSession;
     if (s.langs) kq.meaning_langs = (['vi', 'en', 'zh'] as const).filter((l) => s.langs![l]);
+    if (s.highContrast !== undefined) kq.high_contrast = s.highContrast;
+    if (s.reducedMotion !== undefined) kq.reduced_motion = s.reducedMotion;
+    if (s.studyDays) kq.study_days = s.studyDays;
+    if (s.reviewLimit !== undefined) kq.review_limit = s.reviewLimit;
     return kq;
 }
 
@@ -65,6 +77,10 @@ export function khacNhau(truoc: Settings, sau: Settings): Partial<Settings> | nu
     if (truoc.season !== sau.season) kq.season = sau.season;
     if (truoc.newPerSession !== sau.newPerSession) kq.newPerSession = sau.newPerSession;
     if (truoc.langs.vi !== sau.langs.vi || truoc.langs.en !== sau.langs.en || truoc.langs.zh !== sau.langs.zh) kq.langs = sau.langs;
+    if (truoc.highContrast !== sau.highContrast) kq.highContrast = sau.highContrast;
+    if (truoc.reducedMotion !== sau.reducedMotion) kq.reducedMotion = sau.reducedMotion;
+    if (truoc.studyDays.join() !== sau.studyDays.join()) kq.studyDays = sau.studyDays;
+    if (truoc.reviewLimit !== sau.reviewLimit) kq.reviewLimit = sau.reviewLimit;
     return Object.keys(kq).length > 0 ? kq : null;
 }
 

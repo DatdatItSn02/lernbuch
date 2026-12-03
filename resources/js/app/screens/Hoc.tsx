@@ -1,3 +1,4 @@
+import { CirclePause } from 'lucide-react';
 import { NutGiaiThichTu } from '../components/ai/NutGiaiThichTu';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
@@ -11,7 +12,8 @@ import { api, LoiApi } from '../lib/api';
 import { guiDi } from '../lib/hangCho';
 import { laCheDo, type CheDo, type PhienHoc, type TheHoc } from '../lib/hoc';
 import { nghe } from '../lib/amThanh';
-import { giuPhien, phamVi, phienKhiMatMang } from '../lib/offline';
+import { giuPhien, phamVi, phienKhiMatMang, tamNgungTrenMay } from '../lib/offline';
+import { quenDaTai } from '../lib/useApi';
 import { GRADES, formatInterval, levelName, stageName, xemTruoc, type Grade } from '../lib/srs';
 import { useStore } from '../state/store';
 import { useTaiKhoan } from '../state/taiKhoan';
@@ -150,6 +152,26 @@ function Phien({ phien, chuDe, chiOn, onExit }: { phien: PhienHoc; chuDe: string
         shownAt.current = Date.now();
     }, [pos]);
 
+    const { toi } = useTaiKhoan();
+    const [baoNgung, setBaoNgung] = useState<ReactNode>(null);
+    const coTamNgung = !phien.offline && !!toi && !toi.guest;
+    const tamNgung = useCallback(async () => {
+        if (!card || reviewing) return;
+        const the = card;
+        try {
+            await api.sua(`/the/${the.id}/tam-ngung`, { suspended: true });
+        } catch {
+            setBaoNgung(t('hoc.canMangTamNgung'));
+            return;
+        }
+        void tamNgungTrenMay(the.id, true);
+        quenDaTai();
+        // Bỏ thẻ khỏi phần còn lại của hàng (không ghi lượt chấm); vị trí giữ nguyên nên thẻ kế hiện ra
+        setQueue((q) => [...q.slice(0, pos), ...q.slice(pos).filter((id) => id !== the.id)]);
+        setRevealed(false);
+        setBaoNgung(tGhep('hoc.daTamNgung', { tu: <TuDuc the={the} /> }));
+    }, [card, reviewing, pos]);
+
     const doGrade = useCallback(
         (g: Grade) => {
             if (!card || reviewing || !revealed) return;
@@ -167,6 +189,7 @@ function Phien({ phien, chuDe, chiOn, onExit }: { phien: PhienHoc; chuDe: string
             }
             setPos((p) => p + 1);
             setRevealed(false);
+            setBaoNgung(null);
         },
         [card, reviewing, revealed, levels, ghi, requeued, pos, muiGio],
     );
@@ -199,7 +222,9 @@ function Phien({ phien, chuDe, chiOn, onExit }: { phien: PhienHoc; chuDe: string
     const lastCard = last ? byId.get(last.id) : undefined;
     const lastRequeued = !!last && last.grade === 'quen' && queue.indexOf(last.id, pos) >= pos;
     let status: ReactNode = null;
-    if (reviewing) {
+    if (baoNgung && !reviewing) {
+        status = baoNgung;
+    } else if (reviewing) {
         status = <>{t('hoc.dangXemLai', { cham: GRADES.find((g) => g.id === reviewing.grade)?.label ?? '' })}</>;
     } else if (!finished && lastCard && last && last.after > last.before) {
         status = (
@@ -239,6 +264,7 @@ function Phien({ phien, chuDe, chiOn, onExit }: { phien: PhienHoc; chuDe: string
                     onReveal={() => setRevealed(true)}
                     onGrade={doGrade}
                     onBack={() => setLookBack(0)}
+                    onSuspend={coTamNgung && !reviewing ? () => void tamNgung() : undefined}
                 />
             ) : null}
         </div>
@@ -259,6 +285,8 @@ function Card(props: {
     onReveal: () => void;
     onGrade: (g: Grade) => void;
     onBack: () => void;
+    /** Tạm ngưng thẻ đang học (G3 tuần 5); không có thì không hiện nút (xem lại, phiên trên máy, khách). */
+    onSuspend?: () => void;
 }) {
     const { card, level, revealed, reviewing, focusReveal, langs } = props;
     // Giờ để tính hạn ôn ghi trên nút: lấy một lần khi thẻ hiện (mỗi thẻ dựng lại Card theo key)
@@ -342,6 +370,18 @@ function Card(props: {
                             <p className="border-t border-dashed border-line-strong py-3 pr-5 pl-14 text-label text-ink-2 md:pl-16">{t('hoc.tuNho')}</p>
                         )}
                     </article>
+                    {props.onSuspend && (
+                        <p className="mt-3 text-center">
+                            <button
+                                type="button"
+                                onClick={props.onSuspend}
+                                className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-3 text-label font-semibold text-ink-2 underline-offset-2 hover:text-ink hover:underline"
+                            >
+                                <CirclePause size={16} aria-hidden="true" />
+                                {t('hoc.tamNgung')}
+                            </button>
+                        </p>
+                    )}
                 </div>
             </main>
 

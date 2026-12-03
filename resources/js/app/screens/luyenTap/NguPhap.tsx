@@ -15,7 +15,7 @@ import { chuMucLuc, chuTimBai, danhDauDaDoc, tenBai } from '../../lib/nguPhap';
 import { tenCap, truyVan } from '../../lib/noiDung';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
-import { useStore } from '../../state/store';
+import { giamChuyenDong, useStore } from '../../state/store';
 import { useTaiKhoan } from '../../state/taiKhoan';
 import { coTabAi } from '../../lib/ai';
 import { so, t } from '../../i18n';
@@ -24,10 +24,10 @@ import { NutBaoLoi } from '../../components/NutBaoLoi';
 
 const TEN_CAP = CAC_CAP.map((c) => tenCap(c));
 
-/** Bấm liên kết trong trang: cuộn mượt tới phần có id đó. */
+/** Bấm liên kết trong trang: cuộn mượt tới phần có id đó (giảm chuyển động thì nhảy thẳng). */
 const nhayToi = (id: string) => (e: MouseEvent) => {
     e.preventDefault();
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById(id)?.scrollIntoView({ behavior: giamChuyenDong() ? 'auto' : 'smooth', block: 'start' });
 };
 
 /** Tên chương như Lernbuch: "3. Động từ"; chương 9 (bổ trợ) chỉ có tên. */

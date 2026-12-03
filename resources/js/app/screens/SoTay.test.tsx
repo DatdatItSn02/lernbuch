@@ -4,7 +4,7 @@ import { giaNoiDung, soTayMau } from '../../test/noiDungGia';
 import { renderApp } from '../../test/render';
 
 const where = () => screen.getByTestId('duong-dan').textContent;
-const dem = { all: 3, starred: 2, noted: 2 };
+const dem = { all: 3, starred: 2, noted: 2, suspended: 0, mistakes: 0 };
 const meta = { page: 1, per_page: 20, total: 3, pages: 1, counts: dem };
 
 describe('Sổ tay', () => {
@@ -27,7 +27,7 @@ describe('Sổ tay', () => {
         expect(within(ds).getByText('không có số nhiều').className).toContain('font-hand');
 
         const loc = screen.getByRole('navigation', { name: 'Lọc sổ tay' });
-        expect(within(loc).getAllByRole('link').map((a) => a.textContent)).toEqual(['Tất cả (3)', 'Có sao (2)', 'Có ghi chú (2)']);
+        expect(within(loc).getAllByRole('link').map((a) => a.textContent)).toEqual(['Tất cả (3)', 'Có sao (2)', 'Có ghi chú (2)', 'Tạm ngưng (0)', 'Câu sai (0)']);
         fireEvent.click(within(loc).getByRole('link', { name: 'Có sao (2)' }));
         await waitFor(() => expect(within(ds).getAllByRole('listitem')).toHaveLength(2));
         expect(where()).toBe('/so-tay?loc=sao');
@@ -41,7 +41,7 @@ describe('Sổ tay', () => {
             'GET /api/v1/so-tay': () => {
                 lan += 1;
                 const ds = lan === 1 ? soTayMau() : soTayMau().slice(0, 2);
-                return { json: { data: ds, meta: { ...meta, total: ds.length, counts: lan === 1 ? dem : { all: 2, starred: 1, noted: 2 } } } };
+                return { json: { data: ds, meta: { ...meta, total: ds.length, counts: lan === 1 ? dem : { all: 2, starred: 1, noted: 2, suspended: 0, mistakes: 0 } } } };
             },
             'PUT /api/v1/the/2/so-tay': () => ({ json: { data: { starred: false, note: null } } }),
         });
@@ -53,7 +53,7 @@ describe('Sổ tay', () => {
     });
 
     it('sổ tay trống thì chỉ cách thêm thẻ; không có ô lọc', async () => {
-        giaNoiDung({ 'GET /api/v1/so-tay': () => ({ json: { data: [], meta: { page: 1, per_page: 20, total: 0, pages: 1, counts: { all: 0, starred: 0, noted: 0 } } } }) });
+        giaNoiDung({ 'GET /api/v1/so-tay': () => ({ json: { data: [], meta: { page: 1, per_page: 20, total: 0, pages: 1, counts: { all: 0, starred: 0, noted: 0, suspended: 0, mistakes: 0 } } } }) });
         renderApp('/so-tay');
         expect(await screen.findByText(/Sổ tay còn trống/)).toBeTruthy();
         expect(screen.queryByRole('navigation', { name: 'Lọc sổ tay' })).toBeNull();

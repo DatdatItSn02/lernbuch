@@ -86,6 +86,8 @@ export type TheChiTiet = TheTomTat & {
     topic: TenGon | null;
     nav: { index: number; total: number; prev: { id: number; front: string } | null; next: { id: number; front: string } | null } | null;
     bookmark: SoTay;
+    /** Thẻ đang tạm ngưng (G3 tuần 5). */
+    suspended?: boolean;
     /** Chỉ có khi giao diện có bản dịch máy: mt = ghi chú hay mẹo đang hiện bản chưa duyệt; vi = trường còn tiếng Việt. */
     mt?: boolean;
     vi?: ('note' | 'tip')[];
@@ -93,8 +95,24 @@ export type TheChiTiet = TheTomTat & {
 
 export type KetQuaTra = TheTomTat & { match: 'exact' | 'form' | 'close' | 'contains' };
 export type MucLichSu = { id: number; term: string; card: { id: number; front: string } | null; searched_at: number };
-export type TheSoTay = TheTomTat & { bookmark: SoTay & { updated_at: number } };
-export type DemSoTay = { all: number; starred: number; noted: number };
+export type TheSoTay = TheTomTat & { bookmark: SoTay & { updated_at: number | null }; suspended?: true };
+export type DemSoTay = { all: number; starred: number; noted: number; suspended: number; mistakes: number };
+
+/** Một câu trong sổ tay câu sai (G3 tuần 5). */
+export type CauSai = {
+    id: number;
+    kind: string;
+    prompt: string;
+    answer: string | null;
+    last_answer: string | null;
+    wrong_count: number;
+    last_at: number | null;
+    explanation: string | null;
+    set: { slug: string; title: string };
+    lesson: { slug: string; title: string } | null;
+    mt?: boolean;
+    vi?: string[];
+};
 
 /** Tên cấp: 1–6 là A1–C2, 0 là chưa xếp cấp. */
 export const TEN_CAP: Record<number, string> = { 1: 'A1', 2: 'A2', 3: 'B1', 4: 'B2', 5: 'C1', 6: 'C2' };

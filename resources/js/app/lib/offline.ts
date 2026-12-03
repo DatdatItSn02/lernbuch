@@ -158,6 +158,19 @@ export function chamTrenMay(theId: number, soCham: SoCham, luc: number): Promise
     }).catch(() => {});
 }
 
+/** Thẻ vừa tạm ngưng hay học lại (có mạng, máy chủ đã nhận): ghi vào gói đã tải để phiên lập trên máy theo đúng. */
+export function tamNgungTrenMay(theId: number, ngung: boolean): Promise<void> {
+    return noiDuoi(async () => {
+        for (const g of await cacGoi()) {
+            const c = g.cards.find((x) => x.id === theId);
+            if (!c) continue;
+            if (ngung) c.suspended = true;
+            else delete c.suspended;
+            await ghiGoi(g);
+        }
+    }).catch(() => {});
+}
+
 /** Máy chủ đã nhận một lô lượt chấm: lấy mức và hạn ôn máy chủ tính cho các thẻ trong gói. */
 export function capNhatTuMayChu(cards: KetQuaLo['cards']): Promise<void> {
     if (cards.length === 0) return Promise.resolve();
@@ -202,7 +215,8 @@ export type TuyChonPhien = { cheDo: CheDo; chiOn: boolean; now: number };
  * Đặt câu chỉ lấy thẻ có câu ví dụ chính. Phiên không có mã (id null): lượt chấm gửi sau, không gắn với phiên nào.
  */
 export function lapPhienTrenMay(goi: GoiChuDe[], { cheDo, chiOn, now }: TuyChonPhien, chuDe: TenGon | null): PhienHoc {
-    const hop = (c: TheHoc) => !CAN_VI_DU.includes(cheDo) || c.example !== null;
+    // Thẻ tạm ngưng (G3 tuần 5) không vào phiên, như máy chủ
+    const hop = (c: TheHoc) => !c.suspended && (!CAN_VI_DU.includes(cheDo) || c.example !== null);
     const daCo = new Set<number>();
     const tatCa: TheHoc[] = [];
     for (const g of goi) {

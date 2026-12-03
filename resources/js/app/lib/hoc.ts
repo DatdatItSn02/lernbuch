@@ -26,6 +26,8 @@ export type TheHoc = TheTomTat & {
     due_at: number | null;
     /** Trạng thái FSRS: chỉ có khi lịch FSRS đang bật (G3 tuần 4); không có thì app tính nút chấm theo 6 mức. */
     fsrs?: Fsrs;
+    /** Thẻ đang tạm ngưng: chỉ có trong gói tải về (G3 tuần 5). */
+    suspended?: true;
     /** Chỉ có ở Quiz, Ghép cặp, Hỗn hợp. */
     options?: DapAnNhieu[];
 };
@@ -46,7 +48,7 @@ export type PhienHoc = {
 
 export type ConLai = { review: number; new: number };
 
-export type NgayHoc = { date: string; count: number; kind: 'past' | 'today' | 'future' };
+export type NgayHoc = { date: string; count: number; kind: 'past' | 'today' | 'future'; /** Ngày nghỉ theo lịch học (G3 tuần 5); chỉ có khi đúng. */ rest?: true };
 
 export type ChuDeDenHan = TenGon & { collection: string; due: number; new: number; levels: number[] };
 
@@ -70,7 +72,17 @@ export type HomNayData = {
     /** 10 ngày qua, hôm nay, 3 ngày tới. */
     days: NgayHoc[];
     due_topics: ChuDeDenHan[];
+    /** G3 tuần 5. review_left: số thẻ ôn còn được trong hôm nay, null khi không giới hạn. target: null khi chưa chọn cấp muốn đạt. */
+    rest_day?: boolean;
+    review_limit?: number;
+    review_left?: number | null;
+    suspended?: number;
+    mistakes?: number;
+    target?: { level: number; learned: number; total: number } | null;
 };
+
+/** Số thẻ ôn của phiên hôm nay: số đến hạn, bị cắt theo giới hạn ôn mỗi ngày nếu có. */
+export const soOnHomNay = (d: Pick<HomNayData, 'due' | 'review_left'>) => (d.review_left === null || d.review_left === undefined ? d.due : Math.min(d.due, d.review_left));
 
 /** Tiến độ của người học trong một chủ đề (trang chủ đề). */
 export type TienDoChuDe = { due: number; new: number; levels: number[] };

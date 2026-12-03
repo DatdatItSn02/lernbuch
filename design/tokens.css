@@ -264,3 +264,6 @@
 @media (prefers-reduced-motion: reduce) {
     :root { --dur-reveal: 120ms; --dur-state: 120ms; }
 }
+
+/* Giảm chuyển động bật trong Cài đặt (G3 tuần 5): như khi máy yêu cầu */
+[data-motion="reduce"] { --dur-reveal: 120ms; --dur-state: 120ms; }
