@@ -4,6 +4,7 @@ use App\Http\Middleware\ConHoatDong;
 use App\Http\Middleware\DatNgonNgu;
 use App\Http\Middleware\DaXacMinhEmail;
 use App\Http\Middleware\KhachXemThu;
+use App\Support\Loi\SoLoi;
 use App\Support\LoiApi;
 use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
 use Illuminate\Foundation\Application;
@@ -39,4 +40,8 @@ return Application::configure(basePath: dirname(__DIR__))
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
         $exceptions->render(fn (Throwable $e, Request $request) => LoiApi::tuNgoaiLe($e, $request));
+        // Sổ lỗi (G3 tuần 9): ghi thêm vào error_events, log file vẫn ghi như cũ. 404, validation, chưa đăng nhập, 419, 429 không tới đây
+        $exceptions->report(function (Throwable $e): void {
+            SoLoi::ghiNgoaiLe($e);
+        });
     })->create();

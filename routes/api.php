@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\V1\CaiDatController;
 use App\Http\Controllers\Api\V1\DongTuController;
 use App\Http\Controllers\Api\V1\HocController;
 use App\Http\Controllers\Api\V1\LienHeController;
+use App\Http\Controllers\Api\V1\LoiMayController;
 use App\Http\Controllers\Api\V1\NguPhapController;
 use App\Http\Controllers\Api\V1\NhacHocController;
 use App\Http\Controllers\Api\V1\NoiDungController;
@@ -76,6 +77,8 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     Route::get('so-tay/cau-sai', [BaiTapController::class, 'cauSai']);
     Route::put('bai-tap/cau/{id}/da-hieu', [BaiTapController::class, 'daHieu'])->whereNumber('id');
     Route::get('bai-tap/phien', [BaiTapController::class, 'phien']);
+    // G3 tuần 9: cả một bộ bài để dùng khi mất mạng
+    Route::get('bai-tap/tai/{slug}', [BaiTapController::class, 'tai'])->where('slug', '[A-Za-z0-9.\-]{1,160}')->middleware('throttle:60,1');
     Route::post('bai-tap/ket-qua', [BaiTapController::class, 'ketQua']);
     Route::get('bai-tap/dien-cau', [BaiTapController::class, 'dienCau']);
     Route::get('bai-tap/viet-cau', [BaiTapController::class, 'vietCau']);
@@ -102,6 +105,8 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     Route::post('ai/phat-am', [AiPhatAmController::class, 'cham']);
     Route::post('ai/phat-am/du-phong', [AiPhatAmController::class, 'duPhong']);
     Route::post('bao-loi', [BaoLoiController::class, 'gui']);
+    // G3 tuần 9: app báo lỗi của nó vào Sổ lỗi
+    Route::post('loi-may', [LoiMayController::class, 'gui'])->middleware('throttle:10,1');
     Route::get('lien-he', [LienHeController::class, 'index']);
     Route::post('lien-he', [LienHeController::class, 'gui']);
     Route::get('lien-he/{id}', [LienHeController::class, 'show'])->whereNumber('id');

@@ -20,3 +20,6 @@ Schedule::command('app:nhac-hoc')->everyTenMinutes()->withoutOverlapping(15)->na
 
 // Xoá hẳn tài khoản đã quá 7 ngày chờ xoá (G3 tuần 8).
 Schedule::command('app:xoa-tai-khoan')->dailyAt('03:37')->name('xoa-tai-khoan');
+
+// Sổ lỗi (G3 tuần 9): dọn dòng cũ, gửi thư tóm tắt lỗi mới mỗi sáng.
+Schedule::command('app:so-loi')->dailyAt('07:13')->name('so-loi');

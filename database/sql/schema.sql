@@ -222,6 +222,28 @@ CREATE TABLE audit_logs (
   KEY ix_audit_action (action, created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Nhật ký thao tác của nhân viên, chỉ thêm không sửa';
 
+-- G3 tuần 9: Sổ lỗi (thay Sentry)
+CREATE TABLE error_events (
+  id            BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  fingerprint   CHAR(40) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT 'sha1 nhận dạng một loại lỗi',
+  source        VARCHAR(10) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT 'server | command | client',
+  class         VARCHAR(191) NULL COMMENT 'lớp ngoại lệ (máy chủ) hoặc error | promise | react (app)',
+  message       VARCHAR(500) NOT NULL,
+  location      VARCHAR(255) NULL COMMENT 'file:dòng (máy chủ) hoặc đường dẫn trong app',
+  stack         TEXT NULL COMMENT 'lần gần nhất, tối đa 8000 ký tự',
+  context       JSON NULL COMMENT 'method, path, route, user_id, ua: không có IP, không có nội dung nhập',
+  build         VARCHAR(40) CHARACTER SET ascii COLLATE ascii_bin NULL COMMENT 'mã bản build lúc ghi lần gần nhất',
+  count         INT UNSIGNED NOT NULL DEFAULT 1,
+  first_seen_at INT UNSIGNED NOT NULL,
+  last_seen_at  INT UNSIGNED NOT NULL,
+  notified_at   INT UNSIGNED NULL COMMENT 'đã có trong thư tóm tắt',
+  resolved_at   INT UNSIGNED NULL,
+  resolved_by   BIGINT UNSIGNED NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_error_fingerprint (fingerprint),
+  KEY ix_error_open (resolved_at, last_seen_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Sổ lỗi: mỗi loại lỗi một dòng, đếm số lần';
+
 -- =====================================================================
 -- 2. NỘI DUNG: NGÔN NGỮ, KHÓA HỌC, CHỦ ĐỀ, THẺ, NGỮ PHÁP, BÀI TẬP
 -- =====================================================================

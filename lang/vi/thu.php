@@ -36,6 +36,11 @@ return [
         'trang_nut' => 'Tắt nhắc học qua email',
         'trang_xong' => 'Đã tắt. Bạn bật lại được trong Cài đặt của app.',
     ],
+    'loi_moi' => [
+        'tieu_de' => 'Lernbuch: :n lỗi mới',
+        'mo_dau' => 'Từ lần báo trước có :n loại lỗi mới hoặc quay lại.',
+        'nut' => 'Mở Sổ lỗi',
+    ],
     'xoa_tai_khoan' => [
         'tieu_de' => 'Lernbuch sẽ xoá tài khoản của bạn ngày :ngay',
         'than' => 'Chúng tôi đã nhận yêu cầu xoá tài khoản :email. Ngày :ngay, tiến độ học và mọi dữ liệu học của bạn sẽ bị xoá hẳn. Nếu không phải bạn yêu cầu, hoặc bạn đổi ý, bấm nút dưới đây.',

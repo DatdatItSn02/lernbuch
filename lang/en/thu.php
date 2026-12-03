@@ -35,6 +35,11 @@ return [
         'trang_nut' => 'Turn off email reminders',
         'trang_xong' => 'Done. You can turn them back on in the app Settings.',
     ],
+    'loi_moi' => [
+        'tieu_de' => 'Lernbuch: :n new errors',
+        'mo_dau' => ':n new or returning error types since the last report.',
+        'nut' => 'Open the error log',
+    ],
     'xoa_tai_khoan' => [
         'tieu_de' => 'Lernbuch will delete your account on :ngay',
         'than' => 'We received a request to delete the account :email. On :ngay, your progress and all your study data will be deleted permanently. If you did not ask for this, or you changed your mind, use the button below.',
