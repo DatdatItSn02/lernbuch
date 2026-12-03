@@ -16,6 +16,7 @@ Viết 03/12/2026. Nhánh `work/g3-tuan5` (đã có, tách từ `work/g3-tuan4`)
 - `main` ở `ebd12a3` (tuần 4, deploy 03/12). **FSRS-6 đang bật trên web thật** từ 03/12 06:30; 48 thẻ đã học của 4 người. Pest vẫn mặc định 6 mức, test trình duyệt chạy ở FSRS.
 - Nhánh này hơn `main` hai commit chỉ sửa tài liệu, cộng commit của Fable: file này, hai khối màu tương phản cao trong `design/tokens.css`, phần kiểm của `design/palette_check.py` (94/94 cặp đạt 7:1 cho chữ và 4,5:1 cho viền, biểu tượng) và 3 test. **Không đổi số trong hai khối đó**; cần đổi thì chạy lại `python3 design/palette_check.py` và ghi mục 5.
 - Đã có sẵn, dùng lại: `user_courses.level_goal` (chưa dùng), `user_exercise_stats` (đúng, sai từng câu), phiên "Ôn câu sai" (`BaiTap::phien` với `$chiSai`), Sổ tay sao và ghi chú (`SoTayController`), cột `user_settings.prefs` (JSON).
+- Test Vitest "cài app: trình duyệt cho cài thì có nút mở hộp cài" (`CaiDat.test.tsx` dòng 234) hỏng một lần trên CI ở commit kế hoạch (commit đó không đụng mã app; chạy ở máy 3 lần đều đạt, chạy lại trên CI thì đạt): máy CI chậm làm `findByRole` ở dòng 247 hết 1 giây chờ. Gặp lại thì thêm `{ timeout: 5000 }` cho lần tìm đó, không dò thêm.
 - Tuần này **có migration** (thêm 2 cột): cuối tuần chạy `dien-tap` trước khi hỏi đưa lên `main`.
 
 ## 1. Quyết định đã chốt
