@@ -452,7 +452,7 @@ dat	pest	-	tests/Feature/AmThanhTest.php	ghi file vào media_assets: chạy lạ
 dat	pest	-	tests/Feature/AmThanhTest.php	API: thẻ có file thì kèm địa chỉ audio, chưa có thì null; đổi AUDIO_URL thì đổi địa chỉ
 dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	chưa đăng nhập: 401 có mã chua_dang_nhap, lời nhắn tiếng Việt, không lộ dữ liệu
 dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	chưa xác minh email: 403 có mã chua_xac_minh
-dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	GET /toi: mã ULID thay cho id số, cài đặt mặc định, khoá học từ dữ liệu khởi tạo
+hong	pest	-	tests/Feature/ApiTaiKhoanTest.php	GET /toi: mã ULID thay cho id số, cài đặt mặc định, khoá học từ dữ liệu khởi tạo
 dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	hồ sơ: đổi tên, múi giờ; chọn mục tiêu rồi trình độ thì ghi danh một lần, đổi phần nào giữ phần kia
 dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	hồ sơ sai thì báo đúng ô, không ghi gì
 dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	chưa có khoá học thì không chọn được mục tiêu, báo rõ lý do
@@ -639,8 +639,35 @@ dat	pest	-	tests/Feature/DienTapLenhTest.php	dem-bang --so-voi: chỉ in bảng 
 dat	pest	-	tests/Feature/DienTapLenhTest.php	thu-trang: gọi đủ sáu trang với tư cách khách, in mã và thời gian, mã 0 khi không trang nào từ 500
 dat	pest	-	tests/Feature/DienTapLenhTest.php	thu-trang: trang lỗi 500 (kể cả ném ngoại lệ) thì mã 1; trang sai dạng bị từ chối
 dat	pest	-	tests/Feature/DienTapLenhTest.php	nap-sao-luu: chặn web thật (production hoặc database lernbuch_app), thiếu --force, sai file; đủ điều kiện thì gọi công cụ với file tạm và nội dung giải nén
+dat	pest	-	tests/Feature/DoViecHocTest.php	D1, D7 đúng ranh giới; hai múi giờ; tuần chưa đủ ngày là null; người không được đếm bị loại
+dat	pest	-	tests/Feature/DoViecHocTest.php	D1 null khi chưa qua hết ngày hôm sau; có khi đã qua
+dat	pest	-	tests/Feature/DoViecHocTest.php	chỉ làm bài tập cũng là ngày học; dòng toàn số 0 thì không
+dat	pest	-	tests/Feature/DoViecHocTest.php	không có ai: số 0, trung bình null
+dat	pest	-	tests/Feature/DoViecHocTest.php	lệnh in bảng và --json hợp lệ
+dat	pest	-	tests/Feature/DoViecHocTest.php	trang quản trị: users.view mở được, thấy số; thiếu quyền 403
 dat	pest	-	tests/Feature/DungLuongTest.php	in dung lượng database và số bảng, rồi số nội dung đã xuất bản, theo dạng deploy ghi lại
 dat	pest	-	tests/Feature/DungLuongTest.php	không đo được database thì báo lỗi mà không lộ chi tiết kết nối
+dat	pest	-	tests/Feature/GoogleDangNhapTest.php	chuyển sang Google với đủ tham số và lưu state
+dat	pest	-	tests/Feature/GoogleDangNhapTest.php	tắt khi thiếu mã hoặc đang xem thử: cả hai đường 404, trang đăng nhập không có nút with data set "('thieu_id')"
+dat	pest	-	tests/Feature/GoogleDangNhapTest.php	tắt khi thiếu mã hoặc đang xem thử: cả hai đường 404, trang đăng nhập không có nút with data set "('thieu_bi_mat')"
+dat	pest	-	tests/Feature/GoogleDangNhapTest.php	tắt khi thiếu mã hoặc đang xem thử: cả hai đường 404, trang đăng nhập không có nút with data set "('xem_thu')"
+dat	pest	-	tests/Feature/GoogleDangNhapTest.php	có mã thì trang đăng nhập và đăng ký có nút Google và câu đồng ý
+dat	pest	-	tests/Feature/GoogleDangNhapTest.php	state sai, thiếu, dùng lại lần hai: báo lỗi, không tạo người
+dat	pest	-	tests/Feature/GoogleDangNhapTest.php	người dùng bấm huỷ ở Google: google_huy, không gọi Google
+dat	pest	-	tests/Feature/GoogleDangNhapTest.php	Google lỗi (token 400, userinfo 500, lỗi mạng): google_loi, không tạo người with data set "('token')"
+dat	pest	-	tests/Feature/GoogleDangNhapTest.php	Google lỗi (token 400, userinfo 500, lỗi mạng): google_loi, không tạo người with data set "('nguoi')"
+dat	pest	-	tests/Feature/GoogleDangNhapTest.php	Google lỗi (token 400, userinfo 500, lỗi mạng): google_loi, không tạo người with data set "('mang')"
+dat	pest	-	tests/Feature/GoogleDangNhapTest.php	người mới: tạo tài khoản đã xác minh, không mật khẩu, có liên kết, hai dòng đồng ý, tiếng đúng, có lịch sử đăng nhập
+dat	pest	-	tests/Feature/GoogleDangNhapTest.php	người mới không có tên ở Google: lấy phần trước @; đăng ký khi đang dùng tiếng Anh thì ui_locale = en
+hong	pest	-	tests/Feature/GoogleDangNhapTest.php	đã liên kết: đăng nhập đúng người, không tạo thêm; gọi lại cùng sub không nhân đôi liên kết; email đổi thì cập nhật
+dat	pest	-	tests/Feature/GoogleDangNhapTest.php	email trùng người cũ chưa liên kết: liên kết vào người đó, xác minh email nếu chưa; mật khẩu giữ nguyên
+dat	pest	-	tests/Feature/GoogleDangNhapTest.php	nhân viên không vào bằng Google, kể cả khi đã có liên kết
+dat	pest	-	tests/Feature/GoogleDangNhapTest.php	email Google chưa xác minh, thiếu sub: từ chối, không tạo người with data set "dataset "chưa xác minh""
+dat	pest	-	tests/Feature/GoogleDangNhapTest.php	email Google chưa xác minh, thiếu sub: từ chối, không tạo người with data set "dataset "xác minh là chuỗi""
+dat	pest	-	tests/Feature/GoogleDangNhapTest.php	email Google chưa xác minh, thiếu sub: từ chối, không tạo người with data set "dataset "thiếu sub""
+dat	pest	-	tests/Feature/GoogleDangNhapTest.php	tài khoản bị khoá, đang chờ xoá: đúng lời báo, không đăng nhập with data set "('suspended', 'bi_khoa')"
+dat	pest	-	tests/Feature/GoogleDangNhapTest.php	tài khoản bị khoá, đang chờ xoá: đúng lời báo, không đăng nhập with data set "('pending_deletion', 'cho_xoa')"
+dat	pest	-	tests/Feature/GoogleDangNhapTest.php	quá trần tạo tài khoản của mạng này: google_qua_nhieu, người đã có vẫn vào được
 dat	pest	-	tests/Feature/HangDoiTest.php	lịch có việc ghi nhịp chạy mỗi phút
 dat	pest	-	tests/Feature/HangDoiTest.php	job thử chạy xong qua hàng đợi database
 dat	pest	-	tests/Feature/HangDoiTest.php	job cố ý lỗi vào failed_jobs sau đúng 3 lần thử
@@ -704,6 +731,7 @@ dat	pest	-	tests/Feature/KiemTraChatLuongTest.php	sửa cho hết lỗi thì s�
 dat	pest	-	tests/Feature/KiemTraChatLuongTest.php	trang cần content.edit: biên tập viên xem được, người học và nhân viên không có quyền thì 403
 dat	pest	-	tests/Feature/KiemTraChatLuongTest.php	bản dịch: đếm chuỗi chưa dịch (nhớ 10 phút) và bản máy chưa duyệt, mẫu nối tới trang sửa
 dat	pest	-	tests/Feature/KiemTraChatLuongTest.php	động từ chưa có dạng: thẻ động từ không dạng từ, không khớp bảng động từ thì tính; có dạng hay khớp nguyên mẫu thì không
+dat	pest	-	tests/Feature/KiemTraChatLuongTest.php	nguồn chưa rõ quyền (G3 tuần 8): đếm thẻ và bài đang hiện có nguồn unknown, forbidden hoặc không ghi nguồn; nguồn được phép, nháp, đã xoá thì không
 dat	pest	-	tests/Feature/LichFsrsTest.php	tắt (mặc định): lượt chấm tính theo 6 mức, S và D là NULL, API không có khoá fsrs
 dat	pest	-	tests/Feature/LichFsrsTest.php	bật: thẻ mới chấm Tốt, Dễ, Quên ra đúng S, D, mức, hạn ôn; Quên rồi ôn lại cùng ngày; kết quả lô có fsrs
 dat	pest	-	tests/Feature/LichFsrsTest.php	bật: thẻ mức cũ (S NULL) tự đổi ở lượt đầu; quên thì cộng lapses; API gửi giá trị đổi từ mức
@@ -787,6 +815,7 @@ dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	G3 tuần 5: chạy lại see
 dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	G3 tuần 6: tài khoản 21 có đúng hai dòng tiến độ mẫu (Brot mức 2 đến hạn, Mehl mức 5); chạy lại không nhân đôi
 dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	G3 tuần 6: tiến độ mẫu không lỗi khi chưa có chủ đề mẫu hay chưa có tài khoản thử
 dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	G3 tuần 7: chạy lại seeder thì tài khoản 22 về 400 xu, không chuỗi, không huy hiệu, không máy nhận thông báo, không cài đặt
+dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	G3 tuần 8: tài khoản 1–23 và tài khoản chung đã đồng ý điều khoản phiên bản hiện tại, 24 thì chưa; 23 chờ xoá thì chạy lại về bình thường
 dat	pest	-	tests/Feature/NguonDichTest.php	lấy đủ 12 loại theo đúng thứ tự dịch, kèm nơi gặp
 dat	pest	-	tests/Feature/NguonDichTest.php	bỏ: bài nháp, câu và bộ nháp, bộ chỉ cho người học qua tiếng Việt, khối ví dụ có L, chuỗi không phải tiếng Việt, đề bài có tiếng Việt ngoài ngoặc, bộ đã có title_en
 dat	pest	-	tests/Feature/NguonDichTest.php	canDich: bỏ trùng theo khoá (giữ chỗ gặp đầu), bỏ chuỗi đã có bản dịch dù chưa duyệt; lọc được theo loại
@@ -820,6 +849,16 @@ dat	pest	-	tests/Feature/NhapChayThuTest.php	lỗi của chạy thử: ba tầng
 dat	pest	-	tests/Feature/NhapChayThuTest.php	ánh xạ thẻ: mạo từ, giống (pl → p), số nhiều, dạng chia, nghĩa, câu ví dụ, dạng để tra, phần thêm
 dat	pest	-	tests/Feature/NhapChayThuTest.php	ánh xạ bài, câu, động từ: khối, chỗ trống ____, sắp xếp có mảnh câu, câu dịch thành điền từ, bảng chia Präsens
 dat	pest	-	tests/Feature/NhapChayThuTest.php	bài tập trỏ bài ngữ pháp có sẵn (@slug): không có thì missing_ref; mọi câu cùng một bài thì bộ gắn với bài đó
+dat	pest	-	tests/Feature/NhapDuyetCongTest.php	thiếu một trong ba mục kiểm: lỗi, trạng thái không đổi with data set "('ngon_ngu')"
+dat	pest	-	tests/Feature/NhapDuyetCongTest.php	thiếu một trong ba mục kiểm: lỗi, trạng thái không đổi with data set "('su_pham')"
+dat	pest	-	tests/Feature/NhapDuyetCongTest.php	thiếu một trong ba mục kiểm: lỗi, trạng thái không đổi with data set "('giay_phep')"
+dat	pest	-	tests/Feature/NhapDuyetCongTest.php	đủ mục: duyệt, lưu meta.duyet, các khoá meta cũ còn, nhật ký có kiem
+dat	pest	-	tests/Feature/NhapDuyetCongTest.php	nguồn cấm dùng (khai trong file hoặc trong Sổ giấy phép): không duyệt được with data set "('file')"
+dat	pest	-	tests/Feature/NhapDuyetCongTest.php	nguồn cấm dùng (khai trong file hoặc trong Sổ giấy phép): không duyệt được with data set "('so')"
+dat	pest	-	tests/Feature/NhapDuyetCongTest.php	nguồn chưa rõ quyền: cần xác nhận chỉ lấy dữ kiện; có thì duyệt được và ghi lại
+dat	pest	-	tests/Feature/NhapDuyetCongTest.php	nguồn được phép thì không có ô chi_du_kien và không lưu khoá đó
+dat	pest	-	tests/Feature/NhapDuyetCongTest.php	trang xem: nút Duyệt có ba ô bắt buộc; thiếu ô thì báo lỗi; nguồn cấm thì không có nút xác nhận
+dat	pest	-	tests/Feature/NhapDuyetCongTest.php	sổ giấy phép: đếm thẻ, bài, ví dụ theo nguồn; CSV có BOM, đủ cột, ô có dấu phẩy được bọc nháy
 dat	pest	-	tests/Feature/NhapGhiTest.php	tải file mẫu: chờ duyệt, 16 mục đúng loại, có nhật ký; người học chưa thấy gì
 dat	pest	-	tests/Feature/NhapGhiTest.php	file lỗi: lượt "Có lỗi", không có mục, không thêm dòng nội dung nào; chép nguyên văn từ nguồn chưa có quyền bị chặn
 dat	pest	-	tests/Feature/NhapGhiTest.php	duyệt rồi nhập: mọi dòng mới là nháp, người học chưa thấy; xuất bản: thấy đủ, đếm sẵn đúng, chấm bài đúng
@@ -855,7 +894,7 @@ dat	pest	-	tests/Feature/NhapLernbuchTest.php	kiểm từ đơn của Từ vựn
 dat	pest	-	tests/Feature/NhapLernbuchTest.php	kiểm từ đơn của Từ vựng: bỏ mạo từ, ngoặc, sich; các cách viết ngăn bằng / with data set "('sich freuen', true)"
 dat	pest	-	tests/Feature/NhapLernbuchTest.php	kiểm từ đơn của Từ vựng: bỏ mạo từ, ngoặc, sich; các cách viết ngăn bằng / with data set "('eine Tasse Kaffee', false)"
 dat	pest	-	tests/Feature/NhapLernbuchTest.php	kiểm từ đơn của Từ vựng: bỏ mạo từ, ngoặc, sich; các cách viết ngăn bằng / with data set "('zu Hause', false)"
-dat	pest	-	tests/Feature/NhapLernbuchTest.php	chạy lại bộ nhập Lernbuch cũ sau một lượt nhập file mới: nội dung của lượt nhập vẫn hiện, kể cả nguồn "chưa rõ quyền"
+hong	pest	-	tests/Feature/NhapLernbuchTest.php	chạy lại bộ nhập Lernbuch cũ sau một lượt nhập file mới: nội dung của lượt nhập vẫn hiện, kể cả nguồn "chưa rõ quyền"
 dat	pest	-	tests/Feature/NhapQuanTriTest.php	thiếu content.edit thì 403 ở danh sách, trang tải, trang xem; biên tập viên vào được
 dat	pest	-	tests/Feature/NhapQuanTriTest.php	tải file mẫu: tạo lượt chờ duyệt rồi sang trang xem
 dat	pest	-	tests/Feature/NhapQuanTriTest.php	file không phải JSON, sai đuôi, quá 2 MB: báo lỗi ở ô file, không tạo lượt with data set "dataset "không phải JSON""
@@ -885,6 +924,15 @@ dat	pest	-	tests/Feature/PagesTest.php	có manifest đủ điều kiện cài ap
 dat	pest	-	tests/Feature/PagesTest.php	trang kiểm chữ có đủ vai trò chữ và không cho máy tìm kiếm lập chỉ mục
 dat	pest	-	tests/Feature/PagesTest.php	/up trả 500 khi một kiểm tra sức khoẻ lỗi (để workflow deploy tự quay lại)
 dat	pest	-	tests/Feature/PagesTest.php	/up không lỗi trên máy dev dù có kiểm tra cố ý hỏng chỉ dành cho bản phát hành
+dat	pest	-	tests/Feature/PhapLyTest.php	đăng ký thiếu ô đồng ý: lỗi can_dong_y, không tạo người; có thì hai dòng consents đúng phiên bản
+dat	pest	-	tests/Feature/PhapLyTest.php	trang đăng ký có ô đồng ý và hai link
+dat	pest	-	tests/Feature/PhapLyTest.php	GET /toi: legal có khi chưa đồng ý, mất sau khi đồng ý; đổi phiên bản thì có lại
+dat	pest	-	tests/Feature/PhapLyTest.php	rút đồng ý (dòng mới nhất granted = 0) thì hỏi lại
+dat	pest	-	tests/Feature/PhapLyTest.php	công tắc tắt, nhân viên: không có legal
+dat	pest	-	tests/Feature/PhapLyTest.php	khách xem thử: không có legal, không gửi được đồng ý
+dat	pest	-	tests/Feature/PhapLyTest.php	has_password đúng hai trường hợp; google chỉ có khi đã liên kết
+dat	pest	-	tests/Feature/PhapLyTest.php	hai trang pháp lý mở được ở hai tiếng, cả khi xem thử; có phiên bản, dòng bản nháp, số ngày chờ xoá
+dat	pest	-	tests/Feature/PhapLyTest.php	trang chủ và trang tài khoản có link tới hai trang
 dat	pest	-	tests/Feature/PhatAmApiTest.php	đọc đúng: trả điểm và từng từ, câu mẫu lấy từ thẻ, lưu một dòng chấm và một dòng nhật ký
 dat	pest	-	tests/Feature/PhatAmApiTest.php	sai một từ và bỏ một từ: lỗi từng từ khớp dữ liệu bộ chấm trả
 dat	pest	-	tests/Feature/PhatAmApiTest.php	theo câu ví dụ: câu mẫu là câu ví dụ, ngữ cảnh card_example
@@ -1101,6 +1149,26 @@ dat	pest	-	tests/Feature/XemThuTest.php	bật: giới hạn số lần gọi API
 dat	pest	-	tests/Feature/XemThuTest.php	bật: tài khoản khách bị khoá thì app học đóng lại, không chuyển trang vòng quanh
 dat	pest	-	tests/Feature/XemThuTest.php	bật rồi tắt: người chưa đăng nhập lại phải đăng nhập, tài khoản khách còn đó nhưng không đăng nhập được
 dat	pest	-	tests/Feature/XemThuTest.php	bật: tài khoản khách chung không bao giờ dùng AI, không khai ngày sinh, không đồng ý thay ai được
+dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	sai email, thiếu hay sai mật khẩu: 422 đúng ô, không đổi gì with data set "dataset "email khác""
+dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	sai email, thiếu hay sai mật khẩu: 422 đúng ô, không đổi gì with data set "dataset "thiếu email""
+dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	sai email, thiếu hay sai mật khẩu: 422 đúng ô, không đổi gì with data set "dataset "thiếu mật khẩu""
+dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	sai email, thiếu hay sai mật khẩu: 422 đúng ô, không đổi gì with data set "dataset "sai mật khẩu""
+dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	đạt: 202, chờ xoá, yêu cầu có hạn 7 ngày, push bị xoá, thư đúng tiếng có đường dẫn ký; phiên bị đăng xuất
+dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	tài khoản chỉ có Google: không cần mật khẩu
+dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	khách xem thử 403, nhân viên 422
+dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	khách xem thử không xin xoá được
+dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	đang chờ xoá: đăng nhập bằng mật khẩu báo cho_xoa; phiên còn lại bị đăng xuất với cùng lời báo
+dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	giữ tài khoản: GET hiện nút, POST trả về active, yêu cầu canceled; lần hai báo không còn
+hong	pest	-	tests/Feature/XoaTaiKhoanTest.php	chữ ký sai, sửa mã người dùng, hết hạn: 403
+dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	xoá hẳn khi tới hạn: dữ liệu học của người này hết, người khác còn nguyên, sổ sách giữ lại, users ẩn danh; email đăng ký lại được
+dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	người đã giữ tài khoản không bị xoá khi tới hạn
+dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	lỗi giữa chừng: lùi lại cả người đó, yêu cầu về pending, lần sau thử lại được
+dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	lịch có xoa-tai-khoan mỗi ngày
+dat	pest	-	tests/Feature/XuatDuLieuTest.php	đủ khoá, đúng dạng, không lộ mật khẩu, mã 2FA, IP, endpoint push, user_id; ghi data_requests
+dat	pest	-	tests/Feature/XuatDuLieuTest.php	không lộ dữ liệu của người khác
+dat	pest	-	tests/Feature/XuatDuLieuTest.php	người chưa có dữ liệu gì vẫn ra JSON hợp lệ, các bảng là mảng rỗng
+dat	pest	-	tests/Feature/XuatDuLieuTest.php	đọc theo lô: nhiều hơn một lô vẫn đủ dòng, không trùng
+dat	pest	-	tests/Feature/XuatDuLieuTest.php	khách xem thử 403; lần thứ 4 trong một giờ 429
 dat	pest	-	tests/Feature/HieuNangAiTest.php	nhật ký AI 100.000 dòng: chặng 1 đến 5 p95 dưới 50 ms, trả từ cache p95 dưới 200 ms
 dat	pest	-	tests/Feature/HieuNangAiTest.php	10.000 lượt AI và 3.000 mục cache: database tăng dưới 30 MB
 dat	pest	-	tests/Feature/HieuNangHocTest.php	dữ liệu cỡ thật: tạo phiên p95 dưới 150 ms, các API học và nội dung p95 dưới 200 ms
