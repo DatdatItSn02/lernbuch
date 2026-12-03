@@ -768,6 +768,8 @@ dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	tài khoản 16 chấm phát 
 dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	không tạo gì trên máy chủ thật, kể cả khi chạy db:seed --force
 dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	tài khoản 19 dùng giao diện tiếng Anh, chạy lại thì về tiếng Anh; tài khoản khác giữ tiếng Việt
 dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	G3 tuần 5: chạy lại seeder thì tài khoản 20 về lúc chưa đổi cài đặt, chưa có tiến độ, chưa có câu sai
+dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	G3 tuần 6: tài khoản 21 có đúng hai dòng tiến độ mẫu (Brot mức 2 đến hạn, Mehl mức 5); chạy lại không nhân đôi
+dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	G3 tuần 6: tiến độ mẫu không lỗi khi chưa có chủ đề mẫu hay chưa có tài khoản thử
 dat	pest	-	tests/Feature/NguonDichTest.php	lấy đủ 12 loại theo đúng thứ tự dịch, kèm nơi gặp
 dat	pest	-	tests/Feature/NguonDichTest.php	bỏ: bài nháp, câu và bộ nháp, bộ chỉ cho người học qua tiếng Việt, khối ví dụ có L, chuỗi không phải tiếng Việt, đề bài có tiếng Việt ngoài ngoặc, bộ đã có title_en
 dat	pest	-	tests/Feature/NguonDichTest.php	canDich: bỏ trùng theo khoá (giữ chỗ gặp đầu), bỏ chuỗi đã có bản dịch dù chưa duyệt; lọc được theo loại
