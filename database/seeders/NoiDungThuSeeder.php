@@ -30,6 +30,9 @@ class NoiDungThuSeeder extends Seeder
     /** @var array<string, int> mã câu (sig) → id câu bài tập */
     public array $cau = [];
 
+    /** Tài khoản học thử có tiến độ mẫu (tests/e2e/tuan6.spec.ts). */
+    public const TAI_KHOAN_TIEN_DO = 21;
+
     /** 22 số đếm cho chủ đề Số đếm (để có 2 trang). */
     public const SO_DEM = [
         ['null', 'số không', 'zero'], ['eins', 'số một', 'one'], ['zwei', 'số hai', 'two'], ['drei', 'số ba', 'three'],
@@ -51,11 +54,49 @@ class NoiDungThuSeeder extends Seeder
 
         if (DB::table('topics')->where('lang', NoiDung::LANG)->exists()) {
             $this->command?->warn('Bỏ qua: database đã có chủ đề (đã nhập Lernbuch hoặc đã có nội dung mẫu).');
+        } else {
+            $this->tao()->taoLuyenTap()->taoBanDich();
+        }
 
+        self::tienDoMau();
+    }
+
+    /**
+     * Tiến độ mẫu cho test lọc theo tiến độ (G3 tuần 6): ở chủ đề "Bánh mì · bánh ngọt", tài khoản 21 của mỗi cỡ màn hình có
+     * "das Brot" mức 2 đến hạn từ hôm qua và "das Mehl" mức 5 còn 30 ngày. Xoá tiến độ cũ của tài khoản đó rồi ghi lại;
+     * không có chủ đề hay tài khoản thì thôi. Chạy sau NguoiHocThuSeeder (lúc đó mới có tài khoản).
+     */
+    public static function tienDoMau(): void
+    {
+        $chuDe = DB::table('topics')->where('lang', NoiDung::LANG)->where('slug', 'banh-mi-tu-vung')->value('id');
+
+        if ($chuDe === null) {
             return;
         }
 
-        $this->tao()->taoLuyenTap()->taoBanDich();
+        $the = DB::table('cards')->where('topic_id', $chuDe)->whereIn('front', ['das Brot', 'das Mehl'])->pluck('id', 'front');
+
+        if (count($the) < 2) {
+            return;
+        }
+
+        $bay = time();
+
+        foreach (NguoiHocThuSeeder::CO_MAN_HINH as $co) {
+            $id = DB::table('users')->where('email', NguoiHocThuSeeder::emailHoc($co, self::TAI_KHOAN_TIEN_DO))->value('id');
+
+            if ($id === null) {
+                continue;
+            }
+
+            DB::table('card_progress')->where('user_id', $id)->delete();
+            DB::table('card_progress')->insert([
+                ['user_id' => $id, 'card_id' => $the['das Brot'], 'box' => 2, 'due_at' => $bay - 86400, 'reps' => 3, 'last_rating' => 2,
+                    'first_seen_at' => $bay - 5 * 86400, 'last_seen_at' => $bay - 2 * 86400],
+                ['user_id' => $id, 'card_id' => $the['das Mehl'], 'box' => 5, 'due_at' => $bay + 30 * 86400, 'reps' => 8, 'last_rating' => 2,
+                    'first_seen_at' => $bay - 60 * 86400, 'last_seen_at' => $bay - 86400],
+            ]);
+        }
     }
 
     /** Thêm nội dung mẫu; $chuTheRieng là người có một thẻ riêng (thẻ "der Hefezopf"), để test quyền xem. */

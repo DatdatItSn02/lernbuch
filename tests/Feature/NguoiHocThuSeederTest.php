@@ -7,6 +7,7 @@ use App\Support\Ai\DongYAi;
 use App\Support\Ai\TrangThaiAi;
 use App\Support\HoTro\LienHe;
 use Database\Seeders\NguoiHocThuSeeder;
+use Database\Seeders\NoiDungThuSeeder;
 use Illuminate\Support\Facades\DB;
 
 // Tài khoản người học thử cho test trình duyệt: một tài khoản chung, và tài khoản riêng cho test có chấm thẻ.
@@ -23,10 +24,10 @@ it('tạo tài khoản chung, tài khoản học riêng cho mỗi cỡ màn hìn
         }
     }
 
-    // Một tài khoản chung, 20 tài khoản học cho mỗi cỡ màn hình, một nhân viên (chỉ nhân viên này là nhân viên)
-    expect(count($emails))->toBe(42)
-        ->and(User::query()->count())->toBe(42)
-        ->and(User::query()->whereIn('email', $emails)->whereNotNull('email_verified_at')->count())->toBe(42)
+    // Một tài khoản chung, 21 tài khoản học cho mỗi cỡ màn hình, một nhân viên (chỉ nhân viên này là nhân viên)
+    expect(count($emails))->toBe(44)
+        ->and(User::query()->count())->toBe(44)
+        ->and(User::query()->whereIn('email', $emails)->whereNotNull('email_verified_at')->count())->toBe(44)
         ->and(User::query()->where('is_staff', true)->pluck('email')->all())->toBe([NguoiHocThuSeeder::EMAIL_QUAN_TRI])
         ->and(User::query()->where('email', NguoiHocThuSeeder::EMAIL_QUAN_TRI)->firstOrFail()->hasRole('super_admin'))->toBeTrue()
         ->and(NguoiHocThuSeeder::emailHoc('dien-thoai', 3))->toBe('hoc-dien-thoai-3@lernbuch.test');
@@ -142,4 +143,33 @@ it('G3 tuần 5: chạy lại seeder thì tài khoản 20 về lúc chưa đổi
         expect(DB::table($bang)->where('user_id', $u->id)->exists())->toBeFalse()
             ->and(DB::table($bang)->where('user_id', $khac->id)->exists())->toBeTrue();
     }
+});
+
+it('G3 tuần 6: tài khoản 21 có đúng hai dòng tiến độ mẫu (Brot mức 2 đến hạn, Mehl mức 5); chạy lại không nhân đôi', function () {
+    $this->seed();
+    $this->seed(NguoiHocThuSeeder::class);
+    $this->seed(NoiDungThuSeeder::class);
+    $this->seed(NguoiHocThuSeeder::class);   // xoá tiến độ của 20, 21
+    $this->seed(NoiDungThuSeeder::class);    // đã có chủ đề: không thêm nội dung, chỉ ghi lại tiến độ mẫu
+
+    foreach (NguoiHocThuSeeder::CO_MAN_HINH as $co) {
+        $u = User::query()->where('email', NguoiHocThuSeeder::emailHoc($co, 21))->firstOrFail();
+        $dong = DB::table('card_progress')->join('cards', 'cards.id', '=', 'card_progress.card_id')->where('user_id', $u->id)
+            ->orderBy('cards.front')->get(['cards.front', 'box', 'due_at']);
+        expect($dong->pluck('box', 'front')->all())->toBe(['das Brot' => 2, 'das Mehl' => 5])
+            ->and((int) $dong[0]->due_at)->toBeLessThan(time())
+            ->and((int) $dong[1]->due_at)->toBeGreaterThan(time() + 29 * 86400);
+    }
+    expect(DB::table('topics')->where('slug', 'banh-mi-tu-vung')->count())->toBe(1)
+        ->and(DB::table('card_progress')->count())->toBe(4);
+});
+
+it('G3 tuần 6: tiến độ mẫu không lỗi khi chưa có chủ đề mẫu hay chưa có tài khoản thử', function () {
+    $this->seed();
+    NoiDungThuSeeder::tienDoMau();
+    expect(DB::table('card_progress')->count())->toBe(0);
+
+    (new NoiDungThuSeeder)->tao();
+    NoiDungThuSeeder::tienDoMau();
+    expect(DB::table('card_progress')->count())->toBe(0);
 });

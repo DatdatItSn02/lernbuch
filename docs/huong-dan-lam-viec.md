@@ -226,6 +226,17 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Trợ năng | `html[data-contrast="high"]`, `html[data-motion="reduce"]` (`store.tsx`, `app.blade.php`), khối màu ở `design/tokens.css`, `giamChuyenDong()` | `palette_check.py` kiểm bảng tương phản cao ở mức 7:1 |
 | Màn | `TroNang`, `LichHoc` ở `CaiDat.tsx`; `ThemHomNay` ở `HomNay.tsx`; `soTay/CauSai.tsx`; `NutTamNgung` ở `TheTu.tsx`; nút Tạm ngưng ở `Hoc.tsx`; `tamNgungTrenMay` ở `offline.ts`; `tenThu` ở `lib/thu.ts` | Test: `Tuan5.test.tsx`, `tests/e2e/tuan5.spec.ts` (tài khoản 20) |
 
+**Có thêm từ tuần 6 của G3** (thẻ từ và tra từ mở rộng)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Dòng động từ của thẻ | `DongTu::cuaThe($the, $du)`: nối `card_id` trước, rồi nguyên mẫu (bỏ "sich ") cho thẻ `verb`, `sepverb` | `NoiDungController::dongTu` (bảng chia ở trang thẻ) cũng đi qua hàm này |
+| Khoá thêm của tóm tắt thẻ | `NoiDung::tomTat`: `stems`, `register` (`NoiDung::sacThai`, `SAC_THAI`), `box` (`TienDoThe::muc`) | Chỉ có khi áp dụng. `cotTomTat()` có thêm `cards.extra`; tóm tắt không đưa `extra` ra |
+| Lọc theo tiến độ | `TienDoThe::loc($q, $user, $loc)`, `LOC`; tham số `tien_do` ở `tra-tu` và `chu-de/{slug}` | Dùng `whereExists`, không join: truy vấn gốc có chỗ đã join `p`, `so_tay` |
+| Gợi ý khi gõ sai | `TraTu::goiY`, `meta.suggestions` (chỉ khi không có kết quả và không lọc) | |
+| App | `dongDongTu`, `DongDang`, `coDang`, `tenSacThai` ở `components/Article.tsx`; `TIEN_DO`, `docTienDo`, `TEN_TIEN_DO` ở `lib/noiDung.ts` | Test: `Article.test.tsx`, `Tuan6.test.tsx`, `tests/e2e/tuan6.spec.ts` (tài khoản 21, tiến độ mẫu ở `NoiDungThuSeeder::tienDoMau`) |
+| Kiểm tra chất lượng | mục `dong_tu_thieu_dang` | Lọc bằng PHP theo lô 500 thẻ |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**
@@ -266,6 +277,8 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - Cột `sort` của `grammar_chapters` (và vài bảng cũ) là SMALLINT có dấu, tối đa 32767: số thứ tự "xếp sau cùng" của chương mới dùng `30000 + n`, không dùng `90000`. Xem kiểu cột trong `schema.sql` trước khi đặt số lớn.
 - Pest: giá trị kiểu `Closure` trong `->with([...])` bị Pest gọi để lấy dữ liệu, trừ khi tham số của test khai kiểu `Closure` (khi đó Pest đưa nguyên hàm). Khai `Closure $tep` thì bọc một lớp `fn () => …`; bọc hai lớp thì test nhận một hàm trả về hàm. Chắc nhất: truyền tên ca (chuỗi) rồi `match` trong test.
 - Thêm trường vào API: test cũ so cả mảng bằng `toBe` (vd `LuyenTapApiTest`) sẽ hỏng; thêm trường mới vào mảng mong đợi, đừng đổi sang `toMatchArray`.
+- Cột `JSON` (vd `cards.extra`) từ chối chuỗi JSON hỏng ở cả MariaDB và MySQL: test "extra hỏng" gọi thẳng hàm đọc (`NoiDung::sacThai('{hỏng')`), đừng ghi vào database.
+- Phiên bài tập có ít nhất 3 câu (`BaiTap::N_TOI_THIEU`): test trình duyệt hỏi `n=1` vẫn nhận 3 câu.
 - Phiên bài tập không theo thứ tự: máy chủ chọn câu theo ưu tiên (đang sai, chưa làm, …) rồi **trộn** (`tron`); test so tập câu (`toEqualCanonicalizing`), đừng so vị trí.
 - Larastan đọc sai docblock một dòng có nhiều thẻ (`/** @template T @param … */`): viết mỗi thẻ một dòng.
 - Larastan: ghi đè `getEloquentQuery()` thì đừng ghi `@return Builder<Model>`; để như `NguoiHocResource`.
