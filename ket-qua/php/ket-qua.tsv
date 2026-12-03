@@ -544,6 +544,7 @@ dat	pest	-	tests/Feature/CaiDatHocTest.php	giá trị lưu hỏng trong bảng s
 dat	pest	-	tests/Feature/CaiDatHocTest.php	xu mỗi lượt: Tốt, Dễ đủ xu của chế độ; Khó một nửa làm tròn xuống; Quên không có
 dat	pest	-	tests/Feature/CaiDatHocTest.php	xu theo chế độ khớp bảng dùng chung với app (tests/chung/xu-che-do.json), đủ 7 chế độ học và Điền câu
 dat	pest	-	tests/Feature/CaiDatHocTest.php	G3 tuần 4: khối Lịch ôn chỉ đọc, ghi lịch đang dùng và số thẻ đã có trạng thái FSRS
+dat	pest	-	tests/Feature/CaiDatHocTest.php	G3 tuần 7: khối Nhắc học lưu công tắc và trần thư, ghi nhật ký; trần ngoài khoảng thì báo lỗi; giá trị hỏng thì dùng mặc định
 dat	pest	-	tests/Feature/CauSaiTest.php	danh sách: đúng điều kiện, mới sai trước, đủ trường; đếm ở sổ tay
 dat	pest	-	tests/Feature/CauSaiTest.php	Đã hiểu: câu rời danh sách, rời phiên Ôn câu sai và số weak; hoàn tác; sai lại thì quay về
 dat	pest	-	tests/Feature/CauSaiTest.php	trả lời đúng hai lần liền thì câu tự rời sổ; lần đúng không gỡ "Đã hiểu"
@@ -789,6 +790,26 @@ dat	pest	-	tests/Feature/NguonDichTest.php	lấy đủ 12 loại theo đúng th�
 dat	pest	-	tests/Feature/NguonDichTest.php	bỏ: bài nháp, câu và bộ nháp, bộ chỉ cho người học qua tiếng Việt, khối ví dụ có L, chuỗi không phải tiếng Việt, đề bài có tiếng Việt ngoài ngoặc, bộ đã có title_en
 dat	pest	-	tests/Feature/NguonDichTest.php	canDich: bỏ trùng theo khoá (giữ chỗ gặp đầu), bỏ chuỗi đã có bản dịch dù chưa duyệt; lọc được theo loại
 dat	pest	-	tests/Feature/NguonDichTest.php	doiKhoi đổi đúng các trường, giữ khối có L và mọi trường khác; deTrongNgoac và boNgoac
+dat	pest	-	tests/Feature/NhacHocApiTest.php	mặc định tắt; lưu giờ và email, đọc lại; tắt hẳn bằng time null; không đổi cài đặt học đang có
+dat	pest	-	tests/Feature/NhacHocApiTest.php	giờ sai dạng, phút 15, thiếu ô, email không phải boolean: 422 đúng ô with data set "(['7:30', true], 'time')"
+dat	pest	-	tests/Feature/NhacHocApiTest.php	giờ sai dạng, phút 15, thiếu ô, email không phải boolean: 422 đúng ô with data set "(['19:15', true], 'time')"
+dat	pest	-	tests/Feature/NhacHocApiTest.php	giờ sai dạng, phút 15, thiếu ô, email không phải boolean: 422 đúng ô with data set "(['24:00', true], 'time')"
+dat	pest	-	tests/Feature/NhacHocApiTest.php	giờ sai dạng, phút 15, thiếu ô, email không phải boolean: 422 đúng ô with data set "([true], 'time')"
+dat	pest	-	tests/Feature/NhacHocApiTest.php	giờ sai dạng, phút 15, thiếu ô, email không phải boolean: 422 đúng ô with data set "(['19:00', 'co'], 'email')"
+dat	pest	-	tests/Feature/NhacHocApiTest.php	máy nhận thông báo: đăng ký, đăng ký lại không nhân đôi và chuyển về người mới gọi; máy thứ 6 đẩy máy cũ nhất ra; xoá chỉ của mình
+dat	pest	-	tests/Feature/NhacHocApiTest.php	endpoint http, host lạ, đuôi giả, địa chỉ IP: 422 push_khong_nhan; thiếu khoá: 422 đúng ô
+dat	pest	-	tests/Feature/NhacHocApiTest.php	khách xem thử không bật được nhắc học, không đăng ký máy
+dat	pest	-	tests/Feature/NhacHocApiTest.php	câu chữ cho thông báo: theo chuỗi và số thẻ đến hạn, theo tiếng của người gọi
+dat	pest	-	tests/Feature/NhacHocLenhTest.php	đúng giờ thì nhắc một lần; chạy lại trong ngày không nhắc nữa; hôm sau lại nhắc
+dat	pest	-	tests/Feature/NhacHocLenhTest.php	quá 60 phút sau giờ đã chọn thì không nhắc bù
+dat	pest	-	tests/Feature/NhacHocLenhTest.php	không nhắc: ngày nghỉ, đã học hôm nay, tài khoản khoá, chưa xác minh, khách, chưa chọn giờ, công tắc tắt
+dat	pest	-	tests/Feature/NhacHocLenhTest.php	kênh theo cài đặt: chỉ email, chỉ máy, cả hai; không có kênh nào thì không gửi
+dat	pest	-	tests/Feature/NhacHocLenhTest.php	chạm trần thư mỗi ngày thì chỉ còn thông báo trên máy
+dat	pest	-	tests/Feature/NhacHocLenhTest.php	giờ nhắc theo múi giờ người học
+dat	pest	-	tests/Feature/NhacHocLenhTest.php	--thu: in số liệu, không gửi, không ghi reminded_day; lịch có nhac-hoc
+dat	pest	-	tests/Feature/NhacHocLenhTest.php	thư: tiêu đề và câu theo tiếng người nhận, nút học, đường dẫn tắt có chữ ký và List-Unsubscribe
+dat	pest	-	tests/Feature/NhacHocLenhTest.php	trang tắt email: chữ ký đúng thì hỏi rồi tắt; chữ ký sai hay sửa mã người dùng thì 403
+dat	pest	-	tests/Feature/NhacHocLenhTest.php	kênh push gửi tới mọi máy của người nhận
 dat	pest	-	tests/Feature/NhapAudioTest.php	sau bước Nhập: danh sách cần tạo có đủ 4 từ nháp của lượt, không có thẻ nháp khác; có file rồi thì không in nữa
 dat	pest	-	tests/Feature/NhapAudioTest.php	xuất bản khi còn thiếu file: ghi chữ thiếu kèm lý do; thẻ thiếu file trả audio rỗng, thẻ có file trả địa chỉ
 dat	pest	-	tests/Feature/NhapChayThuTest.php	file mẫu trên database trống: mọi mục là tạo mới, đúng số mục từng loại, không ghi dòng nào
@@ -937,6 +958,16 @@ dat	pest	-	tests/Feature/PhatAmWavTest.php	sai định dạng: 8 kHz, hai kênh,
 dat	pest	-	tests/Feature/PhatAmWavTest.php	15,4 giây qua; 15,6 giây là quá dài
 dat	pest	-	tests/Feature/PhatAmWavTest.php	chuỗi quá dài bị chặn trước khi giải mã
 dat	pest	-	tests/Feature/PhatAmWavTest.php	im lặng, tiếng rất nhỏ và bản ghi dưới 0,3 giây là im lặng
+dat	pest	-	tests/Feature/PushTest.php	khoá: lần đầu sinh, lần sau trả đúng khoá đó; lưu mã hoá; dòng hỏng thì sinh lại
+dat	pest	-	tests/Feature/PushTest.php	gửi: POST thân rỗng, TTL, Urgency, Authorization vapid có JWT xác minh được với aud đúng gốc; 201 là ok
+dat	pest	-	tests/Feature/PushTest.php	JWT dùng lại trong một giờ cho cùng dịch vụ
+dat	pest	-	tests/Feature/PushTest.php	404, 410, 403: xoá đăng ký, trả het; 500, 429: trả loi, giữ đăng ký with data set "(404, 'het', false)"
+dat	pest	-	tests/Feature/PushTest.php	404, 410, 403: xoá đăng ký, trả het; 500, 429: trả loi, giữ đăng ký with data set "(410, 'het', false)"
+dat	pest	-	tests/Feature/PushTest.php	404, 410, 403: xoá đăng ký, trả het; 500, 429: trả loi, giữ đăng ký with data set "(403, 'het', false)"
+dat	pest	-	tests/Feature/PushTest.php	404, 410, 403: xoá đăng ký, trả het; 500, 429: trả loi, giữ đăng ký with data set "(500, 'loi', true)"
+dat	pest	-	tests/Feature/PushTest.php	404, 410, 403: xoá đăng ký, trả het; 500, 429: trả loi, giữ đăng ký with data set "(429, 'loi', true)"
+dat	pest	-	tests/Feature/PushTest.php	lỗi mạng: loi, giữ đăng ký; host lạ: xoá, không gửi
+dat	pest	-	tests/Feature/PushTest.php	host được nhận: đúng bốn dịch vụ, chỉ https, không cổng, không đuôi giả
 dat	pest	-	tests/Feature/QuanTriNguoiHocTest.php	cần quyền xem người dùng; chỉ liệt kê người học (không có nhân viên), tìm theo email; không có trang tạo, sửa
 dat	pest	-	tests/Feature/QuanTriNguoiHocTest.php	xem tiến độ: cùng số liệu với trang Hôm nay của người học (thẻ theo mức, đã ôn hôm nay, chuỗi, xu, phiên học)
 dat	pest	-	tests/Feature/QuanTriNguoiHocTest.php	khoá: đăng xuất mọi máy, API trả 403, trang app về đăng nhập, không đăng nhập lại được; mở khoá thì vào lại; ghi nhật ký có lý do
