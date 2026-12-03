@@ -1,12 +1,15 @@
 // Học khi mất mạng (PWA): tải một chủ đề về máy (thẻ, mức và hạn ôn hiện tại, đáp án nhiễu, audio), rồi khi không gọi được
 // máy chủ thì tự lập phiên như máy chủ (PhienHoc.php) từ các chủ đề đã tải. Phiên lập lúc có mạng được giữ trên máy để mở lại
 // app lúc mất mạng vẫn học tiếp phần còn lại. Lượt chấm vẫn đi qua hàng chờ (gửi khi có mạng); phiên lập trên máy không có mã.
-import { api } from './api';
+import { api, LoiApi } from './api';
+import { CHO_KET_QUA, guiLaiKetQua } from './baiTap';
+import { boGhiSau, guiGhiSau } from './ghiSau';
 import { boHetLuot, guiDi, khiNhanLo, type KetQuaLo } from './hangCho';
 import type { CheDo, PhienHoc, TheHoc } from './hoc';
 import { BANG_CHU_DE, BANG_PHIEN, giaoDich } from './khoMay';
 import type { TenGon } from './noiDung';
 import { chamThe, dauNgay, dauNgayMai, type SoCham } from './srs';
+import { KHO_TAI, xoaHetChuong } from './taiVe';
 
 /** Gói của một chủ đề đã tải (như máy chủ trả ở GET /api/v1/hoc/tai/{slug}). */
 export type GoiChuDe = {
@@ -327,6 +330,88 @@ export async function phienKhiMatMang(chuDe: string | null, tuyChon: TuyChonPhie
     return { phien: lapPhienTrenMay(goi, tuyChon, tenChuDe), nguon: 'chu-de-tai' };
 }
 
+// ---------------------------------------------------------------- tự tải, tải nhiều
+
+/** Tự tải: tối đa 3 chủ đề mỗi phiên; chủ đề đã tải chưa quá 7 ngày thì bỏ qua; máy dùng quá 80% chỗ được cấp thì thôi. */
+export const TU_TAI_TOI_DA = 3;
+export const TU_TAI_CU_SAU = 7 * 86400;
+export const TU_TAI_CHO_TOI_DA = 0.8;
+
+let dangTuTai = false;
+
+async function conCho(): Promise<boolean> {
+    try {
+        const uoc = await navigator.storage?.estimate?.();
+        if (!uoc || !uoc.quota) return true;
+        return (uoc.usage ?? 0) / uoc.quota <= TU_TAI_CHO_TOI_DA;
+    } catch {
+        return true;
+    }
+}
+
+/**
+ * Sau khi lập phiên có mạng: tải lặng lẽ các chủ đề của thẻ trong phiên (chưa có trên máy hoặc tải đã quá 7 ngày), tối đa 3.
+ * Không chạy khi công tắc tắt, khách xem thử, trình duyệt bật tiết kiệm dữ liệu, máy gần hết chỗ, hay đang có một lượt chạy.
+ * Lỗi thì im lặng (lần lập phiên sau thử lại). Trả về các chủ đề đã tải ở lượt này.
+ */
+export async function tuTai(cards: Pick<TheHoc, 'topic'>[], tuyChon: { bat: boolean; khach: boolean; now?: number }): Promise<string[]> {
+    if (!tuyChon.bat || tuyChon.khach || dangTuTai) return [];
+    const ketNoi = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (ketNoi?.saveData === true) return [];
+    dangTuTai = true;
+    const daTai: string[] = [];
+    try {
+        if (!(await conCho())) return [];
+        const now = tuyChon.now ?? Math.floor(Date.now() / 1000);
+        const moi = new Map((await cacGoi()).map((g) => [g.slug, g.saved_at]));
+        const slugs = [...new Set(cards.map((c) => c.topic?.slug).filter((s): s is string => !!s))]
+            .filter((s) => !moi.has(s) || now - (moi.get(s) ?? 0) >= TU_TAI_CU_SAU)
+            .slice(0, TU_TAI_TOI_DA);
+        for (const slug of slugs) {
+            try {
+                await taiChuDe(slug);
+                daTai.push(slug);
+            } catch {
+                break;
+            }
+        }
+        return daTai;
+    } finally {
+        dangTuTai = false;
+    }
+}
+
+export type KetQuaTaiNhieu = { xong: string[]; loi: unknown; dung: boolean };
+
+/**
+ * Tải lần lượt nhiều chủ đề (tải cả mục, làm mới tất cả). Báo tiến độ theo số chủ đề; `coDung()` trả true thì dừng sau
+ * chủ đề đang tải (giữ cái đã xong). Mất mạng hay máy chủ lỗi (5xx) thì dừng; lỗi riêng một chủ đề (4xx) thì bỏ qua chủ đề đó.
+ */
+export async function taiNhieu(
+    slugs: string[],
+    baoTienDo: (t: { xong: number; tong: number }) => void = () => {},
+    coDung: () => boolean = () => false,
+): Promise<KetQuaTaiNhieu> {
+    const kq: KetQuaTaiNhieu = { xong: [], loi: null, dung: false };
+    const tong = slugs.length;
+    baoTienDo({ xong: 0, tong });
+    for (const [i, slug] of slugs.entries()) {
+        if (coDung()) {
+            kq.dung = true;
+            break;
+        }
+        try {
+            await taiChuDe(slug);
+            kq.xong.push(slug);
+        } catch (e) {
+            kq.loi = e;
+            if (!(e instanceof LoiApi) || e.trangThai === 0 || e.trangThai >= 500) break;
+        }
+        baoTienDo({ xong: i + 1, tong });
+    }
+    return kq;
+}
+
 // ---------------------------------------------------------------- mở app, đăng xuất
 
 let daBatDau = false;
@@ -339,21 +424,31 @@ export function batDauOffline(): void {
 }
 
 /**
- * Trước khi đăng xuất: gửi nốt lượt chấm (chờ tối đa vài giây), rồi xoá mọi thứ của người này trên máy (lượt còn chờ,
- * chủ đề đã tải, phiên dở, bản lưu API và audio của service worker), để người đăng nhập sau trên máy này không thấy, không gửi nhầm.
+ * Trước khi đăng xuất: gửi nốt lượt chấm, kết quả bài tập và thay đổi nhỏ còn chờ (chờ tối đa vài giây), rồi xoá mọi thứ
+ * của người này trên máy (các hàng chờ, chủ đề và chương đã tải, phiên dở, bản lưu API, audio, bản tải của service worker),
+ * để người đăng nhập sau trên máy này không thấy, không gửi nhầm.
  */
 export async function donMay(choGuiMs = 3000): Promise<void> {
-    await Promise.race([guiDi(), new Promise((xong) => setTimeout(xong, choGuiMs))]);
+    const gui = Promise.all([guiDi(), guiLaiKetQua(), guiGhiSau()].map((p) => Promise.resolve(p).catch(() => {})));
+    await Promise.race([gui, new Promise((xong) => setTimeout(xong, choGuiMs))]);
     await boHetLuot().catch(() => {});
+    boGhiSau();
+    try {
+        window.localStorage.removeItem(CHO_KET_QUA);
+    } catch {
+        // chế độ riêng tư: không có gì để xoá
+    }
+    await xoaHetChuong().catch(() => {});
     await noiDuoi(async () => {
         await giaoDich(BANG_CHU_DE, 'readwrite', (b) => b.clear());
         await giaoDich(BANG_PHIEN, 'readwrite', (b) => b.clear());
     }).catch(() => {});
-    if (typeof caches !== 'undefined') await Promise.all([caches.delete(KHO_API), caches.delete(KHO_AUDIO)]).catch(() => {});
+    if (typeof caches !== 'undefined') await Promise.all([caches.delete(KHO_API), caches.delete(KHO_AUDIO), caches.delete(KHO_TAI)]).catch(() => {});
 }
 
 /** Chỉ dùng trong test. */
 export function datLaiOfflineChoTest(): void {
     daBatDau = false;
+    dangTuTai = false;
     hangGhi = Promise.resolve();
 }

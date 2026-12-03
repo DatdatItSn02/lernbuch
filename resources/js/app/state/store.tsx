@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useReducer, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useReducer, useSyncExternalStore, type ReactNode } from 'react';
 import { ngonNgu } from '../i18n';
 
 export type Theme = 'light' | 'dark';
@@ -108,6 +108,41 @@ export function canPersist(): boolean {
     } catch {
         return false;
     }
+}
+
+// G3 tuần 9: tự tải chủ đề để học khi mất mạng. Chỉ lưu trên máy này (không đồng bộ theo tài khoản: máy nào tải là việc của máy đó).
+export const KHOA_TU_TAI = 'lernbuch.tu-tai-chu-de';
+const ngheTuTai = new Set<() => void>();
+
+/** Công tắc tự tải chủ đề (mặc định bật). */
+export function tuTaiChuDe(): boolean {
+    try {
+        return window.localStorage.getItem(KHOA_TU_TAI) !== '0';
+    } catch {
+        return true;
+    }
+}
+
+export function datTuTaiChuDe(bat: boolean): void {
+    try {
+        if (bat) window.localStorage.removeItem(KHOA_TU_TAI);
+        else window.localStorage.setItem(KHOA_TU_TAI, '0');
+    } catch {
+        // chế độ riêng tư: chỉ đổi trong lần mở này thì không được, giữ mặc định
+    }
+    ngheTuTai.forEach((f) => f());
+}
+
+export function useTuTaiChuDe(): [boolean, (bat: boolean) => void] {
+    const bat = useSyncExternalStore(
+        (f) => {
+            ngheTuTai.add(f);
+            return () => ngheTuTai.delete(f);
+        },
+        tuTaiChuDe,
+        () => true,
+    );
+    return [bat, datTuTaiChuDe];
 }
 
 function saveSettings(s: Settings) {

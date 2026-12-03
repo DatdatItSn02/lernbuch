@@ -7,6 +7,7 @@
 // - File đã build (/build/...), biểu tượng, manifest: dùng bản lưu (tên file có mã băm nên không cũ).
 // - Vài API chỉ đọc (hồ sơ, Hôm nay, chủ đề, ngữ pháp…): lấy từ mạng trước, mất mạng thì trả bản đã lưu kèm đầu
 //   X-Lernbuch-Ban-Luu: 1. Máy chủ trả 401 (hết đăng nhập) thì xoá bản lưu API.
+// - Mất mạng mà KHO_API không có thì tìm ở KHO_TAI (chương ngữ pháp, bộ bài người học đã tải, G3 tuần 9).
 // - Audio: app chép audio của chủ đề đã tải vào kho audio (offline.ts); ở đây phát từ kho, kể cả yêu cầu một đoạn (Range).
 // - Lượt chấm, lập phiên (POST) không đi qua đây: app tự giữ hàng chờ và tự lập phiên khi mất mạng.
 
@@ -14,6 +15,8 @@ const PHIEN_BAN = '__PHIEN_BAN__';
 const KHO_KHUNG = `lernbuch-khung-${PHIEN_BAN}`;
 const KHO_API = 'lernbuch-api-v1';
 const KHO_AUDIO = 'lernbuch-audio-v1';
+// G3 tuần 9: bản người học chủ động tải (chương ngữ pháp, bộ bài), không giới hạn số bản; khớp KHO_TAI trong offline.ts
+const KHO_TAI = 'lernbuch-tai-v1';
 const KHUNG = '/app';
 const CHO_MANG_MS = 4000;
 const API_TOI_DA = 200;
@@ -221,10 +224,10 @@ async function apiMangTruoc(yc, event) {
     try {
         const r = await fetch(yc);
         if (r.ok) event.waitUntil(kho.put(yc, r.clone()).then(() => catBot(kho)).catch(() => {}));
-        else if (r.status === 401) event.waitUntil(caches.delete(KHO_API));
+        else if (r.status === 401) event.waitUntil(Promise.all([caches.delete(KHO_API), caches.delete(KHO_TAI)]));
         return r;
     } catch (e) {
-        const co = await kho.match(yc, { ignoreVary: true });
+        const co = (await kho.match(yc, { ignoreVary: true })) ?? (await (await caches.open(KHO_TAI)).match(yc, { ignoreVary: true }));
         if (!co) throw e;
         const dau = new Headers(co.headers);
         dau.set('X-Lernbuch-Ban-Luu', '1');

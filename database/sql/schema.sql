@@ -241,7 +241,8 @@ CREATE TABLE error_events (
   resolved_by   BIGINT UNSIGNED NULL,
   PRIMARY KEY (id),
   UNIQUE KEY uq_error_fingerprint (fingerprint),
-  KEY ix_error_open (resolved_at, last_seen_at)
+  KEY ix_error_open (resolved_at, last_seen_at),
+  KEY ix_error_resolved_by (resolved_by)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Sổ lỗi: mỗi loại lỗi một dòng, đếm số lần';
 
 -- =====================================================================

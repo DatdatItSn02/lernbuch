@@ -130,7 +130,7 @@ it('app báo lỗi: khách xem thử gửi được, chưa đăng nhập 401, l�
     expect(ErrorEvent::query()->value('source'))->toBe('client');
 
     config(['app.xem_thu' => false]);
-    auth()->logout();
+    $this->app['auth']->forgetGuards();
     $this->postJson('/api/v1/loi-may', ['kind' => 'react', 'message' => 'm'])->assertUnauthorized();
 
     $u = User::factory()->create();
@@ -142,9 +142,9 @@ it('app báo lỗi: khách xem thử gửi được, chưa đăng nhập 401, l�
 
 it('app:so-loi: thư tới nhân viên có quyền, đặt notified_at, chạy lại không gửi; xoá dòng quá 90 ngày; --thu không đổi gì', function () {
     Notification::fake();
-    $admin = nhanVien('admin');
-    $thieuQuyen = nhanVien('content_editor');
-    $khoa = nhanVien('admin');
+    $admin = nhanVien('super_admin');
+    $thieuQuyen = nhanVien('admin');
+    $khoa = nhanVien('super_admin');
     $khoa->forceFill(['status' => 'suspended'])->save();
     $hocVien = User::factory()->create();
 

@@ -210,16 +210,44 @@ final class BaiTap
                 ->inRandomOrder();
         }
 
-        $dong = $q->limit($n)->get([
-            'exercises.id', 'exercises.kind', 'exercises.prompt', 'exercises.answers', 'exercises.choices', 'exercises.hint',
-            'exercises.explanation', 'exercises.extra', 'exercise_sets.slug as set_slug', 'exercise_sets.title as set_title',
-            'exercise_sets.group_name as set_group', 'exercise_sets.description as set_note',
-            'exercise_sets.title_en as set_title_en', 'exercise_sets.group_name_en as set_group_en',
-        ]);
+        $ds = self::dungCau($q->limit($n)->get(self::COT_CAU)->all());
 
+        return $theoBo ? $ds : self::tron($ds);
+    }
+
+    /** Cột của một câu khi dựng câu cho app (phiên làm bài, tải bộ). */
+    private const COT_CAU = [
+        'exercises.id', 'exercises.kind', 'exercises.prompt', 'exercises.answers', 'exercises.choices', 'exercises.hint',
+        'exercises.explanation', 'exercises.extra', 'exercise_sets.slug as set_slug', 'exercise_sets.title as set_title',
+        'exercise_sets.group_name as set_group', 'exercise_sets.description as set_note',
+        'exercise_sets.title_en as set_title_en', 'exercise_sets.group_name_en as set_group_en',
+    ];
+
+    /** Tải cả một bộ để dùng khi mất mạng (G3 tuần 9): mọi câu đang hiện, đúng thứ tự trong bộ; bộ không có thì null. */
+    public const TAI_TOI_DA = 500;
+
+    /** @return list<array<string, mixed>>|null */
+    public static function taiBo(string $slug): ?array
+    {
+        if (! self::locBo(DB::table('exercise_sets'))->where('exercise_sets.slug', $slug)->exists()) {
+            return null;
+        }
+
+        return self::dungCau(self::cacCau()->where('exercise_sets.slug', $slug)
+            ->orderBy('exercises.sort')->orderBy('exercises.id')->limit(self::TAI_TOI_DA)->get(self::COT_CAU)->all());
+    }
+
+    /**
+     * Dựng câu cho app từ các dòng đã lấy (dùng chung cho phiên và tải bộ).
+     *
+     * @param  list<stdClass>  $dong
+     * @return list<array<string, mixed>>
+     */
+    private static function dungCau(array $dong): array
+    {
         $ds = [];
         $dich = KhoBanDich::bat();
-        $ban = $dich ? self::banDichPhien($dong->all()) : [];
+        $ban = $dich ? self::banDichPhien($dong) : [];
 
         foreach ($dong as $e) {
             $cau = self::cauCham($e);
@@ -251,7 +279,7 @@ final class BaiTap
             $ds[] = $dich ? self::dichCau($motCau, $ban) : $motCau;
         }
 
-        return $theoBo ? $ds : self::tron($ds);
+        return $ds;
     }
 
     /** Số câu mỗi trang của sổ tay câu sai. */

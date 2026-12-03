@@ -3,7 +3,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { giaApi, type Tuyen } from '../../test/fakeApi';
 import { giaCaches } from '../../test/fakeCaches';
 import { phienMau, theHoc } from '../../test/noiDungGia';
+import { CHO_KET_QUA } from './baiTap';
+import { KHOA_GHI_SAU } from './ghiSau';
 import { cacLuot, datLaiChoTest, guiDi, themLuot, type LuotCham } from './hangCho';
+import { KHOA_CHUONG, KHO_TAI } from './taiVe';
 import type { TheHoc } from './hoc';
 import {
     KHO_API,
@@ -24,7 +27,10 @@ import {
     phamVi,
     phienDoCon,
     phienKhiMatMang,
+    TU_TAI_CU_SAU,
     taiChuDe,
+    taiNhieu,
+    tuTai,
     xenKe,
     xoaChuDeTai,
     type GoiChuDe,
@@ -252,6 +258,8 @@ describe('đăng xuất: dọn máy', () => {
         await giuPhien(phienMau([theHoc(10, 2)], { started_at: NOW - 60 }), phamVi(null, false, 'flashcard'));
         await (await caches.open(KHO_API)).put('/api/v1/toi', new Response('{}'));
         await (await caches.open(KHO_AUDIO)).put('/audio/a.mp3', new Response('mp3'));
+        await (await caches.open(KHO_TAI)).put('/api/v1/ngu-phap', new Response('{}'));
+        window.localStorage.setItem(KHOA_CHUONG, JSON.stringify({ A1: { name: 'A1', lessons: [], sets: [], saved_at: NOW, lang: 'vi' } }));
         const goi1 = giaApi({
             'POST /api/v1/hoc/luot-cham': () => ({
                 json: { data: { received: 1, duplicates: 0, skipped: [], coins: 0, too_fast: 0, cards: [], today: { reviewed: 1, goal: 20, coins: 0, streak: 1 } } },
@@ -265,6 +273,21 @@ describe('đăng xuất: dọn máy', () => {
         expect(await phienDoCon(phamVi(null, false, 'flashcard'), NOW, TZ)).toBeNull();
         expect([...kho.keys()]).toEqual([]);
         expect(await cacLuot()).toEqual([]);
+        expect(window.localStorage.getItem(KHOA_CHUONG)).toBeNull();
+    });
+
+    it('gửi nốt kết quả bài tập và thay đổi nhỏ còn chờ, rồi xoá hai hàng chờ đó', async () => {
+        giaCaches();
+        window.localStorage.setItem(KHOA_GHI_SAU, JSON.stringify([{ duong: '/the/5/ghi-chu', than: { note: 'x' }, luc: 1 }]));
+        window.localStorage.setItem(CHO_KET_QUA, JSON.stringify([{ uid: 'A', set: 'bt-a', answers: [] }]));
+        const goi = giaApi({
+            'PUT /api/v1/the/5/ghi-chu': () => ({ status: 503, json: {} }),
+            'POST /api/v1/bai-tap/ket-qua': () => ({ status: 503, json: {} }),
+        });
+        await donMay(200);
+        expect(goi.map((g) => `${g.method} ${g.url}`)).toEqual(expect.arrayContaining(['PUT /api/v1/the/5/ghi-chu']));
+        expect(window.localStorage.getItem(KHOA_GHI_SAU)).toBeNull();
+        expect(window.localStorage.getItem(CHO_KET_QUA)).toBeNull();
     });
 
     it('máy chủ không nhận lượt (lỗi) thì vẫn bỏ lượt chờ, để người dùng sau trên máy này không gửi nhầm', async () => {
@@ -273,5 +296,92 @@ describe('đăng xuất: dọn máy', () => {
         await themLuot(luot(10));
         await donMay(50);
         expect(await cacLuot()).toEqual([]);
+    });
+});
+
+describe('tự tải chủ đề sau khi lập phiên', () => {
+    const cuaChuDe = (...slugs: string[]) => slugs.map((slug) => ({ topic: { slug, name: slug } }));
+    const BAT = { bat: true, khach: false, now: NOW };
+
+    afterEach(() => {
+        vi.unstubAllGlobals();
+        vi.restoreAllMocks();
+    });
+
+    it('tải các chủ đề khác nhau theo thứ tự xuất hiện, tối đa 3, bỏ chủ đề mới tải, tải lại chủ đề đã cũ', async () => {
+        giaCaches();
+        await taiGia(goi('moi', [the(10)]), goi('cu', [the(11)], { saved_at: NOW - TU_TAI_CU_SAU - 1 }));
+        const lan = giaApi(tuyenGoi(goi('a', [the(12)]), goi('cu', [the(11)]), goi('b', [the(13)]), goi('c', [the(14)])));
+        const xong = await tuTai([...cuaChuDe('moi', 'a', 'a', 'cu'), { topic: null }, ...cuaChuDe('b', 'c')], BAT);
+        expect(xong).toEqual(['a', 'cu', 'b']);
+        expect(lan.map((g) => g.url)).toEqual(['/api/v1/hoc/tai/a', '/api/v1/hoc/tai/cu', '/api/v1/hoc/tai/b']);
+    });
+
+    it('không chạy khi tắt công tắc, khách xem thử, tiết kiệm dữ liệu hay máy gần hết chỗ', async () => {
+        giaCaches();
+        const datMay = (ten: string, v: unknown) => Object.defineProperty(navigator, ten, { value: v, configurable: true });
+        const lan = giaApi(tuyenGoi(goi('a', [the(12)])));
+        try {
+            expect(await tuTai(cuaChuDe('a'), { ...BAT, bat: false })).toEqual([]);
+            expect(await tuTai(cuaChuDe('a'), { ...BAT, khach: true })).toEqual([]);
+            datMay('connection', { saveData: true });
+            expect(await tuTai(cuaChuDe('a'), BAT)).toEqual([]);
+            datMay('connection', { saveData: false });
+            datMay('storage', { estimate: async () => ({ usage: 81, quota: 100 }) });
+            expect(await tuTai(cuaChuDe('a'), BAT)).toEqual([]);
+            expect(lan).toEqual([]);
+            datMay('storage', { estimate: async () => ({ usage: 79, quota: 100 }) });
+            expect(await tuTai(cuaChuDe('a'), BAT)).toEqual(['a']);
+        } finally {
+            delete (navigator as unknown as Record<string, unknown>).connection;
+            delete (navigator as unknown as Record<string, unknown>).storage;
+        }
+    });
+
+    it('lỗi thì im lặng, giữ chủ đề đã tải; một lượt đang chạy thì lượt sau không chạy', async () => {
+        giaCaches();
+        giaApi({ ...tuyenGoi(goi('a', [the(12)])), 'GET /api/v1/hoc/tai/b': () => ({ status: 500, json: {} }) });
+        const dau = tuTai(cuaChuDe('a', 'b', 'c'), BAT);
+        expect(await tuTai(cuaChuDe('a'), BAT)).toEqual([]);
+        expect(await dau).toEqual(['a']);
+        expect((await cacGoi()).map((g) => g.slug)).toEqual(['a']);
+    });
+});
+
+describe('tải nhiều chủ đề', () => {
+    it('tải lần lượt, báo tiến độ theo số chủ đề', async () => {
+        giaCaches();
+        giaApi(tuyenGoi(goi('a', [the(12)]), goi('b', [the(13)])));
+        const tienDo: string[] = [];
+        const kq = await taiNhieu(['a', 'b'], (t) => tienDo.push(`${t.xong}/${t.tong}`));
+        expect(kq).toEqual({ xong: ['a', 'b'], loi: null, dung: false });
+        expect(tienDo).toEqual(['0/2', '1/2', '2/2']);
+    });
+
+    it('bấm Dừng thì dừng sau chủ đề đang tải, giữ cái đã xong', async () => {
+        giaCaches();
+        giaApi(tuyenGoi(goi('a', [the(12)]), goi('b', [the(13)]), goi('c', [the(14)])));
+        let dung = false;
+        const kq = await taiNhieu(['a', 'b', 'c'], (t) => (dung = t.xong === 1), () => dung);
+        expect(kq).toMatchObject({ xong: ['a'], dung: true });
+        expect((await cacGoi()).map((g) => g.slug)).toEqual(['a']);
+    });
+
+    it('một chủ đề không còn (404) thì bỏ qua; mất mạng thì dừng, giữ cái đã xong', async () => {
+        giaCaches();
+        giaApi(tuyenGoi(goi('a', [the(12)]), goi('c', [the(14)])));
+        const kq = await taiNhieu(['x', 'a', 'c']);
+        expect(kq.xong).toEqual(['a', 'c']);
+        expect(kq.loi).toMatchObject({ trangThai: 404 });
+
+        giaApi({
+            ...tuyenGoi(goi('d', [the(13)])),
+            'GET /api/v1/hoc/tai/e': () => {
+                throw new TypeError('Failed to fetch');
+            },
+        });
+        const matMang = await taiNhieu(['d', 'e', 'a']);
+        expect(matMang.xong).toEqual(['d']);
+        expect(matMang.loi).toMatchObject({ trangThai: 0 });
     });
 });

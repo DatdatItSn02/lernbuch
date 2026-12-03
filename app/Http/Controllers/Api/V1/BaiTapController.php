@@ -39,6 +39,16 @@ class BaiTapController extends Controller
         return response()->json(['data' => ['dismissed' => BaiTap::daHieu($this->nguoiDung($request), (int) $id, (bool) $hopLe['dismissed'])]]);
     }
 
+    /** Cả một bộ bài để app giữ trên máy, làm khi mất mạng (G3 tuần 9). */
+    public function tai(Request $request, string $slug): JsonResponse
+    {
+        $this->nguoiDung($request);
+        $cau = BaiTap::taiBo($slug);
+        abort_if($cau === null, 404);
+
+        return response()->json(['data' => $cau]);
+    }
+
     public function phien(Request $request): JsonResponse
     {
         $user = $this->nguoiDung($request);

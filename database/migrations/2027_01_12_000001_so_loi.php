@@ -29,6 +29,7 @@ return new class extends Migration
             $table->unsignedBigInteger('resolved_by')->nullable();
             $table->unique('fingerprint', 'uq_error_fingerprint');
             $table->index(['resolved_at', 'last_seen_at'], 'ix_error_open');
+            $table->index('resolved_by', 'ix_error_resolved_by');
             $table->comment('Sổ lỗi: mỗi loại lỗi một dòng, đếm số lần');
         });
     }

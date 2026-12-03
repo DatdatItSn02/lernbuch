@@ -24,7 +24,7 @@ function loiMau(array $doi = []): ErrorEvent
 }
 
 it('danh sách mặc định chỉ lỗi chưa xử lý; lọc nguồn; xem có ngăn xếp; số trên menu', function () {
-    $this->actingAs(nhanVien('admin'));
+    $this->actingAs(nhanVien('super_admin'));
     $mo = loiMau();
     $app = loiMau(['source' => 'client', 'class' => 'error']);
     $xong = loiMau(['resolved_at' => time()]);
@@ -40,7 +40,7 @@ it('danh sách mặc định chỉ lỗi chưa xử lý; lọc nguồn; xem có 
 });
 
 it('đã xử lý, mở lại, hàng loạt: đổi đúng cột, có nhật ký', function () {
-    $nv = nhanVien('admin');
+    $nv = nhanVien('super_admin');
     $this->actingAs($nv);
     $a = loiMau();
     $b = loiMau();
@@ -58,8 +58,10 @@ it('đã xử lý, mở lại, hàng loạt: đổi đúng cột, có nhật ký
     expect(ErrorEvent::query()->whereNotNull('resolved_at')->pluck('id')->sort()->values()->all())->toBe([$b->id, $c->id]);
 });
 
-it('thiếu settings.manage thì 403', function () {
+it('thiếu settings.manage thì 403 (cả admin)', function () {
     $l = loiMau();
-    $this->actingAs(nhanVien('content_editor'))->get(LoiResource::getUrl())->assertForbidden();
-    $this->get(LoiResource::getUrl('view', ['record' => $l]))->assertForbidden();
+    foreach (['content_editor', 'admin'] as $vaiTro) {
+        $this->actingAs(nhanVien($vaiTro))->get(LoiResource::getUrl())->assertForbidden();
+        $this->get(LoiResource::getUrl('view', ['record' => $l]))->assertForbidden();
+    }
 });
