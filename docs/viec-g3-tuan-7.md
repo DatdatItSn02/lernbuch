@@ -271,8 +271,8 @@ Máy chủ. `lang/*/api.php`: `khong_du_xu` (Chưa đủ xu. / Not enough coins.
 - [x] **T15. Tài khoản 22.** `SO_TAI_KHOAN_HOC = 22`; hằng mới `TAI_KHOAN_TUAN_7 = [22]`: mỗi lần chạy seeder xoá `user_settings`, `card_progress`, `user_daily_stats`, `review_logs`, `study_sessions`, `coin_transactions`, `user_achievements`, `push_subscriptions` của nó, rồi đặt `user_stats` về `coins_balance = 400`, `coins_total = 400`, các cột khác 0 hoặc null. `NguoiHocThuSeederTest` 44 → 46.
 - [x] **T16. Test trình duyệt** `tests/e2e/tuan7.spec.ts`, tài khoản 22 của mỗi cỡ màn hình, chạy nối tiếp. Mẫu axe: `tuan6.spec.ts`. (a) Cài đặt: chọn mục tiêu 10, tải lại vẫn giữ; Hôm nay ghi `0/10 thẻ`. (b) Cài đặt, Nhắc học: đánh dấu Email, chọn 19:30, tải lại vẫn giữ; bấm "Thông báo trên máy này" thì hiện một câu trạng thái, không lỗi trang (test trình duyệt không có service worker); axe. (c) Thành tích: 400 xu, đóng băng 0/2; mua một lượt: 1/2, còn 100 xu, sổ xu có dòng "Đóng băng chuỗi" −300; nút mua tắt và có câu "Chưa đủ xu."; axe; không tràn ngang. (d) Học một phiên Flashcard, chấm 2 thẻ rồi thoát; Hôm nay: "Chuỗi 1 ngày", dòng "Huy hiệu mới: Gieo hạt"; mở Thành tích: Gieo hạt "Đã nhận", xu tăng 20 cộng xu của hai thẻ; axe ở Hôm nay.
 - [x] **T17. Tài liệu.** `huong-dan-lam-viec.md`: bảng "Có thêm từ tuần 7 của G3", bẫy mới. `huong-dan-alwaysdata.md`: một đoạn "Nhắc học" (lệnh theo lịch, công tắc và trần thư trong admin, khoá VAPID tự sinh trong bảng `settings`, đổi `APP_KEY` thì khoá sinh lại và mọi máy phải bật lại thông báo). `phien.ts`: tài khoản 22.
-- [ ] **Đẩy đợt 4**, thông điệp có `[anh]`. CI xanh rồi chạy bộ dò Impeccable và `nightly`.
-- [ ] **T18. Diễn tập:** `gh workflow run dien-tap.yml --ref work/g3-tuan7 -f lenh="app:nhac-hoc --thu"`. Đọc báo cáo: cột mới được thêm, không bảng nào đổi số dòng ngoài `migrations` (và `achievements` thêm 6 nếu bước seed chạy trong diễn tập), lệnh thử in số liệu và không gửi gì, các trang trả 200.
+- [x] **Đẩy đợt 4**, thông điệp có `[anh]`. CI xanh rồi chạy bộ dò Impeccable và `nightly`. (04/12: CI xanh 19/19 + 10/10 ở `330112b`; Impeccable 177 trang, 0 lỗi; nightly đạt.)
+- [x] **T18. Diễn tập:** `gh workflow run dien-tap.yml --ref work/g3-tuan7 -f lenh="app:nhac-hoc --thu"`. Đọc báo cáo: cột mới được thêm, không bảng nào đổi số dòng ngoài `migrations` (và `achievements` thêm 6 nếu bước seed chạy trong diễn tập), lệnh thử in số liệu và không gửi gì, các trang trả 200. (04/12: migration 29 ms; chỉ `migrations` 23 → 24, bước diễn tập không chạy `seed.sql` nên `achievements` không đổi; lệnh thử xét 0 người vì web thật chưa ai bật nhắc học; 6 trang đều 200.)
 
 ## 3. Tự kiểm tuần 7 và file test
 
@@ -316,3 +316,9 @@ Mỗi quyết định tự chọn ngoài file này ghi một dòng ở đây: ng
 - 04/12 (Fable): nhắc học không gửi khi hôm đó đã chấm ít nhất một thẻ, kể cả khi chưa đạt mục tiêu. Mỗi ngày tối đa một lần nhắc, không nhắc bù quá 60 phút sau giờ đã chọn.
 - 04/12 (Fable): cài đặt nhắc học có API riêng, không nằm trong `toi/cai-dat`, vì push là chuyện của từng máy và để các test đang so nguyên khối cài đặt không đổi.
 - 04/12 (Fable): khách xem thử (tài khoản dùng chung) không nhận huy hiệu, không mua đóng băng, không bật nhắc học.
+- 04/12 (Opus): các khoá thêm vào kết quả bài tập (`achievements`) đặt đầu mảng; chỉ có khi có huy hiệu mới, test đang có không thấy.
+- 04/12 (Opus): `Chuoi::demLai` thay `GhiLuotCham::demChuoi` (lượt chấm tới trễ), đặt trong `Chuoi` cho cùng chỗ với luật ngày nghỉ, đóng băng.
+- 04/12 (Opus): `api.xoa` nhận thêm thân (tuỳ chọn) để `DELETE nhac-hoc/thiet-bi` gửi `endpoint`.
+- 04/12 (Opus): giờ nhắc chỉ hiện ô chọn khi đã bật một kênh; bỏ kênh cuối cùng thì gửi `time: null`.
+- 04/12 (Opus): ba test cũ sửa cách tìm (không đổi điều kiểm): `Tuan5.test.tsx`, `taiKhoan.test.tsx`, `tuan5.spec.ts` khoanh ô số trong nhóm vì Cài đặt có thêm nhóm Mục tiêu mỗi ngày; `tai-khoan-app.spec.ts` tìm "Máy này" đúng chữ vì có thêm nút "Thông báo trên máy này"; `CaiDat.test.tsx` chờ nút cài app 5 giây như mục 0 của tuần 5 đã dặn.
+

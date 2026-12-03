@@ -120,7 +120,7 @@ Khi nào bán thật thì cần lên gói trả tiền của alwaysdata (gói Fr
 - **Tuần 5: trên web thật từ 03/12** (bản `616fec1`; database được sao lưu trước, migration thêm 2 cột chạy 27 ms). Thử ở **Cài đặt**: Tương phản cao, Giảm chuyển động, ngày học, giới hạn ôn, cấp muốn đạt; ở **Sổ tay**: mục Câu sai và Tạm ngưng.
 - **Dịch máy, tới 03/12:** đã lưu thêm 1.267 bản dịch ở lượt chiều 03/12, còn 646 chuỗi chưa dịch. Muốn dịch nốt thì nhắn Claude (mỗi ngày dùng tối đa nửa hạn mức Gemini).
 - **Tuần 6: trên web thật từ 03/12** (bản `cd94e80`, không có migration). Thử Tra từ (gõ sai một từ, lọc Đang học, Đã thuộc), trang chủ đề (ô lọc theo tiến độ), thẻ động từ (dòng ba dạng chính). Ở `/admin` → **Kiểm tra chất lượng** có dòng mới "Động từ chưa có dạng" (ước chừng 570 thẻ): đây là việc nội dung, sửa dần ở trang sửa thẻ hoặc thêm vào bảng động từ.
-- **Tuần 7 (đã soạn 04/12):** mục tiêu ngày, chuỗi, đóng băng, huy hiệu, nhắc học. Không cần gì từ bạn trước khi Opus làm: khoá cho thông báo trình duyệt tự sinh trên máy chủ, thư đi qua hộp thư đang dùng. Sau khi lên web, bạn bật thử nhắc học trên điện thoại của mình (Cài đặt → Nhắc học); trần số thư mỗi ngày và công tắc chung ở `/admin` → Cài đặt học.
+- **Tuần 7 (xong 04/12, chờ bạn đồng ý đưa lên web thật):** mục tiêu ngày, chuỗi, đóng băng, huy hiệu, nhắc học; diễn tập đạt (thêm 1 cột, migration 29 ms). Sau khi lên web, bạn bật thử nhắc học trên điện thoại của mình (Cài đặt → Nhắc học; iPhone cần thêm Lernbuch vào Màn hình chính trước); trần số thư mỗi ngày và công tắc chung ở `/admin` → Cài đặt học → Nhắc học. Lưu ý: khi web còn ở chế độ xem thử (khách dùng chung), khách không bật được nhắc học, không nhận huy hiệu.
 
 ## Nhắc thêm
 
