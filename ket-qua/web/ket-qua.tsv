@@ -865,7 +865,7 @@ dat	playwright	may-tinh	tests/e2e/luyen-tap.spec.ts	làm cả phiếu rồi ch�
 dat	playwright	dien-thoai	tests/e2e/luyen-tap.spec.ts	làm cả phiếu rồi chấm: Enter sang câu sau, Ctrl+Enter chấm, ghi nhớ
 dat	playwright	may-tinh	tests/e2e/luyen-tap.spec.ts	Chia động từ và Điền câu: xem đáp án, câu quay lại, tổng kết
 dat	playwright	dien-thoai	tests/e2e/luyen-tap.spec.ts	Chia động từ và Điền câu: xem đáp án, câu quay lại, tổng kết
-hong	playwright	may-tinh	tests/e2e/nhap.spec.ts	nhập file mẫu: chạy thử, duyệt, nhập nháp, audio, hoàn tác; trang xem đạt WCAG ở sáng và tối
+dat	playwright	may-tinh	tests/e2e/nhap.spec.ts	nhập file mẫu: chạy thử, duyệt, nhập nháp, audio, hoàn tác; trang xem đạt WCAG ở sáng và tối
 bo_qua	playwright	dien-thoai	tests/e2e/nhap.spec.ts	nhập file mẫu: chạy thử, duyệt, nhập nháp, audio, hoàn tác; trang xem đạt WCAG ở sáng và tối
 dat	playwright	may-tinh	tests/e2e/noi-dung.spec.ts	thẻ từ danh từ và động từ (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA ở mọi tab
 dat	playwright	dien-thoai	tests/e2e/noi-dung.spec.ts	thẻ từ danh từ và động từ (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA ở mọi tab
