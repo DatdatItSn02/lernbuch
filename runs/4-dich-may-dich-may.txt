@@ -1,0 +1,87 @@
+workflow: dich-may  job: dich-may  status: success
+commit: ebd12a355f87dac7d877c933d37832847ea53bff  ref: main  run: 47067192395
+
+
+----- cuối log -----
+== app:dich-may (ghi), bản 20261202230955-ebd12a3
+Lô 0 (grammar_text): lưu 2/19.
+Lô 1 (grammar_text): lưu 5/19.
+Lô 2 (grammar_cell): lưu 1/4.
+Lô 3 (ex_hint): lưu 30/30.
+Lô 4 (ex_hint): lưu 30/30.
+Lô 5 (ex_hint): lưu 30/30.
+Lô 6 (ex_hint): lưu 30/30.
+Lô 7: lỗi tạm thời, nghỉ 30 giây rồi thử lại.
+Lô 7: lỗi tạm thời, nghỉ 30 giây rồi thử lại.
+Lô 7 (ex_hint): lưu 30/30.
+Lô 8 (ex_hint): lưu 30/30.
+Lô 9 (ex_hint): lưu 30/30.
+Lô 10 (ex_hint): lưu 30/30.
+Lô 11 (ex_hint): lưu 30/30.
+Lô 12: lỗi tạm thời, nghỉ 30 giây rồi thử lại.
+Lô 12 (ex_hint): lưu 30/30.
+Lô 13 (ex_hint): lưu 30/30.
+Lô 14 (ex_hint): lưu 30/30.
+Lô 15: lỗi tạm thời, nghỉ 30 giây rồi thử lại.
+Lô 15 (ex_hint): lưu 30/30.
+Lô 16 (ex_hint): lưu 30/30.
+Lô 17 (ex_hint): lưu 30/30.
+Lô 18 (ex_hint): lưu 30/30.
+Lô 19: lỗi tạm thời, nghỉ 30 giây rồi thử lại.
+Lô 19 (ex_hint): lưu 30/30.
+Lô 20 (ex_hint): lưu 30/30.
+Lô 21 (ex_hint): lưu 30/30.
+Lô 22 (ex_hint): lưu 30/30.
+Lô 23 (ex_hint): lưu 30/30.
+Lô 24 (ex_hint): lưu 30/30.
+Lô 25 (ex_hint): lưu 30/30.
+Lô 26 (ex_hint): lưu 30/30.
+Lô 27 (ex_hint): lưu 30/30.
+Lô 28 (ex_hint): lưu 30/30.
+Lô 29 (ex_hint): lưu 30/30.
+Lô 30: lỗi tạm thời, nghỉ 30 giây rồi thử lại.
+Lô 30 (ex_hint): lưu 29/30.
+Lô 31 (ex_hint): lưu 30/30.
+Lô 32: lỗi tạm thời, nghỉ 30 giây rồi thử lại.
+Lô 32 (ex_hint): lưu 30/30.
+Lô 33 (ex_hint): lưu 30/30.
+Lô 34 (ex_hint): lưu 30/30.
+Lô 35 (ex_hint): lưu 30/30.
+Lô 36 (ex_hint): lưu 30/30.
+Lô 37: lỗi tạm thời, nghỉ 30 giây rồi thử lại.
+Lô 37: lỗi tạm thời, nghỉ 30 giây rồi thử lại.
+Lô 37 (ex_hint): lưu 30/30.
+Lô 38 (ex_hint): lưu 30/30.
+Lô 39 (ex_hint): lưu 30/30.
+Lô 40 (ex_hint): lưu 30/30.
+Lô 41 (ex_hint): lưu 30/30.
+Lô 42 (ex_hint): lưu 30/30.
+Lô 43 (ex_hint): lưu 30/30.
+Lô 44: lỗi tạm thời, nghỉ 30 giây rồi thử lại.
+Lô 44 (ex_hint): lưu 30/30.
+Lô 45: lỗi tạm thời, nghỉ 30 giây rồi thử lại.
+Lô 45: lỗi tạm thời, nghỉ 30 giây rồi thử lại.
+Đã gọi 45 lô (0 lô lỗi hoặc bị chặn).
+Bị loại (không lưu, sẽ thử lại lần sau): chu_duc 30, ky_hieu 4, con_viet 1
+  · [chu_duc] Câu có „gefallen / schmecken / fehlen“: chủ ngữ (Nominativ) là vật gây cảm xúc, 
+  · [chu_duc] wir („chúng ta hãy …“): Infinitiv + wir: Gehen wir! Schauen wir uns das mal an.
+  · [chu_duc] A2 thêm sollen = „được bảo phải / nên“ (yêu cầu của người khác hoặc lời khuyên).
+  · [chu_duc] 2. Chín giới từ „hai chiều“: an, auf, in, hinter, neben, über, unter, vor, zwisc
+  · [chu_duc] A1 nhắc lại để đối chiếu:  A1 đã gặp từng giới từ lẻ (in, auf, an) với Wo? → Dat
+  · [chu_duc] Quy tắc vàng: Wo? (ở đâu – đứng yên/vị trí) → Dativ. Wohin? (đi tới đâu – có chu
+  · [chu_duc] 📌 Cặp động từ „vị trí ↔ hành động“ (nhớ để chọn Dativ/Akkusativ): stehen (đứng, 
+  · [chu_duc] A2 thêm: vor, nach, seit, bis, in, zwischen … để nói „trước / sau / từ khi / tro
+  · [chu_duc] 📌 Quy tắc: r đứng sau nguyên âm (cuối từ/âm tiết) thường bị „nguyên âm hóa“ nghe
+  · [chu_duc] 2. Cách Genitiv – „của“ (Der Genitiv) – S. 57, 63, 252–253
+  · [chu_duc] A2 mới: Genitiv = „của“: des / der / des / der (+ -s / -es cho danh từ giống đực
+  · [chu_duc] Ý chính: Genitiv diễn tả sở hữu / quan hệ (tiếng Việt: „của“), trả lời Wessen? (
+  · [chu_duc] Ý chính: động từ phản thân là hành động quay về chính chủ ngữ („tự mình“): Ich w
+  · [chu_duc] Ý chính: ein / kein / mein, dein, sein, ihr, unser, euer, Ihr ở một số ô không c
+  · [chu_duc] A2 mới: sollte (Konjunktiv II của sollen) = „nên“ – lời khuyên nhẹ nhàng, lịch s
+  · [chu_duc] sollte (hình thức Konjunktiv II của sollen) = „nên“ – lời khuyên nhẹ nhàng, lịch
+  · [chu_duc] Ý chính: các từ này vừa là Artikelwort (đứng trước danh từ) vừa là đại từ (đứng 
+  · [chu_duc] Ý chính: Konjunktiv II giúp nói điều mong muốn („tôi muốn / ước gì …“) và hỏi, n
+  · [chu_duc] Bài tập điền (S. 127, đáp án gợi ý): Marcel hat sich schnell an die Dunkelheit g
+  · [chu_duc] Ý chính: mệnh đề quan hệ bổ nghĩa cho một danh từ trong câu chính („cái máy mà g
+Nhà cung cấp AI lỗi tạm thời nhiều lần, dừng; phần đã lưu được giữ. Chạy lại sau.
+Đã lưu: 1.267 bản dịch. Còn lại: 646 chuỗi.
