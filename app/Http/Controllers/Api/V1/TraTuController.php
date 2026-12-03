@@ -3,12 +3,14 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Support\Hoc\TienDoThe;
 use App\Support\NoiDung;
 use App\Support\TraTu;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 /** Tra từ (gõ 4 thứ tiếng, không cần dấu), tra một chữ bấm trong câu, và lịch sử tra của chính người học. */
@@ -22,10 +24,14 @@ class TraTuController extends Controller
     public function tim(Request $request): JsonResponse
     {
         $user = $this->nguoiDung($request);
-        $hopLe = $request->validate(['q' => ['sometimes', 'nullable', 'string', 'max:120']]);
-        $kq = TraTu::tim($user, (string) ($hopLe['q'] ?? ''));
+        $hopLe = $request->validate([
+            'q' => ['sometimes', 'nullable', 'string', 'max:120'],
+            'tien_do' => ['sometimes', 'nullable', Rule::in(TienDoThe::LOC)],
+        ]);
+        $kq = TraTu::tim($user, (string) ($hopLe['q'] ?? ''), TraTu::KET_QUA_TOI_DA, $hopLe['tien_do'] ?? null);
+        $meta = ['total' => $kq['total'], 'limit' => TraTu::KET_QUA_TOI_DA];
 
-        return response()->json(['data' => $kq['cards'], 'meta' => ['total' => $kq['total'], 'limit' => TraTu::KET_QUA_TOI_DA]]);
+        return response()->json(['data' => $kq['cards'], 'meta' => isset($kq['suggestions']) ? [...$meta, 'suggestions' => $kq['suggestions']] : $meta]);
     }
 
     public function traChu(Request $request): JsonResponse

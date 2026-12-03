@@ -35,6 +35,76 @@ final class DongTu
         return DB::table('verbs')->where('lang', NoiDung::LANG)->where('status', 'published')->whereNull('deleted_at');
     }
 
+    /** Cột của bảng động từ đủ cho ba dạng chính trên thẻ (gói tải nhiều thẻ không kéo theo bảng chia). */
+    private const COT_GON = ['id', 'card_id', 'infinitive', 'form_er', 'preterite', 'perfect'];
+
+    /**
+     * Dòng động từ của từng thẻ (G3 tuần 6): nối bằng card_id trước; không có thì khớp nguyên mẫu (bỏ "sich " ở đầu) với
+     * mặt trước của thẻ loại từ verb, sepverb. Nhiều dòng thì lấy id nhỏ nhất. $du: lấy mọi cột (bảng chia ở trang thẻ).
+     *
+     * @param  iterable<stdClass>  $the  dòng thẻ có id, front, pos
+     * @return array<int, stdClass> id thẻ → dòng verbs
+     */
+    public static function cuaThe(iterable $the, bool $du = false): array
+    {
+        $ids = [];
+        $goc = [];
+
+        foreach ($the as $t) {
+            $id = (int) $t->id;
+            $ids[] = $id;
+
+            if (in_array($t->pos ?? null, ['verb', 'sepverb'], true)) {
+                $goc[$id] = self::boSich((string) $t->front);
+            }
+        }
+
+        if ($ids === []) {
+            return [];
+        }
+
+        $ten = [];
+
+        foreach ($goc as $g) {
+            if ($g !== '') {
+                array_push($ten, $g, 'sich '.$g);
+            }
+        }
+
+        $ten = array_values(array_unique($ten));
+        $dong = self::cacDongTu()
+            ->where(fn (Builder $w) => $w->whereIn('card_id', $ids)->when($ten !== [], fn (Builder $q) => $q->orWhereIn('infinitive', $ten)))
+            ->orderBy('id')->get($du ? ['*'] : self::COT_GON);
+
+        $theoThe = [];
+        $theoTen = [];
+
+        foreach ($dong as $v) {
+            if ($v->card_id !== null) {
+                $theoThe[(int) $v->card_id] ??= $v;
+            }
+
+            $theoTen[self::boSich((string) $v->infinitive)] ??= $v;
+        }
+
+        $ra = [];
+
+        foreach ($ids as $id) {
+            $v = $theoThe[$id] ?? (isset($goc[$id]) ? ($theoTen[$goc[$id]] ?? null) : null);
+
+            if ($v !== null) {
+                $ra[$id] = $v;
+            }
+        }
+
+        return $ra;
+    }
+
+    private static function boSich(string $chu): string
+    {
+        return (string) preg_replace('/^sich\s+/u', '', mb_strtolower(trim($chu)));
+    }
+
     /**
      * Một trang bảng động từ, theo thứ tự chữ cái. Tìm: mọi chữ gõ đều có trong nguyên mẫu hoặc nghĩa, không phân biệt dấu.
      *

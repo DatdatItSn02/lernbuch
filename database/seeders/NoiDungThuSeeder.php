@@ -97,7 +97,7 @@ class NoiDungThuSeeder extends Seeder
         }
 
         $m->themThe('t-banh.c', 'Ich hätte gern zwei Brötchen.', 'sentence', null, 1, 1, 1, ['vi' => 'Cho tôi hai cái bánh mì nhỏ.', 'en' => "I'd like two bread rolls."],
-            ['lemma' => ['ich hätte gern zwei brötchen']], bo: 'comm');
+            ['lemma' => ['ich hätte gern zwei brötchen']], bo: 'comm', extra: ['register' => 'Trang trọng']);
 
         $m->themThe('t-so.v', 'zahlen', 'verb', 'er zahlt · hat gezahlt', 1, 1, 1, ['vi' => 'trả tiền', 'en' => 'to pay', 'zh' => '付钱'],
             ['lemma' => ['zahlen'], 'conj' => ['zahlt', 'gezahlt']]);
@@ -326,16 +326,19 @@ class NoiDungThuSeeder extends Seeder
      * @param  array<string, string>  $nghia
      * @param  array<string, list<string>>  $dang  kiểu → các dạng (viết thường)
      * @param  list<array{string, array<string, string>}>  $viDu
+     * @param  array<string, mixed>|null  $extra  cột extra (vd sắc thái: ['register' => 'Trang trọng'])
      */
     public function themThe(
         string $chuDe, string $front, ?string $pos, ?string $forms, ?int $cap, int $capThap, int $capCao, array $nghia, array $dang = [],
         ?string $article = null, array $viDu = [], string $bo = 'vocab', ?string $tip = null, ?string $image = null, string $trangThai = 'published', ?int $chu = null,
+        ?array $extra = null,
     ): int {
         $bay = time();
         $id = (int) DB::table('cards')->insertGetId([
             'lang' => 'de', 'collection' => $bo, 'card_key' => 'k-'.(count($this->the) + 1), 'owner_user_id' => $chu, 'topic_id' => $this->chuDe[$chuDe],
             'front' => $front, 'article' => $article, 'gender' => ['der' => 'm', 'die' => 'f', 'das' => 'n'][$article] ?? null, 'pos' => $pos,
             'forms' => $forms, 'level' => $cap, 'level_min' => $capThap, 'level_max' => $capCao, 'image' => $image, 'tip' => $tip,
+            'extra' => $extra !== null ? json_encode($extra, JSON_UNESCAPED_UNICODE) : null,
             'search_text' => NoiDung::chuTim($front, $forms, $nghia), 'status' => $trangThai, 'published_at' => $bay, 'created_at' => $bay, 'updated_at' => $bay,
         ]);
         $this->the[$front] = $id;

@@ -3,8 +3,10 @@
 namespace App\Support;
 
 use App\Models\User;
+use App\Support\Hoc\TienDoThe;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use stdClass;
 
 /**
@@ -16,11 +18,21 @@ final class TraTu
 {
     public const KET_QUA_TOI_DA = 30;
 
+    /** Số gợi ý tối đa khi gõ sai (G3 tuần 6). */
+    public const GOI_Y_TOI_DA = 3;
+
+    /** Chữ đầu có hay không có dấu hai chấm: gõ "a" vẫn tìm cả "ä", và ngược lại (gợi ý khi gõ sai). */
+    private const DAU_CHAM = ['a' => ['ä'], 'o' => ['ö'], 'u' => ['ü'], 'ä' => ['a'], 'ö' => ['o'], 'ü' => ['u']];
+
     /** Kiểu đuôi động từ thường gặp → đuôi nguyên mẫu, để bấm "wohnst" trong câu ra "wohnen" (như Lernbuch). */
     private const DUOI_DONG_TU = [['en', ''], ['e', 'en'], ['st', 'en'], ['t', 'en'], ['te', 'en'], ['n', ''], ['ten', 'en'], ['test', 'en']];
 
-    /** @return array{cards: list<array<string, mixed>>, total: int} */
-    public static function tim(User $user, string $chu, int $toiDa = self::KET_QUA_TOI_DA): array
+    /**
+     * $tienDo: lọc theo tiến độ (TienDoThe::LOC). Không có kết quả và không lọc thì kèm gợi ý cho chữ gõ sai.
+     *
+     * @return array{cards: list<array<string, mixed>>, total: int, suggestions?: list<string>}
+     */
+    public static function tim(User $user, string $chu, int $toiDa = self::KET_QUA_TOI_DA, ?string $tienDo = null): array
     {
         $thuong = mb_strtolower(trim((string) preg_replace('/\s+/u', ' ', $chu)));
         $cacChu = NoiDung::cacChu($thuong);
@@ -42,8 +54,16 @@ final class TraTu
                 $w->orWhereIn('cards.id', $dang['ids']);
             }
         });
+        TienDoThe::loc($q, $user, $tienDo);
 
         $tong = (clone $q)->count();
+
+        if ($tong === 0) {
+            $goiY = $tienDo === null || $tienDo === '' ? self::goiY($user, $thuong) : [];
+
+            return $goiY !== [] ? ['cards' => [], 'total' => 0, 'suggestions' => $goiY] : ['cards' => [], 'total' => 0];
+        }
+
         [$hang, $thamSo] = self::hang($thuong, $dang);
         $dong = $q->select(NoiDung::cotTomTat())->selectRaw("{$hang} AS hang", $thamSo)
             ->orderBy('hang')->orderByRaw("CASE WHEN cards.collection = 'vocab' THEN 0 ELSE 1 END")->orderByRaw('CHAR_LENGTH(cards.front)')->orderBy('cards.id')
@@ -92,6 +112,69 @@ final class TraTu
             ])->take(3)->values();
 
         return NoiDung::tomTat($dong, $user);
+    }
+
+    /**
+     * Gợi ý khi gõ sai một từ tiếng Đức (G3 tuần 6): nguyên mẫu cùng chữ đầu, khoảng cách Levenshtein (bỏ dấu, ß thành ss)
+     * không quá 1 (đến 3 chữ), 2 (đến 8 chữ), 3 (dài hơn). Gần nhất trước, Từ vựng trước, chênh độ dài nhỏ trước.
+     *
+     * @return list<string> tối đa GOI_Y_TOI_DA từ, bỏ mạo từ, không trùng
+     */
+    public static function goiY(User $user, string $thuong): array
+    {
+        $tu = NoiDung::catDauCau($thuong);
+
+        if (preg_match('/^(der|die|das|sich)\s+(.+)$/u', $tu, $m) === 1) {
+            $tu = $m[2];
+        }
+
+        $dai = mb_strlen($tu);
+
+        if ($dai < 3 || $dai > 40 || preg_match('/^[\p{Latin}\-]+$/u', $tu) !== 1) {
+            return [];
+        }
+
+        $chuan = fn (string $c): string => mb_strtolower(Str::ascii($c));
+        $goc = $chuan($tu);
+        $n = strlen($goc);
+        $nguong = $n <= 3 ? 1 : ($n <= 8 ? 2 : 3);
+        $dau = mb_substr($tu, 0, 1);
+        $cacDau = array_values(array_unique([$dau, ...(self::DAU_CHAM[$dau] ?? [])]));
+
+        $dong = NoiDung::cacThe($user)->join('word_forms as w', 'w.card_id', '=', 'cards.id')
+            ->where('w.lang', NoiDung::LANG)->where('w.kind', 'lemma')
+            ->whereRaw('CHAR_LENGTH(w.form) BETWEEN ? AND ?', [max(1, $dai - $nguong), $dai + $nguong])
+            ->where(function (Builder $w) use ($cacDau): void {
+                foreach ($cacDau as $d) {
+                    $w->orWhere('w.form', 'like', NoiDung::choLike($d).'%');
+                }
+            })
+            ->orderBy('cards.id')->limit(3000)
+            ->get(['cards.id', 'cards.front', 'cards.article', 'cards.collection', 'w.form']);
+
+        $ung = [];
+
+        foreach ($dong as $d) {
+            $kc = levenshtein($goc, $chuan((string) $d->form));
+
+            if ($kc <= $nguong) {
+                $ung[] = [$kc, $d->collection === 'vocab' ? 0 : 1, abs(mb_strlen((string) $d->form) - $dai), (int) $d->id,
+                    NoiDung::boMaoTu((string) $d->front, $d->article !== null ? (string) $d->article : null)];
+            }
+        }
+
+        sort($ung);
+        $ra = [];
+
+        foreach ($ung as $u) {
+            $ra[mb_strtolower($u[4])] ??= $u[4];
+
+            if (count($ra) === self::GOI_Y_TOI_DA) {
+                break;
+            }
+        }
+
+        return array_values($ra);
     }
 
     /**

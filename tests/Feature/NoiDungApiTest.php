@@ -2,6 +2,7 @@
 
 use App\Models\User;
 use Database\Seeders\NoiDungThuSeeder;
+use Illuminate\Support\Facades\DB;
 
 // API nội dung: loại thẻ, cây chủ đề (Chủ đề, Cấp độ, Giao tiếp), trang chủ đề, thẻ từ; mục tự kiểm 8 phần thẻ riêng.
 
@@ -155,6 +156,30 @@ it('trang chủ đề: lọc theo chữ (không dấu, ae/oe/ue, tiếng Việt 
 
     $this->getJson('/api/v1/chu-de/banh-mi-tu-vung?tim=khong-co-tu-nay')->assertOk()
         ->assertJsonPath('data.cards', [])->assertJsonPath('meta', ['page' => 1, 'per_page' => 20, 'total' => 0, 'pages' => 1]);
+});
+
+it('trang chủ đề lọc theo tiến độ (G3 tuần 6): đúng thẻ, tổng theo bộ lọc, số đếm cả chủ đề không đổi; giá trị lạ thì 422', function () {
+    $m = (new NoiDungThuSeeder)->tao();
+    $u = User::factory()->create();
+    $bay = time();
+    DB::table('card_progress')->insert([
+        ['user_id' => $u->id, 'card_id' => $m->the['das Brot'], 'box' => 2, 'due_at' => $bay - 86400, 'suspended_at' => null],
+        ['user_id' => $u->id, 'card_id' => $m->the['das Mehl'], 'box' => 5, 'due_at' => $bay + 30 * 86400, 'suspended_at' => null],
+        ['user_id' => $u->id, 'card_id' => $m->the['backen'], 'box' => 3, 'due_at' => $bay + 86400 * 5, 'suspended_at' => $bay],
+    ]);
+    $this->actingAs($u);
+    $loc = fn (string $q) => $this->getJson('/api/v1/chu-de/banh-mi-tu-vung?'.$q)->assertOk();
+
+    expect(matTruoc($loc('tien_do=chua-hoc')->json('data.cards')))->toBe(['das Brötchen', 'süß'])
+        ->and(matTruoc($loc('tien_do=dang-hoc')->json('data.cards')))->toBe(['das Brot'])
+        ->and(matTruoc($loc('tien_do=da-thuoc')->json('data.cards')))->toBe(['das Mehl'])
+        ->and(matTruoc($loc('tien_do=den-han')->json('data.cards')))->toBe(['das Brot'])
+        ->and(matTruoc($loc('tien_do=chua-hoc&cap=0')->json('data.cards')))->toBe(['süß']);
+    $loc('tien_do=den-han')->assertJsonPath('meta.total', 1)->assertJsonPath('data.topic.card_count', 5)
+        ->assertJsonPath('data.progress', ['due' => 1, 'new' => 2, 'levels' => [2, 0, 1, 0, 0, 1]])
+        ->assertJsonPath('data.levels', [['level' => 1, 'count' => 2], ['level' => 2, 'count' => 2], ['level' => 0, 'count' => 1]])
+        ->assertJsonPath('data.cards.0.box', 2);
+    $this->getJson('/api/v1/chu-de/banh-mi-tu-vung?tien_do=moi')->assertStatus(422)->assertJsonValidationErrors('tien_do');
 });
 
 it('chủ đề không có, đã ẩn, hay không phải chủ đề nhỏ thì 404 khong_thay', function () {

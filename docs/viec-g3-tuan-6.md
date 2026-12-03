@@ -137,12 +137,12 @@ Thêm mục `dong_tu_thieu_dang`, tên "Động từ chưa có dạng (thẻ kh�
 
 ### Đợt 1: máy chủ
 
-- [ ] **T1. Dạng động từ.** 1.2. `DongTu::cuaThe`, `stems` trong `tomTat`, `dongTu` của trang thẻ dùng chung.
-- [ ] **T2. Sắc thái.** 1.3. `themThe` của `NoiDungThuSeeder` thêm tham số tên `?array $extra = null`; thẻ "Ich hätte gern zwei Brötchen." có `extra = ['register' => 'Trang trọng']`.
-- [ ] **T3. `TienDoThe`, `box`, `tien_do`** ở trang chủ đề và tra từ. 1.4.
-- [ ] **T4. Gợi ý gõ sai.** 1.5.
-- [ ] **T5. Kiểm tra chất lượng.** 1.6.
-- [ ] **Đẩy đợt 1.** Test PHP nào so đúng bộ khoá của thẻ `backen` (có `stems`) hay thẻ câu giao tiếp (có `register`) thì thêm khoá mới vào kết quả mong đợi, không đổi cách so.
+- [x] **T1. Dạng động từ.** 1.2. `DongTu::cuaThe`, `stems` trong `tomTat`, `dongTu` của trang thẻ dùng chung.
+- [x] **T2. Sắc thái.** 1.3. `themThe` của `NoiDungThuSeeder` thêm tham số tên `?array $extra = null`; thẻ "Ich hätte gern zwei Brötchen." có `extra = ['register' => 'Trang trọng']`.
+- [x] **T3. `TienDoThe`, `box`, `tien_do`** ở trang chủ đề và tra từ. 1.4.
+- [x] **T4. Gợi ý gõ sai.** 1.5.
+- [x] **T5. Kiểm tra chất lượng.** 1.6.
+- [x] **Đẩy đợt 1.** Test PHP nào so đúng bộ khoá của thẻ `backen` (có `stems`) hay thẻ câu giao tiếp (có `register`) thì thêm khoá mới vào kết quả mong đợi, không đổi cách so.
 
 ### Đợt 2: app
 

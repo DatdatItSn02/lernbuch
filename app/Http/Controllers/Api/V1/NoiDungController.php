@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Support\DichMay\KhoBanDich;
 use App\Support\Hoc\PhienHoc;
+use App\Support\Hoc\TienDoThe;
+use App\Support\LuyenTap\DongTu;
 use App\Support\LuyenTap\NguPhap;
 use App\Support\NoiDung;
 use Illuminate\Database\Query\Builder;
@@ -105,12 +107,14 @@ class NoiDungController extends Controller
             'loai_tu' => ['sometimes', 'nullable', 'string', 'max:16', 'regex:/^[a-z_]+$/'],
             'tim' => ['sometimes', 'nullable', 'string', 'max:100'],
             'trang' => ['sometimes', 'integer', 'min:1', 'max:100000'],
+            'tien_do' => ['sometimes', 'nullable', Rule::in(TienDoThe::LOC)],
         ]);
         $cap = NoiDung::docCap($hopLe['cap'] ?? null);
 
         $goc = fn (): Builder => NoiDung::cacThe($user)->where('cards.topic_id', $t->id);
         $loc = fn (): Builder => NoiDung::locChu(NoiDung::locCap($goc(), $cap), $hopLe['tim'] ?? null)
-            ->when($hopLe['loai_tu'] ?? null, fn (Builder $q, string $pos) => $q->where('cards.pos', $pos));
+            ->when($hopLe['loai_tu'] ?? null, fn (Builder $q, string $pos) => $q->where('cards.pos', $pos))
+            ->when($hopLe['tien_do'] ?? null, fn (Builder $q, string $tienDo) => TienDoThe::loc($q, $user, $tienDo));
 
         $tong = $loc()->count();
         $soTrang = max(1, (int) ceil($tong / NoiDung::MOI_TRANG));
@@ -194,8 +198,8 @@ class NoiDungController extends Controller
     /** @return array<string, mixed>|null bảng chia của động từ gắn với thẻ */
     private static function dongTu(stdClass $t): ?array
     {
-        $v = DB::table('verbs')->where('lang', NoiDung::LANG)->where('card_id', $t->id)->where('status', 'published')->whereNull('deleted_at')
-            ->orderBy('id')->first();
+        // Nối bằng card_id, hoặc (G3 tuần 6) khớp nguyên mẫu với thẻ động từ chưa được nối
+        $v = DongTu::cuaThe([$t], true)[(int) $t->id] ?? null;
 
         if ($v === null) {
             return null;

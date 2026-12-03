@@ -9,6 +9,7 @@ use App\Filament\Resources\NguPhaps\NguPhapResource;
 use App\Filament\Resources\Thes\TheResource;
 use App\Support\DichMay\NguonDich;
 use App\Support\LuyenTap\BaiTap;
+use App\Support\LuyenTap\DongTu;
 use App\Support\NoiDung;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\Cache;
@@ -43,6 +44,7 @@ class KiemTraChatLuong
             self::muc('the_chua_co_cap', 'Thẻ chưa xếp cấp', self::the()->whereNull('level'), $the),
             self::muc('the_loai_other', 'Thẻ loại từ "khác"', self::the()->where('pos', 'other'), $the),
             self::muc('the_loai_adj_adv', 'Thẻ loại từ "tính từ / trạng từ" (cần phân loại lại)', self::the()->where('pos', 'adj_adv'), $the),
+            self::dongTuThieuDang($the),
             self::muc('cau_thieu_giai_thich', 'Câu bài tập chưa có giải thích',
                 $trong(self::cau(), 'exercises.explanation')->select('exercises.id', 'exercises.prompt', 'exercise_sets.id as set_id', 'exercise_sets.slug'),
                 fn (stdClass $r) => ['nhan' => $r->slug.': '.Str::limit((string) $r->prompt, 70), 'url' => BoBaiTapResource::getUrl('edit', ['record' => $r->set_id], panel: 'admin')],
@@ -111,6 +113,36 @@ class KiemTraChatLuong
             'ten' => $ten,
             'so' => (clone $q)->count(),
             'mau' => $q->orderBy($khoa)->limit(self::SO_MAU)->get()->map(fn (stdClass $r) => $nhan($r))->values()->all(),
+        ];
+    }
+
+    /**
+     * Thẻ động từ không có dạng từ mà bảng động từ cũng không có (G3 tuần 6): những thẻ này không hiện được ba dạng chính.
+     *
+     * @param  callable(stdClass): array{nhan: string, url: string|null}  $the
+     * @return array{ma: string, ten: string, so: int, mau: list<array{nhan: string, url: string|null}>}
+     */
+    private static function dongTuThieuDang(callable $the): array
+    {
+        $thieu = [];
+        $q = self::the()->whereIn('pos', ['verb', 'sepverb'])->where(fn (Builder $w) => $w->whereNull('forms')->orWhere('forms', ''))
+            ->orderBy('id')->select(['id', 'front', 'pos']);
+
+        $q->chunk(500, function ($lo) use (&$thieu): void {
+            $co = DongTu::cuaThe($lo->all());
+
+            foreach ($lo as $r) {
+                if (! isset($co[(int) $r->id])) {
+                    $thieu[] = $r;
+                }
+            }
+        });
+
+        return [
+            'ma' => 'dong_tu_thieu_dang',
+            'ten' => 'Động từ chưa có dạng (thẻ không có dạng từ, bảng động từ cũng không có)',
+            'so' => count($thieu),
+            'mau' => array_map($the, array_slice($thieu, 0, self::SO_MAU)),
         ];
     }
 

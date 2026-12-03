@@ -3,6 +3,8 @@
 namespace App\Support;
 
 use App\Models\User;
+use App\Support\Hoc\TienDoThe;
+use App\Support\LuyenTap\DongTu;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
@@ -25,6 +27,9 @@ final class NoiDung
     public const CAP = [1 => 'A1', 2 => 'A2', 3 => 'B1', 4 => 'B2', 5 => 'C1', 6 => 'C2'];
 
     public const MAO_TU = ['der', 'die', 'das'];
+
+    /** Sắc thái của thẻ (cột extra.register, chữ Việt từ Lernbuch) → mã gửi cho app (G3 tuần 6). */
+    public const SAC_THAI = ['trang trọng' => 'formal', 'thân mật' => 'informal'];
 
     /** Thẻ người này được xem: thẻ hệ thống đã xuất bản, và thẻ riêng của chính họ. */
     public static function cacThe(User $user): Builder
@@ -204,6 +209,8 @@ final class NoiDung
         $ids = array_keys($ds);
         $nghia = self::nghia($ids);
         $audio = AmThanh::diaChi(array_map(fn (stdClass $t) => (string) $t->front, $ds));
+        $dongTu = DongTu::cuaThe($ds);
+        $muc = TienDoThe::muc($user, $ids);
         $sao = DB::table('user_card_notes')->where('user_id', $user->id)->whereIn('card_id', $ids)->where('is_starred', 1)->pluck('card_id')
             ->map(fn ($v) => (int) $v)->flip()->all();
         $ra = [];
@@ -221,10 +228,32 @@ final class NoiDung
                 // Audio Piper tạo sẵn; null thì app đọc bằng giọng của trình duyệt
                 'audio' => $audio[$id] ?? null,
                 'starred' => isset($sao[$id]),
+                // G3 tuần 6: chỉ có khi áp dụng, để danh sách cũ không đổi
+                ...(isset($dongTu[$id]) && (string) $dongTu[$id]->perfect !== '' ? ['stems' => [
+                    'er' => self::khacRong($dongTu[$id]->form_er),
+                    'prat' => self::khacRong($dongTu[$id]->preterite),
+                    'perf' => (string) $dongTu[$id]->perfect,
+                ]] : []),
+                ...(($sac = self::sacThai($t->extra ?? null)) !== null ? ['register' => $sac] : []),
+                ...(isset($muc[$id]) ? ['box' => $muc[$id]] : []),
             ];
         }
 
         return $ra;
+    }
+
+    /** Mã sắc thái của thẻ từ cột extra (JSON): 'formal', 'informal'; không có hoặc không nhận ra thì null. */
+    public static function sacThai(mixed $extra): ?string
+    {
+        $du = is_string($extra) ? json_decode($extra, true) : null;
+        $reg = is_array($du) && ! array_is_list($du) ? ($du['register'] ?? null) : null;
+
+        return is_string($reg) ? (self::SAC_THAI[mb_strtolower(trim($reg))] ?? null) : null;
+    }
+
+    private static function khacRong(mixed $chu): ?string
+    {
+        return $chu !== null && (string) $chu !== '' ? (string) $chu : null;
     }
 
     /**
@@ -269,7 +298,7 @@ final class NoiDung
     /** Cột cần cho tóm tắt thẻ. @return list<string> */
     public static function cotTomTat(): array
     {
-        return ['cards.id', 'cards.collection', 'cards.front', 'cards.article', 'cards.gender', 'cards.pos', 'cards.forms', 'cards.level', 'cards.level_min', 'cards.level_max', 'cards.image'];
+        return ['cards.id', 'cards.collection', 'cards.front', 'cards.article', 'cards.gender', 'cards.pos', 'cards.forms', 'cards.level', 'cards.level_min', 'cards.level_max', 'cards.image', 'cards.extra'];
     }
 
     /**

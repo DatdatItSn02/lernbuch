@@ -158,3 +158,83 @@ it('xoá lịch sử: chỉ mục của mình; mục của người khác thì 4
     expect(DB::table('search_history')->where('user_id', $a->id)->count())->toBe(0)
         ->and(DB::table('search_history')->where('id', $idB)->exists())->toBeTrue();
 });
+
+/** Tiến độ mẫu cho test lọc (G3 tuần 6): Brot đang học và đến hạn, Mehl đã thuộc, Brötchen tạm ngưng. */
+function tienDoLoc(User $user, NoiDungThuSeeder $m): void
+{
+    $bay = time();
+    DB::table('card_progress')->insert([
+        ['user_id' => $user->id, 'card_id' => $m->the['das Brot'], 'box' => 2, 'due_at' => $bay - 86400, 'suspended_at' => null],
+        ['user_id' => $user->id, 'card_id' => $m->the['das Mehl'], 'box' => 5, 'due_at' => $bay + 30 * 86400, 'suspended_at' => null],
+        ['user_id' => $user->id, 'card_id' => $m->the['das Brötchen'], 'box' => 0, 'due_at' => null, 'suspended_at' => $bay],
+    ]);
+}
+
+/** @return list<string> */
+function traLoc(string $q, string $tienDo): array
+{
+    return array_column(test()->getJson('/api/v1/tra-tu?q='.rawurlencode($q).'&tien_do='.$tienDo)->assertOk()->json('data'), 'front');
+}
+
+it('lọc theo tiến độ: chưa học, đang học, đã thuộc, đến hạn; thẻ tạm ngưng không thuộc mục nào; giá trị lạ thì 422', function () {
+    $m = (new NoiDungThuSeeder)->tao();
+    $u = User::factory()->create();
+    tienDoLoc($u, $m);
+    $this->actingAs($u);
+
+    expect(ketQuaTra('bro'))->toBe(['das Brot', 'das Brötchen', 'Ich hätte gern zwei Brötchen.'])
+        ->and(traLoc('bro', 'chua-hoc'))->toBe(['Ich hätte gern zwei Brötchen.'])
+        ->and(traLoc('bro', 'dang-hoc'))->toBe(['das Brot'])
+        ->and(traLoc('bro', 'den-han'))->toBe(['das Brot'])
+        ->and(traLoc('bro', 'da-thuoc'))->toBe([])
+        ->and(traLoc('mehl', 'da-thuoc'))->toBe(['das Mehl'])
+        ->and(traLoc('mehl', 'den-han'))->toBe([]);
+    $this->getJson('/api/v1/tra-tu?q=bro&tien_do=dang-hoc')->assertJsonPath('meta', ['total' => 1, 'limit' => 30])
+        ->assertJsonPath('data.0.box', 2);
+    $this->getJson('/api/v1/tra-tu?q=bro&tien_do=thuoc')->assertStatus(422)->assertJsonValidationErrors('tien_do');
+
+    // Tiến độ của người khác không làm lệch bộ lọc
+    $this->actingAs(User::factory()->create());
+    expect(traLoc('bro', 'chua-hoc'))->toBe(['das Brot', 'das Brötchen', 'Ich hätte gern zwei Brötchen.'])
+        ->and(traLoc('bro', 'dang-hoc'))->toBe([]);
+});
+
+it('đến hạn tính theo múi giờ người học: cùng một lúc, người ở Việt Nam chưa đến hạn, người ở Los Angeles đã đến hạn', function () {
+    $m = (new NoiDungThuSeeder)->tao();
+    $this->travelTo(lucHoc('2026-03-01 20:00'));
+    $vn = User::factory()->create(['timezone' => 'Asia/Ho_Chi_Minh']);
+    $la = User::factory()->create(['timezone' => 'America/Los_Angeles']);
+    $han = lucHoc('2026-03-02 03:00')->getTimestamp();   // sáng mai ở Việt Nam, trưa nay ở Los Angeles
+    foreach ([$vn, $la] as $u) {
+        DB::table('card_progress')->insert(['user_id' => $u->id, 'card_id' => $m->the['das Brot'], 'box' => 1, 'due_at' => $han]);
+    }
+
+    $this->actingAs($vn);
+    expect(traLoc('brot', 'den-han'))->toBe([]);
+    $this->actingAs($la);
+    expect(traLoc('brot', 'den-han'))->toBe(['das Brot']);
+});
+
+it('gõ sai thì gợi ý tối đa 3 từ cùng chữ đầu; có kết quả, đang lọc, chữ lạ, nhiều từ thì không gợi ý', function () {
+    $chu = User::factory()->create();
+    (new NoiDungThuSeeder)->tao(chuTheRieng: $chu->id);
+    $this->actingAs(User::factory()->create());
+    $goiY = fn (string $q) => $this->getJson('/api/v1/tra-tu?q='.rawurlencode($q))->assertOk()->json('meta');
+
+    expect($goiY('brotchn'))->toBe(['total' => 0, 'limit' => 30, 'suggestions' => ['Brötchen']])
+        ->and($goiY('zalen')['suggestions'])->toBe(['zahlen', 'zählen'])
+        ->and($goiY('bakken')['suggestions'])->toBe(['backen'])
+        ->and($goiY('mehll')['suggestions'])->toBe(['Mehl'])
+        ->and($goiY('acth')['suggestions'])->toBe(['acht'])
+        ->and($goiY('die Mehll')['suggestions'])->toBe(['Mehl'])
+        ->and($goiY('teigg'))->toBe(['total' => 0, 'limit' => 30])
+        ->and($goiY('hefezopff'))->toBe(['total' => 0, 'limit' => 30])
+        ->and($goiY('xyzabc'))->toBe(['total' => 0, 'limit' => 30])
+        ->and($goiY('zwei brotchn'))->toBe(['total' => 0, 'limit' => 30])
+        ->and($goiY('xq'))->toBe(['total' => 0, 'limit' => 30])
+        ->and($goiY('brot'))->not->toHaveKey('suggestions');
+    $this->getJson('/api/v1/tra-tu?q=brotchn&tien_do=chua-hoc')->assertOk()->assertJsonPath('meta', ['total' => 0, 'limit' => 30]);
+
+    $this->actingAs($chu);
+    expect($goiY('hefezopff')['suggestions'])->toBe(['Hefezopf']);
+});

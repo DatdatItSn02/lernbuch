@@ -50,7 +50,7 @@ it('mỗi mã đúng số; mẫu tối đa 10 dòng, có liên kết sửa khi l
     $ds = collect(KiemTraChatLuong::tatCa())->keyBy('ma');
 
     expect($ds->keys()->all())->toBe([
-        'danh_tu_thieu_mao_tu', 'danh_tu_thieu_so_nhieu', 'the_chua_co_cap', 'the_loai_other', 'the_loai_adj_adv', 'cau_thieu_giai_thich',
+        'danh_tu_thieu_mao_tu', 'danh_tu_thieu_so_nhieu', 'the_chua_co_cap', 'the_loai_other', 'the_loai_adj_adv', 'dong_tu_thieu_dang', 'cau_thieu_giai_thich',
         'bo_lech_so_cau', 'bai_chua_co_bo', 'chuong_trong', 'chu_de_duoi_10', 'chu_de_10_den_19', 'bo_on_tap_chua_noi',
         'thieu_ten_anh_chu_de', 'thieu_ten_anh_chuong', 'thieu_ten_anh_bo_bai', 'thieu_ten_anh_bai',
         'chuoi_chua_dich', 'ban_dich_chua_duyet',
@@ -61,6 +61,7 @@ it('mỗi mã đúng số; mẫu tối đa 10 dòng, có liên kết sửa khi l
         'the_chua_co_cap' => 1,          // süß (der Teig là nháp)
         'the_loai_other' => 22,          // 22 số đếm
         'the_loai_adj_adv' => 1,
+        'dong_tu_thieu_dang' => 0,       // backen, zahlen, zählen đều có dạng từ
         'cau_thieu_giai_thich' => 5,     // 2 câu dx-v1-1A, 3 câu pl-e (câu của bộ nháp không tính)
         'bo_lech_so_cau' => 1,           // pl-e (bt-nhap là nháp)
         'bai_chua_co_bo' => 5,           // a1-1, slang, g-B2-63, g-B2-62, g-A2-11 (tra-nhanh là bài tra cứu, g-A1-99 là nháp)
@@ -135,4 +136,26 @@ it('bản dịch: đếm chuỗi chưa dịch (nhớ 10 phút) và bản máy ch
 
     Cache::forget(KiemTraChatLuong::KHOA_CHUA_DICH);
     expect(collect(KiemTraChatLuong::tatCa())->keyBy('ma')['chuoi_chua_dich']['so'])->toBe($truoc - 1);
+});
+
+it('động từ chưa có dạng: thẻ động từ không dạng từ, không khớp bảng động từ thì tính; có dạng hay khớp nguyên mẫu thì không', function () {
+    $m = $this->m;
+    $tim = fn () => collect(KiemTraChatLuong::tatCa())->firstWhere('ma', 'dong_tu_thieu_dang');
+
+    $m->themThe('t-so.v', 'lesen', 'verb', null, 1, 1, 1, ['vi' => 'đọc']);           // khớp nguyên mẫu "lesen"
+    $m->themThe('t-so.v', 'anrufen', 'sepverb', '', 1, 1, 1, ['vi' => 'gọi điện']);  // khớp "anrufen"
+    $mo = $m->themThe('t-so.v', 'öffnen', 'verb', null, 1, 1, 1, ['vi' => 'mở']);              // không có ở đâu
+    $tach = $m->themThe('t-so.v', 'aufmachen', 'sepverb', '', 1, 1, 1, ['vi' => 'mở ra']);      // không có ở đâu
+    $m->themThe('t-so.v', 'schließen', 'verb', 'er schließt · hat geschlossen', 1, 1, 1, ['vi' => 'đóng']);
+    $m->themThe('t-so.v', 'Lesen', 'noun', null, 1, 1, 1, ['vi' => 'việc đọc']);               // không phải động từ
+    $m->themThe('t-so.v', 'kochen', 'verb', null, 1, 1, 1, ['vi' => 'nấu'], trangThai: 'draft');
+
+    expect($tim()['so'])->toBe(2)
+        ->and($tim()['mau'])->toBe([
+            ['nhan' => 'öffnen', 'url' => url('/admin/the/'.$mo.'/edit')],
+            ['nhan' => 'aufmachen', 'url' => url('/admin/the/'.$tach.'/edit')],
+        ]);
+
+    DB::table('verbs')->where('infinitive', 'lesen')->update(['status' => 'draft']);
+    expect($tim()['so'])->toBe(3);
 });
