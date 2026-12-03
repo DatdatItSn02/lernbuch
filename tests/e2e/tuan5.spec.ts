@@ -44,14 +44,14 @@ test('trợ năng, lịch học, tạm ngưng, sổ tay câu sai', async ({ page
     // (d) Lịch học: giới hạn 50, bỏ Chủ nhật
     const lich = page.getByRole('region', { name: 'Lịch học' });
     await lich.getByRole('checkbox').nth(6).uncheck();
-    await lich.getByText('50', { exact: true }).click();
+    await lich.getByRole('group', { name: 'Số thẻ ôn tối đa mỗi ngày' }).getByText('50', { exact: true }).click();
     await expect(page.getByText('Đã lưu.')).toBeVisible();
     await page.waitForTimeout(800);
     await page.reload();
     await expect(html).toHaveAttribute('data-contrast', 'high');
     await expect(html).toHaveAttribute('data-motion', 'reduce');
     await expect(page.getByRole('region', { name: 'Lịch học' }).getByRole('checkbox').nth(6)).not.toBeChecked();
-    await expect(page.getByRole('region', { name: 'Lịch học' }).getByRole('radio', { name: '50' })).toBeChecked();
+    await expect(page.getByRole('region', { name: 'Lịch học' }).getByRole('group', { name: 'Số thẻ ôn tối đa mỗi ngày' }).getByRole('radio', { name: '50' })).toBeChecked();
     await kiem(page, info, 'cai-dat');
 
     await page.goto('/app/hom-nay');

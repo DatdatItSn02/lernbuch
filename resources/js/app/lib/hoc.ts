@@ -48,7 +48,7 @@ export type PhienHoc = {
 
 export type ConLai = { review: number; new: number };
 
-export type NgayHoc = { date: string; count: number; kind: 'past' | 'today' | 'future'; /** Ngày nghỉ theo lịch học (G3 tuần 5); chỉ có khi đúng. */ rest?: true };
+export type NgayHoc = { date: string; count: number; kind: 'past' | 'today' | 'future'; /** Ngày nghỉ theo lịch học (G3 tuần 5); chỉ có khi đúng. */ rest?: true; /** Ngày chuỗi được giữ bằng đóng băng (G3 tuần 7). */ frozen?: true };
 
 export type ChuDeDenHan = TenGon & { collection: string; due: number; new: number; levels: number[] };
 
@@ -79,6 +79,9 @@ export type HomNayData = {
     suspended?: number;
     mistakes?: number;
     target?: { level: number; learned: number; total: number } | null;
+    /** G3 tuần 7, chỉ có khi khác trung tính: số lượt đóng băng đang có; mã huy hiệu nhận hôm nay. */
+    freezes?: number;
+    badges_today?: string[];
 };
 
 /** Số thẻ ôn của phiên hôm nay: số đến hạn, bị cắt theo giới hạn ôn mỗi ngày nếu có. */

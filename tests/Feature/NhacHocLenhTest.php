@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Notification;
+use Symfony\Component\Mime\Email;
 
 // G3 tuần 7, mục tự kiểm 9 và 10: lệnh app:nhac-hoc gửi đúng giờ, mỗi ngày một lần, đúng kênh; thư theo tiếng người nhận,
 // có đường dẫn tắt (chữ ký). 2026-12-07 là thứ Hai.
@@ -154,7 +155,7 @@ it('thư: tiêu đề và câu theo tiếng người nhận, nút học, đườ
     app()->setLocale('vi');
     expect((new NhacHocHomNay(['email']))->toMail($u)->subject)->toBe('Đến giờ học tiếng Đức');
 
-    $sym = new Symfony\Component\Mime\Email;
+    $sym = new Email;
     foreach ($thu->callbacks as $cb) {
         $cb($sym);
     }

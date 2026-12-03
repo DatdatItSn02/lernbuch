@@ -1,4 +1,4 @@
-import { act, fireEvent, screen } from '@testing-library/react';
+import { act, fireEvent, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { giaApi, toiMau } from '../../test/fakeApi';
 import { renderAppCoTaiKhoan } from '../../test/render';
@@ -18,6 +18,7 @@ describe('đổi cài đặt giữa app và API', () => {
             reducedMotion: false,
             studyDays: [1, 2, 3, 4, 5, 6, 7],
             reviewLimit: 0,
+            dailyGoal: 20,
         });
         expect(veApi(s)).toEqual({
             theme: 'dark',
@@ -29,6 +30,7 @@ describe('đổi cài đặt giữa app và API', () => {
             reduced_motion: false,
             study_days: [1, 2, 3, 4, 5, 6, 7],
             review_limit: 0,
+            daily_goal: 20,
         });
     });
 
@@ -69,7 +71,7 @@ describe('TaiKhoanProvider', () => {
         renderAppCoTaiKhoan('/cai-dat');
         expect(await screen.findByText(/lưu theo tài khoản/)).toBeTruthy();
         expect(document.documentElement.dataset.theme).toBe('dark');
-        expect((screen.getByRole('radio', { name: '30' }) as HTMLInputElement).checked).toBe(true);
+        expect((within(screen.getByRole('group', { name: 'Từ mới mỗi lượt học' })).getByRole('radio', { name: '30' }) as HTMLInputElement).checked).toBe(true);
     });
 
     it('đổi cài đặt: chờ ngừng bấm rồi gửi một lần phần đã đổi, báo đã lưu', async () => {

@@ -51,6 +51,7 @@ export function tuApi(c: CaiDatApi): Settings {
         reducedMotion: c.reduced_motion,
         studyDays: c.study_days,
         reviewLimit: c.review_limit,
+        dailyGoal: c.daily_goal,
     });
 }
 
@@ -66,6 +67,7 @@ export function veApi(s: Partial<Settings>): Partial<CaiDatApi> {
     if (s.reducedMotion !== undefined) kq.reduced_motion = s.reducedMotion;
     if (s.studyDays) kq.study_days = s.studyDays;
     if (s.reviewLimit !== undefined) kq.review_limit = s.reviewLimit;
+    if (s.dailyGoal !== undefined) kq.daily_goal = s.dailyGoal;
     return kq;
 }
 
@@ -81,6 +83,7 @@ export function khacNhau(truoc: Settings, sau: Settings): Partial<Settings> | nu
     if (truoc.reducedMotion !== sau.reducedMotion) kq.reducedMotion = sau.reducedMotion;
     if (truoc.studyDays.join() !== sau.studyDays.join()) kq.studyDays = sau.studyDays;
     if (truoc.reviewLimit !== sau.reviewLimit) kq.reviewLimit = sau.reviewLimit;
+    if (truoc.dailyGoal !== sau.dailyGoal) kq.dailyGoal = sau.dailyGoal;
     return Object.keys(kq).length > 0 ? kq : null;
 }
 

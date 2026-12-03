@@ -10,6 +10,7 @@ import { InkSprig, Margin, PenTick } from '../components/Vo';
 import { khiNhanLo } from '../lib/hangCho';
 import { soOnHomNay, type HomNayData, type NgayHoc } from '../lib/hoc';
 import { tenCap } from '../lib/noiDung';
+import { tenHuyHieu } from '../lib/thanhTich';
 import { ChonCheDo } from '../components/ChonCheDo';
 import { useApi } from '../lib/useApi';
 import { useTitle } from '../lib/useTitle';
@@ -60,14 +61,21 @@ export function HomNay() {
                     <Margin aside={<InkSprig season={season} size={40} />} className="pr-5 md:pr-8">
                         <p className="text-label text-ink-2">
                             {dayLabel(d.date)}
-                            <span className="ml-3 inline-flex items-center gap-1 align-middle tabular-nums">
-                                <Flame size={15} aria-hidden="true" className="text-pen" />
-                                {t('homNay.chuoi', { n: d.streak })}
-                            </span>
-                            <span className="ml-3 inline-flex items-center gap-1 align-middle tabular-nums">
-                                <Coins size={15} aria-hidden="true" className="text-warning-ink" />
-                                {t('homNay.xu', { n: so(d.coins) })}
-                            </span>
+                            {/* G3 tuần 7: chuỗi và xu mở trang Thành tích */}
+                            <Link
+                                to="/thanh-tich"
+                                className="ml-3 inline-flex min-h-11 items-center gap-3 align-middle tabular-nums underline-offset-2 hover:text-ink hover:underline"
+                            >
+                                <span className="inline-flex items-center gap-1">
+                                    <Flame size={15} aria-hidden="true" className="text-pen" />
+                                    {t('homNay.chuoi', { n: d.streak })}
+                                </span>
+                                <span className="inline-flex items-center gap-1">
+                                    <Coins size={15} aria-hidden="true" className="text-warning-ink" />
+                                    {t('homNay.xu', { n: so(d.coins) })}
+                                </span>
+                                <span className="sr-only">{`, ${t('homNay.xemThanhTich')}`}</span>
+                            </Link>
                         </p>
                         <h1 className="mt-2 text-headline font-bold">
                             {on === 0 && newNext === 0
@@ -173,7 +181,8 @@ function MuoiBonNgay({ days }: { days: NgayHoc[] }) {
                     const p = phanNgay(x.date);
                     const what =
                         (x.kind === 'future' ? t('homNay.seDenHan', { n: x.count }) : x.count === 0 ? t('homNay.khongHoc') : t('homNay.onN', { n: x.count })) +
-                        (x.rest ? ` (${t('homNay.nghi')})` : '');
+                        (x.rest ? ` (${t('homNay.nghi')})` : '') +
+                        (x.frozen ? ` (${t('homNay.ngayDongBang')})` : '');
                     return (
                         <button
                             key={x.date}
@@ -264,7 +273,10 @@ function TodayPanel({ d, newNext }: { d: HomNayData; newNext: number }) {
             <div className="mt-6">
                 <div className="flex items-baseline justify-between text-label">
                     <span id="muc-tieu" className="font-semibold">{t('homNay.mucTieuNgay')}</span>
-                    <span className="tabular-nums text-ink-2">{t('homNay.mucTieuDem', { da: d.reviewed_today, can: d.goal })}</span>
+                    <span className="tabular-nums text-ink-2">
+                        {t('homNay.mucTieuDem', { da: d.reviewed_today, can: d.goal })}
+                        {d.reviewed_today >= d.goal && ` · ${t('homNay.datMucTieu')}`}
+                    </span>
                 </div>
                 <div
                     role="progressbar"
@@ -305,6 +317,15 @@ function ThemHomNay({ d }: { d: HomNayData }) {
             </Link>,
         );
     if (d.target) dong.push(t('homNay.mucTieuCap', { cap: tenCap(d.target.level), da: so(d.target.learned), tong: so(d.target.total) }));
+    // G3 tuần 7: huy hiệu mới hôm nay, hôm qua được giữ chuỗi bằng đóng băng
+    if (d.badges_today && d.badges_today.length > 0)
+        dong.push(
+            <Link to="/thanh-tich" className={link}>
+                {t('homNay.huyHieuMoi', { ten: d.badges_today.map(tenHuyHieu).join(', ') })}
+            </Link>,
+        );
+    const iHomNay = d.days.findIndex((x) => x.kind === 'today');
+    if (iHomNay > 0 && d.days[iHomNay - 1].frozen) dong.push(t('homNay.dongBang'));
 
     if (dong.length === 0) return null;
     return (

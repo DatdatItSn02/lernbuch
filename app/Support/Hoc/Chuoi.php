@@ -189,7 +189,7 @@ final class Chuoi
         return $dem;
     }
 
-    /** @return array<int, true> các ngày đã đóng băng trong khoảng */
+    /** @return array<int, bool> các ngày đã đóng băng trong khoảng (giá trị luôn true) */
     private static function ngayDongBang(int $userId, int $tu, int $den): array
     {
         return DB::table('user_daily_stats')->where('user_id', $userId)->whereBetween('day_start', [$tu, $den])->where('streak_frozen', 1)

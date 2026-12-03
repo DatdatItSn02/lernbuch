@@ -58,7 +58,7 @@ describe('Trợ năng và lịch học (Cài đặt)', () => {
         expect(ngay[0].getAttribute('aria-label')).toMatch(/Thứ Hai/i);
         await waitFor(() => expect((ngay[0] as HTMLInputElement).disabled).toBe(true));
         fireEvent.click(ngay[5]);
-        fireEvent.click(within(lich).getByRole('radio', { name: '100' }));
+        fireEvent.click(within(within(lich).getByRole('group', { name: 'Số thẻ ôn tối đa mỗi ngày' })).getByRole('radio', { name: '100' }));
         fireEvent.click(screen.getByRole('checkbox', { name: /Tương phản cao/ }));
         await waitFor(() =>
             expect(goi.filter((g) => g.method === 'PUT').map((g) => g.body)).toContainEqual({ study_days: [1, 6], review_limit: 100, high_contrast: true }),

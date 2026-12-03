@@ -66,6 +66,47 @@ self.addEventListener('fetch', (event) => {
     if (API_LUU.test(url.pathname)) event.respondWith(apiMangTruoc(yc, event));
 });
 
+// ---------------------------------------------------------------- nhắc học (G3 tuần 7)
+
+// Push không mang nội dung: hỏi máy chủ câu chữ (theo tiếng và tài khoản của người học); lỗi gì cũng hiện câu mặc định,
+// vì Safari thu quyền thông báo nếu nhận push mà không hiện gì.
+const NHAC_MAC_DINH = { title: 'Lernbuch', body: 'Time to study · Đến giờ học', url: '/app/hom-nay' };
+
+self.addEventListener('push', (event) => {
+    event.waitUntil(hienNhac());
+});
+
+self.addEventListener('notificationclick', (event) => {
+    event.notification.close();
+    const url = (event.notification.data && event.notification.data.url) || NHAC_MAC_DINH.url;
+    event.waitUntil(moTrang(url));
+});
+
+async function hienNhac() {
+    let nd = NHAC_MAC_DINH;
+    try {
+        const r = await voiHan(fetch('/api/v1/nhac-hoc/noi-dung', { headers: DAU_API, credentials: 'same-origin' }), 5000);
+        if (r.ok) {
+            const d = (await r.json()).data;
+            if (d && typeof d.title === 'string' && typeof d.body === 'string') nd = { title: d.title, body: d.body, url: typeof d.url === 'string' ? d.url : NHAC_MAC_DINH.url };
+        }
+    } catch {
+        // giữ câu mặc định
+    }
+    await self.registration.showNotification(nd.title, { body: nd.body, icon: '/icons/icon-192.png', badge: '/icons/icon-192.png', tag: 'nhac-hoc', data: { url: nd.url } });
+}
+
+async function moTrang(url) {
+    const cacCua = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const cua = cacCua.find((c) => new URL(c.url).pathname.startsWith(KHUNG));
+    if (cua) {
+        await cua.focus();
+        if ('navigate' in cua) await cua.navigate(url);
+        return;
+    }
+    await self.clients.openWindow(url);
+}
+
 // ---------------------------------------------------------------- lúc cài
 
 async function luuLucCai() {

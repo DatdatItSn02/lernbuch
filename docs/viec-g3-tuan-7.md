@@ -259,12 +259,12 @@ Máy chủ. `lang/*/api.php`: `khong_du_xu` (Chưa đủ xu. / Not enough coins.
 
 ### Đợt 3: app
 
-- [ ] **T10. `dailyGoal` ở store và tài khoản, ô Mục tiêu ở Cài đặt.** 1.3.
-- [ ] **T11. Hôm nay.** 1.10.
-- [ ] **T12. Trang Thành tích.** 1.10.
-- [ ] **T13. `lib/nhacHoc.ts`, khối Nhắc học ở Cài đặt.** 1.10.
-- [ ] **T14. `sw.js`: `push`, `notificationclick`.** 1.9.
-- [ ] **Đẩy đợt 3.**
+- [x] **T10. `dailyGoal` ở store và tài khoản, ô Mục tiêu ở Cài đặt.** 1.3.
+- [x] **T11. Hôm nay.** 1.10.
+- [x] **T12. Trang Thành tích.** 1.10.
+- [x] **T13. `lib/nhacHoc.ts`, khối Nhắc học ở Cài đặt.** 1.10.
+- [x] **T14. `sw.js`: `push`, `notificationclick`.** 1.9.
+- [x] **Đẩy đợt 3.**
 
 ### Đợt 4: kiểm
 

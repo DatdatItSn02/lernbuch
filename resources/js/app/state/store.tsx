@@ -20,6 +20,8 @@ export type Settings = {
     reducedMotion: boolean;
     studyDays: number[];
     reviewLimit: ReviewLimit;
+    /** G3 tuần 7: mục tiêu mỗi ngày (số thẻ chấm), 5–500; máy chủ lưu ở user_settings.daily_goal. */
+    dailyGoal: number;
 };
 
 // Tiến độ học, xu, sổ tay nằm ở máy chủ; ở đây chỉ còn cài đặt (đồng bộ theo tài khoản trong taiKhoan.tsx).
@@ -41,6 +43,7 @@ export const defaultSettings: Settings = {
     reducedMotion: false,
     studyDays: [1, 2, 3, 4, 5, 6, 7],
     reviewLimit: 0,
+    dailyGoal: 20,
 };
 
 const THEMES: readonly Theme[] = ['light', 'dark'];
@@ -48,6 +51,9 @@ const FONT_SIZES: readonly FontSize[] = ['sm', 'md', 'lg'];
 const SEASONS: readonly Season[] = ['auto', 'spring', 'summer', 'autumn', 'winter'];
 export const NEW_COUNTS: readonly NewCount[] = [10, 20, 30, 50, 100, 'all'];
 export const REVIEW_LIMITS: readonly ReviewLimit[] = [50, 100, 200, 0];
+/** Lựa chọn mục tiêu ngày ở Cài đặt (máy chủ nhận mọi số 5–500). */
+export const DAILY_GOALS: readonly number[] = [10, 20, 30, 50, 100];
+const mucTieuHopLe = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 5 && v <= 500;
 
 /** Ngày học hợp lệ: số nguyên 1–7, không trùng, xếp tăng, ít nhất một ngày; sai thì mọi ngày. */
 export function sanitizeStudyDays(v: unknown): number[] {
@@ -73,6 +79,7 @@ export function sanitizeSettings(raw: unknown): Settings {
         reducedMotion: typeof s.reducedMotion === 'boolean' ? s.reducedMotion : false,
         studyDays: sanitizeStudyDays(s.studyDays),
         reviewLimit: pick(s.reviewLimit, REVIEW_LIMITS, defaultSettings.reviewLimit),
+        dailyGoal: mucTieuHopLe(s.dailyGoal) ? s.dailyGoal : defaultSettings.dailyGoal,
     };
 }
 

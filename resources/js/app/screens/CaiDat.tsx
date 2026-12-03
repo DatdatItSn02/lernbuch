@@ -1,5 +1,5 @@
 import { Download } from 'lucide-react';
-import { useId, useState, type FormEvent } from 'react';
+import { useEffect, useId, useState, type FormEvent } from 'react';
 import { Link } from 'react-router';
 import { chuLoi } from '../components/ai/CongAi';
 import { Choice } from '../components/Choice';
@@ -9,11 +9,13 @@ import { CAC_NGON_NGU, ghiCookieNgonNgu, laMaNgonNgu, ngonNgu, t, trang, type Kh
 import { guiDongY } from '../lib/ai';
 import { api, LoiApi } from '../lib/api';
 import { useCaiApp } from '../lib/caiApp';
+import { batPush, dangCoPush, GIO_NHAC, guiLaiPush, tatPush, type KetQuaPush, type NhacHocApi } from '../lib/nhacHoc';
 import { cacMuiGio } from '../lib/muiGio';
 import { tenThu } from '../lib/thu';
 import { donMay, KHO_API } from '../lib/offline';
+import { useApi } from '../lib/useApi';
 import { useTitle } from '../lib/useTitle';
-import { NEW_COUNTS, REVIEW_LIMITS, canPersist, useStore, type FontSize, type Lang, type NewCount, type ReviewLimit, type Season, type Settings, type Theme } from '../state/store';
+import { DAILY_GOALS, NEW_COUNTS, REVIEW_LIMITS, canPersist, useStore, type FontSize, type Lang, type NewCount, type ReviewLimit, type Season, type Settings, type Theme } from '../state/store';
 import { MUC_TIEU, useTaiKhoan, type HoSoMoi, type MucTieu, type TrangThaiLuu } from '../state/taiKhoan';
 
 const SEASON_NAME = { spring: 'caiDat.muaXuan', summer: 'caiDat.muaHa', autumn: 'caiDat.muaThu', winter: 'caiDat.muaDong' } as const satisfies Record<Exclude<Season, 'auto'>, Khoa>;
@@ -126,6 +128,7 @@ export function CaiDat() {
             </div>
 
             {theoTaiKhoan && <LichHoc />}
+            {theoTaiKhoan && <NhacHocPhan email={toi.email} />}
             {theoTaiKhoan && <MucAi />}
             {coTaiKhoan && <TaiKhoanPhan />}
         </Sheet>
@@ -182,6 +185,16 @@ function LichHoc() {
             <h2 id={`${uid}-lich`} className="text-title font-bold">
                 {t('caiDat.lichHoc')}
             </h2>
+            <div>
+                <Choice<number>
+                    legend={t('caiDat.mucTieuNgay')}
+                    name={`${uid}-muc-tieu-ngay`}
+                    value={settings.dailyGoal}
+                    onChange={(dailyGoal) => dispatch({ type: 'settings', patch: { dailyGoal } })}
+                    options={[...new Set([...DAILY_GOALS, settings.dailyGoal])].sort((a, b) => a - b).map((n) => ({ value: n, label: String(n) }))}
+                />
+                <p className="mt-1 text-label text-ink-2">{t('caiDat.mucTieuNgayMoTa')}</p>
+            </div>
             <fieldset aria-describedby={`${uid}-ngay-mo-ta`}>
                 <legend className="text-label font-semibold">{t('caiDat.ngayHocTrongTuan')}</legend>
                 <p id={`${uid}-ngay-mo-ta`} className="text-label text-ink-2">
@@ -566,3 +579,114 @@ function NgonNguGiaoDien({ theoTaiKhoan }: { theoTaiKhoan: boolean }) {
         </div>
     );
 }
+
+/**
+ * Nhắc học (G3 tuần 7): email và thông báo trên máy này, giờ nhắc theo múi giờ của tài khoản. Bật kênh đầu tiên khi chưa có
+ * giờ thì đặt 20:00; tắt cả hai kênh thì tắt hẳn (time null).
+ */
+function NhacHocPhan({ email }: { email: string }) {
+    const uid = useId();
+    const { duLieu, sua } = useApi<{ data: NhacHocApi }>('/nhac-hoc');
+    const [push, setPush] = useState(false);
+    const [trangThai, setTrangThai] = useState<KetQuaPush | null>(null);
+    const [dangBat, setDangBat] = useState(false);
+
+    useEffect(() => {
+        let con = true;
+        void dangCoPush().then((dk) => {
+            if (!con) return;
+            setPush(dk !== null);
+            if (dk) void guiLaiPush();
+        });
+        return () => {
+            con = false;
+        };
+    }, []);
+
+    if (!duLieu) return null;
+    const d = duLieu.data;
+    const luu = async (time: string | null, coEmail: boolean) => {
+        sua((cu) => ({ data: { ...cu.data, time, email: coEmail } }));
+        try {
+            const r = await api.sua<{ data: NhacHocApi }>('/nhac-hoc', { time, email: coEmail });
+            sua(() => r);
+        } catch {
+            sua((cu) => ({ data: { ...cu.data, time: d.time, email: d.email } }));
+        }
+    };
+    const gioKhiBat = d.time ?? '20:00';
+    const doiEmail = () => void luu(!d.email ? gioKhiBat : push ? d.time : null, !d.email);
+    const doiPush = async () => {
+        setDangBat(true);
+        setTrangThai(null);
+        if (push) {
+            await tatPush().catch(() => {});
+            setPush(false);
+            if (!d.email) await luu(null, false);
+        } else {
+            const kq = await batPush(d.push_key);
+            setTrangThai(kq);
+            if (kq === 'bat') {
+                setPush(true);
+                if (d.time === null) await luu(gioKhiBat, d.email);
+            }
+        }
+        setDangBat(false);
+    };
+    const cauTrangThai: Partial<Record<KetQuaPush, string>> = {
+        'khong-ho-tro': t('caiDat.nhacKhongHoTro'),
+        'bi-chan': t('caiDat.nhacBiChan'),
+        loi: t('caiDat.nhacLoi'),
+    };
+
+    return (
+        <section aria-labelledby={`${uid}-nhac`} className="mt-10 space-y-4 border-t border-line pt-6">
+            <h2 id={`${uid}-nhac`} className="text-title font-bold">
+                {t('caiDat.nhacHoc')}
+            </h2>
+            <p className="text-label text-ink-2">{t('caiDat.nhacHocMoTa')}</p>
+            <label className="flex min-h-11 cursor-pointer items-center gap-2">
+                <input type="checkbox" checked={d.email} onChange={doiEmail} className="size-5 accent-tim" />
+                {t('caiDat.nhacEmail', { email })}
+            </label>
+            <div>
+                <button
+                    type="button"
+                    aria-pressed={push}
+                    disabled={dangBat}
+                    onClick={() => void doiPush()}
+                    className={`min-h-11 rounded-md border px-4 font-semibold transition-colors duration-200 ${push ? 'border-tim bg-tim-tint text-ink' : 'border-line-strong hover:bg-sunken'}`}
+                >
+                    {t('caiDat.nhacPush')}
+                </button>
+                <p role="status" className="mt-1 min-h-6 text-label text-ink-2">
+                    {trangThai ? (cauTrangThai[trangThai] ?? '') : ''}
+                </p>
+            </div>
+            {d.time !== null && (
+                <div>
+                    <label htmlFor={`${uid}-gio`} className="text-label font-semibold">
+                        {t('caiDat.nhacGio')}
+                    </label>
+                    <select
+                        id={`${uid}-gio`}
+                        value={d.time}
+                        onChange={(e) => void luu(e.target.value, d.email)}
+                        aria-describedby={`${uid}-mui-gio`}
+                        className="mt-2 block min-h-11 rounded-md border border-line-strong bg-paper px-3 font-semibold tabular-nums"
+                    >
+                        {[...new Set([...GIO_NHAC, d.time])].sort().map((g) => (
+                            <option key={g} value={g}>
+                                {g}
+                            </option>
+                        ))}
+                    </select>
+                    <p id={`${uid}-mui-gio`} className="mt-1 text-label text-ink-2">
+                        {t('caiDat.nhacMuiGio', { tz: d.timezone })}
+                    </p>
+                </div>
+            )}
+        </section>
+    );
+}
+

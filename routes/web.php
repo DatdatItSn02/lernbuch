@@ -22,4 +22,3 @@ Route::get('/sw.js', ServiceWorkerController::class)->name('sw');
 // Tắt nhắc học qua email từ đường dẫn trong thư (G3 tuần 7): có chữ ký, không cần đăng nhập, POST không cần CSRF (bootstrap/app.php).
 Route::get('/nhac-hoc/tat-email/{user}', [TatNhacEmailController::class, 'hoi'])->middleware(['signed', 'throttle:30,1'])->name('nhac-hoc.tat-email');
 Route::post('/nhac-hoc/tat-email/{user}', [TatNhacEmailController::class, 'tat'])->middleware(['signed', 'throttle:30,1']);
-
