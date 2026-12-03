@@ -119,7 +119,7 @@ Khi nào bán thật thì cần lên gói trả tiền của alwaysdata (gói Fr
 - **Lịch ôn FSRS (tuần 4): đã bật trên web thật 03/12 lúc 06:30**, sau khi diễn tập đạt (48 thẻ của 4 người, mức và hạn ôn không đổi). Xem ở `/admin` → Hệ thống → Cài đặt học. Muốn về 6 mức: nhắn Claude, hoặc Actions → `chuyen-fsrs` → `tat`.
 - **Tuần 5: trên web thật từ 03/12** (bản `616fec1`; database được sao lưu trước, migration thêm 2 cột chạy 27 ms). Thử ở **Cài đặt**: Tương phản cao, Giảm chuyển động, ngày học, giới hạn ôn, cấp muốn đạt; ở **Sổ tay**: mục Câu sai và Tạm ngưng.
 - **Dịch máy, tới 03/12:** đã lưu thêm 1.267 bản dịch ở lượt chiều 03/12, còn 646 chuỗi chưa dịch. Muốn dịch nốt thì nhắn Claude (mỗi ngày dùng tối đa nửa hạn mức Gemini).
-- **Tuần 6 (đã soạn 03/12):** thẻ từ và tra từ mở rộng. Không cần gì từ bạn trước khi Opus làm; không có migration.
+- **Tuần 6 (xong 03/12, chờ bạn đồng ý đưa lên web thật; không có migration):** lên web rồi thử Tra từ (gõ sai một từ, lọc Đang học, Đã thuộc), trang chủ đề (ô lọc theo tiến độ), thẻ động từ (dòng ba dạng chính). Ở `/admin` → **Kiểm tra chất lượng** có dòng mới "Động từ chưa có dạng" (ước chừng 570 thẻ): đây là việc nội dung, sửa dần ở trang sửa thẻ hoặc thêm vào bảng động từ.
 
 ## Nhắc thêm
 

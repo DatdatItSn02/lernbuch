@@ -157,7 +157,7 @@ Thêm mục `dong_tu_thieu_dang`, tên "Động từ chưa có dạng (thẻ kh�
 - [x] **T10. Tài khoản 21 và tiến độ mẫu.** `SO_TAI_KHOAN_HOC = 21`; thêm 21 vào `TAI_KHOAN_TUAN_5` (sửa chú thích: dùng cho tuần 5 và tuần 6); `NguoiHocThuSeederTest` 42 → 44. `NoiDungThuSeeder::run()`: có chủ đề rồi thì vẫn chỉ cảnh báo và không tạo nội dung, nhưng **cuối hàm luôn gọi** `tienDoMau()`: tìm chủ đề `banh-mi-tu-vung` (không có thì thôi), với tài khoản `hoc-<cỡ>-21` của từng cỡ màn hình (không có thì bỏ qua) xoá `card_progress` rồi ghi hai dòng: "das Brot" `box 2`, `due_at` = hôm qua, `reps 3`, `last_rating 2`; "das Mehl" `box 5`, `due_at` = 30 ngày nữa, `reps 8`, `last_rating 2`; cả hai có `first_seen_at`, `last_seen_at`. Chạy lại không nhân đôi. (`web-checks.sh` chạy `app:chuyen-fsrs --ghi` sau seeder: mức và hạn giữ nguyên.)
 - [x] **T11. Test trình duyệt** `tests/e2e/tuan6.spec.ts`, tài khoản 21 của mỗi cỡ màn hình, chỉ đọc (không chấm thẻ). Mẫu axe sáng và tối: `noi-dung.spec.ts`. (a) `/app/tra-tu?q=brotchn`: có "Có phải bạn muốn tìm:" và nút "Brötchen"; bấm thì thấy "das Brötchen"; axe. (b) Tra `backen`: dòng kết quả có `er backt · backte · hat gebacken`; mở thẻ, đầu trang cũng có. (c) Tra `hätte gern`: dòng có "Trang trọng"; mở thẻ thấy "Sắc thái: Trang trọng". (d) `/app/tra-tu?q=bro`: 3 kết quả; chọn "Đang học" còn đúng "das Brot", có hình "Lá: mức Quen", đường dẫn có `tien_do=dang-hoc`; chọn "Chưa học" thì không còn "das Brot"; axe. (e) `/app/chu-de/banh-mi-tu-vung`: ô lọc ghi Chưa học 3, Đang học 1, Đã thuộc 1, Đến hạn 1; chọn "Đến hạn" bảng còn một dòng "das Brot" và tiêu đề "1/5 từ khớp bộ lọc"; chọn "Đã thuộc" còn "das Mehl"; "Bỏ lọc" về đủ 5 dòng; axe; không tràn ngang ở cỡ điện thoại.
 - [x] **T12. Tài liệu.** `huong-dan-lam-viec.md`: bảng "Có thêm từ tuần 6 của G3" và bẫy mới; `phien.ts`: chú thích tài khoản 21.
-- [ ] **Đẩy đợt 3**, thông điệp có `[anh]`. CI xanh rồi chạy bộ dò Impeccable và `nightly` như tuần 5.
+- [x] **Đẩy đợt 3**, thông điệp có `[anh]`. CI xanh rồi chạy bộ dò Impeccable và `nightly` như tuần 5. (03/12: CI xanh 19/19 + 10/10 ở `f7dfbca`; Impeccable 174 trang, 0 lỗi; nightly đạt cả 5 database.)
 
 ## 3. Tự kiểm tuần 6 và file test
 
@@ -193,3 +193,8 @@ Mỗi quyết định tự chọn ngoài file này ghi một dòng ở đây: ng
 - 03/12 (Fable): "Đang học" là mức 1 đến 3, "Đã thuộc" là mức 4 và 5 (tên mức 4 là "Thuộc", mức 5 là "Thành thạo"). Thẻ tạm ngưng chỉ có trong "Tất cả".
 - 03/12 (Fable): gợi ý chỉ so với nguyên mẫu tiếng Đức cùng chữ đầu; bỏ được hầu hết lỗi gõ mà chỉ cần một truy vấn đi theo chỉ mục `(lang, form)`. Lỗi ở chữ đầu không được gợi ý.
 - 03/12 (Fable): tiến độ mẫu của tài khoản 21 ghi trong `NoiDungThuSeeder` vì `NguoiHocThuSeeder` chạy trước khi có thẻ.
+- 03/12 (Opus): sắc thái ở app là hàm `tenSacThai(the)` trả chữ (không phải thành phần `SacThai`): mọi chỗ dùng chỉ ghép chữ vào dòng phụ.
+- 03/12 (Opus): test giao diện của tuần gom vào `Tuan6.test.tsx` (như `Tuan5.test.tsx`) và `components/Article.test.tsx`, không sửa dữ liệu giả dùng chung; `TraTu.test.tsx`, `ChuDe.test.tsx`, `TheTu.test.tsx`, `Hoc.test.tsx` không đổi và vẫn đạt.
+- 03/12 (Opus): nhãn ô lọc ở trang chủ đề có dấu cách trước số ("Đang học 1") để trình đọc màn hình không đọc dính chữ với số.
+- 03/12 (Opus): ca "extra hỏng" kiểm thẳng `NoiDung::sacThai('{hỏng')`: cột JSON không nhận chuỗi hỏng nên không ghi được vào database.
+
