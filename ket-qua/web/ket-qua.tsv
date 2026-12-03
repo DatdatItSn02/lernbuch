@@ -374,7 +374,7 @@ dat	vitest	-	resources/js/app/screens/CaiDat.test.tsx	Cài đặt: phần tài k
 dat	vitest	-	resources/js/app/screens/CaiDat.test.tsx	Cài đặt: phần tài khoản › có nút đăng xuất gửi về trang đăng xuất của máy chủ
 dat	vitest	-	resources/js/app/screens/CaiDat.test.tsx	Cài đặt: cài app và đăng xuất trên máy học offline › đăng xuất: gửi nốt lượt chấm, dọn chủ đề đã tải, phiên dở và bản lưu trên máy, rồi mới gửi form
 dat	vitest	-	resources/js/app/screens/CaiDat.test.tsx	Cài đặt: cài app và đăng xuất trên máy học offline › không có mạng thì báo cần có mạng để đăng xuất, không gửi form
-hong	vitest	-	resources/js/app/screens/CaiDat.test.tsx	Cài đặt: cài app và đăng xuất trên máy học offline › cài app: trình duyệt cho cài thì có nút mở hộp cài; chưa cho thì hướng dẫn cài từ menu trình duyệt
+dat	vitest	-	resources/js/app/screens/CaiDat.test.tsx	Cài đặt: cài app và đăng xuất trên máy học offline › cài app: trình duyệt cho cài thì có nút mở hộp cài; chưa cho thì hướng dẫn cài từ menu trình duyệt
 dat	vitest	-	resources/js/app/screens/CaiDat.test.tsx	Cài đặt: mục AI › AI chưa mở cho tài khoản: không có mục AI
 dat	vitest	-	resources/js/app/screens/CaiDat.test.tsx	Cài đặt: mục AI › đã đồng ý: bấm Rút đồng ý thì gửi granted false rồi hiện câu chưa đồng ý
 dat	vitest	-	resources/js/app/screens/CaiDat.test.tsx	Cài đặt: mục AI › chưa khai ngày sinh hay chưa đủ tuổi: một câu giải thích, không có nút
@@ -881,8 +881,8 @@ dat	playwright	may-tinh	tests/e2e/quan-tri.spec.ts	trang quản trị (sáng): k
 dat	playwright	dien-thoai	tests/e2e/quan-tri.spec.ts	trang quản trị (sáng): không lỗi, không tràn ngang, đạt WCAG 2.2 AA
 dat	playwright	may-tinh	tests/e2e/quan-tri.spec.ts	trang quản trị (tối): không lỗi, không tràn ngang, đạt WCAG 2.2 AA
 dat	playwright	dien-thoai	tests/e2e/quan-tri.spec.ts	trang quản trị (tối): không lỗi, không tràn ngang, đạt WCAG 2.2 AA
-hong	playwright	may-tinh	tests/e2e/tai-khoan-app.spec.ts	Cài đặt có phần tài khoản từ API: email, máy này; chọn mục tiêu thì gửi lên tài khoản
-hong	playwright	dien-thoai	tests/e2e/tai-khoan-app.spec.ts	Cài đặt có phần tài khoản từ API: email, máy này; chọn mục tiêu thì gửi lên tài khoản
+dat	playwright	may-tinh	tests/e2e/tai-khoan-app.spec.ts	Cài đặt có phần tài khoản từ API: email, máy này; chọn mục tiêu thì gửi lên tài khoản
+dat	playwright	dien-thoai	tests/e2e/tai-khoan-app.spec.ts	Cài đặt có phần tài khoản từ API: email, máy này; chọn mục tiêu thì gửi lên tài khoản
 dat	playwright	may-tinh	tests/e2e/tai-khoan-app.spec.ts	API trả 401 khi không có phiên đăng nhập, không lộ dữ liệu
 dat	playwright	dien-thoai	tests/e2e/tai-khoan-app.spec.ts	API trả 401 khi không có phiên đăng nhập, không lộ dữ liệu
 dat	playwright	may-tinh	tests/e2e/tai-khoan.spec.ts	trang Đăng nhập: đạt WCAG 2.2 AA, không tràn ngang
@@ -905,5 +905,5 @@ dat	playwright	may-tinh	tests/e2e/tuan5.spec.ts	trợ năng, lịch học, tạm
 dat	playwright	dien-thoai	tests/e2e/tuan5.spec.ts	trợ năng, lịch học, tạm ngưng, sổ tay câu sai
 dat	playwright	may-tinh	tests/e2e/tuan6.spec.ts	tra từ và thẻ từ mở rộng: gợi ý, dạng động từ, sắc thái, lọc theo tiến độ
 dat	playwright	dien-thoai	tests/e2e/tuan6.spec.ts	tra từ và thẻ từ mở rộng: gợi ý, dạng động từ, sắc thái, lọc theo tiến độ
-hong	playwright	may-tinh	tests/e2e/tuan7.spec.ts	mục tiêu ngày, nhắc học, thành tích, chuỗi và huy hiệu
-hong	playwright	dien-thoai	tests/e2e/tuan7.spec.ts	mục tiêu ngày, nhắc học, thành tích, chuỗi và huy hiệu
+dat	playwright	may-tinh	tests/e2e/tuan7.spec.ts	mục tiêu ngày, nhắc học, thành tích, chuỗi và huy hiệu
+dat	playwright	dien-thoai	tests/e2e/tuan7.spec.ts	mục tiêu ngày, nhắc học, thành tích, chuỗi và huy hiệu
