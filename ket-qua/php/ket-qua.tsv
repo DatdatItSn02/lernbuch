@@ -1059,6 +1059,26 @@ dat	pest	-	tests/Feature/SaoLuuLenhTest.php	đang có 9 bản thì sau khi chạ
 dat	pest	-	tests/Feature/SaoLuuLenhTest.php	kết nối sqlite: bỏ qua, mã 0, không gọi gì
 dat	pest	-	tests/Feature/SaoLuuLenhTest.php	--ra: ghi đúng file đó, không đụng các bản đang giữ dù đã đủ 7 bản
 dat	pest	-	tests/Feature/SaoLuuLenhTest.php	--ra sai đuôi: mã 1, không gọi công cụ; --ra mà công cụ hỏng thì không để lại file
+hong	pest	-	tests/Feature/SoLoiQuanTriTest.php	danh sách mặc định chỉ lỗi chưa xử lý; lọc nguồn; xem có ngăn xếp; số trên menu
+hong	pest	-	tests/Feature/SoLoiQuanTriTest.php	đã xử lý, mở lại, hàng loạt: đổi đúng cột, có nhật ký
+dat	pest	-	tests/Feature/SoLoiQuanTriTest.php	thiếu settings.manage thì 403
+dat	pest	-	tests/Feature/SoLoiTest.php	lỗi máy chủ: một dòng đúng nguồn, lớp, vị trí, bối cảnh; lần hai đếm thêm; email bị che
+dat	pest	-	tests/Feature/SoLoiTest.php	ngăn xếp không có đối số của hàm
+dat	pest	-	tests/Feature/SoLoiTest.php	lỗi đã xử lý mà gặp lại thì mở lại và báo lại
+dat	pest	-	tests/Feature/SoLoiTest.php	404, validation, chưa đăng nhập, 429 không vào sổ
+dat	pest	-	tests/Feature/SoLoiTest.php	lỗi ngoài request (lệnh, lịch) là nguồn command
+dat	pest	-	tests/Feature/SoLoiTest.php	công tắc tắt thì không ghi; quá trần mỗi phút thì không ghi thêm
+dat	pest	-	tests/Feature/SoLoiTest.php	ghi sổ hỏng thì request vẫn trả 500 dạng JSON như cũ
+dat	pest	-	tests/Feature/SoLoiTest.php	app báo lỗi: hợp lệ thì ghi dòng client; lỗi chỉ khác số gộp một dòng
+dat	pest	-	tests/Feature/SoLoiTest.php	app báo lỗi sai dạng: 422 with data set "dataset "kind lạ""
+dat	pest	-	tests/Feature/SoLoiTest.php	app báo lỗi sai dạng: 422 with data set "dataset "thiếu message""
+dat	pest	-	tests/Feature/SoLoiTest.php	app báo lỗi sai dạng: 422 with data set "dataset "message dài""
+dat	pest	-	tests/Feature/SoLoiTest.php	app báo lỗi sai dạng: 422 with data set "dataset "path ngoài app""
+dat	pest	-	tests/Feature/SoLoiTest.php	app báo lỗi sai dạng: 422 with data set "dataset "path có truy vấn""
+hong	pest	-	tests/Feature/SoLoiTest.php	app báo lỗi: khách xem thử gửi được, chưa đăng nhập 401, lần 11 trong phút 429
+hong	pest	-	tests/Feature/SoLoiTest.php	app:so-loi: thư tới nhân viên có quyền, đặt notified_at, chạy lại không gửi; xoá dòng quá 90 ngày; --thu không đổi gì
+dat	pest	-	tests/Feature/SoLoiTest.php	thư chỉ liệt kê 10 lỗi nhiều lần nhất
+dat	pest	-	tests/Feature/SoLoiTest.php	lịch có so-loi
 dat	pest	-	tests/Feature/SoTayApiTest.php	đánh dấu sao rồi ghi chú: lưu theo tài khoản, thẻ từ và danh sách thẻ đều thấy
 dat	pest	-	tests/Feature/SoTayApiTest.php	gửi ô nào đổi ô đó; bỏ sao và xoá ghi chú thì xoá hẳn dòng
 dat	pest	-	tests/Feature/SoTayApiTest.php	dữ liệu sai thì 422 đúng ô, không ghi gì
