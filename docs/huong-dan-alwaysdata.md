@@ -80,6 +80,13 @@ Web gửi email xác minh tài khoản và quên mật khẩu qua máy chủ th�
 
 Web gửi qua `smtp-lernbuch.alwaysdata.net`, cổng 465 (SSL/TLS), tên đăng nhập là `lernbuch@alwaysdata.net` ([thông số SMTP](https://help.alwaysdata.com/en/docs/emails/use-an-email-address/)). Thư trả về (địa chỉ sai, hộp thư đầy) đọc ở webmail Roundcube của alwaysdata, đăng nhập bằng địa chỉ và mật khẩu trên. Thư từ địa chỉ dùng chung của alwaysdata có thể vào thư rác, đủ cho giai đoạn thử; trước khi bán nên có tên miền riêng, tạo địa chỉ kiểu `noreply@<tên miền>` và bật SPF, DKIM, DMARC.
 
+## Nhắc học (G3 tuần 7)
+
+- Lệnh `app:nhac-hoc` nằm trong lịch (mười phút một lần), chạy cùng tác vụ `schedule:run` đang có; không cần tạo tác vụ mới. Thư và thông báo đi qua hàng đợi.
+- Công tắc chung và trần số thư nhắc mỗi ngày ở `/admin` → Hệ thống → **Cài đặt học** → Nhắc học (mặc định bật, 100 thư). Hết trần thì người học chỉ còn nhận thông báo trên máy.
+- Khoá VAPID của thông báo trình duyệt tự sinh lần đầu có người bật thông báo, lưu mã hoá ở bảng `settings` (dòng `push.vapid`). Không ai phải nhập khoá. Khoá đi theo bản sao lưu database và chỉ giải mã được bằng `APP_KEY` của máy chủ: đổi `APP_KEY` thì khoá tự sinh lại và mọi máy phải bật lại thông báo.
+- Chạy thử không gửi gì: `php artisan app:nhac-hoc --thu` (in số người tới giờ, số thư và thông báo sẽ gửi, số người bị bỏ qua theo lý do).
+
 ## Quay lại bản trước
 
 GitHub → Actions → rollback → Run workflow. Workflow đổi `current` về bản tốt gần nhất trước bản đang chạy, chờ trang chủ báo đúng bản đó rồi kiểm `/up`; log ghi `Sau khi quay lại: web chạy Bản …, /up trả 200`. Database giữ nguyên. Muốn về bản mới: Actions → ci → Run workflow trên nhánh `main`.

@@ -24,10 +24,10 @@ it('tạo tài khoản chung, tài khoản học riêng cho mỗi cỡ màn hìn
         }
     }
 
-    // Một tài khoản chung, 21 tài khoản học cho mỗi cỡ màn hình, một nhân viên (chỉ nhân viên này là nhân viên)
-    expect(count($emails))->toBe(44)
-        ->and(User::query()->count())->toBe(44)
-        ->and(User::query()->whereIn('email', $emails)->whereNotNull('email_verified_at')->count())->toBe(44)
+    // Một tài khoản chung, 22 tài khoản học cho mỗi cỡ màn hình, một nhân viên (chỉ nhân viên này là nhân viên)
+    expect(count($emails))->toBe(46)
+        ->and(User::query()->count())->toBe(46)
+        ->and(User::query()->whereIn('email', $emails)->whereNotNull('email_verified_at')->count())->toBe(46)
         ->and(User::query()->where('is_staff', true)->pluck('email')->all())->toBe([NguoiHocThuSeeder::EMAIL_QUAN_TRI])
         ->and(User::query()->where('email', NguoiHocThuSeeder::EMAIL_QUAN_TRI)->firstOrFail()->hasRole('super_admin'))->toBeTrue()
         ->and(NguoiHocThuSeeder::emailHoc('dien-thoai', 3))->toBe('hoc-dien-thoai-3@lernbuch.test');
@@ -172,4 +172,21 @@ it('G3 tuần 6: tiến độ mẫu không lỗi khi chưa có chủ đề mẫu
     (new NoiDungThuSeeder)->tao();
     NoiDungThuSeeder::tienDoMau();
     expect(DB::table('card_progress')->count())->toBe(0);
+});
+
+it('G3 tuần 7: chạy lại seeder thì tài khoản 22 về 400 xu, không chuỗi, không huy hiệu, không máy nhận thông báo, không cài đặt', function () {
+    $this->seed();
+    $this->seed(NguoiHocThuSeeder::class);
+    $u = User::query()->where('email', NguoiHocThuSeeder::emailHoc('dien-thoai', 22))->firstOrFail();
+    DB::table('user_stats')->where('user_id', $u->id)->update(['coins_balance' => 5, 'streak_current' => 3, 'freezes_available' => 2]);
+    DB::table('user_achievements')->insert(['user_id' => $u->id, 'achievement_id' => 1, 'earned_at' => 1]);
+    DB::table('push_subscriptions')->insert(['user_id' => $u->id, 'endpoint_hash' => str_repeat('a', 64), 'endpoint' => 'https://fcm.googleapis.com/x']);
+    DB::table('user_settings')->insert(['user_id' => $u->id, 'new_per_session' => 10, 'daily_goal' => 50, 'reminder_time' => '20:00']);
+
+    $this->seed(NguoiHocThuSeeder::class);
+
+    expect(DB::table('user_stats')->where('user_id', $u->id)->first())->toMatchObject(['coins_balance' => 400, 'coins_total' => 400, 'streak_current' => 0, 'freezes_available' => 0]);
+    foreach (['user_achievements', 'push_subscriptions', 'user_settings'] as $bang) {
+        expect(DB::table($bang)->where('user_id', $u->id)->exists())->toBeFalse();
+    }
 });

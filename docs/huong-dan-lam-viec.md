@@ -237,6 +237,17 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | App | `dongDongTu`, `DongDang`, `coDang`, `tenSacThai` ở `components/Article.tsx`; `TIEN_DO`, `docTienDo`, `TEN_TIEN_DO` ở `lib/noiDung.ts` | Test: `Article.test.tsx`, `Tuan6.test.tsx`, `tests/e2e/tuan6.spec.ts` (tài khoản 21, tiến độ mẫu ở `NoiDungThuSeeder::tienDoMau`) |
 | Kiểm tra chất lượng | mục `dong_tu_thieu_dang` | Lọc bằng PHP theo lô 500 thẻ |
 
+**Có thêm từ tuần 7 của G3** (mục tiêu ngày, chuỗi, đóng băng, huy hiệu, nhắc học)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Chuỗi ngày học | `App\Support\Hoc\Chuoi` (`dongBo`, `noiLien`, `laNgayNghi`, `demLai`, `mua`) | Đọc số chuỗi luôn qua `Chuoi::dongBo($user)`; ngày nghỉ, ngày đóng băng (`user_daily_stats.streak_frozen`) không làm đứt |
+| Huy hiệu | `HuyHieu` (`xet`, `danhSach`, `nhanTu`), bảng `achievements` (luật JSON `type`, `value`) | Công tắc `config('hoc.huy_hieu')`; `phpunit.xml` tắt (`HUY_HIEU=false`), test của huy hiệu tự bật |
+| Thành tích | `ThanhTich::cua`, `GET thanh-tich`, `POST thanh-tich/dong-bang` | App: `screens/ThanhTich.tsx`, `lib/thanhTich.ts` |
+| Nhắc học | `NhacHoc` (cài đặt, máy, câu chữ), lệnh `app:nhac-hoc`, `NhacHocHomNay`, `KenhPush`, `TatNhacEmailController`; `CaiDatHoc::nhac()` | API riêng `nhac-hoc`, không nằm trong `toi/cai-dat` |
+| Web push | `App\Support\Push\Vapid` (ký JWT), `KhoaPush` (khoá tự sinh), `GuiPush` (push rỗng, chỉ host trong `config/push.php`) | Push không mang nội dung: `sw.js` hỏi `nhac-hoc/noi-dung` rồi luôn hiện thông báo |
+| App | `dailyGoal` ở `store.tsx`, `NhacHocPhan` ở `CaiDat.tsx`, `lib/nhacHoc.ts` | Test: `Tuan7.test.tsx`, `lib/nhacHoc.test.ts`, `tests/js/swPush.test.ts`, `tests/e2e/tuan7.spec.ts` (tài khoản 22); push giả ở `resources/js/test/pushGia.ts` |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**
@@ -278,6 +289,9 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - Pest: giá trị kiểu `Closure` trong `->with([...])` bị Pest gọi để lấy dữ liệu, trừ khi tham số của test khai kiểu `Closure` (khi đó Pest đưa nguyên hàm). Khai `Closure $tep` thì bọc một lớp `fn () => …`; bọc hai lớp thì test nhận một hàm trả về hàm. Chắc nhất: truyền tên ca (chuỗi) rồi `match` trong test.
 - Thêm trường vào API: test cũ so cả mảng bằng `toBe` (vd `LuyenTapApiTest`) sẽ hỏng; thêm trường mới vào mảng mong đợi, đừng đổi sang `toMatchArray`.
 - Cột `JSON` (vd `cards.extra`) từ chối chuỗi JSON hỏng ở cả MariaDB và MySQL: test "extra hỏng" gọi thẳng hàm đọc (`NoiDung::sacThai('{hỏng')`), đừng ghi vào database.
+- Cài đặt có nhiều nhóm số giống nhau (từ mới mỗi lượt, mục tiêu ngày, giới hạn ôn): test tìm ô số thì khoanh trong nhóm (`getByRole('group', { name })`), đừng tìm `radio` "50" trên cả trang.
+- Test Vitest nạp file không phải module (vd `resources/sw/sw.js`) bằng `readFileSync` + `new Function` phải ghi `// @vitest-environment node` ở dòng đầu (jsdom làm `import.meta.url` không phải `file:`).
+- Đọc chuỗi ở chỗ mới thì gọi `Chuoi::dongBo`, đừng tính lại từ `streak_last_day`: hàm đó mới biết ngày nghỉ và lượt đóng băng.
 - Phiên bài tập có ít nhất 3 câu (`BaiTap::N_TOI_THIEU`): test trình duyệt hỏi `n=1` vẫn nhận 3 câu.
 - Phiên bài tập không theo thứ tự: máy chủ chọn câu theo ưu tiên (đang sai, chưa làm, …) rồi **trộn** (`tron`); test so tập câu (`toEqualCanonicalizing`), đừng so vị trí.
 - Larastan đọc sai docblock một dòng có nhiều thẻ (`/** @template T @param … */`): viết mỗi thẻ một dòng.

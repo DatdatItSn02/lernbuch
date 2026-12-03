@@ -32,12 +32,18 @@ class NguoiHocThuSeeder extends Seeder
      * 16: chấm phát âm (tests/e2e/phat-am.spec.ts); 17: báo lỗi, liên hệ, đã đọc (tests/e2e/ho-tro.spec.ts);
      * 18: chỉ dùng bàn phím ở các màn của G2 (tests/e2e/ban-phim-g2.spec.ts); 19: giao diện tiếng Anh (tests/e2e/tieng-anh.spec.ts);
      * 20: Cài đặt bổ sung, tạm ngưng, sổ tay câu sai của G3 tuần 5 (tests/e2e/tuan5.spec.ts);
-     * 21: lọc theo tiến độ, dạng động từ, gợi ý tra từ của G3 tuần 6 (tests/e2e/tuan6.spec.ts; tiến độ mẫu ghi ở NoiDungThuSeeder::tienDoMau).
+     * 21: lọc theo tiến độ, dạng động từ, gợi ý tra từ của G3 tuần 6 (tests/e2e/tuan6.spec.ts; tiến độ mẫu ghi ở NoiDungThuSeeder::tienDoMau);
+     * 22: mục tiêu ngày, Thành tích, nhắc học của G3 tuần 7 (tests/e2e/tuan7.spec.ts).
      */
-    public const SO_TAI_KHOAN_HOC = 21;
+    public const SO_TAI_KHOAN_HOC = 22;
 
     /** Tài khoản của tests/e2e/tuan5.spec.ts và tuan6.spec.ts; mỗi lần chạy seeder thì xoá cài đặt, tiến độ thẻ, kết quả bài tập, số liệu ngày. */
     public const TAI_KHOAN_TUAN_5 = [20, 21];
+
+    /** Tài khoản của tests/e2e/tuan7.spec.ts; mỗi lần chạy seeder thì xoá dữ liệu học, xu, huy hiệu, máy nhận thông báo, rồi đặt 400 xu. */
+    public const TAI_KHOAN_TUAN_7 = [22];
+
+    public const XU_TUAN_7 = 400;
 
     /** Tài khoản dùng giao diện tiếng Anh; mỗi lần chạy seeder thì đặt lại ui_locale = en. */
     public const TAI_KHOAN_TIENG_ANH = [19];
@@ -84,6 +90,15 @@ class NguoiHocThuSeeder extends Seeder
                     foreach (['user_settings', 'card_progress', 'user_exercise_stats', 'user_daily_stats', 'review_logs', 'exercise_runs'] as $bang) {
                         DB::table($bang)->where('user_id', $user->id)->delete();
                     }
+                }
+
+                if (in_array($i, self::TAI_KHOAN_TUAN_7, true)) {
+                    foreach (['user_settings', 'card_progress', 'user_daily_stats', 'review_logs', 'study_sessions', 'coin_transactions', 'user_achievements', 'push_subscriptions'] as $bang) {
+                        DB::table($bang)->where('user_id', $user->id)->delete();
+                    }
+
+                    DB::table('user_stats')->where('user_id', $user->id)->delete();
+                    DB::table('user_stats')->insert(['user_id' => $user->id, 'coins_balance' => self::XU_TUAN_7, 'coins_total' => self::XU_TUAN_7, 'updated_at' => time()]);
                 }
 
                 if (in_array($i, self::TAI_KHOAN_TIENG_ANH, true)) {
