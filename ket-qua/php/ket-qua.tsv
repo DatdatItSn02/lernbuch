@@ -522,6 +522,17 @@ dat	pest	-	tests/Feature/BaoLoiTest.php	bài ngữ pháp trả thêm id để ap
 dat	pest	-	tests/Feature/BaoMatTest.php	lỗi máy chủ chỉ hiện trang lỗi chung, không lộ nội dung lỗi hay đường dẫn
 dat	pest	-	tests/Feature/BaoMatTest.php	đúng email và mật khẩu thì đăng nhập được trang quản trị
 dat	pest	-	tests/Feature/BaoMatTest.php	nhập sai mật khẩu 5 lần thì bị chặn tạm thời, kể cả lần sau đúng mật khẩu
+dat	pest	-	tests/Feature/CaiDatBoSungTest.php	mặc định: học mọi ngày, không giới hạn ôn, hai ô trợ năng tắt
+dat	pest	-	tests/Feature/CaiDatBoSungTest.php	lưu và đọc lại: ngày học xếp tăng, giới hạn, trợ năng; gửi khoá nào đổi khoá đó
+dat	pest	-	tests/Feature/CaiDatBoSungTest.php	dữ liệu sai thì 422 và không lưu with data set "dataset "ngày rỗng""
+dat	pest	-	tests/Feature/CaiDatBoSungTest.php	dữ liệu sai thì 422 và không lưu with data set "dataset "ngày trùng""
+dat	pest	-	tests/Feature/CaiDatBoSungTest.php	dữ liệu sai thì 422 và không lưu with data set "dataset "ngày 0""
+dat	pest	-	tests/Feature/CaiDatBoSungTest.php	dữ liệu sai thì 422 và không lưu with data set "dataset "ngày 8""
+dat	pest	-	tests/Feature/CaiDatBoSungTest.php	dữ liệu sai thì 422 và không lưu with data set "dataset "quá 7 ngày""
+dat	pest	-	tests/Feature/CaiDatBoSungTest.php	dữ liệu sai thì 422 và không lưu with data set "dataset "giới hạn 75""
+dat	pest	-	tests/Feature/CaiDatBoSungTest.php	dữ liệu sai thì 422 và không lưu with data set "dataset "tương phản là chữ""
+dat	pest	-	tests/Feature/CaiDatBoSungTest.php	khách xem thử: không ghi vào tài khoản dùng chung
+dat	pest	-	tests/Feature/CaiDatBoSungTest.php	cấp muốn đạt: lưu, đọc ở /toi, xoá về null, ngoài khoảng thì 422
 dat	pest	-	tests/Feature/CaiDatHocTest.php	chưa sửa gì thì dùng ngưỡng mặc định
 dat	pest	-	tests/Feature/CaiDatHocTest.php	chỉ người có quyền cấu hình hệ thống mới vào được trang Cài đặt học
 dat	pest	-	tests/Feature/CaiDatHocTest.php	lưu ngưỡng: có hiệu lực ngay, ghi nhật ký trước và sau
@@ -533,6 +544,12 @@ dat	pest	-	tests/Feature/CaiDatHocTest.php	giá trị lưu hỏng trong bảng s
 dat	pest	-	tests/Feature/CaiDatHocTest.php	xu mỗi lượt: Tốt, Dễ đủ xu của chế độ; Khó một nửa làm tròn xuống; Quên không có
 dat	pest	-	tests/Feature/CaiDatHocTest.php	xu theo chế độ khớp bảng dùng chung với app (tests/chung/xu-che-do.json), đủ 7 chế độ học và Điền câu
 dat	pest	-	tests/Feature/CaiDatHocTest.php	G3 tuần 4: khối Lịch ôn chỉ đọc, ghi lịch đang dùng và số thẻ đã có trạng thái FSRS
+dat	pest	-	tests/Feature/CauSaiTest.php	danh sách: đúng điều kiện, mới sai trước, đủ trường; đếm ở sổ tay
+dat	pest	-	tests/Feature/CauSaiTest.php	Đã hiểu: câu rời danh sách, rời phiên Ôn câu sai và số weak; hoàn tác; sai lại thì quay về
+dat	pest	-	tests/Feature/CauSaiTest.php	trả lời đúng hai lần liền thì câu tự rời sổ; lần đúng không gỡ "Đã hiểu"
+dat	pest	-	tests/Feature/CauSaiTest.php	phân trang 20 câu, trang quá số trang thì về trang cuối
+dat	pest	-	tests/Feature/CauSaiTest.php	giao diện tiếng Anh: giải thích có bản dịch máy thì có cờ mt; chưa dịch thì vi
+dat	pest	-	tests/Feature/CauSaiTest.php	lỗi: câu chưa làm 404, thiếu dismissed 422, khách xem thử 403
 dat	pest	-	tests/Feature/CheDoHocTest.php	Quiz: mỗi thẻ có 6 đáp án nhiễu; cùng loại từ, cùng chủ đề đứng trước; không trùng thẻ, mặt trước hay nghĩa
 dat	pest	-	tests/Feature/CheDoHocTest.php	chỉ Quiz, Ghép cặp, Hỗn hợp kèm đáp án nhiễu with data set "dataset "Flashcard""
 dat	pest	-	tests/Feature/CheDoHocTest.php	chỉ Quiz, Ghép cặp, Hỗn hợp kèm đáp án nhiễu with data set "dataset "Quiz""
@@ -649,6 +666,11 @@ dat	pest	-	tests/Feature/HocOfflineTest.php	service worker ở /sw.js: không c�
 dat	pest	-	tests/Feature/HocOfflineTest.php	tải chủ đề: mọi thẻ người học xem được theo thứ tự trong chủ đề, kèm câu ví dụ, mức, hạn ôn, đáp án nhiễu
 dat	pest	-	tests/Feature/HocOfflineTest.php	tải chủ đề: chủ đề không có, đã ẩn hay không phải chủ đề nhỏ thì 404; chưa đăng nhập thì 401; không ghi gì
 dat	pest	-	tests/Feature/HocOfflineTest.php	lượt chấm lúc mất mạng gửi sau, không có mã phiên: máy chủ nhận như lượt thường và trả mức mới để app sửa gói
+dat	pest	-	tests/Feature/HomNayBoSungTest.php	người chưa đổi gì: khoá mới ở giá trị trung tính, dải 14 ngày không có khoá rest
+dat	pest	-	tests/Feature/HomNayBoSungTest.php	ngày nghỉ theo múi giờ người học: cùng một lúc, Hà Nội đã sang thứ Hai, New York còn Chủ nhật
+dat	pest	-	tests/Feature/HomNayBoSungTest.php	giới hạn ôn: review_left giảm theo lượt ôn, từ mới không tính; phiên chỉ lấy số còn lại, hết thì chỉ còn từ mới
+dat	pest	-	tests/Feature/HomNayBoSungTest.php	tiến độ tới cấp muốn đạt: thẻ hệ thống cấp 1 tới cấp đó, đã học trừ thẻ tạm ngưng
+dat	pest	-	tests/Feature/HomNayBoSungTest.php	câu sai và thẻ tạm ngưng hiện số ở Hôm nay
 dat	pest	-	tests/Feature/KhoBanDichTest.php	laTiengViet: đúng với câu Việt (cả chữ hoa); sai với câu Đức, câu Anh, chữ Hán, chữ Pháp mượn with data set "dataset "câu Việt""
 dat	pest	-	tests/Feature/KhoBanDichTest.php	laTiengViet: đúng với câu Việt (cả chữ hoa); sai với câu Đức, câu Anh, chữ Hán, chữ Pháp mượn with data set "dataset "chữ hoa""
 dat	pest	-	tests/Feature/KhoBanDichTest.php	laTiengViet: đúng với câu Việt (cả chữ hoa); sai với câu Đức, câu Anh, chữ Hán, chữ Pháp mượn with data set "dataset "chỉ có ã""
@@ -956,6 +978,11 @@ dat	pest	-	tests/Feature/TaiKhoanTest.php	sai mật khẩu 5 lần thì lần th
 dat	pest	-	tests/Feature/TaiKhoanTest.php	quên mật khẩu: gửi link, đặt mật khẩu mới, dùng lại link thì không được
 dat	pest	-	tests/Feature/TaiKhoanTest.php	thư xác minh và thư đặt lại mật khẩu viết bằng tiếng Việt, link tới đúng trang
 dat	pest	-	tests/Feature/TaiKhoanTest.php	đăng xuất thì về trang chào và ghi lịch sử
+dat	pest	-	tests/Feature/TamNgungTest.php	ngưng thẻ đã học: không đến hạn, không trong phiên, không tính ở Hôm nay; học lại thì giữ mức và hạn
+dat	pest	-	tests/Feature/TamNgungTest.php	ngưng thẻ chưa học: không là từ mới; học lại thì dòng bị xoá và thẻ lại là từ mới
+dat	pest	-	tests/Feature/TamNgungTest.php	gói tải về có cờ suspended; Điền câu không lấy thẻ ngưng; người khác không bị ảnh hưởng
+dat	pest	-	tests/Feature/TamNgungTest.php	lượt chấm tới trễ của thẻ đang ngưng vẫn ghi nhưng không gỡ tạm ngưng
+dat	pest	-	tests/Feature/TamNgungTest.php	lỗi: thẻ không xem được 404, thiếu hoặc sai suspended 422, khách xem thử 403
 dat	pest	-	tests/Feature/TongQuanTest.php	bốn khối số liệu đúng với dữ liệu dựng sẵn; người mới sát nửa đêm giờ Việt Nam nằm đúng ngày
 dat	pest	-	tests/Feature/TongQuanTest.php	người chỉ có tickets.handle chỉ thấy khối Hỗ trợ, không thấy cảnh báo của người khác
 dat	pest	-	tests/Feature/TongQuanTest.php	cảnh báo 1: AI báo lỗi cấu hình thì có; lượt trả lời được kế tiếp thì hết
