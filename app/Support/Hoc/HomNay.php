@@ -35,9 +35,11 @@ final class HomNay
         [$moi, $chuDeMoi] = PhienHoc::xemTuMoi($user);
         $dangHoc = $chuDeMoi ?? PhienHoc::chuDeDangHoc($user);
 
+        // G3 tuần 7: chuỗi không gãy vì ngày nghỉ, ngày lỡ dùng lượt đóng băng
+        $dongBo = Chuoi::dongBo($user);
+        $chuoi = $dongBo['streak'];
         $tong = DB::table('user_stats')->where('user_id', $user->id)->first();
-        $homQua = LapLich::dauNgayTruoc($homNay, $tz);
-        $chuoi = $tong !== null && $tong->streak_last_day !== null && (int) $tong->streak_last_day >= $homQua ? (int) $tong->streak_current : 0;
+        $huyHieu = HuyHieu::nhanTu($user, $homNay);
         $thongKeHomNay = DB::table('user_daily_stats')->where('user_id', $user->id)->where('day_start', $homNay)->first();
         $daOn = $thongKeHomNay !== null ? (int) $thongKeHomNay->reviews + (int) $thongKeHomNay->new_cards : 0;
         $gioiHan = (int) $caiDat['review_limit'];
@@ -72,6 +74,9 @@ final class HomNay
             'suspended' => TamNgung::dem($user),
             'mistakes' => BaiTap::demCauSai($user),
             'target' => self::mucTieuCap($user),
+            // G3 tuần 7: chỉ có khi khác giá trị trung tính
+            ...($dongBo['freezes'] > 0 ? ['freezes' => $dongBo['freezes']] : []),
+            ...($huyHieu !== [] ? ['badges_today' => $huyHieu] : []),
         ];
     }
 
@@ -120,7 +125,10 @@ final class HomNay
 
         $dem = DB::table('user_daily_stats')->where('user_id', $user->id)->whereBetween('day_start', [$qua[0], $homNay - 1])
             ->selectRaw('day_start, reviews + new_cards AS n')->pluck('n', 'day_start');
-        $ra = array_map(fn (int $d) => ['date' => self::ngay($d, $tz), 'count' => (int) ($dem[$d] ?? 0), 'kind' => 'past'], $qua);
+        $bang = DB::table('user_daily_stats')->where('user_id', $user->id)->whereBetween('day_start', [$qua[0], $homNay - 1])->where('streak_frozen', 1)
+            ->pluck('day_start')->mapWithKeys(fn ($d) => [(int) $d => true])->all();
+        // Ngày đóng băng chỉ thêm khoá frozen khi đúng (G3 tuần 7)
+        $ra = array_map(fn (int $d) => ['date' => self::ngay($d, $tz), 'count' => (int) ($dem[$d] ?? 0), 'kind' => 'past', ...(isset($bang[$d]) ? ['frozen' => true] : [])], $qua);
         $ra[] = ['date' => self::ngay($homNay, $tz), 'count' => $daOn, 'kind' => 'today'];
 
         $tu = LapLich::dauNgayMai($homNay, $tz);

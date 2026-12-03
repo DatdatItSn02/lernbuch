@@ -14,6 +14,7 @@ use App\Http\Controllers\Api\V1\NguPhapController;
 use App\Http\Controllers\Api\V1\NoiDungController;
 use App\Http\Controllers\Api\V1\PhienController;
 use App\Http\Controllers\Api\V1\SoTayController;
+use App\Http\Controllers\Api\V1\ThanhTichController;
 use App\Http\Controllers\Api\V1\ToiController;
 use App\Http\Controllers\Api\V1\TraTuController;
 use App\Http\Controllers\Api\V1\TroGiupController;
@@ -45,6 +46,9 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     Route::get('so-tay', [SoTayController::class, 'index']);
     Route::put('the/{id}/so-tay', [SoTayController::class, 'update'])->whereNumber('id');
     Route::put('the/{id}/tam-ngung', [HocController::class, 'tamNgung'])->whereNumber('id');
+    // G3 tuần 7: thành tích (xu, chuỗi, huy hiệu), nhắc học
+    Route::get('thanh-tich', [ThanhTichController::class, 'show']);
+    Route::post('thanh-tich/dong-bang', [ThanhTichController::class, 'muaDongBang'])->middleware('throttle:10,1');
 
     // Học: Hôm nay, phiên học, lượt chấm gửi theo lô (hàng chờ trên máy gửi lại khi có mạng)
     Route::get('hom-nay', [HocController::class, 'homNay']);

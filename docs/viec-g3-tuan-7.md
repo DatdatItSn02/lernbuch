@@ -242,12 +242,12 @@ Máy chủ. `lang/*/api.php`: `khong_du_xu` (Chưa đủ xu. / Not enough coins.
 
 ### Đợt 1: máy chủ, phần chuỗi, xu, huy hiệu
 
-- [ ] **T1. Migration, `schema.sql`, `config/hoc.php`, `phpunit.xml`.** 1.2, 1.5.
-- [ ] **T2. `Chuoi`** (`laNgayNghi`, `noiLien`, `dongBo`), sửa `GhiLuotCham`, `HomNay`. 1.4.
-- [ ] **T3. Mua đóng băng.** 1.4.
-- [ ] **T4. `HuyHieu`, 6 dòng `seed.sql`,** gọi ở `GhiLuotCham` và `BaiTap`. 1.5.
-- [ ] **T5. `ThanhTich`, `ThanhTichController`, route.** 1.6.
-- [ ] **Đẩy đợt 1.**
+- [x] **T1. Migration, `schema.sql`, `config/hoc.php`, `phpunit.xml`.** 1.2, 1.5.
+- [x] **T2. `Chuoi`** (`laNgayNghi`, `noiLien`, `dongBo`), sửa `GhiLuotCham`, `HomNay`. 1.4.
+- [x] **T3. Mua đóng băng.** 1.4.
+- [x] **T4. `HuyHieu`, 6 dòng `seed.sql`,** gọi ở `GhiLuotCham` và `BaiTap`. 1.5.
+- [x] **T5. `ThanhTich`, `ThanhTichController`, route.** 1.6.
+- [x] **Đẩy đợt 1.**
 
 ### Đợt 2: máy chủ, phần nhắc học
 

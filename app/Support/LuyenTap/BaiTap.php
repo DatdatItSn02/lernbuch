@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Support\Ai\TuChoiAi;
 use App\Support\DichMay\KhoBanDich;
 use App\Support\DichMay\NguonDich;
+use App\Support\Hoc\HuyHieu;
 use App\Support\Hoc\LapLich;
 use App\Support\NoiDung;
 use Illuminate\Database\Query\Builder;
@@ -569,8 +570,11 @@ final class BaiTap
             }
 
             self::ghiNgay($user, $xong, $tongCau, $xu);
+            // G3 tuần 7: huy hiệu mới (vd làm đúng 100 câu), kèm vào kết quả chỉ khi có
+            $huyHieu = HuyHieu::xet($user);
 
             return [
+                ...($huyHieu !== [] ? ['achievements' => $huyHieu] : []),
                 'duplicate' => false,
                 'coins' => $xu,
                 'correct' => $dung,

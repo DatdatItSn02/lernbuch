@@ -221,5 +221,11 @@ INSERT INTO achievements (code, name_vi, description_vi, icon, rule, coins_rewar
 ('first_session', 'Gieo hạt',        'Học xong phiên đầu tiên',     'seed',   JSON_OBJECT('type', 'sessions', 'value', 1),    20, 1, @now),
 ('streak_7',      'Một tuần tưới cây', 'Học 7 ngày liên tiếp',      'sprout', JSON_OBJECT('type', 'streak', 'value', 7),      50, 2, @now),
 ('streak_30',     'Vườn xanh',       'Học 30 ngày liên tiếp',       'tree',   JSON_OBJECT('type', 'streak', 'value', 30),    200, 3, @now),
-('mastered_100',  'Mùa gặt đầu',     '100 thẻ đạt mức Thành thạo',  'fruit',  JSON_OBJECT('type', 'mastered', 'value', 100), 100, 4, @now)
+('mastered_100',  'Mùa gặt đầu',     '100 thẻ đạt mức Thành thạo',  'fruit',  JSON_OBJECT('type', 'mastered', 'value', 100), 100, 4, @now),
+('seen_100',      'Trăm hạt giống',  'Học 100 thẻ',                 'seed',   JSON_OBJECT('type', 'seen', 'value', 100),     50, 5, @now),
+('seen_500',      'Luống đầy',       'Học 500 thẻ',                 'leaf',   JSON_OBJECT('type', 'seen', 'value', 500),    150, 6, @now),
+('seen_1000',     'Nghìn mầm xanh',  'Học 1000 thẻ',                'flower', JSON_OBJECT('type', 'seen', 'value', 1000),   300, 7, @now),
+('goal_7',        'Bảy ngày đủ nước', 'Đạt mục tiêu ngày 7 lần',    'bud',    JSON_OBJECT('type', 'goal_days', 'value', 7),  50, 8, @now),
+('exercises_100', 'Tay làm vườn',    'Làm đúng 100 câu bài tập',    'leaf',   JSON_OBJECT('type', 'exercises', 'value', 100), 50, 9, @now),
+('streak_100',    'Cây cổ thụ',      'Học 100 ngày liên tiếp',      'fruit',  JSON_OBJECT('type', 'streak', 'value', 100),   500, 10, @now)
 ON DUPLICATE KEY UPDATE achievements.code = achievements.code;

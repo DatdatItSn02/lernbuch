@@ -61,6 +61,8 @@ final class GhiLuotCham
 
         // Khoá theo người: mỗi lúc chỉ một lô của người này được xử lý, lô thứ hai (máy khác) chờ lô đầu xong
         DB::table('user_stats')->insertOrIgnore(['user_id' => $user->id, 'updated_at' => $giay]);
+        // G3 tuần 7: xét ngày lỡ (đóng băng hay đứt chuỗi) trước khi cộng chuỗi của lô này
+        Chuoi::dongBo($user);
         $tong = DB::table('user_stats')->where('user_id', $user->id)->lockForUpdate()->first();
 
         // 1. Bỏ lượt đã nhận (gửi trùng), kể cả trùng ngay trong lô
@@ -202,7 +204,7 @@ final class GhiLuotCham
         }
 
         $xu = array_sum(array_column($ds, 'xu'));
-        [$chuoi, $daiNhat, $ngayCuoi] = self::chuoi($user->id, $tong, $ngay, $tz);
+        [$chuoi, $daiNhat, $ngayCuoi] = self::chuoi($user->id, $tong, $ngay, $tz, $caiDat['study_days']);
         $soDu = (int) $tong->coins_balance + $xu;
 
         DB::table('user_stats')->where('user_id', $user->id)->update([
@@ -219,7 +221,11 @@ final class GhiLuotCham
 
         self::ghiSoXu($user->id, $ds, (int) $tong->coins_balance, $giay);
 
-        return self::ketQua($user, count($ds), $trung, $bo, $xu, $quaNhanh, $tienDo, $tu);
+        // G3 tuần 7: huy hiệu mới (thưởng xu cộng ngay), kèm vào kết quả chỉ khi có
+        $huyHieu = HuyHieu::xet($user);
+        $kq = self::ketQua($user, count($ds), $trung, $bo, $xu, $quaNhanh, $tienDo, $tu);
+
+        return $huyHieu !== [] ? [...$kq, 'achievements' => $huyHieu] : $kq;
     }
 
     /** @return TienDo */
@@ -405,10 +411,13 @@ final class GhiLuotCham
      * Chuỗi ngày học liên tiếp sau lô này. Lô chỉ có ngày từ ngày học cuối trở đi thì tính tiếp; có ngày cũ hơn
      * (lượt tới trễ) thì đếm lại từ ngày học gần nhất lùi về.
      *
+     * Ngày nghỉ theo lịch và ngày đã đóng băng nằm giữa không làm đứt chuỗi (G3 tuần 7).
+     *
      * @param  list<int>  $ngay
+     * @param  list<int>  $ngayHoc
      * @return array{0: int, 1: int, 2: int|null} chuỗi hiện tại, dài nhất, ngày học cuối
      */
-    private static function chuoi(int $userId, stdClass $tong, array $ngay, string $tz): array
+    private static function chuoi(int $userId, stdClass $tong, array $ngay, string $tz, array $ngayHoc): array
     {
         sort($ngay);
         $cuoi = $tong->streak_last_day !== null ? (int) $tong->streak_last_day : null;
@@ -416,7 +425,7 @@ final class GhiLuotCham
 
         if ($cuoi === null || $ngay[0] >= $cuoi) {
             foreach ($ngay as $d) {
-                if ($cuoi === null || ($d !== $cuoi && $d !== LapLich::dauNgayMai($cuoi, $tz))) {
+                if ($cuoi === null || ($d !== $cuoi && ! Chuoi::noiLien($userId, $cuoi, $d, $tz, $ngayHoc))) {
                     $dai = 1;
                 } elseif ($d !== $cuoi) {
                     $dai++;
@@ -426,32 +435,10 @@ final class GhiLuotCham
             }
         } else {
             $cuoi = max($cuoi, $ngay[count($ngay) - 1]);
-            $dai = self::demChuoi($userId, $cuoi, $tz);
+            $dai = Chuoi::demLai($userId, $cuoi, $tz, $ngayHoc);
         }
 
         return [$dai, max((int) $tong->streak_longest, $dai), $cuoi];
-    }
-
-    private static function demChuoi(int $userId, int $tu, string $tz): int
-    {
-        $dem = 0;
-        $mong = $tu;
-
-        do {
-            $ds = DB::table('user_daily_stats')->where('user_id', $userId)->where('day_start', '<=', $mong)->whereRaw('reviews + new_cards > 0')
-                ->orderByDesc('day_start')->limit(400)->pluck('day_start');
-
-            foreach ($ds as $d) {
-                if ((int) $d !== $mong) {
-                    return $dem;
-                }
-
-                $dem++;
-                $mong = LapLich::dauNgayTruoc($mong, $tz);
-            }
-        } while ($ds->count() === 400);
-
-        return $dem;
     }
 
     /**
@@ -499,7 +486,6 @@ final class GhiLuotCham
         $homNay = LapLich::dauNgay($now, $tz);
         $tong = DB::table('user_stats')->where('user_id', $user->id)->first();
         $ngay = DB::table('user_daily_stats')->where('user_id', $user->id)->where('day_start', $homNay)->first();
-        $homQua = LapLich::dauNgayTruoc($homNay, $tz);
 
         return [
             'received' => $nhan,
@@ -515,7 +501,7 @@ final class GhiLuotCham
                 'reviewed' => $ngay !== null ? (int) $ngay->reviews + (int) $ngay->new_cards : 0,
                 'goal' => UserSetting::cua($user)['daily_goal'],
                 'coins' => $tong !== null ? (int) $tong->coins_balance : 0,
-                'streak' => $tong !== null && $tong->streak_last_day !== null && (int) $tong->streak_last_day >= $homQua ? (int) $tong->streak_current : 0,
+                'streak' => Chuoi::dongBo($user)['streak'],
             ],
         ];
     }

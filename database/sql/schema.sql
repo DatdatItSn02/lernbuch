@@ -73,6 +73,7 @@ CREATE TABLE user_settings (
   daily_goal         SMALLINT UNSIGNED NOT NULL DEFAULT 20 COMMENT 'số thẻ mỗi ngày',
   reminder_time      CHAR(5) CHARACTER SET ascii COLLATE ascii_bin NULL COMMENT 'HH:MM theo giờ người dùng',
   reminder_channels  JSON NULL COMMENT '["email","push"]',
+  reminded_day       INT UNSIGNED NULL COMMENT 'đầu ngày (theo múi giờ người học) của lần nhắc gần nhất',
   prefs              JSON NULL COMMENT 'mặt trước thẻ, tự phát âm, hiện ví dụ, AI tự giải thích, ngôn ngữ nghĩa, mùa, sáng/tối, cỡ chữ',
   updated_at         INT UNSIGNED NULL,
   PRIMARY KEY (user_id),
