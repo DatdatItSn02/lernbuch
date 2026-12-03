@@ -11,7 +11,7 @@ Cập nhật 03/12/2026 (sau tuần 6). Bản đầy đủ cho người dùng đ
 | 4 | FSRS-6 thay 6 mức: công tắc, lệnh chuyển tiến độ, diễn tập trên bản sao | xong, trên web từ 03/12; FSRS bật từ 03/12 06:30 | `viec-g3-tuan-4.md` |
 | 5 | Hôm nay và Cài đặt bổ sung (cấp muốn đạt, ngày học, giới hạn ôn, tương phản cao, giảm chuyển động), sổ tay câu sai, tạm ngưng thẻ | xong, trên web từ 03/12 | `viec-g3-tuan-5.md` |
 | 6 | thẻ từ và tra từ mở rộng (dời từ tuần 3): dạng động từ ngay trên thẻ, sắc thái, lọc theo tiến độ, gợi ý khi gõ sai | xong, trên web từ 03/12 | `viec-g3-tuan-6.md` |
-| 7 | mục tiêu ngày, chuỗi, xu, huy hiệu; nhắc học qua email và web push | chưa soạn | |
+| 7 | mục tiêu ngày chỉnh được, chuỗi không gãy vì ngày nghỉ, đóng băng chuỗi mua bằng xu, 10 huy hiệu, trang Thành tích; nhắc học qua email và web push | đã soạn, **việc kế tiếp** | `viec-g3-tuan-7.md` |
 | 8 | đăng nhập Google, tải dữ liệu, xoá tài khoản, điều khoản và quyền riêng tư; duyệt theo cổng, sổ giấy phép, đo việc học | chưa soạn | |
 | 9 | học offline đầy đủ, Sentry, đo tải, khôi phục sao lưu ra máy mới, rà soát, tự kiểm, báo cáo, mở beta | chưa soạn | |
 
