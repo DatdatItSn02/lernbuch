@@ -190,14 +190,14 @@ Dải 14 ngày: ngày nghỉ (`rest`) có chữ "nghỉ" cho trình đọc màn 
 - [x] **T8. Hôm nay.** 1.8.
 - [x] **T9. Sổ tay và `CauSai`.** 1.9.
 - [x] **T10. Trang thẻ, phiên flashcard, gói tải.** 1.9.
-- [ ] **Đẩy đợt 2.**
+- [x] **Đẩy đợt 2.**
 
 ### Đợt 3: kiểm
 
 - [x] **T11. Test trình duyệt** `tuan5.spec.ts`, tài khoản 20 của mỗi cỡ màn hình (`SO_TAI_KHOAN_HOC` lên 20): (a) Cài đặt bật Tương phản cao và Giảm chuyển động: `html` có `data-contrast="high"`, `data-motion="reduce"`, tải lại vẫn còn; axe ở Cài đặt, Hôm nay, thẻ học đã lật, sáng và tối, **có bật thêm luật `color-contrast-enhanced`**. Luật này báo lỗi thì sửa bằng token trong khối tương phản cao (chạy lại `palette_check.py`); hai lần không xong thì loại đúng phần tử đó khỏi phép kiểm và ghi mục 5. (b) Tạm ngưng thẻ đầu phiên: thẻ kế hiện ra, Sổ tay mục Tạm ngưng có thẻ đó, bấm Học lại thì hết. (c) Làm sai một câu bài tập: Sổ tay mục Câu sai có câu đó kèm câu trả lời và đáp án; bấm Đã hiểu thì hết; Hôm nay có rồi mất dòng câu sai. (d) Chọn giới hạn 50 và bỏ một ngày học: tải lại vẫn giữ.
 - [x] **T12. Tài liệu.**
-- [ ] **Đẩy đợt 3**, thông điệp có `[anh]`. CI xanh rồi chạy bộ dò Impeccable và `nightly` như tuần 4.
-- [ ] **T13. Diễn tập:** `gh workflow run dien-tap.yml --ref work/g3-tuan5`. Đọc báo cáo: hai cột được thêm, thời gian migration, không bảng nào đổi số dòng, các trang trả 200.
+- [x] **Đẩy đợt 3**, thông điệp có `[anh]`. CI xanh rồi chạy bộ dò Impeccable và `nightly` như tuần 4. (03/12: CI xanh 19/19 + 10/10; Impeccable 171 trang, 0 lỗi; nightly đạt.)
+- [x] **T13. Diễn tập:** `gh workflow run dien-tap.yml --ref work/g3-tuan5`. Đọc báo cáo: hai cột được thêm, thời gian migration, không bảng nào đổi số dòng, các trang trả 200. (03/12: migration 35 ms; chỉ `migrations` 22 → 23; 6 trang đều 200.)
 
 ## 3. Tự kiểm tuần 5 và file test
 

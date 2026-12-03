@@ -117,7 +117,7 @@ Khi nào bán thật thì cần lên gói trả tiền của alwaysdata (gói Fr
 - **Bản dịch máy (tuần 3 xong code, chờ bạn đồng ý đưa lên web thật):** Claude chạy thử trước, báo số chuỗi và số lượt gọi AI, bạn đồng ý rồi mới dịch. Dịch hết cần khoảng 190 lượt gọi Gemini. Lệnh chỉ dùng nửa hạn mức ngày (100 lượt) nên mất 2 ngày; muốn xong trong một ngày thì vào **Cài đặt AI** nâng "Lượt mỗi ngày" lên 500 trước khi chạy. Dịch xong, đọc và sửa ở `/admin` → **Nội dung → Bản dịch**; bấm "Duyệt" thì dòng "Machine translation, not yet reviewed" biến mất khỏi chỗ đó.
 - **Ai duyệt:** bạn, một giáo viên, hay để nhãn "chưa duyệt" tới khi có người. Chưa cần trả lời ngay.
 - **Lịch ôn FSRS (tuần 4): đã bật trên web thật 03/12 lúc 06:30**, sau khi diễn tập đạt (48 thẻ của 4 người, mức và hạn ôn không đổi). Xem ở `/admin` → Hệ thống → Cài đặt học. Muốn về 6 mức: nhắn Claude, hoặc Actions → `chuyen-fsrs` → `tat`.
-- **Tuần 5 (đã soạn 03/12):** không cần gì từ bạn trước khi Opus làm. Bản này thêm 2 cột vào database nên Claude sẽ chạy diễn tập rồi mới hỏi bạn đưa lên web thật.
+- **Tuần 5 (xong 03/12, chờ bạn đồng ý đưa lên web thật):** diễn tập đạt (thêm 2 cột, migration 35 ms, không mất dòng nào). Lên web thật rồi thử ở **Cài đặt**: Tương phản cao, Giảm chuyển động, ngày học, giới hạn ôn, cấp muốn đạt; ở **Sổ tay**: mục Câu sai và Tạm ngưng.
 
 ## Nhắc thêm
 

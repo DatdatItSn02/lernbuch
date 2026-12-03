@@ -9,7 +9,7 @@ Cập nhật 03/12/2026 (sau tuần 4). Bản đầy đủ cho người dùng đ
 | 3 | bản dịch máy tiếng Anh cho phần chỉ có tiếng Việt, trang duyệt bản dịch | xong, trên web từ 03/12; dịch máy đang chạy dần (hạn mức Gemini) | `viec-g3-tuan-3.md` |
 | việc lẻ | diễn tập trên bản sao database (thay site staging) | xong, trên web từ 03/12 | `viec-dien-tap.md` |
 | 4 | FSRS-6 thay 6 mức: công tắc, lệnh chuyển tiến độ, diễn tập trên bản sao | xong, trên web từ 03/12; FSRS bật từ 03/12 06:30 | `viec-g3-tuan-4.md` |
-| 5 | Hôm nay và Cài đặt bổ sung (cấp muốn đạt, ngày học, giới hạn ôn, tương phản cao, giảm chuyển động), sổ tay câu sai, tạm ngưng thẻ | đã soạn, **việc kế tiếp** | `viec-g3-tuan-5.md` |
+| 5 | Hôm nay và Cài đặt bổ sung (cấp muốn đạt, ngày học, giới hạn ôn, tương phản cao, giảm chuyển động), sổ tay câu sai, tạm ngưng thẻ | xong trên nhánh `work/g3-tuan5` 03/12, diễn tập đạt, chờ đưa lên main | `viec-g3-tuan-5.md` |
 | 6 | thẻ từ và tra từ mở rộng (dời từ tuần 3) | chưa soạn | |
 | 7 | mục tiêu ngày, chuỗi, xu, huy hiệu; nhắc học qua email và web push | chưa soạn | |
 | 8 | đăng nhập Google, tải dữ liệu, xoá tài khoản, điều khoản và quyền riêng tư; duyệt theo cổng, sổ giấy phép, đo việc học | chưa soạn | |
