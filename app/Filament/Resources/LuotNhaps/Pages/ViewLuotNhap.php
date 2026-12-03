@@ -110,7 +110,8 @@ class ViewLuotNhap extends ViewRecord
                     Checkbox::make('chi_du_kien')->label('Nguồn chưa rõ quyền: chỉ lấy dữ kiện, không chép nguyên văn')->accepted()
                         ->visible(fn () => $this->quyen() === 'unknown'),
                 ])
-                ->modalSubmitAction(fn (Action $a) => $this->quyen() === 'forbidden' ? false : $a)
+                // Filament đưa tham số theo tên: phải là $action
+                ->modalSubmitAction(fn (Action $action) => $this->quyen() === 'forbidden' ? false : $action)
                 ->modalSubmitActionLabel('Duyệt ngay')
                 ->action(fn (array $data) => $this->lam(fn () => LuotNhap::duyet($this->luot(), $this->nhanVien(), array_map(fn ($v) => $v === true, $data)), 'Đã duyệt')),
 

@@ -83,7 +83,11 @@ it('trang xem: nút Duyệt có ba ô bắt buộc; thiếu ô thì báo lỗi; 
 
     $cam = luotMau(fn ($d) => [$d->source->code = 'nguon-cam', $d->source->license = 'forbidden'], $this->nv);
     Livewire::test(ViewLuotNhap::class, ['record' => $cam->id])
-        ->assertActionExists('duyet', fn (Action $a) => str_contains((string) $a->getModalDescription(), 'không được phép dùng'));
+        ->assertActionExists('duyet', fn (Action $a) => str_contains((string) $a->getModalDescription(), 'không được phép dùng') && $a->getModalSubmitAction() === null);
+    // Nguồn được phép: hộp thoại có nút "Duyệt ngay"
+    $mo2 = luotMau(fn ($d) => $d->source->code = 'nguon-duoc', $this->nv);
+    Livewire::test(ViewLuotNhap::class, ['record' => $mo2->id])
+        ->assertActionExists('duyet', fn (Action $a) => $a->getModalSubmitAction()?->getLabel() === 'Duyệt ngay');
 });
 
 it('sổ giấy phép: đếm thẻ, bài, ví dụ theo nguồn; CSV có BOM, đủ cột, ô có dấu phẩy được bọc nháy', function () {
