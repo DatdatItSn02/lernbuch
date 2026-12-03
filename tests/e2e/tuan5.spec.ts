@@ -77,24 +77,30 @@ test('trợ năng, lịch học, tạm ngưng, sổ tay câu sai', async ({ page
     await expect(page.getByText('Chưa có thẻ nào tạm ngưng.')).toBeVisible();
 
     // (c) Làm sai một câu bài tập: sổ tay câu sai có câu đó; Hôm nay có dòng câu sai; Đã hiểu thì hết
-    await page.goto('/app/bai-tap/lam?bo=dx-g1-1A&n=1&thu-tu=1');
+    // Phiên có ít nhất 3 câu (BaiTap::N_TOI_THIEU): câu 1 sai, câu 2 và 3 đúng; câu 1 quay lại thì trả lời đúng
+    await page.goto('/app/bai-tap/lam?bo=dx-g1-1A&n=3&thu-tu=1');
     const o = page.getByRole('textbox', { name: 'Câu trả lời' });
+    const bao = page.locator('main [role="status"]');
+    await expect(page.getByText('Hier ist ____ Lehrer.')).toBeVisible();
     await o.fill('die');
     await o.press('Enter');
-    const bao = page.locator('main [role="status"]');
     await expect(bao).toContainText('Chưa đúng');
     await page.keyboard.press('Enter');
-    await page.waitForTimeout(1000);
-    await chupDu(page, info, 'tuan5-sau-cau-sai');
-    // Câu sai có thể quay lại để luyện (tuỳ số câu của phiên): gặp lại thì trả lời đúng
-    const tongKet = page.getByRole('heading', { level: 1, name: /Đúng ngay lần đầu/ });
-    await expect(tongKet.or(page.getByText('Ôn lại'))).toBeVisible();
-    if (!(await tongKet.isVisible())) {
-        await o.fill('der');
-        await o.press('Enter');
-        await page.keyboard.press('Enter');
-    }
-    await expect(tongKet).toHaveText(/Đúng ngay lần đầu 0\/1 câu/);
+    await expect(page.getByText('Das Frau heißt Anna.')).toBeVisible();
+    await o.fill('Die Frau heißt Anna.');
+    await o.press('Enter');
+    await expect(bao).toContainText('Đúng');
+    await page.keyboard.press('Enter');
+    const cacTu = page.getByRole('group', { name: 'Các từ' });
+    for (const tu of ['Das Kind', 'spielt', 'im Garten']) await cacTu.getByRole('button', { name: `Thêm “${tu}” vào câu` }).click();
+    await page.getByRole('button', { name: /^Kiểm tra/ }).click();
+    await expect(bao).toContainText('Đúng');
+    await page.keyboard.press('Enter');
+    await expect(page.getByText('Ôn lại')).toBeVisible();
+    await o.fill('der');
+    await o.press('Enter');
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Đúng ngay lần đầu 2/3 câu.');
 
     await page.goto('/app/hom-nay');
     await expect(page.getByRole('link', { name: '1 câu sai cần ôn' })).toBeVisible();
