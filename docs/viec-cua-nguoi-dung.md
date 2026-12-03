@@ -1,6 +1,6 @@
 # Việc của bạn, từ G2 tuần 3 đến nay
 
-Viết 30/11/2026, cập nhật 03/12 (sau G3 tuần 3). Đây là những việc chỉ bạn làm được (đặt khoá, bấm trên tài khoản của bạn, đọc và quyết định). Web thật đang chạy bình thường; không việc nào dưới đây làm web hỏng nếu để chậm. Claude không bao giờ cần biết giá trị khoá hay mật khẩu: đừng dán chúng vào khung chat.
+Viết 30/11/2026, cập nhật 04/12 (soạn G3 tuần 8). Đây là những việc chỉ bạn làm được (đặt khoá, bấm trên tài khoản của bạn, đọc và quyết định). Web thật đang chạy bình thường; không việc nào dưới đây làm web hỏng nếu để chậm. Claude không bao giờ cần biết giá trị khoá hay mật khẩu: đừng dán chúng vào khung chat.
 
 ## Tóm tắt
 
@@ -18,6 +18,8 @@ Viết 30/11/2026, cập nhật 03/12 (sau G3 tuần 3). Đây là những việ
 | 10 | Bật lại đăng nhập khi muốn (nút ở trang quản trị) | G3 tuần 2 | không còn sửa `XEM_THU` rồi deploy | **làm được từ 03/12** |
 | 11 | Đồng ý điền 219 tên tiếng Anh của bài ngữ pháp (`dien-goi`, chế độ ghi) | G3 tuần 2 | người dùng tiếng Anh thấy tên bài bằng tiếng Anh | **xong 03/12** (219 tên); sửa từng tên ở Ngữ pháp |
 | 12 | Chọn người duyệt nội dung và bản dịch | G3 tuần 3, 8 | nhãn "chưa duyệt" được gỡ dần | trước tuần 8 |
+| 13 | Tạo mã đăng nhập Google, đặt hai secret | G3 tuần 8 | nút "Tiếp tục với Google" ở trang đăng nhập, đăng ký | làm được ngay; nút chỉ hiện sau khi tuần 8 lên web |
+| 14 | Đọc trang Điều khoản và Quyền riêng tư | G3 tuần 8 | gỡ dòng "bản nháp" trước khi mở beta | sau khi tuần 8 lên web |
 
 **Vì sao trang quản trị của bạn chỉ có "Bảng điều khiển" (lỗi của Claude, phát hiện 02/12):** tài khoản quản trị của bạn được tạo bằng lệnh của bản đầu tiên, lúc đó lệnh chưa gán vai trò. Từ G1, mọi mục trong trang quản trị hiện theo vai trò, nên tài khoản vào được nhưng không thấy mục nào. Bản sửa đã lên web thật ngày 02/12 và đã gán vai trò "Quản trị cao nhất" cho tài khoản đó: tải lại `/admin` là thấy đủ các mục (Cài đặt AI, Trợ giúp, Nhập nội dung, Kiểm tra chất lượng).
 
@@ -121,6 +123,24 @@ Khi nào bán thật thì cần lên gói trả tiền của alwaysdata (gói Fr
 - **Dịch máy, tới 03/12:** đã lưu thêm 1.267 bản dịch ở lượt chiều 03/12, còn 646 chuỗi chưa dịch. Muốn dịch nốt thì nhắn Claude (mỗi ngày dùng tối đa nửa hạn mức Gemini).
 - **Tuần 6: trên web thật từ 03/12** (bản `cd94e80`, không có migration). Thử Tra từ (gõ sai một từ, lọc Đang học, Đã thuộc), trang chủ đề (ô lọc theo tiến độ), thẻ động từ (dòng ba dạng chính). Ở `/admin` → **Kiểm tra chất lượng** có dòng mới "Động từ chưa có dạng" (ước chừng 570 thẻ): đây là việc nội dung, sửa dần ở trang sửa thẻ hoặc thêm vào bảng động từ.
 - **Tuần 7: trên web thật từ 04/12** (bản `64cbf5a`; database được sao lưu trước). mục tiêu ngày, chuỗi, đóng băng, huy hiệu, nhắc học; diễn tập đạt (thêm 1 cột, migration 29 ms). Sau khi lên web, bạn bật thử nhắc học trên điện thoại của mình (Cài đặt → Nhắc học; iPhone cần thêm Lernbuch vào Màn hình chính trước); trần số thư mỗi ngày và công tắc chung ở `/admin` → Cài đặt học → Nhắc học. Lưu ý: khi web còn ở chế độ xem thử (khách dùng chung), khách không bật được nhắc học, không nhận huy hiệu.
+
+## 13. Mã đăng nhập Google (cho G3 tuần 8)
+
+Chưa làm thì web vẫn chạy, chỉ không có nút Google. Không dán Client ID hay Client secret vào khung chat.
+
+1. Mở https://console.cloud.google.com, đăng nhập tài khoản Google bạn muốn đứng tên. Chọn hoặc tạo một project (vd `lernbuch`).
+2. Vào **APIs & Services → OAuth consent screen** (trang mới có thể tên **Google Auth Platform → Branding**). Chọn đối tượng **External**. Điền tên app `Lernbuch`, email hỗ trợ, email liên hệ của nhà phát triển. Trang chủ `https://lernbuch.alwaysdata.net`; điều khoản `https://lernbuch.alwaysdata.net/dieu-khoan`; quyền riêng tư `https://lernbuch.alwaysdata.net/quyen-rieng-tu` (hai trang này có sau khi tuần 8 lên web).
+3. Phạm vi (scopes) chỉ cần ba cái mặc định: `openid`, `email`, `profile`. Ba cái này không cần Google duyệt app.
+4. Ở mục **Audience** (hoặc cuối trang consent screen) bấm **Publish app** để chuyển từ "Testing" sang "In production". Để "Testing" thì chỉ những email bạn thêm vào danh sách thử mới đăng nhập được.
+5. Vào **Credentials → Create credentials → OAuth client ID** (trang mới: **Clients → Create client**). Loại **Web application**, tên tuỳ ý. Ở **Authorized redirect URIs** thêm đúng dòng: `https://lernbuch.alwaysdata.net/dang-nhap/google/ve`. Bấm **Create**.
+6. Chép **Client ID** và **Client secret** (chỉ chép, không gửi ai).
+7. GitHub → repo `lernbuch` → **Settings → Secrets and variables → Actions → New repository secret**: `GOOGLE_CLIENT_ID` (Client ID), rồi `GOOGLE_CLIENT_SECRET` (Client secret).
+8. Deploy lại (Actions → ci → Run workflow, nhánh `main`, hoặc nhắn Claude "deploy lại"). Nút Google chỉ hiện khi đăng nhập của website đang bật (mục 10).
+9. Thử: mở `/dang-nhap` trên điện thoại, bấm "Tiếp tục với Google", chọn tài khoản. Nhân viên (tài khoản quản trị) không đăng nhập bằng Google được: đó là cố ý.
+
+## 14. Điều khoản và Quyền riêng tư (sau tuần 8)
+
+Claude viết bản nháp hai tiếng, chưa có luật sư đọc. Đọc `/dieu-khoan` và `/quyen-rieng-tu`, nhắn Claude chỗ cần sửa. Khi bạn thấy ổn, Claude tắt dòng "Bản nháp" (`config/phap_ly.php`). Đổi nội dung quan trọng thì đổi số phiên bản: mọi người được hỏi đồng ý lại một lần.
 
 ## Nhắc thêm
 
