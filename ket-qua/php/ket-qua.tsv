@@ -477,6 +477,10 @@ dat	pest	-	tests/Feature/BaiTapPhienNganTest.php	danh sách: bài chưa có tên
 dat	pest	-	tests/Feature/BaiTapPhienNganTest.php	phiên n = cỡ phiên: không lặp câu, câu đang sai trước rồi câu chưa làm
 dat	pest	-	tests/Feature/BaiTapPhienNganTest.php	bộ chỉ cho người học qua tiếng Việt: ẩn ở danh sách, phiên, Luyện nhanh khi giao diện tiếng Anh; kết quả cũ không bị xoá
 dat	pest	-	tests/Feature/BaiTapPhienNganTest.php	empty_chapters: chương có bài chính đang xuất bản mà chưa có bộ bài nào
+dat	pest	-	tests/Feature/BaiTapTaiTest.php	bộ hơn 60 câu trả đủ, đúng thứ tự trong bộ, cùng khoá như phiên
+dat	pest	-	tests/Feature/BaiTapTaiTest.php	bộ quá 60 câu vẫn đủ: thêm câu cho tới 75
+dat	pest	-	tests/Feature/BaiTapTaiTest.php	slug lạ, bộ nháp: 404; slug sai dạng: 404
+dat	pest	-	tests/Feature/BaiTapTaiTest.php	khách xem thử dùng được
 dat	pest	-	tests/Feature/BanDichApiTest.php	giao diện tiếng Việt: bài, phiên, danh sách bộ, thẻ giống hệt dù database có bản dịch; không có khoá mt, vi; translation null
 dat	pest	-	tests/Feature/BanDichApiTest.php	bài ngữ pháp tiếng Anh: khối có bản dịch được thay, cờ mt và vi đúng, bản đã duyệt không có mt; chỉ một truy vấn bản dịch
 dat	pest	-	tests/Feature/BanDichApiTest.php	?goc=1 trả nguyên bản gốc; sửa chuỗi gốc thì về tiếng Việt kèm cờ vi
@@ -1059,9 +1063,9 @@ dat	pest	-	tests/Feature/SaoLuuLenhTest.php	đang có 9 bản thì sau khi chạ
 dat	pest	-	tests/Feature/SaoLuuLenhTest.php	kết nối sqlite: bỏ qua, mã 0, không gọi gì
 dat	pest	-	tests/Feature/SaoLuuLenhTest.php	--ra: ghi đúng file đó, không đụng các bản đang giữ dù đã đủ 7 bản
 dat	pest	-	tests/Feature/SaoLuuLenhTest.php	--ra sai đuôi: mã 1, không gọi công cụ; --ra mà công cụ hỏng thì không để lại file
-hong	pest	-	tests/Feature/SoLoiQuanTriTest.php	danh sách mặc định chỉ lỗi chưa xử lý; lọc nguồn; xem có ngăn xếp; số trên menu
-hong	pest	-	tests/Feature/SoLoiQuanTriTest.php	đã xử lý, mở lại, hàng loạt: đổi đúng cột, có nhật ký
-dat	pest	-	tests/Feature/SoLoiQuanTriTest.php	thiếu settings.manage thì 403
+dat	pest	-	tests/Feature/SoLoiQuanTriTest.php	danh sách mặc định chỉ lỗi chưa xử lý; lọc nguồn; xem có ngăn xếp; số trên menu
+dat	pest	-	tests/Feature/SoLoiQuanTriTest.php	đã xử lý, mở lại, hàng loạt: đổi đúng cột, có nhật ký
+dat	pest	-	tests/Feature/SoLoiQuanTriTest.php	thiếu settings.manage thì 403 (cả admin)
 dat	pest	-	tests/Feature/SoLoiTest.php	lỗi máy chủ: một dòng đúng nguồn, lớp, vị trí, bối cảnh; lần hai đếm thêm; email bị che
 dat	pest	-	tests/Feature/SoLoiTest.php	ngăn xếp không có đối số của hàm
 dat	pest	-	tests/Feature/SoLoiTest.php	lỗi đã xử lý mà gặp lại thì mở lại và báo lại
@@ -1075,8 +1079,8 @@ dat	pest	-	tests/Feature/SoLoiTest.php	app báo lỗi sai dạng: 422 with data 
 dat	pest	-	tests/Feature/SoLoiTest.php	app báo lỗi sai dạng: 422 with data set "dataset "message dài""
 dat	pest	-	tests/Feature/SoLoiTest.php	app báo lỗi sai dạng: 422 with data set "dataset "path ngoài app""
 dat	pest	-	tests/Feature/SoLoiTest.php	app báo lỗi sai dạng: 422 with data set "dataset "path có truy vấn""
-hong	pest	-	tests/Feature/SoLoiTest.php	app báo lỗi: khách xem thử gửi được, chưa đăng nhập 401, lần 11 trong phút 429
-hong	pest	-	tests/Feature/SoLoiTest.php	app:so-loi: thư tới nhân viên có quyền, đặt notified_at, chạy lại không gửi; xoá dòng quá 90 ngày; --thu không đổi gì
+dat	pest	-	tests/Feature/SoLoiTest.php	app báo lỗi: khách xem thử gửi được, chưa đăng nhập 401, lần 11 trong phút 429
+dat	pest	-	tests/Feature/SoLoiTest.php	app:so-loi: thư tới nhân viên có quyền, đặt notified_at, chạy lại không gửi; xoá dòng quá 90 ngày; --thu không đổi gì
 dat	pest	-	tests/Feature/SoLoiTest.php	thư chỉ liệt kê 10 lỗi nhiều lần nhất
 dat	pest	-	tests/Feature/SoLoiTest.php	lịch có so-loi
 dat	pest	-	tests/Feature/SoTayApiTest.php	đánh dấu sao rồi ghi chú: lưu theo tài khoản, thẻ từ và danh sách thẻ đều thấy
