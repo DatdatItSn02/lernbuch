@@ -208,26 +208,26 @@ Nhãn quản trị (chỉ tiếng Việt): ba ô duyệt: "Ngôn ngữ: tiếng 
 
 ### Đợt 1: pháp lý, đồng ý, Google
 
-- [ ] 1.2: cấu hình, `env-production.py`, `ci.yml`, test của script.
-- [ ] Ba model; `DongY`; trang `/dieu-khoan`, `/quyen-rieng-tu` hai tiếng; link ở chân trang; ô đồng ý khi đăng ký; khoá `legal`, `has_password`, `google` ở `GET /toi`; `PUT toi/dong-y-dieu-khoan`.
-- [ ] `DangNhapGoogle`, `GoogleController`, nút, chữ; lời báo `cho_xoa` (chuẩn bị cho đợt 2).
+- [x] 1.2: cấu hình, `env-production.py`, `ci.yml`, test của script.
+- [x] Ba model; `DongY`; trang `/dieu-khoan`, `/quyen-rieng-tu` hai tiếng; link ở chân trang; ô đồng ý khi đăng ký; khoá `legal`, `has_password`, `google` ở `GET /toi`; `PUT toi/dong-y-dieu-khoan`.
+- [x] `DangNhapGoogle`, `GoogleController`, nút, chữ; lời báo `cho_xoa` (chuẩn bị cho đợt 2).
 
 ### Đợt 2: tải, xoá
 
-- [ ] `XuatDuLieu`, `GET toi/du-lieu`.
-- [ ] `XoaTaiKhoan` (`yeuCau`, `huy`, `xoaThat`), `POST toi/xoa-tai-khoan`, thư, trang huỷ, lệnh và lịch, nhãn "Chờ xoá" ở quản trị.
+- [x] `XuatDuLieu`, `GET toi/du-lieu`.
+- [x] `XoaTaiKhoan` (`yeuCau`, `huy`, `xoaThat`), `POST toi/xoa-tai-khoan`, thư, trang huỷ, lệnh và lịch, nhãn "Chờ xoá" ở quản trị.
 
 ### Đợt 3: quản trị nội dung, đo
 
-- [ ] Cổng duyệt, sửa test cũ của `duyet`.
-- [ ] Sổ giấy phép (cột, lọc, CSV), mục Kiểm tra chất lượng.
-- [ ] `DoViecHoc`, trang, lệnh.
+- [x] Cổng duyệt, sửa test cũ của `duyet`.
+- [x] Sổ giấy phép (cột, lọc, CSV), mục Kiểm tra chất lượng.
+- [x] `DoViecHoc`, trang, lệnh.
 
 ### Đợt 4: app, kiểm
 
-- [ ] App 1.9 và chữ 1.10.
-- [ ] Seeder: tài khoản 23 (tải, xoá; có mật khẩu), 24 (chưa đồng ý phiên bản hiện tại); thêm consents phiên bản hiện tại cho 1 đến 23 để các spec cũ không gặp dải đồng ý. `tuan8.spec.ts`: T17 (mục 3 dòng 14).
-- [ ] Chạy hết test, Impeccable, CI; `huong-dan-lam-viec.md` bảng "Có thêm từ tuần 8"; ghi chú mục 5. Không có migration: diễn tập không bắt buộc, nhưng vẫn chạy `dien-tap` một lần vì đổi đăng ký và đăng nhập.
+- [x] App 1.9 và chữ 1.10.
+- [x] Seeder: tài khoản 23 (tải, xoá; có mật khẩu), 24 (chưa đồng ý phiên bản hiện tại); thêm consents phiên bản hiện tại cho 1 đến 23 để các spec cũ không gặp dải đồng ý. `tuan8.spec.ts`: T17 (mục 3 dòng 14).
+- [x] Chạy hết test, Impeccable, CI; `huong-dan-lam-viec.md` bảng "Có thêm từ tuần 8"; ghi chú mục 5. Không có migration: diễn tập không bắt buộc, nhưng vẫn chạy `dien-tap` một lần vì đổi đăng ký và đăng nhập.
 
 ## 3. Tự kiểm tuần 8 và file test
 
@@ -257,4 +257,9 @@ Nhãn quản trị (chỉ tiếng Việt): ba ô duyệt: "Ngôn ngữ: tiếng 
 
 ## 5. Ghi chú
 
-(Opus ghi ở đây những chỗ làm khác file này và lý do.)
+- **Quyền của nguồn lúc duyệt (1.7):** nguồn trong file chưa có trong Sổ giấy phép thì lượt nhập chưa có `source_id` (nguồn mới chỉ được tạo ở bước Nhập). Khi đó quyền lấy từ `source.license` trong file (`LuotNhap::quyenNguon`); nguồn đã có thì theo Sổ giấy phép.
+- **Nhật ký của người học (1.6):** `NhatKy::ghi` chỉ ghi việc của nhân viên, nên `tai_khoan.xin_xoa`, `tai_khoan.huy_xoa` (người làm là chính người học) và `tai_khoan.da_xoa` (lệnh, người làm NULL) ghi thẳng vào `audit_logs` trong `XoaTaiKhoan`.
+- **Đồng ý từ dải ở Hôm nay** ghi `source = 'app'`; seeder ghi `'admin'` cho tài khoản thử.
+- **Trang Đo việc học** đặt ở nhóm "Người dùng" (quyền `users.view`), không ở "Hệ thống".
+- **`datLaiAi` của seeder** chỉ xoá đồng ý AI (`ai_processing`), không xoá đồng ý điều khoản; test seeder sửa theo.
+- **Lệnh xoá thật bị lỗi giữa chừng** trả mã thoát 1 (lịch vẫn chạy lại hôm sau).

@@ -46,7 +46,13 @@ test('nhập file mẫu: chạy thử, duyệt, nhập nháp, audio, hoàn tác;
     await expect(page.getByText('Số mục theo loại')).toBeVisible();
     await expect(page.getByText('der Apfel').first()).toBeVisible();
 
-    await bam(page, 'Duyệt', 'Duyệt ngay');
+    // Cổng duyệt (G3 tuần 8): đánh dấu ba mục kiểm trong hộp thoại rồi mới duyệt
+    await page.getByRole('button', { name: 'Duyệt', exact: true }).click();
+    for (const muc of [/^Ngôn ngữ:/, /^Sư phạm:/, /^Giấy phép:/]) await page.getByRole('checkbox', { name: muc }).check();
+    const nutDuyet = page.getByRole('button', { name: 'Duyệt ngay', exact: true });
+    await nutDuyet.click();
+    await expect(nutDuyet).toBeHidden();
+    await page.waitForLoadState('networkidle');
     await expect(page.getByText('Đã duyệt').first()).toBeVisible();
     await bam(page, 'Nhập', 'Nhập nháp');
     await expect(page.getByText('Đã nhập (nháp)').first()).toBeVisible();

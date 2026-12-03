@@ -2,8 +2,10 @@
 
 namespace App\Support\QuanTri;
 
+use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use stdClass;
 
 /**
  * Sổ giấy phép (G3 tuần 8): mỗi nguồn nội dung kèm giấy phép, quyền dùng để bán và số mục đang dùng nguồn đó.
@@ -13,7 +15,7 @@ final class SoGiayPhep
 {
     public const COT = ['code', 'name', 'license', 'commercial_use', 'attribution', 'url', 'so_the', 'so_bai', 'so_vi_du'];
 
-    /** Ba truy vấn con đếm mục theo nguồn, dùng ở bảng của trang Nguồn và ở CSV. @return array<string, \Illuminate\Database\Query\Builder> */
+    /** Ba truy vấn con đếm mục theo nguồn, dùng ở bảng của trang Nguồn và ở CSV. @return array<string, Builder> */
     public static function demCon(): array
     {
         return [
@@ -23,7 +25,7 @@ final class SoGiayPhep
         ];
     }
 
-    /** @return Collection<int, object> */
+    /** @return Collection<int, stdClass> */
     public static function dong(): Collection
     {
         return DB::table('content_sources')->whereNull('deleted_at')->orderBy('code')

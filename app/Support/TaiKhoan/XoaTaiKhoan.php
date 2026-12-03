@@ -5,6 +5,7 @@ namespace App\Support\TaiKhoan;
 use App\Models\DataRequest;
 use App\Models\User;
 use App\Notifications\XoaTaiKhoanDaNhan;
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
@@ -66,7 +67,8 @@ final class XoaTaiKhoan
 
     public static function duongHuy(User $user, int $han): string
     {
-        return URL::temporarySignedRoute('tai-khoan.huy-xoa', $han, ['user' => $user->id]);
+        // Truyền mốc dạng thời điểm: số nguyên sẽ bị hiểu là số giây tính từ bây giờ
+        return URL::temporarySignedRoute('tai-khoan.huy-xoa', CarbonImmutable::createFromTimestamp($han), ['user' => $user->id]);
     }
 
     /** Còn yêu cầu xoá đang chờ cho người này không. */

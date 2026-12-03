@@ -6,10 +6,10 @@ use App\Support\Ai\DanhSachThu;
 use App\Support\Ai\DongYAi;
 use App\Support\Ai\TrangThaiAi;
 use App\Support\HoTro\LienHe;
-use Database\Seeders\NguoiHocThuSeeder;
-use Database\Seeders\NoiDungThuSeeder;
 use App\Support\TaiKhoan\DongY;
 use App\Support\TaiKhoan\XoaTaiKhoan;
+use Database\Seeders\NguoiHocThuSeeder;
+use Database\Seeders\NoiDungThuSeeder;
 use Illuminate\Support\Facades\DB;
 
 // Tài khoản người học thử cho test trình duyệt: một tài khoản chung, và tài khoản riêng cho test có chấm thẻ.

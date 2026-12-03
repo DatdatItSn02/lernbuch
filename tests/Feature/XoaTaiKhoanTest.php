@@ -6,6 +6,7 @@ use App\Notifications\XoaTaiKhoanDaNhan;
 use App\Support\TaiKhoan\XoaTaiKhoan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Testing\TestResponse;
 
 // G3 tuần 8, mục tự kiểm 6, 7, 8: xin xoá, giữ lại bằng đường dẫn trong thư, xoá hẳn sau 7 ngày.
 
@@ -14,7 +15,7 @@ beforeEach(function () {
     Notification::fake();
 });
 
-function xinXoa(User $u, array $gui = []): Illuminate\Testing\TestResponse
+function xinXoa(User $u, array $gui = []): TestResponse
 {
     return test()->actingAs($u)->postJson('/api/v1/toi/xoa-tai-khoan', array_merge(['email' => $u->email, 'password' => 'password'], $gui));
 }

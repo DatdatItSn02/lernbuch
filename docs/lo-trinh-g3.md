@@ -12,7 +12,7 @@ Cập nhật 04/12/2026 (sau tuần 7). Bản đầy đủ cho người dùng đ
 | 5 | Hôm nay và Cài đặt bổ sung (cấp muốn đạt, ngày học, giới hạn ôn, tương phản cao, giảm chuyển động), sổ tay câu sai, tạm ngưng thẻ | xong, trên web từ 03/12 | `viec-g3-tuan-5.md` |
 | 6 | thẻ từ và tra từ mở rộng (dời từ tuần 3): dạng động từ ngay trên thẻ, sắc thái, lọc theo tiến độ, gợi ý khi gõ sai | xong, trên web từ 03/12 | `viec-g3-tuan-6.md` |
 | 7 | mục tiêu ngày chỉnh được, chuỗi không gãy vì ngày nghỉ, đóng băng chuỗi mua bằng xu, 10 huy hiệu, trang Thành tích; nhắc học qua email và web push | xong, trên web từ 04/12 | `viec-g3-tuan-7.md` |
-| 8 | đăng nhập Google, tải dữ liệu, xoá tài khoản, điều khoản và quyền riêng tư; duyệt theo cổng, sổ giấy phép, đo việc học | đã soạn, **việc kế tiếp** | `viec-g3-tuan-8.md` |
+| 8 | đăng nhập Google, tải dữ liệu, xoá tài khoản, điều khoản và quyền riêng tư; duyệt theo cổng, sổ giấy phép, đo việc học | code xong trên `work/g3-tuan8`, chờ đưa lên web | `viec-g3-tuan-8.md` |
 | 9 | học offline đầy đủ, Sentry, đo tải, khôi phục sao lưu ra máy mới, rà soát, tự kiểm, báo cáo, mở beta | chưa soạn | |
 
 Đổi so với bảng cũ (29/11): staging thành diễn tập (02/12, gói Free không thêm được địa chỉ web); tuần 3 tách đôi, phần thẻ từ và tra từ thành tuần 6, nên G3 có 9 tuần việc thay vì 8 (03/12). Tuần 4 không có migration: hai cột `stability`, `difficulty` có từ G0.

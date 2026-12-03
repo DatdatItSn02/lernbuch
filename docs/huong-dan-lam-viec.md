@@ -248,6 +248,20 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Web push | `App\Support\Push\Vapid` (ký JWT), `KhoaPush` (khoá tự sinh), `GuiPush` (push rỗng, chỉ host trong `config/push.php`) | Push không mang nội dung: `sw.js` hỏi `nhac-hoc/noi-dung` rồi luôn hiện thông báo |
 | App | `dailyGoal` ở `store.tsx`, `NhacHocPhan` ở `CaiDat.tsx`, `lib/nhacHoc.ts` | Test: `Tuan7.test.tsx`, `lib/nhacHoc.test.ts`, `tests/js/swPush.test.ts`, `tests/e2e/tuan7.spec.ts` (tài khoản 22); push giả ở `resources/js/test/pushGia.ts` |
 
+**Có thêm từ tuần 8 của G3** (đăng nhập Google, tải và xoá dữ liệu, điều khoản, cổng duyệt, sổ giấy phép, đo việc học)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Đăng nhập Google | `App\Support\TaiKhoan\DangNhapGoogle` (`bat`, `xuLy`), `GoogleController`, `<x-nut-google />` | OAuth viết tay bằng `Http`; tắt khi thiếu `services.google.*` hoặc đang xem thử; nhân viên không vào bằng Google. Test: `Http::fake` hai địa chỉ `oauth2.googleapis.com`, `openidconnect.googleapis.com` |
+| Đồng ý điều khoản | `DongY` (`ghi`, `daDongY`, `canHoi`), `config/phap_ly.php` (`phien_ban`, `hoi`, `nhap`) | Khoá `legal` của `GET /toi` chỉ khi cần; `phpunit.xml` tắt (`PHAP_LY_HOI=false`), test tự bật. Đăng ký phải có `dong_y` |
+| Trang pháp lý | `PhapLyController`, `resources/views/phap-ly/{vi,en}/*.blade.php` | Viết thẳng từng tiếng, không qua `__()` |
+| Tải dữ liệu | `XuatDuLieu` (`BANG`, `viet`, `tai`), `GET toi/du-lieu` (3 lần mỗi giờ) | Đọc theo lô `lazy`; bỏ `user_id`, IP, endpoint push |
+| Xoá tài khoản | `XoaTaiKhoan` (`yeuCau`, `huy`, `xoaToiHan`, `BANG_XOA`, `BANG_GIU`), lệnh `app:xoa-tai-khoan` (03:37), `HuyXoaController`, `XoaTaiKhoanDaNhan` | Trạng thái `pending_deletion`; nhật ký của người học ghi thẳng `audit_logs` (`NhatKy` chỉ ghi nhân viên) |
+| Cổng duyệt | `LuotNhap::duyet($luot, $nguoi, $kiem)`, `KIEM`, `KIEM_DU`, `quyenNguon`, `canChiDuKien` | Test gọi `duyet` luôn truyền `LuotNhap::KIEM_DU`; nguồn mới (chưa có `source_id`) lấy quyền từ `meta.source.license` |
+| Sổ giấy phép | `SoGiayPhep` (`demCon`, `dong`, `csv`), nút `tai_so` ở `ListNguons`; mục `nguon_chua_ro_quyen` của Kiểm tra chất lượng | |
+| Đo việc học | `DoViecHoc` (`tinh`, `nho`), `TrangDoViecHoc` (`users.view`), lệnh `app:do-viec-hoc --json` | Tính bằng PHP; loại email `@lernbuch.invalid`, `@lernbuch.test`, `@example.test` |
+| App | `lib/taiKhoanDuLieu.ts`, `DuLieuPhan` ở `CaiDat.tsx`, `DaiDieuKhoan` ở `HomNay.tsx`; `has_password`, `google`, `legal` trong `Toi` | Test: `Tuan8.test.tsx`, `tests/e2e/tuan8.spec.ts` (tài khoản 23, 24); hàm `dienDuLieuHoc` ở `tests/Pest.php` |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**

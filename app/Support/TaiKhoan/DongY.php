@@ -34,7 +34,7 @@ final class DongY
             'source' => $nguon,
             'ip' => $ipNhiPhan,
             'created_at' => $bay,
-        ], array_values($loai)));
+        ], $loai));
     }
 
     /** Đã đồng ý đủ hai loại ở phiên bản hiện tại (dòng mới nhất của mỗi loại là đồng ý). */

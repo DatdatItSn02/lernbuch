@@ -236,7 +236,8 @@ function luotMau(?Closure $sua = null, ?User $nguoi = null): ContentImport
 /** Duyệt, nhập (hàng đợi sync trong test), và xuất bản nếu $xuatBan. */
 function nhapLuot(ContentImport $luot, User $nguoi, bool $xuatBan = true): ContentImport
 {
-    LuotNhap::duyet($luot, $nguoi, LuotNhap::KIEM_DU);
+    // Cổng duyệt (G3 tuần 8): đủ ba mục; nguồn chưa rõ quyền (file Lernbuch cũ) thì xác nhận chỉ lấy dữ kiện
+    LuotNhap::duyet($luot, $nguoi, [...LuotNhap::KIEM_DU, 'chi_du_kien' => true]);
     LuotNhap::nhap($luot->refresh(), $nguoi);
     expect($luot->refresh()->status)->not->toBe('failed', 'bước nhập hỏng: '.json_encode($luot->errors, JSON_UNESCAPED_UNICODE));
 

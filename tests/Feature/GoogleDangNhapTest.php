@@ -5,6 +5,7 @@ use App\Models\User;
 use App\Support\TaiKhoan\DongY;
 use App\Support\TaiKhoan\XoaTaiKhoan;
 use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\Factory as HttpFactory;
 use Illuminate\Http\Client\Request as YeuCauHttp;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -154,6 +155,8 @@ it('đã liên kết: đăng nhập đúng người, không tạo thêm; gọi l
     Auth::logout();
     $soNguoi = User::query()->count();
 
+    // Http::fake cộng dồn, cái đăng ký trước được dùng trước: thay bộ gọi mới rồi giả lại
+    Http::swap(new HttpFactory);
     giaGoogle(nguoiGoogle(['email' => 'mai.moi@example.com']));
     veTuGoogle($this)->assertRedirect('/app');
 

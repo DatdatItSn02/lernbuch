@@ -47,7 +47,7 @@ it('GET /toi: mã ULID thay cho id số, cài đặt mặc định, khoá học 
         ->assertJsonPath('data.ui_locale', 'vi')
         ->assertJsonPath('data.settings', UserSetting::MAC_DINH)
         ->assertJsonPath('data.course', ['slug' => 'tieng-duc', 'level_min' => 1, 'level_max' => 4, 'goal' => null, 'level' => null, 'target_level' => null]);
-    expect(json_encode($r->json()))->not->toContain('"user_id"')->not->toContain('password');
+    expect(json_encode($r->json()))->not->toContain('"user_id"')->not->toContain('"password"')->not->toContain('$2y$');
     expect(strlen($user->public_id))->toBe(26);
 });
 
