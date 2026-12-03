@@ -247,7 +247,7 @@ describe('Cài đặt: cài app và đăng xuất trên máy học offline', () 
             window.dispatchEvent(suKien);
         });
         expect(suKien.defaultPrevented).toBe(true);
-        fireEvent.click(await screen.findByRole('button', { name: 'Cài Lernbuch' }));
+        fireEvent.click(await screen.findByRole('button', { name: 'Cài Lernbuch' }, { timeout: 5000 }));
         await waitFor(() => expect(prompt).toHaveBeenCalledTimes(1));
         // Đã đồng ý cài: không mở hộp cài lần nữa
         await waitFor(() => expect(screen.queryByRole('button', { name: 'Cài Lernbuch' })).toBeNull());

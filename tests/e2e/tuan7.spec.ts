@@ -36,7 +36,7 @@ test('mục tiêu ngày, nhắc học, thành tích, chuỗi và huy hiệu', as
     await expect(page.getByText('Đã lưu.')).toBeVisible();
     await page.waitForTimeout(800);
     await page.reload();
-    await expect(page.getByRole('group', { name: 'Mục tiêu mỗi ngày' }).getByRole('radio', { name: '10' })).toBeChecked();
+    await expect(page.getByRole('group', { name: 'Mục tiêu mỗi ngày' }).getByRole('radio', { name: '10', exact: true })).toBeChecked();
 
     // (b) Nhắc học: email, 19:30; tải lại vẫn giữ; bấm thông báo trên máy thì có câu trạng thái (test không có service worker)
     const nhac = page.getByRole('region', { name: 'Nhắc học' });
