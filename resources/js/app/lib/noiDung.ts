@@ -22,6 +22,12 @@ export type TheTomTat = {
     /** Địa chỉ file audio Piper của từ, dự phòng khi giọng trình duyệt không đọc được (xem nghe() trong amThanh.ts); null là chưa có. */
     audio: string | null;
     starred: boolean;
+    /** G3 tuần 6, chỉ có khi áp dụng: ba dạng chính của động từ (er, Präteritum, Perfekt) lấy từ bảng động từ. */
+    stems?: { er: string | null; prat: string | null; perf: string };
+    /** Sắc thái: trang trọng hay thân mật. */
+    register?: 'formal' | 'informal';
+    /** Mức thuộc 1–5 của người đang xem (thẻ đã học, không tạm ngưng). */
+    box?: number;
 };
 
 export type DemCap = { level: number; count: number };
@@ -152,6 +158,19 @@ export function docCap(chu: string | null): number[] {
     if (!chu) return [];
     return [...new Set(chu.split(',').map((c) => Number(c.trim())).filter((c) => Number.isInteger(c) && c >= 0 && c <= 6))];
 }
+
+/** Lọc theo tiến độ ở Tra từ và trang chủ đề (G3 tuần 6); tên tham số trên đường dẫn là tien_do. */
+export const TIEN_DO = ['chua-hoc', 'dang-hoc', 'da-thuoc', 'den-han'] as const;
+export type TienDo = (typeof TIEN_DO)[number];
+/** Đọc ?tien_do=: giá trị hợp lệ hoặc '' (tất cả). */
+export const docTienDo = (chu: string | null): TienDo | '' => (TIEN_DO as readonly string[]).includes(chu ?? '') ? (chu as TienDo) : '';
+export const TEN_TIEN_DO: Record<TienDo | '', Khoa> = {
+    '': 'tienDoThe.tatCa',
+    'chua-hoc': 'tienDoThe.chuaHoc',
+    'dang-hoc': 'tienDoThe.dangHoc',
+    'da-thuoc': 'tienDoThe.daThuoc',
+    'den-han': 'tienDoThe.denHan',
+};
 
 /** Ghép tham số truy vấn, bỏ giá trị rỗng. */
 export function truyVan(thamSo: Record<string, string | number | null | undefined>): string {

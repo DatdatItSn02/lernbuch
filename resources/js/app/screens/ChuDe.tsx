@@ -1,14 +1,15 @@
 import { ChevronLeft, ChevronRight, Search } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
-import { coDang, DongDang, TuDuc } from '../components/Article';
+import { coDang, DongDang, tenSacThai, TuDuc } from '../components/Article';
+import { LevelIcon } from '../components/LevelIcon';
 import { Choice } from '../components/Choice';
 import { Kbd } from '../components/Kbd';
 import { LevelBar } from '../components/LevelBar';
 import { Sheet } from '../components/Shell';
 import { TaiVeMay } from '../components/TaiVeMay';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
-import { demThe, docCap, tenCap, tenLoaiTu, trangCuaBo, truyVan, type TheTomTat, type TrangChuDe } from '../lib/noiDung';
+import { demThe, docCap, docTienDo, TEN_TIEN_DO, TIEN_DO, tenCap, tenLoaiTu, trangCuaBo, truyVan, type TheTomTat, type TienDo, type TrangChuDe } from '../lib/noiDung';
 import type { TienDoChuDe } from '../lib/hoc';
 import { ChonCheDo } from '../components/ChonCheDo';
 import { useApi } from '../lib/useApi';
@@ -39,6 +40,7 @@ function TopicPage({ slug }: { slug: string }) {
     const cap = docCap(params.get('cap'));
     const loai = params.get('loai') ?? '';
     const timTrenDuong = params.get('tim') ?? '';
+    const tienDo = docTienDo(params.get('tien_do'));
     const trangHoi = Number(params.get('trang') ?? '1');
     const trangXin = Number.isInteger(trangHoi) && trangHoi >= 1 ? trangHoi : 1;
 
@@ -51,16 +53,18 @@ function TopicPage({ slug }: { slug: string }) {
     const uid = useId();
 
     const { duLieu, dangTai, loi, taiLai } = useApi<TrangChuDe>(
-        `/chu-de/${encodeURIComponent(slug)}${truyVan({ cap: cap.join(','), loai_tu: loai, tim: timTrenDuong.trim(), trang: trangXin > 1 ? trangXin : null })}`,
+        `/chu-de/${encodeURIComponent(slug)}${truyVan({ cap: cap.join(','), loai_tu: loai, tim: timTrenDuong.trim(), tien_do: tienDo, trang: trangXin > 1 ? trangXin : null })}`,
     );
     const dl = duLieu?.data;
     const meta = duLieu?.meta;
     useTitle(dl?.topic.name ?? t('khung.chuDe'));
 
     // Đặt lại bộ lọc trên đường dẫn; đổi lọc thì về trang 1
-    const datLoc = (moi: { cap?: number[]; loai?: string; tim?: string }) =>
+    const datLoc = (moi: { cap?: number[]; loai?: string; tim?: string; tienDo?: TienDo | '' }) =>
         setParams(
-            new URLSearchParams(truyVan({ cap: (moi.cap ?? cap).join(','), loai: moi.loai ?? loai, tim: (moi.tim ?? timTrenDuong).trim() }).slice(1)),
+            new URLSearchParams(
+                truyVan({ cap: (moi.cap ?? cap).join(','), loai: moi.loai ?? loai, tim: (moi.tim ?? timTrenDuong).trim(), tien_do: moi.tienDo ?? tienDo }).slice(1),
+            ),
             { replace: true },
         );
 
@@ -103,14 +107,23 @@ function TopicPage({ slug }: { slug: string }) {
     const bo = dl.topic.collection.code;
     const danhSach = trangCuaBo(bo);
     const rows = dl.cards;
-    const filtered = cap.length > 0 || loai !== '' || timTrenDuong.trim() !== '';
+    const filtered = cap.length > 0 || loai !== '' || timTrenDuong.trim() !== '' || tienDo !== '';
     const hiddenCount = cover === 'none' ? 0 : rows.filter((w) => !shown[w.id]).length;
     const clearFilters = () => {
         setQuery('');
         setParams({}, { replace: true });
     };
     const batCap = (c: number) => datLoc({ cap: cap.includes(c) ? cap.filter((x) => x !== c) : [...cap, c].sort((a, b) => (a || 9) - (b || 9)) });
-    const pageLink = (n: number) => ({ search: truyVan({ cap: cap.join(','), loai, tim: timTrenDuong.trim(), trang: n > 1 ? n : null }) });
+    const pageLink = (n: number) => ({ search: truyVan({ cap: cap.join(','), loai, tim: timTrenDuong.trim(), tien_do: tienDo, trang: n > 1 ? n : null }) });
+    // Số của từng mục lọc lấy từ tiến độ cả chủ đề (không hỏi thêm máy chủ)
+    const lv = dl.progress.levels;
+    const demTienDo: Record<TienDo | '', number> = {
+        '': dl.topic.card_count,
+        'chua-hoc': lv[0] ?? 0,
+        'dang-hoc': (lv[1] ?? 0) + (lv[2] ?? 0) + (lv[3] ?? 0),
+        'da-thuoc': (lv[4] ?? 0) + (lv[5] ?? 0),
+        'den-han': dl.progress.due,
+    };
 
     return (
         <Sheet>
@@ -193,6 +206,21 @@ function TopicPage({ slug }: { slug: string }) {
             </header>
 
             <div className="flex flex-col gap-3 border-y border-line px-5 py-3 md:flex-row md:flex-wrap md:items-end md:gap-x-8 md:px-8 md:py-4">
+                <Choice
+                    legend={t('tienDoThe.loc')}
+                    name={`${uid}-tien-do`}
+                    value={tienDo}
+                    onChange={(v) => datLoc({ tienDo: v })}
+                    options={(['', ...TIEN_DO] as const).map((v) => ({
+                        value: v,
+                        label: (
+                            <>
+                                {t(TEN_TIEN_DO[v])}{' '}
+                                <span className="font-normal tabular-nums">{so(demTienDo[v])}</span>
+                            </>
+                        ),
+                    }))}
+                />
                 <div className="flex flex-wrap items-end gap-2">
                     <Choice
                         legend={t('chuDe.cheCot')}
@@ -335,6 +363,7 @@ function TopicPage({ slug }: { slug: string }) {
 /** Một dòng của bảng: tiếng Đức (link sang thẻ từ, dạng từ, cấp) và nghĩa tiếng Việt; ô bị che thì chạm để xem. */
 function Dong({ the, cover, open, reveal }: { the: TheTomTat; cover: Cover; open: boolean; reveal: () => void }) {
     const nghia = the.meanings.vi ?? '';
+    const sacThai = tenSacThai(the);
     return (
         <tr className="align-top">
             <td className="py-3 pr-3 pl-5 md:pl-8">
@@ -346,9 +375,11 @@ function Dong({ the, cover, open, reveal }: { the: TheTomTat; cover: Cover; open
                             <TuDuc the={the} />
                         </Link>
                         <span className="block text-label text-ink-2">
+                            {the.box ? <LevelIcon level={the.box} size={16} className="mr-1 inline-block align-[-2px] text-tim" /> : null}
                             <DongDang the={the} />
                             {coDang(the) && the.level ? ' · ' : ''}
                             {the.level}
+                            {sacThai && `${coDang(the) || the.level ? ' · ' : ''}${sacThai}`}
                         </span>
                     </>
                 )}

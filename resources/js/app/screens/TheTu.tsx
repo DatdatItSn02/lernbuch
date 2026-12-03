@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight, PauseCircle, PlayCircle, Star } from 'lucide-react';
 import { lazy, Suspense, useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useParams } from 'react-router';
-import { Article, DongDang, TuDuc } from '../components/Article';
+import { Article, DongDang, tenSacThai, TuDuc } from '../components/Article';
 import { AudioButton } from '../components/AudioButton';
 import { NutPhatAm } from '../components/ai/ChamPhatAm';
 import { CauBamDuoc } from '../components/CauBamDuoc';
@@ -91,8 +91,9 @@ function WordSheet({ id }: { id: string }) {
             setLoiSao(true);
         }
     };
+    // Sắc thái theo tiếng giao diện (G3 tuần 6); chữ máy chủ chưa nhận ra thì hiện nguyên như trước
     const reg = word.extra?.register;
-    const sacThai = typeof reg === 'string' ? reg : null;
+    const sacThai = tenSacThai(word) ?? (typeof reg === 'string' ? reg : null);
 
     const onTabKey = (e: KeyboardEvent<HTMLDivElement>) => {
         const i = tabs.findIndex((tb) => tb.id === tab);

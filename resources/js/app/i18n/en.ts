@@ -46,6 +46,18 @@ export const en: TuDien = {
         loc: 'Filter by level',
         hinh: '{giaiDoan}: level {muc}',
     },
+    sacThai: {
+        formal: 'Formal',
+        informal: 'Informal',
+    },
+    tienDoThe: {
+        loc: 'Filter by progress',
+        tatCa: 'All',
+        chuaHoc: 'Not started',
+        dangHoc: 'Learning',
+        daThuoc: 'Known',
+        denHan: 'Due',
+    },
     loaiTu: {
         danhTu: 'noun',
         dongTu: 'verb',
@@ -415,6 +427,8 @@ export const en: TuDien = {
         ketQuaNhieu: '{n} results, showing the first {hien}.',
         khongCo: 'No results. Try without accents or type less.',
         goNgan: 'Type at least 2 letters.',
+        coPhai: 'Did you mean:',
+        khongCoMuc: 'No results under this filter.',
         ganDay: 'Recent lookups',
         xoaMuc: 'Remove “{tu}” from history',
         xoaHet: 'Clear all',

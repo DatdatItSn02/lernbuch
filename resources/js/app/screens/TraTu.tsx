@@ -1,14 +1,16 @@
 import { History, Search, Star, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import { DongDang, TuDuc } from '../components/Article';
+import { DongDang, tenSacThai, TuDuc } from '../components/Article';
+import { Choice } from '../components/Choice';
+import { LevelIcon } from '../components/LevelIcon';
 import { TraTuAi } from '../components/ai/TraTuAi';
 import { Kbd } from '../components/Kbd';
 import { Sheet } from '../components/Shell';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
 import { coTabAi, GIOI_HAN } from '../lib/ai';
 import { api } from '../lib/api';
-import { tenLoaiTu, type KetQuaTra, type MucLichSu, type SoTay } from '../lib/noiDung';
+import { docTienDo, TEN_TIEN_DO, TIEN_DO, tenLoaiTu, type KetQuaTra, type MucLichSu, type SoTay, type TienDo } from '../lib/noiDung';
 import { quenDaTai, useApi, type KetQuaApi } from '../lib/useApi';
 import { useTitle } from '../lib/useTitle';
 import { useStore } from '../state/store';
@@ -31,15 +33,18 @@ export function TraTu() {
     const uid = useId();
     const [params, setParams] = useSearchParams();
     const q = (params.get('q') ?? '').trim();
+    const tienDo = docTienDo(params.get('tien_do'));
+    // Giữ lọc tiến độ khi còn chữ tra; ô trống thì bỏ
+    const datTra = (chuTra: string, loc: TienDo | '' = tienDo) => setParams(chuTra ? { q: chuTra, ...(loc ? { tien_do: loc } : {}) } : {}, { replace: true });
     const coAi = coTabAi(useTaiKhoan().toi?.ai);
     const [chu, setChu] = useState(params.get('q') ?? '');
     const oTim = useRef<HTMLInputElement>(null);
 
     useEffect(() => {
         if (chu.trim() === q) return;
-        const hen = window.setTimeout(() => setParams(chu.trim() ? { q: chu.trim() } : {}, { replace: true }), CHO_TRA_MS);
+        const hen = window.setTimeout(() => datTra(chu.trim()), CHO_TRA_MS);
         return () => window.clearTimeout(hen);
-        // setParams đổi theo mỗi lần render; chỉ chạy lại khi chữ gõ đổi
+        // datTra đổi theo mỗi lần render; chỉ chạy lại khi chữ gõ đổi
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [chu]);
 
@@ -53,7 +58,9 @@ export function TraTu() {
         return () => window.removeEventListener('keydown', onKey);
     }, []);
 
-    const kq = useApi<{ data: KetQuaTra[]; meta: { total: number; limit: number } }>(q && !quaNgan(q) ? `/tra-tu?q=${encodeURIComponent(q)}` : null);
+    const kq = useApi<{ data: KetQuaTra[]; meta: { total: number; limit: number; suggestions?: string[] } }>(
+        q && !quaNgan(q) ? `/tra-tu?q=${encodeURIComponent(q)}${tienDo ? `&tien_do=${tienDo}` : ''}` : null,
+    );
     const lichSu = useApi<{ data: MucLichSu[] }>(q === '' ? '/tra-tu/lich-su' : null);
     const ghiLichSu = (term: string, cardId?: number) => void api.gui('/tra-tu/lich-su', cardId ? { term, card_id: cardId } : { term }).catch(() => {});
 
@@ -72,6 +79,12 @@ export function TraTu() {
 
     const ketQua = kq.duLieu?.data;
     const tong = kq.duLieu?.meta.total ?? 0;
+    const goiY = !tienDo && tong === 0 ? (kq.duLieu?.meta.suggestions ?? []) : [];
+    const coKhoiAi = !tienDo && coAi && q.trim().length <= GIOI_HAN.traTu;
+    const chonGoiY = (tu: string) => {
+        setChu(tu);
+        datTra(tu, '');
+    };
 
     return (
         <Sheet>
@@ -83,7 +96,7 @@ export function TraTu() {
                     onSubmit={(e) => {
                         e.preventDefault();
                         if (chu.trim()) {
-                            setParams({ q: chu.trim() }, { replace: true });
+                            datTra(chu.trim());
                             ghiLichSu(chu.trim());
                         }
                     }}
@@ -124,19 +137,50 @@ export function TraTu() {
                           ? t('traTu.goNgan')
                           : ketQua
                             ? tong === 0
-                                ? t('traTu.khongCo')
+                                ? t(tienDo ? 'traTu.khongCoMuc' : 'traTu.khongCo')
                                 : tong > ketQua.length
                                   ? t('traTu.ketQuaNhieu', { n: so(tong), hien: so(ketQua.length) })
                                   : t('traTu.ketQua', { n: so(tong) })
                             : ''}
                 </p>
+                {ketQua && (tong > 0 || tienDo !== '') && (
+                    <Choice
+                        legend={t('tienDoThe.loc')}
+                        hideLegend
+                        name={`${uid}-tien-do`}
+                        value={tienDo}
+                        onChange={(v) => datTra(q, v)}
+                        options={(['', ...TIEN_DO] as const).map((v) => ({ value: v, label: t(TEN_TIEN_DO[v]) }))}
+                        className="mt-2"
+                    />
+                )}
             </div>
 
             {q !== '' && !quaNgan(q) && (
                 <section aria-label={t('khung.traTu')} aria-busy={kq.dangTai} className="border-t border-line">
-                    {ketQua && tong === 0 && coAi && q.trim().length <= GIOI_HAN.traTu ? (
+                    {ketQua && tong === 0 && (goiY.length > 0 || coKhoiAi) ? (
                         <div className="px-5 py-5 md:px-8">
-                            <TraTuAi tu={q.trim()} />
+                            {goiY.length > 0 && (
+                                <p className="flex flex-wrap items-center gap-x-2">
+                                    <span className="text-ink-2">{t('traTu.coPhai')}</span>
+                                    {goiY.map((tu) => (
+                                        <button
+                                            key={tu}
+                                            type="button"
+                                            lang="de"
+                                            onClick={() => chonGoiY(tu)}
+                                            className="min-h-11 px-1 font-semibold text-tim underline-offset-2 hover:underline"
+                                        >
+                                            {tu}
+                                        </button>
+                                    ))}
+                                </p>
+                            )}
+                            {coKhoiAi && (
+                                <div className={goiY.length > 0 ? 'mt-4' : ''}>
+                                    <TraTuAi tu={q.trim()} />
+                                </div>
+                            )}
                         </div>
                     ) : ketQua ? (
                         <ul className="divide-y divide-line">
@@ -160,6 +204,7 @@ export function TraTu() {
 function KetQua({ the, onMo, onSao }: { the: KetQuaTra; onMo: () => void; onSao: () => void }) {
     const { settings } = useStore();
     const langs = (['vi', 'en', 'zh'] as const).filter((l) => settings.langs[l] && the.meanings[l]);
+    const sacThai = tenSacThai(the);
     return (
         <li className="flex items-start gap-3 px-5 py-3 md:px-8">
             <div className="min-w-0 flex-1">
@@ -167,13 +212,15 @@ function KetQua({ the, onMo, onSao }: { the: KetQuaTra; onMo: () => void; onSao:
                     <TuDuc the={the} />
                 </Link>
                 <span className="block text-label text-ink-2">
+                    {the.box ? <LevelIcon level={the.box} size={16} className="mr-1 inline-block align-[-2px] text-tim" /> : null}
                     {[tenLoaiTu(the.pos), the.level].filter(Boolean).join(' · ')}
-                    {the.forms && the.forms !== '–' && (
+                    {(the.stems || (the.forms && the.forms !== '–')) && (
                         <>
                             {the.pos || the.level ? ' · ' : ''}
                             <DongDang the={the} />
                         </>
                     )}
+                    {sacThai && `${the.pos || the.level || the.stems || (the.forms && the.forms !== '–') ? ' · ' : ''}${sacThai}`}
                 </span>
                 {langs.map((l) => (
                     <span key={l} lang={l} className={`block break-words ${l === 'vi' ? '' : 'text-label text-ink-2'} ${l === 'zh' ? 'font-zh' : ''}`}>

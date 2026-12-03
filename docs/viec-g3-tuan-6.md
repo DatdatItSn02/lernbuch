@@ -146,11 +146,11 @@ Thêm mục `dong_tu_thieu_dang`, tên "Động từ chưa có dạng (thẻ kh�
 
 ### Đợt 2: app
 
-- [ ] **T6. Kiểu, `Article.tsx` (`DongDang`, `coDang`, `SacThai`), chữ giao diện.** 1.2, 1.3, 1.7, 1.8.
-- [ ] **T7. Tra từ:** dòng kết quả (dạng, hình mức, sắc thái; điều kiện hiện dạng ở dòng 171 thành `the.stems || (the.forms && the.forms !== '–')`), ô lọc, gợi ý. 1.4, 1.5.
-- [ ] **T8. Trang chủ đề:** ô lọc có số, dòng bảng (`Dong`, dòng 336). 1.4.
-- [ ] **T9. Trang thẻ, thẻ học.** 1.3.
-- [ ] **Đẩy đợt 2.**
+- [x] **T6. Kiểu, `Article.tsx` (`DongDang`, `coDang`, `SacThai`), chữ giao diện.** 1.2, 1.3, 1.7, 1.8.
+- [x] **T7. Tra từ:** dòng kết quả (dạng, hình mức, sắc thái; điều kiện hiện dạng ở dòng 171 thành `the.stems || (the.forms && the.forms !== '–')`), ô lọc, gợi ý. 1.4, 1.5.
+- [x] **T8. Trang chủ đề:** ô lọc có số, dòng bảng (`Dong`, dòng 336). 1.4.
+- [x] **T9. Trang thẻ, thẻ học.** 1.3.
+- [x] **Đẩy đợt 2.**
 
 ### Đợt 3: kiểm
 

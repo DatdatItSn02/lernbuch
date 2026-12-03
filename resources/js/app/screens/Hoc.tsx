@@ -2,7 +2,7 @@ import { CirclePause } from 'lucide-react';
 import { NutGiaiThichTu } from '../components/ai/NutGiaiThichTu';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
-import { DongDang, TuDuc } from '../components/Article';
+import { DongDang, tenSacThai, TuDuc } from '../components/Article';
 import { AudioButton } from '../components/AudioButton';
 import { Kbd } from '../components/Kbd';
 import { LevelIcon } from '../components/LevelIcon';
@@ -328,9 +328,10 @@ function Card(props: {
                                     <PenTick size={22} />
                                 </span>
                             )}
-                            {(card.topic || props.onLai) && (
+                            {(card.topic || props.onLai || card.register) && (
                                 <p className="mb-3 flex flex-wrap gap-x-3 text-label text-ink-2">
                                     {card.topic && <span>{card.topic.name}</span>}
+                                    {card.register && <span>{tenSacThai(card)}</span>}
                                     {props.onLai && <span className="font-semibold text-danger">{t('hoc.onLai')}</span>}
                                 </p>
                             )}

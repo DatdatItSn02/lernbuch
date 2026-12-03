@@ -43,6 +43,18 @@ export const vi = {
         loc: 'Lọc theo mức thuộc',
         hinh: '{giaiDoan}: mức {muc}',
     },
+    sacThai: {
+        formal: 'Trang trọng',
+        informal: 'Thân mật',
+    },
+    tienDoThe: {
+        loc: 'Lọc theo tiến độ',
+        tatCa: 'Tất cả',
+        chuaHoc: 'Chưa học',
+        dangHoc: 'Đang học',
+        daThuoc: 'Đã thuộc',
+        denHan: 'Đến hạn',
+    },
     loaiTu: {
         danhTu: 'danh từ',
         dongTu: 'động từ',
@@ -413,6 +425,8 @@ export const vi = {
         ketQuaNhieu: '{n} kết quả, hiện {hien} kết quả đầu.',
         khongCo: 'Không có kết quả. Thử bỏ dấu hoặc gõ ngắn hơn.',
         goNgan: 'Gõ ít nhất 2 chữ cái.',
+        coPhai: 'Có phải bạn muốn tìm:',
+        khongCoMuc: 'Không có kết quả ở mục này.',
         ganDay: 'Tra gần đây',
         xoaMuc: 'Xoá “{tu}” khỏi lịch sử',
         xoaHet: 'Xoá hết',
