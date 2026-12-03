@@ -13,6 +13,7 @@
             <li>Câu bạn gửi cho AI và câu trả lời, các cuộc trò chuyện với AI.</li>
             <li>Lịch sử đăng nhập (giữ 90 ngày), địa chỉ IP và tên trình duyệt của các máy đang đăng nhập.</li>
             <li>Tin bạn gửi qua Liên hệ và Báo lỗi.</li>
+            <li>Lỗi kỹ thuật của app (thông điệp lỗi, trang đang mở, loại trình duyệt), giữ 90 ngày.</li>
         </ul>
         <p>Ghi âm khi luyện phát âm chỉ dùng để chấm rồi bỏ, không lưu lại.</p>
 

@@ -1,11 +1,12 @@
 // Các lượt làm bài: theo bộ, Luyện nhanh, Ôn câu sai (/bai-tap/lam), Điền câu, Chia động từ. Tải câu từ máy chủ,
 // làm bằng ChayBai (chấm ngay) hoặc PhieuBai (làm cả bộ rồi chấm), gửi kết quả; Điền câu gửi lượt chấm thẻ qua hàng chờ.
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { guiKetQua, type CauBaiTap, type CauChiaDongTu, type Diem, type KetQuaGui, type LoaiLuot, type TheDienCau } from '../../lib/baiTap';
 import { docTrangThai, guiDi, khiNhanLo, themLuot } from '../../lib/hangCho';
 import { nghiaChinh, tron } from '../../lib/luyen';
+import { phienBoDaTai } from '../../lib/taiVe';
 import { docCap, truyVan } from '../../lib/noiDung';
 import { ulidTangDan } from '../../lib/ulid';
 import { useApi } from '../../lib/useApi';
@@ -27,8 +28,36 @@ function Trong({ lyDo, ve }: { lyDo: string; ve: string }) {
     );
 }
 
-function DangTaiDay({ loi, taiLai }: { loi: Parameters<typeof LoiTai>[0]['loi'] | null; taiLai: () => void }) {
-    return <main className="mx-auto min-h-dvh w-full max-w-[640px] bg-paper px-5 text-ink">{loi ? <LoiTai loi={loi} taiLai={taiLai} /> : <DangTai />}</main>;
+function DangTaiDay({ loi, taiLai, children }: { loi: Parameters<typeof LoiTai>[0]['loi'] | null; taiLai: () => void; children?: ReactNode }) {
+    return (
+        <main className="mx-auto min-h-dvh w-full max-w-[640px] bg-paper px-5 text-ink">
+            {loi ? (
+                <LoiTai loi={loi} taiLai={taiLai}>
+                    {children}
+                </LoiTai>
+            ) : (
+                <DangTai />
+            )}
+        </main>
+    );
+}
+
+/**
+ * Mất mạng khi làm một bộ bài (lượt 'set', không phải Ôn câu sai hay Luyện nhanh): lấy câu từ chương đã tải về máy
+ * (G3 tuần 9). null: chưa cần hoặc đang tìm; 'khong': bộ chưa tải; còn lại là các câu.
+ */
+function useBanTai(dung: boolean, bo: string[], n: number, thuTu: boolean, khoa: string): CauBaiTap[] | 'khong' | null {
+    const [kq, setKq] = useState<{ khoa: string; cau: CauBaiTap[] | 'khong' } | null>(null);
+    const boChu = bo.join(',');
+    useEffect(() => {
+        if (!dung) return;
+        let huy = false;
+        void phienBoDaTai(boChu.split(','), n, thuTu).then((cau) => !huy && setKq({ khoa, cau: cau ?? 'khong' }));
+        return () => {
+            huy = true;
+        };
+    }, [dung, boChu, n, thuTu, khoa]);
+    return dung && kq?.khoa === khoa ? kq.cau : null;
 }
 
 /** Gửi kết quả một lượt làm bài và đổi sang dòng xu ở tổng kết. */
@@ -90,10 +119,11 @@ export function LamBai() {
     const phieu = params.get('cham') === 'phieu' && thuTu && bo.length === 1;
     const loai: LoaiLuot = on ? 'wrong_review' : bo.length === 0 ? 'quick' : bo.every((s) => s.startsWith('pl-')) ? 'plural' : 'set';
     const [lan, setLan] = useState(0);
-    const { duLieu, loi, taiLai, dangTai } = useApi<{ data: CauBaiTap[] }>(
-        `/bai-tap/phien${truyVan({ bo: bo.join(','), cap: bo.length > 0 ? null : cap, on: on ? 1 : null, n, thu_tu: thuTu ? 1 : null, lan: lan || null })}`,
-    );
-    const goc = duLieu?.data;
+    const duongPhien = `/bai-tap/phien${truyVan({ bo: bo.join(','), cap: bo.length > 0 ? null : cap, on: on ? 1 : null, n, thu_tu: thuTu ? 1 : null, lan: lan || null })}`;
+    const { duLieu, loi, taiLai, dangTai } = useApi<{ data: CauBaiTap[] }>(duongPhien);
+    const banTai = useBanTai(loai === 'set' && loi?.trangThai === 0, bo, n, thuTu, duongPhien);
+    const coBanTai = Array.isArray(banTai);
+    const goc = duLieu?.data ?? (coBanTai ? banTai : undefined);
     const cacCau = useMemo(() => goc?.map(tuCau), [goc]);
     const { ds, so, lucBatDau, lamLai, datLai } = useLuot(cacCau);
 
@@ -111,38 +141,57 @@ export function LamBai() {
         [loai, phieu, lucBatDau, boChu],
     );
 
-    if (!goc || dangTai || !ds) return <DangTaiDay loi={loi} taiLai={taiLai} />;
+    if (!goc || (dangTai && !coBanTai) || !ds) {
+        // Mất mạng với một bộ bài: chờ xem bộ đã tải chưa rồi mới báo lỗi
+        const dangTim = loai === 'set' && loi?.trangThai === 0 && banTai === null;
+        return (
+            <DangTaiDay loi={dangTim ? null : loi} taiLai={taiLai}>
+                {banTai === 'khong' && <p className="mt-2 text-ink-2">{t('taiChuong.chuaTai')}</p>}
+            </DangTaiDay>
+        );
+    }
     if (ds.length === 0) return <Trong lyDo={on ? t('lamBai.khongCoCauSai') : t('lamBai.khongCoCau')} ve={ve} />;
+    const dongBanTai = coBanTai && (
+        <p role="status" className="mx-auto w-full max-w-[640px] bg-paper px-5 pt-3 text-label text-ink-2">
+            {t('taiChuong.dangLamBanTai')}
+        </p>
+    );
 
     if (phieu) {
         const dau = goc[0];
         return (
-            <PhieuBai
-                key={so}
-                cau={ds}
-                tieuDe={dau.set.title.replace(/^\S+\s·\s/, '')}
-                phu={[dau.set.group, dau.set.title.split(' · ')[0]].filter(Boolean).join(' · ') || null}
-                loiDan={dau.instr}
-                loiDanVi={dau.vi?.includes('instr') ?? false}
-                ghiNho={dau.set.note}
-                ve={ve}
-                onXong={onXong}
-                onLamLai={lamLai}
-            />
+            <>
+                {dongBanTai}
+                <PhieuBai
+                    key={so}
+                    cau={ds}
+                    tieuDe={dau.set.title.replace(/^\S+\s·\s/, '')}
+                    phu={[dau.set.group, dau.set.title.split(' · ')[0]].filter(Boolean).join(' · ') || null}
+                    loiDan={dau.instr}
+                    loiDanVi={dau.vi?.includes('instr') ?? false}
+                    ghiNho={dau.set.note}
+                    ve={ve}
+                    onXong={onXong}
+                    onLamLai={lamLai}
+                />
+            </>
         );
     }
     return (
-        <ChayBai
-            key={so}
-            cau={ds}
-            ve={ve}
-            onXong={onXong}
-            onLamLai={(sai) => lamLai(tron(sai))}
-            onLuyenTiep={() => {
-                setLan((x) => x + 1);
-                datLai();
-            }}
-        />
+        <>
+            {dongBanTai}
+            <ChayBai
+                key={so}
+                cau={ds}
+                ve={ve}
+                onXong={onXong}
+                onLamLai={(sai) => lamLai(tron(sai))}
+                onLuyenTiep={() => {
+                    setLan((x) => x + 1);
+                    datLai();
+                }}
+            />
+        </>
     );
 }
 

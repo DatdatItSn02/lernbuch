@@ -6,6 +6,7 @@ import { Sheet } from '../components/Shell';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
 import { api } from '../lib/api';
 import { truyVan, type DemSoTay, type PhanTrang, type SoTay as SoTayApi, type TheSoTay } from '../lib/noiDung';
+import { suaHoacCho } from '../lib/ghiSau';
 import { quenDaTai, useApi } from '../lib/useApi';
 import { useTitle } from '../lib/useTitle';
 import { so, t, type Khoa } from '../i18n';
@@ -39,7 +40,7 @@ export function SoTay() {
     const trang = Number.isInteger(trangHoi) && trangHoi > 1 ? trangHoi : 1;
     const [chu, setChu] = useState(tim);
 
-    const { duLieu, loi, taiLai, dangTai } = useApi<{ data: TheSoTay[]; meta: PhanTrang & { counts: DemSoTay } }>(
+    const { duLieu, loi, taiLai, dangTai, sua } = useApi<{ data: TheSoTay[]; meta: PhanTrang & { counts: DemSoTay } }>(
         // Mục Câu sai tự tải danh sách của nó; ở đây chỉ cần số đếm của các mục
         cauSai ? '/so-tay' : `/so-tay${truyVan({ loc, tim: tim.trim(), trang: trang > 1 ? trang : null })}`,
     );
@@ -53,11 +54,18 @@ export function SoTay() {
     }, [chu]);
 
     const boSao = async (the: TheSoTay) => {
+        const sao = !the.bookmark.starred;
+        let kq: { data: SoTayApi } | 'cho' | null = null;
         try {
-            await api.sua<{ data: SoTayApi }>(`/the/${the.id}/so-tay`, { starred: !the.bookmark.starred });
+            kq = await suaHoacCho<{ data: SoTayApi }>(`/the/${the.id}/so-tay`, { starred: sao });
         } finally {
-            quenDaTai();
-            taiLai();
+            if (kq === 'cho') {
+                // Mất mạng: giữ sao vừa bấm trên danh sách đang hiện; có mạng thì hàng ghi sau gửi
+                sua((cu) => ({ ...cu, data: cu.data.map((x) => (x.id === the.id ? { ...x, bookmark: { ...x.bookmark, starred: sao } } : x)) }));
+            } else {
+                quenDaTai();
+                taiLai();
+            }
         }
     };
 

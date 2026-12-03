@@ -12,10 +12,11 @@ import { api, LoiApi } from '../lib/api';
 import { guiDi } from '../lib/hangCho';
 import { laCheDo, type CheDo, type PhienHoc, type TheHoc } from '../lib/hoc';
 import { nghe } from '../lib/amThanh';
-import { giuPhien, phamVi, phienKhiMatMang, tamNgungTrenMay } from '../lib/offline';
+import { suaHoacCho } from '../lib/ghiSau';
+import { giuPhien, phamVi, phienKhiMatMang, tamNgungTrenMay, tuTai } from '../lib/offline';
 import { quenDaTai } from '../lib/useApi';
 import { GRADES, formatInterval, levelName, stageName, xemTruoc, type Grade } from '../lib/srs';
-import { useStore } from '../state/store';
+import { tuTaiChuDe, useStore } from '../state/store';
 import { useTaiKhoan } from '../state/taiKhoan';
 import { useTitle } from '../lib/useTitle';
 import { t } from '../i18n';
@@ -60,8 +61,10 @@ export function Hoc() {
     const { toi } = useTaiKhoan();
     // Múi giờ của người học (để biết phiên dở có phải của hôm nay), đọc lúc mất mạng
     const muiGio = useRef<string | null>(null);
+    const khach = useRef(false);
     useEffect(() => {
         muiGio.current = toi?.timezone ?? null;
+        khach.current = toi?.guest === true;
     }, [toi]);
 
     // Mở trang là lập một phiên (StrictMode chạy effect hai lần: chỉ gọi một lần cho mỗi lần thử).
@@ -72,6 +75,8 @@ export function Hoc() {
         api.gui<{ data: PhienHoc }>('/hoc/phien', { topic: chuDe, review_only: chiOn, mode: cheDo }).then(
             ({ data }) => {
                 void giuPhien(data, phamVi(chuDe, chiOn, cheDo));
+                // Tải lặng lẽ chủ đề của phiên này để học được khi mất mạng (không chờ, lỗi thì im lặng)
+                void tuTai(data.cards, { bat: tuTaiChuDe(), khach: khach.current });
                 setTai({ trangThai: 'xong', phien: data });
             },
             async (e: unknown) => {
@@ -158,14 +163,16 @@ function Phien({ phien, chuDe, chiOn, onExit }: { phien: PhienHoc; chuDe: string
     const tamNgung = useCallback(async () => {
         if (!card || reviewing) return;
         const the = card;
+        let r: unknown;
         try {
-            await api.sua(`/the/${the.id}/tam-ngung`, { suspended: true });
+            // Mất mạng thì cất vào hàng ghi sau ('cho'), vẫn bỏ thẻ khỏi phiên như khi có mạng
+            r = await suaHoacCho(`/the/${the.id}/tam-ngung`, { suspended: true });
         } catch {
-            setBaoNgung(t('hoc.canMangTamNgung'));
+            setBaoNgung(t('theTu.luuLoi'));
             return;
         }
         void tamNgungTrenMay(the.id, true);
-        quenDaTai();
+        if (r !== 'cho') quenDaTai();
         // Bỏ thẻ khỏi phần còn lại của hàng (không ghi lượt chấm); vị trí giữ nguyên nên thẻ kế hiện ra
         setQueue((q) => [...q.slice(0, pos), ...q.slice(pos).filter((id) => id !== the.id)]);
         setRevealed(false);

@@ -1,6 +1,7 @@
 import { ChevronRight } from 'lucide-react';
 import { Link } from 'react-router';
 import { demThe, type CayChuDe } from '../lib/noiDung';
+import { TaiVeMay } from './TaiVeMay';
 import { so, t, type Khoa } from '../i18n';
 
 const CACH_XEM: { to: string; khoa: Khoa }[] = [
@@ -34,9 +35,9 @@ export function CachXem({ dang }: { dang: string }) {
 
 /**
  * Cây chủ đề: nhóm (h2) › chủ đề vừa (h3) › chủ đề nhỏ (dòng có số thẻ). Nhiều nhóm thì có dải "Đến nhóm" ở đầu.
- * duongChuDe dựng đường dẫn tới trang chủ đề (trang Cấp độ gắn thêm bộ lọc).
+ * duongChuDe dựng đường dẫn tới trang chủ đề (trang Cấp độ gắn thêm bộ lọc). taiMuc: mỗi chủ đề vừa có nút tải cả mục về máy.
  */
-export function CayChuDeView({ cay, duongChuDe }: { cay: CayChuDe; duongChuDe: (slug: string) => string }) {
+export function CayChuDeView({ cay, duongChuDe, taiMuc = false }: { cay: CayChuDe; duongChuDe: (slug: string) => string; taiMuc?: boolean }) {
     const bo = cay.collection.code;
     return (
         <>
@@ -65,6 +66,7 @@ export function CayChuDeView({ cay, duongChuDe }: { cay: CayChuDe; duongChuDe: (
                     {g.parents.map((p) => (
                         <div key={p.slug} className="mt-4">
                             <h3 className="text-label font-semibold text-ink-2">{p.name}</h3>
+                            {taiMuc && <TaiVeMay slugs={p.topics.map((cd) => cd.slug)} />}
                             {/* Máy tính lớn: hai cột để danh sách dài (gần 200 chủ đề) ngắn đi một nửa */}
                             <ul className="mt-1 border-t border-line lg:grid lg:grid-cols-2 lg:gap-x-10">
                                 {p.topics.map((cd) => (

@@ -1,8 +1,11 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
+import { RanhGioiLoi } from './components/RanhGioiLoi';
 import { taiNgonNgu } from './i18n';
 import { guiLaiKetQua } from './lib/baiTap';
+import { batDauBaoLoiMay } from './lib/baoLoiMay';
+import { batDauGhiSau } from './lib/ghiSau';
 import { batDauHangCho } from './lib/hangCho';
 import { batDauOffline } from './lib/offline';
 import { registerServiceWorker } from './registerServiceWorker';
@@ -14,15 +17,19 @@ void taiNgonNgu().then(() => {
     if (root) {
         createRoot(root).render(
             <StrictMode>
-                <App />
+                <RanhGioiLoi>
+                    <App />
+                </RanhGioiLoi>
             </StrictMode>,
         );
     }
 });
 
+batDauBaoLoiMay();
 registerServiceWorker();
-// Lượt chấm và kết quả bài tập còn nằm trên máy từ lần trước (mất mạng, đóng tab): gửi ngay; có mạng lại thì gửi tiếp
+// Lượt chấm, kết quả bài tập và thay đổi nhỏ còn nằm trên máy từ lần trước (mất mạng, đóng tab): gửi ngay; có mạng lại thì gửi tiếp
 batDauOffline();
 batDauHangCho();
+batDauGhiSau();
 void guiLaiKetQua();
 window.addEventListener('online', () => void guiLaiKetQua());

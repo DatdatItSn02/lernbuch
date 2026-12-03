@@ -1,7 +1,7 @@
-import { CircleCheck, Download, RotateCw, Trash2 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { CircleCheck, Download, RotateCw, Square, Trash2 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { demThe } from '../lib/noiDung';
-import { goiCua, taiChuDe, tomTatGoi, xoaChuDeTai, type TienDoTai, type TomTatGoi } from '../lib/offline';
+import { cacGoi, goiCua, taiChuDe, taiNhieu, tomTatGoi, xoaChuDeTai, type TienDoTai, type TomTatGoi } from '../lib/offline';
 import { ngonNgu, t } from '../i18n';
 
 type TrangThai =
@@ -13,11 +13,18 @@ type TrangThai =
 
 const gio = (luc: number) => new Intl.DateTimeFormat(ngonNgu(), { dateStyle: 'short', timeStyle: 'short' }).format(new Date(luc * 1000));
 
+const NUT = 'inline-flex min-h-11 items-center gap-2 rounded-md px-3 text-label font-semibold transition-colors duration-200';
+
 /**
- * Tải một chủ đề về máy để học khi không có mạng (thẻ, mức hiện tại, đáp án nhiễu, audio): bấm tải, thấy tiến độ,
- * xong thì ghi đã tải lúc nào, tải lại bản mới hoặc xoá khỏi máy. Trình duyệt không lưu được (không có IndexedDB) thì ẩn.
+ * Tải về máy để học khi không có mạng. Một chủ đề (`slug`): thẻ, mức hiện tại, đáp án nhiễu, audio; bấm tải, thấy tiến độ,
+ * xong thì ghi đã tải lúc nào, tải lại bản mới hoặc xoá khỏi máy. Cả một mục (`slugs`, G3 tuần 9): xem TaiCaMuc.
+ * Trình duyệt không lưu được (không có IndexedDB) thì ẩn.
  */
-export function TaiVeMay({ slug, bo, soThe }: { slug: string; bo: string; soThe: number }) {
+export function TaiVeMay(p: { slug: string; bo: string; soThe: number } | { slugs: string[] }) {
+    return 'slugs' in p ? <TaiCaMuc slugs={p.slugs} /> : <TaiMotChuDe {...p} />;
+}
+
+function TaiMotChuDe({ slug, bo, soThe }: { slug: string; bo: string; soThe: number }) {
     const [tt, setTt] = useState<TrangThai>({ kieu: 'dang-xem' });
 
     useEffect(() => {
@@ -41,7 +48,7 @@ export function TaiVeMay({ slug, bo, soThe }: { slug: string; bo: string; soThe:
         void xoaChuDeTai(slug).then(() => setTt({ kieu: 'chua', vuaXoa: true }));
     };
 
-    const nut = 'inline-flex min-h-11 items-center gap-2 rounded-md px-3 text-label font-semibold transition-colors duration-200';
+    const nut = NUT;
     return (
         <div className="mt-3 flex max-w-2xl flex-wrap items-center gap-x-3 gap-y-1">
             <p role="status" className="min-w-0 flex-1 basis-64 text-label text-ink-2">
@@ -73,6 +80,87 @@ export function TaiVeMay({ slug, bo, soThe }: { slug: string; bo: string; soThe:
                         {t('taiVe.xoa')}
                     </button>
                 </span>
+            )}
+        </div>
+    );
+}
+
+type TrangThaiMuc = { kieu: 'dang-xem' } | { kieu: 'yen'; coSan: number; loi?: boolean } | { kieu: 'dang-tai'; xong: number; tong: number; dangDung: boolean };
+
+/**
+ * Tải cả một mục (các chủ đề con) về máy: tải lần lượt, hiện "Đang tải chủ đề x/y…", Dừng thì dừng sau chủ đề đang tải
+ * (giữ cái đã xong). Xong hoặc lỗi giữa chừng thì hiện số chủ đề đã có trên máy; bấm lại chỉ tải cái còn thiếu.
+ * Đã có đủ thì nút thành "Tải lại bản mới" (tải lại cả mục).
+ */
+function TaiCaMuc({ slugs }: { slugs: string[] }) {
+    const [tt, setTt] = useState<TrangThaiMuc>({ kieu: 'dang-xem' });
+    const dung = useRef(false);
+    const khoa = slugs.join('|');
+
+    const demCoSan = async () => {
+        const co = new Set((await cacGoi()).map((g) => g.slug));
+        return slugs.filter((s) => co.has(s));
+    };
+
+    useEffect(() => {
+        let huy = false;
+        void demCoSan().then((co) => !huy && setTt({ kieu: 'yen', coSan: co.length }));
+        return () => {
+            huy = true;
+        };
+        // khoa đại diện cho slugs
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [khoa]);
+
+    if (typeof indexedDB === 'undefined' || tt.kieu === 'dang-xem' || slugs.length === 0) return null;
+    const tong = slugs.length;
+
+    const tai = async () => {
+        const co = new Set(await demCoSan());
+        const canTai = co.size === tong ? slugs : slugs.filter((s) => !co.has(s));
+        dung.current = false;
+        setTt({ kieu: 'dang-tai', xong: 0, tong: canTai.length, dangDung: false });
+        const kq = await taiNhieu(
+            canTai,
+            ({ xong }) => setTt((cu) => (cu.kieu === 'dang-tai' ? { ...cu, xong } : cu)),
+            () => dung.current,
+        );
+        setTt({ kieu: 'yen', coSan: (await demCoSan()).length, loi: kq.loi !== null });
+    };
+    const bamDung = () => {
+        dung.current = true;
+        setTt((cu) => (cu.kieu === 'dang-tai' ? { ...cu, dangDung: true } : cu));
+    };
+
+    const du = tt.kieu === 'yen' && tt.coSan === tong;
+    return (
+        <div className="mt-1 mb-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+            {tt.kieu === 'dang-tai' ? (
+                <>
+                    <p role="status" className="text-label text-ink-2 tabular-nums">
+                        {t('taiVe.dangTaiMuc', { xong: tt.xong, tong: tt.tong })}
+                    </p>
+                    <button type="button" onClick={bamDung} disabled={tt.dangDung} className={`${NUT} border border-line-strong hover:bg-sunken disabled:opacity-60`}>
+                        <Square size={16} aria-hidden="true" />
+                        {t('taiVe.dung')}
+                    </button>
+                </>
+            ) : (
+                <>
+                    <button type="button" onClick={() => void tai()} className={du ? `${NUT} text-tim hover:bg-tim-tint` : `${NUT} border border-line-strong hover:bg-sunken`}>
+                        {du ? <RotateCw size={16} aria-hidden="true" /> : <Download size={18} aria-hidden="true" />}
+                        {du ? t('taiVe.taiLai') : t('taiVe.nutMuc')}
+                    </button>
+                    <p role="status" className="text-label text-ink-2 tabular-nums">
+                        {tt.loi && <span className="mr-2 font-semibold text-danger">{t('taiVe.loi')}</span>}
+                        {tt.coSan > 0 && (
+                            <span className={du ? 'inline-flex items-center gap-1.5 text-ink' : undefined}>
+                                {du && <CircleCheck size={16} aria-hidden="true" className="shrink-0 text-tim" />}
+                                {t('taiVe.daTaiMuc', { xong: tt.coSan, tong })}
+                            </span>
+                        )}
+                    </p>
+                </>
             )}
         </div>
     );

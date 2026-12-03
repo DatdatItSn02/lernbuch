@@ -92,11 +92,13 @@ it('has_password đúng hai trường hợp; google chỉ có khi đã liên k�
 
 it('hai trang pháp lý mở được ở hai tiếng, cả khi xem thử; có phiên bản, dòng bản nháp, số ngày chờ xoá', function () {
     $this->get('/dieu-khoan')->assertOk()->assertSee('Điều khoản sử dụng')->assertSee(config('phap_ly.phien_ban'))->assertSee('Bản nháp')->assertSee('sau 7 ngày');
-    $this->get('/quyen-rieng-tu')->assertOk()->assertSee('Quyền riêng tư')->assertSee('alwaysdata')->assertSee('Gemini');
+    $this->get('/quyen-rieng-tu')->assertOk()->assertSee('Quyền riêng tư')->assertSee('alwaysdata')->assertSee('Gemini')
+        ->assertSee('Lỗi kỹ thuật của app (thông điệp lỗi, trang đang mở, loại trình duyệt), giữ 90 ngày.');
 
     $this->withUnencryptedCookie('ngon_ngu', 'en');
     $this->get('/dieu-khoan')->assertOk()->assertSee('Terms of use')->assertSee('Draft')->assertDontSee('Điều khoản sử dụng');
-    $this->get('/quyen-rieng-tu')->assertOk()->assertSee('Privacy policy')->assertSee('after 7 days');
+    $this->get('/quyen-rieng-tu')->assertOk()->assertSee('Privacy policy')->assertSee('after 7 days')
+        ->assertSee('Technical errors in the app (error message, page open, browser type), kept 90 days.');
 
     $this->unencryptedCookies = [];
     config(['app.xem_thu' => true, 'phap_ly.nhap' => false]);

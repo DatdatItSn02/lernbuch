@@ -5,7 +5,7 @@ import { chuLoi } from '../components/ai/CongAi';
 import { Choice } from '../components/Choice';
 import { MayDangNhap } from '../components/MayDangNhap';
 import { Sheet } from '../components/Shell';
-import { CAC_NGON_NGU, ghiCookieNgonNgu, laMaNgonNgu, ngonNgu, t, trang, type Khoa, type MaNgonNgu } from '../i18n';
+import { CAC_NGON_NGU, ghiCookieNgonNgu, laMaNgonNgu, ngonNgu, so, t, trang, type Khoa, type MaNgonNgu } from '../i18n';
 import { guiDongY } from '../lib/ai';
 import { api, LoiApi } from '../lib/api';
 import { useCaiApp } from '../lib/caiApp';
@@ -13,10 +13,14 @@ import { taiDuLieu, xinXoa } from '../lib/taiKhoanDuLieu';
 import { batPush, dangCoPush, GIO_NHAC, guiLaiPush, tatPush, type KetQuaPush, type NhacHocApi } from '../lib/nhacHoc';
 import { cacMuiGio } from '../lib/muiGio';
 import { tenThu } from '../lib/thu';
-import { donMay, KHO_API } from '../lib/offline';
+import { cacGoi, donMay, KHO_API, taiNhieu, xoaChuDeTai, xoaHetTai, type GoiChuDe } from '../lib/offline';
+import { guiLaiKetQua, soKetQuaCho } from '../lib/baiTap';
+import { guiDi, useHangCho } from '../lib/hangCho';
+import { guiGhiSau, useGhiSau } from '../lib/ghiSau';
+import { cacChuongTai, taiChuong, xoaChuongTai, type ChuongTai } from '../lib/taiVe';
 import { useApi } from '../lib/useApi';
 import { useTitle } from '../lib/useTitle';
-import { DAILY_GOALS, NEW_COUNTS, REVIEW_LIMITS, canPersist, useStore, type FontSize, type Lang, type NewCount, type ReviewLimit, type Season, type Settings, type Theme } from '../state/store';
+import { DAILY_GOALS, NEW_COUNTS, REVIEW_LIMITS, canPersist, useStore, useTuTaiChuDe, type FontSize, type Lang, type NewCount, type ReviewLimit, type Season, type Settings, type Theme } from '../state/store';
 import { coMatKhau, MUC_TIEU, useTaiKhoan, type HoSoMoi, type MucTieu, type TrangThaiLuu } from '../state/taiKhoan';
 
 const SEASON_NAME = { spring: 'caiDat.muaXuan', summer: 'caiDat.muaHa', autumn: 'caiDat.muaThu', winter: 'caiDat.muaDong' } as const satisfies Record<Exclude<Season, 'auto'>, Khoa>;
@@ -489,12 +493,202 @@ function TaiKhoanPhan({ onDaXoa }: { onDaXoa: (han: number) => void }) {
 
             {!toi.guest && <MayDangNhap />}
 
+            {!toi.guest && <HocNgoaiTuyen />}
+
             {!toi.guest && <DuLieuPhan email={toi.email} hoiMatKhau={coMatKhau(toi)} onDaXoa={onDaXoa} />}
 
             <CaiApp />
 
             {!toi.guest && <DangXuat />}
         </>
+    );
+}
+
+type DaTai = { goi: GoiChuDe[]; chuong: Record<string, ChuongTai> };
+
+/** Những gì đã tải về máy này, dung lượng đang dùng (MB, trình duyệt không cho biết thì null), số kết quả bài tập chờ gửi. */
+async function docMay(): Promise<{ daTai: DaTai; mb: number | null; baiTap: number }> {
+    let mb: number | null = null;
+    try {
+        const uoc = await navigator.storage?.estimate?.();
+        if (uoc?.usage !== undefined) mb = Math.round(uoc.usage / 1048576);
+    } catch {
+        // không có thì ẩn dòng dung lượng
+    }
+    return { daTai: { goi: await cacGoi(), chuong: cacChuongTai() }, mb, baiTap: soKetQuaCho() };
+}
+type ViecTai = { kieu: 'yen' } | { kieu: 'lam-moi'; xong: number; tong: number } | { kieu: 'hoi-xoa' } | { kieu: 'da-xoa' } | { kieu: 'loi' };
+
+/**
+ * Học khi mất mạng (G3 tuần 9): công tắc tự tải, những gì đã tải về máy này (xoá từng cái), dung lượng, làm mới tất cả,
+ * xoá tất cả (xác nhận tại chỗ), và số việc còn chờ gửi. Chỉ cho tài khoản thật (khách xem thử không có).
+ */
+function HocNgoaiTuyen() {
+    const uid = useId();
+    const [tuTai, datTuTai] = useTuTaiChuDe();
+    const [daTai, setDaTai] = useState<DaTai | null>(null);
+    const [mb, setMb] = useState<number | null>(null);
+    const [viec, setViec] = useState<ViecTai>({ kieu: 'yen' });
+    const hang = useHangCho();
+    const thayDoi = useGhiSau();
+    const [baiTap, setBaiTap] = useState(soKetQuaCho);
+
+    const ap = (kq: Awaited<ReturnType<typeof docMay>>) => {
+        setDaTai(kq.daTai);
+        setMb(kq.mb);
+        setBaiTap(kq.baiTap);
+    };
+    const docLai = () => docMay().then(ap);
+    useEffect(() => {
+        let huy = false;
+        void docMay().then((kq) => !huy && ap(kq));
+        return () => {
+            huy = true;
+        };
+    }, []);
+
+    if (!daTai) return null;
+    const cacChuong = Object.entries(daTai.chuong);
+    const soThe = daTai.goi.reduce((n, g) => n + g.cards.length, 0);
+    const coGi = daTai.goi.length + cacChuong.length > 0;
+    const choGui = hang.cho + baiTap + thayDoi;
+    const dangLam = viec.kieu === 'lam-moi';
+
+    const lamMoi = async () => {
+        const slugs = daTai.goi.map((g) => g.slug);
+        const ma = cacChuong.map(([code]) => code);
+        const tong = slugs.length + ma.length;
+        setViec({ kieu: 'lam-moi', xong: 0, tong });
+        const kq = await taiNhieu(slugs, ({ xong }) => setViec({ kieu: 'lam-moi', xong, tong }));
+        let loi = kq.loi !== null;
+        let xong = slugs.length;
+        for (const code of ma) {
+            if (loi) break;
+            try {
+                await taiChuong(code);
+            } catch {
+                loi = true;
+            }
+            setViec({ kieu: 'lam-moi', xong: ++xong, tong });
+        }
+        setViec(loi ? { kieu: 'loi' } : { kieu: 'yen' });
+        await docLai();
+    };
+    const xoaHet = async () => {
+        await xoaHetTai();
+        setViec({ kieu: 'da-xoa' });
+        await docLai();
+    };
+    const guiNgay = async () => {
+        await Promise.all([guiDi(), guiLaiKetQua(), guiGhiSau()].map((p) => Promise.resolve(p).catch(() => {})));
+        setBaiTap(soKetQuaCho());
+    };
+    const nut = 'inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong px-4 font-semibold hover:bg-sunken disabled:opacity-60';
+    const nutXoa = 'inline-flex min-h-11 shrink-0 items-center rounded-md px-3 text-label font-semibold text-ink-2 hover:bg-sunken hover:text-ink';
+
+    return (
+        <section aria-labelledby={`${uid}-ngoai-tuyen`} className="mt-10 border-t border-line pt-6">
+            <h2 id={`${uid}-ngoai-tuyen`} className="text-title font-bold">
+                {t('ngoaiTuyen.tieuDe')}
+            </h2>
+            <label className="mt-3 flex min-h-11 cursor-pointer items-start gap-3">
+                <input
+                    type="checkbox"
+                    checked={tuTai}
+                    aria-describedby={`${uid}-tu-tai`}
+                    onChange={(e) => datTuTai(e.target.checked)}
+                    className="mt-1 size-5 shrink-0 accent-tim"
+                />
+                <span>
+                    <span className="font-semibold">{t('ngoaiTuyen.tuTai')}</span>
+                    <span id={`${uid}-tu-tai`} className="block text-label text-ink-2">
+                        {t('ngoaiTuyen.tuTaiMoTa')}
+                    </span>
+                </span>
+            </label>
+
+            <p className="mt-4">
+                {coGi ? t('ngoaiTuyen.daTai', { chuDe: so(daTai.goi.length), the: so(soThe), chuong: so(cacChuong.length) }) : t('ngoaiTuyen.chuaCo')}
+            </p>
+            {mb !== null && <p className="text-label text-ink-2 tabular-nums">{t('ngoaiTuyen.dungLuong', { mb: so(mb) })}</p>}
+            {coGi && (
+                <details className="mt-2 max-w-xl">
+                    <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold underline-offset-2 hover:underline">{t('ngoaiTuyen.xemDanhSach')}</summary>
+                    <ul className="border-t border-line">
+                        {daTai.goi.map((g) => (
+                            <li key={`g-${g.slug}`} className="flex items-center gap-3 border-b border-line py-1">
+                                <span className="min-w-0 flex-1 break-words">{g.topic.name}</span>
+                                <button
+                                    type="button"
+                                    onClick={() => void xoaChuDeTai(g.slug).then(docLai)}
+                                    aria-label={`${t('taiVe.xoa')}: ${g.topic.name}`}
+                                    className={nutXoa}
+                                >
+                                    {t('taiVe.xoa')}
+                                </button>
+                            </li>
+                        ))}
+                        {cacChuong.map(([code, ch]) => (
+                            <li key={`c-${code}`} className="flex items-center gap-3 border-b border-line py-1">
+                                <span className="min-w-0 flex-1 break-words">{ch.name}</span>
+                                <button
+                                    type="button"
+                                    onClick={() => void xoaChuongTai(code).then(docLai)}
+                                    aria-label={`${t('taiChuong.xoa')}: ${ch.name}`}
+                                    className={nutXoa}
+                                >
+                                    {t('taiChuong.xoa')}
+                                </button>
+                            </li>
+                        ))}
+                    </ul>
+                </details>
+            )}
+
+            {coGi && (
+                <div className="mt-4 flex flex-wrap gap-2">
+                    <button type="button" onClick={() => void lamMoi()} disabled={dangLam} className={nut}>
+                        {t('ngoaiTuyen.lamMoi')}
+                    </button>
+                    {viec.kieu !== 'hoi-xoa' && (
+                        <button type="button" onClick={() => setViec({ kieu: 'hoi-xoa' })} disabled={dangLam} className={nut}>
+                            {t('ngoaiTuyen.xoaHet')}
+                        </button>
+                    )}
+                </div>
+            )}
+            {viec.kieu === 'hoi-xoa' && (
+                <div className="mt-3 max-w-xl border-y border-line py-3">
+                    <p className="font-semibold">{t('ngoaiTuyen.xoaHetHoi')}</p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                        <button
+                            type="button"
+                            onClick={() => void xoaHet()}
+                            className="inline-flex min-h-11 items-center rounded-md border border-danger bg-sheet px-4 font-semibold text-danger hover:bg-danger-tint"
+                        >
+                            {t('ngoaiTuyen.xoaHetCo')}
+                        </button>
+                        <button type="button" onClick={() => setViec({ kieu: 'yen' })} className={nut}>
+                            {t('caiDat.huy')}
+                        </button>
+                    </div>
+                </div>
+            )}
+            <p role="status" className={`mt-2 min-h-6 text-label tabular-nums ${viec.kieu === 'loi' ? 'font-semibold text-danger' : 'text-ink-2'}`}>
+                {viec.kieu === 'lam-moi' && t('ngoaiTuyen.dangLamMoi', { xong: viec.xong, tong: viec.tong })}
+                {viec.kieu === 'loi' && t('taiVe.loi')}
+                {viec.kieu === 'da-xoa' && t('ngoaiTuyen.daXoaHet')}
+            </p>
+
+            {choGui > 0 && (
+                <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <p className="text-label tabular-nums">{t('ngoaiTuyen.choGui', { luot: so(hang.cho), baiTap: so(baiTap), thayDoi: so(thayDoi) })}</p>
+                    <button type="button" onClick={() => void guiNgay()} disabled={hang.dangGui} className={nut}>
+                        {t('ngoaiTuyen.guiNgay')}
+                    </button>
+                </div>
+            )}
+        </section>
     );
 }
 

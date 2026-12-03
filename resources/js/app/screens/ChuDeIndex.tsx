@@ -33,7 +33,7 @@ export function ChuDeIndex({ kieu = 'chu-de' }: { kieu?: Kieu }) {
                     cay.groups.length === 0 ? (
                         <p className="mt-6 text-ink-2">{t('noiDung.chuaCoNoiDung')}</p>
                     ) : (
-                        <CayChuDeView cay={cay} duongChuDe={(slug) => `/chu-de/${slug}`} />
+                        <CayChuDeView cay={cay} duongChuDe={(slug) => `/chu-de/${slug}`} taiMuc />
                     )
                 ) : loi ? (
                     <LoiTai loi={loi} taiLai={taiLai} />

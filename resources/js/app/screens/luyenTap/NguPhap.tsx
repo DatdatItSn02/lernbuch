@@ -5,6 +5,7 @@ import { useDeferredValue, useMemo, useState, type MouseEvent, type ReactNode } 
 import { Link, useParams, useSearchParams } from 'react-router';
 import { HoiNguPhap } from '../../components/ai/HoiNguPhap';
 import { DongChiCoTiengViet } from '../../components/ChiCoTiengViet';
+import { TaiChuong } from '../../components/TaiChuong';
 import { Choice } from '../../components/Choice';
 import { KhoiNguPhap, cacPhan } from '../../components/KhoiNguPhap';
 import { Sheet } from '../../components/Shell';
@@ -58,7 +59,7 @@ function DongBai({ b, doc = false }: { b: BaiNguPhapTomTat; doc?: boolean }) {
     );
 }
 
-function Mo({ tieuDe, phu, mo, children }: { tieuDe: string; phu: string; mo: boolean; children: ReactNode }) {
+function Mo({ tieuDe, phu, mo, dau, children }: { tieuDe: string; phu: string; mo: boolean; dau?: ReactNode; children: ReactNode }) {
     return (
         <details open={mo} className="group border-b border-line">
             <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-2 font-semibold [&::-webkit-details-marker]:hidden">
@@ -68,6 +69,7 @@ function Mo({ tieuDe, phu, mo, children }: { tieuDe: string; phu: string; mo: bo
                 </span>
                 <span className="shrink-0 text-label font-normal text-ink-2 tabular-nums">{phu}</span>
             </summary>
+            {dau && <div className="pl-6">{dau}</div>}
             <ul className="pb-3 pl-6">{children}</ul>
         </details>
     );
@@ -192,7 +194,7 @@ export function NguPhap() {
                                 <span className="text-label text-ink-2">{t('nguPhap.soDiem', { n: so(x.soMoi) })}</span>
                             </h2>
                             {x.cacChuong.map(({ c, bai }) => (
-                                <Mo key={c.code} tieuDe={tenChuong(c)} phu={phuChuong(bai)} mo={!!timTre || x.cacChuong.length <= 3}>
+                                <Mo key={c.code} tieuDe={tenChuong(c)} phu={phuChuong(bai)} mo={!!timTre || x.cacChuong.length <= 3} dau={<TaiChuong code={c.code} />}>
                                     <BaiTrongChuong c={c} bai={bai} daDoc={daDoc} />
                                 </Mo>
                             ))}
@@ -371,7 +373,8 @@ function NutDaDoc({ slug, read }: { slug: string; read: boolean }) {
         setDangLuu(true);
         try {
             const r = await danhDauDaDoc(slug, moi);
-            setDoc(r.data.read);
+            // Mất mạng ('cho'): giữ trạng thái vừa bấm, hàng ghi sau gửi khi có mạng
+            if (r !== 'cho') setDoc(r.data.read);
         } catch {
             setDoc(!moi);
             setLoi(true);

@@ -1,6 +1,8 @@
+import 'fake-indexeddb/auto';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { giaApi } from '../../test/fakeApi';
+import { giaApi, type Tuyen } from '../../test/fakeApi';
+import { giaCaches } from '../../test/fakeCaches';
 import { giaNoiDung } from '../../test/noiDungGia';
 import { renderApp } from '../../test/render';
 
@@ -102,5 +104,76 @@ describe('Chủ đề, Cấp độ, Giao tiếp: cây chủ đề từ API', () 
         fireEvent.click(await screen.findByRole('link', { name: /Cụm câu/ }));
         await waitFor(() => expect(where()).toBe('/cap-do?bo=phrase'));
         await waitFor(() => expect(goi.at(-1)?.url).toBe('/api/v1/chu-de?bo=phrase'));
+    });
+});
+
+// G3 tuần 9, mục tự kiểm 11: tải cả mục về máy.
+describe('Tải cả mục về máy', () => {
+    const cay = (slugs: string[]) => ({
+        collection: { code: 'vocab', name: 'Từ vựng' },
+        topic_count: slugs.length,
+        card_count: slugs.length,
+        levels: [],
+        pos: [],
+        groups: [
+            {
+                slug: 'g',
+                name: 'Nhóm',
+                topic_count: slugs.length,
+                card_count: slugs.length,
+                parents: [{ slug: 'p', name: 'Mục P', topics: slugs.map((slug) => ({ slug, name: `Chủ đề ${slug}`, icon: null, card_count: 1 })) }],
+            },
+        ],
+    });
+    const goi = (slug: string) => ({
+        json: { data: { topic: { slug, name: slug, collection: 'vocab' }, timezone: 'Asia/Ho_Chi_Minh', new_per_session: 10, saved_at: 1795744800, cards: [] } },
+    });
+    function mayChu(slugs: string[], doi: Record<string, Tuyen> = {}) {
+        giaCaches();
+        return giaApi({
+            'GET /api/v1/chu-de?bo=vocab': () => ({ json: { data: cay(slugs) } }),
+            ...Object.fromEntries(slugs.map((s) => [`GET /api/v1/hoc/tai/${s}`, () => goi(s)])),
+            ...doi,
+        });
+    }
+    const daTai = (lan: { url: string }[]) => lan.filter((g) => g.url.startsWith('/api/v1/hoc/tai/')).map((g) => g.url.slice('/api/v1/hoc/tai/'.length));
+
+    it('tải lần lượt mọi chủ đề của mục, xong thì báo số chủ đề đã có trên máy', async () => {
+        const lan = mayChu(['m1-a', 'm1-b', 'm1-c']);
+        renderApp('/chu-de');
+        fireEvent.click(await screen.findByRole('button', { name: 'Tải cả mục về máy' }));
+        expect(await screen.findByText('Đã có 3/3 chủ đề trên máy.')).toBeTruthy();
+        expect(daTai(lan)).toEqual(['m1-a', 'm1-b', 'm1-c']);
+        expect(screen.getByRole('button', { name: 'Tải lại bản mới' })).toBeTruthy();
+    });
+
+    it('lỗi giữa chừng: giữ cái đã xong, báo lỗi; bấm lại chỉ tải cái còn thiếu', async () => {
+        let hong = true;
+        const lan = mayChu(['m2-a', 'm2-b', 'm2-c'], { 'GET /api/v1/hoc/tai/m2-b': () => (hong ? { status: 500, json: {} } : goi('m2-b')) });
+        renderApp('/chu-de');
+        fireEvent.click(await screen.findByRole('button', { name: 'Tải cả mục về máy' }));
+        expect(await screen.findByText('Không tải được. Kiểm tra mạng rồi thử lại.')).toBeTruthy();
+        expect(screen.getByText('Đã có 1/3 chủ đề trên máy.')).toBeTruthy();
+        expect(daTai(lan)).toEqual(['m2-a', 'm2-b']);
+
+        hong = false;
+        lan.length = 0;
+        fireEvent.click(screen.getByRole('button', { name: 'Tải cả mục về máy' }));
+        expect(await screen.findByText('Đã có 3/3 chủ đề trên máy.')).toBeTruthy();
+        expect(daTai(lan)).toEqual(['m2-b', 'm2-c']);
+    });
+
+    it('Dừng: dừng sau chủ đề đang tải, giữ cái đã xong', async () => {
+        const lan = mayChu(['m3-a', 'm3-b', 'm3-c', 'm3-d']);
+        renderApp('/chu-de');
+        fireEvent.click(await screen.findByRole('button', { name: 'Tải cả mục về máy' }));
+        expect(await screen.findByText(/Đang tải chủ đề \d\/4…/)).toBeTruthy();
+        fireEvent.click(screen.getByRole('button', { name: 'Dừng' }));
+        const xong = await screen.findByText(/Đã có \d\/4 chủ đề trên máy\./);
+        const co = Number(/(\d)\/4/.exec(xong.textContent ?? '')?.[1]);
+        expect(co).toBeGreaterThanOrEqual(1);
+        expect(co).toBeLessThan(4);
+        expect(daTai(lan)).toHaveLength(co);
+        expect(screen.getByRole('button', { name: 'Tải cả mục về máy' })).toBeTruthy();
     });
 });

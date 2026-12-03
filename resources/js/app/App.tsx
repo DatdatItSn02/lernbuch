@@ -1,5 +1,6 @@
 import { lazy, Suspense, type ReactNode } from 'react';
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router';
+import { RanhGioiLoi } from './components/RanhGioiLoi';
 import { Sheet, Shell } from './components/Shell';
 import { DangTai } from './components/TaiNoiDung';
 import { CaiDat } from './screens/CaiDat';
@@ -45,9 +46,13 @@ function Cho({ children }: { children: ReactNode }) {
 }
 
 function ShellLayout() {
+    // Chuyển trang là dựng ranh giới mới: lỗi của màn trước không giữ lại
+    const { pathname } = useLocation();
     return (
         <Shell>
-            <Outlet />
+            <RanhGioiLoi key={pathname}>
+                <Outlet />
+            </RanhGioiLoi>
         </Shell>
     );
 }

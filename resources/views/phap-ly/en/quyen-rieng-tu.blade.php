@@ -13,6 +13,7 @@
             <li>What you send to the AI and its answers, including AI conversations.</li>
             <li>Sign-in history (kept 90 days), IP address and browser name of signed-in devices.</li>
             <li>Messages you send through Contact and Report a problem.</li>
+            <li>Technical errors in the app (error message, page open, browser type), kept 90 days.</li>
         </ul>
         <p>Pronunciation recordings are only used for scoring and then discarded; they are not stored.</p>
 

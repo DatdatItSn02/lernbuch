@@ -11,6 +11,7 @@ import { api } from '../lib/api';
 import { coTabAi } from '../lib/ai';
 import { tenLoaiTu, type MaoTu, type SoTay, type TheChiTiet } from '../lib/noiDung';
 import { tamNgungTrenMay } from '../lib/offline';
+import { suaHoacCho } from '../lib/ghiSau';
 import { quenDaTai, useApi } from '../lib/useApi';
 import { useStore, type Lang } from '../state/store';
 import { useTaiKhoan } from '../state/taiKhoan';
@@ -83,7 +84,9 @@ function WordSheet({ id }: { id: string }) {
         setLoiSao(false);
         doiSoTay({ starred: sao });
         try {
-            const kq = await api.sua<{ data: SoTay }>(`/the/${word.id}/so-tay`, { starred: sao });
+            const kq = await suaHoacCho<{ data: SoTay }>(`/the/${word.id}/so-tay`, { starred: sao });
+            // Mất mạng ('cho'): giữ sao vừa bấm, hàng ghi sau gửi khi có mạng
+            if (kq === 'cho') return;
             doiSoTay({ starred: kq.data.starred });
             quenDaTai();
         } catch {
@@ -487,7 +490,7 @@ function GrammarTab({ word }: { word: TheChiTiet }) {
     return <p className="text-ink-2">{t('theTu.chuaCoNguPhap')}</p>;
 }
 
-type TrangThaiLuu = 'yen' | 'cho' | 'dang-luu' | 'da-luu' | 'loi';
+type TrangThaiLuu = 'yen' | 'cho' | 'dang-luu' | 'da-luu' | 'se-luu' | 'loi';
 
 /** Ghi chú riêng: ngừng gõ thì tự lưu lên tài khoản; rời trang khi còn chữ chưa lưu thì gửi nốt. */
 function NoteTab({ word, onLuu }: { word: TheChiTiet; onLuu: (s: Partial<SoTay>) => void }) {
@@ -503,8 +506,15 @@ function NoteTab({ word, onLuu }: { word: TheChiTiet; onLuu: (s: Partial<SoTay>)
         choGui.current = null;
         setLuu('dang-luu');
         try {
-            const kq = await api.sua<{ data: SoTay }>(`/the/${word.id}/so-tay`, { note: chu });
+            const kq = await suaHoacCho<{ data: SoTay }>(`/the/${word.id}/so-tay`, { note: chu });
             if (lan !== lanGui.current) return;
+            if (kq === 'cho') {
+                // Mất mạng: ghi chú đã cất vào hàng ghi sau, giữ trên thẻ đang hiện
+                daGui.current = chu;
+                onLuu({ note: chu });
+                setLuu('se-luu');
+                return;
+            }
             daGui.current = kq.data.note ?? '';
             onLuu({ note: kq.data.note });
             quenDaTai();
@@ -573,6 +583,7 @@ function NoteTab({ word, onLuu }: { word: TheChiTiet; onLuu: (s: Partial<SoTay>)
             <p role="status" className="mt-1 flex min-h-11 items-center gap-3 text-label text-ink-2">
                 {luu === 'dang-luu' && t('theTu.dangLuu')}
                 {luu === 'da-luu' && t('theTu.daLuu')}
+                {luu === 'se-luu' && t('ghiSau.seLuu')}
                 {luu === 'loi' && (
                     <>
                         <span className="text-danger">{t('theTu.luuLoi')}</span>
@@ -598,10 +609,11 @@ function NutTamNgung({ theId, dangNgung }: { theId: number; dangNgung: boolean }
         setLoi(false);
         setDangGui(true);
         try {
-            const r = await api.sua<{ data: { suspended: boolean } }>(`/the/${theId}/tam-ngung`, { suspended: !ngung });
-            setNgung(r.data.suspended);
-            void tamNgungTrenMay(theId, r.data.suspended);
-            quenDaTai();
+            const r = await suaHoacCho<{ data: { suspended: boolean } }>(`/the/${theId}/tam-ngung`, { suspended: !ngung });
+            const moi = r === 'cho' ? !ngung : r.data.suspended;
+            setNgung(moi);
+            void tamNgungTrenMay(theId, moi);
+            if (r !== 'cho') quenDaTai();
         } catch {
             setLoi(true);
         } finally {

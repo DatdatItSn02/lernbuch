@@ -412,6 +412,13 @@ export async function taiNhieu(
     return kq;
 }
 
+/** Cài đặt → Xoá tất cả đã tải: mọi chủ đề (và audio của chúng) và mọi chương ngữ pháp. Tiến độ học ở máy chủ không đổi. */
+export async function xoaHetTai(): Promise<void> {
+    await noiDuoi(() => giaoDich(BANG_CHU_DE, 'readwrite', (b) => b.clear())).catch(() => {});
+    if (typeof caches !== 'undefined') await caches.delete(KHO_AUDIO).catch(() => false);
+    await xoaHetChuong().catch(() => {});
+}
+
 // ---------------------------------------------------------------- mở app, đăng xuất
 
 let daBatDau = false;

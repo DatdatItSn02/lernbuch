@@ -1,6 +1,6 @@
 // Chữ trong bài ngữ pháp theo Lernbuch (exercises.js: rich, sentences, lines, split, cleanH2): tách câu dài thành dòng,
 // tô đậm điều cần nhớ (thuật ngữ, chữ trong ngoặc kép, chữ viết hoa hết), tách dòng nhiều thứ tiếng (EN · 中 · VI).
-import { api } from './api';
+import { suaHoacCho } from './ghiSau';
 import type { Nghia, TenBai } from './baiTap';
 import { fold } from './luyen';
 
@@ -127,4 +127,4 @@ export function tenBai(b: TenBai & { title: string }): { chinh: string; duc: boo
 export const chuTimBai = (b: TenBai & { title: string }) => [b.title, b.title_de, b.title_local].filter(Boolean).join(' ');
 
 /** Đánh dấu (hoặc bỏ) bài ngữ pháp đã đọc. */
-export const danhDauDaDoc = (slug: string, read: boolean) => api.sua<{ data: { read: boolean } }>(`/ngu-phap/${encodeURIComponent(slug)}/da-doc`, { read });
+export const danhDauDaDoc = (slug: string, read: boolean) => suaHoacCho<{ data: { read: boolean } }>(`/ngu-phap/${encodeURIComponent(slug)}/da-doc`, { read });

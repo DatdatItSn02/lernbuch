@@ -217,11 +217,11 @@ describe('Tạm ngưng trên thẻ và trong phiên', () => {
         expect(goi.some((g) => g.url.includes('luot-cham'))).toBe(false);
     });
 
-    it('phiên flashcard: lỗi mạng thì báo, thẻ ở lại', async () => {
+    it('phiên flashcard: máy chủ lỗi thì báo, thẻ ở lại (mất mạng thì ghi sau: Tuan9.test)', async () => {
         moPhien(() => ({ status: 503, json: {} }));
         await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
         fireEvent.click(screen.getByRole('button', { name: 'Tạm ngưng' }));
-        await waitFor(() => expect(screen.getAllByRole('status')[0].textContent).toContain('Cần có mạng'));
+        await waitFor(() => expect(screen.getAllByRole('status')[0].textContent).toContain('Chưa lưu được'));
         expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('die Zahl');
     });
 });
