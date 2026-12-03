@@ -81,12 +81,12 @@ test('trợ năng, lịch học, tạm ngưng, sổ tay câu sai', async ({ page
     await page.goto('/app/bai-tap/lam?bo=dx-g1-1A&n=3&thu-tu=1');
     const o = page.getByRole('textbox', { name: 'Câu trả lời' });
     const bao = page.locator('main [role="status"]');
-    await expect(page.getByText('Hier ist ____ Lehrer.')).toBeVisible();
+    await expect(page.getByText('Điền vào chỗ trống', { exact: true })).toBeVisible();
     await o.fill('die');
     await o.press('Enter');
     await expect(bao).toContainText('Chưa đúng');
     await page.keyboard.press('Enter');
-    await expect(page.getByText('Das Frau heißt Anna.')).toBeVisible();
+    await expect(page.getByText('Tìm và sửa lỗi', { exact: true })).toBeVisible();
     await o.fill('Die Frau heißt Anna.');
     await o.press('Enter');
     await expect(bao).toContainText('Đúng');
