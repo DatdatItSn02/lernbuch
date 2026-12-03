@@ -561,6 +561,16 @@ dat	pest	-	tests/Feature/CheDoHocTest.php	chỉ Quiz, Ghép cặp, Hỗn hợp k
 dat	pest	-	tests/Feature/CheDoHocTest.php	Đặt câu: chỉ thẻ có câu ví dụ, cả ôn và mới; không đổi chủ đề đang học; Học tiếp đếm theo chế độ
 dat	pest	-	tests/Feature/CheDoHocTest.php	Đặt câu trong một chủ đề không có câu nào thì phiên rỗng; chế độ lạ ở Học tiếp thì 422
 dat	pest	-	tests/Feature/CheDoHocTest.php	lượt chấm ở các chế độ được xu theo chế độ: Hỗn hợp 20, Listening 15, Khó được nửa
+dat	pest	-	tests/Feature/ChuoiTest.php	(a) lỡ một ngày học, không có lượt: đứt; học lại thì 1
+dat	pest	-	tests/Feature/ChuoiTest.php	(b) lỡ một ngày, có lượt: giữ chuỗi, trừ một lượt, ngày lỡ ghi đóng băng; gọi lại không trừ thêm; học tiếp thì cộng
+dat	pest	-	tests/Feature/ChuoiTest.php	(c) lịch thứ Hai đến thứ Sáu: cuối tuần không học không làm đứt, không tốn lượt; học thứ Hai thì cộng
+dat	pest	-	tests/Feature/ChuoiTest.php	(d) lỡ hai ngày học, chỉ có một lượt: đứt, lượt còn nguyên; (e) có hai lượt: giữ, hết lượt
+dat	pest	-	tests/Feature/ChuoiTest.php	(f) học vào ngày nghỉ vẫn cộng
+dat	pest	-	tests/Feature/ChuoiTest.php	(g) lượt chấm tới trễ cho ngày cũ: đếm lại qua ngày nghỉ và ngày đóng băng
+dat	pest	-	tests/Feature/ChuoiTest.php	(h) cùng một lúc, hai múi giờ: người ở Việt Nam đã lỡ một ngày, người ở Los Angeles chưa
+dat	pest	-	tests/Feature/ChuoiTest.php	(i) vắng quá 60 ngày thì đứt, kể cả khi mọi ngày học đều đã đóng băng
+dat	pest	-	tests/Feature/ChuoiTest.php	mua đóng băng: trừ 300 xu, cộng một lượt, sổ xu đúng; thiếu xu, đủ lượt thì 422; khách 403
+dat	pest	-	tests/Feature/ChuoiTest.php	mua liền hai lần chỉ với 400 xu: lần hai thiếu xu, số dư không âm
 dat	pest	-	tests/Feature/ChuyenFsrsLenhTest.php	chạy thử: đếm theo mức, không đổi bảng nào, không bật
 dat	pest	-	tests/Feature/ChuyenFsrsLenhTest.php	--ghi: S, D đúng theo mức và số lần quên (0, 3, 8, 20), giữ dòng đã có; mức, hạn, lượt, nhật ký không đổi; bật; có nhật ký
 dat	pest	-	tests/Feature/ChuyenFsrsLenhTest.php	kiểm sau khi chuyển sai (một thẻ có mức khác mức suy từ S): lùi hết, công tắc vẫn tắt, mã 1
@@ -671,6 +681,11 @@ dat	pest	-	tests/Feature/HomNayBoSungTest.php	ngày nghỉ theo múi giờ ngư�
 dat	pest	-	tests/Feature/HomNayBoSungTest.php	giới hạn ôn: review_left giảm theo lượt ôn, từ mới không tính; phiên chỉ lấy số còn lại, hết thì chỉ còn từ mới
 dat	pest	-	tests/Feature/HomNayBoSungTest.php	tiến độ tới cấp muốn đạt: thẻ hệ thống cấp 1 tới cấp đó, đã học trừ thẻ tạm ngưng
 dat	pest	-	tests/Feature/HomNayBoSungTest.php	câu sai và thẻ tạm ngưng hiện số ở Hôm nay
+dat	pest	-	tests/Feature/HuyHieuTest.php	mỗi loại luật: dưới ngưỡng chưa nhận, đủ ngưỡng thì nhận và được thưởng xu một lần
+dat	pest	-	tests/Feature/HuyHieuTest.php	công tắc tắt, khách xem thử, huy hiệu ngưng dùng, luật lạ: không nhận gì, không lỗi
+dat	pest	-	tests/Feature/HuyHieuTest.php	chấm thẻ và làm bài tập: kết quả có achievements chỉ khi có huy hiệu mới
+dat	pest	-	tests/Feature/HuyHieuTest.php	trang Thành tích: xu, chuỗi, mọi huy hiệu kèm tiến độ (không vượt ngưỡng), 10 dòng sổ xu mới nhất; Hôm nay có badges_today
+dat	pest	-	tests/Feature/HuyHieuTest.php	Hôm nay: ngày đóng băng trong dải 14 ngày có frozen; ngày khác không có khoá này
 dat	pest	-	tests/Feature/KhoBanDichTest.php	laTiengViet: đúng với câu Việt (cả chữ hoa); sai với câu Đức, câu Anh, chữ Hán, chữ Pháp mượn with data set "dataset "câu Việt""
 dat	pest	-	tests/Feature/KhoBanDichTest.php	laTiengViet: đúng với câu Việt (cả chữ hoa); sai với câu Đức, câu Anh, chữ Hán, chữ Pháp mượn with data set "dataset "chữ hoa""
 dat	pest	-	tests/Feature/KhoBanDichTest.php	laTiengViet: đúng với câu Việt (cả chữ hoa); sai với câu Đức, câu Anh, chữ Hán, chữ Pháp mượn with data set "dataset "chỉ có ã""
