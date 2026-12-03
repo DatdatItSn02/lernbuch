@@ -84,6 +84,8 @@ test('trợ năng, lịch học, tạm ngưng, sổ tay câu sai', async ({ page
     const bao = page.locator('main [role="status"]');
     await expect(bao).toContainText('Chưa đúng');
     await page.keyboard.press('Enter');
+    await page.waitForTimeout(1000);
+    await chupDu(page, info, 'tuan5-sau-cau-sai');
     // Câu sai có thể quay lại để luyện (tuỳ số câu của phiên): gặp lại thì trả lời đúng
     const tongKet = page.getByRole('heading', { level: 1, name: /Đúng ngay lần đầu/ });
     await expect(tongKet.or(page.getByText('Ôn lại'))).toBeVisible();
