@@ -1,6 +1,6 @@
 # Việc của bạn, từ G2 tuần 3 đến nay
 
-Viết 30/11/2026, cập nhật 04/12 (G3 tuần 8 code xong). Đây là những việc chỉ bạn làm được (đặt khoá, bấm trên tài khoản của bạn, đọc và quyết định). Web thật đang chạy bình thường; không việc nào dưới đây làm web hỏng nếu để chậm. Claude không bao giờ cần biết giá trị khoá hay mật khẩu: đừng dán chúng vào khung chat.
+Viết 30/11/2026, cập nhật 04/12 (G3 tuần 8 đã lên web, tuần 9 đã soạn). Đây là những việc chỉ bạn làm được (đặt khoá, bấm trên tài khoản của bạn, đọc và quyết định). Web thật đang chạy bình thường; không việc nào dưới đây làm web hỏng nếu để chậm. Claude không bao giờ cần biết giá trị khoá hay mật khẩu: đừng dán chúng vào khung chat.
 
 ## Tóm tắt
 
@@ -17,9 +17,9 @@ Viết 30/11/2026, cập nhật 04/12 (G3 tuần 8 code xong). Đây là những
 | 9 | Xem trang Kiểm tra chất lượng | G3 tuần 1 | biết nội dung còn thiếu gì | **làm được từ 02/12** |
 | 10 | Bật lại đăng nhập khi muốn (nút ở trang quản trị) | G3 tuần 2 | không còn sửa `XEM_THU` rồi deploy | **làm được từ 03/12** |
 | 11 | Đồng ý điền 219 tên tiếng Anh của bài ngữ pháp (`dien-goi`, chế độ ghi) | G3 tuần 2 | người dùng tiếng Anh thấy tên bài bằng tiếng Anh | **xong 03/12** (219 tên); sửa từng tên ở Ngữ pháp |
-| 12 | Chọn người duyệt nội dung và bản dịch | G3 tuần 3, 8 | nhãn "chưa duyệt" được gỡ dần | trước tuần 8 |
-| 13 | Tạo mã đăng nhập Google, đặt hai secret | G3 tuần 8 | nút "Tiếp tục với Google" ở trang đăng nhập, đăng ký | làm được ngay; nút chỉ hiện sau khi tuần 8 lên web |
-| 14 | Đọc trang Điều khoản và Quyền riêng tư | G3 tuần 8 | gỡ dòng "bản nháp" trước khi mở beta | sau khi tuần 8 lên web |
+| 12 | Chọn người duyệt nội dung và bản dịch | G3 tuần 3, 8 | nhãn "chưa duyệt" được gỡ dần | lúc nào cũng được; chưa chọn thì nhãn ở lại |
+| 13 | Tạo mã đăng nhập Google, đặt hai secret | G3 tuần 8 | nút "Tiếp tục với Google" ở trang đăng nhập, đăng ký | làm được ngay (tuần 8 đã lên web) |
+| 14 | Đọc trang Điều khoản và Quyền riêng tư | G3 tuần 8 | gỡ dòng "bản nháp" trước khi mở beta | làm được ngay |
 
 **Vì sao trang quản trị của bạn chỉ có "Bảng điều khiển" (lỗi của Claude, phát hiện 02/12):** tài khoản quản trị của bạn được tạo bằng lệnh của bản đầu tiên, lúc đó lệnh chưa gán vai trò. Từ G1, mọi mục trong trang quản trị hiện theo vai trò, nên tài khoản vào được nhưng không thấy mục nào. Bản sửa đã lên web thật ngày 02/12 và đã gán vai trò "Quản trị cao nhất" cho tài khoản đó: tải lại `/admin` là thấy đủ các mục (Cài đặt AI, Trợ giúp, Nhập nội dung, Kiểm tra chất lượng).
 
@@ -123,7 +123,8 @@ Khi nào bán thật thì cần lên gói trả tiền của alwaysdata (gói Fr
 - **Dịch máy, tới 03/12:** đã lưu thêm 1.267 bản dịch ở lượt chiều 03/12, còn 646 chuỗi chưa dịch. Muốn dịch nốt thì nhắn Claude (mỗi ngày dùng tối đa nửa hạn mức Gemini).
 - **Tuần 6: trên web thật từ 03/12** (bản `cd94e80`, không có migration). Thử Tra từ (gõ sai một từ, lọc Đang học, Đã thuộc), trang chủ đề (ô lọc theo tiến độ), thẻ động từ (dòng ba dạng chính). Ở `/admin` → **Kiểm tra chất lượng** có dòng mới "Động từ chưa có dạng" (ước chừng 570 thẻ): đây là việc nội dung, sửa dần ở trang sửa thẻ hoặc thêm vào bảng động từ.
 - **Tuần 7: trên web thật từ 04/12** (bản `64cbf5a`; database được sao lưu trước). mục tiêu ngày, chuỗi, đóng băng, huy hiệu, nhắc học; diễn tập đạt (thêm 1 cột, migration 29 ms). Sau khi lên web, bạn bật thử nhắc học trên điện thoại của mình (Cài đặt → Nhắc học; iPhone cần thêm Lernbuch vào Màn hình chính trước); trần số thư mỗi ngày và công tắc chung ở `/admin` → Cài đặt học → Nhắc học. Lưu ý: khi web còn ở chế độ xem thử (khách dùng chung), khách không bật được nhắc học, không nhận huy hiệu.
-- **Tuần 8: code xong, chờ bạn đồng ý đưa lên web** (nhánh `work/g3-tuan8`, không có migration, diễn tập đạt). Có: đăng nhập Google (nút chỉ hiện sau khi bạn làm mục 13 và khi đăng nhập của website đang bật), tải dữ liệu và xoá tài khoản ở Cài đặt, trang `/dieu-khoan` và `/quyen-rieng-tu` (bản nháp, mục 14), ô đồng ý khi đăng ký, dải mời đồng ý ở Hôm nay cho người cũ, nút Duyệt của lượt nhập đòi ba mục kiểm, Sổ giấy phép tải ra CSV (trang Nguồn), trang `/admin` → Người dùng → **Đo việc học**.
+- **Tuần 8: trên web thật từ 04/12** (bản `759bd1e`, không có migration). Có: đăng nhập Google (nút chỉ hiện sau khi bạn làm mục 13 và khi đăng nhập của website đang bật), tải dữ liệu và xoá tài khoản ở Cài đặt, trang `/dieu-khoan` và `/quyen-rieng-tu` (bản nháp, mục 14), ô đồng ý khi đăng ký, dải mời đồng ý ở Hôm nay cho người cũ, nút Duyệt của lượt nhập đòi ba mục kiểm, Sổ giấy phép tải ra CSV (trang Nguồn), trang `/admin` → Người dùng → **Đo việc học**.
+- **Tuần 9: đã soạn, chưa làm** (`docs/viec-g3-tuan-9.md`): học offline đầy đủ và Sổ lỗi. **Không cần tài khoản Sentry nữa:** lỗi được ghi ngay trong web của bạn (`/admin` → Hệ thống → Sổ lỗi), mỗi sáng có thư nếu có lỗi mới. Sau tuần 9 còn việc "cổng beta": đo tải, khôi phục bản sao lưu, rà soát, báo cáo G3; lúc đó bạn quyết định có lên gói trả tiền của alwaysdata không.
 
 ## 13. Mã đăng nhập Google (cho G3 tuần 8)
 
