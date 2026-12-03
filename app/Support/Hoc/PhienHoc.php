@@ -38,20 +38,20 @@ final class PhienHoc
     /** Số thẻ tối đa của một gói học khi mất mạng (chủ đề nhỏ của Lernbuch thường dưới 100 thẻ). */
     public const GOI_TOI_DA = 500;
 
-    /** Thẻ người học được xem, kèm tiến độ của họ (p.*; thẻ chưa học thì p.card_id là NULL). */
+    /** Thẻ người học được xem, kèm tiến độ của họ (p.*; thẻ chưa học thì p.card_id là NULL); bỏ thẻ đang tạm ngưng. */
     public static function theVaTienDo(User $user): Builder
     {
         return NoiDung::cacThe($user)->leftJoin('card_progress as p', function (JoinClause $j) use ($user): void {
             $j->on('p.card_id', '=', 'cards.id')->where('p.user_id', '=', $user->id);
-        });
+        })->whereNull('p.suspended_at');
     }
 
-    /** Thẻ đến hạn trước $truocLuc (thường là đầu ngày mai): thẻ đã học có hạn từ hôm nay trở về trước, kể cả thẻ vừa Quên. */
+    /** Thẻ đến hạn trước $truocLuc (thường là đầu ngày mai): thẻ đã học có hạn từ hôm nay trở về trước, kể cả thẻ vừa Quên; trừ thẻ tạm ngưng. */
     public static function denHan(User $user, int $truocLuc): Builder
     {
         return NoiDung::cacThe($user)->join('card_progress as p', function (JoinClause $j) use ($user): void {
             $j->on('p.card_id', '=', 'cards.id')->where('p.user_id', '=', $user->id);
-        })->where('p.box', '>', 0)->where('p.due_at', '<', $truocLuc);
+        })->where('p.box', '>', 0)->where('p.due_at', '<', $truocLuc)->whereNull('p.suspended_at');
     }
 
     /**
@@ -121,7 +121,7 @@ final class PhienHoc
         $hetHom = LapLich::dauNgayMai(now()->getTimestamp(), $user->timezone);
         $on = self::locCheDo(self::denHan($user, $hetHom), $cheDo)->when($chuDe, fn (Builder $q, stdClass $t) => $q->where('cards.topic_id', $t->id))->count();
 
-        return ['review' => min($on, self::ON_TOI_DA), 'new' => $chiOn ? 0 : count(self::layTuMoi($user, $chuDe, false, $cheDo)[0])];
+        return ['review' => min($on, self::ON_TOI_DA, self::onConLai($user) ?? self::ON_TOI_DA), 'new' => $chiOn ? 0 : count(self::layTuMoi($user, $chuDe, false, $cheDo)[0])];
     }
 
     /** Lọc thẻ theo chế độ: Đặt câu chỉ lấy thẻ có câu ví dụ chính. */
@@ -231,12 +231,36 @@ final class PhienHoc
         return $ds;
     }
 
+    /**
+     * Số thẻ ôn còn được lấy hôm nay theo cài đặt "số thẻ ôn tối đa mỗi ngày" (G3 tuần 5); null là không giới hạn.
+     * Đếm theo user_daily_stats.reviews (từ mới không tính).
+     */
+    public static function onConLai(User $user): ?int
+    {
+        $gioiHan = (int) UserSetting::cua($user)['review_limit'];
+
+        if ($gioiHan <= 0) {
+            return null;
+        }
+
+        $daOn = (int) DB::table('user_daily_stats')->where('user_id', $user->id)
+            ->where('day_start', LapLich::dauNgay(now()->getTimestamp(), $user->timezone))->value('reviews');
+
+        return max(0, $gioiHan - $daOn);
+    }
+
     /** @return list<int> */
     private static function layOn(User $user, ?stdClass $chuDe, int $now, string $cheDo): array
     {
+        $toiDa = min(self::ON_TOI_DA, self::onConLai($user) ?? self::ON_TOI_DA);
+
+        if ($toiDa <= 0) {
+            return [];
+        }
+
         return self::locCheDo(self::denHan($user, LapLich::dauNgayMai($now, $user->timezone)), $cheDo)
             ->when($chuDe, fn (Builder $q, stdClass $t) => $q->where('cards.topic_id', $t->id))
-            ->orderBy('p.due_at')->orderBy('cards.id')->limit(self::ON_TOI_DA)->pluck('cards.id')->map(fn ($v) => (int) $v)->all();
+            ->orderBy('p.due_at')->orderBy('cards.id')->limit($toiDa)->pluck('cards.id')->map(fn ($v) => (int) $v)->all();
     }
 
     /**
@@ -377,7 +401,7 @@ final class PhienHoc
         $tomTat = collect(NoiDung::tomTat($dong->values(), $user))->keyBy('id');
         $viDu = DB::table('card_examples')->whereIn('card_id', $ids)->where('sort', 0)->get(['card_id', 'sentence', 'translations'])->keyBy('card_id');
         $tienDo = DB::table('card_progress')->where('user_id', $user->id)->whereIn('card_id', $ids)
-            ->get(['card_id', 'box', 'due_at', 'lapses', 'last_seen_at', 'stability', 'difficulty'])->keyBy('card_id');
+            ->get(['card_id', 'box', 'due_at', 'lapses', 'last_seen_at', 'stability', 'difficulty', 'suspended_at'])->keyBy('card_id');
         $fsrs = LichOn::fsrsTu() !== null;
         $chuDe = NoiDung::cacChuDe()->whereIn('id', $dong->pluck('topic_id')->filter()->unique()->values()->all())->get()->keyBy('id');
         $ra = [];
@@ -397,6 +421,8 @@ final class PhienHoc
                 'box' => $p !== null ? (int) $p->box : 0,
                 'due_at' => $p !== null && $p->due_at !== null ? (int) $p->due_at : null,
                 ...($fsrs ? ['fsrs' => self::trangThaiFsrs($p)] : []),
+                // Chỉ gói tải về có thẻ tạm ngưng (phiên không lấy thẻ ngưng): đánh dấu để phiên lập trên máy bỏ qua
+                ...($p !== null && $p->suspended_at !== null ? ['suspended' => true] : []),
                 ...($nhieu !== null ? ['options' => $nhieu[$id] ?? []] : []),
             ];
         }

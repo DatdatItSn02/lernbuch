@@ -7,6 +7,7 @@ use App\Support\Hoc\CaiDatHoc;
 use App\Support\Hoc\GhiLuotCham;
 use App\Support\Hoc\HomNay;
 use App\Support\Hoc\PhienHoc;
+use App\Support\Hoc\TamNgung;
 use App\Support\NoiDung;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -101,5 +102,14 @@ class HocController extends Controller
         }
 
         return NoiDung::cacChuDe()->where('slug', $slug)->where('depth', 3)->first() ?? abort(404);
+    }
+
+    /** Tạm ngưng hay học lại một thẻ (G3 tuần 5). */
+    public function tamNgung(Request $request, string $id): JsonResponse
+    {
+        $user = $this->nguoiDung($request);
+        $hopLe = $request->validate(['suspended' => ['required', 'boolean']]);
+
+        return response()->json(['data' => ['suspended' => TamNgung::dat($user, (int) $id, (bool) $hopLe['suspended'])]]);
     }
 }

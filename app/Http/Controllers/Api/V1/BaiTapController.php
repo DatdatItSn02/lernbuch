@@ -23,6 +23,22 @@ class BaiTapController extends Controller
         return response()->json(['data' => BaiTap::danhSach($this->nguoiDung($request))]);
     }
 
+    /** Sổ tay câu sai (G3 tuần 5). */
+    public function cauSai(Request $request): JsonResponse
+    {
+        $hopLe = $request->validate(['trang' => ['sometimes', 'integer', 'min:1', 'max:100000']]);
+
+        return response()->json(BaiTap::cauSai($this->nguoiDung($request), (int) ($hopLe['trang'] ?? 1)));
+    }
+
+    /** Bấm "Đã hiểu" một câu trong sổ tay câu sai, hoặc hoàn tác. */
+    public function daHieu(Request $request, string $id): JsonResponse
+    {
+        $hopLe = $request->validate(['dismissed' => ['required', 'boolean']]);
+
+        return response()->json(['data' => ['dismissed' => BaiTap::daHieu($this->nguoiDung($request), (int) $id, (bool) $hopLe['dismissed'])]]);
+    }
+
     public function phien(Request $request): JsonResponse
     {
         $user = $this->nguoiDung($request);

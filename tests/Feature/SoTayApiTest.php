@@ -72,7 +72,7 @@ it('danh sách sổ tay: lọc sao, có ghi chú, tìm chữ; sửa gần nhất
     expect(array_column($r->json('data'), 'front'))->toBe(['das Mehl', 'zahlen', 'das Brot']);
     $r->assertJsonPath('data.0.bookmark.note', 'không có số nhiều')->assertJsonPath('data.0.bookmark.starred', true)
         ->assertJsonPath('data.0.meanings.vi', 'bột mì')
-        ->assertJsonPath('meta.counts', ['all' => 3, 'starred' => 2, 'noted' => 2])
+        ->assertJsonPath('meta.counts', ['all' => 3, 'starred' => 2, 'noted' => 2, 'suspended' => 0, 'mistakes' => 0])
         ->assertJsonPath('meta.total', 3);
 
     expect(array_column($this->getJson('/api/v1/so-tay?loc=sao')->json('data'), 'front'))->toBe(['das Mehl', 'das Brot'])
@@ -90,7 +90,7 @@ it('người A không đọc, không sửa được sổ tay của người B; t
     $this->putJson('/api/v1/the/'.$m->the['der Hefezopf'].'/so-tay', ['starred' => true])->assertOk();
 
     $a = User::factory()->create();
-    $this->actingAs($a)->getJson('/api/v1/so-tay')->assertOk()->assertJsonPath('data', [])->assertJsonPath('meta.counts', ['all' => 0, 'starred' => 0, 'noted' => 0])
+    $this->actingAs($a)->getJson('/api/v1/so-tay')->assertOk()->assertJsonPath('data', [])->assertJsonPath('meta.counts', ['all' => 0, 'starred' => 0, 'noted' => 0, 'suspended' => 0, 'mistakes' => 0])
         ->assertJsonMissing(['note' => 'ghi chú riêng của B']);
     $this->getJson("/api/v1/the/{$brot}")->assertOk()->assertJsonPath('data.bookmark', ['starred' => false, 'note' => null])->assertJsonPath('data.starred', false);
     // Thẻ riêng của B: A không đánh dấu được, không biết là có

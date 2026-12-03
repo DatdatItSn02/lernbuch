@@ -27,7 +27,7 @@ final class DienCau
         $n = max(self::N_TOI_THIEU, min(self::N_TOI_DA, $n));
         $q = NoiDung::locCap(NoiDung::cacThe($user)->where('cards.collection', 'vocab')
             ->whereNotNull('cards.cloze')->where('cards.cloze', '<>', '')->whereNotNull('cards.cloze_answer')->where('cards.cloze_answer', '<>', '')
-            ->leftJoin('card_progress as p', fn (JoinClause $j) => $j->on('p.card_id', '=', 'cards.id')->where('p.user_id', '=', $user->id)), $cap);
+            ->leftJoin('card_progress as p', fn (JoinClause $j) => $j->on('p.card_id', '=', 'cards.id')->where('p.user_id', '=', $user->id))->whereNull('p.suspended_at'), $cap);
 
         $dong = $q->orderByRaw('p.card_id IS NULL')->orderByRaw('COALESCE(p.box, 0)')->inRandomOrder()->limit($n)
             ->get([...NoiDung::cotTomTat(), 'cards.topic_id', 'cards.cloze', 'cards.cloze_answer', 'p.box'])->keyBy('id');

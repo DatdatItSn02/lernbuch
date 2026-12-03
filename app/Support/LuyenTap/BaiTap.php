@@ -2,7 +2,9 @@
 
 namespace App\Support\LuyenTap;
 
+use App\Http\Middleware\KhachXemThu;
 use App\Models\User;
+use App\Support\Ai\TuChoiAi;
 use App\Support\DichMay\KhoBanDich;
 use App\Support\DichMay\NguonDich;
 use App\Support\Hoc\LapLich;
@@ -109,7 +111,7 @@ final class BaiTap
         $bo = self::cacBo()->orderBy('sort')->orderBy('id')
             ->get(['id', 'slug', 'title', 'title_en', 'section', 'level', 'grammar_lesson_id', 'description', 'group_name', 'group_name_en', 'session_size']);
         $cot = 'exercises.set_id, COUNT(*) AS n, SUM(CASE WHEN s.correct_streak >= ? THEN 1 ELSE 0 END) AS done, '
-            .'SUM(CASE WHEN s.exercise_id IS NOT NULL AND s.correct_streak = 0 THEN 1 ELSE 0 END) AS weak';
+            .'SUM(CASE WHEN s.exercise_id IS NOT NULL AND s.correct_streak = 0 AND s.dismissed_at IS NULL THEN 1 ELSE 0 END) AS weak';
         $dem = self::cacCau()
             ->leftJoin('user_exercise_stats as s', fn (JoinClause $j) => $j->on('s.exercise_id', '=', 'exercises.id')->where('s.user_id', '=', $user->id))
             ->groupBy('exercises.set_id')
@@ -193,7 +195,7 @@ final class BaiTap
         }
 
         if ($chiSai) {
-            $q->whereNotNull('s.exercise_id')->where('s.correct_streak', '<', self::DA_THUOC);
+            $q->whereNotNull('s.exercise_id')->where('s.correct_streak', '<', self::DA_THUOC)->whereNull('s.dismissed_at');
         } elseif ($boSlug === []) {
             $q->where('exercise_sets.slug', 'not like', self::TIEN_TO_ON_TAP.'%');
         }
@@ -249,6 +251,85 @@ final class BaiTap
         }
 
         return $theoBo ? $ds : self::tron($ds);
+    }
+
+    /** Số câu mỗi trang của sổ tay câu sai. */
+    public const CAU_SAI_MOI_TRANG = 20;
+
+    /** Câu thuộc sổ tay câu sai: đã sai ít nhất một lần, chưa thuộc, chưa bấm "Đã hiểu", câu và bộ đang xuất bản. */
+    private static function locCauSai(User $user): Builder
+    {
+        return self::cacCau()
+            ->join('user_exercise_stats as s', fn (JoinClause $j) => $j->on('s.exercise_id', '=', 'exercises.id')->where('s.user_id', '=', $user->id))
+            ->where('s.wrong_count', '>', 0)->where('s.correct_streak', '<', self::DA_THUOC)->whereNull('s.dismissed_at');
+    }
+
+    public static function demCauSai(User $user): int
+    {
+        return self::locCauSai($user)->count();
+    }
+
+    /**
+     * Sổ tay câu sai (G3 tuần 5): mới sai trước, kèm câu trả lời cuối, đáp án, giải thích, bộ và bài ngữ pháp.
+     *
+     * @return array{data: list<array<string, mixed>>, meta: array{page: int, pages: int, total: int}}
+     */
+    public static function cauSai(User $user, int $trang): array
+    {
+        $tong = self::demCauSai($user);
+        $soTrang = max(1, (int) ceil($tong / self::CAU_SAI_MOI_TRANG));
+        $trang = max(1, min($trang, $soTrang));
+        $dong = self::locCauSai($user)->orderByDesc('s.last_at')->orderByDesc('exercises.id')->forPage($trang, self::CAU_SAI_MOI_TRANG)->get([
+            'exercises.id', 'exercises.kind', 'exercises.prompt', 'exercises.answers', 'exercises.choices', 'exercises.hint',
+            'exercises.explanation', 'exercises.extra', 'exercise_sets.slug as set_slug', 'exercise_sets.title as set_title',
+            'exercise_sets.group_name as set_group', 'exercise_sets.description as set_note',
+            'exercise_sets.title_en as set_title_en', 'exercise_sets.group_name_en as set_group_en', 'exercise_sets.grammar_lesson_id',
+            's.last_answer', 's.wrong_count', 's.last_at',
+        ]);
+        $bai = NguPhap::cacBai()->whereIn('id', $dong->pluck('grammar_lesson_id')->filter()->unique()->values()->all())
+            ->get(['id', 'slug', 'title', ...NguPhap::COT_TEN])->keyBy('id');
+        $dich = KhoBanDich::bat();
+        $ban = $dich ? self::banDichPhien($dong->all()) : [];
+        $ds = [];
+
+        foreach ($dong as $e) {
+            $cau = self::cauCham($e);
+            $ten = self::tenBo((object) ['title' => $e->set_title, 'title_en' => $e->set_title_en, 'group_name' => $e->set_group,
+                'group_name_en' => $e->set_group_en, 'description' => $e->set_note], $ban);
+            $b = $e->grammar_lesson_id !== null ? ($bai[(int) $e->grammar_lesson_id] ?? null) : null;
+            $motCau = [
+                'id' => (int) $e->id,
+                'kind' => $cau['kind'],
+                'prompt' => $cau['prompt'],
+                'answer' => $cau['answers'][0] ?? null,
+                'last_answer' => $e->last_answer !== null ? (string) $e->last_answer : null,
+                'wrong_count' => (int) $e->wrong_count,
+                'last_at' => $e->last_at !== null ? (int) $e->last_at : null,
+                'explanation' => $e->explanation !== null && $e->explanation !== '' ? (string) $e->explanation : null,
+                'set' => ['slug' => (string) $e->set_slug, 'title' => $ten['title']],
+                'lesson' => $b !== null ? ['slug' => (string) $b->slug, 'title' => NguPhap::tenTheoTieng($b) ?? (string) $b->title] : null,
+            ];
+            $ds[] = $dich ? self::dichCau($motCau, $ban) : $motCau;
+        }
+
+        return ['data' => $ds, 'meta' => ['page' => $trang, 'pages' => $soTrang, 'total' => $tong]];
+    }
+
+    /** Bấm "Đã hiểu" (hoặc hoàn tác). Câu người đó chưa làm lần nào: 404. Khách xem thử: 403 (tài khoản dùng chung). */
+    public static function daHieu(User $user, int $cauId, bool $daHieu): bool
+    {
+        if (KhachXemThu::la($user)) {
+            throw new TuChoiAi('khach_khong_gui', 403);
+        }
+
+        $so = DB::table('user_exercise_stats')->where('user_id', $user->id)->where('exercise_id', $cauId)
+            ->update(['dismissed_at' => $daHieu ? time() : null]);
+
+        if ($so === 0 && ! DB::table('user_exercise_stats')->where('user_id', $user->id)->where('exercise_id', $cauId)->exists()) {
+            abort(404);
+        }
+
+        return $daHieu;
     }
 
     /** Trường chữ của một câu trong phiên được thay bằng bản dịch (đáp án, lựa chọn, mảnh câu không bao giờ đổi). */
@@ -574,8 +655,9 @@ final class BaiTap
             $dung = $c['score'] === ChamBaiTap::DUNG;
             $truoc = $p !== null
                 ? ['correct_count' => (int) $p->correct_count, 'wrong_count' => (int) $p->wrong_count, 'correct_streak' => (int) $p->correct_streak,
-                    'last_correct' => $p->last_correct, 'last_answer' => $p->last_answer, 'last_at' => $p->last_at !== null ? (int) $p->last_at : null]
-                : ['correct_count' => 0, 'wrong_count' => 0, 'correct_streak' => 0, 'last_correct' => null, 'last_answer' => null, 'last_at' => null];
+                    'last_correct' => $p->last_correct, 'last_answer' => $p->last_answer, 'last_at' => $p->last_at !== null ? (int) $p->last_at : null,
+                    'dismissed_at' => $p->dismissed_at !== null ? (int) $p->dismissed_at : null]
+                : ['correct_count' => 0, 'wrong_count' => 0, 'correct_streak' => 0, 'last_correct' => null, 'last_answer' => null, 'last_at' => null, 'dismissed_at' => null];
             $moiHon = $truoc['last_at'] === null || $luc >= $truoc['last_at'];
             $hang[] = [
                 'user_id' => $userId,
@@ -586,13 +668,15 @@ final class BaiTap
                 'last_correct' => $moiHon ? ($dung ? 1 : 0) : $truoc['last_correct'],
                 'last_answer' => $moiHon ? mb_substr($c['answer'], 0, 500) : $truoc['last_answer'],
                 'last_at' => $moiHon ? $luc : $truoc['last_at'],
+                // Đã bấm "Đã hiểu" mà lần mới hơn lại sai: câu quay lại sổ tay câu sai
+                'dismissed_at' => $moiHon && ! $dung ? null : $truoc['dismissed_at'],
             ];
         }
 
         DB::table('user_exercise_stats')->upsert(
             $hang,
             ['user_id', 'exercise_id'],
-            ['correct_count', 'wrong_count', 'correct_streak', 'last_correct', 'last_answer', 'last_at'],
+            ['correct_count', 'wrong_count', 'correct_streak', 'last_correct', 'last_answer', 'last_at', 'dismissed_at'],
         );
     }
 

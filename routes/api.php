@@ -44,6 +44,7 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     // Sổ tay: sao và ghi chú riêng, luôn của người đang đăng nhập
     Route::get('so-tay', [SoTayController::class, 'index']);
     Route::put('the/{id}/so-tay', [SoTayController::class, 'update'])->whereNumber('id');
+    Route::put('the/{id}/tam-ngung', [HocController::class, 'tamNgung'])->whereNumber('id');
 
     // Học: Hôm nay, phiên học, lượt chấm gửi theo lô (hàng chờ trên máy gửi lại khi có mạng)
     Route::get('hom-nay', [HocController::class, 'homNay']);
@@ -58,6 +59,8 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     Route::get('ngu-phap/{slug}', [NguPhapController::class, 'show'])->where('slug', '[A-Za-z0-9-]{1,160}');
     Route::put('ngu-phap/{slug}/da-doc', [NguPhapController::class, 'daDoc'])->where('slug', '[A-Za-z0-9-]{1,160}');
     Route::get('bai-tap', [BaiTapController::class, 'index']);
+    Route::get('so-tay/cau-sai', [BaiTapController::class, 'cauSai']);
+    Route::put('bai-tap/cau/{id}/da-hieu', [BaiTapController::class, 'daHieu'])->whereNumber('id');
     Route::get('bai-tap/phien', [BaiTapController::class, 'phien']);
     Route::post('bai-tap/ket-qua', [BaiTapController::class, 'ketQua']);
     Route::get('bai-tap/dien-cau', [BaiTapController::class, 'dienCau']);

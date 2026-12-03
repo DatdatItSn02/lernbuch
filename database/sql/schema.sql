@@ -748,6 +748,7 @@ CREATE TABLE card_progress (
   last_rating    TINYINT UNSIGNED NULL COMMENT '0 Quên, 1 Khó, 2 Tốt, 3 Dễ',
   stability      FLOAT NULL COMMENT 'dự phòng cho FSRS',
   difficulty     FLOAT NULL COMMENT 'dự phòng cho FSRS',
+  suspended_at   INT UNSIGNED NULL COMMENT 'khác NULL = đang tạm ngưng',
   first_seen_at  INT UNSIGNED NULL,
   last_seen_at   INT UNSIGNED NULL,
   PRIMARY KEY (user_id, card_id),
@@ -893,6 +894,7 @@ CREATE TABLE user_exercise_stats (
   last_correct   TINYINT(1) NULL,
   last_answer    VARCHAR(500) NULL,
   last_at        INT UNSIGNED NULL,
+  dismissed_at   INT UNSIGNED NULL COMMENT 'người học bấm Đã hiểu; về NULL khi lại sai',
   PRIMARY KEY (user_id, exercise_id),
   KEY ix_ues_wrong (user_id, last_correct, last_at),
   KEY ix_ues_exercise (exercise_id)

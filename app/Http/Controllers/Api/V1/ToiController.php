@@ -39,9 +39,10 @@ class ToiController extends Controller
             'ui_locale' => ['sometimes', 'required', 'string', Rule::in(NgonNgu::giaoDien())],
             'goal' => ['sometimes', 'nullable', 'string', Rule::in(KhoaHoc::MUC_TIEU)],
             'level' => ['sometimes', 'nullable', 'integer', 'between:'.($khoa->level_min ?? 1).','.($khoa->level_max ?? 4)],
+            'target_level' => ['sometimes', 'nullable', 'integer', 'between:'.($khoa->level_min ?? 1).','.($khoa->level_max ?? 4)],
         ]);
 
-        $mucTieu = array_intersect_key($hopLe, array_flip(['goal', 'level']));
+        $mucTieu = array_intersect_key($hopLe, array_flip(['goal', 'level', 'target_level']));
 
         if ($mucTieu !== [] && $khoa === null) {
             throw ValidationException::withMessages([array_key_first($mucTieu) => __('api.chua_co_khoa_hoc')]);
@@ -67,6 +68,10 @@ class ToiController extends Controller
 
             if (array_key_exists('level', $mucTieu)) {
                 $thayDoi['placement_level'] = $mucTieu['level'];
+            }
+
+            if (array_key_exists('target_level', $mucTieu)) {
+                $thayDoi['level_goal'] = $mucTieu['target_level'];
             }
 
             KhoaHoc::luuMucTieu($user, $khoa, $thayDoi);

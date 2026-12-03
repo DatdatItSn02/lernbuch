@@ -186,6 +186,7 @@ class NoiDungController extends Controller
             'topic' => $chuDe !== null ? NoiDung::tenGon($chuDe) : null,
             'nav' => $chuDe !== null ? self::viTri($user, $t) : null,
             'bookmark' => ['starred' => (bool) ($soTay->is_starred ?? false), 'note' => $soTay->note ?? null],
+            'suspended' => DB::table('card_progress')->where('user_id', $user->id)->where('card_id', $t->id)->whereNotNull('suspended_at')->exists(),
             ...$co,
         ]]);
     }

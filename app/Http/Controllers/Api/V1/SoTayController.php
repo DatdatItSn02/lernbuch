@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Support\Hoc\TamNgung;
+use App\Support\LuyenTap\BaiTap;
 use App\Support\NoiDung;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Database\Query\JoinClause;
@@ -24,7 +26,7 @@ class SoTayController extends Controller
     {
         $user = $this->nguoiDung($request);
         $hopLe = $request->validate([
-            'loc' => ['sometimes', 'nullable', Rule::in(['sao', 'ghi-chu'])],
+            'loc' => ['sometimes', 'nullable', Rule::in(['sao', 'ghi-chu', 'tam-ngung'])],
             'tim' => ['sometimes', 'nullable', 'string', 'max:100'],
             'trang' => ['sometimes', 'integer', 'min:1', 'max:100000'],
         ]);
@@ -32,6 +34,12 @@ class SoTayController extends Controller
         $goc = fn (): Builder => NoiDung::cacThe($user)
             ->join('user_card_notes as so_tay', fn (JoinClause $j) => $j->on('so_tay.card_id', '=', 'cards.id')->where('so_tay.user_id', '=', $user->id))
             ->where(fn (Builder $q) => $q->where('so_tay.is_starred', 1)->orWhereNotNull('so_tay.note'));
+        $tamNgung = ($hopLe['loc'] ?? null) === 'tam-ngung';
+
+        if ($tamNgung) {
+            return $this->tamNgung($request, $hopLe, $goc);
+        }
+
         $loc = fn (): Builder => NoiDung::locChu($goc(), $hopLe['tim'] ?? null)
             ->when(($hopLe['loc'] ?? null) === 'sao', fn (Builder $q) => $q->where('so_tay.is_starred', 1))
             ->when(($hopLe['loc'] ?? null) === 'ghi-chu', fn (Builder $q) => $q->whereNotNull('so_tay.note'));
@@ -53,12 +61,58 @@ class SoTayController extends Controller
             'data' => $the,
             'meta' => [
                 'page' => $trang, 'per_page' => NoiDung::MOI_TRANG, 'total' => $tong, 'pages' => $soTrang,
-                'counts' => [
-                    'all' => $goc()->count(),
-                    'starred' => $goc()->where('so_tay.is_starred', 1)->count(),
-                    'noted' => $goc()->whereNotNull('so_tay.note')->count(),
-                ],
+                'counts' => $this->soDem($request, $goc),
             ],
+        ]);
+    }
+
+    /**
+     * @param  callable(): Builder  $goc
+     * @return array{all: int, starred: int, noted: int, suspended: int, mistakes: int}
+     */
+    private function soDem(Request $request, callable $goc): array
+    {
+        $user = $this->nguoiDung($request);
+
+        return [
+            'all' => $goc()->count(),
+            'starred' => $goc()->where('so_tay.is_starred', 1)->count(),
+            'noted' => $goc()->whereNotNull('so_tay.note')->count(),
+            'suspended' => TamNgung::dem($user),
+            'mistakes' => BaiTap::demCauSai($user),
+        ];
+    }
+
+    /**
+     * Mục "Tạm ngưng" của sổ tay (G3 tuần 5): thẻ đang tạm ngưng, mới ngưng trước, kèm sao và ghi chú nếu có.
+     *
+     * @param  array<string, mixed>  $hopLe
+     * @param  callable(): Builder  $goc
+     */
+    private function tamNgung(Request $request, array $hopLe, callable $goc): JsonResponse
+    {
+        $user = $this->nguoiDung($request);
+        $loc = fn (): Builder => NoiDung::locChu(NoiDung::cacThe($user)
+            ->join('card_progress as p', fn (JoinClause $j) => $j->on('p.card_id', '=', 'cards.id')->where('p.user_id', '=', $user->id))
+            ->leftJoin('user_card_notes as so_tay', fn (JoinClause $j) => $j->on('so_tay.card_id', '=', 'cards.id')->where('so_tay.user_id', '=', $user->id))
+            ->whereNotNull('p.suspended_at'), $hopLe['tim'] ?? null);
+
+        $tong = $loc()->count();
+        $soTrang = max(1, (int) ceil($tong / NoiDung::MOI_TRANG));
+        $trang = min((int) ($hopLe['trang'] ?? 1), $soTrang);
+        $dong = $loc()->select([...NoiDung::cotTomTat(), 'so_tay.is_starred', 'so_tay.note', 'so_tay.updated_at AS so_tay_luc'])
+            ->orderByDesc('p.suspended_at')->orderByDesc('cards.id')->forPage($trang, NoiDung::MOI_TRANG)->get();
+        $theoId = $dong->keyBy('id');
+
+        $the = array_map(fn (array $t) => [...$t, 'bookmark' => [
+            'starred' => (bool) ($theoId[$t['id']]->is_starred ?? false),
+            'note' => $theoId[$t['id']]->note,
+            'updated_at' => $theoId[$t['id']]->so_tay_luc !== null ? (int) $theoId[$t['id']]->so_tay_luc : null,
+        ], 'suspended' => true], NoiDung::tomTat($dong, $user));
+
+        return response()->json([
+            'data' => $the,
+            'meta' => ['page' => $trang, 'per_page' => NoiDung::MOI_TRANG, 'total' => $tong, 'pages' => $soTrang, 'counts' => $this->soDem($request, $goc)],
         ]);
     }
 

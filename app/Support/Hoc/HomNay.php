@@ -4,6 +4,8 @@ namespace App\Support\Hoc;
 
 use App\Models\User;
 use App\Models\UserSetting;
+use App\Support\KhoaHoc;
+use App\Support\LuyenTap\BaiTap;
 use App\Support\NoiDung;
 use DateTimeImmutable;
 use DateTimeZone;
@@ -38,6 +40,8 @@ final class HomNay
         $chuoi = $tong !== null && $tong->streak_last_day !== null && (int) $tong->streak_last_day >= $homQua ? (int) $tong->streak_current : 0;
         $thongKeHomNay = DB::table('user_daily_stats')->where('user_id', $user->id)->where('day_start', $homNay)->first();
         $daOn = $thongKeHomNay !== null ? (int) $thongKeHomNay->reviews + (int) $thongKeHomNay->new_cards : 0;
+        $gioiHan = (int) $caiDat['review_limit'];
+        $ngayHoc = $caiDat['study_days'];
 
         return [
             'date' => self::ngay($homNay, $tz),
@@ -58,9 +62,44 @@ final class HomNay
             'coins_today' => $thongKeHomNay !== null ? (int) $thongKeHomNay->coins : 0,
             'streak' => $chuoi,
             'streak_longest' => $tong !== null ? (int) $tong->streak_longest : 0,
-            'days' => self::muoiBonNgay($user, $homNay, $daOn),
+            // Ngày nghỉ chỉ thêm khoá rest khi là ngày nghỉ: người học mọi ngày thì dải 14 ngày y như trước tuần 5
+            'days' => array_map(fn (array $d) => in_array(self::thu($d['date']), $ngayHoc, true) ? $d : [...$d, 'rest' => true], self::muoiBonNgay($user, $homNay, $daOn)),
             'due_topics' => self::denHanTheoChuDe($user, $mai),
+            // G3 tuần 5: ngày nghỉ, giới hạn ôn, câu sai, thẻ tạm ngưng, tiến độ tới cấp muốn đạt
+            'rest_day' => ! in_array(self::thu(self::ngay($homNay, $tz)), $ngayHoc, true),
+            'review_limit' => $gioiHan,
+            'review_left' => $gioiHan > 0 ? max(0, $gioiHan - ($thongKeHomNay !== null ? (int) $thongKeHomNay->reviews : 0)) : null,
+            'suspended' => TamNgung::dem($user),
+            'mistakes' => BaiTap::demCauSai($user),
+            'target' => self::mucTieuCap($user),
         ];
+    }
+
+    /** Thứ ISO (1 = thứ Hai … 7 = Chủ nhật) của một ngày dạng Y-m-d. */
+    private static function thu(string $ngay): int
+    {
+        return (int) (new DateTimeImmutable($ngay, new DateTimeZone('UTC')))->format('N');
+    }
+
+    /**
+     * Tiến độ tới cấp muốn đạt: thẻ hệ thống từ cấp 1 tới cấp đó, bao nhiêu thẻ đã học (không tính thẻ tạm ngưng).
+     *
+     * @return array{level: int, learned: int, total: int}|null
+     */
+    private static function mucTieuCap(User $user): ?array
+    {
+        $khoa = KhoaHoc::hienTai($user);
+        $cap = $khoa !== null ? DB::table('user_courses')->where('user_id', $user->id)->where('course_id', $khoa->id)->value('level_goal') : null;
+
+        if ($cap === null) {
+            return null;
+        }
+
+        $dem = NoiDung::cacThe($user)->whereNull('cards.owner_user_id')->whereBetween('cards.level', [1, (int) $cap])
+            ->leftJoin('card_progress as p', fn ($j) => $j->on('p.card_id', '=', 'cards.id')->where('p.user_id', '=', $user->id))
+            ->selectRaw('COUNT(*) AS tong, SUM(CASE WHEN p.box >= 1 AND p.suspended_at IS NULL THEN 1 ELSE 0 END) AS da')->first();
+
+        return ['level' => (int) $cap, 'learned' => (int) ($dem->da ?? 0), 'total' => (int) ($dem->tong ?? 0)];
     }
 
     /**

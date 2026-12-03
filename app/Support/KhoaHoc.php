@@ -42,7 +42,7 @@ final class KhoaHoc
         return $ds;
     }
 
-    /** @return array{slug: string, level_min: int, level_max: int, goal: string|null, level: int|null}|null */
+    /** @return array{slug: string, level_min: int, level_max: int, goal: string|null, level: int|null, target_level: int|null}|null */
     public static function choApi(User $user, ?stdClass $khoa): ?array
     {
         if ($khoa === null) {
@@ -59,6 +59,7 @@ final class KhoaHoc
             'level_max' => (int) $khoa->level_max,
             'goal' => $mucTieu,
             'level' => $trinhDo,
+            'target_level' => $dang !== null && $dang->level_goal !== null ? (int) $dang->level_goal : null,
         ];
     }
 
@@ -66,7 +67,7 @@ final class KhoaHoc
      * Ghi mục tiêu (goal) và trình độ tự chọn (placement_level) có trong $thayDoi, giữ phần còn lại;
      * lần đầu thì ghi danh vào khoá học.
      *
-     * @param  array{goal?: string|null, placement_level?: int|null}  $thayDoi
+     * @param  array{goal?: string|null, placement_level?: int|null, level_goal?: int|null}  $thayDoi
      */
     public static function luuMucTieu(User $user, stdClass $khoa, array $thayDoi): void
     {
