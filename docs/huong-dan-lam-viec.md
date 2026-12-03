@@ -215,6 +215,17 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Quản trị | khối "Lịch ôn" ở `TrangCaiDatHoc` (chỉ đọc) | |
 | Test | `FsrsTest`, `LichFsrsTest`, `ChuyenFsrsLenhTest`, `fsrs.test.ts`, `srs.test.ts`; test trình duyệt chạy ở lịch FSRS (`web-checks.sh`) | Pest không bật công tắc trừ khi test gọi `LichOn::bat` |
 
+**Có thêm từ tuần 5 của G3** (Hôm nay và Cài đặt bổ sung, sổ tay câu sai, tạm ngưng)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Cài đặt mới | `UserSetting` (`study_days`, `review_limit`, `high_contrast`, `reduced_motion` trong `prefs`), `CaiDatController`; cấp muốn đạt là `user_courses.level_goal` (`target_level` ở `toi/ho-so`) | App: `Settings` ở `store.tsx`, `tuApi`, `veApi`, `khacNhau` |
+| Tạm ngưng | `card_progress.suspended_at`, `TamNgung` (`dat`, `dem`), `PUT the/{id}/tam-ngung` | `theVaTienDo`, `denHan` đã bỏ thẻ ngưng: truy vấn tiến độ mới nên đi qua hai hàm này; học lại thẻ chưa học thì xoá dòng |
+| Sổ tay câu sai | `user_exercise_stats.dismissed_at`, `BaiTap::cauSai`, `demCauSai`, `daHieu`; `GET so-tay/cau-sai`, `PUT bai-tap/cau/{id}/da-hieu` | Lại sai thì `ghiThongKeCau` đặt `dismissed_at` về NULL |
+| Hôm nay, giới hạn ôn | `HomNay::cua` (`rest_day`, `review_limit`, `review_left`, `suspended`, `mistakes`, `target`, `days[].rest` chỉ khi là ngày nghỉ), `PhienHoc::onConLai` | App: `soOnHomNay` ở `lib/hoc.ts` |
+| Trợ năng | `html[data-contrast="high"]`, `html[data-motion="reduce"]` (`store.tsx`, `app.blade.php`), khối màu ở `design/tokens.css`, `giamChuyenDong()` | `palette_check.py` kiểm bảng tương phản cao ở mức 7:1 |
+| Màn | `TroNang`, `LichHoc` ở `CaiDat.tsx`; `ThemHomNay` ở `HomNay.tsx`; `soTay/CauSai.tsx`; `NutTamNgung` ở `TheTu.tsx`; nút Tạm ngưng ở `Hoc.tsx`; `tamNgungTrenMay` ở `offline.ts`; `tenThu` ở `lib/thu.ts` | Test: `Tuan5.test.tsx`, `tests/e2e/tuan5.spec.ts` (tài khoản 20) |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**
@@ -224,6 +235,8 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - `settings.value` là cột JSON: ghi bằng `json_encode`, đọc bằng `json_decode((string) ..., true)`.
 - Chuỗi mẫu có ngoặc nhọn của JSON: thay `{ten}` bằng `strtr` với danh sách khoá rõ ràng, đừng dùng regex bắt mọi `{...}`.
 - `seed.sql` phải chạy hai lần không nhân đôi; CI đếm 5 gói, 40 quyền lợi, 10 prompt. Đừng thêm dòng vào ba bảng đó.
+- Test Pest gọi hàm trợ giúp của file test khác: đừng `require_once` file đó (Pest nạp mọi file test, khai báo hàm hai lần là lỗi); chép hàm sang file mình với tên khác.
+- Thêm khoá vào một mảng API mà test cũ so nguyên mảng (`toBe([...])`): chỉ thêm khoá khi khác giá trị trung tính, như `days[].rest`, để test cũ khỏi phải sửa.
 - Cột `FLOAT` (stability, difficulty) đọc qua PDO ra `2.3099999…`: luôn đọc qua `Fsrs::doc`; test so thì `round(…, 2)`.
 - MySQL 8 trả tên cột của `information_schema` viết hoa (`TABLE_NAME`): luôn đặt bí danh (`selectRaw('table_name as ten')`).
 - Bash: `${*##mẫu}` cắt **từng** tham số rồi mới nối lại; muốn cắt cả chuỗi thì gán `a="$*"` trước.
