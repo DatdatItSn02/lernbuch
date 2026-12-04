@@ -7,7 +7,7 @@ use App\Support\CongKhai\CongKhai;
 
 function bangChuNguPhap(string $ham): array
 {
-    $bang = json_decode((string) file_get_contents(base_path('tests/chung/ngu-phap-chu.json')), true);
+    $bang = json_decode((string) file_get_contents(__DIR__.'/../chung/ngu-phap-chu.json'), true);
 
     return array_map(fn (array $ca) => [$ca['vao'], $ca['ra']], $bang[$ham]);
 }

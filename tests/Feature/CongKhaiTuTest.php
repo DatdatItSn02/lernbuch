@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\User;
 use App\Support\CongKhai\CongKhai;
 use Database\Seeders\NoiDungThuSeeder;
 use Illuminate\Support\Facades\DB;
@@ -8,7 +9,7 @@ use Illuminate\Support\Facades\DB;
 
 beforeEach(function () {
     $this->seed();
-    $this->chu = \App\Models\User::factory()->create();
+    $this->chu = User::factory()->create();
     $this->m = (new NoiDungThuSeeder)->tao(chuTheRieng: $this->chu->id);
     batCongKhai();
 });

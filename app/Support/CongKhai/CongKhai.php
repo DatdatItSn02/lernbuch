@@ -320,7 +320,6 @@ final class CongKhai
      */
     public static function moDau(array $khoi): array
     {
-        $khoi = array_values($khoi);
         $h2 = array_keys(array_filter($khoi, fn ($k) => is_array($k) && ($k['t'] ?? null) === 'h2'));
         $cat = isset($h2[1]) ? $h2[1] : max(1, intdiv(count($khoi), 2));
         $cat = min($cat, self::MO_DAU_TOI_DA, count($khoi));

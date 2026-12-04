@@ -6,6 +6,7 @@ use App\Support\Ai\BoNoi\BoNoiGia;
 use App\Support\Ai\CaiDatAi;
 use App\Support\Ai\DanhSachThu;
 use App\Support\Ai\DongYAi;
+use App\Support\CongKhai\CongKhai;
 use App\Support\NhapNoiDung\LuotNhap;
 use App\Support\PhatAm\BoChamGia;
 use Carbon\CarbonImmutable;
@@ -326,5 +327,5 @@ function datGoiMo(bool $mo): void
 /** G5 tuần 2: bật, tắt trang công khai (settings he_thong.cong_khai) thẳng trong database. */
 function batCongKhai(bool $bat = true): void
 {
-    DB::table('settings')->upsert([['name' => \App\Support\CongKhai\CongKhai::TEN, 'value' => json_encode($bat), 'is_secret' => 0, 'updated_at' => time()]], ['name'], ['value']);
+    DB::table('settings')->upsert([['name' => CongKhai::TEN, 'value' => json_encode($bat), 'is_secret' => 0, 'updated_at' => time()]], ['name'], ['value']);
 }

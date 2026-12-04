@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\User;
+use App\Support\CongKhai\CongKhai;
 use App\Support\NoiDung;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
@@ -221,7 +222,7 @@ it('dữ liệu cỡ thật: tạo phiên p95 dưới 150 ms, các API học và
     batCongKhai();
     config(['app.cong_khai_moi_phut' => 100_000]);
     $mot = DB::table('cards')->where('id', $theMoi[0])->first(['id', 'front']);
-    $duongTu = parse_url(\App\Support\CongKhai\CongKhai::duongThe('vi', (int) $mot->id, (string) $mot->front), PHP_URL_PATH);
+    $duongTu = parse_url(CongKhai::duongThe('vi', (int) $mot->id, (string) $mot->front), PHP_URL_PATH);
     $ketQua['GET /vi/wort/{khoa}'] = doThoiGian(fn () => $this->get($duongTu)->assertOk());
     $ketQua['GET /vi/grammatik/{slug}'] = doThoiGian(fn () => $this->get("/vi/grammatik/{$lt['bai']}")->assertOk());
     $ketQua['GET /vi/grammatik'] = doThoiGian(fn () => $this->get('/vi/grammatik')->assertOk());
