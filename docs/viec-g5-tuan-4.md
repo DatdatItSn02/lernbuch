@@ -361,25 +361,25 @@ Trả `['status' => 'ok', …kết quả như TaiPhuDe::lay với source ai]` ho
 
 ### Phần A, đợt 1: máy chủ
 
-- [ ] 1.1: `TachCau`, `TachCauTest`. 1.2: `LoiThoai` (bỏ `gop`, 600 câu, phần mười giây), sửa test cũ.
-- [ ] 1.3: migration, `schema.sql`, `seed.sql`, ba chỗ đếm, `QuyenLoiTest`, xoá tài khoản. 1.10: lệnh đo đối chiếu với phụ đề có sẵn, ô `den_giay` của workflow.
-- [ ] 1.4: bốn lớp nguồn phụ đề, `config/nghe.php`, biến môi trường, `env-production.py` và test của nó.
-- [ ] 1.5, 1.6: `TaiPhuDe`, route, `meta.subtitles`, bảy mã ở hai file `api.php`.
-- [ ] 1.7: nút và hướng dẫn ở `BaiNgheResource`, hai cảnh báo ở `TongQuan`. 1.9: dòng ở trang Quyền riêng tư.
-- [ ] Test Pest ở mục 3 (dòng 1 đến 7, và 10). `php -l`, đẩy, đọc CI.
+- [x] 1.1: `TachCau`, `TachCauTest`. 1.2: `LoiThoai` (bỏ `gop`, 600 câu, phần mười giây), sửa test cũ.
+- [x] 1.3: migration, `schema.sql`, `seed.sql`, ba chỗ đếm, `QuyenLoiTest`, xoá tài khoản. 1.10: lệnh đo đối chiếu với phụ đề có sẵn, ô `den_giay` của workflow.
+- [x] 1.4: bốn lớp nguồn phụ đề, `config/nghe.php`, biến môi trường, `env-production.py` và test của nó.
+- [x] 1.5, 1.6: `TaiPhuDe`, route, `meta.subtitles`, bảy mã ở hai file `api.php`.
+- [x] 1.7: nút và hướng dẫn ở `BaiNgheResource`, hai cảnh báo ở `TongQuan`. 1.9: dòng ở trang Quyền riêng tư.
+- [x] Test Pest ở mục 3 (dòng 1 đến 7, và 10). `php -l`, đẩy, đọc CI.
 
 ### Phần A, đợt 2: app
 
-- [ ] 1.8: `lib/nghe.ts`, `FormThem`, chữ hai tiếng.
-- [ ] Test Vitest ở mục 3 (dòng 8); sửa test cũ của `Nghe.test.tsx` bị lệch. Đủ ba lệnh kiểm, đẩy, đọc CI.
+- [x] 1.8: `lib/nghe.ts`, `FormThem`, chữ hai tiếng.
+- [x] Test Vitest ở mục 3 (dòng 8); sửa test cũ của `Nghe.test.tsx` bị lệch. Đủ ba lệnh kiểm, đẩy, đọc CI.
 
 ### Phần A, đợt 3: kiểm và lần đưa lên `main` thứ nhất
 
-- [ ] `tests/e2e/g5-tuan4.spec.ts` (mục 3 dòng 9).
-- [ ] `dien-tap` trên nhánh (để trống ô `lenh`): migration chạy xong, `video_subtitles` 0 dòng, `entitlements` thêm 2, `plan_entitlements` thêm 10, bảng của người học không đổi số dòng.
-- [ ] Lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính trên màn Nghe (form thêm, hướng dẫn mở), hai cỡ màn hình; `nightly`.
-- [ ] `huong-dan-lam-viec.md` (bảng "Có thêm từ tuần 4 của G5", phần A; bẫy: bản PHP và bản Python của tách câu phải cùng qua `tach_cau_mau.json`, sửa một bên thì sửa bên kia; dạng "mốc chữ" không bị tách lại; `mode=native` là bắt buộc), `lo-trinh-g5.md`, `tach-cau-phu-de.md` (mục 4 ghi đã làm), `viec-cua-nguoi-dung.md` (việc 25 bên dưới).
-- [ ] Báo người dùng (tối đa 8 dòng) và hỏi đưa lên `main` lần một: có migration, chỉ thêm bảng và hai quyền lợi. Nói rõ: **nhập khoá Supadata (việc 25) trước khi đồng ý** thì một lần deploy là đủ cho cả nút và phép đo.
+- [x] `tests/e2e/g5-tuan4.spec.ts` (mục 3 dòng 9).
+- [x] `dien-tap` trên nhánh (để trống ô `lenh`): migration chạy xong, `video_subtitles` 0 dòng, `entitlements` thêm 2, `plan_entitlements` thêm 10, bảng của người học không đổi số dòng.
+- [x] Lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính trên màn Nghe (form thêm, hướng dẫn mở), hai cỡ màn hình; `nightly`.
+- [x] `huong-dan-lam-viec.md` (bảng "Có thêm từ tuần 4 của G5", phần A; bẫy: bản PHP và bản Python của tách câu phải cùng qua `tach_cau_mau.json`, sửa một bên thì sửa bên kia; dạng "mốc chữ" không bị tách lại; `mode=native` là bắt buộc), `lo-trinh-g5.md`, `tach-cau-phu-de.md` (mục 4 ghi đã làm), `viec-cua-nguoi-dung.md` (việc 25 bên dưới).
+- [x] Báo người dùng (tối đa 8 dòng) và hỏi đưa lên `main` lần một: có migration, chỉ thêm bảng và hai quyền lợi. Nói rõ: **nhập khoá Supadata (việc 25) trước khi đồng ý** thì một lần deploy là đủ cho cả nút và phép đo.
 
 ### Phần B: đo
 
@@ -388,25 +388,25 @@ Trả `['status' => 'ok', …kết quả như TaiPhuDe::lay với source ai]` ho
 
 ### Phần C: Gemini chép lời thoại
 
-- [ ] 1C.1: hai ô cài đặt, `ChepLoiThoai::goi`, `DoLoiThoai` dùng lại, trang Quyền riêng tư.
-- [ ] 1C.2, 1C.3: `xin`, lệnh `app:chep-loi-thoai`, lịch, `TaiPhuDe::cau` dùng dòng `gemini`.
-- [ ] 1C.4: hai route, `meta`, nút quản trị, ba mã ở hai file `api.php`; app: nút, hỏi lại, chữ hai tiếng.
-- [ ] Test ở mục 3 (dòng 11 đến 14, phần C của dòng 17). Đẩy, đọc CI.
+- [x] 1C.1: hai ô cài đặt, `ChepLoiThoai::goi`, `DoLoiThoai` dùng lại, trang Quyền riêng tư.
+- [x] 1C.2, 1C.3: `xin`, lệnh `app:chep-loi-thoai`, lịch, `TaiPhuDe::cau` dùng dòng `gemini`.
+- [x] 1C.4: hai route, `meta`, nút quản trị, ba mã ở hai file `api.php`; app: nút, hỏi lại, chữ hai tiếng.
+- [x] Test ở mục 3 (dòng 11 đến 14, phần C của dòng 17). Đẩy, đọc CI.
 
 ### Phần D: AI rút từ
 
-- [ ] 1D.1: loại `extract`, khuôn, migration và `seed.sql` cho `ai_prompts`, số đếm, AI giả.
-- [ ] 1D.2, 1D.3 (máy chủ): `RutTu`, hai route, nhãn `ai` của thẻ, `TheRieng::sua`, tải dữ liệu, hai mã lỗi.
-- [ ] 1D.3 (app): `lib/nghe.ts`, `TuVungBaiNghe.tsx`, route, link ở `ChepChinhTa`, nhãn ở `BoTheChiTiet`, chữ hai tiếng.
-- [ ] Test ở mục 3 (dòng 15, 16, phần D của dòng 17). Đủ ba lệnh kiểm, đẩy, đọc CI.
+- [x] 1D.1: loại `extract`, khuôn, migration và `seed.sql` cho `ai_prompts`, số đếm, AI giả.
+- [x] 1D.2, 1D.3 (máy chủ): `RutTu`, hai route, nhãn `ai` của thẻ, `TheRieng::sua`, tải dữ liệu, hai mã lỗi.
+- [x] 1D.3 (app): `lib/nghe.ts`, `TuVungBaiNghe.tsx`, route, link ở `ChepChinhTa`, nhãn ở `BoTheChiTiet`, chữ hai tiếng.
+- [x] Test ở mục 3 (dòng 15, 16, phần D của dòng 17). Đủ ba lệnh kiểm, đẩy, đọc CI.
 
 ### Kiểm cuối và lần đưa lên `main` thứ hai
 
-- [ ] Seeder: một tài khoản mới cho phần C và D (số kế tiếp sau `SO_TAI_KHOAN_HOC` hiện có, hằng `TAI_KHOAN_G5_TUAN_4`; dùng được AI ngay như `TAI_KHOAN_AI`; mỗi lần chạy xoá bộ thẻ, thẻ riêng, đường dẫn nghe của nó và các dòng `video_subtitles` nó tạo; bật `ai.transcribe_enabled` trong môi trường thử); sửa số đếm ở `NguoiHocThuSeederTest` và chú thích ở `phien.ts`.
-- [ ] `tests/e2e/g5-tuan4-ai.spec.ts` (mục 3 dòng 18).
-- [ ] `dien-tap`: migration `prompt_rut_tu` chạy xong, `ai_prompts` thêm 1, bảng của người học không đổi số dòng.
-- [ ] Lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính trên màn Nghe và màn Từ vựng của bài, hai cỡ màn hình; `nightly`.
-- [ ] Tài liệu: `huong-dan-lam-viec.md` (phần C, D; bẫy: dòng `pending` do lệnh nền xử lý, không gọi Gemini trong yêu cầu web trừ khi là AI giả; nhật ký AI không chứa lời thoại; `luu` so `de` với gợi ý), `huong-dan-ai.md` (hai ô cài đặt, loại `extract`, lịch mới), `lo-trinh-g5.md` (tuần 4 xong; audio ngoài YouTube ghi nợ), `viec-cua-nguoi-dung.md` (việc 26: xem `docs/do-loi-thoai.md` rồi quyết bật "Cho người học nhờ AI chép lời thoại" ở Cài đặt AI), ghi chú mục 5.
+- [x] Seeder: một tài khoản mới cho phần C và D (số kế tiếp sau `SO_TAI_KHOAN_HOC` hiện có, hằng `TAI_KHOAN_G5_TUAN_4`; dùng được AI ngay như `TAI_KHOAN_AI`; mỗi lần chạy xoá bộ thẻ, thẻ riêng, đường dẫn nghe của nó và các dòng `video_subtitles` nó tạo; bật `ai.transcribe_enabled` trong môi trường thử); sửa số đếm ở `NguoiHocThuSeederTest` và chú thích ở `phien.ts`.
+- [x] `tests/e2e/g5-tuan4-ai.spec.ts` (mục 3 dòng 18).
+- [x] `dien-tap`: migration `prompt_rut_tu` chạy xong, `ai_prompts` thêm 1, bảng của người học không đổi số dòng.
+- [x] Lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính trên màn Nghe và màn Từ vựng của bài, hai cỡ màn hình; `nightly`.
+- [x] Tài liệu: `huong-dan-lam-viec.md` (phần C, D; bẫy: dòng `pending` do lệnh nền xử lý, không gọi Gemini trong yêu cầu web trừ khi là AI giả; nhật ký AI không chứa lời thoại; `luu` so `de` với gợi ý), `huong-dan-ai.md` (hai ô cài đặt, loại `extract`, lịch mới), `lo-trinh-g5.md` (tuần 4 xong; audio ngoài YouTube ghi nợ), `viec-cua-nguoi-dung.md` (việc 26: xem `docs/do-loi-thoai.md` rồi quyết bật "Cho người học nhờ AI chép lời thoại" ở Cài đặt AI), ghi chú mục 5.
 
 Việc 25 cho `viec-cua-nguoi-dung.md`: "Khoá Supadata cho nút Tải subtitle. (1) Vào https://supadata.ai, đăng ký gói Free (không cần thẻ). (2) Trong trang quản lý của Supadata, tạo một API key và chép lại. (3) GitHub → repo lernbuch → Settings → Secrets and variables → Actions → New repository secret, tên `SUPADATA_API_KEY`, dán khoá. (4) Báo Claude để deploy lại: khoá chỉ vào máy chủ ở lần deploy kế tiếp. Chưa có khoá thì nút ẩn, phần hướng dẫn tự lấy vẫn dùng được. Gói Free có 100 lượt mỗi tháng; trang dừng ở 90."
 
@@ -449,3 +449,9 @@ Việc 25 cho `viec-cua-nguoi-dung.md`: "Khoá Supadata cho nút Tải subtitle.
 - Fable, lúc soạn: `videoMetadata.endOffset` viết theo trí nhớ về tài liệu Gemini, chưa kiểm lại được; phần B bước 5 là phép kiểm. Bốn video mẫu chỉ mới kiểm tên và kênh.
 - Fable, lúc soạn: AI chép ghi `ai_requests` với `user_id` NULL để không lẫn vào `ai_daily`; lượt của người học đếm ở `video_subtitles`. Rút từ đi qua `HoiAi` nên tính vào `ai_daily`.
 - Fable, lúc soạn: nhãn "AI, chưa duyệt" mất khi người học sửa thẻ. Chưa có nút "đã duyệt" riêng; cần thì làm sau.
+- Opus, 05/12: làm cả A, C, D rồi đưa lên `main` một lần (người dùng bảo "làm rồi deploy"); phần B chưa chạy vì máy chủ chưa có khoá Supadata và cần hỏi người dùng trước khi gọi Gemini thật. Ô "báo và hỏi đưa lên main lần một" gộp vào lần báo cuối.
+- Opus: `ChepLoiThoai` dùng `DoLoiThoai::do` làm lõi (chiều ngược với 1C.1: lệnh đo giữ nguyên, `do` trả thêm `cau`); `do` cắt lời AI còn 600 câu trước khi đọc, để video dài không bị từ chối cả.
+- Opus: nút "Tải subtitle" và "AI chép lời thoại" ở quản trị đặt ở đầu trang tạo và sửa (`getHeaderActions`, phương án dự phòng của 1.7), để test được bằng `callAction`.
+- Opus: `TaiPhuDe` đọc bản đã lưu (kể cả bản AI chép) trước khi kiểm có nguồn: video đã lấy rồi vẫn dùng được khi chưa có khoá. `POST nghe/phu-de/ai` trả thêm `video_id` để app hỏi lại.
+- Opus: bộ giả coi mọi mã video bắt đầu bằng "nosub" là không có phụ đề (hai cỡ màn hình của e2e dùng hai mã khác nhau). Test trình duyệt của phần C, D nằm chung `tests/e2e/g5-tuan4.spec.ts`, cùng tài khoản 28 (thay cho file `g5-tuan4-ai.spec.ts`); tài khoản 28 dùng được AI ngay. Tuần 5 đổi sang tài khoản 29 (đã sửa `viec-g5-tuan-5.md`).
+- Opus: loại `extract` cần tham số `level` trong lời nhắc nên `THAM_SO` là `['level', 'text']`. Bộ câu thử của `app:ai-thu` (`resources/ai/mau-thu.json`) chưa có câu cho `extract`; test của nó bỏ loại này.
