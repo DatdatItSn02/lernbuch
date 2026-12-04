@@ -45,7 +45,7 @@ test.describe('trang công khai', () => {
     test.use({ storageState: { cookies: [], origins: [] } });
     test('trang chủ, đăng nhập, quyền riêng tư không vi phạm CSP', async ({ page }) => {
         const loi = await ghiViPham(page);
-        for (const duong of ['/', '/dang-nhap', '/quyen-rieng-tu']) {
+        for (const duong of ['/', '/dang-nhap', '/quyen-rieng-tu', '/vi', '/vi/grammatik', '/vi/grammatik/g-A1-22']) {
             await page.goto(duong);
             await page.waitForLoadState('networkidle');
             const viPham = await page.evaluate(() => (window as unknown as { __csp: string[] }).__csp);
