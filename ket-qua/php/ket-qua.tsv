@@ -602,7 +602,8 @@ dat	pest	-	tests/Feature/DauBaoMatTest.php	trang công khai, trang app, API, /up
 dat	pest	-	tests/Feature/DauBaoMatTest.php	trang công khai, trang app, API, /up: đủ đầu chung và CSP chặt có nonce with data set "dataset "API""
 dat	pest	-	tests/Feature/DauBaoMatTest.php	trang công khai, trang app, API, /up: đủ đầu chung và CSP chặt có nonce with data set "dataset "/up""
 dat	pest	-	tests/Feature/DauBaoMatTest.php	script viết thẳng trong khung app mang đúng nonce của CSP
-dat	pest	-	tests/Feature/DauBaoMatTest.php	/admin chỉ nhận CSP nhẹ (Livewire cần script viết thẳng), vẫn đủ đầu chung
+dat	pest	-	tests/Feature/DauBaoMatTest.php	/admin nhận CSP riêng: script cho phép viết thẳng và eval (Livewire), mọi nguồn khác chỉ self; vẫn đủ đầu chung
+dat	pest	-	tests/Feature/DauBaoMatTest.php	CORS: Access-Control-Allow-Origin luôn là chính tên miền của web (trình duyệt chặn nơi khác), không bao giờ *
 dat	pest	-	tests/Feature/DauBaoMatTest.php	HSTS chỉ khi HTTPS; HTTP ở máy dev thì không có
 dat	pest	-	tests/Feature/DauBaoMatTest.php	lỗi 404 và 500 cũng có đầu bảo mật
 dat	pest	-	tests/Feature/DichMayLenhTest.php	chạy thử: in theo loại và tổng, không gọi AI, không bảng nào đổi
