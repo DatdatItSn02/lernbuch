@@ -1,0 +1,10 @@
+workflow: ci  job: web  status: cancelled
+commit: 62958fd2d15bb098cab9dd7c277c98b6d85759af  ref: work/g5-tuan3  run: 47376265231
+
+✔ Kiểm kiểu TypeScript
+
+----- cuối log -----
+::group::Kiểm kiểu TypeScript
+✔ Kiểm kiểu TypeScript
+::endgroup::
+::group::ESLint
