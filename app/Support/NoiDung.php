@@ -5,6 +5,7 @@ namespace App\Support;
 use App\Models\User;
 use App\Support\Hoc\TienDoThe;
 use App\Support\LuyenTap\DongTu;
+use App\Support\Nghe\RutTu;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
@@ -238,6 +239,8 @@ final class NoiDung
                 ...(isset($muc[$id]) ? ['box' => $muc[$id]] : []),
                 // G5 tuần 1: thẻ tự viết của người học (chỉ chủ thẻ thấy)
                 ...(($t->owner_user_id ?? null) !== null ? ['own' => true] : []),
+                // G5 tuần 4: thẻ AI rút từ bài nghe, chưa sửa lần nào (nhãn "AI, chưa duyệt")
+                ...(($t->owner_user_id ?? null) !== null && RutTu::laThe($t->extra ?? null) ? ['ai' => true] : []),
             ];
         }
 

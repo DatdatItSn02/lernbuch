@@ -22,6 +22,8 @@ final class SoanLoiNhac
         'word' => ['word', 'meaning'],
         'doc' => ['text'],
         'ask' => ['text'],
+        // G5 tuần 4: rút từ của một bài nghe (text là lời thoại, nằm giữa thẻ <input>)
+        'extract' => ['level', 'text'],
     ];
 
     /** Câu nối vào cuối prompt hệ thống khi người học không dùng giao diện tiếng Việt (tham số lang, đặt ở HoiAi). */

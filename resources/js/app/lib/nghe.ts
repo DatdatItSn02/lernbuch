@@ -1,4 +1,5 @@
 // Nghe chép chính tả (G5 tuần 3): kiểu dữ liệu và lời gọi API /nghe.
+import type { MetaAi } from './ai';
 import { api } from './api';
 import { quenDaTai } from './useApi';
 
@@ -20,8 +21,19 @@ export type BaiChuaDat = { id: number; title: string; count: number };
 
 export type DanhSachNghe = {
     data: { library: BaiNgheTomTat[]; mine: BaiNgheTomTat[]; failed: BaiChuaDat[] };
-    meta: { limit: number; can_create: boolean };
+    meta: { limit: number; can_create: boolean; subtitles?: boolean; ai_transcribe?: boolean; ai_transcribe_minutes?: number };
 };
+
+/** Phụ đề có sẵn của video (G5 tuần 4), đã ghép thành câu trọn, ở dạng lời thoại để điền vào ô. */
+/** Phần D: một mục AI rút từ bài nghe. have: đã có thẻ tự viết cùng mặt trước. */
+export type LoaiMucRut = 'word' | 'separable' | 'verb_prep' | 'phrase' | 'pattern';
+export type MucRut = { i: number; de: string; type: LoaiMucRut; article: string; forms: string; vi: string; example_de: string; example_vi: string; have: boolean };
+export type GoiYRut = { data: { items: MucRut[]; truncated: boolean }; meta: MetaAi };
+export type DaLuuRut = { deck_id: number; slug: string; saved: number; skipped: number };
+
+export type AiChep = { video_id?: string; status: 'none' | 'pending' | 'ok' | 'error' } & Partial<PhuDeTai>;
+
+export type PhuDeTai = { transcript: string; lang: string; wanted: string; sentences: number; cached: boolean; source: 'subtitle' | 'ai' };
 
 export type CauNghe = { id: number; start_ms: number | null; end_ms: number | null; text: string };
 
@@ -50,6 +62,14 @@ export const apiNghe = {
         sauKhiGhi(api.gui<{ data: BaiNgheChiTiet }>('/nghe', { url: o.url.trim(), title: o.title.trim() || null, transcript: o.transcript })),
     sua: (id: number, o: { title?: string; transcript?: string }) => sauKhiGhi(api.sua<{ data: BaiNgheChiTiet }>(`/nghe/${id}`, o)),
     xoa: (id: number) => sauKhiGhi(api.xoa(`/nghe/${id}`)),
+    phuDe: (url: string) => api.gui<{ data: PhuDeTai }>('/nghe/phu-de', { url: url.trim() }),
+    // Phần C: AI chép lời thoại (200 có kết quả, 202 đang chép; hỏi lại bằng aiChepXem)
+    aiChep: (url: string) => api.gui<{ data: AiChep }>('/nghe/phu-de/ai', { url: url.trim() }),
+    rutTu: (id: number) => api.gui<GoiYRut>(`/nghe/${id}/tu-vung`, {}),
+    // Danh sách bộ thẻ đổi: quên bản đã tải
+    luuTu: (id: number, o: { items: { i: number; de: string }[]; deck_id?: number; name?: string }) =>
+        sauKhiGhi(api.gui<{ data: DaLuuRut }>(`/nghe/${id}/tu-vung/luu`, o)),
+    aiChepXem: (ma: string) => api.lay<{ data: AiChep }>(`/nghe/phu-de/ai/${encodeURIComponent(ma)}`),
     // Kết quả đổi số câu đạt ở danh sách và tiến độ của bài: quên bản đã tải để lần mở sau lấy bản mới
     ketQua: (id: number, results: KetQuaCau[]) => sauKhiGhi(api.gui<{ data: { saved: number } }>(`/nghe/${id}/ket-qua`, { results })),
 };

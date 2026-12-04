@@ -4,6 +4,7 @@ namespace App\Support\Hoc;
 
 use App\Models\User;
 use App\Support\Ai\TuChoiAi;
+use App\Support\Nghe\RutTu;
 use App\Support\NoiDung;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -138,6 +139,11 @@ final class TheRieng
             $forms = array_key_exists('forms', $doi) ? $doi['forms'] : $the->forms;
             $nghia = NoiDung::nghia([(int) $the->id])[(int) $the->id] ?? [];
             $doi['search_text'] = NoiDung::chuTim($front, $forms !== null ? (string) $forms : null, $nghia);
+            // G5 tuần 4: người học đã xem và sửa thẻ AI rút từ thì coi là đã duyệt (bỏ dấu origin)
+            if (RutTu::laThe($the->extra ?? null)) {
+                $doi['extra'] = null;
+            }
+
             DB::table('cards')->where('id', $the->id)->update([...$doi, 'version' => DB::raw('version + 1'), 'updated_at' => $bay, 'updated_by' => $user->id]);
         });
     }

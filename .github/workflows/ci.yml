@@ -94,6 +94,8 @@ jobs:
       # Chấm phát âm bằng bộ chấm giả (tests/e2e/phat-am.spec.ts), không gọi Azure
       PRON_DRIVER: fake
       SUB_DRIVER: fake
+      # AI chép lời thoại ngay trong yêu cầu (AI giả, tests/e2e/g5-tuan4.spec.ts), không chờ lệnh nền
+      CHEP_NGAY: 'true'
       # Commit có "[anh]": Playwright chụp đủ mọi màn (sáng, tối, hai cỡ) và lưu DOM cho bộ dò Impeccable (tests/e2e/phien.ts)
       ANH_DU: ${{ contains(github.event.head_commit.message, '[anh]') && '1' || '' }}
     steps:

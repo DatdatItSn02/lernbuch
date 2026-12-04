@@ -40,6 +40,9 @@ const ROUTE_THAM_SO = [
     'PUT api/v1/nghe/{id}' => ['test', 'NgheApiTest.php', 'bài nghe riêng của người khác, bài nháp, đã ẩn, đã xoá: 404 ở xem, sửa, xoá, gửi kết quả; không thấy trong danh sách (mục tự kiểm 3, 5)'],
     'DELETE api/v1/nghe/{id}' => ['test', 'NgheApiTest.php', 'bài nghe riêng của người khác, bài nháp, đã ẩn, đã xoá: 404 ở xem, sửa, xoá, gửi kết quả; không thấy trong danh sách (mục tự kiểm 3, 5)'],
     'POST api/v1/nghe/{id}/ket-qua' => ['test', 'NgheApiTest.php', 'bài nghe riêng của người khác, bài nháp, đã ẩn, đã xoá: 404 ở xem, sửa, xoá, gửi kết quả; không thấy trong danh sách (mục tự kiểm 3, 5)'],
+    'GET api/v1/nghe/phu-de/ai/{ma}' => ['chung', 'lời thoại AI chép theo mã video, dùng chung cho mọi người, không gắn với người gọi (G5 tuần 4)'],
+    'POST api/v1/nghe/{id}/tu-vung' => ['test', 'RutTuTest.php', 'rút từ: bài nháp và bài riêng của người khác 404; khách 403; bài dưới 3 câu 422'],
+    'POST api/v1/nghe/{id}/tu-vung/luu' => ['test', 'RutTuTest.php', 'lưu thẻ: bộ của người khác 404; de lệch gợi ý 409; chỉ số lạ 422; bộ đầy không lưu gì'],
 ];
 
 it('mọi route api có tham số đều có trong bảng, và bảng không có route đã bỏ', function () {

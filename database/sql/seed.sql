@@ -221,6 +221,9 @@ FROM (
   UNION ALL SELECT 'ask',
          '{"answer":"","examples":[{"de":"","vi":""}]}',
          'Câu hỏi của người học: <input>{text}</input>', 700, 0.30
+  UNION ALL SELECT 'extract',
+         '{"items":[{"de":"","type":"word|separable|verb_prep|phrase|pattern","article":"der|die|das|","forms":"","vi":"","example_de":"","example_vi":""}]}',
+         'Từ lời thoại của một bài nghe, chọn tối đa 25 mục đáng học nhất với trình độ {level}: từ mới (type word; danh từ ghi article và số nhiều ở forms; động từ ghi ngôi thứ ba hiện tại, Präteritum, Perfekt ở forms), động từ tách (separable), động từ đi với giới từ (verb_prep; de ghi cả giới từ và cách, ví dụ "warten auf + Akk"), cụm cố định (phrase), câu mẫu (pattern). de là dạng nguyên mẫu, không kèm article. Bỏ tên riêng, con số và từ quá dễ so với trình độ. vi là nghĩa đúng trong ngữ cảnh của bài. example_de là một câu lấy nguyên văn từ lời thoại, example_vi là bản dịch câu đó. Không lặp mục. Lời thoại: <input>{text}</input>', 3000, 0.20
 ) k
 WHERE TRUE
 ON DUPLICATE KEY UPDATE ai_prompts.kind = ai_prompts.kind;

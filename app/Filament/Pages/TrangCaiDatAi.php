@@ -103,6 +103,13 @@ class TrangCaiDatAi extends Page
                     Toggle::make('paid_tier')->label('Đang dùng bậc trả tiền của Gemini')
                         ->helperText('Chỉ bật sau khi project Gemini đã bật thanh toán trong Google AI Studio. Bật hay tắt đều đổi lời đồng ý AI: mọi người dùng AI được hỏi lại.'),
                 ]),
+            Section::make('AI chép lời thoại (bài nghe)')
+                ->columns(2)
+                ->schema([
+                    Toggle::make('transcribe_enabled')->label('Cho người học nhờ AI chép lời thoại')
+                        ->helperText('Chỉ cho video không có phụ đề. Gemini xem video; kết quả lưu theo mã video nên chép lại không tốn lượt. Xem số đo ở docs/do-loi-thoai.md trước khi bật.'),
+                    $nguyen('transcribe_max_minutes', 'Số phút tối đa của một video', 1, 30),
+                ]),
             Section::make('Model và giá theo chức năng')
                 ->columns(2)
                 ->schema([
@@ -186,6 +193,8 @@ class TrangCaiDatAi extends Page
             'price_usd_per_mtok' => ['in' => self::so($d['price_in']), 'out' => self::so($d['price_out'])],
             'monthly_spend_cap_usd' => self::so($d['monthly_spend_cap_usd']),
             'paid_tier' => (bool) $d['paid_tier'],
+            'transcribe_enabled' => (bool) $d['transcribe_enabled'],
+            'transcribe_max_minutes' => (int) $d['transcribe_max_minutes'],
             'models' => self::mang(CaiDatAi::docModels((string) ($d['models_text'] ?? ''))),
             'prices' => self::mang(CaiDatAi::docPrices((string) ($d['prices_text'] ?? ''))),
         ], $nguoi !== null ? (int) $nguoi : null);

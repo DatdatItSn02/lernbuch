@@ -64,14 +64,14 @@ final class TaiPhuDe
      */
     public static function cau(?User $nguoi, string $videoId, bool $tinhLuotNgay): array
     {
-        $nguon = ChonNguonPhuDe::lay() ?? throw new TuChoiAi('phu_de_tat', 503);
         $ngonNgu = NoiDung::LANG;
-
         $daCo = self::daLuu($videoId, $ngonNgu);
 
         if ($daCo !== null) {
             return $daCo;
         }
+
+        $nguon = ChonNguonPhuDe::lay() ?? throw new TuChoiAi('phu_de_tat', 503);
 
         if ($tinhLuotNgay && $nguoi !== null) {
             self::kiemLuotNgay($nguoi);
@@ -111,7 +111,7 @@ final class TaiPhuDe
 
         // Phần C: không có phụ đề mà AI đã chép thì dùng bản AI (câu đã trọn, không tách lại)
         if ($ai !== null && ($dong === null || $dong->status !== 'ok')) {
-            $cau = array_map(fn (array $c) => ['start_ms' => (int) $c[0], 'end_ms' => isset($c[1]) ? (int) $c[1] : null, 'text' => (string) $c[2]], self::cues($ai));
+            $cau = self::cauAi($ai);
 
             return ['cau' => $cau, 'lang' => (string) ($ai->got_lang ?? $ngonNgu), 'manh' => count($cau), 'cached' => true, 'source' => 'ai'];
         }
@@ -222,6 +222,31 @@ final class TaiPhuDe
         }
 
         return ['cau' => $cau, 'lang' => $lang, 'manh' => count($cues), 'cached' => $cached, 'source' => 'subtitle'];
+    }
+
+    /**
+     * Kết quả của một dòng AI đã chép (provider gemini, ok), cùng khuôn với lay().
+     *
+     * @return array{transcript: string, lang: string, wanted: string, sentences: int, cached: bool, source: string}
+     */
+    public static function tuAi(stdClass $dong): array
+    {
+        $cau = self::cauAi($dong);
+
+        return [
+            'transcript' => LoiThoai::xuat($cau, true), 'lang' => (string) ($dong->got_lang ?? NoiDung::LANG), 'wanted' => NoiDung::LANG,
+            'sentences' => count($cau), 'cached' => true, 'source' => 'ai',
+        ];
+    }
+
+    /**
+     * Câu của AI đã là câu trọn: không tách lại.
+     *
+     * @return list<array{start_ms: int, end_ms: int|null, text: string}>
+     */
+    private static function cauAi(stdClass $dong): array
+    {
+        return array_map(fn (array $c) => ['start_ms' => (int) $c[0], 'end_ms' => isset($c[1]) ? (int) $c[1] : null, 'text' => (string) $c[2]], self::cues($dong));
     }
 
     /** @return list<array{0: int, 1: int|null, 2: string}> */

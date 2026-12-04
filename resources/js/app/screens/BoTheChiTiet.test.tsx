@@ -42,6 +42,14 @@ describe('Trang một bộ thẻ', () => {
         expect(within(ds).getByText('bánh xoắn')).toBeTruthy();
     });
 
+    it('G5 tuần 4: thẻ AI rút từ bài nghe có nhãn "AI, chưa duyệt"; thẻ tự viết thường thì không', async () => {
+        giaNoiDung({ 'GET /api/v1/bo-cua-toi/7': trang([{ ...rieng, ai: true as const }, { ...rieng, id: 91, front: 'der Kaffee', word: 'Kaffee' }]) });
+        renderApp('/bo-the/7');
+        const ds = await screen.findByRole('region', { name: 'Bộ thẻ của tôi' });
+        expect(within(ds).getAllByText('AI, chưa duyệt')).toHaveLength(1);
+        expect(within(ds).getAllByText('Thẻ tự viết')).toHaveLength(2);
+    });
+
     it('bộ trống: không có ô học, có câu chỉ cách thêm thẻ', async () => {
         giaNoiDung({ 'GET /api/v1/bo-cua-toi/7': trang([]) });
         renderApp('/bo-the/7');

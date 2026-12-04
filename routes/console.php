@@ -26,3 +26,6 @@ Schedule::command('app:so-loi')->dailyAt('00:13')->name('so-loi');
 
 // Sao lưu database mỗi đêm, 02:47 giờ Việt Nam (lịch theo UTC; cổng beta): mất dữ liệu thì mất tối đa một ngày. Dùng chung chỗ với bản sao lưu lúc deploy, giữ 7 bản.
 Schedule::command('app:sao-luu --ten=hang-ngay --giu=7')->dailyAt('19:47')->withoutOverlapping(60)->name('sao-luu');
+
+// AI chép lời thoại video không có phụ đề (G5 tuần 4): mỗi lượt có thể mất vài phút nên đặt cuối lịch.
+Schedule::command('app:chep-loi-thoai')->everyMinute()->withoutOverlapping(10)->name('chep-loi-thoai');

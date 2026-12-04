@@ -69,10 +69,14 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     Route::get('nghe', [NgheController::class, 'index']);
     Route::post('nghe', [NgheController::class, 'store'])->middleware('throttle:60,1,nghe');
     Route::post('nghe/phu-de', [NgheController::class, 'phuDe'])->middleware('throttle:10,1,phu-de');
+    Route::post('nghe/phu-de/ai', [NgheController::class, 'aiChep'])->middleware('throttle:10,1,phu-de-ai');
+    Route::get('nghe/phu-de/ai/{ma}', [NgheController::class, 'aiChepXem'])->middleware('throttle:30,1,phu-de-ai-xem');
     Route::get('nghe/{id}', [NgheController::class, 'show'])->whereNumber('id');
     Route::put('nghe/{id}', [NgheController::class, 'update'])->whereNumber('id')->middleware('throttle:60,1,nghe');
     Route::delete('nghe/{id}', [NgheController::class, 'destroy'])->whereNumber('id')->middleware('throttle:60,1,nghe');
     Route::post('nghe/{id}/ket-qua', [NgheController::class, 'ketQua'])->whereNumber('id')->middleware('throttle:120,1,nghe-kq');
+    Route::post('nghe/{id}/tu-vung', [NgheController::class, 'tuVung'])->whereNumber('id')->middleware('throttle:10,1,rut-tu');
+    Route::post('nghe/{id}/tu-vung/luu', [NgheController::class, 'luuTuVung'])->whereNumber('id')->middleware('throttle:10,1,rut-tu');
     // G3 tuần 7: thành tích (xu, chuỗi, huy hiệu), nhắc học
     Route::get('thanh-tich', [ThanhTichController::class, 'show']);
     Route::post('thanh-tich/dong-bang', [ThanhTichController::class, 'muaDongBang'])->middleware('throttle:10,1,dong-bang');

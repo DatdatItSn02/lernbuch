@@ -154,6 +154,7 @@ function TrangBo({ id }: { id: number }) {
                                                 <DongDang the={the} />
                                             </span>
                                             {the.own && <span className="ml-2 text-label font-semibold text-ink-2">{t('boThe.theTuViet')}</span>}
+                                            {the.ai && <span className="ml-2 text-label font-semibold text-ink-2">{t('nghe.rutTuNhan')}</span>}
                                             <span className="block break-words">{nghiaChinh(the, settings.langs)}</span>
                                             {hoi?.kieu === 'bo-the' && hoi.the.id === the.id && (
                                                 <div

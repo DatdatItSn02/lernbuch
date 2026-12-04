@@ -28,10 +28,13 @@ final class CaiDatAi
         'paid_tier' => false,
         'models' => [],
         'prices' => ['gemini-3.1-flash-lite' => ['in' => 0.25, 'out' => 1.5, 'audio_in' => 0.5]],
+        // G5 tuần 4: người học nhờ AI chép lời thoại video không có phụ đề (mặc định tắt, bật sau khi xem số đo)
+        'transcribe_enabled' => false,
+        'transcribe_max_minutes' => 10,
     ];
 
     /** Loại lượt AI chọn được model riêng (mọi loại có prompt, dịch máy, chép lời thoại). */
-    public const LOAI_GOI_MODEL = ['translate', 'grammar', 'chat', 'lesson', 'lookup', 'doc', 'ask', 'word', 'answer', 'sentence', 'mt', 'transcribe'];
+    public const LOAI_GOI_MODEL = ['translate', 'grammar', 'chat', 'lesson', 'lookup', 'doc', 'ask', 'word', 'answer', 'sentence', 'mt', 'transcribe', 'extract'];
 
     public const GIA_TOI_DA = 20;
 
@@ -44,7 +47,7 @@ final class CaiDatAi
     /** Điều khoản Gemini API: người dùng phải từ 18 tuổi. Ô trong admin không hạ được dưới mức này. */
     public const TUOI_SAN = 18;
 
-    /** @return array{enabled: bool, audience: string, provider: string, default_model: string, rpm_cap: int, rpd_cap: int, max_concurrent: int, daily_spend_cap_usd: int|float, trial_daily_cap: int, price_usd_per_mtok: array{in: int|float, out: int|float}, min_age: int, monthly_spend_cap_usd: int|float, paid_tier: bool, models: array<string, string>, prices: array<string, array{in: int|float, out: int|float, audio_in: int|float}>} */
+    /** @return array{enabled: bool, audience: string, provider: string, default_model: string, rpm_cap: int, rpd_cap: int, max_concurrent: int, daily_spend_cap_usd: int|float, trial_daily_cap: int, price_usd_per_mtok: array{in: int|float, out: int|float}, min_age: int, monthly_spend_cap_usd: int|float, paid_tier: bool, transcribe_enabled: bool, transcribe_max_minutes: int, models: array<string, string>, prices: array<string, array{in: int|float, out: int|float, audio_in: int|float}>} */
     public static function tatCa(): array
     {
         $ra = self::MAC_DINH;
@@ -58,7 +61,7 @@ final class CaiDatAi
             }
         }
 
-        /** @var array{enabled: bool, audience: string, provider: string, default_model: string, rpm_cap: int, rpd_cap: int, max_concurrent: int, daily_spend_cap_usd: int|float, trial_daily_cap: int, price_usd_per_mtok: array{in: int|float, out: int|float}, min_age: int, monthly_spend_cap_usd: int|float, paid_tier: bool, models: array<string, string>, prices: array<string, array{in: int|float, out: int|float, audio_in: int|float}>} $ra */
+        /** @var array{enabled: bool, audience: string, provider: string, default_model: string, rpm_cap: int, rpd_cap: int, max_concurrent: int, daily_spend_cap_usd: int|float, trial_daily_cap: int, price_usd_per_mtok: array{in: int|float, out: int|float}, min_age: int, monthly_spend_cap_usd: int|float, paid_tier: bool, transcribe_enabled: bool, transcribe_max_minutes: int, models: array<string, string>, prices: array<string, array{in: int|float, out: int|float, audio_in: int|float}>} $ra */
         return $ra;
     }
 
@@ -87,6 +90,8 @@ final class CaiDatAi
             'min_age' => $nguyen($giaTri, 0, 120),
             'monthly_spend_cap_usd' => $so($giaTri, 0.1, 10000),
             'paid_tier' => is_bool($giaTri),
+            'transcribe_enabled' => is_bool($giaTri),
+            'transcribe_max_minutes' => $nguyen($giaTri, 1, 30),
             'models' => is_array($giaTri) && self::modelsHopLe($giaTri),
             'prices' => is_array($giaTri) && self::pricesHopLe($giaTri),
             default => false,

@@ -6,6 +6,7 @@ use App\Models\DataRequest;
 use App\Models\User;
 use App\Support\Nghe\BaiNghe;
 use App\Support\Nghe\LoiThoai;
+use App\Support\Nghe\RutTu;
 use App\Support\NoiDung;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -125,11 +126,13 @@ final class XuatDuLieu
 
         // Thẻ tự viết (G5 tuần 1), kể cả thẻ đã xoá chưa dọn hẳn thì không đưa
         $theRieng = DB::table('cards')->where('owner_user_id', $user->id)->whereNull('deleted_at')->orderBy('id')
-            ->get(['id', 'front', 'article', 'forms', 'note', 'created_at']);
+            ->get(['id', 'front', 'article', 'forms', 'note', 'created_at', 'extra']);
         $nghia = NoiDung::nghia($theRieng->pluck('id')->map(fn ($v) => (int) $v)->all());
         $viDu = DB::table('card_examples')->whereIn('card_id', $theRieng->pluck('id'))->where('sort', 0)->get(['card_id', 'sentence', 'translations'])->keyBy('card_id');
         $ra(',"own_cards":'.$ma($theRieng->map(fn (object $t): array => [
-            ...(array) $t,
+            ...array_diff_key((array) $t, ['extra' => true]),
+            // G5 tuần 4: thẻ AI rút từ bài nghe, chưa sửa
+            ...(RutTu::laThe($t->extra) ? ['origin' => 'ai'] : []),
             'meanings' => (object) ($nghia[(int) $t->id] ?? []),
             'example' => isset($viDu[$t->id]) ? ['sentence' => (string) $viDu[$t->id]->sentence, 'translations' => json_decode((string) $viDu[$t->id]->translations, true)] : null,
         ])->all()));

@@ -112,6 +112,15 @@ final class BoNoiGia implements BoNoiAi
                 'natural' => '',
                 'level' => 'A2',
             ],
+            // Câu ví dụ lấy từ lời thoại bài mẫu "Im Café" (NoiDungThuSeeder::baiNgheMau)
+            'extract' => ['items' => [
+                ['de' => 'Kaffee', 'type' => 'word', 'article' => 'der', 'forms' => 'die Kaffees', 'vi' => 'cà phê',
+                    'example_de' => 'Ich hätte gern einen Kaffee.', 'example_vi' => 'Tôi muốn một ly cà phê.'],
+                ['de' => 'Guten Morgen', 'type' => 'phrase', 'article' => '', 'forms' => '', 'vi' => 'chào buổi sáng',
+                    'example_de' => 'Guten Morgen.', 'example_vi' => 'Chào buổi sáng.'],
+                ['de' => 'ich hätte gern …', 'type' => 'pattern', 'article' => '', 'forms' => '', 'vi' => 'tôi muốn … (lịch sự)',
+                    'example_de' => 'Ich hätte gern einen Kaffee.', 'example_vi' => 'Tôi muốn một ly cà phê.'],
+            ]],
             'sentence' => [
                 'verdict' => 'gan_dung',
                 'word_ok' => true,

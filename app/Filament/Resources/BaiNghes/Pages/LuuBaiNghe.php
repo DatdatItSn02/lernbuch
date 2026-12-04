@@ -4,8 +4,10 @@ namespace App\Filament\Resources\BaiNghes\Pages;
 
 use App\Models\ListeningClip;
 use App\Models\User;
+use App\Support\Ai\CaiDatAi;
 use App\Support\Ai\TuChoiAi;
 use App\Support\Nghe\BaiNghe;
+use App\Support\Nghe\ChepLoiThoai;
 use App\Support\Nghe\PhuDe\TaiPhuDe;
 use App\Support\Nghe\YouTube;
 use App\Support\NoiDung;
@@ -53,6 +55,48 @@ trait LuuBaiNghe
                 $this->data['transcript'] = $kq['transcript'];
                 $khac = $kq['lang'] !== NoiDung::LANG ? ' Video không có subtitle tiếng Đức; đây là subtitle '.strtoupper($kq['lang']).'.' : '';
                 Notification::make()->title("Đã tải {$kq['sentences']} câu. Xem lại rồi lưu.{$khac}")->success()->send();
+            });
+    }
+
+    /** G5 tuần 4, phần C: nhờ Gemini chép lời thoại (video không có phụ đề). Quản trị dùng được cả khi công tắc cho người học tắt. */
+    protected function nutAiChep(): Action
+    {
+        return Action::make('aiChep')
+            ->label('AI chép lời thoại')
+            ->color('gray')
+            ->visible(fn (): bool => ($this->data['kind'] ?? null) === 'youtube')
+            ->requiresConfirmation()
+            ->modalHeading('Nhờ AI chép lời thoại?')
+            ->modalDescription(fn (): string => 'Gemini sẽ xem video này, tối đa '.CaiDatAi::tatCa()['transcribe_max_minutes'].' phút. Kết quả có sau một đến vài phút.')
+            ->modalSubmitActionLabel('Chép')
+            ->action(function (): void {
+                $ma = YouTube::ma((string) ($this->data['video_url'] ?? ''));
+
+                if ($ma === null) {
+                    Notification::make()->title(__('api.nghe_link_la'))->danger()->send();
+
+                    return;
+                }
+
+                /** @var User $nguoi */
+                $nguoi = auth()->user();
+
+                try {
+                    $kq = ChepLoiThoai::xin($nguoi, $ma, true);
+                } catch (TuChoiAi $e) {
+                    Notification::make()->title(__('api.'.$e->ma, ['limit' => (string) ($e->them['limit'] ?? '')]))->danger()->send();
+
+                    return;
+                }
+
+                if ($kq['status'] === 'ok' && isset($kq['transcript'], $kq['sentences'])) {
+                    $this->data['transcript'] = $kq['transcript'];
+                    Notification::make()->title("AI đã chép {$kq['sentences']} câu. Nghe lại, sửa rồi lưu.")->success()->send();
+
+                    return;
+                }
+
+                Notification::make()->title('Đã xếp hàng. Sau một đến vài phút bấm Tải subtitle để lấy kết quả.')->success()->send();
             });
     }
 

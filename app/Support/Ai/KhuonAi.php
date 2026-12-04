@@ -62,6 +62,18 @@ final class KhuonAi
             'natural' => ['chu', 1600, false],
             'level' => ['chu', 4, false],
         ],
+        // G5 tuần 4: AI rút từ của một bài nghe
+        'extract' => [
+            'items' => ['ds', 30, [
+                'de' => ['chu', 120, true],
+                'type' => ['chon', ['word', 'separable', 'verb_prep', 'phrase', 'pattern']],
+                'article' => ['chon', ['der', 'die', 'das', '']],
+                'forms' => ['chu', 120, false],
+                'vi' => ['chu', 300, true],
+                'example_de' => ['chu', 300, false],
+                'example_vi' => ['chu', 300, false],
+            ], 1],
+        ],
         'sentence' => [
             'verdict' => ['chon', ['dung', 'gan_dung', 'sai']],
             'word_ok' => ['logic'],

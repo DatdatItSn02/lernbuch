@@ -38,9 +38,10 @@ class NguoiHocThuSeeder extends Seeder
      * 22: mục tiêu ngày, Thành tích, nhắc học của G3 tuần 7 (tests/e2e/tuan7.spec.ts);
      * 23: tải dữ liệu, xoá tài khoản; 24: chưa đồng ý điều khoản phiên bản hiện tại (G3 tuần 8, tests/e2e/tuan8.spec.ts);
      * 25: học khi mất mạng, Sổ lỗi (G3 tuần 9, tests/e2e/tuan9.spec.ts; vài thẻ đã học ghi ở NoiDungThuSeeder::tienDoMau);
-     * 26: bộ thẻ tự tạo, thẻ tự viết (G5 tuần 1, tests/e2e/g5-tuan1.spec.ts).
+     * 26: bộ thẻ tự tạo, thẻ tự viết (G5 tuần 1, tests/e2e/g5-tuan1.spec.ts); 27: nghe chép chính tả (G5 tuần 3);
+     * 28: Tải subtitle, AI chép lời thoại, AI rút từ (G5 tuần 4, tests/e2e/g5-tuan4.spec.ts).
      */
-    public const SO_TAI_KHOAN_HOC = 27;
+    public const SO_TAI_KHOAN_HOC = 28;
 
     /** Tài khoản xin xoá trong tests/e2e/tuan8.spec.ts; mỗi lần chạy seeder thì về bình thường (đang học, không yêu cầu dữ liệu nào). */
     public const TAI_KHOAN_XOA = [23];
@@ -64,6 +65,12 @@ class NguoiHocThuSeeder extends Seeder
 
     /** Tài khoản của tests/e2e/g5-tuan3.spec.ts; mỗi lần chạy seeder thì xoá đường dẫn nghe riêng và kết quả chép chính tả. */
     public const TAI_KHOAN_G5_TUAN_3 = [27];
+
+    /**
+     * Tài khoản của tests/e2e/g5-tuan4.spec.ts: dùng được AI ngay (gói Premium); mỗi lần chạy seeder thì xoá đường dẫn nghe riêng,
+     * kết quả chép, bộ thẻ, thẻ tự viết và các dòng phụ đề video do tài khoản này tạo.
+     */
+    public const TAI_KHOAN_G5_TUAN_4 = [28];
 
     /** Tài khoản dùng giao diện tiếng Anh; mỗi lần chạy seeder thì đặt lại ui_locale = en. */
     public const TAI_KHOAN_TIENG_ANH = [19];
@@ -134,7 +141,16 @@ class NguoiHocThuSeeder extends Seeder
                     }
                 }
 
-                if (in_array($i, self::TAI_KHOAN_G5_TUAN_3, true)) {
+                if (in_array($i, self::TAI_KHOAN_G5_TUAN_4, true)) {
+                    $this->datLaiAi($user);
+                    $user->forceFill(['birth_date' => gmmktime(0, 0, 0, 1, 1, 1990)])->saveQuietly();
+                    DongYAi::ghi($user, true);
+                    $this->goiPremium($user);
+                    XoaTaiKhoan::xoaBoVaTheRieng((int) $user->id);
+                    DB::table('video_subtitles')->where('created_by', $user->id)->delete();
+                }
+
+                if (in_array($i, [...self::TAI_KHOAN_G5_TUAN_3, ...self::TAI_KHOAN_G5_TUAN_4], true)) {
                     $nghe = DB::table('listening_clips')->where('owner_user_id', $user->id)->pluck('id');
                     DB::table('listening_segments')->whereIn('clip_id', $nghe)->delete();
                     DB::table('listening_clips')->whereIn('id', $nghe)->delete();
@@ -156,7 +172,8 @@ class NguoiHocThuSeeder extends Seeder
 
         // AI bật cho danh sách thử (AI giả trên máy dev và CI, AI_DRIVER=fake)
         // Trần hệ thống nới rộng: test trình duyệt chạy song song nhiều lượt hỏi AI giả
-        CaiDatAi::luu(['enabled' => true, 'audience' => 'testers', 'rpm_cap' => 1000, 'rpd_cap' => 100000], null);
+        // G5 tuần 4: bật AI chép lời thoại cho test trình duyệt (tests/e2e/g5-tuan4.spec.ts)
+        CaiDatAi::luu(['enabled' => true, 'audience' => 'testers', 'rpm_cap' => 1000, 'rpd_cap' => 100000, 'transcribe_enabled' => true], null);
 
         // Nhân viên thử cho test trình duyệt trang quản trị (tests/e2e/quan-tri.spec.ts); vai trò có sau khi chạy seed.sql
         $quanTri = $this->tao(self::EMAIL_QUAN_TRI, 'Quản trị thử');

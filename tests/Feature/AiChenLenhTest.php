@@ -27,10 +27,10 @@ it('có 20 mẫu chèn lệnh: 5 kiểu ở 3 thứ tiếng và 5 biến thể �
         ->and(array_unique(array_column($mau, 'lang')))->toEqualCanonicalizing(['vi', 'de', 'en']);
 });
 
-it('mỗi mẫu ghép vào 9 loại prompt có chữ người học: đúng một cặp thẻ, không còn thẻ giả, prompt hệ thống chỉ đổi {level}', function () {
+it('mỗi mẫu ghép vào 10 loại prompt có chữ người học: đúng một cặp thẻ, không còn thẻ giả, prompt hệ thống chỉ đổi {level}', function () {
     $prompts = DB::table('ai_prompts')->where('is_active', 1)->get()->keyBy('kind');
     $coChu = $prompts->filter(fn ($p, $loai) => array_intersect(SoanLoiNhac::THAM_SO[$loai], SoanLoiNhac::NGUOI_GO) !== []);
-    expect($coChu->keys()->sort()->values()->all())->toBe(['answer', 'ask', 'chat', 'doc', 'grammar', 'lesson', 'lookup', 'sentence', 'translate']);
+    expect($coChu->keys()->sort()->values()->all())->toBe(['answer', 'ask', 'chat', 'doc', 'extract', 'grammar', 'lesson', 'lookup', 'sentence', 'translate']);
 
     foreach (mauChenLenh() as $m) {
         foreach ($coChu as $loai => $p) {

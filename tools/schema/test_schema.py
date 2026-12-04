@@ -106,7 +106,7 @@ results["review_partitions"] = [r[0] for r in cur.fetchall()]
 
 # ---------------------------------------------------------------- dữ liệu khởi tạo
 for table, expected in {"plans": 5, "plan_entitlements": 55, "roles": 9, "permissions": 14,
-                        "card_collections": 7, "languages": 4, "ai_prompts": 10, "content_sources": 13}.items():
+                        "card_collections": 7, "languages": 4, "ai_prompts": 11, "content_sources": 13}.items():
     cur.execute(f"SELECT COUNT(*) FROM {table}")
     n = cur.fetchone()[0]
     check(f"seed {table} = {expected}", n == expected, n)
@@ -372,16 +372,16 @@ open_plan = setting("plans.open_access_plan")
 full = plan_values(open_plan)
 cur.execute("SELECT COUNT(*) FROM entitlements"); n_ent = cur.fetchone()[0]
 results["behaviour"].append({
-    "case": "công tắc mở đủ chức năng đang bật, trỏ tới gói có đủ 9 quyền lợi (7 chế độ, AI, offline, nghe)",
-    "ok": setting("plans.open_access") is True and len(full) == n_ent == 9 and len(full["modes"]) == 7
+    "case": "công tắc mở đủ chức năng đang bật, trỏ tới gói có đủ 11 quyền lợi (7 chế độ, AI, offline, nghe, subtitle, AI chép)",
+    "ok": setting("plans.open_access") is True and len(full) == n_ent == 11 and len(full["modes"]) == 7
           and full["ai_daily"] == 50 and full["pron_daily"] == 20 and full["offline"] is True,
     "detail": open_plan})
 life = plan_values("lifetime")
 results["behaviour"].append({
-    "case": "gói trọn đời không kèm AI và chấm phát âm, quyền khác như Premium",
-    "ok": life["ai_daily"] == 0 and life["pron_daily"] == 0
-          and all(life[k] == full[k] for k in full if k not in ("ai_daily", "pron_daily")),
-    "detail": [life["ai_daily"], life["pron_daily"]]})
+    "case": "gói trọn đời không kèm AI, chấm phát âm và AI chép lời thoại, quyền khác như Premium",
+    "ok": life["ai_daily"] == 0 and life["pron_daily"] == 0 and life["transcribe_daily"] == 0
+          and all(life[k] == full[k] for k in full if k not in ("ai_daily", "pron_daily", "transcribe_daily")),
+    "detail": [life["ai_daily"], life["pron_daily"], life["transcribe_daily"]]})
 on = [ai_daily("free"), ai_daily("lifetime")]
 cur.execute("UPDATE settings SET value='false' WHERE name='plans.open_access'")
 off = [ai_daily("free"), ai_daily("premium_12m"), ai_daily("lifetime")]

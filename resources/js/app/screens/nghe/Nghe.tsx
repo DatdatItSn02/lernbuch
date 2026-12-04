@@ -1,11 +1,12 @@
 import { ChevronLeft, Trash2 } from 'lucide-react';
-import { useId, useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
+import { CongAi } from '../../components/ai/CongAi';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { LoiApi } from '../../lib/api';
 import { useCoMang } from '../../lib/mang';
-import { apiNghe, GIOI_HAN_NGHE, type BaiNgheTomTat, type DanhSachNghe } from '../../lib/nghe';
+import { apiNghe, GIOI_HAN_NGHE, type AiChep, type BaiNgheTomTat, type DanhSachNghe } from '../../lib/nghe';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
 import { so, t } from '../../i18n';
@@ -221,7 +222,11 @@ function CuaToi({ ds, meta, daXoa }: { ds: BaiNgheTomTat[]; meta: DanhSachNghe['
             )}
             <div className="mt-4">
                 {meta.can_create ? (
-                    <FormThem sauKhiTao={(moi) => navigate(`/nghe/${moi}`)} />
+                    <FormThem
+                        sauKhiTao={(moi) => navigate(`/nghe/${moi}`)}
+                        coPhuDe={meta.subtitles === true}
+                        phutAiChep={meta.ai_transcribe === true ? (meta.ai_transcribe_minutes ?? 10) : null}
+                    />
                 ) : (
                     <p className="text-ink-2">{t('nghe.hetLuot', { n: so(meta.limit) })}</p>
                 )}
@@ -230,7 +235,14 @@ function CuaToi({ ds, meta, daXoa }: { ds: BaiNgheTomTat[]; meta: DanhSachNghe['
     );
 }
 
-function FormThem({ sauKhiTao }: { sauKhiTao: (id: number) => void }) {
+/** Mã lỗi tải subtitle mà người học có thể tự lấy thay: mở sẵn phần hướng dẫn. */
+const MO_HUONG_DAN = ['phu_de_tat', 'phu_de_khong_co', 'phu_de_het_luot', 'phu_de_het_thang', 'phu_de_loi'];
+
+/** AI chép lời thoại (G5 tuần 4, phần C): hỏi lại mỗi 10 giây, tối đa 36 lần (6 phút). */
+export const AI_CHEP_HOI_MS = 10_000;
+export const AI_CHEP_HOI_TOI_DA = 36;
+
+function FormThem({ sauKhiTao, coPhuDe, phutAiChep }: { sauKhiTao: (id: number) => void; coPhuDe: boolean; phutAiChep: number | null }) {
     const id = useId();
     const coMang = useCoMang();
     const [link, setLink] = useState('');
@@ -238,6 +250,93 @@ function FormThem({ sauKhiTao }: { sauKhiTao: (id: number) => void }) {
     const [loiThoai, setLoiThoai] = useState('');
     const [dang, setDang] = useState(false);
     const [loi, setLoi] = useState<LoiApi | null>(null);
+    // G5 tuần 4: nút Tải subtitle và phần hướng dẫn tự lấy
+    const [dangPhuDe, setDangPhuDe] = useState(false);
+    const [hoiThay, setHoiThay] = useState(false);
+    const [baoPhuDe, setBaoPhuDe] = useState<string | null>(null);
+    const [loiPhuDe, setLoiPhuDe] = useState<string | null>(null);
+    const [moHuongDan, setMoHuongDan] = useState(false);
+    const oLoiThoai = useRef<HTMLTextAreaElement>(null);
+    const [maLoiPhuDe, setMaLoiPhuDe] = useState<string | null>(null);
+    const [aiCho, setAiCho] = useState<string | null>(null);
+    const [lanHoi, setLanHoi] = useState(0);
+
+    const nhanAi = (d: AiChep) => {
+        setAiCho(null);
+        setLoiThoai(d.transcript ?? '');
+        setBaoPhuDe(t('nghe.aiChepXong', { n: so(d.sentences ?? 0) }));
+        setMaLoiPhuDe(null);
+        setLoiPhuDe(null);
+        oLoiThoai.current?.focus();
+    };
+
+    const nhoAi = async () => {
+        setLoiPhuDe(null);
+        setBaoPhuDe(null);
+        try {
+            const { data } = await apiNghe.aiChep(link);
+            if (data.status === 'ok') nhanAi(data);
+            else {
+                setLanHoi(0);
+                setAiCho(data.video_id ?? null);
+                setBaoPhuDe(t('nghe.aiDangChep'));
+            }
+        } catch (x) {
+            const l = x instanceof LoiApi ? x : new LoiApi(0, 'mat_mang');
+            setLoiPhuDe(l.ma === 'mat_mang' ? t('nghe.canMang') : (l.loiCua('url') ?? l.message));
+        }
+    };
+
+    // Đang chép: hỏi lại máy chủ; rời màn thì dừng (dọn hẹn giờ)
+    useEffect(() => {
+        if (aiCho === null) return;
+        const themLan = () => {
+            if (lanHoi + 1 >= AI_CHEP_HOI_TOI_DA) {
+                setAiCho(null);
+                setBaoPhuDe(t('nghe.aiChepLau'));
+            } else setLanHoi(lanHoi + 1);
+        };
+        const hen = window.setTimeout(() => {
+            apiNghe
+                .aiChepXem(aiCho)
+                .then(({ data }) => {
+                    if (data.status === 'ok') nhanAi(data);
+                    else if (data.status === 'error') {
+                        setAiCho(null);
+                        setBaoPhuDe(null);
+                        setLoiPhuDe(t('nghe.aiChepHong'));
+                    } else themLan();
+                })
+                .catch(themLan);
+        }, AI_CHEP_HOI_MS);
+        return () => window.clearTimeout(hen);
+    }, [aiCho, lanHoi]);
+
+    const taiPhuDe = async () => {
+        setHoiThay(false);
+        setDangPhuDe(true);
+        setBaoPhuDe(null);
+        setLoiPhuDe(null);
+        setMaLoiPhuDe(null);
+        try {
+            const { data } = await apiNghe.phuDe(link);
+            setLoiThoai(data.transcript);
+            const khac = data.lang !== data.wanted ? ` ${t('nghe.phuDeKhacTieng', { lang: data.lang.toUpperCase() })}` : '';
+            setBaoPhuDe(t('nghe.daTaiPhuDe', { n: so(data.sentences) }) + khac);
+            oLoiThoai.current?.focus();
+        } catch (x) {
+            const l = x instanceof LoiApi ? x : new LoiApi(0, 'mat_mang');
+            setLoiPhuDe(l.ma === 'mat_mang' ? t('nghe.canMang') : (l.loiCua('url') ?? l.message));
+            if (l.ma !== null && MO_HUONG_DAN.includes(l.ma)) setMoHuongDan(true);
+            setMaLoiPhuDe(l.ma);
+        } finally {
+            setDangPhuDe(false);
+        }
+    };
+    const bamPhuDe = () => {
+        if (loiThoai.trim() !== '') setHoiThay(true);
+        else void taiPhuDe();
+    };
 
     const gui = async (e: FormEvent) => {
         e.preventDefault();
@@ -274,6 +373,62 @@ function FormThem({ sauKhiTao }: { sauKhiTao: (id: number) => void }) {
                     className="mt-1 min-h-11 w-full rounded-md border border-line-strong bg-paper px-3"
                 />
             </O>
+            {coPhuDe && (
+                <p>
+                    <button
+                        type="button"
+                        className={NUT_VIEN}
+                        onClick={bamPhuDe}
+                        disabled={dangPhuDe || !coMang || link.trim() === ''}
+                        aria-busy={dangPhuDe || undefined}
+                    >
+                        {dangPhuDe ? t('nghe.dangTaiPhuDe') : t('nghe.taiPhuDe')}
+                    </button>
+                </p>
+            )}
+            {hoiThay && (
+                <div role="group" aria-label={t('nghe.thayLoiThoai')} className="rounded-md border border-line-strong p-3">
+                    <p>{t('nghe.thayLoiThoai')}</p>
+                    <p className="mt-2 flex flex-wrap gap-2">
+                        <button type="button" className={NUT_CHINH} onClick={() => void taiPhuDe()}>
+                            {t('nghe.thay')}
+                        </button>
+                        <button type="button" className={NUT_VIEN} onClick={() => setHoiThay(false)}>
+                            {t('nghe.huy')}
+                        </button>
+                    </p>
+                </div>
+            )}
+            <p role="status" className="text-label empty:hidden">
+                {baoPhuDe}
+            </p>
+            {loiPhuDe && (
+                <p role="alert" className="text-label text-danger-ink">
+                    {loiPhuDe}
+                </p>
+            )}
+            {phutAiChep !== null && maLoiPhuDe === 'phu_de_khong_co' && (
+                <CongAi>
+                    <p>
+                        <button type="button" className={NUT_VIEN} onClick={() => void nhoAi()} disabled={aiCho !== null || !coMang} aria-busy={aiCho !== null || undefined}>
+                            {t('nghe.nhoAiChep')}
+                        </button>
+                    </p>
+                    <p className="mt-1 text-label text-ink-2">{t('nghe.aiChepGioiHan', { n: so(phutAiChep) })}</p>
+                </CongAi>
+            )}
+            <details open={moHuongDan} onToggle={(e) => setMoHuongDan(e.currentTarget.open)} className="max-w-xl">
+                <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold underline-offset-2 hover:underline">
+                    {t('nghe.huongDanPhuDe')}
+                </summary>
+                <ol className="list-decimal space-y-1 ps-6">
+                    <li>{t('nghe.hdB1')}</li>
+                    <li>{t('nghe.hdB2')}</li>
+                    <li>{t('nghe.hdB3')}</li>
+                    <li>{t('nghe.hdB4')}</li>
+                </ol>
+                <p className="mt-2 text-ink-2">{t('nghe.hdKhongCo')}</p>
+            </details>
             <O id={`${id}-title`} nhan={t('nghe.ten')} loi={loiO('title')}>
                 <input
                     id={`${id}-title`}
@@ -287,6 +442,7 @@ function FormThem({ sauKhiTao }: { sauKhiTao: (id: number) => void }) {
             </O>
             <O id={`${id}-transcript`} nhan={t('nghe.loiThoai')} loi={loiO('transcript')}>
                 <textarea
+                    ref={oLoiThoai}
                     id={`${id}-transcript`}
                     value={loiThoai}
                     onChange={(e) => setLoiThoai(e.target.value)}
@@ -299,7 +455,7 @@ function FormThem({ sauKhiTao }: { sauKhiTao: (id: number) => void }) {
                     className="mt-1 w-full rounded-md border border-line-strong bg-paper px-3 py-2"
                 />
                 <p id={`${id}-hd`} className="mt-1 text-label text-ink-2">
-                    {t('nghe.loiThoaiHuongDan')}
+                    {coPhuDe ? t('nghe.loiThoaiHuongDan') : t('nghe.loiThoaiHuongDanTay')}
                 </p>
             </O>
             <p className="text-label text-ink-2">{t('nghe.quyenDung')}</p>

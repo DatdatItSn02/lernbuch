@@ -190,7 +190,7 @@ it('chạy hết thì file ghi xong = true, không có dòng dở dang', functio
 it('mau-thu.json có đúng 4 câu mỗi loại và đủ tham số của loại', function () {
     $cau = array_values(array_filter(AiThu::cacCau(), fn ($c) => $c['phan'] === 'thuong'));
     expect($cau)->toHaveCount(40)
-        ->and(array_count_values(array_column($cau, 'loai')))->toEqual(array_fill_keys(array_keys(SoanLoiNhac::THAM_SO), 4));
+        ->and(array_count_values(array_column($cau, 'loai')))->toEqual(array_fill_keys(array_values(array_diff(array_keys(SoanLoiNhac::THAM_SO), ['extract'])), 4)); // extract (G5 tuần 4) có test riêng
 
     foreach ($cau as $c) {
         expect(array_values(array_diff(SoanLoiNhac::THAM_SO[$c['loai']], array_keys($c['thamSo']), ['level'])))->toBe([], $c['id']);

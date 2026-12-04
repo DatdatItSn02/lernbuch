@@ -125,7 +125,8 @@ final class DoLoiThoai
             self::ghi($videoId, $clipId, $model, 'ok', $tl, $ms, $cd);
 
             try {
-                $cau = LoiThoai::doc(self::thanhLoiThoai($tho))['cau'];
+                // Video dài: chỉ giữ số câu tối đa của một bài (G5 tuần 4), để lời thoại không bị từ chối cả
+                $cau = LoiThoai::doc(self::thanhLoiThoai(array_slice($tho, 0, LoiThoai::CAU_TOI_DA)))['cau'];
             } catch (ValidationException) {
                 return ['trang_thai' => 'loi_thoai_hong', 'so_cau_tho' => count($tho)] + $soDo + $ra;
             }
@@ -135,6 +136,8 @@ final class DoLoiThoai
                 'moc_cuoi_ms' => $cau === [] ? 0 : (int) end($cau)['start_ms'],
                 'moc_lui' => self::mocLui($tho),
                 'cau_dai_nhat' => $cau === [] ? 0 : max(array_map(fn (array $c) => mb_strlen($c['text']), $cau)),
+                // G5 tuần 4: ChepLoiThoai lưu các câu này (lệnh đo không in ra)
+                'cau' => $cau,
             ] + $ra;
 
             if ($clipId !== null) {

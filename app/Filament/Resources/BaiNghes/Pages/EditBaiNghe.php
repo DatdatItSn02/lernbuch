@@ -18,7 +18,7 @@ class EditBaiNghe extends EditRecord
 
     protected function getHeaderActions(): array
     {
-        return [$this->nutTaiSubtitle(), DeleteAction::make()];
+        return [$this->nutTaiSubtitle(), $this->nutAiChep(), DeleteAction::make()];
     }
 
     /**

@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\DB;
 
 beforeEach(function () {
     $this->seed();
+    datGoiMo(false);
     $this->u = User::factory()->create();
 });
 

@@ -71,10 +71,29 @@ describe('Chép chính tả', () => {
         expect(container.textContent).not.toContain('Kaffee');
     });
 
+    it('G5 tuần 4: link Rút từ vựng bằng AI khi AI mở và bài có từ 3 câu; AI ẩn hoặc bài 2 câu thì không', async () => {
+        const ai = { state: 'ready', consent_version: 'x', limit: 3, used: 0, reset_at: 0 } as const;
+        giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau({ ai }) } }), 'GET /api/v1/nghe/5': tuyenBai() });
+        const { unmount } = renderAppCoTaiKhoan('/nghe/5');
+        expect((await screen.findByRole('link', { name: 'Rút từ vựng bằng AI' })).getAttribute('href')).toBe('/nghe/5/tu-vung');
+        unmount();
+
+        giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau({ ai }) } }), 'GET /api/v1/nghe/5': tuyenBai({ segments: CAU.slice(0, 2), segment_count: 2 }) });
+        const lan2 = renderAppCoTaiKhoan('/nghe/5');
+        await screen.findByRole('heading', { level: 1, name: 'Im Café' });
+        expect(screen.queryByRole('link', { name: 'Rút từ vựng bằng AI' })).toBeNull();
+        lan2.unmount();
+
+        giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau() } }), 'GET /api/v1/nghe/5': tuyenBai() });
+        renderAppCoTaiKhoan('/nghe/5');
+        await screen.findByRole('heading', { level: 1, name: 'Im Café' });
+        expect(screen.queryByRole('link', { name: 'Rút từ vựng bằng AI' })).toBeNull();
+    });
+
     it('Shift+Enter và nút nghe phát đúng đoạn; nghe chậm đặt tốc độ 0,75', async () => {
         giaNoiDung({ 'GET /api/v1/nghe/5': tuyenBai() });
         const { container } = renderApp('/nghe/5');
-        await screen.findByText('Câu 1/3');
+        await screen.findByRole('heading', { level: 1, name: 'Im Café' });
         const audio = container.querySelector('audio')!;
         await waitFor(() => expect((screen.getByRole('button', { name: 'Nghe câu này' }) as HTMLButtonElement).disabled).toBe(false));
         enter(true);
@@ -90,7 +109,7 @@ describe('Chép chính tả', () => {
     it('đúng cả câu (kèm nhắc chính tả); bỏ qua câu thì chưa đạt, điểm 0, hiện đáp án; hết bài: số câu đạt, câu chưa đạt, luyện lại câu chưa đạt', async () => {
         const goi = giaNoiDung({ 'GET /api/v1/nghe/5': tuyenBai(), 'POST /api/v1/nghe/5/ket-qua': ketQua });
         renderApp('/nghe/5');
-        await screen.findByText('Câu 1/3');
+        await screen.findByRole('heading', { level: 1, name: 'Im Café' });
         go('Guten Morgen');
         enter();
         expect(await screen.findByText('Đúng cả câu.')).toBeTruthy();
@@ -123,7 +142,7 @@ describe('Chép chính tả', () => {
     it('gõ lại câu này: xoá chữ đã gõ, chấm lại', async () => {
         giaNoiDung({ 'GET /api/v1/nghe/5': tuyenBai(), 'POST /api/v1/nghe/5/ket-qua': ketQua });
         renderApp('/nghe/5');
-        await screen.findByText('Câu 1/3');
+        await screen.findByRole('heading', { level: 1, name: 'Im Café' });
         go('Guten');
         enter();
         expect(await screen.findByText('0 từ sai, 1 từ thiếu, 0 từ thừa.')).toBeTruthy();
@@ -156,7 +175,7 @@ describe('Chép chính tả', () => {
             'POST /api/v1/nghe/5/ket-qua': (b) => (hong ? { status: 500, json: { message: 'lỗi' } } : ketQua(b, new URL('http://x'))),
         });
         renderApp('/nghe/5');
-        await screen.findByText('Câu 1/2');
+        await screen.findByRole('heading', { level: 1, name: 'Im Café' });
         go('Guten Morgen');
         enter();
         await waitFor(() => expect(guiDi(goi)).toHaveLength(1));
@@ -181,7 +200,7 @@ describe('Chép chính tả', () => {
     it('khách xem thử: luyện được, không gửi kết quả', async () => {
         const goi = giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau({ guest: true }) } }), 'GET /api/v1/nghe/5': tuyenBai() });
         renderAppCoTaiKhoan('/nghe/5');
-        await screen.findByText('Câu 1/3');
+        await screen.findByRole('heading', { level: 1, name: 'Im Café' });
         go('Guten Morgen');
         enter();
         expect(await screen.findByText('Đúng cả câu.')).toBeTruthy();
@@ -203,7 +222,7 @@ describe('Chép chính tả', () => {
     it('trình phát lỗi: báo video không phát được, nút nghe tắt, vẫn gõ được', async () => {
         giaNoiDung({ 'GET /api/v1/nghe/5': tuyenBai(), 'POST /api/v1/nghe/5/ket-qua': ketQua });
         const { container } = renderApp('/nghe/5');
-        await screen.findByText('Câu 1/3');
+        await screen.findByRole('heading', { level: 1, name: 'Im Café' });
         fireEvent(container.querySelector('audio')!, new Event('error'));
         expect(await screen.findByText(/Video không phát được ở đây/)).toBeTruthy();
         expect((screen.getByRole('button', { name: 'Nghe câu này' }) as HTMLButtonElement).disabled).toBe(true);

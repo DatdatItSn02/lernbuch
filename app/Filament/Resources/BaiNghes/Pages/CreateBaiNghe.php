@@ -15,7 +15,7 @@ class CreateBaiNghe extends CreateRecord
 
     protected function getHeaderActions(): array
     {
-        return [$this->nutTaiSubtitle()];
+        return [$this->nutTaiSubtitle(), $this->nutAiChep()];
     }
 
     /** @param  array<string, mixed>  $data */

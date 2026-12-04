@@ -29,6 +29,7 @@ import { TaiKhoanProvider } from './state/taiKhoan';
 // Phần AI tải riêng (gói nhỏ hơn cho người không dùng AI)
 const HoiAi = lazy(() => import('./screens/ai/HoiAi'));
 const CuocTroChuyen = lazy(() => import('./screens/ai/CuocTroChuyen'));
+const TuVungBaiNghe = lazy(() => import('./screens/nghe/TuVungBaiNghe'));
 const XemBaiHocAi = lazy(() => import('./screens/ai/XemBaiHocAi'));
 // Hỗ trợ: ít người mở, tải riêng
 const LienHe = lazy(() => import('./screens/hoTro/LienHe'));
@@ -95,6 +96,7 @@ export function AppRoutes() {
                 <Route path="so-nhieu" element={<SoNhieu />} />
                 <Route path="nghe" element={<Nghe />} />
                 <Route path="nghe/:id" element={<KhoaTheoDuong>{(k) => <ChepChinhTa key={k} />}</KhoaTheoDuong>} />
+                <Route path="nghe/:id/tu-vung" element={<Cho><TuVungBaiNghe /></Cho>} />
                 <Route path="dong-tu" element={<DongTuBang />} />
                 <Route path="tra-tu" element={<TraTu />} />
                 <Route path="so-tay" element={<SoTay />} />

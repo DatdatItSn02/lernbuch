@@ -127,6 +127,8 @@ jobs:
       AI_DRIVER: fake
       PRON_DRIVER: fake
       SUB_DRIVER: fake
+      # AI chép lời thoại ngay trong yêu cầu (AI giả, tests/e2e/g5-tuan4.spec.ts), không chờ lệnh nền
+      CHEP_NGAY: 'true'
     steps:
       - uses: actions/checkout@v4
         with:

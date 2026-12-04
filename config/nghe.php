@@ -14,4 +14,7 @@ return [
         'cho_giay' => 10,
         'luot_thang' => (int) env('SUPADATA_LUOT_THANG', 90),
     ],
+
+    // AI chép lời thoại ngay trong yêu cầu, không chờ lệnh nền (chỉ test trình duyệt với AI giả; không bao giờ ở production)
+    'chep_ngay' => (bool) env('CHEP_NGAY', false),
 ];

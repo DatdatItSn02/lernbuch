@@ -6,7 +6,8 @@ use RuntimeException;
 
 /**
  * Nguồn phụ đề giả cho test tự động, test trình duyệt và máy dev: trả theo kịch bản xếp hàng, hết hàng thì trả tám mảnh mẫu
- * (chữ tự soạn, docs/viec-g5-tuan-4.md mục 1.9). Mã video MA_KHONG_CO luôn là video không có phụ đề. Đăng ký là singleton.
+ * (chữ tự soạn, docs/viec-g5-tuan-4.md mục 1.9). Mã video bắt đầu bằng "nosub" (như MA_KHONG_CO) luôn là video không có phụ đề.
+ * Đăng ký là singleton.
  * Không bao giờ chạy ở production.
  */
 final class NguonPhuDeGia implements NguonPhuDe
@@ -50,7 +51,7 @@ final class NguonPhuDeGia implements NguonPhuDe
 
         $this->daNhan[] = ['video' => $videoId, 'lang' => $ngonNgu];
 
-        if ($videoId === self::MA_KHONG_CO) {
+        if (str_starts_with($videoId, 'nosub')) {
             return KetQuaPhuDe::loi('none', 1);
         }
 

@@ -28,6 +28,8 @@ export type TheTomTat = {
     register?: 'formal' | 'informal';
     /** G5 tuần 1, chỉ có khi đúng: thẻ tự viết của người đang xem. */
     own?: true;
+    /** G5 tuần 4, chỉ có khi đúng: thẻ AI rút từ bài nghe, chưa sửa lần nào (nhãn "AI, chưa duyệt"). */
+    ai?: true;
     /** Mức thuộc 1–5 của người đang xem (thẻ đã học, không tạm ngưng). */
     box?: number;
 };

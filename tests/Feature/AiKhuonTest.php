@@ -102,7 +102,7 @@ function mauGia(string $loai): array
     return json_decode(BoNoiGia::mau(new YeuCauAi($loai, 'm', 'h', 'n', 500, 0.2, null, 20.0, $thamSo)), true);
 }
 
-it('mẫu của AI giả qua khuôn ở cả 10 loại', function () {
+it('mẫu của AI giả qua khuôn ở cả 11 loại', function () {
     expect(array_keys(KhuonAi::KHUON))->toEqualCanonicalizing(array_keys(SoanLoiNhac::THAM_SO));
 
     foreach (array_keys(KhuonAi::KHUON) as $loai) {

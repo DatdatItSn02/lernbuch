@@ -12,7 +12,7 @@ use Normalizer;
  */
 final class BoNhoAi
 {
-    public const DUOC_LUU = ['lookup', 'word', 'doc', 'lesson', 'answer', 'sentence'];
+    public const DUOC_LUU = ['lookup', 'word', 'doc', 'lesson', 'answer', 'sentence', 'extract'];
 
     public const HAN_NGAY = 90;
 

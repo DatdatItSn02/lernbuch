@@ -1,10 +1,11 @@
-import { ChevronLeft, Pencil, Volume2 } from 'lucide-react';
+import { ChevronLeft, Pencil, Sparkles, Volume2 } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { CauBamDuoc } from '../../components/CauBamDuoc';
 import { TrinhPhat } from '../../components/nghe/TrinhPhat';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
+import { coTabAi } from '../../lib/ai';
 import { LoiApi } from '../../lib/api';
 import { cham, demLoi, type KetQuaCham, type Manh } from '../../lib/chepChinhTa';
 import { apiNghe, cauCanLam, GIOI_HAN_NGHE, type BaiNgheChiTiet, type CauNghe, type KetQuaCau } from '../../lib/nghe';
@@ -171,6 +172,14 @@ function LamBai({ bai, sauKhiSua }: { bai: BaiNgheChiTiet; sauKhiSua: (b: BaiNgh
                         <Pencil size={18} aria-hidden="true" />
                         {t('nghe.suaLoiThoai')}
                     </button>
+                )}
+                {!sua && !khach && coTabAi(toi?.ai) && bai.segments.length >= 3 && (
+                    <p className="mt-2">
+                        <Link to={`/nghe/${bai.id}/tu-vung`} className={NUT_VIEN}>
+                            <Sparkles size={18} aria-hidden="true" />
+                            {t('nghe.rutTu')}
+                        </Link>
+                    </p>
                 )}
             </div>
 
@@ -424,7 +433,7 @@ function FormSua({ bai, huy, daLuu }: { bai: BaiNgheChiTiet; huy: () => void; da
                     className="mt-1 w-full rounded-md border border-line-strong bg-paper px-3 py-2"
                 />
                 <p id={`${id}-lt-hd`} className="mt-1 text-label text-ink-2">
-                    {t('nghe.loiThoaiHuongDan')}
+                    {t('nghe.loiThoaiHuongDanTay')}
                 </p>
             </O>
             {loi && !loiTen && !loiLoiThoai && (
