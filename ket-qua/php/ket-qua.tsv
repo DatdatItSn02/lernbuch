@@ -471,6 +471,13 @@ dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	đoán trình duyệt và loại m�
 dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	đoán trình duyệt và loại máy từ User-Agent with data set "dataset "Android máy tính bảng""
 dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	đoán trình duyệt và loại máy từ User-Agent with data set "dataset "trống""
 dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	tuỳ chọn AI tự giải thích khi sai: mặc định tắt, lưu được, giá trị không phải true/false thì 422
+hong	pest	-	tests/Feature/BaiNgheQuanTriTest.php	tạo bài kiểu file: lưu file vào ổ nghe, số byte, các câu, nhật ký
+hong	pest	-	tests/Feature/BaiNgheQuanTriTest.php	tạo bài kiểu YouTube: lưu mã video; link không phải YouTube báo lỗi ở ô
+dat	pest	-	tests/Feature/BaiNgheQuanTriTest.php	file .wav, file 6 MB bị từ chối; vượt trần tổng dung lượng bị từ chối
+dat	pest	-	tests/Feature/BaiNgheQuanTriTest.php	xuất bản thiếu nguồn, thiếu file, thiếu link, lời thoại không có câu: báo lỗi đúng ô, không lưu
+hong	pest	-	tests/Feature/BaiNgheQuanTriTest.php	sửa: lời thoại điền sẵn; đổi lời thoại thay câu và xoá tiến độ; giữ lời thoại thì tiến độ còn; đổi file thì file cũ biến mất
+hong	pest	-	tests/Feature/BaiNgheQuanTriTest.php	xoá bài: xoá mềm, câu và tiến độ mất, file mất
+dat	pest	-	tests/Feature/BaiNgheQuanTriTest.php	quyền: vai trò không có quyền nội dung 403; bài riêng của người học không hiện trong danh sách
 dat	pest	-	tests/Feature/BaiTapPhienNganTest.php	danh sách: bộ có cỡ phiên, tên và nhóm theo tiếng; bộ chưa đặt cỡ phiên là null
 dat	pest	-	tests/Feature/BaiTapPhienNganTest.php	danh sách: bài gắn bộ có tên Đức và tên theo tiếng giao diện; tiếng Anh dùng title_en
 dat	pest	-	tests/Feature/BaiTapPhienNganTest.php	danh sách: bài chưa có tên tiếng Anh thì title_local là null (app hiện title), không để chuỗi rỗng
@@ -677,6 +684,7 @@ dat	pest	-	tests/Feature/DauBaoMatTest.php	/admin nhận CSP riêng: script cho 
 dat	pest	-	tests/Feature/DauBaoMatTest.php	CORS: Access-Control-Allow-Origin luôn là chính tên miền của web (trình duyệt chặn nơi khác), không bao giờ *
 dat	pest	-	tests/Feature/DauBaoMatTest.php	HSTS chỉ khi HTTPS; HTTP ở máy dev thì không có
 dat	pest	-	tests/Feature/DauBaoMatTest.php	lỗi 404 và 500 cũng có đầu bảo mật
+dat	pest	-	tests/Feature/DauBaoMatTest.php	G5 tuần 3: CSP của web có frame-src đúng youtube-nocookie, không mở thêm script hay connect; /admin không có frame-src
 dat	pest	-	tests/Feature/DichMayLenhTest.php	chạy thử: in theo loại và tổng, không gọi AI, không bảng nào đổi
 dat	pest	-	tests/Feature/DichMayLenhTest.php	--ghi: lưu mọi chuỗi còn phải dịch, mỗi lô một dòng ai_requests loại mt, có nhật ký; chạy lại thì không gọi AI thêm
 dat	pest	-	tests/Feature/DichMayLenhTest.php	--toi-da=1 chỉ gọi một lô; --loai chỉ dịch một loại; giá trị lạ bị từ chối, không gọi AI
@@ -842,6 +850,16 @@ dat	pest	-	tests/Feature/LienHeTest.php	chữ quá dài, toàn ký hiệu, loạ
 dat	pest	-	tests/Feature/LienHeTest.php	chữ quá dài, toàn ký hiệu, loại lạ, thiếu chủ đề: 422, không ghi gì with data set "dataset "loại lạ""
 dat	pest	-	tests/Feature/LienHeTest.php	chữ quá dài, toàn ký hiệu, loại lạ, thiếu chủ đề: 422, không ghi gì with data set "dataset "thiếu chủ đề""
 dat	pest	-	tests/Feature/LienHeTest.php	khách xem thử: không gửi được, danh sách rỗng
+dat	pest	-	tests/Feature/LoiThoaiTest.php	SRT: bỏ số thứ tự, thẻ <i>, [Musik], >>; gộp tới hết câu
+dat	pest	-	tests/Feature/LoiThoaiTest.php	WebVTT: dòng WEBVTT, cài đặt sau mốc, mốc không có giờ
+dat	pest	-	tests/Feature/LoiThoaiTest.php	YouTube mốc riêng dòng: gộp tới hết câu; mốc cuối của câu là mốc đầu câu sau
+dat	pest	-	tests/Feature/LoiThoaiTest.php	YouTube mốc và chữ cùng dòng: mỗi dòng một câu, có giờ
+dat	pest	-	tests/Feature/LoiThoaiTest.php	chữ thường: tách câu ở dấu hết câu trước chữ hoa và ở mỗi dòng; chữ viết tắt không tách; không có mốc
+dat	pest	-	tests/Feature/LoiThoaiTest.php	gộp mảnh: đủ 10 giây, hoặc đủ 160 ký tự thì ngắt dù chưa hết câu
+dat	pest	-	tests/Feature/LoiThoaiTest.php	câu dài hơn 400 ký tự bị cắt ở khoảng trắng, mốc chia theo số ký tự
+dat	pest	-	tests/Feature/LoiThoaiTest.php	giới hạn: trống, toàn khoảng trắng, quá 30.000 ký tự, quá 300 câu đều lỗi ở ô transcript
+dat	pest	-	tests/Feature/LoiThoaiTest.php	mốc lùi, mốc sai dạng: không lỗi, chữ nối vào câu trước
+dat	pest	-	tests/Feature/LoiThoaiTest.php	ký tự điều khiển bị bỏ; xuat rồi doc lại ra cùng câu và cùng mốc (giây)
 dat	pest	-	tests/Feature/LuyenTapApiTest.php	danh sách ngữ pháp: bài theo thứ tự giáo trình, kèm chương và số câu bài tập; bài nháp không hiện
 dat	pest	-	tests/Feature/LuyenTapApiTest.php	một bài ngữ pháp: khối nội dung, bộ bài tập của bài, bài trước và bài sau cùng loại
 dat	pest	-	tests/Feature/LuyenTapApiTest.php	bài nháp, bài không có, slug lạ thì 404; chưa đăng nhập thì 401
@@ -871,6 +889,17 @@ dat	pest	-	tests/Feature/MauQuanTriTest.php	chữ màu (bậc 600 trên nền tr
 dat	pest	-	tests/Feature/MauQuanTriTest.php	chữ màu (bậc 600 trên nền trắng, bậc 400 trên nền tối slate-900, slate-800) đạt 4.5:1; bậc sáng dần đều with data set "('warning')"
 dat	pest	-	tests/Feature/MauQuanTriTest.php	chữ màu (bậc 600 trên nền trắng, bậc 400 trên nền tối slate-900, slate-800) đạt 4.5:1; bậc sáng dần đều with data set "('info')"
 dat	pest	-	tests/Feature/MauQuanTriTest.php	primary bậc 600 đúng mực tím của app; bảng Filament tự sinh từ mã màu thì nút ở giao diện tối dưới 4.5:1 (lý do phải đổi)
+dat	pest	-	tests/Feature/NgheApiTest.php	tạo, xem, sửa, xoá đường dẫn riêng; xem chỉ mình mình có lời thoại để sửa
+dat	pest	-	tests/Feature/NgheApiTest.php	bài nghe riêng của người khác, bài nháp, đã ẩn, đã xoá: 404 ở xem, sửa, xoá, gửi kết quả; không thấy trong danh sách (mục tự kiểm 3, 5)
+dat	pest	-	tests/Feature/NgheApiTest.php	khách xem thử: xem thư viện được, phần của tôi rỗng; tạo, gửi kết quả 403
+dat	pest	-	tests/Feature/NgheApiTest.php	link lạ, lời thoại trống hay quá dài, tên 121 ký tự: 422 đúng ô, không tạo gì
+dat	pest	-	tests/Feature/NgheApiTest.php	sửa lời thoại xoá tiến độ của bài; sửa tên mà giữ nguyên lời thoại thì tiến độ còn
+dat	pest	-	tests/Feature/NgheApiTest.php	hạn mức: gói mở tạo được tới 50, bài thứ 51 báo nghe_du_so; gói free bài thứ 4 báo kèm limit 3; xoá một bài thì tạo lại được
+dat	pest	-	tests/Feature/NgheThuVienTest.php	thư viện: chỉ bài đã xuất bản, xếp theo cấp (chưa xếp cấp cuối) rồi thứ tự; nháp, ẩn, xoá không có
+dat	pest	-	tests/Feature/NgheThuVienTest.php	chi tiết bài file có audio_url, bài YouTube có video_id; câu có mốc
+dat	pest	-	tests/Feature/NgheThuVienTest.php	kết quả: ghi mới, ghi lại tăng attempts và đổi passed; passed và failed đúng theo từng người
+dat	pest	-	tests/Feature/NgheThuVienTest.php	câu chưa đạt của bài đã ẩn không tính trong failed
+dat	pest	-	tests/Feature/NgheThuVienTest.php	kết quả sai: câu của bài khác, điểm 101, 51 dòng, thiếu passed, rỗng đều 422 và không ghi gì
 dat	pest	-	tests/Feature/NgonNguTest.php	trang app học đặt <html lang> theo ngôn ngữ giao diện và có mã CSRF cho nút đăng xuất
 dat	pest	-	tests/Feature/NgonNguTest.php	chọn ngôn ngữ chưa có bản dịch (vd tiếng Trung): trang, API và email theo tiếng mặc định
 dat	pest	-	tests/Feature/NgonNguTest.php	tiếng Anh: trang, API, email bằng tiếng Anh; chữ còn thiếu bản dịch hiện tiếng Việt, không bao giờ hiện mã khoá
@@ -1144,6 +1173,7 @@ dat	pest	-	tests/Feature/QuyenLoiTest.php	không có gói: tắt mở tạm thì
 dat	pest	-	tests/Feature/QuyenLoiTest.php	gói đang chạy được tính, kể cả dùng thử; gói hết hạn, chưa bắt đầu hay đã huỷ thì như không có
 dat	pest	-	tests/Feature/QuyenLoiTest.php	gói trọn đời không kèm AI (0), nhưng đang mở tạm thì vẫn được 50; không có ngày hết hạn là trọn đời
 dat	pest	-	tests/Feature/QuyenLoiTest.php	-1 (không giới hạn) thắng mọi số; gói mở tạm trỏ tới gói không có thì bỏ qua; quyền lợi lạ là 0
+dat	pest	-	tests/Feature/QuyenLoiTest.php	G5 tuần 3: dictation_links — miễn phí 3, Premium không giới hạn; mở tạm thì theo Premium
 dat	pest	-	tests/Feature/RouteBaoVeTest.php	có route api để kiểm (danh sách không rỗng do đọc sai)
 dat	pest	-	tests/Feature/RouteBaoVeTest.php	mọi route api/v1 có đăng nhập sanctum, khách xem thử và giới hạn tần suất, trừ danh sách công khai
 dat	pest	-	tests/Feature/RouteBaoVeTest.php	route công khai ghi trong danh sách phải còn tồn tại (danh sách không cũ)
@@ -1310,6 +1340,7 @@ dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	người đã giữ tài khoản kh
 dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	lỗi giữa chừng: lùi lại cả người đó, yêu cầu về pending, lần sau thử lại được
 dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	lịch có xoa-tai-khoan mỗi ngày
 dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	G5 tuần 1: xoá hẳn xoá thẻ tự viết cùng nghĩa, câu ví dụ của chúng; thẻ tự viết của người khác còn nguyên
+dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	G5 tuần 3: xoá hẳn xoá đường dẫn nghe riêng, câu và kết quả chép của người này; của người khác và bài thư viện còn nguyên
 dat	pest	-	tests/Feature/XuatDuLieuTest.php	đủ khoá, đúng dạng, không lộ mật khẩu, mã 2FA, IP, endpoint push, user_id; ghi data_requests
 dat	pest	-	tests/Feature/XuatDuLieuTest.php	không lộ dữ liệu của người khác
 dat	pest	-	tests/Feature/XuatDuLieuTest.php	người chưa có dữ liệu gì vẫn ra JSON hợp lệ, các bảng là mảng rỗng
@@ -1317,6 +1348,27 @@ dat	pest	-	tests/Feature/XuatDuLieuTest.php	đọc theo lô: nhiều hơn một 
 dat	pest	-	tests/Feature/XuatDuLieuTest.php	khách xem thử 403; lần thứ 4 trong một giờ 429
 dat	pest	-	tests/Feature/XuatDuLieuTest.php	G5 tuần 1: có own_cards (thẻ tự viết chưa xoá, kèm nghĩa và câu ví dụ) và bộ thẻ kèm mã thẻ
 dat	pest	-	tests/Feature/XuatDuLieuTest.php	G5 tuần 1: hạn mức tải dữ liệu (3 lần/giờ) đếm riêng, không bị các lần ghi bộ thẻ ăn mất
+hong	pest	-	tests/Feature/XuatDuLieuTest.php	G5 tuần 3: có listening_links (đường dẫn riêng chưa xoá, kèm lời thoại) và listening_progress (đếm theo bài, có cả bài thư viện)
+dat	pest	-	tests/Feature/YouTubeMaTest.php	mười dạng link đúng ra đúng mã with data set "('https://www.youtube.com/watch…9WgXcQ')"
+dat	pest	-	tests/Feature/YouTubeMaTest.php	mười dạng link đúng ra đúng mã with data set "('https://youtube.com/watch?v=d…&t=10s')"
+dat	pest	-	tests/Feature/YouTubeMaTest.php	mười dạng link đúng ra đúng mã with data set "('http://m.youtube.com/watch?fe…9WgXcQ')"
+dat	pest	-	tests/Feature/YouTubeMaTest.php	mười dạng link đúng ra đúng mã with data set "('https://youtu.be/dQw4w9WgXcQ?si=abc')"
+dat	pest	-	tests/Feature/YouTubeMaTest.php	mười dạng link đúng ra đúng mã with data set "('https://www.youtube.com/short…9WgXcQ')"
+dat	pest	-	tests/Feature/YouTubeMaTest.php	mười dạng link đúng ra đúng mã with data set "('https://www.youtube.com/embed…9WgXcQ')"
+dat	pest	-	tests/Feature/YouTubeMaTest.php	mười dạng link đúng ra đúng mã with data set "('https://www.youtube-nocookie….9WgXcQ')"
+dat	pest	-	tests/Feature/YouTubeMaTest.php	mười dạng link đúng ra đúng mã with data set "('https://www.youtube.com/live/…=share')"
+dat	pest	-	tests/Feature/YouTubeMaTest.php	mười dạng link đúng ra đúng mã with data set "('https://music.youtube.com/wat…list=x')"
+dat	pest	-	tests/Feature/YouTubeMaTest.php	mười dạng link đúng ra đúng mã with data set "(' HTTPS://WWW.YOUTUBE.COM/wat…gXcQ ')"
+dat	pest	-	tests/Feature/YouTubeMaTest.php	link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả, chuỗi rỗng đều null with data set "('https://vimeo.com/123456789')"
+dat	pest	-	tests/Feature/YouTubeMaTest.php	link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả, chuỗi rỗng đều null with data set "('javascript:alert(1)')"
+dat	pest	-	tests/Feature/YouTubeMaTest.php	link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả, chuỗi rỗng đều null with data set "('https://www.youtube.com/watch…w9WgXc')"
+dat	pest	-	tests/Feature/YouTubeMaTest.php	link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả, chuỗi rỗng đều null with data set "('https://www.youtube.com/watch…WgXcQQ')"
+dat	pest	-	tests/Feature/YouTubeMaTest.php	link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả, chuỗi rỗng đều null with data set "('https://youtube.com.evil.test…9WgXcQ')"
+dat	pest	-	tests/Feature/YouTubeMaTest.php	link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả, chuỗi rỗng đều null with data set "('https://evil.test/?u=https://…9WgXcQ')"
+dat	pest	-	tests/Feature/YouTubeMaTest.php	link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả, chuỗi rỗng đều null with data set "('')"
+dat	pest	-	tests/Feature/YouTubeMaTest.php	link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả, chuỗi rỗng đều null with data set "('www.youtube.com/watch?v=dQw4w9WgXcQ')"
+dat	pest	-	tests/Feature/YouTubeMaTest.php	link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả, chuỗi rỗng đều null with data set "('https://www.youtube.com/chann…9WgXcQ')"
+dat	pest	-	tests/Feature/YouTubeMaTest.php	link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả, chuỗi rỗng đều null with data set "('https://www.youtube.com/watch…9WgXcQ')"
 dat	pest	-	tests/Feature/HieuNangAiTest.php	nhật ký AI 100.000 dòng: chặng 1 đến 5 p95 dưới 50 ms, trả từ cache p95 dưới 200 ms
 dat	pest	-	tests/Feature/HieuNangAiTest.php	10.000 lượt AI và 3.000 mục cache: database tăng dưới 30 MB
 dat	pest	-	tests/Feature/HieuNangHocTest.php	dữ liệu cỡ thật: tạo phiên p95 dưới 150 ms, các API học và nội dung p95 dưới 200 ms
