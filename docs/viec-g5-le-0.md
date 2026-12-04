@@ -170,11 +170,11 @@ tổng: 3/3 đạt · chi phí 0,0712 USD · chờ trung vị 38,0 giây, lâu n
 
 ### Đợt 1: chi phí, model, trần, thống kê, cài đặt
 
-- [ ] 1.1: bốn khoá mới, `LOAI_GOI_MODEL`, `model()`, `gia()`, bốn hàm đọc và xuất chữ; `PromptAi::LOAI_KHAC`.
-- [ ] 1.2: `TraLoiAi`, `BoNoiGemini` (token âm thanh), `HoiAi::chiPhi`, ba chỗ gọi.
-- [ ] 1.3: `TranAi`, `HoiAi` chặng 5, `DichMay::choTran`, chữ `ai_het_ngan_sach`, `KHONG_THU_LAI`, `ThongKeAi::thangNay`, `TongQuan`.
-- [ ] 1.4: `ThongKeAi::theoThang`, trang Thống kê AI. 1.5: trang Cài đặt AI.
-- [ ] Test mục 3 (dòng 1 đến 5). `php -l`, đẩy, đọc CI.
+- [x] 1.1: bốn khoá mới, `LOAI_GOI_MODEL`, `model()`, `gia()`, bốn hàm đọc và xuất chữ; `PromptAi::LOAI_KHAC`.
+- [x] 1.2: `TraLoiAi`, `BoNoiGemini` (token âm thanh), `HoiAi::chiPhi`, ba chỗ gọi.
+- [x] 1.3: `TranAi`, `HoiAi` chặng 5, `DichMay::choTran`, chữ `ai_het_ngan_sach`, `KHONG_THU_LAI`, `ThongKeAi::thangNay`, `TongQuan`.
+- [x] 1.4: `ThongKeAi::theoThang`, trang Thống kê AI. 1.5: trang Cài đặt AI.
+- [x] Test mục 3 (dòng 1 đến 5). `php -l`, đẩy, đọc CI.
 
 ### Đợt 2: bậc trả tiền và lời đồng ý
 

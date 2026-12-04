@@ -22,6 +22,10 @@
                 <dt>Chi phí (USD)</dt>
                 <dd style="font-size: 1.5rem; font-weight: 700">{{ ThongKeAi::usd($homNay['chi_phi_micro']) }} / {{ number_format($homNay['tran_chi_phi_usd'], 2, ',', '.') }}</dd>
             </div>
+            <div>
+                <dt>Tháng này (USD)</dt>
+                <dd style="font-size: 1.5rem; font-weight: 700">{{ ThongKeAi::usd($thangNay['chi_phi_micro']) }} / {{ number_format($thangNay['tran_usd'], 2, ',', '.') }}</dd>
+            </div>
         </dl>
         <p style="margin-top: .5rem">Chấm phát âm hôm nay: {{ $so($homNay['phat_am_luot']) }} lượt · tháng này: {{ number_format($homNay['phat_am_phut_thang'], 1, ',', '.') }} phút</p>
     </section>
@@ -95,5 +99,48 @@
                 </tbody>
             </table>
         @endif
+    </section>
+
+    <section aria-labelledby="tk-thang">
+        <h2 id="tk-thang" style="font-weight: 600; font-size: 1.125rem">Theo tháng và chức năng</h2>
+        <p style="margin-top: .5rem">Chỉ tính lượt tới nhà cung cấp (không kể cache). Số người không kể lượt không có người học (dịch máy, chạy thử prompt, đo lời thoại).</p>
+        @foreach ($thang as $t)
+            <div tabindex="0" style="overflow-x: auto; margin-top: 1rem">
+                <h3 style="font-weight: 600">Tháng {{ $t['thang'] }}</h3>
+                @if ($t['dong'] === [])
+                    <p style="margin-top: .25rem">Chưa có lượt nào.</p>
+                @else
+                    <table style="width: 100%; border-collapse: collapse; margin-top: .25rem; font-size: .875rem">
+                        <thead>
+                            <tr>
+                                <th scope="col" style="{{ $dauTrai }}">Loại</th>
+                                <th scope="col" style="{{ $dau }}">Lượt</th>
+                                <th scope="col" style="{{ $dau }}">Số người</th>
+                                <th scope="col" style="{{ $dau }}">Chi phí (USD)</th>
+                                <th scope="col" style="{{ $dau }}">Mỗi người (USD)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($t['dong'] as $d)
+                                <tr>
+                                    <th scope="row" style="{{ $oTrai }} font-weight: 400">{{ PromptAi::tenLoai($d['kind']) }}</th>
+                                    <td style="{{ $o }}">{{ $so($d['luot']) }}</td>
+                                    <td style="{{ $o }}">{{ $so($d['nguoi']) }}</td>
+                                    <td style="{{ $o }}">{{ ThongKeAi::usd($d['chi_phi_micro']) }}</td>
+                                    <td style="{{ $o }}">{{ $d['moi_nguoi_micro'] !== null ? ThongKeAi::usd($d['moi_nguoi_micro']) : '—' }}</td>
+                                </tr>
+                            @endforeach
+                            <tr>
+                                <th scope="row" style="{{ $oTrai }}">Tổng</th>
+                                <td style="{{ $o }} font-weight: 600">{{ $so($t['tong']['luot']) }}</td>
+                                <td style="{{ $o }} font-weight: 600">{{ $so($t['tong']['nguoi']) }}</td>
+                                <td style="{{ $o }} font-weight: 600">{{ ThongKeAi::usd($t['tong']['chi_phi_micro']) }}</td>
+                                <td style="{{ $o }} font-weight: 600">{{ $t['tong']['moi_nguoi_micro'] !== null ? ThongKeAi::usd($t['tong']['moi_nguoi_micro']) : '—' }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                @endif
+            </div>
+        @endforeach
     </section>
 </x-filament-panels::page>

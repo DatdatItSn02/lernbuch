@@ -119,3 +119,41 @@ it('trang không bao giờ chứa khoá AI, chỉ báo đã có hay chưa có', 
     config(['ai.gemini.khoa' => 'khoa-bi-mat-tren-may-chu', 'ai.bo_noi' => null]);
     $this->get('/admin/cai-dat-ai')->assertOk()->assertSee('Đã có')->assertDontSee('khoa-bi-mat-tren-may-chu');
 });
+
+it('G5 việc lẻ 0: lưu trần tháng, bậc trả tiền, model và giá theo chức năng, ghi nhật ký; mở lại thì hai ô chữ điền đúng', function () {
+    $this->actingAs(nhanVien('admin'));
+    Livewire::test(TrangCaiDatAi::class)
+        ->assertFormSet(['monthly_spend_cap_usd' => 30, 'paid_tier' => false, 'models_text' => '', 'prices_text' => 'gemini-3.1-flash-lite = 0.25, 1.5, 0.5'])
+        ->assertSee('Model riêng cho từng chức năng')->assertSee('Chi phí mỗi tháng (USD)')->assertSee('Đang dùng bậc trả tiền của Gemini')
+        ->fillForm(['monthly_spend_cap_usd' => 12.5, 'paid_tier' => true, 'models_text' => "word = gemini-2.5-flash\ntranscribe = gemini-3-flash-preview",
+            'prices_text' => "gemini-3.1-flash-lite = 0.25, 1.5, 0.5\ngemini-2.5-flash = 0.3, 2.5, 1"])
+        ->call('save')->assertHasNoFormErrors();
+
+    $cd = CaiDatAi::tatCa();
+    expect($cd['monthly_spend_cap_usd'])->toBe(12.5)->and($cd['paid_tier'])->toBeTrue()
+        ->and($cd['models'])->toBe(['word' => 'gemini-2.5-flash', 'transcribe' => 'gemini-3-flash-preview'])
+        ->and($cd['prices']['gemini-2.5-flash'])->toBe(['in' => 0.3, 'out' => 2.5, 'audio_in' => 1])
+        ->and(json_decode(dongNhatKy('setting.update')['changes'], true)['after'])->toHaveKeys(['ai.monthly_spend_cap_usd', 'ai.paid_tier', 'ai.models', 'ai.prices']);
+
+    Livewire::test(TrangCaiDatAi::class)->assertFormSet(['models_text' => "word = gemini-2.5-flash\ntranscribe = gemini-3-flash-preview"])
+        ->call('save')->assertHasNoFormErrors();
+    expect(DB::table('audit_logs')->where('action', 'setting.update')->count())->toBe(1);
+});
+
+it('G5 việc lẻ 0: ô model, ô giá sai thì báo ở đúng ô kèm số dòng, không lưu gì', function (string $o, string $chu, string $loi) {
+    $this->actingAs(nhanVien('admin'));
+    $truoc = DB::table('settings')->where('name', 'like', 'ai.%')->orderBy('name')->get()->all();
+
+    Livewire::test(TrangCaiDatAi::class)->fillForm([$o => $chu, 'monthly_spend_cap_usd' => 99])->call('save')->assertHasFormErrors([$o])->assertSee($loi);
+
+    expect(DB::table('settings')->where('name', 'like', 'ai.%')->orderBy('name')->get()->all())->toEqual($truoc);
+})->with([
+    'loại lạ' => ['models_text', "word = a\nabc = b", 'Dòng 2: loại'],
+    'thiếu giá' => ['prices_text', 'm = 1, 2', 'Dòng 1: cần đúng ba giá'],
+]);
+
+it('G5 việc lẻ 0: trần tháng ngoài khoảng báo lỗi ở ô', function () {
+    $this->actingAs(nhanVien('admin'));
+    Livewire::test(TrangCaiDatAi::class)->fillForm(['monthly_spend_cap_usd' => 0])->call('save')->assertHasFormErrors(['monthly_spend_cap_usd']);
+    Livewire::test(TrangCaiDatAi::class)->fillForm(['monthly_spend_cap_usd' => 10001])->call('save')->assertHasFormErrors(['monthly_spend_cap_usd']);
+});

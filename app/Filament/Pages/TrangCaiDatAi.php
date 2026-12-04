@@ -9,8 +9,10 @@ use App\Support\PhatAm\CaiDatPhatAm;
 use App\Support\PhatAm\ChonBoCham;
 use App\Support\PhatAm\HanMucPhatAm;
 use BackedEnum;
+use Closure;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Infolists\Components\TextEntry;
@@ -74,6 +76,8 @@ class TrangCaiDatAi extends Page
             ...$cd,
             'price_in' => $cd['price_usd_per_mtok']['in'],
             'price_out' => $cd['price_usd_per_mtok']['out'],
+            'models_text' => CaiDatAi::xuatModels($cd['models']),
+            'prices_text' => CaiDatAi::xuatPrices($cd['prices']),
             ...array_map(fn (string $k) => $pa[$k], self::O_PHAT_AM),
         ]);
     }
@@ -96,6 +100,18 @@ class TrangCaiDatAi extends Page
                 ->schema([
                     Select::make('provider')->label('Nhà cung cấp')->options(self::NHA_CUNG_CAP)->required(),
                     TextInput::make('default_model')->label('Model')->required()->maxLength(60)->regex('/^[A-Za-z0-9._-]{1,60}$/'),
+                    Toggle::make('paid_tier')->label('Đang dùng bậc trả tiền của Gemini')
+                        ->helperText('Chỉ bật sau khi project Gemini đã bật thanh toán trong Google AI Studio. Bật hay tắt đều đổi lời đồng ý AI: mọi người dùng AI được hỏi lại.'),
+                ]),
+            Section::make('Model và giá theo chức năng')
+                ->columns(2)
+                ->schema([
+                    Textarea::make('models_text')->label('Model riêng cho từng chức năng')->rows(6)
+                        ->helperText('Mỗi dòng: loại = model. Loại không ghi ở đây dùng model ở trên. Loại: '.implode(', ', CaiDatAi::LOAI_GOI_MODEL).'.')
+                        ->rules([fn () => self::kiemChu(CaiDatAi::docModels(...))]),
+                    Textarea::make('prices_text')->label('Giá theo model (USD cho 1 triệu token)')->rows(6)
+                        ->helperText('Mỗi dòng: model = giá vào, giá ra, giá âm thanh vào. Model không ghi ở đây dùng giá mặc định.')
+                        ->rules([fn () => self::kiemChu(CaiDatAi::docPrices(...))]),
                 ]),
             Section::make('Hạn mức và trần')
                 ->description('Lượt mỗi phút và mỗi ngày nên đặt bằng khoảng 80% hạn mức Google cấp cho project. Chạm trần thì người học được hẹn thử lại, không mất lượt.')
@@ -105,9 +121,11 @@ class TrangCaiDatAi extends Page
                     $nguyen('rpd_cap', 'Lượt mỗi ngày (tính theo giờ Thái Bình Dương)', 1, 1000000),
                     $nguyen('max_concurrent', 'Lượt cùng lúc', 1, 10),
                     $so('daily_spend_cap_usd', 'Chi phí mỗi ngày (USD)', 0.1, 1000),
+                    $so('monthly_spend_cap_usd', 'Chi phí mỗi tháng (USD)', 0.1, 10000)
+                        ->helperText('Chạm trần thì AI nghỉ tới đầu tháng sau (giờ Thái Bình Dương); phần học không bị ảnh hưởng.'),
                     $nguyen('trial_daily_cap', 'Hạn mức giai đoạn thử (lượt mỗi người mỗi ngày)', 0, 500),
-                    $so('price_in', 'Giá vào (USD cho 1 triệu token)', 0, 1000),
-                    $so('price_out', 'Giá ra (USD cho 1 triệu token)', 0, 1000),
+                    $so('price_in', 'Giá vào mặc định (USD cho 1 triệu token)', 0, 1000),
+                    $so('price_out', 'Giá ra mặc định (USD cho 1 triệu token)', 0, 1000),
                 ]),
             Section::make('Chấm phát âm')
                 ->description('Azure chấm điểm; thiếu khoá hoặc hết giây thì dùng bản dự phòng.')
@@ -166,6 +184,10 @@ class TrangCaiDatAi extends Page
             'daily_spend_cap_usd' => self::so($d['daily_spend_cap_usd']),
             'trial_daily_cap' => (int) $d['trial_daily_cap'],
             'price_usd_per_mtok' => ['in' => self::so($d['price_in']), 'out' => self::so($d['price_out'])],
+            'monthly_spend_cap_usd' => self::so($d['monthly_spend_cap_usd']),
+            'paid_tier' => (bool) $d['paid_tier'],
+            'models' => self::mang(CaiDatAi::docModels((string) ($d['models_text'] ?? ''))),
+            'prices' => self::mang(CaiDatAi::docPrices((string) ($d['prices_text'] ?? ''))),
         ], $nguoi !== null ? (int) $nguoi : null);
         $truocPa = CaiDatPhatAm::tatCa();
         CaiDatPhatAm::luu(array_combine(array_values(self::O_PHAT_AM), array_map(
@@ -197,5 +219,32 @@ class TrangCaiDatAi extends Page
         $f = is_numeric($v) ? (float) $v : 0.0;
 
         return floor($f) === $f ? (int) $f : $f;
+    }
+
+    /**
+     * Quy tắc kiểm cho ô chữ nhiều dòng: hàm đọc trả chuỗi là lỗi (có số dòng).
+     *
+     * @param  callable(string): (array<mixed>|string)  $doc
+     */
+    private static function kiemChu(callable $doc): Closure
+    {
+        return function (string $attribute, mixed $value, Closure $fail) use ($doc): void {
+            $kq = $doc(is_string($value) ? $value : '');
+
+            if (is_string($kq)) {
+                $fail($kq);
+            }
+        };
+    }
+
+    /**
+     * Kết quả đọc đã qua kiểm ở form; còn sót chuỗi lỗi thì coi là rỗng (CaiDatAi::luu cũng bỏ qua giá trị sai).
+     *
+     * @param  array<mixed>|string  $kq
+     * @return array<mixed>
+     */
+    private static function mang(array|string $kq): array
+    {
+        return is_array($kq) ? $kq : [];
     }
 }

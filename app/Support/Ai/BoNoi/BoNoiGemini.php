@@ -77,6 +77,22 @@ final class BoNoiGemini implements BoNoiAi
             (int) data_get($j, 'usageMetadata.promptTokenCount', 0),
             (int) data_get($j, 'usageMetadata.candidatesTokenCount', 0) + (int) data_get($j, 'usageMetadata.thoughtsTokenCount', 0),
             (int) data_get($j, 'usageMetadata.cachedContentTokenCount', 0),
+            self::tokenAmThanh($j),
         );
+    }
+
+    /** Tổng token âm thanh trong usageMetadata.promptTokensDetails (modality AUDIO); thiếu thì 0. @param array<mixed> $j */
+    public static function tokenAmThanh(array $j): int
+    {
+        $tong = 0;
+        $chiTiet = data_get($j, 'usageMetadata.promptTokensDetails');
+
+        foreach (is_array($chiTiet) ? $chiTiet : [] as $d) {
+            if (is_array($d) && ($d['modality'] ?? null) === 'AUDIO') {
+                $tong += (int) ($d['tokenCount'] ?? 0);
+            }
+        }
+
+        return $tong;
     }
 }

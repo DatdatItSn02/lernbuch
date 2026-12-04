@@ -147,3 +147,13 @@ it('đã dùng nửa hạn mức ngày (cả lượt của người học): dừ
         ->and(aiGia()->daNhan)->toBe([])
         ->and(DB::table('content_translations')->count())->toBe(0);
 });
+
+it('G5 việc lẻ 0: chạm trần chi phí tháng thì dừng ngay, không ngủ chờ, không gọi AI', function () {
+    batAi(['monthly_spend_cap_usd' => 1]);
+    dongAi(null, 1, ['cost_micro_usd' => 1_000_000, 'created_at' => now()->getTimestamp() - 120]);
+
+    expect(Artisan::call('app:dich-may', ['--ghi' => true]))->toBe(0)
+        ->and(Artisan::output())->toContain('Đã chạm trần chi phí AI của tháng, dừng.')
+        ->and(aiGia()->daNhan)->toBe([]);
+    Sleep::assertNeverSlept();
+});

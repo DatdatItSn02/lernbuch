@@ -19,6 +19,7 @@ return [
     'ai_can_dong_y' => 'Please agree to send your text to the AI before using it.',
     'ai_het_luot' => 'You have used all your AI requests for today.',
     'ai_dang_xu_ly' => 'Your previous question is still being answered. Wait a moment.',
+    'ai_het_ngan_sach' => 'The AI is paused because this month\'s budget is used up. Everything else works as usual.',
     'ai_qua_tai' => 'The AI is busy. Try again in a few minutes.',
     'ai_loi_tam_thoi' => 'The AI could not answer. Try again later.',
     'ai_loi_cau_hinh' => 'The AI could not answer. Try again later.',

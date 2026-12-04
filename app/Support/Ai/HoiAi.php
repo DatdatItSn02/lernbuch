@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * Đường đi chung của mọi lượt hỏi AI, tám chặng; không qua chặng nào thì ném TuChoiAi và không đi tiếp:
- * 1 công tắc, danh sách thử · 2 tuổi, đồng ý · 3 hạn mức người học · 4 cache · 5 trần hệ thống · 6 gọi nhà cung cấp
+ * 1 công tắc, danh sách thử · 2 tuổi, đồng ý · 3 hạn mức người học · 4 cache · 5 trần hệ thống (chi phí tháng, lượt, chi phí ngày) · 6 gọi nhà cung cấp
  * (thử lại đúng 1 lần nếu lỗi tạm thời và còn ít nhất 3 giây) · 7 kiểm khuôn · 8 trả lời, ghi nhật ký.
  * Chỉ lượt thành công tới nhà cung cấp mới trừ lượt. Không gửi tên, email, mã tài khoản cho nhà cung cấp.
  */
@@ -82,7 +82,7 @@ final class HoiAi
             }
 
             $prompt = AiPrompt::dangDung($loai) ?? throw new TuChoiAi('ai_loi_cau_hinh', 503);
-            $model = $cd['default_model'];
+            $model = CaiDatAi::model($cd, $loai);
             $coSo = ['prompt_id' => $prompt->id, 'model' => $model];
             $khoaCache = BoNhoAi::duocLuu($loai) ? BoNhoAi::khoa($loai, $prompt->version, $model, $thamSo) : null;
             $cu = $khoaCache !== null ? BoNhoAi::lay($khoaCache) : null;
@@ -93,10 +93,14 @@ final class HoiAi
                 return ['data' => $cu, 'meta' => HanMucAi::meta($hm, true), 'request_id' => $ma, 'hash' => $khoaCache];
             }
 
-            if (TranAi::chamTran($cd)) {
+            $tran = TranAi::tranDangCham($cd);
+
+            if ($tran !== null) {
                 $ghi('blocked', $coSo);
 
-                throw new TuChoiAi('ai_qua_tai', 503);
+                throw $tran === 'chi_phi_thang'
+                    ? new TuChoiAi('ai_het_ngan_sach', 503, ['reset_at' => TranAi::dauThangSau()])
+                    : new TuChoiAi('ai_qua_tai', 503);
             }
 
             $cho = TranAi::giuCho($cd);
@@ -132,7 +136,7 @@ final class HoiAi
                     'input_tokens' => $tl->tokenVao,
                     'cached_tokens' => $tl->tokenCache,
                     'output_tokens' => $tl->tokenRa,
-                    'cost_micro_usd' => self::chiPhi($tl, $cd['price_usd_per_mtok']),
+                    'cost_micro_usd' => self::chiPhi($tl, CaiDatAi::gia($cd, $model)),
                     'latency_ms' => now()->getTimestampMs() - $batDau,
                 ];
                 $kq = KhuonAi::doc($loai, $tl->chu);
@@ -159,10 +163,16 @@ final class HoiAi
         }
     }
 
-    /** Chi phí quy đổi theo giá trả tiền, phần triệu USD. @param array{in: int|float, out: int|float} $gia USD cho 1 triệu token */
+    /**
+     * Chi phí quy đổi theo giá trả tiền, phần triệu USD: phần âm thanh tính giá âm thanh vào (thiếu thì bằng giá vào).
+     *
+     * @param  array{in: int|float, out: int|float, audio_in?: int|float}  $gia  USD cho 1 triệu token
+     */
     public static function chiPhi(TraLoiAi $tl, array $gia): int
     {
-        return (int) round($tl->tokenVao * $gia['in'] + $tl->tokenRa * $gia['out']);
+        $amThanh = min($tl->tokenAmThanh, $tl->tokenVao);
+
+        return (int) round(($tl->tokenVao - $amThanh) * $gia['in'] + $amThanh * ($gia['audio_in'] ?? $gia['in']) + $tl->tokenRa * $gia['out']);
     }
 
     /** Gọi bộ nối; lỗi tạm thời mà còn ít nhất 3 giây thì gọi lần hai với thời gian còn lại. Không có lần ba. */

@@ -166,3 +166,20 @@ it('cảnh báo 5: job lỗi và lượt nhập hỏng; không cảnh báo nào 
     $this->actingAs($this->qt)->get('/admin')->assertOk()->assertSee('Cần xử lý')->assertSee('Mở trang xử lý')
         ->assertDontSee('KHOA-GIA-gemini-987')->assertDontSee('KHOA-GIA-azure-654');
 });
+
+it('G5 việc lẻ 0: trần chi phí tháng: dưới 80% không báo, từ 80% báo, chạm thì báo đã chạm; người không có ai.manage không thấy', function () {
+    batAi(['monthly_spend_cap_usd' => 10, 'daily_spend_cap_usd' => 1000]);
+    $dauThang = CarbonImmutable::now('America/Los_Angeles')->startOfMonth()->getTimestamp();
+
+    dongAi(null, 1, ['cost_micro_usd' => 7_900_000, 'created_at' => $dauThang]);
+    expect(coCanhBao($this->qt, 'trần chi phí tháng'))->toBeFalse();
+
+    dongAi(null, 1, ['cost_micro_usd' => 100_000, 'created_at' => $dauThang]);
+    expect(coCanhBao($this->qt, 'AI tháng này đã dùng từ 80% trần chi phí tháng'))->toBeTrue()
+        ->and(coCanhBao($this->qt, 'AI đã chạm trần chi phí tháng'))->toBeFalse();
+
+    dongAi(null, 1, ['cost_micro_usd' => 2_000_000, 'created_at' => $dauThang]);
+    expect(coCanhBao($this->qt, 'AI đã chạm trần chi phí tháng'))->toBeTrue()
+        ->and(coCanhBao($this->qt, 'đã dùng từ 80% trần chi phí tháng'))->toBeFalse()
+        ->and(coCanhBao(nhanVien('support'), 'trần chi phí tháng'))->toBeFalse();
+});

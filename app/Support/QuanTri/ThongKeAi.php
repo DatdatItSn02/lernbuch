@@ -57,6 +57,45 @@ final class ThongKeAi
         ];
     }
 
+    /** @return array{chi_phi_micro: int, tran_usd: float} chi phí quy đổi từ đầu tháng (giờ Thái Bình Dương) và trần tháng */
+    public static function thangNay(): array
+    {
+        return ['chi_phi_micro' => TranAi::chiPhiThang(), 'tran_usd' => (float) CaiDatAi::tatCa()['monthly_spend_cap_usd']];
+    }
+
+    /**
+     * Theo tháng (mới trước) và theo loại: lượt tới nhà cung cấp, số người, chi phí, chi phí mỗi người. Dòng không có người học
+     * (dịch máy, chạy thử prompt, đo lời thoại) có lượt và chi phí nhưng không tính vào số người. Dòng tổng đếm người riêng.
+     *
+     * @return list<array{thang: string, dong: list<array{kind: string, luot: int, nguoi: int, chi_phi_micro: int, moi_nguoi_micro: int|null}>, tong: array{luot: int, nguoi: int, chi_phi_micro: int, moi_nguoi_micro: int|null}}>
+     */
+    public static function theoThang(int $soThang = 3): array
+    {
+        $dauThang = CarbonImmutable::now(TranAi::MUI_GIO_NGAY)->startOfMonth();
+        $ra = [];
+
+        for ($i = 0; $i < $soThang; $i++) {
+            $tu = $dauThang->subMonthsNoOverflow($i);
+            $den = $tu->addMonthNoOverflow();
+            $q = fn () => DB::table('ai_requests')->where('created_at', '>=', $tu->getTimestamp())->where('created_at', '<', $den->getTimestamp())
+                ->where('cache_hit', 0)->whereIn('status', ['ok', 'error']);
+            $chia = fn (int $tien, int $nguoi) => $nguoi > 0 ? intdiv($tien, $nguoi) : null;
+
+            $dong = $q()->groupBy('kind')->orderBy('kind')
+                ->selectRaw('kind, COUNT(*) AS luot, COUNT(DISTINCT user_id) AS nguoi, COALESCE(SUM(cost_micro_usd), 0) AS chi_phi')
+                ->get()->map(fn ($d) => [
+                    'kind' => (string) $d->kind, 'luot' => (int) $d->luot, 'nguoi' => (int) $d->nguoi, 'chi_phi_micro' => (int) $d->chi_phi,
+                    'moi_nguoi_micro' => $chia((int) $d->chi_phi, (int) $d->nguoi),
+                ])->values()->all();
+            $t = $q()->selectRaw('COUNT(*) AS luot, COUNT(DISTINCT user_id) AS nguoi, COALESCE(SUM(cost_micro_usd), 0) AS chi_phi')->first();
+            $tong = ['luot' => (int) ($t->luot ?? 0), 'nguoi' => (int) ($t->nguoi ?? 0), 'chi_phi_micro' => (int) ($t->chi_phi ?? 0)];
+
+            $ra[] = ['thang' => $tu->format('m/Y'), 'dong' => $dong, 'tong' => $tong + ['moi_nguoi_micro' => $chia($tong['chi_phi_micro'], $tong['nguoi'])]];
+        }
+
+        return $ra;
+    }
+
     public static function usd(int $micro): string
     {
         return number_format($micro / 1_000_000, 4, ',', '.');

@@ -13,7 +13,7 @@ export const NUT_AI =
 export const NUT_PHU_AI = 'inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong px-4 py-2 font-semibold transition-colors duration-200 hover:bg-sunken';
 
 /** Hết lượt, mất mạng, chưa mở AI…: những lỗi này bấm lại ngay cũng vô ích, không hiện nút Thử lại. */
-export const KHONG_THU_LAI = ['ai_het_luot', 'ai_bi_tu_choi', 'ai_dap_an_khop_mau', 'ai_khong_ap_dung', 'ai_qua_nhieu_cuoc', 'ai_cuoc_day', ...MA_DOI_TRANG_THAI];
+export const KHONG_THU_LAI = ['ai_het_luot', 'ai_het_ngan_sach', 'ai_bi_tu_choi', 'ai_dap_an_khop_mau', 'ai_khong_ap_dung', 'ai_qua_nhieu_cuoc', 'ai_cuoc_day', ...MA_DOI_TRANG_THAI];
 
 /** Giờ có lượt mới, theo múi giờ của tài khoản. */
 export function gioMoi(resetAt: number, muiGio: string | undefined): string {

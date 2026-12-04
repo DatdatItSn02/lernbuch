@@ -19,6 +19,7 @@ return [
     'ai_can_dong_y' => 'Bạn cần đồng ý gửi nội dung cho AI trước khi dùng.',
     'ai_het_luot' => 'Bạn đã dùng hết lượt AI hôm nay.',
     'ai_dang_xu_ly' => 'Câu trước còn đang được trả lời, chờ một chút.',
+    'ai_het_ngan_sach' => 'AI tạm nghỉ vì đã dùng hết ngân sách của tháng này. Phần học vẫn dùng bình thường.',
     'ai_qua_tai' => 'AI đang quá tải, thử lại sau ít phút.',
     'ai_loi_tam_thoi' => 'AI chưa trả lời được, thử lại sau.',
     'ai_loi_cau_hinh' => 'AI chưa trả lời được, thử lại sau.',

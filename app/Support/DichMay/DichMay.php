@@ -283,7 +283,7 @@ TXT;
         }
 
         $cd = CaiDatAi::tatCa();
-        $model = $cd['default_model'];
+        $model = CaiDatAi::model($cd, self::LOAI_AI);
         $cacLo = self::chiaLo(NguonDich::canDich(self::LANG, $loai));
         $boNoi = ChonBoNoi::boNoi();
 
@@ -413,7 +413,11 @@ TXT;
      */
     private static function choTran(array $cd): ?string
     {
-        for ($lan = 0; TranAi::chamTran($cd); $lan++) {
+        for ($lan = 0; ($tran = TranAi::tranDangCham($cd)) !== null; $lan++) {
+            if ($tran === 'chi_phi_thang') {
+                return 'Đã chạm trần chi phí AI của tháng, dừng.';
+            }
+
             if ($lan >= self::SO_LAN_CHO) {
                 return 'Đang chạm trần AI của hệ thống (lượt mỗi phút, mỗi ngày hoặc chi phí), dừng. Chạy lại sau.';
             }
@@ -442,7 +446,7 @@ TXT;
             'input_tokens' => $tl === null ? 0 : $tl->tokenVao,
             'cached_tokens' => $tl === null ? 0 : $tl->tokenCache,
             'output_tokens' => $tl === null ? 0 : $tl->tokenRa,
-            'cost_micro_usd' => $tl !== null ? HoiAi::chiPhi($tl, $cd['price_usd_per_mtok']) : 0,
+            'cost_micro_usd' => $tl !== null ? HoiAi::chiPhi($tl, CaiDatAi::gia($cd, $model)) : 0,
             'cache_hit' => 0,
             'status' => $trangThai,
             'latency_ms' => $ms,

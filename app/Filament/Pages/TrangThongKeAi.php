@@ -33,6 +33,6 @@ class TrangThongKeAi extends Page
     /** @return array<string, mixed> */
     protected function getViewData(): array
     {
-        return ['homNay' => ThongKeAi::homNay(), 'ngay' => ThongKeAi::theoNgay(), 'loai' => ThongKeAi::theoLoai()];
+        return ['homNay' => ThongKeAi::homNay(), 'thangNay' => ThongKeAi::thangNay(), 'ngay' => ThongKeAi::theoNgay(), 'loai' => ThongKeAi::theoLoai(), 'thang' => ThongKeAi::theoThang()];
     }
 }

@@ -35,7 +35,7 @@ final class PromptAi
     ];
 
     /** Loại lượt AI không có prompt sửa được ở quản trị (chỉ hiện ở nhật ký và thống kê). */
-    public const LOAI_KHAC = ['pron' => 'Chấm phát âm', 'mt' => 'Dịch máy'];
+    public const LOAI_KHAC = ['pron' => 'Chấm phát âm', 'mt' => 'Dịch máy', 'transcribe' => 'Chép lời thoại'];
 
     public static function tenLoai(string $loai): string
     {
@@ -127,7 +127,7 @@ final class PromptAi
         $moi->forceFill([
             'kind' => $tu->kind,
             'version' => (int) AiPrompt::query()->where('kind', $tu->kind)->max('version') + 1,
-            'model' => (string) CaiDatAi::tatCa()['default_model'],
+            'model' => CaiDatAi::model(CaiDatAi::tatCa(), $tu->kind),
             'system_prompt' => $d['system_prompt'],
             'user_template' => $d['user_template'],
             'max_tokens' => $token,
@@ -198,7 +198,7 @@ final class PromptAi
     public static function chayThu(AiPrompt $p, array $thamSo): array
     {
         $cd = CaiDatAi::tatCa();
-        $model = (string) $cd['default_model'];
+        $model = CaiDatAi::model($cd, $p->kind);
         $ra = ['trang_thai' => 'blocked', 'chu' => '', 'dung_khuon' => false, 'token_vao' => 0, 'token_ra' => 0, 'chi_phi_micro' => 0, 'ms' => 0, 'model' => $model];
         $ghi = fn (array $kq) => DB::table('ai_requests')->insert([
             'user_id' => null, 'kind' => $p->kind, 'provider' => substr(ChonBoNoi::ten(), 0, 20), 'prompt_id' => $p->id, 'model' => $model,
@@ -235,7 +235,7 @@ final class PromptAi
                     'dung_khuon' => KhuonAi::doc($p->kind, $tl->chu) !== null,
                     'token_vao' => $tl->tokenVao,
                     'token_ra' => $tl->tokenRa,
-                    'chi_phi_micro' => HoiAi::chiPhi($tl, $cd['price_usd_per_mtok']),
+                    'chi_phi_micro' => HoiAi::chiPhi($tl, CaiDatAi::gia($cd, $model)),
                     'ms' => now()->getTimestampMs() - $bd,
                     'model' => $model,
                 ];

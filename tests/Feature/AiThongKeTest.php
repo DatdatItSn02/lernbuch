@@ -75,3 +75,33 @@ it('trang mở được khi chưa có lượt nào và khi có số liệu', fun
     dongAi(null, 3, ['kind' => 'chat', 'created_at' => lucLA('2026-11-28 08:00:00'), 'cost_micro_usd' => 12345]);
     Livewire::test(TrangThongKeAi::class)->assertSee('28/11/2026')->assertSee('Trò chuyện')->assertSee('0,0370');
 });
+
+it('G5 việc lẻ 0: theo tháng và chức năng: lượt, số người không trùng, dòng không có người không đếm, chi phí mỗi người, dòng tổng, ranh giới tháng giờ Thái Bình Dương', function () {
+    $a = nguoiHocAi();
+    $b = nguoiHocAi();
+    dongAi($a, 2, ['kind' => 'word', 'cost_micro_usd' => 1000, 'created_at' => lucLA('2026-11-01 00:00:00')]);
+    dongAi($b, 1, ['kind' => 'word', 'cost_micro_usd' => 1000]);
+    dongAi($a, 1, ['kind' => 'chat', 'cost_micro_usd' => 3000, 'status' => 'error']);
+    dongAi(null, 2, ['kind' => 'mt', 'cost_micro_usd' => 500]);
+    dongAi($a, 1, ['kind' => 'word', 'cache_hit' => 1, 'cost_micro_usd' => 9000]);
+    dongAi($a, 1, ['kind' => 'word', 'status' => 'blocked']);
+    dongAi($b, 1, ['kind' => 'word', 'cost_micro_usd' => 7000, 'created_at' => lucLA('2026-10-31 23:59:59')]);
+
+    $t = ThongKeAi::theoThang();
+    expect($t)->toHaveCount(3)
+        ->and($t[0]['thang'])->toBe('11/2026')
+        ->and($t[0]['dong'])->toBe([
+            ['kind' => 'chat', 'luot' => 1, 'nguoi' => 1, 'chi_phi_micro' => 3000, 'moi_nguoi_micro' => 3000],
+            ['kind' => 'mt', 'luot' => 2, 'nguoi' => 0, 'chi_phi_micro' => 1000, 'moi_nguoi_micro' => null],
+            ['kind' => 'word', 'luot' => 3, 'nguoi' => 2, 'chi_phi_micro' => 3000, 'moi_nguoi_micro' => 1500],
+        ])
+        ->and($t[0]['tong'])->toBe(['luot' => 6, 'nguoi' => 2, 'chi_phi_micro' => 7000, 'moi_nguoi_micro' => 3500])
+        ->and($t[1]['thang'])->toBe('10/2026')
+        ->and($t[1]['tong'])->toMatchArray(['luot' => 1, 'nguoi' => 1, 'chi_phi_micro' => 7000])
+        ->and($t[2])->toBe(['thang' => '09/2026', 'dong' => [], 'tong' => ['luot' => 0, 'nguoi' => 0, 'chi_phi_micro' => 0, 'moi_nguoi_micro' => null]])
+        ->and(ThongKeAi::thangNay())->toBe(['chi_phi_micro' => 7000, 'tran_usd' => 30.0]);
+
+    $this->actingAs(nhanVien('admin'));
+    Livewire::test(TrangThongKeAi::class)->assertSee('Theo tháng và chức năng')->assertSee('Tháng 11/2026')->assertSee('Tháng này (USD)')
+        ->assertSee('Dịch máy')->assertSee('0,0035')->assertSee('Chưa có lượt nào.');
+});

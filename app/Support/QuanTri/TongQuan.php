@@ -118,6 +118,14 @@ final class TongQuan
                 $ra[] = ['chu' => 'AI hôm nay '.($biChan ? 'đã chạm trần hệ thống (có lượt bị chặn)' : 'đã dùng từ 80% trần').': xem Thống kê AI, cân nhắc nâng trần ở Cài đặt AI.', 'url' => TrangThongKeAi::getUrl()];
             }
 
+            $thang = ThongKeAi::thangNay();
+
+            if ($thang['tran_usd'] > 0 && $thang['chi_phi_micro'] >= $thang['tran_usd'] * 1_000_000) {
+                $ra[] = ['chu' => 'AI đã chạm trần chi phí tháng: người học được báo AI tạm nghỉ tới đầu tháng sau. Nâng trần ở Cài đặt AI nếu muốn mở lại.', 'url' => TrangCaiDatAi::getUrl()];
+            } elseif ($thang['tran_usd'] > 0 && $thang['chi_phi_micro'] >= self::NGUONG_TRAN * $thang['tran_usd'] * 1_000_000) {
+                $ra[] = ['chu' => 'AI tháng này đã dùng từ 80% trần chi phí tháng: xem Thống kê AI.', 'url' => TrangThongKeAi::getUrl()];
+            }
+
             $pa = CaiDatPhatAm::tatCa();
 
             if ($pa['provider'] === 'azure' && ChonBoCham::coKhoa() && HanMucPhatAm::giayThangNay() >= $pa['switch_at_seconds']) {

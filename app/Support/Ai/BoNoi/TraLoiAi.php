@@ -10,5 +10,7 @@ final readonly class TraLoiAi
         public int $tokenVao,
         public int $tokenRa,
         public int $tokenCache = 0,
+        /** Phần âm thanh trong tokenVao (tính giá âm thanh). */
+        public int $tokenAmThanh = 0,
     ) {}
 }
