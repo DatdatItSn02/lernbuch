@@ -575,6 +575,13 @@ dat	pest	-	tests/Feature/CheDoHocTest.php	chỉ Quiz, Ghép cặp, Hỗn hợp k
 dat	pest	-	tests/Feature/CheDoHocTest.php	Đặt câu: chỉ thẻ có câu ví dụ, cả ôn và mới; không đổi chủ đề đang học; Học tiếp đếm theo chế độ
 dat	pest	-	tests/Feature/CheDoHocTest.php	Đặt câu trong một chủ đề không có câu nào thì phiên rỗng; chế độ lạ ở Học tiếp thì 422
 dat	pest	-	tests/Feature/CheDoHocTest.php	lượt chấm ở các chế độ được xu theo chế độ: Hỗn hợp 20, Listening 15, Khó được nửa
+hong	pest	-	tests/Feature/ChuNguPhapTest.php	tachTieng khớp bản TypeScript with data set #0
+hong	pest	-	tests/Feature/ChuNguPhapTest.php	tieuDePhan khớp bản TypeScript with data set #0
+hong	pest	-	tests/Feature/ChuNguPhapTest.php	tieuDeNho khớp bản TypeScript with data set #0
+hong	pest	-	tests/Feature/ChuNguPhapTest.php	tenBai khớp bản TypeScript with data set #0
+dat	pest	-	tests/Feature/ChuNguPhapTest.php	moDau: cắt trước h2 thứ hai, đếm h2 còn lại
+dat	pest	-	tests/Feature/ChuNguPhapTest.php	moDau: không có h2 thì nửa đầu; một khối giữ nguyên; một h2 thì vẫn nửa đầu
+dat	pest	-	tests/Feature/ChuNguPhapTest.php	moDau: 30 khối trước h2 thứ hai thì cắt còn 10; h2 thứ hai trở đi đều tính là phần còn lại
 dat	pest	-	tests/Feature/ChuoiTest.php	(a) lỡ một ngày học, không có lượt: đứt; học lại thì 1
 dat	pest	-	tests/Feature/ChuoiTest.php	(b) lỡ một ngày, có lượt: giữ chuỗi, trừ một lượt, ngày lỡ ghi đóng băng; gọi lại không trừ thêm; học tiếp thì cộng
 dat	pest	-	tests/Feature/ChuoiTest.php	(c) lịch thứ Hai đến thứ Sáu: cuối tuần không học không làm đứt, không tốn lượt; học thứ Hai thì cộng
@@ -590,6 +597,38 @@ dat	pest	-	tests/Feature/ChuyenFsrsLenhTest.php	--ghi: S, D đúng theo mức v�
 dat	pest	-	tests/Feature/ChuyenFsrsLenhTest.php	kiểm sau khi chuyển sai (một thẻ có mức khác mức suy từ S): lùi hết, công tắc vẫn tắt, mã 1
 dat	pest	-	tests/Feature/ChuyenFsrsLenhTest.php	--tat: về 6 mức, giữ S, D, có nhật ký; --ghi cùng --tat thì mã 1
 dat	pest	-	tests/Feature/ChuyenFsrsLenhTest.php	tắt rồi chấm (S về NULL) rồi bật lại: --ghi chuyển đúng các thẻ đó
+dat	pest	-	tests/Feature/CongKhaiNenTest.php	công tắc tắt (mặc định): mọi trang công khai 404; bật thì 200
+dat	pest	-	tests/Feature/CongKhaiNenTest.php	không phiên, không cookie; Cache-Control public một giờ, ETag, gửi lại If-None-Match thì 304 with data set "('tu')"
+dat	pest	-	tests/Feature/CongKhaiNenTest.php	không phiên, không cookie; Cache-Control public một giờ, ETag, gửi lại If-None-Match thì 304 with data set "('bai')"
+dat	pest	-	tests/Feature/CongKhaiNenTest.php	không phiên, không cookie; Cache-Control public một giờ, ETag, gửi lại If-None-Match thì 304 with data set "('muc-luc')"
+dat	pest	-	tests/Feature/CongKhaiNenTest.php	không phiên, không cookie; Cache-Control public một giờ, ETag, gửi lại If-None-Match thì 304 with data set "('sitemap')"
+dat	pest	-	tests/Feature/CongKhaiNenTest.php	đủ đầu bảo mật, CSP chặt; HTML không có thẻ script, không có mã CSRF
+dat	pest	-	tests/Feature/CongKhaiNenTest.php	quá số lần mỗi phút của một IP thì 429; IP khác vẫn mở được
+dat	pest	-	tests/Feature/CongKhaiNenTest.php	đường dẫn sai dạng: tiếng lạ, mã không phải số, slug ký tự lạ đều 404
+dat	pest	-	tests/Feature/CongKhaiNguPhapTest.php	bài hiện đủ: mọi khối, bảng có th scope, hộp Nhắc lại, Bài sau; không có câu phần mở đầu
+dat	pest	-	tests/Feature/CongKhaiNguPhapTest.php	bài chưa hiện đủ: chỉ phần mở đầu, phần sau không có trong HTML ở cả hai tiếng; có câu còn 1 phần và nút vào app with data set "dataset "vi""
+dat	pest	-	tests/Feature/CongKhaiNguPhapTest.php	bài chưa hiện đủ: chỉ phần mở đầu, phần sau không có trong HTML ở cả hai tiếng; có câu còn 1 phần và nút vào app with data set "dataset "en""
+dat	pest	-	tests/Feature/CongKhaiNguPhapTest.php	bản tiếng Anh: nhãn bản dịch máy khi khối đang hiện có bản chưa duyệt; khối chưa dịch có lang="vi"
+dat	pest	-	tests/Feature/CongKhaiNguPhapTest.php	bài nháp, bài đã xoá, bài có nguồn không được phép: 404, không có trong mục lục và sitemap
+dat	pest	-	tests/Feature/CongKhaiNguPhapTest.php	mục lục: nhóm theo chương, bài không thuộc chương ở nhóm cuối; hai tiếng
+dat	pest	-	tests/Feature/CongKhaiQuanTriTest.php	chỉ quản trị cao nhất mở được trang; vai trò khác và người học 403
+dat	pest	-	tests/Feature/CongKhaiQuanTriTest.php	bật, tắt: ghi settings có người sửa và nhật ký; trang có hiệu lực ngay
+dat	pest	-	tests/Feature/CongKhaiQuanTriTest.php	Mở đủ các bài A1: chỉ bài level 1, báo đúng số; bấm lần hai báo không còn bài; có nhật ký
+dat	pest	-	tests/Feature/CongKhaiQuanTriTest.php	lưu bằng người không phải quản trị cao nhất: ném lỗi, không ghi gì
+dat	pest	-	tests/Feature/CongKhaiQuanTriTest.php	số liệu trên trang: số trang từ theo từng tiếng, số bài hiện đủ trên tổng
+dat	pest	-	tests/Feature/CongKhaiQuanTriTest.php	ô "Hiện đủ bài ở trang công khai" ở form bài ngữ pháp lưu được is_public
+dat	pest	-	tests/Feature/CongKhaiSitemapTest.php	chỉ mục: sitemap-trang và đúng số file từ của từng tiếng; file từ 1 có 2.000 URL, file 2 phần còn lại; file vượt số thì 404
+dat	pest	-	tests/Feature/CongKhaiSitemapTest.php	thẻ chỉ có nghĩa tiếng Việt không có trong file tiếng Anh; thẻ nháp, thẻ riêng không có ở đâu cả; có lastmod
+dat	pest	-	tests/Feature/CongKhaiSitemapTest.php	mỗi URL lấy mẫu trong sitemap mở ra 200; front có & được thoát trong XML
+dat	pest	-	tests/Feature/CongKhaiTuTest.php	khoaThe: id kèm slug tiếng Đức; mặt trước không có chữ thì chỉ id
+dat	pest	-	tests/Feature/CongKhaiTuTest.php	trang từ tiếng Việt: từ, dạng khác, cấp, nghĩa (tiếng Việt đứng đầu), câu ví dụ đầu và bản dịch, từ cùng chủ đề, thẻ meta
+dat	pest	-	tests/Feature/CongKhaiTuTest.php	trang từ tiếng Anh: nghĩa tiếng Anh đứng đầu, bản dịch câu ví dụ tiếng Anh, chữ giao diện tiếng Anh
+dat	pest	-	tests/Feature/CongKhaiTuTest.php	slug sai hoặc thiếu thì 301 về đường đúng, cùng tiếng
+dat	pest	-	tests/Feature/CongKhaiTuTest.php	không lộ: mẹo, câu ví dụ thứ hai, ghi chú không có trong HTML
+dat	pest	-	tests/Feature/CongKhaiTuTest.php	không lộ: thẻ nháp, đã xoá, thẻ tự viết, thẻ ở chủ đề đã ẩn, nguồn forbidden hay unknown đều 404 và không có trong từ cùng chủ đề
+dat	pest	-	tests/Feature/CongKhaiTuTest.php	câu ví dụ có nguồn không được phép thì không hiện; còn câu khác được phép thì lấy câu đó
+dat	pest	-	tests/Feature/CongKhaiTuTest.php	thẻ không có nghĩa ở một tiếng: trang tiếng đó 404, không có trong hreflang và từ cùng chủ đề của tiếng đó
+dat	pest	-	tests/Feature/CongKhaiTuTest.php	thoát chữ: mặt trước có thẻ script, nghĩa có thẻ img thì in ra dạng chữ
 dat	pest	-	tests/Feature/CreateAdminCommandTest.php	tạo tài khoản quản trị bằng lệnh
 dat	pest	-	tests/Feature/CreateAdminCommandTest.php	đã nạp seed.sql thì gán đúng vai trò có sẵn, không tạo vai trò trùng
 dat	pest	-	tests/Feature/CreateAdminCommandTest.php	từ chối email đã có, kể cả khác hoa thường
@@ -1185,7 +1224,10 @@ dat	pest	-	tests/Feature/TrangChuTest.php	đủ trần: không có nút Tạo t�
 dat	pest	-	tests/Feature/TrangChuTest.php	đang xem thử: chỉ có nút Xem thử ngay vào app, không có Tạo tài khoản
 dat	pest	-	tests/Feature/TrangChuTest.php	người học đã đăng nhập thấy Mở app học; khách xem thử không tính là đã đăng nhập
 dat	pest	-	tests/Feature/TrangChuTest.php	số liệu đếm từ database (chỉ nội dung đã xuất bản, không tính thẻ riêng), nhớ đệm một giờ
-dat	pest	-	tests/Feature/TrangChuTest.php	robots.txt cho dò trang công khai, chặn /admin, /api, /app
+dat	pest	-	tests/Feature/TrangChuTest.php	robots.txt do máy chủ dựng: cho dò trang công khai, chặn /admin, /api, /app; dòng Sitemap chỉ khi công tắc bật
+dat	pest	-	tests/Feature/TrangChuTest.php	trang chủ theo tiếng: /vi, /en đúng tiếng dù cookie khác; canonical, hreflang, x-default; link đổi tiếng thay cho form
+dat	pest	-	tests/Feature/TrangChuTest.php	trang chủ theo tiếng: người học đã đăng nhập không bị đổi cookie, không đổi ui_locale
+dat	pest	-	tests/Feature/TrangChuTest.php	link "Xem ngữ pháp" ở trang chủ chỉ có khi trang công khai bật
 dat	pest	-	tests/Feature/TroGiupTest.php	database mới có faq.vi với 12 câu; API trả đủ
 dat	pest	-	tests/Feature/TroGiupTest.php	nạp lại không nhân đôi, không ghi đè bản đã sửa
 dat	pest	-	tests/Feature/TroGiupTest.php	ngôn ngữ giao diện chưa có bản câu hỏi riêng thì lùi về faq.vi; trang nháp thì 404
