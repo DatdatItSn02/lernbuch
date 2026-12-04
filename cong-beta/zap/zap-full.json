@@ -1,8 +1,9 @@
 {
   "ten": "chu-dong",
-  "dat": false,
+  "dat": true,
   "high": [],
-  "medium_chua_ly_do": [
+  "medium_chua_ly_do": [],
+  "medium_co_ly_do": [
     {
       "ma": "10055",
       "ref": "10055-10",
@@ -12,10 +13,8 @@
       "duong": [
         "/admin"
       ],
-      "ly_do": null
-    }
-  ],
-  "medium_co_ly_do": [
+      "ly_do": "CSP script-src 'unsafe-eval' chỉ ở trang quản trị: Alpine (Filament, Livewire) dựng biểu thức bằng eval; trang quản trị chỉ nhân viên đăng nhập mới vào"
+    },
     {
       "ma": "10055",
       "ref": "10055-5",
@@ -93,9 +92,11 @@
       "ref": "90027",
       "ten": "Cookie Slack Detector",
       "muc": "Low",
-      "so_cho": 1,
+      "so_cho": 3,
       "duong": [
-        "/"
+        "/",
+        "/admin",
+        "/api"
       ],
       "ly_do": null
     },
@@ -104,11 +105,11 @@
       "ref": "90004-2",
       "ten": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
       "muc": "Low",
-      "so_cho": 5,
+      "so_cho": 4,
       "duong": [
         "/",
-        "/app",
-        "/dieu-khoan"
+        "/dieu-khoan",
+        "/quyen-rieng-tu"
       ],
       "ly_do": null
     },
@@ -120,8 +121,8 @@
       "so_cho": 5,
       "duong": [
         "/",
-        "/app",
-        "/manifest.webmanifest"
+        "/dieu-khoan",
+        "/quyen-rieng-tu"
       ],
       "ly_do": null
     },
@@ -146,7 +147,7 @@
       "so_cho": 5,
       "duong": [
         "/",
-        "/app",
+        "/dieu-khoan",
         "/quyen-rieng-tu"
       ],
       "ly_do": null
@@ -182,7 +183,7 @@
       "ref": "10050-2",
       "ten": "Retrieved from Cache",
       "muc": "Informational",
-      "so_cho": 1,
+      "so_cho": 2,
       "duong": [
         "/ui/v1/icons/mail/images/favicon_gmail_2026_v2.ico"
       ],
@@ -197,7 +198,7 @@
       "duong": [
         "/api/v1",
         "/api/v1/bai-tap",
-        "/api/v1/hoc/luot-cham"
+        "/api/v1/bai-tap/dien-cau"
       ],
       "ly_do": null
     },
@@ -217,11 +218,10 @@
       "ref": "90027",
       "ten": "Cookie Slack Detector",
       "muc": "Informational",
-      "so_cho": 4,
+      "so_cho": 2,
       "duong": [
-        "/api/v1/hoc/luot-cham",
         "/api/v1/hoc/phien",
-        "/api/v1/toi/cai-dat"
+        "/ngon-ngu"
       ],
       "ly_do": null
     },
@@ -255,7 +255,8 @@
       "so_cho": 5,
       "duong": [
         "/admin/login",
-        "/app"
+        "/app",
+        "/ngon-ngu"
       ],
       "ly_do": null
     },
@@ -267,7 +268,7 @@
       "so_cho": 5,
       "duong": [
         "/",
-        "/app",
+        "/dieu-khoan",
         "/quyen-rieng-tu"
       ],
       "ly_do": null
@@ -306,7 +307,7 @@
       "so_cho": 5,
       "duong": [
         "/",
-        "/api/v1/hoc/luot-cham",
+        "/admin/login",
         "/api/v1/hoc/phien"
       ],
       "ly_do": null

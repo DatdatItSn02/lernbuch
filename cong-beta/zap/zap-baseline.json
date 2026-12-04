@@ -1,45 +1,20 @@
 {
   "ten": "baseline",
-  "dat": false,
+  "dat": true,
   "high": [],
-  "medium_chua_ly_do": [
-    {
-      "ma": "10055",
-      "ref": "10055-13",
-      "ten": "CSP: Failure to Define Directive with No Fallback",
-      "muc": "Medium",
-      "so_cho": 1,
-      "duong": [
-        "/admin"
-      ],
-      "ly_do": null
-    },
-    {
-      "ma": "10055",
-      "ref": "10055-4",
-      "ten": "CSP: Wildcard Directive",
-      "muc": "Medium",
-      "so_cho": 1,
-      "duong": [
-        "/admin"
-      ],
-      "ly_do": null
-    },
-    {
-      "ma": "10098",
-      "ref": "10098",
-      "ten": "Cross-Domain Misconfiguration",
-      "muc": "Medium",
-      "so_cho": 4,
-      "duong": [
-        "/api/v1/bo-the",
-        "/api/v1/chu-de",
-        "/api/v1/hom-nay"
-      ],
-      "ly_do": null
-    }
-  ],
+  "medium_chua_ly_do": [],
   "medium_co_ly_do": [
+    {
+      "ma": "10055",
+      "ref": "10055-10",
+      "ten": "CSP: script-src unsafe-eval",
+      "muc": "Medium",
+      "so_cho": 1,
+      "duong": [
+        "/admin"
+      ],
+      "ly_do": "CSP script-src 'unsafe-eval' chỉ ở trang quản trị: Alpine (Filament, Livewire) dựng biểu thức bằng eval; trang quản trị chỉ nhân viên đăng nhập mới vào"
+    },
     {
       "ma": "10055",
       "ref": "10055-5",
@@ -59,8 +34,8 @@
       "so_cho": 5,
       "duong": [
         "/",
-        "/ngon-ngu",
-        "/quyen-rieng-tu"
+        "/app",
+        "/dieu-khoan"
       ],
       "ly_do": "CSP style-src 'unsafe-inline': Tailwind và React đặt style trực tiếp trên phần tử (style={...}); script vẫn chỉ chạy theo nonce"
     }
@@ -86,8 +61,8 @@
       "so_cho": 5,
       "duong": [
         "/",
-        "/ngon-ngu",
-        "/quyen-rieng-tu"
+        "/app",
+        "/dieu-khoan"
       ],
       "ly_do": null
     },
@@ -96,11 +71,11 @@
       "ref": "90004-2",
       "ten": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
       "muc": "Low",
-      "so_cho": 3,
+      "so_cho": 4,
       "duong": [
         "/",
-        "/dieu-khoan",
-        "/quyen-rieng-tu"
+        "/app",
+        "/dieu-khoan"
       ],
       "ly_do": null
     },
@@ -112,7 +87,7 @@
       "so_cho": 5,
       "duong": [
         "/",
-        "/icons/icon-192.png",
+        "/dieu-khoan",
         "/manifest.webmanifest"
       ],
       "ly_do": null
@@ -138,7 +113,7 @@
       "so_cho": 5,
       "duong": [
         "/build/assets/app-CGVd5jYZ.css",
-        "/build/assets/taiKhoan-JrVmCfay.js",
+        "/fonts/filament/filament/inter/index.css",
         "/icons/icon-192.png"
       ],
       "ly_do": null
@@ -222,8 +197,8 @@
       "so_cho": 5,
       "duong": [
         "/",
-        "/dieu-khoan",
-        "/ngon-ngu"
+        "/app",
+        "/dieu-khoan"
       ],
       "ly_do": null
     },
@@ -236,7 +211,7 @@
       "duong": [
         "/",
         "/app",
-        "/manifest.webmanifest"
+        "/dieu-khoan"
       ],
       "ly_do": null
     },
@@ -258,11 +233,11 @@
       "ref": "10049-3",
       "ten": "Storable and Cacheable Content",
       "muc": "Informational",
-      "so_cho": 4,
+      "so_cho": 3,
       "duong": [
         "/build/assets/app-CGVd5jYZ.css",
-        "/icons/icon-192.png",
-        "/manifest.webmanifest"
+        "/manifest.webmanifest",
+        "/robots.txt"
       ],
       "ly_do": null
     }

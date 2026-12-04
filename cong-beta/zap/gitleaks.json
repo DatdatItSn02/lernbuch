@@ -1,15 +1,4 @@
 {
-  "so_phat_hien": 2,
-  "phat_hien": [
-    {
-      "luat": "generic-api-key",
-      "file": ".gitleaksignore",
-      "commit": "61fce98fe7"
-    },
-    {
-      "luat": "generic-api-key",
-      "file": ".gitleaksignore",
-      "commit": "61fce98fe7"
-    }
-  ]
+  "so_phat_hien": 0,
+  "phat_hien": []
 }
