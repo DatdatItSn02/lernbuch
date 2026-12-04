@@ -85,7 +85,7 @@ class BaiNgheResource extends Resource
                 Select::make('level')->label('Cấp')->options(NguPhapResource::CAP)->placeholder('Chưa xếp cấp'),
                 Select::make('source_id')->label('Nguồn')->relationship('nguon', 'name')->placeholder('Chưa có nguồn')
                     ->required($xuatBan)->validationMessages(['required' => 'Bài xuất bản phải có nguồn.']),
-                QuyenNoiDung::oTrangThai()->live(),
+                QuyenNoiDung::oTrangThai()->default('draft')->live(),
                 TextInput::make('sort')->label('Thứ tự')->integer()->default(0)->required()->minValue(-100000)->maxValue(100000),
             ]),
             Section::make('Âm thanh')->columns(1)->schema([

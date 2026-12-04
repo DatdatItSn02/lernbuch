@@ -22,7 +22,7 @@ FRAMEWORK_TABLES = {
     "failed_jobs", "personal_access_tokens", "notifications", "features", "migrations",
 }
 # cột *_id không phải khoá tham chiếu
-NOT_REFERENCES = {"public_id", "provider_user_id", "gateway_txn_id", "device_uid"}
+NOT_REFERENCES = {"public_id", "provider_user_id", "gateway_txn_id", "device_uid", "video_id"}
 
 results = {"checks": [], "timings_ms": {}, "behaviour": [], "explain": {}}
 failures = []
@@ -105,7 +105,7 @@ cur.execute("SELECT partition_name FROM information_schema.partitions WHERE tabl
 results["review_partitions"] = [r[0] for r in cur.fetchall()]
 
 # ---------------------------------------------------------------- dữ liệu khởi tạo
-for table, expected in {"plans": 5, "plan_entitlements": 40, "roles": 9, "permissions": 14,
+for table, expected in {"plans": 5, "plan_entitlements": 45, "roles": 9, "permissions": 14,
                         "card_collections": 7, "languages": 4, "ai_prompts": 10, "content_sources": 13}.items():
     cur.execute(f"SELECT COUNT(*) FROM {table}")
     n = cur.fetchone()[0]
@@ -372,8 +372,8 @@ open_plan = setting("plans.open_access_plan")
 full = plan_values(open_plan)
 cur.execute("SELECT COUNT(*) FROM entitlements"); n_ent = cur.fetchone()[0]
 results["behaviour"].append({
-    "case": "công tắc mở đủ chức năng đang bật, trỏ tới gói có đủ 8 quyền lợi (7 chế độ, AI, offline)",
-    "ok": setting("plans.open_access") is True and len(full) == n_ent == 8 and len(full["modes"]) == 7
+    "case": "công tắc mở đủ chức năng đang bật, trỏ tới gói có đủ 9 quyền lợi (7 chế độ, AI, offline, nghe)",
+    "ok": setting("plans.open_access") is True and len(full) == n_ent == 9 and len(full["modes"]) == 7
           and full["ai_daily"] == 50 and full["pron_daily"] == 20 and full["offline"] is True,
     "detail": open_plan})
 life = plan_values("lifetime")

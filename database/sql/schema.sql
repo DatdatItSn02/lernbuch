@@ -797,7 +797,8 @@ CREATE TABLE listening_progress (
   updated_at  INT UNSIGNED NULL,
   PRIMARY KEY (user_id, segment_id),
   KEY ix_lprogress_user_clip (user_id, clip_id),
-  KEY ix_lprogress_clip (clip_id)
+  KEY ix_lprogress_clip (clip_id),
+  KEY ix_lprogress_segment (segment_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Kết quả chép chính tả gần nhất của từng người cho từng câu';
 
 -- =====================================================================

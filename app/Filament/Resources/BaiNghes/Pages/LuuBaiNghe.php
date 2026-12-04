@@ -13,7 +13,7 @@ trait LuuBaiNghe
 {
     /**
      * @param  array<string, mixed>  $data
-     * @return array{0: array<string, mixed>, 1: string}  cột của bài, lời thoại
+     * @return array{0: array<string, mixed>, 1: string} cột của bài, lời thoại
      */
     private function tachDuLieu(array $data): array
     {

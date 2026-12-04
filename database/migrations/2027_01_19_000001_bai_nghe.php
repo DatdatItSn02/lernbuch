@@ -65,6 +65,7 @@ return new class extends Migration
             $table->primary(['user_id', 'segment_id']);
             $table->index(['user_id', 'clip_id'], 'ix_lprogress_user_clip');
             $table->index('clip_id', 'ix_lprogress_clip');
+            $table->index('segment_id', 'ix_lprogress_segment');
             $table->comment('Kết quả chép chính tả gần nhất của từng người cho từng câu');
         });
 

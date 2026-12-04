@@ -170,7 +170,7 @@ final class LoiThoai
 
     /**
      * @param  list<string>  $dong
-     * @return array{0: list<array{start_ms: int|null, end_ms: int|null, text: string}>, 1: bool}  mảnh, có gộp không
+     * @return array{0: list<array{start_ms: int|null, end_ms: int|null, text: string}>, 1: bool} mảnh, có gộp không
      */
     private static function docYouTube(array $dong): array
     {

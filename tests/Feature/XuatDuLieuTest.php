@@ -123,7 +123,7 @@ it('G5 tuần 3: có listening_links (đường dẫn riêng chưa xoá, kèm l�
     $this->postJson('/api/v1/nghe', ['url' => 'https://youtu.be/dQw4w9WgXcQ', 'title' => 'Mein Video', 'transcript' => LOI_THOAI_MAU])->assertCreated();
     $xoa = (int) $this->postJson('/api/v1/nghe', ['url' => 'https://youtu.be/dQw4w9WgXcQ', 'title' => 'Weg', 'transcript' => 'Hallo.'])->assertCreated()->json('data.id');
     $this->deleteJson("/api/v1/nghe/{$xoa}")->assertNoContent();
-    $cau = DB::table('listening_segments')->where('clip_id', $thuVien)->orderBy('position')->pluck('id');
+    $cau = DB::table('listening_segments')->where('clip_id', $thuVien)->orderBy('sort')->pluck('id');
     $this->postJson("/api/v1/nghe/{$thuVien}/ket-qua", ['results' => [
         ['segment_id' => $cau[0], 'passed' => true, 'score' => 100], ['segment_id' => $cau[1], 'passed' => false, 'score' => 40],
     ]])->assertOk();
