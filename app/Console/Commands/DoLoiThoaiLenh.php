@@ -3,8 +3,10 @@
 namespace App\Console\Commands;
 
 use App\Support\Ai\BoNoi\ChonBoNoi;
+use App\Support\Ai\TuChoiAi;
 use App\Support\Nghe\DoLoiThoai;
 use App\Support\Nghe\LoiThoai;
+use App\Support\Nghe\PhuDe\TaiPhuDe;
 use Illuminate\Console\Command;
 use Illuminate\Support\Sleep;
 
@@ -21,6 +23,7 @@ class DoLoiThoaiLenh extends Command
         {--bai=* : mã bài YouTube của thư viện}
         {--video=* : mã video YouTube để đo không đối chiếu (tối đa 5)}
         {--fps= : số khung hình mỗi giây, 0,1 đến 5}
+        {--den-giay= : chỉ đọc video tới giây này, 10 đến 3600}
         {--model= : model, mặc định theo Cài đặt AI (loại transcribe)}
         {--toi-da=5 : số bài tối đa}
         {--nghi=5 : số giây nghỉ giữa hai video}';
@@ -54,6 +57,17 @@ class DoLoiThoaiLenh extends Command
             $fps = (float) $fpsChu;
         }
 
+        $denChu = $this->option('den-giay');
+        $denGiay = null;
+
+        if (is_string($denChu) && $denChu !== '') {
+            if (! ctype_digit($denChu) || (int) $denChu < 10 || (int) $denChu > 3600) {
+                return $this->sai('--den-giay phải là số giây từ 10 đến 3600');
+            }
+
+            $denGiay = (int) $denChu;
+        }
+
         if ($model !== null && preg_match('/^[A-Za-z0-9._-]{1,60}$/', $model) !== 1) {
             return $this->sai('--model sai dạng');
         }
@@ -78,7 +92,11 @@ class DoLoiThoaiLenh extends Command
             return self::SUCCESS;
         }
 
+        $coPhuDe = TaiPhuDe::bat();
+
         if (! $this->option('chay')) {
+            $this->line('Nguồn phụ đề: '.($coPhuDe ? 'có' : 'không'));
+
             foreach ($viec as $v) {
                 $this->line($v['bai'] !== null ? "bài {$v['bai']} · video {$v['video']} · {$v['so_cau']} câu" : "video {$v['video']} (không đối chiếu)");
             }
@@ -101,7 +119,8 @@ class DoLoiThoaiLenh extends Command
                 Sleep::for(max(0.0, (float) $this->option('nghi')))->seconds();
             }
 
-            $r = DoLoiThoai::do($v['video'], $v['bai'], $fps, $model);
+            $thamChieu = $v['bai'] === null && $coPhuDe ? $this->phuDe($v['video']) : null;
+            $r = DoLoiThoai::do($v['video'], $v['bai'], $fps, $model, $denGiay, $thamChieu);
             $kq[] = $r;
             $this->inMot($r);
 
@@ -117,6 +136,31 @@ class DoLoiThoaiLenh extends Command
         return count(array_filter($kq, fn ($r) => $r['trang_thai'] === 'ok')) === count($viec) ? self::SUCCESS : self::FAILURE;
     }
 
+    /**
+     * G5 tuần 4: phụ đề có sẵn của video làm câu đối chiếu; in một dòng số (không in chữ). Không lấy được thì in mã, trả null.
+     *
+     * @return list<array{start_ms: int, end_ms: int|null, text: string}>|null
+     */
+    private function phuDe(string $video): ?array
+    {
+        $so = fn (int|float $n) => number_format((float) $n, 0, ',', '.');
+
+        try {
+            $pd = TaiPhuDe::cau(null, $video, false);
+        } catch (TuChoiAi $e) {
+            $this->line("video {$video} · phụ đề: {$e->ma} (đo không đối chiếu)");
+
+            return null;
+        }
+
+        $cau = $pd['cau'];
+        $coDau = count(array_filter($cau, fn (array $c) => preg_match('/[.!?…]["\'“”’»«)\]]*$/u', $c['text']) === 1));
+        $this->line("video {$video} · phụ đề {$pd['lang']} ({$pd['source']}): {$so($pd['manh'])} mảnh → {$so(count($cau))} câu · "
+            ."{$so($coDau)} câu kết bằng dấu câu · câu dài nhất ".$so(max(array_map(fn (array $c) => mb_strlen($c['text']), $cau))).' ký tự');
+
+        return $cau;
+    }
+
     private function sai(string $chu): int
     {
         $this->error('✘ '.$chu);
@@ -128,7 +172,7 @@ class DoLoiThoaiLenh extends Command
     private function inMot(array $r): void
     {
         $so = fn (int|float $n, int $le = 0) => number_format((float) $n, $le, ',', '.');
-        $fps = $r['fps'] !== null ? 'fps '.$so((float) $r['fps'], 1) : 'fps mặc định';
+        $fps = ($r['fps'] !== null ? 'fps '.$so((float) $r['fps'], 1) : 'fps mặc định').($r['den_giay'] !== null ? ' · tới giây '.$so((int) $r['den_giay']) : '');
         $this->line("video {$r['video']}".($r['bai'] !== null ? " (bài {$r['bai']})" : '')." · model {$r['model']} · {$fps}");
         $dong = '  trạng thái: '.$r['trang_thai'];
 
@@ -162,7 +206,7 @@ class DoLoiThoaiLenh extends Command
 
         if (isset($r['doi_chieu'])) {
             $d = $r['doi_chieu'];
-            $this->line('  đối chiếu với '.$so($d['cau_bai']).' câu của bài (mốc cuối '.LoiThoai::moc($d['moc_cuoi_bai_ms']).'): từ sai '.$so($d['tu_sai'] * 100, 1)
+            $this->line('  đối chiếu với '.$so($d['cau_bai']).' câu '.($r['bai'] !== null ? 'của bài' : 'của phụ đề').' (mốc cuối '.LoiThoai::moc($d['moc_cuoi_bai_ms']).'): từ sai '.$so($d['tu_sai'] * 100, 1)
                 .'% · lệch mốc trung vị '.$so($d['lech_trung_vi_ms'] / 1000, 1).' giây, 90% dưới '.$so($d['lech_90_ms'] / 1000, 1).' giây');
         }
     }

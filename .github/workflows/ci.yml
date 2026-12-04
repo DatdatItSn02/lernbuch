@@ -93,6 +93,7 @@ jobs:
       QUEUE_CONNECTION: sync
       # Chấm phát âm bằng bộ chấm giả (tests/e2e/phat-am.spec.ts), không gọi Azure
       PRON_DRIVER: fake
+      SUB_DRIVER: fake
       # Commit có "[anh]": Playwright chụp đủ mọi màn (sáng, tối, hai cỡ) và lưu DOM cho bộ dò Impeccable (tests/e2e/phien.ts)
       ANH_DU: ${{ contains(github.event.head_commit.message, '[anh]') && '1' || '' }}
     steps:
@@ -175,6 +176,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
           AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+          SUPADATA_API_KEY: ${{ secrets.SUPADATA_API_KEY }}
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
       - name: Nạp khoá SSH

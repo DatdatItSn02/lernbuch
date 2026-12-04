@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Http\Middleware\KhachXemThu;
 use App\Support\Hoc\TheRieng;
 use App\Support\Nghe\BaiNghe;
+use App\Support\Nghe\PhuDe\TaiPhuDe;
 use App\Support\Nghe\YouTube;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -24,7 +26,10 @@ class NgheController extends Controller
 
         return response()->json([
             'data' => BaiNghe::danhSach($user),
-            'meta' => ['limit' => BaiNghe::soDuocTao($user), 'can_create' => BaiNghe::taoDuoc($user)],
+            'meta' => [
+                'limit' => BaiNghe::soDuocTao($user), 'can_create' => BaiNghe::taoDuoc($user),
+                'subtitles' => TaiPhuDe::bat() && ! KhachXemThu::la($user),
+            ],
         ]);
     }
 
@@ -85,6 +90,17 @@ class NgheController extends Controller
         BaiNghe::xoa($bai, $user);
 
         return response()->noContent();
+    }
+
+    /** G5 tuần 4: phụ đề có sẵn của video (Supadata), đã ghép thành câu trọn kèm mốc, để điền vào ô lời thoại. */
+    public function phuDe(Request $request): JsonResponse
+    {
+        $user = $this->nguoiDung($request);
+        BaiNghe::chanKhach($user);
+        $hopLe = $request->validate(['url' => ['required', 'string', 'max:500']]);
+        $ma = YouTube::ma($hopLe['url']) ?? throw ValidationException::withMessages(['url' => __('api.nghe_link_la')]);
+
+        return response()->json(['data' => TaiPhuDe::lay($user, $ma)]);
     }
 
     public function ketQua(Request $request, string $id): JsonResponse

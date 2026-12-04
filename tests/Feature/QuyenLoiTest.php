@@ -87,3 +87,14 @@ it('G5 tuần 3: dictation_links — miễn phí 3, Premium không giới hạn;
     moTamQuyenLoi(true);
     expect(QuyenLoi::so($khac, 'dictation_links'))->toBe(-1);
 });
+
+it('G5 tuần 4: subtitle_fetches và transcribe_daily — miễn phí 2 và 1, Premium 10 và 5, trọn đời không có AI chép', function () {
+    $user = User::factory()->create();
+    moTamQuyenLoi(false);
+    expect(QuyenLoi::so($user, 'subtitle_fetches'))->toBe(2)->and(QuyenLoi::so($user, 'transcribe_daily'))->toBe(1);
+    goiQuyenLoi($user, 'premium_12m');
+    expect(QuyenLoi::so($user, 'subtitle_fetches'))->toBe(10)->and(QuyenLoi::so($user, 'transcribe_daily'))->toBe(5);
+    $tronDoi = User::factory()->create();
+    goiQuyenLoi($tronDoi, 'lifetime');
+    expect(QuyenLoi::so($tronDoi, 'subtitle_fetches'))->toBe(10)->and(QuyenLoi::so($tronDoi, 'transcribe_daily'))->toBe(0);
+});

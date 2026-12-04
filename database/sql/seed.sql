@@ -118,7 +118,9 @@ INSERT INTO entitlements (code, name, value_type, default_value, description, so
 ('offline',      'Học offline',          'bool', 'false', NULL, 6, @now),
 ('exam_prep',    'Đề luyện thi',         'int',  '0',   '-1 = không giới hạn', 7, @now),
 ('custom_decks', 'Bộ thẻ tự tạo',        'int',  '0',   '-1 = không giới hạn', 8, @now),
-('dictation_links', 'Đường dẫn nghe riêng', 'int', '0', '-1 = không giới hạn', 9, @now)
+('dictation_links', 'Đường dẫn nghe riêng', 'int', '0', '-1 = không giới hạn', 9, @now),
+('subtitle_fetches', 'Lượt tải subtitle mỗi ngày', 'int', '0', '-1 = không giới hạn', 10, @now),
+('transcribe_daily', 'Lượt AI chép lời thoại mỗi ngày', 'int', '0', '-1 = không giới hạn', 11, @now)
 ON DUPLICATE KEY UPDATE entitlements.code = entitlements.code;
 
 INSERT INTO plans (code, name, tier, price, currency, period_unit, period_count, trial_days, is_public, is_active, sort, created_at) VALUES
@@ -141,13 +143,17 @@ SELECT p.id, e.code,
     WHEN p.code = 'free' AND e.code = 'exam_prep'     THEN '1'
     WHEN p.code = 'free' AND e.code = 'custom_decks'  THEN '1'
     WHEN p.code = 'free' AND e.code = 'dictation_links' THEN '3'
+    WHEN p.code = 'free' AND e.code = 'subtitle_fetches' THEN '2'
+    WHEN p.code = 'free' AND e.code = 'transcribe_daily' THEN '1'
     -- trọn đời không kèm AI (gồm chấm phát âm) vì chi phí AI kéo dài mãi
-    WHEN p.code = 'lifetime' AND e.code IN ('ai_daily', 'pron_daily') THEN '0'
+    WHEN p.code = 'lifetime' AND e.code IN ('ai_daily', 'pron_daily', 'transcribe_daily') THEN '0'
     WHEN e.code = 'levels'        THEN '[1,2,3,4]'
     WHEN e.code = 'sample_topics' THEN '0'
     WHEN e.code = 'modes'         THEN '["flashcard","quiz","listening","typing","match","mixed","sentence"]'
     WHEN e.code = 'ai_daily'      THEN '50'
     WHEN e.code = 'pron_daily'    THEN '20'
+    WHEN e.code = 'subtitle_fetches' THEN '10'
+    WHEN e.code = 'transcribe_daily' THEN '5'
     WHEN e.code = 'offline'       THEN 'true'
     ELSE '-1'
   END,

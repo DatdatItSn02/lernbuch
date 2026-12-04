@@ -3,14 +3,59 @@
 namespace App\Filament\Resources\BaiNghes\Pages;
 
 use App\Models\ListeningClip;
+use App\Models\User;
+use App\Support\Ai\TuChoiAi;
 use App\Support\Nghe\BaiNghe;
+use App\Support\Nghe\PhuDe\TaiPhuDe;
 use App\Support\Nghe\YouTube;
+use App\Support\NoiDung;
+use Filament\Actions\Action;
+use Filament\Notifications\Notification;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 /** Phần chung của trang tạo và sửa bài nghe: tách ô ảo (link, lời thoại), ghi câu, dung lượng file, xoá file cũ. */
 trait LuuBaiNghe
 {
+    /** G5 tuần 4: nút "Tải subtitle" ở đầu trang tạo và sửa (bài kiểu YouTube): điền ô lời thoại bằng phụ đề có sẵn của video. */
+    protected function nutTaiSubtitle(): Action
+    {
+        return Action::make('taiSubtitle')
+            ->label('Tải subtitle')
+            ->color('gray')
+            ->visible(fn (): bool => ($this->data['kind'] ?? null) === 'youtube')
+            ->disabled(fn (): bool => ! TaiPhuDe::bat())
+            ->tooltip(fn (): ?string => TaiPhuDe::bat() ? null : 'Chưa có khoá Supadata')
+            ->requiresConfirmation()
+            ->modalHeading('Tải subtitle của video?')
+            ->modalDescription('Lời thoại đang có trong ô sẽ bị thay.')
+            ->modalSubmitActionLabel('Tải')
+            ->action(function (): void {
+                $ma = YouTube::ma((string) ($this->data['video_url'] ?? ''));
+
+                if ($ma === null) {
+                    Notification::make()->title(__('api.nghe_link_la'))->danger()->send();
+
+                    return;
+                }
+
+                /** @var User $nguoi */
+                $nguoi = auth()->user();
+
+                try {
+                    $kq = TaiPhuDe::lay($nguoi, $ma, false);
+                } catch (TuChoiAi $e) {
+                    Notification::make()->title(__('api.'.$e->ma, ['limit' => (string) ($e->them['limit'] ?? '')]))->danger()->send();
+
+                    return;
+                }
+
+                $this->data['transcript'] = $kq['transcript'];
+                $khac = $kq['lang'] !== NoiDung::LANG ? ' Video không có subtitle tiếng Đức; đây là subtitle '.strtoupper($kq['lang']).'.' : '';
+                Notification::make()->title("Đã tải {$kq['sentences']} câu. Xem lại rồi lưu.{$khac}")->success()->send();
+            });
+    }
+
     /**
      * @param  array<string, mixed>  $data
      * @return array{0: array<string, mixed>, 1: string} cột của bài, lời thoại

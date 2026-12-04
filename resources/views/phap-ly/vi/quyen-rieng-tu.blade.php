@@ -26,6 +26,7 @@
             <li>Google Gemini: những gì bạn đưa vào khi dùng AI và nội dung bài học khi dịch máy. Lời đồng ý trong phần AI ghi rõ Lernbuch đang dùng bậc miễn phí hay bậc trả tiền của Google; ở bậc miễn phí, Google có thể dùng nội dung gửi lên để cải thiện dịch vụ. AI chỉ mở khi bạn đồng ý.</li>
             <li>Microsoft Azure: ghi âm khi chấm phát âm có điểm.</li>
             <li>YouTube (Google): khi bạn bấm tải video trong bài nghe, trình duyệt của bạn nối thẳng tới YouTube để phát video và YouTube nhận địa chỉ IP của bạn. Chúng tôi không gửi cho YouTube thông tin tài khoản của bạn.</li>
+            <li>Supadata: khi bạn bấm Tải subtitle, máy chủ của chúng tôi gửi địa chỉ video YouTube để lấy phụ đề có sẵn. Chúng tôi không gửi thông tin tài khoản của bạn.</li>
             <li>Google, khi bạn đăng nhập bằng Google: chúng tôi chỉ nhận tên và email.</li>
         </ul>
 

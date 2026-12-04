@@ -132,3 +132,37 @@ it('hạn mức: gói mở tạo được tới 50, bài thứ 51 báo nghe_du_s
     $this->postJson('/api/v1/nghe', ['url' => 'https://youtu.be/dQw4w9WgXcQ', 'transcript' => LOI_THOAI_MAU])
         ->assertUnprocessable()->assertJsonPath('code', 'nghe_du_so')->assertJsonPath('limit', 50);
 });
+
+it('G5 tuần 4: POST nghe/phu-de trả lời thoại đã tách câu; link lạ 422 ở url; meta.subtitles theo nguồn', function () {
+    $this->actingAs($this->a);
+
+    $this->postJson('/api/v1/nghe/phu-de', ['url' => 'https://youtu.be/dQw4w9WgXcQ'])->assertOk()
+        ->assertJsonPath('data.sentences', 6)->assertJsonPath('data.lang', 'de')->assertJsonPath('data.wanted', 'de')
+        ->assertJsonPath('data.cached', false)->assertJsonPath('data.source', 'subtitle')
+        ->assertJsonPath('data.transcript', fn (string $t) => str_starts_with($t, "0:00 Hallo und herzlich willkommen zu unserem Podcast.\n0:03.1 Heute"));
+    $this->postJson('/api/v1/nghe/phu-de', ['url' => 'https://vimeo.com/123'])->assertUnprocessable()->assertJsonValidationErrors(['url' => __('api.nghe_link_la')]);
+    $this->postJson('/api/v1/nghe/phu-de', [])->assertUnprocessable()->assertJsonValidationErrors(['url']);
+    $this->postJson('/api/v1/nghe/phu-de', ['url' => 'https://youtu.be/nosub000000'])->assertUnprocessable()
+        ->assertJsonPath('code', 'phu_de_khong_co')->assertJsonPath('message', __('api.phu_de_khong_co'));
+    $this->getJson('/api/v1/nghe')->assertJsonPath('meta.subtitles', true);
+
+    config(['nghe.phu_de.bo' => null, 'nghe.phu_de.khoa' => '']);
+    $this->getJson('/api/v1/nghe')->assertJsonPath('meta.subtitles', false);
+    $this->postJson('/api/v1/nghe/phu-de', ['url' => 'https://youtu.be/dQw4w9WgXcQ'])->assertStatus(503)->assertJsonPath('code', 'phu_de_tat');
+});
+
+it('G5 tuần 4: phụ đề — khách xem thử 403 và meta.subtitles sai; chưa đăng nhập 401; quá 10 lần một phút 429', function () {
+    $this->postJson('/api/v1/nghe/phu-de', ['url' => 'https://youtu.be/dQw4w9WgXcQ'])->assertUnauthorized();
+
+    config(['app.xem_thu' => true]);
+    $this->actingAs(KhachXemThu::khach());
+    $this->getJson('/api/v1/nghe')->assertJsonPath('meta.subtitles', false);
+    $this->postJson('/api/v1/nghe/phu-de', ['url' => 'https://youtu.be/dQw4w9WgXcQ'])->assertForbidden()->assertJsonPath('code', 'khach_khong_gui');
+    expect(DB::table('video_subtitles')->count())->toBe(0);
+
+    $this->actingAs($this->a);
+    for ($i = 0; $i < 10; $i++) {
+        $this->postJson('/api/v1/nghe/phu-de', ['url' => 'https://youtu.be/dQw4w9WgXcQ'])->assertOk();
+    }
+    $this->postJson('/api/v1/nghe/phu-de', ['url' => 'https://youtu.be/dQw4w9WgXcQ'])->assertStatus(429);
+});

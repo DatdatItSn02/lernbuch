@@ -21,6 +21,10 @@ on:
         description: 'Số khung hình mỗi giây (0.1 đến 5); để trống là mặc định'
         required: false
         default: ''
+      den_giay:
+        description: 'Chỉ đọc video tới giây này (10 đến 3600); để trống là cả video'
+        required: false
+        default: ''
       model:
         description: 'Model; để trống là theo Cài đặt AI'
         required: false
@@ -43,6 +47,7 @@ jobs:
       CHE_DO: ${{ inputs.che_do }}
       VIDEO: ${{ inputs.video }}
       FPS: ${{ inputs.fps }}
+      DEN_GIAY: ${{ inputs.den_giay }}
       MODEL: ${{ inputs.model }}
     steps:
       - uses: actions/checkout@v4
@@ -52,6 +57,7 @@ jobs:
           case "$CHE_DO" in liet-ke|do) ;; *) bao "che_do lạ" ;; esac
           if [ -n "$VIDEO" ] && ! printf '%s' "$VIDEO" | grep -Eq '^[A-Za-z0-9_-]{11}(,[A-Za-z0-9_-]{11}){0,4}$'; then bao "video: tối đa 5 mã 11 ký tự, cách nhau bằng dấu phẩy"; fi
           if [ -n "$FPS" ] && ! printf '%s' "$FPS" | grep -Eq '^[0-9](\.[0-9]{1,2})?$'; then bao "fps phải là số như 0.2 hoặc 1"; fi
+          if [ -n "$DEN_GIAY" ] && ! printf '%s' "$DEN_GIAY" | grep -Eq '^[0-9]{2,4}$'; then bao "den_giay phải là số giây từ 10 đến 3600"; fi
           if [ -n "$MODEL" ] && ! printf '%s' "$MODEL" | grep -Eq '^[A-Za-z0-9._-]{1,60}$'; then bao "model sai dạng"; fi
       - name: Nạp khoá SSH
         run: |
@@ -65,6 +71,7 @@ jobs:
           [ "$CHE_DO" = do ] && co="--chay"
           if [ -n "$VIDEO" ]; then for v in $(printf '%s' "$VIDEO" | tr ',' ' '); do co="$co --video=$v"; done; fi
           [ -n "$FPS" ] && co="$co --fps=$FPS"
+          [ -n "$DEN_GIAY" ] && co="$co --den-giay=$DEN_GIAY"
           [ -n "$MODEL" ] && co="$co --model=$MODEL"
           echo "== app:do-loi-thoai ($CHE_DO), bản $(ssh "$SSH_USER@$SSH_HOST" 'basename "$(readlink -f ~/lernbuch/current)"')" | tee /tmp/do-loi-thoai.log
           ssh "$SSH_USER@$SSH_HOST" "php ~/lernbuch/current/artisan app:do-loi-thoai $co -n" 2>&1 | tee -a /tmp/do-loi-thoai.log

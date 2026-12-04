@@ -126,6 +126,7 @@ jobs:
       CACHE_STORE: file
       AI_DRIVER: fake
       PRON_DRIVER: fake
+      SUB_DRIVER: fake
     steps:
       - uses: actions/checkout@v4
         with:

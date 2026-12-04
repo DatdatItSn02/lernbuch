@@ -18,6 +18,7 @@ use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
@@ -53,6 +54,14 @@ class BaiNgheResource extends Resource
     protected static ?int $navigationSort = 4;
 
     protected static ?string $recordTitleAttribute = 'title';
+
+    public const HUONG_DAN_PHU_DE = [
+        '1. Mở video trên YouTube bằng máy tính (trang web YouTube trên điện thoại không có mục này).',
+        '2. Bấm "...thêm" dưới video để mở phần mô tả, kéo xuống cuối rồi bấm "Hiện bản chép lời".',
+        '3. Giữ nguyên các mốc phút:giây. Chọn hết phần bản chép lời rồi sao chép.',
+        '4. Dán vào ô Lời thoại. Các dòng bị cắt ngang được tự ghép thành câu.',
+        'Video không có nút "Hiện bản chép lời" là video không có subtitle.',
+    ];
 
     public static function canAccess(): bool
     {
@@ -120,9 +129,12 @@ class BaiNgheResource extends Resource
                         }
                     }]),
             ]),
+            Section::make('Cách tự lấy subtitle từ YouTube')->collapsed()->schema([
+                TextEntry::make('huong_dan_phu_de')->hiddenLabel()->listWithLineBreaks()->state(self::HUONG_DAN_PHU_DE),
+            ]),
             Section::make('Lời thoại')->schema([
                 Textarea::make('transcript')->hiddenLabel()->rows(16)->required()
-                    ->helperText('Dán SRT, WebVTT, lời thoại chép từ YouTube (có mốc phút:giây), hoặc chữ thường. Sửa lời thoại sẽ xoá tiến độ chép của bài này.')
+                    ->helperText('Dán SRT, WebVTT hoặc bản chép lời của YouTube (có mốc phút:giây), hoặc chữ thường; các dòng bị cắt ngang được ghép thành câu. Bài YouTube: nút "Tải subtitle" ở đầu trang. Sửa lời thoại sẽ xoá tiến độ chép của bài này.')
                     ->rules([fn (): Closure => function (string $attribute, mixed $value, Closure $fail): void {
                         try {
                             LoiThoai::doc((string) $value);

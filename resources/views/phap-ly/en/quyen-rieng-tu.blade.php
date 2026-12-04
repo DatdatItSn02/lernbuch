@@ -26,6 +26,7 @@
             <li>Google Gemini: what you put in when using the AI, and lesson content for machine translation. The consent text in the AI section states whether Lernbuch uses Google's free or paid tier; on the free tier Google may use submitted content to improve its services. The AI only opens after you agree.</li>
             <li>Microsoft Azure: recordings when pronunciation is scored.</li>
             <li>YouTube (Google): when you load a video in a listening exercise, your browser connects directly to YouTube to play it and YouTube receives your IP address. We do not send YouTube your account details.</li>
+            <li>Supadata: when you use Get subtitles, our server sends the YouTube video address to fetch its existing subtitles. We do not send your account details.</li>
             <li>Google, when you sign in with Google: we only receive your name and email.</li>
         </ul>
 

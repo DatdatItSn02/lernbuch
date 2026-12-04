@@ -167,6 +167,8 @@ final class XoaTaiKhoan
         DB::table('listening_progress')->whereIn('clip_id', $nghe)->delete();
         $dem['listening_progress'] = DB::table('listening_progress')->where('user_id', $id)->delete();
         $dem['listening_clips'] = DB::table('listening_clips')->whereIn('id', $nghe)->delete();
+        // Phụ đề video (G5 tuần 4) dùng chung cho mọi người: giữ dòng, bỏ người đã bấm
+        DB::table('video_subtitles')->where('created_by', $id)->update(['created_by' => null]);
 
         foreach (self::BANG_XOA as $bang) {
             if (Schema::hasTable($bang)) {

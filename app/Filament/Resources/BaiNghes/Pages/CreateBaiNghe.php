@@ -13,6 +13,11 @@ class CreateBaiNghe extends CreateRecord
 
     protected static string $resource = BaiNgheResource::class;
 
+    protected function getHeaderActions(): array
+    {
+        return [$this->nutTaiSubtitle()];
+    }
+
     /** @param  array<string, mixed>  $data */
     protected function handleRecordCreation(array $data): Model
     {

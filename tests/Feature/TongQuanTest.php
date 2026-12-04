@@ -2,11 +2,13 @@
 
 use App\Models\User;
 use App\Support\Ai\BoNoi\LoiBoNoi;
+use App\Support\Nghe\PhuDe\TaiPhuDe;
 use App\Support\PhatAm\BoChamAzure;
 use App\Support\PhatAm\CaiDatPhatAm;
 use App\Support\QuanTri\TongQuan;
 use Carbon\CarbonImmutable;
 use Database\Seeders\NoiDungThuSeeder;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 
@@ -182,4 +184,18 @@ it('G5 việc lẻ 0: trần chi phí tháng: dưới 80% không báo, từ 80% 
     expect(coCanhBao($this->qt, 'AI đã chạm trần chi phí tháng'))->toBeTrue()
         ->and(coCanhBao($this->qt, 'đã dùng từ 80% trần chi phí tháng'))->toBeFalse()
         ->and(coCanhBao(nhanVien('support'), 'trần chi phí tháng'))->toBeFalse();
+});
+
+it('G5 tuần 4: Supadata từ chối khoá thì báo; lượt subtitle tháng từ 80% trần thì báo, dưới thì không', function () {
+    expect(coCanhBao($this->qt, 'Supadata'))->toBeFalse()->and(coCanhBao($this->qt, 'Subtitle:'))->toBeFalse();
+
+    Cache::put(TaiPhuDe::DAU_LOI_CAU_HINH, ['luc' => time(), 'nha' => 'supadata'], 600);
+    expect(coCanhBao($this->qt, 'Supadata từ chối khoá'))->toBeTrue()->and(coCanhBao(nhanVien('support'), 'Supadata'))->toBeFalse();
+
+    config(['nghe.phu_de.luot_thang' => 10]);
+    $bay = time();
+    DB::table('video_subtitles')->insert(array_map(fn (int $i) => ['video_id' => sprintf('v%010d', $i), 'lang' => 'de', 'provider' => 'supadata', 'status' => 'none', 'credits' => 1, 'created_at' => $bay], range(1, 7)));
+    expect(coCanhBao($this->qt, 'Subtitle:'))->toBeFalse();
+    DB::table('video_subtitles')->insert(['video_id' => 'v0000000008', 'lang' => 'de', 'provider' => 'supadata', 'status' => 'none', 'credits' => 1, 'created_at' => $bay]);
+    expect(coCanhBao($this->qt, 'Subtitle: đã dùng 8/10 lượt tháng này.'))->toBeTrue();
 });

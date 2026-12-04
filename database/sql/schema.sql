@@ -801,6 +801,26 @@ CREATE TABLE listening_progress (
   KEY ix_lprogress_segment (segment_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Kết quả chép chính tả gần nhất của từng người cho từng câu';
 
+CREATE TABLE video_subtitles (
+  id          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  video_id    VARCHAR(11) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT 'mã video YouTube',
+  lang        VARCHAR(8) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT 'ngôn ngữ đã xin',
+  provider    VARCHAR(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'supadata' COMMENT 'supadata (phụ đề có sẵn), gemini (AI chép)',
+  status      VARCHAR(12) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT 'ok, none (không có phụ đề), video (không xem được), long (quá dài), pending (chờ AI chép), error',
+  got_lang    VARCHAR(8) CHARACTER SET ascii COLLATE ascii_bin NULL COMMENT 'ngôn ngữ nhận được',
+  cues        JSON NULL COMMENT '[[start_ms, end_ms hoặc null, "chữ"], …]; chỉ khi status = ok',
+  cue_count   SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  credits     TINYINT UNSIGNED NOT NULL DEFAULT 0 COMMENT 'lượt đã tốn ở Supadata',
+  attempts    TINYINT UNSIGNED NOT NULL DEFAULT 0 COMMENT 'số lần AI đã thử chép',
+  created_at  INT UNSIGNED NOT NULL COMMENT 'lúc gọi nhà cung cấp gần nhất',
+  created_by  BIGINT UNSIGNED NULL COMMENT 'người bấm; NULL khi tài khoản đã xoá',
+  expires_at  INT UNSIGNED NULL COMMENT 'NULL: giữ mãi',
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_vsubs_video (video_id, lang, provider),
+  KEY ix_vsubs_created (created_at),
+  KEY ix_vsubs_created_by (created_by, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Phụ đề video đã lấy về, dùng chung; cũng là sổ đếm lượt';
+
 -- =====================================================================
 -- 3. HỌC VÀ TIẾN ĐỘ
 -- =====================================================================

@@ -12,6 +12,7 @@ use App\Support\Ai\CaiDatAi;
 use App\Support\Ai\HoiAi;
 use App\Support\Ai\TranAi;
 use App\Support\AmThanh;
+use App\Support\Nghe\PhuDe\TaiPhuDe;
 use App\Support\NhapNoiDung\LuotNhap;
 use App\Support\PhatAm\BoChamAzure;
 use App\Support\PhatAm\CaiDatPhatAm;
@@ -124,6 +125,20 @@ final class TongQuan
                 $ra[] = ['chu' => 'AI đã chạm trần chi phí tháng: người học được báo AI tạm nghỉ tới đầu tháng sau. Nâng trần ở Cài đặt AI nếu muốn mở lại.', 'url' => TrangCaiDatAi::getUrl()];
             } elseif ($thang['tran_usd'] > 0 && $thang['chi_phi_micro'] >= self::NGUONG_TRAN * $thang['tran_usd'] * 1_000_000) {
                 $ra[] = ['chu' => 'AI tháng này đã dùng từ 80% trần chi phí tháng: xem Thống kê AI.', 'url' => TrangThongKeAi::getUrl()];
+            }
+
+            // G5 tuần 4: nút Tải subtitle (Supadata)
+            $loiPhuDe = Cache::get(TaiPhuDe::DAU_LOI_CAU_HINH);
+
+            if (is_array($loiPhuDe) && isset($loiPhuDe['luc'])) {
+                $ra[] = ['chu' => "Supadata từ chối khoá lúc {$lucViet((int) $loiPhuDe['luc'])}: kiểm secret SUPADATA_API_KEY.", 'url' => TrangCaiDatAi::getUrl()];
+            }
+
+            $tranPhuDe = max(0, (int) config('nghe.phu_de.luot_thang', 90));
+            $daDungPhuDe = (int) DB::table('video_subtitles')->where('provider', TaiPhuDe::NHA)->where('created_at', '>=', TranAi::dauThang())->sum('credits');
+
+            if ($tranPhuDe > 0 && $daDungPhuDe >= self::NGUONG_TRAN * $tranPhuDe) {
+                $ra[] = ['chu' => "Subtitle: đã dùng {$daDungPhuDe}/{$tranPhuDe} lượt tháng này.", 'url' => TrangCaiDatAi::getUrl()];
             }
 
             $pa = CaiDatPhatAm::tatCa();

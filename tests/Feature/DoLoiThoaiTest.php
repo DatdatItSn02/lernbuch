@@ -148,3 +148,41 @@ it('ms: đọc MM:SS và H:MM:SS; sai dạng thì null', function () {
     expect(DoLoiThoai::ms('01:15'))->toBe(75000)->and(DoLoiThoai::ms('1:02:03'))->toBe(3723000)
         ->and(DoLoiThoai::ms('1:75'))->toBeNull()->and(DoLoiThoai::ms('abc'))->toBeNull();
 });
+
+it('G5 tuần 4: --video có nguồn phụ đề thì đối chiếu với phụ đề và in dòng số của phụ đề; --den-giay vào yêu cầu; không in chữ', function () {
+    // Phụ đề giả (NguonPhuDeGia::MAU) ra 6 câu, mốc 0:00 đến 0:13.8; AI giả trả đúng 6 câu đó
+    $cau = ['Hallo und herzlich willkommen zu unserem Podcast.', 'Heute sprechen wir über das Frühstück.', 'Was isst du am Morgen?',
+        'Ich esse meistens Brot mit Käse und trinke einen Kaffee.', 'Das klingt wirklich gut.', 'Ich trinke lieber Tee mit Zitrone.'];
+    $moc = ['00:00', '00:03', '00:06', '00:08', '00:12', '00:13'];
+    aiGia()->kich([(string) json_encode(['segments' => array_map(fn ($t, $c) => ['t' => $t, 'text' => $c], $moc, $cau)], JSON_UNESCAPED_UNICODE)]);
+
+    expect(Artisan::call('app:do-loi-thoai', ['--chay' => true, '--video' => ['vvvvvvvvvvv'], '--den-giay' => '60']))->toBe(0);
+    $ra = Artisan::output();
+
+    expect(aiGia()->daNhan[0]->ketThucGiay)->toBe(60)
+        ->and($ra)->toContain('video vvvvvvvvvvv · phụ đề de (subtitle): 8 mảnh → 6 câu · 6 câu kết bằng dấu câu · câu dài nhất 56 ký tự')
+        ->toContain('fps mặc định · tới giây 60')
+        ->toContain('đối chiếu với 6 câu của phụ đề (mốc cuối 0:13.8): từ sai 0,0%');
+    foreach (['Hallo', 'Frühstück', 'Kaffee', 'Zitrone'] as $tu) {
+        expect($ra)->not->toContain($tu);
+    }
+});
+
+it('G5 tuần 4: video không có phụ đề thì in mã và đo không đối chiếu; liệt kê in "Nguồn phụ đề"', function () {
+    aiGia()->kich([jsonDo()]);
+
+    expect(Artisan::call('app:do-loi-thoai', ['--chay' => true, '--video' => ['nosub000000']]))->toBe(0);
+    $ra = Artisan::output();
+    expect($ra)->toContain('video nosub000000 · phụ đề: phu_de_khong_co (đo không đối chiếu)')->not->toContain('đối chiếu với');
+
+    expect(Artisan::call('app:do-loi-thoai', ['--video' => ['aaaaaaaaaaa']]))->toBe(0)
+        ->and(Artisan::output())->toContain('Nguồn phụ đề: có');
+    config(['nghe.phu_de.bo' => null, 'nghe.phu_de.khoa' => '']);
+    expect(Artisan::call('app:do-loi-thoai', ['--video' => ['aaaaaaaaaaa']]))->toBe(0)
+        ->and(Artisan::output())->toContain('Nguồn phụ đề: không');
+});
+
+it('G5 tuần 4: --den-giay sai dạng thoát 2', function (string $den) {
+    expect(Artisan::call('app:do-loi-thoai', ['--chay' => true, '--video' => ['aaaaaaaaaaa'], '--den-giay' => $den]))->toBe(2)
+        ->and(aiGia()->daNhan)->toBe([]);
+})->with(['9', '3601', 'mot', '1.5']);

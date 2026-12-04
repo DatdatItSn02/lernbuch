@@ -130,3 +130,31 @@ it('quyền: vai trò không có quyền nội dung 403; bài riêng của ngư�
         ->assertCanNotSeeTableRecords([ListeningClip::query()->find($rieng)])->assertSee('File audio đã dùng');
     $this->get("/admin/bai-nghe/{$rieng}/edit")->assertNotFound();
 });
+
+it('G5 tuần 4: nút Tải subtitle điền ô lời thoại và báo số câu; quản trị không bị tính lượt ngày', function () {
+    DB::table('settings')->where('name', 'plans.open_access')->update(['value' => 'false']);
+    $trang = Livewire::test(CreateBaiNghe::class)->fillForm(['title' => 'Podcast', 'kind' => 'youtube', 'video_url' => 'https://youtu.be/aaaaaaaaaaa', 'transcript' => 'cũ'])
+        ->assertActionVisible('taiSubtitle')->assertActionEnabled('taiSubtitle')
+        ->callAction('taiSubtitle')->assertNotified('Đã tải 6 câu. Xem lại rồi lưu.');
+
+    expect($trang->get('data.transcript'))->toStartWith("0:00 Hallo und herzlich willkommen zu unserem Podcast.\n0:03.1 Heute");
+    $trang->call('create')->assertHasNoFormErrors();
+    expect(ListeningClip::query()->sole()->segment_count)->toBe(6);
+
+    foreach (['bbbbbbbbbbb', 'ccccccccccc', 'ddddddddddd'] as $ma) {
+        Livewire::test(CreateBaiNghe::class)->fillForm(['title' => 'x', 'kind' => 'youtube', 'video_url' => "https://youtu.be/{$ma}"])
+            ->callAction('taiSubtitle')->assertNotified('Đã tải 6 câu. Xem lại rồi lưu.');
+    }
+});
+
+it('G5 tuần 4: Tải subtitle — link lạ và video không có phụ đề báo đỏ, ô không đổi; không có nguồn thì nút tắt; bài kiểu file không có nút', function () {
+    Livewire::test(CreateBaiNghe::class)->fillForm(['title' => 'x', 'kind' => 'youtube', 'video_url' => 'https://vimeo.com/1', 'transcript' => 'cũ'])
+        ->callAction('taiSubtitle')->assertNotified(__('api.nghe_link_la'))->assertSet('data.transcript', 'cũ');
+    Livewire::test(CreateBaiNghe::class)->fillForm(['title' => 'x', 'kind' => 'youtube', 'video_url' => 'https://youtu.be/nosub000000', 'transcript' => 'cũ'])
+        ->callAction('taiSubtitle')->assertNotified(__('api.phu_de_khong_co'))->assertSet('data.transcript', 'cũ');
+    Livewire::test(CreateBaiNghe::class)->fillForm(['kind' => 'file'])->assertActionHidden('taiSubtitle');
+
+    $bai = taoBaiNghe(['status' => 'draft']);
+    config(['nghe.phu_de.bo' => null, 'nghe.phu_de.khoa' => '']);
+    Livewire::test(EditBaiNghe::class, ['record' => $bai])->assertActionVisible('taiSubtitle')->assertActionDisabled('taiSubtitle');
+});

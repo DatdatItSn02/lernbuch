@@ -94,9 +94,19 @@ final class BoNoiGemini implements BoNoiAi
         }
 
         $video = ['fileData' => ['fileUri' => $yc->tepUri]];
+        $meta = [];
 
         if ($yc->fps !== null) {
-            $video['videoMetadata'] = ['fps' => $yc->fps];
+            $meta['fps'] = $yc->fps;
+        }
+
+        // G5 tuần 4: chỉ đọc phần đầu video (viết theo tài liệu cũ của Gemini, chưa kiểm lại: phép đo ở phần B là phép kiểm)
+        if ($yc->ketThucGiay !== null) {
+            $meta['endOffset'] = $yc->ketThucGiay.'s';
+        }
+
+        if ($meta !== []) {
+            $video['videoMetadata'] = $meta;
         }
 
         return [$video, ['text' => $yc->nguoiDung]];

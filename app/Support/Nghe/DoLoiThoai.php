@@ -76,11 +76,14 @@ final class DoLoiThoai
      *
      * @return array<string, mixed>
      */
-    public static function do(string $videoId, ?int $clipId, ?float $fps, ?string $model): array
+    /**
+     * @param  list<array{start_ms: int|null, text: string}>|null  $thamChieu  câu đối chiếu khi không có bài (phụ đề có sẵn, G5 tuần 4)
+     */
+    public static function do(string $videoId, ?int $clipId, ?float $fps, ?string $model, ?int $ketThucGiay = null, ?array $thamChieu = null): array
     {
         $cd = CaiDatAi::tatCa();
         $model ??= CaiDatAi::model($cd, self::LOAI_AI);
-        $ra = ['video' => $videoId, 'bai' => $clipId, 'model' => $model, 'fps' => $fps, 'trang_thai' => 'tran'];
+        $ra = ['video' => $videoId, 'bai' => $clipId, 'model' => $model, 'fps' => $fps, 'den_giay' => $ketThucGiay, 'trang_thai' => 'tran'];
 
         if (TranAi::tranDangCham($cd) !== null) {
             return $ra;
@@ -94,7 +97,7 @@ final class DoLoiThoai
 
         try {
             $yc = new YeuCauAi(self::LOAI_AI, $model, self::HE_THONG, self::LOI_NHAC, self::MAX_TOKENS, self::NHIET_DO, self::KHUON,
-                self::CHO_GIAY, [], 'https://www.youtube.com/watch?v='.$videoId, $fps);
+                self::CHO_GIAY, [], 'https://www.youtube.com/watch?v='.$videoId, $fps, $ketThucGiay);
             $batDau = now()->getTimestampMs();
 
             try {
@@ -136,6 +139,9 @@ final class DoLoiThoai
 
             if ($clipId !== null) {
                 $kq['doi_chieu'] = self::soSanh($cau, BaiNghe::cacCau($clipId));
+            } elseif ($thamChieu !== null) {
+                $han = $ketThucGiay === null ? null : $ketThucGiay * 1000;
+                $kq['doi_chieu'] = self::soSanh($cau, array_values(array_filter($thamChieu, fn (array $c) => $han === null || ($c['start_ms'] ?? 0) < $han)));
             }
 
             return $kq;

@@ -38,6 +38,7 @@
         <env name="PHAP_LY_HOI" value="false"/>
         <env name="SO_LOI" value="false"/>
         <env name="PRON_DRIVER" value="fake"/>
+        <env name="SUB_DRIVER" value="fake"/>
         <env name="MAIL_MAILER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>

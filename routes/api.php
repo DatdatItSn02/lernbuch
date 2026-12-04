@@ -68,6 +68,7 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     // G5 tuần 3: nghe chép chính tả (thư viện, đường dẫn riêng, kết quả từng câu)
     Route::get('nghe', [NgheController::class, 'index']);
     Route::post('nghe', [NgheController::class, 'store'])->middleware('throttle:60,1,nghe');
+    Route::post('nghe/phu-de', [NgheController::class, 'phuDe'])->middleware('throttle:10,1,phu-de');
     Route::get('nghe/{id}', [NgheController::class, 'show'])->whereNumber('id');
     Route::put('nghe/{id}', [NgheController::class, 'update'])->whereNumber('id')->middleware('throttle:60,1,nghe');
     Route::delete('nghe/{id}', [NgheController::class, 'destroy'])->whereNumber('id')->middleware('throttle:60,1,nghe');

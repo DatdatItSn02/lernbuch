@@ -318,3 +318,17 @@ it('G5 việc lẻ 0: OpenAI tương thích từ chối link video mà không g�
 
     expect(json_decode(BoNoiGia::mau($yc), true)['segments'])->toHaveCount(3);
 });
+
+it('G5 tuần 4: ketThucGiay thành videoMetadata.endOffset cùng fps; null thì không gửi; voiCho giữ giá trị', function () {
+    Http::fake([URL_GEMINI => Http::response(traLoiGemini())]);
+    $url = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
+    $yc = new YeuCauAi('transcribe', 'gemini-3.1-flash-lite', 'H', 'N', 100, 0.0, null, 20.0, [], $url, 0.2, 600);
+
+    gemini()->goi($yc->voiCho(10.0));
+    gemini()->goi(new YeuCauAi('transcribe', 'gemini-3.1-flash-lite', 'H', 'N', 100, 0.0, null, 20.0, [], $url, null, 60));
+
+    $gui = Http::recorded()->map(fn ($cap) => $cap[0]->data()['contents'][0]['parts'][0])->all();
+    expect($gui[0])->toBe(['fileData' => ['fileUri' => $url], 'videoMetadata' => ['fps' => 0.2, 'endOffset' => '600s']])
+        ->and($gui[1])->toBe(['fileData' => ['fileUri' => $url], 'videoMetadata' => ['endOffset' => '60s']])
+        ->and($yc->voiCho(5.0)->ketThucGiay)->toBe(600);
+});

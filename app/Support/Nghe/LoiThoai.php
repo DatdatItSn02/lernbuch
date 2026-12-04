@@ -2,15 +2,16 @@
 
 namespace App\Support\Nghe;
 
+use App\Support\NoiDung;
 use Illuminate\Validation\ValidationException;
 use Normalizer;
 
 /**
  * Lời thoại của bài nghe (G5 tuần 3) thành từng câu. Nhận SRT, WebVTT, lời thoại chép từ YouTube (mốc phút:giây) và chữ thường.
  *
- * - SRT, WebVTT, YouTube dạng mốc đứng riêng một dòng: các mảnh liền nhau được gộp tới khi gặp dấu hết câu, hoặc đủ 10 giây,
- *   hoặc đủ 160 ký tự.
- * - YouTube dạng mốc và chữ cùng một dòng ("0:05 Guten Tag."): mỗi dòng là một câu, không gộp. Đây cũng là dạng xuat() dựng
+ * - SRT, WebVTT, YouTube dạng mốc đứng riêng một dòng (phụ đề bị cắt ngang): ghép lại thành câu trọn bằng TachCau (G5 tuần 4);
+ *   mốc của câu cắt xuống phần mười giây để doc(xuat(x)) ra lại đúng mốc.
+ * - YouTube dạng mốc và chữ cùng một dòng ("0:05 Guten Tag.", "0:12.4 Ja."): mỗi dòng là một câu, không gộp. Đây cũng là dạng xuat() dựng
  *   lại để sửa, nên doc(xuat(x)) ra lại đúng các câu của x.
  * - Chữ thường: tách câu sau . ! ? … khi theo sau là chữ hoa, và ở mỗi dòng; không có mốc.
  */
@@ -18,17 +19,13 @@ final class LoiThoai
 {
     public const LOI_THOAI_TOI_DA = 30000;
 
-    public const CAU_TOI_DA = 300;
+    public const CAU_TOI_DA = 600;
 
     public const CAU_DAI_TOI_DA = 400;
 
-    public const GOP_MS = 10000;
-
-    public const GOP_KY_TU = 160;
-
     private const MOC = '(?:\d{1,2}:)?\d{1,2}:\d{2}[.,]\d{1,3}';
 
-    private const MOC_YT = '(?:\d{1,2}:)?\d{1,2}:\d{2}';
+    private const MOC_YT = '(?:\d{1,2}:)?\d{1,2}:\d{2}(?:[.,]\d{1,3})?';
 
     /** Chữ viết tắt hay gặp ở cuối một mảnh (như lib/nguPhap.ts): không tách câu ở đó. */
     private const VIET_TAT = '/(?:^|\s)(?:z\.\s?B|usw|bzw|vgl|Nr|ca|d\.\s?h|S|Hr|Fr|u\.\s?a|etc|Dr|Prof|sog)\.$/u';
@@ -36,7 +33,7 @@ final class LoiThoai
     /**
      * @return array{timed: bool, cau: list<array{start_ms: int|null, end_ms: int|null, text: string}>}
      */
-    public static function doc(string $van): array
+    public static function doc(string $van, string $ngonNgu = NoiDung::LANG): array
     {
         $van = self::chuan($van);
 
@@ -47,16 +44,20 @@ final class LoiThoai
         $dong = explode("\n", $van);
 
         if (preg_grep('/^\s*'.self::MOC.'\s*-->\s*'.self::MOC.'/', $dong) !== []) {
-            [$manh, $gop] = [self::docCue($dong), true];
+            [$manh, $tach] = [self::docCue($dong), true];
         } elseif (preg_grep('/^\s*'.self::MOC_YT.'(\s|$)/', $dong) !== []) {
-            [$manh, $gop] = self::docYouTube($dong);
+            [$manh, $tach] = self::docYouTube($dong);
         } else {
             return self::ketQua(false, self::docChu($dong));
         }
 
+        if ($tach) {
+            return self::ketQua(true, self::theoPhanMuoi(TachCau::tach(array_map(fn (array $m) => ['start_ms' => (int) $m['start_ms'], 'end_ms' => $m['end_ms'], 'text' => $m['text']], $manh), $ngonNgu)));
+        }
+
         $manh = array_values(array_filter(array_map(fn (array $m) => ['text' => self::sach($m['text'])] + $m, $manh), fn (array $m) => $m['text'] !== ''));
 
-        return self::ketQua(true, $gop ? self::gop($manh) : $manh);
+        return self::ketQua(true, $manh);
     }
 
     /**
@@ -84,12 +85,16 @@ final class LoiThoai
         $phut = intdiv($giay % 3600, 60);
         $s = $giay % 60;
 
-        return $gio > 0 ? sprintf('%d:%02d:%02d', $gio, $phut, $s) : sprintf('%d:%02d', $phut, $s);
+        $muoi = intdiv($ms % 1000, 100);
+        $le = $muoi > 0 ? '.'.$muoi : '';
+
+        return ($gio > 0 ? sprintf('%d:%02d:%02d', $gio, $phut, $s) : sprintf('%d:%02d', $phut, $s)).$le;
     }
 
     // ---------------------------------------------------------------- đọc
 
-    private static function chuan(string $van): string
+    /** Chuẩn NFC, đổi xuống dòng và tab, bỏ ký tự điều khiển và định dạng (dùng cả cho chữ phụ đề tải về). */
+    public static function chuan(string $van): string
     {
         $nfc = class_exists(Normalizer::class) ? Normalizer::normalize($van, Normalizer::FORM_C) : $van;
         $van = str_replace(["\r\n", "\r", "\t"], ["\n", "\n", ' '], $nfc === false ? $van : $nfc);
@@ -251,31 +256,14 @@ final class LoiThoai
     }
 
     /**
-     * Gộp mảnh tới hết câu, 10 giây hoặc 160 ký tự.
+     * Mốc cắt xuống phần mười giây (moc() chỉ in tới đó).
      *
-     * @param  list<array{start_ms: int|null, end_ms: int|null, text: string}>  $manh
-     * @return list<array{start_ms: int|null, end_ms: int|null, text: string}>
+     * @param  list<array{start_ms: int, end_ms: int, text: string}>  $cau
+     * @return list<array{start_ms: int, end_ms: int, text: string}>
      */
-    private static function gop(array $manh): array
+    private static function theoPhanMuoi(array $cau): array
     {
-        $ra = [];
-        $dang = null;
-
-        foreach ($manh as $m) {
-            $dang = $dang === null ? $m : ['start_ms' => $dang['start_ms'], 'end_ms' => $m['end_ms'], 'text' => $dang['text'].' '.$m['text']];
-            $du = $dang['end_ms'] !== null && $dang['start_ms'] !== null && $dang['end_ms'] - $dang['start_ms'] >= self::GOP_MS;
-
-            if ($du || mb_strlen($dang['text']) >= self::GOP_KY_TU || preg_match('/[.!?…]["“”»«\')]*$/u', $dang['text']) === 1) {
-                $ra[] = $dang;
-                $dang = null;
-            }
-        }
-
-        if ($dang !== null) {
-            $ra[] = $dang;
-        }
-
-        return $ra;
+        return array_map(fn (array $c) => ['start_ms' => intdiv($c['start_ms'], 100) * 100, 'end_ms' => intdiv($c['end_ms'], 100) * 100, 'text' => $c['text']], $cau);
     }
 
     /**

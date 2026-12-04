@@ -272,3 +272,21 @@ it('G5 tuần 3: xoá hẳn xoá đường dẫn nghe riêng, câu và kết qu�
         ->and(DB::table('listening_clips')->find($thuVien))->not->toBeNull()
         ->and(DB::table('listening_segments')->where('clip_id', $thuVien)->count())->toBe(3);
 });
+
+it('G5 tuần 4: xoá hẳn giữ dòng phụ đề video dùng chung, chỉ bỏ người đã bấm', function () {
+    $u = User::factory()->create();
+    $khac = User::factory()->create();
+    $bay = time();
+    DB::table('video_subtitles')->insert([
+        ['video_id' => 'aaaaaaaaaaa', 'lang' => 'de', 'provider' => 'supadata', 'status' => 'none', 'created_at' => $bay, 'created_by' => $u->id],
+        ['video_id' => 'bbbbbbbbbbb', 'lang' => 'de', 'provider' => 'supadata', 'status' => 'none', 'created_at' => $bay, 'created_by' => $khac->id],
+    ]);
+
+    XoaTaiKhoan::yeuCau($u);
+    $this->travel(8)->days();
+    $this->artisan('app:xoa-tai-khoan')->assertSuccessful();
+
+    expect(DB::table('video_subtitles')->count())->toBe(2)
+        ->and(DB::table('video_subtitles')->where('video_id', 'aaaaaaaaaaa')->value('created_by'))->toBeNull()
+        ->and((int) DB::table('video_subtitles')->where('video_id', 'bbbbbbbbbbb')->value('created_by'))->toBe($khac->id);
+});
