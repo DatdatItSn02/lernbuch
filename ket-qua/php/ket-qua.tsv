@@ -526,10 +526,10 @@ dat	pest	-	tests/Feature/BaoLoiTest.php	bài ngữ pháp trả thêm id để ap
 dat	pest	-	tests/Feature/BaoMatTest.php	lỗi máy chủ chỉ hiện trang lỗi chung, không lộ nội dung lỗi hay đường dẫn
 dat	pest	-	tests/Feature/BaoMatTest.php	đúng email và mật khẩu thì đăng nhập được trang quản trị
 dat	pest	-	tests/Feature/BaoMatTest.php	nhập sai mật khẩu 5 lần thì bị chặn tạm thời, kể cả lần sau đúng mật khẩu
-hong	pest	-	tests/Feature/BoTheApiTest.php	tạo, sửa, xoá bộ; tên rỗng, tên quá 80 ký tự → 422; danh sách đúng số thẻ, đến hạn, chưa học, mới sửa trước; ?the= có has
+dat	pest	-	tests/Feature/BoTheApiTest.php	tạo, sửa, xoá bộ; tên rỗng, tên quá 80 ký tự → 422; danh sách đúng số thẻ, đến hạn, chưa học, mới sửa trước; ?the= có has
 dat	pest	-	tests/Feature/BoTheApiTest.php	người A không đọc, không sửa, không xoá, không thêm bớt thẻ được ở bộ và thẻ tự viết của người B (404)
 dat	pest	-	tests/Feature/BoTheApiTest.php	số bộ theo gói: gói cho 1 bộ thì bộ thứ hai 422 bo_du_so, bộ đã có vẫn dùng được; không giới hạn thì tới 50; khách chỉ đọc danh sách rỗng
-hong	pest	-	tests/Feature/BoTheApiTest.php	thêm thẻ: thẻ nháp, thẻ riêng của người khác, mã không có bị bỏ qua; không nhân đôi; quá 500 → 422 không thêm thẻ nào; quá 100 mã một lần → 422; bỏ thẻ không có → 404; card_count khớp
+dat	pest	-	tests/Feature/BoTheApiTest.php	thêm thẻ: thẻ nháp, thẻ riêng của người khác, mã không có bị bỏ qua; không nhân đôi; quá 500 → 422 không thêm thẻ nào; quá 100 mã một lần → 422; bỏ thẻ không có → 404; card_count khớp
 dat	pest	-	tests/Feature/BoTheApiTest.php	trang một bộ: thẻ theo thứ tự thêm, phân trang 20, tiến độ; thẻ hệ thống bị gỡ xuất bản tự biến khỏi bộ
 dat	pest	-	tests/Feature/BoThePhienTest.php	phiên của bộ: ôn và từ mới chỉ trong bộ, từ mới theo thứ tự thêm; chủ đề đang học không đổi; topic là bộ; con-lai đúng
 dat	pest	-	tests/Feature/BoThePhienTest.php	thẻ tạm ngưng không vào; Quiz có đáp án nhiễu cho thẻ tự viết; Đặt câu chỉ lấy thẻ có câu ví dụ
@@ -1147,7 +1147,7 @@ dat	pest	-	tests/Feature/TheMoRongTest.php	ba dạng chính: nối bằng card_i
 dat	pest	-	tests/Feature/TheMoRongTest.php	không có ba dạng: loại từ khác trùng tên, động từ nháp hay đã xoá, thiếu Perfekt; thiếu er hay Präteritum thì null
 dat	pest	-	tests/Feature/TheMoRongTest.php	sắc thái: Trang trọng, Thân mật (không kể hoa thường, khoảng trắng) ra mã; chữ lạ, extra hỏng hay là danh sách thì không có
 dat	pest	-	tests/Feature/TheMoRongTest.php	mức thuộc: chỉ thẻ đã học và không tạm ngưng; tiến độ của người khác không lộ sang
-hong	pest	-	tests/Feature/TheRiengTest.php	viết thẻ: đủ ba bảng, đúng card_key, giống, search_text; ký tự điều khiển bị bỏ; chủ thẻ tra từ thấy, người khác không
+dat	pest	-	tests/Feature/TheRiengTest.php	viết thẻ: đủ ba bảng, đúng card_key, giống, search_text; ký tự điều khiển bị bỏ; chủ thẻ tra từ thấy, người khác không
 dat	pest	-	tests/Feature/TheRiengTest.php	ô sai: mặt trước không có chữ cái, thiếu nghĩa, quá dài, mạo từ lạ, chỉ có ký tự điều khiển → 422; quá 1.000 thẻ → the_rieng_du_so
 dat	pest	-	tests/Feature/TheRiengTest.php	sửa thẻ: chỉ ô gửi đổi, search_text tính lại, nghĩa theo tiếng của người sửa, câu ví dụ thay được
 dat	pest	-	tests/Feature/TheRiengTest.php	bỏ khỏi bộ cuối thì thẻ bị xoá, còn ở bộ khác thì giữ; xoá bộ xoá thẻ chỉ nằm trong bộ đó; tiến độ và lịch sử học còn nguyên
