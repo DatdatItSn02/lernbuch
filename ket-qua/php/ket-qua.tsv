@@ -486,7 +486,7 @@ dat	pest	-	tests/Feature/BanDichApiTest.php	bài ngữ pháp tiếng Anh: khối
 dat	pest	-	tests/Feature/BanDichApiTest.php	?goc=1 trả nguyên bản gốc; sửa chuỗi gốc thì về tiếng Việt kèm cờ vi
 dat	pest	-	tests/Feature/BanDichApiTest.php	phiên tiếng Anh: giải thích được dịch, cờ mt và vi; đề chỉ dịch phần trong ngoặc; đáp án, lựa chọn không đổi; chấm như cũ
 dat	pest	-	tests/Feature/BanDichApiTest.php	tên bộ tiếng Anh: title_en trước, rồi bản dịch, rồi tiếng Việt; thẻ: ghi chú, mẹo được dịch kèm cờ
-hong	pest	-	tests/Feature/BanDichFilamentTest.php	mọi khoá dịch của Filament có tiếng Việt (của gói hoặc lang/vendor), trang quản trị không hiện mã khoá
+dat	pest	-	tests/Feature/BanDichFilamentTest.php	mọi khoá dịch của Filament có tiếng Việt (của gói hoặc lang/vendor), trang quản trị không hiện mã khoá
 dat	pest	-	tests/Feature/BanDichFilamentTest.php	khoá không có thì cách kiểm báo thiếu (không lẫn với khoá có thật)
 dat	pest	-	tests/Feature/BanDichFilamentTest.php	trang quản trị không còn mã khoá dịch nào trong HTML
 dat	pest	-	tests/Feature/BanDichMayChuTest.php	lang/en có đủ năm file, cùng khoá và cùng tham số với lang/vi with data set "('api')"
