@@ -1,15 +1,15 @@
 # Lộ trình G5: Bốn kỹ năng và lộ trình học (bản rút gọn trong repo)
 
-Viết 04/12/2026 theo ý người dùng "làm G5 trước G4". **Đang chờ người dùng chốt** thứ tự và 9 quyết định. Bản đầy đủ cho người dùng đọc: tài liệu "Kế hoạch G5: Bốn kỹ năng và lộ trình học" (https://claude.ai/artifact/FVms9Dp7gVBV5qRGAAfiUV). File này để biết việc nào thuộc tuần nào; Opus chỉ cần file việc của tuần đang làm. **Chưa tuần nào của G5 có file việc**: Fable soạn từng tuần khi tới lượt.
+Viết 04/12/2026 theo ý người dùng "làm G5 trước G4". Cùng ngày người dùng dời tuần 10, 11 sang G6 và cho soạn tuần 1; 8 quyết định còn lại vẫn chờ (cuối file). Bản đầy đủ cho người dùng đọc: tài liệu "Kế hoạch G5: Bốn kỹ năng và lộ trình học" (https://claude.ai/artifact/FVms9Dp7gVBV5qRGAAfiUV). File này để biết việc nào thuộc tuần nào; Opus chỉ cần file việc của tuần đang làm. Fable soạn file việc từng tuần khi tới lượt; hiện có tuần 1.
 
-Thứ tự mới nếu được chốt: G3 (cổng beta) → G5 → G4 → việc để sau. G5 bắt đầu sau khi cổng beta đạt và beta đã mở. Suốt G5 công tắc "mở đủ chức năng" (`plans.open_access`) vẫn bật.
+Thứ tự mới: G3 (cổng beta) → G5 → G4 → G6. G5 bắt đầu sau khi cổng beta đạt và beta đã mở. Suốt G5 công tắc "mở đủ chức năng" (`plans.open_access`) vẫn bật.
 
 Ba điều kiện để làm trước G4: (1) kéo nền AI của G4 tuần 4 lên việc lẻ 0; (2) việc cần thanh toán ở lại sau G4; (3) mỗi chức năng mới có sẵn một quyền lợi (`entitlements`, đọc qua `QuyenLoi::so`) để G4 chỉ đặt số, không sửa code G5.
 
 | Tuần | Việc | Tình trạng | File việc |
 | --- | --- | --- | --- |
 | việc lẻ 0 | Nền AI: chi phí từng lượt và từng tháng (`cost_micro_usd` đã có), trần chi phí tháng, model theo chức năng, quyền lợi cho từng chức năng G5, lời đồng ý AI bản mới (giọng nói, bài viết); workflow đo Gemini đọc 5 video YouTube tiếng Đức (lời thoại có mốc thời gian, độ đúng, thời gian chờ, chi phí) | chờ chốt | |
-| 1 | Bộ thẻ tự tạo (`decks`, `deck_cards`, `cards.owner_user_id` đã có; quyền lợi `custom_decks`): tạo, sửa, xoá, học bằng 7 chế độ và FSRS, offline, tải dữ liệu | | |
+| 1 | Bộ thẻ tự tạo và thẻ tự viết (`decks`, `deck_cards`, `cards.owner_user_id` đã có; quyền lợi `custom_decks`): tạo, sửa, xoá, học bằng 7 chế độ và FSRS, tải về máy, tải dữ liệu. Bộ đi đường của chủ đề bằng slug giả `bo-<id>` | **việc kế tiếp**, đã soạn 04/12 | `viec-g5-tuan-1.md` |
 | 2 | Trang công khai cho tìm kiếm: trang từ, trang bài ngữ pháp, sitemap, nhớ đệm trang; không lộ nội dung ngoài phần được chọn công khai | | |
 | 3 | Nghe 1: Đường dẫn của tôi, chép chính tả từ YouTube (trình phát nhúng, Gemini chuyển lời thoại theo câu, lưu theo mã video, lối tự dán lời thoại); CSP mở thêm đúng tên miền trình phát | | |
 | 4 | Nghe 2: AI rút từ và cụm từ lời thoại thành bộ thẻ riêng, nhãn "AI, chưa duyệt"; nguồn audio ngoài YouTube nếu gói Free chịu được | | |
@@ -18,9 +18,9 @@ Ba điều kiện để làm trước G4: (1) kéo nền AI của G4 tuần 4 l�
 | 7 | Nói: ghi âm theo đề, lời chép, điểm tổng và 4 điểm thành phần; phát âm và trôi chảy từ Azure, từ vựng và ngữ pháp do Gemini chấm trên lời chép; ghi âm chỉ ở máy người học | | |
 | 8 | Đề luyện theo dạng đề A1–B1 (quyền lợi `exam_prep`), bài tổng hợp nhiều kỹ năng, Hôm nay gợi ý kỹ năng yếu 7 ngày | | |
 | 9 | Lộ trình học: module, 5 nhánh, gắn nội dung, phần trăm hoàn thành, trình độ từng kỹ năng; chỉ hiện module đã duyệt và có nội dung | | |
-| 10 | Dịch ảnh; xếp hạng tuần (`leaderboard_weeks` đã có), ẩn tên được | | |
-| 11 | Thứ tiếng giao diện thứ ba; tiếng mẹ đẻ, biến thể tiếng Đức; nhãn vùng, IPA, tần suất | | |
 | việc lẻ | cổng G5: chi phí AI thật mỗi người mỗi tháng theo chức năng, đo lại tải, Lighthouse, ZAP, điều khoản và quyền riêng tư bản mới, tự kiểm G5, báo cáo G5 | | |
+
+G6 (sau G4), dời từ G5 ngày 04/12 theo ý người dùng: dịch ảnh; xếp hạng tuần (`leaderboard_weeks` đã có), ẩn tên được; thứ tiếng giao diện thứ ba; tiếng mẹ đẻ, biến thể tiếng Đức; nhãn vùng, IPA, tần suất.
 
 Để sau G4: lớp học cho trung tâm (6 bảng đã có), MoMo, ZaloPay, PayPal, app trên store, giới thiệu bạn bè, khoá ngôn ngữ khác. Sau G5 như đã chốt 29/11: Thư viện, Trung tâm thi, Cộng đồng.
 
@@ -32,4 +32,4 @@ Ba điều kiện để làm trước G4: (1) kéo nền AI của G4 tuần 4 l�
 - Bậc miễn phí: Google dùng nội dung để cải thiện sản phẩm; bậc trả tiền thì không, cần nạp trước ít nhất 5 USD. Gemini 3.1 Flash-Lite: 0,25 USD mỗi triệu token vào (chữ, ảnh, video), 0,50 USD âm thanh, 1,50 USD mỗi triệu token ra. Nguồn: https://ai.google.dev/gemini-api/docs/pricing, https://ai.google.dev/gemini-api/docs/billing
 - Azure chấm phát âm: điểm ngữ điệu chỉ có cho en-US; phần chấm nội dung đã gỡ khỏi SDK từ bản 1.46; file dài hơn 30 giây phải dùng chế độ liên tục (hiện `CaiDatPhatAm::GIAY_TOI_DA` là 30). Nguồn: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-pronunciation-assessment
 
-Quyết định chờ người dùng (đề xuất mặc định trong tài liệu G5): lúc chuyển Gemini sang bậc trả tiền; trần chi phí AI tháng; giới hạn chép chính tả; thứ tiếng thứ ba; Azure miễn phí hay trả tiền; ai duyệt khung 54 module; phần nào công khai cho tìm kiếm; lớp học sau G4 hay bản chưa bán trong G5; thứ tự các tuần.
+Quyết định chờ người dùng (đề xuất mặc định trong tài liệu G5): lúc chuyển Gemini sang bậc trả tiền; trần chi phí AI tháng; giới hạn chép chính tả; Azure miễn phí hay trả tiền; ai duyệt khung 54 module; phần nào công khai cho tìm kiếm; lớp học sau G4 hay bản chưa bán trong G5; thứ tự các tuần.
