@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 
 // Cài app (PWA): Chrome, Edge, Android báo "có thể cài" bằng sự kiện beforeinstallprompt; giữ sự kiện đó để nút Cài app gọi.
 // iPhone, iPad không có sự kiện này: chỉ cài được bằng Chia sẻ → Thêm vào MH chính của Safari.
@@ -25,6 +25,13 @@ if (typeof window !== 'undefined') {
 
 export type CachCai = 'da-cai' | 'nut' | 'ios' | 'menu';
 
+function nghe(f: () => void): () => void {
+    nguoiNghe.add(f);
+    return () => {
+        nguoiNghe.delete(f);
+    };
+}
+
 const dangMoNhuApp = () =>
     typeof window !== 'undefined' &&
     ((typeof window.matchMedia === 'function' && window.matchMedia('(display-mode: standalone)').matches) || (navigator as { standalone?: boolean }).standalone === true);
@@ -39,14 +46,8 @@ function cachCai(): CachCai {
 
 /** Cách cài app trên máy này, và hàm mở hộp cài của trình duyệt (chỉ khi cách là "nut"). */
 export function useCaiApp(): { cach: CachCai; cai: () => Promise<void> } {
-    const [cach, setCach] = useState<CachCai>(cachCai);
-    useEffect(() => {
-        const f = () => setCach(cachCai());
-        nguoiNghe.add(f);
-        return () => {
-            nguoiNghe.delete(f);
-        };
-    }, []);
+    // useSyncExternalStore đọc lại sau khi đăng ký nghe: sự kiện tới giữa lúc vẽ và lúc nghe vẫn không bị lỡ
+    const cach = useSyncExternalStore(nghe, cachCai, () => 'menu' as const);
     const cai = async () => {
         const e = suKien;
         if (!e) return;

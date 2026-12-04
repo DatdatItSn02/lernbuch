@@ -220,26 +220,26 @@ Dùng lại `caiDat.huy` cho nút huỷ. Thư (`lang/{vi,en}/thu.php`, khoá `lo
 
 ### Đợt 1: sổ lỗi (máy chủ)
 
-- [ ] 1.8: migration, `schema.sql`, model, `config/loi.php`, `SoLoi::ghiNgoaiLe`, nối vào `bootstrap/app.php`.
-- [ ] 1.9 phần máy chủ: `POST loi-may`, `SoLoi::ghiMayKhach`.
-- [ ] 1.10: `LoiResource`, lệnh `app:so-loi`, thư, lịch.
+- [x] 1.8: migration, `schema.sql`, model, `config/loi.php`, `SoLoi::ghiNgoaiLe`, nối vào `bootstrap/app.php`.
+- [x] 1.9 phần máy chủ: `POST loi-may`, `SoLoi::ghiMayKhach`.
+- [x] 1.10: `LoiResource`, lệnh `app:so-loi`, thư, lịch.
 
 ### Đợt 2: offline (máy chủ và thư viện)
 
-- [ ] 1.5 phần máy chủ: `GET bai-tap/tai/{slug}`.
-- [ ] 1.2: service worker. 1.4: `ghiSau.ts`. 1.5: `taiVe.ts`. 1.3: `tuTai`, `taiNhieu`.
+- [x] 1.5 phần máy chủ: `GET bai-tap/tai/{slug}`.
+- [x] 1.2: service worker. 1.4: `ghiSau.ts`. 1.5: `taiVe.ts`. 1.3: `tuTai`, `taiNhieu`.
 
 ### Đợt 3: màn hình
 
-- [ ] `Hoc.tsx` (tự tải), `ChuDeIndex.tsx` và `TaiVeMay` (tải cả mục), `NguPhap.tsx` và `TaiChuong`, `LamBai.tsx`.
-- [ ] Sáu chỗ ghi sau (1.4).
-- [ ] Cài đặt → Học khi mất mạng, `donMay` (1.7).
-- [ ] `baoLoiMay.ts`, `RanhGioiLoi`, hai trang quyền riêng tư (1.9).
+- [x] `Hoc.tsx` (tự tải), `ChuDeIndex.tsx` và `TaiVeMay` (tải cả mục), `NguPhap.tsx` và `TaiChuong`, `LamBai.tsx`.
+- [x] Sáu chỗ ghi sau (1.4).
+- [x] Cài đặt → Học khi mất mạng, `donMay` (1.7).
+- [x] `baoLoiMay.ts`, `RanhGioiLoi`, hai trang quyền riêng tư (1.9).
 
 ### Đợt 4: kiểm
 
-- [ ] Seeder: tài khoản 25 (`TAI_KHOAN_TUAN_9`, có đồng ý điều khoản, đã học vài thẻ ở một chủ đề). `tuan9.spec.ts` (mục 3 dòng 15).
-- [ ] Chạy hết test, Impeccable, CI, `nightly`; chạy `dien-tap` một lần với `app:so-loi --thu` (có migration); `huong-dan-lam-viec.md` bảng "Có thêm từ tuần 9"; ghi chú mục 5.
+- [x] Seeder: tài khoản 25 (`TAI_KHOAN_TUAN_9`, có đồng ý điều khoản, đã học vài thẻ ở một chủ đề). `tuan9.spec.ts` (mục 3 dòng 15).
+- [x] Chạy hết test, Impeccable, CI, `nightly`; chạy `dien-tap` một lần với `app:so-loi --thu` (có migration); `huong-dan-lam-viec.md` bảng "Có thêm từ tuần 9"; ghi chú mục 5.
 
 ## 3. Tự kiểm tuần 9 và file test
 
@@ -272,3 +272,15 @@ Dùng lại `caiDat.huy` cho nút huỷ. Thư (`lang/{vi,en}/thu.php`, khoá `lo
 ## 5. Ghi chú
 
 (Opus ghi ở đây những chỗ làm khác file này và lý do.)
+
+- **Bảng `error_events`:** cột tên `build` (không phải `release`, từ khoá của MySQL); thêm chỉ mục `ix_error_resolved_by` vì quy ước bắt mọi cột `*_by` có chỉ mục đứng đầu.
+- **Quyền `settings.manage`:** chỉ `super_admin` có (qua `Gate::before`), vai trò `admin` không có. Test Sổ lỗi và thư dùng `nhanVien('super_admin')`; "thiếu quyền" kiểm cả `admin` và `content_editor`.
+- **Công tắc tự tải** không nằm trong `Settings` mà là khoá riêng `lernbuch.tu-tai-chu-de` (`tuTaiChuDe`, `datTuTaiChuDe`, `useTuTaiChuDe` trong `store.tsx`): `Settings` đồng bộ theo tài khoản, lần tải `/toi` sẽ đè giá trị của máy. `tuTai(cards, { bat, khach })` nhận công tắc và cờ khách từ `Hoc.tsx`.
+- **`taiNhieu`:** mất mạng hoặc 5xx thì dừng; 4xx (chủ đề không còn) thì bỏ chủ đề đó, tải tiếp, báo lỗi ở cuối. Tải cả mục có đủ chủ đề thì nút thành "Tải lại bản mới" (tải lại cả mục). Nút có ở trang Chủ đề và Giao tiếp (cùng `ChuDeIndex`), không có ở Cấp độ (cây đã lọc).
+- **`TaiChuong`** nằm trong khối mở ra của từng chương (đầu danh sách bài).
+- **Tạm ngưng trong phiên học, máy chủ lỗi:** báo `theTu.luuLoi` ("Chưa lưu được."); bỏ khoá `hoc.canMangTamNgung` vì mất mạng giờ ghi sau. Test cũ ở `Tuan5.test.tsx` đổi theo.
+- **Sửa lỗi ở `ghiSau.ts`:** hàng rỗng thì lượt gửi chạy xong đồng bộ, `finally` xoá dấu "đang gửi" trước khi gán, dấu kẹt và mọi lần gửi sau không chạy. Gán trước, xoá sau; có test.
+- **Lỗi tải chunk:** tự tải lại nếu chưa tải lại trong 10 phút (dấu là thời điểm trong `sessionStorage`), để lần deploy sau trong cùng tab vẫn tự tải lại được.
+- **Cài đặt:** thêm `xoaHetTai()` ở `offline.ts` (xoá chủ đề, kho audio, chương) cho nút Xoá tất cả; Làm mới tải lại chủ đề rồi chương, lần lượt.
+- **Sửa lỗi có sẵn ở `lib/caiApp.ts`:** `useCaiApp` đăng ký nghe trong `useEffect`, nên sự kiện `beforeinstallprompt` tới giữa lúc vẽ và lúc nghe thì nút Cài không hiện (lộ ra khi CI bận: test cài app ở `CaiDat.test.tsx` hết giờ). Đổi sang `useSyncExternalStore`.
+- **Tài khoản 25:** hai thẻ "das Brot", "das Mehl" mức 1 đến hạn (ghi ở `NoiDungThuSeeder::tienDoMau`, cùng chỗ với tài khoản 21); mỗi lần chạy seeder xoá dữ liệu học, sổ tay, kết quả bài tập, bài đã đọc của 25.

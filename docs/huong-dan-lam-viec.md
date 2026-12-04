@@ -262,6 +262,20 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Đo việc học | `DoViecHoc` (`tinh`, `nho`), `TrangDoViecHoc` (`users.view`), lệnh `app:do-viec-hoc --json` | Tính bằng PHP; loại email `@lernbuch.invalid`, `@lernbuch.test`, `@example.test` |
 | App | `lib/taiKhoanDuLieu.ts`, `DuLieuPhan` ở `CaiDat.tsx`, `DaiDieuKhoan` ở `HomNay.tsx`; `has_password`, `google`, `legal` trong `Toi` | Test: `Tuan8.test.tsx`, `tests/e2e/tuan8.spec.ts` (tài khoản 23, 24); hàm `dienDuLieuHoc` ở `tests/Pest.php` |
 
+**Có thêm từ tuần 9 của G3** (học khi mất mạng đầy đủ, Sổ lỗi thay Sentry)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Sổ lỗi máy chủ | `App\Support\Loi\SoLoi` (`ghiNgoaiLe`, `ghiMayKhach`, `quenChoTest`), bảng `error_events`, `config/loi.php` (`SO_LOI`), nối ở `bootstrap/app.php` (`report`) | Không bao giờ ném; trần mỗi phút; che email; ngăn xếp không có đối số. `phpunit.xml` tắt (`SO_LOI=false`), test tự bật |
+| Sổ lỗi app | `POST loi-may` (`LoiMayController`), `lib/baoLoiMay.ts` (`baoLoiMay`, `batDauBaoLoiMay`), `components/RanhGioiLoi.tsx` (trong `ShellLayout` của `App.tsx`, key theo đường dẫn, và ngoài cùng ở `main.tsx`) | Bỏ `LoiApi`, lỗi mạng, lỗi tiện ích, lúc mất mạng; 5 lỗi mỗi lần tải trang. Lỗi tải chunk: tự tải lại một lần (`sessionStorage`) |
+| Trang Sổ lỗi, thư | `LoiResource` (`/admin/so-loi`, `settings.manage`: chỉ super_admin, admin không có), lệnh `app:so-loi {--thu}` (07:13), `LoiMoi` | Test dùng `nhanVien('super_admin')` |
+| Bộ bài tải về | `BaiTap::taiBo`, `GET bai-tap/tai/{slug}` (tối đa 500 câu) | Cùng dạng câu như `phien` (`dungCau`) |
+| Kho tải của service worker | `KHO_TAI` (`lernbuch-tai-v1`) trong `resources/sw/sw.js` và `lib/taiVe.ts` | `apiMangTruoc` thử `KHO_API` rồi `KHO_TAI`; 401 xoá cả hai |
+| Chương ngữ pháp | `lib/taiVe.ts` (`taiChuong`, `cacChuongTai`, `xoaChuongTai`, `phienBoDaTai`), mục lục `lernbuch.tai.chuong`, `components/TaiChuong.tsx` ở `NguPhap.tsx`; `LamBai.tsx` (`useBanTai`) | Chỉ lượt `set` dùng bản tải |
+| Ghi sau | `lib/ghiSau.ts` (`suaHoacCho`, `guiGhiSau`, `useGhiSau`), hàng `lernbuch.ghi-sau` | Trả `'cho'` khi mất mạng: giữ trạng thái vừa bấm |
+| Tự tải, tải nhiều | `offline.ts` (`tuTai`, `taiNhieu`, `xoaHetTai`, `donMay`), công tắc `useTuTaiChuDe` ở `state/store.tsx` (`lernbuch.tu-tai-chu-de`, không đồng bộ tài khoản), `TaiVeMay slugs` ở cây chủ đề | |
+| Cài đặt | `HocNgoaiTuyen` ở `CaiDat.tsx` | Test: `Tuan9.test.tsx`, `tests/e2e/tuan9.spec.ts` (tài khoản 25) |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**
@@ -349,6 +363,9 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - Đổi tên một test Pest có trong danh sách của công cụ tự kiểm (`tools/tu-kiem/tu_kiem_g1.py`, `tu_kiem_g2.py`) thì sửa tên ở đó luôn, không thì bước "Test công cụ tự kiểm" của CI hỏng.
 - Đọc từ (`nghe()` trong `amThanh.ts`, từ G3 tuần 2): giọng trình duyệt trước, file Piper sau; `interrupted` (bấm nghe lại) không rơi xuống file. Không có giọng trình duyệt, hoặc mất mạng với giọng qua mạng (`localService: false`), thì phát file ngay. `fakeSpeech()` nhận `localService` cho từng giọng.
 
+- Hàm async có dấu "đang chạy" (`let dangGui: Promise | null`): đừng xoá dấu trong `finally` của chính hàm đó. Khi không có `await` nào, hàm chạy xong đồng bộ, `finally` chạy trước phép gán, dấu kẹt mãi. Gán trước rồi xoá bằng `lan.then(xoa, xoa)` (mẫu ở `ghiSau.ts`).
+- Kho trạng thái ngoài React (biến của module có danh sách người nghe): đọc bằng `useSyncExternalStore`, đừng `useState` + đăng ký trong `useEffect` (lỡ thay đổi tới giữa lúc vẽ và lúc nghe). Test hỏng kiểu này chỉ lộ khi máy bận: thử `taskset -c 0,1 npx vitest run`.
+- Thay chuỗi bằng Python `str.replace` khi chuỗi có ở nhiều chỗ (hai màn làm bài trong `LamBai.tsx`): kiểm `count == 1` trước khi thay.
 **CI và máy người dùng**
 
 - `latest-ci-*.txt` trên nhánh `ci-results` là của lần chạy mới nhất, có thể là commit khác. `xem_ci.py` đã so mã commit.
