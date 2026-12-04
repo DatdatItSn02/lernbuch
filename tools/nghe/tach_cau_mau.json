@@ -1,0 +1,410 @@
+[
+ {
+  "ten": "cau het giua manh, phu de cuon chong nhau",
+  "ngon_ngu": "de",
+  "manh": [
+   {
+    "start_ms": 0,
+    "end_ms": 4000,
+    "text": "Guten Morgen und herzlich"
+   },
+   {
+    "start_ms": 2000,
+    "end_ms": 6000,
+    "text": "willkommen. Heute sprechen wir über"
+   },
+   {
+    "start_ms": 4000,
+    "end_ms": 8000,
+    "text": "das Wetter in Deutschland."
+   },
+   {
+    "start_ms": 6500,
+    "end_ms": 9500,
+    "text": "Es regnet oft im Herbst."
+   }
+  ],
+  "cau": [
+   {
+    "start_ms": 0,
+    "end_ms": 2666,
+    "text": "Guten Morgen und herzlich willkommen."
+   },
+   {
+    "start_ms": 2666,
+    "end_ms": 6500,
+    "text": "Heute sprechen wir über das Wetter in Deutschland."
+   },
+   {
+    "start_ms": 6500,
+    "end_ms": 10100,
+    "text": "Es regnet oft im Herbst."
+   }
+  ]
+ },
+ {
+  "ten": "viet tat va so thu tu tieng Duc khong ngat cau",
+  "ngon_ngu": "de",
+  "manh": [
+   {
+    "start_ms": 0,
+    "end_ms": 5000,
+    "text": "Wir treffen uns am 3. Mai, z. B. im Park"
+   },
+   {
+    "start_ms": 5000,
+    "end_ms": 9000,
+    "text": "oder im Café usw. und danach"
+   },
+   {
+    "start_ms": 9000,
+    "end_ms": 12000,
+    "text": "gehen wir essen. Dr. Meier kommt auch."
+   }
+  ],
+  "cau": [
+   {
+    "start_ms": 0,
+    "end_ms": 10307,
+    "text": "Wir treffen uns am 3. Mai, z. B. im Park oder im Café usw. und danach gehen wir essen."
+   },
+   {
+    "start_ms": 10307,
+    "end_ms": 12600,
+    "text": "Dr. Meier kommt auch."
+   }
+  ]
+ },
+ {
+  "ten": "so co dau cham trong tieng Anh la het cau",
+  "ngon_ngu": "en",
+  "manh": [
+   {
+    "start_ms": 0,
+    "end_ms": 4000,
+    "text": "I bought apples and I have 3. Then"
+   },
+   {
+    "start_ms": 4000,
+    "end_ms": 7000,
+    "text": "I went home with Mr. Brown."
+   }
+  ],
+  "cau": [
+   {
+    "start_ms": 0,
+    "end_ms": 3428,
+    "text": "I bought apples and I have 3."
+   },
+   {
+    "start_ms": 3428,
+    "end_ms": 7600,
+    "text": "Then I went home with Mr. Brown."
+   }
+  ]
+ },
+ {
+  "ten": "doi nguoi noi bang >> va gach dau dong",
+  "ngon_ngu": "de",
+  "manh": [
+   {
+    "start_ms": 0,
+    "end_ms": 3000,
+    "text": ">> Hast du Zeit"
+   },
+   {
+    "start_ms": 3000,
+    "end_ms": 6000,
+    "text": ">> Nein, leider nicht. Ich muss arbeiten."
+   },
+   {
+    "start_ms": 6000,
+    "end_ms": 10000,
+    "text": "- Schade, dann vielleicht morgen. - Ja, morgen passt gut."
+   }
+  ],
+  "cau": [
+   {
+    "start_ms": 0,
+    "end_ms": 3000,
+    "text": "Hast du Zeit"
+   },
+   {
+    "start_ms": 3000,
+    "end_ms": 4538,
+    "text": "Nein, leider nicht."
+   },
+   {
+    "start_ms": 4538,
+    "end_ms": 6000,
+    "text": "Ich muss arbeiten."
+   },
+   {
+    "start_ms": 6000,
+    "end_ms": 8370,
+    "text": "Schade, dann vielleicht morgen."
+   },
+   {
+    "start_ms": 8370,
+    "end_ms": 10600,
+    "text": "Ja, morgen passt gut."
+   }
+  ]
+ },
+ {
+  "ten": "manh ngan gop vao cau ben canh",
+  "ngon_ngu": "de",
+  "manh": [
+   {
+    "start_ms": 0,
+    "end_ms": 3000,
+    "text": "Das ist ziemlich teuer,"
+   },
+   {
+    "start_ms": 3000,
+    "end_ms": 3600,
+    "text": ">> oder?"
+   },
+   {
+    "start_ms": 3600,
+    "end_ms": 4200,
+    "text": ">> Ja."
+   },
+   {
+    "start_ms": 4200,
+    "end_ms": 8000,
+    "text": "Das finde ich auch. Oh,"
+   },
+   {
+    "start_ms": 8000,
+    "end_ms": 11000,
+    "text": ">> was machen wir jetzt?"
+   }
+  ],
+  "cau": [
+   {
+    "start_ms": 0,
+    "end_ms": 3600,
+    "text": "Das ist ziemlich teuer, oder?"
+   },
+   {
+    "start_ms": 3600,
+    "end_ms": 7366,
+    "text": "Ja. Das finde ich auch."
+   },
+   {
+    "start_ms": 7366,
+    "end_ms": 11600,
+    "text": "Oh, was machen wir jetzt?"
+   }
+  ]
+ },
+ {
+  "ten": "khong co dau cau: ngat theo khoang lang va do dai",
+  "ngon_ngu": "de",
+  "manh": [
+   {
+    "start_ms": 0,
+    "end_ms": 3000,
+    "text": "heute gehen wir zusammen in die stadt"
+   },
+   {
+    "start_ms": 3000,
+    "end_ms": 6000,
+    "text": "und kaufen brot milch und käse"
+   },
+   {
+    "start_ms": 9000,
+    "end_ms": 12000,
+    "text": "danach fahren wir mit dem bus nach hause"
+   },
+   {
+    "start_ms": 12000,
+    "end_ms": 15000,
+    "text": "weil es schon sehr spät ist und"
+   },
+   {
+    "start_ms": 15000,
+    "end_ms": 18000,
+    "text": "wir morgen früh aufstehen müssen aber"
+   },
+   {
+    "start_ms": 18000,
+    "end_ms": 21000,
+    "text": "vorher trinken wir noch einen kaffee"
+   }
+  ],
+  "cau": [
+   {
+    "start_ms": 0,
+    "end_ms": 6600,
+    "text": "heute gehen wir zusammen in die stadt und kaufen brot milch und käse"
+   },
+   {
+    "start_ms": 9000,
+    "end_ms": 14625,
+    "text": "danach fahren wir mit dem bus nach hause weil es schon sehr spät ist"
+   },
+   {
+    "start_ms": 14625,
+    "end_ms": 21600,
+    "text": "und wir morgen früh aufstehen müssen aber vorher trinken wir noch einen kaffee"
+   }
+  ]
+ },
+ {
+  "ten": "chi co moc dau (YouTube dan tay), manh cuoi khong co moc cuoi",
+  "ngon_ngu": "de",
+  "manh": [
+   {
+    "start_ms": 1000,
+    "end_ms": null,
+    "text": "Ich wohne in"
+   },
+   {
+    "start_ms": 3000,
+    "end_ms": null,
+    "text": "Berlin. Meine Schwester wohnt"
+   },
+   {
+    "start_ms": 5000,
+    "end_ms": null,
+    "text": "in Hamburg."
+   }
+  ],
+  "cau": [
+   {
+    "start_ms": 1000,
+    "end_ms": 3533,
+    "text": "Ich wohne in Berlin."
+   },
+   {
+    "start_ms": 3533,
+    "end_ms": 8000,
+    "text": "Meine Schwester wohnt in Hamburg."
+   }
+  ]
+ },
+ {
+  "ten": "cau qua dai tach o dau phay",
+  "ngon_ngu": "de",
+  "manh": [
+   {
+    "start_ms": 0,
+    "end_ms": 9000,
+    "text": "Am Wochenende fahren wir mit der ganzen Familie an die Nordsee, weil das Wetter dort im Sommer meistens schön ist,"
+   },
+   {
+    "start_ms": 9000,
+    "end_ms": 18000,
+    "text": "und wir bleiben eine ganze Woche in einem kleinen Hotel direkt am Strand, wo man jeden Morgen frische Brötchen kaufen kann."
+   }
+  ],
+  "cau": [
+   {
+    "start_ms": 0,
+    "end_ms": 9000,
+    "text": "Am Wochenende fahren wir mit der ganzen Familie an die Nordsee, weil das Wetter dort im Sommer meistens schön ist,"
+   },
+   {
+    "start_ms": 9000,
+    "end_ms": 18600,
+    "text": "und wir bleiben eine ganze Woche in einem kleinen Hotel direkt am Strand, wo man jeden Morgen frische Brötchen kaufen kann."
+   }
+  ]
+ },
+ {
+  "ten": "chu thich [Musik], the <i>, manh rong va chi co >> bi bo",
+  "ngon_ngu": "de",
+  "manh": [
+   {
+    "start_ms": 0,
+    "end_ms": 2000,
+    "text": "[Musik]"
+   },
+   {
+    "start_ms": 2000,
+    "end_ms": 2500,
+    "text": ">>"
+   },
+   {
+    "start_ms": 2500,
+    "end_ms": 5000,
+    "text": "<i>Hallo</i> zusammen !"
+   },
+   {
+    "start_ms": 5000,
+    "end_ms": 7000,
+    "text": "♪♪"
+   },
+   {
+    "start_ms": 7000,
+    "end_ms": 9000,
+    "text": "   "
+   }
+  ],
+  "cau": [
+   {
+    "start_ms": 2500,
+    "end_ms": 5600,
+    "text": "Hallo zusammen!"
+   }
+  ]
+ },
+ {
+  "ten": "moc lui hoac trung nhau khong lam hong thu tu",
+  "ngon_ngu": "de",
+  "manh": [
+   {
+    "start_ms": 5000,
+    "end_ms": 8000,
+    "text": "Erster Satz hier."
+   },
+   {
+    "start_ms": 4000,
+    "end_ms": 7000,
+    "text": "Zweiter Satz hier."
+   },
+   {
+    "start_ms": 4000,
+    "end_ms": 4000,
+    "text": "Dritter Satz hier."
+   }
+  ],
+  "cau": [
+   {
+    "start_ms": 5000,
+    "end_ms": 5000,
+    "text": "Erster Satz hier."
+   },
+   {
+    "start_ms": 5000,
+    "end_ms": 5601,
+    "text": "Zweiter Satz hier. Dritter Satz hier."
+   }
+  ]
+ },
+ {
+  "ten": "khong co gi de tach",
+  "ngon_ngu": "de",
+  "manh": [],
+  "cau": []
+ },
+ {
+  "ten": "chi co chu thich",
+  "ngon_ngu": "de",
+  "manh": [
+   {
+    "start_ms": 0,
+    "end_ms": 3000,
+    "text": "[Applaus]"
+   },
+   {
+    "start_ms": 3000,
+    "end_ms": 5000,
+    "text": ">> "
+   }
+  ],
+  "cau": []
+ }
+]
