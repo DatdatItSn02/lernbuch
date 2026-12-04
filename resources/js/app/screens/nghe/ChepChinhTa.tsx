@@ -238,7 +238,7 @@ function LamBai({ bai, sauKhiSua }: { bai: BaiNgheChiTiet; sauKhiSua: (b: BaiNgh
                         cau && (
                             <div className="flex flex-col gap-3">
                                 <p className="text-label font-semibold text-ink-2 tabular-nums">{t('nghe.cauThu', { n: so(viTri + 1), tong: so(luot.cau.length) })}</p>
-                                <div aria-hidden="true" className="h-1.5 overflow-hidden rounded-full bg-sunken">
+                                <div aria-hidden="true" className="h-2 overflow-hidden rounded-sm bg-sunken">
                                     <div className="h-full bg-tim" style={{ width: `${(100 * viTri) / luot.cau.length}%` }} />
                                 </div>
                                 {bai.timed && cau.start_ms !== null && (
