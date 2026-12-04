@@ -1,0 +1,5 @@
+workflow: ci  job: web  status: cancelled
+commit: 9d23c9caf306814f0420e479e73a3171479b8429  ref: work/g5-tuan2  run: 47355602556
+
+
+----- cuối log -----
