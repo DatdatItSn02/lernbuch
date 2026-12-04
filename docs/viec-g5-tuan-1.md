@@ -228,7 +228,7 @@ App (`i18n/vi.ts`, `en.ts`), nhóm `boThe` trừ hai dòng cuối:
 ### Đợt 3: kiểm
 
 - [x] Seeder: tài khoản 26 (`TAI_KHOAN_G5_TUAN_1 = [26]`, `SO_TAI_KHOAN_HOC = 26`; mỗi lần chạy xoá bộ, thẻ tự viết và dữ liệu học của 26). `g5-tuan1.spec.ts` (mục 3 dòng 13).
-- [ ] Lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính trên hai trang mới và trang thẻ, hai cỡ màn hình; `nightly`. Không cần `dien-tap` (không migration, không lệnh dữ liệu).
+- [x] Lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính trên hai trang mới và trang thẻ, hai cỡ màn hình; `nightly`. Không cần `dien-tap` (không migration, không lệnh dữ liệu).
 - [x] `huong-dan-lam-viec.md` (bảng "Có thêm từ G5 tuần 1", bẫy slug `bo-<số>`), `lo-trinh-g5.md`, ghi chú mục 5.
 
 ## 3. Tự kiểm tuần 1 và file test
@@ -269,3 +269,5 @@ App (`i18n/vi.ts`, `en.ts`), nhóm `boThe` trừ hai dòng cuối:
 - Sửa lỗi có sẵn: `throttle:N,M` không tiền tố dùng chung bộ đếm theo người dùng, nên ghi bộ thẻ ăn mất 3 lần tải dữ liệu/giờ. Mọi route throttle ở `api.php` có tiền tố riêng; test ở `XuatDuLieuTest`.
 - `XoaTaiKhoan::xoaBoVaTheRieng` tách ra để seeder đặt lại tài khoản 26 dùng chung.
 - e2e `ai.spec.ts`, `noi-dung.spec.ts`: cuộn lên đầu trước axe (trang thẻ dài thêm nút Thêm vào bộ, axe báo `target-size` giả dưới thanh trên).
+- Trường hợp thẻ `own` ở trang thẻ (mục 11) nằm trong `ThemVaoBo.test.tsx` (cùng dựng trang thẻ có tài khoản), không ở `TheTu.test.tsx`.
+- Kết quả: php, web đạt trên 28e7f4e (`[anh]`); nightly đạt cả 5 database; Impeccable 0 lỗi chính (81 lưu ý) trên 2 trang bộ thẻ, trang thẻ (`ai-ket-qua`, `phat-am-the`, `tuan5-the-da-lat`), Sổ tay, hai cỡ màn hình.
