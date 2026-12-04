@@ -1,0 +1,61 @@
+workflow: cong-beta  job: cong-beta-khoi-phuc  status: failure
+commit: e96915d3e03123f97467ae0c62fd8b633ac6fd57  ref: main  run: 47261792754
+
+✔ Sao lưu 10 giây, tải về 9 giây, cỡ file 4460 KB; đã xoá trên máy chủ
+✔ Nạp vào MariaDB trống: 17 giây
+✔ migrate:status: không còn migration chờ
+✔ Số dòng khớp ở cả 96 bảng
+✔ Bản khôi phục chạy: /up trả 200 (dựng app 8 giây)
+✘ /api/v1/chu-de?bo=vocab: web thật file:///home/runner/work/lernbuch/lernbuch/tools/cong-beta/web.mjs:40, bản khôi phục ? (file:///home/runner/work/lernbuch/lernbuch/tools/cong-beta/web.mjs:40
+KẾT QUẢ khôi phục: chưa đạt · tổng 46 giây từ lúc bắt đầu sao lưu tới lúc bản khôi phục chạy; dữ liệu mất tối đa 24 giờ (sao lưu hằng ngày)
+
+----- cuối log -----
+Web thật đang chạy bản 20261204031854-e96915d (commit e96915d)
+✔ Sao lưu 10 giây, tải về 9 giây, cỡ file 4460 KB; đã xoá trên máy chủ
+Unable to find image 'mariadb:11.4' locally
+11.4: Pulling from library/mariadb
+1230cefc38d5: Pulling fs layer
+253bd8dbc51a: Pulling fs layer
+812e508605eb: Pulling fs layer
+b3685b60d6a5: Pulling fs layer
+245c91b0e5fd: Pulling fs layer
+32d6d8bf1ab8: Pulling fs layer
+808be4f3a338: Pulling fs layer
+125a8e341b36: Pulling fs layer
+1230cefc38d5: Download complete
+808be4f3a338: Download complete
+125a8e341b36: Download complete
+253bd8dbc51a: Download complete
+32d6d8bf1ab8: Download complete
+26b41c9c10bf: Download complete
+b3685b60d6a5: Download complete
+de2cc8d5e338: Download complete
+245c91b0e5fd: Download complete
+812e508605eb: Download complete
+808be4f3a338: Pull complete
+245c91b0e5fd: Pull complete
+b3685b60d6a5: Pull complete
+125a8e341b36: Pull complete
+32d6d8bf1ab8: Pull complete
+1230cefc38d5: Pull complete
+253bd8dbc51a: Pull complete
+812e508605eb: Pull complete
+Digest: sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476
+Status: Downloaded newer image for mariadb:11.4
+✔ Nạp vào MariaDB trống: 17 giây
+✔ migrate:status: không còn migration chờ
+✔ Số dòng khớp ở cả 96 bảng
+✔ Bản khôi phục chạy: /up trả 200 (dựng app 8 giây)
+✘ /api/v1/chu-de?bo=vocab: web thật file:///home/runner/work/lernbuch/lernbuch/tools/cong-beta/web.mjs:40, bản khôi phục ? (file:///home/runner/work/lernbuch/lernbuch/tools/cong-beta/web.mjs:40
+    if (r.status !== 200) throw new Error(`/app trả ${r.status}: web không ở chế độ xem thử, không đo được bằng khách`);
+                                ^
+
+Error: /app trả 500: web không ở chế độ xem thử, không đo được bằng khách
+    at moPhien (file:///home/runner/work/lernbuch/lernbuch/tools/cong-beta/web.mjs:40:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Module.demChuDe (file:///home/runner/work/lernbuch/lernbuch/tools/cong-beta/web.mjs:101:17)
+    at async [eval]:1:102
+
+Node.js v22.23.5)
+KẾT QUẢ khôi phục: chưa đạt · tổng 46 giây từ lúc bắt đầu sao lưu tới lúc bản khôi phục chạy; dữ liệu mất tối đa 24 giờ (sao lưu hằng ngày)
+Đã dọn file sao lưu (máy chủ, runner) và database khôi phục
