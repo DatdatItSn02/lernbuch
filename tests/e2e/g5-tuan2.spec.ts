@@ -24,6 +24,8 @@ async function ghiLoi(page: Page) {
 
 async function kiem(page: Page, info: TestInfo, ten: string) {
     await page.evaluate(() => window.scrollTo(0, 0));
+    // Tắt chuyển màu: axe đo giữa lúc nút đang đổi màu thì báo tương phản sai
+    await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; }' });
     for (const theme of ['light', 'dark'] as const) {
         await page.evaluate((t) => (document.documentElement.dataset.theme = t), theme);
         const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();

@@ -193,23 +193,23 @@ Chữ của trang quản trị chỉ có tiếng Việt, đã ghi ở 1.6.
 
 ### Đợt 1: nền, trang từ, sitemap
 
-- [ ] 1.2: nhóm route, giới hạn `cong-khai`, `config/app.php`. 1.3: `CongKhai` (công tắc, `cacThe`, `khoaThe`, các hàm đường dẫn).
-- [ ] 1.4: `CongKhai::the`, `CongKhaiController::tu`, layout, `tu.blade.php`, chữ ở 1.10.
-- [ ] 1.7: sitemap, robots, xoá `public/robots.txt`, sửa test robots ở `TrangChuTest` dòng 92. 1.8: trang chủ theo tiếng, `<x-doi-ngon-ngu :duong>`.
-- [ ] `batCongKhai()` trong `tests/Pest.php`. Test Pest ở mục 3 (dòng 1 đến 5, 9, 10). `php -l`, đẩy, đọc CI.
+- [x] 1.2: nhóm route, giới hạn `cong-khai`, `config/app.php`. 1.3: `CongKhai` (công tắc, `cacThe`, `khoaThe`, các hàm đường dẫn).
+- [x] 1.4: `CongKhai::the`, `CongKhaiController::tu`, layout, `tu.blade.php`, chữ ở 1.10.
+- [x] 1.7: sitemap, robots, xoá `public/robots.txt`, sửa test robots ở `TrangChuTest` dòng 92. 1.8: trang chủ theo tiếng, `<x-doi-ngon-ngu :duong>`.
+- [x] `batCongKhai()` trong `tests/Pest.php`. Test Pest ở mục 3 (dòng 1 đến 5, 9, 10). `php -l`, đẩy, đọc CI.
 
 ### Đợt 2: ngữ pháp, quản trị
 
-- [ ] 1.5: `ChuNguPhap`, bảng ca dùng chung và hai test chạy bảng; `moDau`, `CongKhai::bai`, `mucLuc`; `bai.blade.php`, `ngu-phap.blade.php`, `_khoi.blade.php`.
-- [ ] 1.6: `GrammarLesson`, `NguPhapResource`, `TrangCongKhai`, `moA1`, `dem`.
-- [ ] Test ở mục 3 (dòng 6 đến 8). Đủ ba lệnh kiểm, đẩy, đọc CI.
+- [x] 1.5: `ChuNguPhap`, bảng ca dùng chung và hai test chạy bảng; `moDau`, `CongKhai::bai`, `mucLuc`; `bai.blade.php`, `ngu-phap.blade.php`, `_khoi.blade.php`.
+- [x] 1.6: `GrammarLesson`, `NguPhapResource`, `TrangCongKhai`, `moA1`, `dem`.
+- [x] Test ở mục 3 (dòng 6 đến 8). Đủ ba lệnh kiểm, đẩy, đọc CI.
 
 ### Đợt 3: kiểm
 
-- [ ] `NoiDungThuSeeder::run()`: bật công tắc (`settings`) và đặt `is_public = 1` cho `g-A1-22`, kể cả khi nội dung đã có từ lần chạy trước. Chỉ `run()` làm việc này, các hàm `tao*` không đổi.
-- [ ] Đo p95 (mục 3 dòng 11); `tests/e2e/g5-tuan2.spec.ts` (dòng 12); thêm `/vi/grammatik` và `/vi/grammatik/g-A1-22` vào danh sách ở `tests/e2e/bao-mat.spec.ts` dòng 48.
-- [ ] Lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính trên trang từ, trang bài, mục lục, hai cỡ màn hình; `nightly`. Không cần `dien-tap` (không migration, không lệnh dữ liệu).
-- [ ] `huong-dan-lam-viec.md` (bảng "Có thêm từ G5 tuần 2"; bẫy: trang công khai không `@vite`, không `{!! !!}`, không phiên), `lo-trinh-g5.md`, ghi chú mục 5.
+- [x] `NoiDungThuSeeder::run()`: bật công tắc (`settings`) và đặt `is_public = 1` cho `g-A1-22`, kể cả khi nội dung đã có từ lần chạy trước. Chỉ `run()` làm việc này, các hàm `tao*` không đổi.
+- [x] Đo p95 (mục 3 dòng 11); `tests/e2e/g5-tuan2.spec.ts` (dòng 12); thêm `/vi/grammatik` và `/vi/grammatik/g-A1-22` vào danh sách ở `tests/e2e/bao-mat.spec.ts` dòng 48.
+- [x] Lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính trên trang từ, trang bài, mục lục, hai cỡ màn hình; `nightly`. Không cần `dien-tap` (không migration, không lệnh dữ liệu).
+- [x] `huong-dan-lam-viec.md` (bảng "Có thêm từ G5 tuần 2"; bẫy: trang công khai không `@vite`, không `{!! !!}`, không phiên), `lo-trinh-g5.md`, ghi chú mục 5.
 
 ## 3. Tự kiểm tuần 2 và file test
 
@@ -238,3 +238,10 @@ Chữ của trang quản trị chỉ có tiếng Việt, đã ghi ở 1.6.
 ## 5. Ghi chú
 
 (Opus ghi ở đây những chỗ làm khác file này và lý do.)
+
+- `CongKhai::cacBai()` lọc nguồn bằng truy vấn con, không join: `NguPhap::cacBai()` lọc `deleted_at` không ghi tên bảng, join `content_sources` sẽ trùng tên cột.
+- Thêm `ChuNguPhap::chonTieng`, `cacDong` (chọn một thứ tiếng, tách dòng) dùng ở `_khoi.blade.php`.
+- `robots.txt` có một dòng trống trước dòng `Sitemap`.
+- CI: `CONG_KHAI_MOI_PHUT: 5000` cho test trình duyệt (như `API_MOI_PHUT`).
+- Bài trước, bài sau chỉ hiện khi bài đó cũng công khai được.
+- Mục tự kiểm 5 (đầu bảo mật của trang công khai) nằm ở `CongKhaiNenTest` thay vì `DauBaoMatTest`.

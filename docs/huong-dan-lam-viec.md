@@ -288,6 +288,16 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Xoá, tải dữ liệu | `XoaTaiKhoan::xoaBoVaTheRieng` (cũng dùng ở seeder), `XuatDuLieu` (`own_cards`) | |
 | App | `lib/boThe.ts` (`slugBo`, `idBo`, `duongVe`, `apiBo`), `screens/BoThe.tsx` (`FormTaoBo`), `BoTheChiTiet.tsx`, `components/FormTheRieng.tsx`, `ThemVaoBo.tsx`, link ở Sổ tay | Test: `BoThe*.test.tsx`, `ThemVaoBo.test.tsx`, `tests/e2e/g5-tuan1.spec.ts` (tài khoản 26) |
 
+**Có thêm từ tuần 2 của G5** (trang công khai cho tìm kiếm)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Công tắc, thẻ và bài được công khai | `App\Support\CongKhai\CongKhai` (`bat`, `luu`, `moA1`, `cacThe`, `cacTheCoNghia`, `khoaThe`, `duongThe`, `duongBai`, `the`, `bai`, `moDau`, `mucLuc`, `dem`) | Mặc định tắt (`settings` `he_thong.cong_khai`); nguồn phải `allowed`, `licensed`; `grammar_lessons.is_public` = hiện đủ bài |
+| Route | `routes/cong-khai.php` nạp ở `then:` của `bootstrap/app.php`, nhóm middleware `cong-khai` (không phiên; `throttle:cong-khai` theo IP; `cache.headers` có ETag) | `robots.txt` là route (đã xoá file tĩnh); `/vi`, `/en` là trang chủ theo tiếng (`TrangChuController`, nhóm `web`) |
+| View | `layouts/cong-khai.blade.php`, `cong-khai/tu`, `bai`, `ngu-phap`, `_khoi`; `<x-doi-ngon-ngu :duong>` vẽ link thay form | Chữ trong `lang/en.json` |
+| Chữ ngữ pháp bản PHP | `App\Support\CongKhai\ChuNguPhap` | Khớp `lib/nguPhap.ts` qua `tests/chung/ngu-phap-chu.json`; sửa bản TS thì sinh lại bảng |
+| Quản trị | `TrangCongKhai` (`/admin/trang-cong-khai`, chỉ quản trị cao nhất), ô "Hiện đủ bài" ở `NguPhapResource` | Test: `CongKhai*Test`, `ChuNguPhapTest`, `tests/e2e/g5-tuan2.spec.ts`; helper `batCongKhai()` |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**
@@ -349,6 +359,9 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 
 **App học và test**
 
+- Trang công khai (G5 tuần 2): không `@vite` (nonce đổi mỗi lần làm ETag đổi; dùng `Vite::asset`), không thẻ `<script>`, không `{!! !!}`, không phiên. Thêm route công khai thì để trong `routes/cong-khai.php`, đừng để trong `web`.
+- Blade: `<h1 @if ($x) lang="de" @endif class=…>` ra hai khoảng trắng liền nhau (`<h1  lang`); test dùng biểu thức chính quy `\s+`, đừng `assertSee('<h1 lang=')`.
+- Dataset của Pest (`->with(fn () => …)`) chạy trước khi có app: không gọi `base_path()` trong đó, dùng `__DIR__`.
 - Slug `bo-<số>` (G5) đi mọi đường của slug chủ đề (`hoc/phien`, `con-lai`, `hoc/tai`, `/app/hoc?chu-de=`, kho gói tải): chỗ nào dựng link "về chủ đề" từ slug thì dùng `duongVe` (bộ về `/bo-the/<id>`), đừng ghép `/chu-de/${slug}`. `idBo` trả `null` khi số vượt `Number.MAX_SAFE_INTEGER`.
 - Trang dài thêm (một nút mới) làm phần tử nằm dưới thanh trên sticky lúc axe chạy, axe báo `target-size` giả: cuộn `window.scrollTo(0, 0)` trước axe.
 - Repo không có cấu hình Prettier: `npx prettier --write` không tuỳ chọn đổi cả file (nháy kép, độ rộng 80). Chỉ chạy cho file mới, kèm `--print-width 160 --single-quote --tab-width 4`; file đang có thì sửa tay theo cách trình bày sẵn có.
