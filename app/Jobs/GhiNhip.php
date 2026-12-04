@@ -20,6 +20,21 @@ class GhiNhip implements ShouldQueue
         Cache::put(self::key($now), $now, now()->addDay());
     }
 
+    /** Số phút có nhịp trong $phut phút gần nhất (kể cả phút đang chạy). */
+    public static function dem(int $phut, ?int $now = null): int
+    {
+        $now ??= now()->getTimestamp();
+        $co = 0;
+
+        for ($i = 0; $i < $phut; $i++) {
+            if (Cache::has(self::key($now - $i * 60))) {
+                $co++;
+            }
+        }
+
+        return $co;
+    }
+
     /** Khoá của nhịp trong phút chứa thời điểm $timestamp. */
     public static function key(int $timestamp): string
     {

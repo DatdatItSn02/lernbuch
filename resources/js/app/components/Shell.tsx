@@ -1,4 +1,4 @@
-import { BookOpen, CalendarDays, CloudOff, Library, MessageCircleQuestion, PencilLine, Search, Settings, Star } from 'lucide-react';
+import { BookOpen, CalendarDays, CloudOff, Library, MessageCircleQuestion, MessageSquareText, PencilLine, Search, Settings, Star } from 'lucide-react';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { ChoGui } from './ChoGui';
@@ -48,9 +48,14 @@ export function Shell({ children }: { children: ReactNode }) {
             </a>
             <header className="sticky top-0 z-20 bg-box text-on-box">
                 <div className="mx-auto flex h-12 max-w-[var(--sheet-max)] items-center gap-8 px-5 md:h-14 md:px-6">
-                    <NavLink to="/hom-nay" className="text-title font-extrabold tracking-tight focus-visible:outline-on-box!">
-                        {t('chung.tenApp')}
-                    </NavLink>
+                    <span className="flex items-center gap-2">
+                        <NavLink to="/hom-nay" className="text-title font-extrabold tracking-tight focus-visible:outline-on-box!">
+                            {t('chung.tenApp')}
+                        </NavLink>
+                        <span className="rounded-sm border border-on-box/45 px-1.5 text-[calc(0.75rem*var(--type-scale))] leading-5 font-semibold text-on-box/90">
+                            {t('khung.beta')}
+                        </span>
+                    </span>
                     <nav aria-label={t('khung.dieuHuong')} className="hidden h-full items-stretch gap-1 md:flex">
                         {NAV.filter((m) => !m.ai || coAi).map((m) => {
                             const on = dangMo(m, pathname);
@@ -72,6 +77,18 @@ export function Shell({ children }: { children: ReactNode }) {
                     </nav>
                     <span className="ml-auto flex items-center gap-1">
                         <ChoGui mau="text-on-box/85" />
+                        {/* Góp ý: thanh trên của màn hình rộng (từ xl); màn hình nhỏ hơn vào từ Cài đặt (mục Liên hệ) để thanh trên không chật */}
+                        <NavLink
+                            to="/lien-he"
+                            className={({ isActive }) =>
+                                `hidden min-h-11 items-center gap-2 rounded-md px-2 text-label font-semibold whitespace-nowrap focus-visible:outline-on-box! xl:flex ${
+                                    isActive ? 'text-on-box' : 'text-on-box/75 hover:text-on-box'
+                                }`
+                            }
+                        >
+                            <MessageSquareText size={18} aria-hidden="true" />
+                            {t('khung.gopY')}
+                        </NavLink>
                         {coAi && (
                             <NavLink
                                 to="/hoi-ai"

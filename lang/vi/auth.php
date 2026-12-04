@@ -10,6 +10,7 @@ return [
     'google_huy' => 'Bạn đã huỷ đăng nhập bằng Google.',
     'google_chua_xac_minh' => 'Email Google này chưa được xác minh.',
     'google_nhan_vien' => 'Tài khoản nhân viên đăng nhập bằng mật khẩu và mã hai bước.',
+    'beta_du_cho' => 'Bản beta đã đủ chỗ. Mời bạn quay lại sau.',
     'google_qua_nhieu' => 'Mạng này đã tạo quá nhiều tài khoản. Thử lại sau.',
     'bi_khoa' => 'Tài khoản này đã bị khoá. Nếu bạn nghĩ đây là nhầm lẫn, hãy liên hệ quản trị viên Lernbuch.',
 ];

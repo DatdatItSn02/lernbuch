@@ -106,22 +106,27 @@ final class DangNhapGoogle
 
         RateLimiter::hit($khoa, 3600);
 
-        $ten = is_string($info['name'] ?? null) ? trim($info['name']) : '';
-        $user = new User;
-        $user->forceFill([
-            'name' => mb_substr($ten !== '' ? $ten : Str::before($email, '@'), 0, 100),
-            'email' => $email,
-            'password' => null,
-            'email_verified_at' => now(),
-            'ui_locale' => NgonNgu::chon(App::getLocale()),
-        ])->save();
-        $user->refresh();
+        // Trần số tài khoản trong beta (cổng beta): hết chỗ thì không tạo
+        $user = TranDangKy::giuCho(function () use ($info, $email, $sub, $request): User {
+            $ten = is_string($info['name'] ?? null) ? trim($info['name']) : '';
+            $user = new User;
+            $user->forceFill([
+                'name' => mb_substr($ten !== '' ? $ten : Str::before($email, '@'), 0, 100),
+                'email' => $email,
+                'password' => null,
+                'email_verified_at' => now(),
+                'ui_locale' => NgonNgu::chon(App::getLocale()),
+            ])->save();
+            $user->refresh();
 
-        self::lienKet($user, $sub, $email);
-        // Nút Google có câu "Tiếp tục là bạn đồng ý với Điều khoản và Quyền riêng tư"
-        DongY::ghi($user, DongY::LOAI, 'web', $request->ip());
+            self::lienKet($user, $sub, $email);
+            // Nút Google có câu "Tiếp tục là bạn đồng ý với Điều khoản và Quyền riêng tư"
+            DongY::ghi($user, DongY::LOAI, 'web', $request->ip());
 
-        return $user;
+            return $user;
+        });
+
+        return $user ?? 'beta_du_cho';
     }
 
     private static function lienKet(User $user, string $sub, string $email): void

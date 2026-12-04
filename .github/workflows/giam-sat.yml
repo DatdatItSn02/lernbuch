@@ -1,0 +1,27 @@
+name: giam-sat
+
+# Giám sát web thật từ ngoài (cổng beta, docs/viec-cong-beta.md mục 1.8): 15 phút một lần kiểm /up, /up/nhip (lịch và hàng
+# đợi còn chạy), trang chủ có dòng "Bản …", chứng chỉ TLS. Hỏng thì chờ 60 giây thử lại; hỏng lần hai thì job hỏng và GitHub
+# gửi thư cho chủ repo. Không ghi ci-results. Cách xử lý khi nhận thư: docs/huong-dan-alwaysdata.md, mục "Giám sát".
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kiem:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/cong-beta
+      - name: Kiểm nhanh web thật
+        run: |
+          python3 tools/cong-beta/kiem_ngoai.py https://lernbuch.alwaysdata.net --nhanh && exit 0
+          echo "Hỏng lần một, chờ 60 giây rồi thử lại"
+          sleep 60
+          python3 tools/cong-beta/kiem_ngoai.py https://lernbuch.alwaysdata.net --nhanh

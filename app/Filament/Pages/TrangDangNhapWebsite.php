@@ -5,8 +5,10 @@ namespace App\Filament\Pages;
 use App\Models\Role;
 use App\Models\User;
 use App\Support\QuanTri\DangNhapWebsite;
+use App\Support\TaiKhoan\TranDangKy;
 use BackedEnum;
 use Filament\Actions\Action;
+use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Support\Icons\Heroicon;
@@ -58,12 +60,29 @@ class TrangDangNhapWebsite extends Page
                     DangNhapWebsite::luu($moi, $nguoi);
                     Notification::make()->title($moi ? 'Đã bật đăng nhập' : 'Đã tắt đăng nhập')->success()->send();
                 }),
+            // Trần số tài khoản người học trong beta (cổng beta)
+            Action::make('tran')
+                ->label('Sửa trần số tài khoản')
+                ->color('gray')
+                ->modalHeading('Trần số tài khoản người học')
+                ->modalDescription('Đủ trần thì trang đăng ký báo "Bản beta đã đủ chỗ"; người đã có tài khoản vẫn đăng nhập bình thường. 0 là không giới hạn.')
+                ->fillForm(fn () => ['tran' => TranDangKy::tran()])
+                ->schema([TextInput::make('tran')->label('Số tài khoản tối đa')->integer()->minValue(0)->maxValue(1000000)->required()])
+                ->modalSubmitActionLabel('Lưu')
+                ->action(function (array $data): void {
+                    abort_unless(static::canAccess(), 403);
+                    /** @var User $nguoi */
+                    $nguoi = auth()->user();
+                    TranDangKy::luu((int) $data['tran'], $nguoi);
+                    Notification::make()->title('Đã lưu trần số tài khoản')->success()->send();
+                }),
         ];
     }
 
     /** @return array<string, mixed> */
     protected function getViewData(): array
     {
-        return ['bat' => DangNhapWebsite::bat(), 'nguon' => DangNhapWebsite::nguon(), 'sua' => DangNhapWebsite::lanSuaCuoi()];
+        return ['bat' => DangNhapWebsite::bat(), 'nguon' => DangNhapWebsite::nguon(), 'sua' => DangNhapWebsite::lanSuaCuoi(),
+            'tran' => TranDangKy::tran(), 'soNguoiHoc' => TranDangKy::dem()];
     }
 }

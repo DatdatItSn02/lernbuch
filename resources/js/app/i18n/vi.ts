@@ -114,6 +114,8 @@ export const vi = {
         viDu: 'Nghe câu ví dụ',
     },
     khung: {
+        beta: 'Beta',
+        gopY: 'Góp ý',
         homNay: 'Hôm nay',
         chuDe: 'Chủ đề',
         nguPhap: 'Ngữ pháp',

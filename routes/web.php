@@ -3,12 +3,16 @@
 use App\Http\Controllers\DoiNgonNguController;
 use App\Http\Controllers\GoogleController;
 use App\Http\Controllers\HuyXoaController;
+use App\Http\Controllers\NhipController;
 use App\Http\Controllers\PhapLyController;
 use App\Http\Controllers\ServiceWorkerController;
 use App\Http\Controllers\TatNhacEmailController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
+
+// Giám sát từ ngoài (cổng beta): lịch và hàng đợi còn chạy đều không
+Route::get('/up/nhip', NhipController::class)->middleware('throttle:30,1')->name('up.nhip');
 Route::view('/kiem-chu', 'kiem-chu')->name('kiem-chu');
 
 // App học React: mọi đường dẫn dưới /app trả cùng một khung, React lo phần còn lại.

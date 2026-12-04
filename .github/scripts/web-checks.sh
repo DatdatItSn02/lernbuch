@@ -15,6 +15,7 @@ grep -q '^APP_KEY=base64' .env || php artisan key:generate --no-interaction --no
 
 step "Kiểm kiểu TypeScript" npm run --silent typecheck
 step "ESLint" npm run --silent lint
+step "npm audit (lỗ hổng mức cao của gói chạy trên trình duyệt)" npm audit --omit=dev --audit-level=high
 mkdir -p ket-qua-tho ket-qua
 step "Vitest" npm run --silent test -- --reporter=default --reporter=json --outputFile.json=ket-qua-tho/vitest.json
 step "Build Vite (app học, trang chào, theme quản trị)" npm run --silent build

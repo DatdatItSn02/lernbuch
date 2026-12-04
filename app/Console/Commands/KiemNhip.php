@@ -4,7 +4,6 @@ namespace App\Console\Commands;
 
 use App\Jobs\GhiNhip;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\Cache;
 
 class KiemNhip extends Command
 {
@@ -16,14 +15,7 @@ class KiemNhip extends Command
     {
         $phut = max(1, (int) $this->option('phut'));
         $toiThieu = max(0, (int) $this->option('toi-thieu'));
-        $now = now()->getTimestamp();
-
-        $co = 0;
-        for ($i = 0; $i < $phut; $i++) {
-            if (Cache::has(GhiNhip::key($now - $i * 60))) {
-                $co++;
-            }
-        }
+        $co = GhiNhip::dem($phut);
 
         $this->line("Nhịp trong {$phut} phút qua: {$co}/{$phut} (cần ít nhất {$toiThieu}).");
 

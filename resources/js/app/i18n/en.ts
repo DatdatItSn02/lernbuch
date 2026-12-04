@@ -117,6 +117,8 @@ export const en: TuDien = {
         viDu: 'Listen to the example',
     },
     khung: {
+        beta: 'Beta',
+        gopY: 'Feedback',
         homNay: 'Today',
         chuDe: 'Topics',
         nguPhap: 'Grammar',

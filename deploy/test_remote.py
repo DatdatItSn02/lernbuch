@@ -132,9 +132,8 @@ class RemoteScriptsTest(unittest.TestCase):
         self.assertTrue((self.app / "shared" / "audio").is_dir())
         self.assertEqual(Path(os.readlink(self.app / "releases" / name / "public" / "audio")), self.app / "shared" / "audio")
         con = sorted(p.name for p in (self.app / "releases").iterdir())
-        # 3 bản mới nhất + bản tốt gần nhất (aaaaaaa) không bị xoá
-        self.assertEqual(con, ["20260101000000-aaaaaaa", "20260102000000-bbbbbbb",
-                               "20260103000000-ccccccc", name])
+        # 2 bản mới nhất (ccccccc vừa chạy trước, bản mới) + bản tốt gần nhất (aaaaaaa); bbbbbbb bị xoá
+        self.assertEqual(con, ["20260101000000-aaaaaaa", "20260103000000-ccccccc", name])
         # Dung lượng: thư mục app, cả thư mục nhà, database (đúng dạng tools/tu-kiem đọc)
         self.assertRegex(r.stdout, r"(?m)^Thư mục app: \S+$")
         self.assertRegex(r.stdout, r"(?m)^Cả thư mục nhà: \S+$")
@@ -159,7 +158,7 @@ class RemoteScriptsTest(unittest.TestCase):
         self.assertIn(f"Xong: {name}", r.stdout)
         self.assertEqual(self.current(), name)
 
-    def test_deploy_xoa_ban_cu_khi_ban_tot_nam_trong_3_ban_moi(self):
+    def test_deploy_xoa_ban_cu_khi_ban_tot_nam_trong_2_ban_moi(self):
         for n in ("20260101000000-aaaaaaa", "20260102000000-bbbbbbb"):
             self.ban(n)
         self.ban("20260103000000-ccccccc", tot=True)
@@ -169,7 +168,7 @@ class RemoteScriptsTest(unittest.TestCase):
         r = self.chay("remote-deploy.sh", name)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         con = sorted(p.name for p in (self.app / "releases").iterdir())
-        self.assertEqual(con, ["20260102000000-bbbbbbb", "20260103000000-ccccccc", name])
+        self.assertEqual(con, ["20260103000000-ccccccc", name])
 
     def test_deploy_migration_hong_giu_ban_dang_chay_va_xoa_ban_do_dang(self):
         self.ban("20260101000000-aaaaaaa", tot=True)
@@ -224,6 +223,18 @@ class RemoteScriptsTest(unittest.TestCase):
         self.assertNotIn("20260104000000-ddddddd", con)
         for giu in ("20260103000000-ccccccc", "20260105000000-eeeeeee", name):
             self.assertIn(giu, con)
+
+    def test_deploy_giu_ban_vua_chay_truoc_du_khong_nam_trong_2_ban_moi_nhat(self):
+        self.ban("20260101000000-aaaaaaa", tot=True)
+        self.ban("20260102000000-bbbbbbb", tot=True)  # đang chạy
+        self.ban("20260103000000-ccccccc", tot=True)  # mới hơn, đã qua kiểm (vd bản bị quay lại)
+        self.dat_current("20260102000000-bbbbbbb")
+        name = "20260104000000-ddddddd"
+        self.goi_ban(name)
+        r = self.chay("remote-deploy.sh", name)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        con = sorted(p.name for p in (self.app / "releases").iterdir())
+        self.assertEqual(con, ["20260102000000-bbbbbbb", "20260103000000-ccccccc", name])
 
     def test_deploy_chua_co_current_thi_khong_xoa_gi(self):
         self.ban("20260101000000-aaaaaaa")

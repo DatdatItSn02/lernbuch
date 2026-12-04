@@ -1,0 +1,77 @@
+<?php
+
+use App\Models\User;
+use Database\Seeders\NoiDungThuSeeder;
+use Illuminate\Routing\Route as RouteDinhTuyen;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
+
+// Cổng beta, rà soát 1.10: route api có tham số không mở được dữ liệu của người khác (403 hoặc 404).
+// Mỗi route có tham số phải nằm trong bảng dưới: hoặc dẫn tên test đã kiểm việc này, hoặc là nội dung chung (kèm lý do),
+// hoặc được kiểm ngay trong file này. Thêm route có tham số mà chưa ghi vào bảng thì test đầu tiên hỏng.
+
+const ROUTE_THAM_SO = [
+    'GET api/v1/chu-de/{slug}' => ['chung', 'chủ đề hệ thống theo slug; tiến độ kèm theo lấy của người đang đăng nhập'],
+    'GET api/v1/the/{id}' => ['o-day', ''],
+    'PUT api/v1/the/{id}/so-tay' => ['test', 'SoTayApiTest.php', 'người A không đọc, không sửa được sổ tay của người B; thẻ không xem được thì 404 (mục tự kiểm 8)'],
+    'PUT api/v1/the/{id}/tam-ngung' => ['o-day', ''],
+    'GET api/v1/hoc/tai/{slug}' => ['chung', 'gói tải về của chủ đề hệ thống; tiến độ lấy của người đang đăng nhập'],
+    'GET api/v1/ngu-phap/{slug}' => ['chung', 'bài ngữ pháp hệ thống'],
+    'PUT api/v1/ngu-phap/{slug}/da-doc' => ['chung', 'ghi dấu đã đọc vào dòng của chính người gọi'],
+    'PUT api/v1/bai-tap/cau/{id}/da-hieu' => ['chung', 'mã câu bài tập hệ thống; ghi vào dòng của chính người gọi'],
+    'GET api/v1/bai-tap/tai/{slug}' => ['chung', 'gói bài tập hệ thống'],
+    'DELETE api/v1/tra-tu/lich-su/{id}' => ['test', 'TraTuApiTest.php', 'xoá lịch sử: chỉ mục của mình; mục của người khác thì 404 và vẫn còn (mục tự kiểm 8)'],
+    'GET api/v1/lien-he/{id}' => ['test', 'LienHeTest.php', 'yêu cầu của người khác, mã không có: 404 ở cả ba đường; không thấy trong danh sách'],
+    'POST api/v1/lien-he/{id}/tin' => ['test', 'LienHeTest.php', 'yêu cầu của người khác, mã không có: 404 ở cả ba đường; không thấy trong danh sách'],
+    'GET api/v1/ai/tro-chuyen/{ma}' => ['test', 'AiTroChuyenTest.php', 'cuộc của người khác, mã không có, mã sai dạng: 404 ở đọc, gửi, xoá; không gọi AI, không đổi gì'],
+    'POST api/v1/ai/tro-chuyen/{ma}/tin' => ['test', 'AiTroChuyenTest.php', 'cuộc của người khác, mã không có, mã sai dạng: 404 ở đọc, gửi, xoá; không gọi AI, không đổi gì'],
+    'DELETE api/v1/ai/tro-chuyen/{ma}' => ['test', 'AiTroChuyenTest.php', 'cuộc của người khác, mã không có, mã sai dạng: 404 ở đọc, gửi, xoá; không gọi AI, không đổi gì'],
+    'GET api/v1/ai/bai-hoc/{id}' => ['test', 'AiBaiHocTest.php', 'điểm ngoài 0 đến 100 thì 422; bài của người khác 404 ở đọc, ghi điểm, xoá'],
+    'PUT api/v1/ai/bai-hoc/{id}/ket-qua' => ['test', 'AiBaiHocTest.php', 'điểm ngoài 0 đến 100 thì 422; bài của người khác 404 ở đọc, ghi điểm, xoá'],
+    'DELETE api/v1/ai/bai-hoc/{id}' => ['test', 'AiBaiHocTest.php', 'điểm ngoài 0 đến 100 thì 422; bài của người khác 404 ở đọc, ghi điểm, xoá'],
+];
+
+it('mọi route api có tham số đều có trong bảng, và bảng không có route đã bỏ', function () {
+    $co = [];
+
+    foreach (Route::getRoutes()->getRoutes() as $r) {
+        /** @var RouteDinhTuyen $r */
+        if (str_starts_with($r->uri(), 'api/') && str_contains($r->uri(), '{')) {
+            $co[] = $r->methods()[0].' '.$r->uri();
+        }
+    }
+
+    sort($co);
+    $bang = array_keys(ROUTE_THAM_SO);
+    sort($bang);
+    expect($co)->toBe($bang);
+});
+
+it('test được dẫn tên có thật, đúng tên', function () {
+    foreach (ROUTE_THAM_SO as $route => $dong) {
+        if ($dong[0] === 'test') {
+            $noi = (string) file_get_contents(base_path('tests/Feature/'.$dong[1]));
+            expect(str_contains($noi, "it('".$dong[2]."'"))->toBeTrue("{$route}: không thấy test \"{$dong[2]}\" trong {$dong[1]}");
+        } else {
+            expect($dong[0])->toBeIn(['chung', 'o-day']);
+        }
+    }
+});
+
+it('thẻ riêng của người A: người B đọc, tạm ngưng đều 404, không ghi gì; chính A thì được', function () {
+    $this->seed();
+    $a = User::factory()->create();
+    $m = (new NoiDungThuSeeder)->tao(chuTheRieng: $a->id);
+    $rieng = $m->the['der Hefezopf'];
+
+    $this->actingAs($a)->getJson("/api/v1/the/{$rieng}")->assertOk();
+
+    $b = User::factory()->create();
+    $this->actingAs($b)->getJson("/api/v1/the/{$rieng}")->assertNotFound();
+    $this->putJson("/api/v1/the/{$rieng}/tam-ngung", ['suspended' => true])->assertNotFound();
+    expect(DB::table('card_progress')->where('card_id', $rieng)->count())->toBe(0);
+
+    $this->actingAs($a)->putJson("/api/v1/the/{$rieng}/tam-ngung", ['suspended' => true])->assertOk()->assertJsonPath('data.suspended', true);
+    expect(DB::table('card_progress')->where('card_id', $rieng)->where('user_id', $a->id)->count())->toBe(1)
+        ->and(DB::table('card_progress')->where('card_id', $rieng)->where('user_id', $b->id)->count())->toBe(0);
+});

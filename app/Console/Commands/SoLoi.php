@@ -29,6 +29,7 @@ class SoLoi extends Command
 
         if ($thu) {
             $this->line('Sẽ xoá '.$cu->count().' lỗi cũ, sẽ báo '.$moi->count().' lỗi mới cho '.$nguoiNhan->count().' người (chạy thử, chưa đổi gì).');
+            $this->inBangLoiDangMo();
 
             return self::SUCCESS;
         }
@@ -43,5 +44,22 @@ class SoLoi extends Command
         $this->line("Đã xoá {$xoa} lỗi cũ, báo {$moi->count()} lỗi mới cho {$nguoiNhan->count()} người.");
 
         return self::SUCCESS;
+    }
+
+    /**
+     * Lỗi đang mở theo nguồn, lớp ngoại lệ và vị trí (cổng beta 1.10). Không in thông điệp, bối cảnh hay ngăn xếp:
+     * kết quả diễn tập nằm trong log công khai.
+     */
+    private function inBangLoiDangMo(): void
+    {
+        $nhom = ErrorEvent::query()->whereNull('resolved_at')
+            ->selectRaw('source, class, location, COUNT(*) AS dong, SUM(count) AS lan')
+            ->groupBy('source', 'class', 'location')->orderBy('source')->orderByDesc('lan')->get();
+
+        $this->line('Lỗi đang mở: '.$nhom->sum('dong').' dòng, '.(int) $nhom->sum('lan').' lần.');
+
+        foreach ($nhom as $n) {
+            $this->line(sprintf('  %s | %s | %s | %d lần', $n->source, $n->class, $n->location ?? '-', (int) $n->lan));
+        }
     }
 }

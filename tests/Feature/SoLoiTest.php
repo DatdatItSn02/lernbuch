@@ -182,3 +182,20 @@ it('thư chỉ liệt kê 10 lỗi nhiều lần nhất', function () {
 it('lịch có so-loi', function () {
     $this->artisan('schedule:list')->assertSuccessful()->expectsOutputToContain('app:so-loi');
 });
+
+it('app:so-loi --thu in lỗi đang mở theo nguồn, lớp, vị trí; không in thông điệp; lỗi đã xử lý không tính', function () {
+    foreach ([1, 2] as $lan) {
+        report(new RuntimeException('Hỏng của an@example.com'));
+    }
+    ErrorEvent::query()->create(['fingerprint' => str_repeat('d', 40), 'source' => 'client', 'class' => 'react', 'location' => 'app.js:1',
+        'message' => 'bí mật trong thông điệp', 'count' => 4, 'first_seen_at' => time(), 'last_seen_at' => time()]);
+    ErrorEvent::query()->create(['fingerprint' => str_repeat('e', 40), 'source' => 'server', 'class' => 'DaXuLyException', 'message' => 'x',
+        'count' => 9, 'first_seen_at' => time(), 'last_seen_at' => time(), 'resolved_at' => time()]);
+
+    $this->artisan('app:so-loi --thu')->assertSuccessful()
+        ->expectsOutputToContain('Lỗi đang mở: 2 dòng, 6 lần.')
+        ->expectsOutputToContain('client | react | app.js:1 | 4 lần')
+        ->expectsOutputToContain('command | RuntimeException | tests/Feature/SoLoiTest.php:')
+        ->doesntExpectOutputToContain('bí mật')
+        ->doesntExpectOutputToContain('DaXuLyException');
+});

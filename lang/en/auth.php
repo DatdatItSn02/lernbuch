@@ -10,6 +10,7 @@ return [
     'google_huy' => 'Google sign-in was cancelled.',
     'google_chua_xac_minh' => 'This Google email address is not verified.',
     'google_nhan_vien' => 'Staff accounts sign in with a password and two-step code.',
+    'beta_du_cho' => 'The beta is full for now. Please check back later.',
     'google_qua_nhieu' => 'Too many accounts were created from this network. Try again later.',
     'bi_khoa' => 'This account has been suspended. If you think this is a mistake, contact the Lernbuch team.',
 ];

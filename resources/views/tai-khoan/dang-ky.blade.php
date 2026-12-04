@@ -4,6 +4,10 @@
 
 @section('noi-dung')
     <p class="mt-3 text-body text-ink-2">{{ __('Miễn phí. Tiến độ học lưu theo tài khoản, học trên máy nào cũng tiếp được.') }}</p>
+    @unless (\App\Support\TaiKhoan\TranDangKy::conCho())
+        {{-- Trần số tài khoản trong beta (cổng beta): form vẫn hiện, gửi đi thì báo lại câu này --}}
+        <p role="status" class="mt-4 rounded-md border border-line bg-tim-tint px-4 py-3 text-body">{{ __('auth.beta_du_cho') }}</p>
+    @endunless
     <x-nut-google />
     <form method="POST" action="{{ route('register.store') }}" class="mt-4" novalidate>
         @csrf

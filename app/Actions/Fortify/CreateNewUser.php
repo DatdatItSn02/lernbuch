@@ -5,6 +5,7 @@ namespace App\Actions\Fortify;
 use App\Models\User;
 use App\Support\NgonNgu;
 use App\Support\TaiKhoan\DongY;
+use App\Support\TaiKhoan\TranDangKy;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Validator;
@@ -49,15 +50,24 @@ class CreateNewUser implements CreatesNewUsers
 
         RateLimiter::hit($key, 3600);
 
-        $user = User::create([
-            'name' => trim($input['name']),
-            'email' => $input['email'],
-            'password' => $input['password'],
-            // Tiếng đang dùng lúc đăng ký (cookie hoặc mặc định): giao diện và thư xác minh theo tiếng này
-            'ui_locale' => NgonNgu::chon(App::getLocale()),
-        ]);
+        // Trần số tài khoản trong beta (cổng beta): hết chỗ thì không tạo
+        $user = TranDangKy::giuCho(function () use ($input): User {
+            $user = User::create([
+                'name' => trim($input['name']),
+                'email' => $input['email'],
+                'password' => $input['password'],
+                // Tiếng đang dùng lúc đăng ký (cookie hoặc mặc định): giao diện và thư xác minh theo tiếng này
+                'ui_locale' => NgonNgu::chon(App::getLocale()),
+            ]);
 
-        DongY::ghi($user, DongY::LOAI, 'web', request()->ip());
+            DongY::ghi($user, DongY::LOAI, 'web', request()->ip());
+
+            return $user;
+        });
+
+        if ($user === null) {
+            throw ValidationException::withMessages(['email' => __('auth.beta_du_cho')]);
+        }
 
         return $user;
     }

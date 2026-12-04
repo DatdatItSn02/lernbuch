@@ -66,10 +66,11 @@ ln -sfn "$REL" "$APP/current.new" && mv -Tf "$APP/current.new" "$APP/current"
 trap - ERR
 php artisan queue:restart -n || true
 
-echo "== Giữ 3 bản gần nhất (và luôn giữ bản tốt gần nhất để còn chỗ quay lại)"
+# Gói Free chỉ có 1 GB, mỗi bản khoảng 120 MB: giữ 2 bản gần nhất, bản tốt gần nhất và bản vừa chạy trước (cổng beta)
+echo "== Giữ 2 bản gần nhất (và luôn giữ bản tốt gần nhất, bản vừa chạy trước, để còn chỗ quay lại)"
 TOT=$(ls -1 "$APP/releases" | sort -r | while read -r r; do [ -f "$APP/releases/$r/.da-kiem" ] && { echo "$r"; break; }; done || true)
-ls -1 "$APP/releases" | sort | head -n -3 | while read -r r; do
-  [ "$r" = "$TOT" ] || rm -rf "${APP:?}/releases/$r"
+ls -1 "$APP/releases" | sort | head -n -2 | while read -r r; do
+  [ "$r" = "$TOT" ] || [ "$r" = "${CUR:-}" ] || rm -rf "${APP:?}/releases/$r"
 done
 rm -f "$IN/$NAME.tgz" "$IN/$NAME.env"
 

@@ -21,5 +21,8 @@ Schedule::command('app:nhac-hoc')->everyTenMinutes()->withoutOverlapping(15)->na
 // Xoá hẳn tài khoản đã quá 7 ngày chờ xoá (G3 tuần 8).
 Schedule::command('app:xoa-tai-khoan')->dailyAt('03:37')->name('xoa-tai-khoan');
 
-// Sổ lỗi (G3 tuần 9): dọn dòng cũ, gửi thư tóm tắt lỗi mới mỗi sáng.
-Schedule::command('app:so-loi')->dailyAt('07:13')->name('so-loi');
+// Sổ lỗi (G3 tuần 9): dọn dòng cũ, gửi thư tóm tắt lỗi mới mỗi sáng, 07:13 giờ Việt Nam (lịch theo UTC).
+Schedule::command('app:so-loi')->dailyAt('00:13')->name('so-loi');
+
+// Sao lưu database mỗi đêm, 02:47 giờ Việt Nam (lịch theo UTC; cổng beta): mất dữ liệu thì mất tối đa một ngày. Dùng chung chỗ với bản sao lưu lúc deploy, giữ 7 bản.
+Schedule::command('app:sao-luu --ten=hang-ngay --giu=7')->dailyAt('19:47')->withoutOverlapping(60)->name('sao-luu');

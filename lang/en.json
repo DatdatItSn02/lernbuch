@@ -34,8 +34,6 @@
     "Xác nhận": "Confirm",
     "Ngôn ngữ": "Language",
     "Lernbuch: học tiếng Đức cho người Việt": "Lernbuch: learn German",
-    "Bản đang xây dựng": "Under construction",
-    "Học tiếng Đức cho người Việt, từ A1 đến B2. Trang đang được xây dựng.": "Learn German from A1 to B2. This site is under construction.",
     "Mở app học": "Open the learning app",
     "Tiếp tục với Google": "Continue with Google",
     "hoặc": "or",
@@ -43,5 +41,15 @@
     "Điều khoản": "Terms",
     "Quyền riêng tư": "Privacy policy",
     "Pháp lý": "Legal",
-    "Tôi đồng ý với :dieu_khoan và :rieng_tu.": "I agree to the :dieu_khoan and the :rieng_tu."
+    "Tôi đồng ý với :dieu_khoan và :rieng_tu.": "I agree to the :dieu_khoan and the :rieng_tu.",
+    "Học tiếng Đức từ A1 đến B2: từ vựng, ngữ pháp và bài tập trong một cuốn sổ.": "Learn German from A1 to B2: vocabulary, grammar and exercises in one notebook.",
+    "Thẻ từ có lịch ôn tự điều chỉnh theo trí nhớ của bạn.": "Flashcards with a review schedule that adapts to your memory.",
+    "Bài ngữ pháp theo chương, mỗi chương có bài tập.": "Grammar lessons by chapter, each with exercises.",
+    "Nhiều cách luyện: lật thẻ, trắc nghiệm, gõ từ, nghe, xếp câu, ghép cặp.": "Several ways to practise: flashcards, quiz, typing, listening, sentence building, matching.",
+    "Học được khi mất mạng; tiến độ tự gửi khi có mạng lại.": "Works offline; your progress syncs when you are back online.",
+    "Giao diện tiếng Anh hoặc tiếng Việt; nghĩa của từ bằng tiếng Việt, Anh, Trung.": "Interface in English or Vietnamese; word meanings in Vietnamese, English and Chinese.",
+    "Bản beta: miễn phí, mở đủ chức năng. Tiến độ của bạn được giữ.": "Beta: free, with every feature open. Your progress is kept.",
+    "Xem thử ngay": "Try it now",
+    "Có gì trong sổ": "What the notebook has",
+    "Trong sổ hiện có :the thẻ từ, :bai bài ngữ pháp và :cau câu bài tập.": "The notebook has :the flashcards, :bai grammar lessons and :cau exercise sentences so far."
 }

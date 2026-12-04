@@ -36,6 +36,7 @@ php -v | head -1
 php artisan key:generate --force -n >/dev/null
 
 step "Pint (định dạng code)" vendor/bin/pint --test -v
+step "composer audit (lỗ hổng đã biết của gói PHP)" composer audit --locked --no-dev --abandoned=ignore --no-interaction
 step "Larastan (phân tích tĩnh)" vendor/bin/phpstan analyse --no-progress --memory-limit=1G
 step "Dựng database tham chiếu từ schema.sql" build_ref
 step "Migrate lên" php artisan migrate --force -n
@@ -52,6 +53,7 @@ step "Test công cụ audio (giọng được dùng để bán, tên file theo h
 step "Test công cụ tự kiểm G0, G1 (cả trường hợp lỗi)" python3 -m unittest tools/tu-kiem/test_tu_kiem.py tools/tu-kiem/test_lay_runs.py tools/tu-kiem/test_gon_ket_qua.py tools/tu-kiem/test_tu_kiem_g1.py tools/tu-kiem/test_tu_kiem_g2.py tools/tu-kiem/test_chay_impeccable.py tools/ci/test_xem_ci.py tools/ci/test_kiem_goi.py
 step "Test script deploy trên máy chủ (quay lại, giữ bản, migration hỏng)" python3 -m unittest deploy/test_remote.py
 step "Test tạo .env cho alwaysdata (mật khẩu có ký tự đặc biệt)" python3 .github/scripts/test_env_production.py
+step "Test công cụ cổng beta (kiểm từ ngoài, chấm ZAP)" python3 -m unittest discover -s tools/cong-beta -p 'test_*.py'
 mkdir -p ket-qua-tho ket-qua
 step "Pest (database lernbuch_test)" env DB_DATABASE=lernbuch_test php artisan test --log-junit=ket-qua-tho/pest.xml
 step "Hiệu năng với dữ liệu cỡ thật (tạo phiên p95 < 150 ms, API khác < 200 ms)" env DB_DATABASE=lernbuch_test php artisan test --group=hieu-nang --log-junit=ket-qua-tho/pest-hieu-nang.xml

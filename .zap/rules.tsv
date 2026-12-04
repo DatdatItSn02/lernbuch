@@ -1,0 +1,1 @@
+10055-6	IGNORE	CSP style-src 'unsafe-inline': Tailwind và React đặt style trực tiếp trên phần tử (style={...}); script vẫn chỉ chạy theo nonce

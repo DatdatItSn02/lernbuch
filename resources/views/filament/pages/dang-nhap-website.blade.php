@@ -10,6 +10,13 @@
         @if ($nguon === 'env')
             <p>Đang theo cấu hình ban đầu của máy chủ; sau lần đổi đầu tiên sẽ theo lựa chọn ở đây.</p>
         @endif
+        <p data-tran="{{ $tran }}">
+            @if ($tran === 0)
+                Trần số tài khoản: không giới hạn ({{ $soNguoiHoc }} tài khoản người học).
+            @else
+                Đã có {{ $soNguoiHoc }}/{{ $tran }} tài khoản người học (không tính nhân viên, khách xem thử, tài khoản thử).
+            @endif
+        </p>
         <p>Đổi ở đây có hiệu lực ngay, không cần deploy. Trang quản trị không phụ thuộc vào lựa chọn này.</p>
         @if ($sua !== null)
             <p style="font-size: .875rem; opacity: .8">Đổi lần cuối: {{ $sua['ten'] }}, {{ \Illuminate\Support\Carbon::createFromTimestamp($sua['luc'], 'Asia/Ho_Chi_Minh')->format('d/m/Y H:i') }} (giờ Việt Nam).</p>

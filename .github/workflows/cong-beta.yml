@@ -1,0 +1,369 @@
+name: cong-beta
+
+# Các phép đo của cổng beta (docs/viec-cong-beta.md). Chỉ chạy tay: Actions → cong-beta → Run workflow, chọn việc.
+#   gh workflow run cong-beta.yml --ref <nhánh> -f viec=<việc>
+# Kết quả: ci-results:latest-cong-beta-<việc>.txt; số đo gọn: ci-results:cong-beta/<việc>/ket-qua.json.
+# Repo công khai: không in dữ liệu người học, không upload-artifact thứ gì lấy từ web thật. ZAP chủ động chỉ quét app dựng
+# trong runner, không bao giờ quét web thật.
+on:
+  workflow_dispatch:
+    inputs:
+      viec:
+        description: 'Việc cần chạy'
+        required: true
+        type: choice
+        options: [kiem-ngoai, lighthouse, zap, tai, don-khach, khoi-phuc, do-viec-hoc]
+      dich:
+        description: 'Web cần đo'
+        required: false
+        default: 'https://lernbuch.alwaysdata.net'
+      ghi:
+        description: 'don-khach: co = xoá thật; khong = chỉ đếm (--thu)'
+        required: false
+        default: 'khong'
+      trang:
+        description: 'lighthouse: danh sách trang, cách nhau dấu phẩy (để trống: 10 trang mặc định)'
+        required: false
+        default: ''
+      dang_nhap:
+        description: 'kiem-ngoai: co khi đăng nhập đã bật (kiểm thêm API và app đòi đăng nhập)'
+        required: false
+        default: 'khong'
+      mien_thu:
+        description: 'kiem-ngoai: tên miền gửi thư để kiểm SPF, DMARC'
+        required: false
+        default: 'alwaysdata.net'
+
+permissions:
+  contents: write   # chỉ để ghi kết quả vào nhánh ci-results
+
+env:
+  DICH: ${{ inputs.dich }}
+  SSH_HOST: ssh-lernbuch.alwaysdata.net
+  SSH_USER: lernbuch
+  LOG: /tmp/cong-beta.log
+  KQ: /tmp/ket-qua
+
+jobs:
+  kiem-ngoai:
+    if: inputs.viec == 'kiem-ngoai'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kiểm từ ngoài
+        run: |
+          mkdir -p "$KQ"
+          co=""; [ "${{ inputs.dang_nhap }}" = "co" ] && co="--dang-nhap"
+          set -o pipefail
+          python3 tools/cong-beta/kiem_ngoai.py "$DICH" $co --json "$KQ/ket-qua.json" 2>&1 | tee -a "$LOG"
+      - name: Thư (SPF, DMARC của tên miền gửi thư)
+        if: always()
+        run: |
+          mien="${{ inputs.mien_thu }}"
+          spf=$(dig +short TXT "$mien" | tr -d '"' | grep -i '^v=spf1' || true)
+          dmarc=$(dig +short TXT "_dmarc.$mien" | tr -d '"' | grep -i '^v=DMARC1' || true)
+          { [ -n "$spf" ] && echo "✔ SPF của $mien: $spf" || echo "✘ $mien không có bản ghi SPF"
+            [ -n "$dmarc" ] && echo "✔ DMARC của $mien: $dmarc" || echo "✘ $mien không có bản ghi DMARC"
+            echo "   DKIM: cần tên selector của máy chủ thư; với địa chỉ dùng chung của alwaysdata, xem docs/huong-dan-alwaysdata.md (mục thư)"; } | tee -a "$LOG"
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_FILES: /tmp/ket-qua
+          REPORT_FILES_TO: cong-beta/kiem-ngoai
+        run: bash .github/scripts/report.sh cong-beta-kiem-ngoai "${{ job.status }}" "$LOG"
+
+  lighthouse:
+    if: inputs.viec == 'lighthouse'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Lighthouse điện thoại, trung vị 3 lần mỗi trang
+        run: |
+          mkdir -p "$KQ"
+          trang=""; [ -n "${{ inputs.trang }}" ] && trang="--trang ${{ inputs.trang }}"
+          set -o pipefail
+          node tools/cong-beta/lighthouse.mjs --goc "$DICH" $trang --json "$KQ/ket-qua.json" 2>&1 | grep -v '^\s*$' | tee -a "$LOG"
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_FILES: /tmp/ket-qua
+          REPORT_FILES_TO: cong-beta/lighthouse
+        run: bash .github/scripts/report.sh cong-beta-lighthouse "${{ job.status }}" "$LOG"
+
+  zap:
+    if: inputs.viec == 'zap'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # App dựng trong runner cho quét chủ động: dữ liệu khởi tạo và nội dung mẫu, chế độ xem thử
+    services:
+      db:
+        image: mariadb:11.4
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: lernbuch
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=30
+    env:
+      ZAP_ANH: zaproxy/zap-stable:2.17.1
+      GITLEAKS_ANH: zricethezav/gitleaks:v8.30.1
+      DB_CONNECTION: mariadb
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_DATABASE: lernbuch
+      DB_USERNAME: root
+      DB_PASSWORD: root
+      XEM_THU: 'true'
+      QUEUE_CONNECTION: sync
+      CACHE_STORE: file
+      AI_DRIVER: fake
+      PRON_DRIVER: fake
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # gitleaks dò cả lịch sử
+      - name: Dò khoá lộ trong toàn bộ lịch sử (gitleaks, che giá trị)
+        run: |
+          mkdir -p "$KQ" /tmp/gl && chmod 777 /tmp/gl
+          docker run --rm -v "$PWD:/repo:ro" -v /tmp/gl:/ra "$GITLEAKS_ANH" detect --source /repo --redact --no-banner \
+            --report-format json --report-path /ra/gitleaks.json --exit-code 0 > /dev/null 2>&1 || echo "✘ gitleaks không chạy được" | tee -a "$LOG"
+          python3 - <<'PY' | tee -a "$LOG"
+          import json, os
+          p = '/tmp/gl/gitleaks.json'
+          ds = json.load(open(p)) if os.path.exists(p) else None
+          if ds is None:
+              print('✘ gitleaks: không có báo cáo')
+          elif not ds:
+              print('✔ gitleaks: 0 phát hiện trong toàn bộ lịch sử')
+          else:
+              print(f'✘ gitleaks: {len(ds)} phát hiện (không in giá trị). DỪNG, báo người dùng:')
+              for d in ds:
+                  print(f"   {d.get('RuleID')} · {d.get('File')}:{d.get('StartLine')} · commit {str(d.get('Commit'))[:10]}")
+          json.dump({'so_phat_hien': None if ds is None else len(ds),
+                     'phat_hien': [{'luat': d.get('RuleID'), 'file': d.get('File'), 'commit': str(d.get('Commit'))[:10]} for d in (ds or [])]},
+                    open('/tmp/ket-qua/gitleaks.json', 'w'), ensure_ascii=False, indent=2)
+          PY
+      - name: ZAP thụ động vào web thật (spider 2 phút, có ajax spider)
+        run: |
+          mkdir -p /tmp/zap && chmod 777 /tmp/zap
+          docker run --rm --network host -v /tmp/zap:/zap/wrk:rw "$ZAP_ANH" zap-baseline.py -t "$DICH" -m 2 -j -I \
+            -J zap-baseline.json > /tmp/zap/baseline.txt 2>&1 || true
+          python3 tools/cong-beta/cham_zap.py /tmp/zap/zap-baseline.json --ten baseline --json "$KQ/zap-baseline.json" 2>&1 | tee -a "$LOG" || true
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, intl, pdo_mysql, zip, bcmath
+          tools: composer:v2
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Dựng app trong runner (xem thử, nội dung mẫu)
+        run: |
+          set -eo pipefail
+          { composer install --no-interaction --prefer-dist --no-progress
+            npm ci --no-audit --no-fund && npm run build
+            cp .env.example .env && php artisan key:generate -n
+            php artisan migrate --force -n && php artisan db:seed --force -n && php artisan db:seed --class=NoiDungThuSeeder --force -n
+            (php artisan serve --host=127.0.0.1 --port=8000 --no-ansi > /tmp/serve.log 2>&1 &)
+            for i in $(seq 1 30); do curl -sf -o /dev/null http://127.0.0.1:8000/up && break; sleep 1; done
+            echo "App trong runner: /up trả $(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/up)"; } > /tmp/dung.log 2>&1 || { tail -40 /tmp/dung.log; exit 1; }
+          tail -1 /tmp/dung.log | tee -a "$LOG"
+      - name: ZAP chủ động, chỉ vào app trong runner (tối đa 20 phút)
+        run: |
+          docker run --rm --network host -v /tmp/zap:/zap/wrk:rw "$ZAP_ANH" zap-full-scan.py -t http://127.0.0.1:8000 -m 2 -j -I \
+            -J zap-full.json -z "-config scanner.maxScanDurationInMins=20" > /tmp/zap/full.txt 2>&1 || true
+          python3 tools/cong-beta/cham_zap.py /tmp/zap/zap-full.json --ten chu-dong --json "$KQ/zap-full.json" 2>&1 | tee -a "$LOG"
+      - name: Tổng hợp
+        if: always()
+        run: |
+          python3 - <<'PY' | tee -a "$LOG"
+          import json, os
+          kq = '/tmp/ket-qua'
+          doc = lambda f: json.load(open(os.path.join(kq, f))) if os.path.exists(os.path.join(kq, f)) else None
+          gl, bl, fu = doc('gitleaks.json'), doc('zap-baseline.json'), doc('zap-full.json')
+          dat = bool(gl and gl['so_phat_hien'] == 0 and bl and bl['dat'] and fu and fu['dat'])
+          print(f"KẾT QUẢ bảo mật: {'đạt' if dat else 'chưa đạt'} (gitleaks {gl and gl['so_phat_hien']}, "
+                f"baseline {bl and ('đạt' if bl['dat'] else 'chưa đạt')}, chủ động {fu and ('đạt' if fu['dat'] else 'chưa đạt')})")
+          PY
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_FILES: /tmp/ket-qua
+          REPORT_FILES_TO: cong-beta/zap
+        run: bash .github/scripts/report.sh cong-beta-zap "${{ job.status }}" "$LOG"
+
+  tai:
+    if: inputs.viec == 'tai'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency: deploy-production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Nạp khoá SSH
+        run: bash -c "$NAP_SSH"
+        env:
+          KHOA: ${{ secrets.ALWAYSDATA_SSH_KEY }}
+          NAP_SSH: |
+            mkdir -p ~/.ssh && chmod 700 ~/.ssh
+            printf '%s\n' "$KHOA" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+            ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+            printf 'Host %s\n  ConnectTimeout 20\n  ServerAliveInterval 15\n  ServerAliveCountMax 8\n' "$SSH_HOST" >> ~/.ssh/config && chmod 600 ~/.ssh/config
+      - name: Sổ lỗi trước khi đo (số dòng lỗi máy chủ đang mở)
+        run: |
+          n=$(ssh "$SSH_USER@$SSH_HOST" 'php ~/lernbuch/current/artisan app:so-loi --thu -n' | grep -c '^  server |' || true)
+          n=${n:-0}
+          echo "LOI_TRUOC=$n" >> "$GITHUB_ENV"
+          echo "Trước khi đo: $n loại lỗi máy chủ đang mở" | tee -a "$LOG"
+      - name: Đo tải (3, 6, 10 yêu cầu mỗi giây)
+        run: |
+          mkdir -p "$KQ"
+          # Hỏi /up/nhip mỗi phút trong lúc đo
+          ( while true; do echo "$(date -u +%H:%M:%S) $(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "$DICH/up/nhip")" >> /tmp/nhip.txt; sleep 60; done ) &
+          echo $! > /tmp/nhip.pid
+          set -o pipefail
+          node tools/cong-beta/do_tai.mjs --goc "$DICH" --json "$KQ/ket-qua.json" 2>&1 | tee -a "$LOG"
+      - name: Sau khi đo (/up, nhịp lịch, Sổ lỗi)
+        if: always()
+        run: |
+          kill "$(cat /tmp/nhip.pid 2>/dev/null)" 2>/dev/null || true
+          up=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 "$DICH/up" || true)
+          { [ "$up" = "200" ] && echo "✔ Sau khi đo: /up trả 200" || echo "✘ Sau khi đo: /up trả $up"
+            echo "   /up/nhip trong lúc đo: $(tr '\n' ' ' < /tmp/nhip.txt 2>/dev/null)"
+            # Đo dài khoảng 8 phút: nhịp hụt không quá 1 phút
+            if ssh "$SSH_USER@$SSH_HOST" 'php ~/lernbuch/current/artisan app:kiem-nhip --phut=8 --toi-thieu=7 -n' > /tmp/kn.txt 2>&1; then
+              echo "✔ Nhịp lịch trong lúc đo: $(head -1 /tmp/kn.txt)"; else echo "✘ Nhịp lịch trong lúc đo: $(head -1 /tmp/kn.txt)"; fi
+            sau=$(ssh "$SSH_USER@$SSH_HOST" 'php ~/lernbuch/current/artisan app:so-loi --thu -n' | grep -c '^  server |' || true); sau=${sau:-0}
+            [ "$sau" -le "${LOI_TRUOC:-0}" ] && echo "✔ Sổ lỗi: lỗi máy chủ đang mở $LOI_TRUOC → $sau" || echo "✘ Sổ lỗi: lỗi máy chủ đang mở tăng $LOI_TRUOC → $sau"
+            echo "Nhắc: chạy cong-beta với viec=don-khach, ghi=co để dọn dữ liệu khách do đo tải để lại."; } | tee -a "$LOG"
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_FILES: /tmp/ket-qua
+          REPORT_FILES_TO: cong-beta/tai
+        run: bash .github/scripts/report.sh cong-beta-tai "${{ job.status }}" "$LOG"
+
+  don-khach:
+    if: inputs.viec == 'don-khach'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: deploy-production
+    steps:
+      - uses: actions/checkout@v4
+      - name: Nạp khoá SSH
+        run: bash -c "$NAP_SSH"
+        env:
+          KHOA: ${{ secrets.ALWAYSDATA_SSH_KEY }}
+          NAP_SSH: |
+            mkdir -p ~/.ssh && chmod 700 ~/.ssh
+            printf '%s\n' "$KHOA" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+            ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+            printf 'Host %s\n  ConnectTimeout 20\n  ServerAliveInterval 15\n  ServerAliveCountMax 8\n' "$SSH_HOST" >> ~/.ssh/config && chmod 600 ~/.ssh/config
+      - name: Dọn dữ liệu học của tài khoản khách
+        run: |
+          co="--thu"; [ "${{ inputs.ghi }}" = "co" ] && co=""
+          set -o pipefail
+          if ssh "$SSH_USER@$SSH_HOST" "php ~/lernbuch/current/artisan app:don-khach $co -n" 2>&1 | tee /tmp/dk.txt; then
+            echo "✔ $(tail -1 /tmp/dk.txt)" | tee -a "$LOG"
+          else
+            echo "✘ app:don-khach hỏng: $(tail -1 /tmp/dk.txt)" | tee -a "$LOG"; exit 1
+          fi
+          cat /tmp/dk.txt >> "$LOG"
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/report.sh cong-beta-don-khach "${{ job.status }}" "$LOG"
+
+  do-viec-hoc:
+    if: inputs.viec == 'do-viec-hoc'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Nạp khoá SSH
+        run: bash -c "$NAP_SSH"
+        env:
+          KHOA: ${{ secrets.ALWAYSDATA_SSH_KEY }}
+          NAP_SSH: |
+            mkdir -p ~/.ssh && chmod 700 ~/.ssh
+            printf '%s\n' "$KHOA" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+            ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+            printf 'Host %s\n  ConnectTimeout 20\n  ServerAliveInterval 15\n  ServerAliveCountMax 8\n' "$SSH_HOST" >> ~/.ssh/config && chmod 600 ~/.ssh/config
+      - name: Đo việc học trên web thật (chỉ số tổng)
+        run: |
+          mkdir -p "$KQ"
+          if ssh "$SSH_USER@$SSH_HOST" 'php ~/lernbuch/current/artisan app:do-viec-hoc --json -n' > "$KQ/ket-qua.json" 2>/tmp/dvh.err \
+            && python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$KQ/ket-qua.json"; then
+            echo "✔ app:do-viec-hoc chạy được trên web thật" | tee -a "$LOG"; cat "$KQ/ket-qua.json" >> "$LOG"
+          else
+            echo "✘ app:do-viec-hoc hỏng: $(tail -1 /tmp/dvh.err)" | tee -a "$LOG"; rm -f "$KQ/ket-qua.json"; exit 1
+          fi
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_FILES: /tmp/ket-qua
+          REPORT_FILES_TO: cong-beta/do-viec-hoc
+        run: bash .github/scripts/report.sh cong-beta-do-viec-hoc "${{ job.status }}" "$LOG"
+
+  khoi-phuc:
+    if: inputs.viec == 'khoi-phuc'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    concurrency: deploy-production
+    env:
+      KP_DB: lernbuch_khoi_phuc
+      KP_ANH: mariadb:11.4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # checkout đúng commit web thật đang chạy
+      - name: Nạp khoá SSH
+        run: bash -c "$NAP_SSH"
+        env:
+          KHOA: ${{ secrets.ALWAYSDATA_SSH_KEY }}
+          NAP_SSH: |
+            mkdir -p ~/.ssh && chmod 700 ~/.ssh
+            printf '%s\n' "$KHOA" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+            ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+            printf 'Host %s\n  ConnectTimeout 20\n  ServerAliveInterval 15\n  ServerAliveCountMax 8\n' "$SSH_HOST" >> ~/.ssh/config && chmod 600 ~/.ssh/config
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, intl, pdo_mysql, zip, bcmath
+          tools: composer:v2
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Khôi phục bản sao lưu ra máy khác và kiểm
+        run: bash tools/cong-beta/khoi_phuc.sh 2>&1 | tee -a "$LOG"; exit "${PIPESTATUS[0]}"
+      - name: Dọn (file sao lưu, database)
+        if: always()
+        run: |
+          ssh "$SSH_USER@$SSH_HOST" "rm -f ~/lernbuch/incoming/khoi-phuc-$GITHUB_RUN_ID.*" || true
+          rm -rf /tmp/kp
+          docker rm -f kp-db > /dev/null 2>&1 || true
+          echo "Đã dọn file sao lưu (máy chủ, runner) và database khôi phục" | tee -a "$LOG"
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_FILES: /tmp/ket-qua
+          REPORT_FILES_TO: cong-beta/khoi-phuc
+        run: bash .github/scripts/report.sh cong-beta-khoi-phuc "${{ job.status }}" "$LOG"

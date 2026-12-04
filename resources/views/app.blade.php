@@ -8,7 +8,7 @@
     <link rel="manifest" href="/manifest.webmanifest">
     <meta name="theme-color" content="#2d2364">
     <link rel="apple-touch-icon" href="/icons/icon-192.png">
-    <script>
+    <script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">
         // Áp giao diện và cỡ chữ đã lưu trước khi vẽ, để người dùng giao diện tối không thấy nền sáng chớp lên
         try {
             var s = JSON.parse(localStorage.getItem('lernbuch.caidat.v1') || '{}'), h = document.documentElement;

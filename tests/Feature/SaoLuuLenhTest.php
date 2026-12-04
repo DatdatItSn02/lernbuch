@@ -203,3 +203,9 @@ it('--ra sai đuôi: mã 1, không gọi công cụ; --ra mà công cụ hỏng 
     $this->artisan('app:sao-luu', ['--ra' => $ra])->assertFailed();
     expect(is_file($ra))->toBeFalse()->and(is_file(substr($ra, 0, -3)))->toBeFalse();
 });
+
+it('cổng beta: lịch có sao lưu mỗi đêm lúc 02:47 giờ Việt Nam (19:47 UTC)', function () {
+    Artisan::call('schedule:list');
+    $ra = Artisan::output();
+    expect($ra)->toContain('app:sao-luu --ten=hang-ngay --giu=7')->toMatch('/47\s+19\s+\*\s+\*\s+\*\s+php artisan app:sao-luu/');
+});

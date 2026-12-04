@@ -3,6 +3,7 @@
 use App\Http\Middleware\ConHoatDong;
 use App\Http\Middleware\DatNgonNgu;
 use App\Http\Middleware\DaXacMinhEmail;
+use App\Http\Middleware\DauBaoMat;
 use App\Http\Middleware\KhachXemThu;
 use App\Support\Loi\SoLoi;
 use App\Support\LoiApi;
@@ -26,6 +27,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->throttleApi();
         // Đổi mật khẩu hoặc "đăng xuất các máy khác" thì phiên trên máy khác hết hiệu lực, kể cả máy đã chọn "Ghi nhớ".
         $middleware->authenticateSessions();
+        // Đầu bảo mật (CSP, HSTS…) cho mọi phản hồi, kể cả /up
+        $middleware->append(DauBaoMat::class);
         $middleware->web(append: [DatNgonNgu::class]);
         // Cookie chỉ chứa mã tiếng; app học đọc bằng JS trước khi vẽ nên không mã hoá
         $middleware->encryptCookies(except: ['ngon_ngu']);
