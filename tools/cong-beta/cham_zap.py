@@ -1,7 +1,8 @@
 """Chấm báo cáo JSON của ZAP (cổng beta, docs/viec-cong-beta.md mục 1.4 d).
 
 Đạt: 0 cảnh báo High; 0 cảnh báo Medium ngoài các dòng của .zap/rules.tsv. Low và Informational chỉ liệt kê.
-Mỗi dòng của rules.tsv: <mã>\\t<IGNORE|INFO>\\t<lý do cụ thể>; mã là pluginid (vd 10038) hoặc alertRef (vd 10055-6).
+Mỗi dòng của rules.tsv: <mã>\\t<IGNORE|INFO>\\t<lý do cụ thể>[\\t<đường>,<đường>]; mã là pluginid (vd 10038) hoặc
+alertRef (vd 10055-6). Cột đường (không bắt buộc): luật chỉ áp khi mọi chỗ của cảnh báo nằm dưới một trong các đường đó.
 Không in bằng chứng (evidence) hay tham số: chỉ tên cảnh báo, mã, số chỗ và tối đa 3 đường dẫn.
 
 Dùng:
@@ -16,7 +17,7 @@ MUC = {'3': 'High', '2': 'Medium', '1': 'Low', '0': 'Informational'}
 
 
 def doc_luat(noi_dung):
-    """Trả {mã: lý do}. Dòng thiếu lý do hoặc hành động lạ thì báo lỗi: bỏ qua phải có lý do."""
+    """Trả {mã: (lý do, [đường] hoặc None)}. Dòng thiếu lý do hoặc hành động lạ thì báo lỗi: bỏ qua phải có lý do."""
     luat = {}
     for so, dong in enumerate(noi_dung.splitlines(), 1):
         if not dong.strip() or dong.lstrip().startswith('#'):
@@ -26,7 +27,8 @@ def doc_luat(noi_dung):
             raise ValueError(f'rules.tsv dòng {so}: thiếu lý do')
         if phan[1].strip() not in ('IGNORE', 'INFO'):
             raise ValueError(f'rules.tsv dòng {so}: hành động phải là IGNORE hoặc INFO')
-        luat[phan[0].strip()] = phan[2].strip()
+        duong = [d.strip() for d in phan[3].split(',') if d.strip()] if len(phan) > 3 and phan[3].strip() else None
+        luat[phan[0].strip()] = (phan[2].strip(), duong)
     return luat
 
 
@@ -43,6 +45,7 @@ def cac_canh_bao(bao_cao):
                 'muc': MUC.get(str(a.get('riskcode', '0')), 'Informational'),
                 'so_cho': int(a.get('count') or len(a.get('instances', [])) or 1),
                 'duong': duong[:3],
+                'moi_duong': duong,
             })
     return ra
 
@@ -50,7 +53,14 @@ def cac_canh_bao(bao_cao):
 def cham(bao_cao, luat):
     canh_bao = cac_canh_bao(bao_cao)
     for c in canh_bao:
-        c['ly_do'] = luat.get(c['ref']) or luat.get(c['ma'])
+        c['ly_do'] = None
+        for khoa in (c['ref'], c['ma']):
+            if khoa in luat:
+                ly_do, duong = luat[khoa]
+                if duong is None or all(any(d == g or d.startswith(g.rstrip('/') + '/') for g in duong) for d in c['moi_duong']):
+                    c['ly_do'] = ly_do
+                    break
+        del c['moi_duong']
     high = [c for c in canh_bao if c['muc'] == 'High']
     medium_chua = [c for c in canh_bao if c['muc'] == 'Medium' and not c['ly_do']]
     return {

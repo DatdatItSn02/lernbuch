@@ -1,1 +1,3 @@
 10055-6	IGNORE	CSP style-src 'unsafe-inline': Tailwind và React đặt style trực tiếp trên phần tử (style={...}); script vẫn chỉ chạy theo nonce
+10055-5	IGNORE	CSP script-src 'unsafe-inline' (và 'unsafe-eval') chỉ ở trang quản trị: Filament, Livewire, Alpine cần script viết thẳng; trang quản trị chỉ nhân viên đăng nhập mới vào	/admin,/livewire
+90028-1	IGNORE	DELETE là cách API REST xoá dữ liệu của chính người học (lịch sử tra từ, cuộc trò chuyện AI, bài AI); cần đăng nhập, XSRF và chỉ xoá được mục của mình (DuLieuNguoiKhacTest)	/api/v1

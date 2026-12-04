@@ -283,4 +283,9 @@ Mỗi dòng dưới đây phải có một dòng bằng chứng trong báo cáo 
 - **Đo tải:** API đọc tối đa 1,0 mỗi giây để cộng phần ghi (0,6 mỗi giây: 1 lập phiên + 5 lượt chấm mỗi 10 giây) không quá 1,6. Phần còn lại của 45% chuyển sang trang.
 - **Góp ý** trên thanh trên chỉ hiện từ cỡ `xl` (thanh trên của máy tính đã có 8 mục); màn nhỏ hơn vào từ Cài đặt → Liên hệ (đã có).
 - **Khôi phục:** đếm bảng trên máy chủ cả trước và sau khi sao lưu; bảng đổi trong lúc sao lưu (phiên, cache, nhịp) được phép lệch trong khoảng hai lần đếm. Nạp bằng `mariadb` trong container (máy chạy của GitHub chỉ có client MySQL, không đọc được dòng đầu của `mariadb-dump` 11).
+- **CSP của `/admin` đầy đủ hơn mục 1.4 a** (sau lần `zap` đầu, 04/12): chỉ ba chỉ thị thì ZAP chấm Medium (thiếu `default-src`, coi như wildcard). Nay mọi nguồn là `'self'`, riêng script cho `'unsafe-inline' 'unsafe-eval'` (Livewire, Alpine), ảnh thêm `https://ui-avatars.com` (ảnh đại diện mặc định của Filament). Dòng bỏ qua `10055-5` trong `.zap/rules.tsv` chỉ áp cho `/admin`, `/livewire` (cột thứ tư mới: đường áp dụng).
+- **CORS:** thêm `config/cors.php`, chỉ nhận `APP_URL` thay cho `*` mặc định của Laravel (ZAP Medium 10098, 40040).
+- **gitleaks:** 3 báo nhầm (tên kho bộ nhớ đệm, khoá localStorage, luật `generic-api-key`), ghi trong `.gitleaksignore` theo dấu vân tay commit:file:luật:dòng. Không có khoá thật.
+- **HTTP chưa chuyển sang HTTPS** trên web thật: bật "Force HTTPS" của site ở trang quản trị alwaysdata (việc của người dùng); không làm trong code vì app chưa tin proxy nên không biết chắc yêu cầu gốc là HTTP hay HTTPS.
+- **Cookie `ngon_ngu`** không có HttpOnly là cố ý (Cài đặt đổi ngôn ngữ bằng JS, không chứa gì bí mật): `kiem_ngoai.py` xếp nó cùng nhóm với `XSRF-TOKEN`.
 - **Thư:** job `kiem-ngoai` kiểm SPF và DMARC của tên miền gửi (`alwaysdata.net`); DKIM cần tên selector của máy chủ thư dùng chung nên chỉ ghi chú.

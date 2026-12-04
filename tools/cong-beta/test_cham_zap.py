@@ -24,7 +24,17 @@ def bao_cao(*cb):
 
 class ChamZapTest(unittest.TestCase):
     def test_doc_luat_bo_dong_trong_va_ghi_chu(self):
-        self.assertEqual(z.doc_luat(LUAT), {'10055-6': "style-src 'unsafe-inline' vì Tailwind và React đặt style trực tiếp"})
+        self.assertEqual(z.doc_luat(LUAT), {'10055-6': ("style-src 'unsafe-inline' vì Tailwind và React đặt style trực tiếp", None)})
+        self.assertEqual(z.doc_luat('10055-5\tIGNORE\tLivewire\t/admin, /livewire\n'), {'10055-5': ('Livewire', ['/admin', '/livewire'])})
+
+    def test_luat_theo_duong_chi_ap_khi_moi_cho_nam_duoi_duong_do(self):
+        luat = z.doc_luat('10055-5\tIGNORE\tLivewire cần script viết thẳng\t/admin\n')
+        o_admin = z.cham(bao_cao(canh_bao('10055-5', 'CSP', 2, ('https://x.example/admin', 'https://x.example/admin/login'))), luat)
+        self.assertTrue(o_admin['dat'])
+        lan_ra = z.cham(bao_cao(canh_bao('10055-5', 'CSP', 2, ('https://x.example/admin', 'https://x.example/app'))), luat)
+        self.assertFalse(lan_ra['dat'])
+        gan_giong = z.cham(bao_cao(canh_bao('10055-5', 'CSP', 2, ('https://x.example/administrator',))), luat)
+        self.assertFalse(gan_giong['dat'])
 
     def test_luat_thieu_ly_do_hoac_hanh_dong_la_thi_loi(self):
         with self.assertRaisesRegex(ValueError, 'thiếu lý do'):
@@ -50,7 +60,7 @@ class ChamZapTest(unittest.TestCase):
         self.assertEqual(dong[1], '✘ Medium 10055-4 CSP: Wildcard Directive (2 chỗ: /a, /b)')
 
     def test_luat_theo_pluginid_ap_cho_moi_alertref_cua_no(self):
-        kq = z.cham(bao_cao(canh_bao('10038-1', 'CSP Header Not Set', 2)), {'10038': 'lý do'})
+        kq = z.cham(bao_cao(canh_bao('10038-1', 'CSP Header Not Set', 2)), {'10038': ('lý do', None)})
         self.assertTrue(kq['dat'])
 
     def test_khong_in_bang_chung_hay_tham_so(self):

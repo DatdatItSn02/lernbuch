@@ -44,10 +44,21 @@ it('script viết thẳng trong khung app mang đúng nonce của CSP', function
     expect($m2[1])->not->toBe($m[1]);
 });
 
-it('/admin chỉ nhận CSP nhẹ (Livewire cần script viết thẳng), vẫn đủ đầu chung', function () {
-    $r = $this->get('/admin/login');
+it('/admin nhận CSP riêng: script cho phép viết thẳng và eval (Livewire), mọi nguồn khác chỉ self; vẫn đủ đầu chung', function () {
+    $r = $this->get('/admin/login')->assertOk();
     $r->assertHeader('Content-Security-Policy', DauBaoMat::CSP_QUAN_TRI)->assertHeader('X-Frame-Options', 'DENY');
-    expect((string) $r->headers->get('Content-Security-Policy'))->not->toContain('script-src');
+    expect((string) $r->headers->get('Content-Security-Policy'))
+        ->toContain("default-src 'self'")->toContain("script-src 'self' 'unsafe-inline' 'unsafe-eval'")
+        ->toContain("form-action 'self'")->toContain("frame-ancestors 'none'")->not->toContain('nonce-');
+});
+
+it('CORS: Access-Control-Allow-Origin luôn là chính tên miền của web (trình duyệt chặn nơi khác), không bao giờ *', function () {
+    config(['app.xem_thu' => true]);
+    $this->seed();
+    $goc = rtrim((string) config('app.url'), '/');
+
+    $this->withHeader('Origin', 'https://ke-gian.example')->getJson('/api/v1/chu-de')->assertHeader('Access-Control-Allow-Origin', $goc);
+    $this->withHeader('Origin', $goc)->getJson('/api/v1/chu-de')->assertHeader('Access-Control-Allow-Origin', $goc);
 });
 
 it('HSTS chỉ khi HTTPS; HTTP ở máy dev thì không có', function () {

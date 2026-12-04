@@ -11,13 +11,14 @@ use Symfony\Component\HttpFoundation\Response;
  * Đầu bảo mật cho mọi phản hồi (cổng beta, docs/viec-cong-beta.md mục 1.4 a).
  *
  * CSP chặt cho trang của app, trang công khai và API: script chỉ từ cùng tên miền hoặc có nonce (script viết thẳng trong
- * Blade lấy nonce bằng Vite::cspNonce()). Trang quản trị (Filament, Livewire cần script viết thẳng và eval) chỉ nhận phần
- * không làm hỏng Livewire: frame-ancestors, base-uri, object-src. Lúc chạy Vite dev (file hot) thì bỏ CSP.
+ * Blade lấy nonce bằng Vite::cspNonce()). Trang quản trị (Filament, Livewire, Alpine cần script viết thẳng và eval) nhận
+ * CSP riêng: mọi nguồn khác vẫn chỉ 'self', riêng script cho 'unsafe-inline' 'unsafe-eval' (ZAP chấm Medium nếu thiếu
+ * default-src, xem .zap/rules.tsv). Lúc chạy Vite dev (file hot) thì bỏ CSP.
  * HSTS chỉ khi yêu cầu là HTTPS, hoặc web thật có APP_URL https (alwaysdata kết thúc TLS ở máy chủ trước PHP).
  */
 class DauBaoMat
 {
-    /** Đường dẫn chỉ nhận CSP nhẹ (Filament, Livewire). */
+    /** Đường dẫn nhận CSP của trang quản trị (Filament, Livewire). */
     public const QUAN_TRI = ['admin', 'admin/*', 'livewire/*'];
 
     public function handle(Request $request, Closure $next): Response
@@ -49,7 +50,10 @@ class DauBaoMat
         return $phanHoi;
     }
 
-    public const CSP_QUAN_TRI = "frame-ancestors 'none'; base-uri 'self'; object-src 'none'";
+    /** Ảnh đại diện mặc định của Filament lấy từ ui-avatars.com. */
+    public const CSP_QUAN_TRI = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; "
+        ."img-src 'self' data: blob: https://ui-avatars.com; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; "
+        ."worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
 
     public static function cspDayDu(string $nonce): string
     {
