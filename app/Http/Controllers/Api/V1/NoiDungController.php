@@ -192,6 +192,8 @@ class NoiDungController extends Controller
             'bookmark' => ['starred' => (bool) ($soTay->is_starred ?? false), 'note' => $soTay->note ?? null],
             'suspended' => DB::table('card_progress')->where('user_id', $user->id)->where('card_id', $t->id)->whereNotNull('suspended_at')->exists(),
             ...$co,
+            // G5 tuần 1: thẻ tự viết của người học
+            ...($t->owner_user_id !== null ? ['own' => true] : []),
         ]]);
     }
 

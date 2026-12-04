@@ -9,7 +9,7 @@
         <ul class="list-disc space-y-1 pl-6">
             <li>Email, tên, mật khẩu (chỉ lưu dạng đã băm), múi giờ, tiếng giao diện.</li>
             <li>Ngày sinh, nếu bạn khai để dùng AI.</li>
-            <li>Tiến độ học: thẻ đã học, lịch ôn, kết quả bài tập, ghi chú, lịch sử tra từ, chuỗi ngày học, xu, huy hiệu.</li>
+            <li>Tiến độ học: thẻ đã học, lịch ôn, kết quả bài tập, ghi chú, bộ thẻ và thẻ bạn tự viết, lịch sử tra từ, chuỗi ngày học, xu, huy hiệu.</li>
             <li>Câu bạn gửi cho AI và câu trả lời, các cuộc trò chuyện với AI.</li>
             <li>Lịch sử đăng nhập (giữ 90 ngày), địa chỉ IP và tên trình duyệt của các máy đang đăng nhập.</li>
             <li>Tin bạn gửi qua Liên hệ và Báo lỗi.</li>

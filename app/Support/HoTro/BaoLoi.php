@@ -33,9 +33,10 @@ final class BaoLoi
     public static function coThe(User $user, string $loai, int $ma): bool
     {
         return match ($loai) {
-            'card' => NoiDung::cacThe($user)->where('cards.id', $ma)->exists(),
+            // Thẻ tự viết (G5 tuần 1) không báo lỗi nội dung: như thẻ không có
+            'card' => NoiDung::cacThe($user)->whereNull('cards.owner_user_id')->where('cards.id', $ma)->exists(),
             'card_example' => ($the = DB::table('card_examples')->where('id', $ma)->value('card_id')) !== null
-                && NoiDung::cacThe($user)->where('cards.id', (int) $the)->exists(),
+                && NoiDung::cacThe($user)->whereNull('cards.owner_user_id')->where('cards.id', (int) $the)->exists(),
             'exercise' => BaiTap::cacCau()->where('exercises.id', $ma)->exists(),
             'grammar_lesson' => NguPhap::cacBai()->where('id', $ma)->exists(),
             'verb' => DongTu::cacDongTu()->where('id', $ma)->exists(),

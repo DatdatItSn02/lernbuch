@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\AiPhatAmController;
 use App\Http\Controllers\Api\V1\AiTroChuyenController;
 use App\Http\Controllers\Api\V1\BaiTapController;
 use App\Http\Controllers\Api\V1\BaoLoiController;
+use App\Http\Controllers\Api\V1\BoTheController;
 use App\Http\Controllers\Api\V1\CaiDatController;
 use App\Http\Controllers\Api\V1\DongTuController;
 use App\Http\Controllers\Api\V1\HocController;
@@ -52,6 +53,16 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     Route::get('so-tay', [SoTayController::class, 'index']);
     Route::put('the/{id}/so-tay', [SoTayController::class, 'update'])->whereNumber('id');
     Route::put('the/{id}/tam-ngung', [HocController::class, 'tamNgung'])->whereNumber('id');
+    // G5 tuần 1: bộ thẻ của tôi, thẻ tự viết (GET bo-the là loại thẻ, nên đường của bộ là bo-cua-toi)
+    Route::get('bo-cua-toi', [BoTheController::class, 'index']);
+    Route::post('bo-cua-toi', [BoTheController::class, 'store'])->middleware('throttle:60,1');
+    Route::get('bo-cua-toi/{id}', [BoTheController::class, 'show'])->whereNumber('id');
+    Route::put('bo-cua-toi/{id}', [BoTheController::class, 'update'])->whereNumber('id')->middleware('throttle:60,1');
+    Route::delete('bo-cua-toi/{id}', [BoTheController::class, 'destroy'])->whereNumber('id')->middleware('throttle:60,1');
+    Route::post('bo-cua-toi/{id}/the', [BoTheController::class, 'themThe'])->whereNumber('id')->middleware('throttle:60,1');
+    Route::delete('bo-cua-toi/{id}/the/{the}', [BoTheController::class, 'boThe'])->whereNumber(['id', 'the'])->middleware('throttle:60,1');
+    Route::post('bo-cua-toi/{id}/the-rieng', [BoTheController::class, 'vietThe'])->whereNumber('id')->middleware('throttle:60,1');
+    Route::put('the-rieng/{id}', [BoTheController::class, 'suaThe'])->whereNumber('id')->middleware('throttle:60,1');
     // G3 tuần 7: thành tích (xu, chuỗi, huy hiệu), nhắc học
     Route::get('thanh-tich', [ThanhTichController::class, 'show']);
     Route::post('thanh-tich/dong-bang', [ThanhTichController::class, 'muaDongBang'])->middleware('throttle:10,1');

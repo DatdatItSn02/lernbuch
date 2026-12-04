@@ -4,6 +4,7 @@ use App\Models\DataRequest;
 use App\Models\User;
 use App\Notifications\XoaTaiKhoanDaNhan;
 use App\Support\TaiKhoan\XoaTaiKhoan;
+use Database\Seeders\NoiDungThuSeeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Testing\TestResponse;
@@ -214,4 +215,29 @@ it('lỗi giữa chừng: lùi lại cả người đó, yêu cầu về pending
 
 it('lịch có xoa-tai-khoan mỗi ngày', function () {
     $this->artisan('schedule:list')->assertSuccessful()->expectsOutputToContain('app:xoa-tai-khoan');
+});
+
+it('G5 tuần 1: xoá hẳn xoá thẻ tự viết cùng nghĩa, câu ví dụ của chúng; thẻ tự viết của người khác còn nguyên', function () {
+    (new NoiDungThuSeeder)->tao();
+    $u = User::factory()->create();
+    $khac = User::factory()->create();
+    $vietCho = function (User $nguoi, string $chu): int {
+        $this->actingAs($nguoi);
+        $bo = taoBo($this);
+
+        return (int) $this->postJson("/api/v1/bo-cua-toi/{$bo}/the-rieng", ['front' => $chu, 'meaning' => 'nghĩa', 'example' => $chu.' ist gut.'])->assertCreated()->json('data.id');
+    };
+    $theU = $vietCho($u, 'Brezel');
+    $theKhac = $vietCho($khac, 'Semmel');
+
+    XoaTaiKhoan::yeuCau($u);
+    $this->travel(8)->days();
+    $this->artisan('app:xoa-tai-khoan')->assertSuccessful()->expectsOutputToContain('Đã xoá 1 tài khoản');
+
+    expect(DB::table('cards')->where('owner_user_id', $u->id)->count())->toBe(0)
+        ->and(DB::table('card_translations')->where('card_id', $theU)->count())->toBe(0)
+        ->and(DB::table('card_examples')->where('card_id', $theU)->count())->toBe(0)
+        ->and(DB::table('cards')->find($theKhac))->not->toBeNull()
+        ->and(DB::table('card_translations')->where('card_id', $theKhac)->count())->toBe(1)
+        ->and(DB::table('card_examples')->where('card_id', $theKhac)->count())->toBe(1);
 });

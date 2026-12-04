@@ -29,6 +29,13 @@ const ROUTE_THAM_SO = [
     'GET api/v1/ai/bai-hoc/{id}' => ['test', 'AiBaiHocTest.php', 'điểm ngoài 0 đến 100 thì 422; bài của người khác 404 ở đọc, ghi điểm, xoá'],
     'PUT api/v1/ai/bai-hoc/{id}/ket-qua' => ['test', 'AiBaiHocTest.php', 'điểm ngoài 0 đến 100 thì 422; bài của người khác 404 ở đọc, ghi điểm, xoá'],
     'DELETE api/v1/ai/bai-hoc/{id}' => ['test', 'AiBaiHocTest.php', 'điểm ngoài 0 đến 100 thì 422; bài của người khác 404 ở đọc, ghi điểm, xoá'],
+    'GET api/v1/bo-cua-toi/{id}' => ['test', 'BoTheApiTest.php', 'người A không đọc, không sửa, không xoá, không thêm bớt thẻ được ở bộ và thẻ tự viết của người B (404)'],
+    'PUT api/v1/bo-cua-toi/{id}' => ['test', 'BoTheApiTest.php', 'người A không đọc, không sửa, không xoá, không thêm bớt thẻ được ở bộ và thẻ tự viết của người B (404)'],
+    'DELETE api/v1/bo-cua-toi/{id}' => ['test', 'BoTheApiTest.php', 'người A không đọc, không sửa, không xoá, không thêm bớt thẻ được ở bộ và thẻ tự viết của người B (404)'],
+    'POST api/v1/bo-cua-toi/{id}/the' => ['test', 'BoTheApiTest.php', 'người A không đọc, không sửa, không xoá, không thêm bớt thẻ được ở bộ và thẻ tự viết của người B (404)'],
+    'DELETE api/v1/bo-cua-toi/{id}/the/{the}' => ['test', 'BoTheApiTest.php', 'người A không đọc, không sửa, không xoá, không thêm bớt thẻ được ở bộ và thẻ tự viết của người B (404)'],
+    'POST api/v1/bo-cua-toi/{id}/the-rieng' => ['test', 'BoTheApiTest.php', 'người A không đọc, không sửa, không xoá, không thêm bớt thẻ được ở bộ và thẻ tự viết của người B (404)'],
+    'PUT api/v1/the-rieng/{id}' => ['test', 'BoTheApiTest.php', 'người A không đọc, không sửa, không xoá, không thêm bớt thẻ được ở bộ và thẻ tự viết của người B (404)'],
 ];
 
 it('mọi route api có tham số đều có trong bảng, và bảng không có route đã bỏ', function () {

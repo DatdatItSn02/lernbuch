@@ -310,3 +310,15 @@ function dienDuLieuHoc(User $u, string $nhan = 'a'): void
     $bo = DB::table('decks')->insertGetId(['owner_type' => 'user', 'owner_id' => $u->id, 'lang' => 'de', 'name' => 'Bộ '.$nhan, 'created_at' => $bay]);
     DB::table('deck_cards')->insert(['deck_id' => $bo, 'card_id' => $the, 'added_at' => $bay]);
 }
+
+/** G5 tuần 1: tạo một bộ thẻ bằng API cho người đang đăng nhập, trả mã bộ. */
+function taoBo($t, string $ten = 'Bánh mì của tôi'): int
+{
+    return (int) $t->postJson('/api/v1/bo-cua-toi', ['name' => $ten])->assertCreated()->json('data.id');
+}
+
+/** Bật, tắt công tắc "mở đủ chức năng" (plans.open_access). */
+function datGoiMo(bool $mo): void
+{
+    DB::table('settings')->where('name', 'plans.open_access')->update(['value' => $mo ? 'true' : 'false']);
+}

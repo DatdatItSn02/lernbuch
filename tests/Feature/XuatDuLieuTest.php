@@ -2,6 +2,7 @@
 
 use App\Models\User;
 use App\Support\TaiKhoan\XuatDuLieu;
+use Database\Seeders\NoiDungThuSeeder;
 use Illuminate\Support\Facades\DB;
 
 // G3 tuần 8, mục tự kiểm 5: tải dữ liệu của tôi (một file JSON).
@@ -85,4 +86,19 @@ it('khách xem thử 403; lần thứ 4 trong một giờ 429', function () {
         $this->actingAs($u)->get('/api/v1/toi/du-lieu')->assertOk();
     }
     $this->actingAs($u)->getJson('/api/v1/toi/du-lieu')->assertStatus(429);
+});
+
+it('G5 tuần 1: có own_cards (thẻ tự viết chưa xoá, kèm nghĩa và câu ví dụ) và bộ thẻ kèm mã thẻ', function () {
+    (new NoiDungThuSeeder)->tao();
+    $this->actingAs($u = User::factory()->create());
+    $bo = taoBo($this, 'Bộ xuất');
+    $the = (int) $this->postJson("/api/v1/bo-cua-toi/{$bo}/the-rieng", ['front' => 'Brezel', 'article' => 'die', 'meaning' => 'bánh xoắn', 'example' => 'Die Brezel ist gut.'])->json('data.id');
+    $xoa = (int) $this->postJson("/api/v1/bo-cua-toi/{$bo}/the-rieng", ['front' => 'Semmel', 'meaning' => 'bánh mì'])->json('data.id');
+    $this->deleteJson("/api/v1/bo-cua-toi/{$bo}/the/{$xoa}")->assertOk();
+
+    $d = taiVe($u);
+    expect($d['own_cards'])->toHaveCount(1)
+        ->and($d['own_cards'][0])->toMatchArray(['id' => $the, 'front' => 'Brezel', 'article' => 'die', 'meanings' => ['vi' => 'bánh xoắn']])
+        ->and($d['own_cards'][0]['example']['sentence'])->toBe('Die Brezel ist gut.')
+        ->and($d['decks'][0])->toMatchArray(['name' => 'Bộ xuất', 'card_ids' => [$the]]);
 });

@@ -32,7 +32,8 @@ class AiController extends Controller
     {
         $user = $this->nguoiDung($request);
         $hopLe = $request->validate(['card_id' => ['required', 'integer', 'min:1']]);
-        $the = NoiDung::cacThe($user)->where('cards.id', (int) $hopLe['card_id'])->first() ?? abort(404);
+        // Thẻ tự viết (G5 tuần 1) chưa dùng AI: bộ nhớ đệm AI lưu theo thẻ, chưa có luật cho chữ riêng của người học
+        $the = NoiDung::cacThe($user)->whereNull('cards.owner_user_id')->where('cards.id', (int) $hopLe['card_id'])->first() ?? abort(404);
         $id = (int) $the->id;
         $tu = (string) $the->front;
 
@@ -145,7 +146,7 @@ class AiController extends Controller
             ], $chu, 'exercise', (int) $cau->id));
         }
 
-        $the = NoiDung::cacThe($user)->where('cards.id', (int) $hopLe['card_id'])->first() ?? abort(404);
+        $the = NoiDung::cacThe($user)->whereNull('cards.owner_user_id')->where('cards.id', (int) $hopLe['card_id'])->first() ?? abort(404);
         $id = (int) $the->id;
 
         if (ChamBaiTap::fold($chu) === ChamBaiTap::fold((string) $the->front)) {
@@ -165,7 +166,7 @@ class AiController extends Controller
     {
         $user = $this->nguoiDung($request);
         $hopLe = $request->validate(['card_id' => ['required', 'integer', 'min:1'], 'text' => ChuNhap::luat(200)]);
-        $the = NoiDung::cacThe($user)->where('cards.id', (int) $hopLe['card_id'])->first() ?? abort(404);
+        $the = NoiDung::cacThe($user)->whereNull('cards.owner_user_id')->where('cards.id', (int) $hopLe['card_id'])->first() ?? abort(404);
         $id = (int) $the->id;
         $chu = ChuNhap::sach((string) $hopLe['text']);
 

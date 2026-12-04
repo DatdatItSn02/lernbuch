@@ -236,6 +236,8 @@ final class NoiDung
                 ]] : []),
                 ...(($sac = self::sacThai($t->extra ?? null)) !== null ? ['register' => $sac] : []),
                 ...(isset($muc[$id]) ? ['box' => $muc[$id]] : []),
+                // G5 tuần 1: thẻ tự viết của người học (chỉ chủ thẻ thấy)
+                ...(($t->owner_user_id ?? null) !== null ? ['own' => true] : []),
             ];
         }
 
@@ -298,7 +300,7 @@ final class NoiDung
     /** Cột cần cho tóm tắt thẻ. @return list<string> */
     public static function cotTomTat(): array
     {
-        return ['cards.id', 'cards.collection', 'cards.front', 'cards.article', 'cards.gender', 'cards.pos', 'cards.forms', 'cards.level', 'cards.level_min', 'cards.level_max', 'cards.image', 'cards.extra'];
+        return ['cards.id', 'cards.collection', 'cards.front', 'cards.article', 'cards.gender', 'cards.pos', 'cards.forms', 'cards.level', 'cards.level_min', 'cards.level_max', 'cards.image', 'cards.extra', 'cards.owner_user_id'];
     }
 
     /**

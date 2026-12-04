@@ -61,11 +61,16 @@ final class PhienHoc
      *
      * @return array<string, mixed>
      */
-    public static function tao(User $user, ?stdClass $chuDe, bool $chiOn, string $cheDo): array
+    public static function tao(User $user, ?stdClass $chuDe, bool $chiOn, string $cheDo, ?stdClass $bo = null): array
     {
         $now = now()->getTimestamp();
-        $on = self::layOn($user, $chuDe, $now, $cheDo);
-        [$moi, $chuDeMoi] = $chiOn ? [[], null] : self::layTuMoi($user, $chuDe, ! in_array($cheDo, self::CHE_DO_CAN_VI_DU, true), $cheDo);
+        $on = self::layOn($user, $chuDe, $now, $cheDo, $bo);
+        [$moi, $chuDeMoi] = match (true) {
+            $chiOn => [[], null],
+            // Bộ thẻ (G5 tuần 1): từ mới chỉ trong bộ, không đổi chủ đề đang học
+            $bo !== null => [self::moiCuaBo($user, $bo, $cheDo), null],
+            default => self::layTuMoi($user, $chuDe, ! in_array($cheDo, self::CHE_DO_CAN_VI_DU, true), $cheDo),
+        };
         $khoa = KhoaHoc::hienTai($user);
 
         $id = (int) DB::table('study_sessions')->insertGetId([
@@ -83,7 +88,7 @@ final class PhienHoc
             'id' => $id,
             'mode' => $cheDo,
             'started_at' => $now,
-            'topic' => $chuDe !== null ? NoiDung::tenGon($chuDe) : null,
+            'topic' => $bo !== null ? BoThe::tenGon($bo) : ($chuDe !== null ? NoiDung::tenGon($chuDe) : null),
             'new_topic' => $chuDeMoi !== null ? NoiDung::tenGon($chuDeMoi) : null,
             'counts' => ['review' => count($on), 'new' => count($moi)],
             'cards' => self::theChoPhien($user, self::xenKe($on, $moi), $cheDo),
@@ -116,12 +121,48 @@ final class PhienHoc
      *
      * @return array{review: int, new: int}
      */
-    public static function conLai(User $user, ?stdClass $chuDe, bool $chiOn, string $cheDo = 'flashcard'): array
+    public static function conLai(User $user, ?stdClass $chuDe, bool $chiOn, string $cheDo = 'flashcard', ?stdClass $bo = null): array
     {
         $hetHom = LapLich::dauNgayMai(now()->getTimestamp(), $user->timezone);
-        $on = self::locCheDo(self::denHan($user, $hetHom), $cheDo)->when($chuDe, fn (Builder $q, stdClass $t) => $q->where('cards.topic_id', $t->id))->count();
+        $on = self::locCheDo(self::denHan($user, $hetHom), $cheDo)->when($chuDe, fn (Builder $q, stdClass $t) => $q->where('cards.topic_id', $t->id))
+            ->when($bo, fn (Builder $q, stdClass $b) => BoThe::trongBo($q, (int) $b->id))->count();
+        $moi = match (true) {
+            $chiOn => 0,
+            $bo !== null => count(self::moiCuaBo($user, $bo, $cheDo)),
+            default => count(self::layTuMoi($user, $chuDe, false, $cheDo)[0]),
+        };
 
-        return ['review' => min($on, self::ON_TOI_DA, self::onConLai($user) ?? self::ON_TOI_DA), 'new' => $chiOn ? 0 : count(self::layTuMoi($user, $chuDe, false, $cheDo)[0])];
+        return ['review' => min($on, self::ON_TOI_DA, self::onConLai($user) ?? self::ON_TOI_DA), 'new' => $moi];
+    }
+
+    /**
+     * Gói học khi mất mạng của một bộ thẻ: như goiOffline, thẻ theo thứ tự trong bộ; collection 'deck' để phiên chung
+     * lập trên máy không lấy từ mới từ bộ (như máy chủ).
+     *
+     * @return array<string, mixed>
+     */
+    public static function goiBo(User $user, stdClass $bo): array
+    {
+        $ids = BoThe::xep(BoThe::trongBo(NoiDung::cacThe($user), (int) $bo->id))
+            ->limit(self::GOI_TOI_DA)->pluck('cards.id')->map(fn ($v) => (int) $v)->all();
+
+        return [
+            'topic' => [...BoThe::tenGon($bo), 'collection' => 'deck'],
+            'timezone' => $user->timezone,
+            'new_per_session' => UserSetting::cua($user)['new_per_session'],
+            'saved_at' => now()->getTimestamp(),
+            'cards' => self::theChoPhien($user, $ids, 'mixed'),
+        ];
+    }
+
+    /** @return list<int> từ chưa học của bộ theo thứ tự trong bộ, số lượng như chủ đề (0 = tất cả, tối đa MOI_TOI_DA) */
+    private static function moiCuaBo(User $user, stdClass $bo, string $cheDo): array
+    {
+        $muon = UserSetting::cua($user)['new_per_session'];
+        $n = $muon === 0 ? self::MOI_TOI_DA : $muon;
+
+        return BoThe::xep(BoThe::trongBo(self::locCheDo(self::chuaHoc($user), $cheDo), (int) $bo->id))
+            ->limit($n)->pluck('cards.id')->map(fn ($v) => (int) $v)->all();
     }
 
     /** Lọc thẻ theo chế độ: Đặt câu chỉ lấy thẻ có câu ví dụ chính. */
@@ -250,7 +291,7 @@ final class PhienHoc
     }
 
     /** @return list<int> */
-    private static function layOn(User $user, ?stdClass $chuDe, int $now, string $cheDo): array
+    private static function layOn(User $user, ?stdClass $chuDe, int $now, string $cheDo, ?stdClass $bo = null): array
     {
         $toiDa = min(self::ON_TOI_DA, self::onConLai($user) ?? self::ON_TOI_DA);
 
@@ -260,6 +301,7 @@ final class PhienHoc
 
         return self::locCheDo(self::denHan($user, LapLich::dauNgayMai($now, $user->timezone)), $cheDo)
             ->when($chuDe, fn (Builder $q, stdClass $t) => $q->where('cards.topic_id', $t->id))
+            ->when($bo, fn (Builder $q, stdClass $b) => BoThe::trongBo($q, (int) $b->id))
             ->orderBy('p.due_at')->orderBy('cards.id')->limit($toiDa)->pluck('cards.id')->map(fn ($v) => (int) $v)->all();
     }
 

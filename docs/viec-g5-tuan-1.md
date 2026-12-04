@@ -213,10 +213,10 @@ App (`i18n/vi.ts`, `en.ts`), nhóm `boThe` trừ hai dòng cuối:
 
 ### Đợt 1: máy chủ
 
-- [ ] 1.3, 1.4: `BoThe`, `TheRieng`. 1.5: `BoTheController`, route, 3 mã lỗi, `ROUTE_THAM_SO`.
-- [ ] 1.6: `phamVi`, `PhienHoc` (`tao`, `conLai`, `goiBo`).
-- [ ] 1.7: `own`, AI và báo lỗi, `VietCau`, xoá tài khoản, tải dữ liệu, hai trang quyền riêng tư.
-- [ ] Test Pest ở mục 3 (dòng 1 đến 7). `php -l`, đẩy, đọc CI.
+- [x] 1.3, 1.4: `BoThe`, `TheRieng`. 1.5: `BoTheController`, route, 3 mã lỗi, `ROUTE_THAM_SO`.
+- [x] 1.6: `phamVi`, `PhienHoc` (`tao`, `conLai`, `goiBo`).
+- [x] 1.7: `own`, AI và báo lỗi, `VietCau`, xoá tài khoản, tải dữ liệu, hai trang quyền riêng tư.
+- [x] Test Pest ở mục 3 (dòng 1 đến 7). `php -l`, đẩy, đọc CI.
 
 ### Đợt 2: app
 

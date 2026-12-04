@@ -4,6 +4,7 @@ namespace App\Support\TaiKhoan;
 
 use App\Models\DataRequest;
 use App\Models\User;
+use App\Support\NoiDung;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -119,6 +120,17 @@ final class XuatDuLieu
 
             return $mang;
         })->all()));
+
+        // Thẻ tự viết (G5 tuần 1), kể cả thẻ đã xoá chưa dọn hẳn thì không đưa
+        $theRieng = DB::table('cards')->where('owner_user_id', $user->id)->whereNull('deleted_at')->orderBy('id')
+            ->get(['id', 'front', 'article', 'forms', 'note', 'created_at']);
+        $nghia = NoiDung::nghia($theRieng->pluck('id')->map(fn ($v) => (int) $v)->all());
+        $viDu = DB::table('card_examples')->whereIn('card_id', $theRieng->pluck('id'))->where('sort', 0)->get(['card_id', 'sentence', 'translations'])->keyBy('card_id');
+        $ra(',"own_cards":'.$ma($theRieng->map(fn (object $t): array => [
+            ...(array) $t,
+            'meanings' => (object) ($nghia[(int) $t->id] ?? []),
+            'example' => isset($viDu[$t->id]) ? ['sentence' => (string) $viDu[$t->id]->sentence, 'translations' => json_decode((string) $viDu[$t->id]->translations, true)] : null,
+        ])->all()));
 
         $ra(',"social_accounts":'.$ma(DB::table('social_accounts')->where('user_id', $user->id)->orderBy('id')->get(['provider', 'email', 'created_at'])->all()));
         $ra(',"push_devices":'.DB::table('push_subscriptions')->where('user_id', $user->id)->count());

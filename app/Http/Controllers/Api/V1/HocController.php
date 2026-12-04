@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
+use App\Support\Hoc\BoThe;
 use App\Support\Hoc\CaiDatHoc;
 use App\Support\Hoc\GhiLuotCham;
 use App\Support\Hoc\HomNay;
@@ -37,7 +39,8 @@ class HocController extends Controller
             'mode' => ['sometimes', Rule::in(CaiDatHoc::CHE_DO)],
         ]);
 
-        $phien = PhienHoc::tao($user, self::chuDe($hopLe['topic'] ?? null), (bool) ($hopLe['review_only'] ?? false), (string) ($hopLe['mode'] ?? 'flashcard'));
+        [$chuDe, $bo] = self::phamVi($hopLe['topic'] ?? null, $user);
+        $phien = PhienHoc::tao($user, $chuDe, (bool) ($hopLe['review_only'] ?? false), (string) ($hopLe['mode'] ?? 'flashcard'), $bo);
 
         return response()->json(['data' => $phien], 201);
     }
@@ -46,7 +49,12 @@ class HocController extends Controller
     public function taiChuDe(Request $request, string $slug): JsonResponse
     {
         $user = $this->nguoiDung($request);
-        $chuDe = self::chuDe($slug);
+        [$chuDe, $bo] = self::phamVi($slug, $user);
+
+        if ($bo !== null) {
+            return response()->json(['data' => PhienHoc::goiBo($user, $bo)]);
+        }
+
         assert($chuDe !== null);
 
         return response()->json(['data' => PhienHoc::goiOffline($user, $chuDe)]);
@@ -61,8 +69,10 @@ class HocController extends Controller
             'che_do' => ['sometimes', Rule::in(CaiDatHoc::CHE_DO)],
         ]);
 
+        [$chuDe, $bo] = self::phamVi($hopLe['chu_de'] ?? null, $user);
+
         return response()->json(['data' => PhienHoc::conLai(
-            $user, self::chuDe($hopLe['chu_de'] ?? null), (bool) ($hopLe['on'] ?? false), (string) ($hopLe['che_do'] ?? 'flashcard'),
+            $user, $chuDe, (bool) ($hopLe['on'] ?? false), (string) ($hopLe['che_do'] ?? 'flashcard'), $bo,
         )]);
     }
 
@@ -93,6 +103,19 @@ class HocController extends Controller
         ], array_values($hopLe['reviews']));
 
         return response()->json(['data' => GhiLuotCham::ghi($user, $luot)]);
+    }
+
+    /**
+     * Phạm vi của phiên theo slug: [chủ đề, bộ thẻ], một trong hai hoặc cả hai null. Slug dạng bo-<id> luôn là bộ thẻ
+     * (G5 tuần 1); bộ không có hay của người khác thì 404.
+     *
+     * @return array{0: stdClass|null, 1: stdClass|null}
+     */
+    private static function phamVi(?string $slug, User $user): array
+    {
+        $boId = BoThe::idTuSlug($slug);
+
+        return $boId !== null ? [null, BoThe::lay($user, $boId)] : [self::chuDe($slug), null];
     }
 
     private static function chuDe(?string $slug): ?stdClass

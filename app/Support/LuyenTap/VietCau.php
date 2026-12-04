@@ -20,7 +20,7 @@ final class VietCau
     public static function phien(User $user, array $cap, int $n): array
     {
         $n = max(self::N_TOI_THIEU, min(self::N_TOI_DA, $n));
-        $q = NoiDung::locCap(NoiDung::cacThe($user)->where('cards.collection', 'vocab')
+        $q = NoiDung::locCap(NoiDung::cacThe($user)->whereNull('cards.owner_user_id')->where('cards.collection', 'vocab')
             ->leftJoin('card_progress as p', fn (JoinClause $j) => $j->on('p.card_id', '=', 'cards.id')->where('p.user_id', '=', $user->id))->whereNull('p.suspended_at'), $cap);
         $dong = $q->orderByRaw('p.card_id IS NULL')->orderByRaw('COALESCE(p.box, 0)')->inRandomOrder()->limit($n)->get(NoiDung::cotTomTat());
 
