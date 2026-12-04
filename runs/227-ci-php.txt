@@ -1,0 +1,231 @@
+workflow: ci  job: php  status: cancelled
+commit: 9d23c9caf306814f0420e479e73a3171479b8429  ref: work/g5-tuan2  run: 47355602556
+
+✘ Pint (định dạng code)
+✔ composer audit (lỗ hổng đã biết của gói PHP)
+✘ Larastan (phân tích tĩnh)
+✔ Dựng database tham chiếu từ schema.sql
+✔ Migrate lên
+✔ Khớp với schema.sql (0 khác biệt)
+✔ Quy ước LoWo (không khoá ngoại, thời gian số nguyên)
+✔ Migrate xuống hết
+✔ Sau khi xuống chỉ còn bảng migrations
+
+----- cuối log -----
+mysql: [Warning] Using a password on the command line interface can be insecure.
+mysql: [Warning] Using a password on the command line interface can be insecure.
+Máy chủ database: 11.4.14-MariaDB-ubu2404
+PHP 8.4.28 (cli) (built: Nov 21 2026 08:43:41) (NTS)
+::group::Pint (định dạng code)
+
+  .................................................⨯.⨯..................⨯.....
+  ............................................................................
+  .............................⨯..............................................
+  .....................................................⨯......................
+  ............................................................................
+  ............................................................................
+  ....................................
+
+  ──────────────────────────────────────────────────────────────────── Laravel  
+    FAIL   ......................................... 492 files, 5 style issues  
+  ⨯ app/Support/CongKhai/ChuNguPhap.php                           phpdoc_align  
+  @@ -110,7 +110,7 @@
+        * Chọn một thứ tiếng của chuỗi nhiều tiếng (khối có L, hay kết quả tachTieng): tiếng của trang, rồi en, vi, zh.
+        *
+        * @param  array<string, mixed>  $o
+  -     * @return array{lang: string|null, text: string}|null  lang null khi chỉ có một chuỗi (main)
+  +     * @return array{lang: string|null, text: string}|null lang null khi chỉ có một chuỗi (main)
+        */
+       public static function chonTieng(array $o, string $tieng): ?array
+       {
+  
+  ⨯ bootstrap/app.php                                          ordered_imports  
+  @@ -11,8 +11,8 @@
+   use Illuminate\Foundation\Application;
+   use Illuminate\Foundation\Configuration\Exceptions;
+   use Illuminate\Foundation\Configuration\Middleware;
+  +use Illuminate\Http\Request;
+   use Illuminate\Routing\Middleware\SubstituteBindings;
+  -use Illuminate\Http\Request;
+   use Illuminate\Support\Facades\Route;
+   
+   return Application::configure(basePath: dirname(__DIR__))
+  
+  ⨯ tests/Feature/CongKhaiTuTest.php fully_qualified_strict_types, ordered_imp  
+  @@ -1,5 +1,6 @@
+   <?php
+   
+  +use App\Models\User;
+   use App\Support\CongKhai\CongKhai;
+   use Database\Seeders\NoiDungThuSeeder;
+   use Illuminate\Support\Facades\DB;
+  @@ -8,7 +9,7 @@
+   
+   beforeEach(function () {
+       $this->seed();
+  -    $this->chu = \App\Models\User::factory()->create();
+  +    $this->chu = User::factory()->create();
+       $this->m = (new NoiDungThuSeeder)->tao(chuTheRieng: $this->chu->id);
+       batCongKhai();
+   });
+  
+  ⨯ tests/Feature/HieuNangHocTest.php fully_qualified_strict_types, ordered_im  
+  @@ -1,6 +1,7 @@
+   <?php
+   
+   use App\Models\User;
+  +use App\Support\CongKhai\CongKhai;
+   use App\Support\NoiDung;
+   use Carbon\CarbonImmutable;
+   use Illuminate\Support\Facades\DB;
+  @@ -221,7 +222,7 @@
+       batCongKhai();
+       config(['app.cong_khai_moi_phut' => 100_000]);
+       $mot = DB::table('cards')->where('id', $theMoi[0])->first(['id', 'front']);
+  -    $duongTu = parse_url(\App\Support\CongKhai\CongKhai::duongThe('vi', (int) $mot->id, (string) $mot->front), PHP_URL_PATH);
+  +    $duongTu = parse_url(CongKhai::duongThe('vi', (int) $mot->id, (string) $mot->front), PHP_URL_PATH);
+       $ketQua['GET /vi/wort/{khoa}'] = doThoiGian(fn () => $this->get($duongTu)->assertOk());
+       $ketQua['GET /vi/grammatik/{slug}'] = doThoiGian(fn () => $this->get("/vi/grammatik/{$lt['bai']}")->assertOk());
+       $ketQua['GET /vi/grammatik'] = doThoiGian(fn () => $this->get('/vi/grammatik')->assertOk());
+  
+  ⨯ tests/Pest.php               fully_qualified_strict_types, ordered_imports  
+  @@ -6,6 +6,7 @@
+   use App\Support\Ai\CaiDatAi;
+   use App\Support\Ai\DanhSachThu;
+   use App\Support\Ai\DongYAi;
+  +use App\Support\CongKhai\CongKhai;
+   use App\Support\NhapNoiDung\LuotNhap;
+   use App\Support\PhatAm\BoChamGia;
+   use Carbon\CarbonImmutable;
+  @@ -326,5 +327,5 @@
+   /** G5 tuần 2: bật, tắt trang công khai (settings he_thong.cong_khai) thẳng trong database. */
+   function batCongKhai(bool $bat = true): void
+   {
+  -    DB::table('settings')->upsert([['name' => \App\Support\CongKhai\CongKhai::TEN, 'value' => json_encode($bat), 'is_secret' => 0, 'updated_at' => time()]], ['name'], ['value']);
+  +    DB::table('settings')->upsert([['name' => CongKhai::TEN, 'value' => json_encode($bat), 'is_secret' => 0, 'updated_at' => time()]], ['name'], ['value']);
+   }
+  
+
+✘ Pint (định dạng code)
+::endgroup::
+::group::composer audit (lỗ hổng đã biết của gói PHP)
+No security vulnerability advisories found.
+✔ composer audit (lỗ hổng đã biết của gói PHP)
+::endgroup::
+::group::Larastan (phân tích tĩnh)
+Note: Using configuration file /home/runner/work/lernbuch/lernbuch/phpstan.neon.
+::error file=app/Support/CongKhai/CongKhai.php,line=323,col=0::Parameter #1 $array (list<mixed>) of array_values is already a list, call has no effect.
+ ------ ----------------------------------------------------------------------- 
+  Line   app/Support/CongKhai/CongKhai.php                                      
+ ------ ----------------------------------------------------------------------- 
+  323    Parameter #1 $array (list<mixed>) of array_values is already a list,   
+         call has no effect.                                                    
+         🪪  arrayValues.list                                                   
+         💡  Because the type is coming from a PHPDoc, you can turn off this    
+         check by setting treatPhpDocTypesAsCertain: false in your phpstan.neo  
+         n.                                                                     
+ ------ ----------------------------------------------------------------------- 
+
+
+ [ERROR] Found 1 error                                                          
+
+✘ Larastan (phân tích tĩnh)
+::endgroup::
+::group::Dựng database tham chiếu từ schema.sql
+mysql: [Warning] Using a password on the command line interface can be insecure.
+mysql: [Warning] Using a password on the command line interface can be insecure.
+✔ Dựng database tham chiếu từ schema.sql
+::endgroup::
+::group::Migrate lên
+
+   INFO  Preparing database.  
+
+  Creating migration table ....................................... 5.07ms DONE
+
+   INFO  Running migrations.  
+
+  2026_11_25_000001_create_identity_tables ..................... 192.00ms DONE
+  2026_11_25_000002_create_content_tables ...................... 341.97ms DONE
+  2026_11_25_000003_create_learning_tables ..................... 131.71ms DONE
+  2026_11_25_000004_create_ai_tables ............................ 99.35ms DONE
+  2026_11_25_000005_create_billing_tables ...................... 185.42ms DONE
+  2026_11_25_000006_create_engagement_tables .................... 59.85ms DONE
+  2026_11_25_000007_create_support_config_tables ............... 105.34ms DONE
+  2026_11_25_000008_create_classroom_tables ..................... 85.07ms DONE
+  2026_11_25_000009_create_framework_tables ..................... 63.30ms DONE
+  2026_11_27_000001_add_base_lang_to_grammar_lessons_and_exercise_sets  30.67ms DONE
+  2026_11_27_000002_add_group_name_and_extra_to_exercises ........ 6.33ms DONE
+  2026_11_27_000003_mark_lernbuch_sources_allowed ................ 0.79ms DONE
+  2026_11_27_000004_change_exercises_sig_to_utf8mb4_bin .......... 6.51ms DONE
+  2026_11_27_000005_add_no_coin_reason_to_review_logs ............ 7.53ms DONE
+  2026_11_27_000006_add_exercise_progress_columns ............... 17.61ms DONE
+  2026_11_29_000001_ai_prompt_ban_2 .............................. 1.57ms DONE
+  2026_11_30_000001_trang_tro_giup_mau ........................... 2.47ms DONE
+  2026_12_01_000001_nhap_noi_dung ............................... 45.35ms DONE
+  2026_12_08_000001_g3_ngu_phap_bai_tap ......................... 54.74ms DONE
+  2026_12_09_000001_quan_tri_cao_nhat_cho_tai_khoan_cu   Quản trị cao nhất: đã gán cho 0 tài khoản nhân viên chưa có vai trò.
+.......... 11.39ms DONE
+  2026_12_15_000001_faq_tieng_anh ................................ 1.07ms DONE
+  2026_12_22_000001_ban_dich_noi_dung ........................... 22.42ms DONE
+  2026_12_29_000001_tam_ngung_va_cau_sai ......................... 4.91ms DONE
+  2027_01_05_000001_nhac_hoc ..................................... 2.35ms DONE
+  2027_01_12_000001_so_loi ...................................... 12.10ms DONE
+
+✔ Migrate lên
+::endgroup::
+::group::Khớp với schema.sql (0 khác biệt)
+95 bảng tham chiếu, 95 bảng so sánh, 0 khác biệt
+✔ Khớp với schema.sql (0 khác biệt)
+::endgroup::
+::group::Quy ước LoWo (không khoá ngoại, thời gian số nguyên)
+0 vi phạm quy ước
+✔ Quy ước LoWo (không khoá ngoại, thời gian số nguyên)
+::endgroup::
+::group::Migrate xuống hết
+
+   INFO  Rolling back migrations.  
+
+  2027_01_12_000001_so_loi ....................................... 3.79ms DONE
+  2027_01_05_000001_nhac_hoc ..................................... 2.72ms DONE
+  2026_12_29_000001_tam_ngung_va_cau_sai ......................... 4.82ms DONE
+  2026_12_22_000001_ban_dich_noi_dung ............................ 1.59ms DONE
+  2026_12_15_000001_faq_tieng_anh ................................ 0.04ms DONE
+  2026_12_09_000001_quan_tri_cao_nhat_cho_tai_khoan_cu ........... 0.04ms DONE
+  2026_12_08_000001_g3_ngu_phap_bai_tap .......................... 9.81ms DONE
+  2026_12_01_000001_nhap_noi_dung ............................... 16.58ms DONE
+  2026_11_30_000001_trang_tro_giup_mau ........................... 0.05ms DONE
+  2026_11_29_000001_ai_prompt_ban_2 .............................. 0.04ms DONE
+  2026_11_27_000006_add_exercise_progress_columns ............... 12.47ms DONE
+  2026_11_27_000005_add_no_coin_reason_to_review_logs ............ 6.29ms DONE
+  2026_11_27_000004_change_exercises_sig_to_utf8mb4_bin .......... 6.24ms DONE
+  2026_11_27_000003_mark_lernbuch_sources_allowed ................ 0.69ms DONE
+  2026_11_27_000002_add_group_name_and_extra_to_exercises ........ 6.06ms DONE
+  2026_11_27_000001_add_base_lang_to_grammar_lessons_and_exercise_sets  27.40ms DONE
+  2026_11_25_000009_create_framework_tables ..................... 11.40ms DONE
+  2026_11_25_000008_create_classroom_tables ...................... 7.69ms DONE
+  2026_11_25_000007_create_support_config_tables ................. 9.28ms DONE
+  2026_11_25_000006_create_engagement_tables ..................... 6.67ms DONE
+  2026_11_25_000005_create_billing_tables ....................... 16.19ms DONE
+  2026_11_25_000004_create_ai_tables ............................. 9.35ms DONE
+  2026_11_25_000003_create_learning_tables ...................... 17.81ms DONE
+  2026_11_25_000002_create_content_tables ....................... 30.18ms DONE
+  2026_11_25_000001_create_identity_tables ...................... 19.19ms DONE
+
+✔ Migrate xuống hết
+::endgroup::
+::group::Sau khi xuống chỉ còn bảng migrations
+mysql: [Warning] Using a password on the command line interface can be insecure.
+✔ Sau khi xuống chỉ còn bảng migrations
+::endgroup::
+::group::Migrate lên lại
+
+   INFO  Running migrations.  
+
+  2026_11_25_000001_create_identity_tables ..................... 169.77ms DONE
+  2026_11_25_000002_create_content_tables ...................... 370.02ms DONE
+  2026_11_25_000003_create_learning_tables ..................... 144.48ms DONE
+  2026_11_25_000004_create_ai_tables ........................... 108.15ms DONE
+  2026_11_25_000005_create_billing_tables ...................... 228.54ms DONE
+  2026_11_25_000006_create_engagement_tables .................... 60.62ms DONE
+  2026_11_25_000007_create_support_config_tables ............... 115.64ms DONE
+  2026_11_25_000008_create_classroom_tables 
