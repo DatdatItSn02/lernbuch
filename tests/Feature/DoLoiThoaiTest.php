@@ -3,7 +3,6 @@
 use App\Models\User;
 use App\Support\Ai\BoNoi\LoiBoNoi;
 use App\Support\Ai\BoNoi\TraLoiAi;
-use App\Support\Ai\BoNoi\YeuCauAi;
 use App\Support\Nghe\DoLoiThoai;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;

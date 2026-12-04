@@ -122,7 +122,7 @@ final class DoLoiThoai
             self::ghi($videoId, $clipId, $model, 'ok', $tl, $ms, $cd);
 
             try {
-                $cau = LoiThoai::doc(implode("\n", array_map(fn (array $c) => $c['t'].' '.$c['text'], $tho)))['cau'];
+                $cau = LoiThoai::doc(self::thanhLoiThoai($tho))['cau'];
             } catch (ValidationException) {
                 return ['trang_thai' => 'loi_thoai_hong', 'so_cau_tho' => count($tho)] + $soDo + $ra;
             }
@@ -244,6 +244,31 @@ final class DoLoiThoai
         }
 
         return $ra;
+    }
+
+    /**
+     * Ghép câu AI thành lời thoại dạng "mốc chữ" mỗi dòng. Câu có mốc sai dạng hay lùi so với câu trước thì chỉ có chữ
+     * (LoiThoai nối vào câu trước), để mốc không bị đọc thành chữ.
+     *
+     * @param  list<array{t: string, text: string}>  $tho
+     */
+    private static function thanhLoiThoai(array $tho): string
+    {
+        $dong = [];
+        $truoc = -1;
+
+        foreach ($tho as $c) {
+            $ms = self::ms($c['t']);
+
+            if ($ms !== null && $ms >= $truoc) {
+                $dong[] = $c['t'].' '.$c['text'];
+                $truoc = $ms;
+            } else {
+                $dong[] = $c['text'];
+            }
+        }
+
+        return implode("\n", $dong);
     }
 
     /** @param list<array{t: string, text: string}> $tho */

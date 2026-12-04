@@ -101,7 +101,7 @@ class DoLoiThoaiLenh extends Command
                 Sleep::for(max(0.0, (float) $this->option('nghi')))->seconds();
             }
 
-            $r = DoLoiThoai::do($v['video'], $v['bai'], $fps, is_string($model) ? $model : null);
+            $r = DoLoiThoai::do($v['video'], $v['bai'], $fps, $model);
             $kq[] = $r;
             $this->inMot($r);
 
