@@ -26,17 +26,6 @@
       "ly_do": null
     },
     {
-      "ma": "10055",
-      "ref": "10055-5",
-      "ten": "CSP: script-src unsafe-inline",
-      "muc": "Medium",
-      "so_cho": 1,
-      "duong": [
-        "/admin"
-      ],
-      "ly_do": null
-    },
-    {
       "ma": "10098",
       "ref": "10098",
       "ten": "Cross-Domain Misconfiguration",
@@ -53,14 +42,25 @@
   "medium_co_ly_do": [
     {
       "ma": "10055",
+      "ref": "10055-5",
+      "ten": "CSP: script-src unsafe-inline",
+      "muc": "Medium",
+      "so_cho": 1,
+      "duong": [
+        "/admin"
+      ],
+      "ly_do": "CSP script-src 'unsafe-inline' (và 'unsafe-eval') chỉ ở trang quản trị: Filament, Livewire, Alpine cần script viết thẳng; trang quản trị chỉ nhân viên đăng nhập mới vào"
+    },
+    {
+      "ma": "10055",
       "ref": "10055-6",
       "ten": "CSP: style-src unsafe-inline",
       "muc": "Medium",
       "so_cho": 5,
       "duong": [
         "/",
-        "/app",
-        "/sitemap.xml"
+        "/ngon-ngu",
+        "/quyen-rieng-tu"
       ],
       "ly_do": "CSP style-src 'unsafe-inline': Tailwind và React đặt style trực tiếp trên phần tử (style={...}); script vẫn chỉ chạy theo nonce"
     }
@@ -86,7 +86,7 @@
       "so_cho": 5,
       "duong": [
         "/",
-        "/app",
+        "/ngon-ngu",
         "/quyen-rieng-tu"
       ],
       "ly_do": null
@@ -96,10 +96,10 @@
       "ref": "90004-2",
       "ten": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
       "muc": "Low",
-      "so_cho": 4,
+      "so_cho": 3,
       "duong": [
         "/",
-        "/app",
+        "/dieu-khoan",
         "/quyen-rieng-tu"
       ],
       "ly_do": null
@@ -112,7 +112,7 @@
       "so_cho": 5,
       "duong": [
         "/",
-        "/app",
+        "/icons/icon-192.png",
         "/manifest.webmanifest"
       ],
       "ly_do": null
@@ -126,7 +126,7 @@
       "duong": [
         "/build/assets/taiKhoan-JrVmCfay.js",
         "/js/filament/actions/actions.js",
-        "/js/filament/notifications/notifications.js"
+        "/js/filament/filament/app.js"
       ],
       "ly_do": null
     },
@@ -163,7 +163,7 @@
       "duong": [
         "/build/assets/app-CGVd5jYZ.css",
         "/build/assets/taiKhoan-JrVmCfay.js",
-        "/fonts/filament/filament/inter/index.css"
+        "/icons/icon-192.png"
       ],
       "ly_do": null
     }
@@ -222,8 +222,8 @@
       "so_cho": 5,
       "duong": [
         "/",
-        "/admin",
-        "/app"
+        "/dieu-khoan",
+        "/ngon-ngu"
       ],
       "ly_do": null
     },
@@ -232,7 +232,7 @@
       "ref": "10015",
       "ten": "Re-examine Cache-control Directives",
       "muc": "Informational",
-      "so_cho": 4,
+      "so_cho": 5,
       "duong": [
         "/",
         "/app",
@@ -258,11 +258,11 @@
       "ref": "10049-3",
       "ten": "Storable and Cacheable Content",
       "muc": "Informational",
-      "so_cho": 3,
+      "so_cho": 4,
       "duong": [
         "/build/assets/app-CGVd5jYZ.css",
-        "/manifest.webmanifest",
-        "/robots.txt"
+        "/icons/icon-192.png",
+        "/manifest.webmanifest"
       ],
       "ly_do": null
     }

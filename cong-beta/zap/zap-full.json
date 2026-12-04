@@ -4,39 +4,18 @@
   "high": [],
   "medium_chua_ly_do": [
     {
-      "ma": "40040",
-      "ref": "40040-2",
-      "ten": "CORS Misconfiguration",
-      "muc": "Medium",
-      "so_cho": 5,
-      "duong": [
-        "/api/v1/hoc/phien",
-        "/api/v1/toi/cai-dat"
-      ],
-      "ly_do": null
-    },
-    {
       "ma": "10055",
-      "ref": "10055-13",
-      "ten": "CSP: Failure to Define Directive with No Fallback",
+      "ref": "10055-10",
+      "ten": "CSP: script-src unsafe-eval",
       "muc": "Medium",
       "so_cho": 1,
       "duong": [
         "/admin"
       ],
       "ly_do": null
-    },
-    {
-      "ma": "10055",
-      "ref": "10055-4",
-      "ten": "CSP: Wildcard Directive",
-      "muc": "Medium",
-      "so_cho": 1,
-      "duong": [
-        "/admin"
-      ],
-      "ly_do": null
-    },
+    }
+  ],
+  "medium_co_ly_do": [
     {
       "ma": "10055",
       "ref": "10055-5",
@@ -46,34 +25,8 @@
       "duong": [
         "/admin"
       ],
-      "ly_do": null
+      "ly_do": "CSP script-src 'unsafe-inline' (và 'unsafe-eval') chỉ ở trang quản trị: Filament, Livewire, Alpine cần script viết thẳng; trang quản trị chỉ nhân viên đăng nhập mới vào"
     },
-    {
-      "ma": "10098",
-      "ref": "10098",
-      "ten": "Cross-Domain Misconfiguration",
-      "muc": "Medium",
-      "so_cho": 4,
-      "duong": [
-        "/api/v1/bo-the",
-        "/api/v1/chu-de",
-        "/api/v1/hom-nay"
-      ],
-      "ly_do": null
-    },
-    {
-      "ma": "90028",
-      "ref": "90028-1",
-      "ten": "Insecure HTTP Method - DELETE",
-      "muc": "Medium",
-      "so_cho": 1,
-      "duong": [
-        "/api/v1/tra-tu/lich-su"
-      ],
-      "ly_do": null
-    }
-  ],
-  "medium_co_ly_do": [
     {
       "ma": "10055",
       "ref": "10055-6",
@@ -86,6 +39,17 @@
         "/sitemap.xml"
       ],
       "ly_do": "CSP style-src 'unsafe-inline': Tailwind và React đặt style trực tiếp trên phần tử (style={...}); script vẫn chỉ chạy theo nonce"
+    },
+    {
+      "ma": "90028",
+      "ref": "90028-1",
+      "ten": "Insecure HTTP Method - DELETE",
+      "muc": "Medium",
+      "so_cho": 1,
+      "duong": [
+        "/api/v1/tra-tu/lich-su"
+      ],
+      "ly_do": "DELETE là cách API REST xoá dữ liệu của chính người học (lịch sử tra từ, cuộc trò chuyện AI, bài AI); cần đăng nhập, XSRF và chỉ xoá được mục của mình (DuLieuNguoiKhacTest)"
     }
   ],
   "low": [
@@ -129,10 +93,9 @@
       "ref": "90027",
       "ten": "Cookie Slack Detector",
       "muc": "Low",
-      "so_cho": 4,
+      "so_cho": 1,
       "duong": [
-        "/",
-        "/api/v1/toi/cai-dat"
+        "/"
       ],
       "ly_do": null
     },
@@ -141,7 +104,7 @@
       "ref": "90004-2",
       "ten": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
       "muc": "Low",
-      "so_cho": 4,
+      "so_cho": 5,
       "duong": [
         "/",
         "/app",
@@ -184,7 +147,7 @@
       "duong": [
         "/",
         "/app",
-        "/dieu-khoan"
+        "/quyen-rieng-tu"
       ],
       "ly_do": null
     },
@@ -219,9 +182,22 @@
       "ref": "10050-2",
       "ten": "Retrieved from Cache",
       "muc": "Informational",
-      "so_cho": 2,
+      "so_cho": 1,
       "duong": [
         "/ui/v1/icons/mail/images/favicon_gmail_2026_v2.ico"
+      ],
+      "ly_do": null
+    },
+    {
+      "ma": "40040",
+      "ref": "40040-1",
+      "ten": "CORS Header",
+      "muc": "Informational",
+      "so_cho": 5,
+      "duong": [
+        "/api/v1",
+        "/api/v1/bai-tap",
+        "/api/v1/hoc/luot-cham"
       ],
       "ly_do": null
     },
@@ -241,9 +217,11 @@
       "ref": "90027",
       "ten": "Cookie Slack Detector",
       "muc": "Informational",
-      "so_cho": 1,
+      "so_cho": 4,
       "duong": [
-        "/api/v1/hoc/phien"
+        "/api/v1/hoc/luot-cham",
+        "/api/v1/hoc/phien",
+        "/api/v1/toi/cai-dat"
       ],
       "ly_do": null
     },
@@ -252,9 +230,8 @@
       "ref": "120000-1",
       "ten": "Information Disclosure - Information in Browser localStorage",
       "muc": "Informational",
-      "so_cho": 4,
+      "so_cho": 2,
       "duong": [
-        "/app/cai-dat",
         "/app/hom-nay"
       ],
       "ly_do": null
@@ -291,7 +268,7 @@
       "duong": [
         "/",
         "/app",
-        "/dieu-khoan"
+        "/quyen-rieng-tu"
       ],
       "ly_do": null
     },
@@ -313,11 +290,11 @@
       "ref": "10049-3",
       "ten": "Storable and Cacheable Content",
       "muc": "Informational",
-      "so_cho": 3,
+      "so_cho": 4,
       "duong": [
         "/build/assets/app-CGVd5jYZ.css",
-        "/manifest.webmanifest",
-        "/robots.txt"
+        "/icons/icon-192.png",
+        "/manifest.webmanifest"
       ],
       "ly_do": null
     },
@@ -329,8 +306,8 @@
       "so_cho": 5,
       "duong": [
         "/",
-        "/api/v1/hoc/phien",
-        "/api/v1/toi/cai-dat"
+        "/api/v1/hoc/luot-cham",
+        "/api/v1/hoc/phien"
       ],
       "ly_do": null
     }
