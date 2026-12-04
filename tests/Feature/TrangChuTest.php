@@ -89,10 +89,48 @@ it('số liệu đếm từ database (chỉ nội dung đã xuất bản, không
         ->assertSee(number_format($the, 0, ',', ',').' flashcards');
 });
 
-it('robots.txt cho dò trang công khai, chặn /admin, /api, /app', function () {
-    $robots = (string) file_get_contents(public_path('robots.txt'));
+it('robots.txt do máy chủ dựng: cho dò trang công khai, chặn /admin, /api, /app; dòng Sitemap chỉ khi công tắc bật', function () {
+    expect(file_exists(public_path('robots.txt')))->toBeFalse('file tĩnh public/robots.txt che mất route');
 
-    expect($robots)->toContain('User-agent: *')
+    $tat = $this->get('/robots.txt')->assertOk()->assertHeader('Content-Type', 'text/plain; charset=UTF-8')->getContent();
+    expect($tat)->toContain('User-agent: *')
         ->toContain("Disallow: /admin\n")->toContain("Disallow: /api\n")->toContain("Disallow: /app\n")
-        ->not->toMatch('/^Disallow:\s*\/\s*$/m');
+        ->not->toMatch('/^Disallow:\s*\/\s*$/m')->not->toContain('Sitemap:');
+
+    batCongKhai();
+    $bat = $this->get('/robots.txt')->assertOk()->getContent();
+    expect($bat)->toContain('Sitemap: '.url('/sitemap.xml'))->toContain("Disallow: /admin\n")->toContain("Disallow: /app\n");
+});
+
+it('trang chủ theo tiếng: /vi, /en đúng tiếng dù cookie khác; canonical, hreflang, x-default; link đổi tiếng thay cho form', function () {
+    $vi = $this->withUnencryptedCookie('ngon_ngu', 'en')->get('/vi')->assertOk()
+        ->assertSee('Học tiếng Đức từ A1 đến B2')->assertSee('<html lang="vi">', false)
+        ->assertSee('<link rel="canonical" href="'.url('/vi').'">', false)
+        ->assertSee('hreflang="en" href="'.url('/en').'"', false)->assertSee('hreflang="x-default" href="'.url('/').'"', false)
+        ->assertSee('href="'.url('/en').'" lang="en"', false)->assertDontSee('action="'.route('ngon-ngu').'"', false);
+    expect($vi->getCookie('ngon_ngu', false)?->getValue())->toBe('vi');
+
+    $this->withUnencryptedCookie('ngon_ngu', 'vi')->get('/en')->assertOk()->assertSee('Learn German from A1 to B2')
+        ->assertSee('<link rel="canonical" href="'.url('/en').'">', false);
+
+    // Trang "/" giữ form POST đổi tiếng, canonical là "/"
+    $this->get('/')->assertOk()->assertSee('<link rel="canonical" href="'.url('/').'">', false)
+        ->assertSee('action="'.route('ngon-ngu').'"', false)->assertSee('hreflang="vi" href="'.url('/vi').'"', false);
+
+    $this->get('/xx')->assertNotFound();
+    $this->get('/de')->assertNotFound();
+});
+
+it('trang chủ theo tiếng: người học đã đăng nhập không bị đổi cookie, không đổi ui_locale', function () {
+    $u = User::factory()->create(['ui_locale' => 'en']);
+    $r = $this->actingAs($u)->withUnencryptedCookie('ngon_ngu', 'en')->get('/vi')->assertOk()->assertSee('Học tiếng Đức từ A1 đến B2');
+
+    expect($r->getCookie('ngon_ngu', false))->toBeNull()->and($u->fresh()->ui_locale)->toBe('en');
+});
+
+it('link "Xem ngữ pháp" ở trang chủ chỉ có khi trang công khai bật', function () {
+    $this->get('/vi')->assertDontSee('Xem ngữ pháp tiếng Đức');
+    batCongKhai();
+    $this->get('/vi')->assertSee('Xem ngữ pháp tiếng Đức')->assertSee('href="'.url('/vi/grammatik').'"', false);
+    $this->get('/en')->assertSee('Browse German grammar')->assertSee('href="'.url('/en/grammatik').'"', false);
 });

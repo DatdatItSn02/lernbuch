@@ -7,9 +7,13 @@ use App\Http\Controllers\NhipController;
 use App\Http\Controllers\PhapLyController;
 use App\Http\Controllers\ServiceWorkerController;
 use App\Http\Controllers\TatNhacEmailController;
+use App\Http\Controllers\TrangChuController;
+use App\Support\NgonNgu;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'welcome')->name('home');
+Route::get('/', [TrangChuController::class, 'goc'])->name('home');
+// Trang chủ theo tiếng trong đường dẫn (G5 tuần 2): máy tìm kiếm không mang cookie nên cần đường riêng cho từng tiếng
+Route::get('/{tieng}', [TrangChuController::class, 'tieng'])->whereIn('tieng', NgonNgu::giaoDien())->name('home.tieng');
 
 // Giám sát từ ngoài (cổng beta): lịch và hàng đợi còn chạy đều không
 Route::get('/up/nhip', NhipController::class)->middleware('throttle:30,1')->name('up.nhip');

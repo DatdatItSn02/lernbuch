@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Support\CongKhai\CongKhai;
 use App\Support\DichMay\KhoBanDich;
 use App\Support\NoiDung;
 use Illuminate\Database\Seeder;
@@ -57,6 +58,10 @@ class NoiDungThuSeeder extends Seeder
         } else {
             $this->tao()->taoLuyenTap()->taoBanDich();
         }
+
+        // G5 tuần 2: máy thử bật trang công khai, bài g-A1-22 hiện đủ (các bài khác chỉ phần mở đầu)
+        DB::table('settings')->upsert([['name' => CongKhai::TEN, 'value' => 'true', 'is_secret' => 0, 'updated_at' => time()]], ['name'], ['value']);
+        DB::table('grammar_lessons')->where('slug', 'g-A1-22')->update(['is_public' => 1]);
 
         self::tienDoMau();
     }

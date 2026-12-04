@@ -42,5 +42,8 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('api', fn (Request $request) => Limit::perMinute(max(1, (int) config('app.api_moi_phut', self::API_MOI_PHUT)))
             // Khách xem thử dùng chung một tài khoản: tính theo IP để người này không làm người kia hết lượt
             ->by(KhachXemThu::la($request->user()) ? 'khach:'.$request->ip() : ($request->user()?->getAuthIdentifier() ?? $request->ip())));
+
+        // Trang công khai (G5 tuần 2): không phiên nên tính theo IP
+        RateLimiter::for('cong-khai', fn (Request $request) => Limit::perMinute(max(1, (int) config('app.cong_khai_moi_phut', 120)))->by('cong-khai:'.$request->ip()));
     }
 }

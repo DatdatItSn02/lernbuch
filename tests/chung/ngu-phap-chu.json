@@ -1,0 +1,190 @@
+{
+    "_ghi_chu": "G5 tuần 2: bảng ca chung cho lib/nguPhap.ts (bản gốc) và App\\Support\\CongKhai\\ChuNguPhap. ra lấy từ bản TypeScript.",
+    "tachTieng": [
+        {
+            "vao": "Akkusativ dùng sau động từ.",
+            "ra": {
+                "main": "Akkusativ dùng sau động từ."
+            }
+        },
+        {
+            "vao": "Dativ is used after some prepositions.",
+            "ra": {
+                "main": "Dativ is used after some prepositions."
+            }
+        },
+        {
+            "vao": "Use the dative here\n与格用于此处\nDùng Dativ ở đây",
+            "ra": {
+                "en": "Use the dative here",
+                "zh": "与格用于此处",
+                "vi": "Dùng Dativ ở đây"
+            }
+        },
+        {
+            "vao": "Use the dative\n与格\nThe dative case\nCách ba",
+            "ra": {
+                "en": "Use the dative The dative case Cách ba",
+                "zh": "与格"
+            }
+        },
+        {
+            "vao": "Dativ (与格)",
+            "ra": {
+                "en": "Dativ (",
+                "zh": "与格)"
+            }
+        },
+        {
+            "vao": "与格，用于介词之后。",
+            "ra": {
+                "zh": "与格，用于介词之后。"
+            }
+        },
+        {
+            "vao": "Perfekt + haben 现在完成时 · 用 haben",
+            "ra": {
+                "en": "Perfekt + haben haben",
+                "zh": "现在完成时 · 用"
+            }
+        },
+        {
+            "vao": "",
+            "ra": {
+                "main": ""
+            }
+        },
+        {
+            "vao": "  Zeile eins  \n\n  Zeile zwei  ",
+            "ra": {
+                "main": "  Zeile eins  \n\n  Zeile zwei  "
+            }
+        },
+        {
+            "vao": "Tiếng Việt một dòng\nvà dòng hai",
+            "ra": {
+                "main": "Tiếng Việt một dòng\nvà dòng hai"
+            }
+        }
+    ],
+    "tieuDePhan": [
+        {
+            "vao": "Nominativ – S. 12",
+            "ra": "Nominativ"
+        },
+        {
+            "vao": "Akkusativ - S. 12, 14",
+            "ra": "Akkusativ"
+        },
+        {
+            "vao": "Präpositionen mit Dativ (→ Wechselpräpositionen) – S. 3–5",
+            "ra": "Präpositionen mit Dativ"
+        },
+        {
+            "vao": "Ví dụ",
+            "ra": "Ví dụ"
+        },
+        {
+            "vao": "Bảng mạo từ (→ g-A1-23)",
+            "ra": "Bảng mạo từ"
+        },
+        {
+            "vao": "  Viele   Leerzeichen  ",
+            "ra": "Viele Leerzeichen"
+        }
+    ],
+    "tieuDeNho": [
+        {
+            "vao": "Der bestimmte Artikel (A1)",
+            "ra": "Der bestimmte Artikel"
+        },
+        {
+            "vao": "Der Artikel (A1) im Satz",
+            "ra": "Der Artikel (A1) im Satz"
+        },
+        {
+            "vao": "Zahlen (B2)  ",
+            "ra": "Zahlen"
+        },
+        {
+            "vao": "Kein Level (C1)",
+            "ra": "Kein Level (C1)"
+        },
+        {
+            "vao": "Thường",
+            "ra": "Thường"
+        }
+    ],
+    "tenBai": [
+        {
+            "vao": {
+                "title": "Genus: der, die, das  ·  Giống: der, die, das",
+                "title_de": "Genus: der, die, das",
+                "title_local": "Giống: der, die, das"
+            },
+            "ra": {
+                "chinh": "Genus: der, die, das",
+                "duc": true,
+                "phu": "Giống: der, die, das"
+            }
+        },
+        {
+            "vao": {
+                "title": "Genus  ·  Giống",
+                "title_de": "Genus",
+                "title_local": null
+            },
+            "ra": {
+                "chinh": "Genus",
+                "duc": true,
+                "phu": null
+            }
+        },
+        {
+            "vao": {
+                "title": "Tra nhanh: mạo từ",
+                "title_de": null,
+                "title_local": "Quick reference: articles"
+            },
+            "ra": {
+                "chinh": "Quick reference: articles",
+                "duc": false,
+                "phu": null
+            }
+        },
+        {
+            "vao": {
+                "title": "Plural  ·  Số nhiều",
+                "title_de": null,
+                "title_local": null
+            },
+            "ra": {
+                "chinh": "Plural",
+                "duc": true,
+                "phu": "Số nhiều"
+            }
+        },
+        {
+            "vao": {
+                "title": "Chuyên đề tiếng lóng",
+                "title_de": null,
+                "title_local": null
+            },
+            "ra": {
+                "chinh": "Chuyên đề tiếng lóng",
+                "duc": false,
+                "phu": null
+            }
+        },
+        {
+            "vao": {
+                "title": "A  ·  B  ·  C"
+            },
+            "ra": {
+                "chinh": "A",
+                "duc": true,
+                "phu": "B  ·  C"
+            }
+        }
+    ]
+}

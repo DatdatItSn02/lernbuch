@@ -217,13 +217,24 @@ it('dữ liệu cỡ thật: tạo phiên p95 dưới 150 ms, các API học và
     $ketQua['GET dong-tu/luyen'] = doThoiGian(fn () => $this->getJson('/api/v1/dong-tu/luyen')->assertOk()->assertJsonCount(12, 'data'));
     $ketQua['GET bai-tap/dien-cau'] = doThoiGian(fn () => $this->getJson('/api/v1/bai-tap/dien-cau')->assertOk()->assertJsonCount(15, 'data'));
 
-    $bang = collect($ketQua)->map(fn (array $t, string $api) => sprintf('  %s p50 %6.1f ms   p95 %6.1f ms   max %6.1f ms', mb_str_pad($api, 30), $t['p50'], $t['p95'], $t['max']))->implode("\n");
+    // G5 tuần 2: trang công khai (không phiên, không đăng nhập)
+    batCongKhai();
+    config(['app.cong_khai_moi_phut' => 100_000]);
+    $mot = DB::table('cards')->where('id', $theMoi[0])->first(['id', 'front']);
+    $duongTu = parse_url(\App\Support\CongKhai\CongKhai::duongThe('vi', (int) $mot->id, (string) $mot->front), PHP_URL_PATH);
+    $ketQua['GET /vi/wort/{khoa}'] = doThoiGian(fn () => $this->get($duongTu)->assertOk());
+    $ketQua['GET /vi/grammatik/{slug}'] = doThoiGian(fn () => $this->get("/vi/grammatik/{$lt['bai']}")->assertOk());
+    $ketQua['GET /vi/grammatik'] = doThoiGian(fn () => $this->get('/vi/grammatik')->assertOk());
+    $sitemap = doThoiGian(fn () => $this->get('/sitemap-wort-vi-1.xml')->assertOk());
+
+    $bang = collect([...$ketQua, 'GET /sitemap-wort-vi-1.xml (2.000)' => $sitemap])->map(fn (array $t, string $api) => sprintf('  %s p50 %6.1f ms   p95 %6.1f ms   max %6.1f ms', mb_str_pad($api, 30), $t['p50'], $t['p95'], $t['max']))->implode("\n");
     fwrite(STDERR, "\nHiệu năng (".SO_THE_LON.' thẻ, '.SO_CHU_DE_NHO.' chủ đề nhỏ, '.SO_TIEN_DO." dòng tiến độ):\n{$bang}\n");
 
     expect(DB::table('cards')->count())->toBe(SO_THE_LON)
         ->and(DB::table('review_logs')->where('user_id', $d['user'])->count())->toBe(23 * 20)
         ->and($ketQua['POST hoc/phien']['p95'])->toBeLessThan(150.0)
-        ->and($ketQua['POST hoc/phien (Quiz)']['p95'])->toBeLessThan(150.0);
+        ->and($ketQua['POST hoc/phien (Quiz)']['p95'])->toBeLessThan(150.0)
+        ->and($sitemap['p95'])->toBeLessThan(400.0, "sitemap: p95 {$sitemap['p95']} ms");
 
     foreach ($ketQua as $api => $t) {
         expect($t['p95'])->toBeLessThan(200.0, "{$api}: p95 {$t['p95']} ms");

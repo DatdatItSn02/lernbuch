@@ -88,6 +88,7 @@ jobs:
       SESSION_DRIVER: database
       # Mọi test trình duyệt dùng chung một tài khoản thử và chạy song song: nới giới hạn API (mặc định 120 lần mỗi phút)
       API_MOI_PHUT: 5000
+      CONG_KHAI_MOI_PHUT: 5000
       CACHE_STORE: file
       QUEUE_CONNECTION: sync
       # Chấm phát âm bằng bộ chấm giả (tests/e2e/phat-am.spec.ts), không gọi Azure

@@ -13,13 +13,16 @@ use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -88,6 +91,9 @@ class NguPhapResource extends Resource
                 Select::make('subgroup')->label('Nhóm con')->placeholder('Không thuộc nhóm nào')
                     ->options(fn (Get $get) => GrammarChapter::luaChonNhomCon($get('chapter_id')))
                     ->visible(fn (Get $get) => GrammarChapter::luaChonNhomCon($get('chapter_id')) !== []),
+                // Trang công khai (G5 tuần 2)
+                Toggle::make('is_public')->label('Hiện đủ bài ở trang công khai')
+                    ->helperText('Tắt thì người chưa đăng nhập chỉ thấy phần mở đầu.')->columnSpan(3),
             ]),
             Section::make('Tên theo tiếng')->description('Tên tiếng Đức là dòng chính trên trang người học; tên tiếng Việt, tiếng Anh là dòng phụ theo tiếng giao diện.')->columns(3)->schema([
                 TextInput::make('title_de')->label('Tên tiếng Đức')->maxLength(200),
@@ -122,12 +128,14 @@ class NguPhapResource extends Resource
                 TextColumn::make('status')->label('Trạng thái')->badge()
                     ->formatStateUsing(fn (string $state) => QuyenNoiDung::TRANG_THAI[$state] ?? $state)
                     ->color(fn (string $state) => QuyenNoiDung::mauTrangThai($state)),
+                IconColumn::make('is_public')->label('Công khai đủ')->boolean(),
                 TextColumn::make('updated_at')->label('Sửa lần cuối')->dateTime('d/m/Y H:i')->sortable(),
             ])
             ->filters([
                 SelectFilter::make('level')->label('Cấp')->options(self::CAP),
                 SelectFilter::make('role')->label('Vai trò')->options(GrammarLesson::VAI_TRO),
                 SelectFilter::make('status')->label('Trạng thái')->options(QuyenNoiDung::TRANG_THAI),
+                TernaryFilter::make('is_public')->label('Công khai đủ'),
             ])
             ->defaultSort('sort')
             ->recordActions([EditAction::make()]);

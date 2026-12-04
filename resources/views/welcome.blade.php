@@ -1,5 +1,7 @@
 @php
     use App\Http\Middleware\KhachXemThu;
+    use App\Support\CongKhai\CongKhai;
+    use App\Support\NgonNgu;
     use App\Support\QuanTri\DangNhapWebsite;
     use App\Support\TaiKhoan\TranDangKy;
     use App\Support\TrangChu;
@@ -18,6 +20,10 @@
         __('Giao diện tiếng Anh hoặc tiếng Việt; nghĩa của từ bằng tiếng Việt, Anh, Trung.'),
     ];
     $nutChinh = 'inline-flex min-h-11 items-center rounded-md bg-tim px-5 text-label font-semibold text-on-tim transition-colors duration-200 hover:bg-tim-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
+    // G5 tuần 2: "/vi", "/en" là trang chủ theo tiếng (TrangChuController); "/" theo tiếng người xem
+    $tiengDuong = $tiengDuong ?? null;
+    $dayDu = $tiengDuong !== null ? CongKhai::duongChu($tiengDuong) : url('/');
+    $cacTieng = collect(NgonNgu::giaoDien())->mapWithKeys(fn (string $l) => [$l => CongKhai::duongChu($l)])->all();
     $nutPhu = 'inline-flex min-h-11 items-center rounded-md border border-line bg-sheet px-5 text-label font-semibold text-tim transition-colors duration-200 hover:bg-tim-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
 @endphp
 <!DOCTYPE html>
@@ -31,9 +37,13 @@
     <meta property="og:site_name" content="Lernbuch">
     <meta property="og:title" content="{{ __('Lernbuch: học tiếng Đức cho người Việt') }}">
     <meta property="og:description" content="{{ __('Học tiếng Đức từ A1 đến B2: từ vựng, ngữ pháp và bài tập trong một cuốn sổ.') }}">
-    <meta property="og:url" content="{{ url('/') }}">
+    <meta property="og:url" content="{{ $dayDu }}">
     <meta property="og:locale" content="{{ app()->getLocale() === 'vi' ? 'vi_VN' : 'en_US' }}">
-    <link rel="canonical" href="{{ url('/') }}">
+    <link rel="canonical" href="{{ $dayDu }}">
+    @foreach ($cacTieng as $l => $u)
+        <link rel="alternate" hreflang="{{ $l }}" href="{{ $u }}">
+    @endforeach
+    <link rel="alternate" hreflang="x-default" href="{{ url('/') }}">
     <link rel="manifest" href="/manifest.webmanifest">
     <meta name="theme-color" content="#2d2364">
     @vite(['resources/css/app.css'])
@@ -60,6 +70,10 @@
 
         <p class="mt-8 text-body text-ink-2" data-so-lieu>{{ __('Trong sổ hiện có :the thẻ từ, :bai bài ngữ pháp và :cau câu bài tập.', ['the' => $s($so['the']), 'bai' => $s($so['bai']), 'cau' => $s($so['cau'])]) }}</p>
 
+        @if (CongKhai::bat())
+            <p class="mt-8 text-body"><a class="font-semibold text-tim underline underline-offset-4 hover:text-tim-strong" href="{{ CongKhai::duongMucLuc(app()->getLocale()) }}">{{ __('Xem ngữ pháp tiếng Đức') }}</a></p>
+        @endif
+
         <p class="mt-8 text-body font-semibold">{{ __('Bản beta: miễn phí, mở đủ chức năng. Tiến độ của bạn được giữ.') }}</p>
 
         <div class="mt-5 flex flex-wrap items-center gap-3">
@@ -78,7 +92,11 @@
         </div>
     </main>
     <footer class="mx-auto max-w-2xl pr-6 pb-8 pl-16 text-label text-ink-2">
-        <x-doi-ngon-ngu />
+        @if ($tiengDuong !== null)
+            <x-doi-ngon-ngu :duong="$cacTieng" />
+        @else
+            <x-doi-ngon-ngu />
+        @endif
         <nav aria-label="{{ __('Pháp lý') }}" class="mt-2 flex flex-wrap gap-x-4 text-label">
             <a href="{{ route('dieu-khoan') }}" class="inline-flex min-h-11 items-center text-ink-2 underline-offset-4 hover:text-tim hover:underline">{{ __('Điều khoản') }}</a>
             <a href="{{ route('quyen-rieng-tu') }}" class="inline-flex min-h-11 items-center text-ink-2 underline-offset-4 hover:text-tim hover:underline">{{ __('Quyền riêng tư') }}</a>

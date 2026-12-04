@@ -11,7 +11,9 @@ use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -19,6 +21,10 @@ return Application::configure(basePath: dirname(__DIR__))
         api: __DIR__.'/../routes/api.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
+        // Trang công khai cho tìm kiếm (G5 tuần 2): nhóm riêng, không phiên (mỗi lượt bot không thêm dòng sessions)
+        then: function () {
+            Route::middleware('cong-khai')->group(base_path('routes/cong-khai.php'));
+        },
     )
     ->withMiddleware(function (Middleware $middleware): void {
         // App học React cùng tên miền gọi /api bằng cookie phiên (Sanctum); sau này app di động dùng token.
@@ -30,6 +36,12 @@ return Application::configure(basePath: dirname(__DIR__))
         // Đầu bảo mật (CSP, HSTS…) cho mọi phản hồi, kể cả /up
         $middleware->append(DauBaoMat::class);
         $middleware->web(append: [DatNgonNgu::class]);
+        // Trang công khai: không phiên, không CSRF; giới hạn theo IP; nhớ đệm ở trình duyệt và máy trung gian, ETag để trả 304
+        $middleware->group('cong-khai', [
+            SubstituteBindings::class,
+            'throttle:cong-khai',
+            'cache.headers:public;max_age=3600;etag',
+        ]);
         // Cookie chỉ chứa mã tiếng; app học đọc bằng JS trước khi vẽ nên không mã hoá
         $middleware->encryptCookies(except: ['ngon_ngu']);
         // Tắt nhắc học (G3 tuần 7), giữ tài khoản chờ xoá (tuần 8) từ đường dẫn có chữ ký trong thư: chữ ký thay cho mã CSRF

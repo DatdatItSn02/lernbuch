@@ -102,6 +102,9 @@ return [
     // trên cùng một tài khoản thử nên đặt cao hơn qua API_MOI_PHUT.
     'api_moi_phut' => (int) env('API_MOI_PHUT', 120),
 
+    // Số lần mở trang công khai (trang từ, ngữ pháp, sitemap) mỗi phút cho một IP (G5 tuần 2)
+    'cong_khai_moi_phut' => (int) env('CONG_KHAI_MOI_PHUT', 120),
+
     // Giá trị ban đầu của chế độ xem thử (đăng nhập tắt), dùng khi quản trị cao nhất chưa bấm nút ở trang "Đăng nhập của website".
     // Xem App\Support\QuanTri\DangNhapWebsite và App\Http\Middleware\KhachXemThu.
     'xem_thu' => (bool) env('XEM_THU', false),

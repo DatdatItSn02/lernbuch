@@ -322,3 +322,9 @@ function datGoiMo(bool $mo): void
 {
     DB::table('settings')->where('name', 'plans.open_access')->update(['value' => $mo ? 'true' : 'false']);
 }
+
+/** G5 tuần 2: bật, tắt trang công khai (settings he_thong.cong_khai) thẳng trong database. */
+function batCongKhai(bool $bat = true): void
+{
+    DB::table('settings')->upsert([['name' => \App\Support\CongKhai\CongKhai::TEN, 'value' => json_encode($bat), 'is_secret' => 0, 'updated_at' => time()]], ['name'], ['value']);
+}
