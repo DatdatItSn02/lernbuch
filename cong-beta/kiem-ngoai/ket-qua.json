@@ -1,0 +1,72 @@
+{
+ "luc": "2026-12-04T03:22:19+00:00",
+ "goc": "https://lernbuch.alwaysdata.net",
+ "dang_nhap": false,
+ "muc": [
+  {
+   "ten": "/up trả 200",
+   "dat": true,
+   "chi_tiet": "200"
+  },
+  {
+   "ten": "/up/nhip: lịch và hàng đợi chạy đều",
+   "dat": true,
+   "chi_tiet": "200"
+  },
+  {
+   "ten": "Trang chủ 200, có dòng \"Bản …\"",
+   "dat": true,
+   "chi_tiet": "200"
+  },
+  {
+   "ten": "Chứng chỉ TLS còn hơn 21 ngày",
+   "dat": true,
+   "chi_tiet": "còn 80 ngày"
+  },
+  {
+   "ten": "HTTP chuyển sang HTTPS",
+   "dat": false,
+   "chi_tiet": "200"
+  },
+  {
+   "ten": "Đủ đầu bảo mật ở trang chủ",
+   "dat": true,
+   "chi_tiet": ""
+  },
+  {
+   "ten": "Có HSTS",
+   "dat": true,
+   "chi_tiet": "max-age=31536000"
+  },
+  {
+   "ten": "CSP chặt (script không unsafe-inline, unsafe-eval)",
+   "dat": true,
+   "chi_tiet": "script-src 'self' 'nonce-sa2accVGeMntUYaBPXsEqJ60rXrfuRIdMHGHcnJX'"
+  },
+  {
+   "ten": "Không có X-Powered-By",
+   "dat": true,
+   "chi_tiet": ""
+  },
+  {
+   "ten": "Cookie có Secure, HttpOnly, SameSite",
+   "dat": false,
+   "chi_tiet": "ngon_ngu thiếu httponly"
+  },
+  {
+   "ten": "File nội bộ không lộ (403 hoặc 404)",
+   "dat": true,
+   "chi_tiet": ""
+  },
+  {
+   "ten": "/admin chưa đăng nhập thì về trang đăng nhập quản trị",
+   "dat": true,
+   "chi_tiet": "302 https://lernbuch.alwaysdata.net/admin/login"
+  },
+  {
+   "ten": "robots.txt chặn /admin, /api, /app",
+   "dat": true,
+   "chi_tiet": "200"
+  }
+ ]
+}
