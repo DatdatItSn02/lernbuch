@@ -75,7 +75,8 @@ it('chạm trần chi phí tháng: từ chối, không tạo dòng; lệnh nền
     expect(maChep($this->u, 'aaaaaaaaaaa'))->toBe('pending');
     dongAi(null, 1, ['cost_micro_usd' => 2_000_000]);
 
-    expect(maChep($this->u, 'bbbbbbbbbbb'))->toBe('ai_het_ngan_sach')->and(dongGemini('bbbbbbbbbbb'))->toBeNull();
+    // Quản trị (không tính lượt ngày) vẫn bị trần chặn
+    expect(maChep($this->u, 'bbbbbbbbbbb', true))->toBe('ai_het_ngan_sach')->and(dongGemini('bbbbbbbbbbb'))->toBeNull();
     Artisan::call('app:chep-loi-thoai');
     expect(Artisan::output())->toContain('Dừng: đang chạm trần AI')
         ->and(aiGia()->daNhan)->toBe([])->and(dongGemini()->status)->toBe('pending')->and((int) dongGemini()->attempts)->toBe(0);

@@ -228,7 +228,7 @@ Helper Pest `taoBaiDoc(array $doi = [], ?string $than = null): int` (bài đã x
 
 ### Đợt 3: kiểm
 
-- [ ] Seeder: tài khoản 28 (`TAI_KHOAN_G5_TUAN_5 = [28]`, `SO_TAI_KHOAN_HOC = 28`; mỗi lần chạy xoá `reading_progress` và `user_card_notes` của nó; sửa số đếm ở `NguoiHocThuSeederTest` và chú thích ở `phien.ts`); `baiDocMau()` (1.9).
+- [ ] Seeder: tài khoản 29 (`TAI_KHOAN_G5_TUAN_5 = [29]`, `SO_TAI_KHOAN_HOC = 29`; tuần 4 đã dùng 28; mỗi lần chạy xoá `reading_progress` và `user_card_notes` của nó; sửa số đếm ở `NguoiHocThuSeederTest` và chú thích ở `phien.ts`); `baiDocMau()` (1.9).
 - [ ] `tests/e2e/g5-tuan5.spec.ts` (mục 3 dòng 11); thêm `/app/doc` vào danh sách trang ở `tests/e2e/bao-mat.spec.ts`.
 - [ ] `dien-tap` trên nhánh (để trống ô `lenh`): migration chạy xong, ba bảng mới 0 dòng, bảng của người học không đổi số dòng.
 - [ ] Lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính trên hai màn mới, hai cỡ màn hình; `nightly`.
@@ -248,7 +248,7 @@ Helper Pest `taoBaiDoc(array $doi = [], ?string $than = null): int` (bài đã x
 | 8 | Dữ liệu riêng: xoá tài khoản xoá `reading_progress` của người đó, không đụng người khác; file tải dữ liệu có `reading_progress`; `ROUTE_THAM_SO` đủ; `RouteBaoVeTest` đạt | `XoaTaiKhoanTest`, `XuatDuLieuTest`, `DuLieuNguoiKhacTest` |
 | 9 | Danh sách: dòng phụ đúng, lọc cấp và kiểu, hai câu báo trống, đã đọc và điểm | `screens/doc/DanhSachDoc.test.tsx` (mới) |
 | 10 | Màn đọc: các đoạn bấm được; nút đã đọc đổi trạng thái và gọi API; khách không có nút; nguồn và link bài gốc đúng thuộc tính; nút Nộp tắt tới khi chọn đủ; nộp xong có "Đúng"/"Chưa đúng" bằng chữ, đáp án, câu chứng minh, dòng tổng, `radio` khoá; Làm lại; lỗi 422 giữ lựa chọn; 404 khi nộp hiện câu báo bài đã gỡ; "Lần trước"; bài không có câu hỏi thì không có mục Câu hỏi. Bảng tra: nút sao gọi đúng API, lỗi thì trả lại, khách không có nút | `screens/doc/BaiDoc.test.tsx` (mới); bảng tra đang được kiểm ở `screens/TheTu.test.tsx` |
-| 11 | Trình duyệt (tài khoản 28, hai cỡ màn hình): từ Bài tập vào Bài đọc; lọc Tin còn một bài; mở "Im Supermarkt", bấm chữ "Milch" thấy bảng tra, đánh sao rồi thấy thẻ ở Sổ tay; trả lời ba câu bằng bàn phím (hai đúng, một sai), nộp, thấy "Bạn đúng 2/3 câu." và không thấy câu nháp thứ tư; đánh dấu đã đọc; về danh sách thấy "Đã đọc" và "Câu hỏi: 2/3"; bài tin có link bài gốc. Hai màn đạt axe WCAG 2.2 AA ở hai nền, không tràn ngang, không lỗi console, không vi phạm CSP; `chupDu` hai màn | `tests/e2e/g5-tuan5.spec.ts` (mới) |
+| 11 | Trình duyệt (tài khoản 29, hai cỡ màn hình): từ Bài tập vào Bài đọc; lọc Tin còn một bài; mở "Im Supermarkt", bấm chữ "Milch" thấy bảng tra, đánh sao rồi thấy thẻ ở Sổ tay; trả lời ba câu bằng bàn phím (hai đúng, một sai), nộp, thấy "Bạn đúng 2/3 câu." và không thấy câu nháp thứ tư; đánh dấu đã đọc; về danh sách thấy "Đã đọc" và "Câu hỏi: 2/3"; bài tin có link bài gốc. Hai màn đạt axe WCAG 2.2 AA ở hai nền, không tràn ngang, không lỗi console, không vi phạm CSP; `chupDu` hai màn | `tests/e2e/g5-tuan5.spec.ts` (mới) |
 
 ## 4. Xong tuần 5 khi
 

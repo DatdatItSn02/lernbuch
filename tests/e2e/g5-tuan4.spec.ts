@@ -113,5 +113,6 @@ test('video không có subtitle: nhờ AI chép điền ô lời thoại; rút t
     await page.getByRole('link', { name: 'Mở bộ' }).click();
     await expect(page.getByRole('heading', { name: 'Bài nghe: Im Café' })).toBeVisible();
     await expect(page.locator('#noi-dung').getByText('AI, chưa duyệt')).toHaveCount(2);
-    expect(loi).toEqual([]);
+    // Lỗi 422 của "Tải subtitle" (video không có phụ đề) là câu trả lời mong đợi, trình duyệt vẫn ghi vào console
+    expect(loi.filter((l) => !/status of 422/.test(l))).toEqual([]);
 });

@@ -47,7 +47,7 @@ Bất biến (có test): không mất và không thêm chữ; `start_ms` không 
 
 Giới hạn đã biết: giờ của từ là ước lượng theo số ký tự, sai số cỡ vài trăm mili giây ở câu bắt đầu giữa mảnh; chưa đo với phụ đề tiếng Đức thật (mẫu tiếng Đức là chữ tự soạn).
 
-## 4. Việc cho tuần 4 (khi soạn `viec-g5-tuan-4.md`)
+## 4. Việc cho tuần 4 (đã làm 05/12, `TachCau`, `TachCauTest`)
 
 - Viết `App\Support\Nghe\TachCau::tach(array $manh, string $ngonNgu): array` theo bản mẫu; test Pest đọc `tools/nghe/tach_cau_mau.json` và so từng câu, thêm trường hợp lỗi như `test_tach_cau.py`.
 - Dùng cho mọi nguồn có mốc: thay `LoiThoai::gop` (SRT/VTT và YouTube dán tay) và cho dữ liệu Supadata. Test cũ của `gop` phải sửa theo.

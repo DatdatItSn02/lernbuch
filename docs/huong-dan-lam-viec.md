@@ -321,6 +321,16 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Gửi video cho Gemini | `YeuCauAi` tham số `tepUri`, `fps` | OpenAI tương thích từ chối |
 | Đo chép lời thoại | `App\Support\Nghe\DoLoiThoai`, lệnh `app:do-loi-thoai`, workflow `do-loi-thoai.yml` | Test `DoLoiThoaiTest`; chỉ in số |
 
+**Có thêm từ tuần 4 của G5** (Nghe 2: Tải subtitle, AI chép lời thoại, AI rút từ)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Tách câu phụ đề bị cắt ngang | `App\Support\Nghe\TachCau` (bản Python `tools/nghe/tach_cau.py`, mẫu `tools/nghe/tach_cau_mau.json`, mô tả `docs/tach-cau-phu-de.md`) | `LoiThoai::doc` dùng cho SRT, WebVTT, YouTube mốc riêng dòng; mốc cắt xuống phần mười giây; 600 câu một bài |
+| Phụ đề có sẵn | `App\Support\Nghe\PhuDe\` (`TaiPhuDe`, `NguonSupadata`, `NguonPhuDeGia`, `ChonNguonPhuDe`), bảng `video_subtitles` | `SUB_DRIVER=fake` ở test; video "nosub…" của bộ giả không có phụ đề; quyền lợi `subtitle_fetches`; trần tháng `nghe.phu_de.luot_thang` |
+| AI chép lời thoại | `ChepLoiThoai` (`xin`, `xem`, `xuLy`), lệnh `app:chep-loi-thoai` (lịch mỗi phút), lõi chung `DoLoiThoai::do` | Công tắc `ai.transcribe_enabled`, `transcribe_max_minutes`; quyền lợi `transcribe_daily`; `CHEP_NGAY=true` chỉ ở job e2e |
+| AI rút từ | `RutTu` (`goiY`, `luu`, `laThe`), loại AI `extract`, migration `prompt_rut_tu` | Thẻ có `extra.origin = ai` (nhãn "AI, chưa duyệt", khoá `ai` của thẻ) tới khi người học sửa |
+| API, app | 5 route `nghe/phu-de…`, `nghe/{id}/tu-vung…`; `FormThem` (`screens/nghe/Nghe.tsx`), `screens/nghe/TuVungBaiNghe.tsx` | Test: `TachCauTest`, `PhuDeSupadataTest`, `TaiPhuDeTest`, `ChepLoiThoaiTest`, `RutTuTest`, `tests/e2e/g5-tuan4.spec.ts` (tài khoản 28) |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**
@@ -379,6 +389,11 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - Bộ dò Impeccable báo `monotonous-spacing` khi mọi ô bảng cùng một đệm dọc: tiêu đề cột không đệm trên, có chiều cao, chữ nằm đáy; ô dữ liệu đệm dọc 0, đặt chiều cao (mẫu ở `tu-hay-tra.blade.php`). Thử trên bản DOM đã lưu trước khi sửa mã.
 - Nhập tĩnh một hàm từ file màn AI (`import { GiaiThich } from '../../screens/ai/TabHoiAi'`) kéo cả màn vào gói chính: dùng `lazy(() => import(...).then((m) => ({ default: m.Ten })))`.
 - Pest: tên test trong `KIEM_TEST` của công cụ tự kiểm phải khớp từng chữ, kể cả dấu ngoặc và dấu chấm phẩy.
+
+- Tách câu (G5 tuần 4): bản PHP `TachCau` và bản Python `tools/nghe/tach_cau.py` phải cùng qua `tools/nghe/tach_cau_mau.json`; sửa một bên thì sửa bên kia. Dạng "mốc chữ" mỗi dòng (dạng `xuat` in ra) không bị tách lại, nên `doc(xuat(x))` giữ nguyên câu.
+- Supadata: luôn `mode=native` (chỉ phụ đề có sẵn, 1 lượt); `auto` hay `generate` là AI chép, tốn 2 lượt mỗi phút video. 429 của Supadata là cả hết lượt lẫn gọi quá nhanh.
+- AI chép lời thoại chạy ở lệnh nền, không gọi Gemini trong yêu cầu web (trừ `CHEP_NGAY` với AI giả). Nhật ký AI của rút từ chỉ ghi "bài nghe #mã", không ghi lời thoại.
+- `seed.sql` bật `plans.open_access`: test về hạn mức theo gói miễn phí phải gọi `datGoiMo(false)` trước.
 
 **App học và test**
 

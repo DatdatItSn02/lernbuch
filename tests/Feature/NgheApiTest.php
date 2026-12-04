@@ -148,7 +148,9 @@ it('G5 tuần 4: POST nghe/phu-de trả lời thoại đã tách câu; link lạ
 
     config(['nghe.phu_de.bo' => null, 'nghe.phu_de.khoa' => '']);
     $this->getJson('/api/v1/nghe')->assertJsonPath('meta.subtitles', false);
-    $this->postJson('/api/v1/nghe/phu-de', ['url' => 'https://youtu.be/dQw4w9WgXcQ'])->assertStatus(503)->assertJsonPath('code', 'phu_de_tat');
+    // Video đã lấy rồi vẫn trả bản đã lưu; video mới thì báo chức năng tắt
+    $this->postJson('/api/v1/nghe/phu-de', ['url' => 'https://youtu.be/dQw4w9WgXcQ'])->assertOk();
+    $this->postJson('/api/v1/nghe/phu-de', ['url' => 'https://youtu.be/eeeeeeeeeee'])->assertStatus(503)->assertJsonPath('code', 'phu_de_tat');
 });
 
 it('G5 tuần 4: phụ đề — khách xem thử 403 và meta.subtitles sai; chưa đăng nhập 401; quá 10 lần một phút 429', function () {

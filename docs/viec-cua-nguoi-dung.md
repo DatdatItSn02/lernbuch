@@ -28,7 +28,9 @@ Viết 30/11/2026, cập nhật 04/12 (G3 tuần 9 đã lên web; việc "cổng
 | 19 | Số người beta tối đa (mặc định 200) | cổng beta | trần số tài khoản | đặt ở trang quản trị lúc mở |
 | 20 | Bật đăng nhập để mở beta | cổng beta | người học thật đăng ký được | bước cuối, sau báo cáo G3 |
 | 21 | Đi một vòng trên điện thoại của bạn | cổng beta | chắc rằng người mới dùng được | ngay sau khi bật đăng nhập |
-| 23 | Đưa 3 đến 5 bài YouTube có lời thoại kèm mốc (từ 5 câu) vào quản trị → Bài nghe | G5 việc lẻ 0 | đo Gemini chép lời thoại để soạn tuần 4 | khi việc lẻ 0 đã lên web |
+| 23 | Đưa 3 đến 5 bài YouTube có lời thoại kèm mốc (từ 5 câu) vào quản trị → Bài nghe | G5 việc lẻ 0 | đo Gemini chép lời thoại để soạn tuần 4 | **không cần nữa** (05/12): phép đo dùng bốn video mẫu, đối chiếu với phụ đề có sẵn |
+| 25 | Khoá Supadata cho nút "Tải subtitle" (mục 25 bên dưới) | G5 tuần 4 | nút Tải subtitle hiện ra; Claude đo được Gemini chép lời thoại | **nên làm ngay**, 5 phút |
+| 26 | Xem `docs/do-loi-thoai.md` rồi quyết bật "Cho người học nhờ AI chép lời thoại" ở Cài đặt AI | G5 tuần 4 | người học nhờ AI chép video không có phụ đề | sau khi Claude đo (cần việc 25) |
 | 24 | Chuyển Gemini sang bậc trả tiền (`huong-dan-ai.md` mục 6) và xem lại trần tháng (mặc định 30 USD) | G5 việc lẻ 0 | Google không dùng nội dung để cải thiện sản phẩm; nên làm trước khi mở AI cho mọi người beta | khi sẵn sàng |
 
 **Vì sao trang quản trị của bạn chỉ có "Bảng điều khiển" (lỗi của Claude, phát hiện 02/12):** tài khoản quản trị của bạn được tạo bằng lệnh của bản đầu tiên, lúc đó lệnh chưa gán vai trò. Từ G1, mọi mục trong trang quản trị hiện theo vai trò, nên tài khoản vào được nhưng không thấy mục nào. Bản sửa đã lên web thật ngày 02/12 và đã gán vai trò "Quản trị cao nhất" cho tài khoản đó: tải lại `/admin` là thấy đủ các mục (Cài đặt AI, Trợ giúp, Nhập nội dung, Kiểm tra chất lượng).
@@ -168,6 +170,19 @@ Opus làm theo `docs/viec-cong-beta.md`. Phần của bạn:
 - **21. Đi một vòng.** Trên điện thoại: tạo tài khoản bằng email của bạn, mở thư xác minh, học một phiên, thêm web vào Màn hình chính, tắt mạng rồi học tiếp, bật nhắc học, gửi một góp ý, tải dữ liệu, xoá tài khoản thử. Chỗ nào vướng thì nhắn Claude.
 
 Sau cổng beta là G4 (gói và thanh toán): `docs/lo-trinh-g4.md` và tài liệu "Kế hoạch G4: Thương mại". Những việc của bạn cho G4 (giá, tài khoản ngân hàng, SePay, thuế) ghi ở tài liệu đó; chưa cần làm ngay.
+
+## 25. Khoá Supadata cho nút "Tải subtitle" (G5 tuần 4)
+
+1. Vào https://supadata.ai, đăng ký gói Free (không cần thẻ).
+2. Trong trang quản lý của Supadata, tạo một API key và chép lại.
+3. GitHub → repo lernbuch → Settings → Secrets and variables → Actions → New repository secret, tên `SUPADATA_API_KEY`, dán khoá.
+4. Nhắn Claude để deploy lại: khoá chỉ vào máy chủ ở lần deploy kế tiếp. Sau đó Claude hỏi bạn rồi mới chạy phép đo (dùng khoá Gemini thật, 5 lượt gọi và 4 lượt Supadata).
+
+Chưa có khoá thì nút ẩn, phần hướng dẫn tự lấy subtitle vẫn dùng được. Gói Free có 100 lượt mỗi tháng; trang dừng ở 90 (đổi bằng biến `SUPADATA_LUOT_THANG`). Mỗi video chỉ tốn một lượt: kết quả lưu lại cho mọi người.
+
+## 26. Bật AI chép lời thoại (G5 tuần 4)
+
+Sau phép đo, đọc `docs/do-loi-thoai.md` (Claude ghi kèm đề nghị bật hay chưa). Muốn bật: `/admin` → Cài đặt AI → mục "AI chép lời thoại (bài nghe)" → tích "Cho người học nhờ AI chép lời thoại", chọn số phút tối đa (mặc định 10) → Lưu. Gói miễn phí 1 lượt mỗi ngày, gói trả tiền 5, trọn đời 0 (đổi ở trang Gói).
 
 ## Nhắc thêm
 

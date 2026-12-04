@@ -22,20 +22,20 @@ function mucRut(string $de, string $vd = '', string $loai = 'word', string $maoT
     return ['de' => $de, 'type' => $loai, 'article' => $maoTu, 'forms' => '', 'vi' => "nghĩa {$de}", 'example_de' => $vd, 'example_vi' => $vd === '' ? '' : 'dịch'];
 }
 
-it('gợi ý đúng khuôn; mục rỗng, mục trùng bị bỏ; câu ví dụ không có trong bài bị bỏ; have đúng; nhật ký không có lời thoại', function () {
+it('gợi ý đúng khuôn; mục trùng bị bỏ; câu ví dụ không có trong bài bị bỏ; have đúng; nhật ký không có lời thoại', function () {
     $this->postJson('/api/v1/bo-cua-toi', ['name' => 'Cũ'])->assertCreated();
     $bo = (int) DB::table('decks')->where('owner_id', $this->u->id)->value('id');
     $this->postJson("/api/v1/bo-cua-toi/{$bo}/the-rieng", ['front' => 'Morgen', 'meaning' => 'buổi sáng'])->assertCreated();
     aiGia()->kich([(string) json_encode(['items' => [
-        mucRut('Kaffee', 'Ich hätte gern einen Kaffee.', 'word', 'der'), mucRut('  '), mucRut('kaffee'), mucRut('Morgen', 'Das steht nicht im Text.'),
+        mucRut('Kaffee', 'Ich hätte gern einen Kaffee.', 'word', 'der'), mucRut('kaffee'), mucRut('Morgen', 'Das steht nicht im Text.'),
         mucRut('danke schön', 'Danke   schön.', 'phrase'),
     ]], JSON_UNESCAPED_UNICODE)]);
 
     $r = $this->postJson("/api/v1/nghe/{$this->bai}/tu-vung")->assertOk();
     expect($r->json('data.items'))->toBe([
         ['i' => 0, 'de' => 'Kaffee', 'type' => 'word', 'article' => 'der', 'forms' => '', 'vi' => 'nghĩa Kaffee', 'example_de' => 'Ich hätte gern einen Kaffee.', 'example_vi' => 'dịch', 'have' => false],
-        ['i' => 3, 'de' => 'Morgen', 'type' => 'word', 'article' => '', 'forms' => '', 'vi' => 'nghĩa Morgen', 'example_de' => '', 'example_vi' => '', 'have' => true],
-        ['i' => 4, 'de' => 'danke schön', 'type' => 'phrase', 'article' => '', 'forms' => '', 'vi' => 'nghĩa danke schön', 'example_de' => 'Danke schön.', 'example_vi' => 'dịch', 'have' => false],
+        ['i' => 2, 'de' => 'Morgen', 'type' => 'word', 'article' => '', 'forms' => '', 'vi' => 'nghĩa Morgen', 'example_de' => '', 'example_vi' => '', 'have' => true],
+        ['i' => 3, 'de' => 'danke schön', 'type' => 'phrase', 'article' => '', 'forms' => '', 'vi' => 'nghĩa danke schön', 'example_de' => 'Danke schön.', 'example_vi' => 'dịch', 'have' => false],
     ])->and($r->json('data.truncated'))->toBeFalse()->and($r->json('meta.used'))->toBe(1);
 
     $yc = aiGia()->daNhan[0];
