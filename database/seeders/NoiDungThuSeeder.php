@@ -4,9 +4,11 @@ namespace Database\Seeders;
 
 use App\Support\CongKhai\CongKhai;
 use App\Support\DichMay\KhoBanDich;
+use App\Support\Nghe\BaiNghe;
 use App\Support\NoiDung;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * Nội dung mẫu nhỏ cho test và máy dev khi chưa nhập Lernbuch: 2 nhóm, 2 chủ đề vừa, 4 chủ đề nhỏ (1 đã ẩn),
@@ -64,6 +66,45 @@ class NoiDungThuSeeder extends Seeder
         DB::table('grammar_lessons')->where('slug', 'g-A1-22')->update(['is_public' => 1]);
 
         self::tienDoMau();
+        self::baiNgheMau();
+    }
+
+    /** Hai bài nghe của thư viện cho G5 tuần 3 (e2e g5-tuan3.spec.ts): file im lặng 3 giây và một bài YouTube; chạy lại không nhân đôi. */
+    public const BAI_NGHE_MAU = [
+        ['title' => 'Im Café', 'kind' => 'file', 'sort' => 1, 'transcript' => "0:00 Guten Morgen.\n0:01 Ich hätte gern einen Kaffee.\n0:02 Danke schön."],
+        ['title' => 'Am Bahnhof', 'kind' => 'youtube', 'sort' => 2, 'transcript' => "0:00 Der Zug kommt um acht Uhr.\n0:04 Wo ist Gleis drei?"],
+    ];
+
+    public static function baiNgheMau(): void
+    {
+        $bay = time();
+        $nguon = DB::table('content_sources')->where('code', 'tu-soan')->value('id')
+            ?? DB::table('content_sources')->insertGetId([
+                'code' => 'tu-soan', 'name' => 'Lernbuch tự soạn', 'license' => 'tự soạn', 'commercial_use' => 'allowed', 'created_at' => $bay, 'updated_at' => $bay,
+            ]);
+
+        foreach (self::BAI_NGHE_MAU as $b) {
+            if (DB::table('listening_clips')->whereNull('owner_user_id')->where('title', $b['title'])->exists()) {
+                continue;
+            }
+
+            $file = null;
+            if ($b['kind'] === 'file') {
+                // WAV im lặng 3 giây: 8 kHz, 8 bit, một kênh (mẫu 0x80 là im lặng)
+                $mau = str_repeat("\x80", 3 * 8000);
+                $wav = 'RIFF'.pack('V', 36 + strlen($mau)).'WAVEfmt '.pack('VvvVVvv', 16, 1, 1, 8000, 8000, 1, 8).'data'.pack('V', strlen($mau)).$mau;
+                $file = 'mau/im-cafe.wav';
+                Storage::disk(BaiNghe::O)->put($file, $wav);
+            }
+
+            $id = (int) DB::table('listening_clips')->insertGetId([
+                'lang' => NoiDung::LANG, 'kind' => $b['kind'], 'title' => $b['title'], 'level' => 1, 'status' => 'published', 'source_id' => $nguon,
+                'sort' => $b['sort'], 'video_id' => $b['kind'] === 'youtube' ? 'aaaaaaaaaaa' : null, 'audio_path' => $file,
+                'audio_bytes' => $file !== null ? Storage::disk(BaiNghe::O)->size($file) : null,
+                'created_at' => $bay, 'updated_at' => $bay, 'published_at' => $bay,
+            ]);
+            BaiNghe::ghiLoiThoai($id, $b['transcript']);
+        }
     }
 
     /**

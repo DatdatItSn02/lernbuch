@@ -6,13 +6,18 @@ use App\Support\Ai\DanhSachThu;
 use App\Support\Ai\DongYAi;
 use App\Support\Ai\TrangThaiAi;
 use App\Support\HoTro\LienHe;
+use App\Support\Nghe\BaiNghe;
 use App\Support\TaiKhoan\DongY;
 use App\Support\TaiKhoan\XoaTaiKhoan;
 use Database\Seeders\NguoiHocThuSeeder;
 use Database\Seeders\NoiDungThuSeeder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 // Tài khoản người học thử cho test trình duyệt: một tài khoản chung, và tài khoản riêng cho test có chấm thẻ.
+
+// Nội dung mẫu ghi file nghe vào ổ nghe: dùng ổ giả, không ghi vào public/
+beforeEach(fn () => Storage::fake(BaiNghe::O));
 
 it('tạo tài khoản chung, tài khoản học riêng cho mỗi cỡ màn hình và một nhân viên quản trị, đã xác minh; chạy lại không nhân đôi', function () {
     $this->seed();
@@ -26,10 +31,10 @@ it('tạo tài khoản chung, tài khoản học riêng cho mỗi cỡ màn hìn
         }
     }
 
-    // Một tài khoản chung, 26 tài khoản học cho mỗi cỡ màn hình, một nhân viên (chỉ nhân viên này là nhân viên)
-    expect(count($emails))->toBe(54)
-        ->and(User::query()->count())->toBe(54)
-        ->and(User::query()->whereIn('email', $emails)->whereNotNull('email_verified_at')->count())->toBe(54)
+    // Một tài khoản chung, 27 tài khoản học cho mỗi cỡ màn hình, một nhân viên (chỉ nhân viên này là nhân viên)
+    expect(count($emails))->toBe(56)
+        ->and(User::query()->count())->toBe(56)
+        ->and(User::query()->whereIn('email', $emails)->whereNotNull('email_verified_at')->count())->toBe(56)
         ->and(User::query()->where('is_staff', true)->pluck('email')->all())->toBe([NguoiHocThuSeeder::EMAIL_QUAN_TRI])
         ->and(User::query()->where('email', NguoiHocThuSeeder::EMAIL_QUAN_TRI)->firstOrFail()->hasRole('super_admin'))->toBeTrue()
         ->and(NguoiHocThuSeeder::emailHoc('dien-thoai', 3))->toBe('hoc-dien-thoai-3@lernbuch.test');
@@ -258,4 +263,37 @@ it('G5 tuần 1: chạy lại thì tài khoản 26 hết bộ thẻ, thẻ tự 
         ->and(DB::table('card_examples')->where('card_id', $the)->exists())->toBeFalse()
         ->and(DB::table('card_progress')->where('user_id', $u->id)->exists())->toBeFalse()
         ->and(DB::table('decks')->where('id', $boKhac)->exists())->toBeTrue();
+});
+
+it('G5 tuần 3: nội dung mẫu có hai bài nghe đã xuất bản (file WAV 3 giây, YouTube), chạy lại không nhân đôi; chạy lại thì tài khoản 27 hết đường dẫn riêng và kết quả chép, tài khoản khác còn', function () {
+    $this->seed();
+    $this->seed(NguoiHocThuSeeder::class);
+    $this->seed(NoiDungThuSeeder::class);
+    $this->seed(NoiDungThuSeeder::class);
+
+    $thuVien = DB::table('listening_clips')->whereNull('owner_user_id')->orderBy('sort')->get();
+    expect($thuVien->pluck('title')->all())->toBe(['Im Café', 'Am Bahnhof'])
+        ->and($thuVien->pluck('status')->unique()->all())->toBe(['published'])
+        ->and($thuVien->pluck('segment_count')->all())->toBe([3, 2])
+        ->and($thuVien->every(fn ($b) => $b->source_id !== null && (bool) $b->timed))->toBeTrue()
+        ->and($thuVien[1]->video_id)->toBe('aaaaaaaaaaa');
+    Storage::disk(BaiNghe::O)->assertExists((string) $thuVien[0]->audio_path);
+    $wav = Storage::disk(BaiNghe::O)->get((string) $thuVien[0]->audio_path);
+    expect(substr((string) $wav, 0, 4))->toBe('RIFF')->and(strlen((string) $wav))->toBe(44 + 24000)->and((int) $thuVien[0]->audio_bytes)->toBe(24044);
+
+    $u = User::query()->where('email', NguoiHocThuSeeder::emailHoc('may-tinh', 27))->firstOrFail();
+    $khac = User::query()->where('email', NguoiHocThuSeeder::emailHoc('may-tinh', 26))->firstOrFail();
+    $cau = (int) DB::table('listening_segments')->where('clip_id', $thuVien[0]->id)->value('id');
+    foreach ([$u, $khac] as $nguoi) {
+        $this->actingAs($nguoi)->postJson('/api/v1/nghe', ['url' => 'https://youtu.be/dQw4w9WgXcQ', 'transcript' => LOI_THOAI_MAU])->assertCreated();
+        $this->postJson("/api/v1/nghe/{$thuVien[0]->id}/ket-qua", ['results' => [['segment_id' => $cau, 'passed' => true, 'score' => 100]]])->assertOk();
+    }
+
+    $this->seed(NguoiHocThuSeeder::class);
+
+    expect(DB::table('listening_clips')->where('owner_user_id', $u->id)->exists())->toBeFalse()
+        ->and(DB::table('listening_progress')->where('user_id', $u->id)->exists())->toBeFalse()
+        ->and(DB::table('listening_clips')->where('owner_user_id', $khac->id)->count())->toBe(1)
+        ->and(DB::table('listening_progress')->where('user_id', $khac->id)->count())->toBe(1)
+        ->and(DB::table('listening_clips')->whereNull('owner_user_id')->count())->toBe(2);
 });

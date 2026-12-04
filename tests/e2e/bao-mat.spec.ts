@@ -14,6 +14,7 @@ const TRANG = [
     '/app/hoi-ai',
     '/app/cai-dat',
     '/app/so-tay',
+    '/app/nghe',
 ] as const;
 
 async function ghiViPham(page: Page) {
@@ -30,7 +31,7 @@ async function ghiViPham(page: Page) {
     return loi;
 }
 
-test('mười màn của app học không vi phạm CSP', async ({ page }) => {
+test('mười một màn của app học không vi phạm CSP', async ({ page }) => {
     const loi = await ghiViPham(page);
     for (const duong of TRANG) {
         await page.goto(duong);

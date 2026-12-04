@@ -40,7 +40,7 @@ class NguoiHocThuSeeder extends Seeder
      * 25: học khi mất mạng, Sổ lỗi (G3 tuần 9, tests/e2e/tuan9.spec.ts; vài thẻ đã học ghi ở NoiDungThuSeeder::tienDoMau);
      * 26: bộ thẻ tự tạo, thẻ tự viết (G5 tuần 1, tests/e2e/g5-tuan1.spec.ts).
      */
-    public const SO_TAI_KHOAN_HOC = 26;
+    public const SO_TAI_KHOAN_HOC = 27;
 
     /** Tài khoản xin xoá trong tests/e2e/tuan8.spec.ts; mỗi lần chạy seeder thì về bình thường (đang học, không yêu cầu dữ liệu nào). */
     public const TAI_KHOAN_XOA = [23];
@@ -61,6 +61,9 @@ class NguoiHocThuSeeder extends Seeder
 
     /** Tài khoản của tests/e2e/g5-tuan1.spec.ts; mỗi lần chạy seeder thì xoá bộ thẻ, thẻ tự viết và dữ liệu học. */
     public const TAI_KHOAN_G5_TUAN_1 = [26];
+
+    /** Tài khoản của tests/e2e/g5-tuan3.spec.ts; mỗi lần chạy seeder thì xoá đường dẫn nghe riêng và kết quả chép chính tả. */
+    public const TAI_KHOAN_G5_TUAN_3 = [27];
 
     /** Tài khoản dùng giao diện tiếng Anh; mỗi lần chạy seeder thì đặt lại ui_locale = en. */
     public const TAI_KHOAN_TIENG_ANH = [19];
@@ -129,6 +132,13 @@ class NguoiHocThuSeeder extends Seeder
                     foreach (['card_progress', 'review_logs', 'study_sessions', 'user_daily_stats'] as $bang) {
                         DB::table($bang)->where('user_id', $user->id)->delete();
                     }
+                }
+
+                if (in_array($i, self::TAI_KHOAN_G5_TUAN_3, true)) {
+                    $nghe = DB::table('listening_clips')->where('owner_user_id', $user->id)->pluck('id');
+                    DB::table('listening_segments')->whereIn('clip_id', $nghe)->delete();
+                    DB::table('listening_clips')->whereIn('id', $nghe)->delete();
+                    DB::table('listening_progress')->where('user_id', $user->id)->delete();
                 }
 
                 if (in_array($i, self::TAI_KHOAN_TIENG_ANH, true)) {
