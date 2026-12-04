@@ -23,22 +23,30 @@ Mọi việc dưới đây làm trong trang quản trị `/admin` (cần quyền
 
 ## 4. Nhà cung cấp, model
 
-- Mục **Nhà cung cấp**: "Gemini" hoặc "Dịch vụ kiểu OpenAI"; ô **Model** là tên model (ví dụ `gemini-3.1-flash-lite`).
-- Đổi model thì cache cũ không được dùng nữa (câu hỏi lặp lại sẽ gọi model mới một lần).
+- Mục **Nhà cung cấp**: "Gemini" hoặc "Dịch vụ kiểu OpenAI"; ô **Model** là model mặc định (ví dụ `gemini-3.1-flash-lite`).
+- Mục **Model và giá theo chức năng** (G5): ô **Model riêng cho từng chức năng**, mỗi dòng `loại = model` (ví dụ `transcribe = gemini-3-flash-preview`); loại không ghi dùng model mặc định. Ô **Giá theo model**, mỗi dòng `model = giá vào, giá ra, giá âm thanh vào` (USD cho 1 triệu token, dấu chấm thập phân); model không ghi dùng giá mặc định.
+- Đổi model của một loại thì bộ nhớ của loại đó bắt đầu lại (câu hỏi lặp lại gọi model mới một lần); các loại khác không đổi.
 - Trước khi đổi hẳn, chạy workflow `ai-thu` với model mới (mục 8).
 
 ## 5. Hạn mức và trần
 
 - **Hạn mức giai đoạn thử**: số lượt mỗi người mỗi ngày (0 giờ theo múi giờ người học). Lượt lỗi và lượt lấy từ cache không bị trừ.
 - **Lượt mỗi phút**, **Lượt mỗi ngày** (ngày theo giờ Thái Bình Dương, như Google tính), **Lượt cùng lúc**, **Chi phí mỗi ngày (USD)**: trần của cả hệ thống. Nên đặt khoảng 80% hạn mức Google cấp. Chạm trần thì người học được hẹn thử lại, không mất lượt; trang Tổng quan hiện cảnh báo khi đã dùng từ 80%.
-- **Giá vào**, **Giá ra**: giá USD cho 1 triệu token, để tính chi phí ở Thống kê AI.
+- **Chi phí mỗi tháng (USD)** (G5, mặc định 30): chạm trần thì AI nghỉ tới đầu tháng sau (giờ Thái Bình Dương), người học thấy câu "AI tạm nghỉ vì đã dùng hết ngân sách của tháng này"; câu trả lời đã lưu vẫn hiện. Tổng quan cảnh báo từ 80%. Nâng trần là mở lại ngay.
+- **Giá vào mặc định**, **Giá ra mặc định**: giá cho model không có trong bảng giá theo model.
 
 ## 6. Chuyển Gemini sang bậc trả tiền
 
-1. Bật thanh toán cho project ở Google. Lời đồng ý hiện nay nói Lernbuch dùng bậc miễn phí, Google có thể dùng nội dung để cải thiện sản phẩm và người của Google có thể đọc; sang bậc trả tiền thì phải sửa câu này (bước 3).
-2. Sửa ô **Giá vào**, **Giá ra** theo bảng giá của Google lúc đó, và nâng **Chi phí mỗi ngày (USD)**.
-3. Sửa lời đồng ý trong app (`resources/js/app/i18n/vi.ts`, nhóm `ai.dongY`) cho đúng với bậc mới, và tăng phiên bản đồng ý ở cả `DongYAi::PHIEN_BAN` (`app/Support/Ai/DongYAi.php`) và `PHIEN_BAN_DONG_Y` (`resources/js/app/lib/ai.ts`). Mọi người sẽ phải đồng ý lại. Việc này cần sửa code: nhờ Claude rồi deploy.
-4. Đổi sang nhà cung cấp khác cũng phải làm bước 3.
+1. Trong Google AI Studio, bật thanh toán cho project của khoá Gemini và nạp trước (ít nhất 5 USD). Khoá không đổi.
+2. Cài đặt AI → mục **Nhà cung cấp** → bật **Đang dùng bậc trả tiền của Gemini**, rồi **Lưu**. Lời đồng ý AI tự đổi sang câu của bậc trả tiền (Google không dùng nội dung để cải thiện sản phẩm); mọi người dùng AI được hỏi đồng ý lại một lần. Không cần sửa code hay deploy.
+3. Xem lại **Chi phí mỗi tháng**, **Chi phí mỗi ngày** và bảng **Giá theo model** theo bảng giá của Google lúc đó.
+4. Tắt công tắc (quay về bậc miễn phí) cũng làm mọi người được hỏi lại. Đổi sang nhà cung cấp khác thì phải sửa lời đồng ý trong app (`ai.dongY` ở `vi.ts`, `en.ts`) và tăng `DongYAi::PHIEN_BAN`: nhờ Claude rồi deploy.
+
+## 6a. Đo chép lời thoại video (G5)
+
+- Actions → `do-loi-thoai` → Run workflow. Chế độ `liet-ke` (mặc định) chỉ liệt kê bài YouTube của thư viện sẽ được đo (có lời thoại kèm mốc, từ 5 câu), không tốn lượt. Chế độ `do`: Gemini chép lời thoại từng video, đối chiếu với lời thoại của bài: thời gian chờ, token, chi phí, tỉ lệ từ sai, độ lệch mốc. Mỗi video một lượt của hạn mức ngày và tính vào 8 giờ video mỗi ngày của bậc miễn phí.
+- Ô `video`: mã video YouTube công khai để đo không đối chiếu (tối đa 5). Ô `fps`, `model` để trống là mặc định.
+- Kết quả ở `latest-do-loi-thoai-do-loi-thoai.txt` trên nhánh `ci-results`; chỉ có số, không có chữ của lời thoại. Bài của người học không bao giờ được đo.
 
 ## 7. Chấm phát âm
 
@@ -55,4 +63,4 @@ Mọi việc dưới đây làm trong trang quản trị `/admin` (cần quyền
 ## 9. Theo dõi
 
 - **Tổng quan** (`/admin`): người học mới, AI hôm nay, báo lỗi và yêu cầu đang chờ, lượt nhập chờ; mục "Cần xử lý" khi khoá sai, thiếu khoá, gần chạm trần, Azure đã chuyển sang dự phòng, có job lỗi.
-- **Thống kê AI**: lượt, chi phí, thời gian chờ theo ngày (giờ Thái Bình Dương). **Nhật ký AI**: từng lượt (đoạn trích câu hỏi tối đa 500 ký tự, tự xoá sau 30 ngày).
+- **Thống kê AI**: lượt, chi phí, thời gian chờ theo ngày (giờ Thái Bình Dương); chi phí tháng này so với trần; theo tháng và chức năng: lượt, số người, chi phí, chi phí mỗi người. **Nhật ký AI**: từng lượt (đoạn trích câu hỏi tối đa 500 ký tự, tự xoá sau 30 ngày).

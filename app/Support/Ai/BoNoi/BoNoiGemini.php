@@ -30,7 +30,7 @@ final class BoNoiGemini implements BoNoiAi
 
         $than = [
             'systemInstruction' => ['parts' => [['text' => $yc->heThong]]],
-            'contents' => [['role' => 'user', 'parts' => [['text' => $yc->nguoiDung]]]],
+            'contents' => [['role' => 'user', 'parts' => self::phan($yc)]],
             'generationConfig' => ['temperature' => $yc->nhietDo, 'maxOutputTokens' => $yc->maxTokens, 'responseFormat' => ['text' => $dang]],
         ];
         $giay = max(1, (int) ceil($yc->choGiay));
@@ -79,6 +79,27 @@ final class BoNoiGemini implements BoNoiAi
             (int) data_get($j, 'usageMetadata.cachedContentTokenCount', 0),
             self::tokenAmThanh($j),
         );
+    }
+
+    /**
+     * Phần của câu hỏi: có link video thì phần video đứng trước phần chữ (đã kiểm 05/12/2026: generateContent nhận link YouTube
+     * công khai qua fileData.fileUri, không cần mimeType; videoMetadata.fps đổi số khung hình mỗi giây).
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function phan(YeuCauAi $yc): array
+    {
+        if ($yc->tepUri === null) {
+            return [['text' => $yc->nguoiDung]];
+        }
+
+        $video = ['fileData' => ['fileUri' => $yc->tepUri]];
+
+        if ($yc->fps !== null) {
+            $video['videoMetadata'] = ['fps' => $yc->fps];
+        }
+
+        return [$video, ['text' => $yc->nguoiDung]];
     }
 
     /** Tổng token âm thanh trong usageMetadata.promptTokensDetails (modality AUDIO); thiếu thì 0. @param array<mixed> $j */

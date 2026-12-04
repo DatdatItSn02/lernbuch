@@ -28,6 +28,8 @@ Viết 30/11/2026, cập nhật 04/12 (G3 tuần 9 đã lên web; việc "cổng
 | 19 | Số người beta tối đa (mặc định 200) | cổng beta | trần số tài khoản | đặt ở trang quản trị lúc mở |
 | 20 | Bật đăng nhập để mở beta | cổng beta | người học thật đăng ký được | bước cuối, sau báo cáo G3 |
 | 21 | Đi một vòng trên điện thoại của bạn | cổng beta | chắc rằng người mới dùng được | ngay sau khi bật đăng nhập |
+| 23 | Đưa 3 đến 5 bài YouTube có lời thoại kèm mốc (từ 5 câu) vào quản trị → Bài nghe | G5 việc lẻ 0 | đo Gemini chép lời thoại để soạn tuần 4 | khi việc lẻ 0 đã lên web |
+| 24 | Chuyển Gemini sang bậc trả tiền (`huong-dan-ai.md` mục 6) và xem lại trần tháng (mặc định 30 USD) | G5 việc lẻ 0 | Google không dùng nội dung để cải thiện sản phẩm; nên làm trước khi mở AI cho mọi người beta | khi sẵn sàng |
 
 **Vì sao trang quản trị của bạn chỉ có "Bảng điều khiển" (lỗi của Claude, phát hiện 02/12):** tài khoản quản trị của bạn được tạo bằng lệnh của bản đầu tiên, lúc đó lệnh chưa gán vai trò. Từ G1, mọi mục trong trang quản trị hiện theo vai trò, nên tài khoản vào được nhưng không thấy mục nào. Bản sửa đã lên web thật ngày 02/12 và đã gán vai trò "Quản trị cao nhất" cho tài khoản đó: tải lại `/admin` là thấy đủ các mục (Cài đặt AI, Trợ giúp, Nhập nội dung, Kiểm tra chất lượng).
 

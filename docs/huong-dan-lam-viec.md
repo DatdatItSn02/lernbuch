@@ -309,6 +309,18 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | App | `lib/chepChinhTa.ts` (`cham`, `demLoi`), `lib/youtube.ts` (`mayYouTube`, `mayFile`, `duongNhung`), `lib/nghe.ts`, `components/nghe/TrinhPhat.tsx`, `screens/nghe/Nghe.tsx`, `ChepChinhTa.tsx` | Test: `Nghe*Test`, `LoiThoaiTest`, `YouTubeMaTest`, `BaiNgheQuanTriTest`, `*.test.ts(x)` cùng tên, `tests/e2e/g5-tuan3.spec.ts` (tài khoản 27, YouTube giả bằng `page.route`) |
 | Dữ liệu mẫu | `NoiDungThuSeeder::baiNgheMau()` ("Im Café" file WAV im lặng, "Am Bahnhof" YouTube `aaaaaaaaaaa`); helper Pest `taoBaiNghe()`, `LOI_THOAI_MAU` | |
 
+**Có thêm từ việc lẻ 0 của G5** (nền AI)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Model, giá theo chức năng | `CaiDatAi::model($cd, $loai)`, `CaiDatAi::gia($cd, $model)` (có `audio_in`), `LOAI_GOI_MODEL`, `docModels`/`docPrices`/`xuat…` | Chức năng AI mới: thêm loại vào `LOAI_GOI_MODEL` và `PromptAi::LOAI` hoặc `LOAI_KHAC`; luôn lấy model và giá qua hai hàm này |
+| Chi phí một lượt | `HoiAi::chiPhi($tl, $gia)`; `TraLoiAi::$tokenAmThanh` (Gemini: `promptTokensDetails` AUDIO) | |
+| Trần | `TranAi::tranDangCham` (`chi_phi_thang`, `phut`, `ngay`, `chi_phi_ngay`), `chiPhiThang`, `dauThangSau` | Mã `ai_het_ngan_sach` (503, `reset_at`); việc chạy nền gặp `chi_phi_thang` thì dừng, không ngủ chờ |
+| Thống kê | `ThongKeAi::thangNay`, `theoThang` | |
+| Bậc trả tiền, đồng ý | `ai.paid_tier`, `DongYAi::phienBan($cd)` (`2026-12-free`/`-paid`), `tier` trong khối `ai` của `GET /toi` | App gửi lại `consent_version` máy chủ đưa (`guiDongY(granted, version)`) |
+| Gửi video cho Gemini | `YeuCauAi` tham số `tepUri`, `fps` | OpenAI tương thích từ chối |
+| Đo chép lời thoại | `App\Support\Nghe\DoLoiThoai`, lệnh `app:do-loi-thoai`, workflow `do-loi-thoai.yml` | Test `DoLoiThoaiTest`; chỉ in số |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**
@@ -371,6 +383,7 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 **App học và test**
 
 - Trình phát YouTube (G5 tuần 3): không nạp script của YouTube, chỉ iframe `youtube-nocookie` + `postMessage`; không đặt `referrerpolicy` (YouTube báo lỗi cấu hình); iframe chỉ tạo sau khi bấm tải. Nhận tin thì kiểm cả `origin` lẫn `source`.
+- Phiên bản lời đồng ý AI gồm cả bậc: lấy bằng `DongYAi::phienBan()`, đừng viết thẳng chuỗi trong test PHP; test giao diện dùng chuỗi nào cũng được (app gửi lại chuỗi máy chủ đưa).
 - Sửa lời thoại một bài nghe là xoá hết tiến độ của bài đó (câu mới có mã mới). Đổi tên mà giữ lời thoại thì không.
 - Test màn có `useEffect` gọi `setState` ở con (vd trình phát báo đã sẵn sàng): `findBy…` có thể trả về trước lần vẽ sau; kiểm trạng thái nút bằng `waitFor`.
 - Trang công khai (G5 tuần 2): không `@vite` (nonce đổi mỗi lần làm ETag đổi; dùng `Vite::asset`), không thẻ `<script>`, không `{!! !!}`, không phiên. Thêm route công khai thì để trong `routes/cong-khai.php`, đừng để trong `web`.

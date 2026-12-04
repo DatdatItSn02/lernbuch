@@ -1,0 +1,75 @@
+name: do-loi-thoai
+
+# Đo Gemini chép lời thoại video YouTube (G5 việc lẻ 0, docs/viec-g5-le-0.md mục 1.8): php artisan app:do-loi-thoai trên
+# alwaysdata, dùng khoá Gemini đã có trong .env của máy chủ (workflow này không đụng khoá). Bấm chạy ở Actions → do-loi-thoai.
+#   liet-ke (mặc định): liệt kê bài YouTube của thư viện sẽ được đo, không gọi AI.
+#   do: mỗi video một lượt của hạn mức AI ngày; video tính vào 8 giờ mỗi ngày của bậc miễn phí. Chỉ in số, không in lời thoại.
+# Báo cáo ghi vào nhánh ci-results (latest-do-loi-thoai-do-loi-thoai.txt).
+on:
+  workflow_dispatch:
+    inputs:
+      che_do:
+        description: 'liet-ke: chỉ liệt kê; do: gọi Gemini và đo'
+        type: choice
+        options: [liet-ke, do]
+        default: liet-ke
+      video:
+        description: 'Mã video YouTube đo không đối chiếu, cách nhau bằng dấu phẩy (tối đa 5); để trống được'
+        required: false
+        default: ''
+      fps:
+        description: 'Số khung hình mỗi giây (0.1 đến 5); để trống là mặc định'
+        required: false
+        default: ''
+      model:
+        description: 'Model; để trống là theo Cài đặt AI'
+        required: false
+        default: ''
+
+permissions:
+  contents: write   # chỉ để ghi kết quả vào nhánh ci-results
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  do-loi-thoai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SSH_HOST: ssh-lernbuch.alwaysdata.net
+      SSH_USER: lernbuch
+      CHE_DO: ${{ inputs.che_do }}
+      VIDEO: ${{ inputs.video }}
+      FPS: ${{ inputs.fps }}
+      MODEL: ${{ inputs.model }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kiểm ô nhập
+        run: |
+          bao() { echo "✘ $1" | tee /tmp/do-loi-thoai.log; exit 1; }
+          case "$CHE_DO" in liet-ke|do) ;; *) bao "che_do lạ" ;; esac
+          if [ -n "$VIDEO" ] && ! printf '%s' "$VIDEO" | grep -Eq '^[A-Za-z0-9_-]{11}(,[A-Za-z0-9_-]{11}){0,4}$'; then bao "video: tối đa 5 mã 11 ký tự, cách nhau bằng dấu phẩy"; fi
+          if [ -n "$FPS" ] && ! printf '%s' "$FPS" | grep -Eq '^[0-9](\.[0-9]{1,2})?$'; then bao "fps phải là số như 0.2 hoặc 1"; fi
+          if [ -n "$MODEL" ] && ! printf '%s' "$MODEL" | grep -Eq '^[A-Za-z0-9._-]{1,60}$'; then bao "model sai dạng"; fi
+      - name: Nạp khoá SSH
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.ALWAYSDATA_SSH_KEY }}" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+      - name: Chạy app:do-loi-thoai trên máy chủ
+        run: |
+          set -o pipefail
+          co=""
+          [ "$CHE_DO" = do ] && co="--chay"
+          if [ -n "$VIDEO" ]; then for v in $(printf '%s' "$VIDEO" | tr ',' ' '); do co="$co --video=$v"; done; fi
+          [ -n "$FPS" ] && co="$co --fps=$FPS"
+          [ -n "$MODEL" ] && co="$co --model=$MODEL"
+          echo "== app:do-loi-thoai ($CHE_DO), bản $(ssh "$SSH_USER@$SSH_HOST" 'basename "$(readlink -f ~/lernbuch/current)"')" | tee /tmp/do-loi-thoai.log
+          ssh "$SSH_USER@$SSH_HOST" "php ~/lernbuch/current/artisan app:do-loi-thoai $co -n" 2>&1 | tee -a /tmp/do-loi-thoai.log
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/report.sh do-loi-thoai "${{ job.status }}" /tmp/do-loi-thoai.log

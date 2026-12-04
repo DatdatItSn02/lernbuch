@@ -178,15 +178,15 @@ tổng: 3/3 đạt · chi phí 0,0712 USD · chờ trung vị 38,0 giây, lâu n
 
 ### Đợt 2: bậc trả tiền và lời đồng ý
 
-- [ ] 1.6: `DongYAi`, `TrangThaiAi`, `ToiController`, app (`lib/ai.ts`, `CongAi.tsx`, `CaiDat.tsx`, `vi.ts`, `en.ts`), trang Quyền riêng tư.
-- [ ] Test mục 3 (dòng 6, 7). Đủ ba lệnh kiểm giao diện, đẩy, đọc CI.
+- [x] 1.6: `DongYAi`, `TrangThaiAi`, `ToiController`, app (`lib/ai.ts`, `CongAi.tsx`, `CaiDat.tsx`, `vi.ts`, `en.ts`), trang Quyền riêng tư.
+- [x] Test mục 3 (dòng 6, 7). Đủ ba lệnh kiểm giao diện, đẩy, đọc CI.
 
 ### Đợt 3: link video và lệnh đo
 
-- [ ] 1.7: `YeuCauAi`, ba bộ nối.
-- [ ] 1.8: `DoLoiThoai`, lệnh, workflow (kiểm file bằng `python3 -c "import yaml,sys; yaml.safe_load(open(sys.argv[1]))" .github/workflows/do-loi-thoai.yml`).
-- [ ] Test mục 3 (dòng 8, 9). Đẩy, đọc CI; chạy `nightly` một lần trên nhánh.
-- [ ] Tài liệu:
+- [x] 1.7: `YeuCauAi`, ba bộ nối.
+- [x] 1.8: `DoLoiThoai`, lệnh, workflow (kiểm file bằng `python3 -c "import yaml,sys; yaml.safe_load(open(sys.argv[1]))" .github/workflows/do-loi-thoai.yml`).
+- [x] Test mục 3 (dòng 8, 9). Đẩy, đọc CI; chạy `nightly` một lần trên nhánh.
+- [x] Tài liệu:
   - `huong-dan-lam-viec.md`: bảng "Có thêm từ việc lẻ 0 của G5"; bẫy: phiên bản đồng ý gồm cả bậc, lấy bằng `DongYAi::phienBan()`.
   - `huong-dan-ai.md`: mục "Chuyển sang bậc trả tiền" (bật thanh toán cho project trong Google AI Studio, nạp trước ít nhất 5 USD, rồi bật công tắc ở Cài đặt AI, xem lại trần tháng và bảng giá); mục "Đo chép lời thoại".
   - `viec-cua-nguoi-dung.md`: hai việc mới (đưa 3 đến 5 bài YouTube có lời thoại kèm mốc vào thư viện; khi sẵn sàng thì chuyển bậc trả tiền).
@@ -222,4 +222,7 @@ tổng: 3/3 đạt · chi phí 0,0712 USD · chờ trung vị 38,0 giây, lâu n
 
 (Opus ghi ở đây những chỗ làm khác file này và lý do.)
 
+- Test trần tháng của dịch máy nằm ở `DichMayLenhTest` (chạy lệnh thật), không ở `DichMayTest` (chỉ hàm thuần).
+- `CaiDatAi::model()`, `gia()` nhận `array<string, mixed>` và tự kiểm giá trị, để mọi chỗ gọi (cả `DichMay`, `PromptAi` với kiểu mảng lỏng) dùng chung được.
+- Ca "sai một từ" ở mục 3 dòng 9 dùng lời thoại 11 từ (9,1%), không phải 9 từ.
 - Fable, lúc soạn: lộ trình ghi việc lẻ 0 có "quyền lợi cho từng chức năng G5". Không làm ở đây: số của từng quyền lợi phụ thuộc phép đo, nên tuần nào có chức năng thì tuần đó thêm quyền lợi (và hạn mức riêng trong `HanMucAi`) của mình.

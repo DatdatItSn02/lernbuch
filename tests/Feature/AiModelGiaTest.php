@@ -52,7 +52,7 @@ it('docModels, docPrices: đọc đúng, bỏ dòng trống; xuất rồi đọc
 it('docModels: báo lỗi có số dòng', function (string $chu, string $loi) {
     expect(CaiDatAi::docModels($chu))->toBe($loi);
 })->with([
-    'thiếu dấu bằng' => ["word gemini", 'Dòng 1: cần dạng "loại = model".'],
+    'thiếu dấu bằng' => ['word gemini', 'Dòng 1: cần dạng "loại = model".'],
     'thiếu model' => ["\nword =", 'Dòng 2: cần dạng "loại = model".'],
     'loại lạ' => ['pron = gemini', 'Dòng 1: loại "pron" không có.'],
     'loại lặp' => ["word = a\nword = b", 'Dòng 2: loại "word" ghi hai lần.'],

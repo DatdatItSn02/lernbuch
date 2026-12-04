@@ -284,3 +284,37 @@ it('Gemini thật lỗi 500 hai lần: thân trả về và nhật ký không ch
         ->and(json_encode(DB::table('ai_requests')->get()))->not->toContain('khoa-bi-mat')
         ->and(DB::table('ai_requests')->value('provider'))->toBe('gemini');
 });
+
+it('G5 việc lẻ 0: có link video thì phần video đứng trước phần chữ, có fps thì có videoMetadata; voiCho giữ link và fps', function () {
+    Http::fake([URL_GEMINI => Http::response(traLoiGemini())]);
+    $yc = new YeuCauAi('transcribe', 'gemini-3.1-flash-lite', 'H', 'N', 100, 0.0, null, 20.0, [], 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', 0.2);
+
+    gemini()->goi($yc->voiCho(10.0));
+    gemini()->goi(new YeuCauAi('transcribe', 'gemini-3.1-flash-lite', 'H', 'N', 100, 0.0, null, 20.0, [], 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'));
+
+    $gui = Http::recorded()->map(fn ($cap) => $cap[0]->data()['contents'])->all();
+    expect($gui[0])->toBe([['role' => 'user', 'parts' => [
+        ['fileData' => ['fileUri' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'], 'videoMetadata' => ['fps' => 0.2]], ['text' => 'N'],
+    ]]])
+        ->and($gui[1][0]['parts'])->toBe([['fileData' => ['fileUri' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ']], ['text' => 'N']])
+        ->and($yc->voiCho(5.0)->tepUri)->toBe($yc->tepUri)->and($yc->voiCho(5.0)->fps)->toBe(0.2);
+});
+
+it('G5 việc lẻ 0: token âm thanh đọc từ promptTokensDetails (modality AUDIO); thiếu thì 0', function () {
+    $tl = traLoiGemini();
+    $tl['usageMetadata']['promptTokensDetails'] = [['modality' => 'VIDEO', 'tokenCount' => 1000], ['modality' => 'AUDIO', 'tokenCount' => 320], ['modality' => 'TEXT', 'tokenCount' => 50]];
+    Http::fake([URL_GEMINI => Http::sequence()->push($tl)->push(traLoiGemini())]);
+
+    expect(gemini()->goi(yeuCauBoNoi())->tokenAmThanh)->toBe(320)
+        ->and(gemini()->goi(yeuCauBoNoi())->tokenAmThanh)->toBe(0);
+});
+
+it('G5 việc lẻ 0: OpenAI tương thích từ chối link video mà không gọi mạng; AI giả trả mẫu transcribe', function () {
+    $yc = new YeuCauAi('transcribe', 'm', 'H', 'N', 100, 0.0, null, 20.0, [], 'https://www.youtube.com/watch?v=dQw4w9WgXcQ');
+
+    $e = loiBoNoiCua(fn () => (new BoNoiOpenAi('khoa', 'https://ai.example.test/v1'))->goi($yc));
+    expect($e->loai)->toBe(LoiBoNoi::CAU_HINH)->and($e->getMessage())->toContain('không nhận link video');
+    Http::assertNothingSent();
+
+    expect(json_decode(BoNoiGia::mau($yc), true)['segments'])->toHaveCount(3);
+});

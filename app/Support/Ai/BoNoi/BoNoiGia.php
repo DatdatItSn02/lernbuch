@@ -131,6 +131,8 @@ final class BoNoiGia implements BoNoiAi
             // Dịch máy (app:dich-may): mỗi mục "EN: " + chuỗi đã bỏ dấu tiếng Việt; chữ Đức, ký hiệu, xuống dòng giữ nguyên
             'mt' => ['items' => array_map(fn (array $m) => ['i' => $m['i'] ?? 0, 'en' => 'EN: '.self::boDauViet((string) ($m['text'] ?? ''))],
                 array_values(array_filter((array) json_decode($yc->thamSo['items'] ?? '[]', true), 'is_array')))],
+            // Chép lời thoại video (app:do-loi-thoai): đúng ba câu của LOI_THOAI_MAU trong test
+            'transcribe' => ['segments' => [['t' => '00:00', 'text' => 'Guten Morgen.'], ['t' => '00:03', 'text' => 'Ich hätte gern einen Kaffee.'], ['t' => '00:07', 'text' => 'Danke schön.']]],
             default => ['answer' => 'Câu trả lời mẫu của AI giả.'],
         };
 

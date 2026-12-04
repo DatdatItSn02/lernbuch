@@ -16,6 +16,10 @@ final class BoNoiOpenAi implements BoNoiAi
             throw new LoiBoNoi(LoiBoNoi::CAU_HINH, 'OpenAI tương thích: chưa có khoá hoặc địa chỉ');
         }
 
+        if ($yc->tepUri !== null) {
+            throw new LoiBoNoi(LoiBoNoi::CAU_HINH, 'OpenAI tương thích: không nhận link video');
+        }
+
         $giay = max(1, (int) ceil($yc->choGiay));
 
         try {
