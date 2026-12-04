@@ -1,5 +1,6 @@
-# Báo nhầm của gitleaks (luật generic-api-key), đã xem từng dòng ngày 2026-12-04: tên kho bộ nhớ đệm và khoá localStorage,
-# không phải khoá bí mật (vd KHO_API = 'lernbuch-api-v1', SETTINGS_KEY = 'lernbuch.caidat.v1'). Dạng: commit:file:luật:dòng.
+# Báo nhầm của gitleaks (luật generic-api-key), đã xem từng dòng ngày 2026-12-04: tên kho bộ nhớ đệm và khoá localStorage
+# của app học, không phải khoá bí mật; dòng cuối là chú thích cũ của chính file này. Dạng: commit:file:luật:dòng.
 37c755273da3ac9b3f52a80b67a55eeaf074a906:resources/sw/sw.js:generic-api-key:15
 37c755273da3ac9b3f52a80b67a55eeaf074a906:resources/js/app/lib/offline.ts:generic-api-key:29
 a12fcde0117d9613610badaf150e92e492a062bc:resources/js/app/state/store.tsx:generic-api-key:34
+61fce98fe78b2f853ed8801fda9edd0a5aa2f934:.gitleaksignore:generic-api-key:2
