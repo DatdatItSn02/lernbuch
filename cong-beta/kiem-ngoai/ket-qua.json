@@ -1,5 +1,5 @@
 {
- "luc": "2026-12-04T03:22:19+00:00",
+ "luc": "2026-12-04T04:41:51+00:00",
  "goc": "https://lernbuch.alwaysdata.net",
  "dang_nhap": false,
  "muc": [
@@ -41,7 +41,7 @@
   {
    "ten": "CSP chặt (script không unsafe-inline, unsafe-eval)",
    "dat": true,
-   "chi_tiet": "script-src 'self' 'nonce-sa2accVGeMntUYaBPXsEqJ60rXrfuRIdMHGHcnJX'"
+   "chi_tiet": "script-src 'self' 'nonce-WVU5pBmbAM9UmgouDTC3AbJlvDCFiHBiJ0C9Ezz3'"
   },
   {
    "ten": "Không có X-Powered-By",
@@ -50,8 +50,8 @@
   },
   {
    "ten": "Cookie có Secure, HttpOnly, SameSite",
-   "dat": false,
-   "chi_tiet": "ngon_ngu thiếu httponly"
+   "dat": true,
+   "chi_tiet": ""
   },
   {
    "ten": "File nội bộ không lộ (403 hoặc 404)",
