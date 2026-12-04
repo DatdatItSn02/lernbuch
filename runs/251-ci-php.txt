@@ -1,0 +1,320 @@
+workflow: ci  job: php  status: failure
+commit: 3fe2476f3771392b662bfd9a6f85fb7299e4311f  ref: work/g5-tuan4  run: 47426724269
+
+✔ Pint (định dạng code)
+✔ composer audit (lỗ hổng đã biết của gói PHP)
+✔ Larastan (phân tích tĩnh)
+✔ Dựng database tham chiếu từ schema.sql
+✔ Migrate lên
+✔ Khớp với schema.sql (0 khác biệt)
+✔ Quy ước LoWo (không khoá ngoại, thời gian số nguyên)
+✔ Migrate xuống hết
+✔ Sau khi xuống chỉ còn bảng migrations
+✔ Migrate lên lại
+✔ Seeder chạy hai lần không nhân đôi
+✔ test_schema.py (cấu trúc và tình huống)
+✔ Test công cụ so khớp và quy ước
+✔ Test trình kiểm file nhập
+✔ Test công cụ audio (giọng được dùng để bán, tên file theo hash)
+✔ Test công cụ tự kiểm G0, G1 (cả trường hợp lỗi)
+✔ Test script deploy trên máy chủ (quay lại, giữ bản, migration hỏng)
+✔ Test tạo .env cho alwaysdata (mật khẩu có ký tự đặc biệt)
+✔ Test công cụ cổng beta (kiểm từ ngoài, chấm ZAP)
+✘ Pest (database lernbuch_test)
+✔ Hiệu năng với dữ liệu cỡ thật (tạo phiên p95 < 150 ms, API khác < 200 ms)
+KẾT QUẢ: 20/21 bước đạt
+✘ lỗi: Pest (database lernbuch_test)
+
+----- cuối log -----
+ort\Ai\TuChoiAi: phu_de_khong_co in /home/runner/work/lernbuch/lernbuch/app/Support/Nghe/PhuDe/TaiPhuDe.php:184
+Stack trace:
+#0 /home/runner/work/lernbuch/lernbuch/app/Support/Nghe/PhuDe/TaiPhuDe.php(92): App\Support\Nghe\PhuDe\TaiPhuDe::goi()
+#1 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Cache/Lock.php(132): App\Support\Nghe\PhuDe\TaiPhuDe::{closure:App\Support\Nghe\PhuDe\TaiPhuDe::cau():91}()
+#2 /home/runner/work/lernbuch/lernbuch/app/Support/Nghe/PhuDe/TaiPhuDe.php(91): Illuminate\Cache\Lock->block()
+#3 /home/runner/work/lernbuch/lernbuch/app/Support/Nghe/PhuDe/TaiPhuDe.php(48): App\Support\Nghe\PhuDe\TaiPhuDe::cau()
+#4 /home/runner/work/lernbuch/lernbuch/app/Http/Controllers/Api/V1/NgheController.php(111): App\Support\Nghe\PhuDe\TaiPhuDe::lay()
+#5 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php(46): App\Http\Controllers\Api\V1\NgheController->phuDe()
+#6 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Route.php(276): Illuminate\Routing\ControllerDispatcher->dispatch()
+#7 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Route.php(216): Illuminate\Routing\Route->runController()
+#8 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Router.php(835): Illuminate\Routing\Route->run()
+#9 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(180): Illuminate\Routing\Router->{closure:Illuminate\Routing\Router::runRouteWithinStack():834}()
+#10 /home/runner/work/lernbuch/lernbuch/app/Http/Middleware/DatNgonNgu.php(22): Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\Pipeline::prepareDestination():178}()
+#11 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): App\Http\Middleware\DatNgonNgu->handle()
+#12 /home/runner/work/lernbuch/lernbuch/app/Http/Middleware/DaXacMinhEmail.php(22): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#13 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): App\Http\Middleware\DaXacMinhEmail->handle()
+#14 /home/runner/work/lernbuch/lernbuch/app/Http/Middleware/ConHoatDong.php(26): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#15 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): App\Http\Middleware\ConHoatDong->handle()
+#16 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Middleware/SubstituteBindings.php(52): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#17 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Routing\Middleware\SubstituteBindings->handle()
+#18 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(168): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#19 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(93): Illuminate\Routing\Middleware\ThrottleRequests->handleRequest()
+#20 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Routing\Middleware\ThrottleRequests->handle()
+#21 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(168): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#22 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(129): Illuminate\Routing\Middleware\ThrottleRequests->handleRequest()
+#23 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(90): Illuminate\Routing\Middleware\ThrottleRequests->handleRequestUsingNamedLimiter()
+#24 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Routing\Middleware\ThrottleRequests->handle()
+#25 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Auth/Middleware/Authenticate.php(63): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#26 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Auth\Middleware\Authenticate->handle()
+#27 /home/runner/work/lernbuch/lernbuch/app/Http/Middleware/KhachXemThu.php(68): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#28 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): App\Http\Middleware\KhachXemThu->handle()
+#29 /home/runner/work/lernbuch/lernbuch/vendor/filament/notifications/src/Http/Middleware/InitializeNotificationMailbox.php(18): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#30 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Filament\Notifications\Http\Middleware\InitializeNotificationMailbox->handle()
+#31 /home/runner/work/lernbuch/lernbuch/vendor/laravel/sanctum/src/Http/Middleware/EnsureFrontendRequestsAreStateful.php(26): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#32 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(180): Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful->{closure:Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::handle():25}()
+#33 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(137): Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\Pipeline::prepareDestination():178}()
+#34 /home/runner/work/lernbuch/lernbuch/vendor/laravel/sanctum/src/Http/Middleware/EnsureFrontendRequestsAreStateful.php(25): Illuminate\Pipeline\Pipeline->then()
+#35 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful->handle()
+#36 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(137): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#37 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Router.php(834): Illuminate\Pipeline\Pipeline->then()
+#38 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Router.php(813): Illuminate\Routing\Router->runRouteWithinStack()
+#39 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Router.php(777): Illuminate\Routing\Router->runRoute()
+#40 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Router.php(766): Illuminate\Routing\Router->dispatchToRoute()
+#41 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(200): Illuminate\Routing\Router->dispatch()
+#42 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(180): Illuminate\Foundation\Http\Kernel->{closure:Illuminate\Foundation\Http\Kernel::dispatchToRouter():197}()
+#43 /home/runner/work/lernbuch/lernbuch/vendor/livewire/livewire/src/Features/SupportDisablingBackButtonCache/DisableBackButtonCacheMiddleware.php(19): Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\Pipeline::prepareDestination():178}()
+#44 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Livewire\Features\SupportDisablingBackButtonCache\DisableBackButtonCacheMiddleware->handle()
+#45 /home/runner/work/lernbuch/lernbuch/app/Http/Middleware/DauBaoMat.php(34): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#46 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): App\Http\Middleware\DauBaoMat->handle()
+#47 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(38): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#48 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php(31): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle()
+#49 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull->handle()
+#50 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(38): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#51 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php(51): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle()
+#52 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Foundation\Http\Middleware\TrimStrings->handle()
+#53 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php(27): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#54 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Http\Middleware\ValidatePostSize->handle()
+#55 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php(110): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#56 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance->handle()
+#57 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php(74): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#58 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Http\Middleware\HandleCors->handle()
+#59 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php(58): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#60 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Http\Middleware\TrustProxies->handle()
+#61 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php(22): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#62 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks->handle()
+#63 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php(28): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#64 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Http\Middleware\ValidatePathEncoding->handle()
+#65 /home/runner/work/lernbuch/lernbuch/vendor/filament/notifications/src/Http/Middleware/PublishNotifications.php(16): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#66 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Filament\Notifications\Http\Middleware\PublishNotifications->handle()
+#67 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(137): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#68 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(175): Illuminate\Pipeline\Pipeline->then()
+#69 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(144): Illuminate\Foundation\Http\Kernel->sendRequestThroughRouter()
+#70 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(638): Illuminate\Foundation\Http\Kernel->handle()
+#71 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(604): Illuminate\Foundation\Testing\TestCase->call()
+#72 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(411): Illuminate\Foundation\Testing\TestCase->json()
+#73 /home/runner/work/lernbuch/lernbuch/tests/Feature/NgheApiTest.php(145): Illuminate\Foundation\Testing\TestCase->postJson()
+#74 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/src/Factories/TestCaseMethodFactory.php(130): P\Tests\Feature\NgheApiTest->{closure:/home/runner/work/lernbuch/lernbuch/tests/Feature/NgheApiTest.php:136}()
+#75 [internal function]: P\Tests\Feature\NgheApiTest->{closure:Pest\Factories\TestCaseMethodFactory::getClosure():120}()
+#76 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/src/Concerns/Testable.php(509): call_user_func_array()
+#77 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/src/Support/ExceptionTrace.php(24): P\Tests\Feature\NgheApiTest->{closure:Pest\Concerns\Testable::__callClosure():509}()
+#78 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/src/Concerns/Testable.php(509): Pest\Support\ExceptionTrace::ensure()
+#79 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/src/Concerns/Testable.php(323): P\Tests\Feature\NgheApiTest->__callClosure()
+#80 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/src/Factories/TestCaseFactory.php(175) : eval()'d code(100): P\Tests\Feature\NgheApiTest->__runTest()
+#81 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestCase.php(1137): P\Tests\Feature\NgheApiTest->__pest_evaluable_it_G5_tuần_4__POST_nghe_phu_de_trả_lời_thoại_đã_tách_câu__link_lạ_422_ở_url__meta_subtitles_theo_nguồn()
+#82 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestCase.php(1495): PHPUnit\Framework\TestCase->invokeTestMethod()
+#83 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestCase.php(399): PHPUnit\Framework\TestCase->runTest()
+#84 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestRunner/TestRunner.php(161): PHPUnit\Framework\TestCase->runLifecycle()
+#85 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestRunner/TestRunner.php(88): PHPUnit\Framework\TestRunner\TestRunner->runInProcess()
+#86 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestCase.php(290): PHPUnit\Framework\TestRunner\TestRunner->run()
+#87 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestSuite.php(654): PHPUnit\Framework\TestCase->run()
+#88 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestSuite.php(430): PHPUnit\Framework\TestSuite->runTests()
+#89 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestSuite.php(654): PHPUnit\Framework\TestSuite->run()
+#90 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestSuite.php(430): PHPUnit\Framework\TestSuite->runTests()
+#91 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestSuite.php(654): PHPUnit\Framework\TestSuite->run()
+#92 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestSuite.php(430): PHPUnit\Framework\TestSuite->runTests()
+#93 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/TextUI/TestRunner.php(72): PHPUnit\Framework\TestSuite->run()
+#94 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/TextUI/Application.php(283): PHPUnit\TextUI\TestRunner->run()
+#95 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/src/Kernel.php(104): PHPUnit\TextUI\Application->run()
+#96 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/bin/pest(207): Pest\Kernel->handle()
+#97 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/bin/pest(215): {closure:/home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/bin/pest:21}()
+#98 {main}
+
+----------------------------------------------------------------------------------
+
+phu_de_khong_co[39;22m
+
+  at [32mtests/Feature/NgheApiTest.php[39m:[32m151[39m
+    147▕     $this->getJson('/api/v1/nghe')->assertJsonPath('meta.subtitles', true);
+    148▕ 
+    149▕     config(['nghe.phu_de.bo' => null, 'nghe.phu_de.khoa' => '']);
+    150▕     $this->getJson('/api/v1/nghe')->assertJsonPath('meta.subtitles', false);
+  ➜ 151▕     $this->postJson('/api/v1/nghe/phu-de', ['url' => 'https://youtu.be/dQw4w9WgXcQ'])->assertStatus(503)->assertJsonPath('code', 'phu_de_tat');
+    152▕ });
+    153▕ 
+    154▕ it('G5 tuần 4: phụ đề — khách xem thử 403 và meta.subtitles sai; chưa đăng nhập 401; quá 10 lần một phút 429', function () {
+    155▕     $this->postJson('/api/v1/nghe/phu-de', ['url' => 'https://youtu.be/dQw4w9WgXcQ'])->assertUnauthorized();
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\RutTuTest[22m [90m>[39m it gợi ý đúng khuôn; mục rỗng, mục trùn…   
+[39;1m  Expected response status code [200] but received 502.
+Failed asserting that 502 is identical to 200.
+
+The following exception occurred during the last request:
+
+App\Support\Ai\TuChoiAi: ai_tra_loi_hong in /home/runner/work/lernbuch/lernbuch/app/Support/Ai/HoiAi.php:147
+Stack trace:
+#0 /home/runner/work/lernbuch/lernbuch/app/Support/Ai/HoiAi.php(45): App\Support\Ai\HoiAi::hoiKem()
+#1 /home/runner/work/lernbuch/lernbuch/app/Support/Nghe/RutTu.php(58): App\Support\Ai\HoiAi::hoi()
+#2 /home/runner/work/lernbuch/lernbuch/app/Http/Controllers/Api/V1/NgheController.php(142): App\Support\Nghe\RutTu::goiY()
+#3 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php(46): App\Http\Controllers\Api\V1\NgheController->tuVung()
+#4 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Route.php(276): Illuminate\Routing\ControllerDispatcher->dispatch()
+#5 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Route.php(216): Illuminate\Routing\Route->runController()
+#6 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Router.php(835): Illuminate\Routing\Route->run()
+#7 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(180): Illuminate\Routing\Router->{closure:Illuminate\Routing\Router::runRouteWithinStack():834}()
+#8 /home/runner/work/lernbuch/lernbuch/app/Http/Middleware/DatNgonNgu.php(22): Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\Pipeline::prepareDestination():178}()
+#9 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): App\Http\Middleware\DatNgonNgu->handle()
+#10 /home/runner/work/lernbuch/lernbuch/app/Http/Middleware/DaXacMinhEmail.php(22): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#11 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): App\Http\Middleware\DaXacMinhEmail->handle()
+#12 /home/runner/work/lernbuch/lernbuch/app/Http/Middleware/ConHoatDong.php(26): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#13 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): App\Http\Middleware\ConHoatDong->handle()
+#14 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Middleware/SubstituteBindings.php(52): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#15 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Routing\Middleware\SubstituteBindings->handle()
+#16 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(168): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#17 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(93): Illuminate\Routing\Middleware\ThrottleRequests->handleRequest()
+#18 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Routing\Middleware\ThrottleRequests->handle()
+#19 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(168): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#20 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(129): Illuminate\Routing\Middleware\ThrottleRequests->handleRequest()
+#21 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(90): Illuminate\Routing\Middleware\ThrottleRequests->handleRequestUsingNamedLimiter()
+#22 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Routing\Middleware\ThrottleRequests->handle()
+#23 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Auth/Middleware/Authenticate.php(63): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#24 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Auth\Middleware\Authenticate->handle()
+#25 /home/runner/work/lernbuch/lernbuch/app/Http/Middleware/KhachXemThu.php(68): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#26 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): App\Http\Middleware\KhachXemThu->handle()
+#27 /home/runner/work/lernbuch/lernbuch/vendor/filament/notifications/src/Http/Middleware/InitializeNotificationMailbox.php(18): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#28 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Filament\Notifications\Http\Middleware\InitializeNotificationMailbox->handle()
+#29 /home/runner/work/lernbuch/lernbuch/vendor/laravel/sanctum/src/Http/Middleware/EnsureFrontendRequestsAreStateful.php(26): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#30 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(180): Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful->{closure:Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::handle():25}()
+#31 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(137): Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\Pipeline::prepareDestination():178}()
+#32 /home/runner/work/lernbuch/lernbuch/vendor/laravel/sanctum/src/Http/Middleware/EnsureFrontendRequestsAreStateful.php(25): Illuminate\Pipeline\Pipeline->then()
+#33 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful->handle()
+#34 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(137): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#35 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Router.php(834): Illuminate\Pipeline\Pipeline->then()
+#36 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Router.php(813): Illuminate\Routing\Router->runRouteWithinStack()
+#37 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Router.php(777): Illuminate\Routing\Router->runRoute()
+#38 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Router.php(766): Illuminate\Routing\Router->dispatchToRoute()
+#39 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(200): Illuminate\Routing\Router->dispatch()
+#40 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(180): Illuminate\Foundation\Http\Kernel->{closure:Illuminate\Foundation\Http\Kernel::dispatchToRouter():197}()
+#41 /home/runner/work/lernbuch/lernbuch/vendor/livewire/livewire/src/Features/SupportDisablingBackButtonCache/DisableBackButtonCacheMiddleware.php(19): Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\Pipeline::prepareDestination():178}()
+#42 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Livewire\Features\SupportDisablingBackButtonCache\DisableBackButtonCacheMiddleware->handle()
+#43 /home/runner/work/lernbuch/lernbuch/app/Http/Middleware/DauBaoMat.php(34): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#44 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): App\Http\Middleware\DauBaoMat->handle()
+#45 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(38): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#46 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php(31): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle()
+#47 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull->handle()
+#48 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(38): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#49 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php(51): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle()
+#50 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Foundation\Http\Middleware\TrimStrings->handle()
+#51 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php(27): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#52 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Http\Middleware\ValidatePostSize->handle()
+#53 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php(110): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#54 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance->handle()
+#55 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php(74): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#56 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Http\Middleware\HandleCors->handle()
+#57 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php(58): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#58 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Http\Middleware\TrustProxies->handle()
+#59 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php(22): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#60 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks->handle()
+#61 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php(28): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#62 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Http\Middleware\ValidatePathEncoding->handle()
+#63 /home/runner/work/lernbuch/lernbuch/vendor/filament/notifications/src/Http/Middleware/PublishNotifications.php(16): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#64 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Filament\Notifications\Http\Middleware\PublishNotifications->handle()
+#65 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(137): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#66 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(175): Illuminate\Pipeline\Pipeline->then()
+#67 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(144): Illuminate\Foundation\Http\Kernel->sendRequestThroughRouter()
+#68 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(638): Illuminate\Foundation\Http\Kernel->handle()
+#69 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(604): Illuminate\Foundation\Testing\TestCase->call()
+#70 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(411): Illuminate\Foundation\Testing\TestCase->json()
+#71 /home/runner/work/lernbuch/lernbuch/tests/Feature/RutTuTest.php(34): Illuminate\Foundation\Testing\TestCase->postJson()
+#72 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/src/Factories/TestCaseMethodFactory.php(130): P\Tests\Feature\RutTuTest->{closure:/home/runner/work/lernbuch/lernbuch/tests/Feature/RutTuTest.php:25}()
+#73 [internal function]: P\Tests\Feature\RutTuTest->{closure:Pest\Factories\TestCaseMethodFactory::getClosure():120}()
+#74 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/src/Concerns/Testable.php(509): call_user_func_array()
+#75 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/src/Support/ExceptionTrace.php(24): P\Tests\Feature\RutTuTest->{closure:Pest\Concerns\Testable::__callClosure():509}()
+#76 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/src/Concerns/Testable.php(509): Pest\Support\ExceptionTrace::ensure()
+#77 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/src/Concerns/Testable.php(323): P\Tests\Feature\RutTuTest->__callClosure()
+#78 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/src/Factories/TestCaseFactory.php(175) : eval()'d code(22): P\Tests\Feature\RutTuTest->__runTest()
+#79 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestCase.php(1137): P\Tests\Feature\RutTuTest->__pest_evaluable_it_gợi_ý_đúng_khuôn__mục_rỗng__mục_trùng_bị_bỏ__câu_ví_dụ_không_có_trong_bài_bị_bỏ__have_đúng__nhật_ký_không_có_lời_thoại()
+#80 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestCase.php(1495): PHPUnit\Framework\TestCase->invokeTestMethod()
+#81 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestCase.php(399): PHPUnit\Framework\TestCase->runTest()
+#82 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestRunner/TestRunner.php(161): PHPUnit\Framework\TestCase->runLifecycle()
+#83 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestRunner/TestRunner.php(88): PHPUnit\Framework\TestRunner\TestRunner->runInProcess()
+#84 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestCase.php(290): PHPUnit\Framework\TestRunner\TestRunner->run()
+#85 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestSuite.php(654): PHPUnit\Framework\TestCase->run()
+#86 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestSuite.php(430): PHPUnit\Framework\TestSuite->runTests()
+#87 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestSuite.php(654): PHPUnit\Framework\TestSuite->run()
+#88 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestSuite.php(430): PHPUnit\Framework\TestSuite->runTests()
+#89 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestSuite.php(654): PHPUnit\Framework\TestSuite->run()
+#90 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestSuite.php(430): PHPUnit\Framework\TestSuite->runTests()
+#91 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/TextUI/TestRunner.php(72): PHPUnit\Framework\TestSuite->run()
+#92 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/TextUI/Application.php(283): PHPUnit\TextUI\TestRunner->run()
+#93 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/src/Kernel.php(104): PHPUnit\TextUI\Application->run()
+#94 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/bin/pest(207): Pest\Kernel->handle()
+#95 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/bin/pest(215): {closure:/home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/bin/pest:21}()
+#96 {main}
+
+----------------------------------------------------------------------------------
+
+ai_tra_loi_hong[39;22m
+
+  at [32mtests/Feature/RutTuTest.php[39m:[32m34[39m
+     30▕         mucRut('Kaffee', 'Ich hätte gern einen Kaffee.', 'word', 'der'), mucRut('  '), mucRut('kaffee'), mucRut('Morgen', 'Das steht nicht im Text.'),
+     31▕         mucRut('danke schön', 'Danke   schön.', 'phrase'),
+     32▕     ]], JSON_UNESCAPED_UNICODE)]);
+     33▕ 
+  ➜  34▕     $r = $this->postJson("/api/v1/nghe/{$this->bai}/tu-vung")->assertOk();
+     35▕     expect($r->json('data.items'))->toBe([
+     36▕         ['i' => 0, 'de' => 'Kaffee', 'type' => 'word', 'article' => 'der', 'forms' => '', 'vi' => 'nghĩa Kaffee', 'example_de' => 'Ich hätte gern einen Kaffee.', 'example_vi' => 'dịch', 'have' => false],
+     37▕         ['i' => 3, 'de' => 'Morgen', 'type' => 'word', 'article' => '', 'forms' => '', 'vi' => 'nghĩa Morgen', 'example_de' => '', 'example_vi' => '', 'have' => true],
+     38▕         ['i' => 4, 'de' => 'danke schön', 'type' => 'phrase', 'article' => '', 'forms' => '', 'vi' => 'nghĩa danke schön', 'example_de' => 'Danke schön.', 'example_vi' => 'dịch', 'have' => false],
+
+
+  [90mTests:[39m    [31;1m4 failed[39;22m[90m,[39m[39m [39m[33;1m1 risky[39;22m[90m,[39m[39m [39m[32;1m1482 passed[39;22m[90m (13431 assertions)[39m
+  [90mDuration:[39m [39m152.23s[39m
+
+✘ Pest (database lernbuch_test)
+::endgroup::
+::group::Hiệu năng với dữ liệu cỡ thật (tạo phiên p95 < 150 ms, API khác < 200 ms)
+
+Hiệu năng AI (100000 dòng nhật ký):
+  AI chặng 1–5                   p50   27.6 ms   p95   28.2 ms   max   28.8 ms
+  AI trả từ cache (POST ai/giai-thich-tu) p50    7.6 ms   p95    7.8 ms   max    8.0 ms
+
+Dung lượng AI (10000 lượt, 3000 mục cache): ai_requests 4.2 MB, ai_cache 14.2 MB, tổng 18.4 MB
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\HieuNangAiTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit nhật ký AI 100.000 dòng: chặng 1 đến 5 p95 dưới 50 ms, trả từ ca[39m[90m…[39m [90m5.85s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit 10.000 lượt AI và 3.000 mục cache: database tăng dưới 30 MB[39m[90m      [39m [90m0.44s[39m  
+
+Hiệu năng (11882 thẻ, 620 chủ đề nhỏ, 5000 dòng tiến độ):
+  POST hoc/phien                 p50   13.9 ms   p95   14.0 ms   max   14.1 ms
+  POST hoc/phien (Quiz)          p50   62.7 ms   p95   63.4 ms   max   63.4 ms
+  GET hoc/con-lai                p50    5.5 ms   p95    5.8 ms   max    6.2 ms
+  GET hom-nay                    p50   42.8 ms   p95   50.8 ms   max   56.0 ms
+  GET chu-de/{slug}              p50    8.7 ms   p95    9.1 ms   max    9.4 ms
+  GET chu-de (cây)               p50   41.6 ms   p95   42.0 ms   max   42.1 ms
+  GET tra-tu                     p50   44.4 ms   p95   44.7 ms   max   44.8 ms
+  POST hoc/luot-cham (20 lượt)   p50   17.3 ms   p95   17.7 ms   max   18.5 ms
+  GET ngu-phap                   p50    9.3 ms   p95    9.6 ms   max    9.8 ms
+  GET ngu-phap/{slug}            p50    4.1 ms   p95    4.1 ms   max    4.2 ms
+  GET bai-tap                    p50   21.4 ms   p95   21.8 ms   max   22.1 ms
+  GET bai-tap/phien (Luyện nhanh) p50    9.9 ms   p95   10.1 ms   max   10.2 ms
+  GET bai-tap/phien (Ôn câu sai) p50   16.7 ms   p95   17.0 ms   max   17.4 ms
+  POST bai-tap/ket-qua (15 câu)  p50    9.3 ms   p95    9.5 ms   max    9.6 ms
+  GET dong-tu                    p50    9.9 ms   p95   10.0 ms   max   10.2 ms
+  GET dong-tu?q=                 p50    7.2 ms   p95    7.3 ms   max    7.3 ms
+  GET dong-tu/luyen              p50    4.4 ms   p95    4.5 ms   max    5.7 ms
+  GET bai-tap/dien-cau           p50   28.0 ms   p95   31.0 ms   max   32.4 ms
+  GET /vi/wort/{khoa}            p50    4.6 ms   p95    4.6 ms   max    4.6 ms
+  GET /vi/grammatik/{slug}       p50    5.4 ms   p95    5.5 ms   max    5.6 ms
+  GET /vi/grammatik              p50   10.9 ms   p95   11.2 ms   max   11.3 ms
+  GET /sitemap-wort-vi-1.xml (2.000) p50   16.1 ms   p95   16.4 ms   max   16.5 ms
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\HieuNangHocTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit dữ liệu cỡ thật: tạo phiên p95 dưới 150 ms, các API học và nội[39m[90m… [39m [90m11.11s[39m  
+
+  [90mTests:[39m    [32;1m3 passed[39;22m[90m (1097 assertions)[39m
+  [90mDuration:[39m [39m17.66s[39m
+
+✔ Hiệu năng với dữ liệu cỡ thật (tạo phiên p95 < 150 ms, API khác < 200 ms)
+::endgroup::
+
+KẾT QUẢ: 20/21 bước đạt
+✘ lỗi: Pest (database lernbuch_test)

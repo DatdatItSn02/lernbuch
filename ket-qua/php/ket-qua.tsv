@@ -221,7 +221,7 @@ dat	pest	-	tests/Feature/AiCaiDatTest.php	G5 việc lẻ 0: ô model, ô giá sa
 dat	pest	-	tests/Feature/AiCaiDatTest.php	G5 việc lẻ 0: ô model, ô giá sai thì báo ở đúng ô kèm số dòng, không lưu gì with data set "dataset "thiếu giá""
 dat	pest	-	tests/Feature/AiCaiDatTest.php	G5 việc lẻ 0: trần tháng ngoài khoảng báo lỗi ở ô
 dat	pest	-	tests/Feature/AiChenLenhTest.php	có 20 mẫu chèn lệnh: 5 kiểu ở 3 thứ tiếng và 5 biến thể đóng thẻ
-dat	pest	-	tests/Feature/AiChenLenhTest.php	mỗi mẫu ghép vào 9 loại prompt có chữ người học: đúng một cặp thẻ, không còn thẻ giả, prompt hệ thống chỉ đổi {level}
+dat	pest	-	tests/Feature/AiChenLenhTest.php	mỗi mẫu ghép vào 10 loại prompt có chữ người học: đúng một cặp thẻ, không còn thẻ giả, prompt hệ thống chỉ đổi {level}
 dat	pest	-	tests/Feature/AiChenLenhTest.php	tham số không thuộc loại thì bị bỏ qua; chữ có {meaning} không bị thay lần nữa; ký tự điều khiển bị bỏ
 dat	pest	-	tests/Feature/AiChenLenhTest.php	thiếu trình độ thì dùng A1; thiếu tham số thì để trống
 dat	pest	-	tests/Feature/AiChenLenhTest.php	giữ tab và xuống dòng; vô hiệu thẻ viết hoa, có dấu cách, có thuộc tính
@@ -338,7 +338,7 @@ dat	pest	-	tests/Feature/AiKhuonTest.php	chấp nhận rào ```json bọc ngoài
 dat	pest	-	tests/Feature/AiKhuonTest.php	loại không có khuôn thì không nhận gì
 dat	pest	-	tests/Feature/AiKhuonTest.php	JSON Schema của word chỉ dùng type, properties, required, items
 dat	pest	-	tests/Feature/AiKhuonTest.php	đường ống: mỗi dạng hỏng trả ai_tra_loi_hong, không lưu cache, không trừ lượt, nhật ký error có chi phí
-dat	pest	-	tests/Feature/AiKhuonTest.php	mẫu của AI giả qua khuôn ở cả 10 loại
+dat	pest	-	tests/Feature/AiKhuonTest.php	mẫu của AI giả qua khuôn ở cả 11 loại
 dat	pest	-	tests/Feature/AiKhuonTest.php	kiểu logic chỉ nhận true, false; số nguyên trong khoảng; chọn trong danh sách with data set "dataset "logic là chuỗi""
 dat	pest	-	tests/Feature/AiKhuonTest.php	kiểu logic chỉ nhận true, false; số nguyên trong khoảng; chọn trong danh sách with data set "dataset "logic là số""
 dat	pest	-	tests/Feature/AiKhuonTest.php	kiểu logic chỉ nhận true, false; số nguyên trong khoảng; chọn trong danh sách with data set "dataset "chọn ngoài danh sách""
@@ -394,7 +394,7 @@ dat	pest	-	tests/Feature/AiNguPhapTest.php	câu hỏi rỗng, quá 300 ký tự,
 dat	pest	-	tests/Feature/AiNguPhapTest.php	câu hỏi rỗng, quá 300 ký tự, toàn ký hiệu thì 422 with data set "('aaaaaaaaaaaaaaaaaaaaaaaaaaaaa…aaaaaa')"
 dat	pest	-	tests/Feature/AiNhatKyTest.php	mới trước; lọc theo loại và trạng thái; lượt chạy thử để trống người học
 dat	pest	-	tests/Feature/AiNhatKyTest.php	đoạn trích cắt 80 ký tự ở bảng, đủ ở trang xem; không có nút tạo, sửa, xoá
-dat	pest	-	tests/Feature/AiPromptBan2Test.php	database mới có đúng 10 prompt đang dùng, ba loại khớp chữ bản 2
+dat	pest	-	tests/Feature/AiPromptBan2Test.php	database mới có đúng 11 prompt đang dùng, ba loại khớp chữ bản 2
 dat	pest	-	tests/Feature/AiPromptBan2Test.php	database còn chữ cũ: thêm bản 2 đang dùng, tắt bản 1; chạy lại không thêm dòng
 dat	pest	-	tests/Feature/AiPromptBan2Test.php	đã có phiên bản 2 (sửa ở trang quản trị) thì không đụng; chưa có dòng nào thì không thêm
 dat	pest	-	tests/Feature/AiQuanTriPromptTest.php	chỉ người có ai.manage vào được ba trang; người học, content_editor bị 403
@@ -617,6 +617,15 @@ dat	pest	-	tests/Feature/CheDoHocTest.php	chỉ Quiz, Ghép cặp, Hỗn hợp k
 dat	pest	-	tests/Feature/CheDoHocTest.php	Đặt câu: chỉ thẻ có câu ví dụ, cả ôn và mới; không đổi chủ đề đang học; Học tiếp đếm theo chế độ
 dat	pest	-	tests/Feature/CheDoHocTest.php	Đặt câu trong một chủ đề không có câu nào thì phiên rỗng; chế độ lạ ở Học tiếp thì 422
 dat	pest	-	tests/Feature/CheDoHocTest.php	lượt chấm ở các chế độ được xu theo chế độ: Hỗn hợp 20, Listening 15, Khó được nửa
+dat	pest	-	tests/Feature/ChepLoiThoaiTest.php	công tắc tắt: người học 503 chep_ai_tat, quản trị vẫn xin được; cổng AI chưa sẵn sàng bị từ chối đúng mã
+dat	pest	-	tests/Feature/ChepLoiThoaiTest.php	lần đầu tạo dòng pending; gọi lại vẫn pending, không thêm dòng; đã ok thì trả ngay, không tính lượt
+hong	pest	-	tests/Feature/ChepLoiThoaiTest.php	chạm trần chi phí tháng: từ chối, không tạo dòng; lệnh nền gặp trần thì dừng, không gọi AI
+dat	pest	-	tests/Feature/ChepLoiThoaiTest.php	lệnh nền: câu và mốc đúng; ai_requests transcribe có token, chi phí, user_id NULL; gửi giới hạn số phút
+dat	pest	-	tests/Feature/ChepLoiThoaiTest.php	lệnh nền: lỗi lần một giữ pending, lần hai thành error; error chưa hết hạn 502, hết hạn thì xếp lại
+dat	pest	-	tests/Feature/ChepLoiThoaiTest.php	lệnh nền cắt còn 600 câu; 0 câu là lỗi
+dat	pest	-	tests/Feature/ChepLoiThoaiTest.php	Tải subtitle trả bản AI (source ai) khi video không có phụ đề; GET trạng thái trả đủ bốn trạng thái
+dat	pest	-	tests/Feature/ChepLoiThoaiTest.php	chep_ngay bật (test trình duyệt) thì trả ok ngay; ở production thì không
+dat	pest	-	tests/Feature/ChepLoiThoaiTest.php	API: khách 403; meta.ai_transcribe theo công tắc, sai với khách; ai_transcribe_minutes
 dat	pest	-	tests/Feature/ChuNguPhapTest.php	tachTieng khớp bản TypeScript with data set "('Akkusativ dùng sau động từ.', ['Akkusativ dùng sau động từ.'])"
 dat	pest	-	tests/Feature/ChuNguPhapTest.php	tachTieng khớp bản TypeScript with data set "('Dativ is used after some prepositions.', ['Dativ is used after some prepositions.'])"
 dat	pest	-	tests/Feature/ChuNguPhapTest.php	tachTieng khớp bản TypeScript with data set "('Use the dative here与格用于此处… ở đây', ['Use the dative here', '与格用于此处', 'Dùng Dativ ở đây'])"
@@ -805,7 +814,7 @@ dat	pest	-	tests/Feature/DoViecHocTest.php	trang quản trị: users.view mở �
 dat	pest	-	tests/Feature/DonKhachTest.php	--thu chỉ đếm, không xoá; chạy thật thì xoá dữ liệu học của khách, giữ dòng users; người học khác còn nguyên
 dat	pest	-	tests/Feature/DonKhachTest.php	không có tài khoản khách thì từ chối, không xoá gì
 dat	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	mọi route api có tham số đều có trong bảng, và bảng không có route đã bỏ
-dat	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	test được dẫn tên có thật, đúng tên
+hong	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	test được dẫn tên có thật, đúng tên
 dat	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	thẻ riêng của người A: người B đọc, tạm ngưng đều 404, không ghi gì; chính A thì được
 dat	pest	-	tests/Feature/DungLuongTest.php	in dung lượng database và số bảng, rồi số nội dung đã xuất bản, theo dạng deploy ghi lại
 dat	pest	-	tests/Feature/DungLuongTest.php	không đo được database thì báo lỗi mà không lộ chi tiết kết nối
@@ -960,7 +969,7 @@ dat	pest	-	tests/Feature/NgheApiTest.php	khách xem thử: xem thư viện đư�
 dat	pest	-	tests/Feature/NgheApiTest.php	link lạ, lời thoại trống hay quá dài, tên 121 ký tự: 422 đúng ô, không tạo gì
 dat	pest	-	tests/Feature/NgheApiTest.php	sửa lời thoại xoá tiến độ của bài; sửa tên mà giữ nguyên lời thoại thì tiến độ còn
 dat	pest	-	tests/Feature/NgheApiTest.php	hạn mức: gói mở tạo được tới 50, bài thứ 51 báo nghe_du_so; gói free bài thứ 4 báo kèm limit 3; xoá một bài thì tạo lại được
-dat	pest	-	tests/Feature/NgheApiTest.php	G5 tuần 4: POST nghe/phu-de trả lời thoại đã tách câu; link lạ 422 ở url; meta.subtitles theo nguồn
+hong	pest	-	tests/Feature/NgheApiTest.php	G5 tuần 4: POST nghe/phu-de trả lời thoại đã tách câu; link lạ 422 ở url; meta.subtitles theo nguồn
 dat	pest	-	tests/Feature/NgheApiTest.php	G5 tuần 4: phụ đề — khách xem thử 403 và meta.subtitles sai; chưa đăng nhập 401; quá 10 lần một phút 429
 dat	pest	-	tests/Feature/NgheThuVienTest.php	thư viện: chỉ bài đã xuất bản, xếp theo cấp (chưa xếp cấp cuối) rồi thứ tự; nháp, ẩn, xoá không có
 dat	pest	-	tests/Feature/NgheThuVienTest.php	chi tiết bài file có audio_url, bài YouTube có video_id; câu có mốc
@@ -1263,6 +1272,11 @@ dat	pest	-	tests/Feature/RouteBaoVeTest.php	có route api để kiểm (danh sá
 dat	pest	-	tests/Feature/RouteBaoVeTest.php	mọi route api/v1 có đăng nhập sanctum, khách xem thử và giới hạn tần suất, trừ danh sách công khai
 dat	pest	-	tests/Feature/RouteBaoVeTest.php	route công khai ghi trong danh sách phải còn tồn tại (danh sách không cũ)
 dat	pest	-	tests/Feature/RouteBaoVeTest.php	gọi thật: chưa đăng nhập thì 401 ở một route đọc và một route ghi
+hong	pest	-	tests/Feature/RutTuTest.php	gợi ý đúng khuôn; mục rỗng, mục trùng bị bỏ; câu ví dụ không có trong bài bị bỏ; have đúng; nhật ký không có lời thoại
+dat	pest	-	tests/Feature/RutTuTest.php	văn bản cắt ở 6.000 ký tự và báo truncated; bài dưới 3 câu 422; bài nháp và bài riêng người khác 404; khách 403
+dat	pest	-	tests/Feature/RutTuTest.php	lưu vào bộ mới: thẻ có nghĩa, ví dụ, extra.origin ai, nhãn ai ở bộ; mục have bị bỏ qua và đếm
+dat	pest	-	tests/Feature/RutTuTest.php	lưu vào bộ có sẵn; de lệch gợi ý 409; chỉ số lạ 422; bộ của người khác 404; bộ đầy và hết lượt bộ không lưu gì
+dat	pest	-	tests/Feature/RutTuTest.php	file tải dữ liệu có origin ai ở thẻ AI chưa sửa
 dat	pest	-	tests/Feature/SaoLuuLenhTest.php	không có migration chờ: không gọi công cụ, mã 0
 dat	pest	-	tests/Feature/SaoLuuLenhTest.php	có migration chờ: gọi đúng một lần, mật khẩu ở file tạm 0600 rồi file tạm bị xoá; file .gz giải nén ra đúng nội dung
 dat	pest	-	tests/Feature/SaoLuuLenhTest.php	không có mariadb-dump thì dùng mysqldump
@@ -1324,7 +1338,7 @@ dat	pest	-	tests/Feature/TaiKhoanTest.php	thư xác minh và thư đặt lại m
 dat	pest	-	tests/Feature/TaiKhoanTest.php	đăng xuất thì về trang chào và ghi lịch sử
 dat	pest	-	tests/Feature/TaiPhuDeTest.php	lần đầu gọi nguồn, ghi dòng, trả sáu câu mẫu; lần hai lấy bản đã lưu, không gọi nguồn, không tính lượt
 dat	pest	-	tests/Feature/TaiPhuDeTest.php	không có phụ đề: giữ 7 ngày không gọi lại, quá hạn thì gọi lại; không xem được: giữ 1 ngày
-hong	pest	-	tests/Feature/TaiPhuDeTest.php	hết lượt ngày (gói miễn phí 2): lần thứ ba 429 kèm limit và reset_at; người khác vẫn tải được; quản trị không bị tính
+dat	pest	-	tests/Feature/TaiPhuDeTest.php	hết lượt ngày (gói miễn phí 2): lần thứ ba 429 kèm limit và reset_at; người khác vẫn tải được; quản trị không bị tính
 dat	pest	-	tests/Feature/TaiPhuDeTest.php	hết lượt tháng: 503, không gọi nguồn; bản đã lưu vẫn dùng được
 dat	pest	-	tests/Feature/TaiPhuDeTest.php	Supadata báo hết lượt: nghỉ 60 giây, lần sau không gọi; khoá hỏng: bật cờ cảnh báo, lượt được kế tiếp thì xoá cờ
 dat	pest	-	tests/Feature/TaiPhuDeTest.php	quá dài (hơn 600 câu, hoặc hơn 3000 mảnh): phu_de_dai, lần sau không gọi lại
