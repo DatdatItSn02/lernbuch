@@ -47,6 +47,16 @@ return [
             'report' => false,
         ],
 
+        // Bài nghe chép chính tả (G5 tuần 3): public/audio là thư mục audio dùng chung trên máy chủ (còn nguyên qua các lần deploy)
+        'nghe' => [
+            'driver' => 'local',
+            'root' => public_path('audio/nghe'),
+            'url' => '/audio/nghe',
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

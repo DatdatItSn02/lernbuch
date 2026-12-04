@@ -12,6 +12,7 @@ use App\Http\Controllers\Api\V1\DongTuController;
 use App\Http\Controllers\Api\V1\HocController;
 use App\Http\Controllers\Api\V1\LienHeController;
 use App\Http\Controllers\Api\V1\LoiMayController;
+use App\Http\Controllers\Api\V1\NgheController;
 use App\Http\Controllers\Api\V1\NguPhapController;
 use App\Http\Controllers\Api\V1\NhacHocController;
 use App\Http\Controllers\Api\V1\NoiDungController;
@@ -63,6 +64,14 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     Route::delete('bo-cua-toi/{id}/the/{the}', [BoTheController::class, 'boThe'])->whereNumber(['id', 'the'])->middleware('throttle:60,1,bo');
     Route::post('bo-cua-toi/{id}/the-rieng', [BoTheController::class, 'vietThe'])->whereNumber('id')->middleware('throttle:60,1,bo');
     Route::put('the-rieng/{id}', [BoTheController::class, 'suaThe'])->whereNumber('id')->middleware('throttle:60,1,bo');
+
+    // G5 tuần 3: nghe chép chính tả (thư viện, đường dẫn riêng, kết quả từng câu)
+    Route::get('nghe', [NgheController::class, 'index']);
+    Route::post('nghe', [NgheController::class, 'store'])->middleware('throttle:60,1,nghe');
+    Route::get('nghe/{id}', [NgheController::class, 'show'])->whereNumber('id');
+    Route::put('nghe/{id}', [NgheController::class, 'update'])->whereNumber('id')->middleware('throttle:60,1,nghe');
+    Route::delete('nghe/{id}', [NgheController::class, 'destroy'])->whereNumber('id')->middleware('throttle:60,1,nghe');
+    Route::post('nghe/{id}/ket-qua', [NgheController::class, 'ketQua'])->whereNumber('id')->middleware('throttle:120,1,nghe-kq');
     // G3 tuần 7: thành tích (xu, chuỗi, huy hiệu), nhắc học
     Route::get('thanh-tich', [ThanhTichController::class, 'show']);
     Route::post('thanh-tich/dong-bang', [ThanhTichController::class, 'muaDongBang'])->middleware('throttle:10,1,dong-bang');

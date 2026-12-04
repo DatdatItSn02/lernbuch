@@ -161,6 +161,13 @@ final class XoaTaiKhoan
 
         $dem = [...$dem, ...self::xoaBoVaTheRieng((int) $id)];
 
+        // Nghe chép chính tả (G5 tuần 3): đường dẫn riêng, câu của chúng, kết quả chép của người này
+        $nghe = DB::table('listening_clips')->where('owner_user_id', $id)->pluck('id');
+        DB::table('listening_segments')->whereIn('clip_id', $nghe)->delete();
+        DB::table('listening_progress')->whereIn('clip_id', $nghe)->delete();
+        $dem['listening_progress'] = DB::table('listening_progress')->where('user_id', $id)->delete();
+        $dem['listening_clips'] = DB::table('listening_clips')->whereIn('id', $nghe)->delete();
+
         foreach (self::BANG_XOA as $bang) {
             if (Schema::hasTable($bang)) {
                 $dem[$bang] = DB::table($bang)->where('user_id', $id)->delete();

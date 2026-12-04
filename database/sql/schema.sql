@@ -744,6 +744,62 @@ CREATE TABLE verbs (
   KEY ix_verbs_deleted_by (deleted_by)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Động từ và bảng chia';
 
+-- G5 tuần 3: Nghe, chép chính tả. Bài của thư viện (owner_user_id NULL) và đường dẫn riêng của người học; lời thoại theo câu.
+CREATE TABLE listening_clips (
+  id             BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  lang           VARCHAR(8) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'de',
+  owner_user_id  BIGINT UNSIGNED NULL COMMENT 'NULL: bài của thư viện; có giá trị: đường dẫn riêng của người đó',
+  kind           VARCHAR(10) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT 'file, youtube',
+  video_id       VARCHAR(11) CHARACTER SET ascii COLLATE ascii_bin NULL COMMENT 'mã video YouTube',
+  audio_path     VARCHAR(255) NULL COMMENT 'đường dẫn trong ổ nghe',
+  audio_bytes    INT UNSIGNED NULL,
+  title          VARCHAR(120) NOT NULL,
+  level          TINYINT UNSIGNED NULL COMMENT '1–6 = A1–C2',
+  timed          TINYINT(1) NOT NULL DEFAULT 0 COMMENT '1 = lời thoại có mốc thời gian',
+  segment_count  SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  status         VARCHAR(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'draft' COMMENT 'draft, published, archived; đường dẫn riêng luôn published',
+  source_id      SMALLINT UNSIGNED NULL COMMENT 'bài thư viện muốn xuất bản phải có',
+  sort           INT NOT NULL DEFAULT 0,
+  created_at     INT UNSIGNED NULL,
+  created_by     BIGINT UNSIGNED NULL,
+  updated_at     INT UNSIGNED NULL,
+  updated_by     BIGINT UNSIGNED NULL,
+  published_at   INT UNSIGNED NULL,
+  deleted_at     INT UNSIGNED NULL,
+  deleted_by     BIGINT UNSIGNED NULL,
+  PRIMARY KEY (id),
+  KEY ix_lclips_owner (owner_user_id, deleted_at),
+  KEY ix_lclips_browse (status, level, sort),
+  KEY ix_lclips_source (source_id),
+  KEY ix_lclips_created_by (created_by),
+  KEY ix_lclips_updated_by (updated_by),
+  KEY ix_lclips_deleted_by (deleted_by)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Bài nghe chép chính tả';
+
+CREATE TABLE listening_segments (
+  id        BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  clip_id   BIGINT UNSIGNED NOT NULL,
+  sort      SMALLINT UNSIGNED NOT NULL,
+  start_ms  INT UNSIGNED NULL,
+  end_ms    INT UNSIGNED NULL COMMENT 'NULL: tới hết',
+  text      VARCHAR(400) NOT NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_lsegments_sort (clip_id, sort)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Câu của lời thoại bài nghe';
+
+CREATE TABLE listening_progress (
+  user_id     BIGINT UNSIGNED NOT NULL,
+  segment_id  BIGINT UNSIGNED NOT NULL,
+  clip_id     BIGINT UNSIGNED NOT NULL,
+  attempts    SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  passed      TINYINT(1) NOT NULL DEFAULT 0,
+  score       TINYINT UNSIGNED NOT NULL DEFAULT 0 COMMENT '0–100',
+  updated_at  INT UNSIGNED NULL,
+  PRIMARY KEY (user_id, segment_id),
+  KEY ix_lprogress_user_clip (user_id, clip_id),
+  KEY ix_lprogress_clip (clip_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Kết quả chép chính tả gần nhất của từng người cho từng câu';
+
 -- =====================================================================
 -- 3. HỌC VÀ TIẾN ĐỘ
 -- =====================================================================

@@ -67,6 +67,8 @@ class DauBaoMat
             "font-src 'self' data:",
             "connect-src 'self'",
             "worker-src 'self'",
+            // Trình phát nhúng của YouTube cho bài nghe (G5 tuần 3): chỉ đúng tên miền này
+            'frame-src https://www.youtube-nocookie.com',
             "manifest-src 'self'",
             "object-src 'none'",
             "base-uri 'self'",

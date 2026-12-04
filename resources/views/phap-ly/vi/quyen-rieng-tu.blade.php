@@ -9,7 +9,7 @@
         <ul class="list-disc space-y-1 pl-6">
             <li>Email, tên, mật khẩu (chỉ lưu dạng đã băm), múi giờ, tiếng giao diện.</li>
             <li>Ngày sinh, nếu bạn khai để dùng AI.</li>
-            <li>Tiến độ học: thẻ đã học, lịch ôn, kết quả bài tập, ghi chú, bộ thẻ và thẻ bạn tự viết, lịch sử tra từ, chuỗi ngày học, xu, huy hiệu.</li>
+            <li>Tiến độ học: thẻ đã học, lịch ôn, kết quả bài tập, ghi chú, bộ thẻ và thẻ bạn tự viết, đường dẫn và lời thoại bạn dán, kết quả chép chính tả, lịch sử tra từ, chuỗi ngày học, xu, huy hiệu.</li>
             <li>Câu bạn gửi cho AI và câu trả lời, các cuộc trò chuyện với AI.</li>
             <li>Lịch sử đăng nhập (giữ 90 ngày), địa chỉ IP và tên trình duyệt của các máy đang đăng nhập.</li>
             <li>Tin bạn gửi qua Liên hệ và Báo lỗi.</li>
@@ -25,6 +25,7 @@
             <li>Máy chủ của alwaysdata ở Pháp.</li>
             <li>Google Gemini: câu bạn gửi khi dùng AI và nội dung bài học khi dịch máy. Ở bậc miễn phí, Google có thể dùng nội dung gửi lên để cải thiện dịch vụ; vì vậy AI chỉ mở khi bạn đồng ý.</li>
             <li>Microsoft Azure: ghi âm khi chấm phát âm có điểm.</li>
+            <li>YouTube (Google): khi bạn bấm tải video trong bài nghe, trình duyệt của bạn nối thẳng tới YouTube để phát video và YouTube nhận địa chỉ IP của bạn. Chúng tôi không gửi cho YouTube thông tin tài khoản của bạn.</li>
             <li>Google, khi bạn đăng nhập bằng Google: chúng tôi chỉ nhận tên và email.</li>
         </ul>
 

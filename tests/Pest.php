@@ -7,6 +7,7 @@ use App\Support\Ai\CaiDatAi;
 use App\Support\Ai\DanhSachThu;
 use App\Support\Ai\DongYAi;
 use App\Support\CongKhai\CongKhai;
+use App\Support\Nghe\BaiNghe;
 use App\Support\NhapNoiDung\LuotNhap;
 use App\Support\PhatAm\BoChamGia;
 use Carbon\CarbonImmutable;
@@ -328,4 +329,20 @@ function datGoiMo(bool $mo): void
 function batCongKhai(bool $bat = true): void
 {
     DB::table('settings')->upsert([['name' => CongKhai::TEN, 'value' => json_encode($bat), 'is_secret' => 0, 'updated_at' => time()]], ['name'], ['value']);
+}
+
+/** G5 tuần 3: lời thoại mẫu ba câu có mốc (dạng mốc và chữ cùng dòng, không gộp). */
+const LOI_THOAI_MAU = "0:00 Guten Morgen.\n0:03 Ich hätte gern einen Kaffee.\n0:07 Danke schön.";
+
+/** G5 tuần 3: chèn thẳng một bài nghe của thư viện (đã xuất bản, kiểu YouTube) kèm câu; trả id. */
+function taoBaiNghe(array $doi = [], string $loiThoai = LOI_THOAI_MAU): int
+{
+    $bay = time();
+    $id = (int) DB::table('listening_clips')->insertGetId([
+        'lang' => 'de', 'kind' => 'youtube', 'video_id' => 'aaaaaaaaaaa', 'title' => 'Im Café', 'level' => 1, 'status' => 'published',
+        'created_at' => $bay, 'updated_at' => $bay, 'published_at' => $bay, ...$doi,
+    ]);
+    BaiNghe::ghiLoiThoai($id, $loiThoai);
+
+    return $id;
 }

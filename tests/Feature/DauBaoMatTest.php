@@ -70,3 +70,11 @@ it('lỗi 404 và 500 cũng có đầu bảo mật', function () {
     $this->get('/khong-co-trang-nay')->assertNotFound()->assertHeader('X-Content-Type-Options', 'nosniff')
         ->assertHeader('X-Frame-Options', 'DENY');
 });
+
+it('G5 tuần 3: CSP của web có frame-src đúng youtube-nocookie, không mở thêm script hay connect; /admin không có frame-src', function () {
+    $csp = (string) $this->get('/')->assertOk()->headers->get('Content-Security-Policy');
+    expect($csp)->toContain('frame-src https://www.youtube-nocookie.com;')
+        ->not->toContain('www.youtube.com')->toContain("connect-src 'self';");
+    expect(preg_match("/script-src 'self' 'nonce-[^']+';/", $csp))->toBe(1);
+    expect(DauBaoMat::CSP_QUAN_TRI)->not->toContain('frame-src');
+});

@@ -9,7 +9,7 @@
         <ul class="list-disc space-y-1 pl-6">
             <li>Email, name, password (stored hashed only), time zone, interface language.</li>
             <li>Date of birth, if you give it to use the AI features.</li>
-            <li>Study progress: cards learned, review schedule, exercise results, notes, your decks and the cards you write, lookup history, study streak, coins, badges.</li>
+            <li>Study progress: cards learned, review schedule, exercise results, notes, your decks and the cards you write, the links and transcripts you paste, dictation results, lookup history, study streak, coins, badges.</li>
             <li>What you send to the AI and its answers, including AI conversations.</li>
             <li>Sign-in history (kept 90 days), IP address and browser name of signed-in devices.</li>
             <li>Messages you send through Contact and Report a problem.</li>
@@ -25,6 +25,7 @@
             <li>alwaysdata servers in France.</li>
             <li>Google Gemini: what you send when using the AI, and lesson content for machine translation. On the free tier Google may use submitted content to improve its services; this is why the AI only opens after you agree.</li>
             <li>Microsoft Azure: recordings when pronunciation is scored.</li>
+            <li>YouTube (Google): when you load a video in a listening exercise, your browser connects directly to YouTube to play it and YouTube receives your IP address. We do not send YouTube your account details.</li>
             <li>Google, when you sign in with Google: we only receive your name and email.</li>
         </ul>
 

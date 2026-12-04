@@ -241,3 +241,34 @@ it('G5 tuần 1: xoá hẳn xoá thẻ tự viết cùng nghĩa, câu ví dụ c
         ->and(DB::table('card_translations')->where('card_id', $theKhac)->count())->toBe(1)
         ->and(DB::table('card_examples')->where('card_id', $theKhac)->count())->toBe(1);
 });
+
+it('G5 tuần 3: xoá hẳn xoá đường dẫn nghe riêng, câu và kết quả chép của người này; của người khác và bài thư viện còn nguyên', function () {
+    $thuVien = taoBaiNghe();
+    $u = User::factory()->create();
+    $khac = User::factory()->create();
+    $taoCho = function (User $nguoi) use ($thuVien): int {
+        $this->actingAs($nguoi);
+        $id = (int) $this->postJson('/api/v1/nghe', ['url' => 'https://youtu.be/dQw4w9WgXcQ', 'transcript' => LOI_THOAI_MAU])->assertCreated()->json('data.id');
+        foreach ([$id, $thuVien] as $bai) {
+            $cau = (int) DB::table('listening_segments')->where('clip_id', $bai)->value('id');
+            $this->postJson("/api/v1/nghe/{$bai}/ket-qua", ['results' => [['segment_id' => $cau, 'passed' => true, 'score' => 100]]])->assertOk();
+        }
+
+        return $id;
+    };
+    $cuaU = $taoCho($u);
+    $cuaKhac = $taoCho($khac);
+
+    XoaTaiKhoan::yeuCau($u);
+    $this->travel(8)->days();
+    $this->artisan('app:xoa-tai-khoan')->assertSuccessful()->expectsOutputToContain('Đã xoá 1 tài khoản');
+
+    expect(DB::table('listening_clips')->where('owner_user_id', $u->id)->count())->toBe(0)
+        ->and(DB::table('listening_segments')->where('clip_id', $cuaU)->count())->toBe(0)
+        ->and(DB::table('listening_progress')->where('user_id', $u->id)->count())->toBe(0)
+        ->and(DB::table('listening_clips')->find($cuaKhac))->not->toBeNull()
+        ->and(DB::table('listening_segments')->where('clip_id', $cuaKhac)->count())->toBe(3)
+        ->and(DB::table('listening_progress')->where('user_id', $khac->id)->count())->toBe(2)
+        ->and(DB::table('listening_clips')->find($thuVien))->not->toBeNull()
+        ->and(DB::table('listening_segments')->where('clip_id', $thuVien)->count())->toBe(3);
+});

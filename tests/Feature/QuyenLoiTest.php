@@ -76,3 +76,14 @@ it('-1 (không giới hạn) thắng mọi số; gói mở tạm trỏ tới gó
     expect(QuyenLoi::so($khac, 'ai_daily'))->toBe(3)
         ->and(QuyenLoi::so($khac, 'khong-co'))->toBe(0);
 });
+
+it('G5 tuần 3: dictation_links — miễn phí 3, Premium không giới hạn; mở tạm thì theo Premium', function () {
+    $user = User::factory()->create();
+    moTamQuyenLoi(false);
+    expect(QuyenLoi::so($user, 'dictation_links'))->toBe(3);
+    goiQuyenLoi($user, 'premium_12m');
+    expect(QuyenLoi::so($user, 'dictation_links'))->toBe(-1);
+    $khac = User::factory()->create();
+    moTamQuyenLoi(true);
+    expect(QuyenLoi::so($khac, 'dictation_links'))->toBe(-1);
+});

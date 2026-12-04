@@ -4,6 +4,8 @@ namespace App\Support\TaiKhoan;
 
 use App\Models\DataRequest;
 use App\Models\User;
+use App\Support\Nghe\BaiNghe;
+use App\Support\Nghe\LoiThoai;
 use App\Support\NoiDung;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -131,6 +133,17 @@ final class XuatDuLieu
             'meanings' => (object) ($nghia[(int) $t->id] ?? []),
             'example' => isset($viDu[$t->id]) ? ['sentence' => (string) $viDu[$t->id]->sentence, 'translations' => json_decode((string) $viDu[$t->id]->translations, true)] : null,
         ])->all()));
+
+        // Nghe chép chính tả (G5 tuần 3)
+        $nghe = DB::table('listening_clips')->where('owner_user_id', $user->id)->whereNull('deleted_at')->orderBy('id')->get(['id', 'title', 'video_id', 'timed', 'created_at']);
+        $ra(',"listening_links":'.$ma($nghe->map(fn (object $b): array => [
+            'title' => (string) $b->title, 'video_id' => $b->video_id, 'created_at' => (int) $b->created_at,
+            'transcript' => LoiThoai::xuat(BaiNghe::cacCau((int) $b->id), (bool) $b->timed),
+        ])->all()));
+        $tenBai = BaiNghe::xemDuoc($user)->pluck('title', 'id');
+        $ra(',"listening_progress":'.$ma(DB::table('listening_progress')->where('user_id', $user->id)->groupBy('clip_id')->orderBy('clip_id')
+            ->get(['clip_id', DB::raw('COUNT(*) AS tried'), DB::raw('SUM(passed) AS passed')])
+            ->map(fn (object $p): array => ['clip_id' => (int) $p->clip_id, 'title' => $tenBai[$p->clip_id] ?? null, 'tried' => (int) $p->tried, 'passed' => (int) $p->passed])->all()));
 
         $ra(',"social_accounts":'.$ma(DB::table('social_accounts')->where('user_id', $user->id)->orderBy('id')->get(['provider', 'email', 'created_at'])->all()));
         $ra(',"push_devices":'.DB::table('push_subscriptions')->where('user_id', $user->id)->count());

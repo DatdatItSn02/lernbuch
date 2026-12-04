@@ -30,7 +30,8 @@ final class LoiApi
      */
     public static function json(string $ma, int $trangThai, array $headers = [], array $them = []): JsonResponse
     {
-        return new JsonResponse(['code' => $ma, 'message' => __('api.'.$ma)] + $them, $trangThai, $headers);
+        // Phần thêm dạng số hay chữ cũng là tham số của câu báo (vd :limit)
+        return new JsonResponse(['code' => $ma, 'message' => __('api.'.$ma, array_filter($them, is_scalar(...)))] + $them, $trangThai, $headers);
     }
 
     /** Gắn vào withExceptions: chỉ đổi lỗi của đường dẫn api/*, còn lại để Laravel xử lý như cũ. */

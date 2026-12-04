@@ -116,3 +116,22 @@ it('G5 tuần 1: hạn mức tải dữ liệu (3 lần/giờ) đếm riêng, kh
     // Hết lượt tải dữ liệu vẫn sửa bộ được
     $this->putJson("/api/v1/bo-cua-toi/{$bo}", ['name' => 'Bộ cuối'])->assertOk();
 });
+
+it('G5 tuần 3: có listening_links (đường dẫn riêng chưa xoá, kèm lời thoại) và listening_progress (đếm theo bài, có cả bài thư viện)', function () {
+    $thuVien = taoBaiNghe();
+    $this->actingAs($u = User::factory()->create());
+    $this->postJson('/api/v1/nghe', ['url' => 'https://youtu.be/dQw4w9WgXcQ', 'title' => 'Mein Video', 'transcript' => LOI_THOAI_MAU])->assertCreated();
+    $xoa = (int) $this->postJson('/api/v1/nghe', ['url' => 'https://youtu.be/dQw4w9WgXcQ', 'title' => 'Weg', 'transcript' => 'Hallo.'])->assertCreated()->json('data.id');
+    $this->deleteJson("/api/v1/nghe/{$xoa}")->assertNoContent();
+    $cau = DB::table('listening_segments')->where('clip_id', $thuVien)->orderBy('position')->pluck('id');
+    $this->postJson("/api/v1/nghe/{$thuVien}/ket-qua", ['results' => [
+        ['segment_id' => $cau[0], 'passed' => true, 'score' => 100], ['segment_id' => $cau[1], 'passed' => false, 'score' => 40],
+    ]])->assertOk();
+    $khac = User::factory()->create();
+    $this->actingAs($khac)->postJson('/api/v1/nghe', ['url' => 'https://youtu.be/dQw4w9WgXcQ', 'title' => 'Fremd', 'transcript' => 'Hallo.'])->assertCreated();
+
+    $d = taiVe($u);
+    expect($d['listening_links'])->toHaveCount(1)
+        ->and($d['listening_links'][0])->toMatchArray(['title' => 'Mein Video', 'video_id' => 'dQw4w9WgXcQ', 'transcript' => LOI_THOAI_MAU])
+        ->and($d['listening_progress'])->toBe([['clip_id' => $thuVien, 'title' => 'Im Café', 'tried' => 2, 'passed' => 1]]);
+});
