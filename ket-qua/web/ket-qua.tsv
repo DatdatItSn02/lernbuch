@@ -983,4 +983,4 @@ dat	playwright	dien-thoai	tests/e2e/tuan9.spec.ts	học một phiên lúc có m�
 dat	playwright	may-tinh	tests/e2e/tuan9.spec.ts	đánh sao lúc mất mạng: giữ sao, không báo lỗi; có mạng lại thì máy chủ có sao
 dat	playwright	dien-thoai	tests/e2e/tuan9.spec.ts	đánh sao lúc mất mạng: giữ sao, không báo lỗi; có mạng lại thì máy chủ có sao
 dat	playwright	may-tinh	tests/e2e/tuan9.spec.ts	lỗi trong trang hiện ở Sổ lỗi của nhân viên thử
-hong	playwright	dien-thoai	tests/e2e/tuan9.spec.ts	lỗi trong trang hiện ở Sổ lỗi của nhân viên thử
+dat	playwright	dien-thoai	tests/e2e/tuan9.spec.ts	lỗi trong trang hiện ở Sổ lỗi của nhân viên thử
