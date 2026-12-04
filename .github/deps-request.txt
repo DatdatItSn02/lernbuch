@@ -1,2 +1,0 @@
-# Vá 13 cảnh báo bảo mật của Filament (composer audit, cần >= 5.12.1)
-update filament/* --with-dependencies
