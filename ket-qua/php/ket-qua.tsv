@@ -596,6 +596,15 @@ dat	pest	-	tests/Feature/DangNhapWebsiteTest.php	vai trò khác (kể cả admin
 dat	pest	-	tests/Feature/DangNhapWebsiteTest.php	bấm nút: đổi trạng thái, dòng settings có người sửa, nhật ký có trước và sau; bấm lần nữa đổi lại
 dat	pest	-	tests/Feature/DangNhapWebsiteTest.php	lưu bằng người không phải quản trị cao nhất: ném lỗi, không ghi gì; lưu cùng giá trị thì không ghi nhật ký
 dat	pest	-	tests/Feature/DangNhapWebsiteTest.php	đăng nhập của website đang tắt: trang đăng nhập quản trị vẫn mở; quản trị cao nhất vẫn bật lại được
+dat	pest	-	tests/Feature/DauBaoMatTest.php	trang công khai, trang app, API, /up: đủ đầu chung và CSP chặt có nonce with data set "dataset "trang chủ""
+dat	pest	-	tests/Feature/DauBaoMatTest.php	trang công khai, trang app, API, /up: đủ đầu chung và CSP chặt có nonce with data set "dataset "điều khoản""
+dat	pest	-	tests/Feature/DauBaoMatTest.php	trang công khai, trang app, API, /up: đủ đầu chung và CSP chặt có nonce with data set "dataset "app""
+dat	pest	-	tests/Feature/DauBaoMatTest.php	trang công khai, trang app, API, /up: đủ đầu chung và CSP chặt có nonce with data set "dataset "API""
+dat	pest	-	tests/Feature/DauBaoMatTest.php	trang công khai, trang app, API, /up: đủ đầu chung và CSP chặt có nonce with data set "dataset "/up""
+dat	pest	-	tests/Feature/DauBaoMatTest.php	script viết thẳng trong khung app mang đúng nonce của CSP
+dat	pest	-	tests/Feature/DauBaoMatTest.php	/admin chỉ nhận CSP nhẹ (Livewire cần script viết thẳng), vẫn đủ đầu chung
+dat	pest	-	tests/Feature/DauBaoMatTest.php	HSTS chỉ khi HTTPS; HTTP ở máy dev thì không có
+dat	pest	-	tests/Feature/DauBaoMatTest.php	lỗi 404 và 500 cũng có đầu bảo mật
 dat	pest	-	tests/Feature/DichMayLenhTest.php	chạy thử: in theo loại và tổng, không gọi AI, không bảng nào đổi
 dat	pest	-	tests/Feature/DichMayLenhTest.php	--ghi: lưu mọi chuỗi còn phải dịch, mỗi lô một dòng ai_requests loại mt, có nhật ký; chạy lại thì không gọi AI thêm
 dat	pest	-	tests/Feature/DichMayLenhTest.php	--toi-da=1 chỉ gọi một lô; --loai chỉ dịch một loại; giá trị lạ bị từ chối, không gọi AI
@@ -649,6 +658,11 @@ dat	pest	-	tests/Feature/DoViecHocTest.php	chỉ làm bài tập cũng là ngày
 dat	pest	-	tests/Feature/DoViecHocTest.php	không có ai: số 0, trung bình null
 dat	pest	-	tests/Feature/DoViecHocTest.php	lệnh in bảng và --json hợp lệ
 dat	pest	-	tests/Feature/DoViecHocTest.php	trang quản trị: users.view mở được, thấy số; thiếu quyền 403
+dat	pest	-	tests/Feature/DonKhachTest.php	--thu chỉ đếm, không xoá; chạy thật thì xoá dữ liệu học của khách, giữ dòng users; người học khác còn nguyên
+dat	pest	-	tests/Feature/DonKhachTest.php	không có tài khoản khách thì từ chối, không xoá gì
+dat	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	mọi route api có tham số đều có trong bảng, và bảng không có route đã bỏ
+dat	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	test được dẫn tên có thật, đúng tên
+dat	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	thẻ riêng của người A: người B đọc, tạm ngưng đều 404, không ghi gì; chính A thì được
 dat	pest	-	tests/Feature/DungLuongTest.php	in dung lượng database và số bảng, rồi số nội dung đã xuất bản, theo dạng deploy ghi lại
 dat	pest	-	tests/Feature/DungLuongTest.php	không đo được database thì báo lỗi mà không lộ chi tiết kết nối
 dat	pest	-	tests/Feature/GoogleDangNhapTest.php	chuyển sang Google với đủ tham số và lưu state
@@ -908,6 +922,11 @@ dat	pest	-	tests/Feature/NhapQuanTriTest.php	file không phải JSON, sai đuôi
 dat	pest	-	tests/Feature/NhapQuanTriTest.php	biên tập viên chỉ có content.edit: không thấy nút Chọn mục, Duyệt, Nhập, Xuất bản, Hoàn tác
 dat	pest	-	tests/Feature/NhapQuanTriTest.php	người duyệt đi hết Chọn mục, Duyệt, Nhập, Xuất bản, Hoàn tác; nút ẩn đúng theo trạng thái; lời hỏi xuất bản ghi số từ thiếu audio
 dat	pest	-	tests/Feature/NhapQuanTriTest.php	trang xem hiện khác biệt cũ → mới của mục sửa, chữ trong file đã thoát HTML
+dat	pest	-	tests/Feature/NhipTest.php	đủ 8 nhịp trong 10 phút: 200 {"ok":true}, không lộ gì khác, không lưu cache
+dat	pest	-	tests/Feature/NhipTest.php	thiếu nhịp (7 phút) hoặc không có nhịp nào: 503 {"ok":false} with data set "(7)"
+dat	pest	-	tests/Feature/NhipTest.php	thiếu nhịp (7 phút) hoặc không có nhịp nào: 503 {"ok":false} with data set "(0)"
+dat	pest	-	tests/Feature/NhipTest.php	không cần đăng nhập, kể cả khi đăng nhập của website đang bật; lần 31 trong một phút bị chặn
+dat	pest	-	tests/Feature/NhipTest.php	app:kiem-nhip vẫn đếm như cũ
 dat	pest	-	tests/Feature/NoiDungApiTest.php	chưa đăng nhập thì 401, chưa xác minh email thì 403, không lộ nội dung
 dat	pest	-	tests/Feature/NoiDungApiTest.php	loại thẻ: chỉ loại có thẻ đã xuất bản, theo thứ tự, kèm số thẻ
 dat	pest	-	tests/Feature/NoiDungApiTest.php	cây chủ đề Từ vựng: nhóm › chủ đề vừa › chủ đề nhỏ theo thứ tự; bỏ chủ đề đã ẩn, thẻ nháp, thẻ riêng của người khác
@@ -921,7 +940,7 @@ dat	pest	-	tests/Feature/NoiDungApiTest.php	chủ đề không có, đã ẩn, h
 dat	pest	-	tests/Feature/NoiDungApiTest.php	thẻ từ: nghĩa, câu ví dụ, mẹo, vị trí trong chủ đề, sổ tay của chính mình
 dat	pest	-	tests/Feature/NoiDungApiTest.php	thẻ nháp, thẻ không có, mã sai thì 404; thẻ riêng của người khác cũng 404 (mục tự kiểm 8)
 dat	pest	-	tests/Feature/PagesTest.php	trả 200 ở /up
-dat	pest	-	tests/Feature/PagesTest.php	trang chào hiện đúng chữ tiếng Việt và tiếng Đức
+dat	pest	-	tests/Feature/PagesTest.php	trang chủ hiện chữ tiếng Việt có dấu đúng
 dat	pest	-	tests/Feature/PagesTest.php	mở được khung app học, cả đường dẫn con, khi đã đăng nhập và xác minh email
 dat	pest	-	tests/Feature/PagesTest.php	chưa đăng nhập thì app học về trang đăng nhập
 dat	pest	-	tests/Feature/PagesTest.php	không lộ file .env và log
@@ -1052,6 +1071,10 @@ dat	pest	-	tests/Feature/QuyenLoiTest.php	không có gói: tắt mở tạm thì
 dat	pest	-	tests/Feature/QuyenLoiTest.php	gói đang chạy được tính, kể cả dùng thử; gói hết hạn, chưa bắt đầu hay đã huỷ thì như không có
 dat	pest	-	tests/Feature/QuyenLoiTest.php	gói trọn đời không kèm AI (0), nhưng đang mở tạm thì vẫn được 50; không có ngày hết hạn là trọn đời
 dat	pest	-	tests/Feature/QuyenLoiTest.php	-1 (không giới hạn) thắng mọi số; gói mở tạm trỏ tới gói không có thì bỏ qua; quyền lợi lạ là 0
+dat	pest	-	tests/Feature/RouteBaoVeTest.php	có route api để kiểm (danh sách không rỗng do đọc sai)
+dat	pest	-	tests/Feature/RouteBaoVeTest.php	mọi route api/v1 có đăng nhập sanctum, khách xem thử và giới hạn tần suất, trừ danh sách công khai
+dat	pest	-	tests/Feature/RouteBaoVeTest.php	route công khai ghi trong danh sách phải còn tồn tại (danh sách không cũ)
+dat	pest	-	tests/Feature/RouteBaoVeTest.php	gọi thật: chưa đăng nhập thì 401 ở một route đọc và một route ghi
 dat	pest	-	tests/Feature/SaoLuuLenhTest.php	không có migration chờ: không gọi công cụ, mã 0
 dat	pest	-	tests/Feature/SaoLuuLenhTest.php	có migration chờ: gọi đúng một lần, mật khẩu ở file tạm 0600 rồi file tạm bị xoá; file .gz giải nén ra đúng nội dung
 dat	pest	-	tests/Feature/SaoLuuLenhTest.php	không có mariadb-dump thì dùng mysqldump
@@ -1064,6 +1087,7 @@ dat	pest	-	tests/Feature/SaoLuuLenhTest.php	đang có 9 bản thì sau khi chạ
 dat	pest	-	tests/Feature/SaoLuuLenhTest.php	kết nối sqlite: bỏ qua, mã 0, không gọi gì
 dat	pest	-	tests/Feature/SaoLuuLenhTest.php	--ra: ghi đúng file đó, không đụng các bản đang giữ dù đã đủ 7 bản
 dat	pest	-	tests/Feature/SaoLuuLenhTest.php	--ra sai đuôi: mã 1, không gọi công cụ; --ra mà công cụ hỏng thì không để lại file
+dat	pest	-	tests/Feature/SaoLuuLenhTest.php	cổng beta: lịch có sao lưu mỗi đêm lúc 02:47 giờ Việt Nam (19:47 UTC)
 dat	pest	-	tests/Feature/SoLoiQuanTriTest.php	danh sách mặc định chỉ lỗi chưa xử lý; lọc nguồn; xem có ngăn xếp; số trên menu
 dat	pest	-	tests/Feature/SoLoiQuanTriTest.php	đã xử lý, mở lại, hàng loạt: đổi đúng cột, có nhật ký
 dat	pest	-	tests/Feature/SoLoiQuanTriTest.php	thiếu settings.manage thì 403 (cả admin)
@@ -1084,6 +1108,7 @@ dat	pest	-	tests/Feature/SoLoiTest.php	app báo lỗi: khách xem thử gửi đ
 dat	pest	-	tests/Feature/SoLoiTest.php	app:so-loi: thư tới nhân viên có quyền, đặt notified_at, chạy lại không gửi; xoá dòng quá 90 ngày; --thu không đổi gì
 dat	pest	-	tests/Feature/SoLoiTest.php	thư chỉ liệt kê 10 lỗi nhiều lần nhất
 dat	pest	-	tests/Feature/SoLoiTest.php	lịch có so-loi
+dat	pest	-	tests/Feature/SoLoiTest.php	app:so-loi --thu in lỗi đang mở theo nguồn, lớp, vị trí; không in thông điệp; lỗi đã xử lý không tính
 dat	pest	-	tests/Feature/SoTayApiTest.php	đánh dấu sao rồi ghi chú: lưu theo tài khoản, thẻ từ và danh sách thẻ đều thấy
 dat	pest	-	tests/Feature/SoTayApiTest.php	gửi ô nào đổi ô đó; bỏ sao và xoá ghi chú thì xoá hẳn dòng
 dat	pest	-	tests/Feature/SoTayApiTest.php	dữ liệu sai thì 422 đúng ô, không ghi gì
@@ -1131,6 +1156,20 @@ dat	pest	-	tests/Feature/TraTuApiTest.php	xoá lịch sử: chỉ mục của m�
 dat	pest	-	tests/Feature/TraTuApiTest.php	lọc theo tiến độ: chưa học, đang học, đã thuộc, đến hạn; thẻ tạm ngưng không thuộc mục nào; giá trị lạ thì 422
 dat	pest	-	tests/Feature/TraTuApiTest.php	đến hạn tính theo múi giờ người học: cùng một lúc, người ở Việt Nam chưa đến hạn, người ở Los Angeles đã đến hạn
 dat	pest	-	tests/Feature/TraTuApiTest.php	gõ sai thì gợi ý tối đa 3 từ cùng chữ đầu; có kết quả, đang lọc, chữ lạ, nhiều từ thì không gợi ý
+dat	pest	-	tests/Feature/TranDangKyTest.php	mặc định 200; nhân viên, khách xem thử, tài khoản thử và tài khoản đã xoá không tính
+dat	pest	-	tests/Feature/TranDangKyTest.php	dưới trần đăng ký được; đúng trần thì đăng ký bằng email bị chặn, có câu báo, trang đăng ký báo trước
+hong	pest	-	tests/Feature/TranDangKyTest.php	đúng trần thì lần đầu vào bằng Google bị chặn; người đã có tài khoản vẫn vào
+dat	pest	-	tests/Feature/TranDangKyTest.php	trần 0 không chặn
+dat	pest	-	tests/Feature/TranDangKyTest.php	giuCho: hết chỗ thì không gọi việc tạo; trong lúc giữ chỗ, dòng settings bị khoá trong giao dịch
+dat	pest	-	tests/Feature/TranDangKyTest.php	trang quản trị: quản trị cao nhất sửa trần, có nhật ký và dòng x/y; vai trò khác không vào được
+dat	pest	-	tests/Feature/TrangChuTest.php	hai tiếng: câu chính, năm điểm, dòng beta, link pháp lý và dòng "Bản …" with data set "dataset "vi""
+dat	pest	-	tests/Feature/TrangChuTest.php	hai tiếng: câu chính, năm điểm, dòng beta, link pháp lý và dòng "Bản …" with data set "dataset "en""
+dat	pest	-	tests/Feature/TrangChuTest.php	đăng nhập bật, còn chỗ: nút Tạo tài khoản và Đăng nhập, không có Xem thử
+dat	pest	-	tests/Feature/TrangChuTest.php	đủ trần: không có nút Tạo tài khoản mà có câu báo đủ chỗ; vẫn có Đăng nhập
+dat	pest	-	tests/Feature/TrangChuTest.php	đang xem thử: chỉ có nút Xem thử ngay vào app, không có Tạo tài khoản
+dat	pest	-	tests/Feature/TrangChuTest.php	người học đã đăng nhập thấy Mở app học; khách xem thử không tính là đã đăng nhập
+dat	pest	-	tests/Feature/TrangChuTest.php	số liệu đếm từ database (chỉ nội dung đã xuất bản, không tính thẻ riêng), nhớ đệm một giờ
+dat	pest	-	tests/Feature/TrangChuTest.php	robots.txt cho dò trang công khai, chặn /admin, /api, /app
 dat	pest	-	tests/Feature/TroGiupTest.php	database mới có faq.vi với 12 câu; API trả đủ
 dat	pest	-	tests/Feature/TroGiupTest.php	nạp lại không nhân đôi, không ghi đè bản đã sửa
 dat	pest	-	tests/Feature/TroGiupTest.php	ngôn ngữ giao diện chưa có bản câu hỏi riêng thì lùi về faq.vi; trang nháp thì 404
