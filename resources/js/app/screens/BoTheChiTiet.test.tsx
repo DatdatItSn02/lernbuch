@@ -10,11 +10,25 @@ import { renderApp } from '../../test/render';
 
 const where = () => screen.getByTestId('duong-dan').textContent;
 const brot = chiTiet(2) as TheChiTiet;
-const rieng = { ...(chiTiet(10) as TheChiTiet), id: 90, front: 'die Brezel', word: 'Brezel', own: true as const, meanings: { vi: 'bánh xoắn' }, examples: [], note: null };
+const rieng = {
+    ...(chiTiet(10) as TheChiTiet),
+    id: 90,
+    front: 'die Brezel',
+    word: 'Brezel',
+    own: true as const,
+    meanings: { vi: 'bánh xoắn' },
+    examples: [],
+    note: null,
+};
 const deck = (count: number) => ({ id: 7, slug: 'bo-7', name: 'Bánh mì', description: 'Từ ở tiệm', count, updated_at: 1 });
-const trang = (cards: unknown[], doi = {}): Tuyen => () => ({
-    json: { data: { deck: deck(cards.length), progress: { due: 1, new: 1, levels: [1, 1, 0, 0, 0, 0] }, cards, ...doi }, meta: { page: 1, per_page: 20, total: cards.length, pages: 1 } },
-});
+const trang =
+    (cards: unknown[], doi = {}): Tuyen =>
+    () => ({
+        json: {
+            data: { deck: deck(cards.length), progress: { due: 1, new: 1, levels: [1, 1, 0, 0, 0, 0] }, cards, ...doi },
+            meta: { page: 1, per_page: 20, total: cards.length, pages: 1 },
+        },
+    });
 
 describe('Trang một bộ thẻ', () => {
     it('có thẻ: nút học tới phiên của bộ, thẻ tự viết có nhãn và nút sửa', async () => {
@@ -71,7 +85,13 @@ describe('Trang một bộ thẻ', () => {
         fireEvent.click(within(form).getByRole('button', { name: 'Lưu' }));
         await waitFor(() => expect(lan).toBe(2));
         expect(goi.filter((g) => g.method === 'POST').at(-1)?.body).toEqual({
-            front: 'Brezel', article: 'die', forms: null, meaning: 'bánh xoắn', example: null, example_meaning: null, note: null,
+            front: 'Brezel',
+            article: 'die',
+            forms: null,
+            meaning: 'bánh xoắn',
+            example: null,
+            example_meaning: null,
+            note: null,
         });
         await waitFor(() => expect((within(form).getByLabelText('Nghĩa') as HTMLInputElement).value).toBe(''));
     });
@@ -79,7 +99,11 @@ describe('Trang một bộ thẻ', () => {
     it('sửa thẻ tự viết: tải đủ thẻ, chỉ gửi ô đã đổi', async () => {
         const goi = giaNoiDung({
             'GET /api/v1/bo-cua-toi/7': trang([rieng]),
-            'GET /api/v1/the/90': () => ({ json: { data: { ...rieng, article: 'die', note: 'Bayern', examples: [{ id: 3, sentence: 'Die Brezel ist gut.', translations: { vi: 'Ngon.' } }] } } }),
+            'GET /api/v1/the/90': () => ({
+                json: {
+                    data: { ...rieng, article: 'die', note: 'Bayern', examples: [{ id: 3, sentence: 'Die Brezel ist gut.', translations: { vi: 'Ngon.' } }] },
+                },
+            }),
             'PUT /api/v1/the-rieng/90': () => ({ json: { data: rieng } }),
         });
         renderApp('/bo-the/7');

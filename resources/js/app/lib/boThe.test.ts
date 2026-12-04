@@ -24,15 +24,34 @@ describe('slug của bộ', () => {
 
 describe('ô của thẻ tự viết', () => {
     const the = {
-        id: 5, front: 'die Brezel', article: 'die', word: 'Brezel', forms: 'die Brezeln', note: 'Bayern',
+        id: 5,
+        front: 'die Brezel',
+        article: 'die',
+        word: 'Brezel',
+        forms: 'die Brezeln',
+        note: 'Bayern',
         meanings: { vi: 'bánh xoắn', en: 'pretzel' },
         examples: [{ id: 1, sentence: 'Die Brezel ist gut.', translations: { vi: 'Bánh xoắn ngon.' } }],
     } as unknown as TheChiTiet;
 
     it('oTuThe: bỏ mạo từ ở mặt trước, nghĩa theo tiếng đang dùng, thiếu thì lấy nghĩa có', () => {
-        expect(oTuThe(the, 'en')).toEqual({ front: 'Brezel', article: 'die', forms: 'die Brezeln', meaning: 'pretzel', example: 'Die Brezel ist gut.', example_meaning: 'Bánh xoắn ngon.', note: 'Bayern' });
+        expect(oTuThe(the, 'en')).toEqual({
+            front: 'Brezel',
+            article: 'die',
+            forms: 'die Brezeln',
+            meaning: 'pretzel',
+            example: 'Die Brezel ist gut.',
+            example_meaning: 'Bánh xoắn ngon.',
+            note: 'Bayern',
+        });
         expect(oTuThe({ ...the, article: null, front: 'Servus', meanings: {}, examples: [], forms: null, note: null } as unknown as TheChiTiet, 'vi')).toEqual({
-            front: 'Servus', article: null, forms: '', meaning: '', example: '', example_meaning: '', note: '',
+            front: 'Servus',
+            article: null,
+            forms: '',
+            meaning: '',
+            example: '',
+            example_meaning: '',
+            note: '',
         });
     });
 

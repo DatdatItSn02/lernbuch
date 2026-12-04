@@ -23,7 +23,17 @@ export function duongVe(chuDe: string | null): string {
     return bo !== null ? `/bo-the/${bo}` : `/chu-de/${chuDe}`;
 }
 
-export type Bo = { id: number; slug: string; name: string; description: string | null; count: number; updated_at: number; due?: number; new?: number; has?: boolean };
+export type Bo = {
+    id: number;
+    slug: string;
+    name: string;
+    description: string | null;
+    count: number;
+    updated_at: number;
+    due?: number;
+    new?: number;
+    has?: boolean;
+};
 
 export type DanhSachBo = { data: Bo[]; meta: { limit: number; can_create: boolean; own_cards: number } };
 

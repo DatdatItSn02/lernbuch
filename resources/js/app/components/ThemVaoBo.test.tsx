@@ -8,7 +8,9 @@ import type { TheChiTiet } from '../lib/noiDung';
 
 const bo = (id: number, name: string, has: boolean) => ({ id, slug: `bo-${id}`, name, description: null, count: 1, updated_at: 1, due: 0, new: 0, has });
 const toi = (doi = {}): Record<string, Tuyen> => ({ 'GET /api/v1/toi': () => ({ json: { data: toiMau(doi) } }) });
-const the = (id: number, doi: Partial<TheChiTiet> = {}): Record<string, Tuyen> => ({ [`GET /api/v1/the/${id}`]: () => ({ json: { data: { ...chiTiet(id), ...doi } } }) });
+const the = (id: number, doi: Partial<TheChiTiet> = {}): Record<string, Tuyen> => ({
+    [`GET /api/v1/the/${id}`]: () => ({ json: { data: { ...chiTiet(id), ...doi } } }),
+});
 
 async function moThemVaoBo(tuyen: Record<string, Tuyen>) {
     const goi = giaApi({ ...toi(), ...the(2), ...tuyen });
@@ -20,7 +22,9 @@ async function moThemVaoBo(tuyen: Record<string, Tuyen>) {
 describe('Thêm vào bộ', () => {
     it('tích thì thêm, bỏ tích thì bỏ; có câu báo', async () => {
         const goi = await moThemVaoBo({
-            'GET /api/v1/bo-cua-toi': () => ({ json: { data: [bo(1, 'Bánh mì', false), bo(2, 'Ôn thi', true)], meta: { limit: 50, can_create: true, own_cards: 0 } } }),
+            'GET /api/v1/bo-cua-toi': () => ({
+                json: { data: [bo(1, 'Bánh mì', false), bo(2, 'Ôn thi', true)], meta: { limit: 50, can_create: true, own_cards: 0 } },
+            }),
             'POST /api/v1/bo-cua-toi/1/the': () => ({ json: { data: { added: 1, skipped: 0, count: 2 } } }),
             'DELETE /api/v1/bo-cua-toi/2/the/2': () => ({ json: { data: { deleted_card: false, count: 0 } } }),
         });
@@ -47,7 +51,7 @@ describe('Thêm vào bộ', () => {
         fireEvent.change(await screen.findByLabelText('Tên bộ'), { target: { value: 'Mới' } });
         fireEvent.click(screen.getByRole('button', { name: 'Tạo bộ' }));
         await waitFor(() => expect(goi.some((g) => g.url === '/api/v1/bo-cua-toi/5/the')).toBe(true));
-        expect((await screen.findByRole('checkbox', { name: 'Mới' }) as HTMLInputElement).checked).toBe(true);
+        expect(((await screen.findByRole('checkbox', { name: 'Mới' })) as HTMLInputElement).checked).toBe(true);
     });
 
     it('bộ đã đủ thẻ: hiện thông báo của máy chủ, ô vẫn chưa tích', async () => {

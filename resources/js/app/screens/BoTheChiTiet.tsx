@@ -20,8 +20,10 @@ import { so, t } from '../i18n';
 import { HocChuDe } from './ChuDe';
 import { KhongThay } from './KhongThay';
 
-const NUT_VIEN = 'inline-flex min-h-11 items-center rounded-md border border-line-strong px-4 font-semibold transition-colors duration-200 hover:bg-sunken disabled:opacity-60';
-const NUT_CHINH = 'inline-flex min-h-11 items-center rounded-md bg-tim px-4 font-semibold text-on-tim transition-colors duration-200 hover:bg-tim-strong disabled:opacity-60';
+const NUT_VIEN =
+    'inline-flex min-h-11 items-center rounded-md border border-line-strong px-4 font-semibold transition-colors duration-200 hover:bg-sunken disabled:opacity-60';
+const NUT_CHINH =
+    'inline-flex min-h-11 items-center rounded-md bg-tim px-4 font-semibold text-on-tim transition-colors duration-200 hover:bg-tim-strong disabled:opacity-60';
 
 export function BoTheChiTiet() {
     const { id = '' } = useParams();
@@ -93,10 +95,15 @@ function TrangBo({ id }: { id: number }) {
                     {t('boThe.tieuDe')}
                 </Link>
                 {doiTen ? (
-                    <DoiTen id={id} ten={deck.name} moTa={deck.description ?? ''} xong={() => {
+                    <DoiTen
+                        id={id}
+                        ten={deck.name}
+                        moTa={deck.description ?? ''}
+                        xong={() => {
                             setDoiTen(false);
                             taiLai();
-                        }} />
+                        }}
+                    />
                 ) : (
                     <>
                         <h1 className="text-headline font-bold break-words">{deck.name}</h1>
@@ -149,7 +156,11 @@ function TrangBo({ id }: { id: number }) {
                                             {the.own && <span className="ml-2 text-label font-semibold text-ink-2">{t('boThe.theTuViet')}</span>}
                                             <span className="block break-words">{nghiaChinh(the, settings.langs)}</span>
                                             {hoi?.kieu === 'bo-the' && hoi.the.id === the.id && (
-                                                <div role="group" aria-label={t('boThe.boKhoiBo', { tu: the.front })} className="mt-2 flex flex-wrap items-center gap-2">
+                                                <div
+                                                    role="group"
+                                                    aria-label={t('boThe.boKhoiBo', { tu: the.front })}
+                                                    className="mt-2 flex flex-wrap items-center gap-2"
+                                                >
                                                     <p className="w-full text-label">{t('boThe.xoaTheHoi')}</p>
                                                     <button type="button" disabled={dang} onClick={() => void boThe(the)} className={NUT_CHINH}>
                                                         {t('boThe.xoaLuon')}
@@ -186,7 +197,10 @@ function TrangBo({ id }: { id: number }) {
             {meta.pages > 1 && (
                 <nav aria-label={t('chuDe.phanTrang')} className="flex items-center justify-between gap-3 border-t border-line px-5 py-3 md:px-8">
                     {meta.page > 1 ? (
-                        <Link to={{ search: truyVan({ trang: meta.page - 1 > 1 ? meta.page - 1 : null }) }} className="inline-flex min-h-11 items-center gap-1 font-semibold hover:underline">
+                        <Link
+                            to={{ search: truyVan({ trang: meta.page - 1 > 1 ? meta.page - 1 : null }) }}
+                            className="inline-flex min-h-11 items-center gap-1 font-semibold hover:underline"
+                        >
                             <ChevronLeft size={18} aria-hidden="true" />
                             {t('chuDe.trangTruoc')}
                         </Link>
@@ -195,7 +209,10 @@ function TrangBo({ id }: { id: number }) {
                     )}
                     <span className="text-label text-ink-2 tabular-nums">{t('chuDe.trang', { trang: meta.page, tong: meta.pages })}</span>
                     {meta.page < meta.pages ? (
-                        <Link to={{ search: truyVan({ trang: meta.page + 1 }) }} className="inline-flex min-h-11 items-center gap-1 font-semibold hover:underline">
+                        <Link
+                            to={{ search: truyVan({ trang: meta.page + 1 }) }}
+                            className="inline-flex min-h-11 items-center gap-1 font-semibold hover:underline"
+                        >
                             {t('chuDe.trangSau')}
                             <ChevronRight size={18} aria-hidden="true" />
                         </Link>

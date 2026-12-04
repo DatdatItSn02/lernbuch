@@ -28,7 +28,17 @@ const O = 'mt-1 w-full rounded-md border border-line-strong bg-paper px-3';
  * Viết hay sửa một thẻ tự viết (G5 tuần 1). Lỗi 422 hiện dưới đúng ô; lỗi khác hiện dưới form.
  * luu ném LoiApi khi máy chủ từ chối; xong thì form tự trống lại (viết thẻ mới) hoặc đóng (sửa: do nơi gọi quyết).
  */
-export function FormTheRieng({ dau = THE_RONG, tieuDe, luu, huy }: { dau?: OTheRieng; tieuDe: string; luu: (o: OTheRieng) => Promise<void>; huy?: () => void }) {
+export function FormTheRieng({
+    dau = THE_RONG,
+    tieuDe,
+    luu,
+    huy,
+}: {
+    dau?: OTheRieng;
+    tieuDe: string;
+    luu: (o: OTheRieng) => Promise<void>;
+    huy?: () => void;
+}) {
     const id = useId();
     const coMang = useCoMang();
     const [o, setO] = useState<OTheRieng>(dau);
@@ -93,7 +103,11 @@ export function FormTheRieng({ dau = THE_RONG, tieuDe, luu, huy }: { dau?: OTheR
                     {t('boThe.luu')}
                 </button>
                 {huy && (
-                    <button type="button" onClick={huy} className="inline-flex min-h-11 items-center rounded-md border border-line-strong px-4 font-semibold hover:bg-sunken">
+                    <button
+                        type="button"
+                        onClick={huy}
+                        className="inline-flex min-h-11 items-center rounded-md border border-line-strong px-4 font-semibold hover:bg-sunken"
+                    >
                         {t('boThe.huy')}
                     </button>
                 )}

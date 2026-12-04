@@ -7,7 +7,9 @@ import { renderApp, renderAppCoTaiKhoan } from '../../test/render';
 
 const where = () => screen.getByTestId('duong-dan').textContent;
 const bo = (id: number, name: string, doi = {}) => ({ id, slug: `bo-${id}`, name, description: null, count: 3, updated_at: 1, due: 1, new: 2, ...doi });
-const danhSach = (data: unknown[], meta = {}): Tuyen => () => ({ json: { data, meta: { limit: 50, can_create: true, own_cards: 0, ...meta } } });
+const danhSach =
+    (data: unknown[], meta = {}): Tuyen =>
+    () => ({ json: { data, meta: { limit: 50, can_create: true, own_cards: 0, ...meta } } });
 
 describe('Bộ thẻ của tôi', () => {
     it('trống: câu chỉ cách, form tạo bộ', async () => {
@@ -21,7 +23,11 @@ describe('Bộ thẻ của tôi', () => {
         giaNoiDung({ 'GET /api/v1/bo-cua-toi': danhSach([bo(4, 'Bánh mì', { description: 'Từ ở tiệm' }), bo(2, 'Số đếm')]) });
         renderApp('/bo-the');
         const ds = await screen.findByRole('region', { name: 'Bộ thẻ của tôi' });
-        expect(within(ds).getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
+        expect(
+            within(ds)
+                .getAllByRole('link')
+                .map((a) => [a.textContent, a.getAttribute('href')]),
+        ).toEqual([
             ['Bánh mì', '/bo-the/4'],
             ['Số đếm', '/bo-the/2'],
         ]);
@@ -37,7 +43,12 @@ describe('Bộ thẻ của tôi', () => {
                 ++lan === 1
                     ? { status: 422, json: { message: 'sai', errors: { name: ['Tên bộ đã quá dài.'] } } }
                     : { status: 201, json: { data: bo(9, 'Mới', { count: 0 }) } },
-            'GET /api/v1/bo-cua-toi/9': () => ({ json: { data: { deck: bo(9, 'Mới', { count: 0 }), progress: { due: 0, new: 0, levels: [0, 0, 0, 0, 0, 0] }, cards: [] }, meta: { page: 1, per_page: 20, total: 0, pages: 1 } } }),
+            'GET /api/v1/bo-cua-toi/9': () => ({
+                json: {
+                    data: { deck: bo(9, 'Mới', { count: 0 }), progress: { due: 0, new: 0, levels: [0, 0, 0, 0, 0, 0] }, cards: [] },
+                    meta: { page: 1, per_page: 20, total: 0, pages: 1 },
+                },
+            }),
         });
         renderApp('/bo-the');
         fireEvent.change(await screen.findByLabelText('Tên bộ'), { target: { value: 'Mới' } });

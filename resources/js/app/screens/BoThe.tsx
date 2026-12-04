@@ -11,7 +11,8 @@ import { useTitle } from '../lib/useTitle';
 import { so, t } from '../i18n';
 import { useTaiKhoan } from '../state/taiKhoan';
 
-const NUT_CHINH = 'inline-flex min-h-11 items-center rounded-md bg-tim px-4 font-semibold text-on-tim transition-colors duration-200 hover:bg-tim-strong disabled:opacity-60';
+const NUT_CHINH =
+    'inline-flex min-h-11 items-center rounded-md bg-tim px-4 font-semibold text-on-tim transition-colors duration-200 hover:bg-tim-strong disabled:opacity-60';
 
 /** Bộ thẻ của tôi (G5 tuần 1): danh sách bộ, tạo bộ mới. Thẻ thêm vào bộ ở trang của từng từ, hoặc tự viết trong bộ. */
 export function BoThe() {
@@ -35,7 +36,11 @@ export function BoThe() {
             {khach ? (
                 <p className="border-t border-line px-5 py-6 md:px-8">{t('boThe.khach')}</p>
             ) : !duLieu ? (
-                loi ? <LoiTai loi={loi} taiLai={taiLai} className="px-5 md:px-8" /> : <DangTai className="px-5 md:px-8" />
+                loi ? (
+                    <LoiTai loi={loi} taiLai={taiLai} className="px-5 md:px-8" />
+                ) : (
+                    <DangTai className="px-5 md:px-8" />
+                )
             ) : (
                 <>
                     <section aria-label={t('boThe.tieuDe')} className="border-t border-line">
@@ -58,7 +63,11 @@ export function BoThe() {
                         )}
                     </section>
                     <div className="border-t border-line px-5 py-5 md:px-8">
-                        {duLieu.meta.can_create ? <FormTaoBo sauKhiTao={(id) => navigate(`/bo-the/${id}`)} /> : <p className="text-ink-2">{t('boThe.duSo', { n: so(duLieu.meta.limit) })}</p>}
+                        {duLieu.meta.can_create ? (
+                            <FormTaoBo sauKhiTao={(id) => navigate(`/bo-the/${id}`)} />
+                        ) : (
+                            <p className="text-ink-2">{t('boThe.duSo', { n: so(duLieu.meta.limit) })}</p>
+                        )}
                     </div>
                 </>
             )}
