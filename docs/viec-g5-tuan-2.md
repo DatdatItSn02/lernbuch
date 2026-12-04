@@ -245,3 +245,4 @@ Chữ của trang quản trị chỉ có tiếng Việt, đã ghi ở 1.6.
 - CI: `CONG_KHAI_MOI_PHUT: 5000` cho test trình duyệt (như `API_MOI_PHUT`).
 - Bài trước, bài sau chỉ hiện khi bài đó cũng công khai được.
 - Mục tự kiểm 5 (đầu bảo mật của trang công khai) nằm ở `CongKhaiNenTest` thay vì `DauBaoMatTest`.
+- Kết quả: php, web đạt trên d936c3a (`[anh]`); nightly đạt cả 5 database; Impeccable 0 lỗi, 0 lưu ý trên trang từ, trang bài, mục lục, hai cỡ màn hình.
