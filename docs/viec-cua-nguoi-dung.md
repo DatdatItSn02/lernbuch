@@ -1,6 +1,6 @@
 # Việc của bạn, từ G2 tuần 3 đến nay
 
-Viết 30/11/2026, cập nhật 04/12 (G3 tuần 9 đã lên web). Đây là những việc chỉ bạn làm được (đặt khoá, bấm trên tài khoản của bạn, đọc và quyết định). Web thật đang chạy bình thường; không việc nào dưới đây làm web hỏng nếu để chậm. Claude không bao giờ cần biết giá trị khoá hay mật khẩu: đừng dán chúng vào khung chat.
+Viết 30/11/2026, cập nhật 04/12 (G3 tuần 9 đã lên web; việc "cổng beta" đã soạn, các việc 15 đến 21 là của cổng beta). Đây là những việc chỉ bạn làm được (đặt khoá, bấm trên tài khoản của bạn, đọc và quyết định). Web thật đang chạy bình thường; không việc nào dưới đây làm web hỏng nếu để chậm. Claude không bao giờ cần biết giá trị khoá hay mật khẩu: đừng dán chúng vào khung chat.
 
 ## Tóm tắt
 
@@ -20,6 +20,13 @@ Viết 30/11/2026, cập nhật 04/12 (G3 tuần 9 đã lên web). Đây là nh�
 | 12 | Chọn người duyệt nội dung và bản dịch | G3 tuần 3, 8 | nhãn "chưa duyệt" được gỡ dần | lúc nào cũng được; chưa chọn thì nhãn ở lại |
 | 13 | Tạo mã đăng nhập Google, đặt hai secret | G3 tuần 8 | nút "Tiếp tục với Google" ở trang đăng nhập, đăng ký | làm được ngay (tuần 8 đã lên web) |
 | 14 | Đọc trang Điều khoản và Quyền riêng tư | G3 tuần 8 | gỡ dòng "bản nháp" trước khi mở beta | làm được ngay |
+| 15 | Đồng ý cho đo tải trên web thật | cổng beta | biết gói Free chịu được bao nhiêu người | nhắn "đồng ý đo tải" khi Claude hỏi |
+| 16 | Đồng ý cho thử khôi phục bản sao lưu trên máy chạy của GitHub | cổng beta | biết bản sao lưu dùng được thật | nhắn "đồng ý thử khôi phục" hoặc "không" |
+| 17 | Quyết định gói máy chủ sau khi có số đo | cổng beta | web đủ nhanh cho 50–200 người | sau báo cáo G3 |
+| 18 | AI trong beta: giữ danh sách thử hay mở rộng | cổng beta | ai được dùng AI trong beta | mặc định giữ danh sách thử |
+| 19 | Số người beta tối đa (mặc định 200) | cổng beta | trần số tài khoản | đặt ở trang quản trị lúc mở |
+| 20 | Bật đăng nhập để mở beta | cổng beta | người học thật đăng ký được | bước cuối, sau báo cáo G3 |
+| 21 | Đi một vòng trên điện thoại của bạn | cổng beta | chắc rằng người mới dùng được | ngay sau khi bật đăng nhập |
 
 **Vì sao trang quản trị của bạn chỉ có "Bảng điều khiển" (lỗi của Claude, phát hiện 02/12):** tài khoản quản trị của bạn được tạo bằng lệnh của bản đầu tiên, lúc đó lệnh chưa gán vai trò. Từ G1, mọi mục trong trang quản trị hiện theo vai trò, nên tài khoản vào được nhưng không thấy mục nào. Bản sửa đã lên web thật ngày 02/12 và đã gán vai trò "Quản trị cao nhất" cho tài khoản đó: tải lại `/admin` là thấy đủ các mục (Cài đặt AI, Trợ giúp, Nhập nội dung, Kiểm tra chất lượng).
 
@@ -143,6 +150,20 @@ Chưa làm thì web vẫn chạy, chỉ không có nút Google. Không dán Clie
 ## 14. Điều khoản và Quyền riêng tư (sau tuần 8)
 
 Claude viết bản nháp hai tiếng, chưa có luật sư đọc. Đọc `/dieu-khoan` và `/quyen-rieng-tu`, nhắn Claude chỗ cần sửa. Khi bạn thấy ổn, Claude tắt dòng "Bản nháp" (`config/phap_ly.php`). Đổi nội dung quan trọng thì đổi số phiên bản: mọi người được hỏi đồng ý lại một lần.
+
+## 15 đến 21. Cổng beta (việc cuối của G3)
+
+Opus làm theo `docs/viec-cong-beta.md`. Phần của bạn:
+
+- **15. Đo tải.** Một máy của GitHub gửi yêu cầu vào web thật trong chưa tới 10 phút, tối đa 10 yêu cầu mỗi giây (khoảng 3.000 yêu cầu), để biết gói Free chịu được tới đâu. Web có thể chậm trong mấy phút đó. Lượt chấm của máy đo ghi vào tài khoản khách và được xoá ngay sau đó. Nhắn "đồng ý đo tải".
+- **16. Thử khôi phục.** Bản sao lưu database (có email và tiến độ của người học) được tải về một máy chạy tạm của GitHub, nạp vào database trống, kiểm số dòng, rồi xoá; máy đó tự huỷ sau lần chạy. Log chỉ có số đếm. Không đồng ý cũng được: khi đó mục này chỉ đạt một phần (đã thử nạp trên chính alwaysdata qua các lần diễn tập).
+- **17. Gói máy chủ.** Báo cáo G3 sẽ có bốn số: tải ở ba mức, thời gian máy chủ trả lời, dung lượng dự báo sau 90 ngày, thời gian khôi phục. Gói Free: 0,25 vCPU, 256 MB RAM, 1 GB. Gói trả tiền thấp nhất của alwaysdata từ 5 EUR mỗi tháng chưa thuế (xem giá lúc quyết định). Lên gói trả tiền thì có thêm: tên miền riêng, chạy hàng đợi liên tục, site thử riêng.
+- **18. AI trong beta.** Khoá Gemini đang ở bậc miễn phí: Google được dùng nội dung gửi lên để cải thiện sản phẩm của họ. Vì vậy mặc định AI vẫn chỉ mở cho danh sách thử. Muốn mở cho mọi người beta thì nên chuyển khoá sang bậc trả tiền trước (cách làm ở `docs/huong-dan-ai.md`); việc này cũng nằm trong G4 tuần 4.
+- **19. Số người beta.** Trang `/admin` → Hệ thống → Đăng nhập của website có ô trần số tài khoản (mặc định 200). Đủ chỗ thì trang đăng ký báo đã đủ; người đã có tài khoản vẫn vào được.
+- **20. Mở beta.** Sau khi đọc báo cáo G3: nhắn "mở beta". Claude dọn dữ liệu của tài khoản khách; bạn bấm Bật đăng nhập ở trang trên. Trước đó nên xong việc 13 (mã Google, nếu muốn có nút Google) và 14 (đọc điều khoản).
+- **21. Đi một vòng.** Trên điện thoại: tạo tài khoản bằng email của bạn, mở thư xác minh, học một phiên, thêm web vào Màn hình chính, tắt mạng rồi học tiếp, bật nhắc học, gửi một góp ý, tải dữ liệu, xoá tài khoản thử. Chỗ nào vướng thì nhắn Claude.
+
+Sau cổng beta là G4 (gói và thanh toán): `docs/lo-trinh-g4.md` và tài liệu "Kế hoạch G4: Thương mại". Những việc của bạn cho G4 (giá, tài khoản ngân hàng, SePay, thuế) ghi ở tài liệu đó; chưa cần làm ngay.
 
 ## Nhắc thêm
 
