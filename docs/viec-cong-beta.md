@@ -225,13 +225,14 @@ Mỗi dòng dưới đây phải có một dòng bằng chứng trong báo cáo 
 - [x] 1.7: sao lưu hằng ngày, giữ 2 bản release. 1.8: `/up/nhip`, `giam-sat.yml`.
 - [x] 1.9: trang chủ, trần đăng ký, nhãn Beta, `app:don-khach`. 1.10: `app:so-loi --thu` in theo lớp, test route, test dữ liệu người khác.
 - [x] 1.2 đến 1.6: `cong-beta.yml` và bốn công cụ, có test.
-- [ ] Đủ ba lệnh kiểm, CI, `nightly`, `dien-tap` (lệnh `app:don-khach --thu`, `app:so-loi --thu`); lần đẩy cuối có `[anh]`. **Hỏi người dùng đưa lên `main`** (không có migration).
+- [x] Đủ ba lệnh kiểm, CI, `nightly`, `dien-tap` (lệnh `app:don-khach --thu`, `app:so-loi --thu`); lần đẩy cuối có `[anh]`. **Hỏi người dùng đưa lên `main`** (không có migration).
 
 ### Đợt 2: đo trên web thật (sau khi đợt 1 lên web)
 
-- [ ] `kiem-ngoai`, `lighthouse`, `zap` (không cần đồng ý: chỉ là yêu cầu đọc bình thường và quét trong runner).
-- [ ] `tai` rồi `don-khach` (cần việc 15). `khoi-phuc` (cần việc 16). `do-viec-hoc`.
-- [ ] Sửa cái chưa đạt theo luật ở từng mục; chạy lại phép đo đó. Có sửa code thì hỏi đưa lên `main` lần nữa.
+- [x] `kiem-ngoai`, `lighthouse`, `zap` (không cần đồng ý: chỉ là yêu cầu đọc bình thường và quét trong runner).
+- [x] `tai` rồi `don-khach` (cần việc 15). `khoi-phuc` (cần việc 16). `do-viec-hoc`.
+- [x] Sửa cái chưa đạt theo luật ở từng mục; chạy lại phép đo đó. Có sửa code thì hỏi đưa lên `main` lần nữa.
+- Kết quả đợt 2 (04/12, bản `b88dfb0`): Lighthouse 10/10 trang đạt; ZAP thụ động và chủ động đạt, gitleaks 0; đo tải đạt bậc 1 và 2 (bậc 2: p95 trang 438 ms, API đọc 604 ms, 0 lỗi, 0 lần 429; bậc 3 cũng 0 lỗi); khôi phục đạt (96 bảng khớp, 49 giây, file 4,4 MB); `don-khach` xoá 2.634 dòng; `do-viec-hoc` chạy được. Kiểm từ ngoài 12/13: còn HTTP chưa chuyển sang HTTPS (việc 22 của người dùng).
 
 ### Đợt 3: rà soát và báo cáo
 

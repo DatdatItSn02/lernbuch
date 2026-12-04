@@ -20,8 +20,9 @@ Viết 30/11/2026, cập nhật 04/12 (G3 tuần 9 đã lên web; việc "cổng
 | 12 | Chọn người duyệt nội dung và bản dịch | G3 tuần 3, 8 | nhãn "chưa duyệt" được gỡ dần | lúc nào cũng được; chưa chọn thì nhãn ở lại |
 | 13 | Tạo mã đăng nhập Google, đặt hai secret | G3 tuần 8 | nút "Tiếp tục với Google" ở trang đăng nhập, đăng ký | làm được ngay (tuần 8 đã lên web) |
 | 14 | Đọc trang Điều khoản và Quyền riêng tư | G3 tuần 8 | gỡ dòng "bản nháp" trước khi mở beta | làm được ngay |
-| 15 | Đồng ý cho đo tải trên web thật | cổng beta | biết gói Free chịu được bao nhiêu người | nhắn "đồng ý đo tải" khi Claude hỏi |
-| 16 | Đồng ý cho thử khôi phục bản sao lưu trên máy chạy của GitHub | cổng beta | biết bản sao lưu dùng được thật | nhắn "đồng ý thử khôi phục" hoặc "không" |
+| 15 | Đồng ý cho đo tải trên web thật | cổng beta | biết gói Free chịu được bao nhiêu người | **xong 04/12** (đạt cả hai bậc) |
+| 16 | Đồng ý cho thử khôi phục bản sao lưu trên máy chạy của GitHub | cổng beta | biết bản sao lưu dùng được thật | **xong 04/12** (96 bảng khớp, 49 giây) |
+| 22 | Bật "Force HTTPS" cho site ở alwaysdata | cổng beta | ai gõ `http://` cũng được chuyển sang `https://` | làm được ngay, 1 phút |
 | 17 | Quyết định gói máy chủ sau khi có số đo | cổng beta | web đủ nhanh cho 50–200 người | sau báo cáo G3 |
 | 18 | AI trong beta: giữ danh sách thử hay mở rộng | cổng beta | ai được dùng AI trong beta | mặc định giữ danh sách thử |
 | 19 | Số người beta tối đa (mặc định 200) | cổng beta | trần số tài khoản | đặt ở trang quản trị lúc mở |
@@ -151,7 +152,7 @@ Chưa làm thì web vẫn chạy, chỉ không có nút Google. Không dán Clie
 
 Claude viết bản nháp hai tiếng, chưa có luật sư đọc. Đọc `/dieu-khoan` và `/quyen-rieng-tu`, nhắn Claude chỗ cần sửa. Khi bạn thấy ổn, Claude tắt dòng "Bản nháp" (`config/phap_ly.php`). Đổi nội dung quan trọng thì đổi số phiên bản: mọi người được hỏi đồng ý lại một lần.
 
-## 15 đến 21. Cổng beta (việc cuối của G3)
+## 15 đến 22. Cổng beta (việc cuối của G3)
 
 Opus làm theo `docs/viec-cong-beta.md`. Phần của bạn:
 
@@ -161,6 +162,7 @@ Opus làm theo `docs/viec-cong-beta.md`. Phần của bạn:
 - **18. AI trong beta.** Khoá Gemini đang ở bậc miễn phí: Google được dùng nội dung gửi lên để cải thiện sản phẩm của họ. Vì vậy mặc định AI vẫn chỉ mở cho danh sách thử. Muốn mở cho mọi người beta thì nên chuyển khoá sang bậc trả tiền trước (cách làm ở `docs/huong-dan-ai.md`); việc này cũng nằm trong G4 tuần 4.
 - **19. Số người beta.** Trang `/admin` → Hệ thống → Đăng nhập của website có ô trần số tài khoản (mặc định 200). Đủ chỗ thì trang đăng ký báo đã đủ; người đã có tài khoản vẫn vào được.
 - **20. Mở beta.** Sau khi đọc báo cáo G3: nhắn "mở beta". Claude dọn dữ liệu của tài khoản khách; bạn bấm Bật đăng nhập ở trang trên. Trước đó nên xong việc 13 (mã Google, nếu muốn có nút Google) và 14 (đọc điều khoản).
+- **22. Bật Force HTTPS.** Trang quản trị alwaysdata → Web → Sites → sửa site `lernbuch.alwaysdata.net` → thẻ SSL → tích "Force HTTPS usage" → Submit. Hiện web chưa tự chuyển `http://` sang `https://` (phép kiểm từ ngoài ngày 04/12 báo chưa đạt mục này). Làm xong nhắn Claude để kiểm lại.
 - **21. Đi một vòng.** Trên điện thoại: tạo tài khoản bằng email của bạn, mở thư xác minh, học một phiên, thêm web vào Màn hình chính, tắt mạng rồi học tiếp, bật nhắc học, gửi một góp ý, tải dữ liệu, xoá tài khoản thử. Chỗ nào vướng thì nhắn Claude.
 
 Sau cổng beta là G4 (gói và thanh toán): `docs/lo-trinh-g4.md` và tài liệu "Kế hoạch G4: Thương mại". Những việc của bạn cho G4 (giá, tài khoản ngân hàng, SePay, thuế) ghi ở tài liệu đó; chưa cần làm ngay.
