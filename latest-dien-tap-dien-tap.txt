@@ -1,16 +1,17 @@
 workflow: dien-tap  job: dien-tap  status: success
-commit: e068adb142aa1c0b3c504970ba49e3b4274ae013  ref: work/g3-tuan9  run: 47235266885
+commit: 00dda07def27d563817e53e6ee695bd16c7ff5a5  ref: work/cong-beta  run: 47249549468
 
 ✔ Bản thử nối lernbuch_staging, web thật nối database khác
 ✔ Migration xong trong 2 giây
+✔ app:don-khach --thu (1 giây)
 ✔ app:so-loi --thu (1 giây)
-✔ /up: 200 (289 ms)
-✔ /: 200 (99 ms)
-✔ /app: 200 (79 ms)
-✔ /api/v1/chu-de: 200 (110 ms)
-✔ /api/v1/ngu-phap: 200 (31 ms)
+✔ /up: 200 (97 ms)
+✔ /: 200 (321 ms)
+✔ /app: 200 (54 ms)
+✔ /api/v1/chu-de: 200 (120 ms)
+✔ /api/v1/ngu-phap: 200 (34 ms)
 ✔ /api/v1/bai-tap: 200 (49 ms)
-✔ Diễn tập đạt: 20261204001944-e068adb-thu
+✔ Diễn tập đạt: 20261204021115-00dda07-thu
 
 ----- cuối log -----
 Installing dependencies from lock file
@@ -374,7 +375,7 @@ Generating optimized autoload files
 84 packages you are using are looking for funding.
 Use the `composer fund` command to find out more!
 
-added 303 packages in 4s
+added 303 packages in 7s
 
 > build
 > vite build
@@ -389,7 +390,7 @@ public/build/assets/patrick-hand-vietnamese-400-normal-65jA92mZ.woff2     11.57 
 public/build/assets/be-vietnam-pro-vietnamese-400-italic-CIY6FnMe.woff2   11.84 kB
 public/build/assets/be-vietnam-pro-vietnamese-500-normal-DREgrEoJ.woff2   12.17 kB
 public/build/assets/be-vietnam-pro-vietnamese-600-normal-nyU-ZL2p.woff2   12.17 kB
-public/build/manifest.json                                                12.20 kB │ gzip:   1.24 kB
+public/build/manifest.json                                                12.20 kB │ gzip:   1.23 kB
 public/build/assets/be-vietnam-pro-vietnamese-800-normal-D4LFh2W4.woff2   12.40 kB
 public/build/assets/be-vietnam-pro-vietnamese-700-normal-Csr0PCuG.woff2   12.46 kB
 public/build/assets/be-vietnam-pro-latin-ext-400-normal-CiZNW1ec.woff2    13.05 kB
@@ -406,30 +407,30 @@ public/build/assets/be-vietnam-pro-latin-600-normal-BZDkUTrt.woff2        22.03 
 public/build/assets/be-vietnam-pro-latin-700-normal-DlW1Zbsh.woff2        22.15 kB
 public/build/assets/be-vietnam-pro-latin-800-normal-BpHZASpI.woff2        22.32 kB
 public/build/assets/patrick-hand-latin-400-normal-B7HHA2Vw.woff2          23.94 kB
-public/build/assets/app-BKBsbQiZ.css                                      54.90 kB │ gzip:  10.81 kB
+public/build/assets/app-CGVd5jYZ.css                                      55.53 kB │ gzip:  10.88 kB
 public/build/assets/theme-DjGDAMoW.css                                   717.15 kB │ gzip:  73.23 kB
 public/build/assets/app-BvRk9kiK.js                                        0.00 kB │ gzip:   0.02 kB
-public/build/assets/TroGiup-73zBBPy3.js                                    1.19 kB │ gzip:   0.59 kB
-public/build/assets/chung-CAMoiTrW.js                                      1.22 kB │ gzip:   0.69 kB
-public/build/assets/TabHoiAi-CAWLiKNk.js                                   1.38 kB │ gzip:   0.65 kB
-public/build/assets/YeuCau-Dv9XH8Nq.js                                     2.85 kB │ gzip:   1.33 kB
-public/build/assets/LienHe-B4O0x4q_.js                                     3.55 kB │ gzip:   1.49 kB
-public/build/assets/XemBaiHocAi-CRwhWIhX.js                                4.26 kB │ gzip:   1.63 kB
-public/build/assets/CuocTroChuyen-6PUqwGCd.js                              4.33 kB │ gzip:   1.64 kB
-public/build/assets/HoiAi-9cJdgHN_.js                                      9.77 kB │ gzip:   3.23 kB
-public/build/assets/en-sXLVen1A.js                                        35.06 kB │ gzip:  13.37 kB
-public/build/assets/taiKhoan-BfjcVGNn.js                                  59.58 kB │ gzip:  22.55 kB
-public/build/assets/main-BPaXEb-f.js                                     557.15 kB │ gzip: 163.38 kB
+public/build/assets/TroGiup-BGYT8cgf.js                                    1.19 kB │ gzip:   0.59 kB
+public/build/assets/chung-CsVlU-fO.js                                      1.22 kB │ gzip:   0.69 kB
+public/build/assets/TabHoiAi-C-GzAta7.js                                   1.38 kB │ gzip:   0.65 kB
+public/build/assets/YeuCau-BWCX1P7C.js                                     2.85 kB │ gzip:   1.33 kB
+public/build/assets/LienHe-DTkY2WUT.js                                     3.55 kB │ gzip:   1.49 kB
+public/build/assets/XemBaiHocAi-qdrZRARQ.js                                4.26 kB │ gzip:   1.63 kB
+public/build/assets/CuocTroChuyen-DWU0Ovc7.js                              4.33 kB │ gzip:   1.64 kB
+public/build/assets/HoiAi-nfZpXHru.js                                      9.77 kB │ gzip:   3.23 kB
+public/build/assets/en-CSimt8Hd.js                                        35.09 kB │ gzip:  13.38 kB
+public/build/assets/taiKhoan-JrVmCfay.js                                  59.61 kB │ gzip:  22.57 kB
+public/build/assets/main-C-EIVyWK.js                                     557.71 kB │ gzip: 163.51 kB
 
 [33m[plugin builtin:vite-reporter] 
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 812ms[39m
--rw-r--r-- 1 runner runner 16M Dec  4 00:19 /tmp/20261204001944-e068adb-thu.tgz
-== Diễn tập 20261204001944-e068adb-thu (nhánh work/g3-tuan9); web thật đang chạy 20261203223042-759bd1e
-== 1. Giải nén 20261204001944-e068adb-thu vào bản diễn tập
+[32m✓ built in 1.23s[39m
+-rw-r--r-- 1 runner runner 16M Dec  4 02:11 /tmp/20261204021115-00dda07-thu.tgz
+== Diễn tập 20261204021115-00dda07-thu (nhánh work/cong-beta); web thật đang chạy 20261204005515-1a53042
+== 1. Giải nén 20261204021115-00dda07-thu vào bản diễn tập
 == 2. Chốt: bản thử phải nối lernbuch_staging, khác database của web thật
 ✔ Bản thử nối lernbuch_staging, web thật nối database khác
 == 3. Sao lưu database thật (bản đang chạy chỉ đọc, không ghi gì vào nó)
@@ -438,32 +439,37 @@ public/build/assets/main-BPaXEb-f.js                                     557.15 
 
    INFO  Dropped all tables successfully.  
 
-Đã nạp goc.sql.gz (4.3 MB nén) trong 4.4 giây
+Đã nạp goc.sql.gz (4.3 MB nén) trong 5.3 giây
 == 5. Migration
 
-  Migration name .............................................. Batch / Status  
-  2027_01_12_000001_so_loi ........................................... Pending  
+   INFO  No pending migrations.  
 
 
-   INFO  Running migrations.  
-
-  2027_01_12_000001_so_loi ...................................... 62.53ms DONE
+   INFO  Nothing to migrate.  
 
 ✔ Migration xong trong 2 giây
 == 6. Lệnh
+user_courses                 1
+card_progress                10
+review_logs                  10
+study_sessions               3
+user_daily_stats             1
+user_stats                   1
+coin_transactions            6
+Thử (chưa xoá): 32 dòng của tài khoản khách #5.
+✔ app:don-khach --thu (1 giây)
 Sẽ xoá 0 lỗi cũ, sẽ báo 0 lỗi mới cho 2 người (chạy thử, chưa đổi gì).
+Lỗi đang mở: 0 dòng, 0 lần.
 ✔ app:so-loi --thu (1 giây)
 == 7. Đếm bảng sau, gọi thử trang
-Bảng đổi số dòng (trước → sau):
-  error_events: chưa có → 0
-  migrations: 24 → 25
-✔ /up: 200 (289 ms)
-✔ /: 200 (99 ms)
-✔ /app: 200 (79 ms)
-✔ /api/v1/chu-de: 200 (110 ms)
-✔ /api/v1/ngu-phap: 200 (31 ms)
+Không bảng nào đổi số dòng (96 bảng)
+✔ /up: 200 (97 ms)
+✔ /: 200 (321 ms)
+✔ /app: 200 (54 ms)
+✔ /api/v1/chu-de: 200 (120 ms)
+✔ /api/v1/ngu-phap: 200 (34 ms)
 ✔ /api/v1/bai-tap: 200 (49 ms)
 == 8. Dung lượng database thử
 Database: 49.3M (96 bảng)
-✔ Diễn tập đạt: 20261204001944-e068adb-thu
+✔ Diễn tập đạt: 20261204021115-00dda07-thu
 Sau diễn tập: /up của web thật trả 200
