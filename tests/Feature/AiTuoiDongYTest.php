@@ -2,6 +2,7 @@
 
 use App\Filament\Resources\NguoiHocs\Pages\ViewNguoiHoc;
 use App\Models\User;
+use App\Support\Ai\DongYAi;
 use Carbon\CarbonImmutable;
 use Database\Seeders\NoiDungThuSeeder;
 use Illuminate\Support\Facades\DB;
@@ -88,13 +89,13 @@ it('chưa đồng ý: ai_can_dong_y; đồng ý ghi một dòng consents đủ c
     $this->actingAs($user = nguoiHocAi([], true, false));
 
     giaiThich(theMau('das Brötchen'))->assertForbidden()->assertJson(['code' => 'ai_can_dong_y']);
-    expect(trangThaiAiCuaToi())->toBe(['state' => 'need_consent', 'min_age' => 18, 'consent_version' => '2026-11']);
+    expect(trangThaiAiCuaToi())->toBe(['state' => 'need_consent', 'min_age' => 18, 'consent_version' => '2026-12-free', 'tier' => 'free']);
 
-    $this->putJson('/api/v1/toi/dong-y-ai', ['granted' => true, 'version' => '2026-11'])->assertOk()->assertJsonPath('data.ai.state', 'ready');
+    $this->putJson('/api/v1/toi/dong-y-ai', ['granted' => true, 'version' => DongYAi::phienBan()])->assertOk()->assertJsonPath('data.ai.state', 'ready');
     $dong = DB::table('consents')->sole();
     expect($dong->user_id)->toBe($user->id)
         ->and($dong->kind)->toBe('ai_processing')
-        ->and($dong->document_version)->toBe('2026-11')
+        ->and($dong->document_version)->toBe(DongYAi::phienBan())
         ->and((int) $dong->granted)->toBe(1)
         ->and($dong->source)->toBe('app')
         ->and($dong->ip)->not->toBeNull()
@@ -102,12 +103,12 @@ it('chưa đồng ý: ai_can_dong_y; đồng ý ghi một dòng consents đủ c
     giaiThich(theMau('das Brötchen'))->assertOk();
 
     $this->travel(1)->seconds();
-    $this->putJson('/api/v1/toi/dong-y-ai', ['granted' => false, 'version' => '2026-11'])->assertOk()->assertJsonPath('data.ai.state', 'need_consent');
+    $this->putJson('/api/v1/toi/dong-y-ai', ['granted' => false, 'version' => DongYAi::phienBan()])->assertOk()->assertJsonPath('data.ai.state', 'need_consent');
     giaiThich(theMau('das Mehl'))->assertForbidden()->assertJson(['code' => 'ai_can_dong_y']);
     expect(DB::table('consents')->pluck('granted')->map(fn ($v) => (int) $v)->all())->toBe([1, 0]);
 
     $this->travel(1)->seconds();
-    $this->putJson('/api/v1/toi/dong-y-ai', ['granted' => true, 'version' => '2026-11'])->assertOk();
+    $this->putJson('/api/v1/toi/dong-y-ai', ['granted' => true, 'version' => DongYAi::phienBan()])->assertOk();
     giaiThich(theMau('das Mehl'))->assertOk();
 });
 
@@ -117,7 +118,7 @@ it('đồng ý bản lời đồng ý cũ coi như chưa đồng ý; gửi sai p
 
     expect(trangThaiAiCuaToi()['state'])->toBe('need_consent');
     $this->putJson('/api/v1/toi/dong-y-ai', ['granted' => true, 'version' => '2025-01'])->assertUnprocessable()->assertJsonValidationErrors('version');
-    $this->putJson('/api/v1/toi/dong-y-ai', ['version' => '2026-11'])->assertUnprocessable()->assertJsonValidationErrors('granted');
+    $this->putJson('/api/v1/toi/dong-y-ai', ['version' => DongYAi::phienBan()])->assertUnprocessable()->assertJsonValidationErrors('granted');
     expect(DB::table('consents')->count())->toBe(1);
 });
 
@@ -154,4 +155,30 @@ it('trang người học: có users.manage thì sửa được ngày sinh, có n
     $chiXem->givePermissionTo('users.view');
     $this->actingAs($chiXem);
     Livewire::test(ViewNguoiHoc::class, ['record' => $hoc->public_id])->assertActionHidden('sua-ngay-sinh');
+});
+
+it('G5 việc lẻ 0: người đã đồng ý bản 2026-11 được hỏi lại; bật bậc trả tiền thì mọi người hỏi lại với bản paid, tắt lại cũng hỏi lại; gửi sai bậc 422', function () {
+    $this->actingAs($user = nguoiHocAi([], true, false));
+    DB::table('consents')->insert(['user_id' => $user->id, 'kind' => 'ai_processing', 'document_version' => '2026-11', 'granted' => 1, 'source' => 'app', 'created_at' => now()->getTimestamp()]);
+
+    expect(trangThaiAiCuaToi())->toBe(['state' => 'need_consent', 'min_age' => 18, 'consent_version' => '2026-12-free', 'tier' => 'free']);
+    giaiThich(theMau('das Brötchen'))->assertForbidden()->assertJson(['code' => 'ai_can_dong_y']);
+
+    $this->travel(1)->seconds();
+    $this->putJson('/api/v1/toi/dong-y-ai', ['granted' => true, 'version' => '2026-12-free'])->assertOk()
+        ->assertJsonPath('data.ai.state', 'ready')->assertJsonPath('data.ai.tier', 'free')->assertJsonPath('data.ai.consent_version', '2026-12-free');
+
+    batAi(['paid_tier' => true]);
+    expect(DongYAi::phienBan())->toBe('2026-12-paid')
+        ->and(trangThaiAiCuaToi())->toBe(['state' => 'need_consent', 'min_age' => 18, 'consent_version' => '2026-12-paid', 'tier' => 'paid']);
+    giaiThich(theMau('das Brötchen'))->assertForbidden()->assertJson(['code' => 'ai_can_dong_y']);
+    $this->putJson('/api/v1/toi/dong-y-ai', ['granted' => true, 'version' => '2026-12-free'])->assertUnprocessable()->assertJsonValidationErrors('version');
+
+    $this->travel(1)->seconds();
+    $this->putJson('/api/v1/toi/dong-y-ai', ['granted' => true, 'version' => '2026-12-paid'])->assertOk()->assertJsonPath('data.ai.tier', 'paid');
+    expect(DB::table('consents')->orderByDesc('id')->value('document_version'))->toBe('2026-12-paid');
+    giaiThich(theMau('das Brötchen'))->assertOk();
+
+    batAi(['paid_tier' => false]);
+    expect(trangThaiAiCuaToi()['state'])->toBe('need_consent');
 });

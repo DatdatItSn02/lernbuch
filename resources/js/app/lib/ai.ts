@@ -7,8 +7,11 @@ export type TrangThaiAi =
     | { state: 'hidden' }
     | { state: 'need_birth_date'; min_age: number }
     | { state: 'underage'; min_age: number }
-    | { state: 'need_consent'; min_age: number; consent_version: string }
-    | { state: 'ready'; consent_version: string; limit: number; used: number; reset_at: number; pron?: TrangThaiPhatAm };
+    | { state: 'need_consent'; min_age: number; consent_version: string; tier?: BacAi }
+    | { state: 'ready'; consent_version: string; tier?: BacAi; limit: number; used: number; reset_at: number; pron?: TrangThaiPhatAm };
+
+/** Bậc của Gemini đang dùng (lời đồng ý khác nhau); thiếu thì coi là free. */
+export type BacAi = 'free' | 'paid';
 
 /** Chấm phát âm: cách chấm đang dùng (azure, browser: bản dự phòng, off), lượt mỗi ngày, số giây ghi âm tối đa. */
 export type TrangThaiPhatAm = { mode: 'azure' | 'browser' | 'off'; limit: number; used: number; reset_at: number; max_seconds: number };
@@ -16,9 +19,6 @@ export type TrangThaiPhatAm = { mode: 'azure' | 'browser' | 'off'; limit: number
 export type GiaiThichTu = { meaning: string; usage: string; examples: { de: string; vi: string }[]; common_mistakes: string[] };
 
 export type MetaAi = { cached: boolean; limit: number; used: number; remaining: number; reset_at: number };
-
-/** Phiên bản lời đồng ý app đang hiện; máy chủ từ chối phiên bản khác. */
-export const PHIEN_BAN_DONG_Y = '2026-11';
 
 /** Các trạng thái có tab Hỏi AI ở thẻ từ: còn bước để làm hoặc đã dùng được. */
 export function coTabAi(ai: TrangThaiAi | undefined): boolean {
@@ -36,7 +36,8 @@ export function ngayCoThat(nam: number, thang: number, ngay: number): boolean {
 
 export const khaiNgaySinh = (ngay: string) => api.sua<{ data: Toi }>('/toi/ngay-sinh', { birth_date: ngay });
 
-export const guiDongY = (granted: boolean) => api.sua<{ data: Toi }>('/toi/dong-y-ai', { granted, version: PHIEN_BAN_DONG_Y });
+/** Gửi đồng ý hay rút đồng ý với đúng phiên bản máy chủ đưa (consent_version, gồm cả bậc); máy chủ từ chối phiên bản khác. */
+export const guiDongY = (granted: boolean, version: string) => api.sua<{ data: Toi }>('/toi/dong-y-ai', { granted, version });
 
 export const giaiThichTu = (cardId: number) => api.gui<{ data: GiaiThichTu; meta: MetaAi }>('/ai/giai-thich-tu', { card_id: cardId });
 

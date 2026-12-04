@@ -276,6 +276,18 @@ describe('Cài đặt: mục AI', () => {
         expect(goi.find((g) => g.url === '/api/v1/toi/dong-y-ai')?.body).toEqual({ granted: false, version: '2026-11' });
     });
 
+    it('G5 việc lẻ 0: rút đồng ý gửi đúng phiên bản máy chủ đưa (gồm bậc)', async () => {
+        const goi = giaApi({
+            'GET /api/v1/toi': () => ({ json: { data: toiMau({ ai: { state: 'ready', consent_version: '2026-12-paid', tier: 'paid', limit: 50, used: 0, reset_at: 1764262800 } }) } }),
+            'PUT /api/v1/toi/dong-y-ai': () => ({ json: { data: toiMau({ ai: { state: 'need_consent', min_age: 18, consent_version: '2026-12-paid', tier: 'paid' } }) } }),
+        });
+        renderAppCoTaiKhoan('/cai-dat');
+        fireEvent.click(await screen.findByRole('button', { name: 'Rút đồng ý' }));
+
+        expect(await screen.findByText(/Bạn chưa đồng ý dùng AI/)).toBeTruthy();
+        expect(goi.find((g) => g.url === '/api/v1/toi/dong-y-ai')?.body).toEqual({ granted: false, version: '2026-12-paid' });
+    });
+
     it('chưa khai ngày sinh hay chưa đủ tuổi: một câu giải thích, không có nút', async () => {
         giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau({ ai: { state: 'need_birth_date', min_age: 18 } }) } }) });
         renderAppCoTaiKhoan('/cai-dat');

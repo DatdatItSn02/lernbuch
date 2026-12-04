@@ -111,4 +111,24 @@ describe('Cổng AI', () => {
         expect((await screen.findByRole('alert')).textContent).toBe('Ngày sinh không được ở tương lai.');
         expect((screen.getByRole('button', { name: 'Tiếp tục' }) as HTMLButtonElement).disabled).toBe(false);
     });
+
+    it('G5 việc lẻ 0: bậc trả tiền hiện câu của bậc trả tiền và gửi đúng phiên bản máy chủ đưa; thiếu tier là bậc miễn phí', async () => {
+        const goi = await moTabAi(
+            { state: 'need_consent', min_age: 18, consent_version: '2026-12-paid', tier: 'paid' },
+            { 'PUT /api/v1/toi/dong-y-ai': () => ({ json: { data: toiMau({ ai: { ...SAN_SANG, consent_version: '2026-12-paid', tier: 'paid' } }) } }) },
+        );
+        expect(screen.getByText(/bậc trả tiền của Google/)).toBeTruthy();
+        expect(screen.queryByText(/bậc miễn phí của Google/)).toBeNull();
+        expect(screen.getByText(/link video và lời thoại/)).toBeTruthy();
+
+        fireEvent.click(screen.getByRole('button', { name: 'Tôi đồng ý' }));
+        expect(await screen.findByRole('button', { name: 'Giải thích từ này' })).toBeTruthy();
+        expect(goi.find((g) => g.url === '/api/v1/toi/dong-y-ai')?.body).toEqual({ granted: true, version: '2026-12-paid' });
+    });
+
+    it('G5 việc lẻ 0: need_consent không có tier thì hiện câu bậc miễn phí', async () => {
+        await moTabAi(CAN_DONG_Y);
+        expect(await screen.findByText(/bậc miễn phí của Google/)).toBeTruthy();
+        expect(screen.queryByText(/bậc trả tiền của Google/)).toBeNull();
+    });
 });

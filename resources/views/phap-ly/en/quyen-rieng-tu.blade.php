@@ -23,7 +23,7 @@
         <h2 class="pt-4 text-title font-bold">Where it is stored, who helps process it</h2>
         <ul class="list-disc space-y-1 pl-6">
             <li>alwaysdata servers in France.</li>
-            <li>Google Gemini: what you send when using the AI, and lesson content for machine translation. On the free tier Google may use submitted content to improve its services; this is why the AI only opens after you agree.</li>
+            <li>Google Gemini: what you put in when using the AI, and lesson content for machine translation. The consent text in the AI section states whether Lernbuch uses Google's free or paid tier; on the free tier Google may use submitted content to improve its services. The AI only opens after you agree.</li>
             <li>Microsoft Azure: recordings when pronunciation is scored.</li>
             <li>YouTube (Google): when you load a video in a listening exercise, your browser connects directly to YouTube to play it and YouTube receives your IP address. We do not send YouTube your account details.</li>
             <li>Google, when you sign in with Google: we only receive your name and email.</li>

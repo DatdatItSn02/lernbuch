@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\KhachXemThu;
 use App\Models\User;
+use App\Support\Ai\DongYAi;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
@@ -146,7 +147,7 @@ it('bật: tài khoản khách chung không bao giờ dùng AI, không khai ngà
 
     $this->getJson('/api/v1/toi')->assertOk()->assertJsonPath('data.ai.state', 'hidden');
     $this->putJson('/api/v1/toi/ngay-sinh', ['birth_date' => '1990-01-01'])->assertForbidden()->assertJsonPath('code', 'ai_chua_mo');
-    $this->putJson('/api/v1/toi/dong-y-ai', ['granted' => true, 'version' => '2026-11'])->assertForbidden();
+    $this->putJson('/api/v1/toi/dong-y-ai', ['granted' => true, 'version' => DongYAi::phienBan()])->assertForbidden();
     $this->postJson('/api/v1/ai/dich', ['text' => 'Xin chào', 'target' => 'de'])->assertForbidden()->assertJsonPath('code', 'ai_chua_mo');
 
     expect(KhachXemThu::khach()->birth_date)->toBeNull()

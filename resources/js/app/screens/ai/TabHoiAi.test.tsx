@@ -77,6 +77,20 @@ describe('Tab Hỏi AI', () => {
         expect(within(loi).queryByRole('button')).toBeNull();
     });
 
+    it('G5 việc lẻ 0: hết ngân sách tháng: chữ của máy chủ, không có giờ có lượt mới, không có nút Thử lại', async () => {
+        await moTab({
+            'POST /api/v1/ai/giai-thich-tu': () => ({
+                status: 503,
+                json: { code: 'ai_het_ngan_sach', message: 'AI tạm nghỉ vì đã dùng hết ngân sách của tháng này. Phần học vẫn dùng bình thường.', reset_at: 1764262800 },
+            }),
+        });
+        bamGiaiThich();
+
+        const loi = await screen.findByRole('alert');
+        expect(loi.textContent).toBe('AI tạm nghỉ vì đã dùng hết ngân sách của tháng này. Phần học vẫn dùng bình thường.');
+        expect(within(loi).queryByRole('button')).toBeNull();
+    });
+
     it('quá tải hay lỗi tạm thời: chữ của máy chủ và nút Thử lại gọi lại', async () => {
         let lan = 0;
         const goi = await moTab({

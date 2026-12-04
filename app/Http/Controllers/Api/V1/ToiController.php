@@ -127,7 +127,7 @@ class ToiController extends Controller
         }
         $hopLe = $request->validate([
             'granted' => ['required', 'boolean'],
-            'version' => ['required', 'string', Rule::in([DongYAi::PHIEN_BAN])],
+            'version' => ['required', 'string', Rule::in([DongYAi::phienBan()])],
         ]);
 
         DongYAi::ghi($user, (bool) $hopLe['granted']);

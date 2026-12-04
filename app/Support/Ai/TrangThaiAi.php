@@ -56,7 +56,7 @@ final class TrangThaiAi
             throw new TuChoiAi('ai_chua_du_tuoi', 403);
         }
 
-        if (! DongYAi::dangDongY($user)) {
+        if (! DongYAi::dangDongY($user, $cd)) {
             throw new TuChoiAi('ai_can_dong_y', 403);
         }
     }
@@ -80,14 +80,16 @@ final class TrangThaiAi
             return ['state' => 'underage', 'min_age' => $tuoi];
         }
 
-        if (! DongYAi::dangDongY($user)) {
-            return ['state' => 'need_consent', 'min_age' => $tuoi, 'consent_version' => DongYAi::PHIEN_BAN];
+        $bac = $cd['paid_tier'] ? 'paid' : 'free';
+
+        if (! DongYAi::dangDongY($user, $cd)) {
+            return ['state' => 'need_consent', 'min_age' => $tuoi, 'consent_version' => DongYAi::phienBan($cd), 'tier' => $bac];
         }
 
         $tt = HanMucAi::trangThai($user, $cd);
 
         return [
-            'state' => 'ready', 'consent_version' => DongYAi::PHIEN_BAN, 'limit' => $tt['limit'], 'used' => $tt['used'], 'reset_at' => $tt['reset_at'],
+            'state' => 'ready', 'consent_version' => DongYAi::phienBan($cd), 'tier' => $bac, 'limit' => $tt['limit'], 'used' => $tt['used'], 'reset_at' => $tt['reset_at'],
             'pron' => ChamPhatAm::choToi($user),
         ];
     }

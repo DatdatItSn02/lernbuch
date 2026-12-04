@@ -2,6 +2,7 @@
 
 use App\Models\User;
 use App\Support\Ai\BoNoi\LoiBoNoi;
+use App\Support\Ai\DongYAi;
 use Illuminate\Support\Facades\DB;
 
 // Mục tự kiểm 11 (trò chuyện riêng tư) và phần xoá cuộc trò chuyện của mục 8.
@@ -161,7 +162,7 @@ it('xoá cuộc: hết dòng ở hai bảng, đoạn trích các lượt đó th
 it('người đã rút đồng ý vẫn đọc, xoá được cuộc của mình; mở cuộc mới, gửi tin thì bị chặn', function () {
     $ma = cuocTroChuyen($this->user);
     themTin($ma, 2);
-    $this->putJson('/api/v1/toi/dong-y-ai', ['granted' => false, 'version' => '2026-11'])->assertOk();
+    $this->putJson('/api/v1/toi/dong-y-ai', ['granted' => false, 'version' => DongYAi::phienBan()])->assertOk();
 
     $this->getJson('/api/v1/ai/tro-chuyen')->assertOk()->assertJsonCount(1, 'data');
     $this->getJson("/api/v1/ai/tro-chuyen/{$ma}")->assertOk()->assertJsonCount(2, 'data.messages');

@@ -270,7 +270,7 @@ function MucAi() {
         setLoi(null);
         setDangGui(true);
         try {
-            const { data } = await guiDongY(false);
+            const { data } = await guiDongY(false, 'consent_version' in ai ? ai.consent_version : '');
             nhanToi(data);
         } catch (e) {
             setLoi(chuLoi(e));

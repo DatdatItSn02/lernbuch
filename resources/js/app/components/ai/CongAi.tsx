@@ -41,7 +41,7 @@ export function CongAi({ children }: { children: ReactNode }) {
             ) : ai.state === 'need_birth_date' ? (
                 <BuocNgaySinh tuoi={ai.min_age} />
             ) : ai.state === 'need_consent' ? (
-                <BuocDongY />
+                <BuocDongY phienBan={ai.consent_version} traTien={ai.tier === 'paid'} />
             ) : (
                 <p data-dau-buoc tabIndex={-1} className="outline-none">
                     {t('ai.chuaDuTuoi', { tuoi: ai.min_age })}
@@ -116,17 +116,17 @@ function BuocNgaySinh({ tuoi }: { tuoi: number }) {
     );
 }
 
-function BuocDongY() {
+function BuocDongY({ phienBan, traTien }: { phienBan: string; traTien: boolean }) {
     const { nhanToi } = useTaiKhoan();
     const [loi, setLoi] = useState<string | null>(null);
     const [dangGui, setDangGui] = useState(false);
-    const y = [t('ai.dongY.y1'), t('ai.dongY.y2'), t('ai.dongY.y3'), t('ai.dongY.y4'), t('ai.dongY.y5'), t('ai.dongY.y6')];
+    const y = [t('ai.dongY.y1'), traTien ? t('ai.dongY.y2Paid') : t('ai.dongY.y2Free'), t('ai.dongY.y3'), t('ai.dongY.y4'), t('ai.dongY.y5'), t('ai.dongY.y6')];
 
     const dongY = async () => {
         setLoi(null);
         setDangGui(true);
         try {
-            const { data } = await guiDongY(true);
+            const { data } = await guiDongY(true, phienBan);
             nhanToi(data);
         } catch (err) {
             setLoi(chuLoi(err));

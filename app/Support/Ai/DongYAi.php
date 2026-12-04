@@ -8,20 +8,30 @@ use Illuminate\Support\Facades\DB;
 /**
  * Đồng ý gửi nội dung cho nhà cung cấp AI (bảng consents, kind ai_processing). Đồng ý hay rút đều thêm dòng mới, không sửa
  * dòng cũ. Đang đồng ý khi dòng mới nhất có granted = 1 và đúng phiên bản lời đồng ý hiện tại.
- * Đổi nhà cung cấp hoặc chuyển sang bậc trả tiền thì sửa lời đồng ý trong app và tăng PHIEN_BAN: mọi người phải đồng ý lại.
+ * Phiên bản gồm cả bậc của Gemini (phienBan(): "2026-12-free" hay "2026-12-paid"): bật hay tắt bậc trả tiền ở Cài đặt AI
+ * thì mọi người phải đồng ý lại với lời đồng ý của bậc đó. Đổi nhà cung cấp hoặc đổi lời đồng ý trong app thì tăng PHIEN_BAN.
  */
 final class DongYAi
 {
     public const LOAI = 'ai_processing';
 
-    public const PHIEN_BAN = '2026-11';
+    public const PHIEN_BAN = '2026-12';
 
-    public static function dangDongY(User $user): bool
+    /** Phiên bản lời đồng ý đang dùng, theo bậc của Gemini. @param array<string, mixed>|null $cd kết quả của CaiDatAi::tatCa(); null thì tự đọc */
+    public static function phienBan(?array $cd = null): string
+    {
+        $cd ??= CaiDatAi::tatCa();
+
+        return self::PHIEN_BAN.'-'.(($cd['paid_tier'] ?? false) === true ? 'paid' : 'free');
+    }
+
+    /** @param array<string, mixed>|null $cd */
+    public static function dangDongY(User $user, ?array $cd = null): bool
     {
         $dong = DB::table('consents')->where('user_id', $user->id)->where('kind', self::LOAI)
             ->orderByDesc('created_at')->orderByDesc('id')->first();
 
-        return $dong !== null && (int) $dong->granted === 1 && $dong->document_version === self::PHIEN_BAN;
+        return $dong !== null && (int) $dong->granted === 1 && $dong->document_version === self::phienBan($cd);
     }
 
     public static function ghi(User $user, bool $dongY): void
@@ -31,7 +41,7 @@ final class DongYAi
         DB::table('consents')->insert([
             'user_id' => $user->id,
             'kind' => self::LOAI,
-            'document_version' => self::PHIEN_BAN,
+            'document_version' => self::phienBan(),
             'granted' => $dongY ? 1 : 0,
             'source' => 'app',
             'ip' => $ip !== null ? (@inet_pton($ip) ?: null) : null,
