@@ -8,6 +8,7 @@ use App\Support\Ai\CaiDatAi;
 use App\Support\Ai\DanhSachThu;
 use App\Support\Ai\DongYAi;
 use App\Support\TaiKhoan\DongY;
+use App\Support\TaiKhoan\XoaTaiKhoan;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -36,9 +37,10 @@ class NguoiHocThuSeeder extends Seeder
      * 21: lọc theo tiến độ, dạng động từ, gợi ý tra từ của G3 tuần 6 (tests/e2e/tuan6.spec.ts; tiến độ mẫu ghi ở NoiDungThuSeeder::tienDoMau);
      * 22: mục tiêu ngày, Thành tích, nhắc học của G3 tuần 7 (tests/e2e/tuan7.spec.ts);
      * 23: tải dữ liệu, xoá tài khoản; 24: chưa đồng ý điều khoản phiên bản hiện tại (G3 tuần 8, tests/e2e/tuan8.spec.ts);
-     * 25: học khi mất mạng, Sổ lỗi (G3 tuần 9, tests/e2e/tuan9.spec.ts; vài thẻ đã học ghi ở NoiDungThuSeeder::tienDoMau).
+     * 25: học khi mất mạng, Sổ lỗi (G3 tuần 9, tests/e2e/tuan9.spec.ts; vài thẻ đã học ghi ở NoiDungThuSeeder::tienDoMau);
+     * 26: bộ thẻ tự tạo, thẻ tự viết (G5 tuần 1, tests/e2e/g5-tuan1.spec.ts).
      */
-    public const SO_TAI_KHOAN_HOC = 25;
+    public const SO_TAI_KHOAN_HOC = 26;
 
     /** Tài khoản xin xoá trong tests/e2e/tuan8.spec.ts; mỗi lần chạy seeder thì về bình thường (đang học, không yêu cầu dữ liệu nào). */
     public const TAI_KHOAN_XOA = [23];
@@ -56,6 +58,9 @@ class NguoiHocThuSeeder extends Seeder
 
     /** Tài khoản của tests/e2e/tuan9.spec.ts; mỗi lần chạy seeder thì xoá dữ liệu học, sổ tay, kết quả bài tập, bài đã đọc. */
     public const TAI_KHOAN_TUAN_9 = [25];
+
+    /** Tài khoản của tests/e2e/g5-tuan1.spec.ts; mỗi lần chạy seeder thì xoá bộ thẻ, thẻ tự viết và dữ liệu học. */
+    public const TAI_KHOAN_G5_TUAN_1 = [26];
 
     /** Tài khoản dùng giao diện tiếng Anh; mỗi lần chạy seeder thì đặt lại ui_locale = en. */
     public const TAI_KHOAN_TIENG_ANH = [19];
@@ -115,6 +120,13 @@ class NguoiHocThuSeeder extends Seeder
 
                 if (in_array($i, self::TAI_KHOAN_TUAN_9, true)) {
                     foreach (['user_settings', 'card_progress', 'user_card_notes', 'review_logs', 'study_sessions', 'user_daily_stats', 'exercise_runs', 'user_exercise_stats', 'user_lesson_progress'] as $bang) {
+                        DB::table($bang)->where('user_id', $user->id)->delete();
+                    }
+                }
+
+                if (in_array($i, self::TAI_KHOAN_G5_TUAN_1, true)) {
+                    XoaTaiKhoan::xoaBoVaTheRieng((int) $user->id);
+                    foreach (['card_progress', 'review_logs', 'study_sessions', 'user_daily_stats'] as $bang) {
                         DB::table($bang)->where('user_id', $user->id)->delete();
                     }
                 }

@@ -26,10 +26,10 @@ it('tạo tài khoản chung, tài khoản học riêng cho mỗi cỡ màn hìn
         }
     }
 
-    // Một tài khoản chung, 25 tài khoản học cho mỗi cỡ màn hình, một nhân viên (chỉ nhân viên này là nhân viên)
-    expect(count($emails))->toBe(52)
-        ->and(User::query()->count())->toBe(52)
-        ->and(User::query()->whereIn('email', $emails)->whereNotNull('email_verified_at')->count())->toBe(52)
+    // Một tài khoản chung, 26 tài khoản học cho mỗi cỡ màn hình, một nhân viên (chỉ nhân viên này là nhân viên)
+    expect(count($emails))->toBe(54)
+        ->and(User::query()->count())->toBe(54)
+        ->and(User::query()->whereIn('email', $emails)->whereNotNull('email_verified_at')->count())->toBe(54)
         ->and(User::query()->where('is_staff', true)->pluck('email')->all())->toBe([NguoiHocThuSeeder::EMAIL_QUAN_TRI])
         ->and(User::query()->where('email', NguoiHocThuSeeder::EMAIL_QUAN_TRI)->firstOrFail()->hasRole('super_admin'))->toBeTrue()
         ->and(NguoiHocThuSeeder::emailHoc('dien-thoai', 3))->toBe('hoc-dien-thoai-3@lernbuch.test');
@@ -234,4 +234,28 @@ it('G3 tuần 9: tài khoản 25 đã đồng ý, có hai thẻ đã học đế
         expect(DB::table($bang)->where('user_id', $u->id)->exists())->toBeFalse();
     }
     expect(DB::table('card_progress')->where('user_id', $u->id)->pluck('box')->unique()->all())->toBe([1]);
+});
+
+it('G5 tuần 1: chạy lại thì tài khoản 26 hết bộ thẻ, thẻ tự viết và dữ liệu học; tài khoản khác giữ bộ của mình', function () {
+    $this->seed();
+    $this->seed(NguoiHocThuSeeder::class);
+    $this->seed(NoiDungThuSeeder::class);
+    $u = User::query()->where('email', NguoiHocThuSeeder::emailHoc('may-tinh', 26))->firstOrFail();
+    $khac = User::query()->where('email', NguoiHocThuSeeder::emailHoc('may-tinh', 25))->firstOrFail();
+
+    $this->actingAs($u);
+    $bo = taoBo($this, 'Bộ thử');
+    $the = (int) $this->postJson("/api/v1/bo-cua-toi/{$bo}/the-rieng", ['front' => 'Brezel', 'article' => 'die', 'meaning' => 'bánh xoắn', 'example' => 'Die Brezel ist gut.'])->json('data.id');
+    DB::table('card_progress')->insert(['user_id' => $u->id, 'card_id' => $the, 'box' => 1, 'due_at' => time()]);
+    $this->actingAs($khac);
+    $boKhac = taoBo($this, 'Bộ người khác');
+
+    $this->seed(NguoiHocThuSeeder::class);
+
+    expect(DB::table('decks')->where('owner_type', 'user')->where('owner_id', $u->id)->exists())->toBeFalse()
+        ->and(DB::table('cards')->where('owner_user_id', $u->id)->exists())->toBeFalse()
+        ->and(DB::table('card_translations')->where('card_id', $the)->exists())->toBeFalse()
+        ->and(DB::table('card_examples')->where('card_id', $the)->exists())->toBeFalse()
+        ->and(DB::table('card_progress')->where('user_id', $u->id)->exists())->toBeFalse()
+        ->and(DB::table('decks')->where('id', $boKhac)->exists())->toBeTrue();
 });

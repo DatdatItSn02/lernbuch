@@ -159,16 +159,7 @@ final class XoaTaiKhoan
                 ->whereIn('conversation_id', DB::table('ai_conversations')->where('user_id', $id)->select('id'))->delete();
         }
 
-        $decks = DB::table('decks')->where('owner_type', 'user')->where('owner_id', $id)->pluck('id');
-        $dem['deck_cards'] = DB::table('deck_cards')->whereIn('deck_id', $decks)->delete();
-        $dem['decks'] = DB::table('decks')->whereIn('id', $decks)->delete();
-
-        // Thẻ tự viết (G5 tuần 1) và nghĩa, câu ví dụ của chúng
-        $theRieng = DB::table('cards')->where('owner_user_id', $id)->pluck('id');
-        DB::table('card_translations')->whereIn('card_id', $theRieng)->delete();
-        DB::table('card_examples')->whereIn('card_id', $theRieng)->delete();
-        DB::table('deck_cards')->whereIn('card_id', $theRieng)->delete();
-        $dem['cards'] = DB::table('cards')->whereIn('id', $theRieng)->delete();
+        $dem = [...$dem, ...self::xoaBoVaTheRieng((int) $id)];
 
         foreach (self::BANG_XOA as $bang) {
             if (Schema::hasTable($bang)) {
@@ -232,5 +223,26 @@ final class XoaTaiKhoan
             'user_agent' => Str::limit((string) request()->userAgent(), 255, ''),
             'created_at' => now()->getTimestamp(),
         ]);
+    }
+
+    /**
+     * Xoá hẳn bộ thẻ tự tạo, thẻ tự viết (G5 tuần 1) cùng nghĩa, câu ví dụ của chúng. Dùng khi xoá tài khoản và khi
+     * NguoiHocThuSeeder đặt lại tài khoản thử. Trả về số dòng đã xoá theo bảng.
+     *
+     * @return array{deck_cards: int, decks: int, cards: int}
+     */
+    public static function xoaBoVaTheRieng(int $id): array
+    {
+        $decks = DB::table('decks')->where('owner_type', 'user')->where('owner_id', $id)->pluck('id');
+        $dem = ['deck_cards' => DB::table('deck_cards')->whereIn('deck_id', $decks)->delete()];
+        $dem['decks'] = DB::table('decks')->whereIn('id', $decks)->delete();
+
+        $theRieng = DB::table('cards')->where('owner_user_id', $id)->pluck('id');
+        DB::table('card_translations')->whereIn('card_id', $theRieng)->delete();
+        DB::table('card_examples')->whereIn('card_id', $theRieng)->delete();
+        DB::table('deck_cards')->whereIn('card_id', $theRieng)->delete();
+        $dem['cards'] = DB::table('cards')->whereIn('id', $theRieng)->delete();
+
+        return $dem;
     }
 }
