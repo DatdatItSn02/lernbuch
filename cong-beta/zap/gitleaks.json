@@ -1,0 +1,20 @@
+{
+  "so_phat_hien": 3,
+  "phat_hien": [
+    {
+      "luat": "generic-api-key",
+      "file": "resources/sw/sw.js",
+      "commit": "37c755273d"
+    },
+    {
+      "luat": "generic-api-key",
+      "file": "resources/js/app/lib/offline.ts",
+      "commit": "37c755273d"
+    },
+    {
+      "luat": "generic-api-key",
+      "file": "resources/js/app/state/store.tsx",
+      "commit": "a12fcde011"
+    }
+  ]
+}

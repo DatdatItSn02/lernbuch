@@ -1,0 +1,338 @@
+{
+  "ten": "chu-dong",
+  "dat": false,
+  "high": [],
+  "medium_chua_ly_do": [
+    {
+      "ma": "40040",
+      "ref": "40040-2",
+      "ten": "CORS Misconfiguration",
+      "muc": "Medium",
+      "so_cho": 5,
+      "duong": [
+        "/api/v1/hoc/phien",
+        "/api/v1/toi/cai-dat"
+      ],
+      "ly_do": null
+    },
+    {
+      "ma": "10055",
+      "ref": "10055-13",
+      "ten": "CSP: Failure to Define Directive with No Fallback",
+      "muc": "Medium",
+      "so_cho": 1,
+      "duong": [
+        "/admin"
+      ],
+      "ly_do": null
+    },
+    {
+      "ma": "10055",
+      "ref": "10055-4",
+      "ten": "CSP: Wildcard Directive",
+      "muc": "Medium",
+      "so_cho": 1,
+      "duong": [
+        "/admin"
+      ],
+      "ly_do": null
+    },
+    {
+      "ma": "10055",
+      "ref": "10055-5",
+      "ten": "CSP: script-src unsafe-inline",
+      "muc": "Medium",
+      "so_cho": 1,
+      "duong": [
+        "/admin"
+      ],
+      "ly_do": null
+    },
+    {
+      "ma": "10098",
+      "ref": "10098",
+      "ten": "Cross-Domain Misconfiguration",
+      "muc": "Medium",
+      "so_cho": 4,
+      "duong": [
+        "/api/v1/bo-the",
+        "/api/v1/chu-de",
+        "/api/v1/hom-nay"
+      ],
+      "ly_do": null
+    },
+    {
+      "ma": "90028",
+      "ref": "90028-1",
+      "ten": "Insecure HTTP Method - DELETE",
+      "muc": "Medium",
+      "so_cho": 1,
+      "duong": [
+        "/api/v1/tra-tu/lich-su"
+      ],
+      "ly_do": null
+    }
+  ],
+  "medium_co_ly_do": [
+    {
+      "ma": "10055",
+      "ref": "10055-6",
+      "ten": "CSP: style-src unsafe-inline",
+      "muc": "Medium",
+      "so_cho": 5,
+      "duong": [
+        "/",
+        "/app",
+        "/sitemap.xml"
+      ],
+      "ly_do": "CSP style-src 'unsafe-inline': Tailwind và React đặt style trực tiếp trên phần tử (style={...}); script vẫn chỉ chạy theo nonce"
+    }
+  ],
+  "low": [
+    {
+      "ma": "10035",
+      "ref": "10035-1",
+      "ten": "Strict-Transport-Security Header Not Set",
+      "muc": "Low",
+      "so_cho": 1,
+      "duong": [
+        "/ui/v1/icons/mail/images/favicon_gmail_2026_v2.ico"
+      ],
+      "ly_do": null
+    },
+    {
+      "ma": "10044",
+      "ref": "10044-1",
+      "ten": "Big Redirect Detected (Potential Sensitive Information Leak)",
+      "muc": "Low",
+      "so_cho": 2,
+      "duong": [
+        "/admin",
+        "/ngon-ngu"
+      ],
+      "ly_do": null
+    },
+    {
+      "ma": "10010",
+      "ref": "10010",
+      "ten": "Cookie No HttpOnly Flag",
+      "muc": "Low",
+      "so_cho": 5,
+      "duong": [
+        "/",
+        "/app"
+      ],
+      "ly_do": null
+    },
+    {
+      "ma": "90027",
+      "ref": "90027",
+      "ten": "Cookie Slack Detector",
+      "muc": "Low",
+      "so_cho": 4,
+      "duong": [
+        "/",
+        "/api/v1/toi/cai-dat"
+      ],
+      "ly_do": null
+    },
+    {
+      "ma": "90004",
+      "ref": "90004-2",
+      "ten": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
+      "muc": "Low",
+      "so_cho": 4,
+      "duong": [
+        "/",
+        "/app",
+        "/dieu-khoan"
+      ],
+      "ly_do": null
+    },
+    {
+      "ma": "90004",
+      "ref": "90004-1",
+      "ten": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+      "muc": "Low",
+      "so_cho": 5,
+      "duong": [
+        "/",
+        "/app",
+        "/manifest.webmanifest"
+      ],
+      "ly_do": null
+    },
+    {
+      "ma": "10063",
+      "ref": "10063-1",
+      "ten": "Permissions Policy Header Not Set",
+      "muc": "Low",
+      "so_cho": 5,
+      "duong": [
+        "/build/assets/taiKhoan-JrVmCfay.js",
+        "/js/filament/actions/actions.js",
+        "/js/filament/notifications/notifications.js"
+      ],
+      "ly_do": null
+    },
+    {
+      "ma": "10037",
+      "ref": "10037",
+      "ten": "Server Leaks Information via \"X-Powered-By\" HTTP Response Header Field(s)",
+      "muc": "Low",
+      "so_cho": 5,
+      "duong": [
+        "/",
+        "/app",
+        "/dieu-khoan"
+      ],
+      "ly_do": null
+    },
+    {
+      "ma": "10096",
+      "ref": "10096",
+      "ten": "Timestamp Disclosure - Unix",
+      "muc": "Low",
+      "so_cho": 5,
+      "duong": [
+        "/js/filament/support/support.js"
+      ],
+      "ly_do": null
+    },
+    {
+      "ma": "10021",
+      "ref": "10021",
+      "ten": "X-Content-Type-Options Header Missing",
+      "muc": "Low",
+      "so_cho": 5,
+      "duong": [
+        "/build/assets/app-CGVd5jYZ.css",
+        "/fonts/filament/filament/inter/index.css",
+        "/icons/icon-192.png"
+      ],
+      "ly_do": null
+    }
+  ],
+  "info": [
+    {
+      "ma": "10050",
+      "ref": "10050-2",
+      "ten": "Retrieved from Cache",
+      "muc": "Informational",
+      "so_cho": 2,
+      "duong": [
+        "/ui/v1/icons/mail/images/favicon_gmail_2026_v2.ico"
+      ],
+      "ly_do": null
+    },
+    {
+      "ma": "10029",
+      "ref": "10029",
+      "ten": "Cookie Poisoning",
+      "muc": "Informational",
+      "so_cho": 1,
+      "duong": [
+        "/ngon-ngu"
+      ],
+      "ly_do": null
+    },
+    {
+      "ma": "90027",
+      "ref": "90027",
+      "ten": "Cookie Slack Detector",
+      "muc": "Informational",
+      "so_cho": 1,
+      "duong": [
+        "/api/v1/hoc/phien"
+      ],
+      "ly_do": null
+    },
+    {
+      "ma": "120000",
+      "ref": "120000-1",
+      "ten": "Information Disclosure - Information in Browser localStorage",
+      "muc": "Informational",
+      "so_cho": 4,
+      "duong": [
+        "/app/cai-dat",
+        "/app/hom-nay"
+      ],
+      "ly_do": null
+    },
+    {
+      "ma": "10027",
+      "ref": "10027",
+      "ten": "Information Disclosure - Suspicious Comments",
+      "muc": "Informational",
+      "so_cho": 2,
+      "duong": [
+        "/build/assets/main-C-EIVyWK.js"
+      ],
+      "ly_do": null
+    },
+    {
+      "ma": "10109",
+      "ref": "10109",
+      "ten": "Modern Web Application",
+      "muc": "Informational",
+      "so_cho": 5,
+      "duong": [
+        "/admin/login",
+        "/app"
+      ],
+      "ly_do": null
+    },
+    {
+      "ma": "10049",
+      "ref": "10049-1",
+      "ten": "Non-Storable Content",
+      "muc": "Informational",
+      "so_cho": 5,
+      "duong": [
+        "/",
+        "/app",
+        "/dieu-khoan"
+      ],
+      "ly_do": null
+    },
+    {
+      "ma": "10112",
+      "ref": "10112",
+      "ten": "Session Management Response Identified",
+      "muc": "Informational",
+      "so_cho": 8,
+      "duong": [
+        "/",
+        "/admin",
+        "/admin/login"
+      ],
+      "ly_do": null
+    },
+    {
+      "ma": "10049",
+      "ref": "10049-3",
+      "ten": "Storable and Cacheable Content",
+      "muc": "Informational",
+      "so_cho": 3,
+      "duong": [
+        "/build/assets/app-CGVd5jYZ.css",
+        "/manifest.webmanifest",
+        "/robots.txt"
+      ],
+      "ly_do": null
+    },
+    {
+      "ma": "10104",
+      "ref": "10104",
+      "ten": "User Agent Fuzzer",
+      "muc": "Informational",
+      "so_cho": 5,
+      "duong": [
+        "/",
+        "/api/v1/hoc/phien",
+        "/api/v1/toi/cai-dat"
+      ],
+      "ly_do": null
+    }
+  ]
+}
