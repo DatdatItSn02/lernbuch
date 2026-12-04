@@ -194,7 +194,7 @@ tổng: 3/3 đạt · chi phí 0,0712 USD · chờ trung vị 38,0 giây, lâu n
 
 ### Sau khi lên `main` (hỏi người dùng trước, như mọi lần)
 
-- [ ] `gh workflow run do-loi-thoai.yml --ref main` (chế độ `liet-ke`, không tốn lượt); đọc `latest-do-loi-thoai-do-loi-thoai.txt` trên `ci-results`.
+- [x] `gh workflow run do-loi-thoai.yml --ref main` (chế độ `liet-ke`, không tốn lượt); đọc `latest-do-loi-thoai-do-loi-thoai.txt` trên `ci-results`.
 - [ ] Có từ 3 bài trở lên: **hỏi người dùng** rồi mới chạy `-f che_do=do`; chép các khối số vào `docs/do-loi-thoai.md` (file mới: ngày, model, bảng số, ba dòng nhận xét về thời gian chờ, chi phí, độ đúng). Chưa đủ bài: báo người dùng cần đưa bài vào thư viện; việc đo để lại, không chặn việc khác.
 
 ## 3. Tự kiểm và file test
@@ -222,6 +222,8 @@ tổng: 3/3 đạt · chi phí 0,0712 USD · chờ trung vị 38,0 giây, lâu n
 
 (Opus ghi ở đây những chỗ làm khác file này và lý do.)
 
+- 05/12: đã lên `main` (`ec03948`). Lần `liet-ke` đầu: thư viện chưa có bài YouTube nào có lời thoại kèm mốc; chờ người dùng đưa bài rồi mới đo.
+- Lệnh đo: câu AI có mốc lùi hay sai dạng thì chỉ gửi phần chữ cho `LoiThoai::doc` (không thì mốc bị đọc thành hai từ).
 - Test trần tháng của dịch máy nằm ở `DichMayLenhTest` (chạy lệnh thật), không ở `DichMayTest` (chỉ hàm thuần).
 - `CaiDatAi::model()`, `gia()` nhận `array<string, mixed>` và tự kiểm giá trị, để mọi chỗ gọi (cả `DichMay`, `PromptAi` với kiểu mảng lỏng) dùng chung được.
 - Ca "sai một từ" ở mục 3 dòng 9 dùng lời thoại 11 từ (9,1%), không phải 9 từ.
