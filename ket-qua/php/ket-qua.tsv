@@ -526,6 +526,15 @@ dat	pest	-	tests/Feature/BaoLoiTest.php	bài ngữ pháp trả thêm id để ap
 dat	pest	-	tests/Feature/BaoMatTest.php	lỗi máy chủ chỉ hiện trang lỗi chung, không lộ nội dung lỗi hay đường dẫn
 dat	pest	-	tests/Feature/BaoMatTest.php	đúng email và mật khẩu thì đăng nhập được trang quản trị
 dat	pest	-	tests/Feature/BaoMatTest.php	nhập sai mật khẩu 5 lần thì bị chặn tạm thời, kể cả lần sau đúng mật khẩu
+hong	pest	-	tests/Feature/BoTheApiTest.php	tạo, sửa, xoá bộ; tên rỗng, tên quá 80 ký tự → 422; danh sách đúng số thẻ, đến hạn, chưa học, mới sửa trước; ?the= có has
+dat	pest	-	tests/Feature/BoTheApiTest.php	người A không đọc, không sửa, không xoá, không thêm bớt thẻ được ở bộ và thẻ tự viết của người B (404)
+dat	pest	-	tests/Feature/BoTheApiTest.php	số bộ theo gói: gói cho 1 bộ thì bộ thứ hai 422 bo_du_so, bộ đã có vẫn dùng được; không giới hạn thì tới 50; khách chỉ đọc danh sách rỗng
+hong	pest	-	tests/Feature/BoTheApiTest.php	thêm thẻ: thẻ nháp, thẻ riêng của người khác, mã không có bị bỏ qua; không nhân đôi; quá 500 → 422 không thêm thẻ nào; quá 100 mã một lần → 422; bỏ thẻ không có → 404; card_count khớp
+dat	pest	-	tests/Feature/BoTheApiTest.php	trang một bộ: thẻ theo thứ tự thêm, phân trang 20, tiến độ; thẻ hệ thống bị gỡ xuất bản tự biến khỏi bộ
+dat	pest	-	tests/Feature/BoThePhienTest.php	phiên của bộ: ôn và từ mới chỉ trong bộ, từ mới theo thứ tự thêm; chủ đề đang học không đổi; topic là bộ; con-lai đúng
+dat	pest	-	tests/Feature/BoThePhienTest.php	thẻ tạm ngưng không vào; Quiz có đáp án nhiễu cho thẻ tự viết; Đặt câu chỉ lấy thẻ có câu ví dụ
+dat	pest	-	tests/Feature/BoThePhienTest.php	bộ của người khác, bo-0, bo-999999, bo-012 → 404 hoặc 422; gói tải đủ thẻ theo thứ tự, collection deck
+dat	pest	-	tests/Feature/BoThePhienTest.php	phiên chung: thẻ tự viết đến hạn vào lượt ôn, nhưng từ mới không lấy từ bộ
 dat	pest	-	tests/Feature/CaiDatBoSungTest.php	mặc định: học mọi ngày, không giới hạn ôn, hai ô trợ năng tắt
 dat	pest	-	tests/Feature/CaiDatBoSungTest.php	lưu và đọc lại: ngày học xếp tăng, giới hạn, trợ năng; gửi khoá nào đổi khoá đó
 dat	pest	-	tests/Feature/CaiDatBoSungTest.php	dữ liệu sai thì 422 và không lưu with data set "dataset "ngày rỗng""
@@ -1138,6 +1147,11 @@ dat	pest	-	tests/Feature/TheMoRongTest.php	ba dạng chính: nối bằng card_i
 dat	pest	-	tests/Feature/TheMoRongTest.php	không có ba dạng: loại từ khác trùng tên, động từ nháp hay đã xoá, thiếu Perfekt; thiếu er hay Präteritum thì null
 dat	pest	-	tests/Feature/TheMoRongTest.php	sắc thái: Trang trọng, Thân mật (không kể hoa thường, khoảng trắng) ra mã; chữ lạ, extra hỏng hay là danh sách thì không có
 dat	pest	-	tests/Feature/TheMoRongTest.php	mức thuộc: chỉ thẻ đã học và không tạm ngưng; tiến độ của người khác không lộ sang
+hong	pest	-	tests/Feature/TheRiengTest.php	viết thẻ: đủ ba bảng, đúng card_key, giống, search_text; ký tự điều khiển bị bỏ; chủ thẻ tra từ thấy, người khác không
+dat	pest	-	tests/Feature/TheRiengTest.php	ô sai: mặt trước không có chữ cái, thiếu nghĩa, quá dài, mạo từ lạ, chỉ có ký tự điều khiển → 422; quá 1.000 thẻ → the_rieng_du_so
+dat	pest	-	tests/Feature/TheRiengTest.php	sửa thẻ: chỉ ô gửi đổi, search_text tính lại, nghĩa theo tiếng của người sửa, câu ví dụ thay được
+dat	pest	-	tests/Feature/TheRiengTest.php	bỏ khỏi bộ cuối thì thẻ bị xoá, còn ở bộ khác thì giữ; xoá bộ xoá thẻ chỉ nằm trong bộ đó; tiến độ và lịch sử học còn nguyên
+dat	pest	-	tests/Feature/TheRiengTest.php	thẻ tự viết: AI (3 đường), báo lỗi nội dung → 404; Viết câu không lấy; thẻ hệ thống không có own
 dat	pest	-	tests/Feature/TongQuanTest.php	bốn khối số liệu đúng với dữ liệu dựng sẵn; người mới sát nửa đêm giờ Việt Nam nằm đúng ngày
 dat	pest	-	tests/Feature/TongQuanTest.php	người chỉ có tickets.handle chỉ thấy khối Hỗ trợ, không thấy cảnh báo của người khác
 dat	pest	-	tests/Feature/TongQuanTest.php	cảnh báo 1: AI báo lỗi cấu hình thì có; lượt trả lời được kế tiếp thì hết
@@ -1229,11 +1243,13 @@ dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	xoá hẳn khi tới hạn: dữ li
 dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	người đã giữ tài khoản không bị xoá khi tới hạn
 dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	lỗi giữa chừng: lùi lại cả người đó, yêu cầu về pending, lần sau thử lại được
 dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	lịch có xoa-tai-khoan mỗi ngày
+dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	G5 tuần 1: xoá hẳn xoá thẻ tự viết cùng nghĩa, câu ví dụ của chúng; thẻ tự viết của người khác còn nguyên
 dat	pest	-	tests/Feature/XuatDuLieuTest.php	đủ khoá, đúng dạng, không lộ mật khẩu, mã 2FA, IP, endpoint push, user_id; ghi data_requests
 dat	pest	-	tests/Feature/XuatDuLieuTest.php	không lộ dữ liệu của người khác
 dat	pest	-	tests/Feature/XuatDuLieuTest.php	người chưa có dữ liệu gì vẫn ra JSON hợp lệ, các bảng là mảng rỗng
 dat	pest	-	tests/Feature/XuatDuLieuTest.php	đọc theo lô: nhiều hơn một lô vẫn đủ dòng, không trùng
 dat	pest	-	tests/Feature/XuatDuLieuTest.php	khách xem thử 403; lần thứ 4 trong một giờ 429
+hong	pest	-	tests/Feature/XuatDuLieuTest.php	G5 tuần 1: có own_cards (thẻ tự viết chưa xoá, kèm nghĩa và câu ví dụ) và bộ thẻ kèm mã thẻ
 dat	pest	-	tests/Feature/HieuNangAiTest.php	nhật ký AI 100.000 dòng: chặng 1 đến 5 p95 dưới 50 ms, trả từ cache p95 dưới 200 ms
 dat	pest	-	tests/Feature/HieuNangAiTest.php	10.000 lượt AI và 3.000 mục cache: database tăng dưới 30 MB
 dat	pest	-	tests/Feature/HieuNangHocTest.php	dữ liệu cỡ thật: tạo phiên p95 dưới 150 ms, các API học và nội dung p95 dưới 200 ms
