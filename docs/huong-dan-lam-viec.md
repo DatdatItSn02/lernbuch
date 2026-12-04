@@ -276,6 +276,18 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Tự tải, tải nhiều | `offline.ts` (`tuTai`, `taiNhieu`, `xoaHetTai`, `donMay`), công tắc `useTuTaiChuDe` ở `state/store.tsx` (`lernbuch.tu-tai-chu-de`, không đồng bộ tài khoản), `TaiVeMay slugs` ở cây chủ đề | |
 | Cài đặt | `HocNgoaiTuyen` ở `CaiDat.tsx` | Test: `Tuan9.test.tsx`, `tests/e2e/tuan9.spec.ts` (tài khoản 25) |
 
+**Có thêm từ tuần 1 của G5** (bộ thẻ tự tạo, thẻ tự viết)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Bộ thẻ máy chủ | `App\Support\Hoc\BoThe` (`slug`, `idTuSlug`, `lay`, `tao`, `sua`, `xoa`, `themThe`, `boThe`, `trongBo`, `danhSach`, `tenGon`), bảng `decks` (`owner_type` 'user'), `deck_cards` | Hạn mức `QuyenLoi::so($user, 'custom_decks')`; 500 thẻ một bộ, 100 mã một lần thêm |
+| Thẻ tự viết | `App\Support\Hoc\TheRieng` (`luat`, `tao`, `sua`, `xoaNeuMoCoi`, `ghepMaoTu`), `cards.owner_user_id` | `front` lưu kèm mạo từ ("die Brezel"); bỏ khỏi bộ cuối thì xoá thẻ; tối đa 1.000 thẻ |
+| API | `BoTheController`, 9 route `bo-cua-toi…`, `the-rieng/{id}` (`throttle:60,1,bo`) | Mã lỗi `bo_du_so`, `bo_day`, `the_rieng_du_so` |
+| Học bộ | slug `bo-<id>` qua `HocController::phamVi` → `PhienHoc::tao/conLai(..., $bo)`, `goiBo` (`collection` 'deck') | Phiên chung có thẻ tự viết đến hạn, không lấy từ mới từ bộ (cả `lapPhienTrenMay`) |
+| Loại thẻ tự viết khỏi | AI (3 chỗ), báo lỗi, `VietCau` (`whereNull('cards.owner_user_id')`) | `own: true` ở tóm tắt và trang thẻ |
+| Xoá, tải dữ liệu | `XoaTaiKhoan::xoaBoVaTheRieng` (cũng dùng ở seeder), `XuatDuLieu` (`own_cards`) | |
+| App | `lib/boThe.ts` (`slugBo`, `idBo`, `duongVe`, `apiBo`), `screens/BoThe.tsx` (`FormTaoBo`), `BoTheChiTiet.tsx`, `components/FormTheRieng.tsx`, `ThemVaoBo.tsx`, link ở Sổ tay | Test: `BoThe*.test.tsx`, `ThemVaoBo.test.tsx`, `tests/e2e/g5-tuan1.spec.ts` (tài khoản 26) |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**
@@ -294,6 +306,8 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - Larastan báo "luôn sai" khi kiểm `null` một biến PHPStan đã biết không `null`, và báo `?->` đi với `??` là thừa: viết `$x === null ? 0 : $x->y`.
 - Mảng JSON có khoá `"0"`, `"1"` PHP vẫn coi là danh sách (`array_is_list`): test "trả lời sai khuôn" dùng khoá chữ.
 - Ghi hàng loạt bằng `DB::table()->insert` không qua model nên không có nhật ký từng dòng: lệnh chạy lô tự ghi một dòng tổng (`noi_dung.dich_may`).
+
+- `throttle:N,M` không có tham số thứ ba thì mọi route throttle dùng **chung một bộ đếm** theo người dùng (hay IP): vài lần ghi bộ thẻ ăn mất 3 lần tải dữ liệu mỗi giờ. Luôn đặt tiền tố riêng: `throttle:3,60,xuat`.
 
 **Filament 5.12**
 
@@ -335,6 +349,8 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 
 **App học và test**
 
+- Slug `bo-<số>` (G5) đi mọi đường của slug chủ đề (`hoc/phien`, `con-lai`, `hoc/tai`, `/app/hoc?chu-de=`, kho gói tải): chỗ nào dựng link "về chủ đề" từ slug thì dùng `duongVe` (bộ về `/bo-the/<id>`), đừng ghép `/chu-de/${slug}`. `idBo` trả `null` khi số vượt `Number.MAX_SAFE_INTEGER`.
+- Trang dài thêm (một nút mới) làm phần tử nằm dưới thanh trên sticky lúc axe chạy, axe báo `target-size` giả: cuộn `window.scrollTo(0, 0)` trước axe.
 - Repo không có cấu hình Prettier: `npx prettier --write` không tuỳ chọn đổi cả file (nháy kép, độ rộng 80). Chỉ chạy cho file mới, kèm `--print-width 160 --single-quote --tab-width 4`; file đang có thì sửa tay theo cách trình bày sẵn có.
 
 - Màn tải bằng `lazy` (tab Hỏi AI, trang Hỏi AI): trong Vitest phải `await waitFor`/`findBy…` trước khi tìm nội dung.

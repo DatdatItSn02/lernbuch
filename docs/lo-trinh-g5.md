@@ -9,7 +9,7 @@ Ba điều kiện để làm trước G4: (1) kéo nền AI của G4 tuần 4 l�
 | Tuần | Việc | Tình trạng | File việc |
 | --- | --- | --- | --- |
 | việc lẻ 0 | Nền AI: chi phí từng lượt và từng tháng (`cost_micro_usd` đã có), trần chi phí tháng, model theo chức năng, quyền lợi cho từng chức năng G5, lời đồng ý AI bản mới (giọng nói, bài viết); workflow đo Gemini đọc 5 video YouTube tiếng Đức (lời thoại có mốc thời gian, độ đúng, thời gian chờ, chi phí) | chờ chốt | |
-| 1 | Bộ thẻ tự tạo và thẻ tự viết (`decks`, `deck_cards`, `cards.owner_user_id` đã có; quyền lợi `custom_decks`): tạo, sửa, xoá, học bằng 7 chế độ và FSRS, tải về máy, tải dữ liệu. Bộ đi đường của chủ đề bằng slug giả `bo-<id>` | **việc kế tiếp**, đã soạn 04/12 | `viec-g5-tuan-1.md` |
+| 1 | Bộ thẻ tự tạo và thẻ tự viết (`decks`, `deck_cards`, `cards.owner_user_id` đã có; quyền lợi `custom_decks`): tạo, sửa, xoá, học bằng 7 chế độ và FSRS, tải về máy, tải dữ liệu. Bộ đi đường của chủ đề bằng slug giả `bo-<id>` | xong trên `work/g5-tuan1` 04/12, chờ đưa lên `main` | `viec-g5-tuan-1.md` |
 | 2 | Trang công khai cho tìm kiếm: trang từ, trang bài ngữ pháp, sitemap, nhớ đệm trang; không lộ nội dung ngoài phần được chọn công khai | | |
 | 3 | Nghe 1: Đường dẫn của tôi, chép chính tả từ YouTube (trình phát nhúng, Gemini chuyển lời thoại theo câu, lưu theo mã video, lối tự dán lời thoại); CSP mở thêm đúng tên miền trình phát | | |
 | 4 | Nghe 2: AI rút từ và cụm từ lời thoại thành bộ thẻ riêng, nhãn "AI, chưa duyệt"; nguồn audio ngoài YouTube nếu gói Free chịu được | | |

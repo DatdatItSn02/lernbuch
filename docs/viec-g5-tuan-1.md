@@ -220,16 +220,16 @@ App (`i18n/vi.ts`, `en.ts`), nhóm `boThe` trừ hai dòng cuối:
 
 ### Đợt 2: app
 
-- [ ] `lib/boThe.ts`, chữ giao diện (1.9), `sw.js` dòng 23, `offline.ts`.
-- [ ] `BoThe.tsx`, `BoTheChiTiet.tsx`, `FormTheRieng.tsx`, route, link ở Sổ tay.
-- [ ] `ThemVaoBo.tsx` và phần thẻ `own` ở `TheTu.tsx`; `Hoc.tsx`, `hoc/chung.tsx`.
-- [ ] Test Vitest ở mục 3 (dòng 8 đến 12). Đủ ba lệnh kiểm, đẩy, đọc CI.
+- [x] `lib/boThe.ts`, chữ giao diện (1.9), `sw.js` dòng 23, `offline.ts`.
+- [x] `BoThe.tsx`, `BoTheChiTiet.tsx`, `FormTheRieng.tsx`, route, link ở Sổ tay.
+- [x] `ThemVaoBo.tsx` và phần thẻ `own` ở `TheTu.tsx`; `Hoc.tsx`, `hoc/chung.tsx`.
+- [x] Test Vitest ở mục 3 (dòng 8 đến 12). Đủ ba lệnh kiểm, đẩy, đọc CI.
 
 ### Đợt 3: kiểm
 
-- [ ] Seeder: tài khoản 26 (`TAI_KHOAN_G5_TUAN_1 = [26]`, `SO_TAI_KHOAN_HOC = 26`; mỗi lần chạy xoá bộ, thẻ tự viết và dữ liệu học của 26). `g5-tuan1.spec.ts` (mục 3 dòng 13).
+- [x] Seeder: tài khoản 26 (`TAI_KHOAN_G5_TUAN_1 = [26]`, `SO_TAI_KHOAN_HOC = 26`; mỗi lần chạy xoá bộ, thẻ tự viết và dữ liệu học của 26). `g5-tuan1.spec.ts` (mục 3 dòng 13).
 - [ ] Lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính trên hai trang mới và trang thẻ, hai cỡ màn hình; `nightly`. Không cần `dien-tap` (không migration, không lệnh dữ liệu).
-- [ ] `huong-dan-lam-viec.md` (bảng "Có thêm từ G5 tuần 1", bẫy slug `bo-<số>`), `lo-trinh-g5.md`, ghi chú mục 5.
+- [x] `huong-dan-lam-viec.md` (bảng "Có thêm từ G5 tuần 1", bẫy slug `bo-<số>`), `lo-trinh-g5.md`, ghi chú mục 5.
 
 ## 3. Tự kiểm tuần 1 và file test
 
@@ -259,3 +259,13 @@ App (`i18n/vi.ts`, `en.ts`), nhóm `boThe` trừ hai dòng cuối:
 ## 5. Ghi chú
 
 (Opus ghi ở đây những chỗ làm khác file này và lý do.)
+
+- Thẻ tự viết lưu `front` kèm mạo từ ("die Brezel", `TheRieng::ghepMaoTu`) như thẻ hệ thống; sửa mạo từ thì ghép lại.
+- Thêm khoá `boThe.daHocHet` (ô học của bộ khi đã học hết) ngoài danh sách ở 1.9.
+- Hàm trợ giúp test `taoBo`, `datGoiMo` để ở `tests/Pest.php` (nhiều file dùng chung).
+- `BoThe.tsx` chờ tài khoản tải xong (`trangThai`) rồi mới gọi API: khách không gọi `bo-cua-toi`.
+- Phiên chung lúc mất mạng (`lapPhienTrenMay`) vẫn ôn thẻ đến hạn của gói bộ, chỉ bỏ từ mới của bộ, đúng như máy chủ. `g.topic?.collection`: gói cũ trên máy không có `topic`.
+- `idBo` từ chối số quá `Number.MAX_SAFE_INTEGER` (mẫu slug cho tới 18 chữ số, JS không giữ đúng).
+- Sửa lỗi có sẵn: `throttle:N,M` không tiền tố dùng chung bộ đếm theo người dùng, nên ghi bộ thẻ ăn mất 3 lần tải dữ liệu/giờ. Mọi route throttle ở `api.php` có tiền tố riêng; test ở `XuatDuLieuTest`.
+- `XoaTaiKhoan::xoaBoVaTheRieng` tách ra để seeder đặt lại tài khoản 26 dùng chung.
+- e2e `ai.spec.ts`, `noi-dung.spec.ts`: cuộn lên đầu trước axe (trang thẻ dài thêm nút Thêm vào bộ, axe báo `target-size` giả dưới thanh trên).

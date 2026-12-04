@@ -80,8 +80,11 @@ test('tạo bộ, thêm "das Brot", viết thẻ; tải bộ rồi mất mạng 
     await page.getByRole('link', { name: 'das Brot', exact: true }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('das Brot');
     await page.getByRole('button', { name: 'Thêm vào bộ' }).click();
-    await page.getByRole('checkbox', { name: 'Bánh mì của tôi' }).check();
+    // Ô tích đổi sau khi máy chủ nhận (không đổi ngay lúc bấm): bấm rồi chờ
+    const o = page.getByRole('checkbox', { name: 'Bánh mì của tôi' });
+    await o.click();
     await expect(page.getByText('Đã thêm vào “Bánh mì của tôi”.')).toBeVisible();
+    await expect(o).toBeChecked();
 
     // Viết một thẻ trong bộ
     await page.goto(trangBo);
