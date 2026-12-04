@@ -182,6 +182,7 @@ dat	pest	-	tests/Feature/AiBoNoiTest.php	Gemini thật lỗi 500 hai lần: thâ
 dat	pest	-	tests/Feature/AiBoNoiTest.php	G5 việc lẻ 0: có link video thì phần video đứng trước phần chữ, có fps thì có videoMetadata; voiCho giữ link và fps
 dat	pest	-	tests/Feature/AiBoNoiTest.php	G5 việc lẻ 0: token âm thanh đọc từ promptTokensDetails (modality AUDIO); thiếu thì 0
 dat	pest	-	tests/Feature/AiBoNoiTest.php	G5 việc lẻ 0: OpenAI tương thích từ chối link video mà không gọi mạng; AI giả trả mẫu transcribe
+dat	pest	-	tests/Feature/AiBoNoiTest.php	G5 tuần 4: ketThucGiay thành videoMetadata.endOffset cùng fps; null thì không gửi; voiCho giữ giá trị
 dat	pest	-	tests/Feature/AiCacheTest.php	hỏi lại cùng thẻ: chỉ gọi AI một lần, lần hai lấy từ cache, không trừ lượt, đếm số lần dùng
 dat	pest	-	tests/Feature/AiCacheTest.php	người thứ hai cùng trình độ lấy từ cache; khác trình độ thì gọi lại
 dat	pest	-	tests/Feature/AiCacheTest.php	khoá cache: giống nhau khi chỉ khác khoảng trắng hay dạng Unicode; khác nhau khi khác hoa thường
@@ -510,6 +511,8 @@ dat	pest	-	tests/Feature/BaiNgheQuanTriTest.php	xuất bản thiếu nguồn, th
 dat	pest	-	tests/Feature/BaiNgheQuanTriTest.php	sửa: lời thoại điền sẵn; đổi lời thoại thay câu và xoá tiến độ; giữ lời thoại thì tiến độ còn; đổi file thì file cũ biến mất
 dat	pest	-	tests/Feature/BaiNgheQuanTriTest.php	xoá bài: xoá mềm, câu và tiến độ mất, file mất
 dat	pest	-	tests/Feature/BaiNgheQuanTriTest.php	quyền: vai trò không có quyền nội dung 403; bài riêng của người học không hiện trong danh sách
+dat	pest	-	tests/Feature/BaiNgheQuanTriTest.php	G5 tuần 4: nút Tải subtitle điền ô lời thoại và báo số câu; quản trị không bị tính lượt ngày
+dat	pest	-	tests/Feature/BaiNgheQuanTriTest.php	G5 tuần 4: Tải subtitle — link lạ và video không có phụ đề báo đỏ, ô không đổi; không có nguồn thì nút tắt; bài kiểu file không có nút
 dat	pest	-	tests/Feature/BaiTapPhienNganTest.php	danh sách: bộ có cỡ phiên, tên và nhóm theo tiếng; bộ chưa đặt cỡ phiên là null
 dat	pest	-	tests/Feature/BaiTapPhienNganTest.php	danh sách: bài gắn bộ có tên Đức và tên theo tiếng giao diện; tiếng Anh dùng title_en
 dat	pest	-	tests/Feature/BaiTapPhienNganTest.php	danh sách: bài chưa có tên tiếng Anh thì title_local là null (app hiện title), không để chuỗi rỗng
@@ -787,6 +790,12 @@ dat	pest	-	tests/Feature/DoLoiThoaiTest.php	tiLeTuSai: bảng ca with data set "
 dat	pest	-	tests/Feature/DoLoiThoaiTest.php	tiLeTuSai: bảng ca with data set "dataset "AI trống""
 dat	pest	-	tests/Feature/DoLoiThoaiTest.php	tiLeTuSai: bảng ca with data set "dataset "geht's là một từ""
 dat	pest	-	tests/Feature/DoLoiThoaiTest.php	ms: đọc MM:SS và H:MM:SS; sai dạng thì null
+dat	pest	-	tests/Feature/DoLoiThoaiTest.php	G5 tuần 4: --video có nguồn phụ đề thì đối chiếu với phụ đề và in dòng số của phụ đề; --den-giay vào yêu cầu; không in chữ
+dat	pest	-	tests/Feature/DoLoiThoaiTest.php	G5 tuần 4: video không có phụ đề thì in mã và đo không đối chiếu; liệt kê in "Nguồn phụ đề"
+dat	pest	-	tests/Feature/DoLoiThoaiTest.php	G5 tuần 4: --den-giay sai dạng thoát 2 with data set "('9')"
+dat	pest	-	tests/Feature/DoLoiThoaiTest.php	G5 tuần 4: --den-giay sai dạng thoát 2 with data set "('3601')"
+dat	pest	-	tests/Feature/DoLoiThoaiTest.php	G5 tuần 4: --den-giay sai dạng thoát 2 with data set "('mot')"
+dat	pest	-	tests/Feature/DoLoiThoaiTest.php	G5 tuần 4: --den-giay sai dạng thoát 2 with data set "('1.5')"
 dat	pest	-	tests/Feature/DoViecHocTest.php	D1, D7 đúng ranh giới; hai múi giờ; tuần chưa đủ ngày là null; người không được đếm bị loại
 dat	pest	-	tests/Feature/DoViecHocTest.php	D1 null khi chưa qua hết ngày hôm sau; có khi đã qua
 dat	pest	-	tests/Feature/DoViecHocTest.php	chỉ làm bài tập cũng là ngày học; dòng toàn số 0 thì không
@@ -910,9 +919,10 @@ dat	pest	-	tests/Feature/LoiThoaiTest.php	WebVTT: dòng WEBVTT, cài đặt sau 
 dat	pest	-	tests/Feature/LoiThoaiTest.php	YouTube mốc riêng dòng: gộp tới hết câu; mốc cuối của câu là mốc đầu câu sau
 dat	pest	-	tests/Feature/LoiThoaiTest.php	YouTube mốc và chữ cùng dòng: mỗi dòng một câu, có giờ
 dat	pest	-	tests/Feature/LoiThoaiTest.php	chữ thường: tách câu ở dấu hết câu trước chữ hoa và ở mỗi dòng; chữ viết tắt không tách; không có mốc
-dat	pest	-	tests/Feature/LoiThoaiTest.php	gộp mảnh: đủ 10 giây, hoặc đủ 160 ký tự thì ngắt dù chưa hết câu
+dat	pest	-	tests/Feature/LoiThoaiTest.php	G5 tuần 4: phụ đề cuốn chồng thời gian, câu hết giữa mảnh được tách thành câu trọn
+dat	pest	-	tests/Feature/LoiThoaiTest.php	G5 tuần 4: dạng mốc chữ giữ nguyên từng dòng, không tách lại; mốc có phần mười giây
 dat	pest	-	tests/Feature/LoiThoaiTest.php	câu dài hơn 400 ký tự bị cắt ở khoảng trắng, mốc chia theo số ký tự
-dat	pest	-	tests/Feature/LoiThoaiTest.php	giới hạn: trống, toàn khoảng trắng, quá 30.000 ký tự, quá 300 câu đều lỗi ở ô transcript
+dat	pest	-	tests/Feature/LoiThoaiTest.php	giới hạn: trống, toàn khoảng trắng, quá 30.000 ký tự, quá 600 câu đều lỗi ở ô transcript
 dat	pest	-	tests/Feature/LoiThoaiTest.php	mốc lùi, mốc sai dạng: không lỗi, chữ nối vào câu trước
 dat	pest	-	tests/Feature/LoiThoaiTest.php	ký tự điều khiển bị bỏ; xuat rồi doc lại ra cùng câu và cùng mốc (giây)
 dat	pest	-	tests/Feature/LuyenTapApiTest.php	danh sách ngữ pháp: bài theo thứ tự giáo trình, kèm chương và số câu bài tập; bài nháp không hiện
@@ -950,6 +960,8 @@ dat	pest	-	tests/Feature/NgheApiTest.php	khách xem thử: xem thư viện đư�
 dat	pest	-	tests/Feature/NgheApiTest.php	link lạ, lời thoại trống hay quá dài, tên 121 ký tự: 422 đúng ô, không tạo gì
 dat	pest	-	tests/Feature/NgheApiTest.php	sửa lời thoại xoá tiến độ của bài; sửa tên mà giữ nguyên lời thoại thì tiến độ còn
 dat	pest	-	tests/Feature/NgheApiTest.php	hạn mức: gói mở tạo được tới 50, bài thứ 51 báo nghe_du_so; gói free bài thứ 4 báo kèm limit 3; xoá một bài thì tạo lại được
+dat	pest	-	tests/Feature/NgheApiTest.php	G5 tuần 4: POST nghe/phu-de trả lời thoại đã tách câu; link lạ 422 ở url; meta.subtitles theo nguồn
+dat	pest	-	tests/Feature/NgheApiTest.php	G5 tuần 4: phụ đề — khách xem thử 403 và meta.subtitles sai; chưa đăng nhập 401; quá 10 lần một phút 429
 dat	pest	-	tests/Feature/NgheThuVienTest.php	thư viện: chỉ bài đã xuất bản, xếp theo cấp (chưa xếp cấp cuối) rồi thứ tự; nháp, ẩn, xoá không có
 dat	pest	-	tests/Feature/NgheThuVienTest.php	chi tiết bài file có audio_url, bài YouTube có video_id; câu có mốc
 dat	pest	-	tests/Feature/NgheThuVienTest.php	kết quả: ghi mới, ghi lại tăng attempts và đổi passed; passed và failed đúng theo từng người
@@ -1189,6 +1201,22 @@ dat	pest	-	tests/Feature/PhatAmWavTest.php	sai định dạng: 8 kHz, hai kênh,
 dat	pest	-	tests/Feature/PhatAmWavTest.php	15,4 giây qua; 15,6 giây là quá dài
 dat	pest	-	tests/Feature/PhatAmWavTest.php	chuỗi quá dài bị chặn trước khi giải mã
 dat	pest	-	tests/Feature/PhatAmWavTest.php	im lặng, tiếng rất nhỏ và bản ghi dưới 0,3 giây là im lặng
+dat	pest	-	tests/Feature/PhuDeSupadataTest.php	gửi đúng địa chỉ, đầu x-api-key, url dựng từ mã, lang, text=false, mode=native; 200 thành mảnh đúng mốc
+dat	pest	-	tests/Feature/PhuDeSupadataTest.php	phần tử hỏng bị bỏ; không còn phần tử nào thì none
+dat	pest	-	tests/Feature/PhuDeSupadataTest.php	mã trạng thái thành trạng thái with data set "dataset "206 không có phụ đề""
+dat	pest	-	tests/Feature/PhuDeSupadataTest.php	mã trạng thái thành trạng thái with data set "dataset "403 bị giới hạn""
+dat	pest	-	tests/Feature/PhuDeSupadataTest.php	mã trạng thái thành trạng thái with data set "dataset "404 không tồn tại""
+dat	pest	-	tests/Feature/PhuDeSupadataTest.php	mã trạng thái thành trạng thái with data set "dataset "401 khoá sai""
+dat	pest	-	tests/Feature/PhuDeSupadataTest.php	mã trạng thái thành trạng thái with data set "dataset "402 gói""
+dat	pest	-	tests/Feature/PhuDeSupadataTest.php	mã trạng thái thành trạng thái with data set "dataset "429 hết lượt""
+dat	pest	-	tests/Feature/PhuDeSupadataTest.php	mã trạng thái thành trạng thái with data set "dataset "202 việc chạy nền""
+dat	pest	-	tests/Feature/PhuDeSupadataTest.php	mã trạng thái thành trạng thái with data set "(400, 'error', 0)"
+dat	pest	-	tests/Feature/PhuDeSupadataTest.php	mã trạng thái thành trạng thái with data set "(500, 'error', 0)"
+dat	pest	-	tests/Feature/PhuDeSupadataTest.php	mã trạng thái thành trạng thái with data set "dataset "hết giờ chờ""
+dat	pest	-	tests/Feature/PhuDeSupadataTest.php	mã trạng thái thành trạng thái with data set "dataset "thân không phải JSON""
+dat	pest	-	tests/Feature/PhuDeSupadataTest.php	thân quá 2 MB là lỗi
+dat	pest	-	tests/Feature/PhuDeSupadataTest.php	khoá không vào log; log chỉ có mã trạng thái và mã video
+dat	pest	-	tests/Feature/PhuDeSupadataTest.php	chọn nguồn: giả khi SUB_DRIVER=fake; không có khoá thì không có nguồn; có khoá thì Supadata; production không dùng bộ giả
 dat	pest	-	tests/Feature/PushTest.php	khoá: lần đầu sinh, lần sau trả đúng khoá đó; lưu mã hoá; dòng hỏng thì sinh lại
 dat	pest	-	tests/Feature/PushTest.php	gửi: POST thân rỗng, TTL, Urgency, Authorization vapid có JWT xác minh được với aud đúng gốc; 201 là ok
 dat	pest	-	tests/Feature/PushTest.php	JWT dùng lại trong một giờ cho cùng dịch vụ
@@ -1230,6 +1258,7 @@ dat	pest	-	tests/Feature/QuyenLoiTest.php	gói đang chạy được tính, kể
 dat	pest	-	tests/Feature/QuyenLoiTest.php	gói trọn đời không kèm AI (0), nhưng đang mở tạm thì vẫn được 50; không có ngày hết hạn là trọn đời
 dat	pest	-	tests/Feature/QuyenLoiTest.php	-1 (không giới hạn) thắng mọi số; gói mở tạm trỏ tới gói không có thì bỏ qua; quyền lợi lạ là 0
 dat	pest	-	tests/Feature/QuyenLoiTest.php	G5 tuần 3: dictation_links — miễn phí 3, Premium không giới hạn; mở tạm thì theo Premium
+dat	pest	-	tests/Feature/QuyenLoiTest.php	G5 tuần 4: subtitle_fetches và transcribe_daily — miễn phí 2 và 1, Premium 10 và 5, trọn đời không có AI chép
 dat	pest	-	tests/Feature/RouteBaoVeTest.php	có route api để kiểm (danh sách không rỗng do đọc sai)
 dat	pest	-	tests/Feature/RouteBaoVeTest.php	mọi route api/v1 có đăng nhập sanctum, khách xem thử và giới hạn tần suất, trừ danh sách công khai
 dat	pest	-	tests/Feature/RouteBaoVeTest.php	route công khai ghi trong danh sách phải còn tồn tại (danh sách không cũ)
@@ -1273,6 +1302,12 @@ dat	pest	-	tests/Feature/SoTayApiTest.php	gửi ô nào đổi ô đó; bỏ sao
 dat	pest	-	tests/Feature/SoTayApiTest.php	dữ liệu sai thì 422 đúng ô, không ghi gì
 dat	pest	-	tests/Feature/SoTayApiTest.php	danh sách sổ tay: lọc sao, có ghi chú, tìm chữ; sửa gần nhất trước; số đếm từng loại
 dat	pest	-	tests/Feature/SoTayApiTest.php	người A không đọc, không sửa được sổ tay của người B; thẻ không xem được thì 404 (mục tự kiểm 8)
+dat	pest	-	tests/Feature/TachCauTest.php	ra y hệt bản Python trên mọi trường hợp của bộ mẫu
+dat	pest	-	tests/Feature/TachCauTest.php	bất biến: không mất chữ, mốc không lùi, câu không chồng lên câu sau
+dat	pest	-	tests/Feature/TachCauTest.php	câu hết giữa mảnh được tách, câu sau bắt đầu giữa mảnh
+dat	pest	-	tests/Feature/TachCauTest.php	không ngắt ở chữ viết tắt và số thứ tự tiếng Đức; ngắt ở số tiếng Anh, dấu chấm than sau nháy
+dat	pest	-	tests/Feature/TachCauTest.php	phụ đề không có dấu câu: câu không dài quá giới hạn
+dat	pest	-	tests/Feature/TachCauTest.php	đầu vào hỏng: rỗng, chỉ chú thích, mốc lùi không làm hỏng thứ tự; thiếu mốc thì lỗi
 dat	pest	-	tests/Feature/TaiKhoanTest.php	hiện trang đăng nhập, đăng ký, quên mật khẩu bằng tiếng Việt
 dat	pest	-	tests/Feature/TaiKhoanTest.php	đăng ký: tạo tài khoản, email viết thường, gửi thư xác minh qua hàng đợi
 dat	pest	-	tests/Feature/TaiKhoanTest.php	đăng ký: email đã có thì báo lỗi ngay ô email
@@ -1287,6 +1322,14 @@ dat	pest	-	tests/Feature/TaiKhoanTest.php	sai mật khẩu 5 lần thì lần th
 dat	pest	-	tests/Feature/TaiKhoanTest.php	quên mật khẩu: gửi link, đặt mật khẩu mới, dùng lại link thì không được
 dat	pest	-	tests/Feature/TaiKhoanTest.php	thư xác minh và thư đặt lại mật khẩu viết bằng tiếng Việt, link tới đúng trang
 dat	pest	-	tests/Feature/TaiKhoanTest.php	đăng xuất thì về trang chào và ghi lịch sử
+dat	pest	-	tests/Feature/TaiPhuDeTest.php	lần đầu gọi nguồn, ghi dòng, trả sáu câu mẫu; lần hai lấy bản đã lưu, không gọi nguồn, không tính lượt
+dat	pest	-	tests/Feature/TaiPhuDeTest.php	không có phụ đề: giữ 7 ngày không gọi lại, quá hạn thì gọi lại; không xem được: giữ 1 ngày
+hong	pest	-	tests/Feature/TaiPhuDeTest.php	hết lượt ngày (gói miễn phí 2): lần thứ ba 429 kèm limit và reset_at; người khác vẫn tải được; quản trị không bị tính
+dat	pest	-	tests/Feature/TaiPhuDeTest.php	hết lượt tháng: 503, không gọi nguồn; bản đã lưu vẫn dùng được
+dat	pest	-	tests/Feature/TaiPhuDeTest.php	Supadata báo hết lượt: nghỉ 60 giây, lần sau không gọi; khoá hỏng: bật cờ cảnh báo, lượt được kế tiếp thì xoá cờ
+dat	pest	-	tests/Feature/TaiPhuDeTest.php	quá dài (hơn 600 câu, hoặc hơn 3000 mảnh): phu_de_dai, lần sau không gọi lại
+dat	pest	-	tests/Feature/TaiPhuDeTest.php	ngôn ngữ khác: trả lang khác wanted; mã ngôn ngữ chuẩn hoá
+dat	pest	-	tests/Feature/TaiPhuDeTest.php	không có nguồn: 503 phu_de_tat, bat() sai
 dat	pest	-	tests/Feature/TamNgungTest.php	ngưng thẻ đã học: không đến hạn, không trong phiên, không tính ở Hôm nay; học lại thì giữ mức và hạn
 dat	pest	-	tests/Feature/TamNgungTest.php	ngưng thẻ chưa học: không là từ mới; học lại thì dòng bị xoá và thẻ lại là từ mới
 dat	pest	-	tests/Feature/TamNgungTest.php	gói tải về có cờ suspended; Điền câu không lấy thẻ ngưng; người khác không bị ảnh hưởng
@@ -1310,6 +1353,7 @@ dat	pest	-	tests/Feature/TongQuanTest.php	cảnh báo 3: lượt bị chặn hô
 dat	pest	-	tests/Feature/TongQuanTest.php	cảnh báo 4: Azure dùng tới ngưỡng giây của tháng thì báo đang dùng bản dự phòng
 dat	pest	-	tests/Feature/TongQuanTest.php	cảnh báo 5: job lỗi và lượt nhập hỏng; không cảnh báo nào thì trang không có vùng alert; trang không lộ khoá
 dat	pest	-	tests/Feature/TongQuanTest.php	G5 việc lẻ 0: trần chi phí tháng: dưới 80% không báo, từ 80% báo, chạm thì báo đã chạm; người không có ai.manage không thấy
+dat	pest	-	tests/Feature/TongQuanTest.php	G5 tuần 4: Supadata từ chối khoá thì báo; lượt subtitle tháng từ 80% trần thì báo, dưới thì không
 dat	pest	-	tests/Feature/TraTuApiTest.php	"zahlen" và "zählen": từ đúng từng chữ đứng đầu, rồi dạng khác (số nhiều), rồi từ gần giống
 dat	pest	-	tests/Feature/TraTuApiTest.php	gõ không dấu ở 4 thứ tiếng: Đức (ö → o hoặc oe), Việt, Anh, Trung; nghĩa trùng đứng trước nghĩa chứa
 dat	pest	-	tests/Feature/TraTuApiTest.php	chữ quá ngắn, ký tự đại diện, thẻ nháp và thẻ riêng của người khác không ra
@@ -1398,6 +1442,7 @@ dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	lỗi giữa chừng: lùi lại c�
 dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	lịch có xoa-tai-khoan mỗi ngày
 dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	G5 tuần 1: xoá hẳn xoá thẻ tự viết cùng nghĩa, câu ví dụ của chúng; thẻ tự viết của người khác còn nguyên
 dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	G5 tuần 3: xoá hẳn xoá đường dẫn nghe riêng, câu và kết quả chép của người này; của người khác và bài thư viện còn nguyên
+dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	G5 tuần 4: xoá hẳn giữ dòng phụ đề video dùng chung, chỉ bỏ người đã bấm
 dat	pest	-	tests/Feature/XuatDuLieuTest.php	đủ khoá, đúng dạng, không lộ mật khẩu, mã 2FA, IP, endpoint push, user_id; ghi data_requests
 dat	pest	-	tests/Feature/XuatDuLieuTest.php	không lộ dữ liệu của người khác
 dat	pest	-	tests/Feature/XuatDuLieuTest.php	người chưa có dữ liệu gì vẫn ra JSON hợp lệ, các bảng là mảng rỗng
