@@ -2,8 +2,8 @@
 
 use App\Http\Middleware\ConHoatDong;
 use App\Http\Middleware\DatNgonNgu;
-use App\Http\Middleware\DaXacMinhEmail;
 use App\Http\Middleware\DauBaoMat;
+use App\Http\Middleware\DaXacMinhEmail;
 use App\Http\Middleware\KhachXemThu;
 use App\Support\Loi\SoLoi;
 use App\Support\LoiApi;

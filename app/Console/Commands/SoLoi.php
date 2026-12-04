@@ -6,6 +6,7 @@ use App\Models\ErrorEvent;
 use App\Models\User;
 use App\Notifications\LoiMoi;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 
 /**
@@ -52,11 +53,11 @@ class SoLoi extends Command
      */
     private function inBangLoiDangMo(): void
     {
-        $nhom = ErrorEvent::query()->whereNull('resolved_at')
+        $nhom = DB::table('error_events')->whereNull('resolved_at')
             ->selectRaw('source, class, location, COUNT(*) AS dong, SUM(count) AS lan')
             ->groupBy('source', 'class', 'location')->orderBy('source')->orderByDesc('lan')->get();
 
-        $this->line('Lỗi đang mở: '.$nhom->sum('dong').' dòng, '.(int) $nhom->sum('lan').' lần.');
+        $this->line('Lỗi đang mở: '.(int) $nhom->sum('dong').' dòng, '.(int) $nhom->sum('lan').' lần.');
 
         foreach ($nhom as $n) {
             $this->line(sprintf('  %s | %s | %s | %d lần', $n->source, $n->class, $n->location ?? '-', (int) $n->lan));

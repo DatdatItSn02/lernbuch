@@ -221,10 +221,10 @@ Mỗi dòng dưới đây phải có một dòng bằng chứng trong báo cáo 
 
 ### Đợt 1: code, không cần gì từ người dùng
 
-- [ ] 1.4 a, b: `DauBaoMat`, bước audit trong CI, `bao-mat.spec.ts`.
-- [ ] 1.7: sao lưu hằng ngày, giữ 2 bản release. 1.8: `/up/nhip`, `giam-sat.yml`.
-- [ ] 1.9: trang chủ, trần đăng ký, nhãn Beta, `app:don-khach`. 1.10: `app:so-loi --thu` in theo lớp, test route, test dữ liệu người khác.
-- [ ] 1.2 đến 1.6: `cong-beta.yml` và bốn công cụ, có test.
+- [x] 1.4 a, b: `DauBaoMat`, bước audit trong CI, `bao-mat.spec.ts`.
+- [x] 1.7: sao lưu hằng ngày, giữ 2 bản release. 1.8: `/up/nhip`, `giam-sat.yml`.
+- [x] 1.9: trang chủ, trần đăng ký, nhãn Beta, `app:don-khach`. 1.10: `app:so-loi --thu` in theo lớp, test route, test dữ liệu người khác.
+- [x] 1.2 đến 1.6: `cong-beta.yml` và bốn công cụ, có test.
 - [ ] Đủ ba lệnh kiểm, CI, `nightly`, `dien-tap` (lệnh `app:don-khach --thu`, `app:so-loi --thu`); lần đẩy cuối có `[anh]`. **Hỏi người dùng đưa lên `main`** (không có migration).
 
 ### Đợt 2: đo trên web thật (sau khi đợt 1 lên web)
@@ -274,3 +274,13 @@ Mỗi dòng dưới đây phải có một dòng bằng chứng trong báo cáo 
 ## 5. Ghi chú
 
 (Opus ghi ở đây những chỗ làm khác file này và lý do.)
+
+- **Giờ của lịch là UTC** (`app.timezone` là UTC): sao lưu hằng ngày đặt `dailyAt('19:47')` (02:47 giờ Việt Nam), không phải `'02:47'`. Cùng lúc sửa `app:so-loi` sang `00:13` UTC (07:13 giờ Việt Nam) cho đúng ý "mỗi sáng".
+- **Giữ release:** giữ 2 bản mới nhất, bản tốt gần nhất **và bản đang chạy trước lúc đổi** (`CUR`), để `rollback` luôn có chỗ quay về.
+- **CSP:** `font-src 'self' data:` (thêm `data:` để font nhúng dạng data URI không bị chặn; nếu ZAP hay `bao-mat.spec.ts` cho thấy không cần thì bỏ). `/admin`, `/livewire/*` dùng CSP nhẹ như mục 1.4 a. Khi Vite chạy chế độ hot (máy dev) thì không gửi CSP.
+- **ZAP chạy bằng ảnh Docker `zaproxy/zap-stable:2.17.1`, không dùng `zaproxy/action-*`:** hai action đó luôn upload báo cáo làm artifact, trái luật "không upload-artifact thứ gì lấy từ web thật" của repo công khai. `.zap/rules.tsv` chỉ do `cham_zap.py` đọc (nhận cả `alertRef` như `10055-6`, không bỏ qua cả nhóm CSP).
+- **Kết quả JSON** nằm ở `ci-results:cong-beta/<việc>/ket-qua.json` (thư mục cho mỗi việc, vì `report.sh` thay cả thư mục khi chép).
+- **Đo tải:** API đọc tối đa 1,0 mỗi giây để cộng phần ghi (0,6 mỗi giây: 1 lập phiên + 5 lượt chấm mỗi 10 giây) không quá 1,6. Phần còn lại của 45% chuyển sang trang.
+- **Góp ý** trên thanh trên chỉ hiện từ cỡ `xl` (thanh trên của máy tính đã có 8 mục); màn nhỏ hơn vào từ Cài đặt → Liên hệ (đã có).
+- **Khôi phục:** đếm bảng trên máy chủ cả trước và sau khi sao lưu; bảng đổi trong lúc sao lưu (phiên, cache, nhịp) được phép lệch trong khoảng hai lần đếm. Nạp bằng `mariadb` trong container (máy chạy của GitHub chỉ có client MySQL, không đọc được dòng đầu của `mariadb-dump` 11).
+- **Thư:** job `kiem-ngoai` kiểm SPF và DMARC của tên miền gửi (`alwaysdata.net`); DKIM cần tên selector của máy chủ thư dùng chung nên chỉ ghi chú.

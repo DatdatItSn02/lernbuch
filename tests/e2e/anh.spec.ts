@@ -7,7 +7,7 @@ test.use({ storageState: { cookies: [], origins: [] } });
 // Ảnh giao cùng báo cáo G0: trang chào và trang đăng nhập quản trị ở cỡ máy tính và điện thoại.
 // CI ghi ảnh vào test-results/anh rồi đưa lên nhánh ci-results (thư mục anh/).
 const PAGES = [
-    ['trang-chao', '/', 'Học tiếng Đức cho người Việt'],
+    ['trang-chao', '/', 'Học tiếng Đức từ A1 đến B2'],
     ['quan-tri-dang-nhap', '/admin/login', 'Lernbuch'],
 ] as const;
 

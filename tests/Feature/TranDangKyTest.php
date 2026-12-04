@@ -3,6 +3,8 @@
 use App\Filament\Pages\TrangDangNhapWebsite;
 use App\Models\User;
 use App\Support\TaiKhoan\TranDangKy;
+use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Http\Client\Factory as HttpFactory;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Livewire\Livewire;
@@ -25,8 +27,10 @@ function dangKyTran(string $email): array
     return ['name' => 'Lan', 'email' => $email, 'password' => 'hoc-tieng-duc-1', 'password_confirmation' => 'hoc-tieng-duc-1', 'dong_y' => '1'];
 }
 
+/** Một lần vào bằng Google. Http::fake gọi lần hai không thay được giả lập cũ (cái cũ khớp trước), nên tạo lại factory. */
 function veGoogleTran($t, string $email): void
 {
+    Http::swap(new HttpFactory);
     Http::fake([
         'oauth2.googleapis.com/*' => Http::response(['access_token' => 'tok', 'token_type' => 'Bearer']),
         'openidconnect.googleapis.com/*' => Http::response(['sub' => 'sub-'.md5($email), 'email' => $email, 'email_verified' => true, 'name' => 'G']),
@@ -101,5 +105,5 @@ it('trang quản trị: quản trị cao nhất sửa trần, có nhật ký và
     Livewire::test(TrangDangNhapWebsite::class)->callAction('tran', data: ['tran' => -1])->assertHasActionErrors(['tran']);
 
     $this->actingAs(nhanVien('admin'))->get('/admin/dang-nhap-website')->assertForbidden();
-    expect(fn () => TranDangKy::luu(5, nhanVien('admin')))->toThrow(Illuminate\Auth\Access\AuthorizationException::class);
+    expect(fn () => TranDangKy::luu(5, nhanVien('admin')))->toThrow(AuthorizationException::class);
 });
