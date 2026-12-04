@@ -1,12 +1,12 @@
 {
-  "dat": false,
+  "dat": true,
   "ban": "20261204031854-e96915d",
-  "co_file_byte": 4567606,
+  "co_file_byte": 4568074,
   "giay": {
-    "sao_luu": 10,
-    "tai_ve": 9,
-    "nap": 17,
+    "sao_luu": 9,
+    "tai_ve": 13,
+    "nap": 16,
     "dung_app": 8,
-    "tong": 46
+    "tong": 49
   }
 }

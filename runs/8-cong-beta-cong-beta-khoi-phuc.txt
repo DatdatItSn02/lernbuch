@@ -1,0 +1,51 @@
+workflow: cong-beta  job: cong-beta-khoi-phuc  status: success
+commit: 138c99521ab41b8ff2407702da7e9d79ce781456  ref: work/cong-beta  run: 47262097830
+
+✔ Sao lưu 9 giây, tải về 13 giây, cỡ file 4461 KB; đã xoá trên máy chủ
+✔ Nạp vào MariaDB trống: 16 giây
+✔ migrate:status: không còn migration chờ
+✔ Số dòng khớp ở cả 96 bảng
+✔ Bản khôi phục chạy: /up trả 200 (dựng app 8 giây)
+✔ /api/v1/chu-de?bo=vocab: 190 chủ đề, đúng bằng web thật
+KẾT QUẢ khôi phục: đạt · tổng 49 giây từ lúc bắt đầu sao lưu tới lúc bản khôi phục chạy; dữ liệu mất tối đa 24 giờ (sao lưu hằng ngày)
+
+----- cuối log -----
+Web thật đang chạy bản 20261204031854-e96915d (commit e96915d)
+✔ Sao lưu 9 giây, tải về 13 giây, cỡ file 4461 KB; đã xoá trên máy chủ
+Unable to find image 'mariadb:11.4' locally
+11.4: Pulling from library/mariadb
+1230cefc38d5: Pulling fs layer
+245c91b0e5fd: Pulling fs layer
+125a8e341b36: Pulling fs layer
+808be4f3a338: Pulling fs layer
+812e508605eb: Pulling fs layer
+b3685b60d6a5: Pulling fs layer
+253bd8dbc51a: Pulling fs layer
+32d6d8bf1ab8: Pulling fs layer
+808be4f3a338: Download complete
+253bd8dbc51a: Download complete
+1230cefc38d5: Download complete
+32d6d8bf1ab8: Download complete
+125a8e341b36: Download complete
+245c91b0e5fd: Download complete
+b3685b60d6a5: Download complete
+26b41c9c10bf: Download complete
+de2cc8d5e338: Download complete
+812e508605eb: Download complete
+808be4f3a338: Pull complete
+245c91b0e5fd: Pull complete
+32d6d8bf1ab8: Pull complete
+125a8e341b36: Pull complete
+b3685b60d6a5: Pull complete
+253bd8dbc51a: Pull complete
+1230cefc38d5: Pull complete
+812e508605eb: Pull complete
+Digest: sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476
+Status: Downloaded newer image for mariadb:11.4
+✔ Nạp vào MariaDB trống: 16 giây
+✔ migrate:status: không còn migration chờ
+✔ Số dòng khớp ở cả 96 bảng
+✔ Bản khôi phục chạy: /up trả 200 (dựng app 8 giây)
+✔ /api/v1/chu-de?bo=vocab: 190 chủ đề, đúng bằng web thật
+KẾT QUẢ khôi phục: đạt · tổng 49 giây từ lúc bắt đầu sao lưu tới lúc bản khôi phục chạy; dữ liệu mất tối đa 24 giờ (sao lưu hằng ngày)
+Đã dọn file sao lưu (máy chủ, runner) và database khôi phục
