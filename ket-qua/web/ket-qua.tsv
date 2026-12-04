@@ -1005,7 +1005,7 @@ dat	playwright	may-tinh	tests/e2e/tai-khoan.spec.ts	trang Tạo tài khoản: đ
 dat	playwright	dien-thoai	tests/e2e/tai-khoan.spec.ts	trang Tạo tài khoản: đạt WCAG 2.2 AA, không tràn ngang
 dat	playwright	may-tinh	tests/e2e/tai-khoan.spec.ts	trang Quên mật khẩu: đạt WCAG 2.2 AA, không tràn ngang
 dat	playwright	dien-thoai	tests/e2e/tai-khoan.spec.ts	trang Quên mật khẩu: đạt WCAG 2.2 AA, không tràn ngang
-hong	playwright	may-tinh	tests/e2e/tai-khoan.spec.ts	đăng ký xong thì tới trang Xác minh email: đạt WCAG 2.2 AA, không tràn ngang
+dat	playwright	may-tinh	tests/e2e/tai-khoan.spec.ts	đăng ký xong thì tới trang Xác minh email: đạt WCAG 2.2 AA, không tràn ngang
 dat	playwright	dien-thoai	tests/e2e/tai-khoan.spec.ts	đăng ký xong thì tới trang Xác minh email: đạt WCAG 2.2 AA, không tràn ngang
 dat	playwright	may-tinh	tests/e2e/tai-khoan.spec.ts	chưa đăng nhập mà mở app học thì về trang đăng nhập
 dat	playwright	dien-thoai	tests/e2e/tai-khoan.spec.ts	chưa đăng nhập mà mở app học thì về trang đăng nhập
