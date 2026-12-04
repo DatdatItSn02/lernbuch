@@ -97,7 +97,7 @@ it('sửa: lời thoại điền sẵn; đổi lời thoại thay câu và xoá 
     expect(DB::table('listening_progress')->where('clip_id', $bai->id)->count())->toBe(1);
 
     // Như trên giao diện: bỏ file cũ rồi tải file mới
-    Livewire::test(EditBaiNghe::class, ['record' => $bai->id])->fillForm(['audio_path' => null])
+    Livewire::test(EditBaiNghe::class, ['record' => $bai->id])->set('data.audio_path', [])
         ->fillForm(['transcript' => LOI_THOAI_MAU."\n0:10 Tschüss.", 'audio_path' => mp3('moi.mp3')])->call('save')->assertHasNoFormErrors();
     $bai->refresh();
     expect($bai->segment_count)->toBe(4)->and(DB::table('listening_progress')->where('clip_id', $bai->id)->count())->toBe(0)
