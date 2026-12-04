@@ -575,10 +575,33 @@ dat	pest	-	tests/Feature/CheDoHocTest.php	chỉ Quiz, Ghép cặp, Hỗn hợp k
 dat	pest	-	tests/Feature/CheDoHocTest.php	Đặt câu: chỉ thẻ có câu ví dụ, cả ôn và mới; không đổi chủ đề đang học; Học tiếp đếm theo chế độ
 dat	pest	-	tests/Feature/CheDoHocTest.php	Đặt câu trong một chủ đề không có câu nào thì phiên rỗng; chế độ lạ ở Học tiếp thì 422
 dat	pest	-	tests/Feature/CheDoHocTest.php	lượt chấm ở các chế độ được xu theo chế độ: Hỗn hợp 20, Listening 15, Khó được nửa
-hong	pest	-	tests/Feature/ChuNguPhapTest.php	tachTieng khớp bản TypeScript with data set #0
-hong	pest	-	tests/Feature/ChuNguPhapTest.php	tieuDePhan khớp bản TypeScript with data set #0
-hong	pest	-	tests/Feature/ChuNguPhapTest.php	tieuDeNho khớp bản TypeScript with data set #0
-hong	pest	-	tests/Feature/ChuNguPhapTest.php	tenBai khớp bản TypeScript with data set #0
+dat	pest	-	tests/Feature/ChuNguPhapTest.php	tachTieng khớp bản TypeScript with data set "('Akkusativ dùng sau động từ.', ['Akkusativ dùng sau động từ.'])"
+dat	pest	-	tests/Feature/ChuNguPhapTest.php	tachTieng khớp bản TypeScript with data set "('Dativ is used after some prepositions.', ['Dativ is used after some prepositions.'])"
+dat	pest	-	tests/Feature/ChuNguPhapTest.php	tachTieng khớp bản TypeScript with data set "('Use the dative here与格用于此处… ở đây', ['Use the dative here', '与格用于此处', 'Dùng Dativ ở đây'])"
+dat	pest	-	tests/Feature/ChuNguPhapTest.php	tachTieng khớp bản TypeScript with data set "('Use the dative与格The dativ…ách ba', ['Use the dative The dative case Cách ba', '与格'])"
+dat	pest	-	tests/Feature/ChuNguPhapTest.php	tachTieng khớp bản TypeScript with data set "('Dativ (与格)', ['Dativ (', '与格)'])"
+dat	pest	-	tests/Feature/ChuNguPhapTest.php	tachTieng khớp bản TypeScript with data set "('与格，用于介词之后。', ['与格，用于介词之后。'])"
+dat	pest	-	tests/Feature/ChuNguPhapTest.php	tachTieng khớp bản TypeScript with data set "('Perfekt + haben 现在完成时 · 用 haben', ['Perfekt + haben haben', '现在完成时 · 用'])"
+dat	pest	-	tests/Feature/ChuNguPhapTest.php	tachTieng khớp bản TypeScript with data set "('', [''])"
+dat	pest	-	tests/Feature/ChuNguPhapTest.php	tachTieng khớp bản TypeScript with data set "(' Zeile eins Zeile zwei ', [' Zeile eins Zeile zwei '])"
+dat	pest	-	tests/Feature/ChuNguPhapTest.php	tachTieng khớp bản TypeScript with data set "('Tiếng Việt một dòngvà dòng hai', ['Tiếng Việt một dòngvà dòng hai'])"
+dat	pest	-	tests/Feature/ChuNguPhapTest.php	tieuDePhan khớp bản TypeScript with data set "('Nominativ – S. 12', 'Nominativ')"
+dat	pest	-	tests/Feature/ChuNguPhapTest.php	tieuDePhan khớp bản TypeScript with data set "('Akkusativ - S. 12, 14', 'Akkusativ')"
+dat	pest	-	tests/Feature/ChuNguPhapTest.php	tieuDePhan khớp bản TypeScript with data set "('Präpositionen mit Dativ (→ We…S. 3–5', 'Präpositionen mit Dativ')"
+dat	pest	-	tests/Feature/ChuNguPhapTest.php	tieuDePhan khớp bản TypeScript with data set "('Ví dụ', 'Ví dụ')"
+dat	pest	-	tests/Feature/ChuNguPhapTest.php	tieuDePhan khớp bản TypeScript with data set "('Bảng mạo từ (→ g-A1-23)', 'Bảng mạo từ')"
+dat	pest	-	tests/Feature/ChuNguPhapTest.php	tieuDePhan khớp bản TypeScript with data set "(' Viele Leerzeichen ', 'Viele Leerzeichen')"
+dat	pest	-	tests/Feature/ChuNguPhapTest.php	tieuDeNho khớp bản TypeScript with data set "('Der bestimmte Artikel (A1)', 'Der bestimmte Artikel')"
+dat	pest	-	tests/Feature/ChuNguPhapTest.php	tieuDeNho khớp bản TypeScript with data set "('Der Artikel (A1) im Satz', 'Der Artikel (A1) im Satz')"
+dat	pest	-	tests/Feature/ChuNguPhapTest.php	tieuDeNho khớp bản TypeScript with data set "('Zahlen (B2) ', 'Zahlen')"
+dat	pest	-	tests/Feature/ChuNguPhapTest.php	tieuDeNho khớp bản TypeScript with data set "('Kein Level (C1)', 'Kein Level (C1)')"
+dat	pest	-	tests/Feature/ChuNguPhapTest.php	tieuDeNho khớp bản TypeScript with data set "('Thường', 'Thường')"
+dat	pest	-	tests/Feature/ChuNguPhapTest.php	tenBai khớp bản TypeScript with data set "(['Genus: der, die, das · Giốn…e, das', 'Genus: der, die, das', 'Giống: der, die, das'], ['Genus: der, die, das', true, 'Giống: der, die, das'])"
+dat	pest	-	tests/Feature/ChuNguPhapTest.php	tenBai khớp bản TypeScript with data set "(['Genus · Giống', 'Genus', null], ['Genus', true, null])"
+dat	pest	-	tests/Feature/ChuNguPhapTest.php	tenBai khớp bản TypeScript with data set "(['Tra nhanh: mạo từ', null, 'Quick reference: articles'], ['Quick reference: articles', false, null])"
+dat	pest	-	tests/Feature/ChuNguPhapTest.php	tenBai khớp bản TypeScript with data set "(['Plural · Số nhiều', null, null], ['Plural', true, 'Số nhiều'])"
+dat	pest	-	tests/Feature/ChuNguPhapTest.php	tenBai khớp bản TypeScript with data set "(['Chuyên đề tiếng lóng', null, null], ['Chuyên đề tiếng lóng', false, null])"
+dat	pest	-	tests/Feature/ChuNguPhapTest.php	tenBai khớp bản TypeScript with data set "(['A · B · C'], ['A', true, 'B · C'])"
 dat	pest	-	tests/Feature/ChuNguPhapTest.php	moDau: cắt trước h2 thứ hai, đếm h2 còn lại
 dat	pest	-	tests/Feature/ChuNguPhapTest.php	moDau: không có h2 thì nửa đầu; một khối giữ nguyên; một h2 thì vẫn nửa đầu
 dat	pest	-	tests/Feature/ChuNguPhapTest.php	moDau: 30 khối trước h2 thứ hai thì cắt còn 10; h2 thứ hai trở đi đều tính là phần còn lại
