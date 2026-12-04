@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 // @ts-expect-error file .mjs không có kiểu
 import { API_TOI_DA, GHI_MOI_GIAY, chayBac, danhGia, docBac, keHoach, lichDeu, phanVi, tiLeDoc, tomTat } from '../../tools/cong-beta/do_tai.mjs';
 // @ts-expect-error file .mjs không có kiểu
-import { HopCookie, demLa, khamPha, moPhien, timLa } from '../../tools/cong-beta/web.mjs';
+import { HopCookie, demChuDe, demLa, khamPha, moPhien, timLa } from '../../tools/cong-beta/web.mjs';
 
 type KetQua = { nhom: string; ms: number; status: number };
 const IDS = { chuDe: 'banh-mi', the: 7, nguPhap: 'artikel' };
@@ -150,6 +150,20 @@ describe('phiên khách và tìm mã', () => {
             res.end();
         });
         await expect(moPhien(goc)).rejects.toThrow('không ở chế độ xem thử');
+    });
+
+    it('demChuDe gọi thẳng API (không mở /app), đếm chủ đề lá; API lỗi thì báo', async () => {
+        const den: string[] = [];
+        const goc = await moMay((req, res) => {
+            den.push(req.url ?? '');
+            if (req.url !== '/api/v1/chu-de?bo=vocab') {
+                res.statusCode = 500;
+                return res.end();
+            }
+            res.end(JSON.stringify({ data: [{ slug: 'n', children: [{ slug: 'v', topics: [{ slug: 'a' }, { slug: 'b' }] }] }] }));
+        });
+        expect(await demChuDe(goc)).toBe(2);
+        expect(den).toEqual(['/api/v1/chu-de?bo=vocab']);
     });
 
     it('demLa đếm mục lá của cây', () => {

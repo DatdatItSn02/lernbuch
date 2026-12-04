@@ -96,9 +96,12 @@ export function demLa(gt, khoa = 'slug') {
     return con > 0 ? con : khoa in gt ? 1 : 0;
 }
 
-/** Số chủ đề nhỏ của bộ từ vựng mà khách xem thử thấy (dùng ở job khoi-phuc để so web thật với bản khôi phục). */
+/**
+ * Số chủ đề nhỏ của bộ từ vựng mà khách xem thử thấy (job khoi-phuc so web thật với bản khôi phục). Gọi thẳng API:
+ * lớp khách xem thử đăng nhập khách ở mỗi yêu cầu; bản khôi phục không build Vite nên không mở /app được.
+ */
 export async function demChuDe(goc, layFn = fetch) {
-    const hop = await moPhien(goc, layFn);
+    const hop = new HopCookie();
     const r = await layFn(`${goc}/api/v1/chu-de?bo=vocab`, { headers: dauApi(goc, hop) });
     if (!r.ok) throw new Error(`/api/v1/chu-de trả ${r.status}`);
     return demLa(await r.json());
