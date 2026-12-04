@@ -475,7 +475,7 @@ dat	pest	-	tests/Feature/BaiNgheQuanTriTest.php	tạo bài kiểu file: lưu fil
 dat	pest	-	tests/Feature/BaiNgheQuanTriTest.php	tạo bài kiểu YouTube: lưu mã video; link không phải YouTube báo lỗi ở ô
 dat	pest	-	tests/Feature/BaiNgheQuanTriTest.php	file .wav, file 6 MB bị từ chối; vượt trần tổng dung lượng bị từ chối
 dat	pest	-	tests/Feature/BaiNgheQuanTriTest.php	xuất bản thiếu nguồn, thiếu file, thiếu link, lời thoại không có câu: báo lỗi đúng ô, không lưu
-hong	pest	-	tests/Feature/BaiNgheQuanTriTest.php	sửa: lời thoại điền sẵn; đổi lời thoại thay câu và xoá tiến độ; giữ lời thoại thì tiến độ còn; đổi file thì file cũ biến mất
+dat	pest	-	tests/Feature/BaiNgheQuanTriTest.php	sửa: lời thoại điền sẵn; đổi lời thoại thay câu và xoá tiến độ; giữ lời thoại thì tiến độ còn; đổi file thì file cũ biến mất
 dat	pest	-	tests/Feature/BaiNgheQuanTriTest.php	xoá bài: xoá mềm, câu và tiến độ mất, file mất
 dat	pest	-	tests/Feature/BaiNgheQuanTriTest.php	quyền: vai trò không có quyền nội dung 403; bài riêng của người học không hiện trong danh sách
 dat	pest	-	tests/Feature/BaiTapPhienNganTest.php	danh sách: bộ có cỡ phiên, tên và nhóm theo tiếng; bộ chưa đặt cỡ phiên là null
