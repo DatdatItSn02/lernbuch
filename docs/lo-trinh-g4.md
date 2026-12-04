@@ -2,6 +2,8 @@
 
 Viết 04/12/2026, lúc G3 còn việc "cổng beta". Bản đầy đủ cho người dùng đọc: tài liệu "Kế hoạch G4: Thương mại" (https://claude.ai/artifact/Wrp9HGZGx5gkSWBUJ4o2PY). File này để biết việc nào thuộc tuần nào; Opus chỉ cần file việc của tuần đang làm. **Chưa tuần nào của G4 có file việc**: Fable soạn từng tuần khi tới lượt, sau khi người dùng chốt các quyết định ở cuối file.
 
+**04/12/2026: người dùng dự định làm G5 trước G4** (`docs/lo-trinh-g5.md`, chờ chốt). Nếu chốt: G4 bắt đầu sau cổng G5, tuần 4 chỉ còn hạn mức AI theo gói, tuần 1 đặt thêm quyền lợi cho các chức năng G5.
+
 G4 bắt đầu sau khi cổng beta đạt (`docs/viec-cong-beta.md`) và beta đã mở. G4 làm song song với beta; công tắc "mở đủ chức năng" (`plans.open_access`) **vẫn bật** suốt G4, chỉ tắt ở bước cuối của cổng mở bán, vào ngày người dùng chọn.
 
 | Tuần | Việc | Tình trạng | File việc |

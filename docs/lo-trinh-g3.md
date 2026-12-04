@@ -18,4 +18,4 @@ Cập nhật 04/12/2026 (sau tuần 9). Bản đầy đủ cho người dùng đ
 
 Đổi so với bảng cũ (29/11): staging thành diễn tập (02/12, gói Free không thêm được địa chỉ web); tuần 3 tách đôi, phần thẻ từ và tra từ thành tuần 6, nên G3 có 9 tuần việc thay vì 8 (03/12). Tuần 4 không có migration: hai cột `stability`, `difficulty` có từ G0. Tuần 9 tách phần đo và rà soát thành việc lẻ "cổng beta" (04/12): các phép đo chạy trên web thật nên phải làm sau khi phần code của tuần 9 đã lên web; Sentry đổi thành Sổ lỗi trong trang quản trị (không cài được gói PHP từ môi trường của Claude, không gửi dữ liệu người học cho bên thứ ba).
 
-Sau G3: `docs/lo-trinh-g4.md` (gói và thanh toán), bắt đầu khi cổng beta đạt và beta đã mở.
+Sau G3: `docs/lo-trinh-g4.md` (gói và thanh toán) hoặc `docs/lo-trinh-g5.md` (bốn kỹ năng, lộ trình học) nếu người dùng chốt làm G5 trước; bắt đầu khi cổng beta đạt và beta đã mở.
