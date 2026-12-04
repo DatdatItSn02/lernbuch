@@ -54,7 +54,7 @@ class DoLoiThoaiLenh extends Command
             $fps = (float) $fpsChu;
         }
 
-        if ($model !== null && (! is_string($model) || preg_match('/^[A-Za-z0-9._-]{1,60}$/', $model) !== 1)) {
+        if ($model !== null && preg_match('/^[A-Za-z0-9._-]{1,60}$/', $model) !== 1) {
             return $this->sai('--model sai dạng');
         }
 
