@@ -108,9 +108,10 @@ final class ChuNguPhap
 
     /**
      * Chọn một thứ tiếng của chuỗi nhiều tiếng (khối có L, hay kết quả tachTieng): tiếng của trang, rồi en, vi, zh.
+     * lang là null khi chỉ có một chuỗi (main).
      *
      * @param  array<string, mixed>  $o
-     * @return array{lang: string|null, text: string}|null  lang null khi chỉ có một chuỗi (main)
+     * @return array{lang: string|null, text: string}|null
      */
     public static function chonTieng(array $o, string $tieng): ?array
     {
