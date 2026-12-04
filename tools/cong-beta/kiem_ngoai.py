@@ -27,6 +27,7 @@ CSP_CAN = ("default-src 'self'", "object-src 'none'", "frame-ancestors 'none'", 
 KHONG_DUOC_LO = ('/.env', '/.git/config', '/composer.json', '/storage/logs/laravel.log', '/vendor/autoload.php',
                  '/database/sql/schema.sql', '/.env.example', '/artisan')
 TLS_NGAY_TOI_THIEU = 21
+COOKIE_JS = ('XSRF-TOKEN', 'ngon_ngu')
 
 
 class PhanHoi:
@@ -76,11 +77,12 @@ def ngay_tls_that(host, port=443, timeout=20):
 
 
 def kiem_cookie(gia_tri):
-    """(tên, thiếu) của một dòng Set-Cookie. Cookie phiên cần Secure, HttpOnly, SameSite; XSRF-TOKEN (JS đọc) cần Secure, SameSite."""
+    """(tên, thiếu) của một dòng Set-Cookie. Cookie phiên cần Secure, HttpOnly, SameSite. Cookie JS phải đọc, ghi
+    (XSRF-TOKEN; ngon_ngu: Cài đặt đổi ngôn ngữ ngay trên máy, không chứa gì bí mật) chỉ cần Secure, SameSite."""
     phan = [x.strip() for x in gia_tri.split(';')]
     ten = phan[0].split('=', 1)[0]
     co = {x.split('=', 1)[0].lower() for x in phan[1:]}
-    can = ['secure', 'samesite'] + ([] if ten.upper() == 'XSRF-TOKEN' else ['httponly'])
+    can = ['secure', 'samesite'] + ([] if ten in COOKIE_JS else ['httponly'])
     return ten, [c for c in can if c not in co]
 
 

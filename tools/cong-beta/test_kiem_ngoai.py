@@ -90,6 +90,8 @@ class KiemNgoaiTest(unittest.TestCase):
     def test_kiem_cookie(self):
         self.assertEqual(k.kiem_cookie('XSRF-TOKEN=a; Secure; SameSite=Lax'), ('XSRF-TOKEN', []))
         self.assertEqual(k.kiem_cookie('s=a; path=/'), ('s', ['secure', 'samesite', 'httponly']))
+        self.assertEqual(k.kiem_cookie('ngon_ngu=vi; Secure; SameSite=Lax'), ('ngon_ngu', []))
+        self.assertEqual(k.kiem_cookie('ngon_ngu=vi; path=/'), ('ngon_ngu', ['secure', 'samesite']))
 
 
 if __name__ == '__main__':
