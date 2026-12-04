@@ -212,6 +212,10 @@ dat	pest	-	tests/Feature/AiCaiDatTest.php	giá trị sai báo lỗi đúng ô, k
 dat	pest	-	tests/Feature/AiCaiDatTest.php	giá trị hỏng trong bảng settings thì bỏ, dùng mặc định cho ô đó
 dat	pest	-	tests/Feature/AiCaiDatTest.php	CaiDatAi::luu bỏ qua ô lạ, giá trị sai và tuổi tối thiểu
 dat	pest	-	tests/Feature/AiCaiDatTest.php	trang không bao giờ chứa khoá AI, chỉ báo đã có hay chưa có
+dat	pest	-	tests/Feature/AiCaiDatTest.php	G5 việc lẻ 0: lưu trần tháng, bậc trả tiền, model và giá theo chức năng, ghi nhật ký; mở lại thì hai ô chữ điền đúng
+dat	pest	-	tests/Feature/AiCaiDatTest.php	G5 việc lẻ 0: ô model, ô giá sai thì báo ở đúng ô kèm số dòng, không lưu gì with data set "dataset "loại lạ""
+dat	pest	-	tests/Feature/AiCaiDatTest.php	G5 việc lẻ 0: ô model, ô giá sai thì báo ở đúng ô kèm số dòng, không lưu gì with data set "dataset "thiếu giá""
+dat	pest	-	tests/Feature/AiCaiDatTest.php	G5 việc lẻ 0: trần tháng ngoài khoảng báo lỗi ở ô
 dat	pest	-	tests/Feature/AiChenLenhTest.php	có 20 mẫu chèn lệnh: 5 kiểu ở 3 thứ tiếng và 5 biến thể đóng thẻ
 dat	pest	-	tests/Feature/AiChenLenhTest.php	mỗi mẫu ghép vào 9 loại prompt có chữ người học: đúng một cặp thẻ, không còn thẻ giả, prompt hệ thống chỉ đổi {level}
 dat	pest	-	tests/Feature/AiChenLenhTest.php	tham số không thuộc loại thì bị bỏ qua; chữ có {meaning} không bị thay lần nữa; ký tự điều khiển bị bỏ
@@ -354,6 +358,27 @@ dat	pest	-	tests/Feature/AiKiemDapAnTest.php	dạng sắp xếp thì ai_khong_ap
 dat	pest	-	tests/Feature/AiKiemDapAnTest.php	thiếu cả hai mã, có cả hai mã, mã là chữ thì 422 with data set "dataset "thiếu""
 dat	pest	-	tests/Feature/AiKiemDapAnTest.php	thiếu cả hai mã, có cả hai mã, mã là chữ thì 422 with data set "dataset "cả hai""
 dat	pest	-	tests/Feature/AiKiemDapAnTest.php	thiếu cả hai mã, có cả hai mã, mã là chữ thì 422 with data set "dataset "chữ""
+dat	pest	-	tests/Feature/AiModelGiaTest.php	giá: model có trong bảng giá dùng giá riêng; model lạ dùng giá mặc định, giá âm thanh bằng giá vào
+dat	pest	-	tests/Feature/AiModelGiaTest.php	chi phí: phần âm thanh tính giá âm thanh; mảng giá hai khoá vẫn tính như cũ; token âm thanh lớn hơn token vào không làm âm
+dat	pest	-	tests/Feature/AiModelGiaTest.php	docModels, docPrices: đọc đúng, bỏ dòng trống; xuất rồi đọc lại ra cùng mảng; chuỗi rỗng là mảng rỗng
+dat	pest	-	tests/Feature/AiModelGiaTest.php	docModels: báo lỗi có số dòng with data set "dataset "thiếu dấu bằng""
+dat	pest	-	tests/Feature/AiModelGiaTest.php	docModels: báo lỗi có số dòng with data set "dataset "thiếu model""
+dat	pest	-	tests/Feature/AiModelGiaTest.php	docModels: báo lỗi có số dòng with data set "dataset "loại lạ""
+dat	pest	-	tests/Feature/AiModelGiaTest.php	docModels: báo lỗi có số dòng with data set "dataset "loại lặp""
+dat	pest	-	tests/Feature/AiModelGiaTest.php	docModels: báo lỗi có số dòng with data set "dataset "model có khoảng trắng""
+dat	pest	-	tests/Feature/AiModelGiaTest.php	docPrices: báo lỗi có số dòng; quá 20 model là lỗi with data set "dataset "thiếu số""
+dat	pest	-	tests/Feature/AiModelGiaTest.php	docPrices: báo lỗi có số dòng; quá 20 model là lỗi with data set "dataset "số âm""
+dat	pest	-	tests/Feature/AiModelGiaTest.php	docPrices: báo lỗi có số dòng; quá 20 model là lỗi with data set "dataset "dấu phẩy thập phân""
+dat	pest	-	tests/Feature/AiModelGiaTest.php	docPrices: báo lỗi có số dòng; quá 20 model là lỗi with data set "dataset "quá 1000""
+dat	pest	-	tests/Feature/AiModelGiaTest.php	docPrices: báo lỗi có số dòng; quá 20 model là lỗi with data set "dataset "chữ""
+dat	pest	-	tests/Feature/AiModelGiaTest.php	docPrices: báo lỗi có số dòng; quá 20 model là lỗi with data set "dataset "model lặp""
+dat	pest	-	tests/Feature/AiModelGiaTest.php	docPrices: báo lỗi có số dòng; quá 20 model là lỗi with data set "dataset "thiếu dấu bằng""
+dat	pest	-	tests/Feature/AiModelGiaTest.php	docPrices: báo lỗi có số dòng; quá 20 model là lỗi with data set "dataset "quá 20 model""
+dat	pest	-	tests/Feature/AiModelGiaTest.php	cài đặt sai kiểu trong database thì dùng mặc định
+dat	pest	-	tests/Feature/AiModelGiaTest.php	LOAI_GOI_MODEL chứa mọi loại có prompt, dịch máy và chép lời thoại
+dat	pest	-	tests/Feature/AiModelGiaTest.php	model theo chức năng: lượt word gửi và ghi model riêng; translate vẫn model mặc định; chi phí theo giá của model
+dat	pest	-	tests/Feature/AiModelGiaTest.php	đổi model của word: bộ nhớ của word bắt đầu lại, bộ nhớ của lookup còn nguyên
+dat	pest	-	tests/Feature/AiModelGiaTest.php	dịch máy dùng model của mt
 dat	pest	-	tests/Feature/AiNguPhapTest.php	giải thích phần 1 (Bảng mạo từ): chữ gửi đi có bảng và phần tóm tắt, không có phần Ví dụ
 dat	pest	-	tests/Feature/AiNguPhapTest.php	phần 0 (Ví dụ) có câu ví dụ kèm nghĩa; bài không có h2 thì phần 0 là cả bài, có cặp k: x
 dat	pest	-	tests/Feature/AiNguPhapTest.php	phần ngoài phạm vi, số âm, chữ thì 422; bài nháp và bài không có thì 404; không gọi AI
@@ -393,6 +418,7 @@ dat	pest	-	tests/Feature/AiThongKeTest.php	từng cột của một ngày đúng
 dat	pest	-	tests/Feature/AiThongKeTest.php	theo loại 7 ngày; hôm nay so với trần chỉ đếm lượt tới nhà cung cấp
 dat	pest	-	tests/Feature/AiThongKeTest.php	chấm phát âm không tính vào lượt của Gemini; đếm riêng lượt hôm nay và phút Azure trong tháng (giờ UTC)
 dat	pest	-	tests/Feature/AiThongKeTest.php	trang mở được khi chưa có lượt nào và khi có số liệu
+dat	pest	-	tests/Feature/AiThongKeTest.php	G5 việc lẻ 0: theo tháng và chức năng: lượt, số người không trùng, dòng không có người không đếm, chi phí mỗi người, dòng tổng, ranh giới tháng giờ Thái Bình Dương
 dat	pest	-	tests/Feature/AiThuLenhTest.php	mọi câu đúng: gửi đúng 60 lượt, khoá chỉ ở đầu x-goog-api-key; hai file kết quả không chứa khoá; mã 0
 dat	pest	-	tests/Feature/AiThuLenhTest.php	37/40 đúng khuôn thì mã 1; 38/40 thì vẫn đạt with data set "(3, 1)"
 dat	pest	-	tests/Feature/AiThuLenhTest.php	37/40 đúng khuôn thì mã 1; 38/40 thì vẫn đạt with data set "(2, 0)"
@@ -412,6 +438,8 @@ dat	pest	-	tests/Feature/AiTranTest.php	chi phí quy đổi trong ngày chạm t
 dat	pest	-	tests/Feature/AiTranTest.php	đủ số lượt gọi cùng lúc: chặn; nhả một chỗ thì gọi được
 dat	pest	-	tests/Feature/AiTranTest.php	bộ nối ném lỗi thì chỗ gọi vẫn được nhả
 dat	pest	-	tests/Feature/AiTranTest.php	lượt trúng cache không bị trần chặn
+dat	pest	-	tests/Feature/AiTranTest.php	G5 việc lẻ 0: chi phí từ đầu tháng (giờ Thái Bình Dương) chạm trần tháng: 503 ai_het_ngan_sach kèm reset_at, không gọi AI, không trừ lượt, nhật ký blocked; lượt trúng bộ nhớ vẫn trả lời; sang tháng mới gọi lại được
+dat	pest	-	tests/Feature/AiTranTest.php	G5 việc lẻ 0: tranDangCham theo thứ tự chi phí tháng, phút, ngày, chi phí ngày; ba trần cũ vẫn ai_qua_tai
 dat	pest	-	tests/Feature/AiTroChuyenTest.php	mở cuộc theo tình huống, gửi tin: lưu hai tin đúng vai, đúng request_id, cập nhật số tin, tiêu đề
 dat	pest	-	tests/Feature/AiTroChuyenTest.php	gửi hai tin liền nhau trong cùng cuộc: lượt hai nhận lượt một trong lịch sử, đủ bốn tin
 dat	pest	-	tests/Feature/AiTroChuyenTest.php	cuộc dài 40 tin: AI chỉ nhận tin 31 đến 40, cũ trước, không có tin 30; tin dài bị cắt 300 ký tự
@@ -693,6 +721,7 @@ dat	pest	-	tests/Feature/DichMayLenhTest.php	câu trả lời sai khuôn: lô đ
 dat	pest	-	tests/Feature/DichMayLenhTest.php	lỗi tạm thời ba lần liền: dừng mã 0, giữ phần đã lưu, nghỉ 30 giây giữa các lần thử
 dat	pest	-	tests/Feature/DichMayLenhTest.php	lỗi cấu hình: dừng mã 1, không lưu gì; bị chặn thì bỏ lô đó và đi tiếp
 dat	pest	-	tests/Feature/DichMayLenhTest.php	đã dùng nửa hạn mức ngày (cả lượt của người học): dừng trước khi gọi, báo rõ
+dat	pest	-	tests/Feature/DichMayLenhTest.php	G5 việc lẻ 0: chạm trần chi phí tháng thì dừng ngay, không ngủ chờ, không gọi AI
 dat	pest	-	tests/Feature/DichMayTest.php	hopLe: mỗi luật một ca trượt with data set "dataset "rỗng""
 dat	pest	-	tests/Feature/DichMayTest.php	hopLe: mỗi luật một ca trượt with data set "dataset "quá dài""
 dat	pest	-	tests/Feature/DichMayTest.php	hopLe: mỗi luật một ca trượt with data set "dataset "còn chữ Việt""
@@ -1254,6 +1283,7 @@ dat	pest	-	tests/Feature/TongQuanTest.php	cảnh báo 2: AI bật, thiếu khoá
 dat	pest	-	tests/Feature/TongQuanTest.php	cảnh báo 3: lượt bị chặn hôm nay thì có, hôm qua (giờ Thái Bình Dương) thì không; 80% trần lượt có, 79% không
 dat	pest	-	tests/Feature/TongQuanTest.php	cảnh báo 4: Azure dùng tới ngưỡng giây của tháng thì báo đang dùng bản dự phòng
 dat	pest	-	tests/Feature/TongQuanTest.php	cảnh báo 5: job lỗi và lượt nhập hỏng; không cảnh báo nào thì trang không có vùng alert; trang không lộ khoá
+dat	pest	-	tests/Feature/TongQuanTest.php	G5 việc lẻ 0: trần chi phí tháng: dưới 80% không báo, từ 80% báo, chạm thì báo đã chạm; người không có ai.manage không thấy
 dat	pest	-	tests/Feature/TraTuApiTest.php	"zahlen" và "zählen": từ đúng từng chữ đứng đầu, rồi dạng khác (số nhiều), rồi từ gần giống
 dat	pest	-	tests/Feature/TraTuApiTest.php	gõ không dấu ở 4 thứ tiếng: Đức (ö → o hoặc oe), Việt, Anh, Trung; nghĩa trùng đứng trước nghĩa chứa
 dat	pest	-	tests/Feature/TraTuApiTest.php	chữ quá ngắn, ký tự đại diện, thẻ nháp và thẻ riêng của người khác không ra
