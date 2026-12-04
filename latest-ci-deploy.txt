@@ -1,8 +1,8 @@
 workflow: ci  job: deploy  status: success
-commit: 506aa99d55a6b3f347b99609304fb4a6d9e24115  ref: main  run: 47386094785
+commit: ec0394879840c676f98f1d410e9c92854e5e888c  ref: main  run: 47398870140
 
-✔ Web đã chạy bản 20261204173418-506aa99 sau khoảng 0 giây
-✔ /up trả 200 (20261204173418-506aa99)
+✔ Web đã chạy bản 20261204190539-ec03948 sau khoảng 0 giây
+✔ /up trả 200 (20261204190539-ec03948)
 
 ----- cuối log -----
 Installing dependencies from lock file
@@ -403,41 +403,39 @@ public/build/assets/patrick-hand-latin-400-normal-B7HHA2Vw.woff2          23.94 
 public/build/assets/app-DLvPcsfv.css                                      55.77 kB │ gzip:  10.94 kB
 public/build/assets/theme-DdrmxCdk.css                                   718.56 kB │ gzip:  73.30 kB
 public/build/assets/app-BvRk9kiK.js                                        0.00 kB │ gzip:   0.02 kB
-public/build/assets/TroGiup-BTwtLyy1.js                                    1.19 kB │ gzip:   0.59 kB
-public/build/assets/chung-Bhs4WL3T.js                                      1.22 kB │ gzip:   0.69 kB
-public/build/assets/TabHoiAi-Ba6YUSgS.js                                   1.38 kB │ gzip:   0.65 kB
-public/build/assets/YeuCau-CYzG6o6-.js                                     2.85 kB │ gzip:   1.33 kB
-public/build/assets/LienHe-BsAEmolL.js                                     3.55 kB │ gzip:   1.49 kB
-public/build/assets/XemBaiHocAi-B_AduF9K.js                                4.26 kB │ gzip:   1.63 kB
-public/build/assets/CuocTroChuyen-BospvkBr.js                              4.33 kB │ gzip:   1.64 kB
-public/build/assets/HoiAi-CFEeme1p.js                                      9.77 kB │ gzip:   3.24 kB
-public/build/assets/en-Bs_YSlQS.js                                        38.80 kB │ gzip:  14.66 kB
-public/build/assets/taiKhoan-BHkEQYvu.js                                  63.75 kB │ gzip:  23.88 kB
-public/build/assets/main-CAptzEh3.js                                     601.86 kB │ gzip: 173.71 kB
+public/build/assets/TroGiup-D8XAmD_o.js                                    1.19 kB │ gzip:   0.59 kB
+public/build/assets/chung-X6YDth_x.js                                      1.22 kB │ gzip:   0.69 kB
+public/build/assets/TabHoiAi-C7Q3hpLp.js                                   1.38 kB │ gzip:   0.65 kB
+public/build/assets/YeuCau-CN8Jp5tj.js                                     2.85 kB │ gzip:   1.33 kB
+public/build/assets/LienHe-au-kGxRv.js                                     3.55 kB │ gzip:   1.49 kB
+public/build/assets/XemBaiHocAi-D5exqhyp.js                                4.26 kB │ gzip:   1.63 kB
+public/build/assets/CuocTroChuyen-B7838Krh.js                              4.33 kB │ gzip:   1.64 kB
+public/build/assets/HoiAi-BLrqrXOJ.js                                      9.77 kB │ gzip:   3.24 kB
+public/build/assets/en-vbTlwrjK.js                                        39.13 kB │ gzip:  14.77 kB
+public/build/assets/taiKhoan-DjTwY98K.js                                  64.15 kB │ gzip:  24.00 kB
+public/build/assets/main-Dt18uWqs.js                                     602.02 kB │ gzip: 173.81 kB
 
 [33m[plugin builtin:vite-reporter] 
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 1.36s[39m
--rw-r--r-- 1 runner runner 17M Dec  4 17:34 /tmp/20261204173418-506aa99.tgz
+[32m✓ built in 1.00s[39m
+-rw-r--r-- 1 runner runner 17M Dec  4 19:05 /tmp/20261204190539-ec03948.tgz
 Trước deploy: /up trả 200
-Bản đang chạy: 20261204154739-ce8d27c
-Dung lượng: 122M	releases/20261204073425-6891bcb
+Bản đang chạy: 20261204173418-506aa99
 Dung lượng: 122M	releases/20261204154739-ce8d27c
-Dung lượng: 167M	shared
+Dung lượng: 122M	releases/20261204173418-506aa99
+Dung lượng: 168M	shared
 Dung lượng: 30M	.
-Nhịp trong 10 phút qua: 10/10 (cần ít nhất 9).
-== Giải nén 20261204173418-506aa99
+Nhịp trong 10 phút qua: 8/10 (cần ít nhất 9).
+== Giải nén 20261204190539-ec03948
 == Cập nhật .env (giữ APP_KEY cũ)
 == Sao lưu database (khi có migration mới, giữ 7 bản)
-Đã sao lưu: 20261204173529-20261204173418-506aa99.sql.gz (4.4 MB), đang giữ 7 bản
+Không có migration mới, không sao lưu
 == Migration
 
-   INFO  Running migrations.  
-
-  2027_01_19_000001_bai_nghe ................................... 141.26ms DONE
+   INFO  Nothing to migrate.  
 
 == Dữ liệu khởi tạo (seed.sql: ngôn ngữ, khoá học, vai trò; chạy lại không nhân đôi, không đè chỗ đã sửa trong admin)
 
@@ -447,24 +445,24 @@ Nhịp trong 10 phút qua: 10/10 (cần ít nhất 9).
 
    INFO  Caching framework bootstrap, configuration, and metadata.  
 
-  config ........................................................ 78.61ms DONE
-  events ....................................................... 278.13ms DONE
-  routes ........................................................ 73.29ms DONE
+  config ........................................................ 95.91ms DONE
+  events ......................................................... 5.38ms DONE
+  routes ....................................................... 119.00ms DONE
   views .......................................................... 1 giây DONE
-  blade-icons .................................................... 4.80ms DONE
-  filament ...................................................... 10.25ms DONE
+  blade-icons .................................................... 5.92ms DONE
+  filament ....................................................... 9.26ms DONE
 
-== Đổi current sang 20261204173418-506aa99
+== Đổi current sang 20261204190539-ec03948
 
    INFO  Broadcasting queue restart signal.  
 
 == Giữ 2 bản gần nhất (và luôn giữ bản tốt gần nhất, bản vừa chạy trước, để còn chỗ quay lại)
 == Dung lượng (gói Free: 1 GB tính chung file, mail và database)
-Thư mục app: 440M
-Cả thư mục nhà: 446M
+Thư mục app: 441M
+Cả thư mục nhà: 447M
 Database: 52.0M (99 bảng)
 Nội dung: 11882 thẻ, 620 chủ đề nhỏ, 219 bài ngữ pháp, 6887 câu bài tập, 889 động từ, 21750 file audio
 Sao lưu: 7 bản, 28.1 MB
-Xong: 20261204173418-506aa99
-✔ Web đã chạy bản 20261204173418-506aa99 sau khoảng 0 giây
-✔ /up trả 200 (20261204173418-506aa99)
+Xong: 20261204190539-ec03948
+✔ Web đã chạy bản 20261204190539-ec03948 sau khoảng 0 giây
+✔ /up trả 200 (20261204190539-ec03948)
