@@ -619,7 +619,7 @@ dat	pest	-	tests/Feature/CheDoHocTest.php	Đặt câu trong một chủ đề kh
 dat	pest	-	tests/Feature/CheDoHocTest.php	lượt chấm ở các chế độ được xu theo chế độ: Hỗn hợp 20, Listening 15, Khó được nửa
 dat	pest	-	tests/Feature/ChepLoiThoaiTest.php	công tắc tắt: người học 503 chep_ai_tat, quản trị vẫn xin được; cổng AI chưa sẵn sàng bị từ chối đúng mã
 dat	pest	-	tests/Feature/ChepLoiThoaiTest.php	lần đầu tạo dòng pending; gọi lại vẫn pending, không thêm dòng; đã ok thì trả ngay, không tính lượt
-hong	pest	-	tests/Feature/ChepLoiThoaiTest.php	chạm trần chi phí tháng: từ chối, không tạo dòng; lệnh nền gặp trần thì dừng, không gọi AI
+dat	pest	-	tests/Feature/ChepLoiThoaiTest.php	chạm trần chi phí tháng: từ chối, không tạo dòng; lệnh nền gặp trần thì dừng, không gọi AI
 dat	pest	-	tests/Feature/ChepLoiThoaiTest.php	lệnh nền: câu và mốc đúng; ai_requests transcribe có token, chi phí, user_id NULL; gửi giới hạn số phút
 dat	pest	-	tests/Feature/ChepLoiThoaiTest.php	lệnh nền: lỗi lần một giữ pending, lần hai thành error; error chưa hết hạn 502, hết hạn thì xếp lại
 dat	pest	-	tests/Feature/ChepLoiThoaiTest.php	lệnh nền cắt còn 600 câu; 0 câu là lỗi
@@ -814,7 +814,7 @@ dat	pest	-	tests/Feature/DoViecHocTest.php	trang quản trị: users.view mở �
 dat	pest	-	tests/Feature/DonKhachTest.php	--thu chỉ đếm, không xoá; chạy thật thì xoá dữ liệu học của khách, giữ dòng users; người học khác còn nguyên
 dat	pest	-	tests/Feature/DonKhachTest.php	không có tài khoản khách thì từ chối, không xoá gì
 dat	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	mọi route api có tham số đều có trong bảng, và bảng không có route đã bỏ
-hong	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	test được dẫn tên có thật, đúng tên
+dat	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	test được dẫn tên có thật, đúng tên
 dat	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	thẻ riêng của người A: người B đọc, tạm ngưng đều 404, không ghi gì; chính A thì được
 dat	pest	-	tests/Feature/DungLuongTest.php	in dung lượng database và số bảng, rồi số nội dung đã xuất bản, theo dạng deploy ghi lại
 dat	pest	-	tests/Feature/DungLuongTest.php	không đo được database thì báo lỗi mà không lộ chi tiết kết nối
@@ -969,7 +969,7 @@ dat	pest	-	tests/Feature/NgheApiTest.php	khách xem thử: xem thư viện đư�
 dat	pest	-	tests/Feature/NgheApiTest.php	link lạ, lời thoại trống hay quá dài, tên 121 ký tự: 422 đúng ô, không tạo gì
 dat	pest	-	tests/Feature/NgheApiTest.php	sửa lời thoại xoá tiến độ của bài; sửa tên mà giữ nguyên lời thoại thì tiến độ còn
 dat	pest	-	tests/Feature/NgheApiTest.php	hạn mức: gói mở tạo được tới 50, bài thứ 51 báo nghe_du_so; gói free bài thứ 4 báo kèm limit 3; xoá một bài thì tạo lại được
-hong	pest	-	tests/Feature/NgheApiTest.php	G5 tuần 4: POST nghe/phu-de trả lời thoại đã tách câu; link lạ 422 ở url; meta.subtitles theo nguồn
+dat	pest	-	tests/Feature/NgheApiTest.php	G5 tuần 4: POST nghe/phu-de trả lời thoại đã tách câu; link lạ 422 ở url; meta.subtitles theo nguồn
 dat	pest	-	tests/Feature/NgheApiTest.php	G5 tuần 4: phụ đề — khách xem thử 403 và meta.subtitles sai; chưa đăng nhập 401; quá 10 lần một phút 429
 dat	pest	-	tests/Feature/NgheThuVienTest.php	thư viện: chỉ bài đã xuất bản, xếp theo cấp (chưa xếp cấp cuối) rồi thứ tự; nháp, ẩn, xoá không có
 dat	pest	-	tests/Feature/NgheThuVienTest.php	chi tiết bài file có audio_url, bài YouTube có video_id; câu có mốc
@@ -1272,7 +1272,7 @@ dat	pest	-	tests/Feature/RouteBaoVeTest.php	có route api để kiểm (danh sá
 dat	pest	-	tests/Feature/RouteBaoVeTest.php	mọi route api/v1 có đăng nhập sanctum, khách xem thử và giới hạn tần suất, trừ danh sách công khai
 dat	pest	-	tests/Feature/RouteBaoVeTest.php	route công khai ghi trong danh sách phải còn tồn tại (danh sách không cũ)
 dat	pest	-	tests/Feature/RouteBaoVeTest.php	gọi thật: chưa đăng nhập thì 401 ở một route đọc và một route ghi
-hong	pest	-	tests/Feature/RutTuTest.php	gợi ý đúng khuôn; mục rỗng, mục trùng bị bỏ; câu ví dụ không có trong bài bị bỏ; have đúng; nhật ký không có lời thoại
+dat	pest	-	tests/Feature/RutTuTest.php	gợi ý đúng khuôn; mục trùng bị bỏ; câu ví dụ không có trong bài bị bỏ; have đúng; nhật ký không có lời thoại
 dat	pest	-	tests/Feature/RutTuTest.php	văn bản cắt ở 6.000 ký tự và báo truncated; bài dưới 3 câu 422; bài nháp và bài riêng người khác 404; khách 403
 dat	pest	-	tests/Feature/RutTuTest.php	lưu vào bộ mới: thẻ có nghĩa, ví dụ, extra.origin ai, nhãn ai ở bộ; mục have bị bỏ qua và đếm
 dat	pest	-	tests/Feature/RutTuTest.php	lưu vào bộ có sẵn; de lệch gợi ý 409; chỉ số lạ 422; bộ của người khác 404; bộ đầy và hết lượt bộ không lưu gì
