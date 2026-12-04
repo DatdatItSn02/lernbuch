@@ -1,0 +1,197 @@
+workflow: cong-beta  job: cong-beta-do-viec-hoc  status: success
+commit: e96915d3e03123f97467ae0c62fd8b633ac6fd57  ref: main  run: 47261622558
+
+✔ app:do-viec-hoc chạy được trên web thật
+
+----- cuối log -----
+✔ app:do-viec-hoc chạy được trên web thật
+{
+    "luc": 1796355978,
+    "moi": {
+        "bay_ngay": 3,
+        "ba_muoi_ngay": 3
+    },
+    "hang_ngay": [
+        {
+            "ngay": "2026-12-04",
+            "nguoi": 0
+        },
+        {
+            "ngay": "2026-12-03",
+            "nguoi": 1
+        },
+        {
+            "ngay": "2026-12-02",
+            "nguoi": 0
+        },
+        {
+            "ngay": "2026-12-01",
+            "nguoi": 0
+        },
+        {
+            "ngay": "2026-11-30",
+            "nguoi": 0
+        },
+        {
+            "ngay": "2026-11-29",
+            "nguoi": 0
+        },
+        {
+            "ngay": "2026-11-28",
+            "nguoi": 2
+        },
+        {
+            "ngay": "2026-11-27",
+            "nguoi": 0
+        },
+        {
+            "ngay": "2026-11-26",
+            "nguoi": 0
+        },
+        {
+            "ngay": "2026-11-25",
+            "nguoi": 0
+        },
+        {
+            "ngay": "2026-11-24",
+            "nguoi": 0
+        },
+        {
+            "ngay": "2026-11-23",
+            "nguoi": 0
+        },
+        {
+            "ngay": "2026-11-22",
+            "nguoi": 0
+        },
+        {
+            "ngay": "2026-11-21",
+            "nguoi": 0
+        },
+        {
+            "ngay": "2026-11-20",
+            "nguoi": 0
+        },
+        {
+            "ngay": "2026-11-19",
+            "nguoi": 0
+        },
+        {
+            "ngay": "2026-11-18",
+            "nguoi": 0
+        },
+        {
+            "ngay": "2026-11-17",
+            "nguoi": 0
+        },
+        {
+            "ngay": "2026-11-16",
+            "nguoi": 0
+        },
+        {
+            "ngay": "2026-11-15",
+            "nguoi": 0
+        },
+        {
+            "ngay": "2026-11-14",
+            "nguoi": 0
+        },
+        {
+            "ngay": "2026-11-13",
+            "nguoi": 0
+        },
+        {
+            "ngay": "2026-11-12",
+            "nguoi": 0
+        },
+        {
+            "ngay": "2026-11-11",
+            "nguoi": 0
+        },
+        {
+            "ngay": "2026-11-10",
+            "nguoi": 0
+        },
+        {
+            "ngay": "2026-11-09",
+            "nguoi": 0
+        },
+        {
+            "ngay": "2026-11-08",
+            "nguoi": 0
+        },
+        {
+            "ngay": "2026-11-07",
+            "nguoi": 0
+        },
+        {
+            "ngay": "2026-11-06",
+            "nguoi": 0
+        },
+        {
+            "ngay": "2026-11-05",
+            "nguoi": 0
+        }
+    ],
+    "quay_lai": [
+        {
+            "tuan": "2026-W49",
+            "so_nguoi": 0,
+            "d1": null,
+            "d7": null
+        },
+        {
+            "tuan": "2026-W48",
+            "so_nguoi": 3,
+            "d1": 0,
+            "d7": null
+        },
+        {
+            "tuan": "2026-W47",
+            "so_nguoi": 0,
+            "d1": null,
+            "d7": null
+        },
+        {
+            "tuan": "2026-W46",
+            "so_nguoi": 0,
+            "d1": null,
+            "d7": null
+        },
+        {
+            "tuan": "2026-W45",
+            "so_nguoi": 0,
+            "d1": null,
+            "d7": null
+        },
+        {
+            "tuan": "2026-W44",
+            "so_nguoi": 0,
+            "d1": null,
+            "d7": null
+        },
+        {
+            "tuan": "2026-W43",
+            "so_nguoi": 0,
+            "d1": null,
+            "d7": null
+        },
+        {
+            "tuan": "2026-W42",
+            "so_nguoi": 0,
+            "d1": null,
+            "d7": null
+        }
+    ],
+    "pheu": {
+        "dang_ky": 3,
+        "xac_minh": 2,
+        "hoc_1": 2,
+        "hoc_2": 1
+    },
+    "trung_binh": {
+        "the_moi_ngay": 3,
+        "phut_moi_ngay": 1.2,
+        "dat_muc_tieu": 0
+    }
+}
