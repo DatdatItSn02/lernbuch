@@ -179,6 +179,9 @@ dat	pest	-	tests/Feature/AiBoNoiTest.php	lỗi tạm thời hai lần: báo lỗ
 dat	pest	-	tests/Feature/AiBoNoiTest.php	lần một mất 19 giây: không còn đủ 3 giây nên không thử lại
 dat	pest	-	tests/Feature/AiBoNoiTest.php	lỗi cấu hình gọi 1 lần (503); bị chặn vì an toàn: 422; cả hai không trừ lượt
 dat	pest	-	tests/Feature/AiBoNoiTest.php	Gemini thật lỗi 500 hai lần: thân trả về và nhật ký không chứa khoá
+dat	pest	-	tests/Feature/AiBoNoiTest.php	G5 việc lẻ 0: có link video thì phần video đứng trước phần chữ, có fps thì có videoMetadata; voiCho giữ link và fps
+dat	pest	-	tests/Feature/AiBoNoiTest.php	G5 việc lẻ 0: token âm thanh đọc từ promptTokensDetails (modality AUDIO); thiếu thì 0
+dat	pest	-	tests/Feature/AiBoNoiTest.php	G5 việc lẻ 0: OpenAI tương thích từ chối link video mà không gọi mạng; AI giả trả mẫu transcribe
 dat	pest	-	tests/Feature/AiCacheTest.php	hỏi lại cùng thẻ: chỉ gọi AI một lần, lần hai lấy từ cache, không trừ lượt, đếm số lần dùng
 dat	pest	-	tests/Feature/AiCacheTest.php	người thứ hai cùng trình độ lấy từ cache; khác trình độ thì gọi lại
 dat	pest	-	tests/Feature/AiCacheTest.php	khoá cache: giống nhau khi chỉ khác khoảng trắng hay dạng Unicode; khác nhau khi khác hoa thường
@@ -465,6 +468,7 @@ dat	pest	-	tests/Feature/AiTuoiDongYTest.php	chưa đồng ý: ai_can_dong_y; đ
 dat	pest	-	tests/Feature/AiTuoiDongYTest.php	đồng ý bản lời đồng ý cũ coi như chưa đồng ý; gửi sai phiên bản hay thiếu ô thì 422
 dat	pest	-	tests/Feature/AiTuoiDongYTest.php	ô Tuổi tối thiểu đặt 16 trong database: vẫn dùng 18
 dat	pest	-	tests/Feature/AiTuoiDongYTest.php	trang người học: có users.manage thì sửa được ngày sinh, có nhật ký kèm lý do; thiếu quyền thì không thấy nút
+dat	pest	-	tests/Feature/AiTuoiDongYTest.php	G5 việc lẻ 0: người đã đồng ý bản 2026-11 được hỏi lại; bật bậc trả tiền thì mọi người hỏi lại với bản paid, tắt lại cũng hỏi lại; gửi sai bậc 422
 dat	pest	-	tests/Feature/AiVietCauTest.php	chấm câu: gửi từ bắt buộc và nghĩa; lưu writing_submissions đủ cột; trả saved
 dat	pest	-	tests/Feature/AiVietCauTest.php	lượt lấy từ cache cũng được lưu, kèm mã dòng nhật ký của lượt đó
 dat	pest	-	tests/Feature/AiVietCauTest.php	thẻ không xem được (nháp, của người khác, không có) thì 404, không gọi AI, không lưu
@@ -761,6 +765,28 @@ dat	pest	-	tests/Feature/DienTapLenhTest.php	dem-bang --so-voi: chỉ in bảng 
 dat	pest	-	tests/Feature/DienTapLenhTest.php	thu-trang: gọi đủ sáu trang với tư cách khách, in mã và thời gian, mã 0 khi không trang nào từ 500
 dat	pest	-	tests/Feature/DienTapLenhTest.php	thu-trang: trang lỗi 500 (kể cả ném ngoại lệ) thì mã 1; trang sai dạng bị từ chối
 dat	pest	-	tests/Feature/DienTapLenhTest.php	nap-sao-luu: chặn web thật (production hoặc database lernbuch_app), thiếu --force, sai file; đủ điều kiện thì gọi công cụ với file tạm và nội dung giải nén
+dat	pest	-	tests/Feature/DoLoiThoaiTest.php	không --chay: chỉ liệt kê bài YouTube của thư viện có mốc, đủ câu; không gọi AI, không ghi gì
+dat	pest	-	tests/Feature/DoLoiThoaiTest.php	chưa có bài nào: báo, thoát 0
+dat	pest	-	tests/Feature/DoLoiThoaiTest.php	bài của người học không được đo dù truyền mã
+dat	pest	-	tests/Feature/DoLoiThoaiTest.php	--chay: lời thoại giống hệt thì từ sai 0% và lệch 0; ghi ai_requests transcribe; gửi link video; không in chữ nào của lời thoại
+hong	pest	-	tests/Feature/DoLoiThoaiTest.php	sai một từ trong mười một: từ sai 9,1%; mốc lùi được đếm
+dat	pest	-	tests/Feature/DoLoiThoaiTest.php	JSON hỏng, bộ nối lỗi, lời thoại rỗng: đúng trạng thái, thoát 1; lời ra chạm trần token thì ghi có thể bị cắt
+dat	pest	-	tests/Feature/DoLoiThoaiTest.php	chạm trần: dừng, không gọi AI, thoát 1
+dat	pest	-	tests/Feature/DoLoiThoaiTest.php	tham số sai thoát 2, không gọi AI with data set "dataset "mã video 10 ký tự""
+dat	pest	-	tests/Feature/DoLoiThoaiTest.php	tham số sai thoát 2, không gọi AI with data set "dataset "mã video có ký tự lạ""
+dat	pest	-	tests/Feature/DoLoiThoaiTest.php	tham số sai thoát 2, không gọi AI with data set "dataset "sáu video""
+dat	pest	-	tests/Feature/DoLoiThoaiTest.php	tham số sai thoát 2, không gọi AI with data set "dataset "fps 0""
+dat	pest	-	tests/Feature/DoLoiThoaiTest.php	tham số sai thoát 2, không gọi AI with data set "dataset "fps chữ""
+dat	pest	-	tests/Feature/DoLoiThoaiTest.php	tham số sai thoát 2, không gọi AI with data set "dataset "model có dấu cách""
+dat	pest	-	tests/Feature/DoLoiThoaiTest.php	tham số sai thoát 2, không gọi AI with data set "dataset "bài không phải số""
+dat	pest	-	tests/Feature/DoLoiThoaiTest.php	tiLeTuSai: bảng ca with data set "dataset "rỗng""
+dat	pest	-	tests/Feature/DoLoiThoaiTest.php	tiLeTuSai: bảng ca with data set "dataset "giống hệt, khác hoa thường và dấu câu""
+dat	pest	-	tests/Feature/DoLoiThoaiTest.php	tiLeTuSai: bảng ca with data set "dataset "thêm một từ""
+dat	pest	-	tests/Feature/DoLoiThoaiTest.php	tiLeTuSai: bảng ca with data set "dataset "bớt một từ""
+dat	pest	-	tests/Feature/DoLoiThoaiTest.php	tiLeTuSai: bảng ca with data set "dataset "thay một từ""
+dat	pest	-	tests/Feature/DoLoiThoaiTest.php	tiLeTuSai: bảng ca with data set "dataset "AI trống""
+dat	pest	-	tests/Feature/DoLoiThoaiTest.php	tiLeTuSai: bảng ca with data set "dataset "geht's là một từ""
+dat	pest	-	tests/Feature/DoLoiThoaiTest.php	ms: đọc MM:SS và H:MM:SS; sai dạng thì null
 dat	pest	-	tests/Feature/DoViecHocTest.php	D1, D7 đúng ranh giới; hai múi giờ; tuần chưa đủ ngày là null; người không được đếm bị loại
 dat	pest	-	tests/Feature/DoViecHocTest.php	D1 null khi chưa qua hết ngày hôm sau; có khi đã qua
 dat	pest	-	tests/Feature/DoViecHocTest.php	chỉ làm bài tập cũng là ngày học; dòng toàn số 0 thì không
