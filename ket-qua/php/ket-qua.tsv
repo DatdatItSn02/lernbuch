@@ -769,7 +769,7 @@ dat	pest	-	tests/Feature/DoLoiThoaiTest.php	không --chay: chỉ liệt kê bài
 dat	pest	-	tests/Feature/DoLoiThoaiTest.php	chưa có bài nào: báo, thoát 0
 dat	pest	-	tests/Feature/DoLoiThoaiTest.php	bài của người học không được đo dù truyền mã
 dat	pest	-	tests/Feature/DoLoiThoaiTest.php	--chay: lời thoại giống hệt thì từ sai 0% và lệch 0; ghi ai_requests transcribe; gửi link video; không in chữ nào của lời thoại
-hong	pest	-	tests/Feature/DoLoiThoaiTest.php	sai một từ trong mười một: từ sai 9,1%; mốc lùi được đếm
+dat	pest	-	tests/Feature/DoLoiThoaiTest.php	sai một từ trong mười một: từ sai 9,1%; mốc lùi được đếm
 dat	pest	-	tests/Feature/DoLoiThoaiTest.php	JSON hỏng, bộ nối lỗi, lời thoại rỗng: đúng trạng thái, thoát 1; lời ra chạm trần token thì ghi có thể bị cắt
 dat	pest	-	tests/Feature/DoLoiThoaiTest.php	chạm trần: dừng, không gọi AI, thoát 1
 dat	pest	-	tests/Feature/DoLoiThoaiTest.php	tham số sai thoát 2, không gọi AI with data set "dataset "mã video 10 ký tự""
