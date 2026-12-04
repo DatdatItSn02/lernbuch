@@ -35,9 +35,10 @@ class NguoiHocThuSeeder extends Seeder
      * 20: Cài đặt bổ sung, tạm ngưng, sổ tay câu sai của G3 tuần 5 (tests/e2e/tuan5.spec.ts);
      * 21: lọc theo tiến độ, dạng động từ, gợi ý tra từ của G3 tuần 6 (tests/e2e/tuan6.spec.ts; tiến độ mẫu ghi ở NoiDungThuSeeder::tienDoMau);
      * 22: mục tiêu ngày, Thành tích, nhắc học của G3 tuần 7 (tests/e2e/tuan7.spec.ts);
-     * 23: tải dữ liệu, xoá tài khoản; 24: chưa đồng ý điều khoản phiên bản hiện tại (G3 tuần 8, tests/e2e/tuan8.spec.ts).
+     * 23: tải dữ liệu, xoá tài khoản; 24: chưa đồng ý điều khoản phiên bản hiện tại (G3 tuần 8, tests/e2e/tuan8.spec.ts);
+     * 25: học khi mất mạng, Sổ lỗi (G3 tuần 9, tests/e2e/tuan9.spec.ts; vài thẻ đã học ghi ở NoiDungThuSeeder::tienDoMau).
      */
-    public const SO_TAI_KHOAN_HOC = 24;
+    public const SO_TAI_KHOAN_HOC = 25;
 
     /** Tài khoản xin xoá trong tests/e2e/tuan8.spec.ts; mỗi lần chạy seeder thì về bình thường (đang học, không yêu cầu dữ liệu nào). */
     public const TAI_KHOAN_XOA = [23];
@@ -52,6 +53,9 @@ class NguoiHocThuSeeder extends Seeder
     public const TAI_KHOAN_TUAN_7 = [22];
 
     public const XU_TUAN_7 = 400;
+
+    /** Tài khoản của tests/e2e/tuan9.spec.ts; mỗi lần chạy seeder thì xoá dữ liệu học, sổ tay, kết quả bài tập, bài đã đọc. */
+    public const TAI_KHOAN_TUAN_9 = [25];
 
     /** Tài khoản dùng giao diện tiếng Anh; mỗi lần chạy seeder thì đặt lại ui_locale = en. */
     public const TAI_KHOAN_TIENG_ANH = [19];
@@ -107,6 +111,12 @@ class NguoiHocThuSeeder extends Seeder
 
                     DB::table('user_stats')->where('user_id', $user->id)->delete();
                     DB::table('user_stats')->insert(['user_id' => $user->id, 'coins_balance' => self::XU_TUAN_7, 'coins_total' => self::XU_TUAN_7, 'updated_at' => time()]);
+                }
+
+                if (in_array($i, self::TAI_KHOAN_TUAN_9, true)) {
+                    foreach (['user_settings', 'card_progress', 'user_card_notes', 'review_logs', 'study_sessions', 'user_daily_stats', 'exercise_runs', 'user_exercise_stats', 'user_lesson_progress'] as $bang) {
+                        DB::table($bang)->where('user_id', $user->id)->delete();
+                    }
                 }
 
                 if (in_array($i, self::TAI_KHOAN_TIENG_ANH, true)) {

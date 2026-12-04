@@ -26,10 +26,10 @@ it('tạo tài khoản chung, tài khoản học riêng cho mỗi cỡ màn hìn
         }
     }
 
-    // Một tài khoản chung, 24 tài khoản học cho mỗi cỡ màn hình, một nhân viên (chỉ nhân viên này là nhân viên)
-    expect(count($emails))->toBe(50)
-        ->and(User::query()->count())->toBe(50)
-        ->and(User::query()->whereIn('email', $emails)->whereNotNull('email_verified_at')->count())->toBe(50)
+    // Một tài khoản chung, 25 tài khoản học cho mỗi cỡ màn hình, một nhân viên (chỉ nhân viên này là nhân viên)
+    expect(count($emails))->toBe(52)
+        ->and(User::query()->count())->toBe(52)
+        ->and(User::query()->whereIn('email', $emails)->whereNotNull('email_verified_at')->count())->toBe(52)
         ->and(User::query()->where('is_staff', true)->pluck('email')->all())->toBe([NguoiHocThuSeeder::EMAIL_QUAN_TRI])
         ->and(User::query()->where('email', NguoiHocThuSeeder::EMAIL_QUAN_TRI)->firstOrFail()->hasRole('super_admin'))->toBeTrue()
         ->and(NguoiHocThuSeeder::emailHoc('dien-thoai', 3))->toBe('hoc-dien-thoai-3@lernbuch.test');
@@ -163,7 +163,7 @@ it('G3 tuần 6: tài khoản 21 có đúng hai dòng tiến độ mẫu (Brot m
             ->and((int) $dong[1]->due_at)->toBeGreaterThan(time() + 29 * 86400);
     }
     expect(DB::table('topics')->where('slug', 'banh-mi-tu-vung')->count())->toBe(1)
-        ->and(DB::table('card_progress')->count())->toBe(4);
+        ->and(DB::table('card_progress')->count())->toBe(8);   // 21 và 25 của hai cỡ màn hình, mỗi tài khoản hai dòng
 });
 
 it('G3 tuần 6: tiến độ mẫu không lỗi khi chưa có chủ đề mẫu hay chưa có tài khoản thử', function () {
@@ -214,4 +214,24 @@ it('G3 tuần 8: tài khoản 1–23 và tài khoản chung đã đồng ý đi�
         ->and(DB::table('data_requests')->where('user_id', $u->id)->exists())->toBeFalse()
         ->and(DongY::daDongY($tim(24)))->toBeFalse()
         ->and(DB::table('consents')->where('user_id', $tim(23)->id)->where('document_version', DongY::phienBan())->count())->toBe(2);
+});
+
+it('G3 tuần 9: tài khoản 25 đã đồng ý, có hai thẻ đã học đến hạn; chạy lại thì xoá sổ tay, bài đã đọc, kết quả bài tập và ghi lại tiến độ', function () {
+    $this->seed();
+    $this->seed(NguoiHocThuSeeder::class);
+    $this->seed(NoiDungThuSeeder::class);
+    $u = User::query()->where('email', NguoiHocThuSeeder::emailHoc('may-tinh', 25))->firstOrFail();
+    expect(DongY::daDongY($u))->toBeTrue()
+        ->and(DB::table('card_progress')->where('user_id', $u->id)->where('box', 1)->where('due_at', '<', time())->count())->toBe(2);
+
+    DB::table('user_card_notes')->insert(['user_id' => $u->id, 'card_id' => DB::table('card_progress')->where('user_id', $u->id)->value('card_id'), 'is_starred' => 1]);
+    DB::table('user_lesson_progress')->insert(['user_id' => $u->id, 'lesson_id' => 1, 'status' => 'read', 'read_at' => 1]);
+    DB::table('card_progress')->where('user_id', $u->id)->update(['box' => 4]);
+    $this->seed(NguoiHocThuSeeder::class);
+    $this->seed(NoiDungThuSeeder::class);
+
+    foreach (['user_card_notes', 'user_lesson_progress'] as $bang) {
+        expect(DB::table($bang)->where('user_id', $u->id)->exists())->toBeFalse();
+    }
+    expect(DB::table('card_progress')->where('user_id', $u->id)->pluck('box')->unique()->all())->toBe([1]);
 });

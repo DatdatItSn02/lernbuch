@@ -63,8 +63,9 @@ class NoiDungThuSeeder extends Seeder
 
     /**
      * Tiến độ mẫu cho test lọc theo tiến độ (G3 tuần 6): ở chủ đề "Bánh mì · bánh ngọt", tài khoản 21 của mỗi cỡ màn hình có
-     * "das Brot" mức 2 đến hạn từ hôm qua và "das Mehl" mức 5 còn 30 ngày. Xoá tiến độ cũ của tài khoản đó rồi ghi lại;
-     * không có chủ đề hay tài khoản thì thôi. Chạy sau NguoiHocThuSeeder (lúc đó mới có tài khoản).
+     * "das Brot" mức 2 đến hạn từ hôm qua và "das Mehl" mức 5 còn 30 ngày. Tài khoản 25 (G3 tuần 9, học khi mất mạng) có hai
+     * thẻ đó mức 1 đến hạn từ hôm qua. Xoá tiến độ cũ của các tài khoản đó rồi ghi lại; không có chủ đề hay tài khoản thì thôi.
+     * Chạy sau NguoiHocThuSeeder (lúc đó mới có tài khoản).
      */
     public static function tienDoMau(): void
     {
@@ -96,6 +97,20 @@ class NoiDungThuSeeder extends Seeder
                 ['user_id' => $id, 'card_id' => $the['das Mehl'], 'box' => 5, 'due_at' => $bay + 30 * 86400, 'reps' => 8, 'last_rating' => 2,
                     'first_seen_at' => $bay - 60 * 86400, 'last_seen_at' => $bay - 86400],
             ]);
+        }
+
+        foreach (NguoiHocThuSeeder::CO_MAN_HINH as $co) {
+            foreach (NguoiHocThuSeeder::TAI_KHOAN_TUAN_9 as $so) {
+                $id = DB::table('users')->where('email', NguoiHocThuSeeder::emailHoc($co, $so))->value('id');
+
+                if ($id === null) {
+                    continue;
+                }
+
+                DB::table('card_progress')->where('user_id', $id)->delete();
+                DB::table('card_progress')->insert(array_map(fn ($the) => ['user_id' => $id, 'card_id' => (int) $the, 'box' => 1, 'due_at' => $bay - 86400,
+                    'reps' => 1, 'last_rating' => 2, 'first_seen_at' => $bay - 2 * 86400, 'last_seen_at' => $bay - 2 * 86400], array_values($the->all())));
+            }
         }
     }
 
