@@ -845,6 +845,7 @@ dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	G3 tuần 6: tiến độ m�
 dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	G3 tuần 7: chạy lại seeder thì tài khoản 22 về 400 xu, không chuỗi, không huy hiệu, không máy nhận thông báo, không cài đặt
 dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	G3 tuần 8: tài khoản 1–23 và tài khoản chung đã đồng ý điều khoản phiên bản hiện tại, 24 thì chưa; 23 chờ xoá thì chạy lại về bình thường
 dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	G3 tuần 9: tài khoản 25 đã đồng ý, có hai thẻ đã học đến hạn; chạy lại thì xoá sổ tay, bài đã đọc, kết quả bài tập và ghi lại tiến độ
+dat	pest	-	tests/Feature/NguoiHocThuSeederTest.php	G5 tuần 1: chạy lại thì tài khoản 26 hết bộ thẻ, thẻ tự viết và dữ liệu học; tài khoản khác giữ bộ của mình
 dat	pest	-	tests/Feature/NguonDichTest.php	lấy đủ 12 loại theo đúng thứ tự dịch, kèm nơi gặp
 dat	pest	-	tests/Feature/NguonDichTest.php	bỏ: bài nháp, câu và bộ nháp, bộ chỉ cho người học qua tiếng Việt, khối ví dụ có L, chuỗi không phải tiếng Việt, đề bài có tiếng Việt ngoài ngoặc, bộ đã có title_en
 dat	pest	-	tests/Feature/NguonDichTest.php	canDich: bỏ trùng theo khoá (giữ chỗ gặp đầu), bỏ chuỗi đã có bản dịch dù chưa duyệt; lọc được theo loại
