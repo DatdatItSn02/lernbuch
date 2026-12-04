@@ -298,6 +298,17 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Chữ ngữ pháp bản PHP | `App\Support\CongKhai\ChuNguPhap` | Khớp `lib/nguPhap.ts` qua `tests/chung/ngu-phap-chu.json`; sửa bản TS thì sinh lại bảng |
 | Quản trị | `TrangCongKhai` (`/admin/trang-cong-khai`, chỉ quản trị cao nhất), ô "Hiện đủ bài" ở `NguPhapResource` | Test: `CongKhai*Test`, `ChuNguPhapTest`, `tests/e2e/g5-tuan2.spec.ts`; helper `batCongKhai()` |
 
+**Có thêm từ tuần 3 của G5** (Nghe 1: chép chính tả, chưa có AI)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Bảng | `listening_clips` (thư viện: `owner_user_id` NULL; đường dẫn riêng: có), `listening_segments` (`sort`), `listening_progress` (khoá `user_id, segment_id`) | Quyền lợi `dictation_links` (free 3, gói khác -1); trần cứng 50 đường dẫn |
+| Lời thoại | `App\Support\Nghe\LoiThoai` (`doc`, `xuat`, `moc`), `YouTube::ma` | `doc(xuat(x))` ra lại đúng câu; lỗi ở ô `transcript` |
+| Bài nghe | `App\Support\Nghe\BaiNghe` (`thuVien`, `cua`, `xemDuoc`, `lay`, `layRieng`, `taoRieng`, `ghiLoiThoai`, `cacCau`, `xoa`, `ghiKetQua`, `danhSach`, `chiTiet`), `NgheController`, 6 route `nghe…` | Ghi dùng `throttle:60,1,nghe`, kết quả `120,1,nghe-kq`; lỗi `nghe_du_so` kèm `limit` |
+| Quản trị | `BaiNgheResource` (trait `LuuBaiNghe`), model `ListeningClip` (xoá thì xoá câu, tiến độ, file), ổ `nghe` (`public/audio/nghe`), `config/nghe.php` (`NGHE_TONG_MB`) | Test dùng `Storage::fake('nghe')` |
+| App | `lib/chepChinhTa.ts` (`cham`, `demLoi`), `lib/youtube.ts` (`mayYouTube`, `mayFile`, `duongNhung`), `lib/nghe.ts`, `components/nghe/TrinhPhat.tsx`, `screens/nghe/Nghe.tsx`, `ChepChinhTa.tsx` | Test: `Nghe*Test`, `LoiThoaiTest`, `YouTubeMaTest`, `BaiNgheQuanTriTest`, `*.test.ts(x)` cùng tên, `tests/e2e/g5-tuan3.spec.ts` (tài khoản 27, YouTube giả bằng `page.route`) |
+| Dữ liệu mẫu | `NoiDungThuSeeder::baiNgheMau()` ("Im Café" file WAV im lặng, "Am Bahnhof" YouTube `aaaaaaaaaaa`); helper Pest `taoBaiNghe()`, `LOI_THOAI_MAU` | |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**
@@ -359,6 +370,9 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 
 **App học và test**
 
+- Trình phát YouTube (G5 tuần 3): không nạp script của YouTube, chỉ iframe `youtube-nocookie` + `postMessage`; không đặt `referrerpolicy` (YouTube báo lỗi cấu hình); iframe chỉ tạo sau khi bấm tải. Nhận tin thì kiểm cả `origin` lẫn `source`.
+- Sửa lời thoại một bài nghe là xoá hết tiến độ của bài đó (câu mới có mã mới). Đổi tên mà giữ lời thoại thì không.
+- Test màn có `useEffect` gọi `setState` ở con (vd trình phát báo đã sẵn sàng): `findBy…` có thể trả về trước lần vẽ sau; kiểm trạng thái nút bằng `waitFor`.
 - Trang công khai (G5 tuần 2): không `@vite` (nonce đổi mỗi lần làm ETag đổi; dùng `Vite::asset`), không thẻ `<script>`, không `{!! !!}`, không phiên. Thêm route công khai thì để trong `routes/cong-khai.php`, đừng để trong `web`.
 - Blade: `<h1 @if ($x) lang="de" @endif class=…>` ra hai khoảng trắng liền nhau (`<h1  lang`); test dùng biểu thức chính quy `\s+`, đừng `assertSee('<h1 lang=')`.
 - Dataset của Pest (`->with(fn () => …)`) chạy trước khi có app: không gọi `base_path()` trong đó, dùng `__DIR__`.

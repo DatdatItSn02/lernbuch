@@ -268,25 +268,25 @@ Chữ của trang quản trị chỉ có tiếng Việt, đã ghi ở 1.5.
 
 ### Đợt 1: máy chủ
 
-- [ ] 1.1: migration, `schema.sql`, `seed.sql`.
-- [ ] 1.2, 1.3: `LoiThoai`, `YouTube`. 1.4: `BaiNghe`, `NgheController`, route, chữ máy chủ.
-- [ ] 1.5: `ListeningClip`, `BaiNgheResource`, ổ `nghe`, `config/nghe.php`, `.gitignore`.
-- [ ] 1.6 phần CSP. 1.9: xoá tài khoản, tải dữ liệu, bảng route, trang quyền riêng tư.
-- [ ] Test Pest ở mục 3 (dòng 1 đến 9). `php -l`, đẩy, đọc CI.
+- [x] 1.1: migration, `schema.sql`, `seed.sql`.
+- [x] 1.2, 1.3: `LoiThoai`, `YouTube`. 1.4: `BaiNghe`, `NgheController`, route, chữ máy chủ.
+- [x] 1.5: `ListeningClip`, `BaiNgheResource`, ổ `nghe`, `config/nghe.php`, `.gitignore`.
+- [x] 1.6 phần CSP. 1.9: xoá tài khoản, tải dữ liệu, bảng route, trang quyền riêng tư.
+- [x] Test Pest ở mục 3 (dòng 1 đến 9). `php -l`, đẩy, đọc CI.
 
 ### Đợt 2: app
 
-- [ ] 1.7: `lib/chepChinhTa.ts` và bảng ca. 1.6: `lib/youtube.ts`, `TrinhPhat.tsx`.
-- [ ] 1.8: `lib/nghe.ts`, `Nghe.tsx`, `ChepChinhTa.tsx`, route, ô ở `BaiTap.tsx`, link ở `SoTay.tsx`, `Shell`; chữ ở 1.10.
-- [ ] Test Vitest ở mục 3 (dòng 10 đến 12). Đủ ba lệnh kiểm, đẩy, đọc CI.
+- [x] 1.7: `lib/chepChinhTa.ts` và bảng ca. 1.6: `lib/youtube.ts`, `TrinhPhat.tsx`.
+- [x] 1.8: `lib/nghe.ts`, `Nghe.tsx`, `ChepChinhTa.tsx`, route, ô ở `BaiTap.tsx`, link ở `SoTay.tsx`, `Shell`; chữ ở 1.10.
+- [x] Test Vitest ở mục 3 (dòng 10 đến 12). Đủ ba lệnh kiểm, đẩy, đọc CI.
 
 ### Đợt 3: kiểm
 
-- [ ] Seeder: tài khoản 27 (`TAI_KHOAN_G5_TUAN_3 = [27]`, `SO_TAI_KHOAN_HOC = 27`; mỗi lần chạy xoá bài riêng và `listening_progress` của nó; sửa số đếm ở `NguoiHocThuSeederTest` và chú thích ở `phien.ts`). `NoiDungThuSeeder::run()` thêm hai bài thư viện đã xuất bản, có nguồn: bài `file` "Im Café" (3 câu có mốc; file WAV im lặng 3 giây, 8 kHz, 8 bit, một kênh, seeder tự ghi vào ổ `nghe`) và bài `youtube` "Am Bahnhof" (mã `aaaaaaaaaaa`, 2 câu có mốc).
-- [ ] `tests/e2e/g5-tuan3.spec.ts` (mục 3 dòng 13); thêm `/app/nghe` vào danh sách trang ở `tests/e2e/bao-mat.spec.ts`.
-- [ ] `dien-tap` trên nhánh (để trống ô `lenh`): migration chạy xong, ba bảng mới 0 dòng, bảng của người học không đổi số dòng.
-- [ ] Lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính trên hai màn mới, hai cỡ màn hình; `nightly`.
-- [ ] `huong-dan-lam-viec.md` (bảng "Có thêm từ G5 tuần 3"; bẫy: trình phát YouTube chỉ qua `postMessage`, không `referrerpolicy`, sửa lời thoại xoá tiến độ), `lo-trinh-g5.md`, ghi chú mục 5.
+- [x] Seeder: tài khoản 27 (`TAI_KHOAN_G5_TUAN_3 = [27]`, `SO_TAI_KHOAN_HOC = 27`; mỗi lần chạy xoá bài riêng và `listening_progress` của nó; sửa số đếm ở `NguoiHocThuSeederTest` và chú thích ở `phien.ts`). `NoiDungThuSeeder::run()` thêm hai bài thư viện đã xuất bản, có nguồn: bài `file` "Im Café" (3 câu có mốc; file WAV im lặng 3 giây, 8 kHz, 8 bit, một kênh, seeder tự ghi vào ổ `nghe`) và bài `youtube` "Am Bahnhof" (mã `aaaaaaaaaaa`, 2 câu có mốc).
+- [x] `tests/e2e/g5-tuan3.spec.ts` (mục 3 dòng 13); thêm `/app/nghe` vào danh sách trang ở `tests/e2e/bao-mat.spec.ts`.
+- [x] `dien-tap` trên nhánh (để trống ô `lenh`): migration chạy xong, ba bảng mới 0 dòng, bảng của người học không đổi số dòng.
+- [x] Lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính trên hai màn mới, hai cỡ màn hình; `nightly`.
+- [x] `huong-dan-lam-viec.md` (bảng "Có thêm từ G5 tuần 3"; bẫy: trình phát YouTube chỉ qua `postMessage`, không `referrerpolicy`, sửa lời thoại xoá tiến độ), `lo-trinh-g5.md`, ghi chú mục 5.
 
 ## 3. Tự kiểm tuần 3 và file test
 
@@ -316,3 +316,13 @@ Chữ của trang quản trị chỉ có tiếng Việt, đã ghi ở 1.5.
 ## 5. Ghi chú
 
 (Opus ghi ở đây những chỗ làm khác file này và lý do.)
+
+- 1.2: câu dài hơn 400 ký tự bị cắt ở khoảng trắng gần nhất; mốc giữa chia theo tỉ lệ số ký tự (không để hai nửa cùng mốc cuối) để "Nghe câu này" phát đúng đoạn.
+- 1.2: YouTube dạng mốc và chữ cùng dòng ("0:05 Guten Tag.") không gộp: đây là dạng `xuat` dựng lại để sửa, nên `doc(xuat(x))` ra đúng các câu của x. Mốc lùi hay sai dạng thì chữ nối vào câu trước.
+- 1.4: `LoiApi` nay truyền các giá trị đơn (`limit`) vào câu dịch, để `:limit` trong `nghe_du_so` có số.
+- 1.4: route kết quả dùng `throttle:120,1,nghe-kq` (gửi sau từng câu, bài 300 câu), các route ghi khác `60,1,nghe`.
+- 1.5: xoá bài thư viện (cả xoá mềm) làm trong sự kiện `deleted` của `ListeningClip`: xoá câu, tiến độ và file. Ô trạng thái mặc định "nháp".
+- 1.1: thêm chỉ mục `ix_lprogress_segment (segment_id)` vì `test_schema.py` đòi mọi cột `*_id` có chỉ mục đứng đầu; `video_id` vào `NOT_REFERENCES`. Số dòng `plan_entitlements` của seed thành 45, quyền lợi thành 9 (`php-checks.sh`, `test_schema.py`).
+- 1.7: lần ngược bảng khoảng cách: từ gõ gần giống (khác không quá một phần ba số chữ) thì ghép đôi; khác hẳn thì coi là thiếu hoặc thừa trước. Vì vậy "đổi chỗ hai từ" ra một từ thừa và một từ thiếu (điểm 67), không phải hai từ sai.
+- 1.8: kết quả gửi lên thì app quên bản đã tải (`quenDaTai`), để mở lại bài hay danh sách thấy số câu đạt mới. Danh sách kết quả từng từ có nhãn "Chấm từng từ" (khoá `nghe.tungTu`); thêm khoá `tatCaCap`, `huy`, `xoaTen`, `daBoQua`, `cauChuaDatSo`, `luyenCaBai`, `trinhPhat`.
+- 1.10: bản tiếng Anh dùng "Practice" (tiếng Anh Mỹ như cả app), số nhiều theo `một||nhiều`.
