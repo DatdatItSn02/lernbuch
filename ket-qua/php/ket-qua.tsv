@@ -1158,7 +1158,7 @@ dat	pest	-	tests/Feature/TraTuApiTest.php	đến hạn tính theo múi giờ ng�
 dat	pest	-	tests/Feature/TraTuApiTest.php	gõ sai thì gợi ý tối đa 3 từ cùng chữ đầu; có kết quả, đang lọc, chữ lạ, nhiều từ thì không gợi ý
 dat	pest	-	tests/Feature/TranDangKyTest.php	mặc định 200; nhân viên, khách xem thử, tài khoản thử và tài khoản đã xoá không tính
 dat	pest	-	tests/Feature/TranDangKyTest.php	dưới trần đăng ký được; đúng trần thì đăng ký bằng email bị chặn, có câu báo, trang đăng ký báo trước
-hong	pest	-	tests/Feature/TranDangKyTest.php	đúng trần thì lần đầu vào bằng Google bị chặn; người đã có tài khoản vẫn vào
+dat	pest	-	tests/Feature/TranDangKyTest.php	đúng trần thì lần đầu vào bằng Google bị chặn; người đã có tài khoản vẫn vào
 dat	pest	-	tests/Feature/TranDangKyTest.php	trần 0 không chặn
 dat	pest	-	tests/Feature/TranDangKyTest.php	giuCho: hết chỗ thì không gọi việc tạo; trong lúc giữ chỗ, dòng settings bị khoá trong giao dịch
 dat	pest	-	tests/Feature/TranDangKyTest.php	trang quản trị: quản trị cao nhất sửa trần, có nhật ký và dòng x/y; vai trò khác không vào được
