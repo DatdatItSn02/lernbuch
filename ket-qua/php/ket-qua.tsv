@@ -1249,7 +1249,8 @@ dat	pest	-	tests/Feature/XuatDuLieuTest.php	không lộ dữ liệu của ngư�
 dat	pest	-	tests/Feature/XuatDuLieuTest.php	người chưa có dữ liệu gì vẫn ra JSON hợp lệ, các bảng là mảng rỗng
 dat	pest	-	tests/Feature/XuatDuLieuTest.php	đọc theo lô: nhiều hơn một lô vẫn đủ dòng, không trùng
 dat	pest	-	tests/Feature/XuatDuLieuTest.php	khách xem thử 403; lần thứ 4 trong một giờ 429
-hong	pest	-	tests/Feature/XuatDuLieuTest.php	G5 tuần 1: có own_cards (thẻ tự viết chưa xoá, kèm nghĩa và câu ví dụ) và bộ thẻ kèm mã thẻ
+dat	pest	-	tests/Feature/XuatDuLieuTest.php	G5 tuần 1: có own_cards (thẻ tự viết chưa xoá, kèm nghĩa và câu ví dụ) và bộ thẻ kèm mã thẻ
+dat	pest	-	tests/Feature/XuatDuLieuTest.php	G5 tuần 1: hạn mức tải dữ liệu (3 lần/giờ) đếm riêng, không bị các lần ghi bộ thẻ ăn mất
 dat	pest	-	tests/Feature/HieuNangAiTest.php	nhật ký AI 100.000 dòng: chặng 1 đến 5 p95 dưới 50 ms, trả từ cache p95 dưới 200 ms
 dat	pest	-	tests/Feature/HieuNangAiTest.php	10.000 lượt AI và 3.000 mục cache: database tăng dưới 30 MB
 dat	pest	-	tests/Feature/HieuNangHocTest.php	dữ liệu cỡ thật: tạo phiên p95 dưới 150 ms, các API học và nội dung p95 dưới 200 ms
