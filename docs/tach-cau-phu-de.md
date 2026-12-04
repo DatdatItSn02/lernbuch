@@ -1,6 +1,6 @@
 # Tách câu cho phụ đề bị cắt ngang
 
-Soạn 05/12/2026 cho tuần 4 của G5 (Nghe 2, nút "Tải subtitle"). Bản mẫu chạy được: `tools/nghe/tach_cau.py`; mẫu thử dùng chung cho Python và PHP: `tools/nghe/tach_cau_mau.json`; test: `python3 -m unittest tools/nghe/test_tach_cau.py` (CI không chạy, chạy tay).
+Soạn 05/12/2026 cho tuần 4 của G5 (Nghe 2, nút "Tải subtitle"). Bản mẫu chạy được: `tools/nghe/tach_cau.py`; mẫu thử dùng chung cho Python và PHP: `tools/nghe/tach_cau_mau.json` (13 trường hợp); test: `python3 -m unittest tools/nghe/test_tach_cau.py` (CI không chạy, chạy tay).
 
 ## 1. Vì sao cần
 
@@ -52,13 +52,15 @@ Giới hạn đã biết: giờ của từ là ước lượng theo số ký t�
 - Viết `App\Support\Nghe\TachCau::tach(array $manh, string $ngonNgu): array` theo bản mẫu; test Pest đọc `tools/nghe/tach_cau_mau.json` và so từng câu, thêm trường hợp lỗi như `test_tach_cau.py`.
 - Dùng cho mọi nguồn có mốc: thay `LoiThoai::gop` (SRT/VTT và YouTube dán tay) và cho dữ liệu Supadata. Test cũ của `gop` phải sửa theo.
 - **Bẫy:** ô sửa lời thoại ghi mốc `m:ss` (tới giây, `LoiThoai::moc`) và không ghi mốc cuối; hai câu ngắn trong cùng một giây sẽ trùng mốc. Tuần 4 cho `moc` và `MOC_YT` thêm phần mười giây (`0:12.4`).
-- **Cần quyết:** `LoiThoai::CAU_TOI_DA` đang là 300 câu; video 20 phút 47 giây của người dùng ra 308 câu nên sẽ bị từ chối. Nâng trần (gợi ý 600) hay giới hạn độ dài video.
-- Mốc đầu vào hỏng (lùi, trùng) không gây lỗi nhưng có thể ra câu dài 0 ms; nơi gọi nên từ chối khi dữ liệu Supadata có mốc lùi.
+- `LoiThoai::CAU_TOI_DA` đang là 300 câu; video 20 phút 47 giây của người dùng ra 308 câu nên sẽ bị từ chối. **Người dùng chốt 05/12: nâng lên 600.**
+- Mốc đầu vào hỏng (lùi, trùng) không gây lỗi nhưng có thể ra câu dài 0 ms; tuần 4 chọn không từ chối, `TachCau` kẹp về mốc trước.
+
+Danh sách việc đầy đủ: `docs/viec-g5-tuan-4.md`.
 
 ## 5. Nút "Tải subtitle" (người dùng chốt 05/12)
 
 - Tên nút: **"Tải subtitle"**, cạnh ô link YouTube ở Đường dẫn của tôi và ở trang quản trị Bài nghe. Bấm là lời thoại đã tách câu, kèm mốc, điền vào ô; sửa được trước khi lưu.
-- Nguồn thứ nhất: Supadata, gói miễn phí 100 lượt mỗi tháng dùng chung cả trang. `GET https://api.supadata.ai/v1/transcript`, header `x-api-key`, tham số `url`, `lang` (ngôn ngữ của bài), `mode=native` (chỉ phụ đề có sẵn, 1 lượt; không dùng `auto` hay `generate` vì chép bằng AI tốn 2 lượt mỗi phút). Trả `{lang, availableLangs, content: [{text, offset, duration, lang}]}`, thời gian tính bằng mili giây; không có ngôn ngữ đã xin thì trả ngôn ngữ đầu tiên có, nên phải so `lang`. Mã 206: video không có phụ đề; 404: không tồn tại hoặc riêng tư; 403: bị giới hạn; 202 kèm `jobId`: việc chạy nền (không gặp với `native`, coi là lỗi). Tài liệu chưa nhất quán việc 206 có tốn lượt không. Nguồn (kiểm 05/12): https://docs.supadata.ai/get-transcript
+- Nguồn thứ nhất: Supadata, gói miễn phí 100 lượt mỗi tháng dùng chung cả trang. `GET https://api.supadata.ai/v1/transcript`, header `x-api-key`, tham số `url`, `lang` (ngôn ngữ của bài), `mode=native` (chỉ phụ đề có sẵn, 1 lượt; không dùng `auto` hay `generate` vì chép bằng AI tốn 2 lượt mỗi phút). Trả `{lang, availableLangs, content: [{text, offset, duration, lang}]}`, thời gian tính bằng mili giây; không có ngôn ngữ đã xin thì trả ngôn ngữ đầu tiên có, nên phải so `lang`. Mã 206: video không có phụ đề; 404: không tồn tại hoặc riêng tư; 403: bị giới hạn; 429 (`limit-exceeded`): hết lượt hoặc gọi quá nhanh, hai trường hợp cùng một mã; 401, 402: khoá hoặc gói có vấn đề; 202 kèm `jobId`: việc chạy nền (không gặp với `native`, coi là lỗi). Tài liệu chưa nhất quán việc 206 có tốn lượt không. Nguồn (kiểm 05/12): https://docs.supadata.ai/get-transcript, https://docs.supadata.ai/errors
 - Lưu kết quả theo mã video và ngôn ngữ để một video không tốn hai lượt; đếm lượt trong tháng và chặn trước khi hết.
 - Không có phụ đề, hết lượt hoặc dịch vụ lỗi: báo rõ, chỉ sang phần hướng dẫn tự lấy; Gemini chép từ video là đường dự phòng khi phép đo ở `viec-g5-le-0.md` cho phép.
 - Chỉ gửi link video cho Supadata, không gửi dữ liệu người học.

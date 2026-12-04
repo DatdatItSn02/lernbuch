@@ -20,7 +20,7 @@ def m(a, b, t):
 
 class TachCauTest(unittest.TestCase):
     def test_mau(self):
-        self.assertGreaterEqual(len(MAU), 12)
+        self.assertGreaterEqual(len(MAU), 13)
         for r in MAU:
             with self.subTest(r['ten']):
                 self.assertEqual(T.tach_cau(r['manh'], r['ngon_ngu']), r['cau'])
