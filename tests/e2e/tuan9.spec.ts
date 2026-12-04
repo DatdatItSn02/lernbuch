@@ -136,6 +136,8 @@ test('đánh sao lúc mất mạng: giữ sao, không báo lỗi; có mạng l�
 
 test('lỗi trong trang hiện ở Sổ lỗi của nhân viên thử', async ({ page, browser }, info) => {
     await dangNhap(page, emailHoc(info.project.name, 25));
+    // URL đổi trước khi script của app chạy xong: chờ trang vẽ (lúc đó đã nghe lỗi) rồi mới ném
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     const thongDiep = `Lỗi thử tuần 9 ${info.project.name} ${Date.now()}`;
     const [gui] = await Promise.all([
         page.waitForResponse((r) => r.url().endsWith('/api/v1/loi-may') && r.request().method() === 'POST'),
