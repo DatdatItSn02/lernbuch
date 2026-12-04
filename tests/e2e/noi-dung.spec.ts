@@ -66,6 +66,8 @@ test('bấm một chữ trong câu ví dụ thì hiện nghĩa, có link mở th
     const bang = page.getByRole('region', { name: 'Nghĩa của “Brot”' });
     await expect(bang.getByRole('link', { name: 'das Brot' })).toBeVisible();
     await expect(bang).toContainText('bánh mì');
+    // Lên đầu trang: chữ nằm dưới thanh trên (sticky) thì axe báo target-size giả
+    await page.evaluate(() => window.scrollTo(0, 0));
     expect(await axe(page)).toEqual([]);
     // Bàn phím: mũi tên phải sang chữ kế, Enter để tra
     await page.keyboard.press('ArrowRight');

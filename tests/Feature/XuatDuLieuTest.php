@@ -102,3 +102,17 @@ it('G5 tuần 1: có own_cards (thẻ tự viết chưa xoá, kèm nghĩa và c�
         ->and($d['own_cards'][0]['example']['sentence'])->toBe('Die Brezel ist gut.')
         ->and($d['decks'][0])->toMatchArray(['name' => 'Bộ xuất', 'card_ids' => [$the]]);
 });
+
+it('G5 tuần 1: hạn mức tải dữ liệu (3 lần/giờ) đếm riêng, không bị các lần ghi bộ thẻ ăn mất', function () {
+    $this->actingAs($u = User::factory()->create());
+    $bo = taoBo($this, 'Bộ hạn mức');
+    foreach (range(1, 4) as $i) {
+        $this->putJson("/api/v1/bo-cua-toi/{$bo}", ['name' => "Bộ {$i}"])->assertOk();
+    }
+    foreach (range(1, 3) as $i) {
+        $this->get('/api/v1/toi/du-lieu')->assertOk();
+    }
+    $this->get('/api/v1/toi/du-lieu')->assertStatus(429);
+    // Hết lượt tải dữ liệu vẫn sửa bộ được
+    $this->putJson("/api/v1/bo-cua-toi/{$bo}", ['name' => 'Bộ cuối'])->assertOk();
+});

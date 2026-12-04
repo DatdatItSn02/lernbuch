@@ -22,6 +22,8 @@ function ghiLoi(page: Page) {
 /** Sáng rồi tối (đổi data-theme ngay trên trang, giữ nguyên trạng thái đang có): axe, tràn ngang; chụp ảnh khi chạy [anh]. */
 async function kiem(page: Page, info: TestInfo, ten: string) {
     // Đổi giao diện ngay trên trang: tắt hiệu ứng chuyển màu, không thì axe đo màu đang chuyển dở (lỗi tương phản giả)
+    // Lên đầu trang: link nằm dưới thanh trên (sticky) thì axe báo target-size giả (G5 tuần 1 thêm nút Thêm vào bộ, trang dài hơn)
+    await page.evaluate(() => window.scrollTo(0, 0));
     await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; }' });
     for (const theme of ['light', 'dark'] as const) {
         await page.evaluate((t) => (document.documentElement.dataset.theme = t), theme);

@@ -33,15 +33,15 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     Route::put('toi/dong-y-ai', [ToiController::class, 'dongYAi']);
     // G3 tuần 8: đồng ý điều khoản, tải dữ liệu, xin xoá tài khoản
     Route::put('toi/dong-y-dieu-khoan', [ToiController::class, 'dongYDieuKhoan']);
-    Route::get('toi/du-lieu', [ToiController::class, 'taiDuLieu'])->middleware('throttle:3,60');
-    Route::post('toi/xoa-tai-khoan', [ToiController::class, 'xoa'])->middleware('throttle:5,1');
+    Route::get('toi/du-lieu', [ToiController::class, 'taiDuLieu'])->middleware('throttle:3,60,xuat');
+    Route::post('toi/xoa-tai-khoan', [ToiController::class, 'xoa'])->middleware('throttle:5,1,xoa-tk');
 
     Route::get('toi/cai-dat', [CaiDatController::class, 'show']);
     Route::put('toi/cai-dat', [CaiDatController::class, 'update']);
 
     Route::get('toi/phien', [PhienController::class, 'index']);
     // Cần mật khẩu: chặn đoán mật khẩu bằng giới hạn riêng, chặt hơn giới hạn chung của API.
-    Route::post('toi/phien/dang-xuat-may-khac', [PhienController::class, 'dangXuatMayKhac'])->middleware('throttle:6,1');
+    Route::post('toi/phien/dang-xuat-may-khac', [PhienController::class, 'dangXuatMayKhac'])->middleware('throttle:6,1,dx-may');
 
     // Nội dung học (chỉ đọc)
     Route::get('bo-the', [NoiDungController::class, 'boThe']);
@@ -55,21 +55,21 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     Route::put('the/{id}/tam-ngung', [HocController::class, 'tamNgung'])->whereNumber('id');
     // G5 tuần 1: bộ thẻ của tôi, thẻ tự viết (GET bo-the là loại thẻ, nên đường của bộ là bo-cua-toi)
     Route::get('bo-cua-toi', [BoTheController::class, 'index']);
-    Route::post('bo-cua-toi', [BoTheController::class, 'store'])->middleware('throttle:60,1');
+    Route::post('bo-cua-toi', [BoTheController::class, 'store'])->middleware('throttle:60,1,bo');
     Route::get('bo-cua-toi/{id}', [BoTheController::class, 'show'])->whereNumber('id');
-    Route::put('bo-cua-toi/{id}', [BoTheController::class, 'update'])->whereNumber('id')->middleware('throttle:60,1');
-    Route::delete('bo-cua-toi/{id}', [BoTheController::class, 'destroy'])->whereNumber('id')->middleware('throttle:60,1');
-    Route::post('bo-cua-toi/{id}/the', [BoTheController::class, 'themThe'])->whereNumber('id')->middleware('throttle:60,1');
-    Route::delete('bo-cua-toi/{id}/the/{the}', [BoTheController::class, 'boThe'])->whereNumber(['id', 'the'])->middleware('throttle:60,1');
-    Route::post('bo-cua-toi/{id}/the-rieng', [BoTheController::class, 'vietThe'])->whereNumber('id')->middleware('throttle:60,1');
-    Route::put('the-rieng/{id}', [BoTheController::class, 'suaThe'])->whereNumber('id')->middleware('throttle:60,1');
+    Route::put('bo-cua-toi/{id}', [BoTheController::class, 'update'])->whereNumber('id')->middleware('throttle:60,1,bo');
+    Route::delete('bo-cua-toi/{id}', [BoTheController::class, 'destroy'])->whereNumber('id')->middleware('throttle:60,1,bo');
+    Route::post('bo-cua-toi/{id}/the', [BoTheController::class, 'themThe'])->whereNumber('id')->middleware('throttle:60,1,bo');
+    Route::delete('bo-cua-toi/{id}/the/{the}', [BoTheController::class, 'boThe'])->whereNumber(['id', 'the'])->middleware('throttle:60,1,bo');
+    Route::post('bo-cua-toi/{id}/the-rieng', [BoTheController::class, 'vietThe'])->whereNumber('id')->middleware('throttle:60,1,bo');
+    Route::put('the-rieng/{id}', [BoTheController::class, 'suaThe'])->whereNumber('id')->middleware('throttle:60,1,bo');
     // G3 tuần 7: thành tích (xu, chuỗi, huy hiệu), nhắc học
     Route::get('thanh-tich', [ThanhTichController::class, 'show']);
-    Route::post('thanh-tich/dong-bang', [ThanhTichController::class, 'muaDongBang'])->middleware('throttle:10,1');
+    Route::post('thanh-tich/dong-bang', [ThanhTichController::class, 'muaDongBang'])->middleware('throttle:10,1,dong-bang');
     Route::get('nhac-hoc', [NhacHocController::class, 'show']);
     Route::put('nhac-hoc', [NhacHocController::class, 'update']);
     Route::get('nhac-hoc/noi-dung', [NhacHocController::class, 'noiDung']);
-    Route::post('nhac-hoc/thiet-bi', [NhacHocController::class, 'dangKy'])->middleware('throttle:20,1');
+    Route::post('nhac-hoc/thiet-bi', [NhacHocController::class, 'dangKy'])->middleware('throttle:20,1,nhac-tb');
     Route::delete('nhac-hoc/thiet-bi', [NhacHocController::class, 'huyDangKy']);
 
     // Học: Hôm nay, phiên học, lượt chấm gửi theo lô (hàng chờ trên máy gửi lại khi có mạng)
@@ -89,7 +89,7 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     Route::put('bai-tap/cau/{id}/da-hieu', [BaiTapController::class, 'daHieu'])->whereNumber('id');
     Route::get('bai-tap/phien', [BaiTapController::class, 'phien']);
     // G3 tuần 9: cả một bộ bài để dùng khi mất mạng
-    Route::get('bai-tap/tai/{slug}', [BaiTapController::class, 'tai'])->where('slug', '[A-Za-z0-9.\-]{1,160}')->middleware('throttle:60,1');
+    Route::get('bai-tap/tai/{slug}', [BaiTapController::class, 'tai'])->where('slug', '[A-Za-z0-9.\-]{1,160}')->middleware('throttle:60,1,bt-tai');
     Route::post('bai-tap/ket-qua', [BaiTapController::class, 'ketQua']);
     Route::get('bai-tap/dien-cau', [BaiTapController::class, 'dienCau']);
     Route::get('bai-tap/viet-cau', [BaiTapController::class, 'vietCau']);
@@ -117,7 +117,7 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     Route::post('ai/phat-am/du-phong', [AiPhatAmController::class, 'duPhong']);
     Route::post('bao-loi', [BaoLoiController::class, 'gui']);
     // G3 tuần 9: app báo lỗi của nó vào Sổ lỗi
-    Route::post('loi-may', [LoiMayController::class, 'gui'])->middleware('throttle:10,1');
+    Route::post('loi-may', [LoiMayController::class, 'gui'])->middleware('throttle:10,1,loi-may');
     Route::get('lien-he', [LienHeController::class, 'index']);
     Route::post('lien-he', [LienHeController::class, 'gui']);
     Route::get('lien-he/{id}', [LienHeController::class, 'show'])->whereNumber('id');
