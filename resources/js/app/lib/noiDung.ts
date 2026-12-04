@@ -26,6 +26,8 @@ export type TheTomTat = {
     stems?: { er: string | null; prat: string | null; perf: string };
     /** Sắc thái: trang trọng hay thân mật. */
     register?: 'formal' | 'informal';
+    /** G5 tuần 1, chỉ có khi đúng: thẻ tự viết của người đang xem. */
+    own?: true;
     /** Mức thuộc 1–5 của người đang xem (thẻ đã học, không tạm ngưng). */
     box?: number;
 };

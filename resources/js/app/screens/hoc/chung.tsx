@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode, type Ref } from '
 import { Link } from 'react-router';
 import { TuDuc } from '../../components/Article';
 import { ChoGui } from '../../components/ChoGui';
+import { duongVe, idBo } from '../../lib/boThe';
 import { LevelIcon } from '../../components/LevelIcon';
 import { nghe as ngheChu } from '../../lib/amThanh';
 import { api } from '../../lib/api';
@@ -171,7 +172,7 @@ export function Summary(props: {
     const newLimit = settings.newPerSession === 'all' ? Infinity : settings.newPerSession;
     const more = conLai !== null && conLai.review + conLai.new > 0;
     const xong = conLai !== null && !more;
-    const back = chuDe ? { to: `/chu-de/${chuDe}`, label: t('chuDe.veChuDe') } : { to: '/hom-nay', label: t('chung.veHomNay') };
+    const back = chuDe ? { to: duongVe(chuDe), label: t(idBo(chuDe) !== null ? 'boThe.veBo' : 'chuDe.veChuDe') } : { to: '/hom-nay', label: t('chung.veHomNay') };
 
     return (
         <main className="mx-auto w-full max-w-[640px] flex-1 px-5 py-6">

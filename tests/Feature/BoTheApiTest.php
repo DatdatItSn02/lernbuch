@@ -22,6 +22,7 @@ it('tạo, sửa, xoá bộ; tên rỗng, tên quá 80 ký tự → 422; danh s�
     $a = taoBo($this, 'Bộ A');
     $this->travel(5)->seconds();
     $b = taoBo($this, 'Bộ B');
+    $this->travel(5)->seconds();
     $this->postJson("/api/v1/bo-cua-toi/{$a}/the", ['card_ids' => [$this->m->the['das Brot'], $this->m->the['das Mehl']]])->assertOk()
         ->assertJsonPath('data', ['added' => 2, 'skipped' => 0, 'count' => 2]);
 
@@ -91,13 +92,13 @@ it('số bộ theo gói: gói cho 1 bộ thì bộ thứ hai 422 bo_du_so, bộ 
 });
 
 it('thêm thẻ: thẻ nháp, thẻ riêng của người khác, mã không có bị bỏ qua; không nhân đôi; quá 500 → 422 không thêm thẻ nào; quá 100 mã một lần → 422; bỏ thẻ không có → 404; card_count khớp', function () {
-    $chu = User::factory()->create();
-    $m = (new NoiDungThuSeeder)->tao(chuTheRieng: $chu->id);
+    $this->actingAs(User::factory()->create());
+    $theNguoiKhac = (int) $this->postJson('/api/v1/bo-cua-toi/'.taoBo($this).'/the-rieng', ['front' => 'Brezel', 'meaning' => 'x'])->json('data.id');
     $this->actingAs(User::factory()->create());
     $bo = taoBo($this);
     $brot = $this->m->the['das Brot'];
 
-    $this->postJson("/api/v1/bo-cua-toi/{$bo}/the", ['card_ids' => [$brot, $brot, $this->m->the['der Teig'], $m->the['der Hefezopf'], 999999]])->assertOk()
+    $this->postJson("/api/v1/bo-cua-toi/{$bo}/the", ['card_ids' => [$brot, $brot, $this->m->the['der Teig'], $theNguoiKhac, 999999]])->assertOk()
         ->assertJsonPath('data', ['added' => 1, 'skipped' => 3, 'count' => 1]);
     $this->postJson("/api/v1/bo-cua-toi/{$bo}/the", ['card_ids' => [$brot]])->assertOk()->assertJsonPath('data', ['added' => 0, 'skipped' => 1, 'count' => 1]);
     $this->postJson("/api/v1/bo-cua-toi/{$bo}/the", ['card_ids' => range(1, 101)])->assertUnprocessable()->assertJsonValidationErrors('card_ids');

@@ -242,6 +242,8 @@ export function lapPhienTrenMay(goi: GoiChuDe[], { cheDo, chiOn, now }: TuyChonP
         const muon = goi[0]?.new_per_session ?? 10;
         const n = muon === 0 ? MOI_TOI_DA : muon;
         for (const g of goi) {
+            // Phiên chung không lấy từ mới từ bộ thẻ tự tạo (G5 tuần 1), như máy chủ
+            if (chuDe === null && g.topic?.collection === 'deck') continue;
             const lay = g.cards.filter((c) => c.box === 0 && hop(c) && !moi.includes(c)).slice(0, n - moi.length);
             moi.push(...lay);
             if (moi.length >= n || (muon === 0 && lay.length > 0)) break;

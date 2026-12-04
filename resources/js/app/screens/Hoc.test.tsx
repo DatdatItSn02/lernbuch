@@ -63,6 +63,14 @@ describe('Học: phiên flashcard từ máy chủ', () => {
         expect(xin[0]).toMatchObject({ method: 'POST', body: { topic: null, review_only: false, mode: 'flashcard' } });
     });
 
+    it('học một bộ tự tạo: gửi slug bộ; Esc về trang bộ (G5)', async () => {
+        const goi = moPhien('/hoc?chu-de=bo-7');
+        await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
+        expect(goi.find((g) => g.url === '/api/v1/hoc/phien')?.body).toEqual({ topic: 'bo-7', review_only: false, mode: 'flashcard' });
+        key('Escape');
+        expect(where()).toBe('/bo-the/7');
+    });
+
     it('học riêng một chủ đề, chỉ ôn: gửi đúng chủ đề; Esc về trang chủ đề đó', async () => {
         const goi = moPhien('/hoc?chu-de=so-dem-tu-vung&on=1');
         await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
@@ -353,6 +361,13 @@ describe('Học khi mất mạng (PWA)', () => {
         giaApi({ 'POST /api/v1/hoc/phien': () => ({ status: 201, json: { data: PHIEN() } }), 'POST /api/v1/hoc/luot-cham': nhan });
         fireEvent.click(screen.getByRole('button', { name: 'Thử lại' }));
         expect(await screen.findByRole('heading', { level: 1, name: 'die Zahl' })).toBeTruthy();
+    });
+
+    it('bộ tự tạo chưa tải: báo theo bộ, link về trang bộ (G5)', async () => {
+        matMang();
+        renderApp('/hoc?chu-de=bo-7');
+        expect(await screen.findByText(/Bộ này chưa tải về máy/)).toBeTruthy();
+        expect(screen.getByRole('link', { name: 'Về bộ thẻ' }).getAttribute('href')).toBe('/bo-the/7');
     });
 
     it('có mạng: phiên máy chủ lập được giữ trên máy, chấm thẻ nào đánh dấu thẻ đó, xong phiên thì bỏ', async () => {

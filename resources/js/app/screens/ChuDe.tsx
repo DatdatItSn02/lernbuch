@@ -405,8 +405,11 @@ function Covered({ label, onClick }: { label: string; onClick: () => void }) {
     );
 }
 
-/** Ô học của trang chủ đề: tiến độ của người học trong chủ đề và nút học (thẻ đến hạn và từ mới đều trong chủ đề này). */
-function HocChuDe({ slug, tienDo }: { slug: string; tienDo: TienDoChuDe }) {
+/**
+ * Ô học của trang chủ đề: tiến độ của người học trong chủ đề và nút học (thẻ đến hạn và từ mới đều trong chủ đề này).
+ * Trang bộ thẻ (G5 tuần 1) dùng lại với slug bo-<id> và bo: nhãn nút thành "Học bộ này", "Ôn bộ này".
+ */
+export function HocChuDe({ slug, tienDo, bo = false }: { slug: string; tienDo: TienDoChuDe; bo?: boolean }) {
     const { settings } = useStore();
     const moi = settings.newPerSession === 'all' ? tienDo.new : Math.min(settings.newPerSession, tienDo.new);
     const on = Math.min(tienDo.due, ON_MOI_PHIEN);
@@ -425,11 +428,11 @@ function HocChuDe({ slug, tienDo }: { slug: string; tienDo: TienDoChuDe }) {
                         to={`/hoc?chu-de=${slug}`}
                         className="flex min-h-12 shrink-0 flex-col items-center justify-center rounded-md bg-tim px-5 py-1.5 text-on-tim transition-colors duration-200 hover:bg-tim-strong"
                     >
-                        <span className="font-bold">{moi > 0 ? t('chuDe.hocChuDe') : t('chuDe.onChuDe')}</span>
+                        <span className="font-bold">{moi > 0 ? t(bo ? 'boThe.hocBo' : 'chuDe.hocChuDe') : t(bo ? 'boThe.onBo' : 'chuDe.onChuDe')}</span>
                         <span className="text-label tabular-nums">{t('chuDe.onVaMoi', { on, moi })}</span>
                     </Link>
                 ) : (
-                    <p className="text-label font-semibold">{t('chuDe.daHocHet')}</p>
+                    <p className="text-label font-semibold">{t(bo ? 'boThe.daHocHet' : 'chuDe.daHocHet')}</p>
                 )}
             </div>
             {on + moi > 0 && (

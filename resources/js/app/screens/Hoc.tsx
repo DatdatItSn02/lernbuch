@@ -9,6 +9,7 @@ import { LevelIcon } from '../components/LevelIcon';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
 import { PenTick } from '../components/Vo';
 import { api, LoiApi } from '../lib/api';
+import { duongVe, idBo } from '../lib/boThe';
 import { guiDi } from '../lib/hangCho';
 import { laCheDo, type CheDo, type PhienHoc, type TheHoc } from '../lib/hoc';
 import { nghe } from '../lib/amThanh';
@@ -90,7 +91,7 @@ export function Hoc() {
 
     const exit = useCallback(() => {
         void guiDi();
-        navigate(chuDe ? `/chu-de/${chuDe}` : '/hom-nay');
+        navigate(duongVe(chuDe));
     }, [navigate, chuDe]);
 
     const thuLai = () => {
@@ -108,10 +109,12 @@ export function Hoc() {
                         <DangTai />
                     ) : tai.trangThai === 'mat-mang' ? (
                         <LoiTai loi={new LoiApi(0, 'mat_mang')} taiLai={thuLai}>
-                            <p className="mt-1 text-ink-2">{t(chuDe ? 'hoc.matMangChuDe' : 'hoc.matMangChung', { nut: t('taiVe.nut') })}</p>
+                            <p className="mt-1 text-ink-2">
+                                {t(idBo(chuDe) !== null ? 'hoc.matMangBo' : chuDe ? 'hoc.matMangChuDe' : 'hoc.matMangChung', { nut: t('taiVe.nut') })}
+                            </p>
                             {chuDe && (
-                                <Link to={`/chu-de/${chuDe}`} className="mt-2 inline-flex min-h-11 items-center font-semibold text-tim underline-offset-2 hover:underline">
-                                    {t('chuDe.veChuDe')}
+                                <Link to={duongVe(chuDe)} className="mt-2 inline-flex min-h-11 items-center font-semibold text-tim underline-offset-2 hover:underline">
+                                    {t(idBo(chuDe) !== null ? 'boThe.veBo' : 'chuDe.veChuDe')}
                                 </Link>
                             )}
                         </LoiTai>

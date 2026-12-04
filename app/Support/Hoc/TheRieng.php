@@ -72,6 +72,7 @@ final class TheRieng
             }
 
             $bay = now()->getTimestamp();
+            $d['front'] = self::ghepMaoTu($d['front'], $d['article']);
             $id = (int) DB::table('cards')->insertGetId([
                 'lang' => NoiDung::LANG, 'collection' => 'vocab', 'card_key' => 'u'.$user->id.'-'.strtolower((string) Str::ulid()),
                 'owner_user_id' => $user->id, 'topic_id' => null, 'front' => $d['front'], 'article' => $d['article'],
@@ -130,7 +131,10 @@ final class TheRieng
                 self::ghiViDu((int) $the->id, $sach, $tieng, $bay);
             }
 
-            $front = $doi['front'] ?? (string) $the->front;
+            // Mặt trước có mạo từ đứng đầu như thẻ hệ thống ("die Brezel"); đổi mạo từ thì ghép lại
+            $maoTu = array_key_exists('article', $doi) ? $doi['article'] : $the->article;
+            $front = self::ghepMaoTu(isset($doi['front']) ? (string) $doi['front'] : NoiDung::boMaoTu((string) $the->front, $the->article), $maoTu);
+            $doi['front'] = $front;
             $forms = array_key_exists('forms', $doi) ? $doi['forms'] : $the->forms;
             $nghia = NoiDung::nghia([(int) $the->id])[(int) $the->id] ?? [];
             $doi['search_text'] = NoiDung::chuTim($front, $forms !== null ? (string) $forms : null, $nghia);
@@ -178,6 +182,12 @@ final class TheRieng
 
         /** @var array{front: string|null, article: string|null, forms: string|null, meaning: string|null, example: string|null, example_meaning: string|null, note: string|null} */
         return $ra;
+    }
+
+    /** Mặt trước như thẻ hệ thống: có mạo từ thì đứng đầu ("die Brezel"); đã gõ sẵn mạo từ thì giữ nguyên. */
+    public static function ghepMaoTu(string $front, ?string $article): string
+    {
+        return $article !== null && ! str_starts_with(mb_strtolower($front), $article.' ') ? $article.' '.$front : $front;
     }
 
     /** Sau khi làm sạch mà ô bắt buộc rỗng (vd chỉ có ký tự điều khiển): lỗi 422 đúng ô, như luật required. */

@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, Search, Star } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Layers, Search, Star } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { DongDang, TuDuc } from '../components/Article';
@@ -88,6 +88,12 @@ export function SoTay() {
             <div className="px-5 pt-6 pb-4 md:px-8">
                 <h1 className="text-headline font-bold">{t('khung.soTay')}</h1>
                 <p className="mt-1 text-ink-2">{t('soTay.moTa')}</p>
+                <p className="mt-2">
+                    <Link to="/bo-the" className="inline-flex min-h-11 items-center gap-1 font-semibold text-tim underline-offset-2 hover:underline">
+                        <Layers size={18} aria-hidden="true" />
+                        {t('soTay.boThe')}
+                    </Link>
+                </p>
                 {meta && (meta.counts.all > 0 || meta.counts.suspended > 0 || meta.counts.mistakes > 0) && (
                     <div className="mt-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                         <nav aria-label={t('soTay.loc')}>

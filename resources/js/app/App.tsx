@@ -15,6 +15,8 @@ import { DongTuBang } from './screens/luyenTap/DongTu';
 import { ChiaDongTu, DienCau, LamBai } from './screens/luyenTap/LamBai';
 import { BaiNguPhap, NguPhap } from './screens/luyenTap/NguPhap';
 import { SoTay } from './screens/SoTay';
+import { BoThe } from './screens/BoThe';
+import { BoTheChiTiet } from './screens/BoTheChiTiet';
 import { ThanhTich } from './screens/ThanhTich';
 import { TheTu } from './screens/TheTu';
 import { TraTu } from './screens/TraTu';
@@ -92,6 +94,8 @@ export function AppRoutes() {
                 <Route path="dong-tu" element={<DongTuBang />} />
                 <Route path="tra-tu" element={<TraTu />} />
                 <Route path="so-tay" element={<SoTay />} />
+                <Route path="bo-the" element={<BoThe />} />
+                <Route path="bo-the/:id" element={<BoTheChiTiet />} />
                 <Route path="thanh-tich" element={<ThanhTich />} />
                 <Route path="cai-dat" element={<CaiDat />} />
                 <Route path="bai-tap/viet-cau" element={<KhoaTheoDuong>{(k) => <VietCau key={k} />}</KhoaTheoDuong>} />

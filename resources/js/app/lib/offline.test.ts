@@ -249,6 +249,14 @@ describe('phiên đang dở và khi mất mạng', () => {
         // Ôn chung: thẻ đến hạn của cả hai chủ đề (hạn sớm trước), từ mới theo thứ tự tải
         expect((await phienKhiMatMang(null, tc, null))?.phien.cards.map((c) => c.id)).toEqual([10, 2, 8]);
     });
+
+    it('bộ tự tạo đã tải (G5): học riêng bộ thì có; ôn chung vẫn ôn thẻ đến hạn nhưng không lấy từ mới của bộ, như máy chủ', async () => {
+        const bo = { slug: 'bo-3', name: 'Bộ của tôi', collection: 'deck' };
+        await taiGia(goi('a', [the(10, 2, NOW - 60)]), goi('bo-3', [the(2, 1, NOW - 90), the(8)], { topic: bo }));
+        const tc = { cheDo: 'flashcard' as const, chiOn: false, now: NOW };
+        expect((await phienKhiMatMang('bo-3', tc, TZ))?.phien.cards.map((c) => c.id)).toEqual([2, 8]);
+        expect((await phienKhiMatMang(null, tc, null))?.phien.cards.map((c) => c.id)).toEqual([2, 10]);
+    });
 });
 
 describe('đăng xuất: dọn máy', () => {

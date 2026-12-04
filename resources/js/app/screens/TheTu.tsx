@@ -19,6 +19,8 @@ import { KhongThay } from './KhongThay';
 import { useTitle } from '../lib/useTitle';
 import { t, type Khoa } from '../i18n';
 import { NutBaoLoi } from '../components/NutBaoLoi';
+import { SuaTheRieng } from '../components/FormTheRieng';
+import { ThemVaoBo } from '../components/ThemVaoBo';
 
 type TabId = 'nghia' | 'ngu-phap' | 'ghi-chu' | 'ai';
 type Tab = { id: TabId; readonly label: string };
@@ -63,7 +65,9 @@ function WordSheet({ id }: { id: string }) {
     const baseId = useId();
     const { toi } = useTaiKhoan();
     // Đang mở tab Hỏi AI thì giữ tab dù trạng thái vừa đổi (vd khai ngày sinh xong mà chưa đủ tuổi: vẫn thấy câu giải thích)
-    const tabs = coTabAi(toi?.ai) || tab === 'ai' ? [...TABS, TAB_AI] : TABS;
+    // Thẻ tự viết (G5 tuần 1) chưa dùng AI
+    const tabs = (coTabAi(toi?.ai) || tab === 'ai') && word?.own !== true ? [...TABS, TAB_AI] : TABS;
+    const [dangSua, setDangSua] = useState(false);
 
     if (loi?.trangThai === 404) {
         return <KhongThay title={t('theTu.khongCo')} message={t('theTu.khongCoMoTa')} back={{ to: '/chu-de', label: t('chung.veDanhSachChuDe') }} />;
@@ -157,7 +161,34 @@ function WordSheet({ id }: { id: string }) {
                             {t('theTu.luuLoi')}
                         </p>
                     )}
+                    {word.own && (
+                        <p className="mt-2 flex flex-wrap items-center gap-3">
+                            <span className="text-label font-semibold text-ink-2">{t('boThe.theTuViet')}</span>
+                            {!dangSua && (
+                                <button
+                                    type="button"
+                                    onClick={() => setDangSua(true)}
+                                    className="inline-flex min-h-11 items-center rounded-md border border-line-strong px-3 text-label font-semibold hover:bg-sunken"
+                                >
+                                    {t('boThe.suaThe')}
+                                </button>
+                            )}
+                        </p>
+                    )}
+                    {word.own && dangSua && (
+                        <div className="mt-3">
+                            <SuaTheRieng
+                                theId={word.id}
+                                huy={() => setDangSua(false)}
+                                xong={() => {
+                                    setDangSua(false);
+                                    taiLai();
+                                }}
+                            />
+                        </div>
+                    )}
                     <NutTamNgung theId={word.id} dangNgung={word.suspended === true} />
+                    <ThemVaoBo theId={word.id} own={word.own === true} />
                     <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-label text-ink-2">
                         <span>{[word.collection_name, tenLoaiTu(word.pos), word.level ? t('theTu.cap', { cap: word.level }) : null].filter(Boolean).join(' · ')}</span>
                         {sacThai && <span>{t('theTu.sacThai', { ten: sacThai })}</span>}
@@ -167,7 +198,7 @@ function WordSheet({ id }: { id: string }) {
                         <AudioButton text={word.front} url={word.audio} slow />
                     </div>
                     <NutPhatAm cardId={word.id} chu={word.front} url={word.audio} />
-                    <NutBaoLoi loai="card" ma={word.id} />
+                    {!word.own && <NutBaoLoi loai="card" ma={word.id} />}
                 </header>
 
                 <div ref={tabsRef} role="tablist" aria-label={t('theTu.thongTin')} onKeyDown={onTabKey} className="flex overflow-x-auto border-b border-line px-2 md:px-6">
@@ -319,7 +350,7 @@ function MeaningTab({ word }: { word: TheChiTiet }) {
                                     {ex.id !== undefined && (
                                         <>
                                             <NutPhatAm exampleId={ex.id} chu={ex.sentence} nhan={t('phatAm.nutViDu')} />
-                                            <NutBaoLoi loai="card_example" ma={ex.id} nhan={t('hoTro.baoLoiCau', { cau: ex.sentence })} />
+                                            {!word.own && <NutBaoLoi loai="card_example" ma={ex.id} nhan={t('hoTro.baoLoiCau', { cau: ex.sentence })} />}
                                         </>
                                     )}
                                 </div>

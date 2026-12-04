@@ -98,7 +98,7 @@ it('G5 tuần 1: có own_cards (thẻ tự viết chưa xoá, kèm nghĩa và c�
 
     $d = taiVe($u);
     expect($d['own_cards'])->toHaveCount(1)
-        ->and($d['own_cards'][0])->toMatchArray(['id' => $the, 'front' => 'Brezel', 'article' => 'die', 'meanings' => ['vi' => 'bánh xoắn']])
+        ->and($d['own_cards'][0])->toMatchArray(['id' => $the, 'front' => 'die Brezel', 'article' => 'die', 'meanings' => ['vi' => 'bánh xoắn']])
         ->and($d['own_cards'][0]['example']['sentence'])->toBe('Die Brezel ist gut.')
         ->and($d['decks'][0])->toMatchArray(['name' => 'Bộ xuất', 'card_ids' => [$the]]);
 });

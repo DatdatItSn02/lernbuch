@@ -33,7 +33,7 @@ it('viết thẻ: đủ ba bảng, đúng card_key, giống, search_text; ký t�
     expect($r->json('data'))->toMatchArray(['own' => true, 'article' => 'die'])
         ->and($r->json('data.meanings'))->toBe(['vi' => 'bánh xoắn']);
     $the = DB::table('cards')->find($id);
-    expect($the->owner_user_id)->toBe($u->id)->and($the->front)->toBe('Bre zel')->and($the->gender)->toBe('f')
+    expect($the->owner_user_id)->toBe($u->id)->and($the->front)->toBe('die Bre zel')->and($the->gender)->toBe('f')
         ->and($the->card_key)->toStartWith('u'.$u->id.'-')->and($the->topic_id)->toBeNull()->and($the->status)->toBe('published')
         ->and($the->search_text)->toContain('banh xoan')
         ->and(DB::table('card_examples')->where('card_id', $id)->first())->toMatchObject(['sort' => 0, 'sentence' => 'Die Brezel ist salzig.', 'is_manual' => 1])
@@ -72,7 +72,12 @@ it('sửa thẻ: chỉ ô gửi đổi, search_text tính lại, nghĩa theo ti�
     $this->actingAs($u = User::factory()->create());
     $bo = taoBo($this);
     $id = vietThe($this, $bo);
-    $this->putJson("/api/v1/the-rieng/{$id}", ['front' => 'Laugenbrezel', 'example' => null])->assertOk()->assertJsonPath('data.front', 'Laugenbrezel');
+    $this->putJson("/api/v1/the-rieng/{$id}", ['front' => 'Laugenbrezel', 'example' => null])->assertOk()->assertJsonPath('data.front', 'die Laugenbrezel')
+        ->assertJsonPath('data.word', 'Laugenbrezel')->assertJsonPath('data.article', 'die');
+    // Đổi mạo từ: mặt trước ghép lại theo mạo từ mới; bỏ mạo từ thì giữ chữ
+    $this->putJson("/api/v1/the-rieng/{$id}", ['article' => 'das'])->assertOk()->assertJsonPath('data.front', 'das Laugenbrezel');
+    $this->putJson("/api/v1/the-rieng/{$id}", ['article' => null])->assertOk()->assertJsonPath('data.front', 'Laugenbrezel');
+    $this->putJson("/api/v1/the-rieng/{$id}", ['article' => 'die'])->assertOk();
     $the = DB::table('cards')->find($id);
     expect($the->note)->toBe('món của Bayern')->and($the->search_text)->toContain('laugenbrezel')->and($the->search_text)->toContain('banh xoan')
         ->and(DB::table('card_examples')->where('card_id', $id)->count())->toBe(0);

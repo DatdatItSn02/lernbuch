@@ -20,7 +20,7 @@ const KHO_TAI = 'lernbuch-tai-v1';
 const KHUNG = '/app';
 const CHO_MANG_MS = 4000;
 const API_TOI_DA = 200;
-const API_LUU = /^\/api\/v1\/(toi|toi\/cai-dat|hom-nay|bo-the|chu-de|chu-de\/[a-z0-9-]+|the\/\d+|so-tay|ngu-phap|ngu-phap\/[A-Za-z0-9-]+|bai-tap|dong-tu)$/;
+const API_LUU = /^\/api\/v1\/(toi|toi\/cai-dat|hom-nay|bo-the|chu-de|chu-de\/[a-z0-9-]+|the\/\d+|so-tay|bo-cua-toi|bo-cua-toi\/\d+|ngu-phap|ngu-phap\/[A-Za-z0-9-]+|bai-tap|dong-tu)$/;
 /** Lưu sẵn lúc cài, để lần mở đầu tiên khi mất mạng đã có hồ sơ, cài đặt, Hôm nay và danh sách chủ đề. */
 const API_LUU_SAN = ['/api/v1/toi', '/api/v1/hom-nay', '/api/v1/chu-de', '/api/v1/bo-the'];
 const FILE_GOC = ['/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png'];
