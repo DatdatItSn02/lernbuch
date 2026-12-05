@@ -244,29 +244,29 @@ Chữ của trang quản trị chỉ có tiếng Việt, đã ghi ở 1.3 và 1.
 
 ### Đợt 1: nghe hiểu
 
-- [ ] 1.1: migration (cả năm bảng), `schema.sql`, số đếm.
-- [ ] 1.2: `ListeningQuestion`, `BaiDoc::chamCauHoi`, `BaiNghe` (`cauHoi`, `questions`), route `tra-loi`, `CauHoiNgheRelationManager`.
-- [ ] App: `CauHoiTracNghiem`, `NgheHieu`, link ở `Nghe.tsx`, chữ. Test mục 3 dòng 1, 2, 9. Đẩy, đọc CI.
+- [x] 1.1: migration (cả năm bảng), `schema.sql`, số đếm.
+- [x] 1.2: `ListeningQuestion`, `BaiDoc::chamCauHoi`, `BaiNghe` (`cauHoi`, `questions`), route `tra-loi`, `CauHoiNgheRelationManager`.
+- [x] App: `CauHoiTracNghiem`, `NgheHieu`, link ở `Nghe.tsx`, chữ. Test mục 3 dòng 1, 2, 9. Đẩy, đọc CI.
 
 ### Đợt 2: đề luyện, máy chủ
 
-- [ ] 1.3: hai model, `DeLuyen`. 1.4: `LamDe`, bốn nơi gọi `ghiNeuCo`.
-- [ ] 1.5: `DeLuyenController`, 5 route, mã lỗi, bảng route của test. 1.6: `DeLuyenResource`, `PhanRelationManager`. 1.9.
-- [ ] 1.7: `KyNangYeu`, `HomNay::cua`.
-- [ ] Helper và test Pest ở mục 3 (dòng 3 đến 8). `php -l`, đẩy, đọc CI.
+- [x] 1.3: hai model, `DeLuyen`. 1.4: `LamDe`, bốn nơi gọi `ghiNeuCo`.
+- [x] 1.5: `DeLuyenController`, 5 route, mã lỗi, bảng route của test. 1.6: `DeLuyenResource`, `PhanRelationManager`. 1.9.
+- [x] 1.7: `KyNangYeu`, `HomNay::cua`.
+- [x] Helper và test Pest ở mục 3 (dòng 3 đến 8). `php -l`, đẩy, đọc CI.
 
 ### Đợt 3: đề luyện, app
 
-- [ ] 1.8: `lib/deLuyen.ts`, `DaiDeLuyen`, bốn màn của phần, hai màn mới, route, ô ở `BaiTap.tsx`, `Shell`, dòng ở Hôm nay; chữ ở 1.10.
-- [ ] Test Vitest ở mục 3 (dòng 10 đến 12); sửa test cũ so danh sách ô của Bài tập (`LuyenTap.test.tsx`). `eslint`, `tsc`, `vitest`, đẩy, đọc CI.
+- [x] 1.8: `lib/deLuyen.ts`, `DaiDeLuyen`, bốn màn của phần, hai màn mới, route, ô ở `BaiTap.tsx`, `Shell`, dòng ở Hôm nay; chữ ở 1.10.
+- [x] Test Vitest ở mục 3 (dòng 10 đến 12); sửa test cũ so danh sách ô của Bài tập (`LuyenTap.test.tsx`). `eslint`, `tsc`, `vitest`, đẩy, đọc CI.
 
 ### Đợt 4: kiểm
 
-- [ ] Seeder: tài khoản 32, `cauHoiNgheMau()`, `deLuyenMau()` (1.11).
-- [ ] `tests/e2e/g5-tuan8.spec.ts` (mục 3 dòng 13); thêm `/app/de-luyen` vào `tests/e2e/bao-mat.spec.ts`. Test trình duyệt cũ còn đạt (Hôm nay của các tài khoản thử nay có dòng gợi ý kỹ năng).
-- [ ] `dien-tap` trên nhánh: migration chạy xong; năm bảng mới 0 dòng; bảng của người học không đổi số dòng.
-- [ ] Lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính trên ba màn mới, hai cỡ màn hình (cảnh báo `body-text-viewport-edge` của bản DOM đã lưu là nền, bỏ qua); `nightly`.
-- [ ] `huong-dan-lam-viec.md` (bảng "Có thêm từ tuần 8 của G5"; bẫy mới nếu gặp), `lo-trinh-g5.md`, `viec-cua-nguoi-dung.md` (việc mới: soạn câu hỏi nghe hiểu cho vài bài nghe; ghép 1 đề luyện mỗi cấp A1 đến B1 rồi làm thử), dòng "Việc đang làm" của `CLAUDE.md`, ghi chú mục 5.
+- [x] Seeder: tài khoản 32, `cauHoiNgheMau()`, `deLuyenMau()` (1.11).
+- [x] `tests/e2e/g5-tuan8.spec.ts` (mục 3 dòng 13); thêm `/app/de-luyen` vào `tests/e2e/bao-mat.spec.ts`. Test trình duyệt cũ còn đạt (Hôm nay của các tài khoản thử nay có dòng gợi ý kỹ năng).
+- [x] `dien-tap` trên nhánh: migration chạy xong; năm bảng mới 0 dòng; bảng của người học không đổi số dòng.
+- [x] Lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính trên ba màn mới, hai cỡ màn hình (cảnh báo `body-text-viewport-edge` của bản DOM đã lưu là nền, bỏ qua); `nightly`.
+- [x] `huong-dan-lam-viec.md` (bảng "Có thêm từ tuần 8 của G5"; bẫy mới nếu gặp), `lo-trinh-g5.md`, `viec-cua-nguoi-dung.md` (việc mới: soạn câu hỏi nghe hiểu cho vài bài nghe; ghép 1 đề luyện mỗi cấp A1 đến B1 rồi làm thử), dòng "Việc đang làm" của `CLAUDE.md`, ghi chú mục 5.
 
 ## 3. Tự kiểm tuần 8 và file test
 
@@ -296,6 +296,12 @@ Chữ của trang quản trị chỉ có tiếng Việt, đã ghi ở 1.3 và 1.
 ## 5. Ghi chú
 
 (Opus ghi ở đây những chỗ làm khác file này và lý do.)
+
+- Opus, lúc làm: khách xem thử nhận `quota: null` ở chi tiết đề (khách không mở lượt nào), thay vì `{limit, used}`.
+- Opus, lúc làm: lượt nộp chỉ có một trong hai tham số `exam_attempt`, `exam_part` thì trả `exam.recorded` false (không phải null), để app biết là không ghi.
+- Opus, lúc làm: dòng "Còn 5 phút." hiện suốt 5 phút cuối (vùng `role="status"`), không chỉ đúng một lần; thêm khoá `deLuyen.nopLoi` cho lỗi nộp, bắt đầu.
+- Opus, lúc làm: `KyNangYeu` coi `need_birth_date`, `need_consent`, `ready` là dùng được AI, như mục 0.
+- Opus, lúc làm: `dien-tap` đạt (fbf03c2): migration 2 giây, năm bảng mới 0 dòng, không bảng nào khác đổi số dòng. Bộ dò Impeccable trên bốn màn mới, hai cỡ: 0 lỗi chính, chỉ cảnh báo nền `body-text-viewport-edge` của DOM đã lưu.
 
 - Fable, lúc soạn: đề chỉ ghép từ nội dung đã xuất bản của thư viện, nên người học cũng thấy các bài đó ngoài đề. Muốn nội dung chỉ dành cho đề thì cần thêm một trạng thái hiển thị; để việc sau (Trung tâm thi, sau G5).
 - Fable, lúc soạn: giờ làm đề chỉ chặn ở mức cả đề (quá hạn 60 giây thì không ghi thêm phần nào). Ở màn của phần không có đồng hồ; người học xem giờ ở màn đề.

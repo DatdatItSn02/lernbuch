@@ -16,7 +16,6 @@ const NUT_VIEN =
     'inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong px-4 font-semibold transition-colors duration-200 hover:bg-sunken disabled:opacity-60';
 const NUT_CHINH =
     'inline-flex min-h-11 items-center rounded-md bg-tim px-4 font-semibold text-on-tim transition-colors duration-200 hover:bg-tim-strong disabled:opacity-60';
-const LINK = 'inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-2';
 
 /** Một đề luyện (G5 tuần 8): xem đề rồi bắt đầu; đang làm (đồng hồ, các phần, nộp đề); kết quả một lượt. */
 export function DeLuyen() {
@@ -327,7 +326,7 @@ function KetQua({ de, luot, tieuDe }: { de: DeChiTiet; luot: LuotDe; tieuDe: Ref
                                 <th scope="row" lang="de" className="py-2 pr-3 font-semibold break-words">
                                     {p.title}
                                     {bai && (
-                                        <Link to={bai} lang="vi" className={`${LINK} block min-h-0 text-label`}>
+                                        <Link to={bai} lang="vi" className="mt-1 flex min-h-11 w-fit items-center text-label font-semibold text-ink underline underline-offset-2">
                                             {t('deLuyen.xemBai')}
                                         </Link>
                                     )}
