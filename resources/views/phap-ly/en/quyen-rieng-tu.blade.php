@@ -9,7 +9,7 @@
         <ul class="list-disc space-y-1 pl-6">
             <li>Email, name, password (stored hashed only), time zone, interface language.</li>
             <li>Date of birth, if you give it to use the AI features.</li>
-            <li>Study progress: cards learned, review schedule, exercise results, notes, your decks and the cards you write, the links and transcripts you paste, dictation results, the texts you have read and your reading quiz scores, the texts you submit and their AI scoring, the transcripts and scores of your speaking attempts (recordings are not stored), lookup history, study streak, coins, badges.</li>
+            <li>Study progress: cards learned, review schedule, exercise results, notes, your decks and the cards you write, the links and transcripts you paste, dictation results, the texts you have read and your reading quiz scores, the texts you submit and their AI scoring, the transcripts and scores of your speaking attempts (recordings are not stored), your practice test attempts and scores, lookup history, study streak, coins, badges.</li>
             <li>What you send to the AI and its answers, including AI conversations.</li>
             <li>Sign-in history (kept 90 days), IP address and browser name of signed-in devices.</li>
             <li>Messages you send through Contact and Report a problem.</li>

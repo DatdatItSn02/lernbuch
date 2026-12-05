@@ -28,7 +28,7 @@ final class XoaTaiKhoan
         'card_progress', 'review_logs', 'study_sessions', 'user_daily_stats', 'user_stats', 'coin_transactions', 'user_lesson_progress',
         'exercise_runs', 'user_exercise_stats', 'writing_submissions', 'speaking_attempts', 'ai_requests', 'ai_conversations', 'user_ai_lessons',
         'pronunciation_attempts', 'user_achievements', 'leaderboard_weeks', 'push_subscriptions', 'organization_members',
-        'classroom_members', 'assignment_progress', 'sessions', 'reading_progress',
+        'classroom_members', 'assignment_progress', 'sessions', 'reading_progress', 'exam_attempts', 'exam_part_results',
     ];
 
     /** Bảng giữ lại (sổ sách, bằng chứng, việc của nhân viên): chỉ để test và tài liệu đối chiếu. */

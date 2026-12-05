@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Support\Ai\ChuNhap;
+use App\Support\De\LamDe;
 use App\Support\Viet\ChamBaiViet;
 use App\Support\Viet\DeViet;
 use Illuminate\Http\JsonResponse;
@@ -42,9 +43,13 @@ class BaiVietController extends Controller
     {
         $user = $this->nguoiDung($request);
         $de = DeViet::lay((int) $id);
-        $hopLe = $request->validate(['text' => ChuNhap::luat(DeViet::BAI_TOI_DA)]);
+        $hopLe = $request->validate(['text' => ChuNhap::luat(DeViet::BAI_TOI_DA), ...LamDe::LUAT]);
         $kq = ChamBaiViet::nop($user, $de, ChuNhap::sach((string) $hopLe['text']));
+        $bai = $kq['bai'];
+        $thi = LamDe::ghiNeuCo($request, $user, 'write', (int) $de->id, $bai['score'] / max(1, $bai['max']),
+            ['submission_id' => $bai['id'], 'score' => $bai['score'], 'max' => $bai['max']]);
+        $ra = ['data' => $bai, 'meta' => $kq['meta'], 'quota' => ChamBaiViet::luot($user)];
 
-        return response()->json(['data' => $kq['bai'], 'meta' => $kq['meta'], 'quota' => ChamBaiViet::luot($user)], 201);
+        return response()->json($thi !== null ? [...$ra, 'exam' => $thi] : $ra, 201);
     }
 }

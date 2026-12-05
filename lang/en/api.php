@@ -58,6 +58,7 @@ return [
     'rut_tu_doi' => 'The suggestions have changed. Pick vocabulary again.',
     'viet_ngan' => 'Your text needs at least :n words.',
     'viet_chua_sua' => 'Your text is unchanged since the last submission. Revise it, then submit again.',
+    'de_luyen_gioi_han' => 'Your plan includes :limit practice tests and you have used them all. You can still retake the tests you have opened.',
     'viet_het_luot' => 'You have used all :limit writing checks for today.',
     'noi_khong_nghe' => 'Could not hear a full sentence. Speak up, say at least one sentence, and try again.',
     'noi_het_luot' => 'You have used all :limit speaking checks for today.',

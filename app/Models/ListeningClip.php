@@ -6,6 +6,7 @@ use App\Support\GhiNhatKy;
 use App\Support\Nghe\BaiNghe;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -46,6 +47,12 @@ class ListeningClip extends Model
     public function nguon(): BelongsTo
     {
         return $this->belongsTo(ContentSource::class, 'source_id');
+    }
+
+    /** @return HasMany<ListeningQuestion, $this> Câu hỏi nghe hiểu (G5 tuần 8) */
+    public function cauHoi(): HasMany
+    {
+        return $this->hasMany(ListeningQuestion::class, 'clip_id');
     }
 
     protected static function booted(): void

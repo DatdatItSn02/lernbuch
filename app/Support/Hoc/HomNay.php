@@ -2,6 +2,7 @@
 
 namespace App\Support\Hoc;
 
+use App\Http\Middleware\KhachXemThu;
 use App\Models\User;
 use App\Models\UserSetting;
 use App\Support\KhoaHoc;
@@ -44,6 +45,7 @@ final class HomNay
         $daOn = $thongKeHomNay !== null ? (int) $thongKeHomNay->reviews + (int) $thongKeHomNay->new_cards : 0;
         $gioiHan = (int) $caiDat['review_limit'];
         $ngayHoc = $caiDat['study_days'];
+        $meo = KhachXemThu::la($user) ? null : KyNangYeu::cua($user);
 
         return [
             'date' => self::ngay($homNay, $tz),
@@ -77,6 +79,8 @@ final class HomNay
             // G3 tuần 7: chỉ có khi khác giá trị trung tính
             ...($dongBo['freezes'] > 0 ? ['freezes' => $dongBo['freezes']] : []),
             ...($huyHieu !== [] ? ['badges_today' => $huyHieu] : []),
+            // G5 tuần 8: gợi ý kỹ năng nên luyện, chỉ có khi có gợi ý
+            ...($meo !== null ? ['skill_tip' => $meo] : []),
         ];
     }
 

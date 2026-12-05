@@ -6,6 +6,7 @@ use App\Filament\QuyenNoiDung;
 use App\Filament\Resources\BaiNghes\Pages\CreateBaiNghe;
 use App\Filament\Resources\BaiNghes\Pages\EditBaiNghe;
 use App\Filament\Resources\BaiNghes\Pages\ListBaiNghes;
+use App\Filament\Resources\BaiNghes\RelationManagers\CauHoiNgheRelationManager;
 use App\Filament\Resources\NguPhaps\NguPhapResource;
 use App\Models\ListeningClip;
 use App\Support\Nghe\BaiNghe;
@@ -166,6 +167,11 @@ class BaiNgheResource extends Resource
             ])
             ->defaultSort('sort')
             ->recordActions([EditAction::make()]);
+    }
+
+    public static function getRelations(): array
+    {
+        return [CauHoiNgheRelationManager::class];
     }
 
     public static function getPages(): array

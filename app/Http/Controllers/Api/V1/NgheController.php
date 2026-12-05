@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Http\Middleware\KhachXemThu;
 use App\Support\Ai\CaiDatAi;
+use App\Support\De\LamDe;
+use App\Support\Doc\BaiDoc;
 use App\Support\Hoc\BoThe;
 use App\Support\Hoc\TheRieng;
 use App\Support\Nghe\BaiNghe;
@@ -46,6 +48,19 @@ class NgheController extends Controller
         $user = $this->nguoiDung($request);
 
         return response()->json(['data' => BaiNghe::chiTiet($user, BaiNghe::lay($user, (int) $id))]);
+    }
+
+    /** Nghe hiểu (G5 tuần 8): chấm trắc nghiệm, không lưu; trong đề luyện thì ghi kết quả phần. */
+    public function traLoi(Request $request, string $id): JsonResponse
+    {
+        $user = $this->nguoiDung($request);
+        $bai = BaiNghe::lay($user, (int) $id);
+        $request->validate(['answers' => ['required', 'array', 'max:'.BaiDoc::CAU_HOI_TOI_DA], ...LamDe::LUAT]);
+        $kq = BaiNghe::chamNgheHieu($bai, $request->input('answers'));
+        $de = LamDe::ghiNeuCo($request, $user, 'listen', (int) $bai->id, $kq['correct'] / max(1, $kq['total']),
+            ['correct' => $kq['correct'], 'total' => $kq['total']]);
+
+        return response()->json(['data' => $de !== null ? [...$kq, 'exam' => $de] : $kq]);
     }
 
     public function store(Request $request): JsonResponse

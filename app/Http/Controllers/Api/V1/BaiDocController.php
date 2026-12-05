@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Support\De\LamDe;
 use App\Support\Doc\BaiDoc;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -37,8 +38,11 @@ class BaiDocController extends Controller
     {
         $user = $this->nguoiDung($request);
         $bai = BaiDoc::lay((int) $id);
-        $request->validate(['answers' => ['required', 'array', 'max:'.BaiDoc::CAU_HOI_TOI_DA]]);
+        $request->validate(['answers' => ['required', 'array', 'max:'.BaiDoc::CAU_HOI_TOI_DA], ...LamDe::LUAT]);
+        $kq = BaiDoc::cham($user, (int) $bai->id, $request->input('answers'));
+        $de = LamDe::ghiNeuCo($request, $user, 'read', (int) $bai->id, $kq['correct'] / max(1, $kq['total']),
+            ['correct' => $kq['correct'], 'total' => $kq['total']]);
 
-        return response()->json(['data' => BaiDoc::cham($user, (int) $bai->id, $request->input('answers'))]);
+        return response()->json(['data' => $de !== null ? [...$kq, 'exam' => $de] : $kq]);
     }
 }

@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use App\Support\Ai\ChuNhap;
+use App\Support\De\LamDe;
 use App\Support\Noi\ChamBaiNoi;
 use App\Support\Noi\DeNoi;
 use Illuminate\Http\JsonResponse;
@@ -41,19 +43,34 @@ class BaiNoiController extends Controller
         $user = $this->nguoiDung($request);
         $de = DeNoi::lay((int) $id);
         // Giới hạn độ dài nằm trong Wav::doc, kiểm trước khi giải mã
-        $hopLe = $request->validate(['audio' => ['required', 'string']]);
+        $hopLe = $request->validate(['audio' => ['required', 'string'], ...LamDe::LUAT]);
         $kq = ChamBaiNoi::nop($user, $de, (string) $hopLe['audio']);
 
-        return response()->json(['data' => $kq['luot'], 'meta' => $kq['meta'], 'quota' => ChamBaiNoi::luot($user)], 201);
+        return $this->traVe($request, $user, (int) $de->id, $kq);
     }
 
     public function nopDuPhong(Request $request, string $id): JsonResponse
     {
         $user = $this->nguoiDung($request);
         $de = DeNoi::lay((int) $id);
-        $hopLe = $request->validate(['heard' => ChuNhap::luat(DeNoi::CHEP_TOI_DA)]);
+        $hopLe = $request->validate(['heard' => ChuNhap::luat(DeNoi::CHEP_TOI_DA), ...LamDe::LUAT]);
         $kq = ChamBaiNoi::nopDuPhong($user, $de, ChuNhap::sach((string) $hopLe['heard']));
 
-        return response()->json(['data' => $kq['luot'], 'meta' => $kq['meta'], 'quota' => ChamBaiNoi::luot($user)], 201);
+        return $this->traVe($request, $user, (int) $de->id, $kq);
+    }
+
+    /**
+     * Trả lượt vừa chấm; trong đề luyện thì ghi kết quả phần (G5 tuần 8).
+     *
+     * @param  array{luot: array<string, mixed>, meta: array<string, mixed>}  $kq
+     */
+    private function traVe(Request $request, User $user, int $deId, array $kq): JsonResponse
+    {
+        $luot = $kq['luot'];
+        $tong = (int) ($luot['scores']['overall'] ?? 0);
+        $thi = LamDe::ghiNeuCo($request, $user, 'speak', $deId, $tong / 100, ['attempt_id' => $luot['id'], 'overall' => $tong]);
+        $ra = ['data' => $luot, 'meta' => $kq['meta'], 'quota' => ChamBaiNoi::luot($user)];
+
+        return response()->json($thi !== null ? [...$ra, 'exam' => $thi] : $ra, 201);
     }
 }

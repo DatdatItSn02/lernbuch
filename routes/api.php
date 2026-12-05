@@ -11,6 +11,7 @@ use App\Http\Controllers\Api\V1\BaiVietController;
 use App\Http\Controllers\Api\V1\BaoLoiController;
 use App\Http\Controllers\Api\V1\BoTheController;
 use App\Http\Controllers\Api\V1\CaiDatController;
+use App\Http\Controllers\Api\V1\DeLuyenController;
 use App\Http\Controllers\Api\V1\DongTuController;
 use App\Http\Controllers\Api\V1\HocController;
 use App\Http\Controllers\Api\V1\LienHeController;
@@ -78,6 +79,7 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     Route::put('nghe/{id}', [NgheController::class, 'update'])->whereNumber('id')->middleware('throttle:60,1,nghe');
     Route::delete('nghe/{id}', [NgheController::class, 'destroy'])->whereNumber('id')->middleware('throttle:60,1,nghe');
     Route::post('nghe/{id}/ket-qua', [NgheController::class, 'ketQua'])->whereNumber('id')->middleware('throttle:120,1,nghe-kq');
+    Route::post('nghe/{id}/tra-loi', [NgheController::class, 'traLoi'])->whereNumber('id')->middleware('throttle:60,1,nghe-hoi');
     Route::post('nghe/{id}/tu-vung', [NgheController::class, 'tuVung'])->whereNumber('id')->middleware('throttle:10,1,rut-tu');
     Route::post('nghe/{id}/tu-vung/luu', [NgheController::class, 'luuTuVung'])->whereNumber('id')->middleware('throttle:10,1,rut-tu');
 
@@ -97,6 +99,12 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     Route::get('noi/{id}/luot/{luot}', [BaiNoiController::class, 'luot'])->whereNumber('id')->whereNumber('luot');
     Route::post('noi/{id}/nop', [BaiNoiController::class, 'nop'])->whereNumber('id')->middleware('throttle:10,1,noi');
     Route::post('noi/{id}/nop/du-phong', [BaiNoiController::class, 'nopDuPhong'])->whereNumber('id')->middleware('throttle:10,1,noi');
+    // G5 tuần 8: đề luyện nhiều kỹ năng, có giờ và điểm
+    Route::get('de-luyen', [DeLuyenController::class, 'index']);
+    Route::get('de-luyen/{id}', [DeLuyenController::class, 'show'])->whereNumber('id');
+    Route::post('de-luyen/{id}/bat-dau', [DeLuyenController::class, 'batDau'])->whereNumber('id')->middleware('throttle:10,1,de-luyen');
+    Route::get('de-luyen/luot/{luot}', [DeLuyenController::class, 'luot'])->whereNumber('luot');
+    Route::post('de-luyen/luot/{luot}/nop', [DeLuyenController::class, 'nop'])->whereNumber('luot')->middleware('throttle:10,1,de-luyen');
     // G3 tuần 7: thành tích (xu, chuỗi, huy hiệu), nhắc học
     Route::get('thanh-tich', [ThanhTichController::class, 'show']);
     Route::post('thanh-tich/dong-bang', [ThanhTichController::class, 'muaDongBang'])->middleware('throttle:10,1,dong-bang');

@@ -5,6 +5,7 @@ namespace App\Support\Nghe;
 use App\Http\Middleware\KhachXemThu;
 use App\Models\User;
 use App\Support\Ai\TuChoiAi;
+use App\Support\Doc\BaiDoc;
 use App\Support\NoiDung;
 use App\Support\QuyenLoi;
 use Illuminate\Database\Query\Builder;
@@ -203,9 +204,9 @@ final class BaiNghe
     }
 
     /** @return array<string, mixed> */
-    public static function tomTat(stdClass $b, int $dat): array
+    public static function tomTat(stdClass $b, int $dat, int $soCau = 0): array
     {
-        return [
+        $ra = [
             'id' => (int) $b->id,
             'title' => (string) $b->title,
             'level' => $b->level !== null ? (NoiDung::CAP[(int) $b->level] ?? null) : null,
@@ -215,6 +216,45 @@ final class BaiNghe
             'passed' => $dat,
             'own' => $b->owner_user_id !== null,
         ];
+
+        if ($soCau > 0) {
+            $ra['questions'] = $soCau;
+        }
+
+        return $ra;
+    }
+
+    /** Câu hỏi nghe hiểu đã xuất bản của bài, xếp theo sort, id (G5 tuần 8). */
+    public static function cauHoi(int $clipId): Builder
+    {
+        return DB::table('listening_questions')->where('clip_id', $clipId)->where('status', 'published')->whereNull('deleted_at')
+            ->orderBy('sort')->orderBy('id');
+    }
+
+    /**
+     * Số câu hỏi nghe hiểu đã xuất bản theo bài.
+     *
+     * @param  list<int>  $ids
+     * @return array<int, int>
+     */
+    public static function soCauHoi(array $ids): array
+    {
+        return $ids === [] ? [] : DB::table('listening_questions')->whereIn('clip_id', $ids)->where('status', 'published')->whereNull('deleted_at')
+            ->groupBy('clip_id')->selectRaw('clip_id, COUNT(*) AS n')->pluck('n', 'clip_id')->map(fn ($n) => (int) $n)->all();
+    }
+
+    /**
+     * Chấm câu trả lời nghe hiểu; không ghi gì. Chỉ bài thư viện có câu hỏi; bài riêng hay bài không có câu hỏi: 422 ở answers.
+     *
+     * @return array{correct: int, total: int, results: list<array{question_id: int, correct: bool, answer: string, evidence: string|null}>}
+     */
+    public static function chamNgheHieu(stdClass $b, mixed $traLoi): array
+    {
+        $cau = $b->owner_user_id === null
+            ? self::cauHoi((int) $b->id)->get(['id', 'answer', 'distractors', 'evidence'])->keyBy('id')
+            : collect();
+
+        return BaiDoc::chamCauHoi($cau, $traLoi);
     }
 
     /** @return array{library: list<array<string, mixed>>, mine: list<array<string, mixed>>, failed: list<array{id: int, title: string, count: int}>} */
@@ -224,7 +264,8 @@ final class BaiNghe
         $thuVien = self::thuVien()->orderByRaw('level IS NULL')->orderBy('level')->orderBy('sort')->orderBy('id')->limit(self::THU_VIEN_TOI_DA)->get($cot);
         $rieng = KhachXemThu::la($user) ? collect() : self::cua($user)->orderByDesc('id')->get($cot);
         $dat = self::soDat($user, [...$thuVien->pluck('id')->all(), ...$rieng->pluck('id')->all()]);
-        $ra = fn ($b) => self::tomTat($b, $dat[(int) $b->id] ?? 0);
+        $soCau = self::soCauHoi($thuVien->pluck('id')->map(fn ($i) => (int) $i)->all());
+        $ra = fn ($b) => self::tomTat($b, $dat[(int) $b->id] ?? 0, $b->owner_user_id === null ? ($soCau[(int) $b->id] ?? 0) : 0);
 
         $chuaDat = DB::table('listening_progress as lp')->joinSub(self::xemDuoc($user)->select(['id', 'title']), 'lc', 'lc.id', '=', 'lp.clip_id')
             ->where('lp.user_id', $user->id)->where('lp.passed', 0)
@@ -244,9 +285,10 @@ final class BaiNghe
         $cau = self::cacCau((int) $b->id);
         $tienDo = DB::table('listening_progress')->where('user_id', $user->id)->where('clip_id', $b->id)->get(['segment_id', 'passed', 'score']);
         $rieng = (int) ($b->owner_user_id ?? 0) === (int) $user->id;
+        $hoi = $b->owner_user_id === null ? self::cauHoi((int) $b->id)->get(['id', 'kind', 'question', 'answer', 'distractors']) : collect();
 
-        return [
-            ...self::tomTat($b, $tienDo->where('passed', 1)->count()),
+        $ra = [
+            ...self::tomTat($b, $tienDo->where('passed', 1)->count(), $hoi->count()),
             'audio_url' => $b->kind === 'file' && filled($b->audio_path) ? Storage::disk(self::O)->url((string) $b->audio_path) : null,
             'video_id' => $b->kind === 'youtube' ? $b->video_id : null,
             'segments' => $cau,
@@ -254,5 +296,13 @@ final class BaiNghe
             'progress' => (object) $tienDo->mapWithKeys(fn ($p) => [(int) $p->segment_id => ['passed' => (bool) $p->passed, 'score' => (int) $p->score]])->all(),
             'transcript' => $rieng ? LoiThoai::xuat($cau, (bool) $b->timed) : null,
         ];
+
+        if ($hoi->isNotEmpty()) {
+            $ra['questions'] = $hoi->map(fn ($q) => [
+                'id' => (int) $q->id, 'kind' => (string) $q->kind, 'question' => (string) $q->question, 'options' => BaiDoc::luaChon($q),
+            ])->values()->all();
+        }
+
+        return $ra;
     }
 }

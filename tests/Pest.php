@@ -415,3 +415,44 @@ function taoDeNoi(array $doi = []): int
         'source_id' => nguonDuocDung(), 'sort' => 0, 'created_at' => $bay, 'updated_at' => $bay, 'published_at' => $bay, ...$doi,
     ]);
 }
+
+/** Câu hỏi nghe hiểu đã xuất bản của một bài nghe (G5 tuần 8). */
+function taoCauHoiNghe(int $clipId, array $doi = []): int
+{
+    return (int) DB::table('listening_questions')->insertGetId([
+        'clip_id' => $clipId, 'sort' => 0, 'kind' => 'detail', 'question' => 'Was möchte die Person?', 'answer' => 'einen Kaffee',
+        'distractors' => json_encode(['einen Tee', 'ein Wasser']), 'evidence' => 'Ich hätte gern einen Kaffee.', 'origin' => 'manual',
+        'status' => 'published', 'created_at' => time(), ...$doi,
+    ]);
+}
+
+/**
+ * Đề luyện đã xuất bản (G5 tuần 8). $phan là danh sách [skill, content_id, points]; trống thì tự tạo một phần đọc 25 điểm
+ * từ một bài đọc có một câu hỏi.
+ *
+ * @param  list<array{0: string, 1: int, 2?: int}>  $phan
+ */
+function taoDeLuyen(array $phan = [], array $doi = []): int
+{
+    $bay = time();
+
+    if ($phan === []) {
+        $bai = taoBaiDoc();
+        taoCauHoiDoc($bai);
+        $phan = [['read', $bai, 25]];
+    }
+
+    $id = (int) DB::table('exam_sets')->insertGetId([
+        'lang' => 'de', 'title' => 'Übungstest A1', 'level' => 1, 'minutes' => 20, 'pass_percent' => 60, 'status' => 'published',
+        'sort' => 0, 'created_at' => $bay, 'updated_at' => $bay, 'published_at' => $bay, ...$doi,
+    ]);
+
+    foreach ($phan as $i => $p) {
+        DB::table('exam_parts')->insert([
+            'set_id' => $id, 'sort' => $i + 1, 'skill' => $p[0], 'content_id' => $p[1], 'points' => $p[2] ?? 25,
+            'created_at' => $bay, 'updated_at' => $bay,
+        ]);
+    }
+
+    return $id;
+}

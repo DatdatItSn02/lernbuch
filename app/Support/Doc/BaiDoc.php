@@ -7,6 +7,7 @@ use App\Models\ContentSource;
 use App\Models\User;
 use App\Support\NoiDung;
 use Illuminate\Database\Query\Builder;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use stdClass;
@@ -181,7 +182,35 @@ final class BaiDoc
      */
     public static function cham(User $user, int $baiId, mixed $traLoi): array
     {
-        $cau = self::cauHoi($baiId)->get(['id', 'answer', 'distractors', 'evidence'])->keyBy('id');
+        $kqCham = self::chamCauHoi(self::cauHoi($baiId)->get(['id', 'answer', 'distractors', 'evidence'])->keyBy('id'), $traLoi);
+        $dung = $kqCham['correct'];
+        $kq = $kqCham['results'];
+
+        $ghi = ! KhachXemThu::la($user);
+
+        if ($ghi) {
+            $bay = now()->getTimestamp();
+            // Lần gần nhất đè lần trước; nộp xong thì coi như đã đọc (giữ read_at cũ nếu có)
+            DB::table('reading_progress')->insertOrIgnore(['user_id' => $user->id, 'text_id' => $baiId, 'read_at' => $bay, 'updated_at' => $bay]);
+            DB::table('reading_progress')->where('user_id', $user->id)->where('text_id', $baiId)->update([
+                'quiz_correct' => $dung, 'quiz_total' => count($kq), 'quiz_at' => $bay, 'updated_at' => $bay,
+                'read_at' => DB::raw('COALESCE(read_at, '.$bay.')'),
+            ]);
+        }
+
+        return ['correct' => $dung, 'total' => count($kq), 'saved' => $ghi, 'results' => $kq];
+    }
+
+    /**
+     * Kiểm và chấm câu trả lời trắc nghiệm, không ghi gì (dùng chung cho bài đọc và nghe hiểu, G5 tuần 8).
+     *
+     * @param  Collection<int|string, object>  $cau  câu hỏi có id, answer, distractors, evidence, đã keyBy('id')
+     * @return array{correct: int, total: int, results: list<array{question_id: int, correct: bool, answer: string, evidence: string|null}>}
+     *
+     * @throws ValidationException
+     */
+    public static function chamCauHoi(Collection $cau, mixed $traLoi): array
+    {
         $sai = fn (string $chu) => ValidationException::withMessages(['answers' => $chu]);
 
         if ($cau->isEmpty()) {
@@ -218,19 +247,7 @@ final class BaiDoc
             $kq[] = ['question_id' => (int) $ma, 'correct' => $ok, 'answer' => (string) $q->answer, 'evidence' => $q->evidence !== null ? (string) $q->evidence : null];
         }
 
-        $ghi = ! KhachXemThu::la($user);
-
-        if ($ghi) {
-            $bay = now()->getTimestamp();
-            // Lần gần nhất đè lần trước; nộp xong thì coi như đã đọc (giữ read_at cũ nếu có)
-            DB::table('reading_progress')->insertOrIgnore(['user_id' => $user->id, 'text_id' => $baiId, 'read_at' => $bay, 'updated_at' => $bay]);
-            DB::table('reading_progress')->where('user_id', $user->id)->where('text_id', $baiId)->update([
-                'quiz_correct' => $dung, 'quiz_total' => count($kq), 'quiz_at' => $bay, 'updated_at' => $bay,
-                'read_at' => DB::raw('COALESCE(read_at, '.$bay.')'),
-            ]);
-        }
-
-        return ['correct' => $dung, 'total' => count($kq), 'saved' => $ghi, 'results' => $kq];
+        return ['correct' => $dung, 'total' => count($kq), 'results' => $kq];
     }
 
     public static function cap(mixed $level): ?string

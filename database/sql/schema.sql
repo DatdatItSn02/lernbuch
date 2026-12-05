@@ -801,6 +801,33 @@ CREATE TABLE listening_progress (
   KEY ix_lprogress_segment (segment_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Kết quả chép chính tả gần nhất của từng người cho từng câu';
 
+CREATE TABLE listening_questions (
+  id           BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  clip_id      BIGINT UNSIGNED NOT NULL,
+  sort         SMALLINT NOT NULL DEFAULT 0,
+  kind         VARCHAR(10) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT 'main (ý chính), detail (chi tiết)',
+  question     VARCHAR(300) NOT NULL,
+  answer       VARCHAR(200) NOT NULL COMMENT 'đáp án đúng',
+  distractors  JSON NOT NULL COMMENT '1 đến 3 lựa chọn sai',
+  evidence     VARCHAR(300) NULL COMMENT 'câu trong lời thoại chứng minh đáp án',
+  origin       VARCHAR(10) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'manual' COMMENT 'manual, ai',
+  status       VARCHAR(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'draft' COMMENT 'draft, published, archived',
+  reviewed_at  INT UNSIGNED NULL,
+  reviewed_by  BIGINT UNSIGNED NULL,
+  created_at   INT UNSIGNED NULL,
+  created_by   BIGINT UNSIGNED NULL,
+  updated_at   INT UNSIGNED NULL,
+  updated_by   BIGINT UNSIGNED NULL,
+  deleted_at   INT UNSIGNED NULL,
+  deleted_by   BIGINT UNSIGNED NULL,
+  PRIMARY KEY (id),
+  KEY ix_lquestions_clip (clip_id, status, sort),
+  KEY ix_lquestions_reviewed_by (reviewed_by),
+  KEY ix_lquestions_created_by (created_by),
+  KEY ix_lquestions_updated_by (updated_by),
+  KEY ix_lquestions_deleted_by (deleted_by)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Câu hỏi nghe hiểu trắc nghiệm';
+
 CREATE TABLE video_subtitles (
   id          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   video_id    VARCHAR(11) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT 'mã video YouTube',
@@ -1173,6 +1200,80 @@ CREATE TABLE speaking_attempts (
   KEY ix_spk_ai (ai_request_id),
   KEY ix_spk_created (created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Lượt nói theo đề; không giữ file ghi âm';
+
+CREATE TABLE exam_sets (
+  id            BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  lang          VARCHAR(8) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'de',
+  title         VARCHAR(160) NOT NULL,
+  intro         VARCHAR(1000) NULL COMMENT 'giới thiệu đề, tiếng Việt',
+  level         TINYINT UNSIGNED NULL COMMENT '1–6 = A1–C2',
+  minutes       SMALLINT UNSIGNED NOT NULL DEFAULT 60 COMMENT 'thời gian làm đề, phút',
+  pass_percent  TINYINT UNSIGNED NOT NULL DEFAULT 60 COMMENT 'từ bao nhiêu phần trăm thì đạt',
+  access_tier   TINYINT UNSIGNED NOT NULL DEFAULT 2 COMMENT 'như grammar_lessons; chưa áp',
+  status        VARCHAR(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'draft' COMMENT 'draft, published, archived',
+  sort          INT NOT NULL DEFAULT 0,
+  published_at  INT UNSIGNED NULL,
+  created_at    INT UNSIGNED NULL,
+  created_by    BIGINT UNSIGNED NULL,
+  updated_at    INT UNSIGNED NULL,
+  updated_by    BIGINT UNSIGNED NULL,
+  deleted_at    INT UNSIGNED NULL,
+  deleted_by    BIGINT UNSIGNED NULL,
+  PRIMARY KEY (id),
+  KEY ix_esets_browse (status, level, sort),
+  KEY ix_esets_created_by (created_by),
+  KEY ix_esets_updated_by (updated_by),
+  KEY ix_esets_deleted_by (deleted_by)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Đề luyện';
+
+CREATE TABLE exam_parts (
+  id          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  set_id      BIGINT UNSIGNED NOT NULL,
+  sort        SMALLINT NOT NULL DEFAULT 0,
+  skill       VARCHAR(10) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT 'read, listen, write, speak',
+  content_id  BIGINT UNSIGNED NOT NULL COMMENT 'mã bài đọc, bài nghe, đề viết hoặc đề nói, theo skill',
+  points      SMALLINT UNSIGNED NOT NULL DEFAULT 25 COMMENT 'điểm tối đa của phần',
+  title       VARCHAR(160) NULL COMMENT 'tên phần; trống thì lấy tên nội dung',
+  created_at  INT UNSIGNED NULL,
+  updated_at  INT UNSIGNED NULL,
+  PRIMARY KEY (id),
+  KEY ix_eparts_set (set_id, sort),
+  KEY ix_eparts_content (content_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Phần của đề luyện';
+
+CREATE TABLE exam_attempts (
+  id           BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  user_id      BIGINT UNSIGNED NOT NULL,
+  set_id       BIGINT UNSIGNED NOT NULL,
+  status       VARCHAR(10) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT 'doing, done',
+  started_at   INT UNSIGNED NOT NULL,
+  deadline_at  INT UNSIGNED NOT NULL,
+  finished_at  INT UNSIGNED NULL,
+  score        SMALLINT UNSIGNED NULL,
+  score_max    SMALLINT UNSIGNED NULL,
+  percent      TINYINT UNSIGNED NULL,
+  passed       TINYINT(1) NULL,
+  created_at   INT UNSIGNED NOT NULL,
+  PRIMARY KEY (id),
+  KEY ix_eattempts_user (user_id, set_id, id),
+  KEY ix_eattempts_set (set_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Lượt làm đề luyện';
+
+CREATE TABLE exam_part_results (
+  id          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  attempt_id  BIGINT UNSIGNED NOT NULL,
+  part_id     BIGINT UNSIGNED NOT NULL,
+  user_id     BIGINT UNSIGNED NOT NULL,
+  skill       VARCHAR(10) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  points      SMALLINT UNSIGNED NOT NULL COMMENT 'điểm tối đa lúc nộp',
+  score       SMALLINT UNSIGNED NOT NULL,
+  detail      JSON NULL COMMENT 'đọc, nghe: correct, total; viết: submission_id; nói: attempt_id',
+  created_at  INT UNSIGNED NOT NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_epresults (attempt_id, part_id),
+  KEY ix_epresults_part (part_id),
+  KEY ix_epresults_user (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Kết quả từng phần của một lượt làm đề';
 
 -- =====================================================================
 -- 4. AI
