@@ -121,7 +121,8 @@ INSERT INTO entitlements (code, name, value_type, default_value, description, so
 ('dictation_links', 'Đường dẫn nghe riêng', 'int', '0', '-1 = không giới hạn', 9, @now),
 ('subtitle_fetches', 'Lượt tải subtitle mỗi ngày', 'int', '0', '-1 = không giới hạn', 10, @now),
 ('transcribe_daily', 'Lượt AI chép lời thoại mỗi ngày', 'int', '0', '-1 = không giới hạn', 11, @now),
-('writing_daily', 'Lượt AI chấm bài viết mỗi ngày', 'int', '0', '-1 = không giới hạn', 12, @now)
+('writing_daily', 'Lượt AI chấm bài viết mỗi ngày', 'int', '0', '-1 = không giới hạn', 12, @now),
+('speaking_daily', 'Lượt AI chấm bài nói mỗi ngày', 'int', '0', '-1 = không giới hạn', 13, @now)
 ON DUPLICATE KEY UPDATE entitlements.code = entitlements.code;
 
 INSERT INTO plans (code, name, tier, price, currency, period_unit, period_count, trial_days, is_public, is_active, sort, created_at) VALUES
@@ -147,8 +148,9 @@ SELECT p.id, e.code,
     WHEN p.code = 'free' AND e.code = 'subtitle_fetches' THEN '2'
     WHEN p.code = 'free' AND e.code = 'transcribe_daily' THEN '1'
     WHEN p.code = 'free' AND e.code = 'writing_daily' THEN '1'
+    WHEN p.code = 'free' AND e.code = 'speaking_daily' THEN '1'
     -- trọn đời không kèm AI (gồm chấm phát âm) vì chi phí AI kéo dài mãi
-    WHEN p.code = 'lifetime' AND e.code IN ('ai_daily', 'pron_daily', 'transcribe_daily', 'writing_daily') THEN '0'
+    WHEN p.code = 'lifetime' AND e.code IN ('ai_daily', 'pron_daily', 'transcribe_daily', 'writing_daily', 'speaking_daily') THEN '0'
     WHEN e.code = 'levels'        THEN '[1,2,3,4]'
     WHEN e.code = 'sample_topics' THEN '0'
     WHEN e.code = 'modes'         THEN '["flashcard","quiz","listening","typing","match","mixed","sentence"]'
@@ -157,6 +159,7 @@ SELECT p.id, e.code,
     WHEN e.code = 'subtitle_fetches' THEN '10'
     WHEN e.code = 'transcribe_daily' THEN '5'
     WHEN e.code = 'writing_daily' THEN '10'
+    WHEN e.code = 'speaking_daily' THEN '10'
     WHEN e.code = 'offline'       THEN 'true'
     ELSE '-1'
   END,
@@ -230,6 +233,9 @@ FROM (
   UNION ALL SELECT 'write',
          '{"criteria":[{"code":"","score":0,"comment":""}],"errors":[{"wrong":"","right":"","why":""}],"corrected":"","summary":"","tips":[""]}',
          'Chấm một bài viết tiếng Đức theo đề và bảng tiêu chí, người viết ở trình độ {level}; chấm đúng mức của trình độ đó, không đòi cao hơn. Đề bài: {task} Các ý bài cần có: {points} Bảng tiêu chí, mỗi dòng "mã | tên | tối đa N | mô tả": {criteria} Với mỗi tiêu chí trả đúng một phần tử trong criteria: code là mã của tiêu chí, score là số nguyên từ 0 đến điểm tối đa của tiêu chí đó, comment một hai câu nêu lý do và chỉ chỗ cụ thể trong bài. errors: tối đa 15 lỗi quan trọng nhất; wrong chép nguyên văn chỗ sai trong bài, right là chỗ đã sửa, why ngắn gọn. corrected: cả bài sau khi sửa lỗi, giữ ý và giọng của người viết, không viết lại hay hơn mức cần. summary: hai ba câu nhận xét chung, nêu một điểm làm tốt trước. tips: tối đa ba việc nên làm khi viết lại. Bài lạc đề, không phải tiếng Đức hoặc chỉ chép lại đề thì mọi tiêu chí 0 điểm và nói rõ ở summary. Bài viết: <input>{text}</input>', 4000, 0.20
+  UNION ALL SELECT 'speak',
+         '{"vocab":{"score":0,"comment":""},"grammar":{"score":0,"comment":""},"content":"","errors":[{"wrong":"","right":"","why":""}],"corrected":"","versions":{"simple":{"de":"","vi":""},"neutral":{"de":"","vi":""},"advanced":{"de":"","vi":""}},"tips":[""]}',
+         'Chấm phần nói tiếng Đức của một người học trình độ {level}; chấm đúng mức của trình độ đó, không đòi cao hơn. Đề nói: {task} Các ý nên nói: {points} Trong thẻ input là lời chép tự động từ giọng nói của người học: không chấm chính tả, dấu câu, viết hoa; bỏ qua từ lặp và chỗ ngập ngừng. vocab và grammar: score là số nguyên từ 0 đến 10, comment một hai câu chỉ chỗ cụ thể trong lời nói. content: một hai câu cho biết đã nói đúng đề và đủ ý chưa. errors: tối đa 8 lỗi từ vựng hoặc ngữ pháp quan trọng nhất; wrong chép nguyên văn từ lời chép, right là cách nói đúng, why ngắn gọn. corrected: cả lời nói sau khi sửa lỗi, giữ ý của người nói. versions: ba cách trả lời đề này bằng chính các ý của người nói, thiếu ý thì thêm cho đủ đề: simple dùng câu ngắn và từ cơ bản; neutral là cách nói tự nhiên ở trình độ {level}; advanced dùng từ và cấu trúc cao hơn một bậc; mỗi cách nói được trong khoảng nửa phút; de là tiếng Đức, vi là bản dịch. tips: tối đa ba việc nên luyện. Lời chép không phải tiếng Đức hoặc không liên quan tới đề thì hai điểm đều 0 và nói rõ ở content. Lời chép: <input>{text}</input>', 3500, 0.30
 ) k
 WHERE TRUE
 ON DUPLICATE KEY UPDATE ai_prompts.kind = ai_prompts.kind;

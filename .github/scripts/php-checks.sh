@@ -20,7 +20,7 @@ seed_counts() {
 seed_twice() {
   php artisan db:seed --force -n && local a; a=$(seed_counts) &&
   php artisan db:seed --force -n && local b; b=$(seed_counts) &&
-  echo "lần 1: $a | lần 2: $b" && [ "$a" = "$b" ] && [ "$(echo "$a" | cut -d' ' -f1-3)" = "5 60 12" ]
+  echo "lần 1: $a | lần 2: $b" && [ "$a" = "$b" ] && [ "$(echo "$a" | cut -d' ' -f1-3)" = "5 65 13" ]
 }
 only_migrations_left() { [ "$(count_tables)" = "0" ]; }
 build_ref() {

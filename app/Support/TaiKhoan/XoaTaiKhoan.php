@@ -26,7 +26,7 @@ final class XoaTaiKhoan
     public const BANG_XOA = [
         'user_settings', 'social_accounts', 'user_devices', 'login_events', 'user_card_notes', 'search_history', 'user_courses',
         'card_progress', 'review_logs', 'study_sessions', 'user_daily_stats', 'user_stats', 'coin_transactions', 'user_lesson_progress',
-        'exercise_runs', 'user_exercise_stats', 'writing_submissions', 'ai_requests', 'ai_conversations', 'user_ai_lessons',
+        'exercise_runs', 'user_exercise_stats', 'writing_submissions', 'speaking_attempts', 'ai_requests', 'ai_conversations', 'user_ai_lessons',
         'pronunciation_attempts', 'user_achievements', 'leaderboard_weeks', 'push_subscriptions', 'organization_members',
         'classroom_members', 'assignment_progress', 'sessions', 'reading_progress',
     ];

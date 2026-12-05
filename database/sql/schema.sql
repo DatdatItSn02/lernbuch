@@ -1121,6 +1121,59 @@ CREATE TABLE writing_submissions (
   KEY ix_writing_task (task_id, user_id, id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Câu người học tự viết và kết quả AI chấm';
 
+CREATE TABLE speaking_tasks (
+  id            BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  lang          VARCHAR(8) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'de',
+  title         VARCHAR(160) NOT NULL,
+  prompt        TEXT NOT NULL COMMENT 'đề bài, tiếng Đức',
+  prompt_note   VARCHAR(1000) NULL COMMENT 'giải thích đề bằng tiếng Việt',
+  points        JSON NULL COMMENT 'các ý nên nói, tối đa 6',
+  max_seconds   TINYINT UNSIGNED NOT NULL DEFAULT 30 COMMENT 'số giây nói tối đa, 10–30',
+  level         TINYINT UNSIGNED NULL COMMENT '1–6 = A1–C2',
+  access_tier   TINYINT UNSIGNED NOT NULL DEFAULT 2 COMMENT 'như grammar_lessons; chưa áp',
+  status        VARCHAR(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'draft' COMMENT 'draft, published, archived',
+  source_id     SMALLINT UNSIGNED NULL COMMENT 'muốn xuất bản phải có',
+  sort          INT NOT NULL DEFAULT 0,
+  published_at  INT UNSIGNED NULL,
+  created_at    INT UNSIGNED NULL,
+  created_by    BIGINT UNSIGNED NULL,
+  updated_at    INT UNSIGNED NULL,
+  updated_by    BIGINT UNSIGNED NULL,
+  deleted_at    INT UNSIGNED NULL,
+  deleted_by    BIGINT UNSIGNED NULL,
+  PRIMARY KEY (id),
+  KEY ix_stasks_browse (status, level, sort),
+  KEY ix_stasks_source (source_id),
+  KEY ix_stasks_created_by (created_by),
+  KEY ix_stasks_updated_by (updated_by),
+  KEY ix_stasks_deleted_by (deleted_by)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Đề nói';
+
+CREATE TABLE speaking_attempts (
+  id             BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  user_id        BIGINT UNSIGNED NOT NULL,
+  task_id        BIGINT UNSIGNED NOT NULL,
+  attempt        SMALLINT UNSIGNED NULL COMMENT 'lượt chấm được thứ mấy của người này cho đề này',
+  provider       VARCHAR(12) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT 'azure, browser',
+  status         VARCHAR(12) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT 'ok, empty, error, old (đã xoá nội dung)',
+  transcript     TEXT NULL COMMENT 'lời chép',
+  overall_score  TINYINT UNSIGNED NULL COMMENT '0–100, trung bình các điểm có',
+  pron_score     TINYINT UNSIGNED NULL COMMENT 'phát âm, từ Azure',
+  fluency_score  TINYINT UNSIGNED NULL COMMENT 'trôi chảy, từ Azure',
+  vocab_score    TINYINT UNSIGNED NULL,
+  grammar_score  TINYINT UNSIGNED NULL,
+  result         JSON NULL COMMENT 'nhận xét, lỗi, lời đã sửa, ba cách trả lời, điểm từng từ',
+  audio_ms       INT UNSIGNED NULL COMMENT 'độ dài ghi âm; không lưu file',
+  azure_ms       INT UNSIGNED NULL COMMENT 'tổng âm thanh đã gửi Azure (hai lượt gọi), để tính giây của tháng',
+  ai_request_id  BIGINT UNSIGNED NULL,
+  created_at     INT UNSIGNED NOT NULL,
+  PRIMARY KEY (id),
+  KEY ix_spk_user (user_id, created_at),
+  KEY ix_spk_task (task_id, user_id, id),
+  KEY ix_spk_ai (ai_request_id),
+  KEY ix_spk_created (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Lượt nói theo đề; không giữ file ghi âm';
+
 -- =====================================================================
 -- 4. AI
 -- =====================================================================

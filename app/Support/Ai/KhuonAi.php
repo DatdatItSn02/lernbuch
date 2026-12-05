@@ -82,6 +82,20 @@ final class KhuonAi
             'summary' => ['chu', 800, true],
             'tips' => ['ds', 3, ['chu', 300, true]],
         ],
+        // G5 tuần 7: chấm bài nói theo đề (trên lời chép) và ba cách trả lời
+        'speak' => [
+            'vocab' => ['score' => ['so', 0, 10], 'comment' => ['chu', 500, true]],
+            'grammar' => ['score' => ['so', 0, 10], 'comment' => ['chu', 500, true]],
+            'content' => ['chu', 500, true],
+            'errors' => ['ds', 8, self::LOI],
+            'corrected' => ['chu', 2500, true],
+            'versions' => [
+                'simple' => ['de' => ['chu', 900, true], 'vi' => ['chu', 1200, true]],
+                'neutral' => ['de' => ['chu', 900, true], 'vi' => ['chu', 1200, true]],
+                'advanced' => ['de' => ['chu', 900, true], 'vi' => ['chu', 1200, true]],
+            ],
+            'tips' => ['ds', 3, ['chu', 300, true]],
+        ],
         'sentence' => [
             'verdict' => ['chon', ['dung', 'gan_dung', 'sai']],
             'word_ok' => ['logic'],

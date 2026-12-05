@@ -6,4 +6,7 @@ namespace App\Support\PhatAm;
 interface BoCham
 {
     public function cham(string $wav, string $cauMau): KetQuaCham;
+
+    /** Nhận chữ từ ghi âm, không chấm phát âm (G5 tuần 7: bài nói). Không ném lỗi: lỗi nằm trong KetQuaNhanChu. */
+    public function nhanChu(string $wav): KetQuaNhanChu;
 }

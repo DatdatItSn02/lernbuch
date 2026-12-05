@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\V1\AiController;
 use App\Http\Controllers\Api\V1\AiPhatAmController;
 use App\Http\Controllers\Api\V1\AiTroChuyenController;
 use App\Http\Controllers\Api\V1\BaiDocController;
+use App\Http\Controllers\Api\V1\BaiNoiController;
 use App\Http\Controllers\Api\V1\BaiTapController;
 use App\Http\Controllers\Api\V1\BaiVietController;
 use App\Http\Controllers\Api\V1\BaoLoiController;
@@ -90,6 +91,12 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     Route::get('viet/{id}', [BaiVietController::class, 'show'])->whereNumber('id');
     Route::get('viet/{id}/bai/{bai}', [BaiVietController::class, 'bai'])->whereNumber('id')->whereNumber('bai');
     Route::post('viet/{id}/nop', [BaiVietController::class, 'nop'])->whereNumber('id')->middleware('throttle:10,1,viet');
+    // G5 tuần 7: bài nói theo đề, Azure và AI chấm
+    Route::get('noi', [BaiNoiController::class, 'index']);
+    Route::get('noi/{id}', [BaiNoiController::class, 'show'])->whereNumber('id');
+    Route::get('noi/{id}/luot/{luot}', [BaiNoiController::class, 'luot'])->whereNumber('id')->whereNumber('luot');
+    Route::post('noi/{id}/nop', [BaiNoiController::class, 'nop'])->whereNumber('id')->middleware('throttle:10,1,noi');
+    Route::post('noi/{id}/nop/du-phong', [BaiNoiController::class, 'nopDuPhong'])->whereNumber('id')->middleware('throttle:10,1,noi');
     // G3 tuần 7: thành tích (xu, chuỗi, huy hiệu), nhắc học
     Route::get('thanh-tich', [ThanhTichController::class, 'show']);
     Route::post('thanh-tich/dong-bang', [ThanhTichController::class, 'muaDongBang'])->middleware('throttle:10,1,dong-bang');

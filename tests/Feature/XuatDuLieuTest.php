@@ -163,3 +163,13 @@ it('G5 tuần 6: writing_submissions có task_id, attempt, score, content của 
     $dong = collect(taiVe($u)['writing_submissions'])->firstWhere('kind', 'exam_writing');
     expect($dong)->toMatchArray(['task_id' => $de, 'attempt' => 2, 'score' => 16, 'score_max' => 20, 'content' => 'Liebe Lena']);
 });
+
+it('G5 tuần 7: có speaking_attempts (lời chép, điểm), không có user_id', function () {
+    $u = User::factory()->create();
+    $de = taoDeNoi();
+    DB::table('speaking_attempts')->insert(['user_id' => $u->id, 'task_id' => $de, 'attempt' => 1, 'provider' => 'azure', 'status' => 'ok',
+        'transcript' => 'Ich heiße Anna.', 'overall_score' => 78, 'created_at' => 100]);
+
+    $dong = taiVe($u)['speaking_attempts'][0];
+    expect($dong)->toMatchArray(['task_id' => $de, 'attempt' => 1, 'transcript' => 'Ich heiße Anna.', 'overall_score' => 78])->not->toHaveKey('user_id');
+});

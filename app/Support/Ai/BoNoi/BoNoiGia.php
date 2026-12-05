@@ -150,10 +150,32 @@ final class BoNoiGia implements BoNoiAi
             ]],
             // Chấm bài viết (G5 tuần 6): bài có "deshalb" thì đủ điểm, không thì mỗi tiêu chí thiếu một điểm và một lỗi
             'write' => self::chamViet((string) ($yc->thamSo['criteria'] ?? ''), $chu),
+            // Chấm bài nói (G5 tuần 7): lời chép có "weil" thì 9/9, không có lỗi; không thì 7/6 và một lỗi
+            'speak' => self::chamNoi($chu),
             default => ['answer' => 'Câu trả lời mẫu của AI giả.'],
         };
 
         return (string) json_encode($kq, JSON_UNESCAPED_UNICODE);
+    }
+
+    /** @return array<string, mixed> */
+    private static function chamNoi(string $chep): array
+    {
+        $du = mb_stripos($chep, 'weil') !== false;
+
+        return [
+            'vocab' => ['score' => $du ? 9 : 7, 'comment' => 'Nhận xét từ vựng (AI giả).'],
+            'grammar' => ['score' => $du ? 9 : 6, 'comment' => 'Nhận xét ngữ pháp (AI giả).'],
+            'content' => 'Đúng đề (AI giả).',
+            'errors' => $du ? [] : [['wrong' => 'und ich komme', 'right' => 'und komme', 'why' => 'Lỗi mẫu của AI giả.']],
+            'corrected' => $chep,
+            'versions' => [
+                'simple' => ['de' => 'Ich heiße Anna.', 'vi' => 'Tôi tên là Anna.'],
+                'neutral' => ['de' => 'Ich heiße Anna und komme aus Vietnam.', 'vi' => 'Tôi tên là Anna và đến từ Việt Nam.'],
+                'advanced' => ['de' => 'Mein Name ist Anna und ich stamme aus Vietnam.', 'vi' => 'Tên tôi là Anna, tôi là người Việt Nam.'],
+            ],
+            'tips' => ['Dùng weil để nêu lý do.'],
+        ];
     }
 
     /** @return array<string, mixed> */

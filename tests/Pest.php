@@ -403,3 +403,15 @@ function taoDeViet(array $doi = []): int
         'created_at' => $bay, 'updated_at' => $bay, 'published_at' => $bay, ...$doi,
     ]);
 }
+
+/** Đề nói đã xuất bản, nguồn allowed, cấp A1, 30 giây (G5 tuần 7). */
+function taoDeNoi(array $doi = []): int
+{
+    $bay = time();
+
+    return (int) DB::table('speaking_tasks')->insertGetId([
+        'lang' => 'de', 'title' => 'Sich vorstellen', 'prompt' => 'Stellen Sie sich vor.', 'prompt_note' => 'Giới thiệu bản thân.',
+        'points' => json_encode(['Wie heißen Sie?', 'Woher kommen Sie?']), 'max_seconds' => 30, 'level' => 1, 'status' => 'published',
+        'source_id' => nguonDuocDung(), 'sort' => 0, 'created_at' => $bay, 'updated_at' => $bay, 'published_at' => $bay, ...$doi,
+    ]);
+}

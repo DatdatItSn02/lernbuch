@@ -59,6 +59,8 @@ return [
     'viet_ngan' => 'Your text needs at least :n words.',
     'viet_chua_sua' => 'Your text is unchanged since the last submission. Revise it, then submit again.',
     'viet_het_luot' => 'You have used all :limit writing checks for today.',
+    'noi_khong_nghe' => 'Could not hear a full sentence. Speak up, say at least one sentence, and try again.',
+    'noi_het_luot' => 'You have used all :limit speaking checks for today.',
     'the_rieng_du_so' => 'You already have 1,000 cards of your own. Delete some to write new ones.',
     'nhan_vien_khong_xoa' => 'Staff accounts are removed from the admin panel.',
     'xoa_sai_email' => 'This email does not match your account.',

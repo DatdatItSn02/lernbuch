@@ -59,6 +59,8 @@ return [
     'viet_ngan' => 'Bài cần ít nhất :n từ.',
     'viet_chua_sua' => 'Bài chưa đổi so với lần nộp gần nhất. Hãy sửa rồi nộp lại.',
     'viet_het_luot' => 'Hôm nay bạn đã dùng hết :limit lượt chấm bài viết.',
+    'noi_khong_nghe' => 'Chưa nghe rõ câu nào. Hãy nói to, rõ hơn, ít nhất một câu, rồi thử lại.',
+    'noi_het_luot' => 'Hôm nay bạn đã dùng hết :limit lượt chấm bài nói.',
     'the_rieng_du_so' => 'Bạn đã có 1.000 thẻ tự viết. Xoá bớt thẻ cũ để viết thẻ mới.',
     'nhan_vien_khong_xoa' => 'Tài khoản nhân viên được xoá từ trang quản trị.',
     'xoa_sai_email' => 'Email không khớp với tài khoản này.',

@@ -105,8 +105,8 @@ cur.execute("SELECT partition_name FROM information_schema.partitions WHERE tabl
 results["review_partitions"] = [r[0] for r in cur.fetchall()]
 
 # ---------------------------------------------------------------- dữ liệu khởi tạo
-for table, expected in {"plans": 5, "plan_entitlements": 60, "roles": 9, "permissions": 14,
-                        "card_collections": 7, "languages": 4, "ai_prompts": 12, "content_sources": 13}.items():
+for table, expected in {"plans": 5, "plan_entitlements": 65, "roles": 9, "permissions": 14,
+                        "card_collections": 7, "languages": 4, "ai_prompts": 13, "content_sources": 13}.items():
     cur.execute(f"SELECT COUNT(*) FROM {table}")
     n = cur.fetchone()[0]
     check(f"seed {table} = {expected}", n == expected, n)
@@ -372,15 +372,15 @@ open_plan = setting("plans.open_access_plan")
 full = plan_values(open_plan)
 cur.execute("SELECT COUNT(*) FROM entitlements"); n_ent = cur.fetchone()[0]
 results["behaviour"].append({
-    "case": "công tắc mở đủ chức năng đang bật, trỏ tới gói có đủ 12 quyền lợi (7 chế độ, AI, offline, nghe, subtitle, AI chép, chấm bài viết)",
-    "ok": setting("plans.open_access") is True and len(full) == n_ent == 12 and len(full["modes"]) == 7
+    "case": "công tắc mở đủ chức năng đang bật, trỏ tới gói có đủ 13 quyền lợi (7 chế độ, AI, offline, nghe, subtitle, AI chép, chấm bài viết, chấm bài nói)",
+    "ok": setting("plans.open_access") is True and len(full) == n_ent == 13 and len(full["modes"]) == 7
           and full["ai_daily"] == 50 and full["pron_daily"] == 20 and full["offline"] is True,
     "detail": open_plan})
 life = plan_values("lifetime")
 results["behaviour"].append({
-    "case": "gói trọn đời không kèm AI, chấm phát âm, AI chép lời thoại và chấm bài viết, quyền khác như Premium",
-    "ok": life["ai_daily"] == 0 and life["pron_daily"] == 0 and life["transcribe_daily"] == 0 and life["writing_daily"] == 0
-          and all(life[k] == full[k] for k in full if k not in ("ai_daily", "pron_daily", "transcribe_daily", "writing_daily")),
+    "case": "gói trọn đời không kèm AI, chấm phát âm, AI chép lời thoại, chấm bài viết và bài nói, quyền khác như Premium",
+    "ok": life["ai_daily"] == 0 and life["pron_daily"] == 0 and life["transcribe_daily"] == 0 and life["writing_daily"] == 0 and life["speaking_daily"] == 0
+          and all(life[k] == full[k] for k in full if k not in ("ai_daily", "pron_daily", "transcribe_daily", "writing_daily", "speaking_daily")),
     "detail": [life["ai_daily"], life["pron_daily"], life["transcribe_daily"]]})
 on = [ai_daily("free"), ai_daily("lifetime")]
 cur.execute("UPDATE settings SET value='false' WHERE name='plans.open_access'")

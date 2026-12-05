@@ -19,6 +19,8 @@ final class HanMucPhatAm
     {
         $dauThang = now('UTC')->startOfMonth()->getTimestamp();
         $ms = (int) DB::table('pronunciation_attempts')->where('provider', 'azure')->where('created_at', '>=', $dauThang)->sum('audio_ms');
+        // G5 tuần 7: bài nói gửi Azure hai lần (nhận chữ, chấm phát âm), azure_ms đã cộng cả hai
+        $ms += (int) DB::table('speaking_attempts')->where('created_at', '>=', $dauThang)->sum('azure_ms');
 
         return (int) ceil($ms / 1000);
     }

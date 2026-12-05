@@ -71,6 +71,7 @@ class NoiDungThuSeeder extends Seeder
         self::baiNgheMau();
         self::baiDocMau();
         self::deVietMau();
+        self::deNoiMau();
     }
 
     /** Hai bài nghe của thư viện cho G5 tuần 3 (e2e g5-tuan3.spec.ts): file im lặng 3 giây và một bài YouTube; chạy lại không nhân đôi. */
@@ -192,6 +193,38 @@ class NoiDungThuSeeder extends Seeder
                 'points' => $d['points'] === null ? null : json_encode($d['points'], JSON_UNESCAPED_UNICODE), 'min_words' => $d['min_words'],
                 'criteria' => $tieuChi, 'sample' => $d['sample'], 'level' => $d['level'], 'status' => 'published', 'source_id' => $nguon,
                 'sort' => $d['sort'], 'created_at' => $bay, 'updated_at' => $bay, 'published_at' => $bay,
+            ]);
+        }
+    }
+
+    /** Hai đề nói của thư viện cho G5 tuần 7 (e2e g5-tuan7.spec.ts); chạy lại không nhân đôi. */
+    public const DE_NOI_MAU = [
+        [
+            'title' => 'Sich vorstellen', 'level' => 1, 'sort' => 1, 'max_seconds' => 30, 'prompt' => 'Stellen Sie sich vor.',
+            'prompt_note' => 'Giới thiệu bản thân trong khoảng nửa phút.',
+            'points' => ['Wie heißen Sie?', 'Woher kommen Sie?', 'Wo wohnen Sie?', 'Was machen Sie beruflich?'],
+        ],
+        [
+            'title' => 'Mein Wochenende', 'level' => 2, 'sort' => 2, 'max_seconds' => 20,
+            'prompt' => 'Was machen Sie gern am Wochenende? Erzählen Sie.', 'prompt_note' => null, 'points' => null,
+        ],
+    ];
+
+    public static function deNoiMau(): void
+    {
+        $bay = time();
+        $nguon = DB::table('content_sources')->where('code', 'tu-soan')->value('id');
+
+        foreach (self::DE_NOI_MAU as $d) {
+            if (DB::table('speaking_tasks')->where('lang', NoiDung::LANG)->where('title', $d['title'])->exists()) {
+                continue;
+            }
+
+            DB::table('speaking_tasks')->insert([
+                'lang' => NoiDung::LANG, 'title' => $d['title'], 'prompt' => $d['prompt'], 'prompt_note' => $d['prompt_note'],
+                'points' => $d['points'] === null ? null : json_encode($d['points'], JSON_UNESCAPED_UNICODE), 'max_seconds' => $d['max_seconds'],
+                'level' => $d['level'], 'status' => 'published', 'source_id' => $nguon, 'sort' => $d['sort'],
+                'created_at' => $bay, 'updated_at' => $bay, 'published_at' => $bay,
             ]);
         }
     }

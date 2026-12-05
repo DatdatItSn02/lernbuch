@@ -318,3 +318,18 @@ it('G5 tuần 6: xoá hẳn xoá bài viết theo đề của người đó, kh�
 
     expect(DB::table('writing_submissions')->pluck('user_id')->all())->toBe([$khac->id]);
 });
+
+it('G5 tuần 7: xoá hẳn xoá lượt nói của người đó, không đụng người khác', function () {
+    $u = User::factory()->create();
+    $khac = User::factory()->create();
+    $de = taoDeNoi();
+    foreach ([$u, $khac] as $ai) {
+        DB::table('speaking_attempts')->insert(['user_id' => $ai->id, 'task_id' => $de, 'provider' => 'azure', 'status' => 'ok', 'transcript' => 'x', 'created_at' => time()]);
+    }
+
+    XoaTaiKhoan::yeuCau($u);
+    $this->travel(8)->days();
+    $this->artisan('app:xoa-tai-khoan')->assertSuccessful();
+
+    expect(DB::table('speaking_attempts')->pluck('user_id')->all())->toBe([$khac->id]);
+});

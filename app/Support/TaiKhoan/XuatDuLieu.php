@@ -40,6 +40,7 @@ final class XuatDuLieu
         'exercise_runs' => [],
         'user_exercise_stats' => [],
         'writing_submissions' => [],
+        'speaking_attempts' => [],
         'user_ai_lessons' => [],
         'pronunciation_attempts' => [],
         'consents' => ['ip'],

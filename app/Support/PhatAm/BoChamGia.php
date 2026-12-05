@@ -16,6 +16,34 @@ final class BoChamGia implements BoCham
     /** @var list<array{wav: string, cauMau: string}> */
     public array $daNhan = [];
 
+    /** @var list<KetQuaNhanChu> */
+    private array $hangNhan = [];
+
+    /** G5 tuần 7: câu nhận chữ mặc định (dưới 4 giây), thêm câu thứ hai khi file từ 4 giây. */
+    public const CHU_NGAN = 'Ich heiße Anna und ich komme aus Vietnam.';
+
+    public const CHU_THEM = ' Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.';
+
+    /** @param list<KetQuaNhanChu> $kichBan */
+    public function kichNhan(array $kichBan): self
+    {
+        array_push($this->hangNhan, ...$kichBan);
+
+        return $this;
+    }
+
+    public function nhanChu(string $wav): KetQuaNhanChu
+    {
+        if (app()->isProduction()) {
+            throw new RuntimeException('Bộ chấm giả không chạy ở production');
+        }
+
+        $this->daNhan[] = ['wav' => $wav, 'cauMau' => ''];
+
+        return array_shift($this->hangNhan)
+            ?? KetQuaNhanChu::co(self::CHU_NGAN.(strlen($wav) >= 4 * Wav::BYTE_MOI_GIAY ? self::CHU_THEM : ''));
+    }
+
     /** @param list<KetQuaCham> $kichBan */
     public function kich(array $kichBan): self
     {

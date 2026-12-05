@@ -85,6 +85,67 @@ final class BoChamAzure implements BoCham
         return self::docTraLoi($j)->voiMs($ms());
     }
 
+    /** G5 tuần 7: nhận chữ, cùng địa chỉ và cách gửi như cham() nhưng không có đầu Pronunciation-Assessment. */
+    public function nhanChu(string $wav): KetQuaNhanChu
+    {
+        if ($this->khoa === '' || $this->diaChi === '') {
+            return KetQuaNhanChu::loi('config', false);
+        }
+
+        $bd = hrtime(true);
+        $ms = fn () => (int) ((hrtime(true) - $bd) / 1_000_000);
+
+        try {
+            $r = Http::withHeaders([
+                'Ocp-Apim-Subscription-Key' => $this->khoa,
+                'Accept' => 'application/json',
+            ])->connectTimeout(min(5, $this->choGiay))->timeout($this->choGiay)
+                ->withBody($wav, 'audio/wav; codecs=audio/pcm; samplerate=16000')
+                ->post($this->diaChi.'?language='.self::NGON_NGU.'&format=simple');
+        } catch (ConnectionException) {
+            return KetQuaNhanChu::loi('timeout', true, $ms());
+        }
+
+        if (in_array($r->status(), [401, 403], true)) {
+            Log::warning('Azure Speech từ chối khoá hoặc vùng', ['status' => $r->status()]);
+            Cache::put(self::DAU_LOI_CAU_HINH, ['luc' => now()->getTimestamp(), 'nha' => 'azure_speech'], 86400);
+
+            return KetQuaNhanChu::loi('config', true, $ms());
+        }
+
+        $j = $r->json();
+
+        if ($r->failed() || ! is_array($j)) {
+            return KetQuaNhanChu::loi('http', true, $ms());
+        }
+
+        Cache::forget(self::DAU_LOI_CAU_HINH);
+
+        return self::docNhanChu($j)->voiMs($ms());
+    }
+
+    /** Đọc câu trả lời 200 của Azure khi nhận chữ (format=simple). @param array<mixed> $j */
+    public static function docNhanChu(array $j): KetQuaNhanChu
+    {
+        $trangThai = $j['RecognitionStatus'] ?? null;
+
+        if ($trangThai === 'NoMatch' || $trangThai === 'InitialSilenceTimeout') {
+            return KetQuaNhanChu::rong('silence');
+        }
+
+        if ($trangThai === 'BabbleTimeout') {
+            return KetQuaNhanChu::rong('noise');
+        }
+
+        if ($trangThai !== 'Success') {
+            return KetQuaNhanChu::loi('http');
+        }
+
+        $chu = is_string($j['DisplayText'] ?? null) ? trim($j['DisplayText']) : '';
+
+        return $chu === '' ? KetQuaNhanChu::rong('silence') : KetQuaNhanChu::co($chu);
+    }
+
     /** Đọc câu trả lời 200 của Azure. @param array<mixed> $j */
     public static function docTraLoi(array $j): KetQuaCham
     {
