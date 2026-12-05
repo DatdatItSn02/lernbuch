@@ -215,24 +215,24 @@ Helper Pest `taoBaiDoc(array $doi = [], ?string $than = null): int` (bài đã x
 
 ### Đợt 1: máy chủ
 
-- [ ] 1.1: migration, `schema.sql`, `test_compare_schema.py` (101 bảng).
-- [ ] 1.2, 1.3: hai model, `BaiDoc`, `BaiDocController`, route.
-- [ ] 1.4: `BaiDocResource`, trang tạo và sửa, `CauHoiRelationManager`. 1.5: `SoanCauHoi`, nút ở trang sửa, `BoNoiGia`, hai hằng loại.
-- [ ] 1.7: xoá tài khoản, tải dữ liệu, bảng route, trang Quyền riêng tư.
-- [ ] Helper và test Pest ở mục 3 (dòng 1 đến 7). `php -l`, đẩy, đọc CI.
+- [x] 1.1: migration, `schema.sql`, `test_compare_schema.py` (101 bảng).
+- [x] 1.2, 1.3: hai model, `BaiDoc`, `BaiDocController`, route.
+- [x] 1.4: `BaiDocResource`, trang tạo và sửa, `CauHoiRelationManager`. 1.5: `SoanCauHoi`, nút ở trang sửa, `BoNoiGia`, hai hằng loại.
+- [x] 1.7: xoá tài khoản, tải dữ liệu, bảng route, trang Quyền riêng tư.
+- [x] Helper và test Pest ở mục 3 (dòng 1 đến 7). `php -l`, đẩy, đọc CI.
 
 ### Đợt 2: app
 
-- [ ] 1.6: `lib/doc.ts`, `DanhSachDoc.tsx`, `BaiDoc.tsx`, route, ô ở `BaiTap.tsx`, `Shell`; nút sao trong `BangTraChu`; chữ ở 1.8.
-- [ ] Test Vitest ở mục 3 (dòng 8 đến 10); sửa test cũ bị nút sao làm lệch. Đủ ba lệnh kiểm, đẩy, đọc CI.
+- [x] 1.6: `lib/doc.ts`, `DanhSachDoc.tsx`, `BaiDoc.tsx`, route, ô ở `BaiTap.tsx`, `Shell`; nút sao trong `BangTraChu`; chữ ở 1.8.
+- [x] Test Vitest ở mục 3 (dòng 8 đến 10); sửa test cũ bị nút sao làm lệch. Đủ ba lệnh kiểm, đẩy, đọc CI.
 
 ### Đợt 3: kiểm
 
-- [ ] Seeder: tài khoản 29 (`TAI_KHOAN_G5_TUAN_5 = [29]`, `SO_TAI_KHOAN_HOC = 29`; tuần 4 đã dùng 28; mỗi lần chạy xoá `reading_progress` và `user_card_notes` của nó; sửa số đếm ở `NguoiHocThuSeederTest` và chú thích ở `phien.ts`); `baiDocMau()` (1.9).
-- [ ] `tests/e2e/g5-tuan5.spec.ts` (mục 3 dòng 11); thêm `/app/doc` vào danh sách trang ở `tests/e2e/bao-mat.spec.ts`.
-- [ ] `dien-tap` trên nhánh (để trống ô `lenh`): migration chạy xong, ba bảng mới 0 dòng, bảng của người học không đổi số dòng.
-- [ ] Lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính trên hai màn mới, hai cỡ màn hình; `nightly`.
-- [ ] `huong-dan-lam-viec.md` (bảng "Có thêm từ tuần 5 của G5"; bẫy: `GET doc/{id}` không bao giờ có đáp án, thứ tự lựa chọn tính từ mã câu), `lo-trinh-g5.md`, `viec-cua-nguoi-dung.md` (việc mới: đưa 2 bài đọc mỗi cấp A1 đến B1, duyệt câu hỏi nháp), ghi chú mục 5.
+- [x] Seeder: tài khoản 29 (`TAI_KHOAN_G5_TUAN_5 = [29]`, `SO_TAI_KHOAN_HOC = 29`; tuần 4 đã dùng 28; mỗi lần chạy xoá `reading_progress` và `user_card_notes` của nó; sửa số đếm ở `NguoiHocThuSeederTest` và chú thích ở `phien.ts`); `baiDocMau()` (1.9).
+- [x] `tests/e2e/g5-tuan5.spec.ts` (mục 3 dòng 11); thêm `/app/doc` vào danh sách trang ở `tests/e2e/bao-mat.spec.ts`.
+- [x] `dien-tap` trên nhánh (để trống ô `lenh`): migration chạy xong, ba bảng mới 0 dòng, bảng của người học không đổi số dòng.
+- [x] Lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính trên hai màn mới, hai cỡ màn hình; `nightly`.
+- [x] `huong-dan-lam-viec.md` (bảng "Có thêm từ tuần 5 của G5"; bẫy: `GET doc/{id}` không bao giờ có đáp án, thứ tự lựa chọn tính từ mã câu), `lo-trinh-g5.md`, `viec-cua-nguoi-dung.md` (việc mới: đưa 2 bài đọc mỗi cấp A1 đến B1, duyệt câu hỏi nháp), ghi chú mục 5.
 
 ## 3. Tự kiểm tuần 5 và file test
 
@@ -262,3 +262,7 @@ Helper Pest `taoBaiDoc(array $doi = [], ?string $than = null): int` (bài đã x
 (Opus ghi ở đây những chỗ làm khác file này và lý do.)
 
 - Fable, lúc soạn: bài đọc không có quyền lợi theo số lượt; ranh giới Free và Premium đi theo cột `access_tier` như ngữ pháp và chủ đề, G4 mới áp.
+- Opus, 05/12: migration đặt tên `2027_02_16_000001_bai_doc.php` (không phải `2027_01_26`) để chạy sau các migration của tuần 4. `test_compare_schema.py` đếm 102 bảng (tuần 4 đã thêm `video_subtitles`).
+- Opus, 05/12: ghi `reading_progress` bằng `insertOrIgnore` rồi `update`, không dùng `upsert` với `VALUES()` (MySQL 9 bỏ cú pháp đó).
+- Opus, 05/12: e2e bấm chữ "Brot" thay vì "Milch": từ điển mẫu của máy thử không có "die Milch". Trang quản trị đếm câu hỏi bằng `DB::table` (`withCount` qua quan hệ vỡ ở trang danh sách); nguồn và link bài gốc bắt buộc bằng `required(...)` khi xuất bản vì luật closure không chạy khi ô trống.
+- Opus, 05/12: `dien-tap` đạt (migration 0,16 giây; chỉ ba bảng mới, 0 dòng).

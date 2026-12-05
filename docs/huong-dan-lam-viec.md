@@ -331,10 +331,23 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | AI rút từ | `RutTu` (`goiY`, `luu`, `laThe`), loại AI `extract`, migration `prompt_rut_tu` | Thẻ có `extra.origin = ai` (nhãn "AI, chưa duyệt", khoá `ai` của thẻ) tới khi người học sửa |
 | API, app | 5 route `nghe/phu-de…`, `nghe/{id}/tu-vung…`; `FormThem` (`screens/nghe/Nghe.tsx`), `screens/nghe/TuVungBaiNghe.tsx` | Test: `TachCauTest`, `PhuDeSupadataTest`, `TaiPhuDeTest`, `ChepLoiThoaiTest`, `RutTuTest`, `tests/e2e/g5-tuan4.spec.ts` (tài khoản 28) |
 
+**Có thêm từ tuần 5 của G5** (Đọc)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Bài đọc | Bảng `reading_texts`, `reading_questions`, `reading_progress`; model `ReadingText`, `ReadingQuestion`; `App\Support\Doc\BaiDoc` | Chỉ bài `published` chưa xoá; xuất bản cần nguồn `allowed` có giấy phép, tin cần link `https://`; thân ≥ 200 ký tự |
+| API | `BaiDocController`: `GET doc`, `GET doc/{id}`, `PUT doc/{id}/da-doc`, `POST doc/{id}/tra-loi` | Máy chủ chấm; khách xem thử được chấm nhưng không ghi |
+| Quản trị | `BaiDocResource` (slug `bai-doc`), `CauHoiRelationManager`, nút "AI soạn câu hỏi nháp" (`SoanCauHoi`, loại AI `read_q`) | Câu AI là nháp tới khi duyệt; tối đa 20 câu một bài |
+| App | `lib/doc.ts`, `screens/doc/DanhSachDoc.tsx`, `screens/doc/BaiDoc.tsx`; nút sao trong `BangTraChu` (`CauBamDuoc.tsx`) | Test: `BaiDocApiTest`, `BaiDocTraLoiTest`, `BaiDocQuanTriTest`, `SoanCauHoiTest`, `tests/e2e/g5-tuan5.spec.ts` (tài khoản 29; bài mẫu ở `NoiDungThuSeeder::baiDocMau`) |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**
 
+- `GET doc/{id}` không bao giờ có `answer`, `evidence`, `distractors`; thứ tự lựa chọn tính từ mã câu (`BaiDoc::luaChon`, md5), nên giữ nguyên qua các lần gọi. Test so lựa chọn theo tên, đừng theo vị trí.
+- Filament: luật `rules([closure])` không chạy khi ô trống; điều kiện "bắt buộc khi xuất bản" phải dùng `required(fn (Get $get) => ...)`. Mô tả hộp xác nhận kiểm bằng `assertActionExists('ten', fn (Action $a) => str_contains((string) $a->getModalDescription(), ...))`, đừng `assertSee` (hộp chưa vẽ).
+- Pest: dataset là closure mà tham số test gõ kiểu `Closure` thì Pest truyền nguyên closure, không gọi trước; đừng bọc thêm `fn () =>`.
+- Bảng quản trị đếm qua quan hệ (`withCount('cauHoi as ...')`) vỡ ở trang danh sách Filament ("cauHoi() on null"); đếm bằng `DB::table` trong `state()`.
 - Pint chạy preset `laravel` trên CI. Chép cách trình bày của file bên cạnh: `! $x` có dấu cách, nối chuỗi không dấu cách (`'a'.$b`), `fn ()` có dấu cách, dấu phẩy cuối ở mảng nhiều dòng, `use` xếp theo bảng chữ cái, không để `use` thừa.
 - Larastan mức 5: giá trị lấy từ `DB::table(...)` là `mixed`, phải ép kiểu (`(int)`, `(string)`) hoặc ghi `/** @var ... */` như code đang có.
 - `settings.value` là cột JSON: ghi bằng `json_encode`, đọc bằng `json_decode((string) ..., true)`.
