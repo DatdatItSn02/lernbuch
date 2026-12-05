@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Support\Ai\BoNoi\LoiBoNoi;
 use App\Support\Ai\CaiDatAi;
 use App\Support\Doc\SoanCauHoi;
+use Filament\Actions\Action;
 use Illuminate\Support\Facades\DB;
 use Livewire\Livewire;
 
@@ -97,12 +98,13 @@ it('bộ nối lỗi, JSON hỏng, không câu nào dùng được: báo lỗi, 
 it('nút ở trang sửa chạy được; lời hỏi có câu về bậc miễn phí khi paid_tier tắt; người không có content.edit không vào được', function () {
     batAi(['paid_tier' => false]);
     Livewire::test(EditBaiDoc::class, ['record' => $this->bai->id])
-        ->mountAction('soanCauHoi')->assertSee('bậc miễn phí của Gemini')
-        ->callMountedAction()->assertNotified('Đã thêm 2 câu nháp.');
+        ->assertActionExists('soanCauHoi', fn (Action $a) => str_contains((string) $a->getModalDescription(), 'bậc miễn phí của Gemini'))
+        ->callAction('soanCauHoi')->assertNotified('Đã thêm 2 câu nháp.');
     expect(ReadingQuestion::query()->where('origin', 'ai')->count())->toBe(2);
 
     batAi(['paid_tier' => true]);
-    Livewire::test(EditBaiDoc::class, ['record' => $this->bai->id])->mountAction('soanCauHoi')->assertDontSee('bậc miễn phí của Gemini');
+    Livewire::test(EditBaiDoc::class, ['record' => $this->bai->id])
+        ->assertActionExists('soanCauHoi', fn (Action $a) => ! str_contains((string) $a->getModalDescription(), 'bậc miễn phí của Gemini'));
 
     $this->actingAs(nhanVien('support'))->get("/admin/bai-doc/{$this->bai->id}/edit")->assertForbidden();
 });

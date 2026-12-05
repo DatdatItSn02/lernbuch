@@ -145,7 +145,7 @@ describe('Bài tập', () => {
 
         expect(await screen.findByText('2 / 34 câu đã thuộc')).toBeTruthy();
         const o = screen.getByRole('navigation', { name: 'Cách luyện' });
-        expect(within(o).getAllByRole('link').map((a) => a.querySelector('span.font-bold')?.textContent)).toEqual(['Luyện nhanh', 'Điền câu', 'Chia động từ', 'Số nhiều', 'Chép chính tả', 'Ôn câu sai']);
+        expect(within(o).getAllByRole('link').map((a) => a.querySelector('span.font-bold')?.textContent)).toEqual(['Luyện nhanh', 'Điền câu', 'Chia động từ', 'Số nhiều', 'Chép chính tả', 'Bài đọc', 'Ôn câu sai']);
         expect(within(o).getByRole('link', { name: /Ôn câu sai/ }).getAttribute('href')).toBe('/bai-tap/lam?on=1&n=15');
         expect(within(o).getByRole('link', { name: /Ôn câu sai/ }).textContent).toContain('2 câu cần ôn');
 

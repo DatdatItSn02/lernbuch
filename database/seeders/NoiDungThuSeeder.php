@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Support\CongKhai\CongKhai;
 use App\Support\DichMay\KhoBanDich;
+use App\Support\Doc\BaiDoc;
 use App\Support\Nghe\BaiNghe;
 use App\Support\NoiDung;
 use Illuminate\Database\Seeder;
@@ -67,6 +68,7 @@ class NoiDungThuSeeder extends Seeder
 
         self::tienDoMau();
         self::baiNgheMau();
+        self::baiDocMau();
     }
 
     /** Hai bài nghe của thư viện cho G5 tuần 3 (e2e g5-tuan3.spec.ts): file im lặng 3 giây và một bài YouTube; chạy lại không nhân đôi. */
@@ -104,6 +106,55 @@ class NoiDungThuSeeder extends Seeder
                 'created_at' => $bay, 'updated_at' => $bay, 'published_at' => $bay,
             ]);
             BaiNghe::ghiLoiThoai($id, $b['transcript']);
+        }
+    }
+
+    /**
+     * Hai bài đọc của thư viện cho G5 tuần 5 (e2e g5-tuan5.spec.ts): một truyện A1 có ba câu đã xuất bản và một câu nháp của AI,
+     * một tin A2 không có câu hỏi; chạy lại không nhân đôi.
+     */
+    public const BAI_DOC_MAU = [
+        [
+            'title' => 'Im Supermarkt', 'kind' => 'story', 'level' => 1, 'sort' => 1, 'source_url' => null,
+            'body' => "Heute ist Samstag. Anna geht in den Supermarkt. Sie braucht Brot, Milch und Äpfel.\n\nDas Brot ist frisch und kostet zwei Euro. Die Milch findet Anna nicht. Sie fragt eine Verkäuferin: „Entschuldigung, wo ist die Milch?“ Die Verkäuferin sagt: „Die Milch steht neben dem Käse.“\n\nAnna kauft auch sechs Äpfel. An der Kasse bezahlt sie mit Karte. Dann geht sie nach Hause und frühstückt mit ihrem Bruder.",
+            'questions' => [
+                ['main', 'Worum geht es im Text?', 'Anna kauft im Supermarkt ein.', ['Anna arbeitet im Supermarkt.', 'Anna kocht mit ihrem Bruder.'], 'Anna geht in den Supermarkt.', 'published', 'manual'],
+                ['detail', 'Was findet Anna nicht?', 'die Milch', ['das Brot', 'die Äpfel'], 'Die Milch findet Anna nicht.', 'published', 'manual'],
+                ['detail', 'Wie bezahlt Anna?', 'mit Karte', ['bar', 'gar nicht'], 'An der Kasse bezahlt sie mit Karte.', 'published', 'manual'],
+                ['detail', 'Wie viele Äpfel kauft Anna?', 'sechs', ['zwei', 'zehn'], null, 'draft', 'ai'],
+            ],
+        ],
+        [
+            'title' => 'Neue Fahrradwege in der Stadt', 'kind' => 'news', 'level' => 2, 'sort' => 2, 'source_url' => 'https://example.org/fahrradwege',
+            'body' => "Die Stadt baut in diesem Jahr zehn Kilometer neue Fahrradwege. Viele Menschen fahren jeden Tag mit dem Rad zur Arbeit, aber einige Straßen sind gefährlich.\n\nDie neuen Wege sind breit und haben eigene Ampeln. Die Arbeiten beginnen im Frühling und dauern bis zum Herbst. In dieser Zeit sind manche Straßen gesperrt.\n\nDie Bürgermeisterin sagt: „Wir wollen, dass alle sicher ans Ziel kommen.“ Im nächsten Jahr plant die Stadt weitere Wege.",
+            'questions' => [],
+        ],
+    ];
+
+    public static function baiDocMau(): void
+    {
+        $bay = time();
+        $nguon = DB::table('content_sources')->where('code', 'tu-soan')->value('id');
+
+        foreach (self::BAI_DOC_MAU as $b) {
+            if (DB::table('reading_texts')->where('lang', NoiDung::LANG)->where('title', $b['title'])->exists()) {
+                continue;
+            }
+
+            $than = BaiDoc::chuanThan($b['body']);
+            $id = (int) DB::table('reading_texts')->insertGetId([
+                'lang' => NoiDung::LANG, 'kind' => $b['kind'], 'title' => $b['title'], 'body' => $than, 'word_count' => BaiDoc::soTu($than),
+                'level' => $b['level'], 'status' => 'published', 'source_id' => $nguon, 'source_url' => $b['source_url'], 'sort' => $b['sort'],
+                'created_at' => $bay, 'updated_at' => $bay, 'published_at' => $bay,
+            ]);
+
+            foreach ($b['questions'] as $i => [$dang, $hoi, $dapAn, $sai, $chung, $trangThai, $goc]) {
+                DB::table('reading_questions')->insert([
+                    'text_id' => $id, 'sort' => $i + 1, 'kind' => $dang, 'question' => $hoi, 'answer' => $dapAn,
+                    'distractors' => json_encode($sai, JSON_UNESCAPED_UNICODE), 'evidence' => $chung, 'origin' => $goc, 'status' => $trangThai,
+                    'reviewed_at' => $trangThai === 'published' ? $bay : null, 'created_at' => $bay,
+                ]);
+            }
         }
     }
 

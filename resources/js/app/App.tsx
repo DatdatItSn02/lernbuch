@@ -23,6 +23,8 @@ import { TraTu } from './screens/TraTu';
 import { VietCau } from './screens/luyenTap/VietCau';
 import { ChepChinhTa } from './screens/nghe/ChepChinhTa';
 import { Nghe } from './screens/nghe/Nghe';
+import { BaiDoc } from './screens/doc/BaiDoc';
+import { DanhSachDoc } from './screens/doc/DanhSachDoc';
 import { StoreProvider } from './state/store';
 import { TaiKhoanProvider } from './state/taiKhoan';
 
@@ -97,6 +99,8 @@ export function AppRoutes() {
                 <Route path="nghe" element={<Nghe />} />
                 <Route path="nghe/:id" element={<KhoaTheoDuong>{(k) => <ChepChinhTa key={k} />}</KhoaTheoDuong>} />
                 <Route path="nghe/:id/tu-vung" element={<Cho><TuVungBaiNghe /></Cho>} />
+                <Route path="doc" element={<DanhSachDoc />} />
+                <Route path="doc/:id" element={<BaiDoc />} />
                 <Route path="dong-tu" element={<DongTuBang />} />
                 <Route path="tra-tu" element={<TraTu />} />
                 <Route path="so-tay" element={<SoTay />} />

@@ -24,7 +24,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\DB;
 use UnitEnum;
 
 /**
@@ -79,9 +79,11 @@ class BaiDocResource extends Resource
                 Select::make('kind')->label('Kiểu')->options(BaiDoc::KIEU)->required()->default('story')->selectablePlaceholder(false)->live(),
                 Select::make('level')->label('Cấp')->options(NguPhapResource::CAP)->placeholder('Chưa xếp cấp'),
                 Select::make('source_id')->label('Nguồn')->relationship('nguon', 'name')->placeholder('Chưa có nguồn')
+                    ->required(fn (Get $get): bool => $get('status') === 'published')->validationMessages(['required' => 'Bài xuất bản phải có nguồn.'])
                     ->rules([self::luatXuatBan('source_id')]),
                 TextInput::make('source_url')->label('Link bài gốc')->maxLength(500)->url()
                     ->visible(fn (Get $get) => $get('kind') === 'news')
+                    ->required(fn (Get $get): bool => $get('status') === 'published')->validationMessages(['required' => 'Tin xuất bản phải có link bài gốc.'])
                     ->rules([self::luatXuatBan('source_url')]),
                 QuyenNoiDung::oTrangThai()->default('draft')->live(),
                 TextInput::make('sort')->label('Thứ tự')->integer()->default(0)->required()->minValue(-100000)->maxValue(100000),
@@ -98,16 +100,17 @@ class BaiDocResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn (Builder $q) => $q->withCount([
-                'cauHoi as cau_tong',
-                'cauHoi as cau_duyet' => fn (Builder $c) => $c->where('status', 'published'),
-            ]))
             ->columns([
                 TextColumn::make('title')->label('Bài')->searchable()->sortable(),
                 TextColumn::make('kind')->label('Kiểu')->formatStateUsing(fn (string $state) => BaiDoc::KIEU[$state] ?? $state),
                 TextColumn::make('level')->label('Cấp')->formatStateUsing(fn (?int $state) => $state !== null ? (NguPhapResource::CAP[$state] ?? (string) $state) : null)->placeholder('—'),
                 TextColumn::make('word_count')->label('Số từ')->numeric(),
-                TextColumn::make('cau_tong')->label('Câu hỏi (đã duyệt/tổng)')->state(fn (ReadingText $record) => ((int) $record->getAttribute('cau_duyet')).'/'.((int) $record->getAttribute('cau_tong'))),
+                TextColumn::make('cau_tong')->label('Câu hỏi (đã duyệt/tổng)')->state(function (ReadingText $record): string {
+                    $dem = DB::table('reading_questions')->where('text_id', $record->id)->whereNull('deleted_at')
+                        ->selectRaw("COUNT(*) AS tong, SUM(CASE WHEN status = 'published' THEN 1 ELSE 0 END) AS duyet")->first();
+
+                    return ((int) ($dem->duyet ?? 0)).'/'.((int) ($dem->tong ?? 0));
+                }),
                 TextColumn::make('status')->label('Trạng thái')->badge()
                     ->formatStateUsing(fn (string $state) => QuyenNoiDung::TRANG_THAI[$state] ?? $state)
                     ->color(fn (string $state) => QuyenNoiDung::mauTrangThai($state)),

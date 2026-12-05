@@ -39,9 +39,10 @@ class NguoiHocThuSeeder extends Seeder
      * 23: tải dữ liệu, xoá tài khoản; 24: chưa đồng ý điều khoản phiên bản hiện tại (G3 tuần 8, tests/e2e/tuan8.spec.ts);
      * 25: học khi mất mạng, Sổ lỗi (G3 tuần 9, tests/e2e/tuan9.spec.ts; vài thẻ đã học ghi ở NoiDungThuSeeder::tienDoMau);
      * 26: bộ thẻ tự tạo, thẻ tự viết (G5 tuần 1, tests/e2e/g5-tuan1.spec.ts); 27: nghe chép chính tả (G5 tuần 3);
-     * 28: Tải subtitle, AI chép lời thoại, AI rút từ (G5 tuần 4, tests/e2e/g5-tuan4.spec.ts).
+     * 28: Tải subtitle, AI chép lời thoại, AI rút từ (G5 tuần 4, tests/e2e/g5-tuan4.spec.ts);
+     * 29: Bài đọc, đánh sao từ bảng tra (G5 tuần 5, tests/e2e/g5-tuan5.spec.ts).
      */
-    public const SO_TAI_KHOAN_HOC = 28;
+    public const SO_TAI_KHOAN_HOC = 29;
 
     /** Tài khoản xin xoá trong tests/e2e/tuan8.spec.ts; mỗi lần chạy seeder thì về bình thường (đang học, không yêu cầu dữ liệu nào). */
     public const TAI_KHOAN_XOA = [23];
@@ -71,6 +72,9 @@ class NguoiHocThuSeeder extends Seeder
      * kết quả chép, bộ thẻ, thẻ tự viết và các dòng phụ đề video do tài khoản này tạo.
      */
     public const TAI_KHOAN_G5_TUAN_4 = [28];
+
+    /** Tài khoản của tests/e2e/g5-tuan5.spec.ts; mỗi lần chạy seeder thì xoá tiến độ bài đọc và sổ tay (sao, ghi chú). */
+    public const TAI_KHOAN_G5_TUAN_5 = [29];
 
     /** Tài khoản dùng giao diện tiếng Anh; mỗi lần chạy seeder thì đặt lại ui_locale = en. */
     public const TAI_KHOAN_TIENG_ANH = [19];
@@ -148,6 +152,11 @@ class NguoiHocThuSeeder extends Seeder
                     $this->goiPremium($user);
                     XoaTaiKhoan::xoaBoVaTheRieng((int) $user->id);
                     DB::table('video_subtitles')->where('created_by', $user->id)->delete();
+                }
+
+                if (in_array($i, self::TAI_KHOAN_G5_TUAN_5, true)) {
+                    DB::table('reading_progress')->where('user_id', $user->id)->delete();
+                    DB::table('user_card_notes')->where('user_id', $user->id)->delete();
                 }
 
                 if (in_array($i, [...self::TAI_KHOAN_G5_TUAN_3, ...self::TAI_KHOAN_G5_TUAN_4], true)) {

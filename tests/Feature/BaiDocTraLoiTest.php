@@ -44,15 +44,15 @@ it('nộp sai dạng đều 422 ở answers và không ghi gì', function (Closu
     $this->postJson("/api/v1/doc/{$this->bai}/tra-loi", $than($this->q1, $this->q2))->assertUnprocessable()->assertJsonValidationErrors(['answers']);
     expect(DB::table('reading_progress')->count())->toBe(0);
 })->with([
-    'thiếu câu' => fn () => fn ($a, $b) => ['answers' => [['question_id' => $a, 'choice' => 'die Milch']]],
-    'thừa câu' => fn () => fn ($a, $b) => ['answers' => [['question_id' => $a, 'choice' => 'die Milch'], ['question_id' => $b, 'choice' => 'bar'], ['question_id' => 999999, 'choice' => 'x']]],
-    'lặp câu' => fn () => fn ($a, $b) => ['answers' => [['question_id' => $a, 'choice' => 'die Milch'], ['question_id' => $a, 'choice' => 'das Brot']]],
-    'mã câu của bài khác' => fn () => fn ($a, $b) => ['answers' => [['question_id' => $a, 'choice' => 'die Milch'], ['question_id' => taoCauHoiDoc(taoBaiDoc()), 'choice' => 'die Milch']]],
-    'choice lạ' => fn () => fn ($a, $b) => ['answers' => [['question_id' => $a, 'choice' => 'die Milch'], ['question_id' => $b, 'choice' => 'mit Bargeld']]],
-    'choice không phải chuỗi' => fn () => fn ($a, $b) => ['answers' => [['question_id' => $a, 'choice' => 1], ['question_id' => $b, 'choice' => 'bar']]],
-    'mã câu là chuỗi' => fn () => fn ($a, $b) => ['answers' => [['question_id' => (string) $a, 'choice' => 'die Milch'], ['question_id' => $b, 'choice' => 'bar']]],
-    'không phải danh sách' => fn () => fn ($a, $b) => ['answers' => ['x' => ['question_id' => $a, 'choice' => 'die Milch']]],
-    'trống' => fn () => fn ($a, $b) => ['answers' => []],
+    'thiếu câu' => fn ($a, $b) => ['answers' => [['question_id' => $a, 'choice' => 'die Milch']]],
+    'thừa câu' => fn ($a, $b) => ['answers' => [['question_id' => $a, 'choice' => 'die Milch'], ['question_id' => $b, 'choice' => 'bar'], ['question_id' => 999999, 'choice' => 'x']]],
+    'lặp câu' => fn ($a, $b) => ['answers' => [['question_id' => $a, 'choice' => 'die Milch'], ['question_id' => $a, 'choice' => 'das Brot']]],
+    'mã câu của bài khác' => fn ($a, $b) => ['answers' => [['question_id' => $a, 'choice' => 'die Milch'], ['question_id' => taoCauHoiDoc(taoBaiDoc()), 'choice' => 'die Milch']]],
+    'choice lạ' => fn ($a, $b) => ['answers' => [['question_id' => $a, 'choice' => 'die Milch'], ['question_id' => $b, 'choice' => 'mit Bargeld']]],
+    'choice không phải chuỗi' => fn ($a, $b) => ['answers' => [['question_id' => $a, 'choice' => 1], ['question_id' => $b, 'choice' => 'bar']]],
+    'mã câu là chuỗi' => fn ($a, $b) => ['answers' => [['question_id' => (string) $a, 'choice' => 'die Milch'], ['question_id' => $b, 'choice' => 'bar']]],
+    'không phải danh sách' => fn ($a, $b) => ['answers' => ['x' => ['question_id' => $a, 'choice' => 'die Milch']]],
+    'trống' => fn ($a, $b) => ['answers' => []],
 ]);
 
 it('bài không có câu hỏi (kể cả chỉ có câu nháp) 422', function () {

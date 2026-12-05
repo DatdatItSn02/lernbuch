@@ -79,3 +79,23 @@ it('không lộ đáp án: không có answer, evidence, distractors, câu nháp,
         ->and($this->getJson("/api/v1/doc/{$bai}")->json('data.questions.0.options'))->toBe($opt)
         ->and(BaiDoc::luaChon(DB::table('reading_questions')->find($q)))->toBe($opt);
 });
+
+it('bài mẫu của máy thử: chạy lại không nhân đôi; truyện có 3 câu đã xuất bản (câu nháp của AI không hiện), tin có link bài gốc', function () {
+    Database\Seeders\NoiDungThuSeeder::baiNgheMau();
+    Database\Seeders\NoiDungThuSeeder::baiDocMau();
+    Database\Seeders\NoiDungThuSeeder::baiDocMau();
+
+    expect(DB::table('reading_texts')->count())->toBe(2)
+        ->and(DB::table('reading_questions')->count())->toBe(4);
+
+    $ds = $this->getJson('/api/v1/doc')->assertOk()->json('data');
+    expect(array_column($ds, 'title'))->toBe(['Im Supermarkt', 'Neue Fahrradwege in der Stadt'])
+        ->and(array_column($ds, 'questions'))->toBe([3, 0])
+        ->and($ds[0]['level'])->toBe('A1')
+        ->and($ds[0]['words'])->toBeGreaterThan(60);
+
+    $bai = $this->getJson('/api/v1/doc/'.$ds[0]['id'])->assertOk()->json('data');
+    expect($bai['paragraphs'])->toHaveCount(3)
+        ->and(array_column($bai['questions'], 'question'))->not->toContain('Wie viele Äpfel kauft Anna?')
+        ->and($this->getJson('/api/v1/doc/'.$ds[1]['id'])->json('data.source_url'))->toBe('https://example.org/fahrradwege');
+});

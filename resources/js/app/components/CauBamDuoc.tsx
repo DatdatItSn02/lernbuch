@@ -1,10 +1,12 @@
-import { X } from 'lucide-react';
+import { Star, X } from 'lucide-react';
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { DongDang, TuDuc } from './Article';
-import type { TheTomTat } from '../lib/noiDung';
-import { useApi } from '../lib/useApi';
+import { api } from '../lib/api';
+import type { SoTay, TheTomTat } from '../lib/noiDung';
+import { quenDaTai, useApi } from '../lib/useApi';
 import { useStore } from '../state/store';
+import { useTaiKhoan } from '../state/taiKhoan';
 import { t } from '../i18n';
 
 /** Tách câu thành chữ (bấm được) và phần xen giữa (khoảng trắng, dấu câu). Chữ gồm cả dấu nối và lược: "geht's", "E-Mail". */
@@ -77,8 +79,22 @@ export function CauBamDuoc({ cau, className = '', sauCau }: { cau: string; class
 /** Bảng nghĩa của một chữ vừa bấm: tối đa 3 thẻ khớp, kèm link mở thẻ. */
 function BangTraChu({ id, chu, onDong }: { id: string; chu: string; onDong: () => void }) {
     const { settings } = useStore();
-    const { duLieu, loi } = useApi<{ data: TheTomTat[] }>(`/tra-chu?chu=${encodeURIComponent(chu)}`);
+    const { duLieu, loi, sua } = useApi<{ data: TheTomTat[] }>(`/tra-chu?chu=${encodeURIComponent(chu)}`);
+    const khach = useTaiKhoan().toi?.guest === true;
     const ds = duLieu?.data;
+    // G5 tuần 5: đánh sao ngay trong bảng tra (như batSao ở màn Tra từ); lỗi thì trả lại như cũ
+    const batSao = async (the: TheTomTat) => {
+        const sao = !the.starred;
+        const dat = (s: boolean) => sua((cu) => ({ ...cu, data: cu.data.map((x) => (x.id === the.id ? { ...x, starred: s } : x)) }));
+        dat(sao);
+        try {
+            const r = await api.sua<{ data: SoTay }>(`/the/${the.id}/so-tay`, { starred: sao });
+            dat(r.data.starred);
+            quenDaTai();
+        } catch {
+            dat(!sao);
+        }
+    };
     const langs = (['vi', 'en', 'zh'] as const).filter((l) => settings.langs[l]);
 
     return (
@@ -94,19 +110,32 @@ function BangTraChu({ id, chu, onDong }: { id: string; chu: string; onDong: () =
             {ds && ds.length > 0 && (
                 <ul className="mt-1 divide-y divide-line">
                     {ds.map((the) => (
-                        <li key={the.id} className="py-2">
-                            <Link to={`/tu/${the.id}`} className="font-semibold underline-offset-2 hover:underline">
-                                <TuDuc the={the} />
-                            </Link>
-                            <span className="ml-2 text-label text-ink-2">
-                                <DongDang the={the} />
-                            </span>
-                            {langs.map((l) =>
-                                the.meanings[l] ? (
-                                    <span key={l} lang={l} className={`block ${l === 'vi' ? '' : 'text-label text-ink-2'} ${l === 'zh' ? 'font-zh' : ''}`}>
-                                        {the.meanings[l]}
-                                    </span>
-                                ) : null,
+                        <li key={the.id} className="flex items-start gap-3 py-2">
+                            <div className="min-w-0 flex-1">
+                                <Link to={`/tu/${the.id}`} className="font-semibold underline-offset-2 hover:underline">
+                                    <TuDuc the={the} />
+                                </Link>
+                                <span className="ml-2 text-label text-ink-2">
+                                    <DongDang the={the} />
+                                </span>
+                                {langs.map((l) =>
+                                    the.meanings[l] ? (
+                                        <span key={l} lang={l} className={`block ${l === 'vi' ? '' : 'text-label text-ink-2'} ${l === 'zh' ? 'font-zh' : ''}`}>
+                                            {the.meanings[l]}
+                                        </span>
+                                    ) : null,
+                                )}
+                            </div>
+                            {!khach && (
+                                <button
+                                    type="button"
+                                    aria-pressed={the.starred}
+                                    aria-label={t(the.starred ? 'soTay.boSao' : 'soTay.danhSao', { tu: the.front })}
+                                    onClick={() => void batSao(the)}
+                                    className={`flex size-11 shrink-0 items-center justify-center rounded-md border border-line transition-colors duration-200 hover:bg-sunken ${the.starred ? 'text-warning-ink' : 'text-ink-2'}`}
+                                >
+                                    <Star size={20} aria-hidden="true" fill={the.starred ? 'currentColor' : 'none'} />
+                                </button>
                             )}
                         </li>
                     ))}

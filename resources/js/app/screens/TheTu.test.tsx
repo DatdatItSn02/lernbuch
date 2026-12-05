@@ -71,6 +71,26 @@ describe('Thẻ từ (API)', () => {
         expect(screen.queryByRole('region', { name: /Nghĩa của/ })).toBeNull();
     });
 
+    it('bảng tra có nút sao: gọi PUT /the/{id}/so-tay, đổi ngay; lỗi thì trả lại như cũ', async () => {
+        let loi = false;
+        const goi = await mo(1, {
+            'PUT /api/v1/the/1/so-tay': (b) => (loi ? { status: 500, json: { message: 'x' } } : { json: { data: { starred: (b as { starred: boolean }).starred, note: null } } }),
+        });
+        const cau = screen.getAllByRole('group', { name: 'Bấm một chữ trong câu để tra nghĩa.' })[0];
+        fireEvent.click(within(cau).getByRole('button', { name: 'Brötchen' }));
+        const bang = await screen.findByRole('region', { name: 'Nghĩa của “Brötchen”' });
+        const sao = await within(bang).findByRole('button', { name: /^Đánh sao/ });
+        expect(sao.getAttribute('aria-pressed')).toBe('false');
+        fireEvent.click(sao);
+        await waitFor(() => expect(within(bang).getByRole('button', { name: /^Bỏ sao/ }).getAttribute('aria-pressed')).toBe('true'));
+        expect(goi.find((g) => g.method === 'PUT')).toMatchObject({ url: '/api/v1/the/1/so-tay', body: { starred: true } });
+
+        loi = true;
+        fireEvent.click(within(bang).getByRole('button', { name: /^Bỏ sao/ }));
+        await waitFor(() => expect(goi.filter((g) => g.method === 'PUT')).toHaveLength(2));
+        await waitFor(() => expect(within(bang).getByRole('button', { name: /^Bỏ sao/ }).getAttribute('aria-pressed')).toBe('true'));
+    });
+
     it('câu ví dụ là một điểm dừng Tab; mũi tên trái/phải, Home, End đi giữa các chữ', async () => {
         await mo(1);
         const cau = screen.getAllByRole('group', { name: 'Bấm một chữ trong câu để tra nghĩa.' })[0];
