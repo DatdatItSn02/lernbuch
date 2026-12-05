@@ -356,6 +356,16 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Chấm bài nói | `ChamBaiNoi` (`nop`, `nopDuPhong`, `luot`, `luotNoi`), bảng `speaking_attempts`, loại AI `speak`, quyền lợi `speaking_daily` | Azure hai lượt: `BoCham::nhanChu` (không có đầu chấm phát âm) rồi `cham` với lời chép làm câu mẫu; `azure_ms` cộng vào `HanMucPhatAm::giayThangNay`; lượt cũ quá 10 thành `old` (không xoá dòng) |
 | App | `lib/noi.ts`, `screens/noi/` (`BaiNoi` nạp `lazy`, máy trạng thái ghi âm chép từ `NutPhatAm`) | Test: `NhanChuAzureTest`, `DeNoiQuanTriTest`, `BaiNoiApiTest`, `BaiNoiNopTest`, `tests/e2e/g5-tuan7.spec.ts` (tài khoản 31) |
 
+**Có thêm từ tuần 8 của G5** (Đề luyện)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Nghe hiểu | Bảng `listening_questions`, model `ListeningQuestion`, `BaiNghe::cauHoi`, `soCauHoi`, `chamNgheHieu`, `POST nghe/{id}/tra-loi`, quản trị `CauHoiNgheRelationManager` | Chấm không lưu; chỉ bài thư viện. Chấm trắc nghiệm dùng chung `BaiDoc::chamCauHoi` |
+| Đề luyện | Bảng `exam_sets`, `exam_parts`, model `ExamSet`, `ExamPart`, `App\Support\De\DeLuyen` (`noiDung`, `cacPhan`, `lay`), quản trị `DeLuyenResource` (bảng con `PhanRelationManager`) | Phần trỏ tới nội dung đã xuất bản theo kỹ năng; phần mà nội dung không còn xem được thì coi như không có |
+| Làm đề | Bảng `exam_attempts`, `exam_part_results`, `LamDe` (`batDau`, `capNhat`, `chot`, `ghiNeuCo`, `luot`), `DeLuyenController` | Bốn route nộp (đọc, nghe, viết, nói) nhận `LamDe::LUAT` rồi gọi `ghiNeuCo`; chỉ lần nộp đầu của phần được tính; quá hạn 60 giây thì tự chốt. `exam_prep` đếm số đề khác nhau đã mở |
+| Gợi ý kỹ năng | `App\Support\Hoc\KyNangYeu`, khoá `skill_tip` của `GET hom-nay` | 7 ngày; viết, nói chỉ khi dùng được AI |
+| App | `lib/deLuyen.ts` (`useThamSoDe`, `thanDe`, `duongPhan`), `components/CauHoiTracNghiem.tsx`, `components/DaiDeLuyen.tsx`, `screens/de/`, `screens/nghe/NgheHieu.tsx` (nạp `lazy`) | Test: `NgheHieuTest`, `DeLuyenApiTest`, `LamDeTest`, `DeLuyenQuanTriTest`, `KyNangYeuTest`, `tests/e2e/g5-tuan8.spec.ts` (tài khoản 32) |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**

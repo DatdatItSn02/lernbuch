@@ -206,6 +206,13 @@ Sau phép đo, đọc `docs/do-loi-thoai.md` (Claude ghi kèm đề nghị bật
 3. Mỗi lượt nói tốn gấp đôi số giây Azure (nhận chữ, rồi chấm). Gói miễn phí 18.000 giây mỗi tháng là khoảng 300 lượt 30 giây; gần hết thì web tự chuyển sang bản dự phòng.
 4. AI chấm chưa đúng ý: `/admin` → Prompt → "Chấm bài nói" → sửa thành bản mới, chạy thử, rồi "Dùng bản này".
 
+## 30. Câu hỏi nghe hiểu và đề luyện (G5 tuần 8)
+
+1. `/admin` → Nội dung → Bài nghe → mở một bài của thư viện → bảng "Câu hỏi nghe hiểu" phía dưới → thêm 2 đến 5 câu, đổi trạng thái sang "Đã xuất bản". Làm vậy cho vài bài mỗi cấp. Bài nghe chỉ dùng được trong đề khi có câu hỏi đã xuất bản.
+2. `/admin` → Nội dung → Đề luyện → Tạo: tên, cấp, thời gian làm, mức đạt (mặc định 60%) → lưu → bảng "Các phần" phía dưới: thêm phần Đọc, Nghe, Viết, Nói, mỗi phần chọn một nội dung đã xuất bản và điểm tối đa → rồi đổi trạng thái đề sang "Đã xuất bản". Nên có một đề mỗi cấp A1, A2, B1.
+3. Trên app: Bài tập → Đề luyện → mở đề → Bắt đầu làm → làm từng phần → Quay lại đề → Nộp đề. Xem điểm từng kỹ năng có hợp lý không.
+4. Gói miễn phí mở được 1 đề (làm lại đề đó không giới hạn); đổi ở trang Gói, quyền lợi "Đề luyện thi". Phần Viết, Nói vẫn trừ lượt AI hằng ngày.
+
 ## Nhắc thêm
 
 - Giao diện đăng nhập trên web thật vẫn đang tắt tạm theo yêu cầu của bạn (khách vào thẳng bằng tài khoản xem thử); bật lại theo mục 10.

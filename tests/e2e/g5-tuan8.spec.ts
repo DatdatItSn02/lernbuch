@@ -42,11 +42,12 @@ async function chon(page: Page, cau: string, luaChon: string) {
     await page.getByRole('group', { name: new RegExp(cau.replace(/[?.]/g, '\\$&')) }).getByRole('radio', { name: luaChon, exact: true }).check();
 }
 
-async function veDe(page: Page, diem: string) {
+async function veDe(page: Page, diem: string, soPhanDaNop: number) {
     await expect(page.getByText('Đã ghi kết quả phần này vào đề.')).toBeVisible({ timeout: 15_000 });
     await page.getByRole('link', { name: 'Quay lại đề' }).click();
     await expect(page.getByRole('timer')).toBeVisible();
-    await expect(page.getByText(`Đã nộp · ${diem}`)).toBeVisible();
+    await expect(page.getByText(/^Đã nộp · /)).toHaveCount(soPhanDaNop);
+    await expect(page.getByText(`Đã nộp · ${diem}`).last()).toBeVisible();
 }
 
 test('Bài tập → Đề luyện → làm bốn phần ở các màn đã có → nộp đề bằng bàn phím → kết quả 82%, Đạt; danh sách và Hôm nay', async ({ page }, info) => {
@@ -75,7 +76,7 @@ test('Bài tập → Đề luyện → làm bốn phần ở các màn đã có 
     await chon(page, 'Was findet Anna nicht?', 'die Milch');
     await chon(page, 'Wie bezahlt Anna?', 'bar');
     await page.getByRole('button', { name: 'Nộp bài' }).click();
-    await veDe(page, '17/25');
+    await veDe(page, '17/25', 1);
 
     // Nghe hiểu: hai câu đúng
     await page.getByRole('link', { name: 'Làm phần này' }).first().click();
@@ -84,7 +85,7 @@ test('Bài tập → Đề luyện → làm bốn phần ở các màn đã có 
     await chon(page, 'Was möchte die Person?', 'einen Kaffee');
     await chon(page, 'Welche Tageszeit ist es?', 'Morgen');
     await page.getByRole('button', { name: 'Nộp bài' }).click();
-    await veDe(page, '25/25');
+    await veDe(page, '25/25', 2);
 
     // Viết: bài không có "deshalb" (AI giả 16/20)
     await page.getByRole('link', { name: 'Làm phần này' }).first().click();
@@ -93,7 +94,7 @@ test('Bài tập → Đề luyện → làm bốn phần ở các màn đã có 
     await page.keyboard.type(BAI_VIET);
     await page.keyboard.press('Control+Enter');
     await expect(page.getByText('Tổng điểm: 16/20')).toBeVisible({ timeout: 15_000 });
-    await veDe(page, '20/25');
+    await veDe(page, '20/25', 3);
 
     // Nói: khoảng 2 giây (bộ chấm giả 78)
     await page.getByRole('link', { name: 'Làm phần này' }).first().click();
@@ -101,7 +102,7 @@ test('Bài tập → Đề luyện → làm bốn phần ở các màn đã có 
     await expect(page.getByText(/Đang ghi 2\/30 giây/)).toBeVisible({ timeout: 5000 });
     await page.getByRole('button', { name: 'Dừng và nộp' }).click();
     await expect(page.getByText('Điểm tổng: 78/100')).toBeVisible({ timeout: 15_000 });
-    await veDe(page, '20/25');
+    await veDe(page, '20/25', 4);
 
     // Nộp đề bằng bàn phím
     await page.getByRole('button', { name: 'Nộp đề' }).press('Enter');
