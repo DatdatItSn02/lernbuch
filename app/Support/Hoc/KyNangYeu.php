@@ -24,11 +24,17 @@ final class KyNangYeu
     /** Trạng thái AI coi như dùng được (vẫn có thể cần ngày sinh hay đồng ý trước khi gửi). */
     private const AI_DUNG_DUOC = ['ready', 'need_consent', 'need_birth_date'];
 
+    /** Tài khoản dùng được AI (để hiện bài Viết, Nói). */
+    public static function coAi(User $user): bool
+    {
+        return in_array(TrangThaiAi::choToi($user)['state'], self::AI_DUNG_DUOC, true);
+    }
+
     /** @return array{skill: string, reason: string, score: int|null, to: string}|null */
     public static function cua(User $user): ?array
     {
         $tu = now()->getTimestamp() - self::NGAY * 86400;
-        $coAi = in_array(TrangThaiAi::choToi($user)['state'], self::AI_DUNG_DUOC, true);
+        $coAi = self::coAi($user);
         $soLieu = [];
 
         foreach (array_keys(self::DUONG) as $k) {

@@ -16,6 +16,7 @@ use App\Http\Controllers\Api\V1\DongTuController;
 use App\Http\Controllers\Api\V1\HocController;
 use App\Http\Controllers\Api\V1\LienHeController;
 use App\Http\Controllers\Api\V1\LoiMayController;
+use App\Http\Controllers\Api\V1\LoTrinhController;
 use App\Http\Controllers\Api\V1\NgheController;
 use App\Http\Controllers\Api\V1\NguPhapController;
 use App\Http\Controllers\Api\V1\NhacHocController;
@@ -99,6 +100,10 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     Route::get('noi/{id}/luot/{luot}', [BaiNoiController::class, 'luot'])->whereNumber('id')->whereNumber('luot');
     Route::post('noi/{id}/nop', [BaiNoiController::class, 'nop'])->whereNumber('id')->middleware('throttle:10,1,noi');
     Route::post('noi/{id}/nop/du-phong', [BaiNoiController::class, 'nopDuPhong'])->whereNumber('id')->middleware('throttle:10,1,noi');
+    // G5 tuần 9: lộ trình học
+    Route::get('lo-trinh', [LoTrinhController::class, 'index']);
+    Route::put('lo-trinh/nhanh', [LoTrinhController::class, 'doiNhanh'])->middleware('throttle:30,1,lo-trinh');
+    Route::get('lo-trinh/{id}', [LoTrinhController::class, 'show'])->whereNumber('id');
     // G5 tuần 8: đề luyện nhiều kỹ năng, có giờ và điểm
     Route::get('de-luyen', [DeLuyenController::class, 'index']);
     Route::get('de-luyen/{id}', [DeLuyenController::class, 'show'])->whereNumber('id');

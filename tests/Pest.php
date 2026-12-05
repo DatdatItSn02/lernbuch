@@ -456,3 +456,37 @@ function taoDeLuyen(array $phan = [], array $doi = []): int
 
     return $id;
 }
+
+/**
+ * Module lộ trình đã xuất bản (G5 tuần 9): cấp 1, nhánh general, mã tự tăng. $muc là danh sách [kind, content_id]; trống thì
+ * tự gắn một bài đọc mới.
+ *
+ * @param  list<array{0: string, 1: int}>  $muc
+ */
+function taoModule(array $muc = [], array $doi = []): int
+{
+    $so = DB::table('path_modules')->count() + 1;
+    $bay = time();
+
+    if ($muc === []) {
+        $muc = [['read', taoBaiDoc(['title' => "Text {$so}"])]];
+    }
+
+    $id = (int) DB::table('path_modules')->insertGetId([
+        'lang' => 'de', 'code' => sprintf('T-M%03d', $so), 'level' => 1, 'title_en' => "Module {$so}", 'title_vi' => "Module số {$so}",
+        'tracks' => json_encode(['general']), 'status' => 'published', 'sort' => $so, 'published_at' => $bay, 'created_at' => $bay, 'updated_at' => $bay,
+        ...array_map(fn ($v) => is_array($v) ? json_encode($v) : $v, $doi),
+    ]);
+
+    foreach ($muc as $i => [$kind, $noiDung]) {
+        DB::table('path_items')->insert(['module_id' => $id, 'sort' => $i + 1, 'kind' => $kind, 'content_id' => $noiDung, 'created_at' => $bay, 'updated_at' => $bay]);
+    }
+
+    return $id;
+}
+
+/** Số thẻ hệ thống đã xuất bản của một chủ đề (G5 tuần 9). */
+function soTheChuDe(int $chuDe): int
+{
+    return DB::table('cards')->where('topic_id', $chuDe)->whereNull('owner_user_id')->where('status', 'published')->whereNull('deleted_at')->count();
+}

@@ -6,6 +6,7 @@ use App\Http\Middleware\KhachXemThu;
 use App\Models\User;
 use App\Models\UserSetting;
 use App\Support\KhoaHoc;
+use App\Support\LoTrinh\LoTrinh;
 use App\Support\LuyenTap\BaiTap;
 use App\Support\NoiDung;
 use DateTimeImmutable;
@@ -46,6 +47,7 @@ final class HomNay
         $gioiHan = (int) $caiDat['review_limit'];
         $ngayHoc = $caiDat['study_days'];
         $meo = KhachXemThu::la($user) ? null : KyNangYeu::cua($user);
+        $loTrinh = LoTrinh::homNay($user);
 
         return [
             'date' => self::ngay($homNay, $tz),
@@ -81,6 +83,8 @@ final class HomNay
             ...($huyHieu !== [] ? ['badges_today' => $huyHieu] : []),
             // G5 tuần 8: gợi ý kỹ năng nên luyện, chỉ có khi có gợi ý
             ...($meo !== null ? ['skill_tip' => $meo] : []),
+            // G5 tuần 9: lộ trình học, chỉ có khi nhánh đang dùng có module
+            ...($loTrinh !== null ? ['path' => $loTrinh] : []),
         ];
     }
 

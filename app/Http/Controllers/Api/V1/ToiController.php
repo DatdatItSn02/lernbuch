@@ -11,6 +11,7 @@ use App\Support\Ai\DongYAi;
 use App\Support\Ai\TrangThaiAi;
 use App\Support\KhoaHoc;
 use App\Support\LoiApi;
+use App\Support\LoTrinh\LoTrinh;
 use App\Support\NgonNgu;
 use App\Support\TaiKhoan\DangNhapGoogle;
 use App\Support\TaiKhoan\DongY;
@@ -221,6 +222,8 @@ class ToiController extends Controller
             ...(SocialAccount::query()->where('user_id', $user->id)->where('provider', DangNhapGoogle::NHA_CUNG_CAP)->exists() ? ['google' => true] : []),
             // Chỉ có khi cần đồng ý Điều khoản và Quyền riêng tư phiên bản hiện tại (G3 tuần 8)
             ...(DongY::canHoi($user) ? ['legal' => ['version' => DongY::phienBan()]] : []),
+            // G5 tuần 9: có module lộ trình đã xuất bản thì app hiện mục Lộ trình
+            ...(LoTrinh::coModule() ? ['path' => true] : []),
         ];
     }
 }

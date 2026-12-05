@@ -929,6 +929,7 @@ CREATE TABLE user_courses (
   current_topic_id  INT UNSIGNED NULL,
   enrolled_at       INT UNSIGNED NOT NULL,
   last_studied_at   INT UNSIGNED NULL,
+  track             VARCHAR(10) CHARACTER SET ascii COLLATE ascii_bin NULL COMMENT 'nhánh lộ trình người học tự chọn: general, daily, work, academic, exam; NULL = theo goal',
   PRIMARY KEY (user_id, course_id),
   KEY ix_user_courses_course (course_id),
   KEY ix_user_courses_topic (current_topic_id)
@@ -1274,6 +1275,50 @@ CREATE TABLE exam_part_results (
   KEY ix_epresults_part (part_id),
   KEY ix_epresults_user (user_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Kết quả từng phần của một lượt làm đề';
+
+CREATE TABLE path_modules (
+  id            BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  lang          VARCHAR(8) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'de',
+  code          VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT 'mã module, vd A1-M01',
+  level         TINYINT UNSIGNED NOT NULL COMMENT '0–6 = A0–C2',
+  title_en      VARCHAR(160) NOT NULL,
+  title_vi      VARCHAR(160) NULL,
+  summary_en    VARCHAR(500) NULL,
+  summary_vi    VARCHAR(500) NULL,
+  tracks        JSON NOT NULL COMMENT 'các nhánh có module này: general, daily, work, academic, exam',
+  status        VARCHAR(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'draft' COMMENT 'draft, published, archived',
+  sort          INT NOT NULL DEFAULT 0,
+  reviewed_at   INT UNSIGNED NULL COMMENT 'lúc được duyệt (lần xuất bản gần nhất)',
+  reviewed_by   BIGINT UNSIGNED NULL,
+  published_at  INT UNSIGNED NULL,
+  created_at    INT UNSIGNED NULL,
+  created_by    BIGINT UNSIGNED NULL,
+  updated_at    INT UNSIGNED NULL,
+  updated_by    BIGINT UNSIGNED NULL,
+  deleted_at    INT UNSIGNED NULL,
+  deleted_by    BIGINT UNSIGNED NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_pmodules_code (lang, code),
+  KEY ix_pmodules_browse (status, level, sort),
+  KEY ix_pmodules_reviewed_by (reviewed_by),
+  KEY ix_pmodules_created_by (created_by),
+  KEY ix_pmodules_updated_by (updated_by),
+  KEY ix_pmodules_deleted_by (deleted_by)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Module của lộ trình học';
+
+CREATE TABLE path_items (
+  id          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  module_id   BIGINT UNSIGNED NOT NULL,
+  sort        SMALLINT NOT NULL DEFAULT 0,
+  kind        VARCHAR(10) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT 'grammar, topic, read, listen, write, speak, exam',
+  content_id  BIGINT UNSIGNED NOT NULL COMMENT 'mã bài ngữ pháp, chủ đề nhỏ, bài đọc, bài nghe, đề viết, đề nói hoặc đề luyện, theo kind',
+  created_at  INT UNSIGNED NULL,
+  updated_at  INT UNSIGNED NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_pitems (module_id, kind, content_id),
+  KEY ix_pitems_module (module_id, sort),
+  KEY ix_pitems_content (content_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Nội dung gắn vào module của lộ trình';
 
 -- =====================================================================
 -- 4. AI

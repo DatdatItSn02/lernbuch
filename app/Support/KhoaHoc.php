@@ -67,7 +67,7 @@ final class KhoaHoc
      * Ghi mục tiêu (goal) và trình độ tự chọn (placement_level) có trong $thayDoi, giữ phần còn lại;
      * lần đầu thì ghi danh vào khoá học.
      *
-     * @param  array{goal?: string|null, placement_level?: int|null, level_goal?: int|null}  $thayDoi
+     * @param  array{goal?: string|null, placement_level?: int|null, level_goal?: int|null, track?: string|null}  $thayDoi
      */
     public static function luuMucTieu(User $user, stdClass $khoa, array $thayDoi): void
     {
