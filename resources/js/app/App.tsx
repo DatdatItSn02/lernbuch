@@ -25,6 +25,7 @@ import { ChepChinhTa } from './screens/nghe/ChepChinhTa';
 import { Nghe } from './screens/nghe/Nghe';
 import { BaiDoc } from './screens/doc/BaiDoc';
 import { DanhSachDoc } from './screens/doc/DanhSachDoc';
+import { DanhSachViet } from './screens/viet/DanhSachViet';
 import { StoreProvider } from './state/store';
 import { TaiKhoanProvider } from './state/taiKhoan';
 
@@ -32,6 +33,7 @@ import { TaiKhoanProvider } from './state/taiKhoan';
 const HoiAi = lazy(() => import('./screens/ai/HoiAi'));
 const CuocTroChuyen = lazy(() => import('./screens/ai/CuocTroChuyen'));
 const TuVungBaiNghe = lazy(() => import('./screens/nghe/TuVungBaiNghe'));
+const BaiViet = lazy(() => import('./screens/viet/BaiViet'));
 const XemBaiHocAi = lazy(() => import('./screens/ai/XemBaiHocAi'));
 // Hỗ trợ: ít người mở, tải riêng
 const LienHe = lazy(() => import('./screens/hoTro/LienHe'));
@@ -101,6 +103,8 @@ export function AppRoutes() {
                 <Route path="nghe/:id/tu-vung" element={<Cho><TuVungBaiNghe /></Cho>} />
                 <Route path="doc" element={<DanhSachDoc />} />
                 <Route path="doc/:id" element={<BaiDoc />} />
+                <Route path="viet" element={<DanhSachViet />} />
+                <Route path="viet/:id" element={<Cho><BaiViet /></Cho>} />
                 <Route path="dong-tu" element={<DongTuBang />} />
                 <Route path="tra-tu" element={<TraTu />} />
                 <Route path="so-tay" element={<SoTay />} />

@@ -383,8 +383,8 @@ Trả `['status' => 'ok', …kết quả như TaiPhuDe::lay với source ai]` ho
 
 ### Phần B: đo
 
-- [ ] 1B bước 1 đến 3: liệt kê, hỏi người dùng, chạy hai lượt đo, viết `docs/do-loi-thoai.md`.
-- [ ] 1B bước 4 đến 7: kết luận theo ngưỡng, ghi mục 5 những gì lệch. Báo người dùng ba dòng số.
+- [x] 1B bước 1 đến 3: liệt kê, hỏi người dùng, chạy hai lượt đo, viết `docs/do-loi-thoai.md`.
+- [x] 1B bước 4 đến 7: kết luận theo ngưỡng, ghi mục 5 những gì lệch. Báo người dùng ba dòng số.
 
 ### Phần C: Gemini chép lời thoại
 
@@ -455,3 +455,4 @@ Việc 25 cho `viec-cua-nguoi-dung.md`: "Khoá Supadata cho nút Tải subtitle.
 - Opus: `TaiPhuDe` đọc bản đã lưu (kể cả bản AI chép) trước khi kiểm có nguồn: video đã lấy rồi vẫn dùng được khi chưa có khoá. `POST nghe/phu-de/ai` trả thêm `video_id` để app hỏi lại.
 - Opus: bộ giả coi mọi mã video bắt đầu bằng "nosub" là không có phụ đề (hai cỡ màn hình của e2e dùng hai mã khác nhau). Test trình duyệt của phần C, D nằm chung `tests/e2e/g5-tuan4.spec.ts`, cùng tài khoản 28 (thay cho file `g5-tuan4-ai.spec.ts`); tài khoản 28 dùng được AI ngay. Tuần 5 đổi sang tài khoản 29 (đã sửa `viec-g5-tuan-5.md`).
 - Opus: loại `extract` cần tham số `level` trong lời nhắc nên `THAM_SO` là `['level', 'text']`. Bộ câu thử của `app:ai-thu` (`resources/ai/mau-thu.json`) chưa có câu cho `extract`; test của nó bỏ loại này.
+- Opus, 05/12: phần B đã đo (người dùng đồng ý), số ở `docs/do-loi-thoai.md`. Trung vị từ sai so với phụ đề có sẵn là 12,65%, trượt ngưỡng 12% chút ít, nhưng ba phụ đề là loại tự tạo không dấu câu; so với lời thoại đã duyệt chỉ 0,8%. Các ngưỡng khác đạt; cắt ở giây 60 có tác dụng nên giữ `ketThucGiay`. Đề nghị bật công tắc cho danh sách thử.

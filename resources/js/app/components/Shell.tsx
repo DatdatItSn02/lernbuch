@@ -15,7 +15,7 @@ const NAV: MucDieuHuong[] = [
     { to: '/hom-nay', khoa: 'khung.homNay', icon: CalendarDays },
     { to: '/chu-de', khoa: 'khung.chuDe', icon: Library, cung: ['/cap-do', '/giao-tiep', '/tu/'] },
     { to: '/ngu-phap', khoa: 'khung.nguPhap', icon: BookOpen, cung: ['/dong-tu'] },
-    { to: '/bai-tap', khoa: 'khung.baiTap', icon: PencilLine, cung: ['/so-nhieu', '/nghe', '/doc'] },
+    { to: '/bai-tap', khoa: 'khung.baiTap', icon: PencilLine, cung: ['/so-nhieu', '/nghe', '/doc', '/viet'] },
     { to: '/tra-tu', khoa: 'khung.traTu', icon: Search },
     { to: '/hoi-ai', khoa: 'khung.hoiAi', icon: MessageCircleQuestion, dienThoai: false, ai: true },
     { to: '/so-tay', khoa: 'khung.soTay', icon: Star, dienThoai: false },

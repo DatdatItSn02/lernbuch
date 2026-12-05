@@ -3,8 +3,10 @@
 use App\Http\Middleware\KhachXemThu;
 use App\Support\Ai\BoNoi\LoiBoNoi;
 use App\Support\Ai\CaiDatAi;
+use App\Support\Ai\PromptBan2;
 use App\Support\Viet\DeViet;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Testing\TestResponse;
 
 // G5 tuần 6, mục tự kiểm 5, 6 (AI giả): nộp bài viết cho AI chấm từng tiêu chí; các trường hợp bị từ chối không gọi AI, không lưu.
 
@@ -16,7 +18,7 @@ beforeEach(function () {
     $this->actingAs($this->u);
 });
 
-function nopViet(int $de, string $chu): Illuminate\Testing\TestResponse
+function nopViet(int $de, string $chu): TestResponse
 {
     return test()->postJson("/api/v1/viet/{$de}/nop", ['text' => $chu]);
 }
@@ -72,12 +74,12 @@ it('AI thiếu một tiêu chí, JSON hỏng, bộ nối lỗi: báo lỗi, khô
     aiGia()->kich([
         chamAi([['code' => 'task', 'score' => 3, 'comment' => 'a']]),
         '{hỏng',
-        new LoiBoNoi(LoiBoNoi::TAM_THOI, 'x'),
+        new LoiBoNoi(LoiBoNoi::CAU_HINH, 'x'),
     ]);
 
     nopViet($this->de, BAI_VIET_MAU)->assertStatus(502)->assertJsonPath('code', 'ai_tra_loi_hong');
     nopViet($this->de, BAI_VIET_MAU)->assertStatus(502)->assertJsonPath('code', 'ai_tra_loi_hong');
-    nopViet($this->de, BAI_VIET_MAU)->assertJsonPath('code', 'ai_loi_tam_thoi');
+    nopViet($this->de, BAI_VIET_MAU)->assertJsonPath('code', 'ai_loi_cau_hinh');
     expect(DB::table('writing_submissions')->count())->toBe(0)
         ->and($this->getJson("/api/v1/viet/{$this->de}")->json('data.quota.used'))->toBe(0);
 });
@@ -86,6 +88,7 @@ it('lần thứ 11 xoá lần cũ nhất; giữ 10 lần mới nhất', function
     DB::table('plan_entitlements')->where('entitlement_code', 'writing_daily')->update(['value' => '-1']);
     for ($i = 1; $i <= 11; $i++) {
         nopViet($this->de, BAI_VIET_MAU." Nummer {$i}.")->assertCreated();
+        $this->travel(61)->seconds();
     }
 
     expect(DB::table('writing_submissions')->orderBy('attempt')->pluck('attempt')->all())->toBe(range(2, 11));
@@ -156,7 +159,7 @@ it('sửa tiêu chí của đề sau khi nộp: bài cũ vẫn trả tiêu chí 
 it('lời nhắc write của seed.sql giống hệt migration; đang dùng, 4000 token', function () {
     $m = require database_path('migrations/2027_02_23_000002_prompt_cham_viet.php');
     $p = DB::table('ai_prompts')->where('kind', 'write')->sole();
-    expect($p->system_prompt)->toBe(App\Support\Ai\PromptBan2::DAU.$m::SHAPE)
+    expect($p->system_prompt)->toBe(PromptBan2::DAU.$m::SHAPE)
         ->and($p->user_template)->toBe($m::MAU)
         ->and((int) $p->max_tokens)->toBe(4000)->and((int) $p->is_active)->toBe(1);
 });

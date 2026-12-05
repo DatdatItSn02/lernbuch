@@ -24,8 +24,8 @@ it('bảng tiêu chí sai báo lỗi có số dòng', function (string $chu, str
 })->with([
     '0 dòng' => ["\n  \n", 'Cần ít nhất một tiêu chí'],
     '7 dòng' => [implode("\n", array_map(fn ($i) => "m{$i} | Tên | 2", range(1, 7))), 'Tối đa 6 tiêu chí'],
-    'mã sai dạng' => ["Grammar | Ngữ pháp | 5", 'Dòng 1: mã "Grammar"'],
-    'mã một ký tự' => ["a | Ngữ pháp | 5", 'Dòng 1: mã "a"'],
+    'mã sai dạng' => ['Grammar | Ngữ pháp | 5', 'Dòng 1: mã "Grammar"'],
+    'mã một ký tự' => ['a | Ngữ pháp | 5', 'Dòng 1: mã "a"'],
     'mã trùng' => ["task | A | 5\n\ntask | B | 5", 'Dòng 3: mã "task" bị trùng'],
     'tên rỗng' => ['task |  | 5', 'Dòng 1: tên tiêu chí'],
     'điểm 0' => ['task | A | 0', 'Dòng 1: điểm tối đa'],

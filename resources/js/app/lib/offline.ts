@@ -10,6 +10,7 @@ import { BANG_CHU_DE, BANG_PHIEN, giaoDich } from './khoMay';
 import type { TenGon } from './noiDung';
 import { chamThe, dauNgay, dauNgayMai, type SoCham } from './srs';
 import { KHO_TAI, xoaHetChuong } from './taiVe';
+import { xoaHetNhap } from './viet';
 
 /** Gói của một chủ đề đã tải (như máy chủ trả ở GET /api/v1/hoc/tai/{slug}). */
 export type GoiChuDe = {
@@ -447,6 +448,7 @@ export async function donMay(choGuiMs = 3000): Promise<void> {
     } catch {
         // chế độ riêng tư: không có gì để xoá
     }
+    xoaHetNhap();
     await xoaHetChuong().catch(() => {});
     await noiDuoi(async () => {
         await giaoDich(BANG_CHU_DE, 'readwrite', (b) => b.clear());
