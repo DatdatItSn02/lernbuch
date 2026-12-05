@@ -1,0 +1,430 @@
+workflow: ci  job: php  status: failure
+commit: 6de58f15ea4161ea5d2e09ee241863a9f797c6c6  ref: work/g5-tuan5  run: 47473259220
+
+✔ Pint (định dạng code)
+✔ composer audit (lỗ hổng đã biết của gói PHP)
+✔ Larastan (phân tích tĩnh)
+✔ Dựng database tham chiếu từ schema.sql
+✔ Migrate lên
+✔ Khớp với schema.sql (0 khác biệt)
+✔ Quy ước LoWo (không khoá ngoại, thời gian số nguyên)
+✔ Migrate xuống hết
+✔ Sau khi xuống chỉ còn bảng migrations
+✔ Migrate lên lại
+✔ Seeder chạy hai lần không nhân đôi
+✔ test_schema.py (cấu trúc và tình huống)
+✔ Test công cụ so khớp và quy ước
+✔ Test trình kiểm file nhập
+✔ Test công cụ audio (giọng được dùng để bán, tên file theo hash)
+✔ Test công cụ tự kiểm G0, G1 (cả trường hợp lỗi)
+✔ Test script deploy trên máy chủ (quay lại, giữ bản, migration hỏng)
+✔ Test tạo .env cho alwaysdata (mật khẩu có ký tự đặc biệt)
+✔ Test công cụ cổng beta (kiểm từ ngoài, chấm ZAP)
+✘ Pest (database lernbuch_test)
+✔ Hiệu năng với dữ liệu cỡ thật (tạo phiên p95 < 150 ms, API khác < 200 ms)
+KẾT QUẢ: 20/21 bước đạt
+✘ lỗi: Pest (database lernbuch_test)
+
+----- cuối log -----
+�ã thuộc, đến hạn; thẻ tạm[39m[90m…[39m [90m0.12s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đến hạn tính theo múi giờ người học: cùng một lúc, người ở Việt[39m[90m… [39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit gõ sai thì gợi ý tối đa 3 từ cùng chữ đầu; có kết quả, đang lọc,[39m[90m…[39m [90m0.12s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\TranDangKyTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit mặc định 200; nhân viên, khách xem thử, tài khoản thử và tài kho[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit dưới trần đăng ký được; đúng trần thì đăng ký bằng email bị chặn[39m[90m…[39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đúng trần thì lần đầu vào bằng Google bị chặn; người đã có tài k[39m[90m…[39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit trần 0 không chặn[39m[90m                                                [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit giuCho: hết chỗ thì không gọi việc tạo; trong lúc giữ chỗ, dòng[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit trang quản trị: quản trị cao nhất sửa trần, có nhật ký và dòng x[39m[90m…[39m [90m0.17s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\TrangChuTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit hai tiếng: câu chính, năm điểm, dòng beta, link pháp lý và dòng[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit hai tiếng: câu chính, năm điểm, dòng beta, link pháp lý và dòng[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đăng nhập bật, còn chỗ: nút Tạo tài khoản và Đăng nhập, không có[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đủ trần: không có nút Tạo tài khoản mà có câu báo đủ chỗ; vẫn có[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đang xem thử: chỉ có nút Xem thử ngay vào app, không có Tạo tài[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit người học đã đăng nhập thấy Mở app học; khách xem thử không tính[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit số liệu đếm từ database (chỉ nội dung đã xuất bản, không tính th[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit robots.txt do máy chủ dựng: cho dò trang công khai, chặn /admin,[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit trang chủ theo tiếng: /vi, /en đúng tiếng dù cookie khác; canoni[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit trang chủ theo tiếng: người học đã đăng nhập không bị đổi cookie[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link "Xem ngữ pháp" ở trang chủ chỉ có khi trang công khai bật[39m[90m   [39m [90m0.04s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\TroGiupTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit database mới có faq.vi với 12 câu; API trả đủ[39m[90m                    [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit nạp lại không nhân đôi, không ghi đè bản đã sửa[39m[90m                  [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ngôn ngữ giao diện chưa có bản câu hỏi riêng thì lùi về faq.vi;[39m[90m… [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit thiếu content.edit thì 403; content_editor sửa được, có nhật ký[39m[90m… [39m [90m0.13s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit database mới có faq.en với 12 câu tiếng Anh; người học chọn tiến[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit nạp lại hai lần không nhân đôi faq.en; faq.vi đã sửa không bị đè[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit quản trị chọn bản tiếng Anh, sửa, lưu: chỉ faq.en đổi, nhật ký g[39m[90m…[39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lưu 0 câu hoặc 41 câu báo lỗi, không đổi gì with (0)[39m[90m             [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lưu 0 câu hoặc 41 câu báo lỗi, không đổi gì with (41)[39m[90m            [39m [90m0.15s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lớp xử lý từ chối câu rỗng và câu quá dài[39m[90m                        [39m [90m0.03s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\TuHayTraTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit gộp theo từ gốc: số lần là tổng; Essen và essen là hai dòng; bản[39m[90m…[39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Tạo thẻ nháp: đúng mạo từ, nghĩa, câu ví dụ, nguồn AI soạn người[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit trang: thiếu content.edit thì 403; bấm Tạo thẻ nháp chuyển tới t[39m[90m…[39m [90m0.16s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chưa có lượt Tra từ AI nào: trang báo chưa có, không lỗi[39m[90m         [39m [90m0.07s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\Utf8DatabaseTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit ghi rồi đọc chữ có dấu qua database giữ nguyên with ('Brötchen')[39m[90m [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ghi rồi đọc chữ có dấu qua database giữ nguyên with ('Straße')[39m[90m   [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ghi rồi đọc chữ có dấu qua database giữ nguyên with ('tiếng Việt[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ghi rồi đọc chữ có dấu qua database giữ nguyên with ('ẞ ắ ặ ộ ữ[39m[90m… [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit kết nối sai bảng mã thì chữ có dấu đọc ra bị hỏng, nên test bắt[39m[90m… [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit kết nối database dùng utf8mb4[39m[90m                                    [39m [90m0.02s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\VaiTroCaoNhatTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit chưa ai là quản trị cao nhất: nhân viên đang hoạt động chưa có v[39m[90m…[39m [90m0.14s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi trên web thật: nhân viên chưa có vai trò vào được /admin như[39m[90m…[39m [90m0.08s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit không gán cho người học, nhân viên bị khoá, nhân viên đã có vai[39m[90m… [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đã có người giữ vai trò Quản trị cao nhất thì nhân viên chưa có[39m[90m… [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit database chưa nạp vai trò: tạo vai trò rồi gán; không có nhân vi[39m[90m…[39m [90m0.04s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\VapidTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit khoá công khai là điểm P-256 chưa nén 65 byte, base64url không đ[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit JWT: đầu ES256, aud là gốc endpoint, hết hạn sau 12 giờ, chữ ký[39m[90m… [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit gốc của endpoint và tiêu đề Authorization[39m[90m                        [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit khoá không phải EC P-256, chữ ký DER hỏng thì báo lỗi rõ[39m[90m         [39m [90m0.04s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\XemThuTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit tắt (mặc định): app học về trang đăng nhập, API trả 401, trang đ[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: mở app học không cần đăng nhập; chỉ có một tài khoản khách,[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: API của app học chạy với tài khoản khách và báo guest[39m[90m       [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: các trang đăng nhập, đăng ký, quên và đặt lại mật khẩu đưa[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: các trang đăng nhập, đăng ký, quên và đặt lại mật khẩu đưa[39m[90m… [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: các trang đăng nhập, đăng ký, quên và đặt lại mật khẩu đưa[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: các trang đăng nhập, đăng ký, quên và đặt lại mật khẩu đưa[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: trang quản trị vẫn cần đăng nhập; khách không vào được[39m[90m      [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: người đã đăng nhập vẫn là chính họ, không bị đổi thành khác[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: khách không đổi được tên, múi giờ của tài khoản chung; cài[39m[90m… [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: giới hạn số lần gọi API của khách tính theo IP, người này k[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: tài khoản khách bị khoá thì app học đóng lại, không chuyển[39m[90m… [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật rồi tắt: người chưa đăng nhập lại phải đăng nhập, tài khoản[39m[90m… [39m [90m0.24s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: tài khoản khách chung không bao giờ dùng AI, không khai ngà[39m[90m…[39m [90m0.05s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\XoaTaiKhoanTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit sai email, thiếu hay sai mật khẩu: 422 đúng ô, không đổi gì with[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit sai email, thiếu hay sai mật khẩu: 422 đúng ô, không đổi gì with[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit sai email, thiếu hay sai mật khẩu: 422 đúng ô, không đổi gì with[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit sai email, thiếu hay sai mật khẩu: 422 đúng ô, không đổi gì with[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đạt: 202, chờ xoá, yêu cầu có hạn 7 ngày, push bị xoá, thư đúng[39m[90m… [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit tài khoản chỉ có Google: không cần mật khẩu[39m[90m                      [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit khách xem thử 403, nhân viên 422[39m[90m                                 [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit khách xem thử không xin xoá được[39m[90m                                 [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đang chờ xoá: đăng nhập bằng mật khẩu báo cho_xoa; phiên còn lại[39m[90m…[39m [90m0.24s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit giữ tài khoản: GET hiện nút, POST trả về active, yêu cầu cancele[39m[90m…[39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chữ ký sai, sửa mã người dùng, hết hạn: 403[39m[90m                      [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit xoá hẳn khi tới hạn: dữ liệu học của người này hết, người khác c[39m[90m…[39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit người đã giữ tài khoản không bị xoá khi tới hạn[39m[90m                  [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi giữa chừng: lùi lại cả người đó, yêu cầu về pending, lần sau[39m[90m…[39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lịch có xoa-tai-khoan mỗi ngày[39m[90m                                   [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 1: xoá hẳn xoá thẻ tự viết cùng nghĩa, câu ví dụ của chú[39m[90m…[39m [90m0.13s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 3: xoá hẳn xoá đường dẫn nghe riêng, câu và kết quả chép[39m[90m…[39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 4: xoá hẳn giữ dòng phụ đề video dùng chung, chỉ bỏ ngườ[39m[90m…[39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 5: xoá hẳn xoá reading_progress của người đó, không đụng[39m[90m…[39m [90m0.06s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\XuatDuLieuTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit đủ khoá, đúng dạng, không lộ mật khẩu, mã 2FA, IP, endpoint push[39m[90m…[39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit không lộ dữ liệu của người khác[39m[90m                                  [39m [90m0.08s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit người chưa có dữ liệu gì vẫn ra JSON hợp lệ, các bảng là mảng rỗ[39m[90m…[39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đọc theo lô: nhiều hơn một lô vẫn đủ dòng, không trùng[39m[90m           [39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit khách xem thử 403; lần thứ 4 trong một giờ 429[39m[90m                   [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 1: có own_cards (thẻ tự viết chưa xoá, kèm nghĩa và câu[39m[90m… [39m [90m0.14s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 1: hạn mức tải dữ liệu (3 lần/giờ) đếm riêng, không bị c[39m[90m…[39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 3: có listening_links (đường dẫn riêng chưa xoá, kèm lời[39m[90m…[39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 5: có reading_progress (tên bài khi bài còn xem được)[39m[90m    [39m [90m0.07s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\YouTubeMaTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://www.youtube.com/wa[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://youtube.com/watch?[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('http://m.youtube.com/watch[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://youtu.be/dQw4w9WgX[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://www.youtube.com/sh[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://www.youtube.com/em[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://www.youtube-nocook[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://www.youtube.com/li[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://music.youtube.com/[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with (' HTTPS://WWW.YOUTUBE.COM/w[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.03s[39m  
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\BaiDocQuanTriTest[22m [90m>[39m it tạo, sửa: nội… [41;1m ViewException [49;22m  
+[39;1m  Call to a member function cauHoi() on null (View: /home/runner/work/lernbuch/lernbuch/vendor/filament/filament/resources/views/pages/page.blade.php) (View: /home/runner/work/lernbuch/lernbuch/vendor/filament/filament/resources/views/pages/page.blade.php)[39;22m
+
+  at [32mvendor/laravel/framework/src/Illuminate/Database/Eloquent/Concerns/QueriesRelationships.php[39m:[32m1138[39m
+    1134▕      */
+    1135▕     protected function getRelationWithoutConstraints($relation)
+    1136▕     {
+    1137▕         return Relation::noConstraintsForRelation(function () use ($relation) {
+  ➜ 1138▕             return $this->getModel()->{$relation}();
+    1139▕         });
+    1140▕     }
+    1141▕ 
+    1142▕     /**
+
+      [2m+10 vendor frames [22m
+  [33m11  [39m[39;1mapp/Filament/Resources/BaiDocs/BaiDocResource.php[39;22m:[39;1m101[39;22m
+      [2m+19 vendor frames [22m
+  [33m31  [39m[39;1mstorage/framework/views/675379ce1ef9e83a8d20df1a0cf171a6.php[39;22m:[39;1m13[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\BaiDocQuanTriTest[22m [90m>[39m it xuất bản thiếu điều kiện báo…   
+[39;1m  Component has no errors.
+Failed asserting that false is true.[39;22m
+
+  at [32mvendor/livewire/livewire/src/Features/SupportValidation/TestsValidation.php[39m:[32m41[39m
+     37▕     public function assertHasErrors($keys = [])
+     38▕     {
+     39▕         $errors = $this->errors();
+     40▕ 
+  ➜  41▕         PHPUnit::assertTrue($errors->isNotEmpty(), 'Component has no errors.');
+     42▕ 
+     43▕         $keys = (array) $keys;
+     44▕ 
+     45▕         foreach ($keys as $key => $value) {
+
+      [2m+4 vendor frames [22m
+  [33m5   [39m[39;1mtests/Feature/BaiDocQuanTriTest.php[39;22m:[39;1m51[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\BaiDocQuanTriTest[22m [90m>[39m it xuất bản thiếu điều kiện báo…   
+[39;1m  Component has no errors.
+Failed asserting that false is true.[39;22m
+
+  at [32mvendor/livewire/livewire/src/Features/SupportValidation/TestsValidation.php[39m:[32m41[39m
+     37▕     public function assertHasErrors($keys = [])
+     38▕     {
+     39▕         $errors = $this->errors();
+     40▕ 
+  ➜  41▕         PHPUnit::assertTrue($errors->isNotEmpty(), 'Component has no errors.');
+     42▕ 
+     43▕         $keys = (array) $keys;
+     44▕ 
+     45▕         foreach ($keys as $key => $value) {
+
+      [2m+4 vendor frames [22m
+  [33m5   [39m[39;1mtests/Feature/BaiDocQuanTriTest.php[39;22m:[39;1m51[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\BaiDocTraLoiTest[22m [90m>[39m it nộp sai dạng đều 4… [41;1m TypeError [49;22m  
+[39;1m  Illuminate\Foundation\Testing\TestCase::postJson(): Argument #2 ($data) must be of type array, Closure given, called in /home/runner/work/lernbuch/lernbuch/tests/Feature/BaiDocTraLoiTest.php on line 44[39;22m
+
+  at [32mtests/Feature/BaiDocTraLoiTest.php[39m:[32m44[39m
+     40▕     $this->getJson('/api/v1/doc')->assertJsonPath('data.0.quiz', ['correct' => 1, 'total' => 2])->assertJsonPath('data.0.read', true);
+     41▕ });
+     42▕ 
+     43▕ it('nộp sai dạng đều 422 ở answers và không ghi gì', function (Closure $than) {
+  ➜  44▕     $this->postJson("/api/v1/doc/{$this->bai}/tra-loi", $than($this->q1, $this->q2))->assertUnprocessable()->assertJsonValidationErrors(['answers']);
+     45▕     expect(DB::table('reading_progress')->count())->toBe(0);
+     46▕ })->with([
+     47▕     'thiếu câu' => fn () => fn ($a, $b) => ['answers' => [['question_id' => $a, 'choice' => 'die Milch']]],
+     48▕     'thừa câu' => fn () => fn ($a, $b) => ['answers' => [['question_id' => $a, 'choice' => 'die Milch'], ['question_id' => $b, 'choice' => 'bar'], ['question_id' => 999999, 'choice' => 'x']]],
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\BaiDocTraLoiTest[22m [90m>[39m it nộp sai dạng đều 4… [41;1m TypeError [49;22m  
+[39;1m  Illuminate\Foundation\Testing\TestCase::postJson(): Argument #2 ($data) must be of type array, Closure given, called in /home/runner/work/lernbuch/lernbuch/tests/Feature/BaiDocTraLoiTest.php on line 44[39;22m
+
+  at [32mtests/Feature/BaiDocTraLoiTest.php[39m:[32m44[39m
+     40▕     $this->getJson('/api/v1/doc')->assertJsonPath('data.0.quiz', ['correct' => 1, 'total' => 2])->assertJsonPath('data.0.read', true);
+     41▕ });
+     42▕ 
+     43▕ it('nộp sai dạng đều 422 ở answers và không ghi gì', function (Closure $than) {
+  ➜  44▕     $this->postJson("/api/v1/doc/{$this->bai}/tra-loi", $than($this->q1, $this->q2))->assertUnprocessable()->assertJsonValidationErrors(['answers']);
+     45▕     expect(DB::table('reading_progress')->count())->toBe(0);
+     46▕ })->with([
+     47▕     'thiếu câu' => fn () => fn ($a, $b) => ['answers' => [['question_id' => $a, 'choice' => 'die Milch']]],
+     48▕     'thừa câu' => fn () => fn ($a, $b) => ['answers' => [['question_id' => $a, 'choice' => 'die Milch'], ['question_id' => $b, 'choice' => 'bar'], ['question_id' => 999999, 'choice' => 'x']]],
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\BaiDocTraLoiTest[22m [90m>[39m it nộp sai dạng đều 4… [41;1m TypeError [49;22m  
+[39;1m  Illuminate\Foundation\Testing\TestCase::postJson(): Argument #2 ($data) must be of type array, Closure given, called in /home/runner/work/lernbuch/lernbuch/tests/Feature/BaiDocTraLoiTest.php on line 44[39;22m
+
+  at [32mtests/Feature/BaiDocTraLoiTest.php[39m:[32m44[39m
+     40▕     $this->getJson('/api/v1/doc')->assertJsonPath('data.0.quiz', ['correct' => 1, 'total' => 2])->assertJsonPath('data.0.read', true);
+     41▕ });
+     42▕ 
+     43▕ it('nộp sai dạng đều 422 ở answers và không ghi gì', function (Closure $than) {
+  ➜  44▕     $this->postJson("/api/v1/doc/{$this->bai}/tra-loi", $than($this->q1, $this->q2))->assertUnprocessable()->assertJsonValidationErrors(['answers']);
+     45▕     expect(DB::table('reading_progress')->count())->toBe(0);
+     46▕ })->with([
+     47▕     'thiếu câu' => fn () => fn ($a, $b) => ['answers' => [['question_id' => $a, 'choice' => 'die Milch']]],
+     48▕     'thừa câu' => fn () => fn ($a, $b) => ['answers' => [['question_id' => $a, 'choice' => 'die Milch'], ['question_id' => $b, 'choice' => 'bar'], ['question_id' => 999999, 'choice' => 'x']]],
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\BaiDocTraLoiTest[22m [90m>[39m it nộp sai dạng đều 4… [41;1m TypeError [49;22m  
+[39;1m  Illuminate\Foundation\Testing\TestCase::postJson(): Argument #2 ($data) must be of type array, Closure given, called in /home/runner/work/lernbuch/lernbuch/tests/Feature/BaiDocTraLoiTest.php on line 44[39;22m
+
+  at [32mtests/Feature/BaiDocTraLoiTest.php[39m:[32m44[39m
+     40▕     $this->getJson('/api/v1/doc')->assertJsonPath('data.0.quiz', ['correct' => 1, 'total' => 2])->assertJsonPath('data.0.read', true);
+     41▕ });
+     42▕ 
+     43▕ it('nộp sai dạng đều 422 ở answers và không ghi gì', function (Closure $than) {
+  ➜  44▕     $this->postJson("/api/v1/doc/{$this->bai}/tra-loi", $than($this->q1, $this->q2))->assertUnprocessable()->assertJsonValidationErrors(['answers']);
+     45▕     expect(DB::table('reading_progress')->count())->toBe(0);
+     46▕ })->with([
+     47▕     'thiếu câu' => fn () => fn ($a, $b) => ['answers' => [['question_id' => $a, 'choice' => 'die Milch']]],
+     48▕     'thừa câu' => fn () => fn ($a, $b) => ['answers' => [['question_id' => $a, 'choice' => 'die Milch'], ['question_id' => $b, 'choice' => 'bar'], ['question_id' => 999999, 'choice' => 'x']]],
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\BaiDocTraLoiTest[22m [90m>[39m it nộp sai dạng đều 4… [41;1m TypeError [49;22m  
+[39;1m  Illuminate\Foundation\Testing\TestCase::postJson(): Argument #2 ($data) must be of type array, Closure given, called in /home/runner/work/lernbuch/lernbuch/tests/Feature/BaiDocTraLoiTest.php on line 44[39;22m
+
+  at [32mtests/Feature/BaiDocTraLoiTest.php[39m:[32m44[39m
+     40▕     $this->getJson('/api/v1/doc')->assertJsonPath('data.0.quiz', ['correct' => 1, 'total' => 2])->assertJsonPath('data.0.read', true);
+     41▕ });
+     42▕ 
+     43▕ it('nộp sai dạng đều 422 ở answers và không ghi gì', function (Closure $than) {
+  ➜  44▕     $this->postJson("/api/v1/doc/{$this->bai}/tra-loi", $than($this->q1, $this->q2))->assertUnprocessable()->assertJsonValidationErrors(['answers']);
+     45▕     expect(DB::table('reading_progress')->count())->toBe(0);
+     46▕ })->with([
+     47▕     'thiếu câu' => fn () => fn ($a, $b) => ['answers' => [['question_id' => $a, 'choice' => 'die Milch']]],
+     48▕     'thừa câu' => fn () => fn ($a, $b) => ['answers' => [['question_id' => $a, 'choice' => 'die Milch'], ['question_id' => $b, 'choice' => 'bar'], ['question_id' => 999999, 'choice' => 'x']]],
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\BaiDocTraLoiTest[22m [90m>[39m it nộp sai dạng đều 4… [41;1m TypeError [49;22m  
+[39;1m  Illuminate\Foundation\Testing\TestCase::postJson(): Argument #2 ($data) must be of type array, Closure given, called in /home/runner/work/lernbuch/lernbuch/tests/Feature/BaiDocTraLoiTest.php on line 44[39;22m
+
+  at [32mtests/Feature/BaiDocTraLoiTest.php[39m:[32m44[39m
+     40▕     $this->getJson('/api/v1/doc')->assertJsonPath('data.0.quiz', ['correct' => 1, 'total' => 2])->assertJsonPath('data.0.read', true);
+     41▕ });
+     42▕ 
+     43▕ it('nộp sai dạng đều 422 ở answers và không ghi gì', function (Closure $than) {
+  ➜  44▕     $this->postJson("/api/v1/doc/{$this->bai}/tra-loi", $than($this->q1, $this->q2))->assertUnprocessable()->assertJsonValidationErrors(['answers']);
+     45▕     expect(DB::table('reading_progress')->count())->toBe(0);
+     46▕ })->with([
+     47▕     'thiếu câu' => fn () => fn ($a, $b) => ['answers' => [['question_id' => $a, 'choice' => 'die Milch']]],
+     48▕     'thừa câu' => fn () => fn ($a, $b) => ['answers' => [['question_id' => $a, 'choice' => 'die Milch'], ['question_id' => $b, 'choice' => 'bar'], ['question_id' => 999999, 'choice' => 'x']]],
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\BaiDocTraLoiTest[22m [90m>[39m it nộp sai dạng đều 4… [41;1m TypeError [49;22m  
+[39;1m  Illuminate\Foundation\Testing\TestCase::postJson(): Argument #2 ($data) must be of type array, Closure given, called in /home/runner/work/lernbuch/lernbuch/tests/Feature/BaiDocTraLoiTest.php on line 44[39;22m
+
+  at [32mtests/Feature/BaiDocTraLoiTest.php[39m:[32m44[39m
+     40▕     $this->getJson('/api/v1/doc')->assertJsonPath('data.0.quiz', ['correct' => 1, 'total' => 2])->assertJsonPath('data.0.read', true);
+     41▕ });
+     42▕ 
+     43▕ it('nộp sai dạng đều 422 ở answers và không ghi gì', function (Closure $than) {
+  ➜  44▕     $this->postJson("/api/v1/doc/{$this->bai}/tra-loi", $than($this->q1, $this->q2))->assertUnprocessable()->assertJsonValidationErrors(['answers']);
+     45▕     expect(DB::table('reading_progress')->count())->toBe(0);
+     46▕ })->with([
+     47▕     'thiếu câu' => fn () => fn ($a, $b) => ['answers' => [['question_id' => $a, 'choice' => 'die Milch']]],
+     48▕     'thừa câu' => fn () => fn ($a, $b) => ['answers' => [['question_id' => $a, 'choice' => 'die Milch'], ['question_id' => $b, 'choice' => 'bar'], ['question_id' => 999999, 'choice' => 'x']]],
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\BaiDocTraLoiTest[22m [90m>[39m it nộp sai dạng đều 4… [41;1m TypeError [49;22m  
+[39;1m  Illuminate\Foundation\Testing\TestCase::postJson(): Argument #2 ($data) must be of type array, Closure given, called in /home/runner/work/lernbuch/lernbuch/tests/Feature/BaiDocTraLoiTest.php on line 44[39;22m
+
+  at [32mtests/Feature/BaiDocTraLoiTest.php[39m:[32m44[39m
+     40▕     $this->getJson('/api/v1/doc')->assertJsonPath('data.0.quiz', ['correct' => 1, 'total' => 2])->assertJsonPath('data.0.read', true);
+     41▕ });
+     42▕ 
+     43▕ it('nộp sai dạng đều 422 ở answers và không ghi gì', function (Closure $than) {
+  ➜  44▕     $this->postJson("/api/v1/doc/{$this->bai}/tra-loi", $than($this->q1, $this->q2))->assertUnprocessable()->assertJsonValidationErrors(['answers']);
+     45▕     expect(DB::table('reading_progress')->count())->toBe(0);
+     46▕ })->with([
+     47▕     'thiếu câu' => fn () => fn ($a, $b) => ['answers' => [['question_id' => $a, 'choice' => 'die Milch']]],
+     48▕     'thừa câu' => fn () => fn ($a, $b) => ['answers' => [['question_id' => $a, 'choice' => 'die Milch'], ['question_id' => $b, 'choice' => 'bar'], ['question_id' => 999999, 'choice' => 'x']]],
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\BaiDocTraLoiTest[22m [90m>[39m it nộp sai dạng đều 4… [41;1m TypeError [49;22m  
+[39;1m  Illuminate\Foundation\Testing\TestCase::postJson(): Argument #2 ($data) must be of type array, Closure given, called in /home/runner/work/lernbuch/lernbuch/tests/Feature/BaiDocTraLoiTest.php on line 44[39;22m
+
+  at [32mtests/Feature/BaiDocTraLoiTest.php[39m:[32m44[39m
+     40▕     $this->getJson('/api/v1/doc')->assertJsonPath('data.0.quiz', ['correct' => 1, 'total' => 2])->assertJsonPath('data.0.read', true);
+     41▕ });
+     42▕ 
+     43▕ it('nộp sai dạng đều 422 ở answers và không ghi gì', function (Closure $than) {
+  ➜  44▕     $this->postJson("/api/v1/doc/{$this->bai}/tra-loi", $than($this->q1, $this->q2))->assertUnprocessable()->assertJsonValidationErrors(['answers']);
+     45▕     expect(DB::table('reading_progress')->count())->toBe(0);
+     46▕ })->with([
+     47▕     'thiếu câu' => fn () => fn ($a, $b) => ['answers' => [['question_id' => $a, 'choice' => 'die Milch']]],
+     48▕     'thừa câu' => fn () => fn ($a, $b) => ['answers' => [['question_id' => $a, 'choice' => 'die Milch'], ['question_id' => $b, 'choice' => 'bar'], ['question_id' => 999999, 'choice' => 'x']]],
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\SoanCauHoiTest[22m [90m>[39m it nút ở trang sửa chạy được; lời…    
+[39;1m  Expected: [39;22m[31m<div wire:key="lw-4087399745-0" wire:snapshot="" wire:effects="" wire:id="aKQ6MV1ccpZAy7R3wEiw" wire:name="App\Filament\Resources\BaiDocs\Pages\EditBaiDoc"\n[39m[39;1m
+  [39;22m[31m    class="fi-page fi-resource-edit-record-page fi-resource-bai-doc fi-resource-record-50"\n[39m[39;1m
+  [39;22m[31m>\n[39m[39;1m
+  [39;22m[90m... (958 more lines)[39m[39;1m
+
+  To contain: [39;22m[32mbậc miễn phí của Gemini[39m
+
+  at [32mvendor/livewire/livewire/src/Features/SupportTesting/MakesAssertions.php[39m:[32m47[39m
+     43▕      */
+     44▕     function assertSee($values, $escape = true, $stripInitialData = true)
+     45▕     {
+     46▕         foreach (Arr::wrap($values) as $value) {
+  ➜  47▕             PHPUnit::assertStringContainsString(
+     48▕                 $escape ? e($value): $value,
+     49▕                 $this->html($stripInitialData)
+     50▕             );
+     51▕         }
+
+      [2m+1 vendor frames [22m
+  [33m2   [39m[39;1mtests/Feature/SoanCauHoiTest.php[39;22m:[39;1m100[39;22m
+
+
+  [90mTests:[39m    [31;1m13 failed[39;22m[90m,[39m[39m [39m[33;1m1 risky[39;22m[90m,[39m[39m [39m[32;1m1515 passed[39;22m[90m (13718 assertions)[39m
+  [90mDuration:[39m [39m158.41s[39m
+
+✘ Pest (database lernbuch_test)
+::endgroup::
+::group::Hiệu năng với dữ liệu cỡ thật (tạo phiên p95 < 150 ms, API khác < 200 ms)
+
+Hiệu năng AI (100000 dòng nhật ký):
+  AI chặng 1–5                   p50   27.7 ms   p95   32.0 ms   max   45.8 ms
+  AI trả từ cache (POST ai/giai-thich-tu) p50    7.7 ms   p95    8.0 ms   max    8.3 ms
+
+Dung lượng AI (10000 lượt, 3000 mục cache): ai_requests 4.2 MB, ai_cache 14.2 MB, tổng 18.4 MB
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\HieuNangAiTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit nhật ký AI 100.000 dòng: chặng 1 đến 5 p95 dưới 50 ms, trả từ ca[39m[90m…[39m [90m6.56s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit 10.000 lượt AI và 3.000 mục cache: database tăng dưới 30 MB[39m[90m      [39m [90m0.96s[39m  
+
+Hiệu năng (11882 thẻ, 620 chủ đề nhỏ, 5000 dòng tiến độ):
+  POST hoc/phien                 p50   13.3 ms   p95   13.9 ms   max   14.0 ms
+  POST hoc/phien (Quiz)          p50   64.7 ms   p95   66.3 ms   max   68.4 ms
+  GET hoc/con-lai                p50    5.6 ms   p95    5.8 ms   max    6.0 ms
+  GET hom-nay                    p50   43.2 ms   p95   44.9 ms   max   46.3 ms
+  GET chu-de/{slug}              p50    9.3 ms   p95   10.1 ms   max   10.7 ms
+  GET chu-de (cây)               p50   48.6 ms   p95   49.8 ms   max   50.5 ms
+  GET tra-tu                     p50   50.6 ms   p95   63.5 ms   max   65.8 ms
+  POST hoc/luot-cham (20 lượt)   p50   18.6 ms   p95   19.9 ms   max   20.4 ms
+  GET ngu-phap                   p50    9.6 ms   p95   10.2 ms   max   10.2 ms
+  GET ngu-phap/{slug}            p50    3.8 ms   p95    3.9 ms   max    4.0 ms
+  GET bai-tap                    p50   22.8 ms   p95   23.1 ms   max   23.3 ms
+  GET bai-tap/phien (Luyện nhanh) p50   10.2 ms   p95   10.9 ms   max   11.0 ms
+  GET bai-tap/phien (Ôn câu sai) p50   17.7 ms   p95   18.0 ms   max   18.2 ms
+  POST bai-tap/ket-qua (15 câu)  p50    9.4 ms   p95    9.9 ms   max   11.1 ms
+  GET dong-tu                    p50   10.8 ms   p95   11.5 ms   max   12.0 ms
+  GET dong-tu?q=                 p50    8.4 ms   p95   10.1 ms   max   10.7 ms
+  GET dong-tu/luyen              p50    4.7 ms   p95    5.1 ms   max    5.3 ms
+  GET bai-tap/dien-cau           p50   28.3 ms   p95   29.1 ms   max   29.2 ms
+  GET /vi/wort/{khoa}            p50    4.7 ms   p95    4.8 ms   max    4.8 ms
+  GET /vi/grammatik/{slug}       p50    5.7 ms   p95    6.0 ms   max    6.1 ms
+  GET /vi/grammatik              p50   11.4 ms   p95   11.8 ms   max   11.9 ms
+  GET /sitemap-wort-vi-1.xml (2.000) p50   16.2 ms   p95   16.9 ms   max   17.0 ms
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\HieuNangHocTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit dữ liệu cỡ thật: tạo phiên p95 dưới 150 ms, các API học và nội[39m[90m… [39m [90m12.03s[39m  
+
+  [90mTests:[39m    [32;1m3 passed[39;22m[90m (1097 assertions)[39m
+  [90mDuration:[39m [39m19.81s[39m
+
+✔ Hiệu năng với dữ liệu cỡ thật (tạo phiên p95 < 150 ms, API khác < 200 ms)
+::endgroup::
+
+KẾT QUẢ: 20/21 bước đạt
+✘ lỗi: Pest (database lernbuch_test)
