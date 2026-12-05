@@ -261,25 +261,25 @@ Helper Pest trong `tests/Pest.php`: `taoDeViet(array $doi = []): int` (đề đ�
 
 ### Đợt 1: máy chủ
 
-- [ ] 1.1: hai migration, `schema.sql`, `seed.sql`, hai số đếm.
-- [ ] 1.2: `WritingTask`, `DeViet` (đọc và viết tiêu chí, các ý, thư viện).
-- [ ] 1.3: loại AI `write` ở năm chỗ, AI giả. 1.4: `ChamBaiViet`.
-- [ ] 1.5: `BaiVietController`, 4 route, ba mã lỗi hai tiếng, hai bảng route của test.
-- [ ] 1.6: `DeVietResource`, trang danh sách, tạo, sửa.
-- [ ] 1.8: trang Quyền riêng tư. Helper và test Pest ở mục 3 (dòng 1 đến 7). `php -l`, đẩy, đọc CI.
+- [x] 1.1: hai migration, `schema.sql`, `seed.sql`, hai số đếm.
+- [x] 1.2: `WritingTask`, `DeViet` (đọc và viết tiêu chí, các ý, thư viện).
+- [x] 1.3: loại AI `write` ở năm chỗ, AI giả. 1.4: `ChamBaiViet`.
+- [x] 1.5: `BaiVietController`, 4 route, ba mã lỗi hai tiếng, hai bảng route của test.
+- [x] 1.6: `DeVietResource`, trang danh sách, tạo, sửa.
+- [x] 1.8: trang Quyền riêng tư. Helper và test Pest ở mục 3 (dòng 1 đến 7). `php -l`, đẩy, đọc CI.
 
 ### Đợt 2: app
 
-- [ ] 1.7: `lib/viet.ts`, `lib/soSanh.ts`, hai màn, route, ô ở `BaiTap.tsx`, `Shell`, `donMay`, `KHONG_THU_LAI`; chữ ở 1.9.
-- [ ] Test Vitest ở mục 3 (dòng 8 đến 10); sửa test cũ so nguyên danh sách ô của Bài tập khi có AI (nếu có). `eslint`, `tsc`, `vitest`, đẩy, đọc CI.
+- [x] 1.7: `lib/viet.ts`, `lib/soSanh.ts`, hai màn, route, ô ở `BaiTap.tsx`, `Shell`, `donMay`, `KHONG_THU_LAI`; chữ ở 1.9.
+- [x] Test Vitest ở mục 3 (dòng 8 đến 10); sửa test cũ so nguyên danh sách ô của Bài tập khi có AI (nếu có). `eslint`, `tsc`, `vitest`, đẩy, đọc CI.
 
 ### Đợt 3: kiểm
 
-- [ ] Seeder: tài khoản 30, `deVietMau()` (1.10).
-- [ ] `tests/e2e/g5-tuan6.spec.ts` (mục 3 dòng 11); thêm `/app/viet` vào danh sách trang ở `tests/e2e/bao-mat.spec.ts`.
-- [ ] `dien-tap` trên nhánh (để trống ô `lenh`): migration chạy xong; `writing_tasks` 0 dòng; `writing_submissions` và các bảng người học khác không đổi số dòng.
-- [ ] Lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính trên hai màn mới, hai cỡ màn hình (cảnh báo font của bản DOM đã lưu là nền, bỏ qua); `nightly`.
-- [ ] `huong-dan-lam-viec.md` (bảng "Có thêm từ tuần 6 của G5"; bẫy mới nếu gặp), `lo-trinh-g5.md`, `viec-cua-nguoi-dung.md` (việc mới: đưa 2 đề viết mỗi cấp A1 đến B1; thử nộp bằng tài khoản trong danh sách thử AI), dòng "Việc đang làm" của `CLAUDE.md`, ghi chú mục 5.
+- [x] Seeder: tài khoản 30, `deVietMau()` (1.10).
+- [x] `tests/e2e/g5-tuan6.spec.ts` (mục 3 dòng 11); thêm `/app/viet` vào danh sách trang ở `tests/e2e/bao-mat.spec.ts`.
+- [x] `dien-tap` trên nhánh (để trống ô `lenh`): migration chạy xong; `writing_tasks` 0 dòng; `writing_submissions` và các bảng người học khác không đổi số dòng.
+- [x] Lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính trên hai màn mới, hai cỡ màn hình (cảnh báo font của bản DOM đã lưu là nền, bỏ qua); `nightly`.
+- [x] `huong-dan-lam-viec.md` (bảng "Có thêm từ tuần 6 của G5"; bẫy mới nếu gặp), `lo-trinh-g5.md`, `viec-cua-nguoi-dung.md` (việc mới: đưa 2 đề viết mỗi cấp A1 đến B1; thử nộp bằng tài khoản trong danh sách thử AI), dòng "Việc đang làm" của `CLAUDE.md`, ghi chú mục 5.
 
 ## 3. Tự kiểm tuần 6 và file test
 
@@ -312,3 +312,6 @@ Helper Pest trong `tests/Pest.php`: `taoDeViet(array $doi = []): int` (đề đ�
 - Fable, lúc soạn: một lượt chấm trừ cả `ai_daily` (đi qua `HoiAi`) lẫn `writing_daily` (đếm bài đã lưu). Lượt AI hỏng không trừ `writing_daily`.
 - Fable, lúc soạn: lời nhắc `write` chưa chạy với Gemini thật (CI dùng AI giả; `ai-thu` không có câu cho loại này). Thời gian chờ chung là `config('ai.cho_toi_da', 20)` giây; nếu người dùng báo bài dài hay hết giờ thì nâng riêng cho loại này ở việc sau, không tự sửa tuần này.
 - Fable, lúc soạn: bẫy của tuần 5 đã ghi ở `huong-dan-lam-viec.md` mục 5 (luật closure không chạy khi ô trống; `assertActionExists` thay `assertSee`; dataset closure của Pest; không `withCount` qua quan hệ ở bảng Filament).
+- Opus, 05/12: hai ô nhiều dòng đổi chữ, mảng ở `mutateFormDataBeforeFill`, `BeforeCreate`, `BeforeSave` của hai trang (gọi `DeVietResource::chuThanhMang`, `mangThanhChu`), không dùng `formatStateUsing`.
+- Opus, 05/12: `BaiDoc::cap` đổi thành `public`. Thêm `viet_chua_sua` vào `KHONG_THU_LAI` cùng `viet_het_luot`. `BoNoiGia::mau` cho `write` khi không đọc được tiêu chí nào thì trả một tiêu chí `task` (để `AiKhuonTest` qua). `khongKhop` của danh sách đề không bao giờ hiện (chỉ lọc theo cấp có sẵn), giữ chữ cho tuần sau.
+- Opus, 05/12: phần "Chữ đã đổi" mảnh thêm là `<ins>` gạch chân đậm trên nền `bg-sunken`, mảnh bỏ là `<del>` gạch ngang chữ nhạt; chữ ẩn theo tiếng giao diện.

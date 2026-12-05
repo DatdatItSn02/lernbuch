@@ -30,8 +30,9 @@ Viết 30/11/2026, cập nhật 04/12 (G3 tuần 9 đã lên web; việc "cổng
 | 21 | Đi một vòng trên điện thoại của bạn | cổng beta | chắc rằng người mới dùng được | ngay sau khi bật đăng nhập |
 | 23 | Đưa 3 đến 5 bài YouTube có lời thoại kèm mốc (từ 5 câu) vào quản trị → Bài nghe | G5 việc lẻ 0 | đo Gemini chép lời thoại để soạn tuần 4 | **không cần nữa** (05/12): phép đo dùng bốn video mẫu, đối chiếu với phụ đề có sẵn |
 | 25 | Khoá Supadata cho nút "Tải subtitle" (mục 25 bên dưới) | G5 tuần 4 | nút Tải subtitle hiện ra; Claude đo được Gemini chép lời thoại | xong 05/12 |
-| 26 | Xem `docs/do-loi-thoai.md` rồi quyết bật "Cho người học nhờ AI chép lời thoại" ở Cài đặt AI | G5 tuần 4 | người học nhờ AI chép video không có phụ đề | sau khi Claude đo (cần việc 25) |
+| 26 | **Đã đo 05/12, Claude đề nghị bật.** Xem `docs/do-loi-thoai.md` rồi quyết bật "Cho người học nhờ AI chép lời thoại" ở Cài đặt AI | G5 tuần 4 | người học nhờ AI chép video không có phụ đề | sau khi Claude đo (cần việc 25) |
 | 27 | Đưa 2 bài đọc mỗi cấp A1 đến B1 vào quản trị → Bài đọc, thử "AI soạn câu hỏi nháp" rồi duyệt câu (mục 27 bên dưới) | G5 tuần 5 | người học có bài đọc thật | sau deploy tuần 5 |
+| 28 | Đưa 2 đề viết mỗi cấp A1 đến B1 vào quản trị → Đề viết; nộp thử một bài bằng tài khoản trong danh sách thử AI (mục 28 bên dưới) | G5 tuần 6 | người học có đề viết thật; biết AI thật chấm có hợp lý không | sau deploy tuần 6 |
 | 24 | Chuyển Gemini sang bậc trả tiền (`huong-dan-ai.md` mục 6) và xem lại trần tháng (mặc định 30 USD) | G5 việc lẻ 0 | Google không dùng nội dung để cải thiện sản phẩm; nên làm trước khi mở AI cho mọi người beta | khi sẵn sàng |
 
 **Vì sao trang quản trị của bạn chỉ có "Bảng điều khiển" (lỗi của Claude, phát hiện 02/12):** tài khoản quản trị của bạn được tạo bằng lệnh của bản đầu tiên, lúc đó lệnh chưa gán vai trò. Từ G1, mọi mục trong trang quản trị hiện theo vai trò, nên tài khoản vào được nhưng không thấy mục nào. Bản sửa đã lên web thật ngày 02/12 và đã gán vai trò "Quản trị cao nhất" cho tài khoản đó: tải lại `/admin` là thấy đủ các mục (Cài đặt AI, Trợ giúp, Nhập nội dung, Kiểm tra chất lượng).
@@ -190,6 +191,12 @@ Sau phép đo, đọc `docs/do-loi-thoai.md` (Claude ghi kèm đề nghị bật
 1. `/admin` → Nội dung → Bài đọc → Tạo. Mỗi cấp A1, A2, B1 hai bài (truyện, hoặc tin bạn tự viết lại kèm link bài gốc `https://`). Chỉ đưa bài bạn có quyền dùng; nguồn phải được phép dùng và ghi giấy phép (Nội dung → Nguồn), không thì không xuất bản được.
 2. Mở bài vừa tạo → nút "AI soạn câu hỏi nháp" (tối đa 6 câu một lần, cần AI đã bật). Câu AI là nháp, người học chưa thấy.
 3. Ở bảng "Câu hỏi" phía dưới: sửa câu nào chưa ổn, đổi trạng thái sang "Đã xuất bản" để duyệt. Có thể tự thêm câu (tối đa 20 câu một bài).
+
+## 28. Đưa đề viết và thử AI chấm (G5 tuần 6)
+
+1. `/admin` → Nội dung → Đề viết → Tạo. Mỗi cấp A1, A2, B1 hai đề. Ô "Bảng tiêu chí" có sẵn 4 tiêu chí (mỗi dòng: mã | tên | điểm tối đa | mô tả), sửa nếu muốn. Đề xuất bản phải có nguồn được phép dùng.
+2. Đăng nhập app bằng tài khoản trong danh sách thử AI → Bài tập → Bài viết → mở đề, viết một bài, nộp. Xem điểm và nhận xét có hợp lý không; sửa bài rồi nộp lại để thấy bảng so sánh.
+3. AI chấm chưa đúng ý: `/admin` → Prompt → "Chấm bài viết" → sửa thành bản mới, chạy thử, rồi "Dùng bản này".
 
 ## Nhắc thêm
 

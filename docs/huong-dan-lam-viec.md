@@ -340,6 +340,14 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Quản trị | `BaiDocResource` (slug `bai-doc`), `CauHoiRelationManager`, nút "AI soạn câu hỏi nháp" (`SoanCauHoi`, loại AI `read_q`) | Câu AI là nháp tới khi duyệt; tối đa 20 câu một bài |
 | App | `lib/doc.ts`, `screens/doc/DanhSachDoc.tsx`, `screens/doc/BaiDoc.tsx`; nút sao trong `BangTraChu` (`CauBamDuoc.tsx`) | Test: `BaiDocApiTest`, `BaiDocTraLoiTest`, `BaiDocQuanTriTest`, `SoanCauHoiTest`, `tests/e2e/g5-tuan5.spec.ts` (tài khoản 29; bài mẫu ở `NoiDungThuSeeder::baiDocMau`) |
 
+**Có thêm từ tuần 6 của G5** (Viết)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Đề viết | Bảng `writing_tasks`, model `WritingTask`, `App\Support\Viet\DeViet` (`docTieuChi`, `vietTieuChi`, `docY`, `thuVien`, `chiTiet`) | Tiêu chí và các ý nhập bằng chữ mỗi dòng một mục ở quản trị; đổi qua lại ở `DeVietResource::chuThanhMang`, `mangThanhChu` |
+| AI chấm | `ChamBaiViet` (`nop`, `luot`, `baiNop`), loại AI `write`, quyền lợi `writing_daily` | Bài nộp là `writing_submissions` `kind` `exam_writing`; `result` lưu ảnh chụp tiêu chí; giữ 10 lần mỗi đề; không vào `ai_cache` |
+| API, app | `BaiVietController` (4 route `viet…`), `lib/viet.ts`, `lib/soSanh.ts`, `screens/viet/` (`BaiViet` nạp `lazy`) | Nháp ở `localStorage` khoá `viet-nhap:<id>`, `donMay` xoá. Test: `DeVietTest`, `DeVietQuanTriTest`, `BaiVietApiTest`, `BaiVietNopTest`, `tests/e2e/g5-tuan6.spec.ts` (tài khoản 30) |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**
@@ -348,6 +356,9 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - Filament: luật `rules([closure])` không chạy khi ô trống; điều kiện "bắt buộc khi xuất bản" phải dùng `required(fn (Get $get) => ...)`. Mô tả hộp xác nhận kiểm bằng `assertActionExists('ten', fn (Action $a) => str_contains((string) $a->getModalDescription(), ...))`, đừng `assertSee` (hộp chưa vẽ).
 - Pest: dataset là closure mà tham số test gõ kiểu `Closure` thì Pest truyền nguyên closure, không gọi trước; đừng bọc thêm `fn () =>`.
 - Bảng quản trị đếm qua quan hệ (`withCount('cauHoi as ...')`) vỡ ở trang danh sách Filament ("cauHoi() on null"); đếm bằng `DB::table` trong `state()`.
+- Thêm quyền lợi hay dòng `ai_prompts`: sửa cả số đếm ở `.github/scripts/php-checks.sh`, `tools/schema/test_schema.py` (số dòng seed và hai ca "gói mở đủ", "trọn đời"), `AiPromptBan2Test`; thêm loại AI thì sửa danh sách ở `AiChenLenhTest`, `AiThuLenhTest`, và `BoNoiGia::mau` phải ra đúng khuôn cả khi tham số là chữ bất kỳ (`AiKhuonTest`).
+- Test gọi một route có `throttle:10,1` hơn 10 lần: `$this->travel(61)->seconds()` giữa các lần.
+- `LoiBoNoi::TAM_THOI` được `HoiAi` thử lại một lần, nên trong kịch bản AI giả lần sau là mẫu đúng khuôn; muốn thấy lỗi thì dùng `CAU_HINH`.
 - Pint chạy preset `laravel` trên CI. Chép cách trình bày của file bên cạnh: `! $x` có dấu cách, nối chuỗi không dấu cách (`'a'.$b`), `fn ()` có dấu cách, dấu phẩy cuối ở mảng nhiều dòng, `use` xếp theo bảng chữ cái, không để `use` thừa.
 - Larastan mức 5: giá trị lấy từ `DB::table(...)` là `mixed`, phải ép kiểu (`(int)`, `(string)`) hoặc ghi `/** @var ... */` như code đang có.
 - `settings.value` là cột JSON: ghi bằng `json_encode`, đọc bằng `json_decode((string) ..., true)`.
