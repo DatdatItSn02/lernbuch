@@ -1,7 +1,9 @@
 workflow: do-loi-thoai  job: do-loi-thoai  status: success
-commit: ec0394879840c676f98f1d410e9c92854e5e888c  ref: main  run: 47406554289
+commit: edb78ac6f0a3b64e991282941e67e4ea52a94ab5  ref: main  run: 47485500321
 
 
 ----- cuối log -----
-== app:do-loi-thoai (liet-ke), bản 20261204190539-ec03948
-Chưa có bài YouTube nào của thư viện có lời thoại kèm mốc.
+== app:do-loi-thoai (liet-ke), bản 20261205042448-edb78ac
+Nguồn phụ đề: có
+bài 1 · video 4EtXW3nnfPI · 220 câu
+Chỉ liệt kê: chưa gọi AI. Thêm --chay để đo.
