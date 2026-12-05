@@ -372,7 +372,7 @@ function KetQua({ luot }: { luot: LuotNoi }) {
     const canLuyen = tuCanLuyen(luot.words);
 
     return (
-        <div className="mt-2 space-y-5">
+        <div className="mt-2 space-y-8">
             <p className="text-label font-semibold text-ink-2">{t('baiNoi.nhanAi')}</p>
             <p className="text-title font-bold tabular-nums">{t('baiNoi.tong', { x: so(s.overall) })}</p>
             <div>
@@ -445,7 +445,7 @@ function KetQua({ luot }: { luot: LuotNoi }) {
             </div>
             <div>
                 <h3 className="font-bold">{t('baiNoi.baCach')}</h3>
-                <div className="mt-2 space-y-4">
+                <div className="mt-1 space-y-4">
                     {CAC_CACH.map(([k, ten]) => (
                         <div key={k} className="rounded-md border border-line p-4">
                             <h4 className="font-semibold">{t(ten)}</h4>
