@@ -1,0 +1,36 @@
+workflow: do-loi-thoai  job: do-loi-thoai  status: success
+commit: edb78ac6f0a3b64e991282941e67e4ea52a94ab5  ref: main  run: 47485582230
+
+
+----- cuối log -----
+== app:do-loi-thoai (do), bản 20261205042448-edb78ac
+video 4EtXW3nnfPI (bài 1) · model gemini-3.1-flash-lite · fps mặc định
+  trạng thái: ok · chờ 30,1 giây
+  token vào 113.955 (âm thanh 0) · token ra 10.796 · chi phí quy đổi 0,0447 USD
+  câu 298 · mốc cuối 20:45 · mốc lùi 0 · câu dài nhất 149 ký tự
+  đối chiếu với 220 câu của bài (mốc cuối 20:43.8): từ sai 0,8% · lệch mốc trung vị 0,8 giây, 90% dưới 1,8 giây
+video -qAuGimugds · phụ đề de (subtitle): 23 mảnh → 21 câu · 21 câu kết bằng dấu câu · câu dài nhất 36 ký tự
+video -qAuGimugds · model gemini-3.1-flash-lite · fps mặc định
+  trạng thái: ok · chờ 5,4 giây
+  token vào 10.031 (âm thanh 0) · token ra 768 · chi phí quy đổi 0,0037 USD
+  câu 26 · mốc cuối 1:24 · mốc lùi 0 · câu dài nhất 37 ký tự
+  đối chiếu với 21 câu của phụ đề (mốc cuối 1:24.5): từ sai 13,2% · lệch mốc trung vị 0,3 giây, 90% dưới 0,8 giây
+video ZqCevnsyMAQ · phụ đề de (subtitle): 209 mảnh → 84 câu · 0 câu kết bằng dấu câu · câu dài nhất 100 ký tự
+video ZqCevnsyMAQ · model gemini-3.1-flash-lite · fps mặc định
+  trạng thái: ok · chờ 17,4 giây
+  token vào 73.001 (âm thanh 0) · token ra 5.669 · chi phí quy đổi 0,0268 USD
+  câu 172 · mốc cuối 12:57 · mốc lùi 0 · câu dài nhất 140 ký tự
+  đối chiếu với 84 câu của phụ đề (mốc cuối 13:00.4): từ sai 12,7% · lệch mốc trung vị 0,9 giây, 90% dưới 2,8 giây
+video r8HiWsBe5ko · phụ đề de (subtitle): 234 mảnh → 90 câu · 0 câu kết bằng dấu câu · câu dài nhất 90 ký tự
+video r8HiWsBe5ko · model gemini-3.1-flash-lite · fps mặc định
+  trạng thái: ok · chờ 23,9 giây
+  token vào 79.462 (âm thanh 0) · token ra 9.467 · chi phí quy đổi 0,0341 USD
+  câu 332 · mốc cuối 14:25 · mốc lùi 0 · câu dài nhất 58 ký tự
+  đối chiếu với 90 câu của phụ đề (mốc cuối 14:25.7): từ sai 12,6% · lệch mốc trung vị 0,4 giây, 90% dưới 1,3 giây
+video D-QK9g4Tz40 · phụ đề de (subtitle): 134 mảnh → 68 câu · 0 câu kết bằng dấu câu · câu dài nhất 98 ký tự
+video D-QK9g4Tz40 · model gemini-3.1-flash-lite · fps mặc định
+  trạng thái: ok · chờ 10,4 giây
+  token vào 39.420 (âm thanh 0) · token ra 3.162 · chi phí quy đổi 0,0146 USD
+  câu 88 · mốc cuối 7:01 · mốc lùi 0 · câu dài nhất 135 ký tự
+  đối chiếu với 68 câu của phụ đề (mốc cuối 6:58.1): từ sai 4,3% · lệch mốc trung vị 0,9 giây, 90% dưới 3,0 giây
+tổng: 5/5 đạt · chi phí 0,1238 USD · chờ trung vị 17,4 giây, lâu nhất 30,1 giây · token vào mỗi giây video 93 · từ sai trung bình 8,7%
