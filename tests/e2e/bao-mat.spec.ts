@@ -11,6 +11,7 @@ const TRANG = [
     '/app/ngu-phap/g-A1-22',
     '/app/bai-tap',
     '/app/de-luyen',
+    '/app/lo-trinh',
     '/app/thanh-tich',
     '/app/hoi-ai',
     '/app/cai-dat',

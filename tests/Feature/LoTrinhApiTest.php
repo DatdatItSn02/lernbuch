@@ -74,6 +74,7 @@ it('mục không hiện được thì biến mất và không lộ tên, items g
     $nghe = taoBaiNghe();
     $ngheRieng = taoBaiNghe(['owner_user_id' => User::factory()->create()->id, 'title' => 'Bài riêng']);
     $deTrong = (int) DB::table('exam_sets')->insertGetId(['lang' => 'de', 'title' => 'Đề không phần', 'status' => 'published', 'created_at' => time()]);
+    DB::table('grammar_lessons')->where('id', $nd->bai['g-A1-22'])->update(['title_de' => 'Genus: der, die, das']);
     $chuDeKhongThe = $nd->chuDe['t-so.v'];
     DB::table('cards')->where('topic_id', $chuDeKhongThe)->update(['status' => 'draft']);
     $id = taoModule([
@@ -86,7 +87,7 @@ it('mục không hiện được thì biến mất và không lộ tên, items g
         ->and(array_column($m['list'], 'kind'))->toBe(['grammar', 'topic', 'listen'])
         ->and(array_column($m['list'], 'id'))->toBe([$nd->bai['g-A1-22'], $nd->chuDe['t-banh.v'], $nghe])
         ->and(json_encode($m))->not->toContain('Bài nháp')->not->toContain('Bài riêng')->not->toContain('Đề không phần');
-    expect($m['list'][0])->toMatchArray(['de' => true, 'to' => '/ngu-phap/g-A1-22'])
+    expect($m['list'][0])->toMatchArray(['title' => 'Genus: der, die, das', 'de' => true, 'to' => '/ngu-phap/g-A1-22'])
         ->and($m['list'][1])->toMatchArray(['de' => false, 'to' => '/chu-de/banh-mi-tu-vung', 'progress' => ['x' => 0, 'n' => soTheChuDe($nd->chuDe['t-banh.v'])]])
         ->and($m['list'][2]['to'])->toBe("/nghe/{$nghe}");
 });

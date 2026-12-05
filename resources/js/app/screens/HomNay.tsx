@@ -313,6 +313,19 @@ function ThemHomNay({ d }: { d: HomNayData }) {
                 {t('homNay.cauSaiCanOn', { n: d.mistakes ?? 0 })}
             </Link>,
         );
+    // G5 tuần 9: lộ trình học
+    if (d.path)
+        dong.push(
+            d.path.next ? (
+                <Link to={`/lo-trinh/${d.path.next.module_id}`} className={link}>
+                    {t('homNay.loTrinhTiep', { p: so(d.path.percent), ten: d.path.next.title })}
+                </Link>
+            ) : (
+                <Link to="/lo-trinh" className={link}>
+                    {t('homNay.loTrinhXong')}
+                </Link>
+            ),
+        );
     // G5 tuần 8: kỹ năng nên luyện trong 7 ngày qua
     if (d.skill_tip) {
         const kyNang = t(`deLuyen.kyNang.${d.skill_tip.skill}`).toLocaleLowerCase(ngonNgu());

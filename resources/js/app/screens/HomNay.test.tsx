@@ -185,4 +185,22 @@ describe('Hôm nay: số liệu thật từ máy chủ', () => {
         await tieuDe();
         expect(screen.queryByText(/Nên luyện/)).toBeNull();
     });
+
+    it('G5 tuần 9: có path thì có dòng lộ trình dẫn tới module tiếp theo; xong hết thì dẫn tới Lộ trình; không có thì không', async () => {
+        mo({ path: { percent: 29, next: { module_id: 7, title: 'Thông tin cá nhân và giới thiệu' } } });
+        await tieuDe();
+        expect(screen.getByRole('link', { name: 'Lộ trình học (29%): tiếp theo là Thông tin cá nhân và giới thiệu.' }).getAttribute('href')).toBe('/lo-trinh/7');
+    });
+
+    it('G5 tuần 9: lộ trình xong hết', async () => {
+        mo({ path: { percent: 100, next: null } });
+        await tieuDe();
+        expect(screen.getByRole('link', { name: 'Lộ trình học: bạn đã xong mọi module đang có.' }).getAttribute('href')).toBe('/lo-trinh');
+    });
+
+    it('G5 tuần 9: không có path thì không có dòng lộ trình', async () => {
+        mo();
+        await tieuDe();
+        expect(screen.queryByText(/Lộ trình học/)).toBeNull();
+    });
 });

@@ -74,6 +74,49 @@ class NoiDungThuSeeder extends Seeder
         self::deNoiMau();
         self::cauHoiNgheMau();
         self::deLuyenMau();
+        self::loTrinhMau();
+    }
+
+    /**
+     * Module lộ trình mẫu (G5 tuần 9, e2e g5-tuan9.spec.ts): hai module đã xuất bản (A1-M01 đủ bảy loại mục, A1-M04 hai mục),
+     * một module nháp và một module không có mục (người học không thấy hai module này). Chạy lại không nhân đôi.
+     */
+    public static function loTrinhMau(): void
+    {
+        $id = fn (string $bang, string $cot, string $gt) => DB::table($bang)->where($cot, $gt)->value('id');
+        $doc = $id('reading_texts', 'title', 'Im Supermarkt');
+        $nghe = DB::table('listening_clips')->whereNull('owner_user_id')->where('title', 'Im Café')->value('id');
+        $muc = [
+            'A1-M01' => [1, 'published', ['general', 'daily', 'exam'], 'Personal information and introductions', 'Thông tin cá nhân và giới thiệu', [
+                ['grammar', $id('grammar_lessons', 'slug', 'g-A1-22')], ['topic', $id('topics', 'slug', 'banh-mi-tu-vung')], ['read', $doc], ['listen', $nghe],
+                ['write', $id('writing_tasks', 'title', 'E-Mail: Einladung zum Geburtstag')], ['speak', $id('speaking_tasks', 'title', 'Sich vorstellen')],
+                ['exam', $id('exam_sets', 'title', 'Übungstest A1')],
+            ]],
+            'A1-M04' => [1, 'published', ['general'], 'Food, shopping and money', 'Ăn uống, mua sắm và tiền', [
+                ['topic', $id('topics', 'slug', 'so-dem-tu-vung')], ['grammar', $id('grammar_lessons', 'slug', 'g-A1-23')],
+            ]],
+            'A1-M02' => [1, 'draft', ['general'], 'Family, relationships and appearance', 'Gia đình, các mối quan hệ và ngoại hình', [
+                ['grammar', $id('grammar_lessons', 'slug', 'g-A1-23')],
+            ]],
+            'A2-M01' => [2, 'published', ['general'], 'Travel and transport', 'Du lịch và phương tiện đi lại', []],
+        ];
+        $bay = time();
+
+        foreach ($muc as $ma => [$cap, $trangThai, $nhanh, $en, $vi, $ds]) {
+            if (DB::table('path_modules')->where('lang', NoiDung::LANG)->where('code', $ma)->exists() || in_array(null, array_column($ds, 1), true)) {
+                continue;
+            }
+
+            $m = (int) DB::table('path_modules')->insertGetId([
+                'lang' => NoiDung::LANG, 'code' => $ma, 'level' => $cap, 'title_en' => $en, 'title_vi' => $vi, 'tracks' => json_encode($nhanh),
+                'status' => $trangThai, 'sort' => (int) substr($ma, -2), 'published_at' => $trangThai === 'published' ? $bay : null,
+                'reviewed_at' => $trangThai === 'published' ? $bay : null, 'created_at' => $bay, 'updated_at' => $bay,
+            ]);
+
+            foreach ($ds as $i => [$loai, $noiDung]) {
+                DB::table('path_items')->insert(['module_id' => $m, 'sort' => $i + 1, 'kind' => $loai, 'content_id' => (int) $noiDung, 'created_at' => $bay, 'updated_at' => $bay]);
+            }
+        }
     }
 
     /** Hai câu nghe hiểu đã xuất bản cho bài "Im Café" (G5 tuần 8); chạy lại không nhân đôi. */

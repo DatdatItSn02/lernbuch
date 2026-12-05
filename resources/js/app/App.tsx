@@ -25,6 +25,8 @@ import { ChepChinhTa } from './screens/nghe/ChepChinhTa';
 import { Nghe } from './screens/nghe/Nghe';
 import { BaiDoc } from './screens/doc/BaiDoc';
 import { DanhSachDe } from './screens/de/DanhSachDe';
+import { LoTrinh } from './screens/loTrinh/LoTrinh';
+import { ModuleLoTrinh } from './screens/loTrinh/ModuleLoTrinh';
 import { DeLuyen } from './screens/de/DeLuyen';
 import { DanhSachDoc } from './screens/doc/DanhSachDoc';
 import { DanhSachViet } from './screens/viet/DanhSachViet';
@@ -94,6 +96,8 @@ export function AppRoutes() {
             <Route element={<ShellLayout />}>
                 <Route index element={<Navigate to="/hom-nay" replace />} />
                 <Route path="hom-nay" element={<HomNay />} />
+                <Route path="lo-trinh" element={<LoTrinh />} />
+                <Route path="lo-trinh/:id" element={<ModuleLoTrinh />} />
                 <Route path="chu-de" element={<ChuDeIndex key="chu-de" />} />
                 <Route path="cap-do" element={<CapDo />} />
                 <Route path="giao-tiep" element={<ChuDeIndex key="giao-tiep" kieu="giao-tiep" />} />

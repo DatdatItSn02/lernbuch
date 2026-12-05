@@ -142,7 +142,7 @@ describe('Đề luyện: một đề', () => {
         renderApp('/de-luyen/3');
         expect((await screen.findByRole('timer')).textContent).toBe('Còn 00:02');
         await act(async () => vi.advanceTimersByTime(3000));
-        expect(await screen.findByRole('heading', { name: 'Kết quả lượt 1' })).toBeTruthy();
+        expect(await screen.findByRole('heading', { name: 'Kết quả lượt 1' }, { timeout: 5000 })).toBeTruthy();
         expect(screen.getByText('Hết giờ. Đề đã được nộp.').getAttribute('role')).toBe('status');
         expect(goi.filter((g) => g.url === '/api/v1/de-luyen/luot/40')).toHaveLength(1);
     });

@@ -1,4 +1,4 @@
-import { BookOpen, CalendarDays, CloudOff, Library, MessageCircleQuestion, MessageSquareText, PencilLine, Search, Settings, Star } from 'lucide-react';
+import { BookOpen, CalendarDays, CloudOff, Library, MessageCircleQuestion, MessageSquareText, PencilLine, Route as IconLoTrinh, Search, Settings, Star } from 'lucide-react';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { ChoGui } from './ChoGui';
@@ -7,12 +7,14 @@ import { useCoMang } from '../lib/mang';
 import { useTaiKhoan } from '../state/taiKhoan';
 import { t, type Khoa } from '../i18n';
 
-type MucDieuHuong = { to: string; khoa: Khoa; icon: typeof CalendarDays; cung?: string[]; dienThoai?: boolean; ai?: boolean };
+type MucDieuHuong = { to: string; khoa: Khoa; icon: typeof CalendarDays; cung?: string[]; dienThoai?: boolean; ai?: boolean; loTrinh?: boolean };
 
 // Chủ đề gồm cả Cấp độ, Giao tiếp và thẻ từ; Ngữ pháp gồm Bảng động từ; Bài tập gồm Số nhiều.
 // Điện thoại: thanh dưới 5 mục; Sổ tay và Cài đặt là hai nút trên thanh trên.
 const NAV: MucDieuHuong[] = [
     { to: '/hom-nay', khoa: 'khung.homNay', icon: CalendarDays },
+    // G5 tuần 9: chỉ hiện khi đã có module lộ trình được xuất bản; điện thoại vào từ dòng ở Hôm nay
+    { to: '/lo-trinh', khoa: 'khung.loTrinh', icon: IconLoTrinh, dienThoai: false, loTrinh: true },
     { to: '/chu-de', khoa: 'khung.chuDe', icon: Library, cung: ['/cap-do', '/giao-tiep', '/tu/'] },
     { to: '/ngu-phap', khoa: 'khung.nguPhap', icon: BookOpen, cung: ['/dong-tu'] },
     { to: '/bai-tap', khoa: 'khung.baiTap', icon: PencilLine, cung: ['/so-nhieu', '/nghe', '/doc', '/viet', '/noi', '/de-luyen'] },
@@ -31,7 +33,9 @@ export function Shell({ children }: { children: ReactNode }) {
     const firstPath = useRef(pathname);
     const coMang = useCoMang();
     // Hỏi AI chỉ hiện khi AI mở cho tài khoản này (còn bước khai ngày sinh, đồng ý, hoặc đã dùng được)
-    const coAi = coTabAi(useTaiKhoan().toi?.ai);
+    const toi = useTaiKhoan().toi;
+    const coAi = coTabAi(toi?.ai);
+    const coLoTrinh = toi?.path === true;
 
     // Chuyển màn hình: lên đầu trang và đặt tiêu điểm vào nội dung mới (lần mở trang đầu thì để nguyên).
     useEffect(() => {
@@ -57,7 +61,7 @@ export function Shell({ children }: { children: ReactNode }) {
                         </span>
                     </span>
                     <nav aria-label={t('khung.dieuHuong')} className="hidden h-full items-stretch gap-1 md:flex">
-                        {NAV.filter((m) => !m.ai || coAi).map((m) => {
+                        {NAV.filter((m) => (!m.ai || coAi) && (!m.loTrinh || coLoTrinh)).map((m) => {
                             const on = dangMo(m, pathname);
                             const Icon = m.icon;
                             return (

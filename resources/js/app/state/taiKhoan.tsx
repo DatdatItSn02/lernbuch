@@ -40,6 +40,8 @@ export type Toi = {
     google?: true;
     /** Chỉ có khi cần đồng ý Điều khoản và Quyền riêng tư phiên bản hiện tại. */
     legal?: { version: string };
+    /** G5 tuần 9: có module lộ trình đã xuất bản. */
+    path?: true;
 };
 
 /** Có hỏi mật khẩu khi xoá tài khoản không. */

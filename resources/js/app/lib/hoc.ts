@@ -84,6 +84,8 @@ export type HomNayData = {
     freezes?: number;
     badges_today?: string[];
     /** G5 tuần 8: kỹ năng nên luyện (7 ngày qua chưa luyện hoặc điểm trung bình dưới 70); chỉ có khi có gợi ý. */
+    /** G5 tuần 9: lộ trình học; chỉ có khi nhánh đang dùng có module. */
+    path?: { percent: number; next: { module_id: number; title: string } | null };
     skill_tip?: { skill: KyNang; reason: 'none' | 'low'; score: number | null; to: string };
 };
 

@@ -23,6 +23,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 use UnitEnum;
 
@@ -105,7 +106,7 @@ class LoTrinhResource extends Resource
                 SelectFilter::make('level')->label('Cấp')->options(LoTrinh::CAP),
                 SelectFilter::make('status')->label('Trạng thái')->options(QuyenNoiDung::TRANG_THAI),
             ])
-            ->defaultSort(fn ($q) => $q->orderBy('level')->orderBy('sort')->orderBy('id'))
+            ->defaultSort(fn (Builder $query): Builder => $query->orderBy('level')->orderBy('sort')->orderBy('id'))
             ->recordActions([EditAction::make()]);
     }
 
