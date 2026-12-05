@@ -15,6 +15,7 @@ const TRANG = [
     '/app/cai-dat',
     '/app/so-tay',
     '/app/nghe',
+    '/app/doc',
 ] as const;
 
 async function ghiViPham(page: Page) {

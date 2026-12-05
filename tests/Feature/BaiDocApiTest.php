@@ -2,6 +2,7 @@
 
 use App\Models\User;
 use App\Support\Doc\BaiDoc;
+use Database\Seeders\NoiDungThuSeeder;
 use Illuminate\Support\Facades\DB;
 
 // G5 tuần 5, mục tự kiểm 1, 2: thư viện bài đọc (chỉ bài đã xuất bản, xếp đúng, tiến độ theo từng người) và không lộ đáp án.
@@ -81,9 +82,9 @@ it('không lộ đáp án: không có answer, evidence, distractors, câu nháp,
 });
 
 it('bài mẫu của máy thử: chạy lại không nhân đôi; truyện có 3 câu đã xuất bản (câu nháp của AI không hiện), tin có link bài gốc', function () {
-    Database\Seeders\NoiDungThuSeeder::baiNgheMau();
-    Database\Seeders\NoiDungThuSeeder::baiDocMau();
-    Database\Seeders\NoiDungThuSeeder::baiDocMau();
+    NoiDungThuSeeder::baiNgheMau();
+    NoiDungThuSeeder::baiDocMau();
+    NoiDungThuSeeder::baiDocMau();
 
     expect(DB::table('reading_texts')->count())->toBe(2)
         ->and(DB::table('reading_questions')->count())->toBe(4);
