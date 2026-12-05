@@ -508,12 +508,13 @@ dat	pest	-	tests/Feature/BaiDocApiTest.php	danh sách: chỉ bài đã xuất b�
 dat	pest	-	tests/Feature/BaiDocApiTest.php	bài nháp, đã ẩn, đã xoá: không có trong danh sách và 404 ở cả ba route có {id}
 dat	pest	-	tests/Feature/BaiDocApiTest.php	chi tiết: đoạn tách đúng, nguồn và link bài gốc, câu hỏi đã xuất bản xếp theo sort
 dat	pest	-	tests/Feature/BaiDocApiTest.php	không lộ đáp án: không có answer, evidence, distractors, câu nháp, câu đã ẩn, đã xoá; options đủ và giữ thứ tự
-hong	pest	-	tests/Feature/BaiDocQuanTriTest.php	tạo, sửa: nội dung chuẩn hoá, đếm từ; xuất bản đặt published_at; nhật ký
-hong	pest	-	tests/Feature/BaiDocQuanTriTest.php	xuất bản thiếu điều kiện báo đúng ô, không lưu with data set "dataset "thiếu nguồn""
+dat	pest	-	tests/Feature/BaiDocApiTest.php	bài mẫu của máy thử: chạy lại không nhân đôi; truyện có 3 câu đã xuất bản (câu nháp của AI không hiện), tin có link bài gốc
+dat	pest	-	tests/Feature/BaiDocQuanTriTest.php	tạo, sửa: nội dung chuẩn hoá, đếm từ; xuất bản đặt published_at; nhật ký
+dat	pest	-	tests/Feature/BaiDocQuanTriTest.php	xuất bản thiếu điều kiện báo đúng ô, không lưu with data set "dataset "thiếu nguồn""
 dat	pest	-	tests/Feature/BaiDocQuanTriTest.php	xuất bản thiếu điều kiện báo đúng ô, không lưu with data set "dataset "nguồn unknown""
 dat	pest	-	tests/Feature/BaiDocQuanTriTest.php	xuất bản thiếu điều kiện báo đúng ô, không lưu with data set "dataset "nguồn forbidden""
 dat	pest	-	tests/Feature/BaiDocQuanTriTest.php	xuất bản thiếu điều kiện báo đúng ô, không lưu with data set "dataset "nguồn không có giấy phép""
-hong	pest	-	tests/Feature/BaiDocQuanTriTest.php	xuất bản thiếu điều kiện báo đúng ô, không lưu with data set "dataset "tin thiếu link""
+dat	pest	-	tests/Feature/BaiDocQuanTriTest.php	xuất bản thiếu điều kiện báo đúng ô, không lưu with data set "dataset "tin thiếu link""
 dat	pest	-	tests/Feature/BaiDocQuanTriTest.php	xuất bản thiếu điều kiện báo đúng ô, không lưu with data set "dataset "tin link http""
 dat	pest	-	tests/Feature/BaiDocQuanTriTest.php	xuất bản thiếu điều kiện báo đúng ô, không lưu with data set "dataset "nội dung 199 ký tự""
 dat	pest	-	tests/Feature/BaiDocQuanTriTest.php	xuất bản đủ điều kiện: tin có link https; nháp thì không cần nguồn
@@ -526,15 +527,15 @@ dat	pest	-	tests/Feature/BaiDocQuanTriTest.php	câu hỏi: lựa chọn sai trù
 dat	pest	-	tests/Feature/BaiDocQuanTriTest.php	câu hỏi: lựa chọn sai trùng nhau, trùng đáp án, 0 cái, 4 cái đều báo lỗi with data set "dataset "bốn cái""
 dat	pest	-	tests/Feature/BaiDocQuanTriTest.php	câu hỏi thứ 21 bị từ chối (câu đã xoá không tính); câu AI chưa duyệt có nhãn
 dat	pest	-	tests/Feature/BaiDocTraLoiTest.php	chấm: đúng hết, sai một câu; lần sau đè lần trước; nộp xong thì đã đọc
-hong	pest	-	tests/Feature/BaiDocTraLoiTest.php	nộp sai dạng đều 422 ở answers và không ghi gì with data set "dataset "thiếu câu""
-hong	pest	-	tests/Feature/BaiDocTraLoiTest.php	nộp sai dạng đều 422 ở answers và không ghi gì with data set "dataset "thừa câu""
-hong	pest	-	tests/Feature/BaiDocTraLoiTest.php	nộp sai dạng đều 422 ở answers và không ghi gì with data set "dataset "lặp câu""
-hong	pest	-	tests/Feature/BaiDocTraLoiTest.php	nộp sai dạng đều 422 ở answers và không ghi gì with data set "dataset "mã câu của bài khác""
-hong	pest	-	tests/Feature/BaiDocTraLoiTest.php	nộp sai dạng đều 422 ở answers và không ghi gì with data set "dataset "choice lạ""
-hong	pest	-	tests/Feature/BaiDocTraLoiTest.php	nộp sai dạng đều 422 ở answers và không ghi gì with data set "dataset "choice không phải chuỗi""
-hong	pest	-	tests/Feature/BaiDocTraLoiTest.php	nộp sai dạng đều 422 ở answers và không ghi gì with data set "dataset "mã câu là chuỗi""
-hong	pest	-	tests/Feature/BaiDocTraLoiTest.php	nộp sai dạng đều 422 ở answers và không ghi gì with data set "dataset "không phải danh sách""
-hong	pest	-	tests/Feature/BaiDocTraLoiTest.php	nộp sai dạng đều 422 ở answers và không ghi gì with data set "dataset "trống""
+dat	pest	-	tests/Feature/BaiDocTraLoiTest.php	nộp sai dạng đều 422 ở answers và không ghi gì with data set "dataset "thiếu câu""
+dat	pest	-	tests/Feature/BaiDocTraLoiTest.php	nộp sai dạng đều 422 ở answers và không ghi gì with data set "dataset "thừa câu""
+dat	pest	-	tests/Feature/BaiDocTraLoiTest.php	nộp sai dạng đều 422 ở answers và không ghi gì with data set "dataset "lặp câu""
+dat	pest	-	tests/Feature/BaiDocTraLoiTest.php	nộp sai dạng đều 422 ở answers và không ghi gì with data set "dataset "mã câu của bài khác""
+dat	pest	-	tests/Feature/BaiDocTraLoiTest.php	nộp sai dạng đều 422 ở answers và không ghi gì with data set "dataset "choice lạ""
+dat	pest	-	tests/Feature/BaiDocTraLoiTest.php	nộp sai dạng đều 422 ở answers và không ghi gì with data set "dataset "choice không phải chuỗi""
+dat	pest	-	tests/Feature/BaiDocTraLoiTest.php	nộp sai dạng đều 422 ở answers và không ghi gì with data set "dataset "mã câu là chuỗi""
+dat	pest	-	tests/Feature/BaiDocTraLoiTest.php	nộp sai dạng đều 422 ở answers và không ghi gì with data set "dataset "không phải danh sách""
+dat	pest	-	tests/Feature/BaiDocTraLoiTest.php	nộp sai dạng đều 422 ở answers và không ghi gì with data set "dataset "trống""
 dat	pest	-	tests/Feature/BaiDocTraLoiTest.php	bài không có câu hỏi (kể cả chỉ có câu nháp) 422
 dat	pest	-	tests/Feature/BaiDocTraLoiTest.php	khách xem thử được chấm, saved false, không ghi; đánh dấu đã đọc của khách không ghi
 dat	pest	-	tests/Feature/BaiDocTraLoiTest.php	bài bị ẩn giữa chừng: lần nộp kế tiếp 404
@@ -1355,7 +1356,7 @@ dat	pest	-	tests/Feature/SoanCauHoiTest.php	thêm câu nháp gốc ai, sort nố
 dat	pest	-	tests/Feature/SoanCauHoiTest.php	chuỗi </text> trong bài bị bỏ; số câu xin không vượt trần 20
 dat	pest	-	tests/Feature/SoanCauHoiTest.php	bài 199 ký tự, bài đủ 20 câu, chạm trần: từ chối, không gọi AI, không ghi
 dat	pest	-	tests/Feature/SoanCauHoiTest.php	bộ nối lỗi, JSON hỏng, không câu nào dùng được: báo lỗi, ai_requests ghi error, không thêm câu
-hong	pest	-	tests/Feature/SoanCauHoiTest.php	nút ở trang sửa chạy được; lời hỏi có câu về bậc miễn phí khi paid_tier tắt; người không có content.edit không vào được
+dat	pest	-	tests/Feature/SoanCauHoiTest.php	nút ở trang sửa chạy được; lời hỏi có câu về bậc miễn phí khi paid_tier tắt; người không có content.edit không vào được
 dat	pest	-	tests/Feature/TachCauTest.php	ra y hệt bản Python trên mọi trường hợp của bộ mẫu
 dat	pest	-	tests/Feature/TachCauTest.php	bất biến: không mất chữ, mốc không lùi, câu không chồng lên câu sau
 dat	pest	-	tests/Feature/TachCauTest.php	câu hết giữa mảnh được tách, câu sau bắt đầu giữa mảnh
