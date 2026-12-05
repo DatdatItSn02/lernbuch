@@ -162,6 +162,7 @@ describe('Viết câu', () => {
             'POST /api/v1/ai/viet-cau': () => ({ json: { data: cham, meta: META, saved: { id: 3 } } }),
         });
         expect((await screen.findByRole('link', { name: /Bài viết/ })).getAttribute('href')).toBe('/viet');
+        expect(screen.getByRole('link', { name: /Bài nói/ }).getAttribute('href')).toBe('/noi');
         fireEvent.click(await screen.findByRole('link', { name: /Viết câu/ }));
         const o = await screen.findByLabelText('Câu của bạn có dùng “zählen”');
         fireEvent.change(o, { target: { value: 'Ich zähle bis zehn.' } });
@@ -178,6 +179,7 @@ describe('Viết câu', () => {
         expect(await screen.findByRole('link', { name: /Luyện nhanh/ })).toBeTruthy();
         expect(screen.queryByRole('link', { name: /Viết câu/ })).toBeNull();
         expect(screen.queryByRole('link', { name: /Bài viết/ })).toBeNull();
+        expect(screen.queryByRole('link', { name: /Bài nói/ })).toBeNull();
     });
 });
 

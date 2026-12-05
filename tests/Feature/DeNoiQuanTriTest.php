@@ -3,8 +3,8 @@
 use App\Filament\Resources\DeNois\Pages\CreateDeNoi;
 use App\Filament\Resources\DeNois\Pages\EditDeNoi;
 use App\Filament\Resources\DeNois\Pages\ListDeNois;
-use App\Models\User;
 use App\Models\SpeakingTask;
+use App\Models\User;
 use Filament\Actions\DeleteAction;
 use Illuminate\Support\Facades\DB;
 use Livewire\Livewire;

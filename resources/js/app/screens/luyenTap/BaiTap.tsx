@@ -1,6 +1,6 @@
 // Bài tập theo Lernbuch (viewExercises, viewPlural): ô luyện nhanh, bài theo cấp (cấp › chương › bài ngữ pháp › bộ),
 // tab Ôn tập (Từ vựng, Ngữ pháp theo chương, chọn cách chấm), trang Số nhiều.
-import { ArrowRight, BookOpenText, Coins, Headphones, MessageSquareText, NotebookPen, PencilLine, RefreshCcw, Shuffle, Table2, Tally5, type LucideIcon } from 'lucide-react';
+import { ArrowRight, BookOpenText, Coins, Headphones, MessageSquareText, Mic, NotebookPen, PencilLine, RefreshCcw, Shuffle, Table2, Tally5, type LucideIcon } from 'lucide-react';
 import { useMemo, useState, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { Choice } from '../../components/Choice';
@@ -305,6 +305,11 @@ export function BaiTap() {
                         {coAi && (
                             <li>
                                 <O to="/viet" Icon={NotebookPen} ten={t('baiTap.baiViet')} moTa={t('baiTap.baiVietMoTa')} />
+                            </li>
+                        )}
+                        {coAi && (
+                            <li>
+                                <O to="/noi" Icon={Mic} ten={t('baiTap.baiNoi')} moTa={t('baiTap.baiNoiMoTa')} />
                             </li>
                         )}
                         {sai > 0 && (

@@ -1,0 +1,74 @@
+// Bài nói theo đề (G5 tuần 7): kiểu dữ liệu và lời gọi API /noi. Ghi âm chỉ gửi đi, không lưu ở đâu.
+import type { LoiSua, MetaAi } from './ai';
+import { api } from './api';
+import type { LoiTu } from './phatAm';
+import { quenDaTai } from './useApi';
+
+export type CheDoNoi = 'azure' | 'browser' | 'off';
+
+export type DeNoiTomTat = { id: number; title: string; level: string | null; max_seconds: number; attempts: number; last: { overall: number } | null };
+
+export type LuotNoiTomTat = { id: number; attempt: number; created_at: number; overall: number };
+
+export type CachTraLoi = { de: string; vi: string };
+
+export type LuotNoi = {
+    id: number;
+    attempt: number;
+    created_at: number;
+    provider: 'azure' | 'browser';
+    transcript: string;
+    scores: { overall: number; pron: number | null; fluency: number | null; vocab: number; grammar: number };
+    words: { word: string; score: number | null; error: LoiTu }[];
+    vocab_comment: string;
+    grammar_comment: string;
+    content: string;
+    errors: LoiSua[];
+    corrected: string;
+    versions: { simple: CachTraLoi; neutral: CachTraLoi; advanced: CachTraLoi };
+    tips: string[];
+};
+
+export type LuotNoiNgay = { limit: number; used: number; reset_at: number };
+
+export type DeNoiChiTiet = {
+    id: number;
+    title: string;
+    level: string | null;
+    prompt: string;
+    note: string | null;
+    points: string[];
+    max_seconds: number;
+    submissions: LuotNoiTomTat[];
+    latest: LuotNoi | null;
+    quota: LuotNoiNgay;
+    mode: CheDoNoi;
+};
+
+export type KetQuaNoi = { data: LuotNoi; meta: MetaAi; quota: LuotNoiNgay };
+
+async function sauKhiGhi<T>(p: Promise<T>): Promise<T> {
+    const kq = await p;
+    quenDaTai();
+    return kq;
+}
+
+export const apiNoi = {
+    luot: (deId: number, luotId: number) => api.lay<{ data: LuotNoi }>(`/noi/${deId}/luot/${luotId}`),
+    nop: (deId: number, audio: string) => sauKhiGhi(api.gui<KetQuaNoi>(`/noi/${deId}/nop`, { audio })),
+    nopDuPhong: (deId: number, heard: string) => sauKhiGhi(api.gui<KetQuaNoi>(`/noi/${deId}/nop/du-phong`, { heard })),
+};
+
+/** Từ cần luyện phát âm: điểm dưới 60 hoặc có lỗi; bỏ trùng (không phân biệt hoa thường), tối đa 12. */
+export function tuCanLuyen(tu: LuotNoi['words']): LuotNoi['words'] {
+    const thay = new Set<string>();
+    const ra: LuotNoi['words'] = [];
+    for (const t of tu) {
+        const k = t.word.toLowerCase();
+        if (thay.has(k) || !((t.score !== null && t.score < 60) || t.error !== 'none')) continue;
+        thay.add(k);
+        ra.push(t);
+        if (ra.length === 12) break;
+    }
+    return ra;
+}

@@ -96,7 +96,6 @@ class DeNoiResource extends Resource
             $data['points'] = DeViet::docY((string) $data['points'])[0];
         }
 
-
         return $data;
     }
 
