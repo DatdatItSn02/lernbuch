@@ -1066,6 +1066,42 @@ dat	pest	-	tests/Feature/LienHeTest.php	chữ quá dài, toàn ký hiệu, loạ
 dat	pest	-	tests/Feature/LienHeTest.php	chữ quá dài, toàn ký hiệu, loại lạ, thiếu chủ đề: 422, không ghi gì with data set "dataset "loại lạ""
 dat	pest	-	tests/Feature/LienHeTest.php	chữ quá dài, toàn ký hiệu, loại lạ, thiếu chủ đề: 422, không ghi gì with data set "dataset "thiếu chủ đề""
 dat	pest	-	tests/Feature/LienHeTest.php	khách xem thử: không gửi được, danh sách rỗng
+dat	pest	-	tests/Feature/LoTrinhApiTest.php	chưa có module nào: tracks đủ 5 với 0, levels và skills rỗng; GET toi, hom-nay không có path; banDo chạy đúng một truy vấn
+dat	pest	-	tests/Feature/LoTrinhApiTest.php	module nháp, đã ẩn, đã xoá, module không còn mục nào hiện được: không có trong bản đồ và 404 ở route có {id}
+dat	pest	-	tests/Feature/LoTrinhApiTest.php	xếp theo cấp rồi sort; chỉ cấp có module; đủ khoá; tên theo tiếng giao diện
+hong	pest	-	tests/Feature/LoTrinhApiTest.php	mục không hiện được thì biến mất và không lộ tên, items giảm
+dat	pest	-	tests/Feature/LoTrinhApiTest.php	người không dùng được AI không thấy mục viết, nói và vẫn lên 100%
+dat	pest	-	tests/Feature/LoTrinhApiTest.php	khách xem được, phần trăm 0; không có path ở hom-nay
+dat	pest	-	tests/Feature/LoTrinhApiTest.php	GET toi có path khi có module đã xuất bản; GET hom-nay có percent và next
+dat	pest	-	tests/Feature/LoTrinhNhanhTest.php	chưa chọn nhánh thì theo mục tiêu with data set "dataset "chưa có mục tiêu""
+dat	pest	-	tests/Feature/LoTrinhNhanhTest.php	chưa chọn nhánh thì theo mục tiêu with data set "dataset "du học""
+dat	pest	-	tests/Feature/LoTrinhNhanhTest.php	chưa chọn nhánh thì theo mục tiêu with data set "dataset "học nghề""
+dat	pest	-	tests/Feature/LoTrinhNhanhTest.php	chưa chọn nhánh thì theo mục tiêu with data set "dataset "đi làm""
+dat	pest	-	tests/Feature/LoTrinhNhanhTest.php	chưa chọn nhánh thì theo mục tiêu with data set "dataset "thi""
+dat	pest	-	tests/Feature/LoTrinhNhanhTest.php	chưa chọn nhánh thì theo mục tiêu with data set "dataset "du lịch""
+dat	pest	-	tests/Feature/LoTrinhNhanhTest.php	chưa chọn nhánh thì theo mục tiêu with data set "dataset "khác""
+dat	pest	-	tests/Feature/LoTrinhNhanhTest.php	nhánh theo mục tiêu chưa có module thì ra general
+dat	pest	-	tests/Feature/LoTrinhNhanhTest.php	PUT lưu nhánh: chosen true, bản đồ chỉ còn module của nhánh đó; tracks đếm đúng
+dat	pest	-	tests/Feature/LoTrinhNhanhTest.php	PUT: track lạ hoặc thiếu 422; khách 403 và không ghi
+dat	pest	-	tests/Feature/LoTrinhNhanhTest.php	PUT khi chưa ghi danh thì tạo dòng user_courses; không có khoá học thì 422
+hong	pest	-	tests/Feature/LoTrinhQuanTriTest.php	tạo, sửa: chuẩn hoá; chưa có mục thì không xuất bản được, có mục thì được và có người duyệt; nhật ký
+dat	pest	-	tests/Feature/LoTrinhQuanTriTest.php	ô sai báo đúng chỗ, không lưu with data set "dataset "mã trùng (khác hoa thường)""
+dat	pest	-	tests/Feature/LoTrinhQuanTriTest.php	ô sai báo đúng chỗ, không lưu with data set "dataset "mã có dấu cách""
+dat	pest	-	tests/Feature/LoTrinhQuanTriTest.php	ô sai báo đúng chỗ, không lưu with data set "dataset "mã quá dài""
+dat	pest	-	tests/Feature/LoTrinhQuanTriTest.php	ô sai báo đúng chỗ, không lưu with data set "dataset "thiếu tên Anh""
+dat	pest	-	tests/Feature/LoTrinhQuanTriTest.php	ô sai báo đúng chỗ, không lưu with data set "dataset "không chọn nhánh""
+dat	pest	-	tests/Feature/LoTrinhQuanTriTest.php	ô sai báo đúng chỗ, không lưu with data set "dataset "thiếu cấp""
+dat	pest	-	tests/Feature/LoTrinhQuanTriTest.php	mã trùng với module đã xoá mềm cũng báo
+dat	pest	-	tests/Feature/LoTrinhQuanTriTest.php	bảng con: thêm đủ bảy loại; sai loại, trùng, nội dung nháp báo lỗi; mục thứ 41 bị từ chối; bị ẩn hiện "không còn dùng được"
+hong	pest	-	tests/Feature/LoTrinhQuanTriTest.php	nút nhập khung: lần đầu thêm 54 module nháp (A0 có 6), lần hai thêm 0, module đã có giữ nguyên
+dat	pest	-	tests/Feature/LoTrinhQuanTriTest.php	file khung hỏng: báo lỗi, không tạo gì
+dat	pest	-	tests/Feature/LoTrinhQuanTriTest.php	người không có quyền xuất bản không đổi được trạng thái; vai trò không có quyền nội dung 403
+dat	pest	-	tests/Feature/LoTrinhQuanTriTest.php	xoá module: xoá mềm, path_items giữ nguyên
+dat	pest	-	tests/Feature/LoTrinhTienDoTest.php	tiến độ của bảy loại: trước 0, sau khi làm thì xong; chủ đề và bài nghe có x/n
+dat	pest	-	tests/Feature/LoTrinhTienDoTest.php	cái không tính là xong: bài viết lỗi không có điểm, lượt nói lỗi, lượt đề đang làm, tiến độ của người khác
+dat	pest	-	tests/Feature/LoTrinhTienDoTest.php	phần trăm làm tròn đúng; summary, next; hết thì next null
+dat	pest	-	tests/Feature/LoTrinhTienDoTest.php	không mất tiến độ: gỡ mục, gắn lại, xoá mềm rồi khôi phục module, đổi nhánh
+dat	pest	-	tests/Feature/LoTrinhTienDoTest.php	theo kỹ năng: cấp thấp nhất còn mục chưa xong, xong hết thì cấp cao nhất; đề luyện không tính; chỉ nhánh đang dùng
 dat	pest	-	tests/Feature/LoiThoaiTest.php	SRT: bỏ số thứ tự, thẻ <i>, [Musik], >>; gộp tới hết câu
 dat	pest	-	tests/Feature/LoiThoaiTest.php	WebVTT: dòng WEBVTT, cài đặt sau mốc, mốc không có giờ
 dat	pest	-	tests/Feature/LoiThoaiTest.php	YouTube mốc riêng dòng: gộp tới hết câu; mốc cuối của câu là mốc đầu câu sau
