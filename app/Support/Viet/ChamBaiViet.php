@@ -124,7 +124,13 @@ final class ChamBaiViet
         return [
             'id' => (int) $dong->id, 'attempt' => (int) $dong->attempt, 'created_at' => (int) $dong->created_at,
             'text' => (string) $dong->content, 'words' => (int) $dong->word_count, 'score' => (int) $dong->score, 'max' => (int) $dong->score_max,
-            'criteria' => $kq['criteria'] ?? [], 'errors' => $kq['errors'] ?? [], 'corrected' => (string) ($kq['corrected'] ?? ''),
+            // MySQL xếp lại khoá của cột JSON: đặt lại thứ tự cho ổn định
+            'criteria' => array_map(fn (array $c) => [
+                'code' => (string) ($c['code'] ?? ''), 'name' => (string) ($c['name'] ?? ''), 'max' => (int) ($c['max'] ?? 0),
+                'score' => (int) ($c['score'] ?? 0), 'comment' => (string) ($c['comment'] ?? ''),
+            ], is_array($kq['criteria'] ?? null) ? $kq['criteria'] : []),
+            'errors' => array_map(fn (array $l) => ['wrong' => (string) ($l['wrong'] ?? ''), 'right' => (string) ($l['right'] ?? ''), 'why' => (string) ($l['why'] ?? '')],
+                is_array($kq['errors'] ?? null) ? $kq['errors'] : []), 'corrected' => (string) ($kq['corrected'] ?? ''),
             'summary' => (string) ($kq['summary'] ?? ''), 'tips' => $kq['tips'] ?? [],
         ];
     }

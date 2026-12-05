@@ -176,10 +176,12 @@ final class DeViet
     /** @return list<array{code: string, name: string, max: int, desc: string}> */
     public static function tieuChi(stdClass $de): array
     {
-        /** @var list<array{code: string, name: string, max: int, desc: string}> $ds */
+        /** @var list<array<string, mixed>> $ds */
         $ds = json_decode((string) $de->criteria, true) ?: [];
 
-        return $ds;
+        return array_map(fn (array $c) => [
+            'code' => (string) ($c['code'] ?? ''), 'name' => (string) ($c['name'] ?? ''), 'max' => (int) ($c['max'] ?? 0), 'desc' => (string) ($c['desc'] ?? ''),
+        ], $ds);
     }
 
     /** @return list<string> */

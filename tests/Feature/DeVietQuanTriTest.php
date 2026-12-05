@@ -42,7 +42,7 @@ it('tạo, sửa: tiêu chí và các ý lưu thành mảng, mở lại form th�
         ->fillForm(['status' => 'published', 'points' => '', 'criteria' => 'task | Aufgabe | 10'])->call('save')->assertHasNoFormErrors();
     $de->refresh();
     expect($de->published_at)->not->toBeNull()->and($de->points)->toBeNull()
-        ->and($de->criteria)->toBe([['code' => 'task', 'name' => 'Aufgabe', 'max' => 10, 'desc' => '']]);
+        ->and($de->criteria)->toEqual([['code' => 'task', 'name' => 'Aufgabe', 'max' => 10, 'desc' => '']]);
     Livewire::test(ListDeViets::class)->assertCanSeeTableRecords([$de]);
 });
 
