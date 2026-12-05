@@ -10,6 +10,7 @@ const TRANG = [
     '/app/tra-tu?q=brot',
     '/app/ngu-phap/g-A1-22',
     '/app/bai-tap',
+    '/app/de-luyen',
     '/app/thanh-tich',
     '/app/hoi-ai',
     '/app/cai-dat',

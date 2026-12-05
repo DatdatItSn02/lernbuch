@@ -1,0 +1,108 @@
+// G5 tuần 8, mục tự kiểm 9, 12: màn Nghe hiểu (trình phát, câu hỏi chấm ở máy chủ, dải đề luyện); link ở danh sách bài nghe.
+import { fireEvent, screen, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { Tuyen } from '../../../test/fakeApi';
+import { giaNoiDung } from '../../../test/noiDungGia';
+import { renderApp } from '../../../test/render';
+
+const CAU = [
+    { id: 31, kind: 'detail', question: 'Was möchte die Person?', options: ['einen Tee', 'einen Kaffee', 'ein Wasser'] },
+    { id: 32, kind: 'main', question: 'Welche Tageszeit ist es?', options: ['Morgen', 'Abend'] },
+];
+const baiMau = (doi = {}) => ({
+    id: 5,
+    title: 'Im Café',
+    level: 'A1',
+    kind: 'file',
+    timed: true,
+    passed: 0,
+    own: false,
+    audio_url: '/audio/nghe/cafe.wav',
+    video_id: null,
+    segments: [{ id: 11, start_ms: 0, end_ms: 3000, text: 'Guten Morgen.' }],
+    segment_count: 1,
+    progress: {},
+    transcript: null,
+    questions: CAU,
+    ...doi,
+});
+const tuyenBai = (doi = {}): Tuyen => () => ({ json: { data: baiMau(doi) } });
+const ketQua = (them = {}): Tuyen => () => ({
+    json: {
+        data: {
+            correct: 1,
+            total: 2,
+            results: [
+                { question_id: 31, correct: true, answer: 'einen Kaffee', evidence: 'Ich hätte gern einen Kaffee.' },
+                { question_id: 32, correct: false, answer: 'Morgen', evidence: null },
+            ],
+            ...them,
+        },
+    },
+});
+const chonDu = () => {
+    fireEvent.click(screen.getByRole('radio', { name: 'einen Kaffee' }));
+    fireEvent.click(screen.getByRole('radio', { name: 'Abend' }));
+};
+
+describe('Nghe hiểu', () => {
+    beforeEach(() => {
+        vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(() => Promise.resolve());
+        vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {});
+    });
+    afterEach(() => vi.restoreAllMocks());
+
+    it('tiêu đề, trình phát có điều khiển, không lộ lời thoại; nộp, kết quả từng câu', async () => {
+        const goi = giaNoiDung({ 'GET /api/v1/nghe/5': tuyenBai(), 'POST /api/v1/nghe/5/tra-loi': ketQua() });
+        const { container } = renderApp('/nghe/5/cau-hoi');
+        const h1 = await screen.findByRole('heading', { level: 1 });
+        expect(h1.textContent).toBe('Nghe hiểu: Im Café');
+        expect(within(h1).getByText('Im Café').getAttribute('lang')).toBe('de');
+        expect(container.querySelector('audio')?.hasAttribute('controls')).toBe(true);
+        expect(container.textContent).not.toContain('Guten Morgen.');
+        expect(screen.queryByText(/Bạn đang làm một đề luyện/)).toBeNull();
+
+        chonDu();
+        fireEvent.click(screen.getByRole('button', { name: 'Nộp bài' }));
+        expect((await screen.findByText('Bạn đúng 1/2 câu.')).getAttribute('role')).toBe('status');
+        expect(goi.find((g) => g.method === 'POST')?.body).toEqual({
+            answers: [
+                { question_id: 31, choice: 'einen Kaffee' },
+                { question_id: 32, choice: 'Abend' },
+            ],
+        });
+        expect(screen.getByText('Chưa đúng')).toBeTruthy();
+    });
+
+    it('bài không có câu hỏi: câu báo, không có trình phát', async () => {
+        giaNoiDung({ 'GET /api/v1/nghe/5': tuyenBai({ questions: undefined }) });
+        const { container } = renderApp('/nghe/5/cau-hoi');
+        expect(await screen.findByText('Bài này chưa có câu hỏi nghe hiểu.')).toBeTruthy();
+        expect(container.querySelector('audio')).toBeNull();
+    });
+
+    it('trong đề luyện: dải đề, thân có tham số đề, recorded true đổi câu', async () => {
+        const goi = giaNoiDung({ 'GET /api/v1/nghe/5': tuyenBai(), 'POST /api/v1/nghe/5/tra-loi': ketQua({ exam: { recorded: true } }) });
+        renderApp('/nghe/5/cau-hoi?de=3&luot=40&phan=8');
+        await screen.findByRole('heading', { level: 1 });
+        expect(screen.getByText(/Bạn đang làm một đề luyện/)).toBeTruthy();
+        chonDu();
+        fireEvent.click(screen.getByRole('button', { name: 'Nộp bài' }));
+        expect(await screen.findByText('Đã ghi kết quả phần này vào đề.')).toBeTruthy();
+        expect(goi.find((g) => g.method === 'POST')?.body).toMatchObject({ exam_attempt: 40, exam_part: 8 });
+    });
+
+    it('danh sách bài nghe: link "Nghe hiểu (2 câu hỏi)" chỉ ở bài có câu hỏi', async () => {
+        const bai = (id: number, title: string, doi = {}) => ({ id, title, level: 'A1', kind: 'youtube', timed: true, segments: 3, passed: 0, own: false, ...doi });
+        giaNoiDung({
+            'GET /api/v1/nghe': () => ({
+                json: { data: { library: [bai(1, 'Im Café', { questions: 2 }), bai(2, 'Am Bahnhof')], mine: [], failed: [] }, meta: { limit: 3, can_create: true } },
+            }),
+        });
+        renderApp('/nghe');
+        const tv = await screen.findByRole('region', { name: 'Thư viện' });
+        const link = within(tv).getByRole('link', { name: 'Nghe hiểu (2 câu hỏi)' });
+        expect(link.getAttribute('href')).toBe('/nghe/1/cau-hoi');
+        expect(within(tv).getAllByRole('link', { name: /Nghe hiểu/ })).toHaveLength(1);
+    });
+});

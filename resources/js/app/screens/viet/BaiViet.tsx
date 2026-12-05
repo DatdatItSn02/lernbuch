@@ -2,10 +2,12 @@ import { ChevronLeft } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useParams } from 'react-router';
 import { CongAi } from '../../components/ai/CongAi';
+import { DaiDeLuyen } from '../../components/DaiDeLuyen';
 import { ConLuotAi, DsLoi, NUT_AI, TrangThaiHoi, useHoiAi } from '../../components/ai/KetQuaAi';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { coTabAi } from '../../lib/ai';
+import { thanDe, useThamSoDe } from '../../lib/deLuyen';
 import { LoiApi } from '../../lib/api';
 import { soSanhTu } from '../../lib/soSanh';
 import { useApi } from '../../lib/useApi';
@@ -61,6 +63,9 @@ function VietDe({ de }: { de: DeVietChiTiet }) {
     const [xem, setXem] = useState<number | null>(de.latest?.id ?? null);
     const [loiTai, setLoiTai] = useState<string | null>(null);
     const [daGo, setDaGo] = useState(false);
+    // G5 tuần 8: mở từ đề luyện thì lượt nộp mang tham số của đề
+    const thamDe = useThamSoDe();
+    const [ghi, setGhi] = useState<boolean | null>(null);
     const [chu, setChu] = useState(() => layNhap(de.id) ?? de.latest?.text ?? '');
     const { dangHoi, loi, hoi, thuLai } = useHoiAi<KetQuaNop>();
     const tieuDeKq = useRef<HTMLHeadingElement>(null);
@@ -97,8 +102,9 @@ function VietDe({ de }: { de: DeVietChiTiet }) {
 
     const nop = async () => {
         if (dangHoi || sach === '' || quaDai || chuaSua) return;
-        const r = await hoi(() => apiViet.nop(de.id, sach));
+        const r = await hoi(() => apiViet.nop(de.id, sach, thanDe(thamDe)));
         if (!r) return;
+        if (r.exam) setGhi(r.exam.recorded);
         xoaNhap(de.id);
         setMoiNhat(r.data);
         setDaTai((cu) => ({ ...cu, [r.data.id]: r.data }));
@@ -119,6 +125,7 @@ function VietDe({ de }: { de: DeVietChiTiet }) {
 
     return (
         <Sheet>
+            <DaiDeLuyen d={thamDe} ghi={ghi} />
             <div className={`${LE} pt-6 pb-4`}>
                 <Link to="/viet" className="inline-flex min-h-11 items-center gap-1 text-label font-semibold text-ink-2 hover:text-ink">
                     <ChevronLeft size={18} aria-hidden="true" />

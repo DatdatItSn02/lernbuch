@@ -177,4 +177,37 @@ describe('Bài đọc: một bài', () => {
         renderApp('/doc/abc');
         expect(await screen.findByRole('heading', { level: 1 })).toBeTruthy();
     });
+
+    it('G5 tuần 8: mở từ đề luyện thì có dải đề, lượt nộp mang tham số đề; recorded true, false đổi câu', async () => {
+        let ghi = true;
+        const goi = giaNoiDung({
+            'GET /api/v1/doc/5': tuyenBai(),
+            'POST /api/v1/doc/5/tra-loi': () => ({ json: { data: { ...(ketQua(null, new URL('http://x')).json as { data: object }).data, exam: { recorded: ghi } } } }),
+        });
+        renderApp('/doc/5?de=3&luot=40&phan=7');
+        await screen.findByRole('heading', { level: 1, name: 'Im Supermarkt' });
+        expect(screen.getByText(/Bạn đang làm một đề luyện/)).toBeTruthy();
+        expect(screen.getByRole('link', { name: 'Quay lại đề' }).getAttribute('href')).toBe('/de-luyen/3');
+        chonDu();
+        fireEvent.click(screen.getByRole('button', { name: 'Nộp bài' }));
+        expect(await screen.findByText('Đã ghi kết quả phần này vào đề.')).toBeTruthy();
+        expect(goi.find((g) => g.method === 'POST')?.body).toMatchObject({ exam_attempt: 40, exam_part: 7 });
+
+        ghi = false;
+        fireEvent.click(screen.getByRole('button', { name: 'Làm lại' }));
+        chonDu();
+        fireEvent.click(screen.getByRole('button', { name: 'Nộp bài' }));
+        expect((await screen.findByText(/Kết quả này không được ghi vào đề/)).getAttribute('role')).toBe('status');
+    });
+
+    it('G5 tuần 8: không có tham số đề (hay tham số sai) thì không có dải, thân gửi đi như cũ', async () => {
+        const goi = giaNoiDung({ 'GET /api/v1/doc/5': tuyenBai(), 'POST /api/v1/doc/5/tra-loi': ketQua });
+        renderApp('/doc/5?de=3&luot=abc&phan=7');
+        await screen.findByRole('heading', { level: 1, name: 'Im Supermarkt' });
+        expect(screen.queryByText(/Bạn đang làm một đề luyện/)).toBeNull();
+        chonDu();
+        fireEvent.click(screen.getByRole('button', { name: 'Nộp bài' }));
+        await screen.findByText('Bạn đúng 1/2 câu.');
+        expect(Object.keys(goi.find((g) => g.method === 'POST')?.body as object)).toEqual(['answers']);
+    });
 });

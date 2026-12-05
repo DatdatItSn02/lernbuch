@@ -1,14 +1,17 @@
 import { ChevronLeft } from 'lucide-react';
-import { useId, useState, type FormEvent } from 'react';
+import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { CauBamDuoc } from '../../components/CauBamDuoc';
+import { CauHoiTracNghiem } from '../../components/CauHoiTracNghiem';
+import { DaiDeLuyen } from '../../components/DaiDeLuyen';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { LoiApi } from '../../lib/api';
-import { apiDoc, type BaiDocChiTiet, type KetQuaDoc } from '../../lib/doc';
+import { thanDe, useThamSoDe } from '../../lib/deLuyen';
+import { apiDoc, type BaiDocChiTiet } from '../../lib/doc';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
-import { so, t } from '../../i18n';
+import { t } from '../../i18n';
 import { useTaiKhoan } from '../../state/taiKhoan';
 import { KhongThay } from '../KhongThay';
 import { dongPhu } from './DanhSachDoc';
@@ -16,8 +19,6 @@ import { dongPhu } from './DanhSachDoc';
 const LE = 'px-5 md:px-8';
 const NUT_VIEN =
     'inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong px-4 font-semibold transition-colors duration-200 hover:bg-sunken disabled:opacity-60';
-const NUT_CHINH =
-    'inline-flex min-h-11 items-center rounded-md bg-tim px-4 font-semibold text-on-tim transition-colors duration-200 hover:bg-tim-strong disabled:opacity-60';
 
 const la404 = (x: unknown) => x instanceof LoiApi && x.trangThai === 404;
 
@@ -65,6 +66,9 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
     const [dangGhi, setDangGhi] = useState(false);
     // Bài vừa bị gỡ (da-doc hay tra-loi trả 404): thay cả thân bằng câu báo
     const [daGo, setDaGo] = useState(false);
+    // G5 tuần 8: mở từ đề luyện thì lượt nộp mang tham số của đề; ghi là câu trả lời của máy chủ
+    const de = useThamSoDe();
+    const [ghi, setGhi] = useState<boolean | null>(null);
 
     const doiDaDoc = async () => {
         const moi = !daDoc;
@@ -83,6 +87,7 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
 
     return (
         <Sheet>
+            <DaiDeLuyen d={de} ghi={ghi} />
             <div className={`${LE} pt-6 pb-4`}>
                 <VeDanhSach />
                 <h1 lang="de" className="text-headline font-bold break-words">
@@ -116,7 +121,18 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
                         )}
                         <Nguon bai={bai} />
                     </article>
-                    {bai.questions.length > 0 && <CauHoi bai={bai} khiGo={() => setDaGo(true)} khiNop={() => setDaDoc(true)} />}
+                    {bai.questions.length > 0 && (
+                        <CauHoiTracNghiem
+                            cauHoi={bai.questions}
+                            lanTruoc={bai.quiz}
+                            nop={async (answers) => (await apiDoc.traLoi(bai.id, answers, thanDe(de))).data}
+                            khiGo={() => setDaGo(true)}
+                            khiNop={(kq) => {
+                                setDaDoc(true);
+                                if (kq.exam) setGhi(kq.exam.recorded);
+                            }}
+                        />
+                    )}
                 </>
             )}
         </Sheet>
@@ -141,111 +157,5 @@ function Nguon({ bai }: { bai: BaiDocChiTiet }) {
                 </p>
             )}
         </footer>
-    );
-}
-
-function CauHoi({ bai, khiGo, khiNop }: { bai: BaiDocChiTiet; khiGo: () => void; khiNop: () => void }) {
-    const id = useId();
-    const [chon, setChon] = useState<Record<number, string>>({});
-    const [ketQua, setKetQua] = useState<KetQuaDoc | null>(null);
-    const [dangNop, setDangNop] = useState(false);
-    const [loiNop, setLoiNop] = useState<string | null>(null);
-    const du = bai.questions.every((q) => chon[q.id] !== undefined);
-    const theoCau = new Map(ketQua?.results.map((r) => [r.question_id, r]) ?? []);
-
-    const nop = async (e: FormEvent) => {
-        e.preventDefault();
-        if (!du || dangNop) return;
-        setDangNop(true);
-        setLoiNop(null);
-        try {
-            const r = await apiDoc.traLoi(
-                bai.id,
-                bai.questions.map((q) => ({ question_id: q.id, choice: chon[q.id] })),
-            );
-            setKetQua(r.data);
-            khiNop();
-        } catch (x) {
-            if (la404(x)) khiGo();
-            else setLoiNop(t('doc.nopLoi'));
-        } finally {
-            setDangNop(false);
-        }
-    };
-
-    const lamLai = () => {
-        setChon({});
-        setKetQua(null);
-        setLoiNop(null);
-    };
-
-    return (
-        <section aria-labelledby={`${id}-ch`} className={`border-t border-line ${LE} py-5`}>
-            <h2 id={`${id}-ch`} className="text-title font-bold">
-                {t('doc.cauHoi')}
-            </h2>
-            {bai.quiz && !ketQua && <p className="mt-1 text-ink-2 tabular-nums">{t('doc.lanTruoc', { x: so(bai.quiz.correct), n: so(bai.quiz.total) })}</p>}
-            <form onSubmit={(e) => void nop(e)} className="mt-3 space-y-5">
-                {bai.questions.map((q, i) => {
-                    const kq = theoCau.get(q.id);
-                    return (
-                        <fieldset key={q.id} className="rounded-md border border-line p-4">
-                            <legend lang="de" className="px-1 font-semibold">
-                                {so(i + 1)}. {q.question}
-                            </legend>
-                            <div className="mt-1 space-y-1">
-                                {q.options.map((o) => (
-                                    <label key={o} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-2 hover:bg-sunken has-disabled:cursor-default">
-                                        <input
-                                            type="radio"
-                                            name={`${id}-q${q.id}`}
-                                            value={o}
-                                            checked={chon[q.id] === o}
-                                            disabled={ketQua !== null}
-                                            onChange={() => setChon((cu) => ({ ...cu, [q.id]: o }))}
-                                            className="size-5 accent-tim"
-                                        />
-                                        <span lang="de">{o}</span>
-                                    </label>
-                                ))}
-                            </div>
-                            {kq && (
-                                <div className="mt-3 border-t border-line pt-3">
-                                    <p className={`font-bold ${kq.correct ? 'text-success-ink' : 'text-danger-ink'}`}>{kq.correct ? t('doc.dung') : t('doc.chuaDung')}</p>
-                                    <p>
-                                        {t('doc.dapAn')} <span lang="de">{kq.answer}</span>
-                                    </p>
-                                    {kq.evidence && (
-                                        <div className="mt-1">
-                                            <span className="text-label text-ink-2">{t('doc.trongBai')}</span>
-                                            <div lang="de">
-                                                <CauBamDuoc cau={kq.evidence} />
-                                            </div>
-                                        </div>
-                                    )}
-                                </div>
-                            )}
-                        </fieldset>
-                    );
-                })}
-                <p role="status" className="font-bold tabular-nums empty:hidden">
-                    {ketQua ? t('doc.ketQua', { x: so(ketQua.correct), n: so(ketQua.total) }) : ''}
-                </p>
-                {loiNop && (
-                    <p role="alert" className="text-danger-ink">
-                        {loiNop}
-                    </p>
-                )}
-                {ketQua ? (
-                    <button type="button" onClick={lamLai} className={NUT_VIEN}>
-                        {t('doc.lamLai')}
-                    </button>
-                ) : (
-                    <button type="submit" disabled={!du || dangNop} className={NUT_CHINH}>
-                        {t('doc.nop')}
-                    </button>
-                )}
-            </form>
-        </section>
     );
 }

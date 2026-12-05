@@ -225,4 +225,18 @@ describe('Bài nói: một đề', () => {
         expect(await screen.findByText('Tài khoản này chưa dùng được AI nên chưa chấm bài nói được.')).toBeTruthy();
         expect(screen.queryByRole('button', { name: 'Bắt đầu nói' })).toBeNull();
     });
+
+    it('G5 tuần 8: mở từ đề luyện thì có dải đề, nộp gửi exam_attempt, exam_part; recorded false thì câu không ghi', async () => {
+        const goi = giaApi({
+            'GET /api/v1/toi': () => ({ json: { data: toiMau({ ai: SAN_SANG }) } }),
+            'GET /api/v1/noi/5': () => ({ json: { data: DE } }),
+            'POST /api/v1/noi/5/nop': () => ({ status: 201, json: { data: L1, meta: META, quota: { limit: 10, used: 1, reset_at: 0 }, exam: { recorded: false } } }),
+        });
+        renderAppCoTaiKhoan('/noi/5?de=3&luot=40&phan=11');
+        fireEvent.click(await screen.findByRole('button', { name: 'Bắt đầu nói' }));
+        expect(screen.getByText(/Bạn đang làm một đề luyện/)).toBeTruthy();
+        fireEvent.click(await screen.findByRole('button', { name: 'Dừng và nộp' }));
+        expect(await screen.findByText(/Kết quả này không được ghi vào đề/)).toBeTruthy();
+        expect(daGui(goi, '/noi/5/nop')[0].body).toMatchObject({ exam_attempt: 40, exam_part: 11 });
+    });
 });

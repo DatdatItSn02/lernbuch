@@ -44,7 +44,7 @@ class NguoiHocThuSeeder extends Seeder
      * 30: Bài viết theo đề, AI chấm (G5 tuần 6, tests/e2e/g5-tuan6.spec.ts);
      * 31: Bài nói theo đề, Azure và AI chấm (G5 tuần 7, tests/e2e/g5-tuan7.spec.ts).
      */
-    public const SO_TAI_KHOAN_HOC = 31;
+    public const SO_TAI_KHOAN_HOC = 32;
 
     /** Tài khoản xin xoá trong tests/e2e/tuan8.spec.ts; mỗi lần chạy seeder thì về bình thường (đang học, không yêu cầu dữ liệu nào). */
     public const TAI_KHOAN_XOA = [23];
@@ -83,6 +83,12 @@ class NguoiHocThuSeeder extends Seeder
 
     /** Tài khoản của tests/e2e/g5-tuan7.spec.ts: dùng được AI ngay (gói Premium); mỗi lần chạy seeder thì xoá lượt nói của nó. */
     public const TAI_KHOAN_G5_TUAN_7 = [31];
+
+    /**
+     * Tài khoản của tests/e2e/g5-tuan8.spec.ts: dùng được AI ngay (gói Premium); mỗi lần chạy seeder thì xoá lượt làm đề, bài
+     * viết, lượt nói, tiến độ đọc của nó.
+     */
+    public const TAI_KHOAN_G5_TUAN_8 = [32];
 
     /** Tài khoản dùng giao diện tiếng Anh; mỗi lần chạy seeder thì đặt lại ui_locale = en. */
     public const TAI_KHOAN_TIENG_ANH = [19];
@@ -162,13 +168,19 @@ class NguoiHocThuSeeder extends Seeder
                     DB::table('video_subtitles')->where('created_by', $user->id)->delete();
                 }
 
-                if (in_array($i, [...self::TAI_KHOAN_G5_TUAN_6, ...self::TAI_KHOAN_G5_TUAN_7], true)) {
+                if (in_array($i, [...self::TAI_KHOAN_G5_TUAN_6, ...self::TAI_KHOAN_G5_TUAN_7, ...self::TAI_KHOAN_G5_TUAN_8], true)) {
                     $this->datLaiAi($user);
                     $user->forceFill(['birth_date' => gmmktime(0, 0, 0, 1, 1, 1990)])->saveQuietly();
                     DongYAi::ghi($user, true);
                     $this->goiPremium($user);
                     DB::table('writing_submissions')->where('user_id', $user->id)->delete();
                     DB::table('speaking_attempts')->where('user_id', $user->id)->delete();
+                }
+
+                if (in_array($i, self::TAI_KHOAN_G5_TUAN_8, true)) {
+                    DB::table('exam_attempts')->where('user_id', $user->id)->delete();
+                    DB::table('exam_part_results')->where('user_id', $user->id)->delete();
+                    DB::table('reading_progress')->where('user_id', $user->id)->delete();
                 }
 
                 if (in_array($i, self::TAI_KHOAN_G5_TUAN_5, true)) {

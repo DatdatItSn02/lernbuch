@@ -1,6 +1,7 @@
 // Bài nói theo đề (G5 tuần 7): kiểu dữ liệu và lời gọi API /noi. Ghi âm chỉ gửi đi, không lưu ở đâu.
 import type { LoiSua, MetaAi } from './ai';
 import { api } from './api';
+import type { KetQuaGhiDe, ThanDe } from './deLuyen';
 import type { LoiTu } from './phatAm';
 import { quenDaTai } from './useApi';
 
@@ -45,7 +46,7 @@ export type DeNoiChiTiet = {
     mode: CheDoNoi;
 };
 
-export type KetQuaNoi = { data: LuotNoi; meta: MetaAi; quota: LuotNoiNgay };
+export type KetQuaNoi = { data: LuotNoi; meta: MetaAi; quota: LuotNoiNgay; exam?: KetQuaGhiDe };
 
 async function sauKhiGhi<T>(p: Promise<T>): Promise<T> {
     const kq = await p;
@@ -55,8 +56,8 @@ async function sauKhiGhi<T>(p: Promise<T>): Promise<T> {
 
 export const apiNoi = {
     luot: (deId: number, luotId: number) => api.lay<{ data: LuotNoi }>(`/noi/${deId}/luot/${luotId}`),
-    nop: (deId: number, audio: string) => sauKhiGhi(api.gui<KetQuaNoi>(`/noi/${deId}/nop`, { audio })),
-    nopDuPhong: (deId: number, heard: string) => sauKhiGhi(api.gui<KetQuaNoi>(`/noi/${deId}/nop/du-phong`, { heard })),
+    nop: (deId: number, audio: string, de: ThanDe = {}) => sauKhiGhi(api.gui<KetQuaNoi>(`/noi/${deId}/nop`, { audio, ...de })),
+    nopDuPhong: (deId: number, heard: string, de: ThanDe = {}) => sauKhiGhi(api.gui<KetQuaNoi>(`/noi/${deId}/nop/du-phong`, { heard, ...de })),
 };
 
 /** Từ cần luyện phát âm: điểm dưới 60 hoặc có lỗi; bỏ trùng (không phân biệt hoa thường), tối đa 12. */

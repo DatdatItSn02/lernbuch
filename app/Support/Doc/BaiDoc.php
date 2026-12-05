@@ -204,7 +204,7 @@ final class BaiDoc
     /**
      * Kiểm và chấm câu trả lời trắc nghiệm, không ghi gì (dùng chung cho bài đọc và nghe hiểu, G5 tuần 8).
      *
-     * @param  Collection<int|string, object>  $cau  câu hỏi có id, answer, distractors, evidence, đã keyBy('id')
+     * @param  Collection<int|string, stdClass>  $cau  câu hỏi có id, answer, distractors, evidence, đã keyBy('id')
      * @return array{correct: int, total: int, results: list<array{question_id: int, correct: bool, answer: string, evidence: string|null}>}
      *
      * @throws ValidationException

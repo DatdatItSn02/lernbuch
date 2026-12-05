@@ -24,6 +24,8 @@ import { VietCau } from './screens/luyenTap/VietCau';
 import { ChepChinhTa } from './screens/nghe/ChepChinhTa';
 import { Nghe } from './screens/nghe/Nghe';
 import { BaiDoc } from './screens/doc/BaiDoc';
+import { DanhSachDe } from './screens/de/DanhSachDe';
+import { DeLuyen } from './screens/de/DeLuyen';
 import { DanhSachDoc } from './screens/doc/DanhSachDoc';
 import { DanhSachViet } from './screens/viet/DanhSachViet';
 import { DanhSachNoi } from './screens/noi/DanhSachNoi';
@@ -34,6 +36,7 @@ import { TaiKhoanProvider } from './state/taiKhoan';
 const HoiAi = lazy(() => import('./screens/ai/HoiAi'));
 const CuocTroChuyen = lazy(() => import('./screens/ai/CuocTroChuyen'));
 const TuVungBaiNghe = lazy(() => import('./screens/nghe/TuVungBaiNghe'));
+const NgheHieu = lazy(() => import('./screens/nghe/NgheHieu'));
 const BaiViet = lazy(() => import('./screens/viet/BaiViet'));
 const BaiNoi = lazy(() => import('./screens/noi/BaiNoi'));
 const XemBaiHocAi = lazy(() => import('./screens/ai/XemBaiHocAi'));
@@ -103,12 +106,15 @@ export function AppRoutes() {
                 <Route path="nghe" element={<Nghe />} />
                 <Route path="nghe/:id" element={<KhoaTheoDuong>{(k) => <ChepChinhTa key={k} />}</KhoaTheoDuong>} />
                 <Route path="nghe/:id/tu-vung" element={<Cho><TuVungBaiNghe /></Cho>} />
+                <Route path="nghe/:id/cau-hoi" element={<Cho><NgheHieu /></Cho>} />
                 <Route path="doc" element={<DanhSachDoc />} />
                 <Route path="doc/:id" element={<BaiDoc />} />
                 <Route path="viet" element={<DanhSachViet />} />
                 <Route path="viet/:id" element={<Cho><BaiViet /></Cho>} />
                 <Route path="noi" element={<DanhSachNoi />} />
                 <Route path="noi/:id" element={<Cho><BaiNoi /></Cho>} />
+                <Route path="de-luyen" element={<DanhSachDe />} />
+                <Route path="de-luyen/:id" element={<DeLuyen />} />
                 <Route path="dong-tu" element={<DongTuBang />} />
                 <Route path="tra-tu" element={<TraTu />} />
                 <Route path="so-tay" element={<SoTay />} />

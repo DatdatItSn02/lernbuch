@@ -12,8 +12,8 @@ export const NHAN_VIEN_THU = 'quan-tri-thu@lernbuch.test';
 
 /**
  * Tài khoản riêng cho test có chấm thẻ (tiến độ không lẫn với test khác): theo cỡ màn hình (tên dự án Playwright)
- * và số thứ tự của test, 1–31 (NguoiHocThuSeeder::emailHoc; 1–3 cho hoc.spec.ts, 4–10 cho che-do.spec.ts, 11 cho pwa.spec.ts, 14, 15 cho hoi-ai.spec.ts,
- * 12–13 cho ai.spec.ts, 16 cho phat-am.spec.ts, 17 cho ho-tro.spec.ts, 18 cho ban-phim-g2.spec.ts, 19 (giao diện tiếng Anh) cho tieng-anh.spec.ts, 20 cho tuan5.spec.ts, 21 cho tuan6.spec.ts, 22 cho tuan7.spec.ts, 23–24 cho tuan8.spec.ts, 25 cho tuan9.spec.ts, 26 cho g5-tuan1.spec.ts, 27 cho g5-tuan3.spec.ts, 28 cho g5-tuan4.spec.ts, 29 cho g5-tuan5.spec.ts, 30 cho g5-tuan6.spec.ts, 31 cho g5-tuan7.spec.ts).
+ * và số thứ tự của test, 1–32 (NguoiHocThuSeeder::emailHoc; 1–3 cho hoc.spec.ts, 4–10 cho che-do.spec.ts, 11 cho pwa.spec.ts, 14, 15 cho hoi-ai.spec.ts,
+ * 12–13 cho ai.spec.ts, 16 cho phat-am.spec.ts, 17 cho ho-tro.spec.ts, 18 cho ban-phim-g2.spec.ts, 19 (giao diện tiếng Anh) cho tieng-anh.spec.ts, 20 cho tuan5.spec.ts, 21 cho tuan6.spec.ts, 22 cho tuan7.spec.ts, 23–24 cho tuan8.spec.ts, 25 cho tuan9.spec.ts, 26 cho g5-tuan1.spec.ts, 27 cho g5-tuan3.spec.ts, 28 cho g5-tuan4.spec.ts, 29 cho g5-tuan5.spec.ts, 30 cho g5-tuan6.spec.ts, 31 cho g5-tuan7.spec.ts, 32 cho g5-tuan8.spec.ts).
  */
 export const emailHoc = (duAn: string, so: number) => `hoc-${duAn}-${so}@lernbuch.test`;
 

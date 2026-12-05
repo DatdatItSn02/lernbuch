@@ -1,6 +1,9 @@
 // Nghe chép chính tả (G5 tuần 3): kiểu dữ liệu và lời gọi API /nghe.
 import type { MetaAi } from './ai';
 import { api } from './api';
+import type { KetQuaTracNghiem } from '../components/CauHoiTracNghiem';
+import type { ThanDe } from './deLuyen';
+import type { CauHoiDoc } from './doc';
 import { quenDaTai } from './useApi';
 
 export type KieuBai = 'file' | 'youtube';
@@ -15,6 +18,8 @@ export type BaiNgheTomTat = {
     segments: number;
     passed: number;
     own: boolean;
+    /** Số câu hỏi nghe hiểu (G5 tuần 8); chỉ có khi lớn hơn 0. */
+    questions?: number;
 };
 
 export type BaiChuaDat = { id: number; title: string; count: number };
@@ -37,7 +42,9 @@ export type PhuDeTai = { transcript: string; lang: string; wanted: string; sente
 
 export type CauNghe = { id: number; start_ms: number | null; end_ms: number | null; text: string };
 
-export type BaiNgheChiTiet = Omit<BaiNgheTomTat, 'segments'> & {
+export type BaiNgheChiTiet = Omit<BaiNgheTomTat, 'segments' | 'questions'> & {
+    /** Câu hỏi nghe hiểu (G5 tuần 8); chỉ có với bài thư viện có câu hỏi. */
+    questions?: CauHoiDoc[];
     audio_url: string | null;
     video_id: string | null;
     segments: CauNghe[];
@@ -71,6 +78,9 @@ export const apiNghe = {
         sauKhiGhi(api.gui<{ data: DaLuuRut }>(`/nghe/${id}/tu-vung/luu`, o)),
     aiChepXem: (ma: string) => api.lay<{ data: AiChep }>(`/nghe/phu-de/ai/${encodeURIComponent(ma)}`),
     // Kết quả đổi số câu đạt ở danh sách và tiến độ của bài: quên bản đã tải để lần mở sau lấy bản mới
+    // Nghe hiểu (G5 tuần 8): chấm không lưu; trong đề luyện thì máy chủ ghi kết quả phần
+    traLoi: (id: number, answers: { question_id: number; choice: string }[], de: ThanDe = {}) =>
+        sauKhiGhi(api.gui<{ data: KetQuaTracNghiem }>(`/nghe/${id}/tra-loi`, { answers, ...de })),
     ketQua: (id: number, results: KetQuaCau[]) => sauKhiGhi(api.gui<{ data: { saved: number } }>(`/nghe/${id}/ket-qua`, { results })),
 };
 

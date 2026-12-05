@@ -17,7 +17,7 @@ import { useApi } from '../lib/useApi';
 import { useTitle } from '../lib/useTitle';
 import { NEW_COUNTS, useStore, type NewCount } from '../state/store';
 import { useTaiKhoan } from '../state/taiKhoan';
-import { so, t } from '../i18n';
+import { ngonNgu, so, t } from '../i18n';
 import { tGhep } from '../i18n/ghep';
 
 // Tên thứ trong tuần theo getUTCDay() (0 = Chủ nhật)
@@ -313,6 +313,15 @@ function ThemHomNay({ d }: { d: HomNayData }) {
                 {t('homNay.cauSaiCanOn', { n: d.mistakes ?? 0 })}
             </Link>,
         );
+    // G5 tuần 8: kỹ năng nên luyện trong 7 ngày qua
+    if (d.skill_tip) {
+        const kyNang = t(`deLuyen.kyNang.${d.skill_tip.skill}`).toLocaleLowerCase(ngonNgu());
+        dong.push(
+            <Link to={d.skill_tip.to} className={link}>
+                {d.skill_tip.reason === 'low' ? t('homNay.kyNangThap', { kyNang, x: so(d.skill_tip.score ?? 0) }) : t('homNay.kyNangChuaLuyen', { kyNang })}
+            </Link>,
+        );
+    }
     if ((d.suspended ?? 0) > 0)
         dong.push(
             <Link to="/so-tay?loc=tam-ngung" className={link}>

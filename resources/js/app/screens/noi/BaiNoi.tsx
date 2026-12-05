@@ -3,10 +3,12 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { AudioButton } from '../../components/AudioButton';
 import { chuLoi, CongAi } from '../../components/ai/CongAi';
+import { DaiDeLuyen } from '../../components/DaiDeLuyen';
 import { ConLuotAi, DsLoi, gioMoi, NUT_AI, NUT_PHU_AI } from '../../components/ai/KetQuaAi';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { coTabAi } from '../../lib/ai';
+import { thanDe, useThamSoDe } from '../../lib/deLuyen';
 import { LoiApi } from '../../lib/api';
 import { batDauGhi, coMicro, LoiGhiAm, sangWav16k, type LoiMicro, type PhienGhi } from '../../lib/ghiAm';
 import { coNhanGiong, nhanGiong } from '../../lib/nhanGiong';
@@ -71,6 +73,9 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
     const [loiTai, setLoiTai] = useState<string | null>(null);
     const [daGo, setDaGo] = useState(false);
     const [lanDua, setLanDua] = useState(0);
+    // G5 tuần 8: mở từ đề luyện thì lượt nộp mang tham số của đề
+    const thamDe = useThamSoDe();
+    const [ghi, setGhi] = useState<boolean | null>(null);
     const tieuDeKq = useRef<HTMLHeadingElement>(null);
     const nutDung = useRef<HTMLButtonElement>(null);
     const phien = useRef<PhienGhi | null>(null);
@@ -119,6 +124,7 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
 
     const nhanKq = (r: KetQuaNoi) => {
         if (!conSong.current) return;
+        if (r.exam) setGhi(r.exam.recorded);
         setMoiNhat(r.data);
         setDaTai((cu) => ({ ...cu, [r.data.id]: r.data }));
         setLan((cu) => [{ id: r.data.id, attempt: r.data.attempt, created_at: r.data.created_at, overall: r.data.scores.overall }, ...cu.filter((l) => l.id !== r.data.id)].slice(0, 10));
@@ -150,7 +156,7 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
         try {
             const blob = await p.dung();
             const wav = await sangWav16k(blob);
-            nhanKq(await apiNoi.nop(de.id, sangBase64(wav)));
+            nhanKq(await apiNoi.nop(de.id, sangBase64(wav), thanDe(thamDe)));
         } catch (e) {
             if (e instanceof LoiGhiAm) {
                 datTt({ o: 'san' });
@@ -199,7 +205,7 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
         }
         datTt({ o: 'cham' });
         try {
-            nhanKq(await apiNoi.nopDuPhong(de.id, kq.text));
+            nhanKq(await apiNoi.nopDuPhong(de.id, kq.text, thanDe(thamDe)));
         } catch (e) {
             baoLoiApi(e);
         }
@@ -270,6 +276,7 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
 
     return (
         <Sheet>
+            <DaiDeLuyen d={thamDe} ghi={ghi} />
             <div className={`${LE} pt-6 pb-4`}>
                 <Link to="/noi" className="inline-flex min-h-11 items-center gap-1 text-label font-semibold text-ink-2 hover:text-ink">
                     <ChevronLeft size={18} aria-hidden="true" />

@@ -170,4 +170,19 @@ describe('Bài viết: một đề', () => {
         fireEvent.change(ta, { target: { value: 'Mein Entwurf' } });
         await waitFor(() => expect(window.localStorage.getItem('viet-nhap:5')).toBe('Mein Entwurf'));
     });
+
+    it('G5 tuần 8: mở từ đề luyện thì có dải đề, nộp gửi exam_attempt, exam_part; recorded đổi câu', async () => {
+        const goi = giaApi({
+            'GET /api/v1/toi': () => ({ json: { data: toiMau({ ai: SAN_SANG }) } }),
+            'GET /api/v1/viet/5': () => ({ json: { data: DE } }),
+            'POST /api/v1/viet/5/nop': () => ({ status: 201, json: { data: BAI_1, meta: META, quota: { limit: 10, used: 1, reset_at: 0 }, exam: { recorded: true } } }),
+        });
+        renderAppCoTaiKhoan('/viet/5?de=3&luot=40&phan=9');
+        const ta = await o();
+        expect(screen.getByText(/Bạn đang làm một đề luyện/)).toBeTruthy();
+        fireEvent.change(ta, { target: { value: 'Liebe Lena ich habe gegangen.' } });
+        fireEvent.keyDown(ta, { key: 'Enter', ctrlKey: true });
+        expect(await screen.findByText('Đã ghi kết quả phần này vào đề.')).toBeTruthy();
+        expect(goi.find((g) => g.method === 'POST')?.body).toEqual({ text: 'Liebe Lena ich habe gegangen.', exam_attempt: 40, exam_part: 9 });
+    });
 });

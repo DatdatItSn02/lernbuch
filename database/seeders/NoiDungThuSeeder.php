@@ -72,6 +72,67 @@ class NoiDungThuSeeder extends Seeder
         self::baiDocMau();
         self::deVietMau();
         self::deNoiMau();
+        self::cauHoiNgheMau();
+        self::deLuyenMau();
+    }
+
+    /** Hai câu nghe hiểu đã xuất bản cho bài "Im Café" (G5 tuần 8); chạy lại không nhân đôi. */
+    public const CAU_HOI_NGHE_MAU = [
+        ['main', 1, 'Was möchte die Person?', 'einen Kaffee', ['einen Tee', 'ein Wasser'], 'Ich hätte gern einen Kaffee.'],
+        ['detail', 2, 'Welche Tageszeit ist es?', 'Morgen', ['Abend', 'Nacht'], 'Guten Morgen.'],
+    ];
+
+    public static function cauHoiNgheMau(): void
+    {
+        $bai = DB::table('listening_clips')->whereNull('owner_user_id')->where('title', 'Im Café')->value('id');
+
+        if ($bai === null) {
+            return;
+        }
+
+        foreach (self::CAU_HOI_NGHE_MAU as [$kieu, $thuTu, $hoi, $dapAn, $sai, $chung]) {
+            if (DB::table('listening_questions')->where('clip_id', $bai)->where('question', $hoi)->exists()) {
+                continue;
+            }
+
+            DB::table('listening_questions')->insert([
+                'clip_id' => $bai, 'sort' => $thuTu, 'kind' => $kieu, 'question' => $hoi, 'answer' => $dapAn,
+                'distractors' => json_encode($sai, JSON_UNESCAPED_UNICODE), 'evidence' => $chung, 'origin' => 'manual',
+                'status' => 'published', 'reviewed_at' => time(), 'created_at' => time(), 'updated_at' => time(),
+            ]);
+        }
+    }
+
+    /** Đề luyện mẫu "Übungstest A1" (G5 tuần 8, e2e g5-tuan8.spec.ts): bốn phần 25 điểm từ nội dung mẫu; chạy lại không nhân đôi. */
+    public static function deLuyenMau(): void
+    {
+        if (DB::table('exam_sets')->where('lang', NoiDung::LANG)->where('title', 'Übungstest A1')->exists()) {
+            return;
+        }
+
+        $phan = [
+            ['read', DB::table('reading_texts')->where('title', 'Im Supermarkt')->value('id')],
+            ['listen', DB::table('listening_clips')->whereNull('owner_user_id')->where('title', 'Im Café')->value('id')],
+            ['write', DB::table('writing_tasks')->where('title', 'E-Mail: Einladung zum Geburtstag')->value('id')],
+            ['speak', DB::table('speaking_tasks')->where('title', 'Sich vorstellen')->value('id')],
+        ];
+
+        if (in_array(null, array_column($phan, 1), true)) {
+            return;
+        }
+
+        $bay = time();
+        $de = (int) DB::table('exam_sets')->insertGetId([
+            'lang' => NoiDung::LANG, 'title' => 'Übungstest A1', 'intro' => 'Đề mẫu bốn kỹ năng.', 'level' => 1, 'minutes' => 20,
+            'pass_percent' => 60, 'status' => 'published', 'sort' => 1, 'created_at' => $bay, 'updated_at' => $bay, 'published_at' => $bay,
+        ]);
+
+        foreach ($phan as $i => [$kyNang, $noiDung]) {
+            DB::table('exam_parts')->insert([
+                'set_id' => $de, 'sort' => $i + 1, 'skill' => $kyNang, 'content_id' => (int) $noiDung, 'points' => 25,
+                'created_at' => $bay, 'updated_at' => $bay,
+            ]);
+        }
     }
 
     /** Hai bài nghe của thư viện cho G5 tuần 3 (e2e g5-tuan3.spec.ts): file im lặng 3 giây và một bài YouTube; chạy lại không nhân đôi. */

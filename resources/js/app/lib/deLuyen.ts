@@ -1,0 +1,117 @@
+// Đề luyện (G5 tuần 8): kiểu dữ liệu, lời gọi API /de-luyen, tham số đề mang theo khi mở màn của một phần.
+import { useSearchParams } from 'react-router';
+import { api } from './api';
+import { quenDaTai } from './useApi';
+
+export type KyNang = 'read' | 'listen' | 'write' | 'speak';
+
+export const CAC_KY_NANG: KyNang[] = ['read', 'listen', 'write', 'speak'];
+
+export type DeTomTat = {
+    id: number;
+    title: string;
+    level: string | null;
+    minutes: number;
+    parts: number;
+    skills: KyNang[];
+    attempts: number;
+    best: { percent: number; passed: boolean } | null;
+    doing: boolean;
+};
+
+export type PhanDe = { id: number; skill: KyNang; title: string; points: number; content_id: number };
+
+export type PhanLuot = PhanDe & { done: boolean; score: number | null; detail: Record<string, number> | null };
+
+export type LuotDe = {
+    id: number;
+    set_id: number;
+    no: number;
+    status: 'doing' | 'done';
+    started_at: number;
+    deadline_at: number;
+    finished_at: number | null;
+    parts: PhanLuot[];
+    skills: { skill: KyNang; score: number; max: number; percent: number }[];
+    score: number | null;
+    max: number | null;
+    percent: number | null;
+    passed: boolean | null;
+};
+
+export type LuotDaLam = { id: number; no: number; finished_at: number; percent: number; passed: boolean };
+
+export type DeChiTiet = {
+    id: number;
+    title: string;
+    intro: string | null;
+    level: string | null;
+    minutes: number;
+    pass_percent: number;
+    max: number;
+    parts: PhanDe[];
+    attempts: LuotDaLam[];
+    doing: LuotDe | null;
+    quota: { limit: number; used: number } | null;
+};
+
+/** Phần máy chủ trả thêm khi lượt nộp mang tham số của đề. */
+export type KetQuaGhiDe = { recorded: boolean };
+
+/** Thân thêm vào lượt nộp của một phần: rỗng khi không làm đề. */
+export type ThanDe = { exam_attempt?: number; exam_part?: number };
+
+export type ThamSoDe = { de: number; luot: number; phan: number };
+
+async function sauKhiGhi<T>(p: Promise<T>): Promise<T> {
+    const kq = await p;
+    quenDaTai();
+    return kq;
+}
+
+export const apiDe = {
+    batDau: (id: number) => sauKhiGhi(api.gui<{ data: LuotDe }>(`/de-luyen/${id}/bat-dau`, {})),
+    luot: (luot: number) => api.lay<{ data: LuotDe }>(`/de-luyen/luot/${luot}`),
+    nop: (luot: number) => sauKhiGhi(api.gui<{ data: LuotDe }>(`/de-luyen/luot/${luot}/nop`, {})),
+};
+
+const SO = /^[1-9]\d{0,17}$/;
+
+/** Đọc ba tham số de, luot, phan từ địa chỉ; thiếu hay sai một cái thì null. */
+export function docThamSoDe(p: URLSearchParams): ThamSoDe | null {
+    const [de, luot, phan] = ['de', 'luot', 'phan'].map((k) => p.get(k) ?? '');
+    if (!SO.test(de) || !SO.test(luot) || !SO.test(phan)) return null;
+    return { de: Number(de), luot: Number(luot), phan: Number(phan) };
+}
+
+export function useThamSoDe(): ThamSoDe | null {
+    const [p] = useSearchParams();
+    return docThamSoDe(p);
+}
+
+export function thanDe(d: ThamSoDe | null): ThanDe {
+    return d ? { exam_attempt: d.luot, exam_part: d.phan } : {};
+}
+
+const DUONG: Record<KyNang, (id: number) => string> = {
+    read: (id) => `/doc/${id}`,
+    listen: (id) => `/nghe/${id}/cau-hoi`,
+    write: (id) => `/viet/${id}`,
+    speak: (id) => `/noi/${id}`,
+};
+
+/** Đường tới màn của một phần, kèm ba tham số của đề. */
+export function duongPhan(de: number, luot: number, p: Pick<PhanDe, 'id' | 'skill' | 'content_id'>): string {
+    return `${DUONG[p.skill](p.content_id)}?de=${de}&luot=${luot}&phan=${p.id}`;
+}
+
+/** Đường tới bài đã nộp của phần Viết, Nói (màn của đề viết, đề nói hiện các lần nộp). */
+export function duongBaiNop(p: Pick<PhanDe, 'skill' | 'content_id'>): string | null {
+    return p.skill === 'write' ? `/viet/${p.content_id}` : p.skill === 'speak' ? `/noi/${p.content_id}` : null;
+}
+
+/** Giây còn lại dạng mm:ss (giờ trên 60 phút vẫn ghi bằng phút). */
+export function dongHo(giay: number): string {
+    const g = Math.max(0, Math.floor(giay));
+    return `${String(Math.floor(g / 60)).padStart(2, '0')}:${String(g % 60).padStart(2, '0')}`;
+}

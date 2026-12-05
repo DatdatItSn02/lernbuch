@@ -166,4 +166,23 @@ describe('Hôm nay: số liệu thật từ máy chủ', () => {
         await waitFor(() => expect(screen.getByText('9/20 thẻ')).toBeTruthy());
         expect(goi.filter((g) => g.url === '/api/v1/hom-nay')).toHaveLength(2);
     });
+
+    it('G5 tuần 8: có skill_tip thì có dòng gợi ý kỹ năng dẫn tới màn luyện; không có thì không', async () => {
+        mo({ skill_tip: { skill: 'read', reason: 'low', score: 55, to: '/doc' } });
+        await tieuDe();
+        const a = screen.getByRole('link', { name: 'Nên luyện đọc: 7 ngày qua bạn đạt trung bình 55%.' });
+        expect(a.getAttribute('href')).toBe('/doc');
+    });
+
+    it('G5 tuần 8: kỹ năng chưa luyện', async () => {
+        mo({ skill_tip: { skill: 'listen', reason: 'none', score: null, to: '/nghe' } });
+        await tieuDe();
+        expect(screen.getByRole('link', { name: 'Nên luyện nghe: 7 ngày qua bạn chưa luyện.' }).getAttribute('href')).toBe('/nghe');
+    });
+
+    it('G5 tuần 8: không có skill_tip thì không có dòng gợi ý', async () => {
+        mo();
+        await tieuDe();
+        expect(screen.queryByText(/Nên luyện/)).toBeNull();
+    });
 });

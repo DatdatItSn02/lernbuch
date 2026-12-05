@@ -1,5 +1,6 @@
 // Bài đọc (G5 tuần 5): kiểu dữ liệu và lời gọi API /doc. GET không bao giờ có đáp án; chấm ở máy chủ.
 import { api } from './api';
+import type { KetQuaGhiDe, ThanDe } from './deLuyen';
 import { quenDaTai } from './useApi';
 
 export type KieuBaiDoc = 'story' | 'news';
@@ -35,6 +36,7 @@ export type KetQuaDoc = {
     total: number;
     saved: boolean;
     results: { question_id: number; correct: boolean; answer: string; evidence: string | null }[];
+    exam?: KetQuaGhiDe;
 };
 
 async function sauKhiGhi<T>(p: Promise<T>): Promise<T> {
@@ -46,5 +48,6 @@ async function sauKhiGhi<T>(p: Promise<T>): Promise<T> {
 export const apiDoc = {
     // Đã đọc và điểm đổi dòng ở danh sách: quên bản đã tải để lần mở sau lấy bản mới
     daDoc: (id: number, read: boolean) => sauKhiGhi(api.sua<{ data: { read: boolean } }>(`/doc/${id}/da-doc`, { read })),
-    traLoi: (id: number, answers: { question_id: number; choice: string }[]) => sauKhiGhi(api.gui<{ data: KetQuaDoc }>(`/doc/${id}/tra-loi`, { answers })),
+    traLoi: (id: number, answers: { question_id: number; choice: string }[], de: ThanDe = {}) =>
+        sauKhiGhi(api.gui<{ data: KetQuaDoc }>(`/doc/${id}/tra-loi`, { answers, ...de })),
 };

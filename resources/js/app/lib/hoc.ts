@@ -1,4 +1,5 @@
 // Kiểu dữ liệu của API học (/api/v1/hom-nay, /hoc/phien, /hoc/con-lai, /hoc/luot-cham).
+import type { KyNang } from './deLuyen';
 import type { NgonNguNghia, TenGon, TheTomTat } from './noiDung';
 import type { Fsrs } from './srs';
 
@@ -82,6 +83,8 @@ export type HomNayData = {
     /** G3 tuần 7, chỉ có khi khác trung tính: số lượt đóng băng đang có; mã huy hiệu nhận hôm nay. */
     freezes?: number;
     badges_today?: string[];
+    /** G5 tuần 8: kỹ năng nên luyện (7 ngày qua chưa luyện hoặc điểm trung bình dưới 70); chỉ có khi có gợi ý. */
+    skill_tip?: { skill: KyNang; reason: 'none' | 'low'; score: number | null; to: string };
 };
 
 /** Số thẻ ôn của phiên hôm nay: số đến hạn, bị cắt theo giới hạn ôn mỗi ngày nếu có. */

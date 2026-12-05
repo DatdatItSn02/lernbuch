@@ -1,6 +1,7 @@
 // Bài viết theo đề (G5 tuần 6): kiểu dữ liệu, lời gọi API /viet, bản nháp trong máy.
 import type { LoiSua, MetaAi } from './ai';
 import { api } from './api';
+import type { KetQuaGhiDe, ThanDe } from './deLuyen';
 import { quenDaTai } from './useApi';
 
 export type DeVietTomTat = { id: number; title: string; level: string | null; min_words: number; attempts: number; last: { score: number; max: number } | null };
@@ -36,15 +37,15 @@ export type DeVietChiTiet = {
     quota: LuotViet;
 };
 
-export type KetQuaNop = { data: BaiNop; meta: MetaAi; quota: LuotViet };
+export type KetQuaNop = { data: BaiNop; meta: MetaAi; quota: LuotViet; exam?: KetQuaGhiDe };
 
 export const BAI_TOI_DA = 2500;
 
 export const apiViet = {
     bai: (deId: number, baiId: number) => api.lay<{ data: BaiNop }>(`/viet/${deId}/bai/${baiId}`),
     // Bài nộp đổi dòng ở danh sách và chi tiết: quên bản đã tải
-    nop: async (deId: number, text: string) => {
-        const kq = await api.gui<KetQuaNop>(`/viet/${deId}/nop`, { text });
+    nop: async (deId: number, text: string, de: ThanDe = {}) => {
+        const kq = await api.gui<KetQuaNop>(`/viet/${deId}/nop`, { text, ...de });
         quenDaTai();
         return kq;
     },

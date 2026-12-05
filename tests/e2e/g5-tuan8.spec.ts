@@ -1,0 +1,125 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page, type TestInfo } from '@playwright/test';
+import { chupDu, dangNhap, emailHoc } from './phien';
+
+// G5 tuần 8, mục tự kiểm 13 trên trình duyệt thật, hai cỡ màn hình, tài khoản 32 (AI dùng được ngay, gói Premium; NguoiHocThuSeeder
+// xoá lượt làm đề, bài viết, lượt nói, tiến độ đọc mỗi lần chạy; đề mẫu "Übungstest A1" ở NoiDungThuSeeder::deLuyenMau). Micro giả
+// của Chromium, bộ chấm giả và AI giả ở máy chủ. Đọc 2/3 câu đúng (17/25), nghe 2/2 (25/25), viết 16/20 (20/25), nói 78 (20/25):
+// tổng 82%, Đạt. Ba màn mới đạt WCAG 2.2 AA ở hai nền, không tràn ngang, không lỗi console, không vi phạm CSP.
+
+test.use({ storageState: { cookies: [], origins: [] } });
+test.describe.configure({ timeout: 180_000 });
+
+const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+const BAI_VIET = 'Liebe Lena, ich habe am Samstag Geburtstag und mache eine Party. Kommst du? Viele Grüße, Anna';
+
+function ghiLoi(page: Page) {
+    const loi: string[] = [];
+    page.on('pageerror', (e) => loi.push(String(e)));
+    page.on('console', (m) => {
+        if (m.type() === 'error' || /Content Security Policy|Refused to/i.test(m.text())) loi.push(m.text());
+    });
+    return loi;
+}
+
+async function kiem(page: Page, info: TestInfo, ten: string) {
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; }' });
+    for (const theme of ['light', 'dark'] as const) {
+        await page.evaluate((t) => (document.documentElement.dataset.theme = t), theme);
+        const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
+        expect(
+            violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`),
+            `${ten} (${theme})`,
+        ).toEqual([]);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), `tràn ngang ở ${ten} (${theme})`).toBeLessThanOrEqual(0);
+    }
+    await page.evaluate(() => (document.documentElement.dataset.theme = 'light'));
+    await chupDu(page, info, `g5-tuan8-${ten}`);
+}
+
+async function chon(page: Page, cau: string, luaChon: string) {
+    await page.getByRole('group', { name: new RegExp(cau.replace(/[?.]/g, '\\$&')) }).getByRole('radio', { name: luaChon, exact: true }).check();
+}
+
+async function veDe(page: Page, diem: string) {
+    await expect(page.getByText('Đã ghi kết quả phần này vào đề.')).toBeVisible({ timeout: 15_000 });
+    await page.getByRole('link', { name: 'Quay lại đề' }).click();
+    await expect(page.getByRole('timer')).toBeVisible();
+    await expect(page.getByText(`Đã nộp · ${diem}`)).toBeVisible();
+}
+
+test('Bài tập → Đề luyện → làm bốn phần ở các màn đã có → nộp đề bằng bàn phím → kết quả 82%, Đạt; danh sách và Hôm nay', async ({ page }, info) => {
+    const loi = ghiLoi(page);
+    await page.addInitScript(() => {
+        (window as unknown as { __csp: string[] }).__csp = [];
+        document.addEventListener('securitypolicyviolation', (e) => (window as unknown as { __csp: string[] }).__csp.push(`${e.violatedDirective} ${e.blockedURI}`));
+    });
+    await dangNhap(page, emailHoc(info.project.name, 32));
+
+    await page.goto('/app/bai-tap');
+    await page.getByRole('link', { name: /Đề luyện/ }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Đề luyện' })).toBeVisible();
+    await expect(page.getByText('A1 · 20 phút · 4 phần · Chưa làm')).toBeVisible();
+    await kiem(page, info, 'danh-sach');
+
+    await page.getByRole('link', { name: 'Übungstest A1' }).click();
+    await page.getByRole('button', { name: 'Bắt đầu làm' }).click();
+    await expect(page.getByRole('timer')).toContainText(/Còn (20:00|19:5\d)/);
+    await kiem(page, info, 'dang-lam');
+
+    // Đọc: hai câu đúng, một câu sai
+    await page.getByRole('link', { name: 'Làm phần này' }).first().click();
+    await expect(page.getByText(/Bạn đang làm một đề luyện/)).toBeVisible();
+    await chon(page, 'Worum geht es im Text?', 'Anna kauft im Supermarkt ein.');
+    await chon(page, 'Was findet Anna nicht?', 'die Milch');
+    await chon(page, 'Wie bezahlt Anna?', 'bar');
+    await page.getByRole('button', { name: 'Nộp bài' }).click();
+    await veDe(page, '17/25');
+
+    // Nghe hiểu: hai câu đúng
+    await page.getByRole('link', { name: 'Làm phần này' }).first().click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Nghe hiểu: Im Café');
+    await kiem(page, info, 'nghe-hieu');
+    await chon(page, 'Was möchte die Person?', 'einen Kaffee');
+    await chon(page, 'Welche Tageszeit ist es?', 'Morgen');
+    await page.getByRole('button', { name: 'Nộp bài' }).click();
+    await veDe(page, '25/25');
+
+    // Viết: bài không có "deshalb" (AI giả 16/20)
+    await page.getByRole('link', { name: 'Làm phần này' }).first().click();
+    const o = page.getByLabel('Bài viết của bạn');
+    await o.click();
+    await page.keyboard.type(BAI_VIET);
+    await page.keyboard.press('Control+Enter');
+    await expect(page.getByText('Tổng điểm: 16/20')).toBeVisible({ timeout: 15_000 });
+    await veDe(page, '20/25');
+
+    // Nói: khoảng 2 giây (bộ chấm giả 78)
+    await page.getByRole('link', { name: 'Làm phần này' }).first().click();
+    await page.getByRole('button', { name: 'Bắt đầu nói' }).click();
+    await expect(page.getByText(/Đang ghi 2\/30 giây/)).toBeVisible({ timeout: 5000 });
+    await page.getByRole('button', { name: 'Dừng và nộp' }).click();
+    await expect(page.getByText('Điểm tổng: 78/100')).toBeVisible({ timeout: 15_000 });
+    await veDe(page, '20/25');
+
+    // Nộp đề bằng bàn phím
+    await page.getByRole('button', { name: 'Nộp đề' }).press('Enter');
+    await page.getByRole('group').getByRole('button', { name: 'Nộp đề' }).press('Enter');
+    await expect(page.getByRole('heading', { name: 'Kết quả lượt 1' })).toBeFocused();
+    await expect(page.getByText('Tổng: 82% (82/100)')).toBeVisible();
+    await expect(page.getByText('Đạt', { exact: true })).toBeVisible();
+    await expect(page.getByRole('table', { name: 'Điểm từng kỹ năng' })).toBeVisible();
+    await expect(page.getByRole('table', { name: 'Điểm từng phần' })).toBeVisible();
+    await kiem(page, info, 'ket-qua');
+
+    await page.getByRole('link', { name: 'Về danh sách đề luyện' }).click();
+    await expect(page.getByText('A1 · 20 phút · 4 phần · 1 lượt · cao nhất 82% · Đạt')).toBeVisible();
+
+    // Hôm nay có dòng gợi ý kỹ năng
+    await page.goto('/app/hom-nay');
+    await expect(page.getByRole('link', { name: /^Nên luyện / })).toBeVisible();
+
+    expect(await page.evaluate(() => (window as unknown as { __csp: string[] }).__csp)).toEqual([]);
+    expect(loi).toEqual([]);
+});
