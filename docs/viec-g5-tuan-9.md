@@ -245,24 +245,24 @@ Chữ của trang quản trị chỉ có tiếng Việt, đã ghi ở 1.2 và 1.
 
 ### Đợt 1: máy chủ
 
-- [ ] 1.1: migration, `schema.sql`, số đếm.
-- [ ] 1.2: hai model, `LoTrinh`, `KyNangYeu::coAi`.
-- [ ] 1.3: `LoTrinhController`, 3 route, `KhoaHoc::luuMucTieu`, khoá `path` ở `GET toi` và `GET hom-nay`, bảng route của test.
-- [ ] 1.4: `LoTrinhResource`, `MucRelationManager`, `KhungDeXuat`, nút nhập khung.
-- [ ] Helper và test Pest ở mục 3 (dòng 1 đến 8). `php -l`, đẩy, đọc CI.
+- [x] 1.1: migration, `schema.sql`, số đếm.
+- [x] 1.2: hai model, `LoTrinh`, `KyNangYeu::coAi`.
+- [x] 1.3: `LoTrinhController`, 3 route, `KhoaHoc::luuMucTieu`, khoá `path` ở `GET toi` và `GET hom-nay`, bảng route của test.
+- [x] 1.4: `LoTrinhResource`, `MucRelationManager`, `KhungDeXuat`, nút nhập khung.
+- [x] Helper và test Pest ở mục 3 (dòng 1 đến 8). `php -l`, đẩy, đọc CI.
 
 ### Đợt 2: app
 
-- [ ] 1.5: `lib/loTrinh.ts`, hai màn, route, mục ở `Shell`, dòng ở Hôm nay; chữ ở 1.7.
-- [ ] Test Vitest ở mục 3 (dòng 9 đến 11). `eslint`, `tsc`, `vitest`, đẩy, đọc CI.
+- [x] 1.5: `lib/loTrinh.ts`, hai màn, route, mục ở `Shell`, dòng ở Hôm nay; chữ ở 1.7.
+- [x] Test Vitest ở mục 3 (dòng 9 đến 11). `eslint`, `tsc`, `vitest`, đẩy, đọc CI.
 
 ### Đợt 3: kiểm
 
-- [ ] Seeder: tài khoản 33, `loTrinhMau()` (1.8).
-- [ ] `tests/e2e/g5-tuan9.spec.ts` (mục 3 dòng 12); thêm `/app/lo-trinh` vào `tests/e2e/bao-mat.spec.ts`. Test trình duyệt cũ còn đạt (Hôm nay của các tài khoản thử nay có thêm dòng lộ trình; thanh bên có thêm mục).
-- [ ] `dien-tap` trên nhánh: migration chạy xong; hai bảng mới 0 dòng; `user_courses` không đổi số dòng; bảng khác của người học không đổi.
-- [ ] Lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính trên hai màn mới, hai cỡ màn hình (cảnh báo `body-text-viewport-edge` của bản DOM đã lưu là nền, bỏ qua); `nightly`.
-- [ ] `huong-dan-lam-viec.md` (bảng "Có thêm từ tuần 9 của G5"; bẫy mới nếu gặp), `lo-trinh-g5.md`, `viec-cua-nguoi-dung.md` (việc mới: chọn người duyệt khung; bấm "Nhập khung đề xuất"; gắn nội dung vào vài module A1 rồi xuất bản; xem màn Lộ trình), dòng "Việc đang làm" của `CLAUDE.md`, ghi chú mục 5.
+- [x] Seeder: tài khoản 33, `loTrinhMau()` (1.8).
+- [x] `tests/e2e/g5-tuan9.spec.ts` (mục 3 dòng 12); thêm `/app/lo-trinh` vào `tests/e2e/bao-mat.spec.ts`. Test trình duyệt cũ còn đạt (Hôm nay của các tài khoản thử nay có thêm dòng lộ trình; thanh bên có thêm mục).
+- [x] `dien-tap` trên nhánh: migration chạy xong; hai bảng mới 0 dòng; `user_courses` không đổi số dòng; bảng khác của người học không đổi.
+- [x] Lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính trên hai màn mới, hai cỡ màn hình (cảnh báo `body-text-viewport-edge` của bản DOM đã lưu là nền, bỏ qua); `nightly`.
+- [x] `huong-dan-lam-viec.md` (bảng "Có thêm từ tuần 9 của G5"; bẫy mới nếu gặp), `lo-trinh-g5.md`, `viec-cua-nguoi-dung.md` (việc mới: chọn người duyệt khung; bấm "Nhập khung đề xuất"; gắn nội dung vào vài module A1 rồi xuất bản; xem màn Lộ trình), dòng "Việc đang làm" của `CLAUDE.md`, ghi chú mục 5.
 
 ## 3. Tự kiểm tuần 9 và file test
 
@@ -291,6 +291,11 @@ Chữ của trang quản trị chỉ có tiếng Việt, đã ghi ở 1.2 và 1.
 ## 5. Ghi chú
 
 (Opus ghi ở đây những chỗ làm khác file này và lý do.)
+
+- Opus, lúc làm: **không thêm mục "Lộ trình" lên thanh trên**. Thêm mục thứ chín làm thanh trên của máy tính (1280 px, có Hỏi AI) chật, đè lên nút Góp ý; axe báo lỗi tương phản ở 11 test trình duyệt. Lộ trình vào từ dòng ở Hôm nay; đang ở Lộ trình thì mục Hôm nay sáng (`cung`). Khoá `path` của `GET toi` vẫn giữ để sau dùng.
+- Opus, lúc làm: module "xong" khi mọi mục xong (không dựa vào `percent` làm tròn bằng 100).
+- Opus, lúc làm: test trình duyệt không gọi thẳng API (Sanctum cần Referer của app); kiểm module nháp và module không có mục bằng chữ không hiện trên trang.
+- Opus, lúc làm: `dien-tap` đạt (`71c6e9e`): migration 3 giây, hai bảng mới 0 dòng, `user_courses` và các bảng khác không đổi số dòng.
 
 - Fable, lúc soạn: khung 54 module chỉ có tên tiếng Anh trong gói; tên tiếng Việt trong `khung-lo-trinh.json` do Fable dịch, chưa ai duyệt. Nhánh của từng module đặt máy móc theo cấp mà gói ghi cho nhánh (vd nhánh công việc gồm mọi module A2 đến C1), nên lúc đầu các nhánh chỉ khác nhau ở khoảng cấp; người duyệt bỏ bớt nhánh ở từng module trong quản trị.
 - Fable, lúc soạn: "trình độ từng kỹ năng" làm thành bảng đếm nội dung đã làm ở từng cấp, vì kế hoạch G5 yêu cầu không hiện phần trăm hoàn thành thành cấp CEFR. Muốn có xếp lớp thật thì cần bài kiểm tra xếp lớp, để việc sau.

@@ -381,6 +381,7 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 **PHP, Pint, Larastan**
 
 - `GET doc/{id}` không bao giờ có `answer`, `evidence`, `distractors`; thứ tự lựa chọn tính từ mã câu (`BaiDoc::luaChon`, md5), nên giữ nguyên qua các lần gọi. Test so lựa chọn theo tên, đừng theo vị trí.
+- Vitest với `vi.useFakeTimers({ toFake: [..., 'setInterval'] })`: `findBy...` của testing-library dò lại bằng `setInterval` (đang bị giả) nên có thể không bao giờ thấy phần tử mới trên máy CI bận; dùng `vi.waitFor(...)` (tự đẩy đồng hồ giả).
 - Filament `->defaultSort(closure)` của bảng: tham số phải tên `$query` (Filament truyền theo tên); đặt tên khác thì nhận null và trang danh sách hỏng.
 - Filament: luật `rules([closure])` không chạy khi ô trống; điều kiện "bắt buộc khi xuất bản" phải dùng `required(fn (Get $get) => ...)`. Mô tả hộp xác nhận kiểm bằng `assertActionExists('ten', fn (Action $a) => str_contains((string) $a->getModalDescription(), ...))`, đừng `assertSee` (hộp chưa vẽ).
 - Pest: dataset là closure mà tham số test gõ kiểu `Closure` thì Pest truyền nguyên closure, không gọi trước; đừng bọc thêm `fn () =>`.
