@@ -800,6 +800,22 @@ dat	pest	-	tests/Feature/DauBaoMatTest.php	CORS: Access-Control-Allow-Origin lu�
 dat	pest	-	tests/Feature/DauBaoMatTest.php	HSTS chỉ khi HTTPS; HTTP ở máy dev thì không có
 dat	pest	-	tests/Feature/DauBaoMatTest.php	lỗi 404 và 500 cũng có đầu bảo mật
 dat	pest	-	tests/Feature/DauBaoMatTest.php	G5 tuần 3: CSP của web có frame-src đúng youtube-nocookie, không mở thêm script hay connect; /admin không có frame-src
+dat	pest	-	tests/Feature/DeLuyenApiTest.php	đề nháp, đã ẩn, đã xoá, đề không còn phần nào dùng được: không có trong danh sách và 404 ở cả hai route có {id}
+dat	pest	-	tests/Feature/DeLuyenApiTest.php	danh sách: xếp theo cấp (chưa xếp cấp cuối), sort; parts và skills chỉ tính phần còn dùng được
+dat	pest	-	tests/Feature/DeLuyenApiTest.php	chi tiết: đủ khoá, tên phần lấy từ nội dung khi trống, max là tổng điểm, quota
+dat	pest	-	tests/Feature/DeLuyenApiTest.php	attempts, best, doing theo từng người; no theo thứ tự làm, mới nhất trước
+dat	pest	-	tests/Feature/DeLuyenApiTest.php	khách xem thử thấy đề, không có lượt, không có quota
+dat	pest	-	tests/Feature/DeLuyenQuanTriTest.php	tạo, sửa: chuẩn hoá; chưa có phần thì không xuất bản được, có phần thì được; published_at; nhật ký
+dat	pest	-	tests/Feature/DeLuyenQuanTriTest.php	phút, mức đạt sai báo đúng ô, không lưu with data set "dataset "phút 4""
+dat	pest	-	tests/Feature/DeLuyenQuanTriTest.php	phút, mức đạt sai báo đúng ô, không lưu with data set "dataset "phút 241""
+dat	pest	-	tests/Feature/DeLuyenQuanTriTest.php	phút, mức đạt sai báo đúng ô, không lưu with data set "dataset "mức đạt 0""
+dat	pest	-	tests/Feature/DeLuyenQuanTriTest.php	phút, mức đạt sai báo đúng ô, không lưu with data set "dataset "mức đạt 101""
+dat	pest	-	tests/Feature/DeLuyenQuanTriTest.php	phút, mức đạt sai báo đúng ô, không lưu with data set "dataset "tên trống""
+dat	pest	-	tests/Feature/DeLuyenQuanTriTest.php	bảng con: thêm phần đủ bốn kỹ năng; sai kỹ năng, trùng nội dung, nội dung nháp, bài nghe không có câu hỏi báo lỗi
+dat	pest	-	tests/Feature/DeLuyenQuanTriTest.php	bảng con: điểm 0 và 101 báo lỗi; phần thứ 13 bị từ chối; xoá phần
+dat	pest	-	tests/Feature/DeLuyenQuanTriTest.php	bảng con: nội dung bị ẩn hiện chữ "không còn dùng được"
+dat	pest	-	tests/Feature/DeLuyenQuanTriTest.php	người không có quyền xuất bản không đổi được trạng thái; vai trò không có quyền nội dung 403
+dat	pest	-	tests/Feature/DeLuyenQuanTriTest.php	xoá đề: xoá mềm, lượt làm của người học giữ nguyên; bảng hiện số lượt
 dat	pest	-	tests/Feature/DeNoiQuanTriTest.php	tạo, sửa: các ý lưu thành mảng, mở lại form thấy đúng chữ; xuất bản đặt published_at; nhật ký
 dat	pest	-	tests/Feature/DeNoiQuanTriTest.php	các ý sai, số giây sai, đề trống báo đúng ô, không lưu with data set "dataset "bảy ý""
 dat	pest	-	tests/Feature/DeNoiQuanTriTest.php	các ý sai, số giây sai, đề trống báo đúng ô, không lưu with data set "dataset "đề trống""
@@ -1008,6 +1024,28 @@ dat	pest	-	tests/Feature/KiemTraChatLuongTest.php	trang cần content.edit: biê
 dat	pest	-	tests/Feature/KiemTraChatLuongTest.php	bản dịch: đếm chuỗi chưa dịch (nhớ 10 phút) và bản máy chưa duyệt, mẫu nối tới trang sửa
 dat	pest	-	tests/Feature/KiemTraChatLuongTest.php	động từ chưa có dạng: thẻ động từ không dạng từ, không khớp bảng động từ thì tính; có dạng hay khớp nguyên mẫu thì không
 dat	pest	-	tests/Feature/KiemTraChatLuongTest.php	nguồn chưa rõ quyền (G3 tuần 8): đếm thẻ và bài đang hiện có nguồn unknown, forbidden hoặc không ghi nguồn; nguồn được phép, nháp, đã xoá thì không
+dat	pest	-	tests/Feature/KyNangYeuTest.php	không có nội dung nào thì null; chưa luyện gì thì nghe trước
+dat	pest	-	tests/Feature/KyNangYeuTest.php	đã luyện nghe thì sang đọc; rồi viết; rồi nói; chỉ xét kỹ năng có nội dung
+dat	pest	-	tests/Feature/KyNangYeuTest.php	người không dùng được AI không bao giờ ra viết, nói
+dat	pest	-	tests/Feature/KyNangYeuTest.php	mọi kỹ năng đã luyện: ra kỹ năng trung bình thấp nhất dưới 70; mọi trung bình từ 70 thì null
+dat	pest	-	tests/Feature/KyNangYeuTest.php	lượt cũ hơn 7 ngày không tính
+dat	pest	-	tests/Feature/KyNangYeuTest.php	GET hom-nay có skill_tip khi có, không có khoá khi null; khách không có
+dat	pest	-	tests/Feature/LamDeTest.php	bắt đầu: 201 rồi gọi lại 200 cùng lượt; hạn đúng; các phần chưa nộp
+dat	pest	-	tests/Feature/LamDeTest.php	khách xem thử bắt đầu: 403
+dat	pest	-	tests/Feature/LamDeTest.php	exam_prep: gói miễn phí mở được một đề; đề thứ hai 403 kèm limit; làm lại đề đã mở vẫn được
+dat	pest	-	tests/Feature/LamDeTest.php	ghi kết quả qua bốn route: 17/25, 25/25, 20/25, 20/25; tổng 82%, đạt; bảng kỹ năng
+dat	pest	-	tests/Feature/LamDeTest.php	bản dự phòng của bài nói cũng ghi được
+dat	pest	-	tests/Feature/LamDeTest.php	nộp lại cùng phần: recorded false, điểm cũ giữ nguyên
+dat	pest	-	tests/Feature/LamDeTest.php	không ghi khi điều kiện không khớp, nhưng lượt nộp chính vẫn thành công with data set "dataset "lượt của người khác""
+dat	pest	-	tests/Feature/LamDeTest.php	không ghi khi điều kiện không khớp, nhưng lượt nộp chính vẫn thành công with data set "dataset "phần của đề khác""
+dat	pest	-	tests/Feature/LamDeTest.php	không ghi khi điều kiện không khớp, nhưng lượt nộp chính vẫn thành công with data set "dataset "sai kỹ năng""
+dat	pest	-	tests/Feature/LamDeTest.php	không ghi khi điều kiện không khớp, nhưng lượt nộp chính vẫn thành công with data set "dataset "thiếu exam_part""
+dat	pest	-	tests/Feature/LamDeTest.php	không ghi khi điều kiện không khớp, nhưng lượt nộp chính vẫn thành công with data set "dataset "lượt không có""
+dat	pest	-	tests/Feature/LamDeTest.php	sai content_id: cùng kỹ năng nhưng bài khác thì không ghi
+dat	pest	-	tests/Feature/LamDeTest.php	lượt đã chốt, quá hạn hơn 60 giây: không ghi; trong 60 giây gia hạn vẫn ghi
+dat	pest	-	tests/Feature/LamDeTest.php	không có tham số thì không có khoá exam; tham số sai kiểu 422
+dat	pest	-	tests/Feature/LamDeTest.php	phần chưa làm tính 0; mức đạt 90 thì chưa đạt; phần bị gỡ nội dung không tính
+dat	pest	-	tests/Feature/LamDeTest.php	lượt làm đề của người khác, lượt của đề đã ẩn: 404 ở cả hai route có {luot}
 dat	pest	-	tests/Feature/LichFsrsTest.php	tắt (mặc định): lượt chấm tính theo 6 mức, S và D là NULL, API không có khoá fsrs
 dat	pest	-	tests/Feature/LichFsrsTest.php	bật: thẻ mới chấm Tốt, Dễ, Quên ra đúng S, D, mức, hạn ôn; Quên rồi ôn lại cùng ngày; kết quả lô có fsrs
 dat	pest	-	tests/Feature/LichFsrsTest.php	bật: thẻ mức cũ (S NULL) tự đổi ở lượt đầu; quên thì cộng lapses; API gửi giá trị đổi từ mức
@@ -1076,6 +1114,17 @@ dat	pest	-	tests/Feature/NgheApiTest.php	sửa lời thoại xoá tiến độ c
 dat	pest	-	tests/Feature/NgheApiTest.php	hạn mức: gói mở tạo được tới 50, bài thứ 51 báo nghe_du_so; gói free bài thứ 4 báo kèm limit 3; xoá một bài thì tạo lại được
 dat	pest	-	tests/Feature/NgheApiTest.php	G5 tuần 4: POST nghe/phu-de trả lời thoại đã tách câu; link lạ 422 ở url; meta.subtitles theo nguồn
 dat	pest	-	tests/Feature/NgheApiTest.php	G5 tuần 4: phụ đề — khách xem thử 403 và meta.subtitles sai; chưa đăng nhập 401; quá 10 lần một phút 429
+dat	pest	-	tests/Feature/NgheHieuTest.php	chi tiết bài thư viện có câu hỏi đã xuất bản, không lộ đáp án; danh sách có số câu khi lớn hơn 0
+dat	pest	-	tests/Feature/NgheHieuTest.php	bài riêng không có khoá questions dù có dòng câu hỏi
+dat	pest	-	tests/Feature/NgheHieuTest.php	chấm đúng, sai; không ghi bảng nào
+dat	pest	-	tests/Feature/NgheHieuTest.php	nộp sai dạng đều 422 ở answers with data set "dataset "thiếu câu""
+dat	pest	-	tests/Feature/NgheHieuTest.php	nộp sai dạng đều 422 ở answers with data set "dataset "thừa câu""
+dat	pest	-	tests/Feature/NgheHieuTest.php	nộp sai dạng đều 422 ở answers with data set "dataset "choice lạ""
+dat	pest	-	tests/Feature/NgheHieuTest.php	nộp sai dạng đều 422 ở answers with data set "dataset "trống""
+dat	pest	-	tests/Feature/NgheHieuTest.php	nghe hiểu: bài nháp, bài riêng của người khác 404; bài không có câu hỏi 422
+dat	pest	-	tests/Feature/NgheHieuTest.php	khách xem thử được chấm, không ghi gì
+dat	pest	-	tests/Feature/NgheHieuTest.php	quản trị: tạo, sửa, xoá câu nghe hiểu; xuất bản thì có người duyệt
+dat	pest	-	tests/Feature/NgheHieuTest.php	quản trị: lựa chọn sai trùng đáp án báo lỗi; câu thứ 21 bị từ chối
 dat	pest	-	tests/Feature/NgheThuVienTest.php	thư viện: chỉ bài đã xuất bản, xếp theo cấp (chưa xếp cấp cuối) rồi thứ tự; nháp, ẩn, xoá không có
 dat	pest	-	tests/Feature/NgheThuVienTest.php	chi tiết bài file có audio_url, bài YouTube có video_id; câu có mốc
 dat	pest	-	tests/Feature/NgheThuVienTest.php	kết quả: ghi mới, ghi lại tăng attempts và đổi passed; passed và failed đúng theo từng người
