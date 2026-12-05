@@ -1,4 +1,4 @@
-// G5 tuần 9, mục tự kiểm 9, 11: màn Lộ trình (nhánh, tổng, tiếp theo, các cấp, bảng kỹ năng) và mục Lộ trình ở thanh điều hướng.
+// G5 tuần 9, mục tự kiểm 9, 11: màn Lộ trình (nhánh, tổng, tiếp theo, các cấp, bảng kỹ năng); thanh điều hướng.
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import type { BanDo } from '../../lib/loTrinh';
@@ -118,16 +118,13 @@ describe('Lộ trình học', () => {
         expect(screen.queryByRole('progressbar')).toBeNull();
     });
 
-    it('thanh điều hướng có mục Lộ trình chỉ khi toi.path', async () => {
+    it('thanh điều hướng: không có mục riêng; đang ở Lộ trình thì Hôm nay sáng', async () => {
         mo(banDo());
-        const { unmount } = renderAppCoTaiKhoan('/lo-trinh');
-        const nav = (await screen.findAllByRole('navigation', { name: 'Điều hướng chính' }))[0];
-        await waitFor(() => expect(within(nav).getByRole('link', { name: 'Lộ trình' }).getAttribute('href')).toBe('/lo-trinh'));
-        unmount();
-
-        mo(banDo(), {}, toiMau());
         renderAppCoTaiKhoan('/lo-trinh');
         await screen.findByRole('heading', { level: 1, name: 'Lộ trình học' });
-        for (const nav2 of screen.getAllByRole('navigation', { name: 'Điều hướng chính' })) expect(within(nav2).queryByRole('link', { name: 'Lộ trình' })).toBeNull();
+        for (const nav of screen.getAllByRole('navigation', { name: 'Điều hướng chính' })) {
+            expect(within(nav).queryByRole('link', { name: /Lộ trình/ })).toBeNull();
+            expect(within(nav).getByRole('link', { name: 'Hôm nay' }).getAttribute('aria-current')).toBe('page');
+        }
     });
 });

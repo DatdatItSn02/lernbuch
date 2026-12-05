@@ -355,7 +355,6 @@ export const vi = {
         gopY: 'Góp ý',
         homNay: 'Hôm nay',
         chuDe: 'Chủ đề',
-        loTrinh: 'Lộ trình',
         nguPhap: 'Ngữ pháp',
         baiTap: 'Bài tập',
         traTu: 'Tra từ',

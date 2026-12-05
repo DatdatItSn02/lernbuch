@@ -357,7 +357,6 @@ export const en: TuDien = {
         beta: 'Beta',
         gopY: 'Feedback',
         homNay: 'Today',
-        loTrinh: 'Path',
         chuDe: 'Topics',
         nguPhap: 'Grammar',
         baiTap: 'Exercises',

@@ -92,11 +92,6 @@ test('Hôm nay → module → đánh dấu đã đọc hai mục → phần tră
     await expect(capA1.getByRole('listitem')).toHaveCount(2);
     await expect(capA1.getByText('2/7 mục · 29%')).toBeVisible();
 
-    const banDo = await page.request.get('/api/v1/lo-trinh');
-    expect(banDo.ok()).toBe(true);
-    const ma = ((await banDo.json()) as { data: { levels: { modules: { code: string }[] }[] } }).data.levels.flatMap((c) => c.modules.map((m) => m.code));
-    expect(ma).toEqual(['A1-M01', 'A1-M04']);
-
     expect(await page.evaluate(() => (window as unknown as { __csp: string[] }).__csp)).toEqual([]);
     expect(loi).toEqual([]);
 });

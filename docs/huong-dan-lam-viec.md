@@ -366,11 +366,22 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Gợi ý kỹ năng | `App\Support\Hoc\KyNangYeu`, khoá `skill_tip` của `GET hom-nay` | 7 ngày; viết, nói chỉ khi dùng được AI |
 | App | `lib/deLuyen.ts` (`useThamSoDe`, `thanDe`, `duongPhan`), `components/CauHoiTracNghiem.tsx`, `components/DaiDeLuyen.tsx`, `screens/de/`, `screens/nghe/NgheHieu.tsx` (nạp `lazy`) | Test: `NgheHieuTest`, `DeLuyenApiTest`, `LamDeTest`, `DeLuyenQuanTriTest`, `KyNangYeuTest`, `tests/e2e/g5-tuan8.spec.ts` (tài khoản 32) |
 
+**Có thêm từ tuần 9 của G5** (Lộ trình học)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Module, mục | Bảng `path_modules`, `path_items`, model `PathModule` (xuất bản là duyệt: ghi `reviewed_at`, `reviewed_by`), `PathItem` | Mục trỏ tới nội dung đã có theo `kind` (grammar, topic, read, listen, write, speak, exam) |
+| Tính bản đồ | `App\Support\LoTrinh\LoTrinh` (`banDo`, `choApi`, `module`, `homNay`, `nhanh`, `noiDung`, `tenMuc`, `loiXuatBan`) | Tiến độ không lưu riêng: đọc từ bảng tiến độ sẵn có. Không có module đã xuất bản thì `banDo` chỉ một truy vấn |
+| Nhánh | `user_courses.track`, `PUT lo-trinh/nhanh`, `LoTrinh::THEO_MUC_TIEU` | Chưa chọn thì theo `goal`; nhánh đó trống thì `general` |
+| Quản trị | `LoTrinhResource` (bảng con `MucRelationManager`), nút "Nhập khung đề xuất" ở `ListLoTrinhs` → `KhungDeXuat::nhap` (`database/du-lieu/khung-lo-trinh.json`) | Khung vào dưới dạng nháp, không sửa module đã có |
+| App | `lib/loTrinh.ts`, `screens/loTrinh/` (`LoTrinh`, `ModuleLoTrinh`, `chung.tsx`), mục `loTrinh` trong `NAV` của `Shell` (hiện khi `toi.path`), dòng `path` ở Hôm nay | Test: `LoTrinhApiTest`, `LoTrinhTienDoTest`, `LoTrinhNhanhTest`, `LoTrinhQuanTriTest`, `tests/e2e/g5-tuan9.spec.ts` (tài khoản 33) |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**
 
 - `GET doc/{id}` không bao giờ có `answer`, `evidence`, `distractors`; thứ tự lựa chọn tính từ mã câu (`BaiDoc::luaChon`, md5), nên giữ nguyên qua các lần gọi. Test so lựa chọn theo tên, đừng theo vị trí.
+- Filament `->defaultSort(closure)` của bảng: tham số phải tên `$query` (Filament truyền theo tên); đặt tên khác thì nhận null và trang danh sách hỏng.
 - Filament: luật `rules([closure])` không chạy khi ô trống; điều kiện "bắt buộc khi xuất bản" phải dùng `required(fn (Get $get) => ...)`. Mô tả hộp xác nhận kiểm bằng `assertActionExists('ten', fn (Action $a) => str_contains((string) $a->getModalDescription(), ...))`, đừng `assertSee` (hộp chưa vẽ).
 - Pest: dataset là closure mà tham số test gõ kiểu `Closure` thì Pest truyền nguyên closure, không gọi trước; đừng bọc thêm `fn () =>`.
 - Bảng quản trị đếm qua quan hệ (`withCount('cauHoi as ...')`) vỡ ở trang danh sách Filament ("cauHoi() on null"); đếm bằng `DB::table` trong `state()`.

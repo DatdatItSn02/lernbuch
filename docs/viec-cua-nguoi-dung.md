@@ -213,6 +213,15 @@ Sau phép đo, đọc `docs/do-loi-thoai.md` (Claude ghi kèm đề nghị bật
 3. Trên app: Bài tập → Đề luyện → mở đề → Bắt đầu làm → làm từng phần → Quay lại đề → Nộp đề. Xem điểm từng kỹ năng có hợp lý không.
 4. Gói miễn phí mở được 1 đề (làm lại đề đó không giới hạn); đổi ở trang Gói, quyền lợi "Đề luyện thi". Phần Viết, Nói vẫn trừ lượt AI hằng ngày.
 
+## 31. Lộ trình học (G5 tuần 9)
+
+Sau khi deploy, người học **chưa thấy** Lộ trình cho tới khi có module được xuất bản.
+
+1. Chọn người duyệt khung 54 module (quyết định 6 của G5). Khung là đề xuất của một AI khác; tên tiếng Việt do Claude dịch; nhánh của từng module đặt theo khoảng cấp, cần chỉnh.
+2. `/admin` → Nội dung → Lộ trình học → nút "Nhập khung đề xuất": thêm 54 module nháp.
+3. Mở vài module A1 → bảng "Nội dung của module" phía dưới → gắn bài ngữ pháp, chủ đề từ vựng, bài đọc, bài nghe, đề viết, đề nói, đề luyện đã xuất bản; sửa tên, nhánh nếu cần; đổi trạng thái sang "Đã xuất bản" (nghĩa là đã duyệt).
+4. Trên app: Hôm nay có dòng "Lộ trình học…", máy tính có mục "Lộ trình" trên thanh trên. Thử đổi nhánh và làm một mục để thấy phần trăm tăng.
+
 ## Nhắc thêm
 
 - Giao diện đăng nhập trên web thật vẫn đang tắt tạm theo yêu cầu của bạn (khách vào thẳng bằng tài khoản xem thử); bật lại theo mục 10.
