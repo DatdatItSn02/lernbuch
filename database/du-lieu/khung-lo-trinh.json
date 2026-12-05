@@ -1,0 +1,758 @@
+{
+ "ghi_chu": "Khung 54 module và 5 nhánh của lộ trình học, trích từ curriculum.json của gói rà soát 29/11 (đề xuất của một AI khác, chưa có giáo viên duyệt). Tên tiếng Việt do Claude dịch, chưa duyệt. Nhánh của từng module đặt theo cấp mà gói ghi cho nhánh đó; người duyệt chỉnh lại trong quản trị. Chỉ dùng để tạo module nháp (LoTrinh, G5 tuần 9).",
+ "tracks": [
+  {
+   "code": "general",
+   "name_en": "General German",
+   "name_vi": "Tiếng Đức tổng quát",
+   "levels": [
+    "A0",
+    "A1",
+    "A2",
+    "B1",
+    "B2",
+    "C1",
+    "C2"
+   ]
+  },
+  {
+   "code": "daily",
+   "name_en": "Everyday German",
+   "name_vi": "Tiếng Đức đời sống",
+   "levels": [
+    "A0",
+    "A1",
+    "A2",
+    "B1",
+    "B2"
+   ]
+  },
+  {
+   "code": "work",
+   "name_en": "German for Work",
+   "name_vi": "Tiếng Đức công việc",
+   "levels": [
+    "A2",
+    "B1",
+    "B2",
+    "C1"
+   ]
+  },
+  {
+   "code": "academic",
+   "name_en": "Academic German",
+   "name_vi": "Tiếng Đức học thuật",
+   "levels": [
+    "B1",
+    "B2",
+    "C1",
+    "C2"
+   ]
+  },
+  {
+   "code": "exam",
+   "name_en": "Exam Preparation",
+   "name_vi": "Luyện thi",
+   "levels": [
+    "A1",
+    "A2",
+    "B1",
+    "B2",
+    "C1",
+    "C2"
+   ]
+  }
+ ],
+ "modules": [
+  {
+   "code": "A0-M01",
+   "level": 0,
+   "sort": 1,
+   "title_en": "German sounds and alphabet",
+   "title_vi": "Âm và bảng chữ cái tiếng Đức",
+   "tracks": [
+    "general",
+    "daily"
+   ]
+  },
+  {
+   "code": "A0-M02",
+   "level": 0,
+   "sort": 2,
+   "title_en": "Umlauts, ß and spelling",
+   "title_vi": "Umlaut, ß và cách đánh vần",
+   "tracks": [
+    "general",
+    "daily"
+   ]
+  },
+  {
+   "code": "A0-M03",
+   "level": 0,
+   "sort": 3,
+   "title_en": "Greetings and classroom language",
+   "title_vi": "Chào hỏi và câu dùng trong lớp",
+   "tracks": [
+    "general",
+    "daily"
+   ]
+  },
+  {
+   "code": "A0-M04",
+   "level": 0,
+   "sort": 4,
+   "title_en": "Numbers, dates and personal details",
+   "title_vi": "Số, ngày tháng và thông tin cá nhân",
+   "tracks": [
+    "general",
+    "daily"
+   ]
+  },
+  {
+   "code": "A0-M05",
+   "level": 0,
+   "sort": 5,
+   "title_en": "First nouns, articles and pronouns",
+   "title_vi": "Danh từ, mạo từ và đại từ đầu tiên",
+   "tracks": [
+    "general",
+    "daily"
+   ]
+  },
+  {
+   "code": "A0-M06",
+   "level": 0,
+   "sort": 6,
+   "title_en": "First sentence patterns",
+   "title_vi": "Các mẫu câu đầu tiên",
+   "tracks": [
+    "general",
+    "daily"
+   ]
+  },
+  {
+   "code": "A1-M01",
+   "level": 1,
+   "sort": 1,
+   "title_en": "Personal information and introductions",
+   "title_vi": "Thông tin cá nhân và giới thiệu",
+   "tracks": [
+    "general",
+    "daily",
+    "exam"
+   ]
+  },
+  {
+   "code": "A1-M02",
+   "level": 1,
+   "sort": 2,
+   "title_en": "Family, relationships and appearance",
+   "title_vi": "Gia đình, các mối quan hệ và ngoại hình",
+   "tracks": [
+    "general",
+    "daily",
+    "exam"
+   ]
+  },
+  {
+   "code": "A1-M03",
+   "level": 1,
+   "sort": 3,
+   "title_en": "Home and daily routines",
+   "title_vi": "Nhà ở và sinh hoạt hằng ngày",
+   "tracks": [
+    "general",
+    "daily",
+    "exam"
+   ]
+  },
+  {
+   "code": "A1-M04",
+   "level": 1,
+   "sort": 4,
+   "title_en": "Food, shopping and money",
+   "title_vi": "Ăn uống, mua sắm và tiền",
+   "tracks": [
+    "general",
+    "daily",
+    "exam"
+   ]
+  },
+  {
+   "code": "A1-M05",
+   "level": 1,
+   "sort": 5,
+   "title_en": "Time, appointments and transport",
+   "title_vi": "Thời gian, cuộc hẹn và đi lại",
+   "tracks": [
+    "general",
+    "daily",
+    "exam"
+   ]
+  },
+  {
+   "code": "A1-M06",
+   "level": 1,
+   "sort": 6,
+   "title_en": "Places, directions and city life",
+   "title_vi": "Địa điểm, chỉ đường và đời sống thành phố",
+   "tracks": [
+    "general",
+    "daily",
+    "exam"
+   ]
+  },
+  {
+   "code": "A1-M07",
+   "level": 1,
+   "sort": 7,
+   "title_en": "Health and body",
+   "title_vi": "Sức khoẻ và cơ thể",
+   "tracks": [
+    "general",
+    "daily",
+    "exam"
+   ]
+  },
+  {
+   "code": "A1-M08",
+   "level": 1,
+   "sort": 8,
+   "title_en": "Work, study and free time",
+   "title_vi": "Công việc, học tập và thời gian rảnh",
+   "tracks": [
+    "general",
+    "daily",
+    "exam"
+   ]
+  },
+  {
+   "code": "A2-M01",
+   "level": 2,
+   "sort": 1,
+   "title_en": "Travel and transport",
+   "title_vi": "Du lịch và phương tiện đi lại",
+   "tracks": [
+    "general",
+    "daily",
+    "work",
+    "exam"
+   ]
+  },
+  {
+   "code": "A2-M02",
+   "level": 2,
+   "sort": 2,
+   "title_en": "Health and appointments",
+   "title_vi": "Sức khoẻ và lịch hẹn khám",
+   "tracks": [
+    "general",
+    "daily",
+    "work",
+    "exam"
+   ]
+  },
+  {
+   "code": "A2-M03",
+   "level": 2,
+   "sort": 3,
+   "title_en": "Housing and neighbourhood",
+   "title_vi": "Nhà ở và khu phố",
+   "tracks": [
+    "general",
+    "daily",
+    "work",
+    "exam"
+   ]
+  },
+  {
+   "code": "A2-M04",
+   "level": 2,
+   "sort": 4,
+   "title_en": "Work and education",
+   "title_vi": "Công việc và giáo dục",
+   "tracks": [
+    "general",
+    "daily",
+    "work",
+    "exam"
+   ]
+  },
+  {
+   "code": "A2-M05",
+   "level": 2,
+   "sort": 5,
+   "title_en": "Past experiences and storytelling",
+   "title_vi": "Trải nghiệm đã qua và kể chuyện",
+   "tracks": [
+    "general",
+    "daily",
+    "work",
+    "exam"
+   ]
+  },
+  {
+   "code": "A2-M06",
+   "level": 2,
+   "sort": 6,
+   "title_en": "Food, services and consumer life",
+   "title_vi": "Ăn uống, dịch vụ và tiêu dùng",
+   "tracks": [
+    "general",
+    "daily",
+    "work",
+    "exam"
+   ]
+  },
+  {
+   "code": "A2-M07",
+   "level": 2,
+   "sort": 7,
+   "title_en": "Social relationships and invitations",
+   "title_vi": "Quan hệ xã hội và lời mời",
+   "tracks": [
+    "general",
+    "daily",
+    "work",
+    "exam"
+   ]
+  },
+  {
+   "code": "A2-M08",
+   "level": 2,
+   "sort": 8,
+   "title_en": "Media, weather and everyday problems",
+   "title_vi": "Truyền thông, thời tiết và chuyện thường ngày",
+   "tracks": [
+    "general",
+    "daily",
+    "work",
+    "exam"
+   ]
+  },
+  {
+   "code": "B1-M01",
+   "level": 3,
+   "sort": 1,
+   "title_en": "Career and workplace",
+   "title_vi": "Nghề nghiệp và nơi làm việc",
+   "tracks": [
+    "general",
+    "daily",
+    "work",
+    "academic",
+    "exam"
+   ]
+  },
+  {
+   "code": "B1-M02",
+   "level": 3,
+   "sort": 2,
+   "title_en": "Education and lifelong learning",
+   "title_vi": "Giáo dục và học tập suốt đời",
+   "tracks": [
+    "general",
+    "daily",
+    "work",
+    "academic",
+    "exam"
+   ]
+  },
+  {
+   "code": "B1-M03",
+   "level": 3,
+   "sort": 3,
+   "title_en": "Society and community",
+   "title_vi": "Xã hội và cộng đồng",
+   "tracks": [
+    "general",
+    "daily",
+    "work",
+    "academic",
+    "exam"
+   ]
+  },
+  {
+   "code": "B1-M04",
+   "level": 3,
+   "sort": 4,
+   "title_en": "Environment and sustainability",
+   "title_vi": "Môi trường và phát triển bền vững",
+   "tracks": [
+    "general",
+    "daily",
+    "work",
+    "academic",
+    "exam"
+   ]
+  },
+  {
+   "code": "B1-M05",
+   "level": 3,
+   "sort": 5,
+   "title_en": "Media and technology",
+   "title_vi": "Truyền thông và công nghệ",
+   "tracks": [
+    "general",
+    "daily",
+    "work",
+    "academic",
+    "exam"
+   ]
+  },
+  {
+   "code": "B1-M06",
+   "level": 3,
+   "sort": 6,
+   "title_en": "Culture and relationships",
+   "title_vi": "Văn hoá và các mối quan hệ",
+   "tracks": [
+    "general",
+    "daily",
+    "work",
+    "academic",
+    "exam"
+   ]
+  },
+  {
+   "code": "B1-M07",
+   "level": 3,
+   "sort": 7,
+   "title_en": "Travel and problem solving",
+   "title_vi": "Du lịch và xử lý sự cố",
+   "tracks": [
+    "general",
+    "daily",
+    "work",
+    "academic",
+    "exam"
+   ]
+  },
+  {
+   "code": "B1-M08",
+   "level": 3,
+   "sort": 8,
+   "title_en": "Opinions, reasons and debate",
+   "title_vi": "Ý kiến, lý lẽ và tranh luận",
+   "tracks": [
+    "general",
+    "daily",
+    "work",
+    "academic",
+    "exam"
+   ]
+  },
+  {
+   "code": "B2-M01",
+   "level": 4,
+   "sort": 1,
+   "title_en": "Workplace communication and career development",
+   "title_vi": "Giao tiếp nơi làm việc và phát triển nghề nghiệp",
+   "tracks": [
+    "general",
+    "daily",
+    "work",
+    "academic",
+    "exam"
+   ]
+  },
+  {
+   "code": "B2-M02",
+   "level": 4,
+   "sort": 2,
+   "title_en": "Economy, finance and labour markets",
+   "title_vi": "Kinh tế, tài chính và thị trường lao động",
+   "tracks": [
+    "general",
+    "daily",
+    "work",
+    "academic",
+    "exam"
+   ]
+  },
+  {
+   "code": "B2-M03",
+   "level": 4,
+   "sort": 3,
+   "title_en": "Politics, law and society",
+   "title_vi": "Chính trị, pháp luật và xã hội",
+   "tracks": [
+    "general",
+    "daily",
+    "work",
+    "academic",
+    "exam"
+   ]
+  },
+  {
+   "code": "B2-M04",
+   "level": 4,
+   "sort": 4,
+   "title_en": "Science, technology and ethics",
+   "title_vi": "Khoa học, công nghệ và đạo đức",
+   "tracks": [
+    "general",
+    "daily",
+    "work",
+    "academic",
+    "exam"
+   ]
+  },
+  {
+   "code": "B2-M05",
+   "level": 4,
+   "sort": 5,
+   "title_en": "Environment and globalization",
+   "title_vi": "Môi trường và toàn cầu hoá",
+   "tracks": [
+    "general",
+    "daily",
+    "work",
+    "academic",
+    "exam"
+   ]
+  },
+  {
+   "code": "B2-M06",
+   "level": 4,
+   "sort": 6,
+   "title_en": "Media, culture and critical reading",
+   "title_vi": "Truyền thông, văn hoá và đọc phản biện",
+   "tracks": [
+    "general",
+    "daily",
+    "work",
+    "academic",
+    "exam"
+   ]
+  },
+  {
+   "code": "B2-M07",
+   "level": 4,
+   "sort": 7,
+   "title_en": "Advanced sentence structure and argumentation",
+   "title_vi": "Cấu trúc câu nâng cao và lập luận",
+   "tracks": [
+    "general",
+    "daily",
+    "work",
+    "academic",
+    "exam"
+   ]
+  },
+  {
+   "code": "B2-M08",
+   "level": 4,
+   "sort": 8,
+   "title_en": "Integrated B2 exam and communication practice",
+   "title_vi": "Luyện thi và giao tiếp tổng hợp B2",
+   "tracks": [
+    "general",
+    "daily",
+    "work",
+    "academic",
+    "exam"
+   ]
+  },
+  {
+   "code": "C1-M01",
+   "level": 5,
+   "sort": 1,
+   "title_en": "Academic lectures and note-taking",
+   "title_vi": "Bài giảng học thuật và ghi chép",
+   "tracks": [
+    "general",
+    "work",
+    "academic",
+    "exam"
+   ]
+  },
+  {
+   "code": "C1-M02",
+   "level": 5,
+   "sort": 2,
+   "title_en": "Research methods and evidence",
+   "title_vi": "Phương pháp nghiên cứu và bằng chứng",
+   "tracks": [
+    "general",
+    "work",
+    "academic",
+    "exam"
+   ]
+  },
+  {
+   "code": "C1-M03",
+   "level": 5,
+   "sort": 3,
+   "title_en": "Academic writing and citation",
+   "title_vi": "Viết học thuật và trích dẫn",
+   "tracks": [
+    "general",
+    "work",
+    "academic",
+    "exam"
+   ]
+  },
+  {
+   "code": "C1-M04",
+   "level": 5,
+   "sort": 4,
+   "title_en": "Advanced media and discourse analysis",
+   "title_vi": "Phân tích truyền thông và diễn ngôn nâng cao",
+   "tracks": [
+    "general",
+    "work",
+    "academic",
+    "exam"
+   ]
+  },
+  {
+   "code": "C1-M05",
+   "level": 5,
+   "sort": 5,
+   "title_en": "Professional negotiation and presentations",
+   "title_vi": "Đàm phán và thuyết trình chuyên nghiệp",
+   "tracks": [
+    "general",
+    "work",
+    "academic",
+    "exam"
+   ]
+  },
+  {
+   "code": "C1-M06",
+   "level": 5,
+   "sort": 6,
+   "title_en": "Sociology, politics and contemporary debates",
+   "title_vi": "Xã hội học, chính trị và các tranh luận đương đại",
+   "tracks": [
+    "general",
+    "work",
+    "academic",
+    "exam"
+   ]
+  },
+  {
+   "code": "C1-M07",
+   "level": 5,
+   "sort": 7,
+   "title_en": "Literature, style and interpretation",
+   "title_vi": "Văn học, phong cách và diễn giải",
+   "tracks": [
+    "general",
+    "work",
+    "academic",
+    "exam"
+   ]
+  },
+  {
+   "code": "C1-M08",
+   "level": 5,
+   "sort": 8,
+   "title_en": "Integrated C1 assessment",
+   "title_vi": "Bài đánh giá tổng hợp C1",
+   "tracks": [
+    "general",
+    "work",
+    "academic",
+    "exam"
+   ]
+  },
+  {
+   "code": "C2-M01",
+   "level": 6,
+   "sort": 1,
+   "title_en": "Rhetoric and persuasive discourse",
+   "title_vi": "Tu từ và diễn ngôn thuyết phục",
+   "tracks": [
+    "general",
+    "academic",
+    "exam"
+   ]
+  },
+  {
+   "code": "C2-M02",
+   "level": 6,
+   "sort": 2,
+   "title_en": "Advanced stylistics and register",
+   "title_vi": "Phong cách học và ngữ vực nâng cao",
+   "tracks": [
+    "general",
+    "academic",
+    "exam"
+   ]
+  },
+  {
+   "code": "C2-M03",
+   "level": 6,
+   "sort": 3,
+   "title_en": "Literary interpretation and criticism",
+   "title_vi": "Diễn giải và phê bình văn học",
+   "tracks": [
+    "general",
+    "academic",
+    "exam"
+   ]
+  },
+  {
+   "code": "C2-M04",
+   "level": 6,
+   "sort": 4,
+   "title_en": "Specialist research and synthesis",
+   "title_vi": "Nghiên cứu chuyên sâu và tổng hợp",
+   "tracks": [
+    "general",
+    "academic",
+    "exam"
+   ]
+  },
+  {
+   "code": "C2-M05",
+   "level": 6,
+   "sort": 5,
+   "title_en": "Discourse analysis and pragmatics",
+   "title_vi": "Phân tích diễn ngôn và ngữ dụng học",
+   "tracks": [
+    "general",
+    "academic",
+    "exam"
+   ]
+  },
+  {
+   "code": "C2-M06",
+   "level": 6,
+   "sort": 6,
+   "title_en": "Complex argumentation and counterargument",
+   "title_vi": "Lập luận phức tạp và phản biện",
+   "tracks": [
+    "general",
+    "academic",
+    "exam"
+   ]
+  },
+  {
+   "code": "C2-M07",
+   "level": 6,
+   "sort": 7,
+   "title_en": "Translation, mediation and paraphrase",
+   "title_vi": "Dịch, chuyển ngữ trung gian và diễn đạt lại",
+   "tracks": [
+    "general",
+    "academic",
+    "exam"
+   ]
+  },
+  {
+   "code": "C2-M08",
+   "level": 6,
+   "sort": 8,
+   "title_en": "Integrated C2 mastery portfolio",
+   "title_vi": "Hồ sơ tổng hợp trình độ C2",
+   "tracks": [
+    "general",
+    "academic",
+    "exam"
+   ]
+  }
+ ]
+}
