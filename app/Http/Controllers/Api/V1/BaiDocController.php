@@ -1,0 +1,44 @@
+<?php
+
+namespace App\Http\Controllers\Api\V1;
+
+use App\Http\Controllers\Controller;
+use App\Support\Doc\BaiDoc;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+
+/**
+ * Bài đọc (G5 tuần 5): thư viện, một bài, đánh dấu đã đọc, nộp câu hỏi đọc hiểu. Bài nháp, đã ẩn, đã xoá: 404.
+ */
+class BaiDocController extends Controller
+{
+    public function index(Request $request): JsonResponse
+    {
+        return response()->json(['data' => BaiDoc::danhSach($this->nguoiDung($request))]);
+    }
+
+    public function show(Request $request, string $id): JsonResponse
+    {
+        $user = $this->nguoiDung($request);
+
+        return response()->json(['data' => BaiDoc::chiTiet($user, BaiDoc::lay((int) $id))]);
+    }
+
+    public function daDoc(Request $request, string $id): JsonResponse
+    {
+        $user = $this->nguoiDung($request);
+        $bai = BaiDoc::lay((int) $id);
+        $doc = (bool) $request->validate(['read' => ['required', 'boolean']])['read'];
+
+        return response()->json(['data' => ['read' => BaiDoc::datDaDoc($user, (int) $bai->id, $doc)]]);
+    }
+
+    public function traLoi(Request $request, string $id): JsonResponse
+    {
+        $user = $this->nguoiDung($request);
+        $bai = BaiDoc::lay((int) $id);
+        $request->validate(['answers' => ['required', 'array', 'max:'.BaiDoc::CAU_HOI_TOI_DA]]);
+
+        return response()->json(['data' => BaiDoc::cham($user, (int) $bai->id, $request->input('answers'))]);
+    }
+}

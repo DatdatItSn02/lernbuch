@@ -290,3 +290,16 @@ it('G5 tuần 4: xoá hẳn giữ dòng phụ đề video dùng chung, chỉ b�
         ->and(DB::table('video_subtitles')->where('video_id', 'aaaaaaaaaaa')->value('created_by'))->toBeNull()
         ->and((int) DB::table('video_subtitles')->where('video_id', 'bbbbbbbbbbb')->value('created_by'))->toBe($khac->id);
 });
+
+it('G5 tuần 5: xoá hẳn xoá reading_progress của người đó, không đụng người khác', function () {
+    $u = User::factory()->create();
+    $khac = User::factory()->create();
+    $bai = taoBaiDoc();
+    DB::table('reading_progress')->insert([['user_id' => $u->id, 'text_id' => $bai, 'read_at' => time()], ['user_id' => $khac->id, 'text_id' => $bai, 'read_at' => time()]]);
+
+    XoaTaiKhoan::yeuCau($u);
+    $this->travel(8)->days();
+    $this->artisan('app:xoa-tai-khoan')->assertSuccessful();
+
+    expect(DB::table('reading_progress')->pluck('user_id')->all())->toBe([$khac->id]);
+});

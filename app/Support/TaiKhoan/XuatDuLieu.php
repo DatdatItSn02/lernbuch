@@ -4,6 +4,7 @@ namespace App\Support\TaiKhoan;
 
 use App\Models\DataRequest;
 use App\Models\User;
+use App\Support\Doc\BaiDoc;
 use App\Support\Nghe\BaiNghe;
 use App\Support\Nghe\LoiThoai;
 use App\Support\Nghe\RutTu;
@@ -147,6 +148,13 @@ final class XuatDuLieu
         $ra(',"listening_progress":'.$ma(DB::table('listening_progress')->where('user_id', $user->id)->groupBy('clip_id')->orderBy('clip_id')
             ->get(['clip_id', DB::raw('COUNT(*) AS tried'), DB::raw('SUM(passed) AS passed')])
             ->map(fn (object $p): array => ['clip_id' => (int) $p->clip_id, 'title' => $tenBai[$p->clip_id] ?? null, 'tried' => (int) $p->tried, 'passed' => (int) $p->passed])->all()));
+
+        // G5 tuần 5: bài đọc đã đọc và điểm câu hỏi đọc hiểu
+        $tenDoc = BaiDoc::thuVien()->pluck('title', 'id');
+        $ra(',"reading_progress":'.$ma(DB::table('reading_progress')->where('user_id', $user->id)->orderBy('text_id')
+            ->get(['text_id', 'read_at', 'quiz_correct', 'quiz_total', 'quiz_at'])
+            ->map(fn (object $p): array => ['text_id' => (int) $p->text_id, 'title' => $tenDoc[$p->text_id] ?? null, 'read_at' => $p->read_at,
+                'quiz_correct' => $p->quiz_correct, 'quiz_total' => $p->quiz_total, 'quiz_at' => $p->quiz_at])->all()));
 
         $ra(',"social_accounts":'.$ma(DB::table('social_accounts')->where('user_id', $user->id)->orderBy('id')->get(['provider', 'email', 'created_at'])->all()));
         $ra(',"push_devices":'.DB::table('push_subscriptions')->where('user_id', $user->id)->count());

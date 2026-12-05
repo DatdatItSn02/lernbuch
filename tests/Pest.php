@@ -7,6 +7,7 @@ use App\Support\Ai\CaiDatAi;
 use App\Support\Ai\DanhSachThu;
 use App\Support\Ai\DongYAi;
 use App\Support\CongKhai\CongKhai;
+use App\Support\Doc\BaiDoc;
 use App\Support\Nghe\BaiNghe;
 use App\Support\NhapNoiDung\LuotNhap;
 use App\Support\PhatAm\BoChamGia;
@@ -345,4 +346,42 @@ function taoBaiNghe(array $doi = [], string $loiThoai = LOI_THOAI_MAU): int
     BaiNghe::ghiLoiThoai($id, $loiThoai);
 
     return $id;
+}
+
+/** G5 tuần 5: nội dung mẫu cho bài đọc (đủ 200 ký tự). */
+const THAN_BAI_DOC = "Heute ist Samstag. Anna geht in den Supermarkt. Sie braucht Brot, Milch und Äpfel.\n\n"
+    ."Das Brot ist frisch und kostet zwei Euro. Die Milch findet Anna nicht. Sie fragt eine Verkäuferin.\n\n"
+    .'Anna kauft auch sechs Äpfel. An der Kasse bezahlt sie mit Karte. Dann geht sie nach Hause.';
+
+/** Nguồn được phép dùng (allowed, có giấy phép) cho bài đọc thử; tạo nếu chưa có. */
+function nguonDuocDung(): int
+{
+    $id = DB::table('content_sources')->where('code', 'thu-doc')->value('id');
+
+    return $id !== null ? (int) $id : (int) DB::table('content_sources')->insertGetId([
+        'code' => 'thu-doc', 'name' => 'Nguồn thử', 'license' => 'CC BY 4.0', 'commercial_use' => 'allowed', 'created_at' => time(),
+    ]);
+}
+
+/** Bài đọc đã xuất bản, có nguồn allowed (G5 tuần 5). */
+function taoBaiDoc(array $doi = [], ?string $than = null): int
+{
+    $bay = time();
+    $chu = $than ?? THAN_BAI_DOC;
+
+    return (int) DB::table('reading_texts')->insertGetId([
+        'lang' => 'de', 'kind' => 'story', 'title' => 'Im Supermarkt', 'body' => $chu, 'word_count' => BaiDoc::soTu($chu),
+        'level' => 1, 'status' => 'published', 'source_id' => nguonDuocDung(), 'sort' => 0,
+        'created_at' => $bay, 'updated_at' => $bay, 'published_at' => $bay, ...$doi,
+    ]);
+}
+
+/** Câu hỏi đọc hiểu đã xuất bản của một bài (G5 tuần 5). */
+function taoCauHoiDoc(int $baiId, array $doi = []): int
+{
+    return (int) DB::table('reading_questions')->insertGetId([
+        'text_id' => $baiId, 'sort' => 0, 'kind' => 'detail', 'question' => 'Was findet Anna nicht?', 'answer' => 'die Milch',
+        'distractors' => json_encode(['das Brot', 'die Äpfel']), 'evidence' => 'Die Milch findet Anna nicht.', 'origin' => 'manual',
+        'status' => 'published', 'created_at' => time(), ...$doi,
+    ]);
 }

@@ -135,3 +135,19 @@ it('G5 tuần 3: có listening_links (đường dẫn riêng chưa xoá, kèm l�
         ->and($d['listening_links'][0])->toMatchArray(['title' => 'Mein Video', 'video_id' => 'dQw4w9WgXcQ', 'transcript' => LOI_THOAI_MAU])
         ->and($d['listening_progress'])->toBe([['clip_id' => $thuVien, 'title' => 'Im Café', 'tried' => 2, 'passed' => 1]]);
 });
+
+it('G5 tuần 5: có reading_progress (tên bài khi bài còn xem được)', function () {
+    $bai = taoBaiDoc(['title' => 'Im Supermarkt']);
+    $an = taoBaiDoc(['title' => 'Ẩn', 'status' => 'archived']);
+    $u = User::factory()->create();
+    DB::table('reading_progress')->insert([
+        ['user_id' => $u->id, 'text_id' => $bai, 'read_at' => 100, 'quiz_correct' => 2, 'quiz_total' => 3, 'quiz_at' => 200],
+        ['user_id' => $u->id, 'text_id' => $an, 'read_at' => 50, 'quiz_correct' => null, 'quiz_total' => null, 'quiz_at' => null],
+        ['user_id' => User::factory()->create()->id, 'text_id' => $bai, 'read_at' => 1, 'quiz_correct' => null, 'quiz_total' => null, 'quiz_at' => null],
+    ]);
+
+    expect(taiVe($u)['reading_progress'])->toBe([
+        ['text_id' => $bai, 'title' => 'Im Supermarkt', 'read_at' => 100, 'quiz_correct' => 2, 'quiz_total' => 3, 'quiz_at' => 200],
+        ['text_id' => $an, 'title' => null, 'read_at' => 50, 'quiz_correct' => null, 'quiz_total' => null, 'quiz_at' => null],
+    ]);
+});

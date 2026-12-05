@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\V1\AiBaiHocController;
 use App\Http\Controllers\Api\V1\AiController;
 use App\Http\Controllers\Api\V1\AiPhatAmController;
 use App\Http\Controllers\Api\V1\AiTroChuyenController;
+use App\Http\Controllers\Api\V1\BaiDocController;
 use App\Http\Controllers\Api\V1\BaiTapController;
 use App\Http\Controllers\Api\V1\BaoLoiController;
 use App\Http\Controllers\Api\V1\BoTheController;
@@ -77,6 +78,12 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     Route::post('nghe/{id}/ket-qua', [NgheController::class, 'ketQua'])->whereNumber('id')->middleware('throttle:120,1,nghe-kq');
     Route::post('nghe/{id}/tu-vung', [NgheController::class, 'tuVung'])->whereNumber('id')->middleware('throttle:10,1,rut-tu');
     Route::post('nghe/{id}/tu-vung/luu', [NgheController::class, 'luuTuVung'])->whereNumber('id')->middleware('throttle:10,1,rut-tu');
+
+    // G5 tuần 5: bài đọc (thư viện, đã đọc, câu hỏi đọc hiểu do máy chủ chấm)
+    Route::get('doc', [BaiDocController::class, 'index']);
+    Route::get('doc/{id}', [BaiDocController::class, 'show'])->whereNumber('id');
+    Route::put('doc/{id}/da-doc', [BaiDocController::class, 'daDoc'])->whereNumber('id')->middleware('throttle:60,1,doc');
+    Route::post('doc/{id}/tra-loi', [BaiDocController::class, 'traLoi'])->whereNumber('id')->middleware('throttle:60,1,doc');
     // G3 tuần 7: thành tích (xu, chuỗi, huy hiệu), nhắc học
     Route::get('thanh-tich', [ThanhTichController::class, 'show']);
     Route::post('thanh-tich/dong-bang', [ThanhTichController::class, 'muaDongBang'])->middleware('throttle:10,1,dong-bang');

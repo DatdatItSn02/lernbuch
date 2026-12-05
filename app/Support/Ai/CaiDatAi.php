@@ -34,7 +34,7 @@ final class CaiDatAi
     ];
 
     /** Loại lượt AI chọn được model riêng (mọi loại có prompt, dịch máy, chép lời thoại). */
-    public const LOAI_GOI_MODEL = ['translate', 'grammar', 'chat', 'lesson', 'lookup', 'doc', 'ask', 'word', 'answer', 'sentence', 'mt', 'transcribe', 'extract'];
+    public const LOAI_GOI_MODEL = ['translate', 'grammar', 'chat', 'lesson', 'lookup', 'doc', 'ask', 'word', 'answer', 'sentence', 'mt', 'transcribe', 'extract', 'read_q'];
 
     public const GIA_TOI_DA = 20;
 

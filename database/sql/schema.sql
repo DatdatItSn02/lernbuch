@@ -821,6 +821,74 @@ CREATE TABLE video_subtitles (
   KEY ix_vsubs_created_by (created_by, created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Phụ đề video đã lấy về, dùng chung; cũng là sổ đếm lượt';
 
+CREATE TABLE reading_texts (
+  id            BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  lang          VARCHAR(8) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'de',
+  kind          VARCHAR(10) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT 'story (truyện), news (tin viết lại)',
+  title         VARCHAR(160) NOT NULL,
+  intro         VARCHAR(300) NULL COMMENT 'dòng dẫn, tiếng Đức',
+  body          TEXT NOT NULL COMMENT 'các đoạn cách nhau một dòng trống',
+  word_count    SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  level         TINYINT UNSIGNED NULL COMMENT '1–6 = A1–C2',
+  access_tier   TINYINT UNSIGNED NOT NULL DEFAULT 2 COMMENT 'như grammar_lessons; chưa áp',
+  status        VARCHAR(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'draft' COMMENT 'draft, published, archived',
+  source_id     SMALLINT UNSIGNED NULL COMMENT 'muốn xuất bản phải có',
+  source_url    VARCHAR(500) NULL COMMENT 'link bài gốc; tin muốn xuất bản phải có',
+  sort          INT NOT NULL DEFAULT 0,
+  published_at  INT UNSIGNED NULL,
+  created_at    INT UNSIGNED NULL,
+  created_by    BIGINT UNSIGNED NULL,
+  updated_at    INT UNSIGNED NULL,
+  updated_by    BIGINT UNSIGNED NULL,
+  deleted_at    INT UNSIGNED NULL,
+  deleted_by    BIGINT UNSIGNED NULL,
+  PRIMARY KEY (id),
+  KEY ix_rtexts_browse (status, level, sort),
+  KEY ix_rtexts_source (source_id),
+  KEY ix_rtexts_created_by (created_by),
+  KEY ix_rtexts_updated_by (updated_by),
+  KEY ix_rtexts_deleted_by (deleted_by)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Bài đọc';
+
+CREATE TABLE reading_questions (
+  id           BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  text_id      BIGINT UNSIGNED NOT NULL,
+  sort         SMALLINT NOT NULL DEFAULT 0,
+  kind         VARCHAR(10) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT 'main (ý chính), detail (chi tiết)',
+  question     VARCHAR(300) NOT NULL,
+  answer       VARCHAR(200) NOT NULL COMMENT 'đáp án đúng',
+  distractors  JSON NOT NULL COMMENT '1 đến 3 lựa chọn sai',
+  evidence     VARCHAR(300) NULL COMMENT 'câu trong bài chứng minh đáp án',
+  origin       VARCHAR(10) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'manual' COMMENT 'manual, ai',
+  status       VARCHAR(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'draft' COMMENT 'draft, published, archived',
+  reviewed_at  INT UNSIGNED NULL,
+  reviewed_by  BIGINT UNSIGNED NULL,
+  created_at   INT UNSIGNED NULL,
+  created_by   BIGINT UNSIGNED NULL,
+  updated_at   INT UNSIGNED NULL,
+  updated_by   BIGINT UNSIGNED NULL,
+  deleted_at   INT UNSIGNED NULL,
+  deleted_by   BIGINT UNSIGNED NULL,
+  PRIMARY KEY (id),
+  KEY ix_rquestions_text (text_id, status, sort),
+  KEY ix_rquestions_reviewed_by (reviewed_by),
+  KEY ix_rquestions_created_by (created_by),
+  KEY ix_rquestions_updated_by (updated_by),
+  KEY ix_rquestions_deleted_by (deleted_by)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Câu hỏi đọc hiểu trắc nghiệm';
+
+CREATE TABLE reading_progress (
+  user_id       BIGINT UNSIGNED NOT NULL,
+  text_id       BIGINT UNSIGNED NOT NULL,
+  read_at       INT UNSIGNED NULL,
+  quiz_correct  TINYINT UNSIGNED NULL,
+  quiz_total    TINYINT UNSIGNED NULL,
+  quiz_at       INT UNSIGNED NULL,
+  updated_at    INT UNSIGNED NULL,
+  PRIMARY KEY (user_id, text_id),
+  KEY ix_rprogress_text (text_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Đã đọc và điểm câu hỏi gần nhất của từng người cho từng bài đọc';
+
 -- =====================================================================
 -- 3. HỌC VÀ TIẾN ĐỘ
 -- =====================================================================

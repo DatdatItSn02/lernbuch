@@ -1,0 +1,246 @@
+<?php
+
+namespace App\Support\Doc;
+
+use App\Http\Middleware\KhachXemThu;
+use App\Models\ContentSource;
+use App\Models\User;
+use App\Support\NoiDung;
+use Illuminate\Database\Query\Builder;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
+use stdClass;
+
+/**
+ * Bài đọc cho người học (G5 tuần 5, docs/viec-g5-tuan-5.md): thư viện chỉ có bài đã xuất bản; máy chủ chấm câu hỏi, GET không
+ * bao giờ trả đáp án, câu chứng minh hay câu chưa duyệt. Thứ tự lựa chọn tính từ mã câu nên không cần lưu vị trí.
+ */
+final class BaiDoc
+{
+    public const TEN_TOI_DA = 160;
+
+    public const DAN_TOI_DA = 300;
+
+    public const THAN_TOI_THIEU = 200;
+
+    public const THAN_TOI_DA = 20000;
+
+    public const CAU_HOI_TOI_DA = 20;
+
+    public const DANH_SACH_TOI_DA = 300;
+
+    public const KIEU = ['story' => 'Truyện', 'news' => 'Tin viết lại'];
+
+    public const QUYEN_DUOC = ['allowed', 'licensed'];
+
+    /** Mẫu một từ (cùng mẫu với lệnh đo lời thoại): chữ, số, gạch nối, nháy trong từ. */
+    private const MAU_TU = "/[\\p{L}\\p{N}]+(?:['’\\-][\\p{L}\\p{N}]+)*/u";
+
+    public static function chuanThan(string $than): string
+    {
+        $than = str_replace(["\r\n", "\r"], "\n", $than);
+        $than = (string) preg_replace('/[ \t]+$/m', '', $than);
+        $than = (string) preg_replace("/\n{3,}/", "\n\n", $than);
+
+        return trim($than);
+    }
+
+    public static function soTu(string $chu): int
+    {
+        return (int) preg_match_all(self::MAU_TU, $chu);
+    }
+
+    /** @return list<string> */
+    public static function doan(string $than): array
+    {
+        return array_values(array_filter(array_map('trim', preg_split("/\n\s*\n/", self::chuanThan($than)) ?: []), fn (string $d) => $d !== ''));
+    }
+
+    /**
+     * Đáp án đúng cùng các lựa chọn sai, xếp theo md5(mã câu|chữ): cùng một câu luôn ra cùng thứ tự.
+     *
+     * @return list<string>
+     */
+    public static function luaChon(object $q): array
+    {
+        $sai = is_array($q->distractors ?? null) ? $q->distractors : (json_decode((string) ($q->distractors ?? '[]'), true) ?: []);
+        $cac = array_values(array_unique([(string) $q->answer, ...array_map('strval', $sai)]));
+        usort($cac, fn (string $a, string $b) => strcmp(md5($q->id.'|'.$a), md5($q->id.'|'.$b)));
+
+        return $cac;
+    }
+
+    /**
+     * Lỗi khi muốn xuất bản (ô => lời báo); không có lỗi thì mảng rỗng.
+     *
+     * @return array<string, string>
+     */
+    public static function loiXuatBan(?int $nguonId, string $kieu, ?string $link, string $than): array
+    {
+        $loi = [];
+        $nguon = $nguonId !== null ? ContentSource::query()->find($nguonId) : null;
+
+        if ($nguon === null || trim((string) $nguon->license) === '' || ! in_array($nguon->commercial_use, self::QUYEN_DUOC, true)) {
+            $loi['source_id'] = 'Bài xuất bản phải có nguồn đã ghi giấy phép và được phép dùng (allowed hoặc licensed).';
+        }
+
+        if ($kieu === 'news' && ! str_starts_with(trim((string) $link), 'https://')) {
+            $loi['source_url'] = 'Tin viết lại phải có link bài gốc (https).';
+        }
+
+        if (mb_strlen(self::chuanThan($than)) < self::THAN_TOI_THIEU) {
+            $loi['body'] = 'Bài xuất bản cần ít nhất 200 ký tự.';
+        }
+
+        return $loi;
+    }
+
+    /** Bài người học xem được: đã xuất bản, chưa xoá, đúng ngôn ngữ. */
+    public static function thuVien(): Builder
+    {
+        return DB::table('reading_texts')->where('status', 'published')->whereNull('deleted_at')->where('lang', NoiDung::LANG);
+    }
+
+    public static function lay(int $id): stdClass
+    {
+        return self::thuVien()->where('id', $id)->first() ?? abort(404);
+    }
+
+    /** Câu hỏi đã xuất bản của bài, xếp theo sort, id. */
+    public static function cauHoi(int $baiId): Builder
+    {
+        return DB::table('reading_questions')->where('text_id', $baiId)->where('status', 'published')->whereNull('deleted_at')
+            ->orderBy('sort')->orderBy('id');
+    }
+
+    /** @return list<array<string, mixed>> */
+    public static function danhSach(User $user): array
+    {
+        $bai = self::thuVien()->orderByRaw('level IS NULL')->orderBy('level')->orderBy('sort')->orderBy('id')
+            ->limit(self::DANH_SACH_TOI_DA)->get(['id', 'title', 'kind', 'level', 'word_count']);
+        $ids = $bai->pluck('id')->all();
+        $soCau = $ids === [] ? collect() : DB::table('reading_questions')->whereIn('text_id', $ids)->where('status', 'published')
+            ->whereNull('deleted_at')->groupBy('text_id')->selectRaw('text_id, COUNT(*) AS n')->pluck('n', 'text_id');
+        $tienDo = $ids === [] ? collect() : DB::table('reading_progress')->where('user_id', $user->id)->whereIn('text_id', $ids)->get()->keyBy('text_id');
+
+        return $bai->map(function (stdClass $b) use ($soCau, $tienDo): array {
+            $td = $tienDo->get($b->id);
+
+            return [
+                'id' => (int) $b->id, 'title' => (string) $b->title, 'kind' => (string) $b->kind, 'level' => self::cap($b->level),
+                'words' => (int) $b->word_count, 'questions' => (int) ($soCau[$b->id] ?? 0),
+                'read' => $td !== null && $td->read_at !== null, 'quiz' => self::diem($td),
+            ];
+        })->values()->all();
+    }
+
+    /** @return array<string, mixed> */
+    public static function chiTiet(User $user, stdClass $b): array
+    {
+        $nguon = $b->source_id !== null ? DB::table('content_sources')->where('id', $b->source_id)->first() : null;
+        $td = DB::table('reading_progress')->where('user_id', $user->id)->where('text_id', $b->id)->first();
+
+        return [
+            'id' => (int) $b->id, 'title' => (string) $b->title, 'kind' => (string) $b->kind, 'level' => self::cap($b->level),
+            'words' => (int) $b->word_count, 'intro' => $b->intro !== null ? (string) $b->intro : null, 'paragraphs' => self::doan((string) $b->body),
+            'source' => $nguon === null ? null : [
+                'name' => (string) $nguon->name, 'license' => $nguon->license !== null ? (string) $nguon->license : null,
+                'attribution' => $nguon->attribution ?? null, 'url' => $nguon->url ?? null,
+            ],
+            'source_url' => $b->source_url !== null ? (string) $b->source_url : null,
+            'questions' => self::cauHoi((int) $b->id)->get(['id', 'kind', 'question', 'answer', 'distractors'])
+                ->map(fn (stdClass $q) => ['id' => (int) $q->id, 'kind' => (string) $q->kind, 'question' => (string) $q->question, 'options' => self::luaChon($q)])
+                ->values()->all(),
+            'read' => $td !== null && $td->read_at !== null, 'quiz' => self::diem($td),
+        ];
+    }
+
+    public static function datDaDoc(User $user, int $baiId, bool $doc): bool
+    {
+        if (KhachXemThu::la($user)) {
+            return false;
+        }
+
+        $bay = now()->getTimestamp();
+
+        if ($doc) {
+            DB::table('reading_progress')->insertOrIgnore(['user_id' => $user->id, 'text_id' => $baiId, 'read_at' => $bay, 'updated_at' => $bay]);
+            DB::table('reading_progress')->where('user_id', $user->id)->where('text_id', $baiId)->whereNull('read_at')->update(['read_at' => $bay, 'updated_at' => $bay]);
+        } else {
+            DB::table('reading_progress')->where('user_id', $user->id)->where('text_id', $baiId)->update(['read_at' => null, 'updated_at' => $bay]);
+        }
+
+        return $doc;
+    }
+
+    /**
+     * Chấm: phải có đúng mỗi câu đã xuất bản một lần, lựa chọn thuộc các lựa chọn của câu đó; sai thì 422, không ghi gì.
+     *
+     * @param  mixed  $traLoi  danh sách {question_id, choice}
+     * @return array{correct: int, total: int, saved: bool, results: list<array{question_id: int, correct: bool, answer: string, evidence: string|null}>}
+     */
+    public static function cham(User $user, int $baiId, mixed $traLoi): array
+    {
+        $cau = self::cauHoi($baiId)->get(['id', 'answer', 'distractors', 'evidence'])->keyBy('id');
+        $sai = fn (string $chu) => ValidationException::withMessages(['answers' => $chu]);
+
+        if ($cau->isEmpty()) {
+            throw $sai('Bài này không có câu hỏi.');
+        }
+
+        if (! is_array($traLoi) || ! array_is_list($traLoi)) {
+            throw $sai('Câu trả lời không hợp lệ.');
+        }
+
+        $chon = [];
+
+        foreach ($traLoi as $t) {
+            $ma = is_array($t) && is_int($t['question_id'] ?? null) ? $t['question_id'] : null;
+            $lc = is_array($t) && is_string($t['choice'] ?? null) ? $t['choice'] : null;
+
+            if ($ma === null || $lc === null || ! $cau->has($ma) || isset($chon[$ma]) || ! in_array($lc, self::luaChon($cau[$ma]), true)) {
+                throw $sai('Câu trả lời không khớp câu hỏi của bài.');
+            }
+
+            $chon[$ma] = $lc;
+        }
+
+        if (count($chon) !== $cau->count()) {
+            throw $sai('Cần trả lời đủ mọi câu hỏi.');
+        }
+
+        $kq = [];
+        $dung = 0;
+
+        foreach ($cau as $ma => $q) {
+            $ok = $chon[$ma] === (string) $q->answer;
+            $dung += $ok ? 1 : 0;
+            $kq[] = ['question_id' => (int) $ma, 'correct' => $ok, 'answer' => (string) $q->answer, 'evidence' => $q->evidence !== null ? (string) $q->evidence : null];
+        }
+
+        $ghi = ! KhachXemThu::la($user);
+
+        if ($ghi) {
+            $bay = now()->getTimestamp();
+            // Lần gần nhất đè lần trước; nộp xong thì coi như đã đọc (giữ read_at cũ nếu có)
+            DB::table('reading_progress')->insertOrIgnore(['user_id' => $user->id, 'text_id' => $baiId, 'read_at' => $bay, 'updated_at' => $bay]);
+            DB::table('reading_progress')->where('user_id', $user->id)->where('text_id', $baiId)->update([
+                'quiz_correct' => $dung, 'quiz_total' => count($kq), 'quiz_at' => $bay, 'updated_at' => $bay,
+                'read_at' => DB::raw('COALESCE(read_at, '.$bay.')'),
+            ]);
+        }
+
+        return ['correct' => $dung, 'total' => count($kq), 'saved' => $ghi, 'results' => $kq];
+    }
+
+    private static function cap(mixed $level): ?string
+    {
+        return $level !== null ? ([1 => 'A1', 2 => 'A2', 3 => 'B1', 4 => 'B2', 5 => 'C1', 6 => 'C2'][(int) $level] ?? null) : null;
+    }
+
+    /** @return array{correct: int, total: int}|null */
+    private static function diem(?stdClass $td): ?array
+    {
+        return $td !== null && $td->quiz_total !== null ? ['correct' => (int) $td->quiz_correct, 'total' => (int) $td->quiz_total] : null;
+    }
+}

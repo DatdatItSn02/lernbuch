@@ -36,7 +36,7 @@ final class PromptAi
     ];
 
     /** Loại lượt AI không có prompt sửa được ở quản trị (chỉ hiện ở nhật ký và thống kê). */
-    public const LOAI_KHAC = ['pron' => 'Chấm phát âm', 'mt' => 'Dịch máy', 'transcribe' => 'Chép lời thoại'];
+    public const LOAI_KHAC = ['pron' => 'Chấm phát âm', 'mt' => 'Dịch máy', 'transcribe' => 'Chép lời thoại', 'read_q' => 'Soạn câu hỏi bài đọc'];
 
     public static function tenLoai(string $loai): string
     {

@@ -142,6 +142,12 @@ final class BoNoiGia implements BoNoiAi
                 array_values(array_filter((array) json_decode($yc->thamSo['items'] ?? '[]', true), 'is_array')))],
             // Chép lời thoại video (app:do-loi-thoai): đúng ba câu của LOI_THOAI_MAU trong test
             'transcribe' => ['segments' => [['t' => '00:00', 'text' => 'Guten Morgen.'], ['t' => '00:03', 'text' => 'Ich hätte gern einen Kaffee.'], ['t' => '00:07', 'text' => 'Danke schön.']]],
+            // Soạn câu hỏi bài đọc (G5 tuần 5): câu chứng minh của câu đầu là câu đầu tiên của bài
+            'read_q' => ['questions' => [
+                ['kind' => 'main', 'question' => 'Worum geht es im Text?', 'answer' => 'Um einen Einkauf.', 'distractors' => ['Um eine Reise.', 'Um ein Fest.'],
+                    'evidence' => trim(explode('.', $chu)[0]).'.'],
+                ['kind' => 'detail', 'question' => 'Wer kommt im Text vor?', 'answer' => 'Anna', 'distractors' => ['Peter', 'Maria'], 'evidence' => ''],
+            ]],
             default => ['answer' => 'Câu trả lời mẫu của AI giả.'],
         };
 
