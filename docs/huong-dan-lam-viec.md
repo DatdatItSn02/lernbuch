@@ -348,6 +348,14 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | AI chấm | `ChamBaiViet` (`nop`, `luot`, `baiNop`), loại AI `write`, quyền lợi `writing_daily` | Bài nộp là `writing_submissions` `kind` `exam_writing`; `result` lưu ảnh chụp tiêu chí; giữ 10 lần mỗi đề; không vào `ai_cache` |
 | API, app | `BaiVietController` (4 route `viet…`), `lib/viet.ts`, `lib/soSanh.ts`, `screens/viet/` (`BaiViet` nạp `lazy`) | Nháp ở `localStorage` khoá `viet-nhap:<id>`, `donMay` xoá. Test: `DeVietTest`, `DeVietQuanTriTest`, `BaiVietApiTest`, `BaiVietNopTest`, `tests/e2e/g5-tuan6.spec.ts` (tài khoản 30) |
 
+**Có thêm từ tuần 7 của G5** (Nói)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Đề nói | Bảng `speaking_tasks`, model `SpeakingTask`, `App\Support\Noi\DeNoi`, quản trị `DeNoiResource` | Các ý nhập như đề viết (`DeViet::docY`); 10 đến 30 giây |
+| Chấm bài nói | `ChamBaiNoi` (`nop`, `nopDuPhong`, `luot`, `luotNoi`), bảng `speaking_attempts`, loại AI `speak`, quyền lợi `speaking_daily` | Azure hai lượt: `BoCham::nhanChu` (không có đầu chấm phát âm) rồi `cham` với lời chép làm câu mẫu; `azure_ms` cộng vào `HanMucPhatAm::giayThangNay`; lượt cũ quá 10 thành `old` (không xoá dòng) |
+| App | `lib/noi.ts`, `screens/noi/` (`BaiNoi` nạp `lazy`, máy trạng thái ghi âm chép từ `NutPhatAm`) | Test: `NhanChuAzureTest`, `DeNoiQuanTriTest`, `BaiNoiApiTest`, `BaiNoiNopTest`, `tests/e2e/g5-tuan7.spec.ts` (tài khoản 31) |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**

@@ -266,25 +266,25 @@ Helper Pest trong `tests/Pest.php`: `taoDeNoi(array $doi = []): int` (đề đã
 
 ### Đợt 1: máy chủ
 
-- [ ] 1.1: hai migration, `schema.sql`, `seed.sql`, các số đếm.
-- [ ] 1.2: hai model, `DeNoi`, `giayThangNay`, xoá tài khoản, tải dữ liệu.
-- [ ] 1.3: `KetQuaNhanChu`, `nhanChu` ở giao diện `BoCham`, `BoChamAzure`, `BoChamGia`.
-- [ ] 1.4: loại AI `speak` ở năm chỗ, AI giả. 1.5: `ChamBaiNoi`.
-- [ ] 1.6: `BaiNoiController`, 5 route, hai mã lỗi hai tiếng, bảng route của test. 1.7: `DeNoiResource`. 1.9: trang Quyền riêng tư.
-- [ ] Helper và test Pest ở mục 3 (dòng 1 đến 8). `php -l`, đẩy, đọc CI.
+- [x] 1.1: hai migration, `schema.sql`, `seed.sql`, các số đếm.
+- [x] 1.2: hai model, `DeNoi`, `giayThangNay`, xoá tài khoản, tải dữ liệu.
+- [x] 1.3: `KetQuaNhanChu`, `nhanChu` ở giao diện `BoCham`, `BoChamAzure`, `BoChamGia`.
+- [x] 1.4: loại AI `speak` ở năm chỗ, AI giả. 1.5: `ChamBaiNoi`.
+- [x] 1.6: `BaiNoiController`, 5 route, hai mã lỗi hai tiếng, bảng route của test. 1.7: `DeNoiResource`. 1.9: trang Quyền riêng tư.
+- [x] Helper và test Pest ở mục 3 (dòng 1 đến 8). `php -l`, đẩy, đọc CI.
 
 ### Đợt 2: app
 
-- [ ] 1.8: `lib/noi.ts`, hai màn, route, ô ở `BaiTap.tsx`, `Shell`; chữ ở 1.10.
-- [ ] Test Vitest ở mục 3 (dòng 9, 10); sửa test cũ so danh sách ô của Bài tập khi có AI (`AiTrongApp.test.tsx`). `eslint`, `tsc`, `vitest`, đẩy, đọc CI.
+- [x] 1.8: `lib/noi.ts`, hai màn, route, ô ở `BaiTap.tsx`, `Shell`; chữ ở 1.10.
+- [x] Test Vitest ở mục 3 (dòng 9, 10); sửa test cũ so danh sách ô của Bài tập khi có AI (`AiTrongApp.test.tsx`). `eslint`, `tsc`, `vitest`, đẩy, đọc CI.
 
 ### Đợt 3: kiểm
 
-- [ ] Seeder: tài khoản 31, `deNoiMau()` (1.11).
-- [ ] `tests/e2e/g5-tuan7.spec.ts` (mục 3 dòng 11); thêm `/app/noi` vào danh sách trang ở `tests/e2e/bao-mat.spec.ts`.
-- [ ] `dien-tap` trên nhánh: migration chạy xong; hai bảng mới 0 dòng; bảng của người học không đổi số dòng.
-- [ ] Lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính trên hai màn mới, hai cỡ màn hình (cảnh báo `body-text-viewport-edge`, font của bản DOM đã lưu là nền, bỏ qua); `nightly` (chạy MySQL: nhớ thứ tự khoá JSON).
-- [ ] `huong-dan-lam-viec.md` (bảng "Có thêm từ tuần 7 của G5"; bẫy mới nếu gặp), `lo-trinh-g5.md`, `viec-cua-nguoi-dung.md` (việc mới: đưa 2 đề nói mỗi cấp A1 đến B1; nói thử trên điện thoại bằng tài khoản trong danh sách thử AI, xem lời chép và điểm của Azure thật có hợp lý không), dòng "Việc đang làm" của `CLAUDE.md`, ghi chú mục 5.
+- [x] Seeder: tài khoản 31, `deNoiMau()` (1.11).
+- [x] `tests/e2e/g5-tuan7.spec.ts` (mục 3 dòng 11); thêm `/app/noi` vào danh sách trang ở `tests/e2e/bao-mat.spec.ts`.
+- [x] `dien-tap` trên nhánh: migration chạy xong; hai bảng mới 0 dòng; bảng của người học không đổi số dòng.
+- [x] Lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính trên hai màn mới, hai cỡ màn hình (cảnh báo `body-text-viewport-edge`, font của bản DOM đã lưu là nền, bỏ qua); `nightly` (chạy MySQL: nhớ thứ tự khoá JSON).
+- [x] `huong-dan-lam-viec.md` (bảng "Có thêm từ tuần 7 của G5"; bẫy mới nếu gặp), `lo-trinh-g5.md`, `viec-cua-nguoi-dung.md` (việc mới: đưa 2 đề nói mỗi cấp A1 đến B1; nói thử trên điện thoại bằng tài khoản trong danh sách thử AI, xem lời chép và điểm của Azure thật có hợp lý không), dòng "Việc đang làm" của `CLAUDE.md`, ghi chú mục 5.
 
 ## 3. Tự kiểm tuần 7 và file test
 
@@ -317,3 +317,6 @@ Helper Pest trong `tests/Pest.php`: `taoDeNoi(array $doi = []): int` (đề đã
 - Fable, lúc soạn: giới hạn 30 giây là của Azure REST khi chấm phát âm. Muốn nói dài hơn (độc thoại B1) phải cắt file thành nhiều đoạn; để việc sau.
 - Fable, lúc soạn: một lượt nói trừ `speaking_daily` và một lượt `ai_daily`; không trừ `pron_daily`. Lượt `empty`, `error` không trừ lượt nào nhưng vẫn tính giây Azure.
 - Fable, lúc soạn: lời nhắc `speak` và đường nhận chữ của Azure chưa chạy với dịch vụ thật (CI dùng bộ giả). Tổng thời gian chờ một lượt có thể tới hai lần 15 giây của Azure cộng 20 giây của Gemini; người dùng báo chậm thì xem lại ở việc sau.
+- Opus, 05/12: `luot()` đếm cả dòng `old` của hôm nay cùng `ok` (lượt cũ bị làm `old` vẫn là lượt đã dùng). Số lượt là lớn nhất của mọi dòng cộng 1 (gồm `old`), nên số lượt không lặp lại.
+- Opus, 05/12: lượt Azure không nghe ra ghi `ai_requests` loại `pron` trạng thái `ok` (Azure đã trả lời được); chỉ lỗi của Azure ghi `error`.
+- Opus, 05/12: `noi_het_luot` và `viet_*` không cần vào `KHONG_THU_LAI`: màn nói tự hiện lỗi, không dùng `TrangThaiHoi`.

@@ -33,6 +33,7 @@ Viết 30/11/2026, cập nhật 04/12 (G3 tuần 9 đã lên web; việc "cổng
 | 26 | **Đã đo 05/12, Claude đề nghị bật.** Xem `docs/do-loi-thoai.md` rồi quyết bật "Cho người học nhờ AI chép lời thoại" ở Cài đặt AI | G5 tuần 4 | người học nhờ AI chép video không có phụ đề | sau khi Claude đo (cần việc 25) |
 | 27 | Đưa 2 bài đọc mỗi cấp A1 đến B1 vào quản trị → Bài đọc, thử "AI soạn câu hỏi nháp" rồi duyệt câu (mục 27 bên dưới) | G5 tuần 5 | người học có bài đọc thật | sau deploy tuần 5 |
 | 28 | Đưa 2 đề viết mỗi cấp A1 đến B1 vào quản trị → Đề viết; nộp thử một bài bằng tài khoản trong danh sách thử AI (mục 28 bên dưới) | G5 tuần 6 | người học có đề viết thật; biết AI thật chấm có hợp lý không | sau deploy tuần 6 |
+| 29 | Đưa 2 đề nói mỗi cấp A1 đến B1 vào quản trị → Đề nói; nói thử trên điện thoại bằng tài khoản trong danh sách thử AI (mục 29 bên dưới) | G5 tuần 7 | người học có đề nói thật; biết Azure thật nhận chữ và chấm có hợp lý không | sau deploy tuần 7 |
 | 24 | Chuyển Gemini sang bậc trả tiền (`huong-dan-ai.md` mục 6) và xem lại trần tháng (mặc định 30 USD) | G5 việc lẻ 0 | Google không dùng nội dung để cải thiện sản phẩm; nên làm trước khi mở AI cho mọi người beta | khi sẵn sàng |
 
 **Vì sao trang quản trị của bạn chỉ có "Bảng điều khiển" (lỗi của Claude, phát hiện 02/12):** tài khoản quản trị của bạn được tạo bằng lệnh của bản đầu tiên, lúc đó lệnh chưa gán vai trò. Từ G1, mọi mục trong trang quản trị hiện theo vai trò, nên tài khoản vào được nhưng không thấy mục nào. Bản sửa đã lên web thật ngày 02/12 và đã gán vai trò "Quản trị cao nhất" cho tài khoản đó: tải lại `/admin` là thấy đủ các mục (Cài đặt AI, Trợ giúp, Nhập nội dung, Kiểm tra chất lượng).
@@ -197,6 +198,13 @@ Sau phép đo, đọc `docs/do-loi-thoai.md` (Claude ghi kèm đề nghị bật
 1. `/admin` → Nội dung → Đề viết → Tạo. Mỗi cấp A1, A2, B1 hai đề. Ô "Bảng tiêu chí" có sẵn 4 tiêu chí (mỗi dòng: mã | tên | điểm tối đa | mô tả), sửa nếu muốn. Đề xuất bản phải có nguồn được phép dùng.
 2. Đăng nhập app bằng tài khoản trong danh sách thử AI → Bài tập → Bài viết → mở đề, viết một bài, nộp. Xem điểm và nhận xét có hợp lý không; sửa bài rồi nộp lại để thấy bảng so sánh.
 3. AI chấm chưa đúng ý: `/admin` → Prompt → "Chấm bài viết" → sửa thành bản mới, chạy thử, rồi "Dùng bản này".
+
+## 29. Đưa đề nói và nói thử (G5 tuần 7)
+
+1. `/admin` → Nội dung → Đề nói → Tạo. Mỗi cấp A1, A2, B1 hai đề; mỗi đề tối đa 30 giây (giới hạn của Azure). Đề xuất bản phải có nguồn được phép dùng.
+2. Trên điện thoại, đăng nhập bằng tài khoản trong danh sách thử AI → Bài tập → Bài nói → mở đề → Bắt đầu nói → nói khoảng 20 giây → Dừng và nộp. Xem "Máy nghe được" có đúng lời bạn nói không, điểm phát âm có hợp lý không, ba cách trả lời có dùng được không.
+3. Mỗi lượt nói tốn gấp đôi số giây Azure (nhận chữ, rồi chấm). Gói miễn phí 18.000 giây mỗi tháng là khoảng 300 lượt 30 giây; gần hết thì web tự chuyển sang bản dự phòng.
+4. AI chấm chưa đúng ý: `/admin` → Prompt → "Chấm bài nói" → sửa thành bản mới, chạy thử, rồi "Dùng bản này".
 
 ## Nhắc thêm
 
