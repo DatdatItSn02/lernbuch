@@ -394,7 +394,7 @@ dat	pest	-	tests/Feature/AiNguPhapTest.php	câu hỏi rỗng, quá 300 ký tự,
 dat	pest	-	tests/Feature/AiNguPhapTest.php	câu hỏi rỗng, quá 300 ký tự, toàn ký hiệu thì 422 with data set "('aaaaaaaaaaaaaaaaaaaaaaaaaaaaa…aaaaaa')"
 dat	pest	-	tests/Feature/AiNhatKyTest.php	mới trước; lọc theo loại và trạng thái; lượt chạy thử để trống người học
 dat	pest	-	tests/Feature/AiNhatKyTest.php	đoạn trích cắt 80 ký tự ở bảng, đủ ở trang xem; không có nút tạo, sửa, xoá
-dat	pest	-	tests/Feature/AiPromptBan2Test.php	database mới có đúng 12 prompt đang dùng, ba loại khớp chữ bản 2
+dat	pest	-	tests/Feature/AiPromptBan2Test.php	database mới có đúng 13 prompt đang dùng, ba loại khớp chữ bản 2
 dat	pest	-	tests/Feature/AiPromptBan2Test.php	database còn chữ cũ: thêm bản 2 đang dùng, tắt bản 1; chạy lại không thêm dòng
 dat	pest	-	tests/Feature/AiPromptBan2Test.php	đã có phiên bản 2 (sửa ở trang quản trị) thì không đụng; chưa có dòng nào thì không thêm
 dat	pest	-	tests/Feature/AiQuanTriPromptTest.php	chỉ người có ai.manage vào được ba trang; người học, content_editor bị 403
@@ -549,6 +549,26 @@ dat	pest	-	tests/Feature/BaiNgheQuanTriTest.php	xoá bài: xoá mềm, câu và 
 dat	pest	-	tests/Feature/BaiNgheQuanTriTest.php	quyền: vai trò không có quyền nội dung 403; bài riêng của người học không hiện trong danh sách
 dat	pest	-	tests/Feature/BaiNgheQuanTriTest.php	G5 tuần 4: nút Tải subtitle điền ô lời thoại và báo số câu; quản trị không bị tính lượt ngày
 dat	pest	-	tests/Feature/BaiNgheQuanTriTest.php	G5 tuần 4: Tải subtitle — link lạ và video không có phụ đề báo đỏ, ô không đổi; không có nguồn thì nút tắt; bài kiểu file không có nút
+dat	pest	-	tests/Feature/BaiNoiApiTest.php	danh sách: chỉ đề đã xuất bản; xếp theo cấp, thứ tự, mã; attempts và last chỉ đếm dòng ok của từng người
+dat	pest	-	tests/Feature/BaiNoiApiTest.php	đề nháp, đã ẩn, đã xoá: không có trong danh sách và 404 ở cả bốn route có {id}
+dat	pest	-	tests/Feature/BaiNoiApiTest.php	chi tiết: đủ khoá, các lượt mới nhất trước, latest đầy đủ, quota theo gói, mode theo cài đặt
+dat	pest	-	tests/Feature/BaiNoiApiTest.php	khách xem thử xem được đề, không có lượt
+dat	pest	-	tests/Feature/BaiNoiApiTest.php	lượt nói của người khác, của đề khác, lượt đã xoá nội dung: 404
+dat	pest	-	tests/Feature/BaiNoiApiTest.php	đề mẫu của máy thử: chạy lại không nhân đôi
+dat	pest	-	tests/Feature/BaiNoiNopTest.php	nộp có ghi âm: 201, lời chép, năm điểm, Azure nhận file hai lần (lần hai câu mẫu là lời chép), Gemini nhận đúng đề
+dat	pest	-	tests/Feature/BaiNoiNopTest.php	chấm phát âm lỗi: vẫn 201, hai điểm Azure null, tổng tính trên hai điểm còn lại
+dat	pest	-	tests/Feature/BaiNoiNopTest.php	file im lặng: 422, không gọi Azure, không ghi dòng
+dat	pest	-	tests/Feature/BaiNoiNopTest.php	Azure không nghe ra hoặc lời chép 2 từ: 422, dòng empty có azure_ms, không gọi Gemini with data set "dataset "không nghe ra""
+dat	pest	-	tests/Feature/BaiNoiNopTest.php	Azure không nghe ra hoặc lời chép 2 từ: 422, dòng empty có azure_ms, không gọi Gemini with data set "dataset "hai từ""
+dat	pest	-	tests/Feature/BaiNoiNopTest.php	Azure lỗi: 503, dòng error
+dat	pest	-	tests/Feature/BaiNoiNopTest.php	Gemini hỏng: 502, dòng error có azure_ms, không trừ speaking_daily
+dat	pest	-	tests/Feature/BaiNoiNopTest.php	hết speaking_daily và hết ai_daily: 429, không gọi Azure
+dat	pest	-	tests/Feature/BaiNoiNopTest.php	chế độ trình duyệt gọi route ghi âm 409; tắt 503; file dài hơn số giây của đề 422; khách 403
+dat	pest	-	tests/Feature/BaiNoiNopTest.php	năm ca cổng AI: đúng mã, không gọi Azure, không gọi AI
+dat	pest	-	tests/Feature/BaiNoiNopTest.php	bản dự phòng: 201, provider browser, hai điểm Azure null, không gọi bộ chấm, không có dòng pron
+dat	pest	-	tests/Feature/BaiNoiNopTest.php	lượt thứ 11 làm lượt cũ nhất thành old: mất lời chép và kết quả, còn azure_ms; không trả lượt old
+dat	pest	-	tests/Feature/BaiNoiNopTest.php	lời nhắc speak của seed.sql giống hệt migration; đang dùng, 3500 token
+dat	pest	-	tests/Feature/BaiNoiNopTest.php	AI giả không được, bộ nối lỗi cấu hình: 503, dòng error
 dat	pest	-	tests/Feature/BaiTapPhienNganTest.php	danh sách: bộ có cỡ phiên, tên và nhóm theo tiếng; bộ chưa đặt cỡ phiên là null
 dat	pest	-	tests/Feature/BaiTapPhienNganTest.php	danh sách: bài gắn bộ có tên Đức và tên theo tiếng giao diện; tiếng Anh dùng title_en
 dat	pest	-	tests/Feature/BaiTapPhienNganTest.php	danh sách: bài chưa có tên tiếng Anh thì title_local là null (app hiện title), không để chuỗi rỗng
@@ -780,6 +800,16 @@ dat	pest	-	tests/Feature/DauBaoMatTest.php	CORS: Access-Control-Allow-Origin lu�
 dat	pest	-	tests/Feature/DauBaoMatTest.php	HSTS chỉ khi HTTPS; HTTP ở máy dev thì không có
 dat	pest	-	tests/Feature/DauBaoMatTest.php	lỗi 404 và 500 cũng có đầu bảo mật
 dat	pest	-	tests/Feature/DauBaoMatTest.php	G5 tuần 3: CSP của web có frame-src đúng youtube-nocookie, không mở thêm script hay connect; /admin không có frame-src
+dat	pest	-	tests/Feature/DeNoiQuanTriTest.php	tạo, sửa: các ý lưu thành mảng, mở lại form thấy đúng chữ; xuất bản đặt published_at; nhật ký
+dat	pest	-	tests/Feature/DeNoiQuanTriTest.php	các ý sai, số giây sai, đề trống báo đúng ô, không lưu with data set "dataset "bảy ý""
+dat	pest	-	tests/Feature/DeNoiQuanTriTest.php	các ý sai, số giây sai, đề trống báo đúng ô, không lưu with data set "dataset "đề trống""
+dat	pest	-	tests/Feature/DeNoiQuanTriTest.php	các ý sai, số giây sai, đề trống báo đúng ô, không lưu with data set "dataset "số giây 9""
+dat	pest	-	tests/Feature/DeNoiQuanTriTest.php	các ý sai, số giây sai, đề trống báo đúng ô, không lưu with data set "dataset "số giây 31""
+dat	pest	-	tests/Feature/DeNoiQuanTriTest.php	xuất bản thiếu nguồn, nguồn unknown, nguồn không giấy phép báo ở source_id; nháp không cần nguồn with data set "dataset "thiếu nguồn""
+dat	pest	-	tests/Feature/DeNoiQuanTriTest.php	xuất bản thiếu nguồn, nguồn unknown, nguồn không giấy phép báo ở source_id; nháp không cần nguồn with data set "dataset "unknown""
+dat	pest	-	tests/Feature/DeNoiQuanTriTest.php	xuất bản thiếu nguồn, nguồn unknown, nguồn không giấy phép báo ở source_id; nháp không cần nguồn with data set "dataset "không giấy phép""
+dat	pest	-	tests/Feature/DeNoiQuanTriTest.php	người không có quyền xuất bản không đổi được trạng thái; vai trò không có quyền nội dung 403
+dat	pest	-	tests/Feature/DeNoiQuanTriTest.php	xoá đề: xoá mềm, lượt nói của người học giữ nguyên
 dat	pest	-	tests/Feature/DeVietQuanTriTest.php	tạo, sửa: tiêu chí và các ý lưu thành mảng, mở lại form thấy đúng chữ; xuất bản đặt published_at; nhật ký
 dat	pest	-	tests/Feature/DeVietQuanTriTest.php	tiêu chí sai, các ý sai báo đúng ô, không lưu with data set "dataset "tiêu chí trống""
 dat	pest	-	tests/Feature/DeVietQuanTriTest.php	tiêu chí sai, các ý sai báo đúng ô, không lưu with data set "dataset "tiêu chí sai dòng""
@@ -1113,6 +1143,17 @@ dat	pest	-	tests/Feature/NhacHocLenhTest.php	--thu: in số liệu, không gửi
 dat	pest	-	tests/Feature/NhacHocLenhTest.php	thư: tiêu đề và câu theo tiếng người nhận, nút học, đường dẫn tắt có chữ ký và List-Unsubscribe
 dat	pest	-	tests/Feature/NhacHocLenhTest.php	trang tắt email: chữ ký đúng thì hỏi rồi tắt; chữ ký sai hay sửa mã người dùng thì 403
 dat	pest	-	tests/Feature/NhacHocLenhTest.php	kênh push gửi tới mọi máy của người nhận
+dat	pest	-	tests/Feature/NhanChuAzureTest.php	gửi đúng địa chỉ, format=simple, không có đầu Pronunciation-Assessment, nguyên file WAV
+dat	pest	-	tests/Feature/NhanChuAzureTest.php	đọc câu trả lời: có chữ, chữ rỗng, NoMatch, InitialSilenceTimeout, BabbleTimeout, trạng thái lạ with data set "dataset "có chữ""
+dat	pest	-	tests/Feature/NhanChuAzureTest.php	đọc câu trả lời: có chữ, chữ rỗng, NoMatch, InitialSilenceTimeout, BabbleTimeout, trạng thái lạ with data set "dataset "chữ rỗng""
+dat	pest	-	tests/Feature/NhanChuAzureTest.php	đọc câu trả lời: có chữ, chữ rỗng, NoMatch, InitialSilenceTimeout, BabbleTimeout, trạng thái lạ with data set "dataset "không có chữ""
+dat	pest	-	tests/Feature/NhanChuAzureTest.php	đọc câu trả lời: có chữ, chữ rỗng, NoMatch, InitialSilenceTimeout, BabbleTimeout, trạng thái lạ with data set "dataset "NoMatch""
+dat	pest	-	tests/Feature/NhanChuAzureTest.php	đọc câu trả lời: có chữ, chữ rỗng, NoMatch, InitialSilenceTimeout, BabbleTimeout, trạng thái lạ with data set "dataset "InitialSilenceTimeout""
+dat	pest	-	tests/Feature/NhanChuAzureTest.php	đọc câu trả lời: có chữ, chữ rỗng, NoMatch, InitialSilenceTimeout, BabbleTimeout, trạng thái lạ with data set "dataset "BabbleTimeout""
+dat	pest	-	tests/Feature/NhanChuAzureTest.php	đọc câu trả lời: có chữ, chữ rỗng, NoMatch, InitialSilenceTimeout, BabbleTimeout, trạng thái lạ with data set "dataset "Error""
+dat	pest	-	tests/Feature/NhanChuAzureTest.php	401 đặt dấu lỗi cấu hình, không ghi khoá vào log
+dat	pest	-	tests/Feature/NhanChuAzureTest.php	hết giờ là error timeout
+dat	pest	-	tests/Feature/NhanChuAzureTest.php	thiếu khoá không gọi mạng
 dat	pest	-	tests/Feature/NhapAudioTest.php	sau bước Nhập: danh sách cần tạo có đủ 4 từ nháp của lượt, không có thẻ nháp khác; có file rồi thì không in nữa
 dat	pest	-	tests/Feature/NhapAudioTest.php	xuất bản khi còn thiếu file: ghi chữ thiếu kèm lý do; thẻ thiếu file trả audio rỗng, thẻ có file trả địa chỉ
 dat	pest	-	tests/Feature/NhapChayThuTest.php	file mẫu trên database trống: mọi mục là tạo mới, đúng số mục từng loại, không ghi dòng nào
@@ -1539,6 +1580,7 @@ dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	G5 tuần 3: xoá hẳn xoá đư�
 dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	G5 tuần 4: xoá hẳn giữ dòng phụ đề video dùng chung, chỉ bỏ người đã bấm
 dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	G5 tuần 5: xoá hẳn xoá reading_progress của người đó, không đụng người khác
 dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	G5 tuần 6: xoá hẳn xoá bài viết theo đề của người đó, không đụng người khác
+dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	G5 tuần 7: xoá hẳn xoá lượt nói của người đó, không đụng người khác
 dat	pest	-	tests/Feature/XuatDuLieuTest.php	đủ khoá, đúng dạng, không lộ mật khẩu, mã 2FA, IP, endpoint push, user_id; ghi data_requests
 dat	pest	-	tests/Feature/XuatDuLieuTest.php	không lộ dữ liệu của người khác
 dat	pest	-	tests/Feature/XuatDuLieuTest.php	người chưa có dữ liệu gì vẫn ra JSON hợp lệ, các bảng là mảng rỗng
@@ -1549,6 +1591,7 @@ dat	pest	-	tests/Feature/XuatDuLieuTest.php	G5 tuần 1: hạn mức tải dữ 
 dat	pest	-	tests/Feature/XuatDuLieuTest.php	G5 tuần 3: có listening_links (đường dẫn riêng chưa xoá, kèm lời thoại) và listening_progress (đếm theo bài, có cả bài thư viện)
 dat	pest	-	tests/Feature/XuatDuLieuTest.php	G5 tuần 5: có reading_progress (tên bài khi bài còn xem được)
 dat	pest	-	tests/Feature/XuatDuLieuTest.php	G5 tuần 6: writing_submissions có task_id, attempt, score, content của bài viết theo đề
+dat	pest	-	tests/Feature/XuatDuLieuTest.php	G5 tuần 7: có speaking_attempts (lời chép, điểm), không có user_id
 dat	pest	-	tests/Feature/YouTubeMaTest.php	mười dạng link đúng ra đúng mã with data set "('https://www.youtube.com/watch…9WgXcQ')"
 dat	pest	-	tests/Feature/YouTubeMaTest.php	mười dạng link đúng ra đúng mã with data set "('https://youtube.com/watch?v=d…&t=10s')"
 dat	pest	-	tests/Feature/YouTubeMaTest.php	mười dạng link đúng ra đúng mã with data set "('http://m.youtube.com/watch?fe…9WgXcQ')"
