@@ -400,6 +400,7 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - Test chạy cả trên Windows: quyền file (`chmod 0600`) không có ở đó, kiểm quyền thì bọc `PHP_OS_FAMILY !== 'Windows'`.
 - `ANALYZE TABLE`, `TRUNCATE` và mọi lệnh đổi cấu trúc tự commit: dùng trong test thì `RefreshDatabase` không lùi được, phải tự xoá dữ liệu trong `finally`.
 - Bộ dò Impeccable báo `monotonous-spacing` khi mọi ô bảng cùng một đệm dọc: tiêu đề cột không đệm trên, có chiều cao, chữ nằm đáy; ô dữ liệu đệm dọc 0, đặt chiều cao (mẫu ở `tu-hay-tra.blade.php`). Thử trên bản DOM đã lưu trước khi sửa mã.
+- Không chạy `prettier` trên file của repo: không có cấu hình, bản mặc định đổi nháy và thụt lề cả file. Chỉ `eslint` và `tsc`; trình bày chép theo file bên cạnh.
 - Nhập tĩnh một hàm từ file màn AI (`import { GiaiThich } from '../../screens/ai/TabHoiAi'`) kéo cả màn vào gói chính: dùng `lazy(() => import(...).then((m) => ({ default: m.Ten })))`.
 - Pest: tên test trong `KIEM_TEST` của công cụ tự kiểm phải khớp từng chữ, kể cả dấu ngoặc và dấu chấm phẩy.
 
