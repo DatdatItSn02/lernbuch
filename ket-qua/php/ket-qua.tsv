@@ -394,7 +394,7 @@ dat	pest	-	tests/Feature/AiNguPhapTest.php	câu hỏi rỗng, quá 300 ký tự,
 dat	pest	-	tests/Feature/AiNguPhapTest.php	câu hỏi rỗng, quá 300 ký tự, toàn ký hiệu thì 422 with data set "('aaaaaaaaaaaaaaaaaaaaaaaaaaaaa…aaaaaa')"
 dat	pest	-	tests/Feature/AiNhatKyTest.php	mới trước; lọc theo loại và trạng thái; lượt chạy thử để trống người học
 dat	pest	-	tests/Feature/AiNhatKyTest.php	đoạn trích cắt 80 ký tự ở bảng, đủ ở trang xem; không có nút tạo, sửa, xoá
-dat	pest	-	tests/Feature/AiPromptBan2Test.php	database mới có đúng 11 prompt đang dùng, ba loại khớp chữ bản 2
+dat	pest	-	tests/Feature/AiPromptBan2Test.php	database mới có đúng 12 prompt đang dùng, ba loại khớp chữ bản 2
 dat	pest	-	tests/Feature/AiPromptBan2Test.php	database còn chữ cũ: thêm bản 2 đang dùng, tắt bản 1; chạy lại không thêm dòng
 dat	pest	-	tests/Feature/AiPromptBan2Test.php	đã có phiên bản 2 (sửa ở trang quản trị) thì không đụng; chưa có dòng nào thì không thêm
 dat	pest	-	tests/Feature/AiQuanTriPromptTest.php	chỉ người có ai.manage vào được ba trang; người học, content_editor bị 403
@@ -559,6 +559,21 @@ dat	pest	-	tests/Feature/BaiTapTaiTest.php	bộ hơn 60 câu trả đủ, đúng
 dat	pest	-	tests/Feature/BaiTapTaiTest.php	bộ quá 60 câu vẫn đủ: thêm câu cho tới 75
 dat	pest	-	tests/Feature/BaiTapTaiTest.php	slug lạ, bộ nháp: 404; slug sai dạng: 404
 dat	pest	-	tests/Feature/BaiTapTaiTest.php	khách xem thử dùng được
+dat	pest	-	tests/Feature/BaiVietApiTest.php	danh sách: chỉ đề đã xuất bản; xếp theo cấp (chưa xếp cấp cuối), thứ tự, mã; attempts và last theo từng người
+dat	pest	-	tests/Feature/BaiVietApiTest.php	đề nháp, đã ẩn, đã xoá: không có trong danh sách và 404 ở cả ba route có {id}
+dat	pest	-	tests/Feature/BaiVietApiTest.php	chi tiết: đủ khoá, tổng điểm tối đa, các lần nộp mới nhất trước, latest đầy đủ, quota theo gói
+dat	pest	-	tests/Feature/BaiVietApiTest.php	khách xem thử xem được đề, không có lần nộp
+dat	pest	-	tests/Feature/BaiVietApiTest.php	bài nộp của người khác, của đề khác, của Viết câu: 404
+dat	pest	-	tests/Feature/BaiVietApiTest.php	đề mẫu của máy thử: chạy lại không nhân đôi; A1 có ba ý và bài mẫu, A2 không có
+dat	pest	-	tests/Feature/BaiVietNopTest.php	nộp: 201, điểm từng tiêu chí và tổng, attempt tăng, dòng lưu đúng cột, result có ảnh chụp tiêu chí; AI nhận đúng đề
+dat	pest	-	tests/Feature/BaiVietNopTest.php	đề chưa xếp cấp dùng trình độ của người học; điểm vượt tối đa bị cắt; mã lạ bị bỏ; AI trả trùng mã lấy cái đầu
+hong	pest	-	tests/Feature/BaiVietNopTest.php	AI thiếu một tiêu chí, JSON hỏng, bộ nối lỗi: báo lỗi, không lưu bài, không trừ writing_daily
+hong	pest	-	tests/Feature/BaiVietNopTest.php	lần thứ 11 xoá lần cũ nhất; giữ 10 lần mới nhất
+dat	pest	-	tests/Feature/BaiVietNopTest.php	từ chối, không gọi AI, không lưu: chữ sai, dưới 10 từ, bài chưa sửa, khách
+dat	pest	-	tests/Feature/BaiVietNopTest.php	hết writing_daily: 429 kèm limit, reset_at; qua ngày mới của người học thì nộp được
+dat	pest	-	tests/Feature/BaiVietNopTest.php	năm ca cổng AI và hết ai_daily: đúng mã, không gọi AI, không lưu
+dat	pest	-	tests/Feature/BaiVietNopTest.php	sửa tiêu chí của đề sau khi nộp: bài cũ vẫn trả tiêu chí cũ
+dat	pest	-	tests/Feature/BaiVietNopTest.php	lời nhắc write của seed.sql giống hệt migration; đang dùng, 4000 token
 dat	pest	-	tests/Feature/BanDichApiTest.php	giao diện tiếng Việt: bài, phiên, danh sách bộ, thẻ giống hệt dù database có bản dịch; không có khoá mt, vi; translation null
 dat	pest	-	tests/Feature/BanDichApiTest.php	bài ngữ pháp tiếng Anh: khối có bản dịch được thay, cờ mt và vi đúng, bản đã duyệt không có mt; chỉ một truy vấn bản dịch
 dat	pest	-	tests/Feature/BanDichApiTest.php	?goc=1 trả nguyên bản gốc; sửa chuỗi gốc thì về tiếng Việt kèm cờ vi
@@ -765,6 +780,30 @@ dat	pest	-	tests/Feature/DauBaoMatTest.php	CORS: Access-Control-Allow-Origin lu�
 dat	pest	-	tests/Feature/DauBaoMatTest.php	HSTS chỉ khi HTTPS; HTTP ở máy dev thì không có
 dat	pest	-	tests/Feature/DauBaoMatTest.php	lỗi 404 và 500 cũng có đầu bảo mật
 dat	pest	-	tests/Feature/DauBaoMatTest.php	G5 tuần 3: CSP của web có frame-src đúng youtube-nocookie, không mở thêm script hay connect; /admin không có frame-src
+dat	pest	-	tests/Feature/DeVietQuanTriTest.php	tạo, sửa: tiêu chí và các ý lưu thành mảng, mở lại form thấy đúng chữ; xuất bản đặt published_at; nhật ký
+dat	pest	-	tests/Feature/DeVietQuanTriTest.php	tiêu chí sai, các ý sai báo đúng ô, không lưu with data set "dataset "tiêu chí trống""
+dat	pest	-	tests/Feature/DeVietQuanTriTest.php	tiêu chí sai, các ý sai báo đúng ô, không lưu with data set "dataset "tiêu chí sai dòng""
+dat	pest	-	tests/Feature/DeVietQuanTriTest.php	tiêu chí sai, các ý sai báo đúng ô, không lưu with data set "dataset "bảy ý""
+dat	pest	-	tests/Feature/DeVietQuanTriTest.php	tiêu chí sai, các ý sai báo đúng ô, không lưu with data set "dataset "đề trống""
+dat	pest	-	tests/Feature/DeVietQuanTriTest.php	tiêu chí sai, các ý sai báo đúng ô, không lưu with data set "dataset "số từ 9""
+dat	pest	-	tests/Feature/DeVietQuanTriTest.php	xuất bản thiếu nguồn, nguồn unknown, nguồn không giấy phép báo ở source_id; nháp không cần nguồn with data set "dataset "thiếu nguồn""
+dat	pest	-	tests/Feature/DeVietQuanTriTest.php	xuất bản thiếu nguồn, nguồn unknown, nguồn không giấy phép báo ở source_id; nháp không cần nguồn with data set "dataset "unknown""
+dat	pest	-	tests/Feature/DeVietQuanTriTest.php	xuất bản thiếu nguồn, nguồn unknown, nguồn không giấy phép báo ở source_id; nháp không cần nguồn with data set "dataset "không giấy phép""
+dat	pest	-	tests/Feature/DeVietQuanTriTest.php	người không có quyền xuất bản không đổi được trạng thái; vai trò không có quyền nội dung 403
+dat	pest	-	tests/Feature/DeVietQuanTriTest.php	xoá đề: xoá mềm, bài nộp của người học giữ nguyên
+dat	pest	-	tests/Feature/DeVietTest.php	bảng mặc định ra 4 tiêu chí tổng 20 điểm; viết rồi đọc lại ra đúng mảng; mô tả có dấu |
+dat	pest	-	tests/Feature/DeVietTest.php	bảng tiêu chí sai báo lỗi có số dòng with data set "dataset "0 dòng""
+dat	pest	-	tests/Feature/DeVietTest.php	bảng tiêu chí sai báo lỗi có số dòng with data set "dataset "7 dòng""
+dat	pest	-	tests/Feature/DeVietTest.php	bảng tiêu chí sai báo lỗi có số dòng with data set "dataset "mã sai dạng""
+dat	pest	-	tests/Feature/DeVietTest.php	bảng tiêu chí sai báo lỗi có số dòng with data set "dataset "mã một ký tự""
+dat	pest	-	tests/Feature/DeVietTest.php	bảng tiêu chí sai báo lỗi có số dòng with data set "dataset "mã trùng""
+dat	pest	-	tests/Feature/DeVietTest.php	bảng tiêu chí sai báo lỗi có số dòng with data set "dataset "tên rỗng""
+dat	pest	-	tests/Feature/DeVietTest.php	bảng tiêu chí sai báo lỗi có số dòng with data set "dataset "điểm 0""
+dat	pest	-	tests/Feature/DeVietTest.php	bảng tiêu chí sai báo lỗi có số dòng with data set "dataset "điểm 11""
+dat	pest	-	tests/Feature/DeVietTest.php	bảng tiêu chí sai báo lỗi có số dòng with data set "dataset "điểm không phải số""
+dat	pest	-	tests/Feature/DeVietTest.php	bảng tiêu chí sai báo lỗi có số dòng with data set "dataset "thiếu cột""
+dat	pest	-	tests/Feature/DeVietTest.php	bảng tiêu chí sai báo lỗi có số dòng with data set "dataset "mô tả quá dài""
+dat	pest	-	tests/Feature/DeVietTest.php	các ý: bỏ dòng trống, trim; 7 dòng hay dòng 201 ký tự là lỗi
 dat	pest	-	tests/Feature/DichMayLenhTest.php	chạy thử: in theo loại và tổng, không gọi AI, không bảng nào đổi
 dat	pest	-	tests/Feature/DichMayLenhTest.php	--ghi: lưu mọi chuỗi còn phải dịch, mỗi lô một dòng ai_requests loại mt, có nhật ký; chạy lại thì không gọi AI thêm
 dat	pest	-	tests/Feature/DichMayLenhTest.php	--toi-da=1 chỉ gọi một lô; --loai chỉ dịch một loại; giá trị lạ bị từ chối, không gọi AI
@@ -1499,6 +1538,7 @@ dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	G5 tuần 1: xoá hẳn xoá thẻ 
 dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	G5 tuần 3: xoá hẳn xoá đường dẫn nghe riêng, câu và kết quả chép của người này; của người khác và bài thư viện còn nguyên
 dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	G5 tuần 4: xoá hẳn giữ dòng phụ đề video dùng chung, chỉ bỏ người đã bấm
 dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	G5 tuần 5: xoá hẳn xoá reading_progress của người đó, không đụng người khác
+dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	G5 tuần 6: xoá hẳn xoá bài viết theo đề của người đó, không đụng người khác
 dat	pest	-	tests/Feature/XuatDuLieuTest.php	đủ khoá, đúng dạng, không lộ mật khẩu, mã 2FA, IP, endpoint push, user_id; ghi data_requests
 dat	pest	-	tests/Feature/XuatDuLieuTest.php	không lộ dữ liệu của người khác
 dat	pest	-	tests/Feature/XuatDuLieuTest.php	người chưa có dữ liệu gì vẫn ra JSON hợp lệ, các bảng là mảng rỗng
@@ -1508,6 +1548,7 @@ dat	pest	-	tests/Feature/XuatDuLieuTest.php	G5 tuần 1: có own_cards (thẻ t�
 dat	pest	-	tests/Feature/XuatDuLieuTest.php	G5 tuần 1: hạn mức tải dữ liệu (3 lần/giờ) đếm riêng, không bị các lần ghi bộ thẻ ăn mất
 dat	pest	-	tests/Feature/XuatDuLieuTest.php	G5 tuần 3: có listening_links (đường dẫn riêng chưa xoá, kèm lời thoại) và listening_progress (đếm theo bài, có cả bài thư viện)
 dat	pest	-	tests/Feature/XuatDuLieuTest.php	G5 tuần 5: có reading_progress (tên bài khi bài còn xem được)
+dat	pest	-	tests/Feature/XuatDuLieuTest.php	G5 tuần 6: writing_submissions có task_id, attempt, score, content của bài viết theo đề
 dat	pest	-	tests/Feature/YouTubeMaTest.php	mười dạng link đúng ra đúng mã with data set "('https://www.youtube.com/watch…9WgXcQ')"
 dat	pest	-	tests/Feature/YouTubeMaTest.php	mười dạng link đúng ra đúng mã with data set "('https://youtube.com/watch?v=d…&t=10s')"
 dat	pest	-	tests/Feature/YouTubeMaTest.php	mười dạng link đúng ra đúng mã with data set "('http://m.youtube.com/watch?fe…9WgXcQ')"
