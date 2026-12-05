@@ -40,9 +40,10 @@ class NguoiHocThuSeeder extends Seeder
      * 25: học khi mất mạng, Sổ lỗi (G3 tuần 9, tests/e2e/tuan9.spec.ts; vài thẻ đã học ghi ở NoiDungThuSeeder::tienDoMau);
      * 26: bộ thẻ tự tạo, thẻ tự viết (G5 tuần 1, tests/e2e/g5-tuan1.spec.ts); 27: nghe chép chính tả (G5 tuần 3);
      * 28: Tải subtitle, AI chép lời thoại, AI rút từ (G5 tuần 4, tests/e2e/g5-tuan4.spec.ts);
-     * 29: Bài đọc, đánh sao từ bảng tra (G5 tuần 5, tests/e2e/g5-tuan5.spec.ts).
+     * 29: Bài đọc, đánh sao từ bảng tra (G5 tuần 5, tests/e2e/g5-tuan5.spec.ts);
+     * 30: Bài viết theo đề, AI chấm (G5 tuần 6, tests/e2e/g5-tuan6.spec.ts).
      */
-    public const SO_TAI_KHOAN_HOC = 29;
+    public const SO_TAI_KHOAN_HOC = 30;
 
     /** Tài khoản xin xoá trong tests/e2e/tuan8.spec.ts; mỗi lần chạy seeder thì về bình thường (đang học, không yêu cầu dữ liệu nào). */
     public const TAI_KHOAN_XOA = [23];
@@ -75,6 +76,9 @@ class NguoiHocThuSeeder extends Seeder
 
     /** Tài khoản của tests/e2e/g5-tuan5.spec.ts; mỗi lần chạy seeder thì xoá tiến độ bài đọc và sổ tay (sao, ghi chú). */
     public const TAI_KHOAN_G5_TUAN_5 = [29];
+
+    /** Tài khoản của tests/e2e/g5-tuan6.spec.ts: dùng được AI ngay (gói Premium); mỗi lần chạy seeder thì xoá bài viết của nó. */
+    public const TAI_KHOAN_G5_TUAN_6 = [30];
 
     /** Tài khoản dùng giao diện tiếng Anh; mỗi lần chạy seeder thì đặt lại ui_locale = en. */
     public const TAI_KHOAN_TIENG_ANH = [19];
@@ -152,6 +156,14 @@ class NguoiHocThuSeeder extends Seeder
                     $this->goiPremium($user);
                     XoaTaiKhoan::xoaBoVaTheRieng((int) $user->id);
                     DB::table('video_subtitles')->where('created_by', $user->id)->delete();
+                }
+
+                if (in_array($i, self::TAI_KHOAN_G5_TUAN_6, true)) {
+                    $this->datLaiAi($user);
+                    $user->forceFill(['birth_date' => gmmktime(0, 0, 0, 1, 1, 1990)])->saveQuietly();
+                    DongYAi::ghi($user, true);
+                    $this->goiPremium($user);
+                    DB::table('writing_submissions')->where('user_id', $user->id)->delete();
                 }
 
                 if (in_array($i, self::TAI_KHOAN_G5_TUAN_5, true)) {

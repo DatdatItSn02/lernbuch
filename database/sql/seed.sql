@@ -120,7 +120,8 @@ INSERT INTO entitlements (code, name, value_type, default_value, description, so
 ('custom_decks', 'Bộ thẻ tự tạo',        'int',  '0',   '-1 = không giới hạn', 8, @now),
 ('dictation_links', 'Đường dẫn nghe riêng', 'int', '0', '-1 = không giới hạn', 9, @now),
 ('subtitle_fetches', 'Lượt tải subtitle mỗi ngày', 'int', '0', '-1 = không giới hạn', 10, @now),
-('transcribe_daily', 'Lượt AI chép lời thoại mỗi ngày', 'int', '0', '-1 = không giới hạn', 11, @now)
+('transcribe_daily', 'Lượt AI chép lời thoại mỗi ngày', 'int', '0', '-1 = không giới hạn', 11, @now),
+('writing_daily', 'Lượt AI chấm bài viết mỗi ngày', 'int', '0', '-1 = không giới hạn', 12, @now)
 ON DUPLICATE KEY UPDATE entitlements.code = entitlements.code;
 
 INSERT INTO plans (code, name, tier, price, currency, period_unit, period_count, trial_days, is_public, is_active, sort, created_at) VALUES
@@ -145,8 +146,9 @@ SELECT p.id, e.code,
     WHEN p.code = 'free' AND e.code = 'dictation_links' THEN '3'
     WHEN p.code = 'free' AND e.code = 'subtitle_fetches' THEN '2'
     WHEN p.code = 'free' AND e.code = 'transcribe_daily' THEN '1'
+    WHEN p.code = 'free' AND e.code = 'writing_daily' THEN '1'
     -- trọn đời không kèm AI (gồm chấm phát âm) vì chi phí AI kéo dài mãi
-    WHEN p.code = 'lifetime' AND e.code IN ('ai_daily', 'pron_daily', 'transcribe_daily') THEN '0'
+    WHEN p.code = 'lifetime' AND e.code IN ('ai_daily', 'pron_daily', 'transcribe_daily', 'writing_daily') THEN '0'
     WHEN e.code = 'levels'        THEN '[1,2,3,4]'
     WHEN e.code = 'sample_topics' THEN '0'
     WHEN e.code = 'modes'         THEN '["flashcard","quiz","listening","typing","match","mixed","sentence"]'
@@ -154,6 +156,7 @@ SELECT p.id, e.code,
     WHEN e.code = 'pron_daily'    THEN '20'
     WHEN e.code = 'subtitle_fetches' THEN '10'
     WHEN e.code = 'transcribe_daily' THEN '5'
+    WHEN e.code = 'writing_daily' THEN '10'
     WHEN e.code = 'offline'       THEN 'true'
     ELSE '-1'
   END,
@@ -224,6 +227,9 @@ FROM (
   UNION ALL SELECT 'extract',
          '{"items":[{"de":"","type":"word|separable|verb_prep|phrase|pattern","article":"der|die|das|","forms":"","vi":"","example_de":"","example_vi":""}]}',
          'Từ lời thoại của một bài nghe, chọn tối đa 25 mục đáng học nhất với trình độ {level}: từ mới (type word; danh từ ghi article và số nhiều ở forms; động từ ghi ngôi thứ ba hiện tại, Präteritum, Perfekt ở forms), động từ tách (separable), động từ đi với giới từ (verb_prep; de ghi cả giới từ và cách, ví dụ "warten auf + Akk"), cụm cố định (phrase), câu mẫu (pattern). de là dạng nguyên mẫu, không kèm article. Bỏ tên riêng, con số và từ quá dễ so với trình độ. vi là nghĩa đúng trong ngữ cảnh của bài. example_de là một câu lấy nguyên văn từ lời thoại, example_vi là bản dịch câu đó. Không lặp mục. Lời thoại: <input>{text}</input>', 3000, 0.20
+  UNION ALL SELECT 'write',
+         '{"criteria":[{"code":"","score":0,"comment":""}],"errors":[{"wrong":"","right":"","why":""}],"corrected":"","summary":"","tips":[""]}',
+         'Chấm một bài viết tiếng Đức theo đề và bảng tiêu chí, người viết ở trình độ {level}; chấm đúng mức của trình độ đó, không đòi cao hơn. Đề bài: {task} Các ý bài cần có: {points} Bảng tiêu chí, mỗi dòng "mã | tên | tối đa N | mô tả": {criteria} Với mỗi tiêu chí trả đúng một phần tử trong criteria: code là mã của tiêu chí, score là số nguyên từ 0 đến điểm tối đa của tiêu chí đó, comment một hai câu nêu lý do và chỉ chỗ cụ thể trong bài. errors: tối đa 15 lỗi quan trọng nhất; wrong chép nguyên văn chỗ sai trong bài, right là chỗ đã sửa, why ngắn gọn. corrected: cả bài sau khi sửa lỗi, giữ ý và giọng của người viết, không viết lại hay hơn mức cần. summary: hai ba câu nhận xét chung, nêu một điểm làm tốt trước. tips: tối đa ba việc nên làm khi viết lại. Bài lạc đề, không phải tiếng Đức hoặc chỉ chép lại đề thì mọi tiêu chí 0 điểm và nói rõ ở summary. Bài viết: <input>{text}</input>', 4000, 0.20
 ) k
 WHERE TRUE
 ON DUPLICATE KEY UPDATE ai_prompts.kind = ai_prompts.kind;

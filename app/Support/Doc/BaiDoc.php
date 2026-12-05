@@ -233,7 +233,7 @@ final class BaiDoc
         return ['correct' => $dung, 'total' => count($kq), 'saved' => $ghi, 'results' => $kq];
     }
 
-    private static function cap(mixed $level): ?string
+    public static function cap(mixed $level): ?string
     {
         return $level !== null ? ([1 => 'A1', 2 => 'A2', 3 => 'B1', 4 => 'B2', 5 => 'C1', 6 => 'C2'][(int) $level] ?? null) : null;
     }

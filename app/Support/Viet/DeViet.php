@@ -1,0 +1,236 @@
+<?php
+
+namespace App\Support\Viet;
+
+use App\Http\Middleware\KhachXemThu;
+use App\Models\ContentSource;
+use App\Models\User;
+use App\Support\Doc\BaiDoc;
+use App\Support\NoiDung;
+use Illuminate\Database\Query\Builder;
+use Illuminate\Support\Facades\DB;
+use stdClass;
+
+/**
+ * Đề viết cho người học (G5 tuần 6, docs/viec-g5-tuan-6.md): thư viện chỉ có đề đã xuất bản. Bảng tiêu chí và các ý cần
+ * có nhập ở quản trị bằng chữ, mỗi dòng một mục; ở đây đọc chữ đó thành mảng (kèm lời báo có số dòng) và viết ngược lại.
+ */
+final class DeViet
+{
+    public const TEN_TOI_DA = 160;
+
+    public const DE_TOI_DA = 2000;
+
+    public const GHI_CHU_TOI_DA = 1000;
+
+    public const Y_TOI_DA = 6;
+
+    public const Y_KY_TU = 200;
+
+    public const TIEU_CHI_TOI_DA = 6;
+
+    public const MAU_TOI_DA = 4000;
+
+    public const SO_TU_MIN = 10;
+
+    public const SO_TU_MAX = 500;
+
+    public const BAI_TOI_DA = 2500;
+
+    public const BAI_TU_TOI_THIEU = 10;
+
+    public const LAN_GIU = 10;
+
+    public const DANH_SACH_TOI_DA = 300;
+
+    public const TIEU_CHI_MAC_DINH = "task | Đúng yêu cầu đề | 5 | Viết đủ các ý của đề, đúng thể loại và người nhận.\n"
+        ."coherence | Mạch lạc | 5 | Bố cục rõ, có mở và kết, dùng từ nối hợp lý.\n"
+        ."vocab | Từ vựng | 5 | Từ đủ dùng, đúng nghĩa, hợp trình độ.\n"
+        .'grammar | Ngữ pháp và chính tả | 5 | Cấu trúc câu, chia động từ, cách, chính tả.';
+
+    /**
+     * Đọc bảng tiêu chí: mỗi dòng "mã | tên | điểm tối đa | mô tả" (bỏ dòng trống).
+     *
+     * @return array{0: list<array{code: string, name: string, max: int, desc: string}>, 1: string|null} tiêu chí, lời báo lỗi
+     */
+    public static function docTieuChi(string $chu): array
+    {
+        $ra = [];
+        $thay = [];
+
+        foreach (preg_split('/\R/u', $chu) ?: [] as $i => $dong) {
+            if (trim($dong) === '') {
+                continue;
+            }
+
+            $so = $i + 1;
+            $phan = array_map('trim', explode('|', $dong, 4));
+
+            if (count($phan) < 3) {
+                return [[], "Dòng {$so}: cần ít nhất 3 phần cách nhau bằng dấu |: mã | tên | điểm tối đa | mô tả."];
+            }
+
+            [$ma, $ten, $diem] = $phan;
+            $moTa = $phan[3] ?? '';
+
+            if (preg_match('/^[a-z][a-z0-9_]{1,19}$/', $ma) !== 1) {
+                return [[], "Dòng {$so}: mã \"{$ma}\" phải viết thường không dấu, bắt đầu bằng chữ, 2 đến 20 ký tự (a-z, 0-9, _)."];
+            }
+
+            if (isset($thay[$ma])) {
+                return [[], "Dòng {$so}: mã \"{$ma}\" bị trùng."];
+            }
+
+            if ($ten === '' || mb_strlen($ten) > 60) {
+                return [[], "Dòng {$so}: tên tiêu chí cần 1 đến 60 ký tự."];
+            }
+
+            if (preg_match('/^\d{1,2}$/', $diem) !== 1 || (int) $diem < 1 || (int) $diem > 10) {
+                return [[], "Dòng {$so}: điểm tối đa phải là số nguyên từ 1 đến 10."];
+            }
+
+            if (mb_strlen($moTa) > 300) {
+                return [[], "Dòng {$so}: mô tả tối đa 300 ký tự."];
+            }
+
+            $thay[$ma] = true;
+            $ra[] = ['code' => $ma, 'name' => $ten, 'max' => (int) $diem, 'desc' => $moTa];
+        }
+
+        if ($ra === []) {
+            return [[], 'Cần ít nhất một tiêu chí.'];
+        }
+
+        if (count($ra) > self::TIEU_CHI_TOI_DA) {
+            return [[], 'Tối đa '.self::TIEU_CHI_TOI_DA.' tiêu chí.'];
+        }
+
+        return [$ra, null];
+    }
+
+    /** @param list<array{code: string, name: string, max: int, desc: string}> $tieuChi */
+    public static function vietTieuChi(array $tieuChi): string
+    {
+        return implode("\n", array_map(fn (array $c) => "{$c['code']} | {$c['name']} | {$c['max']}".($c['desc'] !== '' ? " | {$c['desc']}" : ''), $tieuChi));
+    }
+
+    /**
+     * Các ý cần có: mỗi dòng một ý (bỏ dòng trống).
+     *
+     * @return array{0: list<string>, 1: string|null}
+     */
+    public static function docY(string $chu): array
+    {
+        $ra = [];
+
+        foreach (preg_split('/\R/u', $chu) ?: [] as $dong) {
+            $dong = trim($dong);
+
+            if ($dong === '') {
+                continue;
+            }
+
+            if (mb_strlen($dong) > self::Y_KY_TU) {
+                return [[], 'Mỗi ý tối đa '.self::Y_KY_TU.' ký tự.'];
+            }
+
+            $ra[] = $dong;
+        }
+
+        if (count($ra) > self::Y_TOI_DA) {
+            return [[], 'Tối đa '.self::Y_TOI_DA.' ý.'];
+        }
+
+        return [$ra, null];
+    }
+
+    public static function loiNguon(?int $nguonId): ?string
+    {
+        $nguon = $nguonId !== null ? ContentSource::query()->find($nguonId) : null;
+
+        if ($nguon === null || trim((string) $nguon->license) === '' || ! in_array($nguon->commercial_use, BaiDoc::QUYEN_DUOC, true)) {
+            return 'Đề xuất bản phải có nguồn đã ghi giấy phép và được phép dùng (allowed hoặc licensed).';
+        }
+
+        return null;
+    }
+
+    /** Đề người học xem được: đã xuất bản, chưa xoá, đúng ngôn ngữ. */
+    public static function thuVien(): Builder
+    {
+        return DB::table('writing_tasks')->where('status', 'published')->whereNull('deleted_at')->where('lang', NoiDung::LANG);
+    }
+
+    public static function lay(int $id): stdClass
+    {
+        return self::thuVien()->where('id', $id)->first() ?? abort(404);
+    }
+
+    /** Bài nộp theo đề của một người, mới nhất trước. */
+    public static function cacLan(int $userId, int $deId): Builder
+    {
+        return DB::table('writing_submissions')->where('user_id', $userId)->where('task_id', $deId)->where('kind', 'exam_writing')
+            ->orderByDesc('id');
+    }
+
+    /** @return list<array{code: string, name: string, max: int, desc: string}> */
+    public static function tieuChi(stdClass $de): array
+    {
+        /** @var list<array{code: string, name: string, max: int, desc: string}> $ds */
+        $ds = json_decode((string) $de->criteria, true) ?: [];
+
+        return $ds;
+    }
+
+    /** @return list<string> */
+    public static function cacY(stdClass $de): array
+    {
+        /** @var list<string> $ds */
+        $ds = $de->points !== null ? (json_decode((string) $de->points, true) ?: []) : [];
+
+        return $ds;
+    }
+
+    /** @return list<array<string, mixed>> */
+    public static function danhSach(User $user): array
+    {
+        $de = self::thuVien()->orderByRaw('level IS NULL')->orderBy('level')->orderBy('sort')->orderBy('id')
+            ->limit(self::DANH_SACH_TOI_DA)->get(['id', 'title', 'level', 'min_words']);
+        $ids = $de->pluck('id')->all();
+        $bai = $ids === [] ? collect() : DB::table('writing_submissions')->where('user_id', $user->id)->where('kind', 'exam_writing')
+            ->whereIn('task_id', $ids)->orderByDesc('id')->get(['task_id', 'score', 'score_max'])->groupBy('task_id');
+
+        return $de->map(function (stdClass $d) use ($bai): array {
+            $cua = $bai->get($d->id);
+            $moi = $cua?->first();
+
+            return [
+                'id' => (int) $d->id, 'title' => (string) $d->title, 'level' => BaiDoc::cap($d->level), 'min_words' => (int) $d->min_words,
+                'attempts' => $cua === null ? 0 : $cua->count(),
+                'last' => $moi === null ? null : ['score' => (int) $moi->score, 'max' => (int) $moi->score_max],
+            ];
+        })->values()->all();
+    }
+
+    /** @return array<string, mixed> */
+    public static function chiTiet(User $user, stdClass $de): array
+    {
+        $tieuChi = self::tieuChi($de);
+        $lan = KhachXemThu::la($user) ? collect() : self::cacLan((int) $user->id, (int) $de->id)->get();
+        $moi = $lan->first();
+
+        return [
+            'id' => (int) $de->id, 'title' => (string) $de->title, 'level' => BaiDoc::cap($de->level),
+            'prompt' => (string) $de->prompt, 'note' => $de->prompt_note !== null ? (string) $de->prompt_note : null,
+            'points' => self::cacY($de), 'min_words' => (int) $de->min_words,
+            'criteria' => $tieuChi, 'max' => array_sum(array_column($tieuChi, 'max')),
+            'sample' => $de->sample !== null ? (string) $de->sample : null,
+            'submissions' => $lan->map(fn (stdClass $b) => [
+                'id' => (int) $b->id, 'attempt' => (int) $b->attempt, 'created_at' => (int) $b->created_at,
+                'words' => (int) $b->word_count, 'score' => (int) $b->score, 'max' => (int) $b->score_max,
+            ])->values()->all(),
+            'latest' => $moi === null ? null : ChamBaiViet::baiNop($moi),
+            'quota' => ChamBaiViet::luot($user),
+        ];
+    }
+}

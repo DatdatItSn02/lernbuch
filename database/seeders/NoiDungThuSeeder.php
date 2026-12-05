@@ -7,6 +7,7 @@ use App\Support\DichMay\KhoBanDich;
 use App\Support\Doc\BaiDoc;
 use App\Support\Nghe\BaiNghe;
 use App\Support\NoiDung;
+use App\Support\Viet\DeViet;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -69,6 +70,7 @@ class NoiDungThuSeeder extends Seeder
         self::tienDoMau();
         self::baiNgheMau();
         self::baiDocMau();
+        self::deVietMau();
     }
 
     /** Hai bài nghe của thư viện cho G5 tuần 3 (e2e g5-tuan3.spec.ts): file im lặng 3 giây và một bài YouTube; chạy lại không nhân đôi. */
@@ -155,6 +157,42 @@ class NoiDungThuSeeder extends Seeder
                     'reviewed_at' => $trangThai === 'published' ? $bay : null, 'created_at' => $bay,
                 ]);
             }
+        }
+    }
+
+    /** Hai đề viết của thư viện cho G5 tuần 6 (e2e g5-tuan6.spec.ts); tiêu chí mặc định; chạy lại không nhân đôi. */
+    public const DE_VIET_MAU = [
+        [
+            'title' => 'E-Mail: Einladung zum Geburtstag', 'level' => 1, 'sort' => 1, 'min_words' => 30,
+            'prompt' => 'Sie haben am Samstag Geburtstag und machen eine Party. Schreiben Sie eine E-Mail an Ihre Freundin Lena.',
+            'prompt_note' => 'Viết email mời bạn dự sinh nhật. Nhớ có lời chào và lời kết.',
+            'points' => ['Warum schreiben Sie?', 'Wann und wo ist die Party?', 'Was soll Lena mitbringen?'],
+            'sample' => "Liebe Lena,\n\nich habe am Samstag Geburtstag und mache eine Party. Ich lade dich herzlich ein. Die Party beginnt um 18 Uhr bei mir zu Hause. Kannst du bitte einen Salat mitbringen?\n\nViele Grüße\nAnna",
+        ],
+        [
+            'title' => 'Meine Wohnung', 'level' => 2, 'sort' => 2, 'min_words' => 50,
+            'prompt' => 'Beschreiben Sie Ihre Wohnung oder Ihr Zimmer. Was gefällt Ihnen, was gefällt Ihnen nicht?',
+            'prompt_note' => null, 'points' => null, 'sample' => null,
+        ],
+    ];
+
+    public static function deVietMau(): void
+    {
+        $bay = time();
+        $nguon = DB::table('content_sources')->where('code', 'tu-soan')->value('id');
+        $tieuChi = json_encode(DeViet::docTieuChi(DeViet::TIEU_CHI_MAC_DINH)[0], JSON_UNESCAPED_UNICODE);
+
+        foreach (self::DE_VIET_MAU as $d) {
+            if (DB::table('writing_tasks')->where('lang', NoiDung::LANG)->where('title', $d['title'])->exists()) {
+                continue;
+            }
+
+            DB::table('writing_tasks')->insert([
+                'lang' => NoiDung::LANG, 'title' => $d['title'], 'prompt' => $d['prompt'], 'prompt_note' => $d['prompt_note'],
+                'points' => $d['points'] === null ? null : json_encode($d['points'], JSON_UNESCAPED_UNICODE), 'min_words' => $d['min_words'],
+                'criteria' => $tieuChi, 'sample' => $d['sample'], 'level' => $d['level'], 'status' => 'published', 'source_id' => $nguon,
+                'sort' => $d['sort'], 'created_at' => $bay, 'updated_at' => $bay, 'published_at' => $bay,
+            ]);
         }
     }
 

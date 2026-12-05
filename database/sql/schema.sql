@@ -1069,6 +1069,36 @@ CREATE TABLE user_exercise_stats (
   KEY ix_ues_exercise (exercise_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Đúng/sai từng câu, dùng cho Ôn câu sai';
 
+CREATE TABLE writing_tasks (
+  id            BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  lang          VARCHAR(8) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'de',
+  title         VARCHAR(160) NOT NULL,
+  prompt        TEXT NOT NULL COMMENT 'đề bài, tiếng Đức',
+  prompt_note   VARCHAR(1000) NULL COMMENT 'giải thích đề bằng tiếng Việt',
+  points        JSON NULL COMMENT 'các ý bài viết cần có, tối đa 6',
+  min_words     SMALLINT UNSIGNED NOT NULL DEFAULT 30 COMMENT 'số từ gợi ý',
+  criteria      JSON NOT NULL COMMENT 'bảng tiêu chí: [{code, name, max, desc}], 1 đến 6',
+  sample        TEXT NULL COMMENT 'bài mẫu, tiếng Đức',
+  level         TINYINT UNSIGNED NULL COMMENT '1–6 = A1–C2',
+  access_tier   TINYINT UNSIGNED NOT NULL DEFAULT 2 COMMENT 'như grammar_lessons; chưa áp',
+  status        VARCHAR(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'draft' COMMENT 'draft, published, archived',
+  source_id     SMALLINT UNSIGNED NULL COMMENT 'muốn xuất bản phải có',
+  sort          INT NOT NULL DEFAULT 0,
+  published_at  INT UNSIGNED NULL,
+  created_at    INT UNSIGNED NULL,
+  created_by    BIGINT UNSIGNED NULL,
+  updated_at    INT UNSIGNED NULL,
+  updated_by    BIGINT UNSIGNED NULL,
+  deleted_at    INT UNSIGNED NULL,
+  deleted_by    BIGINT UNSIGNED NULL,
+  PRIMARY KEY (id),
+  KEY ix_wtasks_browse (status, level, sort),
+  KEY ix_wtasks_source (source_id),
+  KEY ix_wtasks_created_by (created_by),
+  KEY ix_wtasks_updated_by (updated_by),
+  KEY ix_wtasks_deleted_by (deleted_by)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Đề viết';
+
 CREATE TABLE writing_submissions (
   id             BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   user_id        BIGINT UNSIGNED NOT NULL,
@@ -1079,10 +1109,16 @@ CREATE TABLE writing_submissions (
   result         JSON NULL,
   ai_request_id  BIGINT UNSIGNED NULL,
   created_at     INT UNSIGNED NOT NULL,
+  task_id        BIGINT UNSIGNED NULL COMMENT 'đề viết (kind exam_writing)',
+  attempt        SMALLINT UNSIGNED NULL COMMENT 'lần nộp thứ mấy của người này cho đề này',
+  score          SMALLINT UNSIGNED NULL,
+  score_max      SMALLINT UNSIGNED NULL,
+  word_count     SMALLINT UNSIGNED NULL,
   PRIMARY KEY (id),
   KEY ix_writing_user (user_id, created_at),
   KEY ix_writing_card (card_id),
-  KEY ix_writing_ai (ai_request_id)
+  KEY ix_writing_ai (ai_request_id),
+  KEY ix_writing_task (task_id, user_id, id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Câu người học tự viết và kết quả AI chấm';
 
 -- =====================================================================

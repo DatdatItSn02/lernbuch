@@ -33,6 +33,7 @@ final class PromptAi
         'answer' => 'Kiểm đáp án',
         'sentence' => 'Viết câu',
         'extract' => 'Rút từ bài nghe',
+        'write' => 'Chấm bài viết',
     ];
 
     /** Loại lượt AI không có prompt sửa được ở quản trị (chỉ hiện ở nhật ký và thống kê). */

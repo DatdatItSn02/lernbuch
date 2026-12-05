@@ -11,6 +11,7 @@ use App\Support\Doc\BaiDoc;
 use App\Support\Nghe\BaiNghe;
 use App\Support\NhapNoiDung\LuotNhap;
 use App\Support\PhatAm\BoChamGia;
+use App\Support\Viet\DeViet;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -383,5 +384,22 @@ function taoCauHoiDoc(int $baiId, array $doi = []): int
         'text_id' => $baiId, 'sort' => 0, 'kind' => 'detail', 'question' => 'Was findet Anna nicht?', 'answer' => 'die Milch',
         'distractors' => json_encode(['das Brot', 'die Äpfel']), 'evidence' => 'Die Milch findet Anna nicht.', 'origin' => 'manual',
         'status' => 'published', 'created_at' => time(), ...$doi,
+    ]);
+}
+
+/** Bài viết mẫu (G5 tuần 6): đủ 10 từ, không có chữ "deshalb" (AI giả cho mỗi tiêu chí thiếu một điểm). */
+const BAI_VIET_MAU = "Liebe Lena,\nich habe am Samstag Geburtstag und mache eine Party. Kommst du?\nViele Grüße\nAnna";
+
+/** Đề viết đã xuất bản, nguồn allowed, cấp A1, tiêu chí mặc định (G5 tuần 6). */
+function taoDeViet(array $doi = []): int
+{
+    $bay = time();
+
+    return (int) DB::table('writing_tasks')->insertGetId([
+        'lang' => 'de', 'title' => 'E-Mail: Einladung', 'prompt' => 'Schreiben Sie eine E-Mail an Ihre Freundin Lena.',
+        'prompt_note' => 'Viết email mời bạn.', 'points' => json_encode(['Warum schreiben Sie?', 'Wann ist die Party?']),
+        'min_words' => 30, 'criteria' => json_encode(DeViet::docTieuChi(DeViet::TIEU_CHI_MAC_DINH)[0], JSON_UNESCAPED_UNICODE),
+        'level' => 1, 'status' => 'published', 'source_id' => nguonDuocDung(), 'sort' => 0,
+        'created_at' => $bay, 'updated_at' => $bay, 'published_at' => $bay, ...$doi,
     ]);
 }

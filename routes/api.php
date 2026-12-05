@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\AiPhatAmController;
 use App\Http\Controllers\Api\V1\AiTroChuyenController;
 use App\Http\Controllers\Api\V1\BaiDocController;
 use App\Http\Controllers\Api\V1\BaiTapController;
+use App\Http\Controllers\Api\V1\BaiVietController;
 use App\Http\Controllers\Api\V1\BaoLoiController;
 use App\Http\Controllers\Api\V1\BoTheController;
 use App\Http\Controllers\Api\V1\CaiDatController;
@@ -84,6 +85,11 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     Route::get('doc/{id}', [BaiDocController::class, 'show'])->whereNumber('id');
     Route::put('doc/{id}/da-doc', [BaiDocController::class, 'daDoc'])->whereNumber('id')->middleware('throttle:60,1,doc');
     Route::post('doc/{id}/tra-loi', [BaiDocController::class, 'traLoi'])->whereNumber('id')->middleware('throttle:60,1,doc');
+    // G5 tuần 6: bài viết theo đề, AI chấm
+    Route::get('viet', [BaiVietController::class, 'index']);
+    Route::get('viet/{id}', [BaiVietController::class, 'show'])->whereNumber('id');
+    Route::get('viet/{id}/bai/{bai}', [BaiVietController::class, 'bai'])->whereNumber('id')->whereNumber('bai');
+    Route::post('viet/{id}/nop', [BaiVietController::class, 'nop'])->whereNumber('id')->middleware('throttle:10,1,viet');
     // G3 tuần 7: thành tích (xu, chuỗi, huy hiệu), nhắc học
     Route::get('thanh-tich', [ThanhTichController::class, 'show']);
     Route::post('thanh-tich/dong-bang', [ThanhTichController::class, 'muaDongBang'])->middleware('throttle:10,1,dong-bang');

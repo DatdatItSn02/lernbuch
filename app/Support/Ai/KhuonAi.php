@@ -74,6 +74,14 @@ final class KhuonAi
                 'example_vi' => ['chu', 300, false],
             ], 1],
         ],
+        // G5 tuần 6: chấm bài viết theo đề
+        'write' => [
+            'criteria' => ['ds', 6, ['code' => ['chu', 20, true], 'score' => ['so', 0, 10], 'comment' => ['chu', 600, true]], 1],
+            'errors' => ['ds', 15, self::LOI],
+            'corrected' => ['chu', 4000, true],
+            'summary' => ['chu', 800, true],
+            'tips' => ['ds', 3, ['chu', 300, true]],
+        ],
         'sentence' => [
             'verdict' => ['chon', ['dung', 'gan_dung', 'sai']],
             'word_ok' => ['logic'],

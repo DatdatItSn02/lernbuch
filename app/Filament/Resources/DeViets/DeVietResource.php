@@ -1,0 +1,162 @@
+<?php
+
+namespace App\Filament\Resources\DeViets;
+
+use App\Filament\QuyenNoiDung;
+use App\Filament\Resources\DeViets\Pages\CreateDeViet;
+use App\Filament\Resources\DeViets\Pages\EditDeViet;
+use App\Filament\Resources\DeViets\Pages\ListDeViets;
+use App\Filament\Resources\NguPhaps\NguPhapResource;
+use App\Models\WritingTask;
+use App\Support\Viet\DeViet;
+use BackedEnum;
+use Closure;
+use Filament\Actions\EditAction;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Resources\Resource;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Table;
+use Illuminate\Support\Facades\DB;
+use UnitEnum;
+
+/**
+ * Đề viết (G5 tuần 6): đề bài, các ý cần có, bảng tiêu chí chấm, bài mẫu. Hai ô "Các ý" và "Bảng tiêu chí" nhập bằng chữ, mỗi
+ * dòng một mục; các trang tạo, sửa đổi chữ đó thành mảng (DeViet::docY, docTieuChi). Xuất bản cần nguồn được phép dùng.
+ * Trang quản trị không xem được bài nộp của người học.
+ */
+class DeVietResource extends Resource
+{
+    protected static ?string $model = WritingTask::class;
+
+    protected static ?string $slug = 'de-viet';
+
+    protected static ?string $modelLabel = 'đề viết';
+
+    protected static ?string $pluralModelLabel = 'Đề viết';
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPencilSquare;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Nội dung';
+
+    protected static ?int $navigationSort = 6;
+
+    protected static ?string $recordTitleAttribute = 'title';
+
+    public static function canAccess(): bool
+    {
+        return QuyenNoiDung::sua();
+    }
+
+    public static function form(Schema $schema): Schema
+    {
+        return $schema->columns(1)->components([
+            Section::make('Đề')->columns(3)->schema([
+                TextInput::make('title')->label('Tiêu đề')->required()->maxLength(DeViet::TEN_TOI_DA)->columnSpan(2),
+                Select::make('level')->label('Cấp')->options(NguPhapResource::CAP)->placeholder('Chưa xếp cấp'),
+                Select::make('source_id')->label('Nguồn')->relationship('nguon', 'name')->placeholder('Chưa có nguồn')
+                    ->required(fn (Get $get): bool => $get('status') === 'published')->validationMessages(['required' => 'Đề xuất bản phải có nguồn.'])
+                    ->rules([fn (Get $get): Closure => function (string $attribute, mixed $value, Closure $fail) use ($get): void {
+                        if ($get('status') === 'published' && ($loi = DeViet::loiNguon(filled($value) ? (int) $value : null)) !== null) {
+                            $fail($loi);
+                        }
+                    }]),
+                QuyenNoiDung::oTrangThai()->default('draft')->live(),
+                TextInput::make('sort')->label('Thứ tự')->integer()->default(0)->required()->minValue(-100000)->maxValue(100000),
+                TextInput::make('min_words')->label('Số từ gợi ý')->integer()->default(30)->required()->minValue(DeViet::SO_TU_MIN)->maxValue(DeViet::SO_TU_MAX),
+            ]),
+            Section::make('Nội dung')->schema([
+                Textarea::make('prompt')->label('Đề bài (tiếng Đức)')->rows(5)->required()->maxLength(DeViet::DE_TOI_DA),
+                Textarea::make('prompt_note')->label('Giải thích tiếng Việt')->rows(3)->maxLength(DeViet::GHI_CHU_TOI_DA),
+                Textarea::make('points')->label('Các ý cần có')->rows(4)->helperText('Mỗi dòng một ý, tối đa 6.')
+                    ->rules([fn (): Closure => function (string $attribute, mixed $value, Closure $fail): void {
+                        if (($loi = DeViet::docY((string) $value)[1]) !== null) {
+                            $fail($loi);
+                        }
+                    }]),
+                Textarea::make('criteria')->label('Bảng tiêu chí')->rows(6)->required()->default(DeViet::TIEU_CHI_MAC_DINH)
+                    ->helperText('Mỗi dòng: mã | tên | điểm tối đa | mô tả. Mã viết thường không dấu, ví dụ grammar.')
+                    ->rules([fn (): Closure => function (string $attribute, mixed $value, Closure $fail): void {
+                        if (($loi = DeViet::docTieuChi((string) $value)[1]) !== null) {
+                            $fail($loi);
+                        }
+                    }]),
+                Textarea::make('sample')->label('Bài mẫu (tiếng Đức)')->rows(6)->maxLength(DeViet::MAU_TOI_DA),
+            ]),
+        ]);
+    }
+
+    /**
+     * Chữ của hai ô nhiều dòng thành mảng trước khi lưu.
+     *
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    public static function chuThanhMang(array $data): array
+    {
+        if (array_key_exists('points', $data)) {
+            $data['points'] = DeViet::docY((string) $data['points'])[0];
+        }
+
+        if (array_key_exists('criteria', $data)) {
+            $data['criteria'] = DeViet::docTieuChi((string) $data['criteria'])[0];
+        }
+
+        return $data;
+    }
+
+    /**
+     * Mảng của hai ô thành chữ khi mở form sửa.
+     *
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    public static function mangThanhChu(array $data): array
+    {
+        /** @var list<string> $y */
+        $y = is_array($data['points'] ?? null) ? $data['points'] : [];
+        /** @var list<array{code: string, name: string, max: int, desc: string}> $tc */
+        $tc = is_array($data['criteria'] ?? null) ? $data['criteria'] : [];
+        $data['points'] = implode("\n", $y);
+        $data['criteria'] = DeViet::vietTieuChi($tc);
+
+        return $data;
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table
+            ->columns([
+                TextColumn::make('title')->label('Đề')->searchable()->sortable(),
+                TextColumn::make('level')->label('Cấp')->formatStateUsing(fn (?int $state) => $state !== null ? (NguPhapResource::CAP[$state] ?? (string) $state) : null)->placeholder('—'),
+                TextColumn::make('so_tieu_chi')->label('Số tiêu chí')->state(fn (WritingTask $record): int => count($record->criteria)),
+                TextColumn::make('so_bai')->label('Số bài nộp')->state(fn (WritingTask $record): int => DB::table('writing_submissions')
+                    ->where('task_id', $record->id)->where('kind', 'exam_writing')->count()),
+                TextColumn::make('status')->label('Trạng thái')->badge()
+                    ->formatStateUsing(fn (string $state) => QuyenNoiDung::TRANG_THAI[$state] ?? $state)
+                    ->color(fn (string $state) => QuyenNoiDung::mauTrangThai($state)),
+                TextColumn::make('updated_at')->label('Sửa lần cuối')->dateTime('d/m/Y H:i')->sortable(),
+            ])
+            ->filters([
+                SelectFilter::make('level')->label('Cấp')->options(NguPhapResource::CAP),
+                SelectFilter::make('status')->label('Trạng thái')->options(QuyenNoiDung::TRANG_THAI),
+            ])
+            ->defaultSort('sort')
+            ->recordActions([EditAction::make()]);
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => ListDeViets::route('/'),
+            'create' => CreateDeViet::route('/create'),
+            'edit' => EditDeViet::route('/{record}/edit'),
+        ];
+    }
+}

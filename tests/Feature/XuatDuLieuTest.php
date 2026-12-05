@@ -151,3 +151,15 @@ it('G5 tuần 5: có reading_progress (tên bài khi bài còn xem được)', f
         ['text_id' => $an, 'title' => null, 'read_at' => 50, 'quiz_correct' => null, 'quiz_total' => null, 'quiz_at' => null],
     ]);
 });
+
+it('G5 tuần 6: writing_submissions có task_id, attempt, score, content của bài viết theo đề', function () {
+    $u = User::factory()->create();
+    $de = taoDeViet();
+    DB::table('writing_submissions')->insert([
+        'user_id' => $u->id, 'kind' => 'exam_writing', 'content' => 'Liebe Lena', 'task_id' => $de, 'attempt' => 2,
+        'score' => 16, 'score_max' => 20, 'word_count' => 2, 'result' => '{}', 'created_at' => 100,
+    ]);
+
+    $dong = collect(taiVe($u)['writing_submissions'])->firstWhere('kind', 'exam_writing');
+    expect($dong)->toMatchArray(['task_id' => $de, 'attempt' => 2, 'score' => 16, 'score_max' => 20, 'content' => 'Liebe Lena']);
+});

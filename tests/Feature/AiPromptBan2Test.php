@@ -7,9 +7,9 @@ use Illuminate\Support\Facades\DB;
 
 beforeEach(fn () => $this->seed());
 
-it('database mới có đúng 11 prompt đang dùng, ba loại khớp chữ bản 2', function () {
-    expect(DB::table('ai_prompts')->count())->toBe(11)
-        ->and(DB::table('ai_prompts')->where('is_active', 1)->count())->toBe(11);
+it('database mới có đúng 12 prompt đang dùng, ba loại khớp chữ bản 2', function () {
+    expect(DB::table('ai_prompts')->count())->toBe(12)
+        ->and(DB::table('ai_prompts')->where('is_active', 1)->count())->toBe(12);
 
     foreach (PromptBan2::MAU as $loai => $m) {
         $p = DB::table('ai_prompts')->where('kind', $loai)->first();
@@ -19,7 +19,7 @@ it('database mới có đúng 11 prompt đang dùng, ba loại khớp chữ bả
     }
 
     expect(PromptBan2::nangCap())->toBe(0)
-        ->and(DB::table('ai_prompts')->count())->toBe(11);
+        ->and(DB::table('ai_prompts')->count())->toBe(12);
 });
 
 it('database còn chữ cũ: thêm bản 2 đang dùng, tắt bản 1; chạy lại không thêm dòng', function () {

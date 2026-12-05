@@ -24,6 +24,8 @@ final class SoanLoiNhac
         'ask' => ['text'],
         // G5 tuần 4: rút từ của một bài nghe (text là lời thoại, nằm giữa thẻ <input>)
         'extract' => ['level', 'text'],
+        // G5 tuần 6: chấm bài viết theo đề (task, points, criteria của quản trị; text là bài của người học, nằm trong <input>)
+        'write' => ['level', 'task', 'points', 'criteria', 'text'],
     ];
 
     /** Câu nối vào cuối prompt hệ thống khi người học không dùng giao diện tiếng Việt (tham số lang, đặt ở HoiAi). */

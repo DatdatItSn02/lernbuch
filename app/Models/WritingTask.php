@@ -1,0 +1,65 @@
+<?php
+
+namespace App\Models;
+
+use App\Support\Doc\BaiDoc;
+use App\Support\GhiNhatKy;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+/**
+ * Đề viết (writing_tasks, G5 tuần 6): đề bài, các ý cần có, bảng tiêu chí chấm, bài mẫu. Lúc lưu: chuẩn hoá đề và bài mẫu,
+ * ô rỗng thành NULL, đặt published_at lần đầu xuất bản. Xoá đề (mềm) giữ bài nộp của người học.
+ *
+ * @property int $id
+ * @property string $title
+ * @property string $prompt
+ * @property string|null $prompt_note
+ * @property list<string>|null $points
+ * @property int $min_words
+ * @property list<array{code: string, name: string, max: int, desc: string}> $criteria
+ * @property string|null $sample
+ * @property int|null $level
+ * @property string $status
+ * @property int|null $source_id
+ */
+class WritingTask extends Model
+{
+    use GhiNhatKy, SoftDeletes;
+
+    protected $dateFormat = 'U';
+
+    protected $fillable = ['title', 'prompt', 'prompt_note', 'points', 'min_words', 'criteria', 'sample', 'level', 'source_id', 'status', 'sort'];
+
+    /** @return array<string, string> */
+    protected function casts(): array
+    {
+        return [
+            'points' => 'array', 'criteria' => 'array', 'level' => 'integer', 'min_words' => 'integer',
+            'sort' => 'integer', 'source_id' => 'integer',
+        ];
+    }
+
+    /** @return BelongsTo<ContentSource, $this> */
+    public function nguon(): BelongsTo
+    {
+        return $this->belongsTo(ContentSource::class, 'source_id');
+    }
+
+    protected static function booted(): void
+    {
+        static::saving(function (WritingTask $d): void {
+            $d->lang ??= 'de';
+            $d->title = trim((string) $d->title);
+            $d->prompt = BaiDoc::chuanThan((string) $d->prompt);
+            $d->prompt_note = filled($d->prompt_note) ? trim((string) $d->prompt_note) : null;
+            $d->sample = filled($d->sample) ? BaiDoc::chuanThan((string) $d->sample) : null;
+            $d->points = $d->points === null || $d->points === [] ? null : $d->points;
+
+            if ($d->status === 'published' && $d->published_at === null) {
+                $d->published_at = now()->getTimestamp();
+            }
+        });
+    }
+}

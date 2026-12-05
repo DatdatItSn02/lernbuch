@@ -148,10 +148,29 @@ final class BoNoiGia implements BoNoiAi
                     'evidence' => trim(explode('.', $chu)[0]).'.'],
                 ['kind' => 'detail', 'question' => 'Wer kommt im Text vor?', 'answer' => 'Anna', 'distractors' => ['Peter', 'Maria'], 'evidence' => ''],
             ]],
+            // Chấm bài viết (G5 tuần 6): bài có "deshalb" thì đủ điểm, không thì mỗi tiêu chí thiếu một điểm và một lỗi
+            'write' => self::chamViet((string) ($yc->thamSo['criteria'] ?? ''), $chu),
             default => ['answer' => 'Câu trả lời mẫu của AI giả.'],
         };
 
         return (string) json_encode($kq, JSON_UNESCAPED_UNICODE);
+    }
+
+    /** @return array<string, mixed> */
+    private static function chamViet(string $tieuChi, string $bai): array
+    {
+        $du = mb_stripos($bai, 'deshalb') !== false;
+        preg_match_all('/^([a-z][a-z0-9_]*) \| .*? \| tối đa (\d+)/mu', $tieuChi, $m, PREG_SET_ORDER);
+        $m = $m === [] ? [['', 'task', '5']] : $m;
+
+        return [
+            'criteria' => array_map(fn (array $c) => ['code' => $c[1], 'score' => $du ? (int) $c[2] : max(0, (int) $c[2] - 1),
+                'comment' => "Nhận xét (AI giả) cho {$c[1]}."], $m),
+            'errors' => $du ? [] : [['wrong' => 'ich habe gegangen', 'right' => 'ich bin gegangen', 'why' => 'gehen đi với sein.']],
+            'corrected' => $bai,
+            'summary' => 'Nhận xét chung của AI giả.',
+            'tips' => ['Thêm từ nối như deshalb.'],
+        ];
     }
 
     /** Bỏ dấu của các chữ chỉ tiếng Việt dùng (giữ ä ö ü ß và mọi ký hiệu): bản dịch giả qua được bộ kiểm của DichMay. */
