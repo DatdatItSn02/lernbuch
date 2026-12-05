@@ -567,8 +567,8 @@ dat	pest	-	tests/Feature/BaiVietApiTest.php	bài nộp của người khác, c�
 dat	pest	-	tests/Feature/BaiVietApiTest.php	đề mẫu của máy thử: chạy lại không nhân đôi; A1 có ba ý và bài mẫu, A2 không có
 dat	pest	-	tests/Feature/BaiVietNopTest.php	nộp: 201, điểm từng tiêu chí và tổng, attempt tăng, dòng lưu đúng cột, result có ảnh chụp tiêu chí; AI nhận đúng đề
 dat	pest	-	tests/Feature/BaiVietNopTest.php	đề chưa xếp cấp dùng trình độ của người học; điểm vượt tối đa bị cắt; mã lạ bị bỏ; AI trả trùng mã lấy cái đầu
-hong	pest	-	tests/Feature/BaiVietNopTest.php	AI thiếu một tiêu chí, JSON hỏng, bộ nối lỗi: báo lỗi, không lưu bài, không trừ writing_daily
-hong	pest	-	tests/Feature/BaiVietNopTest.php	lần thứ 11 xoá lần cũ nhất; giữ 10 lần mới nhất
+dat	pest	-	tests/Feature/BaiVietNopTest.php	AI thiếu một tiêu chí, JSON hỏng, bộ nối lỗi: báo lỗi, không lưu bài, không trừ writing_daily
+dat	pest	-	tests/Feature/BaiVietNopTest.php	lần thứ 11 xoá lần cũ nhất; giữ 10 lần mới nhất
 dat	pest	-	tests/Feature/BaiVietNopTest.php	từ chối, không gọi AI, không lưu: chữ sai, dưới 10 từ, bài chưa sửa, khách
 dat	pest	-	tests/Feature/BaiVietNopTest.php	hết writing_daily: 429 kèm limit, reset_at; qua ngày mới của người học thì nộp được
 dat	pest	-	tests/Feature/BaiVietNopTest.php	năm ca cổng AI và hết ai_daily: đúng mã, không gọi AI, không lưu
