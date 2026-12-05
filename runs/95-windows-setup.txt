@@ -1,0 +1,659 @@
+workflow: windows  job: setup  status: failure
+commit: 2c96cf654001870f0bda23b79512336f979f1f28  ref: work/g5-tuan6  run: 47486131793
+
+✘ Định dạng PHP (Pint) (mã 1, 25.9 giây)
+✔ Phân tích tĩnh PHP (Larastan) (24.5 giây)
+✘ Test PHP (Pest, MySQL lernbuch_test) (mã 1, 287 giây)
+✔ Kiểu TypeScript (tsc) (8 giây)
+✔ ESLint (12.2 giây)
+✔ Test giao diện (Vitest) (44.2 giây)
+✔ Build giao diện (Vite) (1.6 giây)
+KẾT QUẢ: 5/7 bước đạt
+✔ test-cai-dat.ps1
+✔ test-cap-nhat.ps1
+✔ test-chung.ps1
+✔ test-file.ps1
+✔ test-nhap-du-lieu.ps1
+KẾT QUẢ: 5/5 file test đạt
+
+----- cuối log -----
+ chí; AI nhận đúng đề', function () {
+     31▕     $r = nopViet($this->de, BAI_VIET_MAU)->assertCreated();
+     32▕     expect($r->json('data.score'))->toBe(16)->and($r->json('data.max'))->toBe(20)->and($r->json('data.attempt'))->toBe(1)
+     33▕         ->and(array_column($r->json('data.criteria'), 'score'))->toBe([4, 4, 4, 4])
+  ➜  34▕         ->and($r->json('data.criteria.0'))->toBe(['code' => 'task', 'name' => 'Đúng yêu cầu đề', 'max' => 5, 'score' => 4, 'comment' => 'Nhận xét (AI giả) cho task.'])
+     35▕         ->and($r->json('data.errors'))->toHaveCount(1)->and($r->json('data.words'))->toBe(16)
+     36▕         ->and($r->json('meta.used'))->toBe(1)->and($r->json('quota.used'))->toBe(1);
+     37▕
+     38▕     $yc = aiGia()->daNhan[0];
+
+  [33m1   [39m[39;1mtests\Feature\BaiVietNopTest.php[39;22m:[39;1m34[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m
+  [41;1m FAILED [49;22m [1mTests\Feature\BaiVietNopTest[22m [90m>[39m it AI thiếu một tiêu chí, JSON hỏng, bộ nối lỗi: báo lỗi, không lưu bài, k…
+[39;1m  Failed asserting that null is identical to 'ai_loi_tam_thoi'.[39;22m
+
+  at [32mtests\Feature\BaiVietNopTest.php[39m:[32m80[39m
+     76▕     ]);
+     77▕
+     78▕     nopViet($this->de, BAI_VIET_MAU)->assertStatus(502)->assertJsonPath('code', 'ai_tra_loi_hong');
+     79▕     nopViet($this->de, BAI_VIET_MAU)->assertStatus(502)->assertJsonPath('code', 'ai_tra_loi_hong');
+  ➜  80▕     nopViet($this->de, BAI_VIET_MAU)->assertJsonPath('code', 'ai_loi_tam_thoi');
+     81▕     expect(DB::table('writing_submissions')->count())->toBe(0)
+     82▕         ->and($this->getJson("/api/v1/viet/{$this->de}")->json('data.quota.used'))->toBe(0);
+     83▕ });
+     84▕
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m
+  [41;1m FAILED [49;22m [1mTests\Feature\BaiVietNopTest[22m [90m>[39m it lần thứ 11 xoá lần cũ nhất; giữ 10 lần mới nhất
+[39;1m  Expected response status code [201] but received 429.
+Failed asserting that 429 is identical to 201.[39;22m
+
+  at [32mtests\Feature\BaiVietNopTest.php[39m:[32m88[39m
+     84▕
+     85▕ it('lần thứ 11 xoá lần cũ nhất; giữ 10 lần mới nhất', function () {
+     86▕     DB::table('plan_entitlements')->where('entitlement_code', 'writing_daily')->update(['value' => '-1']);
+     87▕     for ($i = 1; $i <= 11; $i++) {
+  ➜  88▕         nopViet($this->de, BAI_VIET_MAU." Nummer {$i}.")->assertCreated();
+     89▕     }
+     90▕
+     91▕     expect(DB::table('writing_submissions')->orderBy('attempt')->pluck('attempt')->all())->toBe(range(2, 11));
+     92▕ });
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m
+  [41;1m FAILED [49;22m [1mTests\Feature\DeVietQuanTriTest[22m [90m>[39m it tạo, sửa: tiêu chí và các ý lưu thành mảng, mở lại form thấy đúng ch…
+[39;1m  Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+     0 => Array &1 [
+-        'code' => 'task',
+-        'name' => 'Aufgabe',
+         'max' => 10,
++        'code' => 'task',
+         'desc' => '',
++        'name' => 'Aufgabe',
+     ],
+ ][39;22m
+
+  at [32mtests\Feature\DeVietQuanTriTest.php[39m:[32m45[39m
+     41▕         ->assertFormSet(['points' => "Warum?\nWann?", 'criteria' => DeViet::vietTieuChi($de->criteria)])
+     42▕         ->fillForm(['status' => 'published', 'points' => '', 'criteria' => 'task | Aufgabe | 10'])->call('save')->assertHasNoFormErrors();
+     43▕     $de->refresh();
+     44▕     expect($de->published_at)->not->toBeNull()->and($de->points)->toBeNull()
+  ➜  45▕         ->and($de->criteria)->toBe([['code' => 'task', 'name' => 'Aufgabe', 'max' => 10, 'desc' => '']]);
+     46▕     Livewire::test(ListDeViets::class)->assertCanSeeTableRecords([$de]);
+     47▕ });
+     48▕
+     49▕ it('tiêu chí sai, các ý sai báo đúng ô, không lưu', function (array $doi, string $o) {
+
+  [33m1   [39m[39;1mtests\Feature\DeVietQuanTriTest.php[39;22m:[39;1m45[39;22m
+
+
+  [90mTests:[39m    [31;1m5 failed[39;22m[90m,[39m[39m [39m[33;1m1 risky[39;22m[90m,[39m[39m [39m[32;1m1565 passed[39;22m[90m (14227 assertions)[39m
+  [90mDuration:[39m [39m286.22s[39m
+
+
+==> Kiểu TypeScript (tsc)
+
+> typecheck
+> tsc --noEmit && tsc --noEmit -p tsconfig.e2e.json
+
+
+==> ESLint
+
+> lint
+> eslint resources/js tests/e2e tests/js playwright.config.ts
+
+
+==> Test giao diện (Vitest)
+
+> test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.1 [39m[90mD:/a/lernbuch/lernbuch[39m
+
+ [32m✓[39m resources/js/app/screens/Hoc.test.tsx [2m([22m[2m27 tests[22m[2m)[22m[33m 1507[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/luyenTap/LuyenTap.test.tsx [2m([22m[2m17 tests[22m[2m)[22m[33m 1763[2mms[22m[39m
+   [32m✓[39m Bảng động từ [2m(1)[22m
+     [33m[2m✓[22m[39m danh sách; mở bảng chia; tìm, lọc động từ tách; hiện thêm trang sau[33m 328[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/CaiDat.test.tsx [2m([22m[2m24 tests[22m[2m)[22m[33m 2209[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/offline.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 92[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/ai/ChamPhatAm.test.tsx [2m([22m[2m20 tests[22m[2m)[22m[33m 672[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/nghe/Nghe.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 1880[2mms[22m[39m
+   [32m✓[39m Nghe chép chính tả: danh sách [2m(12)[22m
+     [33m[2m✓[22m[39m G5 tuần 4 phần C: không có ai_transcribe thì không có nút; hỏi hết 36 lần thì báo chép lâu và dừng hỏi[33m 1033[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/hoc/PhienLuyen.test.tsx [2m([22m[2m16 tests[22m[2m)[22m[33m 3534[2mms[22m[39m
+   [32m✓[39m Đặt câu [2m(3)[22m
+     [33m[2m✓[22m[39m chưa đủ chữ thì chưa kiểm được; Xem đáp án là Quên[33m 1529[2mms[22m[39m
+   [32m✓[39m Ghép cặp và Hỗn hợp [2m(3)[22m
+     [33m[2m✓[22m[39m Ghép cặp: nối đúng thì khoá cặp; thẻ từng nối sai là Khó; xong vòng thì tổng kết[33m 1334[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/TheTu.test.tsx [2m([22m[2m17 tests[22m[2m)[22m[33m 2065[2mms[22m[39m
+   [32m✓[39m Thẻ từ (API) [2m(17)[22m
+     [33m[2m✓[22m[39m ghi chú: ngừng gõ thì tự lưu; đếm chữ, tối đa 500; đổi tab rồi quay lại vẫn còn[33m 661[2mms[22m[39m
+     [33m[2m✓[22m[39m ghi chú lưu lỗi thì báo và có nút Lưu lại[33m 654[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/Tuan9.test.tsx [2m([22m[2m14 tests[22m[2m)[22m[33m 1861[2mms[22m[39m
+   [32m✓[39m Ghi sau khi mất mạng (mục 13) [2m(4)[22m
+     [33m[2m✓[22m[39m ghi chú lúc mất mạng: hiện "Sẽ lưu khi có mạng.", không có nút Lưu lại[33m 655[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/nghe/ChepChinhTa.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 814[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/luyenTap/G3.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 903[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/Tuan5.test.tsx [2m([22m[2m14 tests[22m[2m)[22m[33m 1482[2mms[22m[39m
+   [32m✓[39m Trợ năng và lịch học (Cài đặt) [2m(3)[22m
+     [33m[2m✓[22m[39m Cài đặt: hai ô trợ năng; lịch học chọn ngày (không bỏ được ngày cuối) và giới hạn ôn, gửi lên tài khoản[33m 826[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/Tuan7.test.tsx [2m([22m[2m15 tests[22m[2m)[22m[33m 1624[2mms[22m[39m
+   [32m✓[39m Mục tiêu ngày [2m(2)[22m
+     [33m[2m✓[22m[39m Cài đặt: chọn mục tiêu thì gửi daily_goal; giá trị lạ đang lưu vẫn có trong lựa chọn[33m 743[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/hoTro/HoTro.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[33m 1734[2mms[22m[39m
+   [32m✓[39m Liên hệ [2m(5)[22m
+     [33m[2m✓[22m[39m chưa có yêu cầu: báo danh sách rỗng; gửi form đúng thân rồi danh sách tải lại[33m 552[2mms[22m[39m
+   [32m✓[39m Một yêu cầu [2m(3)[22m
+     [33m[2m✓[22m[39m luồng tin: tin của nhân viên ghi Lernbuch, giữ xuống dòng; gửi thêm tin[33m 334[2mms[22m[39m
+   [32m✓[39m Trợ giúp [2m(3)[22m
+     [33m[2m✓[22m[39m mỗi câu một khối mở đóng được (summary là phần tử bấm được bằng bàn phím); cuối trang dẫn tới Liên hệ[33m 324[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/ai/AiTrongApp.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[33m 1324[2mms[22m[39m
+   [32m✓[39m Giải thích từ trong phiên luyện [2m(2)[22m
+     [33m[2m✓[22m[39m gõ sai: có Giải thích từ này và Kiểm đáp án theo thẻ; chưa tự hỏi khi tuỳ chọn tắt[33m 353[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ChuDeIndex.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 1065[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ChuDe.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[33m 2093[2mms[22m[39m
+   [32m✓[39m Trang chủ đề (API): sổ từ hai cột [2m(13)[22m
+     [33m[2m✓[22m[39m đầu trang: vị trí trong cây, tên hai thứ tiếng, loại thẻ và số từ, ô học chủ đề[33m 345[2mms[22m[39m
+     [33m[2m✓[22m[39m phím / vào ô tìm; ngừng gõ thì máy chủ lọc (không dấu vẫn ra); Esc xoá chữ[33m 810[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/Tuan8.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 1277[2mms[22m[39m
+   [32m✓[39m Cài đặt: tải dữ liệu của tôi [2m(3)[22m
+     [33m[2m✓[22m[39m tải về: tên file theo Content-Disposition, báo đã tải[33m 309[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/HomNay.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 750[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/doc/BaiDoc.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 756[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/Tuan6.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 1423[2mms[22m[39m
+   [32m✓[39m Tra từ mở rộng [2m(3)[22m
+     [33m[2m✓[22m[39m dòng kết quả có hình mức, dạng động từ, sắc thái[33m 367[2mms[22m[39m
+     [33m[2m✓[22m[39m lọc theo tiến độ: đường dẫn và câu hỏi máy chủ có tien_do; rỗng thì báo riêng, không có Hỏi AI; xoá chữ thì bỏ lọc[33m 608[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/amThanh.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 1730[2mms[22m[39m
+   [32m✓[39m nút nghe với file audio [2m(3)[22m
+     [33m[2m✓[22m[39m file lỗi, máy không có giọng Đức: nút báo nhẹ cách thêm giọng, trang vẫn dùng được[33m 1684[2mms[22m[39m
+ [32m✓[39m resources/js/app/state/taiKhoan.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 1890[2mms[22m[39m
+   [32m✓[39m TaiKhoanProvider [2m(7)[22m
+     [33m[2m✓[22m[39m lưu lên máy chủ hỏng: báo rõ, cài đặt trên máy vẫn đổi[33m 508[2mms[22m[39m
+     [33m[2m✓[22m[39m đổi cài đặt khi hồ sơ chưa tải xong (mạng chậm): giữ lựa chọn của người dùng, bản máy chủ không đè, rồi gửi lên[33m 481[2mms[22m[39m
+     [33m[2m✓[22m[39m đổi rồi tải lại trang ngay (chưa kịp gửi): lần mở sau, phần chờ trên máy thắng và được gửi tiếp[33m 456[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/luyenTap/TiengAnh.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 518[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/luyen.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/BoTheChiTiet.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 559[2mms[22m[39m
+ [32m✓[39m tests/js/doTai.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 1822[2mms[22m[39m
+   [32m✓[39m chạy bậc trên máy giả [2m(2)[22m
+     [33m[2m✓[22m[39m gửi đủ số yêu cầu theo lịch, ghi kèm XSRF; không dừng sớm khi mọi thứ trả 200[33m 1093[2mms[22m[39m
+     [33m[2m✓[22m[39m quá 5% lỗi trong cửa sổ thì dừng sớm, không gửi hết lịch[33m 702[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/ai/CongAi.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 1141[2mms[22m[39m
+   [32m✓[39m Cổng AI [2m(8)[22m
+     [33m[2m✓[22m[39m khai ngày sinh: chọn thiếu hay ngày không có thật thì báo ngay, không gọi API[33m 402[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/NutBaoLoi.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 571[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/hangCho.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 250[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ai/TabHoiAi.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 956[2mms[22m[39m
+   [32m✓[39m Tab Hỏi AI [2m(7)[22m
+     [33m[2m✓[22m[39m bấm giải thích: đang trả lời rồi bốn phần; gửi đúng mã thẻ; số lượt còn lại từ máy chủ[33m 536[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/taiVe.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m resources/js/app/i18n/i18n.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 212[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ai/TroChuyen.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 960[2mms[22m[39m
+   [32m✓[39m Trò chuyện [2m(6)[22m
+     [33m[2m✓[22m[39m danh sách cuộc cũ; chọn tình huống rồi bắt đầu: tạo cuộc và mở cuộc đó[33m 405[2mms[22m[39m
+     [33m[2m✓[22m[39m gửi tin: thêm hai tin, phần sửa câu dưới tin của bạn, nghĩa tiếng Việt bấm mới hiện, ô nhập trống lại[33m 364[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/srs.test.ts [2m([22m[2m101 tests[22m[2m)[22m[32m 52[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/noiDung.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 438[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/youtube.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 60[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/nghe/TuVungBaiNghe.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 661[2mms[22m[39m
+   [32m✓[39m Từ vựng của bài nghe (AI rút từ) [2m(3)[22m
+     [33m[2m✓[22m[39m rút: danh sách có checkbox và nhãn, mục đã có không chọn sẵn, loại bằng chữ, câu báo cắt bớt; lưu vào bộ mới với tên mặc định[33m 500[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/ThemVaoBo.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 408[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ai/HoiAi.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 718[2mms[22m[39m
+   [32m✓[39m Trang Hỏi AI [2m(5)[22m
+     [33m[2m✓[22m[39m AI chưa mở cho tài khoản: không có mục Hỏi AI, mở thẳng đường dẫn thì Không tìm thấy[33m 415[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/TraTu.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 1546[2mms[22m[39m
+   [32m✓[39m Tra từ [2m(8)[22m
+     [33m[2m✓[22m[39m ô trống thì hiện tra gần đây: mở lại thẻ đã xem, bấm chữ cũ để tra lại[33m 428[2mms[22m[39m
+     [33m[2m✓[22m[39m gõ rồi ngừng thì tra; từ khớp đúng đứng đầu; đếm kết quả; chữ tra nằm trên đường dẫn[33m 370[2mms[22m[39m
+     [33m[2m✓[22m[39m mở đường dẫn có ?q= thì tra ngay; một chữ cái thì nhắc gõ thêm, không hỏi máy chủ[33m 311[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/baiTap.test.ts [2m([22m[2m39 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/BoThe.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 415[2mms[22m[39m
+ [32m✓[39m tests/js/swTai.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 35[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ai/BaiHocAi.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 673[2mms[22m[39m
+   [32m✓[39m Bài học AI [2m(5)[22m
+     [33m[2m✓[22m[39m danh sách bài kèm điểm; nút gợi ý điền chủ đề; soạn bài gửi đúng thân rồi mở bài[33m 490[2mms[22m[39m
+Not implemented: navigation to another Document
+ [32m✓[39m resources/js/app/lib/ghiSau.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/speech.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m tests/js/swPush.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/SoTay.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 740[2mms[22m[39m
+   [32m✓[39m Sổ tay [2m(4)[22m
+     [33m[2m✓[22m[39m tìm trong sổ tay: ngừng gõ thì hỏi máy chủ; không khớp thì báo[33m 362[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/nguPhap.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m resources/js/app/state/store.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/TaiVeMay.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 253[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/doc/DanhSachDoc.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 486[2mms[22m[39m
+ [32m✓[39m resources/js/app/App.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 417[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/api.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/baoLoiMay.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 47[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/nhacHoc.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/AudioButton.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 131[2mms[22m[39m
+ [32m✓[39m tests/js/lighthouse.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/RanhGioiLoi.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 129[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/chepChinhTa.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/Article.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/boThe.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/ai/OHoiAi.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 111[2mms[22m[39m
+ [32m✓[39m tests/js/chuVietThang.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 557[2mms[22m[39m
+   [32m✓[39m app học không còn chữ viết thẳng [2m(1)[22m
+     [33m[2m✓[22m[39m mọi file trong resources/js/app[33m 539[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/nghe/TrinhPhat.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 120[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ai/DocLen.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 615[2mms[22m[39m
+   [32m✓[39m Hỏi AI đọc lên cho trình đọc màn hình [2m(3)[22m
+     [33m[2m✓[22m[39m lúc chờ: dòng "AI đang trả lời…" có role="status"[33m 471[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/wav.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m tests/js/vungDocAi.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/fsrs.test.ts [2m([22m[2m62 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/muiGio.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/nguPhap.chung.test.ts [2m([22m[2m28 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/taiKhoanDuLieu.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m73 passed[39m[22m[90m (73)[39m
+[2m      Tests [22m [1m[32m875 passed[39m[22m[90m (875)[39m
+[2m   Start at [22m 06:02:12
+[2m   Duration [22m 43.63s[2m (tests 42%, environment 35%, import 11%, setup 8%, transform 4%)[22m
+
+[2mEnvironment [22m [33mjsdom was created 73 times[39m[2m · 42.33s total, 35% of tracked time[22m
+[2m            [22m [2mcreate it once per worker with [22m[33mpool: 'vmThreads'[39m[2m (keeps per-file isolation) or [22m[33misolate: false[39m[2m (shares it across files)[22m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#test-environments[22m
+
+
+==> Build giao diện (Vite)
+
+> build
+> vite build
+
+[36mvite v8.3.8 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 2343 modules transformed.
+rendering chunks...
+computing gzip size...
+public/build/assets/be-vietnam-pro-vietnamese-400-normal-CRcqvyg1.woff2   11.53 kB
+public/build/assets/patrick-hand-vietnamese-400-normal-65jA92mZ.woff2     11.57 kB
+public/build/assets/be-vietnam-pro-vietnamese-400-italic-CIY6FnMe.woff2   11.84 kB
+public/build/assets/be-vietnam-pro-vietnamese-500-normal-DREgrEoJ.woff2   12.17 kB
+public/build/assets/be-vietnam-pro-vietnamese-600-normal-nyU-ZL2p.woff2   12.17 kB
+public/build/assets/be-vietnam-pro-vietnamese-800-normal-D4LFh2W4.woff2   12.40 kB
+public/build/assets/be-vietnam-pro-vietnamese-700-normal-Csr0PCuG.woff2   12.46 kB
+public/build/manifest.json                                                12.58 kB │ gzip:   1.28 kB
+public/build/assets/be-vietnam-pro-latin-ext-400-normal-CiZNW1ec.woff2    13.05 kB
+public/build/assets/be-vietnam-pro-latin-ext-400-italic-Crz7h8Mn.woff2    13.12 kB
+public/build/assets/be-vietnam-pro-latin-ext-500-normal-h0Fp6aX0.woff2    13.54 kB
+public/build/assets/be-vietnam-pro-latin-ext-600-normal-BNd8euf0.woff2    13.60 kB
+public/build/assets/be-vietnam-pro-latin-ext-800-normal-GEpNgheG.woff2    13.75 kB
+public/build/assets/be-vietnam-pro-latin-ext-700-normal-C8_gqRu2.woff2    13.85 kB
+public/build/assets/patrick-hand-latin-ext-400-normal-Dno5CMlI.woff2      20.11 kB
+public/build/assets/be-vietnam-pro-latin-400-normal-PpnXBOrz.woff2        21.16 kB
+public/build/assets/be-vietnam-pro-latin-400-italic-Czf7pqeE.woff2        21.43 kB
+public/build/assets/be-vietnam-pro-latin-500-normal-B6LVzGNe.woff2        21.89 kB
+public/build/assets/be-vietnam-pro-latin-600-normal-BZDkUTrt.woff2        22.03 kB
+public/build/assets/be-vietnam-pro-latin-700-normal-DlW1Zbsh.woff2        22.15 kB
+public/build/assets/be-vietnam-pro-latin-800-normal-BpHZASpI.woff2        22.32 kB
+public/build/assets/patrick-hand-latin-400-normal-B7HHA2Vw.woff2          23.94 kB
+public/build/assets/app-Bbm8fHhF.css                                      62.10 kB │ gzip:  11.98 kB
+public/build/assets/theme-DdrmxCdk.css                                   718.56 kB │ gzip:  73.30 kB
+public/build/assets/app-BvRk9kiK.js                                        0.00 kB │ gzip:   0.02 kB
+public/build/assets/TroGiup-BgrI_txa.js                                    1.19 kB │ gzip:   0.59 kB
+public/build/assets/chung-DqxYwJH4.js                                      1.22 kB │ gzip:   0.69 kB
+public/build/assets/TabHoiAi-pWd9iZ5B.js                                   1.38 kB │ gzip:   0.65 kB
+public/build/assets/YeuCau-BW-9KuHO.js                                     2.85 kB │ gzip:   1.33 kB
+public/build/assets/LienHe-CFt-AFpy.js                                     3.55 kB │ gzip:   1.49 kB
+public/build/assets/XemBaiHocAi-Bb-0NMIK.js                                4.27 kB │ gzip:   1.63 kB
+public/build/assets/CuocTroChuyen-DBEIhqlG.js                              4.32 kB │ gzip:   1.63 kB
+public/build/assets/TuVungBaiNghe-Q7xiJRVU.js                              6.00 kB │ gzip:   2.15 kB
+public/build/assets/HoiAi-B-P8onit.js                                      9.77 kB │ gzip:   3.23 kB
+public/build/assets/en-BSJ2wTCy.js                                        42.56 kB │ gzip:  15.86 kB
+public/build/assets/taiKhoan-CF4S-rXK.js                                  67.55 kB │ gzip:  25.02 kB
+public/build/assets/main-BkgX-jFT.js                                     616.69 kB │ gzip: 176.94 kB
+
+[33m[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 1.10s[39m
+
+==> TỔNG KẾT
+✘ Định dạng PHP (Pint) (mã 1, 25.9 giây)
+✔ Phân tích tĩnh PHP (Larastan) (24.5 giây)
+✘ Test PHP (Pest, MySQL lernbuch_test) (mã 1, 287 giây)
+✔ Kiểu TypeScript (tsc) (8 giây)
+✔ ESLint (12.2 giây)
+✔ Test giao diện (Vitest) (44.2 giây)
+✔ Build giao diện (Vite) (1.6 giây)
+KẾT QUẢ: 5/7 bước đạt
+CÓ BƯỚC CHƯA QUA - báo Claude đọc setup\ket-qua-test.txt
+**********************
+Windows PowerShell transcript end
+End time: 20261205060257
+**********************
+
+===== setup/ket-qua-kiem-tra.txt
+=== Kiem tra moi truong Lernbuch Sat 12/05/2026  6:02:57.81
+--- PHP
+PHP 8.5.13 (cli) (built: Nov 18 2026 00:59:53) (NTS Visual C++ 2022 x64)
+Copyright (c) The PHP Group
+Built by The PHP Group
+Zend Engine v4.5.13, Copyright (c) Zend Technologies
+    with Zend OPcache v8.5.13, Copyright (c), by Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+hash
+iconv
+intl
+json
+lexbor
+libxml
+mbstring
+mysqlnd
+openssl
+pcre
+PDO
+pdo_mysql
+pdo_sqlite
+Phar
+random
+readline
+Reflection
+session
+SimpleXML
+sodium
+SPL
+sqlite3
+standard
+tokenizer
+uri
+xml
+xmlreader
+xmlwriter
+Zend OPcache
+zip
+zlib
+
+[Zend Modules]
+Zend OPcache
+
+php.ini: C:\lernbuch-dev\php85\php.ini
+--- Composer
+Composer version 2.11.3 2026-11-24 10:14:18
+PHP version 8.5.13 (C:\lernbuch-dev\php85\php.exe)
+Run the "diagnose" command to get more detailed diagnostics output.
+--- Node.js va npm
+v26.14.0
+11.21.3
+--- MySQL cong 3307
+mysql  Ver 9.7.4 for Win64 on x86_64 (MySQL Community Server - GPL)
+VERSION()
+9.7.4
+Database
+information_schema
+lernbuch
+lernbuch_test
+mysql
+performance_schema
+sys
+--- Git
+git version 2.56.1.windows.1
+2c96cf6 2026-12-05 12:53:44 +0700 G5 tuần 6: máy chủ Bài viết (đề viết, AI chấm từng tiêu chí, quản trị, seeder), test
+--- Lernbuch
+Laravel Framework 13.44.1
+.env: co
+vendor: co
+node_modules: co
+giao dien da build: co
+--- XAMPP, chi de doi chieu
+Khong thay C:\xampp\php\php.exe
+=== Het
+
+===== setup/tmp/ci/test-setup.log
+===== test-cai-dat.ps1
+PASS  extension=curl xuất hiện đúng 1 lần
+PASS  extension=fileinfo xuất hiện đúng 1 lần
+PASS  extension=gd xuất hiện đúng 1 lần
+PASS  extension=intl xuất hiện đúng 1 lần
+PASS  extension=mbstring xuất hiện đúng 1 lần
+PASS  extension=openssl xuất hiện đúng 1 lần
+PASS  extension=pdo_mysql xuất hiện đúng 1 lần
+PASS  extension=pdo_sqlite xuất hiện đúng 1 lần
+PASS  extension=sqlite3 xuất hiện đúng 1 lần
+PASS  extension=sodium xuất hiện đúng 1 lần
+PASS  extension=zip xuất hiện đúng 1 lần
+PASS  extension=khongcoextnay xuất hiện đúng 1 lần
+PASS  extension_dir = "ext" được bật
+PASS  extension_dir mặc định "./" vẫn là comment
+PASS  memory_limit = 512M đúng 1 dòng
+PASS  memory_limit không còn dòng nào khác
+PASS  upload_max_filesize = 64M đúng 1 dòng
+PASS  upload_max_filesize không còn dòng nào khác
+PASS  post_max_size = 64M đúng 1 dòng
+PASS  post_max_size không còn dòng nào khác
+PASS  date.timezone = Asia/Ho_Chi_Minh đúng 1 dòng
+PASS  date.timezone không còn dòng nào khác
+PASS  mọi dòng kết thúc bằng CRLF
+PASS  không xóa dòng nào
+PASS  chạy lần 2 không đổi gì
+PASS  extension khác (bz2) vẫn là comment
+PASS  php.ini rỗng: thêm extension và cấu hình
+PASS  giá trị có $1 không bị hiểu là nhóm regex
+PASS  danh sách extension giống LoWo (php.ini dùng chung)
+PASS  my.ini dùng dấu / thay \
+PASS  my.ini cổng 3307 cho cả server và client
+PASS  my.ini chỉ nghe 127.0.0.1
+PASS  my.ini toàn ASCII
+PASS  my.ini dùng CRLF
+PASS  my.ini giống hệt bản LoWo ghi (MySQL dùng chung)
+PASS  chọn Node 26 mới nhất có bản zip Windows
+PASS  không có bản phù hợp thì trả null
+PASS  v2.6.0 không bị nhầm là v26
+PASS  đọc được mảng từ ConvertFrom-Json
+PASS  lấy đúng mã kiểm tra theo tên file
+PASS  không có tên file thì trả null
+PASS  chuỗi rỗng không lỗi
+PASS  VC 14.44 hợp lệ
+PASS  VC 14.30 hợp lệ
+PASS  VC 14.29 không hợp lệ
+PASS  VC 15.0 hợp lệ
+PASS  chọn MinGit 64-bit thường
+PASS  không có MinGit 64-bit thì trả null
+PASS  zip có thư mục gốc: file nằm ngay trong thư mục đích
+PASS  zip không có thư mục gốc: php.exe và ext\ đúng chỗ
+PASS  thư mục tạm đã được dọn
+PASS  tải thất bại: báo lỗi rõ ràng
+PASS  tải thất bại: không để lại file .part
+PASS  sai SHA256: báo lỗi và xóa file
+PASS  đúng SHA256 (khác hoa thường): qua
+
+Kết quả: 55 qua, 0 lỗi
+===== test-cap-nhat.ps1
+PASS  giữ nguyên khóa không liên quan
+PASS  web ở 127.0.0.1:8001
+PASS  DB_CONNECTION đổi sang mysql
+PASS  dòng bị comment được bật lại
+PASS  DB_PORT=3307 (MySQL dùng chung với LoWo)
+PASS  tài khoản root, mật khẩu trống
+PASS  khóa chưa có thì thêm vào
+PASS  không còn ký tự CR
+PASS  mỗi khóa chỉ một dòng
+PASS  chạy lần hai không đổi gì
+PASS  .env rỗng vẫn tạo đủ khóa
+PASS  .env.example trong code đã đúng sẵn cho máy này
+PASS  khóa mới đúng dạng base64 32 byte
+PASS  hai lần tạo ra hai khóa khác nhau
+PASS  APP_KEY trống thì đặt khóa mới
+PASS  APP_KEY đã có thì giữ nguyên
+PASS  chưa có dòng APP_KEY thì thêm vào
+PASS  đã là bản mới nhất: không lỗi
+PASS  đã là bản mới nhất: không đổi gì
+PASS  file gửi trước giống bản mới: cập nhật được
+PASS  lên đúng bản mới nhất
+PASS  file đã xóa trong bản mới bị xóa
+PASS  README là bản mới
+PASS  .bat ghi bằng CRLF, không còn LF lẻ
+PASS  .ps1 giữ BOM UTF-8 và dùng CRLF
+PASS  vendor và .env không bị đụng tới
+PASS  không còn thay đổi nào chưa ghi
+PASS  chạy lại ngay: không lỗi, không đổi
+PASS  file có trong Git, gửi trước giống bản mới: cập nhật được
+PASS  nội dung là bản mới, không còn thay đổi chưa ghi
+PASS  file tự sửa khác bản mới: dừng và nêu tên file
+PASS  file tự sửa: giữ nguyên phần đã sửa, chưa cập nhật
+PASS  file tự sửa không có trong lần cập nhật: dừng và nêu tên file
+PASS  bỏ phần tự sửa thì cập nhật được
+PASS  file lạ trùng tên file mới: dừng và nêu tên file
+PASS  file lạ: giữ nguyên nội dung
+PASS  bỏ file lạ thì cập nhật được
+PASS  không ở nhánh main: dừng và nêu tên nhánh
+PASS  máy có commit riêng: dừng
+fatal: 'C:\Users\runneradmin\AppData\Local\Temp\lernbuch-git-f53cf7df\khong-co.git' does not appear to be a git repository
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+PASS  không lấy được code: báo lỗi git fetch
+PASS  trả lại địa chỉ đúng: cập nhật được
+PASS  chưa phải kho Git: báo cách lấy code
+
+Kết quả: 42 qua, 0 lỗi
+===== test-chung.ps1
+PASS  thư mục dự án là thư mục cha của setup
+PASS  web chạy ở 127.0.0.1:8001 (không trùng LoWo ở localhost:8000)
+PASS  hai database lernbuch và lernbuch_test
+PASS  mặc định MySQL cổng 3307 như LoWo
+PASS  mã Git của nội dung rỗng
+PASS  mã Git của "hello\n"
+PASS  mã Git của nội dung CRLF
+PASS  mã Git của nội dung có BOM và chữ có dấu
+PASS  giống hệt bản Git
+PASS  chỉ khác kiểu xuống dòng (CRLF) vẫn coi là giống
+PASS  bản Git lưu CRLF, file trên máy CRLF: giống
+PASS  khác nội dung: không giống
+PASS  file không có nhưng bản Git có: không giống
+PASS  cả hai đều không có: giống
+PASS  file có nhưng bản Git không có: không giống
+PASS  bước đạt
+PASS  bước lỗi có mã thoát
+PASS  số giây dùng dấu chấm dù máy để định dạng Việt Nam
+PASS  dòng tổng kết
+PASS  tạo đủ hai database
+PASS  utf8mb4_unicode_ci giống CI và alwaysdata
+PASS  Test-Port trả false với cổng không ai dùng
+PASS  tìm thấy git
+PASS  thiếu PHP thì báo chạy cai-dat.bat
+
+Kết quả: 24 qua, 0 lỗi
+===== test-file.ps1
+PASS  có đủ script
+PASS  cai-dat.ps1 : đúng cú pháp PowerShell
+PASS  cai-dat.ps1 : có BOM UTF-8 (Windows PowerShell đọc đúng chữ có dấu)
+PASS  cai-dat.ps1 : xuống dòng CRLF
+PASS  cap-nhat.ps1 : đúng cú pháp PowerShell
+PASS  cap-nhat.ps1 : có BOM UTF-8 (Windows PowerShell đọc đúng chữ có dấu)
+PASS  cap-nhat.ps1 : xuống dòng CRLF
+PASS  chay-test.ps1 : đúng cú pháp PowerShell
+PASS  chay-test.ps1 : có BOM UTF-8 (Windows PowerShell đọc đúng chữ có dấu)
+PASS  chay-test.ps1 : xuống dòng CRLF
+PASS  lernbuch-chung.ps1 : đúng cú pháp PowerShell
+PASS  lernbuch-chung.ps1 : có BOM UTF-8 (Windows PowerShell đọc đúng chữ có dấu)
+PASS  lernbuch-chung.ps1 : xuống dòng CRLF
+PASS  mysql.ps1 : đúng cú pháp PowerShell
+PASS  mysql.ps1 : có BOM UTF-8 (Windows PowerShell đọc đúng chữ có dấu)
+PASS  mysql.ps1 : xuống dòng CRLF
+PASS  nhap-du-lieu.ps1 : đúng cú pháp PowerShell
+PASS  nhap-du-lieu.ps1 : có BOM UTF-8 (Windows PowerShell đọc đúng chữ có dấu)
+PASS  nhap-du-lieu.ps1 : xuống dòng CRLF
+PASS  tao-admin.ps1 : đúng cú pháp PowerShell
+PASS  tao-admin.ps1 : có BOM UTF-8 (Windows PowerShell đọc đúng chữ có dấu)
+PASS  tao-admin.ps1 : xuống dòng CRLF
+PASS  tests\chay-tat-ca.ps1 : đúng cú pháp PowerShell
+PASS  tests\chay-tat-ca.ps1 : có BOM UTF-8 (Windows PowerShell đọc đúng chữ có dấu)
+PASS  tests\chay-tat-ca.ps1 : xuống dòng CRLF
+PASS  tests\test-cai-dat.ps1 : đúng cú pháp PowerShell
+PASS  tests\test-cai-dat.ps1 : có BOM UTF-8 (Windows PowerShell đọc đúng chữ có dấu)
+PASS  tests\test-cai-dat.ps1 : xuống dòng CRLF
+PASS  tests\test-cap-nhat.ps1 : đúng cú pháp PowerShell
+PASS  tests\test-cap-nhat.ps1 : có BOM UTF-8 (Windows PowerShell đọc đúng chữ có dấu)
+PASS  tests\test-cap-nhat.ps1 : xuống dòng CRLF
+PASS  tests\test-chung.ps1 : đúng cú pháp PowerShell
+PASS  tests\test-chung.ps1 : có BOM UTF-8 (Windows PowerShell đọc đúng chữ có dấu)
+PASS  tests\test-chung.ps1 : xuống dòng CRLF
+PASS  tests\test-file.ps1 : đúng cú pháp PowerShell
+PASS  tests\test-file.ps1 : có BOM UTF-8 (Windows PowerShell đọc đúng chữ có dấu)
+PASS  tests\test-file.ps1 : xuống dòng CRLF
+PASS  tests\test-nhap-du-lieu.ps1 : đúng cú pháp PowerShell
+PASS  tests\test-nhap-du-lieu.ps1 : có BOM UTF-8 (Windows PowerShell đọc đúng chữ có dấu)
+PASS  tests\test-nhap-du-lieu.ps1 : xuống dòng CRLF
+PASS  tests\thu-web.ps1 : đúng cú pháp PowerShell
+PASS  tests\thu-web.ps1 : có BOM UTF-8 (Windows PowerShell đọc đúng chữ có dấu)
+PASS  tests\thu-web.ps1 : xuống dòng CRLF
+PASS  tests\_kiem.ps1 : đúng cú pháp PowerShell
+PASS  tests\_kiem.ps1 : có BOM UTF-8 (Windows PowerShell đọc đúng chữ có dấu)
+PASS  tests\_kiem.ps1 : xuống dòng CRLF
+PASS  cai-dat.bat : chỉ có ký tự ASCII
+PASS  cai-dat.bat : xuống dòng CRLF (cmd.exe cần)
+PASS  cai-dat.bat : chỉ dừng chờ phím khi không chạy trên CI
+PASS  cap-nhat.bat : chỉ có ký tự ASCII
+PASS  cap-nhat.bat : xuống dòng CRLF (cmd.exe cần)
+PASS  cap-nhat.bat : chỉ dừng chờ phím khi không chạy trên CI
+PASS  chay-test.bat : chỉ có ký tự ASCII
+PASS  chay-test.bat : xuống dòng CRLF (cmd.exe cần)
+PASS  chay-test.bat : chỉ dừng chờ phím khi không chạy trên CI
+PASS  chay-web.bat : chỉ có ký tự ASCII
+PASS  chay-web.bat : xuống dòng CRLF (cmd.exe cần)
+PASS  chay-web.bat : chỉ dừng chờ phím khi không chạy trên CI
+PASS  kiem-tra.bat : chỉ có ký tự ASCII
+PASS  kiem-tra.bat : xuống dòng CRLF (cmd.exe cần)
+PASS  kiem-tra.bat : chỉ dừng chờ phím khi không chạy trên CI
+PASS  moi-truong.bat : chỉ có ký tự ASCII
+PASS  moi-truong.bat : xuống dòng CRLF (cmd.exe cần)
+PASS  mysql-bat.bat : chỉ có ký tự ASCII
+PASS  mysql-bat.bat : xuống dòng CRLF (cmd.exe cần)
+PASS  mysql-bat.bat : chỉ dừng chờ phím khi không chạy trên CI
+PASS  mysql-tat.bat : chỉ có ký tự ASCII
+PASS  mysql-tat.bat : xuống dòng CRLF (cmd.exe cần)
+PASS  mysql-tat.bat : chỉ dừng chờ phím khi không chạy trên CI
+PASS  nhap-du-lieu.bat : chỉ có ký tự ASCII
+PASS  nhap-du-lieu.bat : xuống dòng CRLF (cmd.exe cần)
+PASS  nhap-du-lieu.bat : chỉ dừng chờ phím khi không chạy trên CI
+PASS  tao-admin.bat : chỉ có ký tự ASCII
+PASS  tao-admin.bat : xuống dòng CRLF (cmd.exe cần)
+PASS  tao-admin.bat : chỉ dừng chờ phím khi không chạy trên CI
+PASS  _env.bat : chỉ có ký tự ASCII
+PASS  _env.bat : xuống dòng CRLF (cmd.exe cần)
+PASS  _env.bat : chỉ dừng chờ phím khi không chạy trên CI
+PASS  cap-nhat.bat: cả khối lệnh trong ngoặc, có exit /b bên trong
+PASS  cap-nhat.bat: chuyển tham số cho cap-nhat.ps1
+
+Kết quả: 80 qua, 0 lỗi
+===== test-nhap-du-lieu.ps1
+PASS  chưa có dữ liệu thì báo rõ phải chép lernweb.zip vào đâu
+PASS  đường dẫn đưa vào không có thì báo lỗi
+PASS  lernweb.zip trong nguon-cu cạnh thư mục dự án (F:\CongViec\lernbuch\nguon-cu)
+PASS  nguon-cu trong dự án được tìm trước; thư mục lernweb có content\seed.db thì dùng thư mục đó
+PASS  có lernweb.zip thì ưu tiên file zip
+PASS  đường dẫn đưa vào thì dùng đúng đường dẫn đó
+
+Kết quả: 6 qua, 0 lỗi
+
+✔ test-cai-dat.ps1
+✔ test-cap-nhat.ps1
+✔ test-chung.ps1
+✔ test-file.ps1
+✔ test-nhap-du-lieu.ps1
+KẾT QUẢ: 5/5 file test đạt
+
