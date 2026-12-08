@@ -222,6 +222,22 @@ Sau khi deploy, người học **chưa thấy** Lộ trình cho tới khi có mo
 3. Mở vài module A1 → bảng "Nội dung của module" phía dưới → gắn bài ngữ pháp, chủ đề từ vựng, bài đọc, bài nghe, đề viết, đề nói, đề luyện đã xuất bản; sửa tên, nhánh nếu cần; đổi trạng thái sang "Đã xuất bản" (nghĩa là đã duyệt).
 4. Trên app: Hôm nay có dòng "Lộ trình học…", máy tính có mục "Lộ trình" trên thanh trên. Thử đổi nhánh và làm một mục để thấy phần trăm tăng.
 
+## 32. Đồng ý đo tải lại (cổng G5)
+
+Đo tải gửi khoảng 10 phút lượt truy cập giả vào web thật, có thêm các trang G5 (nghe, đọc, viết, nói, đề luyện, bộ thẻ, lộ trình). Nhắn "đồng ý đo tải" là đủ; Claude chạy rồi dọn tài khoản khách sinh ra.
+
+## 33. Đồng ý thử khôi phục lại (cổng G5)
+
+Lấy bản sao lưu mới nhất của web thật, nạp ra một máy CI để kiểm số dòng mọi bảng (cả bảng G5) và web chạy được. Không đụng web thật; file không được lưu lại. Nhắn "đồng ý khôi phục".
+
+## 34. Đọc Điều khoản và Quyền riêng tư bản mới (cổng G5)
+
+Bản 08/12 thêm: nội dung bạn đưa lên, điểm và đề luyện, ghi âm bài nói (không lưu), đoạn trích gửi AI xoá sau 30 ngày, Gemini và Azure xử lý ngoài Việt Nam, trang công khai. Đọc hai trang ở web (tiếng Việt và tiếng Anh); nên nhờ người có chuyên môn về luật dữ liệu cá nhân xem trước khi mở bán. Người học cũ sẽ được hỏi đồng ý lại một lần.
+
+## 35. Đọc báo cáo G5, mục "Số cho G4" (cổng G5)
+
+`docs/bao-cao-g5.md`: chi phí một lượt từng chức năng AI và chi phí một người mỗi tháng của gói Free và Premium ở ba mức dùng. Dùng để chốt giá và hạn mức AI ở G4 (quyết định 1 đến 12 trong `docs/lo-trinh-g4.md`).
+
 ## Nhắc thêm
 
 - Giao diện đăng nhập trên web thật vẫn đang tắt tạm theo yêu cầu của bạn (khách vào thẳng bằng tài khoản xem thử); bật lại theo mục 10.
