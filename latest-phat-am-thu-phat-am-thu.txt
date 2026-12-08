@@ -1,9 +1,11 @@
-workflow: phat-am-thu  job: phat-am-thu  status: failure
-commit: d9d2844d5734764cbaa4f9d1e222ef7c9f25ed4f  ref: work/cong-g5  run: 48114215492
+workflow: phat-am-thu  job: phat-am-thu  status: success
+commit: 6d32f31f1ff5a757515d57825ba556eebdb49ec7  ref: work/cong-g5  run: 48118683260
 
+KẾT QUẢ: mọi lượt nhận HTTP 200
 
 ----- cuối log -----
-[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+9m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+  filament/forms [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
   filament/infolists [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
   filament/notifications [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
   filament/query-builder [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
@@ -456,11 +458,11 @@ Service restarts being deferred:
 No containers need to be restarted.
 
 User sessions running outdated binaries:
- runner @ user manager: (sd-pam)[1377]
+ runner @ user manager: (sd-pam)[1373]
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
 ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
-[0;93m2026-12-08 17:07:10.706133503 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-08 17:31:14.751819098 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
 · dung-cau dung-cau.wav
 · dung-tu dung-tu.wav
 · sai-tu sai-tu.wav
@@ -469,14 +471,14 @@ ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
 · on on.wav
 · khong-mau khong-mau.wav
 · dai dai.wav
-bo-tu.wav 1.428063s
-dai.wav 10.994688s
-dung-cau.wav 1.927313s
-dung-tu.wav 1.010125s
+bo-tu.wav 1.056563s
+dai.wav 11.273313s
+dung-cau.wav 1.880875s
+dung-tu.wav 1.172563s
 im-lang.wav 3.000000s
-khong-mau.wav 2.867688s
+khong-mau.wav 2.995375s
 on.wav 3.000000s
-sai-tu.wav 1.950500s
+sai-tu.wav 1.729938s
 · dung-cau · HTTP 200 · Success
 · dung-tu · HTTP 200 · Success
 · sai-tu · HTTP 200 · Success
@@ -485,17 +487,11 @@ sai-tu.wav 1.950500s
 · on · HTTP 200 · Success
 · khong-mau · HTTP 200 · Success
 · dai · HTTP 200 · Success
-
-In Connection.php line 864:
-                                                                               
-  SQLSTATE[HY000] [2002] Connection refused (Connection: mysql, Host:          
-  127.0.0.1, Port: 3307, Database: lernbuch, SQL: delete from `cache` where    
-  `key` in (lernbuch-cache-pron:loi_cau_hinh,                                  
-  lernbuch-cache-illuminate:cache:flexible:created:pron:loi_cau_hinh))         
-                                                                               
-
-In Connector.php line 67:
-                                             
-  SQLSTATE[HY000] [2002] Connection refused  
-                                             
-
+· nhận chữ dung-cau · ok · khớp 80%
+· nhận chữ dai · ok · khớp 94%
+Azure trả điểm từng âm cho tiếng Đức: có
+Từ đọc sai bị đánh dấu: không
+Từ bỏ sót bị đánh dấu: có
+Chấm được khi không có câu mẫu: có
+Azure nhận chữ tiếng Đức khi không có câu mẫu: có
+KẾT QUẢ: mọi lượt nhận HTTP 200

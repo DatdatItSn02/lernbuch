@@ -1,0 +1,3604 @@
+{
+    "luc": "2026-12-08T17:31:35+00:00",
+    "ket_luan": {
+        "am": true,
+        "sai": false,
+        "bo": true,
+        "khong_mau": true,
+        "nhan_chu": true
+    },
+    "mau": [
+        {
+            "id": "dung-cau",
+            "cau_mau": "Ich möchte zwei Brötchen, bitte.",
+            "mong_doi": "điểm cao, không từ nào sai",
+            "http": 200,
+            "trang_thai": "Success",
+            "diem": {
+                "tong": 95.6,
+                "chinh_xac": 93,
+                "troi_chay": 99,
+                "day_du": 100
+            },
+            "tu": [
+                {
+                    "tu": "Ich",
+                    "loi": "None"
+                },
+                {
+                    "tu": "möchte",
+                    "loi": "None"
+                },
+                {
+                    "tu": "zwei",
+                    "loi": "None"
+                },
+                {
+                    "tu": "Brötchen",
+                    "loi": "None"
+                },
+                {
+                    "tu": "bitte",
+                    "loi": "None"
+                }
+            ],
+            "co_am": true,
+            "ms": 735,
+            "loi": null,
+            "tra_loi": {
+                "RecognitionStatus": "Success",
+                "Offset": 500000,
+                "Duration": 18100000,
+                "DisplayText": "Ich möchte 2 Brötchen, bitte.",
+                "SNR": 33.172092,
+                "NBest": [
+                    {
+                        "Confidence": 0.98786074,
+                        "Lexical": "Ich möchte zwei Brötchen bitte",
+                        "ITN": "Ich möchte 2 Brötchen bitte",
+                        "MaskedITN": "ich möchte 2 brötchen bitte",
+                        "Display": "Ich möchte 2 Brötchen, bitte.",
+                        "AccuracyScore": 93,
+                        "FluencyScore": 99,
+                        "CompletenessScore": 100,
+                        "PronScore": 95.6,
+                        "Words": [
+                            {
+                                "Word": "Ich",
+                                "Offset": 500000,
+                                "Duration": 2300000,
+                                "Confidence": 0,
+                                "AccuracyScore": 100,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "ich",
+                                        "Offset": 500000,
+                                        "Duration": 2300000,
+                                        "AccuracyScore": 100
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 500000,
+                                        "Duration": 1300000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 1900000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "möchte",
+                                "Offset": 2900000,
+                                "Duration": 2900000,
+                                "Confidence": 0,
+                                "AccuracyScore": 100,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "möch",
+                                        "Offset": 2900000,
+                                        "Duration": 1400000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "te",
+                                        "Offset": 4400000,
+                                        "Duration": 1400000,
+                                        "AccuracyScore": 100
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 2900000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 3400000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 3900000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 4400000,
+                                        "Duration": 600000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 5100000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "zwei",
+                                "Offset": 5900000,
+                                "Duration": 2300000,
+                                "Confidence": 0,
+                                "AccuracyScore": 100,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "zwei",
+                                        "Offset": 5900000,
+                                        "Duration": 2300000,
+                                        "AccuracyScore": 100
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 5900000,
+                                        "Duration": 1100000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 7100000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 7700000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "Brötchen",
+                                "Offset": 8300000,
+                                "Duration": 5500000,
+                                "Confidence": 0,
+                                "AccuracyScore": 66,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "brötchen",
+                                        "Offset": 8300000,
+                                        "Duration": 5500000,
+                                        "AccuracyScore": 92
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 8300000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 9100000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 9900000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 10700000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 11200000,
+                                        "Duration": 800000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 12100000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 12900000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 55
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "bitte",
+                                "Offset": 14100000,
+                                "Duration": 4500000,
+                                "Confidence": 0,
+                                "AccuracyScore": 100,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "bit",
+                                        "Offset": 14100000,
+                                        "Duration": 1500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "te",
+                                        "Offset": 15700000,
+                                        "Duration": 2900000,
+                                        "AccuracyScore": 100
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 14100000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 15100000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 15700000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 16500000,
+                                        "Duration": 2100000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "dung-tu",
+            "cau_mau": "das Brötchen",
+            "mong_doi": "điểm cao",
+            "http": 200,
+            "trang_thai": "Success",
+            "diem": {
+                "tong": 94.6,
+                "chinh_xac": 91,
+                "troi_chay": 100,
+                "day_du": 100
+            },
+            "tu": [
+                {
+                    "tu": "das",
+                    "loi": "None"
+                },
+                {
+                    "tu": "Brötchen",
+                    "loi": "None"
+                }
+            ],
+            "co_am": true,
+            "ms": 419,
+            "loi": null,
+            "tra_loi": {
+                "RecognitionStatus": "Success",
+                "Offset": 2000000,
+                "Duration": 9500000,
+                "DisplayText": "Das Brötchen.",
+                "SNR": 31.358353,
+                "NBest": [
+                    {
+                        "Confidence": 0.99770856,
+                        "Lexical": "das Brötchen",
+                        "ITN": "das Brötchen",
+                        "MaskedITN": "das brötchen",
+                        "Display": "Das Brötchen.",
+                        "AccuracyScore": 91,
+                        "FluencyScore": 100,
+                        "CompletenessScore": 100,
+                        "PronScore": 94.6,
+                        "Words": [
+                            {
+                                "Word": "das",
+                                "Offset": 2000000,
+                                "Duration": 2900000,
+                                "Confidence": 0,
+                                "AccuracyScore": 97,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "das",
+                                        "Offset": 2000000,
+                                        "Duration": 2900000,
+                                        "AccuracyScore": 90
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 2000000,
+                                        "Duration": 1500000,
+                                        "AccuracyScore": 86
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 3600000,
+                                        "Duration": 300000,
+                                        "AccuracyScore": 84
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 4000000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "Brötchen",
+                                "Offset": 5000000,
+                                "Duration": 6500000,
+                                "Confidence": 0,
+                                "AccuracyScore": 85,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "brötchen",
+                                        "Offset": 5000000,
+                                        "Duration": 6500000,
+                                        "AccuracyScore": 90
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 5000000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 5600000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 6400000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 7000000,
+                                        "Duration": 600000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 7700000,
+                                        "Duration": 600000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 8400000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 9400000,
+                                        "Duration": 2100000,
+                                        "AccuracyScore": 71
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "sai-tu",
+            "cau_mau": "Ich möchte zwei Brötchen, bitte.",
+            "mong_doi": "từ zwei bị đánh dấu đọc sai",
+            "http": 200,
+            "trang_thai": "Success",
+            "diem": {
+                "tong": 90.2,
+                "chinh_xac": 90,
+                "troi_chay": 87,
+                "day_du": 100
+            },
+            "tu": [
+                {
+                    "tu": "Ich",
+                    "loi": "None"
+                },
+                {
+                    "tu": "möchte",
+                    "loi": "None"
+                },
+                {
+                    "tu": "zwei",
+                    "loi": "None"
+                },
+                {
+                    "tu": "Brötchen",
+                    "loi": "None"
+                },
+                {
+                    "tu": "bitte",
+                    "loi": "None"
+                }
+            ],
+            "co_am": true,
+            "ms": 533,
+            "loi": null,
+            "tra_loi": {
+                "RecognitionStatus": "Success",
+                "Offset": 500000,
+                "Duration": 16500000,
+                "DisplayText": "Ich möchte 2 Brötchen, bitte.",
+                "SNR": 33.090946,
+                "NBest": [
+                    {
+                        "Confidence": 0.9217904,
+                        "Lexical": "Ich möchte zwei Brötchen bitte",
+                        "ITN": "Ich möchte 2 Brötchen bitte",
+                        "MaskedITN": "ich möchte 2 brötchen bitte",
+                        "Display": "Ich möchte 2 Brötchen, bitte.",
+                        "AccuracyScore": 90,
+                        "FluencyScore": 87,
+                        "CompletenessScore": 100,
+                        "PronScore": 90.2,
+                        "Words": [
+                            {
+                                "Word": "Ich",
+                                "Offset": 500000,
+                                "Duration": 1900000,
+                                "Confidence": 0,
+                                "AccuracyScore": 100,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "ich",
+                                        "Offset": 500000,
+                                        "Duration": 1900000,
+                                        "AccuracyScore": 100
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 500000,
+                                        "Duration": 1100000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 1700000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "möchte",
+                                "Offset": 2500000,
+                                "Duration": 2500000,
+                                "Confidence": 0,
+                                "AccuracyScore": 97,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "möch",
+                                        "Offset": 2500000,
+                                        "Duration": 1300000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "te",
+                                        "Offset": 3900000,
+                                        "Duration": 1100000,
+                                        "AccuracyScore": 58
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 2500000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 3000000,
+                                        "Duration": 300000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 3400000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 3900000,
+                                        "Duration": 600000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 4600000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "zwei",
+                                "Offset": 5100000,
+                                "Duration": 1900000,
+                                "Confidence": 0,
+                                "AccuracyScore": 82,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "zwei",
+                                        "Offset": 5100000,
+                                        "Duration": 1900000,
+                                        "AccuracyScore": 25
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 5100000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 0
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 6100000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 0
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 6600000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "Brötchen",
+                                "Offset": 7100000,
+                                "Duration": 5300000,
+                                "Confidence": 0,
+                                "AccuracyScore": 69,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "brötchen",
+                                        "Offset": 7100000,
+                                        "Duration": 5300000,
+                                        "AccuracyScore": 94
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 7100000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 8100000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 8700000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 9500000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 10100000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 10900000,
+                                        "Duration": 800000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 11800000,
+                                        "Duration": 600000,
+                                        "AccuracyScore": 57
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "bitte",
+                                "Offset": 12700000,
+                                "Duration": 4300000,
+                                "Confidence": 0,
+                                "AccuracyScore": 100,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "bit",
+                                        "Offset": 12700000,
+                                        "Duration": 1600000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "te",
+                                        "Offset": 14400000,
+                                        "Duration": 2600000,
+                                        "AccuracyScore": 100
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 12700000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 13700000,
+                                        "Duration": 600000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 14400000,
+                                        "Duration": 600000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 15100000,
+                                        "Duration": 1900000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "bo-tu",
+            "cau_mau": "Ich möchte zwei Brötchen, bitte.",
+            "mong_doi": "từ zwei và bitte bị đánh dấu bỏ sót",
+            "http": 200,
+            "trang_thai": "Success",
+            "diem": {
+                "tong": 63.8,
+                "chinh_xac": 53,
+                "troi_chay": 100,
+                "day_du": 60
+            },
+            "tu": [
+                {
+                    "tu": "Ich",
+                    "loi": "None"
+                },
+                {
+                    "tu": "möchte",
+                    "loi": "None"
+                },
+                {
+                    "tu": "zwei",
+                    "loi": "Omission"
+                },
+                {
+                    "tu": "Brötchen",
+                    "loi": "None"
+                },
+                {
+                    "tu": "bitte",
+                    "loi": "Omission"
+                }
+            ],
+            "co_am": true,
+            "ms": 440,
+            "loi": null,
+            "tra_loi": {
+                "RecognitionStatus": "Success",
+                "Offset": 400000,
+                "Duration": 9900000,
+                "DisplayText": "Ich möchte Brötchen.",
+                "SNR": 34.06901,
+                "NBest": [
+                    {
+                        "Confidence": 0.9714276,
+                        "Lexical": "Ich möchte Brötchen",
+                        "ITN": "Ich möchte Brötchen",
+                        "MaskedITN": "ich möchte brötchen",
+                        "Display": "Ich möchte Brötchen.",
+                        "AccuracyScore": 53,
+                        "FluencyScore": 100,
+                        "CompletenessScore": 60,
+                        "PronScore": 63.8,
+                        "Words": [
+                            {
+                                "Word": "Ich",
+                                "Offset": 400000,
+                                "Duration": 2300000,
+                                "Confidence": 0,
+                                "AccuracyScore": 100,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "ich",
+                                        "Offset": 400000,
+                                        "Duration": 2300000,
+                                        "AccuracyScore": 100
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 400000,
+                                        "Duration": 1300000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 1800000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "möchte",
+                                "Offset": 2800000,
+                                "Duration": 2500000,
+                                "Confidence": 0,
+                                "AccuracyScore": 100,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "möch",
+                                        "Offset": 2800000,
+                                        "Duration": 1300000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "te",
+                                        "Offset": 4200000,
+                                        "Duration": 1100000,
+                                        "AccuracyScore": 100
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 2800000,
+                                        "Duration": 300000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 3200000,
+                                        "Duration": 300000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 3600000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 4200000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 4800000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "zwei",
+                                "Offset": 0,
+                                "Duration": 0,
+                                "Confidence": 0,
+                                "AccuracyScore": 0,
+                                "ErrorType": "Omission",
+                                "Phonemes": []
+                            },
+                            {
+                                "Word": "Brötchen",
+                                "Offset": 5400000,
+                                "Duration": 4900000,
+                                "Confidence": 0,
+                                "AccuracyScore": 67,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "brötchen",
+                                        "Offset": 5400000,
+                                        "Duration": 4900000,
+                                        "AccuracyScore": 87
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 5400000,
+                                        "Duration": 300000,
+                                        "AccuracyScore": 53
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 5800000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 6400000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 7200000,
+                                        "Duration": 300000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 7600000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 8400000,
+                                        "Duration": 800000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 9300000,
+                                        "Duration": 1000000,
+                                        "AccuracyScore": 59
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "bitte",
+                                "Offset": 0,
+                                "Duration": 0,
+                                "Confidence": 0,
+                                "AccuracyScore": 0,
+                                "ErrorType": "Omission",
+                                "Phonemes": []
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "im-lang",
+            "cau_mau": "Guten Morgen.",
+            "mong_doi": "NoMatch hoặc InitialSilenceTimeout",
+            "http": 200,
+            "trang_thai": "Success",
+            "diem": {
+                "tong": 0,
+                "chinh_xac": 0,
+                "troi_chay": 0,
+                "day_du": 0
+            },
+            "tu": [
+                {
+                    "tu": "Guten",
+                    "loi": "Omission"
+                },
+                {
+                    "tu": "Morgen",
+                    "loi": "Omission"
+                }
+            ],
+            "co_am": false,
+            "ms": 276,
+            "loi": null,
+            "tra_loi": {
+                "RecognitionStatus": "Success",
+                "Offset": 0,
+                "Duration": 30000000,
+                "DisplayText": ".",
+                "SNR": 0,
+                "NBest": [
+                    {
+                        "Confidence": 0,
+                        "Lexical": ".",
+                        "ITN": ".",
+                        "MaskedITN": ".",
+                        "Display": ".",
+                        "AccuracyScore": 0,
+                        "FluencyScore": 0,
+                        "CompletenessScore": 0,
+                        "PronScore": 0,
+                        "Words": [
+                            {
+                                "Word": "Guten",
+                                "Offset": 0,
+                                "Duration": 0,
+                                "Confidence": 0,
+                                "AccuracyScore": 0,
+                                "ErrorType": "Omission",
+                                "Phonemes": []
+                            },
+                            {
+                                "Word": "Morgen",
+                                "Offset": 0,
+                                "Duration": 0,
+                                "Confidence": 0,
+                                "AccuracyScore": 0,
+                                "ErrorType": "Omission",
+                                "Phonemes": []
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "on",
+            "cau_mau": "Guten Morgen.",
+            "mong_doi": "không nhận ra chữ, hoặc điểm rất thấp",
+            "http": 200,
+            "trang_thai": "Success",
+            "diem": {
+                "tong": 0,
+                "chinh_xac": 0,
+                "troi_chay": 0,
+                "day_du": 0
+            },
+            "tu": [
+                {
+                    "tu": "Guten",
+                    "loi": "Omission"
+                },
+                {
+                    "tu": "Morgen",
+                    "loi": "Omission"
+                }
+            ],
+            "co_am": false,
+            "ms": 692,
+            "loi": null,
+            "tra_loi": {
+                "RecognitionStatus": "Success",
+                "Offset": 0,
+                "Duration": 30000000,
+                "DisplayText": ".",
+                "SNR": 0,
+                "NBest": [
+                    {
+                        "Confidence": 0,
+                        "Lexical": ".",
+                        "ITN": ".",
+                        "MaskedITN": ".",
+                        "Display": ".",
+                        "AccuracyScore": 0,
+                        "FluencyScore": 0,
+                        "CompletenessScore": 0,
+                        "PronScore": 0,
+                        "Words": [
+                            {
+                                "Word": "Guten",
+                                "Offset": 0,
+                                "Duration": 0,
+                                "Confidence": 0,
+                                "AccuracyScore": 0,
+                                "ErrorType": "Omission",
+                                "Phonemes": []
+                            },
+                            {
+                                "Word": "Morgen",
+                                "Offset": 0,
+                                "Duration": 0,
+                                "Confidence": 0,
+                                "AccuracyScore": 0,
+                                "ErrorType": "Omission",
+                                "Phonemes": []
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "khong-mau",
+            "cau_mau": "",
+            "mong_doi": "chấm được khi không có câu mẫu",
+            "http": 200,
+            "trang_thai": "Success",
+            "diem": {
+                "tong": 96.4,
+                "chinh_xac": 94,
+                "troi_chay": 100,
+                "day_du": 100
+            },
+            "tu": [
+                {
+                    "tu": "am",
+                    "loi": "None"
+                },
+                {
+                    "tu": "wochenende",
+                    "loi": "None"
+                },
+                {
+                    "tu": "fahren",
+                    "loi": "None"
+                },
+                {
+                    "tu": "wir",
+                    "loi": "None"
+                },
+                {
+                    "tu": "mit",
+                    "loi": "None"
+                },
+                {
+                    "tu": "der",
+                    "loi": "None"
+                },
+                {
+                    "tu": "straßenbahn",
+                    "loi": "None"
+                },
+                {
+                    "tu": "in",
+                    "loi": "None"
+                },
+                {
+                    "tu": "die",
+                    "loi": "None"
+                },
+                {
+                    "tu": "stadt",
+                    "loi": "None"
+                }
+            ],
+            "co_am": true,
+            "ms": 847,
+            "loi": null,
+            "tra_loi": {
+                "RecognitionStatus": "Success",
+                "Offset": 500000,
+                "Duration": 29200000,
+                "DisplayText": "Am Wochenende fahren wir mit der Straßenbahn in die Stadt.",
+                "SNR": 34.085255,
+                "NBest": [
+                    {
+                        "Confidence": 0.9274967,
+                        "Lexical": "am wochenende fahren wir mit der straßenbahn in die stadt",
+                        "ITN": "am wochenende fahren wir mit der straßenbahn in die stadt",
+                        "MaskedITN": "am wochenende fahren wir mit der straßenbahn in die stadt",
+                        "Display": "Am Wochenende fahren wir mit der Straßenbahn in die Stadt.",
+                        "AccuracyScore": 94,
+                        "FluencyScore": 100,
+                        "CompletenessScore": 100,
+                        "PronScore": 96.4,
+                        "Words": [
+                            {
+                                "Word": "am",
+                                "Offset": 500000,
+                                "Duration": 2100000,
+                                "Confidence": 0,
+                                "AccuracyScore": 100,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "am",
+                                        "Offset": 500000,
+                                        "Duration": 2100000,
+                                        "AccuracyScore": 100
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 500000,
+                                        "Duration": 1300000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 1900000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "wochenende",
+                                "Offset": 2700000,
+                                "Duration": 5300000,
+                                "Confidence": 0,
+                                "AccuracyScore": 91,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "wo",
+                                        "Offset": 2700000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 91
+                                    },
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "chen",
+                                        "Offset": 3700000,
+                                        "Duration": 1100000,
+                                        "AccuracyScore": 91
+                                    },
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "en",
+                                        "Offset": 4900000,
+                                        "Duration": 1900000,
+                                        "AccuracyScore": 91
+                                    },
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "de",
+                                        "Offset": 6900000,
+                                        "Duration": 1100000,
+                                        "AccuracyScore": 91
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 2700000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 91
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 3200000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 91
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 3700000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 91
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 4500000,
+                                        "Duration": 300000,
+                                        "AccuracyScore": 91
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 4900000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 91
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 5700000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 91
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 6300000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 91
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 6900000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 91
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 7500000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 91
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "fahren",
+                                "Offset": 8100000,
+                                "Duration": 4500000,
+                                "Confidence": 0,
+                                "AccuracyScore": 82,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "fah",
+                                        "Offset": 8100000,
+                                        "Duration": 2300000,
+                                        "AccuracyScore": 82
+                                    },
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "ren",
+                                        "Offset": 10500000,
+                                        "Duration": 2100000,
+                                        "AccuracyScore": 82
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 8100000,
+                                        "Duration": 1100000,
+                                        "AccuracyScore": 82
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 9300000,
+                                        "Duration": 1100000,
+                                        "AccuracyScore": 82
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 10500000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 82
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 11500000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 82
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 12100000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 82
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "wir",
+                                "Offset": 12700000,
+                                "Duration": 1100000,
+                                "Confidence": 0,
+                                "AccuracyScore": 100,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "wir",
+                                        "Offset": 12700000,
+                                        "Duration": 1100000,
+                                        "AccuracyScore": 100
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 12700000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 13300000,
+                                        "Duration": 200000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 13600000,
+                                        "Duration": 200000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "mit",
+                                "Offset": 13900000,
+                                "Duration": 1100000,
+                                "Confidence": 0,
+                                "AccuracyScore": 100,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "mit",
+                                        "Offset": 13900000,
+                                        "Duration": 1100000,
+                                        "AccuracyScore": 100
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 13900000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 14500000,
+                                        "Duration": 200000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 14800000,
+                                        "Duration": 200000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "der",
+                                "Offset": 15100000,
+                                "Duration": 900000,
+                                "Confidence": 0,
+                                "AccuracyScore": 100,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "der",
+                                        "Offset": 15100000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 100
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 15100000,
+                                        "Duration": 300000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 15500000,
+                                        "Duration": 200000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 15800000,
+                                        "Duration": 200000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "straßenbahn",
+                                "Offset": 16100000,
+                                "Duration": 6700000,
+                                "Confidence": 0,
+                                "AccuracyScore": 88,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "stra",
+                                        "Offset": 16100000,
+                                        "Duration": 2500000,
+                                        "AccuracyScore": 96
+                                    },
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "ßen",
+                                        "Offset": 18700000,
+                                        "Duration": 1700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "bahn",
+                                        "Offset": 20500000,
+                                        "Duration": 2300000,
+                                        "AccuracyScore": 100
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 16100000,
+                                        "Duration": 300000,
+                                        "AccuracyScore": 73
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 16500000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 17300000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 17900000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 18700000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 19300000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 19900000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 20500000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 21300000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 22100000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "in",
+                                "Offset": 22900000,
+                                "Duration": 1100000,
+                                "Confidence": 0,
+                                "AccuracyScore": 100,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "in",
+                                        "Offset": 22900000,
+                                        "Duration": 1100000,
+                                        "AccuracyScore": 100
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 22900000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 23500000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "die",
+                                "Offset": 24100000,
+                                "Duration": 1100000,
+                                "Confidence": 0,
+                                "AccuracyScore": 100,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "die",
+                                        "Offset": 24100000,
+                                        "Duration": 1100000,
+                                        "AccuracyScore": 100
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 24100000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 24700000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "stadt",
+                                "Offset": 25300000,
+                                "Duration": 4400000,
+                                "Confidence": 0,
+                                "AccuracyScore": 82,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "stadt",
+                                        "Offset": 25300000,
+                                        "Duration": 4400000,
+                                        "AccuracyScore": 82
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 25300000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 82
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 26100000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 82
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 26700000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 82
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 27500000,
+                                        "Duration": 2200000,
+                                        "AccuracyScore": 82
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "dai",
+            "cau_mau": "Ich möchte zwei Brötchen, bitte. Am Wochenende fahren wir mit der Straßenbahn in die Stadt. Meine Schwester arbeitet seit drei Jahren in einem kleinen Krankenhaus. Könnten Sie mir bitte sagen, wo der nächste Bahnhof ist?",
+            "mong_doi": "câu dài 20 đến 25 giây vẫn chấm được",
+            "http": 200,
+            "trang_thai": "Success",
+            "diem": {
+                "tong": 95.6,
+                "chinh_xac": 93,
+                "troi_chay": 99,
+                "day_du": 100
+            },
+            "tu": [
+                {
+                    "tu": "Ich",
+                    "loi": "None"
+                },
+                {
+                    "tu": "möchte",
+                    "loi": "None"
+                },
+                {
+                    "tu": "zwei",
+                    "loi": "None"
+                },
+                {
+                    "tu": "Brötchen",
+                    "loi": "None"
+                },
+                {
+                    "tu": "bitte",
+                    "loi": "None"
+                },
+                {
+                    "tu": "Am",
+                    "loi": "None"
+                },
+                {
+                    "tu": "Wochenende",
+                    "loi": "None"
+                },
+                {
+                    "tu": "fahren",
+                    "loi": "None"
+                },
+                {
+                    "tu": "wir",
+                    "loi": "None"
+                },
+                {
+                    "tu": "mit",
+                    "loi": "None"
+                },
+                {
+                    "tu": "der",
+                    "loi": "None"
+                },
+                {
+                    "tu": "Straßenbahn",
+                    "loi": "None"
+                },
+                {
+                    "tu": "in",
+                    "loi": "None"
+                },
+                {
+                    "tu": "die",
+                    "loi": "None"
+                },
+                {
+                    "tu": "Stadt",
+                    "loi": "None"
+                },
+                {
+                    "tu": "Meine",
+                    "loi": "None"
+                },
+                {
+                    "tu": "Schwester",
+                    "loi": "None"
+                },
+                {
+                    "tu": "arbeitet",
+                    "loi": "None"
+                },
+                {
+                    "tu": "seit",
+                    "loi": "None"
+                },
+                {
+                    "tu": "drei",
+                    "loi": "None"
+                },
+                {
+                    "tu": "Jahren",
+                    "loi": "None"
+                },
+                {
+                    "tu": "in",
+                    "loi": "None"
+                },
+                {
+                    "tu": "einem",
+                    "loi": "None"
+                },
+                {
+                    "tu": "kleinen",
+                    "loi": "None"
+                },
+                {
+                    "tu": "Krankenhaus",
+                    "loi": "None"
+                },
+                {
+                    "tu": "Könnten",
+                    "loi": "None"
+                },
+                {
+                    "tu": "Sie",
+                    "loi": "None"
+                },
+                {
+                    "tu": "mir",
+                    "loi": "None"
+                },
+                {
+                    "tu": "bitte",
+                    "loi": "None"
+                },
+                {
+                    "tu": "sagen",
+                    "loi": "None"
+                },
+                {
+                    "tu": "wo",
+                    "loi": "None"
+                },
+                {
+                    "tu": "der",
+                    "loi": "None"
+                },
+                {
+                    "tu": "nächste",
+                    "loi": "None"
+                },
+                {
+                    "tu": "Bahnhof",
+                    "loi": "None"
+                },
+                {
+                    "tu": "ist",
+                    "loi": "None"
+                }
+            ],
+            "co_am": true,
+            "ms": 2747,
+            "loi": null,
+            "tra_loi": {
+                "RecognitionStatus": "Success",
+                "Offset": 400000,
+                "Duration": 112100000,
+                "DisplayText": "Ich möchte 2 Brötchen bitte Am Wochenende fahren wir mit der Straßenbahn in die Stadt. Meine Schwester arbeitet seit 3 Jahren in einem kleinen Krankenhaus. Könnten Sie mir bitte sagen, wo der nächste Bahnhof ist?",
+                "SNR": 31.483145,
+                "NBest": [
+                    {
+                        "Confidence": 0.97520906,
+                        "Lexical": "Ich möchte zwei Brötchen bitte Am Wochenende fahren wir mit der Straßenbahn in die Stadt Meine Schwester arbeitet seit drei Jahren in einem kleinen Krankenhaus Könnten Sie mir bitte sagen wo der nächste Bahnhof ist",
+                        "ITN": "Ich möchte 2 Brötchen bitte Am Wochenende fahren wir mit der Straßenbahn in die Stadt Meine Schwester arbeitet seit 3 Jahren in einem kleinen Krankenhaus Könnten Sie mir bitte sagen wo der nächste Bahnhof ist",
+                        "MaskedITN": "ich möchte 2 brötchen bitte am wochenende fahren wir mit der straßenbahn in die stadt meine schwester arbeitet seit 3 jahren in einem kleinen krankenhaus könnten sie mir bitte sagen wo der nächste bahnhof ist",
+                        "Display": "Ich möchte 2 Brötchen bitte Am Wochenende fahren wir mit der Straßenbahn in die Stadt. Meine Schwester arbeitet seit 3 Jahren in einem kleinen Krankenhaus. Könnten Sie mir bitte sagen, wo der nächste Bahnhof ist?",
+                        "AccuracyScore": 93,
+                        "FluencyScore": 99,
+                        "CompletenessScore": 100,
+                        "PronScore": 95.6,
+                        "Words": [
+                            {
+                                "Word": "Ich",
+                                "Offset": 400000,
+                                "Duration": 1900000,
+                                "Confidence": 0,
+                                "AccuracyScore": 97,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "ich",
+                                        "Offset": 400000,
+                                        "Duration": 1900000,
+                                        "AccuracyScore": 92
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 400000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 83
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 1400000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "möchte",
+                                "Offset": 2400000,
+                                "Duration": 2900000,
+                                "Confidence": 0,
+                                "AccuracyScore": 100,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "möch",
+                                        "Offset": 2400000,
+                                        "Duration": 1500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "te",
+                                        "Offset": 4000000,
+                                        "Duration": 1300000,
+                                        "AccuracyScore": 100
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 2400000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 3000000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 3600000,
+                                        "Duration": 300000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 4000000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 4600000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "zwei",
+                                "Offset": 5400000,
+                                "Duration": 1900000,
+                                "Confidence": 0,
+                                "AccuracyScore": 100,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "zwei",
+                                        "Offset": 5400000,
+                                        "Duration": 1900000,
+                                        "AccuracyScore": 100
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 5400000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 6200000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 6800000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "Brötchen",
+                                "Offset": 7400000,
+                                "Duration": 6300000,
+                                "Confidence": 0,
+                                "AccuracyScore": 82,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "brötchen",
+                                        "Offset": 7400000,
+                                        "Duration": 6300000,
+                                        "AccuracyScore": 94
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 7400000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 8200000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 9000000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 9800000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 10600000,
+                                        "Duration": 800000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 11500000,
+                                        "Duration": 1000000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 12600000,
+                                        "Duration": 1100000,
+                                        "AccuracyScore": 68
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "bitte",
+                                "Offset": 14000000,
+                                "Duration": 4700000,
+                                "Confidence": 0,
+                                "AccuracyScore": 100,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "bit",
+                                        "Offset": 14000000,
+                                        "Duration": 1700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "te",
+                                        "Offset": 15800000,
+                                        "Duration": 2900000,
+                                        "AccuracyScore": 100
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 14000000,
+                                        "Duration": 1100000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 15200000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 15800000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 16600000,
+                                        "Duration": 2100000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "Am",
+                                "Offset": 19000000,
+                                "Duration": 2300000,
+                                "Confidence": 0,
+                                "AccuracyScore": 100,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "am",
+                                        "Offset": 19000000,
+                                        "Duration": 2300000,
+                                        "AccuracyScore": 100
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 19000000,
+                                        "Duration": 1700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 20800000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "Wochenende",
+                                "Offset": 21400000,
+                                "Duration": 5400000,
+                                "Confidence": 0,
+                                "AccuracyScore": 69,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "wo",
+                                        "Offset": 21400000,
+                                        "Duration": 1300000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "chen",
+                                        "Offset": 22800000,
+                                        "Duration": 1300000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "en",
+                                        "Offset": 24200000,
+                                        "Duration": 1700000,
+                                        "AccuracyScore": 92
+                                    },
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "de",
+                                        "Offset": 26000000,
+                                        "Duration": 800000,
+                                        "AccuracyScore": 53
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 21400000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 22200000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 22800000,
+                                        "Duration": 800000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 23700000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 24200000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 25000000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 25600000,
+                                        "Duration": 300000,
+                                        "AccuracyScore": 64
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 26000000,
+                                        "Duration": 300000,
+                                        "AccuracyScore": 62
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 26400000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 46
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "fahren",
+                                "Offset": 26900000,
+                                "Duration": 4000000,
+                                "Confidence": 0,
+                                "AccuracyScore": 70,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "fah",
+                                        "Offset": 26900000,
+                                        "Duration": 2000000,
+                                        "AccuracyScore": 70
+                                    },
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "ren",
+                                        "Offset": 29000000,
+                                        "Duration": 1900000,
+                                        "AccuracyScore": 70
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 26900000,
+                                        "Duration": 1000000,
+                                        "AccuracyScore": 70
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 28000000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 70
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 29000000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 70
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 29800000,
+                                        "Duration": 300000,
+                                        "AccuracyScore": 70
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 30200000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 70
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "wir",
+                                "Offset": 31000000,
+                                "Duration": 900000,
+                                "Confidence": 0,
+                                "AccuracyScore": 100,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "wir",
+                                        "Offset": 31000000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 100
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 31000000,
+                                        "Duration": 300000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 31400000,
+                                        "Duration": 200000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 31700000,
+                                        "Duration": 200000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "mit",
+                                "Offset": 32000000,
+                                "Duration": 1100000,
+                                "Confidence": 0,
+                                "AccuracyScore": 100,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "mit",
+                                        "Offset": 32000000,
+                                        "Duration": 1100000,
+                                        "AccuracyScore": 100
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 32000000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 32500000,
+                                        "Duration": 200000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 32800000,
+                                        "Duration": 300000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "der",
+                                "Offset": 33200000,
+                                "Duration": 700000,
+                                "Confidence": 0,
+                                "AccuracyScore": 94,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "der",
+                                        "Offset": 33200000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 94
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 33200000,
+                                        "Duration": 200000,
+                                        "AccuracyScore": 94
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 33500000,
+                                        "Duration": 200000,
+                                        "AccuracyScore": 94
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 33800000,
+                                        "Duration": 100000,
+                                        "AccuracyScore": 94
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "Straßenbahn",
+                                "Offset": 34000000,
+                                "Duration": 6900000,
+                                "Confidence": 0,
+                                "AccuracyScore": 82,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "stra",
+                                        "Offset": 34000000,
+                                        "Duration": 2700000,
+                                        "AccuracyScore": 94
+                                    },
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "ßen",
+                                        "Offset": 36800000,
+                                        "Duration": 1900000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "bahn",
+                                        "Offset": 38800000,
+                                        "Duration": 2100000,
+                                        "AccuracyScore": 100
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 34000000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 68
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 34500000,
+                                        "Duration": 800000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 35400000,
+                                        "Duration": 800000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 36300000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 36800000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 37600000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 38200000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 38800000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 39400000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 40200000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "in",
+                                "Offset": 41000000,
+                                "Duration": 900000,
+                                "Confidence": 0,
+                                "AccuracyScore": 100,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "in",
+                                        "Offset": 41000000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 100
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 41000000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 41500000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "die",
+                                "Offset": 42000000,
+                                "Duration": 900000,
+                                "Confidence": 0,
+                                "AccuracyScore": 100,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "die",
+                                        "Offset": 42000000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 100
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 42000000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 42500000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "Stadt",
+                                "Offset": 43000000,
+                                "Duration": 4300000,
+                                "Confidence": 0,
+                                "AccuracyScore": 85,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "stadt",
+                                        "Offset": 43000000,
+                                        "Duration": 4300000,
+                                        "AccuracyScore": 85
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 43000000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 85
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 44000000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 85
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 44600000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 85
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 45400000,
+                                        "Duration": 1900000,
+                                        "AccuracyScore": 85
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "Meine",
+                                "Offset": 47600000,
+                                "Duration": 3600000,
+                                "Confidence": 0,
+                                "AccuracyScore": 97,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "mei",
+                                        "Offset": 47600000,
+                                        "Duration": 2300000,
+                                        "AccuracyScore": 84
+                                    },
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "ne",
+                                        "Offset": 50000000,
+                                        "Duration": 1200000,
+                                        "AccuracyScore": 91
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 47600000,
+                                        "Duration": 1900000,
+                                        "AccuracyScore": 81
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 49600000,
+                                        "Duration": 300000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 50000000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 80
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 50600000,
+                                        "Duration": 600000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "Schwester",
+                                "Offset": 51300000,
+                                "Duration": 5000000,
+                                "Confidence": 0,
+                                "AccuracyScore": 100,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "schwes",
+                                        "Offset": 51300000,
+                                        "Duration": 3000000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "ter",
+                                        "Offset": 54400000,
+                                        "Duration": 1900000,
+                                        "AccuracyScore": 100
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 51300000,
+                                        "Duration": 1000000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 52400000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 53000000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 53600000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 54400000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 55400000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "arbeitet",
+                                "Offset": 56400000,
+                                "Duration": 3900000,
+                                "Confidence": 0,
+                                "AccuracyScore": 100,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "ar",
+                                        "Offset": 56400000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "bei",
+                                        "Offset": 57400000,
+                                        "Duration": 1000000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "tet",
+                                        "Offset": 58500000,
+                                        "Duration": 1800000,
+                                        "AccuracyScore": 100
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 56400000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 56900000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 57400000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 58000000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 58500000,
+                                        "Duration": 600000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 59200000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 59800000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "seit",
+                                "Offset": 60400000,
+                                "Duration": 1900000,
+                                "Confidence": 0,
+                                "AccuracyScore": 100,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "seit",
+                                        "Offset": 60400000,
+                                        "Duration": 1900000,
+                                        "AccuracyScore": 100
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 60400000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 61200000,
+                                        "Duration": 300000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 61600000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "drei",
+                                "Offset": 62400000,
+                                "Duration": 1900000,
+                                "Confidence": 0,
+                                "AccuracyScore": 97,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "drei",
+                                        "Offset": 62400000,
+                                        "Duration": 1900000,
+                                        "AccuracyScore": 97
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 62400000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 97
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 63000000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 97
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 63500000,
+                                        "Duration": 800000,
+                                        "AccuracyScore": 97
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "Jahren",
+                                "Offset": 64400000,
+                                "Duration": 4900000,
+                                "Confidence": 0,
+                                "AccuracyScore": 97,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "jah",
+                                        "Offset": 64400000,
+                                        "Duration": 2300000,
+                                        "AccuracyScore": 97
+                                    },
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "ren",
+                                        "Offset": 66800000,
+                                        "Duration": 2500000,
+                                        "AccuracyScore": 97
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 64400000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 97
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 65400000,
+                                        "Duration": 1300000,
+                                        "AccuracyScore": 97
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 66800000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 97
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 67800000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 97
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 68400000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 97
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "in",
+                                "Offset": 69400000,
+                                "Duration": 1500000,
+                                "Confidence": 0,
+                                "AccuracyScore": 100,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "in",
+                                        "Offset": 69400000,
+                                        "Duration": 1500000,
+                                        "AccuracyScore": 100
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 69400000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 69900000,
+                                        "Duration": 1000000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "einem",
+                                "Offset": 71000000,
+                                "Duration": 1600000,
+                                "Confidence": 0,
+                                "AccuracyScore": 97,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "ei",
+                                        "Offset": 71000000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "nem",
+                                        "Offset": 71500000,
+                                        "Duration": 1100000,
+                                        "AccuracyScore": 88
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 71000000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 71500000,
+                                        "Duration": 200000,
+                                        "AccuracyScore": 80
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 71800000,
+                                        "Duration": 300000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 72200000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 82
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "kleinen",
+                                "Offset": 72700000,
+                                "Duration": 2700000,
+                                "Confidence": 0,
+                                "AccuracyScore": 91,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "klei",
+                                        "Offset": 72700000,
+                                        "Duration": 1700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "nen",
+                                        "Offset": 74500000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 83
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 72700000,
+                                        "Duration": 600000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 73400000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 74000000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 74500000,
+                                        "Duration": 200000,
+                                        "AccuracyScore": 75
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 74800000,
+                                        "Duration": 200000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 75100000,
+                                        "Duration": 300000,
+                                        "AccuracyScore": 76
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "Krankenhaus",
+                                "Offset": 75500000,
+                                "Duration": 7600000,
+                                "Confidence": 0,
+                                "AccuracyScore": 100,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Offset": 75500000,
+                                        "Duration": 4200000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Syllable": "",
+                                        "Offset": 79800000,
+                                        "Duration": 3300000,
+                                        "AccuracyScore": 100
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 75500000,
+                                        "Duration": 600000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 76200000,
+                                        "Duration": 600000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 76900000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 77400000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 78000000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 78800000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 79300000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 79800000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 80600000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 81600000,
+                                        "Duration": 1500000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "Könnten",
+                                "Offset": 83200000,
+                                "Duration": 3800000,
+                                "Confidence": 0,
+                                "AccuracyScore": 97,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "könnten",
+                                        "Offset": 83200000,
+                                        "Duration": 3800000,
+                                        "AccuracyScore": 96
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 83200000,
+                                        "Duration": 1300000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 84600000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 85100000,
+                                        "Duration": 600000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 85800000,
+                                        "Duration": 300000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 86200000,
+                                        "Duration": 300000,
+                                        "AccuracyScore": 80
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 86600000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 82
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "Sie",
+                                "Offset": 87100000,
+                                "Duration": 1000000,
+                                "Confidence": 0,
+                                "AccuracyScore": 97,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "sie",
+                                        "Offset": 87100000,
+                                        "Duration": 1000000,
+                                        "AccuracyScore": 97
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 87100000,
+                                        "Duration": 400000,
+                                        "AccuracyScore": 97
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 87600000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 97
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "mir",
+                                "Offset": 88200000,
+                                "Duration": 1500000,
+                                "Confidence": 0,
+                                "AccuracyScore": 97,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "mir",
+                                        "Offset": 88200000,
+                                        "Duration": 1500000,
+                                        "AccuracyScore": 97
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 88200000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 97
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 89000000,
+                                        "Duration": 300000,
+                                        "AccuracyScore": 97
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 89400000,
+                                        "Duration": 300000,
+                                        "AccuracyScore": 97
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "bitte",
+                                "Offset": 89800000,
+                                "Duration": 2700000,
+                                "Confidence": 0,
+                                "AccuracyScore": 100,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "bit",
+                                        "Offset": 89800000,
+                                        "Duration": 1300000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "te",
+                                        "Offset": 91200000,
+                                        "Duration": 1300000,
+                                        "AccuracyScore": 100
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 89800000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 90600000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 91200000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 91800000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "sagen",
+                                "Offset": 92600000,
+                                "Duration": 5500000,
+                                "Confidence": 0,
+                                "AccuracyScore": 94,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "sa",
+                                        "Offset": 92600000,
+                                        "Duration": 2500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "gen",
+                                        "Offset": 95200000,
+                                        "Duration": 2900000,
+                                        "AccuracyScore": 85
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 92600000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 93600000,
+                                        "Duration": 1500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 95200000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 95800000,
+                                        "Duration": 1100000,
+                                        "AccuracyScore": 95
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 97000000,
+                                        "Duration": 1100000,
+                                        "AccuracyScore": 68
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "wo",
+                                "Offset": 98400000,
+                                "Duration": 2300000,
+                                "Confidence": 0,
+                                "AccuracyScore": 94,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "wo",
+                                        "Offset": 98400000,
+                                        "Duration": 2300000,
+                                        "AccuracyScore": 94
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 98400000,
+                                        "Duration": 1500000,
+                                        "AccuracyScore": 94
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 100000000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 94
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "der",
+                                "Offset": 100800000,
+                                "Duration": 900000,
+                                "Confidence": 0,
+                                "AccuracyScore": 91,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "der",
+                                        "Offset": 100800000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 91
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 100800000,
+                                        "Duration": 300000,
+                                        "AccuracyScore": 91
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 101200000,
+                                        "Duration": 200000,
+                                        "AccuracyScore": 91
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 101500000,
+                                        "Duration": 200000,
+                                        "AccuracyScore": 91
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "nächste",
+                                "Offset": 101800000,
+                                "Duration": 3500000,
+                                "Confidence": 0,
+                                "AccuracyScore": 63,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "nächs",
+                                        "Offset": 101800000,
+                                        "Duration": 1700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "te",
+                                        "Offset": 103600000,
+                                        "Duration": 1700000,
+                                        "AccuracyScore": 79
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 101800000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 102400000,
+                                        "Duration": 300000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 102800000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 103600000,
+                                        "Duration": 300000,
+                                        "AccuracyScore": 68
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 104000000,
+                                        "Duration": 300000,
+                                        "AccuracyScore": 37
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 104400000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 100
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "Bahnhof",
+                                "Offset": 105400000,
+                                "Duration": 4100000,
+                                "Confidence": 0,
+                                "AccuracyScore": 69,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "bahn",
+                                        "Offset": 105400000,
+                                        "Duration": 2100000,
+                                        "AccuracyScore": 69
+                                    },
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "hof",
+                                        "Offset": 107600000,
+                                        "Duration": 1900000,
+                                        "AccuracyScore": 69
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 105400000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 69
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 106000000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 69
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 107000000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 69
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 107600000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 69
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 108200000,
+                                        "Duration": 700000,
+                                        "AccuracyScore": 69
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 109000000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 69
+                                    }
+                                ]
+                            },
+                            {
+                                "Word": "ist",
+                                "Offset": 109600000,
+                                "Duration": 2900000,
+                                "Confidence": 0,
+                                "AccuracyScore": 94,
+                                "ErrorType": "None",
+                                "Syllables": [
+                                    {
+                                        "Syllable": "",
+                                        "Grapheme": "ist",
+                                        "Offset": 109600000,
+                                        "Duration": 2900000,
+                                        "AccuracyScore": 85
+                                    }
+                                ],
+                                "Phonemes": [
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 109600000,
+                                        "Duration": 900000,
+                                        "AccuracyScore": 100
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 110600000,
+                                        "Duration": 500000,
+                                        "AccuracyScore": 80
+                                    },
+                                    {
+                                        "Phoneme": "",
+                                        "Offset": 111200000,
+                                        "Duration": 1300000,
+                                        "AccuracyScore": 77
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        }
+    ],
+    "nhan_chu": [
+        {
+            "id": "dung-cau",
+            "cau_mau": "Ich möchte zwei Brötchen, bitte.",
+            "giay": 1.9,
+            "trang_thai": "ok",
+            "ly_do": null,
+            "chu": "Ich möchte 2 Brötchen, bitte.",
+            "khop": 0.8
+        },
+        {
+            "id": "dai",
+            "cau_mau": "Ich möchte zwei Brötchen, bitte. Am Wochenende fahren wir mit der Straßenbahn in die Stadt. Meine Schwester arbeitet seit drei Jahren in einem kleinen Krankenhaus. Könnten Sie mir bitte sagen, wo der nächste Bahnhof ist?",
+            "giay": 11.3,
+            "trang_thai": "ok",
+            "ly_do": null,
+            "chu": "Ich möchte 2 Brötchen, bitte. Am Wochenende fahren wir mit der Straßenbahn in die Stadt. Meine Schwester arbeitet seit 3 Jahren in einem kleinen Krankenhaus. Könnten Sie mir bitte sagen, wo der nächste Bahnhof ist?",
+            "khop": 0.9428571428571428
+        }
+    ],
+    "giay_nhan_chu": 13.2
+}
