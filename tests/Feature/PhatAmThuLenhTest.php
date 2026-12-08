@@ -151,3 +151,32 @@ it('không có danh-sach.json: mã 2, không gọi mạng', function () {
 
     Http::assertNothingSent();
 });
+
+// Cổng G5 (docs/viec-cong-g5.md 1.3): hai lượt Azure nhận chữ như bài nói
+it('cổng G5: --nhan-chu gửi thêm hai lượt nhận chữ (format=simple, không đầu chấm phát âm); khớp từ 70% trở lên thì có', function (string $chu, bool $co) {
+    giaAzure(fn (int $n) => $n > 8 ? Http::response(['RecognitionStatus' => 'Success', 'DisplayText' => $chu]) : null);
+
+    $this->artisan('app:phat-am-thu', ['--vao' => $this->vao, '--ra' => $this->ra, '--nhan-chu' => true])
+        ->expectsOutputToContain('Azure nhận chữ tiếng Đức khi không có câu mẫu: '.($co ? 'có' : 'không'))
+        ->assertExitCode(0);
+
+    Http::assertSentCount(10);
+    Http::assertSent(fn (Request $r) => str_contains($r->url(), 'format=simple') && $r->header('Pronunciation-Assessment') === []);
+    $json = json_decode((string) file_get_contents($this->ra.'/ket-qua.json'), true);
+    expect($json['nhan_chu'])->toHaveCount(2)->and(array_column($json['nhan_chu'], 'id'))->toBe(['dung-cau', 'dai'])
+        ->and($json['ket_luan']['nhan_chu'])->toBe($co)
+        ->and($json['giay_nhan_chu'])->toBeGreaterThan(0);
+})->with([
+    'đủ từ, khác hoa thường và dấu câu' => ['ich möchte zwei Brötchen bitte', true],
+    'thiếu ba trên năm từ' => ['Ich möchte', false],
+]);
+
+it('cổng G5: lượt nhận chữ lỗi thì mã 1; không có --nhan-chu thì chỉ 8 lượt như cũ; hàm khớp', function () {
+    giaAzure(fn (int $n) => $n > 8 ? Http::response('lỗi', 500) : null);
+
+    $this->artisan('app:phat-am-thu', ['--vao' => $this->vao, '--ra' => $this->ra, '--nhan-chu' => true])->assertExitCode(1);
+    expect(json_decode((string) file_get_contents($this->ra.'/ket-qua.json'), true)['ket_luan']['nhan_chu'])->toBeFalse()
+        ->and(PhatAmThu::khop('Ich möchte zwei Brötchen, bitte.', 'ICH möchte zwei brötchen'))->toBe(0.8)
+        ->and(PhatAmThu::khop('', 'x'))->toBe(0.0)
+        ->and(PhatAmThu::ketLuanNhanChu([]))->toBeFalse();
+});

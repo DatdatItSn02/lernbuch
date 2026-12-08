@@ -12,7 +12,7 @@ on:
         description: 'Việc cần chạy'
         required: true
         type: choice
-        options: [kiem-ngoai, lighthouse, zap, tai, don-khach, khoi-phuc, do-viec-hoc]
+        options: [kiem-ngoai, lighthouse, zap, tai, don-khach, khoi-phuc, do-viec-hoc, chi-phi-ai]
       dich:
         description: 'Web cần đo'
         required: false
@@ -22,7 +22,7 @@ on:
         required: false
         default: 'khong'
       trang:
-        description: 'lighthouse: danh sách trang, cách nhau dấu phẩy (để trống: 10 trang mặc định)'
+        description: 'lighthouse: danh sách trang, cách nhau dấu phẩy (để trống: 10 trang của cổng beta và 10 trang của G5)'
         required: false
         default: ''
       dang_nhap:
@@ -323,6 +323,55 @@ jobs:
           REPORT_FILES: /tmp/ket-qua
           REPORT_FILES_TO: cong-beta/do-viec-hoc
         run: bash .github/scripts/report.sh cong-beta-do-viec-hoc "${{ job.status }}" "$LOG"
+
+  chi-phi-ai:
+    # Cổng G5 (docs/viec-cong-g5.md 1.4): chi phí AI theo tháng, theo chức năng và theo hạn mức của gói. Đơn giá một lượt lấy từ
+    # hai lần chạy ai-thu (ci-results: ai-thu/, ai-thu-g5/), chép tạm lên máy chủ rồi xoá. Lệnh chỉ in số tổng.
+    if: inputs.viec == 'chi-phi-ai'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Nạp khoá SSH
+        run: bash -c "$NAP_SSH"
+        env:
+          KHOA: ${{ secrets.ALWAYSDATA_SSH_KEY }}
+          NAP_SSH: |
+            mkdir -p ~/.ssh && chmod 700 ~/.ssh
+            printf '%s\n' "$KHOA" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+            ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+            printf 'Host %s\n  ConnectTimeout 20\n  ServerAliveInterval 15\n  ServerAliveCountMax 8\n' "$SSH_HOST" >> ~/.ssh/config && chmod 600 ~/.ssh/config
+      - name: Lấy đơn giá từ các lần chạy ai-thu
+        run: |
+          mkdir -p /tmp/don-gia
+          git fetch -q --depth 1 origin ci-results || true
+          for d in ai-thu ai-thu-g5; do
+            git show "origin/ci-results:$d/ket-qua.json" > "/tmp/don-gia/$d.json" 2>/dev/null && echo "· đơn giá từ $d/ket-qua.json" | tee -a "$LOG" || rm -f "/tmp/don-gia/$d.json"
+          done
+      - name: Chi phí AI trên web thật (chỉ số tổng)
+        run: |
+          mkdir -p "$KQ"
+          tam="tmp/chi-phi-ai-${{ github.run_id }}"
+          trap 'ssh "$SSH_USER@$SSH_HOST" "rm -rf ~/$tam" || true' EXIT
+          ssh "$SSH_USER@$SSH_HOST" "mkdir -p ~/$tam"
+          ds=""
+          for f in /tmp/don-gia/*.json; do
+            [ -f "$f" ] || continue
+            scp -q "$f" "$SSH_USER@$SSH_HOST:$tam/$(basename "$f")" && ds="$ds,\$HOME/$tam/$(basename "$f")"
+          done
+          if ssh "$SSH_USER@$SSH_HOST" "php ~/lernbuch/current/artisan app:chi-phi-ai --json --don-gia=\"${ds#,}\" -n" > "$KQ/ket-qua.json" 2>/tmp/cp.err \
+            && python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$KQ/ket-qua.json"; then
+            echo "✔ app:chi-phi-ai chạy được trên web thật" | tee -a "$LOG"; cat "$KQ/ket-qua.json" >> "$LOG"
+          else
+            echo "✘ app:chi-phi-ai hỏng: $(tail -1 /tmp/cp.err)" | tee -a "$LOG"; rm -f "$KQ/ket-qua.json"; exit 1
+          fi
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_FILES: /tmp/ket-qua
+          REPORT_FILES_TO: cong-beta/chi-phi-ai
+        run: bash .github/scripts/report.sh cong-beta-chi-phi-ai "${{ job.status }}" "$LOG"
 
   khoi-phuc:
     if: inputs.viec == 'khoi-phuc'

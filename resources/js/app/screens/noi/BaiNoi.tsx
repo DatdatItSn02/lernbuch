@@ -452,9 +452,9 @@ function KetQua({ luot }: { luot: LuotNoi }) {
             </div>
             <div>
                 <h3 className="font-bold">{t('baiNoi.baCach')}</h3>
-                <div className="mt-1 space-y-4">
+                <div className="mt-1 divide-y divide-line border-y border-line">
                     {CAC_CACH.map(([k, ten]) => (
-                        <div key={k} className="rounded-md border border-line p-4">
+                        <div key={k} className="py-3">
                             <h4 className="font-semibold">{t(ten)}</h4>
                             <p lang="de" className="mt-1 max-w-prose">
                                 {luot.versions[k].de}

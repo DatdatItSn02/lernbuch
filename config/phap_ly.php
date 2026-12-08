@@ -3,7 +3,7 @@
 // Điều khoản, quyền riêng tư, xoá tài khoản (G3 tuần 8)
 return [
     // Đổi chuỗi này thì mọi người học được hỏi đồng ý lại một lần (dải ở Hôm nay)
-    'phien_ban' => '2026-12-04',
+    'phien_ban' => '2026-12-08',
 
     // Hỏi người cũ đồng ý (khoá legal của GET /toi). phpunit.xml tắt để test cũ không đổi; test của tuần 8 tự bật
     'hoi' => (bool) env('PHAP_LY_HOI', true),

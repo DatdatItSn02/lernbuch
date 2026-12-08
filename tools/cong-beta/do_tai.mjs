@@ -30,11 +30,15 @@ export function tiLeDoc(tocDo) {
     return Math.min(0.45, Math.max(0, API_TOI_DA - GHI_MOI_GIAY) / tocDo);
 }
 
+/** API đọc của G3 (cổng beta) và của G5 (cổng G5: chỉ đọc, không đường ghi, không gọi AI). */
+export const DUONG_DOC_G3 = (ids) => ['hom-nay', 'chu-de?bo=vocab', `chu-de/${ids.chuDe}`, `the/${ids.the}`, 'ngu-phap', `ngu-phap/${ids.nguPhap}`, 'so-tay'];
+export const DUONG_DOC_G5 = ['lo-trinh', 'nghe', 'doc', 'viet', 'noi', 'de-luyen', 'bo-the'];
+
 /** Chọn loại cho từng mốc theo tỉ lệ, bằng bộ tích luỹ (đều, không ngẫu nhiên). */
 export function keHoach(tocDo, soMoc, ids) {
     const doc = tiLeDoc(tocDo);
     const app = (1 - doc) * (40 / 55);
-    const duongDoc = ['hom-nay', 'chu-de?bo=vocab', `chu-de/${ids.chuDe}`, `the/${ids.the}`, 'ngu-phap', `ngu-phap/${ids.nguPhap}`, 'so-tay'];
+    const duongDoc = [...DUONG_DOC_G3(ids), ...DUONG_DOC_G5];
     const ra = [];
     let tDoc = 0;
     let tApp = 0;

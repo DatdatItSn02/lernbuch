@@ -73,15 +73,15 @@ export function CauHoiTracNghiem({
                 {t('doc.cauHoi')}
             </h2>
             {lanTruoc && !ketQua && <p className="mt-1 text-ink-2 tabular-nums">{t('doc.lanTruoc', { x: so(lanTruoc.correct), n: so(lanTruoc.total) })}</p>}
-            <form onSubmit={(e) => void nop(e)} className="mt-3 space-y-5">
+            <form onSubmit={(e) => void nop(e)} className="mt-3 divide-y divide-line border-y border-line">
                 {cauHoi.map((q, i) => {
                     const kq = theoCau.get(q.id);
                     return (
-                        <fieldset key={q.id} className="rounded-md border border-line p-4">
-                            <legend lang="de" className="px-1 font-semibold">
+                        <fieldset key={q.id} className="pb-4">
+                            <legend lang="de" className="float-left w-full px-1 pt-4 font-semibold">
                                 {so(i + 1)}. {q.question}
                             </legend>
-                            <div className="mt-1 space-y-1">
+                            <div className="clear-left mt-1 space-y-1">
                                 {q.options.map((o) => (
                                     <label key={o} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-2 hover:bg-sunken has-disabled:cursor-default">
                                         <input

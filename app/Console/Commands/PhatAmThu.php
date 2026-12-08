@@ -17,7 +17,7 @@ use Illuminate\Support\Sleep;
  */
 class PhatAmThu extends Command
 {
-    protected $signature = 'app:phat-am-thu {--vao= : thư mục có danh-sach.json và các file WAV} {--ra= : thư mục ghi kết quả}';
+    protected $signature = 'app:phat-am-thu {--vao= : thư mục có danh-sach.json và các file WAV} {--ra= : thư mục ghi kết quả} {--nhan-chu : cổng G5: thêm hai lượt Azure nhận chữ (dung-cau, dai) như bài nói}';
 
     protected $description = 'Thử Azure chấm phát âm thật với 8 file WAV, ghi kết quả để đọc';
 
@@ -28,7 +28,14 @@ class PhatAmThu extends Command
         'sai' => 'Từ đọc sai bị đánh dấu',
         'bo' => 'Từ bỏ sót bị đánh dấu',
         'khong_mau' => 'Chấm được khi không có câu mẫu',
+        'nhan_chu' => 'Azure nhận chữ tiếng Đức khi không có câu mẫu',
     ];
+
+    /** Mẫu dùng cho lượt nhận chữ (--nhan-chu): chữ đã đọc chính là câu mẫu của chúng. */
+    public const MAU_NHAN_CHU = ['dung-cau', 'dai'];
+
+    /** Tỉ lệ từ của câu mẫu có trong chữ Azure nhận được, tối thiểu để tính là nhận đúng. */
+    public const KHOP_TOI_THIEU = 0.7;
 
     public function handle(): int
     {
@@ -71,14 +78,40 @@ class PhatAmThu extends Command
         }
 
         $ketLuan = self::ketLuan($kq);
-        File::put($ra.'/ket-qua.json', (string) json_encode(['luc' => now()->toIso8601String(), 'ket_luan' => $ketLuan, 'mau' => $kq], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+        $nhanChu = [];
+
+        if ($this->option('nhan-chu')) {
+            $azure = new BoChamAzure($khoa, $diaChi, self::CHO_GIAY);
+
+            foreach ($ds as $mau) {
+                if (! is_array($mau) || ! in_array($mau['id'] ?? null, self::MAU_NHAN_CHU, true)) {
+                    continue;
+                }
+
+                $file = $vao.'/'.basename((string) ($mau['file'] ?? ''));
+                $wav = is_file($file) ? (string) file_get_contents($file) : '';
+                Sleep::for(1)->second();
+                $tl = $wav === '' ? null : $azure->nhanChu($wav);
+                $nhanChu[] = $dong = [
+                    'id' => (string) $mau['id'], 'cau_mau' => (string) ($mau['cau_mau'] ?? ''), 'giay' => round(max(0, strlen($wav) - 44) / 32000, 1),
+                    'trang_thai' => $tl?->trangThai, 'ly_do' => $tl?->lyDo ?? ($wav === '' ? 'không có file' : null), 'chu' => $tl->chu ?? '',
+                    'khop' => self::khop((string) ($mau['cau_mau'] ?? ''), $tl->chu ?? ''),
+                ];
+                $this->line(sprintf('%s nhận chữ %s · %s · khớp %d%%', $dong['trang_thai'] === 'ok' ? '·' : '!', $dong['id'], $dong['trang_thai'] ?? '—', (int) round($dong['khop'] * 100)));
+            }
+
+            $ketLuan['nhan_chu'] = self::ketLuanNhanChu($nhanChu);
+        }
+
+        File::put($ra.'/ket-qua.json', (string) json_encode(['luc' => now()->toIso8601String(), 'ket_luan' => $ketLuan, 'mau' => $kq, 'nhan_chu' => $nhanChu,
+            'giay_nhan_chu' => round(array_sum(array_column($nhanChu, 'giay')), 1)], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
         File::put($ra.'/ket-qua.md', self::baoCao($kq, $ketLuan));
 
         foreach ($ketLuan as $k => $co) {
             $this->line(self::KET_LUAN[$k].': '.($co ? 'có' : 'không'));
         }
 
-        $hong = count(array_filter($kq, fn ($d) => $d['http'] !== 200));
+        $hong = count(array_filter($kq, fn ($d) => $d['http'] !== 200)) + count(array_filter($nhanChu, fn ($d) => in_array($d['trang_thai'], [null, 'error'], true)));
         $this->line('KẾT QUẢ: '.($hong === 0 ? 'mọi lượt nhận HTTP 200' : $hong.' lượt hỏng'));
 
         return $hong === 0 ? 0 : 1;
@@ -168,6 +201,35 @@ class PhatAmThu extends Command
             'bo' => $coLoi('bo-tu', 'Omission'),
             'khong_mau' => ($km['http'] ?? null) === 200 && ($km['trang_thai'] ?? null) === 'Success' && is_numeric($km['diem']['tong'] ?? $km['diem']['chinh_xac'] ?? null),
         ];
+    }
+
+    /** Tỉ lệ từ của câu mẫu có trong chữ nhận được (không phân biệt hoa thường, bỏ dấu câu, mỗi từ dùng một lần). */
+    public static function khop(string $mau, string $chu): float
+    {
+        $tu = fn (string $x) => preg_split('/\s+/u', trim((string) preg_replace('/[^\p{L}\p{N}\s]+/u', ' ', mb_strtolower($x))), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        $can = $tu($mau);
+
+        if ($can === []) {
+            return 0.0;
+        }
+
+        $co = array_count_values($tu($chu));
+        $trung = 0;
+
+        foreach ($can as $t) {
+            if (($co[$t] ?? 0) > 0) {
+                $co[$t]--;
+                $trung++;
+            }
+        }
+
+        return $trung / count($can);
+    }
+
+    /** @param list<array<string, mixed>> $nhanChu */
+    public static function ketLuanNhanChu(array $nhanChu): bool
+    {
+        return $nhanChu !== [] && array_filter($nhanChu, fn ($d) => $d['trang_thai'] !== 'ok' || $d['khop'] < self::KHOP_TOI_THIEU) === [];
     }
 
     /**

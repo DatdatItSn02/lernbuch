@@ -6,7 +6,7 @@
     @include('phap-ly._dau', ['nhanPhienBan' => 'Phiên bản', 'nhanNhap' => 'Bản nháp, chưa có luật sư đọc.'])
     <div class="phap-ly mt-6 space-y-4 text-body">
         <h2 class="pt-4 text-title font-bold">Lernbuch là gì</h2>
-        <p>Lernbuch là web học tiếng Đức: thẻ từ, ngữ pháp, bài tập, và vài công cụ có AI. Bạn dùng Lernbuch nghĩa là đồng ý với các điều dưới đây.</p>
+        <p>Lernbuch là web học tiếng Đức: thẻ từ, ngữ pháp, bài tập, nghe, đọc, viết, nói, đề luyện, lộ trình học, và các công cụ có AI. Bạn dùng Lernbuch nghĩa là đồng ý với các điều dưới đây.</p>
 
         <h2 class="pt-4 text-title font-bold">Đang thử nghiệm</h2>
         <p>Lernbuch đang trong giai đoạn thử nghiệm và miễn phí. Chức năng có thể đổi, tạm dừng hoặc ngừng. Khi có thay đổi lớn, chúng tôi báo trước trên web hoặc qua email.</p>
@@ -15,10 +15,16 @@
         <p>Mỗi tài khoản cho một người. Bạn tự giữ mật khẩu và chịu trách nhiệm về việc làm trên tài khoản của mình. Thấy ai dùng tài khoản của bạn thì đổi mật khẩu và báo cho chúng tôi.</p>
 
         <h2 class="pt-4 text-title font-bold">Không được làm</h2>
-        <p>Không phá hoặc làm chậm web, không cào hay sao chép hàng loạt nội dung, không lách giới hạn của AI, không dùng AI để viết nội dung trái pháp luật hay gây hại.</p>
+        <p>Không phá hoặc làm chậm web, không cào hay sao chép hàng loạt nội dung, không lách giới hạn của AI, không dùng AI để viết nội dung trái pháp luật hay gây hại. Không đưa lên nội dung trái pháp luật, hay nội dung của người khác khi bạn không có quyền dùng.</p>
 
         <h2 class="pt-4 text-title font-bold">Nội dung học</h2>
         <p>Nội dung học thuộc Lernbuch và các nguồn được ghi ở từng mục. Bạn dùng để tự học; không đăng lại hay bán lại.</p>
+
+        <h2 class="pt-4 text-title font-bold">Nội dung bạn đưa lên</h2>
+        <p>Đường dẫn video, lời thoại, thẻ bạn tự viết và bài viết là của bạn; bạn chịu trách nhiệm về quyền dùng chúng. Chỉ bạn thấy chúng. Chúng tôi chỉ xử lý chúng để chức năng chạy được. Video YouTube phát bằng trình phát của YouTube và theo điều khoản của YouTube.</p>
+
+        <h2 class="pt-4 text-title font-bold">Điểm và đề luyện</h2>
+        <p>Điểm do AI chấm bài viết, bài nói và điểm đề luyện là ước lượng để bạn tự học. Đó không phải điểm của một kỳ thi và không phải chứng chỉ. Đề luyện do Lernbuch soạn, không phải đề của tổ chức thi nào.</p>
 
         <h2 class="pt-4 text-title font-bold">AI có thể sai</h2>
         <p>Câu trả lời của AI và bản dịch máy có thể sai. Chúng giúp bạn học, không thay giáo viên hay tài liệu chính thức. Bản dịch máy có nhãn "chưa duyệt" cho tới khi có người đọc lại.</p>

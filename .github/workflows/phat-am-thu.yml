@@ -67,7 +67,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p /tmp/phat-am-thu
-          php artisan app:phat-am-thu --vao=/tmp/phat-am-vao --ra=/tmp/phat-am-thu -n 2>&1 | tee -a /tmp/phat-am-thu.log
+          php artisan app:phat-am-thu --vao=/tmp/phat-am-vao --ra=/tmp/phat-am-thu --nhan-chu -n 2>&1 | tee -a /tmp/phat-am-thu.log
       - name: Ghi kết quả vào nhánh ci-results
         if: always()
         env:

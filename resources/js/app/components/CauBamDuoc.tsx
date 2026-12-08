@@ -98,7 +98,7 @@ function BangTraChu({ id, chu, onDong }: { id: string; chu: string; onDong: () =
     const langs = (['vi', 'en', 'zh'] as const).filter((l) => settings.langs[l]);
 
     return (
-        <div id={id} role="region" aria-label={t('theTu.traChuCua', { chu })} className="mt-2 rounded-md border border-line bg-paper px-4 py-3">
+        <div id={id} role="region" aria-label={t('theTu.traChuCua', { chu })} className="mt-2 rounded-md bg-sunken px-4 py-3">
             <div className="flex items-start justify-between gap-3">
                 <p aria-live="polite" className="min-w-0 pt-2.5 text-label text-ink-2">
                     {loi ? t('theTu.traChuLoi', { chu }) : !ds ? t('theTu.traChuDangTra', { chu }) : ds.length === 0 ? t('theTu.traChuKhongCo', { chu }) : t('theTu.traChuCua', { chu })}

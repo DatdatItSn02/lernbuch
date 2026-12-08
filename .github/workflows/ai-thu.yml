@@ -11,6 +11,10 @@ on:
         description: 'Model (để trống thì theo Cài đặt AI: gemini-3.1-flash-lite)'
         required: false
         default: ''
+      loai:
+        description: 'Chỉ chạy các loại này (cổng G5: extract,write,speak,read_q); để trống là 40 câu và 20 câu chèn lệnh của G2. Có loại thì kết quả ghi vào ai-thu-g5/'
+        required: false
+        default: ''
   push:
     branches: ['ai/thu']
 
@@ -70,14 +74,15 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           AI_DRIVER: gemini
           MODEL: ${{ inputs.model }}
+          LOAI: ${{ inputs.loai }}
         run: |
           set -o pipefail
           mkdir -p /tmp/ai-thu
-          php artisan app:ai-thu --ra=/tmp/ai-thu ${MODEL:+--model="$MODEL"} -n 2>&1 | tee -a /tmp/ai-thu.log
+          php artisan app:ai-thu --ra=/tmp/ai-thu ${MODEL:+--model="$MODEL"} ${LOAI:+--loai="$LOAI"} -n 2>&1 | tee -a /tmp/ai-thu.log
       - name: Ghi kết quả vào nhánh ci-results
         if: always()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPORT_FILES: /tmp/ai-thu
-          REPORT_FILES_TO: ai-thu
+          REPORT_FILES_TO: ai-thu${{ inputs.loai != '' && '-g5' || '' }}
         run: bash .github/scripts/report.sh ai-thu "${{ job.status }}" /tmp/ai-thu.log

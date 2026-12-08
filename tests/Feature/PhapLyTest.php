@@ -109,3 +109,27 @@ it('trang chủ và trang tài khoản có link tới hai trang', function () {
     $this->get('/')->assertOk()->assertSee(route('dieu-khoan'), false)->assertSee(route('quyen-rieng-tu'), false);
     $this->get('/dang-nhap')->assertOk()->assertSee(route('dieu-khoan'), false);
 });
+
+// Cổng G5 (docs/viec-cong-g5.md 1.8): bản 2026-12-08 phủ bốn kỹ năng, đề luyện, lộ trình
+it('cổng G5: hai trang có các ý mới ở hai tiếng; vẫn còn dòng bản nháp', function () {
+    expect(config('phap_ly.phien_ban'))->toBe('2026-12-08');
+    $this->get('/dieu-khoan')->assertOk()->assertSee('Điểm và đề luyện')->assertSee('không phải chứng chỉ')->assertSee('Nội dung bạn đưa lên')
+        ->assertSee('trình phát của YouTube')->assertSee('lộ trình học')->assertSee('Bản nháp');
+    $this->get('/quyen-rieng-tu')->assertOk()->assertSee('khi làm bài nói')->assertSee('chỉ nằm trên máy của bạn')->assertSee('bị xoá sau 30 ngày')
+        ->assertSee('ở ngoài Việt Nam')->assertSee('Trang công khai')->assertSee('nhánh lộ trình học');
+
+    $this->withUnencryptedCookie('ngon_ngu', 'en');
+    $this->get('/dieu-khoan')->assertOk()->assertSee('Scores and practice tests')->assertSee('not a certificate')->assertSee('Content you add')->assertSee('Draft');
+    $this->get('/quyen-rieng-tu')->assertOk()->assertSee('speaking tasks')->assertSee('stay on your own device')->assertSee('after 30 days')
+        ->assertSee('outside Vietnam')->assertSee('Public pages');
+});
+
+it('cổng G5: người đã đồng ý bản 2026-12-04 được hỏi lại đúng một lần', function () {
+    $u = User::factory()->create();
+    DB::table('consents')->insert(['user_id' => $u->id, 'kind' => 'terms', 'document_version' => '2026-12-04', 'granted' => 1, 'source' => 'app', 'created_at' => time()]);
+    $this->actingAs($u);
+
+    $this->getJson('/api/v1/toi')->assertJsonPath('data.legal.version', '2026-12-08');
+    $this->putJson('/api/v1/toi/dong-y-dieu-khoan')->assertNoContent();
+    expect($this->getJson('/api/v1/toi')->json('data'))->not->toHaveKey('legal');
+});

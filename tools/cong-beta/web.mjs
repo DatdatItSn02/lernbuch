@@ -106,3 +106,23 @@ export async function demChuDe(goc, layFn = fetch) {
     if (!r.ok) throw new Error(`/api/v1/chu-de trả ${r.status}`);
     return demLa(await r.json());
 }
+
+/**
+ * Cổng G5: mã bài nghe và bài đọc đầu tiên mà khách thấy (null khi web thật chưa có nội dung đó). Lỗi API cũng là null:
+ * trang chi tiết đó được bỏ qua, không làm hỏng cả lần đo.
+ * @returns {Promise<{nghe: number|null, doc: number|null}>}
+ */
+export async function khamPhaG5(goc, hop, layFn = fetch) {
+    const id = async (duong) => {
+        try {
+            const r = await layFn(`${goc}/api/v1/${duong}`, { headers: dauApi(goc, hop) });
+            hop.nhan(r.headers);
+            if (!r.ok) return null;
+            const ma = timLa((await r.json())?.data ?? null, 'id')?.id;
+            return typeof ma === 'number' ? ma : null;
+        } catch {
+            return null;
+        }
+    };
+    return { nghe: await id('nghe'), doc: await id('doc') };
+}

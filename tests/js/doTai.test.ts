@@ -5,9 +5,9 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import type { AddressInfo } from 'node:net';
 import { afterEach, describe, expect, it } from 'vitest';
 // @ts-expect-error file .mjs không có kiểu
-import { API_TOI_DA, GHI_MOI_GIAY, chayBac, danhGia, docBac, keHoach, lichDeu, phanVi, tiLeDoc, tomTat } from '../../tools/cong-beta/do_tai.mjs';
+import { API_TOI_DA, DUONG_DOC_G5, GHI_MOI_GIAY, chayBac, danhGia, docBac, keHoach, lichDeu, phanVi, tiLeDoc, tomTat } from '../../tools/cong-beta/do_tai.mjs';
 // @ts-expect-error file .mjs không có kiểu
-import { HopCookie, demChuDe, demLa, khamPha, moPhien, timLa } from '../../tools/cong-beta/web.mjs';
+import { HopCookie, demChuDe, demLa, khamPha, khamPhaG5, moPhien, timLa } from '../../tools/cong-beta/web.mjs';
 
 type KetQua = { nhom: string; ms: number; status: number };
 const IDS = { chuDe: 'banh-mi', the: 7, nguPhap: 'artikel' };
@@ -56,6 +56,14 @@ describe('lịch và trộn', () => {
         const v = keHoach(1, 20, IDS) as { duong: string }[];
         expect(v.map((x) => x.duong)).toContain('/api/v1/chu-de/banh-mi');
         expect(v.map((x) => x.duong)).toContain('/api/v1/the/7');
+    });
+
+    it('cổng G5: đường đọc của G5 nằm trong nhóm API đọc, không có đường ghi hay AI, mức API vẫn không vượt', () => {
+        const v = keHoach(10, 10 * 600, IDS) as { nhom: string; duong: string }[];
+        const doc = v.filter((x) => x.nhom === 'api-doc').map((x) => x.duong);
+        for (const d of DUONG_DOC_G5) expect(doc).toContain(`/api/v1/${d}`);
+        expect(doc.filter((d) => /ai|nop|tra-loi|bat-dau/.test(d))).toEqual([]);
+        expect(doc.length / 600 + GHI_MOI_GIAY).toBeLessThanOrEqual(API_TOI_DA + 1e-9);
     });
 
     it('đọc bậc: dạng tốcđộxgiây; sai dạng thì báo', () => {
@@ -164,6 +172,17 @@ describe('phiên khách và tìm mã', () => {
         });
         expect(await demChuDe(goc)).toBe(2);
         expect(den).toEqual(['/api/v1/chu-de?bo=vocab']);
+    });
+
+    it('cổng G5: khamPhaG5 lấy mã bài nghe, bài đọc đầu tiên; danh sách rỗng hay API lỗi thì null', async () => {
+        const goi = (bang: Record<string, unknown>) => (async (url: string) => {
+            const duong = String(url).split('/api/v1/')[1];
+            const v = bang[duong];
+            return v === undefined ? new Response('x', { status: 500 }) : new Response(JSON.stringify(v), { status: 200 });
+        }) as unknown as typeof fetch;
+        const hop = new HopCookie();
+        expect(await khamPhaG5('http://x', hop, goi({ nghe: { data: [{ id: 4, title: 'A' }] }, doc: { data: { groups: [{ items: [{ id: 8 }] }] } } }))).toEqual({ nghe: 4, doc: 8 });
+        expect(await khamPhaG5('http://x', hop, goi({ nghe: { data: [] } }))).toEqual({ nghe: null, doc: null });
     });
 
     it('demLa đếm mục lá của cây', () => {

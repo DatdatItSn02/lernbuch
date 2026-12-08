@@ -6,7 +6,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { khamPha, moPhien } from './web.mjs';
+import { khamPha, khamPhaG5, moPhien } from './web.mjs';
 
 export const PHIEN_BAN = '13.7.0';
 export const NGUONG = { P: 90, A: 95, B: 90 };
@@ -73,6 +73,27 @@ export function trangMacDinh(ids) {
     ];
 }
 
+/**
+ * Cổng G5: mười trang của các chức năng G5. Trang chi tiết mà web thật chưa có nội dung thì là {boQua: tên trang} để in một
+ * dòng "chưa có nội dung" và không tính là hỏng.
+ * @returns {Array<string | {boQua: string}>}
+ */
+export function trangG5(ids) {
+    const chiTiet = (ten, ma) => (ma === null || ma === undefined ? { boQua: `${ten}/<id>` } : `${ten}/${ma}`);
+    return [
+        '/app/lo-trinh',
+        '/app/bai-tap',
+        '/app/nghe',
+        chiTiet('/app/nghe', ids.nghe),
+        '/app/doc',
+        chiTiet('/app/doc', ids.doc),
+        '/app/viet',
+        '/app/noi',
+        '/app/de-luyen',
+        '/app/bo-the',
+    ];
+}
+
 function chayMot(url, thuMuc, i) {
     const ra = join(thuMuc, `bc-${i}.json`);
     try {
@@ -106,12 +127,21 @@ async function main() {
             .map((p) => p.trim().split(/\s+/)),
     );
     const goc = (thamSo.goc ?? 'https://lernbuch.alwaysdata.net').replace(/\/$/, '');
-    const trang = thamSo.trang ? thamSo.trang.split(',') : trangMacDinh(await khamPha(goc, await moPhien(goc)));
+    let trang = thamSo.trang ? thamSo.trang.split(',') : null;
+    if (trang === null) {
+        const hop = await moPhien(goc);
+        trang = [...trangMacDinh(await khamPha(goc, hop)), ...trangG5(await khamPhaG5(goc, hop))];
+    }
     const thuMuc = mkdtempSync(join(tmpdir(), 'lh-'));
     const ra = [];
     let dem = 0;
     try {
         for (const t of trang) {
+            if (typeof t === 'object') {
+                console.log(`– ${t.boQua}: chưa có nội dung trên web thật`);
+                ra.push({ trang: t.boQua, bo_qua: true, dat: false, ly: ['chưa có nội dung trên web thật'] });
+                continue;
+            }
             const lan = Array.from({ length: SO_LAN }, () => chayMot(goc + t, thuMuc, dem++));
             const d = gop(lan);
             const kq = cham(d);
@@ -122,9 +152,10 @@ async function main() {
         rmSync(thuMuc, { recursive: true, force: true });
     }
     const dat = ra.filter((x) => x.dat).length;
-    console.log(`KẾT QUẢ Lighthouse: ${dat}/${ra.length} trang đạt (P ≥ ${NGUONG.P}, A ≥ ${NGUONG.A}, B ≥ ${NGUONG.B}, trung vị ${SO_LAN} lần)`);
+    const boQua = ra.filter((x) => x.bo_qua).length;
+    console.log(`KẾT QUẢ Lighthouse: ${dat}/${ra.length - boQua} trang đạt${boQua ? `, ${boQua} trang chưa có nội dung` : ''} (P ≥ ${NGUONG.P}, A ≥ ${NGUONG.A}, B ≥ ${NGUONG.B}, trung vị ${SO_LAN} lần)`);
     if (thamSo.json) writeFileSync(thamSo.json, JSON.stringify({ goc, luc: new Date().toISOString(), phienBan: PHIEN_BAN, trang: ra }, null, 2));
-    process.exitCode = dat === ra.length ? 0 : 1;
+    process.exitCode = dat === ra.length - boQua ? 0 : 1;
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {

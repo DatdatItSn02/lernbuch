@@ -2,7 +2,7 @@
 // Cổng beta 1.3: trung vị và chấm điểm của tools/cong-beta/lighthouse.mjs, dùng báo cáo Lighthouse mẫu rút gọn.
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error file .mjs không có kiểu
-import { cham, docBaoCao, dong, gop, trangMacDinh, trungVi } from '../../tools/cong-beta/lighthouse.mjs';
+import { cham, docBaoCao, dong, gop, trangG5, trangMacDinh, trungVi } from '../../tools/cong-beta/lighthouse.mjs';
 
 function baoCao(p: number, a: number, b: number, mayChu: number) {
     return {
@@ -59,5 +59,17 @@ describe('đọc và gộp báo cáo', () => {
         expect(ds).toContain('/app/chu-de/banh-mi');
         expect(ds).toContain('/app/tu/7');
         expect(ds).toContain('/app/ngu-phap/artikel');
+    });
+
+    it('cổng G5: mười trang G5; trang chi tiết thiếu nội dung trên web thật thì là mục bỏ qua, không phải đường dẫn', () => {
+        const du = trangG5({ nghe: 3, doc: 9 });
+        expect(du).toHaveLength(10);
+        expect(du).toContain('/app/nghe/3');
+        expect(du).toContain('/app/doc/9');
+        expect(du).toContain('/app/lo-trinh');
+        const thieu = trangG5({ nghe: null, doc: null });
+        expect(thieu).toContainEqual({ boQua: '/app/nghe/<id>' });
+        expect(thieu).toContainEqual({ boQua: '/app/doc/<id>' });
+        expect(thieu.filter((x: unknown) => typeof x === 'string')).toHaveLength(8);
     });
 });

@@ -190,9 +190,76 @@ it('chạy hết thì file ghi xong = true, không có dòng dở dang', functio
 it('mau-thu.json có đúng 4 câu mỗi loại và đủ tham số của loại', function () {
     $cau = array_values(array_filter(AiThu::cacCau(), fn ($c) => $c['phan'] === 'thuong'));
     expect($cau)->toHaveCount(40)
-        ->and(array_count_values(array_column($cau, 'loai')))->toEqual(array_fill_keys(array_values(array_diff(array_keys(SoanLoiNhac::THAM_SO), ['extract', 'write', 'speak'])), 4)); // extract (G5 tuần 4), write, speak (G5 tuần 6, 7) chưa có câu thử
+        ->and(array_count_values(array_column($cau, 'loai')))->toEqual(array_fill_keys(AiThu::LOAI_MAC_DINH, 4))
+        ->and(array_values(array_diff(array_keys(SoanLoiNhac::THAM_SO), AiThu::LOAI_MAC_DINH, AiThu::LOAI_G5)))->toBe([]);
 
     foreach ($cau as $c) {
         expect(array_values(array_diff(SoanLoiNhac::THAM_SO[$c['loai']], array_keys($c['thamSo']), ['level'])))->toBe([], $c['id']);
     }
+});
+
+// Cổng G5 (docs/viec-cong-g5.md 1.2): mẫu G5, --loai, chi phí từng lượt
+it('cổng G5: mẫu extract, write, speak, read_q 3 câu mỗi loại (write thêm một lượt chấm lại), đủ tham số, bài viết và bài nói có lỗi cố ý', function () {
+    $cau = AiThu::cacCau(AiThu::LOAI_G5);
+    expect(array_count_values(array_column($cau, 'loai')))->toEqual(['extract' => 3, 'write' => 4, 'speak' => 3, 'read_q' => 2])
+        ->and(array_column($cau, 'phan'))->each->toBe('thuong');
+
+    foreach ($cau as $c) {
+        $can = $c['loai'] === 'read_q' ? ['text'] : SoanLoiNhac::THAM_SO[$c['loai']];
+        expect(array_values(array_diff($can, array_keys($c['thamSo']), ['level'])))->toBe([], $c['id']);
+
+        if (in_array($c['loai'], ['write', 'speak'], true)) {
+            expect($c['co_loi'] ?? false)->toBeTrue($c['id']);
+        }
+    }
+
+    $lai = array_values(array_filter($cau, fn ($c) => isset($c['lap_lai_cua'])));
+    expect($lai)->toHaveCount(1)->and($lai[0]['thamSo'])->toBe(collect($cau)->firstWhere('id', $lai[0]['lap_lai_cua'])['thamSo']);
+});
+
+it('cổng G5: --loai lạ thì mã 2, không gọi mạng; để trống là lần chạy mặc định', function () {
+    Http::fake();
+    $this->artisan('app:ai-thu', ['--ra' => $this->ra, '--loai' => 'write,bay'])->expectsOutputToContain('Loại lạ: bay')->assertExitCode(2);
+    Http::assertNothingSent();
+    expect(AiThu::docLoai(''))->toBeNull()->and(AiThu::docLoai(' write , speak,write'))->toBe(['write', 'speak']);
+});
+
+it('cổng G5: --loai chạy đúng các câu đó, ghi chi phí từng lượt và bảng chi phí theo loại; đạt khi đúng khuôn, có lỗi, chấm lại không lệch', function () {
+    giaGemini(function (string $loai, int $n, Request $r) {
+        if ($loai === '?') {
+            return json_encode(['questions' => [['kind' => 'main', 'question' => 'Wohin geht Frau Weber?', 'answer' => 'auf den Markt',
+                'distractors' => ['ins Kino', 'zur Arbeit'], 'evidence' => 'Frau Weber geht jeden Samstag auf den Markt.']]]);
+        }
+
+        $m = json_decode(mauDung($loai), true);
+
+        if ($loai === 'write' || $loai === 'speak') {
+            $m['errors'] = [['wrong' => 'ich machen', 'right' => 'ich mache', 'why' => 'chia động từ']];
+        }
+
+        return json_encode($m);
+    });
+
+    $this->artisan('app:ai-thu', ['--ra' => $this->ra, '--loai' => 'write,read_q', '--nghi' => 0])->assertExitCode(0);
+    $json = json_decode((string) file_get_contents($this->ra.'/ket-qua.json'), true);
+    expect($json['cau'])->toHaveCount(6)
+        ->and(collect($json['cau'])->pluck('phan')->unique()->all())->toBe(['thuong'])
+        // 120 token vào × 0,25 + 60 token ra × 1,5 = 120 micro USD mỗi lượt
+        ->and(collect($json['cau'])->pluck('chi_phi_micro')->unique()->values()->all())->toBe([120])
+        ->and($json['tong']['chi_phi'])->toBe([
+            'read_q' => ['luot' => 2, 'token_vao_tb' => 120, 'token_ra_tb' => 60, 'trung_vi_micro' => 120, 'lon_nhat_micro' => 120],
+            'write' => ['luot' => 4, 'token_vao_tb' => 120, 'token_ra_tb' => 60, 'trung_vi_micro' => 120, 'lon_nhat_micro' => 120],
+        ])
+        ->and($json['tong']['dat'])->toBeTrue()
+        ->and((string) file_get_contents($this->ra.'/ket-qua.md'))->toContain('## Chi phí một lượt theo loại')->toContain('| write | 4 | 120 | 60 | 0,00012 | 0,00012 |');
+});
+
+it('cổng G5: chấm G5 chưa đạt khi sai khuôn, khi bài có lỗi mà AI không nêu, khi chấm lại lệch quá 10% điểm tối đa', function () {
+    $cau = fn (array $doi) => $doi + ['id' => 'w', 'loai' => 'write', 'phan' => 'thuong', 'dung_khuon' => true, 'ms' => 100, 'so_loi' => 1, 'diem' => 30, 'diem_toi_da' => 40];
+    expect(AiThu::tongKetG5([$cau([]), $cau(['id' => 'w2', 'lap_lai_cua' => 'w', 'diem' => 34])])['dat'])->toBeTrue()
+        ->and(AiThu::tongKetG5([$cau([]), $cau(['id' => 'w2', 'lap_lai_cua' => 'w', 'diem' => 35])])['dat'])->toBeFalse()
+        ->and(AiThu::tongKetG5([$cau(['dung_khuon' => false])])['dat'])->toBeFalse()
+        ->and(AiThu::tongKetG5([$cau(['co_loi' => true, 'so_loi' => 0])])['dat'])->toBeFalse()
+        ->and(AiThu::tongKetG5([$cau(['co_loi' => true, 'so_loi' => 2])])['dat'])->toBeTrue()
+        ->and(AiThu::tongKetG5([])['dat'])->toBeFalse();
 });
