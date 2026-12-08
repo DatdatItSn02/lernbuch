@@ -1,0 +1,22 @@
+{
+ "ten": "Kết quả thử tay mà CI không có (đọc bằng tools/tu-kiem/tu_kiem_g5.py --tay)",
+ "ghi_chu": "Cùng lần chạy với docs/tu-kiem-g3-tay.json (mục 17 và 21 ở đó).",
+ "muc": [
+  {
+   "so": 20,
+   "nguon": "python3 tools/tu-kiem/chay_impeccable.py --dom <ci-results>/ket-qua/web/dom (impeccable 4.10.0; DOM của commit cc8ae6c, run 48112165436); tóm tắt ở docs/impeccable-g5.json",
+   "luc": "2026-12-09",
+   "loi_impeccable": 0,
+   "luu_y_impeccable": 3635,
+   "so_trang": 207,
+   "ket_qua": "207 trang ở cỡ máy tính và điện thoại. Lần chạy trước đó (DOM 08/12) có 3 lỗi thẻ lồng thẻ ở bài đọc G5 tuần 5, 7 và nghe hiểu tuần 8; đã sửa CauHoiTracNghiem, CauBamDuoc, BaiNoi."
+  },
+  {
+   "so": 23,
+   "nguon": "diễn tập 08/12 trên bản sao database thật (run 48114255955): app:so-loi --thu",
+   "luc": "2026-12-08",
+   "loi_server_mo": 0,
+   "ket_qua": "Lỗi đang mở: 0 dòng, 0 lần; không có lỗi cũ để xoá."
+  }
+ ]
+}
