@@ -1,0 +1,36 @@
+{
+ "ten": "Kết quả thử tay mà CI không có (đọc bằng tools/tu-kiem/tu_kiem_g3.py --tay)",
+ "ghi_chu": "Lấy cùng lần chạy với cổng G5 (docs/viec-cong-g5.md đợt 0): hai báo cáo dùng chung một lần đo.",
+ "muc": [
+  {
+   "so": 17,
+   "nguon": "python3 tools/tu-kiem/chay_impeccable.py --dom <ci-results>/ket-qua/web/dom (impeccable 4.10.0; DOM của commit cc8ae6c, run 48112165436); tóm tắt ở docs/impeccable-g5.json",
+   "luc": "2026-12-09",
+   "loi_impeccable": 0,
+   "luu_y_impeccable": 3635,
+   "so_trang": 207,
+   "ket_qua": "207 trang ở cỡ máy tính và điện thoại. Lần chạy trước đó (DOM 08/12) có 3 lỗi thẻ lồng thẻ ở bài đọc G5 tuần 5, 7 và nghe hiểu tuần 8; đã sửa CauHoiTracNghiem, CauBamDuoc, BaiNoi."
+  },
+  {
+   "so": 19,
+   "nguon": "log deploy 05/12 (du -sm thư mục nhà, kích thước database) và log diễn tập 08/12 (database 50,6 MB, sao lưu nén 4,4 MB)",
+   "luc": "2026-12-09",
+   "du_bao_90_ngay_mb": 607,
+   "cach_tinh": "451 MB nhà + 51 MB database hiện tại; cộng 70 MB database sau 90 ngày beta tối đa 50 người (nhật ký AI giữ 30 ngày và cache AI khoảng 30 MB theo phép đo 10.000 lượt = 18 MB, thẻ và tiến độ 20 MB, bài nộp và lượt làm đề 20 MB); cộng 35 MB vì 7 bản sao lưu nén lớn thêm theo database"
+  },
+  {
+   "so": 21,
+   "nguon": "diễn tập 08/12 trên bản sao database thật (run 48114255955): app:so-loi --thu",
+   "luc": "2026-12-08",
+   "loi_server_mo": 0,
+   "ket_qua": "Lỗi đang mở: 0 dòng, 0 lần; không có lỗi cũ để xoá."
+  },
+  {
+   "so": 22,
+   "nguon": "gh run list --workflow giam-sat",
+   "luc": "2026-12-09",
+   "giam_sat_da_chay": true,
+   "ket_qua": "Chạy theo lịch trên main từ 06/12; 4 trên 5 lần gần nhất đạt, lần 07/12 09:05 UTC hỏng rồi lần sau đạt lại."
+  }
+ ]
+}

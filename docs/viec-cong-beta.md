@@ -236,9 +236,9 @@ Mỗi dòng dưới đây phải có một dòng bằng chứng trong báo cáo 
 
 ### Đợt 3: rà soát và báo cáo
 
-- [ ] 1.10 còn lại, Impeccable toàn bộ, `nightly`, `windows`.
-- [ ] 1.11: `tu_kiem_g3.py`, `tu-kiem-g3.json`, `bao-cao-g3.md`; cập nhật `lo-trinh-g3.md`, `viec-cua-nguoi-dung.md`, `huong-dan-lam-viec.md`, `README.md`.
-- [ ] Báo người dùng (mục 4).
+- [x] 1.10 còn lại, Impeccable toàn bộ, `nightly`, `windows` (làm cùng cổng G5, 09/12; Impeccable ghi ở `docs/impeccable-g5.json` vì dùng chung một lần chạy; `nightly` chỉ hỏng ở `composer audit`, chờ người dùng đồng ý cập nhật gói).
+- [x] 1.11 (09/12, 20/22 đạt): `tu_kiem_g3.py`, `tu-kiem-g3.json`, `bao-cao-g3.md`; cập nhật `lo-trinh-g3.md`, `viec-cua-nguoi-dung.md`, `huong-dan-lam-viec.md`, `README.md`.
+- [x] Báo người dùng (mục 4): gộp vào báo cáo cổng G5.
 
 ### Đợt 4: mở beta (người dùng bấm, Claude kiểm)
 
