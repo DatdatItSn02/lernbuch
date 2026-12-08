@@ -1,0 +1,352 @@
+{
+ "ten": "Tự kiểm thử G5 (23 mục, cổng G5)",
+ "luc": "2026-12-08T18:24:59+00:00",
+ "tong": {
+  "dat": 16,
+  "dat_mot_phan": 1,
+  "chua_dat": 3,
+  "chua_chay": 3
+ },
+ "nguon_ket_qua_test": "ket-qua/php/ket-qua.tsv, ket-qua/web/ket-qua.tsv",
+ "migration_moi": {
+  "trang_thai": "dat",
+  "bang_chung": [
+   "6/6 bước database của G0 đạt: Migrate lên, Khớp với schema.sql (0 khác biệt), Quy ước LoWo (không khoá ngoại, thời gian số nguyên), Migrate xuống hết, Sau khi xuống chỉ còn bảng migrations, Migrate lên lại (latest-ci-php.txt (commit d9cb28f, run 48128187380))"
+  ]
+ },
+ "muc": [
+  {
+   "so": 1,
+   "ten": "nền AI: trần tháng, model theo chức năng, lời đồng ý bản mới (việc lẻ 0)",
+   "dat_khi": "mọi test của việc lẻ 0 đạt",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "tests/Feature/AiGiaiThichTuApiTest.php: đạt 6 test",
+    "tests/Feature/AiModelGiaTest.php: đạt 21 test",
+    "tests/Feature/AiThongKeTest.php: đạt 5 test",
+    "tests/Feature/AiTranTest.php: đạt 9 test",
+    "tests/Feature/AiTroChuyenTest.php: đạt 10 test",
+    "tests/Feature/AiTuoiDongYTest.php: đạt 16 test",
+    "resources/js/app/components/ai/CongAi.test.tsx: đạt 8 test",
+    "resources/js/app/screens/ai/TabHoiAi.test.tsx: đạt 7 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 2,
+   "ten": "bộ thẻ tự tạo, thẻ tự viết (tuần 1)",
+   "dat_khi": "mọi test và spec của tuần 1 đạt",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "tests/Feature/BoTheApiTest.php: đạt 5 test",
+    "tests/Feature/BoThePhienTest.php: đạt 4 test",
+    "tests/Feature/TheRiengTest.php: đạt 5 test",
+    "resources/js/app/components/ThemVaoBo.test.tsx: đạt 5 test",
+    "resources/js/app/lib/boThe.test.ts: đạt 4 test",
+    "resources/js/app/screens/BoThe.test.tsx: đạt 6 test",
+    "resources/js/app/screens/BoTheChiTiet.test.tsx: đạt 9 test",
+    "tests/e2e/g5-tuan1.spec.ts: đạt 2 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 3,
+   "ten": "trang công khai không lộ nội dung ngoài phần được chọn (tuần 2)",
+   "dat_khi": "mọi test và spec của tuần 2 đạt",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "tests/Feature/ChuNguPhapTest.php: đạt 30 test",
+    "tests/Feature/CongKhaiNenTest.php: đạt 8 test",
+    "tests/Feature/CongKhaiNguPhapTest.php: đạt 6 test",
+    "tests/Feature/CongKhaiQuanTriTest.php: đạt 6 test",
+    "tests/Feature/CongKhaiSitemapTest.php: đạt 3 test",
+    "tests/Feature/CongKhaiTuTest.php: đạt 9 test",
+    "tests/e2e/g5-tuan2.spec.ts: đạt 2 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 4,
+   "ten": "nghe 1: thư viện, đường dẫn riêng, chép chính tả (tuần 3)",
+   "dat_khi": "mọi test và spec của tuần 3 đạt",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "tests/Feature/BaiNgheQuanTriTest.php: đạt 9 test",
+    "tests/Feature/LoiThoaiTest.php: đạt 11 test",
+    "tests/Feature/NgheApiTest.php: đạt 8 test",
+    "tests/Feature/NgheThuVienTest.php: đạt 5 test",
+    "tests/Feature/YouTubeMaTest.php: đạt 20 test",
+    "resources/js/app/screens/nghe/ChepChinhTa.test.tsx: đạt 11 test",
+    "resources/js/app/components/nghe/TrinhPhat.test.tsx: đạt 2 test",
+    "resources/js/app/lib/chepChinhTa.test.ts: đạt 16 test",
+    "resources/js/app/lib/youtube.test.ts: đạt 6 test",
+    "resources/js/app/screens/nghe/Nghe.test.tsx: đạt 12 test",
+    "tests/e2e/g5-tuan3.spec.ts: đạt 2 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 5,
+   "ten": "nghe 2: tải subtitle, AI chép lời thoại, rút từ (tuần 4)",
+   "dat_khi": "mọi test và spec của tuần 4 đạt",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "tests/Feature/ChepLoiThoaiTest.php: đạt 9 test",
+    "tests/Feature/DoLoiThoaiTest.php: đạt 28 test",
+    "tests/Feature/PhatAmAzureTest.php: đạt 12 test",
+    "tests/Feature/PhuDeSupadataTest.php: đạt 16 test",
+    "tests/Feature/RutTuTest.php: đạt 5 test",
+    "tests/Feature/TachCauTest.php: đạt 6 test",
+    "tests/Feature/TaiPhuDeTest.php: đạt 8 test",
+    "resources/js/app/screens/nghe/TuVungBaiNghe.test.tsx: đạt 3 test",
+    "tests/e2e/g5-tuan4.spec.ts: đạt 4 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 6,
+   "ten": "đọc (tuần 5)",
+   "dat_khi": "mọi test và spec của tuần 5 đạt",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "tests/Feature/BaiDocApiTest.php: đạt 5 test",
+    "tests/Feature/BaiDocQuanTriTest.php: đạt 17 test",
+    "tests/Feature/BaiDocTraLoiTest.php: đạt 14 test",
+    "tests/Feature/SoanCauHoiTest.php: đạt 5 test",
+    "resources/js/app/screens/doc/BaiDoc.test.tsx: đạt 11 test",
+    "resources/js/app/screens/doc/DanhSachDoc.test.tsx: đạt 5 test",
+    "tests/e2e/g5-tuan5.spec.ts: đạt 2 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 7,
+   "ten": "viết (tuần 6)",
+   "dat_khi": "mọi test và spec của tuần 6 đạt",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "tests/Feature/AiCongTest.php: đạt 22 test",
+    "tests/Feature/AiKhuonTest.php: đạt 32 test",
+    "tests/Feature/BaiVietApiTest.php: đạt 6 test",
+    "tests/Feature/BaiVietNopTest.php: đạt 9 test",
+    "tests/Feature/DeVietQuanTriTest.php: đạt 11 test",
+    "tests/Feature/DeVietTest.php: đạt 13 test",
+    "resources/js/app/lib/soSanh.test.ts: đạt 4 test",
+    "resources/js/app/screens/viet/BaiViet.test.tsx: đạt 7 test",
+    "resources/js/app/screens/viet/DanhSachViet.test.tsx: đạt 3 test",
+    "tests/e2e/g5-tuan6.spec.ts: đạt 2 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 8,
+   "ten": "nói (tuần 7)",
+   "dat_khi": "mọi test và spec của tuần 7 đạt",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "tests/Feature/AiChenLenhTest.php: đạt 5 test",
+    "tests/Feature/BaiNoiApiTest.php: đạt 6 test",
+    "tests/Feature/BaiNoiNopTest.php: đạt 14 test",
+    "tests/Feature/DeNoiQuanTriTest.php: đạt 10 test",
+    "tests/Feature/NhanChuAzureTest.php: đạt 11 test",
+    "resources/js/app/components/ai/AiTrongApp.test.tsx: đạt 13 test",
+    "resources/js/app/components/ai/ChamPhatAm.test.tsx: đạt 20 test",
+    "resources/js/app/screens/noi/BaiNoi.test.tsx: đạt 10 test",
+    "resources/js/app/screens/noi/DanhSachNoi.test.tsx: đạt 2 test",
+    "tests/e2e/g5-tuan7.spec.ts: đạt 2 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 9,
+   "ten": "đề luyện, gợi ý kỹ năng yếu (tuần 8)",
+   "dat_khi": "mọi test và spec của tuần 8 đạt",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "tests/Feature/DeLuyenApiTest.php: đạt 5 test",
+    "tests/Feature/DeLuyenQuanTriTest.php: đạt 11 test",
+    "tests/Feature/HieuNangAiTest.php: đạt 2 test",
+    "tests/Feature/KyNangYeuTest.php: đạt 6 test",
+    "tests/Feature/LamDeTest.php: đạt 16 test",
+    "tests/Feature/NgheHieuTest.php: đạt 11 test",
+    "resources/js/app/screens/de/DanhSachDe.test.tsx: đạt 3 test",
+    "resources/js/app/screens/de/DeLuyen.test.tsx: đạt 6 test",
+    "resources/js/app/screens/nghe/NgheHieu.test.tsx: đạt 4 test",
+    "tests/e2e/g5-tuan8.spec.ts: đạt 2 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 10,
+   "ten": "lộ trình học (tuần 9)",
+   "dat_khi": "mọi test và spec của tuần 9 đạt",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "tests/Feature/LoTrinhApiTest.php: đạt 7 test",
+    "tests/Feature/LoTrinhNhanhTest.php: đạt 11 test",
+    "tests/Feature/LoTrinhQuanTriTest.php: đạt 13 test",
+    "tests/Feature/LoTrinhTienDoTest.php: đạt 5 test",
+    "resources/js/app/screens/loTrinh/LoTrinh.test.tsx: đạt 5 test",
+    "resources/js/app/screens/loTrinh/ModuleLoTrinh.test.tsx: đạt 3 test",
+    "tests/e2e/g5-tuan9.spec.ts: đạt 2 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 11,
+   "ten": "mỗi chức năng G5 có quyền lợi; tắt công tắc thì Free về đúng số",
+   "dat_khi": "test đạt",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "tests/Feature/QuyenLoiG5Test.php: đạt 4 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 12,
+   "ten": "dữ liệu riêng: người khác không đọc được; xoá và tải dữ liệu phủ mọi bảng G5",
+   "dat_khi": "test đạt",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "tests/Feature/DuLieuNguoiKhacTest.php: đạt 3 test",
+    "tests/Feature/BangNguoiHocTest.php: đạt 4 test",
+    "tests/Feature/XuatDuLieuTest.php: đạt 11 test",
+    "tests/Feature/XoaTaiKhoanTest.php: đạt 21 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 13,
+   "ten": "AI thật: rút từ, chấm viết, chấm nói, soạn câu hỏi; Azure nhận chữ",
+   "dat_khi": "mọi câu đúng khuôn; bài có lỗi cố ý được nêu lỗi; chấm lại lệch tối đa 10%; Azure nhận chữ khớp từ 70%",
+   "trang_thai": "chua_dat",
+   "bang_chung": [
+    "ai-thu gemini-3.1-flash-lite (08/12/2026): đúng khuôn 9/12; Bài có lỗi cố ý mà AI nêu được lỗi: 5/5; Chấm lại write-1: thiếu điểm của một trong hai lần",
+    "Azure nhận chữ không câu mẫu: đạt (khớp dung-cau 80%, dai 94%; 13.2 giây)"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 14,
+   "ten": "chi phí một lượt và mỗi người mỗi tháng",
+   "dat_khi": "có số cho mọi loại có quyền lợi, cả hai gói",
+   "trang_thai": "chua_chay",
+   "bang_chung": [
+    "cong-beta chi-phi-ai: chưa chạy từ 08/12"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 15,
+   "ten": "tải: bậc 1 và bậc 2 đạt",
+   "dat_khi": "p95 trang dưới 1.000 ms, API dưới 800 ms, lỗi dưới 1%, không 429",
+   "trang_thai": "chua_chay",
+   "bang_chung": [
+    "tai: chưa chạy từ 08/12 (lần cuối 04/12/2026)"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 16,
+   "ten": "Lighthouse điện thoại, 20 trang",
+   "dat_khi": "Performance từ 90, Accessibility từ 95 ở mọi trang có nội dung",
+   "trang_thai": "chua_chay",
+   "bang_chung": [
+    "lighthouse: chưa chạy từ 08/12 (lần cuối 04/12/2026)"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 17,
+   "ten": "bảo mật: ZAP, đầu bảo mật, audit, khoá lộ, kiểm từ ngoài",
+   "dat_khi": "ZAP đạt; audit 0 cảnh báo; kiểm từ ngoài đạt",
+   "trang_thai": "chua_dat",
+   "bang_chung": [
+    "tests/Feature/DauBaoMatTest.php: đạt 11 test",
+    "tests/e2e/bao-mat.spec.ts: đạt 4 test",
+    "ZAP: chưa chạy từ 08/12",
+    "kiểm từ ngoài: chưa chạy từ 08/12",
+    "composer audit (lỗ hổng đã biết của gói PHP): hỏng (latest-ci-php.txt (commit d9cb28f, run 48128187380))",
+    "npm audit (lỗ hổng mức cao của gói chạy trên trình duyệt): đạt (latest-ci-web.txt (commit 4f3766d, run 48124718026))"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 18,
+   "ten": "khôi phục bản sao lưu; migration G5 không đổi dữ liệu người học",
+   "dat_khi": "khôi phục đạt từ 08/12; diễn tập đạt ở mọi nhánh G5 có migration",
+   "trang_thai": "dat_mot_phan",
+   "bang_chung": [
+    "khôi phục: chưa chạy từ 08/12 (cần bạn đồng ý, việc 33)",
+    "diễn tập work/g5-tuan3: đạt",
+    "diễn tập work/g5-tuan4: đạt",
+    "diễn tập work/g5-tuan5: đạt",
+    "diễn tập work/g5-tuan6: đạt",
+    "diễn tập work/g5-tuan7: đạt",
+    "diễn tập work/g5-tuan8: đạt",
+    "diễn tập work/g5-tuan9: đạt"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 19,
+   "ten": "hiệu năng và dung lượng",
+   "dat_khi": "p95 dưới 200 ms với dữ liệu cỡ thật; máy chủ dưới 80% của 1 GB",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "tests/Feature/HieuNangG5Test.php: đạt 1 test",
+    "bước hiệu năng của CI: đạt (latest-ci-php.txt (commit d9cb28f, run 48128187380))",
+    "máy chủ: 502 MB = 49% của 1 GB (280-ci-deploy.txt, run 47532995988)"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 20,
+   "ten": "trợ năng và giao diện",
+   "dat_khi": "axe WCAG 2.2 AA đạt ở hai nền, hai cỡ; Impeccable 0 lỗi chính",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "65/65 test Playwright có axe WCAG 2.2 AA đạt",
+    "bộ dò Impeccable: 0 lỗi chính, 3635 lưu ý trên 207 trang (python3 tools/tu-kiem/chay_impeccable.py --dom <ci-results>/ket-qua/web/dom (impeccable 4.10.0; DOM của commit cc8ae6c, run 48112165436); tóm tắt ở docs/impeccable-g5.json, 2026-12-09)"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 21,
+   "ten": "5 loại database và Windows",
+   "dat_khi": "nightly 5/5 và windows đạt",
+   "trang_thai": "chua_dat",
+   "bang_chung": [
+    "nightly-php-mariadb-0: hỏng (latest-nightly-php-mariadb-0.txt (commit 3e06f57, run 48002343180)): composer audit (lỗ hổng đã biết của gói PHP)",
+    "nightly-php-mariadb-1: hỏng (latest-nightly-php-mariadb-1.txt (commit 3e06f57, run 48002343180)): composer audit (lỗ hổng đã biết của gói PHP)",
+    "nightly-php-mariadb-2: hỏng (latest-nightly-php-mariadb-2.txt (commit 3e06f57, run 48002343180)): composer audit (lỗ hổng đã biết của gói PHP)",
+    "nightly-php-mysql-3: hỏng (latest-nightly-php-mysql-3.txt (commit 3e06f57, run 48002343180)): composer audit (lỗ hổng đã biết của gói PHP)",
+    "nightly-php-mysql-4: hỏng (latest-nightly-php-mysql-4.txt (commit 3e06f57, run 48002343180)): composer audit (lỗ hổng đã biết của gói PHP)",
+    "windows: đạt (latest-windows-setup.txt (commit 3e06f57, run 47733055699))"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 22,
+   "ten": "điều khoản và quyền riêng tư bản mới",
+   "dat_khi": "test đạt",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "tests/Feature/PhapLyTest.php: đạt 11 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 23,
+   "ten": "không còn lỗi mức cao: Sổ lỗi, route",
+   "dat_khi": "route có lớp bảo vệ; lỗi server đang mở có lý do",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "tests/Feature/RouteBaoVeTest.php: đạt 4 test",
+    "tests/Feature/SoLoiTest.php: đạt 18 test",
+    "Sổ lỗi web thật: 0 lỗi server đang mở (diễn tập 08/12 trên bản sao database thật (run 48114255955): app:so-loi --thu, 2026-12-08)"
+   ],
+   "ghi_chu": ""
+  }
+ ]
+}
