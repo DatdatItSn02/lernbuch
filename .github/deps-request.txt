@@ -1,2 +1,0 @@
-# Vá lỗ hổng của ba gói passkey (composer audit 04-05/12: cần cbor-php 3.4.3, pki-framework 1.6.4, webauthn-lib 5.3.18)
-update spomky-labs/cbor-php spomky-labs/pki-framework web-auth/webauthn-lib --with-dependencies
