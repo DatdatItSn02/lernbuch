@@ -1,116 +1,20 @@
 workflow: dien-tap  job: dien-tap  status: success
-commit: 71c6e9ebbe71021c493077b775465b743fa501b3  ref: work/g5-tuan9  run: 47529108677
+commit: d9d2844d5734764cbaa4f9d1e222ef7c9f25ed4f  ref: work/cong-g5  run: 48114255955
 
 ✔ Bản thử nối lernbuch_staging, web thật nối database khác
-✔ Migration xong trong 3 giây
-✔ /up: 200 (172 ms)
-✔ /: 200 (188 ms)
-✔ /app: 200 (141 ms)
-✔ /api/v1/chu-de: 200 (177 ms)
-✔ /api/v1/ngu-phap: 200 (27 ms)
-✔ /api/v1/bai-tap: 200 (93 ms)
-✔ Diễn tập đạt: 20261205141156-71c6e9e-thu
+✔ Migration xong trong 1 giây
+✔ app:so-loi --thu (3 giây)
+✔ app:chi-phi-ai --json (2 giây)
+✔ /up: 200 (323 ms)
+✔ /: 200 (214 ms)
+✔ /app: 302 (17 ms)
+✔ /api/v1/chu-de: 401 (17 ms)
+✔ /api/v1/ngu-phap: 401 (9 ms)
+✔ /api/v1/bai-tap: 401 (13 ms)
+✔ Diễn tập đạt: 20261208170710-d9d2844-thu
 
 ----- cuối log -----
-Installing dependencies from lock file
-Verifying lock file contents can be installed on current platform.
-Package operations: 135 installs, 0 updates, 0 removals
-  - Downloading voku/portable-ascii (2.1.1)
-  - Downloading symfony/polyfill-php80 (v1.43.0)
-  - Downloading symfony/polyfill-mbstring (v1.43.3)
-  - Downloading symfony/polyfill-ctype (v1.37.0)
-  - Downloading phpoption/phpoption (1.10.0)
-  - Downloading graham-campbell/result-type (v1.2.0)
-  - Downloading vlucas/phpdotenv (v5.8.1)
-  - Downloading symfony/css-selector (v8.1.10)
-  - Downloading tijsverkoyen/css-to-inline-styles (v2.4.0)
-  - Downloading symfony/var-dumper (v8.2.0)
-  - Downloading symfony/polyfill-uuid (v1.43.0)
-  - Downloading symfony/uid (v8.1.9)
-  - Downloading symfony/deprecation-contracts (v3.8.1)
-  - Downloading symfony/routing (v8.1.12)
-  - Downloading symfony/process (v8.2.0)
-  - Downloading symfony/polyfill-php86 (v1.43.0)
-  - Downloading symfony/polyfill-php85 (v1.44.0)
-  - Downloading symfony/polyfill-php84 (v1.43.0)
-  - Downloading symfony/polyfill-intl-normalizer (v1.43.0)
-  - Downloading symfony/polyfill-intl-idn (v1.43.0)
-  - Downloading symfony/mime (v8.1.12)
-  - Downloading psr/container (2.0.2)
-  - Downloading symfony/service-contracts (v3.8.1)
-  - Downloading psr/event-dispatcher (1.0.0)
-  - Downloading symfony/event-dispatcher-contracts (v3.8.1)
-  - Downloading symfony/event-dispatcher (v8.2.0)
-  - Downloading psr/log (3.0.2)
-  - Downloading doctrine/lexer (3.0.3)
-  - Downloading egulias/email-validator (4.0.5)
-  - Downloading symfony/mailer (v8.1.12)
-  - Downloading symfony/polyfill-deepclone (v1.43.2)
-  - Downloading symfony/http-foundation (v8.2.0)
-  - Downloading symfony/error-handler (v8.2.0)
-  - Downloading symfony/http-kernel (v8.1.13)
-  - Downloading symfony/finder (v8.2.0)
-  - Downloading symfony/polyfill-intl-grapheme (v1.43.3)
-  - Downloading symfony/string (v8.2.0)
-  - Downloading symfony/console (v8.2.0)
-  - Downloading ramsey/collection (2.1.1)
-  - Downloading brick/math (1.0.0)
-  - Downloading ramsey/uuid (4.10.0)
-  - Downloading psr/simple-cache (3.0.0)
-  - Downloading psr/http-message (2.0)
-  - Downloading nunomaduro/termwind (v2.4.1)
-  - Downloading symfony/translation-contracts (v3.8.1)
-  - Downloading symfony/translation (v8.1.12)
-  - Downloading symfony/polyfill-time (v1.42.0)
-  - Downloading psr/clock (1.0.0)
-  - Downloading symfony/clock (v8.1.9)
-  - Downloading carbonphp/carbon-doctrine-types (3.2.1)
-  - Downloading nesbot/carbon (3.15.1)
-  - Downloading monolog/monolog (3.13.0)
-  - Downloading psr/http-factory (1.1.0)
-  - Downloading league/uri-interfaces (7.10.1)
-  - Downloading league/uri (7.10.1)
-  - Downloading league/mime-type-detection (1.17.0)
-  - Downloading league/flysystem-local (3.35.3)
-  - Downloading league/flysystem (3.36.0)
-  - Downloading nette/utils (v4.1.6)
-  - Downloading nette/schema (v1.4.0)
-  - Downloading dflydev/dot-access-data (v3.0.3)
-  - Downloading league/config (v1.2.0)
-  - Downloading league/commonmark (2.10.8)
-  - Downloading laravel/serializable-closure (v2.2.0)
-  - Downloading laravel/prompts (v0.3.28)
-  - Downloading guzzlehttp/uri-template (v2.0.1)
-  - Downloading symfony/polyfill-php82 (v1.43.0)
-  - Downloading guzzlehttp/psr7 (3.6.0)
-  - Downloading guzzlehttp/promises (3.2.0)
-  - Downloading psr/http-client (1.0.3)
-  - Downloading guzzlehttp/guzzle (8.6.0)
-  - Downloading fruitcake/php-cors (v1.4.0)
-  - Downloading dragonmantank/cron-expression (v3.6.1)
-  - Downloading doctrine/inflector (2.1.1)
-  - Downloading laravel/framework (v13.44.1)
-  - Downloading anourvalar/eloquent-serialize (1.3.12)
-  - Downloading blade-ui-kit/blade-icons (1.11.0)
-  - Downloading blade-ui-kit/blade-heroicons (2.7.0)
-  - Downloading chillerlan/php-settings-container (3.3.0)
-  - Downloading composer/pcre (3.4.0)
-  - Downloading composer/class-map-generator (1.9.0)
-  - Downloading danharrin/date-format-converter (v0.3.1)
-  - Downloading danharrin/livewire-rate-limiting (v2.3.0)
-  - Downloading dasprid/enum (1.0.7)
-  - Downloading paragonie/constant_time_encoding (v3.1.5)
-  - Downloading pragmarx/google2fa (v9.1.0)
-  - Downloading pragmarx/google2fa-qrcode (v4.0.0)
-  - Downloading symfony/html-sanitizer (v8.2.0)
-  - Downloading spatie/laravel-package-tools (1.93.3)
-  - Downloading spatie/invade (2.2.0)
-  - Downloading ryangjchandler/blade-capture-directive (v1.1.1)
-  - Downloading nette/php-generator (v4.2.4)
-  - Downloading livewire/livewire (v4.4.11)
-  - Downloading league/uri-components (7.10.1)
-  - Downloading kirschbaum-development/eloquent-power-joins (4.3.6)
-  - Downloading filament/support (v5.12.4)
+.4)
   - Downloading openspout/openspout (v4.33.0)
   - Downloading league/csv (9.30.1)
   - Downloading filament/actions (v5.12.4)
@@ -407,67 +311,265 @@ public/build/assets/be-vietnam-pro-latin-600-normal-BZDkUTrt.woff2        22.03 
 public/build/assets/be-vietnam-pro-latin-700-normal-DlW1Zbsh.woff2        22.15 kB
 public/build/assets/be-vietnam-pro-latin-800-normal-BpHZASpI.woff2        22.32 kB
 public/build/assets/patrick-hand-latin-400-normal-B7HHA2Vw.woff2          23.94 kB
-public/build/assets/app-Nx4yDkQA.css                                      56.48 kB │ gzip:  11.11 kB
+public/build/assets/app-Bs3U7JPI.css                                      56.53 kB │ gzip:  11.14 kB
 public/build/assets/theme-DdrmxCdk.css                                   718.56 kB │ gzip:  73.30 kB
 public/build/assets/app-BvRk9kiK.js                                        0.00 kB │ gzip:   0.02 kB
-public/build/assets/TroGiup-PWPiUWdd.js                                    1.19 kB │ gzip:   0.59 kB
-public/build/assets/chung-CV2wWi5u.js                                      1.22 kB │ gzip:   0.69 kB
-public/build/assets/TabHoiAi-CBThk80Q.js                                   1.38 kB │ gzip:   0.65 kB
-public/build/assets/NgheHieu-D47vakyL.js                                   1.98 kB │ gzip:   0.98 kB
-public/build/assets/YeuCau-BpSShLm0.js                                     2.85 kB │ gzip:   1.33 kB
-public/build/assets/LienHe-D0VjMK_N.js                                     3.55 kB │ gzip:   1.49 kB
-public/build/assets/XemBaiHocAi-C0Od7zuJ.js                                4.27 kB │ gzip:   1.63 kB
-public/build/assets/CuocTroChuyen-DmaHg0Zn.js                              4.33 kB │ gzip:   1.64 kB
-public/build/assets/TuVungBaiNghe-Br7OeAkc.js                              6.00 kB │ gzip:   2.14 kB
-public/build/assets/HoiAi-D_IkdfRf.js                                      9.78 kB │ gzip:   3.24 kB
-public/build/assets/BaiViet-B9IuN_SW.js                                   12.10 kB │ gzip:   3.77 kB
-public/build/assets/BaiNoi-BbpyucCo.js                                    13.13 kB │ gzip:   4.05 kB
-public/build/assets/en-CrKubmU2.js                                        49.86 kB │ gzip:  18.15 kB
-public/build/assets/taiKhoan-DmHrDXla.js                                  75.13 kB │ gzip:  27.32 kB
-public/build/assets/main-B85MyV2v.js                                     647.28 kB │ gzip: 182.50 kB
+public/build/assets/TroGiup-g_KgGURM.js                                    1.19 kB │ gzip:   0.59 kB
+public/build/assets/chung-vbEG1TBB.js                                      1.22 kB │ gzip:   0.69 kB
+public/build/assets/TabHoiAi-BJ0GadK5.js                                   1.38 kB │ gzip:   0.65 kB
+public/build/assets/NgheHieu-BRWzFfxu.js                                   1.98 kB │ gzip:   0.98 kB
+public/build/assets/YeuCau-D3egKF3i.js                                     2.85 kB │ gzip:   1.33 kB
+public/build/assets/LienHe-Cz4TXcE1.js                                     3.55 kB │ gzip:   1.49 kB
+public/build/assets/XemBaiHocAi-C5BRzSFj.js                                4.27 kB │ gzip:   1.63 kB
+public/build/assets/CuocTroChuyen-nmNJRzbZ.js                              4.33 kB │ gzip:   1.64 kB
+public/build/assets/TuVungBaiNghe-D2YK9HSe.js                              6.00 kB │ gzip:   2.14 kB
+public/build/assets/HoiAi-hgTKaQPk.js                                      9.78 kB │ gzip:   3.24 kB
+public/build/assets/BaiViet-CEDqEDst.js                                   12.10 kB │ gzip:   3.77 kB
+public/build/assets/BaiNoi-D4O-_0uc.js                                    13.13 kB │ gzip:   4.06 kB
+public/build/assets/en-8wlxBiFm.js                                        49.85 kB │ gzip:  18.15 kB
+public/build/assets/taiKhoan-heTntwGR.js                                  75.11 kB │ gzip:  27.31 kB
+public/build/assets/main-COVbCMnT.js                                     647.02 kB │ gzip: 182.43 kB
 
 [33m[plugin builtin:vite-reporter] 
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 1.09s[39m
--rw-r--r-- 1 runner runner 17M Dec  5 14:11 /tmp/20261205141156-71c6e9e-thu.tgz
-== Diễn tập 20261205141156-71c6e9e-thu (nhánh work/g5-tuan9); web thật đang chạy 20261205131911-2fccdba
-== 1. Giải nén 20261205141156-71c6e9e-thu vào bản diễn tập
+[32m✓ built in 1.14s[39m
+-rw-r--r-- 1 runner runner 17M Dec  8 17:07 /tmp/20261208170710-d9d2844-thu.tgz
+== Diễn tập 20261208170710-d9d2844-thu (nhánh work/cong-g5); web thật đang chạy 20261205150411-390bd64
+== 1. Giải nén 20261208170710-d9d2844-thu vào bản diễn tập
 == 2. Chốt: bản thử phải nối lernbuch_staging, khác database của web thật
 ✔ Bản thử nối lernbuch_staging, web thật nối database khác
 == 3. Sao lưu database thật (bản đang chạy chỉ đọc, không ghi gì vào nó)
-Đã sao lưu ra goc.sql.gz (4.3 MB)
+Đã sao lưu ra goc.sql.gz (4.4 MB)
 == 4. Nạp bản sao vào lernbuch_staging
 
    INFO  Dropped all tables successfully.  
 
-Đã nạp goc.sql.gz (4.3 MB nén) trong 5.3 giây
+Đã nạp goc.sql.gz (4.4 MB nén) trong 3.8 giây
 == 5. Migration
 
-  Migration name .............................................. Batch / Status  
-  2027_03_16_000001_lo_trinh ......................................... Pending  
+   INFO  No pending migrations.  
 
 
-   INFO  Running migrations.  
+   INFO  Nothing to migrate.  
 
-  2027_03_16_000001_lo_trinh ................................... 108.32ms DONE
-
-✔ Migration xong trong 3 giây
+✔ Migration xong trong 1 giây
 == 6. Lệnh
+Sẽ xoá 0 lỗi cũ, sẽ báo 0 lỗi mới cho 2 người (chạy thử, chưa đổi gì).
+Lỗi đang mở: 0 dòng, 0 lần.
+✔ app:so-loi --thu (3 giây)
+{
+    "luc": "2026-12-08T17:08:13+00:00",
+    "thang": [
+        {
+            "thang": "12/2026",
+            "dong": [
+                {
+                    "kind": "mt",
+                    "luot": 158,
+                    "nguoi": 0,
+                    "chi_phi_micro": 179218,
+                    "moi_nguoi_micro": null
+                },
+                {
+                    "kind": "transcribe",
+                    "luot": 7,
+                    "nguoi": 0,
+                    "chi_phi_micro": 127825,
+                    "moi_nguoi_micro": null
+                }
+            ],
+            "tong": {
+                "luot": 165,
+                "nguoi": 0,
+                "chi_phi_micro": 307043,
+                "moi_nguoi_micro": null
+            }
+        },
+        {
+            "thang": "11/2026",
+            "dong": [],
+            "tong": {
+                "luot": 0,
+                "nguoi": 0,
+                "chi_phi_micro": 0,
+                "moi_nguoi_micro": null
+            }
+        },
+        {
+            "thang": "10/2026",
+            "dong": [],
+            "tong": {
+                "luot": 0,
+                "nguoi": 0,
+                "chi_phi_micro": 0,
+                "moi_nguoi_micro": null
+            }
+        }
+    ],
+    "azure_supadata": [
+        {
+            "thang": "12/2026",
+            "azure_giay": 0,
+            "supadata_luot": 4
+        },
+        {
+            "thang": "11/2026",
+            "azure_giay": 0,
+            "supadata_luot": 0
+        },
+        {
+            "thang": "10/2026",
+            "azure_giay": 0,
+            "supadata_luot": 0
+        }
+    ],
+    "phan_vi": {
+        "so_nguoi": 0,
+        "ghi": "Ít hơn 5 người dùng AI tháng này, không in phân vị."
+    },
+    "don_gia": {
+        "micro": {
+            "ai_daily": null,
+            "writing_daily": null,
+            "speaking_daily": null,
+            "transcribe_daily": 18261
+        },
+        "nguon": {
+            "ai_daily": "chưa có số",
+            "writing_daily": "chưa có số",
+            "speaking_daily": "chưa có số",
+            "transcribe_daily": "nhật ký AI"
+        }
+    },
+    "theo_han_muc": {
+        "free": {
+            "tran": {
+                "micro": 547830,
+                "azure_giay": 2100,
+                "luot": {
+                    "ai_daily": 90,
+                    "writing_daily": 30,
+                    "speaking_daily": 30,
+                    "transcribe_daily": 30,
+                    "pron_daily": 60
+                },
+                "thieu": [
+                    "ai_daily",
+                    "writing_daily",
+                    "speaking_daily"
+                ],
+                "khong_gioi_han": []
+            },
+            "deu": {
+                "micro": 365220,
+                "azure_giay": 1300,
+                "luot": {
+                    "ai_daily": 20,
+                    "writing_daily": 20,
+                    "speaking_daily": 20,
+                    "transcribe_daily": 20,
+                    "pron_daily": 20
+                },
+                "thieu": [
+                    "ai_daily",
+                    "writing_daily",
+                    "speaking_daily"
+                ],
+                "khong_gioi_han": []
+            },
+            "nhe": {
+                "micro": 146088,
+                "azure_giay": 520,
+                "luot": {
+                    "ai_daily": 8,
+                    "writing_daily": 8,
+                    "speaking_daily": 8,
+                    "transcribe_daily": 8,
+                    "pron_daily": 8
+                },
+                "thieu": [
+                    "ai_daily",
+                    "writing_daily",
+                    "speaking_daily"
+                ],
+                "khong_gioi_han": []
+            }
+        },
+        "premium_1m": {
+            "tran": {
+                "micro": 2739150,
+                "azure_giay": 21000,
+                "luot": {
+                    "ai_daily": 1500,
+                    "writing_daily": 300,
+                    "speaking_daily": 300,
+                    "transcribe_daily": 150,
+                    "pron_daily": 600
+                },
+                "thieu": [
+                    "ai_daily",
+                    "writing_daily",
+                    "speaking_daily"
+                ],
+                "khong_gioi_han": []
+            },
+            "deu": {
+                "micro": 730440,
+                "azure_giay": 4200,
+                "luot": {
+                    "ai_daily": 300,
+                    "writing_daily": 60,
+                    "speaking_daily": 60,
+                    "transcribe_daily": 40,
+                    "pron_daily": 120
+                },
+                "thieu": [
+                    "ai_daily",
+                    "writing_daily",
+                    "speaking_daily"
+                ],
+                "khong_gioi_han": []
+            },
+            "nhe": {
+                "micro": 146088,
+                "azure_giay": 560,
+                "luot": {
+                    "ai_daily": 40,
+                    "writing_daily": 8,
+                    "speaking_daily": 8,
+                    "transcribe_daily": 8,
+                    "pron_daily": 16
+                },
+                "thieu": [
+                    "ai_daily",
+                    "writing_daily",
+                    "speaking_daily"
+                ],
+                "khong_gioi_han": []
+            }
+        }
+    },
+    "gia_dinh": [
+        "Chưa có người học thật thì bảng theo hạn mức tính từ chi phí đo trên mẫu (app:ai-thu) và hạn mức của gói.",
+        "Lượt AI mỗi ngày (ai_daily) lấy chi phí trung bình bằng nhau của translate, lookup, grammar, chat, word, ask.",
+        "Mỗi lượt chép lời thoại là 10 phút video (trần hiện tại).",
+        "Mức Trần: 30 ngày dùng hết hạn mức; Đều: 20 ngày, mỗi ngày 30% hạn mức; Nhẹ: 8 ngày, mỗi ngày 10% (ít nhất 1 lượt).",
+        "Giây Azure: bài nói 60 giây một lượt (nhận chữ và chấm phát âm), chấm phát âm 5 giây một lượt."
+    ]
+}
+✔ app:chi-phi-ai --json (2 giây)
 == 7. Đếm bảng sau, gọi thử trang
-Bảng đổi số dòng (trước → sau):
-  migrations: 34 → 35
-  path_items: chưa có → 0
-  path_modules: chưa có → 0
-✔ /up: 200 (172 ms)
-✔ /: 200 (188 ms)
-✔ /app: 200 (141 ms)
-✔ /api/v1/chu-de: 200 (177 ms)
-✔ /api/v1/ngu-phap: 200 (27 ms)
-✔ /api/v1/bai-tap: 200 (93 ms)
+Không bảng nào đổi số dòng (113 bảng)
+✔ /up: 200 (323 ms)
+✔ /: 200 (214 ms)
+✔ /app: 302 (17 ms)
+✔ /api/v1/chu-de: 401 (17 ms)
+✔ /api/v1/ngu-phap: 401 (9 ms)
+✔ /api/v1/bai-tap: 401 (13 ms)
 == 8. Dung lượng database thử
 Database: 50.6M (113 bảng)
-✔ Diễn tập đạt: 20261205141156-71c6e9e-thu
+✔ Diễn tập đạt: 20261208170710-d9d2844-thu
 Sau diễn tập: /up của web thật trả 200
