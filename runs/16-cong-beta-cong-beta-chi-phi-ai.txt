@@ -1,0 +1,185 @@
+workflow: cong-beta  job: cong-beta-chi-phi-ai  status: success
+commit: d9bbb2bda465cdf78ff73e9c4a7cc59887304218  ref: main  run: 48141323622
+
+✔ app:chi-phi-ai chạy được trên web thật
+
+----- cuối log -----
+· đơn giá từ ai-thu/ket-qua.json
+· đơn giá từ ai-thu-g5/ket-qua.json
+✔ app:chi-phi-ai chạy được trên web thật
+{
+    "luc": "2026-12-08T19:23:15+00:00",
+    "thang": [
+        {
+            "thang": "12/2026",
+            "dong": [
+                {
+                    "kind": "mt",
+                    "luot": 158,
+                    "nguoi": 0,
+                    "chi_phi_micro": 179218,
+                    "moi_nguoi_micro": null
+                },
+                {
+                    "kind": "transcribe",
+                    "luot": 7,
+                    "nguoi": 0,
+                    "chi_phi_micro": 127825,
+                    "moi_nguoi_micro": null
+                }
+            ],
+            "tong": {
+                "luot": 165,
+                "nguoi": 0,
+                "chi_phi_micro": 307043,
+                "moi_nguoi_micro": null
+            }
+        },
+        {
+            "thang": "11/2026",
+            "dong": [],
+            "tong": {
+                "luot": 0,
+                "nguoi": 0,
+                "chi_phi_micro": 0,
+                "moi_nguoi_micro": null
+            }
+        },
+        {
+            "thang": "10/2026",
+            "dong": [],
+            "tong": {
+                "luot": 0,
+                "nguoi": 0,
+                "chi_phi_micro": 0,
+                "moi_nguoi_micro": null
+            }
+        }
+    ],
+    "azure_supadata": [
+        {
+            "thang": "12/2026",
+            "azure_giay": 0,
+            "supadata_luot": 4
+        },
+        {
+            "thang": "11/2026",
+            "azure_giay": 0,
+            "supadata_luot": 0
+        },
+        {
+            "thang": "10/2026",
+            "azure_giay": 0,
+            "supadata_luot": 0
+        }
+    ],
+    "phan_vi": {
+        "so_nguoi": 0,
+        "ghi": "Ít hơn 5 người dùng AI tháng này, không in phân vị."
+    },
+    "don_gia": {
+        "micro": {
+            "ai_daily": 274,
+            "writing_daily": 1143,
+            "speaking_daily": 1067,
+            "transcribe_daily": 18261
+        },
+        "nguon": {
+            "ai_daily": "mẫu ai-thu",
+            "writing_daily": "mẫu ai-thu",
+            "speaking_daily": "mẫu ai-thu",
+            "transcribe_daily": "nhật ký AI"
+        }
+    },
+    "theo_han_muc": {
+        "free": {
+            "tran": {
+                "micro": 638790,
+                "azure_giay": 2100,
+                "luot": {
+                    "ai_daily": 90,
+                    "writing_daily": 30,
+                    "speaking_daily": 30,
+                    "transcribe_daily": 30,
+                    "pron_daily": 60
+                },
+                "thieu": [],
+                "khong_gioi_han": []
+            },
+            "deu": {
+                "micro": 414900,
+                "azure_giay": 1300,
+                "luot": {
+                    "ai_daily": 20,
+                    "writing_daily": 20,
+                    "speaking_daily": 20,
+                    "transcribe_daily": 20,
+                    "pron_daily": 20
+                },
+                "thieu": [],
+                "khong_gioi_han": []
+            },
+            "nhe": {
+                "micro": 165960,
+                "azure_giay": 520,
+                "luot": {
+                    "ai_daily": 8,
+                    "writing_daily": 8,
+                    "speaking_daily": 8,
+                    "transcribe_daily": 8,
+                    "pron_daily": 8
+                },
+                "thieu": [],
+                "khong_gioi_han": []
+            }
+        },
+        "premium_1m": {
+            "tran": {
+                "micro": 3813150,
+                "azure_giay": 21000,
+                "luot": {
+                    "ai_daily": 1500,
+                    "writing_daily": 300,
+                    "speaking_daily": 300,
+                    "transcribe_daily": 150,
+                    "pron_daily": 600
+                },
+                "thieu": [],
+                "khong_gioi_han": []
+            },
+            "deu": {
+                "micro": 945240,
+                "azure_giay": 4200,
+                "luot": {
+                    "ai_daily": 300,
+                    "writing_daily": 60,
+                    "speaking_daily": 60,
+                    "transcribe_daily": 40,
+                    "pron_daily": 120
+                },
+                "thieu": [],
+                "khong_gioi_han": []
+            },
+            "nhe": {
+                "micro": 174728,
+                "azure_giay": 560,
+                "luot": {
+                    "ai_daily": 40,
+                    "writing_daily": 8,
+                    "speaking_daily": 8,
+                    "transcribe_daily": 8,
+                    "pron_daily": 16
+                },
+                "thieu": [],
+                "khong_gioi_han": []
+            }
+        }
+    },
+    "gia_dinh": [
+        "Chưa có người học thật thì bảng theo hạn mức tính từ chi phí đo trên mẫu (app:ai-thu) và hạn mức của gói.",
+        "Lượt AI mỗi ngày (ai_daily) lấy chi phí trung bình bằng nhau của translate, lookup, grammar, chat, word, ask.",
+        "Mỗi lượt chép lời thoại là 10 phút video (trần hiện tại).",
+        "Mức Trần: 30 ngày dùng hết hạn mức; Đều: 20 ngày, mỗi ngày 30% hạn mức; Nhẹ: 8 ngày, mỗi ngày 10% (ít nhất 1 lượt).",
+        "Giây Azure: bài nói 60 giây một lượt (nhận chữ và chấm phát âm), chấm phát âm 5 giây một lượt."
+    ]
+}
