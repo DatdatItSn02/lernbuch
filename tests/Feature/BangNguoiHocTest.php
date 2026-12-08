@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\User;
 use App\Support\TaiKhoan\XoaTaiKhoan;
 use App\Support\TaiKhoan\XuatDuLieu;
 use Illuminate\Support\Facades\DB;
@@ -71,7 +72,7 @@ it('danh sách ngoại lệ không cũ: bảng nào ghi ở đây cũng còn và
 
 it('file tải dữ liệu có đủ phần G5: bộ thẻ, thẻ tự viết, đường dẫn nghe, tiến độ nghe, đọc, bài viết, lượt nói, lượt làm đề, nhánh lộ trình', function () {
     $this->seed();
-    $u = App\Models\User::factory()->create();
+    $u = User::factory()->create();
     DB::table('user_courses')->insert(['user_id' => $u->id, 'course_id' => (int) DB::table('courses')->value('id'), 'track' => 'work', 'enrolled_at' => time()]);
     $this->actingAs($u);
 
