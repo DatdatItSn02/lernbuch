@@ -1413,9 +1413,9 @@ dat	pest	-	tests/Feature/PhatAmThuLenhTest.php	thiếu khoá hoặc thiếu vùn
 dat	pest	-	tests/Feature/PhatAmThuLenhTest.php	thiếu khoá hoặc thiếu vùng: báo Chưa có AZURE_SPEECH_KEY, mã 2, không gọi mạng, không ghi file with data set "dataset "không có vùng và địa chỉ""
 dat	pest	-	tests/Feature/PhatAmThuLenhTest.php	production: từ chối, mã 2, không gọi mạng
 dat	pest	-	tests/Feature/PhatAmThuLenhTest.php	không có danh-sach.json: mã 2, không gọi mạng
-hong	pest	-	tests/Feature/PhatAmThuLenhTest.php	cổng G5: --nhan-chu gửi thêm hai lượt nhận chữ (format=simple, không đầu chấm phát âm); khớp từ 70% trở lên thì có with data set "dataset "đủ từ, khác hoa thường và dấu câu""
-hong	pest	-	tests/Feature/PhatAmThuLenhTest.php	cổng G5: --nhan-chu gửi thêm hai lượt nhận chữ (format=simple, không đầu chấm phát âm); khớp từ 70% trở lên thì có with data set "dataset "thiếu ba trên năm từ""
-hong	pest	-	tests/Feature/PhatAmThuLenhTest.php	cổng G5: lượt nhận chữ lỗi thì mã 1; không có --nhan-chu thì chỉ 8 lượt như cũ; hàm khớp
+dat	pest	-	tests/Feature/PhatAmThuLenhTest.php	cổng G5: --nhan-chu gửi thêm hai lượt nhận chữ (format=simple, không đầu chấm phát âm); khớp từ 70% trở lên thì có with data set "dataset "đủ từ, khác hoa thường và dấu câu""
+dat	pest	-	tests/Feature/PhatAmThuLenhTest.php	cổng G5: --nhan-chu gửi thêm hai lượt nhận chữ (format=simple, không đầu chấm phát âm); khớp từ 70% trở lên thì có with data set "dataset "thiếu ba trên năm từ""
+dat	pest	-	tests/Feature/PhatAmThuLenhTest.php	cổng G5: lượt nhận chữ lỗi thì mã 1; không có --nhan-chu thì chỉ 8 lượt như cũ; hàm khớp
 dat	pest	-	tests/Feature/PhatAmWavTest.php	file đúng: độ dài, số byte, có tiếng
 dat	pest	-	tests/Feature/PhatAmWavTest.php	có khối LIST nằm trước khối data vẫn đọc đúng
 dat	pest	-	tests/Feature/PhatAmWavTest.php	sai định dạng: 8 kHz, hai kênh, 8 bit, không phải PCM, thiếu data, không phải base64, MP3 đổi đuôi, rỗng with data set "dataset "8 kHz""
