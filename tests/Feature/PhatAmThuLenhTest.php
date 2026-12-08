@@ -50,7 +50,7 @@ function giaAzure(?Closure $doi = null, bool $am = true, bool $saiDanhDau = true
     $n = 0;
     Http::fake(['azure.test/*' => function () use (&$n, $doi, $am, $saiDanhDau, $boDanhDau) {
         $n++;
-        $mac = match (MAU_PHAT_AM_THU[$n - 1]) {
+        $mac = match (MAU_PHAT_AM_THU[$n - 1] ?? 'thua') {
             'sai-tu' => traLoiAzure([['ich', 'None'], ['zwei', $saiDanhDau ? 'Mispronunciation' : 'None']], $am),
             'bo-tu' => traLoiAzure([['ich', 'None'], ['zwei', $boDanhDau ? 'Omission' : 'None']], $am),
             'im-lang' => traLoiAzure([], false, 'InitialSilenceTimeout'),

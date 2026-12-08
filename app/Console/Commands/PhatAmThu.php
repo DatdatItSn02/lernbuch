@@ -94,7 +94,7 @@ class PhatAmThu extends Command
                 $tl = $wav === '' ? null : $azure->nhanChu($wav);
                 $nhanChu[] = $dong = [
                     'id' => (string) $mau['id'], 'cau_mau' => (string) ($mau['cau_mau'] ?? ''), 'giay' => round(max(0, strlen($wav) - 44) / 32000, 1),
-                    'trang_thai' => $tl?->trangThai, 'ly_do' => $tl?->lyDo ?? ($wav === '' ? 'không có file' : null), 'chu' => $tl->chu ?? '',
+                    'trang_thai' => $tl?->trangThai, 'ly_do' => $tl->lyDo ?? ($wav === '' ? 'không có file' : null), 'chu' => $tl->chu ?? '',
                     'khop' => self::khop((string) ($mau['cau_mau'] ?? ''), $tl->chu ?? ''),
                 ];
                 $this->line(sprintf('%s nhận chữ %s · %s · khớp %d%%', $dong['trang_thai'] === 'ok' ? '·' : '!', $dong['id'], $dong['trang_thai'] ?? '—', (int) round($dong['khop'] * 100)));
