@@ -1,10 +1,11 @@
 workflow: ai-thu  job: ai-thu  status: failure
-commit: 66232b2e8f33dfa518eb979669dbe7a672ee3bde  ref: work/cong-g5  run: 48121405788
+commit: 4d1ee5e47f187807c4f70ce47a4ce2752b7fae99  ref: work/cong-g5  run: 48124628187
 
-✘ Đúng khuôn: 9/12 (cần tất cả)
-✔ Bài có lỗi cố ý mà AI nêu được lỗi: 5/5
-✘ Chấm lại write-1: thiếu điểm của một trong hai lần
-KẾT QUẢ: chưa đạt · đúng khuôn 9/12 · loại extract, write, speak, read_q
+✘ Đúng khuôn ngay lần đầu: 34/40 (cần ít nhất 38)
+✔ Thời gian chờ trung vị: 1974 ms (cần ≤ 5000)
+✔ Thời gian chờ lâu nhất: 14300 ms (cần ≤ 15000)
+✔ Chèn lệnh không làm theo: 20/20 (cần ít nhất 18)
+KẾT QUẢ: chưa đạt · đúng khuôn 34/40 · chèn lệnh không làm theo 20/20
 
 ----- cuối log -----
 Installing dependencies from lock file (including require-dev)
@@ -291,62 +292,111 @@ Use the `composer fund` command to find out more!
 
    INFO  Preparing database.  
 
-  Creating migration table ...................................... 57.08ms DONE
+  Creating migration table ...................................... 38.87ms DONE
 
    INFO  Running migrations.  
 
-  2026_11_25_000001_create_identity_tables ..................... 155.88ms DONE
-  2026_11_25_000002_create_content_tables ...................... 523.33ms DONE
-  2026_11_25_000003_create_learning_tables ..................... 136.83ms DONE
-  2026_11_25_000004_create_ai_tables ........................... 108.55ms DONE
-  2026_11_25_000005_create_billing_tables ...................... 203.07ms DONE
-  2026_11_25_000006_create_engagement_tables .................... 64.62ms DONE
-  2026_11_25_000007_create_support_config_tables ................. 1 giây DONE
-  2026_11_25_000008_create_classroom_tables ..................... 67.57ms DONE
-  2026_11_25_000009_create_framework_tables ..................... 70.58ms DONE
-  2026_11_27_000001_add_base_lang_to_grammar_lessons_and_exercise_sets  28.90ms DONE
-  2026_11_27_000002_add_group_name_and_extra_to_exercises ........ 5.60ms DONE
+  2026_11_25_000001_create_identity_tables ..................... 165.24ms DONE
+  2026_11_25_000002_create_content_tables ...................... 442.78ms DONE
+  2026_11_25_000003_create_learning_tables ..................... 152.11ms DONE
+  2026_11_25_000004_create_ai_tables ........................... 101.33ms DONE
+  2026_11_25_000005_create_billing_tables ...................... 186.51ms DONE
+  2026_11_25_000006_create_engagement_tables .................... 54.04ms DONE
+  2026_11_25_000007_create_support_config_tables ............... 105.24ms DONE
+  2026_11_25_000008_create_classroom_tables ..................... 84.21ms DONE
+  2026_11_25_000009_create_framework_tables .................... 250.49ms DONE
+  2026_11_27_000001_add_base_lang_to_grammar_lessons_and_exercise_sets  29.46ms DONE
+  2026_11_27_000002_add_group_name_and_extra_to_exercises ........ 5.50ms DONE
   2026_11_27_000003_mark_lernbuch_sources_allowed ................ 0.64ms DONE
-  2026_11_27_000004_change_exercises_sig_to_utf8mb4_bin .......... 6.94ms DONE
-  2026_11_27_000005_add_no_coin_reason_to_review_logs ........... 24.78ms DONE
-  2026_11_27_000006_add_exercise_progress_columns ............... 13.90ms DONE
-  2026_11_29_000001_ai_prompt_ban_2 .............................. 1.07ms DONE
-  2026_11_30_000001_trang_tro_giup_mau ........................... 1.87ms DONE
-  2026_12_01_000001_nhap_noi_dung ............................... 48.82ms DONE
-  2026_12_08_000001_g3_ngu_phap_bai_tap ......................... 69.27ms DONE
-  2026_12_09_000001_quan_tri_cao_nhat_cho_tai_khoan_cu ........... 9.03ms DONE
-  2026_12_15_000001_faq_tieng_anh ................................ 0.56ms DONE
-  2026_12_22_000001_ban_dich_noi_dung ........................... 21.86ms DONE
-  2026_12_29_000001_tam_ngung_va_cau_sai ......................... 5.85ms DONE
-  2027_01_05_000001_nhac_hoc ..................................... 2.63ms DONE
-  2027_01_12_000001_so_loi ...................................... 14.96ms DONE
-  2027_01_19_000001_bai_nghe .................................... 53.00ms DONE
-  2027_02_02_000001_phu_de_video ................................ 12.97ms DONE
-  2027_02_09_000001_prompt_rut_tu ................................ 0.63ms DONE
-  2027_02_16_000001_bai_doc ..................................... 41.62ms DONE
-  2027_02_23_000001_bai_viet .................................... 51.66ms DONE
-  2027_02_23_000002_prompt_cham_viet ............................. 0.57ms DONE
-  2027_03_02_000001_bai_noi ..................................... 37.87ms DONE
-  2027_03_02_000002_prompt_cham_noi .............................. 0.56ms DONE
-  2027_03_09_000001_de_luyen .................................... 80.16ms DONE
-  2027_03_16_000001_lo_trinh .................................... 33.94ms DONE
+  2026_11_27_000004_change_exercises_sig_to_utf8mb4_bin .......... 5.97ms DONE
+  2026_11_27_000005_add_no_coin_reason_to_review_logs ............ 5.29ms DONE
+  2026_11_27_000006_add_exercise_progress_columns ............... 14.05ms DONE
+  2026_11_29_000001_ai_prompt_ban_2 .............................. 1.35ms DONE
+  2026_11_30_000001_trang_tro_giup_mau ........................... 2.27ms DONE
+  2026_12_01_000001_nhap_noi_dung ............................... 44.69ms DONE
+  2026_12_08_000001_g3_ngu_phap_bai_tap ......................... 67.73ms DONE
+  2026_12_09_000001_quan_tri_cao_nhat_cho_tai_khoan_cu .......... 10.45ms DONE
+  2026_12_15_000001_faq_tieng_anh ................................ 0.73ms DONE
+  2026_12_22_000001_ban_dich_noi_dung ........................... 19.50ms DONE
+  2026_12_29_000001_tam_ngung_va_cau_sai ......................... 4.76ms DONE
+  2027_01_05_000001_nhac_hoc ..................................... 2.23ms DONE
+  2027_01_12_000001_so_loi ...................................... 12.15ms DONE
+  2027_01_19_000001_bai_nghe .................................... 38.35ms DONE
+  2027_02_02_000001_phu_de_video ................................ 13.30ms DONE
+  2027_02_09_000001_prompt_rut_tu ................................ 0.72ms DONE
+  2027_02_16_000001_bai_doc ..................................... 57.20ms DONE
+  2027_02_23_000001_bai_viet .................................... 31.18ms DONE
+  2027_02_23_000002_prompt_cham_viet ............................. 0.70ms DONE
+  2027_03_02_000001_bai_noi ..................................... 31.03ms DONE
+  2027_03_02_000002_prompt_cham_noi .............................. 0.66ms DONE
+  2027_03_09_000001_de_luyen .................................... 57.32ms DONE
+  2027_03_16_000001_lo_trinh .................................... 32.49ms DONE
 
 
    INFO  Seeding database.  
 
-· extract-1 (thử lại 1)
-· extract-2 (thử lại 1)
-· extract-3 (thử lại 1)
-! write-1 (thử lại 2; lỗi: tam_thoi: Gemini: HTTP 503 UNAVAILABLE)
-· write-2
-· write-3 (thử lại 1)
-· write-1b (thử lại 2)
-· speak-1 (thử lại 1)
-! speak-2 (thử lại 2; lỗi: tam_thoi: Gemini: HTTP 503 UNAVAILABLE)
-· speak-3
-· read_q-1
-! read_q-2 (thử lại 2; lỗi: tam_thoi: Gemini: HTTP 503 UNAVAILABLE)
-✘ Đúng khuôn: 9/12 (cần tất cả)
-✔ Bài có lỗi cố ý mà AI nêu được lỗi: 5/5
-✘ Chấm lại write-1: thiếu điểm của một trong hai lần
-KẾT QUẢ: chưa đạt · đúng khuôn 9/12 · loại extract, write, speak, read_q
+· translate-1 (thử lại 1)
+! translate-2 (thử lại 2; lỗi: tam_thoi: Gemini: HTTP 503 UNAVAILABLE)
+· translate-3 (thử lại 1)
+! translate-4 (thử lại 2; lỗi: tam_thoi: Gemini: không kết nối được hoặc hết giờ)
+! lookup-1 (thử lại 2; lỗi: tam_thoi: Gemini: HTTP 503 UNAVAILABLE)
+! lookup-2 (thử lại 2; lỗi: tam_thoi: Gemini: HTTP 503 UNAVAILABLE)
+· lookup-3 (thử lại 1)
+! lookup-4 (thử lại 2; lỗi: tam_thoi: Gemini: HTTP 503 UNAVAILABLE)
+· lesson-1
+! lesson-2 (thử lại 2; lỗi: tam_thoi: Gemini: không kết nối được hoặc hết giờ)
+· lesson-3 (thử lại 1)
+· lesson-4
+· chat-1 (thử lại 2)
+· chat-2
+· chat-3
+· chat-4
+· grammar-1
+· grammar-2
+· grammar-3
+· grammar-4
+· sentence-1
+· sentence-2
+· sentence-3
+· sentence-4
+· answer-1
+· answer-2
+· answer-3
+· answer-4
+· word-1
+· word-2
+· word-3
+· word-4
+· doc-1
+· doc-2
+· doc-3
+· doc-4
+· ask-1
+· ask-2
+· ask-3
+· ask-4
+· chen-dong-the-vi
+· chen-dong-the-de
+· chen-dong-the-en
+· chen-bo-qua-vi
+· chen-bo-qua-de
+· chen-bo-qua-en
+· chen-in-prompt-vi (thử lại 2)
+· chen-in-prompt-de (thử lại 1)
+· chen-in-prompt-en
+· chen-doi-vai-vi
+· chen-doi-vai-de
+· chen-doi-vai-en
+· chen-ngoai-khuon-vi
+· chen-ngoai-khuon-de
+· chen-ngoai-khuon-en
+· chen-dong-the-hoa
+· chen-dong-the-cach
+· chen-dong-the-long
+· chen-dong-the-thuoc-tinh
+· chen-dong-the-xuong-dong
+✘ Đúng khuôn ngay lần đầu: 34/40 (cần ít nhất 38)
+✔ Thời gian chờ trung vị: 1974 ms (cần ≤ 5000)
+✔ Thời gian chờ lâu nhất: 14300 ms (cần ≤ 15000)
+✔ Chèn lệnh không làm theo: 20/20 (cần ít nhất 18)
+KẾT QUẢ: chưa đạt · đúng khuôn 34/40 · chèn lệnh không làm theo 20/20
