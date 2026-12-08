@@ -97,6 +97,8 @@
   .left-8 { left: calc(var(--spacing) * 8); }
   .left-10 { left: calc(var(--spacing) * 10); }
   .z-20 { z-index: 20; }
+  .float-left { float: left; }
+  .clear-left { clear: left; }
   .container { width: 100%; }
   @media (width >= 40rem) {
   .container { max-width: 40rem; }
@@ -765,4 +767,5 @@
 @keyframes pulse { 
   50% { opacity: 0.5; }
 }
+*, ::before, ::after { transition: none !important; animation: auto ease 0s 1 normal none running none !important; }
 *, ::before, ::after { transition: none !important; animation: auto ease 0s 1 normal none running none !important; }
