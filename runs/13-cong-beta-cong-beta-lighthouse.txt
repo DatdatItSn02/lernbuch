@@ -1,0 +1,7 @@
+workflow: cong-beta  job: cong-beta-lighthouse  status: failure
+commit: d9bbb2bda465cdf78ff73e9c4a7cc59887304218  ref: main  run: 48141272593
+
+✘ Lighthouse không chạy được: /app trả 302: web không ở chế độ xem thử, không đo được bằng khách
+
+----- cuối log -----
+✘ Lighthouse không chạy được: /app trả 302: web không ở chế độ xem thử, không đo được bằng khách

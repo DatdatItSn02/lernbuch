@@ -1,33 +1,7 @@
-workflow: cong-beta  job: cong-beta-lighthouse  status: success
-commit: e96915d3e03123f97467ae0c62fd8b633ac6fd57  ref: main  run: 47258647620
+workflow: cong-beta  job: cong-beta-lighthouse  status: failure
+commit: d9bbb2bda465cdf78ff73e9c4a7cc59887304218  ref: main  run: 48141272593
 
-✔ /: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 0 ms · CLS 0,00 · máy chủ 117 ms
-✔ /dieu-khoan: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 0 ms · CLS 0,00 · máy chủ 108 ms
-✔ /app/hom-nay: P 99 · A 100 · B 100 · LCP 2,1 s · TBT 19 ms · CLS 0,02 · máy chủ 201 ms
-✔ /app/chu-de: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 40 ms · CLS 0,01 · máy chủ 200 ms
-✔ /app/chu-de/ngoai-hinh-voc-dang-tu-vung: P 99 · A 100 · B 100 · LCP 2,1 s · TBT 27 ms · CLS 0,00 · máy chủ 203 ms
-✔ /app/tu/1435: P 99 · A 100 · B 100 · LCP 2,1 s · TBT 7 ms · CLS 0,00 · máy chủ 196 ms
-✔ /app/ngu-phap: P 95 · A 100 · B 100 · LCP 2,3 s · TBT 92 ms · CLS 0,10 · máy chủ 194 ms
-✔ /app/ngu-phap/quick: P 99 · A 100 · B 100 · LCP 2,1 s · TBT 6 ms · CLS 0,00 · máy chủ 193 ms
-✔ /app/hoc: P 99 · A 100 · B 100 · LCP 2,1 s · TBT 0 ms · CLS 0,00 · máy chủ 189 ms
-✔ /app/cai-dat: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 5 ms · CLS 0,04 · máy chủ 198 ms
-KẾT QUẢ Lighthouse: 10/10 trang đạt (P ≥ 90, A ≥ 95, B ≥ 90, trung vị 3 lần)
+✘ Lighthouse không chạy được: /app trả 302: web không ở chế độ xem thử, không đo được bằng khách
 
 ----- cuối log -----
-Runtime error encountered: Something went wrong with recording the trace over your page load. Please run Lighthouse again. (NO_NAVSTART)
-✔ /: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 0 ms · CLS 0,00 · máy chủ 117 ms
-Runtime error encountered: Something went wrong with recording the trace over your page load. Please run Lighthouse again. (NO_NAVSTART)
-Runtime error encountered: Something went wrong with recording the trace over your page load. Please run Lighthouse again. (NO_NAVSTART)
-✔ /dieu-khoan: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 0 ms · CLS 0,00 · máy chủ 108 ms
-Runtime error encountered: Something went wrong with recording the trace over your page load. Please run Lighthouse again. (NO_NAVSTART)
-✔ /app/hom-nay: P 99 · A 100 · B 100 · LCP 2,1 s · TBT 19 ms · CLS 0,02 · máy chủ 201 ms
-✔ /app/chu-de: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 40 ms · CLS 0,01 · máy chủ 200 ms
-✔ /app/chu-de/ngoai-hinh-voc-dang-tu-vung: P 99 · A 100 · B 100 · LCP 2,1 s · TBT 27 ms · CLS 0,00 · máy chủ 203 ms
-Runtime error encountered: Something went wrong with recording the trace over your page load. Please run Lighthouse again. (NO_NAVSTART)
-✔ /app/tu/1435: P 99 · A 100 · B 100 · LCP 2,1 s · TBT 7 ms · CLS 0,00 · máy chủ 196 ms
-✔ /app/ngu-phap: P 95 · A 100 · B 100 · LCP 2,3 s · TBT 92 ms · CLS 0,10 · máy chủ 194 ms
-✔ /app/ngu-phap/quick: P 99 · A 100 · B 100 · LCP 2,1 s · TBT 6 ms · CLS 0,00 · máy chủ 193 ms
-✔ /app/hoc: P 99 · A 100 · B 100 · LCP 2,1 s · TBT 0 ms · CLS 0,00 · máy chủ 189 ms
-Runtime error encountered: Something went wrong with recording the trace over your page load. Please run Lighthouse again. (NO_NAVSTART)
-✔ /app/cai-dat: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 5 ms · CLS 0,04 · máy chủ 198 ms
-KẾT QUẢ Lighthouse: 10/10 trang đạt (P ≥ 90, A ≥ 95, B ≥ 90, trung vị 3 lần)
+✘ Lighthouse không chạy được: /app trả 302: web không ở chế độ xem thử, không đo được bằng khách
