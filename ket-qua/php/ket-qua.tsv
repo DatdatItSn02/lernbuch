@@ -435,6 +435,10 @@ dat	pest	-	tests/Feature/AiThuLenhTest.php	log từng câu nói rõ lý do: số
 dat	pest	-	tests/Feature/AiThuLenhTest.php	dừng giữa chừng (workflow hết giờ, lỗi lạ): kết quả các câu đã chạy vẫn nằm trong hai file, ghi rõ là dở dang
 dat	pest	-	tests/Feature/AiThuLenhTest.php	chạy hết thì file ghi xong = true, không có dòng dở dang
 dat	pest	-	tests/Feature/AiThuLenhTest.php	mau-thu.json có đúng 4 câu mỗi loại và đủ tham số của loại
+dat	pest	-	tests/Feature/AiThuLenhTest.php	cổng G5: mẫu extract, write, speak, read_q 3 câu mỗi loại (write thêm một lượt chấm lại), đủ tham số, bài viết và bài nói có lỗi cố ý
+dat	pest	-	tests/Feature/AiThuLenhTest.php	cổng G5: --loai lạ thì mã 2, không gọi mạng; để trống là lần chạy mặc định
+dat	pest	-	tests/Feature/AiThuLenhTest.php	cổng G5: --loai chạy đúng các câu đó, ghi chi phí từng lượt và bảng chi phí theo loại; đạt khi đúng khuôn, có lỗi, chấm lại không lệch
+dat	pest	-	tests/Feature/AiThuLenhTest.php	cổng G5: chấm G5 chưa đạt khi sai khuôn, khi bài có lỗi mà AI không nêu, khi chấm lại lệch quá 10% điểm tối đa
 dat	pest	-	tests/Feature/AiTranTest.php	quá lượt mỗi phút: chặn, không gọi AI, không trừ lượt, nhật ký blocked; 61 giây sau gọi được
 dat	pest	-	tests/Feature/AiTranTest.php	lượt bị chặn, hết lượt, lấy từ cache và chấm phát âm không tính vào trần
 dat	pest	-	tests/Feature/AiTranTest.php	quá lượt mỗi ngày: chặn tới nửa đêm giờ Thái Bình Dương
@@ -620,6 +624,10 @@ dat	pest	-	tests/Feature/BanDichQuanTriTest.php	sửa: đổi chữ thì thành 
 dat	pest	-	tests/Feature/BanDichQuanTriTest.php	duyệt từng dòng và hàng loạt: không đổi chữ, không đổi nguồn; dòng đã duyệt không có nút Duyệt
 dat	pest	-	tests/Feature/BanDichQuanTriTest.php	xoá là xoá thật, có nhật ký; chuỗi đó lại thành cần dịch
 dat	pest	-	tests/Feature/BanDichQuanTriTest.php	tạo tay: khoá tính từ chuỗi gốc, người tạo là người duyệt; trùng khoá (kể cả khác khoảng trắng hai đầu) thì báo lỗi ở ô chuỗi gốc
+dat	pest	-	tests/Feature/BangNguoiHocTest.php	mọi bảng có cột người học được xoá tài khoản xử lý (BANG_XOA, BANG_GIU hay xử lý riêng có lý do)
+dat	pest	-	tests/Feature/BangNguoiHocTest.php	mọi bảng có cột người học có trong file tải dữ liệu, trừ danh sách không xuất có lý do
+dat	pest	-	tests/Feature/BangNguoiHocTest.php	danh sách ngoại lệ không cũ: bảng nào ghi ở đây cũng còn và còn cột người học
+dat	pest	-	tests/Feature/BangNguoiHocTest.php	file tải dữ liệu có đủ phần G5: bộ thẻ, thẻ tự viết, đường dẫn nghe, tiến độ nghe, đọc, bài viết, lượt nói, lượt làm đề, nhánh lộ trình
 dat	pest	-	tests/Feature/BaoLoiQuanTriTest.php	thiếu reports.handle thì 403; content_editor và admin vào được
 dat	pest	-	tests/Feature/BaoLoiQuanTriTest.php	bảng mặc định chỉ hiện báo lỗi đang mở và đã nhận
 dat	pest	-	tests/Feature/BaoLoiQuanTriTest.php	Nhận, Đã sửa, Mở lại, Từ chối: đúng trạng thái, người nhận, giờ xử lý, nhật ký
@@ -697,6 +705,11 @@ dat	pest	-	tests/Feature/ChepLoiThoaiTest.php	lệnh nền cắt còn 600 câu; 
 dat	pest	-	tests/Feature/ChepLoiThoaiTest.php	Tải subtitle trả bản AI (source ai) khi video không có phụ đề; GET trạng thái trả đủ bốn trạng thái
 dat	pest	-	tests/Feature/ChepLoiThoaiTest.php	chep_ngay bật (test trình duyệt) thì trả ok ngay; ở production thì không
 dat	pest	-	tests/Feature/ChepLoiThoaiTest.php	API: khách 403; meta.ai_transcribe theo công tắc, sai với khách; ai_transcribe_minutes
+dat	pest	-	tests/Feature/ChiPhiAiTest.php	tháng không có lượt: bảng tháng 0, không in phân vị, bảng theo hạn mức vẫn có số (chép lời thoại theo số đo 05/12)
+dat	pest	-	tests/Feature/ChiPhiAiTest.php	đơn giá từ file ai-thu: gói Free mức Trần và Đều, Premium mức Nhẹ đúng từng lượt; giây Azure
+dat	pest	-	tests/Feature/ChiPhiAiTest.php	hạn mức -1 thì ghi không giới hạn và bỏ khỏi tổng; gói trọn đời (AI = 0) ra 0; file đơn giá hỏng thì bỏ qua
+dat	pest	-	tests/Feature/ChiPhiAiTest.php	dưới 5 người thì không in phân vị; từ 5 người thì có trung vị, p90, lớn nhất
+dat	pest	-	tests/Feature/ChiPhiAiTest.php	chỉ in số tổng: không email, không mã người, không đoạn trích; có giây Azure và lượt Supadata của tháng
 dat	pest	-	tests/Feature/ChuNguPhapTest.php	tachTieng khớp bản TypeScript with data set "('Akkusativ dùng sau động từ.', ['Akkusativ dùng sau động từ.'])"
 dat	pest	-	tests/Feature/ChuNguPhapTest.php	tachTieng khớp bản TypeScript with data set "('Dativ is used after some prepositions.', ['Dativ is used after some prepositions.'])"
 dat	pest	-	tests/Feature/ChuNguPhapTest.php	tachTieng khớp bản TypeScript with data set "('Use the dative here与格用于此处… ở đây', ['Use the dative here', '与格用于此处', 'Dùng Dativ ở đây'])"
@@ -1337,6 +1350,8 @@ dat	pest	-	tests/Feature/PhapLyTest.php	khách xem thử: không có legal, khô
 dat	pest	-	tests/Feature/PhapLyTest.php	has_password đúng hai trường hợp; google chỉ có khi đã liên kết
 dat	pest	-	tests/Feature/PhapLyTest.php	hai trang pháp lý mở được ở hai tiếng, cả khi xem thử; có phiên bản, dòng bản nháp, số ngày chờ xoá
 dat	pest	-	tests/Feature/PhapLyTest.php	trang chủ và trang tài khoản có link tới hai trang
+dat	pest	-	tests/Feature/PhapLyTest.php	cổng G5: hai trang có các ý mới ở hai tiếng; vẫn còn dòng bản nháp
+dat	pest	-	tests/Feature/PhapLyTest.php	cổng G5: người đã đồng ý bản 2026-12-04 được hỏi lại đúng một lần
 dat	pest	-	tests/Feature/PhatAmApiTest.php	đọc đúng: trả điểm và từng từ, câu mẫu lấy từ thẻ, lưu một dòng chấm và một dòng nhật ký
 dat	pest	-	tests/Feature/PhatAmApiTest.php	sai một từ và bỏ một từ: lỗi từng từ khớp dữ liệu bộ chấm trả
 dat	pest	-	tests/Feature/PhatAmApiTest.php	theo câu ví dụ: câu mẫu là câu ví dụ, ngữ cảnh card_example
@@ -1398,6 +1413,9 @@ dat	pest	-	tests/Feature/PhatAmThuLenhTest.php	thiếu khoá hoặc thiếu vùn
 dat	pest	-	tests/Feature/PhatAmThuLenhTest.php	thiếu khoá hoặc thiếu vùng: báo Chưa có AZURE_SPEECH_KEY, mã 2, không gọi mạng, không ghi file with data set "dataset "không có vùng và địa chỉ""
 dat	pest	-	tests/Feature/PhatAmThuLenhTest.php	production: từ chối, mã 2, không gọi mạng
 dat	pest	-	tests/Feature/PhatAmThuLenhTest.php	không có danh-sach.json: mã 2, không gọi mạng
+hong	pest	-	tests/Feature/PhatAmThuLenhTest.php	cổng G5: --nhan-chu gửi thêm hai lượt nhận chữ (format=simple, không đầu chấm phát âm); khớp từ 70% trở lên thì có with data set "dataset "đủ từ, khác hoa thường và dấu câu""
+hong	pest	-	tests/Feature/PhatAmThuLenhTest.php	cổng G5: --nhan-chu gửi thêm hai lượt nhận chữ (format=simple, không đầu chấm phát âm); khớp từ 70% trở lên thì có with data set "dataset "thiếu ba trên năm từ""
+hong	pest	-	tests/Feature/PhatAmThuLenhTest.php	cổng G5: lượt nhận chữ lỗi thì mã 1; không có --nhan-chu thì chỉ 8 lượt như cũ; hàm khớp
 dat	pest	-	tests/Feature/PhatAmWavTest.php	file đúng: độ dài, số byte, có tiếng
 dat	pest	-	tests/Feature/PhatAmWavTest.php	có khối LIST nằm trước khối data vẫn đọc đúng
 dat	pest	-	tests/Feature/PhatAmWavTest.php	sai định dạng: 8 kHz, hai kênh, 8 bit, không phải PCM, thiếu data, không phải base64, MP3 đổi đuôi, rỗng with data set "dataset "8 kHz""
@@ -1463,6 +1481,10 @@ dat	pest	-	tests/Feature/QuanTriTest.php	tạo nhân viên: mật khẩu dưới
 dat	pest	-	tests/Feature/QuanTriTest.php	sửa nhân viên: khoá tài khoản, đổi vai trò được ghi nhật ký; không tự khoá chính mình
 dat	pest	-	tests/Feature/QuanTriTest.php	nhân viên sửa nội dung thì ghi người sửa và nhật ký trước/sau; người học tự sửa hồ sơ thì không ghi nhật ký
 dat	pest	-	tests/Feature/QuanTriTest.php	đăng nhập trang quản trị: sai 5 lần thì lần thứ 6 bị chặn tạm, kể cả khi nhập đúng
+dat	pest	-	tests/Feature/QuyenLoiG5Test.php	bảy quyền lợi G5: gói Free đúng số trong seed khi công tắc tắt; bật lại công tắc thì theo gói mở (Premium hoặc không giới hạn)
+dat	pest	-	tests/Feature/QuyenLoiG5Test.php	chép lời thoại: gói Free lượt thứ hai trong ngày 429 chep_ai_het_luot kèm limit 1; bật lại công tắc thì xin được
+dat	pest	-	tests/Feature/QuyenLoiG5Test.php	tải subtitle: gói Free lần thứ ba trong ngày 429 phu_de_het_luot; bật lại công tắc thì tải được
+dat	pest	-	tests/Feature/QuyenLoiG5Test.php	đề luyện: gói Free đề thứ hai 403 de_luyen_gioi_han; bật lại công tắc thì bắt đầu được
 dat	pest	-	tests/Feature/QuyenLoiTest.php	không có gói: tắt mở tạm thì theo gói miễn phí (3), bật mở tạm thì theo Premium (50)
 dat	pest	-	tests/Feature/QuyenLoiTest.php	gói đang chạy được tính, kể cả dùng thử; gói hết hạn, chưa bắt đầu hay đã huỷ thì như không có
 dat	pest	-	tests/Feature/QuyenLoiTest.php	gói trọn đời không kèm AI (0), nhưng đang mở tạm thì vẫn được 50; không có ngày hết hạn là trọn đời
@@ -1699,4 +1721,5 @@ dat	pest	-	tests/Feature/YouTubeMaTest.php	link trang khác, javascript:, mã 10
 dat	pest	-	tests/Feature/YouTubeMaTest.php	link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả, chuỗi rỗng đều null with data set "('https://www.youtube.com/watch…9WgXcQ')"
 dat	pest	-	tests/Feature/HieuNangAiTest.php	nhật ký AI 100.000 dòng: chặng 1 đến 5 p95 dưới 50 ms, trả từ cache p95 dưới 200 ms
 dat	pest	-	tests/Feature/HieuNangAiTest.php	10.000 lượt AI và 3.000 mục cache: database tăng dưới 30 MB
+dat	pest	-	tests/Feature/HieuNangG5Test.php	cổng G5: dữ liệu cỡ thật: lộ trình, Hôm nay, Nghe, Đọc, Đề luyện p95 dưới 200 ms
 dat	pest	-	tests/Feature/HieuNangHocTest.php	dữ liệu cỡ thật: tạo phiên p95 dưới 150 ms, các API học và nội dung p95 dưới 200 ms
