@@ -369,7 +369,7 @@ class AiThu extends Command
 
             $goc = current(array_filter($thuong, fn ($x) => $x['id'] === $c['lap_lai_cua']));
 
-            if ($goc === false || $goc['diem'] === null || $c['diem'] === null) {
+            if ($goc === false || ($goc['diem'] ?? null) === null || ($c['diem'] ?? null) === null) {
                 $kiem(false, "Chấm lại {$c['lap_lai_cua']}: thiếu điểm của một trong hai lần");
 
                 continue;

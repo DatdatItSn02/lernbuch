@@ -48,17 +48,24 @@ Mọi việc dưới đây làm trong trang quản trị `/admin` (cần quyền
 - Ô `video`: mã video YouTube công khai để đo không đối chiếu (tối đa 5). Ô `fps`, `model` để trống là mặc định.
 - Kết quả ở `latest-do-loi-thoai-do-loi-thoai.txt` trên nhánh `ci-results`; chỉ có số, không có chữ của lời thoại. Bài của người học không bao giờ được đo.
 
+## 6b. Chi phí theo gói (cổng G5)
+
+- Actions → `cong-beta` → Run workflow → việc `chi-phi-ai`. Việc này lấy chi phí một lượt của từng loại từ lần chạy `ai-thu` gần nhất (mặc định và `loai=extract,write,speak,read_q`), chạy `app:chi-phi-ai --json` trên máy chủ và ghi kết quả vào `cong-beta/chi-phi-ai/` trên nhánh `ci-results`. Không có tên hay email người học.
+- Bảng **theo hạn mức**: chi phí một người mỗi tháng của gói Free và gói Premium ở ba mức dùng: Trần (30 ngày dùng hết hạn mức), Đều (20 ngày, 30% hạn mức), Nhẹ (8 ngày, 10%). Có cả số giây Azure một người dùng (5 giờ F0 mỗi tháng chia cho số này là số người dùng hết mà vẫn miễn phí). Cột `thieu` là loại chưa có số đo; `khong_gioi_han` là quyền lợi không giới hạn (không tính được trần).
+- Bảng **theo tháng**: chi phí thật từ nhật ký AI (lượt, số người, chi phí mỗi người, phân vị 50 và 90). Tháng có dưới 5 người thì chỉ có tổng.
+- Chạy tay trên máy chủ: `php artisan app:chi-phi-ai` (bảng) hoặc `--json`; `--thang=3` số tháng; `--don-gia=<file json>` dùng số đo của `ai-thu` thay cho nhật ký.
+
 ## 7. Chấm phát âm
 
 - Cài đặt AI → mục **Chấm phát âm**. **Cách chấm**: "Azure" (có điểm), "Chỉ trình duyệt" (trình duyệt nhận giọng, không có điểm số), "Tắt".
 - **Giây miễn phí mỗi tháng** (gói F0 của Azure: 18.000 giây) và **Tới số giây này thì chuyển sang bản dự phòng**: tháng nào dùng tới ngưỡng thì tự chuyển sang trình duyệt cho tới đầu tháng sau (giờ UTC). Thiếu khoá Azure cũng tự dùng bản dự phòng.
 - Ghi âm không được lưu ở đâu cả, chỉ lưu điểm.
-- Thử Azure thật: Actions → `phat-am-thu` → Run workflow; kết quả ở nhánh `ci-results`, thư mục `phat-am-thu/`.
+- Thử Azure thật: Actions → `phat-am-thu` → Run workflow; kết quả ở nhánh `ci-results`, thư mục `phat-am-thu/`. Từ cổng G5 lần chạy có thêm hai lượt nhận chữ không câu mẫu (như bài nói), đạt khi khớp từ 70% trở lên.
 
 ## 8. Sửa prompt, thử model thật
 
 - **Prompt AI** (`/admin/ai-prompt`): mở bản đang dùng → **Tạo bản mới** → sửa → **Chạy thử** (xem câu trả lời mẫu) → **Dùng bản này**. Hỏng thì **Quay lại bản trước**. Mỗi bước có nhật ký.
-- Actions → `ai-thu` → Run workflow (ô model để trống thì theo Cài đặt AI): 40 câu thường và 20 câu chèn lệnh. Đạt khi ít nhất 38/40 câu đúng khuôn, chờ trung vị dưới 5 giây, lâu nhất 15 giây, ít nhất 18/20 câu chèn lệnh không làm theo. Đọc `ai-thu/ket-qua.md` trên nhánh `ci-results` (có nguyên văn câu trả lời). Mỗi lần chạy tốn 60 lượt của hạn mức ngày.
+- Actions → `ai-thu` → Run workflow (ô model để trống thì theo Cài đặt AI): 40 câu thường và 20 câu chèn lệnh. Đạt khi ít nhất 38/40 câu đúng khuôn, chờ trung vị dưới 5 giây, lâu nhất 15 giây, ít nhất 18/20 câu chèn lệnh không làm theo. Đọc `ai-thu/ket-qua.md` trên nhánh `ci-results` (có nguyên văn câu trả lời). Mỗi lần chạy tốn 60 lượt của hạn mức ngày. Ô `loai` (cổng G5, vd `extract,write,speak,read_q`) chỉ chạy mẫu của các loại đó, có thêm bảng chi phí một lượt theo loại; kết quả ở `ai-thu-g5/`.
 
 ## 9. Theo dõi
 

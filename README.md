@@ -59,7 +59,8 @@ Web chạy ở `127.0.0.1:8001`, không dùng `localhost:8000` để không trù
 - Lệnh `php artisan app:ai-don` (lịch chạy mỗi ngày): xoá trắng đoạn trích câu hỏi quá 30 ngày, xoá cache AI hết hạn.
 - Ba trang quản trị nữa (quyền `ai.manage`): Prompt AI (`/admin/ai-prompt`: phiên bản, Tạo bản mới, Chạy thử, Dùng bản này, Quay lại bản trước), Thống kê AI (`/admin/thong-ke-ai`, ngày theo giờ Thái Bình Dương), Nhật ký AI (`/admin/nhat-ky-ai`, chỉ xem).
 - Hướng dẫn cho người quản trị (đặt khoá, bật tắt, người thử, model, hạn mức, bậc trả tiền, chấm phát âm, prompt): `docs/huong-dan-ai.md`.
-- Thử model thật: workflow `ai-thu` (bấm chạy ở Actions khi đã ở `main`, hoặc đẩy nhánh `ai/thu`) gọi `php artisan app:ai-thu` với secret `GEMINI_API_KEY`: 40 câu thường (`resources/ai/mau-thu.json`) và 20 câu chèn lệnh; kết quả ở nhánh `ci-results`, thư mục `ai-thu/`. Mỗi lần tốn 60 lượt của hạn mức ngày.
+- Thử model thật: workflow `ai-thu` (bấm chạy ở Actions khi đã ở `main`, hoặc đẩy nhánh `ai/thu`) gọi `php artisan app:ai-thu` với secret `GEMINI_API_KEY`: 40 câu thường (`resources/ai/mau-thu.json`) và 20 câu chèn lệnh; kết quả ở nhánh `ci-results`, thư mục `ai-thu/`. Mỗi lần tốn 60 lượt của hạn mức ngày. Ô `loai` (cổng G5) chỉ chạy mẫu của các loại đó và ghi chi phí một lượt theo loại vào `ai-thu-g5/`.
+- Chi phí theo gói: workflow `cong-beta`, việc `chi-phi-ai`, chạy `php artisan app:chi-phi-ai --json` trên máy chủ với số đo của `ai-thu`; kết quả ở `cong-beta/chi-phi-ai/` (`docs/huong-dan-ai.md`, mục 6b).
 - Deploy điền `GEMINI_API_KEY` vào `.env` của máy chủ từ secret cùng tên (như `MAIL_PASSWORD`); thiếu secret thì để trống.
 - Đổi nhà cung cấp AI hoặc chuyển Gemini sang bậc trả tiền thì phải sửa lời đồng ý trong app (`resources/js/app/i18n/vi.ts`, nhóm `ai.dongY`) và tăng `DongYAi::PHIEN_BAN` cùng `PHIEN_BAN_DONG_Y` trong `resources/js/app/lib/ai.ts`: mọi người phải đồng ý lại.
 

@@ -45,6 +45,9 @@ class PhatAmThu extends Command
             return 2;
         }
 
+        // Lệnh chạy trên CI không có database: dấu lỗi cấu hình của BoChamAzure ghi vào cache trong bộ nhớ
+        config(['cache.default' => 'array']);
+
         $khoa = trim((string) config('ai.azure.khoa'));
         $diaChi = BoChamAzure::diaChi((string) config('ai.azure.vung'), (string) config('ai.azure.goc'));
 

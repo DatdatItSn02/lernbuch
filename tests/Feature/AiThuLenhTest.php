@@ -262,4 +262,9 @@ it('cổng G5: chấm G5 chưa đạt khi sai khuôn, khi bài có lỗi mà AI 
         ->and(AiThu::tongKetG5([$cau(['co_loi' => true, 'so_loi' => 0])])['dat'])->toBeFalse()
         ->and(AiThu::tongKetG5([$cau(['co_loi' => true, 'so_loi' => 2])])['dat'])->toBeTrue()
         ->and(AiThu::tongKetG5([])['dat'])->toBeFalse();
+
+    // lượt chấm lại hỏng (Gemini 503) không có khoá diem: chưa đạt, không văng lỗi
+    $hong = ['id' => 'w2', 'loai' => 'write', 'phan' => 'thuong', 'dung_khuon' => false, 'ms' => 100, 'lap_lai_cua' => 'w', 'loi' => 'tam_thoi'];
+    $kq = AiThu::tongKetG5([$cau([]), $hong]);
+    expect($kq['dat'])->toBeFalse()->and(implode("\n", $kq['dong']))->toContain('Chấm lại w: thiếu điểm');
 });

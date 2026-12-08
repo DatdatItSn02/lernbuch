@@ -165,7 +165,8 @@ it('cổng G5: --nhan-chu gửi thêm hai lượt nhận chữ (format=simple, k
     $json = json_decode((string) file_get_contents($this->ra.'/ket-qua.json'), true);
     expect($json['nhan_chu'])->toHaveCount(2)->and(array_column($json['nhan_chu'], 'id'))->toBe(['dung-cau', 'dai'])
         ->and($json['ket_luan']['nhan_chu'])->toBe($co)
-        ->and($json['giay_nhan_chu'])->toBeGreaterThan(0);
+        ->and($json['giay_nhan_chu'])->toBeGreaterThan(0)
+        ->and(config('cache.default'))->toBe('array'); // CI không có database
 })->with([
     'đủ từ, khác hoa thường và dấu câu' => ['ich möchte zwei Brötchen bitte', true],
     'thiếu ba trên năm từ' => ['Ich möchte', false],
