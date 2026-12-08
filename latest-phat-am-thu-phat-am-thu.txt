@@ -1,12 +1,9 @@
 workflow: phat-am-thu  job: phat-am-thu  status: failure
-commit: cab4be69ce0db896cbdd2081d4278b8d2db724fd  ref: work/g2-tuan5  run: 46206891467
+commit: d9d2844d5734764cbaa4f9d1e222ef7c9f25ed4f  ref: work/cong-g5  run: 48114215492
 
-✘ Chưa có AZURE_SPEECH_KEY
 
 ----- cuối log -----
-0m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
-  filament/filament [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
-  filament/forms [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
   filament/infolists [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
   filament/notifications [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
   filament/query-builder [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
@@ -86,14 +83,14 @@ commit: cab4be69ce0db896cbdd2081d4278b8d2db724fd  ref: work/g2-tuan5  run: 46206
 
    INFO  Successfully upgraded!  
 
-119 packages you are using are looking for funding.
+120 packages you are using are looking for funding.
 Use the `composer fund` command to find out more!
 
    INFO  Application key set successfully.  
 
-piper-tts 1.8.0
+piper-tts 1.9.0
 Selecting previously unselected package libva2:amd64.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 216297 files and directories currently installed.)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 216295 files and directories currently installed.)
 Preparing to unpack .../00-libva2_2.23.0-1ubuntu1_amd64v3.deb ...
 Unpacking libva2:amd64 (2.23.0-1ubuntu1) ...
 Selecting previously unselected package libva-drm2:amd64.
@@ -304,8 +301,8 @@ Selecting previously unselected package libflac14:amd64.
 Preparing to unpack .../69-libflac14_1.5.0+ds-5_amd64v3.deb ...
 Unpacking libflac14:amd64 (1.5.0+ds-5) ...
 Selecting previously unselected package libsndfile1:amd64.
-Preparing to unpack .../70-libsndfile1_1.2.2-4_amd64v3.deb ...
-Unpacking libsndfile1:amd64 (1.2.2-4) ...
+Preparing to unpack .../70-libsndfile1_1.2.2-4ubuntu0.26.04.2_amd64v3.deb ...
+Unpacking libsndfile1:amd64 (1.2.2-4ubuntu0.26.04.2) ...
 Selecting previously unselected package libpulse0:amd64.
 Preparing to unpack .../71-libpulse0_1%3a17.0+dfsg1-2ubuntu4_amd64v3.deb ...
 Unpacking libpulse0:amd64 (1:17.0+dfsg1-2ubuntu4) ...
@@ -428,7 +425,7 @@ Setting up libswresample6:amd64 (7:8.0.1-3ubuntu2) ...
 Setting up libjack-jackd2-0:amd64 (1.9.22~dfsg-5build1) ...
 Setting up libsord-0-0:amd64 (0.16.20-1) ...
 Setting up libsratom-0-0:amd64 (0.6.20-1) ...
-Setting up libsndfile1:amd64 (1.2.2-4) ...
+Setting up libsndfile1:amd64 (1.2.2-4ubuntu0.26.04.2) ...
 Setting up liblilv-0-0:amd64 (0.26.2-1) ...
 Setting up libpulse0:amd64 (1:17.0+dfsg1-2ubuntu4) ...
 Setting up libspa-0.2-modules:amd64 (1.6.2-1ubuntu1.3) ...
@@ -459,11 +456,11 @@ Service restarts being deferred:
 No containers need to be restarted.
 
 User sessions running outdated binaries:
- runner @ user manager: (sd-pam)[1194]
+ runner @ user manager: (sd-pam)[1377]
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
 ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
-[0;93m2026-11-29 00:33:17.563782096 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-08 17:07:10.706133503 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
 · dung-cau dung-cau.wav
 · dung-tu dung-tu.wav
 · sai-tu sai-tu.wav
@@ -472,12 +469,33 @@ ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
 · on on.wav
 · khong-mau khong-mau.wav
 · dai dai.wav
-bo-tu.wav 1.137813s
-dai.wav 11.343000s
-dung-cau.wav 1.962125s
-dung-tu.wav 1.091375s
+bo-tu.wav 1.428063s
+dai.wav 10.994688s
+dung-cau.wav 1.927313s
+dung-tu.wav 1.010125s
 im-lang.wav 3.000000s
-khong-mau.wav 2.914125s
+khong-mau.wav 2.867688s
 on.wav 3.000000s
-sai-tu.wav 1.799563s
-✘ Chưa có AZURE_SPEECH_KEY
+sai-tu.wav 1.950500s
+· dung-cau · HTTP 200 · Success
+· dung-tu · HTTP 200 · Success
+· sai-tu · HTTP 200 · Success
+· bo-tu · HTTP 200 · Success
+· im-lang · HTTP 200 · Success
+· on · HTTP 200 · Success
+· khong-mau · HTTP 200 · Success
+· dai · HTTP 200 · Success
+
+In Connection.php line 864:
+                                                                               
+  SQLSTATE[HY000] [2002] Connection refused (Connection: mysql, Host:          
+  127.0.0.1, Port: 3307, Database: lernbuch, SQL: delete from `cache` where    
+  `key` in (lernbuch-cache-pron:loi_cau_hinh,                                  
+  lernbuch-cache-illuminate:cache:flexible:created:pron:loi_cau_hinh))         
+                                                                               
+
+In Connector.php line 67:
+                                             
+  SQLSTATE[HY000] [2002] Connection refused  
+                                             
+
