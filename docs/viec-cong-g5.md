@@ -177,15 +177,15 @@ Mỗi dòng có một dòng bằng chứng trong báo cáo G5.
 
 ### Đợt 0: trả nợ cổng beta
 
-- [ ] Đợt 3 của `docs/viec-cong-beta.md` (mục 1.10 còn lại, 1.11): `tu_kiem_g3.py`, `tu-kiem-g3.json`, `bao-cao-g3.md`. Mục 13 đến 16 của G3 dùng số đo 04/12 đã có. Tích ô ở file đó.
+- [x] Đợt 3 của `docs/viec-cong-beta.md` (mục 1.10 còn lại, 1.11): `tu_kiem_g3.py`, `tu-kiem-g3.json`, `bao-cao-g3.md`. Mục 13 đến 16 của G3 dùng số đo 04/12 đã có. Tích ô ở file đó.
 
 ### Đợt 1: code, không cần gì từ người dùng
 
-- [ ] 1.2: mẫu G5, chi phí trong `app:ai-thu`, `--loai`. 1.3: ca `nhan_chu`.
-- [ ] 1.4: `app:chi-phi-ai`, việc `chi-phi-ai` trong `cong-beta.yml`.
-- [ ] 1.5: trang và đường mới trong `lighthouse.mjs`, `do_tai.mjs`.
-- [ ] 1.6: `HieuNangG5Test`. 1.7: `QuyenLoiG5Test`, `BangNguoiHocTest`.
-- [ ] 1.8: hai trang pháp lý, hai tiếng.
+- [x] 1.2: mẫu G5, chi phí trong `app:ai-thu`, `--loai`. 1.3: ca `nhan_chu`.
+- [x] 1.4: `app:chi-phi-ai`, việc `chi-phi-ai` trong `cong-beta.yml`.
+- [x] 1.5: trang và đường mới trong `lighthouse.mjs`, `do_tai.mjs`.
+- [x] 1.6: `HieuNangG5Test`. 1.7: `QuyenLoiG5Test`, `BangNguoiHocTest`.
+- [x] 1.8: hai trang pháp lý, hai tiếng.
 - [ ] Đủ ba lệnh kiểm, CI, `nightly`; lần đẩy cuối có `[anh]`. Chạy `ai-thu` (hai lần) và `phat-am-thu` trên nhánh. `dien-tap` trên nhánh (kèm `app:so-loi --thu`, `app:chi-phi-ai --json`). **Hỏi người dùng đưa lên `main`** (không có migration; có đổi phiên bản điều khoản, nói rõ).
 
 ### Đợt 2: đo trên web thật (sau khi đợt 1 lên web)
@@ -196,7 +196,7 @@ Mỗi dòng có một dòng bằng chứng trong báo cáo G5.
 
 ### Đợt 3: rà soát và báo cáo
 
-- [ ] Impeccable toàn bộ, `windows`, Sổ lỗi.
+- [x] Impeccable toàn bộ, `windows`, Sổ lỗi.
 - [ ] 1.9: `tu_kiem_g5.py`, `tu-kiem-g5.json`, `bao-cao-g5.md`; cập nhật `lo-trinh-g5.md` (dòng cổng G5), `lo-trinh-g4.md` (số chi phí thay câu "chưa đặt số"), `viec-cua-nguoi-dung.md` (việc 32 đến 35), `huong-dan-lam-viec.md` (bảng "Có thêm từ cổng G5"), `CLAUDE.md` (việc kế tiếp là G4 tuần 1).
 - [ ] Báo người dùng (mục 4).
 
@@ -226,3 +226,10 @@ Việc mới của người dùng, ghi vào `viec-cua-nguoi-dung.md`: **32** đ�
 ## 5. Ghi chú
 
 (Opus ghi ở đây những chỗ làm khác file này và lý do.)
+
+- **Impeccable** (09/12): lần chạy đầu trên DOM mới có 3 lỗi khung lồng khung ở màn G5 (bài đọc tuần 5, 7, nghe hiểu tuần 8). Đã sửa `CauHoiTracNghiem`, `CauBamDuoc`, `BaiNoi`; chạy lại 207 trang: 0 lỗi. Kết quả dùng chung cho G3 và G5 (`docs/impeccable-g5.json`, không có `impeccable-g3.json` riêng).
+- **`--nhan-chu`** là cờ riêng của `app:phat-am-thu` (workflow `phat-am-thu` luôn bật), để chạy tay không tốn thêm hai lượt Azure khi không cần. Lệnh đặt cache về bộ nhớ vì CI không có database (lần chạy đầu hỏng ở đây).
+- **`read_q`** có 2 mẫu (file này không nói số).
+- **`ai_daily`** trong `app:chi-phi-ai` lấy trung bình sáu loại chữ; `pron_daily` không tính vào chi phí AI (chỉ giây Azure).
+- **`ai-thu` với Gemini 3.1 Flash-Lite (09/12):** ba lần chạy liền đều có 1 đến 5 lượt HTTP 503 UNAVAILABLE (máy chủ Google quá tải, thử lại 2 lần vẫn lỗi). Mọi lượt có trả lời đều đúng khuôn; bài có lỗi cố ý đều được nêu lỗi; chấm lại write-1 lệch 1/40. Công cụ vẫn chấm nghiêm (lượt lỗi tính là sai khuôn); chạy lại khi Google hết quá tải. Lượt chấm lại hỏng làm lệnh văng lỗi ở lần đầu: đã sửa, có test.
+- **`composer audit`** hỏng từ 05/12 (lỗ hổng mới ở ba gói passkey); cập nhật chờ người dùng đồng ý (workflow `deps`).

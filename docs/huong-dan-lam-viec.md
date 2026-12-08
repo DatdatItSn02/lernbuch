@@ -376,6 +376,17 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Quản trị | `LoTrinhResource` (bảng con `MucRelationManager`), nút "Nhập khung đề xuất" ở `ListLoTrinhs` → `KhungDeXuat::nhap` (`database/du-lieu/khung-lo-trinh.json`) | Khung vào dưới dạng nháp, không sửa module đã có |
 | App | `lib/loTrinh.ts`, `screens/loTrinh/` (`LoTrinh`, `ModuleLoTrinh`, `chung.tsx`), mục `loTrinh` trong `NAV` của `Shell` (hiện khi `toi.path`), dòng `path` ở Hôm nay | Test: `LoTrinhApiTest`, `LoTrinhTienDoTest`, `LoTrinhNhanhTest`, `LoTrinhQuanTriTest`, `tests/e2e/g5-tuan9.spec.ts` (tài khoản 33) |
 
+**Có thêm từ cổng G5**
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Chi phí theo gói | `app:chi-phi-ai` (`--json`, `--thang`, `--don-gia`), việc `chi-phi-ai` của `cong-beta.yml` | Bảng theo hạn mức (Free, Premium × Trần, Đều, Nhẹ) và theo tháng từ `ai_requests`. Test: `ChiPhiAiTest` |
+| Chi phí một lượt bằng model thật | `app:ai-thu --loai=extract,write,speak,read_q`, mẫu ở `resources/ai/mau-thu.json` (`co_loi`, `lap_lai_cua`) | Kết quả ở `ai-thu-g5/` trên `ci-results`. Gemini preview hay trả 503 lúc đông |
+| Azure nhận chữ | `app:phat-am-thu --nhan-chu` | Đạt khi khớp từ 70% |
+| Đo web G5 | `trangG5` trong `tools/cong-beta/lighthouse.mjs`, `DUONG_DOC_G5` trong `do_tai.mjs`, `khamPhaG5` trong `web.mjs` | Trang chi tiết không có nội dung thì bỏ qua, không tính hỏng |
+| Bảng người học | `BangNguoiHocTest` đọc `information_schema` | Bảng mới có `user_id` hay `owner_user_id` phải vào danh sách xoá, giữ hay xử lý riêng của test này |
+| Tự kiểm | `tools/tu-kiem/tu_kiem_g5.py` (23 mục, mốc 08/12), `tu_kiem_cong.py` dùng chung với `tu_kiem_g3.py` | Đổi tên file test trong danh sách thì sửa ở đây |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**
