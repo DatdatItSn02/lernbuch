@@ -34,8 +34,8 @@
       "so_cho": 5,
       "duong": [
         "/",
-        "/app",
-        "/sitemap.xml"
+        "/en/grammatik",
+        "/quyen-rieng-tu"
       ],
       "ly_do": "CSP style-src 'unsafe-inline': Tailwind và React đặt style trực tiếp trên phần tử (style={...}); script vẫn chỉ chạy theo nonce"
     },
@@ -83,20 +83,7 @@
       "so_cho": 5,
       "duong": [
         "/",
-        "/app"
-      ],
-      "ly_do": null
-    },
-    {
-      "ma": "90027",
-      "ref": "90027",
-      "ten": "Cookie Slack Detector",
-      "muc": "Low",
-      "so_cho": 3,
-      "duong": [
-        "/",
-        "/admin",
-        "/api"
+        "/quyen-rieng-tu"
       ],
       "ly_do": null
     },
@@ -105,10 +92,10 @@
       "ref": "90004-2",
       "ten": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
       "muc": "Low",
-      "so_cho": 4,
+      "so_cho": 5,
       "duong": [
         "/",
-        "/dieu-khoan",
+        "/en/grammatik",
         "/quyen-rieng-tu"
       ],
       "ly_do": null
@@ -121,8 +108,8 @@
       "so_cho": 5,
       "duong": [
         "/",
-        "/dieu-khoan",
-        "/quyen-rieng-tu"
+        "/quyen-rieng-tu",
+        "/robots.txt"
       ],
       "ly_do": null
     },
@@ -133,7 +120,7 @@
       "muc": "Low",
       "so_cho": 5,
       "duong": [
-        "/build/assets/taiKhoan-JrVmCfay.js",
+        "/build/assets/taiKhoan-heTntwGR.js",
         "/js/filament/actions/actions.js",
         "/js/filament/notifications/notifications.js"
       ],
@@ -147,8 +134,8 @@
       "so_cho": 5,
       "duong": [
         "/",
-        "/dieu-khoan",
-        "/quyen-rieng-tu"
+        "/quyen-rieng-tu",
+        "/robots.txt"
       ],
       "ly_do": null
     },
@@ -170,9 +157,9 @@
       "muc": "Low",
       "so_cho": 5,
       "duong": [
-        "/build/assets/app-CGVd5jYZ.css",
-        "/fonts/filament/filament/inter/index.css",
-        "/icons/icon-192.png"
+        "/build/assets/app-Bs3U7JPI.css",
+        "/build/assets/taiKhoan-heTntwGR.js",
+        "/fonts/filament/filament/inter/index.css"
       ],
       "ly_do": null
     }
@@ -183,7 +170,7 @@
       "ref": "10050-2",
       "ten": "Retrieved from Cache",
       "muc": "Informational",
-      "so_cho": 2,
+      "so_cho": 1,
       "duong": [
         "/ui/v1/icons/mail/images/favicon_gmail_2026_v2.ico"
       ],
@@ -196,9 +183,8 @@
       "muc": "Informational",
       "so_cho": 5,
       "duong": [
-        "/api/v1",
-        "/api/v1/bai-tap",
-        "/api/v1/bai-tap/dien-cau"
+        "/api/v1/hoc/phien",
+        "/api/v1/toi/cai-dat"
       ],
       "ly_do": null
     },
@@ -218,10 +204,10 @@
       "ref": "90027",
       "ten": "Cookie Slack Detector",
       "muc": "Informational",
-      "so_cho": 2,
+      "so_cho": 5,
       "duong": [
         "/api/v1/hoc/phien",
-        "/ngon-ngu"
+        "/api/v1/toi/cai-dat"
       ],
       "ly_do": null
     },
@@ -230,8 +216,9 @@
       "ref": "120000-1",
       "ten": "Information Disclosure - Information in Browser localStorage",
       "muc": "Informational",
-      "so_cho": 2,
+      "so_cho": 4,
       "duong": [
+        "/app/cai-dat",
         "/app/hom-nay"
       ],
       "ly_do": null
@@ -243,7 +230,7 @@
       "muc": "Informational",
       "so_cho": 2,
       "duong": [
-        "/build/assets/main-C-EIVyWK.js"
+        "/build/assets/main-COVbCMnT.js"
       ],
       "ly_do": null
     },
@@ -269,7 +256,7 @@
       "duong": [
         "/",
         "/dieu-khoan",
-        "/quyen-rieng-tu"
+        "/en"
       ],
       "ly_do": null
     },
@@ -278,7 +265,7 @@
       "ref": "10112",
       "ten": "Session Management Response Identified",
       "muc": "Informational",
-      "so_cho": 8,
+      "so_cho": 10,
       "duong": [
         "/",
         "/admin",
@@ -293,9 +280,9 @@
       "muc": "Informational",
       "so_cho": 4,
       "duong": [
-        "/build/assets/app-CGVd5jYZ.css",
-        "/icons/icon-192.png",
-        "/manifest.webmanifest"
+        "/en/grammatik",
+        "/manifest.webmanifest",
+        "/robots.txt"
       ],
       "ly_do": null
     },
@@ -307,8 +294,8 @@
       "so_cho": 5,
       "duong": [
         "/",
-        "/admin/login",
-        "/api/v1/hoc/phien"
+        "/api/v1/hoc/phien",
+        "/api/v1/toi/cai-dat"
       ],
       "ly_do": null
     }

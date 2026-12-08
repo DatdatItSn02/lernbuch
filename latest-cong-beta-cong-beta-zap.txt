@@ -1,16 +1,16 @@
 workflow: cong-beta  job: cong-beta-zap  status: success
-commit: b88dfb0e473031c84214b9cb2437d8a4ffd90f80  ref: main  run: 47268439399
+commit: d9bbb2bda465cdf78ff73e9c4a7cc59887304218  ref: main  run: 48141290280
 
 ✔ gitleaks: 0 phát hiện trong toàn bộ lịch sử
 ✔ Medium 10055-10 CSP: script-src unsafe-eval: đã có lý do (CSP script-src 'unsafe-eval' chỉ ở trang quản trị: Alpine (Filament, Livewire) dựng biểu thức bằng eval; trang quản trị chỉ nhân viên đăng nhập mới vào)
 ✔ Medium 10055-5 CSP: script-src unsafe-inline: đã có lý do (CSP script-src 'unsafe-inline' (và 'unsafe-eval') chỉ ở trang quản trị: Filament, Livewire, Alpine cần script viết thẳng; trang quản trị chỉ nhân viên đăng nhập mới vào)
 ✔ Medium 10055-6 CSP: style-src unsafe-inline: đã có lý do (CSP style-src 'unsafe-inline': Tailwind và React đặt style trực tiếp trên phần tử (style={...}); script vẫn chỉ chạy theo nonce)
-KẾT QUẢ ZAP baseline: đạt · 0 High · 0 Medium chưa có lý do · 3 Medium có lý do · 8 Low · 8 Info
+KẾT QUẢ ZAP baseline: đạt · 0 High · 0 Medium chưa có lý do · 3 Medium có lý do · 6 Low · 7 Info
 ✔ Medium 10055-10 CSP: script-src unsafe-eval: đã có lý do (CSP script-src 'unsafe-eval' chỉ ở trang quản trị: Alpine (Filament, Livewire) dựng biểu thức bằng eval; trang quản trị chỉ nhân viên đăng nhập mới vào)
 ✔ Medium 10055-5 CSP: script-src unsafe-inline: đã có lý do (CSP script-src 'unsafe-inline' (và 'unsafe-eval') chỉ ở trang quản trị: Filament, Livewire, Alpine cần script viết thẳng; trang quản trị chỉ nhân viên đăng nhập mới vào)
 ✔ Medium 10055-6 CSP: style-src unsafe-inline: đã có lý do (CSP style-src 'unsafe-inline': Tailwind và React đặt style trực tiếp trên phần tử (style={...}); script vẫn chỉ chạy theo nonce)
 ✔ Medium 90028-1 Insecure HTTP Method - DELETE: đã có lý do (DELETE là cách API REST xoá dữ liệu của chính người học (lịch sử tra từ, cuộc trò chuyện AI, bài AI); cần đăng nhập, XSRF và chỉ xoá được mục của mình (DuLieuNguoiKhacTest))
-KẾT QUẢ ZAP chu-dong: đạt · 0 High · 0 Medium chưa có lý do · 4 Medium có lý do · 10 Low · 11 Info
+KẾT QUẢ ZAP chu-dong: đạt · 0 High · 0 Medium chưa có lý do · 4 Medium có lý do · 9 Low · 11 Info
 KẾT QUẢ bảo mật: đạt (gitleaks 0, baseline đạt, chủ động đạt)
 
 ----- cuối log -----
@@ -18,15 +18,15 @@ KẾT QUẢ bảo mật: đạt (gitleaks 0, baseline đạt, chủ động đ�
 ✔ Medium 10055-10 CSP: script-src unsafe-eval: đã có lý do (CSP script-src 'unsafe-eval' chỉ ở trang quản trị: Alpine (Filament, Livewire) dựng biểu thức bằng eval; trang quản trị chỉ nhân viên đăng nhập mới vào)
 ✔ Medium 10055-5 CSP: script-src unsafe-inline: đã có lý do (CSP script-src 'unsafe-inline' (và 'unsafe-eval') chỉ ở trang quản trị: Filament, Livewire, Alpine cần script viết thẳng; trang quản trị chỉ nhân viên đăng nhập mới vào)
 ✔ Medium 10055-6 CSP: style-src unsafe-inline: đã có lý do (CSP style-src 'unsafe-inline': Tailwind và React đặt style trực tiếp trên phần tử (style={...}); script vẫn chỉ chạy theo nonce)
-   Low: 10044-1 Big Redirect Detected (Potential Sensitive Information Leak); 10010 Cookie No HttpOnly Flag; 90004-2 Cross-Origin-Embedder-Policy Header Missing or Invalid; 90004-1 Cross-Origin-Resource-Policy Header Missing or Invalid; 10063-1 Permissions Policy Header Not Set; 10035-1 Strict-Transport-Security Header Not Set; 10096 Timestamp Disclosure - Unix; 10021 X-Content-Type-Options Header Missing
-   Info: 10029 Cookie Poisoning; 120000-1 Information Disclosure - Information in Browser localStorage; 10027 Information Disclosure - Suspicious Comments; 10109 Modern Web Application; 10049-1 Non-Storable Content; 10015 Re-examine Cache-control Directives; 10112 Session Management Response Identified; 10049-3 Storable and Cacheable Content
-KẾT QUẢ ZAP baseline: đạt · 0 High · 0 Medium chưa có lý do · 3 Medium có lý do · 8 Low · 8 Info
+   Low: 10044-1 Big Redirect Detected (Potential Sensitive Information Leak); 10010 Cookie No HttpOnly Flag; 90004-2 Cross-Origin-Embedder-Policy Header Missing or Invalid; 90004-1 Cross-Origin-Resource-Policy Header Missing or Invalid; 10035-1 Strict-Transport-Security Header Not Set; 10021 X-Content-Type-Options Header Missing
+   Info: 10111 Authentication Request Identified; 10029 Cookie Poisoning; 10109 Modern Web Application; 10049-1 Non-Storable Content; 10015 Re-examine Cache-control Directives; 10112 Session Management Response Identified; 10049-3 Storable and Cacheable Content
+KẾT QUẢ ZAP baseline: đạt · 0 High · 0 Medium chưa có lý do · 3 Medium có lý do · 6 Low · 7 Info
 App trong runner: /up trả 200
 ✔ Medium 10055-10 CSP: script-src unsafe-eval: đã có lý do (CSP script-src 'unsafe-eval' chỉ ở trang quản trị: Alpine (Filament, Livewire) dựng biểu thức bằng eval; trang quản trị chỉ nhân viên đăng nhập mới vào)
 ✔ Medium 10055-5 CSP: script-src unsafe-inline: đã có lý do (CSP script-src 'unsafe-inline' (và 'unsafe-eval') chỉ ở trang quản trị: Filament, Livewire, Alpine cần script viết thẳng; trang quản trị chỉ nhân viên đăng nhập mới vào)
 ✔ Medium 10055-6 CSP: style-src unsafe-inline: đã có lý do (CSP style-src 'unsafe-inline': Tailwind và React đặt style trực tiếp trên phần tử (style={...}); script vẫn chỉ chạy theo nonce)
 ✔ Medium 90028-1 Insecure HTTP Method - DELETE: đã có lý do (DELETE là cách API REST xoá dữ liệu của chính người học (lịch sử tra từ, cuộc trò chuyện AI, bài AI); cần đăng nhập, XSRF và chỉ xoá được mục của mình (DuLieuNguoiKhacTest))
-   Low: 10035-1 Strict-Transport-Security Header Not Set; 10044-1 Big Redirect Detected (Potential Sensitive Information Leak); 10010 Cookie No HttpOnly Flag; 90027 Cookie Slack Detector; 90004-2 Cross-Origin-Embedder-Policy Header Missing or Invalid; 90004-1 Cross-Origin-Resource-Policy Header Missing or Invalid; 10063-1 Permissions Policy Header Not Set; 10037 Server Leaks Information via "X-Powered-By" HTTP Response Header Field(s); 10096 Timestamp Disclosure - Unix; 10021 X-Content-Type-Options Header Missing
+   Low: 10035-1 Strict-Transport-Security Header Not Set; 10044-1 Big Redirect Detected (Potential Sensitive Information Leak); 10010 Cookie No HttpOnly Flag; 90004-2 Cross-Origin-Embedder-Policy Header Missing or Invalid; 90004-1 Cross-Origin-Resource-Policy Header Missing or Invalid; 10063-1 Permissions Policy Header Not Set; 10037 Server Leaks Information via "X-Powered-By" HTTP Response Header Field(s); 10096 Timestamp Disclosure - Unix; 10021 X-Content-Type-Options Header Missing
    Info: 10050-2 Retrieved from Cache; 40040-1 CORS Header; 10029 Cookie Poisoning; 90027 Cookie Slack Detector; 120000-1 Information Disclosure - Information in Browser localStorage; 10027 Information Disclosure - Suspicious Comments; 10109 Modern Web Application; 10049-1 Non-Storable Content; 10112 Session Management Response Identified; 10049-3 Storable and Cacheable Content; 10104 User Agent Fuzzer
-KẾT QUẢ ZAP chu-dong: đạt · 0 High · 0 Medium chưa có lý do · 4 Medium có lý do · 10 Low · 11 Info
+KẾT QUẢ ZAP chu-dong: đạt · 0 High · 0 Medium chưa có lý do · 4 Medium có lý do · 9 Low · 11 Info
 KẾT QUẢ bảo mật: đạt (gitleaks 0, baseline đạt, chủ động đạt)
