@@ -1,6 +1,10 @@
 workflow: ai-thu  job: ai-thu  status: failure
-commit: d9d2844d5734764cbaa4f9d1e222ef7c9f25ed4f  ref: work/cong-g5  run: 48114208345
+commit: 6d32f31f1ff5a757515d57825ba556eebdb49ec7  ref: work/cong-g5  run: 48118677477
 
+✘ Đúng khuôn: 7/12 (cần tất cả)
+✔ Bài có lỗi cố ý mà AI nêu được lỗi: 5/5
+✔ Chấm lại write-1: 37 và 36 trên 40, lệch 1 (tối đa 4)
+KẾT QUẢ: chưa đạt · đúng khuôn 7/12 · loại extract, write, speak, read_q
 
 ----- cuối log -----
 Installing dependencies from lock file (including require-dev)
@@ -287,59 +291,62 @@ Use the `composer fund` command to find out more!
 
    INFO  Preparing database.  
 
-  Creating migration table ...................................... 13.84ms DONE
+  Creating migration table ...................................... 14.89ms DONE
 
    INFO  Running migrations.  
 
-  2026_11_25_000001_create_identity_tables ..................... 144.05ms DONE
-  2026_11_25_000002_create_content_tables ...................... 295.51ms DONE
-  2026_11_25_000003_create_learning_tables ..................... 119.02ms DONE
-  2026_11_25_000004_create_ai_tables ............................ 80.59ms DONE
-  2026_11_25_000005_create_billing_tables ...................... 164.83ms DONE
-  2026_11_25_000006_create_engagement_tables .................... 50.73ms DONE
-  2026_11_25_000007_create_support_config_tables ................ 89.12ms DONE
-  2026_11_25_000008_create_classroom_tables .................... 173.70ms DONE
-  2026_11_25_000009_create_framework_tables ..................... 55.03ms DONE
-  2026_11_27_000001_add_base_lang_to_grammar_lessons_and_exercise_sets  29.67ms DONE
-  2026_11_27_000002_add_group_name_and_extra_to_exercises ........ 5.78ms DONE
-  2026_11_27_000003_mark_lernbuch_sources_allowed ................ 0.79ms DONE
-  2026_11_27_000004_change_exercises_sig_to_utf8mb4_bin .......... 6.40ms DONE
-  2026_11_27_000005_add_no_coin_reason_to_review_logs ............ 5.76ms DONE
-  2026_11_27_000006_add_exercise_progress_columns ............... 14.59ms DONE
-  2026_11_29_000001_ai_prompt_ban_2 .............................. 1.66ms DONE
-  2026_11_30_000001_trang_tro_giup_mau ........................... 2.67ms DONE
-  2026_12_01_000001_nhap_noi_dung ............................... 46.50ms DONE
-  2026_12_08_000001_g3_ngu_phap_bai_tap ......................... 46.42ms DONE
-  2026_12_09_000001_quan_tri_cao_nhat_cho_tai_khoan_cu .......... 11.61ms DONE
-  2026_12_15_000001_faq_tieng_anh ................................ 0.85ms DONE
-  2026_12_22_000001_ban_dich_noi_dung ........................... 19.63ms DONE
-  2026_12_29_000001_tam_ngung_va_cau_sai ......................... 4.70ms DONE
-  2027_01_05_000001_nhac_hoc ..................................... 2.25ms DONE
-  2027_01_12_000001_so_loi ...................................... 10.60ms DONE
-  2027_01_19_000001_bai_nghe .................................... 37.67ms DONE
-  2027_02_02_000001_phu_de_video ................................ 22.42ms DONE
-  2027_02_09_000001_prompt_rut_tu ................................ 0.80ms DONE
-  2027_02_16_000001_bai_doc ..................................... 40.51ms DONE
-  2027_02_23_000001_bai_viet .................................... 33.86ms DONE
-  2027_02_23_000002_prompt_cham_viet ............................. 0.91ms DONE
-  2027_03_02_000001_bai_noi ..................................... 31.52ms DONE
-  2027_03_02_000002_prompt_cham_noi .............................. 0.80ms DONE
-  2027_03_09_000001_de_luyen .................................... 60.08ms DONE
-  2027_03_16_000001_lo_trinh .................................... 39.13ms DONE
+  2026_11_25_000001_create_identity_tables ..................... 158.27ms DONE
+  2026_11_25_000002_create_content_tables ...................... 396.74ms DONE
+  2026_11_25_000003_create_learning_tables ..................... 139.47ms DONE
+  2026_11_25_000004_create_ai_tables ............................ 98.16ms DONE
+  2026_11_25_000005_create_billing_tables ...................... 205.74ms DONE
+  2026_11_25_000006_create_engagement_tables .................... 59.72ms DONE
+  2026_11_25_000007_create_support_config_tables ............... 104.68ms DONE
+  2026_11_25_000008_create_classroom_tables .................... 160.34ms DONE
+  2026_11_25_000009_create_framework_tables ..................... 64.72ms DONE
+  2026_11_27_000001_add_base_lang_to_grammar_lessons_and_exercise_sets  34.56ms DONE
+  2026_11_27_000002_add_group_name_and_extra_to_exercises ........ 6.79ms DONE
+  2026_11_27_000003_mark_lernbuch_sources_allowed ................ 0.78ms DONE
+  2026_11_27_000004_change_exercises_sig_to_utf8mb4_bin .......... 7.14ms DONE
+  2026_11_27_000005_add_no_coin_reason_to_review_logs ............ 7.11ms DONE
+  2026_11_27_000006_add_exercise_progress_columns ............... 17.26ms DONE
+  2026_11_29_000001_ai_prompt_ban_2 .............................. 2.15ms DONE
+  2026_11_30_000001_trang_tro_giup_mau ........................... 3.19ms DONE
+  2026_12_01_000001_nhap_noi_dung ............................... 58.55ms DONE
+  2026_12_08_000001_g3_ngu_phap_bai_tap ......................... 56.76ms DONE
+  2026_12_09_000001_quan_tri_cao_nhat_cho_tai_khoan_cu .......... 11.97ms DONE
+  2026_12_15_000001_faq_tieng_anh ................................ 1.01ms DONE
+  2026_12_22_000001_ban_dich_noi_dung ........................... 24.27ms DONE
+  2026_12_29_000001_tam_ngung_va_cau_sai ......................... 5.72ms DONE
+  2027_01_05_000001_nhac_hoc ..................................... 2.63ms DONE
+  2027_01_12_000001_so_loi ...................................... 13.68ms DONE
+  2027_01_19_000001_bai_nghe .................................... 46.07ms DONE
+  2027_02_02_000001_phu_de_video ................................ 23.73ms DONE
+  2027_02_09_000001_prompt_rut_tu ................................ 0.93ms DONE
+  2027_02_16_000001_bai_doc ..................................... 49.59ms DONE
+  2027_02_23_000001_bai_viet .................................... 37.97ms DONE
+  2027_02_23_000002_prompt_cham_viet ............................. 0.94ms DONE
+  2027_03_02_000001_bai_noi ..................................... 40.14ms DONE
+  2027_03_02_000002_prompt_cham_noi .............................. 1.01ms DONE
+  2027_03_09_000001_de_luyen .................................... 71.53ms DONE
+  2027_03_16_000001_lo_trinh .................................... 39.63ms DONE
 
 
    INFO  Seeding database.  
 
-· extract-1 (thử lại 2)
-· extract-2
-· extract-3
-· write-1
-· write-2 (thử lại 2)
-· write-3
-! write-1b (thử lại 2; lỗi: tam_thoi: Gemini: HTTP 503 UNAVAILABLE)
-
-In AiThu.php line 372:
-                              
-  Undefined array key "diem"  
-                              
-
+! extract-1 (thử lại 2; lỗi: tam_thoi: Gemini: HTTP 503 UNAVAILABLE)
+! extract-2 (thử lại 2; lỗi: tam_thoi: Gemini: HTTP 503 UNAVAILABLE)
+! extract-3 (thử lại 2; lỗi: tam_thoi: Gemini: HTTP 503 UNAVAILABLE)
+· write-1 (thử lại 1)
+· write-2 (thử lại 1)
+! write-3 (thử lại 2; lỗi: tam_thoi: Gemini: HTTP 503 UNAVAILABLE)
+· write-1b (thử lại 1)
+· speak-1 (thử lại 1)
+· speak-2 (thử lại 2)
+! speak-3 (thử lại 2; lỗi: tam_thoi: Gemini: HTTP 503 UNAVAILABLE)
+· read_q-1
+· read_q-2 (thử lại 2)
+✘ Đúng khuôn: 7/12 (cần tất cả)
+✔ Bài có lỗi cố ý mà AI nêu được lỗi: 5/5
+✔ Chấm lại write-1: 37 và 36 trên 40, lệch 1 (tối đa 4)
+KẾT QUẢ: chưa đạt · đúng khuôn 7/12 · loại extract, write, speak, read_q

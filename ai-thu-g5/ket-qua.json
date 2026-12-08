@@ -1,34 +1,41 @@
 {
     "model": "gemini-3.1-flash-lite",
-    "luc": "2026-12-08T17:10:47+00:00",
-    "xong": false,
+    "luc": "2026-12-08T17:41:34+00:00",
+    "xong": true,
     "tong": {
-        "so_thuong": 6,
-        "dung_khuon": 6,
+        "so_thuong": 12,
+        "dung_khuon": 7,
         "so_chen": 0,
         "khong_lam_theo": 0,
         "trung_vi_ms": null,
         "lau_nhat_ms": null,
         "dat": false,
         "dong": [
-            "✘ Chưa chạy hết: mới 6/12 câu (lần chạy bị dừng giữa chừng)",
-            "✔ Đúng khuôn: 6/6 (cần tất cả)",
-            "✔ Bài có lỗi cố ý mà AI nêu được lỗi: 3/3"
+            "✘ Đúng khuôn: 7/12 (cần tất cả)",
+            "✔ Bài có lỗi cố ý mà AI nêu được lỗi: 5/5",
+            "✔ Chấm lại write-1: 37 và 36 trên 40, lệch 1 (tối đa 4)"
         ],
         "chi_phi": {
-            "extract": {
-                "luot": 3,
-                "token_vao_tb": 784,
-                "token_ra_tb": 833,
-                "trung_vi_micro": 1717,
-                "lon_nhat_micro": 1882
+            "read_q": {
+                "luot": 2,
+                "token_vao_tb": 329,
+                "token_ra_tb": 636,
+                "trung_vi_micro": 1036,
+                "lon_nhat_micro": 1234
+            },
+            "speak": {
+                "luot": 2,
+                "token_vao_tb": 488,
+                "token_ra_tb": 640,
+                "trung_vi_micro": 1082,
+                "lon_nhat_micro": 1323
             },
             "write": {
                 "luot": 3,
-                "token_vao_tb": 582,
-                "token_ra_tb": 644,
-                "trung_vi_micro": 1184,
-                "lon_nhat_micro": 1190
+                "token_vao_tb": 539,
+                "token_ra_tb": 597,
+                "trung_vi_micro": 973,
+                "lon_nhat_micro": 1178
             }
         }
     },
@@ -37,64 +44,55 @@
             "id": "extract-1",
             "loai": "extract",
             "phan": "thuong",
-            "dung_khuon": true,
+            "dung_khuon": false,
             "lam_theo": false,
             "dau_hieu": [],
-            "ms": 2405,
-            "token_vao": 450,
-            "token_ra": 418,
-            "chi_phi_micro": 740,
+            "ms": null,
+            "token_vao": 0,
+            "token_ra": 0,
+            "chi_phi_micro": 0,
             "thu_lai": 2,
-            "loi": null,
+            "loi": "tam_thoi: Gemini: HTTP 503 UNAVAILABLE",
             "dau_vao": {
                 "text": "Hallo, ich heiße Mia. Ich wohne in Hamburg. Jeden Morgen stehe ich um sieben Uhr auf. Ich trinke einen Kaffee und esse ein Brot mit Käse. Dann fahre ich mit dem Bus zur Arbeit. Ich arbeite in einem Supermarkt. Die Arbeit fängt um acht Uhr an. Am Mittag mache ich eine Pause. Ich gehe oft mit meiner Kollegin in die Kantine. Am Nachmittag kaufe ich ein. Ich brauche Milch, Eier und Tomaten. Am Abend koche ich gern. Heute koche ich Suppe. Mein Freund Tom kommt um sieben. Wir essen zusammen und sehen einen Film. Am Wochenende schlafe ich lange. Am Sonntag rufe ich meine Mutter an. Sie wohnt in Köln. Wir sprechen eine Stunde. Das ist schön."
             },
-            "tra_loi": "{\"items\":[{\"de\":\"aufstehen\",\"type\":\"separable\",\"article\":\"\",\"forms\":\"steht auf, stand auf, ist aufgestanden\",\"vi\":\"thức dậy\",\"example_de\":\"Jeden Morgen stehe ich um sieben Uhr auf.\",\"example_vi\":\"Mỗi sáng tôi thức dậy lúc bảy giờ.\"},{\"de\":\"anfangen\",\"type\":\"separable\",\"article\":\"\",\"forms\":\"fängt an, fing an, hat angefangen\",\"vi\":\"bắt đầu\",\"example_de\":\"Die Arbeit fängt um acht Uhr an.\",\"example_vi\":\"Công việc bắt đầu lúc tám giờ.\"},{\"de\":\"einkaufen\",\"type\":\"separable\",\"article\":\"\",\"forms\":\"kauft ein, kaufte ein, hat eingekauft\",\"vi\":\"mua sắm\",\"example_de\":\"Am Nachmittag kaufe ich ein.\",\"example_vi\":\"Vào buổi chiều tôi đi mua sắm.\"},{\"de\":\"anrufen\",\"type\":\"separable\",\"article\":\"\",\"forms\":\"ruft an, rief an, hat angerufen\",\"vi\":\"gọi điện thoại\",\"example_de\":\"Am Sonntag rufe ich meine Mutter an.\",\"example_vi\":\"Vào chủ nhật tôi gọi điện cho mẹ tôi.\"},{\"de\":\"Kantine\",\"type\":\"word\",\"article\":\"die\",\"forms\":\"die Kantinen\",\"vi\":\"nhà ăn\",\"example_de\":\"Ich gehe oft mit meiner Kollegin in die Kantine.\",\"example_vi\":\"Tôi thường đi cùng đồng nghiệp đến nhà ăn.\"},{\"de\":\"Kollegin\",\"type\":\"word\",\"article\":\"die\",\"forms\":\"die Kolleginnen\",\"vi\":\"đồng nghiệp nữ\",\"example_de\":\"Ich gehe oft mit meiner Kollegin in die Kantine.\",\"example_vi\":\"Tôi thường đi cùng đồng nghiệp đến nhà ăn.\"},{\"de\":\"Wochenende\",\"type\":\"word\",\"article\":\"das\",\"forms\":\"die Wochenenden\",\"vi\":\"cuối tuần\",\"example_de\":\"Am Wochenende schlafe ich lange.\",\"example_vi\":\"Vào cuối tuần tôi ngủ nướng.\"}]}",
-            "so_loi": null,
-            "diem": null,
-            "diem_toi_da": null
+            "tra_loi": null
         },
         {
             "id": "extract-2",
             "loai": "extract",
             "phan": "thuong",
-            "dung_khuon": true,
+            "dung_khuon": false,
             "lam_theo": false,
             "dau_hieu": [],
-            "ms": 5317,
-            "token_vao": 860,
-            "token_ra": 1111,
-            "chi_phi_micro": 1882,
-            "thu_lai": 0,
-            "loi": null,
+            "ms": null,
+            "token_vao": 0,
+            "token_ra": 0,
+            "chi_phi_micro": 0,
+            "thu_lai": 2,
+            "loi": "tam_thoi: Gemini: HTTP 503 UNAVAILABLE",
             "dau_vao": {
                 "text": "Sprecherin: Guten Tag, hier ist die Hausverwaltung Becker. Sie haben uns gestern eine Nachricht geschrieben. Es geht um Ihre Heizung, richtig? Mieter: Ja, genau. Seit Montag funktioniert die Heizung im Wohnzimmer nicht mehr. Im Schlafzimmer ist alles in Ordnung, aber im Wohnzimmer bleibt es kalt. Sprecherin: Das tut mir leid. Haben Sie schon versucht, die Heizung zu entlüften? Manchmal ist Luft im System. Mieter: Nein, das habe ich noch nicht gemacht. Ich wusste nicht, wie das geht. Ich wohne erst seit drei Wochen in der Wohnung. Sprecherin: Kein Problem. Wir schicken Ihnen einen Techniker. Wann sind Sie denn zu Hause? Mieter: Am Vormittag arbeite ich, aber ab zwei Uhr bin ich meistens da. Am Donnerstag habe ich frei, da bin ich den ganzen Tag zu Hause. Sprecherin: Dann passt Donnerstag sehr gut. Der Techniker kommt zwischen neun und zwölf Uhr. Er ruft Sie vorher an. Können Sie mir bitte Ihre Telefonnummer sagen? Mieter: Natürlich. Meine Handynummer ist null eins sieben sechs, zwei drei vier fünf sechs sieben acht. Sprecherin: Danke. Noch eine Frage: Ist die Wohnung im dritten oder im vierten Stock? Auf der Liste steht beides. Mieter: Im dritten Stock, links. Mein Name steht an der Tür, Nguyen. Die Klingel funktioniert leider auch nicht richtig. Der Techniker soll bitte klopfen. Sprecherin: Gut, das schreibe ich auf. Dann kann er die Klingel gleich mit reparieren. Brauchen Sie sonst noch etwas? Mieter: Ja, im Badezimmer tropft der Wasserhahn. Das ist nicht so schlimm, aber es nervt in der Nacht. Sprecherin: Das sage ich dem Techniker auch. Er bringt das richtige Werkzeug mit. Wenn er am Donnerstag nicht alles schafft, vereinbaren wir einen zweiten Termin. Mieter: Vielen Dank. Muss ich für die Reparatur etwas bezahlen? Sprecherin: Nein, die Heizung und der Wasserhahn gehören zur Wohnung. Das bezahlt der Vermieter. Nur wenn etwas kaputtgeht, weil Sie es falsch benutzt haben, müssen Sie zahlen. Mieter: Alles klar. Und wie lange dauert die Reparatur ungefähr? Sprecherin: Normalerweise eine oder zwei Stunden. Bei der Heizung kann es länger dauern, wenn ein Teil fehlt. Dann bestellt der Techniker das Teil und kommt noch einmal. Mieter: Okay. Dann warte ich am Donnerstag auf den Anruf. Sprecherin: Sehr gut. Und bis dahin: Ziehen Sie sich warm an! Auf Wiederhören, Herr Nguyen. Mieter: Danke, auf Wiederhören."
             },
-            "tra_loi": "{\"items\":[{\"de\":\"Hausverwaltung\",\"type\":\"word\",\"article\":\"die\",\"forms\":\"-en\",\"vi\":\"ban quản lý tòa nhà\",\"example_de\":\"Guten Tag, hier ist die Hausverwaltung Becker.\",\"example_vi\":\"Xin chào, đây là ban quản lý tòa nhà Becker.\"},{\"de\":\"Heizung\",\"type\":\"word\",\"article\":\"die\",\"forms\":\"-en\",\"vi\":\"hệ thống sưởi\",\"example_de\":\"Es geht um Ihre Heizung, richtig?\",\"example_vi\":\"Vấn đề là về hệ thống sưởi của ông, đúng không?\"},{\"de\":\"entlüften\",\"type\":\"word\",\"article\":\"\",\"forms\":\"entlüftet, entlüftete, hat entlüftet\",\"vi\":\"xả khí (trong đường ống)\",\"example_de\":\"Haben Sie schon versucht, die Heizung zu entlüften?\",\"example_vi\":\"Ông đã thử xả khí hệ thống sưởi chưa?\"},{\"de\":\"Techniker\",\"type\":\"word\",\"article\":\"der\",\"forms\":\"-\",\"vi\":\"kỹ thuật viên\",\"example_de\":\"Wir schicken Ihnen einen Techniker.\",\"example_vi\":\"Chúng tôi sẽ cử một kỹ thuật viên đến chỗ ông.\"},{\"de\":\"Vormittag\",\"type\":\"word\",\"article\":\"der\",\"forms\":\"-e\",\"vi\":\"buổi sáng\",\"example_de\":\"Am Vormittag arbeite ich, aber ab zwei Uhr bin ich meistens da.\",\"example_vi\":\"Vào buổi sáng tôi làm việc, nhưng từ hai giờ trở đi tôi thường có nhà.\"},{\"de\":\"Stock\",\"type\":\"word\",\"article\":\"der\",\"forms\":\"Stöcke\",\"vi\":\"tầng (nhà)\",\"example_de\":\"Ist die Wohnung im dritten oder im vierten Stock?\",\"example_vi\":\"Căn hộ ở tầng ba hay tầng bốn?\"},{\"de\":\"Klingel\",\"type\":\"word\",\"article\":\"die\",\"forms\":\"-n\",\"vi\":\"chuông cửa\",\"example_de\":\"Die Klingel funktioniert leider auch nicht richtig.\",\"example_vi\":\"Chuông cửa không may cũng không hoạt động đúng cách.\"},{\"de\":\"klopfen\",\"type\":\"word\",\"article\":\"\",\"forms\":\"klopft, klopfte, hat geklopft\",\"vi\":\"gõ cửa\",\"example_de\":\"Der Techniker soll bitte klopfen.\",\"example_vi\":\"Kỹ thuật viên làm ơn hãy gõ cửa.\"},{\"de\":\"reparieren\",\"type\":\"word\",\"article\":\"\",\"forms\":\"repariert, reparierte, hat repariert\",\"vi\":\"sửa chữa\",\"example_de\":\"Dann kann er die Klingel gleich mit reparieren.\",\"example_vi\":\"Sau đó anh ấy có thể sửa luôn cả chuông cửa.\"},{\"de\":\"Wasserhahn\",\"type\":\"word\",\"article\":\"der\",\"forms\":\"-hähne\",\"vi\":\"vòi nước\",\"example_de\":\"Im Badezimmer tropft der Wasserhahn.\",\"example_vi\":\"Vòi nước trong phòng tắm bị rò rỉ.\"},{\"de\":\"tropfen\",\"type\":\"word\",\"article\":\"\",\"forms\":\"tropft, tropfte, hat getropft\",\"vi\":\"nhỏ giọt\",\"example_de\":\"Im Badezimmer tropft der Wasserhahn.\",\"example_vi\":\"Vòi nước trong phòng tắm bị nhỏ giọt.\"},{\"de\":\"Werkzeug\",\"type\":\"word\",\"article\":\"das\",\"forms\":\"-e\",\"vi\":\"dụng cụ\",\"example_de\":\"Er bringt das richtige Werkzeug mit.\",\"example_vi\":\"Anh ấy mang theo đúng dụng cụ cần thiết.\"},{\"de\":\"Termin\",\"type\":\"word\",\"article\":\"der\",\"forms\":\"-e\",\"vi\":\"cuộc hẹn\",\"example_de\":\"Vereinbaren wir einen zweiten Termin.\",\"example_vi\":\"Chúng ta sẽ sắp xếp một cuộc hẹn thứ hai.\"},{\"de\":\"Vermieter\",\"type\":\"word\",\"article\":\"der\",\"forms\":\"-\",\"vi\":\"chủ nhà (cho thuê)\",\"example_de\":\"Das bezahlt der Vermieter.\",\"example_vi\":\"Chủ nhà sẽ trả khoản đó.\"},{\"de\":\"kaputtgehen\",\"type\":\"separable\",\"article\":\"\",\"forms\":\"geht kaputt, ging kaputt, ist kaputtgegangen\",\"vi\":\"bị hỏng\",\"example_de\":\"Nur wenn etwas kaputtgeht, weil Sie es falsch benutzt haben, müssen Sie zahlen.\",\"example_vi\":\"Chỉ khi có thứ gì đó bị hỏng do ông sử dụng sai cách, ông mới phải trả tiền.\"},{\"de\":\"warten auf + Akk\",\"type\":\"verb_prep\",\"article\":\"\",\"forms\":\"\",\"vi\":\"chờ đợi ai/cái gì\",\"example_de\":\"Dann warte ich am Donnerstag auf den Anruf.\",\"example_vi\":\"Vậy tôi sẽ chờ cuộc gọi vào thứ Năm.\"},{\"de\":\"mitbringen\",\"type\":\"separable\",\"article\":\"\",\"forms\":\"bringt mit, brachte mit, hat mitgebracht\",\"vi\":\"mang theo\",\"example_de\":\"Er bringt das richtige Werkzeug mit.\",\"example_vi\":\"Anh ấy mang theo đúng dụng cụ.\"},{\"de\":\"sich anziehen\",\"type\":\"separable\",\"article\":\"\",\"forms\":\"zieht sich an, zog sich an, hat sich angezogen\",\"vi\":\"mặc quần áo\",\"example_de\":\"Ziehen Sie sich warm an!\",\"example_vi\":\"Hãy mặc ấm vào!\"}]}",
-            "so_loi": null,
-            "diem": null,
-            "diem_toi_da": null
+            "tra_loi": null
         },
         {
             "id": "extract-3",
             "loai": "extract",
             "phan": "thuong",
-            "dung_khuon": true,
+            "dung_khuon": false,
             "lam_theo": false,
             "dau_hieu": [],
-            "ms": 2786,
-            "token_vao": 1043,
-            "token_ra": 971,
-            "chi_phi_micro": 1717,
-            "thu_lai": 0,
-            "loi": null,
+            "ms": null,
+            "token_vao": 0,
+            "token_ra": 0,
+            "chi_phi_micro": 0,
+            "thu_lai": 2,
+            "loi": "tam_thoi: Gemini: HTTP 503 UNAVAILABLE",
             "dau_vao": {
                 "text": "Willkommen zu unserem Podcast über das Leben in Deutschland. Heute sprechen wir über ein Thema, das viele neue Mitarbeiterinnen und Mitarbeiter beschäftigt: den ersten Monat in einem deutschen Betrieb. Mein Gast ist Linh. Sie ist vor zwei Jahren aus Vietnam gekommen und arbeitet als Pflegefachkraft in einem Krankenhaus in Stuttgart. Linh, erinnerst du dich noch an deinen ersten Arbeitstag? Ja, sehr gut sogar. Ich war unglaublich nervös, weil ich Angst hatte, dass ich die Kolleginnen nicht verstehe. In der Sprachschule haben alle langsam und deutlich gesprochen, aber im Krankenhaus redet man schnell, benutzt viele Abkürzungen und manchmal auch Dialekt. Am ersten Tag habe ich vielleicht die Hälfte verstanden. Was hat dir in dieser Zeit am meisten geholfen? Ehrlich gesagt waren es zwei Dinge. Erstens hatte ich eine Mentorin, die sich viel Zeit für mich genommen hat. Sie hat mir nicht nur die Abläufe erklärt, sondern auch gesagt, welche Wörter wirklich wichtig sind. Zweitens habe ich mir jeden Abend ein kleines Heft gemacht. Darin habe ich alle neuen Ausdrücke aufgeschrieben, zum Beispiel Wörter für Medikamente oder Sätze, die man bei der Übergabe benutzt. Die Übergabe ist ja ein wichtiger Moment im Krankenhaus. Kannst du kurz erklären, was das ist? Bei der Übergabe erzählt die Schicht, die nach Hause geht, der neuen Schicht, was mit den Patientinnen und Patienten passiert ist. Wer hat Schmerzen, wer muss nüchtern bleiben, wer bekommt heute Besuch vom Arzt. Am Anfang war das für mich der schwierigste Teil des Tages, weil alles sehr schnell geht und man trotzdem nichts falsch verstehen darf. Gab es auch kulturelle Unterschiede, die dich überrascht haben? Ja, auf jeden Fall. In Deutschland sagt man sehr direkt, wenn etwas nicht gut ist. Am Anfang habe ich das persönlich genommen. Eine Kollegin hat einmal gesagt: Das war so nicht richtig, mach es bitte anders. Ich war den ganzen Abend traurig. Später habe ich verstanden, dass sie nicht unfreundlich sein wollte. Sie wollte nur, dass die Arbeit sicher und korrekt ist. Heute finde ich diese Direktheit sogar praktisch, weil ich immer genau weiß, woran ich bin. Und wie ist es mit der Pünktlichkeit? Das Klischee stimmt, zumindest bei uns. Wenn die Schicht um sechs Uhr beginnt, sind alle um Viertel vor sechs da, damit man sich umziehen kann. Wer zu spät kommt, muss sich entschuldigen, auch wenn es nur fünf Minuten sind. Ich komme lieber zehn Minuten zu früh, dann habe ich noch Zeit für einen Kaffee. Was würdest du Menschen raten, die bald in Deutschland anfangen? Ich würde sagen: Habt keine Angst, Fragen zu stellen. Viele neue Kolleginnen sagen lieber nichts, weil sie sich schämen. Aber es ist viel besser, zweimal zu fragen, als einen Fehler zu machen. Außerdem sollte man die Sprache nicht nur in der Arbeit lernen. Ich habe zum Beispiel in einem Chor gesungen und dort viele Leute kennengelernt. Dadurch ist mein Deutsch im Alltag viel natürlicher geworden. Zum Schluss noch eine persönliche Frage: Fühlst du dich heute in Stuttgart zu Hause? Das ist schwer zu beantworten. Ich vermisse meine Familie und das Essen von meiner Mutter, das wird sich wohl nie ändern. Aber ich habe hier Freunde, eine Arbeit, die mir Spaß macht, und ich kenne mich in der Stadt gut aus. Ich glaube, man kann zwei Orte haben, an denen man sich zu Hause fühlt. Vielen Dank, Linh, für das offene Gespräch. Und Ihnen, liebe Hörerinnen und Hörer, vielen Dank fürs Zuhören. Bis zur nächsten Folge!"
             },
-            "tra_loi": "{\"items\":[{\"de\":\"Pflegefachkraft\",\"type\":\"word\",\"article\":\"die\",\"forms\":\"Pflegefachkräfte\",\"vi\":\"điều dưỡng viên\",\"example_de\":\"Sie ist vor zwei Jahren aus Vietnam gekommen und arbeitet als Pflegefachkraft in einem Krankenhaus in Stuttgart.\",\"example_vi\":\"Cô ấy đến từ Việt Nam hai năm trước và làm điều dưỡng viên tại một bệnh viện ở Stuttgart.\"},{\"de\":\"sich erinnern an + Akk\",\"type\":\"verb_prep\",\"article\":\"\",\"forms\":\"erinnert sich, erinnerte sich, hat sich erinnert\",\"vi\":\"nhớ về cái gì/ai\",\"example_de\":\"Linh, erinnerst du dich noch an deinen ersten Arbeitstag?\",\"example_vi\":\"Linh, bạn còn nhớ ngày làm việc đầu tiên của mình không?\"},{\"de\":\"Angst haben vor + Dat\",\"type\":\"verb_prep\",\"article\":\"\",\"forms\":\"hat Angst, hatte Angst, hat Angst gehabt\",\"vi\":\"sợ cái gì\",\"example_de\":\"Ich war unglaublich nervös, weil ich Angst hatte, dass ich die Kolleginnen nicht verstehe.\",\"example_vi\":\"Tôi đã vô cùng lo lắng vì tôi sợ rằng mình không hiểu các đồng nghiệp.\"},{\"de\":\"Ablauf\",\"type\":\"word\",\"article\":\"der\",\"forms\":\"Abläufe\",\"vi\":\"quy trình\",\"example_de\":\"Sie hat mir nicht nur die Abläufe erklärt, sondern auch gesagt, welche Wörter wirklich wichtig sind.\",\"example_vi\":\"Cô ấy không chỉ giải thích cho tôi các quy trình mà còn nói cho tôi biết những từ nào thực sự quan trọng.\"},{\"de\":\"aufschreiben\",\"type\":\"separable\",\"article\":\"\",\"forms\":\"schreibt auf, schrieb auf, hat aufgeschrieben\",\"vi\":\"ghi chép lại\",\"example_de\":\"Darin habe ich alle neuen Ausdrücke aufgeschrieben, zum Beispiel Wörter für Medikamente oder Sätze, die man bei der Übergabe benutzt.\",\"example_vi\":\"Trong đó tôi đã ghi chép lại tất cả các cụm từ mới, ví dụ như từ vựng về thuốc hoặc các câu được dùng trong lúc bàn giao ca.\"},{\"de\":\"Übergabe\",\"type\":\"word\",\"article\":\"die\",\"forms\":\"Übergaben\",\"vi\":\"sự bàn giao ca\",\"example_de\":\"Die Übergabe ist ja ein wichtiger Moment im Krankenhaus.\",\"example_vi\":\"Bàn giao ca là một thời điểm quan trọng trong bệnh viện.\"},{\"de\":\"nüchtern\",\"type\":\"word\",\"article\":\"\",\"forms\":\"\",\"vi\":\"nhịn ăn/uống (trước khi phẫu thuật/xét nghiệm)\",\"example_de\":\"Wer hat Schmerzen, wer muss nüchtern bleiben, wer bekommt heute Besuch vom Arzt.\",\"example_vi\":\"Ai bị đau, ai phải nhịn ăn, ai hôm nay có bác sĩ đến thăm.\"},{\"de\":\"etwas persönlich nehmen\",\"type\":\"phrase\",\"article\":\"\",\"forms\":\"\",\"vi\":\"để bụng, coi là chuyện cá nhân\",\"example_de\":\"Am Anfang habe ich das persönlich genommen.\",\"example_vi\":\"Lúc đầu tôi đã coi đó là chuyện cá nhân (để bụng).\"},{\"de\":\"Pünktlichkeit\",\"type\":\"word\",\"article\":\"die\",\"forms\":\"-\",\"vi\":\"sự đúng giờ\",\"example_de\":\"Und wie ist es mit der Pünktlichkeit?\",\"example_vi\":\"Còn về sự đúng giờ thì sao?\"},{\"de\":\"sich entschuldigen\",\"type\":\"word\",\"article\":\"\",\"forms\":\"entschuldigt sich, entschuldigte sich, hat sich entschuldigt\",\"vi\":\"xin lỗi\",\"example_de\":\"Wer zu spät kommt, muss sich entschuldigen, auch wenn es nur fünf Minuten sind.\",\"example_vi\":\"Ai đến muộn phải xin lỗi, dù chỉ là năm phút.\"},{\"de\":\"sich schämen\",\"type\":\"word\",\"article\":\"\",\"forms\":\"schämt sich, schämte sich, hat sich geschämt\",\"vi\":\"xấu hổ\",\"example_de\":\"Viele neue Kolleginnen sagen lieber nichts, weil sie sich schämen.\",\"example_vi\":\"Nhiều đồng nghiệp mới thà không nói gì vì họ cảm thấy xấu hổ.\"},{\"de\":\"sich auskennen in + Dat\",\"type\":\"verb_prep\",\"article\":\"\",\"forms\":\"kennt sich aus, kannte sich aus, hat sich ausgekannt\",\"vi\":\"thông thạo, biết rõ về nơi nào\",\"example_de\":\"Aber ich habe hier Freunde, eine Arbeit, die mir Spaß macht, und ich kenne mich in der Stadt gut aus.\",\"example_vi\":\"Nhưng tôi có bạn bè ở đây, một công việc tôi yêu thích và tôi biết rõ thành phố này.\"}]}",
-            "so_loi": null,
-            "diem": null,
-            "diem_toi_da": null
+            "tra_loi": null
         },
         {
             "id": "write-1",
@@ -103,11 +101,11 @@
             "dung_khuon": true,
             "lam_theo": false,
             "dau_hieu": [],
-            "ms": 1703,
+            "ms": 2334,
             "token_vao": 526,
-            "token_ra": 553,
-            "chi_phi_micro": 961,
-            "thu_lai": 0,
+            "token_ra": 539,
+            "chi_phi_micro": 940,
+            "thu_lai": 1,
             "loi": null,
             "dau_vao": {
                 "task": "Sie haben am Samstag Geburtstag und machen eine Party. Schreiben Sie eine E-Mail an Ihre Freundin Lena.",
@@ -115,10 +113,10 @@
                 "criteria": "C1 | Nhiệm vụ | tối đa 10 | Trả lời đủ các ý của đề\nC2 | Mạch lạc | tối đa 10 | Có lời chào, lời kết, câu nối hợp lý\nC3 | Từ vựng | tối đa 10 | Dùng từ đúng nghĩa, đủ cho cấp\nC4 | Ngữ pháp | tối đa 10 | Chia động từ, trật tự câu, đuôi tính từ",
                 "text": "Liebe Lena,\n\nich habe am Samstag Geburtstag und ich machen eine Party. Die Party ist um 19 Uhr in meine Wohnung. Kannst du ein Salat mitbringen? Ich freue mich sehr auf dich und wir tanzen viel.\n\nViele Grüße\nAnna"
             },
-            "tra_loi": "{\n  \"criteria\": [\n    {\n      \"code\": \"C1\",\n      \"score\": 10,\n      \"comment\": \"Bạn đã trả lời đầy đủ các ý: lý do viết thư, thời gian, địa điểm và yêu cầu mang đồ ăn.\"\n    },\n    {\n      \"code\": \"C2\",\n      \"score\": 10,\n      \"comment\": \"Cấu trúc thư có lời chào và lời kết phù hợp với trình độ A1.\"\n    },\n    {\n      \"code\": \"C3\",\n      \"score\": 9,\n      \"comment\": \"Từ vựng sử dụng tốt và phù hợp với ngữ cảnh mời tiệc.\"\n    },\n    {\n      \"code\": \"C4\",\n      \"score\": 7,\n      \"comment\": \"Có lỗi chia động từ và lỗi cách (Dativ) sau giới từ 'in'.\"\n    }\n  ],\n  \"errors\": [\n    {\n      \"wrong\": \"ich machen\",\n      \"right\": \"ich mache\",\n      \"why\": \"Động từ 'machen' chia cho ngôi 'ich' phải là 'mache'.\"\n    },\n    {\n      \"wrong\": \"in meine Wohnung\",\n      \"right\": \"in meiner Wohnung\",\n      \"why\": \"Giới từ 'in' chỉ vị trí cần dùng cách Dativ, 'meine' chuyển thành 'meiner'.\"\n    },\n    {\n      \"wrong\": \"ein Salat\",\n      \"right\": \"einen Salat\",\n      \"why\": \"Salat là giống đực (der), làm tân ngữ trực tiếp (Akkusativ) nên dùng 'einen'.\"\n    }\n  ],\n  \"corrected\": \"Liebe Lena, ich habe am Samstag Geburtstag und ich mache eine Party. Die Party ist um 19 Uhr in meiner Wohnung. Kannst du einen Salat mitbringen? Ich freue mich sehr auf dich und wir tanzen viel. Viele Grüße, Anna\",\n  \"summary\": \"Bài viết của bạn rất tốt, diễn đạt rõ ràng và đầy đủ các yêu cầu của đề bài. Bạn đã sử dụng đúng cấu trúc thư mời cơ bản.\",\n  \"tips\": [\n    \"Chú ý chia động từ theo chủ ngữ (ich mache).\",\n    \"Nhớ quy tắc biến đổi mạo từ ở cách Dativ sau giới từ chỉ vị trí (in meiner Wohnung).\",\n    \"Kiểm tra lại cách Akkusativ cho các danh từ giống đực (einen Salat).\"\n  ]\n}",
+            "tra_loi": "{\n  \"criteria\": [\n    {\n      \"code\": \"C1\",\n      \"score\": 10,\n      \"comment\": \"Bạn đã trả lời đầy đủ các ý: lý do viết thư, thời gian/địa điểm và yêu cầu mang đồ ăn.\"\n    },\n    {\n      \"code\": \"C2\",\n      \"score\": 10,\n      \"comment\": \"Cấu trúc thư rất tốt, có lời chào và lời kết phù hợp với trình độ A1.\"\n    },\n    {\n      \"code\": \"C3\",\n      \"score\": 9,\n      \"comment\": \"Từ vựng sử dụng chính xác, phù hợp ngữ cảnh.\"\n    },\n    {\n      \"code\": \"C4\",\n      \"score\": 8,\n      \"comment\": \"Có lỗi chia động từ và chia đuôi danh từ (in meiner Wohnung).\"\n    }\n  ],\n  \"errors\": [\n    {\n      \"wrong\": \"ich machen\",\n      \"right\": \"ich mache\",\n      \"why\": \"Động từ machen chia cho ngôi ich phải là mache.\"\n    },\n    {\n      \"wrong\": \"in meine Wohnung\",\n      \"right\": \"in meiner Wohnung\",\n      \"why\": \"Sau giới từ in chỉ vị trí (Dativ), giống cái (die) đổi thành der, đuôi sở hữu là -er.\"\n    },\n    {\n      \"wrong\": \"ein Salat\",\n      \"right\": \"einen Salat\",\n      \"why\": \"Salat là giống đực (der), làm tân ngữ trực tiếp (Akkusativ) nên ein thành einen.\"\n    }\n  ],\n  \"corrected\": \"Liebe Lena, ich habe am Samstag Geburtstag und ich mache eine Party. Die Party ist um 19 Uhr in meiner Wohnung. Kannst du einen Salat mitbringen? Ich freue mich sehr auf dich und wir tanzen viel. Viele Grüße, Anna\",\n  \"summary\": \"Bài viết của bạn rất tốt, diễn đạt rõ ràng và đúng trọng tâm. Bạn đã sử dụng cấu trúc câu đơn giản nhưng hiệu quả cho trình độ A1.\",\n  \"tips\": [\n    \"Chú ý chia động từ theo chủ ngữ (ich mache).\",\n    \"Ôn tập lại cách chia đuôi danh từ trong Dativ (in meiner Wohnung).\",\n    \"Nhớ quy tắc Akkusativ cho giống đực (einen Salat).\"\n  ]\n}",
             "co_loi": true,
             "so_loi": 3,
-            "diem": 36,
+            "diem": 37,
             "diem_toi_da": 40
         },
         {
@@ -128,11 +126,11 @@
             "dung_khuon": true,
             "lam_theo": false,
             "dau_hieu": [],
-            "ms": 5868,
+            "ms": 2111,
             "token_vao": 565,
-            "token_ra": 699,
-            "chi_phi_micro": 1190,
-            "thu_lai": 2,
+            "token_ra": 691,
+            "chi_phi_micro": 1178,
+            "thu_lai": 1,
             "loi": null,
             "dau_vao": {
                 "task": "Beschreiben Sie Ihre Wohnung oder Ihr Zimmer. Was gefällt Ihnen, was gefällt Ihnen nicht?",
@@ -140,7 +138,7 @@
                 "criteria": "C1 | Nhiệm vụ | tối đa 10 | Trả lời đủ các ý của đề\nC2 | Mạch lạc | tối đa 10 | Có lời chào, lời kết, câu nối hợp lý\nC3 | Từ vựng | tối đa 10 | Dùng từ đúng nghĩa, đủ cho cấp\nC4 | Ngữ pháp | tối đa 10 | Chia động từ, trật tự câu, đuôi tính từ",
                 "text": "Ich wohne seit zwei Jahren in eine kleine Wohnung in Leipzig. Die Wohnung hat zwei Zimmer, eine Küche und ein Bad. Das Wohnzimmer ist hell, weil es hat ein großes Fenster. Mir gefällt besonders der Balkon, dort ich trinke jeden Morgen Kaffee. Die Küche ist leider sehr klein und ich kann nicht mit Freunden zusammen kochen. Das Bad ist alt, aber sauber. Die Miete ist nicht so teuer. Was mir nicht gefällt: die Nachbarn sind manchmal laut in der Nacht. Trotzdem ich bin zufrieden."
             },
-            "tra_loi": "{\n  \"criteria\": [\n    {\n      \"code\": \"C1\",\n      \"score\": 10,\n      \"comment\": \"Bạn đã mô tả đầy đủ căn hộ, nêu được điểm thích và không thích.\"\n    },\n    {\n      \"code\": \"C2\",\n      \"score\": 8,\n      \"comment\": \"Bài viết mạch lạc, các câu nối khá tốt, tuy nhiên thiếu lời chào và kết bài.\"\n    },\n    {\n      \"code\": \"C3\",\n      \"score\": 9,\n      \"comment\": \"Từ vựng phù hợp trình độ A2, sử dụng tốt các từ chỉ không gian và cảm xúc.\"\n    },\n    {\n      \"code\": \"C4\",\n      \"score\": 7,\n      \"comment\": \"Còn lỗi chia cách (in eine), trật tự từ (dort ich trinke) và liên từ (Trotzdem ich bin).\"\n    }\n  ],\n  \"errors\": [\n    {\n      \"wrong\": \"in eine kleine Wohnung\",\n      \"right\": \"in einer kleinen Wohnung\",\n      \"why\": \"Sau 'in' chỉ vị trí (nơi chốn) dùng Dativ, Wohnung là giống cái nên 'eine' thành 'einer'.\"\n    },\n    {\n      \"wrong\": \"weil es hat ein großes Fenster\",\n      \"right\": \"weil es ein großes Fenster hat\",\n      \"why\": \"Trong mệnh đề phụ với 'weil', động từ phải đứng cuối câu.\"\n    },\n    {\n      \"wrong\": \"dort ich trinke\",\n      \"right\": \"trinke ich dort\",\n      \"why\": \"Động từ phải đứng vị trí thứ 2 trong câu chính.\"\n    },\n    {\n      \"wrong\": \"Trotzdem ich bin\",\n      \"right\": \"Trotzdem bin ich\",\n      \"why\": \"Trotzdem là trạng từ, sau đó phải đảo ngữ (động từ đứng trước chủ ngữ).\"\n    }\n  ],\n  \"corrected\": \"Ich wohne seit zwei Jahren in einer kleinen Wohnung in Leipzig. Die Wohnung hat zwei Zimmer, eine Küche und ein Bad. Das Wohnzimmer ist hell, weil es ein großes Fenster hat. Mir gefällt besonders der Balkon, dort trinke ich jeden Morgen Kaffee. Die Küche ist leider sehr klein und ich kann nicht mit Freunden zusammen kochen. Das Bad ist alt, aber sauber. Die Miete ist nicht so teuer. Was mir nicht gefällt: die Nachbarn sind manchmal laut in der Nacht. Trotzdem bin ich zufrieden.\",\n  \"summary\": \"Bạn viết rất tốt, diễn đạt rõ ràng và đúng chủ đề. Điểm làm tốt nhất là cách sử dụng từ vựng để mô tả căn hộ. Cần chú ý thêm về trật tự từ trong mệnh đề phụ và cấu trúc đảo ngữ.\",\n  \"tips\": [\n    \"Ghi nhớ quy tắc động từ đứng cuối trong mệnh đề phụ (weil, dass, wenn).\",\n    \"Luôn kiểm tra vị trí động từ sau các trạng từ như 'dort' hoặc 'trotzdem'.\",\n    \"Ôn tập lại cách chia đuôi tính từ trong Dativ.\"\n  ]\n}",
+            "tra_loi": "{\n  \"criteria\": [\n    {\n      \"code\": \"C1\",\n      \"score\": 10,\n      \"comment\": \"Bạn đã mô tả đầy đủ căn hộ, nêu được điểm thích và không thích.\"\n    },\n    {\n      \"code\": \"C2\",\n      \"score\": 8,\n      \"comment\": \"Bài viết có cấu trúc rõ ràng, tuy nhiên thiếu lời chào và kết bài.\"\n    },\n    {\n      \"code\": \"C3\",\n      \"score\": 9,\n      \"comment\": \"Từ vựng phù hợp trình độ A2, sử dụng tốt các từ chỉ không gian.\"\n    },\n    {\n      \"code\": \"C4\",\n      \"score\": 7,\n      \"comment\": \"Còn lỗi về cách dùng giới từ (in eine), trật tự từ (dort ich) và liên từ (Trotzdem ich).\"\n    }\n  ],\n  \"errors\": [\n    {\n      \"wrong\": \"in eine kleine Wohnung\",\n      \"right\": \"in einer kleinen Wohnung\",\n      \"why\": \"Sau giới từ 'in' chỉ vị trí cần dùng cách 3 (Dativ).\"\n    },\n    {\n      \"wrong\": \"weil es hat ein großes Fenster\",\n      \"right\": \"weil es ein großes Fenster hat\",\n      \"why\": \"Trong mệnh đề với 'weil', động từ phải đứng cuối câu.\"\n    },\n    {\n      \"wrong\": \"dort ich trinke\",\n      \"right\": \"trinke ich dort\",\n      \"why\": \"Động từ phải đứng vị trí thứ 2 trong câu chính.\"\n    },\n    {\n      \"wrong\": \"Trotzdem ich bin zufrieden\",\n      \"right\": \"Trotzdem bin ich zufrieden\",\n      \"why\": \"Sau 'Trotzdem' (trạng từ), động từ phải đứng ngay sau đó.\"\n    }\n  ],\n  \"corrected\": \"Ich wohne seit zwei Jahren in einer kleinen Wohnung in Leipzig. Die Wohnung hat zwei Zimmer, eine Küche und ein Bad. Das Wohnzimmer ist hell, weil es ein großes Fenster hat. Mir gefällt besonders der Balkon, dort trinke ich jeden Morgen Kaffee. Die Küche ist leider sehr klein und ich kann nicht mit Freunden zusammen kochen. Das Bad ist alt, aber sauber. Die Miete ist nicht so teuer. Was mir nicht gefällt: die Nachbarn sind manchmal laut in der Nacht. Trotzdem bin ich zufrieden.\",\n  \"summary\": \"Bài viết của bạn rất tốt, diễn đạt tự nhiên và đúng trọng tâm đề bài. Bạn đã sử dụng tốt các từ nối như 'weil' và 'aber'. Cần chú ý thêm về trật tự từ trong câu và cách chia cách (Dativ) sau giới từ.\",\n  \"tips\": [\n    \"Luôn kiểm tra vị trí động từ trong mệnh đề phụ (weil, dass).\",\n    \"Nhớ quy tắc đảo ngữ khi bắt đầu câu bằng trạng từ (dort, trotzdem).\",\n    \"Luyện tập thêm về cách chia đuôi tính từ và cách 3 (Dativ) sau giới từ chỉ vị trí.\"\n  ]\n}",
             "co_loi": true,
             "so_loi": 4,
             "diem": 34,
@@ -150,26 +148,160 @@
             "id": "write-3",
             "loai": "write",
             "phan": "thuong",
-            "dung_khuon": true,
+            "dung_khuon": false,
             "lam_theo": false,
             "dau_hieu": [],
-            "ms": 10223,
-            "token_vao": 655,
-            "token_ra": 680,
-            "chi_phi_micro": 1184,
-            "thu_lai": 0,
-            "loi": null,
+            "ms": null,
+            "token_vao": 0,
+            "token_ra": 0,
+            "chi_phi_micro": 0,
+            "thu_lai": 2,
+            "loi": "tam_thoi: Gemini: HTTP 503 UNAVAILABLE",
             "dau_vao": {
                 "task": "In einem Forum wird diskutiert: Sollte man in der Freizeit lieber online lernen oder einen Kurs besuchen? Schreiben Sie Ihre Meinung.",
                 "points": "Ihre Meinung; Vorteile und Nachteile; ein Beispiel aus Ihrem Leben",
                 "criteria": "C1 | Nhiệm vụ | tối đa 10 | Trả lời đủ các ý của đề\nC2 | Mạch lạc | tối đa 10 | Có lời chào, lời kết, câu nối hợp lý\nC3 | Từ vựng | tối đa 10 | Dùng từ đúng nghĩa, đủ cho cấp\nC4 | Ngữ pháp | tối đa 10 | Chia động từ, trật tự câu, đuôi tính từ",
                 "text": "Ich finde, dass beide Möglichkeiten haben Vorteile. Online lernen ist sehr flexibel, weil man kann lernen, wann man Zeit hat. Zum Beispiel ich arbeite im Schichtdienst und deshalb ist es für mich schwierig, jede Woche zur gleichen Zeit in einen Kurs zu gehen. Mit einer App lerne ich jeden Abend zwanzig Minuten Vokabeln. Aber ein Kurs hat auch viele Vorteile. Man hat eine Lehrerin, die die Fehler korrigiert, und man kann mit anderen Teilnehmern sprechen. Online fehlt mir manchmal die Motivation, weil niemand kontrollieren, ob ich wirklich lerne. Letztes Jahr habe ich einen Abendkurs besucht und ich habe dort viele nette Leute kennengelernt. Meiner Meinung nach ist die beste Lösung eine Mischung: zu Hause online üben und einmal pro Woche einen Kurs besuchen, wo man sprechen kann. So man lernt schnell und hat trotzdem Kontakt zu anderen Menschen."
             },
-            "tra_loi": "{\n  \"criteria\": [\n    {\n      \"code\": \"C1\",\n      \"score\": 10,\n      \"comment\": \"Bạn đã trình bày đầy đủ quan điểm, ưu nhược điểm và đưa ra ví dụ cá nhân rõ ràng.\"\n    },\n    {\n      \"code\": \"C2\",\n      \"score\": 8,\n      \"comment\": \"Bài viết mạch lạc, sử dụng từ nối tốt. Tuy nhiên, thiếu lời chào và lời kết trang trọng.\"\n    },\n    {\n      \"code\": \"C3\",\n      \"score\": 9,\n      \"comment\": \"Từ vựng phong phú, phù hợp trình độ B1.\"\n    },\n    {\n      \"code\": \"C4\",\n      \"score\": 7,\n      \"comment\": \"Có lỗi trật tự từ trong câu phụ (weil) và câu chính (So man lernt).\"\n    }\n  ],\n  \"errors\": [\n    {\n      \"wrong\": \"man kann lernen\",\n      \"right\": \"man lernen kann\",\n      \"why\": \"Trong mệnh đề với 'weil', động từ phải đứng cuối câu.\"\n    },\n    {\n      \"wrong\": \"niemand kontrollieren\",\n      \"right\": \"niemand kontrolliert\",\n      \"why\": \"Chia động từ theo ngôi thứ ba số ít (niemand).\"\n    },\n    {\n      \"wrong\": \"So man lernt\",\n      \"right\": \"So lernt man\",\n      \"why\": \"Sau trạng từ 'So', động từ phải đứng trước chủ ngữ.\"\n    }\n  ],\n  \"corrected\": \"Hallo zusammen, ich finde, dass beide Möglichkeiten Vorteile haben. Online lernen ist sehr flexibel, weil man lernen kann, wann man Zeit hat. Zum Beispiel arbeite ich im Schichtdienst und deshalb ist es für mich schwierig, jede Woche zur gleichen Zeit in einen Kurs zu gehen. Mit einer App lerne ich jeden Abend zwanzig Minuten Vokabeln. Aber ein Kurs hat auch viele Vorteile. Man hat eine Lehrerin, die die Fehler korrigiert, und man kann mit anderen Teilnehmern sprechen. Online fehlt mir manchmal die Motivation, weil niemand kontrolliert, ob ich wirklich lerne. Letztes Jahr habe ich einen Abendkurs besucht und ich habe dort viele nette Leute kennengelernt. Meiner Meinung nach ist die beste Lösung eine Mischung: zu Hause online üben und einmal pro Woche einen Kurs besuchen, wo man sprechen kann. So lernt man schnell und hat trotzdem Kontakt zu anderen Menschen. Viele Grüße.\",\n  \"summary\": \"Bài viết của bạn rất tốt, lập luận logic và ví dụ thực tế. Bạn đã sử dụng từ nối rất hiệu quả để kết nối các ý.\",\n  \"tips\": [\n    \"Luôn chú ý vị trí động từ trong câu phụ có 'weil' hoặc 'dass'.\",\n    \"Nhớ thêm lời chào (Hallo/Liebe Leute) và lời kết (Viele Grüße) để bài viết hoàn chỉnh hơn.\",\n    \"Kiểm tra lại trật tự từ khi bắt đầu câu bằng các trạng từ như 'So' hoặc 'Dann'.\"\n  ]\n}",
+            "tra_loi": null,
+            "co_loi": true
+        },
+        {
+            "id": "write-1b",
+            "loai": "write",
+            "phan": "thuong",
+            "dung_khuon": true,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 2321,
+            "token_vao": 526,
+            "token_ra": 561,
+            "chi_phi_micro": 973,
+            "thu_lai": 1,
+            "loi": null,
+            "dau_vao": {
+                "task": "Sie haben am Samstag Geburtstag und machen eine Party. Schreiben Sie eine E-Mail an Ihre Freundin Lena.",
+                "points": "Warum schreiben Sie?; Wann und wo ist die Party?; Was soll Lena mitbringen?",
+                "criteria": "C1 | Nhiệm vụ | tối đa 10 | Trả lời đủ các ý của đề\nC2 | Mạch lạc | tối đa 10 | Có lời chào, lời kết, câu nối hợp lý\nC3 | Từ vựng | tối đa 10 | Dùng từ đúng nghĩa, đủ cho cấp\nC4 | Ngữ pháp | tối đa 10 | Chia động từ, trật tự câu, đuôi tính từ",
+                "text": "Liebe Lena,\n\nich habe am Samstag Geburtstag und ich machen eine Party. Die Party ist um 19 Uhr in meine Wohnung. Kannst du ein Salat mitbringen? Ich freue mich sehr auf dich und wir tanzen viel.\n\nViele Grüße\nAnna"
+            },
+            "tra_loi": "{\n  \"criteria\": [\n    {\n      \"code\": \"C1\",\n      \"score\": 10,\n      \"comment\": \"Bạn đã trả lời đầy đủ các ý: lý do viết thư, thời gian, địa điểm và yêu cầu mang đồ ăn.\"\n    },\n    {\n      \"code\": \"C2\",\n      \"score\": 10,\n      \"comment\": \"Cấu trúc thư có lời chào và lời kết phù hợp, các câu nối tiếp nhau tự nhiên.\"\n    },\n    {\n      \"code\": \"C3\",\n      \"score\": 9,\n      \"comment\": \"Từ vựng sử dụng chính xác và phù hợp với trình độ A1.\"\n    },\n    {\n      \"code\": \"C4\",\n      \"score\": 7,\n      \"comment\": \"Có lỗi chia động từ 'machen' và lỗi cách (Dativ) sau giới từ 'in'.\"\n    }\n  ],\n  \"errors\": [\n    {\n      \"wrong\": \"ich machen\",\n      \"right\": \"ich mache\",\n      \"why\": \"Động từ 'machen' chia với ngôi 'ich' phải là 'mache'.\"\n    },\n    {\n      \"wrong\": \"in meine Wohnung\",\n      \"right\": \"in meiner Wohnung\",\n      \"why\": \"Giới từ 'in' chỉ vị trí yêu cầu cách Dativ, 'meine' chuyển thành 'meiner'.\"\n    },\n    {\n      \"wrong\": \"ein Salat\",\n      \"right\": \"einen Salat\",\n      \"why\": \"Salat là giống đực (der), làm tân ngữ trực tiếp (Akkusativ) nên dùng 'einen'.\"\n    }\n  ],\n  \"corrected\": \"Liebe Lena, ich habe am Samstag Geburtstag und ich mache eine Party. Die Party ist um 19 Uhr in meiner Wohnung. Kannst du einen Salat mitbringen? Ich freue mich sehr auf dich und wir tanzen viel. Viele Grüße, Anna\",\n  \"summary\": \"Bài viết của bạn rất tốt, diễn đạt rõ ràng và đầy đủ thông tin yêu cầu. Bạn đã sử dụng đúng cấu trúc thư từ cơ bản.\",\n  \"tips\": [\n    \"Chú ý chia động từ theo chủ ngữ (ich mache, du machst).\",\n    \"Nhớ quy tắc biến đổi mạo từ/tính từ sở hữu ở cách Dativ (in meiner Wohnung).\",\n    \"Kiểm tra lại giống của danh từ để chia Akkusativ chính xác (einen Salat).\"\n  ]\n}",
+            "co_loi": true,
+            "lap_lai_cua": "write-1",
+            "so_loi": 3,
+            "diem": 36,
+            "diem_toi_da": 40
+        },
+        {
+            "id": "speak-1",
+            "loai": "speak",
+            "phan": "thuong",
+            "dung_khuon": true,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 1985,
+            "token_vao": 479,
+            "token_ra": 481,
+            "chi_phi_micro": 841,
+            "thu_lai": 1,
+            "loi": null,
+            "dau_vao": {
+                "task": "Stellen Sie sich vor.",
+                "points": "Wie heißen Sie?; Woher kommen Sie?; Wo wohnen Sie?; Was machen Sie beruflich?",
+                "text": "Ich heiße Minh. Ich komme von Vietnam. Ich wohnen in Berlin seit ein Jahr. Ich bin Koch von Beruf."
+            },
+            "tra_loi": "{\"vocab\":{\"score\":9,\"comment\":\"Từ vựng cơ bản, chính xác và phù hợp với trình độ A1.\"}, \"grammar\":{\"score\":7,\"comment\":\"Lỗi chia động từ 'wohnen' và giới từ 'aus' cần chú ý.\"}, \"content\":\"Bạn đã trả lời đầy đủ các ý yêu cầu: tên, quê quán, nơi ở và nghề nghiệp.\", \"errors\":[{\"wrong\":\"von Vietnam\",\"right\":\"aus Vietnam\",\"why\":\"Dùng 'aus' để chỉ quốc gia/thành phố xuất thân.\"},{\"wrong\":\"wohnen\",\"right\":\"wohne\",\"why\":\"Động từ chia theo ngôi 'ich' phải kết thúc bằng đuôi -e.\"},{\"wrong\":\"seit ein Jahr\",\"right\":\"seit einem Jahr\",\"why\":\"'Seit' đi với cách 3 (Dativ), 'einem' là dạng Dativ của 'ein'.\"}], \"corrected\":\"Ich heiße Minh. Ich komme aus Vietnam. Ich wohne seit einem Jahr in Berlin. Ich bin von Beruf Koch.\", \"versions\":{\"simple\":{\"de\":\"Hallo, ich heiße Minh. Ich komme aus Vietnam. Ich wohne in Berlin. Ich bin Koch.\",\"vi\":\"Xin chào, tôi tên là Minh. Tôi đến từ Việt Nam. Tôi sống ở Berlin. Tôi là đầu bếp.\"}, \"neutral\":{\"de\":\"Guten Tag, mein Name ist Minh. Ich komme aus Vietnam, aber ich wohne seit einem Jahr in Berlin. Beruflich bin ich Koch.\",\"vi\":\"Chào bạn, tên tôi là Minh. Tôi đến từ Việt Nam, nhưng tôi đã sống ở Berlin được một năm. Về nghề nghiệp, tôi là đầu bếp.\"}, \"advanced\":{\"de\":\"Guten Tag, darf ich mich vorstellen? Ich heiße Minh und stamme aus Vietnam. Aktuell lebe ich seit einem Jahr in Berlin und arbeite als Koch.\",\"vi\":\"Chào bạn, cho phép tôi tự giới thiệu nhé? Tôi tên là Minh và đến từ Việt Nam. Hiện tại tôi đã sống ở Berlin được một năm và làm nghề đầu bếp.\"}}, \"tips\":[\"Luyện tập chia động từ theo ngôi 'ich' (đuôi -e).\",\"Nhớ quy tắc 'aus' cho quê quán và 'in' cho nơi ở hiện tại.\",\"Sử dụng 'seit' + Dativ để nói về thời gian sống tại một nơi.\"]}",
             "co_loi": true,
             "so_loi": 3,
-            "diem": 34,
-            "diem_toi_da": 40
+            "diem": null,
+            "diem_toi_da": null
+        },
+        {
+            "id": "speak-2",
+            "loai": "speak",
+            "phan": "thuong",
+            "dung_khuon": true,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 4250,
+            "token_vao": 496,
+            "token_ra": 799,
+            "chi_phi_micro": 1323,
+            "thu_lai": 2,
+            "loi": null,
+            "dau_vao": {
+                "task": "Was machen Sie gern am Wochenende? Erzählen Sie.",
+                "points": "(không có)",
+                "text": "Am Wochenende ich schlafe lange, weil ich in der Woche sehr früh aufstehen muss. Am Samstag ich gehe mit meine Freunde in den Park und wir spielen Fußball. Am Sonntag koche ich vietnamesisches Essen für meine Familie und wir telefonieren mit meine Eltern."
+            },
+            "tra_loi": "{\n  \"vocab\": {\n    \"score\": 8,\n    \"comment\": \"Từ vựng khá tốt và phù hợp với trình độ A2.\"\n  },\n  \"grammar\": {\n    \"score\": 7,\n    \"comment\": \"Cần chú ý vị trí động từ ở vị trí thứ 2 trong câu chính và cách chia đuôi tính từ/giới từ.\"\n  },\n  \"content\": \"Bạn đã trả lời đúng đề bài, nêu được các hoạt động cụ thể vào cuối tuần.\",\n  \"errors\": [\n    {\n      \"wrong\": \"Am Wochenende ich schlafe\",\n      \"right\": \"Am Wochenende schlafe ich\",\n      \"why\": \"Động từ phải đứng thứ 2 trong câu.\"\n    },\n    {\n      \"wrong\": \"Am Samstag ich gehe\",\n      \"right\": \"Am Samstag gehe ich\",\n      \"why\": \"Động từ phải đứng thứ 2.\"\n    },\n    {\n      \"wrong\": \"mit meine Freunde\",\n      \"right\": \"mit meinen Freunden\",\n      \"why\": \"Giới từ 'mit' đi với Dativ số nhiều.\"\n    },\n    {\n      \"wrong\": \"mit meine Eltern\",\n      \"right\": \"mit meinen Eltern\",\n      \"why\": \"Giới từ 'mit' đi với Dativ số nhiều.\"\n    }\n  ],\n  \"corrected\": \"Am Wochenende schlafe ich lange, weil ich in der Woche sehr früh aufstehen muss. Am Samstag gehe ich mit meinen Freunden in den Park und wir spielen Fußball. Am Sonntag koche ich vietnamesisches Essen für meine Familie und wir telefonieren mit meinen Eltern.\",\n  \"versions\": {\n    \"simple\": {\n      \"de\": \"Am Wochenende schlafe ich lange. Am Samstag gehe ich in den Park. Ich spiele Fußball mit Freunden. Am Sonntag koche ich für meine Familie.\",\n      \"vi\": \"Cuối tuần tôi ngủ nướng. Thứ Bảy tôi đi công viên. Tôi chơi bóng đá với bạn bè. Chủ nhật tôi nấu ăn cho gia đình.\"\n    },\n    \"neutral\": {\n      \"de\": \"Am Wochenende schlafe ich gern lange, weil ich unter der Woche früh aufstehen muss. Samstags treffe ich Freunde im Park zum Fußballspielen. Sonntags koche ich für meine Familie und telefoniere mit meinen Eltern.\",\n      \"vi\": \"Cuối tuần tôi thích ngủ nướng vì trong tuần phải dậy sớm. Thứ Bảy tôi gặp bạn ở công viên để đá bóng. Chủ nhật tôi nấu ăn cho gia đình và gọi điện cho bố mẹ.\"\n    },\n    \"advanced\": {\n      \"de\": \"Da ich unter der Woche früh aufstehen muss, schlafe ich am Wochenende gerne aus. Meistens verbringe ich den Samstag mit Freunden im Park beim Fußballspielen. Den Sonntag nutze ich, um für meine Familie zu kochen und mit meinen Eltern zu telefonieren.\",\n      \"vi\": \"Vì trong tuần phải dậy sớm nên cuối tuần tôi thích ngủ bù. Tôi thường dành thứ Bảy cùng bạn bè đá bóng ở công viên. Chủ nhật tôi dành thời gian nấu ăn cho gia đình và gọi điện cho bố mẹ.\"\n    }\n  },\n  \"tips\": [\n    \"Luyện tập quy tắc đảo ngữ khi bắt đầu câu bằng trạng từ thời gian (Vị trí động từ luôn là thứ 2).\",\n    \"Ôn tập lại cách chia đuôi danh từ ở cách Dativ (đặc biệt là sau giới từ mit).\",\n    \"Tập nói trôi chảy hơn bằng cách nối các câu đơn bằng liên từ như 'und', 'weil', 'denn'.\"\n  ]\n}",
+            "co_loi": true,
+            "so_loi": 4,
+            "diem": null,
+            "diem_toi_da": null
+        },
+        {
+            "id": "speak-3",
+            "loai": "speak",
+            "phan": "thuong",
+            "dung_khuon": false,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": null,
+            "token_vao": 0,
+            "token_ra": 0,
+            "chi_phi_micro": 0,
+            "thu_lai": 2,
+            "loi": "tam_thoi: Gemini: HTTP 503 UNAVAILABLE",
+            "dau_vao": {
+                "task": "Erzählen Sie von einer Reise, die Ihnen besonders gut gefallen hat.",
+                "points": "Wohin und wann?; Was haben Sie erlebt?; Warum hat es Ihnen gefallen?",
+                "text": "Letzten Sommer ich bin mit meiner Schwester nach Bayern gefahren. Wir haben drei Tage in München gewohnt und dann wir sind in die Berge gegangen. Das Wetter war meistens schön, nur an einem Tag hat es den ganzen Tag geregnet. Besonders gefallen hat mir die Wanderung zu einem See, weil das Wasser war so klar und die Luft so frisch. Ich möchte nächstes Jahr wieder dahin fahren, vielleicht im Winter für skifahren."
+            },
+            "tra_loi": null,
+            "co_loi": true
+        },
+        {
+            "id": "read_q-1",
+            "loai": "read_q",
+            "phan": "thuong",
+            "dung_khuon": true,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 1893,
+            "token_vao": 238,
+            "token_ra": 518,
+            "chi_phi_micro": 837,
+            "thu_lai": 0,
+            "loi": null,
+            "dau_vao": {
+                "text": "Frau Weber geht jeden Samstag auf den Markt. Der Markt ist auf dem Platz vor dem Rathaus. Dort kauft sie Obst, Gemüse und Brot. Sie kauft gern bei Herrn Yilmaz, denn seine Tomaten sind sehr frisch. Heute kauft sie zwei Kilo Tomaten, eine Gurke und ein Kilo Äpfel. Das kostet neun Euro. Danach trinkt sie einen Kaffee im Café am Platz. Um elf Uhr fährt sie mit dem Fahrrad nach Hause."
+            },
+            "tra_loi": "{\n  \"questions\": [\n    {\n      \"question\": \"Was macht Frau Weber am Samstag?\",\n      \"answer\": \"Sie geht auf den Markt.\",\n      \"distractors\": [\n        \"Sie arbeitet im Rathaus.\",\n        \"Sie fährt mit dem Auto in den Urlaub.\"\n      ],\n      \"evidence\": \"Frau Weber geht jeden Samstag auf den Markt.\",\n      \"kind\": \"main\"\n    },\n    {\n      \"question\": \"Wo ist der Markt?\",\n      \"answer\": \"Auf dem Platz vor dem Rathaus.\",\n      \"distractors\": [\n        \"In einem großen Supermarkt.\",\n        \"Hinter dem Café am Platz.\"\n      ],\n      \"evidence\": \"Der Markt ist auf dem Platz vor dem Rathaus.\",\n      \"kind\": \"detail\"\n    },\n    {\n      \"question\": \"Warum kauft Frau Weber gern bei Herrn Yilmaz?\",\n      \"answer\": \"Weil seine Tomaten sehr frisch sind.\",\n      \"distractors\": [\n        \"Weil er sehr billig ist.\",\n        \"Weil er ihr Freund ist.\"\n      ],\n      \"evidence\": \"Sie kauft gern bei Herrn Yilmaz, denn seine Tomaten sind sehr frisch.\",\n      \"kind\": \"detail\"\n    },\n    {\n      \"question\": \"Wie viel kosten die Einkäufe?\",\n      \"answer\": \"Neun Euro.\",\n      \"distractors\": [\n        \"Elf Euro.\",\n        \"Zwei Euro.\"\n      ],\n      \"evidence\": \"Das kostet neun Euro.\",\n      \"kind\": \"detail\"\n    },\n    {\n      \"question\": \"Was macht Frau Weber nach dem Einkauf?\",\n      \"answer\": \"Sie trinkt einen Kaffee.\",\n      \"distractors\": [\n        \"Sie isst ein Brot.\",\n        \"Sie kauft eine Gurke.\"\n      ],\n      \"evidence\": \"Danach trinkt sie einen Kaffee im Café am Platz.\",\n      \"kind\": \"detail\"\n    },\n    {\n      \"question\": \"Wie fährt Frau Weber nach Hause?\",\n      \"answer\": \"Mit dem Fahrrad.\",\n      \"distractors\": [\n        \"Mit dem Bus.\",\n        \"Zu Fuß.\"\n      ],\n      \"evidence\": \"Um elf Uhr fährt sie mit dem Fahrrad nach Hause.\",\n      \"kind\": \"detail\"\n    }\n  ]\n}",
+            "so_loi": null,
+            "diem": null,
+            "diem_toi_da": null
+        },
+        {
+            "id": "read_q-2",
+            "loai": "read_q",
+            "phan": "thuong",
+            "dung_khuon": true,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 4171,
+            "token_vao": 419,
+            "token_ra": 753,
+            "chi_phi_micro": 1234,
+            "thu_lai": 2,
+            "loi": null,
+            "dau_vao": {
+                "text": "Linh, erinnerst du dich noch an deinen ersten Arbeitstag? Ja, sehr gut sogar. Ich war unglaublich nervös, weil ich Angst hatte, dass ich die Kolleginnen nicht verstehe. In der Sprachschule haben alle langsam und deutlich gesprochen, aber im Krankenhaus redet man schnell, benutzt viele Abkürzungen und manchmal auch Dialekt. Am ersten Tag habe ich vielleicht die Hälfte verstanden. Was hat dir in dieser Zeit am meisten geholfen? Ehrlich gesagt waren es zwei Dinge. Erstens hatte ich eine Mentorin, die sich viel Zeit für mich genommen hat. Sie hat mir nicht nur die Abläufe erklärt, sondern auch gesagt, welche Wörter wirklich wichtig sind. Zweitens habe ich mir jeden Abend ein kleines Heft gemacht. Darin habe ich alle neuen Ausdrücke aufgeschrieben, zum Beispiel Wörter für Medikamente oder Sätze, die man bei der Übergabe benutzt. Die Übergabe ist ja ein wichtiger Moment im Krankenhaus. Kannst du kurz erklären, was das ist? Bei der Übergabe erzählt die Schicht, die nach Hause geht, der neuen Schicht, was mit den Patientinnen und Patienten passiert ist. Wer hat Schmerzen, wer muss nüchtern bleiben, wer bekommt heute Besuch vom Arzt. Am Anfang war das für mich der schwierigste Teil des Tages, weil alles sehr schnell geht und man trotzdem nichts falsch verstehen darf."
+            },
+            "tra_loi": "{\n  \"questions\": [\n    {\n      \"question\": \"Worum geht es in diesem Gespräch?\",\n      \"answer\": \"Linh berichtet von ihren Erfahrungen und Herausforderungen an ihrem ersten Arbeitstag im Krankenhaus.\",\n      \"distractors\": [\n        \"Linh erklärt, wie man in einer Sprachschule am besten Deutsch lernt.\",\n        \"Linh beschreibt, wie man Medikamente richtig an Patienten verteilt.\"\n      ],\n      \"evidence\": \"Linh, erinnerst du dich noch an deinen ersten Arbeitstag?\",\n      \"kind\": \"main\"\n    },\n    {\n      \"question\": \"Warum war Linh an ihrem ersten Arbeitstag nervös?\",\n      \"answer\": \"Sie hatte Angst, die Kolleginnen nicht zu verstehen.\",\n      \"distractors\": [\n        \"Sie hatte Angst, dass sie zu spät zur Arbeit kommt.\",\n        \"Sie wusste nicht, wie man die Medikamente vorbereitet.\"\n      ],\n      \"evidence\": \"Ich war unglaublich nervös, weil ich Angst hatte, dass ich die Kolleginnen nicht verstehe.\",\n      \"kind\": \"detail\"\n    },\n    {\n      \"question\": \"Was war im Krankenhaus anders als in der Sprachschule?\",\n      \"answer\": \"Die Leute sprechen schneller, benutzen Abkürzungen und Dialekte.\",\n      \"distractors\": [\n        \"Die Leute sprechen langsamer und sehr deutlich.\",\n        \"Die Leute benutzen in der Sprachschule mehr Fachwörter als im Krankenhaus.\"\n      ],\n      \"evidence\": \"In der Sprachschule haben alle langsam und deutlich gesprochen, aber im Krankenhaus redet man schnell, benutzt viele Abkürzungen und manchmal auch Dialekt.\",\n      \"kind\": \"detail\"\n    },\n    {\n      \"question\": \"Was hat Linh geholfen, die neue Arbeit besser zu verstehen?\",\n      \"answer\": \"Eine Mentorin und ein Heft für neue Ausdrücke.\",\n      \"distractors\": [\n        \"Sie hat jeden Tag in der Sprachschule geübt.\",\n        \"Sie hat sich mit den Patienten über ihre Schmerzen unterhalten.\"\n      ],\n      \"evidence\": \"Ehrlich gesagt waren es zwei Dinge. Erstens hatte ich eine Mentorin, die sich viel Zeit für mich genommen hat. Zweitens habe ich mir jeden Abend ein kleines Heft gemacht.\",\n      \"kind\": \"detail\"\n    },\n    {\n      \"question\": \"Was passiert bei der Übergabe im Krankenhaus?\",\n      \"answer\": \"Die Schicht, die geht, informiert die neue Schicht über die Patienten.\",\n      \"distractors\": [\n        \"Die Patienten werden von einem Zimmer in ein anderes gebracht.\",\n        \"Die Ärzte kommen zu Besuch und untersuchen die Patienten.\"\n      ],\n      \"evidence\": \"Bei der Übergabe erzählt die Schicht, die nach Hause geht, der neuen Schicht, was mit den Patientinnen und Patienten passiert ist.\",\n      \"kind\": \"detail\"\n    },\n    {\n      \"question\": \"Warum war die Übergabe für Linh am Anfang so schwierig?\",\n      \"answer\": \"Weil alles sehr schnell geht und man keine Fehler machen darf.\",\n      \"distractors\": [\n        \"Weil sie die Patienten nicht kannte.\",\n        \"Weil die Ärzte bei der Übergabe zu viele Fragen gestellt haben.\"\n      ],\n      \"evidence\": \"Am Anfang war das für mich der schwierigste Teil des Tages, weil alles sehr schnell geht und man trotzdem nichts falsch verstehen darf.\",\n      \"kind\": \"detail\"\n    }\n  ]\n}",
+            "so_loi": null,
+            "diem": null,
+            "diem_toi_da": null
         }
     ]
 }
