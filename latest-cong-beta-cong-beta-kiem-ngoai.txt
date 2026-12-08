@@ -1,14 +1,14 @@
 workflow: cong-beta  job: cong-beta-kiem-ngoai  status: failure
-commit: b88dfb0e473031c84214b9cb2437d8a4ffd90f80  ref: main  run: 47268430719
+commit: d9bbb2bda465cdf78ff73e9c4a7cc59887304218  ref: main  run: 48141255277
 
 ✔ /up trả 200: 200
 ✔ /up/nhip: lịch và hàng đợi chạy đều: 200
 ✔ Trang chủ 200, có dòng "Bản …": 200
-✔ Chứng chỉ TLS còn hơn 21 ngày: còn 80 ngày
+✔ Chứng chỉ TLS còn hơn 21 ngày: còn 75 ngày
 ✘ HTTP chuyển sang HTTPS: 200
 ✔ Đủ đầu bảo mật ở trang chủ
 ✔ Có HSTS: max-age=31536000
-✔ CSP chặt (script không unsafe-inline, unsafe-eval): script-src 'self' 'nonce-WVU5pBmbAM9UmgouDTC3AbJlvDCFiHBiJ0C9Ezz3'
+✔ CSP chặt (script không unsafe-inline, unsafe-eval): script-src 'self' 'nonce-QLAn0PgtoLdxocOHHP53nKB2uS1LMZXucJ73mw09'
 ✔ Không có X-Powered-By
 ✔ Cookie có Secure, HttpOnly, SameSite
 ✔ File nội bộ không lộ (403 hoặc 404)
@@ -22,11 +22,11 @@ KẾT QUẢ kiểm từ ngoài: 12/13 đạt
 ✔ /up trả 200: 200
 ✔ /up/nhip: lịch và hàng đợi chạy đều: 200
 ✔ Trang chủ 200, có dòng "Bản …": 200
-✔ Chứng chỉ TLS còn hơn 21 ngày: còn 80 ngày
+✔ Chứng chỉ TLS còn hơn 21 ngày: còn 75 ngày
 ✘ HTTP chuyển sang HTTPS: 200
 ✔ Đủ đầu bảo mật ở trang chủ
 ✔ Có HSTS: max-age=31536000
-✔ CSP chặt (script không unsafe-inline, unsafe-eval): script-src 'self' 'nonce-WVU5pBmbAM9UmgouDTC3AbJlvDCFiHBiJ0C9Ezz3'
+✔ CSP chặt (script không unsafe-inline, unsafe-eval): script-src 'self' 'nonce-QLAn0PgtoLdxocOHHP53nKB2uS1LMZXucJ73mw09'
 ✔ Không có X-Powered-By
 ✔ Cookie có Secure, HttpOnly, SameSite
 ✔ File nội bộ không lộ (403 hoặc 404)
