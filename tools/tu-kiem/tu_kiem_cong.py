@@ -8,6 +8,7 @@ mốc thời gian; truyền tu_ngay để bỏ số đo cũ hơn (G5 chỉ tính
 """
 import json
 import re
+import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -58,6 +59,16 @@ def lay_luc(v):
     return None
 
 
+def gio_commit(ci, p):
+    """Giờ commit cuối của file trong bản sao ci-results (chuỗi ISO), None khi không phải kho git."""
+    try:
+        r = subprocess.run(['git', '-C', str(ci), 'log', '-1', '--format=%cI', '--', str(Path(p).relative_to(ci))],
+                           capture_output=True, text=True, timeout=20)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
+    return r.stdout.strip() or None
+
+
 class PhepDo:
     """Một phép đo của cong-beta.yml: JSON kết quả (nếu có) và log trên ci-results."""
 
@@ -73,6 +84,9 @@ class PhepDo:
         self.luc = lay_luc(self.data.get('luc')) if isinstance(self.data, dict) else None
         if self.luc is None and self.log:
             self.luc = lay_luc(self.log_luc())
+        if self.luc is None and (self.data is not None or self.log):
+            # Log không ghi giờ (ZAP): lấy giờ của commit ghi file lên ci-results
+            self.luc = lay_luc(gio_commit(ci, lp if self.log else p))
 
     def log_luc(self):
         m = re.search(r'^Lúc: (\S+)', self.log.text, re.M) if self.log else None

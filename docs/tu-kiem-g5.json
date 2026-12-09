@@ -1,17 +1,17 @@
 {
  "ten": "Tự kiểm thử G5 (23 mục, cổng G5)",
- "luc": "2026-12-08T18:24:59+00:00",
+ "luc": "2026-12-09T01:05:59+00:00",
  "tong": {
-  "dat": 16,
+  "dat": 19,
   "dat_mot_phan": 1,
-  "chua_dat": 3,
-  "chua_chay": 3
+  "chua_dat": 1,
+  "chua_chay": 2
  },
  "nguon_ket_qua_test": "ket-qua/php/ket-qua.tsv, ket-qua/web/ket-qua.tsv",
  "migration_moi": {
   "trang_thai": "dat",
   "bang_chung": [
-   "6/6 bước database của G0 đạt: Migrate lên, Khớp với schema.sql (0 khác biệt), Quy ước LoWo (không khoá ngoại, thời gian số nguyên), Migrate xuống hết, Sau khi xuống chỉ còn bảng migrations, Migrate lên lại (latest-ci-php.txt (commit d9cb28f, run 48128187380))"
+   "6/6 bước database của G0 đạt: Migrate lên, Khớp với schema.sql (0 khác biệt), Quy ước LoWo (không khoá ngoại, thời gian số nguyên), Migrate xuống hết, Sau khi xuống chỉ còn bảng migrations, Migrate lên lại (latest-ci-php.txt (commit d9bbb2b, run 48138228375))"
   ]
  },
  "muc": [
@@ -219,9 +219,9 @@
    "so": 13,
    "ten": "AI thật: rút từ, chấm viết, chấm nói, soạn câu hỏi; Azure nhận chữ",
    "dat_khi": "mọi câu đúng khuôn; bài có lỗi cố ý được nêu lỗi; chấm lại lệch tối đa 10%; Azure nhận chữ khớp từ 70%",
-   "trang_thai": "chua_dat",
+   "trang_thai": "dat",
    "bang_chung": [
-    "ai-thu gemini-3.1-flash-lite (08/12/2026): đúng khuôn 9/12; Bài có lỗi cố ý mà AI nêu được lỗi: 5/5; Chấm lại write-1: thiếu điểm của một trong hai lần",
+    "ai-thu gemini-3.1-flash-lite (09/12/2026): đúng khuôn 12/12; Bài có lỗi cố ý mà AI nêu được lỗi: 7/7; Chấm lại write-1: 36 và 36 trên 40, lệch 0 (tối đa 4)",
     "Azure nhận chữ không câu mẫu: đạt (khớp dung-cau 80%, dai 94%; 13.2 giây)"
    ],
    "ghi_chu": ""
@@ -230,9 +230,11 @@
    "so": 14,
    "ten": "chi phí một lượt và mỗi người mỗi tháng",
    "dat_khi": "có số cho mọi loại có quyền lợi, cả hai gói",
-   "trang_thai": "chua_chay",
+   "trang_thai": "dat",
    "bang_chung": [
-    "cong-beta chi-phi-ai: chưa chạy từ 08/12"
+    "free: Trần 0.64, Đều 0.41, Nhẹ 0.17 USD mỗi người mỗi tháng; Azure Trần 2100 giây",
+    "premium_1m: Trần 3.80, Đều 0.94, Nhẹ 0.17 USD mỗi người mỗi tháng; Azure Trần 21000 giây",
+    "đo 09/12/2026 trên web thật"
    ],
    "ghi_chu": ""
   },
@@ -252,7 +254,7 @@
    "dat_khi": "Performance từ 90, Accessibility từ 95 ở mọi trang có nội dung",
    "trang_thai": "chua_chay",
    "bang_chung": [
-    "lighthouse: chưa chạy từ 08/12 (lần cuối 04/12/2026)"
+    "Lighthouse: chưa có số đo (08/12/2026)"
    ],
    "ghi_chu": ""
   },
@@ -260,24 +262,24 @@
    "so": 17,
    "ten": "bảo mật: ZAP, đầu bảo mật, audit, khoá lộ, kiểm từ ngoài",
    "dat_khi": "ZAP đạt; audit 0 cảnh báo; kiểm từ ngoài đạt",
-   "trang_thai": "chua_dat",
+   "trang_thai": "dat_mot_phan",
    "bang_chung": [
     "tests/Feature/DauBaoMatTest.php: đạt 11 test",
     "tests/e2e/bao-mat.spec.ts: đạt 4 test",
-    "ZAP: chưa chạy từ 08/12",
-    "kiểm từ ngoài: chưa chạy từ 08/12",
-    "composer audit (lỗ hổng đã biết của gói PHP): hỏng (latest-ci-php.txt (commit d9cb28f, run 48128187380))",
-    "npm audit (lỗ hổng mức cao của gói chạy trên trình duyệt): đạt (latest-ci-web.txt (commit 4f3766d, run 48124718026))"
+    "bảo mật: đạt (gitleaks 0, baseline đạt, chủ động đạt) (08/12/2026, latest-cong-beta-cong-beta-zap.txt (commit d9bbb2b, run 48141290280))",
+    "kiểm từ ngoài (08/12/2026): 12/13 đạt; còn: HTTP chuyển sang HTTPS (việc 22 của bạn)",
+    "composer audit (lỗ hổng đã biết của gói PHP): đạt (latest-ci-php.txt (commit d9bbb2b, run 48138228375))",
+    "npm audit (lỗ hổng mức cao của gói chạy trên trình duyệt): đạt (latest-ci-web.txt (commit d9bbb2b, run 48138228375))"
    ],
-   "ghi_chu": ""
+   "ghi_chu": "Còn HTTP chưa chuyển sang HTTPS: việc 22 của người dùng."
   },
   {
    "so": 18,
    "ten": "khôi phục bản sao lưu; migration G5 không đổi dữ liệu người học",
    "dat_khi": "khôi phục đạt từ 08/12; diễn tập đạt ở mọi nhánh G5 có migration",
-   "trang_thai": "dat_mot_phan",
+   "trang_thai": "chua_dat",
    "bang_chung": [
-    "khôi phục: chưa chạy từ 08/12 (cần bạn đồng ý, việc 33)",
+    "khôi phục (09/12/2026): chưa đạt, file 4.6 MB, tổng 41 giây từ lúc sao lưu tới lúc web chạy lại",
     "diễn tập work/g5-tuan3: đạt",
     "diễn tập work/g5-tuan4: đạt",
     "diễn tập work/g5-tuan5: đạt",
@@ -295,8 +297,8 @@
    "trang_thai": "dat",
    "bang_chung": [
     "tests/Feature/HieuNangG5Test.php: đạt 1 test",
-    "bước hiệu năng của CI: đạt (latest-ci-php.txt (commit d9cb28f, run 48128187380))",
-    "máy chủ: 502 MB = 49% của 1 GB (280-ci-deploy.txt, run 47532995988)"
+    "bước hiệu năng của CI: đạt (latest-ci-php.txt (commit d9bbb2b, run 48138228375))",
+    "máy chủ: 504 MB = 49% của 1 GB (291-ci-deploy.txt, run 48138228375)"
    ],
    "ghi_chu": ""
   },
@@ -315,14 +317,14 @@
    "so": 21,
    "ten": "5 loại database và Windows",
    "dat_khi": "nightly 5/5 và windows đạt",
-   "trang_thai": "chua_dat",
+   "trang_thai": "dat",
    "bang_chung": [
-    "nightly-php-mariadb-0: hỏng (latest-nightly-php-mariadb-0.txt (commit 3e06f57, run 48002343180)): composer audit (lỗ hổng đã biết của gói PHP)",
-    "nightly-php-mariadb-1: hỏng (latest-nightly-php-mariadb-1.txt (commit 3e06f57, run 48002343180)): composer audit (lỗ hổng đã biết của gói PHP)",
-    "nightly-php-mariadb-2: hỏng (latest-nightly-php-mariadb-2.txt (commit 3e06f57, run 48002343180)): composer audit (lỗ hổng đã biết của gói PHP)",
-    "nightly-php-mysql-3: hỏng (latest-nightly-php-mysql-3.txt (commit 3e06f57, run 48002343180)): composer audit (lỗ hổng đã biết của gói PHP)",
-    "nightly-php-mysql-4: hỏng (latest-nightly-php-mysql-4.txt (commit 3e06f57, run 48002343180)): composer audit (lỗ hổng đã biết của gói PHP)",
-    "windows: đạt (latest-windows-setup.txt (commit 3e06f57, run 47733055699))"
+    "nightly-php-mariadb-0: đạt (latest-nightly-php-mariadb-0.txt (commit d9bbb2b, run 48138224929))",
+    "nightly-php-mariadb-1: đạt (latest-nightly-php-mariadb-1.txt (commit d9bbb2b, run 48138224929))",
+    "nightly-php-mariadb-2: đạt (latest-nightly-php-mariadb-2.txt (commit d9bbb2b, run 48138224929))",
+    "nightly-php-mysql-3: đạt (latest-nightly-php-mysql-3.txt (commit d9bbb2b, run 48138224929))",
+    "nightly-php-mysql-4: đạt (latest-nightly-php-mysql-4.txt (commit d9bbb2b, run 48138224929))",
+    "windows: đạt (latest-windows-setup.txt (commit d9bbb2b, run 48138228125))"
    ],
    "ghi_chu": ""
   },

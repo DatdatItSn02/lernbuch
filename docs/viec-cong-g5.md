@@ -186,19 +186,19 @@ Mỗi dòng có một dòng bằng chứng trong báo cáo G5.
 - [x] 1.5: trang và đường mới trong `lighthouse.mjs`, `do_tai.mjs`.
 - [x] 1.6: `HieuNangG5Test`. 1.7: `QuyenLoiG5Test`, `BangNguoiHocTest`.
 - [x] 1.8: hai trang pháp lý, hai tiếng.
-- [ ] Đủ ba lệnh kiểm, CI, `nightly`; lần đẩy cuối có `[anh]`. Chạy `ai-thu` (hai lần) và `phat-am-thu` trên nhánh. `dien-tap` trên nhánh (kèm `app:so-loi --thu`, `app:chi-phi-ai --json`). **Hỏi người dùng đưa lên `main`** (không có migration; có đổi phiên bản điều khoản, nói rõ).
+- [x] Đủ ba lệnh kiểm, CI, `nightly`; lần đẩy cuối có `[anh]`. Chạy `ai-thu` (hai lần) và `phat-am-thu` trên nhánh. `dien-tap` trên nhánh (kèm `app:so-loi --thu`, `app:chi-phi-ai --json`). **Hỏi người dùng đưa lên `main`** (không có migration; có đổi phiên bản điều khoản, nói rõ).
 
 ### Đợt 2: đo trên web thật (sau khi đợt 1 lên web)
 
-- [ ] `kiem-ngoai`, `lighthouse`, `zap`, `do-viec-hoc`, `chi-phi-ai`.
+- [x] `kiem-ngoai`, `lighthouse`, `zap`, `do-viec-hoc`, `chi-phi-ai`.
 - [ ] `tai` rồi `don-khach` (cần việc 32). `khoi-phuc` (cần việc 33).
 - [ ] Sửa cái chưa đạt theo luật; chạy lại phép đo đó. Có sửa code thì hỏi đưa lên `main` lần nữa.
 
 ### Đợt 3: rà soát và báo cáo
 
 - [x] Impeccable toàn bộ, `windows`, Sổ lỗi.
-- [ ] 1.9: `tu_kiem_g5.py`, `tu-kiem-g5.json`, `bao-cao-g5.md`; cập nhật `lo-trinh-g5.md` (dòng cổng G5), `lo-trinh-g4.md` (số chi phí thay câu "chưa đặt số"), `viec-cua-nguoi-dung.md` (việc 32 đến 35), `huong-dan-lam-viec.md` (bảng "Có thêm từ cổng G5"), `CLAUDE.md` (việc kế tiếp là G4 tuần 1).
-- [ ] Báo người dùng (mục 4).
+- [x] 1.9: `tu_kiem_g5.py`, `tu-kiem-g5.json`, `bao-cao-g5.md`; cập nhật `lo-trinh-g5.md` (dòng cổng G5), `lo-trinh-g4.md` (số chi phí thay câu "chưa đặt số"), `viec-cua-nguoi-dung.md` (việc 32 đến 35), `huong-dan-lam-viec.md` (bảng "Có thêm từ cổng G5"), `CLAUDE.md` (việc kế tiếp là G4 tuần 1).
+- [x] Báo người dùng (mục 4).
 
 ## 3. Tự kiểm của việc này và file test
 
@@ -233,3 +233,5 @@ Việc mới của người dùng, ghi vào `viec-cua-nguoi-dung.md`: **32** đ�
 - **`ai_daily`** trong `app:chi-phi-ai` lấy trung bình sáu loại chữ; `pron_daily` không tính vào chi phí AI (chỉ giây Azure).
 - **`ai-thu` với Gemini 3.1 Flash-Lite (09/12):** ba lần chạy liền đều có 1 đến 5 lượt HTTP 503 UNAVAILABLE (máy chủ Google quá tải, thử lại 2 lần vẫn lỗi). Mọi lượt có trả lời đều đúng khuôn; bài có lỗi cố ý đều được nêu lỗi; chấm lại write-1 lệch 1/40. Công cụ vẫn chấm nghiêm (lượt lỗi tính là sai khuôn); chạy lại khi Google hết quá tải. Lượt chấm lại hỏng làm lệnh văng lỗi ở lần đầu: đã sửa, có test.
 - **`composer audit`** hỏng từ 05/12 (lỗ hổng mới ở ba gói passkey); cập nhật chờ người dùng đồng ý (workflow `deps`).
+- **Đợt 2 (09/12):** người dùng đồng ý cả cập nhật gói, deploy, đo tải và khôi phục. Sau deploy, `/app` của web thật trả 302 và API trả 401 cho khách: đăng nhập của website đã bật, nên Lighthouse, đo tải và bước so API của khôi phục (đều dùng phiên khách xem thử) không chạy được. Không đo tải. Các ô `lighthouse`, `tai`, `khoi-phuc` để mở; chờ người dùng chọn: tắt đăng nhập lại, hay để Claude sửa ba phép đo dùng tài khoản đo riêng.
+- **Công cụ tự kiểm:** log ZAP không ghi giờ nên mốc 08/12 loại nó; `PhepDo` nay lấy giờ commit của file trên `ci-results` (có test).

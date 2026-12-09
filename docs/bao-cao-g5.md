@@ -1,6 +1,6 @@
 # Báo cáo G5: bốn kỹ năng và lộ trình học (Lernbuch Online)
 
-Bản nháp 09/12/2026, trước khi cổng G5 lên `main`. Kết quả chi tiết từng mục: `docs/tu-kiem-g5.json`, chấm bằng:
+Ngày 09/12/2026. Kết quả chi tiết từng mục: `docs/tu-kiem-g5.json`, chấm bằng:
 
 ```
 python3 tools/tu-kiem/tu_kiem_g5.py --ci <ci-results> --tay docs/tu-kiem-g5-tay.json --out docs/tu-kiem-g5.json
@@ -10,12 +10,11 @@ Kết quả đo có ngày trước 08/12 không được tính (chưa có code G
 
 ## Tóm tắt
 
-- G5 (việc lẻ 0, tuần 1 đến 9) đã lên `main`; cổng G5 thêm đo chi phí AI bằng model thật, Azure nhận chữ, lệnh `app:chi-phi-ai`, đo web cho trang G5, test quyền lợi, bảng người học, hiệu năng, điều khoản bản mới.
-- Tự kiểm 23 mục: **16 đạt, 1 đạt một phần, 3 chưa đạt, 3 chưa chạy**.
-  - Chưa đạt: 13 (Gemini trả 503 vì quá tải; mọi lượt có trả lời đều đúng khuôn), 17 và 21 (`composer audit`, chờ bạn đồng ý cập nhật gói).
-  - Chưa chạy: 14, 15, 16 (đo trên web thật, sau khi cổng G5 lên `main`; 15 cần việc 32). Đạt một phần: 18 (khôi phục cần việc 33).
-- CI (commit `d9cb28f`): php 20/21 bước (chỉ `composer audit` hỏng; 1.725 dòng kết quả Pest), web 11/11 bước (1.215 dòng Vitest và Playwright).
-- Impeccable 207 trang, hai cỡ: 0 lỗi.
+- G5 (việc lẻ 0, tuần 1 đến 9) và cổng G5 đã lên `main` (09/12, bản `d9bbb2b`, `/up` trả 200; máy chủ 452 MB nhà cộng 52 MB database = 49%). Cổng G5 thêm: đo chi phí AI bằng model thật, Azure nhận chữ, `app:chi-phi-ai`, đo web cho trang G5, test quyền lợi, bảng người học, hiệu năng, điều khoản bản mới; vá 3 gói passkey (`composer audit` sạch).
+- Tự kiểm 23 mục: **19 đạt, 1 đạt một phần, 1 chưa đạt, 2 chưa chạy**.
+  - Web thật đã bật đăng nhập (`/app` và API trả 302, 401 cho khách), nên ba phép đo dùng phiên khách xem thử không chạy được: Lighthouse (16), đo tải (15), phần so API của khôi phục (18; phần còn lại của khôi phục đạt: 113 bảng khớp số dòng, bản khôi phục chạy, 41 giây).
+  - 17 đạt một phần: còn HTTP chưa chuyển sang HTTPS (việc 22).
+- CI (commit `d9bbb2b`): php 21/21, web 11/11; `nightly` 5/5 database và `windows` đạt. Impeccable 207 trang, hai cỡ: 0 lỗi.
 
 ## 23 mục tự kiểm
 
@@ -33,15 +32,15 @@ Kết quả đo có ngày trước 08/12 không được tính (chưa có code G
 | 10 | Lộ trình học | đạt | 7 file test, `g5-tuan9.spec.ts` |
 | 11 | Quyền lợi | đạt | `QuyenLoiG5Test`: 7 quyền lợi, quá hạn mức bị từ chối khi công tắc tắt, qua khi bật |
 | 12 | Dữ liệu riêng | đạt | `DuLieuNguoiKhacTest`, `BangNguoiHocTest` (mọi bảng có cột người học đều được xoá, giữ hay xử lý riêng; file tải dữ liệu có đủ phần G5), `XuatDuLieuTest`, `XoaTaiKhoanTest` |
-| 13 | AI thật, Azure nhận chữ | **chưa đạt** | Gemini 3.1 Flash-Lite: 9/12 đúng khuôn; 3 lượt hỏng đều là HTTP 503 của Google (quá tải), không có lượt nào trả sai khuôn; bài có lỗi cố ý 5/5 được nêu lỗi; chấm lại cùng bài lệch 1/40 (lần chạy trước). Azure nhận chữ không câu mẫu: khớp 80% và 94% |
-| 14 | Chi phí theo gói | chưa chạy | cần cổng G5 trên `main` (lệnh `app:chi-phi-ai` chạy trên máy chủ). Số ước tính ở mục "Số cho G4" |
-| 15 | Tải | chưa chạy | cần việc 32 |
-| 16 | Lighthouse 20 trang | chưa chạy | sau khi lên `main` |
-| 17 | Bảo mật | **chưa đạt** | đầu bảo mật, `bao-mat.spec.ts`, `npm audit` đạt; `composer audit` hỏng (3 gói passkey); ZAP, kiểm từ ngoài chạy sau khi lên `main` |
-| 18 | Khôi phục, migration | đạt một phần | diễn tập đạt ở cả 7 nhánh G5 có migration (tuần 3 đến 9); khôi phục cần việc 33 |
+| 13 | AI thật, Azure nhận chữ | đạt | Gemini 3.1 Flash-Lite (09/12): 12/12 đúng khuôn; bài có lỗi cố ý 7/7 được nêu lỗi; chấm lại cùng bài lệch 0/40. Ba lần chạy trước (08/12 tối) có lượt HTTP 503 vì Google quá tải. Azure nhận chữ không câu mẫu: khớp 80% và 94% |
+| 14 | Chi phí theo gói | đạt | `app:chi-phi-ai` trên web thật 09/12, cả hai gói, ba mức, không thiếu loại nào (mục "Số cho G4") |
+| 15 | Tải | chưa chạy | bạn đã đồng ý (việc 32) nhưng web thật đã bật đăng nhập: đo tải dùng phiên khách xem thử |
+| 16 | Lighthouse 20 trang | chưa chạy | 09/12: "/app trả 302" vì web thật đã bật đăng nhập |
+| 17 | Bảo mật | đạt một phần | ZAP 09/12: 0 High, 0 Medium chưa có lý do (baseline và chủ động trên bản thử), gitleaks 0; `composer audit`, `npm audit` sạch; kiểm từ ngoài 12/13, còn HTTP chuyển sang HTTPS (việc 22) |
+| 18 | Khôi phục, migration | **chưa đạt** | khôi phục 09/12: sao lưu 9 giây, nạp 15 giây, 113 bảng khớp số dòng, bản khôi phục `/up` 200, tổng 41 giây; bước so số chủ đề qua API hỏng vì web thật trả 401 cho khách. Diễn tập đạt ở cả 7 nhánh G5 có migration |
 | 19 | Hiệu năng, dung lượng | đạt | `HieuNangG5Test`: 6 đường G5 p95 dưới 200 ms (54 module, 200 bài nghe, 100 bài đọc, 30 đề, 2.000 thẻ); máy chủ 502 MB = 49% |
 | 20 | Trợ năng, giao diện | đạt | axe WCAG 2.2 AA mọi test Playwright; Impeccable 0 lỗi trên 207 trang |
-| 21 | 5 database, Windows | **chưa đạt** | `windows` đạt; `nightly` chỉ hỏng ở `composer audit` |
+| 21 | 5 database, Windows | đạt | `nightly` 5/5 (commit `d9bbb2b`), `windows` đạt |
 | 22 | Điều khoản bản mới | đạt | `PhapLyTest`: ý mới ở hai trang, hai tiếng; người cũ được hỏi lại đúng một lần |
 | 23 | Không còn lỗi mức cao | đạt | `RouteBaoVeTest`, `SoLoiTest`; Sổ lỗi web thật: 0 lỗi server đang mở (diễn tập 08/12) |
 
@@ -49,10 +48,12 @@ Kết quả đo có ngày trước 08/12 không được tính (chưa có code G
 
 | Số đo | Cổng beta 04/12 | Cổng G5 |
 | --- | --- | --- |
-| Tải bậc 2, API đọc p95 | 604 ms | chưa đo (việc 32) |
-| Lighthouse, Performance thấp nhất | 95 (10 trang) | chưa đo (20 trang) |
-| Khôi phục | 49 giây | chưa đo (việc 33) |
-| Máy chủ | 49% của 1 GB | 49% (deploy 05/12) |
+| Tải bậc 2, API đọc p95 | 604 ms | chưa đo (đăng nhập đã bật) |
+| Lighthouse, Performance thấp nhất | 95 (10 trang) | chưa đo (đăng nhập đã bật) |
+| Khôi phục | 49 giây | 41 giây |
+| ZAP | đạt | đạt |
+| Kiểm từ ngoài | 12/13 | 12/13 (còn HTTPS) |
+| Máy chủ | 49% của 1 GB | 49% (deploy 09/12) |
 | Impeccable | 0 lỗi, 152 trang | 0 lỗi, 207 trang |
 
 ## Rà soát, tìm ra và đã sửa
@@ -60,6 +61,8 @@ Kết quả đo có ngày trước 08/12 không được tính (chưa có code G
 - 3 lỗi Impeccable (khung lồng khung) ở bài đọc, nghe hiểu và bài nói: đã sửa.
 - `app:ai-thu` văng lỗi khi lượt chấm lại bị Gemini trả 503: đã sửa, có test.
 - `app:phat-am-thu` cần database chỉ để ghi một dấu lỗi cấu hình: nay dùng cache trong bộ nhớ.
+- `composer audit`: 14 cảnh báo ở 3 gói passkey (công bố 04, 05/12); đã cập nhật qua workflow `deps`.
+- Công cụ tự kiểm không biết ngày của phép đo ZAP (log không ghi giờ): nay lấy giờ commit trên `ci-results`, có test.
 
 ## Số cho G4
 
@@ -69,27 +72,27 @@ Chi phí một lượt (Gemini 3.1 Flash-Lite, giá 08/12; `ai-thu` 09/12; USD):
 
 | Chức năng | Trung vị | Lớn nhất |
 | --- | --- | --- |
-| Chép lời thoại (10 phút video) | 0,021 | |
-| Rút từ (extract) | 0,00169 | 0,00183 |
-| Chấm viết | 0,00114 | 0,00126 |
-| Chấm nói | 0,00107 | 0,00132 |
+| Chép lời thoại (trung bình lượt thật trong nhật ký AI) | 0,0183 | |
+| Rút từ (extract) | 0,00164 | 0,00204 |
+| Chấm viết | 0,00106 | 0,00120 |
+| Chấm nói | 0,00109 | 0,00160 |
 | Bài học AI | 0,00099 | 0,00118 |
-| Soạn câu hỏi đọc | 0,00086 | 0,00123 |
+| Soạn câu hỏi đọc | 0,00102 | 0,00120 |
 | Tra từ AI, dịch, giải thích từ, ngữ pháp, trò chuyện, hỏi AI | 0,00019 đến 0,00041 | 0,00041 |
 
-Chi phí một người một tháng (USD; giây Azure trong ngoặc). **Ước tính** bằng công thức của `app:chi-phi-ai`; số chính thức thay vào khi việc `chi-phi-ai` chạy trên web thật:
+Chi phí một người một tháng (USD; giây Azure trong ngoặc), `app:chi-phi-ai` trên web thật 09/12 với đơn giá đo bằng `ai-thu`:
 
 | Gói | Trần | Đều | Nhẹ |
 | --- | --- | --- | --- |
-| Free | 0,72 (2.100 giây) | 0,47 (1.300 giây) | 0,19 (520 giây) |
-| Premium | 4,22 (21.000 giây) | 1,05 (4.200 giây) | 0,20 (560 giây) |
+| Free | 0,64 (2.100 giây) | 0,41 (1.300 giây) | 0,17 (520 giây) |
+| Premium | 3,80 (21.000 giây) | 0,94 (4.200 giây) | 0,17 (560 giây) |
 
-- Chép lời thoại video là phần đắt nhất: một lượt bằng khoảng 77 lượt AI chữ, chiếm 75% chi phí mức Trần của Premium.
-- Một người Premium dùng hết mọi hạn mức mỗi ngày tốn khoảng 4,2 USD mỗi tháng tiền AI và 21.000 giây Azure, hơn cả 18.000 giây miễn phí của gói F0.
+- Chép lời thoại video là phần đắt nhất: một lượt bằng khoảng 67 lượt AI chữ, chiếm 72% chi phí mức Trần của Premium.
+- Một người Premium dùng hết mọi hạn mức mỗi ngày tốn khoảng 3,8 USD mỗi tháng tiền AI và 21.000 giây Azure, hơn cả 18.000 giây miễn phí của gói F0.
 - Với 18.000 giây Azure miễn phí, khoảng 4 người Premium dùng mức Đều là hết.
 
 ## Chưa làm, cần bạn
 
-1. "đồng ý deps": cập nhật 3 gói passkey (mục 17, 21).
-2. "đồng ý deploy": đưa cổng G5 lên `main` (điều khoản bản mới, người học được hỏi đồng ý lại). Sau đó mình chạy ZAP, kiểm từ ngoài, Lighthouse, chi phí trên web thật.
-3. Việc 32 (đo tải), 33 (khôi phục), 34 (đọc điều khoản), 35 (đọc mục này) trong `docs/viec-cua-nguoi-dung.md`.
+1. **Đăng nhập trên web thật:** đang bật (khách không vào được `/app`). Nếu bạn đã mở beta thì giữ nguyên: mình sẽ sửa ba phép đo để dùng một tài khoản đo riêng thay cho khách xem thử. Nếu chưa muốn mở thì tắt lại ở `/admin` → Hệ thống → Đăng nhập của website, rồi mình chạy lại Lighthouse, đo tải, khôi phục.
+2. Bật "Force HTTPS" ở alwaysdata (việc 22).
+3. Việc 34 (đọc điều khoản bản mới) và 35 (đọc mục "Số cho G4") trong `docs/viec-cua-nguoi-dung.md`.

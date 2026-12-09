@@ -101,5 +101,26 @@ class TuKiemG5Rieng(unittest.TestCase):
         self.assertIn('việc 33', ' '.join(muc[18]['bang_chung']))
 
 
+    def test_log_khong_ghi_gio_thi_lay_gio_commit_tren_ci_results(self):
+        import subprocess
+        import tu_kiem_cong as c
+        t = self.mau()
+        t.files['latest-cong-beta-cong-beta-zap.txt'] = tg3.log('cong-beta-zap', workflow='cong-beta') + 'KẾT QUẢ bảo mật: đạt (gitleaks 0)\n'
+        t.chay()  # ghi file ra thư mục ci
+        ci = t.dir / 'ci'
+        self.assertIsNone(c.PhepDo(ci, 'zap').luc)  # chưa phải kho git: không rõ giờ, không tính cho G5
+        moi_truong = {'GIT_AUTHOR_NAME': 'x', 'GIT_AUTHOR_EMAIL': 'x@x', 'GIT_COMMITTER_NAME': 'x', 'GIT_COMMITTER_EMAIL': 'x@x',
+                      'GIT_COMMITTER_DATE': '2026-12-09T03:00:00+00:00', 'PATH': __import__('os').environ['PATH']}
+        for lenh in (['init', '-q'], ['add', '-A'], ['commit', '-qm', 'x']):
+            subprocess.run(['git', '-C', str(ci), *lenh], check=True, env=moi_truong)
+        pd = c.PhepDo(ci, 'zap')
+        self.assertEqual(pd.ngay(), '09/12/2026')
+        self.assertTrue(pd.co(g5.MOC))
+        moi_truong['GIT_COMMITTER_DATE'] = '2026-12-04T03:00:00+00:00'
+        (ci / 'latest-cong-beta-cong-beta-zap.txt').write_text('x\n', encoding='utf-8')
+        subprocess.run(['git', '-C', str(ci), 'commit', '-qam', 'cu'], check=True, env=moi_truong)
+        self.assertFalse(c.PhepDo(ci, 'zap').co(g5.MOC))
+
+
 if __name__ == '__main__':
     unittest.main()
