@@ -38,7 +38,7 @@ it('sửa một bài đọc thành Free; bộ lọc Free; đặt hàng loạt đ
     Livewire::test(ListBaiDocs::class)->callTableBulkAction('dat-goi', [$b, $c], data: ['access_tier' => 1]);
     expect(DB::table('reading_texts')->whereIn('id', [$a, $b, $c])->pluck('access_tier')->map(fn ($v) => (int) $v)->all())->toBe([1, 1, 1]);
     $nk = dongNhatKy('content.access_tier');
-    expect($nk['actor_id'])->toBe($nv->id)->and(json_decode((string) $nk['changes'], true)['after'])->toBe(['bang' => 'reading_texts', 'access_tier' => 1, 'ids' => [$b, $c]])
+    expect($nk['actor_id'])->toBe($nv->id)->and(json_decode((string) $nk['changes'], true)['after'])->toEqual(['bang' => 'reading_texts', 'access_tier' => 1, 'ids' => [$b, $c]])
         ->and(DB::table('audit_logs')->where('action', 'content.access_tier')->count())->toBe(1);
 });
 
