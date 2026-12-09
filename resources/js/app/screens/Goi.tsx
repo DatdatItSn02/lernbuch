@@ -4,9 +4,10 @@ import { Link, useNavigate, useSearchParams } from 'react-router';
 import { Sheet } from '../components/Shell';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
 import { ngonNgu, so, t, type Khoa } from '../i18n';
+import { tGhep } from '../i18n/ghep';
 import { LoiApi } from '../lib/api';
 import { apiDon } from '../lib/don';
-import { LOAI_KHOA, MA_HAN_MUC, type BangGoi, type DonTomTat, type GoiBan, type QuyenLoiGoi } from '../lib/goi';
+import { LOAI_KHOA, MA_HAN_MUC, ngayTat, type BangGoi, type DonTomTat, type GoiBan, type QuyenLoiGoi } from '../lib/goi';
 import { useApi } from '../lib/useApi';
 import { useTitle } from '../lib/useTitle';
 import { useTaiKhoan } from '../state/taiKhoan';
@@ -84,7 +85,10 @@ function BangCua({ d, taiLai }: { d: BangGoi; taiLai: () => void }) {
         <>
             <div className={`border-t border-line ${LE} py-5`}>
                 {d.plan.open_access ? (
-                    <p>{t('goi.beta')}</p>
+                    <p>
+                        {t('goi.beta')}
+                        {typeof d.plan.open_access_until === 'number' && <> {t('goi.betaToi', { ngay: ngayTat(d.plan.open_access_until, ngonNgu(), true) })}</>}
+                    </p>
                 ) : (
                     <>
                         <p>{t('goi.dangDung', { ten: d.plan.name })}</p>
@@ -219,6 +223,17 @@ function GoiDangBan({ d }: { d: BangGoi }) {
             {loi && (
                 <p role="alert" className="mt-2 text-danger-ink">
                     {loi}
+                </p>
+            )}
+            {choMua && (
+                <p className="mt-4 text-label text-ink-2">
+                    {tGhep('goi.dongYMua', {
+                        dieuKhoan: (
+                            <a href="/dieu-khoan" target="_blank" rel="noopener" className="font-semibold text-tim underline underline-offset-2">
+                                {t('homNay.dieuKhoan')}
+                            </a>
+                        ),
+                    })}
                 </p>
             )}
             {!choMua && <p className="mt-2 text-ink-2">{t('goi.sapMua')}</p>}

@@ -20,7 +20,26 @@ export type QuyenLoiGoi = {
     [ma: string]: unknown;
 };
 
-export type Goi = { code: string; name: string; tier: number; ends_at: number | null; open_access: boolean; entitlements: QuyenLoiGoi };
+export type Goi = {
+    code: string;
+    name: string;
+    tier: number;
+    ends_at: number | null;
+    open_access: boolean;
+    /** Cổng mở bán: giây Unix của 00:00 giờ Việt Nam ngày dự định tắt "mở đủ chức năng"; null hoặc thiếu khi chưa đặt. */
+    open_access_until?: number | null;
+    entitlements: QuyenLoiGoi;
+};
+
+/** Ngày dự định tắt, dạng chữ theo tiếng giao diện. `truoc`: ngày cuối còn miễn phí (trước close_at một ngày). */
+export function ngayTat(giay: number, locale: string, truoc = false): string {
+    const d = new Date((giay - (truoc ? 86400 : 0)) * 1000);
+    try {
+        return new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'Asia/Ho_Chi_Minh' }).format(d);
+    } catch {
+        return new Intl.DateTimeFormat(locale, { dateStyle: 'long' }).format(d);
+    }
+}
 
 export type GoiBan = { code: string; name: string; price: number; compare_at_price: number | null; period_unit: string; period_count: number; trial_days: number };
 

@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto';
-import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { datNgonNgu, themBanDich } from '../i18n';
 import { en } from '../i18n/en';
@@ -69,6 +69,34 @@ describe('Màn Gói của tôi', () => {
         expect(ds).toEqual(['Premium 1 tháng: 99.000 đ / 1 tháng', 'Premium 12 tháng: 990.000 đ / 1 năm Giá cũ 1.188.000 đ', 'Trọn đời: 2.490.000 đ / trọn đời']);
         expect(screen.getByText('Mua gói ngay trong app: sắp có.')).toBeTruthy();
         expect(screen.queryByRole('button', { name: /mua/i })).toBeNull();
+    });
+
+    it('cổng mở bán: có ngày tắt thì câu beta có ngày cuối còn miễn phí (trước ngày tắt một ngày)', async () => {
+        mo('/goi', bangGoi({ plan: { ...GOI_BETA, open_access_until: 1799946000 } }), toiBeta());
+        expect(await screen.findByText(/thời gian beta.*Miễn phí tới hết ngày 14 tháng 1, 2027\./)).toBeTruthy();
+    });
+
+    const BAN_MO = [{ code: 'premium_1m', name: 'Premium 1 tháng', price: 99000, compare_at_price: null, period_unit: 'month', period_count: 1, trial_days: 0 }];
+
+    it('cổng mở bán: can_buy thì có câu đồng ý mua, link Điều khoản mở tab mới; không can_buy thì không', async () => {
+        mo('/goi', bangGoi({ offers: BAN_MO, can_buy: true, pending_order: null }));
+        const cau = await screen.findByText(/Bấm Mua là bạn đồng ý với/);
+        const lk = within(cau).getByRole('link', { name: 'Điều khoản' });
+        expect(lk.getAttribute('href')).toBe('/dieu-khoan');
+        expect(lk.getAttribute('target')).toBe('_blank');
+        expect(cau.textContent).toBe('Bấm Mua là bạn đồng ý với Điều khoản, gồm phần mua gói và hoàn tiền.');
+    });
+
+    it('cổng mở bán: không can_buy thì không có câu đồng ý mua; tiếng Anh có câu', async () => {
+        mo('/goi', bangGoi({ offers: BAN_MO, can_buy: false, pending_order: null }));
+        await screen.findByText('Mua gói ngay trong app: sắp có.');
+        expect(screen.queryByText(/Bấm Mua là bạn đồng ý/)).toBeNull();
+        cleanup();
+        themBanDich('en', en);
+        datNgonNgu('en');
+        mo('/goi', bangGoi({ offers: BAN_MO, can_buy: true, pending_order: null }));
+        const cau = await screen.findByText(/By choosing Buy you agree to the/);
+        expect(within(cau).getByRole('link', { name: 'Terms' }).getAttribute('href')).toBe('/dieu-khoan');
     });
 
     it('công tắc bật: câu beta thay cho tên gói và ngày', async () => {

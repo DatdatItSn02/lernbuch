@@ -44,3 +44,16 @@ it('tiếng Anh và gói trọn đời', function () {
 
     expect($tieuDe)->toBe('Lernbuch received your payment for order LB2612091234')->and($than)->toContain('Duration: lifetime')->toContain('Amount: 1.188.000 VND');
 });
+
+// Cổng mở bán 1.1: dòng người bán khi đã điền, không có khi chưa
+it('người bán: có dòng khi đã điền (kèm mã số thuế), không có khi chưa', function () {
+    $u = User::factory()->create(['ui_locale' => 'vi']);
+    app()->setLocale('vi');
+    [, $than] = thuCua($u, 'premium_1m');
+    expect($than)->not->toContain('Người bán');
+
+    batBan('off', ['seller_tax_id' => '0101234567']);
+    app()->setLocale('vi');
+    [, $than] = thuCua($u, 'premium_1m');
+    expect($than)->toContain('Người bán: Nguyễn Văn Thử, 1 Đường Thử, Hà Nội · Mã số thuế: 0101234567');
+});

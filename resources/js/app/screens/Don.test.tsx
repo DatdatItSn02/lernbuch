@@ -176,4 +176,14 @@ describe('Màn Đơn: giảm giá, hoàn tiền, huỷ (G4 tuần 4)', () => {
         expect(screen.queryByRole('img')).toBeNull();
         expect(screen.queryByText(/đã hết hạn giữ/)).toBeNull();
     });
+
+    it('cổng mở bán: biên nhận có dòng người bán khi có, không có khi null', async () => {
+        mo([donXong({ seller: { name: 'Lernbuch Thử', address: '1 Đường Thử, Hà Nội', tax_id: '0101234567' } })]);
+        expect(await screen.findByText('Lernbuch Thử, 1 Đường Thử, Hà Nội, mã số thuế 0101234567')).toBeTruthy();
+        expect(screen.getByText('Người bán')).toBeTruthy();
+        cleanup();
+        mo([donXong({ seller: null })]);
+        await screen.findByRole('heading', { level: 1, name: 'Đã thanh toán' });
+        expect(screen.queryByText('Người bán')).toBeNull();
+    });
 });

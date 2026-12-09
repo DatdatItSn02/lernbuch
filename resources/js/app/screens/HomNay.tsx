@@ -9,6 +9,7 @@ import { DangTai, LoiTai } from '../components/TaiNoiDung';
 import { InkSprig, Margin, PenTick } from '../components/Vo';
 import { khiNhanLo } from '../lib/hangCho';
 import { soOnHomNay, type HomNayData, type NgayHoc } from '../lib/hoc';
+import { ngayTat } from '../lib/goi';
 import { tenCap } from '../lib/noiDung';
 import { tenHuyHieu } from '../lib/thanhTich';
 import { ChonCheDo } from '../components/ChonCheDo';
@@ -59,6 +60,7 @@ export function HomNay() {
     return (
         <Sheet className="overflow-hidden">
             <DaiDieuKhoan />
+            <DaiBaoMoBan />
             <div className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:divide-x md:divide-line">
                 <div className="pt-5 pb-6 md:pt-8 md:pb-8">
                     <Margin aside={<InkSprig season={season} size={40} />} className="pr-5 md:pr-8">
@@ -409,6 +411,48 @@ function DaiDieuKhoan() {
                     {t('loi.chung')}
                 </p>
             )}
+        </div>
+    );
+}
+
+const KHOA_BAO = 'lernbuch.baoMoBan';
+
+/**
+ * Cổng mở bán: khi quản trị đã đặt ngày tắt "mở đủ chức năng" (plan.open_access_until), Hôm nay có một dải báo trước dưới
+ * dải điều khoản. Nút Đóng nhớ theo máy và theo ngày tắt (localStorage, trình duyệt chặn thì dải hiện lại lần sau).
+ */
+function DaiBaoMoBan() {
+    const { toi } = useTaiKhoan();
+    const ngay = toi?.plan?.open_access === true ? toi.plan.open_access_until : null;
+    const [daDong, setDaDong] = useState<string | null>(() => {
+        try {
+            return localStorage.getItem(KHOA_BAO);
+        } catch {
+            return null;
+        }
+    });
+    if (typeof ngay !== 'number' || daDong === String(ngay)) return null;
+
+    const dong = () => {
+        try {
+            localStorage.setItem(KHOA_BAO, String(ngay));
+        } catch {
+            // Không lưu được: chỉ ẩn trong lần này
+        }
+        setDaDong(String(ngay));
+    };
+
+    return (
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line bg-sunken px-5 py-3 md:px-8">
+            <p className="flex-1 basis-64 text-body">
+                {t('goi.baoTruoc', { ngay: ngayTat(ngay, ngonNgu()) })}{' '}
+                <Link to="/goi" className="font-semibold text-tim underline underline-offset-2">
+                    {t('goi.xemGoi')}
+                </Link>
+            </p>
+            <button type="button" onClick={dong} className="min-h-11 rounded-md border border-line-strong bg-sheet px-4 font-semibold hover:bg-paper">
+                {t('goi.dong')}
+            </button>
         </div>
     );
 }

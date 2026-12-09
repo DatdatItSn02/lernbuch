@@ -194,6 +194,11 @@ function DonCho({ don, hoiLai }: { don: DonApi; hoiLai: () => Promise<void> }) {
     );
 }
 
+/** Dòng người bán trên biên nhận: tên, địa chỉ, mã số thuế nếu có. */
+function chuNguoiBan(b: { name: string; address: string; tax_id: string }): string {
+    return [b.name, b.address, b.tax_id ? t('don.mst', { so: b.tax_id }) : ''].filter(Boolean).join(', ');
+}
+
 function DonXong({ don }: { don: DonApi }) {
     useTitle(t('don.tieuDeXong'));
     const { toi, taiLaiToi } = useTaiKhoan();
@@ -221,6 +226,7 @@ function DonXong({ don }: { don: DonApi }) {
                         ten={t('don.dungToi')}
                         giaTri={don.lifetime ? t('don.tronDoi') : don.plan_ends_at !== null ? gio(don.plan_ends_at, toi?.timezone) : ''}
                     />
+                    {don.seller && <DongTt ten={t('don.nguoiBan')} giaTri={chuNguoiBan(don.seller)} />}
                 </dl>
                 <p className="mt-4 text-ink-2">{t('don.bienNhan')}</p>
                 <div className="mt-4 flex flex-wrap items-center gap-4 print:hidden">

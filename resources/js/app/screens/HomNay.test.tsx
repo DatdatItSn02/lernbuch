@@ -3,7 +3,11 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { giaApi, type LanGoi, type Tuyen } from '../../test/fakeApi';
 import { homNayMau } from '../../test/noiDungGia';
-import { renderWith } from '../../test/render';
+import { renderAppCoTaiKhoan, renderWith } from '../../test/render';
+import { GOI_BETA, toiBeta, toiFree } from '../../test/goiGia';
+import { datNgonNgu, themBanDich } from '../i18n';
+import { en } from '../i18n/en';
+import type { Toi } from '../state/taiKhoan';
 import { datLaiChoTest, guiDi, themLuot } from '../lib/hangCho';
 import type { HomNayData } from '../lib/hoc';
 import { initialState } from '../state/store';
@@ -202,5 +206,62 @@ describe('Hôm nay: số liệu thật từ máy chủ', () => {
         mo();
         await tieuDe();
         expect(screen.queryByText(/Lộ trình học/)).toBeNull();
+    });
+});
+
+// Cổng mở bán (docs/viec-cong-mo-ban.md 1.5, mục tự kiểm 9): dải báo trước ngày tắt "mở đủ chức năng".
+describe('Hôm nay: dải báo trước mở bán', () => {
+    const TAT = 1799946000; // 00:00 giờ Việt Nam ngày 15/01/2027
+    const mo2 = (toi: Toi) => {
+        giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toi } }), 'GET /api/v1/hom-nay': () => ({ json: { data: homNayMau() } }) });
+        renderAppCoTaiKhoan('/hom-nay');
+    };
+    afterEach(() => {
+        datNgonNgu('vi');
+        themBanDich('en', {});
+        localStorage.clear();
+    });
+
+    it('có ngày tắt: câu có ngày, link Xem gói; Đóng thì mất và lần sau vẫn ẩn', async () => {
+        mo2(toiBeta({ plan: { ...GOI_BETA, open_access_until: TAT } }));
+        const cau = await screen.findByText(/Từ ngày 15 tháng 1, 2027, một số bài/);
+        expect(within(cau).getByRole('link', { name: 'Xem gói Premium' }).getAttribute('href')).toBe('/goi');
+        fireEvent.click(screen.getByRole('button', { name: 'Đóng' }));
+        expect(screen.queryByText(/một số bài và chức năng/)).toBeNull();
+        expect(localStorage.getItem('lernbuch.baoMoBan')).toBe(String(TAT));
+    });
+
+    it('đã đóng cho ngày này thì không hiện; đổi ngày thì hiện lại', async () => {
+        localStorage.setItem('lernbuch.baoMoBan', String(TAT - 86400));
+        mo2(toiBeta({ plan: { ...GOI_BETA, open_access_until: TAT } }));
+        expect(await screen.findByText(/một số bài và chức năng/)).toBeTruthy();
+    });
+
+    it('không có ngày, hay công tắc đã tắt: không có dải', async () => {
+        mo2(toiFree({ plan: { ...GOI_BETA, open_access: false, open_access_until: TAT } }));
+        await screen.findByRole('heading', { level: 1, name: /^Hôm nay/ });
+        expect(screen.queryByText(/một số bài và chức năng/)).toBeNull();
+    });
+
+    it('localStorage hỏng: vẫn hiện, Đóng vẫn ẩn trong lần này', async () => {
+        const goc = Storage.prototype.getItem;
+        Storage.prototype.getItem = () => {
+            throw new Error('chặn');
+        };
+        try {
+            mo2(toiBeta({ plan: { ...GOI_BETA, open_access_until: TAT } }));
+            fireEvent.click(await screen.findByRole('button', { name: 'Đóng' }));
+            expect(screen.queryByText(/một số bài và chức năng/)).toBeNull();
+        } finally {
+            Storage.prototype.getItem = goc;
+        }
+    });
+
+    it('tiếng Anh', async () => {
+        themBanDich('en', en);
+        datNgonNgu('en');
+        mo2(toiBeta({ plan: { ...GOI_BETA, open_access_until: TAT } }));
+        expect(await screen.findByText(/From January 15, 2027, some lessons/)).toBeTruthy();
+        expect(screen.getByRole('button', { name: 'Dismiss' })).toBeTruthy();
     });
 });

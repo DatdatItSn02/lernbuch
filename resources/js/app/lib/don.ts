@@ -18,6 +18,8 @@ export type Don = {
     pay: ThongTinChuyen | null;
     plan_ends_at: number | null;
     lifetime: boolean;
+    /** Cổng mở bán: người bán khi quản trị đã điền; bản cũ không có khoá này. */
+    seller?: { name: string; address: string; tax_id: string } | null;
 };
 
 /** Mã đơn ra ngoài là ULID. */
