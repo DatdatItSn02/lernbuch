@@ -258,5 +258,6 @@ Chu kỳ: `month` "{n} tháng" / "{n} month||{n} months", `year` "{n} năm" / "{
 - Opus, lúc làm: màn Học lập phiên trước khi `GET toi` về (người học chưa biết gói), nên thẻ của phiên được giữ lại và chỉ quyết định tự tải khi đã có tài khoản (`Hoc.tsx`, `choTuTai`). Không có tài khoản (test không có `TaiKhoanProvider`) thì không tự tải.
 - Opus, lúc làm: `LoTrinh::banDo` đọc `access_tier` của module cả khi đã mở hết; `KiemGoiTest` bắt được. Giờ đọc cột này bằng một truy vấn riêng, sau khi biết còn module và `Goi::khiKhoa` khác null (giữ "chưa có module thì đúng một truy vấn" của `LoTrinhApiTest`).
 - Opus, lúc làm: dòng mời nâng cấp ở ô hỏi AI, chấm phát âm, bài nói không lặp giờ có lượt mới (các chỗ đó đã có câu giờ); ở phụ đề, chép AI, thêm bài nghe, bộ thẻ, đề luyện thì có giờ khi máy chủ gửi `reset_at`.
+- Opus, lúc làm: Impeccable 217 trang, 0 lỗi chính (`docs/impeccable-g4-tuan2.json`); nightly đạt cả năm database. `tai-khoan-app.spec.ts` cuộn về đầu trang trước axe: phần Gói làm trang dài thêm, nút sát mép trên bị thanh trên dính che một phần (target-size).
 - Opus, lúc làm: `LuyenTap.test.tsx` ("trang bài…") hỏng một lần khi chạy cả bộ Vitest trên máy bận, chạy riêng ba lần đều đạt; không sửa.
 
