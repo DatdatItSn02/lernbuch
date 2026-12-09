@@ -255,5 +255,6 @@ Nhóm `don` thêm: `giaGoi` (Giá gói / Plan price), `giam` (Giảm ({ma}) / Di
 - Opus, lúc làm: lỗi của các hành động trong trang Đơn hàng, Giao dịch hiện bằng thông báo đỏ (kèm câu của ô sai) thay vì dưới từng ô của hộp thoại: lớp `KhopTay`, `HoanTien` ném `ValidationException`, trang bắt và báo. Test kiểm "không đổi gì" thay cho kiểm lỗi ở ô.
 - Opus, lúc làm: thẻ lọc của trang Giao dịch là bộ lọc "Tình trạng" (Chưa khớp mặc định, Đã khớp, Đã bỏ qua, Tất cả), không dùng tab.
 - Opus, lúc làm: `donDaTraQuaWebhook` gửi `transactionDate` theo đồng hồ của test, và `goiSePay` ký bằng `now()` (để dùng được với `travelTo`).
+- Opus, lúc làm: diễn tập đạt (migration 2 giây, chỉ bảng migrations đổi số dòng, `/up` 200); nightly đạt; Impeccable 236 trang, 0 lỗi chính (`docs/impeccable-g4-tuan4.json`). `g5-tuan2.spec.ts` (trang ngữ pháp công khai, điện thoại) hỏng một lần vì target-size rồi đạt khi chạy lại; không đụng tới ở tuần này.
 - Opus, lúc làm: `CaiDatThanhToanTest` (tuần 3) thêm `'trial' => false` vào kỳ vọng của `tatCa()`; `DonApiTest` thêm ba khoá mới của `choApi`; `GoiApiTest` thêm hai khoá của `GET goi`.
 

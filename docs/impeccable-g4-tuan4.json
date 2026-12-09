@@ -1,0 +1,78 @@
+{
+ "ten": "Bộ dò Impeccable trên DOM đã vẽ của mọi màn (mục 14 tự kiểm G1)",
+ "luc": "2026-12-09T10:22:48+00:00",
+ "impeccable": "4.10.0",
+ "nguon_dom": "/tmp/ci/ket-qua/web/dom",
+ "so_trang": 236,
+ "bo_qua_co_ly_do": [
+  {
+   "rule": "nested-cards",
+   "value": "*",
+   "files": [
+    "ket-qua/dom/quan-tri-*.html"
+   ],
+   "createdAt": "2026-11-27T20:25:56.666Z",
+   "reason": "Trang quản trị Filament: ô nhập, ô chọn có viền nằm trong khung form, khung bảng; là ô nhập của Filament, không phải thẻ lồng thẻ"
+  },
+  {
+   "rule": "first-viewport-column-overflow",
+   "value": "*",
+   "files": [
+    "ket-qua/dom/quan-tri-*.html"
+   ],
+   "createdAt": "2026-11-27T20:25:56.675Z",
+   "reason": "Trang quản trị Filament: thanh bên đứng yên, form và bảng cuộn dài là bố cục chuẩn của trang quản trị"
+  },
+  {
+   "rule": "repeated-container-text",
+   "value": "*",
+   "files": [
+    "ket-qua/dom/bao-loi-form.html",
+    "ket-qua/dom/phat-am-the.html",
+    "ket-qua/dom/phat-am-cau.html",
+    "ket-qua/dom/ngu-phap-ai.html"
+   ],
+   "createdAt": "2026-11-29T00:30:00.000Z",
+   "reason": "Nội dung bài học: từ đang học lặp ở tiêu đề, câu ví dụ, bảng điểm từng từ của chấm phát âm; chữ \"Ví dụ\" là nhãn của từng ô ví dụ trong bài ngữ pháp"
+  },
+  {
+   "rule": "cramped-padding",
+   "value": "*",
+   "files": [
+    "ket-qua/dom/quan-tri-*.html"
+   ],
+   "createdAt": "2026-11-29T00:30:00.000Z",
+   "reason": "Trang quản trị Filament: khung bảng fi-ta-ctn của Filament sát mép phải là bố cục chuẩn của bảng Filament, không phải khối tự vẽ"
+  }
+ ],
+ "loi": 0,
+ "luu_y": 4369,
+ "theo_co_man_hinh": {
+  "may-tinh": {
+   "khung": "1280x800",
+   "loi": 0,
+   "luu_y": 2162,
+   "theo_quy_tac": {},
+   "luu_y_theo_quy_tac": {
+    "design-system-color (app)": 523,
+    "design-system-color (quan-tri)": 1335,
+    "design-system-radius (quan-tri)": 290,
+    "straggler (quan-tri)": 14
+   },
+   "chi_tiet": []
+  },
+  "dien-thoai": {
+   "khung": "390x844",
+   "loi": 0,
+   "luu_y": 2207,
+   "theo_quy_tac": {},
+   "luu_y_theo_quy_tac": {
+    "design-system-color (app)": 477,
+    "design-system-color (quan-tri)": 1439,
+    "design-system-radius (quan-tri)": 289,
+    "straggler (quan-tri)": 2
+   },
+   "chi_tiet": []
+  }
+ }
+}
