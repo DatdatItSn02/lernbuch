@@ -1,0 +1,46 @@
+workflow: cong-beta  job: cong-beta-kiem-ngoai  status: failure
+commit: b8dbf7aef77334b0e1f6abeb341a2433d862d468  ref: main  run: 48347275950
+
+✔ /up trả 200: 200
+✔ /up/nhip: lịch và hàng đợi chạy đều: 200
+✔ Trang chủ 200, có dòng "Bản …": 200
+✔ Chứng chỉ TLS còn hơn 21 ngày: còn 74 ngày
+✘ HTTP chuyển sang HTTPS: 200
+✔ Đủ đầu bảo mật ở trang chủ
+✔ Có HSTS: max-age=31536000
+✔ CSP chặt (script không unsafe-inline, unsafe-eval): script-src 'self' 'nonce-5PAIobTvufwFi98ctxs3mcXhNIxeOJ22qmdWHoix'
+✔ Không có X-Powered-By
+✔ Cookie có Secure, HttpOnly, SameSite
+✔ File nội bộ không lộ (403 hoặc 404)
+✔ /admin chưa đăng nhập thì về trang đăng nhập quản trị: 302 https://lernbuch.alwaysdata.net/admin/login
+✔ robots.txt chặn /admin, /api, /app: 200
+✔ /vi/preise trả 200: 200
+✔ /en/preise trả 200: 200
+✔ Webhook SePay không chữ ký trả 401 hoặc 503: 503
+✔ /api/v1/don/<mã> không đăng nhập không trả đơn (401, 403 hoặc 404): 404
+KẾT QUẢ kiểm từ ngoài: 16/17 đạt
+✔ SPF của alwaysdata.net: v=spf1 include:_spf.alwaysdata.com ~all
+✔ DMARC của alwaysdata.net: v=DMARC1; p=quarantine; sp=quarantine; aspf=s; adkim=s; ruf=mailto:abuse@alwaysdata.com; fo=1
+
+----- cuối log -----
+✔ /up trả 200: 200
+✔ /up/nhip: lịch và hàng đợi chạy đều: 200
+✔ Trang chủ 200, có dòng "Bản …": 200
+✔ Chứng chỉ TLS còn hơn 21 ngày: còn 74 ngày
+✘ HTTP chuyển sang HTTPS: 200
+✔ Đủ đầu bảo mật ở trang chủ
+✔ Có HSTS: max-age=31536000
+✔ CSP chặt (script không unsafe-inline, unsafe-eval): script-src 'self' 'nonce-5PAIobTvufwFi98ctxs3mcXhNIxeOJ22qmdWHoix'
+✔ Không có X-Powered-By
+✔ Cookie có Secure, HttpOnly, SameSite
+✔ File nội bộ không lộ (403 hoặc 404)
+✔ /admin chưa đăng nhập thì về trang đăng nhập quản trị: 302 https://lernbuch.alwaysdata.net/admin/login
+✔ robots.txt chặn /admin, /api, /app: 200
+✔ /vi/preise trả 200: 200
+✔ /en/preise trả 200: 200
+✔ Webhook SePay không chữ ký trả 401 hoặc 503: 503
+✔ /api/v1/don/<mã> không đăng nhập không trả đơn (401, 403 hoặc 404): 404
+KẾT QUẢ kiểm từ ngoài: 16/17 đạt
+✔ SPF của alwaysdata.net: v=spf1 include:_spf.alwaysdata.com ~all
+✔ DMARC của alwaysdata.net: v=DMARC1; p=quarantine; sp=quarantine; aspf=s; adkim=s; ruf=mailto:abuse@alwaysdata.com; fo=1
+   DKIM: cần tên selector của máy chủ thư; với địa chỉ dùng chung của alwaysdata, xem docs/huong-dan-alwaysdata.md (mục thư)

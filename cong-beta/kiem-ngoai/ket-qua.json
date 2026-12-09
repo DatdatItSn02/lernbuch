@@ -1,5 +1,5 @@
 {
- "luc": "2026-12-09T15:11:17+00:00",
+ "luc": "2026-12-09T16:18:23+00:00",
  "goc": "https://lernbuch.alwaysdata.net",
  "dang_nhap": false,
  "muc": [
@@ -41,7 +41,7 @@
   {
    "ten": "CSP chặt (script không unsafe-inline, unsafe-eval)",
    "dat": true,
-   "chi_tiet": "script-src 'self' 'nonce-Z85wgXe5sVfqMjMlUVraMannLVGQkI8AhXmM3Lu9'"
+   "chi_tiet": "script-src 'self' 'nonce-5PAIobTvufwFi98ctxs3mcXhNIxeOJ22qmdWHoix'"
   },
   {
    "ten": "Không có X-Powered-By",
@@ -85,7 +85,7 @@
   },
   {
    "ten": "/api/v1/don/<mã> không đăng nhập không trả đơn (401, 403 hoặc 404)",
-   "dat": false,
+   "dat": true,
    "chi_tiet": "404"
   }
  ]
