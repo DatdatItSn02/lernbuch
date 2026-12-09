@@ -1,12 +1,12 @@
 // G4 tuần 2: màn "Gói của tôi": gói đang dùng, bảng Free và Premium, các gói đang bán (chưa có nút mua).
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { Sheet } from '../components/Shell';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
 import { ngonNgu, so, t, type Khoa } from '../i18n';
 import { LoiApi } from '../lib/api';
 import { apiDon } from '../lib/don';
-import { LOAI_KHOA, MA_HAN_MUC, type BangGoi, type GoiBan, type QuyenLoiGoi } from '../lib/goi';
+import { LOAI_KHOA, MA_HAN_MUC, type BangGoi, type DonTomTat, type GoiBan, type QuyenLoiGoi } from '../lib/goi';
 import { useApi } from '../lib/useApi';
 import { useTitle } from '../lib/useTitle';
 import { useTaiKhoan } from '../state/taiKhoan';
@@ -70,12 +70,12 @@ export function Goi() {
                 <h1 className="text-headline font-bold">{t('goi.tieuDe')}</h1>
                 {vi && <p className="mt-2 font-semibold">{vi}</p>}
             </div>
-            {duLieu ? <BangCua d={duLieu.data} /> : loi ? <LoiTai loi={loi} taiLai={taiLai} className={LE} /> : <DangTai className={LE} />}
+            {duLieu ? <BangCua d={duLieu.data} taiLai={taiLai} /> : loi ? <LoiTai loi={loi} taiLai={taiLai} className={LE} /> : <DangTai className={LE} />}
         </Sheet>
     );
 }
 
-function BangCua({ d }: { d: BangGoi }) {
+function BangCua({ d, taiLai }: { d: BangGoi; taiLai: () => void }) {
     const { toi } = useTaiKhoan();
     const prem = d.compare.premium;
     const hang = cacHang();
@@ -126,8 +126,10 @@ function BangCua({ d }: { d: BangGoi }) {
                 </table>
             </div>
             <div className={`border-t border-line ${LE} py-5`}>
+                {d.trial && <DungThu thu={d.trial} taiLai={taiLai} />}
                 <GoiDangBan d={d} />
             </div>
+            {d.orders && d.orders.length > 0 && <DonCuaToi ds={d.orders} />}
         </>
     );
 }
@@ -140,13 +142,15 @@ function GoiDangBan({ d }: { d: BangGoi }) {
     const diTi = useNavigate();
     const [dangMua, setDangMua] = useState<string | null>(null);
     const [loi, setLoi] = useState<string | null>(null);
+    const [maGiam, setMaGiam] = useState('');
+    const idMa = useId();
     const choMua = d.can_buy === true;
 
     const mua = async (ma: string) => {
         setDangMua(ma);
         setLoi(null);
         try {
-            const { data } = await apiDon.tao(ma);
+            const { data } = await apiDon.tao(ma, maGiam.trim() || undefined);
             void diTi(`/don/${data.id}`);
         } catch (x) {
             setLoi(x instanceof LoiApi && x.ma !== 'mat_mang' && x.message ? x.message : t('noiDung.matMang'));
@@ -196,6 +200,22 @@ function GoiDangBan({ d }: { d: BangGoi }) {
                     </li>
                 ))}
             </ul>
+            {choMua && (
+                <div className="mt-4">
+                    <label htmlFor={idMa} className="block text-label font-semibold">
+                        {t('goi.maGiamGia')}
+                    </label>
+                    <input
+                        id={idMa}
+                        value={maGiam}
+                        onChange={(e) => setMaGiam(e.target.value)}
+                        maxLength={40}
+                        autoCapitalize="characters"
+                        autoComplete="off"
+                        className="mt-1 min-h-11 w-full max-w-xs rounded-md border border-line-strong bg-paper px-3 uppercase"
+                    />
+                </div>
+            )}
             {loi && (
                 <p role="alert" className="mt-2 text-danger-ink">
                     {loi}
@@ -203,5 +223,89 @@ function GoiDangBan({ d }: { d: BangGoi }) {
             )}
             {!choMua && <p className="mt-2 text-ink-2">{t('goi.sapMua')}</p>}
         </>
+    );
+}
+
+/** G4 tuần 4: nút dùng thử Premium (mỗi tài khoản một lần). */
+function DungThu({ thu, taiLai }: { thu: { days: number; plan_name: string }; taiLai: () => void }) {
+    const { taiLaiToi } = useTaiKhoan();
+    const [dang, setDang] = useState(false);
+    const [xong, setXong] = useState(false);
+    const [loi, setLoi] = useState<string | null>(null);
+
+    const bat = async () => {
+        setDang(true);
+        setLoi(null);
+        try {
+            await apiDon.dungThu();
+            setXong(true);
+            await taiLaiToi();
+            taiLai();
+        } catch (x) {
+            setLoi(x instanceof LoiApi && x.ma !== 'mat_mang' && x.message ? x.message : t('noiDung.matMang'));
+        } finally {
+            setDang(false);
+        }
+    };
+
+    return (
+        <div className="mb-5">
+            <button type="button" className={NUT_MUA} disabled={dang || xong} aria-busy={dang || undefined} onClick={() => void bat()}>
+                {t('goi.dungThu', { n: thu.days })}
+            </button>
+            <p className="mt-1 text-ink-2">{t('goi.dungThuGiaiThich', { n: thu.days })}</p>
+            <p role="status" className="empty:hidden">
+                {xong ? t('goi.dungThuXong') : ''}
+            </p>
+            {loi && (
+                <p role="alert" className="mt-1 text-danger-ink">
+                    {loi}
+                </p>
+            )}
+        </div>
+    );
+}
+
+const TT_DON = ['pending', 'paid', 'expired', 'canceled', 'refunded', 'partially_refunded'];
+
+/** G4 tuần 4: đơn của tôi, tối đa 20 đơn mới nhất. */
+function DonCuaToi({ ds }: { ds: DonTomTat[] }) {
+    return (
+        <div className={`border-t border-line ${LE} py-5`}>
+            <h2 className="text-title font-bold">{t('goi.donCuaToi')}</h2>
+            <table className="mt-3 w-full table-fixed border-collapse text-left">
+                <caption className="sr-only">{t('goi.donCuaToi')}</caption>
+                <thead>
+                    <tr className="border-b border-line-strong text-label text-ink-2">
+                        <th scope="col" className="py-2 pr-3 font-semibold">
+                            {t('goi.cotMa')}
+                        </th>
+                        <th scope="col" className="py-2 pr-3 font-semibold">
+                            {t('goi.cotGoi')}
+                        </th>
+                        <th scope="col" className="py-2 pr-3 font-semibold">
+                            {t('goi.cotTien')}
+                        </th>
+                        <th scope="col" className="py-2 font-semibold">
+                            {t('goi.cotTrangThai')}
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {ds.map((d) => (
+                        <tr key={d.id} className="border-b border-line align-top">
+                            <td className="py-2 pr-3 break-all">
+                                <Link to={`/don/${d.id}`} className="font-semibold text-ink underline underline-offset-2">
+                                    {d.code}
+                                </Link>
+                            </td>
+                            <td className="py-2 pr-3 break-words">{d.plan_name}</td>
+                            <td className="py-2 pr-3 tabular-nums">{t('don.tien', { so: giaTien(d.total) })}</td>
+                            <td className="py-2 break-words">{TT_DON.includes(d.status) ? t(`goi.ttDon.${d.status}` as Khoa) : d.status}</td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
     );
 }

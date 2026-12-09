@@ -8,6 +8,9 @@ export type Don = {
     code: string;
     status: 'pending' | 'paid' | 'expired' | 'canceled' | 'refunded' | 'partially_refunded';
     total: number;
+    subtotal: number;
+    discount: number;
+    coupon: string | null;
     created_at: number | null;
     expires_at: number | null;
     paid_at: number | null;
@@ -21,7 +24,8 @@ export type Don = {
 export const LA_MA_DON = /^[0-9A-HJKMNP-TV-Z]{26}$/i;
 
 export const apiDon = {
-    tao: (plan: string) => api.gui<{ data: Don }>('/don', { plan }),
+    tao: (plan: string, coupon?: string) => api.gui<{ data: Don }>('/don', coupon ? { plan, coupon } : { plan }),
+    dungThu: () => api.gui<{ data: { ends_at: number } }>('/goi/dung-thu', {}),
     xem: (id: string) => api.lay<{ data: Don }>(`/don/${id}`),
 };
 

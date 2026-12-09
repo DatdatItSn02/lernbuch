@@ -30,7 +30,12 @@ export type BangGoi = {
     offers: GoiBan[];
     can_buy?: boolean;
     pending_order?: { id: string; code: string; total: number; expires_at: number | null } | null;
+    trial?: { days: number; plan_name: string } | null;
+    orders?: DonTomTat[];
 };
+
+/** Một dòng ở "Đơn của tôi" (G4 tuần 4). */
+export type DonTomTat = { id: string; code: string; status: string; total: number; created_at: number | null; paid_at: number | null; plan_name: string };
 
 /** Các loại nội dung khoá được (kind của lỗi can_goi). */
 export const LOAI_KHOA = ['topic', 'grammar', 'exercise', 'read', 'listen', 'write', 'speak', 'exam', 'module', 'mode', 'offline'] as const;

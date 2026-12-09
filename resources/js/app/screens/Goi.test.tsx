@@ -183,3 +183,87 @@ describe('Màn Gói: nút Mua (G4 tuần 3)', () => {
     });
 });
 
+
+describe('Màn Gói: mã giảm giá, dùng thử, đơn của tôi (G4 tuần 4)', () => {
+    const BAN = [{ code: 'premium_1m', name: 'Premium 1 tháng', price: 99000, compare_at_price: null, period_unit: 'month', period_count: 1, trial_days: 7 }];
+    const DON = { id: '01JF0000000000000000000ABC', code: 'LB2612090042', status: 'paid', total: 89100, created_at: 1796785200, paid_at: 1796785800, plan_name: 'Premium 1 tháng' };
+
+    it('ô mã giảm giá chỉ có khi được mua; Mua gửi kèm mã (trống thì không gửi); lỗi mã hiện câu của máy chủ', async () => {
+        const goi = giaApi({
+            'GET /api/v1/toi': () => ({ json: { data: toiFree() } }),
+            'GET /api/v1/goi': () => ({ json: { data: bangGoi({ offers: BAN, can_buy: true, pending_order: null }) } }),
+            'POST /api/v1/don': (b) =>
+                (b as { coupon?: string }).coupon === 'SAI'
+                    ? { status: 422, json: { code: 'ma_khong_co', message: 'Mã giảm giá không đúng.' } }
+                    : { status: 201, json: { data: { id: '01JF0000000000000000000ABC' } } },
+            'GET /api/v1/don/01JF0000000000000000000ABC': () => ({ status: 404, json: { code: 'khong_thay', message: '' } }),
+        });
+        renderAppCoTaiKhoan('/goi');
+        const o = await screen.findByLabelText('Mã giảm giá (nếu có)');
+        fireEvent.change(o, { target: { value: 'SAI' } });
+        fireEvent.click(screen.getByRole('button', { name: 'Mua Premium 1 tháng' }));
+        expect((await screen.findByRole('alert')).textContent).toBe('Mã giảm giá không đúng.');
+        expect(goi.filter((g) => g.method === 'POST').at(-1)?.body).toEqual({ plan: 'premium_1m', coupon: 'SAI' });
+
+        fireEvent.change(o, { target: { value: '  ' } });
+        fireEvent.click(screen.getByRole('button', { name: 'Mua Premium 1 tháng' }));
+        await waitFor(() => expect(screen.getByTestId('duong-dan').textContent).toBe('/don/01JF0000000000000000000ABC'));
+        expect(goi.filter((g) => g.method === 'POST').at(-1)?.body).toEqual({ plan: 'premium_1m' });
+    });
+
+    it('không được mua thì không có ô mã giảm giá', async () => {
+        mo('/goi', bangGoi({ offers: BAN, can_buy: false }));
+        await screen.findByText('Mua gói ngay trong app: sắp có.');
+        expect(screen.queryByLabelText('Mã giảm giá (nếu có)')).toBeNull();
+    });
+
+    it('dùng thử: nút và câu; bấm thì gọi POST, tải lại tài khoản và GET goi, hiện câu xong; lỗi 409 hiện câu', async () => {
+        let lan = 0;
+        const goi = giaApi({
+            'GET /api/v1/toi': () => ({ json: { data: toiFree() } }),
+            'GET /api/v1/goi': () => ({ json: { data: bangGoi({ offers: BAN, can_buy: true, trial: lan++ === 0 ? { days: 7, plan_name: 'Premium 1 tháng' } : null }) } }),
+            'POST /api/v1/goi/dung-thu': () => ({ status: 201, json: { data: { ends_at: 1797390000 } } }),
+        });
+        renderAppCoTaiKhoan('/goi');
+        expect(await screen.findByText('Không cần thanh toán. Hết 7 ngày tài khoản tự về gói Free.')).toBeTruthy();
+        const toiTruoc = goi.filter((g) => g.url === '/api/v1/toi').length;
+        fireEvent.click(screen.getByRole('button', { name: 'Dùng thử Premium 7 ngày' }));
+        await waitFor(() => expect(goi.filter((g) => g.url === '/api/v1/goi').length).toBe(2));
+        expect(goi.filter((g) => g.url === '/api/v1/toi').length).toBe(toiTruoc + 1);
+    });
+
+    it('lỗi dùng thử: 409 hiện câu của máy chủ', async () => {
+        giaApi({
+            'GET /api/v1/toi': () => ({ json: { data: toiFree() } }),
+            'GET /api/v1/goi': () => ({ json: { data: bangGoi({ offers: BAN, can_buy: true, trial: { days: 7, plan_name: 'Premium 1 tháng' } }) } }),
+            'POST /api/v1/goi/dung-thu': () => ({ status: 409, json: { code: 'da_dung_thu', message: 'Tài khoản này đã dùng thử hoặc đã có gói Premium.' } }),
+        });
+        renderAppCoTaiKhoan('/goi');
+        fireEvent.click(await screen.findByRole('button', { name: 'Dùng thử Premium 7 ngày' }));
+        expect((await screen.findByRole('alert')).textContent).toBe('Tài khoản này đã dùng thử hoặc đã có gói Premium.');
+    });
+
+    it('đơn của tôi: bảng đúng dòng, link, chữ trạng thái; rỗng thì không có; tiếng Anh', async () => {
+        mo('/goi', bangGoi({ offers: BAN, orders: [DON, { ...DON, id: '01JF0000000000000000000ABD', code: 'LB2612080001', status: 'expired', total: 99000 }] }));
+        const bang = await screen.findByRole('table', { name: 'Đơn của tôi' });
+        const dong = within(bang).getAllByRole('row').slice(1).map((r) => [...r.querySelectorAll('td')].map((o) => o.textContent));
+        expect(dong).toEqual([
+            ['LB2612090042', 'Premium 1 tháng', '89.100 đ', 'Đã thanh toán'],
+            ['LB2612080001', 'Premium 1 tháng', '99.000 đ', 'Hết hạn'],
+        ]);
+        expect(within(bang).getByRole('link', { name: 'LB2612090042' }).getAttribute('href')).toBe('/don/01JF0000000000000000000ABC');
+    });
+
+    it('đơn của tôi rỗng thì không có phần này; tiếng Anh ra chữ Anh', async () => {
+        const { unmount } = mo('/goi', bangGoi({ offers: BAN, orders: [] }));
+        await screen.findByRole('table');
+        expect(screen.queryByRole('table', { name: 'Đơn của tôi' })).toBeNull();
+        unmount();
+
+        themBanDich('en', en);
+        datNgonNgu('en');
+        mo('/goi', bangGoi({ offers: BAN, orders: [DON] }));
+        expect(await screen.findByRole('table', { name: 'My orders' })).toBeTruthy();
+        expect(screen.getByText('Paid')).toBeTruthy();
+    });
+});

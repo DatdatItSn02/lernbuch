@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { Sheet } from '../components/Shell';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
-import { ngonNgu, t } from '../i18n';
+import { ngonNgu, t, type Khoa } from '../i18n';
 import { LoiApi } from '../lib/api';
 import { apiDon, conCho, LA_MA_DON, type Don as DonApi } from '../lib/don';
 import { useTitle } from '../lib/useTitle';
@@ -104,6 +104,17 @@ function DongTt({ ten, giaTri, chep }: { ten: string; giaTri: string; chep?: str
     );
 }
 
+/** G4 tuần 4: có giảm giá thì thêm giá gói và số giảm. */
+function DongGiam({ don }: { don: DonApi }) {
+    if (!(don.discount > 0)) return null;
+    return (
+        <>
+            <DongTt ten={t('don.giaGoi')} giaTri={t('don.tien', { so: giaTien(don.subtotal) })} />
+            <DongTt ten={t('don.giam', { ma: don.coupon ?? '' })} giaTri={`−${t('don.tien', { so: giaTien(don.discount) })}`} />
+        </>
+    );
+}
+
 function DonCho({ don, hoiLai }: { don: DonApi; hoiLai: () => Promise<void> }) {
     useTitle(t('don.tieuDeCho', { ma: don.code }));
     const { toi } = useTaiKhoan();
@@ -153,6 +164,7 @@ function DonCho({ don, hoiLai }: { don: DonApi; hoiLai: () => Promise<void> }) {
                         <DongTt ten={t('don.nganHang')} giaTri={pay.bank} />
                         <DongTt ten={t('don.soTaiKhoan')} giaTri={pay.account_number} chep={pay.account_number} />
                         <DongTt ten={t('don.chuTaiKhoan')} giaTri={pay.account_name} />
+                        <DongGiam don={don} />
                         <DongTt ten={t('don.soTien')} giaTri={tien} chep={String(pay.amount)} />
                         <DongTt ten={t('don.noiDung')} giaTri={pay.memo} chep={pay.memo} />
                     </dl>
@@ -202,6 +214,7 @@ function DonXong({ don }: { don: DonApi }) {
                 <dl>
                     <DongTt ten={t('don.maDon')} giaTri={don.code} />
                     <DongTt ten={t('don.goi')} giaTri={don.plan.name} />
+                    <DongGiam don={don} />
                     <DongTt ten={t('don.soTien')} giaTri={t('don.tien', { so: giaTien(don.total) })} />
                     {don.paid_at !== null && <DongTt ten={t('don.thanhToanLuc')} giaTri={gio(don.paid_at, toi?.timezone)} />}
                     <DongTt
@@ -223,18 +236,21 @@ function DonXong({ don }: { don: DonApi }) {
     );
 }
 
+const CAU_TT: Record<string, Khoa | undefined> = { refunded: 'don.daHoan', partially_refunded: 'don.daHoanMotPhan', canceled: 'don.daHuy' };
+
 function DonHet({ don, coThongTin }: { don: DonApi; coThongTin: boolean }) {
     // coThongTin: đơn còn chờ nhưng máy chủ không có tài khoản nhận tiền (pay null)
     const tieuDe = coThongTin ? t('don.tieuDeCho', { ma: don.code }) : t('don.tieuDeHet');
     useTitle(tieuDe);
     const hetHan = !coThongTin && (don.status === 'expired' || don.status === 'pending');
+    const cauTt = CAU_TT[don.status];
     return (
         <Sheet>
             <div className={`${LE} pt-6 pb-4`}>
                 <h1 className="text-headline font-bold">{tieuDe}</h1>
             </div>
             <div className={`border-t border-line ${LE} py-5`}>
-                {coThongTin ? <p>{t('don.chuaThay')}</p> : hetHan && <p>{t('don.hetCau')}</p>}
+                {coThongTin ? <p>{t('don.chuaThay')}</p> : hetHan ? <p>{t('don.hetCau')}</p> : cauTt && <p>{t(cauTt)}</p>}
                 <div className="mt-4 flex flex-wrap items-center gap-4">
                     {hetHan && (
                         <Link to="/goi" className={NUT_VIEN}>

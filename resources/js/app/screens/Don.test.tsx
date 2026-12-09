@@ -1,6 +1,6 @@
 // G4 tuần 3 (docs/viec-g4-tuan-3.md 1.8, mục tự kiểm 11): màn Đơn.
 import 'fake-indexeddb/auto';
-import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { datNgonNgu, themBanDich } from '../i18n';
 import { en } from '../i18n/en';
@@ -143,5 +143,37 @@ describe('Màn Đơn', () => {
         mo([donCho()]);
         expect(await screen.findByRole('heading', { level: 1, name: 'Pay for order LB2612090042' })).toBeTruthy();
         expect((screen.getByRole('img') as HTMLImageElement).alt).toBe('Bank transfer QR code: 99.000 VND to MBBank, note LB2612090042');
+    });
+});
+
+describe('Màn Đơn: giảm giá, hoàn tiền, huỷ (G4 tuần 4)', () => {
+    it('có giảm giá: thêm giá gói và dòng giảm ở trạng thái chờ và biên nhận; không giảm thì không có', async () => {
+        mo([donCho({ subtotal: 99000, discount: 9900, total: 89100, coupon: 'THU10' })]);
+        await screen.findByRole('img');
+        let dl = document.querySelector('dl') as HTMLElement;
+        expect(dl.textContent).toContain('Giá gói99.000 đ');
+        expect(dl.textContent).toContain('Giảm (THU10)−9.900 đ');
+        cleanup();
+
+        mo([donXong({ subtotal: 99000, discount: 9900, total: 89100, coupon: 'THU10' })]);
+        await screen.findByRole('heading', { level: 1, name: 'Đã thanh toán' });
+        dl = document.querySelector('dl') as HTMLElement;
+        expect(dl.textContent).toContain('Giảm (THU10)');
+        cleanup();
+
+        mo([donXong()]);
+        await screen.findByRole('heading', { level: 1, name: 'Đã thanh toán' });
+        expect((document.querySelector('dl') as HTMLElement).textContent).not.toContain('Giảm');
+    });
+
+    it.each([
+        ['refunded', 'Đơn này đã được hoàn tiền.'],
+        ['partially_refunded', 'Đơn này đã được hoàn một phần tiền.'],
+        ['canceled', 'Đơn này đã huỷ.'],
+    ] as const)('%s: câu riêng, không có QR', async (status, cau) => {
+        mo([donHet({ status })]);
+        expect(await screen.findByText(cau)).toBeTruthy();
+        expect(screen.queryByRole('img')).toBeNull();
+        expect(screen.queryByText(/đã hết hạn giữ/)).toBeNull();
     });
 });
