@@ -657,7 +657,7 @@ dat	pest	-	tests/Feature/BaoMatTest.php	đúng email và mật khẩu thì đăn
 dat	pest	-	tests/Feature/BaoMatTest.php	nhập sai mật khẩu 5 lần thì bị chặn tạm thời, kể cả lần sau đúng mật khẩu
 dat	pest	-	tests/Feature/BaoMoBanTest.php	gui: đúng người (không khách, nhân viên, chưa xác minh, đã khoá); gọi lần hai bị từ chối; chưa có ngày bị từ chối
 dat	pest	-	tests/Feature/BaoMoBanTest.php	thư đúng chữ hai tiếng, nút tới trang bảng giá
-hong	pest	-	tests/Feature/BaoMoBanTest.php	tangQua: đúng người, đúng số ngày; bấm lại không tặng thêm; người đang có gói không nhận
+dat	pest	-	tests/Feature/BaoMoBanTest.php	tangQua: đúng người, đúng số ngày; bấm lại không tặng thêm; người đang có gói không nhận
 dat	pest	-	tests/Feature/BaoMoBanTest.php	lỗi tangQua: số ngày ngoài 1 đến 365, không phải quản trị cao nhất
 dat	pest	-	tests/Feature/BoTheApiTest.php	tạo, sửa, xoá bộ; tên rỗng, tên quá 80 ký tự → 422; danh sách đúng số thẻ, đến hạn, chưa học, mới sửa trước; ?the= có has
 dat	pest	-	tests/Feature/BoTheApiTest.php	người A không đọc, không sửa, không xoá, không thêm bớt thẻ được ở bộ và thẻ tự viết của người B (404)
