@@ -174,19 +174,19 @@ Chỗ không dùng middleware được, sửa trong code (mỗi chỗ gọi `Goi
 
 ### Đợt 1: lõi
 
-- [ ] 1.4: migration, `schema.sql`.
-- [ ] 1.5: ba model. 1.2: `QuyenLoi::cacGoi`, `moTam`; `Goi`; `KhoaNoiDung`; câu `api.can_goi`.
-- [ ] Helper và test dòng 1 đến 3 ở mục 3. `php -l`, sắp `use`, đẩy, đọc CI.
+- [x] 1.4: migration, `schema.sql`.
+- [x] 1.5: ba model. 1.2: `QuyenLoi::cacGoi`, `moTam`; `Goi`; `KhoaNoiDung`; câu `api.can_goi`.
+- [x] Helper và test dòng 1 đến 3 ở mục 3. `php -l`, sắp `use`, đẩy, đọc CI.
 
 ### Đợt 2: chỗ áp
 
-- [ ] 1.3: `KiemGoi`, gắn route, `HocController`, `PhienHoc`, `BaiTapController`, khoá `plan` ở `GET toi`; cập nhật bảng route của `RouteBaoVeTest` nếu nó đếm middleware.
-- [ ] Test dòng 4 đến 8. Đẩy, đọc CI. Mọi test cũ phải còn đạt mà **không sửa kỳ vọng** (trừ test so đủ khoá của `GET toi`).
+- [x] 1.3: `KiemGoi`, gắn route, `HocController`, `PhienHoc`, `BaiTapController`, khoá `plan` ở `GET toi`; cập nhật bảng route của `RouteBaoVeTest` nếu nó đếm middleware.
+- [x] Test dòng 4 đến 8. Đẩy, đọc CI. Mọi test cũ phải còn đạt mà **không sửa kỳ vọng** (trừ test so đủ khoá của `GET toi`).
 
 ### Đợt 3: quản trị
 
-- [ ] 1.6 a, b, c, d.
-- [ ] Test dòng 9 đến 12. Đẩy, đọc CI.
+- [x] 1.6 a, b, c, d.
+- [x] Test dòng 9 đến 12. Đẩy, đọc CI.
 
 ### Đợt 4: kiểm
 
@@ -228,3 +228,10 @@ Chỗ không dùng middleware được, sửa trong code (mỗi chỗ gọi `Goi
 - Fable, lúc soạn: gói của Free với từ vựng chỉ theo `access_tier` của chủ đề. Hiện mọi chủ đề đang là Premium, nên **nếu tắt công tắc mà chưa đặt chủ đề Free thì người Free không có từ mới nào**. Bảng xem trước ở 1.6 b sinh ra để thấy điều này; việc 37 của người dùng.
 - Fable, lúc soạn: app tự tải chủ đề về máy sau mỗi phiên học; khi `offline` là false máy chủ sẽ trả 403 cho lần tải đó. Tuần 2 phải cho app bỏ qua êm lỗi này trước khi công tắc được tắt.
 - Fable, lúc soạn: nút tắt công tắc bị khoá bằng hằng `CHO_TAT` để không ai tắt nhầm trên web thật khi app chưa có màn khoá.
+
+- Opus, lúc làm: `Goi::cua` có 5 đến 6 truy vấn chứ không phải 3 (tìm gói riêng và gói mở tạm riêng). Chỗ áp luật dùng `Goi::bac` (2 truy vấn) để bỏ qua sớm khi đã mở hết, chỉ gộp quyền lợi khi còn khoá (`Goi::khiKhoa`). `HieuNangHocTest`, `HieuNangG5Test` vẫn đạt.
+- Opus, lúc làm: `KiemGoi` tìm bài ngữ pháp bằng `NguPhap::cacBai()` và chủ đề bằng `NoiDung::cacChuDe()` (như controller), vì slug bài ngữ pháp chỉ duy nhất trong một tiếng giải thích.
+- Opus, lúc làm: "Thu hồi" là một nút trên đầu trang người học, chọn dòng gói đang chạy trong hộp, thay cho nút trên từng dòng (khối "Gói" là chữ, không phải bảng con).
+- Opus, lúc làm: `CHO_TAT` đọc qua `MoDuChucNang::choTat()` (thuộc tính tĩnh `$choTat` để test bật được nút tắt); Larastan báo "luôn đúng" khi so thẳng hằng.
+- Opus, lúc làm: thêm `goi`, `mo-du-chuc-nang` vào danh sách trang của `tests/e2e/quan-tri.spec.ts` (axe hai nền, Impeccable).
+- Opus, lúc làm (ngoài tuần này): Lighthouse 09/12 sau khi người dùng tắt đăng nhập: 18/19 trang đạt; `/app/hom-nay` P 88 vì CLS 0,21 (trang khác đạt). Ghi lại để xem cùng việc làm lại giao diện.

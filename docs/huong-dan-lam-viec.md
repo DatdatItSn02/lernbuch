@@ -387,6 +387,16 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Bảng người học | `BangNguoiHocTest` đọc `information_schema` | Bảng mới có `user_id` hay `owner_user_id` phải vào danh sách xoá, giữ hay xử lý riêng của test này |
 | Tự kiểm | `tools/tu-kiem/tu_kiem_g5.py` (23 mục, mốc 08/12), `tu_kiem_cong.py` dùng chung với `tu_kiem_g3.py` | Đổi tên file test trong danh sách thì sửa ở đây |
 
+**Có thêm từ tuần 1 của G4** (Quyền lợi theo gói)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Gói của một người | `App\Support\Goi\Goi` (`cua`, `bac`, `khiKhoa`, `gop`, `goiRieng`); `QuyenLoi::cacGoi`, `moTam`, `goiMoTam` | `khiKhoa` trả null khi đã mở hết (bậc 2, công tắc bật): chỗ áp luật gọi hàm này để không tốn truy vấn. `GET toi` có `plan` |
+| Luật khoá nội dung | `App\Support\Goi\KhoaNoiDung` (`BANG`, `biKhoa`, `chan`, `loc`, `chuDeKhoa`, `canCheDo`, `canOffline`) | Mở khi `access_tier` ≤ bậc, hoặc cấp nằm trong `levels`; bài nghe riêng không khoá; module A0 tính như A1; phần của đề luyện mở theo đề. Lỗi 403 `can_goi` kèm `kind`, `need` |
+| Chặn ở route | middleware `goi:<kind>` (`App\Http\Middleware\KiemGoi`), gắn trong `routes/api.php` | Không thấy nội dung thì đi tiếp (controller 404). Phiên học, tải chủ đề, bài tập kiểm trong controller (`HocController`, `BaiTapController::chanBo`); `PhienHoc::tao` nhận `$goi` để bỏ từ mới của chủ đề khoá. Lượt chấm không bao giờ bị chặn |
+| Quản trị | `GoiResource` (`SuaGoi`: ô `ql_<mã>`), `TrangMoDuChucNang` (`MoDuChucNang::xemTruoc`, `choTat()`), hành động "Cấp gói", "Thu hồi gói" ở `ViewNguoiHoc` (`CapGoi`), `QuyenNoiDung::oGoi`, `cotGoi`, `locGoi`, `datGoiHangLoat` ở 9 trang nội dung | Nút tắt công tắc khoá bằng `MoDuChucNang::CHO_TAT` tới cổng mở bán |
+| Test | `GoiTest`, `KhoaNoiDungTest`, `KiemGoiTest`, `GoiPhienHocTest`, `GoiQuanTriTest`, `MoDuChucNangTest`, `CapGoiTest`, `GoiNoiDungQuanTriTest`; helper `capGoi($u, $ma, $ngay)`, `nguoiFree()` | Mặc định công tắc bật (seed): test cần luật Free thì gọi `nguoiFree()` |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**
@@ -502,6 +512,7 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 
 - Hàm async có dấu "đang chạy" (`let dangGui: Promise | null`): đừng xoá dấu trong `finally` của chính hàm đó. Khi không có `await` nào, hàm chạy xong đồng bộ, `finally` chạy trước phép gán, dấu kẹt mãi. Gán trước rồi xoá bằng `lan.then(xoa, xoa)` (mẫu ở `ghiSau.ts`).
 - Kho trạng thái ngoài React (biến của module có danh sách người nghe): đọc bằng `useSyncExternalStore`, đừng `useState` + đăng ký trong `useEffect` (lỡ thay đổi tới giữa lúc vẽ và lúc nghe). Test hỏng kiểu này chỉ lộ khi máy bận: thử `taskset -c 0,1 npx vitest run`.
+- Test gọi API (`getJson`) rồi mới mở trang quản trị bằng Livewire: middleware `auth:sanctum` đã đổi guard mặc định sang `sanctum`, nên `actingAs($nhanVien)` không đặt người cho guard `web` và `NhatKy` không ghi. Viết `actingAs($nhanVien, 'web')`.
 - Thay chuỗi bằng Python `str.replace` khi chuỗi có ở nhiều chỗ (hai màn làm bài trong `LamBai.tsx`): kiểm `count == 1` trước khi thay.
 **CI và máy người dùng**
 
