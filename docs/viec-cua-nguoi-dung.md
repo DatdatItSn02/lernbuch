@@ -258,6 +258,22 @@ Khi sẵn sàng trả tiền AI: bật bậc trả tiền của Gemini (`docs/hu
 
 11: Azure giữ gói miễn phí (khoảng 300 bài nói mỗi tháng cho cả hệ thống) hay chuyển gói trả tiền. 12: làm lại giao diện trước hay sau G4 tuần 3. Tuần 2 chỉ thêm bốn thành phần nhỏ (dấu khoá, khối "thuộc gói Premium", dòng mời nâng cấp, màn Gói), nên làm lại giao diện sau này không tốn thêm.
 
+## 41. Đăng ký SePay và đặt khoá webhook (G4 tuần 3)
+
+Làm theo `docs/huong-dan-sepay.md`, phần A và B: đăng ký SePay, nối tài khoản ngân hàng (nên là tài khoản riêng cho Lernbuch), đặt cấu trúc mã thanh toán `LB` + 10 chữ số, tạo webhook và đặt GitHub Secret `SEPAY_WEBHOOK_SECRET`. Làm được ngay, không cần chờ tuần 3 xong. Không dán khoá vào khung chat.
+
+## 42. Điền trang Thanh toán và giá gói (sau khi G4 tuần 3 lên web)
+
+`docs/huong-dan-sepay.md`, phần C: đặt giá và bật "Đang bán" cho gói; điền ngân hàng, số tài khoản, tên chủ tài khoản; thêm email người mua thử; trạng thái bán "Chỉ người mua thử". Người học khác chưa thấy gì.
+
+## 43. Chạy thử thanh toán bằng Test mode của SePay
+
+`docs/huong-dan-sepay.md`, phần D và E: đặt GitHub Secret `SEPAY_WEBHOOK_SECRET_TEST`, tạo đơn, **quét thử mã QR bằng app ngân hàng thật (không bấm chuyển)**, mô phỏng giao dịch, xem gói tự mở và thư xác nhận; rồi thu hồi gói thử. Đơn thật bằng tiền thật để ở cổng mở bán.
+
+## 44. Quyết định 1, 6, 7 của G4
+
+1: giá ba gói (nhập ở Gói và quyền lợi; cần trước khi chạy thử). 6: chính sách hoàn tiền (cần trước tuần 4). 7: hình thức kinh doanh và thuế, hỏi kế toán: hiện web chỉ gửi "biên nhận thanh toán", chưa xuất hoá đơn.
+
 ## Nhắc thêm
 
 - Giao diện đăng nhập trên web thật vẫn đang tắt tạm theo yêu cầu của bạn (khách vào thẳng bằng tài khoản xem thử); bật lại theo mục 10.
