@@ -106,6 +106,8 @@ describe('Đề luyện: một đề', () => {
         expect(screen.getByText('Đã nộp · 17/25')).toBeTruthy();
         expect(screen.queryByText('Còn 5 phút.')).toBeNull();
 
+        // Cho useEffect của đồng hồ chạy (đặt setInterval) trước khi tua giờ; thiếu bước này test hỏng khi máy CI bận
+        await act(async () => {});
         await act(async () => vi.advanceTimersByTime(301_000));
         expect(screen.getByRole('timer').textContent).toBe('Còn 04:59');
         expect(screen.getByText('Còn 5 phút.').getAttribute('role')).toBe('status');
