@@ -1,0 +1,35 @@
+workflow: ci  job: php  status: cancelled
+commit: 2d508f85f7343b1d831eaa2df7cfe33a40195b94  ref: work/g4-tuan4  run: 48271217315
+
+✔ Pint (định dạng code)
+✔ composer audit (lỗ hổng đã biết của gói PHP)
+
+----- cuối log -----
+mysql: [Warning] Using a password on the command line interface can be insecure.
+mysql: [Warning] Using a password on the command line interface can be insecure.
+Máy chủ database: 11.4.14-MariaDB-ubu2404
+PHP 8.4.28 (cli) (built: Nov 21 2026 08:43:41) (NTS)
+::group::Pint (định dạng code)
+
+  ............................................................................
+  ............................................................................
+  ............................................................................
+  ............................................................................
+  ............................................................................
+  ............................................................................
+  ............................................................................
+  ............................................................................
+  ............................................................................
+  ........
+
+  ──────────────────────────────────────────────────────────────────── Laravel  
+    PASS   ......................................................... 692 files  
+
+✔ Pint (định dạng code)
+::endgroup::
+::group::composer audit (lỗ hổng đã biết của gói PHP)
+No security vulnerability advisories found.
+✔ composer audit (lỗ hổng đã biết của gói PHP)
+::endgroup::
+::group::Larastan (phân tích tĩnh)
+Note: Using configuration file /home/runner/work/lernbuch/lernbuch/phpstan.neon.
