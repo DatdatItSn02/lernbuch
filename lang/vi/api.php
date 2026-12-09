@@ -59,6 +59,7 @@ return [
     'viet_ngan' => 'Bài cần ít nhất :n từ.',
     'viet_chua_sua' => 'Bài chưa đổi so với lần nộp gần nhất. Hãy sửa rồi nộp lại.',
     'de_luyen_gioi_han' => 'Gói của bạn làm được :limit đề luyện và bạn đã dùng hết. Bạn vẫn làm lại được đề đã mở.',
+    'can_goi' => 'Nội dung này thuộc gói Premium.',
     'viet_het_luot' => 'Hôm nay bạn đã dùng hết :limit lượt chấm bài viết.',
     'noi_khong_nghe' => 'Chưa nghe rõ câu nào. Hãy nói to, rõ hơn, ít nhất một câu, rồi thử lại.',
     'noi_het_luot' => 'Hôm nay bạn đã dùng hết :limit lượt chấm bài nói.',

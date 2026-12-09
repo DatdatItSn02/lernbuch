@@ -1,0 +1,122 @@
+<?php
+
+namespace App\Support\Goi;
+
+use App\Models\User;
+use App\Support\Hoc\CaiDatHoc;
+use App\Support\QuyenLoi;
+use Illuminate\Support\Facades\DB;
+
+/**
+ * Gói của một người (G4 tuần 1) cho máy chủ và GET toi: gói riêng, bậc, hạn, và đủ quyền lợi đã gộp từ các gói đang tính
+ * (QuyenLoi::cacGoi, kể cả gói mở tạm khi công tắc "mở đủ chức năng" bật). Số lấy lớn nhất (-1 là không giới hạn), danh sách
+ * lấy hợp, bool lấy "có gói nào bật". Ba truy vấn, không lưu đệm giữa các request.
+ */
+final class Goi
+{
+    /**
+     * @return array{code: string, name: string, tier: int, ends_at: int|null, open_access: bool, entitlements: array<string, mixed>}
+     */
+    public static function cua(User $user): array
+    {
+        $cacGoi = QuyenLoi::cacGoi($user);
+        $goi = DB::table('plans')->whereIn('id', $cacGoi)->get(['id', 'code', 'name', 'tier'])->keyBy('id');
+        $rieng = self::goiRieng($user);
+        $moTam = QuyenLoi::goiMoTam();
+
+        $tenRieng = $rieng !== null ? $goi->get($rieng->plan_id) ?? DB::table('plans')->where('id', $rieng->plan_id)->first(['code', 'name']) : null;
+        $free = $rieng === null ? DB::table('plans')->where('code', 'free')->first(['code', 'name']) : null;
+        $ten = $tenRieng ?? $free;
+
+        return [
+            'code' => (string) ($ten->code ?? 'free'),
+            'name' => (string) ($ten->name ?? 'Free'),
+            'tier' => max(1, (int) $goi->max('tier')),
+            'ends_at' => $rieng?->ends_at !== null ? (int) $rieng->ends_at : null,
+            'open_access' => $moTam !== null,
+            'entitlements' => self::gop($cacGoi),
+        ];
+    }
+
+    /** Gói riêng đang chạy có bậc cao nhất, rồi hạn xa nhất (trọn đời là xa nhất); null khi không có. */
+    public static function goiRieng(User $user): ?object
+    {
+        $bay = now()->getTimestamp();
+
+        return DB::table('subscriptions')->join('plans', 'plans.id', '=', 'subscriptions.plan_id')
+            ->where('subscriptions.user_id', $user->id)->whereIn('subscriptions.status', ['trialing', 'active'])
+            ->where('subscriptions.starts_at', '<=', $bay)
+            ->where(fn ($q) => $q->whereNull('subscriptions.ends_at')->orWhere('subscriptions.ends_at', '>', $bay))
+            ->orderByDesc('plans.tier')->orderByRaw('subscriptions.ends_at IS NULL DESC')->orderByDesc('subscriptions.ends_at')
+            ->first(['subscriptions.plan_id', 'subscriptions.ends_at']);
+    }
+
+    /**
+     * Quyền lợi đã gộp của các gói, đủ mọi mã trong bảng entitlements (xếp theo sort).
+     *
+     * @param  list<int>  $cacGoi
+     * @return array<string, mixed>
+     */
+    public static function gop(array $cacGoi): array
+    {
+        $loai = DB::table('entitlements')->orderBy('sort')->orderBy('code')->pluck('value_type', 'code');
+        $theoMa = [];
+
+        foreach (DB::table('plan_entitlements')->whereIn('plan_id', $cacGoi)->get(['entitlement_code', 'value']) as $d) {
+            $theoMa[(string) $d->entitlement_code][] = json_decode((string) $d->value, true);
+        }
+
+        $ra = [];
+
+        foreach ($loai as $ma => $kieu) {
+            $ds = $theoMa[$ma] ?? [];
+            $ra[$ma] = match ((string) $kieu) {
+                'list' => self::hop($ma, $ds),
+                'bool' => in_array(true, $ds, true),
+                default => self::soLonNhat($ds),
+            };
+        }
+
+        return $ra;
+    }
+
+    /** @param list<mixed> $ds */
+    private static function soLonNhat(array $ds): int
+    {
+        $so = array_values(array_filter($ds, 'is_int'));
+
+        if (in_array(QuyenLoi::KHONG_GIOI_HAN, $so, true)) {
+            return QuyenLoi::KHONG_GIOI_HAN;
+        }
+
+        return $so === [] ? 0 : max(0, ...$so);
+    }
+
+    /**
+     * @param  list<mixed>  $ds
+     * @return list<int|string>
+     */
+    private static function hop(string $ma, array $ds): array
+    {
+        $tat = [];
+
+        foreach ($ds as $d) {
+            foreach (is_array($d) ? $d : [] as $v) {
+                if (is_int($v) || is_string($v)) {
+                    $tat[$v] = true;
+                }
+            }
+        }
+
+        $tat = array_keys($tat);
+
+        if ($ma === 'modes') {
+            return array_values(array_filter(CaiDatHoc::CHE_DO, fn ($m) => in_array($m, $tat, true)));
+        }
+
+        $so = array_values(array_filter($tat, 'is_int'));
+        sort($so);
+
+        return $ma === 'levels' ? $so : $tat;
+    }
+}

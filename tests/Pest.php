@@ -490,3 +490,22 @@ function soTheChuDe(int $chuDe): int
 {
     return DB::table('cards')->where('topic_id', $chuDe)->whereNull('owner_user_id')->where('status', 'published')->whereNull('deleted_at')->count();
 }
+
+/** G4 tuần 1: thêm một gói đang chạy cho người này (nguồn admin); $ngay null là trọn đời. Trả mã dòng subscriptions. */
+function capGoi(User $u, string $ma = 'premium_1m', ?int $ngay = 30, array $doi = []): int
+{
+    $bay = time();
+
+    return (int) DB::table('subscriptions')->insertGetId([
+        'user_id' => $u->id, 'plan_id' => (int) DB::table('plans')->where('code', $ma)->value('id'), 'status' => 'active', 'source' => 'admin',
+        'starts_at' => $bay - 60, 'ends_at' => $ngay === null ? null : $bay + $ngay * 86400, 'created_at' => $bay, 'updated_at' => $bay, ...$doi,
+    ]);
+}
+
+/** G4 tuần 1: tắt công tắc "mở đủ chức năng" rồi tạo một người học không có gói (dùng quyền lợi Free). */
+function nguoiFree(array $doi = []): User
+{
+    datGoiMo(false);
+
+    return User::factory()->create($doi);
+}

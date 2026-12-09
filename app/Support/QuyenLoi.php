@@ -16,26 +16,7 @@ final class QuyenLoi
 
     public static function so(User $user, string $ma): int
     {
-        $bay = now()->getTimestamp();
-        $goi = DB::table('subscriptions')->where('user_id', $user->id)->whereIn('status', ['trialing', 'active'])
-            ->where('starts_at', '<=', $bay)
-            ->where(fn ($q) => $q->whereNull('ends_at')->orWhere('ends_at', '>', $bay))
-            ->pluck('plan_id')->map(fn ($v) => (int) $v)->all();
-
-        if ($goi === []) {
-            $free = DB::table('plans')->where('code', 'free')->value('id');
-            $goi = $free !== null ? [(int) $free] : [];
-        }
-
-        if (self::caiDat('plans.open_access') === true) {
-            $maGoi = self::caiDat('plans.open_access_plan');
-            $moTam = is_string($maGoi) ? DB::table('plans')->where('code', $maGoi)->value('id') : null;
-
-            if ($moTam !== null) {
-                $goi[] = (int) $moTam;
-            }
-        }
-
+        $goi = self::cacGoi($user);
         $ds = [];
 
         foreach (DB::table('plan_entitlements')->whereIn('plan_id', $goi)->where('entitlement_code', $ma)->pluck('value') as $v) {
@@ -51,6 +32,52 @@ final class QuyenLoi
         }
 
         return $ds === [] ? 0 : max(0, ...$ds);
+    }
+
+    /**
+     * Mã các gói đang tính cho một người: gói đang chạy (không có thì free), thêm gói mở tạm khi công tắc bật.
+     *
+     * @return list<int>
+     */
+    public static function cacGoi(User $user): array
+    {
+        $bay = now()->getTimestamp();
+        $goi = DB::table('subscriptions')->where('user_id', $user->id)->whereIn('status', ['trialing', 'active'])
+            ->where('starts_at', '<=', $bay)
+            ->where(fn ($q) => $q->whereNull('ends_at')->orWhere('ends_at', '>', $bay))
+            ->pluck('plan_id')->map(fn ($v) => (int) $v)->all();
+
+        if ($goi === []) {
+            $free = DB::table('plans')->where('code', 'free')->value('id');
+            $goi = $free !== null ? [(int) $free] : [];
+        }
+
+        $moTam = self::goiMoTam();
+
+        if ($moTam !== null) {
+            $goi[] = $moTam;
+        }
+
+        return array_values(array_unique($goi));
+    }
+
+    /** Công tắc "mở đủ chức năng" đang bật và trỏ tới một gói có thật. */
+    public static function moTam(): bool
+    {
+        return self::goiMoTam() !== null;
+    }
+
+    /** Mã gói mở tạm khi công tắc bật, null khi tắt hay gói không có. */
+    public static function goiMoTam(): ?int
+    {
+        if (self::caiDat('plans.open_access') !== true) {
+            return null;
+        }
+
+        $maGoi = self::caiDat('plans.open_access_plan');
+        $id = is_string($maGoi) ? DB::table('plans')->where('code', $maGoi)->value('id') : null;
+
+        return $id !== null ? (int) $id : null;
     }
 
     private static function caiDat(string $ten): mixed
