@@ -956,6 +956,12 @@ dat	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	test được dẫn tên có th
 dat	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	thẻ riêng của người A: người B đọc, tạm ngưng đều 404, không ghi gì; chính A thì được
 dat	pest	-	tests/Feature/DungLuongTest.php	in dung lượng database và số bảng, rồi số nội dung đã xuất bản, theo dạng deploy ghi lại
 dat	pest	-	tests/Feature/DungLuongTest.php	không đo được database thì báo lỗi mà không lộ chi tiết kết nối
+dat	pest	-	tests/Feature/GoiApiTest.php	GET goi: đủ khoá, so sánh đúng số trong database, sửa số thì đổi theo; chưa gói nào đang bán thì offers rỗng
+dat	pest	-	tests/Feature/GoiApiTest.php	khách xem thử gọi được GET goi
+dat	pest	-	tests/Feature/GoiApiTest.php	AI theo gói: mở cho mọi người từ 18 tuổi, công tắc tắt: Free theo hạn của Free, Premium theo hạn của Premium (không bị trần giai đoạn thử)
+dat	pest	-	tests/Feature/GoiDanhSachTest.php	công tắc bật: không danh sách nào có locked, không truy vấn nào đọc access_tier
+dat	pest	-	tests/Feature/GoiDanhSachTest.php	công tắc tắt, Free: locked đúng ở mục cấp cao hoặc chủ đề Premium; mục mở, bài nghe riêng không có; Premium không có cờ nào
+dat	pest	-	tests/Feature/GoiDanhSachTest.php	lộ trình, Free: module cấp 3 và mục khoá có locked; next bỏ qua chúng; phần trăm, tổng, kỹ năng như Premium; Hôm nay cũng vậy
 dat	pest	-	tests/Feature/GoiNoiDungQuanTriTest.php	ô, cột, bộ lọc, hành động hàng loạt có ở cả 9 trang nội dung; động từ thì không
 dat	pest	-	tests/Feature/GoiNoiDungQuanTriTest.php	sửa một bài đọc thành Free; bộ lọc Free; đặt hàng loạt đổi đúng các dòng, một dòng nhật ký
 dat	pest	-	tests/Feature/GoiNoiDungQuanTriTest.php	chủ đề: đặt Free cho nhóm lớn kéo theo mọi chủ đề con; người không có quyền nội dung không vào được
@@ -964,6 +970,7 @@ dat	pest	-	tests/Feature/GoiPhienHocTest.php	không nêu chủ đề: từ mới
 dat	pest	-	tests/Feature/GoiPhienHocTest.php	thẻ đến hạn của chủ đề khoá vẫn có trong phiên; lượt chấm của thẻ khoá, chế độ ngoài gói vẫn ghi
 dat	pest	-	tests/Feature/GoiPhienHocTest.php	bài tập: bộ khoá 403; không nêu bộ thì không có câu của bộ khoá; tải bộ 403 offline; ghi kết quả của bộ khoá vẫn được
 dat	pest	-	tests/Feature/GoiPhienHocTest.php	GET toi có plan đúng với Goi::cua: Free khi tắt công tắc, Premium, công tắc bật
+dat	pest	-	tests/Feature/GoiPhienHocTest.php	Hôm nay và số còn lại, Free: khoá hết thì không có từ mới mà ôn vẫn đúng; một chủ đề Free thì số khớp với phiên thật
 dat	pest	-	tests/Feature/GoiQuanTriTest.php	danh sách có 5 gói, không có nút tạo, xoá; vai trò không có plans.manage 403
 dat	pest	-	tests/Feature/GoiQuanTriTest.php	sửa giá, mô tả, một quyền lợi: chỉ dòng đó có nhật ký, updated_by đúng; QuyenLoi::so của người Free ra số mới
 dat	pest	-	tests/Feature/GoiQuanTriTest.php	lỗi: giá gạch không lớn hơn giá; số ngoài khoảng; modes thiếu flashcard; free không đổi được giá
@@ -1066,7 +1073,9 @@ dat	pest	-	tests/Feature/KhoaNoiDungTest.php	Free: luật khoá theo bậc và c
 dat	pest	-	tests/Feature/KhoaNoiDungTest.php	Premium mở hết và không chạy truy vấn nào; chan ném can_goi đúng kind; loại lạ báo lỗi
 dat	pest	-	tests/Feature/KhoaNoiDungTest.php	phần của đề luyện: bài đọc cấp 2 mở khi là phần của đề cấp 1 đã xuất bản; đề nháp, đã xoá, cấp 2 thì vẫn khoá
 dat	pest	-	tests/Feature/KhoaNoiDungTest.php	loc trả đúng tập mở cho cả 9 loại; chuDeKhoa đúng
-dat	pest	-	tests/Feature/KiemGoiTest.php	công tắc bật: không gì đổi, mọi route chi tiết của nội dung cấp 3 trả như trước và không đọc access_tier
+dat	pest	-	tests/Feature/KhoaNoiDungTest.php	khoaTrong: bài đọc khoá là phần của đề luyện Free thì không nằm trong tập; Premium rỗng không truy vấn
+dat	pest	-	tests/Feature/KhoaNoiDungTest.php	danhDau: đi được mảng lồng ba tầng; mảng không có cột thì để nguyên; tập rỗng trả nguyên; không lồng thì chỉ tầng đầu
+hong	pest	-	tests/Feature/KiemGoiTest.php	công tắc bật: không gì đổi, mọi route chi tiết của nội dung cấp 3 trả như trước và không đọc access_tier
 dat	pest	-	tests/Feature/KiemGoiTest.php	công tắc tắt, Free: mỗi route có goi trả 403 can_goi đúng kind khi nội dung khoá
 dat	pest	-	tests/Feature/KiemGoiTest.php	công tắc tắt, Free: nội dung cấp 1 hay đặt Free thì 200; id không có 404; bài nghe riêng của mình 200; câu báo theo tiếng
 dat	pest	-	tests/Feature/KiemGoiTest.php	lượt đề luyện đang làm không kiểm gói; phần đề khoá nằm trong đề Free thì mở
