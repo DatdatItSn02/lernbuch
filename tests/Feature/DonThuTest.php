@@ -46,13 +46,16 @@ it('tiếng Anh và gói trọn đời', function () {
 });
 
 // Cổng mở bán 1.1: dòng người bán khi đã điền, không có khi chưa
-it('người bán: có dòng khi đã điền (kèm mã số thuế), không có khi chưa', function () {
+it('người bán chưa điền: không có dòng', function () {
     $u = User::factory()->create(['ui_locale' => 'vi']);
     app()->setLocale('vi');
     [, $than] = thuCua($u, 'premium_1m');
     expect($than)->not->toContain('Người bán');
+});
 
+it('người bán đã điền: có dòng kèm mã số thuế', function () {
     batBan('off', ['seller_tax_id' => '0101234567']);
+    $u = User::factory()->create(['ui_locale' => 'vi']);
     app()->setLocale('vi');
     [, $than] = thuCua($u, 'premium_1m');
     expect($than)->toContain('Người bán: Nguyễn Văn Thử, 1 Đường Thử, Hà Nội · Mã số thuế: 0101234567');
