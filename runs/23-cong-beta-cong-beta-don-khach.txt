@@ -1,0 +1,16 @@
+workflow: cong-beta  job: cong-beta-don-khach  status: success
+commit: 29b6a123e2d025e4d9d43de55d10dc05f9a444bd  ref: main  run: 48213798172
+
+✔ Đã xoá: 2652 dòng của tài khoản khách #5.
+
+----- cuối log -----
+✔ Đã xoá: 2652 dòng của tài khoản khách #5.
+user_courses                 1
+card_progress                240
+review_logs                  240
+study_sessions               65
+user_daily_stats             1
+user_stats                   1
+coin_transactions            153
+sessions                     1951
+Đã xoá: 2652 dòng của tài khoản khách #5.
