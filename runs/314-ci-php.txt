@@ -1,0 +1,213 @@
+workflow: ci  job: php  status: cancelled
+commit: 703515ff421a30421f8b6f444b0fe14c792662d8  ref: work/g4-tuan3  run: 48254044054
+
+✔ Pint (định dạng code)
+✔ composer audit (lỗ hổng đã biết của gói PHP)
+✔ Larastan (phân tích tĩnh)
+✔ Dựng database tham chiếu từ schema.sql
+✔ Migrate lên
+✔ Khớp với schema.sql (0 khác biệt)
+✔ Quy ước LoWo (không khoá ngoại, thời gian số nguyên)
+✔ Migrate xuống hết
+✔ Sau khi xuống chỉ còn bảng migrations
+✔ Migrate lên lại
+✔ Seeder chạy hai lần không nhân đôi
+
+----- cuối log -----
+mysql: [Warning] Using a password on the command line interface can be insecure.
+mysql: [Warning] Using a password on the command line interface can be insecure.
+Máy chủ database: 11.4.14-MariaDB-ubu2404
+PHP 8.4.28 (cli) (built: Nov 21 2026 08:43:41) (NTS)
+::group::Pint (định dạng code)
+
+  ............................................................................
+  ............................................................................
+  ............................................................................
+  ............................................................................
+  ............................................................................
+  ............................................................................
+  ............................................................................
+  ............................................................................
+  .....................................................
+
+  ──────────────────────────────────────────────────────────────────── Laravel  
+    PASS   ......................................................... 661 files  
+
+✔ Pint (định dạng code)
+::endgroup::
+::group::composer audit (lỗ hổng đã biết của gói PHP)
+No security vulnerability advisories found.
+✔ composer audit (lỗ hổng đã biết của gói PHP)
+::endgroup::
+::group::Larastan (phân tích tĩnh)
+Note: Using configuration file /home/runner/work/lernbuch/lernbuch/phpstan.neon.
+
+ [OK] No errors                                                                 
+
+✔ Larastan (phân tích tĩnh)
+::endgroup::
+::group::Dựng database tham chiếu từ schema.sql
+mysql: [Warning] Using a password on the command line interface can be insecure.
+mysql: [Warning] Using a password on the command line interface can be insecure.
+✔ Dựng database tham chiếu từ schema.sql
+::endgroup::
+::group::Migrate lên
+
+   INFO  Preparing database.  
+
+  Creating migration table ....................................... 6.10ms DONE
+
+   INFO  Running migrations.  
+
+  2026_11_25_000001_create_identity_tables ..................... 336.22ms DONE
+  2026_11_25_000002_create_content_tables ...................... 706.84ms DONE
+  2026_11_25_000003_create_learning_tables ..................... 193.82ms DONE
+  2026_11_25_000004_create_ai_tables ........................... 172.05ms DONE
+  2026_11_25_000005_create_billing_tables ...................... 333.23ms DONE
+  2026_11_25_000006_create_engagement_tables .................... 90.91ms DONE
+  2026_11_25_000007_create_support_config_tables ............... 198.69ms DONE
+  2026_11_25_000008_create_classroom_tables .................... 126.23ms DONE
+  2026_11_25_000009_create_framework_tables .................... 102.49ms DONE
+  2026_11_27_000001_add_base_lang_to_grammar_lessons_and_exercise_sets  69.45ms DONE
+  2026_11_27_000002_add_group_name_and_extra_to_exercises ....... 10.27ms DONE
+  2026_11_27_000003_mark_lernbuch_sources_allowed ................ 0.91ms DONE
+  2026_11_27_000004_change_exercises_sig_to_utf8mb4_bin .......... 9.64ms DONE
+  2026_11_27_000005_add_no_coin_reason_to_review_logs ............ 9.21ms DONE
+  2026_11_27_000006_add_exercise_progress_columns ............... 23.97ms DONE
+  2026_11_29_000001_ai_prompt_ban_2 .............................. 2.49ms DONE
+  2026_11_30_000001_trang_tro_giup_mau ........................... 4.70ms DONE
+  2026_12_01_000001_nhap_noi_dung ............................... 90.06ms DONE
+  2026_12_08_000001_g3_ngu_phap_bai_tap ......................... 76.28ms DONE
+  2026_12_09_000001_quan_tri_cao_nhat_cho_tai_khoan_cu   Quản trị cao nhất: đã gán cho 0 tài khoản nhân viên chưa có vai trò.
+.......... 13.90ms DONE
+  2026_12_15_000001_faq_tieng_anh ................................ 0.97ms DONE
+  2026_12_22_000001_ban_dich_noi_dung ........................... 33.35ms DONE
+  2026_12_29_000001_tam_ngung_va_cau_sai ......................... 8.64ms DONE
+  2027_01_05_000001_nhac_hoc .................................... 26.50ms DONE
+  2027_01_12_000001_so_loi ...................................... 19.89ms DONE
+  2027_01_19_000001_bai_nghe .................................... 65.58ms DONE
+  2027_02_02_000001_phu_de_video ................................ 21.95ms DONE
+  2027_02_09_000001_prompt_rut_tu ................................ 0.95ms DONE
+  2027_02_16_000001_bai_doc ..................................... 68.09ms DONE
+  2027_02_23_000001_bai_viet .................................... 58.06ms DONE
+  2027_02_23_000002_prompt_cham_viet ............................. 0.84ms DONE
+  2027_03_02_000001_bai_noi ..................................... 54.65ms DONE
+  2027_03_02_000002_prompt_cham_noi .............................. 0.85ms DONE
+  2027_03_09_000001_de_luyen ................................... 127.05ms DONE
+  2027_03_16_000001_lo_trinh .................................... 55.13ms DONE
+  2027_03_23_000001_goi_noi_dung ................................ 24.45ms DONE
+
+✔ Migrate lên
+::endgroup::
+::group::Khớp với schema.sql (0 khác biệt)
+112 bảng tham chiếu, 112 bảng so sánh, 0 khác biệt
+✔ Khớp với schema.sql (0 khác biệt)
+::endgroup::
+::group::Quy ước LoWo (không khoá ngoại, thời gian số nguyên)
+0 vi phạm quy ước
+✔ Quy ước LoWo (không khoá ngoại, thời gian số nguyên)
+::endgroup::
+::group::Migrate xuống hết
+
+   INFO  Rolling back migrations.  
+
+  2027_03_23_000001_goi_noi_dung ................................ 47.80ms DONE
+  2027_03_16_000001_lo_trinh .................................... 14.73ms DONE
+  2027_03_09_000001_de_luyen .................................... 14.18ms DONE
+  2027_03_02_000002_prompt_cham_noi .............................. 0.56ms DONE
+  2027_03_02_000001_bai_noi ...................................... 6.59ms DONE
+  2027_02_23_000002_prompt_cham_viet ............................. 0.41ms DONE
+  2027_02_23_000001_bai_viet .................................... 11.36ms DONE
+  2027_02_16_000001_bai_doc ...................................... 9.06ms DONE
+  2027_02_09_000001_prompt_rut_tu ................................ 0.50ms DONE
+  2027_02_02_000001_phu_de_video ................................. 3.61ms DONE
+  2027_01_19_000001_bai_nghe ..................................... 9.53ms DONE
+  2027_01_12_000001_so_loi ....................................... 2.95ms DONE
+  2027_01_05_000001_nhac_hoc ..................................... 4.08ms DONE
+  2026_12_29_000001_tam_ngung_va_cau_sai ........................ 12.32ms DONE
+  2026_12_22_000001_ban_dich_noi_dung ............................ 3.18ms DONE
+  2026_12_15_000001_faq_tieng_anh ................................ 0.05ms DONE
+  2026_12_09_000001_quan_tri_cao_nhat_cho_tai_khoan_cu ........... 0.05ms DONE
+  2026_12_08_000001_g3_ngu_phap_bai_tap ......................... 16.16ms DONE
+  2026_12_01_000001_nhap_noi_dung ............................... 29.94ms DONE
+  2026_11_30_000001_trang_tro_giup_mau ........................... 0.07ms DONE
+  2026_11_29_000001_ai_prompt_ban_2 .............................. 0.05ms DONE
+  2026_11_27_000006_add_exercise_progress_columns ............... 21.79ms DONE
+  2026_11_27_000005_add_no_coin_reason_to_review_logs ............ 8.77ms DONE
+  2026_11_27_000004_change_exercises_sig_to_utf8mb4_bin .......... 9.30ms DONE
+  2026_11_27_000003_mark_lernbuch_sources_allowed ................ 0.75ms DONE
+  2026_11_27_000002_add_group_name_and_extra_to_exercises ........ 9.75ms DONE
+  2026_11_27_000001_add_base_lang_to_grammar_lessons_and_exercise_sets  51.31ms DONE
+  2026_11_25_000009_create_framework_tables ..................... 24.63ms DONE
+  2026_11_25_000008_create_classroom_tables ..................... 40.77ms DONE
+  2026_11_25_000007_create_support_config_tables ................ 19.54ms DONE
+  2026_11_25_000006_create_engagement_tables .................... 13.10ms DONE
+  2026_11_25_000005_create_billing_tables ....................... 33.60ms DONE
+  2026_11_25_000004_create_ai_tables ............................ 18.61ms DONE
+  2026_11_25_000003_create_learning_tables ...................... 39.46ms DONE
+  2026_11_25_000002_create_content_tables ....................... 62.40ms DONE
+  2026_11_25_000001_create_identity_tables ...................... 33.65ms DONE
+
+✔ Migrate xuống hết
+::endgroup::
+::group::Sau khi xuống chỉ còn bảng migrations
+mysql: [Warning] Using a password on the command line interface can be insecure.
+✔ Sau khi xuống chỉ còn bảng migrations
+::endgroup::
+::group::Migrate lên lại
+
+   INFO  Running migrations.  
+
+  2026_11_25_000001_create_identity_tables ..................... 268.97ms DONE
+  2026_11_25_000002_create_content_tables ...................... 570.56ms DONE
+  2026_11_25_000003_create_learning_tables ..................... 207.23ms DONE
+  2026_11_25_000004_create_ai_tables ........................... 172.47ms DONE
+  2026_11_25_000005_create_billing_tables ...................... 304.48ms DONE
+  2026_11_25_000006_create_engagement_tables .................... 87.13ms DONE
+  2026_11_25_000007_create_support_config_tables ............... 158.52ms DONE
+  2026_11_25_000008_create_classroom_tables .................... 146.63ms DONE
+  2026_11_25_000009_create_framework_tables ..................... 99.56ms DONE
+  2026_11_27_000001_add_base_lang_to_grammar_lessons_and_exercise_sets  47.47ms DONE
+  2026_11_27_000002_add_group_name_and_extra_to_exercises ....... 10.09ms DONE
+  2026_11_27_000003_mark_lernbuch_sources_allowed ................ 0.84ms DONE
+  2026_11_27_000004_change_exercises_sig_to_utf8mb4_bin ......... 11.50ms DONE
+  2026_11_27_000005_add_no_coin_reason_to_review_logs ............ 9.52ms DONE
+  2026_11_27_000006_add_exercise_progress_columns ............... 22.85ms DONE
+  2026_11_29_000001_ai_prompt_ban_2 .............................. 1.55ms DONE
+  2026_11_30_000001_trang_tro_giup_mau ........................... 3.23ms DONE
+  2026_12_01_000001_nhap_noi_dung .............................. 108.84ms DONE
+  2026_12_08_000001_g3_ngu_phap_bai_tap ......................... 78.61ms DONE
+  2026_12_09_000001_quan_tri_cao_nhat_cho_tai_khoan_cu   Quản trị cao nhất: đã gán cho 0 tài khoản nhân viên chưa có vai trò.
+.......... 11.33ms DONE
+  2026_12_15_000001_faq_tieng_anh ................................ 0.80ms DONE
+  2026_12_22_000001_ban_dich_noi_dung ........................... 32.79ms DONE
+  2026_12_29_000001_tam_ngung_va_cau_sai ......................... 8.62ms DONE
+  2027_01_05_000001_nhac_hoc ..................................... 4.25ms DONE
+  2027_01_12_000001_so_loi ...................................... 22.08ms DONE
+  2027_01_19_000001_bai_nghe .................................... 63.90ms DONE
+  2027_02_02_000001_phu_de_video ................................ 21.01ms DONE
+  2027_02_09_000001_prompt_rut_tu ................................ 0.86ms DONE
+  2027_02_16_000001_bai_doc ..................................... 89.46ms DONE
+  2027_02_23_000001_bai_viet .................................... 55.53ms DONE
+  2027_02_23_000002_prompt_cham_viet ............................. 0.84ms DONE
+  2027_03_02_000001_bai_noi ..................................... 56.11ms DONE
+  2027_03_02_000002_prompt_cham_noi .............................. 0.86ms DONE
+  2027_03_09_000001_de_luyen ................................... 108.17ms DONE
+  2027_03_16_000001_lo_trinh .................................... 64.85ms DONE
+  2027_03_23_000001_goi_noi_dung ................................ 50.67ms DONE
+
+✔ Migrate lên lại
+::endgroup::
+::group::Seeder chạy hai lần không nhân đôi
+
+   INFO  Seeding database.  
+
+mysql: [Warning] Using a password on the command line interface can be insecure.
+
+   INFO  Seeding database.  
+
+mysql: [Warning] Using a password on the command line interface can be insecure.
+lần 1: 5 65 13 16 9 26 13 10 | lần 2: 5 65 13 16 9 26 13 10
+✔ Seeder chạy hai lần không nhân đôi
+::endgroup::
+::group::test_schema.py (cấu trúc và tình huống)
