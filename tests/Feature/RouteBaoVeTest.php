@@ -4,10 +4,11 @@ use Illuminate\Routing\Route as RouteDinhTuyen;
 use Illuminate\Support\Facades\Route;
 
 // Cổng beta, rà soát 1.10: mọi route api/v1/* có lớp đăng nhập (hoặc khách xem thử) và giới hạn tần suất.
-// Route công khai (không cần đăng nhập) phải ghi rõ ở đây kèm lý do; hiện chưa có route nào như vậy.
+// Route công khai (không cần đăng nhập) phải ghi rõ ở đây kèm lý do.
 
 const API_CONG_KHAI = [
     // 'GET api/v1/vi-du' => 'lý do',
+    'POST api/webhook/sepay' => 'G4 tuần 3: SePay gọi từ máy chủ của họ; xác thực bằng chữ ký HMAC-SHA256 (SePayWebhookTest)',
 ];
 
 /** @return list<RouteDinhTuyen> */

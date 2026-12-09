@@ -50,4 +50,14 @@ return [
         'trang_khong_con' => 'There is no pending deletion for this account.',
         'trang_dang_nhap' => 'Sign in',
     ],
+    'don' => [
+        'tieu_de' => 'Lernbuch received your payment for order :ma',
+        'loi_dau' => 'Thank you. Your :goi plan is active.',
+        'so_tien' => 'Amount: :tien VND',
+        'luc' => 'Paid at: :luc',
+        'han' => 'Valid until: :han',
+        'tron_doi' => 'Duration: lifetime',
+        'nut' => 'View receipt',
+        'loi_cuoi' => 'This is a payment receipt, not a tax invoice. For help, use the Contact page in the app.',
+    ],
 ];

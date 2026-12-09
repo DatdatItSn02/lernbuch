@@ -51,4 +51,14 @@ return [
         'trang_khong_con' => 'Không còn yêu cầu xoá nào cho tài khoản này.',
         'trang_dang_nhap' => 'Đăng nhập',
     ],
+    'don' => [
+        'tieu_de' => 'Lernbuch đã nhận thanh toán đơn :ma',
+        'loi_dau' => 'Cảm ơn bạn. Gói :goi đã được mở.',
+        'so_tien' => 'Số tiền: :tien đ',
+        'luc' => 'Thanh toán lúc: :luc',
+        'han' => 'Dùng tới: :han',
+        'tron_doi' => 'Thời hạn: trọn đời',
+        'nut' => 'Xem biên nhận',
+        'loi_cuoi' => 'Đây là biên nhận thanh toán, chưa phải hoá đơn. Cần giúp thì nhắn ở trang Liên hệ trong app.',
+    ],
 ];

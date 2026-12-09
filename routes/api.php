@@ -29,8 +29,10 @@ use App\Http\Controllers\Api\V1\ThanhTichController;
 use App\Http\Controllers\Api\V1\ToiController;
 use App\Http\Controllers\Api\V1\TraTuController;
 use App\Http\Controllers\Api\V1\TroGiupController;
+use App\Http\Controllers\WebhookSePayController;
 use App\Support\ThanhToan\DonHang;
 use Illuminate\Support\Facades\Route;
+use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
 
 // API cho app học. Cần đăng nhập (cookie phiên của app cùng tên miền, hoặc token của app di động sau này)
 // và email đã xác minh; tài khoản bị khoá thì bị đăng xuất. Người dùng ra ngoài bằng mã ULID (public_id), không lộ id số.
@@ -189,3 +191,8 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     Route::put('ai/bai-hoc/{id}/ket-qua', [AiBaiHocController::class, 'ketQua'])->whereNumber('id');
     Route::delete('ai/bai-hoc/{id}', [AiBaiHocController::class, 'destroy'])->whereNumber('id');
 });
+
+// G4 tuần 3: webhook tiền vào của SePay. Không đăng nhập, không phiên (SePay gọi từ máy chủ của họ); xác thực bằng chữ ký
+// HMAC-SHA256 trong SePay::nhan. Giới hạn tần suất api mặc định của nhóm vẫn áp.
+Route::post('webhook/sepay', WebhookSePayController::class)->withoutMiddleware(EnsureFrontendRequestsAreStateful::class);
+
