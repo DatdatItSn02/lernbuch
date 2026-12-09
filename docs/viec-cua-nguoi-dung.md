@@ -238,6 +238,18 @@ Bản 08/12 thêm: nội dung bạn đưa lên, điểm và đề luyện, ghi �
 
 `docs/bao-cao-g5.md`: chi phí một lượt từng chức năng AI và chi phí một người mỗi tháng của gói Free và Premium ở ba mức dùng. Dùng để chốt giá và hạn mức AI ở G4 (quyết định 1 đến 12 trong `docs/lo-trinh-g4.md`).
 
+## 36. Xem trước "Mở đủ chức năng" (G4 tuần 1)
+
+`/admin` → Hệ thống → Mở đủ chức năng. Trang cho biết nếu tắt thì bao nhiêu người về gói Free, ai đang dùng quá hạn Free, và người Free còn dùng được bao nhiêu nội dung mỗi loại. Chưa có nút tắt (mở ở cổng mở bán); người học chưa thấy gì khác.
+
+## 37. Đặt nội dung Free (G4 tuần 1)
+
+Mọi nội dung hiện là Premium. Bài có cấp A1 thì người Free luôn dùng được; chủ đề từ vựng không có cấp nên chỉ chủ đề bạn đặt "Free" mới mở cho họ. Ở trang Chủ đề (và các trang nội dung khác): chọn các dòng → Đặt gói → Free. Chọn một nhóm lớn thì mọi chủ đề con đổi theo.
+
+## 38. Quyết định 1, 2, 3, 10, 11 của G4
+
+Giá ba gói; người Free còn ôn thẻ đã học ở cấp bị khoá không (đang làm theo "có"); hạn mức AI từng gói; nội dung Free của bốn kỹ năng (đang làm theo "bài A1 và bài bạn đặt Free"); Azure giữ gói miễn phí hay trả tiền. Chi tiết ở `docs/lo-trinh-g4.md`, số chi phí ở `docs/bao-cao-g5.md` mục "Số cho G4". Sửa giá và số quyền lợi tự làm được ở `/admin` → Hệ thống → Gói và quyền lợi.
+
 ## Nhắc thêm
 
 - Giao diện đăng nhập trên web thật vẫn đang tắt tạm theo yêu cầu của bạn (khách vào thẳng bằng tài khoản xem thử); bật lại theo mục 10.
