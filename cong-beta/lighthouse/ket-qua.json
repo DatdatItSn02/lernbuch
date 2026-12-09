@@ -1,0 +1,293 @@
+{
+  "goc": "https://lernbuch.alwaysdata.net",
+  "luc": "2026-12-09T02:02:00.043Z",
+  "phienBan": "13.7.0",
+  "trang": [
+    {
+      "trang": "/",
+      "P": 100,
+      "A": 100,
+      "B": 100,
+      "lcp": 781.5145,
+      "tbt": 0,
+      "cls": 0,
+      "mayChu": 176,
+      "mayChuCham": false,
+      "loi": [],
+      "dat": true,
+      "ly": []
+    },
+    {
+      "trang": "/dieu-khoan",
+      "P": 100,
+      "A": 100,
+      "B": 100,
+      "lcp": 786.5665,
+      "tbt": 0,
+      "cls": 0.01166638891979428,
+      "mayChu": 173,
+      "mayChuCham": false,
+      "loi": [],
+      "dat": true,
+      "ly": []
+    },
+    {
+      "trang": "/app/hom-nay",
+      "P": 88,
+      "A": 100,
+      "B": 100,
+      "lcp": 2255.272,
+      "tbt": 15,
+      "cls": 0.2072441562275447,
+      "mayChu": 317,
+      "mayChuCham": false,
+      "loi": [],
+      "dat": false,
+      "ly": [
+        "P 88 < 90",
+        "do app"
+      ]
+    },
+    {
+      "trang": "/app/chu-de",
+      "P": 100,
+      "A": 100,
+      "B": 100,
+      "lcp": 784.4145,
+      "tbt": 45.5,
+      "cls": 0.0134753920424898,
+      "mayChu": 321,
+      "mayChuCham": false,
+      "loi": [],
+      "dat": true,
+      "ly": []
+    },
+    {
+      "trang": "/app/chu-de/ngoai-hinh-voc-dang-tu-vung",
+      "P": 98,
+      "A": 100,
+      "B": 100,
+      "lcp": 2255.397,
+      "tbt": 31,
+      "cls": 0.00044202897601625877,
+      "mayChu": 322,
+      "mayChuCham": false,
+      "loi": [],
+      "dat": true,
+      "ly": []
+    },
+    {
+      "trang": "/app/tu/1435",
+      "P": 98,
+      "A": 100,
+      "B": 100,
+      "lcp": 2254.5715,
+      "tbt": 10,
+      "cls": 0.00003691752378241507,
+      "mayChu": 316,
+      "mayChuCham": false,
+      "loi": [],
+      "dat": true,
+      "ly": []
+    },
+    {
+      "trang": "/app/ngu-phap",
+      "P": 95,
+      "A": 100,
+      "B": 100,
+      "lcp": 2417.898,
+      "tbt": 91,
+      "cls": 0.09852602364639393,
+      "mayChu": 321,
+      "mayChuCham": false,
+      "loi": [],
+      "dat": true,
+      "ly": []
+    },
+    {
+      "trang": "/app/ngu-phap/quick",
+      "P": 98,
+      "A": 100,
+      "B": 100,
+      "lcp": 2265.63,
+      "tbt": 11,
+      "cls": 0.00003555020808677007,
+      "mayChu": 316,
+      "mayChuCham": false,
+      "loi": [],
+      "dat": true,
+      "ly": []
+    },
+    {
+      "trang": "/app/hoc",
+      "P": 98,
+      "A": 100,
+      "B": 100,
+      "lcp": 2260.8422499999997,
+      "tbt": 0,
+      "cls": 0,
+      "mayChu": 318,
+      "mayChuCham": false,
+      "loi": [
+        "Command failed: npx --yes lighthouse@13.7.0 https://lernbuch.alwaysdata.net/app/hoc --output=json --output-path=/tmp/lh-"
+      ],
+      "dat": true,
+      "ly": []
+    },
+    {
+      "trang": "/app/cai-dat",
+      "P": 100,
+      "A": 100,
+      "B": 100,
+      "lcp": 778.4005,
+      "tbt": 8,
+      "cls": 0.03659008364453095,
+      "mayChu": 316,
+      "mayChuCham": false,
+      "loi": [],
+      "dat": true,
+      "ly": []
+    },
+    {
+      "trang": "/app/lo-trinh",
+      "P": 100,
+      "A": 100,
+      "B": 100,
+      "lcp": 769.0169999999999,
+      "tbt": 6,
+      "cls": 0.00003555020808677007,
+      "mayChu": 318,
+      "mayChuCham": false,
+      "loi": [],
+      "dat": true,
+      "ly": []
+    },
+    {
+      "trang": "/app/bai-tap",
+      "P": 98,
+      "A": 100,
+      "B": 100,
+      "lcp": 770.062,
+      "tbt": 153,
+      "cls": 0.0004637171113743796,
+      "mayChu": 327,
+      "mayChuCham": false,
+      "loi": [],
+      "dat": true,
+      "ly": []
+    },
+    {
+      "trang": "/app/nghe",
+      "P": 98,
+      "A": 100,
+      "B": 100,
+      "lcp": 2405.8075,
+      "tbt": 9,
+      "cls": 0.00003691752378241507,
+      "mayChu": 324,
+      "mayChuCham": false,
+      "loi": [],
+      "dat": true,
+      "ly": []
+    },
+    {
+      "trang": "/app/nghe/1",
+      "P": 98,
+      "A": 100,
+      "B": 100,
+      "lcp": 2255.395,
+      "tbt": 6,
+      "cls": 0.021964961354771495,
+      "mayChu": 314,
+      "mayChuCham": false,
+      "loi": [],
+      "dat": true,
+      "ly": []
+    },
+    {
+      "trang": "/app/doc",
+      "P": 100,
+      "A": 100,
+      "B": 100,
+      "lcp": 769.9055,
+      "tbt": 5.5,
+      "cls": 0.00003691752378241507,
+      "mayChu": 316,
+      "mayChuCham": false,
+      "loi": [],
+      "dat": true,
+      "ly": []
+    },
+    {
+      "trang": "/app/doc/<id>",
+      "bo_qua": true,
+      "dat": false,
+      "ly": [
+        "chưa có nội dung trên web thật"
+      ]
+    },
+    {
+      "trang": "/app/viet",
+      "P": 100,
+      "A": 100,
+      "B": 100,
+      "lcp": 780.7965,
+      "tbt": 4.5,
+      "cls": 0.00003691752378241507,
+      "mayChu": 318,
+      "mayChuCham": false,
+      "loi": [],
+      "dat": true,
+      "ly": []
+    },
+    {
+      "trang": "/app/noi",
+      "P": 100,
+      "A": 100,
+      "B": 100,
+      "lcp": 782.76425,
+      "tbt": 6.5,
+      "cls": 0.00003691752378241507,
+      "mayChu": 321,
+      "mayChuCham": false,
+      "loi": [
+        "Command failed: npx --yes lighthouse@13.7.0 https://lernbuch.alwaysdata.net/app/noi --output=json --output-path=/tmp/lh-"
+      ],
+      "dat": true,
+      "ly": []
+    },
+    {
+      "trang": "/app/de-luyen",
+      "P": 100,
+      "A": 100,
+      "B": 100,
+      "lcp": 789.53525,
+      "tbt": 5,
+      "cls": 0.00003691752378241507,
+      "mayChu": 323,
+      "mayChuCham": false,
+      "loi": [
+        "Command failed: npx --yes lighthouse@13.7.0 https://lernbuch.alwaysdata.net/app/de-luyen --output=json --output-path=/tm"
+      ],
+      "dat": true,
+      "ly": []
+    },
+    {
+      "trang": "/app/bo-the",
+      "P": 100,
+      "A": 100,
+      "B": 100,
+      "lcp": 772.171,
+      "tbt": 10,
+      "cls": 0.00003691752378241507,
+      "mayChu": 323,
+      "mayChuCham": false,
+      "loi": [
+        "Command failed: npx --yes lighthouse@13.7.0 https://lernbuch.alwaysdata.net/app/bo-the --output=json --output-path=/tmp/",
+        "Command failed: npx --yes lighthouse@13.7.0 https://lernbuch.alwaysdata.net/app/bo-the --output=json --output-path=/tmp/"
+      ],
+      "dat": true,
+      "ly": []
+    }
+  ]
+}
