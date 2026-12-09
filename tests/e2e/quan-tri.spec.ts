@@ -51,6 +51,10 @@ const MAN: [string, string, RegExp | null][] = [
     ['goi', '/admin/goi', /\/admin\/goi\/\d+\/edit$/],
     ['mo-du-chuc-nang', '/admin/mo-du-chuc-nang', null],
     ['thanh-toan', '/admin/thanh-toan', null],
+    ['don-hang', '/admin/don-hang', /\/admin\/don-hang\/\d+$/],
+    ['giao-dich', '/admin/giao-dich', /\/admin\/giao-dich\/\d+$/],
+    ['ma-giam-gia', '/admin/ma-giam-gia', /\/admin\/ma-giam-gia\/\d+\/edit$/],
+    ['doanh-thu', '/admin/doanh-thu', null],
 ];
 
 /** Mở trang quản trị bằng phiên của nhân viên thử, ở giao diện sáng hay tối (Filament đọc localStorage "filament:theme:mode"). */

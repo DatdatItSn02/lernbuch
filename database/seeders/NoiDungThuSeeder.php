@@ -11,6 +11,7 @@ use App\Support\Viet\DeViet;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 /**
  * Nội dung mẫu nhỏ cho test và máy dev khi chưa nhập Lernbuch: 2 nhóm, 2 chủ đề vừa, 4 chủ đề nhỏ (1 đã ẩn),
@@ -75,6 +76,9 @@ class NoiDungThuSeeder extends Seeder
             ['name'],
             ['value'],
         );
+
+        // G4 tuần 4: mã THU10 (giảm 10%), một đơn đã trả và một giao dịch chưa khớp của người học thử chung (trang Đơn hàng, Giao dịch)
+        self::banHangMau();
 
         self::tienDoMau();
         self::baiNgheMau();
@@ -694,4 +698,35 @@ class NoiDungThuSeeder extends Seeder
 
         return $id;
     }
+
+    /** G4 tuần 4: dữ liệu bán hàng mẫu; chạy lại không nhân đôi. */
+    public static function banHangMau(): void
+    {
+        $bay = time();
+
+        if (! DB::table('coupons')->where('code', 'THU10')->exists()) {
+            DB::table('coupons')->insert(['code' => 'THU10', 'kind' => 'percent', 'value' => 10, 'per_user_limit' => 100, 'redeemed_count' => 0, 'is_active' => 1, 'created_at' => $bay, 'updated_at' => $bay]);
+        }
+
+        $u = DB::table('users')->where('email', NguoiHocThuSeeder::EMAIL)->value('id');
+        $goi = DB::table('plans')->where('code', 'premium_1m')->value('id');
+
+        if ($u === null || $goi === null || DB::table('orders')->where('code', 'LB2612010001')->exists()) {
+            return;
+        }
+
+        $don = DB::table('orders')->insertGetId([
+            'public_id' => (string) Str::ulid(), 'code' => 'LB2612010001', 'user_id' => $u, 'plan_id' => $goi, 'quantity' => 1, 'subtotal' => 99000, 'discount' => 0,
+            'total' => 99000, 'status' => 'paid', 'payment_method' => 'bank_qr', 'expires_at' => $bay, 'paid_at' => $bay - 3600, 'created_at' => $bay - 7200, 'updated_at' => $bay,
+        ]);
+        DB::table('payments')->insert([
+            ['order_id' => $don, 'gateway' => 'sepay', 'gateway_txn_id' => '900001', 'amount' => 99000, 'currency' => 'VND', 'status' => 'succeeded',
+                'transfer_content' => 'LB2612010001 chuyen tien', 'payer_info' => json_encode(['bank' => 'MBBank']), 'raw' => json_encode(['id' => 900001, 'content' => 'LB2612010001 chuyen tien']),
+                'paid_at' => $bay - 3600, 'created_at' => $bay - 3600, 'updated_at' => $bay - 3600],
+            ['order_id' => null, 'gateway' => 'sepay', 'gateway_txn_id' => '900002', 'amount' => 50000, 'currency' => 'VND', 'status' => 'unmatched',
+                'transfer_content' => 'chuyen tien hoc phi', 'payer_info' => json_encode(['bank' => 'MBBank', 'reason' => 'khong_ma']), 'raw' => json_encode(['id' => 900002, 'content' => 'chuyen tien hoc phi']),
+                'paid_at' => $bay - 1800, 'created_at' => $bay - 1800, 'updated_at' => $bay - 1800],
+        ]);
+    }
 }
+

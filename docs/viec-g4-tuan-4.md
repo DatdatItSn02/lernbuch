@@ -196,28 +196,28 @@ Nhóm `don` thêm: `giaGoi` (Giá gói / Plan price), `giam` (Giảm ({ma}) / Di
 
 ### Đợt 1: máy chủ, phía người học
 
-- [ ] 1.1 migration, `schema.sql`, `Subscription`.
-- [ ] 1.2 `KhopDon`; `SePayWebhookTest` đạt không sửa.
-- [ ] 1.3 `Coupon`, `MaGiamGia`, `POST don` có `coupon`, `choApi`, chữ lỗi.
-- [ ] 1.4 `DungThu`, route, khoá `trial` của `CaiDatThanhToan`. 1.5 hai khoá của `GET goi`.
-- [ ] Test Pest dòng 1 đến 4 ở mục 3. `php -l`, sắp `use`, đẩy, đọc CI.
+- [x] 1.1 migration, `schema.sql`, `Subscription`.
+- [x] 1.2 `KhopDon`; `SePayWebhookTest` đạt không sửa.
+- [x] 1.3 `Coupon`, `MaGiamGia`, `POST don` có `coupon`, `choApi`, chữ lỗi.
+- [x] 1.4 `DungThu`, route, khoá `trial` của `CaiDatThanhToan`. 1.5 hai khoá của `GET goi`.
+- [x] Test Pest dòng 1 đến 4 ở mục 3. `php -l`, sắp `use`, đẩy, đọc CI.
 
 ### Đợt 2: máy chủ, phía quản trị
 
-- [ ] 1.6 `KhopTay`. 1.7 `HoanTien`. 1.8 `HetHan`, lệnh, lịch, hai thư.
-- [ ] 1.9 nhóm Bán hàng: ba resource, `TrangDoanhThu`, `DoanhThu`, công tắc dùng thử ở `TrangThanhToan`.
-- [ ] Test Pest dòng 5 đến 9. Đẩy, đọc CI.
+- [x] 1.6 `KhopTay`. 1.7 `HoanTien`. 1.8 `HetHan`, lệnh, lịch, hai thư.
+- [x] 1.9 nhóm Bán hàng: ba resource, `TrangDoanhThu`, `DoanhThu`, công tắc dùng thử ở `TrangThanhToan`.
+- [x] Test Pest dòng 5 đến 9. Đẩy, đọc CI.
 
 ### Đợt 3: app
 
-- [ ] 1.10, 1.11.
-- [ ] Test Vitest dòng 10, 11. `eslint`, `tsc`, `vitest`, đẩy, đọc CI.
+- [x] 1.10, 1.11.
+- [x] Test Vitest dòng 10, 11. `eslint`, `tsc`, `vitest`, đẩy, đọc CI.
 
 ### Đợt 4: kiểm
 
-- [ ] 1.12 seeder; `tests/e2e/g4-tuan4.spec.ts` (dòng 12); thêm bốn trang quản trị mới vào `quan-tri.spec.ts` (Đơn hàng, Giao dịch có mở trang xem). Test trình duyệt cũ còn đạt.
-- [ ] Lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính; `nightly`; **`dien-tap`** trên nhánh (migration chạy xong, không bảng nào đổi số dòng, `/up` 200).
-- [ ] `huong-dan-lam-viec.md` (bảng "Có thêm từ tuần 4 của G4"; bẫy mới nếu gặp), `lo-trinh-g4.md`, dòng "Việc đang làm" của `CLAUDE.md`, ghi chú mục 5. `viec-cua-nguoi-dung.md` đã có việc 45, 46; chỉ sửa nếu tên ô hay đường dẫn khác file này.
+- [x] 1.12 seeder; `tests/e2e/g4-tuan4.spec.ts` (dòng 12); thêm bốn trang quản trị mới vào `quan-tri.spec.ts` (Đơn hàng, Giao dịch có mở trang xem). Test trình duyệt cũ còn đạt.
+- [x] Lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính; `nightly`; **`dien-tap`** trên nhánh (migration chạy xong, không bảng nào đổi số dòng, `/up` 200).
+- [x] `huong-dan-lam-viec.md` (bảng "Có thêm từ tuần 4 của G4"; bẫy mới nếu gặp), `lo-trinh-g4.md`, dòng "Việc đang làm" của `CLAUDE.md`, ghi chú mục 5. `viec-cua-nguoi-dung.md` đã có việc 45, 46; chỉ sửa nếu tên ô hay đường dẫn khác file này.
 
 ## 3. Tự kiểm tuần 4 và file test
 
@@ -252,3 +252,8 @@ Nhóm `don` thêm: `giaGoi` (Giá gói / Plan price), `giam` (Giảm ({ma}) / Di
 - Fable, lúc soạn: bỏ qua một giao dịch ghi vào `payer_info` chứ không thêm trạng thái mới, để không phải sửa chú thích cột bằng migration.
 - Fable, lúc soạn: thư nhắc gia hạn là thư về tài khoản, không theo công tắc nhắc học của người học. Khi công tắc mở đủ chức năng còn bật vẫn gửi (lúc đó gần như chưa ai có gói mua).
 - Fable, lúc soạn: dùng thử cấp ngay, không qua đơn và không cần mã; chặn lặp lại bằng "chưa từng có gói bậc 2". Một người lập nhiều tài khoản để thử nhiều lần thì chưa chặn.
+- Opus, lúc làm: lỗi của các hành động trong trang Đơn hàng, Giao dịch hiện bằng thông báo đỏ (kèm câu của ô sai) thay vì dưới từng ô của hộp thoại: lớp `KhopTay`, `HoanTien` ném `ValidationException`, trang bắt và báo. Test kiểm "không đổi gì" thay cho kiểm lỗi ở ô.
+- Opus, lúc làm: thẻ lọc của trang Giao dịch là bộ lọc "Tình trạng" (Chưa khớp mặc định, Đã khớp, Đã bỏ qua, Tất cả), không dùng tab.
+- Opus, lúc làm: `donDaTraQuaWebhook` gửi `transactionDate` theo đồng hồ của test, và `goiSePay` ký bằng `now()` (để dùng được với `travelTo`).
+- Opus, lúc làm: `CaiDatThanhToanTest` (tuần 3) thêm `'trial' => false` vào kỳ vọng của `tatCa()`; `DonApiTest` thêm ba khoá mới của `choApi`; `GoiApiTest` thêm hai khoá của `GET goi`.
+

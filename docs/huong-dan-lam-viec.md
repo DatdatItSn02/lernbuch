@@ -417,6 +417,18 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | App | `lib/don.ts`, màn `screens/Don.tsx` (`/don/:id`, hỏi lại mỗi 5 giây tới 30 phút), nút Mua ở `screens/Goi.tsx` | `GET goi` có `can_buy`, `pending_order` |
 | Test | `VietQrTest`, `CaiDatThanhToanTest`, `DonApiTest`, `DonHetHanLenhTest`, `SePayWebhookTest`, `KichHoatTest`, `DonThuTest`, `ThanhToanQuanTriTest`; helper `batBan`, `goiSePay`, `thanSePay`; Vitest `test/donGia.ts`; trình duyệt `g4-tuan3.spec.ts` (tài khoản 35, tự ký bằng `khoa-gia-cua-ci`) | Máy thử (NoiDungThuSeeder) mở bán `premium_1m` 99.000 đ |
 
+**Có thêm từ tuần 4 của G4** (Quản trị đơn, hoàn tiền, mã giảm giá, dùng thử, nhắc gia hạn)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Luật khớp chung | `KhopDon` (`lyDo`, `ghiNhan`, `baoThu`), dùng ở `SePay::xuLy` và `KhopTay` | Khớp tay bỏ qua hạn 7 ngày, có thể nhận thiếu (`meta.underpaid`) |
+| Việc tay | `KhopTay` (`khop`, `ghiTay`, `boQua`, `huyDon`), `HoanTien` (`conLai`, `ghi`) | Lỗi là `ValidationException`; hoàn hết phải thu hồi gói (`CapGoi::thuHoi`) |
+| Mã giảm giá | `Coupon`, `MaGiamGia` (`tim`, `kiem`, `giam`, `ghiDung`, `ngayVao`), `POST don` nhận `coupon` | Lượt đếm khi đơn đã trả; kiểu `days` chưa dùng |
+| Dùng thử | `DungThu` (`duoc`, `batDau`), `POST goi/dung-thu`, `billing.trial` | Mỗi tài khoản một lần; chỉ khi công tắc mở đủ chức năng tắt |
+| Hết hạn, nhắc | `HetHan::chay`, lệnh `app:goi-het-han` mỗi giờ phút 37, cột `subscriptions.reminded_stage`, thư `GoiSapHetHan`, `GoiDaHetHan` | |
+| Quản trị | nhóm "Bán hàng": `DonHangResource`, `GiaoDichResource`, `MaGiamGiaResource`, `TrangDoanhThu` (`DoanhThu::thang`, `csv`) | Xem `orders.view`; hoàn, khớp `orders.refund`; mã `plans.manage` |
+| Test | `MaGiamGiaTest`, `DungThuTest`, `KhopTayTest`, `HoanTienTest`, `GoiHetHanLenhTest`, `BanHangQuanTriTest`, `MaGiamGiaQuanTriTest`, `DoanhThuTest`; helper `taoMa`, `donDaTraQuaWebhook`; trình duyệt `g4-tuan4.spec.ts` (tài khoản 36) | Máy thử có mã `THU10`, một đơn đã trả, một giao dịch chưa khớp |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**
@@ -493,6 +505,7 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 
 **App học và test**
 
+- Test Pest có `travelTo` mà gọi webhook tự ký: ký bằng `now()`, không bằng `time()` (lệch giờ quá 300 giây thì 401).
 - Màn lập dữ liệu ngay khi mở (vd màn Học) chạy trước khi `GET toi` về: `toi` còn null, mà `coOffline(null)` là true. Việc phụ thuộc gói phải đợi có tài khoản (xem `choTuTai` ở `Hoc.tsx`).
 - Trình phát YouTube (G5 tuần 3): không nạp script của YouTube, chỉ iframe `youtube-nocookie` + `postMessage`; không đặt `referrerpolicy` (YouTube báo lỗi cấu hình); iframe chỉ tạo sau khi bấm tải. Nhận tin thì kiểm cả `origin` lẫn `source`.
 - Phiên bản lời đồng ý AI gồm cả bậc: lấy bằng `DongYAi::phienBan()`, đừng viết thẳng chuỗi trong test PHP; test giao diện dùng chuỗi nào cũng được (app gửi lại chuỗi máy chủ đưa).
