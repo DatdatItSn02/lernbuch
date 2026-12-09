@@ -91,14 +91,19 @@ final class LoTrinh
      */
     public static function banDo(User $user): ?array
     {
-        // G4 tuần 2: còn nội dung khoá theo gói thì đánh dấu module, mục khoá (null khi đã mở hết: không đọc access_tier)
-        $goi = Goi::khiKhoa($user);
-        $cot = ['id', 'code', 'level', 'title_en', 'title_vi', 'summary_en', 'summary_vi', 'tracks'];
         $mods = self::cacModule()->orderBy('level')->orderBy('sort')->orderBy('id')
-            ->get($goi !== null ? [...$cot, 'access_tier'] : $cot);
+            ->get(['id', 'code', 'level', 'title_en', 'title_vi', 'summary_en', 'summary_vi', 'tracks']);
 
         if ($mods->isEmpty()) {
             return null;
+        }
+
+        // G4 tuần 2: còn nội dung khoá theo gói thì đánh dấu module, mục khoá. Đã mở hết (null) thì không đọc access_tier.
+        $goi = Goi::khiKhoa($user);
+
+        if ($goi !== null) {
+            $bac = DB::table('path_modules')->whereIn('id', $mods->pluck('id')->all())->pluck('access_tier', 'id');
+            $mods->each(fn ($m) => $m->access_tier = $bac[$m->id] ?? null);
         }
 
         $items = DB::table('path_items')->whereIn('module_id', $mods->pluck('id')->all())->orderBy('sort')->orderBy('id')

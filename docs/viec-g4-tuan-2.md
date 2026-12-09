@@ -206,21 +206,21 @@ Chu kỳ: `month` "{n} tháng" / "{n} month||{n} months", `year` "{n} năm" / "{
 
 ### Đợt 1: máy chủ
 
-- [ ] 1.1: `khoaTrong`, `danhDau`; tám controller; `LoTrinh`; `PhienHoc`, `HomNay`, `HocController::conLai`.
-- [ ] 1.2: `Goi::bangSoSanh`, `GoiController`, route, `RouteBaoVeTest`.
-- [ ] Test Pest dòng 1 đến 5 ở mục 3. `php -l`, sắp `use`, đẩy, đọc CI. Test cũ không sửa kỳ vọng.
+- [x] 1.1: `khoaTrong`, `danhDau`; tám controller; `LoTrinh`; `PhienHoc`, `HomNay`, `HocController::conLai`.
+- [x] 1.2: `Goi::bangSoSanh`, `GoiController`, route, `RouteBaoVeTest`.
+- [x] Test Pest dòng 1 đến 5 ở mục 3. `php -l`, sắp `use`, đẩy, đọc CI. Test cũ không sửa kỳ vọng.
 
 ### Đợt 2: app
 
-- [ ] 1.3: `Toi.plan`, `lib/goi.ts`, `components/Goi.tsx`, `LoiTai`.
-- [ ] 1.4: dấu khoá ở 10 file, `ChonCheDo`, tải về máy, hết lượt, màn Gói, phần Cài đặt; chữ ở 1.5.
-- [ ] Test Vitest dòng 6 đến 10. `eslint`, `tsc`, `vitest`, đẩy, đọc CI.
+- [x] 1.3: `Toi.plan`, `lib/goi.ts`, `components/Goi.tsx`, `LoiTai`.
+- [x] 1.4: dấu khoá ở 10 file, `ChonCheDo`, tải về máy, hết lượt, màn Gói, phần Cài đặt; chữ ở 1.5.
+- [x] Test Vitest dòng 6 đến 10. `eslint`, `tsc`, `vitest`, đẩy, đọc CI.
 
 ### Đợt 3: kiểm
 
-- [ ] Seeder tài khoản 34; `tests/e2e/g4-tuan2.spec.ts` (dòng 11); thêm `/app/goi` vào `tests/e2e/bao-mat.spec.ts`. Test trình duyệt cũ còn đạt.
-- [ ] Lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính trên màn Gói và các màn có dấu khoá, hai cỡ; `nightly`. Không cần `dien-tap` (không migration, không lệnh dữ liệu).
-- [ ] `huong-dan-lam-viec.md` (bảng "Có thêm từ tuần 2 của G4"; bẫy mới nếu gặp), `lo-trinh-g4.md`, `viec-cua-nguoi-dung.md` (mục 4), dòng "Việc đang làm" của `CLAUDE.md`, ghi chú mục 5.
+- [x] Seeder tài khoản 34; `tests/e2e/g4-tuan2.spec.ts` (dòng 11); thêm `/app/goi` vào `tests/e2e/bao-mat.spec.ts`. Test trình duyệt cũ còn đạt.
+- [x] Lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính trên màn Gói và các màn có dấu khoá, hai cỡ; `nightly`. Không cần `dien-tap` (không migration, không lệnh dữ liệu).
+- [x] `huong-dan-lam-viec.md` (bảng "Có thêm từ tuần 2 của G4"; bẫy mới nếu gặp), `lo-trinh-g4.md`, `viec-cua-nguoi-dung.md` (mục 4), dòng "Việc đang làm" của `CLAUDE.md`, ghi chú mục 5.
 
 ## 3. Tự kiểm tuần 2 và file test
 
@@ -255,3 +255,8 @@ Chu kỳ: `month` "{n} tháng" / "{n} month||{n} months", `year` "{n} năm" / "{
 - Fable, lúc soạn: người đang Premium tải nội dung về máy rồi về Free thì bản đã tải vẫn dùng được khi mất mạng. Chưa xử lý; ghi lại để cân nhắc ở cổng mở bán.
 - Fable, lúc soạn: test trình duyệt ở trạng thái Free dùng câu trả lời API giả, vì công tắc là cài đặt chung của cả database thử. Nếu sau này cần kiểm thật, phải thêm một database thử riêng cho nhóm test này.
 - Fable, lúc soạn: bảng so sánh không có hàng `levels` vì theo luật tuần 1 Premium mở mọi cấp; hàng "Nội dung" thay cho nó. Nếu người dùng đổi quyết định 10 thì sửa hai câu `noiDungFree`, `canGiaiThich`.
+- Opus, lúc làm: màn Học lập phiên trước khi `GET toi` về (người học chưa biết gói), nên thẻ của phiên được giữ lại và chỉ quyết định tự tải khi đã có tài khoản (`Hoc.tsx`, `choTuTai`). Không có tài khoản (test không có `TaiKhoanProvider`) thì không tự tải.
+- Opus, lúc làm: `LoTrinh::banDo` đọc `access_tier` của module cả khi đã mở hết; `KiemGoiTest` bắt được. Giờ đọc cột này bằng một truy vấn riêng, sau khi biết còn module và `Goi::khiKhoa` khác null (giữ "chưa có module thì đúng một truy vấn" của `LoTrinhApiTest`).
+- Opus, lúc làm: dòng mời nâng cấp ở ô hỏi AI, chấm phát âm, bài nói không lặp giờ có lượt mới (các chỗ đó đã có câu giờ); ở phụ đề, chép AI, thêm bài nghe, bộ thẻ, đề luyện thì có giờ khi máy chủ gửi `reset_at`.
+- Opus, lúc làm: `LuyenTap.test.tsx` ("trang bài…") hỏng một lần khi chạy cả bộ Vitest trên máy bận, chạy riêng ba lần đều đạt; không sửa.
+

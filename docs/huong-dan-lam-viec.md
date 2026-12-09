@@ -397,6 +397,15 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Quản trị | `GoiResource` (`SuaGoi`: ô `ql_<mã>`), `TrangMoDuChucNang` (`MoDuChucNang::xemTruoc`, `choTat()`), hành động "Cấp gói", "Thu hồi gói" ở `ViewNguoiHoc` (`CapGoi`), `QuyenNoiDung::oGoi`, `cotGoi`, `locGoi`, `datGoiHangLoat` ở 9 trang nội dung | Nút tắt công tắc khoá bằng `MoDuChucNang::CHO_TAT` tới cổng mở bán |
 | Test | `GoiTest`, `KhoaNoiDungTest`, `KiemGoiTest`, `GoiPhienHocTest`, `GoiQuanTriTest`, `MoDuChucNangTest`, `CapGoiTest`, `GoiNoiDungQuanTriTest`; helper `capGoi($u, $ma, $ngay)`, `nguoiFree()` | Mặc định công tắc bật (seed): test cần luật Free thì gọi `nguoiFree()` |
 
+**Có thêm từ tuần 2 của G4** (Quyền lợi trong app)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Cờ `locked` trong danh sách | `KhoaNoiDung::khoaTrong`, `choDanhSach`, `danhDau`, `danhDauMot`; tám controller danh sách, `LoTrinh::banDo`, `PhienHoc::xemTuMoi`, `conLai`, `HomNay::cua` | Chỉ mục khoá có `locked: true`; `Goi::khiKhoa` null thì không gọi gì, không đọc `access_tier` (`KiemGoiTest` kiểm) |
+| Bảng so sánh gói | `Goi::bangSoSanh`, `GET goi` (`GoiController`) | `plan`, `compare.free`, `compare.premium` (null khi không có gói bậc 2 công khai), `offers` |
+| Phía app | `lib/goi.ts` (`laFree`, `coCheDo`, `coOffline`, `MA_HAN_MUC`), `components/Goi.tsx` (`DauKhoa`, `CanGoi`, `MoiNangCap`, `OfflineCanGoi`), màn `screens/Goi.tsx` (`/goi?vi=`) | Thiếu `plan` là mở hết. `LoiTai` tự vẽ `CanGoi` khi 403 `can_goi`. Phần "Gói" ở Cài đặt |
+| Test | `GoiDanhSachTest`, `GoiApiTest`; Vitest `components/Goi.test.tsx`, `screens/Goi.test.tsx`, `screens/GoiKhoa.test.tsx`; helper `test/goiGia.ts` (`toiFree`, `toiPremium`, `toiBeta`, `bangGoi`); trình duyệt `g4-tuan2.spec.ts` (tài khoản 34) | Trạng thái Free ở trình duyệt dùng `page.route` (công tắc là cài đặt chung của database thử) |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**
@@ -473,6 +482,7 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 
 **App học và test**
 
+- Màn lập dữ liệu ngay khi mở (vd màn Học) chạy trước khi `GET toi` về: `toi` còn null, mà `coOffline(null)` là true. Việc phụ thuộc gói phải đợi có tài khoản (xem `choTuTai` ở `Hoc.tsx`).
 - Trình phát YouTube (G5 tuần 3): không nạp script của YouTube, chỉ iframe `youtube-nocookie` + `postMessage`; không đặt `referrerpolicy` (YouTube báo lỗi cấu hình); iframe chỉ tạo sau khi bấm tải. Nhận tin thì kiểm cả `origin` lẫn `source`.
 - Phiên bản lời đồng ý AI gồm cả bậc: lấy bằng `DongYAi::phienBan()`, đừng viết thẳng chuỗi trong test PHP; test giao diện dùng chuỗi nào cũng được (app gửi lại chuỗi máy chủ đưa).
 - Sửa lời thoại một bài nghe là xoá hết tiến độ của bài đó (câu mới có mã mới). Đổi tên mà giữ lời thoại thì không.

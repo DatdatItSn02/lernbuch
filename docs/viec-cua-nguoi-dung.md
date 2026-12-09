@@ -250,6 +250,14 @@ Mọi nội dung hiện là Premium. Bài có cấp A1 thì người Free luôn 
 
 Giá ba gói; người Free còn ôn thẻ đã học ở cấp bị khoá không (đang làm theo "có"); hạn mức AI từng gói; nội dung Free của bốn kỹ năng (đang làm theo "bài A1 và bài bạn đặt Free"); Azure giữ gói miễn phí hay trả tiền. Chi tiết ở `docs/lo-trinh-g4.md`, số chi phí ở `docs/bao-cao-g5.md` mục "Số cho G4". Sửa giá và số quyền lợi tự làm được ở `/admin` → Hệ thống → Gói và quyền lợi.
 
+## 39. Mở AI cho mọi người từ 18 tuổi (G4 tuần 2)
+
+Khi sẵn sàng trả tiền AI: bật bậc trả tiền của Gemini (`docs/huong-dan-ai.md` mục 6), rồi `/admin` → Cài đặt AI → "Ai được dùng" → mọi người từ 18 tuổi. Mỗi người dùng theo hạn mức của gói mình (sửa ở Gói và quyền lợi).
+
+## 40. Quyết định 11 và 12 của G4
+
+11: Azure giữ gói miễn phí (khoảng 300 bài nói mỗi tháng cho cả hệ thống) hay chuyển gói trả tiền. 12: làm lại giao diện trước hay sau G4 tuần 3. Tuần 2 chỉ thêm bốn thành phần nhỏ (dấu khoá, khối "thuộc gói Premium", dòng mời nâng cấp, màn Gói), nên làm lại giao diện sau này không tốn thêm.
+
 ## Nhắc thêm
 
 - Giao diện đăng nhập trên web thật vẫn đang tắt tạm theo yêu cầu của bạn (khách vào thẳng bằng tài khoản xem thử); bật lại theo mục 10.
