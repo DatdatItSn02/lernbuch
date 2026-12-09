@@ -42,7 +42,7 @@ final class KiemGoi
 
             // Theo đúng cách controller tìm (bài theo tiếng giải thích, chủ đề nhỏ đã xuất bản)
             $q = $kind === 'grammar' ? NguPhap::cacBai()->where('slug', $slug) : NoiDung::cacChuDe()->where('slug', $slug)->where('depth', 3);
-        } elseif (is_string($id) || is_int($id)) {
+        } elseif (is_string($id) && ctype_digit($id)) {
             $q->where('id', (int) $id);
         } else {
             return $next($request);

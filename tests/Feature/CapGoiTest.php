@@ -4,7 +4,6 @@ use App\Filament\Resources\NguoiHocs\Pages\ViewNguoiHoc;
 use App\Http\Middleware\KhachXemThu;
 use App\Models\Plan;
 use App\Models\Subscription;
-use App\Models\User;
 use App\Support\Goi\CapGoi;
 use App\Support\Goi\Goi;
 use Illuminate\Support\Facades\DB;
@@ -23,7 +22,8 @@ it('cấp 30 ngày ra dòng đúng; lần hai nối tiếp hạn cũ; trọn đ�
     $doc = taoBaiDoc(['level' => 3]);
     $this->actingAs($this->hoc)->getJson("/api/v1/doc/{$doc}")->assertForbidden();
 
-    $this->actingAs($nv = nhanVien('support'));
+    // Gọi API ở trên làm guard mặc định thành sanctum: ghi rõ guard web cho trang quản trị
+    $this->actingAs($nv = nhanVien('support'), 'web');
     Livewire::test(ViewNguoiHoc::class, ['record' => $this->hoc->public_id])
         ->assertSee('Gói đang tính')
         ->callAction('cap-goi', data: ['goi' => ($this->goi)('premium_1m'), 'so_ngay' => 30, 'ghi_chu' => 'Tặng người beta'])
@@ -59,7 +59,7 @@ it('thu hồi: status revoked, canceled_at, lý do vào ghi chú, nhật ký; ro
     $doc = taoBaiDoc(['level' => 3]);
     $id = capGoi($this->hoc, 'premium_1m', 30, ['note' => 'Tặng']);
 
-    $this->actingAs(nhanVien('support'));
+    $this->actingAs(nhanVien('support'), 'web');
     Livewire::test(ViewNguoiHoc::class, ['record' => $this->hoc->public_id])
         ->callAction('thu-hoi-goi', data: ['dong' => $id, 'ly_do' => ''])->assertHasActionErrors(['ly_do']);
     Livewire::test(ViewNguoiHoc::class, ['record' => $this->hoc->public_id])

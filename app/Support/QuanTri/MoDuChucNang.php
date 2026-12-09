@@ -24,13 +24,21 @@ use Illuminate\Support\Facades\DB;
 /**
  * Công tắc "mở đủ chức năng" (settings plans.open_access, G4 tuần 1): bật thì mọi người dùng quyền lợi tốt hơn giữa gói của mình
  * và gói ở plans.open_access_plan. Chỉ quản trị cao nhất đổi được, có nhật ký. CHO_TAT = false: chưa tắt được trên trang quản
- * trị cho tới khi app có màn khoá và mời nâng cấp (mở ở cổng mở bán); bật lại thì luôn được.
+ * trị cho tới khi app có màn khoá và mời nâng cấp (mở ở cổng mở bán: đổi CHO_TAT); bật lại thì luôn được.
  */
 final class MoDuChucNang
 {
     public const TEN = 'plans.open_access';
 
     public const CHO_TAT = false;
+
+    /** Đọc qua hàm (không so thẳng hằng) để test đổi được và phân tích tĩnh không coi là luôn đúng. */
+    public static ?bool $choTat = null;
+
+    public static function choTat(): bool
+    {
+        return self::$choTat ?? self::CHO_TAT;
+    }
 
     /** Ba quyền lợi đếm cái đã tạo: người vượt hạn Free giữ cái đã có, chỉ không tạo thêm. */
     public const DEM_DA_TAO = ['custom_decks', 'dictation_links', 'exam_prep'];
@@ -64,7 +72,7 @@ final class MoDuChucNang
             throw new AuthorizationException('Chỉ quản trị cao nhất được bật, tắt "mở đủ chức năng".');
         }
 
-        if (! $bat && ! self::CHO_TAT) {
+        if (! $bat && ! self::choTat()) {
             throw new AuthorizationException('Chưa tắt được "mở đủ chức năng": app chưa có màn khoá và mời nâng cấp.');
         }
 

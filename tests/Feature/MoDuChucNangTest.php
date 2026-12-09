@@ -44,12 +44,19 @@ it('xemTruoc đếm đúng người về Free, người có gói, người vư�
 });
 
 it('không có nút tắt; luu(false) ném lỗi; admin xem được, không đổi được; support 403', function () {
+    taoBaiDoc(['level' => 3]);
     $this->actingAs($cao = nhanVien(Role::CAO_NHAT));
     $this->get('/admin/mo-du-chuc-nang')->assertOk()->assertSee('data-trang-thai="bat"', false)->assertSee('Chưa tắt được')
-        ->assertSee('người Free không có gì', false);
+        ->assertSee('data-noi-dung="read:0/1"', false)->assertSee('người Free không có gì');
     Livewire::test(TrangMoDuChucNang::class)->assertActionHidden('bat');
     expect(fn () => MoDuChucNang::luu(false, $cao))->toThrow(AuthorizationException::class)
         ->and(MoDuChucNang::bat())->toBeTrue();
+
+    // Khi mở nút tắt (cổng mở bán): quản trị cao nhất tắt được, có nhật ký
+    MoDuChucNang::$choTat = true;
+    MoDuChucNang::luu(false, $cao);
+    MoDuChucNang::$choTat = null;
+    expect(MoDuChucNang::bat())->toBeFalse()->and(DB::table('audit_logs')->where('action', 'setting.update')->count())->toBe(1);
 
     $this->actingAs(nhanVien('admin'))->get('/admin/mo-du-chuc-nang')->assertOk();
     $this->actingAs(nhanVien('support'))->get('/admin/mo-du-chuc-nang')->assertForbidden();

@@ -69,7 +69,7 @@ class TrangMoDuChucNang extends Page
     /** @return array<string, mixed> */
     protected function getViewData(): array
     {
-        return ['bat' => MoDuChucNang::bat(), 'choTat' => MoDuChucNang::CHO_TAT, 'goiMo' => GoiResource::tenGoiMo(), 'sua' => MoDuChucNang::lanSuaCuoi(),
+        return ['bat' => MoDuChucNang::bat(), 'choTat' => MoDuChucNang::choTat(), 'goiMo' => GoiResource::tenGoiMo(), 'sua' => MoDuChucNang::lanSuaCuoi(),
             'xem' => MoDuChucNang::xemTruoc(), 'tenQuyenLoi' => ['custom_decks' => 'Bộ thẻ tự tạo', 'dictation_links' => 'Đường dẫn nghe riêng', 'exam_prep' => 'Đề luyện đã mở']];
     }
 }

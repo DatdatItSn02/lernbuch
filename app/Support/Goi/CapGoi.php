@@ -7,6 +7,7 @@ use App\Models\Plan;
 use App\Models\Subscription;
 use App\Models\User;
 use App\Support\NhatKy;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -97,9 +98,9 @@ final class CapGoi
     /**
      * Các dòng gói của một người, mới nhất trước.
      *
-     * @return \Illuminate\Support\Collection<int, Subscription>
+     * @return Collection<int, Subscription>
      */
-    public static function cua(User $nguoi): \Illuminate\Support\Collection
+    public static function cua(User $nguoi): Collection
     {
         return Subscription::query()->with('goi')->where('user_id', $nguoi->id)->orderByDesc('id')->get()->toBase();
     }

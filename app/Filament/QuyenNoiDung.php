@@ -115,7 +115,7 @@ final class QuyenNoiDung
     public static function datGoi(string $bang, array $ids, int $goi): int
     {
         $goi = $goi <= 1 ? 1 : 2;
-        $ids = array_values(array_map('intval', $ids));
+        $ids = array_map('intval', $ids);
 
         if ($bang === 'topics') {
             $moi = $ids;
