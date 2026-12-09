@@ -60,4 +60,16 @@ return [
         'nut' => 'View receipt',
         'loi_cuoi' => 'This is a payment receipt, not a tax invoice. For help, use the Contact page in the app.',
     ],
+    'goi_sap_het' => [
+        'tieu_de_7' => 'Your :goi plan ends in 7 days',
+        'tieu_de_1' => 'Your :goi plan ends tomorrow',
+        'loi_dau' => 'Your plan is valid until :han. If you renew before then, the new period is added on top, so no days are lost.',
+        'nut' => 'See plans',
+        'loi_cuoi' => 'If you do not renew, your account returns to the Free plan; your progress is kept.',
+    ],
+    'goi_het' => [
+        'tieu_de' => 'Your :goi plan has ended',
+        'loi_dau' => 'Your account is now on the Free plan. Your progress is kept.',
+        'nut' => 'See plans',
+    ],
 ];

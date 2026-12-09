@@ -60,7 +60,7 @@ class AdminPanelProvider extends PanelProvider
             ->colors(MauQuanTri::tatCa())
             ->font('Be Vietnam Pro', provider: LocalFontProvider::class)
             ->viteTheme('resources/css/filament/admin/theme.css')
-            ->navigationGroups(['Người dùng', 'Nội dung', 'Hệ thống'])
+            ->navigationGroups(['Người dùng', 'Bán hàng', 'Nội dung', 'Hệ thống'])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([

@@ -6,6 +6,7 @@ use App\Models\Coupon;
 use App\Models\Order;
 use App\Models\Plan;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 
 /** Mã giảm giá khi mua gói (G4 tuần 4): tìm, kiểm, tính số giảm, đếm lượt khi đơn đã trả. */
@@ -73,5 +74,22 @@ final class MaGiamGia
 
         DB::table('coupon_redemptions')->insert(['coupon_id' => $d->coupon_id, 'user_id' => $d->user_id, 'order_id' => $d->id, 'created_at' => now()->getTimestamp()]);
         DB::table('coupons')->where('id', $d->coupon_id)->increment('redeemed_count');
+    }
+
+    /** Ô ngày YYYY-MM-DD (giờ Việt Nam) ra giây: đầu ngày, hoặc cuối ngày (23:59:59) nếu $cuoi; trống là null. */
+    public static function ngayVao(mixed $ngay, bool $cuoi): ?int
+    {
+        if (! is_string($ngay) || trim($ngay) === '') {
+            return null;
+        }
+
+        $d = CarbonImmutable::createFromFormat('!Y-m-d', trim($ngay), 'Asia/Ho_Chi_Minh');
+
+        return $d === null ? null : ($cuoi ? $d->endOfDay()->getTimestamp() : $d->getTimestamp());
+    }
+
+    public static function ngayRa(mixed $giay): ?string
+    {
+        return is_numeric($giay) ? CarbonImmutable::createFromTimestamp((int) $giay, 'Asia/Ho_Chi_Minh')->format('Y-m-d') : null;
     }
 }

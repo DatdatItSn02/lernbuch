@@ -61,4 +61,16 @@ return [
         'nut' => 'Xem biên nhận',
         'loi_cuoi' => 'Đây là biên nhận thanh toán, chưa phải hoá đơn. Cần giúp thì nhắn ở trang Liên hệ trong app.',
     ],
+    'goi_sap_het' => [
+        'tieu_de_7' => 'Gói :goi của bạn còn 7 ngày',
+        'tieu_de_1' => 'Gói :goi của bạn hết hạn ngày mai',
+        'loi_dau' => 'Gói dùng tới :han. Gia hạn trước lúc đó thì thời gian mới được cộng nối tiếp, không mất ngày nào.',
+        'nut' => 'Xem gói',
+        'loi_cuoi' => 'Không gia hạn thì tài khoản về gói Free; tiến độ học vẫn giữ nguyên.',
+    ],
+    'goi_het' => [
+        'tieu_de' => 'Gói :goi của bạn đã hết hạn',
+        'loi_dau' => 'Tài khoản đã về gói Free. Tiến độ học vẫn giữ nguyên.',
+        'nut' => 'Xem gói',
+    ],
 ];

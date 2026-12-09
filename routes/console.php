@@ -32,3 +32,6 @@ Schedule::command('app:chep-loi-thoai')->everyMinute()->withoutOverlapping(10)->
 
 // Đơn mua gói còn chờ mà quá 24 giờ thì thành hết hạn (G4 tuần 3).
 Schedule::command('app:don-het-han')->hourlyAt(23)->name('don-het-han');
+
+// Gói hết hạn, thư báo và nhắc gia hạn trước 7 ngày, 1 ngày (G4 tuần 4).
+Schedule::command('app:goi-het-han')->hourlyAt(37)->withoutOverlapping(30)->name('goi-het-han');

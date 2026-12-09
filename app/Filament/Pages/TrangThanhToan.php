@@ -14,6 +14,7 @@ use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
@@ -81,6 +82,8 @@ class TrangThanhToan extends Page
                 ->schema([
                     Select::make('sales')->label('Trạng thái bán')->options(self::BAN)->required()->native(),
                     Textarea::make('tester_emails')->label('Email người mua thử')->rows(4)->helperText('Mỗi dòng một email, tối đa 20. Tài khoản nhân viên không mua được gói.'),
+                    Toggle::make('trial')->label('Cho dùng thử Premium')
+                        ->helperText('Mỗi tài khoản một lần, số ngày lấy từ gói đang bán đầu tiên có ngày dùng thử.'),
                 ]),
             Section::make('Tài khoản nhận tiền')
                 ->description('In trên mã QR chuyển khoản. Ngân hàng nhận qua tài khoản ảo (VA) thì nhập số VA.')
@@ -130,6 +133,7 @@ class TrangThanhToan extends Page
                 'bank_bin' => (string) ($d['bank_bin'] ?? ''),
                 'account_number' => (string) ($d['account_number'] ?? ''),
                 'account_name' => (string) ($d['account_name'] ?? ''),
+                'trial' => (bool) ($d['trial'] ?? false),
             ], (int) auth()->id());
         } catch (ValidationException $e) {
             $loi = [];

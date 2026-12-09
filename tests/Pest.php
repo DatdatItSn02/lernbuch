@@ -585,7 +585,7 @@ function donDaTraQuaWebhook(User $u, array $doi = []): Order
 {
     $id = test()->actingAs($u)->postJson('/api/v1/don', array_filter(['plan' => 'premium_1m', 'coupon' => $doi['coupon'] ?? null]))->assertSuccessful()->json('data.id');
     $d = Order::query()->where('public_id', $id)->firstOrFail();
-    goiSePay(thanSePay(random_int(100000, 999999999), $doi['tien'] ?? $d->total, $d->code))->assertOk();
+    goiSePay(thanSePay(random_int(100000, 999999999), $doi['tien'] ?? $d->total, $d->code, ['transactionDate' => now()->setTimezone('Asia/Ho_Chi_Minh')->format('Y-m-d H:i:s')]))->assertOk();
 
     return $d->fresh() ?? $d;
 }
