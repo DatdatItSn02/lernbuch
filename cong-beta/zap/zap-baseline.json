@@ -46,11 +46,10 @@
       "ref": "10044-1",
       "ten": "Big Redirect Detected (Potential Sensitive Information Leak)",
       "muc": "Low",
-      "so_cho": 7,
+      "so_cho": 2,
       "duong": [
         "/admin",
-        "/app",
-        "/dang-ky"
+        "/ngon-ngu"
       ],
       "ly_do": null
     },
@@ -63,7 +62,7 @@
       "duong": [
         "/",
         "/app",
-        "/dang-nhap"
+        "/dieu-khoan"
       ],
       "ly_do": null
     },
@@ -75,8 +74,8 @@
       "so_cho": 5,
       "duong": [
         "/",
-        "/dang-ky",
-        "/dang-nhap"
+        "/app",
+        "/dieu-khoan"
       ],
       "ly_do": null
     },
@@ -88,8 +87,21 @@
       "so_cho": 5,
       "duong": [
         "/",
-        "/dang-nhap",
-        "/dieu-khoan"
+        "/app",
+        "/quyen-rieng-tu"
+      ],
+      "ly_do": null
+    },
+    {
+      "ma": "10063",
+      "ref": "10063-1",
+      "ten": "Permissions Policy Header Not Set",
+      "muc": "Low",
+      "so_cho": 3,
+      "duong": [
+        "/build/assets/Goi-CGJ66LGv.js",
+        "/build/assets/en-C3QfpU9M.js",
+        "/build/assets/main-B5J2-jyy.js"
       ],
       "ly_do": null
     },
@@ -100,9 +112,20 @@
       "muc": "Low",
       "so_cho": 5,
       "duong": [
-        "/build/assets/app-Bs3U7JPI.css",
-        "/build/assets/be-vietnam-pro-latin-400-normal-PpnXBOrz.woff2",
-        "/build/assets/be-vietnam-pro-latin-600-normal-BZDkUTrt.woff2"
+        "/build/assets/Goi-CGJ66LGv.js",
+        "/build/assets/app-BNSgyakV.css",
+        "/build/assets/main-B5J2-jyy.js"
+      ],
+      "ly_do": null
+    },
+    {
+      "ma": "10096",
+      "ref": "10096",
+      "ten": "Timestamp Disclosure - Unix",
+      "muc": "Low",
+      "so_cho": 1,
+      "duong": [
+        "/api/v1/toi"
       ],
       "ly_do": null
     },
@@ -113,26 +136,14 @@
       "muc": "Low",
       "so_cho": 5,
       "duong": [
-        "/build/assets/app-Bs3U7JPI.css",
-        "/build/assets/be-vietnam-pro-latin-400-normal-PpnXBOrz.woff2",
-        "/build/assets/be-vietnam-pro-latin-600-normal-BZDkUTrt.woff2"
+        "/build/assets/Goi-CGJ66LGv.js",
+        "/build/assets/app-BNSgyakV.css",
+        "/build/assets/main-B5J2-jyy.js"
       ],
       "ly_do": null
     }
   ],
   "info": [
-    {
-      "ma": "10111",
-      "ref": "10111",
-      "ten": "Authentication Request Identified",
-      "muc": "Informational",
-      "so_cho": 2,
-      "duong": [
-        "/dang-ky",
-        "/dang-nhap"
-      ],
-      "ly_do": null
-    },
     {
       "ma": "10029",
       "ref": "10029",
@@ -145,13 +156,25 @@
       "ly_do": null
     },
     {
+      "ma": "10027",
+      "ref": "10027",
+      "ten": "Information Disclosure - Suspicious Comments",
+      "muc": "Informational",
+      "so_cho": 1,
+      "duong": [
+        "/build/assets/Goi-CGJ66LGv.js"
+      ],
+      "ly_do": null
+    },
+    {
       "ma": "10109",
       "ref": "10109",
       "ten": "Modern Web Application",
       "muc": "Informational",
-      "so_cho": 1,
+      "so_cho": 4,
       "duong": [
-        "/admin/login"
+        "/admin/login",
+        "/app"
       ],
       "ly_do": null
     },
@@ -176,8 +199,8 @@
       "so_cho": 5,
       "duong": [
         "/",
-        "/dang-nhap",
-        "/dieu-khoan"
+        "/app",
+        "/quyen-rieng-tu"
       ],
       "ly_do": null
     },
@@ -186,11 +209,11 @@
       "ref": "10112",
       "ten": "Session Management Response Identified",
       "muc": "Informational",
-      "so_cho": 11,
+      "so_cho": 10,
       "duong": [
         "/",
         "/admin",
-        "/app"
+        "/admin/login"
       ],
       "ly_do": null
     },
@@ -199,8 +222,9 @@
       "ref": "10049-3",
       "ten": "Storable and Cacheable Content",
       "muc": "Informational",
-      "so_cho": 2,
+      "so_cho": 3,
       "duong": [
+        "/en/preise",
         "/robots.txt",
         "/sitemap.xml"
       ],
