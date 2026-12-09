@@ -11,7 +11,7 @@ Kết quả đo có ngày trước 08/12 không được tính (chưa có code G
 ## Tóm tắt
 
 - G5 (việc lẻ 0, tuần 1 đến 9) và cổng G5 đã lên `main` (09/12, bản `d9bbb2b`, `/up` trả 200; máy chủ 452 MB nhà cộng 52 MB database = 49%). Cổng G5 thêm: đo chi phí AI bằng model thật, Azure nhận chữ, `app:chi-phi-ai`, đo web cho trang G5, test quyền lợi, bảng người học, hiệu năng, điều khoản bản mới; vá 3 gói passkey (`composer audit` sạch).
-- Tự kiểm 23 mục: **19 đạt, 1 đạt một phần, 1 chưa đạt, 2 chưa chạy**.
+- Tự kiểm 23 mục (chấm lại 09/12, sau khi bạn tắt đăng nhập): **20 đạt, 1 đạt một phần, 2 chưa đạt**. Chưa đạt: Lighthouse (`/app/hom-nay` P 88 vì xô lệch bố cục CLS 0,21; 18 trang khác đạt) và Windows (lần chạy cuối là của nhánh G4 trước khi sửa định dạng code, đang chạy lại).
   - Web thật đã bật đăng nhập (`/app` và API trả 302, 401 cho khách), nên ba phép đo dùng phiên khách xem thử không chạy được: Lighthouse (16), đo tải (15), phần so API của khôi phục (18; phần còn lại của khôi phục đạt: 113 bảng khớp số dòng, bản khôi phục chạy, 41 giây).
   - 17 đạt một phần: còn HTTP chưa chuyển sang HTTPS (việc 22).
 - CI (commit `d9bbb2b`): php 21/21, web 11/11; `nightly` 5/5 database và `windows` đạt. Impeccable 207 trang, hai cỡ: 0 lỗi.
@@ -34,10 +34,10 @@ Kết quả đo có ngày trước 08/12 không được tính (chưa có code G
 | 12 | Dữ liệu riêng | đạt | `DuLieuNguoiKhacTest`, `BangNguoiHocTest` (mọi bảng có cột người học đều được xoá, giữ hay xử lý riêng; file tải dữ liệu có đủ phần G5), `XuatDuLieuTest`, `XoaTaiKhoanTest` |
 | 13 | AI thật, Azure nhận chữ | đạt | Gemini 3.1 Flash-Lite (09/12): 12/12 đúng khuôn; bài có lỗi cố ý 7/7 được nêu lỗi; chấm lại cùng bài lệch 0/40. Ba lần chạy trước (08/12 tối) có lượt HTTP 503 vì Google quá tải. Azure nhận chữ không câu mẫu: khớp 80% và 94% |
 | 14 | Chi phí theo gói | đạt | `app:chi-phi-ai` trên web thật 09/12, cả hai gói, ba mức, không thiếu loại nào (mục "Số cho G4") |
-| 15 | Tải | chưa chạy | bạn đã đồng ý (việc 32) nhưng web thật đã bật đăng nhập: đo tải dùng phiên khách xem thử |
-| 16 | Lighthouse 20 trang | chưa chạy | 09/12: "/app trả 302" vì web thật đã bật đăng nhập |
+| 15 | Tải | đạt | 09/12: bậc 1 trang p95 207 ms, API đọc 277 ms; bậc 2 trang 263 ms, API đọc 440 ms, API ghi 393 ms; bậc 3 cũng đạt. Đã dọn 2.652 dòng của tài khoản khách sinh ra khi đo |
+| 16 | Lighthouse 20 trang | **chưa đạt** | 09/12: 18/19 trang đạt (một trang chi tiết chưa có nội dung); `/app/hom-nay` P 88 vì CLS 0,21 (LCP 2,3 s, TBT 15 ms) |
 | 17 | Bảo mật | đạt một phần | ZAP 09/12: 0 High, 0 Medium chưa có lý do (baseline và chủ động trên bản thử), gitleaks 0; `composer audit`, `npm audit` sạch; kiểm từ ngoài 12/13, còn HTTP chuyển sang HTTPS (việc 22) |
-| 18 | Khôi phục, migration | **chưa đạt** | khôi phục 09/12: sao lưu 9 giây, nạp 15 giây, 113 bảng khớp số dòng, bản khôi phục `/up` 200, tổng 41 giây; bước so số chủ đề qua API hỏng vì web thật trả 401 cho khách. Diễn tập đạt ở cả 7 nhánh G5 có migration |
+| 18 | Khôi phục, migration | đạt | khôi phục 09/12: 113 bảng khớp số dòng, bản khôi phục chạy, số chủ đề qua API khớp, tổng 41 giây. Diễn tập đạt ở cả 7 nhánh G5 có migration |
 | 19 | Hiệu năng, dung lượng | đạt | `HieuNangG5Test`: 6 đường G5 p95 dưới 200 ms (54 module, 200 bài nghe, 100 bài đọc, 30 đề, 2.000 thẻ); máy chủ 502 MB = 49% |
 | 20 | Trợ năng, giao diện | đạt | axe WCAG 2.2 AA mọi test Playwright; Impeccable 0 lỗi trên 207 trang |
 | 21 | 5 database, Windows | đạt | `nightly` 5/5 (commit `d9bbb2b`), `windows` đạt |
@@ -48,8 +48,8 @@ Kết quả đo có ngày trước 08/12 không được tính (chưa có code G
 
 | Số đo | Cổng beta 04/12 | Cổng G5 |
 | --- | --- | --- |
-| Tải bậc 2, API đọc p95 | 604 ms | chưa đo (đăng nhập đã bật) |
-| Lighthouse, Performance thấp nhất | 95 (10 trang) | chưa đo (đăng nhập đã bật) |
+| Tải bậc 2, API đọc p95 | 604 ms | 440 ms |
+| Lighthouse, Performance thấp nhất | 95 (10 trang) | 88 (`/app/hom-nay`), các trang khác từ 90 |
 | Khôi phục | 49 giây | 41 giây |
 | ZAP | đạt | đạt |
 | Kiểm từ ngoài | 12/13 | 12/13 (còn HTTPS) |
@@ -93,6 +93,6 @@ Chi phí một người một tháng (USD; giây Azure trong ngoặc), `app:chi-
 
 ## Chưa làm, cần bạn
 
-1. **Đăng nhập trên web thật:** đang bật (khách không vào được `/app`). Nếu bạn đã mở beta thì giữ nguyên: mình sẽ sửa ba phép đo để dùng một tài khoản đo riêng thay cho khách xem thử. Nếu chưa muốn mở thì tắt lại ở `/admin` → Hệ thống → Đăng nhập của website, rồi mình chạy lại Lighthouse, đo tải, khôi phục.
-2. Bật "Force HTTPS" ở alwaysdata (việc 22).
-3. Việc 34 (đọc điều khoản bản mới) và 35 (đọc mục "Số cho G4") trong `docs/viec-cua-nguoi-dung.md`.
+1. Bật "Force HTTPS" ở alwaysdata (việc 22).
+2. Việc 34 (đọc điều khoản bản mới) và 35 (đọc mục "Số cho G4") trong `docs/viec-cua-nguoi-dung.md`.
+3. `/app/hom-nay` xô lệch bố cục khi tải: chưa tìm ra chỗ gây (không chạy được Lighthouse ở máy của Claude); đề xuất xem cùng việc làm lại giao diện.

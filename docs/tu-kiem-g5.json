@@ -1,17 +1,17 @@
 {
  "ten": "Tự kiểm thử G5 (23 mục, cổng G5)",
- "luc": "2026-12-09T01:05:59+00:00",
+ "luc": "2026-12-09T02:34:13+00:00",
  "tong": {
-  "dat": 19,
+  "dat": 20,
   "dat_mot_phan": 1,
-  "chua_dat": 1,
-  "chua_chay": 2
+  "chua_dat": 2,
+  "chua_chay": 0
  },
  "nguon_ket_qua_test": "ket-qua/php/ket-qua.tsv, ket-qua/web/ket-qua.tsv",
  "migration_moi": {
   "trang_thai": "dat",
   "bang_chung": [
-   "6/6 bước database của G0 đạt: Migrate lên, Khớp với schema.sql (0 khác biệt), Quy ước LoWo (không khoá ngoại, thời gian số nguyên), Migrate xuống hết, Sau khi xuống chỉ còn bảng migrations, Migrate lên lại (latest-ci-php.txt (commit d9bbb2b, run 48138228375))"
+   "6/6 bước database của G0 đạt: Migrate lên, Khớp với schema.sql (0 khác biệt), Quy ước LoWo (không khoá ngoại, thời gian số nguyên), Migrate xuống hết, Sau khi xuống chỉ còn bảng migrations, Migrate lên lại (latest-ci-php.txt (commit 559f545, run 48212039153))"
   ]
  },
  "muc": [
@@ -242,9 +242,9 @@
    "so": 15,
    "ten": "tải: bậc 1 và bậc 2 đạt",
    "dat_khi": "p95 trang dưới 1.000 ms, API dưới 800 ms, lỗi dưới 1%, không 429",
-   "trang_thai": "chua_chay",
+   "trang_thai": "dat",
    "bang_chung": [
-    "tai: chưa chạy từ 08/12 (lần cuối 04/12/2026)"
+    "đo tải (09/12/2026): bậc 1 và 2 đạt; bậc 1: trang p95 207 ms, API đọc p95 277 ms; bậc 2: trang p95 263 ms, API đọc p95 440 ms"
    ],
    "ghi_chu": ""
   },
@@ -252,9 +252,9 @@
    "so": 16,
    "ten": "Lighthouse điện thoại, 20 trang",
    "dat_khi": "Performance từ 90, Accessibility từ 95 ở mọi trang có nội dung",
-   "trang_thai": "chua_chay",
+   "trang_thai": "chua_dat",
    "bang_chung": [
-    "Lighthouse: chưa có số đo (08/12/2026)"
+    "Lighthouse (09/12/2026): 18/19 trang đạt, Performance thấp nhất 95; 1 trang chưa có nội dung trên web thật; chưa đạt: /app/hom-nay (P 88 < 90; do app)"
    ],
    "ghi_chu": ""
   },
@@ -268,8 +268,8 @@
     "tests/e2e/bao-mat.spec.ts: đạt 4 test",
     "bảo mật: đạt (gitleaks 0, baseline đạt, chủ động đạt) (08/12/2026, latest-cong-beta-cong-beta-zap.txt (commit d9bbb2b, run 48141290280))",
     "kiểm từ ngoài (08/12/2026): 12/13 đạt; còn: HTTP chuyển sang HTTPS (việc 22 của bạn)",
-    "composer audit (lỗ hổng đã biết của gói PHP): đạt (latest-ci-php.txt (commit d9bbb2b, run 48138228375))",
-    "npm audit (lỗ hổng mức cao của gói chạy trên trình duyệt): đạt (latest-ci-web.txt (commit d9bbb2b, run 48138228375))"
+    "composer audit (lỗ hổng đã biết của gói PHP): đạt (latest-ci-php.txt (commit 559f545, run 48212039153))",
+    "npm audit (lỗ hổng mức cao của gói chạy trên trình duyệt): đạt (latest-ci-web.txt (commit 559f545, run 48212039153))"
    ],
    "ghi_chu": "Còn HTTP chưa chuyển sang HTTPS: việc 22 của người dùng."
   },
@@ -277,9 +277,9 @@
    "so": 18,
    "ten": "khôi phục bản sao lưu; migration G5 không đổi dữ liệu người học",
    "dat_khi": "khôi phục đạt từ 08/12; diễn tập đạt ở mọi nhánh G5 có migration",
-   "trang_thai": "chua_dat",
+   "trang_thai": "dat",
    "bang_chung": [
-    "khôi phục (09/12/2026): chưa đạt, file 4.6 MB, tổng 41 giây từ lúc sao lưu tới lúc web chạy lại",
+    "khôi phục (09/12/2026): đạt, file 4.6 MB, tổng 41 giây từ lúc sao lưu tới lúc web chạy lại",
     "diễn tập work/g5-tuan3: đạt",
     "diễn tập work/g5-tuan4: đạt",
     "diễn tập work/g5-tuan5: đạt",
@@ -297,8 +297,8 @@
    "trang_thai": "dat",
    "bang_chung": [
     "tests/Feature/HieuNangG5Test.php: đạt 1 test",
-    "bước hiệu năng của CI: đạt (latest-ci-php.txt (commit d9bbb2b, run 48138228375))",
-    "máy chủ: 504 MB = 49% của 1 GB (291-ci-deploy.txt, run 48138228375)"
+    "bước hiệu năng của CI: đạt (latest-ci-php.txt (commit 559f545, run 48212039153))",
+    "máy chủ: 505 MB = 49% của 1 GB (296-ci-deploy.txt, run 48208044156)"
    ],
    "ghi_chu": ""
   },
@@ -317,14 +317,14 @@
    "so": 21,
    "ten": "5 loại database và Windows",
    "dat_khi": "nightly 5/5 và windows đạt",
-   "trang_thai": "dat",
+   "trang_thai": "chua_dat",
    "bang_chung": [
     "nightly-php-mariadb-0: đạt (latest-nightly-php-mariadb-0.txt (commit d9bbb2b, run 48138224929))",
     "nightly-php-mariadb-1: đạt (latest-nightly-php-mariadb-1.txt (commit d9bbb2b, run 48138224929))",
     "nightly-php-mariadb-2: đạt (latest-nightly-php-mariadb-2.txt (commit d9bbb2b, run 48138224929))",
     "nightly-php-mysql-3: đạt (latest-nightly-php-mysql-3.txt (commit d9bbb2b, run 48138224929))",
     "nightly-php-mysql-4: đạt (latest-nightly-php-mysql-4.txt (commit d9bbb2b, run 48138224929))",
-    "windows: đạt (latest-windows-setup.txt (commit d9bbb2b, run 48138228125))"
+    "windows: hỏng (latest-windows-setup.txt (commit 49d8139, run 48208450328))"
    ],
    "ghi_chu": ""
   },
