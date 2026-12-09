@@ -74,4 +74,11 @@ return [
     'lien_he_het_luot' => 'Hôm nay bạn đã gửi 5 yêu cầu. Mai gửi tiếp nhé.',
     'lien_he_da_dong' => 'Yêu cầu này đã đóng. Hãy gửi yêu cầu mới.',
     'ngay_sinh_da_khai' => 'Ngày sinh đã khai rồi. Cần sửa thì liên hệ hỗ trợ.',
+    // G4 tuần 3: đơn mua gói
+    'khach_khong_mua' => 'Tạo tài khoản để mua gói.',
+    'nhan_vien_khong_mua' => 'Tài khoản nhân viên không mua gói.',
+    'chua_ban' => 'Gói Premium chưa mở bán.',
+    'goi_khong_ban' => 'Gói này hiện không bán.',
+    'da_tron_doi' => 'Bạn đã có gói trọn đời.',
+    'qua_nhieu_don' => 'Bạn tạo quá nhiều đơn hôm nay. Thử lại vào ngày mai.',
 ];

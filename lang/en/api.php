@@ -74,4 +74,11 @@ return [
     'lien_he_het_luot' => 'You have sent 5 requests today. You can send more tomorrow.',
     'lien_he_da_dong' => 'This request is closed. Please send a new one.',
     'ngay_sinh_da_khai' => 'Your date of birth is already set. Contact support if it needs to change.',
+    // G4 tuần 3: đơn mua gói
+    'khach_khong_mua' => 'Create an account to buy a plan.',
+    'nhan_vien_khong_mua' => 'Staff accounts cannot buy plans.',
+    'chua_ban' => 'Premium is not on sale yet.',
+    'goi_khong_ban' => 'This plan is not available.',
+    'da_tron_doi' => 'You already have the lifetime plan.',
+    'qua_nhieu_don' => 'Too many orders today. Try again tomorrow.',
 ];

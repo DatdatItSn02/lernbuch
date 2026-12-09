@@ -5,7 +5,9 @@ namespace App\Support\Goi;
 use App\Models\User;
 use App\Support\Hoc\CaiDatHoc;
 use App\Support\QuyenLoi;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use stdClass;
 
 /**
  * Gói của một người (G4 tuần 1) cho máy chủ và GET toi: gói riêng, bậc, hạn, và đủ quyền lợi đã gộp từ các gói đang tính
@@ -47,8 +49,7 @@ final class Goi
     {
         $free = DB::table('plans')->where('code', 'free')->whereNull('deleted_at')->first(['id', 'name']);
         $prem = DB::table('plans')->where('tier', '>=', 2)->where('is_public', 1)->whereNull('deleted_at')->orderBy('sort')->orderBy('id')->first(['id', 'name']);
-        $ban = DB::table('plans')->where('tier', '>=', 2)->where('is_public', 1)->where('is_active', 1)->where('price', '>', 0)->whereNull('deleted_at')
-            ->orderBy('sort')->orderBy('id')->get(['code', 'name', 'price', 'compare_at_price', 'period_unit', 'period_count', 'trial_days']);
+        $ban = self::dangBan();
 
         return [
             'plan' => self::cua($user),
@@ -62,6 +63,17 @@ final class Goi
                 'period_unit' => (string) $g->period_unit, 'period_count' => (int) $g->period_count, 'trial_days' => (int) $g->trial_days,
             ])->values()->all(),
         ];
+    }
+
+    /**
+     * Các gói đang bán: bậc 2, công khai, đang bán, giá lớn hơn 0 (màn Gói, đơn hàng của G4 tuần 3).
+     *
+     * @return Collection<int, stdClass>
+     */
+    public static function dangBan(): Collection
+    {
+        return DB::table('plans')->where('tier', '>=', 2)->where('is_public', 1)->where('is_active', 1)->where('price', '>', 0)->whereNull('deleted_at')
+            ->orderBy('sort')->orderBy('id')->get(['code', 'name', 'price', 'compare_at_price', 'period_unit', 'period_count', 'trial_days']);
     }
 
     /** Bậc đang tính cho một người (đã gồm gói mở tạm), không gộp quyền lợi: dùng để bỏ qua sớm khi đã mở hết. */

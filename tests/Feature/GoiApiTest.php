@@ -14,7 +14,7 @@ it('GET goi: đủ khoá, so sánh đúng số trong database, sửa số thì �
     $this->actingAs($u);
     $d = $this->getJson('/api/v1/goi')->assertOk()->json('data');
 
-    expect(array_keys($d))->toBe(['plan', 'compare', 'offers'])
+    expect(array_keys($d))->toBe(['plan', 'compare', 'offers', 'can_buy', 'pending_order'])
         ->and($d['plan'])->toBe(Goi::cua($u))
         ->and($d['compare']['free']['entitlements']['ai_daily'])->toBe(3)
         ->and($d['compare']['premium']['entitlements']['ai_daily'])->toBe(50)

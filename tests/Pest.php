@@ -509,3 +509,54 @@ function nguoiFree(array $doi = []): User
 
     return User::factory()->create($doi);
 }
+
+/**
+ * G4 tuần 3: bật bán (billing.*) với tài khoản nhận tiền mẫu, giá premium_1m 99.000 đang bán, khoá webhook giả Live và Test.
+ *
+ * @param  array<string, mixed>  $doi  ô billing.* đè lên (vd ['tester_emails' => ['a@b.c']])
+ */
+function batBan(string $trangThai = 'on', array $doi = []): void
+{
+    config(['thanh-toan.sepay.secret' => 'khoa-live', 'thanh-toan.sepay.secret_test' => 'khoa-test']);
+    DB::table('plans')->where('code', 'premium_1m')->update(['price' => 99000, 'is_active' => 1, 'is_public' => 1]);
+    $o = ['sales' => $trangThai, 'tester_emails' => [], 'bank_bin' => '970422', 'account_number' => '0123456789', 'account_name' => 'LERNBUCH THU', ...$doi];
+    DB::table('settings')->upsert(
+        array_map(fn ($k) => ['name' => 'billing.'.$k, 'value' => json_encode($o[$k]), 'is_secret' => 0, 'updated_at' => time()], array_keys($o)),
+        ['name'],
+        ['value'],
+    );
+}
+
+/**
+ * G4 tuần 3: gửi một webhook SePay đã ký như SePay (thân thô, đầu X-SePay-Signature, X-SePay-Timestamp).
+ *
+ * @param  array<string, mixed>|string  $than  mảng thì mã hoá JSON; chuỗi thì gửi nguyên văn
+ */
+function goiSePay(array|string $than, ?string $khoa = 'khoa-live', ?int $luc = null, array $dauThem = []): TestResponse
+{
+    $tho = is_string($than) ? $than : (string) json_encode($than);
+    $luc ??= time();
+    $dau = ['CONTENT_TYPE' => 'application/json', 'HTTP_ACCEPT' => 'application/json'];
+
+    if ($khoa !== null) {
+        $dau['HTTP_X_SEPAY_TIMESTAMP'] = (string) $luc;
+        $dau['HTTP_X_SEPAY_SIGNATURE'] = 'sha256='.hash_hmac('sha256', $luc.'.'.$tho, $khoa);
+    }
+
+    return test()->call('POST', '/api/webhook/sepay', [], [], [], [...$dau, ...$dauThem], $tho);
+}
+
+/**
+ * G4 tuần 3: thân webhook SePay mẫu (tiền vào tài khoản mẫu của batBan).
+ *
+ * @param  array<string, mixed>  $doi
+ * @return array<string, mixed>
+ */
+function thanSePay(int $id, int $tien, string $noiDung, array $doi = []): array
+{
+    return [
+        'id' => $id, 'gateway' => 'MBBank', 'transactionDate' => '2026-12-09 10:00:00', 'accountNumber' => '0123456789', 'subAccount' => '',
+        'code' => null, 'content' => $noiDung, 'transferType' => 'in', 'description' => 'NGUYEN VAN A '.$noiDung, 'transferAmount' => $tien,
+        'accumulated' => 0, 'referenceCode' => 'FT'.$id, ...$doi,
+    ];
+}

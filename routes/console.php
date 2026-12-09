@@ -29,3 +29,6 @@ Schedule::command('app:sao-luu --ten=hang-ngay --giu=7')->dailyAt('19:47')->with
 
 // AI chép lời thoại video không có phụ đề (G5 tuần 4): mỗi lượt có thể mất vài phút nên đặt cuối lịch.
 Schedule::command('app:chep-loi-thoai')->everyMinute()->withoutOverlapping(10)->name('chep-loi-thoai');
+
+// Đơn mua gói còn chờ mà quá 24 giờ thì thành hết hạn (G4 tuần 3).
+Schedule::command('app:don-het-han')->hourlyAt(23)->name('don-het-han');

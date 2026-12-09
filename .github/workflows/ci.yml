@@ -94,6 +94,8 @@ jobs:
       # Chấm phát âm bằng bộ chấm giả (tests/e2e/phat-am.spec.ts), không gọi Azure
       PRON_DRIVER: fake
       SUB_DRIVER: fake
+      # Webhook SePay trong test trình duyệt (g4-tuan3.spec.ts) tự ký bằng khoá giả này; không phải bí mật
+      SEPAY_WEBHOOK_SECRET: khoa-gia-cua-ci
       # AI chép lời thoại ngay trong yêu cầu (AI giả, tests/e2e/g5-tuan4.spec.ts), không chờ lệnh nền
       CHEP_NGAY: 'true'
       # Commit có "[anh]": Playwright chụp đủ mọi màn (sáng, tối, hai cỡ) và lưu DOM cho bộ dò Impeccable (tests/e2e/phien.ts)
@@ -181,6 +183,8 @@ jobs:
           SUPADATA_API_KEY: ${{ secrets.SUPADATA_API_KEY }}
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          SEPAY_WEBHOOK_SECRET: ${{ secrets.SEPAY_WEBHOOK_SECRET }}
+          SEPAY_WEBHOOK_SECRET_TEST: ${{ secrets.SEPAY_WEBHOOK_SECRET_TEST }}
       - name: Nạp khoá SSH
         run: |
           mkdir -p ~/.ssh && chmod 700 ~/.ssh

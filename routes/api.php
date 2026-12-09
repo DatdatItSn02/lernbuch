@@ -12,6 +12,7 @@ use App\Http\Controllers\Api\V1\BaoLoiController;
 use App\Http\Controllers\Api\V1\BoTheController;
 use App\Http\Controllers\Api\V1\CaiDatController;
 use App\Http\Controllers\Api\V1\DeLuyenController;
+use App\Http\Controllers\Api\V1\DonController;
 use App\Http\Controllers\Api\V1\DongTuController;
 use App\Http\Controllers\Api\V1\GoiController;
 use App\Http\Controllers\Api\V1\HocController;
@@ -28,6 +29,7 @@ use App\Http\Controllers\Api\V1\ThanhTichController;
 use App\Http\Controllers\Api\V1\ToiController;
 use App\Http\Controllers\Api\V1\TraTuController;
 use App\Http\Controllers\Api\V1\TroGiupController;
+use App\Support\ThanhToan\DonHang;
 use Illuminate\Support\Facades\Route;
 
 // API cho app học. Cần đăng nhập (cookie phiên của app cùng tên miền, hoặc token của app di động sau này)
@@ -103,6 +105,10 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     Route::post('noi/{id}/nop/du-phong', [BaiNoiController::class, 'nopDuPhong'])->whereNumber('id')->middleware(['throttle:10,1,noi', 'goi:speak']);
     // G5 tuần 9: lộ trình học
     Route::get('goi', [GoiController::class, 'show']);
+    // G4 tuần 3: đơn mua gói bằng chuyển khoản
+    Route::post('don', [DonController::class, 'store'])->middleware('throttle:10,1,don');
+    Route::get('don/{id}', [DonController::class, 'show'])->where('id', DonHang::MAU_ID);
+    Route::get('don/{id}/qr', [DonController::class, 'qr'])->where('id', DonHang::MAU_ID);
     Route::get('lo-trinh', [LoTrinhController::class, 'index']);
     Route::put('lo-trinh/nhanh', [LoTrinhController::class, 'doiNhanh'])->middleware('throttle:30,1,lo-trinh');
     Route::get('lo-trinh/{id}', [LoTrinhController::class, 'show'])->whereNumber('id')->middleware('goi:module');
