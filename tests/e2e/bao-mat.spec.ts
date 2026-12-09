@@ -15,6 +15,7 @@ const TRANG = [
     '/app/thanh-tich',
     '/app/hoi-ai',
     '/app/cai-dat',
+    '/app/goi',
     '/app/so-tay',
     '/app/nghe',
     '/app/doc',

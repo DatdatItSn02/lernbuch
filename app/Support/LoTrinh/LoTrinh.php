@@ -91,8 +91,11 @@ final class LoTrinh
      */
     public static function banDo(User $user): ?array
     {
+        // G4 tuần 2: còn nội dung khoá theo gói thì đánh dấu module, mục khoá (null khi đã mở hết: không đọc access_tier)
+        $goi = Goi::khiKhoa($user);
+        $cot = ['id', 'code', 'level', 'title_en', 'title_vi', 'summary_en', 'summary_vi', 'tracks'];
         $mods = self::cacModule()->orderBy('level')->orderBy('sort')->orderBy('id')
-            ->get(['id', 'code', 'level', 'access_tier', 'title_en', 'title_vi', 'summary_en', 'summary_vi', 'tracks']);
+            ->get($goi !== null ? [...$cot, 'access_tier'] : $cot);
 
         if ($mods->isEmpty()) {
             return null;
@@ -104,8 +107,6 @@ final class LoTrinh
         $khach = KhachXemThu::la($user);
         $noiDung = [];
         $tienDo = [];
-        // G4 tuần 2: còn nội dung khoá theo gói thì đánh dấu module, mục khoá (null khi đã mở hết)
-        $goi = Goi::khiKhoa($user);
         $khoa = [];
 
         foreach (array_keys(self::LOAI) as $k) {
