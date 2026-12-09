@@ -205,20 +205,20 @@ Trạng thái: `dat`, `dat_mot_phan`, `chua_dat`, `chua_chay`. Mục 11, 12 (ph�
 - [x] 1.4 ngày tắt, điều kiện tắt, `open_access_until`. 1.5 `BaoMoBan`, thư, hai hành động, dải ở Hôm nay.
 - [x] 1.6 đối soát. 1.7 sao lưu ngoài.
 - [x] 1.8 các test rà soát, `kiem_ngoai.py`, `lighthouse.mjs`, spec; tài khoản 37 (`SO_TAI_KHOAN_HOC = 37`, `NguoiHocThuSeederTest` 74 thành 76, chú thích `phien.ts`).
-- [ ] Đủ ba lệnh kiểm, CI; lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính; `nightly`; `windows` (có sửa file mẫu `.env`).
+- [x] Đủ ba lệnh kiểm, CI; lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính; `nightly`; `windows` (có sửa file mẫu `.env`).
 - [x] 1.9 `tu_kiem_g4.py`, `tu-kiem-g4.json`, `bao-cao-g4.md` (bản đầu, các mục đo còn `chua_chay`).
-- [ ] Báo người dùng (mục 4), hỏi đưa `work/cong-mo-ban` lên `main` (**gồm cả tuần 4 chưa lên**; một migration của tuần 4, `dien-tap` đã đạt ở tuần 4).
+- [x] Báo người dùng (mục 4), hỏi đưa `work/cong-mo-ban` lên `main` (**gồm cả tuần 4 chưa lên**; một migration của tuần 4, `dien-tap` đã đạt ở tuần 4).
 
 ### Đợt 2: đo trên web thật (sau khi đợt 1 lên web)
 
-- [ ] `kiem-ngoai`, `lighthouse`, `zap` của `cong-beta.yml`.
+- [x] `kiem-ngoai`, `lighthouse`, `zap` của `cong-beta.yml`.
 - [ ] `sao-luu-ngoai` (khi người dùng đã đặt `BACKUP_PASSPHRASE`; chưa thì ghi `chua_chay`), rồi `khoi-phuc`.
 - [ ] Sửa cái chưa đạt; chạy lại phép đo đó. Cập nhật `tu-kiem-g4.json`, `bao-cao-g4.md`.
 
 ### Đợt 3: ghi kết quả việc của người dùng
 
 - [ ] Khi người dùng báo xong việc 43, 48: ghi ngày và kết quả vào mục 17, 18. Đối soát báo `thieu_webhook` cho đơn đã có webhook thì đó là lỗi ghép trường ở `DoiSoat::daCo`: xin người dùng chép dòng "Dữ liệu gốc" của hai giao dịch (trang Giao dịch), sửa, thêm test.
-- [ ] Cập nhật `lo-trinh-g4.md`, `CLAUDE.md`, `huong-dan-lam-viec.md` (bảng "Có thêm từ cổng mở bán").
+- [x] Cập nhật `lo-trinh-g4.md`, `CLAUDE.md`, `huong-dan-lam-viec.md` (bảng "Có thêm từ cổng mở bán").
 
 ## 3. Tự kiểm của việc này và file test
 
@@ -259,3 +259,4 @@ Trạng thái: `dat`, `dat_mot_phan`, `chua_dat`, `chua_chay`. Mục 11, 12 (ph�
 - Opus: ZAP không thêm địa chỉ riêng: `zap-baseline.py` chỉ nhận một `-t`; trang chủ đã có link tới `/vi/preise` nên spider đi tới đó.
 - Opus: `HieuNangG4Test` dùng 20 người cho 10.000 đơn (số người không đổi truy vấn nào đang đo) và tắt giới hạn số lần gọi trong test.
 - Opus: kết quả sao lưu ngoài ghi thêm `luc` (giờ ISO) để công cụ tự kiểm biết ngày đo.
+- Opus, đợt 2 (09/12): người dùng đã đồng ý đưa lên `main` cùng lúc giao việc; lên `main` bản `fc5e04e`, migration tuần 4 chạy sau khi tự sao lưu, `/up` 200. Lighthouse 20/21 (`/vi/preise` P 100, `/app/goi` P 97; `/app/hom-nay` P 88 vì CLS 0,21, có từ cổng G5, không sửa trong việc này); ZAP đạt; `sao-luu-ngoai` chạy thử ra "chưa bật" (thoát 0) vì chưa có secret.

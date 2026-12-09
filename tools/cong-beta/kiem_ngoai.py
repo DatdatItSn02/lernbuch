@@ -10,6 +10,7 @@ Dùng:
 import argparse
 import http.client
 import json
+import re
 import socket
 import ssl
 import sys
@@ -170,7 +171,8 @@ def kiem(goc, lay=lay_that, ngay_tls=ngay_tls_that, dang_nhap=False, nhanh=False
     wh = gui(goc + '/api/webhook/sepay')
     them('Webhook SePay không chữ ký trả 401 hoặc 503', wh.status in (401, 503), str(wh.status))
     don = lay(goc + '/api/v1/don/' + DON_GIA)
-    them('/api/v1/don/<mã> không đăng nhập không trả đơn (401, 403 hoặc 404)', don.status in (401, 403, 404) and '"code"' not in don.body,
+    # Thân lỗi cũng có khoá "code" (mã lỗi): chỉ coi là lộ khi có mã đơn LB + 10 số
+    them('/api/v1/don/<mã> không đăng nhập không trả đơn (401, 403 hoặc 404)', don.status in (401, 403, 404) and not re.search(r'LB\d{10}', don.body),
          str(don.status))
 
     if dang_nhap:

@@ -29,7 +29,7 @@ def may_chu(doi=None, webhook=401):
         GOC + '/app/hom-nay': k.PhanHoi(302, [('Location', GOC + '/dang-nhap')]),
         GOC + '/vi/preise': k.PhanHoi(200, [], '<h1>Bảng giá</h1>'),
         GOC + '/en/preise': k.PhanHoi(200, [], '<h1>Pricing</h1>'),
-        GOC + '/api/v1/don/' + k.DON_GIA: k.PhanHoi(401, [], '{"message":"Unauthenticated."}'),
+        GOC + '/api/v1/don/' + k.DON_GIA: k.PhanHoi(404, [], '{"code":"khong_tim_thay","message":"Không tìm thấy."}'),
     }
     tot.update(doi or {})
     goi = []

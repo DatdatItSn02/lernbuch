@@ -1,17 +1,17 @@
 {
  "ten": "Tự kiểm thử G4 (18 mục, cổng mở bán)",
- "luc": "2026-12-09T14:53:56+00:00",
+ "luc": "2026-12-09T15:40:51+00:00",
  "tong": {
   "dat": 13,
-  "dat_mot_phan": 3,
-  "chua_dat": 0,
+  "dat_mot_phan": 1,
+  "chua_dat": 2,
   "chua_chay": 2
  },
  "nguon_ket_qua_test": "ket-qua/php/ket-qua.tsv, ket-qua/web/ket-qua.tsv",
  "migration_moi": {
   "trang_thai": "dat",
   "bang_chung": [
-   "6/6 bước database của G0 đạt: Migrate lên, Khớp với schema.sql (0 khác biệt), Quy ước LoWo (không khoá ngoại, thời gian số nguyên), Migrate xuống hết, Sau khi xuống chỉ còn bảng migrations, Migrate lên lại (latest-ci-php.txt (commit cac3295, run 48323439980))"
+   "6/6 bước database của G0 đạt: Migrate lên, Khớp với schema.sql (0 khác biệt), Quy ước LoWo (không khoá ngoại, thời gian số nguyên), Migrate xuống hết, Sau khi xuống chỉ còn bảng migrations, Migrate lên lại (latest-ci-php.txt (commit fc5e04e, run 48329562915))"
   ]
  },
  "muc": [
@@ -168,11 +168,11 @@
    "so": 12,
    "ten": "bảo mật đường thanh toán",
    "dat_khi": "test rà soát đạt; kiểm từ ngoài và ZAP đạt từ 09/12",
-   "trang_thai": "dat_mot_phan",
+   "trang_thai": "chua_dat",
    "bang_chung": [
     "tests/Feature/ThanhToanRaSoatTest.php: đạt 7 test",
-    "kiểm từ ngoài: chưa chạy từ 09/12",
-    "ZAP: chưa chạy từ 09/12"
+    "kiểm từ ngoài (09/12/2026): 15/17 đạt; chưa đạt: HTTP chuyển sang HTTPS, /api/v1/don/<mã> không đăng nhập không trả đơn (401, 403 hoặc 404)",
+    "bảo mật: đạt (gitleaks 0, baseline đạt, chủ động đạt) (09/12/2026, latest-cong-beta-cong-beta-zap.txt (commit fc5e04e, run 48333075444))"
    ],
    "ghi_chu": ""
   },
@@ -192,10 +192,10 @@
    "so": 14,
    "ten": "hiệu năng",
    "dat_khi": "p95 dưới 200 ms với 10.000 đơn, số truy vấn không tăng; Lighthouse đạt cả /vi/preise, /app/goi",
-   "trang_thai": "dat_mot_phan",
+   "trang_thai": "chua_dat",
    "bang_chung": [
     "tests/Feature/HieuNangG4Test.php: đạt 1 test",
-    "Lighthouse (09/12/2026): 18/19 trang đạt, Performance thấp nhất 95; 1 trang chưa có nội dung trên web thật; chưa đạt: /app/hom-nay (P 88 < 90; do app); chưa đo /vi/preise, /app/goi"
+    "Lighthouse (09/12/2026): 20/21 trang đạt, Performance thấp nhất 94; 1 trang chưa có nội dung trên web thật; chưa đạt: /app/hom-nay (P 88 < 90; do app)"
    ],
    "ghi_chu": ""
   },
@@ -221,7 +221,7 @@
     "nightly-php-mariadb-2: đạt (latest-nightly-php-mariadb-2.txt (commit cac3295, run 48325392774))",
     "nightly-php-mysql-3: đạt (latest-nightly-php-mysql-3.txt (commit cac3295, run 48325392774))",
     "nightly-php-mysql-4: đạt (latest-nightly-php-mysql-4.txt (commit cac3295, run 48325392774))",
-    "windows: đạt (latest-windows-setup.txt (commit cac3295, run 48326539635))"
+    "windows: đạt (latest-windows-setup.txt (commit fc5e04e, run 48329571221))"
    ],
    "ghi_chu": ""
   },

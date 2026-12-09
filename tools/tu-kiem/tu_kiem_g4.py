@@ -100,6 +100,8 @@ def muc_bao_mat(kq, ci, so=12):
         ten = {m.get('ten') for m in kn.data.get('muc', [])} if isinstance(kn.data, dict) else set()
         if not any('preise' in x for x in ten):
             k, cau = 'thieu', cau + '; chưa có các mục của cổng mở bán (bản kiem_ngoai.py cũ)'
+        elif hong == ['HTTP chuyển sang HTTPS']:
+            k, cau = 'thieu', cau + '; còn: HTTP chuyển sang HTTPS (việc 22 của bạn)'
         elif hong:
             cau += '; chưa đạt: ' + ', '.join(hong)
         them.append((k, cau))

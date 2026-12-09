@@ -88,6 +88,15 @@ class TuKiemG4Rieng(unittest.TestCase):
         _, _, muc = t.chay()
         self.assertIn('bản kiem_ngoai.py cũ', ' '.join(muc[12]['bang_chung']))
 
+    def test_chi_con_https_thi_dat_mot_phan(self):
+        t = self.mau()
+        t.files['cong-beta/kiem-ngoai/ket-qua.json'] = json.dumps({'luc': LUC, 'muc': [
+            {'ten': '/vi/preise trả 200', 'dat': True}, {'ten': 'HTTP chuyển sang HTTPS', 'dat': False}]})
+        code, _, muc = t.chay()
+        self.assertEqual(muc[12]['trang_thai'], 'dat_mot_phan')
+        self.assertIn('việc 22', ' '.join(muc[12]['bang_chung']))
+        self.assertEqual(code, 0)
+
     def test_lighthouse_thieu_trang_mo_ban_thi_dat_mot_phan(self):
         t = self.mau()
         t.files['cong-beta/lighthouse/ket-qua.json'] = json.dumps({'luc': LUC, 'trang': [{'trang': '/', 'P': 95, 'dat': True, 'ly': []}]})
