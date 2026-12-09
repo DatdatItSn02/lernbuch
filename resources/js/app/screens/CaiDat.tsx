@@ -340,7 +340,6 @@ function MucAi() {
     );
 }
 
-/** Mục tiêu học, trình độ, hồ sơ, máy đang đăng nhập và nút đăng xuất: chỉ có khi đã tải được tài khoản. */
 /** G4 tuần 2: gói đang dùng và link tới màn Gói của tôi. */
 function GoiPhan() {
     const { toi } = useTaiKhoan();
@@ -359,6 +358,7 @@ function GoiPhan() {
     );
 }
 
+/** Mục tiêu học, trình độ, hồ sơ, máy đang đăng nhập và nút đăng xuất: chỉ có khi đã tải được tài khoản. */
 function TaiKhoanPhan({ onDaXoa }: { onDaXoa: (han: number) => void }) {
     const { toi, capNhatHoSo } = useTaiKhoan();
     const uid = useId();

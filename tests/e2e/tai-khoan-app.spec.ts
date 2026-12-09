@@ -26,6 +26,8 @@ test('Cài đặt có phần tài khoản từ API: email, máy này; chọn m�
     await expect(page.getByText('Đã lưu.').first()).toBeVisible();
     await expect(page.getByRole('radio', { name: muc })).toBeChecked();
 
+    // Về đầu trang: sau khi bấm mục tiêu, nút nằm sát mép trên có thể bị thanh trên (dính) che một phần, axe tính là target-size
+    await page.evaluate(() => window.scrollTo(0, 0));
     const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
     expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`)).toEqual([]);
 });
