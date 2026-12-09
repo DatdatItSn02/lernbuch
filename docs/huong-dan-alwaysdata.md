@@ -102,6 +102,18 @@ Khôi phục (ghi đè toàn bộ dữ liệu hiện tại bằng dữ liệu l�
 3. Tự gõ lệnh, thay `<file>`, `<user>`, `<database>`; mật khẩu database do bạn nhập khi được hỏi:
    `gunzip -c ~/lernbuch/shared/storage/app/sao-luu/<file> | mysql -h mysql-lernbuch.alwaysdata.net -u <user> -p <database>`
 
+## Lấy bản sao lưu ngoài
+
+Bật một lần: GitHub → Settings → Secrets and variables → Actions → New repository secret, tên `BACKUP_PASSPHRASE`, giá trị là mật khẩu bạn tự đặt (dài, chỉ bạn giữ; mất mật khẩu thì không mở được bản sao lưu). Từ đó workflow `sao-luu-ngoai` chạy mỗi ngày 20:30 UTC: lấy bản mới nhất trong `~/lernbuch/shared/storage/app/sao-luu`, mã hoá, giải mã thử, rồi để bản `.gpg` ở trang lần chạy (Artifacts), giữ 30 ngày. Chưa có secret thì workflow chỉ ghi "chưa bật".
+
+Repo công khai nên ai đăng nhập GitHub cũng tải được artifact; chỉ bản đã mã hoá được đưa lên.
+
+Lấy lại khi máy chủ mất dữ liệu:
+
+1. GitHub → Actions → `sao-luu-ngoai` → lần chạy gần nhất có dấu xanh → Artifacts → tải `sao-luu-YYYYMMDD` (file zip), giải nén ra `sao-luu-YYYYMMDD.sql.gz.gpg`.
+2. Giải mã (Windows: cài Gpg4win; gõ mật khẩu khi được hỏi): `gpg -o sao-luu.sql.gz -d sao-luu-YYYYMMDD.sql.gz.gpg`
+3. Nạp như bản thường ở mục trên (bước 3), thay đường dẫn bằng file vừa giải mã.
+
 ## Diễn tập trước khi deploy
 
 Gói Free không có site thử, nên bản mới được **diễn tập**: chạy trên chính alwaysdata với một bản sao database của web thật, không có địa chỉ web, không đụng bản đang chạy.

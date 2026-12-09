@@ -1,0 +1,78 @@
+name: sao-luu-ngoai
+
+# Sao lưu ra ngoài alwaysdata (cổng mở bán 1.7, docs/viec-cong-mo-ban.md): bản sao lưu mới nhất của web thật, mã hoá bằng gpg
+# với mật khẩu BACKUP_PASSPHRASE, lên artifact giữ 30 ngày. Chưa có secret BACKUP_PASSPHRASE thì thoát 0 ("chưa bật"):
+# người dùng đặt secret là đồng ý bật. Repo công khai: chỉ bản .gpg đã mã hoá rời khỏi runner; không set -x.
+# Kết quả: ci-results:latest-sao-luu-ngoai.txt, ci-results:cong-beta/sao-luu-ngoai/ket-qua.json. Cách lấy lại: docs/huong-dan-alwaysdata.md.
+on:
+  schedule:
+    - cron: '30 20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write   # chỉ để ghi kết quả vào nhánh ci-results
+
+concurrency: sao-luu-ngoai
+
+env:
+  SSH_HOST: ssh-lernbuch.alwaysdata.net
+  SSH_USER: lernbuch
+  LOG: /tmp/sao-luu-ngoai.log
+  KQ: /tmp/ket-qua
+  RA: /tmp/sao-luu-ngoai
+
+jobs:
+  sao-luu-ngoai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Đã bật chưa (có secret BACKUP_PASSPHRASE)
+        id: bat
+        env:
+          MK: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          if [ -z "$MK" ]; then
+            echo "Sao lưu ngoài chưa bật: chưa có secret BACKUP_PASSPHRASE"
+            echo "co=khong" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "co=co" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.bat.outputs.co == 'co'
+      - name: Nạp khoá SSH
+        if: steps.bat.outputs.co == 'co'
+        run: bash -c "$NAP_SSH"
+        env:
+          KHOA: ${{ secrets.ALWAYSDATA_SSH_KEY }}
+          NAP_SSH: |
+            mkdir -p ~/.ssh && chmod 700 ~/.ssh
+            printf '%s\n' "$KHOA" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+            ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+            printf 'Host %s\n  ConnectTimeout 20\n  ServerAliveInterval 15\n  ServerAliveCountMax 8\n' "$SSH_HOST" >> ~/.ssh/config && chmod 600 ~/.ssh/config
+      - name: Lấy, mã hoá, giải mã thử
+        if: steps.bat.outputs.co == 'co'
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: bash tools/cong-beta/sao_luu_ngoai.sh 2>&1 | tee -a "$LOG"; exit "${PIPESTATUS[0]}"
+      - name: Đặt tên artifact
+        if: steps.bat.outputs.co == 'co'
+        id: ten
+        run: echo "ten=sao-luu-$(date -u +%Y%m%d)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: steps.bat.outputs.co == 'co'
+        with:
+          name: ${{ steps.ten.outputs.ten }}
+          path: /tmp/sao-luu-ngoai/*.gpg
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Dọn
+        if: always()
+        run: rm -rf /tmp/sao-luu-ngoai /tmp/sln ~/.ssh/id_ed25519
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always() && steps.bat.outputs.co == 'co'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_FILES: /tmp/ket-qua
+          REPORT_FILES_TO: cong-beta/sao-luu-ngoai
+        run: bash .github/scripts/report.sh sao-luu-ngoai "${{ job.status }}" "$LOG"
