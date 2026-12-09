@@ -1501,7 +1501,7 @@ dat	pest	-	tests/Feature/PhapLyTest.php	has_password đúng hai trường hợp;
 dat	pest	-	tests/Feature/PhapLyTest.php	hai trang pháp lý mở được ở hai tiếng, cả khi xem thử; có phiên bản, dòng bản nháp, số ngày chờ xoá
 dat	pest	-	tests/Feature/PhapLyTest.php	trang chủ và trang tài khoản có link tới hai trang
 dat	pest	-	tests/Feature/PhapLyTest.php	cổng G5: hai trang có các ý mới ở hai tiếng; vẫn còn dòng bản nháp
-hong	pest	-	tests/Feature/PhapLyTest.php	cổng G5: người đã đồng ý bản 2026-12-04 được hỏi lại đúng một lần
+dat	pest	-	tests/Feature/PhapLyTest.php	cổng G5: người đã đồng ý bản 2026-12-04 được hỏi lại đúng một lần
 dat	pest	-	tests/Feature/PhatAmApiTest.php	đọc đúng: trả điểm và từng từ, câu mẫu lấy từ thẻ, lưu một dòng chấm và một dòng nhật ký
 dat	pest	-	tests/Feature/PhatAmApiTest.php	sai một từ và bỏ một từ: lỗi từng từ khớp dữ liệu bộ chấm trả
 dat	pest	-	tests/Feature/PhatAmApiTest.php	theo câu ví dụ: câu mẫu là câu ví dụ, ngữ cảnh card_example
@@ -1754,7 +1754,7 @@ dat	pest	-	tests/Feature/ThanhToanQuanTriTest.php	lỗi hiện ở ô, không l�
 dat	pest	-	tests/Feature/ThanhToanQuanTriTest.php	lỗi: admin không phải quản trị cao nhất không lưu được
 dat	pest	-	tests/Feature/ThanhToanRaSoatTest.php	POST don bỏ qua ô lạ (total, status, user_id, discount); người A không lấy được đơn, QR của người B
 dat	pest	-	tests/Feature/ThanhToanRaSoatTest.php	thử mã giảm giá liên tục bị throttle chặn; POST goi/dung-thu cũng vậy
-hong	pest	-	tests/Feature/ThanhToanRaSoatTest.php	webhook: thân 1 MB chữ ký sai trả 401, không ghi gì; GET trả 405; log không có khoá hay chữ ký
+dat	pest	-	tests/Feature/ThanhToanRaSoatTest.php	webhook: thân 1 MB chữ ký sai trả 401, không ghi gì; GET trả 405; log không có khoá hay chữ ký
 dat	pest	-	tests/Feature/ThanhToanRaSoatTest.php	không trang quản trị nào in giá trị ba khoá
 dat	pest	-	tests/Feature/ThanhToanRaSoatTest.php	vai không có quyền: Doanh thu (CSV) 403; hoàn, khớp, ghi tay ẩn; báo trước, tặng quà ẩn với admin và 403 với support
 dat	pest	-	tests/Feature/ThanhToanRaSoatTest.php	tải dữ liệu: có đơn và gói của chính mình, không có giao dịch thô
@@ -1910,6 +1910,6 @@ dat	pest	-	tests/Feature/YouTubeMaTest.php	link trang khác, javascript:, mã 10
 dat	pest	-	tests/Feature/YouTubeMaTest.php	link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả, chuỗi rỗng đều null with data set "('https://www.youtube.com/watch…9WgXcQ')"
 dat	pest	-	tests/Feature/HieuNangAiTest.php	nhật ký AI 100.000 dòng: chặng 1 đến 5 p95 dưới 50 ms, trả từ cache p95 dưới 200 ms
 dat	pest	-	tests/Feature/HieuNangAiTest.php	10.000 lượt AI và 3.000 mục cache: database tăng dưới 30 MB
-hong	pest	-	tests/Feature/HieuNangG4Test.php	cổng mở bán: 10.000 đơn: GET goi, POST don, webhook khớp đơn, doanh thu tháng p95 dưới 200 ms; số truy vấn không tăng theo số đơn
+dat	pest	-	tests/Feature/HieuNangG4Test.php	cổng mở bán: 10.000 đơn: GET goi, POST don, webhook khớp đơn, doanh thu tháng p95 dưới 200 ms; số truy vấn không tăng theo số đơn
 dat	pest	-	tests/Feature/HieuNangG5Test.php	cổng G5: dữ liệu cỡ thật: lộ trình, Hôm nay, Nghe, Đọc, Đề luyện p95 dưới 200 ms
 dat	pest	-	tests/Feature/HieuNangHocTest.php	dữ liệu cỡ thật: tạo phiên p95 dưới 150 ms, các API học và nội dung p95 dưới 200 ms
