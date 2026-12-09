@@ -1,0 +1,5 @@
+workflow: ci  job: web  status: cancelled
+commit: 5f519c858149d6fc7b7545f92fb3f1ecd0a153e6  ref: work/cong-mo-ban  run: 48317776319
+
+
+----- cuối log -----
