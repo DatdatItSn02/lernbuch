@@ -27,7 +27,7 @@ test('Cài đặt có phần tài khoản từ API: email, máy này; chọn m�
     await expect(page.getByRole('radio', { name: muc })).toBeChecked();
 
     const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
-    expect(violations.map((v) => v.id)).toEqual([]);
+    expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`)).toEqual([]);
 });
 
 test('API trả 401 khi không có phiên đăng nhập, không lộ dữ liệu', async ({ playwright, baseURL }) => {

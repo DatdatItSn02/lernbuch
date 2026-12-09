@@ -116,7 +116,8 @@ test('thay câu trả lời, gói Free: dấu khoá ở Đọc → khối "thu�
     await expect(vung.getByText(KHOA)).toHaveCount(1);
     await kiem(page, info, 'doc-co-khoa');
 
-    await vung.getByRole('link').filter({ hasText: KHOA }).click();
+    // Dấu khoá đứng sau tên bài (ngoài link): bấm tên bài của dòng có dấu khoá
+    await vung.getByRole('listitem').filter({ hasText: KHOA }).getByRole('link').first().click();
     await expect(page.getByText('Bài đọc này thuộc gói Premium.')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Thử lại' })).toHaveCount(0);
     await chupDu(page, info, 'g4-tuan2-can-goi');
