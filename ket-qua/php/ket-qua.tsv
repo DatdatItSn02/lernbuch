@@ -679,7 +679,7 @@ dat	pest	-	tests/Feature/CaiDatHocTest.php	xu mỗi lượt: Tốt, Dễ đủ x
 dat	pest	-	tests/Feature/CaiDatHocTest.php	xu theo chế độ khớp bảng dùng chung với app (tests/chung/xu-che-do.json), đủ 7 chế độ học và Điền câu
 dat	pest	-	tests/Feature/CaiDatHocTest.php	G3 tuần 4: khối Lịch ôn chỉ đọc, ghi lịch đang dùng và số thẻ đã có trạng thái FSRS
 dat	pest	-	tests/Feature/CaiDatHocTest.php	G3 tuần 7: khối Nhắc học lưu công tắc và trần thư, ghi nhật ký; trần ngoài khoảng thì báo lỗi; giá trị hỏng thì dùng mặc định
-hong	pest	-	tests/Feature/CapGoiTest.php	cấp 30 ngày ra dòng đúng; lần hai nối tiếp hạn cũ; trọn đời không có hạn; có nhật ký; route khoá mở ra
+dat	pest	-	tests/Feature/CapGoiTest.php	cấp 30 ngày ra dòng đúng; lần hai nối tiếp hạn cũ; trọn đời không có hạn; có nhật ký; route khoá mở ra
 dat	pest	-	tests/Feature/CapGoiTest.php	lỗi khi cấp: thiếu ghi chú, số ngày 0, gói free, chỗ học trung tâm; nhân viên và khách xem thử không cấp được
 dat	pest	-	tests/Feature/CapGoiTest.php	thu hồi: status revoked, canceled_at, lý do vào ghi chú, nhật ký; route lại 403; thiếu lý do báo lỗi
 dat	pest	-	tests/Feature/CapGoiTest.php	quyền: content_editor không vào được trang người học; support thấy nút cấp, chưa có gói thì không có nút thu hồi
@@ -1196,7 +1196,7 @@ dat	pest	-	tests/Feature/MauQuanTriTest.php	chữ màu (bậc 600 trên nền tr
 dat	pest	-	tests/Feature/MauQuanTriTest.php	chữ màu (bậc 600 trên nền trắng, bậc 400 trên nền tối slate-900, slate-800) đạt 4.5:1; bậc sáng dần đều with data set "('info')"
 dat	pest	-	tests/Feature/MauQuanTriTest.php	primary bậc 600 đúng mực tím của app; bảng Filament tự sinh từ mã màu thì nút ở giao diện tối dưới 4.5:1 (lý do phải đổi)
 dat	pest	-	tests/Feature/MoDuChucNangTest.php	xemTruoc đếm đúng người về Free, người có gói, người vượt hạn, nội dung Free; nhân viên và khách không tính
-hong	pest	-	tests/Feature/MoDuChucNangTest.php	không có nút tắt; luu(false) ném lỗi; admin xem được, không đổi được; support 403
+dat	pest	-	tests/Feature/MoDuChucNangTest.php	không có nút tắt; luu(false) ném lỗi; admin xem được, không đổi được; support 403
 dat	pest	-	tests/Feature/MoDuChucNangTest.php	công tắc đang tắt: quản trị cao nhất bật lại được, có nhật ký; admin không thấy nút, gọi thẳng thì ném lỗi
 dat	pest	-	tests/Feature/NgheApiTest.php	tạo, xem, sửa, xoá đường dẫn riêng; xem chỉ mình mình có lời thoại để sửa
 dat	pest	-	tests/Feature/NgheApiTest.php	bài nghe riêng của người khác, bài nháp, đã ẩn, đã xoá: 404 ở xem, sửa, xoá, gửi kết quả; không thấy trong danh sách (mục tự kiểm 3, 5)
