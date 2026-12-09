@@ -282,6 +282,33 @@ Làm theo `docs/huong-dan-sepay.md`, phần A và B: đăng ký SePay, nối tà
 
 4: ngày tắt công tắc "mở đủ chức năng" và ưu đãi cho người beta (vd một mã giảm giá riêng, hoặc cấp tay vài tháng). 6: chính sách hoàn tiền viết vào điều khoản mua bán (vd hoàn đủ trong 7 ngày đầu nếu chưa dùng quá mức nào đó). 7: hình thức kinh doanh và thuế. Làm xong việc 41 đến 43 thì nhắn Claude để soạn cổng mở bán.
 
+## 47. Sau khi cổng mở bán lên web: người bán, sao lưu ngoài, đối soát
+
+1. Đọc bản mới của Điều khoản (phần "Mua gói Premium", "Hoàn tiền") và Quyền riêng tư; chỗ nào muốn đổi (vd số ngày hoàn) thì nhắn Claude.
+2. `/admin` → Hệ thống → Thanh toán: điền nhóm "Người bán" (tên, địa chỉ; mã số thuế và điện thoại nếu có).
+3. Sao lưu ra ngoài alwaysdata: tự nghĩ một mật khẩu dài (từ 6 từ ngẫu nhiên), **ghi lại ở nơi an toàn**, đặt làm GitHub Secret `BACKUP_PASSPHRASE`. Từ đó mỗi ngày có một bản sao lưu đã mã hoá, giữ 30 ngày ở mục Actions của repo. Mất mật khẩu thì không mở được bản sao lưu. (Repo đang công khai nên bản sao lưu bắt buộc mã hoá; muốn nơi lưu khác thì nói.)
+4. Đối soát: trong my.sepay.vn tạo API Token, đặt làm GitHub Secret `SEPAY_API_TOKEN`, nhắn Claude deploy lại; rồi ở trang Thanh toán chọn "Đối soát với SePay: Chỉ báo".
+
+## 48. Một đơn thật và một lần hoàn thật
+
+Sau việc 43 (chạy thử bằng tiền giả). Tạo một mã giảm giá kiểu Số tiền sao cho đơn còn khoảng 10.000 đ; mua bằng tài khoản mua thử và **chuyển khoản thật**; xem gói mở, thư về, trang Doanh thu. Rồi tự chuyển trả 10.000 đ và bấm "Ghi hoàn tiền" (thu hồi gói). Chờ một giờ, mở Giao dịch → Chưa khớp: **không được có dòng "SePay có, webhook chưa về"** cho khoản vừa trả. Có thì mở dòng đó, chép phần "Dữ liệu gốc" gửi Claude. Xong thì nhắn Claude ngày và kết quả.
+
+## 49. Mở bán
+
+Khi việc 44 (giá), 47, 48 đã xong: trang Thanh toán chọn "Mở bán" (và "Cho dùng thử" nếu muốn). Lúc này mọi người học thấy nút Mua, nhưng công tắc mở đủ chức năng vẫn bật nên chưa ai bị khoá gì.
+
+## 50. Báo trước cho người beta
+
+`/admin` → Hệ thống → Mở đủ chức năng: đặt "Ngày dự định tắt" (cách hôm nay ít nhất 7 ngày), bấm **Gửi thư báo trước** (hộp xác nhận ghi số người nhận). Muốn tặng quà thì bấm **Tặng gói cho người beta** và nhập số ngày (đề xuất 30). Đổi ngày tắt thì phải gửi thư lại.
+
+## 51. Hỏi người có chuyên môn trước ngày mở bán
+
+Claude không phải luật sư hay kế toán. Bốn câu nên hỏi: (1) thủ tục thông báo website bán hàng với Bộ Công Thương ở online.gov.vn (xong thì dán đường dẫn xác nhận vào ô "Đã thông báo Bộ Công Thương" ở trang Thanh toán); (2) có phải đăng ký hộ kinh doanh, và tài khoản ngân hàng nhận tiền phải đứng tên gì; (3) thuế và hoá đơn cho doanh thu bán gói (luật thuế cho hộ, cá nhân kinh doanh đổi nhiều lần trong năm 2026); (4) bán gói "trọn đời" thì cam kết gì nếu sau này dừng dịch vụ.
+
+## 52. Ngày tắt công tắc
+
+Tới ngày đã báo: trang Mở đủ chức năng hiện đủ ba điều kiện và nút tắt. Xem "bao nhiêu người bị ảnh hưởng" rồi bấm tắt. Bật lại lúc nào cũng được. Tuần đầu nên xem Giao dịch → Chưa khớp và hộp thư Liên hệ mỗi ngày. Nhắn Claude khi đã tắt để ghi vào báo cáo G4.
+
 ## Nhắc thêm
 
 - Giao diện đăng nhập trên web thật vẫn đang tắt tạm theo yêu cầu của bạn (khách vào thẳng bằng tài khoản xem thử); bật lại theo mục 10.
