@@ -190,7 +190,7 @@ Mỗi dòng có một dòng bằng chứng trong báo cáo G5.
 
 ### Đợt 2: đo trên web thật (sau khi đợt 1 lên web)
 
-- [x] `kiem-ngoai`, `lighthouse`, `zap`, `do-viec-hoc`, `chi-phi-ai`.
+- [ ] `kiem-ngoai`, `lighthouse`, `zap`, `do-viec-hoc`, `chi-phi-ai` (09/12: đạt trừ `lighthouse`, xem mục 5).
 - [ ] `tai` rồi `don-khach` (cần việc 32). `khoi-phuc` (cần việc 33).
 - [ ] Sửa cái chưa đạt theo luật; chạy lại phép đo đó. Có sửa code thì hỏi đưa lên `main` lần nữa.
 
