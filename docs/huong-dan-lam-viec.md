@@ -406,6 +406,17 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Phía app | `lib/goi.ts` (`laFree`, `coCheDo`, `coOffline`, `MA_HAN_MUC`), `components/Goi.tsx` (`DauKhoa`, `CanGoi`, `MoiNangCap`, `OfflineCanGoi`), màn `screens/Goi.tsx` (`/goi?vi=`) | Thiếu `plan` là mở hết. `LoiTai` tự vẽ `CanGoi` khi 403 `can_goi`. Phần "Gói" ở Cài đặt |
 | Test | `GoiDanhSachTest`, `GoiApiTest`; Vitest `components/Goi.test.tsx`, `screens/Goi.test.tsx`, `screens/GoiKhoa.test.tsx`; helper `test/goiGia.ts` (`toiFree`, `toiPremium`, `toiBeta`, `bangGoi`); trình duyệt `g4-tuan2.spec.ts` (tài khoản 34) | Trạng thái Free ở trình duyệt dùng `page.route` (công tắc là cài đặt chung của database thử) |
 
+**Có thêm từ tuần 3 của G4** (Đơn hàng và thanh toán)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Cài đặt bán | `App\Support\ThanhToan\CaiDatThanhToan` (`billing.*`: `sales` off/testers/on, `tester_emails`, tài khoản nhận tiền; `khoa()` đọc `config('thanh-toan.sepay.*')`), trang `TrangThanhToan` | Khoá webhook là GitHub Secret `SEPAY_WEBHOOK_SECRET`, `SEPAY_WEBHOOK_SECRET_TEST`; trang chỉ báo "đã đặt" |
+| Mã QR | `VietQr::noiDung`, `crc`, `svg` (bacon-qr-code có sẵn do Fortify) | Chuẩn EMVCo của NAPAS, không gọi dịch vụ ngoài |
+| Đơn hàng | `DonHang` (`tao`, `choApi`, `qr`, `dangCho`, `choMua`, `hetHan`, `timMa`), `POST don`, `GET don/{id}`, `GET don/{id}/qr`, lệnh `app:don-het-han` mỗi giờ | Mã `LB` + `ymd` + 4 số; giữ 24 giờ; lỗi qua `TuChoiAi` |
+| Webhook | `POST /api/webhook/sepay` → `SePay::nhan` (chữ ký, ghi `payment_events`), `xuLy` (khớp, `payments`), `KichHoat::tuDon` (mở gói cộng dồn), thư `DonDaThanhToan` | Trả đúng `{"success": true}`; ký bằng khoá Test chỉ có hiệu lực khi `sales` = `testers` |
+| App | `lib/don.ts`, màn `screens/Don.tsx` (`/don/:id`, hỏi lại mỗi 5 giây tới 30 phút), nút Mua ở `screens/Goi.tsx` | `GET goi` có `can_buy`, `pending_order` |
+| Test | `VietQrTest`, `CaiDatThanhToanTest`, `DonApiTest`, `DonHetHanLenhTest`, `SePayWebhookTest`, `KichHoatTest`, `DonThuTest`, `ThanhToanQuanTriTest`; helper `batBan`, `goiSePay`, `thanSePay`; Vitest `test/donGia.ts`; trình duyệt `g4-tuan3.spec.ts` (tài khoản 35, tự ký bằng `khoa-gia-cua-ci`) | Máy thử (NoiDungThuSeeder) mở bán `premium_1m` 99.000 đ |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**

@@ -267,28 +267,28 @@ Nhóm `don` mới:
 
 ### Đợt 1: máy chủ, phần lõi
 
-- [ ] 1.1: `config/thanh-toan.php`, `CaiDatThanhToan`, bốn file mẫu và script điền khoá.
-- [ ] 1.2: `VietQr`.
-- [ ] 1.3: ba model, `DonHang`, `DonController`, ba route, hai khoá mới của `GET goi`, lệnh `app:don-het-han` và lịch.
-- [ ] Test Pest dòng 1 đến 4 ở mục 3. `php -l`, sắp `use`, đẩy, đọc CI.
+- [x] 1.1: `config/thanh-toan.php`, `CaiDatThanhToan`, bốn file mẫu và script điền khoá.
+- [x] 1.2: `VietQr`.
+- [x] 1.3: ba model, `DonHang`, `DonController`, ba route, hai khoá mới của `GET goi`, lệnh `app:don-het-han` và lịch.
+- [x] Test Pest dòng 1 đến 4 ở mục 3. `php -l`, sắp `use`, đẩy, đọc CI.
 
 ### Đợt 2: webhook, mở gói, thư, quản trị
 
-- [ ] 1.4: route, `WebhookSePayController`, `SePay`.
-- [ ] 1.5: `KichHoat`. 1.6: `DonDaThanhToan`, chữ thư.
-- [ ] 1.7: `TrangThanhToan`.
-- [ ] Test Pest dòng 5 đến 9. Đẩy, đọc CI.
+- [x] 1.4: route, `WebhookSePayController`, `SePay`.
+- [x] 1.5: `KichHoat`. 1.6: `DonDaThanhToan`, chữ thư.
+- [x] 1.7: `TrangThanhToan`.
+- [x] Test Pest dòng 5 đến 9. Đẩy, đọc CI.
 
 ### Đợt 3: app
 
-- [ ] 1.8, 1.9: `lib/don.ts`, màn Gói, màn Đơn, route, `print:hidden`, chữ.
-- [ ] Test Vitest dòng 10, 11. `eslint`, `tsc`, `vitest`, đẩy, đọc CI.
+- [x] 1.8, 1.9: `lib/don.ts`, màn Gói, màn Đơn, route, `print:hidden`, chữ.
+- [x] Test Vitest dòng 10, 11. `eslint`, `tsc`, `vitest`, đẩy, đọc CI.
 
 ### Đợt 4: kiểm
 
-- [ ] 1.10: seeder; `tests/e2e/g4-tuan3.spec.ts` (dòng 12); thêm `/app/don/<ULID bất kỳ>` vào `tests/e2e/bao-mat.spec.ts`; thêm trang Thanh toán vào `quan-tri.spec.ts`. Test trình duyệt cũ còn đạt.
-- [ ] Lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính (màn Đơn ba trạng thái, màn Gói có nút Mua, trang Thanh toán); `nightly`. Không cần `dien-tap` (không migration).
-- [ ] `huong-dan-lam-viec.md` (bảng "Có thêm từ tuần 3 của G4"; bẫy mới nếu gặp), `lo-trinh-g4.md`, dòng "Việc đang làm" của `CLAUDE.md`, ghi chú mục 5. `viec-cua-nguoi-dung.md` đã có việc 41 đến 44; chỉ sửa nếu tên ô hay đường dẫn khác file này.
+- [x] 1.10: seeder; `tests/e2e/g4-tuan3.spec.ts` (dòng 12); thêm `/app/don/<ULID bất kỳ>` vào `tests/e2e/bao-mat.spec.ts`; thêm trang Thanh toán vào `quan-tri.spec.ts`. Test trình duyệt cũ còn đạt.
+- [x] Lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính (màn Đơn ba trạng thái, màn Gói có nút Mua, trang Thanh toán); `nightly`. Không cần `dien-tap` (không migration).
+- [x] `huong-dan-lam-viec.md` (bảng "Có thêm từ tuần 3 của G4"; bẫy mới nếu gặp), `lo-trinh-g4.md`, dòng "Việc đang làm" của `CLAUDE.md`, ghi chú mục 5. `viec-cua-nguoi-dung.md` đã có việc 41 đến 44; chỉ sửa nếu tên ô hay đường dẫn khác file này.
 
 ## 3. Tự kiểm tuần 3 và file test
 
@@ -324,3 +324,10 @@ Nhóm `don` mới:
 - Fable, lúc soạn: trả thừa vẫn mở gói (ghi phần thừa vào `meta.overpaid`), trả thiếu thì để chờ khớp tay ở tuần 4. Tiền về cho đơn đã hết hạn giữ vẫn mở gói trong 7 ngày.
 - Fable, lúc soạn: lời khuyên của SePay là chạy đối soát bằng API mỗi 15 đến 30 phút, phòng khi web sập lâu hơn thời gian SePay gửi lại (khoảng 33 phút). Việc này cần thêm một khoá API, để tuần 4 cùng phần khớp tay.
 - Fable, lúc soạn: mã QR chưa được quét thử bằng app ngân hàng thật; thuật toán CRC khớp hai chuỗi VietQR mẫu. Việc 43 của người dùng có bước quét thử.
+- Opus, lúc làm: route webhook giữ giới hạn tần suất `api` mặc định của nhóm (120 lần mỗi phút theo IP) thay cho `throttle:300,1`: `withoutMiddleware` theo lớp sẽ bỏ luôn giới hạn mới thêm. Route bỏ `EnsureFrontendRequestsAreStateful` (không phiên, không CSRF) và có trong `API_CONG_KHAI` của `RouteBaoVeTest`.
+- Opus, lúc làm: truy vấn gói đang bán tách thành `Goi::dangBan()` (dùng ở `bangSoSanh`, `DonHang::tao`, `CaiDatThanhToan::luu`).
+- Opus, lúc làm: `NhatKy::ghi('order.paid', …)` chỉ ghi khi có nhân viên đăng nhập (luật sẵn có của `NhatKy`), nên webhook không để lại dòng nhật ký; dấu vết nằm ở `payment_events` và `payments`.
+- Opus, lúc làm: gửi thư lỗi sau khi tiền và gói đã lưu thì chỉ `report`, webhook vẫn trả thành công (tránh SePay gửi lại).
+- Opus, lúc làm: màn Gói hiện giá cũ (`compare_at_price`) cả khi chưa bán; kỳ vọng dòng 12 tháng của `Goi.test.tsx` tuần 2 thêm "Giá cũ 1.188.000 đ".
+- Opus, lúc làm: `DuLieuNguoiKhacTest` thêm hai route `don/{id}`, `don/{id}/qr`.
+

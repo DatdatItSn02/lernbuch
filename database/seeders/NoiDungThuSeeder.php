@@ -67,6 +67,15 @@ class NoiDungThuSeeder extends Seeder
         DB::table('settings')->upsert([['name' => CongKhai::TEN, 'value' => 'true', 'is_secret' => 0, 'updated_at' => time()]], ['name'], ['value']);
         DB::table('grammar_lessons')->where('slug', 'g-A1-22')->update(['is_public' => 1]);
 
+        // G4 tuần 3: máy thử mở bán gói 1 tháng 99.000 đ với tài khoản nhận tiền mẫu (test trình duyệt g4-tuan3.spec.ts)
+        DB::table('plans')->where('code', 'premium_1m')->update(['price' => 99000, 'is_active' => 1, 'is_public' => 1]);
+        $ban = ['sales' => 'on', 'tester_emails' => [], 'bank_bin' => '970422', 'account_number' => '0123456789', 'account_name' => 'LERNBUCH THU'];
+        DB::table('settings')->upsert(
+            array_map(fn ($k) => ['name' => 'billing.'.$k, 'value' => json_encode($ban[$k]), 'is_secret' => 0, 'updated_at' => time()], array_keys($ban)),
+            ['name'],
+            ['value'],
+        );
+
         self::tienDoMau();
         self::baiNgheMau();
         self::baiDocMau();

@@ -50,6 +50,7 @@ const MAN: [string, string, RegExp | null][] = [
     // G4 tuần 1: gói và quyền lợi; mở đủ chức năng chỉ xem (không có nút tắt)
     ['goi', '/admin/goi', /\/admin\/goi\/\d+\/edit$/],
     ['mo-du-chuc-nang', '/admin/mo-du-chuc-nang', null],
+    ['thanh-toan', '/admin/thanh-toan', null],
 ];
 
 /** Mở trang quản trị bằng phiên của nhân viên thử, ở giao diện sáng hay tối (Filament đọc localStorage "filament:theme:mode"). */
