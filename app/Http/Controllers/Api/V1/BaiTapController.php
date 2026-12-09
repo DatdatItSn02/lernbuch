@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Support\Goi\Goi;
+use App\Support\Goi\KhoaNoiDung;
 use App\Support\LuyenTap\BaiTap;
 use App\Support\LuyenTap\DienCau;
 use App\Support\LuyenTap\VietCau;
@@ -42,7 +44,14 @@ class BaiTapController extends Controller
     /** Cả một bộ bài để app giữ trên máy, làm khi mất mạng (G3 tuần 9). */
     public function tai(Request $request, string $slug): JsonResponse
     {
-        $this->nguoiDung($request);
+        $user = $this->nguoiDung($request);
+        $goi = Goi::khiKhoa($user);
+
+        if ($goi !== null) {
+            KhoaNoiDung::canOffline($goi);
+            self::chanBo($goi, [$slug]);
+        }
+
         $cau = BaiTap::taiBo($slug);
         abort_if($cau === null, 404);
 
@@ -67,12 +76,36 @@ class BaiTapController extends Controller
             }
         }
 
-        $cau = BaiTap::phien($user, $bo, NoiDung::docCap($hopLe['cap'] ?? null), (bool) ($hopLe['on'] ?? false), (int) ($hopLe['n'] ?? 15), (bool) ($hopLe['thu_tu'] ?? false));
+        $goi = Goi::khiKhoa($user);
+
+        if ($goi !== null) {
+            self::chanBo($goi, $bo);
+        }
+
+        $cau = BaiTap::phien($user, $bo, NoiDung::docCap($hopLe['cap'] ?? null), (bool) ($hopLe['on'] ?? false), (int) ($hopLe['n'] ?? 15),
+            (bool) ($hopLe['thu_tu'] ?? false), $goi);
 
         return response()->json(['data' => $cau]);
     }
 
-    public function ketQua(Request $request): JsonResponse
+/**
+     * G4 tuần 1: bộ nêu tên mà khoá theo gói thì 403 can_goi; bộ không có thật để code cũ xử lý.
+     *
+     * @param  array<string, mixed>  $goi
+     * @param  list<string>  $slug
+     */
+    private static function chanBo(array $goi, array $slug): void
+    {
+        if ($slug === []) {
+            return;
+        }
+
+        foreach (BaiTap::cacBo()->whereIn('exercise_sets.slug', $slug)->get(['exercise_sets.id', 'exercise_sets.access_tier', 'exercise_sets.level']) as $b) {
+            KhoaNoiDung::chan($goi, 'exercise', $b);
+        }
+    }
+
+        public function ketQua(Request $request): JsonResponse
     {
         $user = $this->nguoiDung($request);
         $hopLe = $request->validate([

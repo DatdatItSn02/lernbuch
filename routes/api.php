@@ -52,7 +52,7 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     // Nội dung học (chỉ đọc)
     Route::get('bo-the', [NoiDungController::class, 'boThe']);
     Route::get('chu-de', [NoiDungController::class, 'chuDe']);
-    Route::get('chu-de/{slug}', [NoiDungController::class, 'moChuDe'])->where('slug', '[a-z0-9-]{1,160}');
+    Route::get('chu-de/{slug}', [NoiDungController::class, 'moChuDe'])->where('slug', '[a-z0-9-]{1,160}')->middleware('goi:topic');
     Route::get('the/{id}', [NoiDungController::class, 'the'])->whereNumber('id');
 
     // Sổ tay: sao và ghi chú riêng, luôn của người đang đăng nhập
@@ -76,38 +76,38 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     Route::post('nghe/phu-de', [NgheController::class, 'phuDe'])->middleware('throttle:10,1,phu-de');
     Route::post('nghe/phu-de/ai', [NgheController::class, 'aiChep'])->middleware('throttle:10,1,phu-de-ai');
     Route::get('nghe/phu-de/ai/{ma}', [NgheController::class, 'aiChepXem'])->middleware('throttle:30,1,phu-de-ai-xem');
-    Route::get('nghe/{id}', [NgheController::class, 'show'])->whereNumber('id');
+    Route::get('nghe/{id}', [NgheController::class, 'show'])->whereNumber('id')->middleware('goi:listen');
     Route::put('nghe/{id}', [NgheController::class, 'update'])->whereNumber('id')->middleware('throttle:60,1,nghe');
     Route::delete('nghe/{id}', [NgheController::class, 'destroy'])->whereNumber('id')->middleware('throttle:60,1,nghe');
-    Route::post('nghe/{id}/ket-qua', [NgheController::class, 'ketQua'])->whereNumber('id')->middleware('throttle:120,1,nghe-kq');
-    Route::post('nghe/{id}/tra-loi', [NgheController::class, 'traLoi'])->whereNumber('id')->middleware('throttle:60,1,nghe-hoi');
-    Route::post('nghe/{id}/tu-vung', [NgheController::class, 'tuVung'])->whereNumber('id')->middleware('throttle:10,1,rut-tu');
-    Route::post('nghe/{id}/tu-vung/luu', [NgheController::class, 'luuTuVung'])->whereNumber('id')->middleware('throttle:10,1,rut-tu');
+    Route::post('nghe/{id}/ket-qua', [NgheController::class, 'ketQua'])->whereNumber('id')->middleware(['throttle:120,1,nghe-kq', 'goi:listen']);
+    Route::post('nghe/{id}/tra-loi', [NgheController::class, 'traLoi'])->whereNumber('id')->middleware(['throttle:60,1,nghe-hoi', 'goi:listen']);
+    Route::post('nghe/{id}/tu-vung', [NgheController::class, 'tuVung'])->whereNumber('id')->middleware(['throttle:10,1,rut-tu', 'goi:listen']);
+    Route::post('nghe/{id}/tu-vung/luu', [NgheController::class, 'luuTuVung'])->whereNumber('id')->middleware(['throttle:10,1,rut-tu', 'goi:listen']);
 
     // G5 tuần 5: bài đọc (thư viện, đã đọc, câu hỏi đọc hiểu do máy chủ chấm)
     Route::get('doc', [BaiDocController::class, 'index']);
-    Route::get('doc/{id}', [BaiDocController::class, 'show'])->whereNumber('id');
-    Route::put('doc/{id}/da-doc', [BaiDocController::class, 'daDoc'])->whereNumber('id')->middleware('throttle:60,1,doc');
-    Route::post('doc/{id}/tra-loi', [BaiDocController::class, 'traLoi'])->whereNumber('id')->middleware('throttle:60,1,doc');
+    Route::get('doc/{id}', [BaiDocController::class, 'show'])->whereNumber('id')->middleware('goi:read');
+    Route::put('doc/{id}/da-doc', [BaiDocController::class, 'daDoc'])->whereNumber('id')->middleware(['throttle:60,1,doc', 'goi:read']);
+    Route::post('doc/{id}/tra-loi', [BaiDocController::class, 'traLoi'])->whereNumber('id')->middleware(['throttle:60,1,doc', 'goi:read']);
     // G5 tuần 6: bài viết theo đề, AI chấm
     Route::get('viet', [BaiVietController::class, 'index']);
-    Route::get('viet/{id}', [BaiVietController::class, 'show'])->whereNumber('id');
-    Route::get('viet/{id}/bai/{bai}', [BaiVietController::class, 'bai'])->whereNumber('id')->whereNumber('bai');
-    Route::post('viet/{id}/nop', [BaiVietController::class, 'nop'])->whereNumber('id')->middleware('throttle:10,1,viet');
+    Route::get('viet/{id}', [BaiVietController::class, 'show'])->whereNumber('id')->middleware('goi:write');
+    Route::get('viet/{id}/bai/{bai}', [BaiVietController::class, 'bai'])->whereNumber('id')->whereNumber('bai')->middleware('goi:write');
+    Route::post('viet/{id}/nop', [BaiVietController::class, 'nop'])->whereNumber('id')->middleware(['throttle:10,1,viet', 'goi:write']);
     // G5 tuần 7: bài nói theo đề, Azure và AI chấm
     Route::get('noi', [BaiNoiController::class, 'index']);
-    Route::get('noi/{id}', [BaiNoiController::class, 'show'])->whereNumber('id');
-    Route::get('noi/{id}/luot/{luot}', [BaiNoiController::class, 'luot'])->whereNumber('id')->whereNumber('luot');
-    Route::post('noi/{id}/nop', [BaiNoiController::class, 'nop'])->whereNumber('id')->middleware('throttle:10,1,noi');
-    Route::post('noi/{id}/nop/du-phong', [BaiNoiController::class, 'nopDuPhong'])->whereNumber('id')->middleware('throttle:10,1,noi');
+    Route::get('noi/{id}', [BaiNoiController::class, 'show'])->whereNumber('id')->middleware('goi:speak');
+    Route::get('noi/{id}/luot/{luot}', [BaiNoiController::class, 'luot'])->whereNumber('id')->whereNumber('luot')->middleware('goi:speak');
+    Route::post('noi/{id}/nop', [BaiNoiController::class, 'nop'])->whereNumber('id')->middleware(['throttle:10,1,noi', 'goi:speak']);
+    Route::post('noi/{id}/nop/du-phong', [BaiNoiController::class, 'nopDuPhong'])->whereNumber('id')->middleware(['throttle:10,1,noi', 'goi:speak']);
     // G5 tuần 9: lộ trình học
     Route::get('lo-trinh', [LoTrinhController::class, 'index']);
     Route::put('lo-trinh/nhanh', [LoTrinhController::class, 'doiNhanh'])->middleware('throttle:30,1,lo-trinh');
-    Route::get('lo-trinh/{id}', [LoTrinhController::class, 'show'])->whereNumber('id');
+    Route::get('lo-trinh/{id}', [LoTrinhController::class, 'show'])->whereNumber('id')->middleware('goi:module');
     // G5 tuần 8: đề luyện nhiều kỹ năng, có giờ và điểm
     Route::get('de-luyen', [DeLuyenController::class, 'index']);
-    Route::get('de-luyen/{id}', [DeLuyenController::class, 'show'])->whereNumber('id');
-    Route::post('de-luyen/{id}/bat-dau', [DeLuyenController::class, 'batDau'])->whereNumber('id')->middleware('throttle:10,1,de-luyen');
+    Route::get('de-luyen/{id}', [DeLuyenController::class, 'show'])->whereNumber('id')->middleware('goi:exam');
+    Route::post('de-luyen/{id}/bat-dau', [DeLuyenController::class, 'batDau'])->whereNumber('id')->middleware(['throttle:10,1,de-luyen', 'goi:exam']);
     Route::get('de-luyen/luot/{luot}', [DeLuyenController::class, 'luot'])->whereNumber('luot');
     Route::post('de-luyen/luot/{luot}/nop', [DeLuyenController::class, 'nop'])->whereNumber('luot')->middleware('throttle:10,1,de-luyen');
     // G3 tuần 7: thành tích (xu, chuỗi, huy hiệu), nhắc học
@@ -129,8 +129,8 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
 
     // Luyện tập: ngữ pháp, bài tập (kết quả máy chủ chấm lại, chống gửi trùng theo mã), Điền câu, động từ
     Route::get('ngu-phap', [NguPhapController::class, 'index']);
-    Route::get('ngu-phap/{slug}', [NguPhapController::class, 'show'])->where('slug', '[A-Za-z0-9-]{1,160}');
-    Route::put('ngu-phap/{slug}/da-doc', [NguPhapController::class, 'daDoc'])->where('slug', '[A-Za-z0-9-]{1,160}');
+    Route::get('ngu-phap/{slug}', [NguPhapController::class, 'show'])->where('slug', '[A-Za-z0-9-]{1,160}')->middleware('goi:grammar');
+    Route::put('ngu-phap/{slug}/da-doc', [NguPhapController::class, 'daDoc'])->where('slug', '[A-Za-z0-9-]{1,160}')->middleware('goi:grammar');
     Route::get('bai-tap', [BaiTapController::class, 'index']);
     Route::get('so-tay/cau-sai', [BaiTapController::class, 'cauSai']);
     Route::put('bai-tap/cau/{id}/da-hieu', [BaiTapController::class, 'daHieu'])->whereNumber('id');

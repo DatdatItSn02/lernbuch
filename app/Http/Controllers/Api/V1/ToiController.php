@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Models\UserSetting;
 use App\Support\Ai\DongYAi;
 use App\Support\Ai\TrangThaiAi;
+use App\Support\Goi\Goi;
 use App\Support\KhoaHoc;
 use App\Support\LoiApi;
 use App\Support\LoTrinh\LoTrinh;
@@ -224,6 +225,8 @@ class ToiController extends Controller
             ...(DongY::canHoi($user) ? ['legal' => ['version' => DongY::phienBan()]] : []),
             // G5 tuần 9: có module lộ trình đã xuất bản thì app hiện mục Lộ trình
             ...(LoTrinh::coModule() ? ['path' => true] : []),
+            // G4 tuần 1: gói, bậc, hạn và quyền lợi đã gộp
+            'plan' => Goi::cua($user),
         ];
     }
 }

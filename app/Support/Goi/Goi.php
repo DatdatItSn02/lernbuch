@@ -38,6 +38,23 @@ final class Goi
         ];
     }
 
+    /** Bậc đang tính cho một người (đã gồm gói mở tạm), không gộp quyền lợi: dùng để bỏ qua sớm khi đã mở hết. */
+    public static function bac(User $user): int
+    {
+        return max(1, (int) DB::table('plans')->whereIn('id', QuyenLoi::cacGoi($user))->max('tier'));
+    }
+
+    /**
+     * Gói của người này khi họ còn bị khoá nội dung (bậc dưới 2); null khi đã mở hết (gói Premium, hay công tắc "mở đủ chức
+     * năng" bật). Chỗ áp luật khoá gọi hàm này để không gộp quyền lợi khi không cần.
+     *
+     * @return array<string, mixed>|null
+     */
+    public static function khiKhoa(User $user): ?array
+    {
+        return self::bac($user) >= 2 ? null : self::cua($user);
+    }
+
     /** Gói riêng đang chạy có bậc cao nhất, rồi hạn xa nhất (trọn đời là xa nhất); null khi không có. */
     public static function goiRieng(User $user): ?object
     {

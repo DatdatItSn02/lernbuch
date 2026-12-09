@@ -4,6 +4,7 @@ namespace App\Support\Hoc;
 
 use App\Models\User;
 use App\Models\UserSetting;
+use App\Support\Goi\KhoaNoiDung;
 use App\Support\KhoaHoc;
 use App\Support\NoiDung;
 use Illuminate\Database\Query\Builder;
@@ -61,7 +62,13 @@ final class PhienHoc
      *
      * @return array<string, mixed>
      */
-    public static function tao(User $user, ?stdClass $chuDe, bool $chiOn, string $cheDo, ?stdClass $bo = null): array
+    /**
+     * $goi (G4 tuần 1): gói của người học khi còn nội dung khoá (Goi::khiKhoa); null là không lọc. Từ mới không lấy từ chủ đề
+     * đang khoá; thẻ đến hạn ôn không lọc theo gói.
+     *
+     * @param  array<string, mixed>|null  $goi
+     */
+    public static function tao(User $user, ?stdClass $chuDe, bool $chiOn, string $cheDo, ?stdClass $bo = null, ?array $goi = null): array
     {
         $now = now()->getTimestamp();
         $on = self::layOn($user, $chuDe, $now, $cheDo, $bo);
@@ -69,7 +76,7 @@ final class PhienHoc
             $chiOn => [[], null],
             // Bộ thẻ (G5 tuần 1): từ mới chỉ trong bộ, không đổi chủ đề đang học
             $bo !== null => [self::moiCuaBo($user, $bo, $cheDo), null],
-            default => self::layTuMoi($user, $chuDe, ! in_array($cheDo, self::CHE_DO_CAN_VI_DU, true), $cheDo),
+            default => self::layTuMoi($user, $chuDe, ! in_array($cheDo, self::CHE_DO_CAN_VI_DU, true), $cheDo, $goi !== null ? KhoaNoiDung::chuDeKhoa($goi) : []),
         };
         $khoa = KhoaHoc::hienTai($user);
 
@@ -308,10 +315,12 @@ final class PhienHoc
     /**
      * Từ mới cho một phiên. Có $chuDe: chỉ trong chủ đề đó. Không có: từ chủ đề đang học, hết thì sang chủ đề kế
      * (quay vòng) cho đủ số; chọn "tất cả" thì lấy hết từ mới của một chủ đề rồi dừng. $ghi: nhớ chủ đề đang học mới.
+     * $khoa: chủ đề đang khoá theo gói (bỏ qua khi không nêu chủ đề).
      *
+     * @param  array<int, true>  $khoa
      * @return array{0: list<int>, 1: stdClass|null}
      */
-    private static function layTuMoi(User $user, ?stdClass $chuDe, bool $ghi, string $cheDo = 'flashcard'): array
+    private static function layTuMoi(User $user, ?stdClass $chuDe, bool $ghi, string $cheDo = 'flashcard', array $khoa = []): array
     {
         $muon = UserSetting::cua($user)['new_per_session'];
         $tatCa = $muon === 0;
@@ -333,7 +342,7 @@ final class PhienHoc
             return [[], null];
         }
 
-        $ids = self::moiCua($user, $dang, $n, $cheDo);
+        $ids = isset($khoa[(int) $dang->id]) ? [] : self::moiCua($user, $dang, $n, $cheDo);
         $cuoi = $ids !== [] ? $dang : null;
 
         if (count($ids) < $n && ! ($tatCa && $ids !== [])) {
@@ -346,7 +355,7 @@ final class PhienHoc
             for ($i = 1; $i < count($ds) && count($ids) < $n; $i++) {
                 $t = $ds[($viTri + $i) % count($ds)];
 
-                if (! isset($conMoi[(int) $t->id])) {
+                if (! isset($conMoi[(int) $t->id]) || isset($khoa[(int) $t->id])) {
                     continue;
                 }
 

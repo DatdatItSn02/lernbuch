@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Support\Goi\Goi;
+use App\Support\Goi\KhoaNoiDung;
 use App\Support\Hoc\BoThe;
 use App\Support\Hoc\CaiDatHoc;
 use App\Support\Hoc\GhiLuotCham;
@@ -40,7 +42,20 @@ class HocController extends Controller
         ]);
 
         [$chuDe, $bo] = self::phamVi($hopLe['topic'] ?? null, $user);
-        $phien = PhienHoc::tao($user, $chuDe, (bool) ($hopLe['review_only'] ?? false), (string) ($hopLe['mode'] ?? 'flashcard'), $bo);
+        $cheDo = (string) ($hopLe['mode'] ?? 'flashcard');
+        $chiOn = (bool) ($hopLe['review_only'] ?? false);
+        // G4 tuần 1: chế độ ngoài gói, chủ đề khoá (trừ khi chỉ ôn) thì 403 can_goi; từ mới không lấy từ chủ đề khoá
+        $goi = Goi::khiKhoa($user);
+
+        if ($goi !== null) {
+            KhoaNoiDung::canCheDo($goi, $cheDo);
+
+            if ($chuDe !== null && ! $chiOn) {
+                KhoaNoiDung::chan($goi, 'topic', $chuDe);
+            }
+        }
+
+        $phien = PhienHoc::tao($user, $chuDe, $chiOn, $cheDo, $bo, $goi);
 
         return response()->json(['data' => $phien], 201);
     }
@@ -50,6 +65,15 @@ class HocController extends Controller
     {
         $user = $this->nguoiDung($request);
         [$chuDe, $bo] = self::phamVi($slug, $user);
+        $goi = Goi::khiKhoa($user);
+
+        if ($goi !== null) {
+            KhoaNoiDung::canOffline($goi);
+
+            if ($chuDe !== null) {
+                KhoaNoiDung::chan($goi, 'topic', $chuDe);
+            }
+        }
 
         if ($bo !== null) {
             return response()->json(['data' => PhienHoc::goiBo($user, $bo)]);

@@ -5,6 +5,7 @@ use App\Http\Middleware\DatNgonNgu;
 use App\Http\Middleware\DauBaoMat;
 use App\Http\Middleware\DaXacMinhEmail;
 use App\Http\Middleware\KhachXemThu;
+use App\Http\Middleware\KiemGoi;
 use App\Support\Loi\SoLoi;
 use App\Support\LoiApi;
 use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
@@ -46,7 +47,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->encryptCookies(except: ['ngon_ngu']);
         // Tắt nhắc học (G3 tuần 7), giữ tài khoản chờ xoá (tuần 8) từ đường dẫn có chữ ký trong thư: chữ ký thay cho mã CSRF
         $middleware->validateCsrfTokens(except: ['nhac-hoc/tat-email/*', 'tai-khoan/huy-xoa/*']);
-        $middleware->alias(['da-xac-minh' => DaXacMinhEmail::class, 'ngon-ngu' => DatNgonNgu::class, 'con-hoat-dong' => ConHoatDong::class, 'khach-xem-thu' => KhachXemThu::class]);
+        $middleware->alias(['da-xac-minh' => DaXacMinhEmail::class, 'ngon-ngu' => DatNgonNgu::class, 'con-hoat-dong' => ConHoatDong::class, 'khach-xem-thu' => KhachXemThu::class, 'goi' => KiemGoi::class]);
         // Chế độ xem thử phải chạy trước bước kiểm đăng nhập (auth, auth:sanctum), sau khi phiên đã mở
         $middleware->prependToPriorityList(AuthenticatesRequests::class, KhachXemThu::class);
     })

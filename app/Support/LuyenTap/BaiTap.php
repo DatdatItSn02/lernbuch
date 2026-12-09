@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Support\Ai\TuChoiAi;
 use App\Support\DichMay\KhoBanDich;
 use App\Support\DichMay\NguonDich;
+use App\Support\Goi\KhoaNoiDung;
 use App\Support\Hoc\HuyHieu;
 use App\Support\Hoc\LapLich;
 use App\Support\NoiDung;
@@ -179,9 +180,10 @@ final class BaiTap
      *
      * @param  list<string>  $boSlug
      * @param  list<int>  $cap  cấp của bộ; bộ không có cấp (Số nhiều, Ôn tập từ vựng) hợp mọi cấp
+     * @param  array<string, mixed>|null  $goi  gói khi còn nội dung khoá (G4 tuần 1); null là không lọc
      * @return list<array<string, mixed>>
      */
-    public static function phien(User $user, array $boSlug, array $cap, bool $chiSai, int $n, bool $theoThuTu): array
+    public static function phien(User $user, array $boSlug, array $cap, bool $chiSai, int $n, bool $theoThuTu, ?array $goi = null): array
     {
         $n = max(self::N_TOI_THIEU, min(self::N_TOI_DA, $n));
         $q = self::cacCau()
@@ -193,6 +195,11 @@ final class BaiTap
 
         if ($cap !== []) {
             $q->where(fn (Builder $w) => $w->whereIn('exercise_sets.level', $cap)->orWhereNull('exercise_sets.level'));
+        }
+
+        // G4 tuần 1: không nêu bộ thì chỉ lấy câu của bộ mở theo gói (bộ nêu tên đã được controller kiểm)
+        if ($goi !== null && $boSlug === []) {
+            KhoaNoiDung::loc($q, $goi, 'exercise');
         }
 
         if ($chiSai) {
