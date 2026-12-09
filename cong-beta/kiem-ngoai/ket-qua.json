@@ -1,5 +1,5 @@
 {
- "luc": "2026-12-08T19:22:35+00:00",
+ "luc": "2026-12-09T15:11:17+00:00",
  "goc": "https://lernbuch.alwaysdata.net",
  "dang_nhap": false,
  "muc": [
@@ -21,7 +21,7 @@
   {
    "ten": "Chứng chỉ TLS còn hơn 21 ngày",
    "dat": true,
-   "chi_tiet": "còn 75 ngày"
+   "chi_tiet": "còn 74 ngày"
   },
   {
    "ten": "HTTP chuyển sang HTTPS",
@@ -41,7 +41,7 @@
   {
    "ten": "CSP chặt (script không unsafe-inline, unsafe-eval)",
    "dat": true,
-   "chi_tiet": "script-src 'self' 'nonce-QLAn0PgtoLdxocOHHP53nKB2uS1LMZXucJ73mw09'"
+   "chi_tiet": "script-src 'self' 'nonce-Z85wgXe5sVfqMjMlUVraMannLVGQkI8AhXmM3Lu9'"
   },
   {
    "ten": "Không có X-Powered-By",
@@ -67,6 +67,26 @@
    "ten": "robots.txt chặn /admin, /api, /app",
    "dat": true,
    "chi_tiet": "200"
+  },
+  {
+   "ten": "/vi/preise trả 200",
+   "dat": true,
+   "chi_tiet": "200"
+  },
+  {
+   "ten": "/en/preise trả 200",
+   "dat": true,
+   "chi_tiet": "200"
+  },
+  {
+   "ten": "Webhook SePay không chữ ký trả 401 hoặc 503",
+   "dat": true,
+   "chi_tiet": "503"
+  },
+  {
+   "ten": "/api/v1/don/<mã> không đăng nhập không trả đơn (401, 403 hoặc 404)",
+   "dat": false,
+   "chi_tiet": "404"
   }
  ]
 }
