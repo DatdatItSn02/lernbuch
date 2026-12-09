@@ -69,8 +69,11 @@ it('tangQua: đúng người, đúng số ngày; bấm lại không tặng thêm
         ->and(DB::table('subscriptions')->where('user_id', $coGoi->id)->where('note', BaoMoBan::QUA)->exists())->toBeFalse()
         ->and(DB::table('subscriptions')->where('user_id', $nv->id)->exists())->toBeFalse();
 
+    // 40 ngày sau: người đã nhận không nhận lại; gói của $coGoi đã hết nên lần này họ nhận (một lần)
     $this->travel(40)->days();
-    expect(BaoMoBan::tangQua(30, $this->cao))->toBe(0)
+    expect(BaoMoBan::tangQua(30, $this->cao))->toBe(1)
+        ->and(BaoMoBan::tangQua(30, $this->cao))->toBe(0)
+        ->and(DB::table('subscriptions')->where('user_id', $coGoi->id)->where('note', BaoMoBan::QUA)->count())->toBe(1)
         ->and(DB::table('subscriptions')->where('user_id', $a->id)->where('note', BaoMoBan::QUA)->count())->toBe(1)
         ->and(dongNhatKy('plans.gift'))->not->toBeEmpty();
 });
