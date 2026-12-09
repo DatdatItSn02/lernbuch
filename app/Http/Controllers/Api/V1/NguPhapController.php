@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Http\Middleware\KhachXemThu;
 use App\Models\User;
+use App\Support\Goi\KhoaNoiDung;
 use App\Support\LuyenTap\NguPhap;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -18,7 +19,11 @@ class NguPhapController extends Controller
         $user = $this->nguoiDung($request);
 
         // Danh sách dùng chung cho mọi người; bài đã đọc của người này nằm riêng trong meta
-        return response()->json(['data' => NguPhap::danhSach(), 'meta' => ['read' => self::daDocCua($user)]]);
+        // G4 tuần 2: bài khoá theo gói có locked
+        $ds = NguPhap::danhSach();
+        $ds['lessons'] = KhoaNoiDung::choDanhSach($user, 'grammar', NguPhap::cacBai(), $ds['lessons'], 'slug');
+
+        return response()->json(['data' => $ds, 'meta' => ['read' => self::daDocCua($user)]]);
     }
 
     public function show(Request $request, string $slug): JsonResponse

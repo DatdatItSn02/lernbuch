@@ -6,6 +6,8 @@ use App\Http\Middleware\KhachXemThu;
 use App\Models\User;
 use App\Support\De\DeLuyen;
 use App\Support\Doc\BaiDoc;
+use App\Support\Goi\Goi;
+use App\Support\Goi\KhoaNoiDung;
 use App\Support\Hoc\KyNangYeu;
 use App\Support\KhoaHoc;
 use App\Support\LuyenTap\NguPhap;
@@ -90,7 +92,7 @@ final class LoTrinh
     public static function banDo(User $user): ?array
     {
         $mods = self::cacModule()->orderBy('level')->orderBy('sort')->orderBy('id')
-            ->get(['id', 'code', 'level', 'title_en', 'title_vi', 'summary_en', 'summary_vi', 'tracks']);
+            ->get(['id', 'code', 'level', 'access_tier', 'title_en', 'title_vi', 'summary_en', 'summary_vi', 'tracks']);
 
         if ($mods->isEmpty()) {
             return null;
@@ -102,6 +104,9 @@ final class LoTrinh
         $khach = KhachXemThu::la($user);
         $noiDung = [];
         $tienDo = [];
+        // G4 tuần 2: còn nội dung khoá theo gói thì đánh dấu module, mục khoá (null khi đã mở hết)
+        $goi = Goi::khiKhoa($user);
+        $khoa = [];
 
         foreach (array_keys(self::LOAI) as $k) {
             $ids = $items->where('kind', $k)->pluck('content_id')->map(fn ($i) => (int) $i)->unique()->values()->all();
@@ -113,6 +118,12 @@ final class LoTrinh
             }
 
             $noiDung[$k] = self::xemDuoc($k, $ids);
+
+            if ($goi !== null && $noiDung[$k] !== []) {
+                [$bang] = KhoaNoiDung::bang($k);
+                $khoa[$k] = KhoaNoiDung::khoaTrong(self::noiDung($k)->whereIn("{$bang}.id", array_keys($noiDung[$k])), $goi, $k);
+            }
+
             $tienDo[$k] = $khach || $noiDung[$k] === [] ? [] : self::daLam($user, $k, $noiDung[$k]);
         }
 
@@ -120,6 +131,7 @@ final class LoTrinh
 
         foreach ($mods as $m) {
             $ds = [];
+            $moduleKhoa = $goi !== null && KhoaNoiDung::biKhoa($goi, 'module', $m);
 
             foreach ($items->where('module_id', $m->id) as $it) {
                 $nd = $noiDung[$it->kind][(int) $it->content_id] ?? null;
@@ -131,7 +143,7 @@ final class LoTrinh
                 $phan = $tienDo[$it->kind][(int) $it->content_id] ?? ['ti' => 0.0, 'x' => 0];
                 $ds[] = [
                     'kind' => (string) $it->kind, 'id' => (int) $it->content_id, 'title' => $nd['title'], 'de' => $nd['de'], 'to' => $nd['to'],
-                    'done' => $phan['ti'] >= 1.0, 'ti' => $phan['ti'],
+                    'done' => $phan['ti'] >= 1.0, 'ti' => $phan['ti'], 'locked' => $moduleKhoa || isset($khoa[$it->kind][(int) $it->content_id]),
                     'progress' => isset($nd['n']) ? ['x' => min($phan['x'], $nd['n']), 'n' => $nd['n']] : null,
                 ];
             }
@@ -154,6 +166,7 @@ final class LoTrinh
                 'sum' => array_sum(array_column($ds, 'ti')),
                 'percent' => (int) round(100 * array_sum(array_column($ds, 'ti')) / count($ds)),
                 'complete' => $xong === count($ds),
+                'locked' => $moduleKhoa,
             ];
         }
 
@@ -318,6 +331,7 @@ final class LoTrinh
             $theoCap[$m['level']][] = [
                 'id' => $m['id'], 'code' => $m['code'], 'title' => $m['title'], 'title_lang' => $m['title_lang'], 'summary' => $m['summary'],
                 'items' => $m['items'], 'done' => $m['done'], 'percent' => $m['percent'],
+                ...($m['locked'] ? ['locked' => true] : []),
             ];
         }
 
@@ -343,8 +357,12 @@ final class LoTrinh
     private static function tiepTheo(array $mods): ?array
     {
         foreach ($mods as $m) {
+            if ($m['locked']) {
+                continue;
+            }
+
             foreach ($m['list'] as $it) {
-                if (! $it['done']) {
+                if (! $it['done'] && ! $it['locked']) {
                     return ['module_id' => $m['id'], 'module_title' => $m['title'], 'kind' => $it['kind'], 'title' => $it['title'], 'de' => $it['de'], 'to' => $it['to']];
                 }
             }
@@ -406,7 +424,8 @@ final class LoTrinh
                 return [
                     'id' => $m['id'], 'code' => $m['code'], 'level' => self::CAP[$m['level']], 'title' => $m['title'], 'title_lang' => $m['title_lang'],
                     'summary' => $m['summary'], 'tracks' => $m['tracks'], 'items' => $m['items'], 'done' => $m['done'], 'percent' => $m['percent'],
-                    'list' => array_map(fn ($it) => array_diff_key($it, ['ti' => 0]), $m['list']),
+                    'list' => array_map(fn ($it) => array_diff_key($it, ['ti' => 0, 'locked' => 0]) + ($it['locked'] ? ['locked' => true] : []), $m['list']),
+                    ...($m['locked'] ? ['locked' => true] : []),
                 ];
             }
         }

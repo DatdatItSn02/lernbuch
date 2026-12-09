@@ -93,3 +93,22 @@ it('GET toi có plan đúng với Goi::cua: Free khi tắt công tắc, Premium,
     datGoiMo(true);
     expect($this->getJson('/api/v1/toi')->json('data.plan.open_access'))->toBeTrue();
 });
+
+it('Hôm nay và số còn lại, Free: khoá hết thì không có từ mới mà ôn vẫn đúng; một chủ đề Free thì số khớp với phiên thật', function () {
+    $the = $this->m->the['das Brot'];
+    DB::table('card_progress')->insert(['user_id' => $this->u->id, 'card_id' => $the, 'box' => 1, 'due_at' => time() - 86400, 'reps' => 1,
+        'last_rating' => 2, 'first_seen_at' => time() - 2 * 86400, 'last_seen_at' => time() - 2 * 86400]);
+
+    $h = $this->getJson('/api/v1/hom-nay')->assertOk()->json('data');
+    expect($h['new_available'])->toBe(0)->and($h['new_topic'])->toBeNull()->and($h['new_next'])->toBe(0)->and($h['due'])->toBe(1);
+    expect($this->getJson('/api/v1/hoc/con-lai')->json('data'))->toBe(['review' => 1, 'new' => 0])
+        ->and($this->getJson('/api/v1/hoc/con-lai?chu_de=banh-mi-tu-vung')->json('data.new'))->toBe(0);
+
+    DB::table('topics')->where('slug', 'so-dem-tu-vung')->update(['access_tier' => 1]);
+    $h = $this->getJson('/api/v1/hom-nay')->json('data');
+    $conLai = $this->getJson('/api/v1/hoc/con-lai')->json('data');
+    $p = $this->postJson('/api/v1/hoc/phien', [])->assertCreated()->json('data');
+    expect($h['new_topic']['slug'])->toBe('so-dem-tu-vung')
+        ->and($h['new_available'])->toBe(soTheChuDe($this->m->chuDe['t-so.v']))
+        ->and($conLai['new'])->toBe($p['counts']['new'])->and($h['new_next'])->toBe($p['counts']['new']);
+});

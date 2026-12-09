@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Support\DichMay\KhoBanDich;
+use App\Support\Goi\KhoaNoiDung;
 use App\Support\Hoc\PhienHoc;
 use App\Support\Hoc\TienDoThe;
 use App\Support\LuyenTap\DongTu;
@@ -86,6 +87,9 @@ class NoiDungController extends Controller
             $cacNho = array_merge(...array_column($cacVua, 'topics'));
             $nhomRa[] = [...NoiDung::tenGon($g), 'topic_count' => count($cacNho), 'card_count' => array_sum(array_column($cacNho, 'card_count')), 'parents' => $cacVua];
         }
+
+        // G4 tuần 2: chủ đề nhỏ khoá theo gói có locked
+        $nhomRa = KhoaNoiDung::choDanhSach($user, 'topic', NoiDung::cacChuDe()->where('depth', 3), $nhomRa, 'slug', true);
 
         return response()->json(['data' => [
             'collection' => NoiDung::boThe($bo),

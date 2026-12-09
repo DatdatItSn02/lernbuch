@@ -96,7 +96,7 @@ class HocController extends Controller
         [$chuDe, $bo] = self::phamVi($hopLe['chu_de'] ?? null, $user);
 
         return response()->json(['data' => PhienHoc::conLai(
-            $user, $chuDe, (bool) ($hopLe['on'] ?? false), (string) ($hopLe['che_do'] ?? 'flashcard'), $bo,
+            $user, $chuDe, (bool) ($hopLe['on'] ?? false), (string) ($hopLe['che_do'] ?? 'flashcard'), $bo, Goi::khiKhoa($user),
         )]);
     }
 

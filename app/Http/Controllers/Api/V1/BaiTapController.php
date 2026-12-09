@@ -22,7 +22,11 @@ class BaiTapController extends Controller
 
     public function index(Request $request): JsonResponse
     {
-        return response()->json(['data' => BaiTap::danhSach($this->nguoiDung($request))]);
+        $user = $this->nguoiDung($request);
+        $ds = BaiTap::danhSach($user);
+        $ds['sets'] = KhoaNoiDung::choDanhSach($user, 'exercise', BaiTap::cacBo(), $ds['sets'], 'slug');
+
+        return response()->json(['data' => $ds]);
     }
 
     /** Sổ tay câu sai (G3 tuần 5). */

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Support\Ai\ChuNhap;
 use App\Support\De\LamDe;
+use App\Support\Goi\KhoaNoiDung;
 use App\Support\Noi\ChamBaiNoi;
 use App\Support\Noi\DeNoi;
 use Illuminate\Http\JsonResponse;
@@ -19,7 +20,9 @@ class BaiNoiController extends Controller
 {
     public function index(Request $request): JsonResponse
     {
-        return response()->json(['data' => DeNoi::danhSach($this->nguoiDung($request))]);
+        $user = $this->nguoiDung($request);
+
+        return response()->json(['data' => KhoaNoiDung::choDanhSach($user, 'speak', DeNoi::thuVien(), DeNoi::danhSach($user))]);
     }
 
     public function show(Request $request, string $id): JsonResponse

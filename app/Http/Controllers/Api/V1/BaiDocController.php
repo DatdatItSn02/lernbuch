@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Support\De\LamDe;
 use App\Support\Doc\BaiDoc;
+use App\Support\Goi\KhoaNoiDung;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -15,7 +16,9 @@ class BaiDocController extends Controller
 {
     public function index(Request $request): JsonResponse
     {
-        return response()->json(['data' => BaiDoc::danhSach($this->nguoiDung($request))]);
+        $user = $this->nguoiDung($request);
+
+        return response()->json(['data' => KhoaNoiDung::choDanhSach($user, 'read', BaiDoc::thuVien(), BaiDoc::danhSach($user))]);
     }
 
     public function show(Request $request, string $id): JsonResponse

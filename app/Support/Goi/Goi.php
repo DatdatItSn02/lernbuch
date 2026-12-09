@@ -38,6 +38,32 @@ final class Goi
         ];
     }
 
+    /**
+     * Cho màn Gói của tôi (G4 tuần 2): gói đang tính, bảng Free và Premium (gói bậc 2 công khai đầu tiên), các gói đang bán.
+     *
+     * @return array{plan: array<string, mixed>, compare: array{free: array{name: string, entitlements: array<string, mixed>}, premium: array{name: string, entitlements: array<string, mixed>}|null}, offers: list<array<string, mixed>>}
+     */
+    public static function bangSoSanh(User $user): array
+    {
+        $free = DB::table('plans')->where('code', 'free')->whereNull('deleted_at')->first(['id', 'name']);
+        $prem = DB::table('plans')->where('tier', '>=', 2)->where('is_public', 1)->whereNull('deleted_at')->orderBy('sort')->orderBy('id')->first(['id', 'name']);
+        $ban = DB::table('plans')->where('tier', '>=', 2)->where('is_public', 1)->where('is_active', 1)->where('price', '>', 0)->whereNull('deleted_at')
+            ->orderBy('sort')->orderBy('id')->get(['code', 'name', 'price', 'compare_at_price', 'period_unit', 'period_count', 'trial_days']);
+
+        return [
+            'plan' => self::cua($user),
+            'compare' => [
+                'free' => ['name' => (string) ($free->name ?? 'Free'), 'entitlements' => self::gop($free !== null ? [(int) $free->id] : [])],
+                'premium' => $prem !== null ? ['name' => (string) $prem->name, 'entitlements' => self::gop([(int) $prem->id])] : null,
+            ],
+            'offers' => $ban->map(fn ($g) => [
+                'code' => (string) $g->code, 'name' => (string) $g->name, 'price' => (int) $g->price,
+                'compare_at_price' => $g->compare_at_price !== null ? (int) $g->compare_at_price : null,
+                'period_unit' => (string) $g->period_unit, 'period_count' => (int) $g->period_count, 'trial_days' => (int) $g->trial_days,
+            ])->values()->all(),
+        ];
+    }
+
     /** Bậc đang tính cho một người (đã gồm gói mở tạm), không gộp quyền lợi: dùng để bỏ qua sớm khi đã mở hết. */
     public static function bac(User $user): int
     {

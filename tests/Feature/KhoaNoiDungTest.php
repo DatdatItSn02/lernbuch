@@ -1,6 +1,7 @@
 <?php
 
 use App\Support\Ai\TuChoiAi;
+use App\Support\Doc\BaiDoc;
 use App\Support\Goi\Goi;
 use App\Support\Goi\KhoaNoiDung;
 use Illuminate\Support\Facades\DB;
@@ -120,4 +121,27 @@ it('loc trả đúng tập mở cho cả 9 loại; chuDeKhoa đúng', function (
         DB::table('topics')->where('id', $cd->id)->update(['access_tier' => 1]);
         expect(KhoaNoiDung::chuDeKhoa($this->free))->not->toHaveKey((int) $cd->id);
     }
+});
+
+it('khoaTrong: bài đọc khoá là phần của đề luyện Free thì không nằm trong tập; Premium rỗng không truy vấn', function () {
+    $mo = taoBaiDoc();
+    $khoa = taoBaiDoc(['level' => 3]);
+    $phan = taoBaiDoc(['level' => 4]);
+    taoDeLuyen([['read', $phan, 25]], ['level' => 4, 'access_tier' => 1]);
+
+    expect(KhoaNoiDung::khoaTrong(BaiDoc::thuVien(), $this->free, 'read'))->toBe([$khoa => true])
+        ->and(KhoaNoiDung::khoaTrong(BaiDoc::thuVien(), ['tier' => 2, 'entitlements' => []], 'read'))->toBe([])
+        ->and(KhoaNoiDung::khoaTrong(BaiDoc::thuVien()->where('id', $mo), $this->free, 'read'))->toBe([]);
+});
+
+it('danhDau: đi được mảng lồng ba tầng; mảng không có cột thì để nguyên; tập rỗng trả nguyên; không lồng thì chỉ tầng đầu', function () {
+    $cay = [['slug' => 'nhom', 'parents' => [['slug' => 'vua', 'topics' => [['slug' => 'a'], ['slug' => 'b']]]]], ['ten' => 'khac']];
+    $ra = KhoaNoiDung::danhDau($cay, ['b' => true], 'slug');
+    expect($ra[0]['parents'][0]['topics'][1])->toBe(['slug' => 'b', 'locked' => true])
+        ->and($ra[0]['parents'][0]['topics'][0])->toBe(['slug' => 'a'])
+        ->and($ra[1])->toBe(['ten' => 'khac'])
+        ->and(KhoaNoiDung::danhDau($cay, [], 'slug'))->toBe($cay);
+
+    $ds = [['id' => 1, 'parts' => [['id' => 2]]], ['id' => 2]];
+    expect(KhoaNoiDung::danhDau($ds, [2 => true], 'id', false))->toBe([['id' => 1, 'parts' => [['id' => 2]]], ['id' => 2, 'locked' => true]]);
 });

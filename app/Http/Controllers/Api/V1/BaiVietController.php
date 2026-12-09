@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Support\Ai\ChuNhap;
 use App\Support\De\LamDe;
+use App\Support\Goi\KhoaNoiDung;
 use App\Support\Viet\ChamBaiViet;
 use App\Support\Viet\DeViet;
 use Illuminate\Http\JsonResponse;
@@ -19,7 +20,9 @@ class BaiVietController extends Controller
 {
     public function index(Request $request): JsonResponse
     {
-        return response()->json(['data' => DeViet::danhSach($this->nguoiDung($request))]);
+        $user = $this->nguoiDung($request);
+
+        return response()->json(['data' => KhoaNoiDung::choDanhSach($user, 'write', DeViet::thuVien(), DeViet::danhSach($user))]);
     }
 
     public function show(Request $request, string $id): JsonResponse

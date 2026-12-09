@@ -7,6 +7,7 @@ use App\Http\Middleware\KhachXemThu;
 use App\Support\Ai\CaiDatAi;
 use App\Support\De\LamDe;
 use App\Support\Doc\BaiDoc;
+use App\Support\Goi\KhoaNoiDung;
 use App\Support\Hoc\BoThe;
 use App\Support\Hoc\TheRieng;
 use App\Support\Nghe\BaiNghe;
@@ -32,8 +33,11 @@ class NgheController extends Controller
         $user = $this->nguoiDung($request);
         $cd = CaiDatAi::tatCa();
 
+        $ds = BaiNghe::danhSach($user);
+        $ds['library'] = KhoaNoiDung::choDanhSach($user, 'listen', BaiNghe::thuVien(), $ds['library']);
+
         return response()->json([
-            'data' => BaiNghe::danhSach($user),
+            'data' => $ds,
             'meta' => [
                 'limit' => BaiNghe::soDuocTao($user), 'can_create' => BaiNghe::taoDuoc($user),
                 'subtitles' => TaiPhuDe::bat() && ! KhachXemThu::la($user),

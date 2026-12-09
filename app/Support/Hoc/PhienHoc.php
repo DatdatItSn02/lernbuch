@@ -128,15 +128,17 @@ final class PhienHoc
      *
      * @return array{review: int, new: int}
      */
-    public static function conLai(User $user, ?stdClass $chuDe, bool $chiOn, string $cheDo = 'flashcard', ?stdClass $bo = null): array
+    /** @param  array<string, mixed>|null  $goi  gói khi còn nội dung khoá (G4 tuần 2): từ mới không lấy ở chủ đề khoá */
+    public static function conLai(User $user, ?stdClass $chuDe, bool $chiOn, string $cheDo = 'flashcard', ?stdClass $bo = null, ?array $goi = null): array
     {
+        $khoa = $goi !== null ? KhoaNoiDung::chuDeKhoa($goi) : [];
         $hetHom = LapLich::dauNgayMai(now()->getTimestamp(), $user->timezone);
         $on = self::locCheDo(self::denHan($user, $hetHom), $cheDo)->when($chuDe, fn (Builder $q, stdClass $t) => $q->where('cards.topic_id', $t->id))
             ->when($bo, fn (Builder $q, stdClass $b) => BoThe::trongBo($q, (int) $b->id))->count();
         $moi = match (true) {
-            $chiOn => 0,
+            $chiOn, $chuDe !== null && isset($khoa[(int) $chuDe->id]) => 0,
             $bo !== null => count(self::moiCuaBo($user, $bo, $cheDo)),
-            default => count(self::layTuMoi($user, $chuDe, false, $cheDo)[0]),
+            default => count(self::layTuMoi($user, $chuDe, false, $cheDo, $khoa)[0]),
         };
 
         return ['review' => min($on, self::ON_TOI_DA, self::onConLai($user) ?? self::ON_TOI_DA), 'new' => $moi];
@@ -185,11 +187,12 @@ final class PhienHoc
     /**
      * Từ mới của phiên tới, theo chủ đề đang học; không ghi gì (Hôm nay hiện số này).
      *
+     * @param  array<string, mixed>|null  $goi  gói khi còn nội dung khoá (G4 tuần 2): bỏ chủ đề khoá
      * @return array{0: list<int>, 1: stdClass|null} id thẻ, chủ đề có từ mới cuối cùng
      */
-    public static function xemTuMoi(User $user): array
+    public static function xemTuMoi(User $user, ?array $goi = null): array
     {
-        return self::layTuMoi($user, null, false);
+        return self::layTuMoi($user, null, false, 'flashcard', $goi !== null ? KhoaNoiDung::chuDeKhoa($goi) : []);
     }
 
     /**

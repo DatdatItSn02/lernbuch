@@ -5,6 +5,8 @@ namespace App\Support\Hoc;
 use App\Http\Middleware\KhachXemThu;
 use App\Models\User;
 use App\Models\UserSetting;
+use App\Support\Goi\Goi;
+use App\Support\Goi\KhoaNoiDung;
 use App\Support\KhoaHoc;
 use App\Support\LoTrinh\LoTrinh;
 use App\Support\LuyenTap\BaiTap;
@@ -34,8 +36,11 @@ final class HomNay
 
         $denHanMuc = PhienHoc::denHan($user, $mai)->selectRaw('p.box AS muc, COUNT(*) AS n')->groupBy('p.box')->pluck('n', 'muc');
         $denHanTheoMuc = array_map(fn (int $m) => (int) ($denHanMuc[$m] ?? 0), range(0, LapLich::MUC_TOI_DA));
-        [$moi, $chuDeMoi] = PhienHoc::xemTuMoi($user);
-        $dangHoc = $chuDeMoi ?? PhienHoc::chuDeDangHoc($user);
+        // G4 tuần 2: còn nội dung khoá theo gói thì không đếm, không gợi ý từ mới của chủ đề khoá
+        $goi = Goi::khiKhoa($user);
+        [$moi, $chuDeMoi] = PhienHoc::xemTuMoi($user, $goi);
+        $dangHoc = $chuDeMoi ?? ($goi === null ? PhienHoc::chuDeDangHoc($user) : null);
+        $khoaChuDe = $goi !== null ? array_keys(KhoaNoiDung::chuDeKhoa($goi)) : [];
 
         // G3 tuần 7: chuỗi không gãy vì ngày nghỉ, ngày lỡ dùng lượt đóng băng
         $dongBo = Chuoi::dongBo($user);
@@ -57,7 +62,8 @@ final class HomNay
             'levels' => PhienHoc::demTheoMuc(PhienHoc::theVaTienDo($user)),
             'new_next' => count($moi),
             // Từ chưa học còn lại của loại thẻ đang học (phiên lấy tiếp sang chủ đề kế): app tính lại số từ mới khi đổi số mỗi lượt
-            'new_available' => $dangHoc !== null ? PhienHoc::chuaHoc($user)->where('cards.collection', (string) $dangHoc->collection)->whereNotNull('cards.topic_id')->count() : 0,
+            'new_available' => $dangHoc !== null ? PhienHoc::chuaHoc($user)->where('cards.collection', (string) $dangHoc->collection)->whereNotNull('cards.topic_id')
+                ->when($khoaChuDe !== [], fn ($q) => $q->whereNotIn('cards.topic_id', $khoaChuDe))->count() : 0,
             'new_topic' => $dangHoc !== null ? [
                 ...NoiDung::tenGon($dangHoc),
                 'new' => PhienHoc::tienDoChuDe($user, $dangHoc)['new'],

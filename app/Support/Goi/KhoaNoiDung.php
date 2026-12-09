@@ -2,6 +2,7 @@
 
 namespace App\Support\Goi;
 
+use App\Models\User;
 use App\Support\Ai\TuChoiAi;
 use App\Support\NoiDung;
 use Illuminate\Database\Query\Builder;
@@ -147,6 +148,113 @@ final class KhoaNoiDung
         if (($goi['entitlements']['offline'] ?? false) !== true) {
             throw new TuChoiAi('can_goi', 403, ['kind' => 'offline', 'need' => 'premium']);
         }
+    }
+
+    /**
+     * Các dòng trong thư viện $thuVien đang khoá với gói này (G4 tuần 2): [giá trị $cot => true], đã trừ bài là phần của một đề
+     * luyện mở. Gói đã mở hết thì rỗng, không truy vấn.
+     *
+     * @param  array<string, mixed>  $goi
+     * @return array<int|string, true>
+     */
+    public static function khoaTrong(Builder $thuVien, array $goi, string $kind, string $cot = 'id'): array
+    {
+        [$bang] = self::bang($kind);
+
+        if (self::moHet($goi)) {
+            return [];
+        }
+
+        $tier = max(1, (int) ($goi['tier'] ?? 1));
+        $cap = self::cap($goi);
+        $q = (clone $thuVien)->where("{$bang}.access_tier", '>', $tier);
+
+        if (self::BANG[$kind][1]) {
+            $capMo = $kind === 'module' && in_array(1, $cap, true) ? [...$cap, 0] : $cap;
+            $q->where(fn (Builder $w) => $w->whereNull("{$bang}.level")->orWhereNotIn("{$bang}.level", $capMo === [] ? [-1] : $capMo));
+        }
+
+        if ($kind === 'listen') {
+            $q->whereNull("{$bang}.owner_user_id");
+        }
+
+        $dong = $q->get(["{$bang}.id", "{$bang}.{$cot} as khoa_cot"]);
+
+        if ($dong->isEmpty()) {
+            return [];
+        }
+
+        $moTheoDe = [];
+
+        if (in_array($kind, self::PHAN_DE, true)) {
+            $de = DB::table('exam_parts')->join('exam_sets', 'exam_sets.id', '=', 'exam_parts.set_id')
+                ->where('exam_parts.skill', $kind)->whereIn('exam_parts.content_id', $dong->pluck('id')->all())
+                ->where('exam_sets.status', 'published')->whereNull('exam_sets.deleted_at')->where('exam_sets.lang', NoiDung::LANG);
+            $moTheoDe = self::loc($de, $goi, 'exam')->pluck('exam_parts.content_id')->mapWithKeys(fn ($v) => [(int) $v => true])->all();
+        }
+
+        $ra = [];
+
+        foreach ($dong as $d) {
+            if (! isset($moTheoDe[(int) $d->id])) {
+                $ra[is_numeric($d->khoa_cot) ? (int) $d->khoa_cot : (string) $d->khoa_cot] = true;
+            }
+        }
+
+        return $ra;
+    }
+
+    /**
+     * Đánh dấu một danh sách cho người này: gói đã mở hết thì trả nguyên, không truy vấn gì.
+     *
+     * @param  array<int|string, mixed>  $ds
+     * @return array<int|string, mixed>
+     */
+    public static function choDanhSach(User $user, string $kind, Builder $thuVien, array $ds, string $cot = 'id', bool $longNhau = false): array
+    {
+        $goi = Goi::khiKhoa($user);
+
+        return $goi === null ? $ds : self::danhDau($ds, self::khoaTrong($thuVien, $goi, $kind, $cot), $cot, $longNhau);
+    }
+
+    /**
+     * Thêm 'locked' => true vào mọi mảng có khoá $cot mà giá trị nằm trong $khoa. $longNhau false: chỉ các phần tử ở tầng đầu.
+     *
+     * @param  array<int|string, mixed>  $duLieu
+     * @param  array<int|string, true>  $khoa
+     * @return array<int|string, mixed>
+     */
+    public static function danhDau(array $duLieu, array $khoa, string $cot = 'id', bool $longNhau = true): array
+    {
+        if ($khoa === []) {
+            return $duLieu;
+        }
+
+        if (array_key_exists($cot, $duLieu) && (is_int($duLieu[$cot]) || is_string($duLieu[$cot])) && isset($khoa[$duLieu[$cot]])) {
+            $duLieu['locked'] = true;
+        }
+
+        foreach ($duLieu as $k => $v) {
+            if (is_array($v)) {
+                $duLieu[$k] = $longNhau ? self::danhDau($v, $khoa, $cot) : self::danhDauMot($v, $khoa, $cot);
+            }
+        }
+
+        return $duLieu;
+    }
+
+    /**
+     * @param  array<int|string, mixed>  $muc
+     * @param  array<int|string, true>  $khoa
+     * @return array<int|string, mixed>
+     */
+    private static function danhDauMot(array $muc, array $khoa, string $cot): array
+    {
+        if (array_key_exists($cot, $muc) && (is_int($muc[$cot]) || is_string($muc[$cot])) && isset($khoa[$muc[$cot]])) {
+            $muc['locked'] = true;
+        }
+
+        return $muc;
     }
 
     /** @return array{0: string, 1: bool} */
