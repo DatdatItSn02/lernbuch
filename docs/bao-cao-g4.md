@@ -10,7 +10,7 @@ Kết quả đo có ngày trước 09/12 không được tính (chưa có code c
 
 ## Tóm tắt
 
-- G4 tuần 1 đến 4 và đợt 1 của cổng mở bán đã lên `main` 09/12 (bản `fc5e04e`, `/up` trả 200; migration của tuần 4 chạy sau khi máy chủ tự sao lưu; máy chủ 456 MB nhà cộng 54 MB database = 50% của 1 GB).
+- G4 tuần 1 đến 4 và đợt 1 của cổng mở bán đã lên `main` 09/12 (bản `fc5e04e`, sửa công cụ đo ở `b8dbf7a`; `/up` trả 200; migration của tuần 4 chạy sau khi máy chủ tự sao lưu; máy chủ 456 MB nhà cộng 54 MB database = 50% của 1 GB).
 - Web thật **chưa bán gì**: trạng thái bán vẫn tắt, công tắc "mở đủ chức năng" vẫn bật. Người học thấy: bản điều khoản `2026-12-10` (một dải mời đồng ý lại ở Hôm nay, không chặn học); trang `/vi/preise`, `/en/preise` có bảng Free và Premium và câu "sắp mở bán", chưa có giá.
 - Tự kiểm 18 mục: **13 đạt, 2 đạt một phần, 1 chưa đạt, 2 chưa chạy**.
   - Chưa đạt: Lighthouse `/app/hom-nay` P 88 vì xô lệch bố cục (CLS 0,21), **đã có từ cổng G5**, không do G4; 20 trang khác đạt, có `/vi/preise` (P 100) và `/app/goi` (P 97).
@@ -48,7 +48,7 @@ Kết quả đo có ngày trước 09/12 không được tính (chưa có code c
 | Số truy vấn ít đơn / 10.000 đơn | `GET goi` 26 / 27, `POST don` 13 / 11, webhook 15 / 15, doanh thu 6 / 6 |
 | Lighthouse (điện thoại, 21 trang) | 20/21 đạt; `/vi/preise` P 100, `/app/goi` P 97; `/app/hom-nay` P 88 |
 | ZAP | baseline (thụ động, web thật) và chủ động (bản dựng trong máy thử) đạt |
-| Kiểm từ ngoài | 15/17 lần đầu; webhook không chữ ký trả 503 (chưa có khoá SePay trên web thật, đúng); hai mục chưa đạt ghi ở dưới |
+| Kiểm từ ngoài | 16/17 (lần đầu 15/17, lỗi ở công cụ đo, đã sửa); còn HTTP chưa chuyển sang HTTPS (việc 22); webhook không chữ ký trả 503 vì web thật chưa có khoá SePay (đúng) |
 | Impeccable | 0 lỗi, 240 trang |
 | Máy chủ | 50% của 1 GB (deploy 09/12) |
 

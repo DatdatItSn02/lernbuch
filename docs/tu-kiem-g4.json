@@ -1,17 +1,17 @@
 {
  "ten": "Tự kiểm thử G4 (18 mục, cổng mở bán)",
- "luc": "2026-12-09T15:40:51+00:00",
+ "luc": "2026-12-09T16:20:50+00:00",
  "tong": {
   "dat": 13,
-  "dat_mot_phan": 1,
-  "chua_dat": 2,
+  "dat_mot_phan": 2,
+  "chua_dat": 1,
   "chua_chay": 2
  },
  "nguon_ket_qua_test": "ket-qua/php/ket-qua.tsv, ket-qua/web/ket-qua.tsv",
  "migration_moi": {
   "trang_thai": "dat",
   "bang_chung": [
-   "6/6 bước database của G0 đạt: Migrate lên, Khớp với schema.sql (0 khác biệt), Quy ước LoWo (không khoá ngoại, thời gian số nguyên), Migrate xuống hết, Sau khi xuống chỉ còn bảng migrations, Migrate lên lại (latest-ci-php.txt (commit fc5e04e, run 48329562915))"
+   "6/6 bước database của G0 đạt: Migrate lên, Khớp với schema.sql (0 khác biệt), Quy ước LoWo (không khoá ngoại, thời gian số nguyên), Migrate xuống hết, Sau khi xuống chỉ còn bảng migrations, Migrate lên lại (latest-ci-php.txt (commit b8dbf7a, run 48339391713))"
   ]
  },
  "muc": [
@@ -168,10 +168,10 @@
    "so": 12,
    "ten": "bảo mật đường thanh toán",
    "dat_khi": "test rà soát đạt; kiểm từ ngoài và ZAP đạt từ 09/12",
-   "trang_thai": "chua_dat",
+   "trang_thai": "dat_mot_phan",
    "bang_chung": [
     "tests/Feature/ThanhToanRaSoatTest.php: đạt 7 test",
-    "kiểm từ ngoài (09/12/2026): 15/17 đạt; chưa đạt: HTTP chuyển sang HTTPS, /api/v1/don/<mã> không đăng nhập không trả đơn (401, 403 hoặc 404)",
+    "kiểm từ ngoài (09/12/2026): 16/17 đạt; còn: HTTP chuyển sang HTTPS (việc 22 của bạn)",
     "bảo mật: đạt (gitleaks 0, baseline đạt, chủ động đạt) (09/12/2026, latest-cong-beta-cong-beta-zap.txt (commit fc5e04e, run 48333075444))"
    ],
    "ghi_chu": ""
