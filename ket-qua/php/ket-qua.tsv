@@ -976,7 +976,7 @@ dat	pest	-	tests/Feature/DonKhachTest.php	không có tài khoản khách thì t�
 dat	pest	-	tests/Feature/DonThuTest.php	tiếng Việt: tiêu đề, số tiền có dấu chấm, giờ theo múi giờ người nhận, hạn, nút tới biên nhận
 dat	pest	-	tests/Feature/DonThuTest.php	tiếng Anh và gói trọn đời
 dat	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	mọi route api có tham số đều có trong bảng, và bảng không có route đã bỏ
-hong	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	test được dẫn tên có thật, đúng tên
+dat	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	test được dẫn tên có thật, đúng tên
 dat	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	thẻ riêng của người A: người B đọc, tạm ngưng đều 404, không ghi gì; chính A thì được
 dat	pest	-	tests/Feature/DungLuongTest.php	in dung lượng database và số bảng, rồi số nội dung đã xuất bản, theo dạng deploy ghi lại
 dat	pest	-	tests/Feature/DungLuongTest.php	không đo được database thì báo lỗi mà không lộ chi tiết kết nối
