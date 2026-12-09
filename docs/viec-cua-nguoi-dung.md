@@ -274,6 +274,14 @@ Làm theo `docs/huong-dan-sepay.md`, phần A và B: đăng ký SePay, nối tà
 
 1: giá ba gói (nhập ở Gói và quyền lợi; cần trước khi chạy thử). 6: chính sách hoàn tiền (cần trước tuần 4). 7: hình thức kinh doanh và thuế, hỏi kế toán: hiện web chỉ gửi "biên nhận thanh toán", chưa xuất hoá đơn.
 
+## 45. Xem nhóm Bán hàng trong quản trị (sau khi G4 tuần 4 lên web)
+
+`/admin` → Bán hàng: **Đơn hàng** (xem đơn, ghi hoàn tiền, ghi giao dịch tay, huỷ đơn chờ), **Giao dịch** (thẻ "Chưa khớp": tiền về mà khách ghi sai nội dung hoặc trả thiếu; bấm "Khớp vào đơn" rồi nhập mã `LB…`), **Mã giảm giá**, **Doanh thu** (tải CSV theo tháng). Hoàn tiền: bạn tự chuyển cho khách ở app ngân hàng, rồi bấm "Ghi hoàn tiền" để hệ thống ghi lại và thu hồi gói. Dùng thử Premium đang tắt; bật ở Hệ thống → Thanh toán khi mở bán. Nếu đã chạy thử Test mode (việc 43): thử thêm một ca trả thiếu rồi khớp tay.
+
+## 46. Quyết định 4, 6, 7 của G4 (cần trước cổng mở bán)
+
+4: ngày tắt công tắc "mở đủ chức năng" và ưu đãi cho người beta (vd một mã giảm giá riêng, hoặc cấp tay vài tháng). 6: chính sách hoàn tiền viết vào điều khoản mua bán (vd hoàn đủ trong 7 ngày đầu nếu chưa dùng quá mức nào đó). 7: hình thức kinh doanh và thuế. Làm xong việc 41 đến 43 thì nhắn Claude để soạn cổng mở bán.
+
 ## Nhắc thêm
 
 - Giao diện đăng nhập trên web thật vẫn đang tắt tạm theo yêu cầu của bạn (khách vào thẳng bằng tài khoản xem thử); bật lại theo mục 10.
