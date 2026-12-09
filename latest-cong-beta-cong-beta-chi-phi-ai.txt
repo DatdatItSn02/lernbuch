@@ -1,5 +1,5 @@
 workflow: cong-beta  job: cong-beta-chi-phi-ai  status: success
-commit: d9bbb2bda465cdf78ff73e9c4a7cc59887304218  ref: main  run: 48141323622
+commit: d9bbb2bda465cdf78ff73e9c4a7cc59887304218  ref: main  run: 48201488805
 
 ✔ app:chi-phi-ai chạy được trên web thật
 
@@ -8,7 +8,7 @@ commit: d9bbb2bda465cdf78ff73e9c4a7cc59887304218  ref: main  run: 48141323622
 · đơn giá từ ai-thu-g5/ket-qua.json
 ✔ app:chi-phi-ai chạy được trên web thật
 {
-    "luc": "2026-12-08T19:23:15+00:00",
+    "luc": "2026-12-09T01:03:46+00:00",
     "thang": [
         {
             "thang": "12/2026",
@@ -80,8 +80,8 @@ commit: d9bbb2bda465cdf78ff73e9c4a7cc59887304218  ref: main  run: 48141323622
     "don_gia": {
         "micro": {
             "ai_daily": 274,
-            "writing_daily": 1143,
-            "speaking_daily": 1067,
+            "writing_daily": 1060,
+            "speaking_daily": 1093,
             "transcribe_daily": 18261
         },
         "nguon": {
@@ -94,7 +94,7 @@ commit: d9bbb2bda465cdf78ff73e9c4a7cc59887304218  ref: main  run: 48141323622
     "theo_han_muc": {
         "free": {
             "tran": {
-                "micro": 638790,
+                "micro": 637080,
                 "azure_giay": 2100,
                 "luot": {
                     "ai_daily": 90,
@@ -107,7 +107,7 @@ commit: d9bbb2bda465cdf78ff73e9c4a7cc59887304218  ref: main  run: 48141323622
                 "khong_gioi_han": []
             },
             "deu": {
-                "micro": 414900,
+                "micro": 413760,
                 "azure_giay": 1300,
                 "luot": {
                     "ai_daily": 20,
@@ -120,7 +120,7 @@ commit: d9bbb2bda465cdf78ff73e9c4a7cc59887304218  ref: main  run: 48141323622
                 "khong_gioi_han": []
             },
             "nhe": {
-                "micro": 165960,
+                "micro": 165504,
                 "azure_giay": 520,
                 "luot": {
                     "ai_daily": 8,
@@ -135,7 +135,7 @@ commit: d9bbb2bda465cdf78ff73e9c4a7cc59887304218  ref: main  run: 48141323622
         },
         "premium_1m": {
             "tran": {
-                "micro": 3813150,
+                "micro": 3796050,
                 "azure_giay": 21000,
                 "luot": {
                     "ai_daily": 1500,
@@ -148,7 +148,7 @@ commit: d9bbb2bda465cdf78ff73e9c4a7cc59887304218  ref: main  run: 48141323622
                 "khong_gioi_han": []
             },
             "deu": {
-                "micro": 945240,
+                "micro": 941820,
                 "azure_giay": 4200,
                 "luot": {
                     "ai_daily": 300,
@@ -161,7 +161,7 @@ commit: d9bbb2bda465cdf78ff73e9c4a7cc59887304218  ref: main  run: 48141323622
                 "khong_gioi_han": []
             },
             "nhe": {
-                "micro": 174728,
+                "micro": 174272,
                 "azure_giay": 560,
                 "luot": {
                     "ai_daily": 40,
