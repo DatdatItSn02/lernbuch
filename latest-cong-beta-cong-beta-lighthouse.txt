@@ -1,51 +1,59 @@
 workflow: cong-beta  job: cong-beta-lighthouse  status: failure
-commit: 29b6a123e2d025e4d9d43de55d10dc05f9a444bd  ref: main  run: 48208067846
+commit: fc5e04efeb20be1c38c62fa46340ca15fd306921  ref: main  run: 48333068405
 
-✔ /: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 0 ms · CLS 0,00 · máy chủ 176 ms
-✔ /dieu-khoan: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 0 ms · CLS 0,01 · máy chủ 173 ms
-✘ /app/hom-nay: P 88 · A 100 · B 100 · LCP 2,3 s · TBT 15 ms · CLS 0,21 · máy chủ 317 ms (P 88 < 90; do app)
-✔ /app/chu-de: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 46 ms · CLS 0,01 · máy chủ 321 ms
-✔ /app/chu-de/ngoai-hinh-voc-dang-tu-vung: P 98 · A 100 · B 100 · LCP 2,3 s · TBT 31 ms · CLS 0,00 · máy chủ 322 ms
-✔ /app/tu/1435: P 98 · A 100 · B 100 · LCP 2,3 s · TBT 10 ms · CLS 0,00 · máy chủ 316 ms
-✔ /app/ngu-phap: P 95 · A 100 · B 100 · LCP 2,4 s · TBT 91 ms · CLS 0,10 · máy chủ 321 ms
-✔ /app/ngu-phap/quick: P 98 · A 100 · B 100 · LCP 2,3 s · TBT 11 ms · CLS 0,00 · máy chủ 316 ms
-✔ /app/hoc: P 98 · A 100 · B 100 · LCP 2,3 s · TBT 0 ms · CLS 0,00 · máy chủ 318 ms
-✔ /app/cai-dat: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 8 ms · CLS 0,04 · máy chủ 316 ms
-✔ /app/lo-trinh: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 6 ms · CLS 0,00 · máy chủ 318 ms
-✔ /app/bai-tap: P 98 · A 100 · B 100 · LCP 0,8 s · TBT 153 ms · CLS 0,00 · máy chủ 327 ms
-✔ /app/nghe: P 98 · A 100 · B 100 · LCP 2,4 s · TBT 9 ms · CLS 0,00 · máy chủ 324 ms
-✔ /app/nghe/1: P 98 · A 100 · B 100 · LCP 2,3 s · TBT 6 ms · CLS 0,02 · máy chủ 314 ms
-✔ /app/doc: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 6 ms · CLS 0,00 · máy chủ 316 ms
-✔ /app/viet: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 5 ms · CLS 0,00 · máy chủ 318 ms
-✔ /app/noi: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 7 ms · CLS 0,00 · máy chủ 321 ms
-✔ /app/de-luyen: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 5 ms · CLS 0,00 · máy chủ 323 ms
-✔ /app/bo-the: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 10 ms · CLS 0,00 · máy chủ 323 ms
-KẾT QUẢ Lighthouse: 18/19 trang đạt, 1 trang chưa có nội dung (P ≥ 90, A ≥ 95, B ≥ 90, trung vị 3 lần)
+✔ /: P 100 · A 100 · B 100 · LCP 0,9 s · TBT 0 ms · CLS 0,00 · máy chủ 179 ms
+✔ /dieu-khoan: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 0 ms · CLS 0,00 · máy chủ 181 ms
+✘ /app/hom-nay: P 88 · A 100 · B 100 · LCP 2,3 s · TBT 7 ms · CLS 0,21 · máy chủ 342 ms (P 88 < 90; do app)
+✔ /app/chu-de: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 31 ms · CLS 0,00 · máy chủ 339 ms
+✔ /app/chu-de/ngoai-hinh-voc-dang-tu-vung: P 97 · A 100 · B 100 · LCP 2,4 s · TBT 16 ms · CLS 0,00 · máy chủ 332 ms
+✔ /app/tu/1435: P 98 · A 100 · B 100 · LCP 2,3 s · TBT 9 ms · CLS 0,00 · máy chủ 348 ms
+✔ /app/ngu-phap: P 94 · A 100 · B 100 · LCP 2,6 s · TBT 78 ms · CLS 0,10 · máy chủ 339 ms
+✔ /app/ngu-phap/quick: P 98 · A 100 · B 100 · LCP 2,3 s · TBT 4 ms · CLS 0,00 · máy chủ 337 ms
+✔ /app/hoc: P 98 · A 100 · B 100 · LCP 2,3 s · TBT 0 ms · CLS 0,00 · máy chủ 340 ms
+✔ /app/cai-dat: P 99.5 · A 100 · B 100 · LCP 0,8 s · TBT 6 ms · CLS 0,04 · máy chủ 329 ms
+✔ /app/lo-trinh: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 6 ms · CLS 0,00 · máy chủ 338 ms
+✔ /app/bai-tap: P 99 · A 100 · B 100 · LCP 0,8 s · TBT 114 ms · CLS 0,00 · máy chủ 338 ms
+✔ /app/nghe: P 98 · A 100 · B 100 · LCP 2,4 s · TBT 9 ms · CLS 0,00 · máy chủ 336 ms
+✔ /app/nghe/1: P 98 · A 100 · B 100 · LCP 2,4 s · TBT 6 ms · CLS 0,02 · máy chủ 341 ms
+✔ /app/doc: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 4 ms · CLS 0,00 · máy chủ 333 ms
+✔ /app/viet: P 100 · A 100 · B 100 · LCP 0,9 s · TBT 4 ms · CLS 0,00 · máy chủ 327 ms
+✔ /app/noi: P 100 · A 100 · B 100 · LCP 0,9 s · TBT 3 ms · CLS 0,00 · máy chủ 334 ms
+✔ /app/de-luyen: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 4 ms · CLS 0,00 · máy chủ 340 ms
+✔ /app/bo-the: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 3 ms · CLS 0,00 · máy chủ 343 ms
+✔ /vi/preise: P 100 · A 100 · B 100 · LCP 1,0 s · TBT 0 ms · CLS 0,00 · máy chủ 340 ms
+✔ /app/goi: P 97 · A 100 · B 100 · LCP 2,4 s · TBT 5 ms · CLS 0,00 · máy chủ 333 ms
+KẾT QUẢ Lighthouse: 20/21 trang đạt, 1 trang chưa có nội dung (P ≥ 90, A ≥ 95, B ≥ 90, trung vị 3 lần)
 
 ----- cuối log -----
-✔ /: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 0 ms · CLS 0,00 · máy chủ 176 ms
-✔ /dieu-khoan: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 0 ms · CLS 0,01 · máy chủ 173 ms
-✘ /app/hom-nay: P 88 · A 100 · B 100 · LCP 2,3 s · TBT 15 ms · CLS 0,21 · máy chủ 317 ms (P 88 < 90; do app)
-✔ /app/chu-de: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 46 ms · CLS 0,01 · máy chủ 321 ms
-✔ /app/chu-de/ngoai-hinh-voc-dang-tu-vung: P 98 · A 100 · B 100 · LCP 2,3 s · TBT 31 ms · CLS 0,00 · máy chủ 322 ms
-✔ /app/tu/1435: P 98 · A 100 · B 100 · LCP 2,3 s · TBT 10 ms · CLS 0,00 · máy chủ 316 ms
-✔ /app/ngu-phap: P 95 · A 100 · B 100 · LCP 2,4 s · TBT 91 ms · CLS 0,10 · máy chủ 321 ms
-✔ /app/ngu-phap/quick: P 98 · A 100 · B 100 · LCP 2,3 s · TBT 11 ms · CLS 0,00 · máy chủ 316 ms
+✔ /: P 100 · A 100 · B 100 · LCP 0,9 s · TBT 0 ms · CLS 0,00 · máy chủ 179 ms
+✔ /dieu-khoan: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 0 ms · CLS 0,00 · máy chủ 181 ms
+✘ /app/hom-nay: P 88 · A 100 · B 100 · LCP 2,3 s · TBT 7 ms · CLS 0,21 · máy chủ 342 ms (P 88 < 90; do app)
+✔ /app/chu-de: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 31 ms · CLS 0,00 · máy chủ 339 ms
+✔ /app/chu-de/ngoai-hinh-voc-dang-tu-vung: P 97 · A 100 · B 100 · LCP 2,4 s · TBT 16 ms · CLS 0,00 · máy chủ 332 ms
+✔ /app/tu/1435: P 98 · A 100 · B 100 · LCP 2,3 s · TBT 9 ms · CLS 0,00 · máy chủ 348 ms
 Runtime error encountered: Something went wrong with recording the trace over your page load. Please run Lighthouse again. (NO_NAVSTART)
-✔ /app/hoc: P 98 · A 100 · B 100 · LCP 2,3 s · TBT 0 ms · CLS 0,00 · máy chủ 318 ms
-✔ /app/cai-dat: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 8 ms · CLS 0,04 · máy chủ 316 ms
-✔ /app/lo-trinh: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 6 ms · CLS 0,00 · máy chủ 318 ms
-✔ /app/bai-tap: P 98 · A 100 · B 100 · LCP 0,8 s · TBT 153 ms · CLS 0,00 · máy chủ 327 ms
-✔ /app/nghe: P 98 · A 100 · B 100 · LCP 2,4 s · TBT 9 ms · CLS 0,00 · máy chủ 324 ms
-✔ /app/nghe/1: P 98 · A 100 · B 100 · LCP 2,3 s · TBT 6 ms · CLS 0,02 · máy chủ 314 ms
-✔ /app/doc: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 6 ms · CLS 0,00 · máy chủ 316 ms
+✔ /app/ngu-phap: P 94 · A 100 · B 100 · LCP 2,6 s · TBT 78 ms · CLS 0,10 · máy chủ 339 ms
+✔ /app/ngu-phap/quick: P 98 · A 100 · B 100 · LCP 2,3 s · TBT 4 ms · CLS 0,00 · máy chủ 337 ms
+✔ /app/hoc: P 98 · A 100 · B 100 · LCP 2,3 s · TBT 0 ms · CLS 0,00 · máy chủ 340 ms
+Runtime error encountered: Something went wrong with recording the trace over your page load. Please run Lighthouse again. (NO_NAVSTART)
+✔ /app/cai-dat: P 99.5 · A 100 · B 100 · LCP 0,8 s · TBT 6 ms · CLS 0,04 · máy chủ 329 ms
+Runtime error encountered: Something went wrong with recording the trace over your page load. Please run Lighthouse again. (NO_NAVSTART)
+Runtime error encountered: Something went wrong with recording the trace over your page load. Please run Lighthouse again. (NO_NAVSTART)
+✔ /app/lo-trinh: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 6 ms · CLS 0,00 · máy chủ 338 ms
+Runtime error encountered: Something went wrong with recording the trace over your page load. Please run Lighthouse again. (NO_NAVSTART)
+✔ /app/bai-tap: P 99 · A 100 · B 100 · LCP 0,8 s · TBT 114 ms · CLS 0,00 · máy chủ 338 ms
+Runtime error encountered: Something went wrong with recording the trace over your page load. Please run Lighthouse again. (NO_NAVSTART)
+✔ /app/nghe: P 98 · A 100 · B 100 · LCP 2,4 s · TBT 9 ms · CLS 0,00 · máy chủ 336 ms
+✔ /app/nghe/1: P 98 · A 100 · B 100 · LCP 2,4 s · TBT 6 ms · CLS 0,02 · máy chủ 341 ms
+✔ /app/doc: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 4 ms · CLS 0,00 · máy chủ 333 ms
 – /app/doc/<id>: chưa có nội dung trên web thật
-✔ /app/viet: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 5 ms · CLS 0,00 · máy chủ 318 ms
+✔ /app/viet: P 100 · A 100 · B 100 · LCP 0,9 s · TBT 4 ms · CLS 0,00 · máy chủ 327 ms
+✔ /app/noi: P 100 · A 100 · B 100 · LCP 0,9 s · TBT 3 ms · CLS 0,00 · máy chủ 334 ms
+✔ /app/de-luyen: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 4 ms · CLS 0,00 · máy chủ 340 ms
 Runtime error encountered: Something went wrong with recording the trace over your page load. Please run Lighthouse again. (NO_NAVSTART)
-✔ /app/noi: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 7 ms · CLS 0,00 · máy chủ 321 ms
+✔ /app/bo-the: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 3 ms · CLS 0,00 · máy chủ 343 ms
+✔ /vi/preise: P 100 · A 100 · B 100 · LCP 1,0 s · TBT 0 ms · CLS 0,00 · máy chủ 340 ms
 Runtime error encountered: Something went wrong with recording the trace over your page load. Please run Lighthouse again. (NO_NAVSTART)
-✔ /app/de-luyen: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 5 ms · CLS 0,00 · máy chủ 323 ms
 Runtime error encountered: Something went wrong with recording the trace over your page load. Please run Lighthouse again. (NO_NAVSTART)
-Runtime error encountered: Something went wrong with recording the trace over your page load. Please run Lighthouse again. (NO_NAVSTART)
-✔ /app/bo-the: P 100 · A 100 · B 100 · LCP 0,8 s · TBT 10 ms · CLS 0,00 · máy chủ 323 ms
-KẾT QUẢ Lighthouse: 18/19 trang đạt, 1 trang chưa có nội dung (P ≥ 90, A ≥ 95, B ≥ 90, trung vị 3 lần)
+✔ /app/goi: P 97 · A 100 · B 100 · LCP 2,4 s · TBT 5 ms · CLS 0,00 · máy chủ 333 ms
+KẾT QUẢ Lighthouse: 20/21 trang đạt, 1 trang chưa có nội dung (P ≥ 90, A ≥ 95, B ≥ 90, trung vị 3 lần)
