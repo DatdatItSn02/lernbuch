@@ -679,6 +679,10 @@ dat	pest	-	tests/Feature/CaiDatHocTest.php	xu mỗi lượt: Tốt, Dễ đủ x
 dat	pest	-	tests/Feature/CaiDatHocTest.php	xu theo chế độ khớp bảng dùng chung với app (tests/chung/xu-che-do.json), đủ 7 chế độ học và Điền câu
 dat	pest	-	tests/Feature/CaiDatHocTest.php	G3 tuần 4: khối Lịch ôn chỉ đọc, ghi lịch đang dùng và số thẻ đã có trạng thái FSRS
 dat	pest	-	tests/Feature/CaiDatHocTest.php	G3 tuần 7: khối Nhắc học lưu công tắc và trần thư, ghi nhật ký; trần ngoài khoảng thì báo lỗi; giá trị hỏng thì dùng mặc định
+hong	pest	-	tests/Feature/CapGoiTest.php	cấp 30 ngày ra dòng đúng; lần hai nối tiếp hạn cũ; trọn đời không có hạn; có nhật ký; route khoá mở ra
+dat	pest	-	tests/Feature/CapGoiTest.php	lỗi khi cấp: thiếu ghi chú, số ngày 0, gói free, chỗ học trung tâm; nhân viên và khách xem thử không cấp được
+dat	pest	-	tests/Feature/CapGoiTest.php	thu hồi: status revoked, canceled_at, lý do vào ghi chú, nhật ký; route lại 403; thiếu lý do báo lỗi
+dat	pest	-	tests/Feature/CapGoiTest.php	quyền: content_editor không vào được trang người học; support thấy nút cấp, chưa có gói thì không có nút thu hồi
 dat	pest	-	tests/Feature/CauSaiTest.php	danh sách: đúng điều kiện, mới sai trước, đủ trường; đếm ở sổ tay
 dat	pest	-	tests/Feature/CauSaiTest.php	Đã hiểu: câu rời danh sách, rời phiên Ôn câu sai và số weak; hoàn tác; sai lại thì quay về
 dat	pest	-	tests/Feature/CauSaiTest.php	trả lời đúng hai lần liền thì câu tự rời sổ; lần đúng không gỡ "Đã hiểu"
@@ -952,11 +956,18 @@ dat	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	test được dẫn tên có th
 dat	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	thẻ riêng của người A: người B đọc, tạm ngưng đều 404, không ghi gì; chính A thì được
 dat	pest	-	tests/Feature/DungLuongTest.php	in dung lượng database và số bảng, rồi số nội dung đã xuất bản, theo dạng deploy ghi lại
 dat	pest	-	tests/Feature/DungLuongTest.php	không đo được database thì báo lỗi mà không lộ chi tiết kết nối
+dat	pest	-	tests/Feature/GoiNoiDungQuanTriTest.php	ô, cột, bộ lọc, hành động hàng loạt có ở cả 9 trang nội dung; động từ thì không
+dat	pest	-	tests/Feature/GoiNoiDungQuanTriTest.php	sửa một bài đọc thành Free; bộ lọc Free; đặt hàng loạt đổi đúng các dòng, một dòng nhật ký
+dat	pest	-	tests/Feature/GoiNoiDungQuanTriTest.php	chủ đề: đặt Free cho nhóm lớn kéo theo mọi chủ đề con; người không có quyền nội dung không vào được
 dat	pest	-	tests/Feature/GoiPhienHocTest.php	chế độ ngoài gói 403 kind mode; chủ đề khoá 403, chỉ ôn thì được; tải chủ đề 403 kind offline
 dat	pest	-	tests/Feature/GoiPhienHocTest.php	không nêu chủ đề: từ mới chỉ từ chủ đề mở; chủ đề đang học bị khoá thì sang chủ đề mở kế tiếp; khoá hết thì 0 từ mới
 dat	pest	-	tests/Feature/GoiPhienHocTest.php	thẻ đến hạn của chủ đề khoá vẫn có trong phiên; lượt chấm của thẻ khoá, chế độ ngoài gói vẫn ghi
-hong	pest	-	tests/Feature/GoiPhienHocTest.php	bài tập: bộ khoá 403; không nêu bộ thì không có câu của bộ khoá; tải bộ 403 offline; ghi kết quả của bộ khoá vẫn được
+dat	pest	-	tests/Feature/GoiPhienHocTest.php	bài tập: bộ khoá 403; không nêu bộ thì không có câu của bộ khoá; tải bộ 403 offline; ghi kết quả của bộ khoá vẫn được
 dat	pest	-	tests/Feature/GoiPhienHocTest.php	GET toi có plan đúng với Goi::cua: Free khi tắt công tắc, Premium, công tắc bật
+dat	pest	-	tests/Feature/GoiQuanTriTest.php	danh sách có 5 gói, không có nút tạo, xoá; vai trò không có plans.manage 403
+dat	pest	-	tests/Feature/GoiQuanTriTest.php	sửa giá, mô tả, một quyền lợi: chỉ dòng đó có nhật ký, updated_by đúng; QuyenLoi::so của người Free ra số mới
+dat	pest	-	tests/Feature/GoiQuanTriTest.php	lỗi: giá gạch không lớn hơn giá; số ngoài khoảng; modes thiếu flashcard; free không đổi được giá
+dat	pest	-	tests/Feature/GoiQuanTriTest.php	SuaGoi::luu kiểm từng loại; không đổi thì không ghi; levels xếp tăng dần
 dat	pest	-	tests/Feature/GoiTest.php	không có gói thì free; có gói đang chạy thì đúng mã, hạn; gói hết hạn, chưa bắt đầu, bị thu hồi thì không tính
 dat	pest	-	tests/Feature/GoiTest.php	hai gói thì lấy bậc cao rồi hạn xa; trọn đời hạn null; quyền lợi gộp số lớn nhất
 dat	pest	-	tests/Feature/GoiTest.php	công tắc bật: open_access, bậc 2, quyền lợi theo gói mở, mã vẫn là gói riêng; gói mở không có thật thì như tắt
@@ -1184,6 +1195,9 @@ dat	pest	-	tests/Feature/MauQuanTriTest.php	chữ màu (bậc 600 trên nền tr
 dat	pest	-	tests/Feature/MauQuanTriTest.php	chữ màu (bậc 600 trên nền trắng, bậc 400 trên nền tối slate-900, slate-800) đạt 4.5:1; bậc sáng dần đều with data set "('warning')"
 dat	pest	-	tests/Feature/MauQuanTriTest.php	chữ màu (bậc 600 trên nền trắng, bậc 400 trên nền tối slate-900, slate-800) đạt 4.5:1; bậc sáng dần đều with data set "('info')"
 dat	pest	-	tests/Feature/MauQuanTriTest.php	primary bậc 600 đúng mực tím của app; bảng Filament tự sinh từ mã màu thì nút ở giao diện tối dưới 4.5:1 (lý do phải đổi)
+dat	pest	-	tests/Feature/MoDuChucNangTest.php	xemTruoc đếm đúng người về Free, người có gói, người vượt hạn, nội dung Free; nhân viên và khách không tính
+hong	pest	-	tests/Feature/MoDuChucNangTest.php	không có nút tắt; luu(false) ném lỗi; admin xem được, không đổi được; support 403
+dat	pest	-	tests/Feature/MoDuChucNangTest.php	công tắc đang tắt: quản trị cao nhất bật lại được, có nhật ký; admin không thấy nút, gọi thẳng thì ném lỗi
 dat	pest	-	tests/Feature/NgheApiTest.php	tạo, xem, sửa, xoá đường dẫn riêng; xem chỉ mình mình có lời thoại để sửa
 dat	pest	-	tests/Feature/NgheApiTest.php	bài nghe riêng của người khác, bài nháp, đã ẩn, đã xoá: 404 ở xem, sửa, xoá, gửi kết quả; không thấy trong danh sách (mục tự kiểm 3, 5)
 dat	pest	-	tests/Feature/NgheApiTest.php	khách xem thử: xem thư viện được, phần của tôi rỗng; tạo, gửi kết quả 403
