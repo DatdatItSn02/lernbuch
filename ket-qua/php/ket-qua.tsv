@@ -966,7 +966,7 @@ dat	pest	-	tests/Feature/DoViecHocTest.php	chỉ làm bài tập cũng là ngày
 dat	pest	-	tests/Feature/DoViecHocTest.php	không có ai: số 0, trung bình null
 dat	pest	-	tests/Feature/DoViecHocTest.php	lệnh in bảng và --json hợp lệ
 dat	pest	-	tests/Feature/DoViecHocTest.php	trang quản trị: users.view mở được, thấy số; thiếu quyền 403
-hong	pest	-	tests/Feature/DoanhThuTest.php	số của tháng đúng; ranh giới tháng theo giờ Việt Nam; đơn tháng trước không tính
+dat	pest	-	tests/Feature/DoanhThuTest.php	số của tháng đúng; ranh giới tháng theo giờ Việt Nam; đơn tháng trước không tính
 dat	pest	-	tests/Feature/DoanhThuTest.php	tháng sai khuôn dùng tháng này
 dat	pest	-	tests/Feature/DonApiTest.php	tạo đơn đúng mọi cột; gọi lại trả đơn cũ 200; đổi giá thì đơn mới, đơn cũ giữ giá cũ
 dat	pest	-	tests/Feature/DonApiTest.php	lỗi: bán tắt thì 403 chua_ban và bảng orders vẫn rỗng
@@ -1252,8 +1252,8 @@ dat	pest	-	tests/Feature/MaGiamGiaQuanTriTest.php	tạo: mã viết hoa, ngày l
 dat	pest	-	tests/Feature/MaGiamGiaQuanTriTest.php	lỗi: mã trùng, phần trăm 91, số tiền 500, ngày sai khuôn, ngày không có thật with data set "dataset "trùng""
 dat	pest	-	tests/Feature/MaGiamGiaQuanTriTest.php	lỗi: mã trùng, phần trăm 91, số tiền 500, ngày sai khuôn, ngày không có thật with data set "dataset "91%""
 dat	pest	-	tests/Feature/MaGiamGiaQuanTriTest.php	lỗi: mã trùng, phần trăm 91, số tiền 500, ngày sai khuôn, ngày không có thật with data set "dataset "500 đ""
-hong	pest	-	tests/Feature/MaGiamGiaQuanTriTest.php	lỗi: mã trùng, phần trăm 91, số tiền 500, ngày sai khuôn, ngày không có thật with data set "dataset "sai khuôn""
-hong	pest	-	tests/Feature/MaGiamGiaQuanTriTest.php	lỗi: mã trùng, phần trăm 91, số tiền 500, ngày sai khuôn, ngày không có thật with data set "dataset "không có thật""
+dat	pest	-	tests/Feature/MaGiamGiaQuanTriTest.php	lỗi: mã trùng, phần trăm 91, số tiền 500, ngày sai khuôn, ngày không có thật with data set "dataset "sai khuôn""
+dat	pest	-	tests/Feature/MaGiamGiaQuanTriTest.php	lỗi: mã trùng, phần trăm 91, số tiền 500, ngày sai khuôn, ngày không có thật with data set "dataset "không có thật""
 dat	pest	-	tests/Feature/MaGiamGiaTest.php	giam: phần trăm làm tròn xuống, số tiền không quá giá
 dat	pest	-	tests/Feature/MaGiamGiaTest.php	tim: nhận viết thường, có dấu cách; mã days, tắt, đã xoá, sai khuôn thì null
 dat	pest	-	tests/Feature/MaGiamGiaTest.php	kiem: đúng từng mã lỗi theo thứ tự
