@@ -20,7 +20,8 @@ NGAY=$(date -u +%Y%m%d)
 ghi_json() {
     python3 - "$KQ/ket-qua.json" <<PY
 import json, sys
-json.dump({'dat': bool($DAT), 'ngay': '$NGAY', 'byte': int('${CO:-0}' or 0), 'tuoi_gio': (None if '$TUOI' == '' else float('$TUOI'))},
+from datetime import datetime, timezone
+json.dump({'dat': bool($DAT), 'luc': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'ngay': '$NGAY', 'byte': int('${CO:-0}' or 0), 'tuoi_gio': (None if '$TUOI' == '' else float('$TUOI'))},
           open(sys.argv[1], 'w'), indent=2)
 PY
 }
