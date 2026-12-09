@@ -9,6 +9,7 @@ import { KHO_API, cacGoi, datLaiOfflineChoTest, giuPhien, phamVi, phienDoCon, ta
 import { SETTINGS_KEY, StoreProvider } from '../state/store';
 import { giaApi, toiMau } from '../../test/fakeApi';
 import { giaCaches } from '../../test/fakeCaches';
+import { toiBeta, toiFree } from '../../test/goiGia';
 import { phienMau, theHoc } from '../../test/noiDungGia';
 import { renderApp, renderAppCoTaiKhoan } from '../../test/render';
 
@@ -357,5 +358,34 @@ describe('Cài đặt: tiếng giao diện', () => {
         await waitFor(() => expect(taiLai).toHaveBeenCalledTimes(1));
         expect(goi.some((g) => g.method === 'PUT')).toBe(false);
         expect(document.cookie).toContain('ngon_ngu=en');
+    });
+});
+
+describe('Cài đặt: phần Gói (G4 tuần 2)', () => {
+    const mo = (toi: ReturnType<typeof toiMau>) => {
+        giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toi } }), 'GET /api/v1/toi/phien': () => ({ json: { data: [], supported: true } }) });
+        renderAppCoTaiKhoan('/cai-dat');
+    };
+
+    it('Free: tên gói và link xem quyền lợi; phần Học ngoại tuyến có dòng "thuộc gói Premium"', async () => {
+        mo(toiFree());
+        const phan = await screen.findByRole('region', { name: 'Gói' });
+        expect(within(phan).getByText('Free')).toBeTruthy();
+        expect(within(phan).getByRole('link', { name: 'Xem quyền lợi của gói' }).getAttribute('href')).toBe('/goi');
+        expect(await screen.findByText(/Tải về máy thuộc gói Premium./)).toBeTruthy();
+    });
+
+    it('công tắc bật: ghi "Miễn phí trong thời gian beta", không có dòng tải về máy thuộc Premium', async () => {
+        mo(toiBeta());
+        const phan = await screen.findByRole('region', { name: 'Gói' });
+        expect(within(phan).getByText('Miễn phí trong thời gian beta')).toBeTruthy();
+        expect(screen.queryByText(/Tải về máy thuộc gói Premium./)).toBeNull();
+    });
+
+    it('lỗi: bản lưu cũ thiếu plan thì không có phần Gói', async () => {
+        mo(toiMau());
+        await screen.findByRole('heading', { level: 1 });
+        await screen.findByText('Lan', { exact: false }).catch(() => null);
+        expect(screen.queryByRole('region', { name: 'Gói' })).toBeNull();
     });
 });

@@ -1,6 +1,7 @@
 import { ChevronLeft } from 'lucide-react';
 import { useId, useState } from 'react';
 import { Link } from 'react-router';
+import { DauKhoa } from '../../components/Goi';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { apiLoTrinh, CAC_NHANH, type BanDo, type Nhanh } from '../../lib/loTrinh';
@@ -122,6 +123,7 @@ function BanDoCua({ goc }: { goc: BanDo }) {
                                         <Link to={`/lo-trinh/${m.id}`} lang={langTen(m.title_lang)} className="font-bold break-words underline-offset-2 hover:underline">
                                             {m.title}
                                         </Link>
+                                        {m.locked && <DauKhoa className="ml-1.5" />}
                                         <p className="text-label text-ink-2 tabular-nums">
                                             {t('loTrinh.moduleTienDo', { x: so(m.done), n: so(m.items), p: so(m.percent) })}
                                             {m.done === m.items && <strong className="text-ink"> · {t('loTrinh.xong')}</strong>}

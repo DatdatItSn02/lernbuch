@@ -1,6 +1,7 @@
 import { ChevronLeft } from 'lucide-react';
 import { useId, useMemo, useState } from 'react';
 import { Link } from 'react-router';
+import { DauKhoa } from '../../components/Goi';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import type { DeTomTat } from '../../lib/deLuyen';
@@ -81,6 +82,7 @@ function ThuVien({ ds }: { ds: DeTomTat[] }) {
                         <Link to={`/de-luyen/${d.id}`} className="font-bold break-words underline-offset-2 hover:underline">
                             {d.title}
                         </Link>
+                        {d.locked && <DauKhoa className="ml-1.5" />}
                         <p className="text-label text-ink-2 tabular-nums">{dongPhuDeLuyen(d)}</p>
                     </li>
                 ))}

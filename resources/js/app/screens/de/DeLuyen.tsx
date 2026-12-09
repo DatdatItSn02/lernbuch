@@ -1,6 +1,7 @@
 import { ChevronLeft } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type RefObject } from 'react';
 import { Link, useParams } from 'react-router';
+import { MoiNangCap } from '../../components/Goi';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { LoiApi } from '../../lib/api';
@@ -62,6 +63,7 @@ function ManDe({ de }: { de: DeChiTiet }) {
     const [cacLuot, setCacLuot] = useState<LuotDaLam[]>(de.attempts);
     const [dangGui, setDangGui] = useState(false);
     const [loi, setLoi] = useState<string | null>(null);
+    const [loiApi, setLoiApi] = useState<LoiApi | null>(null);
     const [hetGio, setHetGio] = useState(false);
     const tieuDeKq = useRef<HTMLHeadingElement>(null);
     const [lanDua, setLanDua] = useState(0);
@@ -84,10 +86,12 @@ function ManDe({ de }: { de: DeChiTiet }) {
         if (dangGui) return;
         setDangGui(true);
         setLoi(null);
+        setLoiApi(null);
         try {
             await viec();
         } catch (x) {
             setLoi(chuLoi(x));
+            setLoiApi(x instanceof LoiApi ? x : null);
         } finally {
             setDangGui(false);
         }
@@ -137,6 +141,7 @@ function ManDe({ de }: { de: DeChiTiet }) {
                     {loi}
                 </p>
             )}
+            {loi && <MoiNangCap loi={loiApi} />}
             {dang ? (
                 <DangLam de={de} luot={dang} dangGui={dangGui} nop={() => void nop(dang.id)} khiHet={() => void khiHetGio(dang.id)} />
             ) : xem ? (

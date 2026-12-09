@@ -1,0 +1,143 @@
+// G4 tuần 2: màn "Gói của tôi": gói đang dùng, bảng Free và Premium, các gói đang bán (chưa có nút mua).
+import { useSearchParams } from 'react-router';
+import { Sheet } from '../components/Shell';
+import { DangTai, LoiTai } from '../components/TaiNoiDung';
+import { ngonNgu, so, t, type Khoa } from '../i18n';
+import { LOAI_KHOA, MA_HAN_MUC, type BangGoi, type GoiBan, type QuyenLoiGoi } from '../lib/goi';
+import { useApi } from '../lib/useApi';
+import { useTitle } from '../lib/useTitle';
+import { useTaiKhoan } from '../state/taiKhoan';
+
+const LE = 'px-5 md:px-8';
+const QUYEN_LOI_SO = ['custom_decks', 'dictation_links', 'exam_prep'] as const;
+const QUYEN_LOI_NGAY = ['ai_daily', 'pron_daily', 'writing_daily', 'speaking_daily', 'transcribe_daily', 'subtitle_fetches'] as const;
+const CHU_KY = ['day', 'month', 'year', 'lifetime'];
+
+/** Số có dấu chấm ngăn nghìn (giá tiền đồng, cả khi giao diện tiếng Anh). */
+export const giaTien = (n: number) => String(Math.trunc(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+function oSo(v: unknown, moiNgay: boolean): string {
+    const n = typeof v === 'number' ? v : 0;
+    if (n < 0) return t('goi.khongGioiHan');
+    if (n === 0) return t('goi.khong');
+    return moiNgay ? t('goi.moiNgay', { n: so(n) }) : so(n);
+}
+
+/** 12 hàng của bảng, theo thứ tự cố định; không có hàng levels, sample_topics. */
+function cacHang(): { ma: string; ten: string; o: (q: QuyenLoiGoi, laPrem: boolean) => string }[] {
+    return [
+        { ma: 'noiDung', ten: t('goi.ql.noiDung'), o: (_q, laPrem) => t(laPrem ? 'goi.noiDungPremium' : 'goi.noiDungFree') },
+        { ma: 'modes', ten: t('goi.ql.modes'), o: (q) => t('goi.soCheDo', { n: Array.isArray(q.modes) ? q.modes.length : 0 }) },
+        { ma: 'offline', ten: t('goi.ql.offline'), o: (q) => t(q.offline === true ? 'goi.co' : 'goi.khong') },
+        ...QUYEN_LOI_SO.map((ma) => ({ ma, ten: t(`goi.ql.${ma}`), o: (q: QuyenLoiGoi) => oSo(q[ma], false) })),
+        ...QUYEN_LOI_NGAY.map((ma) => ({ ma, ten: t(`goi.ql.${ma}`), o: (q: QuyenLoiGoi) => oSo(q[ma], true) })),
+    ];
+}
+
+function chuKy(g: GoiBan): string {
+    return CHU_KY.includes(g.period_unit) ? t(`goi.chuKy.${g.period_unit}` as Khoa, { n: g.period_count }) : `${g.period_count} ${g.period_unit}`;
+}
+
+function ngayHet(ends: number, muiGio: string | undefined): string {
+    const d = new Date(ends * 1000);
+    try {
+        return new Intl.DateTimeFormat(ngonNgu(), { dateStyle: 'long', timeZone: muiGio }).format(d);
+    } catch {
+        return new Intl.DateTimeFormat(ngonNgu(), { dateStyle: 'long' }).format(d);
+    }
+}
+
+/** Dòng đầu khi đến từ một chỗ khoá (?vi=read) hay hết lượt (?vi=ai_daily); giá trị lạ thì không có. */
+function dongVi(vi: string | null): string | null {
+    if (!vi) return null;
+    if ((LOAI_KHOA as readonly string[]).includes(vi)) return t(`goi.can.${vi}` as Khoa);
+    if (Object.values(MA_HAN_MUC).includes(vi)) return t('goi.viHanMuc');
+    return null;
+}
+
+export function Goi() {
+    useTitle(t('goi.tieuDe'));
+    const [hoi] = useSearchParams();
+    const { duLieu, loi, taiLai } = useApi<{ data: BangGoi }>('/goi');
+    const vi = dongVi(hoi.get('vi'));
+
+    return (
+        <Sheet>
+            <div className={`${LE} pt-6 pb-4`}>
+                <h1 className="text-headline font-bold">{t('goi.tieuDe')}</h1>
+                {vi && <p className="mt-2 font-semibold">{vi}</p>}
+            </div>
+            {duLieu ? <BangCua d={duLieu.data} /> : loi ? <LoiTai loi={loi} taiLai={taiLai} className={LE} /> : <DangTai className={LE} />}
+        </Sheet>
+    );
+}
+
+function BangCua({ d }: { d: BangGoi }) {
+    const { toi } = useTaiKhoan();
+    const prem = d.compare.premium;
+    const hang = cacHang();
+
+    return (
+        <>
+            <div className={`border-t border-line ${LE} py-5`}>
+                {d.plan.open_access ? (
+                    <p>{t('goi.beta')}</p>
+                ) : (
+                    <>
+                        <p>{t('goi.dangDung', { ten: d.plan.name })}</p>
+                        {d.plan.ends_at !== null && <p className="mt-1 text-ink-2">{t('goi.toiNgay', { ngay: ngayHet(d.plan.ends_at, toi?.timezone) })}</p>}
+                    </>
+                )}
+                {toi?.guest === true && <p className="mt-2 text-ink-2">{t('goi.khach')}</p>}
+            </div>
+            <div className={`border-t border-line ${LE} py-5`}>
+                <h2 className="text-title font-bold">{t('goi.soSanh')}</h2>
+                <table className="mt-3 w-full table-fixed border-collapse text-left">
+                    <caption className="sr-only">{t('goi.soSanh')}</caption>
+                    <thead>
+                        <tr className="border-b border-line-strong">
+                            <th scope="col" className="w-2/5 py-2 pr-3 text-label font-semibold text-ink-2">
+                                {t('goi.cotQuyenLoi')}
+                            </th>
+                            <th scope="col" className="py-2 pr-3 font-semibold">
+                                {d.compare.free.name}
+                            </th>
+                            {prem && (
+                                <th scope="col" className="py-2 font-semibold">
+                                    {prem.name}
+                                </th>
+                            )}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {hang.map((h) => (
+                            <tr key={h.ma} className="border-b border-line align-top">
+                                <th scope="row" className="py-2 pr-3 font-normal break-words text-ink-2">
+                                    {h.ten}
+                                </th>
+                                <td className="py-2 pr-3 break-words">{h.o(d.compare.free.entitlements, false)}</td>
+                                {prem && <td className="py-2 break-words">{h.o(prem.entitlements, true)}</td>}
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+            <div className={`border-t border-line ${LE} py-5`}>
+                {d.offers.length === 0 ? (
+                    <p>{t('goi.sapBan')}</p>
+                ) : (
+                    <>
+                        <ul className="space-y-1">
+                            {d.offers.map((g) => (
+                                <li key={g.code}>
+                                    <span className="font-semibold">{g.name}</span>: {t('goi.gia', { gia: giaTien(g.price), chuKy: chuKy(g) })}
+                                </li>
+                            ))}
+                        </ul>
+                        <p className="mt-2 text-ink-2">{t('goi.sapMua')}</p>
+                    </>
+                )}
+            </div>
+        </>
+    );
+}

@@ -1,5 +1,6 @@
 import 'fake-indexeddb/auto';
-import { fireEvent, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { giaApi } from '../../test/fakeApi';
 import { giaCaches } from '../../test/fakeCaches';
@@ -7,6 +8,9 @@ import { theHoc } from '../../test/noiDungGia';
 import { renderWith } from '../../test/render';
 import { datLaiChoTest } from '../lib/hangCho';
 import { KHO_AUDIO, datLaiOfflineChoTest, goiCua } from '../lib/offline';
+import { StoreProvider } from '../state/store';
+import { TaiKhoanProvider } from '../state/taiKhoan';
+import { toiFree, toiPremium } from '../../test/goiGia';
 import { TaiVeMay } from './TaiVeMay';
 
 const GOI = {
@@ -72,5 +76,34 @@ describe('Tải chủ đề về máy để học khi không có mạng', () => 
         expect(await screen.findByText('Không tải được. Kiểm tra mạng rồi thử lại.')).toBeTruthy();
         expect(screen.getByRole('button', { name: 'Tải để học khi không có mạng' }).hasAttribute('disabled')).toBe(false);
         expect(await goiCua('so-dem-tu-vung')).toBeNull();
+    });
+});
+
+describe('Tải về máy theo gói (G4 tuần 2)', () => {
+    const moVoi = async (toi: ReturnType<typeof toiFree>) => {
+        giaCaches();
+        giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toi } }), 'GET /api/v1/hoc/tai/so-dem-tu-vung': () => ({ json: { data: GOI } }) });
+        render(
+            <StoreProvider>
+                <TaiKhoanProvider>
+                    <MemoryRouter>
+                        <TaiVeMay slug="so-dem-tu-vung" bo="vocab" soThe={3} />
+                    </MemoryRouter>
+                </TaiKhoanProvider>
+            </StoreProvider>,
+        );
+    };
+
+    it('Free: không có nút tải, thay bằng dòng "thuộc gói Premium" có link tới màn Gói', async () => {
+        await moVoi(toiFree());
+        expect(await screen.findByText('Tải về máy thuộc gói Premium.')).toBeTruthy();
+        expect(screen.getByRole('link', { name: 'Xem gói Premium' }).getAttribute('href')).toBe('/goi?vi=offline');
+        expect(screen.queryByRole('button', { name: 'Tải để học khi không có mạng' })).toBeNull();
+    });
+
+    it('lỗi: Premium vẫn có nút tải, không có dòng mời', async () => {
+        await moVoi(toiPremium());
+        expect(await screen.findByRole('button', { name: 'Tải để học khi không có mạng' })).toBeTruthy();
+        expect(screen.queryByText('Tải về máy thuộc gói Premium.')).toBeNull();
     });
 });

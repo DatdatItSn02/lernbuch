@@ -1,0 +1,72 @@
+// G4 tuần 2: gói của người học ở phía app. Máy chủ đã chặn (403 can_goi); app chỉ dùng để vẽ dấu khoá, ẩn nút tải về máy,
+// mời nâng cấp khi hết lượt. Thiếu plan (bản GET toi cũ đã lưu khi mất mạng) thì coi như mở hết.
+import { ngonNgu } from '../i18n';
+import type { Toi } from '../state/taiKhoan';
+
+export type QuyenLoiGoi = {
+    levels?: number[];
+    sample_topics?: number;
+    modes?: string[];
+    offline?: boolean;
+    ai_daily?: number;
+    pron_daily?: number;
+    exam_prep?: number;
+    custom_decks?: number;
+    dictation_links?: number;
+    subtitle_fetches?: number;
+    transcribe_daily?: number;
+    writing_daily?: number;
+    speaking_daily?: number;
+    [ma: string]: unknown;
+};
+
+export type Goi = { code: string; name: string; tier: number; ends_at: number | null; open_access: boolean; entitlements: QuyenLoiGoi };
+
+export type GoiBan = { code: string; name: string; price: number; compare_at_price: number | null; period_unit: string; period_count: number; trial_days: number };
+
+export type BangGoi = {
+    plan: Goi;
+    compare: { free: { name: string; entitlements: QuyenLoiGoi }; premium: { name: string; entitlements: QuyenLoiGoi } | null };
+    offers: GoiBan[];
+};
+
+/** Các loại nội dung khoá được (kind của lỗi can_goi). */
+export const LOAI_KHOA = ['topic', 'grammar', 'exercise', 'read', 'listen', 'write', 'speak', 'exam', 'module', 'mode', 'offline'] as const;
+
+/** Mã lỗi hết lượt → quyền lợi (để màn Gói mở đúng dòng). */
+export const MA_HAN_MUC: Record<string, string> = {
+    ai_het_luot: 'ai_daily',
+    phat_am_het_luot: 'pron_daily',
+    bo_du_so: 'custom_decks',
+    nghe_du_so: 'dictation_links',
+    phu_de_het_luot: 'subtitle_fetches',
+    chep_ai_het_luot: 'transcribe_daily',
+    de_luyen_gioi_han: 'exam_prep',
+    viet_het_luot: 'writing_daily',
+    noi_het_luot: 'speaking_daily',
+};
+
+type CoGoi = Pick<Toi, 'plan'> | null | undefined;
+
+export function laFree(toi: CoGoi): boolean {
+    return !!toi?.plan && toi.plan.tier < 2;
+}
+
+export function coCheDo(toi: CoGoi, cheDo: string): boolean {
+    if (!laFree(toi)) return true;
+    const modes = toi?.plan?.entitlements.modes;
+    return Array.isArray(modes) && modes.includes(cheDo);
+}
+
+export function coOffline(toi: CoGoi): boolean {
+    return !laFree(toi) || toi?.plan?.entitlements.offline === true;
+}
+
+/** Giờ có lượt mới, theo múi giờ của tài khoản. */
+export function gioMoi(resetAt: number, muiGio: string | undefined): string {
+    try {
+        return new Intl.DateTimeFormat(ngonNgu(), { hour: '2-digit', minute: '2-digit', timeZone: muiGio }).format(new Date(resetAt * 1000));
+    } catch {
+        return new Intl.DateTimeFormat(ngonNgu(), { hour: '2-digit', minute: '2-digit' }).format(new Date(resetAt * 1000));
+    }
+}

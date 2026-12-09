@@ -1,4 +1,7 @@
 import { CircleCheck, Download, RotateCw, Trash2 } from 'lucide-react';
+import { OfflineCanGoi } from './Goi';
+import { coOffline } from '../lib/goi';
+import { useTaiKhoan } from '../state/taiKhoan';
 import { useState } from 'react';
 import { useCoMang } from '../lib/mang';
 import { cacChuongTai, taiChuong, xoaChuongTai, type ChuongTai } from '../lib/taiVe';
@@ -20,11 +23,14 @@ const gio = (luc: number) =>
  */
 export function TaiChuong({ code }: { code: string }) {
     const coMang = useCoMang();
+    const choTai = coOffline(useTaiKhoan().toi);
     const [tt, setTt] = useState<TrangThai>(() => {
         const ch = cacChuongTai()[code];
         return ch ? { kieu: 'xong', chuong: ch } : { kieu: 'chua' };
     });
     if (typeof caches === 'undefined') return null;
+    // G4 tuần 2: gói không có học offline thì không tải mới được; chương đã tải vẫn xoá được
+    if (!choTai && tt.kieu !== 'xong') return <OfflineCanGoi className="pb-2" />;
 
     const tai = () => {
         setTt({ kieu: 'dang-tai', xong: 0, tong: 1 });
@@ -58,14 +64,16 @@ export function TaiChuong({ code }: { code: string }) {
             </p>
             {tt.kieu === 'xong' ? (
                 <span className="flex flex-wrap gap-1">
-                    <button
-                        type="button"
-                        onClick={tai}
-                        className={khacTieng ? `${NUT} border border-line-strong hover:bg-sunken` : `${NUT} text-tim hover:bg-tim-tint`}
-                    >
-                        <RotateCw size={16} aria-hidden="true" />
-                        {t('taiChuong.taiLai')}
-                    </button>
+                    {choTai && (
+                        <button
+                            type="button"
+                            onClick={tai}
+                            className={khacTieng ? `${NUT} border border-line-strong hover:bg-sunken` : `${NUT} text-tim hover:bg-tim-tint`}
+                        >
+                            <RotateCw size={16} aria-hidden="true" />
+                            {t('taiChuong.taiLai')}
+                        </button>
+                    )}
                     <button type="button" onClick={xoa} className={`${NUT} text-ink-2 hover:bg-sunken hover:text-ink`}>
                         <Trash2 size={16} aria-hidden="true" />
                         {t('taiChuong.xoa')}

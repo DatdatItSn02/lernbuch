@@ -1,6 +1,7 @@
 import { ChevronLeft, Trash2 } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
+import { DauKhoa, MoiNangCap } from '../../components/Goi';
 import { CongAi } from '../../components/ai/CongAi';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
@@ -93,6 +94,7 @@ function DongBai({ b }: { b: BaiNgheTomTat }) {
             <Link to={`/nghe/${b.id}`} lang="de" className="font-bold break-words underline-offset-2 hover:underline">
                 {b.title}
             </Link>
+            {b.locked && <DauKhoa className="ml-1.5" />}
             <p className="text-label text-ink-2 tabular-nums">
                 {[b.level, t('nghe.soCau', { n: b.segments }), t('nghe.daDat', { x: so(b.passed), n: so(b.segments) })].filter(Boolean).join(' · ')}
             </p>
@@ -260,6 +262,7 @@ function FormThem({ sauKhiTao, coPhuDe, phutAiChep }: { sauKhiTao: (id: number) 
     const [hoiThay, setHoiThay] = useState(false);
     const [baoPhuDe, setBaoPhuDe] = useState<string | null>(null);
     const [loiPhuDe, setLoiPhuDe] = useState<string | null>(null);
+    const [loiPhuDeApi, setLoiPhuDeApi] = useState<LoiApi | null>(null);
     const [moHuongDan, setMoHuongDan] = useState(false);
     const oLoiThoai = useRef<HTMLTextAreaElement>(null);
     const [maLoiPhuDe, setMaLoiPhuDe] = useState<string | null>(null);
@@ -272,11 +275,13 @@ function FormThem({ sauKhiTao, coPhuDe, phutAiChep }: { sauKhiTao: (id: number) 
         setBaoPhuDe(t('nghe.aiChepXong', { n: so(d.sentences ?? 0) }));
         setMaLoiPhuDe(null);
         setLoiPhuDe(null);
+        setLoiPhuDeApi(null);
         oLoiThoai.current?.focus();
     };
 
     const nhoAi = async () => {
         setLoiPhuDe(null);
+        setLoiPhuDeApi(null);
         setBaoPhuDe(null);
         try {
             const { data } = await apiNghe.aiChep(link);
@@ -289,6 +294,7 @@ function FormThem({ sauKhiTao, coPhuDe, phutAiChep }: { sauKhiTao: (id: number) 
         } catch (x) {
             const l = x instanceof LoiApi ? x : new LoiApi(0, 'mat_mang');
             setLoiPhuDe(l.ma === 'mat_mang' ? t('nghe.canMang') : (l.loiCua('url') ?? l.message));
+            setLoiPhuDeApi(l);
         }
     };
 
@@ -322,6 +328,7 @@ function FormThem({ sauKhiTao, coPhuDe, phutAiChep }: { sauKhiTao: (id: number) 
         setDangPhuDe(true);
         setBaoPhuDe(null);
         setLoiPhuDe(null);
+        setLoiPhuDeApi(null);
         setMaLoiPhuDe(null);
         try {
             const { data } = await apiNghe.phuDe(link);
@@ -332,6 +339,7 @@ function FormThem({ sauKhiTao, coPhuDe, phutAiChep }: { sauKhiTao: (id: number) 
         } catch (x) {
             const l = x instanceof LoiApi ? x : new LoiApi(0, 'mat_mang');
             setLoiPhuDe(l.ma === 'mat_mang' ? t('nghe.canMang') : (l.loiCua('url') ?? l.message));
+            setLoiPhuDeApi(l);
             if (l.ma !== null && MO_HUONG_DAN.includes(l.ma)) setMoHuongDan(true);
             setMaLoiPhuDe(l.ma);
         } finally {
@@ -412,6 +420,7 @@ function FormThem({ sauKhiTao, coPhuDe, phutAiChep }: { sauKhiTao: (id: number) 
                     {loiPhuDe}
                 </p>
             )}
+            {loiPhuDe && <MoiNangCap loi={loiPhuDeApi} />}
             {phutAiChep !== null && maLoiPhuDe === 'phu_de_khong_co' && (
                 <CongAi>
                     <p>
@@ -469,6 +478,7 @@ function FormThem({ sauKhiTao, coPhuDe, phutAiChep }: { sauKhiTao: (id: number) 
                     {loi.ma === 'mat_mang' ? t('nghe.canMang') : loi.message}
                 </p>
             )}
+            {loi && !coLoiO && <MoiNangCap loi={loi} />}
             {!coMang && <p className="text-label text-ink-2">{t('nghe.canMang')}</p>}
             <p>
                 <button type="submit" disabled={dang || !coMang || link.trim() === '' || loiThoai.trim() === ''} className={NUT_CHINH}>

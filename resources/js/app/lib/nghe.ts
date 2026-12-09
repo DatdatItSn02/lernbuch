@@ -10,6 +10,8 @@ export type KieuBai = 'file' | 'youtube';
 
 /** Một bài trong danh sách. passed: số câu người này đã đạt. */
 export type BaiNgheTomTat = {
+    /** G4 tuần 2: thuộc gói Premium (chỉ có khi khoá). */
+    locked?: true;
     id: number;
     title: string;
     level: string | null;

@@ -1,5 +1,6 @@
 import { RotateCw } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { CanGoi } from './Goi';
 import type { LoiApi } from '../lib/api';
 import { t } from '../i18n';
 
@@ -12,8 +13,10 @@ export function DangTai({ className = '' }: { className?: string }) {
     );
 }
 
-/** Báo không tải được, kèm nút thử lại; mất mạng thì nói rõ. */
+/** Báo không tải được, kèm nút thử lại; mất mạng thì nói rõ; nội dung khoá theo gói thì khối CanGoi. */
 export function LoiTai({ loi, taiLai, children, className = '' }: { loi: LoiApi; taiLai: () => void; children?: ReactNode; className?: string }) {
+    // G4 tuần 2: nội dung thuộc gói Premium thì không phải lỗi, không có nút thử lại
+    if (loi.ma === 'can_goi') return <CanGoi kind={String(loi.than.kind ?? '')} className={className} />;
     return (
         <div role="alert" className={`py-8 ${className}`}>
             <p className="font-semibold">{loi.ma === 'mat_mang' ? t('noiDung.matMang') : t('noiDung.loiTai')}</p>

@@ -3,6 +3,7 @@
 import { ArrowLeft, ArrowRight, Check, Search } from 'lucide-react';
 import { useDeferredValue, useMemo, useState, type MouseEvent, type ReactNode } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
+import { DauKhoa } from '../../components/Goi';
 import { HoiNguPhap } from '../../components/ai/HoiNguPhap';
 import { DongChiCoTiengViet } from '../../components/ChiCoTiengViet';
 import { TaiChuong } from '../../components/TaiChuong';
@@ -43,6 +44,7 @@ function DongBai({ b, doc = false }: { b: BaiNguPhapTomTat; doc?: boolean }) {
                     <span lang={ten.duc ? 'de' : undefined} className="font-semibold">
                         {ten.chinh}
                     </span>
+                    {b.locked && <DauKhoa className="ml-1.5" />}
                     {ten.phu && <span className="text-ink-2">{` · ${ten.phu}`}</span>}
                 </span>
                 <span className="flex shrink-0 items-center gap-2 text-label text-ink-2 tabular-nums">

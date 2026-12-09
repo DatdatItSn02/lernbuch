@@ -1,6 +1,7 @@
 import { ChevronLeft } from 'lucide-react';
 import { useId } from 'react';
 import { Link, useParams } from 'react-router';
+import { DauKhoa } from '../../components/Goi';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import type { ModuleChiTiet, MucModule } from '../../lib/loTrinh';
@@ -80,6 +81,7 @@ function TaiModule({ id }: { id: number }) {
                                 <Link to={it.to} lang={it.de ? 'de' : undefined} className="font-semibold break-words text-ink underline underline-offset-2">
                                     {it.title}
                                 </Link>
+                                {it.locked && <DauKhoa className="ml-1.5" />}
                             </span>
                             <span className={`text-label tabular-nums ${it.done ? 'font-semibold text-ink' : 'text-ink-2'}`}>{trangThai(it)}</span>
                         </li>

@@ -1,6 +1,7 @@
 import { ChevronLeft, Mic, Square, X } from 'lucide-react';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
+import { MoiNangCap } from '../../components/Goi';
 import { AudioButton } from '../../components/AudioButton';
 import { chuLoi, CongAi } from '../../components/ai/CongAi';
 import { DaiDeLuyen } from '../../components/DaiDeLuyen';
@@ -69,7 +70,7 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
     const [daTai, setDaTai] = useState<Record<number, LuotNoi>>(de.latest ? { [de.latest.id]: de.latest } : {});
     const [xem, setXem] = useState<number | null>(de.latest?.id ?? null);
     const [tt, setTt] = useState<TrangThai>({ o: 'san' });
-    const [loi, setLoi] = useState<{ chu: string; them?: string } | null>(null);
+    const [loi, setLoi] = useState<{ chu: string; them?: string; api?: LoiApi } | null>(null);
     const [loiTai, setLoiTai] = useState<string | null>(null);
     const [daGo, setDaGo] = useState(false);
     const [lanDua, setLanDua] = useState(0);
@@ -143,7 +144,7 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
         }
         const resetAt = e instanceof LoiApi && typeof e.than.reset_at === 'number' ? e.than.reset_at : null;
         const hetLuot = e instanceof LoiApi && (e.ma === 'noi_het_luot' || e.ma === 'ai_het_luot');
-        if (conSong.current) setLoi({ chu: chuLoi(e), them: hetLuot && resetAt !== null ? t('ai.coLuotMoiLuc', { gio: gioMoi(resetAt, toi?.timezone) }) : undefined });
+        if (conSong.current) setLoi({ chu: chuLoi(e), them: hetLuot && resetAt !== null ? t('ai.coLuotMoiLuc', { gio: gioMoi(resetAt, toi?.timezone) }) : undefined, api: e instanceof LoiApi ? e : undefined });
     };
 
     // --- Azure: ghi, đổi sang WAV 16 kHz, gửi
@@ -268,6 +269,7 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
                     <div role="alert" className="mt-3">
                         <p className="font-semibold">{loi.chu}</p>
                         {loi.them && <p className="mt-1 text-ink-2">{loi.them}</p>}
+                        <MoiNangCap loi={loi.api} hienGio={false} />
                     </div>
                 )}
             </div>

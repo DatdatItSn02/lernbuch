@@ -9,6 +9,8 @@ export type DiemDoc = { correct: number; total: number };
 
 /** Một bài trong danh sách. questions: số câu hỏi đã xuất bản. */
 export type BaiDocTomTat = {
+    /** G4 tuần 2: thuộc gói Premium (chỉ có khi khoá). */
+    locked?: true;
     id: number;
     title: string;
     kind: KieuBaiDoc;

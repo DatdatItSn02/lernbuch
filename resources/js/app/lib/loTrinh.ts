@@ -11,6 +11,8 @@ export type LoaiMuc = 'grammar' | 'topic' | 'read' | 'listen' | 'write' | 'speak
 export type KyNangLoTrinh = 'vocab' | 'grammar' | 'listen' | 'read' | 'write' | 'speak';
 
 export type ModuleTomTat = {
+    /** G4 tuần 2: thuộc gói Premium (chỉ có khi khoá). */
+    locked?: true;
     id: number;
     code: string;
     title: string;
@@ -32,6 +34,8 @@ export type BanDo = {
 };
 
 export type MucModule = {
+    /** G4 tuần 2: thuộc gói Premium (chỉ có khi khoá). */
+    locked?: true;
     kind: LoaiMuc;
     id: number;
     title: string;

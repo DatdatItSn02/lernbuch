@@ -1,3 +1,4 @@
+import type { Goi } from '../lib/goi';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { TrangThaiAi } from '../lib/ai';
 import { api } from '../lib/api';
@@ -42,6 +43,8 @@ export type Toi = {
     legal?: { version: string };
     /** G5 tuần 9: có module lộ trình đã xuất bản. */
     path?: true;
+    /** G4 tuần 1: gói, bậc, hạn, quyền lợi đã gộp. Bản cũ đã lưu có thể thiếu: coi như mở hết (lib/goi.ts). */
+    plan?: Goi;
 };
 
 /** Có hỏi mật khẩu khi xoá tài khoản không. */

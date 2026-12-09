@@ -7,7 +7,9 @@ import { quenDaTai } from './useApi';
 
 export type CheDoNoi = 'azure' | 'browser' | 'off';
 
-export type DeNoiTomTat = { id: number; title: string; level: string | null; max_seconds: number; attempts: number; last: { overall: number } | null };
+export type DeNoiTomTat = {
+    /** G4 tuần 2: thuộc gói Premium (chỉ có khi khoá). */
+    locked?: true; id: number; title: string; level: string | null; max_seconds: number; attempts: number; last: { overall: number } | null };
 
 export type LuotNoiTomTat = { id: number; attempt: number; created_at: number; overall: number };
 

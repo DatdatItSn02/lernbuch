@@ -2,6 +2,7 @@
 // trình duyệt tự nhận giọng, máy chủ so chữ. Kết quả hiện ngay dưới nút. Micro luôn được tắt sau mỗi lượt và khi rời trang.
 import { Mic, Square } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { MoiNangCap } from '../Goi';
 import { t, type Khoa } from '../../i18n';
 import { LoiApi } from '../../lib/api';
 import { batDauGhi, coMicro, LoiGhiAm, sangWav16k, type LoiMicro, type PhienGhi } from '../../lib/ghiAm';
@@ -21,7 +22,7 @@ type TrangThai =
     | { o: 'cham' }
     | { o: 'azure'; kq: KetQuaPhatAm; conLai: number }
     | { o: 'duPhong'; kq: KetQuaDuPhong; nghe: string }
-    | { o: 'loi'; chu: string; them?: string };
+    | { o: 'loi'; chu: string; them?: string; api?: LoiApi };
 
 const CHU_MICRO: Record<LoiMicro, Khoa> = { 'tu-choi': 'phatAm.tuChoiMicro', 'khong-co': 'phatAm.khongCoMicro', loi: 'phatAm.loiGhi' };
 
@@ -63,7 +64,7 @@ export function NutPhatAm({ cardId, exampleId, chu, url = null, nhan }: Props) {
     const baoLoiApi = (e: unknown) => {
         if (e instanceof LoiApi && e.trangThai === 409) void taiLaiToi();
         const resetAt = e instanceof LoiApi && typeof e.than.reset_at === 'number' ? e.than.reset_at : null;
-        datTt({ o: 'loi', chu: chuLoi(e), them: e instanceof LoiApi && e.ma === 'phat_am_het_luot' && resetAt !== null ? t('ai.coLuotMoiLuc', { gio: gioMoi(resetAt, toi?.timezone) }) : undefined });
+        datTt({ o: 'loi', chu: chuLoi(e), them: e instanceof LoiApi && e.ma === 'phat_am_het_luot' && resetAt !== null ? t('ai.coLuotMoiLuc', { gio: gioMoi(resetAt, toi?.timezone) }) : undefined, api: e instanceof LoiApi ? e : undefined });
     };
 
     // --- Azure: ghi, đổi sang WAV 16 kHz, gửi
@@ -182,6 +183,7 @@ export function NutPhatAm({ cardId, exampleId, chu, url = null, nhan }: Props) {
                 <div role="alert">
                     <p className="font-semibold">{tt.chu}</p>
                     {tt.them && <p className="mt-1 text-ink-2">{tt.them}</p>}
+                    <MoiNangCap loi={tt.api} hienGio={false} />
                 </div>
             )}
 

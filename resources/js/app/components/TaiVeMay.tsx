@@ -1,8 +1,11 @@
 import { CircleCheck, Download, RotateCw, Square, Trash2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { OfflineCanGoi } from './Goi';
 import { demThe } from '../lib/noiDung';
 import { cacGoi, goiCua, taiChuDe, taiNhieu, tomTatGoi, xoaChuDeTai, type TienDoTai, type TomTatGoi } from '../lib/offline';
 import { ngonNgu, t } from '../i18n';
+import { coOffline } from '../lib/goi';
+import { useTaiKhoan } from '../state/taiKhoan';
 
 type TrangThai =
     | { kieu: 'dang-xem' }
@@ -21,10 +24,12 @@ const NUT = 'inline-flex min-h-11 items-center gap-2 rounded-md px-3 text-label 
  * Trình duyệt không lưu được (không có IndexedDB) thì ẩn.
  */
 export function TaiVeMay(p: { slug: string; bo: string; soThe: number } | { slugs: string[] }) {
-    return 'slugs' in p ? <TaiCaMuc slugs={p.slugs} /> : <TaiMotChuDe {...p} />;
+    // G4 tuần 2: gói không có học offline thì không tải mới được; cái đã tải vẫn hiện, vẫn xoá được
+    const choTai = coOffline(useTaiKhoan().toi);
+    return 'slugs' in p ? <TaiCaMuc slugs={p.slugs} choTai={choTai} /> : <TaiMotChuDe {...p} choTai={choTai} />;
 }
 
-function TaiMotChuDe({ slug, bo, soThe }: { slug: string; bo: string; soThe: number }) {
+function TaiMotChuDe({ slug, bo, soThe, choTai }: { slug: string; bo: string; soThe: number; choTai: boolean }) {
     const [tt, setTt] = useState<TrangThai>({ kieu: 'dang-xem' });
 
     useEffect(() => {
@@ -36,6 +41,7 @@ function TaiMotChuDe({ slug, bo, soThe }: { slug: string; bo: string; soThe: num
     }, [slug]);
 
     if (typeof indexedDB === 'undefined' || tt.kieu === 'dang-xem') return null;
+    if (!choTai && (tt.kieu === 'chua' || tt.kieu === 'loi')) return <OfflineCanGoi className="mt-3" />;
 
     const tai = () => {
         setTt({ kieu: 'dang-tai', tienDo: { buoc: 'the', xong: 0, tong: 1 } });
@@ -71,10 +77,12 @@ function TaiMotChuDe({ slug, bo, soThe }: { slug: string; bo: string; soThe: num
             )}
             {tt.kieu === 'xong' && (
                 <span className="flex flex-wrap gap-1">
-                    <button type="button" onClick={tai} className={`${nut} text-tim hover:bg-tim-tint`}>
-                        <RotateCw size={16} aria-hidden="true" />
-                        {t('taiVe.taiLai')}
-                    </button>
+                    {choTai && (
+                        <button type="button" onClick={tai} className={`${nut} text-tim hover:bg-tim-tint`}>
+                            <RotateCw size={16} aria-hidden="true" />
+                            {t('taiVe.taiLai')}
+                        </button>
+                    )}
                     <button type="button" onClick={xoa} className={`${nut} text-ink-2 hover:bg-sunken hover:text-ink`}>
                         <Trash2 size={16} aria-hidden="true" />
                         {t('taiVe.xoa')}
@@ -92,7 +100,7 @@ type TrangThaiMuc = { kieu: 'dang-xem' } | { kieu: 'yen'; coSan: number; loi?: b
  * (giữ cái đã xong). Xong hoặc lỗi giữa chừng thì hiện số chủ đề đã có trên máy; bấm lại chỉ tải cái còn thiếu.
  * Đã có đủ thì nút thành "Tải lại bản mới" (tải lại cả mục).
  */
-function TaiCaMuc({ slugs }: { slugs: string[] }) {
+function TaiCaMuc({ slugs, choTai }: { slugs: string[]; choTai: boolean }) {
     const [tt, setTt] = useState<TrangThaiMuc>({ kieu: 'dang-xem' });
     const dung = useRef(false);
     const khoa = slugs.join('|');
@@ -114,6 +122,7 @@ function TaiCaMuc({ slugs }: { slugs: string[] }) {
 
     if (typeof indexedDB === 'undefined' || tt.kieu === 'dang-xem' || slugs.length === 0) return null;
     const tong = slugs.length;
+    if (!choTai) return <OfflineCanGoi className="mt-1 mb-2" />;
 
     const tai = async () => {
         const co = new Set(await demCoSan());

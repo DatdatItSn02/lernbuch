@@ -1,5 +1,6 @@
 import { ChevronRight } from 'lucide-react';
 import { Link } from 'react-router';
+import { DauKhoa } from './Goi';
 import { demThe, type CayChuDe } from '../lib/noiDung';
 import { TaiVeMay } from './TaiVeMay';
 import { so, t, type Khoa } from '../i18n';
@@ -72,7 +73,10 @@ export function CayChuDeView({ cay, duongChuDe, taiMuc = false }: { cay: CayChuD
                                 {p.topics.map((cd) => (
                                     <li key={cd.slug} className="border-b border-line">
                                         <Link to={duongChuDe(cd.slug)} className="group flex min-h-12 items-center gap-4 py-2.5">
-                                            <span className="min-w-0 flex-1 font-semibold break-words group-hover:underline">{cd.name}</span>
+                                            <span className="min-w-0 flex-1 font-semibold break-words group-hover:underline">
+                                                {cd.name}
+                                                {cd.locked && <DauKhoa className="ml-1.5" />}
+                                            </span>
                                             <span className="shrink-0 text-label text-ink-2 tabular-nums">{demThe(bo, cd.card_count)}</span>
                                             <ChevronRight size={20} aria-hidden="true" className="shrink-0 text-ink-3" />
                                         </Link>

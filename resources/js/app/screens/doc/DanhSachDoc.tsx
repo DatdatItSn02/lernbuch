@@ -1,6 +1,7 @@
 import { ChevronLeft } from 'lucide-react';
 import { useId, useMemo, useState } from 'react';
 import { Link } from 'react-router';
+import { DauKhoa } from '../../components/Goi';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import type { BaiDocTomTat, KieuBaiDoc } from '../../lib/doc';
@@ -97,6 +98,7 @@ function ThuVien({ ds }: { ds: BaiDocTomTat[] }) {
                             <Link to={`/doc/${b.id}`} lang="de" className="font-bold break-words underline-offset-2 hover:underline">
                                 {b.title}
                             </Link>
+                            {b.locked && <DauKhoa className="ml-1.5" />}
                             <p className="text-label text-ink-2 tabular-nums">
                                 {[dongPhu(b), b.read ? t('doc.daDoc') : null, b.quiz ? t('doc.diem', { x: so(b.quiz.correct), n: so(b.quiz.total) }) : null]
                                     .filter(Boolean)

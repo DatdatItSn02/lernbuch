@@ -1,6 +1,7 @@
 import { ChevronLeft } from 'lucide-react';
 import { useId, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
+import { MoiNangCap } from '../components/Goi';
 import { Sheet } from '../components/Shell';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
 import { LoiApi } from '../lib/api';
@@ -143,6 +144,7 @@ export function FormTaoBo({ sauKhiTao, gon = false }: { sauKhiTao: (id: number, 
                     {loi.message}
                 </p>
             )}
+            {loi && !loiTen && <MoiNangCap loi={loi} />}
             {!coMang && <p className="text-label text-ink-2">{t('boThe.canMang')}</p>}
             <p>
                 <button type="submit" disabled={dang || !coMang || ten.trim() === ''} className={NUT_CHINH}>

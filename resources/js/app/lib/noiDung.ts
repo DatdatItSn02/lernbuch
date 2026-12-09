@@ -38,7 +38,9 @@ export type DemCap = { level: number; count: number };
 export type DemLoaiTu = { pos: string; count: number };
 export type TenGon = { slug: string; name: string };
 
-export type ChuDeNho = TenGon & { icon: string | null; card_count: number };
+export type ChuDeNho = TenGon & {
+    /** G4 tuần 2: thuộc gói Premium (chỉ có khi khoá). */
+    locked?: true; icon: string | null; card_count: number };
 export type NhomChuDe = TenGon & { topic_count: number; card_count: number; parents: (TenGon & { topics: ChuDeNho[] })[] };
 
 export type CayChuDe = {

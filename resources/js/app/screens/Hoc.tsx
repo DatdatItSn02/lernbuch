@@ -1,4 +1,5 @@
 import { CirclePause } from 'lucide-react';
+import { coOffline } from '../lib/goi';
 import { NutGiaiThichTu } from '../components/ai/NutGiaiThichTu';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
@@ -63,10 +64,24 @@ export function Hoc() {
     // Múi giờ của người học (để biết phiên dở có phải của hôm nay), đọc lúc mất mạng
     const muiGio = useRef<string | null>(null);
     const khach = useRef(false);
+    // G4 tuần 2: gói không có học offline thì không tự tải chủ đề về máy. Phiên lập xong trước khi biết tài khoản
+    // (GET toi chưa về) thì giữ thẻ lại, có tài khoản rồi mới quyết định tải hay không.
+    const daBietToi = useRef(false);
+    const choOffline = useRef(false);
+    const choTuTai = useRef<PhienHoc['cards'] | null>(null);
+    const tuTaiNeuDuoc = useCallback((cards: PhienHoc['cards']) => {
+        void tuTai(cards, { bat: tuTaiChuDe() && choOffline.current, khach: khach.current });
+    }, []);
     useEffect(() => {
         muiGio.current = toi?.timezone ?? null;
         khach.current = toi?.guest === true;
-    }, [toi]);
+        choOffline.current = coOffline(toi);
+        daBietToi.current = !!toi;
+        if (toi && choTuTai.current) {
+            tuTaiNeuDuoc(choTuTai.current);
+            choTuTai.current = null;
+        }
+    }, [toi, tuTaiNeuDuoc]);
 
     // Mở trang là lập một phiên (StrictMode chạy effect hai lần: chỉ gọi một lần cho mỗi lần thử).
     // Mỗi lần mở /hoc (kể cả "Học tiếp") trang được dựng lại (App.tsx: HocRoute), nên đây luôn là phiên mới.
@@ -77,7 +92,8 @@ export function Hoc() {
             ({ data }) => {
                 void giuPhien(data, phamVi(chuDe, chiOn, cheDo));
                 // Tải lặng lẽ chủ đề của phiên này để học được khi mất mạng (không chờ, lỗi thì im lặng)
-                void tuTai(data.cards, { bat: tuTaiChuDe(), khach: khach.current });
+                if (daBietToi.current) tuTaiNeuDuoc(data.cards);
+                else choTuTai.current = data.cards;
                 setTai({ trangThai: 'xong', phien: data });
             },
             async (e: unknown) => {
@@ -87,7 +103,7 @@ export function Hoc() {
                 setTai(kq ? { trangThai: 'xong', phien: kq.phien } : { trangThai: 'mat-mang' });
             },
         );
-    }, [chuDe, chiOn, cheDo, lan]);
+    }, [chuDe, chiOn, cheDo, lan, tuTaiNeuDuoc]);
 
     const exit = useCallback(() => {
         void guiDi();

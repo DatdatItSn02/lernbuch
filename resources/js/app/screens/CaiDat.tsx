@@ -1,4 +1,6 @@
 import { Download } from 'lucide-react';
+import { OfflineCanGoi } from '../components/Goi';
+import { coOffline } from '../lib/goi';
 import { useEffect, useId, useState, type FormEvent } from 'react';
 import { Link } from 'react-router';
 import { chuLoi } from '../components/ai/CongAi';
@@ -153,6 +155,7 @@ export function CaiDat() {
             {theoTaiKhoan && <LichHoc />}
             {theoTaiKhoan && <NhacHocPhan email={toi.email} />}
             {theoTaiKhoan && <MucAi />}
+            <GoiPhan />
             {coTaiKhoan && <TaiKhoanPhan onDaXoa={setDaXoa} />}
         </Sheet>
     );
@@ -338,6 +341,24 @@ function MucAi() {
 }
 
 /** Mục tiêu học, trình độ, hồ sơ, máy đang đăng nhập và nút đăng xuất: chỉ có khi đã tải được tài khoản. */
+/** G4 tuần 2: gói đang dùng và link tới màn Gói của tôi. */
+function GoiPhan() {
+    const { toi } = useTaiKhoan();
+    const uid = useId();
+    if (!toi?.plan) return null;
+    return (
+        <section aria-labelledby={`${uid}-goi`} className="mt-10 border-t border-line pt-6">
+            <h2 id={`${uid}-goi`} className="text-title font-bold">
+                {t('caiDat.goi')}
+            </h2>
+            <p className="mt-2">{toi.plan.open_access ? t('goi.betaNgan') : toi.plan.name}</p>
+            <Link to="/goi" className="mt-1 inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-2">
+                {t('goi.xemChiTiet')}
+            </Link>
+        </section>
+    );
+}
+
 function TaiKhoanPhan({ onDaXoa }: { onDaXoa: (han: number) => void }) {
     const { toi, capNhatHoSo } = useTaiKhoan();
     const uid = useId();
@@ -525,6 +546,8 @@ type ViecTai = { kieu: 'yen' } | { kieu: 'lam-moi'; xong: number; tong: number }
  */
 function HocNgoaiTuyen() {
     const uid = useId();
+    // G4 tuần 2: gói không có học offline: báo ở đầu phần; cái đã tải vẫn hiện, vẫn xoá được
+    const choTaiMoi = coOffline(useTaiKhoan().toi);
     const [tuTai, datTuTai] = useTuTaiChuDe();
     const [daTai, setDaTai] = useState<DaTai | null>(null);
     const [mb, setMb] = useState<number | null>(null);
@@ -591,6 +614,7 @@ function HocNgoaiTuyen() {
             <h2 id={`${uid}-ngoai-tuyen`} className="text-title font-bold">
                 {t('ngoaiTuyen.tieuDe')}
             </h2>
+            {!choTaiMoi && <OfflineCanGoi className="mt-2" />}
             <label className="mt-3 flex min-h-11 cursor-pointer items-start gap-3">
                 <input
                     type="checkbox"

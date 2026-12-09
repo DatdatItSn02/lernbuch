@@ -4,7 +4,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { giaApi, type LanGoi, type Tuyen } from '../../test/fakeApi';
 import { fakeSpeech } from '../../test/fakeSpeech';
 import { phienMau, theHoc } from '../../test/noiDungGia';
-import { renderApp } from '../../test/render';
+import { giaCaches } from '../../test/fakeCaches';
+import { toiFree, toiPremium } from '../../test/goiGia';
+import { renderApp, renderAppCoTaiKhoan } from '../../test/render';
 import { cacLuot, datLaiChoTest, type LuotCham } from '../lib/hangCho';
 import { danhDauDaCham, datLaiOfflineChoTest, giuPhien, goiCua, phamVi, phienDoCon, taiChuDe } from '../lib/offline';
 import type { ConLai, PhienHoc } from '../lib/hoc';
@@ -389,5 +391,32 @@ describe('sessionLine: câu tổng kết phiên', () => {
         expect(sessionLine(7, 0)).toBe('Đã học 7 thẻ ôn.');
         expect(sessionLine(3, 3)).toBe('Đã học 3 từ mới.');
         expect(sessionLine(21, 9)).toBe('Đã học 21 thẻ: 9 từ mới, 12 thẻ ôn.');
+    });
+});
+
+describe('Học: tự tải chủ đề theo gói (G4 tuần 2)', () => {
+    const mo = (toi: ReturnType<typeof toiFree>) => {
+        giaCaches();
+        const lan = giaApi({
+            'GET /api/v1/toi': () => ({ json: { data: toi } }),
+            'POST /api/v1/hoc/phien': () => ({ status: 201, json: { data: PHIEN() } }),
+            'GET /api/v1/hoc/tai/so-dem-tu-vung': () => ({ json: { data: { topic: { slug: 'so-dem-tu-vung', name: 'Số đếm', collection: 'vocab' }, timezone: 'Asia/Ho_Chi_Minh', new_per_session: 10, saved_at: 1795744800, cards: [theHoc(8)] } } }),
+        });
+        renderAppCoTaiKhoan('/hoc?chu-de=so-dem-tu-vung');
+        return lan;
+    };
+    const daTai = (lan: LanGoi[]) => lan.some((g) => g.url.startsWith('/api/v1/hoc/tai/'));
+
+    it('Premium: lập phiên xong thì tự tải chủ đề', async () => {
+        const lan = mo(toiPremium());
+        await screen.findByText(/^\d+\/\d+$/);
+        await waitFor(() => expect(daTai(lan)).toBe(true));
+    });
+
+    it('lỗi: Free không tự tải', async () => {
+        const lan = mo(toiFree());
+        await screen.findByText(/^\d+\/\d+$/);
+        await new Promise((r) => setTimeout(r, 50));
+        expect(daTai(lan)).toBe(false);
     });
 });

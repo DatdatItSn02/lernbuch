@@ -3,6 +3,7 @@
 import { ArrowRight, BookOpenText, ClipboardCheck, Coins, Headphones, MessageSquareText, Mic, NotebookPen, PencilLine, RefreshCcw, Shuffle, Table2, Tally5, type LucideIcon } from 'lucide-react';
 import { useMemo, useState, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router';
+import { DauKhoa } from '../../components/Goi';
 import { Choice } from '../../components/Choice';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
@@ -43,7 +44,10 @@ function DongBo({ s, cham, ve }: { s: BoBai; cham: CachCham; ve: string }) {
     if (phien > 0 && s.count > phien) {
         return (
             <li className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1 py-1.5">
-                <span className="min-w-0 flex-1 break-words">{s.title}</span>
+                <span className="min-w-0 flex-1 break-words">
+                    {s.title}
+                    {s.locked && <DauKhoa className="ml-1.5" />}
+                </span>
                 {tienDo}
                 <span className="flex shrink-0 gap-2">
                     <Link to={duongPhien(s, phien, ve)} className={LOP_CHIP(true)}>
@@ -61,7 +65,10 @@ function DongBo({ s, cham, ve }: { s: BoBai; cham: CachCham; ve: string }) {
     return (
         <li>
             <Link to={duongBo(s, cham, ve)} className="flex min-h-11 items-center gap-3 py-1.5 hover:underline hover:underline-offset-2">
-                <span className="min-w-0 flex-1 break-words">{s.title}</span>
+                <span className="min-w-0 flex-1 break-words">
+                    {s.title}
+                    {s.locked && <DauKhoa className="ml-1.5" />}
+                </span>
                 {tienDo}
             </Link>
         </li>

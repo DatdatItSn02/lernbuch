@@ -16,7 +16,9 @@ export type Chuong = { code: string; level: string | null; no: number; name: str
 /** core: bài chính; reference: bài tổng hợp, bảng tra; functional: bài giao tiếp. */
 export type VaiTroBai = 'core' | 'reference' | 'functional';
 export type TenBai = { role?: VaiTroBai; title_de?: string | null; title_local?: string | null };
-export type BaiNguPhapTomTat = TenBai & { slug: string; title: string; level: string | null; chapter: string | null; subgroup?: string | null; exercises: number };
+export type BaiNguPhapTomTat = TenBai & {
+    /** G4 tuần 2: thuộc gói Premium (chỉ có khi khoá). */
+    locked?: true; slug: string; title: string; level: string | null; chapter: string | null; subgroup?: string | null; exercises: number };
 export type DanhSachNguPhap = { chapters: Chuong[]; lessons: BaiNguPhapTomTat[] };
 
 /** Ô bảng: [chữ, số cột gộp, kiểu] với kiểu 0 ô thường, 1 ô tiêu đề cột, 2 ô tiêu đề hàng. */
@@ -60,6 +62,8 @@ export type BaiNguPhap = {
 // ---------------------------------------------------------------- bài tập
 
 export type BoBai = {
+    /** G4 tuần 2: thuộc gói Premium (chỉ có khi khoá). */
+    locked?: true;
     slug: string;
     title: string;
     /** level: theo cấp; review: Ôn tập; plural: Số nhiều. */

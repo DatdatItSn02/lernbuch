@@ -20,7 +20,7 @@ const NAV: MucDieuHuong[] = [
     { to: '/tra-tu', khoa: 'khung.traTu', icon: Search },
     { to: '/hoi-ai', khoa: 'khung.hoiAi', icon: MessageCircleQuestion, dienThoai: false, ai: true },
     { to: '/so-tay', khoa: 'khung.soTay', icon: Star, dienThoai: false },
-    { to: '/cai-dat', khoa: 'khung.caiDat', icon: Settings, dienThoai: false },
+    { to: '/cai-dat', khoa: 'khung.caiDat', icon: Settings, dienThoai: false, cung: ['/goi'] },
 ];
 
 const dangMo = (m: MucDieuHuong, duong: string) => duong === m.to || duong.startsWith(`${m.to}/`) || (m.cung ?? []).some((p) => duong.startsWith(p));
@@ -114,7 +114,7 @@ export function Shell({ children }: { children: ReactNode }) {
                             to="/cai-dat"
                             aria-label={t('khung.caiDat')}
                             className={({ isActive }) =>
-                                `-mr-2 flex size-11 items-center justify-center rounded-md focus-visible:outline-on-box! md:hidden ${isActive ? 'text-on-box' : 'text-on-box/80 hover:text-on-box'}`
+                                `-mr-2 flex size-11 items-center justify-center rounded-md focus-visible:outline-on-box! md:hidden ${isActive || pathname.startsWith('/goi') ? 'text-on-box' : 'text-on-box/80 hover:text-on-box'}`
                             }
                         >
                             <Settings size={22} aria-hidden="true" />

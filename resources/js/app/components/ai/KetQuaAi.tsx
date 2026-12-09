@@ -1,7 +1,9 @@
 // Phần dùng chung của các chức năng AI: gọi và báo lỗi (useHoiAi, TrangThaiHoi), số lượt còn lại, các khối kết quả.
 // Mọi chuỗi AI trả về luôn hiện như chữ (React tự thoát), không bao giờ chạy như mã.
 import { useCallback, useRef, useState, type ReactNode } from 'react';
-import { ngonNgu, t } from '../../i18n';
+import { MoiNangCap } from '../Goi';
+import { t } from '../../i18n';
+import { gioMoi } from '../../lib/goi';
 import { MA_DOI_TRANG_THAI, type LoiSua, type MetaAi, type ViDu } from '../../lib/ai';
 import { LoiApi } from '../../lib/api';
 import { useTaiKhoan } from '../../state/taiKhoan';
@@ -15,14 +17,8 @@ export const NUT_PHU_AI = 'inline-flex min-h-11 items-center gap-2 rounded-md bo
 /** Hết lượt, mất mạng, chưa mở AI…: những lỗi này bấm lại ngay cũng vô ích, không hiện nút Thử lại. */
 export const KHONG_THU_LAI = ['ai_het_luot', 'ai_het_ngan_sach', 'ai_bi_tu_choi', 'ai_dap_an_khop_mau', 'ai_khong_ap_dung', 'ai_qua_nhieu_cuoc', 'ai_cuoc_day', 'viet_het_luot', 'viet_chua_sua', ...MA_DOI_TRANG_THAI];
 
-/** Giờ có lượt mới, theo múi giờ của tài khoản. */
-export function gioMoi(resetAt: number, muiGio: string | undefined): string {
-    try {
-        return new Intl.DateTimeFormat(ngonNgu(), { hour: '2-digit', minute: '2-digit', timeZone: muiGio }).format(new Date(resetAt * 1000));
-    } catch {
-        return new Intl.DateTimeFormat(ngonNgu(), { hour: '2-digit', minute: '2-digit' }).format(new Date(resetAt * 1000));
-    }
-}
+/** Giờ có lượt mới (chuyển sang lib/goi.ts ở G4 tuần 2; giữ tên cũ cho các chỗ đang dùng). */
+export { gioMoi } from '../../lib/goi';
 
 /** Gọi một chức năng AI: đang hỏi, kết quả, lỗi; lỗi do trạng thái AI đổi thì tải lại hồ sơ để cổng hiện đúng bước. */
 export function useHoiAi<T>() {
@@ -76,6 +72,7 @@ export function TrangThaiHoi({ dangHoi, loi, onThuLai, o }: { dangHoi: boolean; 
                 <div role="alert" className="mt-3">
                     <p className="font-semibold">{chuLoi(loi, o)}</p>
                     {loi.ma === 'ai_het_luot' && resetAt !== null && <p className="mt-1 text-ink-2">{t('ai.coLuotMoiLuc', { gio: gioMoi(resetAt, toi?.timezone) })}</p>}
+                    <MoiNangCap loi={loi} hienGio={false} />
                     {!KHONG_THU_LAI.includes(loi.ma ?? '') && loi.ma !== 'mat_mang' && loi.trangThai !== 422 && (
                         <button type="button" onClick={onThuLai} className={`mt-3 ${NUT_PHU_AI}`}>
                             {t('ai.thuLai')}
