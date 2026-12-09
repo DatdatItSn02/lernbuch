@@ -81,4 +81,11 @@ return [
     'goi_khong_ban' => 'This plan is not available.',
     'da_tron_doi' => 'You already have the lifetime plan.',
     'qua_nhieu_don' => 'Too many orders today. Try again tomorrow.',
+    // G4 tuần 4: mã giảm giá, dùng thử
+    'ma_khong_co' => 'This discount code is not valid.',
+    'ma_het_han' => 'This discount code is not active right now.',
+    'ma_khong_ap_goi' => 'This discount code does not apply to this plan.',
+    'ma_het_luot' => 'This discount code has been used up.',
+    'ma_qua_lon' => 'This code exceeds the price of this plan. Choose another plan.',
+    'da_dung_thu' => 'This account has already had a trial or a Premium plan.',
 ];

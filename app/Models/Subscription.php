@@ -17,6 +17,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $starts_at
  * @property int|null $ends_at
  * @property int|null $canceled_at
+ * @property int $reminded_stage
+ * @property int|null $order_id
  * @property string|null $note
  */
 class Subscription extends Model
@@ -25,12 +27,12 @@ class Subscription extends Model
 
     protected $dateFormat = 'U';
 
-    protected $fillable = ['user_id', 'plan_id', 'status', 'source', 'order_id', 'starts_at', 'ends_at', 'canceled_at', 'note'];
+    protected $fillable = ['user_id', 'plan_id', 'status', 'source', 'order_id', 'starts_at', 'ends_at', 'canceled_at', 'reminded_stage', 'note'];
 
     /** @return array<string, string> */
     protected function casts(): array
     {
-        return ['user_id' => 'integer', 'plan_id' => 'integer', 'starts_at' => 'integer', 'ends_at' => 'integer', 'canceled_at' => 'integer'];
+        return ['user_id' => 'integer', 'plan_id' => 'integer', 'starts_at' => 'integer', 'ends_at' => 'integer', 'canceled_at' => 'integer', 'reminded_stage' => 'integer'];
     }
 
     /** @return BelongsTo<Plan, $this> */

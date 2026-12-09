@@ -20,13 +20,15 @@ final class CaiDatThanhToan
         'bank_bin' => '',
         'account_number' => '',
         'account_name' => '',
+        // G4 tuần 4: cho người học dùng thử Premium một lần (DungThu)
+        'trial' => false,
     ];
 
     public const BAN = ['off', 'testers', 'on'];
 
     public const EMAIL_TOI_DA = 20;
 
-    /** @return array{sales: string, tester_emails: list<string>, bank_bin: string, account_number: string, account_name: string} */
+    /** @return array{sales: string, tester_emails: list<string>, bank_bin: string, account_number: string, account_name: string, trial: bool} */
     public static function tatCa(): array
     {
         $ra = self::MAC_DINH;
@@ -40,7 +42,7 @@ final class CaiDatThanhToan
             }
         }
 
-        /** @var array{sales: string, tester_emails: list<string>, bank_bin: string, account_number: string, account_name: string} $ra */
+        /** @var array{sales: string, tester_emails: list<string>, bank_bin: string, account_number: string, account_name: string, trial: bool} $ra */
         return $ra;
     }
 
@@ -53,6 +55,7 @@ final class CaiDatThanhToan
             'bank_bin' => $giaTri === '' || (is_string($giaTri) && array_key_exists($giaTri, VietQr::NGAN_HANG)),
             'account_number' => $giaTri === '' || (is_string($giaTri) && preg_match('/^[A-Za-z0-9]{6,19}$/', $giaTri) === 1),
             'account_name' => $giaTri === '' || (is_string($giaTri) && preg_match('/^[A-Z0-9 ]{2,50}$/', $giaTri) === 1),
+            'trial' => is_bool($giaTri),
             default => false,
         };
     }
@@ -139,7 +142,7 @@ final class CaiDatThanhToan
 
     /**
      * @param  array<string, mixed>  $vao
-     * @return array{sales: mixed, tester_emails: mixed, bank_bin: mixed, account_number: mixed, account_name: mixed}
+     * @return array{sales: mixed, tester_emails: mixed, bank_bin: mixed, account_number: mixed, account_name: mixed, trial: bool}
      */
     private static function chuanHoa(array $vao): array
     {
@@ -161,6 +164,7 @@ final class CaiDatThanhToan
             'bank_bin' => $chu('bank_bin'),
             'account_number' => is_string($vao['account_number'] ?? null) ? str_replace(' ', '', $vao['account_number']) : ($vao['account_number'] ?? ''),
             'account_name' => $chu('account_name'),
+            'trial' => (bool) ($vao['trial'] ?? false),
         ];
     }
 }

@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\ContentImport;
+use App\Models\Coupon;
+use App\Models\Order;
 use App\Models\User;
 use App\Support\Ai\BoNoi\BoNoiGia;
 use App\Support\Ai\CaiDatAi;
@@ -559,4 +561,31 @@ function thanSePay(int $id, int $tien, string $noiDung, array $doi = []): array
         'code' => null, 'content' => $noiDung, 'transferType' => 'in', 'description' => 'NGUYEN VAN A '.$noiDung, 'transferAmount' => $tien,
         'accumulated' => 0, 'referenceCode' => 'FT'.$id, ...$doi,
     ];
+}
+
+/**
+ * G4 tuần 4: mã giảm giá mẫu (mặc định THU10, giảm 10%, mọi gói, 100 lượt mỗi người).
+ *
+ * @param  array<string, mixed>  $doi
+ */
+function taoMa(array $doi = []): Coupon
+{
+    $c = new Coupon;
+    $c->forceFill(['code' => 'THU10', 'kind' => 'percent', 'value' => 10, 'plan_ids' => null, 'max_redemptions' => null, 'per_user_limit' => 100, 'is_active' => true, ...$doi])->save();
+
+    return $c;
+}
+
+/**
+ * G4 tuần 4: tạo đơn premium_1m (có thể kèm mã) cho người này rồi trả đủ qua webhook SePay đã ký. Cần batBan() trước.
+ *
+ * @param  array<string, mixed>  $doi  ['coupon' => 'THU10', 'tien' => 99000]
+ */
+function donDaTraQuaWebhook(User $u, array $doi = []): Order
+{
+    $id = test()->actingAs($u)->postJson('/api/v1/don', array_filter(['plan' => 'premium_1m', 'coupon' => $doi['coupon'] ?? null]))->assertSuccessful()->json('data.id');
+    $d = Order::query()->where('public_id', $id)->firstOrFail();
+    goiSePay(thanSePay(random_int(100000, 999999999), $doi['tien'] ?? $d->total, $d->code))->assertOk();
+
+    return $d->fresh() ?? $d;
 }

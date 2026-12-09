@@ -1530,6 +1530,7 @@ CREATE TABLE subscriptions (
   starts_at        INT UNSIGNED NOT NULL,
   ends_at          INT UNSIGNED NULL COMMENT 'NULL = trọn đời',
   canceled_at      INT UNSIGNED NULL,
+  reminded_stage   TINYINT UNSIGNED NOT NULL DEFAULT 0 COMMENT '0 chưa nhắc, 1 đã nhắc trước 7 ngày, 2 đã nhắc trước 1 ngày',
   note             VARCHAR(255) NULL,
   created_at       INT UNSIGNED NULL,
   created_by       BIGINT UNSIGNED NULL COMMENT 'nhân viên cấp tay, nếu có',

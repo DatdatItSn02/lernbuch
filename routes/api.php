@@ -107,6 +107,7 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     Route::post('noi/{id}/nop/du-phong', [BaiNoiController::class, 'nopDuPhong'])->whereNumber('id')->middleware(['throttle:10,1,noi', 'goi:speak']);
     // G5 tuần 9: lộ trình học
     Route::get('goi', [GoiController::class, 'show']);
+    Route::post('goi/dung-thu', [GoiController::class, 'dungThu'])->middleware('throttle:5,1,dung-thu');
     // G4 tuần 3: đơn mua gói bằng chuyển khoản
     Route::post('don', [DonController::class, 'store'])->middleware('throttle:10,1,don');
     Route::get('don/{id}', [DonController::class, 'show'])->where('id', DonHang::MAU_ID);

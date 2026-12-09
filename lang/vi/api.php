@@ -81,4 +81,11 @@ return [
     'goi_khong_ban' => 'Gói này hiện không bán.',
     'da_tron_doi' => 'Bạn đã có gói trọn đời.',
     'qua_nhieu_don' => 'Bạn tạo quá nhiều đơn hôm nay. Thử lại vào ngày mai.',
+    // G4 tuần 4: mã giảm giá, dùng thử
+    'ma_khong_co' => 'Mã giảm giá không đúng.',
+    'ma_het_han' => 'Mã giảm giá đã hết hạn hoặc chưa tới ngày dùng.',
+    'ma_khong_ap_goi' => 'Mã giảm giá không áp dụng cho gói này.',
+    'ma_het_luot' => 'Mã giảm giá đã hết lượt dùng.',
+    'ma_qua_lon' => 'Mã này giảm quá giá của gói. Chọn gói khác.',
+    'da_dung_thu' => 'Tài khoản này đã dùng thử hoặc đã có gói Premium.',
 ];

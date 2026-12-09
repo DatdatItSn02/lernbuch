@@ -18,6 +18,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $subtotal
  * @property int $discount
  * @property int $total
+ * @property int|null $coupon_id
  * @property string $status
  * @property string|null $payment_method
  * @property int|null $expires_at
@@ -38,7 +39,7 @@ class Order extends Model
     {
         return [
             'user_id' => 'integer', 'plan_id' => 'integer', 'quantity' => 'integer', 'subtotal' => 'integer', 'discount' => 'integer',
-            'total' => 'integer', 'expires_at' => 'integer', 'paid_at' => 'integer', 'meta' => 'array', 'billing_info' => 'array',
+            'total' => 'integer', 'coupon_id' => 'integer', 'expires_at' => 'integer', 'paid_at' => 'integer', 'meta' => 'array', 'billing_info' => 'array',
             'created_at' => 'integer', 'updated_at' => 'integer',
         ];
     }

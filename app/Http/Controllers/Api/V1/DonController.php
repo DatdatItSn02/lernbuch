@@ -13,8 +13,8 @@ class DonController extends Controller
 {
     public function store(Request $request): JsonResponse
     {
-        $data = $request->validate(['plan' => ['required', 'string', 'max:40']]);
-        [$don, $moi] = DonHang::tao($this->nguoiDung($request), $data['plan']);
+        $data = $request->validate(['plan' => ['required', 'string', 'max:40'], 'coupon' => ['nullable', 'string', 'max:40']]);
+        [$don, $moi] = DonHang::tao($this->nguoiDung($request), $data['plan'], $data['coupon'] ?? null);
 
         return response()->json(['data' => DonHang::choApi($don)], $moi ? 201 : 200);
     }

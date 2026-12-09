@@ -35,7 +35,7 @@ final class DonHang
      *
      * @throws TuChoiAi
      */
-    public static function tao(User $u, string $maGoi): array
+    public static function tao(User $u, string $maGoi, ?string $maGiam = null): array
     {
         if (KhachXemThu::la($u)) {
             throw new TuChoiAi('khach_khong_mua', 403);
@@ -57,8 +57,25 @@ final class DonHang
         }
 
         $bay = now()->getTimestamp();
+        // G4 tuần 4: mã giảm giá (tuỳ chọn)
+        $ma = null;
+        $giam = 0;
 
-        return DB::transaction(function () use ($u, $goi, $bay): array {
+        if ($maGiam !== null && trim($maGiam) !== '') {
+            $ma = MaGiamGia::tim($maGiam) ?? throw new TuChoiAi('ma_khong_co', 422);
+            $loi = MaGiamGia::kiem($ma, $u, $goi, $bay);
+
+            if ($loi !== null) {
+                throw new TuChoiAi($loi, 422);
+            }
+
+            $giam = MaGiamGia::giam($ma, $goi->price);
+        }
+
+        $maId = $ma?->id;
+        $tong = $goi->price - $giam;
+
+        return DB::transaction(function () use ($u, $goi, $bay, $maId, $giam, $tong): array {
             // Khoá dòng người mua để hai lần bấm cùng lúc không tạo hai đơn
             DB::table('users')->where('id', $u->id)->lockForUpdate()->value('id');
 
@@ -71,7 +88,8 @@ final class DonHang
             }
 
             $cu = Order::query()->where('user_id', $u->id)->where('plan_id', $goi->id)->where('status', Order::CHO)
-                ->where('expires_at', '>', $bay)->where('total', $goi->price)->orderByDesc('id')->first();
+                ->where('expires_at', '>', $bay)->where('subtotal', $goi->price)->where('total', $tong)
+                ->where(fn ($q) => $maId === null ? $q->whereNull('coupon_id') : $q->where('coupon_id', $maId))->orderByDesc('id')->first();
 
             if ($cu !== null) {
                 return [$cu, false];
@@ -88,7 +106,7 @@ final class DonHang
                     $d = new Order;
                     $d->forceFill([
                         'public_id' => (string) Str::ulid(), 'code' => 'LB'.$ngay.sprintf('%04d', random_int(0, 9999)), 'user_id' => $u->id,
-                        'plan_id' => $goi->id, 'quantity' => 1, 'subtotal' => $goi->price, 'discount' => 0, 'total' => $goi->price,
+                        'plan_id' => $goi->id, 'quantity' => 1, 'subtotal' => $goi->price, 'discount' => $giam, 'total' => $tong, 'coupon_id' => $maId,
                         'status' => Order::CHO, 'payment_method' => 'bank_qr', 'expires_at' => $bay + self::GIU_GIO * 3600,
                         'created_by' => $u->id, 'updated_by' => $u->id,
                     ])->save();
@@ -114,6 +132,7 @@ final class DonHang
 
         return [
             'id' => $d->public_id, 'code' => $d->code, 'status' => $d->status, 'total' => $d->total,
+            'subtotal' => $d->subtotal, 'discount' => $d->discount, 'coupon' => $d->coupon_id !== null ? DB::table('coupons')->where('id', $d->coupon_id)->value('code') : null,
             'created_at' => $d->created_at, 'expires_at' => $d->expires_at, 'paid_at' => $d->paid_at,
             'plan' => ['code' => (string) $goi?->code, 'name' => (string) $goi?->name, 'period_unit' => (string) $goi?->period_unit, 'period_count' => (int) $goi?->period_count],
             'pay' => $coPay ? [
@@ -149,6 +168,26 @@ final class DonHang
         $d = Order::query()->where('user_id', $u->id)->where('status', Order::CHO)->where('expires_at', '>', now()->getTimestamp())->orderByDesc('id')->first();
 
         return $d === null ? null : ['id' => $d->public_id, 'code' => $d->code, 'total' => $d->total, 'expires_at' => $d->expires_at];
+    }
+
+    /**
+     * Tối đa 20 đơn mới nhất của người này cho màn Gói (G4 tuần 4); đơn chờ đã quá hạn giữ ghi là expired.
+     *
+     * @return list<array{id: string, code: string, status: string, total: int, created_at: int|null, paid_at: int|null, plan_name: string}>
+     */
+    public static function cuaToi(User $u): array
+    {
+        if (KhachXemThu::la($u)) {
+            return [];
+        }
+
+        $bay = now()->getTimestamp();
+
+        return Order::query()->with('goi')->where('user_id', $u->id)->orderByDesc('id')->limit(20)->get()
+            ->map(fn (Order $d) => [
+                'id' => $d->public_id, 'code' => $d->code, 'status' => $d->status === Order::CHO && ! $d->conCho($bay) ? 'expired' : $d->status,
+                'total' => $d->total, 'created_at' => $d->created_at, 'paid_at' => $d->paid_at, 'plan_name' => (string) $d->goi?->name,
+            ])->values()->all();
     }
 
     /** Người này thấy nút Mua (màn Gói). */

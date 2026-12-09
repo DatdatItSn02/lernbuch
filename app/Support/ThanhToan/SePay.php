@@ -5,8 +5,6 @@ namespace App\Support\ThanhToan;
 use App\Models\Order;
 use App\Models\Payment;
 use App\Models\PaymentEvent;
-use App\Notifications\DonDaThanhToan;
-use App\Support\NhatKy;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
@@ -146,18 +144,11 @@ final class SePay
             $tien = (int) $t['transferAmount'];
             $bay = now()->getTimestamp();
 
-            $lyDo = match (true) {
-                $ma === null => 'khong_ma',
-                $don === null => 'khong_thay_don',
-                ! in_array($don->status, ['pending', 'expired'], true) => 'don_'.$don->status,
-                $don->status === 'expired' && ($don->expires_at ?? 0) < $bay - DonHang::NHAN_TRE_NGAY * 86400 => 'qua_han',
-                $tien < $don->total => 'thieu_tien',
-                default => null,
-            };
+            $lyDo = KhopDon::lyDo($ma, $don, $tien, $bay);
 
             $p = new Payment;
             $p->forceFill([
-                'order_id' => $lyDo === null ? $don->id : null, 'gateway' => 'sepay', 'gateway_txn_id' => (string) $t['id'], 'amount' => $tien,
+                'order_id' => $lyDo === null ? $don?->id : null, 'gateway' => 'sepay', 'gateway_txn_id' => (string) $t['id'], 'amount' => $tien,
                 'currency' => 'VND', 'status' => $lyDo === null ? 'succeeded' : 'unmatched',
                 'transfer_content' => is_string($t['content'] ?? null) ? mb_substr($t['content'], 0, 255) : null,
                 'payer_info' => array_filter([
@@ -166,16 +157,8 @@ final class SePay
                 'raw' => $t, 'paid_at' => self::luc($t['transactionDate'] ?? null),
             ])->save();
 
-            if ($lyDo === null) {
-                $meta = $don->meta ?? [];
-
-                if ($tien > $don->total) {
-                    $meta['overpaid'] = $tien - $don->total;
-                }
-
-                $don->forceFill(['status' => 'paid', 'paid_at' => $p->paid_at, 'meta' => $meta === [] ? null : $meta])->save();
-                KichHoat::tuDon($don);
-                NhatKy::ghi('order.paid', $don, [], ['code' => $don->code, 'amount' => $tien]);
+            if ($lyDo === null && $don !== null) {
+                KhopDon::ghiNhan($don, $p);
                 $donXong = $don;
             }
 
@@ -183,12 +166,8 @@ final class SePay
         });
 
         // Thư gửi sau khi tiền và gói đã lưu; gửi hỏng không làm webhook hỏng (SePay gửi lại sẽ không mở gói lần nữa)
-        if ($donXong instanceof Order && $donXong->nguoi !== null) {
-            try {
-                $donXong->nguoi->notify(new DonDaThanhToan($donXong));
-            } catch (Throwable $loi) {
-                report($loi);
-            }
+        if ($donXong instanceof Order) {
+            KhopDon::baoThu($donXong);
         }
     }
 
