@@ -4,6 +4,7 @@ import { RanhGioiLoi } from './components/RanhGioiLoi';
 import { Sheet, Shell } from './components/Shell';
 import { DangTai } from './components/TaiNoiDung';
 import { CaiDat } from './screens/CaiDat';
+import { Don } from './screens/Don';
 import { Goi } from './screens/Goi';
 import { CapDo } from './screens/CapDo';
 import { ChuDe } from './screens/ChuDe';
@@ -128,6 +129,7 @@ export function AppRoutes() {
                 <Route path="thanh-tich" element={<ThanhTich />} />
                 <Route path="cai-dat" element={<CaiDat />} />
                 <Route path="goi" element={<Goi />} />
+                <Route path="don/:id" element={<Don />} />
                 <Route path="bai-tap/viet-cau" element={<KhoaTheoDuong>{(k) => <VietCau key={k} />}</KhoaTheoDuong>} />
                 <Route path="hoi-ai" element={<Cho><HoiAi /></Cho>} />
                 <Route path="hoi-ai/tro-chuyen/:ma" element={<Cho><CuocTroChuyen /></Cho>} />

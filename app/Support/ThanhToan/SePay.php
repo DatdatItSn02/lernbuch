@@ -157,7 +157,7 @@ final class SePay
 
             $p = new Payment;
             $p->forceFill([
-                'order_id' => $lyDo === null ? $don?->id : null, 'gateway' => 'sepay', 'gateway_txn_id' => (string) $t['id'], 'amount' => $tien,
+                'order_id' => $lyDo === null ? $don->id : null, 'gateway' => 'sepay', 'gateway_txn_id' => (string) $t['id'], 'amount' => $tien,
                 'currency' => 'VND', 'status' => $lyDo === null ? 'succeeded' : 'unmatched',
                 'transfer_content' => is_string($t['content'] ?? null) ? mb_substr($t['content'], 0, 255) : null,
                 'payer_info' => array_filter([
@@ -166,7 +166,7 @@ final class SePay
                 'raw' => $t, 'paid_at' => self::luc($t['transactionDate'] ?? null),
             ])->save();
 
-            if ($lyDo === null && $don !== null) {
+            if ($lyDo === null) {
                 $meta = $don->meta ?? [];
 
                 if ($tien > $don->total) {

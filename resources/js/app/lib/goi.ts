@@ -28,6 +28,8 @@ export type BangGoi = {
     plan: Goi;
     compare: { free: { name: string; entitlements: QuyenLoiGoi }; premium: { name: string; entitlements: QuyenLoiGoi } | null };
     offers: GoiBan[];
+    can_buy?: boolean;
+    pending_order?: { id: string; code: string; total: number; expires_at: number | null } | null;
 };
 
 /** Các loại nội dung khoá được (kind của lỗi can_goi). */

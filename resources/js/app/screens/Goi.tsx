@@ -1,8 +1,11 @@
 // G4 tuần 2: màn "Gói của tôi": gói đang dùng, bảng Free và Premium, các gói đang bán (chưa có nút mua).
-import { useSearchParams } from 'react-router';
+import { useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router';
 import { Sheet } from '../components/Shell';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
 import { ngonNgu, so, t, type Khoa } from '../i18n';
+import { LoiApi } from '../lib/api';
+import { apiDon } from '../lib/don';
 import { LOAI_KHOA, MA_HAN_MUC, type BangGoi, type GoiBan, type QuyenLoiGoi } from '../lib/goi';
 import { useApi } from '../lib/useApi';
 import { useTitle } from '../lib/useTitle';
@@ -123,21 +126,82 @@ function BangCua({ d }: { d: BangGoi }) {
                 </table>
             </div>
             <div className={`border-t border-line ${LE} py-5`}>
-                {d.offers.length === 0 ? (
-                    <p>{t('goi.sapBan')}</p>
-                ) : (
-                    <>
-                        <ul className="space-y-1">
-                            {d.offers.map((g) => (
-                                <li key={g.code}>
-                                    <span className="font-semibold">{g.name}</span>: {t('goi.gia', { gia: giaTien(g.price), chuKy: chuKy(g) })}
-                                </li>
-                            ))}
-                        </ul>
-                        <p className="mt-2 text-ink-2">{t('goi.sapMua')}</p>
-                    </>
-                )}
+                <GoiDangBan d={d} />
             </div>
+        </>
+    );
+}
+
+const NUT_MUA =
+    'inline-flex min-h-11 items-center rounded-md bg-box px-4 font-semibold text-on-box transition-colors duration-200 hover:bg-box/90 disabled:opacity-60';
+
+/** Gói đang bán; G4 tuần 3: nút Mua khi được mua (can_buy), dòng đơn đang chờ. */
+function GoiDangBan({ d }: { d: BangGoi }) {
+    const diTi = useNavigate();
+    const [dangMua, setDangMua] = useState<string | null>(null);
+    const [loi, setLoi] = useState<string | null>(null);
+    const choMua = d.can_buy === true;
+
+    const mua = async (ma: string) => {
+        setDangMua(ma);
+        setLoi(null);
+        try {
+            const { data } = await apiDon.tao(ma);
+            void diTi(`/don/${data.id}`);
+        } catch (x) {
+            setLoi(x instanceof LoiApi && x.ma !== 'mat_mang' && x.message ? x.message : t('noiDung.matMang'));
+            setDangMua(null);
+        }
+    };
+
+    if (d.offers.length === 0) return <p>{t('goi.sapBan')}</p>;
+
+    return (
+        <>
+            {d.pending_order && (
+                <p className="mb-4">
+                    {t('goi.donCho')}{' '}
+                    <Link to={`/don/${d.pending_order.id}`} className="font-semibold text-ink underline underline-offset-2">
+                        {t('goi.xemDon')}
+                    </Link>
+                </p>
+            )}
+            <ul className={choMua ? 'divide-y divide-line' : 'space-y-1'}>
+                {d.offers.map((g) => (
+                    <li key={g.code} className={choMua ? 'flex flex-wrap items-center justify-between gap-3 py-3' : undefined}>
+                        <span>
+                            <span className="font-semibold">{g.name}</span>: {t('goi.gia', { gia: giaTien(g.price), chuKy: chuKy(g) })}
+                            {g.compare_at_price !== null && g.compare_at_price > g.price && (
+                                <>
+                                    {' '}
+                                    <s className="text-ink-2">
+                                        <span className="sr-only">{t('goi.giaCu')} </span>
+                                        {t('don.tien', { so: giaTien(g.compare_at_price) })}
+                                    </s>
+                                </>
+                            )}
+                        </span>
+                        {choMua && (
+                            <button
+                                type="button"
+                                className={NUT_MUA}
+                                aria-label={t('goi.muaGoi', { ten: g.name })}
+                                disabled={dangMua !== null}
+                                aria-busy={dangMua === g.code || undefined}
+                                onClick={() => void mua(g.code)}
+                            >
+                                {t('goi.mua')}
+                            </button>
+                        )}
+                    </li>
+                ))}
+            </ul>
+            {loi && (
+                <p role="alert" className="mt-2 text-danger-ink">
+                    {loi}
+                </p>
+            )}
+            {!choMua && <p className="mt-2 text-ink-2">{t('goi.sapMua')}</p>}
         </>
     );
 }

@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto';
-import { screen, within } from '@testing-library/react';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { datNgonNgu, themBanDich } from '../i18n';
 import { en } from '../i18n/en';
@@ -66,7 +66,7 @@ describe('Màn Gói của tôi', () => {
         const ds = within(screen.getByText('Mua gói ngay trong app: sắp có.').parentElement as HTMLElement)
             .getAllByRole('listitem')
             .map((li) => li.textContent);
-        expect(ds).toEqual(['Premium 1 tháng: 99.000 đ / 1 tháng', 'Premium 12 tháng: 990.000 đ / 1 năm', 'Trọn đời: 2.490.000 đ / trọn đời']);
+        expect(ds).toEqual(['Premium 1 tháng: 99.000 đ / 1 tháng', 'Premium 12 tháng: 990.000 đ / 1 năm Giá cũ 1.188.000 đ', 'Trọn đời: 2.490.000 đ / trọn đời']);
         expect(screen.getByText('Mua gói ngay trong app: sắp có.')).toBeTruthy();
         expect(screen.queryByRole('button', { name: /mua/i })).toBeNull();
     });
@@ -130,3 +130,56 @@ describe('Màn Gói của tôi', () => {
         expect([giaTien(0), giaTien(990), giaTien(99000), giaTien(1188000)]).toEqual(['0', '990', '99.000', '1.188.000']);
     });
 });
+
+describe('Màn Gói: nút Mua (G4 tuần 3)', () => {
+    const BAN = [
+        { code: 'premium_1m', name: 'Premium 1 tháng', price: 99000, compare_at_price: 129000, period_unit: 'month', period_count: 1, trial_days: 0 },
+        { code: 'premium_12m', name: 'Premium 12 tháng', price: 990000, compare_at_price: null, period_unit: 'year', period_count: 1, trial_days: 0 },
+    ];
+
+    it('can_buy false: không có nút Mua, còn dòng "sắp có"', async () => {
+        mo('/goi', bangGoi({ offers: BAN, can_buy: false, pending_order: null }));
+        await screen.findByText('Mua gói ngay trong app: sắp có.');
+        expect(screen.queryByRole('button', { name: /^Mua/ })).toBeNull();
+    });
+
+    it('can_buy true: mỗi gói một nút; giá cũ gạch có chữ cho trình đọc màn hình; bấm thì gọi POST don rồi sang màn Đơn', async () => {
+        const goi = giaApi({
+            'GET /api/v1/toi': () => ({ json: { data: toiFree() } }),
+            'GET /api/v1/goi': () => ({ json: { data: bangGoi({ offers: BAN, can_buy: true, pending_order: null }) } }),
+            'POST /api/v1/don': () => ({ status: 201, json: { data: { id: '01JF0000000000000000000ABC' } } }),
+            'GET /api/v1/don/01JF0000000000000000000ABC': () => ({ status: 404, json: { code: 'khong_thay', message: '' } }),
+        });
+        renderAppCoTaiKhoan('/goi');
+        const nut = await screen.findAllByRole('button', { name: /^Mua Premium/ });
+        expect(nut.map((b) => b.getAttribute('aria-label'))).toEqual(['Mua Premium 1 tháng', 'Mua Premium 12 tháng']);
+        expect(nut[0].textContent).toBe('Mua');
+        const cu = document.querySelector('s') as HTMLElement;
+        expect(cu.textContent).toBe('Giá cũ 129.000 đ');
+        expect(screen.queryByText('Mua gói ngay trong app: sắp có.')).toBeNull();
+
+        fireEvent.click(nut[0]);
+        await waitFor(() => expect(screen.getByTestId('duong-dan').textContent).toBe('/don/01JF0000000000000000000ABC'));
+        expect(goi.find((g) => g.method === 'POST')?.body).toEqual({ plan: 'premium_1m' });
+    });
+
+    it('lỗi: máy chủ trả 409 thì hiện câu của máy chủ, nút bật lại', async () => {
+        giaApi({
+            'GET /api/v1/toi': () => ({ json: { data: toiFree() } }),
+            'GET /api/v1/goi': () => ({ json: { data: bangGoi({ offers: BAN, can_buy: true, pending_order: null }) } }),
+            'POST /api/v1/don': () => ({ status: 409, json: { code: 'da_tron_doi', message: 'Bạn đã có gói trọn đời.' } }),
+        });
+        renderAppCoTaiKhoan('/goi');
+        const nut = await screen.findAllByRole('button', { name: /^Mua Premium/ });
+        fireEvent.click(nut[1]);
+        expect((await screen.findByRole('alert')).textContent).toBe('Bạn đã có gói trọn đời.');
+        expect(nut.every((b) => !b.hasAttribute('disabled'))).toBe(true);
+    });
+
+    it('có đơn đang chờ: dòng báo và link tới đơn', async () => {
+        mo('/goi', bangGoi({ offers: BAN, can_buy: true, pending_order: { id: '01JF0000000000000000000ABC', code: 'LB2612090042', total: 99000, expires_at: 4102444800 } }));
+        expect(await screen.findByText(/Bạn có một đơn đang chờ thanh toán/)).toBeTruthy();
+        expect(screen.getByRole('link', { name: 'Xem đơn' }).getAttribute('href')).toBe('/don/01JF0000000000000000000ABC');
+    });
+});
+

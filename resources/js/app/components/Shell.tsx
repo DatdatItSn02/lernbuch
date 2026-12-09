@@ -20,7 +20,7 @@ const NAV: MucDieuHuong[] = [
     { to: '/tra-tu', khoa: 'khung.traTu', icon: Search },
     { to: '/hoi-ai', khoa: 'khung.hoiAi', icon: MessageCircleQuestion, dienThoai: false, ai: true },
     { to: '/so-tay', khoa: 'khung.soTay', icon: Star, dienThoai: false },
-    { to: '/cai-dat', khoa: 'khung.caiDat', icon: Settings, dienThoai: false, cung: ['/goi'] },
+    { to: '/cai-dat', khoa: 'khung.caiDat', icon: Settings, dienThoai: false, cung: ['/goi', '/don/'] },
 ];
 
 const dangMo = (m: MucDieuHuong, duong: string) => duong === m.to || duong.startsWith(`${m.to}/`) || (m.cung ?? []).some((p) => duong.startsWith(p));
@@ -47,7 +47,7 @@ export function Shell({ children }: { children: ReactNode }) {
             <a href="#noi-dung" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-sheet focus:px-4 focus:py-2">
                 {t('khung.boQua')}
             </a>
-            <header className="sticky top-0 z-20 bg-box text-on-box">
+            <header className="sticky top-0 z-20 bg-box text-on-box print:hidden">
                 <div className="mx-auto flex h-12 max-w-[var(--sheet-max)] items-center gap-8 px-5 md:h-14 md:px-6">
                     <span className="flex items-center gap-2">
                         <NavLink to="/hom-nay" className="text-title font-extrabold tracking-tight focus-visible:outline-on-box!">
@@ -114,7 +114,7 @@ export function Shell({ children }: { children: ReactNode }) {
                             to="/cai-dat"
                             aria-label={t('khung.caiDat')}
                             className={({ isActive }) =>
-                                `-mr-2 flex size-11 items-center justify-center rounded-md focus-visible:outline-on-box! md:hidden ${isActive || pathname.startsWith('/goi') ? 'text-on-box' : 'text-on-box/80 hover:text-on-box'}`
+                                `-mr-2 flex size-11 items-center justify-center rounded-md focus-visible:outline-on-box! md:hidden ${isActive || pathname.startsWith('/goi') || pathname.startsWith('/don/') ? 'text-on-box' : 'text-on-box/80 hover:text-on-box'}`
                             }
                         >
                             <Settings size={22} aria-hidden="true" />
@@ -137,7 +137,7 @@ export function Shell({ children }: { children: ReactNode }) {
 
             <nav
                 aria-label={t('khung.dieuHuong')}
-                className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-sheet pb-[env(safe-area-inset-bottom)] md:hidden"
+                className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-sheet pb-[env(safe-area-inset-bottom)] md:hidden print:hidden"
             >
                 <ul className="grid grid-cols-5">
                     {NAV.filter((m) => m.dienThoai !== false).map((m) => {

@@ -195,4 +195,3 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
 // G4 tuần 3: webhook tiền vào của SePay. Không đăng nhập, không phiên (SePay gọi từ máy chủ của họ); xác thực bằng chữ ký
 // HMAC-SHA256 trong SePay::nhan. Giới hạn tần suất api mặc định của nhóm vẫn áp.
 Route::post('webhook/sepay', WebhookSePayController::class)->withoutMiddleware(EnsureFrontendRequestsAreStateful::class);
-
