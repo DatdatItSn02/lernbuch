@@ -1,8 +1,8 @@
 {
  "ten": "Bộ dò Impeccable trên DOM đã vẽ của mọi màn (mục 14 tự kiểm G1)",
- "luc": "2026-12-09T03:40:22+00:00",
+ "luc": "2026-12-09T04:17:52+00:00",
  "impeccable": "4.10.0",
- "nguon_dom": "/tmp/ci/ket-qua/web/dom",
+ "nguon_dom": "ci-results ket-qua/web/dom (run 48223877983, có [anh])",
  "so_trang": 213,
  "bo_qua_co_ly_do": [
   {
@@ -45,68 +45,34 @@
    "reason": "Trang quản trị Filament: khung bảng fi-ta-ctn của Filament sát mép phải là bố cục chuẩn của bảng Filament, không phải khối tự vẽ"
   }
  ],
- "loi": 4,
- "luu_y": 3853,
+ "loi": 0,
+ "luu_y": 3845,
  "theo_co_man_hinh": {
   "may-tinh": {
    "khung": "1280x800",
-   "loi": 2,
-   "luu_y": 1912,
-   "theo_quy_tac": {
-    "monotonous-spacing": 2
-   },
+   "loi": 0,
+   "luu_y": 1906,
+   "theo_quy_tac": {},
    "luu_y_theo_quy_tac": {
-    "design-system-color (app)": 527,
-    "design-system-color (quan-tri)": 1121,
+    "design-system-color (app)": 519,
+    "design-system-color (quan-tri)": 1123,
     "design-system-radius (quan-tri)": 250,
     "straggler (quan-tri)": 14
    },
-   "chi_tiet": [
-    {
-     "trang": "quan-tri-mo-du-chuc-nang-dark.html",
-     "quy_tac": "monotonous-spacing",
-     "muc": "warning",
-     "chi_tiet": "~12px used 12/14 times (86%)",
-     "cho": "body"
-    },
-    {
-     "trang": "quan-tri-mo-du-chuc-nang-light.html",
-     "quy_tac": "monotonous-spacing",
-     "muc": "warning",
-     "chi_tiet": "~12px used 12/14 times (86%)",
-     "cho": "body"
-    }
-   ]
+   "chi_tiet": []
   },
   "dien-thoai": {
    "khung": "390x844",
-   "loi": 2,
-   "luu_y": 1941,
-   "theo_quy_tac": {
-    "monotonous-spacing": 2
-   },
+   "loi": 0,
+   "luu_y": 1939,
+   "theo_quy_tac": {},
    "luu_y_theo_quy_tac": {
-    "design-system-color (app)": 481,
-    "design-system-color (quan-tri)": 1209,
+    "design-system-color (app)": 477,
+    "design-system-color (quan-tri)": 1211,
     "design-system-radius (quan-tri)": 249,
     "straggler (quan-tri)": 2
    },
-   "chi_tiet": [
-    {
-     "trang": "quan-tri-mo-du-chuc-nang-dark.html",
-     "quy_tac": "monotonous-spacing",
-     "muc": "warning",
-     "chi_tiet": "~12px used 12/14 times (86%)",
-     "cho": "body"
-    },
-    {
-     "trang": "quan-tri-mo-du-chuc-nang-light.html",
-     "quy_tac": "monotonous-spacing",
-     "muc": "warning",
-     "chi_tiet": "~12px used 12/14 times (86%)",
-     "cho": "body"
-    }
-   ]
+   "chi_tiet": []
   }
  }
 }

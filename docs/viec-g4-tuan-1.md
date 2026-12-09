@@ -190,9 +190,9 @@ Chỗ không dùng middleware được, sửa trong code (mỗi chỗ gọi `Goi
 
 ### Đợt 4: kiểm
 
-- [ ] `dien-tap` trên nhánh: migration chạy xong; không bảng nào đổi số dòng; `/api/v1/chu-de` vẫn 401 hoặc 200 như trước.
-- [ ] Lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính trên các trang quản trị mới (bỏ qua có lý do khung bảng của Filament như đã ghi ở `.impeccable/config.json`); `nightly`.
-- [ ] `huong-dan-lam-viec.md` (bảng "Có thêm từ tuần 1 của G4"; bẫy mới nếu gặp), `lo-trinh-g4.md` (dòng tuần 1), `viec-cua-nguoi-dung.md` (việc mới ở mục 4), dòng "Việc đang làm" của `CLAUDE.md`, ghi chú mục 5.
+- [x] `dien-tap` trên nhánh: migration chạy xong; không bảng nào đổi số dòng; `/api/v1/chu-de` vẫn 401 hoặc 200 như trước.
+- [x] Lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính trên các trang quản trị mới (bỏ qua có lý do khung bảng của Filament như đã ghi ở `.impeccable/config.json`); `nightly`.
+- [x] `huong-dan-lam-viec.md` (bảng "Có thêm từ tuần 1 của G4"; bẫy mới nếu gặp), `lo-trinh-g4.md` (dòng tuần 1), `viec-cua-nguoi-dung.md` (việc mới ở mục 4), dòng "Việc đang làm" của `CLAUDE.md`, ghi chú mục 5.
 
 ## 3. Tự kiểm tuần 1 và file test
 
@@ -235,3 +235,4 @@ Chỗ không dùng middleware được, sửa trong code (mỗi chỗ gọi `Goi
 - Opus, lúc làm: `CHO_TAT` đọc qua `MoDuChucNang::choTat()` (thuộc tính tĩnh `$choTat` để test bật được nút tắt); Larastan báo "luôn đúng" khi so thẳng hằng.
 - Opus, lúc làm: thêm `goi`, `mo-du-chuc-nang` vào danh sách trang của `tests/e2e/quan-tri.spec.ts` (axe hai nền, Impeccable).
 - Opus, lúc làm (ngoài tuần này): Lighthouse 09/12 sau khi người dùng tắt đăng nhập: 18/19 trang đạt; `/app/hom-nay` P 88 vì CLS 0,21 (trang khác đạt). Ghi lại để xem cùng việc làm lại giao diện.
+- Opus, lúc làm: `dien-tap` đạt (`559f545`): migration 2 giây, chỉ bảng `migrations` đổi số dòng, `/api/v1/chu-de` 200. `nightly` 5/5 và `windows` đạt. Impeccable 213 trang 0 lỗi (`docs/impeccable-g4-tuan1.json`); trang Mở đủ chức năng phải đổi bảng thứ hai thành danh sách lưới vì lỗi nhịp khoảng cách.
