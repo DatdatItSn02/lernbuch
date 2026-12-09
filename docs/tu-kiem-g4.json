@@ -1,0 +1,249 @@
+{
+ "ten": "Tự kiểm thử G4 (18 mục, cổng mở bán)",
+ "luc": "2026-12-09T14:53:56+00:00",
+ "tong": {
+  "dat": 13,
+  "dat_mot_phan": 3,
+  "chua_dat": 0,
+  "chua_chay": 2
+ },
+ "nguon_ket_qua_test": "ket-qua/php/ket-qua.tsv, ket-qua/web/ket-qua.tsv",
+ "migration_moi": {
+  "trang_thai": "dat",
+  "bang_chung": [
+   "6/6 bước database của G0 đạt: Migrate lên, Khớp với schema.sql (0 khác biệt), Quy ước LoWo (không khoá ngoại, thời gian số nguyên), Migrate xuống hết, Sau khi xuống chỉ còn bảng migrations, Migrate lên lại (latest-ci-php.txt (commit cac3295, run 48323439980))"
+  ]
+ },
+ "muc": [
+  {
+   "so": 1,
+   "ten": "quyền lợi theo gói ở máy chủ và quản trị (tuần 1)",
+   "dat_khi": "mọi test của tuần 1 đạt",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "tests/Feature/CapGoiTest.php: đạt 4 test",
+    "tests/Feature/GoiNoiDungQuanTriTest.php: đạt 3 test",
+    "tests/Feature/GoiPhienHocTest.php: đạt 6 test",
+    "tests/Feature/GoiQuanTriTest.php: đạt 4 test",
+    "tests/Feature/GoiTest.php: đạt 4 test",
+    "tests/Feature/KhoaNoiDungTest.php: đạt 17 test",
+    "tests/Feature/KiemGoiTest.php: đạt 5 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 2,
+   "ten": "quyền lợi trong app: dấu khoá, mời nâng cấp, màn Gói (tuần 2)",
+   "dat_khi": "mọi test và spec của tuần 2 đạt",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "tests/Feature/GoiApiTest.php: đạt 3 test",
+    "tests/Feature/GoiDanhSachTest.php: đạt 3 test",
+    "resources/js/app/components/Goi.test.tsx: đạt 12 test",
+    "resources/js/app/screens/GoiKhoa.test.tsx: đạt 14 test",
+    "tests/e2e/g4-tuan2.spec.ts: đạt 4 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 3,
+   "ten": "đơn, mã QR, webhook, mở gói, thư (tuần 3)",
+   "dat_khi": "mọi test và spec của tuần 3 đạt",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "tests/Feature/DonApiTest.php: đạt 10 test",
+    "tests/Feature/DonHetHanLenhTest.php: đạt 2 test",
+    "tests/Feature/DonThuTest.php: đạt 4 test",
+    "tests/Feature/KichHoatTest.php: đạt 4 test",
+    "tests/Feature/SePayWebhookTest.php: đạt 21 test",
+    "tests/Feature/ThanhToanQuanTriTest.php: đạt 4 test",
+    "tests/Feature/VietQrTest.php: đạt 7 test",
+    "resources/js/app/screens/Don.test.tsx: đạt 14 test",
+    "tests/e2e/g4-tuan3.spec.ts: đạt 2 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 4,
+   "ten": "quản trị bán hàng, hoàn tiền, mã giảm giá, dùng thử, nhắc gia hạn (tuần 4)",
+   "dat_khi": "mọi test và spec của tuần 4 đạt",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "tests/Feature/BanHangQuanTriTest.php: đạt 3 test",
+    "tests/Feature/DoanhThuTest.php: đạt 2 test",
+    "tests/Feature/DungThuTest.php: đạt 3 test",
+    "tests/Feature/GoiHetHanLenhTest.php: đạt 6 test",
+    "tests/Feature/HoanTienTest.php: đạt 4 test",
+    "tests/Feature/KhopTayTest.php: đạt 5 test",
+    "tests/Feature/MaGiamGiaQuanTriTest.php: đạt 6 test",
+    "tests/Feature/MaGiamGiaTest.php: đạt 4 test",
+    "tests/e2e/g4-tuan4.spec.ts: đạt 2 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 5,
+   "ten": "bán tắt thì không ai tạo được đơn; công tắc bật thì không ai bị khoá",
+   "dat_khi": "test đạt",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "tests/Feature/DonApiTest.php: đạt 10 test",
+    "tests/Feature/KiemGoiTest.php: đạt 5 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 6,
+   "ten": "tắt công tắc chỉ khi đủ ba điều kiện; tắt rồi người Free về đúng số",
+   "dat_khi": "test đạt",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "tests/Feature/MoDuChucNangTest.php: đạt 7 test",
+    "tests/Feature/QuyenLoiG5Test.php: đạt 4 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 7,
+   "ten": "điều khoản mua bán, hoàn tiền, quyền riêng tư bản mới; người bán",
+   "dat_khi": "test đạt",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "tests/Feature/CaiDatThanhToanTest.php: đạt 14 test",
+    "tests/Feature/PhapLyMuaBanTest.php: đạt 5 test",
+    "tests/Feature/DonThuTest.php: đạt 4 test",
+    "tests/Feature/DonApiTest.php: đạt 10 test",
+    "resources/js/app/screens/Don.test.tsx: đạt 14 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 8,
+   "ten": "trang bảng giá công khai",
+   "dat_khi": "test và spec đạt",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "tests/Feature/BangGiaCongKhaiTest.php: đạt 5 test",
+    "tests/e2e/cong-mo-ban.spec.ts: đạt 4 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 9,
+   "ten": "báo trước: dải, thư, quà beta",
+   "dat_khi": "test và spec đạt",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "tests/Feature/BaoMoBanTest.php: đạt 4 test",
+    "tests/Feature/MoDuChucNangTest.php: đạt 7 test",
+    "resources/js/app/screens/HomNay.test.tsx: đạt 22 test",
+    "resources/js/app/screens/Goi.test.tsx: đạt 26 test",
+    "tests/e2e/cong-mo-ban.spec.ts: đạt 4 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 10,
+   "ten": "đối soát SePay ở ba chế độ",
+   "dat_khi": "test đạt",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "tests/Feature/DoiSoatTest.php: đạt 13 test",
+    "tests/Feature/SePayWebhookTest.php: đạt 21 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 11,
+   "ten": "sao lưu ra ngoài, khôi phục được",
+   "dat_khi": "sao lưu ngoài đạt từ 09/12 (bản dưới 26 giờ); khôi phục đạt",
+   "trang_thai": "dat_mot_phan",
+   "bang_chung": [
+    "sao lưu ngoài: chưa chạy (cần bạn đặt secret BACKUP_PASSPHRASE, việc 50)",
+    "khôi phục (09/12/2026): đạt, file 4.6 MB, tổng 41 giây từ lúc sao lưu tới lúc web chạy lại"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 12,
+   "ten": "bảo mật đường thanh toán",
+   "dat_khi": "test rà soát đạt; kiểm từ ngoài và ZAP đạt từ 09/12",
+   "trang_thai": "dat_mot_phan",
+   "bang_chung": [
+    "tests/Feature/ThanhToanRaSoatTest.php: đạt 7 test",
+    "kiểm từ ngoài: chưa chạy từ 09/12",
+    "ZAP: chưa chạy từ 09/12"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 13,
+   "ten": "dữ liệu người học: tải dữ liệu, xoá tài khoản",
+   "dat_khi": "test đạt",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "tests/Feature/ThanhToanRaSoatTest.php: đạt 7 test",
+    "tests/Feature/BangNguoiHocTest.php: đạt 4 test",
+    "tests/Feature/XuatDuLieuTest.php: đạt 11 test"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 14,
+   "ten": "hiệu năng",
+   "dat_khi": "p95 dưới 200 ms với 10.000 đơn, số truy vấn không tăng; Lighthouse đạt cả /vi/preise, /app/goi",
+   "trang_thai": "dat_mot_phan",
+   "bang_chung": [
+    "tests/Feature/HieuNangG4Test.php: đạt 1 test",
+    "Lighthouse (09/12/2026): 18/19 trang đạt, Performance thấp nhất 95; 1 trang chưa có nội dung trên web thật; chưa đạt: /app/hom-nay (P 88 < 90; do app); chưa đo /vi/preise, /app/goi"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 15,
+   "ten": "trợ năng và giao diện",
+   "dat_khi": "axe WCAG 2.2 AA đạt ở hai nền, hai cỡ; Impeccable 0 lỗi chính",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "65/65 test Playwright có axe WCAG 2.2 AA đạt",
+    "bộ dò Impeccable: 0 lỗi chính, 4369 lưu ý trên 240 trang (python3 tools/tu-kiem/chay_impeccable.py --dom <ci-results>/ket-qua/web/dom (DOM của commit cac3295, lần đẩy [anh]); tóm tắt ở docs/impeccable-cong-mo-ban.json, 2026-12-09)"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 16,
+   "ten": "5 loại database và Windows",
+   "dat_khi": "nightly 5/5 và windows đạt",
+   "trang_thai": "dat",
+   "bang_chung": [
+    "nightly-php-mariadb-0: đạt (latest-nightly-php-mariadb-0.txt (commit cac3295, run 48325392774))",
+    "nightly-php-mariadb-1: đạt (latest-nightly-php-mariadb-1.txt (commit cac3295, run 48325392774))",
+    "nightly-php-mariadb-2: đạt (latest-nightly-php-mariadb-2.txt (commit cac3295, run 48325392774))",
+    "nightly-php-mysql-3: đạt (latest-nightly-php-mysql-3.txt (commit cac3295, run 48325392774))",
+    "nightly-php-mysql-4: đạt (latest-nightly-php-mysql-4.txt (commit cac3295, run 48325392774))",
+    "windows: đạt (latest-windows-setup.txt (commit cac3295, run 48326539635))"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 17,
+   "ten": "chạy thử bằng Test mode của SePay",
+   "dat_khi": "webhook thử mở đúng gói, đối soát chỉ báo không báo thiếu",
+   "trang_thai": "chua_chay",
+   "bang_chung": [
+    "chưa có: chờ bạn báo xong việc 43"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "so": 18,
+   "ten": "một đơn thật, một lần hoàn thật, đối soát không báo thiếu",
+   "dat_khi": "đơn mở gói, hoàn ghi đúng, doanh thu khớp sao kê",
+   "trang_thai": "chua_chay",
+   "bang_chung": [
+    "chưa có: chờ bạn báo xong việc 48"
+   ],
+   "ghi_chu": ""
+  }
+ ]
+}

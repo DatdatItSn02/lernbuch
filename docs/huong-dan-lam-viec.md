@@ -429,6 +429,19 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Quản trị | nhóm "Bán hàng": `DonHangResource`, `GiaoDichResource`, `MaGiamGiaResource`, `TrangDoanhThu` (`DoanhThu::thang`, `csv`) | Xem `orders.view`; hoàn, khớp `orders.refund`; mã `plans.manage` |
 | Test | `MaGiamGiaTest`, `DungThuTest`, `KhopTayTest`, `HoanTienTest`, `GoiHetHanLenhTest`, `BanHangQuanTriTest`, `MaGiamGiaQuanTriTest`, `DoanhThuTest`; helper `taoMa`, `donDaTraQuaWebhook`; trình duyệt `g4-tuan4.spec.ts` (tài khoản 36) | Máy thử có mã `THU10`, một đơn đã trả, một giao dịch chưa khớp |
 
+**Có thêm từ cổng mở bán** (G4)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Người bán, hạn hoàn | `CaiDatThanhToan` (`seller_*`, `bct_url`, `nguoiBan()`), `config('thanh-toan.hoan_ngay')` | `sales = on` cần tên và địa chỉ người bán; hiện ở Điều khoản, bảng giá, biên nhận, thư |
+| Điều khoản mua bán | `resources/views/phap-ly/{vi,en}/dieu-khoan.blade.php` (Mua gói Premium, Hoàn tiền), `quyen-rieng-tu` (SePay) | Bản `2026-12-10`; `PhapLyController` truyền `nguoiBan`, `hoanNgay` |
+| Bảng giá công khai | `{tieng}/preise` (`cong-khai.gia`), `CongKhaiController::gia`, `Goi::bangCongKhai`, `lang/{vi,en}/gia.php` | Luôn 200, không theo công tắc trang công khai; chưa mở bán thì không có giá |
+| Ngày tắt công tắc | `MoDuChucNang` (`datNgayTat`, `dieuKienTat`, `choTat`, `ngayTat`, `daBao`), `Goi::cua` khoá `open_access_until` | Chỉ quản trị cao nhất; đổi ngày thì xoá dấu đã báo |
+| Báo trước, quà beta | `BaoMoBan` (`gui`, `tangQua`, `demNhan`, `demQua`), thư `SapMoBan`; nút ở `TrangMoDuChucNang` | App: dải `DaiBaoMoBan` ở Hôm nay (localStorage `lernbuch.baoMoBan`), câu `goi.betaToi`, `goi.dongYMua` |
+| Đối soát SePay | `DoiSoat` (`chay`, `daCo`, `ghi`), lệnh `app:doi-soat-sepay` mỗi 30 phút, `SEPAY_API_TOKEN` | `off`, `report`, `auto` ở trang Thanh toán; thiếu webhook thành dòng chưa khớp lý do `thieu_webhook` |
+| Sao lưu ra ngoài | workflow `sao-luu-ngoai.yml`, `tools/cong-beta/sao_luu_ngoai.sh` (`--tu-file` để test) | Chỉ chạy khi có secret `BACKUP_PASSPHRASE`; artifact `.gpg` giữ 30 ngày |
+| Test | `PhapLyMuaBanTest`, `BangGiaCongKhaiTest`, `BaoMoBanTest`, `DoiSoatTest`, `ThanhToanRaSoatTest`, `HieuNangG4Test`; `test_sao_luu_ngoai.py`; trình duyệt `cong-mo-ban.spec.ts` (tài khoản 37) | Tự kiểm: `tools/tu-kiem/tu_kiem_g4.py`, `docs/tu-kiem-g4.json`, báo cáo `docs/bao-cao-g4.md` |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**

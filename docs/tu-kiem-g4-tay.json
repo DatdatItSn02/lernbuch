@@ -1,0 +1,15 @@
+{
+ "ten": "Kết quả thử tay mà CI không có (đọc bằng tools/tu-kiem/tu_kiem_g4.py --tay)",
+ "ghi_chu": "Mục 17, 18 ghi khi người dùng báo xong việc 43, 48: thêm {\"so\": 17, \"nguon\": \"...\", \"luc\": \"YYYY-MM-DD\", \"dat\": true, \"ket_qua\": \"...\"}.",
+ "muc": [
+  {
+   "so": 15,
+   "nguon": "python3 tools/tu-kiem/chay_impeccable.py --dom <ci-results>/ket-qua/web/dom (DOM của commit cac3295, lần đẩy [anh]); tóm tắt ở docs/impeccable-cong-mo-ban.json",
+   "luc": "2026-12-09",
+   "loi_impeccable": 0,
+   "luu_y_impeccable": 4369,
+   "so_trang": 240,
+   "ket_qua": "240 trang ở cỡ máy tính và điện thoại, có trang bảng giá công khai và màn Gói có dải báo trước."
+  }
+ ]
+}

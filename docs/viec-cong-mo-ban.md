@@ -200,13 +200,13 @@ Trạng thái: `dat`, `dat_mot_phan`, `chua_dat`, `chua_chay`. Mục 11, 12 (ph�
 
 ### Đợt 1: code, không cần gì từ người dùng
 
-- [ ] 1.1 người bán, hạn hoàn. 1.2 hai trang pháp lý, câu đồng ý ở màn Gói.
-- [ ] 1.3 trang bảng giá, sitemap, link.
-- [ ] 1.4 ngày tắt, điều kiện tắt, `open_access_until`. 1.5 `BaoMoBan`, thư, hai hành động, dải ở Hôm nay.
-- [ ] 1.6 đối soát. 1.7 sao lưu ngoài.
-- [ ] 1.8 các test rà soát, `kiem_ngoai.py`, `lighthouse.mjs`, spec; tài khoản 37 (`SO_TAI_KHOAN_HOC = 37`, `NguoiHocThuSeederTest` 74 thành 76, chú thích `phien.ts`).
+- [x] 1.1 người bán, hạn hoàn. 1.2 hai trang pháp lý, câu đồng ý ở màn Gói.
+- [x] 1.3 trang bảng giá, sitemap, link.
+- [x] 1.4 ngày tắt, điều kiện tắt, `open_access_until`. 1.5 `BaoMoBan`, thư, hai hành động, dải ở Hôm nay.
+- [x] 1.6 đối soát. 1.7 sao lưu ngoài.
+- [x] 1.8 các test rà soát, `kiem_ngoai.py`, `lighthouse.mjs`, spec; tài khoản 37 (`SO_TAI_KHOAN_HOC = 37`, `NguoiHocThuSeederTest` 74 thành 76, chú thích `phien.ts`).
 - [ ] Đủ ba lệnh kiểm, CI; lần đẩy cuối có `[anh]`; Impeccable 0 lỗi chính; `nightly`; `windows` (có sửa file mẫu `.env`).
-- [ ] 1.9 `tu_kiem_g4.py`, `tu-kiem-g4.json`, `bao-cao-g4.md` (bản đầu, các mục đo còn `chua_chay`).
+- [x] 1.9 `tu_kiem_g4.py`, `tu-kiem-g4.json`, `bao-cao-g4.md` (bản đầu, các mục đo còn `chua_chay`).
 - [ ] Báo người dùng (mục 4), hỏi đưa `work/cong-mo-ban` lên `main` (**gồm cả tuần 4 chưa lên**; một migration của tuần 4, `dien-tap` đã đạt ở tuần 4).
 
 ### Đợt 2: đo trên web thật (sau khi đợt 1 lên web)
@@ -252,3 +252,10 @@ Trạng thái: `dat`, `dat_mot_phan`, `chua_dat`, `chua_chay`. Mục 11, 12 (ph�
 - Fable, lúc soạn: hạn hoàn 7 ngày, quà beta mặc định 30 ngày, báo trước 7 ngày là đề xuất; người dùng chưa chốt quyết định 4 và 6.
 - Fable, lúc soạn: bản sao lưu ngoài nằm ở artifact của GitHub (repo công khai) nên bắt buộc mã hoá; workflow chỉ chạy khi người dùng tự đặt mật khẩu. Người dùng chọn repo riêng tư hoặc nơi lưu khác thì sửa bước tải lên.
 - Fable, lúc soạn: điều khoản không nhắc gói trọn đời riêng; cam kết "trọn đời" nghĩa là gì khi dịch vụ dừng là câu hỏi cho người có chuyên môn (việc 51).
+- Opus, đợt 1 (09/12): dải báo trước dùng khoá có sẵn `goi.xemGoi` ("Xem gói Premium") thay vì thêm khoá cùng tên "Xem gói"; `goi.dongYMua` có chỗ `{dieuKhoan}` để chữ "Điều khoản" là link (câu đọc ra giống hệt bảng 1.5). Trang bảng giá thêm vài khoá ngoài bảng 1.3 (`gia.cacGoi`, `gia.xemDieuKhoan`, nhãn 12 hàng) ở `lang/{vi,en}/gia.php`.
+- Opus: test dải báo trước nằm trong `HomNay.test.tsx` nhưng dựng cả app (`renderAppCoTaiKhoan`) như test dải điều khoản ở `Tuan8.test.tsx`, vì dải đọc `toi` của tài khoản.
+- Opus: quà beta theo đúng luật 1.5 "không có gói bậc 2 đang chạy lúc bấm": người có gói lúc bấm lần đầu, sau đó gói hết, thì lần bấm sau vẫn nhận (một lần). `BaoMoBanTest` ghi rõ điều này.
+- Opus: `kiem_ngoai.py` chấp nhận `GET /api/v1/don/<mã>` trả 401, 403 hoặc 404 (không có đơn trong thân): web thật đang cho khách vào bằng tài khoản xem thử nên không phải lúc nào cũng là 401.
+- Opus: ZAP không thêm địa chỉ riêng: `zap-baseline.py` chỉ nhận một `-t`; trang chủ đã có link tới `/vi/preise` nên spider đi tới đó.
+- Opus: `HieuNangG4Test` dùng 20 người cho 10.000 đơn (số người không đổi truy vấn nào đang đo) và tắt giới hạn số lần gọi trong test.
+- Opus: kết quả sao lưu ngoài ghi thêm `luc` (giờ ISO) để công cụ tự kiểm biết ngày đo.
