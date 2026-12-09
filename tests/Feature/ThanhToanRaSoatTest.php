@@ -8,8 +8,9 @@ use App\Models\Payment;
 use App\Models\Role;
 use App\Models\User;
 use App\Support\TaiKhoan\XoaTaiKhoan;
+use Illuminate\Log\Events\MessageLogged;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Notification;
 use Livewire\Livewire;
 
@@ -49,22 +50,21 @@ it('thử mã giảm giá liên tục bị throttle chặn; POST goi/dung-thu c�
 });
 
 it('webhook: thân 1 MB chữ ký sai trả 401, không ghi gì; GET trả 405; log không có khoá hay chữ ký', function () {
-    Log::spy();
+    $log = [];
+    Event::listen(MessageLogged::class, function (MessageLogged $e) use (&$log) {
+        $log[] = $e->message.' '.json_encode($e->context);
+    });
     $than = json_encode(thanSePay(1, 99000, str_repeat('A', 1024 * 1024)));
     $truoc = [DB::table('payment_events')->count(), Payment::query()->count()];
 
     goiSePay($than, 'khoa-sai')->assertUnauthorized();
     expect([DB::table('payment_events')->count(), Payment::query()->count()])->toBe($truoc);
     $this->get('/api/webhook/sepay')->assertStatus(405);
+    goiSePay(thanSePay(2, 99000, 'CK'), 'khoa-sai')->assertUnauthorized();
 
     $chuKy = hash_hmac('sha256', now()->getTimestamp().'.'.$than, 'khoa-sai');
-    foreach (['error', 'warning', 'info', 'notice', 'debug', 'critical'] as $muc) {
-        Log::shouldHaveReceived($muc)->withArgs(function (...$a) use ($chuKy) {
-            $chu = json_encode($a);
-
-            return str_contains($chu, 'khoa-live') || str_contains($chu, 'khoa-test') || str_contains($chu, $chuKy);
-        })->never();
-    }
+    $chu = implode("\n", $log);
+    expect($chu)->not->toContain('khoa-live')->not->toContain('khoa-test')->not->toContain($chuKy)->not->toContain('token-gia-123');
 });
 
 it('không trang quản trị nào in giá trị ba khoá', function () {

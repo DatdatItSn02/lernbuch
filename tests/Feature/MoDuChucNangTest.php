@@ -148,4 +148,3 @@ it('cổng mở bán: GET toi có open_access_until khi công tắc bật và c�
     datGoiMo(false);
     $this->getJson('/api/v1/toi')->assertJsonPath('data.plan.open_access_until', null);
 });
-

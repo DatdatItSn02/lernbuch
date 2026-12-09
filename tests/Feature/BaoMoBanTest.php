@@ -59,7 +59,7 @@ it('thư đúng chữ hai tiếng, nút tới trang bảng giá', function () {
 it('tangQua: đúng người, đúng số ngày; bấm lại không tặng thêm; người đang có gói không nhận', function () {
     $a = User::factory()->create(['created_at' => now()->subDay()]);
     $coGoi = User::factory()->create(['created_at' => now()->subDay()]);
-    capGoi($coGoi, 'premium_1m', 20);
+    capGoi($coGoi, 'premium_1m', 20, ['starts_at' => now()->getTimestamp() - 60, 'ends_at' => now()->getTimestamp() + 20 * 86400]);
     $nv = nhanVien('support');
 
     $so = BaoMoBan::tangQua(30, $this->cao);

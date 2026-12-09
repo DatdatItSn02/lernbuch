@@ -66,8 +66,10 @@ final class BaoMoBan
         $so = 0;
         self::nguoiNhan()->orderBy('id')->chunkById(200, function ($ds) use ($ngay, &$so): void {
             foreach ($ds as $u) {
-                $u->notify(new SapMoBan($ngay));
-                $so++;
+                if ($u instanceof User) {
+                    $u->notify(new SapMoBan($ngay));
+                    $so++;
+                }
             }
         });
         MoDuChucNang::ghiDaBao($nguoiSua->id);
@@ -85,7 +87,7 @@ final class BaoMoBan
             throw ValidationException::withMessages(['so_ngay' => 'Số ngày từ 1 đến '.self::QUA_TOI_DA.'.']);
         }
 
-        $ma = (string) (Goi::dangBan()->first()?->code ?? 'premium_1m');
+        $ma = (string) (Goi::dangBan()->first()->code ?? 'premium_1m');
         $goi = Plan::query()->where('code', $ma)->first() ?? Plan::query()->where('code', 'premium_1m')->firstOrFail();
         $bay = now()->getTimestamp();
         $so = 0;

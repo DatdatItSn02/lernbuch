@@ -129,7 +129,7 @@ it('cổng G5: người đã đồng ý bản 2026-12-04 được hỏi lại đ
     DB::table('consents')->insert(['user_id' => $u->id, 'kind' => 'terms', 'document_version' => '2026-12-04', 'granted' => 1, 'source' => 'app', 'created_at' => time()]);
     $this->actingAs($u);
 
-    $this->getJson('/api/v1/toi')->assertJsonPath('data.legal.version', '2026-12-08');
+    $this->getJson('/api/v1/toi')->assertJsonPath('data.legal.version', config('phap_ly.phien_ban'));
     $this->putJson('/api/v1/toi/dong-y-dieu-khoan')->assertNoContent();
     expect($this->getJson('/api/v1/toi')->json('data'))->not->toHaveKey('legal');
 });

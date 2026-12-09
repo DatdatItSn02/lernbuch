@@ -3,6 +3,7 @@
 use App\Models\User;
 use App\Support\ThanhToan\DoanhThu;
 use Carbon\CarbonImmutable;
+use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
@@ -53,6 +54,7 @@ it('cổng mở bán: 10.000 đơn: GET goi, POST don, webhook khớp đơn, doa
     $this->seed();
     $this->travelTo(CarbonImmutable::parse('2026-12-20 09:00:00', 'Asia/Ho_Chi_Minh'));
     config(['app.api_moi_phut' => 100_000]);
+    $this->withoutMiddleware(ThrottleRequests::class);
     batBan();
     Notification::fake();
     $u = User::factory()->create();
