@@ -5,6 +5,7 @@ namespace App\Notifications;
 use App\Models\Order;
 use App\Models\Subscription;
 use App\Models\User;
+use App\Support\ThanhToan\CaiDatThanhToan;
 use Carbon\CarbonImmutable;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -38,6 +39,12 @@ class DonDaThanhToan extends Notification implements ShouldQueue
             ->line(__('thu.don.so_tien', ['tien' => number_format($this->don->total, 0, ',', '.')]))
             ->line(__('thu.don.luc', ['luc' => $gio($this->don->paid_at ?? now()->getTimestamp())]))
             ->line($sub !== null && $sub->ends_at === null ? __('thu.don.tron_doi') : __('thu.don.han', ['han' => $sub?->ends_at !== null ? $gio($sub->ends_at) : '']));
+
+        $nb = CaiDatThanhToan::nguoiBan();
+
+        if ($nb !== null) {
+            $thu->line(__('thu.don.nguoi_ban', ['ten' => $nb['name'], 'dia_chi' => $nb['address']]).($nb['tax_id'] !== '' ? ' · '.__('thu.don.mst', ['so' => $nb['tax_id']]) : ''));
+        }
 
         return $thu->action(__('thu.don.nut'), url('/app/don/'.$this->don->public_id))->line(__('thu.don.loi_cuoi'));
     }

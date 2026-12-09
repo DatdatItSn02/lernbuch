@@ -185,6 +185,7 @@ jobs:
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           SEPAY_WEBHOOK_SECRET: ${{ secrets.SEPAY_WEBHOOK_SECRET }}
           SEPAY_WEBHOOK_SECRET_TEST: ${{ secrets.SEPAY_WEBHOOK_SECRET_TEST }}
+          SEPAY_API_TOKEN: ${{ secrets.SEPAY_API_TOKEN }}
       - name: Nạp khoá SSH
         run: |
           mkdir -p ~/.ssh && chmod 700 ~/.ssh

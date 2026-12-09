@@ -133,7 +133,12 @@ final class SePay
                 }
             }
 
-            if (Payment::query()->where('gateway', 'sepay')->where('gateway_txn_id', (string) $t['id'])->exists()) {
+            // Đã có (cùng id), hoặc đối soát đã ghi giao dịch này trước khi webhook về (cổng mở bán: cùng số tiền, cùng mã tham chiếu)
+            $thamChieu = is_string($t['referenceCode'] ?? null) ? trim($t['referenceCode']) : '';
+            $daQuaApi = $thamChieu !== '' && Payment::query()->where('gateway', 'sepay')->where('gateway_txn_id', 'like', 'api:%')
+                ->where('amount', (int) $t['transferAmount'])->where('payer_info->reference', $thamChieu)->exists();
+
+            if ($daQuaApi || Payment::query()->where('gateway', 'sepay')->where('gateway_txn_id', (string) $t['id'])->exists()) {
                 $xong('processed', null);
 
                 return;

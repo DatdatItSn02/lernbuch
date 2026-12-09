@@ -3,14 +3,17 @@
 namespace App\Http\Controllers;
 
 use App\Support\CongKhai\CongKhai;
+use App\Support\Goi\Goi;
 use App\Support\NgonNgu;
+use App\Support\ThanhToan\CaiDatThanhToan;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Str;
 
 /**
- * Trang công khai cho tìm kiếm (G5 tuần 2): trang từ, mục lục và trang bài ngữ pháp, sitemap, robots.txt.
+ * Trang công khai cho tìm kiếm (G5 tuần 2): trang từ, mục lục và trang bài ngữ pháp, sitemap, robots.txt;
+ * bảng giá (cổng mở bán).
  * Không phiên (nhóm middleware cong-khai); HTML không có nonce, CSRF hay giờ hiện tại để ETag ổn định.
  */
 class CongKhaiController extends Controller
@@ -62,6 +65,19 @@ class CongKhaiController extends Controller
         return response()->view('cong-khai.bai', ['bai' => $bai, 'tieng' => $tieng]);
     }
 
+    /** Bảng giá (cổng mở bán 1.3): luôn 200, không theo công tắc trang công khai; chưa mở bán thì không có giá. */
+    public function gia(string $tieng): Response
+    {
+        App::setLocale($tieng);
+
+        return response()->view('cong-khai.gia', [
+            'tieng' => $tieng,
+            'bang' => Goi::bangCongKhai(),
+            'nguoiBan' => CaiDatThanhToan::nguoiBan(),
+            'hoanNgay' => (int) config('thanh-toan.hoan_ngay'),
+        ]);
+    }
+
     public function sitemap(): Response
     {
         abort_unless(CongKhai::bat(), 404);
@@ -93,6 +109,7 @@ class CongKhaiController extends Controller
             App::setLocale($l);
             $url[] = CongKhai::duongChu($l);
             $url[] = CongKhai::duongMucLuc($l);
+            $url[] = route('cong-khai.gia', ['tieng' => $l]);
 
             foreach (CongKhai::mucLuc($l) as $nhom) {
                 foreach ($nhom['bai'] as $b) {

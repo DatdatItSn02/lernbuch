@@ -141,6 +141,8 @@ final class DonHang
             ] : null,
             'plan_ends_at' => $sub?->ends_at !== null ? (int) $sub->ends_at : null,
             'lifetime' => $sub !== null && $sub->ends_at === null,
+            // Cổng mở bán: người bán in trên biên nhận
+            'seller' => ($nb = CaiDatThanhToan::nguoiBan()) !== null ? ['name' => $nb['name'], 'address' => $nb['address'], 'tax_id' => $nb['tax_id']] : null,
         ];
     }
 

@@ -17,6 +17,9 @@
         </ul>
         <p>Recordings for pronunciation practice and speaking tasks are only sent for scoring and then discarded; they are not stored on our server, and your speaking recordings stay on your own device. Excerpts of what you send to the AI are deleted from our log after 30 days.</p>
 
+        <h2 class="pt-4 text-title font-bold">When you buy a plan</h2>
+        <p>We store the order and receive from the bank through SePay: the amount, time, transfer reference, bank reference code and bank name. We never receive or store card numbers or banking passwords.</p>
+
         <h2 class="pt-4 text-title font-bold">Why</h2>
         <p>So you can study on any device, to schedule reviews, to send reminders if you turn them on, to answer when you contact us, to keep the website secure, and to see how it is used (totals only; no selling of data, no advertising).</p>
 
@@ -27,6 +30,7 @@
             <li>Microsoft Azure: recordings when pronunciation is scored and in speaking tasks (speech recognition and pronunciation scoring).</li>
             <li>YouTube (Google): when you load a video in a listening exercise, your browser connects directly to YouTube to play it and YouTube receives your IP address. We do not send YouTube your account details.</li>
             <li>Supadata: when you use Get subtitles, our server sends the YouTube video address to fetch its existing subtitles. We do not send your account details.</li>
+            <li>SePay (Vietnam): when you buy a plan, SePay tells us about the bank transfer into Lernbuch's account.</li>
             <li>Google, when you sign in with Google: we only receive your name and email.</li>
         </ul>
         <p>These providers process data outside Vietnam: alwaysdata in France; Google, Microsoft and Supadata in other countries.</p>

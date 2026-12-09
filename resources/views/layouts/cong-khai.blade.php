@@ -44,6 +44,7 @@
     <footer class="mx-auto max-w-2xl pr-6 pb-8 pl-16 text-label text-ink-2">
         <x-doi-ngon-ngu :duong="$cacTieng" />
         <nav aria-label="{{ __('Pháp lý') }}" class="mt-2 flex flex-wrap gap-x-4 text-label">
+            <a href="{{ route('cong-khai.gia', ['tieng' => $tieng]) }}" class="{{ $linkNho }}">{{ __('gia.tieuDe') }}</a>
             <a href="{{ route('dieu-khoan') }}" class="{{ $linkNho }}">{{ __('Điều khoản') }}</a>
             <a href="{{ route('quyen-rieng-tu') }}" class="{{ $linkNho }}">{{ __('Quyền riêng tư') }}</a>
         </nav>

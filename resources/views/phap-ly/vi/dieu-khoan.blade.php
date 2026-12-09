@@ -29,6 +29,22 @@
         <h2 class="pt-4 text-title font-bold">AI có thể sai</h2>
         <p>Câu trả lời của AI và bản dịch máy có thể sai. Chúng giúp bạn học, không thay giáo viên hay tài liệu chính thức. Bản dịch máy có nhãn "chưa duyệt" cho tới khi có người đọc lại.</p>
 
+        <h2 class="pt-4 text-title font-bold">Mua gói Premium</h2>
+        @if ($nguoiBan)
+            <p>Người bán: {{ implode(', ', array_filter([$nguoiBan['name'], $nguoiBan['address'], $nguoiBan['tax_id'] !== '' ? 'mã số thuế '.$nguoiBan['tax_id'] : '', $nguoiBan['phone'] !== '' ? 'điện thoại '.$nguoiBan['phone'] : ''])) }}.</p>
+        @endif
+        <ul class="list-disc space-y-1 pl-6">
+            <li>Giá tính bằng đồng Việt Nam và là số cuối cùng bạn trả. Quyền lợi từng gói ghi ở <a href="{{ route('cong-khai.gia', ['tieng' => 'vi']) }}" class="font-semibold text-tim underline underline-offset-4 hover:text-tim-strong">trang Bảng giá</a>.</li>
+            <li>Bạn trả bằng chuyển khoản ngân hàng. Gói mở khi chúng tôi nhận đủ tiền với đúng nội dung chuyển khoản. Biên nhận gửi qua email; biên nhận chưa phải hoá đơn, cần hoá đơn thì liên hệ chúng tôi.</li>
+            <li>Thời hạn tính từ lúc thanh toán; mua thêm thì cộng nối tiếp. Gói không tự gia hạn và chúng tôi không tự trừ tiền. Hết hạn thì tài khoản về gói Free, tiến độ học giữ nguyên.</li>
+            <li>Dùng thử: mỗi tài khoản một lần, không cần thanh toán.</li>
+            <li>Mã giảm giá dùng theo điều kiện của từng mã và không đổi thành tiền.</li>
+            <li>Đổi giá không ảnh hưởng gói bạn đã mua. Hạn mức của các chức năng AI có thể đổi; nếu giảm, chúng tôi báo trước.</li>
+        </ul>
+
+        <h2 class="pt-4 text-title font-bold">Hoàn tiền</h2>
+        <p>Yêu cầu hoàn tiền trong {{ $hoanNgay }} ngày kể từ ngày thanh toán, qua trang Liên hệ, thì bạn được hoàn đủ bằng chuyển khoản trong 7 ngày làm việc và gói bị thu hồi. Sau {{ $hoanNgay }} ngày không hoàn tiền, trừ khi Lernbuch ngừng cung cấp dịch vụ hoặc lỗi thuộc về Lernbuch. Nếu bạn chuyển thừa, phần thừa được trả lại.</p>
+
         <h2 class="pt-4 text-title font-bold">Khoá và xoá tài khoản</h2>
         <p>Chúng tôi có thể khoá tài khoản vi phạm các điều trên. Bạn xoá tài khoản của mình bất cứ lúc nào trong Cài đặt; tài khoản bị xoá hẳn sau {{ $choXoa }} ngày.</p>
 

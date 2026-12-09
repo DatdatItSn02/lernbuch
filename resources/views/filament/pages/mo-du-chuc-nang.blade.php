@@ -8,8 +8,19 @@
                     Đang <strong>tắt</strong>: mỗi người dùng đúng quyền lợi của gói mình; ai chưa có gói dùng gói Free.
                 @endif
             </p>
-            @if ($bat && ! $choTat)
-                <p>Chưa tắt được: app chưa có màn khoá và mời nâng cấp (G4 tuần 2). Nút tắt mở ở cổng mở bán.</p>
+            @if ($bat)
+                <p data-ngay-tat="{{ $ngayTat ?? '' }}">Ngày dự định tắt:
+                    <strong>{{ $ngayTat !== null ? \App\Support\QuanTri\MoDuChucNang::chuNgay($ngayTat) : 'chưa đặt' }}</strong>.
+                    Thư báo trước: <strong>{{ $daBao !== null ? 'đã gửi '.\Illuminate\Support\Carbon::createFromTimestamp($daBao, 'Asia/Ho_Chi_Minh')->format('d/m/Y H:i') : 'chưa gửi' }}</strong>.</p>
+                <h2 style="font-weight: 600">Điều kiện để tắt</h2>
+                <ul data-dieu-kien="{{ count($dieuKien) }}" style="display: grid; gap: .25rem; list-style: disc; padding-left: 1.25rem">
+                    @forelse ($dieuKien as $dk)
+                        <li>Chưa đạt: {{ $dk }}</li>
+                    @empty
+                        <li>Đã đủ điều kiện: có thể tắt bằng nút "Tắt mở đủ chức năng".</li>
+                    @endforelse
+                </ul>
+                <p style="font-size: .875rem; opacity: .8">Cần: đã mở bán (trang Thanh toán), đã tới ngày dự định tắt, thư báo trước đã gửi ít nhất {{ \App\Support\QuanTri\MoDuChucNang::BAO_TRUOC_NGAY }} ngày.</p>
             @endif
             @if ($sua !== null)
                 <p style="font-size: .875rem; opacity: .8">Đổi lần cuối: {{ $sua['ten'] }}, {{ \Illuminate\Support\Carbon::createFromTimestamp($sua['luc'], 'Asia/Ho_Chi_Minh')->format('d/m/Y H:i') }} (giờ Việt Nam).</p>

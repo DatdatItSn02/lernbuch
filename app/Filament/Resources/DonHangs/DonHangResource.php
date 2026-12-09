@@ -101,6 +101,7 @@ class DonHangResource extends Resource
             TextEntry::make('lech')->label('Trả thừa, trả thiếu')->state(fn (Order $record) => self::lech($record))->placeholder('Không'),
             TextEntry::make('created_at')->label('Tạo lúc')->formatStateUsing(fn ($state) => NhatKyAiResource::luc($state)),
             TextEntry::make('paid_at')->label('Trả lúc')->formatStateUsing(fn ($state) => NhatKyAiResource::luc($state))->placeholder('Chưa'),
+            TextEntry::make('han_hoan')->label('Hạn hoàn theo điều khoản')->state(fn (Order $record) => self::hanHoan($record))->placeholder('Chưa thanh toán'),
             TextEntry::make('con_hoan')->label('Còn hoàn được')->state(fn (Order $record) => KhopTay::tien(HoanTien::conLai($record))),
             TextEntry::make('giao_dich')->label('Giao dịch của đơn')->state(fn (Order $record) => self::bangGiaoDich($record))->html()->columnSpanFull(),
             TextEntry::make('hoan')->label('Các khoản hoàn')->state(fn (Order $record) => self::bangHoan($record))->html()->columnSpanFull(),
@@ -135,6 +136,18 @@ class DonHangResource extends Resource
             'index' => ListDonHangs::route('/'),
             'view' => ViewDonHang::route('/{record}'),
         ];
+    }
+
+    /** Cổng mở bán: hạn được yêu cầu hoàn tiền (config thanh-toan.hoan_ngay ngày từ lúc thanh toán). */
+    public static function hanHoan(Order $d): ?string
+    {
+        if ($d->paid_at === null) {
+            return null;
+        }
+
+        $han = $d->paid_at + (int) config('thanh-toan.hoan_ngay') * 86400;
+
+        return $han > now()->getTimestamp() ? 'Tới '.NhatKyAiResource::luc($han) : 'Đã qua ('.NhatKyAiResource::luc($han).')';
     }
 
     private static function lech(Order $d): ?string

@@ -98,6 +98,7 @@
             <x-doi-ngon-ngu />
         @endif
         <nav aria-label="{{ __('Pháp lý') }}" class="mt-2 flex flex-wrap gap-x-4 text-label">
+            <a href="{{ route('cong-khai.gia', ['tieng' => app()->getLocale() === 'vi' ? 'vi' : 'en']) }}" class="inline-flex min-h-11 items-center text-ink-2 underline-offset-4 hover:text-tim hover:underline">{{ __('gia.tieuDe') }}</a>
             <a href="{{ route('dieu-khoan') }}" class="inline-flex min-h-11 items-center text-ink-2 underline-offset-4 hover:text-tim hover:underline">{{ __('Điều khoản') }}</a>
             <a href="{{ route('quyen-rieng-tu') }}" class="inline-flex min-h-11 items-center text-ink-2 underline-offset-4 hover:text-tim hover:underline">{{ __('Quyền riêng tư') }}</a>
         </nav>

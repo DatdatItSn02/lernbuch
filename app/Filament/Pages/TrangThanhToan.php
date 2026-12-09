@@ -8,6 +8,7 @@ use App\Models\PaymentEvent;
 use App\Models\Role;
 use App\Models\User;
 use App\Support\ThanhToan\CaiDatThanhToan;
+use App\Support\ThanhToan\DoiSoat;
 use App\Support\ThanhToan\VietQr;
 use BackedEnum;
 use Filament\Actions\Action;
@@ -48,6 +49,8 @@ class TrangThanhToan extends Page
     protected static ?int $navigationSort = 22;
 
     public const BAN = ['off' => 'Tắt', 'testers' => 'Chỉ người mua thử', 'on' => 'Mở bán'];
+
+    public const DOI_SOAT = ['off' => 'Tắt', 'report' => 'Chỉ báo', 'auto' => 'Tự nhận'];
 
     /** @var array<string, mixed>|null */
     public ?array $data = [];
@@ -93,6 +96,25 @@ class TrangThanhToan extends Page
                     TextInput::make('account_number')->label('Số tài khoản nhận tiền (in trên mã QR)')->maxLength(30),
                     TextInput::make('account_name')->label('Tên chủ tài khoản (viết hoa, không dấu)')->maxLength(50),
                 ]),
+            Section::make('Người bán (hiện ở Điều khoản, trang Bảng giá và biên nhận)')
+                ->description('Cần tên và địa chỉ trước khi mở bán.')
+                ->columns(2)
+                ->schema([
+                    TextInput::make('seller_name')->label('Tên người bán')->maxLength(120),
+                    TextInput::make('seller_address')->label('Địa chỉ')->maxLength(255),
+                    TextInput::make('seller_tax_id')->label('Mã số thuế (nếu có)')->maxLength(14),
+                    TextInput::make('seller_phone')->label('Điện thoại (nếu có)')->maxLength(20),
+                    TextInput::make('bct_url')->label('Đường dẫn xác nhận đã thông báo Bộ Công Thương (nếu có)')->maxLength(255)
+                        ->helperText('Dạng https://online.gov.vn/…')->columnSpanFull(),
+                ]),
+            Section::make('Đối soát với SePay')
+                ->description('"Chỉ báo": giao dịch SePay có mà webhook chưa về hiện ở Giao dịch → Chưa khớp. "Tự nhận": khớp luôn nếu đúng mã đơn và đủ tiền.')
+                ->columns(2)
+                ->schema([
+                    Select::make('reconcile')->label('Đối soát với SePay')->options(self::DOI_SOAT)->required()->native(),
+                    TextEntry::make('token')->label('Token API')->state(fn () => CaiDatThanhToan::tokenApi() !== null ? 'Đã đặt' : 'Chưa đặt'),
+                    TextEntry::make('doi_soat_cuoi')->label('Lần đối soát gần nhất')->state(fn () => DoiSoat::chuLanCuoi())->columnSpanFull(),
+                ]),
             Section::make('Webhook SePay')
                 ->columns(2)
                 ->schema([
@@ -102,7 +124,7 @@ class TrangThanhToan extends Page
                     TextEntry::make('gan_nhat')->label('Webhook gần nhất')->state(fn () => self::ganNhat()),
                     TextEntry::make('don_da_tra')->label('Đơn đã thanh toán')->state(fn () => (string) Order::query()->where('status', 'paid')->count()),
                     TextEntry::make('chua_khop')->label('Giao dịch chưa khớp đơn')
-                        ->state(fn () => Payment::query()->where('status', 'unmatched')->count().' (khớp tay ở G4 tuần 4)'),
+                        ->state(fn () => Payment::query()->where('status', 'unmatched')->count().' (khớp tay ở Bán hàng → Giao dịch)'),
                 ]),
         ]);
     }
@@ -134,6 +156,12 @@ class TrangThanhToan extends Page
                 'account_number' => (string) ($d['account_number'] ?? ''),
                 'account_name' => (string) ($d['account_name'] ?? ''),
                 'trial' => (bool) ($d['trial'] ?? false),
+                'seller_name' => (string) ($d['seller_name'] ?? ''),
+                'seller_address' => (string) ($d['seller_address'] ?? ''),
+                'seller_tax_id' => (string) ($d['seller_tax_id'] ?? ''),
+                'seller_phone' => (string) ($d['seller_phone'] ?? ''),
+                'bct_url' => (string) ($d['bct_url'] ?? ''),
+                'reconcile' => (string) ($d['reconcile'] ?? 'off'),
             ], (int) auth()->id());
         } catch (ValidationException $e) {
             $loi = [];

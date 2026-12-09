@@ -23,6 +23,7 @@ final class KhopTay
         'don_canceled' => 'Đơn đã huỷ',
         'don_refunded' => 'Đơn đã hoàn tiền',
         'don_partially_refunded' => 'Đơn đã hoàn một phần',
+        'thieu_webhook' => 'SePay có, webhook chưa về',
     ];
 
     public static function khop(Payment $p, string $maDon, bool $nhanThieu, int $nhanVien): Order

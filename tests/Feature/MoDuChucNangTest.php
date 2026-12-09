@@ -5,8 +5,10 @@ use App\Http\Middleware\KhachXemThu;
 use App\Models\Role;
 use App\Models\User;
 use App\Support\QuanTri\MoDuChucNang;
+use Carbon\CarbonImmutable;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
 
 // G4 tuần 1 (docs/viec-g4-tuan-1.md 1.6 b, mục tự kiểm 10): xem trước khi tắt "mở đủ chức năng"; chưa có nút tắt.
@@ -46,9 +48,9 @@ it('xemTruoc đếm đúng người về Free, người có gói, người vư�
 it('không có nút tắt; luu(false) ném lỗi; admin xem được, không đổi được; support 403', function () {
     taoBaiDoc(['level' => 3]);
     $this->actingAs($cao = nhanVien(Role::CAO_NHAT));
-    $this->get('/admin/mo-du-chuc-nang')->assertOk()->assertSee('data-trang-thai="bat"', false)->assertSee('Chưa tắt được')
+    $this->get('/admin/mo-du-chuc-nang')->assertOk()->assertSee('data-trang-thai="bat"', false)->assertSee('Chưa đạt: Chưa mở bán.')
         ->assertSee('data-noi-dung="read:0/1"', false)->assertSee('người Free không có gì');
-    Livewire::test(TrangMoDuChucNang::class)->assertActionHidden('bat');
+    Livewire::test(TrangMoDuChucNang::class)->assertActionHidden('bat')->assertActionHidden('tat');
     expect(fn () => MoDuChucNang::luu(false, $cao))->toThrow(AuthorizationException::class)
         ->and(MoDuChucNang::bat())->toBeTrue();
 
@@ -75,3 +77,75 @@ it('công tắc đang tắt: quản trị cao nhất bật lại được, có n
         ->and(json_decode((string) dongNhatKy('setting.update')['changes'], true))->toEqual(['before' => ['plans.open_access' => false], 'after' => ['plans.open_access' => true]])
         ->and(DB::table('settings')->where('name', 'plans.open_access')->value('updated_by'))->not->toBeNull();
 });
+
+// Cổng mở bán (docs/viec-cong-mo-ban.md 1.4, mục tự kiểm 4): ngày tắt, ba điều kiện tắt, open_access_until.
+
+it('cổng mở bán: đặt ngày cách dưới 7 ngày bị từ chối; nhân viên thường không đặt được; đổi ngày xoá mốc đã báo', function () {
+    $cao = nhanVien(Role::CAO_NHAT);
+    $this->travelTo(CarbonImmutable::parse('2027-01-10 09:00:00', 'Asia/Ho_Chi_Minh'));
+
+    expect(fn () => MoDuChucNang::datNgayTat('2027-01-16', $cao))->toThrow(ValidationException::class)
+        ->and(fn () => MoDuChucNang::datNgayTat('16/01/2027', $cao))->toThrow(ValidationException::class)
+        ->and(fn () => MoDuChucNang::datNgayTat('2027-01-20', nhanVien('admin')))->toThrow(AuthorizationException::class);
+
+    MoDuChucNang::datNgayTat('2027-01-17', $cao);
+    expect(MoDuChucNang::ngayTat())->toBe(CarbonImmutable::parse('2027-01-17 00:00:00', 'Asia/Ho_Chi_Minh')->getTimestamp());
+    MoDuChucNang::ghiDaBao($cao->id);
+    expect(MoDuChucNang::daBao())->not->toBeNull();
+
+    MoDuChucNang::datNgayTat('2027-01-20', $cao);
+    expect(MoDuChucNang::daBao())->toBeNull();
+    MoDuChucNang::datNgayTat(null, $cao);
+    expect(MoDuChucNang::ngayTat())->toBeNull();
+});
+
+it('cổng mở bán: ba điều kiện, từng cái thiếu thì luu(false) ném đúng câu; đủ thì tắt được; bật lại luôn được', function () {
+    $cao = nhanVien(Role::CAO_NHAT);
+    $this->actingAs($cao);
+    $this->travelTo(CarbonImmutable::parse('2027-01-10 09:00:00', 'Asia/Ho_Chi_Minh'));
+    $loi = function () use ($cao): string {
+        try {
+            MoDuChucNang::luu(false, $cao);
+        } catch (AuthorizationException $e) {
+            return $e->getMessage();
+        }
+
+        return '';
+    };
+
+    expect($loi())->toContain('Chưa mở bán.')->toContain('Chưa đặt ngày tắt.')->toContain('Chưa gửi thư báo trước.');
+    batBan();
+    MoDuChucNang::datNgayTat('2027-01-20', $cao);
+    MoDuChucNang::ghiDaBao($cao->id);
+    expect($loi())->toContain('Chưa tới ngày tắt (20/01/2027).')->not->toContain('Chưa mở bán.');
+
+    $this->travelTo(CarbonImmutable::parse('2027-01-20 00:00:01', 'Asia/Ho_Chi_Minh'));
+    expect(MoDuChucNang::dieuKienTat())->toBe([]);
+    Livewire::test(TrangMoDuChucNang::class)->assertActionVisible('tat');
+    MoDuChucNang::luu(false, $cao);
+    expect(MoDuChucNang::bat())->toBeFalse();
+    MoDuChucNang::luu(true, $cao);
+    expect(MoDuChucNang::bat())->toBeTrue();
+});
+
+it('cổng mở bán: thư báo trước gửi chưa đủ 7 ngày thì chưa tắt được', function () {
+    $cao = nhanVien(Role::CAO_NHAT);
+    batBan();
+    $this->travelTo(CarbonImmutable::parse('2027-01-10 09:00:00', 'Asia/Ho_Chi_Minh'));
+    MoDuChucNang::datNgayTat('2027-01-20', $cao);
+    $this->travelTo(CarbonImmutable::parse('2027-01-15 09:00:00', 'Asia/Ho_Chi_Minh'));
+    MoDuChucNang::ghiDaBao($cao->id);
+    $this->travelTo(CarbonImmutable::parse('2027-01-21 09:00:00', 'Asia/Ho_Chi_Minh'));
+    expect(MoDuChucNang::dieuKienTat())->toBe(['Thư báo trước gửi chưa đủ 7 ngày.']);
+});
+
+it('cổng mở bán: GET toi có open_access_until khi công tắc bật và có ngày; tắt thì null', function () {
+    $u = User::factory()->create();
+    $cao = nhanVien(Role::CAO_NHAT);
+    $this->actingAs($u)->getJson('/api/v1/toi')->assertJsonPath('data.plan.open_access_until', null);
+    MoDuChucNang::datNgayTat(now()->addDays(10)->setTimezone('Asia/Ho_Chi_Minh')->format('Y-m-d'), $cao);
+    $this->getJson('/api/v1/toi')->assertJsonPath('data.plan.open_access_until', MoDuChucNang::ngayTat());
+    datGoiMo(false);
+    $this->getJson('/api/v1/toi')->assertJsonPath('data.plan.open_access_until', null);
+});
+

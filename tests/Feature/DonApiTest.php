@@ -30,7 +30,7 @@ it('tạo đơn đúng mọi cột; gọi lại trả đơn cũ 200; đổi giá
         ->and($o->expires_at)->toBe(now()->getTimestamp() + 86400)
         ->and($d['pay'])->toMatchArray(['bank' => 'MBBank', 'account_number' => '0123456789', 'account_name' => 'LERNBUCH THU', 'amount' => 99000, 'memo' => $o->code])
         ->and($d['pay']['qr'])->toBe('/api/v1/don/'.$o->public_id.'/qr')
-        ->and(array_keys($d))->toBe(['id', 'code', 'status', 'total', 'subtotal', 'discount', 'coupon', 'created_at', 'expires_at', 'paid_at', 'plan', 'pay', 'plan_ends_at', 'lifetime'])
+        ->and(array_keys($d))->toBe(['id', 'code', 'status', 'total', 'subtotal', 'discount', 'coupon', 'created_at', 'expires_at', 'paid_at', 'plan', 'pay', 'plan_ends_at', 'lifetime', 'seller'])
         ->and($d['plan'])->toBe(['code' => 'premium_1m', 'name' => 'Premium 1 tháng', 'period_unit' => 'month', 'period_count' => 1]);
 
     expect(taoDon($u)->assertOk()->json('data.id'))->toBe($d['id']);

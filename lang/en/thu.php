@@ -58,6 +58,8 @@ return [
         'han' => 'Valid until: :han',
         'tron_doi' => 'Duration: lifetime',
         'nut' => 'View receipt',
+        'nguoi_ban' => 'Seller: :ten, :dia_chi',
+        'mst' => 'Tax ID: :so',
         'loi_cuoi' => 'This is a payment receipt, not a tax invoice. For help, use the Contact page in the app.',
     ],
     'goi_sap_het' => [
@@ -71,5 +73,12 @@ return [
         'tieu_de' => 'Your :goi plan has ended',
         'loi_dau' => 'Your account is now on the Free plan. Your progress is kept.',
         'nut' => 'See plans',
+    ],
+    'sap_mo_ban' => [
+        'tieu_de' => 'Lernbuch: changes from :ngay',
+        'loi_dau' => 'Thank you for using Lernbuch during the beta. From :ngay, some lessons and features will be part of the Premium plan.',
+        'giu' => 'The Free plan stays free. You can still review the cards you have learned, and your progress is kept.',
+        'nut' => 'See pricing',
+        'loi_cuoi' => 'The terms now cover buying a plan and refunds; the app will ask you to read and accept them.',
     ],
 ];

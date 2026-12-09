@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\ThanhToan\CaiDatThanhToan;
 use Illuminate\Support\Facades\App;
 use Illuminate\View\View;
 
@@ -27,6 +28,8 @@ class PhapLyController extends Controller
             'nhap' => (bool) config('phap_ly.nhap'),
             'lienHe' => (string) config('phap_ly.lien_he'),
             'choXoa' => (int) config('phap_ly.cho_xoa_ngay'),
+            'nguoiBan' => CaiDatThanhToan::nguoiBan(),
+            'hoanNgay' => (int) config('thanh-toan.hoan_ngay'),
         ]);
     }
 }

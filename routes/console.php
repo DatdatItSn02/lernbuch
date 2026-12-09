@@ -35,3 +35,6 @@ Schedule::command('app:don-het-han')->hourlyAt(23)->name('don-het-han');
 
 // Gói hết hạn, thư báo và nhắc gia hạn trước 7 ngày, 1 ngày (G4 tuần 4).
 Schedule::command('app:goi-het-han')->hourlyAt(37)->withoutOverlapping(30)->name('goi-het-han');
+
+// Đối soát với SePay (cổng mở bán); tự thôi khi đối soát tắt hoặc chưa có token.
+Schedule::command('app:doi-soat-sepay')->everyThirtyMinutes()->withoutOverlapping(25)->name('doi-soat-sepay');

@@ -29,6 +29,22 @@
         <h2 class="pt-4 text-title font-bold">AI can be wrong</h2>
         <p>AI answers and machine translations can be wrong. They help you learn; they do not replace a teacher or official material. Machine translations are marked "not yet reviewed" until a person has checked them.</p>
 
+        <h2 class="pt-4 text-title font-bold">Buying Premium</h2>
+        @if ($nguoiBan)
+            <p>Seller: {{ implode(', ', array_filter([$nguoiBan['name'], $nguoiBan['address'], $nguoiBan['tax_id'] !== '' ? 'tax ID '.$nguoiBan['tax_id'] : '', $nguoiBan['phone'] !== '' ? 'phone '.$nguoiBan['phone'] : ''])) }}.</p>
+        @endif
+        <ul class="list-disc space-y-1 pl-6">
+            <li>Prices are in Vietnamese dong and are the final amount you pay. What each plan includes is listed on the <a href="{{ route('cong-khai.gia', ['tieng' => 'en']) }}" class="font-semibold text-tim underline underline-offset-4 hover:text-tim-strong">pricing page</a>.</li>
+            <li>You pay by bank transfer. The plan opens once we receive the full amount with the exact transfer reference. A receipt is sent by email; a receipt is not a tax invoice, so contact us if you need one.</li>
+            <li>The period starts when you pay; buying more adds to the end. Plans do not renew and we never charge you automatically. When a plan ends, the account returns to Free and your progress is kept.</li>
+            <li>Trial: once per account, no payment needed.</li>
+            <li>Coupons follow the conditions of each code and cannot be exchanged for cash.</li>
+            <li>Price changes do not affect plans you have already bought. Limits on the AI features may change; we give notice before lowering them.</li>
+        </ul>
+
+        <h2 class="pt-4 text-title font-bold">Refunds</h2>
+        <p>Ask for a refund through the Contact page within {{ $hoanNgay }} days of paying and you get the full amount back by bank transfer within 7 working days; the plan is then withdrawn. After {{ $hoanNgay }} days there are no refunds, unless Lernbuch stops providing the service or the fault is ours. If you transfer too much, we return the difference.</p>
+
         <h2 class="pt-4 text-title font-bold">Suspending and deleting accounts</h2>
         <p>We may suspend accounts that break these terms. You can delete your own account at any time in Settings; it is deleted permanently after {{ $choXoa }} days.</p>
 

@@ -521,7 +521,8 @@ function batBan(string $trangThai = 'on', array $doi = []): void
 {
     config(['thanh-toan.sepay.secret' => 'khoa-live', 'thanh-toan.sepay.secret_test' => 'khoa-test']);
     DB::table('plans')->where('code', 'premium_1m')->update(['price' => 99000, 'is_active' => 1, 'is_public' => 1]);
-    $o = ['sales' => $trangThai, 'tester_emails' => [], 'bank_bin' => '970422', 'account_number' => '0123456789', 'account_name' => 'LERNBUCH THU', ...$doi];
+    $o = ['sales' => $trangThai, 'tester_emails' => [], 'bank_bin' => '970422', 'account_number' => '0123456789', 'account_name' => 'LERNBUCH THU',
+        'seller_name' => 'Nguyễn Văn Thử', 'seller_address' => '1 Đường Thử, Hà Nội', ...$doi];
     DB::table('settings')->upsert(
         array_map(fn ($k) => ['name' => 'billing.'.$k, 'value' => json_encode($o[$k]), 'is_secret' => 0, 'updated_at' => time()], array_keys($o)),
         ['name'],

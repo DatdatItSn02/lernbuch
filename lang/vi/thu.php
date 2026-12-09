@@ -59,6 +59,8 @@ return [
         'han' => 'Dùng tới: :han',
         'tron_doi' => 'Thời hạn: trọn đời',
         'nut' => 'Xem biên nhận',
+        'nguoi_ban' => 'Người bán: :ten, :dia_chi',
+        'mst' => 'Mã số thuế: :so',
         'loi_cuoi' => 'Đây là biên nhận thanh toán, chưa phải hoá đơn. Cần giúp thì nhắn ở trang Liên hệ trong app.',
     ],
     'goi_sap_het' => [
@@ -72,5 +74,12 @@ return [
         'tieu_de' => 'Gói :goi của bạn đã hết hạn',
         'loi_dau' => 'Tài khoản đã về gói Free. Tiến độ học vẫn giữ nguyên.',
         'nut' => 'Xem gói',
+    ],
+    'sap_mo_ban' => [
+        'tieu_de' => 'Lernbuch: thay đổi từ ngày :ngay',
+        'loi_dau' => 'Cảm ơn bạn đã dùng Lernbuch trong thời gian thử nghiệm. Từ ngày :ngay, một số bài và chức năng sẽ thuộc gói Premium.',
+        'giu' => 'Gói Free vẫn miễn phí. Thẻ bạn đã học vẫn ôn được, tiến độ giữ nguyên.',
+        'nut' => 'Xem bảng giá',
+        'loi_cuoi' => 'Điều khoản có thêm phần mua gói và hoàn tiền; app sẽ mời bạn đọc và đồng ý.',
     ],
 ];

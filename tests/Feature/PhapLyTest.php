@@ -112,7 +112,7 @@ it('trang chủ và trang tài khoản có link tới hai trang', function () {
 
 // Cổng G5 (docs/viec-cong-g5.md 1.8): bản 2026-12-08 phủ bốn kỹ năng, đề luyện, lộ trình
 it('cổng G5: hai trang có các ý mới ở hai tiếng; vẫn còn dòng bản nháp', function () {
-    expect(config('phap_ly.phien_ban'))->toBe('2026-12-08');
+    expect(config('phap_ly.phien_ban'))->toBe('2026-12-10');
     $this->get('/dieu-khoan')->assertOk()->assertSee('Điểm và đề luyện')->assertSee('không phải chứng chỉ')->assertSee('Nội dung bạn đưa lên')
         ->assertSee('trình phát của YouTube')->assertSee('lộ trình học')->assertSee('Bản nháp');
     $this->get('/quyen-rieng-tu')->assertOk()->assertSee('khi làm bài nói')->assertSee('chỉ nằm trên máy của bạn')->assertSee('bị xoá sau 30 ngày')

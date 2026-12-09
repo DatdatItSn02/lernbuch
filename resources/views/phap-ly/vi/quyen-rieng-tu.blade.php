@@ -17,6 +17,9 @@
         </ul>
         <p>Ghi âm khi luyện phát âm và khi làm bài nói chỉ gửi đi để chấm rồi bỏ, không lưu trên máy chủ; bản ghi bài nói chỉ nằm trên máy của bạn. Đoạn trích câu bạn gửi cho AI trong nhật ký của chúng tôi bị xoá sau 30 ngày.</p>
 
+        <h2 class="pt-4 text-title font-bold">Khi bạn mua gói</h2>
+        <p>Chúng tôi lưu đơn hàng và nhận từ ngân hàng qua SePay: số tiền, giờ, nội dung chuyển khoản, mã tham chiếu và tên ngân hàng. Chúng tôi không nhận và không lưu số thẻ hay mật khẩu ngân hàng.</p>
+
         <h2 class="pt-4 text-title font-bold">Dùng để làm gì</h2>
         <p>Để bạn học được trên mọi máy, lập lịch ôn, nhắc học nếu bạn bật, trả lời khi bạn liên hệ, giữ web an toàn và biết web được dùng thế nào (chỉ đếm tổng, không bán dữ liệu, không quảng cáo).</p>
 
@@ -27,6 +30,7 @@
             <li>Microsoft Azure: ghi âm khi chấm phát âm có điểm và khi làm bài nói (nhận chữ, chấm phát âm).</li>
             <li>YouTube (Google): khi bạn bấm tải video trong bài nghe, trình duyệt của bạn nối thẳng tới YouTube để phát video và YouTube nhận địa chỉ IP của bạn. Chúng tôi không gửi cho YouTube thông tin tài khoản của bạn.</li>
             <li>Supadata: khi bạn bấm Tải subtitle, máy chủ của chúng tôi gửi địa chỉ video YouTube để lấy phụ đề có sẵn. Chúng tôi không gửi thông tin tài khoản của bạn.</li>
+            <li>SePay (Việt Nam): khi bạn mua gói, SePay báo cho chúng tôi giao dịch chuyển khoản vào tài khoản của Lernbuch.</li>
             <li>Google, khi bạn đăng nhập bằng Google: chúng tôi chỉ nhận tên và email.</li>
         </ul>
         <p>Các bên này xử lý dữ liệu ở ngoài Việt Nam: alwaysdata ở Pháp; Google, Microsoft, Supadata ở các nước khác.</p>

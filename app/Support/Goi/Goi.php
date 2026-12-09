@@ -4,7 +4,9 @@ namespace App\Support\Goi;
 
 use App\Models\User;
 use App\Support\Hoc\CaiDatHoc;
+use App\Support\QuanTri\MoDuChucNang;
 use App\Support\QuyenLoi;
+use App\Support\ThanhToan\CaiDatThanhToan;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use stdClass;
@@ -36,6 +38,8 @@ final class Goi
             'tier' => max(1, (int) $goi->max('tier')),
             'ends_at' => $rieng?->ends_at !== null ? (int) $rieng->ends_at : null,
             'open_access' => $moTam !== null,
+            // Cổng mở bán: ngày dự định tắt công tắc (để app báo trước), null khi chưa đặt hoặc công tắc đã tắt
+            'open_access_until' => $moTam !== null ? MoDuChucNang::ngayTat() : null,
             'entitlements' => self::gop($cacGoi),
         ];
     }
@@ -47,12 +51,29 @@ final class Goi
      */
     public static function bangSoSanh(User $user): array
     {
+        return ['plan' => self::cua($user), ...self::bangChung(self::dangBan())];
+    }
+
+    /**
+     * Bảng của trang giá công khai (cổng mở bán 1.3): như bangSoSanh nhưng không cần người dùng; offers rỗng khi chưa mở bán.
+     *
+     * @return array{compare: array<string, mixed>, offers: list<array<string, mixed>>}
+     */
+    public static function bangCongKhai(): array
+    {
+        return self::bangChung(CaiDatThanhToan::tatCa()['sales'] === 'on' ? self::dangBan() : collect());
+    }
+
+    /**
+     * @param  Collection<int, stdClass>  $ban
+     * @return array{compare: array<string, mixed>, offers: list<array<string, mixed>>}
+     */
+    private static function bangChung(Collection $ban): array
+    {
         $free = DB::table('plans')->where('code', 'free')->whereNull('deleted_at')->first(['id', 'name']);
         $prem = DB::table('plans')->where('tier', '>=', 2)->where('is_public', 1)->whereNull('deleted_at')->orderBy('sort')->orderBy('id')->first(['id', 'name']);
-        $ban = self::dangBan();
 
         return [
-            'plan' => self::cua($user),
             'compare' => [
                 'free' => ['name' => (string) ($free->name ?? 'Free'), 'entitlements' => self::gop($free !== null ? [(int) $free->id] : [])],
                 'premium' => $prem !== null ? ['name' => (string) $prem->name, 'entitlements' => self::gop([(int) $prem->id])] : null,

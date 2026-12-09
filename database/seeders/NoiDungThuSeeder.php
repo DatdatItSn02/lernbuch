@@ -70,7 +70,8 @@ class NoiDungThuSeeder extends Seeder
 
         // G4 tuần 3: máy thử mở bán gói 1 tháng 99.000 đ với tài khoản nhận tiền mẫu (test trình duyệt g4-tuan3.spec.ts)
         DB::table('plans')->where('code', 'premium_1m')->update(['price' => 99000, 'is_active' => 1, 'is_public' => 1]);
-        $ban = ['sales' => 'on', 'tester_emails' => [], 'bank_bin' => '970422', 'account_number' => '0123456789', 'account_name' => 'LERNBUCH THU'];
+        $ban = ['sales' => 'on', 'tester_emails' => [], 'bank_bin' => '970422', 'account_number' => '0123456789', 'account_name' => 'LERNBUCH THU',
+            'seller_name' => 'Lernbuch Thử', 'seller_address' => '1 Đường Thử, Hà Nội'];
         DB::table('settings')->upsert(
             array_map(fn ($k) => ['name' => 'billing.'.$k, 'value' => json_encode($ban[$k]), 'is_secret' => 0, 'updated_at' => time()], array_keys($ban)),
             ['name'],

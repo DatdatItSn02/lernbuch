@@ -44,9 +44,9 @@ it('lưu đủ năm ô: email chuẩn hoá chữ thường, số tài khoản b�
     $this->actingAs($nv, 'web');
     DB::table('plans')->where('code', 'premium_1m')->update(['price' => 99000, 'is_active' => 1]);
 
-    CaiDatThanhToan::luu(['sales' => 'on', 'tester_emails' => "A@B.com\nc@d.com", ...TK_MAU, 'account_number' => '0123 456 789'], $nv->id);
+    CaiDatThanhToan::luu(['sales' => 'on', 'tester_emails' => "A@B.com\nc@d.com", ...TK_MAU, 'account_number' => '0123 456 789', 'seller_name' => 'A', 'seller_address' => 'B'], $nv->id);
 
-    expect(CaiDatThanhToan::tatCa())->toBe(['sales' => 'on', 'tester_emails' => ['a@b.com', 'c@d.com'], ...TK_MAU, 'trial' => false])
+    expect(CaiDatThanhToan::tatCa())->toMatchArray(['sales' => 'on', 'tester_emails' => ['a@b.com', 'c@d.com'], ...TK_MAU, 'trial' => false])
         ->and(dongNhatKy('billing.settings'))->not->toBeEmpty();
 });
 

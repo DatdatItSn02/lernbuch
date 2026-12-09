@@ -22,13 +22,22 @@ final class CaiDatThanhToan
         'account_name' => '',
         // G4 tuần 4: cho người học dùng thử Premium một lần (DungThu)
         'trial' => false,
+        // Cổng mở bán: người bán (hiện ở Điều khoản, trang Bảng giá, biên nhận), đối soát với SePay
+        'seller_name' => '',
+        'seller_address' => '',
+        'seller_tax_id' => '',
+        'seller_phone' => '',
+        'bct_url' => '',
+        'reconcile' => 'off',
     ];
+
+    public const DOI_SOAT = ['off', 'report', 'auto'];
 
     public const BAN = ['off', 'testers', 'on'];
 
     public const EMAIL_TOI_DA = 20;
 
-    /** @return array{sales: string, tester_emails: list<string>, bank_bin: string, account_number: string, account_name: string, trial: bool} */
+    /** @return array{sales: string, tester_emails: list<string>, bank_bin: string, account_number: string, account_name: string, trial: bool, seller_name: string, seller_address: string, seller_tax_id: string, seller_phone: string, bct_url: string, reconcile: string} */
     public static function tatCa(): array
     {
         $ra = self::MAC_DINH;
@@ -42,7 +51,7 @@ final class CaiDatThanhToan
             }
         }
 
-        /** @var array{sales: string, tester_emails: list<string>, bank_bin: string, account_number: string, account_name: string, trial: bool} $ra */
+        /** @var array{sales: string, tester_emails: list<string>, bank_bin: string, account_number: string, account_name: string, trial: bool, seller_name: string, seller_address: string, seller_tax_id: string, seller_phone: string, bct_url: string, reconcile: string} $ra */
         return $ra;
     }
 
@@ -56,6 +65,12 @@ final class CaiDatThanhToan
             'account_number' => $giaTri === '' || (is_string($giaTri) && preg_match('/^[A-Za-z0-9]{6,19}$/', $giaTri) === 1),
             'account_name' => $giaTri === '' || (is_string($giaTri) && preg_match('/^[A-Z0-9 ]{2,50}$/', $giaTri) === 1),
             'trial' => is_bool($giaTri),
+            'seller_name' => is_string($giaTri) && mb_strlen($giaTri) <= 120,
+            'seller_address' => is_string($giaTri) && mb_strlen($giaTri) <= 255,
+            'seller_tax_id' => $giaTri === '' || (is_string($giaTri) && preg_match('/^[0-9-]{10,14}$/', $giaTri) === 1),
+            'seller_phone' => $giaTri === '' || (is_string($giaTri) && preg_match('/^[0-9+ ]{8,20}$/', $giaTri) === 1),
+            'bct_url' => $giaTri === '' || (is_string($giaTri) && str_starts_with($giaTri, 'https://online.gov.vn/') && mb_strlen($giaTri) <= 255),
+            'reconcile' => in_array($giaTri, self::DOI_SOAT, true),
             default => false,
         };
     }
@@ -74,6 +89,26 @@ final class CaiDatThanhToan
         $doc = fn (mixed $v) => is_string($v) && $v !== '' ? $v : null;
 
         return ['live' => $doc(config('thanh-toan.sepay.secret')), 'test' => $doc(config('thanh-toan.sepay.secret_test'))];
+    }
+
+    /** Token API của SePay (đối soát), null khi chưa đặt. */
+    public static function tokenApi(): ?string
+    {
+        $v = config('thanh-toan.sepay.api_token');
+
+        return is_string($v) && $v !== '' ? $v : null;
+    }
+
+    /** Người bán khi đã có tên và địa chỉ. @return array{name: string, address: string, tax_id: string, phone: string, bct_url: string}|null */
+    public static function nguoiBan(): ?array
+    {
+        $cd = self::tatCa();
+
+        if ($cd['seller_name'] === '' || $cd['seller_address'] === '') {
+            return null;
+        }
+
+        return ['name' => $cd['seller_name'], 'address' => $cd['seller_address'], 'tax_id' => $cd['seller_tax_id'], 'phone' => $cd['seller_phone'], 'bct_url' => $cd['bct_url']];
     }
 
     /** Người này thấy nút Mua và tạo được đơn (chưa tính khách xem thử, nhân viên: DonHang chặn riêng). */
@@ -108,6 +143,12 @@ final class CaiDatThanhToan
                     'account_number' => 'Số tài khoản 6 đến 19 chữ hoặc số, không dấu cách.',
                     'account_name' => 'Tên viết hoa, không dấu, 2 đến 50 ký tự.',
                     'bank_bin' => 'Chọn một ngân hàng trong danh sách.',
+                    'seller_name' => 'Tên người bán tối đa 120 ký tự.',
+                    'seller_address' => 'Địa chỉ tối đa 255 ký tự.',
+                    'seller_tax_id' => 'Mã số thuế 10 đến 14 chữ số (có thể có gạch).',
+                    'seller_phone' => 'Điện thoại 8 đến 20 chữ số.',
+                    'bct_url' => 'Đường dẫn phải bắt đầu bằng https://online.gov.vn/',
+                    'reconcile' => 'Chọn Tắt, Chỉ báo hoặc Tự nhận.',
                     default => 'Giá trị không hợp lệ.',
                 };
             }
@@ -123,6 +164,12 @@ final class CaiDatThanhToan
 
             if ($moi['sales'] === 'on' && (! $coTk || $khoa['live'] === null || Goi::dangBan()->isEmpty())) {
                 $loi['sales'] = 'Cần đủ tài khoản nhận tiền, khoá webhook Live và ít nhất một gói đang bán (có giá) trước khi mở bán.';
+            } elseif ($moi['sales'] === 'on' && ($moi['seller_name'] === '' || $moi['seller_address'] === '')) {
+                $loi['sales'] = 'Cần điền tên và địa chỉ người bán (nhóm Người bán) trước khi mở bán.';
+            }
+
+            if ($moi['reconcile'] !== 'off' && self::tokenApi() === null) {
+                $loi['reconcile'] = 'Chưa có token API của SePay (GitHub Secret SEPAY_API_TOKEN).';
             }
         }
 
@@ -142,7 +189,7 @@ final class CaiDatThanhToan
 
     /**
      * @param  array<string, mixed>  $vao
-     * @return array{sales: mixed, tester_emails: mixed, bank_bin: mixed, account_number: mixed, account_name: mixed, trial: bool}
+     * @return array{sales: mixed, tester_emails: mixed, bank_bin: mixed, account_number: mixed, account_name: mixed, trial: bool, seller_name: mixed, seller_address: mixed, seller_tax_id: mixed, seller_phone: mixed, bct_url: mixed, reconcile: mixed}
      */
     private static function chuanHoa(array $vao): array
     {
@@ -165,6 +212,12 @@ final class CaiDatThanhToan
             'account_number' => is_string($vao['account_number'] ?? null) ? str_replace(' ', '', $vao['account_number']) : ($vao['account_number'] ?? ''),
             'account_name' => $chu('account_name'),
             'trial' => (bool) ($vao['trial'] ?? false),
+            'seller_name' => $chu('seller_name'),
+            'seller_address' => $chu('seller_address'),
+            'seller_tax_id' => $chu('seller_tax_id'),
+            'seller_phone' => $chu('seller_phone'),
+            'bct_url' => $chu('bct_url'),
+            'reconcile' => $vao['reconcile'] ?? 'off',
         ];
     }
 }

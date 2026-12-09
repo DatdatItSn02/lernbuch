@@ -5,7 +5,7 @@ use App\Support\NgonNgu;
 use Illuminate\Support\Facades\Route;
 
 // Trang công khai cho tìm kiếm (G5 tuần 2). Nhóm middleware "cong-khai" (bootstrap/app.php): không phiên, không cookie,
-// không CSRF; có giới hạn theo IP, Cache-Control và ETag. Công tắc tắt thì mọi trang 404, trừ robots.txt.
+// không CSRF; có giới hạn theo IP, Cache-Control và ETag. Công tắc tắt thì mọi trang 404, trừ robots.txt và bảng giá.
 
 Route::get('robots.txt', [CongKhaiController::class, 'robots'])->name('robots');
 Route::get('sitemap.xml', [CongKhaiController::class, 'sitemap'])->name('sitemap');
@@ -18,3 +18,4 @@ Route::get('{tieng}/wort/{khoa}', [CongKhaiController::class, 'tu'])
 Route::get('{tieng}/grammatik', [CongKhaiController::class, 'mucLuc'])->whereIn('tieng', NgonNgu::giaoDien())->name('cong-khai.muc-luc');
 Route::get('{tieng}/grammatik/{slug}', [CongKhaiController::class, 'bai'])
     ->whereIn('tieng', NgonNgu::giaoDien())->where('slug', '[A-Za-z0-9-]{1,160}')->name('cong-khai.bai');
+Route::get('{tieng}/preise', [CongKhaiController::class, 'gia'])->whereIn('tieng', NgonNgu::giaoDien())->name('cong-khai.gia');
