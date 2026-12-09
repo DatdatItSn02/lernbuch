@@ -61,6 +61,8 @@ it('quá lượt mỗi ngày: chặn tới nửa đêm giờ Thái Bình Dương
 });
 
 it('chi phí quy đổi trong ngày chạm trần: chặn', function () {
+    // Giữa trưa giờ Thái Bình Dương: dòng "10 phút trước" luôn cùng ngày (nightly chạy lúc 00:0x giờ đó từng làm test hỏng)
+    $this->travelTo(CarbonImmutable::parse('2026-03-02 12:00:00', 'America/Los_Angeles'));
     batAi(['daily_spend_cap_usd' => 1]);
     dongAi(null, 1, ['cost_micro_usd' => 999000, 'created_at' => now()->getTimestamp() - 600]);
     $this->actingAs(nguoiHocAi());

@@ -330,4 +330,5 @@ Nhóm `don` mới:
 - Opus, lúc làm: gửi thư lỗi sau khi tiền và gói đã lưu thì chỉ `report`, webhook vẫn trả thành công (tránh SePay gửi lại).
 - Opus, lúc làm: màn Gói hiện giá cũ (`compare_at_price`) cả khi chưa bán; kỳ vọng dòng 12 tháng của `Goi.test.tsx` tuần 2 thêm "Giá cũ 1.188.000 đ".
 - Opus, lúc làm: `DuLieuNguoiKhacTest` thêm hai route `don/{id}`, `don/{id}/qr`.
+- Opus, lúc làm: Impeccable 221 trang, 0 lỗi chính (`docs/impeccable-g4-tuan3.json`). Nightly hỏng ở `AiTranTest` (có sẵn từ trước, không do tuần này): chạy lúc 00:0x giờ Thái Bình Dương thì dòng "10 phút trước" rơi vào hôm trước; test giờ đặt đồng hồ giữa trưa.
 
