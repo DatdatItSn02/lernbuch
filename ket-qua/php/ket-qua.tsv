@@ -1128,7 +1128,7 @@ dat	pest	-	tests/Feature/LienHeTest.php	chữ quá dài, toàn ký hiệu, loạ
 dat	pest	-	tests/Feature/LienHeTest.php	chữ quá dài, toàn ký hiệu, loại lạ, thiếu chủ đề: 422, không ghi gì with data set "dataset "loại lạ""
 dat	pest	-	tests/Feature/LienHeTest.php	chữ quá dài, toàn ký hiệu, loại lạ, thiếu chủ đề: 422, không ghi gì with data set "dataset "thiếu chủ đề""
 dat	pest	-	tests/Feature/LienHeTest.php	khách xem thử: không gửi được, danh sách rỗng
-hong	pest	-	tests/Feature/LoTrinhApiTest.php	chưa có module nào: tracks đủ 5 với 0, levels và skills rỗng; GET toi, hom-nay không có path; banDo chạy đúng một truy vấn
+dat	pest	-	tests/Feature/LoTrinhApiTest.php	chưa có module nào: tracks đủ 5 với 0, levels và skills rỗng; GET toi, hom-nay không có path; banDo chạy đúng một truy vấn
 dat	pest	-	tests/Feature/LoTrinhApiTest.php	module nháp, đã ẩn, đã xoá, module không còn mục nào hiện được: không có trong bản đồ và 404 ở route có {id}
 dat	pest	-	tests/Feature/LoTrinhApiTest.php	xếp theo cấp rồi sort; chỉ cấp có module; đủ khoá; tên theo tiếng giao diện
 dat	pest	-	tests/Feature/LoTrinhApiTest.php	mục không hiện được thì biến mất và không lộ tên, items giảm
