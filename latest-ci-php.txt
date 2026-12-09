@@ -1,6 +1,8 @@
 workflow: ci  job: php  status: cancelled
-commit: 5f519c858149d6fc7b7545f92fb3f1ecd0a153e6  ref: work/cong-mo-ban  run: 48317776319
+commit: 428ef98922b6d6b6730d27a068d1e409b0e48311  ref: work/cong-mo-ban  run: 48317985920
 
+✘ Pint (định dạng code)
+✔ composer audit (lỗ hổng đã biết của gói PHP)
 
 ----- cuối log -----
 mysql: [Warning] Using a password on the command line interface can be insecure.
@@ -11,9 +13,30 @@ PHP 8.4.28 (cli) (built: Nov 21 2026 08:43:41) (NTS)
 
   ............................................................................
   ............................................................................
-  .........................................................................⨯..
+  ..........................................................................⨯.
   ............................................................................
   ............................................................................
   ............................................................................
   ............................................................................
-  .......
+  ............................................................................
+  ............................................................................
+  ..................
+
+  ──────────────────────────────────────────────────────────────────── Laravel  
+    FAIL   .......................................... 702 files, 1 style issue  
+  ⨯ tests/Feature/MoDuChucNangTest.php                single_blank_line_at_eof  
+  @@ -148,4 +148,3 @@
+       datGoiMo(false);
+       $this->getJson('/api/v1/toi')->assertJsonPath('data.plan.open_access_until', null);
+   });
+  -
+  
+
+✘ Pint (định dạng code)
+::endgroup::
+::group::composer audit (lỗ hổng đã biết của gói PHP)
+No security vulnerability advisories found.
+✔ composer audit (lỗ hổng đã biết của gói PHP)
+::endgroup::
+::group::Larastan (phân tích tĩnh)
+Note: Using configuration file /home/runner/work/lernbuch/lernbuch/phpstan.neon.
