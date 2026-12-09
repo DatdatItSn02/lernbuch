@@ -7,6 +7,7 @@ use App\Filament\Resources\ChuDes\Pages\EditChuDe;
 use App\Filament\Resources\ChuDes\Pages\ListChuDes;
 use App\Models\Topic;
 use BackedEnum;
+use Filament\Actions\BulkActionGroup;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
@@ -67,6 +68,7 @@ class ChuDeResource extends Resource
             TextInput::make('name_en')->label('Tên tiếng Anh')->maxLength(160),
             TextInput::make('icon')->label('Biểu tượng (mã OpenMoji)')->maxLength(40)->regex('/^[A-Za-z0-9_-]*$/'),
             TextInput::make('sort')->label('Thứ tự')->integer()->required()->minValue(-100000)->maxValue(100000),
+            QuyenNoiDung::oGoi(),
             QuyenNoiDung::oTrangThai(),
         ]);
     }
@@ -85,12 +87,15 @@ class ChuDeResource extends Resource
                     ->formatStateUsing(fn (string $state) => QuyenNoiDung::TRANG_THAI[$state] ?? $state)
                     ->color(fn (string $state) => QuyenNoiDung::mauTrangThai($state)),
                 TextColumn::make('code')->label('Mã')->toggleable(isToggledHiddenByDefault: true),
+                QuyenNoiDung::cotGoi(),
             ])
             ->filters([
+                QuyenNoiDung::locGoi(),
                 SelectFilter::make('depth')->label('Tầng')->options(Topic::TANG),
                 SelectFilter::make('status')->label('Trạng thái')->options(QuyenNoiDung::TRANG_THAI),
             ])
             ->defaultSort('sort')
+            ->toolbarActions([BulkActionGroup::make([QuyenNoiDung::datGoiHangLoat('topics')])])
             ->recordActions([EditAction::make()]);
     }
 

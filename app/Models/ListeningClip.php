@@ -35,7 +35,7 @@ class ListeningClip extends Model
 
     protected $dateFormat = 'U';
 
-    protected $fillable = ['title', 'level', 'source_id', 'status', 'kind', 'video_id', 'audio_path', 'audio_bytes', 'sort'];
+    protected $fillable = ['access_tier', 'title', 'level', 'source_id', 'status', 'kind', 'video_id', 'audio_path', 'audio_bytes', 'sort'];
 
     /** @return array<string, string> */
     protected function casts(): array

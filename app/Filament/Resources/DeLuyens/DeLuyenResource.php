@@ -12,6 +12,7 @@ use App\Models\ExamSet;
 use App\Support\De\DeLuyen;
 use BackedEnum;
 use Closure;
+use Filament\Actions\BulkActionGroup;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -62,6 +63,7 @@ class DeLuyenResource extends Resource
                 TextInput::make('minutes')->label('Thời gian làm (phút)')->integer()->required()->default(60)
                     ->minValue(DeLuyen::PHUT_MIN)->maxValue(DeLuyen::PHUT_MAX),
                 TextInput::make('pass_percent')->label('Mức đạt (%)')->integer()->required()->default(60)->minValue(1)->maxValue(100),
+                QuyenNoiDung::oGoi(),
                 QuyenNoiDung::oTrangThai()->default('draft')
                     ->rules([fn (?ExamSet $record): Closure => function (string $attribute, mixed $value, Closure $fail) use ($record): void {
                         if ($value === 'published' && ($loi = DeLuyen::loiXuatBan($record?->id)) !== null) {
@@ -88,12 +90,15 @@ class DeLuyenResource extends Resource
                 TextColumn::make('status')->label('Trạng thái')->badge()
                     ->formatStateUsing(fn (string $state) => QuyenNoiDung::TRANG_THAI[$state] ?? $state)
                     ->color(fn (string $state) => QuyenNoiDung::mauTrangThai($state)),
+                QuyenNoiDung::cotGoi(),
             ])
             ->filters([
+                QuyenNoiDung::locGoi(),
                 SelectFilter::make('level')->label('Cấp')->options(NguPhapResource::CAP),
                 SelectFilter::make('status')->label('Trạng thái')->options(QuyenNoiDung::TRANG_THAI),
             ])
             ->defaultSort('sort')
+            ->toolbarActions([BulkActionGroup::make([QuyenNoiDung::datGoiHangLoat('exam_sets')])])
             ->recordActions([EditAction::make()]);
     }
 

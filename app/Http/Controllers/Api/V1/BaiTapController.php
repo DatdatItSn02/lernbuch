@@ -88,7 +88,7 @@ class BaiTapController extends Controller
         return response()->json(['data' => $cau]);
     }
 
-/**
+    /**
      * G4 tuần 1: bộ nêu tên mà khoá theo gói thì 403 can_goi; bộ không có thật để code cũ xử lý.
      *
      * @param  array<string, mixed>  $goi
@@ -105,7 +105,7 @@ class BaiTapController extends Controller
         }
     }
 
-        public function ketQua(Request $request): JsonResponse
+    public function ketQua(Request $request): JsonResponse
     {
         $user = $this->nguoiDung($request);
         $hopLe = $request->validate([

@@ -30,7 +30,7 @@ class ExerciseSet extends Model
     /** Bộ chỉ hiện cho người học qua một tiếng (vd dịch Việt → Đức); "moi" ở trang quản trị là NULL (mọi người). */
     public const CHI_HIEN_CHO = ['moi' => 'Mọi người', 'vi' => 'Tiếng Việt'];
 
-    protected $fillable = ['title', 'description', 'group_name', 'level', 'status', 'sort', 'title_en', 'group_name_en', 'needs_base_lang', 'session_size'];
+    protected $fillable = ['access_tier', 'title', 'description', 'group_name', 'level', 'status', 'sort', 'title_en', 'group_name_en', 'needs_base_lang', 'session_size'];
 
     /** @return array<string, string> */
     protected function casts(): array

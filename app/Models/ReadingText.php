@@ -31,7 +31,7 @@ class ReadingText extends Model
 
     protected $dateFormat = 'U';
 
-    protected $fillable = ['title', 'kind', 'intro', 'body', 'level', 'source_id', 'source_url', 'status', 'sort'];
+    protected $fillable = ['access_tier', 'title', 'kind', 'intro', 'body', 'level', 'source_id', 'source_url', 'status', 'sort'];
 
     /** @return array<string, string> */
     protected function casts(): array

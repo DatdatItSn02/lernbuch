@@ -27,7 +27,7 @@ class PathModule extends Model
 
     protected $dateFormat = 'U';
 
-    protected $fillable = ['code', 'level', 'title_en', 'title_vi', 'summary_en', 'summary_vi', 'tracks', 'status', 'sort'];
+    protected $fillable = ['access_tier', 'code', 'level', 'title_en', 'title_vi', 'summary_en', 'summary_vi', 'tracks', 'status', 'sort'];
 
     /** @return array<string, string> */
     protected function casts(): array

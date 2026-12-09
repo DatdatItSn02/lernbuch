@@ -30,7 +30,7 @@ class Topic extends Model
 
     protected $dateFormat = 'U';
 
-    protected $fillable = ['name_vi', 'name_en', 'icon', 'sort', 'status'];
+    protected $fillable = ['access_tier', 'name_vi', 'name_en', 'icon', 'sort', 'status'];
 
     /** @return array<string, string> */
     protected function casts(): array

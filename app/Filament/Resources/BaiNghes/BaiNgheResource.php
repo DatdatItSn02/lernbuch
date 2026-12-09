@@ -14,6 +14,7 @@ use App\Support\Nghe\LoiThoai;
 use App\Support\Nghe\YouTube;
 use BackedEnum;
 use Closure;
+use Filament\Actions\BulkActionGroup;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
@@ -95,6 +96,7 @@ class BaiNgheResource extends Resource
                 Select::make('level')->label('Cấp')->options(NguPhapResource::CAP)->placeholder('Chưa xếp cấp'),
                 Select::make('source_id')->label('Nguồn')->relationship('nguon', 'name')->placeholder('Chưa có nguồn')
                     ->required($xuatBan)->validationMessages(['required' => 'Bài xuất bản phải có nguồn.']),
+                QuyenNoiDung::oGoi(),
                 QuyenNoiDung::oTrangThai()->default('draft')->live(),
                 TextInput::make('sort')->label('Thứ tự')->integer()->default(0)->required()->minValue(-100000)->maxValue(100000),
             ]),
@@ -159,13 +161,16 @@ class BaiNgheResource extends Resource
                     ->formatStateUsing(fn (string $state) => QuyenNoiDung::TRANG_THAI[$state] ?? $state)
                     ->color(fn (string $state) => QuyenNoiDung::mauTrangThai($state)),
                 TextColumn::make('updated_at')->label('Sửa lần cuối')->dateTime('d/m/Y H:i')->sortable(),
+                QuyenNoiDung::cotGoi(),
             ])
             ->filters([
+                QuyenNoiDung::locGoi(),
                 SelectFilter::make('level')->label('Cấp')->options(NguPhapResource::CAP),
                 SelectFilter::make('kind')->label('Kiểu')->options(ListeningClip::KIEU),
                 SelectFilter::make('status')->label('Trạng thái')->options(QuyenNoiDung::TRANG_THAI),
             ])
             ->defaultSort('sort')
+            ->toolbarActions([BulkActionGroup::make([QuyenNoiDung::datGoiHangLoat('listening_clips')])])
             ->recordActions([EditAction::make()]);
     }
 

@@ -94,7 +94,7 @@ it('loc trả đúng tập mở cho cả 9 loại; chuDeKhoa đúng', function (
     foreach (KhoaNoiDung::BANG as $kind => [$bang]) {
         $tong = DB::table($bang)->count();
         $soMo = KhoaNoiDung::loc(DB::table($bang), $this->free, $kind)->count();
-        $mong = DB::table($bang)->where(function ($q) use ($bang, $kind) {
+        $mong = DB::table($bang)->where(function ($q) use ($kind) {
             $q->where('access_tier', '<=', 1);
 
             if ($kind !== 'topic') {

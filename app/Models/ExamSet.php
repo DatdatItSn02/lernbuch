@@ -25,7 +25,7 @@ class ExamSet extends Model
 
     protected $dateFormat = 'U';
 
-    protected $fillable = ['title', 'intro', 'level', 'minutes', 'pass_percent', 'status', 'sort'];
+    protected $fillable = ['access_tier', 'title', 'intro', 'level', 'minutes', 'pass_percent', 'status', 'sort'];
 
     /** @return array<string, string> */
     protected function casts(): array

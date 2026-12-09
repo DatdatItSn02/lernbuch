@@ -11,6 +11,7 @@ use App\Models\WritingTask;
 use App\Support\Viet\DeViet;
 use BackedEnum;
 use Closure;
+use Filament\Actions\BulkActionGroup;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -67,6 +68,7 @@ class DeVietResource extends Resource
                             $fail($loi);
                         }
                     }]),
+                QuyenNoiDung::oGoi(),
                 QuyenNoiDung::oTrangThai()->default('draft')->live(),
                 TextInput::make('sort')->label('Thứ tự')->integer()->default(0)->required()->minValue(-100000)->maxValue(100000),
                 TextInput::make('min_words')->label('Số từ gợi ý')->integer()->default(30)->required()->minValue(DeViet::SO_TU_MIN)->maxValue(DeViet::SO_TU_MAX),
@@ -142,12 +144,15 @@ class DeVietResource extends Resource
                     ->formatStateUsing(fn (string $state) => QuyenNoiDung::TRANG_THAI[$state] ?? $state)
                     ->color(fn (string $state) => QuyenNoiDung::mauTrangThai($state)),
                 TextColumn::make('updated_at')->label('Sửa lần cuối')->dateTime('d/m/Y H:i')->sortable(),
+                QuyenNoiDung::cotGoi(),
             ])
             ->filters([
+                QuyenNoiDung::locGoi(),
                 SelectFilter::make('level')->label('Cấp')->options(NguPhapResource::CAP),
                 SelectFilter::make('status')->label('Trạng thái')->options(QuyenNoiDung::TRANG_THAI),
             ])
             ->defaultSort('sort')
+            ->toolbarActions([BulkActionGroup::make([QuyenNoiDung::datGoiHangLoat('writing_tasks')])])
             ->recordActions([EditAction::make()]);
     }
 

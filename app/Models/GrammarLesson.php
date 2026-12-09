@@ -31,7 +31,7 @@ class GrammarLesson extends Model
     /** Vai trò của bài: bài chính theo chương, bài tổng hợp và bảng tra, bài giao tiếp. */
     public const VAI_TRO = ['core' => 'Bài chính', 'reference' => 'Tra cứu, tổng hợp', 'functional' => 'Giao tiếp'];
 
-    protected $fillable = ['title', 'summary', 'level', 'chapter_id', 'blocks', 'status', 'sort', 'source_id', 'role', 'subgroup', 'title_de', 'title_vi', 'title_en', 'is_public'];
+    protected $fillable = ['access_tier', 'title', 'summary', 'level', 'chapter_id', 'blocks', 'status', 'sort', 'source_id', 'role', 'subgroup', 'title_de', 'title_vi', 'title_en', 'is_public'];
 
     /** @return array<string, string> */
     protected function casts(): array

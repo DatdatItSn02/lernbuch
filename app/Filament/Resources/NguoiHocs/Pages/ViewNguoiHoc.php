@@ -3,19 +3,25 @@
 namespace App\Filament\Resources\NguoiHocs\Pages;
 
 use App\Filament\Resources\NguoiHocs\NguoiHocResource;
+use App\Models\Plan;
+use App\Models\Subscription;
 use App\Models\User;
 use App\Support\Ai\DanhSachThu;
 use App\Support\Ai\DongYAi;
+use App\Support\Goi\CapGoi;
+use App\Support\Goi\Goi;
 use App\Support\QuanTri\AiNguoiHoc;
 use App\Support\QuanTri\KhoaTaiKhoan;
 use App\Support\QuanTri\TienDoNguoiHoc;
 use Filament\Actions\Action;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ViewRecord;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Components\Attributes\Unexposed;
 use Filament\Support\Icons\Heroicon;
@@ -82,6 +88,40 @@ class ViewNguoiHoc extends ViewRecord
                     AiNguoiHoc::datThu($this->nguoiHoc(), false);
                     Notification::make()->title('Đã bỏ thử AI')->success()->send();
                 }),
+            Action::make('cap-goi')
+                ->label('Cấp gói')
+                ->icon(Heroicon::OutlinedGift)
+                ->visible(fn () => NguoiHocResource::duocKhoa() && ! $this->nguoiHoc()->is_staff)
+                ->schema([
+                    Select::make('goi')->label('Gói')->options(CapGoi::cacGoi())->required()->live(),
+                    TextInput::make('so_ngay')->label('Số ngày')->integer()->minValue(1)->maxValue(CapGoi::NGAY_TOI_DA)->default(30)
+                        ->hidden(fn (Get $get) => self::laTronDoi($get('goi')))
+                        ->required(fn (Get $get) => ! self::laTronDoi($get('goi'))),
+                    Textarea::make('ghi_chu')->label('Ghi chú (vd: tặng người beta)')->required()->maxLength(CapGoi::GHI_CHU_TOI_DA),
+                ])
+                ->modalSubmitActionLabel('Cấp')
+                ->action(function (array $data): void {
+                    abort_unless(NguoiHocResource::duocKhoa(), 403);
+                    CapGoi::cap($this->nguoiHoc(), (int) $data['goi'], isset($data['so_ngay']) ? (int) $data['so_ngay'] : null, (string) $data['ghi_chu'], (int) auth()->id());
+                    Notification::make()->title('Đã cấp gói')->success()->send();
+                }),
+            Action::make('thu-hoi-goi')
+                ->label('Thu hồi gói')
+                ->icon(Heroicon::OutlinedNoSymbol)
+                ->color('danger')
+                ->visible(fn () => NguoiHocResource::duocKhoa() && self::goiDangChay($this->nguoiHoc()) !== [])
+                ->requiresConfirmation()
+                ->schema([
+                    Select::make('dong')->label('Gói đang chạy')->options(fn () => self::goiDangChay($this->nguoiHoc()))->required(),
+                    Textarea::make('ly_do')->label('Lý do')->required()->maxLength(CapGoi::GHI_CHU_TOI_DA),
+                ])
+                ->modalSubmitActionLabel('Thu hồi')
+                ->action(function (array $data): void {
+                    abort_unless(NguoiHocResource::duocKhoa(), 403);
+                    $s = Subscription::query()->where('user_id', $this->nguoiHoc()->id)->whereKey((int) $data['dong'])->firstOrFail();
+                    CapGoi::thuHoi($s, (string) $data['ly_do'], (int) auth()->id());
+                    Notification::make()->title('Đã thu hồi gói')->success()->send();
+                }),
             Action::make('sua-ngay-sinh')
                 ->label('Sửa ngày sinh')
                 ->icon(Heroicon::OutlinedCake)
@@ -125,6 +165,12 @@ class ViewNguoiHoc extends ViewRecord
                 TextEntry::make('timezone')->label('Múi giờ'),
                 TextEntry::make('public_id')->label('Mã người học'),
             ]),
+            Section::make('Gói')->columns(3)->schema([
+                TextEntry::make('goi_dang_tinh')->label('Gói đang tính')->state(fn () => self::tomTatGoi($user)),
+                TextEntry::make('cac_goi')->label('Các lần có gói')->columnSpanFull()->placeholder('Chưa có')
+                    ->state(fn () => CapGoi::cua($user)->map(fn (Subscription $s) => self::dongGoi($s))->implode("\n"))
+                    ->formatStateUsing(fn (string $state) => nl2br(e($state)))->html(),
+            ]),
             Section::make('AI')->columns(3)->schema([
                 TextEntry::make('ngay_sinh')->label('Ngày sinh')->state(AiNguoiHoc::ngay($user->getAttribute('birth_date')))
                     ->formatStateUsing(fn (string $state) => substr($state, 8, 2).'/'.substr($state, 5, 2).'/'.substr($state, 0, 4))
@@ -150,6 +196,36 @@ class ViewNguoiHoc extends ViewRecord
                 TextEntry::make('ngay')->label('Số thẻ ôn 10 ngày qua và hôm nay')->state(implode(' · ', $ngay))->columnSpanFull(),
             ]),
         ]);
+    }
+
+    private static function laTronDoi(mixed $goiId): bool
+    {
+        return $goiId !== null && $goiId !== '' && Plan::query()->whereKey((int) $goiId)->value('period_unit') === 'lifetime';
+    }
+
+    /** @return array<int, string> dòng gói đang chạy → mô tả */
+    private static function goiDangChay(User $nguoi): array
+    {
+        return CapGoi::cua($nguoi)->filter(fn (Subscription $s) => $s->dangChay())
+            ->mapWithKeys(fn (Subscription $s) => [$s->id => self::dongGoi($s)])->all();
+    }
+
+    private static function tomTatGoi(User $nguoi): string
+    {
+        $g = Goi::cua($nguoi);
+        $han = $g['ends_at'] !== null ? ' tới '.Carbon::createFromTimestamp($g['ends_at'], 'Asia/Ho_Chi_Minh')->format('d/m/Y') : '';
+
+        return $g['name'].$han.($g['open_access'] ? ' (đang mở đủ chức năng: dùng quyền lợi Premium)' : '');
+    }
+
+    private static function dongGoi(Subscription $s): string
+    {
+        $ngay = fn (?int $t) => $t !== null ? Carbon::createFromTimestamp($t, 'Asia/Ho_Chi_Minh')->format('d/m/Y') : 'trọn đời';
+        $trangThai = ['active' => 'đang chạy', 'trialing' => 'dùng thử', 'expired' => 'hết hạn', 'canceled' => 'đã huỷ', 'revoked' => 'đã thu hồi'];
+        $nguoiCap = $s->getAttribute('created_by') !== null ? (string) User::query()->whereKey((int) $s->getAttribute('created_by'))->value('name') : '';
+
+        return ($s->goi->name ?? '?').' · '.($s->dangChay() ? 'đang chạy' : ($trangThai[$s->status] ?? $s->status)).' · '.$s->source
+            .' · '.$ngay($s->starts_at).' → '.$ngay($s->ends_at).($s->note !== null ? ' · '.$s->note : '').($nguoiCap !== '' ? ' · cấp bởi '.$nguoiCap : '');
     }
 
     /** Cho vào hay bỏ khỏi danh sách thử AI: cần quyền ai.manage. */

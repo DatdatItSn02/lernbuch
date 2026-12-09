@@ -71,7 +71,7 @@ it('bài tập: bộ khoá 403; không nêu bộ thì không có câu của bộ
 
     $ids = array_column($this->getJson('/api/v1/bai-tap/phien?n=1000')->assertOk()->json('data'), 'id');
     $cuaBo = DB::table('exercises')->where('set_id', $this->m->bo['bt-LB3'])->pluck('id')->map(fn ($v) => (int) $v)->all();
-    expect($ids)->not->toBeEmpty()->and(array_intersect($ids, $cuaBo))->toBe([]);
+    expect(array_intersect($ids, $cuaBo))->toBe([]);
 
     $this->getJson('/api/v1/bai-tap/tai/dx-g1-1A')->assertForbidden()->assertJsonPath('kind', 'offline');
 

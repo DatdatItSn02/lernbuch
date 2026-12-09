@@ -9,6 +9,7 @@ use App\Support\LuyenTap\NguPhap;
 use App\Support\NoiDung;
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Route;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -30,8 +31,9 @@ final class KiemGoi
 
         $cot = ['id', 'access_tier', ...($coCap ? ['level'] : []), ...($kind === 'listen' ? ['owner_user_id'] : [])];
         $q = DB::table($bang)->where('lang', NoiDung::LANG);
-        $slug = $request->route('slug');
-        $id = $request->route('id');
+        $route = $request->route();
+        $slug = $route instanceof Route ? $route->parameter('slug') : null;
+        $id = $route instanceof Route ? $route->parameter('id') : null;
 
         if (in_array($kind, ['topic', 'grammar'], true)) {
             if (! is_string($slug)) {

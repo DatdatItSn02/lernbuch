@@ -11,6 +11,7 @@ use App\Models\PathModule;
 use App\Support\LoTrinh\LoTrinh;
 use BackedEnum;
 use Closure;
+use Filament\Actions\BulkActionGroup;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\Select;
@@ -72,6 +73,7 @@ class LoTrinhResource extends Resource
                 TextInput::make('title_en')->label('Tên tiếng Anh')->required()->maxLength(160)->columnSpan(2),
                 TextInput::make('title_vi')->label('Tên tiếng Việt')->maxLength(160)->columnSpan(2),
                 CheckboxList::make('tracks')->label('Nhánh')->options(LoTrinh::NHANH)->required()->columns(2)->columnSpan(2),
+                QuyenNoiDung::oGoi(),
                 QuyenNoiDung::oTrangThai()->default('draft')
                     ->helperText(fn () => QuyenNoiDung::xuatBan() ? 'Xuất bản nghĩa là module đã được duyệt và người học sẽ thấy.' : 'Cần quyền xuất bản nội dung để đổi trạng thái.')
                     ->rules([fn (?PathModule $record): Closure => function (string $attribute, mixed $value, Closure $fail) use ($record): void {
@@ -101,12 +103,15 @@ class LoTrinhResource extends Resource
                     ->color(fn (string $state) => QuyenNoiDung::mauTrangThai($state)),
                 TextColumn::make('nguoi_duyet')->label('Người duyệt')
                     ->state(fn (PathModule $record): string => $record->reviewed_by !== null ? (string) (DB::table('users')->where('id', $record->reviewed_by)->value('name') ?? '—') : '—'),
+                QuyenNoiDung::cotGoi(),
             ])
             ->filters([
+                QuyenNoiDung::locGoi(),
                 SelectFilter::make('level')->label('Cấp')->options(LoTrinh::CAP),
                 SelectFilter::make('status')->label('Trạng thái')->options(QuyenNoiDung::TRANG_THAI),
             ])
             ->defaultSort(fn (Builder $query): Builder => $query->orderBy('level')->orderBy('sort')->orderBy('id'))
+            ->toolbarActions([BulkActionGroup::make([QuyenNoiDung::datGoiHangLoat('path_modules')])])
             ->recordActions([EditAction::make()]);
     }
 

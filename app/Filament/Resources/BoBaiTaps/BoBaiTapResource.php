@@ -9,6 +9,7 @@ use App\Filament\Resources\BoBaiTaps\RelationManagers\CauBaiTapRelationManager;
 use App\Filament\Resources\NguPhaps\NguPhapResource;
 use App\Models\ExerciseSet;
 use BackedEnum;
+use Filament\Actions\BulkActionGroup;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -70,6 +71,7 @@ class BoBaiTapResource extends Resource
             TextInput::make('description')->label('Mô tả (ghi nhớ khi làm cả bộ)')->maxLength(500)->columnSpan(2),
             Select::make('level')->label('Cấp')->options(NguPhapResource::CAP)->placeholder('Không có cấp'),
             TextInput::make('sort')->label('Thứ tự')->integer()->required()->minValue(-100000)->maxValue(100000),
+            QuyenNoiDung::oGoi(),
             QuyenNoiDung::oTrangThai(),
             TextInput::make('title_en')->label('Tên tiếng Anh')->maxLength(200)->columnSpan(2),
             Select::make('needs_base_lang')->label('Chỉ hiện cho người học qua')->options(ExerciseSet::CHI_HIEN_CHO)->selectablePlaceholder(false)
@@ -93,13 +95,16 @@ class BoBaiTapResource extends Resource
                 TextColumn::make('status')->label('Trạng thái')->badge()
                     ->formatStateUsing(fn (string $state) => QuyenNoiDung::TRANG_THAI[$state] ?? $state)
                     ->color(fn (string $state) => QuyenNoiDung::mauTrangThai($state)),
+                QuyenNoiDung::cotGoi(),
             ])
             ->filters([
+                QuyenNoiDung::locGoi(),
                 SelectFilter::make('section')->label('Phần')->options(ExerciseSet::PHAN),
                 SelectFilter::make('level')->label('Cấp')->options(NguPhapResource::CAP),
                 SelectFilter::make('status')->label('Trạng thái')->options(QuyenNoiDung::TRANG_THAI),
             ])
             ->defaultSort('sort')
+            ->toolbarActions([BulkActionGroup::make([QuyenNoiDung::datGoiHangLoat('exercise_sets')])])
             ->recordActions([EditAction::make()]);
     }
 

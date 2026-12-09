@@ -9,6 +9,7 @@ use App\Models\GrammarChapter;
 use App\Models\GrammarLesson;
 use BackedEnum;
 use Closure;
+use Filament\Actions\BulkActionGroup;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -85,6 +86,7 @@ class NguPhapResource extends Resource
                     ->placeholder('Không thuộc chương')->live(),
                 TextInput::make('sort')->label('Thứ tự')->integer()->required()->minValue(-100000)->maxValue(100000),
                 TextInput::make('summary')->label('Tóm tắt')->maxLength(500)->columnSpan(2),
+                QuyenNoiDung::oGoi(),
                 QuyenNoiDung::oTrangThai(),
                 Select::make('role')->label('Vai trò')->options(GrammarLesson::VAI_TRO)->required()->selectablePlaceholder(false),
                 // Nhóm con lấy từ chương đang chọn; chương không có nhóm con thì ẩn (và lưu NULL)
@@ -130,14 +132,17 @@ class NguPhapResource extends Resource
                     ->color(fn (string $state) => QuyenNoiDung::mauTrangThai($state)),
                 IconColumn::make('is_public')->label('Công khai đủ')->boolean(),
                 TextColumn::make('updated_at')->label('Sửa lần cuối')->dateTime('d/m/Y H:i')->sortable(),
+                QuyenNoiDung::cotGoi(),
             ])
             ->filters([
+                QuyenNoiDung::locGoi(),
                 SelectFilter::make('level')->label('Cấp')->options(self::CAP),
                 SelectFilter::make('role')->label('Vai trò')->options(GrammarLesson::VAI_TRO),
                 SelectFilter::make('status')->label('Trạng thái')->options(QuyenNoiDung::TRANG_THAI),
                 TernaryFilter::make('is_public')->label('Công khai đủ'),
             ])
             ->defaultSort('sort')
+            ->toolbarActions([BulkActionGroup::make([QuyenNoiDung::datGoiHangLoat('grammar_lessons')])])
             ->recordActions([EditAction::make()]);
     }
 

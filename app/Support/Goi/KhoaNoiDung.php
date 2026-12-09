@@ -114,8 +114,13 @@ final class KhoaNoiDung
             return [];
         }
 
-        return NoiDung::cacChuDe()->where('depth', 3)->where('access_tier', '>', max(1, (int) ($goi['tier'] ?? 1)))
-            ->pluck('id')->mapWithKeys(fn ($id) => [(int) $id => true])->all();
+        $ra = [];
+
+        foreach (NoiDung::cacChuDe()->where('depth', 3)->where('access_tier', '>', max(1, (int) ($goi['tier'] ?? 1)))->pluck('id') as $id) {
+            $ra[(int) $id] = true;
+        }
+
+        return $ra;
     }
 
     /** @param array<string, mixed> $goi */

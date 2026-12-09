@@ -12,6 +12,7 @@ use App\Models\ReadingText;
 use App\Support\Doc\BaiDoc;
 use BackedEnum;
 use Closure;
+use Filament\Actions\BulkActionGroup;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -85,6 +86,7 @@ class BaiDocResource extends Resource
                     ->visible(fn (Get $get) => $get('kind') === 'news')
                     ->required(fn (Get $get): bool => $get('status') === 'published')->validationMessages(['required' => 'Tin xuất bản phải có link bài gốc.'])
                     ->rules([self::luatXuatBan('source_url')]),
+                QuyenNoiDung::oGoi(),
                 QuyenNoiDung::oTrangThai()->default('draft')->live(),
                 TextInput::make('sort')->label('Thứ tự')->integer()->default(0)->required()->minValue(-100000)->maxValue(100000),
             ]),
@@ -115,13 +117,16 @@ class BaiDocResource extends Resource
                     ->formatStateUsing(fn (string $state) => QuyenNoiDung::TRANG_THAI[$state] ?? $state)
                     ->color(fn (string $state) => QuyenNoiDung::mauTrangThai($state)),
                 TextColumn::make('updated_at')->label('Sửa lần cuối')->dateTime('d/m/Y H:i')->sortable(),
+                QuyenNoiDung::cotGoi(),
             ])
             ->filters([
+                QuyenNoiDung::locGoi(),
                 SelectFilter::make('kind')->label('Kiểu')->options(BaiDoc::KIEU),
                 SelectFilter::make('level')->label('Cấp')->options(NguPhapResource::CAP),
                 SelectFilter::make('status')->label('Trạng thái')->options(QuyenNoiDung::TRANG_THAI),
             ])
             ->defaultSort('sort')
+            ->toolbarActions([BulkActionGroup::make([QuyenNoiDung::datGoiHangLoat('reading_texts')])])
             ->recordActions([EditAction::make()]);
     }
 

@@ -30,7 +30,7 @@ class WritingTask extends Model
 
     protected $dateFormat = 'U';
 
-    protected $fillable = ['title', 'prompt', 'prompt_note', 'points', 'min_words', 'criteria', 'sample', 'level', 'source_id', 'status', 'sort'];
+    protected $fillable = ['access_tier', 'title', 'prompt', 'prompt_note', 'points', 'min_words', 'criteria', 'sample', 'level', 'source_id', 'status', 'sort'];
 
     /** @return array<string, string> */
     protected function casts(): array
