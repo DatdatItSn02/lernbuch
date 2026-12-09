@@ -110,6 +110,13 @@ for (const theme of ['light', 'dark'] as const) {
             await expect(page.locator('h1').first()).toBeVisible();
             // G3 tuần 4: database của test trình duyệt đã chạy app:chuyen-fsrs --ghi (web-checks.sh)
             if (ten === 'cai-dat-hoc') await expect.soft(page.getByText(/FSRS-6, từ/)).toBeVisible();
+            // Cổng mở bán: danh sách điều kiện tắt; máy thử chưa đủ điều kiện nên không có nút tắt
+            if (ten === 'mo-du-chuc-nang') {
+                if ((await page.locator('[data-trang-thai]').getAttribute('data-trang-thai')) === 'bat') {
+                    await expect.soft(page.getByText(/Chưa đạt: /).first()).toBeVisible();
+                }
+                await expect.soft(page.getByRole('button', { name: 'Tắt mở đủ chức năng' })).toHaveCount(0);
+            }
             await kiem(page, `${ten} (${theme})`, loi);
             await chupDu(page, info, `quan-tri-${ten}-${theme}`);
             if (!banGhi) continue;

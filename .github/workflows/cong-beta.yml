@@ -22,7 +22,7 @@ on:
         required: false
         default: 'khong'
       trang:
-        description: 'lighthouse: danh sách trang, cách nhau dấu phẩy (để trống: 10 trang của cổng beta và 10 trang của G5)'
+        description: 'lighthouse: danh sách trang, cách nhau dấu phẩy (để trống: 10 trang của cổng beta, 10 trang của G5, 2 trang của cổng mở bán)'
         required: false
         default: ''
       dang_nhap:

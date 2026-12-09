@@ -94,6 +94,11 @@ export function trangG5(ids) {
     ];
 }
 
+/** Cổng mở bán: bảng giá công khai và màn Gói của app. */
+export function trangMoBan() {
+    return ['/vi/preise', '/app/goi'];
+}
+
 function chayMot(url, thuMuc, i) {
     const ra = join(thuMuc, `bc-${i}.json`);
     try {
@@ -130,7 +135,7 @@ async function main() {
     let trang = thamSo.trang ? thamSo.trang.split(',') : null;
     if (trang === null) {
         const hop = await moPhien(goc);
-        trang = [...trangMacDinh(await khamPha(goc, hop)), ...trangG5(await khamPhaG5(goc, hop))];
+        trang = [...trangMacDinh(await khamPha(goc, hop)), ...trangG5(await khamPhaG5(goc, hop)), ...trangMoBan()];
     }
     const thuMuc = mkdtempSync(join(tmpdir(), 'lh-'));
     const ra = [];

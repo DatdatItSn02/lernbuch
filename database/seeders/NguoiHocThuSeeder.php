@@ -44,7 +44,7 @@ class NguoiHocThuSeeder extends Seeder
      * 30: Bài viết theo đề, AI chấm (G5 tuần 6, tests/e2e/g5-tuan6.spec.ts);
      * 31: Bài nói theo đề, Azure và AI chấm (G5 tuần 7, tests/e2e/g5-tuan7.spec.ts).
      */
-    public const SO_TAI_KHOAN_HOC = 36;
+    public const SO_TAI_KHOAN_HOC = 37;
 
     /** Tài khoản xin xoá trong tests/e2e/tuan8.spec.ts; mỗi lần chạy seeder thì về bình thường (đang học, không yêu cầu dữ liệu nào). */
     public const TAI_KHOAN_XOA = [23];
@@ -104,6 +104,9 @@ class NguoiHocThuSeeder extends Seeder
 
     /** Tài khoản của tests/e2e/g4-tuan4.spec.ts (mua có mã giảm giá): dọn như tài khoản 35, thêm lượt dùng mã. */
     public const TAI_KHOAN_G4_TUAN_4 = [36];
+
+    /** Tài khoản của tests/e2e/cong-mo-ban.spec.ts (bảng giá, dải báo trước, câu đồng ý mua): dọn như tài khoản 35. */
+    public const TAI_KHOAN_CONG_MO_BAN = [37];
 
     /** Tài khoản dùng giao diện tiếng Anh; mỗi lần chạy seeder thì đặt lại ui_locale = en. */
     public const TAI_KHOAN_TIENG_ANH = [19];
@@ -192,7 +195,7 @@ class NguoiHocThuSeeder extends Seeder
                     DB::table('speaking_attempts')->where('user_id', $user->id)->delete();
                 }
 
-                if (in_array($i, [...self::TAI_KHOAN_G4_TUAN_3, ...self::TAI_KHOAN_G4_TUAN_4], true)) {
+                if (in_array($i, [...self::TAI_KHOAN_G4_TUAN_3, ...self::TAI_KHOAN_G4_TUAN_4, ...self::TAI_KHOAN_CONG_MO_BAN], true)) {
                     DB::table('coupon_redemptions')->where('user_id', $user->id)->delete();
                     $don = DB::table('orders')->where('user_id', $user->id)->pluck('id')->all();
                     DB::table('payments')->whereIn('order_id', $don)->delete();

@@ -16,7 +16,7 @@ DAU_TOT = [('X-Content-Type-Options', 'nosniff'), ('Referrer-Policy', 'strict-or
            ('Set-Cookie', 'lernbuch-session=xyz; expires=x; Max-Age=7200; path=/; secure; httponly; samesite=lax')]
 
 
-def may_chu(doi=None):
+def may_chu(doi=None, webhook=401):
     """Hàm lay giả: web tốt, `doi` thay phản hồi của từng URL."""
     tot = {
         GOC + '/up': k.PhanHoi(200, [], ''),
@@ -27,6 +27,9 @@ def may_chu(doi=None):
         GOC + '/robots.txt': k.PhanHoi(200, [], 'User-agent: *\nDisallow: /admin\nDisallow: /api\nDisallow: /app\n'),
         GOC + '/api/v1/toi': k.PhanHoi(401, []),
         GOC + '/app/hom-nay': k.PhanHoi(302, [('Location', GOC + '/dang-nhap')]),
+        GOC + '/vi/preise': k.PhanHoi(200, [], '<h1>Bảng giá</h1>'),
+        GOC + '/en/preise': k.PhanHoi(200, [], '<h1>Pricing</h1>'),
+        GOC + '/api/v1/don/' + k.DON_GIA: k.PhanHoi(401, [], '{"message":"Unauthenticated."}'),
     }
     tot.update(doi or {})
     goi = []
@@ -35,6 +38,7 @@ def may_chu(doi=None):
         goi.append(url)
         return tot.get(url, k.PhanHoi(404, []))
     lay.goi = goi
+    lay.gui = lambda url: k.PhanHoi(webhook if url == GOC + '/api/webhook/sepay' else 404, [])
     return lay
 
 
@@ -46,7 +50,7 @@ class KiemNgoaiTest(unittest.TestCase):
     def test_web_tot_dat_het_ca_khi_dang_nhap_bat(self):
         kq = k.kiem(GOC, lay=may_chu(), ngay_tls=lambda h: 80, dang_nhap=True)
         self.assertEqual(chua_dat(kq), [])
-        self.assertEqual(len(kq), 15)
+        self.assertEqual(len(kq), 19)
 
     def test_nhanh_chi_bon_muc_khong_goi_file_noi_bo(self):
         lay = may_chu()
@@ -86,6 +90,17 @@ class KiemNgoaiTest(unittest.TestCase):
     def test_dang_nhap_bat_ma_api_mo(self):
         kq = k.kiem(GOC, lay=may_chu({GOC + '/api/v1/toi': k.PhanHoi(200, [])}), ngay_tls=lambda h: 80, dang_nhap=True)
         self.assertEqual(chua_dat(kq), ['Đăng nhập bật: /api/v1/toi không cookie trả 401'])
+
+    def test_cong_mo_ban_bang_gia_404_webhook_200_don_lo(self):
+        lay = may_chu({GOC + '/en/preise': k.PhanHoi(404, []),
+                       GOC + '/api/v1/don/' + k.DON_GIA: k.PhanHoi(200, [], '{"data":{"code":"LB1234567890"}}')}, webhook=200)
+        kq = k.kiem(GOC, lay=lay, ngay_tls=lambda h: 80)
+        self.assertEqual(chua_dat(kq), ['/en/preise trả 200', 'Webhook SePay không chữ ký trả 401 hoặc 503',
+                                        '/api/v1/don/<mã> không đăng nhập không trả đơn (401, 403 hoặc 404)'])
+
+    def test_cong_mo_ban_webhook_503_khi_chua_co_khoa_van_dat_500_thi_khong(self):
+        self.assertEqual(chua_dat(k.kiem(GOC, lay=may_chu(webhook=503), ngay_tls=lambda h: 80)), [])
+        self.assertEqual(chua_dat(k.kiem(GOC, lay=may_chu(webhook=500), ngay_tls=lambda h: 80)), ['Webhook SePay không chữ ký trả 401 hoặc 503'])
 
     def test_kiem_cookie(self):
         self.assertEqual(k.kiem_cookie('XSRF-TOKEN=a; Secure; SameSite=Lax'), ('XSRF-TOKEN', []))

@@ -28,6 +28,8 @@ KHONG_DUOC_LO = ('/.env', '/.git/config', '/composer.json', '/storage/logs/larav
                  '/database/sql/schema.sql', '/.env.example', '/artisan')
 TLS_NGAY_TOI_THIEU = 21
 COOKIE_JS = ('XSRF-TOKEN', 'ngon_ngu')
+# Mã đơn đúng khuôn ULID nhưng không có thật
+DON_GIA = '01JF0000000000000000000000'
 
 
 class PhanHoi:
@@ -65,6 +67,22 @@ def lay_that(url, timeout=20):
         return PhanHoi(0, [], '')
 
 
+def gui_that(url, than=b'{}', timeout=20):
+    """POST JSON không chữ ký (kiểm webhook từ chối). Trả PhanHoi; lỗi mạng thì status 0."""
+    p = urlsplit(url)
+    Lop = http.client.HTTPSConnection if p.scheme == 'https' else http.client.HTTPConnection
+    try:
+        c = Lop(p.hostname, p.port, timeout=timeout)
+        c.request('POST', p.path or '/', body=than, headers={'User-Agent': 'lernbuch-kiem-ngoai/1', 'Content-Type': 'application/json',
+                                                          'Accept': 'application/json'})
+        r = c.getresponse()
+        kq = PhanHoi(r.status, r.getheaders(), r.read(20_000).decode('utf-8', 'replace'))
+        c.close()
+        return kq
+    except (OSError, http.client.HTTPException):
+        return PhanHoi(0, [], '')
+
+
 def ngay_tls_that(host, port=443, timeout=20):
     """Số ngày còn lại của chứng chỉ TLS; lỗi thì None."""
     try:
@@ -86,7 +104,7 @@ def kiem_cookie(gia_tri):
     return ten, [c for c in can if c not in co]
 
 
-def kiem(goc, lay=lay_that, ngay_tls=ngay_tls_that, dang_nhap=False, nhanh=False):
+def kiem(goc, lay=lay_that, ngay_tls=ngay_tls_that, dang_nhap=False, nhanh=False, gui=None):
     """Danh sách (tên mục, đạt, chi tiết)."""
     goc = goc.rstrip('/')
     host = urlsplit(goc).hostname
@@ -142,6 +160,18 @@ def kiem(goc, lay=lay_that, ngay_tls=ngay_tls_that, dang_nhap=False, nhanh=False
     rb = lay(goc + '/robots.txt')
     them('robots.txt chặn /admin, /api, /app', rb.status == 200 and all(f'Disallow: {d}' in rb.body for d in ('/admin', '/api', '/app')),
          str(rb.status))
+
+    # Cổng mở bán 1.8: bảng giá công khai, webhook không chữ ký bị từ chối, đơn đòi đăng nhập
+    for l in ('vi', 'en'):
+        g = lay(f'{goc}/{l}/preise')
+        them(f'/{l}/preise trả 200', g.status == 200, str(g.status))
+    # Hàm lay giả của test mang theo hàm gui giả (lay.gui) để không bao giờ gửi thật
+    gui = gui or getattr(lay, 'gui', None) or gui_that
+    wh = gui(goc + '/api/webhook/sepay')
+    them('Webhook SePay không chữ ký trả 401 hoặc 503', wh.status in (401, 503), str(wh.status))
+    don = lay(goc + '/api/v1/don/' + DON_GIA)
+    them('/api/v1/don/<mã> không đăng nhập không trả đơn (401, 403 hoặc 404)', don.status in (401, 403, 404) and '"code"' not in don.body,
+         str(don.status))
 
     if dang_nhap:
         toi = lay(goc + '/api/v1/toi')

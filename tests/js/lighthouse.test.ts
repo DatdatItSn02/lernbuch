@@ -2,7 +2,7 @@
 // Cổng beta 1.3: trung vị và chấm điểm của tools/cong-beta/lighthouse.mjs, dùng báo cáo Lighthouse mẫu rút gọn.
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error file .mjs không có kiểu
-import { cham, docBaoCao, dong, gop, trangG5, trangMacDinh, trungVi } from '../../tools/cong-beta/lighthouse.mjs';
+import { cham, docBaoCao, dong, gop, trangG5, trangMacDinh, trangMoBan, trungVi } from '../../tools/cong-beta/lighthouse.mjs';
 
 function baoCao(p: number, a: number, b: number, mayChu: number) {
     return {
@@ -71,5 +71,9 @@ describe('đọc và gộp báo cáo', () => {
         expect(thieu).toContainEqual({ boQua: '/app/nghe/<id>' });
         expect(thieu).toContainEqual({ boQua: '/app/doc/<id>' });
         expect(thieu.filter((x: unknown) => typeof x === 'string')).toHaveLength(8);
+    });
+
+    it('cổng mở bán: bảng giá công khai và màn Gói', () => {
+        expect(trangMoBan()).toEqual(['/vi/preise', '/app/goi']);
     });
 });
