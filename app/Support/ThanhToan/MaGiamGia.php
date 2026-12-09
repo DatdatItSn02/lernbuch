@@ -83,7 +83,19 @@ final class MaGiamGia
             return null;
         }
 
-        $d = CarbonImmutable::createFromFormat('!Y-m-d', trim($ngay), 'Asia/Ho_Chi_Minh');
+        $ngay = trim($ngay);
+
+        if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $ngay) !== 1) {
+            return null;
+        }
+
+        [$n, $t, $ng] = array_map('intval', explode('-', $ngay));
+
+        if (! checkdate($t, $ng, $n)) {
+            return null;
+        }
+
+        $d = CarbonImmutable::create($n, $t, $ng, 0, 0, 0, 'Asia/Ho_Chi_Minh');
 
         return $d === null ? null : ($cuoi ? $d->endOfDay()->getTimestamp() : $d->getTimestamp());
     }

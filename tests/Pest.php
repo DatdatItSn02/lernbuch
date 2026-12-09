@@ -537,7 +537,7 @@ function batBan(string $trangThai = 'on', array $doi = []): void
 function goiSePay(array|string $than, ?string $khoa = 'khoa-live', ?int $luc = null, array $dauThem = []): TestResponse
 {
     $tho = is_string($than) ? $than : (string) json_encode($than);
-    $luc ??= time();
+    $luc ??= now()->getTimestamp();
     $dau = ['CONTENT_TYPE' => 'application/json', 'HTTP_ACCEPT' => 'application/json'];
 
     if ($khoa !== null) {

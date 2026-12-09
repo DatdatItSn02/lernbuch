@@ -1,11 +1,9 @@
 <?php
 
-use App\Models\Order;
 use App\Models\User;
 use App\Support\ThanhToan\DoanhThu;
 use App\Support\ThanhToan\HoanTien;
 use Carbon\CarbonImmutable;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 
 // G4 tuần 4 (docs/viec-g4-tuan-4.md 1.9, mục tự kiểm 9): báo cáo doanh thu, CSV.

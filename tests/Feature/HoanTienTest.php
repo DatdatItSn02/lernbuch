@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Order;
 use App\Models\User;
 use App\Support\ThanhToan\HoanTien;
 use Illuminate\Support\Facades\DB;
@@ -68,7 +69,7 @@ it('lỗi: quá conLai, số 0, thiếu lý do, hoàn hết mà không thu hồi
         ->and(hoanLoi(fn () => HoanTien::ghi($d, 99000, 'x', false, $this->nv->id)))->toBe(['thu_hoi']);
 
     $cho = $this->actingAs(User::factory()->create())->postJson('/api/v1/don', ['plan' => 'premium_1m'])->json('data.id');
-    $don = App\Models\Order::query()->where('public_id', $cho)->firstOrFail();
+    $don = Order::query()->where('public_id', $cho)->firstOrFail();
     expect(hoanLoi(fn () => HoanTien::ghi($don, 1000, 'x', false, $this->nv->id)))->toBe(['so_tien'])
         ->and(DB::table('refunds')->count())->toBe(0)->and($d->fresh()->status)->toBe('paid');
 });
