@@ -1,0 +1,531 @@
+{
+ "ten": "Bộ dò Impeccable trên DOM đã vẽ của mọi màn (mục 14 tự kiểm G1)",
+ "luc": "2026-12-11T07:20:26+00:00",
+ "impeccable": "4.13.1",
+ "nguon_dom": "ci #365, 2df65e0, chỉ trang l-*",
+ "so_trang": 12,
+ "bo_qua_co_ly_do": [
+  {
+   "rule": "nested-cards",
+   "value": "*",
+   "files": [
+    "ket-qua/dom/quan-tri-*.html"
+   ],
+   "createdAt": "2026-11-27T20:25:56.666Z",
+   "reason": "Trang quản trị Filament: ô nhập, ô chọn có viền nằm trong khung form, khung bảng; là ô nhập của Filament, không phải thẻ lồng thẻ"
+  },
+  {
+   "rule": "first-viewport-column-overflow",
+   "value": "*",
+   "files": [
+    "ket-qua/dom/quan-tri-*.html"
+   ],
+   "createdAt": "2026-11-27T20:25:56.675Z",
+   "reason": "Trang quản trị Filament: thanh bên đứng yên, form và bảng cuộn dài là bố cục chuẩn của trang quản trị"
+  },
+  {
+   "rule": "repeated-container-text",
+   "value": "*",
+   "files": [
+    "ket-qua/dom/bao-loi-form.html",
+    "ket-qua/dom/phat-am-the.html",
+    "ket-qua/dom/phat-am-cau.html",
+    "ket-qua/dom/ngu-phap-ai.html"
+   ],
+   "createdAt": "2026-11-29T00:30:00.000Z",
+   "reason": "Nội dung bài học: từ đang học lặp ở tiêu đề, câu ví dụ, bảng điểm từng từ của chấm phát âm; chữ \"Ví dụ\" là nhãn của từng ô ví dụ trong bài ngữ pháp"
+  },
+  {
+   "rule": "cramped-padding",
+   "value": "*",
+   "files": [
+    "ket-qua/dom/quan-tri-*.html"
+   ],
+   "createdAt": "2026-11-29T00:30:00.000Z",
+   "reason": "Trang quản trị Filament: khung bảng fi-ta-ctn của Filament sát mép phải là bố cục chuẩn của bảng Filament, không phải khối tự vẽ"
+  }
+ ],
+ "loi": 64,
+ "luu_y": 534,
+ "theo_co_man_hinh": {
+  "may-tinh": {
+   "khung": "1280x800",
+   "loi": 33,
+   "luu_y": 267,
+   "theo_quy_tac": {
+    "design-system-font": 24,
+    "cream-palette": 7,
+    "repeated-container-text": 2
+   },
+   "luu_y_theo_quy_tac": {
+    "design-system-color (app)": 232,
+    "design-system-radius (app)": 35
+   },
+   "chi_tiet": [
+    {
+     "trang": "l-cai-dat-sang.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Bỏ qua thanh điều hướng\" uses wix madefor text; not declared in DESIGN.md typography",
+     "cho": "a.sr-only.focus\\:not-sr-only"
+    },
+    {
+     "trang": "l-cai-dat-sang.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Lernbuch\" uses wix madefor display; not declared in DESIGN.md typography",
+     "cho": "a.lb-logo.text-title"
+    },
+    {
+     "trang": "l-cai-dat-sang.html",
+     "quy_tac": "cream-palette",
+     "muc": "warning",
+     "chi_tiet": "cream/beige page background rgb(250, 246, 241)",
+     "cho": "body"
+    },
+    {
+     "trang": "l-cai-dat-toi.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Bỏ qua thanh điều hướng\" uses wix madefor text; not declared in DESIGN.md typography",
+     "cho": "a.sr-only.focus\\:not-sr-only"
+    },
+    {
+     "trang": "l-cai-dat-toi.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Lernbuch\" uses wix madefor display; not declared in DESIGN.md typography",
+     "cho": "a.lb-logo.text-title"
+    },
+    {
+     "trang": "l-chu-de-sang.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Bỏ qua thanh điều hướng\" uses wix madefor text; not declared in DESIGN.md typography",
+     "cho": "a.sr-only.focus\\:not-sr-only"
+    },
+    {
+     "trang": "l-chu-de-sang.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Lernbuch\" uses wix madefor display; not declared in DESIGN.md typography",
+     "cho": "a.lb-logo.text-title"
+    },
+    {
+     "trang": "l-chu-de-sang.html",
+     "quy_tac": "cream-palette",
+     "muc": "warning",
+     "chi_tiet": "cream/beige page background rgb(250, 246, 241)",
+     "cho": "body"
+    },
+    {
+     "trang": "l-chu-de-toi.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Bỏ qua thanh điều hướng\" uses wix madefor text; not declared in DESIGN.md typography",
+     "cho": "a.sr-only.focus\\:not-sr-only"
+    },
+    {
+     "trang": "l-chu-de-toi.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Lernbuch\" uses wix madefor display; not declared in DESIGN.md typography",
+     "cho": "a.lb-logo.text-title"
+    },
+    {
+     "trang": "l-dang-nhap-sang.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Lernbuch\" uses wix madefor display; not declared in DESIGN.md typography",
+     "cho": "a.lb-logo.text-title"
+    },
+    {
+     "trang": "l-dang-nhap-sang.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "label \"Email\" uses wix madefor text; not declared in DESIGN.md typography",
+     "cho": "div.mt-5:nth-of-type(1) > label.block.text-label"
+    },
+    {
+     "trang": "l-dang-nhap-sang.html",
+     "quy_tac": "cream-palette",
+     "muc": "warning",
+     "chi_tiet": "cream/beige page background rgb(250, 246, 241)",
+     "cho": "body"
+    },
+    {
+     "trang": "l-hom-nay-sang.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Bỏ qua thanh điều hướng\" uses wix madefor text; not declared in DESIGN.md typography",
+     "cho": "a.sr-only.focus\\:not-sr-only"
+    },
+    {
+     "trang": "l-hom-nay-sang.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Lernbuch\" uses wix madefor display; not declared in DESIGN.md typography",
+     "cho": "a.lb-logo.text-title"
+    },
+    {
+     "trang": "l-hom-nay-sang.html",
+     "quy_tac": "cream-palette",
+     "muc": "warning",
+     "chi_tiet": "cream/beige page background rgb(250, 246, 241)",
+     "cho": "body"
+    },
+    {
+     "trang": "l-hom-nay-toi.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Bỏ qua thanh điều hướng\" uses wix madefor text; not declared in DESIGN.md typography",
+     "cho": "a.sr-only.focus\\:not-sr-only"
+    },
+    {
+     "trang": "l-hom-nay-toi.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Lernbuch\" uses wix madefor display; not declared in DESIGN.md typography",
+     "cho": "a.lb-logo.text-title"
+    },
+    {
+     "trang": "l-o-tai-khoan-sang.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Bỏ qua thanh điều hướng\" uses wix madefor text; not declared in DESIGN.md typography",
+     "cho": "a.sr-only.focus\\:not-sr-only"
+    },
+    {
+     "trang": "l-o-tai-khoan-sang.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Lernbuch\" uses wix madefor display; not declared in DESIGN.md typography",
+     "cho": "a.lb-logo.text-title"
+    },
+    {
+     "trang": "l-o-tai-khoan-sang.html",
+     "quy_tac": "cream-palette",
+     "muc": "warning",
+     "chi_tiet": "cream/beige page background rgb(250, 246, 241)",
+     "cho": "body"
+    },
+    {
+     "trang": "l-o-tai-khoan-toi.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Bỏ qua thanh điều hướng\" uses wix madefor text; not declared in DESIGN.md typography",
+     "cho": "a.sr-only.focus\\:not-sr-only"
+    },
+    {
+     "trang": "l-o-tai-khoan-toi.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Lernbuch\" uses wix madefor display; not declared in DESIGN.md typography",
+     "cho": "a.lb-logo.text-title"
+    },
+    {
+     "trang": "l-the-tu-sang.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Bỏ qua thanh điều hướng\" uses wix madefor text; not declared in DESIGN.md typography",
+     "cho": "a.sr-only.focus\\:not-sr-only"
+    },
+    {
+     "trang": "l-the-tu-sang.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Lernbuch\" uses wix madefor display; not declared in DESIGN.md typography",
+     "cho": "a.lb-logo.text-title"
+    },
+    {
+     "trang": "l-the-tu-sang.html",
+     "quy_tac": "repeated-container-text",
+     "muc": "warning",
+     "chi_tiet": "\"Brötchen\" rendered 4× in distinct spots inside div.bg-sheet.md:rounded-md.md:border.md:border-line",
+     "cho": "body"
+    },
+    {
+     "trang": "l-the-tu-sang.html",
+     "quy_tac": "cream-palette",
+     "muc": "warning",
+     "chi_tiet": "cream/beige page background rgb(250, 246, 241)",
+     "cho": "body"
+    },
+    {
+     "trang": "l-the-tu-toi.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Bỏ qua thanh điều hướng\" uses wix madefor text; not declared in DESIGN.md typography",
+     "cho": "a.sr-only.focus\\:not-sr-only"
+    },
+    {
+     "trang": "l-the-tu-toi.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Lernbuch\" uses wix madefor display; not declared in DESIGN.md typography",
+     "cho": "a.lb-logo.text-title"
+    },
+    {
+     "trang": "l-the-tu-toi.html",
+     "quy_tac": "repeated-container-text",
+     "muc": "warning",
+     "chi_tiet": "\"Brötchen\" rendered 4× in distinct spots inside div.bg-sheet.md:rounded-md.md:border.md:border-line",
+     "cho": "body"
+    },
+    {
+     "trang": "l-trang-chu-sang.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "p \"Lernbuch Beta\" uses wix madefor display; not declared in DESIGN.md typography",
+     "cho": "p.lb-logo.text-title"
+    },
+    {
+     "trang": "l-trang-chu-sang.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Xem ngữ pháp tiếng Đức\" uses wix madefor text; not declared in DESIGN.md typography",
+     "cho": "a.hidden.min-h-11:nth-of-type(1)"
+    },
+    {
+     "trang": "l-trang-chu-sang.html",
+     "quy_tac": "cream-palette",
+     "muc": "warning",
+     "chi_tiet": "cream/beige page background rgb(250, 246, 241)",
+     "cho": "body"
+    }
+   ]
+  },
+  "dien-thoai": {
+   "khung": "390x844",
+   "loi": 31,
+   "luu_y": 267,
+   "theo_quy_tac": {
+    "design-system-font": 24,
+    "cream-palette": 7
+   },
+   "luu_y_theo_quy_tac": {
+    "design-system-color (app)": 232,
+    "design-system-radius (app)": 35
+   },
+   "chi_tiet": [
+    {
+     "trang": "l-cai-dat-sang.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Bỏ qua thanh điều hướng\" uses wix madefor text; not declared in DESIGN.md typography",
+     "cho": "a.sr-only.focus\\:not-sr-only"
+    },
+    {
+     "trang": "l-cai-dat-sang.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Lernbuch\" uses wix madefor display; not declared in DESIGN.md typography",
+     "cho": "a.lb-logo.text-title"
+    },
+    {
+     "trang": "l-cai-dat-sang.html",
+     "quy_tac": "cream-palette",
+     "muc": "warning",
+     "chi_tiet": "cream/beige page background rgb(250, 246, 241)",
+     "cho": "body"
+    },
+    {
+     "trang": "l-cai-dat-toi.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Bỏ qua thanh điều hướng\" uses wix madefor text; not declared in DESIGN.md typography",
+     "cho": "a.sr-only.focus\\:not-sr-only"
+    },
+    {
+     "trang": "l-cai-dat-toi.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Lernbuch\" uses wix madefor display; not declared in DESIGN.md typography",
+     "cho": "a.lb-logo.text-title"
+    },
+    {
+     "trang": "l-chu-de-sang.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Bỏ qua thanh điều hướng\" uses wix madefor text; not declared in DESIGN.md typography",
+     "cho": "a.sr-only.focus\\:not-sr-only"
+    },
+    {
+     "trang": "l-chu-de-sang.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Lernbuch\" uses wix madefor display; not declared in DESIGN.md typography",
+     "cho": "a.lb-logo.text-title"
+    },
+    {
+     "trang": "l-chu-de-sang.html",
+     "quy_tac": "cream-palette",
+     "muc": "warning",
+     "chi_tiet": "cream/beige page background rgb(250, 246, 241)",
+     "cho": "body"
+    },
+    {
+     "trang": "l-chu-de-toi.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Bỏ qua thanh điều hướng\" uses wix madefor text; not declared in DESIGN.md typography",
+     "cho": "a.sr-only.focus\\:not-sr-only"
+    },
+    {
+     "trang": "l-chu-de-toi.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Lernbuch\" uses wix madefor display; not declared in DESIGN.md typography",
+     "cho": "a.lb-logo.text-title"
+    },
+    {
+     "trang": "l-dang-nhap-sang.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Lernbuch\" uses wix madefor display; not declared in DESIGN.md typography",
+     "cho": "a.lb-logo.text-title"
+    },
+    {
+     "trang": "l-dang-nhap-sang.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "label \"Email\" uses wix madefor text; not declared in DESIGN.md typography",
+     "cho": "div.mt-5:nth-of-type(1) > label.block.text-label"
+    },
+    {
+     "trang": "l-dang-nhap-sang.html",
+     "quy_tac": "cream-palette",
+     "muc": "warning",
+     "chi_tiet": "cream/beige page background rgb(250, 246, 241)",
+     "cho": "body"
+    },
+    {
+     "trang": "l-hom-nay-sang.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Bỏ qua thanh điều hướng\" uses wix madefor text; not declared in DESIGN.md typography",
+     "cho": "a.sr-only.focus\\:not-sr-only"
+    },
+    {
+     "trang": "l-hom-nay-sang.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Lernbuch\" uses wix madefor display; not declared in DESIGN.md typography",
+     "cho": "a.lb-logo.text-title"
+    },
+    {
+     "trang": "l-hom-nay-sang.html",
+     "quy_tac": "cream-palette",
+     "muc": "warning",
+     "chi_tiet": "cream/beige page background rgb(250, 246, 241)",
+     "cho": "body"
+    },
+    {
+     "trang": "l-hom-nay-toi.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Bỏ qua thanh điều hướng\" uses wix madefor text; not declared in DESIGN.md typography",
+     "cho": "a.sr-only.focus\\:not-sr-only"
+    },
+    {
+     "trang": "l-hom-nay-toi.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Lernbuch\" uses wix madefor display; not declared in DESIGN.md typography",
+     "cho": "a.lb-logo.text-title"
+    },
+    {
+     "trang": "l-o-tai-khoan-sang.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Bỏ qua thanh điều hướng\" uses wix madefor text; not declared in DESIGN.md typography",
+     "cho": "a.sr-only.focus\\:not-sr-only"
+    },
+    {
+     "trang": "l-o-tai-khoan-sang.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Lernbuch\" uses wix madefor display; not declared in DESIGN.md typography",
+     "cho": "a.lb-logo.text-title"
+    },
+    {
+     "trang": "l-o-tai-khoan-sang.html",
+     "quy_tac": "cream-palette",
+     "muc": "warning",
+     "chi_tiet": "cream/beige page background rgb(250, 246, 241)",
+     "cho": "body"
+    },
+    {
+     "trang": "l-o-tai-khoan-toi.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Bỏ qua thanh điều hướng\" uses wix madefor text; not declared in DESIGN.md typography",
+     "cho": "a.sr-only.focus\\:not-sr-only"
+    },
+    {
+     "trang": "l-o-tai-khoan-toi.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Lernbuch\" uses wix madefor display; not declared in DESIGN.md typography",
+     "cho": "a.lb-logo.text-title"
+    },
+    {
+     "trang": "l-the-tu-sang.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Bỏ qua thanh điều hướng\" uses wix madefor text; not declared in DESIGN.md typography",
+     "cho": "a.sr-only.focus\\:not-sr-only"
+    },
+    {
+     "trang": "l-the-tu-sang.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Lernbuch\" uses wix madefor display; not declared in DESIGN.md typography",
+     "cho": "a.lb-logo.text-title"
+    },
+    {
+     "trang": "l-the-tu-sang.html",
+     "quy_tac": "cream-palette",
+     "muc": "warning",
+     "chi_tiet": "cream/beige page background rgb(250, 246, 241)",
+     "cho": "body"
+    },
+    {
+     "trang": "l-the-tu-toi.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Bỏ qua thanh điều hướng\" uses wix madefor text; not declared in DESIGN.md typography",
+     "cho": "a.sr-only.focus\\:not-sr-only"
+    },
+    {
+     "trang": "l-the-tu-toi.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Lernbuch\" uses wix madefor display; not declared in DESIGN.md typography",
+     "cho": "a.lb-logo.text-title"
+    },
+    {
+     "trang": "l-trang-chu-sang.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "p \"Lernbuch Beta\" uses wix madefor display; not declared in DESIGN.md typography",
+     "cho": "p.lb-logo.text-title"
+    },
+    {
+     "trang": "l-trang-chu-sang.html",
+     "quy_tac": "design-system-font",
+     "muc": "warning",
+     "chi_tiet": "a \"Mở app học\" uses wix madefor text; not declared in DESIGN.md typography",
+     "cho": "nav.ml-auto.flex > a.inline-flex.min-h-11"
+    },
+    {
+     "trang": "l-trang-chu-sang.html",
+     "quy_tac": "cream-palette",
+     "muc": "warning",
+     "chi_tiet": "cream/beige page background rgb(250, 246, 241)",
+     "cho": "body"
+    }
+   ]
+  }
+ }
+}

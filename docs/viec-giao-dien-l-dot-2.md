@@ -154,7 +154,7 @@ Chuỗi mới phải có trong `lang/en.json`: "Sáng mai ở Đức, bạn sẽ
 - [x] 7. Thêm vào `tests/e2e/giao-dien-l.spec.ts` (mục 3).
 - [x] 8. `DESIGN.md` (mục "Giao diện L": thêm 4 dòng về khung và trang chủ); bảng "**Có thêm từ đợt 2 của giao diện L**" trong `docs/huong-dan-lam-viec.md` (ba dòng: `ShellL` và `laGiaoDienL`, `trang-chu-l` và file ảnh tuỳ chọn, các lớp `lb-*`); bảng đợt trong `docs/viec-giao-dien-l.md`; dòng của mình trong `docs/phoi-hop.md`.
 - [ ] 9. Đẩy với `[anh]`.
-- [ ] 10. Chạy `tools/tu-kiem/chay_impeccable.py` trên các trang `l-*` của `ket-qua/web/dom` (lệnh ở đầu file đó), `--out docs/impeccable-l.json`. Phát hiện chính thì sửa trong phạm vi file của đợt này; cái nào thuộc màn chưa làm lại thì ghi vào mục 5, không sửa.
+- [x] 10. Chạy `tools/tu-kiem/chay_impeccable.py` trên các trang `l-*` của `ket-qua/web/dom` (lệnh ở đầu file đó), `--out docs/impeccable-l.json`. Phát hiện chính thì sửa trong phạm vi file của đợt này; cái nào thuộc màn chưa làm lại thì ghi vào mục 5, không sửa.
 
 ## 3. Test
 
@@ -207,3 +207,5 @@ Chuỗi mới phải có trong `lang/en.json`: "Sáng mai ở Đức, bạn sẽ
 - Opus, lúc làm: đóng ô Tài khoản khi đổi đường dẫn bằng cách so đường dẫn ngay lúc vẽ, không dùng effect (ESLint `react-hooks/set-state-in-effect` cấm).
 - Opus, lúc làm: test ô Ngữ pháp ở file riêng `screens/luyenTap/BaiTapL.test.tsx`; Vitest 1058 test đạt.
 - Opus, lúc làm: số liệu trang chủ L viết `<dt>` trước `<dd>` (đúng HTML) và đảo thứ tự hiển thị bằng `flex-col-reverse`, để số lớn nằm trên nhãn.
+- Opus, lúc làm: bộ dò Impeccable trên 12 trang `l-*` (DOM của run #365, commit `2df65e0`), kết quả `docs/impeccable-l.json`: 64 lỗi ở hai cỡ màn hình, không cái nào thuộc phạm vi sửa của đợt 2. `design-system-font` (48): phần đầu `DESIGN.md` mới khai Be Vietnam Pro; sửa ở đợt 6 như đã định. `cream-palette` (14): bộ dò gắn cờ chính nền ngà của mẫu L mà người dùng đã duyệt; cần người dùng quyết có ghi "bỏ qua có lý do" vào `.impeccable/config.json` không. `repeated-container-text` (2): màn thẻ từ lặp chữ "Brötchen" (từ đang học), màn chưa làm lại (đợt 5); quy tắc này đã được bỏ qua có lý do ở các trang bài học khác. Khung L và trang chủ L không có phát hiện riêng nào khác.
+- Opus, lúc làm: lần đẩy `[anh]` đầu (`2df65e0`) hỏng một test do bộ chọn: Cài đặt có nút "Xoá tài khoản" cũng khớp tên "Tài khoản"; đã thêm `exact: true`.
