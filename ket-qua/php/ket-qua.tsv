@@ -513,37 +513,6 @@ dat	pest	-	tests/Feature/BaiDocApiTest.php	bài nháp, đã ẩn, đã xoá: kh�
 dat	pest	-	tests/Feature/BaiDocApiTest.php	chi tiết: đoạn tách đúng, nguồn và link bài gốc, câu hỏi đã xuất bản xếp theo sort
 dat	pest	-	tests/Feature/BaiDocApiTest.php	không lộ đáp án: không có answer, evidence, distractors, câu nháp, câu đã ẩn, đã xoá; options đủ và giữ thứ tự
 dat	pest	-	tests/Feature/BaiDocApiTest.php	bài mẫu của máy thử: chạy lại không nhân đôi; truyện có 3 câu đã xuất bản (câu nháp của AI không hiện), tin có link bài gốc
-dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with data set "dataset "choice đúng""
-dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with data set "dataset "choice thiếu sai""
-dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with data set "dataset "tfn đúng""
-dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with data set "dataset "tfn sai mã""
-dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with data set "dataset "order đúng""
-dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with data set "dataset "order 2 câu""
-dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with data set "dataset "order 7 câu""
-dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with data set "dataset "order trùng""
-dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with data set "dataset "gap đúng""
-dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with data set "dataset "gap không chỗ trống""
-dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with data set "dataset "gap hai chỗ trống""
-dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with data set "dataset "gap thiếu từ""
-dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with data set "dataset "gap 4 đáp án khác""
-dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with data set "dataset "loại lạ""
-dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with data set "dataset "câu hỏi rỗng""
-dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	GET: không lộ đáp án; câu choice không có khoá type; tfn ba mã; order đã xáo khác thứ tự đúng; gap không lựa chọn
-dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	order: md5 ra đúng thứ tự gốc thì vẫn đưa câu đầu xuống cuối
-dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	chấm đúng hết; gap nhận hoa thường, khoảng trắng thừa, đáp án khác; kết quả có type và thứ tự đúng; ghi tiến độ
-dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	chấm sai từng loại; gap không nhận ss thay ß
-dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	câu trả lời sai dạng thì 422, không ghi with data set "dataset "order thiếu câu""
-dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	câu trả lời sai dạng thì 422, không ghi with data set "dataset "order thừa câu""
-dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	câu trả lời sai dạng thì 422, không ghi with data set "dataset "order câu lạ""
-dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	câu trả lời sai dạng thì 422, không ghi with data set "dataset "order gửi choice""
-dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	câu trả lời sai dạng thì 422, không ghi with data set "dataset "choice gửi order""
-dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	câu trả lời sai dạng thì 422, không ghi with data set "dataset "tfn mã lạ""
-dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	câu trả lời sai dạng thì 422, không ghi with data set "dataset "gap rỗng""
-dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	câu trả lời sai dạng thì 422, không ghi with data set "dataset "gap quá dài""
-dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	câu trả lời sai dạng thì 422, không ghi with data set "dataset "thiếu một câu""
-dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	khách xem thử được chấm, không ghi
-dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	model: lưu câu tfn, order, gap thì dọn ô không dùng; câu cũ là choice
-dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	bài mẫu bốn loại của máy thử: chạy lại không nhân đôi, chấm đủ 4/4 với đáp án đúng
 dat	pest	-	tests/Feature/BaiDocQuanTriTest.php	tạo, sửa: nội dung chuẩn hoá, đếm từ; xuất bản đặt published_at; nhật ký
 dat	pest	-	tests/Feature/BaiDocQuanTriTest.php	xuất bản thiếu điều kiện báo đúng ô, không lưu with data set "dataset "thiếu nguồn""
 dat	pest	-	tests/Feature/BaiDocQuanTriTest.php	xuất bản thiếu điều kiện báo đúng ô, không lưu with data set "dataset "nguồn unknown""
@@ -561,12 +530,6 @@ dat	pest	-	tests/Feature/BaiDocQuanTriTest.php	câu hỏi: lựa chọn sai trù
 dat	pest	-	tests/Feature/BaiDocQuanTriTest.php	câu hỏi: lựa chọn sai trùng nhau, trùng đáp án, 0 cái, 4 cái đều báo lỗi with data set "dataset "không có""
 dat	pest	-	tests/Feature/BaiDocQuanTriTest.php	câu hỏi: lựa chọn sai trùng nhau, trùng đáp án, 0 cái, 4 cái đều báo lỗi with data set "dataset "bốn cái""
 dat	pest	-	tests/Feature/BaiDocQuanTriTest.php	câu hỏi thứ 21 bị từ chối (câu đã xoá không tính); câu AI chưa duyệt có nhãn
-dat	pest	-	tests/Feature/BaiDocQuanTriTest.php	câu hỏi: tạo tfn, order, gap qua form; sửa order hiện lại các câu; cột Loại
-dat	pest	-	tests/Feature/BaiDocQuanTriTest.php	câu hỏi: lỗi theo loại báo đúng ô, không lưu with data set "dataset "order 2 câu""
-dat	pest	-	tests/Feature/BaiDocQuanTriTest.php	câu hỏi: lỗi theo loại báo đúng ô, không lưu with data set "dataset "order trùng""
-dat	pest	-	tests/Feature/BaiDocQuanTriTest.php	câu hỏi: lỗi theo loại báo đúng ô, không lưu with data set "dataset "gap không có ___""
-dat	pest	-	tests/Feature/BaiDocQuanTriTest.php	câu hỏi: lỗi theo loại báo đúng ô, không lưu with data set "dataset "gap 4 đáp án khác""
-dat	pest	-	tests/Feature/BaiDocQuanTriTest.php	câu hỏi: lỗi theo loại báo đúng ô, không lưu with data set "dataset "tfn chưa chọn""
 dat	pest	-	tests/Feature/BaiDocTraLoiTest.php	chấm: đúng hết, sai một câu; lần sau đè lần trước; nộp xong thì đã đọc
 dat	pest	-	tests/Feature/BaiDocTraLoiTest.php	nộp sai dạng đều 422 ở answers và không ghi gì with data set "dataset "thiếu câu""
 dat	pest	-	tests/Feature/BaiDocTraLoiTest.php	nộp sai dạng đều 422 ở answers và không ghi gì with data set "dataset "thừa câu""
@@ -1053,6 +1016,22 @@ dat	pest	-	tests/Feature/DungLuongTest.php	không đo được database thì bá
 dat	pest	-	tests/Feature/DungThuTest.php	mặc định tắt: trial null, POST 409 hoặc 403
 dat	pest	-	tests/Feature/DungThuTest.php	bật: GET goi có trial; POST tạo dòng trialing đúng hạn, reminded_stage 1, GET toi ra bậc 2
 dat	pest	-	tests/Feature/DungThuTest.php	lỗi: lần hai 409; người từng có gói (đã hết hạn, đã thu hồi) 409; khách, nhân viên, bán tắt 403; công tắc bật thì trial null
+dat	pest	-	tests/Feature/GiaoDienTest.php	chưa có dòng settings: giao diện cũ ở mọi trang, không data-skin, màu thanh cũ
+dat	pest	-	tests/Feature/GiaoDienTest.php	quản trị cao nhất bật giao diện L: mọi trang, cả app học, có data-skin="l" và màu thanh mới
+dat	pest	-	tests/Feature/GiaoDienTest.php	giao diện chung cũ, cookie xem thử l: trang thường đổi, trang công khai không đổi
+dat	pest	-	tests/Feature/GiaoDienTest.php	giao diện chung L, cookie xem thử cu: trang thường về giao diện cũ, trang công khai vẫn L
+dat	pest	-	tests/Feature/GiaoDienTest.php	cookie giá trị lạ thì theo giao diện chung with data set "('x')"
+dat	pest	-	tests/Feature/GiaoDienTest.php	cookie giá trị lạ thì theo giao diện chung with data set "('')"
+dat	pest	-	tests/Feature/GiaoDienTest.php	cookie giá trị lạ thì theo giao diện chung with data set "('L')"
+dat	pest	-	tests/Feature/GiaoDienTest.php	dòng settings giá trị lạ thì giao diện cũ with data set "('xanh')"
+dat	pest	-	tests/Feature/GiaoDienTest.php	dòng settings giá trị lạ thì giao diện cũ with data set "(true)"
+dat	pest	-	tests/Feature/GiaoDienTest.php	dòng settings giá trị lạ thì giao diện cũ with data set "(null)"
+dat	pest	-	tests/Feature/GiaoDienTest.php	dòng settings giá trị lạ thì giao diện cũ with data set "('L')"
+dat	pest	-	tests/Feature/GiaoDienTest.php	GET /giao-dien/{ma}: ghi, xoá cookie; mã lạ 404; chỉ quay về trang trước cùng máy chủ
+dat	pest	-	tests/Feature/GiaoDienTest.php	lưu bằng người không phải quản trị cao nhất: ném lỗi, không ghi gì; cùng giá trị: không nhật ký; mã lạ: ném lỗi
+dat	pest	-	tests/Feature/GiaoDienTest.php	trang quản trị: quản trị cao nhất mở được, bấm nút đổi và ghi nhật ký; bấm lần nữa đổi lại
+dat	pest	-	tests/Feature/GiaoDienTest.php	vai trò khác (kể cả admin) và người học: 403, không thấy mục
+dat	pest	-	tests/Feature/GiaoDienTest.php	giao diện L bật: trang đăng nhập quản trị không có data-skin
 dat	pest	-	tests/Feature/GoiApiTest.php	GET goi: đủ khoá, so sánh đúng số trong database, sửa số thì đổi theo; chưa gói nào đang bán thì offers rỗng
 dat	pest	-	tests/Feature/GoiApiTest.php	khách xem thử gọi được GET goi
 dat	pest	-	tests/Feature/GoiApiTest.php	AI theo gói: mở cho mọi người từ 18 tuổi, công tắc tắt: Free theo hạn của Free, Premium theo hạn của Premium (không bị trần giai đoạn thử)
@@ -1148,17 +1127,6 @@ dat	pest	-	tests/Feature/HomNayBoSungTest.php	ngày nghỉ theo múi giờ ngư�
 dat	pest	-	tests/Feature/HomNayBoSungTest.php	giới hạn ôn: review_left giảm theo lượt ôn, từ mới không tính; phiên chỉ lấy số còn lại, hết thì chỉ còn từ mới
 dat	pest	-	tests/Feature/HomNayBoSungTest.php	tiến độ tới cấp muốn đạt: thẻ hệ thống cấp 1 tới cấp đó, đã học trừ thẻ tạm ngưng
 dat	pest	-	tests/Feature/HomNayBoSungTest.php	câu sai và thẻ tạm ngưng hiện số ở Hôm nay
-dat	pest	-	tests/Feature/HuongDanAiTest.php	module mới: đủ mọi trường và luật; khối ví dụ trong file nhập được không lỗi with data set "dataset "reading""
-dat	pest	-	tests/Feature/HuongDanAiTest.php	module mới: đủ mọi trường và luật; khối ví dụ trong file nhập được không lỗi with data set "dataset "listening""
-dat	pest	-	tests/Feature/HuongDanAiTest.php	module mới: đủ mọi trường và luật; khối ví dụ trong file nhập được không lỗi with data set "dataset "writing""
-dat	pest	-	tests/Feature/HuongDanAiTest.php	module mới: đủ mọi trường và luật; khối ví dụ trong file nhập được không lỗi with data set "dataset "speaking""
-dat	pest	-	tests/Feature/HuongDanAiTest.php	module mới: đủ mọi trường và luật; khối ví dụ trong file nhập được không lỗi with data set "dataset "exam""
-dat	pest	-	tests/Feature/HuongDanAiTest.php	module mới: đủ mọi trường và luật; khối ví dụ trong file nhập được không lỗi with data set "dataset "path""
-dat	pest	-	tests/Feature/HuongDanAiTest.php	đường nhập cũ: từng phần và bản đủ năm phần có phần đầu, bảng trường, ví dụ qua được KiemTep
-dat	pest	-	tests/Feature/HuongDanAiTest.php	mọi trường của schema cũ có mô tả
-dat	pest	-	tests/Feature/HuongDanAiTest.php	mười một trang danh sách có hai nút; tải hướng dẫn ra file .md đúng tên
-dat	pest	-	tests/Feature/HuongDanAiTest.php	nút Nhập JSON: file lỗi hiện lỗi, không ghi; chỉ kiểm thì không ghi; tắt chỉ kiểm thì tạo nháp
-dat	pest	-	tests/Feature/HuongDanAiTest.php	người không có quyền sửa nội dung không vào được trang (nên không thấy hai nút)
 dat	pest	-	tests/Feature/HuyHieuTest.php	mỗi loại luật: dưới ngưỡng chưa nhận, đủ ngưỡng thì nhận và được thưởng xu một lần
 dat	pest	-	tests/Feature/HuyHieuTest.php	công tắc tắt, khách xem thử, huy hiệu ngưng dùng, luật lạ: không nhận gì, không lỗi
 dat	pest	-	tests/Feature/HuyHieuTest.php	chấm thẻ và làm bài tập: kết quả có achievements chỉ khi có huy hiệu mới
@@ -1471,15 +1439,11 @@ dat	pest	-	tests/Feature/NhapGhiTest.php	mục sửa chỉ áp dụng lúc xuấ
 dat	pest	-	tests/Feature/NhapGhiTest.php	bỏ chọn ở bước duyệt: thẻ bỏ chọn không vào; chủ đề chỉ có thẻ bị bỏ chọn thì không tạo; bỏ hết thì không duyệt được
 dat	pest	-	tests/Feature/NhapGhiTest.php	còn lượt dở cùng nguồn thì không tải được lượt mới; sai quyền, sai trạng thái thì từ chối, không đổi gì
 dat	pest	-	tests/Feature/NhapGhiTest.php	job hỏng giữa chừng: lượt "Hỏng", không dòng nào được ghi; gỡ chỗ hỏng rồi bấm lại thì xong
-dat	pest	-	tests/Feature/NhapGiaiThichTest.php	tạo mới: lời giải thích vào card_translations.note theo tiếng; thẻ không có explain thì note trống
-dat	pest	-	tests/Feature/NhapGiaiThichTest.php	chạy thử: nhập lại y hệt là giữ nguyên; đổi lời giải thích là sửa với đúng một trường; file không có explain thì không đụng
-dat	pest	-	tests/Feature/NhapGiaiThichTest.php	lượt sửa: ghi lời mới; lượt sau không có explain giữ lời đang có; hoàn tác trả lời cũ
-dat	pest	-	tests/Feature/NhapGiaiThichTest.php	file lỗi: explain rỗng, thiếu nghĩa cùng tiếng, quá 300 ký tự
 dat	pest	-	tests/Feature/NhapHoanTacTest.php	hoàn tác trước khi xuất bản: xoá đúng mọi dòng nháp và phần con, nguồn mới cũng mất, các bảng về đúng số ban đầu
 dat	pest	-	tests/Feature/NhapHoanTacTest.php	dòng nháp đã bị đổi trạng thái bằng tay thì được giữ và đếm riêng
 dat	pest	-	tests/Feature/NhapHoanTacTest.php	hoàn tác sau khi xuất bản: mục mới chuyển sang lưu trữ, người học không còn thấy; số đếm sẵn về 0
 dat	pest	-	tests/Feature/NhapHoanTacTest.php	hoàn tác một lượt sửa đã xuất bản: thẻ trở về đúng từng cột, nghĩa, câu ví dụ, dạng từ như trước
-dat	pest	-	tests/Feature/NhapKiemTepTest.php	28 ca dùng chung: cùng tập [mã, đường dẫn] ở lỗi và cảnh báo như bản Python
+dat	pest	-	tests/Feature/NhapKiemTepTest.php	24 ca dùng chung: cùng tập [mã, đường dẫn] ở lỗi và cảnh báo như bản Python
 dat	pest	-	tests/Feature/NhapKiemTepTest.php	file mẫu đạt, không cảnh báo; đọc được cả file có BOM
 dat	pest	-	tests/Feature/NhapKiemTepTest.php	file quá 2 MB là too_big; gốc là mảng hay chữ thường là json
 dat	pest	-	tests/Feature/NhapKiemTepTest.php	hơn 300 thẻ thì cảnh báo big_file, không phải lỗi
@@ -1504,36 +1468,6 @@ dat	pest	-	tests/Feature/NhapLernbuchTest.php	kiểm từ đơn của Từ vựn
 dat	pest	-	tests/Feature/NhapLernbuchTest.php	kiểm từ đơn của Từ vựng: bỏ mạo từ, ngoặc, sich; các cách viết ngăn bằng / with data set "('eine Tasse Kaffee', false)"
 dat	pest	-	tests/Feature/NhapLernbuchTest.php	kiểm từ đơn của Từ vựng: bỏ mạo từ, ngoặc, sich; các cách viết ngăn bằng / with data set "('zu Hause', false)"
 dat	pest	-	tests/Feature/NhapLernbuchTest.php	chạy lại bộ nhập Lernbuch cũ sau một lượt nhập file mới: nội dung của lượt nhập vẫn hiện, kể cả nguồn "chưa rõ quyền"
-dat	pest	-	tests/Feature/NhapModuleLoiTest.php	bài đọc: ghi đủ bốn loại câu hỏi đúng cột; câu nháp, origin manual
-dat	pest	-	tests/Feature/NhapModuleLoiTest.php	bài đọc: từng dạng câu hỏi sai, hơn 20 câu, thân ngắn, loại lạ
-dat	pest	-	tests/Feature/NhapModuleLoiTest.php	bài nghe: YouTube, lời thoại tách câu có mốc; video_id sai, lời thoại hỏng, câu hỏi dạng khác choice
-dat	pest	-	tests/Feature/NhapModuleLoiTest.php	đề viết: bảng tiêu chí mặc định khi không có; mã trùng, tên có dấu |, điểm quá 10
-dat	pest	-	tests/Feature/NhapModuleLoiTest.php	đề luyện: phần trỏ đúng nội dung; ref không thấy, ref trùng tên hai dòng, một nội dung hai lần
-dat	pest	-	tests/Feature/NhapModuleLoiTest.php	lộ trình: mã đã có thì bỏ qua; mục đúng loại; ref lạ, nhánh lạ, nhánh trùng, mục trùng
-dat	pest	-	tests/Feature/NhapModuleTest.php	ví dụ: chỉ kiểm không ghi; nhập thật tạo nháp có người tạo và nhật ký; nhập lại thì bỏ qua hết with data set "dataset "reading""
-dat	pest	-	tests/Feature/NhapModuleTest.php	ví dụ: chỉ kiểm không ghi; nhập thật tạo nháp có người tạo và nhật ký; nhập lại thì bỏ qua hết with data set "dataset "listening""
-dat	pest	-	tests/Feature/NhapModuleTest.php	ví dụ: chỉ kiểm không ghi; nhập thật tạo nháp có người tạo và nhật ký; nhập lại thì bỏ qua hết with data set "dataset "writing""
-dat	pest	-	tests/Feature/NhapModuleTest.php	ví dụ: chỉ kiểm không ghi; nhập thật tạo nháp có người tạo và nhật ký; nhập lại thì bỏ qua hết with data set "dataset "speaking""
-dat	pest	-	tests/Feature/NhapModuleTest.php	ví dụ: chỉ kiểm không ghi; nhập thật tạo nháp có người tạo và nhật ký; nhập lại thì bỏ qua hết with data set "dataset "exam""
-dat	pest	-	tests/Feature/NhapModuleTest.php	ví dụ: chỉ kiểm không ghi; nhập thật tạo nháp có người tạo và nhật ký; nhập lại thì bỏ qua hết with data set "dataset "path""
-dat	pest	-	tests/Feature/NhapModuleTest.php	file hỏng, sai khung, sai module, items rỗng hoặc quá nhiều, quá 2 MB: báo lỗi, không ghi with data set "dataset "reading""
-dat	pest	-	tests/Feature/NhapModuleTest.php	file hỏng, sai khung, sai module, items rỗng hoặc quá nhiều, quá 2 MB: báo lỗi, không ghi with data set "dataset "listening""
-dat	pest	-	tests/Feature/NhapModuleTest.php	file hỏng, sai khung, sai module, items rỗng hoặc quá nhiều, quá 2 MB: báo lỗi, không ghi with data set "dataset "writing""
-dat	pest	-	tests/Feature/NhapModuleTest.php	file hỏng, sai khung, sai module, items rỗng hoặc quá nhiều, quá 2 MB: báo lỗi, không ghi with data set "dataset "speaking""
-dat	pest	-	tests/Feature/NhapModuleTest.php	file hỏng, sai khung, sai module, items rỗng hoặc quá nhiều, quá 2 MB: báo lỗi, không ghi with data set "dataset "exam""
-dat	pest	-	tests/Feature/NhapModuleTest.php	file hỏng, sai khung, sai module, items rỗng hoặc quá nhiều, quá 2 MB: báo lỗi, không ghi with data set "dataset "path""
-dat	pest	-	tests/Feature/NhapModuleTest.php	hai mục trùng khoá trong file, hoặc một mục lỗi: cả file không ghi with data set "dataset "reading""
-dat	pest	-	tests/Feature/NhapModuleTest.php	hai mục trùng khoá trong file, hoặc một mục lỗi: cả file không ghi with data set "dataset "listening""
-dat	pest	-	tests/Feature/NhapModuleTest.php	hai mục trùng khoá trong file, hoặc một mục lỗi: cả file không ghi with data set "dataset "writing""
-dat	pest	-	tests/Feature/NhapModuleTest.php	hai mục trùng khoá trong file, hoặc một mục lỗi: cả file không ghi with data set "dataset "speaking""
-dat	pest	-	tests/Feature/NhapModuleTest.php	hai mục trùng khoá trong file, hoặc một mục lỗi: cả file không ghi with data set "dataset "exam""
-dat	pest	-	tests/Feature/NhapModuleTest.php	hai mục trùng khoá trong file, hoặc một mục lỗi: cả file không ghi with data set "dataset "path""
-dat	pest	-	tests/Feature/NhapModuleTest.php	source: mã lạ thì lỗi; mã đúng thì gán cho mục có cột nguồn with data set "dataset "reading""
-dat	pest	-	tests/Feature/NhapModuleTest.php	source: mã lạ thì lỗi; mã đúng thì gán cho mục có cột nguồn with data set "dataset "listening""
-dat	pest	-	tests/Feature/NhapModuleTest.php	source: mã lạ thì lỗi; mã đúng thì gán cho mục có cột nguồn with data set "dataset "writing""
-dat	pest	-	tests/Feature/NhapModuleTest.php	source: mã lạ thì lỗi; mã đúng thì gán cho mục có cột nguồn with data set "dataset "speaking""
-dat	pest	-	tests/Feature/NhapModuleTest.php	source: mã lạ thì lỗi; mã đúng thì gán cho mục có cột nguồn with data set "dataset "exam""
-dat	pest	-	tests/Feature/NhapModuleTest.php	source: mã lạ thì lỗi; mã đúng thì gán cho mục có cột nguồn with data set "dataset "path""
 dat	pest	-	tests/Feature/NhapQuanTriTest.php	thiếu content.edit thì 403 ở danh sách, trang tải, trang xem; biên tập viên vào được
 dat	pest	-	tests/Feature/NhapQuanTriTest.php	tải file mẫu: tạo lượt chờ duyệt rồi sang trang xem
 dat	pest	-	tests/Feature/NhapQuanTriTest.php	file không phải JSON, sai đuôi, quá 2 MB: báo lỗi ở ô file, không tạo lượt with data set "dataset "không phải JSON""
@@ -1841,12 +1775,6 @@ dat	pest	-	tests/Feature/ThanhToanRaSoatTest.php	không trang quản trị nào 
 dat	pest	-	tests/Feature/ThanhToanRaSoatTest.php	vai không có quyền: Doanh thu (CSV) 403; hoàn, khớp, ghi tay ẩn; báo trước, tặng quà ẩn với admin và 403 với support
 dat	pest	-	tests/Feature/ThanhToanRaSoatTest.php	tải dữ liệu: có đơn và gói của chính mình, không có giao dịch thô
 dat	pest	-	tests/Feature/ThanhToanRaSoatTest.php	xoá tài khoản giữ orders, subscriptions; webhook trả tiền cho đơn của người đã xoá không lỗi, không gửi thư
-dat	pest	-	tests/Feature/TheGiaiThichTest.php	chi tiết thẻ: explain theo tiếng giao diện; không có tiếng đó thì không có khoá (không lấy tiếng khác)
-dat	pest	-	tests/Feature/TheGiaiThichTest.php	tiếng khác vi, en thì dùng en
-dat	pest	-	tests/Feature/TheGiaiThichTest.php	phiên quiz: thẻ và đáp án nhiễu có explain khi có, có audio; không có thì không có khoá; số truy vấn không đổi theo lời giải thích
-dat	pest	-	tests/Feature/TheGiaiThichTest.php	gói tải về có explain
-dat	pest	-	tests/Feature/TheGiaiThichTest.php	quản trị: điền hai tiếng, xoá trắng, nhật ký; ô khoá khi chưa có nghĩa cùng tiếng thì không đụng
-dat	pest	-	tests/Feature/TheGiaiThichTest.php	migration: ghi lời mẫu cho aufstehen, der Tisch khi có thẻ; đã có lời thì giữ; không có thẻ thì không lỗi
 dat	pest	-	tests/Feature/TheMoRongTest.php	ba dạng chính: nối bằng card_id; thẻ tách được khớp nguyên mẫu; "sich" ở thẻ hay ở động từ vẫn khớp
 dat	pest	-	tests/Feature/TheMoRongTest.php	không có ba dạng: loại từ khác trùng tên, động từ nháp hay đã xoá, thiếu Perfekt; thiếu er hay Präteritum thì null
 dat	pest	-	tests/Feature/TheMoRongTest.php	sắc thái: Trang trọng, Thân mật (không kể hoa thường, khoảng trắng) ra mã; chữ lạ, extra hỏng hay là danh sách thì không có
