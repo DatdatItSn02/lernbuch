@@ -91,10 +91,10 @@ it('ghim: cuaNgay trả ảnh ghim, xepTruoc không đè; ghim ảnh nháp ném 
     expect($a->id)->toBeInt();
 });
 
-it('xepTruoc: chạy lần hai trả 0; xếp đủ từ hôm qua tới 14 ngày sau', function () {
+it('xepTruoc: chạy lần hai trả 0; xếp đủ từ hôm qua tới 15 ngày sau (UTC)', function () {
     taoAnhNgay();
     taoAnhNgay();
-    expect(AnhNgay::xepTruoc())->toBe(16)
+    expect(AnhNgay::xepTruoc())->toBe(17)
         ->and(AnhNgay::xepTruoc())->toBe(0);
     $this->artisan('app:xep-anh-ngay')->assertSuccessful()->expectsOutputToContain('Đã xếp 0 ngày mới.');
     $this->artisan('schedule:list')->assertSuccessful()->expectsOutputToContain('app:xep-anh-ngay');

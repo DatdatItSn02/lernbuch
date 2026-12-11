@@ -101,12 +101,15 @@ final class AnhNgay
         return $con[random_int(0, count($con) - 1)];
     }
 
-    /** Xếp sẵn lịch từ hôm qua tới xep_truoc ngày sau (theo giờ UTC). Trả số dòng mới. */
+    /**
+     * Xếp sẵn lịch từ hôm qua tới xep_truoc + 1 ngày sau (theo giờ UTC): múi giờ sớm nhất (UTC+14) đã sang ngày UTC kế, nên
+     * thêm một ngày thì "hôm nay + xep_truoc" của mọi múi giờ (trang Lịch ảnh tính theo giờ Việt Nam) đều đã có. Trả số dòng mới.
+     */
     public static function xepTruoc(): int
     {
         $homNay = self::ngayCua(time(), 'UTC');
         $tu = self::congNgay($homNay, -1);
-        $den = self::congNgay($homNay, (int) config('anh_ngay.xep_truoc'));
+        $den = self::congNgay($homNay, (int) config('anh_ngay.xep_truoc') + 1);
         $truoc = DB::table(self::BANG)->whereBetween('day', [$tu, $den])->count();
 
         for ($d = $tu; $d <= $den; $d = self::congNgay($d, 1)) {

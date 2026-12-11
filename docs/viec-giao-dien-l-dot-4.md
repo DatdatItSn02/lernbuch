@@ -178,3 +178,4 @@ Tiếng Anh viết tự nhiên ("Good morning", "{n} cards", "{on} to review and
 - Opus, lúc làm: câu chi tiết ghép từ hai khoá có sẵn (`homNay.theCanOn`, `homNay.tuMoiN`) để tiếng Anh có số nhiều đúng; `homNayL.chiTiet` chỉ là "{on} và {moi}".
 - Opus, lúc làm: phiếu từ nhớ sao đã đổi trong lần mở trang (đóng rồi mở lại vẫn đúng), vì dữ liệu ảnh không tải lại sau khi lưu Sổ tay.
 - Opus, lúc làm: `CoGoi` ở `lib/goi.ts` được xuất ra (trước là kiểu nội bộ) để `cheDoGanNhat.ts` dùng.
+- Opus, lúc làm: CI trên `main` chạy sau 0 giờ giờ Việt Nam làm lộ hai lỗi theo giờ: `xepTruoc` chỉ xếp tới UTC + 14 nên trang Lịch ảnh (theo giờ Việt Nam) thiếu dòng cuối; sửa thành xếp tới UTC + 15 (test đợt 3 đổi 16 thành 17). Test trình duyệt giả định ảnh của ngày có từ trùng thẻ; ảnh mẫu thứ hai không có, nên nút học chỉ kiểm khi có.
