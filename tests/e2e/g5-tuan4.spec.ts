@@ -60,9 +60,9 @@ test('Tải subtitle điền ô lời thoại bằng câu đã ghép; hướng d
     await page.getByLabel('Link YouTube').fill('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
     await page.getByLabel('Tên (không bắt buộc)').fill('Podcast');
     await nut.click();
-    await expect(page.getByLabel('Lời thoại')).toHaveValue(SAU_CAU);
+    await expect(page.getByLabel('Lời thoại', { exact: true })).toHaveValue(SAU_CAU);
     await expect(page.getByText('Đã tải 6 câu. Xem lại rồi bấm Lưu.')).toBeVisible();
-    await expect(page.getByLabel('Lời thoại')).toBeFocused();
+    await expect(page.getByLabel('Lời thoại', { exact: true })).toBeFocused();
 
     await page.getByText('Cách tự lấy subtitle từ YouTube').click();
     const huongDan = page.locator('details').filter({ hasText: 'Cách tự lấy subtitle từ YouTube' });
@@ -96,11 +96,11 @@ test('video không có subtitle: nhờ AI chép điền ô lời thoại; rút t
     await expect(page.getByText('Video này không có subtitle.')).toBeVisible();
     await expect(page.getByText('AI chỉ chép 10 phút đầu của video.')).toBeVisible();
     await page.getByRole('button', { name: 'Nhờ AI chép lời thoại' }).click();
-    await expect(page.getByLabel('Lời thoại')).toHaveValue('0:00 Guten Morgen.\n0:03 Ich hätte gern einen Kaffee.\n0:07 Danke schön.');
+    await expect(page.getByLabel('Lời thoại', { exact: true })).toHaveValue('0:00 Guten Morgen.\n0:03 Ich hätte gern einen Kaffee.\n0:07 Danke schön.');
     await expect(page.getByText('AI đã chép 3 câu và có thể chép sai. Nghe lại, sửa rồi bấm Lưu.')).toBeVisible();
 
     await page.goto('/app/nghe');
-    await page.getByRole('link', { name: 'Im Café' }).click();
+    await page.getByRole('link', { name: 'Im Café', exact: true }).click();
     await page.getByRole('link', { name: 'Rút từ vựng bằng AI' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Từ vựng của bài: Im Café' })).toBeVisible();
     await page.getByRole('button', { name: 'Rút từ' }).click();

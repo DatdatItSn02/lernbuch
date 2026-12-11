@@ -62,7 +62,7 @@ test('vào Bài đọc từ Bài tập; lọc Tin; đọc "Im Supermarkt", tra c
     await page.getByRole('link', { name: /Bài đọc/ }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Bài đọc' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Im Supermarkt' })).toBeVisible();
-    await expect(page.getByText('A1 · Truyện ·', { exact: false })).toBeVisible();
+    await expect(page.getByText('A1 · Truyện ·', { exact: false }).first()).toBeVisible();
     await kiem(page, info, 'danh-sach');
 
     await page.getByLabel('Lọc theo kiểu').selectOption('news');

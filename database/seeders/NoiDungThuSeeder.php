@@ -265,7 +265,8 @@ class NoiDungThuSeeder extends Seeder
     public static function giaiThichMau(): void
     {
         foreach (self::GIAI_THICH_MAU as $front => $chu) {
-            $id = DB::table('cards')->whereNull('owner_user_id')->where('front', $front)->value('id');
+            // So đúng từng chữ: collation của MySQL coi "zählen" và "zahlen" là một
+            $id = DB::table('cards')->whereNull('owner_user_id')->where('front', $front)->get(['id', 'front'])->firstWhere('front', $front)?->id;
 
             if ($id !== null) {
                 DB::table('card_translations')->where('card_id', $id)->where('lang', 'vi')->whereNull('note')->update(['note' => $chu]);

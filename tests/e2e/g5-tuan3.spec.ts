@@ -65,11 +65,11 @@ test('vào Nghe từ Bài tập; chép "Im Café" bằng bàn phím, luyện l�
     await page.goto('/app/bai-tap');
     await page.getByRole('link', { name: /Chép chính tả/ }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Nghe chép chính tả' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Im Café' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Im Café', exact: true })).toBeVisible();
     await kiem(page, info, 'danh-sach');
 
     // Im Café: câu 1 đúng, câu 2 sai (thấy nhãn), câu 3 bỏ qua
-    await page.getByRole('link', { name: 'Im Café' }).click();
+    await page.getByRole('link', { name: 'Im Café', exact: true }).click();
     await expect(page.getByText('Câu 1/3')).toBeVisible();
     await expect(page.getByText('Guten Morgen.')).toHaveCount(0);
     await expect(oGo(page)).toBeFocused();
@@ -104,7 +104,7 @@ test('vào Nghe từ Bài tập; chép "Im Café" bằng bàn phím, luyện l�
     await expect(page.getByRole('region', { name: 'Câu chưa đạt' }).getByText('Im Café')).toBeVisible();
 
     // Am Bahnhof: chưa bấm tải thì không có iframe
-    await page.getByRole('link', { name: 'Am Bahnhof' }).click();
+    await page.getByRole('link', { name: 'Am Bahnhof', exact: true }).click();
     await expect(page.getByText('Câu 1/2')).toBeVisible();
     await expect(page.locator('iframe')).toHaveCount(0);
     await page.getByRole('button', { name: 'Tải video từ YouTube' }).click();
@@ -123,7 +123,7 @@ test('vào Nghe từ Bài tập; chép "Im Café" bằng bàn phím, luyện l�
     await page.goto('/app/nghe');
     await page.getByLabel('Link YouTube').fill('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
     await page.getByLabel('Tên (không bắt buộc)').fill('Mein Video');
-    await page.getByLabel('Lời thoại').fill('0:00\nGuten Tag,\n0:02\nwie geht es dir?\n0:05\nMir geht es gut.');
+    await page.getByLabel('Lời thoại', { exact: true }).fill('0:00\nGuten Tag,\n0:02\nwie geht es dir?\n0:05\nMir geht es gut.');
     await page.getByRole('button', { name: 'Lưu' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Mein Video' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Sửa lời thoại' })).toBeVisible();

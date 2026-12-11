@@ -65,6 +65,8 @@ test('lời thoại "Im Café": ba câu; → đổi câu đang chọn; Space ph�
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('ArrowLeft');
     await expect(dong(page).nth(1)).toHaveAttribute('aria-current', 'true');
+    // ← → cũng phát câu mới chọn (mỗi câu một giây): chờ dừng hẳn rồi mới thử Space
+    await expect(page.getByRole('button', { name: 'Phát', exact: true })).toBeVisible();
     await page.keyboard.press('Space');
     await expect(page.getByRole('button', { name: 'Dừng', exact: true })).toBeVisible();
     await page.keyboard.press('Space');

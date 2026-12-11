@@ -32,7 +32,7 @@ test('phiên học bằng bàn phím: Space lật, 1–4 chấm, ← xem lại, 
     await expect(page.getByText('1/10', { exact: true })).toBeVisible();
     await expect(page.locator('h1')).toHaveText('zahlen');
     await page.keyboard.press('Space');
-    await expect(page.getByText('trả tiền')).toBeVisible();
+    await expect(page.getByText('trả tiền', { exact: true })).toBeVisible();
     // Lịch FSRS-6 (G3 tuần 4, web-checks.sh bật trước khi chạy): nút của từ mới ghi 10 phút, 1, 2, 8 ngày
     const nut = page.getByRole('group', { name: 'Tự chấm' });
     await expect(nut.getByRole('button', { name: /^Quên/ })).toContainText('10 phút');
