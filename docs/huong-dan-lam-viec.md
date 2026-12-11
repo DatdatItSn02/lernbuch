@@ -478,6 +478,14 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Lịch và hai lệnh | `App\Support\AnhNgay\AnhNgay` (`cuaNgay`, `homNay`, `ghim`, `bocLai`, `xepTruoc`, `goi`); `app:xep-anh-ngay` (lịch chạy 16:43 hằng ngày), `app:nap-anh-ngay` | Cùng một ảnh cho mọi người trong một ngày lịch; ngày của người học theo múi giờ của họ (`GET /api/v1/anh-hom-nay`), khách theo `mui_gio_khach`; trang chủ L đọc `AnhNgay::homNay` |
 | Quản trị | `app/Filament/Resources/AnhNgays/**` (danh sách, tạo, sửa, trang `LichAnhNgay`), view `resources/views/filament/anh-ngay/*` | Bật ảnh đòi ảnh rộng từ 1600px, mô tả, ít nhất một từ (`AnhNgayResource::conThieu`, ảnh mới tải kiểm lúc lưu ở `LuuAnhNgay`); test `AnhNgayQuanTriTest` |
 
+**Có thêm từ đợt 4 của giao diện L** (`docs/viec-giao-dien-l-dot-4.md`)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Hôm nay L | `screens/HomNayL.tsx`; `HomNay.tsx` chọn `HomNayL` hay `HomNayCu` theo `laGiaoDienL()`; phần dùng chung ở `components/HomNayChung.tsx` (`MuoiBonNgay`, `ThemHomNay`, `DenHanTheoChuDe`, hai dải đầu trang) | Lời chào theo giờ ở múi giờ người học (`gioO`, `loiChao`); test `HomNayL.test.tsx` |
+| Ảnh của ngày trong app | `components/AnhNgay.tsx` (`AnhCuaNgay`, `PhieuTu`, `NutNghe`, `NutSao`), `lib/anhNgay.ts`, màn `screens/AnhHomNay.tsx` (`/anh-hom-nay`) | Ảnh không cắt để nhãn đúng toạ độ; "Học N từ này" mở `/hoc?the=1,2` → `POST /hoc/phien` với `cards` (`PhienHoc::taoTuThe`, tối đa 3); fixture `resources/js/test/anhNgayGia.ts` |
+| Tiến độ, chế độ gần nhất | `/thanh-tich` ở L thêm `components/TienDoHoc.tsx` và đổi tên thành Tiến độ; `lib/cheDoGanNhat.ts` (`localStorage` `lernbuch.cheDoGanNhat`, `Hoc.tsx` ghi khi lập phiên thường) | Số từ mới mỗi lượt ở L nằm trong Cài đặt, mục Lịch học |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**

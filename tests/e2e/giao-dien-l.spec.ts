@@ -245,3 +245,47 @@ test('trang chủ L: ảnh của ngày tải được, có danh sách từ tiế
     await page.setViewportSize({ width: 320, height: 720 });
     await kiemMan(page, 'trang-chu-anh-320');
 });
+
+// Đợt 4 (docs/viec-giao-dien-l-dot-4.md): Hôm nay mới có ảnh của ngày, màn Ảnh hôm nay, Tiến độ.
+// Chỉ đọc, trừ một phiên học mở rồi thoát (không chấm thẻ nào).
+test('Hôm nay L: ảnh của ngày, phiếu từ, màn Ảnh hôm nay, học các từ, Tiến độ; đạt WCAG, không tràn ở 320px', async ({ page }, info) => {
+    await batL(page);
+    await page.goto('/app/hom-nay');
+    await expect(page.getByRole('link', { name: 'Bắt đầu học' }).or(page.getByRole('link', { name: 'Chủ đề' }).first())).toBeVisible();
+    const anh = page.locator('[data-anh-ngay] img').first();
+    await expect(anh).toBeVisible();
+    await expect.poll(() => anh.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), { timeout: 15_000 }).toBe(true);
+    await kiemMan(page, 'hom-nay-l');
+    await chupDu(page, info, 'l-hom-nay-anh');
+
+    if (info.project.name !== 'dien-thoai') {
+        const nhan = page.locator('[data-anh-ngay] button[aria-haspopup="dialog"]:visible').first();
+        await nhan.click();
+        const hop = page.getByRole('dialog');
+        await expect(hop).toBeVisible();
+        await expect(hop.locator('[lang="de"]').first()).toBeVisible();
+        expect(await axe(page), 'phieu-tu: axe').toEqual([]);
+        await page.keyboard.press('Escape');
+        await expect(hop).toBeHidden();
+        await expect(nhan).toBeFocused();
+    }
+
+    await page.setViewportSize({ width: 320, height: 720 });
+    await kiemMan(page, 'hom-nay-l-320');
+
+    await page.goto('/app/anh-hom-nay');
+    await expect(page.getByRole('heading', { level: 1, name: 'Ảnh hôm nay' })).toBeVisible();
+    await kiemMan(page, 'anh-hom-nay-320');
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await kiemMan(page, 'anh-hom-nay');
+    const hoc = page.getByRole('link', { name: /^Học \d+ từ này$/ });
+    await expect(hoc).toBeVisible();
+    await hoc.click();
+    await expect(page).toHaveURL(/\/app\/hoc\?the=\d+/);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await page.goto('/app/thanh-tich');
+    await expect(page.getByRole('heading', { level: 1, name: 'Tiến độ' })).toBeVisible();
+    await expect(page.getByRole('tablist', { name: 'Chọn ngày' })).toBeVisible();
+    await kiemMan(page, 'tien-do');
+    await chupDu(page, info, 'l-tien-do');
+});

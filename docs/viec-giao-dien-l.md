@@ -22,7 +22,7 @@ Người dùng duyệt 11/12/2026. Kế hoạch đầy đủ và mẫu vẽ nằ
 | 2 | Khung và trang chủ: thanh trên có logo, thanh dưới 4 mục, ô tài khoản; trang chủ ảnh nền | `docs/viec-giao-dien-l-dot-2.md` | xong, lên `main` 11/12 (công tắc tắt) |
 | 3 | Ảnh mỗi ngày: bảng, lịch, kho file, API, quản trị, lệnh nạp, ảnh nền trang chủ L | `docs/viec-giao-dien-l-dot-3.md` | xong trên `work/giao-dien-l` 11/12, chờ lên `main` |
 | 3b | Tìm và nạp 100 ảnh mẫu kèm từ vựng (Fable làm, sau đợt 3) | `database/data/anh-ngay.json` | chờ làm (đợt 3 xong) |
-| 4 | Hôm nay mới (ảnh của ngày, đổi chế độ), màn Ảnh hôm nay, Tiến độ, số từ mới sang Cài đặt | `docs/viec-giao-dien-l-dot-4.md` | chờ làm |
+| 4 | Hôm nay mới (ảnh của ngày, đổi chế độ), màn Ảnh hôm nay, Tiến độ, số từ mới sang Cài đặt | `docs/viec-giao-dien-l-dot-4.md` | xong trên `work/giao-dien-l` 11/12 |
 | 4b | Phiên học theo mẫu mới (bảy chế độ học) | chưa viết | |
 | 5 | Các màn còn lại | chưa viết | |
 | 6 | Cổng giao diện: chụp mọi màn, bộ dò, Lighthouse, bật công tắc | chưa viết | |

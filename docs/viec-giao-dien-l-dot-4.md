@@ -139,8 +139,8 @@ Tiếng Anh viết tự nhiên ("Good morning", "{n} cards", "{on} to review and
 
 ### Đợt đẩy 3: trình duyệt, tài liệu
 
-- [ ] 9. `tests/e2e/giao-dien-l.spec.ts` (mục 3).
-- [ ] 10. Tài liệu: bảng "**Có thêm từ đợt 4 của giao diện L**" trong `docs/huong-dan-lam-viec.md` (ba dòng: Hôm nay L và `HomNayChung`; ảnh, phiếu từ, màn Ảnh hôm nay, `?the=`; Tiến độ và chế độ gần nhất), bảng đợt trong `docs/viec-giao-dien-l.md`, `docs/phoi-hop.md`.
+- [x] 9. `tests/e2e/giao-dien-l.spec.ts` (mục 3).
+- [x] 10. Tài liệu: bảng "**Có thêm từ đợt 4 của giao diện L**" trong `docs/huong-dan-lam-viec.md` (ba dòng: Hôm nay L và `HomNayChung`; ảnh, phiếu từ, màn Ảnh hôm nay, `?the=`; Tiến độ và chế độ gần nhất), bảng đợt trong `docs/viec-giao-dien-l.md`, `docs/phoi-hop.md`.
 - [ ] 11. Đẩy, đọc CI (php và web).
 
 ## 3. Test
@@ -174,3 +174,7 @@ Tiếng Anh viết tự nhiên ("Good morning", "{n} cards", "{on} to review and
 - Fable, lúc soạn: kế hoạch gốc ghi ảnh hôm nay được lưu cho lúc mất mạng "cùng dữ liệu Hôm nay của bản offline". Hôm nay hiện không có bản offline (chỉ phiên học có), nên chưa làm; khi mất mạng thẻ chính hiện không ảnh.
 - Fable, lúc soạn: ảnh ở Hôm nay không cắt (khung theo tỉ lệ gốc) để nhãn nằm đúng chỗ; điện thoại chỉ hiện từ chính ở góc ảnh như mẫu, không theo toạ độ.
 - Fable, lúc soạn: "Học N từ này" làm bằng tham số `cards` của phiên học có sẵn, không thêm bảng hay đường API mới.
+- Opus, lúc làm: test của `?the=` và chế độ gần nhất ở màn học đặt trong file mới `screens/HocCacThe.test.tsx` thay vì thêm vào `Hoc.test.tsx`, để không đụng file test cũ; test Cài đặt ở `CaiDatL.test.tsx`. Fixture ảnh dùng chung ở `resources/js/test/anhNgayGia.ts`.
+- Opus, lúc làm: câu chi tiết ghép từ hai khoá có sẵn (`homNay.theCanOn`, `homNay.tuMoiN`) để tiếng Anh có số nhiều đúng; `homNayL.chiTiet` chỉ là "{on} và {moi}".
+- Opus, lúc làm: phiếu từ nhớ sao đã đổi trong lần mở trang (đóng rồi mở lại vẫn đúng), vì dữ liệu ảnh không tải lại sau khi lưu Sổ tay.
+- Opus, lúc làm: `CoGoi` ở `lib/goi.ts` được xuất ra (trước là kiểu nội bộ) để `cheDoGanNhat.ts` dùng.
