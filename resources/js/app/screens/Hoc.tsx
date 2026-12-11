@@ -16,6 +16,7 @@ import { guiDi } from '../lib/hangCho';
 import { laCheDo, type CheDo, type PhienHoc, type TheHoc } from '../lib/hoc';
 import { nghe } from '../lib/amThanh';
 import { suaHoacCho } from '../lib/ghiSau';
+import { ghiCheDo } from '../lib/cheDoGanNhat';
 import { giuPhien, phamVi, phienKhiMatMang, tamNgungTrenMay, tuTai } from '../lib/offline';
 import { quenDaTai } from '../lib/useApi';
 import { GRADES, formatInterval, levelName, stageName, xemTruoc, type Grade } from '../lib/srs';
@@ -58,6 +59,9 @@ export function Hoc() {
     const chiOn = params.get('on') === '1';
     const cheDoChon = params.get('che-do');
     const cheDo: CheDo = laCheDo(cheDoChon) ? cheDoChon : 'flashcard';
+    // Giao diện L, đợt 4: ?the=12,34 học riêng vài thẻ (từ của ảnh mỗi ngày); sai dạng thì như không có
+    const theChuoi = params.get('the');
+    const cacThe = theChuoi && /^\d+(,\d+){0,2}$/.test(theChuoi) ? theChuoi : null;
     const [tai, setTai] = useState<Tai>({ trangThai: 'dang-tai' });
     const [lan, setLan] = useState(0);
     const daGoi = useRef(-1);
@@ -89,9 +93,13 @@ export function Hoc() {
     useEffect(() => {
         if (daGoi.current === lan) return;
         daGoi.current = lan;
-        api.gui<{ data: PhienHoc }>('/hoc/phien', { topic: chuDe, review_only: chiOn, mode: cheDo }).then(
+        const than = cacThe ? { cards: cacThe.split(',').map(Number), mode: cheDo } : { topic: chuDe, review_only: chiOn, mode: cheDo };
+        api.gui<{ data: PhienHoc }>('/hoc/phien', than).then(
             ({ data }) => {
-                void giuPhien(data, phamVi(chuDe, chiOn, cheDo));
+                if (!cacThe) {
+                    void giuPhien(data, phamVi(chuDe, chiOn, cheDo));
+                    ghiCheDo(cheDo);
+                }
                 // Tải lặng lẽ chủ đề của phiên này để học được khi mất mạng (không chờ, lỗi thì im lặng)
                 if (daBietToi.current) tuTaiNeuDuoc(data.cards);
                 else choTuTai.current = data.cards;
@@ -100,11 +108,13 @@ export function Hoc() {
             async (e: unknown) => {
                 const loi = e instanceof LoiApi ? e : new LoiApi(0, 'mat_mang');
                 if (loi.trangThai !== 0) return setTai({ trangThai: 'loi', loi });
+                if (cacThe) return setTai({ trangThai: 'mat-mang' });
                 const kq = await phienKhiMatMang(chuDe, { cheDo, chiOn, now: Math.floor(Date.now() / 1000) }, muiGio.current);
+                if (kq) ghiCheDo(cheDo);
                 setTai(kq ? { trangThai: 'xong', phien: kq.phien } : { trangThai: 'mat-mang' });
             },
         );
-    }, [chuDe, chiOn, cheDo, lan, tuTaiNeuDuoc]);
+    }, [chuDe, chiOn, cheDo, cacThe, lan, tuTaiNeuDuoc]);
 
     const exit = useCallback(() => {
         void guiDi();

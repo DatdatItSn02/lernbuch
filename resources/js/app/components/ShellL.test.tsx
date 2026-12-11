@@ -96,7 +96,7 @@ describe('khung giao diện L', () => {
         expect(o).not.toBeNull();
         expect(within(o!).getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
             ['Sổ tay', '/so-tay'],
-            ['Thành tích', '/thanh-tich'],
+            ['Tiến độ', '/thanh-tich'],
             ['Cài đặt', '/cai-dat'],
             ['Góp ý', '/lien-he'],
         ]);
@@ -142,7 +142,7 @@ describe('khung giao diện L', () => {
         ['/so-tay', 'Sổ tay'],
         ['/bo-the/1', 'Sổ tay'],
         ['/tro-giup', 'Góp ý'],
-        ['/thanh-tich', 'Thành tích'],
+        ['/thanh-tich', 'Tiến độ'],
     ])('%s: mở ô Tài khoản thì mục %s mang aria-current', (duong, muc) => {
         ve(duong);
         fireEvent.click(nutTaiKhoan());

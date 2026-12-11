@@ -1661,7 +1661,7 @@ export const en: TuDien = {
         coNTu: "Today's photo has {n} word||Today's photo has {n} words",
         xemNTu: 'See the {n} word in the photo||See the {n} words in the photo',
         tieuDeDong: "Today's photo: {ten}",
-        hocCacTu: 'Learn this word||Learn these {n} words',
+        hocCacTu: 'Learn {n} word||Learn these {n} words',
         chuaCo: 'There is no photo today.',
         veHomNay: 'Back to Today',
         nghe: 'Listen to {tu}',

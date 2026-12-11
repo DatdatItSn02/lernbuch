@@ -20,6 +20,7 @@ import { guiLaiKetQua, soKetQuaCho } from '../lib/baiTap';
 import { guiDi, useHangCho } from '../lib/hangCho';
 import { guiGhiSau, useGhiSau } from '../lib/ghiSau';
 import { cacChuongTai, taiChuong, xoaChuongTai, type ChuongTai } from '../lib/taiVe';
+import { laGiaoDienL } from '../lib/giaoDien';
 import { useApi } from '../lib/useApi';
 import { useTitle } from '../lib/useTitle';
 import { DAILY_GOALS, NEW_COUNTS, REVIEW_LIMITS, canPersist, useStore, useTuTaiChuDe, type FontSize, type Lang, type NewCount, type ReviewLimit, type Season, type Settings, type Theme } from '../state/store';
@@ -221,6 +222,19 @@ function LichHoc() {
                 />
                 <p className="mt-1 text-label text-ink-2">{t('caiDat.mucTieuNgayMoTa')}</p>
             </div>
+            {/* Giao diện L, đợt 4: số từ mới mỗi lượt chuyển từ Hôm nay sang đây */}
+            {laGiaoDienL() && (
+                <div>
+                    <Choice<NewCount>
+                        legend={t('homNay.soTuMoi')}
+                        name={`${uid}-so-tu-moi`}
+                        value={settings.newPerSession}
+                        onChange={(n) => dispatch({ type: 'settings', patch: { newPerSession: n } })}
+                        options={NEW_COUNTS.map((n) => ({ value: n, label: n === 'all' ? t('chung.tatCa') : String(n) }))}
+                    />
+                    <p className="mt-1 text-label text-ink-2">{t('caiDat.soTuMoiGiaiThich')}</p>
+                </div>
+            )}
             <fieldset aria-describedby={`${uid}-ngay-mo-ta`}>
                 <legend className="text-label font-semibold">{t('caiDat.ngayHocTrongTuan')}</legend>
                 <p id={`${uid}-ngay-mo-ta`} className="text-label text-ink-2">

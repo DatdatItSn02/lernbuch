@@ -1,4 +1,4 @@
-import { CircleUserRound, CloudOff, Library, MessageCircleQuestion, MessageSquareText, PencilLine, Search, Settings, Star, Sunrise, Trophy } from 'lucide-react';
+import { ChartNoAxesColumn, CircleUserRound, CloudOff, Library, MessageCircleQuestion, MessageSquareText, PencilLine, Search, Settings, Star, Sunrise } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { ChoGui } from './ChoGui';
@@ -22,7 +22,7 @@ const NAV_L: Muc[] = [
 const MUC_TAI_KHOAN: Muc[] = [
     { to: '/so-tay', khoa: 'khung.soTay', icon: Star, cung: ['/bo-the'] },
     { to: '/hoi-ai', khoa: 'khung.hoiAi', icon: MessageCircleQuestion, ai: true },
-    { to: '/thanh-tich', khoa: 'thanhTich.tieuDe', icon: Trophy },
+    { to: '/thanh-tich', khoa: 'khung.tienDo', icon: ChartNoAxesColumn },
     { to: '/cai-dat', khoa: 'khung.caiDat', icon: Settings, cung: ['/goi', '/don/'] },
     { to: '/lien-he', khoa: 'khung.gopY', icon: MessageSquareText, cung: ['/tro-giup'] },
 ];

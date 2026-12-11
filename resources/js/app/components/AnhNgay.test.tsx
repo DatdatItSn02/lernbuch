@@ -1,0 +1,95 @@
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { anhMau } from '../../test/anhNgayGia';
+import { giaApi, toiMau, type Tuyen } from '../../test/fakeApi';
+import { initialState, StoreProvider } from '../state/store';
+import { TaiKhoanProvider, useTaiKhoan } from '../state/taiKhoan';
+import { AnhCuaNgay } from './AnhNgay';
+
+// Giao diện L, đợt 4: nhãn từ trên ảnh và phiếu từ (docs/viec-giao-dien-l-dot-4.md 1.5).
+/** Chờ GET /toi về rồi mới vẽ ảnh (nút sao cần biết có phải khách không). */
+function SauKhiCoToi() {
+    return useTaiKhoan().toi ? <AnhCuaNgay anh={anhMau()} kieu="lon" /> : null;
+}
+const mo = async (o: { khach?: boolean; tuyen?: Record<string, Tuyen> } = {}) => {
+    const goi = giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau(o.khach ? { guest: true } : {}) } }), ...o.tuyen });
+    render(
+        <StoreProvider initial={initialState()}>
+            <TaiKhoanProvider>
+                <MemoryRouter>
+                    <SauKhiCoToi />
+                </MemoryRouter>
+            </TaiKhoanProvider>
+        </StoreProvider>,
+    );
+    await screen.findAllByRole('button', { name: /^das Brot/ });
+    return goi;
+};
+const nhan = (tu: string) => screen.getAllByRole('button', { name: new RegExp(`^${tu}`) })[0];
+
+beforeEach(() => {
+    vi.stubGlobal('requestAnimationFrame', (f: FrameRequestCallback) => {
+        f(0);
+        return 0;
+    });
+});
+
+afterEach(() => {
+    vi.unstubAllGlobals();
+});
+
+describe('Ảnh của ngày: nhãn và phiếu từ', () => {
+    it('ảnh lớn có đủ nhãn theo toạ độ, chữ Đức có lang="de"', async () => {
+        await mo();
+        expect(screen.getAllByRole('button', { name: /^das Brötchen|^das Brot|^der Ofen/ })).toHaveLength(3);
+        expect(nhan('der Ofen').style.left).toBe('80%');
+        expect(nhan('der Ofen').querySelector('[lang="de"]')?.textContent).toBe('der Ofen');
+    });
+
+    it('bấm nhãn mở hộp thoại; nút sao gọi PUT so-tay và đổi aria-pressed; Esc đóng, tiêu điểm về nhãn', async () => {
+        const goi = await mo({ tuyen: { 'PUT /api/v1/the/1/so-tay': (b) => ({ json: { data: { starred: (b as { starred: boolean }).starred, note: null } } }) } });
+        fireEvent.click(nhan('das Brötchen'));
+        const hop = screen.getByRole('dialog', { name: 'das Brötchen' });
+        expect(document.activeElement).toBe(within(hop).getByRole('button', { name: 'Đóng' }));
+        expect(within(hop).getByRole('link', { name: 'Mở thẻ' }).getAttribute('href')).toBe('/tu/1');
+        const sao = within(hop).getByRole('button', { name: 'Lưu das Brötchen vào Sổ tay' });
+        expect(sao.getAttribute('aria-pressed')).toBe('false');
+        await act(async () => fireEvent.click(sao));
+        await waitFor(() => expect(sao.getAttribute('aria-pressed')).toBe('true'));
+        expect(goi.find((g) => g.method === 'PUT')?.body).toEqual({ starred: true });
+
+        fireEvent.keyDown(hop, { key: 'Escape' });
+        expect(screen.queryByRole('dialog')).toBeNull();
+        expect(document.activeElement).toBe(nhan('das Brötchen'));
+
+        // Mở lại: sao vẫn đúng
+        fireEvent.click(nhan('das Brötchen'));
+        expect(screen.getByRole('button', { name: 'Lưu das Brötchen vào Sổ tay' }).getAttribute('aria-pressed')).toBe('true');
+    });
+
+    it('lưu Sổ tay lỗi: trả lại và báo', async () => {
+        await mo({ tuyen: { 'PUT /api/v1/the/2/so-tay': () => ({ status: 500, json: { code: 'loi', message: '' } }) } });
+        fireEvent.click(nhan('das Brot'));
+        const sao = screen.getByRole('button', { name: 'Lưu das Brot vào Sổ tay' });
+        await act(async () => fireEvent.click(sao));
+        await screen.findByRole('alert');
+        expect(sao.getAttribute('aria-pressed')).toBe('false');
+    });
+
+    it('từ không có thẻ: không có nút sao, không có Mở thẻ, vẫn nghe được', async () => {
+        await mo();
+        fireEvent.click(nhan('der Ofen'));
+        const hop = screen.getByRole('dialog', { name: 'der Ofen' });
+        expect(within(hop).queryByRole('button', { name: /Sổ tay/ })).toBeNull();
+        expect(within(hop).queryByRole('link', { name: 'Mở thẻ' })).toBeNull();
+        expect(within(hop).getByRole('button', { name: 'Nghe từ der Ofen' })).toBeTruthy();
+        fireEvent.click(within(hop).getByRole('button', { name: 'Đóng' }));
+    });
+
+    it('khách xem thử: không có nút sao', async () => {
+        await mo({ khach: true });
+        fireEvent.click(nhan('das Brötchen'));
+        expect(screen.queryByRole('button', { name: /Sổ tay/ })).toBeNull();
+    });
+});

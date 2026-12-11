@@ -11,6 +11,7 @@ import { ChuDe } from './screens/ChuDe';
 import { ChuDeIndex } from './screens/ChuDeIndex';
 import { Hoc } from './screens/Hoc';
 import { HomNay } from './screens/HomNay';
+import { AnhHomNay } from './screens/AnhHomNay';
 import { KhongThay } from './screens/KhongThay';
 import { BaiTap, SoNhieu } from './screens/luyenTap/BaiTap';
 import { DongTuBang } from './screens/luyenTap/DongTu';
@@ -99,6 +100,7 @@ export function AppRoutes() {
             <Route element={<ShellLayout />}>
                 <Route index element={<Navigate to="/hom-nay" replace />} />
                 <Route path="hom-nay" element={<HomNay />} />
+                <Route path="anh-hom-nay" element={<AnhHomNay />} />
                 <Route path="lo-trinh" element={<LoTrinh />} />
                 <Route path="lo-trinh/:id" element={<ModuleLoTrinh />} />
                 <Route path="chu-de" element={<ChuDeIndex key="chu-de" />} />

@@ -3,7 +3,9 @@ import { useState } from 'react';
 import { LevelIcon } from '../components/LevelIcon';
 import { Sheet } from '../components/Shell';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
+import { TienDoHoc } from '../components/TienDoHoc';
 import { api, LoiApi } from '../lib/api';
+import { laGiaoDienL } from '../lib/giaoDien';
 import { chuHuyHieu, mucHinh, tenLyDo, type ThanhTich as DuLieu } from '../lib/thanhTich';
 import { quenDaTai, useApi } from '../lib/useApi';
 import { useTitle } from '../lib/useTitle';
@@ -14,7 +16,9 @@ const ngay = (giay: number) => new Intl.DateTimeFormat(ngonNgu(), { day: 'numeri
 
 /** Trang Thành tích (G3 tuần 7): chuỗi và đóng băng (mua bằng xu), xu và sổ xu gần đây, huy hiệu kèm tiến độ. */
 export function ThanhTich() {
-    useTitle(t('thanhTich.tieuDe'));
+    // Giao diện L, đợt 4: trang này là màn Tiến độ, thêm phần tiến độ học ở đầu
+    const l = laGiaoDienL();
+    useTitle(t(l ? 'khung.tienDo' : 'thanhTich.tieuDe'));
     const { duLieu, loi, taiLai, sua } = useApi<{ data: DuLieu }>('/thanh-tich');
     const khach = useTaiKhoan().toi?.guest === true;
     const [bao, setBao] = useState<{ chu: string; loi: boolean } | null>(null);
@@ -51,7 +55,8 @@ export function ThanhTich() {
     return (
         <div className="mx-auto max-w-[720px]">
             <Sheet className="px-5 py-6 md:px-8">
-                <h1 className="text-headline font-bold">{t('thanhTich.tieuDe')}</h1>
+                <h1 className="text-headline font-bold">{t(l ? 'khung.tienDo' : 'thanhTich.tieuDe')}</h1>
+                {l && <TienDoHoc />}
 
                 <section aria-labelledby="tt-chuoi" className="mt-6 border-t border-line pt-6">
                     <h2 id="tt-chuoi" className="flex items-center gap-2 text-title font-bold">

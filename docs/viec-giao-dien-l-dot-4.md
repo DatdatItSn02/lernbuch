@@ -132,10 +132,10 @@ Tiếng Anh viết tự nhiên ("Good morning", "{n} cards", "{on} to review and
 
 ### Đợt đẩy 2: các màn
 
-- [ ] 5. `components/AnhNgay.tsx` (mục 1.5), `screens/HomNayL.tsx` (mục 1.4).
-- [ ] 6. `screens/AnhHomNay.tsx`, route trong `App.tsx`, `?the=` và `ghiCheDo` trong `Hoc.tsx` (mục 1.6, 1.7).
-- [ ] 7. `components/TienDoHoc.tsx`, `ThanhTich.tsx`, `ShellL.tsx` và hai dòng trong `ShellL.test.tsx`, `CaiDat.tsx` (mục 1.8, 1.9).
-- [ ] 8. Vitest mới (mục 3). Đẩy, đọc CI.
+- [x] 5. `components/AnhNgay.tsx` (mục 1.5), `screens/HomNayL.tsx` (mục 1.4).
+- [x] 6. `screens/AnhHomNay.tsx`, route trong `App.tsx`, `?the=` và `ghiCheDo` trong `Hoc.tsx` (mục 1.6, 1.7).
+- [x] 7. `components/TienDoHoc.tsx`, `ThanhTich.tsx`, `ShellL.tsx` và hai dòng trong `ShellL.test.tsx`, `CaiDat.tsx` (mục 1.8, 1.9).
+- [x] 8. Vitest mới (mục 3). Đẩy, đọc CI.
 
 ### Đợt đẩy 3: trình duyệt, tài liệu
 

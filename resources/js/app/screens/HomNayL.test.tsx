@@ -1,0 +1,115 @@
+import 'fake-indexeddb/auto';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { anhMau } from '../../test/anhNgayGia';
+import { giaApi, type Tuyen } from '../../test/fakeApi';
+import { homNayMau } from '../../test/noiDungGia';
+import { renderAppCoTaiKhoan } from '../../test/render';
+import { toiBeta, toiFree } from '../../test/goiGia';
+import { ghiCheDo } from '../lib/cheDoGanNhat';
+import { datLaiChoTest } from '../lib/hangCho';
+import type { HomNayData } from '../lib/hoc';
+import type { Toi } from '../state/taiKhoan';
+import { gioO, loiChao } from './HomNayL';
+
+// Giao diện L, đợt 4: Hôm nay mới (docs/viec-giao-dien-l-dot-4.md 1.4).
+const mo = (o: { doi?: Partial<HomNayData>; anh?: Tuyen; toi?: Toi } = {}) => {
+    const goi = giaApi({
+        'GET /api/v1/toi': () => ({ json: { data: o.toi ?? toiBeta() } }),
+        'GET /api/v1/hom-nay': () => ({ json: { data: homNayMau(o.doi) } }),
+        'GET /api/v1/anh-hom-nay': o.anh ?? (() => ({ json: { data: anhMau() } })),
+    });
+    renderAppCoTaiKhoan('/hom-nay');
+    return goi;
+};
+const nutHoc = () => screen.findByRole('link', { name: 'Bắt đầu học' });
+
+beforeEach(async () => {
+    document.documentElement.dataset.skin = 'l';
+    await datLaiChoTest();
+});
+
+afterEach(async () => {
+    delete document.documentElement.dataset.skin;
+    localStorage.clear();
+    vi.useRealTimers();
+    await datLaiChoTest();
+});
+
+describe('Hôm nay L', () => {
+    it('có ảnh ba cỡ, số thẻ bằng ôn cộng mới, chi tiết và chủ đề; không còn hộp thẻ, 14 ngày, 7 ô chế độ', async () => {
+        mo();
+        await nutHoc();
+        const anh = await screen.findByRole('img', { name: 'Quầy bánh mì trong một tiệm bánh' });
+        expect(anh.getAttribute('srcset')).toBe('/anh-ngay/p1-480.jpg 480w, /anh-ngay/p1-960.jpg 960w, /anh-ngay/p1-1920.jpg 1920w');
+        expect(screen.getByText('21 thẻ')).toBeTruthy();
+        expect(screen.getByText(/12 thẻ cần ôn và 9 từ mới, chủ đề/)).toBeTruthy();
+        expect(screen.getByRole('link', { name: 'Bánh mì · bánh ngọt' }).getAttribute('href')).toBe('/chu-de/banh-mi-tu-vung');
+        expect(screen.queryByRole('tablist')).toBeNull();
+        expect(screen.queryByRole('img', { name: /^Hộp thẻ theo mức thuộc/ })).toBeNull();
+        expect(screen.queryByRole('navigation', { name: 'Chế độ học' })).toBeNull();
+        expect(screen.getByRole('progressbar', { name: 'Mục tiêu ngày' }).getAttribute('aria-valuenow')).toBe('8');
+        expect(screen.getByRole('link', { name: 'Ảnh hôm nay có 3 từ' }).getAttribute('href')).toBe('/anh-hom-nay');
+    });
+
+    it('Bắt đầu học mở chế độ gần nhất; chế độ ngoài gói thì Flashcard', async () => {
+        mo();
+        expect((await nutHoc()).getAttribute('href')).toBe('/hoc');
+        expect(screen.getByText(/Chế độ: Flashcard\./)).toBeTruthy();
+    });
+
+    it('đã ghi quiz: nút mở /hoc?che-do=quiz', async () => {
+        ghiCheDo('quiz');
+        mo();
+        expect((await nutHoc()).getAttribute('href')).toBe('/hoc?che-do=quiz');
+    });
+
+    it('gói Free không có listening: chế độ gần nhất listening thì về Flashcard', async () => {
+        ghiCheDo('listening');
+        mo({ toi: toiFree() });
+        await waitFor(() => expect(screen.getByText(/Chế độ: Flashcard\./)).toBeTruthy());
+        expect((await nutHoc()).getAttribute('href')).toBe('/hoc');
+    });
+
+    it('Đổi chế độ mở 7 ô; Esc đóng và trả tiêu điểm về nút', async () => {
+        mo();
+        await nutHoc();
+        const nut = screen.getByRole('button', { name: 'Đổi chế độ' });
+        expect(nut.getAttribute('aria-expanded')).toBe('false');
+        fireEvent.click(nut);
+        expect(nut.getAttribute('aria-expanded')).toBe('true');
+        const ds = screen.getByRole('navigation', { name: 'Chế độ học' });
+        expect(within(ds).getAllByRole('link')).toHaveLength(7);
+        fireEvent.keyDown(within(ds).getAllByRole('link')[0], { key: 'Escape' });
+        expect(nut.getAttribute('aria-expanded')).toBe('false');
+        expect(document.activeElement).toBe(nut);
+    });
+
+    it('lời chào theo giờ ở múi giờ người học', () => {
+        expect(loiChao(gioO('Asia/Ho_Chi_Minh', new Date('2026-11-27T01:00:00Z')))).toBe('Chào buổi sáng');
+        expect(loiChao(gioO('Asia/Ho_Chi_Minh', new Date('2026-11-27T07:00:00Z')))).toBe('Chào buổi chiều');
+        expect(loiChao(gioO('Asia/Ho_Chi_Minh', new Date('2026-11-27T14:00:00Z')))).toBe('Chào buổi tối');
+        expect(loiChao(gioO('Asia/Ho_Chi_Minh', new Date('2026-11-27T20:30:00Z')))).toBe('Chào buổi tối');
+        expect(gioO('Khong/Co', new Date('2026-11-27T01:00:00Z'))).toBe(new Date('2026-11-27T01:00:00Z').getHours());
+    });
+
+    it('chưa có ảnh hoặc ảnh lỗi: thẻ chính vẫn có, không có ảnh, không báo lỗi', async () => {
+        mo({ anh: () => ({ json: { data: null } }) });
+        await nutHoc();
+        expect(screen.queryByRole('img', { name: 'Quầy bánh mì trong một tiệm bánh' })).toBeNull();
+    });
+
+    it('ảnh lỗi 500: không có ảnh, không có role alert', async () => {
+        mo({ anh: () => ({ status: 500, json: { code: 'loi', message: '' } }) });
+        await nutHoc();
+        expect(screen.queryByRole('img', { name: 'Quầy bánh mì trong một tiệm bánh' })).toBeNull();
+        expect(screen.queryByRole('alert')).toBeNull();
+    });
+
+    it('không còn gì học: không có nút, có link Chủ đề', async () => {
+        mo({ doi: { due: 0, new_available: 0, new_topic: null } });
+        await screen.findByText('Hôm nay đã ôn hết thẻ đến hạn.');
+        expect(screen.queryByRole('link', { name: 'Bắt đầu học' })).toBeNull();
+        expect(screen.getAllByRole('link', { name: 'Chủ đề' }).some((a) => a.getAttribute('href') === '/chu-de')).toBe(true);
+    });
+});
