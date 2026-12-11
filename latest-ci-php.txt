@@ -1,5 +1,5 @@
 workflow: ci  job: php  status: cancelled
-commit: 6ce2e14891b95670f1666b249919c7c09613f308  ref: work/tu-nghe-doc  run: 48701349401
+commit: dc6b9bfbe2fdbcbc19fff465a90950ef1d054a24  ref: work/tu-nghe-doc  run: 48701700985
 
 ✘ Pint (định dạng code)
 ✘ composer audit (lỗ hổng đã biết của gói PHP)
@@ -12,294 +12,425 @@ commit: 6ce2e14891b95670f1666b249919c7c09613f308  ref: work/tu-nghe-doc  run: 48
 ✔ Sau khi xuống chỉ còn bảng migrations
 ✔ Migrate lên lại
 ✔ Seeder chạy hai lần không nhân đôi
-✔ test_schema.py (cấu trúc và tình huống)
-✔ Test công cụ so khớp và quy ước
-✔ Test trình kiểm file nhập
-✔ Test công cụ audio (giọng được dùng để bán, tên file theo hash)
-✔ Test công cụ tự kiểm G0, G1 (cả trường hợp lỗi)
-✔ Test script deploy trên máy chủ (quay lại, giữ bản, migration hỏng)
-✔ Test tạo .env cho alwaysdata (mật khẩu có ký tự đặc biệt)
-✔ Test công cụ cổng beta (kiểm từ ngoài, chấm ZAP)
 
 ----- cuối log -----
-, mới trước[39m[90m      [39m [90m0.07s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit điểm ngoài 0 đến 100 thì 422; bài của người khác 404 ở đọc, ghi[39m[90m… [39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit sau 91 ngày và sau app:ai-don bài vẫn đọc được; xoá bài không xo[39m[90m…[39m [90m0.05s[39m  
+mysql: [Warning] Using a password on the command line interface can be insecure.
+mysql: [Warning] Using a password on the command line interface can be insecure.
+Máy chủ database: 11.4.14-MariaDB-ubu2404
+PHP 8.4.28 (cli) (built: Nov 21 2026 08:43:41) (NTS)
+::group::Pint (định dạng code)
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AiBoNoiTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: đúng địa chỉ, khoá ở đầu x-goog-api-key (không ở URL), t[39m[90m…[39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: ghép chữ, bỏ phần suy nghĩ, đọc đúng ba số token[39m[90m         [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: thiếu số token thì coi là 0; khuôn null thì không gửi sc[39m[90m…[39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: lỗi HTTP được phân loại; thông điệp không chứa khoá hay[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: lỗi HTTP được phân loại; thông điệp không chứa khoá hay[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: lỗi HTTP được phân loại; thông điệp không chứa khoá hay[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: lỗi HTTP được phân loại; thông điệp không chứa khoá hay[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: lỗi HTTP được phân loại; thông điệp không chứa khoá hay[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: lỗi HTTP được phân loại; thông điệp không chứa khoá hay[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: lỗi HTTP được phân loại; thông điệp không chứa khoá hay[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: lỗi HTTP được phân loại; thông điệp không chứa khoá hay[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: lỗi HTTP được phân loại; thông điệp không chứa khoá hay[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: đứt mạng hay hết giờ là lỗi tạm thời[39m[90m                     [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: thiếu khoá là lỗi cấu hình và không gọi HTTP[39m[90m             [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: câu hỏi hay câu trả lời bị chặn vì an toàn with dataset[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: câu hỏi hay câu trả lời bị chặn vì an toàn with dataset[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: câu hỏi hay câu trả lời bị chặn vì an toàn with dataset[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: câu hỏi hay câu trả lời bị chặn vì an toàn with dataset[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: câu hỏi hay câu trả lời bị chặn vì an toàn with dataset[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit OpenAI tương thích: đúng đường, đầu Bearer, đọc đúng chữ và toke[39m[90m…[39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit AI giả: theo kịch bản, hết kịch bản thì trả mẫu đúng khuôn có ch[39m[90m…[39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit AI giả không chạy ở production[39m[90m                                   [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit chọn bộ nối: AI_DRIVER thắng ô Nhà cung cấp; thiếu khoá ngoài pr[39m[90m…[39m [90m0.03s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit lỗi tạm thời rồi thành công: trả kết quả, gọi đúng 2 lần, trừ 1[39m[90m… [39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit lỗi tạm thời hai lần: báo lỗi tạm thời, gọi đúng 2 lần, không tr[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit lần một mất 19 giây: không còn đủ 3 giây nên không thử lại[39m[90m       [39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit lỗi cấu hình gọi 1 lần (503); bị chặn vì an toàn: 422; cả hai kh[39m[90m…[39m [90m0.11s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini thật lỗi 500 hai lần: thân trả về và nhật ký không chứa k[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit G5 việc lẻ 0: có link video thì phần video đứng trước phần chữ,[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit G5 việc lẻ 0: token âm thanh đọc từ promptTokensDetails (modalit[39m[90m…[39m [90m0.03s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit G5 việc lẻ 0: OpenAI tương thích từ chối link video mà không gọi[39m[90m…[39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 4: ketThucGiay thành videoMetadata.endOffset cùng fps; n[39m[90m…[39m [90m0.02s[39m  
+  ........................................⨯...................................
+  .........................⨯..................................................
+  ............................................................................
+  ............................................................................
+  ............................................................................
+  ............................................................................
+  .......................................................................⨯....
+  ............................................................................
+  ............................................................................
+  .....................................
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AiCacheTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit hỏi lại cùng thẻ: chỉ gọi AI một lần, lần hai lấy từ cache, khôn[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit người thứ hai cùng trình độ lấy từ cache; khác trình độ thì gọi[39m[90m… [39m [90m0.16s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit khoá cache: giống nhau khi chỉ khác khoảng trắng hay dạng Unicod[39m[90m…[39m [90m0.08s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit prompt lên phiên bản 2 hay đổi model thì không dùng kết quả cũ[39m[90m   [39m [90m0.11s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit sau 91 ngày mục cache hết hạn: gọi lại và ghi đè[39m[90m                 [39m [90m0.14s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit kết quả hỏng không được lưu; bốn loại chứa chữ riêng của người h[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit qua API: Dịch, Sửa ngữ pháp, Trò chuyện, câu hỏi tự do gọi hai l[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit qua API: Dịch, Sửa ngữ pháp, Trò chuyện, câu hỏi tự do gọi hai l[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit qua API: Dịch, Sửa ngữ pháp, Trò chuyện, câu hỏi tự do gọi hai l[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit qua API: Dịch, Sửa ngữ pháp, Trò chuyện, câu hỏi tự do gọi hai l[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit qua API: Dịch, Sửa ngữ pháp, Trò chuyện, câu hỏi tự do gọi hai l[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit qua API: Dịch, Sửa ngữ pháp, Trò chuyện, câu hỏi tự do gọi hai l[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit qua API: Dịch, Sửa ngữ pháp, Trò chuyện, câu hỏi tự do gọi hai l[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit qua API: Dịch, Sửa ngữ pháp, Trò chuyện, câu hỏi tự do gọi hai l[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit qua API: Dịch, Sửa ngữ pháp, Trò chuyện, câu hỏi tự do gọi hai l[39m[90m…[39m [90m0.11s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit qua API: Dịch, Sửa ngữ pháp, Trò chuyện, câu hỏi tự do gọi hai l[39m[90m…[39m [90m0.10s[39m  
+  ──────────────────────────────────────────────────────────────────── Laravel  
+    FAIL   ......................................... 721 files, 3 style issues  
+  ⨯ app/Support/NhapModule/HuongDanAi.php single_quote, unary_operator_spaces,  
+  @@ -38,7 +38,7 @@
+               '',
+               '## Việc AI cần làm',
+               '',
+  -            "Bạn soạn nội dung học tiếng Đức cho người Việt. Hãy tạo **một file JSON** định dạng `".NhapModule::DINH_DANG.'` phiên bản '.NhapModule::PHIEN_BAN.", module `{$bo->ma()}`, tối đa {$bo->toiDa()} mục. Mục nào thiếu thông tin thì hỏi lại người dùng, không đoán.",
+  +            'Bạn soạn nội dung học tiếng Đức cho người Việt. Hãy tạo **một file JSON** định dạng `'.NhapModule::DINH_DANG.'` phiên bản '.NhapModule::PHIEN_BAN.", module `{$bo->ma()}`, tối đa {$bo->toiDa()} mục. Mục nào thiếu thông tin thì hỏi lại người dùng, không đoán.",
+               '',
+               '## Khung file',
+               '',
+  
+  ⨯ database/seeders/NoiDungThuSeeder.php single_quote, unary_operator_spaces,  
+  @@ -287,7 +287,7 @@
+           $nguon = DB::table('content_sources')->where('code', 'tu-soan')->value('id');
+           $than = BaiDoc::chuanThan("Am Sonntag scheint die Sonne. Lena und ihr Bruder Tim gehen in den Park.\n\n"
+               ."Zuerst füttern sie die Enten am See. Dann spielen sie Fußball auf der Wiese. Tim schießt zwei Tore.\n\n"
+  -            ."Am Nachmittag essen sie ein Eis. Lena nimmt Schokolade, Tim nimmt Erdbeere. Um fünf Uhr fahren sie mit dem Bus nach Hause.");
+  +            .'Am Nachmittag essen sie ein Eis. Lena nimmt Schokolade, Tim nimmt Erdbeere. Um fünf Uhr fahren sie mit dem Bus nach Hause.');
+           $id = (int) DB::table('reading_texts')->insertGetId([
+               'lang' => NoiDung::LANG, 'kind' => 'story', 'title' => self::BAI_BON_LOAI, 'body' => $than, 'word_count' => BaiDoc::soTu($than),
+               'level' => 1, 'status' => 'published', 'source_id' => $nguon, 'sort' => 3, 'created_at' => $bay, 'updated_at' => $bay, 'published_at' => $bay,
+  
+  ⨯ tests/Feature/NhapModuleLoiTest.php                        ordered_imports  
+  @@ -1,6 +1,7 @@
+   <?php
+   
+   use App\Models\ReadingQuestion;
+  +use App\Support\Nghe\LoiThoai;
+   use App\Support\NhapModule\BoNhapBaiDoc;
+   use App\Support\NhapModule\BoNhapBaiNghe;
+   use App\Support\NhapModule\BoNhapDeLuyen;
+  @@ -7,7 +8,6 @@
+   use App\Support\NhapModule\BoNhapDeViet;
+   use App\Support\NhapModule\BoNhapLoTrinh;
+   use App\Support\NhapModule\NhapModule;
+  -use App\Support\Nghe\LoiThoai;
+   use Database\Seeders\NoiDungThuSeeder;
+   use Illuminate\Support\Facades\DB;
+   
+  
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AiCaiDatTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit chưa có gì trong database thì dùng mặc định: AI tắt, chỉ danh sá[39m[90m…[39m [90m0.17s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit chỉ người có quyền ai.manage vào được trang[39m[90m                      [39m [90m0.13s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit lưu: có hiệu lực ngay, ghi nhật ký những ô đã đổi; lưu y như cũ[39m[90m… [39m [90m0.14s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit chi phí số nguyên lưu lại y như cũ không bị coi là đổi[39m[90m           [39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit giá trị sai báo lỗi đúng ô, không lưu gì with dataset "lượt mỗi[39m[90m… [39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit giá trị sai báo lỗi đúng ô, không lưu gì with dataset "lượt mỗi[39m[90m… [39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit giá trị sai báo lỗi đúng ô, không lưu gì with dataset "lượt cùng[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit giá trị sai báo lỗi đúng ô, không lưu gì with dataset "model rỗn[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit giá trị sai báo lỗi đúng ô, không lưu gì with dataset "model có[39m[90m… [39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit giá trị sai báo lỗi đúng ô, không lưu gì with dataset "nhà cung[39m[90m… [39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit giá trị sai báo lỗi đúng ô, không lưu gì with dataset "ai được d[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit giá trị sai báo lỗi đúng ô, không lưu gì with dataset "chi phí q[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit giá trị sai báo lỗi đúng ô, không lưu gì with dataset "hạn mức t[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit giá trị sai báo lỗi đúng ô, không lưu gì with dataset "giá âm"[39m[90m   [39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit giá trị hỏng trong bảng settings thì bỏ, dùng mặc định cho ô đó[39m[90m  [39m [90m0.03s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit CaiDatAi::luu bỏ qua ô lạ, giá trị sai và tuổi tối thiểu[39m[90m         [39m [90m0.03s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit trang không bao giờ chứa khoá AI, chỉ báo đã có hay chưa có[39m[90m      [39m [90m0.13s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit G5 việc lẻ 0: lưu trần tháng, bậc trả tiền, model và giá theo ch[39m[90m…[39m [90m0.13s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit G5 việc lẻ 0: ô model, ô giá sai thì báo ở đúng ô kèm số dòng, k[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit G5 việc lẻ 0: ô model, ô giá sai thì báo ở đúng ô kèm số dòng, k[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit G5 việc lẻ 0: trần tháng ngoài khoảng báo lỗi ở ô[39m[90m                [39m [90m0.14s[39m  
+✘ Pint (định dạng code)
+::endgroup::
+::group::composer audit (lỗ hổng đã biết của gói PHP)
+Found 15 security vulnerability advisories affecting 4 packages:
++-------------------+----------------------------------------------------------------------------------+
+| Package           | guzzlehttp/guzzle                                                                |
+| Severity          | low                                                                              |
+| Advisory ID       | PKSA-3vmw-783p-b41f                                                              |
+| CVE               | NO CVE                                                                           |
+| Title             | Response header lines misread as separate headers in guzzlehttp/guzzle           |
+| URL               | https://github.com/guzzle/guzzle/security/advisories/GHSA-q8xj-qg45-4pvq         |
+| Affected versions | <7.17.4|>=8.0.0,<8.6.4                                                           |
+| Reported at       | 2026-12-07T03:07:02+00:00                                                        |
++-------------------+----------------------------------------------------------------------------------+
++-------------------+----------------------------------------------------------------------------------+
+| Package           | guzzlehttp/guzzle                                                                |
+| Severity          | low                                                                              |
+| Advisory ID       | PKSA-qbjw-g7cw-56zd                                                              |
+| CVE               | NO CVE                                                                           |
+| Title             | Proxy credentials disclosed to tunneled origins by the stream handler in         |
+|                   | guzzlehttp/guzzle                                                                |
+| URL               | https://github.com/guzzle/guzzle/security/advisories/GHSA-fhrc-5gm6-wm85         |
+| Affected versions | >=7.3.0,<7.17.1|>=8.0.0,<8.6.1                                                   |
+| Reported at       | 2026-12-01T16:52:08+00:00                                                        |
++-------------------+----------------------------------------------------------------------------------+
++-------------------+----------------------------------------------------------------------------------+
+| Package           | laravel/framework                                                                |
+| Severity          | medium                                                                           |
+| Advisory ID       | PKSA-t3j2-z489-s8s7                                                              |
+| CVE               | NO CVE                                                                           |
+| Title             | Operator injection in the two-argument form of whereRelation(), wherePivot() and |
+|                   | whereNot()                                                                       |
+| URL               | https://github.com/laravel/framework/security/advisories/GHSA-4829-mfp9-g3rr     |
+| Affected versions | >=13.0.0,<13.46.0|<12.77.0                                                       |
+| Reported at       | 2026-12-09T09:22:01+00:00                                                        |
++-------------------+----------------------------------------------------------------------------------+
++-------------------+----------------------------------------------------------------------------------+
+| Package           | laravel/framework                                                                |
+| Severity          | medium                                                                           |
+| Advisory ID       | PKSA-3hwq-8887-7jyg                                                              |
+| CVE               | NO CVE                                                                           |
+| Title             | TrustProxies accepts non-path X-Forwarded-Prefix values, allowing generated URLs |
+|                   | and password reset links to point to another host                                |
+| URL               | https://github.com/laravel/framework/security/advisories/GHSA-mgcq-m6gm-6rf9     |
+| Affected versions | <12.76.0|>=13.0.0,<13.46.0                                                       |
+| Reported at       | 2026-12-09T00:00:00+00:00                                                        |
++-------------------+----------------------------------------------------------------------------------+
++-------------------+----------------------------------------------------------------------------------+
+| Package           | laravel/framework                                                                |
+| Severity          | medium                                                                           |
+| Advisory ID       | PKSA-5dj2-fd25-jhbd                                                              |
+| CVE               | NO CVE                                                                           |
+| Title             | Memory exhaustion in validation message formatting via placeholders in wildcard  |
+|                   | array keys                                                                       |
+| URL               | https://github.com/laravel/framework/security/advisories/GHSA-95r9-r7qm-3h5q     |
+| Affected versions | <12.76.0|>=13.0.0,<13.46.0                                                       |
+| Reported at       | 2026-12-09T00:00:00+00:00                                                        |
++-------------------+----------------------------------------------------------------------------------+
++-------------------+----------------------------------------------------------------------------------+
+| Package           | laravel/framework                                                                |
+| Severity          | medium                                                                           |
+| Advisory ID       | PKSA-wc5q-4dzj-9kcd                                                              |
+| CVE               | NO CVE                                                                           |
+| Title             | Unvalidated X-Forwarded-Prefix from trusted proxies allows URL injection into    |
+|                   | generated URLs and password-reset mail                                           |
+| URL               | https://github.com/laravel/framework/security/advisories/GHSA-584h-q53v-xhgf     |
+| Affected versions | <12.76.0|>=13.0.0,<13.46.0                                                       |
+| Reported at       | 2026-12-09T00:00:00+00:00                                                        |
++-------------------+----------------------------------------------------------------------------------+
++-------------------+----------------------------------------------------------------------------------+
+| Package           | laravel/framework                                                                |
+| Severity          | medium                                                                           |
+| Advisory ID       | PKSA-xdzw-wz88-g4fr                                                              |
+| CVE               | NO CVE                                                                           |
+| Title             | Unescaped Vite asset tag attributes with trusted X-Forwarded-Prefix allow HTML   |
+|                   | injection in framework                                                           |
+| URL               | https://github.com/laravel/framework/security/advisories/GHSA-ghf7-h74p-xxrm     |
+| Affected versions | <12.76.0|>=13.0.0,<13.46.0                                                       |
+| Reported at       | 2026-12-09T00:00:00+00:00                                                        |
++-------------------+----------------------------------------------------------------------------------+
++-------------------+----------------------------------------------------------------------------------+
+| Package           | laravel/framework                                                                |
+| Severity          | medium                                                                           |
+| Advisory ID       | PKSA-h3t8-9js4-fnmt                                                              |
+| CVE               | NO CVE                                                                           |
+| Title             | Open redirect bypass in RedirectResponse::enforceSameOrigin() via backslash URL  |
+|                   | parser mismatch                                                                  |
+| URL               | https://github.com/laravel/framework/security/advisories/GHSA-fm9p-5jp3-v552     |
+| Affected versions | <12.76.0|>=13.0.0,<13.46.0                                                       |
+| Reported at       | 2026-12-09T00:00:00+00:00                                                        |
++-------------------+----------------------------------------------------------------------------------+
++-------------------+----------------------------------------------------------------------------------+
+| Package           | laravel/framework                                                                |
+| Severity          | medium                                                                           |
+| Advisory ID       | PKSA-d6ry-5qks-bts3                                                              |
+| CVE               | NO CVE                                                                           |
+| Title             | IP spoofing                                                                      |
+| URL               | https://github.com/laravel/framework/security/advisories/GHSA-hr84-34m6-4g4j     |
+| Affected versions | >13.19.0,<13.45.0                                                                |
+| Reported at       | 2026-12-02T09:36:22+00:00                                                        |
++-------------------+----------------------------------------------------------------------------------+
++-------------------+----------------------------------------------------------------------------------+
+| Package           | laravel/framework                                                                |
+| Severity          | medium                                                                           |
+| Advisory ID       | PKSA-8xww-thk8-8pd2                                                              |
+| CVE               | NO CVE                                                                           |
+| Title             | Distinct validation rule bypass with invalid UTF-8 array keys                    |
+| URL               | https://github.com/laravel/framework/security/advisories/GHSA-c7rh-m4h3-jw44     |
+| Affected versions | <12.75.0|>=13.0.0,<13.45.0                                                       |
+| Reported at       | 2026-12-02T00:00:00+00:00                                                        |
++-------------------+----------------------------------------------------------------------------------+
++-------------------+----------------------------------------------------------------------------------+
+| Package           | laravel/framework                                                                |
+| Severity          | medium                                                                           |
+| Advisory ID       | PKSA-72qz-99bg-gc1h                                                              |
+| CVE               | NO CVE                                                                           |
+| Title             | Denial of Service using the `distinct` validation rule                           |
+| URL               | https://github.com/laravel/framework/security/advisories/GHSA-jrc9-gpx2-4p3r     |
+| Affected versions | <12.75.0|>=13.0.0,<13.45.0                                                       |
+| Reported at       | 2026-12-02T00:00:00+00:00                                                        |
++-------------------+----------------------------------------------------------------------------------+
++-------------------+----------------------------------------------------------------------------------+
+| Package           | laravel/framework                                                                |
+| Severity          | medium                                                                           |
+| Advisory ID       | PKSA-9k58-88tz-n56v                                                              |
+| CVE               | NO CVE                                                                           |
+| Title             | Input validation bypass using `distinct` empty keys                              |
+| URL               | https://github.com/laravel/framework/security/advisories/GHSA-w89r-9vfr-qfrm     |
+| Affected versions | <12.75.0|>=13.0.0,<13.45.0                                                       |
+| Reported at       | 2026-12-02T00:00:00+00:00                                                        |
++-------------------+----------------------------------------------------------------------------------+
++-------------------+----------------------------------------------------------------------------------+
+| Package           | league/commonmark                                                                |
+| Severity          | medium                                                                           |
+| Advisory ID       | PKSA-2bmm-q557-5vc9                                                              |
+| CVE               | NO CVE                                                                           |
+| Title             | Inefficient regular expressions allow denial of service, especially with PCRE    |
+|                   | JIT disabled                                                                     |
+| URL               | https://github.com/thephpleague/commonmark/security/advisories/GHSA-jj45-w5cj-2h |
+|                   | c8                                                                               |
+| Affected versions | <=2.10.8                                                                         |
+| Reported at       | 2026-11-25T20:11:52+00:00                                                        |
++-------------------+----------------------------------------------------------------------------------+
++-------------------+----------------------------------------------------------------------------------+
+| Package           | nesbot/carbon                                                                    |
+| Severity          | medium                                                                           |
+| Advisory ID       | PKSA-f7y1-63y2-26n7                                                              |
+| CVE               | CVE-2026-141398                                                                  |
+| Title             | isoFormat() and translatedFormat() take quadratic time in the length of the      |
+|                   | format string                                                                    |
+| URL               | https://github.com/CarbonPHP/carbon/security/advisories/GHSA-2v85-79j8-g549      |
+| Affected versions | >=2.0.0,<=3.15.1                                                                 |
+| Reported at       | 2026-12-02T10:40:00+00:00                                                        |
++-------------------+----------------------------------------------------------------------------------+
++-------------------+----------------------------------------------------------------------------------+
+| Package           | nesbot/carbon                                                                    |
+| Severity          | medium                                                                           |
+| Advisory ID       | PKSA-4m8w-st5d-6d84                                                              |
+| CVE               | CVE-2026-140253                                                                  |
+| Title             | CarbonInterval::fromString() takes quadratic time in the number of parts (CPU    |
+|                   | exhaustion from a long duration string)                                          |
+| URL               | https://github.com/CarbonPHP/carbon/security/advisories/GHSA-5m4p-gmwq-gpww      |
+| Affected versions | >=1.25.0,<=3.15.1                                                                |
+| Reported at       | 2026-12-02T10:39:45+00:00                                                        |
++-------------------+----------------------------------------------------------------------------------+
+✘ composer audit (lỗ hổng đã biết của gói PHP)
+::endgroup::
+::group::Larastan (phân tích tĩnh)
+Note: Using configuration file /home/runner/work/lernbuch/lernbuch/phpstan.neon.
+::error file=app/Support/NhapNoiDung/ChayThu.php,line=280,col=0::Offset 'giai' does not exist on array{dich: array<string, string>, vi_du: list<array{sentence: string, translations: array<string, string>, is_manual: int}>, dang: list<array{string, string}>}.
+::error file=app/Support/NhapNoiDung/ChayThu.php,line=299,col=0::Offset 'giai' does not exist on array{dich: array<string, string>, vi_du: list<array{sentence: string, translations: array<string, string>, is_manual: int}>, dang: list<array{string, string}>}.
+ ------ ----------------------------------------------------------------------- 
+  Line   app/Support/NhapNoiDung/ChayThu.php                                    
+ ------ ----------------------------------------------------------------------- 
+  280    Offset 'giai' does not exist on array{dich: array<string, string>, vi  
+         _du: list<array{sentence: string, translations: array<string, string>  
+         , is_manual: int}>, dang: list<array{string, string}>}.                
+         🪪  offsetAccess.notFound                                              
+  299    Offset 'giai' does not exist on array{dich: array<string, string>, vi  
+         _du: list<array{sentence: string, translations: array<string, string>  
+         , is_manual: int}>, dang: list<array{string, string}>}.                
+         🪪  offsetAccess.notFound                                              
+ ------ ----------------------------------------------------------------------- 
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AiChenLenhTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit có 20 mẫu chèn lệnh: 5 kiểu ở 3 thứ tiếng và 5 biến thể đóng thẻ[39m[90m [39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit mỗi mẫu ghép vào 10 loại prompt có chữ người học: đúng một cặp t[39m[90m…[39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit tham số không thuộc loại thì bị bỏ qua; chữ có {meaning} không b[39m[90m…[39m [90m0.03s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit thiếu trình độ thì dùng A1; thiếu tham số thì để trống[39m[90m           [39m [90m0.03s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit giữ tab và xuống dòng; vô hiệu thẻ viết hoa, có dấu cách, có thu[39m[90m…[39m [90m0.03s[39m  
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AiChucNangTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit thân hợp lệ: trả đúng khuôn của loại, meta, nhật ký đúng loại wi[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit thân hợp lệ: trả đúng khuôn của loại, meta, nhật ký đúng loại wi[39m[90m…[39m [90m0.18s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit thân hợp lệ: trả đúng khuôn của loại, meta, nhật ký đúng loại wi[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit thân hợp lệ: trả đúng khuôn của loại, meta, nhật ký đúng loại wi[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit thân hợp lệ: trả đúng khuôn của loại, meta, nhật ký đúng loại wi[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit thân hợp lệ: trả đúng khuôn của loại, meta, nhật ký đúng loại wi[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit thân hợp lệ: trả đúng khuôn của loại, meta, nhật ký đúng loại wi[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit thân hợp lệ: trả đúng khuôn của loại, meta, nhật ký đúng loại wi[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit thân hợp lệ: trả đúng khuôn của loại, meta, nhật ký đúng loại wi[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit thân hợp lệ: trả đúng khuôn của loại, meta, nhật ký đúng loại wi[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit ô chữ rỗng, toàn dấu cách, toàn ký hiệu, quá giới hạn một ký tự,[39m[90m…[39m [90m0.08s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit ô chữ rỗng, toàn dấu cách, toàn ký hiệu, quá giới hạn một ký tự,[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit ô chữ rỗng, toàn dấu cách, toàn ký hiệu, quá giới hạn một ký tự,[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit ô chữ rỗng, toàn dấu cách, toàn ký hiệu, quá giới hạn một ký tự,[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit ô chữ rỗng, toàn dấu cách, toàn ký hiệu, quá giới hạn một ký tự,[39m[90m…[39m [90m0.08s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit ô chữ rỗng, toàn dấu cách, toàn ký hiệu, quá giới hạn một ký tự,[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit ô chữ rỗng, toàn dấu cách, toàn ký hiệu, quá giới hạn một ký tự,[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit ô chữ rỗng, toàn dấu cách, toàn ký hiệu, quá giới hạn một ký tự,[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit ô chữ rỗng, toàn dấu cách, toàn ký hiệu, quá giới hạn một ký tự,[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit ô chữ rỗng, toàn dấu cách, toàn ký hiệu, quá giới hạn một ký tự,[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit đúng giới hạn ký tự thì qua with ('giai-thich-tu')[39m[90m               [39m [90m0.08s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit đúng giới hạn ký tự thì qua with ('dich')[39m[90m                        [39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit đúng giới hạn ký tự thì qua with ('sua-ngu-phap')[39m[90m                [39m [90m0.11s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit đúng giới hạn ký tự thì qua with ('tra-tu')[39m[90m                      [39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit đúng giới hạn ký tự thì qua with ('ngu-phap-giai-thich')[39m[90m         [39m [90m0.08s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit đúng giới hạn ký tự thì qua with ('ngu-phap-hoi')[39m[90m                [39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit đúng giới hạn ký tự thì qua with ('kiem-dap-an')[39m[90m                 [39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit đúng giới hạn ký tự thì qua with ('viet-cau')[39m[90m                    [39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit đúng giới hạn ký tự thì qua with ('tro-chuyen')[39m[90m                  [39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit đúng giới hạn ký tự thì qua with ('bai-hoc')[39m[90m                     [39m [90m0.11s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit chuỗi có thẻ HTML trong kết quả được trả nguyên văn with ('giai-[39m[90m…[39m [90m0.12s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit chuỗi có thẻ HTML trong kết quả được trả nguyên văn with ('dich'[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit chuỗi có thẻ HTML trong kết quả được trả nguyên văn with ('sua-n[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit chuỗi có thẻ HTML trong kết quả được trả nguyên văn with ('tra-t[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit chuỗi có thẻ HTML trong kết quả được trả nguyên văn with ('ngu-p[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit chuỗi có thẻ HTML trong kết quả được trả nguyên văn with ('ngu-p[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit chuỗi có thẻ HTML trong kết quả được trả nguyên văn with ('kiem-[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit chuỗi có thẻ HTML trong kết quả được trả nguyên văn with ('viet-[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit chuỗi có thẻ HTML trong kết quả được trả nguyên văn with ('tro-c[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit chuỗi có thẻ HTML trong kết quả được trả nguyên văn with ('bai-h[39m[90m…[39m [90m0.09s[39m  
+ [ERROR] Found 2 errors                                                         
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AiCongTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit mỗi đường × năm ca: đúng mã lỗi, không gọi AI with ('giai-thich-[39m[90m…[39m [90m0.13s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit mỗi đường × năm ca: đúng mã lỗi, không gọi AI with ('dich')[39m[90m      [39m [90m0.11s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit mỗi đường × năm ca: đúng mã lỗi, không gọi AI with ('sua-ngu-pha[39m[90m…[39m [90m0.11s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit mỗi đường × năm ca: đúng mã lỗi, không gọi AI with ('tra-tu')[39m[90m    [39m [90m0.11s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit mỗi đường × năm ca: đúng mã lỗi, không gọi AI with ('ngu-phap-gi[39m[90m…[39m [90m0.11s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit mỗi đường × năm ca: đúng mã lỗi, không gọi AI with ('ngu-phap-ho[39m[90m…[39m [90m0.11s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit mỗi đường × năm ca: đúng mã lỗi, không gọi AI with ('kiem-dap-an[39m[90m…[39m [90m0.11s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit mỗi đường × năm ca: đúng mã lỗi, không gọi AI with ('viet-cau')[39m[90m  [39m [90m0.12s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit mỗi đường × năm ca: đúng mã lỗi, không gọi AI with ('tro-chuyen'[39m[90m…[39m [90m0.11s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit mỗi đường × năm ca: đúng mã lỗi, không gọi AI with ('bai-hoc')[39m[90m   [39m [90m0.11s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit tắt công tắc giữa hai lượt thì lượt sau bị chặn ở mọi đường; bật[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit tắt công tắc giữa hai lượt thì lượt sau bị chặn ở mọi đường; bật[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit tắt công tắc giữa hai lượt thì lượt sau bị chặn ở mọi đường; bật[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit tắt công tắc giữa hai lượt thì lượt sau bị chặn ở mọi đường; bật[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit tắt công tắc giữa hai lượt thì lượt sau bị chặn ở mọi đường; bật[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit tắt công tắc giữa hai lượt thì lượt sau bị chặn ở mọi đường; bật[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit tắt công tắc giữa hai lượt thì lượt sau bị chặn ở mọi đường; bật[39m[90m…[39m [90m0.12s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit tắt công tắc giữa hai lượt thì lượt sau bị chặn ở mọi đường; bật[39m[90m…[39m [90m0.11s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit tắt công tắc giữa hai lượt thì lượt sau bị chặn ở mọi đường; bật[39m[90m…[39m [90m0.18s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit tắt công tắc giữa hai lượt thì lượt sau bị chặn ở mọi đường; bật[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit chấm phát âm và bản dự phòng × năm ca cổng: đúng mã, không gọi b[39m[90m…[39m [90m0.11s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit chấm phát âm và bản dự phòng × năm ca cổng: đúng mã, không gọi b[39m[90m…[39m [90m0.11s[39m  
+✘ Larastan (phân tích tĩnh)
+::endgroup::
+::group::Dựng database tham chiếu từ schema.sql
+mysql: [Warning] Using a password on the command line interface can be insecure.
+mysql: [Warning] Using a password on the command line interface can be insecure.
+✔ Dựng database tham chiếu từ schema.sql
+::endgroup::
+::group::Migrate lên
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AiDanhSachThuTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit công tắc tắt: ai_tam_tat cho mọi người, khối ai là hidden[39m[90m        [39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit giai đoạn thử: ngoài danh sách thì ai_chua_mo và hidden; trong d[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit mở cho mọi người từ 18 tuổi: người ngoài danh sách cũng dùng đượ[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit tắt giữa hai lượt gọi thì lượt sau bị chặn; bật lại thì chạy; bỏ[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit AI tắt hay nhà cung cấp lỗi thì phần học vẫn chạy[39m[90m                [39m [90m0.14s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit tài khoản mới mặc định không nằm trong danh sách thử[39m[90m             [39m [90m0.08s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit trang người học: có ai.manage thì cho thử và bỏ thử AI được, có[39m[90m… [39m [90m0.34s[39m  
+   INFO  Preparing database.  
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AiDuLieuGuiTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit AI giả nhận gì: không có tên, email, mã tài khoản, địa chỉ IP[39m[90m    [39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit thân gửi Gemini chỉ có ba khoá và không có thông tin riêng của n[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit đoạn trích trong nhật ký tối đa 500 ký tự, không cắt giữa một ký[39m[90m…[39m [90m0.08s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit app:ai-don: xoá trắng đoạn trích quá 30 ngày (giữ dòng), xoá cac[39m[90m…[39m [90m0.07s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit app:ai-don có trong lịch chạy mỗi ngày[39m[90m                           [39m [90m0.07s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit cả 10 đường gọi AI: chữ gửi đi không có tên, email, mã tài khoản[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit cả 10 đường gọi AI: chữ gửi đi không có tên, email, mã tài khoản[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit cả 10 đường gọi AI: chữ gửi đi không có tên, email, mã tài khoản[39m[90m…[39m [90m0.12s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit cả 10 đường gọi AI: chữ gửi đi không có tên, email, mã tài khoản[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit cả 10 đường gọi AI: chữ gửi đi không có tên, email, mã tài khoản[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit cả 10 đường gọi AI: chữ gửi đi không có tên, email, mã tài khoản[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit cả 10 đường gọi AI: chữ gửi đi không có tên, email, mã tài khoản[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit cả 10 đường gọi AI: chữ gửi đi không có tên, email, mã tài khoản[39m[90m…[39m [90m0.11s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit cả 10 đường gọi AI: chữ gửi đi không có tên, email, mã tài khoản[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit cả 10 đường gọi AI: chữ gửi đi không có tên, email, mã tài khoản[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit chấm phát âm: yêu cầu gửi Azure chỉ có file ghi âm, câu mẫu, mã[39m[90m… [39m [90m0.10s[39m  
+  Creating migration table ....................................... 4.61ms DONE
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AiGiaiThichTuApiTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit trả đúng khuôn và số lượt; nhật ký ghi loại, thẻ, token và chi p[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit AI nhận đúng từ và nghĩa tiếng Việt của thẻ, gói trong prompt đa[39m[90m…[39m [90m0.08s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit trình độ trong prompt: trình độ tự chọn, chưa chọn thì cấp của t[39m[90m…[39m [90m0.12s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit thẻ không có, thẻ nháp, thẻ riêng của người khác: 404 và không g[39m[90m…[39m [90m0.08s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit mã thẻ thiếu hay sai dạng: 422; chưa đăng nhập: 401[39m[90m              [39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit GET /toi có khối ai: sẵn sàng, hạn mức, đã dùng, giờ có lượt mới[39m[90m [39m [90m0.10s[39m  
+   INFO  Running migrations.  
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AiHanMucTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit dùng hết lượt: 429 ai_het_luot kèm giờ có lượt mới và hạn mức; n[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit qua nửa đêm theo múi giờ của người học thì có lượt mới[39m[90m           [39m [90m0.11s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit hai người ở Việt Nam và ở Đức có lượt mới ở hai giờ khác nhau[39m[90m    [39m [90m0.12s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit lượt lỗi, sai khuôn, lấy từ cache, bị chặn, chấm phát âm không b[39m[90m…[39m [90m0.11s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit đang có câu trước chưa trả lời xong (giữ khoá của người này): 42[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit còn 1 lượt mà hỏi hai câu: câu thứ hai hết lượt[39m[90m                  [39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit giai đoạn thử dùng số nhỏ hơn giữa gói và ô Hạn mức giai đoạn th[39m[90m…[39m [90m0.11s[39m  
+  2026_11_25_000001_create_identity_tables ..................... 163.98ms DONE
+  2026_11_25_000002_create_content_tables ...................... 406.19ms DONE
+  2026_11_25_000003_create_learning_tables ..................... 150.51ms DONE
+  2026_11_25_000004_create_ai_tables ........................... 102.26ms DONE
+  2026_11_25_000005_create_billing_tables ...................... 218.09ms DONE
+  2026_11_25_000006_create_engagement_tables .................... 61.43ms DONE
+  2026_11_25_000007_create_support_config_tables ............... 107.91ms DONE
+  2026_11_25_000008_create_classroom_tables ..................... 86.46ms DONE
+  2026_11_25_000009_create_framework_tables ..................... 76.54ms DONE
+  2026_11_27_000001_add_base_lang_to_grammar_lessons_and_exercise_sets  34.68ms DONE
+  2026_11_27_000002_add_group_name_and_extra_to_exercises ........ 7.20ms DONE
+  2026_11_27_000003_mark_lernbuch_sources_allowed ................ 0.77ms DONE
+  2026_11_27_000004_change_exercises_sig_to_utf8mb4_bin .......... 7.69ms DONE
+  2026_11_27_000005_add_no_coin_reason_to_review_logs ............ 7.20ms DONE
+  2026_11_27_000006_add_exercise_progress_columns ............... 17.99ms DONE
+  2026_11_29_000001_ai_prompt_ban_2 .............................. 1.68ms DONE
+  2026_11_30_000001_trang_tro_giup_mau ........................... 4.45ms DONE
+  2026_12_01_000001_nhap_noi_dung ............................... 58.06ms DONE
+  2026_12_08_000001_g3_ngu_phap_bai_tap ......................... 55.89ms DONE
+  2026_12_09_000001_quan_tri_cao_nhat_cho_tai_khoan_cu   Quản trị cao nhất: đã gán cho 0 tài khoản nhân viên chưa có vai trò.
+.......... 11.36ms DONE
+  2026_12_15_000001_faq_tieng_anh ................................ 0.91ms DONE
+  2026_12_22_000001_ban_dich_noi_dung ........................... 22.90ms DONE
+  2026_12_29_000001_tam_ngung_va_cau_sai ......................... 5.88ms DONE
+  2027_01_05_000001_nhac_hoc ..................................... 2.82ms DONE
+  2027_01_12_000001_so_loi ...................................... 13.40ms DONE
+  2027_01_19_000001_bai_nghe .................................... 49.77ms DONE
+  2027_02_02_000001_phu_de_video ................................ 15.67ms DONE
+  2027_02_09_000001_prompt_rut_tu ................................ 0.89ms DONE
+  2027_02_16_000001_bai_doc ..................................... 51.69ms DONE
+  2027_02_23_000001_bai_viet .................................... 48.52ms DONE
+  2027_02_23_000002_prompt_cham_viet ............................. 0.92ms DONE
+  2027_03_02_000001_bai_noi ..................................... 40.69ms DONE
+  2027_03_02_000002_prompt_cham_noi .............................. 0.87ms DONE
+  2027_03_09_000001_de_luyen .................................... 78.30ms DONE
+  2027_03_16_000001_lo_trinh .................................... 41.24ms DONE
+  2027_03_23_000001_goi_noi_dung ................................ 19.64ms DONE
+  2027_03_30_000001_nhac_gia_han ................................. 3.49ms DONE
+  2027_04_06_000001_dang_cau_hoi_giai_thich ..................... 11.35ms DONE
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AiKhuonTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit kết quả đúng khuôn được nhận và giữ nguyên chữ[39m[90m                   [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit các dạng hỏng bị bỏ with dataset "chữ thường"[39m[90m                    [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit các dạng hỏng bị bỏ with dataset "JSON thiếu trường"[39m[90m             [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit các dạng hỏng bị bỏ with dataset "sai kiểu"[39m[90m                      [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit các dạng hỏng bị bỏ with dataset "chuỗi quá dài"[39m[90m                 [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit các dạng hỏng bị bỏ with dataset "bị cắt giữa chừng"[39m[90m             [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit các dạng hỏng bị bỏ with dataset "rỗng"[39m[90m                          [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit các dạng hỏng bị bỏ with dataset "JSON là mảng"[39m[90m                  [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit các dạng hỏng bị bỏ with dataset "chuỗi bắt buộc rỗng"[39m[90m           [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit các dạng hỏng bị bỏ with dataset "phần tử ví dụ thiếu bản dịch"[39m[90m  [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit các dạng hỏng bị bỏ with dataset "lỗi hay gặp không phải chuỗi"[39m[90m  [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit chấp nhận rào ```json bọc ngoài, bỏ khoá lạ, cắt danh sách dài,[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit loại không có khuôn thì không nhận gì[39m[90m                            [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit JSON Schema của word chỉ dùng type, properties, required, items[39m[90m  [39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit đường ống: mỗi dạng hỏng trả ai_tra_loi_hong, không lưu cache, k[39m[90m…[39m [90m0.15s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit mẫu của AI giả qua khuôn ở cả 11 loại[39m[90m                            [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit kiểu logic chỉ nhận true, false; số nguyên trong khoảng; chọn tr[39m[90m…[39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit kiểu logic chỉ nhận true, false; số nguyên trong khoảng; chọn tr[39m[90m…[39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit kiểu logic chỉ nhận true, false; số nguyên trong khoảng; chọn tr[39m[90m…[39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit kiểu logic chỉ nhận true, false; số nguyên trong khoảng; chọn tr[39m[90m…[39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit kiểu logic chỉ nhận true, false; số nguyên trong khoảng; chọn tr[39m[90m…[39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit kiểu logic chỉ nhận true, false; số nguyên trong khoảng; chọn tr[39m[90m…[39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit kiểu logic chỉ nhận true, false; số nguyên trong khoảng; chọn tr[39m[90m…[39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit chọn được rỗng nếu danh sách cho phép, có cắt khoảng trắng; logi[39m[90m…[39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit số đáp án của câu hỏi bài học: số thực, chuỗi số, ngoài khoảng,[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit số đáp án của câu hỏi bài học: số thực, chuỗi số, ngoài khoảng,[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit số đáp án của câu hỏi bài học: số thực, chuỗi số, ngoài khoảng,[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit số đáp án của câu hỏi bài học: số thực, chuỗi số, ngoài khoảng,[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit số đáp án của câu hỏi bài học: số thực, chuỗi số, ngoài khoảng,[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit câu hỏi bài học có ít hơn 2 lựa chọn thì hỏng; đáp án 0 là đúng[39m[90m  [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit JSON Schema của 10 loại: boolean, integer, enum đúng chỗ; giống[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit loại có trong danh sách không gửi khuôn thì jsonSchema trả null,[39m[90m…[39m [90m0.02s[39m  
+✔ Migrate lên
+::endgroup::
+::group::Khớp với schema.sql (0 khác biệt)
+112 bảng tham chiếu, 112 bảng so sánh, 0 khác biệt
+✔ Khớp với schema.sql (0 khác biệt)
+::endgroup::
+::group::Quy ước LoWo (không khoá ngoại, thời gian số nguyên)
+0 vi phạm quy ước
+✔ Quy ước LoWo (không khoá ngoại, thời gian số nguyên)
+::endgroup::
+::group::Migrate xuống hết
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AiKiemDapAnTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit câu điền từ: gửi đáp án mẫu, đề đã bỏ dấu tô đậm, câu trả lời; n[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit câu sửa lỗi cũng dùng được; theo thẻ: đáp án mẫu là mặt trước, c[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit trả lời đã khớp mẫu thì báo ai_dap_an_khop_mau, không gọi AI, kh[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit dạng sắp xếp thì ai_khong_ap_dung; câu nháp, câu không có, thẻ r[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit thiếu cả hai mã, có cả hai mã, mã là chữ thì 422 with dataset "t[39m[90m…[39m [90m0.08s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit thiếu cả hai mã, có cả hai mã, mã là chữ thì 422 with dataset "c[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit thiếu cả hai mã, có cả hai mã, mã là chữ thì 422 with dataset "c[39m[90m…[39m [90m0.08s[39m  
+   INFO  Rolling back migrations.  
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AiModelGiaTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit giá: model có trong bảng giá dùng giá riêng; model lạ dùng giá m[39m[90m…[39m [90m0.08s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit chi phí: phần âm thanh tính giá âm thanh; mảng giá hai khoá vẫn[39m[90m… [39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit docModels, docPrices: đọc đúng, bỏ dòng trống; xuất rồi đọc lại[39m[90m… [39m [90m0.08s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit docModels: báo lỗi có số dòng with dataset "thiếu dấu bằng"[39m[90m      [39m [90m0.08s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit docModels: báo lỗi có số dòng with dataset "thiếu model"[39m[90m         [39m [90m0.08s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit docModels: báo lỗi có số dòng with dataset "loại lạ"[39m[90m             [39m [90m0.08s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit docModels: báo lỗi có số dòng with dataset "loại lặp"[39m[90m            [39m [90m0.08s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit docModels: báo lỗi có số dòng with dataset "model có khoảng trắn[39m[90m…[39m [90m0.08s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit docPrices: báo lỗi có số dòng; quá 20 model là lỗi with dataset[39m[90m… [39m [90m0.08s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit docPrices: báo lỗi có số dòng; quá 20 model là lỗi with dataset[39m[90m… [39m [90m0.08s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit docPrices: báo lỗi có số dòng; quá 20 model là lỗi with dataset[39m[90m… [39m [90m0.08s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit docPrices: báo lỗi có số dòng; quá 20 model là lỗi with dataset[39m[90m… [39m [90m0.08s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit docPrices: báo lỗi có số dòng; quá 20 model là lỗi with dataset[39m[90m… [39m [90m0.08s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit docPrices: báo lỗi có số dòng; quá 20 model là lỗi with dataset[39m[90m… [39m [90m0.08s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit docPrices: báo lỗi có số dòng; quá 20 model là lỗi with dataset[39m[90m… [39m [90m0.08s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit docPrices: báo lỗi có số dòng; quá 20 model là lỗi with dataset[39m[90m… [39m [90m0.08s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit cài đặt sai kiểu trong database thì dùng mặc định[39m[90m                [39m [90m0.08s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit LOAI_GOI_MODEL chứa mọi loại có prompt, dịch máy và chép lời tho[39m[90m…[39m [90m0.08s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit model theo chức năng: lượt word gửi và ghi model riêng; translat[39m[90m…[39m [90m0.11s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit đổi model của word: bộ nhớ của word bắt đầu lại, bộ nhớ của look[39m[90m…[39m [90m0.16s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit dịch máy dùng model của mt[39m[90m                                       [39m [90m0.12s[39m  
+  2027_04_06_000001_dang_cau_hoi_giai_thich ...................... 5.48ms DONE
+  2027_03_30_000001_nhac_gia_han ................................. 3.78ms DONE
+  2027_03_23_000001_goi_noi_dung ................................ 18.34ms DONE
+  2027_03_16_000001_lo_trinh ..................................... 6.22ms DONE
+  2027_03_09_000001_de_luyen ..................................... 8.42ms DONE
+  2027_03_02_000002_prompt_cham_noi .............................. 0.54ms DONE
+  2027_03_02_000001_bai_noi ...................................... 4.56ms DONE
+  2027_02_23_000002_prompt_cham_viet ............................. 0.43ms DONE
+  2027_02_23_000001_bai_viet ..................................... 8.83ms DONE
+  2027_02_16_000001_bai_doc ...................................... 6.31ms DONE
+  2027_02_09_000001_prompt_rut_tu ................................ 0.41ms DONE
+  2027_02_02_000001_phu_de_video ................................. 2.63ms DONE
+  2027_01_19_000001_bai_nghe ..................................... 6.31ms DONE
+  2027_01_12_000001_so_loi ....................................... 1.86ms DONE
+  2027_01_05_000001_nhac_hoc ..................................... 2.78ms DONE
+  2026_12_29_000001_tam_ngung_va_cau_sai ......................... 5.85ms DONE
+  2026_12_22_000001_ban_dich_noi_dung ............................ 4.19ms DONE
+  2026_12_15_000001_faq_tieng_anh ................................ 0.03ms DONE
+  2026_12_09_000001_quan_tri_cao_nhat_cho_tai_khoan_cu ........... 0.03ms DONE
+  2026_12_08_000001_g3_ngu_phap_bai_tap ......................... 12.30ms DONE
+  2026_12_01_000001_nhap_noi_dung ............................... 20.80ms DONE
+  2026_11_30_000001_trang_tro_giup_mau ........................... 0.03ms DONE
+  2026_11_29_000001_ai_prompt_ban_2 .............................. 0.03ms DONE
+  2026_11_27_000006_add_exercise_progress_columns ............... 15.54ms DONE
+  2026_11_27_000005_add_no_coin_reason_to_review_logs ............ 7.73ms DONE
+  2026_11_27_000004_change_exercises_sig_to_utf8mb4_bin .......... 9.48ms DONE
+  2026_11_27_000003_mark_lernbuch_sources_allowed ................ 0.55ms DONE
+  2026_11_27_000002_add_group_name_and_extra_to_exercises ........ 9.86ms DONE
+  2026_11_27_000001_add_base_lang_to_grammar_lessons_and_exercise_sets  38.73ms DONE
+  2026_11_25_000009_create_framework_tables ..................... 14.49ms DONE
+  2026_11_25_000008_create_classroom_tables ...................... 9.70ms DONE
+  2026_11_25_000007_create_support_config_tables ................ 10.73ms DONE
+  2026_11_25_000006_create_engagement_tables ..................... 8.74ms DONE
+  2026_11_25_000005_create_billing_tables ....................... 19.74ms DONE
+  2026_11_25_000004_create_ai_tables ............................ 11.55ms DONE
+  2026_11_25_000003_create_learning_tables ...................... 23.53ms DONE
+  2026_11_25_000002_create_content_tables ....................... 34.51ms DONE
+  2026_11_25_000001_create_identity_tables ...................... 23.51ms DONE
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AiNguPhapTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit giải thích phần 1 (Bảng mạo từ): chữ gửi đi có bảng và phần tóm[39m[90m… [39m [90m0.12s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit phần 0 (Ví dụ) có câu ví dụ kèm nghĩa; bài không có h2 thì phần[39m[90m… [39m [90m0.13s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit phần ngoài phạm vi, số âm, chữ thì 422; bài nháp và bài không có[39m[90m…[39m [90m0.12s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit cắt chữ của phần còn 1.500 ký tự, bỏ dấu ** tô đậm[39m[90m               [39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit hỏi câu của mình: chữ gửi kèm tên bài; hỏi lại cùng phần giải th[39m[90m…[39m [90m0.15s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit câu hỏi rỗng, quá 300 ký tự, toàn ký hiệu thì 422 with ('')[39m[90m      [39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit câu hỏi rỗng, quá 300 ký tự, toàn ký hiệu thì 422 with (' ')[39m[90m     [39m [90m0.28s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit câu hỏi rỗng, quá 300 ký tự, toàn ký hiệu thì 422 with ('?!… 123[39m[90m…[39m [90m0.15s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit câu hỏi rỗng, quá 300 ký tự, toàn ký hiệu thì 422 with ('aaaaaaa[39m[90m…[39m [90m0.10s[39m  
+✔ Migrate xuống hết
+::endgroup::
+::group::Sau khi xuống chỉ còn bảng migrations
+mysql: [Warning] Using a password on the command line interface can be insecure.
+✔ Sau khi xuống chỉ còn bảng migrations
+::endgroup::
+::group::Migrate lên lại
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AiNhatKyTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit mới trước; lọc theo loại và trạng thái; lượt chạy thử để trống n[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit đoạn trích cắt 80 ký tự ở bảng, đủ ở trang xem; không có nút tạo[39m[90m…[39m [90m0.07s[39m  
+   INFO  Running migrations.  
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AiPromptBan2Test[39m
-  [32;1m✓[39;22m[90m [39m[90mit database mới có đúng 13 prompt đang dùng, ba loại khớp chữ bản 2[39m[90m [39m [90m0.03s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit database còn chữ cũ: thêm bản 2 đang dùng, tắt bản 1; chạy lại k[39m[90m…[39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit đã có phiên bản 2 (sửa ở trang quản trị) thì không đụng; chưa có[39m[90m…[39m [90m0.04s[39m  
+  2026_11_25_000001_create_identity_tables ..................... 169.06ms DONE
+  2026_11_25_000002_create_content_tables ...................... 351.45ms DONE
+  2026_11_25_000003_create_learning_tables ..................... 138.45ms DONE
+  2026_11_25_000004_create_ai_tables ........................... 105.20ms DONE
+  2026_11_25_000005_create_billing_tables ...................... 199.34ms DONE
+  2026_11_25_000006_create_engagement_tables .................... 60.82ms DONE
+  2026_11_25_000007_create_support_config_tables ............... 115.18ms DONE
+  2026_11_25_000008_create_classroom_tables ..................... 86.33ms DONE
+  2026_11_25_000009_create_framework_tables ..................... 64.41ms DONE
+  2026_11_27_000001_add_base_lang_to_grammar_lessons_and_exercise_sets  37.47ms DONE
+  2026_11_27_000002_add_group_name_and_extra_to_exercises ........ 7.31ms DONE
+  2026_11_27_000003_mark_lernbuch_sources_allowed ................ 0.74ms DONE
+  2026_11_27_000004_change_exercises_sig_to_utf8mb4_bin .......... 7.23ms DONE
+  2026_11_27_000005_add_no_coin_reason_to_review_logs ............ 7.24ms DONE
+  2026_11_27_000006_add_exercise_progress_columns ............... 17.15ms DONE
+  2026_11_29_000001_ai_prompt_ban_2 .............................. 1.69ms DONE
+  2026_11_30_000001_trang_tro_giup_mau ........................... 2.85ms DONE
+  2026_12_01_000001_nhap_noi_dung ............................... 59.14ms DONE
+  2026_12_08_000001_g3_ngu_phap_bai_tap ......................... 55.81ms DONE
+  2026_12_09_000001_quan_tri_cao_nhat_cho_tai_khoan_cu   Quản trị cao nhất: đã gán cho 0 tài khoản nhân viên chưa có vai trò.
+.......... 11.29ms DONE
+  2026_12_15_000001_faq_tieng_anh ................................ 0.92ms DONE
+  2026_12_22_000001_ban_dich_noi_dung ........................... 22.69ms DONE
+  2026_12_29_000001_tam_ngung_va_cau_sai ......................... 8.22ms DONE
+  2027_01_05_000001_nhac_hoc ..................................... 2.89ms DONE
+  2027_01_12_000001_so_loi ...................................... 15.29ms DONE
+  2027_01_19_000001_bai_nghe .................................... 46.77ms DONE
+  2027_02_02_000001_phu_de_video ................................ 15.43ms DONE
+  2027_02_09_000001_prompt_rut_tu ................................ 0.87ms DONE
+  2027_02_16_000001_bai_doc ..................................... 52.80ms DONE
+  2027_02_23_000001_bai_viet .................................... 38.59ms DONE
+  2027_02_23_000002_prompt_cham_viet ............................. 0.89ms DONE
+  2027_03_02_000001_bai_noi ..................................... 44.94ms DONE
+  2027_03_02_000002_prompt_cham_noi .............................. 0.87ms DONE
+  2027_03_09_000001_de_luyen .................................... 70.87ms DONE
+  2027_03_16_000001_lo_trinh .................................... 42.85ms DONE
+  2027_03_23_000001_goi_noi_dung ................................ 18.76ms DONE
+  2027_03_30_000001_nhac_gia_han ................................. 3.43ms DONE
+  2027_04_06_000001_dang_cau_hoi_giai_thich ...................... 8.25ms DONE
+
+✔ Migrate lên lại
+::endgroup::
+::group::Seeder chạy hai lần không nhân đôi
+
+   INFO  Seeding database.  
+
+mysql: [Warning] Using a password on the command line interface can be insecure.
+
+   INFO  Seeding database.  
+
+mysql: [Warning] Using a password on the command line interface can be insecure.
+lần 1: 5 65 13 16 9 26 13 10 | lần 2: 5 65 13 16 9 26 13 10
+✔ Seeder chạy hai lần không nhân đôi
+::endgroup::
+::group::test_schema.py (cấu trúc và tình huống)
