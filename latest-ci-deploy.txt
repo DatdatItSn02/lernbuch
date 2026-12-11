@@ -1,8 +1,8 @@
 workflow: ci  job: deploy  status: success
-commit: 72f431ee72bf498c9a7b5de923c95cca4bda2f98  ref: main  run: 48421036060
+commit: 1a4091ce960ec08bd2d47f845ed9bebf37503db0  ref: main  run: 48723241626
 
-✔ Web đã chạy bản 20261209224657-72f431e sau khoảng 0 giây
-✔ /up trả 200 (20261209224657-72f431e)
+✔ Web đã chạy bản 20261211060218-1a4091c sau khoảng 0 giây
+✔ /up trả 200 (20261211060218-1a4091c)
 
 ----- cuối log -----
 Installing dependencies from lock file
@@ -15,36 +15,36 @@ Package operations: 135 installs, 0 updates, 0 removals
   - Downloading phpoption/phpoption (1.10.0)
   - Downloading graham-campbell/result-type (v1.2.0)
   - Downloading vlucas/phpdotenv (v5.8.1)
-  - Downloading symfony/css-selector (v8.1.10)
+  - Downloading symfony/css-selector (v8.2.1)
   - Downloading tijsverkoyen/css-to-inline-styles (v2.4.0)
-  - Downloading symfony/var-dumper (v8.2.0)
-  - Downloading symfony/uid (v8.2.0)
+  - Downloading symfony/var-dumper (v8.2.1)
+  - Downloading symfony/uid (v8.2.1)
   - Downloading symfony/deprecation-contracts (v3.8.1)
-  - Downloading symfony/routing (v8.1.12)
-  - Downloading symfony/process (v8.2.0)
-  - Downloading symfony/polyfill-php86 (v1.43.0)
+  - Downloading symfony/routing (v8.2.1)
+  - Downloading symfony/process (v8.2.1)
+  - Downloading symfony/polyfill-php86 (v1.44.1)
   - Downloading symfony/polyfill-php85 (v1.44.0)
   - Downloading symfony/polyfill-php84 (v1.43.0)
   - Downloading symfony/polyfill-intl-normalizer (v1.43.0)
   - Downloading symfony/polyfill-intl-idn (v1.43.0)
-  - Downloading symfony/mime (v8.1.12)
+  - Downloading symfony/mime (v8.2.1)
   - Downloading psr/container (2.0.2)
   - Downloading symfony/service-contracts (v3.8.1)
   - Downloading psr/event-dispatcher (1.0.0)
   - Downloading symfony/event-dispatcher-contracts (v3.8.1)
-  - Downloading symfony/event-dispatcher (v8.2.0)
+  - Downloading symfony/event-dispatcher (v8.2.1)
   - Downloading psr/log (3.0.2)
   - Downloading doctrine/lexer (3.0.3)
   - Downloading egulias/email-validator (4.0.5)
-  - Downloading symfony/mailer (v8.1.12)
-  - Downloading symfony/polyfill-deepclone (v1.43.2)
-  - Downloading symfony/http-foundation (v8.2.0)
-  - Downloading symfony/error-handler (v8.2.0)
-  - Downloading symfony/http-kernel (v8.1.13)
-  - Downloading symfony/finder (v8.2.0)
+  - Downloading symfony/mailer (v8.2.1)
+  - Downloading symfony/polyfill-deepclone (v1.44.1)
+  - Downloading symfony/http-foundation (v8.2.1)
+  - Downloading symfony/error-handler (v8.2.1)
+  - Downloading symfony/http-kernel (v8.2.1)
+  - Downloading symfony/finder (v8.2.1)
   - Downloading symfony/polyfill-intl-grapheme (v1.44.1)
-  - Downloading symfony/string (v8.2.0)
-  - Downloading symfony/console (v8.2.0)
+  - Downloading symfony/string (v8.2.1)
+  - Downloading symfony/console (v8.2.1)
   - Downloading ramsey/collection (2.1.1)
   - Downloading brick/math (1.0.0)
   - Downloading ramsey/uuid (4.10.0)
@@ -52,12 +52,12 @@ Package operations: 135 installs, 0 updates, 0 removals
   - Downloading psr/http-message (2.0)
   - Downloading nunomaduro/termwind (v2.4.1)
   - Downloading symfony/translation-contracts (v3.8.1)
-  - Downloading symfony/translation (v8.1.12)
+  - Downloading symfony/translation (v8.2.1)
   - Downloading symfony/polyfill-time (v1.42.0)
   - Downloading psr/clock (1.0.0)
   - Downloading symfony/clock (v8.2.0)
   - Downloading carbonphp/carbon-doctrine-types (3.2.1)
-  - Downloading nesbot/carbon (3.15.1)
+  - Downloading nesbot/carbon (3.15.2)
   - Downloading monolog/monolog (3.13.0)
   - Downloading psr/http-factory (1.1.0)
   - Downloading league/uri-interfaces (7.10.1)
@@ -69,19 +69,19 @@ Package operations: 135 installs, 0 updates, 0 removals
   - Downloading nette/schema (v1.4.0)
   - Downloading dflydev/dot-access-data (v3.0.3)
   - Downloading league/config (v1.2.0)
-  - Downloading league/commonmark (2.10.8)
+  - Downloading league/commonmark (2.10.12)
   - Downloading laravel/serializable-closure (v2.2.0)
-  - Downloading laravel/prompts (v0.3.28)
+  - Downloading laravel/prompts (v0.3.29)
   - Downloading guzzlehttp/uri-template (v2.0.1)
   - Downloading symfony/polyfill-php82 (v1.43.0)
-  - Downloading guzzlehttp/psr7 (3.6.0)
+  - Downloading guzzlehttp/psr7 (3.6.1)
   - Downloading guzzlehttp/promises (3.2.0)
   - Downloading psr/http-client (1.0.3)
-  - Downloading guzzlehttp/guzzle (8.6.0)
+  - Downloading guzzlehttp/guzzle (8.7.0)
   - Downloading fruitcake/php-cors (v1.4.0)
   - Downloading dragonmantank/cron-expression (v3.6.1)
   - Downloading doctrine/inflector (2.1.1)
-  - Downloading laravel/framework (v13.44.1)
+  - Downloading laravel/framework (v13.46.0)
   - Downloading anourvalar/eloquent-serialize (1.3.12)
   - Downloading blade-ui-kit/blade-icons (1.11.0)
   - Downloading blade-ui-kit/blade-heroicons (2.7.0)
@@ -127,7 +127,7 @@ Package operations: 135 installs, 0 updates, 0 removals
   - Downloading symfony/property-access (v8.2.0)
   - Downloading symfony/polyfill-php81 (v1.38.1)
   - Downloading spomky-labs/cbor-php (3.5.0)
-  - Downloading webmozart/assert (2.5.1)
+  - Downloading webmozart/assert (2.6.0)
   - Downloading phpstan/phpdoc-parser (2.6.1)
   - Downloading phpdocumentor/reflection-common (2.2.1)
   - Downloading doctrine/deprecations (1.2.0)
@@ -150,36 +150,36 @@ Package operations: 135 installs, 0 updates, 0 removals
   - Installing phpoption/phpoption (1.10.0): Extracting archive
   - Installing graham-campbell/result-type (v1.2.0): Extracting archive
   - Installing vlucas/phpdotenv (v5.8.1): Extracting archive
-  - Installing symfony/css-selector (v8.1.10): Extracting archive
+  - Installing symfony/css-selector (v8.2.1): Extracting archive
   - Installing tijsverkoyen/css-to-inline-styles (v2.4.0): Extracting archive
-  - Installing symfony/var-dumper (v8.2.0): Extracting archive
-  - Installing symfony/uid (v8.2.0): Extracting archive
+  - Installing symfony/var-dumper (v8.2.1): Extracting archive
+  - Installing symfony/uid (v8.2.1): Extracting archive
   - Installing symfony/deprecation-contracts (v3.8.1): Extracting archive
-  - Installing symfony/routing (v8.1.12): Extracting archive
-  - Installing symfony/process (v8.2.0): Extracting archive
-  - Installing symfony/polyfill-php86 (v1.43.0): Extracting archive
+  - Installing symfony/routing (v8.2.1): Extracting archive
+  - Installing symfony/process (v8.2.1): Extracting archive
+  - Installing symfony/polyfill-php86 (v1.44.1): Extracting archive
   - Installing symfony/polyfill-php85 (v1.44.0): Extracting archive
   - Installing symfony/polyfill-php84 (v1.43.0): Extracting archive
   - Installing symfony/polyfill-intl-normalizer (v1.43.0): Extracting archive
   - Installing symfony/polyfill-intl-idn (v1.43.0): Extracting archive
-  - Installing symfony/mime (v8.1.12): Extracting archive
+  - Installing symfony/mime (v8.2.1): Extracting archive
   - Installing psr/container (2.0.2): Extracting archive
   - Installing symfony/service-contracts (v3.8.1): Extracting archive
   - Installing psr/event-dispatcher (1.0.0): Extracting archive
   - Installing symfony/event-dispatcher-contracts (v3.8.1): Extracting archive
-  - Installing symfony/event-dispatcher (v8.2.0): Extracting archive
+  - Installing symfony/event-dispatcher (v8.2.1): Extracting archive
   - Installing psr/log (3.0.2): Extracting archive
   - Installing doctrine/lexer (3.0.3): Extracting archive
   - Installing egulias/email-validator (4.0.5): Extracting archive
-  - Installing symfony/mailer (v8.1.12): Extracting archive
-  - Installing symfony/polyfill-deepclone (v1.43.2): Extracting archive
-  - Installing symfony/http-foundation (v8.2.0): Extracting archive
-  - Installing symfony/error-handler (v8.2.0): Extracting archive
-  - Installing symfony/http-kernel (v8.1.13): Extracting archive
-  - Installing symfony/finder (v8.2.0): Extracting archive
+  - Installing symfony/mailer (v8.2.1): Extracting archive
+  - Installing symfony/polyfill-deepclone (v1.44.1): Extracting archive
+  - Installing symfony/http-foundation (v8.2.1): Extracting archive
+  - Installing symfony/error-handler (v8.2.1): Extracting archive
+  - Installing symfony/http-kernel (v8.2.1): Extracting archive
+  - Installing symfony/finder (v8.2.1): Extracting archive
   - Installing symfony/polyfill-intl-grapheme (v1.44.1): Extracting archive
-  - Installing symfony/string (v8.2.0): Extracting archive
-  - Installing symfony/console (v8.2.0): Extracting archive
+  - Installing symfony/string (v8.2.1): Extracting archive
+  - Installing symfony/console (v8.2.1): Extracting archive
   - Installing ramsey/collection (2.1.1): Extracting archive
   - Installing brick/math (1.0.0): Extracting archive
   - Installing ramsey/uuid (4.10.0): Extracting archive
@@ -187,12 +187,12 @@ Package operations: 135 installs, 0 updates, 0 removals
   - Installing psr/http-message (2.0): Extracting archive
   - Installing nunomaduro/termwind (v2.4.1): Extracting archive
   - Installing symfony/translation-contracts (v3.8.1): Extracting archive
-  - Installing symfony/translation (v8.1.12): Extracting archive
+  - Installing symfony/translation (v8.2.1): Extracting archive
   - Installing symfony/polyfill-time (v1.42.0): Extracting archive
   - Installing psr/clock (1.0.0): Extracting archive
   - Installing symfony/clock (v8.2.0): Extracting archive
   - Installing carbonphp/carbon-doctrine-types (3.2.1): Extracting archive
-  - Installing nesbot/carbon (3.15.1): Extracting archive
+  - Installing nesbot/carbon (3.15.2): Extracting archive
   - Installing monolog/monolog (3.13.0): Extracting archive
   - Installing psr/http-factory (1.1.0): Extracting archive
   - Installing league/uri-interfaces (7.10.1): Extracting archive
@@ -204,19 +204,19 @@ Package operations: 135 installs, 0 updates, 0 removals
   - Installing nette/schema (v1.4.0): Extracting archive
   - Installing dflydev/dot-access-data (v3.0.3): Extracting archive
   - Installing league/config (v1.2.0): Extracting archive
-  - Installing league/commonmark (2.10.8): Extracting archive
+  - Installing league/commonmark (2.10.12): Extracting archive
   - Installing laravel/serializable-closure (v2.2.0): Extracting archive
-  - Installing laravel/prompts (v0.3.28): Extracting archive
+  - Installing laravel/prompts (v0.3.29): Extracting archive
   - Installing guzzlehttp/uri-template (v2.0.1): Extracting archive
   - Installing symfony/polyfill-php82 (v1.43.0): Extracting archive
-  - Installing guzzlehttp/psr7 (3.6.0): Extracting archive
+  - Installing guzzlehttp/psr7 (3.6.1): Extracting archive
   - Installing guzzlehttp/promises (3.2.0): Extracting archive
   - Installing psr/http-client (1.0.3): Extracting archive
-  - Installing guzzlehttp/guzzle (8.6.0): Extracting archive
+  - Installing guzzlehttp/guzzle (8.7.0): Extracting archive
   - Installing fruitcake/php-cors (v1.4.0): Extracting archive
   - Installing dragonmantank/cron-expression (v3.6.1): Extracting archive
   - Installing doctrine/inflector (2.1.1): Extracting archive
-  - Installing laravel/framework (v13.44.1): Extracting archive
+  - Installing laravel/framework (v13.46.0): Extracting archive
   - Installing anourvalar/eloquent-serialize (1.3.12): Extracting archive
   - Installing blade-ui-kit/blade-icons (1.11.0): Extracting archive
   - Installing blade-ui-kit/blade-heroicons (2.7.0): Extracting archive
@@ -262,7 +262,7 @@ Package operations: 135 installs, 0 updates, 0 removals
   - Installing symfony/property-access (v8.2.0): Extracting archive
   - Installing symfony/polyfill-php81 (v1.38.1): Extracting archive
   - Installing spomky-labs/cbor-php (3.5.0): Extracting archive
-  - Installing webmozart/assert (2.5.1): Extracting archive
+  - Installing webmozart/assert (2.6.0): Extracting archive
   - Installing phpstan/phpdoc-parser (2.6.1): Extracting archive
   - Installing phpdocumentor/reflection-common (2.2.1): Extracting archive
   - Installing doctrine/deprecations (1.2.0): Extracting archive
@@ -368,14 +368,14 @@ Generating optimized autoload files
 85 packages you are using are looking for funding.
 Use the `composer fund` command to find out more!
 
-added 303 packages in 6s
+added 303 packages in 4s
 
 > build
 > vite build
 
 [36mvite v8.3.8 [32mbuilding client environment for production...[36m[39m
 transforming...
-✓ 2365 modules transformed.
+✓ 2369 modules transformed.
 rendering chunks...
 computing gzip size...
 public/build/assets/be-vietnam-pro-vietnamese-400-normal-CRcqvyg1.woff2   11.53 kB
@@ -387,11 +387,11 @@ public/build/assets/be-vietnam-pro-vietnamese-800-normal-D4LFh2W4.woff2   12.40 
 public/build/assets/be-vietnam-pro-vietnamese-700-normal-Csr0PCuG.woff2   12.46 kB
 public/build/assets/be-vietnam-pro-latin-ext-400-normal-CiZNW1ec.woff2    13.05 kB
 public/build/assets/be-vietnam-pro-latin-ext-400-italic-Crz7h8Mn.woff2    13.12 kB
-public/build/manifest.json                                                13.52 kB │ gzip:   1.38 kB
 public/build/assets/be-vietnam-pro-latin-ext-500-normal-h0Fp6aX0.woff2    13.54 kB
 public/build/assets/be-vietnam-pro-latin-ext-600-normal-BNd8euf0.woff2    13.60 kB
 public/build/assets/be-vietnam-pro-latin-ext-800-normal-GEpNgheG.woff2    13.75 kB
 public/build/assets/be-vietnam-pro-latin-ext-700-normal-C8_gqRu2.woff2    13.85 kB
+public/build/manifest.json                                                13.86 kB │ gzip:   1.42 kB
 public/build/assets/patrick-hand-latin-ext-400-normal-Dno5CMlI.woff2      20.11 kB
 public/build/assets/be-vietnam-pro-latin-400-normal-PpnXBOrz.woff2        21.16 kB
 public/build/assets/be-vietnam-pro-latin-400-italic-Czf7pqeE.woff2        21.43 kB
@@ -400,46 +400,49 @@ public/build/assets/be-vietnam-pro-latin-600-normal-BZDkUTrt.woff2        22.03 
 public/build/assets/be-vietnam-pro-latin-700-normal-DlW1Zbsh.woff2        22.15 kB
 public/build/assets/be-vietnam-pro-latin-800-normal-BpHZASpI.woff2        22.32 kB
 public/build/assets/patrick-hand-latin-400-normal-B7HHA2Vw.woff2          23.94 kB
-public/build/assets/app-BNSgyakV.css                                      57.22 kB │ gzip:  11.26 kB
+public/build/assets/app-V1wdjusV.css                                      57.74 kB │ gzip:  11.33 kB
 public/build/assets/theme-DdrmxCdk.css                                   718.56 kB │ gzip:  73.30 kB
 public/build/assets/app-BvRk9kiK.js                                        0.00 kB │ gzip:   0.02 kB
-public/build/assets/TroGiup-hRzD2_hg.js                                    1.19 kB │ gzip:   0.59 kB
-public/build/assets/chung-ZuyWrxmQ.js                                      1.22 kB │ gzip:   0.69 kB
-public/build/assets/TabHoiAi-Cx55wJZH.js                                   1.38 kB │ gzip:   0.65 kB
-public/build/assets/NgheHieu-D_3-RpxI.js                                   1.98 kB │ gzip:   0.98 kB
-public/build/assets/YeuCau-BoTO9gnJ.js                                     2.84 kB │ gzip:   1.33 kB
-public/build/assets/LienHe-B1M7jvVG.js                                     3.55 kB │ gzip:   1.49 kB
-public/build/assets/XemBaiHocAi-C2VnNKxh.js                                4.27 kB │ gzip:   1.62 kB
-public/build/assets/CuocTroChuyen-Bs8ZP3wO.js                              4.33 kB │ gzip:   1.64 kB
-public/build/assets/TuVungBaiNghe-CvW8nxBp.js                              6.00 kB │ gzip:   2.14 kB
-public/build/assets/HoiAi-CLSmMCYY.js                                      9.77 kB │ gzip:   3.24 kB
-public/build/assets/BaiViet-jdHo9Av5.js                                   12.09 kB │ gzip:   3.77 kB
-public/build/assets/BaiNoi-DGejo9MC.js                                    13.20 kB │ gzip:   4.08 kB
-public/build/assets/en-C3QfpU9M.js                                        53.99 kB │ gzip:  19.66 kB
-public/build/assets/Goi-CGJ66LGv.js                                      124.35 kB │ gzip:  44.78 kB
-public/build/assets/main-B5J2-jyy.js                                     623.53 kB │ gzip: 172.12 kB
+public/build/assets/TroGiup-DBsuiMRW.js                                    1.19 kB │ gzip:   0.59 kB
+public/build/assets/chung-SE8x_Ns9.js                                      1.22 kB │ gzip:   0.69 kB
+public/build/assets/TabHoiAi-DEoXlwO7.js                                   1.38 kB │ gzip:   0.65 kB
+public/build/assets/NgheHieu-Dzgz34St.js                                   1.98 kB │ gzip:   0.98 kB
+public/build/assets/YeuCau-9VFhETDt.js                                     2.84 kB │ gzip:   1.32 kB
+public/build/assets/LienHe-bcZpMTev.js                                     3.55 kB │ gzip:   1.49 kB
+public/build/assets/XemBaiHocAi-BV_x4FAY.js                                4.27 kB │ gzip:   1.62 kB
+public/build/assets/CuocTroChuyen-BgDKkXPM.js                              4.33 kB │ gzip:   1.64 kB
+public/build/assets/TuVungBaiNghe-yfuDlpec.js                              6.00 kB │ gzip:   2.14 kB
+public/build/assets/LoiThoai-BNHHX0I1.js                                   6.56 kB │ gzip:   2.48 kB
+public/build/assets/HoiAi-BuzOZM86.js                                      9.77 kB │ gzip:   3.24 kB
+public/build/assets/BaiViet-DtHnfqoA.js                                   12.10 kB │ gzip:   3.77 kB
+public/build/assets/BaiNoi-C4Ix3K8q.js                                    13.20 kB │ gzip:   4.08 kB
+public/build/assets/en-CIRdgEDN.js                                        54.94 kB │ gzip:  20.02 kB
+public/build/assets/Goi-CylbWfe3.js                                      125.36 kB │ gzip:  45.12 kB
+public/build/assets/main-CJj2NmWC.js                                     630.64 kB │ gzip: 173.95 kB
 
 [33m[plugin builtin:vite-reporter] 
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 1.58s[39m
--rw-r--r-- 1 runner runner 17M Dec  9 22:46 /tmp/20261209224657-72f431e.tgz
+[32m✓ built in 1.01s[39m
+-rw-r--r-- 1 runner runner 17M Dec 11 06:02 /tmp/20261211060218-1a4091c.tgz
 Trước deploy: /up trả 200
-Bản đang chạy: 20261209161529-b8dbf7a
-Dung lượng: 125M	releases/20261209150814-fc5e04e
+Bản đang chạy: 20261209224657-72f431e
 Dung lượng: 125M	releases/20261209161529-b8dbf7a
+Dung lượng: 125M	releases/20261209224657-72f431e
 Dung lượng: 171M	shared
 Dung lượng: 30M	.
-Nhịp trong 10 phút qua: 8/10 (cần ít nhất 9).
-== Giải nén 20261209224657-72f431e
+Nhịp trong 10 phút qua: 7/10 (cần ít nhất 9).
+== Giải nén 20261211060218-1a4091c
 == Cập nhật .env (giữ APP_KEY cũ)
 == Sao lưu database (khi có migration mới, giữ 7 bản)
-Không có migration mới, không sao lưu
+Đã sao lưu: 20261211060329-20261211060218-1a4091c.sql.gz (4.4 MB), đang giữ 7 bản
 == Migration
 
-   INFO  Nothing to migrate.  
+   INFO  Running migrations.  
+
+  2027_04_06_000001_dang_cau_hoi_giai_thich ..................... 49.91ms DONE
 
 == Dữ liệu khởi tạo (seed.sql: ngôn ngữ, khoá học, vai trò; chạy lại không nhân đôi, không đè chỗ đã sửa trong admin)
 
@@ -449,24 +452,24 @@ Không có migration mới, không sao lưu
 
    INFO  Caching framework bootstrap, configuration, and metadata.  
 
-  config ....................................................... 343.26ms DONE
-  events ......................................................... 5.52ms DONE
-  routes ....................................................... 128.67ms DONE
+  config ........................................................ 77.10ms DONE
+  events ......................................................... 4.65ms DONE
+  routes ........................................................ 93.53ms DONE
   views .......................................................... 1 giây DONE
-  blade-icons .................................................... 5.42ms DONE
-  filament ...................................................... 10.81ms DONE
+  blade-icons .................................................... 4.09ms DONE
+  filament ....................................................... 7.86ms DONE
 
-== Đổi current sang 20261209224657-72f431e
+== Đổi current sang 20261211060218-1a4091c
 
    INFO  Broadcasting queue restart signal.  
 
 == Giữ 2 bản gần nhất (và luôn giữ bản tốt gần nhất, bản vừa chạy trước, để còn chỗ quay lại)
 == Dung lượng (gói Free: 1 GB tính chung file, mail và database)
-Thư mục app: 449M
-Cả thư mục nhà: 459M
+Thư mục app: 450M
+Cả thư mục nhà: 456M
 Database: 52.1M (113 bảng)
 Nội dung: 11882 thẻ, 620 chủ đề nhỏ, 219 bài ngữ pháp, 6887 câu bài tập, 889 động từ, 21750 file audio
-Sao lưu: 7 bản, 30.7 MB
-Xong: 20261209224657-72f431e
-✔ Web đã chạy bản 20261209224657-72f431e sau khoảng 0 giây
-✔ /up trả 200 (20261209224657-72f431e)
+Sao lưu: 7 bản, 30.9 MB
+Xong: 20261211060218-1a4091c
+✔ Web đã chạy bản 20261211060218-1a4091c sau khoảng 0 giây
+✔ /up trả 200 (20261211060218-1a4091c)
