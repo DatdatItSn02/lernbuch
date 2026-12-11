@@ -2,10 +2,11 @@
 // Mỗi thẻ được chấm 0 (Quên), 1 (Khó) hoặc 2 (Tốt) như lượt chấm Flashcard; chỉ lượt đầu của thẻ được tính.
 import { KiemDapAn } from '../../components/ai/KiemDapAn';
 import { NutGiaiThichTu } from '../../components/ai/NutGiaiThichTu';
-import { Check, X } from 'lucide-react';
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Check, ChevronDown, X } from 'lucide-react';
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { DongDang, TuDuc } from '../../components/Article';
 import { AudioButton } from '../../components/AudioButton';
+import { GiaiThich } from '../../components/GiaiThich';
 import { Kbd } from '../../components/Kbd';
 import { LevelIcon } from '../../components/LevelIcon';
 import type { PhienHoc, TheHoc } from '../../lib/hoc';
@@ -42,7 +43,7 @@ const DIEM_SANG_CHAM: Record<Diem, Grade> = { 0: 'quen', 1: 'kho', 2: 'tot' };
 
 type Langs = Record<NgonNguNghia, boolean>;
 type MucMot =
-    | { kieu: 'quiz'; the: TheHoc; onLai: boolean; dapAn: { cacDapAn: string[]; dung: string } }
+    | { kieu: 'quiz'; the: TheHoc; onLai: boolean; dapAn: ReturnType<typeof dapAnQuiz> }
     | { kieu: 'typing' | 'listening'; the: TheHoc; onLai: boolean }
     | { kieu: 'sentence'; the: TheHoc; onLai: boolean; thuTu: number[] };
 type MucGhep = { kieu: 'match'; vong: Vong; trai: number[]; phai: number[] };
@@ -190,7 +191,7 @@ function CacNghia({ the, langs, lon = false }: { the: Pick<TheHoc, 'meanings'>; 
 }
 
 /** Đáp án đủ thông tin sau khi trả lời: từ có mạo từ, dạng, nghĩa, câu ví dụ. */
-function DapAnThe({ the, langs, hienTu = true, sai = false }: { the: TheHoc; langs: Langs; hienTu?: boolean; sai?: boolean }) {
+function DapAnThe({ the, langs, hienTu = true, sai = false, coGiaiThich = true }: { the: TheHoc; langs: Langs; hienTu?: boolean; sai?: boolean; coGiaiThich?: boolean }) {
     return (
         <div className="lb-reveal mt-6 border-t border-dashed border-line-strong pt-5">
             {hienTu && (
@@ -204,6 +205,7 @@ function DapAnThe({ the, langs, hienTu = true, sai = false }: { the: TheHoc; lan
             <div className="mt-2">
                 <CacNghia the={the} langs={langs} />
             </div>
+            {coGiaiThich && <GiaiThich chu={the.explain} />}
             {the.example && (
                 <div className="mt-4 flex items-start gap-3">
                     <AudioButton text={the.example.sentence} label={t('nghe.viDu')} iconOnly />
@@ -223,14 +225,30 @@ function DapAnThe({ the, langs, hienTu = true, sai = false }: { the: TheHoc; lan
 function CauQuiz({ muc, langs, onCham, onTiep }: CauProps<Extract<MucMot, { kieu: 'quiz' }>>) {
     const { the, dapAn } = muc;
     const [chon, setChon] = useState<number | null>(null);
+    // Việc từ, nghe, đọc C3: sau khi trả lời, ô nào đang mở phần giải thích
+    const [mo, setMo] = useState<ReadonlySet<number>>(new Set());
+    const khungId = useId();
     const hien = useLucHien();
     const nutTiep = useTieuDiemTiep(chon !== null);
     const dung = chon !== null && dapAn.cacDapAn[chon] === dapAn.dung;
+    const oDung = dapAn.cacDapAn.indexOf(dapAn.dung);
+    const doiMo = useCallback(
+        (i: number) =>
+            setMo((cu) => {
+                const moi = new Set(cu);
+                if (moi.has(i)) moi.delete(i);
+                else moi.add(i);
+                return moi;
+            }),
+        [],
+    );
 
     const pick = useCallback(
         (i: number) => {
             if (chon !== null) return;
             setChon(i);
+            // Đáp án đúng và đáp án đã chọn mở sẵn
+            setMo(new Set([i, dapAn.cacDapAn.indexOf(dapAn.dung)]));
             onCham(the.id, dapAn.cacDapAn[i] === dapAn.dung ? 2 : 0, hien.current);
         },
         [chon, onCham, the.id, dapAn, hien],
@@ -242,6 +260,9 @@ function CauQuiz({ muc, langs, onCham, onTiep }: CauProps<Extract<MucMot, { kieu
             if (chon === null && /^[1-4]$/.test(e.key) && Number(e.key) <= dapAn.cacDapAn.length) {
                 e.preventDefault();
                 pick(Number(e.key) - 1);
+            } else if (chon !== null && /^[1-4]$/.test(e.key) && Number(e.key) <= dapAn.cacDapAn.length) {
+                e.preventDefault();
+                doiMo(Number(e.key) - 1);
             } else if (chon !== null && (e.key === 'Enter' || e.key === ' ') && !laNut(e.target)) {
                 e.preventDefault();
                 onTiep(dung ? 2 : 0);
@@ -249,7 +270,7 @@ function CauQuiz({ muc, langs, onCham, onTiep }: CauProps<Extract<MucMot, { kieu
         };
         window.addEventListener('keydown', onKey);
         return () => window.removeEventListener('keydown', onKey);
-    }, [chon, dung, pick, onTiep, the.front, the.audio, dapAn.cacDapAn.length]);
+    }, [chon, dung, pick, doiMo, onTiep, the.front, the.audio, dapAn.cacDapAn.length]);
 
     return (
         <>
@@ -261,32 +282,62 @@ function CauQuiz({ muc, langs, onCham, onTiep }: CauProps<Extract<MucMot, { kieu
                 <AudioButton text={the.front} url={the.audio} slow shortcut="S" iconOnly />
             </div>
             <div role="group" aria-label={t('luyen.cacDapAn')} className="mt-6 grid gap-2">
-                {dapAn.cacDapAn.map((chu, i) => {
-                    const laDung = chon !== null && chu === dapAn.dung;
-                    const laSai = chon === i && !laDung;
-                    return (
-                        <button
-                            key={chu}
-                            type="button"
-                            onClick={() => pick(i)}
-                            disabled={chon !== null}
-                            aria-keyshortcuts={String(i + 1)}
-                            className={`flex min-h-12 items-center gap-3 rounded-md border-[1.5px] px-3 py-2 text-left transition-colors duration-200 ${
-                                laDung ? 'border-tim bg-tim-tint font-bold' : laSai ? 'border-danger bg-danger-tint' : 'border-line bg-sheet hover:border-line-strong hover:bg-sunken'
-                            } disabled:cursor-default`}
-                        >
-                            <Kbd>{String(i + 1)}</Kbd>
-                            <span className="min-w-0 flex-1 break-words">{chu}</span>
-                            {laDung && <Check size={20} aria-hidden="true" className="text-tim" />}
-                            {laSai && <X size={20} aria-hidden="true" className="text-danger" />}
-                        </button>
-                    );
-                })}
+                {chon === null
+                    ? dapAn.cacDapAn.map((chu, i) => (
+                          <button
+                              key={chu}
+                              type="button"
+                              onClick={() => pick(i)}
+                              aria-keyshortcuts={String(i + 1)}
+                              className="flex min-h-12 items-center gap-3 rounded-md border-[1.5px] border-line bg-sheet px-3 py-2 text-left transition-colors duration-200 hover:border-line-strong hover:bg-sunken"
+                          >
+                              <Kbd>{String(i + 1)}</Kbd>
+                              <span className="min-w-0 flex-1 break-words">{chu}</span>
+                          </button>
+                      ))
+                    : dapAn.cacDapAn.map((chu, i) => {
+                          const laDung = i === oDung;
+                          const laSai = chon === i && !laDung;
+                          const dangMo = mo.has(i);
+                          const cua = dapAn.cua[i] ?? the;
+                          return (
+                              <div
+                                  key={chu}
+                                  className={`rounded-md border-[1.5px] ${laDung ? 'border-tim bg-tim-tint' : laSai ? 'border-danger bg-danger-tint' : 'border-line bg-sheet'}`}
+                              >
+                                  <button
+                                      type="button"
+                                      onClick={() => doiMo(i)}
+                                      aria-expanded={dangMo}
+                                      aria-controls={`${khungId}-${i}`}
+                                      aria-keyshortcuts={String(i + 1)}
+                                      className="flex min-h-12 w-full items-center gap-3 px-3 py-2 text-left"
+                                  >
+                                      <Kbd>{String(i + 1)}</Kbd>
+                                      <span className={`min-w-0 flex-1 break-words ${laDung ? 'font-bold' : ''}`}>{chu}</span>
+                                      {laDung && <Check size={20} aria-hidden="true" className="text-tim" />}
+                                      {laSai && <X size={20} aria-hidden="true" className="text-danger" />}
+                                      <ChevronDown size={18} aria-hidden="true" className={`shrink-0 transition-transform duration-200 ${dangMo ? 'rotate-180' : ''}`} />
+                                  </button>
+                                  {dangMo && (
+                                      <div id={`${khungId}-${i}`} className="px-3 pb-3">
+                                          <p className="flex items-center gap-2">
+                                              <span className="font-semibold break-words">
+                                                  <TuDuc the={cua} />
+                                              </span>
+                                              <AudioButton text={cua.front} url={cua.audio ?? null} label={t('luyen.ngheTu', { tu: cua.front })} iconOnly />
+                                          </p>
+                                          {cua.explain && <p className="mt-1">{cua.explain}</p>}
+                                      </div>
+                                  )}
+                              </div>
+                          );
+                      })}
             </div>
             {chon !== null && (
                 <>
                     <BaoKetQua diem={dung ? 2 : 0} chu={dung ? t('luyen.dung') : t('luyen.chuaDung')} phu={dung ? undefined : t('luyen.banChon', { chu: dapAn.cacDapAn[chon] })} />
-                    <DapAnThe the={the} langs={langs} hienTu={false} sai={!dung} />
+                    <DapAnThe the={the} langs={langs} hienTu={false} sai={!dung} coGiaiThich={false} />
                     <NutDay nutRef={nutTiep} onClick={() => onTiep(dung ? 2 : 0)}>
                         {t('luyen.tiep')} <Kbd>{t('phim.enter')}</Kbd>
                     </NutDay>

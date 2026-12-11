@@ -3,6 +3,7 @@ import { lazy, Suspense, useEffect, useId, useRef, useState, type KeyboardEvent 
 import { Link, useParams } from 'react-router';
 import { Article, DongDang, tenSacThai, TuDuc } from '../components/Article';
 import { AudioButton } from '../components/AudioButton';
+import { GiaiThich } from '../components/GiaiThich';
 import { NutPhatAm } from '../components/ai/ChamPhatAm';
 import { CauBamDuoc } from '../components/CauBamDuoc';
 import { Sheet } from '../components/Shell';
@@ -315,6 +316,7 @@ function MeaningTab({ word }: { word: TheChiTiet }) {
                 )}
             </dl>
             {none && <p className="mt-4 text-ink-2">{t('theTu.tatNghia')}</p>}
+            <GiaiThich chu={word.explain} className="mt-4" />
 
             {word.note && (
                 <>

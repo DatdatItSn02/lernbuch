@@ -615,6 +615,8 @@ export const en: TuDien = {
         cotNghia: 'Meanings',
         ngheCau: 'Listen to the sentence',
         phimNghe: 'Alt+P to listen, Alt+S to listen slowly',
+        giaiThich: 'Explanation',
+        ngheTu: 'Listen: {tu}',
     },
     phim: {
         space: 'Space',

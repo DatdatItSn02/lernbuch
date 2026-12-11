@@ -208,7 +208,7 @@ final class NoiDung
         }
 
         $ids = array_keys($ds);
-        $nghia = self::nghia($ids);
+        [$nghia, $giai] = self::nghiaVaGiaiThich($ids);
         $audio = AmThanh::diaChi(array_map(fn (stdClass $t) => (string) $t->front, $ds));
         $dongTu = DongTu::cuaThe($ds);
         $muc = TienDoThe::muc($user, $ids);
@@ -236,6 +236,8 @@ final class NoiDung
                     'perf' => (string) $dongTu[$id]->perfect,
                 ]] : []),
                 ...(($sac = self::sacThai($t->extra ?? null)) !== null ? ['register' => $sac] : []),
+                // Việc từ, nghe, đọc C2: lời giải thích theo tiếng giao diện, chỉ có khi thẻ có
+                ...(isset($giai[$id]) ? ['explain' => $giai[$id]] : []),
                 ...(isset($muc[$id]) ? ['box' => $muc[$id]] : []),
                 // G5 tuần 1: thẻ tự viết của người học (chỉ chủ thẻ thấy)
                 ...(($t->owner_user_id ?? null) !== null ? ['own' => true] : []),
@@ -287,17 +289,44 @@ final class NoiDung
      */
     public static function nghia(array $ids): array
     {
-        $ra = [];
+        return self::nghiaVaGiaiThich($ids)[0];
+    }
+
+    /** Tiếng của lời giải thích thẻ: tiếng giao diện nếu là vi hay en, không thì en (việc từ, nghe, đọc C2). */
+    public static function tiengGiaiThich(): string
+    {
+        $l = app()->getLocale();
+
+        return in_array($l, ['vi', 'en'], true) ? $l : 'en';
+    }
+
+    /**
+     * Nghĩa mọi tiếng và lời giải thích (card_translations.note) theo tiếng giao diện, cùng một truy vấn.
+     * Thẻ không có lời giải thích tiếng đó thì không có trong mảng thứ hai (không lấy tiếng khác thay).
+     *
+     * @param  list<int>  $ids
+     * @return array{0: array<int, array<string, string>>, 1: array<int, string>}
+     */
+    public static function nghiaVaGiaiThich(array $ids): array
+    {
+        $nghia = [];
+        $giai = [];
 
         if ($ids === []) {
-            return $ra;
+            return [$nghia, $giai];
         }
 
-        foreach (DB::table('card_translations')->whereIn('card_id', $ids)->orderBy('lang')->get(['card_id', 'lang', 'meaning']) as $d) {
-            $ra[(int) $d->card_id][(string) $d->lang] = (string) $d->meaning;
+        $tieng = self::tiengGiaiThich();
+
+        foreach (DB::table('card_translations')->whereIn('card_id', $ids)->orderBy('lang')->get(['card_id', 'lang', 'meaning', 'note']) as $d) {
+            $nghia[(int) $d->card_id][(string) $d->lang] = (string) $d->meaning;
+
+            if ((string) $d->lang === $tieng && $d->note !== null && trim((string) $d->note) !== '') {
+                $giai[(int) $d->card_id] = (string) $d->note;
+            }
         }
 
-        return $ra;
+        return [$nghia, $giai];
     }
 
     /** Cột cần cho tóm tắt thẻ. @return list<string> */

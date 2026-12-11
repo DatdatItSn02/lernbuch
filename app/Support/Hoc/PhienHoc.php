@@ -4,6 +4,7 @@ namespace App\Support\Hoc;
 
 use App\Models\User;
 use App\Models\UserSetting;
+use App\Support\AmThanh;
 use App\Support\Goi\KhoaNoiDung;
 use App\Support\KhoaHoc;
 use App\Support\NoiDung;
@@ -511,7 +512,7 @@ final class PhienHoc
             }
         }
 
-        $nghia = NoiDung::nghia(array_map('intval', array_keys($kho + array_column($the, null, 'id'))));
+        [$nghia, $giai] = NoiDung::nghiaVaGiaiThich(array_map('intval', array_keys($kho + array_column($the, null, 'id'))));
         $ra = [];
 
         foreach ($the as $t) {
@@ -527,11 +528,25 @@ final class PhienHoc
                 $chon = [...$chon, ...self::tron(array_diff_key(array_filter($kho, $hopLe), $cungLoaiTu))];
             }
 
-            $ra[$id] = array_map(fn (stdClass $x) => ['id' => (int) $x->id, ...NoiDung::matTruoc($x), 'meanings' => (object) ($nghia[(int) $x->id] ?? [])],
-                array_slice($chon, 0, self::SO_NHIEU));
+            $ra[$id] = array_slice($chon, 0, self::SO_NHIEU);
         }
 
-        return $ra;
+        // Việc từ, nghe, đọc C2: mỗi đáp án kèm audio (một truy vấn cho cả phiên) và lời giải thích nếu có
+        $tuDung = [];
+
+        foreach ($ra as $ds) {
+            foreach ($ds as $x) {
+                $tuDung[(int) $x->id] = (string) $x->front;
+            }
+        }
+
+        $audio = AmThanh::diaChi($tuDung);
+
+        return array_map(fn (array $ds) => array_map(fn (stdClass $x) => [
+            'id' => (int) $x->id, ...NoiDung::matTruoc($x), 'meanings' => (object) ($nghia[(int) $x->id] ?? []),
+            'audio' => $audio[(int) $x->id] ?? null,
+            ...(isset($giai[(int) $x->id]) ? ['explain' => $giai[(int) $x->id]] : []),
+        ], $ds), $ra);
     }
 
     /**

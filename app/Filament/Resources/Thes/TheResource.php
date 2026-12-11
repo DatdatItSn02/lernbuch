@@ -98,9 +98,16 @@ class TheResource extends Resource
                 QuyenNoiDung::oTrangThai(),
             ]),
             Section::make('Nghĩa')->columns(3)->schema([
-                TextInput::make('nghia_vi')->label('Tiếng Việt')->required()->maxLength(500),
-                TextInput::make('nghia_en')->label('Tiếng Anh')->maxLength(500),
+                TextInput::make('nghia_vi')->label('Tiếng Việt')->required()->maxLength(500)->live(onBlur: true),
+                TextInput::make('nghia_en')->label('Tiếng Anh')->maxLength(500)->live(onBlur: true),
                 TextInput::make('nghia_zh')->label('Tiếng Trung')->maxLength(500),
+            ]),
+            // Việc từ, nghe, đọc C2: lời giải thích hiện khi người học trả lời Quiz và ở mặt sau thẻ; cần có nghĩa cùng tiếng
+            Section::make('Giải thích')->description('Một hai câu giúp người học phân biệt từ này (tối đa 300 ký tự). Để trống là không có.')->columns(2)->schema([
+                Textarea::make('giai_thich_vi')->label('Giải thích (tiếng Việt)')->rows(3)->maxLength(300)
+                    ->disabled(fn (Get $get) => blank($get('nghia_vi'))),
+                Textarea::make('giai_thich_en')->label('Giải thích (tiếng Anh)')->rows(3)->maxLength(300)
+                    ->disabled(fn (Get $get) => blank($get('nghia_en'))),
             ]),
             Section::make('Câu ví dụ')->description('Câu đầu tiên là câu chính (Đặt câu và Hỗn hợp dùng câu này). Tối đa '.CardExample::TOI_DA.' câu.')->schema([
                 Repeater::make('cau_vi_du')->hiddenLabel()

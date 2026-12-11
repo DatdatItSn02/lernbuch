@@ -88,6 +88,12 @@ describe('dựng câu hỏi', () => {
         expect(q.cacDapAn).toHaveLength(4);
         expect(new Set(q.cacDapAn).size).toBe(4);
         expect([...q.cacDapAn].sort()).toEqual([zahl.meanings.vi, 'đếm', 'số hai', 'số một'].sort());
+        // Việc từ, nghe, đọc C4: cua khớp từng ô; ô đúng là null; ô nhiễu là thẻ có nghĩa đó
+        expect(q.cua).toHaveLength(4);
+        q.cacDapAn.forEach((n, i) => {
+            if (n === q.dung) expect(q.cua[i]).toBeNull();
+            else expect(nghiaChinh(q.cua[i]!, LANGS)).toBe(n);
+        });
         // Tắt tiếng Việt: hỏi bằng nghĩa tiếng Anh
         expect(nghiaChinh(zahl, { vi: false, en: true, zh: false })).toBe(zahl.meanings.en);
         expect(nghiaChinh(zahl, { vi: false, en: false, zh: false })).toBe(zahl.meanings.vi);

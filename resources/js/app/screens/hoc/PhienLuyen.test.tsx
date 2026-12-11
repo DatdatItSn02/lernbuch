@@ -77,6 +77,52 @@ describe('Quiz', () => {
         await waitFor(() => expect(cham(goi)).toEqual([[10, 2, 'quiz'], [9, 0, 'quiz']]));
     });
 
+    // Việc từ, nghe, đọc C4: khung giải thích từng đáp án
+    it('sau khi chọn sai: đáp án đúng và đáp án đã chọn mở, hai ô kia gập; phím số, bấm mở gập; từ tiếng Đức, nút loa, lời giải thích; Enter sang câu tiếp', async () => {
+        const opts = [{ ...nhieu(90, 'eins', 'số một'), audio: '/a/eins.mp3', explain: 'Số đếm đầu tiên.' }, nhieu(91, 'zwei', 'số hai'), nhieu(92, 'drei', 'số ba')];
+        const the = { ...theHoc(9), explain: 'Động từ, khác "die Zahl" là danh từ.', options: opts };
+        moPhien('/hoc?che-do=quiz', phienMau([the, coNhieu(theHoc(10))], { mode: 'quiz' }));
+        const nhom = await screen.findByRole('group', { name: 'Các đáp án' });
+        const nut = () => within(nhom).getAllByRole('button').filter((b) => b.hasAttribute('aria-expanded') || b.hasAttribute('aria-keyshortcuts'));
+        expect(within(nhom).queryByText('Số đếm đầu tiên.')).toBeNull();
+        const oEins = nut().findIndex((b) => b.textContent?.includes('số một'));
+        const oDung = nut().findIndex((b) => b.textContent?.includes('đếm'));
+        key(String(oEins + 1));
+        expect(bao()).toContain('Chưa đúng');
+
+        const sau = () => within(nhom).getAllByRole('button').filter((b) => b.hasAttribute('aria-expanded'));
+        expect(sau()).toHaveLength(4);
+        expect(sau().map((b) => b.getAttribute('aria-expanded'))).toEqual(sau().map((_, i) => String(i === oEins || i === oDung)));
+        expect(within(nhom).getByText('Số đếm đầu tiên.')).toBeTruthy();
+        expect(within(nhom).getByRole('button', { name: 'Nghe: eins' })).toBeTruthy();
+        // Đáp án đúng: chính thẻ đang hỏi, lời giải thích của nó; DapAnThe bên dưới không lặp lại
+        expect(within(nhom).getByText('Động từ, khác "die Zahl" là danh từ.')).toBeTruthy();
+        expect(screen.getAllByText('Động từ, khác "die Zahl" là danh từ.')).toHaveLength(1);
+        expect(sau()[oDung].getAttribute('aria-controls')).toBeTruthy();
+        expect(document.getElementById(sau()[oDung].getAttribute('aria-controls')!)?.textContent).toContain('zählen');
+
+        // Ô không có lời giải thích vẫn có từ tiếng Đức
+        const oZwei = sau().findIndex((b) => b.textContent?.includes('số hai'));
+        key(String(oZwei + 1));
+        expect(sau()[oZwei].getAttribute('aria-expanded')).toBe('true');
+        expect(within(nhom).getByRole('button', { name: 'Nghe: zwei' })).toBeTruthy();
+        fireEvent.click(sau()[oEins]);
+        expect(within(nhom).queryByText('Số đếm đầu tiên.')).toBeNull();
+
+        key('Enter');
+        await waitFor(() => expect(within(screen.getByRole('group', { name: 'Các đáp án' })).getAllByRole('button').every((b) => !b.hasAttribute('aria-expanded'))).toBe(true));
+    });
+
+    it('Typing: phần đáp án có dòng giải thích khi thẻ có', async () => {
+        moPhien('/hoc?che-do=typing', phienMau([{ ...theHoc(10), explain: 'Danh từ giống cái.' }], { mode: 'typing' }));
+        const o = await screen.findByRole('textbox', { name: 'Câu trả lời' });
+        expect(screen.queryByText('Danh từ giống cái.')).toBeNull();
+        fireEvent.change(o, { target: { value: 'die Zahl' } });
+        fireEvent.keyDown(o, { key: 'Enter' });
+        expect(await screen.findByText('Danh từ giống cái.')).toBeTruthy();
+        expect(screen.getByText('Giải thích')).toBeTruthy();
+    });
+
     it('Esc thoát về Hôm nay; chế độ lạ trên đường dẫn thì học Flashcard', async () => {
         const goi = moPhien('/hoc?che-do=quiz', phienMau([coNhieu(theHoc(10))], { mode: 'quiz' }));
         await screen.findByRole('group', { name: 'Các đáp án' });

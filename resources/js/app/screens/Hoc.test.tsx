@@ -81,6 +81,12 @@ describe('Học: phiên flashcard từ máy chủ', () => {
         expect(where()).toBe('/chu-de/so-dem-tu-vung');
     });
 
+    it('việc từ, nghe, đọc C4: lật thẻ có lời giải thích thì thấy dưới nghĩa; chưa lật thì chưa thấy', async () => {
+        moPhien('/hoc', phienMau([{ ...theHoc(10), explain: 'Danh từ, khác zählen.' }]));
+        fireEvent.click(await screen.findByRole('button', { name: /Lật thẻ/ }));
+        expect(screen.getByText('Danh từ, khác zählen.')).toBeTruthy();
+    });
+
     it('bấm chuột: lật thì tiêu điểm vào đáp án, chấm xong thì vào nút Lật thẻ của thẻ mới', async () => {
         moPhien();
         fireEvent.click(await screen.findByRole('button', { name: /Lật thẻ/ }));

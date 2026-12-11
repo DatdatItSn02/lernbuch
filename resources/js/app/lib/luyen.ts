@@ -102,20 +102,24 @@ export function nghiaChinh(
     return thu.filter((l) => langs[l]).map((l) => the.meanings[l]).find(Boolean) ?? thu.map((l) => the.meanings[l]).find(Boolean) ?? '';
 }
 
-/** Quiz: nghĩa đúng và 3 nghĩa nhiễu khác nhau (bỏ nghĩa trùng), trộn thứ tự. */
-export function dapAnQuiz(the: TheHoc, langs: Record<NgonNguNghia, boolean>, r: Rnd = Math.random): { cacDapAn: string[]; dung: string } {
+/**
+ * Quiz: nghĩa đúng và 3 nghĩa nhiễu khác nhau (bỏ nghĩa trùng), trộn thứ tự. cua song song với cacDapAn: đáp án nhiễu của ô đó,
+ * null là đáp án đúng (chính thẻ đang hỏi).
+ */
+export function dapAnQuiz(the: TheHoc, langs: Record<NgonNguNghia, boolean>, r: Rnd = Math.random): { cacDapAn: string[]; dung: string; cua: (DapAnNhieu | null)[] } {
     const dung = nghiaChinh(the, langs);
     const da = new Set([dung]);
-    const sai: string[] = [];
+    const sai: [string, DapAnNhieu][] = [];
     for (const d of tron(the.options ?? [], r)) {
         const n = nghiaChinh(d, langs);
         if (n && !da.has(n)) {
             da.add(n);
-            sai.push(n);
+            sai.push([n, d]);
             if (sai.length === 3) break;
         }
     }
-    return { cacDapAn: tron([dung, ...sai], r), dung };
+    const ds = tron<[string, DapAnNhieu | null]>([[dung, null], ...sai], r);
+    return { cacDapAn: ds.map(([n]) => n), dung, cua: ds.map(([, d]) => d) };
 }
 
 /** Hỗn hợp: kiểu câu hỏi theo mức của thẻ như Lernbuch; Đặt câu chỉ khi thẻ có câu ví dụ. */

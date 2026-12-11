@@ -32,6 +32,8 @@ export type TheTomTat = {
     ai?: true;
     /** Mức thuộc 1–5 của người đang xem (thẻ đã học, không tạm ngưng). */
     box?: number;
+    /** Việc từ, nghe, đọc C2: lời giải thích theo tiếng giao diện; chỉ có khi thẻ có. */
+    explain?: string;
 };
 
 export type DemCap = { level: number; count: number };

@@ -17,7 +17,11 @@ export const XU: Record<CheDoCham, number> = { flashcard: 5, quiz: 10, listening
 export const laCheDo = (x: string | null): x is CheDo => !!x && (CAC_CHE_DO as readonly string[]).includes(x);
 
 /** Đáp án nhiễu (Quiz, Ghép cặp, Hỗn hợp): thẻ khác cùng loại thẻ, ưu tiên cùng loại từ và cùng chủ đề. */
-export type DapAnNhieu = Pick<TheTomTat, 'id' | 'front' | 'article' | 'word' | 'gender' | 'meanings'>;
+export type DapAnNhieu = Pick<TheTomTat, 'id' | 'front' | 'article' | 'word' | 'gender' | 'meanings'> & {
+    /** Việc từ, nghe, đọc C3: đọc từ của đáp án; bản cũ không có. */
+    audio?: string | null;
+    explain?: string;
+};
 
 /** Thẻ trong phiên: tóm tắt, câu ví dụ chính, chủ đề, mức hiện tại (0 = từ mới). */
 export type TheHoc = TheTomTat & {

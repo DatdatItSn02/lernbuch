@@ -19,6 +19,9 @@ class EditThe extends EditRecord
 {
     protected static string $resource = TheResource::class;
 
+    /** Tiếng có ô giải thích (card_translations.note). */
+    public const TIENG_GIAI_THICH = ['vi', 'en'];
+
     /**
      * @param  array<string, mixed>  $data
      * @return array<string, mixed>
@@ -30,6 +33,10 @@ class EditThe extends EditRecord
 
         foreach (array_keys(Card::THU_TIENG) as $l) {
             $data['nghia_'.$l] = $nghia[$l] ?? null;
+        }
+
+        foreach (self::TIENG_GIAI_THICH as $l) {
+            $data['giai_thich_'.$l] = DB::table('card_translations')->where('card_id', $the->id)->where('lang', $l)->value('note');
         }
 
         $data['cau_vi_du'] = $the->examples()->get()->map(fn (CardExample $c) => [
@@ -52,6 +59,16 @@ class EditThe extends EditRecord
             unset($data['nghia_'.$l]);
         }
 
+        // Ô khoá (thiếu nghĩa cùng tiếng) không gửi lên: không đụng tới lời giải thích của tiếng đó
+        $giai = [];
+
+        foreach (self::TIENG_GIAI_THICH as $l) {
+            if (array_key_exists('giai_thich_'.$l, $data)) {
+                $giai[$l] = trim((string) $data['giai_thich_'.$l]);
+            }
+            unset($data['giai_thich_'.$l]);
+        }
+
         /** @var array<int|string, array<string, mixed>> $cauNhap */
         $cauNhap = is_array($data['cau_vi_du'] ?? null) ? $data['cau_vi_du'] : [];
         unset($data['cau_vi_du']);
@@ -61,10 +78,11 @@ class EditThe extends EditRecord
             'en' => trim((string) ($c['en'] ?? '')),
         ], $cauNhap));
 
-        DB::transaction(function () use ($record, $data, $nghia, $cau): void {
+        DB::transaction(function () use ($record, $data, $nghia, $giai, $cau): void {
             $chuDeTruoc = $record->topic_id;
             $record->update($data);
             $this->luuNghia($record, $nghia);
+            $this->luuGiaiThich($record, $giai);
             $this->luuCau($record, $cau);
             $record->tinhChuTim();
             Topic::demLaiThe($chuDeTruoc);
@@ -107,6 +125,30 @@ class EditThe extends EditRecord
         }
 
         NhatKy::ghi('card.meanings', $the, $truoc, $sau);
+    }
+
+    /** @param  array<string, string>  $giai  thứ tiếng → lời giải thích (rỗng là xoá) */
+    private function luuGiaiThich(Card $the, array $giai): void
+    {
+        $truoc = [];
+        $sau = [];
+
+        foreach ($giai as $l => $chu) {
+            $cu = DB::table('card_translations')->where('card_id', $the->id)->where('lang', $l)->first(['note']);
+
+            if ($cu === null || (string) ($cu->note ?? '') === $chu) {
+                continue;
+            }
+
+            DB::table('card_translations')->where('card_id', $the->id)->where('lang', $l)
+                ->update(['note' => $chu === '' ? null : $chu, 'updated_at' => now()->getTimestamp(), 'updated_by' => NhatKy::nguoiLam()?->id]);
+            $truoc[$l] = $cu->note;
+            $sau[$l] = $chu === '' ? null : $chu;
+        }
+
+        if ($sau !== []) {
+            NhatKy::ghi('card.explain', $the, $truoc, $sau);
+        }
     }
 
     /** @param  list<array{sentence: string, vi: string, en: string}>  $cau */

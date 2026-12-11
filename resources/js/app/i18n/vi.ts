@@ -613,6 +613,8 @@ export const vi = {
         cotNghia: 'Nghĩa',
         ngheCau: 'Nghe câu',
         phimNghe: 'Alt+P nghe, Alt+S nghe chậm',
+        giaiThich: 'Giải thích',
+        ngheTu: 'Nghe: {tu}',
     },
     phim: {
         space: 'Space',

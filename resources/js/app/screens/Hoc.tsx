@@ -5,6 +5,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { DongDang, tenSacThai, TuDuc } from '../components/Article';
 import { AudioButton } from '../components/AudioButton';
+import { GiaiThich } from '../components/GiaiThich';
 import { Kbd } from '../components/Kbd';
 import { LevelIcon } from '../components/LevelIcon';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
@@ -380,6 +381,7 @@ function Card(props: {
                                         </p>
                                     ))}
                                     {nghia.length === 0 && <p className="text-ink-2">{t('hoc.tatNghia')}</p>}
+                                    <GiaiThich chu={card.explain} />
                                     {example && (
                                         <div className="mt-5 flex items-start gap-3">
                                             <AudioButton text={example.sentence} label={t('nghe.viDu')} shortcut="E" iconOnly />

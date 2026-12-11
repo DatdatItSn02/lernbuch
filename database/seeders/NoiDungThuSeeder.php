@@ -85,6 +85,7 @@ class NoiDungThuSeeder extends Seeder
         self::baiNgheMau();
         self::baiDocMau();
         self::baiDocBonLoai();
+        self::giaiThichMau();
         self::deVietMau();
         self::deNoiMau();
         self::cauHoiNgheMau();
@@ -252,6 +253,25 @@ class NoiDungThuSeeder extends Seeder
             'questions' => [],
         ],
     ];
+
+    /** Lời giải thích mẫu (việc từ, nghe, đọc C3, e2e tu-nghe-doc.spec.ts): mặt trước thẻ => lời tiếng Việt. */
+    public const GIAI_THICH_MAU = [
+        'die Zahl' => 'Danh từ: con số. Khác "zählen" là động từ đếm.',
+        'zählen' => 'Động từ: đếm. Khác "zahlen" (không có umlaut) là trả tiền.',
+        'zahlen' => 'Động từ: trả tiền. Khác "zählen" (có umlaut) là đếm.',
+    ];
+
+    /** Ghi lời giải thích mẫu cho vài thẻ đã có (chỉ khi note đang trống). */
+    public static function giaiThichMau(): void
+    {
+        foreach (self::GIAI_THICH_MAU as $front => $chu) {
+            $id = DB::table('cards')->whereNull('owner_user_id')->where('front', $front)->value('id');
+
+            if ($id !== null) {
+                DB::table('card_translations')->where('card_id', $id)->where('lang', 'vi')->whereNull('note')->update(['note' => $chu]);
+            }
+        }
+    }
 
     /** Bài đọc có đủ bốn loại câu hỏi (việc từ, nghe, đọc B6, e2e tu-nghe-doc.spec.ts). */
     public const BAI_BON_LOAI = 'Ein Tag im Park';

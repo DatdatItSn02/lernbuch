@@ -45,6 +45,17 @@ describe('Thẻ từ (API)', () => {
         expect(within(panel).getByText('Số nhiều giống số ít: ein Brötchen, zwei Brötchen.').className).toContain('font-hand');
     });
 
+    it('việc từ, nghe, đọc C4: có lời giải thích thì hiện dưới nghĩa; không có thì không có dòng Giải thích', async () => {
+        await mo(1, tuyenThe(1, { explain: 'Bánh mì nhỏ, ổ tròn.' }));
+        expect(within(screen.getByRole('tabpanel')).getByText('Bánh mì nhỏ, ổ tròn.')).toBeTruthy();
+        expect(within(screen.getByRole('tabpanel')).getByText('Giải thích')).toBeTruthy();
+    });
+
+    it('việc từ, nghe, đọc C4: thẻ không có lời giải thích thì không có dòng Giải thích', async () => {
+        await mo(2);
+        expect(screen.queryByText('Giải thích')).toBeNull();
+    });
+
     it('tắt EN thì ẩn nghĩa và bản dịch tiếng Anh; tắt cả ba thì nhắc bật lại', async () => {
         await mo(1);
         fireEvent.click(screen.getByRole('button', { name: 'EN (tiếng Anh)' }));
