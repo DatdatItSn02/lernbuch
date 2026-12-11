@@ -117,7 +117,7 @@ Thêm vào cuối `i18n/vi.ts`, `en.ts` (chỉ thêm): nhóm `hocL`: `soNhieu` "
 - [x] 5. `PhienLuyen.tsx`: `KhungThe` chọn theo giao diện, `DapAnThe`. `screens/hoc/PhienLuyenL.test.tsx` (mục 3).
 - [x] 6. `tests/e2e/giao-dien-l.spec.ts` (mục 3).
 - [x] 7. Tài liệu: một dòng "Phiên học L" thêm vào bảng "Có thêm từ đợt 4 của giao diện L" trong `docs/huong-dan-lam-viec.md` (đổi tên bảng thành "đợt 4 và 4b"); bảng đợt trong `docs/viec-giao-dien-l.md`; `docs/phoi-hop.md`.
-- [ ] 8. Đẩy với `[anh]`, đọc CI (php và web).
+- [x] 8. Đẩy với `[anh]`, đọc CI (php và web).
 
 ## 3. Test
 
