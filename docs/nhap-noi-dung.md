@@ -86,3 +86,7 @@ Luật của file `lernbuch-module`:
 - Mỗi lần nhập thật ghi một dòng nhật ký `nhap_module.<mã>` (số tạo, số trùng, tên file).
 
 Thứ tự nhập khi dựng lại kho (vì đề luyện, lộ trình trỏ tới nội dung đã có): chủ đề, thẻ, ngữ pháp, bài tập, động từ → bài đọc, bài nghe, đề viết, đề nói → đề luyện → lộ trình. Ở đề luyện, `ref` là tên đúng của bài hay đề; ở lộ trình, ngữ pháp theo slug, chủ đề nhỏ theo `@mã`, loại khác theo tên.
+
+## Ảnh mỗi ngày
+
+`php artisan app:nap-anh-ngay [file]` (mặc định `database/data/anh-ngay.json`) nạp ảnh kèm tối đa 3 từ: mỗi mục có `code`, `title_vi`, `url` (https hoặc đường dẫn trong repo), `words` (`front`, `vi`); chạy lại thì cập nhật theo `code`, không tải lại ảnh (trừ `--tai-lai`); `--bat` bật ảnh đủ điều kiện, `--thu` chỉ in sẽ làm gì. Ảnh tải tay và lịch 15 ngày ở trang quản trị "Ảnh mỗi ngày".

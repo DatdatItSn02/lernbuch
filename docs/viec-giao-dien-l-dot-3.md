@@ -176,8 +176,8 @@ Chữ quản trị viết tiếng Việt thẳng trong PHP.
 - [x] 8. `AnhNgayResource` (ba trang: danh sách, tạo, sửa), view xem trước, trang `LichAnhNgay`.
 - [x] 9. `deploy/remote-deploy.sh`, `deploy/test_remote.py`.
 - [x] 10. `tests/Feature/AnhNgayQuanTriTest.php`; `.github/scripts/web-checks.sh`: sau bước tạo database thêm `php artisan app:nap-anh-ngay tests/fixtures/anh-ngay/manifest-thu.json --bat`; `tests/e2e/quan-tri.spec.ts`: thêm ba trang (`/admin/anh-ngays`, `/admin/anh-ngays/create`, `/admin/anh-ngays/lich`); `tests/e2e/giao-dien-l.spec.ts`: test trang chủ L có ảnh của ngày (mục 3).
-- [ ] 11. Tài liệu: bảng "**Có thêm từ đợt 3 của giao diện L**" trong `docs/huong-dan-lam-viec.md` (bốn dòng: bảng và model; `KhoAnhNgay` và thư mục dùng chung; `AnhNgay` và hai lệnh; quản trị), bảng đợt trong `docs/viec-giao-dien-l.md`, `docs/phoi-hop.md`, một dòng trong `docs/nhap-noi-dung.md` về `app:nap-anh-ngay`.
-- [ ] 12. Đẩy với `[anh]`; chạy `dien-tap` trên nhánh, đọc báo cáo.
+- [x] 11. Tài liệu: bảng "**Có thêm từ đợt 3 của giao diện L**" trong `docs/huong-dan-lam-viec.md` (bốn dòng: bảng và model; `KhoAnhNgay` và thư mục dùng chung; `AnhNgay` và hai lệnh; quản trị), bảng đợt trong `docs/viec-giao-dien-l.md`, `docs/phoi-hop.md`, một dòng trong `docs/nhap-noi-dung.md` về `app:nap-anh-ngay`.
+- [x] 12. Đẩy với `[anh]`; chạy `dien-tap` trên nhánh, đọc báo cáo.
 
 ## 3. Test
 
@@ -216,3 +216,6 @@ Mọi test có file dùng `Storage::fake('anh-ngay')`. Thiếu GD thì các test
 - Opus, lúc làm: `cuaNgay` ghi dòng mới bằng `insertOrIgnore` (không phải `upsert`), và thay dòng có ảnh hỏng bằng `update` có điều kiện ảnh cũ; như vậy hai yêu cầu cùng lúc thật sự đọc lại cùng một ảnh (với `upsert`, yêu cầu sau đè yêu cầu trước).
 - Opus, lúc làm: kho ít ảnh mà lịch hai phía đã kín (vd 2 ảnh, ngày giữa hai ngày đã có) thì chỉ tránh hai ngày kề; vẫn không được thì bốc trong mọi ảnh.
 - Opus, lúc làm: hàm dùng chung `taoAnhNgay()` thêm ở cuối `tests/Pest.php`; `gd` thêm cả vào job deploy của `ci.yml` (không ảnh hưởng gì).
+- Opus, lúc làm: bề rộng của ảnh **mới tải** được kiểm lúc lưu (`LuuAnhNgay`, đọc file tạm trước khi ghi gì), không ở luật của ô trạng thái, vì luật của ô không đọc được file Livewire đang giữ; lỗi vẫn hiện ở ô trạng thái. Ảnh đã có thì luật của ô kiểm như file này ghi.
+- Opus, lúc làm: `daily_photo_days.updated_by` thêm chỉ mục `ix_dpdays_updated_by` (quy ước của `test_schema.py`: mọi cột `*_by` có chỉ mục); số bảng trong `tools/schema/test_compare_schema.py` đổi 112 thành 115 (ba bảng mới), đây là test cũ duy nhất phải sửa.
+- Opus, lúc làm: nút ở trang lịch với ngày ngoài 15 ngày thì không làm gì (không báo lỗi 422), để Livewire không vỡ trang.

@@ -469,12 +469,22 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Trang chủ L | `resources/views/trang-chu-l.blade.php`, `TrangChuController::view` | Ảnh nền tuỳ chọn `public/anh/trang-chu-l.jpg`; giữ dòng `Bản …` (bước deploy dò); test `TrangChuLTest` |
 | Lớp `lb-*` | cuối `resources/css/app.css`: `lb-logo` (chữ logo), `lb-dau` (đầu trang nền ngà), `lb-vo` (bỏ lề vở), `lb-le` (lề đỏ) | Chỉ có tác dụng khi `<html data-skin="l">`; giao diện cũ không đổi |
 
+**Có thêm từ đợt 3 của giao diện L** (`docs/viec-giao-dien-l-dot-3.md`)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Bảng và model ảnh mỗi ngày | `daily_photos`, `daily_photo_words`, `daily_photo_days` (migration `2027_04_13_000001_anh_moi_ngay.php`); `App\Models\DailyPhoto`, `DailyPhotoWord`; cấu hình `config/anh_ngay.php` | Ngày là nhãn `YYYYMMDD` (INT), không theo múi giờ; lưu hay xoá ảnh, từ tự xoá nhớ đệm; helper test `taoAnhNgay` ở `tests/Pest.php` |
+| File ảnh | `App\Support\AnhNgay\KhoAnhNgay` (`nhan`, `url`, `xoaFile`), ổ `anh-ngay` (`public/anh-ngay`) | Ba cỡ 1920, 960, 480 bằng GD (không phóng to); không có GD thì một file; trần `tran_mb`. Deploy giữ `shared/anh-ngay` cho mọi bản; CI cần extension `gd` |
+| Lịch và hai lệnh | `App\Support\AnhNgay\AnhNgay` (`cuaNgay`, `homNay`, `ghim`, `bocLai`, `xepTruoc`, `goi`); `app:xep-anh-ngay` (lịch chạy 16:43 hằng ngày), `app:nap-anh-ngay` | Cùng một ảnh cho mọi người trong một ngày lịch; ngày của người học theo múi giờ của họ (`GET /api/v1/anh-hom-nay`), khách theo `mui_gio_khach`; trang chủ L đọc `AnhNgay::homNay` |
+| Quản trị | `app/Filament/Resources/AnhNgays/**` (danh sách, tạo, sửa, trang `LichAnhNgay`), view `resources/views/filament/anh-ngay/*` | Bật ảnh đòi ảnh rộng từ 1600px, mô tả, ít nhất một từ (`AnhNgayResource::conThieu`, ảnh mới tải kiểm lúc lưu ở `LuuAnhNgay`); test `AnhNgayQuanTriTest` |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**
 
 - `GET doc/{id}` không bao giờ có `answer`, `evidence`, `distractors`; thứ tự lựa chọn tính từ mã câu (`BaiDoc::luaChon`, md5), nên giữ nguyên qua các lần gọi. Test so lựa chọn theo tên, đừng theo vị trí.
 - Vitest với `vi.useFakeTimers({ toFake: [..., 'setInterval'] })`: `findBy...` của testing-library dò lại bằng `setInterval` (đang bị giả) nên có thể không bao giờ thấy phần tử mới trên máy CI bận; dùng `vi.waitFor(...)` (tự đẩy đồng hồ giả).
+- Filament truyền tham số closure theo tên: `$query` (`defaultSort`, `modifyQueryUsing`), `$record` (`state`, `description` của cột); đặt tên khác thì nhận đối tượng rỗng và trang danh sách hỏng ("newQueryWithoutRelationships() on null").
 - Filament `->defaultSort(closure)` của bảng: tham số phải tên `$query` (Filament truyền theo tên); đặt tên khác thì nhận null và trang danh sách hỏng.
 - Filament: luật `rules([closure])` không chạy khi ô trống; điều kiện "bắt buộc khi xuất bản" phải dùng `required(fn (Get $get) => ...)`. Mô tả hộp xác nhận kiểm bằng `assertActionExists('ten', fn (Action $a) => str_contains((string) $a->getModalDescription(), ...))`, đừng `assertSee` (hộp chưa vẽ).
 - Pest: dataset là closure mà tham số test gõ kiểu `Closure` thì Pest truyền nguyên closure, không gọi trước; đừng bọc thêm `fn () =>`.
