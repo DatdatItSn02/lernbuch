@@ -520,7 +520,7 @@ dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	bật khi thiếu mô tả, thi�
 dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	tải file không phải ảnh: lỗi, không tạo bản ghi
 dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	sửa: đổi thứ tự và toạ độ từ được lưu; hai từ chính thì giữ dòng đầu; xem trước có chấm số
 dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	danh sách: hàng loạt "Bật" bỏ qua ảnh thiếu điều kiện; "Tắt"
-dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	lịch: 15 dòng; Đổi ảnh ghim đúng ngày; Bỏ ghim; Bốc lại
+hong	pest	-	tests/Feature/AnhNgayQuanTriTest.php	lịch: 15 dòng; Đổi ảnh ghim đúng ngày; Bỏ ghim; Bốc lại
 dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	xoá ảnh: file mất, lịch từ hôm nay bỏ
 dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	chưa đăng nhập: 401 có mã chua_dang_nhap, lời nhắn tiếng Việt, không lộ dữ liệu
 dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	chưa xác minh email: 403 có mã chua_xac_minh
