@@ -85,7 +85,7 @@ it('đề viết: bảng tiêu chí mặc định khi không có; mã trùng, t�
     expect(NhapModule::chay($bo, fileModule($bo), $this->nv, false)['tao'])->toBe(2);
     $tieuChi = fn (string $ten) => json_decode((string) DB::table('writing_tasks')->where('title', $ten)->value('criteria'), true);
     expect(array_column($tieuChi('E-Mail an einen Freund: Einladung'), 'code'))->toBe(['task', 'coherence', 'vocab', 'grammar'])
-        ->and($tieuChi('Beschwerde an den Vermieter')[1])->toBe(['code' => 'register', 'name' => 'Văn phong trang trọng', 'max' => 5, 'desc' => '']);
+        ->and($tieuChi('Beschwerde an den Vermieter')[1])->toEqual(['code' => 'register', 'name' => 'Văn phong trang trọng', 'max' => 5, 'desc' => '']);
 
     $muc = ['title' => 'Mới', 'prompt' => 'Schreiben Sie.'];
     $tc = fn (array $c) => $muc + ['criteria' => $c];
