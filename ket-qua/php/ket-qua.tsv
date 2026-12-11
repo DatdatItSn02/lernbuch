@@ -1053,6 +1053,22 @@ dat	pest	-	tests/Feature/DungLuongTest.php	không đo được database thì bá
 dat	pest	-	tests/Feature/DungThuTest.php	mặc định tắt: trial null, POST 409 hoặc 403
 dat	pest	-	tests/Feature/DungThuTest.php	bật: GET goi có trial; POST tạo dòng trialing đúng hạn, reminded_stage 1, GET toi ra bậc 2
 dat	pest	-	tests/Feature/DungThuTest.php	lỗi: lần hai 409; người từng có gói (đã hết hạn, đã thu hồi) 409; khách, nhân viên, bán tắt 403; công tắc bật thì trial null
+dat	pest	-	tests/Feature/GiaoDienTest.php	chưa có dòng settings: giao diện cũ ở mọi trang, không data-skin, màu thanh cũ
+dat	pest	-	tests/Feature/GiaoDienTest.php	quản trị cao nhất bật giao diện L: mọi trang, cả app học, có data-skin="l" và màu thanh mới
+dat	pest	-	tests/Feature/GiaoDienTest.php	giao diện chung cũ, cookie xem thử l: trang thường đổi, trang công khai không đổi
+dat	pest	-	tests/Feature/GiaoDienTest.php	giao diện chung L, cookie xem thử cu: trang thường về giao diện cũ, trang công khai vẫn L
+dat	pest	-	tests/Feature/GiaoDienTest.php	cookie giá trị lạ thì theo giao diện chung with data set "('x')"
+dat	pest	-	tests/Feature/GiaoDienTest.php	cookie giá trị lạ thì theo giao diện chung with data set "('')"
+dat	pest	-	tests/Feature/GiaoDienTest.php	cookie giá trị lạ thì theo giao diện chung with data set "('L')"
+dat	pest	-	tests/Feature/GiaoDienTest.php	dòng settings giá trị lạ thì giao diện cũ with data set "('xanh')"
+dat	pest	-	tests/Feature/GiaoDienTest.php	dòng settings giá trị lạ thì giao diện cũ with data set "(true)"
+dat	pest	-	tests/Feature/GiaoDienTest.php	dòng settings giá trị lạ thì giao diện cũ with data set "(null)"
+dat	pest	-	tests/Feature/GiaoDienTest.php	dòng settings giá trị lạ thì giao diện cũ with data set "('L')"
+dat	pest	-	tests/Feature/GiaoDienTest.php	GET /giao-dien/{ma}: ghi, xoá cookie; mã lạ 404; chỉ quay về trang trước cùng máy chủ
+dat	pest	-	tests/Feature/GiaoDienTest.php	lưu bằng người không phải quản trị cao nhất: ném lỗi, không ghi gì; cùng giá trị: không nhật ký; mã lạ: ném lỗi
+dat	pest	-	tests/Feature/GiaoDienTest.php	trang quản trị: quản trị cao nhất mở được, bấm nút đổi và ghi nhật ký; bấm lần nữa đổi lại
+dat	pest	-	tests/Feature/GiaoDienTest.php	vai trò khác (kể cả admin) và người học: 403, không thấy mục
+dat	pest	-	tests/Feature/GiaoDienTest.php	giao diện L bật: trang đăng nhập quản trị không có data-skin
 dat	pest	-	tests/Feature/GoiApiTest.php	GET goi: đủ khoá, so sánh đúng số trong database, sửa số thì đổi theo; chưa gói nào đang bán thì offers rỗng
 dat	pest	-	tests/Feature/GoiApiTest.php	khách xem thử gọi được GET goi
 dat	pest	-	tests/Feature/GoiApiTest.php	AI theo gói: mở cho mọi người từ 18 tuổi, công tắc tắt: Free theo hạn của Free, Premium theo hạn của Premium (không bị trần giai đoạn thử)
