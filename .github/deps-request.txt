@@ -1,1 +1,0 @@
-update laravel/framework --with-all-dependencies
