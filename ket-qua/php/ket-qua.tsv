@@ -1190,6 +1190,10 @@ dat	pest	-	tests/Feature/HocApiTest.php	mục tiêu ngày: đủ số thẻ thì
 dat	pest	-	tests/Feature/HocApiTest.php	người mới mở Hôm nay: mọi số bằng 0, 14 ngày, chủ đề đang học là chủ đề đầu tiên
 dat	pest	-	tests/Feature/HocApiTest.php	trang chủ đề có tiến độ của người học: đến hạn, chưa học, số thẻ theo mức
 dat	pest	-	tests/Feature/HocApiTest.php	chưa đăng nhập thì 401
+dat	pest	-	tests/Feature/HocCacTuTest.php	hai thẻ, một đã học (chưa tới hạn) một chưa: 1 ôn 1 mới, giữ thứ tự, phiên không có chủ đề, chủ đề đang học không đổi
+dat	pest	-	tests/Feature/HocCacTuTest.php	thẻ nháp, thẻ riêng của người khác, mã không có: bị bỏ, không lỗi
+dat	pest	-	tests/Feature/HocCacTuTest.php	4 mã, mã trùng, đi cùng chủ đề hay chỉ ôn: 422
+dat	pest	-	tests/Feature/HocCacTuTest.php	theo gói: chế độ ngoài gói 403 can_goi; thẻ ở chủ đề khoá bị bỏ
 dat	pest	-	tests/Feature/HocOfflineTest.php	service worker ở /sw.js: không cần đăng nhập, không lưu đệm, phiên bản theo bản build
 dat	pest	-	tests/Feature/HocOfflineTest.php	tải chủ đề: mọi thẻ người học xem được theo thứ tự trong chủ đề, kèm câu ví dụ, mức, hạn ôn, đáp án nhiễu
 dat	pest	-	tests/Feature/HocOfflineTest.php	tải chủ đề: chủ đề không có, đã ẩn hay không phải chủ đề nhỏ thì 404; chưa đăng nhập thì 401; không ghi gì
