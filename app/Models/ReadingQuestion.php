@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Filament\Resources\BaiDocs\RelationManagers\CauHoiRelationManager;
 use App\Support\GhiNhatKy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -14,9 +15,11 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property int $id
  * @property int $text_id
  * @property string $kind
+ * @property string $type
  * @property string $question
  * @property string $answer
  * @property list<string> $distractors
+ * @property list<string>|null $items
  * @property string|null $evidence
  * @property string $origin
  * @property string $status
@@ -31,14 +34,96 @@ class ReadingQuestion extends Model
 
     public const GOC = ['manual' => 'Tự viết', 'ai' => 'AI'];
 
+    /** Loại câu hỏi (việc từ, nghe, đọc B1). */
+    public const LOAI = ['choice' => 'Chọn đáp án', 'tfn' => 'Đúng / Sai / Không có trong bài', 'order' => 'Sắp xếp câu', 'gap' => 'Điền từ'];
+
+    /** Ba đáp án của câu Đúng / Sai / Không có trong bài, đúng thứ tự hiện cho người học. */
+    public const TFN = ['richtig', 'falsch', 'nicht'];
+
+    /** Chỗ trống trong câu Điền từ. */
+    public const CHO_TRONG = '___';
+
+    public const ORDER_IT = 3;
+
+    public const ORDER_NHIEU = 6;
+
+    public const GAP_KHAC_TOI_DA = 3;
+
     protected $dateFormat = 'U';
 
-    protected $fillable = ['text_id', 'sort', 'kind', 'question', 'answer', 'distractors', 'evidence', 'origin', 'status'];
+    protected $fillable = ['text_id', 'sort', 'kind', 'type', 'question', 'answer', 'distractors', 'items', 'evidence', 'origin', 'status'];
 
     /** @return array<string, string> */
     protected function casts(): array
     {
-        return ['distractors' => 'array', 'sort' => 'integer', 'text_id' => 'integer', 'reviewed_at' => 'integer', 'reviewed_by' => 'integer'];
+        return ['distractors' => 'array', 'items' => 'array', 'sort' => 'integer', 'text_id' => 'integer', 'reviewed_at' => 'integer', 'reviewed_by' => 'integer'];
+    }
+
+    /**
+     * Lỗi theo dạng câu hỏi (ô => lời báo); rỗng là hợp lệ. Dùng ở form quản trị, bộ nhập JSON và test.
+     *
+     * @param  array<string, mixed>  $d  type, question, answer, distractors, items
+     * @return array<string, string>
+     */
+    public static function loiDang(array $d): array
+    {
+        $loai = is_string($d['type'] ?? null) && $d['type'] !== '' ? $d['type'] : 'choice';
+        $hoi = trim(is_string($d['question'] ?? null) ? $d['question'] : '');
+        $dapAn = trim(is_string($d['answer'] ?? null) ? $d['answer'] : '');
+        $sach = fn (mixed $ds): array => is_array($ds) ? array_values(array_filter(array_map(fn ($v) => is_scalar($v) ? trim((string) $v) : '', $ds), fn (string $v) => $v !== '')) : [];
+        $muc = $sach($d['items'] ?? null);
+        $loi = [];
+
+        if (! array_key_exists($loai, self::LOAI)) {
+            return ['type' => 'Loại câu hỏi không hợp lệ.'];
+        }
+
+        if ($hoi === '') {
+            $loi['question'] = 'Cần có câu hỏi.';
+        } elseif (mb_strlen($hoi) > 300) {
+            $loi['question'] = 'Câu hỏi tối đa 300 ký tự.';
+        }
+
+        switch ($loai) {
+            case 'choice':
+                if ($dapAn === '' || mb_strlen($dapAn) > 200) {
+                    $loi['answer'] = 'Đáp án đúng cần 1 đến 200 ký tự.';
+                }
+                $sai = CauHoiRelationManager::kiemLuaChonSai($dapAn, is_array($d['distractors'] ?? null) ? $d['distractors'] : []);
+                if ($sai !== null) {
+                    $loi['distractors'] = $sai;
+                }
+                break;
+            case 'tfn':
+                if (! in_array($dapAn, self::TFN, true)) {
+                    $loi['answer'] = 'Đáp án phải là richtig, falsch hoặc nicht.';
+                }
+                break;
+            case 'order':
+                if (count($muc) < self::ORDER_IT || count($muc) > self::ORDER_NHIEU) {
+                    $loi['items'] = 'Cần 3 đến 6 câu để sắp xếp.';
+                } elseif (count(array_unique(array_map('mb_strtolower', $muc))) !== count($muc)) {
+                    $loi['items'] = 'Các câu không được trùng nhau.';
+                } elseif (array_filter($muc, fn (string $v) => mb_strlen($v) > 200) !== []) {
+                    $loi['items'] = 'Mỗi câu tối đa 200 ký tự.';
+                }
+                break;
+            case 'gap':
+                if (substr_count($hoi, self::CHO_TRONG) !== 1) {
+                    $loi['question'] = 'Câu cần đúng một chỗ trống ___ (ba gạch dưới).';
+                }
+                if ($dapAn === '' || mb_strlen($dapAn) > 200) {
+                    $loi['answer'] = 'Từ đúng cần 1 đến 200 ký tự.';
+                }
+                if (count($muc) > self::GAP_KHAC_TOI_DA) {
+                    $loi['items'] = 'Tối đa 3 đáp án khác.';
+                } elseif (array_filter($muc, fn (string $v) => mb_strlen($v) > 200) !== []) {
+                    $loi['items'] = 'Mỗi đáp án khác tối đa 200 ký tự.';
+                }
+                break;
+        }
+
+        return $loi;
     }
 
     /** @return BelongsTo<ReadingText, $this> */
@@ -54,6 +139,17 @@ class ReadingQuestion extends Model
             $q->answer = trim((string) $q->answer);
             $q->evidence = filled($q->evidence) ? trim((string) $q->evidence) : null;
             $q->distractors = array_values(array_filter(array_map(fn ($v) => trim((string) $v), (array) $q->distractors), fn (string $v) => $v !== ''));
+            $q->type = filled($q->type) ? (string) $q->type : 'choice';
+
+            // Dạng không dùng lựa chọn sai thì để []; order không có đáp án chữ; choice, tfn không có items
+            if ($q->type !== 'choice') {
+                $q->distractors = [];
+            }
+            if ($q->type === 'order') {
+                $q->answer = '';
+            }
+            $muc = array_values(array_filter(array_map(fn ($v) => trim((string) $v), (array) ($q->items ?? [])), fn (string $v) => $v !== ''));
+            $q->items = in_array($q->type, ['order', 'gap'], true) && $muc !== [] ? $muc : null;
 
             if ($q->status === 'published' && ($q->isDirty('status') || ! $q->exists)) {
                 $q->reviewed_at = now()->getTimestamp();
