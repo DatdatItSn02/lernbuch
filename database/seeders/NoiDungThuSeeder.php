@@ -84,6 +84,7 @@ class NoiDungThuSeeder extends Seeder
         self::tienDoMau();
         self::baiNgheMau();
         self::baiDocMau();
+        self::baiDocBonLoai();
         self::deVietMau();
         self::deNoiMau();
         self::cauHoiNgheMau();
@@ -251,6 +252,41 @@ class NoiDungThuSeeder extends Seeder
             'questions' => [],
         ],
     ];
+
+    /** Bài đọc có đủ bốn loại câu hỏi (việc từ, nghe, đọc B6, e2e tu-nghe-doc.spec.ts). */
+    public const BAI_BON_LOAI = 'Ein Tag im Park';
+
+    /** Bài "Ein Tag im Park" với bốn câu đã xuất bản, mỗi loại một câu. Chạy lại không nhân đôi. */
+    public static function baiDocBonLoai(): void
+    {
+        if (DB::table('reading_texts')->where('lang', NoiDung::LANG)->where('title', self::BAI_BON_LOAI)->exists()) {
+            return;
+        }
+
+        $bay = time();
+        $nguon = DB::table('content_sources')->where('code', 'tu-soan')->value('id');
+        $than = BaiDoc::chuanThan("Am Sonntag scheint die Sonne. Lena und ihr Bruder Tim gehen in den Park.\n\n"
+            ."Zuerst füttern sie die Enten am See. Dann spielen sie Fußball auf der Wiese. Tim schießt zwei Tore.\n\n"
+            ."Am Nachmittag essen sie ein Eis. Lena nimmt Schokolade, Tim nimmt Erdbeere. Um fünf Uhr fahren sie mit dem Bus nach Hause.");
+        $id = (int) DB::table('reading_texts')->insertGetId([
+            'lang' => NoiDung::LANG, 'kind' => 'story', 'title' => self::BAI_BON_LOAI, 'body' => $than, 'word_count' => BaiDoc::soTu($than),
+            'level' => 1, 'status' => 'published', 'source_id' => $nguon, 'sort' => 3, 'created_at' => $bay, 'updated_at' => $bay, 'published_at' => $bay,
+        ]);
+        $cau = [
+            ['main', 'choice', 'Wohin gehen Lena und Tim?', 'in den Park', ['in den Zoo', 'ins Kino'], null, 'Lena und ihr Bruder Tim gehen in den Park.'],
+            ['detail', 'tfn', 'Tim schießt drei Tore.', 'falsch', [], null, 'Tim schießt zwei Tore.'],
+            ['main', 'order', 'Bringen Sie die Sätze in die richtige Reihenfolge.', '', [], ['Sie füttern die Enten.', 'Sie spielen Fußball.', 'Sie essen ein Eis.'], null],
+            ['detail', 'gap', 'Lena nimmt ein Eis mit ___ .', 'Schokolade', [], [], 'Lena nimmt Schokolade, Tim nimmt Erdbeere.'],
+        ];
+
+        foreach ($cau as $i => [$dang, $loai, $hoi, $dapAn, $sai, $muc, $chung]) {
+            DB::table('reading_questions')->insert([
+                'text_id' => $id, 'sort' => $i + 1, 'kind' => $dang, 'type' => $loai, 'question' => $hoi, 'answer' => $dapAn,
+                'distractors' => json_encode($sai, JSON_UNESCAPED_UNICODE), 'items' => $muc === [] ? null : json_encode($muc, JSON_UNESCAPED_UNICODE),
+                'evidence' => $chung, 'origin' => 'manual', 'status' => 'published', 'reviewed_at' => $bay, 'created_at' => $bay,
+            ]);
+        }
+    }
 
     public static function baiDocMau(): void
     {

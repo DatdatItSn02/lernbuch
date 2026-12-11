@@ -1,6 +1,8 @@
+import { ArrowDown, ArrowUp } from 'lucide-react';
 import { useId, useState, type FormEvent } from 'react';
 import { LoiApi } from '../lib/api';
-import type { CauHoiDoc, DiemDoc } from '../lib/doc';
+import type { CauHoiDoc, DiemDoc, KetQuaCauDoc, TraLoiDoc } from '../lib/doc';
+import type { Khoa } from '../i18n';
 import { so, t } from '../i18n';
 import { CauBamDuoc } from './CauBamDuoc';
 
@@ -15,9 +17,15 @@ const la404 = (x: unknown) => x instanceof LoiApi && x.trangThai === 404;
 export type KetQuaTracNghiem = {
     correct: number;
     total: number;
-    results: { question_id: number; correct: boolean; answer: string; evidence: string | null }[];
+    results: KetQuaCauDoc[];
     exam?: { recorded: boolean };
 };
+
+/** Nhãn ba đáp án của câu Đúng / Sai / Không có trong bài. */
+const NHAN_TFN: Record<string, Khoa> = { richtig: 'doc.tfnDung', falsch: 'doc.tfnSai', nicht: 'doc.tfnKhongCo' };
+const CHO_TRONG = '___';
+const NUT_NHO =
+    'inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-line-strong transition-colors duration-200 hover:bg-sunken disabled:opacity-40';
 
 /**
  * Câu hỏi trắc nghiệm chấm ở máy chủ (bài đọc G5 tuần 5, nghe hiểu G5 tuần 8): radio, Nộp, kết quả từng câu kèm câu chứng
@@ -32,16 +40,25 @@ export function CauHoiTracNghiem({
 }: {
     cauHoi: CauHoiDoc[];
     lanTruoc: DiemDoc | null;
-    nop: (answers: { question_id: number; choice: string }[]) => Promise<KetQuaTracNghiem>;
+    nop: (answers: TraLoiDoc[]) => Promise<KetQuaTracNghiem>;
     khiGo: () => void;
     khiNop: (kq: KetQuaTracNghiem) => void;
 }) {
     const id = useId();
     const [chon, setChon] = useState<Record<number, string>>({});
+    // Câu sắp xếp: thứ tự đang xếp (chưa động tới thì là options)
+    const [thuTu, setThuTu] = useState<Record<number, string[]>>({});
     const [ketQua, setKetQua] = useState<KetQuaTracNghiem | null>(null);
     const [dangNop, setDangNop] = useState(false);
     const [loiNop, setLoiNop] = useState<string | null>(null);
-    const du = cauHoi.every((q) => chon[q.id] !== undefined);
+    const du = cauHoi.every((q) => (q.type === 'order' ? true : q.type === 'gap' ? (chon[q.id] ?? '').trim() !== '' : chon[q.id] !== undefined));
+    const thuTuCua = (q: CauHoiDoc) => thuTu[q.id] ?? q.options;
+    const doiCho = (q: CauHoiDoc, i: number, j: number) =>
+        setThuTu((cu) => {
+            const ds = [...(cu[q.id] ?? q.options)];
+            [ds[i], ds[j]] = [ds[j], ds[i]];
+            return { ...cu, [q.id]: ds };
+        });
     const theoCau = new Map(ketQua?.results.map((r) => [r.question_id, r]) ?? []);
 
     const nop = async (e: FormEvent) => {
@@ -50,7 +67,7 @@ export function CauHoiTracNghiem({
         setDangNop(true);
         setLoiNop(null);
         try {
-            const kq = await guiDi(cauHoi.map((q) => ({ question_id: q.id, choice: chon[q.id] })));
+            const kq = await guiDi(cauHoi.map((q): TraLoiDoc => (q.type === 'order' ? { question_id: q.id, order: thuTuCua(q) } : { question_id: q.id, choice: chon[q.id] })));
             setKetQua(kq);
             khiNop(kq);
         } catch (x) {
@@ -63,6 +80,7 @@ export function CauHoiTracNghiem({
 
     const lamLai = () => {
         setChon({});
+        setThuTu({});
         setKetQua(null);
         setLoiNop(null);
     };
@@ -79,30 +97,87 @@ export function CauHoiTracNghiem({
                     return (
                         <fieldset key={q.id} className="pb-4">
                             <legend lang="de" className="float-left w-full px-1 pt-4 font-semibold">
-                                {so(i + 1)}. {q.question}
+                                {so(i + 1)}. {q.type === 'gap' ? q.question.split(CHO_TRONG)[0] : q.question}
+                                {q.type === 'gap' && (
+                                    <>
+                                        <label htmlFor={`${id}-g${q.id}`} className="sr-only" lang="vi">
+                                            {t('doc.oDien')}
+                                        </label>
+                                        <input
+                                            id={`${id}-g${q.id}`}
+                                            value={chon[q.id] ?? ''}
+                                            onChange={(e) => setChon((cu) => ({ ...cu, [q.id]: e.target.value }))}
+                                            readOnly={ketQua !== null}
+                                            lang="de"
+                                            autoCapitalize="off"
+                                            autoCorrect="off"
+                                            autoComplete="off"
+                                            spellCheck={false}
+                                            maxLength={200}
+                                            className="mx-1 inline-block min-h-11 w-40 max-w-full rounded-md border border-line-strong bg-paper px-2 font-normal read-only:bg-sunken"
+                                        />
+                                        {q.question.split(CHO_TRONG).slice(1).join(CHO_TRONG)}
+                                    </>
+                                )}
                             </legend>
                             <div className="clear-left mt-1 space-y-1">
-                                {q.options.map((o) => (
-                                    <label key={o} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-2 hover:bg-sunken has-disabled:cursor-default">
-                                        <input
-                                            type="radio"
-                                            name={`${id}-q${q.id}`}
-                                            value={o}
-                                            checked={chon[q.id] === o}
-                                            disabled={ketQua !== null}
-                                            onChange={() => setChon((cu) => ({ ...cu, [q.id]: o }))}
-                                            className="size-5 accent-tim"
-                                        />
-                                        <span lang="de">{o}</span>
-                                    </label>
-                                ))}
+                                {q.type === 'order' ? (
+                                    <ol className="space-y-1">
+                                        {thuTuCua(q).map((cau, vi, ds) => (
+                                            <li key={cau} className="flex items-center gap-2 rounded-md px-2 py-1">
+                                                <span className="w-6 shrink-0 text-ink-2 tabular-nums">{so(vi + 1)}.</span>
+                                                <span lang="de" className="min-w-0 flex-1 break-words">
+                                                    {cau}
+                                                </span>
+                                                <button type="button" className={NUT_NHO} disabled={ketQua !== null || vi === 0} onClick={() => doiCho(q, vi, vi - 1)} aria-label={t('doc.duaLen', { cau })}>
+                                                    <ArrowUp size={18} aria-hidden="true" />
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    className={NUT_NHO}
+                                                    disabled={ketQua !== null || vi === ds.length - 1}
+                                                    onClick={() => doiCho(q, vi, vi + 1)}
+                                                    aria-label={t('doc.duaXuong', { cau })}
+                                                >
+                                                    <ArrowDown size={18} aria-hidden="true" />
+                                                </button>
+                                            </li>
+                                        ))}
+                                    </ol>
+                                ) : q.type === 'gap' ? null : (
+                                    q.options.map((o) => (
+                                        <label key={o} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-2 hover:bg-sunken has-disabled:cursor-default">
+                                            <input
+                                                type="radio"
+                                                name={`${id}-q${q.id}`}
+                                                value={o}
+                                                checked={chon[q.id] === o}
+                                                disabled={ketQua !== null}
+                                                onChange={() => setChon((cu) => ({ ...cu, [q.id]: o }))}
+                                                className="size-5 accent-tim"
+                                            />
+                                            {q.type === 'tfn' ? <span>{t(NHAN_TFN[o] ?? 'doc.tfnKhongCo')}</span> : <span lang="de">{o}</span>}
+                                        </label>
+                                    ))
+                                )}
                             </div>
                             {kq && (
                                 <div className="mt-3 border-t border-line pt-3">
                                     <p className={`font-bold ${kq.correct ? 'text-success-ink' : 'text-danger-ink'}`}>{kq.correct ? t('doc.dung') : t('doc.chuaDung')}</p>
-                                    <p>
-                                        {t('doc.dapAn')} <span lang="de">{kq.answer}</span>
-                                    </p>
+                                    {kq.type === 'order' ? (
+                                        <div>
+                                            <p>{t('doc.thuTuDung')}</p>
+                                            <ol className="list-decimal pl-6" lang="de">
+                                                {(kq.items ?? []).map((c) => (
+                                                    <li key={c}>{c}</li>
+                                                ))}
+                                            </ol>
+                                        </div>
+                                    ) : (
+                                        <p>
+                                            {t('doc.dapAn')} {kq.type === 'tfn' ? <span>{t(NHAN_TFN[kq.answer] ?? 'doc.tfnKhongCo')}</span> : <span lang="de">{kq.answer}</span>}
+                                        </p>
+                                    )}
                                     {kq.evidence && (
                                         <div className="mt-1">
                                             <span className="text-label text-ink-2">{t('doc.trongBai')}</span>

@@ -239,6 +239,13 @@ export const vi = {
         nopLoi: 'Chưa nộp được, thử lại.',
         canMang: 'Cần có mạng để đọc bài.',
         daGo: 'Bài này vừa được gỡ khỏi thư viện.',
+        tfnDung: 'Đúng',
+        tfnSai: 'Sai',
+        tfnKhongCo: 'Không có trong bài',
+        duaLen: 'Đưa lên: {cau}',
+        duaXuong: 'Đưa xuống: {cau}',
+        thuTuDung: 'Thứ tự đúng:',
+        oDien: 'Từ cần điền',
     },
     nghe: {
         hieu: 'Nghe hiểu ({n} câu hỏi)',

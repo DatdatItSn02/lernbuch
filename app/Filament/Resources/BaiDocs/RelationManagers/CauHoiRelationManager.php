@@ -38,19 +38,108 @@ class CauHoiRelationManager extends RelationManager
         return $schema->columns(2)->components([
             Select::make('kind')->label('Dạng')->options(ReadingQuestion::DANG)->required()->default('detail')->selectablePlaceholder(false),
             TextInput::make('sort')->label('Thứ tự')->integer()->required()->default(0)->minValue(-30000)->maxValue(30000),
-            Textarea::make('question')->label('Câu hỏi')->required()->rows(2)->maxLength(300)->columnSpanFull(),
-            TextInput::make('answer')->label('Đáp án đúng')->required()->maxLength(200)->columnSpanFull(),
-            TagsInput::make('distractors')->label('Lựa chọn sai (1 đến 3)')->required()->columnSpanFull()
+            Select::make('type')->label('Loại')->options(ReadingQuestion::LOAI)->required()->default('choice')->selectablePlaceholder(false)->live()
+                ->columnSpanFull(),
+            Textarea::make('question')->label(fn (Get $get) => match ($get('type')) {
+                'tfn' => 'Câu khẳng định', 'order' => 'Lời dẫn', 'gap' => 'Câu có chỗ trống', default => 'Câu hỏi',
+            })->required()->rows(2)->maxLength(300)->columnSpanFull()
+                ->default(fn (Get $get) => $get('type') === 'order' ? self::LOI_DAN_ORDER : null)
+                ->helperText(fn (Get $get) => $get('type') === 'gap' ? 'Đánh dấu chỗ trống bằng ba gạch dưới: ___' : null)
+                ->rules([self::luatDang('question')]),
+            TextInput::make('answer')->label(fn (Get $get) => $get('type') === 'gap' ? 'Từ đúng' : 'Đáp án đúng')->maxLength(200)->columnSpanFull()
+                ->visible(fn (Get $get) => in_array($get('type'), ['choice', 'gap', null], true))
+                ->required(fn (Get $get) => in_array($get('type'), ['choice', 'gap', null], true))
+                ->rules([self::luatDang('answer')]),
+            Select::make('answer_tfn')->label('Đáp án đúng')->options(self::NHAN_TFN)->columnSpanFull()
+                ->visible(fn (Get $get) => $get('type') === 'tfn')->required(fn (Get $get) => $get('type') === 'tfn'),
+            TagsInput::make('distractors')->label('Lựa chọn sai (1 đến 3)')->columnSpanFull()
+                ->visible(fn (Get $get) => in_array($get('type'), ['choice', null], true))
+                ->required(fn (Get $get) => in_array($get('type'), ['choice', null], true))
                 ->rules([fn (Get $get): Closure => function (string $attribute, mixed $value, Closure $fail) use ($get): void {
+                    if (! in_array($get('type'), ['choice', null], true)) {
+                        return;
+                    }
                     $loi = self::kiemLuaChonSai((string) $get('answer'), is_array($value) ? $value : []);
 
                     if ($loi !== null) {
                         $fail($loi);
                     }
                 }]),
+            Textarea::make('items_order')->label('Các câu theo đúng thứ tự (mỗi dòng một câu, 3 đến 6 câu)')->rows(6)->columnSpanFull()
+                ->visible(fn (Get $get) => $get('type') === 'order')->required(fn (Get $get) => $get('type') === 'order')
+                ->rules([self::luatDang('items')]),
+            TagsInput::make('items_gap')->label('Đáp án khác cũng nhận (tối đa 3)')->columnSpanFull()
+                ->visible(fn (Get $get) => $get('type') === 'gap')
+                ->rules([self::luatDang('items')]),
             TextInput::make('evidence')->label('Câu chứng minh trong bài')->maxLength(300)->columnSpanFull(),
             QuyenNoiDung::oTrangThai()->default('draft'),
         ]);
+    }
+
+    /** Lời dẫn mặc định của câu sắp xếp. */
+    public const LOI_DAN_ORDER = 'Bringen Sie die Sätze in die richtige Reihenfolge.';
+
+    /** Nhãn ba đáp án của câu Đúng / Sai / Không có trong bài. */
+    public const NHAN_TFN = ['richtig' => 'Đúng (richtig)', 'falsch' => 'Sai (falsch)', 'nicht' => 'Không có trong bài (nicht im Text)'];
+
+    /**
+     * Dữ liệu form (có ô phụ answer_tfn, items_order, items_gap) đổi thành cột của reading_questions.
+     *
+     * @param  array<string, mixed>  $d
+     * @return array<string, mixed>
+     */
+    public static function veCot(array $d): array
+    {
+        $loai = is_string($d['type'] ?? null) ? $d['type'] : 'choice';
+        $dong = fn (mixed $chu): array => array_values(array_filter(array_map('trim', preg_split('/\R/u', (string) $chu) ?: []), fn (string $v) => $v !== ''));
+
+        if ($loai === 'tfn') {
+            $d['answer'] = (string) ($d['answer_tfn'] ?? '');
+        }
+        if ($loai === 'order') {
+            $d['answer'] = '';
+            $d['items'] = $dong($d['items_order'] ?? '');
+        } elseif ($loai === 'gap') {
+            $d['items'] = array_values((array) ($d['items_gap'] ?? []));
+        } else {
+            $d['items'] = null;
+        }
+        if ($loai !== 'choice') {
+            $d['distractors'] = [];
+        }
+        unset($d['answer_tfn'], $d['items_order'], $d['items_gap']);
+
+        return $d;
+    }
+
+    /**
+     * Cột của câu đổi thành dữ liệu form (điền ô phụ).
+     *
+     * @param  array<string, mixed>  $d
+     * @return array<string, mixed>
+     */
+    public static function veForm(array $d): array
+    {
+        $loai = is_string($d['type'] ?? null) ? $d['type'] : 'choice';
+        $muc = is_array($d['items'] ?? null) ? $d['items'] : [];
+
+        return [...$d, 'type' => $loai, 'answer_tfn' => $loai === 'tfn' ? ($d['answer'] ?? null) : null,
+            'items_order' => $loai === 'order' ? implode("\n", $muc) : null, 'items_gap' => $loai === 'gap' ? $muc : []];
+    }
+
+    /** Luật của một ô theo ReadingQuestion::loiDang (đọc cả form). */
+    private static function luatDang(string $o): Closure
+    {
+        return fn (Get $get): Closure => function (string $attribute, mixed $value, Closure $fail) use ($get, $o): void {
+            $d = self::veCot(['type' => $get('type'), 'question' => $get('question'), 'answer' => $get('answer'), 'answer_tfn' => $get('answer_tfn'),
+                'distractors' => $get('distractors'), 'items_order' => $get('items_order'), 'items_gap' => $get('items_gap')]);
+            $loi = ReadingQuestion::loiDang($d);
+
+            // Lỗi lựa chọn sai đã có luật riêng ở ô distractors
+            if (isset($loi[$o]) && $o !== 'distractors') {
+                $fail($loi[$o]);
+            }
+        };
     }
 
     /**
@@ -92,6 +181,7 @@ class CauHoiRelationManager extends RelationManager
                 TextColumn::make('sort')->label('#')->sortable(),
                 TextColumn::make('question')->label('Câu hỏi')->limit(80)->searchable()
                     ->description(fn (ReadingQuestion $record) => $record->origin === 'ai' && $record->status !== 'published' ? 'AI, chưa duyệt' : null),
+                TextColumn::make('type')->label('Loại')->formatStateUsing(fn (string $state) => ReadingQuestion::LOAI[$state] ?? $state),
                 TextColumn::make('kind')->label('Dạng')->formatStateUsing(fn (string $state) => ReadingQuestion::DANG[$state] ?? $state),
                 TextColumn::make('answer')->label('Đáp án đúng')->limit(40),
                 TextColumn::make('origin')->label('Gốc')->formatStateUsing(fn (string $state) => ReadingQuestion::GOC[$state] ?? $state),
@@ -102,7 +192,7 @@ class CauHoiRelationManager extends RelationManager
             ->defaultSort('sort')
             ->headerActions([
                 CreateAction::make()
-                    ->mutateDataUsing(fn (array $data): array => ['origin' => 'manual', 'status' => $data['status'] ?? 'draft', ...$data])
+                    ->mutateDataUsing(fn (array $data): array => ['origin' => 'manual', 'status' => $data['status'] ?? 'draft', ...self::veCot($data)])
                     ->before(function (CreateAction $action): void {
                         /** @var ReadingText $bai */
                         $bai = $this->getOwnerRecord();
@@ -113,6 +203,11 @@ class CauHoiRelationManager extends RelationManager
                         }
                     }),
             ])
-            ->recordActions([EditAction::make(), DeleteAction::make()]);
+            ->recordActions([
+                EditAction::make()
+                    ->mutateRecordDataUsing(fn (array $data): array => self::veForm($data))
+                    ->mutateDataUsing(fn (array $data): array => self::veCot($data)),
+                DeleteAction::make(),
+            ]);
     }
 }

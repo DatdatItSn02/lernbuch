@@ -246,7 +246,7 @@ final class BaiNghe
     /**
      * Chấm câu trả lời nghe hiểu; không ghi gì. Chỉ bài thư viện có câu hỏi; bài riêng hay bài không có câu hỏi: 422 ở answers.
      *
-     * @return array{correct: int, total: int, results: list<array{question_id: int, correct: bool, answer: string, evidence: string|null}>}
+     * @return array{correct: int, total: int, results: list<array{question_id: int, correct: bool, answer: string, evidence: string|null, type?: string, items?: list<string>}>}
      */
     public static function chamNgheHieu(stdClass $b, mixed $traLoi): array
     {

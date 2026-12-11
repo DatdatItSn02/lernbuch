@@ -4,6 +4,7 @@ namespace App\Support\Doc;
 
 use App\Http\Middleware\KhachXemThu;
 use App\Models\ContentSource;
+use App\Models\ReadingQuestion;
 use App\Models\User;
 use App\Support\NoiDung;
 use Illuminate\Database\Query\Builder;
@@ -69,6 +70,56 @@ final class BaiDoc
         usort($cac, fn (string $a, string $b) => strcmp(md5($q->id.'|'.$a), md5($q->id.'|'.$b)));
 
         return $cac;
+    }
+
+    /** Loại của câu hỏi; câu không có cột type (câu nghe hiểu) là choice. */
+    public static function dang(object $q): string
+    {
+        $loai = $q->type ?? null;
+
+        return is_string($loai) && $loai !== '' ? $loai : 'choice';
+    }
+
+    /** @return list<string> danh sách lưu ở cột JSON items (câu theo đúng thứ tự, hoặc đáp án khác cũng nhận) */
+    public static function muc(object $q): array
+    {
+        $ds = is_array($q->items ?? null) ? $q->items : (json_decode((string) ($q->items ?? 'null'), true) ?: []);
+
+        return array_values(array_map('strval', is_array($ds) ? $ds : []));
+    }
+
+    /**
+     * Lựa chọn đưa cho người học theo loại câu (việc từ, nghe, đọc B2): choice như luaChon; tfn là ba mã cố định; order là các câu
+     * xáo theo md5(mã câu|câu), trùng thứ tự đúng thì đưa câu đầu xuống cuối; gap không có lựa chọn.
+     *
+     * @return list<string>
+     */
+    public static function luaChonDang(object $q): array
+    {
+        switch (self::dang($q)) {
+            case 'tfn':
+                return ReadingQuestion::TFN;
+            case 'gap':
+                return [];
+            case 'order':
+                $dung = self::muc($q);
+                $cac = $dung;
+                usort($cac, fn (string $a, string $b) => strcmp(md5($q->id.'|'.$a), md5($q->id.'|'.$b)));
+
+                if ($cac === $dung && count($cac) > 1) {
+                    $cac[] = array_shift($cac);
+                }
+
+                return $cac;
+            default:
+                return self::luaChon($q);
+        }
+    }
+
+    /** Chữ điền vào chỗ trống, chuẩn hoá để so: bỏ khoảng trắng hai đầu, gộp khoảng trắng, chữ thường. */
+    public static function chuanGap(string $chu): string
+    {
+        return mb_strtolower((string) preg_replace('/\s+/u', ' ', trim($chu)));
     }
 
     /**
@@ -149,8 +200,11 @@ final class BaiDoc
                 'attribution' => $nguon->attribution ?? null, 'url' => $nguon->url ?? null,
             ],
             'source_url' => $b->source_url !== null ? (string) $b->source_url : null,
-            'questions' => self::cauHoi((int) $b->id)->get(['id', 'kind', 'question', 'answer', 'distractors'])
-                ->map(fn (stdClass $q) => ['id' => (int) $q->id, 'kind' => (string) $q->kind, 'question' => (string) $q->question, 'options' => self::luaChon($q)])
+            'questions' => self::cauHoi((int) $b->id)->get(['id', 'kind', 'type', 'question', 'answer', 'distractors', 'items'])
+                ->map(fn (stdClass $q) => [
+                    'id' => (int) $q->id, 'kind' => (string) $q->kind, 'question' => (string) $q->question, 'options' => self::luaChonDang($q),
+                    ...(self::dang($q) !== 'choice' ? ['type' => self::dang($q)] : []),
+                ])
                 ->values()->all(),
             'read' => $td !== null && $td->read_at !== null, 'quiz' => self::diem($td),
         ];
@@ -177,12 +231,12 @@ final class BaiDoc
     /**
      * Chấm: phải có đúng mỗi câu đã xuất bản một lần, lựa chọn thuộc các lựa chọn của câu đó; sai thì 422, không ghi gì.
      *
-     * @param  mixed  $traLoi  danh sách {question_id, choice}
-     * @return array{correct: int, total: int, saved: bool, results: list<array{question_id: int, correct: bool, answer: string, evidence: string|null}>}
+     * @param  mixed  $traLoi  danh sách {question_id, choice} hoặc {question_id, order} (câu sắp xếp)
+     * @return array{correct: int, total: int, saved: bool, results: list<array{question_id: int, correct: bool, answer: string, evidence: string|null, type?: string, items?: list<string>}>}
      */
     public static function cham(User $user, int $baiId, mixed $traLoi): array
     {
-        $kqCham = self::chamCauHoi(self::cauHoi($baiId)->get(['id', 'answer', 'distractors', 'evidence'])->keyBy('id'), $traLoi);
+        $kqCham = self::chamCauHoi(self::cauHoi($baiId)->get(['id', 'type', 'answer', 'distractors', 'items', 'evidence'])->keyBy('id'), $traLoi);
         $dung = $kqCham['correct'];
         $kq = $kqCham['results'];
 
@@ -205,7 +259,7 @@ final class BaiDoc
      * Kiểm và chấm câu trả lời trắc nghiệm, không ghi gì (dùng chung cho bài đọc và nghe hiểu, G5 tuần 8).
      *
      * @param  Collection<int|string, stdClass>  $cau  câu hỏi có id, answer, distractors, evidence, đã keyBy('id')
-     * @return array{correct: int, total: int, results: list<array{question_id: int, correct: bool, answer: string, evidence: string|null}>}
+     * @return array{correct: int, total: int, results: list<array{question_id: int, correct: bool, answer: string, evidence: string|null, type?: string, items?: list<string>}>}
      *
      * @throws ValidationException
      */
@@ -225,13 +279,18 @@ final class BaiDoc
 
         foreach ($traLoi as $t) {
             $ma = is_array($t) && is_int($t['question_id'] ?? null) ? $t['question_id'] : null;
-            $lc = is_array($t) && is_string($t['choice'] ?? null) ? $t['choice'] : null;
 
-            if ($ma === null || $lc === null || ! $cau->has($ma) || isset($chon[$ma]) || ! in_array($lc, self::luaChon($cau[$ma]), true)) {
+            if ($ma === null || ! $cau->has($ma) || isset($chon[$ma])) {
                 throw $sai('Câu trả lời không khớp câu hỏi của bài.');
             }
 
-            $chon[$ma] = $lc;
+            $tl = self::docTraLoi($cau[$ma], $t);
+
+            if ($tl === null) {
+                throw $sai('Câu trả lời không khớp câu hỏi của bài.');
+            }
+
+            $chon[$ma] = $tl;
         }
 
         if (count($chon) !== $cau->count()) {
@@ -242,12 +301,60 @@ final class BaiDoc
         $dung = 0;
 
         foreach ($cau as $ma => $q) {
-            $ok = $chon[$ma] === (string) $q->answer;
+            $loai = self::dang($q);
+            $ok = match ($loai) {
+                'order' => $chon[$ma] === self::muc($q),
+                'gap' => in_array(self::chuanGap((string) $chon[$ma]), array_map(fn (string $v) => self::chuanGap($v), [(string) $q->answer, ...self::muc($q)]), true),
+                default => $chon[$ma] === (string) $q->answer,
+            };
             $dung += $ok ? 1 : 0;
-            $kq[] = ['question_id' => (int) $ma, 'correct' => $ok, 'answer' => (string) $q->answer, 'evidence' => $q->evidence !== null ? (string) $q->evidence : null];
+            $kq[] = [
+                'question_id' => (int) $ma, 'correct' => $ok, 'answer' => (string) $q->answer,
+                'evidence' => $q->evidence !== null ? (string) $q->evidence : null,
+                ...($loai !== 'choice' ? ['type' => $loai] : []),
+                ...($loai === 'order' ? ['items' => self::muc($q)] : []),
+            ];
         }
 
         return ['correct' => $dung, 'total' => count($kq), 'results' => $kq];
+    }
+
+    /**
+     * Câu trả lời của một câu theo loại: chuỗi (choice, tfn, gap) hoặc danh sách câu (order); sai dạng thì null.
+     *
+     * @param  array<mixed>  $t
+     * @return string|list<string>|null
+     */
+    private static function docTraLoi(object $q, array $t): string|array|null
+    {
+        $loai = self::dang($q);
+
+        if ($loai === 'order') {
+            $thu = $t['order'] ?? null;
+
+            if (array_key_exists('choice', $t) || ! is_array($thu) || ! array_is_list($thu) || array_filter($thu, fn ($v) => ! is_string($v)) !== []) {
+                return null;
+            }
+            $dung = self::muc($q);
+            $a = $thu;
+            $b = $dung;
+            sort($a);
+            sort($b);
+
+            return $a === $b ? $thu : null;
+        }
+
+        $lc = is_string($t['choice'] ?? null) ? $t['choice'] : null;
+
+        if ($lc === null || array_key_exists('order', $t)) {
+            return null;
+        }
+
+        if ($loai === 'gap') {
+            return trim($lc) !== '' && mb_strlen($lc) <= 200 ? $lc : null;
+        }
+
+        return in_array($lc, self::luaChonDang($q), true) ? $lc : null;
     }
 
     public static function cap(mixed $level): ?string

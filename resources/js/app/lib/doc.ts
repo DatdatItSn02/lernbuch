@@ -23,7 +23,16 @@ export type BaiDocTomTat = {
 
 export type NguonDoc = { name: string; license: string | null; attribution: string | null; url: string | null };
 
-export type CauHoiDoc = { id: number; kind: 'main' | 'detail'; question: string; options: string[] };
+/** Loại câu hỏi khác chọn đáp án (việc từ, nghe, đọc B4); không có là chọn đáp án. */
+export type LoaiCauHoi = 'tfn' | 'order' | 'gap';
+
+/** options: chọn đáp án là các lựa chọn; tfn là richtig, falsch, nicht; order là các câu đã xáo; gap rỗng. */
+export type CauHoiDoc = { id: number; kind: 'main' | 'detail'; question: string; options: string[]; type?: LoaiCauHoi };
+
+/** Câu trả lời gửi lên: chuỗi (chọn đáp án, tfn, gap) hoặc thứ tự các câu (order). */
+export type TraLoiDoc = { question_id: number; choice: string } | { question_id: number; order: string[] };
+
+export type KetQuaCauDoc = { question_id: number; correct: boolean; answer: string; evidence: string | null; type?: LoaiCauHoi; items?: string[] };
 
 export type BaiDocChiTiet = Omit<BaiDocTomTat, 'questions'> & {
     intro: string | null;
@@ -37,7 +46,7 @@ export type KetQuaDoc = {
     correct: number;
     total: number;
     saved: boolean;
-    results: { question_id: number; correct: boolean; answer: string; evidence: string | null }[];
+    results: KetQuaCauDoc[];
     exam?: KetQuaGhiDe;
 };
 
@@ -50,6 +59,6 @@ async function sauKhiGhi<T>(p: Promise<T>): Promise<T> {
 export const apiDoc = {
     // Đã đọc và điểm đổi dòng ở danh sách: quên bản đã tải để lần mở sau lấy bản mới
     daDoc: (id: number, read: boolean) => sauKhiGhi(api.sua<{ data: { read: boolean } }>(`/doc/${id}/da-doc`, { read })),
-    traLoi: (id: number, answers: { question_id: number; choice: string }[], de: ThanDe = {}) =>
+    traLoi: (id: number, answers: TraLoiDoc[], de: ThanDe = {}) =>
         sauKhiGhi(api.gui<{ data: KetQuaDoc }>(`/doc/${id}/tra-loi`, { answers, ...de })),
 };

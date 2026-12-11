@@ -210,4 +210,73 @@ describe('Bài đọc: một bài', () => {
         await screen.findByText('Bạn đúng 1/2 câu.');
         expect(Object.keys(goi.find((g) => g.method === 'POST')?.body as object)).toEqual(['answers']);
     });
+
+    // Việc từ, nghe, đọc B6: ba loại câu hỏi mới
+    describe('bốn loại câu hỏi', () => {
+        const BON = [
+            { id: 21, kind: 'detail', question: 'Was kauft Anna?', options: ['Brot', 'Milch'] },
+            { id: 22, kind: 'detail', type: 'tfn', question: 'Anna kauft Milch.', options: ['richtig', 'falsch', 'nicht'] },
+            { id: 23, kind: 'main', type: 'order', question: 'Ordnen Sie.', options: ['Sie bezahlt.', 'Anna geht los.', 'Sie kauft Brot.'] },
+            { id: 24, kind: 'detail', type: 'gap', question: 'Anna geht in den ___ .', options: [] },
+        ];
+        const ketQuaBon: Tuyen = () => ({
+            json: {
+                data: {
+                    correct: 3,
+                    total: 4,
+                    saved: true,
+                    results: [
+                        { question_id: 21, correct: true, answer: 'Brot', evidence: null },
+                        { question_id: 22, correct: false, answer: 'falsch', evidence: null, type: 'tfn' },
+                        { question_id: 23, correct: true, answer: '', evidence: null, type: 'order', items: ['Anna geht los.', 'Sie kauft Brot.', 'Sie bezahlt.'] },
+                        { question_id: 24, correct: true, answer: 'Supermarkt', evidence: null, type: 'gap' },
+                    ],
+                },
+            },
+        });
+
+        it('vẽ đúng từng loại; nút lên xuống đổi thứ tự, đầu cuối khoá; chưa điền từ thì Nộp khoá; nộp gửi đúng thân; kết quả; Làm lại', async () => {
+            const goi = await mo({ 'POST /api/v1/doc/5/tra-loi': ketQuaBon }, { questions: BON });
+            // tfn: nhãn tiếng Việt, gửi mã
+            expect(screen.getByRole('radio', { name: 'Đúng' })).toBeTruthy();
+            expect(screen.getByRole('radio', { name: 'Không có trong bài' })).toBeTruthy();
+            // order
+            const len = (cau: string) => screen.getByRole('button', { name: `Đưa lên: ${cau}` }) as HTMLButtonElement;
+            const xuong = (cau: string) => screen.getByRole('button', { name: `Đưa xuống: ${cau}` }) as HTMLButtonElement;
+            expect(len('Sie bezahlt.').disabled).toBe(true);
+            expect(xuong('Sie kauft Brot.').disabled).toBe(true);
+            fireEvent.click(xuong('Sie bezahlt.'));
+            fireEvent.click(xuong('Sie bezahlt.'));
+            // gap
+            const o = screen.getByLabelText('Từ cần điền') as HTMLInputElement;
+            expect(o.getAttribute('lang')).toBe('de');
+
+            fireEvent.click(screen.getByRole('radio', { name: 'Brot' }));
+            fireEvent.click(screen.getByRole('radio', { name: 'Sai' }));
+            const nop = screen.getByRole('button', { name: 'Nộp bài' }) as HTMLButtonElement;
+            expect(nop.disabled).toBe(true);
+            fireEvent.change(o, { target: { value: '   ' } });
+            expect(nop.disabled).toBe(true);
+            fireEvent.change(o, { target: { value: 'supermarkt' } });
+            fireEvent.click(nop);
+            expect(await screen.findByText('Bạn đúng 3/4 câu.')).toBeTruthy();
+            expect(goi.find((g) => g.method === 'POST')?.body).toEqual({
+                answers: [
+                    { question_id: 21, choice: 'Brot' },
+                    { question_id: 22, choice: 'falsch' },
+                    { question_id: 23, order: ['Anna geht los.', 'Sie kauft Brot.', 'Sie bezahlt.'] },
+                    { question_id: 24, choice: 'supermarkt' },
+                ],
+            });
+            expect(screen.getByText('Thứ tự đúng:')).toBeTruthy();
+            expect(o.readOnly).toBe(true);
+            expect(len('Sie kauft Brot.').disabled).toBe(true);
+            // Đáp án tfn hiện nhãn, không hiện mã
+            expect(screen.queryByText('falsch')).toBeNull();
+
+            fireEvent.click(screen.getByRole('button', { name: 'Làm lại' }));
+            expect((screen.getByLabelText('Từ cần điền') as HTMLInputElement).value).toBe('');
+            expect(len('Sie bezahlt.').disabled).toBe(true);
+        });
+    });
 });

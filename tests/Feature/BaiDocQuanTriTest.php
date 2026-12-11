@@ -140,3 +140,38 @@ it('câu hỏi thứ 21 bị từ chối (câu đã xoá không tính); câu AI 
     $ai = taoCauHoiDoc(taoBaiDoc(), ['origin' => 'ai', 'status' => 'draft', 'question' => 'KI-Frage?']);
     bangCauHoi((int) DB::table('reading_questions')->where('id', $ai)->value('text_id'))->assertSee('AI, chưa duyệt');
 });
+
+// Việc từ, nghe, đọc B6: ba loại câu hỏi mới ở bảng con
+it('câu hỏi: tạo tfn, order, gap qua form; sửa order hiện lại các câu; cột Loại', function () {
+    $bai = taoBaiDoc();
+    $this->actingAs(nhanVien('content_reviewer'));
+    bangCauHoi($bai)->callTableAction('create', data: ['type' => 'tfn', 'kind' => 'detail', 'question' => 'Anna kauft Milch.', 'answer_tfn' => 'nicht', 'sort' => 1])
+        ->assertHasNoTableActionErrors();
+    bangCauHoi($bai)->callTableAction('create', data: ['type' => 'order', 'kind' => 'main', 'question' => CauHoiRelationManager::LOI_DAN_ORDER,
+        'items_order' => "Satz eins.\n\n Satz zwei. \nSatz drei.", 'sort' => 2])->assertHasNoTableActionErrors();
+    bangCauHoi($bai)->callTableAction('create', data: ['type' => 'gap', 'kind' => 'detail', 'question' => 'Anna kauft ___ .', 'answer' => 'Brot',
+        'items_gap' => ['ein Brot'], 'sort' => 3])->assertHasNoTableActionErrors();
+
+    $q = ReadingQuestion::query()->orderBy('sort')->get();
+    expect($q->map->only(['type', 'answer', 'distractors', 'items'])->all())->toEqual([
+        ['type' => 'tfn', 'answer' => 'nicht', 'distractors' => [], 'items' => null],
+        ['type' => 'order', 'answer' => '', 'distractors' => [], 'items' => ['Satz eins.', 'Satz zwei.', 'Satz drei.']],
+        ['type' => 'gap', 'answer' => 'Brot', 'distractors' => [], 'items' => ['ein Brot']],
+    ]);
+
+    bangCauHoi($bai)->mountTableAction('edit', $q[1])->assertTableActionDataSet(['items_order' => "Satz eins.\nSatz zwei.\nSatz drei.", 'type' => 'order']);
+    bangCauHoi($bai)->callTableAction('edit', $q[1], data: ['items_order' => "Satz zwei.\nSatz eins.\nSatz drei."])->assertHasNoTableActionErrors();
+    expect($q[1]->refresh()->items)->toBe(['Satz zwei.', 'Satz eins.', 'Satz drei.']);
+    bangCauHoi($bai)->assertTableColumnExists('type')->assertSee('Sắp xếp câu');
+});
+
+it('câu hỏi: lỗi theo loại báo đúng ô, không lưu', function (array $data, string $o) {
+    bangCauHoi(taoBaiDoc())->callTableAction('create', data: ['kind' => 'detail', 'sort' => 1, ...$data])->assertHasTableActionErrors([$o]);
+    expect(ReadingQuestion::query()->count())->toBe(0);
+})->with([
+    'order 2 câu' => [['type' => 'order', 'question' => 'Ordnen', 'items_order' => "a\nb"], 'items_order'],
+    'order trùng' => [['type' => 'order', 'question' => 'Ordnen', 'items_order' => "a\nb\na"], 'items_order'],
+    'gap không có ___' => [['type' => 'gap', 'question' => 'Anna kauft Brot.', 'answer' => 'Brot'], 'question'],
+    'gap 4 đáp án khác' => [['type' => 'gap', 'question' => 'Anna kauft ___ .', 'answer' => 'Brot', 'items_gap' => ['a', 'b', 'c', 'd']], 'items_gap'],
+    'tfn chưa chọn' => [['type' => 'tfn', 'question' => 'Anna kauft Milch.'], 'answer_tfn'],
+]);

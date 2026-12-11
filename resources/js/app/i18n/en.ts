@@ -242,6 +242,13 @@ export const en: TuDien = {
         nopLoi: 'Could not submit. Try again.',
         canMang: 'You need a connection to read.',
         daGo: 'This text has just been removed from the library.',
+        tfnDung: 'True',
+        tfnSai: 'False',
+        tfnKhongCo: 'Not in the text',
+        duaLen: 'Move up: {cau}',
+        duaXuong: 'Move down: {cau}',
+        thuTuDung: 'Correct order:',
+        oDien: 'Missing word',
     },
     nghe: {
         hieu: 'Comprehension ({n} question)||Comprehension ({n} questions)',
