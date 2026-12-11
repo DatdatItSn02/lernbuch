@@ -193,7 +193,7 @@ for (const theme of ['light', 'dark'] as const) {
 
         const tren = page.locator('header nav[aria-label="Điều hướng chính"]');
         await expect(tren.getByRole('link')).toHaveText(['Hôm nay', 'Chủ đề', 'Luyện tập', 'Tra từ']);
-        const nut = page.getByRole('button', { name: 'Tài khoản' });
+        const nut = page.getByRole('button', { name: 'Tài khoản', exact: true });
         await nut.focus();
         await page.keyboard.press('Enter');
         await expect(nut).toHaveAttribute('aria-expanded', 'true');
