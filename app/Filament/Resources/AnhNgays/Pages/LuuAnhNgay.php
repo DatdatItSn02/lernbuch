@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\AnhNgays\Pages;
 
+use App\Filament\Resources\AnhNgays\AnhNgayResource;
 use App\Models\DailyPhoto;
 use App\Models\DailyPhotoWord;
 use App\Support\AnhNgay\KhoAnhNgay;
@@ -33,6 +34,26 @@ trait LuuAnhNgay
      */
     private function luu(DailyPhoto $anh, array $cot, array $tu, ?string $tam): DailyPhoto
     {
+        // Bật ảnh: kiểm bề rộng của ảnh mới tải (hoặc ảnh đang có) trước khi ghi gì
+        if (($cot['status'] ?? null) === 'active') {
+            $rong = $anh->file !== null ? $anh->width : null;
+
+            if ($tam !== null) {
+                $tt = @getimagesizefromstring((string) Storage::disk('local')->get($tam));
+                $rong = $tt !== false ? (int) $tt[0] : null;
+            }
+
+            $thieu = AnhNgayResource::conThieu($rong, $cot['alt_vi'] ?? null, count($tu));
+
+            if ($thieu !== []) {
+                if ($tam !== null) {
+                    Storage::disk('local')->delete($tam);
+                }
+
+                throw ValidationException::withMessages(['data.status' => 'Chưa bật được: '.implode('; ', $thieu).'.']);
+            }
+        }
+
         try {
             DB::transaction(function () use ($anh, $cot, $tu, $tam): void {
                 $anh->fill($cot)->save();

@@ -53,7 +53,7 @@ it('JPEG 2400 rộng: ba file đúng bề rộng, has_sizes, bytes bằng tổng
         $tong += Storage::disk(KhoAnhNgay::O)->size($duong);
     }
     expect($anh->bytes)->toBe($tong)
-        ->and(KhoAnhNgay::url($anh, 960))->toEndWith("/anh-ngay/{$anh->file}-960.jpg");
+        ->and(KhoAnhNgay::url($anh, 960))->toEndWith("/{$anh->file}-960.jpg");
 });
 
 it('ảnh 1200 rộng: cỡ 1920 giữ 1200, không phóng to', function () {

@@ -66,6 +66,7 @@ return new class extends Migration
             $table->unsignedInteger('updated_at')->nullable();
             $table->unsignedBigInteger('updated_by')->nullable();
             $table->index(['photo_id', 'day'], 'ix_dpdays_photo');
+            $table->index('updated_by', 'ix_dpdays_updated_by');
             $table->comment('Ảnh mỗi ngày: lịch và lịch sử');
         });
     }

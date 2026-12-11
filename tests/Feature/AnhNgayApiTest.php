@@ -47,7 +47,7 @@ it('thẻ nháp trùng chữ không được nối; giao diện tiếng Anh nh�
     $anh = taoAnhNgay([], 0);
     DailyPhotoWord::query()->create(['photo_id' => $anh->id, 'sort' => 0, 'front' => 'das Brötchen', 'meaning_vi' => 'bánh mì tròn nhỏ', 'meaning_en' => 'bread roll']);
     DB::table('cards')->where('front', 'das Brötchen')->update(['status' => 'draft']);
-    $data = $this->actingAs(User::factory()->create())->withUnencryptedCookie('ngon_ngu', 'en')->getJson('/api/v1/anh-hom-nay')->json('data');
+    $data = $this->actingAs(User::factory()->create(['ui_locale' => 'en']))->getJson('/api/v1/anh-hom-nay')->json('data');
     expect($data['words'][0]['card'])->toBeNull()
         ->and($data['words'][0]['meaning'])->toBe('bread roll');
 });

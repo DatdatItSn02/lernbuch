@@ -48,7 +48,7 @@ final class KhoAnhNgay
 
         $tt = @getimagesizefromstring($noiDung);
 
-        if ($tt === false || ($tt[2] ?? null) !== IMAGETYPE_JPEG) {
+        if ($tt === false || $tt[2] !== IMAGETYPE_JPEG) {
             throw new InvalidArgumentException('Không phải ảnh JPEG.');
         }
 

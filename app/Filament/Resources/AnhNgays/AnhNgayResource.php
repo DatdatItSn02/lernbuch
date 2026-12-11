@@ -36,7 +36,6 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
-use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use UnitEnum;
 
 /** Ảnh mỗi ngày (giao diện L, đợt 3): kho ảnh kèm từ vựng; lịch ở trang LichAnhNgay. */
@@ -141,14 +140,9 @@ class AnhNgayResource extends Resource
                             return;
                         }
 
-                        $rong = $record?->file !== null ? $record->width : null;
-
-                        foreach ((array) $get('anh') as $f) {
-                            if ($f instanceof TemporaryUploadedFile) {
-                                $tt = @getimagesize($f->getRealPath());
-                                $rong = $tt !== false ? (int) $tt[0] : null;
-                            }
-                        }
+                        // Ảnh mới tải lên: bề rộng kiểm lúc lưu (LuuAnhNgay), ở đây chỉ kiểm mô tả và từ
+                        $moi = array_filter((array) $get('anh')) !== [];
+                        $rong = $moi ? PHP_INT_MAX : ($record?->file !== null ? $record->width : null);
 
                         $soTu = count(array_filter((array) $get('tu'), fn ($w) => is_array($w) && filled($w['front'] ?? null)));
                         $thieu = self::conThieu($rong, $get('alt_vi'), $soTu);
@@ -166,16 +160,16 @@ class AnhNgayResource extends Resource
         $homNay = AnhNgay::ngayCua(time(), (string) config('anh_ngay.mui_gio_khach'));
 
         return $table
-            ->modifyQueryUsing(fn (Builder $q) => $q->with('tu'))
+            ->modifyQueryUsing(fn (Builder $query) => $query->with('tu'))
             ->columns([
-                ImageColumn::make('anh_nho')->label('Ảnh')->state(fn (DailyPhoto $r) => ($u = KhoAnhNgay::url($r, 480)) !== null ? url($u) : null)->imageHeight(48),
-                TextColumn::make('title_vi')->label('Tiêu đề')->searchable()->sortable()->description(fn (DailyPhoto $r) => $r->place),
-                TextColumn::make('tu_chu')->label('Từ vựng')->state(fn (DailyPhoto $r) => $r->tu->pluck('front')->join(', '))->placeholder('Chưa có từ'),
+                ImageColumn::make('anh_nho')->label('Ảnh')->state(fn (DailyPhoto $record) => ($u = KhoAnhNgay::url($record, 480)) !== null ? url($u) : null)->imageHeight(48),
+                TextColumn::make('title_vi')->label('Tiêu đề')->searchable()->sortable()->description(fn (DailyPhoto $record) => $record->place),
+                TextColumn::make('tu_chu')->label('Từ vựng')->state(fn (DailyPhoto $record) => $record->tu->pluck('front')->join(', '))->placeholder('Chưa có từ'),
                 TextColumn::make('status')->label('Trạng thái')->badge()
                     ->formatStateUsing(fn (string $state) => DailyPhoto::TRANG_THAI[$state] ?? $state)
                     ->color(fn (string $state) => self::MAU[$state] ?? 'gray'),
-                TextColumn::make('hien_gan_nhat')->label('Hiện gần nhất')->state(function (DailyPhoto $r) use ($homNay): string {
-                    $d = DB::table(AnhNgay::BANG)->where('photo_id', $r->id)->where('day', '<=', $homNay)->max('day');
+                TextColumn::make('hien_gan_nhat')->label('Hiện gần nhất')->state(function (DailyPhoto $record) use ($homNay): string {
+                    $d = DB::table(AnhNgay::BANG)->where('photo_id', $record->id)->where('day', '<=', $homNay)->max('day');
 
                     return $d === null ? 'Chưa hiện' : substr((string) $d, 6, 2).'/'.substr((string) $d, 4, 2);
                 }),

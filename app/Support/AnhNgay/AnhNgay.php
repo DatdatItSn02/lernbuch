@@ -163,7 +163,7 @@ final class AnhNgay
     {
         $chon = fn (?string $vi, ?string $en): ?string => $tieng !== 'vi' && filled($en) ? $en : $vi;
         $tu = DailyPhotoWord::query()->where('photo_id', $anh->id)->orderBy('sort')->orderBy('id')->get();
-        $chinh = $tu->firstWhere('is_main', true)?->id ?? $tu->first()?->id;
+        $chinh = $tu->firstWhere('is_main', true)->id ?? $tu->first()?->id;
         $src = [];
 
         foreach (array_reverse((array) config('anh_ngay.co')) as $co) {

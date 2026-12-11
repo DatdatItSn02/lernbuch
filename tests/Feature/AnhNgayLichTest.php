@@ -119,7 +119,7 @@ it('goi: đủ khoá; tiếng en thiếu cột _en thì lấy _vi; không từ c
     expect(array_keys($g))->toBe(['title', 'place', 'alt', 'src', 'width', 'height', 'focus', 'words'])
         ->and($g['title'])->toBe('Trees')
         ->and($g['alt'])->toBe('Mô tả ảnh thử')
-        ->and(array_keys($g['src']))->toBe(['480', '960', '1920'])
+        ->and(array_keys($g['src']))->toBe([480, 960, 1920])
         ->and($g['focus'])->toBe(['x' => 62, 'y' => 40])
         ->and($g['words'][0])->toBe(['front' => 'das Wort0', 'meaning' => 'từ 0', 'x' => 10, 'y' => 20, 'main' => true])
         ->and($g['words'][1]['main'])->toBeFalse();

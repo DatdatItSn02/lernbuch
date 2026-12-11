@@ -2248,5 +2248,6 @@ CREATE TABLE daily_photo_days (
   updated_at  INT UNSIGNED NULL,
   updated_by  BIGINT UNSIGNED NULL,
   PRIMARY KEY (day),
-  KEY ix_dpdays_photo (photo_id, day)
+  KEY ix_dpdays_photo (photo_id, day),
+  KEY ix_dpdays_updated_by (updated_by)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Ảnh mỗi ngày: lịch và lịch sử';

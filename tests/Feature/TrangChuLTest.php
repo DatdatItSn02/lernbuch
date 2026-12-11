@@ -154,7 +154,7 @@ it('có ảnh của ngày: ảnh nền ba cỡ, điểm giữ, danh sách từ t
         ->toContain('Ảnh hôm nay: Rặng cây');
 
     $en = moTrangL($this, '/', 'l', 'en');
-    expect($en)->toContain('der Nebel</b> fog')->toContain("Today&#039;s photo: Trees");
+    expect($en)->toContain('der Nebel</b> fog')->toContain('Today&#039;s photo: Trees');
 });
 
 it('kho có ảnh nhưng giao diện cũ: không có danh sách từ của ảnh', function () {
