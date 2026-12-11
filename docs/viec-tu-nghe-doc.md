@@ -1,26 +1,29 @@
-# Từ vựng có giải thích, Nghe có phím tắt và lời thoại, Đọc có bốn dạng câu hỏi (danh sách việc)
+# Từ vựng có giải thích, Nghe có phím tắt và lời thoại, Đọc có bốn dạng câu hỏi, nhập JSON theo từng module (danh sách việc)
 
 Viết 11/12/2026, sau khi cổng mở bán đợt 1 đã lên `main` (`72f431e`). Nhánh `work/tu-nghe-doc` (tạo từ `main`, có sẵn file này). Đọc `docs/huong-dan-lam-viec.md` trước. File này đủ để làm hết: quyết định đã chốt, API, thuật toán, chữ hai tiếng, test. Không dò lại, không tra web. Chỉ đường bằng **tên hàm, tên lớp**, không bằng số dòng.
 
-Người dùng yêu cầu ba việc (11/12), kèm hai ảnh mẫu:
+Người dùng yêu cầu bốn việc (11/12), kèm hai ảnh mẫu:
 
 1. **Từ vựng**: sau khi trả lời câu trắc nghiệm, mỗi đáp án mở ra được một khung giải thích (ảnh mẫu: đáp án đúng nền xanh mở sẵn, đáp án chọn sai nền vàng mở sẵn, hai đáp án còn lại gập, bấm thì mở; mỗi đáp án có nút loa).
 2. **Nghe**: dùng phím tắt để nghe lại, v.v. thay cho chuột; thêm màn **vừa nghe vừa xem cả lời thoại** (ảnh mẫu: video ở trên, câu đang phát chữ to, "2 / 29" với hai mũi tên, bên dưới là danh sách mọi câu, câu đang phát được tô).
 3. **Đọc**: câu hỏi cuối bài có bốn dạng: Đúng / Sai / Không có trong bài; Chọn đáp án (đã có); Sắp xếp câu; Điền từ.
+4. **Nhập JSON ở quản trị** cho các module dữ liệu bài học (từ vựng, lộ trình, đề luyện, v.v.); cạnh nút nhập có nút **tải file hướng dẫn để AI tạo file JSON** cho đúng module đó.
+
+Người dùng nói thêm (11/12): dữ liệu trên web hiện là **dữ liệu mẫu, sau này sẽ xoá** và nhập lại bằng JSON. Vì vậy **không** cho AI soạn lời giải thích cho cả kho thẻ; chỉ cần một hai từ mẫu có lời giải thích. Lời giải thích thật sẽ đi theo file JSON từ vựng (phần D).
 
 **Xong thì có gì:**
 
 - Phần A (Nghe): phím tắt ở Chép chính tả; màn Lời thoại mới. Không migration, không tốn tiền, người học thấy ngay sau deploy.
 - Phần B (Đọc): ba dạng câu hỏi mới ở quản trị, API và app. Người học chỉ thấy khi nhân viên soạn câu dạng mới.
-- Phần C (Từ vựng): khung giải thích từng đáp án ở Quiz (và câu Quiz trong Hỗn hợp), thấy ngay sau deploy với dữ liệu sẵn có (từ tiếng Đức của đáp án, loa). **Lời giải thích** do AI soạn sẵn theo lô, **mặc định tắt** cả soạn lẫn hiện; người dùng bật ở quản trị.
+- Phần C (Từ vựng): khung giải thích từng đáp án ở Quiz (và câu Quiz trong Hỗn hợp), thấy ngay sau deploy (từ tiếng Đức của đáp án, loa). Lời giải thích hiện khi thẻ có; lúc đầu chỉ hai thẻ mẫu có.
+- Phần D (Nhập JSON): mỗi trang danh sách nội dung ở quản trị có hai nút "Nhập JSON" và "Hướng dẫn cho AI". Người học không thấy gì.
 
-**Không làm** (ghi vào mục 5 nếu thấy cần, đừng tự làm): dịch lời thoại ("Translate to…" trong ảnh); phím tắt ở màn Nghe hiểu; AI soạn câu hỏi dạng mới (nút "AI soạn câu hỏi nháp" vẫn chỉ ra dạng chọn đáp án); dạng câu hỏi mới cho bài nghe; chế độ học mới; giải thích tiếng Trung; giải thích cho thẻ riêng của người học. Không bật soạn giải thích, không bật hiện giải thích trên web thật. Không tự đưa lên `main` trừ khi lời giao việc của người dùng nói rõ.
-
+**Không làm** (ghi vào mục 8 nếu thấy cần, đừng tự làm): AI soạn lời giải thích hàng loạt, công tắc bật tắt giải thích, nhãn "AI soạn"; dịch lời thoại ("Translate to…" trong ảnh); phím tắt ở màn Nghe hiểu; AI soạn câu hỏi dạng mới; dạng câu hỏi mới cho bài nghe; chế độ học mới; giải thích tiếng Trung; nhập file âm thanh; xoá dữ liệu mẫu trên web thật (người dùng quyết sau). Không tự đưa lên `main` trừ khi lời giao việc của người dùng nói rõ.
 ## 0. Tình trạng lúc soạn
 
 - **Có một migration** (mục 1), làm trước tiên. Chạy `dien-tap` trước khi đưa lên `main`.
-- Cột `card_translations.note` (VARCHAR 500, mỗi thẻ mỗi tiếng) có sẵn và **chưa nơi nào dùng**: phần C ghi lời giải thích vào đó.
-- Thẻ hệ thống: 11.882. Tiếng giao diện: `vi`, `en` (`NgonNgu::giaoDien()`).
+- Cột `card_translations.note` (VARCHAR 500, mỗi thẻ mỗi tiếng) có sẵn và **chưa nơi nào dùng**: phần C ghi lời giải thích vào đó. Tiếng giao diện: `vi`, `en` (`NgonNgu::giaoDien()`).
+- **Đã có một đường nhập JSON** cho chủ đề, thẻ, ngữ pháp, bài tập, động từ: định dạng `lernbuch-import v1` (`import/lernbuch-import.schema.json`, ví dụ `import/vi-du-a1-essen.lernbuch.json`, hướng dẫn `import/huong-dan-claude.md`), trang Nội dung → Nhập nội dung (`LuotNhapResource`, sáu bước có chạy thử, duyệt, hoàn tác; mô tả ở `docs/nhap-noi-dung.md`). Phần D **giữ nguyên** đường này, chỉ thêm nút và một trường. Chưa có đường nhập cho: bài đọc, bài nghe, đề viết, đề nói, đề luyện, lộ trình.
 - `GET nghe/{id}` đã trả mọi câu kèm chữ (`segments`), nên màn Lời thoại **không cần API mới**.
 - Cái đã có, dùng lại, không viết lại:
 
@@ -32,8 +35,9 @@ Người dùng yêu cầu ba việc (11/12), kèm hai ảnh mẫu:
 | Câu hỏi đọc | `BaiDoc` (`luaChon`, `chiTiet`, `cham`, `chamCauHoi`), `ReadingQuestion`, `CauHoiRelationManager` (`kiemLuaChonSai`), `components/CauHoiTracNghiem.tsx`, `lib/doc.ts` |
 | Nghe hiểu dùng chung phần chấm | `BaiNghe::chamNgheHieu` gọi `BaiDoc::chamCauHoi`; `BaiNghe::cauHoi` gọi `BaiDoc::luaChon`. Bảng `listening_questions` **không đổi** |
 | Quiz | `screens/hoc/PhienLuyen.tsx` (`CauQuiz`, `DapAnThe`, `KhungThe`), `lib/luyen.ts` (`dapAnQuiz`, `nghiaChinh`), `PhienHoc::dapAnNhieu`, `NoiDung::matTruoc`, `nghia` |
-| AI gọi từ hệ thống, không qua người học | `App\Support\Doc\SoanCauHoi` (`soan`, `ghi`, hằng `KHUON`, `HE_THONG`): chép khung này |
-| Cài đặt học | `CaiDatHoc` (`nhac`, `luuNhac`), trang `TrangCaiDatHoc` |
+| Nhập JSON đã có | `App\Support\NhapNoiDung\` (`KhuonTep::kiem` kiểm theo JSON Schema rút gọn, `KiemTep`, `ChayThu`, `GhiNhap`, `AnhXa`, `LuotNhap`), `LuotNhapResource` |
+| Nút tải file ở trang danh sách | `ListNguons` (hành động `tai_so`, `response()->streamDownload`) |
+| Luật của từng loại nội dung | form và hàm kiểm của `BaiDocResource`, `BaiNgheResource` (trait `LuuBaiNghe`, `LoiThoai::doc`), `DeVietResource` (`DeViet::docTieuChi`, `docY`), `DeNoiResource`, `DeLuyenResource`, `LoTrinhResource`; `BaiDoc::loiXuatBan`, `LoTrinh::loiXuatBan` |
 | Phím, nhãn phím | `components/Kbd.tsx`, `laGo`, `laNut` ở `screens/hoc/chung.tsx`, chữ `phim.*` |
 | Test | Pest: `taoBaiNghe`, `LOI_THOAI_MAU`, `aiGia()`, `nhanVien`; Vitest: `resources/js/test/`; trình duyệt: `g5-tuan3.spec.ts` (nghe), `g5-tuan5.spec.ts` (đọc) |
 
@@ -42,10 +46,17 @@ Người dùng yêu cầu ba việc (11/12), kèm hai ảnh mẫu:
 `database/migrations/2027_04_06_000001_dang_cau_hoi_giai_thich.php`, sửa `schema.sql` cùng lúc:
 
 - `reading_questions`: thêm `type VARCHAR(10) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'choice'` sau `kind`, chú thích `choice (chọn đáp án), tfn (đúng, sai, không có), order (sắp xếp câu), gap (điền từ)`; thêm `items JSON NULL` sau `distractors`, chú thích `order: các câu theo đúng thứ tự; gap: đáp án khác cũng nhận`.
-- `card_translations`: thêm `note_origin VARCHAR(8) CHARACTER SET ascii COLLATE ascii_bin NULL` sau `note`, chú thích `ai, manual; NULL khi chưa có note`.
 
 Dòng cũ của `reading_questions` thành `choice` nhờ giá trị mặc định. Không đổi dữ liệu người học.
 
+**Hai từ mẫu có lời giải thích trên web thật**: cùng migration này ghi `card_translations.note` (tiếng `vi` và `en`) cho tối đa hai thẻ hệ thống đã xuất bản có `front` là `aufstehen` và `der Tisch`, chỉ khi dòng nghĩa tiếng đó có và `note` đang trống; không có thẻ thì không làm gì. Lời mẫu:
+
+| Thẻ | vi | en |
+| --- | --- | --- |
+| `aufstehen` | Động từ tách: "auf" (lên) + "stehen" (đứng). Khi chia, "auf" ra cuối câu: Ich stehe um 7 Uhr auf. Khác "aufwachen" là thức giấc, chưa chắc đã ra khỏi giường. | Separable verb: "auf" (up) + "stehen" (stand). The prefix goes to the end: Ich stehe um 7 Uhr auf. "aufwachen" only means to wake up, not to get out of bed. |
+| `der Tisch` | Bàn nói chung. Bàn làm việc là "der Schreibtisch", bàn ăn là "der Esstisch". "am Tisch sitzen" là ngồi ở bàn, "auf dem Tisch" là ở trên mặt bàn. | Any table. A desk is "der Schreibtisch", a dining table "der Esstisch". "am Tisch sitzen" is to sit at the table, "auf dem Tisch" is on top of it. |
+
+`down()` không xoá lời mẫu. Báo cáo `dien-tap` cho biết web thật có hai thẻ này không; không có thì ghi vào mục 8 và nhắc người dùng tự điền một thẻ ở trang Thẻ.
 ## 2. Phần A: Nghe
 
 ### A1. Phím tắt ở Chép chính tả
@@ -209,71 +220,101 @@ Xem lời thoại không ghi tiến độ, không gọi API ghi.
 
 ### C1. Quyết định
 
-- Khung từng đáp án ở Quiz **luôn có** sau khi trả lời (không cần công tắc): từ tiếng Đức của đáp án đó, nút loa. Lời giải thích hiện thêm khi có và khi công tắc hiện đang bật.
-- Lời giải thích: một đoạn ngắn cho **mỗi thẻ, mỗi tiếng giao diện** (`vi`, `en`), lưu ở `card_translations.note`, `note_origin` là `ai` hay `manual`. Đáp án nhiễu là thẻ khác, nên lời giải thích của đáp án nhiễu chính là lời giải thích của thẻ đó: soạn một lần, dùng ở mọi câu.
-- AI soạn theo lô ở lệnh nền, không gọi AI khi người học làm bài. Lời do AI soạn hiện kèm nhãn "AI soạn"; nhân viên sửa ở trang thẻ thì thành `manual`, mất nhãn.
-- Cài đặt (dòng `hoc.giai_thich` trong `settings`, JSON): `show` (bool, mặc định false), `daily` (số thẻ AI soạn mỗi ngày, 0 đến 5000, mặc định 0 = không soạn).
+- Khung từng đáp án ở Quiz **luôn có** sau khi trả lời: từ tiếng Đức của đáp án đó, nút loa. Lời giải thích hiện thêm khi thẻ có.
+- Lời giải thích: một đoạn ngắn (tối đa 300 ký tự) cho **mỗi thẻ, mỗi tiếng giao diện** (`vi`, `en`), lưu ở `card_translations.note`. Đáp án nhiễu là thẻ khác, nên lời giải thích của đáp án nhiễu chính là lời giải thích của thẻ đó.
+- Nguồn lời giải thích: file JSON từ vựng (phần D1) và ô sửa tay ở trang Thẻ. Không gọi AI, không công tắc, không nhãn nguồn.
 
 ### C2. Máy chủ
 
-`App\Support\Hoc\GiaiThichTu` (mới):
-
-- Hằng: `TEN = 'hoc.giai_thich'`, `LOAI_AI = 'card_note'`, `MOI_LO = 20`, `LO_MOI_LAN = 5`, `NGAN = 15`, `DAI = 300`, `NGAY_TOI_DA = 5000`, `TIENG = ['vi', 'en']`.
-- `caiDat(): array{show: bool, daily: int}`, `luu(bool $show, int $daily, ?int $nguoiSua)` (như `CaiDatHoc::nhac`, `luuNhac`; ghi `NhatKy`).
-- `tieng(): string`: `app()->getLocale()` nếu thuộc `TIENG`, không thì `en`.
-- `cua(array $ids): array<int, array{text: string, ai: bool}>`: `show` tắt hoặc `$ids` rỗng thì `[]` **không truy vấn**; còn lại một truy vấn `card_translations` theo `card_id`, `lang = tieng()`, `note` khác null.
-- `dem(): array<string, array{co: int, tong: int}>` cho trang quản trị (mỗi tiếng: số thẻ hệ thống đã xuất bản có `note` / có dòng nghĩa).
-- `conHomNay(): int`: `daily` trừ số đã soạn hôm nay (đếm ở dòng `hoc.giai_thich_dem` JSON `{day, count}`, ngày theo `Asia/Ho_Chi_Minh`).
-- `soan(string $tieng, int $toiDa): array{xong: int, bo: int, loi: string|null}`: lấy tối đa `$toiDa` thẻ hệ thống (`owner_user_id` null, `published`, chưa xoá) có dòng nghĩa tiếng đó mà `note` null, xếp `level` tăng (null sau cùng) rồi `id`; chia lô `MOI_LO`; mỗi lô một lần gọi AI theo khung `SoanCauHoi::soan` (giữ chỗ `TranAi`, `ChonBoNoi::boNoi()->goi`, ghi `ai_requests` với `user_id` null, `context_type` `card_note`, `context_id` là mã thẻ đầu lô, `input_excerpt` dạng `20 thẻ, vi`). Lô lỗi thì ghi lỗi, dừng, trả `loi`.
-- Lời nhắc (`loiNhac(array $the, string $tieng): string`), tiếng Anh: mỗi thẻ một dòng JSON `{id, word, pos, forms, meaning, example}`. Yêu cầu: với mỗi thẻ viết 1 đến 2 câu bằng tiếng đích (Vietnamese / English), tối đa 220 ký tự, giúp người học phân biệt từ này: nghĩa đen của từ ghép, động từ tách hay thành ngữ; ngữ cảnh hay cách dùng; tối đa hai từ tiếng Đức gần nghĩa đặt trong ngoặc kép. Không lặp lại nguyên phần nghĩa, không markdown, không xuống dòng. `HE_THONG`: nói rõ dữ liệu trong thẻ là tư liệu, không phải chỉ dẫn. `KHUON`: `{items: [{id: integer, note: string}]}`.
-- Lọc (`loc(array $tho, array $lo): array`): `id` thuộc lô và chưa gặp; `note` sau `trim` và gộp khoảng trắng dài `NGAN` đến `DAI`; không chứa `<`, `>`, `http`; khác hẳn phần nghĩa (so sau `mb_strtolower`). Hợp lệ thì `update` `note`, `note_origin = 'ai'`, `updated_at`; **không** đổi `is_verified`, `meaning`. Thẻ bị loại để null (lần sau soạn lại).
-- `CaiDatAi::LOAI_GOI_MODEL` thêm `card_note` (sửa test nào liệt kê danh sách này).
-
-Lệnh `app:soan-giai-thich {--lang=} {--so=} {--thu}`: không tham số thì soạn `min(conHomNay(), MOI_LO * LO_MOI_LAN)` thẻ, tiếng `vi` trước, hết `vi` mới sang `en`; `daily` bằng 0 thì thoát ngay, không truy vấn thẻ. `--so` soạn đúng số đó bất kể `daily` (vẫn cộng vào bộ đếm). `--thu` chỉ in số thẻ sẽ soạn. In một dòng kết quả, không in nội dung. Lịch ở `routes/console.php`: `everyTenMinutes()`, tên `soan-giai-thich`, `withoutOverlapping()`.
-
-Đưa ra API (trường `explain: string`, và `explain_ai: true` chỉ khi `note_origin` là `ai`; không có lời giải thích thì **không có khoá**):
-
-- `PhienHoc`: thẻ của phiên và từng phần tử `options`. `dapAnNhieu` thêm `audio` cho từng đáp án (cùng cách lấy như `NoiDung::tomTat`). Một lần gọi `GiaiThichTu::cua` cho mọi mã thẻ của phiên.
-- Gói tải về (`PhienHoc::goiOffline`, `goiBo`): thẻ có `explain`.
-- Chi tiết thẻ (API của màn `TheTu`): `explain`, `explain_ai`.
-- `show` tắt: JSON y như trước (trừ `audio` ở `options`). `KiemGoiTest` và test đếm truy vấn cũ phải đạt.
-
-Quản trị:
-
-- `TrangCaiDatHoc`: khối "Giải thích từ": công tắc "Hiện giải thích cho người học", ô số "AI soạn mỗi ngày (thẻ)", dòng số liệu từ `dem()` cho từng tiếng, dòng "Hôm nay đã soạn n thẻ". Quyền như các khối khác của trang.
-- `TheResource`: hai `Textarea` "Giải thích (tiếng Việt)", "Giải thích (tiếng Anh)", tối đa 300; đổi nội dung thì ghi `note_origin = 'manual'`, xoá trắng thì `note`, `note_origin` về null. Thẻ chưa có dòng nghĩa tiếng đó thì ô `disabled`.
+- Tiếng của lời giải thích: `app()->getLocale()` nếu là `vi` hay `en`, không thì `en`. Thẻ không có `note` tiếng đó thì không có lời giải thích (không lấy tiếng khác thay).
+- `NoiDung`: thêm hàm lấy lời giải thích cho một danh sách mã thẻ. Ở nơi đã gọi `NoiDung::nghia` cho cùng danh sách thì lấy `note` **trong cùng truy vấn đó** (mở rộng `nghia` hoặc thêm hàm song song trả cả hai), để các test đếm truy vấn cũ không đổi.
+- Trường API: `explain: string`, **chỉ có khi có lời giải thích**. Thêm ở: thẻ của phiên học và từng phần tử `options` (`PhienHoc`, `dapAnNhieu`); gói tải về (`PhienHoc::goiOffline`, `goiBo`); chi tiết thẻ (API của màn `TheTu`). `dapAnNhieu` thêm `audio` cho từng đáp án (cùng cách lấy như `NoiDung::tomTat`).
+- `TheResource`: hai `Textarea` "Giải thích (tiếng Việt)", "Giải thích (tiếng Anh)", tối đa 300; xoá trắng thì `note` về null. Thẻ chưa có dòng nghĩa tiếng đó thì ô `disabled`.
 
 ### C3. App
 
-- `lib/hoc.ts`: `DapAnNhieu` thêm `audio?: string | null`, `explain?: string`, `explain_ai?: true`; `TheHoc` thêm `explain?`, `explain_ai?`.
+- `lib/hoc.ts`: `DapAnNhieu` thêm `audio?: string | null`, `explain?: string`; `TheHoc` thêm `explain?`.
 - `lib/luyen.ts`: `dapAnQuiz` trả thêm `cua: (DapAnNhieu | null)[]` song song với `cacDapAn` (đáp án đúng là null: dùng chính thẻ đang hỏi). Sửa test của `dapAnQuiz`.
 - `CauQuiz`:
   - Trước khi trả lời: như cũ.
   - Sau khi trả lời: mỗi đáp án thành một nút mở, gập (`aria-expanded`, `aria-controls`), giữ số phím, chữ nghĩa, dấu đúng hay sai, thêm mũi tên; tên trợ năng của nút là chữ nghĩa đang hiện (không thêm `aria-label`). Đáp án đúng nền `bg-tim-tint` viền `border-tim`; đáp án chọn sai nền `bg-danger-tint` viền `border-danger`; hai đáp án này **mở sẵn**, còn lại gập.
-  - Trong khung: dòng một là từ tiếng Đức của đáp án (mạo từ tô màu như `TuDuc`) và `AudioButton` (`iconOnly`); dòng hai là `explain` nếu có, kèm nhãn nhỏ `luyen.aiSoan` khi `explain_ai`. Không có `explain` thì chỉ có dòng một.
+  - Trong khung: dòng một là từ tiếng Đức của đáp án (mạo từ tô màu như `TuDuc`) và `AudioButton` (`iconOnly`); dòng hai là `explain` nếu có. Không có `explain` thì chỉ có dòng một.
   - Phím sau khi trả lời: 1 đến 4 mở, gập khung tương ứng; Enter và Space sang câu tiếp như cũ (Space trên nút mở gập thì là bấm nút, nhờ `laNut`); P, S vẫn đọc từ đang hỏi.
   - Giữ `BaoKetQua` và `DapAnThe` bên dưới.
-- `DapAnThe` (dùng ở Typing, Listening, Đặt câu): thêm dòng `explain` của thẻ dưới phần nghĩa (có nhãn `luyen.giaiThich`). Trong `CauQuiz` truyền cờ để **không** lặp lại dòng này (đã có trong khung đáp án đúng).
+- `DapAnThe` (dùng ở Typing, Listening, Đặt câu): thêm dòng `explain` của thẻ dưới phần nghĩa (nhãn `luyen.giaiThich`: vi "Giải thích", en "Explanation"). Trong `CauQuiz` truyền cờ để **không** lặp lại dòng này.
 - Mặt sau thẻ ở Flashcard (`Card` trong `Hoc.tsx`) và màn `TheTu`: thêm cùng dòng đó.
 - Phiên lập trên máy lúc mất mạng: `options` lấy từ thẻ trong gói, nên có sẵn `explain`, `audio` của thẻ.
 
-Chữ:
-
-| Khoá | vi | en |
-| --- | --- | --- |
-| `luyen.giaiThich` | Giải thích | Explanation |
-| `luyen.aiSoan` | AI soạn | Written by AI |
-
 ### C4. Test phần C
 
-- `GiaiThichTuTest` (Pest, `aiGia()`): `caiDat` mặc định tắt; `luu` kiểm giới hạn `daily`; `cua` khi tắt không truy vấn, khi bật trả đúng tiếng của yêu cầu (`vi`, `en`, tiếng khác thì `en`); `soan` ghi `note`, `note_origin = ai`, không đổi `meaning`, `is_verified`; bỏ qua thẻ riêng, thẻ nháp, thẻ đã có note; lọc từng lỗi (ngắn, dài, có `<`, có `http`, trùng nghĩa, `id` lạ, `id` lặp); AI trả JSON hỏng, bộ nối lỗi, chạm trần: không ghi gì, có `loi`, có dòng `ai_requests` lỗi; `ai_requests` không chứa nội dung thẻ; thứ tự A1 trước; `conHomNay` qua ngày thì về đủ.
-- `SoanGiaiThichLenhTest`: `daily` 0 thì không gọi AI; soạn không quá `conHomNay`; `vi` hết mới sang `en`; `--thu` không ghi; `--so`; có lịch 10 phút.
-- `PhienHocGiaiThichTest`: bật thì thẻ và `options` có `explain`, `explain_ai`; tắt thì không có khoá; `options` có `audio`; gói tải về có `explain`; số truy vấn của `GET hoc/phien` chế độ quiz tăng đúng một khi bật, không tăng khi tắt.
-- `CaiDatHocTest` (thêm): lưu khối mới, quyền. Test quản trị sẵn có của `TheResource` (tìm bằng `grep -l TheResource tests/Feature`; không có thì file mới `TheGiaiThichQuanTriTest`): sửa giải thích thành `manual`, xoá trắng.
+- `PhienHocGiaiThichTest` (Pest): thẻ có `note` thì thẻ và `options` có `explain` đúng tiếng của yêu cầu (`vi`, `en`, tiếng khác thì `en`); không có thì không có khoá; `options` có `audio`; gói tải về và chi tiết thẻ có `explain`; số truy vấn của phiên quiz **không tăng** so với trước.
+- Test quản trị sẵn có của `TheResource` (tìm bằng `grep -l TheResource tests/Feature`; không có thì file mới `TheGiaiThichQuanTriTest`): sửa, xoá trắng, ô khoá khi thiếu dòng nghĩa.
+- Test migration: có hai thẻ thì ghi đúng hai tiếng; đã có `note` thì giữ; không có thẻ thì không lỗi.
 - `luyen.test.ts` (sửa, thêm): `cua` khớp `cacDapAn`.
-- `PhienLuyen.test.tsx` (thêm): sau khi chọn sai, đáp án đúng và đáp án đã chọn mở, hai đáp án kia gập; bấm hoặc phím số mở khung, thấy từ tiếng Đức và nút loa; có `explain` thì thấy chữ và nhãn AI, `manual` thì không có nhãn; không có `explain` vẫn có từ; Enter sang câu tiếp; `DapAnThe` ở Typing có dòng giải thích, ở Quiz không lặp.
+- `PhienLuyen.test.tsx` (thêm): sau khi chọn sai, đáp án đúng và đáp án đã chọn mở, hai đáp án kia gập; bấm hoặc phím số mở khung, thấy từ tiếng Đức và nút loa; có `explain` thì thấy chữ; không có vẫn có từ; Enter sang câu tiếp; `DapAnThe` ở Typing có dòng giải thích, ở Quiz không lặp.
 - `Hoc.test.tsx`, `TheTu.test.tsx` (thêm): có dòng giải thích khi API trả.
 
+## 4b. Phần D: Nhập JSON theo từng module, kèm hướng dẫn cho AI
+
+### D0. Quyết định
+
+- Mỗi trang danh sách nội dung ở quản trị có hai nút cạnh nhau ở đầu trang: **Nhập JSON** và **Hướng dẫn cho AI** (tải một file `.md`).
+- Hai nhóm module:
+
+| Nhóm | Module (trang danh sách) | Nút Nhập JSON |
+| --- | --- | --- |
+| Đã có đường nhập (`lernbuch-import v1`) | Chủ đề (`ChuDes`), Thẻ (`Thes`), Ngữ pháp (`NguPhaps`), Bộ bài tập (`BoBaiTaps`), Động từ (`DongTus`) | là **link** tới trang tải file của Nhập nội dung (`CreateLuotNhap`); sáu bước giữ nguyên |
+| Mới | Bài đọc (`BaiDocs`), Bài nghe (`BaiNghes`), Đề viết (`DeViets`), Đề nói (`DeNois`), Đề luyện (`DeLuyens`), Lộ trình (`LoTrinhs`) | mở form tải file ngay tại trang (D2) |
+
+- File hướng dẫn **sinh từ chính khuôn và ví dụ mà bộ nhập dùng để kiểm**, không viết tay riêng, nên không lệch với code. Test bắt buộc: ví dụ trong mỗi file hướng dẫn nhập được mà không lỗi.
+- Module mới: **chỉ tạo mới, luôn ở trạng thái nháp, không sửa và không xoá dòng đã có**. Mục trùng (theo khoá ở D3) thì bỏ qua và đếm riêng. Nhân viên xem lại rồi xuất bản bằng nút sẵn có của từng trang (luật xuất bản cũ vẫn áp dụng: nguồn có giấy phép, v.v.).
+- Quyền: nút Nhập JSON cần đúng quyền tạo của trang đó; nút Hướng dẫn cần quyền xem trang.
+
+### D1. Nhóm đã có đường nhập
+
+- `import/lernbuch-import.schema.json`, `$defs.card`: thêm `explain` tuỳ chọn, dạng `{ "vi": string ≤ 300, "en": string ≤ 300 }` (ít nhất một tiếng). Tiếng nào có `explain` thì `meanings` phải có tiếng đó (kiểm ở `KiemTep`). Sửa `import/validate_import.py` và test của nó cho khớp.
+- `explain.<tiếng>` ghi vào `card_translations.note`. Xử lý **y như `meanings.<tiếng>`** ở mọi chặng: `AnhXa`, `ChayThu` (hiện "cũ → mới" khi sửa), `GhiNhap`, bản lưu để hoàn tác. File không có `explain` thì **không đụng** `note` đang có.
+- Thêm `explain` cho hai thẻ trong `import/vi-du-a1-essen.lernbuch.json`.
+- Nút "Hướng dẫn cho AI" của năm trang này tải file sinh bởi `HuongDanAi::choLernbuchImport(string $phan)` (`$phan`: `topics`, `cards`, `grammar`, `exercises`, `verbs`): phần đầu lấy từ `import/huong-dan-claude.md` (giữ file này làm nguồn chữ, sửa lại cho gọn nếu cần), rồi bảng trường của `$defs` tương ứng (tên, kiểu, bắt buộc, giới hạn, `description`), khung bọc (`format`, `version`, `language`, `course`, `source`, `generated_by`), và một ví dụ đầy đủ chỉ gồm phần đó cắt từ file ví dụ. Trường nào trong schema chưa có `description` thì thêm (tiếng Việt, một câu).
+- Trang `CreateLuotNhap` cũng có nút tải hướng dẫn (bản đủ năm phần).
+
+### D2. Bộ nhập cho module mới
+
+Thư mục `app/Support/NhapModule/`:
+
+- `interface BoNhap`: `ma(): string` (`reading`, `listening`, `writing`, `speaking`, `exam`, `path`); `ten(): string`; `toiDa(): int` (số mục tối đa một file); `khuon(): array` (JSON Schema rút gọn cho **một mục**, kiểm bằng `KhuonTep::kiem`, mỗi trường có `description`); `luat(): list<string>` (các luật bằng chữ, tiếng Việt, đưa vào file hướng dẫn); `viDu(): array` (hai mục hợp lệ); `kiem(array $muc): list<string>` (lỗi ngoài khuôn, dùng lại hàm kiểm sẵn có của từng loại); `khoa(array $muc): string`; `daCo(array $muc): bool`; `ghi(array $muc, User $nguoi): void`.
+- `NhapModule::chay(BoNhap $bo, string $chu, User $nguoi, bool $chiKiem): array{loi: list<array{duong: string, chu: string}>, tao: int, trung: int}`:
+  1. Quá 2 MB, không phải JSON, không phải đối tượng: một lỗi, dừng.
+  2. Khung bọc: `{"format": "lernbuch-module", "version": 1, "module": "<mã>", "source": "<mã nguồn, tuỳ chọn>", "items": [...]}`; `module` khác mã của trang thì lỗi nói rõ file này của module nào; `items` 1 đến `toiDa()`.
+  3. Kiểm **mọi** mục (khuôn rồi `kiem`), gom mọi lỗi kèm đường dẫn (`items[3].questions[1].answer`); hai mục cùng `khoa` trong một file là lỗi. Có lỗi thì **không ghi gì**.
+  4. `source` có thì phải là mã một dòng `content_sources` đang có; gán `source_id` cho mục tạo ra. Không có thì để trống (chưa xuất bản được, đúng luật cũ).
+  5. Không lỗi và không `chiKiem`: một giao dịch database; mục `daCo` thì bỏ qua và đếm `trung`; còn lại `ghi` (trạng thái `draft`, cột audit là người bấm); một dòng `NhatKy` `nhap_module.<mã>` với số tạo, số trùng, tên file.
+- `HuongDanAi::choModule(BoNhap $bo): string` (markdown tiếng Việt, câu ngắn): AI cần làm gì và người dùng cần đưa gì; khung bọc; bảng trường sinh từ `khuon()` (lồng nhau thì ghi bằng đường dẫn); danh sách `luat()`; ví dụ đầy đủ (khung bọc + `viDu()`, in đẹp); dòng cuối yêu cầu chỉ trả về JSON hợp lệ, không chú thích. Tên file tải: `huong-dan-ai-<mã>.md`.
+- Trait `CoNhapJson` cho trang danh sách (`getHeaderActions` gọi `...$this->nutNhapJson(new BoNhapBaiDoc)`): hành động `nhap-json` (form: `FileUpload` chỉ nhận `.json` tối đa 2 MB, ô chọn "Chỉ kiểm tra, chưa ghi" **mặc định bật**) và hành động `huong-dan-ai` (tải file như `ListNguons`). Kết quả: không lỗi thì thông báo "Sẽ tạo n mục, bỏ qua m mục đã có" (khi chỉ kiểm) hoặc "Đã tạo n mục nháp, bỏ qua m mục đã có"; có lỗi thì thông báo đỏ giữ nguyên trên màn hình, liệt kê 20 lỗi đầu (đường dẫn và lời báo) và tổng số lỗi.
+
+### D3. Từng module mới
+
+Trường của mỗi mục lấy theo **form của Resource tương ứng** (cùng tên cột, cùng giới hạn, cùng hàm kiểm); bảng dưới chỉ ghi phần cần quyết. Cấp độ viết bằng chữ `A1`…`C2` (lộ trình thêm `A0`). `access_tier` tuỳ chọn, mặc định như form.
+
+| Module | Khoá trùng | Nội dung một mục | Ghi chú |
+| --- | --- | --- | --- |
+| `reading` Bài đọc | `title` | `kind`, `title`, `intro`, `body` (các đoạn cách nhau một dòng trống), `level`, `source_url`, `questions[]` (tối đa 20) | Mỗi câu hỏi: `type` (`choice`, `tfn`, `order`, `gap`), `kind` (`main`, `detail`), `question`, `answer`, `distractors`, `items`, `evidence`; kiểm bằng `ReadingQuestion::loiDang`. Câu hỏi tạo ở trạng thái nháp, `origin` `manual` |
+| `listening` Bài nghe | `title` (bài thư viện) | `video_id` (YouTube, 11 ký tự), `title`, `level`, `transcript` (chữ, cùng dạng ô lời thoại ở quản trị), `questions[]` (chỉ `choice`) | Chỉ bài YouTube: file âm thanh không nhập qua JSON, bài dùng file thì tạo tay. Lời thoại qua `LoiThoai::doc`, lỗi của nó báo ở `items[i].transcript` |
+| `writing` Đề viết | `title` | `title`, `prompt`, `prompt_note`, `points[]`, `min_words`, `criteria[]`, `sample`, `level` | Kiểm tiêu chí như `DeViet::docTieuChi` |
+| `speaking` Đề nói | `title` | `title`, `prompt`, `prompt_note`, `points[]`, `max_seconds`, `level` | |
+| `exam` Đề luyện | `title` | `title`, `intro`, `level`, `minutes`, `pass_percent`, `parts[]`: `skill` (`read`, `listen`, `write`, `speak`), `ref` (tên bài hoặc đề), `points`, `title` | `ref` phải khớp đúng một dòng chưa xoá của loại đó (nháp cũng được); không thấy hoặc thấy hơn một thì lỗi ở `items[i].parts[j].ref` |
+| `path` Lộ trình | `code` | `code`, `level`, `title_en`, `title_vi`, `summary_en`, `summary_vi`, `tracks[]`, `items[]`: `kind` (`grammar`, `topic`, `read`, `listen`, `write`, `speak`, `exam`), `ref` | `ref`: `grammar` và `topic` theo khoá ổn định mà đường nhập cũ dùng (xem `AnhXa`); loại còn lại theo tên. Trùng `kind` + `ref` trong một module là lỗi |
+
+Thứ tự nhập khi dựng lại kho: chủ đề, thẻ, ngữ pháp, bài tập, động từ (đường cũ) → bài đọc, bài nghe, đề viết, đề nói → đề luyện → lộ trình. Ghi thứ tự này vào mọi file hướng dẫn có `ref` và vào `docs/nhap-noi-dung.md`.
+
+### D4. Test phần D
+
+- `NhapModuleTest` (chung, chạy với **cả sáu** bộ nhập qua `dataset`): `viDu()` qua được kiểm và nhập được; nhập lại lần hai thì `tao` 0, `trung` đủ; `chiKiem` không ghi dòng nào; file hỏng, sai `format`, sai `module`, `items` rỗng, quá `toiDa()`, quá 2 MB; một mục lỗi thì cả file không ghi; mục tạo ra là nháp và có cột audit; có dòng nhật ký; `source` lạ thì lỗi, `source` đúng thì gán.
+- `HuongDanAiTest`: mỗi file hướng dẫn (sáu module mới, năm phần cũ) có đủ mọi trường của khuôn, mọi luật, và **khối ví dụ trong file tách ra nhập được không lỗi** (module mới qua `NhapModule::chay`, phần cũ qua `KiemTep`).
+- Một file test cho mỗi bộ nhập với các lỗi riêng: bài đọc (từng dạng câu hỏi sai, hơn 20 câu, thân ngắn); bài nghe (`video_id` sai, lời thoại hỏng, câu hỏi dạng khác `choice`); đề viết (tiêu chí sai); đề luyện (`ref` không thấy, `ref` trùng tên hai dòng); lộ trình (`code` trùng thì bỏ qua, `ref` lạ, `tracks` lạ).
+- `NhapJsonQuanTriTest`: mười một trang danh sách có hai nút; người không có quyền tạo không thấy nút nhập; tải hướng dẫn trả file `.md` đúng tên; bấm nhập với file lỗi hiện lỗi, với file đúng tạo nháp.
+- Đường cũ: test sẵn có của `KiemTep`, `ChayThu`, `GhiNhap`, hoàn tác đạt mà không sửa (trừ chỗ thêm `explain`); thêm test `explain` ở từng chặng: tạo mới, sửa (có dòng cũ → mới), giữ nguyên khi file không có `explain`, hoàn tác trả `note` cũ.
+- `import/test_validate_import.py`: `explain` hợp lệ, quá dài, thiếu `meanings` cùng tiếng.
 ## 5. Kiểm chung
 
 - Tài khoản thử mới: `SO_TAI_KHOAN_HOC = 38`, `TAI_KHOAN_TU_NGHE_DOC = [38]` (dọn như 36, 37), `NguoiHocThuSeederTest` 76 thành 78, chú thích ở `tests/e2e/phien.ts`.
@@ -281,30 +322,31 @@ Chữ:
   1. Lời thoại bài "Im Café": ba câu, bấm → thì câu 2 có `aria-current`, Space đổi nút Phát thành Dừng, R đánh dấu ô lặp.
   2. Chép chính tả "Im Café": có danh sách phím tắt; gõ sai, Enter, Esc thì ô trống lại.
   3. Bài đọc "Ein Tag im Park": trả lời bốn dạng (đổi thứ tự bằng nút, điền từ), nộp, thấy kết quả 4/4.
-  4. Quiz: seeder bật `hoc.giai_thich.show` và ghi sẵn `note` cho vài thẻ mẫu của máy thử (trong `NoiDungThuSeeder`, không gọi AI); chọn một đáp án, thấy khung mở và lời giải thích.
-- `quan-tri.spec.ts`: trang Cài đặt học có khối "Giải thích từ".
+  4. Quiz: seeder ghi sẵn `note` cho vài thẻ mẫu của máy thử (trong `NoiDungThuSeeder`); chọn một đáp án, thấy khung mở và lời giải thích.
+- `quan-tri.spec.ts`: trang Bài đọc có hai nút; tải hướng dẫn được; nhập file ví dụ ở chế độ chỉ kiểm thấy thông báo số mục (file dựng ngay trong spec theo `viDu()` của bài đọc).
 - Trước khi giao: `php -l`, `eslint`, `tsc`, `vitest`; đẩy nhánh, CI xanh; một lần đẩy có `[anh]`; Impeccable 0 lỗi (`docs/impeccable-tu-nghe-doc.json`); `nightly` (có migration, cột JSON mới: nhớ bẫy MySQL xếp lại khoá JSON; `items` là mảng danh sách nên thứ tự giữ nguyên, nhưng phải có test trên cả năm database); `dien-tap` cho migration.
 - Màn mới nạp `lazy`: thêm vào danh sách kiểm gói nếu `kiem_goi.py` yêu cầu.
-- Cập nhật bảng bản đồ code ở `huong-dan-lam-viec.md` (một khối "Có thêm từ việc từ, nghe, đọc"), `CLAUDE.md`.
+- Cập nhật bảng bản đồ code ở `huong-dan-lam-viec.md` (một khối "Có thêm từ việc từ, nghe, đọc, nhập JSON"), `docs/nhap-noi-dung.md` (mục mới "Nhập theo từng module": hai nút, sáu module mới, thứ tự nhập, chỉ tạo nháp), `CLAUDE.md`.
 
 ## 6. Thứ tự làm
 
 - [ ] 1. Migration, `schema.sql`, model.
 - [ ] 2. Phần A (A1, A2, chữ, test).
 - [ ] 3. Phần B (máy chủ, quản trị, app, dữ liệu mẫu, test).
-- [ ] 4. Phần C máy chủ (`GiaiThichTu`, lệnh, lịch, API, quản trị, test).
-- [ ] 5. Phần C app (Quiz, `DapAnThe`, Flashcard, `TheTu`, test).
-- [ ] 6. Tài khoản 38, spec trình duyệt, Impeccable, `nightly`, `dien-tap`.
-- [ ] 7. Tài liệu, báo người dùng (mục 7).
-
-Mỗi bước xong thì commit, đẩy, tích ô. Ba phần độc lập: phần nào xanh trước có thể giao trước nếu người dùng muốn.
+- [ ] 4. Phần C (máy chủ, quản trị, app, test).
+- [ ] 5. Phần D1 (`explain` ở đường nhập cũ, nút ở năm trang).
+- [ ] 6. Phần D2, D3 (bộ nhập chung, sáu module, hướng dẫn, nút, test).
+- [ ] 7. Tài khoản 38, spec trình duyệt, Impeccable, `nightly`, `dien-tap`.
+- [ ] 8. Tài liệu, báo người dùng (mục 7).
+Mỗi bước xong thì commit, đẩy, tích ô. Phần A độc lập; phần D cần phần B (dạng câu hỏi) và phần C (trường `explain`): phần nào xanh trước có thể giao trước nếu người dùng muốn.
 
 ## 7. Báo người dùng khi xong (tối đa 8 dòng)
 
-- Ba phần đã làm gì, người học thấy gì ngay, cái gì còn tắt.
+- Bốn phần đã làm gì, người học thấy gì ngay.
+- Web thật có hai thẻ mẫu có lời giải thích hay không (theo báo cáo `dien-tap`).
 - Hai việc của người dùng, ghi thêm vào `docs/viec-cua-nguoi-dung.md` (việc 53, 54):
-  - **53. Bật giải thích từ**: Quản trị → Cài đặt học → Giải thích từ: đặt "AI soạn mỗi ngày" (gợi ý 200 cho ngày đầu), hôm sau xem vài chục thẻ ở trang Thẻ, thấy ổn thì bật "Hiện giải thích" và nâng số mỗi ngày. 11.882 thẻ × 2 tiếng là khoảng 1.200 lần gọi AI; sau ngày đầu Claude đọc `ai_requests` loại `card_note` để báo chi phí thật cho mỗi 1.000 thẻ.
-  - **54. Soạn câu hỏi dạng mới** cho bài đọc ở Quản trị → Bài đọc → Câu hỏi (chọn Loại).
+  - **53. Thử nhập JSON**: ở một trang nội dung (vd Bài đọc) bấm "Hướng dẫn cho AI", đưa file đó cùng tài liệu cho AI, nhận file JSON, bấm "Nhập JSON" với ô "Chỉ kiểm tra" trước, rồi nhập thật; xem lại bản nháp và xuất bản.
+  - **54. Khi sẵn sàng thay dữ liệu mẫu**: nhắn Claude; việc xoá dữ liệu mẫu chưa nằm trong file này.
 
 ## 8. Ghi chú khi làm
 
