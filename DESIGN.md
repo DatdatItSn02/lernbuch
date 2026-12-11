@@ -228,7 +228,7 @@ Bật bằng `<html data-skin="l">` (trang quản trị "Giao diện website", h
 - `nhan`, `nhan-strong`, `on-nhan`: màu mơ đậm cho đúng một nút chính mỗi màn. Đợt 1 mới khai, chưa dùng; ở giao diện cũ bằng mực tím.
 - `pen`: cam cháy, vẫn chỉ để chấm. Lề đỏ của trang vở ẩn (lớp `lb-le`).
 - Sáu mức thuộc đi từ ngà (hạt) tới nâu đậm (quả).
-- Phông: Wix Madefor Text cho chữ thường, Wix Madefor Display cho `h1` đến `h3` và từ đang học. Ký tự hai phông này không có (`→`, `✓`) rơi về Be Vietnam Pro.
+- Phông: Wix Madefor Text cho chữ thường, Wix Madefor Display cho `h1` đến `h3` và từ đang học. Ký tự hai phông này không có (`→`, `✓`) rơi về phông kế tiếp; `→` không có cả trong Be Vietnam Pro nên hiện bằng phông của máy, như ở giao diện cũ.
 - Bo góc 6, 12, 20px (`rounded-sm`, `md`, `lg`); bóng mềm và dài hơn.
 - Vòng tiêu điểm giữ màu xanh dương của giao diện cũ.
 

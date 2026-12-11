@@ -215,7 +215,7 @@
 }
 
 /* Giao diện L: Wix Madefor Text (chữ thường) và Wix Madefor Display (tiêu đề h1 đến h3), gói npm @fontsource, giấy phép SIL OFL 1.1.
-   Chỉ bộ chữ vietnamese, latin-ext, latin. Hai phông này không có ký tự → và ✓: các ký tự đó hiện bằng Be Vietnam Pro, phông kế tiếp trong danh sách. */
+   Chỉ bộ chữ vietnamese, latin-ext, latin. Hai phông này không có ký tự → và ✓; Be Vietnam Pro (phông kế tiếp) cũng không khai ký tự →, nên → hiện bằng phông của máy như ở giao diện cũ. */
 
 /* Wix Madefor Text vietnamese 400 normal */
 @font-face {

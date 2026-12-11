@@ -177,3 +177,4 @@ Vitest: không cần test mới (chỉ thêm một lớp CSS ở `Vo.tsx`); bộ
 - Opus, lúc làm: thuộc tính viết liền dấu nháy (`lang="vi"@if (…) data-skin="l"@endif>`) để khi tắt, thẻ `<html>` ra đúng như cũ (`<html lang="vi">`): sáu test cũ so nguyên chuỗi này.
 - Opus, lúc làm: thêm trang `giao-dien-website` vào danh sách màn của `tests/e2e/quan-tri.spec.ts` (chỉ mở xem, axe sáng và tối), theo luật "mọi màn mới có test axe".
 - Opus, lúc làm: lề đỏ ở trang chủ (`welcome.blade.php`) và trang công khai (`layouts/cong-khai.blade.php`) còn hiện ở giao diện L: file này chỉ cho sửa thẻ `<html>` và `theme-color` ở hai file đó; gỡ ở đợt 2 cùng bố cục trang chủ.
+- Opus, lúc làm: mục 0 và mục 3 ghi `→` rơi về Be Vietnam Pro; sai: bộ chữ Be Vietnam Pro đã khai không có U+2192, nên `→` hiện bằng phông của máy (giao diện cũ cũng vậy). Test kiểm `→` hiện bằng một phông khác Wix, còn lại vẫn Wix; sửa chú thích ở `fonts.css`, `DESIGN.md`.

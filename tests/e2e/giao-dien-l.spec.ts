@@ -45,7 +45,7 @@ async function kiemMan(page: Page, ten: string) {
     expect.soft(await axe(page), `${ten}: axe`).toEqual([]);
 }
 
-test('phông Wix Madefor cho chữ tiếng Việt, tiếng Đức và tiêu đề; mũi tên rơi về Be Vietnam Pro', async ({ page }) => {
+test('phông Wix Madefor cho chữ tiếng Việt, tiếng Đức và tiêu đề; mũi tên (không có trong phông) vẫn hiện', async ({ page }) => {
     await batL(page);
     await page.goto('/kiem-chu');
     await expect(page.locator('html')).toHaveAttribute('data-skin', 'l');
@@ -80,9 +80,10 @@ test('phông Wix Madefor cho chữ tiếng Việt, tiếng Đức và tiêu đ�
     await expect
         .poll(async () => {
             const f = await renderedFonts(page, '#mau-l-mui');
-            const be = f.filter((x) => x.isCustomFont && x.familyName.startsWith('Be Vietnam Pro')).reduce((n, x) => n + x.glyphCount, 0);
-            const wix = f.some((x) => x.isCustomFont && x.familyName.startsWith('Wix Madefor Text'));
-            return be === 1 && wix ? '' : ten(f);
+            // → không có trong Wix Madefor lẫn bộ chữ Be Vietnam Pro đã khai: một ký tự vẽ bằng phông khác, chữ còn lại vẫn Wix
+            const wix = f.filter((x) => x.isCustomFont && x.familyName.startsWith('Wix Madefor Text')).reduce((n, x) => n + x.glyphCount, 0);
+            const khac = f.filter((x) => !(x.isCustomFont && x.familyName.startsWith('Wix Madefor'))).reduce((n, x) => n + x.glyphCount, 0);
+            return wix > 0 && khac === 1 ? '' : ten(f);
         }, { timeout: 15_000 })
         .toBe('');
 });
