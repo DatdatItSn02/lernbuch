@@ -145,9 +145,9 @@ Chuỗi mới phải có trong `lang/en.json`: "Sáng mai ở Đức, bạn sẽ
 
 ### Đợt đẩy 2: trang chủ, hai layout
 
-- [ ] 4. `trang-chu-l.blade.php`, `TrangChuController`, `lang/en.json`.
-- [ ] 5. Hai layout (mục 1.5).
-- [ ] 6. `tests/Feature/TrangChuLTest.php` (mục 3). `php -l`. Đẩy, đọc CI.
+- [x] 4. `trang-chu-l.blade.php`, `TrangChuController`, `lang/en.json`.
+- [x] 5. Hai layout (mục 1.5).
+- [x] 6. `tests/Feature/TrangChuLTest.php` (mục 3). `php -l`. Đẩy, đọc CI.
 
 ### Đợt đẩy 3: test trình duyệt, bộ dò, tài liệu
 
@@ -206,3 +206,4 @@ Chuỗi mới phải có trong `lang/en.json`: "Sáng mai ở Đức, bạn sẽ
 - Opus, lúc làm: tiêu đề `h1` của màn Bài tập cũng đổi thành "Luyện tập" ở giao diện L (không chỉ `useTitle`), để khớp tên mục trên thanh.
 - Opus, lúc làm: đóng ô Tài khoản khi đổi đường dẫn bằng cách so đường dẫn ngay lúc vẽ, không dùng effect (ESLint `react-hooks/set-state-in-effect` cấm).
 - Opus, lúc làm: test ô Ngữ pháp ở file riêng `screens/luyenTap/BaiTapL.test.tsx`; Vitest 1058 test đạt.
+- Opus, lúc làm: số liệu trang chủ L viết `<dt>` trước `<dd>` (đúng HTML) và đảo thứ tự hiển thị bằng `flex-col-reverse`, để số lớn nằm trên nhãn.

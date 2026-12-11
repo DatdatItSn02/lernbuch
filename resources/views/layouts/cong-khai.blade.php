@@ -29,20 +29,20 @@
     <link rel="stylesheet" href="{{ \Illuminate\Support\Facades\Vite::asset('resources/css/app.css') }}">
 </head>
 <body class="min-h-screen bg-paper text-ink antialiased selection:bg-tim-tint">
-    <header class="bg-box text-on-box">
+    <header class="lb-dau bg-box text-on-box">
         <div class="mx-auto flex min-h-14 max-w-2xl flex-wrap items-center gap-x-5 px-6">
-            <a href="{{ \App\Support\CongKhai\CongKhai::duongChu($tieng) }}" class="text-title font-extrabold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-box">Lernbuch</a>
+            <a href="{{ \App\Support\CongKhai\CongKhai::duongChu($tieng) }}" class="lb-logo text-title font-extrabold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-box">Lernbuch</a>
             <a href="{{ \App\Support\CongKhai\CongKhai::duongMucLuc($tieng) }}" class="inline-flex min-h-11 items-center text-label font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-box">{{ __('Ngữ pháp tiếng Đức') }}</a>
         </div>
     </header>
-    <main class="relative mx-auto max-w-2xl py-10 pr-6 pl-16 sm:py-14">
-        <span aria-hidden="true" class="absolute inset-y-0 left-10 w-[1.5px] bg-pen opacity-45"></span>
+    <main class="lb-vo relative mx-auto max-w-2xl py-10 pr-6 pl-16 sm:py-14">
+        <span aria-hidden="true" class="lb-le absolute inset-y-0 left-10 w-[1.5px] bg-pen opacity-45"></span>
         @yield('noi-dung')
         <p class="mt-10">
             <a class="{{ $nutChinh }}" href="{{ \App\Support\CongKhai\CongKhai::duongChu($tieng) }}">{{ __('Học miễn phí với Lernbuch') }}</a>
         </p>
     </main>
-    <footer class="mx-auto max-w-2xl pr-6 pb-8 pl-16 text-label text-ink-2">
+    <footer class="lb-vo mx-auto max-w-2xl pr-6 pb-8 pl-16 text-label text-ink-2">
         <x-doi-ngon-ngu :duong="$cacTieng" />
         <nav aria-label="{{ __('Pháp lý') }}" class="mt-2 flex flex-wrap gap-x-4 text-label">
             <a href="{{ route('cong-khai.gia', ['tieng' => $tieng]) }}" class="{{ $linkNho }}">{{ __('gia.tieuDe') }}</a>

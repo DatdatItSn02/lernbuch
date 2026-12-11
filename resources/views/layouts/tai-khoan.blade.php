@@ -10,12 +10,12 @@
     @vite(['resources/css/app.css'])
 </head>
 <body class="min-h-screen bg-paper text-ink antialiased">
-    <header class="bg-box text-on-box">
+    <header class="lb-dau bg-box text-on-box">
         <div class="mx-auto flex min-h-14 max-w-xl items-center px-6">
-            <a href="{{ route('home') }}" class="text-title font-extrabold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-box">Lernbuch</a>
+            <a href="{{ route('home') }}" class="lb-logo text-title font-extrabold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-box">Lernbuch</a>
         </div>
     </header>
-    <main class="relative mx-auto max-w-xl py-10 pr-6 pl-14 sm:py-14">
+    <main class="lb-vo relative mx-auto max-w-xl py-10 pr-6 pl-14 sm:py-14">
         <span aria-hidden="true" class="lb-le absolute inset-y-0 left-8 w-[1.5px] bg-pen opacity-45"></span>
         <h1 class="text-headline font-bold">@yield('tieu-de')</h1>
         @if (session('status') && session('status') !== 'verification-link-sent')
