@@ -1151,14 +1151,14 @@ dat	pest	-	tests/Feature/HomNayBoSungTest.php	câu sai và thẻ tạm ngưng hi
 dat	pest	-	tests/Feature/HuongDanAiTest.php	module mới: đủ mọi trường và luật; khối ví dụ trong file nhập được không lỗi with data set "dataset "reading""
 dat	pest	-	tests/Feature/HuongDanAiTest.php	module mới: đủ mọi trường và luật; khối ví dụ trong file nhập được không lỗi with data set "dataset "listening""
 dat	pest	-	tests/Feature/HuongDanAiTest.php	module mới: đủ mọi trường và luật; khối ví dụ trong file nhập được không lỗi with data set "dataset "writing""
-hong	pest	-	tests/Feature/HuongDanAiTest.php	module mới: đủ mọi trường và luật; khối ví dụ trong file nhập được không lỗi with data set "dataset "speaking""
+dat	pest	-	tests/Feature/HuongDanAiTest.php	module mới: đủ mọi trường và luật; khối ví dụ trong file nhập được không lỗi with data set "dataset "speaking""
 dat	pest	-	tests/Feature/HuongDanAiTest.php	module mới: đủ mọi trường và luật; khối ví dụ trong file nhập được không lỗi with data set "dataset "exam""
 dat	pest	-	tests/Feature/HuongDanAiTest.php	module mới: đủ mọi trường và luật; khối ví dụ trong file nhập được không lỗi with data set "dataset "path""
 dat	pest	-	tests/Feature/HuongDanAiTest.php	đường nhập cũ: từng phần và bản đủ năm phần có phần đầu, bảng trường, ví dụ qua được KiemTep
 dat	pest	-	tests/Feature/HuongDanAiTest.php	mọi trường của schema cũ có mô tả
 dat	pest	-	tests/Feature/HuongDanAiTest.php	mười một trang danh sách có hai nút; tải hướng dẫn ra file .md đúng tên
 dat	pest	-	tests/Feature/HuongDanAiTest.php	nút Nhập JSON: file lỗi hiện lỗi, không ghi; chỉ kiểm thì không ghi; tắt chỉ kiểm thì tạo nháp
-hong	pest	-	tests/Feature/HuongDanAiTest.php	người không có quyền sửa nội dung không vào được trang (nên không thấy hai nút)
+dat	pest	-	tests/Feature/HuongDanAiTest.php	người không có quyền sửa nội dung không vào được trang (nên không thấy hai nút)
 dat	pest	-	tests/Feature/HuyHieuTest.php	mỗi loại luật: dưới ngưỡng chưa nhận, đủ ngưỡng thì nhận và được thưởng xu một lần
 dat	pest	-	tests/Feature/HuyHieuTest.php	công tắc tắt, khách xem thử, huy hiệu ngưng dùng, luật lạ: không nhận gì, không lỗi
 dat	pest	-	tests/Feature/HuyHieuTest.php	chấm thẻ và làm bài tập: kết quả có achievements chỉ khi có huy hiệu mới
@@ -1513,7 +1513,7 @@ dat	pest	-	tests/Feature/NhapModuleLoiTest.php	lộ trình: mã đã có thì b�
 dat	pest	-	tests/Feature/NhapModuleTest.php	ví dụ: chỉ kiểm không ghi; nhập thật tạo nháp có người tạo và nhật ký; nhập lại thì bỏ qua hết with data set "dataset "reading""
 dat	pest	-	tests/Feature/NhapModuleTest.php	ví dụ: chỉ kiểm không ghi; nhập thật tạo nháp có người tạo và nhật ký; nhập lại thì bỏ qua hết with data set "dataset "listening""
 dat	pest	-	tests/Feature/NhapModuleTest.php	ví dụ: chỉ kiểm không ghi; nhập thật tạo nháp có người tạo và nhật ký; nhập lại thì bỏ qua hết with data set "dataset "writing""
-hong	pest	-	tests/Feature/NhapModuleTest.php	ví dụ: chỉ kiểm không ghi; nhập thật tạo nháp có người tạo và nhật ký; nhập lại thì bỏ qua hết with data set "dataset "speaking""
+dat	pest	-	tests/Feature/NhapModuleTest.php	ví dụ: chỉ kiểm không ghi; nhập thật tạo nháp có người tạo và nhật ký; nhập lại thì bỏ qua hết with data set "dataset "speaking""
 dat	pest	-	tests/Feature/NhapModuleTest.php	ví dụ: chỉ kiểm không ghi; nhập thật tạo nháp có người tạo và nhật ký; nhập lại thì bỏ qua hết with data set "dataset "exam""
 dat	pest	-	tests/Feature/NhapModuleTest.php	ví dụ: chỉ kiểm không ghi; nhập thật tạo nháp có người tạo và nhật ký; nhập lại thì bỏ qua hết with data set "dataset "path""
 dat	pest	-	tests/Feature/NhapModuleTest.php	file hỏng, sai khung, sai module, items rỗng hoặc quá nhiều, quá 2 MB: báo lỗi, không ghi with data set "dataset "reading""
@@ -1525,13 +1525,13 @@ dat	pest	-	tests/Feature/NhapModuleTest.php	file hỏng, sai khung, sai module, 
 dat	pest	-	tests/Feature/NhapModuleTest.php	hai mục trùng khoá trong file, hoặc một mục lỗi: cả file không ghi with data set "dataset "reading""
 dat	pest	-	tests/Feature/NhapModuleTest.php	hai mục trùng khoá trong file, hoặc một mục lỗi: cả file không ghi with data set "dataset "listening""
 dat	pest	-	tests/Feature/NhapModuleTest.php	hai mục trùng khoá trong file, hoặc một mục lỗi: cả file không ghi with data set "dataset "writing""
-hong	pest	-	tests/Feature/NhapModuleTest.php	hai mục trùng khoá trong file, hoặc một mục lỗi: cả file không ghi with data set "dataset "speaking""
+dat	pest	-	tests/Feature/NhapModuleTest.php	hai mục trùng khoá trong file, hoặc một mục lỗi: cả file không ghi with data set "dataset "speaking""
 dat	pest	-	tests/Feature/NhapModuleTest.php	hai mục trùng khoá trong file, hoặc một mục lỗi: cả file không ghi with data set "dataset "exam""
 dat	pest	-	tests/Feature/NhapModuleTest.php	hai mục trùng khoá trong file, hoặc một mục lỗi: cả file không ghi with data set "dataset "path""
 dat	pest	-	tests/Feature/NhapModuleTest.php	source: mã lạ thì lỗi; mã đúng thì gán cho mục có cột nguồn with data set "dataset "reading""
 dat	pest	-	tests/Feature/NhapModuleTest.php	source: mã lạ thì lỗi; mã đúng thì gán cho mục có cột nguồn with data set "dataset "listening""
 dat	pest	-	tests/Feature/NhapModuleTest.php	source: mã lạ thì lỗi; mã đúng thì gán cho mục có cột nguồn with data set "dataset "writing""
-hong	pest	-	tests/Feature/NhapModuleTest.php	source: mã lạ thì lỗi; mã đúng thì gán cho mục có cột nguồn with data set "dataset "speaking""
+dat	pest	-	tests/Feature/NhapModuleTest.php	source: mã lạ thì lỗi; mã đúng thì gán cho mục có cột nguồn with data set "dataset "speaking""
 dat	pest	-	tests/Feature/NhapModuleTest.php	source: mã lạ thì lỗi; mã đúng thì gán cho mục có cột nguồn with data set "dataset "exam""
 dat	pest	-	tests/Feature/NhapModuleTest.php	source: mã lạ thì lỗi; mã đúng thì gán cho mục có cột nguồn with data set "dataset "path""
 dat	pest	-	tests/Feature/NhapQuanTriTest.php	thiếu content.edit thì 403 ở danh sách, trang tải, trang xem; biên tập viên vào được
