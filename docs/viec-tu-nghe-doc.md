@@ -330,8 +330,8 @@ Thứ tự nhập khi dựng lại kho: chủ đề, thẻ, ngữ pháp, bài t�
 
 ## 6. Thứ tự làm
 
-- [ ] 1. Migration, `schema.sql`, model.
-- [ ] 2. Phần A (A1, A2, chữ, test).
+- [x] 1. Migration, `schema.sql`, model.
+- [x] 2. Phần A (A1, A2, chữ, test).
 - [ ] 3. Phần B (máy chủ, quản trị, app, dữ liệu mẫu, test).
 - [ ] 4. Phần C (máy chủ, quản trị, app, test).
 - [ ] 5. Phần D1 (`explain` ở đường nhập cũ, nút ở năm trang).

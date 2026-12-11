@@ -12,6 +12,10 @@ export interface MayPhat {
     phat(tuMs: number, denMs: number | null): void;
     dung(): void;
     datTocDo(tocDo: 1 | 0.75): void;
+    /** Vị trí đang phát (ms); chưa biết thì null (YouTube: chưa nhận tin nào có currentTime). */
+    viTriMs(): number | null;
+    /** Phát tiếp từ chỗ đang dừng, giữ mốc dừng cũ. */
+    tiepTuc(): void;
     huy(): void;
 }
 
@@ -33,6 +37,7 @@ type TinYT = { event?: unknown; info?: unknown };
 export function mayYouTube(iframe: HTMLIFrameElement, bao: (s: TrangThaiPhat) => void, ma = 'lernbuch-nghe'): MayPhat & { batDau(): void } {
     let daNhan = false;
     let den: number | null = null;
+    let viTri: number | null = null;
     let lap: ReturnType<typeof setInterval> | undefined;
     let hetGio: ReturnType<typeof setTimeout> | undefined;
 
@@ -62,6 +67,7 @@ export function mayYouTube(iframe: HTMLIFrameElement, bao: (s: TrangThaiPhat) =>
             bao('loi');
         } else if (tin.event === 'infoDelivery' && tin.info && typeof tin.info === 'object') {
             const info = tin.info as { currentTime?: unknown; playerState?: unknown };
+            if (typeof info.currentTime === 'number') viTri = info.currentTime * 1000;
             if (typeof info.currentTime === 'number' && den !== null && info.currentTime * 1000 >= den) {
                 den = null;
                 lenh('pauseVideo');
@@ -96,6 +102,12 @@ export function mayYouTube(iframe: HTMLIFrameElement, bao: (s: TrangThaiPhat) =>
         },
         datTocDo(tocDo) {
             lenh('setPlaybackRate', [tocDo]);
+        },
+        viTriMs() {
+            return viTri;
+        },
+        tiepTuc() {
+            lenh('playVideo');
         },
         huy() {
             thoiCho();
@@ -137,6 +149,12 @@ export function mayFile(audio: HTMLAudioElement, bao: (s: TrangThaiPhat) => void
         },
         datTocDo(tocDo) {
             audio.playbackRate = tocDo;
+        },
+        viTriMs() {
+            return audio.currentTime * 1000;
+        },
+        tiepTuc() {
+            void audio.play()?.catch(() => bao('loi'));
         },
         huy() {
             for (const [ten, f] of nghe) audio.removeEventListener(ten, f);

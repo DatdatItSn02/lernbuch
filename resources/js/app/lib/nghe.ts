@@ -90,3 +90,12 @@ export const apiNghe = {
 export function cauCanLam(bai: Pick<BaiNgheChiTiet, 'segments' | 'progress'>, chiChuaDat: boolean): CauNghe[] {
     return chiChuaDat ? bai.segments.filter((c) => bai.progress[c.id]?.passed === false) : bai.segments;
 }
+
+/** Chỉ số câu đang phát ở vị trí ms: câu cuối cùng có start_ms ≤ ms (câu không có mốc bỏ qua); chưa tới câu nào thì 0. */
+export function cauDangPhat(segments: readonly Pick<CauNghe, 'start_ms'>[], ms: number): number {
+    let ra = 0;
+    segments.forEach((c, i) => {
+        if (c.start_ms !== null && c.start_ms <= ms) ra = i;
+    });
+    return ra;
+}

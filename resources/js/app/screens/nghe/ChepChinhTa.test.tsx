@@ -250,4 +250,55 @@ describe('Chép chính tả', () => {
         // YouTube: nút nghe tắt tới khi tải video
         expect((screen.getByRole('button', { name: 'Nghe câu này' }) as HTMLButtonElement).disabled).toBe(true);
     });
+
+    // Việc từ, nghe, đọc A4: phím tắt
+    const nhaCtrl = () => {
+        fireEvent.keyDown(window, { key: 'Control', ctrlKey: true });
+        fireEvent.keyUp(window, { key: 'Control' });
+    };
+
+    it('nhả riêng Ctrl nghe lại tốc độ 1; Ctrl+Enter nghe chậm; có danh sách phím tắt và link lời thoại', async () => {
+        giaNoiDung({ 'GET /api/v1/nghe/5': tuyenBai() });
+        const { container } = renderApp('/nghe/5');
+        await screen.findByRole('heading', { level: 1, name: 'Im Café' });
+        const audio = container.querySelector('audio')!;
+        await waitFor(() => expect((screen.getByRole('button', { name: 'Nghe câu này' }) as HTMLButtonElement).disabled).toBe(false));
+        fireEvent.keyDown(oGo(), { key: 'Enter', ctrlKey: true });
+        expect(play).toHaveBeenCalledOnce();
+        expect(audio.playbackRate).toBe(0.75);
+        nhaCtrl();
+        expect(play).toHaveBeenCalledTimes(2);
+        expect(audio.playbackRate).toBe(1);
+        expect(oGo().value).toBe('');
+        expect(screen.getByText('Phím tắt')).toBeTruthy();
+        expect(screen.getByText('Nghe chậm', { selector: 'dd' })).toBeTruthy();
+        expect(screen.getByRole('link', { name: 'Vừa nghe vừa xem lời thoại' }).getAttribute('href')).toBe('/nghe/5/loi-thoai');
+        expect(screen.getByRole('button', { name: 'Nghe chậm' }).getAttribute('aria-keyshortcuts')).toBe('Control+Enter');
+    });
+
+    it('Esc sau khi kiểm thì gõ lại; Esc khi chưa kiểm không làm gì', async () => {
+        giaNoiDung({ 'GET /api/v1/nghe/5': tuyenBai(), 'POST /api/v1/nghe/5/ket-qua': ketQua });
+        renderApp('/nghe/5');
+        await screen.findByRole('heading', { level: 1, name: 'Im Café' });
+        go('Guten');
+        fireEvent.keyDown(oGo(), { key: 'Escape' });
+        expect(oGo().value).toBe('Guten');
+        enter();
+        expect(await screen.findByText('0 từ sai, 1 từ thiếu, 0 từ thừa.')).toBeTruthy();
+        fireEvent.keyDown(oGo(), { key: 'Escape' });
+        expect(oGo().value).toBe('');
+        expect(oGo().readOnly).toBe(false);
+        expect(screen.getByText('Câu 1/3')).toBeTruthy();
+    });
+
+    it('bài không mốc hoặc đang sửa lời thoại: Ctrl không phát', async () => {
+        giaNoiDung({ 'GET /api/v1/nghe/5': tuyenBai({ timed: false, own: true, transcript: 'Guten Morgen.' }) });
+        renderApp('/nghe/5');
+        await screen.findByRole('heading', { level: 1, name: 'Im Café' });
+        nhaCtrl();
+        fireEvent.click(screen.getByRole('button', { name: 'Sửa lời thoại' }));
+        nhaCtrl();
+        expect(play).not.toHaveBeenCalled();
+        expect(screen.queryByRole('link', { name: 'Vừa nghe vừa xem lời thoại' })).toBeNull();
+    });
 });

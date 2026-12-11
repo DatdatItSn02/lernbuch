@@ -47,7 +47,9 @@ describe('Nghe chép chính tả: danh sách', () => {
         const { unmount } = renderApp('/nghe');
         const tv = await screen.findByRole('region', { name: 'Thư viện' });
         fireEvent.change(within(tv).getByLabelText('Lọc theo cấp'), { target: { value: 'A2' } });
-        expect(within(tv).getAllByRole('link').map((a) => a.textContent)).toEqual(['Am Bahnhof']);
+        expect(within(tv).getAllByRole('link').filter((a) => a.getAttribute('lang') === 'de').map((a) => a.textContent)).toEqual(['Am Bahnhof']);
+        // Việc từ, nghe, đọc A2: mỗi bài có link Lời thoại
+        expect(within(tv).getByRole('link', { name: 'Lời thoại: Am Bahnhof' }).getAttribute('href')).toBe('/nghe/2/loi-thoai');
         unmount();
 
         giaNoiDung({ 'GET /api/v1/nghe': danhSach() });

@@ -41,6 +41,7 @@ const HoiAi = lazy(() => import('./screens/ai/HoiAi'));
 const CuocTroChuyen = lazy(() => import('./screens/ai/CuocTroChuyen'));
 const TuVungBaiNghe = lazy(() => import('./screens/nghe/TuVungBaiNghe'));
 const NgheHieu = lazy(() => import('./screens/nghe/NgheHieu'));
+const LoiThoai = lazy(() => import('./screens/nghe/LoiThoai'));
 const BaiViet = lazy(() => import('./screens/viet/BaiViet'));
 const BaiNoi = lazy(() => import('./screens/noi/BaiNoi'));
 const XemBaiHocAi = lazy(() => import('./screens/ai/XemBaiHocAi'));
@@ -113,6 +114,7 @@ export function AppRoutes() {
                 <Route path="nghe/:id" element={<KhoaTheoDuong>{(k) => <ChepChinhTa key={k} />}</KhoaTheoDuong>} />
                 <Route path="nghe/:id/tu-vung" element={<Cho><TuVungBaiNghe /></Cho>} />
                 <Route path="nghe/:id/cau-hoi" element={<Cho><NgheHieu /></Cho>} />
+                <Route path="nghe/:id/loi-thoai" element={<Cho><LoiThoai /></Cho>} />
                 <Route path="doc" element={<DanhSachDoc />} />
                 <Route path="doc/:id" element={<BaiDoc />} />
                 <Route path="viet" element={<DanhSachViet />} />

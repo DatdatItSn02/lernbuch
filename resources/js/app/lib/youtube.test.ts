@@ -100,6 +100,38 @@ describe('trình phát YouTube qua postMessage', () => {
     });
 });
 
+describe('vị trí và phát tiếp (việc từ, nghe, đọc A2)', () => {
+    it('YouTube: chưa có tin thì null, nhớ currentTime gần nhất; tiepTuc gửi playVideo', () => {
+        const iframe = document.createElement('iframe');
+        document.body.append(iframe);
+        const gui = vi.fn();
+        iframe.contentWindow!.postMessage = gui as unknown as Window['postMessage'];
+        const may = mayYouTube(iframe, () => {}, 'x');
+        expect(may.viTriMs()).toBeNull();
+        window.dispatchEvent(new MessageEvent('message', { origin: GOC_YT, source: iframe.contentWindow, data: JSON.stringify({ event: 'infoDelivery', info: { currentTime: 4.25 } }) }));
+        expect(may.viTriMs()).toBe(4250);
+        window.dispatchEvent(new MessageEvent('message', { origin: GOC_YT, source: iframe.contentWindow, data: JSON.stringify({ event: 'infoDelivery', info: { playerState: 1 } }) }));
+        expect(may.viTriMs()).toBe(4250);
+        may.tiepTuc();
+        expect(JSON.parse(gui.mock.calls.at(-1)![0] as string)).toMatchObject({ event: 'command', func: 'playVideo' });
+        may.huy();
+        iframe.remove();
+    });
+
+    it('file: vị trí theo currentTime; tiepTuc gọi play mà không đổi currentTime', () => {
+        const audio = document.createElement('audio');
+        const play = vi.fn(() => Promise.resolve());
+        audio.play = play as unknown as HTMLMediaElement['play'];
+        const may = mayFile(audio, () => {});
+        audio.currentTime = 2.5;
+        expect(may.viTriMs()).toBe(2500);
+        may.tiepTuc();
+        expect(play).toHaveBeenCalledTimes(1);
+        expect(audio.currentTime).toBe(2.5);
+        may.huy();
+    });
+});
+
 describe('trình phát file', () => {
     it('đặt currentTime, phát, dừng ở mốc cuối, đổi playbackRate; lỗi tải thành loi', () => {
         const audio = document.createElement('audio');

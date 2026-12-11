@@ -1,7 +1,8 @@
-import { ChevronLeft, Pencil, Sparkles, Volume2 } from 'lucide-react';
+import { ChevronLeft, FileText, Pencil, Sparkles, Volume2 } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { CauBamDuoc } from '../../components/CauBamDuoc';
+import { BangPhimTat } from '../../components/nghe/BangPhimTat';
 import { TrinhPhat } from '../../components/nghe/TrinhPhat';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
@@ -10,6 +11,7 @@ import { LoiApi } from '../../lib/api';
 import { cham, demLoi, type KetQuaCham, type Manh } from '../../lib/chepChinhTa';
 import { apiNghe, cauCanLam, GIOI_HAN_NGHE, type BaiNgheChiTiet, type CauNghe, type KetQuaCau } from '../../lib/nghe';
 import { useCoMang } from '../../lib/mang';
+import { usePhimCtrl } from '../../lib/phim';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
 import type { MayPhat, TrangThaiPhat } from '../../lib/youtube';
@@ -146,13 +148,22 @@ function LamBai({ bai, sauKhiSua }: { bai: BaiNgheChiTiet; sauKhiSua: (b: BaiNgh
         setKetQuaLuot(new Map());
     };
 
+    // Việc từ, nghe, đọc A1: Ctrl+Enter nghe chậm, Shift+Enter nghe lại, Enter kiểm hoặc sang câu tiếp, Esc gõ lại
     const phim = (e: KeyboardEvent<HTMLInputElement>) => {
-        if (e.key !== 'Enter' || e.nativeEvent.isComposing) return;
-        e.preventDefault();
-        if (e.shiftKey) nghe();
-        else if (daKiem) cauTiep();
-        else kiemTra();
+        if (e.nativeEvent.isComposing) return;
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            if (e.ctrlKey || e.metaKey) nghe(true);
+            else if (e.shiftKey) nghe();
+            else if (daKiem) cauTiep();
+            else kiemTra();
+        } else if (e.key === 'Escape' && daKiem) {
+            e.preventDefault();
+            goLai();
+        }
     };
+    // Nhả riêng phím Ctrl: nghe lại câu
+    usePhimCtrl(() => nghe(), !sua && !het && bai.timed && cau !== undefined && cau.start_ms !== null && phatDuoc);
 
     const chuaDatLuot = luot.cau.filter((c) => ketQuaLuot.get(c.id) === false);
     const soCauGoc = (c: CauNghe) => bai.segments.findIndex((x) => x.id === c.id) + 1;
@@ -172,6 +183,14 @@ function LamBai({ bai, sauKhiSua }: { bai: BaiNgheChiTiet; sauKhiSua: (b: BaiNgh
                         <Pencil size={18} aria-hidden="true" />
                         {t('nghe.suaLoiThoai')}
                     </button>
+                )}
+                {!sua && (
+                    <p className="mt-2">
+                        <Link to={`/nghe/${bai.id}/loi-thoai`} className={NUT_VIEN}>
+                            <FileText size={18} aria-hidden="true" />
+                            {t('nghe.xemLoiThoai')}
+                        </Link>
+                    </p>
                 )}
                 {!sua && !khach && coTabAi(toi?.ai) && bai.segments.length >= 3 && (
                     <p className="mt-2">
@@ -252,11 +271,11 @@ function LamBai({ bai, sauKhiSua }: { bai: BaiNgheChiTiet; sauKhiSua: (b: BaiNgh
                                 </div>
                                 {bai.timed && cau.start_ms !== null && (
                                     <p className="flex flex-wrap gap-2">
-                                        <button type="button" className={NUT_VIEN} disabled={!phatDuoc} onClick={() => nghe()}>
+                                        <button type="button" className={NUT_VIEN} disabled={!phatDuoc} onClick={() => nghe()} aria-keyshortcuts="Shift+Enter Control">
                                             <Volume2 size={18} aria-hidden="true" />
                                             {t('nghe.ngheCau')}
                                         </button>
-                                        <button type="button" className={NUT_VIEN} disabled={!phatDuoc} onClick={() => nghe(true)}>
+                                        <button type="button" className={NUT_VIEN} disabled={!phatDuoc} onClick={() => nghe(true)} aria-keyshortcuts="Control+Enter">
                                             {t('nghe.ngheCham')}
                                         </button>
                                     </p>
@@ -293,6 +312,18 @@ function LamBai({ bai, sauKhiSua }: { bai: BaiNgheChiTiet; sauKhiSua: (b: BaiNgh
                                         </button>
                                     </p>
                                 )}
+                                <BangPhimTat
+                                    ds={[
+                                        [t('phim.enter'), t('nghe.phimKiem')],
+                                        ...(bai.timed && cau.start_ms !== null
+                                            ? ([
+                                                  [`${t('phim.ctrl')} / ${t('phim.shiftEnter')}`, t('nghe.phimNgheLai')],
+                                                  [t('phim.ctrlEnter'), t('nghe.phimNgheCham')],
+                                              ] as [string, string][])
+                                            : []),
+                                        [t('phim.esc'), t('nghe.phimGoLai')],
+                                    ]}
+                                />
                             </div>
                         )
                     )}

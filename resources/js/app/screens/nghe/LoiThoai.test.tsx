@@ -1,0 +1,178 @@
+// Việc từ, nghe, đọc A4: màn Lời thoại (danh sách câu, câu đang chọn, phát theo câu, lặp, chậm, phím tắt, bài không mốc).
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { Tuyen } from '../../../test/fakeApi';
+import { giaNoiDung } from '../../../test/noiDungGia';
+import { renderApp } from '../../../test/render';
+
+const CAU = [
+    { id: 11, start_ms: 0, end_ms: 3000, text: 'Guten Morgen.' },
+    { id: 12, start_ms: 3000, end_ms: 7000, text: 'Ich hätte gern einen Kaffee.' },
+    { id: 13, start_ms: 7000, end_ms: null, text: 'Danke schön.' },
+];
+const baiMau = (doi = {}) => ({
+    id: 5,
+    title: 'Im Café',
+    level: 'A1',
+    kind: 'file',
+    timed: true,
+    passed: 0,
+    own: false,
+    audio_url: '/audio/nghe/cafe.wav',
+    video_id: null,
+    segments: CAU,
+    segment_count: 3,
+    progress: {},
+    transcript: null,
+    ...doi,
+});
+const tuyenBai = (doi = {}): Tuyen => () => ({ json: { data: baiMau(doi) } });
+
+describe('Lời thoại', () => {
+    let play: ReturnType<typeof vi.fn>;
+    let pause: ReturnType<typeof vi.fn>;
+    beforeEach(() => {
+        play = vi.fn(() => Promise.resolve());
+        pause = vi.fn();
+        vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(play as unknown as HTMLMediaElement['play']);
+        vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(pause as unknown as HTMLMediaElement['pause']);
+    });
+    afterEach(() => {
+        vi.restoreAllMocks();
+        vi.useRealTimers();
+    });
+
+    const mo = async (doi = {}) => {
+        giaNoiDung({ 'GET /api/v1/nghe/5': tuyenBai(doi) });
+        const r = renderApp('/nghe/5/loi-thoai');
+        await screen.findByRole('heading', { level: 1, name: 'Lời thoại: Im Café' });
+        const audio = r.container.querySelector('audio')!;
+        return { ...r, audio };
+    };
+    const ds = () => within(screen.getByRole('list', { name: 'Các câu của bài' }));
+    const dangChon = () => ds().getAllByRole('listitem').findIndex((li) => li.getAttribute('aria-current') === 'true');
+    const phim = (key: string, target: EventTarget = document.body) => fireEvent.keyDown(target, { key });
+    const bao = (audio: HTMLAudioElement, su: string) => act(() => void audio.dispatchEvent(new Event(su)));
+
+    it('đủ câu, câu 1 đang chọn, chưa tự phát; bấm câu 2 thì phát từ mốc câu 2 tới hết, câu 2 được chọn; link sang chép chính tả', async () => {
+        const { audio } = await mo();
+        expect(ds().getAllByRole('listitem').map((li) => li.textContent)).toEqual(CAU.map((c) => c.text));
+        expect(dangChon()).toBe(0);
+        expect(screen.getByText('1 / 3')).toBeTruthy();
+        expect(play).not.toHaveBeenCalled();
+        expect(screen.getByRole('link', { name: 'Chép chính tả bài này' }).getAttribute('href')).toBe('/nghe/5');
+
+        await waitFor(() => expect((screen.getByRole('button', { name: 'Nghe từ câu 2' }) as HTMLButtonElement).disabled).toBe(false));
+        fireEvent.click(screen.getByRole('button', { name: 'Nghe từ câu 2' }));
+        expect(play).toHaveBeenCalledOnce();
+        expect(audio.currentTime).toBe(3);
+        expect(dangChon()).toBe(1);
+        expect(screen.getByText('2 / 3')).toBeTruthy();
+        // Không lặp: phát qua mốc cuối câu 2 vẫn không dừng
+        audio.currentTime = 7.5;
+        bao(audio, 'timeupdate');
+        expect(pause).not.toHaveBeenCalled();
+    });
+
+    it('→ ← đổi câu và phát; Space phát rồi dừng; câu đang chọn chạy theo vị trí phát', async () => {
+        vi.useFakeTimers({ shouldAdvanceTime: true });
+        const { audio } = await mo();
+        await waitFor(() => expect((screen.getByRole('button', { name: 'Phát' }) as HTMLButtonElement).disabled).toBe(false));
+        phim('ArrowRight');
+        expect(dangChon()).toBe(1);
+        phim('ArrowRight');
+        phim('ArrowRight');
+        expect(dangChon()).toBe(2);
+        phim('ArrowLeft');
+        expect(dangChon()).toBe(1);
+        expect(play).toHaveBeenCalledTimes(4);
+
+        bao(audio, 'play');
+        expect(screen.getByRole('button', { name: 'Dừng' })).toBeTruthy();
+        audio.currentTime = 7.2;
+        await act(async () => {
+            await vi.advanceTimersByTimeAsync(300);
+        });
+        expect(dangChon()).toBe(2);
+        phim(' ');
+        expect(pause).toHaveBeenCalled();
+        bao(audio, 'pause');
+        // Dừng rồi Space thì phát tiếp từ chỗ cũ
+        const truoc = play.mock.calls.length;
+        phim(' ');
+        expect(play).toHaveBeenCalledTimes(truoc + 1);
+        expect(audio.currentTime).toBe(7.2);
+    });
+
+    it('R bật lặp: phát có mốc cuối, tới cuối câu thì phát lại; người học dừng thì không phát lại', async () => {
+        vi.useFakeTimers({ shouldAdvanceTime: true });
+        const { audio } = await mo();
+        await waitFor(() => expect((screen.getByRole('button', { name: 'Phát' }) as HTMLButtonElement).disabled).toBe(false));
+        phim('r');
+        expect((screen.getByRole('checkbox', { name: 'Lặp lại câu này' }) as HTMLInputElement).checked).toBe(true);
+        phim('ArrowRight');
+        bao(audio, 'play');
+        audio.currentTime = 7.1;
+        bao(audio, 'timeupdate');
+        expect(pause).toHaveBeenCalledOnce();
+        bao(audio, 'pause');
+        const truoc = play.mock.calls.length;
+        await act(async () => {
+            await vi.advanceTimersByTimeAsync(450);
+        });
+        expect(play).toHaveBeenCalledTimes(truoc + 1);
+        expect(audio.currentTime).toBe(3);
+
+        bao(audio, 'play');
+        phim(' ');
+        bao(audio, 'pause');
+        await act(async () => {
+            await vi.advanceTimersByTimeAsync(1000);
+        });
+        expect(play).toHaveBeenCalledTimes(truoc + 1);
+    });
+
+    it('S đổi tốc độ 0,75 rồi 1; đang gõ trong ô hay trong câu bấm-để-tra thì phím không ăn', async () => {
+        const { audio, container } = await mo();
+        await waitFor(() => expect((screen.getByRole('button', { name: 'Phát' }) as HTMLButtonElement).disabled).toBe(false));
+        phim('s');
+        expect(audio.playbackRate).toBe(0.75);
+        expect((screen.getByRole('checkbox', { name: 'Chậm (0,75×)' }) as HTMLInputElement).checked).toBe(true);
+        phim('S');
+        expect(audio.playbackRate).toBe(1);
+
+        const nhom = container.querySelector('[role="group"]')!;
+        phim('ArrowRight', nhom);
+        expect(dangChon()).toBe(0);
+        const o = document.createElement('input');
+        document.body.append(o);
+        phim('s', o);
+        phim(' ', o);
+        expect(audio.playbackRate).toBe(1);
+        expect(play).not.toHaveBeenCalled();
+        o.remove();
+        expect(screen.getByText('Phím tắt')).toBeTruthy();
+    });
+
+    it('bài không mốc: chỉ có chữ, câu báo, không nút, phím không ăn', async () => {
+        await mo({ timed: false });
+        expect(screen.getByText('Bài này không có mốc thời gian nên không chạy theo từng câu được.')).toBeTruthy();
+        expect(ds().getAllByRole('listitem')).toHaveLength(3);
+        expect(screen.queryByRole('button', { name: /Nghe từ câu/ })).toBeNull();
+        expect(screen.queryByRole('button', { name: 'Phát' })).toBeNull();
+        phim(' ');
+        expect(play).not.toHaveBeenCalled();
+    });
+
+    it('YouTube chưa tải video: nút phát tắt', async () => {
+        await mo({ kind: 'youtube', audio_url: null, video_id: 'aaaaaaaaaaa' });
+        expect((screen.getByRole('button', { name: 'Phát' }) as HTMLButtonElement).disabled).toBe(true);
+        expect((screen.getByRole('button', { name: 'Nghe từ câu 1' }) as HTMLButtonElement).disabled).toBe(true);
+    });
+
+    it('bài không có: trang không thấy', async () => {
+        giaNoiDung({ 'GET /api/v1/nghe/9': () => ({ status: 404, json: { message: 'x' } }) });
+        renderApp('/nghe/9/loi-thoai');
+        expect(await screen.findByRole('heading', { level: 1, name: /Không tìm thấy/ })).toBeTruthy();
+    });
+});

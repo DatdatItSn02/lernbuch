@@ -98,11 +98,18 @@ function DongBai({ b }: { b: BaiNgheTomTat }) {
             <p className="text-label text-ink-2 tabular-nums">
                 {[b.level, t('nghe.soCau', { n: b.segments }), t('nghe.daDat', { x: so(b.passed), n: so(b.segments) })].filter(Boolean).join(' · ')}
             </p>
-            {b.questions !== undefined && b.questions > 0 && (
-                <Link to={`/nghe/${b.id}/cau-hoi`} className="inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-2">
-                    {t('nghe.hieu', { n: b.questions })}
-                </Link>
-            )}
+            <p className="flex flex-wrap gap-x-4">
+                {b.questions !== undefined && b.questions > 0 && (
+                    <Link to={`/nghe/${b.id}/cau-hoi`} className="inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-2">
+                        {t('nghe.hieu', { n: b.questions })}
+                    </Link>
+                )}
+                {!b.locked && b.segments > 0 && (
+                    <Link to={`/nghe/${b.id}/loi-thoai`} aria-label={`${t('nghe.loiThoai')}: ${b.title}`} className="inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-2">
+                        {t('nghe.loiThoai')}
+                    </Link>
+                )}
+            </p>
         </>
     );
 }

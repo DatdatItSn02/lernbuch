@@ -81,6 +81,7 @@ describe('Mở nội dung khoá: API trả 403 can_goi', () => {
         ['/bai-tap/lam?bo=artikel', 'exercise', 'Bộ bài tập này thuộc gói Premium.'],
         ['/doc/1', 'read', 'Bài đọc này thuộc gói Premium.'],
         ['/nghe/1', 'listen', 'Bài nghe này thuộc gói Premium.'],
+        ['/nghe/1/loi-thoai', 'listen', 'Bài nghe này thuộc gói Premium.'],
         ['/viet/1', 'write', 'Đề viết này thuộc gói Premium.'],
         ['/noi/1', 'speak', 'Đề nói này thuộc gói Premium.'],
         ['/de-luyen/1', 'exam', 'Đề luyện này thuộc gói Premium.'],
