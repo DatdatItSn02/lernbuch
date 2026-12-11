@@ -122,7 +122,7 @@ export function MucLucTrang({ goc, nhan }: { goc: RefObject<HTMLElement | null>;
 - [x] 5. B.2 và `components/CayChuDeL.test.tsx`.
 - [x] 6. B.3 và `components/MucLucTrang.test.tsx`. Đẩy, đọc CI.
 - [x] 7. `tests/e2e/giao-dien-l.spec.ts` (mục 4).
-- [ ] 8. Tài liệu: bảng "**Có thêm từ đợt 5a của giao diện L**" trong `docs/huong-dan-lam-viec.md` (hai dòng: đầu trang Thẻ từ và cây Chủ đề; `MucLucTrang`), bảng đợt trong `docs/viec-giao-dien-l.md`, `docs/phoi-hop.md`. Đẩy với `[anh]`, đọc CI.
+- [x] 8. Tài liệu: bảng "**Có thêm từ đợt 5a của giao diện L**" trong `docs/huong-dan-lam-viec.md` (hai dòng: đầu trang Thẻ từ và cây Chủ đề; `MucLucTrang`), bảng đợt trong `docs/viec-giao-dien-l.md`, `docs/phoi-hop.md`. Đẩy với `[anh]`, đọc CI.
 
 ## 4. Test
 
