@@ -1,0 +1,544 @@
+workflow: ci  job: web  status: failure
+commit: d826a3346cb4686f8df755f1d8dc595ea22742a3  ref: work/tu-nghe-doc  run: 48703267208
+
+✔ Kiểm kiểu TypeScript
+✔ ESLint
+✔ npm audit (lỗ hổng mức cao của gói chạy trên trình duyệt)
+✔ Vitest
+✔ Build Vite (app học, trang chào, theme quản trị)
+✔ Mã Hỏi AI nằm trong gói tải riêng (manifest của Vite)
+✔ Tương phản màu WCAG AA (palette_check.py trên tokens.css)
+✔ Test palette_check (cả trường hợp lỗi)
+✔ Test sinh icon app (cả trường hợp lỗi)
+✔ Database cho test trình duyệt (migrate, dữ liệu khởi tạo, tài khoản người học thử, nội dung mẫu, bật lịch FSRS)
+✘ Playwright: font, bố cục, đăng nhập, app học (bàn phím, axe WCAG 2.2 AA, sáng/tối) trên máy tính, điện thoại
+KẾT QUẢ: 10/11 bước đạt
+✘ lỗi: Playwright: font, bố cục, đăng nhập, app học (bàn phím, axe WCAG 2.2 AA, sáng/tối) trên máy tính, điện thoại
+
+----- cuối log -----
+�), nộp, đúng 4/4 (5.5s)
+  ✘  294 [dien-thoai] › tests/e2e/tu-nghe-doc.spec.ts:140:1 › Quiz chủ đề số đếm: trả lời thẻ có lời giải thích thì khung đáp án mở sẵn và hiện lời giải thích (6.7s)
+  ✓  296 [dien-thoai] › tests/e2e/tuan6.spec.ts:27:1 › tra từ và thẻ từ mở rộng: gợi ý, dạng động từ, sắc thái, lọc theo tiến độ (7.5s)
+  ✓  295 [dien-thoai] › tests/e2e/tuan5.spec.ts:30:1 › trợ năng, lịch học, tạm ngưng, sổ tay câu sai (16.5s)
+  ✓  298 [dien-thoai] › tests/e2e/tuan8.spec.ts:27:1 › chưa đồng ý điều khoản: Hôm nay có dải mời, đồng ý xong thì mất, tải lại không hiện lại (3.4s)
+  ✓  297 [dien-thoai] › tests/e2e/tuan7.spec.ts:27:1 › mục tiêu ngày, nhắc học, thành tích, chuỗi và huy hiệu (13.9s)
+  ✓  299 [dien-thoai] › tests/e2e/tuan8.spec.ts:41:1 › tải dữ liệu của tôi rồi xin xoá tài khoản; đăng nhập lại thì báo đang chờ xoá (6.5s)
+  ✓  300 [dien-thoai] › tests/e2e/tuan8.spec.ts:74:1 › đăng ký thiếu ô đồng ý thì bị chặn; hai trang pháp lý mở được và đạt WCAG; chưa có mã Google thì không có nút (2.8s)
+  ✓  301 [dien-thoai] › tests/e2e/tuan9.spec.ts:64:1 › tải chương "Danh từ & mạo từ" rồi mất mạng: đọc được bài, làm được bộ bài từ bản đã tải (3.4s)
+  ✓  303 [dien-thoai] › tests/e2e/tuan9.spec.ts:108:1 › đánh sao lúc mất mạng: giữ sao, không báo lỗi; có mạng lại thì máy chủ có sao (2.0s)
+  ✓  302 [dien-thoai] › tests/e2e/tuan9.spec.ts:86:1 › học một phiên lúc có mạng: chủ đề tự tải; mất mạng vẫn lập được phiên (chưa bấm Tải); Cài đặt đạt WCAG (5.4s)
+  ✓  304 [dien-thoai] › tests/e2e/tuan9.spec.ts:137:1 › lỗi trong trang hiện ở Sổ lỗi của nhân viên thử (1.6s)
+
+
+  1) [may-tinh] › tests/e2e/g5-tuan3.spec.ts:55:1 › vào Nghe từ Bài tập; chép "Im Café" bằng bàn phím, luyện lại; YouTube giả nhận seekTo; thêm rồi xoá đường dẫn riêng 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('link', { name: 'Im Café' })
+    Expected: visible
+    Error: strict mode violation: getByRole('link', { name: 'Im Café' }) resolved to 2 elements:
+        1) <a lang="de" href="/app/nghe/1" data-discover="true" class="font-bold break-words underline-offset-2 hover:underline">Im Café</a> aka getByRole('link', { name: 'Im Café', exact: true })
+        2) <a data-discover="true" href="/app/nghe/1/loi-thoai" aria-label="Lời thoại: Im Café" class="inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-2">Lời thoại</a> aka getByRole('link', { name: 'Lời thoại: Im Café' })
+
+    Call log:
+      - Expect "toBeVisible" getByRole('link', { name: 'Im Café' }) with timeout 5000ms
+      - waiting for getByRole('link', { name: 'Im Café' })
+
+
+      66 |     await page.getByRole('link', { name: /Chép chính tả/ }).click();
+      67 |     await expect(page.getByRole('heading', { level: 1, name: 'Nghe chép chính tả' })).toBeVisible();
+    > 68 |     await expect(page.getByRole('link', { name: 'Im Café' })).toBeVisible();
+         |                                                               ^
+      69 |     await kiem(page, info, 'danh-sach');
+      70 |
+      71 |     // Im Café: câu 1 đúng, câu 2 sai (thấy nhãn), câu 3 bỏ qua
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/g5-tuan3.spec.ts:68:63
+
+    Error Context: test-results/g5-tuan3-vào-Nghe-từ-Bài-t-ca087-hêm-rồi-xoá-đường-dẫn-riêng-may-tinh/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/g5-tuan3-vào-Nghe-từ-Bài-t-ca087-hêm-rồi-xoá-đường-dẫn-riêng-may-tinh/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/g5-tuan3-vào-Nghe-từ-Bài-t-ca087-hêm-rồi-xoá-đường-dẫn-riêng-may-tinh/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [may-tinh] › tests/e2e/g5-tuan4.spec.ts:49:1 › Tải subtitle điền ô lời thoại bằng câu đã ghép; hướng dẫn tự lấy; lưu rồi chép được 6 câu; xoá đường dẫn 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator: getByLabel('Lời thoại')
+    Expected: "0:00 Hallo und herzlich willkommen zu unserem Podcast.
+    0:03.1 Heute sprechen wir über das Frühstück.
+    0:06 Was isst du am Morgen?
+    0:08.2 Ich esse meistens Brot mit Käse und trinke einen Kaffee.
+    0:12.6 Das klingt wirklich gut.
+    0:13.8 Ich trinke lieber Tee mit Zitrone."
+    Error: strict mode violation: getByLabel('Lời thoại') resolved to 3 elements:
+        1) <a data-discover="true" href="/app/nghe/1/loi-thoai" aria-label="Lời thoại: Im Café" class="inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-2">Lời thoại</a> aka getByRole('link', { name: 'Lời thoại: Im Café' })
+        2) <a data-discover="true" href="/app/nghe/2/loi-thoai" aria-label="Lời thoại: Am Bahnhof" class="inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-2">Lời thoại</a> aka getByRole('link', { name: 'Lời thoại: Am Bahnhof' })
+        3) <textarea rows="8" lang="de" required="" maxlength="30000" id="_r_2_-transcript" aria-describedby="_r_2_-hd" class="mt-1 w-full rounded-md border border-line-strong bg-paper px-3 py-2"></textarea> aka getByRole('textbox', { name: 'Lời thoại' })
+
+    Call log:
+      - Expect "toHaveValue" getByLabel('Lời thoại') with timeout 5000ms
+      - waiting for getByLabel('Lời thoại')
+
+
+      61 |     await page.getByLabel('Tên (không bắt buộc)').fill('Podcast');
+      62 |     await nut.click();
+    > 63 |     await expect(page.getByLabel('Lời thoại')).toHaveValue(SAU_CAU);
+         |                                                ^
+      64 |     await expect(page.getByText('Đã tải 6 câu. Xem lại rồi bấm Lưu.')).toBeVisible();
+      65 |     await expect(page.getByLabel('Lời thoại')).toBeFocused();
+      66 |
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/g5-tuan4.spec.ts:63:48
+
+    Error Context: test-results/g5-tuan4-Tải-subtitle-điền-83c7b-ép-được-6-câu-xoá-đường-dẫn-may-tinh/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/g5-tuan4-Tải-subtitle-điền-83c7b-ép-được-6-câu-xoá-đường-dẫn-may-tinh/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/g5-tuan4-Tải-subtitle-điền-83c7b-ép-được-6-câu-xoá-đường-dẫn-may-tinh/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [may-tinh] › tests/e2e/g5-tuan4.spec.ts:88:1 › video không có subtitle: nhờ AI chép điền ô lời thoại; rút từ vựng bằng AI từ "Im Café" rồi lưu vào bộ mới 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator: getByLabel('Lời thoại')
+    Expected: "0:00 Guten Morgen.
+    0:03 Ich hätte gern einen Kaffee.
+    0:07 Danke schön."
+    Error: strict mode violation: getByLabel('Lời thoại') resolved to 3 elements:
+        1) <a data-discover="true" href="/app/nghe/1/loi-thoai" aria-label="Lời thoại: Im Café" class="inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-2">Lời thoại</a> aka getByRole('link', { name: 'Lời thoại: Im Café' })
+        2) <a data-discover="true" href="/app/nghe/2/loi-thoai" aria-label="Lời thoại: Am Bahnhof" class="inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-2">Lời thoại</a> aka getByRole('link', { name: 'Lời thoại: Am Bahnhof' })
+        3) <textarea rows="8" lang="de" required="" maxlength="30000" id="_r_2_-transcript" aria-describedby="_r_2_-hd" class="mt-1 w-full rounded-md border border-line-strong bg-paper px-3 py-2"></textarea> aka getByRole('textbox', { name: 'Lời thoại' })
+
+    Call log:
+      - Expect "toHaveValue" getByLabel('Lời thoại') with timeout 5000ms
+      - waiting for getByLabel('Lời thoại')
+
+
+       97 |     await expect(page.getByText('AI chỉ chép 10 phút đầu của video.')).toBeVisible();
+       98 |     await page.getByRole('button', { name: 'Nhờ AI chép lời thoại' }).click();
+    >  99 |     await expect(page.getByLabel('Lời thoại')).toHaveValue('0:00 Guten Morgen.\n0:03 Ich hätte gern einen Kaffee.\n0:07 Danke schön.');
+          |                                                ^
+      100 |     await expect(page.getByText('AI đã chép 3 câu và có thể chép sai. Nghe lại, sửa rồi bấm Lưu.')).toBeVisible();
+      101 |
+      102 |     await page.goto('/app/nghe');
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/g5-tuan4.spec.ts:99:48
+
+    Error Context: test-results/g5-tuan4-video-không-có-su-6565d--Im-Café-rồi-lưu-vào-bộ-mới-may-tinh/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/g5-tuan4-video-không-có-su-6565d--Im-Café-rồi-lưu-vào-bộ-mới-may-tinh/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/g5-tuan4-video-không-có-su-6565d--Im-Café-rồi-lưu-vào-bộ-mới-may-tinh/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [may-tinh] › tests/e2e/g5-tuan5.spec.ts:52:1 › vào Bài đọc từ Bài tập; lọc Tin; đọc "Im Supermarkt", tra chữ và đánh sao, trả lời bằng bàn phím, đã đọc; tin có link bài gốc 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('A1 · Truyện ·')
+    Expected: visible
+    Error: strict mode violation: getByText('A1 · Truyện ·') resolved to 2 elements:
+        1) <p class="text-label text-ink-2 tabular-nums">A1 · Truyện · 67 từ</p> aka getByText('A1 · Truyện · 67 từ')
+        2) <p class="text-label text-ink-2 tabular-nums">A1 · Truyện · 54 từ</p> aka getByText('A1 · Truyện · 54 từ')
+
+    Call log:
+      - Expect "toBeVisible" getByText('A1 · Truyện ·') with timeout 5000ms
+      - waiting for getByText('A1 · Truyện ·')
+
+
+      63 |     await expect(page.getByRole('heading', { level: 1, name: 'Bài đọc' })).toBeVisible();
+      64 |     await expect(page.getByRole('link', { name: 'Im Supermarkt' })).toBeVisible();
+    > 65 |     await expect(page.getByText('A1 · Truyện ·', { exact: false })).toBeVisible();
+         |                                                                     ^
+      66 |     await kiem(page, info, 'danh-sach');
+      67 |
+      68 |     await page.getByLabel('Lọc theo kiểu').selectOption('news');
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/g5-tuan5.spec.ts:65:69
+
+    Error Context: test-results/g5-tuan5-vào-Bài-đọc-từ-Bà-8a20e--đã-đọc-tin-có-link-bài-gốc-may-tinh/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/g5-tuan5-vào-Bài-đọc-từ-Bà-8a20e--đã-đọc-tin-có-link-bài-gốc-may-tinh/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/g5-tuan5-vào-Bài-đọc-từ-Bà-8a20e--đã-đọc-tin-có-link-bài-gốc-may-tinh/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [may-tinh] › tests/e2e/hoc.spec.ts:29:1 › phiên học bằng bàn phím: Space lật, 1–4 chấm, ← xem lại, Esc thoát 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('trả tiền')
+    Expected: visible
+    Error: strict mode violation: getByText('trả tiền') resolved to 2 elements:
+        1) <p lang="vi" class="text-title font-bold">trả tiền</p> aka getByText('trả tiền', { exact: true })
+        2) <p class="mt-3 border-l-2 border-tim pl-3">…</p> aka getByText('Giải thíchĐộng từ: đếm. Khác')
+
+    Call log:
+      - Expect "toBeVisible" getByText('trả tiền') with timeout 5000ms
+      - waiting for getByText('trả tiền')
+
+
+      33 |     await expect(page.locator('h1')).toHaveText('zahlen');
+      34 |     await page.keyboard.press('Space');
+    > 35 |     await expect(page.getByText('trả tiền')).toBeVisible();
+         |                                              ^
+      36 |     // Lịch FSRS-6 (G3 tuần 4, web-checks.sh bật trước khi chạy): nút của từ mới ghi 10 phút, 1, 2, 8 ngày
+      37 |     const nut = page.getByRole('group', { name: 'Tự chấm' });
+      38 |     await expect(nut.getByRole('button', { name: /^Quên/ })).toContainText('10 phút');
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/hoc.spec.ts:35:46
+
+    Error Context: test-results/hoc-phiên-học-bằng-bàn-phí-ac0f7-–4-chấm-←-xem-lại-Esc-thoát-may-tinh/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hoc-phiên-học-bằng-bàn-phí-ac0f7-–4-chấm-←-xem-lại-Esc-thoát-may-tinh/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hoc-phiên-học-bằng-bàn-phí-ac0f7-–4-chấm-←-xem-lại-Esc-thoát-may-tinh/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [may-tinh] › tests/e2e/tu-nghe-doc.spec.ts:50:1 › lời thoại "Im Café": ba câu; → đổi câu đang chọn; Space phát rồi dừng; R bật lặp, S bật chậm 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'Dừng', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: 'Dừng', exact: true }) with timeout 5000ms
+      - waiting for getByRole('button', { name: 'Dừng', exact: true })
+
+
+      67 |     await expect(dong(page).nth(1)).toHaveAttribute('aria-current', 'true');
+      68 |     await page.keyboard.press('Space');
+    > 69 |     await expect(page.getByRole('button', { name: 'Dừng', exact: true })).toBeVisible();
+         |                                                                           ^
+      70 |     await page.keyboard.press('Space');
+      71 |     await expect(page.getByRole('button', { name: 'Phát', exact: true })).toBeVisible();
+      72 |
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/tu-nghe-doc.spec.ts:69:75
+
+    Error Context: test-results/tu-nghe-doc-lời-thoại-Im-C-5c20d-i-dừng-R-bật-lặp-S-bật-chậm-may-tinh/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tu-nghe-doc-lời-thoại-Im-C-5c20d-i-dừng-R-bật-lặp-S-bật-chậm-may-tinh/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tu-nghe-doc-lời-thoại-Im-C-5c20d-i-dừng-R-bật-lặp-S-bật-chậm-may-tinh/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [may-tinh] › tests/e2e/tu-nghe-doc.spec.ts:140:1 › Quiz chủ đề số đếm: trả lời thẻ có lời giải thích thì khung đáp án mở sẵn và hiện lời giải thích 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Động từ: trả tiền. Khác "zählen" (có umlaut) là đếm.')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('Động từ: trả tiền. Khác "zählen" (có umlaut) là đếm.') with timeout 5000ms
+      - waiting for getByText('Động từ: trả tiền. Khác "zählen" (có umlaut) là đếm.')
+
+
+      160 |         const giai = GIAI_THICH[truoc];
+      161 |         if (giai) {
+    > 162 |             await expect(page.getByText(giai)).toBeVisible();
+          |                                                ^
+      163 |             await expect(page.getByRole('button', { expanded: true }).first()).toBeVisible();
+      164 |             await kiem(page, info, 'quiz-giai-thich');
+      165 |             thay = true;
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/tu-nghe-doc.spec.ts:162:48
+
+    Error Context: test-results/tu-nghe-doc-Quiz-chủ-đề-số-6268f--sẵn-và-hiện-lời-giải-thích-may-tinh/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tu-nghe-doc-Quiz-chủ-đề-số-6268f--sẵn-và-hiện-lời-giải-thích-may-tinh/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tu-nghe-doc-Quiz-chủ-đề-số-6268f--sẵn-và-hiện-lời-giải-thích-may-tinh/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [dien-thoai] › tests/e2e/g5-tuan3.spec.ts:55:1 › vào Nghe từ Bài tập; chép "Im Café" bằng bàn phím, luyện lại; YouTube giả nhận seekTo; thêm rồi xoá đường dẫn riêng 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('link', { name: 'Im Café' })
+    Expected: visible
+    Error: strict mode violation: getByRole('link', { name: 'Im Café' }) resolved to 2 elements:
+        1) <a lang="de" href="/app/nghe/1" data-discover="true" class="font-bold break-words underline-offset-2 hover:underline">Im Café</a> aka getByRole('link', { name: 'Im Café', exact: true })
+        2) <a data-discover="true" href="/app/nghe/1/loi-thoai" aria-label="Lời thoại: Im Café" class="inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-2">Lời thoại</a> aka getByRole('link', { name: 'Lời thoại: Im Café' })
+
+    Call log:
+      - Expect "toBeVisible" getByRole('link', { name: 'Im Café' }) with timeout 5000ms
+      - waiting for getByRole('link', { name: 'Im Café' })
+
+
+      66 |     await page.getByRole('link', { name: /Chép chính tả/ }).click();
+      67 |     await expect(page.getByRole('heading', { level: 1, name: 'Nghe chép chính tả' })).toBeVisible();
+    > 68 |     await expect(page.getByRole('link', { name: 'Im Café' })).toBeVisible();
+         |                                                               ^
+      69 |     await kiem(page, info, 'danh-sach');
+      70 |
+      71 |     // Im Café: câu 1 đúng, câu 2 sai (thấy nhãn), câu 3 bỏ qua
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/g5-tuan3.spec.ts:68:63
+
+    Error Context: test-results/g5-tuan3-vào-Nghe-từ-Bài-t-ca087-hêm-rồi-xoá-đường-dẫn-riêng-dien-thoai/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/g5-tuan3-vào-Nghe-từ-Bài-t-ca087-hêm-rồi-xoá-đường-dẫn-riêng-dien-thoai/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/g5-tuan3-vào-Nghe-từ-Bài-t-ca087-hêm-rồi-xoá-đường-dẫn-riêng-dien-thoai/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [dien-thoai] › tests/e2e/g5-tuan4.spec.ts:49:1 › Tải subtitle điền ô lời thoại bằng câu đã ghép; hướng dẫn tự lấy; lưu rồi chép được 6 câu; xoá đường dẫn 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator: getByLabel('Lời thoại')
+    Expected: "0:00 Hallo und herzlich willkommen zu unserem Podcast.
+    0:03.1 Heute sprechen wir über das Frühstück.
+    0:06 Was isst du am Morgen?
+    0:08.2 Ich esse meistens Brot mit Käse und trinke einen Kaffee.
+    0:12.6 Das klingt wirklich gut.
+    0:13.8 Ich trinke lieber Tee mit Zitrone."
+    Error: strict mode violation: getByLabel('Lời thoại') resolved to 3 elements:
+        1) <a data-discover="true" href="/app/nghe/1/loi-thoai" aria-label="Lời thoại: Im Café" class="inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-2">Lời thoại</a> aka getByRole('link', { name: 'Lời thoại: Im Café' })
+        2) <a data-discover="true" href="/app/nghe/2/loi-thoai" aria-label="Lời thoại: Am Bahnhof" class="inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-2">Lời thoại</a> aka getByRole('link', { name: 'Lời thoại: Am Bahnhof' })
+        3) <textarea rows="8" lang="de" required="" maxlength="30000" id="_r_2_-transcript" aria-describedby="_r_2_-hd" class="mt-1 w-full rounded-md border border-line-strong bg-paper px-3 py-2"></textarea> aka getByRole('textbox', { name: 'Lời thoại' })
+
+    Call log:
+      - Expect "toHaveValue" getByLabel('Lời thoại') with timeout 5000ms
+      - waiting for getByLabel('Lời thoại')
+
+
+      61 |     await page.getByLabel('Tên (không bắt buộc)').fill('Podcast');
+      62 |     await nut.click();
+    > 63 |     await expect(page.getByLabel('Lời thoại')).toHaveValue(SAU_CAU);
+         |                                                ^
+      64 |     await expect(page.getByText('Đã tải 6 câu. Xem lại rồi bấm Lưu.')).toBeVisible();
+      65 |     await expect(page.getByLabel('Lời thoại')).toBeFocused();
+      66 |
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/g5-tuan4.spec.ts:63:48
+
+    Error Context: test-results/g5-tuan4-Tải-subtitle-điền-83c7b-ép-được-6-câu-xoá-đường-dẫn-dien-thoai/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/g5-tuan4-Tải-subtitle-điền-83c7b-ép-được-6-câu-xoá-đường-dẫn-dien-thoai/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/g5-tuan4-Tải-subtitle-điền-83c7b-ép-được-6-câu-xoá-đường-dẫn-dien-thoai/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [dien-thoai] › tests/e2e/g5-tuan4.spec.ts:88:1 › video không có subtitle: nhờ AI chép điền ô lời thoại; rút từ vựng bằng AI từ "Im Café" rồi lưu vào bộ mới 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator: getByLabel('Lời thoại')
+    Expected: "0:00 Guten Morgen.
+    0:03 Ich hätte gern einen Kaffee.
+    0:07 Danke schön."
+    Error: strict mode violation: getByLabel('Lời thoại') resolved to 3 elements:
+        1) <a data-discover="true" href="/app/nghe/1/loi-thoai" aria-label="Lời thoại: Im Café" class="inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-2">Lời thoại</a> aka getByRole('link', { name: 'Lời thoại: Im Café' })
+        2) <a data-discover="true" href="/app/nghe/2/loi-thoai" aria-label="Lời thoại: Am Bahnhof" class="inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-2">Lời thoại</a> aka getByRole('link', { name: 'Lời thoại: Am Bahnhof' })
+        3) <textarea rows="8" lang="de" required="" maxlength="30000" id="_r_2_-transcript" aria-describedby="_r_2_-hd" class="mt-1 w-full rounded-md border border-line-strong bg-paper px-3 py-2"></textarea> aka getByRole('textbox', { name: 'Lời thoại' })
+
+    Call log:
+      - Expect "toHaveValue" getByLabel('Lời thoại') with timeout 5000ms
+      - waiting for getByLabel('Lời thoại')
+
+
+       97 |     await expect(page.getByText('AI chỉ chép 10 phút đầu của video.')).toBeVisible();
+       98 |     await page.getByRole('button', { name: 'Nhờ AI chép lời thoại' }).click();
+    >  99 |     await expect(page.getByLabel('Lời thoại')).toHaveValue('0:00 Guten Morgen.\n0:03 Ich hätte gern einen Kaffee.\n0:07 Danke schön.');
+          |                                                ^
+      100 |     await expect(page.getByText('AI đã chép 3 câu và có thể chép sai. Nghe lại, sửa rồi bấm Lưu.')).toBeVisible();
+      101 |
+      102 |     await page.goto('/app/nghe');
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/g5-tuan4.spec.ts:99:48
+
+    Error Context: test-results/g5-tuan4-video-không-có-su-6565d--Im-Café-rồi-lưu-vào-bộ-mới-dien-thoai/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/g5-tuan4-video-không-có-su-6565d--Im-Café-rồi-lưu-vào-bộ-mới-dien-thoai/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/g5-tuan4-video-không-có-su-6565d--Im-Café-rồi-lưu-vào-bộ-mới-dien-thoai/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [dien-thoai] › tests/e2e/g5-tuan5.spec.ts:52:1 › vào Bài đọc từ Bài tập; lọc Tin; đọc "Im Supermarkt", tra chữ và đánh sao, trả lời bằng bàn phím, đã đọc; tin có link bài gốc 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('A1 · Truyện ·')
+    Expected: visible
+    Error: strict mode violation: getByText('A1 · Truyện ·') resolved to 2 elements:
+        1) <p class="text-label text-ink-2 tabular-nums">A1 · Truyện · 67 từ</p> aka getByText('A1 · Truyện · 67 từ')
+        2) <p class="text-label text-ink-2 tabular-nums">A1 · Truyện · 54 từ</p> aka getByText('A1 · Truyện · 54 từ')
+
+    Call log:
+      - Expect "toBeVisible" getByText('A1 · Truyện ·') with timeout 5000ms
+      - waiting for getByText('A1 · Truyện ·')
+
+
+      63 |     await expect(page.getByRole('heading', { level: 1, name: 'Bài đọc' })).toBeVisible();
+      64 |     await expect(page.getByRole('link', { name: 'Im Supermarkt' })).toBeVisible();
+    > 65 |     await expect(page.getByText('A1 · Truyện ·', { exact: false })).toBeVisible();
+         |                                                                     ^
+      66 |     await kiem(page, info, 'danh-sach');
+      67 |
+      68 |     await page.getByLabel('Lọc theo kiểu').selectOption('news');
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/g5-tuan5.spec.ts:65:69
+
+    Error Context: test-results/g5-tuan5-vào-Bài-đọc-từ-Bà-8a20e--đã-đọc-tin-có-link-bài-gốc-dien-thoai/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/g5-tuan5-vào-Bài-đọc-từ-Bà-8a20e--đã-đọc-tin-có-link-bài-gốc-dien-thoai/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/g5-tuan5-vào-Bài-đọc-từ-Bà-8a20e--đã-đọc-tin-có-link-bài-gốc-dien-thoai/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [dien-thoai] › tests/e2e/hoc.spec.ts:29:1 › phiên học bằng bàn phím: Space lật, 1–4 chấm, ← xem lại, Esc thoát 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('trả tiền')
+    Expected: visible
+    Error: strict mode violation: getByText('trả tiền') resolved to 2 elements:
+        1) <p lang="vi" class="text-title font-bold">trả tiền</p> aka getByText('trả tiền', { exact: true })
+        2) <p class="mt-3 border-l-2 border-tim pl-3">…</p> aka getByText('Giải thíchĐộng từ: đếm. Khác')
+
+    Call log:
+      - Expect "toBeVisible" getByText('trả tiền') with timeout 5000ms
+      - waiting for getByText('trả tiền')
+
+
+      33 |     await expect(page.locator('h1')).toHaveText('zahlen');
+      34 |     await page.keyboard.press('Space');
+    > 35 |     await expect(page.getByText('trả tiền')).toBeVisible();
+         |                                              ^
+      36 |     // Lịch FSRS-6 (G3 tuần 4, web-checks.sh bật trước khi chạy): nút của từ mới ghi 10 phút, 1, 2, 8 ngày
+      37 |     const nut = page.getByRole('group', { name: 'Tự chấm' });
+      38 |     await expect(nut.getByRole('button', { name: /^Quên/ })).toContainText('10 phút');
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/hoc.spec.ts:35:46
+
+    Error Context: test-results/hoc-phiên-học-bằng-bàn-phí-ac0f7-–4-chấm-←-xem-lại-Esc-thoát-dien-thoai/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hoc-phiên-học-bằng-bàn-phí-ac0f7-–4-chấm-←-xem-lại-Esc-thoát-dien-thoai/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hoc-phiên-học-bằng-bàn-phí-ac0f7-–4-chấm-←-xem-lại-Esc-thoát-dien-thoai/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) [dien-thoai] › tests/e2e/tu-nghe-doc.spec.ts:50:1 › lời thoại "Im Café": ba câu; → đổi câu đang chọn; Space phát rồi dừng; R bật lặp, S bật chậm 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'Dừng', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: 'Dừng', exact: true }) with timeout 5000ms
+      - waiting for getByRole('button', { name: 'Dừng', exact: true })
+
+
+      67 |     await expect(dong(page).nth(1)).toHaveAttribute('aria-current', 'true');
+      68 |     await page.keyboard.press('Space');
+    > 69 |     await expect(page.getByRole('button', { name: 'Dừng', exact: true })).toBeVisible();
+         |                                                                           ^
+      70 |     await page.keyboard.press('Space');
+      71 |     await expect(page.getByRole('button', { name: 'Phát', exact: true })).toBeVisible();
+      72 |
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/tu-nghe-doc.spec.ts:69:75
+
+    Error Context: test-results/tu-nghe-doc-lời-thoại-Im-C-5c20d-i-dừng-R-bật-lặp-S-bật-chậm-dien-thoai/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tu-nghe-doc-lời-thoại-Im-C-5c20d-i-dừng-R-bật-lặp-S-bật-chậm-dien-thoai/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tu-nghe-doc-lời-thoại-Im-C-5c20d-i-dừng-R-bật-lặp-S-bật-chậm-dien-thoai/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) [dien-thoai] › tests/e2e/tu-nghe-doc.spec.ts:140:1 › Quiz chủ đề số đếm: trả lời thẻ có lời giải thích thì khung đáp án mở sẵn và hiện lời giải thích 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Động từ: trả tiền. Khác "zählen" (có umlaut) là đếm.')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('Động từ: trả tiền. Khác "zählen" (có umlaut) là đếm.') with timeout 5000ms
+      - waiting for getByText('Động từ: trả tiền. Khác "zählen" (có umlaut) là đếm.')
+
+
+      160 |         const giai = GIAI_THICH[truoc];
+      161 |         if (giai) {
+    > 162 |             await expect(page.getByText(giai)).toBeVisible();
+          |                                                ^
+      163 |             await expect(page.getByRole('button', { expanded: true }).first()).toBeVisible();
+      164 |             await kiem(page, info, 'quiz-giai-thich');
+      165 |             thay = true;
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/tu-nghe-doc.spec.ts:162:48
+
+    Error Context: test-results/tu-nghe-doc-Quiz-chủ-đề-số-6268f--sẵn-và-hiện-lời-giải-thích-dien-thoai/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tu-nghe-doc-Quiz-chủ-đề-số-6268f--sẵn-và-hiện-lời-giải-thích-dien-thoai/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tu-nghe-doc-Quiz-chủ-đề-số-6268f--sẵn-và-hiện-lời-giải-thích-dien-thoai/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14 failed
+    [may-tinh] › tests/e2e/g5-tuan3.spec.ts:55:1 › vào Nghe từ Bài tập; chép "Im Café" bằng bàn phím, luyện lại; YouTube giả nhận seekTo; thêm rồi xoá đường dẫn riêng 
+    [may-tinh] › tests/e2e/g5-tuan4.spec.ts:49:1 › Tải subtitle điền ô lời thoại bằng câu đã ghép; hướng dẫn tự lấy; lưu rồi chép được 6 câu; xoá đường dẫn 
+    [may-tinh] › tests/e2e/g5-tuan4.spec.ts:88:1 › video không có subtitle: nhờ AI chép điền ô lời thoại; rút từ vựng bằng AI từ "Im Café" rồi lưu vào bộ mới 
+    [may-tinh] › tests/e2e/g5-tuan5.spec.ts:52:1 › vào Bài đọc từ Bài tập; lọc Tin; đọc "Im Supermarkt", tra chữ và đánh sao, trả lời bằng bàn phím, đã đọc; tin có link bài gốc 
+    [may-tinh] › tests/e2e/hoc.spec.ts:29:1 › phiên học bằng bàn phím: Space lật, 1–4 chấm, ← xem lại, Esc thoát 
+    [may-tinh] › tests/e2e/tu-nghe-doc.spec.ts:50:1 › lời thoại "Im Café": ba câu; → đổi câu đang chọn; Space phát rồi dừng; R bật lặp, S bật chậm 
+    [may-tinh] › tests/e2e/tu-nghe-doc.spec.ts:140:1 › Quiz chủ đề số đếm: trả lời thẻ có lời giải thích thì khung đáp án mở sẵn và hiện lời giải thích 
+    [dien-thoai] › tests/e2e/g5-tuan3.spec.ts:55:1 › vào Nghe từ Bài tập; chép "Im Café" bằng bàn phím, luyện lại; YouTube giả nhận seekTo; thêm rồi xoá đường dẫn riêng 
+    [dien-thoai] › tests/e2e/g5-tuan4.spec.ts:49:1 › Tải subtitle điền ô lời thoại bằng câu đã ghép; hướng dẫn tự lấy; lưu rồi chép được 6 câu; xoá đường dẫn 
+    [dien-thoai] › tests/e2e/g5-tuan4.spec.ts:88:1 › video không có subtitle: nhờ AI chép điền ô lời thoại; rút từ vựng bằng AI từ "Im Café" rồi lưu vào bộ mới 
+    [dien-thoai] › tests/e2e/g5-tuan5.spec.ts:52:1 › vào Bài đọc từ Bài tập; lọc Tin; đọc "Im Supermarkt", tra chữ và đánh sao, trả lời bằng bàn phím, đã đọc; tin có link bài gốc 
+    [dien-thoai] › tests/e2e/hoc.spec.ts:29:1 › phiên học bằng bàn phím: Space lật, 1–4 chấm, ← xem lại, Esc thoát 
+    [dien-thoai] › tests/e2e/tu-nghe-doc.spec.ts:50:1 › lời thoại "Im Café": ba câu; → đổi câu đang chọn; Space phát rồi dừng; R bật lặp, S bật chậm 
+    [dien-thoai] › tests/e2e/tu-nghe-doc.spec.ts:140:1 › Quiz chủ đề số đếm: trả lời thẻ có lời giải thích thì khung đáp án mở sẵn và hiện lời giải thích 
+  1 skipped
+  289 passed (11.3m)
+✘ Playwright: font, bố cục, đăng nhập, app học (bàn phím, axe WCAG 2.2 AA, sáng/tối) trên máy tính, điện thoại
+::endgroup::
+
+KẾT QUẢ: 10/11 bước đạt
+✘ lỗi: Playwright: font, bố cục, đăng nhập, app học (bàn phím, axe WCAG 2.2 AA, sáng/tối) trên máy tính, điện thoại
