@@ -337,7 +337,7 @@ Thứ tự nhập khi dựng lại kho: chủ đề, thẻ, ngữ pháp, bài t�
 - [x] 5. Phần D1 (`explain` ở đường nhập cũ, nút ở năm trang).
 - [x] 6. Phần D2, D3 (bộ nhập chung, sáu module, hướng dẫn, nút, test).
 - [x] 7. Tài khoản 38, spec trình duyệt, Impeccable, `nightly`, `dien-tap`.
-- [ ] 8. Tài liệu, báo người dùng (mục 7).
+- [x] 8. Tài liệu, báo người dùng (mục 7).
 Mỗi bước xong thì commit, đẩy, tích ô. Phần A độc lập; phần D cần phần B (dạng câu hỏi) và phần C (trường `explain`): phần nào xanh trước có thể giao trước nếu người dùng muốn.
 
 ## 7. Báo người dùng khi xong (tối đa 8 dòng)
@@ -361,3 +361,6 @@ Mỗi bước xong thì commit, đẩy, tích ô. Phần A độc lập; phần 
 - File nhập module dùng khoá `tier` (`free`, `premium`, mặc định premium) thay cho số `access_tier`, cho AI dễ viết.
 - Ca thử chung "lời giải thích rỗng" xoá hai tiếng của thẻ 2 thay vì gán `{}`: PHP đọc file ca thử thành mảng nên `{}` thành `[]`.
 - Đóng gói triển khai trước đây loại cả thư mục `import/`, nên Nhập nội dung trên web thật không đọc được schema. Nay giữ `import/` (schema, file ví dụ, `huong-dan-claude.md`), chỉ bỏ phần Python.
+- Impeccable (`docs/impeccable-tu-nghe-doc.json`, DOM của lần chụp 99ff783): ba lỗi khung lồng khung ở hai màn mới, đã sửa (danh sách câu chỉ còn viền trên dưới; khung đáp án ở Quiz thành vạch màu bên trái), dò lại hai trang: 0 lỗi.
+- Diễn tập migration trên bản sao dữ liệu thật đạt (11/12); báo cáo không đếm thẻ mẫu, nên chưa biết hai thẻ `aufstehen`, `der Tisch` có trên web thật hay không. `nightly` năm database: mọi test đạt, chỉ hỏng `composer audit`.
+- `composer audit` hỏng vì lỗ hổng mới của `nesbot/carbon` (≤ 3.15.1) và `league/commonmark` (≤ 2.10.8), không do việc này: cần cập nhật qua nhánh `deps/**`, chờ người dùng đồng ý.

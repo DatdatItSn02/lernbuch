@@ -303,7 +303,7 @@ function CauQuiz({ muc, langs, onCham, onTiep }: CauProps<Extract<MucMot, { kieu
                           return (
                               <div
                                   key={chu}
-                                  className={`rounded-md border-[1.5px] ${laDung ? 'border-tim bg-tim-tint' : laSai ? 'border-danger bg-danger-tint' : 'border-line bg-sheet'}`}
+                                  className={`border-l-[3px] ${laDung ? 'border-tim bg-tim-tint' : laSai ? 'border-danger bg-danger-tint' : 'border-line bg-sheet'}`}
                               >
                                   <button
                                       type="button"

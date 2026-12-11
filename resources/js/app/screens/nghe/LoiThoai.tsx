@@ -233,7 +233,7 @@ function Xem({ bai }: { bai: BaiNgheChiTiet }) {
                                 {t('nghe.cheDoCham')}
                             </label>
                         </div>
-                        <ol aria-label={t('nghe.dsCau')} className="max-h-[50vh] divide-y divide-line overflow-y-auto rounded-md border border-line">
+                        <ol aria-label={t('nghe.dsCau')} className="max-h-[50vh] divide-y divide-line overflow-y-auto border-y border-line">
                             {cau.map((c, i) => (
                                 <li
                                     key={c.id}
