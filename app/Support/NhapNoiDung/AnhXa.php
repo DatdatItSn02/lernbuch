@@ -34,7 +34,7 @@ final class AnhXa
     }
 
     /**
-     * @return array{dong: array<string, mixed>, con: array{dich: array<string, string>, vi_du: list<array{sentence: string, translations: array<string, string>, is_manual: int}>, dang: list<array{string, string}>}}
+     * @return array{dong: array<string, mixed>, con: array{dich: array<string, string>, vi_du: list<array{sentence: string, translations: array<string, string>, is_manual: int}>, dang: list<array{string, string}>, giai: array<string, string>}}
      */
     public static function the(stdClass $c, string $maChuDeNho): array
     {

@@ -287,7 +287,7 @@ class NoiDungThuSeeder extends Seeder
         $nguon = DB::table('content_sources')->where('code', 'tu-soan')->value('id');
         $than = BaiDoc::chuanThan("Am Sonntag scheint die Sonne. Lena und ihr Bruder Tim gehen in den Park.\n\n"
             ."Zuerst füttern sie die Enten am See. Dann spielen sie Fußball auf der Wiese. Tim schießt zwei Tore.\n\n"
-            ."Am Nachmittag essen sie ein Eis. Lena nimmt Schokolade, Tim nimmt Erdbeere. Um fünf Uhr fahren sie mit dem Bus nach Hause.");
+            .'Am Nachmittag essen sie ein Eis. Lena nimmt Schokolade, Tim nimmt Erdbeere. Um fünf Uhr fahren sie mit dem Bus nach Hause.');
         $id = (int) DB::table('reading_texts')->insertGetId([
             'lang' => NoiDung::LANG, 'kind' => 'story', 'title' => self::BAI_BON_LOAI, 'body' => $than, 'word_count' => BaiDoc::soTu($than),
             'level' => 1, 'status' => 'published', 'source_id' => $nguon, 'sort' => 3, 'created_at' => $bay, 'updated_at' => $bay, 'published_at' => $bay,
