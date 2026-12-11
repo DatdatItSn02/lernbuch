@@ -8,7 +8,7 @@ import type { Season } from '../state/store';
 export function Margin({ children, aside, className = '' }: { children: ReactNode; aside?: ReactNode; className?: string }) {
     return (
         <div className={`relative pl-14 md:pl-16 ${className}`}>
-            <span aria-hidden="true" className="absolute inset-y-0 left-10 w-[1.5px] bg-pen opacity-45 md:left-12" />
+            <span aria-hidden="true" className="lb-le absolute inset-y-0 left-10 w-[1.5px] bg-pen opacity-45 md:left-12" />
             {aside && <div className="absolute top-0 left-0 flex w-10 justify-center md:w-12">{aside}</div>}
             {children}
         </div>

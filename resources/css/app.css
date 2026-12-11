@@ -104,3 +104,12 @@
         animation: none;
     }
 }
+
+/* Giao diện L: tiêu đề và từ đang học dùng phông tiêu đề; bỏ lề đỏ của trang vở */
+[data-skin="l"] :is(h1, h2, h3, .text-study-word) {
+    font-family: var(--font-display);
+}
+
+[data-skin="l"] .lb-le {
+    display: none;
+}

@@ -115,9 +115,9 @@ Thêm một mục cuối file "Giao diện L (sau công tắc `data-skin="l"`, �
 
 ### Đợt đẩy 1: màu và phông
 
-- [ ] 1. `tokens.css` (mục 1.3, ba bước), `fonts.css`, cài hai gói phông, `app.css`, `Vo.tsx`.
-- [ ] 2. `palette_check.py` và bốn test (mục 1.4). Chạy `python3 design/palette_check.py && python3 -m unittest design/test_palette_check.py`: phải in ba dòng đạt, 0 lỗi.
-- [ ] 3. `npm run typecheck && npm run lint && npm test && npm run build`. Đẩy.
+- [x] 1. `tokens.css` (mục 1.3, ba bước), `fonts.css`, cài hai gói phông, `app.css`, `Vo.tsx`.
+- [x] 2. `palette_check.py` và bốn test (mục 1.4). Chạy `python3 design/palette_check.py && python3 -m unittest design/test_palette_check.py`: phải in ba dòng đạt, 0 lỗi.
+- [x] 3. `npm run typecheck && npm run lint && npm test && npm run build`. Đẩy.
 
 ### Đợt đẩy 2: công tắc
 
@@ -171,3 +171,5 @@ Vitest: không cần test mới (chỉ thêm một lớp CSS ở `Vo.tsx`); bộ
 - Fable, lúc soạn: phần đệm trái của `Margin` (chỗ lề vở) còn nguyên khi lề đỏ ẩn; bố cục sửa ở đợt 4, 5.
 - Fable, lúc soạn: cành theo mùa và phông viết tay còn hiện ở giao diện L (phông viết tay đổi thành Wix Madefor Display qua `--font-hand`); gỡ hẳn ở đợt 5.
 - Fable, lúc soạn: trang công khai không theo cookie xem thử. Muốn xem trang công khai ở giao diện L trước ngày bật thì xem trên bản chạy ở máy, không xem trên web thật.
+- Opus, lúc làm: `design/test_palette_check.py` sửa một số trong test cũ `test_doc_du_mau_sang_toi_va_mua` (39 màu thành 42), vì mục 1.3 thêm ba token `nhan` vào `@theme`. Không sửa test cũ nào khác.
+- Opus, lúc làm: máy của Claude không build được theme quản trị (thiếu `vendor/filament`); đã build riêng `app.css` và `main.tsx` để kiểm: CSS có đủ sáu khối `[data-skin=l]` và 24 phông Wix Madefor. Build đủ chạy ở CI.

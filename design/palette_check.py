@@ -1,7 +1,8 @@
 """Kiểm bảng màu trong design/tokens.css: đổi OKLCH sang sRGB, kiểm gamut, tính tương phản WCAG 2.
 
 Đọc thẳng tokens.css (khối @theme cho bản sáng, [data-theme="dark"] cho bản tối, [data-season=…] cho màu mùa,
-hai khối [data-contrast="high"] cho bảng tương phản cao: kiểm ở mức 7:1 cho chữ và 4,5:1 cho viền, biểu tượng),
+hai khối [data-contrast="high"] cho bảng tương phản cao: kiểm ở mức 7:1 cho chữ và 4,5:1 cho viền, biểu tượng;
+bốn khối [data-skin="l"…] của giao diện L, mỗi khối kiểm riêng với đúng các màu khai trong khối),
 nên bảng màu và phép kiểm không lệch nhau. Ghi kết quả ra design/palette-check.json; có cặp không đạt thì thoát mã 1.
 
 Chạy: python design/palette_check.py [--tokens đường/dẫn/tokens.css] [--out đường/dẫn/kết-quả.json]
@@ -33,6 +34,8 @@ PAIRS = [
     ("der", "paper", 4.5), ("die", "paper", 4.5), ("das", "paper", 4.5), ("plural", "paper", 4.5),
     ("danger", "danger-tint", 4.5), ("tim", "tim-tint", 4.5), ("warning-ink", "sunken", 4.5),
     ("tim", "sunken", 3.0), ("ink-3", "paper", 3.0),
+    # Nút chính màu nhấn (giao diện L: màu mơ)
+    ("on-nhan", "nhan", 4.5), ("on-nhan", "nhan-strong", 4.5),
 ]
 
 OKLCH = re.compile(r"--color-([\w-]+)\s*:\s*oklch\(\s*([\d.]+)%\s+([\d.]+)\s+([\d.]+)\s*\)")
@@ -70,6 +73,28 @@ def parse_high_contrast(css: str):
     def colors(header):
         return {m[0]: (float(m[1]) / 100, float(m[2]), float(m[3])) for m in OKLCH.findall(block(css, header))}
     return {**light, **seasons, **colors(HC_LIGHT)}, {**dark, **colors(HC_DARK)}
+
+
+# Giao diện L (<html data-skin="l">): bảng → (đầu khối, có phải tương phản cao). Mỗi khối phải khai đủ mọi màu của @theme,
+# vì khối L đứng sau và cùng độ ưu tiên với [data-theme="dark"], [data-contrast="high"]: màu thiếu sẽ rơi về khối L sáng.
+SKIN_L = [
+    ("l-light", '[data-skin="l"]', False),
+    ("l-dark", '[data-skin="l"][data-theme="dark"]', False),
+    ("l-light-hc", '[data-skin="l"][data-contrast="high"]', True),
+    ("l-dark-hc", '[data-skin="l"][data-theme="dark"][data-contrast="high"]', True),
+]
+
+
+def parse_skin_l(css: str):
+    """Bốn bảng của giao diện L: (tên, màu khai trong khối, có phải tương phản cao); chưa có khối L thì []."""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    if SKIN_L[0][1] not in css:
+        return []
+    out = []
+    for ten, dau, cao in SKIN_L:
+        pal = {m[0]: (float(m[1]) / 100, float(m[2]), float(m[3])) for m in OKLCH.findall(block(css, dau))}
+        out.append((ten, pal, cao))
+    return out
 
 
 def need_high(need: float) -> float:
@@ -112,12 +137,20 @@ def check(css: str):
     hc = parse_high_contrast(css)
     if hc:
         themes += [("light-hc", hc[0], True), ("dark-hc", hc[1], True)]
+    goc = set(parse_tokens(css)[0])
+    for ten, pal, cao in parse_skin_l(css):
+        thieu = sorted(goc - set(pal))
+        if thieu:
+            bad.append(f"{ten}: khối thiếu màu {thieu}")
+        themes.append((ten, pal, cao))
     for theme, pal, cao in themes:
         lin = {k: oklch_to_linear_srgb(*v) for k, v in pal.items()}
         out_gamut = sorted(k for k, v in lin.items() if any(x < -0.001 or x > 1.001 for x in v))
         pairs = []
         for fg, bg, need in PAIRS:
             if fg not in lin or bg not in lin:
+                if theme.startswith("l-"):
+                    continue  # đã báo "khối thiếu màu" ở trên
                 bad.append(f"{theme}: thiếu màu {fg if fg not in lin else bg} trong tokens.css")
                 continue
             need = need_high(need) if cao else need
@@ -151,6 +184,11 @@ def main(argv=None):
         total = sum(len(report[t]["pairs"]) for t in ("light-hc", "dark-hc"))
         passed = sum(p["ok"] for t in ("light-hc", "dark-hc") for p in report[t]["pairs"])
         print(f"Tương phản cao: {passed}/{total} cặp đạt (chữ 7:1, viền và biểu tượng 4,5:1)")
+    bang_l = [t for t, _, _ in SKIN_L if t in report]
+    if bang_l:
+        total = sum(len(report[t]["pairs"]) for t in bang_l)
+        passed = sum(p["ok"] for t in bang_l for p in report[t]["pairs"])
+        print(f"Giao diện L: {passed}/{total} cặp đạt ({len(bang_l)} bảng)")
     for f in report["failures"]:
         print("  ✘", f)
     return 1 if report["failures"] else 0

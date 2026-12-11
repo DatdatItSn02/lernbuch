@@ -16,7 +16,7 @@ TOKENS = (HERE / "tokens.css").read_text(encoding="utf-8")
 class PaletteCheckTest(unittest.TestCase):
     def test_doc_du_mau_sang_toi_va_mua(self):
         light, dark, seasons = palette_check.parse_tokens(TOKENS)
-        self.assertEqual(len(light), 39)
+        self.assertEqual(len(light), 42)
         self.assertEqual(set(light), set(dark), "bản tối phải ghi đè đủ mọi màu của bản sáng")
         self.assertEqual(sorted(seasons), ["autumn", "spring", "summer", "winter"])
         self.assertEqual(light["paper"], (98.4 / 100, 0.006, 275.0))
@@ -79,6 +79,37 @@ class PaletteCheckTest(unittest.TestCase):
             fail = subprocess.run([sys.executable, str(HERE / "palette_check.py"), "--tokens", str(bad_tokens), "--out", str(out)], capture_output=True, text=True)
             self.assertEqual(fail.returncode, 1)
             self.assertIn("ink-2", fail.stdout)
+
+
+    # Giao diện L (data-skin="l")
+    def test_giao_dien_l_du_bon_bang_va_dat(self):
+        report = palette_check.check(TOKENS)
+        self.assertEqual(report["failures"], [])
+        for ten in ("l-light", "l-dark", "l-light-hc", "l-dark-hc"):
+            self.assertIn(ten, report)
+            self.assertEqual(len(report[ten]["pairs"]), len(palette_check.PAIRS))
+            self.assertEqual(report[ten]["out_of_gamut"], [])
+        self.assertNotEqual(report["l-light"]["hex"]["paper"], report["light"]["hex"]["paper"])
+
+    def test_giao_dien_l_lam_nhat_chu_phu_thi_bao_loi_o_bang_l_sang(self):
+        bad = TOKENS.replace("--color-ink-2: oklch(42% 0.02 265);", "--color-ink-2: oklch(80% 0.02 265);", 1)
+        self.assertNotEqual(bad, TOKENS)
+        failures = palette_check.check(bad)["failures"]
+        self.assertTrue(failures)
+        self.assertTrue(any(f.startswith("l-light: ink-2 trên") for f in failures), failures)
+        self.assertFalse(any(f.startswith(("light:", "dark:")) for f in failures), failures)
+
+    def test_giao_dien_l_khoi_thieu_mau_thi_bao_loi(self):
+        bad = TOKENS.replace("    --color-pen: oklch(76% 0.13 50);\n", "", 1)
+        self.assertNotEqual(bad, TOKENS)
+        failures = palette_check.check(bad)["failures"]
+        self.assertIn("l-dark: khối thiếu màu ['pen']", failures)
+
+    def test_chua_co_giao_dien_l_thi_khong_kiem_bang_l(self):
+        cu = TOKENS[:TOKENS.index("/* ===== Giao diện L")] + TOKENS[TOKENS.index('[data-season="spring"]'):]
+        report = palette_check.check(cu)
+        self.assertNotIn("l-light", report)
+        self.assertEqual(report["failures"], [])
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 /* Lernbuch Online — design tokens v0.3 (2026-11-26): thế giới "Vở ô li và hộp thẻ"
    Nguồn chuẩn là OKLCH; tương phản kiểm bằng design/palette_check.py (đọc thẳng file này).
-   Dùng: <html data-theme="light|dark" data-season="spring|summer|autumn|winter" data-font-size="sm|md|lg">
+   Dùng: <html data-theme="light|dark" data-skin="l" (giao diện L, tuỳ chọn) data-season="spring|summer|autumn|winter" data-font-size="sm|md|lg">
    File này nằm trong luồng Tailwind 4 của resources/css/app.css: biến trong @theme sinh ra lớp tiện ích
    (bg-paper, text-ink, font-display, text-headline, rounded-lg…); biến trong :root chỉ dùng qua var(). */
 
@@ -26,6 +26,11 @@
     --color-tim-strong: oklch(33.5% 0.15 285);
     --color-tim-tint: oklch(94.5% 0.026 285);
     --color-on-tim: oklch(99.5% 0.002 285);
+
+    /* Màu nhấn của nút chính; ở giao diện cũ bằng mực tím */
+    --color-nhan: oklch(40% 0.17 285);
+    --color-nhan-strong: oklch(33.5% 0.15 285);
+    --color-on-nhan: oklch(99.5% 0.002 285);
 
     /* Bút đỏ: chỉ cho dấu chấm (tích ngày đã học, khoanh hôm nay, số đến hạn, lề vở) */
     --color-pen: oklch(53% 0.2 27);
@@ -138,6 +143,9 @@
     --color-tim-strong: oklch(83% 0.085 285);
     --color-tim-tint: oklch(31% 0.07 285);
     --color-on-tim: oklch(18% 0.04 285);
+    --color-nhan: oklch(76% 0.12 285);
+    --color-nhan-strong: oklch(83% 0.085 285);
+    --color-on-nhan: oklch(18% 0.04 285);
     --color-pen: oklch(71% 0.16 27);
     --color-pen-tint: oklch(30% 0.07 27);
     --color-box: oklch(13% 0.03 282);
@@ -183,6 +191,8 @@
     --color-tim: oklch(33% 0.17 285);
     --color-tim-strong: oklch(26% 0.14 285);
     --color-tim-tint: oklch(95.5% 0.02 285);
+    --color-nhan: oklch(33% 0.17 285);
+    --color-nhan-strong: oklch(26% 0.14 285);
     --color-pen: oklch(41% 0.165 27);
     --color-box: oklch(24% 0.09 285);
     --color-on-box: oklch(99% 0.004 285);
@@ -217,6 +227,9 @@
     --color-tim-strong: oklch(91% 0.045 285);
     --color-tim-tint: oklch(26% 0.06 285);
     --color-on-tim: oklch(13% 0.03 285);
+    --color-nhan: oklch(86% 0.07 285);
+    --color-nhan-strong: oklch(91% 0.045 285);
+    --color-on-nhan: oklch(13% 0.03 285);
     --color-pen: oklch(82% 0.1 27);
     --color-pen-tint: oklch(24% 0.05 27);
     --color-box: oklch(7% 0.02 282);
@@ -243,6 +256,206 @@
     --color-on-level-3: oklch(12% 0.03 285);
     --color-on-level-4: oklch(12% 0.03 285);
     --color-on-level-5: oklch(12% 0.03 285);
+}
+
+/* ===== Giao diện L (bật bằng <html data-skin="l">). Mỗi khối khai đủ mọi màu: không màu nào được rơi về khối khác. ===== */
+[data-skin="l"] {
+    --color-paper: oklch(97.5% 0.008 75);
+    --color-sheet: oklch(99.5% 0.003 75);
+    --color-sunken: oklch(94.5% 0.012 75);
+    --color-line: oklch(89% 0.012 75);
+    --color-line-strong: oklch(60% 0.02 265);
+    --color-ink: oklch(22% 0.022 268);
+    --color-ink-2: oklch(42% 0.02 265);
+    --color-ink-3: oklch(54% 0.018 265);
+    --color-tim: oklch(27% 0.045 268);
+    --color-tim-strong: oklch(19% 0.035 268);
+    --color-tim-tint: oklch(93% 0.05 70);
+    --color-on-tim: oklch(97.5% 0.008 75);
+    --color-nhan: oklch(80% 0.12 62);
+    --color-nhan-strong: oklch(75% 0.13 60);
+    --color-on-nhan: oklch(22% 0.022 268);
+    --color-pen: oklch(50% 0.13 45);
+    --color-pen-tint: oklch(95.5% 0.025 60);
+    --color-box: oklch(22% 0.022 268);
+    --color-on-box: oklch(96% 0.008 75);
+    --color-box-pen: oklch(50% 0.13 45);
+    --color-danger: oklch(50% 0.19 25);
+    --color-danger-tint: oklch(95.5% 0.02 25);
+    --color-warning: oklch(78% 0.14 80);
+    --color-warning-ink: oklch(45% 0.09 70);
+    --color-info: oklch(50% 0.12 250);
+    --color-focus: oklch(52% 0.16 255);
+    --color-der: oklch(47% 0.15 255);
+    --color-die: oklch(48% 0.19 350);
+    --color-das: oklch(48% 0.1 165);
+    --color-plural: oklch(50% 0.11 60);
+    --color-level-0: oklch(93% 0.02 75);
+    --color-level-1: oklch(88% 0.06 70);
+    --color-level-2: oklch(82% 0.1 65);
+    --color-level-3: oklch(72% 0.13 58);
+    --color-level-4: oklch(52% 0.12 50);
+    --color-level-5: oklch(38% 0.085 48);
+    --color-on-level-0: oklch(22% 0.022 268);
+    --color-on-level-1: oklch(22% 0.022 268);
+    --color-on-level-2: oklch(22% 0.022 268);
+    --color-on-level-3: oklch(18% 0.02 268);
+    --color-on-level-4: oklch(99.5% 0.003 75);
+    --color-on-level-5: oklch(99.5% 0.003 75);
+}
+
+[data-skin="l"][data-theme="dark"] {
+    --color-paper: oklch(17.5% 0.014 268);
+    --color-sheet: oklch(21.5% 0.016 268);
+    --color-sunken: oklch(14.5% 0.012 268);
+    --color-line: oklch(31% 0.018 268);
+    --color-line-strong: oklch(54% 0.02 265);
+    --color-ink: oklch(95% 0.008 75);
+    --color-ink-2: oklch(80% 0.01 262);
+    --color-ink-3: oklch(68% 0.012 262);
+    --color-tim: oklch(83% 0.095 62);
+    --color-tim-strong: oklch(88% 0.07 65);
+    --color-tim-tint: oklch(30% 0.045 60);
+    --color-on-tim: oklch(21% 0.016 268);
+    --color-nhan: oklch(83% 0.095 62);
+    --color-nhan-strong: oklch(88% 0.07 65);
+    --color-on-nhan: oklch(21% 0.016 268);
+    --color-pen: oklch(76% 0.13 50);
+    --color-pen-tint: oklch(29% 0.05 50);
+    --color-box: oklch(12% 0.012 268);
+    --color-on-box: oklch(93% 0.008 75);
+    --color-box-pen: oklch(50% 0.13 45);
+    --color-danger: oklch(72% 0.15 25);
+    --color-danger-tint: oklch(30% 0.07 25);
+    --color-warning: oklch(80% 0.13 80);
+    --color-warning-ink: oklch(85% 0.11 85);
+    --color-info: oklch(75% 0.10 250);
+    --color-focus: oklch(75% 0.12 255);
+    --color-der: oklch(77% 0.11 255);
+    --color-die: oklch(77% 0.13 350);
+    --color-das: oklch(78% 0.10 165);
+    --color-plural: oklch(80% 0.10 70);
+    --color-level-0: oklch(30% 0.015 268);
+    --color-level-1: oklch(38% 0.04 60);
+    --color-level-2: oklch(48% 0.07 58);
+    --color-level-3: oklch(68% 0.1 60);
+    --color-level-4: oklch(78% 0.1 62);
+    --color-level-5: oklch(87% 0.07 68);
+    --color-on-level-0: oklch(95% 0.008 75);
+    --color-on-level-1: oklch(95% 0.008 75);
+    --color-on-level-2: oklch(97% 0.006 75);
+    --color-on-level-3: oklch(17% 0.014 268);
+    --color-on-level-4: oklch(17% 0.014 268);
+    --color-on-level-5: oklch(17% 0.014 268);
+}
+
+[data-skin="l"][data-contrast="high"] {
+    --color-paper: oklch(100% 0 0);
+    --color-sheet: oklch(100% 0 0);
+    --color-sunken: oklch(96% 0.01 75);
+    --color-line: oklch(52% 0.02 265);
+    --color-line-strong: oklch(38% 0.025 265);
+    --color-ink: oklch(14% 0.02 268);
+    --color-ink-2: oklch(30% 0.02 265);
+    --color-ink-3: oklch(40% 0.018 265);
+    --color-tim: oklch(18% 0.035 268);
+    --color-tim-strong: oklch(12% 0.025 268);
+    --color-tim-tint: oklch(95% 0.03 70);
+    --color-on-tim: oklch(99.5% 0.003 75);
+    --color-nhan: oklch(80% 0.12 62);
+    --color-nhan-strong: oklch(75% 0.13 60);
+    --color-on-nhan: oklch(14% 0.02 268);
+    --color-pen: oklch(38% 0.095 45);
+    --color-pen-tint: oklch(96.5% 0.02 60);
+    --color-box: oklch(16% 0.02 268);
+    --color-on-box: oklch(99% 0.004 75);
+    --color-box-pen: oklch(38% 0.095 45);
+    --color-danger: oklch(40% 0.16 25);
+    --color-danger-tint: oklch(95.5% 0.02 25);
+    --color-warning: oklch(78% 0.14 80);
+    --color-warning-ink: oklch(36% 0.08 70);
+    --color-info: oklch(38% 0.11 250);
+    --color-focus: oklch(40% 0.13 255);
+    --color-der: oklch(36% 0.12 255);
+    --color-die: oklch(37% 0.155 350);
+    --color-das: oklch(36% 0.075 165);
+    --color-plural: oklch(37% 0.085 60);
+    --color-level-0: oklch(93% 0.02 75);
+    --color-level-1: oklch(88% 0.06 70);
+    --color-level-2: oklch(82% 0.1 65);
+    --color-level-3: oklch(74% 0.13 58);
+    --color-level-4: oklch(42% 0.11 50);
+    --color-level-5: oklch(30% 0.08 48);
+    --color-on-level-0: oklch(14% 0.02 268);
+    --color-on-level-1: oklch(14% 0.02 268);
+    --color-on-level-2: oklch(14% 0.02 268);
+    --color-on-level-3: oklch(14% 0.02 268);
+    --color-on-level-4: oklch(99.5% 0.003 75);
+    --color-on-level-5: oklch(99.5% 0.003 75);
+}
+
+[data-skin="l"][data-theme="dark"][data-contrast="high"] {
+    --color-paper: oklch(11% 0.012 268);
+    --color-sheet: oklch(15% 0.014 268);
+    --color-sunken: oklch(8% 0.01 268);
+    --color-line: oklch(60% 0.018 265);
+    --color-line-strong: oklch(74% 0.018 265);
+    --color-ink: oklch(98.5% 0.004 75);
+    --color-ink-2: oklch(90% 0.008 262);
+    --color-ink-3: oklch(82% 0.01 262);
+    --color-tim: oklch(90% 0.055 65);
+    --color-tim-strong: oklch(94% 0.035 68);
+    --color-tim-tint: oklch(25% 0.04 60);
+    --color-on-tim: oklch(13% 0.012 268);
+    --color-nhan: oklch(90% 0.055 65);
+    --color-nhan-strong: oklch(94% 0.035 68);
+    --color-on-nhan: oklch(13% 0.012 268);
+    --color-pen: oklch(85% 0.09 55);
+    --color-pen-tint: oklch(23% 0.04 50);
+    --color-box: oklch(7% 0.01 268);
+    --color-on-box: oklch(97% 0.006 75);
+    --color-box-pen: oklch(38% 0.095 45);
+    --color-danger: oklch(83% 0.09 25);
+    --color-danger-tint: oklch(24% 0.05 25);
+    --color-warning: oklch(80% 0.13 80);
+    --color-warning-ink: oklch(90% 0.09 85);
+    --color-info: oklch(85% 0.075 250);
+    --color-focus: oklch(85% 0.075 255);
+    --color-der: oklch(86% 0.07 255);
+    --color-die: oklch(86% 0.08 350);
+    --color-das: oklch(87% 0.08 165);
+    --color-plural: oklch(88% 0.08 70);
+    --color-level-0: oklch(26% 0.015 268);
+    --color-level-1: oklch(33% 0.04 60);
+    --color-level-2: oklch(40% 0.06 58);
+    --color-level-3: oklch(76% 0.09 60);
+    --color-level-4: oklch(84% 0.08 62);
+    --color-level-5: oklch(92% 0.045 68);
+    --color-on-level-0: oklch(98.5% 0.004 75);
+    --color-on-level-1: oklch(98.5% 0.004 75);
+    --color-on-level-2: oklch(98.5% 0.004 75);
+    --color-on-level-3: oklch(12% 0.012 268);
+    --color-on-level-4: oklch(12% 0.012 268);
+    --color-on-level-5: oklch(12% 0.012 268);
+}
+
+/* Giao diện L: phông, bo góc, bóng. Khối này đứng SAU bốn khối màu ở trên (palette_check lấy khối theo lần gặp đầu tiên). */
+[data-skin="l"] {
+    --font-sans: "Wix Madefor Text", "Be Vietnam Pro", system-ui, sans-serif;
+    --font-body: "Wix Madefor Text", "Be Vietnam Pro", system-ui, sans-serif;
+    --font-display: "Wix Madefor Display", "Be Vietnam Pro", system-ui, sans-serif;
+    --font-hand: "Wix Madefor Display", "Be Vietnam Pro", system-ui, sans-serif;
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --shadow-sheet: 0 1px 2px oklch(22% 0.022 268 / 0.06), 0 12px 28px -18px oklch(22% 0.022 268 / 0.35);
+    --shadow-raised: 0 2px 6px oklch(22% 0.022 268 / 0.10), 0 18px 40px -16px oklch(22% 0.022 268 / 0.40);
+}
+
+/* Bóng của bản tối phải khai lại: khối [data-skin="l"] ở trên đứng sau [data-theme="dark"] nên thắng nó. */
+[data-skin="l"][data-theme="dark"] {
+    --shadow-sheet: 0 1px 2px oklch(0% 0 0 / 0.40), 0 4px 12px oklch(0% 0 0 / 0.30);
+    --shadow-raised: 0 2px 4px oklch(0% 0 0 / 0.45), 0 12px 28px oklch(0% 0 0 / 0.40);
 }
 
 [data-season="spring"] { --season: oklch(82% 0.08 350); }
