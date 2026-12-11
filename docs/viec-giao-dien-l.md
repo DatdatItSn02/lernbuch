@@ -1,0 +1,28 @@
+# Làm lại giao diện theo mẫu L mới: lộ trình
+
+Người dùng duyệt 11/12/2026. Kế hoạch đầy đủ và mẫu vẽ nằm ở hai tài liệu của người dùng trên claude.ai ("Kế hoạch thiết kế lại giao diện Lernbuch theo mẫu L mới" và canvas "Lernbuch: các hướng thiết kế lại", trang "L mới"); file này ghi phần Claude cần khi code. Nhánh `work/giao-dien-l`. Luật chung: `docs/huong-dan-lam-viec.md`; phối hợp với phiên kia: `docs/phoi-hop.md`.
+
+## Quyết định đã chốt
+
+1. **Giao diện mới nằm sau một công tắc** (`<html data-skin="l">`). Web thật giữ giao diện cũ cho tới đợt 6; test và bộ ảnh chụp cũ chạy ở giao diện cũ.
+2. Mẫu L: nền ngà sáng, chữ xanh mực, màu mơ làm màu nhấn; phông Wix Madefor Text và Display; ảnh chụp thật; mỗi màn một việc chính và một nút chính.
+3. Thanh điều hướng 4 mục: Hôm nay, Chủ đề, Luyện tập (gộp Ngữ pháp, Bài tập, Nghe, Nói, Đọc, Viết, Đề luyện), Tra từ. Sổ tay, Hỏi AI, Tiến độ, Cài đặt vào ô tài khoản. Đường dẫn các màn giữ nguyên.
+4. Hôm nay chỉ giữ lời chào, thẻ chính (ảnh mỗi ngày, số thẻ, nút Bắt đầu học), mục tiêu ngày. Lịch 14 ngày, sáu mức thẻ, chuỗi, huy hiệu, câu sai sang màn Tiến độ; số từ mới mỗi lượt sang Cài đặt.
+5. Giao diện tối giữ. Bộ màu theo mùa bỏ ở giao diện L.
+6. Ảnh mỗi ngày: một ảnh chung mỗi ngày cho mọi người, đổi lúc 0 giờ theo múi giờ người học, tối đa 3 từ mỗi ảnh; ba bảng mới `daily_photos`, `daily_photo_words`, `daily_photo_days`; trang quản trị thêm, sửa ảnh và lịch 14 ngày. Không hiện nguồn, tác giả, giấy phép; form không bắt nhập (chỉ có ô ghi chú nguồn cho quản trị). Bộ đầu 100 ảnh miễn phí kèm từ, chỉ lấy ảnh không buộc ghi tên tác giả.
+7. Logo: dùng logo của người dùng. **Chưa có file**; có thì đặt ở `design/logo/`.
+8. Database chỉ thêm (migration mới, thêm vào cuối `schema.sql`); không đổi, không xoá cột cũ.
+
+## Các đợt
+
+| Đợt | Việc | File việc | Tình trạng |
+| --- | --- | --- | --- |
+| 0 | Vẽ nốt các màn còn lại trên canvas, người dùng duyệt | (không code) | đang làm, không chặn đợt 1 |
+| 1 | Nền: công tắc giao diện, bảng màu L (sáng, tối, tương phản cao), phông, bo góc, bóng | `docs/viec-giao-dien-l-dot-1.md` | chờ làm |
+| 2 | Khung và trang chủ: thanh trên có logo, thanh dưới 4 mục, ô tài khoản; trang chủ ảnh nền | chưa viết | |
+| 3 | Ảnh mỗi ngày: bảng, lịch, API, quản trị, 100 ảnh mẫu | chưa viết | |
+| 4 | Hôm nay mới, màn Tiến độ, bảy chế độ học | chưa viết | |
+| 5 | Các màn còn lại | chưa viết | |
+| 6 | Cổng giao diện: chụp mọi màn, bộ dò, Lighthouse, bật công tắc | chưa viết | |
+
+Mỗi đợt: làm trên nhánh, CI xanh, báo người dùng, hỏi rồi mới đưa lên `main`.
