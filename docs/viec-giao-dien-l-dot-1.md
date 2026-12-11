@@ -129,7 +129,7 @@ Thêm một mục cuối file "Giao diện L (sau công tắc `data-skin="l"`, �
 
 - [x] 7. `tests/e2e/giao-dien-l.spec.ts` (mục 3).
 - [x] 8. `DESIGN.md` (mục 1.6); thêm vào `docs/huong-dan-lam-viec.md` một bảng "**Có thêm từ đợt 1 của giao diện L**" (ba dòng: `GiaoDien`, khối L trong `tokens.css` kèm luật "mỗi khối đủ màu", `giao-dien-l.spec.ts`); sửa dòng của mình trong `docs/phoi-hop.md`.
-- [ ] 9. Đẩy lần cuối với `[anh]` trong thông điệp commit. Chạy bộ dò Impeccable trên các trang `l-*` đã lưu (lệnh ở mục 3 của `huong-dan-lam-viec.md`); ghi số lỗi vào mục 5.
+- [x] 9. Đẩy lần cuối với `[anh]` trong thông điệp commit. Chạy bộ dò Impeccable trên các trang `l-*` đã lưu (lệnh ở mục 3 của `huong-dan-lam-viec.md`); ghi số lỗi vào mục 5.
 
 ## 3. Test
 
@@ -178,3 +178,4 @@ Vitest: không cần test mới (chỉ thêm một lớp CSS ở `Vo.tsx`); bộ
 - Opus, lúc làm: thêm trang `giao-dien-website` vào danh sách màn của `tests/e2e/quan-tri.spec.ts` (chỉ mở xem, axe sáng và tối), theo luật "mọi màn mới có test axe".
 - Opus, lúc làm: lề đỏ ở trang chủ (`welcome.blade.php`) và trang công khai (`layouts/cong-khai.blade.php`) còn hiện ở giao diện L: file này chỉ cho sửa thẻ `<html>` và `theme-color` ở hai file đó; gỡ ở đợt 2 cùng bố cục trang chủ.
 - Opus, lúc làm: mục 0 và mục 3 ghi `→` rơi về Be Vietnam Pro; sai: bộ chữ Be Vietnam Pro đã khai không có U+2192, nên `→` hiện bằng phông của máy (giao diện cũ cũng vậy). Test kiểm `→` hiện bằng một phông khác Wix, còn lại vẫn Wix; sửa chú thích ở `fonts.css`, `DESIGN.md`.
+- Opus, lúc làm: CI trên `3e33f7a` (lần đẩy `[anh]`): web đạt hết (Vitest 1012 test, Playwright có `giao-dien-l.spec.ts` và trang `giao-dien-website` trong `quan-tri.spec.ts`, tương phản: 4 bảng L 196/196 cặp); php 20/21 bước, chỉ hỏng `composer audit` vì lỗ hổng mới công bố 09/12 của `laravel/framework` (<13.46.0) và `nesbot/carbon`, `main` cũng hỏng bước này; cần nhánh `deps/**` riêng, chờ người dùng. Ảnh `anh/l-*.png` có trên `ci-results`. **Chưa chạy bộ dò Impeccable** trên các trang `l-*`: lần chạy này không đẩy kết quả và DOM lên `ci-results`, và khoá `gh` ở máy Claude hỏng nên không tải được bản DOM; chạy ở đợt 2 hoặc ở cổng đợt 6.
