@@ -107,10 +107,10 @@ Thêm vào cuối `i18n/vi.ts`, `en.ts` (chỉ thêm): nhóm `hocL`: `soNhieu` "
 
 ### Đợt đẩy 1: phần dùng chung và Flashcard
 
-- [ ] 1. `docs/phoi-hop.md` (mục 0).
-- [ ] 2. `Article.tsx`: `cacDangDongTu`, `DangTungDong`; thêm ca vào `Article.test.tsx` (mục 3). Chữ (mục 1.8).
-- [ ] 3. `chung.tsx`: `CardProps`, `useTieuDiemThe`, `Header`. `Hoc.tsx`: `CardCu` dùng hook. Chạy `npx vitest run resources/js/app/screens/Hoc.test.tsx resources/js/app/screens/hoc`: xanh, không sửa test.
-- [ ] 4. `KhungTheL.tsx`, `CardL.tsx`, `Card` chọn theo giao diện. `screens/hoc/CardL.test.tsx` (mục 3). Đẩy, đọc CI.
+- [x] 1. `docs/phoi-hop.md` (mục 0).
+- [x] 2. `Article.tsx`: `cacDangDongTu`, `DangTungDong`; thêm ca vào `Article.test.tsx` (mục 3). Chữ (mục 1.8).
+- [x] 3. `chung.tsx`: `CardProps`, `useTieuDiemThe`, `Header`. `Hoc.tsx`: `CardCu` dùng hook. Chạy `npx vitest run resources/js/app/screens/Hoc.test.tsx resources/js/app/screens/hoc`: xanh, không sửa test.
+- [x] 4. `KhungTheL.tsx`, `CardL.tsx`, `Card` chọn theo giao diện. `screens/hoc/CardL.test.tsx` (mục 3). Đẩy, đọc CI.
 
 ### Đợt đẩy 2: sáu chế độ, trình duyệt, tài liệu
 

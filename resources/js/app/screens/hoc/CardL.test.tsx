@@ -1,0 +1,126 @@
+import 'fake-indexeddb/auto';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { giaApi, type LanGoi, type Tuyen } from '../../../test/fakeApi';
+import { phienMau, theHoc } from '../../../test/noiDungGia';
+import { renderApp } from '../../../test/render';
+import { datLaiChoTest } from '../../lib/hangCho';
+import type { PhienHoc } from '../../lib/hoc';
+
+// Giao diện L, đợt 4b: thẻ Flashcard theo mẫu mới (docs/viec-giao-dien-l-dot-4b.md 1.4 đến 1.6). Logic và phím như giao diện cũ.
+const key = (k: string) => fireEvent.keyDown(window, { key: k });
+const word = () => screen.getByRole('heading', { level: 1 }).textContent;
+const where = () => screen.getByTestId('duong-dan').textContent;
+const cham = (k = '3') => {
+    key(' ');
+    key(k);
+};
+const nhan: Tuyen = (body) => {
+    const n = (body as { reviews: unknown[] }).reviews.length;
+    return { json: { data: { received: n, duplicates: 0, skipped: [], coins: 5 * n, too_fast: 0, cards: [], today: { reviewed: n, goal: 20, coins: 5 * n, streak: 1 } } } };
+};
+const PHIEN = () => phienMau([theHoc(10, 2), theHoc(8), theHoc(2, 1), theHoc(9)]);
+
+function mo(phien: PhienHoc = PHIEN()): LanGoi[] {
+    const goi = giaApi({
+        'POST /api/v1/hoc/phien': () => ({ status: 201, json: { data: phien } }),
+        'POST /api/v1/hoc/luot-cham': nhan,
+        'GET /api/v1/hoc/con-lai': () => ({ json: { data: { review: 0, new: 0 } } }),
+    });
+    renderApp('/hoc');
+    return goi;
+}
+
+beforeEach(async () => {
+    document.documentElement.dataset.skin = 'l';
+    await datLaiChoTest();
+});
+
+afterEach(async () => {
+    delete document.documentElement.dataset.skin;
+    await datLaiChoTest();
+});
+
+describe('Flashcard ở giao diện L', () => {
+    it('thẻ phẳng: h1 là từ, nhãn mức không ghép giai đoạn, không có lề vở', async () => {
+        const { container } = { container: document.body };
+        mo();
+        await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
+        expect(container.querySelector('[data-the-l]')).toBeTruthy();
+        expect(container.querySelector('.left-10')).toBeNull();
+        expect(screen.queryByText(/ · /, { selector: 'p, span' })).toBeNull();
+        expect(screen.getByText('Quen')).toBeTruthy();
+        expect(screen.getByRole('progressbar', { name: 'Tiến độ phiên học' }).firstElementChild?.getAttribute('style')).toContain('scaleX');
+    });
+
+    it('thẻ mới có nhãn Từ mới; Space lật: đáp án giữ tiêu điểm, câu hỏi và 4 nút chấm có phím 1–4', async () => {
+        mo(phienMau([theHoc(8), theHoc(9)]));
+        await screen.findByRole('heading', { level: 1, name: 'zahlen' });
+        expect(screen.getByText('Từ mới')).toBeTruthy();
+        key(' ');
+        expect(document.activeElement).toBe(screen.getByLabelText('Đáp án'));
+        expect(screen.getByText('Bạn nhớ từ này thế nào?')).toBeTruthy();
+        const nut = within(screen.getByRole('group', { name: 'Tự chấm' })).getAllByRole('button');
+        expect(nut.map((b) => b.getAttribute('aria-keyshortcuts'))).toEqual(['1', '2', '3', '4']);
+    });
+
+    it('chấm Tốt: gửi rating 2 (Tốt), sang thẻ kế; bấm chuột thì tiêu điểm vào nút Lật thẻ', async () => {
+        const goi = mo();
+        await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
+        fireEvent.click(screen.getByRole('button', { name: /Lật thẻ/ }));
+        fireEvent.click(within(screen.getByRole('group', { name: 'Tự chấm' })).getAllByRole('button')[2]);
+        expect(word()).toBe('zahlen');
+        expect(document.activeElement).toBe(screen.getByRole('button', { name: /Lật thẻ/ }));
+        for (let i = 0; i < 3; i++) cham('3');
+        await waitFor(() => expect(goi.some((g) => g.url === '/api/v1/hoc/luot-cham')).toBe(true));
+        const luot = goi.filter((g) => g.url === '/api/v1/hoc/luot-cham').flatMap((g) => (g.body as { reviews: { rating: number }[] }).reviews);
+        expect(luot[0].rating).toBe(2);
+    });
+
+    it('Quên: thẻ quay lại có nhãn Ôn lại, nút chấm ghi lát nữa và xong', async () => {
+        mo();
+        await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
+        cham('1');
+        for (let i = 0; i < 3; i++) cham('3');
+        expect(word()).toBe('die Zahl');
+        expect(screen.getByText('Ôn lại')).toBeTruthy();
+        key(' ');
+        const nut = within(screen.getByRole('group', { name: 'Tự chấm' })).getAllByRole('button');
+        expect(nut[0].textContent).toContain('lát nữa');
+        expect(nut[2].textContent).toContain('xong');
+    });
+
+    it('← xem lại: nút Về thẻ đang học, không có nhóm Tự chấm; → về', async () => {
+        mo();
+        await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
+        cham('4');
+        key('ArrowLeft');
+        expect(word()).toBe('die Zahl');
+        expect(screen.getByRole('button', { name: /Về thẻ đang học/ })).toBeTruthy();
+        expect(screen.queryByRole('group', { name: 'Tự chấm' })).toBeNull();
+        key('ArrowRight');
+        expect(word()).toBe('zahlen');
+    });
+
+    it('động từ có stems: mỗi dạng một dòng, không nối bằng dấu chấm giữa', async () => {
+        mo(phienMau([{ ...theHoc(4), stems: { er: 'backt', prat: 'backte', perf: 'hat gebacken' } }]));
+        await screen.findByRole('heading', { level: 1, name: 'backen' });
+        const ds = document.querySelector('[data-dang-tung-dong]')!;
+        expect([...ds.querySelectorAll('li')].map((li) => li.textContent)).toEqual(['er backt', 'backte', 'hat gebacken']);
+        expect(ds.textContent).not.toContain(' · ');
+    });
+
+    it('Esc thoát về Hôm nay', async () => {
+        mo();
+        await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
+        key('Escape');
+        await waitFor(() => expect(where()).toBe('/hom-nay'));
+    });
+
+    it('giao diện cũ: không có thẻ L', async () => {
+        delete document.documentElement.dataset.skin;
+        mo();
+        await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
+        expect(document.querySelector('[data-the-l]')).toBeNull();
+    });
+});

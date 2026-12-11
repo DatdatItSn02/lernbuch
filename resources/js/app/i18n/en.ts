@@ -1674,4 +1674,9 @@ export const en: TuDien = {
         sauMuc: 'Six card levels',
         denHan: 'Due by topic',
     },
+    // Giao diện L, đợt 4b: phiên học theo mẫu mới
+    hocL: {
+        soNhieu: 'Plural:',
+        hoiNho: 'How well do you remember this word?',
+    },
 };

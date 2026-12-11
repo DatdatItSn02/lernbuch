@@ -13,10 +13,11 @@ import { PenTick } from '../components/Vo';
 import { api, LoiApi } from '../lib/api';
 import { duongVe, idBo } from '../lib/boThe';
 import { guiDi } from '../lib/hangCho';
-import { laCheDo, type CheDo, type PhienHoc, type TheHoc } from '../lib/hoc';
+import { laCheDo, type CheDo, type PhienHoc } from '../lib/hoc';
 import { nghe } from '../lib/amThanh';
 import { suaHoacCho } from '../lib/ghiSau';
 import { ghiCheDo } from '../lib/cheDoGanNhat';
+import { laGiaoDienL } from '../lib/giaoDien';
 import { giuPhien, phamVi, phienKhiMatMang, tamNgungTrenMay, tuTai } from '../lib/offline';
 import { quenDaTai } from '../lib/useApi';
 import { GRADES, formatInterval, levelName, stageName, xemTruoc, type Grade } from '../lib/srs';
@@ -25,7 +26,8 @@ import { useTaiKhoan } from '../state/taiKhoan';
 import { useTitle } from '../lib/useTitle';
 import { t } from '../i18n';
 import { tGhep } from '../i18n/ghep';
-import { Empty, Header, Summary, ketQua, useGhiLuot, useMuiGio, type Done } from './hoc/chung';
+import { CardL } from './hoc/CardL';
+import { Empty, Header, Summary, ketQua, useGhiLuot, useMuiGio, useTieuDiemThe, type CardProps, type Done } from './hoc/chung';
 import { PhienLuyen } from './hoc/PhienLuyen';
 
 export { sessionLine } from './hoc/chung';
@@ -308,41 +310,19 @@ function Phien({ phien, chuDe, chiOn, onExit }: { phien: PhienHoc; chuDe: string
     );
 }
 
-function Card(props: {
-    card: TheHoc;
-    level: number;
-    muiGio: string;
-    revealed: boolean;
-    reviewing: Done | null;
-    /** Thẻ quay lại sau khi Quên: lượt này chỉ để luyện, không đổi mức. */
-    onLai: boolean;
-    /** Sau khi chấm, nút vừa bấm biến mất: đặt tiêu điểm vào nút Lật thẻ của thẻ mới (thẻ đầu phiên thì không). */
-    focusReveal: boolean;
-    langs: { vi: boolean; en: boolean; zh: boolean };
-    onReveal: () => void;
-    onGrade: (g: Grade) => void;
-    onBack: () => void;
-    /** Tạm ngưng thẻ đang học (G3 tuần 5); không có thì không hiện nút (xem lại, phiên trên máy, khách). */
-    onSuspend?: () => void;
-}) {
+/** Thẻ Flashcard: giao diện L (đợt 4b) dùng CardL, giao diện cũ giữ CardCu. */
+function Card(props: CardProps) {
+    return laGiaoDienL() ? <CardL {...props} /> : <CardCu {...props} />;
+}
+
+function CardCu(props: CardProps) {
     const { card, level, revealed, reviewing, focusReveal, langs } = props;
     // Giờ để tính hạn ôn ghi trên nút: lấy một lần khi thẻ hiện (mỗi thẻ dựng lại Card theo key)
     const [bayGio] = useState(() => Math.floor(Date.now() / 1000));
     const example = card.example;
-    const revealRef = useRef<HTMLButtonElement>(null);
-    const answerRef = useRef<HTMLDivElement>(null);
-    const wasRevealed = useRef(revealed);
+    const { revealRef, answerRef } = useTieuDiemThe(revealed, focusReveal, !!reviewing);
     const nghia = (['vi', 'en', 'zh'] as const).filter((l) => langs[l] && card.meanings[l]);
 
-    // Giữ tiêu điểm trong phiên: thẻ mới đặt vào nút Lật thẻ, lật xong đặt vào phần đáp án để trình đọc màn hình đọc tiếp.
-    useEffect(() => {
-        const lost = !document.activeElement || document.activeElement === document.body;
-        if (!revealed && focusReveal && lost) revealRef.current?.focus();
-    }, [revealed, focusReveal]);
-    useEffect(() => {
-        if (revealed && !wasRevealed.current && !reviewing) answerRef.current?.focus();
-        wasRevealed.current = revealed;
-    }, [revealed, reviewing]);
     return (
         <>
             <main className="mx-auto flex w-full max-w-[640px] flex-1 flex-col px-4 pt-6 pb-48">

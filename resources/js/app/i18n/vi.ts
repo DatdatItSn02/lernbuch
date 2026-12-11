@@ -1672,4 +1672,9 @@ export const vi = {
         sauMuc: 'Sáu mức thẻ',
         denHan: 'Đến hạn theo chủ đề',
     },
+    // Giao diện L, đợt 4b: phiên học theo mẫu mới
+    hocL: {
+        soNhieu: 'Số nhiều:',
+        hoiNho: 'Bạn nhớ từ này thế nào?',
+    },
 };

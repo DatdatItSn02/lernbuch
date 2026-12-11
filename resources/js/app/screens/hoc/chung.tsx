@@ -1,6 +1,6 @@
 // Phần dùng chung của mọi chế độ học: thanh trên cùng, gửi lượt khi xong phiên, bảng tổng kết, phiên rỗng.
 import { ArrowRight, Check, CloudOff, X } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState, type ReactNode, type Ref } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode, type Ref, type RefObject } from 'react';
 import { Link } from 'react-router';
 import { TuDuc } from '../../components/Article';
 import { ChoGui } from '../../components/ChoGui';
@@ -11,12 +11,52 @@ import { api } from '../../lib/api';
 import { guiDi, themLuot, useHangCho } from '../../lib/hangCho';
 import type { CheDo, ConLai, TheHoc } from '../../lib/hoc';
 import { truyVan } from '../../lib/noiDung';
+import { laGiaoDienL } from '../../lib/giaoDien';
 import { boPhienDo, chamTrenMay, danhDauDaCham } from '../../lib/offline';
 import { GRADES, SO_CHAM, levelName, muiGioMay, xemTruoc, type Grade } from '../../lib/srs';
 import { ulidTangDan } from '../../lib/ulid';
 import { useStore } from '../../state/store';
 import { useTaiKhoan } from '../../state/taiKhoan';
 import { t } from '../../i18n';
+
+/** Props của thẻ Flashcard (CardCu ở Hoc.tsx, CardL ở hoc/CardL.tsx). */
+export type CardProps = {
+    card: TheHoc;
+    level: number;
+    muiGio: string;
+    revealed: boolean;
+    reviewing: Done | null;
+    /** Thẻ quay lại sau khi Quên: lượt này chỉ để luyện, không đổi mức. */
+    onLai: boolean;
+    /** Sau khi chấm, nút vừa bấm biến mất: đặt tiêu điểm vào nút Lật thẻ của thẻ mới (thẻ đầu phiên thì không). */
+    focusReveal: boolean;
+    langs: { vi: boolean; en: boolean; zh: boolean };
+    onReveal: () => void;
+    onGrade: (g: Grade) => void;
+    onBack: () => void;
+    /** Tạm ngưng thẻ đang học (G3 tuần 5); không có thì không hiện nút (xem lại, phiên trên máy, khách). */
+    onSuspend?: () => void;
+};
+
+/** Giữ tiêu điểm trong phiên: thẻ mới đặt vào nút Lật thẻ, lật xong đặt vào phần đáp án để trình đọc màn hình đọc tiếp. */
+export function useTieuDiemThe(
+    revealed: boolean,
+    focusReveal: boolean,
+    reviewing: boolean,
+): { revealRef: RefObject<HTMLButtonElement | null>; answerRef: RefObject<HTMLDivElement | null> } {
+    const revealRef = useRef<HTMLButtonElement>(null);
+    const answerRef = useRef<HTMLDivElement>(null);
+    const wasRevealed = useRef(revealed);
+    useEffect(() => {
+        const lost = !document.activeElement || document.activeElement === document.body;
+        if (!revealed && focusReveal && lost) revealRef.current?.focus();
+    }, [revealed, focusReveal]);
+    useEffect(() => {
+        if (revealed && !wasRevealed.current && !reviewing) answerRef.current?.focus();
+        wasRevealed.current = revealed;
+    }, [revealed, reviewing]);
+    return { revealRef, answerRef };
+}
 
 /** Một lượt chấm trong phiên. ghi = lượt đầu của thẻ trong phiên (gửi lên máy chủ); lượt ôn lại sau khi Quên chỉ để luyện. */
 export type Done = { id: number; grade: Grade; before: number; after: number; ghi: boolean };
@@ -90,6 +130,8 @@ export function useMuiGio(): string {
 export function Header(props: { onExit: () => void; pos: number; total: number; finished?: boolean; offline?: boolean }) {
     const { onExit, pos, total, finished = false, offline = false } = props;
     const pct = total === 0 ? 0 : Math.round((Math.min(pos, total) / total) * 100);
+    // Giao diện L, đợt 4b: bo tròn; phần đầy chạy bằng transform
+    const l = laGiaoDienL();
     return (
         <>
             <header className="mx-auto flex w-full max-w-[640px] items-center gap-4 px-4 pt-3 pb-2">
@@ -97,7 +139,7 @@ export function Header(props: { onExit: () => void; pos: number; total: number; 
                     type="button"
                     onClick={onExit}
                     aria-label={t('hoc.thoat')}
-                    className="flex size-11 items-center justify-center rounded-md text-ink-2 hover:bg-sunken hover:text-ink"
+                    className={`flex size-11 items-center justify-center ${l ? 'rounded-pill' : 'rounded-md'} text-ink-2 hover:bg-sunken hover:text-ink`}
                 >
                     <X size={24} aria-hidden="true" />
                 </button>
@@ -107,9 +149,13 @@ export function Header(props: { onExit: () => void; pos: number; total: number; 
                     aria-valuemin={0}
                     aria-valuemax={total}
                     aria-valuenow={Math.min(pos, total)}
-                    className="h-2 flex-1 overflow-hidden rounded-sm bg-sunken"
+                    className={`h-2 flex-1 overflow-hidden ${l ? 'rounded-pill' : 'rounded-sm'} bg-sunken`}
                 >
-                    <div className="h-full bg-tim transition-[width] duration-300" style={{ width: `${pct}%` }} />
+                    {l ? (
+                        <div className="h-full origin-left bg-tim transition-transform duration-200" style={{ transform: `scaleX(${pct / 100})` }} />
+                    ) : (
+                        <div className="h-full bg-tim transition-[width] duration-300" style={{ width: `${pct}%` }} />
+                    )}
                 </div>
                 <span className="min-w-12 text-right text-label font-semibold tabular-nums text-ink-2">
                     {Math.min(pos + (finished || total === 0 ? 0 : 1), total)}/{total}
