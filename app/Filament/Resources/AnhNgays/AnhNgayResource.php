@@ -162,7 +162,9 @@ class AnhNgayResource extends Resource
         return $table
             ->modifyQueryUsing(fn (Builder $query) => $query->with('tu'))
             ->columns([
-                ImageColumn::make('anh_nho')->label('Ảnh')->state(fn (DailyPhoto $record) => ($u = KhoAnhNgay::url($record, 480)) !== null ? url($u) : null)->imageHeight(48),
+                ImageColumn::make('anh_nho')->label('Ảnh')->state(fn (DailyPhoto $record) => ($u = KhoAnhNgay::url($record, 480)) !== null ? url($u) : null)->imageHeight(48)
+                    // Cả hàng là link tới trang sửa: ảnh cần chữ thay thế để link có tên (axe link-name)
+                    ->extraImgAttributes(fn (DailyPhoto $record): array => ['alt' => (string) ($record->alt_vi ?: $record->title_vi)]),
                 TextColumn::make('title_vi')->label('Tiêu đề')->searchable()->sortable()->description(fn (DailyPhoto $record) => $record->place),
                 TextColumn::make('tu_chu')->label('Từ vựng')->state(fn (DailyPhoto $record) => $record->tu->pluck('front')->join(', '))->placeholder('Chưa có từ'),
                 TextColumn::make('status')->label('Trạng thái')->badge()
