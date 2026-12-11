@@ -75,11 +75,12 @@ describe('Lời thoại', () => {
     });
 
     it('→ ← đổi câu và phát; Space phát rồi dừng; câu đang chọn chạy theo vị trí phát', async () => {
-        vi.useFakeTimers({ shouldAdvanceTime: true });
         const { audio } = await mo();
         await waitFor(() => expect((screen.getByRole('button', { name: 'Câu sau' }) as HTMLButtonElement).disabled).toBe(false));
+        // Đồng hồ giả chỉ từ đây (vòng theo vị trí phát), để lúc nạp bài chạy như thật
+        vi.useFakeTimers({ shouldAdvanceTime: true });
         phim('ArrowRight');
-        await waitFor(() => expect(dangChon()).toBe(1));
+        expect(dangChon()).toBe(1);
         phim('ArrowRight');
         phim('ArrowRight');
         expect(dangChon()).toBe(2);
