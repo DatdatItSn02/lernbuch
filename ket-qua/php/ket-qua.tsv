@@ -504,7 +504,7 @@ dat	pest	-	tests/Feature/AnhNgayLichTest.php	một ảnh: ngày nào cũng ảnh
 dat	pest	-	tests/Feature/AnhNgayLichTest.php	5 ảnh, 10 ngày liên tiếp: không ảnh nào lặp trong 4 ngày kề nhau
 dat	pest	-	tests/Feature/AnhNgayLichTest.php	ảnh của ngày bị tắt hoặc xoá: bốc ảnh khác và thay dòng
 dat	pest	-	tests/Feature/AnhNgayLichTest.php	ghim: cuaNgay trả ảnh ghim, xepTruoc không đè; ghim ảnh nháp ném lỗi; bỏ ghim giữ ảnh; bốc lại không đụng ngày ghim
-dat	pest	-	tests/Feature/AnhNgayLichTest.php	xepTruoc: chạy lần hai trả 0; xếp đủ từ hôm qua tới 14 ngày sau
+dat	pest	-	tests/Feature/AnhNgayLichTest.php	xepTruoc: chạy lần hai trả 0; xếp đủ từ hôm qua tới 15 ngày sau (UTC)
 dat	pest	-	tests/Feature/AnhNgayLichTest.php	homNay nhớ đệm, sửa tiêu đề hay từ thì lấy dữ liệu mới
 dat	pest	-	tests/Feature/AnhNgayLichTest.php	goi: đủ khoá; tiếng en thiếu cột _en thì lấy _vi; không từ chính thì từ đầu là chính
 dat	pest	-	tests/Feature/AnhNgayNapTest.php	nạp file mẫu: 2 ảnh nháp, đúng số từ, điểm giữ, từ chính
@@ -520,7 +520,7 @@ dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	bật khi thiếu mô tả, thi�
 dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	tải file không phải ảnh: lỗi, không tạo bản ghi
 dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	sửa: đổi thứ tự và toạ độ từ được lưu; hai từ chính thì giữ dòng đầu; xem trước có chấm số
 dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	danh sách: hàng loạt "Bật" bỏ qua ảnh thiếu điều kiện; "Tắt"
-hong	pest	-	tests/Feature/AnhNgayQuanTriTest.php	lịch: 15 dòng; Đổi ảnh ghim đúng ngày; Bỏ ghim; Bốc lại
+dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	lịch: 15 dòng; Đổi ảnh ghim đúng ngày; Bỏ ghim; Bốc lại
 dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	xoá ảnh: file mất, lịch từ hôm nay bỏ
 dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	chưa đăng nhập: 401 có mã chua_dang_nhap, lời nhắn tiếng Việt, không lộ dữ liệu
 dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	chưa xác minh email: 403 có mã chua_xac_minh
