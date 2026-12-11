@@ -490,8 +490,8 @@ dat	pest	-	tests/Feature/AmThanhTest.php	API: thẻ có file thì kèm địa ch
 dat	pest	-	tests/Feature/AnhNgayApiTest.php	chưa đăng nhập: 401; kho rỗng: data null
 dat	pest	-	tests/Feature/AnhNgayApiTest.php	có ảnh: đủ khoá, mỗi từ có card (thẻ trùng chữ) hoặc null
 dat	pest	-	tests/Feature/AnhNgayApiTest.php	hai múi giờ cách nhau 25 giờ nhận hai ngày khác nhau (một hoặc hai ngày)
-hong	pest	-	tests/Feature/AnhNgayApiTest.php	thẻ nháp trùng chữ không được nối; giao diện tiếng Anh nhận nghĩa tiếng Anh
-hong	pest	-	tests/Feature/AnhNgayKhoTest.php	JPEG 2400 rộng: ba file đúng bề rộng, has_sizes, bytes bằng tổng
+dat	pest	-	tests/Feature/AnhNgayApiTest.php	thẻ nháp trùng chữ không được nối; giao diện tiếng Anh nhận nghĩa tiếng Anh
+dat	pest	-	tests/Feature/AnhNgayKhoTest.php	JPEG 2400 rộng: ba file đúng bề rộng, has_sizes, bytes bằng tổng
 dat	pest	-	tests/Feature/AnhNgayKhoTest.php	ảnh 1200 rộng: cỡ 1920 giữ 1200, không phóng to
 dat	pest	-	tests/Feature/AnhNgayKhoTest.php	không có GD: một file nguyên bản, url ba cỡ trả cùng một đường
 dat	pest	-	tests/Feature/AnhNgayKhoTest.php	file chữ: ném lỗi, không ghi file, bản ghi không đổi
@@ -506,7 +506,7 @@ dat	pest	-	tests/Feature/AnhNgayLichTest.php	ảnh của ngày bị tắt hoặc
 dat	pest	-	tests/Feature/AnhNgayLichTest.php	ghim: cuaNgay trả ảnh ghim, xepTruoc không đè; ghim ảnh nháp ném lỗi; bỏ ghim giữ ảnh; bốc lại không đụng ngày ghim
 dat	pest	-	tests/Feature/AnhNgayLichTest.php	xepTruoc: chạy lần hai trả 0; xếp đủ từ hôm qua tới 14 ngày sau
 dat	pest	-	tests/Feature/AnhNgayLichTest.php	homNay nhớ đệm, sửa tiêu đề hay từ thì lấy dữ liệu mới
-hong	pest	-	tests/Feature/AnhNgayLichTest.php	goi: đủ khoá; tiếng en thiếu cột _en thì lấy _vi; không từ chính thì từ đầu là chính
+dat	pest	-	tests/Feature/AnhNgayLichTest.php	goi: đủ khoá; tiếng en thiếu cột _en thì lấy _vi; không từ chính thì từ đầu là chính
 dat	pest	-	tests/Feature/AnhNgayNapTest.php	nạp file mẫu: 2 ảnh nháp, đúng số từ, điểm giữ, từ chính
 dat	pest	-	tests/Feature/AnhNgayNapTest.php	--bat: ảnh đủ điều kiện được bật
 dat	pest	-	tests/Feature/AnhNgayNapTest.php	chạy lại: không tạo thêm, không tải lại ảnh, cập nhật chữ, giữ trạng thái; --tai-lai thì đổi file
@@ -514,14 +514,14 @@ dat	pest	-	tests/Feature/AnhNgayNapTest.php	ảnh lỗi (404, không phải ản
 dat	pest	-	tests/Feature/AnhNgayNapTest.php	--bat: ảnh hẹp, ảnh không có từ, ảnh thiếu mô tả vẫn là nháp
 dat	pest	-	tests/Feature/AnhNgayNapTest.php	file không có hay không phải mảng: mã thoát 1; --thu không ghi gì
 dat	pest	-	tests/Feature/AnhNgayNapTest.php	file mặc định database/data/anh-ngay.json là mảng hợp lệ
-hong	pest	-	tests/Feature/AnhNgayQuanTriTest.php	quyền: người sửa nội dung mở được ba trang; vai trò khác 403
-hong	pest	-	tests/Feature/AnhNgayQuanTriTest.php	tạo ảnh đang bật: lưu file, 2 từ đúng thứ tự, từ chính, file tạm bị xoá
-hong	pest	-	tests/Feature/AnhNgayQuanTriTest.php	bật khi thiếu mô tả, thiếu từ, hay ảnh hẹp: lỗi ở ô trạng thái, nêu rõ thiếu gì, không lưu
+dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	quyền: người sửa nội dung mở được ba trang; vai trò khác 403
+dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	tạo ảnh đang bật: lưu file, 2 từ đúng thứ tự, từ chính, file tạm bị xoá
+dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	bật khi thiếu mô tả, thiếu từ, hay ảnh hẹp: lỗi ở ô trạng thái, nêu rõ thiếu gì, không lưu
 dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	tải file không phải ảnh: lỗi, không tạo bản ghi
 dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	sửa: đổi thứ tự và toạ độ từ được lưu; hai từ chính thì giữ dòng đầu; xem trước có chấm số
-hong	pest	-	tests/Feature/AnhNgayQuanTriTest.php	danh sách: hàng loạt "Bật" bỏ qua ảnh thiếu điều kiện; "Tắt"
+dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	danh sách: hàng loạt "Bật" bỏ qua ảnh thiếu điều kiện; "Tắt"
 dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	lịch: 15 dòng; Đổi ảnh ghim đúng ngày; Bỏ ghim; Bốc lại
-hong	pest	-	tests/Feature/AnhNgayQuanTriTest.php	xoá ảnh: file mất, lịch từ hôm nay bỏ
+dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	xoá ảnh: file mất, lịch từ hôm nay bỏ
 dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	chưa đăng nhập: 401 có mã chua_dang_nhap, lời nhắn tiếng Việt, không lộ dữ liệu
 dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	chưa xác minh email: 403 có mã chua_xac_minh
 dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	GET /toi: mã ULID thay cho id số, cài đặt mặc định, khoá học từ dữ liệu khởi tạo

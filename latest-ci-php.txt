@@ -1,9 +1,9 @@
 workflow: ci  job: php  status: failure
-commit: 3bf708a6e3e7ad90f6d58124a658799c0db4d147  ref: work/giao-dien-l  run: 48804727728
+commit: bc3931895cb1303a1d63d8fe65ca335d223ea8ad  ref: work/giao-dien-l  run: 48806773031
 
-✘ Pint (định dạng code)
+✔ Pint (định dạng code)
 ✔ composer audit (lỗ hổng đã biết của gói PHP)
-✘ Larastan (phân tích tĩnh)
+✔ Larastan (phân tích tĩnh)
 ✔ Dựng database tham chiếu từ schema.sql
 ✔ Migrate lên
 ✔ Khớp với schema.sql (0 khác biệt)
@@ -12,7 +12,7 @@ commit: 3bf708a6e3e7ad90f6d58124a658799c0db4d147  ref: work/giao-dien-l  run: 48
 ✔ Sau khi xuống chỉ còn bảng migrations
 ✔ Migrate lên lại
 ✔ Seeder chạy hai lần không nhân đôi
-✘ test_schema.py (cấu trúc và tình huống)
+✔ test_schema.py (cấu trúc và tình huống)
 ✘ Test công cụ so khớp và quy ước
 ✔ Test trình kiểm file nhập
 ✔ Test công cụ audio (giọng được dùng để bán, tên file theo hash)
@@ -20,355 +20,346 @@ commit: 3bf708a6e3e7ad90f6d58124a658799c0db4d147  ref: work/giao-dien-l  run: 48
 ✔ Test script deploy trên máy chủ (quay lại, giữ bản, migration hỏng)
 ✔ Test tạo .env cho alwaysdata (mật khẩu có ký tự đặc biệt)
 ✔ Test công cụ cổng beta (kiểm từ ngoài, chấm ZAP)
-✘ Pest (database lernbuch_test)
+✔ Pest (database lernbuch_test)
 ✔ Hiệu năng với dữ liệu cỡ thật (tạo phiên p95 < 150 ms, API khác < 200 ms)
-KẾT QUẢ: 16/21 bước đạt
-✘ lỗi: Pint (định dạng code)
-✘ lỗi: Larastan (phân tích tĩnh)
-✘ lỗi: test_schema.py (cấu trúc và tình huống)
+KẾT QUẢ: 20/21 bước đạt
 ✘ lỗi: Test công cụ so khớp và quy ước
-✘ lỗi: Pest (database lernbuch_test)
 
 ----- cuối log -----
-/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(197): Illuminate\Routing\Router->dispatch()
-#72 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(175): Illuminate\Foundation\Http\Kernel->{closure:Illuminate\Foundation\Http\Kernel::dispatchToRouter():194}()
-#73 /home/runner/work/lernbuch/lernbuch/vendor/livewire/livewire/src/Features/SupportDisablingBackButtonCache/DisableBackButtonCacheMiddleware.php(19): Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\Pipeline::prepareDestination():173}()
-#74 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Livewire\Features\SupportDisablingBackButtonCache\DisableBackButtonCacheMiddleware->handle()
-#75 /home/runner/work/lernbuch/lernbuch/app/Http/Middleware/DauBaoMat.php(34): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#76 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): App\Http\Middleware\DauBaoMat->handle()
-#77 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(37): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#78 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php(30): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle()
-#79 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull->handle()
-#80 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(37): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#81 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php(50): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle()
-#82 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Illuminate\Foundation\Http\Middleware\TrimStrings->handle()
-#83 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php(26): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#84 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Illuminate\Http\Middleware\ValidatePostSize->handle()
-#85 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php(107): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#86 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance->handle()
-#87 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php(57): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#88 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Illuminate\Http\Middleware\HandleCors->handle()
-#89 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php(58): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#90 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Illuminate\Http\Middleware\TrustProxies->handle()
-#91 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php(20): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#92 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks->handle()
-#93 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php(26): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#94 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Illuminate\Http\Middleware\ValidatePathEncoding->handle()
-#95 /home/runner/work/lernbuch/lernbuch/vendor/filament/notifications/src/Http/Middleware/PublishNotifications.php(16): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#96 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Filament\Notifications\Http\Middleware\PublishNotifications->handle()
-#97 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(134): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#98 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(172): Illuminate\Pipeline\Pipeline->then()
-#99 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(141): Illuminate\Foundation\Http\Kernel->sendRequestThroughRouter()
-#100 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(591): Illuminate\Foundation\Http\Kernel->handle()
-#101 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(349): Illuminate\Foundation\Testing\TestCase->call()
-#102 /home/runner/work/lernbuch/lernbuch/tests/Feature/AnhNgayQuanTriTest.php(49): Illuminate\Foundation\Testing\TestCase->get()
-#103 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/src/Factories/TestCaseMethodFactory.php(130): P\Tests\Feature\AnhNgayQuanTriTest->{closure:/home/runner/work/lernbuch/lernbuch/tests/Feature/AnhNgayQuanTriTest.php:48}()
-#104 [internal function]: P\Tests\Feature\AnhNgayQuanTriTest->{closure:Pest\Factories\TestCaseMethodFactory::getClosure():120}()
-#105 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/src/Concerns/Testable.php(509): call_user_func_array()
-#106 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/src/Support/ExceptionTrace.php(24): P\Tests\Feature\AnhNgayQuanTriTest->{closure:Pest\Concerns\Testable::__callClosure():509}()
-#107 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/src/Concerns/Testable.php(509): Pest\Support\ExceptionTrace::ensure()
-#108 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/src/Concerns/Testable.php(323): P\Tests\Feature\AnhNgayQuanTriTest->__callClosure()
-#109 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/src/Factories/TestCaseFactory.php(175) : eval()'d code(22): P\Tests\Feature\AnhNgayQuanTriTest->__runTest()
-#110 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestCase.php(1137): P\Tests\Feature\AnhNgayQuanTriTest->__pest_evaluable_it_quyền__người_sửa_nội_dung_mở_được_ba_trang__vai_trò_khác_403()
-#111 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestCase.php(1495): PHPUnit\Framework\TestCase->invokeTestMethod()
-#112 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestCase.php(399): PHPUnit\Framework\TestCase->runTest()
-#113 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestRunner/TestRunner.php(161): PHPUnit\Framework\TestCase->runLifecycle()
-#114 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestRunner/TestRunner.php(88): PHPUnit\Framework\TestRunner\TestRunner->runInProcess()
-#115 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestCase.php(290): PHPUnit\Framework\TestRunner\TestRunner->run()
-#116 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestSuite.php(654): PHPUnit\Framework\TestCase->run()
-#117 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestSuite.php(430): PHPUnit\Framework\TestSuite->runTests()
-#118 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestSuite.php(654): PHPUnit\Framework\TestSuite->run()
-#119 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestSuite.php(430): PHPUnit\Framework\TestSuite->runTests()
-#120 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestSuite.php(654): PHPUnit\Framework\TestSuite->run()
-#121 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestSuite.php(430): PHPUnit\Framework\TestSuite->runTests()
-#122 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/TextUI/TestRunner.php(72): PHPUnit\Framework\TestSuite->run()
-#123 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/TextUI/Application.php(283): PHPUnit\TextUI\TestRunner->run()
-#124 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/src/Kernel.php(104): PHPUnit\TextUI\Application->run()
-#125 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/bin/pest(207): Pest\Kernel->handle()
-#126 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/bin/pest(215): {closure:/home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/bin/pest:21}()
-#127 {main}
+c: báo lỗi, ai_requ[39m[90m…[39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit nút ở trang sửa chạy được; lời hỏi có câu về bậc miễn phí khi pa[39m[90m…[39m [90m0.17s[39m  
 
-Next Illuminate\View\ViewException: Call to a member function newQueryWithoutRelationships() on null (View: /home/runner/work/lernbuch/lernbuch/vendor/filament/filament/resources/views/pages/page.blade.php) in /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:380
-Stack trace:
-#0 /home/runner/work/lernbuch/lernbuch/vendor/livewire/livewire/src/Mechanisms/ExtendBlade/ExtendedCompilerEngine.php(58): Illuminate\View\Engines\CompilerEngine->handleViewException()
-#1 /home/runner/work/lernbuch/lernbuch/vendor/livewire/livewire/src/Mechanisms/ExtendBlade/ExtendedCompilerEngine.php(40): Livewire\Mechanisms\ExtendBlade\ExtendedCompilerEngine->handleViewException()
-#2 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/View/Engines/CompilerEngine.php(72): Livewire\Mechanisms\ExtendBlade\ExtendedCompilerEngine->evaluatePath()
-#3 /home/runner/work/lernbuch/lernbuch/vendor/livewire/livewire/src/Mechanisms/ExtendBlade/ExtendedCompilerEngine.php(16): Illuminate\View\Engines\CompilerEngine->get()
-#4 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/View/View.php(203): Livewire\Mechanisms\ExtendBlade\ExtendedCompilerEngine->get()
-#5 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/View/View.php(186): Illuminate\View\View->getContents()
-#6 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/View/View.php(155): Illuminate\View\View->renderContents()
-#7 /home/runner/work/lernbuch/lernbuch/vendor/livewire/livewire/src/Mechanisms/HandleComponents/HandleComponents.php(335): Illuminate\View\View->render()
-#8 /home/runner/work/lernbuch/lernbuch/vendor/livewire/livewire/src/Mechanisms/HandleComponents/HandleComponents.php(388): Livewire\Mechanisms\HandleComponents\HandleComponents->{closure:Livewire\Mechanisms\HandleComponents\HandleComponents::render():326}()
-#9 /home/runner/work/lernbuch/lernbuch/vendor/livewire/livewire/src/Mechanisms/HandleComponents/HandleComponents.php(326): Livewire\Mechanisms\HandleComponents\HandleComponents->trackInRenderStack()
-#10 /home/runner/work/lernbuch/lernbuch/vendor/livewire/livewire/src/Mechanisms/HandleComponents/HandleComponents.php(65): Livewire\Mechanisms\HandleComponents\HandleComponents->render()
-#11 /home/runner/work/lernbuch/lernbuch/vendor/livewire/livewire/src/LivewireManager.php(103): Livewire\Mechanisms\HandleComponents\HandleComponents->mount()
-#12 /home/runner/work/lernbuch/lernbuch/vendor/livewire/livewire/src/Features/SupportPageComponents/HandlesPageComponents.php(19): Livewire\LivewireManager->mount()
-#13 /home/runner/work/lernbuch/lernbuch/vendor/livewire/livewire/src/Features/SupportPageComponents/SupportPageComponents.php(119): Livewire\Component->{closure:Livewire\Features\SupportPageComponents\HandlesPageComponents::__invoke():14}()
-#14 /home/runner/work/lernbuch/lernbuch/vendor/livewire/livewire/src/Features/SupportPageComponents/HandlesPageComponents.php(14): Livewire\Features\SupportPageComponents\SupportPageComponents::interceptTheRenderOfTheComponentAndRetreiveTheLayoutConfiguration()
-#15 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php(43): Livewire\Component->__invoke()
-#16 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Route.php(276): Illuminate\Routing\ControllerDispatcher->dispatch()
-#17 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Route.php(216): Illuminate\Routing\Route->runController()
-#18 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Router.php(809): Illuminate\Routing\Route->run()
-#19 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(175): Illuminate\Routing\Router->{closure:Illuminate\Routing\Router::runRouteWithinStack():808}()
-#20 /home/runner/work/lernbuch/lernbuch/vendor/filament/filament/src/Http/Middleware/DispatchServingFilamentEvent.php(15): Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\Pipeline::prepareDestination():173}()
-#21 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Filament\Http\Middleware\DispatchServingFilamentEvent->handle()
-#22 /home/runner/work/lernbuch/lernbuch/vendor/filament/filament/src/Http/Middleware/DisableBladeIconComponents.php(14): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#23 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Filament\Http\Middleware\DisableBladeIconComponents->handle()
-#24 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Middleware/SubstituteBindings.php(49): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#25 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Illuminate\Routing\Middleware\SubstituteBindings->handle()
-#26 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestForgery.php(100): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#27 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Illuminate\Foundation\Http\Middleware\PreventRequestForgery->handle()
-#28 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Session/Middleware/AuthenticateSession.php(69): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#29 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Illuminate\Session\Middleware\AuthenticateSession->handle()
-#30 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Auth/Middleware/Authenticate.php(60): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#31 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Illuminate\Auth\Middleware\Authenticate->handle()
-#32 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/View/Middleware/ShareErrorsFromSession.php(47): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#33 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Illuminate\View\Middleware\ShareErrorsFromSession->handle()
-#34 /home/runner/work/lernbuch/lernbuch/vendor/filament/notifications/src/Http/Middleware/InitializeNotificationMailbox.php(18): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#35 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Filament\Notifications\Http\Middleware\InitializeNotificationMailbox->handle()
-#36 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Session/Middleware/StartSession.php(110): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#37 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Session/Middleware/StartSession.php(59): Illuminate\Session\Middleware\StartSession->handleStatefulRequest()
-#38 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Illuminate\Session\Middleware\StartSession->handle()
-#39 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Cookie/Middleware/AddQueuedCookiesToResponse.php(33): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#40 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse->handle()
-#41 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Cookie/Middleware/EncryptCookies.php(71): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#42 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Illuminate\Cookie\Middleware\EncryptCookies->handle()
-#43 /home/runner/work/lernbuch/lernbuch/vendor/filament/filament/src/Http/Middleware/SetUpPanel.php(23): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#44 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Filament\Http\Middleware\SetUpPanel->handle()
-#45 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(134): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#46 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Router.php(808): Illuminate\Pipeline\Pipeline->then()
-#47 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Router.php(789): Illuminate\Routing\Router->runRouteWithinStack()
-#48 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Router.php(755): Illuminate\Routing\Router->runRoute()
-#49 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Routing/Router.php(745): Illuminate\Routing\Router->dispatchToRoute()
-#50 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(197): Illuminate\Routing\Router->dispatch()
-#51 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(175): Illuminate\Foundation\Http\Kernel->{closure:Illuminate\Foundation\Http\Kernel::dispatchToRouter():194}()
-#52 /home/runner/work/lernbuch/lernbuch/vendor/livewire/livewire/src/Features/SupportDisablingBackButtonCache/DisableBackButtonCacheMiddleware.php(19): Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\Pipeline::prepareDestination():173}()
-#53 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Livewire\Features\SupportDisablingBackButtonCache\DisableBackButtonCacheMiddleware->handle()
-#54 /home/runner/work/lernbuch/lernbuch/app/Http/Middleware/DauBaoMat.php(34): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#55 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): App\Http\Middleware\DauBaoMat->handle()
-#56 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(37): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#57 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php(30): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle()
-#58 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull->handle()
-#59 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(37): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#60 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php(50): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle()
-#61 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Illuminate\Foundation\Http\Middleware\TrimStrings->handle()
-#62 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php(26): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#63 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Illuminate\Http\Middleware\ValidatePostSize->handle()
-#64 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php(107): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#65 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance->handle()
-#66 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php(57): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#67 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Illuminate\Http\Middleware\HandleCors->handle()
-#68 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php(58): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#69 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Illuminate\Http\Middleware\TrustProxies->handle()
-#70 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php(20): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#71 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks->handle()
-#72 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php(26): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#73 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Illuminate\Http\Middleware\ValidatePathEncoding->handle()
-#74 /home/runner/work/lernbuch/lernbuch/vendor/filament/notifications/src/Http/Middleware/PublishNotifications.php(16): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#75 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(214): Filament\Notifications\Http\Middleware\PublishNotifications->handle()
-#76 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(134): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():189}:190}()
-#77 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(172): Illuminate\Pipeline\Pipeline->then()
-#78 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(141): Illuminate\Foundation\Http\Kernel->sendRequestThroughRouter()
-#79 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(591): Illuminate\Foundation\Http\Kernel->handle()
-#80 /home/runner/work/lernbuch/lernbuch/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(349): Illuminate\Foundation\Testing\TestCase->call()
-#81 /home/runner/work/lernbuch/lernbuch/tests/Feature/AnhNgayQuanTriTest.php(49): Illuminate\Foundation\Testing\TestCase->get()
-#82 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/src/Factories/TestCaseMethodFactory.php(130): P\Tests\Feature\AnhNgayQuanTriTest->{closure:/home/runner/work/lernbuch/lernbuch/tests/Feature/AnhNgayQuanTriTest.php:48}()
-#83 [internal function]: P\Tests\Feature\AnhNgayQuanTriTest->{closure:Pest\Factories\TestCaseMethodFactory::getClosure():120}()
-#84 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/src/Concerns/Testable.php(509): call_user_func_array()
-#85 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/src/Support/ExceptionTrace.php(24): P\Tests\Feature\AnhNgayQuanTriTest->{closure:Pest\Concerns\Testable::__callClosure():509}()
-#86 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/src/Concerns/Testable.php(509): Pest\Support\ExceptionTrace::ensure()
-#87 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/src/Concerns/Testable.php(323): P\Tests\Feature\AnhNgayQuanTriTest->__callClosure()
-#88 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/src/Factories/TestCaseFactory.php(175) : eval()'d code(22): P\Tests\Feature\AnhNgayQuanTriTest->__runTest()
-#89 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestCase.php(1137): P\Tests\Feature\AnhNgayQuanTriTest->__pest_evaluable_it_quyền__người_sửa_nội_dung_mở_được_ba_trang__vai_trò_khác_403()
-#90 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestCase.php(1495): PHPUnit\Framework\TestCase->invokeTestMethod()
-#91 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestCase.php(399): PHPUnit\Framework\TestCase->runTest()
-#92 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestRunner/TestRunner.php(161): PHPUnit\Framework\TestCase->runLifecycle()
-#93 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestRunner/TestRunner.php(88): PHPUnit\Framework\TestRunner\TestRunner->runInProcess()
-#94 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestCase.php(290): PHPUnit\Framework\TestRunner\TestRunner->run()
-#95 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestSuite.php(654): PHPUnit\Framework\TestCase->run()
-#96 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestSuite.php(430): PHPUnit\Framework\TestSuite->runTests()
-#97 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestSuite.php(654): PHPUnit\Framework\TestSuite->run()
-#98 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestSuite.php(430): PHPUnit\Framework\TestSuite->runTests()
-#99 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestSuite.php(654): PHPUnit\Framework\TestSuite->run()
-#100 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/Framework/TestSuite.php(430): PHPUnit\Framework\TestSuite->runTests()
-#101 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/TextUI/TestRunner.php(72): PHPUnit\Framework\TestSuite->run()
-#102 /home/runner/work/lernbuch/lernbuch/vendor/phpunit/phpunit/src/TextUI/Application.php(283): PHPUnit\TextUI\TestRunner->run()
-#103 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/src/Kernel.php(104): PHPUnit\TextUI\Application->run()
-#104 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/bin/pest(207): Pest\Kernel->handle()
-#105 /home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/bin/pest(215): {closure:/home/runner/work/lernbuch/lernbuch/vendor/pestphp/pest/bin/pest:21}()
-#106 {main}
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\TachCauTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit ra y hệt bản Python trên mọi trường hợp của bộ mẫu[39m[90m               [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bất biến: không mất chữ, mốc không lùi, câu không chồng lên câu[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit câu hết giữa mảnh được tách, câu sau bắt đầu giữa mảnh[39m[90m           [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit không ngắt ở chữ viết tắt và số thứ tự tiếng Đức; ngắt ở số tiến[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit phụ đề không có dấu câu: câu không dài quá giới hạn[39m[90m              [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đầu vào hỏng: rỗng, chỉ chú thích, mốc lùi không làm hỏng thứ tự[39m[90m…[39m [90m0.03s[39m  
 
-----------------------------------------------------------------------------------
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\TaiKhoanTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit hiện trang đăng nhập, đăng ký, quên mật khẩu bằng tiếng Việt[39m[90m     [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đăng ký: tạo tài khoản, email viết thường, gửi thư xác minh qua[39m[90m… [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đăng ký: email đã có thì báo lỗi ngay ô email[39m[90m                    [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đăng ký: mật khẩu thiếu số hoặc nhập lại không khớp thì báo lỗi[39m[90m  [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đăng ký: mỗi địa chỉ IP tạo tối đa 5 tài khoản mỗi giờ, lần thứ[39m[90m… [39m [90m0.08s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chưa xác minh email mà vào học thì được dẫn tới trang gửi lại th[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bấm link xác minh thì xác minh xong và vào học[39m[90m                   [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link xác minh hết hạn hoặc không khớp email thì không dùng được[39m[90m  [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit gửi lại thư xác minh[39m[90m                                             [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đăng nhập đúng (email viết hoa cũng được) thì vào app học và ghi[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit sai mật khẩu 5 lần thì lần thứ 6 bị chặn tạm, kể cả đúng mật khẩ[39m[90m…[39m [90m1.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit quên mật khẩu: gửi link, đặt mật khẩu mới, dùng lại link thì khô[39m[90m…[39m [90m0.25s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit thư xác minh và thư đặt lại mật khẩu viết bằng tiếng Việt, link[39m[90m… [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đăng xuất thì về trang chào và ghi lịch sử[39m[90m                       [39m [90m0.05s[39m  
 
-Call to a member function newQueryWithoutRelationships() on null (View: /home/runner/work/lernbuch/lernbuch/vendor/filament/filament/resources/views/pages/page.blade.php)[39;22m
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\TaiPhuDeTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit lần đầu gọi nguồn, ghi dòng, trả sáu câu mẫu; lần hai lấy bản đã[39m[90m…[39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit không có phụ đề: giữ 7 ngày không gọi lại, quá hạn thì gọi lại;[39m[90m… [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit hết lượt ngày (gói miễn phí 2): lần thứ ba 429 kèm limit và rese[39m[90m…[39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit hết lượt tháng: 503, không gọi nguồn; bản đã lưu vẫn dùng được[39m[90m   [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Supadata báo hết lượt: nghỉ 60 giây, lần sau không gọi; khoá hỏn[39m[90m…[39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit quá dài (hơn 600 câu, hoặc hơn 3000 mảnh): phu_de_dai, lần sau k[39m[90m…[39m [90m0.08s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ngôn ngữ khác: trả lang khác wanted; mã ngôn ngữ chuẩn hoá[39m[90m       [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit không có nguồn: 503 phu_de_tat, bat() sai[39m[90m                        [39m [90m0.04s[39m  
 
-  at [32mtests/Feature/AnhNgayQuanTriTest.php[39m:[32m49[39m
-     45▕     ];
-     46▕ }
-     47▕ 
-     48▕ it('quyền: người sửa nội dung mở được ba trang; vai trò khác 403', function () {
-  ➜  49▕     $this->get('/admin/anh-ngays')->assertOk();
-     50▕     $this->get('/admin/anh-ngays/create')->assertOk();
-     51▕     $this->get('/admin/anh-ngays/lich')->assertOk()->assertSee('Chưa có ảnh nào đang bật.');
-     52▕ 
-     53▕     $this->actingAs(User::factory()->create())->get('/admin/anh-ngays')->assertForbidden();
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\TamNgungTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit ngưng thẻ đã học: không đến hạn, không trong phiên, không tính ở[39m[90m…[39m [90m0.22s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ngưng thẻ chưa học: không là từ mới; học lại thì dòng bị xoá và[39m[90m… [39m [90m0.16s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit gói tải về có cờ suspended; Điền câu không lấy thẻ ngưng; người[39m[90m… [39m [90m0.17s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lượt chấm tới trễ của thẻ đang ngưng vẫn ghi nhưng không gỡ tạm[39m[90m… [39m [90m0.13s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi: thẻ không xem được 404, thiếu hoặc sai suspended 422, khách[39m[90m…[39m [90m0.12s[39m  
 
-  [31m────────────────────────────────────────────────────────────────────────────[39m  
-  [41;1m FAILED [49;22m [1mTests\Feature\AnhNgayQuanTriTest[22m [90m>[39m it tạo ảnh đang bật: lưu file,…   
-[39;1m  Component has errors: "data.status" => ["Chưa bật được: chưa có ảnh."]
-Failed asserting that false is true.[39;22m
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\ThanhToanQuanTriTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit nhân viên không có plans.manage không vào được; admin xem được;[39m[90m… [39m [90m0.18s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit quản trị cao nhất lưu được; nhật ký có billing.settings[39m[90m          [39m [90m0.12s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi hiện ở ô, không lưu gì[39m[90m                                       [39m [90m0.14s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi: admin không phải quản trị cao nhất không lưu được[39m[90m           [39m [90m0.07s[39m  
 
-  at [32mvendor/livewire/livewire/src/Features/SupportValidation/TestsValidation.php[39m:[32m127[39m
-    123▕             $message .= collect($errors->toArray())->map(function ($messages, $key) {
-    124▕                 return '"'.$key.'" => ["'.implode('", "', $messages).'"]';
-    125▕             })->implode(', ');
-    126▕ 
-  ➜ 127▕             PHPUnit::assertTrue($errors->isEmpty(), $message);
-    128▕ 
-    129▕             return $this;
-    130▕         }
-    131▕
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\ThanhToanRaSoatTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit POST don bỏ qua ô lạ (total, status, user_id, discount); người A[39m[90m…[39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit thử mã giảm giá liên tục bị throttle chặn; POST goi/dung-thu cũn[39m[90m…[39m [90m0.14s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit webhook: thân 1 MB chữ ký sai trả 401, không ghi gì; GET trả 405[39m[90m…[39m [90m0.08s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit không trang quản trị nào in giá trị ba khoá[39m[90m                      [39m [90m0.55s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit vai không có quyền: Doanh thu (CSV) 403; hoàn, khớp, ghi tay ẩn;[39m[90m…[39m [90m0.17s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit tải dữ liệu: có đơn và gói của chính mình, không có giao dịch th[39m[90m…[39m [90m0.25s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit xoá tài khoản giữ orders, subscriptions; webhook trả tiền cho đơ[39m[90m…[39m [90m0.15s[39m  
 
-      [2m+4 vendor frames [22m
-  [33m5   [39m[39;1mtests/Feature/AnhNgayQuanTriTest.php[39;22m:[39;1m59[39;22m
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\TheGiaiThichTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit chi tiết thẻ: explain theo tiếng giao diện; không có tiếng đó th[39m[90m…[39m [90m0.15s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit tiếng khác vi, en thì dùng en[39m[90m                                    [39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit phiên quiz: thẻ và đáp án nhiễu có explain khi có, có audio; khô[39m[90m…[39m [90m0.16s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit gói tải về có explain[39m[90m                                            [39m [90m0.14s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit quản trị: điền hai tiếng, xoá trắng, nhật ký; ô khoá khi chưa có[39m[90m…[39m [90m0.54s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit migration: ghi lời mẫu cho aufstehen, der Tisch khi có thẻ; đã c[39m[90m…[39m [90m0.13s[39m  
 
-  [31m────────────────────────────────────────────────────────────────────────────[39m  
-  [41;1m FAILED [49;22m [1mTests\Feature\AnhNgayQuanTriTest[22m [90m>[39m it bật khi thiếu mô tả, thiếu…    
-[39;1m  Expected: [39;22m[31m"kWnrlW6MNgpXnu5aSoOJ" wire:name="App\Filament\Resources\AnhNgays\Pages\CreateAnhNgay"\n[39m[39;1m
-  [39;22m[31m    class="fi-page fi-resource-create-record-page fi-resource-anh-ngays"\n[39m[39;1m
-  [39;22m[31m>\n[39m[39;1m
-  [39;22m[90m... (1946 more lines)[39m[39;1m
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\TheMoRongTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit ba dạng chính: nối bằng card_id; thẻ tách được khớp nguyên mẫu;[39m[90m… [39m [90m0.19s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit không có ba dạng: loại từ khác trùng tên, động từ nháp hay đã xo[39m[90m…[39m [90m0.18s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit sắc thái: Trang trọng, Thân mật (không kể hoa thường, khoảng trắ[39m[90m…[39m [90m0.14s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mức thuộc: chỉ thẻ đã học và không tạm ngưng; tiến độ của người[39m[90m… [39m [90m0.13s[39m  
 
-  To contain: [39;22m[32m1200px[39m
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\TheRiengTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit viết thẻ: đủ ba bảng, đúng card_key, giống, search_text; ký tự đ[39m[90m…[39m [90m0.15s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ô sai: mặt trước không có chữ cái, thiếu nghĩa, quá dài, mạo từ[39m[90m… [39m [90m0.22s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit sửa thẻ: chỉ ô gửi đổi, search_text tính lại, nghĩa theo tiếng c[39m[90m…[39m [90m0.17s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bỏ khỏi bộ cuối thì thẻ bị xoá, còn ở bộ khác thì giữ; xoá bộ xo[39m[90m…[39m [90m0.18s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit thẻ tự viết: AI (3 đường), báo lỗi nội dung → 404; Viết câu khôn[39m[90m…[39m [90m0.15s[39m  
 
-  at [32mvendor/livewire/livewire/src/Features/SupportTesting/MakesAssertions.php[39m:[32m47[39m
-     43▕      */
-     44▕     function assertSee($values, $escape = true, $stripInitialData = true)
-     45▕     {
-     46▕         foreach (Arr::wrap($values) as $value) {
-  ➜  47▕             PHPUnit::assertStringContainsString(
-     48▕                 $escape ? e($value): $value,
-     49▕                 $this->html($stripInitialData)
-     50▕             );
-     51▕         }
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\TongQuanTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit bốn khối số liệu đúng với dữ liệu dựng sẵn; người mới sát nửa đê[39m[90m…[39m [90m0.20s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit người chỉ có tickets.handle chỉ thấy khối Hỗ trợ, không thấy cản[39m[90m…[39m [90m0.11s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit cảnh báo 1: AI báo lỗi cấu hình thì có; lượt trả lời được kế tiế[39m[90m…[39m [90m0.18s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit cảnh báo 1: Azure trả 401 thì có; lượt chấm được kế tiếp thì hết[39m[90m [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit cảnh báo 2: AI bật, thiếu khoá, nhà cung cấp không phải AI giả ([39m[90m…[39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit cảnh báo 3: lượt bị chặn hôm nay thì có, hôm qua (giờ Thái Bình[39m[90m… [39m [90m0.11s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit cảnh báo 4: Azure dùng tới ngưỡng giây của tháng thì báo đang dù[39m[90m…[39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit cảnh báo 5: job lỗi và lượt nhập hỏng; không cảnh báo nào thì tr[39m[90m…[39m [90m0.25s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 việc lẻ 0: trần chi phí tháng: dưới 80% không báo, từ 80% báo[39m[90m…[39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 4: Supadata từ chối khoá thì báo; lượt subtitle tháng từ[39m[90m…[39m [90m0.11s[39m  
 
-      [2m+1 vendor frames [22m
-  [33m2   [39m[39;1mtests/Feature/AnhNgayQuanTriTest.php[39;22m:[39;1m75[39;22m
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\TraTuApiTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit "zahlen" và "zählen": từ đúng từng chữ đứng đầu, rồi dạng khác ([39m[90m…[39m [90m0.14s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit gõ không dấu ở 4 thứ tiếng: Đức (ö → o hoặc oe), Việt, Anh, Trun[39m[90m…[39m [90m0.18s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chữ quá ngắn, ký tự đại diện, thẻ nháp và thẻ riêng của người kh[39m[90m…[39m [90m0.14s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit kết quả có nghĩa, mạo từ tách riêng, sao của chính mình; tối đa[39m[90m… [39m [90m0.19s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bấm một chữ trong câu: đúng dạng (số nhiều, dạng chia), viết hoa[39m[90m…[39m [90m0.15s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lịch sử tra: ghi khi mở thẻ, mới nhất trước, gộp lần tra lặp lại[39m[90m…[39m [90m0.18s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lịch sử tra sai dữ liệu thì 422; thẻ không xem được thì không gh[39m[90m…[39m [90m0.13s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit xoá lịch sử: chỉ mục của mình; mục của người khác thì 404 và vẫn[39m[90m…[39m [90m0.13s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lọc theo tiến độ: chưa học, đang học, đã thuộc, đến hạn; thẻ tạm[39m[90m…[39m [90m0.17s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đến hạn tính theo múi giờ người học: cùng một lúc, người ở Việt[39m[90m… [39m [90m0.12s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit gõ sai thì gợi ý tối đa 3 từ cùng chữ đầu; có kết quả, đang lọc,[39m[90m…[39m [90m0.18s[39m  
 
-  [31m────────────────────────────────────────────────────────────────────────────[39m  
-  [41;1m FAILED [49;22m [1mTests\Feature\AnhNgayQuanTriTest[22m [90m>[39m it danh sách: h… [41;1m ViewException [49;22m  
-[39;1m  Call to a member function newQueryWithoutRelationships() on null (View: /home/runner/work/lernbuch/lernbuch/vendor/filament/filament/resources/views/pages/page.blade.php) (View: /home/runner/work/lernbuch/lernbuch/vendor/filament/filament/resources/views/pages/page.blade.php)[39;22m
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\TranDangKyTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit mặc định 200; nhân viên, khách xem thử, tài khoản thử và tài kho[39m[90m…[39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit dưới trần đăng ký được; đúng trần thì đăng ký bằng email bị chặn[39m[90m…[39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đúng trần thì lần đầu vào bằng Google bị chặn; người đã có tài k[39m[90m…[39m [90m0.08s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit trần 0 không chặn[39m[90m                                                [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit giuCho: hết chỗ thì không gọi việc tạo; trong lúc giữ chỗ, dòng[39m[90m… [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit trang quản trị: quản trị cao nhất sửa trần, có nhật ký và dòng x[39m[90m…[39m [90m0.26s[39m  
 
-  at [32mvendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php[39m:[32m380[39m
-    376▕      */
-    377▕     public function where($column, $operator = null, $value = null, $boolean = 'and')
-    378▕     {
-    379▕         if ($column instanceof Closure && is_null($operator)) {
-  ➜ 380▕             $column($query = $this->model->newQueryWithoutRelationships());
-    381▕ 
-    382▕             $this->eagerLoad = array_merge($this->eagerLoad, $query->getEagerLoads());
-    383▕ 
-    384▕             $this->withoutGlobalScopes(
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\TrangChuLTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit giao diện cũ: "/" vẫn là trang chủ cũ, không có lb-logo[39m[90m          [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit cookie giao diện L: trang chủ mới, có số liệu, dòng Bản, canonic[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit /en và /vi với cookie L: đúng tiếng[39m[90m                              [39m [90m0.08s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit cài đặt chung L, không cookie: trang chủ mới; cookie cu: trang c[39m[90m…[39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đăng nhập bật, còn chỗ: Tạo tài khoản và Đăng nhập, không có Xem[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đủ trần đăng ký: câu báo đủ chỗ thay nút Tạo tài khoản; vẫn có Đ[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đăng nhập tắt (xem thử): Xem thử ngay vào app, không có link đăn[39m[90m…[39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit người học đã đăng nhập: Mở app học; khách xem thử không tính là[39m[90m… [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit có file ảnh nền: đúng một ảnh, alt rỗng[39m[90m                          [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit trang đăng nhập và trang công khai có lớp lb-dau, lb-logo, lb-vo[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit trang đăng nhập và trang công khai có lớp lb-dau, lb-logo, lb-vo[39m[90m…[39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mọi chuỗi __() của trang chủ L có bản tiếng Anh[39m[90m                  [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit có ảnh của ngày: ảnh nền ba cỡ, điểm giữ, danh sách từ tiếng Đức[39m[90m…[39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit kho có ảnh nhưng giao diện cũ: không có danh sách từ của ảnh[39m[90m     [39m [90m0.05s[39m  
 
-      [2m+25 vendor frames [22m
-  [33m26  [39m[39;1mstorage/framework/views/675379ce1ef9e83a8d20df1a0cf171a6.php[39;22m:[39;1m13[39;22m
-      [2m+12 vendor frames [22m
-  [33m39  [39m[39;1mstorage/framework/views/4fc8f00702d30ce931e80bca4345806a.php[39;22m:[39;1m14[39;22m
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\TrangChuTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit hai tiếng: câu chính, năm điểm, dòng beta, link pháp lý và dòng[39m[90m… [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit hai tiếng: câu chính, năm điểm, dòng beta, link pháp lý và dòng[39m[90m… [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đăng nhập bật, còn chỗ: nút Tạo tài khoản và Đăng nhập, không có[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đủ trần: không có nút Tạo tài khoản mà có câu báo đủ chỗ; vẫn có[39m[90m…[39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đang xem thử: chỉ có nút Xem thử ngay vào app, không có Tạo tài[39m[90m… [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit người học đã đăng nhập thấy Mở app học; khách xem thử không tính[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit số liệu đếm từ database (chỉ nội dung đã xuất bản, không tính th[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit robots.txt do máy chủ dựng: cho dò trang công khai, chặn /admin,[39m[90m…[39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit trang chủ theo tiếng: /vi, /en đúng tiếng dù cookie khác; canoni[39m[90m…[39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit trang chủ theo tiếng: người học đã đăng nhập không bị đổi cookie[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link "Xem ngữ pháp" ở trang chủ chỉ có khi trang công khai bật[39m[90m   [39m [90m0.06s[39m  
 
-  [31m────────────────────────────────────────────────────────────────────────────[39m  
-  [41;1m FAILED [49;22m [1mTests\Feature\AnhNgayQuanTriTest[22m [90m>[39m it xoá ảnh: file mất, lịch từ…    
-[39;1m  Component has errors: "data.status" => ["Chưa bật được: chưa có ảnh."]
-Failed asserting that false is true.[39;22m
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\TroGiupTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit database mới có faq.vi với 12 câu; API trả đủ[39m[90m                    [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit nạp lại không nhân đôi, không ghi đè bản đã sửa[39m[90m                  [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ngôn ngữ giao diện chưa có bản câu hỏi riêng thì lùi về faq.vi;[39m[90m… [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit thiếu content.edit thì 403; content_editor sửa được, có nhật ký[39m[90m… [39m [90m0.21s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit database mới có faq.en với 12 câu tiếng Anh; người học chọn tiến[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit nạp lại hai lần không nhân đôi faq.en; faq.vi đã sửa không bị đè[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit quản trị chọn bản tiếng Anh, sửa, lưu: chỉ faq.en đổi, nhật ký g[39m[90m…[39m [90m0.16s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lưu 0 câu hoặc 41 câu báo lỗi, không đổi gì with (0)[39m[90m             [39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lưu 0 câu hoặc 41 câu báo lỗi, không đổi gì with (41)[39m[90m            [39m [90m0.22s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lớp xử lý từ chối câu rỗng và câu quá dài[39m[90m                        [39m [90m0.04s[39m  
 
-  at [32mvendor/livewire/livewire/src/Features/SupportValidation/TestsValidation.php[39m:[32m127[39m
-    123▕             $message .= collect($errors->toArray())->map(function ($messages, $key) {
-    124▕                 return '"'.$key.'" => ["'.implode('", "', $messages).'"]';
-    125▕             })->implode(', ');
-    126▕ 
-  ➜ 127▕             PHPUnit::assertTrue($errors->isEmpty(), $message);
-    128▕ 
-    129▕             return $this;
-    130▕         }
-    131▕
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\TuHayTraTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit gộp theo từ gốc: số lần là tổng; Essen và essen là hai dòng; bản[39m[90m…[39m [90m0.11s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Tạo thẻ nháp: đúng mạo từ, nghĩa, câu ví dụ, nguồn AI soạn người[39m[90m…[39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit trang: thiếu content.edit thì 403; bấm Tạo thẻ nháp chuyển tới t[39m[90m…[39m [90m0.24s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chưa có lượt Tra từ AI nào: trang báo chưa có, không lỗi[39m[90m         [39m [90m0.10s[39m  
 
-      [2m+4 vendor frames [22m
-  [33m5   [39m[39;1mtests/Feature/AnhNgayQuanTriTest.php[39;22m:[39;1m148[39;22m
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\Utf8DatabaseTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit ghi rồi đọc chữ có dấu qua database giữ nguyên with ('Brötchen')[39m[90m [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ghi rồi đọc chữ có dấu qua database giữ nguyên with ('Straße')[39m[90m   [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ghi rồi đọc chữ có dấu qua database giữ nguyên with ('tiếng Việt[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ghi rồi đọc chữ có dấu qua database giữ nguyên with ('ẞ ắ ặ ộ ữ[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit kết nối sai bảng mã thì chữ có dấu đọc ra bị hỏng, nên test bắt[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit kết nối database dùng utf8mb4[39m[90m                                    [39m [90m0.03s[39m  
 
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\VaiTroCaoNhatTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit chưa ai là quản trị cao nhất: nhân viên đang hoạt động chưa có v[39m[90m…[39m [90m0.22s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi trên web thật: nhân viên chưa có vai trò vào được /admin như[39m[90m…[39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit không gán cho người học, nhân viên bị khoá, nhân viên đã có vai[39m[90m… [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đã có người giữ vai trò Quản trị cao nhất thì nhân viên chưa có[39m[90m… [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit database chưa nạp vai trò: tạo vai trò rồi gán; không có nhân vi[39m[90m…[39m [90m0.05s[39m  
 
-  [90mTests:[39m    [31;1m8 failed[39;22m[90m,[39m[39m [39m[32;1m2055 passed[39;22m[90m (18445 assertions)[39m
-  [90mDuration:[39m [39m255.16s[39m
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\VapidTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit khoá công khai là điểm P-256 chưa nén 65 byte, base64url không đ[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit JWT: đầu ES256, aud là gốc endpoint, hết hạn sau 12 giờ, chữ ký[39m[90m… [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit gốc của endpoint và tiêu đề Authorization[39m[90m                        [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit khoá không phải EC P-256, chữ ký DER hỏng thì báo lỗi rõ[39m[90m         [39m [90m0.05s[39m  
 
-✘ Pest (database lernbuch_test)
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\VietQrTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit CRC-16/CCITT-FALSE đúng hai mẫu[39m[90m                                  [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chuỗi VietQR đúng từng ký tự ở hai mẫu[39m[90m                           [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit svg trả ảnh SVG[39m[90m                                                  [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi: ghi chú có dấu, số tiền 0, BIN lạ, số tài khoản rỗng with d[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi: ghi chú có dấu, số tiền 0, BIN lạ, số tài khoản rỗng with d[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi: ghi chú có dấu, số tiền 0, BIN lạ, số tài khoản rỗng with d[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi: ghi chú có dấu, số tiền 0, BIN lạ, số tài khoản rỗng with d[39m[90m…[39m [90m0.03s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\XemThuTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit tắt (mặc định): app học về trang đăng nhập, API trả 401, trang đ[39m[90m…[39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: mở app học không cần đăng nhập; chỉ có một tài khoản khách,[39m[90m…[39m [90m0.08s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: API của app học chạy với tài khoản khách và báo guest[39m[90m       [39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: các trang đăng nhập, đăng ký, quên và đặt lại mật khẩu đưa[39m[90m… [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: các trang đăng nhập, đăng ký, quên và đặt lại mật khẩu đưa[39m[90m… [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: các trang đăng nhập, đăng ký, quên và đặt lại mật khẩu đưa[39m[90m… [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: các trang đăng nhập, đăng ký, quên và đặt lại mật khẩu đưa[39m[90m… [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: trang quản trị vẫn cần đăng nhập; khách không vào được[39m[90m      [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: người đã đăng nhập vẫn là chính họ, không bị đổi thành khác[39m[90m…[39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: khách không đổi được tên, múi giờ của tài khoản chung; cài[39m[90m… [39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: giới hạn số lần gọi API của khách tính theo IP, người này k[39m[90m…[39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: tài khoản khách bị khoá thì app học đóng lại, không chuyển[39m[90m… [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật rồi tắt: người chưa đăng nhập lại phải đăng nhập, tài khoản[39m[90m… [39m [90m0.26s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: tài khoản khách chung không bao giờ dùng AI, không khai ngà[39m[90m…[39m [90m0.08s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\XoaTaiKhoanTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit sai email, thiếu hay sai mật khẩu: 422 đúng ô, không đổi gì with[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit sai email, thiếu hay sai mật khẩu: 422 đúng ô, không đổi gì with[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit sai email, thiếu hay sai mật khẩu: 422 đúng ô, không đổi gì with[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit sai email, thiếu hay sai mật khẩu: 422 đúng ô, không đổi gì with[39m[90m…[39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đạt: 202, chờ xoá, yêu cầu có hạn 7 ngày, push bị xoá, thư đúng[39m[90m… [39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit tài khoản chỉ có Google: không cần mật khẩu[39m[90m                      [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit khách xem thử 403, nhân viên 422[39m[90m                                 [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit khách xem thử không xin xoá được[39m[90m                                 [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đang chờ xoá: đăng nhập bằng mật khẩu báo cho_xoa; phiên còn lại[39m[90m…[39m [90m0.27s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit giữ tài khoản: GET hiện nút, POST trả về active, yêu cầu cancele[39m[90m…[39m [90m0.08s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chữ ký sai, sửa mã người dùng, hết hạn: 403[39m[90m                      [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit xoá hẳn khi tới hạn: dữ liệu học của người này hết, người khác c[39m[90m…[39m [90m0.13s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit người đã giữ tài khoản không bị xoá khi tới hạn[39m[90m                  [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi giữa chừng: lùi lại cả người đó, yêu cầu về pending, lần sau[39m[90m…[39m [90m0.13s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lịch có xoa-tai-khoan mỗi ngày[39m[90m                                   [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 1: xoá hẳn xoá thẻ tự viết cùng nghĩa, câu ví dụ của chú[39m[90m…[39m [90m0.19s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 3: xoá hẳn xoá đường dẫn nghe riêng, câu và kết quả chép[39m[90m…[39m [90m0.15s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 4: xoá hẳn giữ dòng phụ đề video dùng chung, chỉ bỏ ngườ[39m[90m…[39m [90m0.11s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 5: xoá hẳn xoá reading_progress của người đó, không đụng[39m[90m…[39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 6: xoá hẳn xoá bài viết theo đề của người đó, không đụng[39m[90m…[39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 7: xoá hẳn xoá lượt nói của người đó, không đụng người k[39m[90m…[39m [90m0.09s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\XuatDuLieuTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit đủ khoá, đúng dạng, không lộ mật khẩu, mã 2FA, IP, endpoint push[39m[90m…[39m [90m0.25s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit không lộ dữ liệu của người khác[39m[90m                                  [39m [90m0.26s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit người chưa có dữ liệu gì vẫn ra JSON hợp lệ, các bảng là mảng rỗ[39m[90m…[39m [90m0.23s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đọc theo lô: nhiều hơn một lô vẫn đủ dòng, không trùng[39m[90m           [39m [90m0.27s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit khách xem thử 403; lần thứ 4 trong một giờ 429[39m[90m                   [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 1: có own_cards (thẻ tự viết chưa xoá, kèm nghĩa và câu[39m[90m… [39m [90m0.34s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 1: hạn mức tải dữ liệu (3 lần/giờ) đếm riêng, không bị c[39m[90m…[39m [90m0.08s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 3: có listening_links (đường dẫn riêng chưa xoá, kèm lời[39m[90m…[39m [90m0.27s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 5: có reading_progress (tên bài khi bài còn xem được)[39m[90m    [39m [90m0.23s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 6: writing_submissions có task_id, attempt, score, conte[39m[90m…[39m [90m0.26s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 7: có speaking_attempts (lời chép, điểm), không có user_[39m[90m…[39m [90m0.24s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\YouTubeMaTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://www.youtube.com/wa[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://youtube.com/watch?[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('http://m.youtube.com/watch[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://youtu.be/dQw4w9WgX[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://www.youtube.com/sh[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://www.youtube.com/em[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://www.youtube-nocook[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://www.youtube.com/li[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://music.youtube.com/[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with (' HTTPS://WWW.YOUTUBE.COM/w[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.03s[39m  
+
+  [90mTests:[39m    [32;1m2063 passed[39;22m[90m (18490 assertions)[39m
+  [90mDuration:[39m [39m282.75s[39m
+
+✔ Pest (database lernbuch_test)
 ::endgroup::
 ::group::Hiệu năng với dữ liệu cỡ thật (tạo phiên p95 < 150 ms, API khác < 200 ms)
 
 Hiệu năng AI (100000 dòng nhật ký):
-  AI chặng 1–5                   p50   35.3 ms   p95   36.8 ms   max   39.8 ms
-  AI trả từ cache (POST ai/giai-thich-tu) p50   10.8 ms   p95   13.5 ms   max   19.3 ms
+  AI chặng 1–5                   p50   37.3 ms   p95   38.2 ms   max   38.8 ms
+  AI trả từ cache (POST ai/giai-thich-tu) p50   11.4 ms   p95   14.6 ms   max   15.3 ms
 
 Dung lượng AI (10000 lượt, 3000 mục cache): ai_requests 4.2 MB, ai_cache 14.2 MB, tổng 18.4 MB
 
   [30;42;1m PASS [39;49;22m[39m Tests\Feature\HieuNangAiTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit nhật ký AI 100.000 dòng: chặng 1 đến 5 p95 dưới 50 ms, trả từ ca[39m[90m…[39m [90m7.59s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit 10.000 lượt AI và 3.000 mục cache: database tăng dưới 30 MB[39m[90m      [39m [90m0.51s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit nhật ký AI 100.000 dòng: chặng 1 đến 5 p95 dưới 50 ms, trả từ ca[39m[90m…[39m [90m6.88s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit 10.000 lượt AI và 3.000 mục cache: database tăng dưới 30 MB[39m[90m      [39m [90m0.45s[39m  
 
 Hiệu năng G4 (10000 đơn, 10000 giao dịch):
-  GET goi                        p50   11.3 ms   p95   13.9 ms   max   14.8 ms
-  POST don (đơn chờ có sẵn)      p50    6.3 ms   p95    7.0 ms   max    7.5 ms
-  webhook khớp đơn               p50    9.0 ms   p95   10.5 ms   max   13.4 ms
-  DoanhThu::thang                p50   46.2 ms   p95   48.2 ms   max   48.2 ms
+  GET goi                        p50   14.7 ms   p95   15.3 ms   max   15.4 ms
+  POST don (đơn chờ có sẵn)      p50    7.7 ms   p95    7.9 ms   max    8.1 ms
+  webhook khớp đơn               p50   10.8 ms   p95   11.2 ms   max   11.5 ms
+  DoanhThu::thang                p50   48.2 ms   p95   48.8 ms   max   49.1 ms
 Số truy vấn ít đơn / nhiều đơn: [{"GET goi":26,"POST don":13,"webhook":15,"DoanhThu::thang":6},{"GET goi":27,"POST don":11,"webhook":15,"DoanhThu::thang":6}]
 
   [30;42;1m PASS [39;49;22m[39m Tests\Feature\HieuNangG4Test[39m
-  [32;1m✓[39;22m[90m [39m[90mit cổng mở bán: 10.000 đơn: GET goi, POST don, webhook khớp đơn, do[39m[90m…[39m [90m3.27s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit cổng mở bán: 10.000 đơn: GET goi, POST don, webhook khớp đơn, do[39m[90m…[39m [90m3.59s[39m  
 
 Hiệu năng G5 (54 module, 200 bài nghe, 100 bài đọc, 30 đề, 2000 thẻ đã học):
-  GET lo-trinh                   p50   78.8 ms   p95   92.0 ms   max   96.9 ms
-  GET lo-trinh/{id}              p50   75.9 ms   p95   81.4 ms   max   82.8 ms
-  GET hom-nay                    p50   99.0 ms   p95  107.2 ms   max  111.7 ms
-  GET nghe                       p50   14.3 ms   p95   21.6 ms   max   22.7 ms
-  GET doc                        p50    6.0 ms   p95    6.2 ms   max    6.6 ms
-  GET de-luyen                   p50   41.3 ms   p95   50.9 ms   max   69.7 ms
+  GET lo-trinh                   p50   93.3 ms   p95   94.6 ms   max   94.7 ms
+  GET lo-trinh/{id}              p50   94.2 ms   p95  105.8 ms   max  105.9 ms
+  GET hom-nay                    p50  120.3 ms   p95  123.3 ms   max  123.6 ms
+  GET nghe                       p50   15.7 ms   p95   16.6 ms   max   16.7 ms
+  GET doc                        p50    7.3 ms   p95    7.7 ms   max    7.9 ms
+  GET de-luyen                   p50   51.2 ms   p95   52.1 ms   max   53.2 ms
 
   [30;42;1m PASS [39;49;22m[39m Tests\Feature\HieuNangG5Test[39m
-  [32;1m✓[39;22m[90m [39m[90mit cổng G5: dữ liệu cỡ thật: lộ trình, Hôm nay, Nghe, Đọc, Đề luyện[39m[90m…[39m [90m8.49s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit cổng G5: dữ liệu cỡ thật: lộ trình, Hôm nay, Nghe, Đọc, Đề luyệ[39m[90m…[39m [90m10.12s[39m  
 
 Hiệu năng (11882 thẻ, 620 chủ đề nhỏ, 5000 dòng tiến độ):
-  POST hoc/phien                 p50   18.8 ms   p95   20.6 ms   max   26.3 ms
-  POST hoc/phien (Quiz)          p50   77.1 ms   p95   84.7 ms   max   85.2 ms
-  GET hoc/con-lai                p50    9.2 ms   p95   10.3 ms   max   10.3 ms
-  GET hom-nay                    p50   58.8 ms   p95   62.6 ms   max   62.7 ms
-  GET chu-de/{slug}              p50   13.0 ms   p95   14.4 ms   max   14.7 ms
-  GET chu-de (cây)               p50   54.0 ms   p95   57.3 ms   max   57.5 ms
-  GET tra-tu                     p50   56.4 ms   p95   57.0 ms   max   57.0 ms
-  POST hoc/luot-cham (20 lượt)   p50   20.6 ms   p95   23.7 ms   max   24.6 ms
-  GET ngu-phap                   p50   14.2 ms   p95   14.7 ms   max   16.8 ms
-  GET ngu-phap/{slug}            p50    6.8 ms   p95    8.5 ms   max    9.5 ms
-  GET bai-tap                    p50   27.7 ms   p95   28.8 ms   max   29.6 ms
-  GET bai-tap/phien (Luyện nhanh) p50   14.3 ms   p95   15.0 ms   max   15.9 ms
-  GET bai-tap/phien (Ôn câu sai) p50   22.3 ms   p95   23.4 ms   max   24.4 ms
-  POST bai-tap/ket-qua (15 câu)  p50   11.1 ms   p95   11.5 ms   max   11.5 ms
-  GET dong-tu                    p50   12.0 ms   p95   12.3 ms   max   12.5 ms
-  GET dong-tu?q=                 p50    8.5 ms   p95    8.7 ms   max    9.9 ms
-  GET dong-tu/luyen              p50    5.4 ms   p95    6.0 ms   max    8.3 ms
-  GET bai-tap/dien-cau           p50   33.2 ms   p95   34.9 ms   max   35.0 ms
-  GET /vi/wort/{khoa}            p50    6.1 ms   p95    6.4 ms   max    6.5 ms
-  GET /vi/grammatik/{slug}       p50    7.0 ms   p95    7.6 ms   max    8.5 ms
-  GET /vi/grammatik              p50   15.5 ms   p95   16.3 ms   max   16.7 ms
-  GET /sitemap-wort-vi-1.xml (2.000) p50   18.9 ms   p95   25.6 ms   max   33.3 ms
+  POST hoc/phien                 p50   21.9 ms   p95   22.9 ms   max   22.9 ms
+  POST hoc/phien (Quiz)          p50   94.8 ms   p95   97.2 ms   max   97.9 ms
+  GET hoc/con-lai                p50   11.1 ms   p95   11.4 ms   max   11.5 ms
+  GET hom-nay                    p50   63.0 ms   p95   73.6 ms   max   75.5 ms
+  GET chu-de/{slug}              p50   15.8 ms   p95   16.4 ms   max   16.6 ms
+  GET chu-de (cây)               p50   60.3 ms   p95   61.5 ms   max   63.4 ms
+  GET tra-tu                     p50   60.7 ms   p95   61.4 ms   max   62.0 ms
+  POST hoc/luot-cham (20 lượt)   p50   25.3 ms   p95   25.9 ms   max   26.1 ms
+  GET ngu-phap                   p50   16.0 ms   p95   17.9 ms   max   21.1 ms
+  GET ngu-phap/{slug}            p50    8.7 ms   p95    9.0 ms   max    9.1 ms
+  GET bai-tap                    p50   33.1 ms   p95   33.8 ms   max   34.2 ms
+  GET bai-tap/phien (Luyện nhanh) p50   17.1 ms   p95   17.6 ms   max   17.7 ms
+  GET bai-tap/phien (Ôn câu sai) p50   25.7 ms   p95   26.1 ms   max   26.5 ms
+  POST bai-tap/ket-qua (15 câu)  p50   13.4 ms   p95   14.5 ms   max   14.5 ms
+  GET dong-tu                    p50   14.2 ms   p95   14.6 ms   max   14.9 ms
+  GET dong-tu?q=                 p50   10.7 ms   p95   11.2 ms   max   11.2 ms
+  GET dong-tu/luyen              p50    6.0 ms   p95    6.3 ms   max    6.4 ms
+  GET bai-tap/dien-cau           p50   36.9 ms   p95   38.9 ms   max   45.5 ms
+  GET /vi/wort/{khoa}            p50    7.7 ms   p95    7.9 ms   max    8.0 ms
+  GET /vi/grammatik/{slug}       p50    8.7 ms   p95    9.3 ms   max    9.5 ms
+  GET /vi/grammatik              p50   16.6 ms   p95   20.6 ms   max   22.7 ms
+  GET /sitemap-wort-vi-1.xml (2.000) p50   22.9 ms   p95   27.8 ms   max   34.4 ms
 
   [30;42;1m PASS [39;49;22m[39m Tests\Feature\HieuNangHocTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit dữ liệu cỡ thật: tạo phiên p95 dưới 150 ms, các API học và nội[39m[90m… [39m [90m14.23s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit dữ liệu cỡ thật: tạo phiên p95 dưới 150 ms, các API học và nội[39m[90m… [39m [90m16.09s[39m  
 
   [90mTests:[39m    [32;1m5 passed[39;22m[90m (1423 assertions)[39m
-  [90mDuration:[39m [39m34.51s[39m
+  [90mDuration:[39m [39m37.58s[39m
 
 ✔ Hiệu năng với dữ liệu cỡ thật (tạo phiên p95 < 150 ms, API khác < 200 ms)
 ::endgroup::
 
-KẾT QUẢ: 16/21 bước đạt
-✘ lỗi: Pint (định dạng code)
-✘ lỗi: Larastan (phân tích tĩnh)
-✘ lỗi: test_schema.py (cấu trúc và tình huống)
+KẾT QUẢ: 20/21 bước đạt
 ✘ lỗi: Test công cụ so khớp và quy ước
-✘ lỗi: Pest (database lernbuch_test)
