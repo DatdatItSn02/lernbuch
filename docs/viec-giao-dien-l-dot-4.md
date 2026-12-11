@@ -141,7 +141,7 @@ Tiếng Anh viết tự nhiên ("Good morning", "{n} cards", "{on} to review and
 
 - [x] 9. `tests/e2e/giao-dien-l.spec.ts` (mục 3).
 - [x] 10. Tài liệu: bảng "**Có thêm từ đợt 4 của giao diện L**" trong `docs/huong-dan-lam-viec.md` (ba dòng: Hôm nay L và `HomNayChung`; ảnh, phiếu từ, màn Ảnh hôm nay, `?the=`; Tiến độ và chế độ gần nhất), bảng đợt trong `docs/viec-giao-dien-l.md`, `docs/phoi-hop.md`.
-- [ ] 11. Đẩy, đọc CI (php và web).
+- [x] 11. Đẩy, đọc CI (php và web).
 
 ## 3. Test
 
