@@ -127,8 +127,8 @@ Thêm một mục cuối file "Giao diện L (sau công tắc `data-skin="l"`, �
 
 ### Đợt đẩy 3: test trình duyệt, tài liệu
 
-- [ ] 7. `tests/e2e/giao-dien-l.spec.ts` (mục 3).
-- [ ] 8. `DESIGN.md` (mục 1.6); thêm vào `docs/huong-dan-lam-viec.md` một bảng "**Có thêm từ đợt 1 của giao diện L**" (ba dòng: `GiaoDien`, khối L trong `tokens.css` kèm luật "mỗi khối đủ màu", `giao-dien-l.spec.ts`); sửa dòng của mình trong `docs/phoi-hop.md`.
+- [x] 7. `tests/e2e/giao-dien-l.spec.ts` (mục 3).
+- [x] 8. `DESIGN.md` (mục 1.6); thêm vào `docs/huong-dan-lam-viec.md` một bảng "**Có thêm từ đợt 1 của giao diện L**" (ba dòng: `GiaoDien`, khối L trong `tokens.css` kèm luật "mỗi khối đủ màu", `giao-dien-l.spec.ts`); sửa dòng của mình trong `docs/phoi-hop.md`.
 - [ ] 9. Đẩy lần cuối với `[anh]` trong thông điệp commit. Chạy bộ dò Impeccable trên các trang `l-*` đã lưu (lệnh ở mục 3 của `huong-dan-lam-viec.md`); ghi số lỗi vào mục 5.
 
 ## 3. Test

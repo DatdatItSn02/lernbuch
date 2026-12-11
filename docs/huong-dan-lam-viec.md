@@ -453,6 +453,14 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Nhập theo module | `app/Support/NhapModule/` (`BoNhap`, `NhapModule::chay`, sáu `BoNhap*`, `HuongDanAi`), trait `App\Filament\Concerns\CoNhapJson` (`nutNhapJson`, `nutNhapCu`) | File `lernbuch-module` v1; chỉ tạo nháp; `NhapModule::timRef` cho `ref` |
 | Test | `BaiDocDangCauHoiTest`, `TheGiaiThichTest`, `NhapGiaiThichTest`, `NhapModuleTest`, `NhapModuleLoiTest`, `HuongDanAiTest`; trình duyệt `tu-nghe-doc.spec.ts` (tài khoản 38), `quan-tri.spec.ts` (Bài đọc) | Bài mẫu "Ein Tag im Park", ba thẻ chủ đề số đếm có lời giải thích (`NoiDungThuSeeder`) |
 
+**Có thêm từ đợt 1 của giao diện L** (`docs/viec-giao-dien-l-dot-1.md`)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Giao diện đang dùng | `App\Support\GiaoDien` (`chung`, `cuaRequest`, `luu`, `mauThanh`), trang `TrangGiaoDien` (chỉ Quản trị cao nhất), `GET /giao-dien/{cu\|l\|chung}` (cookie `giao_dien`) | Bật thì `<html data-skin="l">` ở app học, trang chủ, trang tài khoản, `/kiem-chu`; trang công khai chỉ theo `chung()` |
+| Màu, phông của giao diện L | Bốn khối `[data-skin="l"…]` và khối phông, bo góc, bóng trong `design/tokens.css`; phông ở cuối `resources/css/fonts.css`; luật tiêu đề, `lb-le` ở cuối `app.css` | **Mỗi khối L khai đủ mọi màu** (khối L đứng sau `[data-theme="dark"]` nên thắng nó): thêm màu mới thì thêm vào cả bốn khối; `palette_check.py` báo "khối thiếu màu" |
+| Test | `GiaoDienTest`, `design/test_palette_check.py` (bốn test `giao_dien_l`), `tests/e2e/giao-dien-l.spec.ts` (cookie xem thử, không đổi giao diện chung) | Ảnh chụp `l-*` |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**
@@ -571,7 +579,9 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - Hàm async có dấu "đang chạy" (`let dangGui: Promise | null`): đừng xoá dấu trong `finally` của chính hàm đó. Khi không có `await` nào, hàm chạy xong đồng bộ, `finally` chạy trước phép gán, dấu kẹt mãi. Gán trước rồi xoá bằng `lan.then(xoa, xoa)` (mẫu ở `ghiSau.ts`).
 - Kho trạng thái ngoài React (biến của module có danh sách người nghe): đọc bằng `useSyncExternalStore`, đừng `useState` + đăng ký trong `useEffect` (lỡ thay đổi tới giữa lúc vẽ và lúc nghe). Test hỏng kiểu này chỉ lộ khi máy bận: thử `taskset -c 0,1 npx vitest run`.
 - Test gọi API (`getJson`) rồi mới mở trang quản trị bằng Livewire: middleware `auth:sanctum` đã đổi guard mặc định sang `sanctum`, nên `actingAs($nhanVien)` không đặt người cho guard `web` và `NhatKy` không ghi. Viết `actingAs($nhanVien, 'web')`.
-- Thay chuỗi bằng Python `str.replace` khi chuỗi có ở nhiều chỗ (hai màn làm bài trong `LamBai.tsx`): kiểm `count == 1` trước khi thay.
+- Thay chuỗi bằng Python `str.replace` khi chuỗi có ở nhiều chỗ (hai màn làm bài trong `LamBai.tsx`): kiểm `count == 1` trước khi thay.- Thẻ `<html>` có thuộc tính tuỳ chọn: viết liền dấu nháy (`lang="vi"@if (…) data-skin="l"@endif>`); viết có dấu cách thì khi tắt ra `<html lang="vi" >`, sáu test so nguyên chuỗi `<html lang="vi">` hỏng.
+- Màu đọc bằng `getComputedStyle` trong Chrome ra dạng `oklch(…)`, không phải `rgb(…)`: test so màu thì so hai trạng thái với nhau, đừng so với một chuỗi `rgb` cố định.
+
 **CI và máy người dùng**
 
 - `latest-ci-*.txt` trên nhánh `ci-results` là của lần chạy mới nhất, có thể là commit khác. `xem_ci.py` đã so mã commit.

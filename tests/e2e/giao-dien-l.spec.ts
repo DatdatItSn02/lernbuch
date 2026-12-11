@@ -1,0 +1,162 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+import { chupDu } from './phien';
+
+// Giao diện L, đợt 1 (docs/viec-giao-dien-l-dot-1.md, mục 3): cookie xem thử giao_dien=l đổi màu, phông, bo góc ở app học
+// và các trang Blade; bố cục chưa đổi. Không ghi dữ liệu, không đổi giao diện chung (test khác chạy song song ở giao diện cũ).
+
+const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+const TAT_CHUYEN_DONG = '*, *::before, *::after { transition: none !important; animation: none !important; }';
+
+type PlatformFont = { familyName: string; isCustomFont: boolean; glyphCount: number };
+
+async function renderedFonts(page: Page, selector: string): Promise<PlatformFont[]> {
+    const cdp = await page.context().newCDPSession(page);
+    try {
+        await cdp.send('DOM.enable');
+        await cdp.send('CSS.enable');
+        const { root } = await cdp.send('DOM.getDocument', { depth: -1 });
+        const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector });
+        const { fonts } = await cdp.send('CSS.getPlatformFontsForNode', { nodeId });
+        return fonts as PlatformFont[];
+    } finally {
+        await cdp.detach();
+    }
+}
+
+const ten = (fonts: PlatformFont[]) => fonts.map((f) => `${f.familyName}${f.isCustomFont ? '' : ' (máy)'}:${f.glyphCount}`).join(', ');
+
+async function batL(page: Page) {
+    await page.goto('/giao-dien/l');
+}
+
+async function axe(page: Page) {
+    await page.addStyleTag({ content: TAT_CHUYEN_DONG });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
+    return violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`);
+}
+
+async function kiemMan(page: Page, ten: string) {
+    await expect(page.locator('html')).toHaveAttribute('data-skin', 'l');
+    await page.evaluate(() => document.fonts.ready);
+    const tran = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect.soft(tran, `${ten}: tràn ngang ${tran}px`).toBeLessThanOrEqual(0);
+    expect.soft(await axe(page), `${ten}: axe`).toEqual([]);
+}
+
+test('phông Wix Madefor cho chữ tiếng Việt, tiếng Đức và tiêu đề; mũi tên rơi về Be Vietnam Pro', async ({ page }) => {
+    await batL(page);
+    await page.goto('/kiem-chu');
+    await expect(page.locator('html')).toHaveAttribute('data-skin', 'l');
+    await page.evaluate(async () => {
+        const them = (id: string, tag: string, chu: string, lang: string) => {
+            const n = document.createElement(tag);
+            n.id = id;
+            n.lang = lang;
+            n.textContent = chu;
+            document.body.append(n);
+        };
+        them('mau-l-vi', 'p', 'Học tiếng Đức mỗi ngày một chút, ôn đều thì nhớ lâu. Ứng dụng, ưu đãi, đường, ở, ỹ.', 'vi');
+        them('mau-l-de', 'p', 'Ich möchte zwei Brötchen. Die Straße ist schön. Äpfel, Öl, Übung, GROẞE.', 'de');
+        them('mau-l-h', 'h2', 'Chủ đề: Đồ ăn và thức uống', 'vi');
+        them('mau-l-mui', 'p', 'đi → về', 'vi');
+        await document.fonts.ready;
+    });
+
+    for (const [chon, phong] of [
+        ['#mau-l-vi', 'Wix Madefor Text'],
+        ['#mau-l-de', 'Wix Madefor Text'],
+        ['#mau-l-h', 'Wix Madefor Display'],
+    ] as const) {
+        await expect
+            .poll(async () => {
+                const f = await renderedFonts(page, chon);
+                return f.every((x) => x.isCustomFont && x.familyName.startsWith(phong)) ? '' : ten(f);
+            }, { message: chon, timeout: 15_000 })
+            .toBe('');
+    }
+
+    await expect
+        .poll(async () => {
+            const f = await renderedFonts(page, '#mau-l-mui');
+            const be = f.filter((x) => x.isCustomFont && x.familyName.startsWith('Be Vietnam Pro')).reduce((n, x) => n + x.glyphCount, 0);
+            const wix = f.some((x) => x.isCustomFont && x.familyName.startsWith('Wix Madefor Text'));
+            return be === 1 && wix ? '' : ten(f);
+        }, { timeout: 15_000 })
+        .toBe('');
+});
+
+for (const theme of ['light', 'dark'] as const) {
+    const nhan = theme === 'light' ? 'sáng' : 'tối';
+    const duoi = theme === 'light' ? 'sang' : 'toi';
+
+    test(`app học ở giao diện L (${nhan}): Hôm nay, Chủ đề, thẻ từ, Cài đặt không tràn ngang, đạt WCAG 2.2 AA`, async ({ page }, info) => {
+        await page.addInitScript((t) => {
+            window.localStorage.setItem('lernbuch.caidat.v1', JSON.stringify({ theme: t }));
+            window.localStorage.setItem('lernbuch.caidat.cho', JSON.stringify({ theme: t }));
+        }, theme);
+        await batL(page);
+
+        await page.goto('/app/hom-nay');
+        await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+        await expect(page.locator('h1').first()).toBeVisible();
+        await kiemMan(page, 'hom-nay');
+        await chupDu(page, info, `l-hom-nay-${duoi}`);
+
+        await page.goto('/app/chu-de');
+        await expect(page.locator('h1').first()).toBeVisible();
+        await kiemMan(page, 'chu-de');
+        await chupDu(page, info, `l-chu-de-${duoi}`);
+
+        await page.goto('/app/chu-de/banh-mi-tu-vung');
+        await page.getByRole('link', { name: 'das Brötchen', exact: true }).click();
+        await expect(page.locator('h1')).toHaveText('das Brötchen');
+        await kiemMan(page, 'the-tu');
+        await chupDu(page, info, `l-the-tu-${duoi}`);
+
+        await page.goto('/app/cai-dat');
+        await expect(page.locator('h1').first()).toBeVisible();
+        await kiemMan(page, 'cai-dat');
+        await chupDu(page, info, `l-cai-dat-${duoi}`);
+    });
+}
+
+test('trang chủ và trang đăng nhập ở giao diện L: không tràn ngang, đạt WCAG 2.2 AA', async ({ browser, page }, info) => {
+    await batL(page);
+    await page.goto('/');
+    await kiemMan(page, 'trang-chu');
+    await chupDu(page, info, 'l-trang-chu-sang');
+
+    // Người đã đăng nhập bị chuyển khỏi /dang-nhap: mở bằng cửa sổ chưa đăng nhập
+    const ctx = await browser.newContext({ storageState: { cookies: [], origins: [] } });
+    const khach = await ctx.newPage();
+    await batL(khach);
+    await khach.goto('/dang-nhap');
+    await expect(khach.getByRole('button', { name: 'Đăng nhập' })).toBeVisible();
+    await kiemMan(khach, 'dang-nhap');
+    await chupDu(khach, info, 'l-dang-nhap-sang');
+    await ctx.close();
+});
+
+test('màu nền thật sự đổi khi có data-skin (thuộc tính có mà CSS không áp thì hỏng); thôi xem thử thì về giao diện cũ', async ({ page }) => {
+    await page.addInitScript(() => window.localStorage.setItem('lernbuch.caidat.v1', JSON.stringify({ theme: 'light' })));
+    await batL(page);
+    await page.goto('/app/hom-nay');
+    await expect(page.locator('html')).toHaveAttribute('data-skin', 'l');
+    await page.addStyleTag({ content: TAT_CHUYEN_DONG });
+    const [nenL, nenCu] = await page.evaluate(() => {
+        const nen = () => getComputedStyle(document.body).backgroundColor;
+        const l = nen();
+        delete document.documentElement.dataset.skin;
+        const cu = nen();
+        document.documentElement.dataset.skin = 'l';
+        return [l, cu];
+    });
+    expect(nenL).not.toBe(nenCu);
+
+    await page.goto('/giao-dien/chung');
+    await page.goto('/app/hom-nay');
+    await expect(page.locator('h1').first()).toBeVisible();
+    await expect(page.locator('html')).not.toHaveAttribute('data-skin', /.*/);
+});

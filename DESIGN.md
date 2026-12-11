@@ -218,3 +218,17 @@ Do:
 - Do đặt `lang="de"` cho chữ tiếng Đức.
 - (+2 more)
 Full: .impeccable/design-full.md (read a section when you need its detail)
+
+## Giao diện L (sau công tắc `data-skin="l"`, đang làm)
+
+Bật bằng `<html data-skin="l">` (trang quản trị "Giao diện website", hoặc xem thử trên một trình duyệt ở `/giao-dien/l`). Những điều "Don't" ở trên viết cho giao diện cũ; giao diện L theo mẫu L mới (kế hoạch ngày 11/12/2026, `docs/viec-giao-dien-l.md`). Giá trị màu nằm ở `design/tokens.css`, bốn khối `[data-skin="l"…]`; mỗi khối khai đủ mọi màu, `palette_check.py` kiểm riêng từng khối.
+
+- `paper`, `sheet`: nền ngà sáng; `ink`: xanh mực đậm.
+- `tim`: ở bản sáng là xanh mực (nút chính nền xanh mực, chữ ngà); ở bản tối là màu mơ. `tim-tint`: màu mơ nhạt cho mục đang chọn.
+- `nhan`, `nhan-strong`, `on-nhan`: màu mơ đậm cho đúng một nút chính mỗi màn. Đợt 1 mới khai, chưa dùng; ở giao diện cũ bằng mực tím.
+- `pen`: cam cháy, vẫn chỉ để chấm. Lề đỏ của trang vở ẩn (lớp `lb-le`).
+- Sáu mức thuộc đi từ ngà (hạt) tới nâu đậm (quả).
+- Phông: Wix Madefor Text cho chữ thường, Wix Madefor Display cho `h1` đến `h3` và từ đang học. Ký tự hai phông này không có (`→`, `✓`) rơi về Be Vietnam Pro.
+- Bo góc 6, 12, 20px (`rounded-sm`, `md`, `lg`); bóng mềm và dài hơn.
+- Vòng tiêu điểm giữ màu xanh dương của giao diện cũ.
+
