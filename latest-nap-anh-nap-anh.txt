@@ -1,13 +1,14 @@
 workflow: nap-anh  job: nap-anh  status: success
-commit: b7975049c583ab325020d36ba9405387043e4f78  ref: main  run: 48877979055
+commit: b7975049c583ab325020d36ba9405387043e4f78  ref: main  run: 48878061269
 
 
 ----- cuối log -----
-== app:nap-anh-ngay (chay-thu), bản 20261211211644-b797504
+== app:nap-anh-ngay (ghi), bản 20261211211644-b797504
 GD: co
 +------------------+---------+---------+
 | Mã               | Kết quả | Ghi chú |
 +------------------+---------+---------+
-| suong-som-bayern | sẽ tạo  | 3 từ    |
+| suong-som-bayern | tạo mới |         |
 +------------------+---------+---------+
-Tạo mới 0, cập nhật 0, bỏ qua 0. Kho ảnh dùng 0.0 trên 200 MB.
+Tạo mới 1, cập nhật 0, bỏ qua 0. Kho ảnh dùng 0.7 trên 200 MB.
+data-tu-anh: 1; ảnh /anh-ngay/p1-hiw9bjus-1920.jpg trả 200
