@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Support\AnhNgay\AnhNgay;
 use App\Support\Goi\Goi;
 use App\Support\Goi\KhoaNoiDung;
 use App\Support\Hoc\BoThe;
@@ -15,6 +16,7 @@ use App\Support\Hoc\TamNgung;
 use App\Support\NoiDung;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
 use Illuminate\Validation\Rule;
 use stdClass;
 
@@ -30,6 +32,30 @@ class HocController extends Controller
     public function homNay(Request $request): JsonResponse
     {
         return response()->json(['data' => HomNay::cua($this->nguoiDung($request))]);
+    }
+
+    /** Ảnh hôm nay (giao diện L, đợt 3): ảnh chung của ngày theo múi giờ người học, mỗi từ kèm thẻ trùng chữ (null khi không có). */
+    public function anhHomNay(Request $request): JsonResponse
+    {
+        $user = $this->nguoiDung($request);
+        $goi = AnhNgay::homNay(AnhNgay::ngayCua(time(), $user->timezone ?: 'Asia/Ho_Chi_Minh'), App::getLocale() === 'vi' ? 'vi' : 'en');
+
+        if ($goi === null) {
+            return response()->json(['data' => null]);
+        }
+
+        $chu = array_values(array_unique(array_column($goi['words'], 'front')));
+        $the = NoiDung::cacThe($user)->whereNull('cards.owner_user_id')->whereIn('cards.front', $chu)->orderBy('cards.id')->get(NoiDung::cotTomTat());
+        $tom = collect(NoiDung::tomTat($the, $user))->keyBy('id');
+        $theoChu = [];
+
+        foreach ($the as $t) {
+            $theoChu[(string) $t->front] ??= $tom->get((int) $t->id);
+        }
+
+        $goi['words'] = array_map(fn (array $w) => [...$w, 'card' => $theoChu[$w['front']] ?? null], $goi['words']);
+
+        return response()->json(['data' => $goi]);
     }
 
     public function taoPhien(Request $request): JsonResponse

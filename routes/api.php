@@ -132,6 +132,7 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
 
     // Học: Hôm nay, phiên học, lượt chấm gửi theo lô (hàng chờ trên máy gửi lại khi có mạng)
     Route::get('hom-nay', [HocController::class, 'homNay']);
+    Route::get('anh-hom-nay', [HocController::class, 'anhHomNay']);
     Route::post('hoc/phien', [HocController::class, 'taoPhien']);
     Route::get('hoc/con-lai', [HocController::class, 'conLai']);
     // Tải một chủ đề để học khi mất mạng (app lưu trên máy)

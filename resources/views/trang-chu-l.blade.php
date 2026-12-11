@@ -2,6 +2,7 @@
      Nhánh nút và số liệu như welcome. Ảnh nền tuỳ chọn: public/anh/trang-chu-l.jpg (không có thì nền xanh mực). --}}
 @php
     use App\Http\Middleware\KhachXemThu;
+    use App\Support\AnhNgay\AnhNgay;
     use App\Support\CongKhai\CongKhai;
     use App\Support\GiaoDien;
     use App\Support\NgonNgu;
@@ -26,6 +27,8 @@
     $dayDu = $tiengDuong !== null ? CongKhai::duongChu($tiengDuong) : url('/');
     $cacTieng = collect(NgonNgu::giaoDien())->mapWithKeys(fn (string $l) => [$l => CongKhai::duongChu($l)])->all();
     $tiengGia = app()->getLocale() === 'vi' ? 'vi' : 'en';
+    // Ảnh của ngày (đợt 3) làm ảnh nền; kho chưa có ảnh thì dùng file tuỳ chọn public/anh/trang-chu-l.jpg, không có nữa thì nền trơn
+    $anhNgay = AnhNgay::homNay(AnhNgay::ngayCua(time(), (string) config('anh_ngay.mui_gio_khach')), app()->getLocale() === 'vi' ? 'vi' : 'en');
     $anh = is_file(public_path('anh/trang-chu-l.jpg')) ? asset('anh/trang-chu-l.jpg') : null;
     $nutChinh = 'inline-flex min-h-12 items-center rounded-md bg-nhan px-6 text-body font-semibold text-on-nhan transition-colors duration-200 hover:bg-nhan-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-box';
     $nutPhu = 'inline-flex min-h-12 items-center rounded-md border border-on-box/70 px-5 text-body font-semibold text-on-box transition-colors duration-200 hover:bg-on-box/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-box';
@@ -57,7 +60,10 @@
 </head>
 <body class="min-h-screen bg-paper text-ink antialiased selection:bg-tim-tint">
     <header class="relative isolate flex min-h-[34rem] flex-col justify-end overflow-hidden bg-box text-on-box md:min-h-[44rem]">
-        @if ($anh !== null)
+        @if ($anhNgay !== null)
+            <img src="{{ $anhNgay['src']['1920'] }}" srcset="{{ $anhNgay['src']['480'] }} 480w, {{ $anhNgay['src']['960'] }} 960w, {{ $anhNgay['src']['1920'] }} 1920w" sizes="100vw" alt="" fetchpriority="high" class="absolute inset-0 -z-10 size-full object-cover" style="object-position: {{ $anhNgay['focus']['x'] }}% {{ $anhNgay['focus']['y'] }}%">
+            <span aria-hidden="true" class="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-linear-to-t from-box to-transparent"></span>
+        @elseif ($anh !== null)
             <img src="{{ $anh }}" alt="" fetchpriority="high" class="absolute inset-0 -z-10 size-full object-cover">
             <span aria-hidden="true" class="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-linear-to-t from-box to-transparent"></span>
         @endif
@@ -80,6 +86,14 @@
         </div>
 
         <div class="mx-auto w-full max-w-5xl px-6 pt-32 pb-10 md:px-8 md:pb-14">
+            @if ($anhNgay !== null)
+                <p class="text-label text-on-box">{{ __('Ảnh hôm nay') }}: {{ $anhNgay['title'] }}</p>
+                <ul data-tu-anh class="mt-3 mb-6 flex flex-wrap gap-2">
+                    @foreach ($anhNgay['words'] as $tu)
+                        <li class="rounded-pill bg-paper px-3 py-1.5 text-label text-ink"><b lang="de" class="font-semibold">{{ $tu['front'] }}</b> {{ $tu['meaning'] }}</li>
+                    @endforeach
+                </ul>
+            @endif
             <h1 class="text-display font-extrabold text-balance">{{ __('Sáng mai ở Đức, bạn sẽ nói gì?') }}</h1>
             <p class="mt-4 max-w-2xl text-title">{{ __('Học tiếng Đức từ A1 đến B2: thẻ từ hiện lại đúng lúc bạn sắp quên, ngữ pháp theo chương, bài tập có chấm.') }}</p>
             <div class="mt-7 flex flex-wrap items-center gap-3">

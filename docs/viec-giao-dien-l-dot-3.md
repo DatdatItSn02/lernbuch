@@ -166,10 +166,10 @@ Chữ quản trị viết tiếng Việt thẳng trong PHP.
 
 ### Đợt đẩy 2: lệnh nạp, API, trang chủ
 
-- [ ] 4. Lệnh `app:nap-anh-ngay`, `database/data/anh-ngay.json`.
-- [ ] 5. API `anh-hom-nay`.
-- [ ] 6. Trang chủ L (mục 1.8), `lang/en.json`.
-- [ ] 7. `AnhNgayNapTest.php`, `AnhNgayApiTest.php`, thêm vào `TrangChuLTest.php` (mục 3). Đẩy, đọc CI.
+- [x] 4. Lệnh `app:nap-anh-ngay`, `database/data/anh-ngay.json`.
+- [x] 5. API `anh-hom-nay`.
+- [x] 6. Trang chủ L (mục 1.8), `lang/en.json`.
+- [x] 7. `AnhNgayNapTest.php`, `AnhNgayApiTest.php`, thêm vào `TrangChuLTest.php` (mục 3). Đẩy, đọc CI.
 
 ### Đợt đẩy 3: quản trị, deploy, tài liệu
 
