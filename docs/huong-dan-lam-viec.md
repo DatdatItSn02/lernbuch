@@ -461,6 +461,14 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Màu, phông của giao diện L | Bốn khối `[data-skin="l"…]` và khối phông, bo góc, bóng trong `design/tokens.css`; phông ở cuối `resources/css/fonts.css`; luật tiêu đề, `lb-le` ở cuối `app.css` | **Mỗi khối L khai đủ mọi màu** (khối L đứng sau `[data-theme="dark"]` nên thắng nó): thêm màu mới thì thêm vào cả bốn khối; `palette_check.py` báo "khối thiếu màu" |
 | Test | `GiaoDienTest`, `design/test_palette_check.py` (bốn test `giao_dien_l`), `tests/e2e/giao-dien-l.spec.ts` (cookie xem thử, không đổi giao diện chung) | Ảnh chụp `l-*` |
 
+**Có thêm từ đợt 2 của giao diện L** (`docs/viec-giao-dien-l-dot-2.md`)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Khung app L | `components/ShellL.tsx` (`NAV_L`, `MUC_TAI_KHOAN`), `lib/giaoDien.ts` (`laGiaoDienL`); `Shell` chọn `ShellL` hay khung cũ | Màn nào cần khác ở giao diện L thì hỏi `laGiaoDienL()` (như ô Ngữ pháp ở `BaiTap.tsx`); test: `ShellL.test.tsx`, `BaiTapL.test.tsx` |
+| Trang chủ L | `resources/views/trang-chu-l.blade.php`, `TrangChuController::view` | Ảnh nền tuỳ chọn `public/anh/trang-chu-l.jpg`; giữ dòng `Bản …` (bước deploy dò); test `TrangChuLTest` |
+| Lớp `lb-*` | cuối `resources/css/app.css`: `lb-logo` (chữ logo), `lb-dau` (đầu trang nền ngà), `lb-vo` (bỏ lề vở), `lb-le` (lề đỏ) | Chỉ có tác dụng khi `<html data-skin="l">`; giao diện cũ không đổi |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**

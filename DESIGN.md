@@ -231,4 +231,8 @@ Bật bằng `<html data-skin="l">` (trang quản trị "Giao diện website", h
 - Phông: Wix Madefor Text cho chữ thường, Wix Madefor Display cho `h1` đến `h3` và từ đang học. Ký tự hai phông này không có (`→`, `✓`) rơi về phông kế tiếp; `→` không có cả trong Be Vietnam Pro nên hiện bằng phông của máy, như ở giao diện cũ.
 - Bo góc 6, 12, 20px (`rounded-sm`, `md`, `lg`); bóng mềm và dài hơn.
 - Vòng tiêu điểm giữ màu xanh dương của giao diện cũ.
+- Khung app (`components/ShellL.tsx`, đợt 2): thanh trên nền ngà, 4 mục (Hôm nay, Chủ đề, Luyện tập, Tra từ) dạng viên thuốc, mục đang mở nền `tim-tint`; ô Tài khoản (Sổ tay, Hỏi AI, Thành tích, Cài đặt, Góp ý) là danh sách link trong `nav`, không phải `role="menu"`.
+- Điện thoại: thanh dưới 4 mục; biểu tượng của mục đang mở nằm trong viên `tim-tint`.
+- Trang chủ (`trang-chu-l.blade.php`): khối đầu trang phủ kín nền xanh mực (ảnh nền tuỳ chọn ở `public/anh/trang-chu-l.jpg`, có lớp phủ dưới chữ), thanh logo nổi nền ngà, một nút chính `nhan`.
+- Trang tài khoản, trang công khai: đầu trang nền ngà (`lb-dau`), bỏ lề vở (`lb-le`, `lb-vo`); chữ logo `lb-logo`, thay bằng logo thật khi có file.
 

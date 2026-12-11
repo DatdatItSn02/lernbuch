@@ -151,8 +151,8 @@ Chuỗi mới phải có trong `lang/en.json`: "Sáng mai ở Đức, bạn sẽ
 
 ### Đợt đẩy 3: test trình duyệt, bộ dò, tài liệu
 
-- [ ] 7. Thêm vào `tests/e2e/giao-dien-l.spec.ts` (mục 3).
-- [ ] 8. `DESIGN.md` (mục "Giao diện L": thêm 4 dòng về khung và trang chủ); bảng "**Có thêm từ đợt 2 của giao diện L**" trong `docs/huong-dan-lam-viec.md` (ba dòng: `ShellL` và `laGiaoDienL`, `trang-chu-l` và file ảnh tuỳ chọn, các lớp `lb-*`); bảng đợt trong `docs/viec-giao-dien-l.md`; dòng của mình trong `docs/phoi-hop.md`.
+- [x] 7. Thêm vào `tests/e2e/giao-dien-l.spec.ts` (mục 3).
+- [x] 8. `DESIGN.md` (mục "Giao diện L": thêm 4 dòng về khung và trang chủ); bảng "**Có thêm từ đợt 2 của giao diện L**" trong `docs/huong-dan-lam-viec.md` (ba dòng: `ShellL` và `laGiaoDienL`, `trang-chu-l` và file ảnh tuỳ chọn, các lớp `lb-*`); bảng đợt trong `docs/viec-giao-dien-l.md`; dòng của mình trong `docs/phoi-hop.md`.
 - [ ] 9. Đẩy với `[anh]`.
 - [ ] 10. Chạy `tools/tu-kiem/chay_impeccable.py` trên các trang `l-*` của `ket-qua/web/dom` (lệnh ở đầu file đó), `--out docs/impeccable-l.json`. Phát hiện chính thì sửa trong phạm vi file của đợt này; cái nào thuộc màn chưa làm lại thì ghi vào mục 5, không sửa.
 

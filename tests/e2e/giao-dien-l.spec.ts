@@ -161,3 +161,73 @@ test('màu nền thật sự đổi khi có data-skin (thuộc tính có mà CSS
     await expect(page.locator('h1').first()).toBeVisible();
     await expect(page.locator('html')).not.toHaveAttribute('data-skin', /.*/);
 });
+
+// Đợt 2 (docs/viec-giao-dien-l-dot-2.md): khung app 4 mục, ô Tài khoản, trang chủ L
+
+for (const theme of ['light', 'dark'] as const) {
+    const duoi = theme === 'light' ? 'sang' : 'toi';
+
+    test(`khung L (${duoi}): máy tính có 4 mục và ô Tài khoản dùng bằng bàn phím; điện thoại có thanh dưới 4 mục`, async ({ page }, info) => {
+        await page.addInitScript((t) => {
+            window.localStorage.setItem('lernbuch.caidat.v1', JSON.stringify({ theme: t }));
+            window.localStorage.setItem('lernbuch.caidat.cho', JSON.stringify({ theme: t }));
+        }, theme);
+        await batL(page);
+        await page.goto('/app/hom-nay');
+        await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+        await expect(page.locator('h1').first()).toBeVisible();
+
+        if (info.project.name === 'dien-thoai') {
+            const duoiNav = page.locator('nav.fixed[aria-label="Điều hướng chính"]');
+            const muc = duoiNav.getByRole('link');
+            await expect(muc).toHaveText(['Hôm nay', 'Chủ đề', 'Luyện tập', 'Tra từ']);
+            for (const cao of await muc.evaluateAll((ds) => ds.map((a) => a.getBoundingClientRect().height))) expect(cao).toBeGreaterThanOrEqual(44);
+            await muc.filter({ hasText: 'Luyện tập' }).click();
+            await expect(page).toHaveURL(/\/app\/bai-tap$/);
+            await expect(page.getByRole('heading', { level: 1, name: 'Luyện tập' })).toBeVisible();
+            await expect(page.getByRole('navigation', { name: 'Cách luyện' }).getByRole('link').first()).toHaveAttribute('href', '/app/ngu-phap');
+            await kiemMan(page, 'bai-tap');
+            await chupDu(page, info, `l-bai-tap-${duoi}`);
+            return;
+        }
+
+        const tren = page.locator('header nav[aria-label="Điều hướng chính"]');
+        await expect(tren.getByRole('link')).toHaveText(['Hôm nay', 'Chủ đề', 'Luyện tập', 'Tra từ']);
+        const nut = page.getByRole('button', { name: 'Tài khoản' });
+        await nut.focus();
+        await page.keyboard.press('Enter');
+        await expect(nut).toHaveAttribute('aria-expanded', 'true');
+        const o = page.getByRole('navigation', { name: 'Tài khoản' });
+        await expect(o).toBeVisible();
+        await kiemMan(page, 'o-tai-khoan');
+        await chupDu(page, info, `l-o-tai-khoan-${duoi}`);
+
+        await page.keyboard.press('Escape');
+        await expect(o).toHaveCount(0);
+        await expect(nut).toBeFocused();
+
+        await nut.click();
+        await o.getByRole('link', { name: 'Cài đặt' }).click();
+        await expect(page).toHaveURL(/\/app\/cai-dat$/);
+        await expect(o).toHaveCount(0);
+        await expect(nut).toHaveAttribute('aria-expanded', 'false');
+    });
+}
+
+test('trang chủ L: tiêu đề mới, không tràn ngang ở 320px, nút chính màu nhấn khác nút trên thanh nổi', async ({ page }) => {
+    await batL(page);
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('data-skin', 'l');
+    await expect(page.locator('h1')).toHaveText('Sáng mai ở Đức, bạn sẽ nói gì?');
+
+    const [chinh, thanh] = await page.evaluate(() => {
+        const nen = (e: Element | null) => (e ? getComputedStyle(e).backgroundColor : '');
+        return [nen(document.querySelector('header .mt-7 a')), nen(document.querySelector('header nav a.bg-tim'))];
+    });
+    expect(chinh).not.toBe('');
+    expect(thanh).not.toBe('');
+    expect(chinh).not.toBe(thanh);
+
+    await page.setViewportSize({ width: 320, height: 720 });
+    await kiemMan(page, 'trang-chu-320');
+});
