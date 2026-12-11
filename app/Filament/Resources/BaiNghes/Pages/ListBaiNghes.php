@@ -2,12 +2,16 @@
 
 namespace App\Filament\Resources\BaiNghes\Pages;
 
+use App\Filament\Concerns\CoNhapJson;
 use App\Filament\Resources\BaiNghes\BaiNgheResource;
+use App\Support\NhapModule\BoNhapBaiNghe;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
 
 class ListBaiNghes extends ListRecords
 {
+    use CoNhapJson;
+
     protected static string $resource = BaiNgheResource::class;
 
     public function getSubheading(): ?string
@@ -17,6 +21,6 @@ class ListBaiNghes extends ListRecords
 
     protected function getHeaderActions(): array
     {
-        return [CreateAction::make()];
+        return [...$this->nutNhapJson(new BoNhapBaiNghe), CreateAction::make()];
     }
 }

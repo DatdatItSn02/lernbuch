@@ -7,106 +7,113 @@
   "additionalProperties": false,
   "required": ["format", "version", "language", "course", "source", "generated_by"],
   "properties": {
-    "format": {"const": "lernbuch-import"},
-    "version": {"const": 1},
-    "language": {"enum": ["de"]},
-    "course": {"type": "string", "pattern": "^[a-z0-9-]{3,40}$"},
+    "format": {"description": "Luôn là \"lernbuch-import\".", "const": "lernbuch-import"},
+    "version": {"description": "Luôn là 1.", "const": 1},
+    "language": {"description": "Ngôn ngữ đang học; hiện chỉ có \"de\".", "enum": ["de"]},
+    "course": {"description": "Mã khoá học, chữ thường không dấu và gạch nối, vd \"a1-goethe\".", "type": "string", "pattern": "^[a-z0-9-]{3,40}$"},
     "source": {
+      "description": "Tài liệu gốc của file.",
       "type": "object",
       "additionalProperties": false,
       "required": ["code", "title", "kind", "license"],
       "properties": {
-        "code": {"type": "string", "pattern": "^[a-z0-9-]{3,40}$"},
-        "title": {"type": "string", "minLength": 2, "maxLength": 200},
-        "kind": {"enum": ["book", "pdf", "web", "own", "ai"]},
-        "author": {"type": "string", "maxLength": 200},
-        "publisher": {"type": "string", "maxLength": 200},
-        "year": {"type": "integer", "minimum": 1900, "maximum": 2100},
-        "license": {"enum": ["allowed", "licensed", "forbidden", "unknown"]},
-        "license_note": {"type": "string", "maxLength": 500},
-        "pages": {"type": "string", "maxLength": 60}
+        "code": {"description": "Mã nguồn, chữ thường không dấu và gạch nối; trùng mã nguồn đã có thì dùng lại nguồn đó.", "type": "string", "pattern": "^[a-z0-9-]{3,40}$"},
+        "title": {"description": "Tên tài liệu.", "type": "string", "minLength": 2, "maxLength": 200},
+        "kind": {"description": "Loại tài liệu: book, pdf, web, own (tự soạn) hoặc ai.", "enum": ["book", "pdf", "web", "own", "ai"]},
+        "author": {"description": "Tác giả (không bắt buộc).", "type": "string", "maxLength": 200},
+        "publisher": {"description": "Nhà xuất bản (không bắt buộc).", "type": "string", "maxLength": 200},
+        "year": {"description": "Năm xuất bản (không bắt buộc).", "type": "integer", "minimum": 1900, "maximum": 2100},
+        "license": {"description": "Quyền dùng: allowed, licensed, forbidden hoặc unknown; không rõ thì unknown.", "enum": ["allowed", "licensed", "forbidden", "unknown"]},
+        "license_note": {"description": "Ghi chú về quyền dùng (không bắt buộc).", "type": "string", "maxLength": 500},
+        "pages": {"description": "Các trang đã làm, vd \"12-18\".", "type": "string", "maxLength": 60}
       }
     },
     "generated_by": {
+      "description": "Công cụ đã tạo file.",
       "type": "object",
       "additionalProperties": false,
       "required": ["tool", "date"],
       "properties": {
-        "tool": {"type": "string", "maxLength": 40},
-        "model": {"type": "string", "maxLength": 60},
-        "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}
+        "tool": {"description": "Tên công cụ, vd \"claude\".", "type": "string", "maxLength": 40},
+        "model": {"description": "Tên mô hình (không bắt buộc).", "type": "string", "maxLength": 60},
+        "date": {"description": "Ngày tạo, dạng YYYY-MM-DD.", "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}
       }
     },
-    "topics": {"type": "array", "maxItems": 500, "items": {"$ref": "#/$defs/topic"}},
-    "cards": {"type": "array", "maxItems": 2000, "items": {"$ref": "#/$defs/card"}},
-    "grammar": {"type": "array", "maxItems": 200, "items": {"$ref": "#/$defs/grammar"}},
-    "exercises": {"type": "array", "maxItems": 3000, "items": {"$ref": "#/$defs/exercise"}},
-    "verbs": {"type": "array", "maxItems": 1000, "items": {"$ref": "#/$defs/verb"}}
+    "topics": {"description": "Chủ đề từ vựng mới.", "type": "array", "maxItems": 500, "items": {"$ref": "#/$defs/topic"}},
+    "cards": {"description": "Thẻ từ vựng.", "type": "array", "maxItems": 2000, "items": {"$ref": "#/$defs/card"}},
+    "grammar": {"description": "Bài ngữ pháp.", "type": "array", "maxItems": 200, "items": {"$ref": "#/$defs/grammar"}},
+    "exercises": {"description": "Bài tập.", "type": "array", "maxItems": 3000, "items": {"$ref": "#/$defs/exercise"}},
+    "verbs": {"description": "Bảng chia động từ.", "type": "array", "maxItems": 1000, "items": {"$ref": "#/$defs/verb"}}
   },
   "$defs": {
-    "key": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,63}$"},
+    "key": {"description": "Khoá ổn định: chữ thường không dấu, số và gạch nối, 3 đến 64 ký tự.", "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,63}$"},
     "ref": {"type": "string", "pattern": "^@?[a-z0-9][a-z0-9-]{2,63}$", "description": "khoá trong file, hoặc @mã của mục đã có trên web"},
-    "level": {"enum": ["A1", "A2", "B1", "B2", "C1", "C2"]},
+    "level": {"description": "Cấp độ: A1, A2, B1, B2, C1 hoặc C2.", "enum": ["A1", "A2", "B1", "B2", "C1", "C2"]},
     "origin": {"enum": ["written", "fact", "source"], "description": "written = viết mới; fact = dữ kiện từ điển; source = chép nguyên từ nguồn"},
     "example": {
+      "description": "Một câu ví dụ kèm bản dịch.",
       "type": "object",
       "additionalProperties": false,
       "required": ["de", "vi", "origin"],
       "properties": {
-        "de": {"type": "string", "minLength": 2, "maxLength": 200},
-        "vi": {"type": "string", "minLength": 1, "maxLength": 250},
-        "origin": {"$ref": "#/$defs/origin"}
+        "de": {"description": "Câu tiếng Đức có chứa từ đang học.", "type": "string", "minLength": 2, "maxLength": 200},
+        "vi": {"description": "Bản dịch tiếng Việt.", "type": "string", "minLength": 1, "maxLength": 250},
+        "origin": {"description": "Nguồn gốc của câu.", "$ref": "#/$defs/origin"}
       }
     },
     "topic": {
+      "description": "Một chủ đề từ vựng, tối đa hai tầng.",
       "type": "object",
       "additionalProperties": false,
       "required": ["key", "title_vi", "level"],
       "properties": {
-        "key": {"$ref": "#/$defs/key"},
-        "parent": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/ref"}]},
-        "title_vi": {"type": "string", "minLength": 1, "maxLength": 120},
-        "title_de": {"type": "string", "maxLength": 120},
-        "level": {"$ref": "#/$defs/level"}
+        "key": {"description": "Khoá của chủ đề.", "$ref": "#/$defs/key"},
+        "parent": {"description": "Chủ đề cha: khoá trong file hoặc @mã nhóm đã có (không bắt buộc).", "oneOf": [{"type": "null"}, {"$ref": "#/$defs/ref"}]},
+        "title_vi": {"description": "Tên tiếng Việt.", "type": "string", "minLength": 1, "maxLength": 120},
+        "title_de": {"description": "Tên tiếng Đức (không bắt buộc).", "type": "string", "maxLength": 120},
+        "level": {"description": "Cấp độ của chủ đề (không bắt buộc).", "$ref": "#/$defs/level"}
       }
     },
     "card": {
+      "description": "Một thẻ từ vựng.",
       "type": "object",
       "additionalProperties": false,
       "required": ["key", "topic", "collection", "level", "front", "meanings", "examples"],
       "properties": {
-        "key": {"$ref": "#/$defs/key"},
-        "topic": {"$ref": "#/$defs/ref"},
-        "collection": {"enum": ["vocab", "phrase", "comm", "pattern", "verbprep", "sepverb", "name"]},
-        "level": {"$ref": "#/$defs/level"},
-        "front": {"type": "string", "minLength": 1, "maxLength": 160},
-        "lemma": {"type": "string", "maxLength": 80},
-        "pos": {"enum": ["noun", "verb", "adj", "adv", "prep", "conj", "pron", "num", "phrase", "other"]},
-        "gender": {"enum": ["m", "f", "n", "pl"]},
-        "plural": {"type": "string", "maxLength": 80},
-        "forms": {"type": "object", "additionalProperties": {"type": "string", "maxLength": 80}},
+        "key": {"description": "Khoá của thẻ, vd \"de-broetchen\".", "$ref": "#/$defs/key"},
+        "topic": {"description": "Chủ đề của thẻ: khoá trong file hoặc @mã chủ đề nhỏ đã có.", "$ref": "#/$defs/ref"},
+        "collection": {"description": "Bộ thẻ: vocab, phrase, comm, pattern, verbprep, sepverb hoặc name.", "enum": ["vocab", "phrase", "comm", "pattern", "verbprep", "sepverb", "name"]},
+        "level": {"description": "Cấp độ của từ.", "$ref": "#/$defs/level"},
+        "front": {"description": "Mặt trước: từ tiếng Đức, danh từ có mạo từ (der Apfel).", "type": "string", "minLength": 1, "maxLength": 160},
+        "lemma": {"description": "Dạng gốc không mạo từ (không bắt buộc).", "type": "string", "maxLength": 80},
+        "pos": {"description": "Loại từ: noun, verb, adj, adv hoặc phrase.", "enum": ["noun", "verb", "adj", "adv", "prep", "conj", "pron", "num", "phrase", "other"]},
+        "gender": {"description": "Giống của danh từ: m, f, n hoặc pl, khớp mạo từ.", "enum": ["m", "f", "n", "pl"]},
+        "plural": {"description": "Số nhiều của danh từ (không bắt buộc).", "type": "string", "maxLength": 80},
+        "forms": {"description": "Các dạng từ khác (không bắt buộc).", "type": "object", "additionalProperties": {"type": "string", "maxLength": 80}},
         "meanings": {
+          "description": "Nghĩa theo từng tiếng, mỗi tiếng tối đa 6 nghĩa.",
           "type": "object",
           "additionalProperties": false,
           "required": ["vi"],
           "properties": {
-            "vi": {"type": "array", "minItems": 1, "maxItems": 6, "items": {"type": "string", "minLength": 1, "maxLength": 80}},
-            "en": {"type": "array", "maxItems": 6, "items": {"type": "string", "minLength": 1, "maxLength": 80}}
+            "vi": {"description": "Các nghĩa tiếng Việt, ngắn và tự nhiên.", "type": "array", "minItems": 1, "maxItems": 6, "items": {"type": "string", "minLength": 1, "maxLength": 80}},
+            "en": {"description": "Các nghĩa tiếng Anh (không bắt buộc).", "type": "array", "maxItems": 6, "items": {"type": "string", "minLength": 1, "maxLength": 80}}
           }
         },
-        "examples": {"type": "array", "minItems": 1, "maxItems": 4, "items": {"$ref": "#/$defs/example"}},
-        "note_vi": {"type": "string", "maxLength": 300},
+        "examples": {"description": "Câu ví dụ.", "type": "array", "minItems": 1, "maxItems": 4, "items": {"$ref": "#/$defs/example"}},
+        "note_vi": {"description": "Ghi chú tiếng Việt (không bắt buộc).", "type": "string", "maxLength": 300},
         "explain": {
           "description": "Lời giải thích hiện khi người học trả lời Quiz và ở mặt sau thẻ: một hai câu giúp phân biệt từ này (nghĩa đen, cách dùng, từ dễ nhầm). Tiếng nào có thì meanings phải có tiếng đó.",
           "type": "object", "additionalProperties": false,
-          "properties": {"vi": {"type": "string", "minLength": 1, "maxLength": 300}, "en": {"type": "string", "minLength": 1, "maxLength": 300}}
+          "properties": {"vi": {"description": "Lời giải thích tiếng Việt hiện sau khi người học trả lời.", "type": "string", "minLength": 1, "maxLength": 300}, "en": {"description": "Lời giải thích tiếng Anh hiện sau khi người học trả lời.", "type": "string", "minLength": 1, "maxLength": 300}}
         },
-        "tags": {"type": "array", "maxItems": 8, "items": {"type": "string", "pattern": "^[a-z0-9-]{2,30}$"}},
-        "source_ref": {"type": "string", "maxLength": 60},
-        "origin": {"$ref": "#/$defs/origin"}
+        "tags": {"description": "Nhãn tự do (không bắt buộc).", "type": "array", "maxItems": 8, "items": {"type": "string", "pattern": "^[a-z0-9-]{2,30}$"}},
+        "source_ref": {"description": "Số trang trong tài liệu gốc.", "type": "string", "maxLength": 60},
+        "origin": {"description": "Nguồn gốc của thẻ.", "$ref": "#/$defs/origin"}
       }
     },
     "block": {
+      "description": "Một khối nội dung của bài ngữ pháp.",
       "oneOf": [
         {"type": "object", "additionalProperties": false, "required": ["type", "md"],
          "properties": {"type": {"const": "text"}, "md": {"type": "string", "minLength": 1, "maxLength": 2000}}},
@@ -119,61 +126,66 @@
       ]
     },
     "grammar": {
+      "description": "Một bài ngữ pháp.",
       "type": "object",
       "additionalProperties": false,
       "required": ["key", "chapter", "level", "title_vi", "blocks"],
       "properties": {
-        "key": {"$ref": "#/$defs/key"},
-        "chapter": {"type": "string", "minLength": 1, "maxLength": 120},
-        "level": {"$ref": "#/$defs/level"},
-        "title_vi": {"type": "string", "minLength": 1, "maxLength": 160},
-        "blocks": {"type": "array", "minItems": 1, "maxItems": 40, "items": {"$ref": "#/$defs/block"}},
-        "source_ref": {"type": "string", "maxLength": 60},
-        "origin": {"$ref": "#/$defs/origin"}
+        "key": {"description": "Khoá của bài, cũng là slug trên web.", "$ref": "#/$defs/key"},
+        "chapter": {"description": "Chương ngữ pháp chứa bài.", "type": "string", "minLength": 1, "maxLength": 120},
+        "level": {"description": "Cấp độ của bài.", "$ref": "#/$defs/level"},
+        "title_vi": {"description": "Tên bài tiếng Việt.", "type": "string", "minLength": 1, "maxLength": 160},
+        "blocks": {"description": "Các khối nội dung theo thứ tự.", "type": "array", "minItems": 1, "maxItems": 40, "items": {"$ref": "#/$defs/block"}},
+        "source_ref": {"description": "Số trang trong tài liệu gốc.", "type": "string", "maxLength": 60},
+        "origin": {"description": "Nguồn gốc của bài.", "$ref": "#/$defs/origin"}
       }
     },
     "exercise": {
+      "description": "Một bài tập.",
       "type": "object",
       "additionalProperties": false,
       "required": ["key", "set", "type", "level", "prompt", "answers", "origin"],
       "properties": {
-        "key": {"$ref": "#/$defs/key"},
-        "set": {"$ref": "#/$defs/key"},
-        "type": {"enum": ["choice", "gap", "order", "translate"]},
-        "level": {"$ref": "#/$defs/level"},
-        "prompt": {"type": "string", "minLength": 2, "maxLength": 300},
-        "answers": {"type": "array", "minItems": 1, "maxItems": 6, "items": {"type": "string", "minLength": 1, "maxLength": 200}},
-        "choices": {"type": "array", "minItems": 2, "maxItems": 6, "items": {"type": "string", "minLength": 1, "maxLength": 120}},
-        "explain_vi": {"type": "string", "maxLength": 400},
-        "grammar": {"$ref": "#/$defs/ref"},
-        "source_ref": {"type": "string", "maxLength": 60},
-        "origin": {"$ref": "#/$defs/origin"}
+        "key": {"description": "Khoá của bài tập.", "$ref": "#/$defs/key"},
+        "set": {"description": "Bộ bài tập chứa bài này.", "$ref": "#/$defs/key"},
+        "type": {"description": "Dạng bài tập.", "enum": ["choice", "gap", "order", "translate"]},
+        "level": {"description": "Cấp độ của bài tập.", "$ref": "#/$defs/level"},
+        "prompt": {"description": "Đề bài; bài điền từ có chỗ trống ___.", "type": "string", "minLength": 2, "maxLength": 300},
+        "answers": {"description": "Các đáp án đúng.", "type": "array", "minItems": 1, "maxItems": 6, "items": {"type": "string", "minLength": 1, "maxLength": 200}},
+        "choices": {"description": "Các lựa chọn của bài chọn đáp án; phải chứa đáp án đúng.", "type": "array", "minItems": 2, "maxItems": 6, "items": {"type": "string", "minLength": 1, "maxLength": 120}},
+        "explain_vi": {"description": "Giải thích tiếng Việt (không bắt buộc).", "type": "string", "maxLength": 400},
+        "grammar": {"description": "Bài ngữ pháp liên quan: khoá trong file hoặc @mã (không bắt buộc).", "$ref": "#/$defs/ref"},
+        "source_ref": {"description": "Số trang trong tài liệu gốc.", "type": "string", "maxLength": 60},
+        "origin": {"description": "Nguồn gốc của bài tập.", "$ref": "#/$defs/origin"}
       }
     },
     "verb": {
+      "description": "Bảng chia một động từ.",
       "type": "object",
       "additionalProperties": false,
       "required": ["infinitive", "level", "meanings_vi", "conjugation"],
       "properties": {
-        "infinitive": {"type": "string", "pattern": "^[a-zäöüß-]{2,40}$"},
-        "level": {"$ref": "#/$defs/level"},
-        "meanings_vi": {"type": "array", "minItems": 1, "maxItems": 5, "items": {"type": "string", "maxLength": 80}},
+        "infinitive": {"description": "Động từ nguyên mẫu.", "type": "string", "pattern": "^[a-zäöüß-]{2,40}$"},
+        "level": {"description": "Cấp độ.", "$ref": "#/$defs/level"},
+        "meanings_vi": {"description": "Các nghĩa tiếng Việt.", "type": "array", "minItems": 1, "maxItems": 5, "items": {"type": "string", "maxLength": 80}},
         "conjugation": {
+          "description": "Các dạng chia.",
           "type": "object",
           "additionalProperties": false,
           "required": ["praesens", "perfekt", "praeteritum"],
           "properties": {
             "praesens": {
+              "description": "Chia ở hiện tại theo sáu ngôi.",
               "type": "object",
               "additionalProperties": false,
               "required": ["ich", "du", "er", "wir", "ihr", "sie"],
               "properties": {
-                "ich": {"type": "string"}, "du": {"type": "string"}, "er": {"type": "string"},
-                "wir": {"type": "string"}, "ihr": {"type": "string"}, "sie": {"type": "string"}
+                "ich": {"description": "Ngôi ich.", "type": "string"}, "du": {"description": "Ngôi du.", "type": "string"}, "er": {"description": "Ngôi er/sie/es.", "type": "string"},
+                "wir": {"description": "Ngôi wir.", "type": "string"}, "ihr": {"description": "Ngôi ihr.", "type": "string"}, "sie": {"description": "Ngôi sie/Sie.", "type": "string"}
               }
             },
-            "perfekt": {"type": "string", "maxLength": 60},
-            "praeteritum": {"type": "string", "maxLength": 60}
+            "perfekt": {"description": "Dạng Perfekt, vd \"hat gemacht\".", "type": "string", "maxLength": 60},
+            "praeteritum": {"description": "Dạng Präteritum, vd \"machte\".", "type": "string", "maxLength": 60}
           }
         }
       }

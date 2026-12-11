@@ -2,8 +2,10 @@
 
 namespace App\Filament\Resources\LoTrinhs\Pages;
 
+use App\Filament\Concerns\CoNhapJson;
 use App\Filament\Resources\LoTrinhs\LoTrinhResource;
 use App\Support\LoTrinh\KhungDeXuat;
+use App\Support\NhapModule\BoNhapLoTrinh;
 use Filament\Actions\Action;
 use Filament\Actions\CreateAction;
 use Filament\Notifications\Notification;
@@ -13,6 +15,8 @@ use RuntimeException;
 
 class ListLoTrinhs extends ListRecords
 {
+    use CoNhapJson;
+
     protected static string $resource = LoTrinhResource::class;
 
     protected function getHeaderActions(): array
@@ -34,6 +38,7 @@ class ListLoTrinhs extends ListRecords
 
                     Notification::make()->title($n > 0 ? "Đã thêm {$n} module nháp." : 'Khung đã có đủ, không thêm module nào.')->success()->send();
                 }),
+            ...$this->nutNhapJson(new BoNhapLoTrinh),
             CreateAction::make(),
         ];
     }

@@ -4,16 +4,19 @@ namespace App\Filament\Resources\LuotNhaps\Pages;
 
 use App\Filament\Resources\LuotNhaps\LuotNhapResource;
 use App\Models\User;
+use App\Support\NhapModule\HuongDanAi;
 use App\Support\NhapNoiDung\KiemTep;
 use App\Support\NhapNoiDung\LuotNhap;
 use Filament\Actions\Action;
 use Filament\Forms\Components\FileUpload;
 use Filament\Resources\Pages\CreateRecord;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /** Tải một file lernbuch-import lên: kiểm tra và chạy thử ngay, rồi sang trang xem của lượt. */
 class CreateLuotNhap extends CreateRecord
@@ -28,9 +31,20 @@ class CreateLuotNhap extends CreateRecord
     {
         return $schema->components([
             FileUpload::make('tep')->label('File nhập (.json, tối đa 2 MB)')
-                ->helperText('File lernbuch-import phiên bản 1, soạn theo import/huong-dan-claude.md. Mỗi file một chương, khoảng 300 thẻ.')
+                ->helperText('File lernbuch-import phiên bản 1, soạn theo nút "Hướng dẫn cho AI" ở trên. Mỗi file một chương, khoảng 300 thẻ.')
                 ->storeFiles(false)->maxSize(2048)->required()->columnSpanFull(),
         ]);
+    }
+
+    /** Hướng dẫn cho AI đủ năm phần (việc từ, nghe, đọc D1). */
+    protected function getHeaderActions(): array
+    {
+        return [
+            Action::make('huong-dan-ai')->label('Hướng dẫn cho AI')->icon(Heroicon::OutlinedDocumentText)->color('gray')
+                ->action(fn (): StreamedResponse => response()->streamDownload(function (): void {
+                    echo HuongDanAi::choLernbuchImport();
+                }, HuongDanAi::tenFile('lernbuch-import'), ['Content-Type' => 'text/markdown; charset=UTF-8'])),
+        ];
     }
 
     protected function getCreateFormAction(): Action

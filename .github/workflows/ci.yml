@@ -168,9 +168,12 @@ jobs:
             npm ci --no-audit --no-fund && npm run build
             NAME="$(date -u +%Y%m%d%H%M%S)-${GITHUB_SHA::7}"
             echo "$NAME" > RELEASE
-            tar czf "/tmp/$NAME.tgz" --exclude=./.git --exclude=./node_modules --exclude=./tests --exclude=./storage \
-              --exclude=./.github --exclude=./import --exclude=./tools --exclude=./design --exclude=./public/hot \
-              --exclude=./.env --exclude='*.md' .
+            # import/: schema, file ví dụ và hướng dẫn là nguồn của Nhập nội dung và nút "Hướng dẫn cho AI"; bỏ phần Python
+            tar cf "/tmp/$NAME.tar" --exclude=./.git --exclude=./node_modules --exclude=./tests --exclude=./storage \
+              --exclude=./.github --exclude='./import/*.py' --exclude=./import/__pycache__ --exclude=./tools --exclude=./design \
+              --exclude=./public/hot --exclude=./.env --exclude='*.md' .
+            tar rf "/tmp/$NAME.tar" ./import/huong-dan-claude.md
+            gzip -c "/tmp/$NAME.tar" > "/tmp/$NAME.tgz" && rm "/tmp/$NAME.tar"
             python3 .github/scripts/env-production.py > "/tmp/$NAME.env"
             echo "NAME=$NAME" >> "$GITHUB_ENV"
             ls -lh "/tmp/$NAME.tgz"; } 2>&1 | tee /tmp/deploy.log
