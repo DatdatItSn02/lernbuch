@@ -266,9 +266,9 @@ class NoiDungThuSeeder extends Seeder
     {
         foreach (self::GIAI_THICH_MAU as $front => $chu) {
             // So đúng từng chữ: collation của MySQL coi "zählen" và "zahlen" là một
-            $id = DB::table('cards')->whereNull('owner_user_id')->where('front', $front)->get(['id', 'front'])->firstWhere('front', $front)?->id;
+            $id = array_search($front, DB::table('cards')->whereNull('owner_user_id')->where('front', $front)->pluck('front', 'id')->all(), true);
 
-            if ($id !== null) {
+            if ($id !== false) {
                 DB::table('card_translations')->where('card_id', $id)->where('lang', 'vi')->whereNull('note')->update(['note' => $chu]);
             }
         }
