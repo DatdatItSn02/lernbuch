@@ -15,7 +15,7 @@ Từ 11/12/2026 có hai phiên Claude cùng làm trên kho này. Hai phiên khô
 | Phiên | Nhánh | Việc | File đang giữ | Từ |
 | --- | --- | --- | --- | --- |
 | Giao diện L | `work/giao-dien-l` | Làm lại giao diện theo mẫu L mới; đang ở đợt 1 (`docs/viec-giao-dien-l-dot-1.md`) | `design/**`, `resources/css/**`, `DESIGN.md`, `app/Support/GiaoDien.php` (mới), `app/Filament/Pages/TrangGiaoDien.php` (mới) | 11/12 |
-| Nội dung và luyện tập | (phiên đó ghi) | Theo người dùng: `docs/viec-tu-nghe-doc.md` (giải thích đáp án ở trắc nghiệm từ vựng, phím tắt và lời thoại ở Nghe, bốn kiểu câu hỏi ở Đọc, nhập JSON ở quản trị) | (phiên đó ghi) | |
+| Nội dung và luyện tập | `work/tu-nghe-doc` | `docs/viec-tu-nghe-doc.md`: **code xong, chờ người dùng đồng ý đưa lên `main`** (và cập nhật carbon, commonmark qua `deps/**` cho `composer audit`) | `app/Support/NhapModule/**`, `app/Filament/Concerns/CoNhapJson.php`, `app/Support/Doc/BaiDoc.php`, `app/Models/ReadingQuestion.php`, `resources/js/app/screens/nghe/LoiThoai.tsx`, `ChepChinhTa.tsx`, `components/CauHoiTracNghiem.tsx`, `components/GiaiThich.tsx`, `screens/hoc/PhienLuyen.tsx`, `import/**`, 11 trang `List*.php` của nội dung, bước Đóng gói trong `.github/workflows/ci.yml`; tài khoản thử 38 | 11/12 |
 
 ## File dùng chung: chỉ thêm, không xếp lại
 
