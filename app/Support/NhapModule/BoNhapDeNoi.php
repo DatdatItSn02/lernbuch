@@ -59,7 +59,7 @@ final class BoNhapDeNoi implements BoNhap
     {
         return [
             [
-                'title' => 'Meine Familie vorstellen', 'level' => 'A1', 'tier' => 'free', 'max_seconds' => 60,
+                'title' => 'Meine Familie vorstellen', 'level' => 'A1', 'tier' => 'free', 'max_seconds' => DeNoi::GIAY_MAX,
                 'prompt' => 'Stellen Sie Ihre Familie vor: Wer gehört dazu? Wo wohnen sie? Was machen sie gern?',
                 'prompt_note' => 'Giới thiệu gia đình: gồm những ai, sống ở đâu, thích làm gì.',
                 'points' => ['Eltern', 'Geschwister', 'Hobbys'],

@@ -1,13 +1,13 @@
 <?php
 
 use App\Models\ReadingQuestion;
+use App\Support\Nghe\LoiThoai;
 use App\Support\NhapModule\BoNhapBaiDoc;
 use App\Support\NhapModule\BoNhapBaiNghe;
 use App\Support\NhapModule\BoNhapDeLuyen;
 use App\Support\NhapModule\BoNhapDeViet;
 use App\Support\NhapModule\BoNhapLoTrinh;
 use App\Support\NhapModule\NhapModule;
-use App\Support\Nghe\LoiThoai;
 use Database\Seeders\NoiDungThuSeeder;
 use Illuminate\Support\Facades\DB;
 

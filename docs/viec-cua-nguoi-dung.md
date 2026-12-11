@@ -309,6 +309,14 @@ Claude không phải luật sư hay kế toán. Bốn câu nên hỏi: (1) thủ
 
 Tới ngày đã báo: trang Mở đủ chức năng hiện đủ ba điều kiện và nút tắt. Xem "bao nhiêu người bị ảnh hưởng" rồi bấm tắt. Bật lại lúc nào cũng được. Tuần đầu nên xem Giao dịch → Chưa khớp và hộp thư Liên hệ mỗi ngày. Nhắn Claude khi đã tắt để ghi vào báo cáo G4.
 
+## 53. Thử nhập JSON
+
+Ở một trang nội dung (vd **Nội dung → Bài đọc**): bấm **Hướng dẫn cho AI**, đưa file đó cùng tài liệu cho AI, nhận file JSON. Bấm **Nhập JSON**, chọn file, để nguyên ô "Chỉ kiểm tra, chưa ghi" và bấm Nhập; hết lỗi thì tắt ô đó, nhập lại. Mục mới là nháp: xem lại rồi xuất bản. Cách dùng đủ ở `docs/nhap-noi-dung.md`, mục "Nhập theo từng module".
+
+## 54. Khi sẵn sàng thay dữ liệu mẫu
+
+Nhắn Claude. Việc xoá dữ liệu mẫu trên web chưa làm.
+
 ## Nhắc thêm
 
 - Giao diện đăng nhập trên web thật vẫn đang tắt tạm theo yêu cầu của bạn (khách vào thẳng bằng tài khoản xem thử); bật lại theo mục 10.

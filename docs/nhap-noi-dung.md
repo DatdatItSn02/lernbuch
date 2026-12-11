@@ -68,3 +68,21 @@ Trên máy dev: `php artisan app:dich-may` (chạy thử), `php artisan app:dich
 
 **Vì sao sửa nội dung xong lại thấy tiếng Việt?** Bản dịch gắn với nguyên văn chuỗi gốc (khoá băm). Sửa một chữ trong nội dung gốc là chuỗi mới: bản dịch cũ không còn khớp nên người học thấy tiếng Việt kèm dòng "Available in Vietnamese only for now." cho tới lần chạy `dich-may` sau (hoặc tạo tay bản dịch cho chuỗi mới). Nhờ vậy không bao giờ hiện bản dịch của câu đã đổi. Chuỗi giống nhau ở nhiều chỗ ("Ví dụ") chỉ dịch và duyệt một lần.
 
+## Nhập theo từng module
+
+Mười một trang danh sách nội dung có hai nút ở đầu trang:
+
+- **Hướng dẫn cho AI**: tải file `huong-dan-ai-<mã>.md`. Đưa file này cùng tài liệu cho AI (Claude, ChatGPT…), AI trả về một file JSON. File sinh từ chính khuôn và ví dụ mà bộ nhập dùng để kiểm, nên luôn khớp với web.
+- **Nhập JSON**:
+  - Chủ đề, Thẻ, Ngữ pháp, Bộ bài tập, Động từ: nút là link tới **Tải file nhập lên** (sáu bước ở trên, file `lernbuch-import`). Hướng dẫn của mỗi trang chỉ có phần đó; trang Tải file nhập có bản đủ năm phần.
+  - Bài đọc, Bài nghe, Đề viết, Đề nói, Đề luyện, Lộ trình: mở hộp tải file ngay tại trang (file `lernbuch-module`, tối đa 2 MB). Ô **Chỉ kiểm tra, chưa ghi** bật sẵn: kiểm xong báo "sẽ tạo n mục, bỏ qua m mục đã có". Tắt ô đó rồi nhập lại để ghi.
+
+Luật của file `lernbuch-module`:
+
+- Kiểm hết rồi mới ghi; có một lỗi là không ghi gì, thông báo liệt kê 20 lỗi đầu kèm đường dẫn (vd `items/3/questions/1/answer`).
+- Chỉ tạo mới, luôn ở trạng thái nháp; không sửa, không xoá dòng đã có. Mục trùng (bài đọc, bài nghe, đề: theo tiêu đề; lộ trình: theo mã) thì bỏ qua và đếm riêng. Xuất bản bằng nút sẵn có của từng trang (luật xuất bản cũ vẫn áp dụng, vd nguồn có giấy phép).
+- `source` (không bắt buộc) là mã một nguồn đã có ở trang Nguồn; có thì mọi mục gắn nguồn đó.
+- Bài nghe chỉ nhập bài YouTube; bài dùng file âm thanh tạo tay.
+- Mỗi lần nhập thật ghi một dòng nhật ký `nhap_module.<mã>` (số tạo, số trùng, tên file).
+
+Thứ tự nhập khi dựng lại kho (vì đề luyện, lộ trình trỏ tới nội dung đã có): chủ đề, thẻ, ngữ pháp, bài tập, động từ → bài đọc, bài nghe, đề viết, đề nói → đề luyện → lộ trình. Ở đề luyện, `ref` là tên đúng của bài hay đề; ở lộ trình, ngữ pháp theo slug, chủ đề nhỏ theo `@mã`, loại khác theo tên.

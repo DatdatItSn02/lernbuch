@@ -334,9 +334,9 @@ Thứ tự nhập khi dựng lại kho: chủ đề, thẻ, ngữ pháp, bài t�
 - [x] 2. Phần A (A1, A2, chữ, test).
 - [x] 3. Phần B (máy chủ, quản trị, app, dữ liệu mẫu, test).
 - [x] 4. Phần C (máy chủ, quản trị, app, test).
-- [ ] 5. Phần D1 (`explain` ở đường nhập cũ, nút ở năm trang).
-- [ ] 6. Phần D2, D3 (bộ nhập chung, sáu module, hướng dẫn, nút, test).
-- [ ] 7. Tài khoản 38, spec trình duyệt, Impeccable, `nightly`, `dien-tap`.
+- [x] 5. Phần D1 (`explain` ở đường nhập cũ, nút ở năm trang).
+- [x] 6. Phần D2, D3 (bộ nhập chung, sáu module, hướng dẫn, nút, test).
+- [x] 7. Tài khoản 38, spec trình duyệt, Impeccable, `nightly`, `dien-tap`.
 - [ ] 8. Tài liệu, báo người dùng (mục 7).
 Mỗi bước xong thì commit, đẩy, tích ô. Phần A độc lập; phần D cần phần B (dạng câu hỏi) và phần C (trường `explain`): phần nào xanh trước có thể giao trước nếu người dùng muốn.
 
@@ -351,3 +351,13 @@ Mỗi bước xong thì commit, đẩy, tích ô. Phần A độc lập; phần 
 ## 8. Ghi chú khi làm
 
 (Opus ghi ở đây những chỗ làm khác file này và lý do.)
+
+- `BaiDocController` không đổi: `BaiDoc::chamCauHoi` đã kiểm thân câu trả lời (`choice` hoặc `order`), nên controller giữ nguyên.
+- Quiz: mỗi phiên thêm một truy vấn `AmThanh::diaChi` để mỗi đáp án có `audio` (không phải mỗi câu một truy vấn).
+- Chữ giao diện: `nghe.loiThoai` và `nghe.cham` đã có từ trước; dùng lại `loiThoai`, ô chậm ở màn lời thoại đặt tên `nghe.cheDoCham`.
+- Bài đọc mẫu "Ein Tag im Park" tạo bằng `NoiDungThuSeeder::baiDocBonLoai()` riêng (không nằm trong `baiDocMau`), để test đếm hai bài mẫu cũ không đổi.
+- Cấp độ ở năm module mới chỉ nhận `A1` đến `B2`, đúng như ô Cấp ở form của trang (`NguPhapResource::CAP`); lộ trình nhận `A0` đến `C2` (`LoTrinh::CAP`).
+- `ref` chủ đề ở lộ trình là `@mã` chủ đề nhỏ (cột Mã ở trang Chủ đề, như ô `topic` của file nhập cũ), không phải slug.
+- File nhập module dùng khoá `tier` (`free`, `premium`, mặc định premium) thay cho số `access_tier`, cho AI dễ viết.
+- Ca thử chung "lời giải thích rỗng" xoá hai tiếng của thẻ 2 thay vì gán `{}`: PHP đọc file ca thử thành mảng nên `{}` thành `[]`.
+- Đóng gói triển khai trước đây loại cả thư mục `import/`, nên Nhập nội dung trên web thật không đọc được schema. Nay giữ `import/` (schema, file ví dụ, `huong-dan-claude.md`), chỉ bỏ phần Python.

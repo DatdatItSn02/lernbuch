@@ -442,6 +442,17 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Sao lưu ra ngoài | workflow `sao-luu-ngoai.yml`, `tools/cong-beta/sao_luu_ngoai.sh` (`--tu-file` để test) | Chỉ chạy khi có secret `BACKUP_PASSPHRASE`; artifact `.gpg` giữ 30 ngày |
 | Test | `PhapLyMuaBanTest`, `BangGiaCongKhaiTest`, `BaoMoBanTest`, `DoiSoatTest`, `ThanhToanRaSoatTest`, `HieuNangG4Test`; `test_sao_luu_ngoai.py`; trình duyệt `cong-mo-ban.spec.ts` (tài khoản 37) | Tự kiểm: `tools/tu-kiem/tu_kiem_g4.py`, `docs/tu-kiem-g4.json`, báo cáo `docs/bao-cao-g4.md` |
 
+**Có thêm từ việc từ, nghe, đọc, nhập JSON** (`docs/viec-tu-nghe-doc.md`)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Phím tắt nghe | `lib/phim.ts` (`usePhimCtrl`: nhả riêng Ctrl), `components/nghe/BangPhimTat.tsx`, `ChepChinhTa.tsx` (Ctrl+Enter chậm, Esc gõ lại) | `MayPhat` có `viTriMs`, `tiepTuc` |
+| Màn lời thoại | `screens/nghe/LoiThoai.tsx` (route `nghe/:id/loi-thoai`, nạp lazy), `lib/nghe.ts` (`cauDangPhat`) | Space, ←/→, R lặp, S chậm; không ăn phím trong ô nhập, nút, `[role=group]` |
+| Bốn loại câu hỏi đọc | cột `reading_questions.type`, `items`; `ReadingQuestion::loiDang` (`LOAI`, `TFN`, `CHO_TRONG`); `BaiDoc` (`dang`, `luaChonDang`, `chamCauHoi`); `CauHoiRelationManager` (`veCot`, `veForm`); app `CauHoiTracNghiem.tsx` | `order` gửi `{question_id, order}`, xáo theo md5 và không trùng thứ tự đúng; `gap` so không phân biệt hoa thường |
+| Lời giải thích thẻ | `card_translations.note`; `NoiDung::nghiaVaGiaiThich`, `tomTat` (`explain`); `PhienHoc::dapAnNhieu` (`audio`, `explain`); `TheResource` mục "Giải thích", `EditThe::luuGiaiThich` | App: `GiaiThich.tsx`, `CauQuiz` khung mở từng đáp án; file nhập cũ `cards[].explain` |
+| Nhập theo module | `app/Support/NhapModule/` (`BoNhap`, `NhapModule::chay`, sáu `BoNhap*`, `HuongDanAi`), trait `App\Filament\Concerns\CoNhapJson` (`nutNhapJson`, `nutNhapCu`) | File `lernbuch-module` v1; chỉ tạo nháp; `NhapModule::timRef` cho `ref` |
+| Test | `BaiDocDangCauHoiTest`, `TheGiaiThichTest`, `NhapGiaiThichTest`, `NhapModuleTest`, `NhapModuleLoiTest`, `HuongDanAiTest`; trình duyệt `tu-nghe-doc.spec.ts` (tài khoản 38), `quan-tri.spec.ts` (Bài đọc) | Bài mẫu "Ein Tag im Park", ba thẻ chủ đề số đếm có lời giải thích (`NoiDungThuSeeder`) |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**
@@ -568,3 +579,5 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - Máy chủ alwaysdata có lúc chậm gấp vài chục lần (29/11: `du` mất 13 phút thay vì 11 giây, deploy bị huỷ hai lần). Lệnh chạy trên máy chủ trong deploy phải có giới hạn thời gian; deploy bị huỷ giữa chừng để lại thư mục dở trong `releases/`.
 - `xem_ci.py` chỉ đọc workflow `ci`. Workflow `windows`, `nightly`, `ai-thu`, `phat-am-thu`: đọc file `latest-<workflow>-<job>.txt` trên `ci-results`, hoặc `gh run list --workflow <tên> --limit 3`.
 - Script trong `setup\`: `.ps1` phải có BOM và CRLF, `.bat` chỉ chữ không dấu; sửa thì chạy workflow `windows`.
+- Gói triển khai (`ci.yml`, bước Đóng gói) loại `*.md`, `tests/`, `tools/`: code chạy trên máy chủ không được đọc file ở đó. `import/` được giữ (trừ `*.py`), `import/huong-dan-claude.md` thêm riêng bằng `tar rf`.
+- Ca thử chung `tests/chung/*.json` đọc ở PHP bằng `json_decode(..., true)`: `{}` thành `[]`. Ca cần đối tượng rỗng thì tạo bằng thao tác `xoa` trên đối tượng có sẵn.

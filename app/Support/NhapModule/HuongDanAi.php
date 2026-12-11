@@ -38,7 +38,7 @@ final class HuongDanAi
             '',
             '## Việc AI cần làm',
             '',
-            "Bạn soạn nội dung học tiếng Đức cho người Việt. Hãy tạo **một file JSON** định dạng `".NhapModule::DINH_DANG.'` phiên bản '.NhapModule::PHIEN_BAN.", module `{$bo->ma()}`, tối đa {$bo->toiDa()} mục. Mục nào thiếu thông tin thì hỏi lại người dùng, không đoán.",
+            'Bạn soạn nội dung học tiếng Đức cho người Việt. Hãy tạo **một file JSON** định dạng `'.NhapModule::DINH_DANG.'` phiên bản '.NhapModule::PHIEN_BAN.", module `{$bo->ma()}`, tối đa {$bo->toiDa()} mục. Mục nào thiếu thông tin thì hỏi lại người dùng, không đoán.",
             '',
             '## Khung file',
             '',

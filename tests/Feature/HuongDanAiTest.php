@@ -1,5 +1,6 @@
 <?php
 
+use App\Filament\Resources\BaiDocs\BaiDocResource;
 use App\Filament\Resources\BaiDocs\Pages\ListBaiDocs;
 use App\Filament\Resources\BaiNghes\Pages\ListBaiNghes;
 use App\Filament\Resources\BoBaiTaps\Pages\ListBoBaiTaps;
@@ -13,6 +14,7 @@ use App\Filament\Resources\LuotNhaps\LuotNhapResource;
 use App\Filament\Resources\LuotNhaps\Pages\CreateLuotNhap;
 use App\Filament\Resources\NguPhaps\Pages\ListNguPhaps;
 use App\Filament\Resources\Thes\Pages\ListThes;
+use App\Filament\Resources\Thes\TheResource;
 use App\Support\NhapModule\BoNhap;
 use App\Support\NhapModule\HuongDanAi;
 use App\Support\NhapModule\NhapModule;
@@ -152,6 +154,6 @@ it('nút Nhập JSON: file lỗi hiện lỗi, không ghi; chỉ kiểm thì kh�
 
 it('người không có quyền sửa nội dung không vào được trang (nên không thấy hai nút)', function () {
     $this->actingAs(nhanVien('support'));
-    $this->get(route('filament.admin.resources.bai-docs.index'))->assertForbidden();
-    $this->get(route('filament.admin.resources.thes.index'))->assertForbidden();
+    $this->get(BaiDocResource::getUrl('index'))->assertForbidden();
+    $this->get(TheResource::getUrl('index'))->assertForbidden();
 });
