@@ -291,3 +291,38 @@ test('Hôm nay L: ảnh của ngày, phiếu từ, màn Ảnh hôm nay, học c�
     await kiemMan(page, 'tien-do');
     await chupDu(page, info, 'l-tien-do');
 });
+
+// Đợt 4b (docs/viec-giao-dien-l-dot-4b.md): phiên học theo mẫu mới. Không chấm thẻ nào (không ghi tiến độ của người học thử dùng chung).
+for (const theme of ['light', 'dark'] as const) {
+    const duoi = theme === 'light' ? 'sang' : 'toi';
+
+    test(`phiên học L (${duoi}): Flashcard trước và sau khi lật, Quiz; đạt WCAG, không tràn ở 320px`, async ({ page }, info) => {
+        await page.addInitScript((t) => {
+            window.localStorage.setItem('lernbuch.caidat.v1', JSON.stringify({ theme: t }));
+            window.localStorage.setItem('lernbuch.caidat.cho', JSON.stringify({ theme: t }));
+        }, theme);
+        await batL(page);
+
+        await page.goto('/app/hoc');
+        await expect(page.locator('[data-the-l]')).toBeVisible();
+        await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+        await kiemMan(page, `hoc-${duoi}`);
+        await chupDu(page, info, `l-hoc-${duoi}`);
+        await page.keyboard.press('Space');
+        await expect(page.getByRole('group', { name: 'Tự chấm' })).toBeVisible();
+        await kiemMan(page, `hoc-lat-${duoi}`);
+        await chupDu(page, info, `l-hoc-lat-${duoi}`);
+        await page.setViewportSize({ width: 320, height: 720 });
+        await kiemMan(page, `hoc-lat-320-${duoi}`);
+        await page.keyboard.press('Escape');
+        await expect(page).toHaveURL(/\/app\/hom-nay$/);
+
+        await page.goto('/app/hoc?che-do=quiz');
+        await expect(page.locator('[data-the-l]')).toBeVisible();
+        await expect(page.getByRole('heading', { level: 1, name: 'Chọn nghĩa đúng' })).toBeVisible();
+        await kiemMan(page, `quiz-${duoi}`);
+        await chupDu(page, info, `l-quiz-${duoi}`);
+        await page.keyboard.press('Escape');
+        await expect(page).toHaveURL(/\/app\/hom-nay$/);
+    });
+}

@@ -4,11 +4,12 @@ import { KiemDapAn } from '../../components/ai/KiemDapAn';
 import { NutGiaiThichTu } from '../../components/ai/NutGiaiThichTu';
 import { Check, ChevronDown, X } from 'lucide-react';
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { DongDang, TuDuc } from '../../components/Article';
+import { DangTungDong, DongDang, TuDuc } from '../../components/Article';
 import { AudioButton } from '../../components/AudioButton';
 import { GiaiThich } from '../../components/GiaiThich';
 import { Kbd } from '../../components/Kbd';
 import { LevelIcon } from '../../components/LevelIcon';
+import { laGiaoDienL } from '../../lib/giaoDien';
 import type { PhienHoc, TheHoc } from '../../lib/hoc';
 import {
     chamGo,
@@ -33,6 +34,7 @@ import { useStore } from '../../state/store';
 import { t, type Khoa } from '../../i18n';
 import { BaoKetQua, Empty, Header, NutDay, Summary, ketQua, laGo, laNut, phimNghe, useGhiLuot, useLucHien, useMuiGio, useTieuDiemTiep, type Done } from './chung';
 import { flushSync } from 'react-dom';
+import { KhungTheL } from './KhungTheL';
 
 /** Thẻ sai quay lại trong phiên tối đa chừng này lần (để luyện, không tính vào tiến độ). */
 const MAX_ON_LAI = 2;
@@ -146,8 +148,13 @@ const HOI = { quiz: 'Quiz', typing: 'Typing', listening: 'Listening', sentence: 
 
 type CauProps<M> = { muc: M; langs: Langs; onCham: (id: number, diem: Diem, hienLuc: number) => void; onTiep: (diem: Diem) => void };
 
+/** Khung thẻ: giao diện L (đợt 4b) dùng KhungTheL, giao diện cũ giữ KhungTheCu. */
+function KhungThe(props: { the: TheHoc; level: number; onLai: boolean; hoi: string; children: ReactNode }) {
+    return laGiaoDienL() ? <KhungTheL {...props} /> : <KhungTheCu {...props} />;
+}
+
 /** Thẻ rút từ hộp như Flashcard: tai thẻ ghi mức, dòng chủ đề và câu hỏi. */
-function KhungThe({ the, level, onLai, hoi, children }: { the: TheHoc; level: number; onLai: boolean; hoi: string; children: ReactNode }) {
+function KhungTheCu({ the, level, onLai, hoi, children }: { the: TheHoc; level: number; onLai: boolean; hoi: string; children: ReactNode }) {
     return (
         <main className="mx-auto flex w-full max-w-[640px] flex-1 flex-col px-4 pt-6 pb-48">
             <div className="relative">
@@ -192,16 +199,21 @@ function CacNghia({ the, langs, lon = false }: { the: Pick<TheHoc, 'meanings'>; 
 
 /** Đáp án đủ thông tin sau khi trả lời: từ có mạo từ, dạng, nghĩa, câu ví dụ. */
 function DapAnThe({ the, langs, hienTu = true, sai = false, coGiaiThich = true }: { the: TheHoc; langs: Langs; hienTu?: boolean; sai?: boolean; coGiaiThich?: boolean }) {
+    const l = laGiaoDienL();
     return (
-        <div className="lb-reveal mt-6 border-t border-dashed border-line-strong pt-5">
+        <div className={`lb-reveal mt-6 border-t pt-5 ${l ? 'border-line' : 'border-dashed border-line-strong'}`}>
             {hienTu && (
                 <p className="text-title font-extrabold break-words">
                     <TuDuc the={the} />
                 </p>
             )}
-            <p className="text-ink-2">
-                <DongDang the={the} />
-            </p>
+            {l ? (
+                <DangTungDong the={the} />
+            ) : (
+                <p className="text-ink-2">
+                    <DongDang the={the} />
+                </p>
+            )}
             <div className="mt-2">
                 <CacNghia the={the} langs={langs} />
             </div>

@@ -23,7 +23,7 @@ Người dùng duyệt 11/12/2026. Kế hoạch đầy đủ và mẫu vẽ nằ
 | 3 | Ảnh mỗi ngày: bảng, lịch, kho file, API, quản trị, lệnh nạp, ảnh nền trang chủ L | `docs/viec-giao-dien-l-dot-3.md` | xong, lên `main` 12/12 (công tắc tắt) |
 | 3b | Tìm và nạp 100 ảnh mẫu kèm từ vựng (Fable làm, sau đợt 3) | `database/data/anh-ngay.json` | chờ làm (đợt 3 xong) |
 | 4 | Hôm nay mới (ảnh của ngày, đổi chế độ), màn Ảnh hôm nay, Tiến độ, số từ mới sang Cài đặt | `docs/viec-giao-dien-l-dot-4.md` | xong, lên `main` 12/12 (công tắc tắt) |
-| 4b | Phiên học theo mẫu mới: khung thẻ phẳng, Flashcard, đáp án của sáu chế độ luyện | `docs/viec-giao-dien-l-dot-4b.md` | chờ làm |
+| 4b | Phiên học theo mẫu mới: khung thẻ phẳng, Flashcard, đáp án của sáu chế độ luyện | `docs/viec-giao-dien-l-dot-4b.md` | xong trên `work/giao-dien-l` 12/12 |
 | 5 | Các màn còn lại | chưa viết | |
 | 6 | Cổng giao diện: chụp mọi màn, bộ dò, Lighthouse, bật công tắc | chưa viết | |
 

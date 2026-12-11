@@ -114,9 +114,9 @@ Thêm vào cuối `i18n/vi.ts`, `en.ts` (chỉ thêm): nhóm `hocL`: `soNhieu` "
 
 ### Đợt đẩy 2: sáu chế độ, trình duyệt, tài liệu
 
-- [ ] 5. `PhienLuyen.tsx`: `KhungThe` chọn theo giao diện, `DapAnThe`. `screens/hoc/PhienLuyenL.test.tsx` (mục 3).
-- [ ] 6. `tests/e2e/giao-dien-l.spec.ts` (mục 3).
-- [ ] 7. Tài liệu: một dòng "Phiên học L" thêm vào bảng "Có thêm từ đợt 4 của giao diện L" trong `docs/huong-dan-lam-viec.md` (đổi tên bảng thành "đợt 4 và 4b"); bảng đợt trong `docs/viec-giao-dien-l.md`; `docs/phoi-hop.md`.
+- [x] 5. `PhienLuyen.tsx`: `KhungThe` chọn theo giao diện, `DapAnThe`. `screens/hoc/PhienLuyenL.test.tsx` (mục 3).
+- [x] 6. `tests/e2e/giao-dien-l.spec.ts` (mục 3).
+- [x] 7. Tài liệu: một dòng "Phiên học L" thêm vào bảng "Có thêm từ đợt 4 của giao diện L" trong `docs/huong-dan-lam-viec.md` (đổi tên bảng thành "đợt 4 và 4b"); bảng đợt trong `docs/viec-giao-dien-l.md`; `docs/phoi-hop.md`.
 - [ ] 8. Đẩy với `[anh]`, đọc CI (php và web).
 
 ## 3. Test
@@ -155,3 +155,5 @@ Test Vitest mới đặt `document.documentElement.dataset.skin = 'l'` ở `befo
 - Fable, lúc soạn: mẫu tách mạo từ thành dòng riêng ("der, giống đực") và `h1` chỉ còn "Zug". Giữ `h1` là cả "der Zug" với mạo từ tô màu như mọi nơi khác trong app, để tên đọc ra và các test theo `h1` không đổi.
 - Fable, lúc soạn: mẫu ghi số đếm "8 trên 21"; giữ "8/21" như đang có.
 - Fable, lúc soạn: ba nút Quên, Khó, Dễ dùng cùng một kiểu viền, chỉ Tốt là nút chính (mỗi màn một nút chính); không còn phân biệt bằng màu đỏ, vàng.
+- Opus, lúc làm: test dữ liệu chấm ghi `rating: 2` cho Tốt (máy chủ đếm 0 đến 3, `SO_CHAM`), file việc ghi 3 là nhầm phím với số gửi đi.
+- Opus, lúc làm: `DangTungDong` có thuộc tính `data-dang-tung-dong` để test tìm phần dạng từ.
