@@ -18,8 +18,8 @@ Người dùng duyệt 11/12/2026. Kế hoạch đầy đủ và mẫu vẽ nằ
 | Đợt | Việc | File việc | Tình trạng |
 | --- | --- | --- | --- |
 | 0 | Vẽ nốt các màn còn lại trên canvas, người dùng duyệt | (không code) | đang làm, không chặn đợt 1 |
-| 1 | Nền: công tắc giao diện, bảng màu L (sáng, tối, tương phản cao), phông, bo góc, bóng | `docs/viec-giao-dien-l-dot-1.md` | chờ làm |
-| 2 | Khung và trang chủ: thanh trên có logo, thanh dưới 4 mục, ô tài khoản; trang chủ ảnh nền | chưa viết | |
+| 1 | Nền: công tắc giao diện, bảng màu L (sáng, tối, tương phản cao), phông, bo góc, bóng | `docs/viec-giao-dien-l-dot-1.md` | xong, lên `main` 11/12 (công tắc tắt) |
+| 2 | Khung và trang chủ: thanh trên có logo, thanh dưới 4 mục, ô tài khoản; trang chủ ảnh nền | `docs/viec-giao-dien-l-dot-2.md` | chờ làm |
 | 3 | Ảnh mỗi ngày: bảng, lịch, API, quản trị, 100 ảnh mẫu | chưa viết | |
 | 4 | Hôm nay mới, màn Tiến độ, bảy chế độ học | chưa viết | |
 | 5 | Các màn còn lại | chưa viết | |
