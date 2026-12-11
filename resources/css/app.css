@@ -113,3 +113,24 @@
 [data-skin="l"] .lb-le {
     display: none;
 }
+
+/* Giao diện L, đợt 2: chữ logo; đầu trang nền ngà và bỏ lề vở ở trang tài khoản, trang công khai */
+[data-skin="l"] .lb-logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+[data-skin="l"] .lb-dau {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    border-bottom: 1px solid var(--color-line);
+}
+
+[data-skin="l"] .lb-dau :focus-visible {
+    outline-color: var(--color-focus);
+}
+
+[data-skin="l"] .lb-vo {
+    padding-left: 1.5rem;
+}

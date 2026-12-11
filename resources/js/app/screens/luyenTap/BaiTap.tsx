@@ -1,6 +1,6 @@
 // Bài tập theo Lernbuch (viewExercises, viewPlural): ô luyện nhanh, bài theo cấp (cấp › chương › bài ngữ pháp › bộ),
 // tab Ôn tập (Từ vựng, Ngữ pháp theo chương, chọn cách chấm), trang Số nhiều.
-import { ArrowRight, BookOpenText, ClipboardCheck, Coins, Headphones, MessageSquareText, Mic, NotebookPen, PencilLine, RefreshCcw, Shuffle, Table2, Tally5, type LucideIcon } from 'lucide-react';
+import { ArrowRight, BookOpen, BookOpenText, ClipboardCheck, Coins, Headphones, MessageSquareText, Mic, NotebookPen, PencilLine, RefreshCcw, Shuffle, Table2, Tally5, type LucideIcon } from 'lucide-react';
 import { useMemo, useState, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { DauKhoa } from '../../components/Goi';
@@ -8,6 +8,7 @@ import { Choice } from '../../components/Choice';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { coTabAi } from '../../lib/ai';
+import { laGiaoDienL } from '../../lib/giaoDien';
 import { XU } from '../../lib/hoc';
 import { XU_CAU, XU_DONG_TU, docCachCham, ghiCachCham, type BoBai, type CachCham, type Chuong, type DanhSachBaiTap } from '../../lib/baiTap';
 import { tenBai } from '../../lib/nguPhap';
@@ -257,7 +258,8 @@ function TheoCap({ d, capChon, cham }: { d: DanhSachBaiTap; capChon: number[]; c
 
 export function BaiTap() {
     const coAi = coTabAi(useTaiKhoan().toi?.ai);
-    useTitle(t('khung.baiTap'));
+    const giaoDienL = laGiaoDienL();
+    useTitle(t(giaoDienL ? 'khung.luyenTap' : 'khung.baiTap'));
     const [params, setParams] = useSearchParams();
     const onTap = params.get('tab') === 'on-tap';
     const cap = docCap(params.get('cap')).filter((c) => c >= 1 && c <= 4);
@@ -279,13 +281,18 @@ export function BaiTap() {
     return (
         <Sheet className="px-5 py-6 md:px-8">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
-                <h1 className="text-headline font-bold">{t('khung.baiTap')}</h1>
+                <h1 className="text-headline font-bold">{t(giaoDienL ? 'khung.luyenTap' : 'khung.baiTap')}</h1>
                 {tk && tk.n > 0 && <p className="text-ink-2 tabular-nums">{t('baiTap.daThuoc', { done: so(tk.done), tong: so(tk.n) })}</p>}
             </div>
 
             {!onTap && (
                 <nav aria-label={t('baiTap.cachLuyen')} className="mt-5">
                     <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+                        {giaoDienL && (
+                            <li>
+                                <O to="/ngu-phap" Icon={BookOpen} ten={t('khung.nguPhap')} moTa={t('baiTap.nguPhapMoTa')} />
+                            </li>
+                        )}
                         <li>
                             <O to={`/bai-tap/lam${truyVan({ n: 15, cap: capChu })}`} Icon={Shuffle} ten={t('baiTap.luyenNhanh')} moTa={t('baiTap.luyenNhanhMoTa')} xu={XU_CAU} />
                         </li>

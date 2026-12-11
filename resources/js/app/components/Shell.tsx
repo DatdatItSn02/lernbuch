@@ -2,7 +2,9 @@ import { BookOpen, CalendarDays, CloudOff, Library, MessageCircleQuestion, Messa
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { ChoGui } from './ChoGui';
+import { ShellL } from './ShellL';
 import { coTabAi } from '../lib/ai';
+import { laGiaoDienL } from '../lib/giaoDien';
 import { useCoMang } from '../lib/mang';
 import { useTaiKhoan } from '../state/taiKhoan';
 import { t, type Khoa } from '../i18n';
@@ -25,8 +27,13 @@ const NAV: MucDieuHuong[] = [
 
 const dangMo = (m: MucDieuHuong, duong: string) => duong === m.to || duong.startsWith(`${m.to}/`) || (m.cung ?? []).some((p) => duong.startsWith(p));
 
-/** Khung app học: thanh mực tím trên cùng (điều hướng ở máy tính), thanh điều hướng dưới ở điện thoại; nội dung trên nền giấy vở. */
+/** Khung app học: giao diện L (<html data-skin="l">) dùng ShellL, còn lại khung vở cũ. */
 export function Shell({ children }: { children: ReactNode }) {
+    return laGiaoDienL() ? <ShellL>{children}</ShellL> : <ShellCu>{children}</ShellCu>;
+}
+
+/** Khung app học cũ: thanh mực tím trên cùng (điều hướng ở máy tính), thanh điều hướng dưới ở điện thoại; nội dung trên nền giấy vở. */
+function ShellCu({ children }: { children: ReactNode }) {
     const { pathname } = useLocation();
     const mainRef = useRef<HTMLElement>(null);
     const firstPath = useRef(pathname);

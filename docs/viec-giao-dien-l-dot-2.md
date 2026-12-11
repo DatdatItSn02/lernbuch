@@ -139,9 +139,9 @@ Chuỗi mới phải có trong `lang/en.json`: "Sáng mai ở Đức, bạn sẽ
 
 ### Đợt đẩy 1: khung app
 
-- [ ] 1. `lib/giaoDien.ts`, CSS mục 1.1, ba khoá chữ (`vi.ts`, `en.ts`).
-- [ ] 2. `ShellL.tsx`; `Shell.tsx` (đổi tên, thêm hàm chọn); `BaiTap.tsx` (mục 1.3).
-- [ ] 3. `ShellL.test.tsx`, test ô Ngữ pháp (mục 3). `npm run typecheck && npm run lint && npm test`. Đẩy.
+- [x] 1. `lib/giaoDien.ts`, CSS mục 1.1, ba khoá chữ (`vi.ts`, `en.ts`).
+- [x] 2. `ShellL.tsx`; `Shell.tsx` (đổi tên, thêm hàm chọn); `BaiTap.tsx` (mục 1.3).
+- [x] 3. `ShellL.test.tsx`, test ô Ngữ pháp (mục 3). `npm run typecheck && npm run lint && npm test`. Đẩy.
 
 ### Đợt đẩy 2: trang chủ, hai layout
 
@@ -203,3 +203,6 @@ Chuỗi mới phải có trong `lang/en.json`: "Sáng mai ở Đức, bạn sẽ
 - Fable, lúc soạn: bảng Tài khoản là danh sách link trong `nav`, không phải `role="menu"`: ít mã hơn và đúng với trình đọc màn hình cho điều hướng.
 - Fable, lúc soạn: ảnh nền trang chủ để ngỏ vì người dùng không muốn ghi nguồn ảnh, còn các ảnh trong mẫu vẽ buộc ghi tên tác giả. Không ảnh thì khối đầu trang là nền xanh mực.
 - Fable, lúc soạn: chữ trên ảnh nền nằm trên lớp phủ `from-box`; axe không đo được tương phản trên ảnh, nên khi có ảnh thật phải nhìn bằng mắt ở ảnh chụp.
+- Opus, lúc làm: tiêu đề `h1` của màn Bài tập cũng đổi thành "Luyện tập" ở giao diện L (không chỉ `useTitle`), để khớp tên mục trên thanh.
+- Opus, lúc làm: đóng ô Tài khoản khi đổi đường dẫn bằng cách so đường dẫn ngay lúc vẽ, không dùng effect (ESLint `react-hooks/set-state-in-effect` cấm).
+- Opus, lúc làm: test ô Ngữ pháp ở file riêng `screens/luyenTap/BaiTapL.test.tsx`; Vitest 1058 test đạt.

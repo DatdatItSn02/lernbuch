@@ -396,6 +396,8 @@ export const en: TuDien = {
         soTay: 'Notebook',
         hoiAi: 'Ask AI',
         matMang: 'Offline: you can still learn downloaded topics; your answers are sent when you are back online.',
+        luyenTap: 'Practice',
+        taiKhoan: 'Account',
     },
     chung: {
         tenApp: 'Lernbuch',
@@ -1140,6 +1142,7 @@ export const en: TuDien = {
         tienDoBo: '{done} / {n} questions mastered',
         khongCoBo: 'No exercises at this level.',
         chuaCo: 'No exercises yet. Content appears after the Lernbuch data is imported.',
+        nguPhapMoTa: 'Lessons by chapter, A1 to B2',
     },
     soNhieu: {
         moTa: 'Write the plural of nouns · {done} / {tong} mastered',

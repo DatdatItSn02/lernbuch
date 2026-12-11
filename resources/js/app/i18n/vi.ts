@@ -393,6 +393,8 @@ export const vi = {
         soTay: 'Sổ tay',
         hoiAi: 'Hỏi AI',
         matMang: 'Không có mạng: vẫn học được chủ đề đã tải về máy; lượt chấm sẽ tự gửi khi có mạng.',
+        luyenTap: 'Luyện tập',
+        taiKhoan: 'Tài khoản',
     },
     chung: {
         tenApp: 'Lernbuch',
@@ -1138,6 +1140,7 @@ export const vi = {
         tienDoBo: '{done} / {n} câu đã thuộc',
         khongCoBo: 'Không có bài nào ở cấp này.',
         chuaCo: 'Chưa có bài tập nào. Nội dung có sau khi nhập dữ liệu Lernbuch.',
+        nguPhapMoTa: 'Bài học theo chương, từ A1 đến B2',
     },
     soNhieu: {
         moTa: 'Viết dạng số nhiều của danh từ · {done} / {tong} đã thuộc',
