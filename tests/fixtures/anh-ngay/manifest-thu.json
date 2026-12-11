@@ -1,0 +1,25 @@
+[
+    {
+        "code": "thu-cay-suong",
+        "title_vi": "Rặng cây trong sương",
+        "title_en": "Trees in the morning mist",
+        "place": "Dülmen",
+        "alt_vi": "Rặng cây trụi lá in bóng trên nền bình minh có sương",
+        "alt_en": "Bare trees silhouetted against a misty sunrise",
+        "url": "tests/fixtures/anh-ngay/rong-1920.jpg",
+        "source_note": "Ảnh thử do Claude vẽ bằng mã, không lấy từ nguồn nào",
+        "focus": [62, 40],
+        "words": [
+            { "front": "der Baum", "vi": "cái cây", "en": "tree", "x": 40, "y": 30 },
+            { "front": "der Nebel", "vi": "sương mù", "en": "fog", "x": 15, "y": 70, "main": true },
+            { "front": "das Brötchen", "vi": "bánh mì tròn nhỏ", "en": "bread roll", "x": 70, "y": 60 }
+        ]
+    },
+    {
+        "code": "thu-mat-troi",
+        "title_vi": "Mặt trời mọc",
+        "alt_vi": "Mặt trời màu cam trên nền trời xanh thẫm",
+        "url": "tests/fixtures/anh-ngay/rong-2400.jpg",
+        "words": [{ "front": "die Sonne", "vi": "mặt trời" }]
+    }
+]
