@@ -131,6 +131,9 @@ class RemoteScriptsTest(unittest.TestCase):
         # Audio dùng chung cho mọi bản: public/audio của bản mới trỏ vào shared/audio
         self.assertTrue((self.app / "shared" / "audio").is_dir())
         self.assertEqual(Path(os.readlink(self.app / "releases" / name / "public" / "audio")), self.app / "shared" / "audio")
+        # Ảnh mỗi ngày cũng dùng chung: public/anh-ngay trỏ vào shared/anh-ngay
+        self.assertTrue((self.app / "shared" / "anh-ngay").is_dir())
+        self.assertEqual(Path(os.readlink(self.app / "releases" / name / "public" / "anh-ngay")), self.app / "shared" / "anh-ngay")
         con = sorted(p.name for p in (self.app / "releases").iterdir())
         # 2 bản mới nhất (ccccccc vừa chạy trước, bản mới) + bản tốt gần nhất (aaaaaaa); bbbbbbb bị xoá
         self.assertEqual(con, ["20260101000000-aaaaaaa", "20260103000000-ccccccc", name])

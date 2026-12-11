@@ -1,0 +1,66 @@
+<?php
+
+namespace App\Filament\Resources\AnhNgays\Pages;
+
+use App\Models\DailyPhoto;
+use App\Models\DailyPhotoWord;
+use App\Support\AnhNgay\KhoAnhNgay;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
+use InvalidArgumentException;
+
+/** Lưu ảnh mỗi ngày từ form: cột của ảnh, các từ (thay hết theo thứ tự), file mới tải lên (qua KhoAnhNgay, rồi xoá file tạm). */
+trait LuuAnhNgay
+{
+    /**
+     * @param  array<string, mixed>  $data
+     * @return array{0: array<string, mixed>, 1: list<array<string, mixed>>, 2: string|null}
+     */
+    private function tachDuLieu(array $data): array
+    {
+        $tu = array_values(array_filter((array) ($data['tu'] ?? []), 'is_array'));
+        $anh = $data['anh'] ?? null;
+        $anh = is_array($anh) ? (array_values($anh)[0] ?? null) : $anh;
+        unset($data['tu'], $data['anh']);
+
+        return [$data, $tu, filled($anh) ? (string) $anh : null];
+    }
+
+    /**
+     * @param  array<string, mixed>  $cot
+     * @param  list<array<string, mixed>>  $tu
+     */
+    private function luu(DailyPhoto $anh, array $cot, array $tu, ?string $tam): DailyPhoto
+    {
+        try {
+            DB::transaction(function () use ($anh, $cot, $tu, $tam): void {
+                $anh->fill($cot)->save();
+                DailyPhotoWord::query()->where('photo_id', $anh->id)->delete();
+                $daCoChinh = false;
+
+                foreach ($tu as $i => $w) {
+                    $chinh = ! $daCoChinh && ! empty($w['is_main']);
+                    $daCoChinh = $daCoChinh || $chinh;
+                    DailyPhotoWord::query()->create([
+                        'photo_id' => $anh->id, 'sort' => $i, 'front' => trim((string) $w['front']), 'meaning_vi' => trim((string) $w['meaning_vi']),
+                        'meaning_en' => filled($w['meaning_en'] ?? null) ? trim((string) $w['meaning_en']) : null,
+                        'x' => (int) ($w['x'] ?? 50), 'y' => (int) ($w['y'] ?? 50), 'is_main' => $chinh,
+                    ]);
+                }
+
+                if ($tam !== null) {
+                    KhoAnhNgay::nhan($anh, (string) Storage::disk('local')->get($tam));
+                }
+            });
+        } catch (InvalidArgumentException $e) {
+            throw ValidationException::withMessages(['data.anh' => $e->getMessage()]);
+        } finally {
+            if ($tam !== null) {
+                Storage::disk('local')->delete($tam);
+            }
+        }
+
+        return $anh->refresh();
+    }
+}

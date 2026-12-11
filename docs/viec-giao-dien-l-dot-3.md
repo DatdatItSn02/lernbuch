@@ -173,9 +173,9 @@ Chữ quản trị viết tiếng Việt thẳng trong PHP.
 
 ### Đợt đẩy 3: quản trị, deploy, tài liệu
 
-- [ ] 8. `AnhNgayResource` (ba trang: danh sách, tạo, sửa), view xem trước, trang `LichAnhNgay`.
-- [ ] 9. `deploy/remote-deploy.sh`, `deploy/test_remote.py`.
-- [ ] 10. `tests/Feature/AnhNgayQuanTriTest.php`; `.github/scripts/web-checks.sh`: sau bước tạo database thêm `php artisan app:nap-anh-ngay tests/fixtures/anh-ngay/manifest-thu.json --bat`; `tests/e2e/quan-tri.spec.ts`: thêm ba trang (`/admin/anh-ngays`, `/admin/anh-ngays/create`, `/admin/anh-ngays/lich`); `tests/e2e/giao-dien-l.spec.ts`: test trang chủ L có ảnh của ngày (mục 3).
+- [x] 8. `AnhNgayResource` (ba trang: danh sách, tạo, sửa), view xem trước, trang `LichAnhNgay`.
+- [x] 9. `deploy/remote-deploy.sh`, `deploy/test_remote.py`.
+- [x] 10. `tests/Feature/AnhNgayQuanTriTest.php`; `.github/scripts/web-checks.sh`: sau bước tạo database thêm `php artisan app:nap-anh-ngay tests/fixtures/anh-ngay/manifest-thu.json --bat`; `tests/e2e/quan-tri.spec.ts`: thêm ba trang (`/admin/anh-ngays`, `/admin/anh-ngays/create`, `/admin/anh-ngays/lich`); `tests/e2e/giao-dien-l.spec.ts`: test trang chủ L có ảnh của ngày (mục 3).
 - [ ] 11. Tài liệu: bảng "**Có thêm từ đợt 3 của giao diện L**" trong `docs/huong-dan-lam-viec.md` (bốn dòng: bảng và model; `KhoAnhNgay` và thư mục dùng chung; `AnhNgay` và hai lệnh; quản trị), bảng đợt trong `docs/viec-giao-dien-l.md`, `docs/phoi-hop.md`, một dòng trong `docs/nhap-noi-dung.md` về `app:nap-anh-ngay`.
 - [ ] 12. Đẩy với `[anh]`; chạy `dien-tap` trên nhánh, đọc báo cáo.
 

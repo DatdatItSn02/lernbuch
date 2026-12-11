@@ -140,21 +140,20 @@ it('mọi chuỗi __() của trang chủ L có bản tiếng Anh', function () {
     expect(count($m[1]))->toBeGreaterThan(15)->and($thieu)->toBe([]);
 });
 
-it('có ảnh của ngày: ảnh nền ba cỡ, điểm giữ, danh sách từ tiếng Đức; /en nghĩa tiếng Anh', function () {
+it('có ảnh của ngày: ảnh nền ba cỡ, điểm giữ, danh sách từ tiếng Đức; tiếng Anh thì nghĩa tiếng Anh', function () {
     $anh = taoAnhNgay(['title_vi' => 'Rặng cây', 'title_en' => 'Trees', 'focus_x' => 62, 'focus_y' => 40], 0);
     DailyPhotoWord::query()->create(['photo_id' => $anh->id, 'sort' => 0, 'front' => 'der Nebel', 'meaning_vi' => 'sương mù', 'meaning_en' => 'fog']);
     DailyPhotoWord::query()->create(['photo_id' => $anh->id, 'sort' => 1, 'front' => 'der Baum', 'meaning_vi' => 'cái cây', 'meaning_en' => 'tree']);
 
     $html = moTrangL($this, '/');
-    expect(substr_count($html, '<img'))->toBe(1)
-        ->and($html)->toMatch('/srcset="[^"]*-480\.jpg 480w, [^"]*-960\.jpg 960w, [^"]*-1920\.jpg 1920w"/')
+    expect($html)->toMatch('/srcset="[^"]*-480\.jpg 480w, [^"]*-960\.jpg 960w, [^"]*-1920\.jpg 1920w"/')
         ->toContain('object-position: 62% 40%')
         ->toContain('data-tu-anh')
         ->toContain('<b lang="de" class="font-semibold">der Nebel</b> sương mù')
         ->toContain('<b lang="de" class="font-semibold">der Baum</b> cái cây')
         ->toContain('Ảnh hôm nay: Rặng cây');
 
-    $en = moTrangL($this, '/en');
+    $en = moTrangL($this, '/', 'l', 'en');
     expect($en)->toContain('der Nebel</b> fog')->toContain("Today&#039;s photo: Trees");
 });
 

@@ -231,3 +231,17 @@ test('trang chủ L: tiêu đề mới, không tràn ngang ở 320px, nút chín
     await page.setViewportSize({ width: 320, height: 720 });
     await kiemMan(page, 'trang-chu-320');
 });
+
+// Đợt 3 (docs/viec-giao-dien-l-dot-3.md): ảnh mỗi ngày làm ảnh nền trang chủ L (web-checks.sh nạp hai ảnh mẫu đang bật)
+test('trang chủ L: ảnh của ngày tải được, có danh sách từ tiếng Đức, đạt WCAG, không tràn ở 320px', async ({ page }) => {
+    await batL(page);
+    await page.goto('/');
+    const anh = page.locator('header img[srcset]').first();
+    await expect(anh).toBeVisible();
+    await expect.poll(() => anh.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), { timeout: 15_000 }).toBe(true);
+    await expect(page.locator('[data-tu-anh] [lang="de"]').first()).toBeVisible();
+    await kiemMan(page, 'trang-chu-anh');
+
+    await page.setViewportSize({ width: 320, height: 720 });
+    await kiemMan(page, 'trang-chu-anh-320');
+});

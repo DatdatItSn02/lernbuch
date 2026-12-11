@@ -57,6 +57,10 @@ const MAN: [string, string, RegExp | null][] = [
     ['giao-dich', '/admin/giao-dich', /\/admin\/giao-dich\/\d+$/],
     ['ma-giam-gia', '/admin/ma-giam-gia', /\/admin\/ma-giam-gia\/\d+\/edit$/],
     ['doanh-thu', '/admin/doanh-thu', null],
+    // Giao diện L, đợt 3: ảnh mỗi ngày (web-checks.sh nạp hai ảnh mẫu đang bật); lịch chỉ mở xem
+    ['anh-ngay', '/admin/anh-ngays', /\/admin\/anh-ngays\/\d+\/edit$/],
+    ['anh-ngay-them', '/admin/anh-ngays/create', null],
+    ['lich-anh', '/admin/anh-ngays/lich', null],
 ];
 
 /** Mở trang quản trị bằng phiên của nhân viên thử, ở giao diện sáng hay tối (Filament đọc localStorage "filament:theme:mode"). */
