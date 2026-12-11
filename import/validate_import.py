@@ -48,6 +48,18 @@ def validate(data):
             else:
                 seen[k] = i
 
+    # R6: lời giải thích có ít nhất một tiếng, tiếng đó phải có nghĩa
+    for i, c in enumerate(cards):
+        ex = c.get("explain")
+        if ex is None:
+            continue
+        if not ex:
+            errors.append(_issue("error", "explain", f"cards/{i}/explain", "lời giải thích cần ít nhất một tiếng (vi hoặc en)"))
+        for lang in ex:
+            if not c["meanings"].get(lang):
+                errors.append(_issue("error", "explain", f"cards/{i}/explain/{lang}",
+                                     f"có lời giải thích tiếng {lang} nhưng meanings không có tiếng {lang}"))
+
     # R2: tham chiếu phải có trong file, hoặc bắt đầu bằng @ (mục đã có trên web, kiểm lúc nhập)
     topic_keys = {t["key"] for t in topics}
     grammar_keys = {g["key"] for g in grammar}

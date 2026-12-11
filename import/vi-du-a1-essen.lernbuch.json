@@ -36,6 +36,7 @@
       "front": "das Brötchen", "lemma": "Brötchen", "pos": "noun", "gender": "n", "plural": "die Brötchen",
       "meanings": {"vi": ["bánh mì nhỏ"], "en": ["bread roll"]},
       "examples": [{"de": "Ich möchte zwei Brötchen, bitte.", "vi": "Cho tôi hai cái bánh mì nhỏ.", "origin": "written"}],
+      "explain": {"vi": "Ổ bánh mì nhỏ, tròn, hay ăn bữa sáng. Số nhiều giống số ít: ein Brötchen, zwei Brötchen.", "en": "A small round bread roll, typical for breakfast. The plural is the same: ein Brötchen, zwei Brötchen."},
       "origin": "fact"
     },
     {
@@ -44,6 +45,7 @@
       "forms": {"er": "bestellt", "perfekt": "hat bestellt"},
       "meanings": {"vi": ["gọi món", "đặt hàng"], "en": ["to order"]},
       "examples": [{"de": "Wir möchten bestellen.", "vi": "Chúng tôi muốn gọi món.", "origin": "written"}],
+      "explain": {"vi": "Gọi món ở quán hoặc đặt hàng. Không tách: ich bestelle, ich habe bestellt (không có ge-)."},
       "origin": "fact"
     }
   ],

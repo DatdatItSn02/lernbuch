@@ -87,7 +87,9 @@ final class AnhXa
                 'note' => isset($c->note_vi) ? (string) $c->note_vi : null, 'extra' => $extra,
                 'search_text' => NoiDung::chuTim($front, $forms, $dich),
             ],
-            'con' => ['dich' => $dich, 'vi_du' => $viDu, 'dang' => $dang],
+            // Việc từ, nghe, đọc D1: lời giải thích theo tiếng (card_translations.note); file không có thì không đụng
+            'con' => ['dich' => $dich, 'vi_du' => $viDu, 'dang' => $dang, 'giai' => isset($c->explain) && $c->explain instanceof stdClass
+                ? array_filter(array_map(fn ($v) => trim((string) $v), get_object_vars($c->explain)), fn (string $v) => $v !== '') : []],
         ];
     }
 

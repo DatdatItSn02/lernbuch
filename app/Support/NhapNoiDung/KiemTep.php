@@ -112,6 +112,25 @@ final class KiemTep
             }
         }
 
+        // R6 (việc từ, nghe, đọc D1): lời giải thích có ít nhất một tiếng, tiếng đó phải có nghĩa
+        foreach ($the as $i => $c) {
+            if (! isset($c->explain) || ! $c->explain instanceof stdClass) {
+                continue;
+            }
+
+            $tieng = array_keys(get_object_vars($c->explain));
+
+            if ($tieng === []) {
+                $loi[] = self::muc('error', 'explain', "cards/{$i}/explain", 'lời giải thích cần ít nhất một tiếng (vi hoặc en)');
+            }
+
+            foreach ($tieng as $l) {
+                if (! isset($c->meanings->{$l}) || $c->meanings->{$l} === []) {
+                    $loi[] = self::muc('error', 'explain', "cards/{$i}/explain/{$l}", "có lời giải thích tiếng {$l} nhưng meanings không có tiếng {$l}");
+                }
+            }
+        }
+
         // R4: nguồn chưa có quyền thì không được chép nguyên văn
         if (in_array($data->source->license, ['unknown', 'forbidden'], true)) {
             $khongChep = function (stdClass $o, string $duong) use (&$loi): void {

@@ -266,7 +266,7 @@ final class ChayThu
                 'cards.note', 'cards.extra', 'cards.status', 'topics.code as ma_chu_de'])
             ->keyBy(fn ($c) => $c->collection.'|'.$c->card_key);
         $ids = $co->pluck('id')->map(fn ($v) => (int) $v)->all();
-        $dich = DB::table('card_translations')->whereIn('card_id', $ids)->get(['card_id', 'lang', 'meaning'])->groupBy('card_id');
+        $dich = DB::table('card_translations')->whereIn('card_id', $ids)->get(['card_id', 'lang', 'meaning', 'note'])->groupBy('card_id');
         $viDu = DB::table('card_examples')->whereIn('card_id', $ids)->orderBy('sort')->get(['card_id', 'sentence', 'translations'])->groupBy('card_id');
 
         foreach ($dsThe as $i => $c) {
@@ -277,7 +277,8 @@ final class ChayThu
             $x = AnhXa::the($c, (string) $c->{'_chu_de'});
             unset($c->{'_chu_de'});
             $coEn = isset($x['con']['dich']['en']);
-            $so = function (array $d, array $dichCua, array $viDuCua, string $trangThai) use ($coEn): array {
+            $tiengGiai = array_keys($x['con']['giai']);
+            $so = function (array $d, array $dichCua, array $viDuCua, string $trangThai, array $giaiCua = []) use ($coEn, $tiengGiai): array {
                 $extra = array_intersect_key(is_array($d['extra']) ? $d['extra'] : [], array_flip(['lemma', 'tags', 'source_ref', 'origin']));
                 $ra = [
                     'front' => $d['front'], 'article' => $d['article'], 'gender' => $d['gender'], 'pos' => $d['pos'], 'forms' => $d['forms'],
@@ -289,9 +290,13 @@ final class ChayThu
                     $ra['nghia.en'] = $dichCua['en'] ?? null;
                 }
 
+                foreach ($tiengGiai as $l) {
+                    $ra['giai_thich.'.$l] = $giaiCua[$l] ?? null;
+                }
+
                 return $ra + ['vi_du' => $viDuCua, 'status' => $trangThai];
             };
-            $moi = $so($x['dong'], $x['con']['dich'], array_map(fn ($v) => [$v['sentence'], $v['translations']['vi']], $x['con']['vi_du']), 'published');
+            $moi = $so($x['dong'], $x['con']['dich'], array_map(fn ($v) => [$v['sentence'], $v['translations']['vi']], $x['con']['vi_du']), 'published', $x['con']['giai']);
             $hien = $co[$c->collection.'|'.$c->key] ?? null;
             $cu = null;
 
@@ -301,7 +306,7 @@ final class ChayThu
                 $cu = $so([
                     'front' => $hien->front, 'article' => $hien->article, 'gender' => $hien->gender, 'pos' => $hien->pos, 'forms' => $hien->forms,
                     'level' => $hien->level, 'note' => $hien->note, 'extra' => json_decode((string) $hien->extra, true), '_chu_de' => $hien->ma_chu_de,
-                ], $dichCu, $viDuCu, (string) $hien->status);
+                ], $dichCu, $viDuCu, (string) $hien->status, collect($dich[$hien->id] ?? [])->filter(fn ($v) => $v->note !== null)->pluck('note', 'lang')->all());
             }
 
             $this->them('card', (string) $c->key, $i, $hien !== null ? (int) $hien->id : null, $x['dong'], $moi, $cu, $c, $x['con']);

@@ -96,6 +96,11 @@
         },
         "examples": {"type": "array", "minItems": 1, "maxItems": 4, "items": {"$ref": "#/$defs/example"}},
         "note_vi": {"type": "string", "maxLength": 300},
+        "explain": {
+          "description": "Lời giải thích hiện khi người học trả lời Quiz và ở mặt sau thẻ: một hai câu giúp phân biệt từ này (nghĩa đen, cách dùng, từ dễ nhầm). Tiếng nào có thì meanings phải có tiếng đó.",
+          "type": "object", "additionalProperties": false,
+          "properties": {"vi": {"type": "string", "minLength": 1, "maxLength": 300}, "en": {"type": "string", "minLength": 1, "maxLength": 300}}
+        },
         "tags": {"type": "array", "maxItems": 8, "items": {"type": "string", "pattern": "^[a-z0-9-]{2,30}$"}},
         "source_ref": {"type": "string", "maxLength": 60},
         "origin": {"$ref": "#/$defs/origin"}

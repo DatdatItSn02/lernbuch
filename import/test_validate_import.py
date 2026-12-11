@@ -154,7 +154,7 @@ class SharedCasesTest(unittest.TestCase):
 
     def test_shared_cases(self):
         cases = json.loads((HERE.parent / "tests" / "chung" / "nhap-kiem-tra.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(cases), 24)
+        self.assertEqual(len(cases), 28)
         pair = lambda ds: [list(x) for x in sorted({(i["code"], i["path"]) for i in ds})]
         for c in cases:
             with self.subTest(c["ten"]):

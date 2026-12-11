@@ -232,7 +232,7 @@ final class GhiNhap
     private function ghiCon(int $the, array $con, ?int $nguon): void
     {
         foreach ($con['dich'] as $l => $nghia) {
-            DB::table('card_translations')->insert(['card_id' => $the, 'lang' => $l, 'meaning' => $nghia, 'is_verified' => 0, 'source_id' => $nguon, 'updated_at' => $this->bay, 'updated_by' => $this->nguoi]);
+            DB::table('card_translations')->insert(['card_id' => $the, 'lang' => $l, 'meaning' => $nghia, 'note' => $con['giai'][$l] ?? null, 'is_verified' => 0, 'source_id' => $nguon, 'updated_at' => $this->bay, 'updated_by' => $this->nguoi]);
         }
 
         $this->ghiViDuVaDang($the, $con, $nguon);
@@ -369,6 +369,11 @@ final class GhiNhap
 
                 foreach ($m->data['con']['dich'] as $l => $nghia) {
                     DB::table('card_translations')->updateOrInsert(['card_id' => $id, 'lang' => $l], ['meaning' => $nghia, 'updated_at' => $this->bay, 'updated_by' => $this->nguoi]);
+                }
+
+                // Lượt nhập cũ (trước khi có lời giải thích) không có khoá giai
+                foreach ($m->data['con']['giai'] ?? [] as $l => $giai) {
+                    DB::table('card_translations')->where('card_id', $id)->where('lang', $l)->update(['note' => $giai]);
                 }
 
                 $nghiaTatCa = DB::table('card_translations')->where('card_id', $id)->pluck('meaning', 'lang')->map(fn ($v) => (string) $v)->all();

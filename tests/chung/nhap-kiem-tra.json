@@ -406,5 +406,79 @@
    ]
   ],
   "canh_bao": []
+ },
+ {
+  "ten": "lời giải thích hợp lệ",
+  "sua": [
+   {
+    "op": "dat",
+    "duong": "cards/0/explain",
+    "gia_tri": {
+     "vi": "Quả táo.",
+     "en": "An apple."
+    }
+   }
+  ],
+  "loi": [],
+  "canh_bao": []
+ },
+ {
+  "ten": "lời giải thích rỗng",
+  "sua": [
+   {
+    "op": "dat",
+    "duong": "cards/0/explain",
+    "gia_tri": {}
+   }
+  ],
+  "loi": [
+   [
+    "explain",
+    "cards/0/explain"
+   ]
+  ],
+  "canh_bao": []
+ },
+ {
+  "ten": "lời giải thích tiếng không có nghĩa",
+  "sua": [
+   {
+    "op": "xoa",
+    "duong": "cards/0/meanings/en"
+   },
+   {
+    "op": "dat",
+    "duong": "cards/0/explain",
+    "gia_tri": {
+     "en": "An apple."
+    }
+   }
+  ],
+  "loi": [
+   [
+    "explain",
+    "cards/0/explain/en"
+   ]
+  ],
+  "canh_bao": []
+ },
+ {
+  "ten": "lời giải thích quá dài",
+  "sua": [
+   {
+    "op": "dat",
+    "duong": "cards/0/explain",
+    "gia_tri": {
+     "vi": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   }
+  ],
+  "loi": [
+   [
+    "schema",
+    "cards/0/explain/vi"
+   ]
+  ],
+  "canh_bao": []
  }
 ]
