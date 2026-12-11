@@ -121,9 +121,9 @@ Thêm một mục cuối file "Giao diện L (sau công tắc `data-skin="l"`, �
 
 ### Đợt đẩy 2: công tắc
 
-- [ ] 4. `GiaoDien`, `XemThuGiaoDienController`, route, `bootstrap/app.php`, năm trang Blade (mục 1.1, 1.2).
-- [ ] 5. `TrangGiaoDien` và view (mục 1.5).
-- [ ] 6. `tests/Feature/GiaoDienTest.php` (mục 3). `php -l` các file PHP. Đẩy, đọc CI.
+- [x] 4. `GiaoDien`, `XemThuGiaoDienController`, route, `bootstrap/app.php`, năm trang Blade (mục 1.1, 1.2).
+- [x] 5. `TrangGiaoDien` và view (mục 1.5).
+- [x] 6. `tests/Feature/GiaoDienTest.php` (mục 3). `php -l` các file PHP. Đẩy, đọc CI.
 
 ### Đợt đẩy 3: test trình duyệt, tài liệu
 
@@ -173,3 +173,7 @@ Vitest: không cần test mới (chỉ thêm một lớp CSS ở `Vo.tsx`); bộ
 - Fable, lúc soạn: trang công khai không theo cookie xem thử. Muốn xem trang công khai ở giao diện L trước ngày bật thì xem trên bản chạy ở máy, không xem trên web thật.
 - Opus, lúc làm: `design/test_palette_check.py` sửa một số trong test cũ `test_doc_du_mau_sang_toi_va_mua` (39 màu thành 42), vì mục 1.3 thêm ba token `nhan` vào `@theme`. Không sửa test cũ nào khác.
 - Opus, lúc làm: máy của Claude không build được theme quản trị (thiếu `vendor/filament`); đã build riêng `app.css` và `main.tsx` để kiểm: CSS có đủ sáu khối `[data-skin=l]` và 24 phông Wix Madefor. Build đủ chạy ở CI.
+- Opus, lúc làm: nhật ký đổi giao diện ghi việc `setting.update` (như mọi công tắc trong `settings`, trang Nhật ký thao tác đã có nhãn "Sửa cài đặt") thay vì `giao_dien.doi` (chưa có nhãn, phải sửa `NhatKyResource`).
+- Opus, lúc làm: thuộc tính viết liền dấu nháy (`lang="vi"@if (…) data-skin="l"@endif>`) để khi tắt, thẻ `<html>` ra đúng như cũ (`<html lang="vi">`): sáu test cũ so nguyên chuỗi này.
+- Opus, lúc làm: thêm trang `giao-dien-website` vào danh sách màn của `tests/e2e/quan-tri.spec.ts` (chỉ mở xem, axe sáng và tối), theo luật "mọi màn mới có test axe".
+- Opus, lúc làm: lề đỏ ở trang chủ (`welcome.blade.php`) và trang công khai (`layouts/cong-khai.blade.php`) còn hiện ở giao diện L: file này chỉ cho sửa thẻ `<html>` và `theme-color` ở hai file đó; gỡ ở đợt 2 cùng bố cục trang chủ.

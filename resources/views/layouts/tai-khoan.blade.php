@@ -1,11 +1,12 @@
+@php($giaoDien = \App\Support\GiaoDien::cuaRequest(request()))
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}"@if ($giaoDien === 'l') data-skin="l"@endif>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('tieu-de') · Lernbuch</title>
     <link rel="manifest" href="/manifest.webmanifest">
-    <meta name="theme-color" content="#2d2364">
+    <meta name="theme-color" content="{{ \App\Support\GiaoDien::mauThanh($giaoDien) }}">
     @vite(['resources/css/app.css'])
 </head>
 <body class="min-h-screen bg-paper text-ink antialiased">
@@ -15,7 +16,7 @@
         </div>
     </header>
     <main class="relative mx-auto max-w-xl py-10 pr-6 pl-14 sm:py-14">
-        <span aria-hidden="true" class="absolute inset-y-0 left-8 w-[1.5px] bg-pen opacity-45"></span>
+        <span aria-hidden="true" class="lb-le absolute inset-y-0 left-8 w-[1.5px] bg-pen opacity-45"></span>
         <h1 class="text-headline font-bold">@yield('tieu-de')</h1>
         @if (session('status') && session('status') !== 'verification-link-sent')
             <p role="status" class="mt-4 rounded-md border border-line bg-tim-tint px-4 py-3 text-body">{{ session('status') }}</p>

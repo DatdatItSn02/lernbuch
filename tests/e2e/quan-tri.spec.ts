@@ -47,6 +47,8 @@ const MAN: [string, string, RegExp | null][] = [
     ['ban-dich-them', '/admin/ban-dich/create', null],
     // Chỉ mở xem, không bấm nút: đổi trạng thái đăng nhập làm hỏng các test khác đang chạy song song
     ['dang-nhap-website', '/admin/dang-nhap-website', null],
+    // Giao diện L, đợt 1: chỉ mở xem, không bấm nút (đổi giao diện chung làm lệch test khác đang chạy song song)
+    ['giao-dien-website', '/admin/giao-dien-website', null],
     // G4 tuần 1: gói và quyền lợi; mở đủ chức năng chỉ xem (không có nút tắt)
     ['goi', '/admin/goi', /\/admin\/goi\/\d+\/edit$/],
     ['mo-du-chuc-nang', '/admin/mo-du-chuc-nang', null],

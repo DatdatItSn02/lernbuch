@@ -44,7 +44,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'cache.headers:public;max_age=3600;etag',
         ]);
         // Cookie chỉ chứa mã tiếng; app học đọc bằng JS trước khi vẽ nên không mã hoá
-        $middleware->encryptCookies(except: ['ngon_ngu']);
+        $middleware->encryptCookies(except: ['ngon_ngu', 'giao_dien']);
         // Tắt nhắc học (G3 tuần 7), giữ tài khoản chờ xoá (tuần 8) từ đường dẫn có chữ ký trong thư: chữ ký thay cho mã CSRF
         $middleware->validateCsrfTokens(except: ['nhac-hoc/tat-email/*', 'tai-khoan/huy-xoa/*']);
         $middleware->alias(['da-xac-minh' => DaXacMinhEmail::class, 'ngon-ngu' => DatNgonNgu::class, 'con-hoat-dong' => ConHoatDong::class, 'khach-xem-thu' => KhachXemThu::class, 'goi' => KiemGoi::class]);

@@ -1,12 +1,13 @@
+@php($giaoDien = \App\Support\GiaoDien::cuaRequest(request()))
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}"@if ($giaoDien === 'l') data-skin="l"@endif>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Lernbuch</title>
     <link rel="manifest" href="/manifest.webmanifest">
-    <meta name="theme-color" content="#2d2364">
+    <meta name="theme-color" content="{{ \App\Support\GiaoDien::mauThanh($giaoDien) }}">
     <link rel="apple-touch-icon" href="/icons/icon-192.png">
     <script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">
         // Áp giao diện và cỡ chữ đã lưu trước khi vẽ, để người dùng giao diện tối không thấy nền sáng chớp lên

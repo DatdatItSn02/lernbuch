@@ -8,6 +8,7 @@ use App\Http\Controllers\PhapLyController;
 use App\Http\Controllers\ServiceWorkerController;
 use App\Http\Controllers\TatNhacEmailController;
 use App\Http\Controllers\TrangChuController;
+use App\Http\Controllers\XemThuGiaoDienController;
 use App\Support\NgonNgu;
 use Illuminate\Support\Facades\Route;
 
@@ -26,6 +27,9 @@ Route::view('/app/{path?}', 'app')->where('path', '.*')->middleware(['khach-xem-
 
 // Đổi tiếng ở trang chủ và các trang tài khoản (form có CSRF): ghi cookie ngon_ngu, người đã đăng nhập thì lưu vào tài khoản.
 Route::post('/ngon-ngu', DoiNgonNguController::class)->middleware('throttle:30,1')->name('ngon-ngu');
+
+// Xem thử giao diện trên trình duyệt này (giao diện L, đợt 1): ghi cookie giao_dien; "chung" xoá cookie, về giao diện chung.
+Route::get('/giao-dien/{ma}', XemThuGiaoDienController::class)->whereIn('ma', ['cu', 'l', 'chung'])->middleware('throttle:30,1,giao-dien')->name('giao-dien');
 
 // Service worker (PWA): cài được, mở app và học tiếp khi mất mạng. Không cần đăng nhập (trình duyệt tự hỏi bản mới).
 Route::get('/sw.js', ServiceWorkerController::class)->name('sw');

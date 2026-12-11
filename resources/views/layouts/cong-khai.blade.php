@@ -4,10 +4,11 @@
     $mac = $cacTieng['en'] ?? (array_values($cacTieng)[0] ?? $dayDu);
     $moTa = \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/u', ' ', $moTa)), 157);
     $nutChinh = 'inline-flex min-h-11 items-center rounded-md bg-tim px-5 text-label font-semibold text-on-tim transition-colors duration-200 hover:bg-tim-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
+    $giaoDien = \App\Support\GiaoDien::chung();
     $linkNho = 'inline-flex min-h-11 items-center text-ink-2 underline-offset-4 hover:text-tim hover:underline';
 @endphp
 <!DOCTYPE html>
-<html lang="{{ $tieng }}">
+<html lang="{{ $tieng }}"@if ($giaoDien === 'l') data-skin="l"@endif>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,7 +25,7 @@
     <meta property="og:description" content="{{ $moTa }}">
     <meta property="og:url" content="{{ $dayDu }}">
     <meta property="og:locale" content="{{ $tieng === 'vi' ? 'vi_VN' : 'en_US' }}">
-    <meta name="theme-color" content="#2d2364">
+    <meta name="theme-color" content="{{ \App\Support\GiaoDien::mauThanh($giaoDien) }}">
     <link rel="stylesheet" href="{{ \Illuminate\Support\Facades\Vite::asset('resources/css/app.css') }}">
 </head>
 <body class="min-h-screen bg-paper text-ink antialiased selection:bg-tim-tint">

@@ -2,6 +2,7 @@
     $viThuong = 'a à á ả ã ạ ă ằ ắ ẳ ẵ ặ â ầ ấ ẩ ẫ ậ b c d đ e è é ẻ ẽ ẹ ê ề ế ể ễ ệ g h i ì í ỉ ĩ ị k l m n o ò ó ỏ õ ọ ô ồ ố ổ ỗ ộ ơ ờ ớ ở ỡ ợ p q r s t u ù ú ủ ũ ụ ư ừ ứ ử ữ ự v x y ỳ ý ỷ ỹ ỵ';
     $viHoa = 'A À Á Ả Ã Ạ Ă Ằ Ắ Ẳ Ẵ Ặ Â Ầ Ấ Ẩ Ẫ Ậ B C D Đ E È É Ẻ Ẽ Ẹ Ê Ề Ế Ể Ễ Ệ G H I Ì Í Ỉ Ĩ Ị K L M N O Ò Ó Ỏ Õ Ọ Ô Ồ Ố Ổ Ỗ Ộ Ơ Ờ Ớ Ở Ỡ Ợ P Q R S T U Ù Ú Ủ Ũ Ụ Ư Ừ Ứ Ử Ữ Ự V X Y Ỳ Ý Ỷ Ỹ Ỵ';
     $viCau = 'Học tiếng Đức mỗi ngày một chút, ôn đều thì nhớ lâu.';
+    $giaoDien = \App\Support\GiaoDien::cuaRequest(request());
     $de = 'Ich möchte zwei Brötchen. Die Straße ist schön. Äpfel, Öl, Übung, Größe, GROẞE GRÜẞE. Er sagt: „Guten Morgen!“';
 
     // Mỗi vai trò chữ trong DESIGN.md; test Playwright đọc data-font để biết font phải dùng.
@@ -17,7 +18,7 @@
     ];
 @endphp
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi"@if ($giaoDien === 'l') data-skin="l"@endif>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">

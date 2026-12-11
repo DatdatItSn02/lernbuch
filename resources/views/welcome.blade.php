@@ -22,12 +22,13 @@
     $nutChinh = 'inline-flex min-h-11 items-center rounded-md bg-tim px-5 text-label font-semibold text-on-tim transition-colors duration-200 hover:bg-tim-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
     // G5 tuần 2: "/vi", "/en" là trang chủ theo tiếng (TrangChuController); "/" theo tiếng người xem
     $tiengDuong = $tiengDuong ?? null;
+    $giaoDien = \App\Support\GiaoDien::cuaRequest(request());
     $dayDu = $tiengDuong !== null ? CongKhai::duongChu($tiengDuong) : url('/');
     $cacTieng = collect(NgonNgu::giaoDien())->mapWithKeys(fn (string $l) => [$l => CongKhai::duongChu($l)])->all();
     $nutPhu = 'inline-flex min-h-11 items-center rounded-md border border-line bg-sheet px-5 text-label font-semibold text-tim transition-colors duration-200 hover:bg-tim-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
 @endphp
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}"@if ($giaoDien === 'l') data-skin="l"@endif>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -45,7 +46,7 @@
     @endforeach
     <link rel="alternate" hreflang="x-default" href="{{ url('/') }}">
     <link rel="manifest" href="/manifest.webmanifest">
-    <meta name="theme-color" content="#2d2364">
+    <meta name="theme-color" content="{{ \App\Support\GiaoDien::mauThanh($giaoDien) }}">
     @vite(['resources/css/app.css'])
 </head>
 <body class="min-h-screen bg-paper text-ink antialiased selection:bg-tim-tint">
