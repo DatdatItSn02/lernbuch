@@ -51,7 +51,7 @@ describe('Lời thoại', () => {
     };
     const ds = () => within(screen.getByRole('list', { name: 'Các câu của bài' }));
     const dangChon = () => ds().getAllByRole('listitem').findIndex((li) => li.getAttribute('aria-current') === 'true');
-    const phim = (key: string, target: EventTarget = document.body) => fireEvent.keyDown(target, { key });
+    const phim = (key: string, target: Element = document.body) => fireEvent.keyDown(target, { key });
     const bao = (audio: HTMLAudioElement, su: string) => act(() => void audio.dispatchEvent(new Event(su)));
 
     it('đủ câu, câu 1 đang chọn, chưa tự phát; bấm câu 2 thì phát từ mốc câu 2 tới hết, câu 2 được chọn; link sang chép chính tả', async () => {
