@@ -1,6 +1,7 @@
 # Ghi chú cho Claude
 
 - Trả lời người dùng bằng tiếng Việt, ngắn gọn.
+- Có hai phiên làm song song: đầu mỗi lượt làm đọc `docs/phoi-hop.md` (ai đang giữ file nào, năm quy tắc) và ghi phần mình đang giữ vào đó. Việc làm lại giao diện theo mẫu L nằm ở nhánh `work/giao-dien-l`, lộ trình `docs/viec-giao-dien-l.md`.
 - Database: không khoá ngoại; thời gian là INT Unix timestamp (`$dateFormat = 'U'`), trừ bảng của Laravel; cột audit `created_by`, `updated_by`, `deleted_by`. Nguồn gốc cấu trúc là `database/sql/schema.sql`; migration ban đầu sinh bằng `tools/schema/gen_migrations.py`, thay đổi sau này viết migration mới.
 - Viết xong chức năng nào thì tự viết test, có cả trường hợp lỗi, và chạy trước khi giao.
 - Hỏi trước khi bỏ một chức năng hay một cột dữ liệu.
