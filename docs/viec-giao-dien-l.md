@@ -24,7 +24,7 @@ Người dùng duyệt 11/12/2026. Kế hoạch đầy đủ và mẫu vẽ nằ
 | 3b | Tìm và nạp 100 ảnh mẫu kèm từ vựng (Fable làm, sau đợt 3) | `database/data/anh-ngay.json` | chờ làm (đợt 3 xong) |
 | 4 | Hôm nay mới (ảnh của ngày, đổi chế độ), màn Ảnh hôm nay, Tiến độ, số từ mới sang Cài đặt | `docs/viec-giao-dien-l-dot-4.md` | xong, lên `main` 12/12 (công tắc tắt) |
 | 4b | Phiên học theo mẫu mới: khung thẻ phẳng, Flashcard, đáp án của sáu chế độ luyện | `docs/viec-giao-dien-l-dot-4b.md` | xong, lên `main` 12/12 (công tắc tắt) |
-| 5a | Một ảnh mẫu lên web thật (workflow `nap-anh`); đầu trang Thẻ từ, cây Chủ đề, mục lục Cài đặt | `docs/viec-giao-dien-l-dot-5a.md` | phần A (ảnh mẫu) lên `main` 12/12; phần B xong trên `work/giao-dien-l` |
+| 5a | Một ảnh mẫu lên web thật (workflow `nap-anh`); đầu trang Thẻ từ, cây Chủ đề, mục lục Cài đặt | `docs/viec-giao-dien-l-dot-5a.md` | xong, lên `main` 12/12 (công tắc tắt) |
 | 5b | Các màn còn lại (Luyện tập, Tra từ, Sổ tay, Bộ thẻ, Hỏi AI, Gói, Đơn, trang công khai, thư): chờ người dùng duyệt mẫu vẽ ở đợt 0 | chưa viết | |
 | 6 | Cổng giao diện: chụp mọi màn, bộ dò, Lighthouse, bật công tắc | chưa viết | |
 
