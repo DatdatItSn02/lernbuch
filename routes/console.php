@@ -38,3 +38,6 @@ Schedule::command('app:goi-het-han')->hourlyAt(37)->withoutOverlapping(30)->name
 
 // Đối soát với SePay (cổng mở bán); tự thôi khi đối soát tắt hoặc chưa có token.
 Schedule::command('app:doi-soat-sepay')->everyThirtyMinutes()->withoutOverlapping(25)->name('doi-soat-sepay');
+
+// Giao diện L, đợt 3: xếp sẵn lịch ảnh mỗi ngày cho 14 ngày tới
+Schedule::command('app:xep-anh-ngay')->dailyAt('16:43')->name('xep-anh-ngay');

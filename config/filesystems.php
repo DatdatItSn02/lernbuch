@@ -57,6 +57,15 @@ return [
             'report' => false,
         ],
 
+        // Ảnh mỗi ngày (giao diện L, đợt 3): public/anh-ngay nối vào thư mục dùng chung trên máy chủ (còn nguyên qua các lần deploy)
+        'anh-ngay' => [
+            'driver' => 'local',
+            'root' => public_path('anh-ngay'),
+            'url' => '/anh-ngay',
+            'visibility' => 'public',
+            'throw' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

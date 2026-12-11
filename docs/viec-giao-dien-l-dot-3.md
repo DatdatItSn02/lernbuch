@@ -160,9 +160,9 @@ Chữ quản trị viết tiếng Việt thẳng trong PHP.
 
 ### Đợt đẩy 1: dữ liệu, kho file, lịch
 
-- [ ] 1. Migration, `schema.sql`, hai model, `config/anh_ngay.php`, ổ `anh-ngay`, `.gitignore`, `gd` trong `ci.yml`.
-- [ ] 2. `KhoAnhNgay`, `AnhNgay`, lệnh `app:xep-anh-ngay`, dòng lịch trong `routes/console.php`.
-- [ ] 3. `tests/Feature/AnhNgayKhoTest.php`, `AnhNgayLichTest.php` (mục 3). Đẩy, đọc CI.
+- [x] 1. Migration, `schema.sql`, hai model, `config/anh_ngay.php`, ổ `anh-ngay`, `.gitignore`, `gd` trong `ci.yml`.
+- [x] 2. `KhoAnhNgay`, `AnhNgay`, lệnh `app:xep-anh-ngay`, dòng lịch trong `routes/console.php`.
+- [x] 3. `tests/Feature/AnhNgayKhoTest.php`, `AnhNgayLichTest.php` (mục 3). Đẩy, đọc CI.
 
 ### Đợt đẩy 2: lệnh nạp, API, trang chủ
 
@@ -213,3 +213,6 @@ Mọi test có file dùng `Storage::fake('anh-ngay')`. Thiếu GD thì các test
 - Fable, lúc soạn: mẫu vẽ có kéo thả nhãn trên ảnh; đợt này nhập toạ độ bằng số và xem trước ngay trong form. Kéo thả để sau, khi người dùng dùng thử thấy cần.
 - Fable, lúc soạn: mẫu vẽ đặt nhãn từ trên ảnh nền trang chủ; trang chủ thật xếp các từ thành hàng phía trên tiêu đề, vì ảnh nền bị cắt khác nhau theo bề rộng màn hình nên toạ độ sẽ lệch.
 - Fable, lúc soạn: chưa biết máy chủ alwaysdata có GD hay không; vì vậy có đường chạy không GD và dòng báo ở trang danh sách.
+- Opus, lúc làm: `cuaNgay` ghi dòng mới bằng `insertOrIgnore` (không phải `upsert`), và thay dòng có ảnh hỏng bằng `update` có điều kiện ảnh cũ; như vậy hai yêu cầu cùng lúc thật sự đọc lại cùng một ảnh (với `upsert`, yêu cầu sau đè yêu cầu trước).
+- Opus, lúc làm: kho ít ảnh mà lịch hai phía đã kín (vd 2 ảnh, ngày giữa hai ngày đã có) thì chỉ tránh hai ngày kề; vẫn không được thì bốc trong mọi ảnh.
+- Opus, lúc làm: hàm dùng chung `taoAnhNgay()` thêm ở cuối `tests/Pest.php`; `gd` thêm cả vào job deploy của `ci.yml` (không ảnh hưởng gì).

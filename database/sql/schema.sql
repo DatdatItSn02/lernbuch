@@ -2188,3 +2188,65 @@ CREATE TABLE features (
   PRIMARY KEY (id),
   UNIQUE KEY features_name_scope_unique (name, scope)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Pennant: bật/tắt tính năng theo nhóm người dùng';
+
+-- =====================================================================
+-- Giao diện L, đợt 3: ảnh mỗi ngày
+-- =====================================================================
+
+CREATE TABLE daily_photos (
+  id           BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  code         VARCHAR(40) CHARACTER SET ascii COLLATE ascii_bin NULL COMMENT 'mã của ảnh nạp từ file; ảnh tải tay để NULL',
+  title_vi     VARCHAR(160) NOT NULL,
+  title_en     VARCHAR(160) NULL,
+  place        VARCHAR(160) NULL,
+  alt_vi       VARCHAR(300) NULL COMMENT 'mô tả ảnh cho trình đọc màn hình',
+  alt_en       VARCHAR(300) NULL,
+  file         VARCHAR(80) CHARACTER SET ascii COLLATE ascii_bin NULL COMMENT 'tên gốc, không có đuôi cỡ và đuôi file; NULL = chưa có ảnh',
+  has_sizes    TINYINT(1) NOT NULL DEFAULT 0 COMMENT '1 = có đủ ba cỡ; 0 = chỉ một file gốc',
+  width        SMALLINT UNSIGNED NULL,
+  height       SMALLINT UNSIGNED NULL,
+  bytes        INT UNSIGNED NOT NULL DEFAULT 0 COMMENT 'tổng các file',
+  focus_x      TINYINT UNSIGNED NOT NULL DEFAULT 50 COMMENT 'điểm giữ khi cắt, 0 đến 100',
+  focus_y      TINYINT UNSIGNED NOT NULL DEFAULT 50,
+  source_note  VARCHAR(500) NULL COMMENT 'ghi chú nguồn, chỉ quản trị thấy',
+  status       VARCHAR(10) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'draft' COMMENT 'draft, active, off',
+  created_at   INT UNSIGNED NULL,
+  created_by   BIGINT UNSIGNED NULL,
+  updated_at   INT UNSIGNED NULL,
+  updated_by   BIGINT UNSIGNED NULL,
+  deleted_at   INT UNSIGNED NULL,
+  deleted_by   BIGINT UNSIGNED NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_dphotos_code (code),
+  KEY ix_dphotos_status (status),
+  KEY ix_dphotos_created_by (created_by),
+  KEY ix_dphotos_updated_by (updated_by),
+  KEY ix_dphotos_deleted_by (deleted_by)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Ảnh mỗi ngày: kho ảnh';
+
+CREATE TABLE daily_photo_words (
+  id          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  photo_id    BIGINT UNSIGNED NOT NULL,
+  sort        TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  front       VARCHAR(120) NOT NULL COMMENT 'chữ tiếng Đức, có mạo từ',
+  meaning_vi  VARCHAR(160) NOT NULL,
+  meaning_en  VARCHAR(160) NULL,
+  x           TINYINT UNSIGNED NOT NULL DEFAULT 50 COMMENT 'vị trí nhãn, phần trăm của ảnh',
+  y           TINYINT UNSIGNED NOT NULL DEFAULT 50,
+  is_main     TINYINT(1) NOT NULL DEFAULT 0,
+  created_at  INT UNSIGNED NULL,
+  updated_at  INT UNSIGNED NULL,
+  PRIMARY KEY (id),
+  KEY ix_dpwords_photo (photo_id, sort)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Ảnh mỗi ngày: từ vựng trên ảnh';
+
+CREATE TABLE daily_photo_days (
+  day         INT UNSIGNED NOT NULL COMMENT 'YYYYMMDD, nhãn lịch, không theo múi giờ',
+  photo_id    BIGINT UNSIGNED NOT NULL,
+  pinned      TINYINT(1) NOT NULL DEFAULT 0,
+  created_at  INT UNSIGNED NULL,
+  updated_at  INT UNSIGNED NULL,
+  updated_by  BIGINT UNSIGNED NULL,
+  PRIMARY KEY (day),
+  KEY ix_dpdays_photo (photo_id, day)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Ảnh mỗi ngày: lịch và lịch sử';

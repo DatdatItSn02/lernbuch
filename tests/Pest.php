@@ -2,6 +2,8 @@
 
 use App\Models\ContentImport;
 use App\Models\Coupon;
+use App\Models\DailyPhoto;
+use App\Models\DailyPhotoWord;
 use App\Models\Order;
 use App\Models\User;
 use App\Support\Ai\BoNoi\BoNoiGia;
@@ -589,4 +591,19 @@ function donDaTraQuaWebhook(User $u, array $doi = []): Order
     goiSePay(thanSePay(random_int(100000, 999999999), $doi['tien'] ?? $d->total, $d->code, ['transactionDate' => now()->setTimezone('Asia/Ho_Chi_Minh')->format('Y-m-d H:i:s')]))->assertOk();
 
     return $d->fresh() ?? $d;
+}
+
+// Giao diện L, đợt 3: một ảnh mỗi ngày đang bật, có file giả (không ghi file thật), kèm $soTu từ.
+function taoAnhNgay(array $doi = [], int $soTu = 1): DailyPhoto
+{
+    $anh = DailyPhoto::query()->create([
+        'title_vi' => 'Ảnh thử '.Str::lower(Str::random(4)), 'title_en' => null, 'alt_vi' => 'Mô tả ảnh thử', 'status' => 'active', ...$doi,
+    ]);
+    $anh->forceFill(['file' => $doi['file'] ?? 'p'.$anh->id.'-thu', 'has_sizes' => true, 'width' => 1920, 'height' => 1280, 'bytes' => 1000])->save();
+
+    for ($i = 0; $i < $soTu; $i++) {
+        DailyPhotoWord::query()->create(['photo_id' => $anh->id, 'sort' => $i, 'front' => "das Wort{$i}", 'meaning_vi' => "từ {$i}", 'x' => 10 + $i, 'y' => 20 + $i]);
+    }
+
+    return $anh->refresh();
 }
