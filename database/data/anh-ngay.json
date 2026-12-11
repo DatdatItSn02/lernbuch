@@ -1,1 +1,18 @@
-[]
+[
+    {
+        "code": "suong-som-bayern",
+        "title_vi": "Buổi sáng sương mù",
+        "title_en": "Foggy morning",
+        "place": "Bayern",
+        "alt_vi": "Một chiếc ghế dài bằng gỗ màu xanh trên bãi cỏ cạnh một cái cây, trong sương sớm",
+        "alt_en": "A blue wooden bench on grass near a tree on a foggy morning",
+        "url": "https://images.unsplash.com/photo-1510731998552-80a59c730173?fm=jpg&q=80&w=2400",
+        "source_note": "Unsplash, Dominik Inmann, https://unsplash.com/photos/1bg7tYzg6BA, Unsplash License (kiểm 12/12/2026)",
+        "focus": [50, 55],
+        "words": [
+            { "front": "der Nebel", "vi": "sương mù", "en": "fog", "x": 50, "y": 22, "main": true },
+            { "front": "der Baum", "vi": "cái cây", "en": "tree", "x": 68, "y": 45 },
+            { "front": "die Bank", "vi": "ghế dài", "en": "bench", "x": 38, "y": 72 }
+        ]
+    }
+]

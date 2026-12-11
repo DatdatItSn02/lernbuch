@@ -112,8 +112,8 @@ export function MucLucTrang({ goc, nhan }: { goc: RefObject<HTMLElement | null>;
 
 ### Phần A
 
-- [ ] 1. `docs/phoi-hop.md`.
-- [ ] 2. `database/data/anh-ngay.json`, `.github/workflows/nap-anh.yml`, dòng tài liệu. Đẩy, CI xanh.
+- [x] 1. `docs/phoi-hop.md`.
+- [x] 2. `database/data/anh-ngay.json`, `.github/workflows/nap-anh.yml`, dòng tài liệu. Đẩy, CI xanh.
 - [ ] 3. Đưa lên `main`, chờ deploy; chạy `nap-anh` `chay-thu` rồi `ghi`; đọc log (A.3). Báo người dùng 3 dòng.
 
 ### Phần B

@@ -1,0 +1,58 @@
+name: nap-anh
+
+# Nạp database/data/anh-ngay.json vào kho Ảnh mỗi ngày của web thật (giao diện L, đợt 5a) bằng php artisan app:nap-anh-ngay
+# trên alwaysdata. Bấm chạy ở Actions → nap-anh → Run workflow. chay-thu (mặc định): chỉ in sẽ làm gì. ghi: tải ảnh, tạo bản
+# ghi và bật ảnh đủ điều kiện (chạy lại không tạo thêm, không tải lại). Báo cáo ghi vào nhánh ci-results (latest-nap-anh-nap-anh.txt).
+on:
+  workflow_dispatch:
+    inputs:
+      che_do:
+        description: 'chay-thu: chỉ in sẽ làm gì; ghi: nạp và bật ảnh trên web thật'
+        type: choice
+        options: [chay-thu, ghi]
+        default: chay-thu
+
+permissions:
+  contents: write   # chỉ để ghi kết quả vào nhánh ci-results
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  nap-anh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SSH_HOST: ssh-lernbuch.alwaysdata.net
+      SSH_USER: lernbuch
+      SITE_URL: https://lernbuch.alwaysdata.net
+      CHE_DO: ${{ inputs.che_do }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Nạp khoá SSH
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.ALWAYSDATA_SSH_KEY }}" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+      - name: Chạy app:nap-anh-ngay trên máy chủ
+        run: |
+          set -o pipefail
+          co="--thu"; [ "$CHE_DO" = ghi ] && co="--bat"
+          echo "== app:nap-anh-ngay ($CHE_DO), bản $(ssh "$SSH_USER@$SSH_HOST" 'basename "$(readlink -f ~/lernbuch/current)"')" | tee /tmp/nap-anh.log
+          ssh "$SSH_USER@$SSH_HOST" "php -r 'echo extension_loaded(\"gd\") ? \"GD: co\" : \"GD: khong\";'; echo" 2>&1 | tee -a /tmp/nap-anh.log
+          ssh "$SSH_USER@$SSH_HOST" "php ~/lernbuch/current/artisan app:nap-anh-ngay $co -n" 2>&1 | tee -a /tmp/nap-anh.log
+      - name: Kiểm trang chủ L có ảnh của ngày
+        if: inputs.che_do == 'ghi'
+        run: |
+          trang=$(curl -sS --max-time 20 -H 'Cookie: giao_dien=l' "$SITE_URL/")
+          so=$(printf '%s' "$trang" | grep -c 'data-tu-anh' || true)
+          anh=$(printf '%s' "$trang" | grep -o '/anh-ngay/[A-Za-z0-9._-]*\.jpg' | head -1)
+          ma=$([ -n "$anh" ] && curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "$SITE_URL$anh" || echo "-")
+          echo "data-tu-anh: $so; ảnh $anh trả $ma" | tee -a /tmp/nap-anh.log
+          [ "$so" -ge 1 ] && [ "$ma" = 200 ]
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/report.sh nap-anh "${{ job.status }}" /tmp/nap-anh.log
