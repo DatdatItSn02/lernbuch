@@ -131,3 +131,41 @@ for (const theme of ['light', 'dark'] as const) {
         }
     });
 }
+
+// Việc từ, nghe, đọc D: trang Bài đọc có hai nút; tải hướng dẫn cho AI; nhập một file ở chế độ chỉ kiểm (không ghi gì).
+test('Bài đọc: nút Hướng dẫn cho AI tải file .md; Nhập JSON chỉ kiểm báo số mục sẽ tạo', async ({ page }) => {
+    const loi: string[] = [];
+    page.on('pageerror', (e) => loi.push(String(e)));
+    await moQuanTri(page, 'light');
+    await page.goto('/admin/bai-doc');
+    await expect(page.getByRole('button', { name: 'Nhập JSON' })).toBeVisible();
+
+    const tai = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Hướng dẫn cho AI' }).click();
+    expect((await tai).suggestedFilename()).toBe('huong-dan-ai-reading.md');
+
+    const than = 'Heute ist Montag. Paul steht früh auf und trinkt einen Kaffee. Dann fährt er mit dem Fahrrad zur Arbeit. '.repeat(3).trim();
+    const tep = {
+        format: 'lernbuch-module',
+        version: 1,
+        module: 'reading',
+        items: [
+            {
+                kind: 'story',
+                title: `E2E Paul am Montag ${Date.now()}`,
+                body: than,
+                level: 'A1',
+                questions: [{ type: 'tfn', kind: 'detail', question: 'Paul fährt mit dem Bus.', answer: 'falsch' }],
+            },
+        ],
+    };
+    await page.getByRole('button', { name: 'Nhập JSON' }).click();
+    const hop = page.getByRole('dialog');
+    await expect(hop.getByRole('switch', { name: 'Chỉ kiểm tra, chưa ghi' })).toBeChecked();
+    await hop.locator('input.filepond--browser').setInputFiles({ name: 'bai-doc.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(tep)) });
+    await expect(hop.locator('.filepond--file-info-main').first()).toHaveText('bai-doc.json', { timeout: 15_000 });
+    await page.waitForLoadState('networkidle');
+    await kiem(page, 'bai-doc: hộp nhập JSON', loi);
+    await hop.getByRole('button', { name: 'Nhập', exact: true }).click();
+    await expect(page.getByText('File hợp lệ: sẽ tạo 1 mục, bỏ qua 0 mục đã có.')).toBeVisible();
+});
