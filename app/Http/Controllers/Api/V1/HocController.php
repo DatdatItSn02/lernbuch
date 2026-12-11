@@ -65,7 +65,23 @@ class HocController extends Controller
             'topic' => ['sometimes', 'nullable', 'string', 'max:160', 'regex:/^[a-z0-9-]+$/'],
             'review_only' => ['sometimes', 'boolean'],
             'mode' => ['sometimes', Rule::in(CaiDatHoc::CHE_DO)],
+            // Giao diện L, đợt 4: học riêng vài thẻ (từ của ảnh mỗi ngày), không đi cùng chủ đề hay chỉ ôn
+            'cards' => ['sometimes', 'array', 'min:1', 'max:3', 'prohibits:topic,review_only'],
+            'cards.*' => ['integer', 'distinct', 'min:1'],
         ]);
+
+        if (isset($hopLe['cards'])) {
+            $cheDo = (string) ($hopLe['mode'] ?? 'flashcard');
+            $goi = Goi::khiKhoa($user);
+
+            if ($goi !== null) {
+                KhoaNoiDung::canCheDo($goi, $cheDo);
+            }
+
+            $ids = array_values(array_map('intval', (array) $hopLe['cards']));
+
+            return response()->json(['data' => PhienHoc::taoTuThe($user, $ids, $cheDo, $goi)], 201);
+        }
 
         [$chuDe, $bo] = self::phamVi($hopLe['topic'] ?? null, $user);
         $cheDo = (string) ($hopLe['mode'] ?? 'flashcard');

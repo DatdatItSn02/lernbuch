@@ -395,6 +395,8 @@ export const vi = {
         matMang: 'Không có mạng: vẫn học được chủ đề đã tải về máy; lượt chấm sẽ tự gửi khi có mạng.',
         luyenTap: 'Luyện tập',
         taiKhoan: 'Tài khoản',
+        // Giao diện L, đợt 4: Thành tích thành màn Tiến độ
+        tienDo: 'Tiến độ',
     },
     chung: {
         tenApp: 'Lernbuch',
@@ -958,6 +960,7 @@ export const vi = {
         khongGioiHan: 'Không giới hạn',
         onToiDaMoTa: 'Thẻ đến hạn vượt quá số này để sang ngày sau.',
         capMuonDat: 'Cấp muốn đạt',
+        soTuMoiGiaiThich: 'Số từ chưa học đưa vào mỗi lượt học. Thẻ cần ôn không tính vào số này.',
     },
     mucTieu: {
         duHoc: 'Du học',
@@ -1637,5 +1640,36 @@ export const vi = {
         daHoan: 'Đơn này đã được hoàn tiền.',
         daHoanMotPhan: 'Đơn này đã được hoàn một phần tiền.',
         daHuy: 'Đơn này đã huỷ.',
+    },
+    // Giao diện L, đợt 4: Hôm nay mới, màn Ảnh hôm nay, Tiến độ
+    homNayL: {
+        chaoSang: 'Chào buổi sáng',
+        chaoChieu: 'Chào buổi chiều',
+        chaoToi: 'Chào buổi tối',
+        soThe: '{n} thẻ',
+        chiTiet: '{on} và {moi}',
+        chuDe: ', chủ đề',
+        batDau: 'Bắt đầu học',
+        cheDo: 'Chế độ: {ten}.',
+        doiCheDo: 'Đổi chế độ',
+        xemTienDo: 'Xem tiến độ',
+    },
+    anhNgay: {
+        tieuDe: 'Ảnh hôm nay',
+        coNTu: 'Ảnh hôm nay có {n} từ',
+        xemNTu: 'Xem {n} từ trong ảnh',
+        tieuDeDong: 'Ảnh hôm nay: {ten}',
+        hocCacTu: 'Học {n} từ này',
+        chuaCo: 'Hôm nay chưa có ảnh.',
+        veHomNay: 'Quay lại Hôm nay',
+        nghe: 'Nghe từ {tu}',
+        luu: 'Lưu {tu} vào Sổ tay',
+        moThe: 'Mở thẻ',
+        dong: 'Đóng',
+        cacTu: 'Các từ trong ảnh',
+    },
+    tienDo: {
+        sauMuc: 'Sáu mức thẻ',
+        denHan: 'Đến hạn theo chủ đề',
     },
 };

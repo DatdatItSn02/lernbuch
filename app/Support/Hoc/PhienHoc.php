@@ -104,6 +104,61 @@ final class PhienHoc
     }
 
     /**
+     * Giao diện L, đợt 4: phiên học riêng vài thẻ (nút "Học N từ này" của ảnh mỗi ngày). Chỉ giữ thẻ chung người học xem được,
+     * không tạm ngưng, không nằm trong chủ đề khoá theo gói; giữ thứ tự $ids. Thẻ đã học là ôn (kể cả chưa tới hạn), thẻ chưa
+     * học là từ mới. Không đổi chủ đề đang học.
+     *
+     * @param  list<int>  $ids
+     * @param  array<string, mixed>|null  $goi
+     * @return array<string, mixed>
+     */
+    public static function taoTuThe(User $user, array $ids, string $cheDo, ?array $goi = null): array
+    {
+        $now = now()->getTimestamp();
+        $khoa = $goi !== null ? KhoaNoiDung::chuDeKhoa($goi) : [];
+        $dong = self::locCheDo(self::theVaTienDo($user), $cheDo)->whereIn('cards.id', $ids)->whereNull('cards.owner_user_id')
+            ->get(['cards.id', 'cards.topic_id', 'p.box'])->keyBy(fn (stdClass $d) => (int) $d->id);
+        $on = [];
+        $moi = [];
+
+        foreach ($ids as $id) {
+            $d = $dong->get($id);
+
+            if ($d === null || ($d->topic_id !== null && isset($khoa[(int) $d->topic_id]))) {
+                continue;
+            }
+
+            if ((int) ($d->box ?? 0) > 0) {
+                $on[] = $id;
+            } else {
+                $moi[] = $id;
+            }
+        }
+
+        $khoaHoc = KhoaHoc::hienTai($user);
+        $phienId = (int) DB::table('study_sessions')->insertGetId([
+            'user_id' => $user->id,
+            'course_id' => $khoaHoc?->id,
+            'topic_id' => null,
+            'mode' => $cheDo,
+            'planned_new' => count($moi),
+            'planned_review' => count($on),
+            'client' => 'web',
+            'started_at' => $now,
+        ]);
+
+        return [
+            'id' => $phienId,
+            'mode' => $cheDo,
+            'started_at' => $now,
+            'topic' => null,
+            'new_topic' => null,
+            'counts' => ['review' => count($on), 'new' => count($moi)],
+            'cards' => self::theChoPhien($user, self::xenKe($on, $moi), $cheDo),
+        ];
+    }
+
+    /**
      * Gói học khi mất mạng của một chủ đề: mọi thẻ người học xem được theo thứ tự trong chủ đề, như thẻ của phiên
      * (câu ví dụ chính, mức và hạn ôn hiện tại, đáp án nhiễu để chạy đủ 7 chế độ), kèm múi giờ và số từ mới mỗi phiên
      * để app tự lập phiên như máy chủ. Không ghi gì; lượt chấm khi mất mạng gửi sau, không có mã phiên.

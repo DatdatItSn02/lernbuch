@@ -72,7 +72,7 @@ export const MA_HAN_MUC: Record<string, string> = {
     noi_het_luot: 'speaking_daily',
 };
 
-type CoGoi = Pick<Toi, 'plan'> | null | undefined;
+export type CoGoi = Pick<Toi, 'plan'> | null | undefined;
 
 export function laFree(toi: CoGoi): boolean {
     return !!toi?.plan && toi.plan.tier < 2;

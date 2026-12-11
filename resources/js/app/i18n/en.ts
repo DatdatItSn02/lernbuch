@@ -398,6 +398,8 @@ export const en: TuDien = {
         matMang: 'Offline: you can still learn downloaded topics; your answers are sent when you are back online.',
         luyenTap: 'Practice',
         taiKhoan: 'Account',
+        // Giao diện L, đợt 4: Thành tích thành màn Tiến độ
+        tienDo: 'Progress',
     },
     chung: {
         tenApp: 'Lernbuch',
@@ -960,6 +962,7 @@ export const en: TuDien = {
         khongGioiHan: 'No limit',
         onToiDaMoTa: 'Due cards beyond this number wait until the next day.',
         capMuonDat: 'Target level',
+        soTuMoiGiaiThich: 'How many words you have not studied yet go into each session. Cards due for review are not counted.',
     },
     mucTieu: {
         duHoc: 'Study abroad',
@@ -1639,5 +1642,36 @@ export const en: TuDien = {
         daHoan: 'This order has been refunded.',
         daHoanMotPhan: 'This order has been partly refunded.',
         daHuy: 'This order was canceled.',
+    },
+    // Giao diện L, đợt 4: Hôm nay mới, màn Ảnh hôm nay, Tiến độ
+    homNayL: {
+        chaoSang: 'Good morning',
+        chaoChieu: 'Good afternoon',
+        chaoToi: 'Good evening',
+        soThe: '{n} card||{n} cards',
+        chiTiet: '{on} and {moi}',
+        chuDe: ', topic',
+        batDau: 'Start learning',
+        cheDo: 'Mode: {ten}.',
+        doiCheDo: 'Change mode',
+        xemTienDo: 'See your progress',
+    },
+    anhNgay: {
+        tieuDe: "Today's photo",
+        coNTu: "Today's photo has {n} word||Today's photo has {n} words",
+        xemNTu: 'See the {n} word in the photo||See the {n} words in the photo',
+        tieuDeDong: "Today's photo: {ten}",
+        hocCacTu: 'Learn this word||Learn these {n} words',
+        chuaCo: 'There is no photo today.',
+        veHomNay: 'Back to Today',
+        nghe: 'Listen to {tu}',
+        luu: 'Save {tu} to your notebook',
+        moThe: 'Open card',
+        dong: 'Close',
+        cacTu: 'Words in the photo',
+    },
+    tienDo: {
+        sauMuc: 'Six card levels',
+        denHan: 'Due by topic',
     },
 };

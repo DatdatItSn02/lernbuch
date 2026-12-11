@@ -125,10 +125,10 @@ Tiếng Anh viết tự nhiên ("Good morning", "{n} cards", "{on} to review and
 
 ### Đợt đẩy 1: máy chủ và phần dùng chung
 
-- [ ] 1. `docs/phoi-hop.md`: dòng của mình (file của mục 2).
-- [ ] 2. `PhienHoc::taoTuThe`, luật `cards` ở `HocController::taoPhien` (mục 1.7). `tests/Feature/HocCacTuTest.php` (mục 3).
-- [ ] 3. `components/HomNayChung.tsx` (chuyển, không đổi hành vi), `HomNay.tsx` chia `HomNayCu` và `HomNay`. Chạy Vitest: `HomNay.test.tsx` và `Tuan*.test.tsx` phải xanh mà không sửa.
-- [ ] 4. `lib/anhNgay.ts`, `lib/cheDoGanNhat.ts`, chữ (mục 1.10). Đẩy, đọc CI.
+- [x] 1. `docs/phoi-hop.md`: dòng của mình (file của mục 2).
+- [x] 2. `PhienHoc::taoTuThe`, luật `cards` ở `HocController::taoPhien` (mục 1.7). `tests/Feature/HocCacTuTest.php` (mục 3).
+- [x] 3. `components/HomNayChung.tsx` (chuyển, không đổi hành vi), `HomNay.tsx` chia `HomNayCu` và `HomNay`. Chạy Vitest: `HomNay.test.tsx` và `Tuan*.test.tsx` phải xanh mà không sửa.
+- [x] 4. `lib/anhNgay.ts`, `lib/cheDoGanNhat.ts`, chữ (mục 1.10). Đẩy, đọc CI.
 
 ### Đợt đẩy 2: các màn
 
