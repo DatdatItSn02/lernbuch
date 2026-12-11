@@ -2,6 +2,7 @@ import { ChevronRight } from 'lucide-react';
 import { Link } from 'react-router';
 import { DauKhoa } from './Goi';
 import { demThe, type CayChuDe } from '../lib/noiDung';
+import { laGiaoDienL } from '../lib/giaoDien';
 import { TaiVeMay } from './TaiVeMay';
 import { so, t, type Khoa } from '../i18n';
 
@@ -40,6 +41,8 @@ export function CachXem({ dang }: { dang: string }) {
  */
 export function CayChuDeView({ cay, duongChuDe, taiMuc = false }: { cay: CayChuDe; duongChuDe: (slug: string) => string; taiMuc?: boolean }) {
     const bo = cay.collection.code;
+    // Giao diện L, đợt 5a: ô bo tròn, nút tải đứng sau danh sách, số thẻ thành nhãn
+    const l = laGiaoDienL();
     return (
         <>
             {cay.groups.length > 1 && (
@@ -49,7 +52,7 @@ export function CayChuDeView({ cay, duongChuDe, taiMuc = false }: { cay: CayChuD
                             <li key={g.slug}>
                                 <a
                                     href={`#nhom-${g.slug}`}
-                                    className="inline-flex min-h-11 items-center rounded-md border border-line px-3 text-label font-semibold text-ink-2 transition-colors duration-200 hover:border-line-strong hover:text-ink"
+                                    className={`inline-flex min-h-11 items-center ${l ? 'rounded-pill' : 'rounded-md'} border border-line px-3 text-label font-semibold text-ink-2 transition-colors duration-200 hover:border-line-strong hover:text-ink`}
                                 >
                                     {g.name}
                                 </a>
@@ -67,22 +70,27 @@ export function CayChuDeView({ cay, duongChuDe, taiMuc = false }: { cay: CayChuD
                     {g.parents.map((p) => (
                         <div key={p.slug} className="mt-4">
                             <h3 className="text-label font-semibold text-ink-2">{p.name}</h3>
-                            {taiMuc && <TaiVeMay slugs={p.topics.map((cd) => cd.slug)} />}
+                            {taiMuc && !l && <TaiVeMay slugs={p.topics.map((cd) => cd.slug)} />}
                             {/* Máy tính lớn: hai cột để danh sách dài (gần 200 chủ đề) ngắn đi một nửa */}
                             <ul className="mt-1 border-t border-line lg:grid lg:grid-cols-2 lg:gap-x-10">
                                 {p.topics.map((cd) => (
                                     <li key={cd.slug} className="border-b border-line">
-                                        <Link to={duongChuDe(cd.slug)} className="group flex min-h-12 items-center gap-4 py-2.5">
+                                        <Link to={duongChuDe(cd.slug)} className={`group flex ${l ? 'min-h-14' : 'min-h-12'} items-center gap-4 py-2.5`}>
                                             <span className="min-w-0 flex-1 font-semibold break-words group-hover:underline">
                                                 {cd.name}
                                                 {cd.locked && <DauKhoa className="ml-1.5" />}
                                             </span>
-                                            <span className="shrink-0 text-label text-ink-2 tabular-nums">{demThe(bo, cd.card_count)}</span>
+                                            <span
+                                                className={`shrink-0 text-label text-ink-2 tabular-nums ${l ? 'inline-flex min-h-7 items-center rounded-pill bg-sunken px-2.5' : ''}`}
+                                            >
+                                                {demThe(bo, cd.card_count)}
+                                            </span>
                                             <ChevronRight size={20} aria-hidden="true" className="shrink-0 text-ink-3" />
                                         </Link>
                                     </li>
                                 ))}
                             </ul>
+                            {taiMuc && l && <TaiVeMay slugs={p.topics.map((cd) => cd.slug)} />}
                         </div>
                     ))}
                 </section>

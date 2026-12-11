@@ -961,6 +961,7 @@ export const vi = {
         onToiDaMoTa: 'Thẻ đến hạn vượt quá số này để sang ngày sau.',
         capMuonDat: 'Cấp muốn đạt',
         soTuMoiGiaiThich: 'Số từ chưa học đưa vào mỗi lượt học. Thẻ cần ôn không tính vào số này.',
+        denMuc: 'Đến mục',
     },
     mucTieu: {
         duHoc: 'Du học',

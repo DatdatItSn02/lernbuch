@@ -1,11 +1,12 @@
 import { Download } from 'lucide-react';
 import { OfflineCanGoi } from '../components/Goi';
 import { coOffline } from '../lib/goi';
-import { useEffect, useId, useState, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router';
 import { chuLoi } from '../components/ai/CongAi';
 import { Choice } from '../components/Choice';
 import { MayDangNhap } from '../components/MayDangNhap';
+import { MucLucTrang } from '../components/MucLucTrang';
 import { Sheet } from '../components/Shell';
 import { CAC_NGON_NGU, ghiCookieNgonNgu, laMaNgonNgu, ngonNgu, so, t, trang, type Khoa, type MaNgonNgu } from '../i18n';
 import { guiDongY } from '../lib/ai';
@@ -49,6 +50,7 @@ export function CaiDat() {
     useTitle(t('khung.caiDat'));
     const [saving] = useState(canPersist);
     const uid = useId();
+    const goc = useRef<HTMLDivElement>(null);
     const set = (patch: Partial<Settings>) => dispatch({ type: 'settings', patch });
     const coTaiKhoan = trangThai === 'xong' && toi !== null;
     // Khách xem thử dùng chung một tài khoản: cài đặt giao diện của mỗi người chỉ nằm trên trình duyệt
@@ -74,6 +76,7 @@ export function CaiDat() {
 
     return (
         <Sheet className="mx-auto max-w-[720px] px-5 py-6 md:px-8">
+            <div ref={goc}>
             <h1 className="text-headline font-bold">{t('khung.caiDat')}</h1>
             {theoTaiKhoan ? (
                 <p className="mt-1 text-ink-2">
@@ -87,6 +90,8 @@ export function CaiDat() {
                     {saving ? t('caiDat.luuTrenTrinhDuyet') : t('caiDat.biChanLuu')}
                 </p>
             )}
+            {/* Giao diện L, đợt 5a: trang dài, có mục lục nhảy tới từng mục */}
+            {laGiaoDienL() && <MucLucTrang goc={goc} nhan={t('caiDat.denMuc')} />}
 
             <div className="mt-6 space-y-6">
                 <NgonNguGiaoDien theoTaiKhoan={theoTaiKhoan} />
@@ -158,6 +163,7 @@ export function CaiDat() {
             {theoTaiKhoan && <MucAi />}
             <GoiPhan />
             {coTaiKhoan && <TaiKhoanPhan onDaXoa={setDaXoa} />}
+            </div>
         </Sheet>
     );
 }

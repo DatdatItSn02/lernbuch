@@ -326,3 +326,27 @@ for (const theme of ['light', 'dark'] as const) {
         await expect(page).toHaveURL(/\/app\/hom-nay$/);
     });
 }
+
+// Đợt 5a (docs/viec-giao-dien-l-dot-5a.md B): đầu trang Thẻ từ, mục lục Cài đặt, cây Chủ đề. Chỉ đọc, không đổi cài đặt.
+test('Thẻ từ, Cài đặt (mục lục), Chủ đề ở giao diện L: đạt WCAG, không tràn ở 320px', async ({ page }, info) => {
+    await batL(page);
+    await page.goto('/app/chu-de/banh-mi-tu-vung');
+    await page.getByRole('link', { name: 'das Brötchen', exact: true }).click();
+    await expect(page.locator('[data-dau-the-l]')).toBeVisible();
+    await kiemMan(page, 'the-tu-l');
+    await chupDu(page, info, 'l-the-tu-dau');
+    await page.setViewportSize({ width: 320, height: 720 });
+    await kiemMan(page, 'the-tu-l-320');
+
+    await page.goto('/app/cai-dat');
+    const mucLuc = page.getByRole('navigation', { name: 'Đến mục' });
+    await expect(mucLuc).toBeVisible();
+    await mucLuc.getByRole('link', { name: 'Lịch học' }).click();
+    await expect(page.getByRole('heading', { level: 2, name: 'Lịch học' })).toBeFocused();
+    await kiemMan(page, 'cai-dat-l-320');
+
+    await page.goto('/app/chu-de');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await kiemMan(page, 'chu-de-l-320');
+    await chupDu(page, info, 'l-chu-de-gon');
+});

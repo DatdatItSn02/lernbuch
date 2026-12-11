@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight, PauseCircle, PlayCircle, Star } from 'lucide-react';
 import { lazy, Suspense, useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useParams } from 'react-router';
-import { Article, DongDang, tenSacThai, TuDuc } from '../components/Article';
+import { Article, DangTungDong, DongDang, tenSacThai, TuDuc } from '../components/Article';
 import { AudioButton } from '../components/AudioButton';
 import { GiaiThich } from '../components/GiaiThich';
 import { NutPhatAm } from '../components/ai/ChamPhatAm';
@@ -10,6 +10,7 @@ import { Sheet } from '../components/Shell';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
 import { api } from '../lib/api';
 import { coTabAi } from '../lib/ai';
+import { laGiaoDienL } from '../lib/giaoDien';
 import { tenLoaiTu, type MaoTu, type SoTay, type TheChiTiet } from '../lib/noiDung';
 import { tamNgungTrenMay } from '../lib/offline';
 import { suaHoacCho } from '../lib/ghiSau';
@@ -117,6 +118,67 @@ function WordSheet({ id }: { id: string }) {
         tabsRef.current?.querySelector<HTMLButtonElement>(`[data-tab="${tabs[to].id}"]`)?.focus();
     };
 
+    const l = laGiaoDienL();
+    const tieuDe = (
+        <h1 className={`${word.front.length > 30 ? 'text-headline' : 'text-display'} font-extrabold break-words`}>
+                                <TuDuc the={word} />
+                            </h1>
+    );
+    const nutSao = (
+        <button
+                            type="button"
+                            aria-pressed={word.bookmark.starred}
+                            onClick={batSao}
+                            className={`flex size-11 shrink-0 items-center justify-center ${l ? 'rounded-pill' : 'rounded-md'} border border-line transition-colors duration-200 hover:bg-sunken ${
+                                word.bookmark.starred ? 'text-warning-ink' : 'text-ink-2'
+                            }`}
+                        >
+                            <Star size={22} aria-hidden="true" fill={word.bookmark.starred ? 'currentColor' : 'none'} />
+                            <span className="sr-only">{t('theTu.danhDauSao')}</span>
+                        </button>
+    );
+    const loiSaoBao = loiSao && (
+        <p role="alert" className="mt-2 text-label text-danger">
+            {t('theTu.luuLoi')}
+        </p>
+    );
+    const theRieng = (
+        <>
+            {word.own && (
+                        <p className="mt-2 flex flex-wrap items-center gap-3">
+                            <span className="text-label font-semibold text-ink-2">{t('boThe.theTuViet')}</span>
+                            {!dangSua && (
+                                <button
+                                    type="button"
+                                    onClick={() => setDangSua(true)}
+                                    className="inline-flex min-h-11 items-center rounded-md border border-line-strong px-3 text-label font-semibold hover:bg-sunken"
+                                >
+                                    {t('boThe.suaThe')}
+                                </button>
+                            )}
+                        </p>
+                    )}
+            {word.own && dangSua && (
+                        <div className="mt-3">
+                            <SuaTheRieng
+                                theId={word.id}
+                                huy={() => setDangSua(false)}
+                                xong={() => {
+                                    setDangSua(false);
+                                    taiLai();
+                                }}
+                            />
+                        </div>
+                    )}
+        </>
+    );
+    const dongLoai = (
+        <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-label text-ink-2">
+                        <span>{[word.collection_name, tenLoaiTu(word.pos), word.level ? t('theTu.cap', { cap: word.level }) : null].filter(Boolean).join(' · ')}</span>
+                        {sacThai && <span>{t('theTu.sacThai', { ten: sacThai })}</span>}
+                    </p>
+    );
+
     const { nav } = word;
     return (
         <div className="mx-auto max-w-[720px]">
@@ -135,65 +197,43 @@ function WordSheet({ id }: { id: string }) {
             </nav>
 
             <Sheet>
+                {l ? (
+                    <header className="px-5 pt-5 pb-4 md:px-8 md:pt-8" data-dau-the-l>
+                        <div className="flex flex-wrap items-start gap-3">
+                            <div className="min-w-0 flex-1 basis-56">{tieuDe}</div>
+                            <div className="flex shrink-0 gap-2">
+                                <AudioButton text={word.front} url={word.audio} iconOnly />
+                                <AudioButton text={word.front} url={word.audio} slow iconOnly />
+                                {nutSao}
+                            </div>
+                        </div>
+                        <DangTungDong the={word} />
+                        {loiSaoBao}
+                        {dongLoai}
+                        <NutPhatAm cardId={word.id} chu={word.front} url={word.audio} />
+                        {theRieng}
+                        <div className="mt-4 flex flex-wrap items-start gap-x-2 border-t border-line pt-1">
+                            <NutTamNgung theId={word.id} dangNgung={word.suspended === true} />
+                            {!word.own && <NutBaoLoi loai="card" ma={word.id} />}
+                            <ThemVaoBo theId={word.id} own={word.own === true} />
+                        </div>
+                    </header>
+                ) : (
                 <header className="px-5 pt-5 pb-4 md:px-8 md:pt-8">
                     <div className="flex items-start gap-3">
                         <div className="min-w-0 flex-1">
-                            <h1 className={`${word.front.length > 30 ? 'text-headline' : 'text-display'} font-extrabold break-words`}>
-                                <TuDuc the={word} />
-                            </h1>
+                            {tieuDe}
                             <p className="mt-1 text-title text-ink-2">
                                 <DongDang the={word} />
                             </p>
                         </div>
-                        <button
-                            type="button"
-                            aria-pressed={word.bookmark.starred}
-                            onClick={batSao}
-                            className={`flex size-11 shrink-0 items-center justify-center rounded-md border border-line transition-colors duration-200 hover:bg-sunken ${
-                                word.bookmark.starred ? 'text-warning-ink' : 'text-ink-2'
-                            }`}
-                        >
-                            <Star size={22} aria-hidden="true" fill={word.bookmark.starred ? 'currentColor' : 'none'} />
-                            <span className="sr-only">{t('theTu.danhDauSao')}</span>
-                        </button>
+                        {nutSao}
                     </div>
-                    {loiSao && (
-                        <p role="alert" className="mt-2 text-label text-danger">
-                            {t('theTu.luuLoi')}
-                        </p>
-                    )}
-                    {word.own && (
-                        <p className="mt-2 flex flex-wrap items-center gap-3">
-                            <span className="text-label font-semibold text-ink-2">{t('boThe.theTuViet')}</span>
-                            {!dangSua && (
-                                <button
-                                    type="button"
-                                    onClick={() => setDangSua(true)}
-                                    className="inline-flex min-h-11 items-center rounded-md border border-line-strong px-3 text-label font-semibold hover:bg-sunken"
-                                >
-                                    {t('boThe.suaThe')}
-                                </button>
-                            )}
-                        </p>
-                    )}
-                    {word.own && dangSua && (
-                        <div className="mt-3">
-                            <SuaTheRieng
-                                theId={word.id}
-                                huy={() => setDangSua(false)}
-                                xong={() => {
-                                    setDangSua(false);
-                                    taiLai();
-                                }}
-                            />
-                        </div>
-                    )}
+                    {loiSaoBao}
+                    {theRieng}
                     <NutTamNgung theId={word.id} dangNgung={word.suspended === true} />
                     <ThemVaoBo theId={word.id} own={word.own === true} />
-                    <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-label text-ink-2">
-                        <span>{[word.collection_name, tenLoaiTu(word.pos), word.level ? t('theTu.cap', { cap: word.level }) : null].filter(Boolean).join(' · ')}</span>
-                        {sacThai && <span>{t('theTu.sacThai', { ten: sacThai })}</span>}
-                    </p>
+                    {dongLoai}
                     <div className="mt-4 flex flex-wrap gap-2">
                         <AudioButton text={word.front} url={word.audio} />
                         <AudioButton text={word.front} url={word.audio} slow />
@@ -201,6 +241,7 @@ function WordSheet({ id }: { id: string }) {
                     <NutPhatAm cardId={word.id} chu={word.front} url={word.audio} />
                     {!word.own && <NutBaoLoi loai="card" ma={word.id} />}
                 </header>
+                )}
 
                 <div ref={tabsRef} role="tablist" aria-label={t('theTu.thongTin')} onKeyDown={onTabKey} className="flex overflow-x-auto border-b border-line px-2 md:px-6">
                     {tabs.map((tb) => {

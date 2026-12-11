@@ -114,14 +114,14 @@ export function MucLucTrang({ goc, nhan }: { goc: RefObject<HTMLElement | null>;
 
 - [x] 1. `docs/phoi-hop.md`.
 - [x] 2. `database/data/anh-ngay.json`, `.github/workflows/nap-anh.yml`, dòng tài liệu. Đẩy, CI xanh.
-- [ ] 3. Đưa lên `main`, chờ deploy; chạy `nap-anh` `chay-thu` rồi `ghi`; đọc log (A.3). Báo người dùng 3 dòng.
+- [x] 3. Đưa lên `main`, chờ deploy; chạy `nap-anh` `chay-thu` rồi `ghi`; đọc log (A.3). Báo người dùng 3 dòng.
 
 ### Phần B
 
-- [ ] 4. B.1 và `screens/TheTuL.test.tsx`.
-- [ ] 5. B.2 và `components/CayChuDeL.test.tsx`.
-- [ ] 6. B.3 và `components/MucLucTrang.test.tsx`. Đẩy, đọc CI.
-- [ ] 7. `tests/e2e/giao-dien-l.spec.ts` (mục 4).
+- [x] 4. B.1 và `screens/TheTuL.test.tsx`.
+- [x] 5. B.2 và `components/CayChuDeL.test.tsx`.
+- [x] 6. B.3 và `components/MucLucTrang.test.tsx`. Đẩy, đọc CI.
+- [x] 7. `tests/e2e/giao-dien-l.spec.ts` (mục 4).
 - [ ] 8. Tài liệu: bảng "**Có thêm từ đợt 5a của giao diện L**" trong `docs/huong-dan-lam-viec.md` (hai dòng: đầu trang Thẻ từ và cây Chủ đề; `MucLucTrang`), bảng đợt trong `docs/viec-giao-dien-l.md`, `docs/phoi-hop.md`. Đẩy với `[anh]`, đọc CI.
 
 ## 4. Test
@@ -149,3 +149,5 @@ Vitest mới đặt `document.documentElement.dataset.skin = 'l'` ở `beforeEac
 
 - Fable, lúc soạn: việc 3b (100 ảnh) chưa làm; người dùng muốn có ngay một ảnh để xem giao diện, nên nạp trước một ảnh bằng đúng đường của 3b (file dữ liệu và lệnh nạp), thêm workflow để chạy lệnh trên web thật.
 - Fable, lúc soạn: đợt 0 của lộ trình (vẽ mẫu các màn còn lại để người dùng duyệt) chưa xong, nên phần B chỉ làm ba chỗ đã thấy rõ là rối trong ảnh chụp CI ngày 12/12 (đầu trang Thẻ từ xếp năm nút thành cột; nút tải đứng trên mỗi danh sách chủ đề; Cài đặt dài hơn 10 màn hình điện thoại) và không đổi bố cục lớn.
+- Opus, lúc làm: phần A đưa lên `main` riêng (đẩy đúng commit của phần A), phần B chưa lên.
+- Opus, lúc làm: Cài đặt ở giao diện L đang có **hai** ô số từ mới mỗi lượt: ô cũ "Từ mới mỗi lượt học" ở phần đầu (có từ trước) và ô "Số từ mới mỗi lượt" đợt 4 thêm vào mục Lịch học. Không sửa trong đợt này (ngoài phạm vi, phải sửa test đợt 4); đề xuất đợt sau bỏ ô của đợt 4, chuyển dòng giải thích sang ô cũ.

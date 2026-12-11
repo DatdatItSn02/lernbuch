@@ -487,6 +487,13 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Tiến độ, chế độ gần nhất | `/thanh-tich` ở L thêm `components/TienDoHoc.tsx` và đổi tên thành Tiến độ; `lib/cheDoGanNhat.ts` (`localStorage` `lernbuch.cheDoGanNhat`, `Hoc.tsx` ghi khi lập phiên thường) | Số từ mới mỗi lượt ở L nằm trong Cài đặt, mục Lịch học |
 | Phiên học L | `screens/hoc/KhungTheL.tsx` (khung thẻ phẳng), `screens/hoc/CardL.tsx` (Flashcard); `Hoc.tsx` chọn `CardL`/`CardCu`, `PhienLuyen.tsx` chọn `KhungTheL`/`KhungTheCu`; `CardProps`, `useTieuDiemThe` ở `hoc/chung.tsx`; `DangTungDong`, `cacDangDongTu` ở `components/Article.tsx` | Chỉ đổi phần vẽ: phím, tên đọc ra, logic chấm giữ nguyên; test `CardL.test.tsx`, `PhienLuyenL.test.tsx` |
 
+**Có thêm từ đợt 5a của giao diện L** (`docs/viec-giao-dien-l-dot-5a.md`)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Đầu trang Thẻ từ, cây Chủ đề ở L | `screens/TheTu.tsx` (các khối của `<header>` là biến, L xếp lại thứ tự, `data-dau-the-l`), `components/CayChuDe.tsx` (nút tải cả mục sau danh sách) | Test `TheTuL.test.tsx`, `CayChuDeL.test.tsx` |
+| Mục lục trang dài | `components/MucLucTrang.tsx`: gom `h2[id]` dưới một `ref`, theo dõi DOM; Cài đặt dùng ở L | Test `MucLucTrang.test.tsx` |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**

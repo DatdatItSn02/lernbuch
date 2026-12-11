@@ -963,6 +963,7 @@ export const en: TuDien = {
         onToiDaMoTa: 'Due cards beyond this number wait until the next day.',
         capMuonDat: 'Target level',
         soTuMoiGiaiThich: 'How many words you have not studied yet go into each session. Cards due for review are not counted.',
+        denMuc: 'Jump to section',
     },
     mucTieu: {
         duHoc: 'Study abroad',
