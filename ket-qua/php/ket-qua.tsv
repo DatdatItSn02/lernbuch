@@ -1080,8 +1080,8 @@ dat	pest	-	tests/Feature/DonThuTest.php	tiếng Việt: tiêu đề, số tiền
 dat	pest	-	tests/Feature/DonThuTest.php	tiếng Anh và gói trọn đời
 dat	pest	-	tests/Feature/DonThuTest.php	người bán chưa điền: không có dòng
 dat	pest	-	tests/Feature/DonThuTest.php	người bán đã điền: có dòng kèm mã số thuế
-hong	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	mọi route api có tham số đều có trong bảng, và bảng không có route đã bỏ
-dat	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	test được dẫn tên có thật, đúng tên
+dat	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	mọi route api có tham số đều có trong bảng, và bảng không có route đã bỏ
+hong	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	test được dẫn tên có thật, đúng tên
 dat	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	thẻ riêng của người A: người B đọc, tạm ngưng đều 404, không ghi gì; chính A thì được
 dat	pest	-	tests/Feature/DungLuongTest.php	in dung lượng database và số bảng, rồi số nội dung đã xuất bản, theo dạng deploy ghi lại
 dat	pest	-	tests/Feature/DungLuongTest.php	không đo được database thì báo lỗi mà không lộ chi tiết kết nối
@@ -1912,9 +1912,9 @@ dat	pest	-	tests/Feature/TheRiengTest.php	sửa thẻ: chỉ ô gửi đổi, se
 dat	pest	-	tests/Feature/TheRiengTest.php	bỏ khỏi bộ cuối thì thẻ bị xoá, còn ở bộ khác thì giữ; xoá bộ xoá thẻ chỉ nằm trong bộ đó; tiến độ và lịch sử học còn nguyên
 dat	pest	-	tests/Feature/TheRiengTest.php	thẻ tự viết: AI (3 đường), báo lỗi nội dung → 404; Viết câu không lấy; thẻ hệ thống không có own
 dat	pest	-	tests/Feature/TienDoChangTest.php	chưa đăng nhập 401; mức ngoài 0–5 hay mức chữ: 404
-hong	pest	-	tests/Feature/TienDoChangTest.php	total của mỗi mức bằng levels của /hom-nay; cards không quá 12; mức ≥ 1 xếp theo hạn gần nhất; due đúng
+dat	pest	-	tests/Feature/TienDoChangTest.php	total của mỗi mức bằng levels của /hom-nay; cards không quá 12; mức ≥ 1 xếp theo hạn gần nhất; due đúng
 dat	pest	-	tests/Feature/TienDoChangTest.php	thẻ tạm ngưng và thẻ ở chủ đề khoá theo gói không có trong cards
-hong	pest	-	tests/Feature/TienDoChangTest.php	moved_up_today: đếm thẻ khác nhau lên mức trong hôm nay; xuống mức, hôm qua, người khác thì không
+dat	pest	-	tests/Feature/TienDoChangTest.php	moved_up_today: đếm thẻ khác nhau lên mức trong hôm nay; xuống mức, hôm qua, người khác thì không
 dat	pest	-	tests/Feature/TongQuanTest.php	bốn khối số liệu đúng với dữ liệu dựng sẵn; người mới sát nửa đêm giờ Việt Nam nằm đúng ngày
 dat	pest	-	tests/Feature/TongQuanTest.php	người chỉ có tickets.handle chỉ thấy khối Hỗ trợ, không thấy cảnh báo của người khác
 dat	pest	-	tests/Feature/TongQuanTest.php	cảnh báo 1: AI báo lỗi cấu hình thì có; lượt trả lời được kế tiếp thì hết
