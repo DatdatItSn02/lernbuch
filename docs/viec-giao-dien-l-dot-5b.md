@@ -64,7 +64,7 @@ export function DoiCheDo({ chuDe, nhan }: { chuDe?: string; nhan: string })
 - [x] 5. Mục 1.5. Chạy `npm run typecheck`, `npm run lint`, `npm test`. Đẩy, đọc CI.
 - [x] 6. `tests/e2e/giao-dien-l.spec.ts` (mục 3).
 - [x] 7. Tài liệu: bảng "**Có thêm từ đợt 5b của giao diện L**" trong `docs/huong-dan-lam-viec.md` (hai dòng: ô chọn và nút sao bo tròn; `DoiCheDo`, `duongHocChuDe`, form viết thẻ sau nút), bảng đợt trong `docs/viec-giao-dien-l.md`, `docs/phoi-hop.md`. Đẩy với `[anh]`, đọc CI (php và web).
-- [ ] 8. CI xanh: đưa lên `main` (thông điệp commit không có chữ `skip ci`), chờ job deploy đạt, ghi "lên `main`" vào `docs/viec-giao-dien-l.md` và `docs/phoi-hop.md` trong chính commit đưa lên.
+- [x] 8. CI xanh: đưa lên `main` (thông điệp commit không có chữ `skip ci`), chờ job deploy đạt, ghi "lên `main`" vào `docs/viec-giao-dien-l.md` và `docs/phoi-hop.md` trong chính commit đưa lên.
 
 ## 3. Test
 
