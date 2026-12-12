@@ -15,8 +15,8 @@ beforeEach(function () {
 
 function tienDo(int $user, int $the, int $box, int $hanSau): void
 {
-    DB::table('card_progress')->insert(['user_id' => $user, 'card_id' => $the, 'box' => $box, 'due_at' => time() + $hanSau, 'reps' => 1,
-        'last_rating' => 2, 'first_seen_at' => time() - 86400, 'last_seen_at' => time() - 3600]);
+    DB::table('card_progress')->insert(['user_id' => $user, 'card_id' => $the, 'box' => $box, 'due_at' => now()->getTimestamp() + $hanSau, 'reps' => 1,
+        'last_rating' => 2, 'first_seen_at' => now()->getTimestamp() - 86400, 'last_seen_at' => now()->getTimestamp() - 3600]);
 }
 
 function nhatKy(int $user, int $the, int $truoc, int $sau, int $luc): void
@@ -32,7 +32,8 @@ it('chưa đăng nhập 401; mức ngoài 0–5 hay mức chữ: 404', function 
 });
 
 it('total của mỗi mức bằng levels của /hom-nay; cards không quá 12; mức ≥ 1 xếp theo hạn gần nhất; due đúng', function () {
-    $ids = DB::table('cards')->whereNull('owner_user_id')->where('status', 'active')->orderBy('id')->pluck('id')->map(fn ($v) => (int) $v)->all();
+    $ids = array_values($this->m->the);
+    sort($ids);
     // 2 thẻ ở mức 2 (một quá hạn), phần còn lại ở mức 5 với hạn giảm dần
     tienDo($this->u->id, $ids[0], 2, -3600);
     tienDo($this->u->id, $ids[1], 2, 5 * 86400);
@@ -58,7 +59,7 @@ it('thẻ tạm ngưng và thẻ ở chủ đề khoá theo gói không có tron
     $brot = $this->m->the['das Brot'];
     tienDo($this->u->id, $b, 3, 86400);
     tienDo($this->u->id, $brot, 3, 86400);
-    DB::table('card_progress')->where('user_id', $this->u->id)->where('card_id', $brot)->update(['suspended_at' => time()]);
+    DB::table('card_progress')->where('user_id', $this->u->id)->where('card_id', $brot)->update(['suspended_at' => now()->getTimestamp()]);
 
     $d = $this->actingAs($this->u)->getJson('/api/v1/tien-do/chang/3')->json('data');
     expect(array_column($d['cards'], 'id'))->toBe([$b])->and($d['total'])->toBe(1);
@@ -74,11 +75,12 @@ it('moved_up_today: đếm thẻ khác nhau lên mức trong hôm nay; xuống m
     $b = $this->m->the['das Brot'];
     $c = $this->m->the['das Mehl'];
     $khac = User::factory()->create();
-    nhatKy($this->u->id, $a, 1, 2, time() - 600);
-    nhatKy($this->u->id, $a, 2, 3, time() - 60);
-    nhatKy($this->u->id, $b, 3, 1, time() - 60);
-    nhatKy($this->u->id, $c, 1, 2, time() - 86400);
-    nhatKy($khac->id, $b, 1, 2, time() - 60);
+    // "Hôm nay" theo now() (đã travelTo), không theo time()
+    nhatKy($this->u->id, $a, 1, 2, now()->getTimestamp() - 600);
+    nhatKy($this->u->id, $a, 2, 3, now()->getTimestamp() - 60);
+    nhatKy($this->u->id, $b, 3, 1, now()->getTimestamp() - 60);
+    nhatKy($this->u->id, $c, 1, 2, now()->getTimestamp() - 86400);
+    nhatKy($khac->id, $b, 1, 2, now()->getTimestamp() - 60);
 
     $this->actingAs($this->u)->getJson('/api/v1/tien-do')->assertOk()->assertExactJson(['data' => ['moved_up_today' => 1]]);
 });
