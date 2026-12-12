@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Route;
 const ROUTE_THAM_SO = [
     'GET api/v1/chu-de/{slug}' => ['chung', 'chủ đề hệ thống theo slug; tiến độ kèm theo lấy của người đang đăng nhập'],
     'GET api/v1/the/{id}' => ['o-day', ''],
-    'GET api/v1/tien-do/chang/{muc}' => ['test', 'TienDoChangTest.php', 'tham số là mức 0 đến 5, không phải mã của ai; chỉ đếm và trả thẻ của người đang đăng nhập (đợt 5c giao diện L)'],
+    'GET api/v1/tien-do/chang/{muc}' => ['test', 'TienDoChangTest.php', 'chưa đăng nhập 401; mức ngoài 0–5 hay mức chữ: 404'],
     'PUT api/v1/the/{id}/so-tay' => ['test', 'SoTayApiTest.php', 'người A không đọc, không sửa được sổ tay của người B; thẻ không xem được thì 404 (mục tự kiểm 8)'],
     'PUT api/v1/the/{id}/tam-ngung' => ['o-day', ''],
     'GET api/v1/hoc/tai/{slug}' => ['chung', 'gói tải về của chủ đề hệ thống; tiến độ lấy của người đang đăng nhập'],
