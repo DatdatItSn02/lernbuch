@@ -26,7 +26,8 @@ Người dùng duyệt 11/12/2026. Kế hoạch đầy đủ và mẫu vẽ nằ
 | 4b | Phiên học theo mẫu mới: khung thẻ phẳng, Flashcard, đáp án của sáu chế độ luyện | `docs/viec-giao-dien-l-dot-4b.md` | xong, lên `main` 12/12 (công tắc tắt) |
 | 5a | Một ảnh mẫu lên web thật (workflow `nap-anh`); đầu trang Thẻ từ, cây Chủ đề, mục lục Cài đặt | `docs/viec-giao-dien-l-dot-5a.md` | xong, lên `main` 12/12 (công tắc tắt) |
 | 5b | Ô chọn và nút sao bo tròn; học chủ đề, bộ thẻ gọn lại; bỏ ô trùng ở Cài đặt | `docs/viec-giao-dien-l-dot-5b.md` | xong, lên `main` 12/12 (công tắc tắt) |
-| 5c | Các màn còn lại (bảng gói trên điện thoại, Hỏi AI, Lộ trình, bốn kỹ năng, trang công khai, thư): chờ người dùng duyệt mẫu vẽ ở đợt 0 | chưa viết | |
+| 5c | Trang Tiến độ theo chủ đề leo núi Alps: sáu chặng thay hình cây, phiếu chặng có ảnh thật, lịch 14 ngày thành biểu đồ cột | `docs/viec-giao-dien-l-dot-5c.md` | chờ làm |
+| 5d | Các màn còn lại (bảng gói trên điện thoại, Hỏi AI, Lộ trình, bốn kỹ năng, trang công khai, thư): chờ người dùng duyệt mẫu vẽ ở đợt 0 | chưa viết | |
 | 6 | Cổng giao diện: chụp mọi màn, bộ dò, Lighthouse, bật công tắc | chưa viết | |
 
 Mỗi đợt: làm trên nhánh, CI xanh, báo người dùng, hỏi rồi mới đưa lên `main`.
