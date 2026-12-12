@@ -27,7 +27,7 @@ const mo = (tuyen: Record<string, Tuyen> = {}) => {
     renderAppCoTaiKhoan('/thanh-tich');
     return screen.findByRole('heading', { level: 2, name: 'Đường lên đỉnh' });
 };
-const chang = (ten: string) => screen.getByRole('button', { name: new RegExp(`^${ten},`) });
+const chang = (ten: string) => screen.getByRole('button', { name: new RegExp(`^${ten}`) });
 
 beforeEach(async () => {
     document.documentElement.dataset.skin = 'l';
@@ -39,12 +39,15 @@ afterEach(async () => {
 });
 
 describe('Đường lên đỉnh', () => {
-    it('sáu chặng từ đỉnh xuống thung lũng, tên đọc ra có độ cao và số từ', async () => {
+    it('sáu chặng từ đỉnh xuống thung lũng, tên đọc ra là chữ nhìn thấy: độ cao, số từ, đến hạn', async () => {
         await mo();
         const ds = document.querySelector('[data-duong-len-nui] ol')!;
-        const ten = within(ds as HTMLElement).getAllByRole('button').map((b) => b.getAttribute('aria-label')!.split(',')[0]);
+        const ten = [...ds.querySelectorAll('[data-ten-chang]')].map((x) => x.textContent);
         expect(ten).toEqual(['Đỉnh núi', 'Tuyết', 'Sườn đá', 'Đồng cỏ', 'Rừng thông', 'Thung lũng']);
-        expect(chang('Đồng cỏ').getAttribute('aria-label')).toBe('Đồng cỏ, 1.700 mét: 5 từ, 3 đến hạn');
+        const chu = chang('Đồng cỏ').textContent!;
+        expect(chu).toContain('1.700 m');
+        expect(chu).toContain('3 đến hạn');
+        await waitFor(() => expect(chang('Đồng cỏ').textContent).toContain('5từ'));
         expect(screen.getByText('Hôm nay 3 từ đã lên chặng cao hơn.')).toBeTruthy();
         expect(screen.getByText('Còn 8 từ nữa là đủ 10 từ lên đỉnh.')).toBeTruthy();
     });

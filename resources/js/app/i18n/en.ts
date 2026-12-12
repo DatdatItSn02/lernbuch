@@ -1675,13 +1675,12 @@ export const en: TuDien = {
         denHan: 'Due by topic',
         duongLen: 'The way to the summit',
         duongLenMoTa: 'Every word starts in the valley and climbs each time you remember it. Tap a stage to see its words.',
-        changDoc: '{ten}, {cao} metres: {n} word||{ten}, {cao} metres: {n} words',
-        changDocDenHan: '{ten}, {cao} metres: {n} words, {d} due',
         denHanN: '{n} due',
         sapHocN: '{n} coming up',
         lenHomNay: 'Today {n} word climbed to a higher stage.||Today {n} words climbed to a higher stage.',
         moc: '{con} more words to reach {moc} at the summit.',
         mocNhan: 'Words at the summit',
+        tuO: 'words',
     },
     // Giao diện L, đợt 4b: phiên học theo mẫu mới
     hocL: {

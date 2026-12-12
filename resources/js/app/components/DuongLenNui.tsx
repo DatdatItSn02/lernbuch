@@ -31,9 +31,6 @@ export function DuongLenNui({ levels, due, fresh }: { levels: number[]; due: num
                 {[...CHANG].reverse().map((c) => {
                     const i = c.muc;
                     const phu = i === 0 ? (fresh > 0 ? t('tienDo.sapHocN', { n: fresh }) : null) : due[i] > 0 ? t('tienDo.denHanN', { n: due[i] }) : null;
-                    const ten = due[i] > 0 && i > 0
-                        ? t('tienDo.changDocDenHan', { ten: tenChang(i), cao: so(c.cao), n: levels[i] ?? 0, d: due[i] })
-                        : t('tienDo.changDoc', { ten: tenChang(i), cao: so(c.cao), n: levels[i] ?? 0 });
                     return (
                         <li key={c.ma} className="relative">
                             <button
@@ -42,7 +39,6 @@ export function DuongLenNui({ levels, due, fresh }: { levels: number[]; due: num
                                 }}
                                 type="button"
                                 aria-haspopup="dialog"
-                                aria-label={ten}
                                 onClick={() => setMo(i)}
                                 className="flex min-h-16 w-full items-center gap-3 rounded-lg bg-sheet px-3 py-2 text-left shadow-raised transition-transform duration-200 hover:-translate-y-0.5"
                             >
@@ -50,7 +46,9 @@ export function DuongLenNui({ levels, due, fresh }: { levels: number[]; due: num
                                     <LevelIcon level={i} size={24} title="" />
                                 </span>
                                 <span className="min-w-0 flex-1">
-                                    <span className="block font-bold">{tenChang(i)}</span>
+                                    <span className="block font-bold" data-ten-chang>
+                                        {tenChang(i)}
+                                    </span>
                                     <span className="block text-label text-ink-2">
                                         {levelName(i)} · {t('chang.doCao', { cao: so(c.cao) })}
                                     </span>
@@ -63,6 +61,7 @@ export function DuongLenNui({ levels, due, fresh }: { levels: number[]; due: num
                                 </span>
                                 <span className="flex shrink-0 flex-col items-end gap-1">
                                     <SoChay n={levels[i] ?? 0} />
+                                    <span className="sr-only">{t('tienDo.tuO')}</span>
                                     {phu && <span className="inline-flex min-h-6 items-center rounded-pill bg-sunken px-2 text-label text-ink-2">{phu}</span>}
                                 </span>
                             </button>
@@ -78,7 +77,7 @@ export function DuongLenNui({ levels, due, fresh }: { levels: number[]; due: num
 function SoChay({ n }: { n: number }) {
     const v = useDemLen(n);
     return (
-        <span aria-hidden="true" className="text-title font-bold tabular-nums">
+        <span className="text-title font-bold tabular-nums">
             {so(v)}
         </span>
     );

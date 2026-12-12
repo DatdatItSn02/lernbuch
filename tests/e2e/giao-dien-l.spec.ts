@@ -382,7 +382,7 @@ test('Tiến độ L: đường lên đỉnh, phiếu chặng có ảnh; đạt 
     await page.goto('/app/thanh-tich');
     await expect(page.getByRole('heading', { level: 2, name: 'Đường lên đỉnh' })).toBeVisible();
     await kiemMan(page, 'tien-do-nui');
-    const nut = page.getByRole('button', { name: /^Thung lũng,/ });
+    const nut = page.getByRole('button', { name: /^Thung lũng/ });
     await nut.click();
     const hop = page.getByRole('dialog', { name: 'Thung lũng' });
     await expect(hop).toBeVisible();

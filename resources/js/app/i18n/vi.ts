@@ -1673,13 +1673,12 @@ export const vi = {
         denHan: 'Đến hạn theo chủ đề',
         duongLen: 'Đường lên đỉnh',
         duongLenMoTa: 'Mỗi từ bắt đầu ở thung lũng và lên dần mỗi lần bạn nhớ đúng. Bấm một chặng để xem các từ ở đó.',
-        changDoc: '{ten}, {cao} mét: {n} từ',
-        changDocDenHan: '{ten}, {cao} mét: {n} từ, {d} đến hạn',
         denHanN: '{n} đến hạn',
         sapHocN: '{n} sắp học',
         lenHomNay: 'Hôm nay {n} từ đã lên chặng cao hơn.',
         moc: 'Còn {con} từ nữa là đủ {moc} từ lên đỉnh.',
         mocNhan: 'Số từ trên đỉnh',
+        tuO: 'từ',
     },
     // Giao diện L, đợt 4b: phiên học theo mẫu mới
     hocL: {
