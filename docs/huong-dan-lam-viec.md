@@ -501,6 +501,14 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Ô chọn, nút sao bo tròn ở L | `components/Choice.tsx`, `LOP_CHIP` (`screens/luyenTap/chung.tsx`), nút sao ở `TraTu.tsx`, `SoTay.tsx`, `CauBamDuoc.tsx` | Test `ChoiceL.test.tsx` |
 | Đổi chế độ, học theo chế độ gần nhất, viết thẻ sau nút | `components/DoiCheDo.tsx`, `duongHocChuDe` (`lib/cheDoGanNhat.ts`), dùng ở `HocChuDe` (`screens/ChuDe.tsx`, cả trang Bộ thẻ); `VietTheMoi` trong `BoTheChiTiet.tsx` | Test `DoiCheDo.test.tsx`, `BoTheChiTietL.test.tsx` |
 
+**Có thêm từ đợt 5c của giao diện L** (`docs/viec-giao-dien-l-dot-5c.md`)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Sáu chặng leo núi và ảnh | `lib/chang.ts` (`CHANG`, `tenChang`, `anhChang`, `mocKe`, `useDemLen`); `stageName` và `LevelIcon` đổi theo giao diện; ảnh ở `public/img/chang/<mức>-800.jpg`, `-1600.jpg` | Đổi ảnh: sửa `design/anh-chang.json`, đẩy nhánh `work/**`, workflow `tai-anh-chang` tải và commit ảnh (máy của Claude không tải được Unsplash) |
+| API trang Tiến độ | `GET /api/v1/tien-do` (`moved_up_today`), `GET /api/v1/tien-do/chang/{0..5}` (`TienDoController`, `App\Support\Hoc\TienDoChang`); `POST /hoc/phien` nhận tới 12 `cards` | Test `TienDoChangTest` |
+| Màn Tiến độ L | `components/DuongLenNui.tsx`, `PhieuChang.tsx`, `TienDoHoc.tsx`; `MuoiBonNgay` ở L vẽ cột (`[data-cot]`, lớp `lb-moc`) | Test `DuongLenNui.test.tsx`, `MuoiBonNgayL.test.tsx`, `LevelIconL.test.tsx`, `lib/chang.test.ts` |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**

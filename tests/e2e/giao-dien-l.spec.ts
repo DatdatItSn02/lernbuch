@@ -375,3 +375,30 @@ test('trang chủ đề, Tra từ, Sổ tay ở giao diện L: đạt WCAG, khô
     await kiemMan(page, 'so-tay-l-320');
     await chupDu(page, info, 'l-so-tay');
 });
+
+// Đợt 5c (docs/viec-giao-dien-l-dot-5c.md): Tiến độ theo chặng leo núi. Chỉ đọc.
+test('Tiến độ L: đường lên đỉnh, phiếu chặng có ảnh; đạt WCAG, không tràn ở 320px', async ({ page }, info) => {
+    await batL(page);
+    await page.goto('/app/thanh-tich');
+    await expect(page.getByRole('heading', { level: 2, name: 'Đường lên đỉnh' })).toBeVisible();
+    await kiemMan(page, 'tien-do-nui');
+    const nut = page.getByRole('button', { name: /^Thung lũng,/ });
+    await nut.click();
+    const hop = page.getByRole('dialog', { name: 'Thung lũng' });
+    await expect(hop).toBeVisible();
+    const anh = hop.locator('img');
+    await expect.poll(() => anh.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), { timeout: 15_000 }).toBe(true);
+    expect(await axe(page), 'phieu-chang: axe').toEqual([]);
+    await chupDu(page, info, 'l-phieu-chang');
+    await page.keyboard.press('Escape');
+    await expect(hop).toBeHidden();
+    await expect(nut).toBeFocused();
+
+    await page.setViewportSize({ width: 320, height: 720 });
+    await kiemMan(page, 'tien-do-nui-320');
+    await nut.click();
+    await expect(hop).toBeVisible();
+    await kiemMan(page, 'phieu-chang-320');
+    await page.keyboard.press('Escape');
+    await chupDu(page, info, 'l-tien-do-nui');
+});

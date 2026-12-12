@@ -145,8 +145,8 @@ Môi trường của Claude không tải được từ `images.unsplash.com`, v�
 
 ### Đợt đẩy 3: trình duyệt, tài liệu
 
-- [ ] 7. `tests/e2e/giao-dien-l.spec.ts` (mục 3).
-- [ ] 8. Tài liệu: bảng "**Có thêm từ đợt 5c của giao diện L**" trong `docs/huong-dan-lam-viec.md` (ba dòng: sáu chặng và ảnh; API `tien-do`; `DuongLenNui`, `PhieuChang`, biểu đồ 14 ngày), bảng đợt trong `docs/viec-giao-dien-l.md`, `docs/phoi-hop.md`. Đẩy với `[anh]`, đọc CI (php và web).
+- [x] 7. `tests/e2e/giao-dien-l.spec.ts` (mục 3).
+- [x] 8. Tài liệu: bảng "**Có thêm từ đợt 5c của giao diện L**" trong `docs/huong-dan-lam-viec.md` (ba dòng: sáu chặng và ảnh; API `tien-do`; `DuongLenNui`, `PhieuChang`, biểu đồ 14 ngày), bảng đợt trong `docs/viec-giao-dien-l.md`, `docs/phoi-hop.md`. Đẩy với `[anh]`, đọc CI (php và web).
 
 ## 3. Test
 
@@ -177,6 +177,8 @@ Môi trường của Claude không tải được từ `images.unsplash.com`, v�
 (Opus ghi ở đây những chỗ làm khác file này, nhận xét từng ảnh, và lý do.)
 
 - Opus, xem ảnh (12/12): cả sáu đúng chặng và có lối đi. 0 Thung lũng: lối mòn nhỏ ở giữa đáy ảnh, cảnh thung lũng hồ Seealpsee rõ (`tam` 50% 60%). 1 Rừng thông: lối đất trong rừng, nắng xiên, hơi tối ở mép (`tam` 50% 55%). 2 Đồng cỏ: lối sỏi giữa đồng cỏ, lán gỗ, núi đá phía sau (`tam` 50% 50%). 3 Sườn đá: ảnh **dọc**, lối đá vụn giữa hai vách đá, trời xanh; **có dây điện vắt ngang trời** (`tam` 50% 70% để cắt bớt phần trời). 4 Tuyết: dấu chân trên tuyết lúc hoàng hôn hồng tím (`tam` 50% 60%). 5 Đỉnh núi: ảnh **dọc**, người đứng trên đỉnh dưới Ngân Hà, đá dưới chân ánh đỏ (`tam` 50% 70%). Gợi ý Fable tìm lại ảnh 3 nếu người dùng thấy dây điện vướng.
+- Opus, lúc làm: đơn vị "m" của độ cao đặt trong từ điển (`chang.doCao`) vì test chữ viết thẳng không cho chữ trong JSX; thêm khoá `tienDo.changDocDenHan` (tên đọc ra khi có thẻ đến hạn) và `tienDo.mocNhan` (tên thanh mốc), `chang.soTu`.
+- Opus, lúc làm: `useDemLen` không đặt state trong effect khi giảm chuyển động (luật ESLint của dự án): trả thẳng giá trị đích.
 
 - Fable, lúc soạn: tên mức (Mới, Đang học, Quen, Khá, Thuộc, Thành thạo) giữ nguyên, chỉ tên giai đoạn (Hạt … Quả) đổi thành tên chặng; nhờ vậy nhãn trên thẻ khi học và các test của đợt 4b không đổi.
 - Fable, lúc soạn: ảnh nằm trong repo (không tải lúc chạy, không nới CSP) để web và test không phụ thuộc Unsplash.
