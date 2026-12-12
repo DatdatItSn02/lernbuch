@@ -944,7 +944,7 @@ dat	vitest	-	resources/js/app/screens/de/DanhSachDe.test.tsx	Đề luyện: danh
 dat	vitest	-	resources/js/app/screens/de/DanhSachDe.test.tsx	Đề luyện: danh sách › trang Bài tập có ô Đề luyện
 dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › chưa làm: các phần, điểm tối đa, nút Bắt đầu; 403 hiện câu của máy chủ
 dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › khách xem thử: không có nút Bắt đầu
-dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › bắt đầu → đang làm: đồng hồ, link phần có đủ tham số, phần đã nộp không có link; còn 5 phút; nộp hỏi lại; kết quả
+hong	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › bắt đầu → đang làm: đồng hồ, link phần có đủ tham số, phần đã nộp không có link; còn 5 phút; nộp hỏi lại; kết quả
 dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › hết giờ: tải lại lượt, máy chủ đã chốt thì sang kết quả
 dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › xem lượt cũ; Làm lại đề gọi bắt đầu
 dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › đề không có (404) hay mã sai: trang không thấy
