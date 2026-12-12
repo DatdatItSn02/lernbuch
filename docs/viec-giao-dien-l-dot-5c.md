@@ -133,7 +133,7 @@ Môi trường của Claude không tải được từ `images.unsplash.com`, v�
 
 ### Đợt đẩy 1: ảnh và máy chủ
 
-- [ ] 1. `docs/phoi-hop.md`.
+- [x] 1. `docs/phoi-hop.md`.
 - [ ] 2. `design/anh-chang.json`, `tools/anh-chang/tai.py`, `.github/workflows/tai-anh-chang.yml` (mục 1.2). Đẩy; chờ workflow; `git pull --rebase`; xem sáu ảnh; ghi nhận xét từng ảnh ở mục 5.
 - [ ] 3. `TienDoChang.php`, `TienDoController.php`, route, `max:12` (mục 1.3). `tests/Feature/TienDoChangTest.php`, sửa `HocCacTuTest.php` (mục 3). Đẩy, đọc CI php.
 

@@ -1,0 +1,33 @@
+name: tai-anh-chang
+
+# Tải ảnh sáu chặng leo núi (giao diện L, đợt 5c) theo design/anh-chang.json vào public/img/chang và commit lại vào nhánh.
+on:
+  push:
+    branches: ['work/**']
+    paths: ['design/anh-chang.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  tai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Tải ảnh
+        run: python3 tools/anh-chang/tai.py
+      - name: Commit ảnh nếu đổi
+        run: |
+          if [ -n "$(git status --porcelain public/img/chang)" ]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add public/img/chang
+            git commit -m 'Ảnh sáu chặng leo núi (tải theo design/anh-chang.json) [skip ci]'
+            git push
+          else
+            echo "Ảnh không đổi."
+          fi
