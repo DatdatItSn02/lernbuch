@@ -1,8 +1,8 @@
 workflow: ci  job: deploy  status: success
-commit: f77d7ea9ac412543a07e2f874c1f9b564f9f16e6  ref: main  run: 48921433418
+commit: a54f2aa913db7427583e9763ca84193c200ee4a5  ref: main  run: 48934219869
 
-✔ Web đã chạy bản 20261212032453-f77d7ea sau khoảng 0 giây
-✔ /up trả 200 (20261212032453-f77d7ea)
+✔ Web đã chạy bản 20261212051955-a54f2aa sau khoảng 0 giây
+✔ /up trả 200 (20261212051955-a54f2aa)
 
 ----- cuối log -----
 octrine/lexer (3.0.3)
@@ -339,14 +339,14 @@ Generating optimized autoload files
 85 packages you are using are looking for funding.
 Use the `composer fund` command to find out more!
 
-added 305 packages in 4s
+added 305 packages in 6s
 
 > build
 > vite build
 
 [36mvite v8.3.8 [32mbuilding client environment for production...[36m[39m
 transforming...
-✓ 2382 modules transformed.
+✓ 2385 modules transformed.
 rendering chunks...
 computing gzip size...
 public/build/assets/wix-madefor-text-vietnamese-400-italic-_YBtF83J.woff2       4.02 kB
@@ -394,42 +394,42 @@ public/build/assets/be-vietnam-pro-latin-600-normal-BZDkUTrt.woff2             2
 public/build/assets/be-vietnam-pro-latin-700-normal-DlW1Zbsh.woff2             22.15 kB
 public/build/assets/be-vietnam-pro-latin-800-normal-BpHZASpI.woff2             22.32 kB
 public/build/assets/patrick-hand-latin-400-normal-B7HHA2Vw.woff2               23.94 kB
-public/build/manifest.json                                                     24.06 kB │ gzip:   2.01 kB
-public/build/assets/app-CS3Rxcpi.css                                           79.20 kB │ gzip:  13.92 kB
+public/build/manifest.json                                                     24.06 kB │ gzip:   2.02 kB
+public/build/assets/app-xeuFQQ_Z.css                                           80.22 kB │ gzip:  14.12 kB
 public/build/assets/theme-MWrOZfiU.css                                        726.70 kB │ gzip:  73.76 kB
 public/build/assets/app-BvRk9kiK.js                                             0.00 kB │ gzip:   0.02 kB
-public/build/assets/TroGiup-rJNT2_9W.js                                         1.19 kB │ gzip:   0.59 kB
-public/build/assets/chung-DUOgGIvz.js                                           1.22 kB │ gzip:   0.69 kB
-public/build/assets/TabHoiAi-bhB2rn3s.js                                        1.38 kB │ gzip:   0.65 kB
-public/build/assets/NgheHieu-B-epkLUk.js                                        1.98 kB │ gzip:   0.98 kB
-public/build/assets/YeuCau-C3leKXri.js                                          2.84 kB │ gzip:   1.33 kB
-public/build/assets/LienHe-DZ-0De0x.js                                          3.55 kB │ gzip:   1.49 kB
-public/build/assets/XemBaiHocAi-BLAn4GLt.js                                     4.27 kB │ gzip:   1.62 kB
-public/build/assets/CuocTroChuyen-D5korwCt.js                                   4.33 kB │ gzip:   1.64 kB
-public/build/assets/TuVungBaiNghe-55oy9WAN.js                                   6.00 kB │ gzip:   2.14 kB
-public/build/assets/LoiThoai-DqvN8nbf.js                                        6.56 kB │ gzip:   2.49 kB
-public/build/assets/HoiAi-CRM-3HhS.js                                           9.77 kB │ gzip:   3.24 kB
-public/build/assets/BaiViet-BVWbWaUI.js                                        12.10 kB │ gzip:   3.77 kB
-public/build/assets/BaiNoi-BIWf8x1A.js                                         13.20 kB │ gzip:   4.08 kB
-public/build/assets/en-B-zGc-ci.js                                             55.99 kB │ gzip:  20.40 kB
-public/build/assets/Goi-D8EqP2qj.js                                           126.41 kB │ gzip:  45.47 kB
-public/build/assets/main-WBj35you.js                                          659.68 kB │ gzip: 180.19 kB
+public/build/assets/TroGiup-dGcgAgTg.js                                         1.19 kB │ gzip:   0.59 kB
+public/build/assets/chung-DQgNwVkM.js                                           1.22 kB │ gzip:   0.69 kB
+public/build/assets/TabHoiAi-CQ0DDJRB.js                                        1.38 kB │ gzip:   0.65 kB
+public/build/assets/NgheHieu-DHyAHnzH.js                                        1.98 kB │ gzip:   0.98 kB
+public/build/assets/YeuCau-CFXDFLDA.js                                          2.84 kB │ gzip:   1.33 kB
+public/build/assets/LienHe-Cxiw95jG.js                                          3.55 kB │ gzip:   1.49 kB
+public/build/assets/XemBaiHocAi-B5UIzTGo.js                                     4.27 kB │ gzip:   1.62 kB
+public/build/assets/CuocTroChuyen-CWUl09oa.js                                   4.33 kB │ gzip:   1.64 kB
+public/build/assets/TuVungBaiNghe-hT0KenEZ.js                                   6.00 kB │ gzip:   2.14 kB
+public/build/assets/LoiThoai-_rozXQxF.js                                        6.56 kB │ gzip:   2.48 kB
+public/build/assets/HoiAi-D3cJ4GMT.js                                           9.77 kB │ gzip:   3.24 kB
+public/build/assets/BaiViet-P_qhaLk3.js                                        12.10 kB │ gzip:   3.76 kB
+public/build/assets/BaiNoi-xdhWK4K0.js                                         13.20 kB │ gzip:   4.08 kB
+public/build/assets/en-CAHCH25o.js                                             57.13 kB │ gzip:  20.80 kB
+public/build/assets/Goi-B0EahWd6.js                                           127.55 kB │ gzip:  45.87 kB
+public/build/assets/main-C4kRNs4g.js                                          669.28 kB │ gzip: 183.08 kB
 
 [33m[plugin builtin:vite-reporter] 
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 985ms[39m
--rw-r--r-- 1 runner runner 17M Dec 12 03:24 /tmp/20261212032453-f77d7ea.tgz
+[32m✓ built in 1.38s[39m
+-rw-r--r-- 1 runner runner 21M Dec 12 05:19 /tmp/20261212051955-a54f2aa.tgz
 Trước deploy: /up trả 200
-Bản đang chạy: 20261211220837-bbe7c8e
-Dung lượng: 127M	releases/20261211211644-b797504
+Bản đang chạy: 20261212032453-f77d7ea
 Dung lượng: 127M	releases/20261211220837-bbe7c8e
+Dung lượng: 127M	releases/20261212032453-f77d7ea
 Dung lượng: 171M	shared
 Dung lượng: 30M	.
-Nhịp trong 10 phút qua: 6/10 (cần ít nhất 9).
-== Giải nén 20261212032453-f77d7ea
+Nhịp trong 10 phút qua: 7/10 (cần ít nhất 9).
+== Giải nén 20261212051955-a54f2aa
 == Cập nhật .env (giữ APP_KEY cũ)
 == Sao lưu database (khi có migration mới, giữ 7 bản)
 Không có migration mới, không sao lưu
@@ -445,24 +445,24 @@ Không có migration mới, không sao lưu
 
    INFO  Caching framework bootstrap, configuration, and metadata.  
 
-  config ....................................................... 111.54ms DONE
-  events ......................................................... 4.61ms DONE
-  routes ....................................................... 104.16ms DONE
+  config ....................................................... 401.46ms DONE
+  events ........................................................ 15.38ms DONE
+  routes ....................................................... 243.50ms DONE
   views .......................................................... 1 giây DONE
-  blade-icons .................................................... 7.36ms DONE
-  filament ...................................................... 10.83ms DONE
+  blade-icons ................................................... 15.58ms DONE
+  filament ...................................................... 11.24ms DONE
 
-== Đổi current sang 20261212032453-f77d7ea
+== Đổi current sang 20261212051955-a54f2aa
 
    INFO  Broadcasting queue restart signal.  
 
 == Giữ 2 bản gần nhất (và luôn giữ bản tốt gần nhất, bản vừa chạy trước, để còn chỗ quay lại)
 == Dung lượng (gói Free: 1 GB tính chung file, mail và database)
-Thư mục app: 454M
-Cả thư mục nhà: 459M
+Thư mục app: 457M
+Cả thư mục nhà: 463M
 Database: 52.3M (116 bảng)
 Nội dung: 11882 thẻ, 620 chủ đề nhỏ, 219 bài ngữ pháp, 6887 câu bài tập, 889 động từ, 21750 file audio
 Sao lưu: 7 bản, 31.0 MB
-Xong: 20261212032453-f77d7ea
-✔ Web đã chạy bản 20261212032453-f77d7ea sau khoảng 0 giây
-✔ /up trả 200 (20261212032453-f77d7ea)
+Xong: 20261212051955-a54f2aa
+✔ Web đã chạy bản 20261212051955-a54f2aa sau khoảng 0 giây
+✔ /up trả 200 (20261212051955-a54f2aa)
