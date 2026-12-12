@@ -51,10 +51,11 @@ it('thẻ nháp, thẻ riêng của người khác, mã không có: bị bỏ, k
     expect(array_column($p['cards'], 'front'))->toBe(['das Brötchen']);
 });
 
-it('4 mã, mã trùng, đi cùng chủ đề hay chỉ ôn: 422', function () {
+it('13 mã, mã trùng, đi cùng chủ đề hay chỉ ôn: 422; 12 mã được (đợt 5c)', function () {
     $this->actingAs(User::factory()->create());
     $b = $this->m->the['das Brötchen'];
-    $this->postJson('/api/v1/hoc/phien', ['cards' => [1, 2, 3, 4]])->assertUnprocessable();
+    $this->postJson('/api/v1/hoc/phien', ['cards' => range(1, 13)])->assertUnprocessable();
+    $this->postJson('/api/v1/hoc/phien', ['cards' => range(1, 12)])->assertCreated();
     $this->postJson('/api/v1/hoc/phien', ['cards' => [$b, $b]])->assertUnprocessable();
     $this->postJson('/api/v1/hoc/phien', ['cards' => []])->assertUnprocessable();
     $this->postJson('/api/v1/hoc/phien', ['cards' => [$b], 'topic' => 'banh-mi-tu-vung'])->assertUnprocessable();

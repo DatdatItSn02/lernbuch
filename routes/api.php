@@ -26,6 +26,7 @@ use App\Http\Controllers\Api\V1\NoiDungController;
 use App\Http\Controllers\Api\V1\PhienController;
 use App\Http\Controllers\Api\V1\SoTayController;
 use App\Http\Controllers\Api\V1\ThanhTichController;
+use App\Http\Controllers\Api\V1\TienDoController;
 use App\Http\Controllers\Api\V1\ToiController;
 use App\Http\Controllers\Api\V1\TraTuController;
 use App\Http\Controllers\Api\V1\TroGiupController;
@@ -133,6 +134,9 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     // Học: Hôm nay, phiên học, lượt chấm gửi theo lô (hàng chờ trên máy gửi lại khi có mạng)
     Route::get('hom-nay', [HocController::class, 'homNay']);
     Route::get('anh-hom-nay', [HocController::class, 'anhHomNay']);
+    // Giao diện L, đợt 5c: trang Tiến độ theo chặng leo núi
+    Route::get('tien-do', [TienDoController::class, 'tongQuan']);
+    Route::get('tien-do/chang/{muc}', [TienDoController::class, 'chang'])->whereNumber('muc');
     Route::post('hoc/phien', [HocController::class, 'taoPhien']);
     Route::get('hoc/con-lai', [HocController::class, 'conLai']);
     // Tải một chủ đề để học khi mất mạng (app lưu trên máy)

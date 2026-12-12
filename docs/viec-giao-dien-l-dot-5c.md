@@ -134,8 +134,8 @@ Môi trường của Claude không tải được từ `images.unsplash.com`, v�
 ### Đợt đẩy 1: ảnh và máy chủ
 
 - [x] 1. `docs/phoi-hop.md`.
-- [ ] 2. `design/anh-chang.json`, `tools/anh-chang/tai.py`, `.github/workflows/tai-anh-chang.yml` (mục 1.2). Đẩy; chờ workflow; `git pull --rebase`; xem sáu ảnh; ghi nhận xét từng ảnh ở mục 5.
-- [ ] 3. `TienDoChang.php`, `TienDoController.php`, route, `max:12` (mục 1.3). `tests/Feature/TienDoChangTest.php`, sửa `HocCacTuTest.php` (mục 3). Đẩy, đọc CI php.
+- [x] 2. `design/anh-chang.json`, `tools/anh-chang/tai.py`, `.github/workflows/tai-anh-chang.yml` (mục 1.2). Đẩy; chờ workflow; `git pull --rebase`; xem sáu ảnh; ghi nhận xét từng ảnh ở mục 5.
+- [x] 3. `TienDoChang.php`, `TienDoController.php`, route, `max:12` (mục 1.3). `tests/Feature/TienDoChangTest.php`, sửa `HocCacTuTest.php` (mục 3). Đẩy, đọc CI php.
 
 ### Đợt đẩy 2: app
 
@@ -175,6 +175,8 @@ Môi trường của Claude không tải được từ `images.unsplash.com`, v�
 ## 5. Ghi chú
 
 (Opus ghi ở đây những chỗ làm khác file này, nhận xét từng ảnh, và lý do.)
+
+- Opus, xem ảnh (12/12): cả sáu đúng chặng và có lối đi. 0 Thung lũng: lối mòn nhỏ ở giữa đáy ảnh, cảnh thung lũng hồ Seealpsee rõ (`tam` 50% 60%). 1 Rừng thông: lối đất trong rừng, nắng xiên, hơi tối ở mép (`tam` 50% 55%). 2 Đồng cỏ: lối sỏi giữa đồng cỏ, lán gỗ, núi đá phía sau (`tam` 50% 50%). 3 Sườn đá: ảnh **dọc**, lối đá vụn giữa hai vách đá, trời xanh; **có dây điện vắt ngang trời** (`tam` 50% 70% để cắt bớt phần trời). 4 Tuyết: dấu chân trên tuyết lúc hoàng hôn hồng tím (`tam` 50% 60%). 5 Đỉnh núi: ảnh **dọc**, người đứng trên đỉnh dưới Ngân Hà, đá dưới chân ánh đỏ (`tam` 50% 70%). Gợi ý Fable tìm lại ảnh 3 nếu người dùng thấy dây điện vướng.
 
 - Fable, lúc soạn: tên mức (Mới, Đang học, Quen, Khá, Thuộc, Thành thạo) giữ nguyên, chỉ tên giai đoạn (Hạt … Quả) đổi thành tên chặng; nhờ vậy nhãn trên thẻ khi học và các test của đợt 4b không đổi.
 - Fable, lúc soạn: ảnh nằm trong repo (không tải lúc chạy, không nới CSP) để web và test không phụ thuộc Unsplash.

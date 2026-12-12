@@ -12,6 +12,7 @@ use App\Support\Hoc\CaiDatHoc;
 use App\Support\Hoc\GhiLuotCham;
 use App\Support\Hoc\HomNay;
 use App\Support\Hoc\PhienHoc;
+use App\Support\Hoc\TienDoChang;
 use App\Support\Hoc\TamNgung;
 use App\Support\NoiDung;
 use Illuminate\Http\JsonResponse;
@@ -66,7 +67,7 @@ class HocController extends Controller
             'review_only' => ['sometimes', 'boolean'],
             'mode' => ['sometimes', Rule::in(CaiDatHoc::CHE_DO)],
             // Giao diện L, đợt 4: học riêng vài thẻ (từ của ảnh mỗi ngày), không đi cùng chủ đề hay chỉ ôn
-            'cards' => ['sometimes', 'array', 'min:1', 'max:3', 'prohibits:topic,review_only'],
+            'cards' => ['sometimes', 'array', 'min:1', 'max:'.TienDoChang::THE_TOI_DA, 'prohibits:topic,review_only'],
             'cards.*' => ['integer', 'distinct', 'min:1'],
         ]);
 
