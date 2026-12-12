@@ -25,7 +25,8 @@ Người dùng duyệt 11/12/2026. Kế hoạch đầy đủ và mẫu vẽ nằ
 | 4 | Hôm nay mới (ảnh của ngày, đổi chế độ), màn Ảnh hôm nay, Tiến độ, số từ mới sang Cài đặt | `docs/viec-giao-dien-l-dot-4.md` | xong, lên `main` 12/12 (công tắc tắt) |
 | 4b | Phiên học theo mẫu mới: khung thẻ phẳng, Flashcard, đáp án của sáu chế độ luyện | `docs/viec-giao-dien-l-dot-4b.md` | xong, lên `main` 12/12 (công tắc tắt) |
 | 5a | Một ảnh mẫu lên web thật (workflow `nap-anh`); đầu trang Thẻ từ, cây Chủ đề, mục lục Cài đặt | `docs/viec-giao-dien-l-dot-5a.md` | xong, lên `main` 12/12 (công tắc tắt) |
-| 5b | Các màn còn lại (Luyện tập, Tra từ, Sổ tay, Bộ thẻ, Hỏi AI, Gói, Đơn, trang công khai, thư): chờ người dùng duyệt mẫu vẽ ở đợt 0 | chưa viết | |
+| 5b | Ô chọn và nút sao bo tròn; học chủ đề, bộ thẻ gọn lại; bỏ ô trùng ở Cài đặt | `docs/viec-giao-dien-l-dot-5b.md` | chờ làm |
+| 5c | Các màn còn lại (bảng gói trên điện thoại, Hỏi AI, Lộ trình, bốn kỹ năng, trang công khai, thư): chờ người dùng duyệt mẫu vẽ ở đợt 0 | chưa viết | |
 | 6 | Cổng giao diện: chụp mọi màn, bộ dò, Lighthouse, bật công tắc | chưa viết | |
 
 Mỗi đợt: làm trên nhánh, CI xanh, báo người dùng, hỏi rồi mới đưa lên `main`.
