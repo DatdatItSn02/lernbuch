@@ -63,7 +63,7 @@ export function Hoc() {
     const cheDo: CheDo = laCheDo(cheDoChon) ? cheDoChon : 'flashcard';
     // Giao diện L, đợt 4: ?the=12,34 học riêng vài thẻ (từ của ảnh mỗi ngày); sai dạng thì như không có
     const theChuoi = params.get('the');
-    const cacThe = theChuoi && /^\d+(,\d+){0,2}$/.test(theChuoi) ? theChuoi : null;
+    const cacThe = theChuoi && /^\d+(,\d+){0,11}$/.test(theChuoi) ? theChuoi : null;
     const [tai, setTai] = useState<Tai>({ trangThai: 'dang-tai' });
     const [lan, setLan] = useState(0);
     const daGoi = useRef(-1);

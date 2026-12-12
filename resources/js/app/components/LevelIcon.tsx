@@ -1,3 +1,4 @@
+import { laGiaoDienL } from '../lib/giaoDien';
 import { levelName, stageName } from '../lib/srs';
 import { t } from '../i18n';
 
@@ -26,6 +27,61 @@ export function LevelIcon({ level, size = 24, title, className = '' }: { level: 
         >
             {/* mặt đất: một nét hơi lượn như vẽ tay */}
             <path d="M4.5 20.6c2.4-.5 4.8-.6 7.5-.5s5 .3 7.5-.1" />
+            {laGiaoDienL() ? <HinhChang lv={lv} /> : <HinhCay lv={lv} />}
+        </svg>
+    );
+}
+
+/** Giao diện L, đợt 5c: sáu chặng leo núi (thung lũng, rừng thông, đồng cỏ, sườn đá, tuyết, đỉnh núi). */
+function HinhChang({ lv }: { lv: number }) {
+    return (
+        <>
+            {lv === 0 && (
+                <>
+                    <path d="M3.5 18.5 9 8l3 5 3-5 5.5 10.5" />
+                    <path d="M10 18.6c.8-1.2 2.4-1.6 4-1" />
+                </>
+            )}
+            {lv === 1 && (
+                <>
+                    <path d="M12 3.5 7.2 10h2.6L6.5 15h3.6L7.5 18.6h9L13.9 15h3.6l-3.3-5h2.6z" />
+                    <path d="M12 18.6v1.8" />
+                </>
+            )}
+            {lv === 2 && (
+                <>
+                    <path d="M6 20.2c.3-2.6 1.1-4.3 2.4-5.5M9.4 20.1c0-2.9.6-5 1.8-6.6M13.6 20.1c.1-2.2-.3-3.9-1.3-5.3M17.8 20.1c-.3-2.2-1.1-3.8-2.4-4.9" />
+                    <circle cx="15.2" cy="8.2" r="1.3" />
+                    <path d="M15.2 6.1v-.9M17.3 8.2h.9M15.2 10.3v.9M13.1 8.2h-.9M15.2 9.5v5.4" />
+                </>
+            )}
+            {lv === 3 && (
+                <>
+                    <path d="M4.5 19.6 7.6 11l3.6 1.8L14 6.2l5.5 13.4" />
+                    <path d="M7.6 11l1.4 4.3M14 6.2l-.8 5.6 2.6 2.1" />
+                </>
+            )}
+            {lv === 4 && (
+                <>
+                    <path d="M4 19.6c4.4-1.9 9.9-5.5 15.8-11.6" />
+                    <path d="M12 3.2v7.6M8.7 5.1l6.6 3.8M15.3 5.1 8.7 8.9" />
+                </>
+            )}
+            {lv === 5 && (
+                <>
+                    <path d="M3.8 19.6 12 8.4l8.2 11.2" />
+                    <path d="M12 8.4V2.8l4.2 1.6L12 6" />
+                    <path d="M9.4 12l1.3 1.1 1.3-1.1 1.3 1.1 1.3-1.1" />
+                </>
+            )}
+        </>
+    );
+}
+
+/** Giao diện cũ: sáu giai đoạn của cây. */
+function HinhCay({ lv }: { lv: number }) {
+    return (
+        <>
             {lv === 0 && (
                 <>
                     <ellipse cx="12" cy="17.4" rx="3.2" ry="2.1" transform="rotate(-20 12 17.4)" />
@@ -75,6 +131,6 @@ export function LevelIcon({ level, size = 24, title, className = '' }: { level: 
                     <path d="M12 4.6c.5-1.3 1.6-2 3-2.1-.1 1.3-1.2 2.1-3 2.1zM10.1 7.2c.5-.6 1.1-.9 1.8-1" />
                 </>
             )}
-        </svg>
+        </>
     );
 }

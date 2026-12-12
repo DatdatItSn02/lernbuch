@@ -1670,12 +1670,39 @@ export const vi = {
         cacTu: 'Các từ trong ảnh',
     },
     tienDo: {
-        sauMuc: 'Sáu mức thẻ',
         denHan: 'Đến hạn theo chủ đề',
+        duongLen: 'Đường lên đỉnh',
+        duongLenMoTa: 'Mỗi từ bắt đầu ở thung lũng và lên dần mỗi lần bạn nhớ đúng. Bấm một chặng để xem các từ ở đó.',
+        changDoc: '{ten}, {cao} mét: {n} từ',
+        changDocDenHan: '{ten}, {cao} mét: {n} từ, {d} đến hạn',
+        denHanN: '{n} đến hạn',
+        sapHocN: '{n} sắp học',
+        lenHomNay: 'Hôm nay {n} từ đã lên chặng cao hơn.',
+        moc: 'Còn {con} từ nữa là đủ {moc} từ lên đỉnh.',
+        mocNhan: 'Số từ trên đỉnh',
     },
     // Giao diện L, đợt 4b: phiên học theo mẫu mới
     hocL: {
         soNhieu: 'Số nhiều:',
         hoiNho: 'Bạn nhớ từ này thế nào?',
+    },
+    // Giao diện L, đợt 5c: sáu chặng leo núi
+    chang: {
+        ten: { tal: 'Thung lũng', wald: 'Rừng thông', wiese: 'Đồng cỏ', fels: 'Sườn đá', schnee: 'Tuyết', gipfel: 'Đỉnh núi' },
+        moTa: {
+            tal: 'Từ chưa học. Mọi chuyến đi bắt đầu từ đây.',
+            wald: 'Từ vừa học, còn dễ quên. Ôn lại sớm để qua khỏi rừng.',
+            wiese: 'Từ đã nhớ được vài ngày.',
+            fels: 'Từ đã nhớ được khoảng một tuần. Đường bắt đầu dốc.',
+            schnee: 'Từ đã nhớ được vài tuần. Gần tới nơi rồi.',
+            gipfel: 'Từ đã nhớ lâu. Thỉnh thoảng ôn lại để giữ chỗ trên đỉnh.',
+        },
+        soTu: '{n} từ',
+        vaKhac: 'và {n} từ khác',
+        hocCacTu: 'Học {n} từ này',
+        onCacTu: 'Ôn {n} từ này',
+        trong: 'Chưa có từ nào ở chặng này.',
+        doCao: '{cao} m',
+        dong: 'Đóng',
     },
 };

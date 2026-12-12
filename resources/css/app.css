@@ -82,8 +82,20 @@
     animation: lb-reveal var(--dur-reveal) var(--ease-out) both;
 }
 
+/* Giao diện L, đợt 5c: cột của lịch 14 ngày mọc lên */
+@keyframes lb-moc {
+    from { transform: scaleY(0); }
+    to { transform: none; }
+}
+
+.lb-moc {
+    transform-origin: bottom;
+    animation: lb-moc var(--dur-reveal) var(--ease-out) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .lb-grow,
+    .lb-moc,
     .lb-reveal {
         animation-name: lb-fade;
     }
@@ -91,6 +103,7 @@
 
 /* Giảm chuyển động bật trong Cài đặt (G3 tuần 5) */
 [data-motion="reduce"] .lb-grow,
+[data-motion="reduce"] .lb-moc,
 [data-motion="reduce"] .lb-reveal {
     animation-name: lb-fade;
 }

@@ -8,6 +8,7 @@ import type { HomNayData, NgayHoc } from '../lib/hoc';
 import { tenCap } from '../lib/noiDung';
 import { tenHuyHieu } from '../lib/thanhTich';
 import { dongYDieuKhoan } from '../lib/taiKhoanDuLieu';
+import { laGiaoDienL } from '../lib/giaoDien';
 import { useTaiKhoan } from '../state/taiKhoan';
 import { ngonNgu, so, t } from '../i18n';
 import { tGhep } from '../i18n/ghep';
@@ -44,6 +45,9 @@ export function MuoiBonNgay({ days }: { days: NgayHoc[] }) {
     const tabsRef = useRef<HTMLDivElement>(null);
     const panelId = useId();
     const day = days[selected] ?? days[homNay];
+    // Giao diện L, đợt 5c: mỗi ngày là một cột cao theo số thẻ (ngày sắp tới là dự báo)
+    const l = laGiaoDienL();
+    const lonNhat = Math.max(1, ...days.map((x) => x.count));
 
     const onStripKey = (e: KeyboardEvent<HTMLDivElement>) => {
         const delta = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
@@ -58,7 +62,13 @@ export function MuoiBonNgay({ days }: { days: NgayHoc[] }) {
     return (
         <section aria-labelledby="chuoi-ngay" className="px-5 md:px-8">
             <h2 id="chuoi-ngay" className="text-title font-bold">{t('homNay.muoiBonNgay')}</h2>
-            <div ref={tabsRef} role="tablist" aria-label={t('homNay.chonNgay')} onKeyDown={onStripKey} className="mt-3 grid grid-cols-14 border-y border-line">
+            <div
+                ref={tabsRef}
+                role="tablist"
+                aria-label={t('homNay.chonNgay')}
+                onKeyDown={onStripKey}
+                className={l ? 'mt-3 grid grid-cols-14 items-end gap-1' : 'mt-3 grid grid-cols-14 border-y border-line'}
+            >
                 {days.map((x, i) => {
                     const active = i === selected;
                     const p = phanNgay(x.date);
@@ -76,22 +86,52 @@ export function MuoiBonNgay({ days }: { days: NgayHoc[] }) {
                             aria-controls={panelId}
                             tabIndex={active ? 0 : -1}
                             onClick={() => setSelected(i)}
-                            className={`relative flex min-h-16 min-w-0 flex-col items-center justify-between border-r border-line py-1.5 transition-colors duration-200 last:border-r-0 ${
-                                active ? 'bg-tim-tint' : x.rest ? 'bg-sunken hover:bg-sunken' : 'hover:bg-sunken'
-                            } text-ink-2`}
+                            className={
+                                l
+                                    ? `flex h-36 min-w-0 flex-col items-center justify-end gap-1 rounded-md py-1 transition-colors duration-200 ${active ? 'bg-sunken' : 'hover:bg-sunken'} text-ink-2`
+                                    : `relative flex min-h-16 min-w-0 flex-col items-center justify-between border-r border-line py-1.5 transition-colors duration-200 last:border-r-0 ${
+                                          active ? 'bg-tim-tint' : x.rest ? 'bg-sunken hover:bg-sunken' : 'hover:bg-sunken'
+                                      } text-ink-2`
+                            }
                         >
-                            {/* Tên đọc ra bắt đầu bằng chữ nhìn thấy (T2 16), rồi tới ngày đủ và số thẻ */}
-                            <span className={`text-[calc(0.6875rem*var(--type-scale))] leading-none ${x.kind === 'today' ? 'font-bold text-pen' : ''}`}>
-                                {x.kind === 'today' ? t('ngay.nayNgan') : t(THU_NGAN[p.thu])}
-                            </span>
-                            <span className="flex h-4 items-center" aria-hidden="true">
-                                {x.kind !== 'future' && x.count > 0 && <PenTick size={15} />}
-                                {x.kind === 'future' && x.count > 0 && <span className="text-[calc(0.6875rem*var(--type-scale))] tabular-nums">{x.count}</span>}
-                            </span>
-                            <span className={`text-label leading-none font-semibold tabular-nums ${x.kind === 'today' ? 'text-pen' : x.kind === 'future' ? 'font-normal text-ink-2' : 'text-ink'}`}>
-                                {p.ngay}
-                            </span>
-                            {x.kind === 'today' && <TodayRing />}
+                            {l ? (
+                                <>
+                                    {x.count > 0 && (
+                                        <span aria-hidden="true" className="text-[calc(0.6875rem*var(--type-scale))] leading-none tabular-nums">
+                                            {x.count}
+                                        </span>
+                                    )}
+                                    <span
+                                        aria-hidden="true"
+                                        data-cot
+                                        className={`lb-moc w-3/5 max-w-5 rounded-t-sm ${
+                                            x.count === 0 ? 'bg-line' : x.rest ? 'bg-sunken' : x.kind === 'future' ? 'border border-tim bg-tim-tint' : 'bg-tim'
+                                        }`}
+                                        style={{ height: x.count === 0 ? '2px' : `${Math.max(6, (x.count / lonNhat) * 100)}%`, maxHeight: '5.5rem' }}
+                                    />
+                                    <span className={`text-[calc(0.6875rem*var(--type-scale))] leading-none ${x.kind === 'today' ? 'font-bold text-ink' : ''}`}>
+                                        {x.kind === 'today' ? t('ngay.nayNgan') : t(THU_NGAN[p.thu])}
+                                    </span>
+                                    <span className={`text-label leading-none font-semibold tabular-nums ${x.kind === 'today' ? 'text-ink' : x.kind === 'future' ? 'font-normal' : 'text-ink'}`}>
+                                        {p.ngay}
+                                    </span>
+                                </>
+                            ) : (
+                                <>
+                                {/* Tên đọc ra bắt đầu bằng chữ nhìn thấy (T2 16), rồi tới ngày đủ và số thẻ */}
+                                <span className={`text-[calc(0.6875rem*var(--type-scale))] leading-none ${x.kind === 'today' ? 'font-bold text-pen' : ''}`}>
+                                    {x.kind === 'today' ? t('ngay.nayNgan') : t(THU_NGAN[p.thu])}
+                                </span>
+                                <span className="flex h-4 items-center" aria-hidden="true">
+                                    {x.kind !== 'future' && x.count > 0 && <PenTick size={15} />}
+                                    {x.kind === 'future' && x.count > 0 && <span className="text-[calc(0.6875rem*var(--type-scale))] tabular-nums">{x.count}</span>}
+                                </span>
+                                <span className={`text-label leading-none font-semibold tabular-nums ${x.kind === 'today' ? 'text-pen' : x.kind === 'future' ? 'font-normal text-ink-2' : 'text-ink'}`}>
+                                    {p.ngay}
+                                </span>
+                                {x.kind === 'today' && <TodayRing />}
+                                </>
+                            )}
                             <span className="sr-only">{t('homNay.ngayVaViec', { ngay: dayLabel(x.date), viec: what })}</span>
                         </button>
                     );

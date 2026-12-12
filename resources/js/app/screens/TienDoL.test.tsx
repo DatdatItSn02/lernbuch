@@ -39,7 +39,7 @@ describe('Tiến độ', () => {
         mo();
         expect(await screen.findByRole('heading', { level: 1, name: 'Tiến độ' })).toBeTruthy();
         expect(await screen.findByRole('tablist', { name: 'Chọn ngày' })).toBeTruthy();
-        expect(screen.getByRole('heading', { level: 2, name: 'Sáu mức thẻ' })).toBeTruthy();
+        expect(screen.getByRole('heading', { level: 2, name: 'Đường lên đỉnh' })).toBeTruthy();
         expect(screen.getByRole('heading', { level: 2, name: 'Đến hạn theo chủ đề' })).toBeTruthy();
         expect(screen.getByRole('link', { name: /3 câu sai/ }).getAttribute('href')).toBe('/so-tay?loc=cau-sai');
         expect(screen.getByText(/5 ngày/)).toBeTruthy();

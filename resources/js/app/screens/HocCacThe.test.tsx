@@ -52,4 +52,17 @@ describe('Học các từ của ảnh', () => {
         mo('/hoc?che-do=match');
         await waitFor(() => expect(docCheDo()).toBe('match'));
     });
+
+    it('12 mã được gửi (đợt 5c)', async () => {
+        const muoiHai = Array.from({ length: 12 }, (_, i) => i + 1).join(',');
+        const goi = mo(`/hoc?the=${muoiHai}`);
+        await waitFor(() => expect(phien(goi)).toBeTruthy());
+        expect((phien(goi)!.body as { cards: number[] }).cards).toHaveLength(12);
+    });
+
+    it('13 mã như không có (đợt 5c)', async () => {
+        const goi = mo(`/hoc?the=${Array.from({ length: 13 }, (_, i) => i + 1).join(',')}`);
+        await waitFor(() => expect(phien(goi)).toBeTruthy());
+        expect(phien(goi)!.body).toEqual({ topic: null, review_only: false, mode: 'flashcard' });
+    });
 });

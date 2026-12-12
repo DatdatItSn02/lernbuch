@@ -139,9 +139,9 @@ Môi trường của Claude không tải được từ `images.unsplash.com`, v�
 
 ### Đợt đẩy 2: app
 
-- [ ] 4. `lib/chang.ts`, `stageName`, `LevelIcon` ở L, chữ. `lib/chang.test.ts`, `components/LevelIconL.test.tsx`.
-- [ ] 5. `MuoiBonNgay` ở L và `lb-moc`. `components/MuoiBonNgayL.test.tsx`.
-- [ ] 6. `DuongLenNui.tsx`, `PhieuChang.tsx`, `TienDoHoc.tsx`, `Hoc.tsx`. `components/DuongLenNui.test.tsx`; sửa `TienDoL.test.tsx`, `HocCacThe.test.tsx`. Chạy `npm run typecheck`, `npm run lint`, `npm test`. Đẩy, đọc CI.
+- [x] 4. `lib/chang.ts`, `stageName`, `LevelIcon` ở L, chữ. `lib/chang.test.ts`, `components/LevelIconL.test.tsx`.
+- [x] 5. `MuoiBonNgay` ở L và `lb-moc`. `components/MuoiBonNgayL.test.tsx`.
+- [x] 6. `DuongLenNui.tsx`, `PhieuChang.tsx`, `TienDoHoc.tsx`, `Hoc.tsx`. `components/DuongLenNui.test.tsx`; sửa `TienDoL.test.tsx`, `HocCacThe.test.tsx`. Chạy `npm run typecheck`, `npm run lint`, `npm test`. Đẩy, đọc CI.
 
 ### Đợt đẩy 3: trình duyệt, tài liệu
 

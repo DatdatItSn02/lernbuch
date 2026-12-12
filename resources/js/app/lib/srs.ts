@@ -1,5 +1,7 @@
 import { so, t } from '../i18n';
 import { buoc, khoangNgay, muc as mucFsrs, tuMuc } from './fsrs';
+import { tenChang } from './chang';
+import { laGiaoDienL } from './giaoDien';
 // Lặp lại ngắt quãng 6 mức, theo luật của Lernbuch (srs.py). Máy chủ tính thật (app/Support/Hoc/LapLich.php);
 // bản này tính y hệt để hiện hạn trên nút chấm và chạy khi mất mạng. tests/chung/lap-lich.json là bảng ca thử chung.
 // - Khoảng ôn theo mức mới: 1 → 1 ngày, 2 → 3, 3 → 7, 4 → 14, 5 → 30.
@@ -25,8 +27,8 @@ const TEN_MUC = ['muc.moi', 'muc.dangHoc', 'muc.quen', 'muc.kha', 'muc.thuoc', '
 const TEN_GIAI_DOAN = ['giaiDoan.hat', 'giaiDoan.mam', 'giaiDoan.la', 'giaiDoan.nu', 'giaiDoan.hoa', 'giaiDoan.qua'] as const;
 /** Tên mức thuộc 0–5 (Mới … Thành thạo). */
 export const levelName = (i: number) => t(TEN_MUC[i]);
-/** Tên giai đoạn cây của mức 0–5 (Hạt … Quả). */
-export const stageName = (i: number) => t(TEN_GIAI_DOAN[i]);
+/** Tên giai đoạn của mức 0–5: giao diện cũ là cây (Hạt … Quả), giao diện L là chặng leo núi (Thung lũng … Đỉnh núi, đợt 5c). */
+export const stageName = (i: number) => (laGiaoDienL() ? tenChang(i) : t(TEN_GIAI_DOAN[i]));
 export const MAX_LEVEL = 5;
 const NGAY_THEO_MUC = [0, 1, 3, 7, 14, 30];
 export const RELEARN_MINUTES = 10;

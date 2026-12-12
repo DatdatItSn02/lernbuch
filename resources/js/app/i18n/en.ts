@@ -1672,12 +1672,39 @@ export const en: TuDien = {
         cacTu: 'Words in the photo',
     },
     tienDo: {
-        sauMuc: 'Six card levels',
         denHan: 'Due by topic',
+        duongLen: 'The way to the summit',
+        duongLenMoTa: 'Every word starts in the valley and climbs each time you remember it. Tap a stage to see its words.',
+        changDoc: '{ten}, {cao} metres: {n} word||{ten}, {cao} metres: {n} words',
+        changDocDenHan: '{ten}, {cao} metres: {n} words, {d} due',
+        denHanN: '{n} due',
+        sapHocN: '{n} coming up',
+        lenHomNay: 'Today {n} word climbed to a higher stage.||Today {n} words climbed to a higher stage.',
+        moc: '{con} more words to reach {moc} at the summit.',
+        mocNhan: 'Words at the summit',
     },
     // Giao diện L, đợt 4b: phiên học theo mẫu mới
     hocL: {
         soNhieu: 'Plural:',
         hoiNho: 'How well do you remember this word?',
+    },
+    // Giao diện L, đợt 5c: sáu chặng leo núi
+    chang: {
+        ten: { tal: 'Valley', wald: 'Pine forest', wiese: 'Meadow', fels: 'Rock face', schnee: 'Snow', gipfel: 'Summit' },
+        moTa: {
+            tal: 'Words you have not studied yet. Every journey starts here.',
+            wald: 'Words you just learned, still easy to forget. Review them soon to get out of the forest.',
+            wiese: 'Words you have remembered for a few days.',
+            fels: 'Words you have remembered for about a week. The path is getting steep.',
+            schnee: 'Words you have remembered for a few weeks. Almost there.',
+            gipfel: 'Words you have known for a long time. Review them now and then to keep your place at the top.',
+        },
+        soTu: '{n} word||{n} words',
+        vaKhac: 'and {n} more',
+        hocCacTu: 'Learn {n} word||Learn these {n} words',
+        onCacTu: 'Review {n} word||Review these {n} words',
+        trong: 'No words at this stage yet.',
+        doCao: '{cao} m',
+        dong: 'Close',
     },
 };
