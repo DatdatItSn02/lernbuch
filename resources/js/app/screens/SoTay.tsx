@@ -12,6 +12,7 @@ import { useTitle } from '../lib/useTitle';
 import { so, t, type Khoa } from '../i18n';
 import { useTaiKhoan } from '../state/taiKhoan';
 import { CauSai } from './soTay/CauSai';
+import { laGiaoDienL } from '../lib/giaoDien';
 
 type Loc = '' | 'sao' | 'ghi-chu' | 'tam-ngung' | 'cau-sai';
 const LOC: { id: Loc; khoa: Khoa; dem: keyof DemSoTay }[] = [
@@ -195,7 +196,7 @@ export function SoTay() {
                                     aria-pressed={the.bookmark.starred}
                                     aria-label={the.bookmark.starred ? t('soTay.boSao', { tu: the.front }) : t('soTay.danhSao', { tu: the.front })}
                                     onClick={() => void boSao(the)}
-                                    className={`flex size-11 shrink-0 items-center justify-center rounded-md border border-line transition-colors duration-200 hover:bg-sunken ${
+                                    className={`flex size-11 shrink-0 items-center justify-center ${laGiaoDienL() ? 'rounded-pill' : 'rounded-md'} border border-line transition-colors duration-200 hover:bg-sunken ${
                                         the.bookmark.starred ? 'text-warning-ink' : 'text-ink-2'
                                     }`}
                                 >

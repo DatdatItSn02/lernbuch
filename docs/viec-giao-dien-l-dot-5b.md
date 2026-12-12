@@ -57,13 +57,13 @@ export function DoiCheDo({ chuDe, nhan }: { chuDe?: string; nhan: string })
 
 ## 2. Việc làm, theo thứ tự (làm xong ô nào tích ô đó)
 
-- [ ] 1. `docs/phoi-hop.md`.
-- [ ] 2. Mục 1.1, 1.2 và `components/ChoiceL.test.tsx`.
-- [ ] 3. Mục 1.3 và `components/DoiCheDo.test.tsx`.
-- [ ] 4. Mục 1.4 và `screens/BoTheChiTietL.test.tsx`.
-- [ ] 5. Mục 1.5. Chạy `npm run typecheck`, `npm run lint`, `npm test`. Đẩy, đọc CI.
-- [ ] 6. `tests/e2e/giao-dien-l.spec.ts` (mục 3).
-- [ ] 7. Tài liệu: bảng "**Có thêm từ đợt 5b của giao diện L**" trong `docs/huong-dan-lam-viec.md` (hai dòng: ô chọn và nút sao bo tròn; `DoiCheDo`, `duongHocChuDe`, form viết thẻ sau nút), bảng đợt trong `docs/viec-giao-dien-l.md`, `docs/phoi-hop.md`. Đẩy với `[anh]`, đọc CI (php và web).
+- [x] 1. `docs/phoi-hop.md`.
+- [x] 2. Mục 1.1, 1.2 và `components/ChoiceL.test.tsx`.
+- [x] 3. Mục 1.3 và `components/DoiCheDo.test.tsx`.
+- [x] 4. Mục 1.4 và `screens/BoTheChiTietL.test.tsx`.
+- [x] 5. Mục 1.5. Chạy `npm run typecheck`, `npm run lint`, `npm test`. Đẩy, đọc CI.
+- [x] 6. `tests/e2e/giao-dien-l.spec.ts` (mục 3).
+- [x] 7. Tài liệu: bảng "**Có thêm từ đợt 5b của giao diện L**" trong `docs/huong-dan-lam-viec.md` (hai dòng: ô chọn và nút sao bo tròn; `DoiCheDo`, `duongHocChuDe`, form viết thẻ sau nút), bảng đợt trong `docs/viec-giao-dien-l.md`, `docs/phoi-hop.md`. Đẩy với `[anh]`, đọc CI (php và web).
 - [ ] 8. CI xanh: đưa lên `main` (thông điệp commit không có chữ `skip ci`), chờ job deploy đạt, ghi "lên `main`" vào `docs/viec-giao-dien-l.md` và `docs/phoi-hop.md` trong chính commit đưa lên.
 
 ## 3. Test
@@ -97,3 +97,4 @@ Vitest mới đặt `document.documentElement.dataset.skin = 'l'` ở `beforeEac
 
 - Fable, lúc soạn: đợt 0 của lộ trình (vẽ mẫu các màn còn lại để người dùng duyệt) vẫn chưa xong. Đợt này lại chỉ làm những chỗ thấy rõ trong ảnh chụp CI: ô lọc và nút sao vuông trong khi mọi thứ khác của L đã bo tròn; trang Bộ thẻ và trang Chủ đề bày sẵn bảy ô chế độ (Hôm nay L đã gom sau một nút); form viết thẻ dài 8 ô luôn mở dưới danh sách thẻ.
 - Fable, lúc soạn: ô trùng ở Cài đặt là lỗi của file việc đợt 4 (Fable không biết Cài đặt đã có sẵn ô "Từ mới mỗi lượt học").
+- Opus, lúc làm: dòng giải thích ở Cài đặt và ô có sẵn được bọc chung một `div` (khối đó dùng `space-y-6`, để dòng giải thích sát ô).

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { tenCap } from '../../lib/noiDung';
 import { t } from '../../i18n';
+import { laGiaoDienL } from '../../lib/giaoDien';
 
 /** Cấp có nội dung luyện tập (A1–B2). */
 export const CAC_CAP = [1, 2, 3, 4] as const;
@@ -11,7 +12,7 @@ const NUT = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-md p
 export const LOP_NUT_CHINH = `${NUT} bg-tim font-bold text-on-tim hover:bg-tim-strong`;
 export const LOP_NUT_PHU = `${NUT} border border-line-strong hover:bg-sunken`;
 export const LOP_CHIP = (on: boolean) =>
-    `flex min-h-11 items-center gap-1.5 rounded-md border px-3 text-label font-semibold transition-colors duration-200 ${
+    `flex min-h-11 items-center gap-1.5 ${laGiaoDienL() ? 'rounded-pill' : 'rounded-md'} border px-3 text-label font-semibold transition-colors duration-200 ${
         on ? 'border-tim bg-tim-tint text-ink' : 'border-line text-ink-2 hover:border-line-strong hover:text-ink'
     }`;
 

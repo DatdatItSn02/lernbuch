@@ -12,10 +12,14 @@ import { DangTai, LoiTai } from '../components/TaiNoiDung';
 import { demThe, docCap, docTienDo, TEN_TIEN_DO, TIEN_DO, tenCap, tenLoaiTu, trangCuaBo, truyVan, type TheTomTat, type TienDo, type TrangChuDe } from '../lib/noiDung';
 import type { TienDoChuDe } from '../lib/hoc';
 import { ChonCheDo } from '../components/ChonCheDo';
+import { DoiCheDo } from '../components/DoiCheDo';
+import { duongHocChuDe } from '../lib/cheDoGanNhat';
+import { laGiaoDienL } from '../lib/giaoDien';
 import { useApi } from '../lib/useApi';
 import { useTitle } from '../lib/useTitle';
 import { tenBai } from '../lib/nguPhap';
 import { useStore } from '../state/store';
+import { useTaiKhoan } from '../state/taiKhoan';
 import { KhongThay } from './KhongThay';
 import { so, t } from '../i18n';
 
@@ -413,6 +417,9 @@ export function HocChuDe({ slug, tienDo, bo = false }: { slug: string; tienDo: T
     const { settings } = useStore();
     const moi = settings.newPerSession === 'all' ? tienDo.new : Math.min(settings.newPerSession, tienDo.new);
     const on = Math.min(tienDo.due, ON_MOI_PHIEN);
+    // Giao diện L, đợt 5b: nút học mở chế độ gần nhất, bảy ô chế độ gom sau nút "Đổi chế độ"
+    const { toi } = useTaiKhoan();
+    const l = laGiaoDienL();
     return (
         <>
             <div className="mt-4 flex max-w-2xl flex-col gap-3 border-y border-line py-3 sm:flex-row sm:items-center sm:gap-5">
@@ -425,7 +432,7 @@ export function HocChuDe({ slug, tienDo, bo = false }: { slug: string; tienDo: T
                 </div>
                 {on + moi > 0 ? (
                     <Link
-                        to={`/hoc?chu-de=${slug}`}
+                        to={l ? duongHocChuDe(toi, slug) : `/hoc?chu-de=${slug}`}
                         className="flex min-h-12 shrink-0 flex-col items-center justify-center rounded-md bg-tim px-5 py-1.5 text-on-tim transition-colors duration-200 hover:bg-tim-strong"
                     >
                         <span className="font-bold">{moi > 0 ? t(bo ? 'boThe.hocBo' : 'chuDe.hocChuDe') : t(bo ? 'boThe.onBo' : 'chuDe.onChuDe')}</span>
@@ -436,8 +443,8 @@ export function HocChuDe({ slug, tienDo, bo = false }: { slug: string; tienDo: T
                 )}
             </div>
             {on + moi > 0 && (
-                <div className="mt-3 max-w-2xl">
-                    <ChonCheDo chuDe={slug} nhan={t('cheDo.chon')} />
+                <div className={l ? 'max-w-2xl' : 'mt-3 max-w-2xl'}>
+                    {l ? <DoiCheDo chuDe={slug} nhan={t('cheDo.chon')} /> : <ChonCheDo chuDe={slug} nhan={t('cheDo.chon')} />}
                 </div>
             )}
         </>

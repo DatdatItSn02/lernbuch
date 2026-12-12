@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { laGiaoDienL } from '../lib/giaoDien';
 
 export type ChoiceOption<T> = { value: T; label: ReactNode };
 
@@ -29,7 +30,7 @@ export function Choice<T extends string | number>({
                     return (
                         <label
                             key={String(o.value)}
-                            className={`flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-md border px-3.5 text-label font-semibold transition-colors duration-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus ${
+                            className={`flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 ${laGiaoDienL() ? 'rounded-pill' : 'rounded-md'} border px-3.5 text-label font-semibold transition-colors duration-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus ${
                                 on ? 'border-tim bg-tim-tint text-ink' : 'border-line text-ink-2 hover:border-line-strong hover:text-ink'
                             }`}
                         >

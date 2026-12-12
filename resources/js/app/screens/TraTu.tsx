@@ -17,6 +17,7 @@ import { useStore } from '../state/store';
 import { useTaiKhoan } from '../state/taiKhoan';
 import { so, t } from '../i18n';
 import { NutPhatAm } from '../components/ai/ChamPhatAm';
+import { laGiaoDienL } from '../lib/giaoDien';
 
 /** Ngừng gõ chừng này thì tra. */
 export const CHO_TRA_MS = 250;
@@ -234,7 +235,7 @@ function KetQua({ the, onMo, onSao }: { the: KetQuaTra; onMo: () => void; onSao:
                 aria-pressed={the.starred}
                 aria-label={t('traTu.themSao', { tu: the.front })}
                 onClick={onSao}
-                className={`flex size-11 shrink-0 items-center justify-center rounded-md border border-line transition-colors duration-200 hover:bg-sunken ${the.starred ? 'text-warning-ink' : 'text-ink-2'}`}
+                className={`flex size-11 shrink-0 items-center justify-center ${laGiaoDienL() ? 'rounded-pill' : 'rounded-md'} border border-line transition-colors duration-200 hover:bg-sunken ${the.starred ? 'text-warning-ink' : 'text-ink-2'}`}
             >
                 <Star size={20} aria-hidden="true" fill={the.starred ? 'currentColor' : 'none'} />
             </button>

@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { useId, useState, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { DongDang, TuDuc } from '../components/Article';
 import { FormTheRieng, SuaTheRieng } from '../components/FormTheRieng';
@@ -19,6 +19,7 @@ import { useStore } from '../state/store';
 import { so, t } from '../i18n';
 import { HocChuDe } from './ChuDe';
 import { KhongThay } from './KhongThay';
+import { laGiaoDienL } from '../lib/giaoDien';
 
 const NUT_VIEN =
     'inline-flex min-h-11 items-center rounded-md border border-line-strong px-4 font-semibold transition-colors duration-200 hover:bg-sunken disabled:opacity-60';
@@ -224,8 +225,8 @@ function TrangBo({ id }: { id: number }) {
             )}
 
             <div className="border-t border-line px-5 py-5 md:px-8">
-                <FormTheRieng
-                    tieuDe={t('boThe.vietThe')}
+                {/* Giao diện L, đợt 5b: form viết thẻ nằm sau một nút */}
+                <VietTheMoi
                     luu={async (o) => {
                         await apiBo.vietThe(id, o);
                         setBao(null);
@@ -257,6 +258,30 @@ function TrangBo({ id }: { id: number }) {
                 )}
             </div>
         </Sheet>
+    );
+}
+
+/** Form viết thẻ mới của bộ; ở giao diện L nằm sau nút "Viết thẻ mới", mở thì tiêu điểm vào ô đầu tiên, lưu xong vẫn mở. */
+function VietTheMoi({ luu }: { luu: Parameters<typeof FormTheRieng>[0]['luu'] }) {
+    const l = laGiaoDienL();
+    const [mo, setMo] = useState(false);
+    const vung = useId();
+    const khung = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        if (mo) khung.current?.querySelector<HTMLElement>('input, textarea, select')?.focus();
+    }, [mo]);
+
+    if (!l) return <FormTheRieng tieuDe={t('boThe.vietThe')} luu={luu} />;
+    return (
+        <>
+            <button type="button" aria-expanded={mo} aria-controls={vung} onClick={() => setMo((x) => !x)} className={NUT_VIEN}>
+                {t('boThe.vietThe')}
+            </button>
+            <div id={vung} ref={khung} hidden={!mo} className="mt-4">
+                {mo && <FormTheRieng tieuDe={t('boThe.vietThe')} luu={luu} />}
+            </div>
+        </>
     );
 }
 

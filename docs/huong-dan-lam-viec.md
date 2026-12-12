@@ -484,7 +484,7 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | --- | --- | --- |
 | Hôm nay L | `screens/HomNayL.tsx`; `HomNay.tsx` chọn `HomNayL` hay `HomNayCu` theo `laGiaoDienL()`; phần dùng chung ở `components/HomNayChung.tsx` (`MuoiBonNgay`, `ThemHomNay`, `DenHanTheoChuDe`, hai dải đầu trang) | Lời chào theo giờ ở múi giờ người học (`gioO`, `loiChao`); test `HomNayL.test.tsx` |
 | Ảnh của ngày trong app | `components/AnhNgay.tsx` (`AnhCuaNgay`, `PhieuTu`, `NutNghe`, `NutSao`), `lib/anhNgay.ts`, màn `screens/AnhHomNay.tsx` (`/anh-hom-nay`) | Ảnh không cắt để nhãn đúng toạ độ; "Học N từ này" mở `/hoc?the=1,2` → `POST /hoc/phien` với `cards` (`PhienHoc::taoTuThe`, tối đa 3); fixture `resources/js/test/anhNgayGia.ts` |
-| Tiến độ, chế độ gần nhất | `/thanh-tich` ở L thêm `components/TienDoHoc.tsx` và đổi tên thành Tiến độ; `lib/cheDoGanNhat.ts` (`localStorage` `lernbuch.cheDoGanNhat`, `Hoc.tsx` ghi khi lập phiên thường) | Số từ mới mỗi lượt ở L nằm trong Cài đặt, mục Lịch học |
+| Tiến độ, chế độ gần nhất | `/thanh-tich` ở L thêm `components/TienDoHoc.tsx` và đổi tên thành Tiến độ; `lib/cheDoGanNhat.ts` (`localStorage` `lernbuch.cheDoGanNhat`, `Hoc.tsx` ghi khi lập phiên thường) | Ở L, ô Từ mới mỗi lượt học ở Cài đặt có thêm dòng giải thích |
 | Phiên học L | `screens/hoc/KhungTheL.tsx` (khung thẻ phẳng), `screens/hoc/CardL.tsx` (Flashcard); `Hoc.tsx` chọn `CardL`/`CardCu`, `PhienLuyen.tsx` chọn `KhungTheL`/`KhungTheCu`; `CardProps`, `useTieuDiemThe` ở `hoc/chung.tsx`; `DangTungDong`, `cacDangDongTu` ở `components/Article.tsx` | Chỉ đổi phần vẽ: phím, tên đọc ra, logic chấm giữ nguyên; test `CardL.test.tsx`, `PhienLuyenL.test.tsx` |
 
 **Có thêm từ đợt 5a của giao diện L** (`docs/viec-giao-dien-l-dot-5a.md`)
@@ -493,6 +493,13 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | --- | --- | --- |
 | Đầu trang Thẻ từ, cây Chủ đề ở L | `screens/TheTu.tsx` (các khối của `<header>` là biến, L xếp lại thứ tự, `data-dau-the-l`), `components/CayChuDe.tsx` (nút tải cả mục sau danh sách) | Test `TheTuL.test.tsx`, `CayChuDeL.test.tsx` |
 | Mục lục trang dài | `components/MucLucTrang.tsx`: gom `h2[id]` dưới một `ref`, theo dõi DOM; Cài đặt dùng ở L | Test `MucLucTrang.test.tsx` |
+
+**Có thêm từ đợt 5b của giao diện L** (`docs/viec-giao-dien-l-dot-5b.md`)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Ô chọn, nút sao bo tròn ở L | `components/Choice.tsx`, `LOP_CHIP` (`screens/luyenTap/chung.tsx`), nút sao ở `TraTu.tsx`, `SoTay.tsx`, `CauBamDuoc.tsx` | Test `ChoiceL.test.tsx` |
+| Đổi chế độ, học theo chế độ gần nhất, viết thẻ sau nút | `components/DoiCheDo.tsx`, `duongHocChuDe` (`lib/cheDoGanNhat.ts`), dùng ở `HocChuDe` (`screens/ChuDe.tsx`, cả trang Bộ thẻ); `VietTheMoi` trong `BoTheChiTiet.tsx` | Test `DoiCheDo.test.tsx`, `BoTheChiTietL.test.tsx` |
 
 ## 5. Bẫy đã gặp
 

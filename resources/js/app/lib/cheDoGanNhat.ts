@@ -32,3 +32,9 @@ export function cheDoBatDau(toi: CoGoi): CheDo {
     const m = docCheDo();
     return coCheDo(toi, m) ? m : 'flashcard';
 }
+
+/** Đường học một chủ đề (hay bộ thẻ) bằng chế độ gần nhất; chế độ ngoài gói thì Flashcard (giao diện L, đợt 5b). */
+export function duongHocChuDe(toi: CoGoi, slug: string): string {
+    const m = cheDoBatDau(toi);
+    return m === 'flashcard' ? `/hoc?chu-de=${slug}` : `/hoc?chu-de=${slug}&che-do=${m}`;
+}

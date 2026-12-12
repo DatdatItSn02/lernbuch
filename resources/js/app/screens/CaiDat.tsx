@@ -149,13 +149,17 @@ export function CaiDat() {
                     </div>
                 </fieldset>
 
-                <Choice<NewCount>
-                    legend={t('caiDat.tuMoiMoiLuot')}
-                    name={`${uid}-tu-moi`}
-                    value={settings.newPerSession}
-                    onChange={(newPerSession) => set({ newPerSession })}
-                    options={NEW_COUNTS.map((n) => ({ value: n, label: n === 'all' ? t('chung.tatCa') : String(n) }))}
-                />
+                <div>
+                    <Choice<NewCount>
+                        legend={t('caiDat.tuMoiMoiLuot')}
+                        name={`${uid}-tu-moi`}
+                        value={settings.newPerSession}
+                        onChange={(newPerSession) => set({ newPerSession })}
+                        options={NEW_COUNTS.map((n) => ({ value: n, label: n === 'all' ? t('chung.tatCa') : String(n) }))}
+                    />
+                    {/* Giao diện L, đợt 5b: dòng giải thích (đợt 4 lỡ thêm một ô trùng ở Lịch học, đã bỏ) */}
+                    {laGiaoDienL() && <p className="mt-1 text-label text-ink-2">{t('caiDat.soTuMoiGiaiThich')}</p>}
+                </div>
             </div>
 
             {theoTaiKhoan && <LichHoc />}
@@ -228,19 +232,6 @@ function LichHoc() {
                 />
                 <p className="mt-1 text-label text-ink-2">{t('caiDat.mucTieuNgayMoTa')}</p>
             </div>
-            {/* Giao diện L, đợt 4: số từ mới mỗi lượt chuyển từ Hôm nay sang đây */}
-            {laGiaoDienL() && (
-                <div>
-                    <Choice<NewCount>
-                        legend={t('homNay.soTuMoi')}
-                        name={`${uid}-so-tu-moi`}
-                        value={settings.newPerSession}
-                        onChange={(n) => dispatch({ type: 'settings', patch: { newPerSession: n } })}
-                        options={NEW_COUNTS.map((n) => ({ value: n, label: n === 'all' ? t('chung.tatCa') : String(n) }))}
-                    />
-                    <p className="mt-1 text-label text-ink-2">{t('caiDat.soTuMoiGiaiThich')}</p>
-                </div>
-            )}
             <fieldset aria-describedby={`${uid}-ngay-mo-ta`}>
                 <legend className="text-label font-semibold">{t('caiDat.ngayHocTrongTuan')}</legend>
                 <p id={`${uid}-ngay-mo-ta`} className="text-label text-ink-2">

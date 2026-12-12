@@ -19,16 +19,19 @@ afterEach(() => {
 });
 
 describe('Cài đặt: số từ mới mỗi lượt', () => {
-    it('giao diện L: có ô và dòng giải thích', async () => {
+    it('giao diện L: đúng một ô Từ mới mỗi lượt học, có dòng giải thích (đợt 5b bỏ ô trùng của đợt 4)', async () => {
         document.documentElement.dataset.skin = 'l';
         mo();
-        expect(await screen.findByRole('group', { name: 'Số từ mới mỗi lượt' })).toBeTruthy();
+        await screen.findByRole('heading', { level: 2, name: 'Lịch học' });
+        expect(screen.getAllByRole('group', { name: 'Từ mới mỗi lượt học' })).toHaveLength(1);
         expect(screen.getByText(/Thẻ cần ôn không tính vào số này/)).toBeTruthy();
+        expect(screen.queryByRole('group', { name: 'Số từ mới mỗi lượt' })).toBeNull();
     });
 
-    it('giao diện cũ: không có', async () => {
+    it('giao diện cũ: không có dòng giải thích', async () => {
         mo();
         await screen.findByRole('heading', { level: 2, name: 'Lịch học' });
-        expect(screen.queryByRole('group', { name: 'Số từ mới mỗi lượt' })).toBeNull();
+        expect(screen.getAllByRole('group', { name: 'Từ mới mỗi lượt học' })).toHaveLength(1);
+        expect(screen.queryByText(/Thẻ cần ôn không tính vào số này/)).toBeNull();
     });
 });

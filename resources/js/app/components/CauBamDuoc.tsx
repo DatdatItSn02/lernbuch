@@ -8,6 +8,7 @@ import { quenDaTai, useApi } from '../lib/useApi';
 import { useStore } from '../state/store';
 import { useTaiKhoan } from '../state/taiKhoan';
 import { t } from '../i18n';
+import { laGiaoDienL } from '../lib/giaoDien';
 
 /** Tách câu thành chữ (bấm được) và phần xen giữa (khoảng trắng, dấu câu). Chữ gồm cả dấu nối và lược: "geht's", "E-Mail". */
 export function tachChu(cau: string): { chu: string; laTu: boolean }[] {
@@ -132,7 +133,7 @@ function BangTraChu({ id, chu, onDong }: { id: string; chu: string; onDong: () =
                                     aria-pressed={the.starred}
                                     aria-label={t(the.starred ? 'soTay.boSao' : 'soTay.danhSao', { tu: the.front })}
                                     onClick={() => void batSao(the)}
-                                    className={`flex size-11 shrink-0 items-center justify-center rounded-md border border-line transition-colors duration-200 hover:bg-sunken ${the.starred ? 'text-warning-ink' : 'text-ink-2'}`}
+                                    className={`flex size-11 shrink-0 items-center justify-center ${laGiaoDienL() ? 'rounded-pill' : 'rounded-md'} border border-line transition-colors duration-200 hover:bg-sunken ${the.starred ? 'text-warning-ink' : 'text-ink-2'}`}
                                 >
                                     <Star size={20} aria-hidden="true" fill={the.starred ? 'currentColor' : 'none'} />
                                 </button>

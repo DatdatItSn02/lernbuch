@@ -350,3 +350,28 @@ test('Thẻ từ, Cài đặt (mục lục), Chủ đề ở giao diện L: đ�
     await kiemMan(page, 'chu-de-l-320');
     await chupDu(page, info, 'l-chu-de-gon');
 });
+
+// Đợt 5b (docs/viec-giao-dien-l-dot-5b.md): trang chủ đề có "Đổi chế độ"; ô lọc và nút sao bo tròn ở Tra từ, Sổ tay. Chỉ đọc.
+test('trang chủ đề, Tra từ, Sổ tay ở giao diện L: đạt WCAG, không tràn ở 320px', async ({ page }, info) => {
+    await batL(page);
+    await page.goto('/app/chu-de/banh-mi-tu-vung');
+    const doi = page.getByRole('button', { name: 'Đổi chế độ' });
+    await expect(doi).toBeVisible();
+    await doi.click();
+    await expect(page.getByRole('navigation', { name: 'Chế độ học' }).getByRole('link')).toHaveCount(7);
+    await kiemMan(page, 'trang-chu-de-l');
+    await chupDu(page, info, 'l-trang-chu-de');
+    await page.setViewportSize({ width: 320, height: 720 });
+    await kiemMan(page, 'trang-chu-de-l-320');
+
+    await page.goto('/app/tra-tu');
+    await page.getByRole('searchbox').first().fill('brot');
+    await expect(page.getByRole('button', { name: /vào sổ tay/ }).first()).toBeVisible();
+    await kiemMan(page, 'tra-tu-l-320');
+    await chupDu(page, info, 'l-tra-tu');
+
+    await page.goto('/app/so-tay');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await kiemMan(page, 'so-tay-l-320');
+    await chupDu(page, info, 'l-so-tay');
+});
