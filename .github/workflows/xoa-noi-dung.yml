@@ -1,0 +1,63 @@
+name: xoa-noi-dung
+
+# Xoá sạch nội dung của web thật để nhập lại từ đầu (php artisan app:xoa-noi-dung trên alwaysdata, docs/nhap-noi-dung.md mục
+# "Xoá sạch để nhập lại"). Bấm chạy ở Actions → xoa-noi-dung → Run workflow. dem (mặc định): chỉ đếm, không xoá gì.
+# xoa: cần gõ xoa-het ở ô xac_nhan; sao lưu database và nén audio bài nghe vào storage/app/sao-luu/giu trước, rồi xoá hết
+# bảng nội dung, dữ liệu học, audio (giữ ảnh mỗi ngày). Báo cáo ghi vào nhánh ci-results (latest-xoa-noi-dung-xoa-noi-dung.txt).
+on:
+  workflow_dispatch:
+    inputs:
+      che_do:
+        description: 'dem: chỉ đếm; xoa: xoá thật trên web thật'
+        type: choice
+        options: [dem, xoa]
+        default: dem
+      xac_nhan:
+        description: 'Chế độ xoa: gõ đúng xoa-het'
+        required: false
+        default: ''
+
+permissions:
+  contents: write   # chỉ để ghi kết quả vào nhánh ci-results
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  xoa-noi-dung:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SSH_HOST: ssh-lernbuch.alwaysdata.net
+      SSH_USER: lernbuch
+      CHE_DO: ${{ inputs.che_do }}
+      XAC_NHAN: ${{ inputs.xac_nhan }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kiểm ô xác nhận
+        run: |
+          if [ "$CHE_DO" = xoa ] && [ "$XAC_NHAN" != xoa-het ]; then
+            echo "✘ Chế độ xoa cần gõ xoa-het ở ô xac_nhan. Không xoá gì." | tee /tmp/xoa-noi-dung.log; exit 1
+          fi
+      - name: Nạp khoá SSH
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.ALWAYSDATA_SSH_KEY }}" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          printf 'Host %s\n  ConnectTimeout 20\n  ServerAliveInterval 15\n  ServerAliveCountMax 8\n' "$SSH_HOST" >> ~/.ssh/config && chmod 600 ~/.ssh/config
+      - name: Chạy app:xoa-noi-dung trên máy chủ
+        run: |
+          set -o pipefail
+          co=""; [ "$CHE_DO" = xoa ] && co="--ghi --xac-nhan=xoa-het"
+          echo "== app:xoa-noi-dung ($CHE_DO), bản $(ssh "$SSH_USER@$SSH_HOST" 'basename "$(readlink -f ~/lernbuch/current)"')" | tee -a /tmp/xoa-noi-dung.log
+          ssh "$SSH_USER@$SSH_HOST" "php ~/lernbuch/current/artisan app:xoa-noi-dung $co -n" 2>&1 | tee -a /tmp/xoa-noi-dung.log
+      - name: Web thật vẫn chạy
+        if: always()
+        run: |
+          echo "Sau khi chạy: /up của web thật trả $(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 https://lernbuch.alwaysdata.net/up || true)" | tee -a /tmp/xoa-noi-dung.log
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/report.sh xoa-noi-dung "${{ job.status }}" /tmp/xoa-noi-dung.log

@@ -87,6 +87,16 @@ Luật của file `lernbuch-module`:
 
 Thứ tự nhập khi dựng lại kho (vì đề luyện, lộ trình trỏ tới nội dung đã có): chủ đề, thẻ, ngữ pháp, bài tập, động từ → bài đọc, bài nghe, đề viết, đề nói → đề luyện → lộ trình. Ở đề luyện, `ref` là tên đúng của bài hay đề; ở lộ trình, ngữ pháp theo slug, chủ đề nhỏ theo `@mã`, loại khác theo tên.
 
+## Xoá sạch để nhập lại
+
+Lệnh `app:xoa-noi-dung` (workflow **xoa-noi-dung**, thêm 14/12/2026) xoá hẳn mọi dòng của bảng nội dung (chủ đề, thẻ kể cả thẻ riêng, nghĩa, câu ví dụ, dạng từ, động từ, bản dịch, ngữ pháp, bài tập, bài nghe, đọc, đề viết, đề nói, đề luyện, lộ trình, nguồn, lịch sử nhập, sổ audio) và dữ liệu học trỏ tới nội dung (tiến độ ôn, nhật ký ôn, lượt làm bài, bài nộp, bộ thẻ tự tạo, bài giao cho lớp), đặt chủ đề đang học về trống, rồi xoá thư mục audio đọc từ (các thư mục tên giọng) và audio bài nghe. Giữ: tài khoản, gói, đơn, ngôn ngữ, khoá học, loại thẻ, trang, thông báo, huy hiệu, prompt AI, ảnh mỗi ngày, số liệu tổng và xu của người học.
+
+1. Actions → **xoa-noi-dung** → Run workflow, chế độ `dem`: chỉ đếm từng bảng, số người có dữ liệu học (tài khoản thử, nhân viên, khác) và audio. Không xoá gì.
+2. Chế độ `xoa`, ô `xac_nhan` gõ `xoa-het`: sao lưu database ra `storage/app/sao-luu/giu/<ngày giờ>-truoc-xoa-noi-dung.sql.gz` và nén audio bài nghe ra `…-audio-nghe.tar.gz` cùng thư mục (không bị dọn theo lịch giữ 7 bản); bước nào hỏng thì dừng, chưa xoá gì. Rồi xoá các bảng trong một transaction (nhật ký `noi_dung.xoa_het`), xoá audio, đếm lại: còn dòng nào là báo `✘`.
+3. Nhập lại theo thứ tự ở mục trên; chạy workflow `audio` (`tao-het`) để tạo lại audio đọc từ, `dich-may` để dịch lại.
+
+Xoá hẳn chứ không xoá mềm: bộ nhập so khớp thẻ chưa xoá theo `card_key`, còn khoá `uq_cards_key` tính cả dòng đã xoá mềm, nên thẻ xoá mềm làm lần nhập lại hỏng.
+
 ## Ảnh mỗi ngày
 
 `php artisan app:nap-anh-ngay [file]` (mặc định `database/data/anh-ngay.json`) nạp ảnh kèm tối đa 3 từ: mỗi mục có `code`, `title_vi`, `url` (https hoặc đường dẫn trong repo), `words` (`front`, `vi`); chạy lại thì cập nhật theo `code`, không tải lại ảnh (trừ `--tai-lai`); `--bat` bật ảnh đủ điều kiện, `--thu` chỉ in sẽ làm gì. Ảnh tải tay và lịch 15 ngày ở trang quản trị "Ảnh mỗi ngày".
