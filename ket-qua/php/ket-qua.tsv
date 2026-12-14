@@ -2017,6 +2017,11 @@ dat	pest	-	tests/Feature/XemThuTest.php	bật: giới hạn số lần gọi API
 dat	pest	-	tests/Feature/XemThuTest.php	bật: tài khoản khách bị khoá thì app học đóng lại, không chuyển trang vòng quanh
 dat	pest	-	tests/Feature/XemThuTest.php	bật rồi tắt: người chưa đăng nhập lại phải đăng nhập, tài khoản khách còn đó nhưng không đăng nhập được
 dat	pest	-	tests/Feature/XemThuTest.php	bật: tài khoản khách chung không bao giờ dùng AI, không khai ngày sinh, không đồng ý thay ai được
+dat	pest	-	tests/Feature/XoaNoiDungLenhTest.php	không --ghi: chỉ đếm, in số người và audio, không xoá gì
+dat	pest	-	tests/Feature/XoaNoiDungLenhTest.php	--ghi thiếu hay sai xác nhận: mã 1, không xoá gì with data set "dataset "thiếu""
+dat	pest	-	tests/Feature/XoaNoiDungLenhTest.php	--ghi thiếu hay sai xác nhận: mã 1, không xoá gì with data set "dataset "sai""
+dat	pest	-	tests/Feature/XoaNoiDungLenhTest.php	--ghi: sao lưu, nén audio bài nghe, xoá hết bảng và audio; giữ tài khoản, khung, ảnh mỗi ngày, số liệu tổng
+dat	pest	-	tests/Feature/XoaNoiDungLenhTest.php	sao lưu hỏng: mã 1, không xoá dòng nào, audio còn nguyên
 dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	sai email, thiếu hay sai mật khẩu: 422 đúng ô, không đổi gì with data set "dataset "email khác""
 dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	sai email, thiếu hay sai mật khẩu: 422 đúng ô, không đổi gì with data set "dataset "thiếu email""
 dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	sai email, thiếu hay sai mật khẩu: 422 đúng ô, không đổi gì with data set "dataset "thiếu mật khẩu""
