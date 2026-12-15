@@ -2077,5 +2077,5 @@ dat	pest	-	tests/Feature/YouTubeMaTest.php	link trang khác, javascript:, mã 10
 dat	pest	-	tests/Feature/HieuNangAiTest.php	nhật ký AI 100.000 dòng: chặng 1 đến 5 p95 dưới 50 ms, trả từ cache p95 dưới 200 ms
 dat	pest	-	tests/Feature/HieuNangAiTest.php	10.000 lượt AI và 3.000 mục cache: database tăng dưới 30 MB
 dat	pest	-	tests/Feature/HieuNangG4Test.php	cổng mở bán: 10.000 đơn: GET goi, POST don, webhook khớp đơn, doanh thu tháng p95 dưới 200 ms; số truy vấn không tăng theo số đơn
-hong	pest	-	tests/Feature/HieuNangG5Test.php	cổng G5: dữ liệu cỡ thật: lộ trình, Hôm nay, Nghe, Đọc, Đề luyện p95 dưới 200 ms
+dat	pest	-	tests/Feature/HieuNangG5Test.php	cổng G5: dữ liệu cỡ thật: lộ trình, Hôm nay, Nghe, Đọc, Đề luyện p95 dưới 200 ms
 dat	pest	-	tests/Feature/HieuNangHocTest.php	dữ liệu cỡ thật: tạo phiên p95 dưới 150 ms, các API học và nội dung p95 dưới 200 ms
