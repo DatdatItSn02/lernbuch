@@ -246,6 +246,7 @@ export const vi = {
         duaXuong: 'Đưa xuống: {cau}',
         thuTuDung: 'Thứ tự đúng:',
         oDien: 'Từ cần điền',
+        moiKieu: 'Mọi kiểu',
     },
     nghe: {
         hieu: 'Nghe hiểu ({n} câu hỏi)',
@@ -1145,6 +1146,8 @@ export const vi = {
         khongCoBo: 'Không có bài nào ở cấp này.',
         chuaCo: 'Chưa có bài tập nào. Nội dung có sau khi nhập dữ liệu Lernbuch.',
         nguPhapMoTa: 'Bài học theo chương, từ A1 đến B2',
+        nhomKyNang: 'Kỹ năng',
+        nhomNguPhap: 'Ngữ pháp và bài tập',
     },
     soNhieu: {
         moTa: 'Viết dạng số nhiều của danh từ · {done} / {tong} đã thuộc',
@@ -1703,5 +1706,9 @@ export const vi = {
         trong: 'Chưa có từ nào ở chặng này.',
         doCao: '{cao} m',
         dong: 'Đóng',
+    },
+    thuVien: {
+        diem: '{x}/{n}',
+        phanTram: '{x}%',
     },
 };

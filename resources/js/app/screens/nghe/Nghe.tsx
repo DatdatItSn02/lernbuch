@@ -4,8 +4,11 @@ import { Link, useNavigate } from 'react-router';
 import { DauKhoa, MoiNangCap } from '../../components/Goi';
 import { CongAi } from '../../components/ai/CongAi';
 import { Sheet } from '../../components/Shell';
+import { SauNut } from '../../components/SauNut';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
+import { DongThuVien, LocChip } from '../../components/ThuVienL';
 import { LoiApi } from '../../lib/api';
+import { laGiaoDienL } from '../../lib/giaoDien';
 import { useCoMang } from '../../lib/mang';
 import { apiNghe, GIOI_HAN_NGHE, type AiChep, type BaiNgheTomTat, type DanhSachNghe } from '../../lib/nghe';
 import { useApi } from '../../lib/useApi';
@@ -32,7 +35,7 @@ export function Nghe() {
             <div className={`${LE} pt-6 pb-4`}>
                 <Link to="/bai-tap" className="inline-flex min-h-11 items-center gap-1 text-label font-semibold text-ink-2 hover:text-ink">
                     <ChevronLeft size={18} aria-hidden="true" />
-                    {t('khung.baiTap')}
+                    {t(laGiaoDienL() ? 'khung.luyenTap' : 'khung.baiTap')}
                 </Link>
                 <h1 className="text-headline font-bold">{t('nghe.tieuDe')}</h1>
                 <p className="mt-1 text-ink-2">{t('baiTap.chepChinhTaMoTa')}</p>
@@ -88,7 +91,40 @@ export function Nghe() {
     );
 }
 
+const LOP_LINK_PHU_L =
+    'inline-flex min-h-11 items-center rounded-pill border border-line px-3 text-label font-semibold transition-colors duration-200 hover:border-line-strong hover:bg-sunken';
+
 function DongBai({ b }: { b: BaiNgheTomTat }) {
+    if (laGiaoDienL()) {
+        const coHieu = b.questions !== undefined && b.questions > 0;
+        const coLoi = !b.locked && b.segments > 0;
+        return (
+            <>
+                <DongThuVien
+                    to={`/nghe/${b.id}`}
+                    ten={b.title}
+                    khoa={b.locked}
+                    phu={[b.level, t('nghe.soCau', { n: b.segments })].filter(Boolean).join(' · ')}
+                    ketQua={b.passed > 0 ? t('nghe.daDat', { x: so(b.passed), n: so(b.segments) }) : null}
+                    dat={b.passed >= b.segments}
+                />
+                {(coHieu || coLoi) && (
+                    <p className="flex flex-wrap gap-2 pb-2">
+                        {coHieu && (
+                            <Link to={`/nghe/${b.id}/cau-hoi`} className={LOP_LINK_PHU_L}>
+                                {t('nghe.hieu', { n: b.questions ?? 0 })}
+                            </Link>
+                        )}
+                        {coLoi && (
+                            <Link to={`/nghe/${b.id}/loi-thoai`} aria-label={`${t('nghe.loiThoai')}: ${b.title}`} className={LOP_LINK_PHU_L}>
+                                {t('nghe.loiThoai')}
+                            </Link>
+                        )}
+                    </p>
+                )}
+            </>
+        );
+    }
     return (
         <>
             <Link to={`/nghe/${b.id}`} lang="de" className="font-bold break-words underline-offset-2 hover:underline">
@@ -119,32 +155,37 @@ function ThuVien({ ds }: { ds: BaiNgheTomTat[] }) {
     const [cap, setCap] = useState('');
     const cacCap = useMemo(() => [...new Set(ds.map((b) => b.level).filter((c): c is string => c !== null))], [ds]);
     const hien = cap === '' ? ds : ds.filter((b) => b.level === cap);
+    const l = laGiaoDienL();
 
     return (
         <section aria-labelledby={`${id}-tv`} className={`border-t border-line ${LE} py-5`}>
-            <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className={l ? 'flex flex-col gap-3' : 'flex flex-wrap items-end justify-between gap-3'}>
                 <h2 id={`${id}-tv`} className="text-title font-bold">
                     {t('nghe.thuVien')}
                 </h2>
                 {cacCap.length > 1 && (
-                    <div>
-                        <label htmlFor={`${id}-cap`} className="block text-label font-semibold">
-                            {t('nghe.locCap')}
-                        </label>
-                        <select
-                            id={`${id}-cap`}
-                            value={cap}
-                            onChange={(e) => setCap(e.target.value)}
-                            className="mt-1 min-h-11 rounded-md border border-line-strong bg-paper px-3"
-                        >
-                            <option value="">{t('nghe.tatCaCap')}</option>
-                            {cacCap.map((c) => (
-                                <option key={c} value={c}>
-                                    {c}
-                                </option>
-                            ))}
-                        </select>
-                    </div>
+                    l ? (
+                        <LocChip nhan={t('nghe.locCap')} tatCa={t('nghe.tatCaCap')} cac={cacCap.map((c) => ({ gia: c, ten: c }))} gia={cap} onDoi={setCap} />
+                    ) : (
+                        <div>
+                            <label htmlFor={`${id}-cap`} className="block text-label font-semibold">
+                                {t('nghe.locCap')}
+                            </label>
+                            <select
+                                id={`${id}-cap`}
+                                value={cap}
+                                onChange={(e) => setCap(e.target.value)}
+                                className="mt-1 min-h-11 rounded-md border border-line-strong bg-paper px-3"
+                            >
+                                <option value="">{t('nghe.tatCaCap')}</option>
+                                {cacCap.map((c) => (
+                                    <option key={c} value={c}>
+                                        {c}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+                    )
                 )}
             </div>
             {hien.length === 0 ? (
@@ -152,7 +193,7 @@ function ThuVien({ ds }: { ds: BaiNgheTomTat[] }) {
             ) : (
                 <ul className="mt-2 divide-y divide-line">
                     {hien.map((b) => (
-                        <li key={b.id} className="py-2">
+                        <li key={b.id} className={l ? undefined : 'py-2'}>
                             <DongBai b={b} />
                         </li>
                     ))}
@@ -168,6 +209,7 @@ function CuaToi({ ds, meta, daXoa }: { ds: BaiNgheTomTat[]; meta: DanhSachNghe['
     const [hoi, setHoi] = useState<number | null>(null);
     const [dangXoa, setDangXoa] = useState(false);
     const [loiXoa, setLoiXoa] = useState<string | null>(null);
+    const l = laGiaoDienL();
 
     const xoa = async (b: BaiNgheTomTat) => {
         setDangXoa(true);
@@ -193,9 +235,9 @@ function CuaToi({ ds, meta, daXoa }: { ds: BaiNgheTomTat[]; meta: DanhSachNghe['
             ) : (
                 <ul className="mt-2 divide-y divide-line">
                     {ds.map((b) => (
-                        <li key={b.id} className="py-2">
+                        <li key={b.id} className={l ? undefined : 'py-2'}>
                             <div className="flex flex-wrap items-start justify-between gap-2">
-                                <div className="min-w-0">
+                                <div className={l ? 'min-w-0 flex-1' : 'min-w-0'}>
                                     <DongBai b={b} />
                                 </div>
                                 {hoi !== b.id && (
@@ -236,11 +278,13 @@ function CuaToi({ ds, meta, daXoa }: { ds: BaiNgheTomTat[]; meta: DanhSachNghe['
             )}
             <div className="mt-4">
                 {meta.can_create ? (
-                    <FormThem
-                        sauKhiTao={(moi) => navigate(`/nghe/${moi}`)}
-                        coPhuDe={meta.subtitles === true}
-                        phutAiChep={meta.ai_transcribe === true ? (meta.ai_transcribe_minutes ?? 10) : null}
-                    />
+                    <SauNut nhan={t('nghe.them')}>
+                        <FormThem
+                            sauKhiTao={(moi) => navigate(`/nghe/${moi}`)}
+                            coPhuDe={meta.subtitles === true}
+                            phutAiChep={meta.ai_transcribe === true ? (meta.ai_transcribe_minutes ?? 10) : null}
+                        />
+                    </SauNut>
                 ) : (
                     <p className="text-ink-2">{t('nghe.hetLuot', { n: so(meta.limit) })}</p>
                 )}

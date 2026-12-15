@@ -6,6 +6,7 @@ import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { t } from '../../i18n';
 import { coTabAi, GIOI_HAN, vietCau, type KetQuaCau } from '../../lib/ai';
+import { laGiaoDienL } from '../../lib/giaoDien';
 import type { TheTomTat } from '../../lib/noiDung';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
@@ -25,7 +26,7 @@ export function VietCau() {
             </Sheet>
         );
     }
-    if (!coTabAi(toi?.ai)) return <KhongThay back={{ to: '/bai-tap', label: t('khung.baiTap') }} />;
+    if (!coTabAi(toi?.ai)) return <KhongThay back={{ to: '/bai-tap', label: t(laGiaoDienL() ? 'khung.luyenTap' : 'khung.baiTap') }} />;
     return (
         <Sheet className="mx-auto max-w-[720px] px-5 py-6 md:px-8">
             <h1 className="text-headline font-bold">{t('ai.vietCau.tieuDe')}</h1>

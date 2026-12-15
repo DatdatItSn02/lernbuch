@@ -25,12 +25,20 @@ const oLuyen = async () => {
 };
 
 describe('Bài tập ở giao diện L', () => {
-    it('có data-skin="l": ô đầu là Ngữ pháp (/ngu-phap), tiêu đề màn là Luyện tập', async () => {
+    it('có data-skin="l": hai nhóm "Kỹ năng" rồi "Ngữ pháp và bài tập"; nhóm sau mở đầu bằng Ngữ pháp; tiêu đề màn là Luyện tập', async () => {
         document.documentElement.dataset.skin = 'l';
         renderApp('/bai-tap');
-        const o = await oLuyen();
-        expect(o[0].getAttribute('href')).toBe('/ngu-phap');
-        expect(o[0].textContent).toContain('Ngữ pháp');
+        await screen.findByText('2 / 34 câu đã thuộc');
+        const nav = screen.getByRole('navigation', { name: 'Cách luyện' });
+        expect(within(nav).getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(['Kỹ năng', 'Ngữ pháp và bài tập']);
+        const np = within(within(nav).getByRole('list', { name: 'Ngữ pháp và bài tập' })).getAllByRole('link');
+        expect(np[0].getAttribute('href')).toBe('/ngu-phap');
+        expect(np[0].textContent).toContain('Ngữ pháp');
+        const kn = within(within(nav).getByRole('list', { name: 'Kỹ năng' }))
+            .getAllByRole('link')
+            .map((a) => a.getAttribute('href'));
+        expect(kn).toEqual(expect.arrayContaining(['/nghe', '/doc', '/de-luyen']));
+        expect(kn).not.toContain('/ngu-phap');
         expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Luyện tập');
         expect(document.title).toContain('Luyện tập');
     });
@@ -40,5 +48,6 @@ describe('Bài tập ở giao diện L', () => {
         const o = await oLuyen();
         expect(o.map((a) => a.getAttribute('href'))).not.toContain('/ngu-phap');
         expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Bài tập');
+        expect(within(screen.getByRole('navigation', { name: 'Cách luyện' })).queryAllByRole('heading')).toEqual([]);
     });
 });

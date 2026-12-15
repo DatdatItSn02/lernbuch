@@ -249,6 +249,7 @@ export const en: TuDien = {
         duaXuong: 'Move down: {cau}',
         thuTuDung: 'Correct order:',
         oDien: 'Missing word',
+        moiKieu: 'All types',
     },
     nghe: {
         hieu: 'Comprehension ({n} question)||Comprehension ({n} questions)',
@@ -1147,6 +1148,8 @@ export const en: TuDien = {
         khongCoBo: 'No exercises at this level.',
         chuaCo: 'No exercises yet. Content appears after the Lernbuch data is imported.',
         nguPhapMoTa: 'Lessons by chapter, A1 to B2',
+        nhomKyNang: 'Skills',
+        nhomNguPhap: 'Grammar and exercises',
     },
     soNhieu: {
         moTa: 'Write the plural of nouns · {done} / {tong} mastered',
@@ -1705,5 +1708,9 @@ export const en: TuDien = {
         trong: 'No words at this stage yet.',
         doCao: '{cao} m',
         dong: 'Close',
+    },
+    thuVien: {
+        diem: '{x}/{n}',
+        phanTram: '{x}%',
     },
 };

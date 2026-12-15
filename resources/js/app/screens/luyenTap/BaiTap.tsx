@@ -1,7 +1,7 @@
 // Bài tập theo Lernbuch (viewExercises, viewPlural): ô luyện nhanh, bài theo cấp (cấp › chương › bài ngữ pháp › bộ),
 // tab Ôn tập (Từ vựng, Ngữ pháp theo chương, chọn cách chấm), trang Số nhiều.
 import { ArrowRight, BookOpen, BookOpenText, ClipboardCheck, Coins, Headphones, MessageSquareText, Mic, NotebookPen, PencilLine, RefreshCcw, Shuffle, Table2, Tally5, type LucideIcon } from 'lucide-react';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useId, useMemo, useState, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { DauKhoa } from '../../components/Goi';
 import { Choice } from '../../components/Choice';
@@ -259,6 +259,8 @@ function TheoCap({ d, capChon, cham }: { d: DanhSachBaiTap; capChon: number[]; c
 export function BaiTap() {
     const coAi = coTabAi(useTaiKhoan().toi?.ai);
     const giaoDienL = laGiaoDienL();
+    const idKyNang = useId();
+    const idNguPhap = useId();
     useTitle(t(giaoDienL ? 'khung.luyenTap' : 'khung.baiTap'));
     const [params, setParams] = useSearchParams();
     const onTap = params.get('tab') === 'on-tap';
@@ -287,54 +289,113 @@ export function BaiTap() {
 
             {!onTap && (
                 <nav aria-label={t('baiTap.cachLuyen')} className="mt-5">
-                    <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-                        {giaoDienL && (
+                    {giaoDienL ? (
+                        <>
+                            <h2 id={idKyNang} className="text-label font-semibold text-ink-2">
+                                {t('baiTap.nhomKyNang')}
+                            </h2>
+                            <ul aria-labelledby={idKyNang} className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+                                <li>
+                                    <O to="/nghe" Icon={Headphones} ten={t('baiTap.chepChinhTa')} moTa={t('baiTap.chepChinhTaMoTa')} />
+                                </li>
+                                <li>
+                                    <O to="/doc" Icon={BookOpenText} ten={t('baiTap.baiDoc')} moTa={t('baiTap.baiDocMoTa')} />
+                                </li>
+                                {coAi && (
+                                    <li>
+                                        <O to="/viet" Icon={NotebookPen} ten={t('baiTap.baiViet')} moTa={t('baiTap.baiVietMoTa')} />
+                                    </li>
+                                )}
+                                {coAi && (
+                                    <li>
+                                        <O to="/noi" Icon={Mic} ten={t('baiTap.baiNoi')} moTa={t('baiTap.baiNoiMoTa')} />
+                                    </li>
+                                )}
+                                <li>
+                                    <O to="/de-luyen" Icon={ClipboardCheck} ten={t('baiTap.deLuyen')} moTa={t('baiTap.deLuyenMoTa')} />
+                                </li>
+                            </ul>
+                            <h2 id={idNguPhap} className="mt-5 text-label font-semibold text-ink-2">
+                                {t('baiTap.nhomNguPhap')}
+                            </h2>
+                            <ul aria-labelledby={idNguPhap} className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+                                <li>
+                                    <O to="/ngu-phap" Icon={BookOpen} ten={t('khung.nguPhap')} moTa={t('baiTap.nguPhapMoTa')} />
+                                </li>
+                                <li>
+                                    <O to={`/bai-tap/lam${truyVan({ n: 15, cap: capChu })}`} Icon={Shuffle} ten={t('baiTap.luyenNhanh')} moTa={t('baiTap.luyenNhanhMoTa')} xu={XU_CAU} />
+                                </li>
+                                <li>
+                                    <O to={`/bai-tap/dien-cau${truyVan({ cap: capChu })}`} Icon={PencilLine} ten={t('baiTap.dienCau')} moTa={t('baiTap.dienCauMoTa')} xu={XU.cloze} />
+                                </li>
+                                <li>
+                                    <O to={`/bai-tap/chia-dong-tu${truyVan({ cap: capChu })}`} Icon={Table2} ten={t('baiTap.chiaDongTu')} moTa={t('baiTap.chiaDongTuMoTa')} xu={XU_DONG_TU} />
+                                </li>
+                                <li>
+                                    <O to="/so-nhieu" Icon={Tally5} ten={t('baiTap.soNhieu')} moTa={t('baiTap.soNhieuMoTa')} />
+                                </li>
+                                {coAi && (
+                                    <li>
+                                        <O to="/bai-tap/viet-cau" Icon={MessageSquareText} ten={t('baiTap.vietCau')} moTa={t('baiTap.vietCauMoTa')} />
+                                    </li>
+                                )}
+                                {sai > 0 && (
+                                    <li>
+                                        <O to={`/bai-tap/lam${truyVan({ on: 1, n: 15 })}`} Icon={RefreshCcw} ten={t('baiTap.onCauSai')} moTa={t('baiTap.onCauSaiMoTa', { n: so(sai) })} xu={XU_CAU} />
+                                    </li>
+                                )}
+                            </ul>
+                        </>
+                    ) : (
+                        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+                            {giaoDienL && (
+                                <li>
+                                    <O to="/ngu-phap" Icon={BookOpen} ten={t('khung.nguPhap')} moTa={t('baiTap.nguPhapMoTa')} />
+                                </li>
+                            )}
                             <li>
-                                <O to="/ngu-phap" Icon={BookOpen} ten={t('khung.nguPhap')} moTa={t('baiTap.nguPhapMoTa')} />
+                                <O to={`/bai-tap/lam${truyVan({ n: 15, cap: capChu })}`} Icon={Shuffle} ten={t('baiTap.luyenNhanh')} moTa={t('baiTap.luyenNhanhMoTa')} xu={XU_CAU} />
                             </li>
-                        )}
-                        <li>
-                            <O to={`/bai-tap/lam${truyVan({ n: 15, cap: capChu })}`} Icon={Shuffle} ten={t('baiTap.luyenNhanh')} moTa={t('baiTap.luyenNhanhMoTa')} xu={XU_CAU} />
-                        </li>
-                        <li>
-                            <O to={`/bai-tap/dien-cau${truyVan({ cap: capChu })}`} Icon={PencilLine} ten={t('baiTap.dienCau')} moTa={t('baiTap.dienCauMoTa')} xu={XU.cloze} />
-                        </li>
-                        <li>
-                            <O to={`/bai-tap/chia-dong-tu${truyVan({ cap: capChu })}`} Icon={Table2} ten={t('baiTap.chiaDongTu')} moTa={t('baiTap.chiaDongTuMoTa')} xu={XU_DONG_TU} />
-                        </li>
-                        <li>
-                            <O to="/so-nhieu" Icon={Tally5} ten={t('baiTap.soNhieu')} moTa={t('baiTap.soNhieuMoTa')} />
-                        </li>
-                        <li>
-                            <O to="/nghe" Icon={Headphones} ten={t('baiTap.chepChinhTa')} moTa={t('baiTap.chepChinhTaMoTa')} />
-                        </li>
-                        <li>
-                            <O to="/doc" Icon={BookOpenText} ten={t('baiTap.baiDoc')} moTa={t('baiTap.baiDocMoTa')} />
-                        </li>
-                        <li>
-                            <O to="/de-luyen" Icon={ClipboardCheck} ten={t('baiTap.deLuyen')} moTa={t('baiTap.deLuyenMoTa')} />
-                        </li>
-                        {coAi && (
                             <li>
-                                <O to="/bai-tap/viet-cau" Icon={MessageSquareText} ten={t('baiTap.vietCau')} moTa={t('baiTap.vietCauMoTa')} />
+                                <O to={`/bai-tap/dien-cau${truyVan({ cap: capChu })}`} Icon={PencilLine} ten={t('baiTap.dienCau')} moTa={t('baiTap.dienCauMoTa')} xu={XU.cloze} />
                             </li>
-                        )}
-                        {coAi && (
                             <li>
-                                <O to="/viet" Icon={NotebookPen} ten={t('baiTap.baiViet')} moTa={t('baiTap.baiVietMoTa')} />
+                                <O to={`/bai-tap/chia-dong-tu${truyVan({ cap: capChu })}`} Icon={Table2} ten={t('baiTap.chiaDongTu')} moTa={t('baiTap.chiaDongTuMoTa')} xu={XU_DONG_TU} />
                             </li>
-                        )}
-                        {coAi && (
                             <li>
-                                <O to="/noi" Icon={Mic} ten={t('baiTap.baiNoi')} moTa={t('baiTap.baiNoiMoTa')} />
+                                <O to="/so-nhieu" Icon={Tally5} ten={t('baiTap.soNhieu')} moTa={t('baiTap.soNhieuMoTa')} />
                             </li>
-                        )}
-                        {sai > 0 && (
                             <li>
-                                <O to={`/bai-tap/lam${truyVan({ on: 1, n: 15 })}`} Icon={RefreshCcw} ten={t('baiTap.onCauSai')} moTa={t('baiTap.onCauSaiMoTa', { n: so(sai) })} xu={XU_CAU} />
+                                <O to="/nghe" Icon={Headphones} ten={t('baiTap.chepChinhTa')} moTa={t('baiTap.chepChinhTaMoTa')} />
                             </li>
-                        )}
-                    </ul>
+                            <li>
+                                <O to="/doc" Icon={BookOpenText} ten={t('baiTap.baiDoc')} moTa={t('baiTap.baiDocMoTa')} />
+                            </li>
+                            <li>
+                                <O to="/de-luyen" Icon={ClipboardCheck} ten={t('baiTap.deLuyen')} moTa={t('baiTap.deLuyenMoTa')} />
+                            </li>
+                            {coAi && (
+                                <li>
+                                    <O to="/bai-tap/viet-cau" Icon={MessageSquareText} ten={t('baiTap.vietCau')} moTa={t('baiTap.vietCauMoTa')} />
+                                </li>
+                            )}
+                            {coAi && (
+                                <li>
+                                    <O to="/viet" Icon={NotebookPen} ten={t('baiTap.baiViet')} moTa={t('baiTap.baiVietMoTa')} />
+                                </li>
+                            )}
+                            {coAi && (
+                                <li>
+                                    <O to="/noi" Icon={Mic} ten={t('baiTap.baiNoi')} moTa={t('baiTap.baiNoiMoTa')} />
+                                </li>
+                            )}
+                            {sai > 0 && (
+                                <li>
+                                    <O to={`/bai-tap/lam${truyVan({ on: 1, n: 15 })}`} Icon={RefreshCcw} ten={t('baiTap.onCauSai')} moTa={t('baiTap.onCauSaiMoTa', { n: so(sai) })} xu={XU_CAU} />
+                                </li>
+                            )}
+                        </ul>
+                    )}
                 </nav>
             )}
 
