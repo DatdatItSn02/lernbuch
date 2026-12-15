@@ -1,15 +1,18 @@
-import { ChevronLeft } from 'lucide-react';
+import { ArrowRight, ChevronLeft } from 'lucide-react';
 import { useId, useState } from 'react';
 import { Link } from 'react-router';
 import { DauKhoa } from '../../components/Goi';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
+import { DongThuVien } from '../../components/ThuVienL';
+import { laGiaoDienL } from '../../lib/giaoDien';
 import { apiLoTrinh, CAC_NHANH, type BanDo, type Nhanh } from '../../lib/loTrinh';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
 import { so, t } from '../../i18n';
 import { tGhep } from '../../i18n/ghep';
 import { useTaiKhoan } from '../../state/taiKhoan';
+import { LOP_CHIP, LOP_NUT_CHINH } from '../luyenTap/chung';
 import { langTen, ThanhTienDo } from './chung';
 
 const LE = 'px-5 md:px-8';
@@ -51,6 +54,8 @@ function BanDoCua({ goc }: { goc: BanDo }) {
     const [dangGui, setDangGui] = useState(false);
     const [loi, setLoi] = useState(false);
     const tongModule = d.tracks.reduce((n, x) => n + x.modules, 0);
+    const l = laGiaoDienL();
+    const cacNhanh = CAC_NHANH.filter((n) => n === d.track || (d.tracks.find((x) => x.code === n)?.modules ?? 0) > 0);
 
     const doi = async (track: Nhanh) => {
         setDangGui(true);
@@ -68,29 +73,64 @@ function BanDoCua({ goc }: { goc: BanDo }) {
 
     return (
         <>
-            <div className={`border-t border-line ${LE} py-5`}>
-                <label htmlFor={`${id}-nhanh`} className="block text-label font-semibold">
-                    {t('loTrinh.nhanh')}
-                </label>
-                <select
-                    id={`${id}-nhanh`}
-                    value={d.track}
-                    disabled={dangGui || khach}
-                    onChange={(e) => void doi(e.target.value as Nhanh)}
-                    className="mt-1 min-h-11 max-w-full rounded-md border border-line-strong bg-paper px-3 disabled:opacity-60"
-                >
-                    {CAC_NHANH.map((n) => (
-                        <option key={n} value={n}>
-                            {t('loTrinh.nhanhSo', { ten: t(`loTrinh.nhanhTen.${n}`), n: d.tracks.find((x) => x.code === n)?.modules ?? 0 })}
-                        </option>
-                    ))}
-                </select>
-                {loi && (
-                    <p role="alert" className="mt-2 text-danger-ink">
-                        {t('loTrinh.doiLoi')}
-                    </p>
-                )}
-            </div>
+            {l ? (
+                (cacNhanh.length > 1 || loi) && (
+                    <div className={`border-t border-line ${LE} py-5`}>
+                        {cacNhanh.length > 1 && (
+                            <>
+                                <p id={`${id}-nhanh`} className="text-label font-semibold">
+                                    {t('loTrinh.nhanh')}
+                                </p>
+                                <div role="group" aria-labelledby={`${id}-nhanh`} className="mt-2 flex flex-wrap gap-1.5">
+                                    {cacNhanh.map((n) => (
+                                        <button
+                                            key={n}
+                                            type="button"
+                                            aria-pressed={d.track === n}
+                                            disabled={dangGui || khach}
+                                            onClick={() => {
+                                                if (d.track !== n) void doi(n);
+                                            }}
+                                            className={`${LOP_CHIP(d.track === n)} disabled:opacity-60`}
+                                        >
+                                            {t(`loTrinh.nhanhNgan.${n}`)}
+                                        </button>
+                                    ))}
+                                </div>
+                            </>
+                        )}
+                        {loi && (
+                            <p role="alert" className="mt-2 text-danger-ink">
+                                {t('loTrinh.doiLoi')}
+                            </p>
+                        )}
+                    </div>
+                )
+            ) : (
+                <div className={`border-t border-line ${LE} py-5`}>
+                    <label htmlFor={`${id}-nhanh`} className="block text-label font-semibold">
+                        {t('loTrinh.nhanh')}
+                    </label>
+                    <select
+                        id={`${id}-nhanh`}
+                        value={d.track}
+                        disabled={dangGui || khach}
+                        onChange={(e) => void doi(e.target.value as Nhanh)}
+                        className="mt-1 min-h-11 max-w-full rounded-md border border-line-strong bg-paper px-3 disabled:opacity-60"
+                    >
+                        {CAC_NHANH.map((n) => (
+                            <option key={n} value={n}>
+                                {t('loTrinh.nhanhSo', { ten: t(`loTrinh.nhanhTen.${n}`), n: d.tracks.find((x) => x.code === n)?.modules ?? 0 })}
+                            </option>
+                        ))}
+                    </select>
+                    {loi && (
+                        <p role="alert" className="mt-2 text-danger-ink">
+                            {t('loTrinh.doiLoi')}
+                        </p>
+                    )}
+                </div>
+            )}
             {d.summary.modules === 0 ? (
                 <p className={`border-t border-line ${LE} py-5 text-ink-2`}>{t('loTrinh.trong')}</p>
             ) : (
@@ -103,13 +143,31 @@ function BanDoCua({ goc }: { goc: BanDo }) {
                     </div>
                     {d.next && (
                         <section aria-labelledby={`${id}-tiep`} className={`border-t border-line ${LE} py-5`}>
-                            <h2 id={`${id}-tiep`} className="text-title font-bold">
-                                {t('loTrinh.tiepTheo')}
-                            </h2>
-                            <p className="mt-1 text-label text-ink-2">{d.next.module_title}</p>
-                            <Link to={d.next.to} className={`mt-1 inline-flex min-h-11 items-center ${LINK}`}>
-                                <span>{tGhep('loTrinh.mucTiep', { loai: t(`loTrinh.loai.${d.next.kind}`), ten: <span lang={d.next.de ? 'de' : undefined}>{d.next.title}</span> })}</span>
-                            </Link>
+                            {l ? (
+                                <>
+                                    <h2 id={`${id}-tiep`} className="text-label font-semibold text-ink-2">
+                                        {t('loTrinh.tiepTheo')}
+                                    </h2>
+                                    <p id={`${id}-tiep-ten`} className="mt-1 text-title font-bold break-words">
+                                        {tGhep('loTrinh.mucTiep', { loai: t(`loTrinh.loai.${d.next.kind}`), ten: <span lang={d.next.de ? 'de' : undefined}>{d.next.title}</span> })}
+                                    </p>
+                                    <p className="text-label text-ink-2">{d.next.module_title}</p>
+                                    <Link to={d.next.to} aria-describedby={`${id}-tiep-ten`} className={`${LOP_NUT_CHINH} mt-3`}>
+                                        {t('loTrinh.hocTiep')}
+                                        <ArrowRight size={18} aria-hidden="true" />
+                                    </Link>
+                                </>
+                            ) : (
+                                <>
+                                    <h2 id={`${id}-tiep`} className="text-title font-bold">
+                                        {t('loTrinh.tiepTheo')}
+                                    </h2>
+                                    <p className="mt-1 text-label text-ink-2">{d.next.module_title}</p>
+                                    <Link to={d.next.to} className={`mt-1 inline-flex min-h-11 items-center ${LINK}`}>
+                                        <span>{tGhep('loTrinh.mucTiep', { loai: t(`loTrinh.loai.${d.next.kind}`), ten: <span lang={d.next.de ? 'de' : undefined}>{d.next.title}</span> })}</span>
+                                    </Link>
+                                </>
+                            )}
                         </section>
                     )}
                     {d.levels.map((c) => (
@@ -119,17 +177,33 @@ function BanDoCua({ goc }: { goc: BanDo }) {
                             </h2>
                             <ul className="mt-3 divide-y divide-line">
                                 {c.modules.map((m) => (
-                                    <li key={m.id} className="py-3">
-                                        <Link to={`/lo-trinh/${m.id}`} lang={langTen(m.title_lang)} className="font-bold break-words underline-offset-2 hover:underline">
-                                            {m.title}
-                                        </Link>
-                                        {m.locked && <DauKhoa className="ml-1.5" />}
-                                        <p className="text-label text-ink-2 tabular-nums">
-                                            {t('loTrinh.moduleTienDo', { x: so(m.done), n: so(m.items), p: so(m.percent) })}
-                                            {m.done === m.items && <strong className="text-ink"> · {t('loTrinh.xong')}</strong>}
-                                        </p>
-                                        <ThanhTienDo p={m.percent} nhan={`${m.title}: ${t('loTrinh.tienDo', { p: so(m.percent) })}`} />
-                                    </li>
+                                    l ? (
+                                        <li key={m.id}>
+                                            <DongThuVien
+                                                to={`/lo-trinh/${m.id}`}
+                                                ten={m.title}
+                                                duc={false}
+                                                ngon={langTen(m.title_lang)}
+                                                khoa={m.locked}
+                                                phu={t('loTrinh.moduleTienDo', { x: so(m.done), n: so(m.items), p: so(m.percent) })}
+                                                thanh={m.percent}
+                                                ketQua={m.done === m.items ? t('loTrinh.xong') : null}
+                                                dat
+                                            />
+                                        </li>
+                                    ) : (
+                                        <li key={m.id} className="py-3">
+                                            <Link to={`/lo-trinh/${m.id}`} lang={langTen(m.title_lang)} className="font-bold break-words underline-offset-2 hover:underline">
+                                                {m.title}
+                                            </Link>
+                                            {m.locked && <DauKhoa className="ml-1.5" />}
+                                            <p className="text-label text-ink-2 tabular-nums">
+                                                {t('loTrinh.moduleTienDo', { x: so(m.done), n: so(m.items), p: so(m.percent) })}
+                                                {m.done === m.items && <strong className="text-ink"> · {t('loTrinh.xong')}</strong>}
+                                            </p>
+                                            <ThanhTienDo p={m.percent} nhan={`${m.title}: ${t('loTrinh.tienDo', { p: so(m.percent) })}`} />
+                                        </li>
+                                    )
                                 ))}
                             </ul>
                         </section>

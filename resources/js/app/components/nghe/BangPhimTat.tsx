@@ -4,7 +4,7 @@ import { t } from '../../i18n';
 export function BangPhimTat({ ds }: { ds: [phim: string, viec: string][] }) {
     return (
         <details className="text-label text-ink-2">
-            <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold">{t('nghe.phimTat')}</summary>
+            <summary className="lb-gap inline-flex min-h-11 cursor-pointer items-center font-semibold">{t('nghe.phimTat')}</summary>
             <dl className="mt-1 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
                 {ds.map(([phim, viec]) => (
                     <div key={phim} className="contents">

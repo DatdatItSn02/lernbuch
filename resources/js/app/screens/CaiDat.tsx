@@ -648,7 +648,7 @@ function HocNgoaiTuyen() {
             {mb !== null && <p className="text-label text-ink-2 tabular-nums">{t('ngoaiTuyen.dungLuong', { mb: so(mb) })}</p>}
             {coGi && (
                 <details className="mt-2 max-w-xl">
-                    <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold underline-offset-2 hover:underline">{t('ngoaiTuyen.xemDanhSach')}</summary>
+                    <summary className="lb-gap inline-flex min-h-11 cursor-pointer items-center font-semibold underline-offset-2 hover:underline">{t('ngoaiTuyen.xemDanhSach')}</summary>
                     <ul className="border-t border-line">
                         {daTai.goi.map((g) => (
                             <li key={`g-${g.slug}`} className="flex items-center gap-3 border-b border-line py-1">

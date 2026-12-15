@@ -1098,6 +1098,8 @@ export const vi = {
         tienDoCau: '{x}/{n} câu đã đạt',
         moduleXong: 'Bạn đã xong module này.',
         canMang: 'Cần có mạng để xem lộ trình.',
+        hocTiep: 'Học tiếp',
+        nhanhNgan: { general: 'Tổng quát', daily: 'Đời sống', work: 'Công việc', academic: 'Học thuật', exam: 'Luyện thi' },
     },
     baiTap: {
         baiNoi: 'Bài nói',

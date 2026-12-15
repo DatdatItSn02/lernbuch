@@ -93,11 +93,32 @@
     animation: lb-moc var(--dur-reveal) var(--ease-out) both;
 }
 
+/* Giao diện L, đợt 5e: mũi tên trước chữ của khối gập (summary là flex nên không có dấu sẵn) */
+[data-skin="l"] summary.lb-gap::before {
+    content: "";
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-inline: 0.125rem 0.625rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 200ms;
+}
+
+[data-skin="l"] details[open] > summary.lb-gap::before {
+    transform: rotate(45deg);
+}
+
 @media (prefers-reduced-motion: reduce) {
     .lb-grow,
     .lb-moc,
     .lb-reveal {
         animation-name: lb-fade;
+    }
+
+    [data-skin="l"] summary.lb-gap::before {
+        transition: none;
     }
 }
 
@@ -106,6 +127,10 @@
 [data-motion="reduce"] .lb-moc,
 [data-motion="reduce"] .lb-reveal {
     animation-name: lb-fade;
+}
+
+[data-skin="l"][data-motion="reduce"] summary.lb-gap::before {
+    transition: none;
 }
 
 [data-motion="reduce"] .animate-pulse {

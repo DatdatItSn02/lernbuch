@@ -4,6 +4,8 @@ import { Link, useParams } from 'react-router';
 import { DauKhoa } from '../../components/Goi';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
+import { DongThuVien } from '../../components/ThuVienL';
+import { laGiaoDienL } from '../../lib/giaoDien';
 import type { ModuleChiTiet, MucModule } from '../../lib/loTrinh';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
@@ -30,6 +32,12 @@ function trangThai(m: MucModule): string {
     return t('loTrinh.chuaLam');
 }
 
+/** Giao diện L: chữ tiến độ trong ô bên phải; chưa làm thì không có ô. */
+function ketQuaL(m: MucModule): string | null {
+    if (m.done || (m.progress && m.progress.x > 0)) return trangThai(m);
+    return null;
+}
+
 function TaiModule({ id }: { id: number }) {
     const uid = useId();
     const { duLieu, loi, taiLai } = useApi<{ data: ModuleChiTiet }>(`/lo-trinh/${id}`);
@@ -52,6 +60,7 @@ function TaiModule({ id }: { id: number }) {
     }
 
     const xong = m.done === m.items;
+    const l = laGiaoDienL();
     return (
         <Sheet>
             <div className={`${LE} pt-6 pb-4`}>
@@ -75,16 +84,30 @@ function TaiModule({ id }: { id: number }) {
                 </h2>
                 <ol className="mt-3 divide-y divide-line">
                     {m.list.map((it) => (
-                        <li key={`${it.kind}-${it.id}`} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
-                            <span className="min-w-0">
-                                <span className="block text-label font-semibold text-ink-2">{t(`loTrinh.loai.${it.kind}`)}</span>
-                                <Link to={it.to} lang={it.de ? 'de' : undefined} className="font-semibold break-words text-ink underline underline-offset-2">
-                                    {it.title}
-                                </Link>
-                                {it.locked && <DauKhoa className="ml-1.5" />}
-                            </span>
-                            <span className={`text-label tabular-nums ${it.done ? 'font-semibold text-ink' : 'text-ink-2'}`}>{trangThai(it)}</span>
-                        </li>
+                        l ? (
+                            <li key={`${it.kind}-${it.id}`}>
+                                <DongThuVien
+                                    to={it.to}
+                                    ten={it.title}
+                                    duc={it.de}
+                                    khoa={it.locked}
+                                    phu={t(`loTrinh.loai.${it.kind}`)}
+                                    ketQua={ketQuaL(it)}
+                                    dat={it.done}
+                                />
+                            </li>
+                        ) : (
+                            <li key={`${it.kind}-${it.id}`} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
+                                <span className="min-w-0">
+                                    <span className="block text-label font-semibold text-ink-2">{t(`loTrinh.loai.${it.kind}`)}</span>
+                                    <Link to={it.to} lang={it.de ? 'de' : undefined} className="font-semibold break-words text-ink underline underline-offset-2">
+                                        {it.title}
+                                    </Link>
+                                    {it.locked && <DauKhoa className="ml-1.5" />}
+                                </span>
+                                <span className={`text-label tabular-nums ${it.done ? 'font-semibold text-ink' : 'text-ink-2'}`}>{trangThai(it)}</span>
+                            </li>
+                        )
                     ))}
                 </ol>
             </section>

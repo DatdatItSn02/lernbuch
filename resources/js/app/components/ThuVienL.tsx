@@ -39,6 +39,8 @@ export function DongThuVien({
     phu,
     ketQua,
     dat = false,
+    ngon,
+    thanh,
 }: {
     to: string;
     ten: string;
@@ -47,17 +49,26 @@ export function DongThuVien({
     phu: string;
     ketQua?: string | null;
     dat?: boolean;
+    /** lang của tên; không có thì theo duc. */
+    ngon?: string;
+    /** Thanh tiến độ trang trí 0–100 dưới dòng phụ (aria-hidden). */
+    thanh?: number;
 }) {
     return (
         <Link to={to} className="group flex min-h-14 items-center gap-3 py-3">
             <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-1.5 font-bold">
-                    <span lang={duc ? 'de' : undefined} className="break-words underline-offset-2 group-hover:underline">
+                    <span lang={ngon ?? (duc ? 'de' : undefined)} className="break-words underline-offset-2 group-hover:underline">
                         {ten}
                     </span>
                     {khoa && <DauKhoa />}
                 </span>
                 <span className="block text-label text-ink-2 tabular-nums">{phu}</span>
+                {thanh !== undefined && (
+                    <span aria-hidden="true" data-thanh className="mt-1.5 block h-1.5 overflow-hidden rounded-pill bg-sunken">
+                        <span className="block h-full bg-tim" style={{ width: `${Math.max(0, Math.min(100, Math.round(thanh)))}%` }} />
+                    </span>
+                )}
             </span>
             {ketQua && (
                 <span

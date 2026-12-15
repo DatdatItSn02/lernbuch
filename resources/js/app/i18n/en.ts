@@ -1100,6 +1100,8 @@ export const en: TuDien = {
         tienDoCau: '{x}/{n} sentences passed',
         moduleXong: 'You have finished this module.',
         canMang: 'You need a connection to see the learning path.',
+        hocTiep: 'Continue',
+        nhanhNgan: { general: 'General', daily: 'Everyday', work: 'Work', academic: 'Academic', exam: 'Exam prep' },
     },
     baiTap: {
         baiNoi: 'Speaking',

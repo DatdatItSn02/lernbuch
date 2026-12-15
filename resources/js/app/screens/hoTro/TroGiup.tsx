@@ -27,7 +27,7 @@ export default function TroGiup() {
                 <div className="mt-4 divide-y divide-line border-y border-line">
                     {ds.map((c, i) => (
                         <details key={i} className="group py-1">
-                            <summary className="flex min-h-12 cursor-pointer items-center py-2 font-semibold">{c.q}</summary>
+                            <summary className="lb-gap flex min-h-12 cursor-pointer items-center py-2 font-semibold">{c.q}</summary>
                             <p className="pb-4 whitespace-pre-line text-ink-2">{c.a}</p>
                         </details>
                     ))}

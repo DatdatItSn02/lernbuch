@@ -440,3 +440,34 @@ test('Luyện tập L: hai nhóm ô; thư viện Đọc, Viết, Nói, Đề luy
     await kiemMan(page, 'nghe-l-320');
     await chupDu(page, info, 'l-nghe');
 });
+
+// Đợt 5e (docs/viec-giao-dien-l-dot-5e.md): Gói của tôi, Lộ trình, khối gập. Chỉ đọc: không bấm Mua, không bấm ô nhánh.
+test('Gói, Lộ trình L ở 320px; khối gập có mũi tên; đạt WCAG, không tràn', async ({ page }, info) => {
+    await page.setViewportSize({ width: 320, height: 720 });
+    await batL(page);
+
+    await page.goto('/app/goi');
+    await expect(page.getByRole('table', { name: 'Free và Premium' }).getByRole('row')).toHaveCount(13);
+    await kiemMan(page, 'goi-l-320');
+    await chupDu(page, info, 'l-goi');
+
+    await page.goto('/app/lo-trinh');
+    await expect(page.getByRole('heading', { level: 1, name: 'Lộ trình học' })).toBeVisible();
+    const dong = page.getByRole('link', { name: /mục ·/ }).first();
+    await expect(dong).toBeVisible();
+    await kiemMan(page, 'lo-trinh-l-320');
+    await chupDu(page, info, 'l-lo-trinh');
+    await dong.click();
+    await expect(page).toHaveURL(/\/app\/lo-trinh\/\d+$/);
+    await expect(page.locator('main ol li a').first()).toBeVisible();
+    await kiemMan(page, 'module-l-320');
+
+    await page.goto('/app/viet');
+    await page.locator('main li a').first().click();
+    const tom = page.locator('summary', { hasText: 'Tiêu chí chấm' });
+    await expect(tom).toBeVisible();
+    expect(await tom.evaluate((el) => getComputedStyle(el, '::before').content)).not.toBe('none');
+    await tom.click();
+    await expect(tom.locator('xpath=..')).toHaveAttribute('open', '');
+    await kiemMan(page, 'viet-bai-l-320');
+});

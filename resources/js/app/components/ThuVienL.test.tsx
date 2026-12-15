@@ -70,6 +70,31 @@ describe('DongThuVien', () => {
     });
 });
 
+describe('DongThuVien: ngon, thanh (đợt 5e)', () => {
+    const ve = (el: React.ReactNode) => render(<MemoryRouter>{el}</MemoryRouter>);
+    const ruot = () => (document.querySelector('[data-thanh] > span') as HTMLElement).style.width;
+
+    it('ngon="en" thì tên có lang="en" dù duc mặc định', () => {
+        ve(<DongThuVien to="/lo-trinh/8" ten="Food" ngon="en" phu="" />);
+        expect(screen.getByText('Food').getAttribute('lang')).toBe('en');
+    });
+
+    it('thanh: aria-hidden, làm tròn; quá 100 ra 100%, âm ra 0%; không truyền thì không có', () => {
+        const { unmount } = ve(<DongThuVien to="/a" ten="A" phu="" thanh={29.4} />);
+        expect(document.querySelector('[data-thanh]')?.getAttribute('aria-hidden')).toBe('true');
+        expect(ruot()).toBe('29%');
+        unmount();
+        const b = ve(<DongThuVien to="/a" ten="A" phu="" thanh={140} />);
+        expect(ruot()).toBe('100%');
+        b.unmount();
+        const c = ve(<DongThuVien to="/a" ten="A" phu="" thanh={-5} />);
+        expect(ruot()).toBe('0%');
+        c.unmount();
+        ve(<DongThuVien to="/a" ten="A" phu="" />);
+        expect(document.querySelector('[data-thanh]')).toBeNull();
+    });
+});
+
 function O() {
     const [v, setV] = useState('');
     return <input aria-label="Link YouTube" value={v} onChange={(e) => setV(e.target.value)} />;

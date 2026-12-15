@@ -164,7 +164,7 @@ function VietDe({ de }: { de: DeVietChiTiet }) {
                             </>
                         )}
                         <details className="mt-4">
-                            <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold">{t('baiViet.tieuChi')}</summary>
+                            <summary className="lb-gap inline-flex min-h-11 cursor-pointer items-center font-semibold">{t('baiViet.tieuChi')}</summary>
                             <ul className="mt-1 space-y-2">
                                 {de.criteria.map((c) => (
                                     <li key={c.code}>
@@ -176,7 +176,7 @@ function VietDe({ de }: { de: DeVietChiTiet }) {
                         </details>
                         {de.sample && (
                             <details className="mt-1">
-                                <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold">{t('baiViet.baiMau')}</summary>
+                                <summary className="lb-gap inline-flex min-h-11 cursor-pointer items-center font-semibold">{t('baiViet.baiMau')}</summary>
                                 <p lang="de" className="mt-1 max-w-prose whitespace-pre-line">
                                     {de.sample}
                                 </p>

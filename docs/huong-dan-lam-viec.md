@@ -516,6 +516,13 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Lọc bằng ô bấm, dòng thư viện | `components/ThuVienL.tsx` (`LocChip`, `DongThuVien`); dùng ở `DanhSachDoc`, `DanhSachViet`, `DanhSachNoi`, `DanhSachDe`, `nghe/Nghe.tsx` | Cả dòng là link, tên đọc ra là toàn bộ chữ trong dòng (test tìm bằng `/^Tên/`); kết quả ở `[data-ket-qua="dat\|chua"]`; test `components/ThuVienL.test.tsx`, `screens/ThuVienL.test.tsx` |
 | Nội dung sau nút, Luyện tập hai nhóm | `components/SauNut.tsx` (form thêm đường dẫn ở Nghe); `BaiTap.tsx` ở L vẽ hai `h2` "Kỹ năng", "Ngữ pháp và bài tập" trong `nav` "Cách luyện" | `SauNut` giữ nội dung đã gõ khi đóng; giao diện cũ hiện luôn; test `BaiTapL.test.tsx` |
 
+**Có thêm từ đợt 5e của giao diện L** (`docs/viec-giao-dien-l-dot-5e.md`)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Dòng có thanh tiến độ, tên khác tiếng | `DongThuVien` thêm `ngon` (lang của tên), `thanh` (0–100, `aria-hidden`, `[data-thanh]`); dùng ở `LoTrinh.tsx`, `ModuleLoTrinh.tsx`, "Đơn của tôi" ở `Goi.tsx` | Lộ trình ở L chọn nhánh bằng ô bấm (chỉ nhánh có module và nhánh đang dùng), nút "Học tiếp"; test `loTrinh/LoTrinhL.test.tsx`, `GoiL.test.tsx` |
+| Bảng gói trên điện thoại, mũi tên khối gập | `BangSoSanhL` trong `Goi.tsx` (`role="table"` bằng lưới, không có `<table>`); lớp `lb-gap` trên `summary` (CSS ở `app.css`, chỉ `[data-skin="l"]`) | Thêm khối gập mới thì gắn `lb-gap` và sửa số đếm ở `tests/js/khoiGap.test.ts` |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**

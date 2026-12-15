@@ -483,7 +483,7 @@ function FormThem({ sauKhiTao, coPhuDe, phutAiChep }: { sauKhiTao: (id: number) 
                 </CongAi>
             )}
             <details open={moHuongDan} onToggle={(e) => setMoHuongDan(e.currentTarget.open)} className="max-w-xl">
-                <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold underline-offset-2 hover:underline">
+                <summary className="lb-gap inline-flex min-h-11 cursor-pointer items-center font-semibold underline-offset-2 hover:underline">
                     {t('nghe.huongDanPhuDe')}
                 </summary>
                 <ol className="list-decimal space-y-1 ps-6">

@@ -156,13 +156,13 @@ Trong khối `@media (prefers-reduced-motion: reduce)` thêm `[data-skin="l"] su
 
 ## 2. Việc làm, theo thứ tự (làm xong ô nào tích ô đó)
 
-- [ ] 1. `docs/phoi-hop.md` (mục 0), đẩy với `[skip ci]`.
-- [ ] 2. Mục 1.6, 1.1 và phần thêm trong `components/ThuVienL.test.tsx`.
-- [ ] 3. Mục 1.2, 1.3 và `screens/loTrinh/LoTrinhL.test.tsx`.
-- [ ] 4. Mục 1.4 và `screens/GoiL.test.tsx`.
-- [ ] 5. Mục 1.5 và `tests/js/khoiGap.test.ts`.
-- [ ] 6. `tests/e2e/giao-dien-l.spec.ts` (mục 3). Chạy `npm run typecheck`, `npm run lint`, `npm test`.
-- [ ] 7. Tài liệu: bảng "**Có thêm từ đợt 5e của giao diện L**" trong `docs/huong-dan-lam-viec.md` (hai dòng: `DongThuVien` có `ngon`, `thanh` và dùng ở Lộ trình, Gói; `BangSoSanhL` và lớp `lb-gap`), bảng đợt trong `docs/viec-giao-dien-l.md`, `docs/phoi-hop.md`. Đẩy một lần (không `[anh]`, không `skip ci`), đọc CI (php và web).
+- [x] 1. `docs/phoi-hop.md` (mục 0), đẩy với `[skip ci]`.
+- [x] 2. Mục 1.6, 1.1 và phần thêm trong `components/ThuVienL.test.tsx`.
+- [x] 3. Mục 1.2, 1.3 và `screens/loTrinh/LoTrinhL.test.tsx`.
+- [x] 4. Mục 1.4 và `screens/GoiL.test.tsx`.
+- [x] 5. Mục 1.5 và `tests/js/khoiGap.test.ts`.
+- [x] 6. `tests/e2e/giao-dien-l.spec.ts` (mục 3). Chạy `npm run typecheck`, `npm run lint`, `npm test`.
+- [x] 7. Tài liệu: bảng "**Có thêm từ đợt 5e của giao diện L**" trong `docs/huong-dan-lam-viec.md` (hai dòng: `DongThuVien` có `ngon`, `thanh` và dùng ở Lộ trình, Gói; `BangSoSanhL` và lớp `lb-gap`), bảng đợt trong `docs/viec-giao-dien-l.md`, `docs/phoi-hop.md`. Đẩy một lần (không `[anh]`, không `skip ci`), đọc CI (php và web).
 - [ ] 8. CI xanh: đưa lên `main` (thông điệp commit không có chữ `skip ci`), chờ job deploy đạt, ghi "lên `main`" vào `docs/viec-giao-dien-l.md` và `docs/phoi-hop.md` trong chính commit đưa lên.
 
 ## 3. Test
@@ -204,6 +204,9 @@ Vitest mới đặt `document.documentElement.dataset.skin = 'l'` ở `beforeEac
 ## 5. Ghi chú
 
 (Opus ghi ở đây những chỗ làm khác file này và lý do.)
+
+- Opus, lúc làm: ca "không có next thì không có nút Học tiếp" tách thành test riêng: vẽ lại trong cùng test thì dữ liệu `/lo-trinh` cũ còn trong bộ nhớ đệm của `useApi`.
+- Opus, lúc làm: `DonCuaToi` ở L gọi `useId` trước khi rẽ nhánh giao diện (luật hook); chữ trạng thái đơn tách thành hàm `chuTrangThai` dùng chung hai giao diện.
 
 - Fable, lúc soạn: chọn việc theo ảnh khảo sát ngày 15/12 (xem mục 5 của `viec-giao-dien-l-dot-5d.md`). Thấy: bảng gói ba cột xuống dòng liên tục ở điện thoại, nút Mua gần như lẫn vào nền tối, mã đơn bị ngắt đôi; Lộ trình chọn nhánh bằng ô thả xuống, "Tiếp theo" chỉ là một dòng chữ gạch chân, module và mục chỉ bấm được vào chữ; các khối gập không có dấu nào cho biết là mở được.
 - Fable, lúc soạn: ô nhánh ở L chỉ hiện nhánh có module (và nhánh đang dùng). Ô thả xuống cũ hiện cả nhánh 0 module; chọn vào chỉ ra câu "chưa có module nào". Đã báo người dùng.
