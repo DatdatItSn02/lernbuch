@@ -1,8 +1,8 @@
 workflow: ci  job: deploy  status: success
-commit: a54f2aa913db7427583e9763ca84193c200ee4a5  ref: main  run: 48934219869
+commit: d127548c8ab8407101997c9f2ccf71d0d958e6ef  ref: main  run: 49457094783
 
-✔ Web đã chạy bản 20261212051955-a54f2aa sau khoảng 0 giây
-✔ /up trả 200 (20261212051955-a54f2aa)
+✔ Web đã chạy bản 20261215040303-d127548 sau khoảng 0 giây
+✔ /up trả 200 (20261215040303-d127548)
 
 ----- cuối log -----
 octrine/lexer (3.0.3)
@@ -339,7 +339,7 @@ Generating optimized autoload files
 85 packages you are using are looking for funding.
 Use the `composer fund` command to find out more!
 
-added 305 packages in 6s
+added 305 packages in 7s
 
 > build
 > vite build
@@ -420,16 +420,16 @@ public/build/assets/main-C4kRNs4g.js                                          66
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 1.38s[39m
--rw-r--r-- 1 runner runner 21M Dec 12 05:19 /tmp/20261212051955-a54f2aa.tgz
+[32m✓ built in 2.83s[39m
+-rw-r--r-- 1 runner runner 21M Dec 15 04:03 /tmp/20261215040303-d127548.tgz
 Trước deploy: /up trả 200
-Bản đang chạy: 20261212032453-f77d7ea
-Dung lượng: 127M	releases/20261211220837-bbe7c8e
+Bản đang chạy: 20261212051955-a54f2aa
 Dung lượng: 127M	releases/20261212032453-f77d7ea
-Dung lượng: 171M	shared
+Dung lượng: 130M	releases/20261212051955-a54f2aa
+Dung lượng: 172M	shared
 Dung lượng: 30M	.
-Nhịp trong 10 phút qua: 7/10 (cần ít nhất 9).
-== Giải nén 20261212051955-a54f2aa
+Nhịp trong 10 phút qua: 8/10 (cần ít nhất 9).
+== Giải nén 20261215040303-d127548
 == Cập nhật .env (giữ APP_KEY cũ)
 == Sao lưu database (khi có migration mới, giữ 7 bản)
 Không có migration mới, không sao lưu
@@ -445,24 +445,24 @@ Không có migration mới, không sao lưu
 
    INFO  Caching framework bootstrap, configuration, and metadata.  
 
-  config ....................................................... 401.46ms DONE
-  events ........................................................ 15.38ms DONE
-  routes ....................................................... 243.50ms DONE
+  config ........................................................ 73.71ms DONE
+  events ......................................................... 3.48ms DONE
+  routes ........................................................ 99.15ms DONE
   views .......................................................... 1 giây DONE
-  blade-icons ................................................... 15.58ms DONE
-  filament ...................................................... 11.24ms DONE
+  blade-icons .................................................... 7.68ms DONE
+  filament ...................................................... 13.32ms DONE
 
-== Đổi current sang 20261212051955-a54f2aa
+== Đổi current sang 20261215040303-d127548
 
    INFO  Broadcasting queue restart signal.  
 
 == Giữ 2 bản gần nhất (và luôn giữ bản tốt gần nhất, bản vừa chạy trước, để còn chỗ quay lại)
 == Dung lượng (gói Free: 1 GB tính chung file, mail và database)
-Thư mục app: 457M
-Cả thư mục nhà: 463M
+Thư mục app: 461M
+Cả thư mục nhà: 467M
 Database: 52.3M (116 bảng)
 Nội dung: 11882 thẻ, 620 chủ đề nhỏ, 219 bài ngữ pháp, 6887 câu bài tập, 889 động từ, 21750 file audio
-Sao lưu: 7 bản, 31.0 MB
-Xong: 20261212051955-a54f2aa
-✔ Web đã chạy bản 20261212051955-a54f2aa sau khoảng 0 giây
-✔ /up trả 200 (20261212051955-a54f2aa)
+Sao lưu: 7 bản, 31.1 MB
+Xong: 20261215040303-d127548
+✔ Web đã chạy bản 20261215040303-d127548 sau khoảng 0 giây
+✔ /up trả 200 (20261215040303-d127548)
