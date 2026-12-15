@@ -146,7 +146,7 @@ Các `<O …>` chép nguyên từ bản cũ (cùng `to`, biểu tượng, chữ,
 - [x] 5. Mục 1.5. Chạy `npm run typecheck`, `npm run lint`, `npm test`. Đẩy, đọc CI.
 - [x] 6. `tests/e2e/giao-dien-l.spec.ts` (mục 3).
 - [x] 7. Tài liệu: bảng "**Có thêm từ đợt 5d của giao diện L**" trong `docs/huong-dan-lam-viec.md` (hai dòng: `LocChip`, `DongThuVien` và năm màn dùng; `SauNut` và hai nhóm ô ở Luyện tập), bảng đợt trong `docs/viec-giao-dien-l.md`, `docs/phoi-hop.md`. Đẩy (không `[anh]`), đọc CI (php và web).
-- [ ] 8. CI xanh: đưa lên `main` (thông điệp commit không có chữ `skip ci`), chờ job deploy đạt, ghi "lên `main`" vào `docs/viec-giao-dien-l.md` và `docs/phoi-hop.md` trong chính commit đưa lên.
+- [x] 8. CI xanh: đưa lên `main` (thông điệp commit không có chữ `skip ci`), chờ job deploy đạt, ghi "lên `main`" vào `docs/viec-giao-dien-l.md` và `docs/phoi-hop.md` trong chính commit đưa lên.
 
 ## 3. Test
 
