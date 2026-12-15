@@ -1,0 +1,5 @@
+workflow: ci  job: php  status: cancelled
+commit: d127548c8ab8407101997c9f2ccf71d0d958e6ef  ref: work/xoa-noi-dung  run: 49457064250
+
+
+----- cuối log -----
