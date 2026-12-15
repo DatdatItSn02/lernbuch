@@ -1,9 +1,10 @@
 workflow: xoa-noi-dung  job: xoa-noi-dung  status: success
-commit: d127548c8ab8407101997c9f2ccf71d0d958e6ef  ref: main  run: 49460215731
+commit: d127548c8ab8407101997c9f2ccf71d0d958e6ef  ref: main  run: 49460323913
 
+✔ Đã xoá hết. Sao lưu trước khi xoá: 20261215040629-truoc-xoa-noi-dung.sql.gz (thư mục storage/app/sao-luu/giu).
 
 ----- cuối log -----
-== app:xoa-noi-dung (dem), bản 20261215040303-d127548
+== app:xoa-noi-dung (xoa), bản 20261215040303-d127548
 == Nội dung (sẽ xoá hết dòng)
   topics                       654
   cards                        11.882
@@ -64,5 +65,8 @@ commit: d127548c8ab8407101997c9f2ccf71d0d958e6ef  ref: main  run: 49460215731
   de_DE-kerstin-low            10.875 file, 47.9 MB, sẽ xoá
   de_DE-thorsten-medium        10.875 file, 47.7 MB, sẽ xoá
 Tổng: 112.808 dòng.
-Chỉ đếm: không xoá gì.
+Đã sao lưu ra 20261215040629-truoc-xoa-noi-dung.sql.gz (4.5 MB)
+Đã xoá 112.808 dòng ở 28 bảng (một transaction).
+Đã xoá 2 thư mục audio, 21.750 file.
+✔ Đã xoá hết. Sao lưu trước khi xoá: 20261215040629-truoc-xoa-noi-dung.sql.gz (thư mục storage/app/sao-luu/giu).
 Sau khi chạy: /up của web thật trả 200

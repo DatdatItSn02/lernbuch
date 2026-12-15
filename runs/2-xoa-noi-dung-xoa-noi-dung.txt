@@ -1,0 +1,72 @@
+workflow: xoa-noi-dung  job: xoa-noi-dung  status: success
+commit: d127548c8ab8407101997c9f2ccf71d0d958e6ef  ref: main  run: 49460323913
+
+✔ Đã xoá hết. Sao lưu trước khi xoá: 20261215040629-truoc-xoa-noi-dung.sql.gz (thư mục storage/app/sao-luu/giu).
+
+----- cuối log -----
+== app:xoa-noi-dung (xoa), bản 20261215040303-d127548
+== Nội dung (sẽ xoá hết dòng)
+  topics                       654
+  cards                        11.882
+  card_translations            35.646
+  card_examples                13.223
+  card_relations               0
+  word_forms                   16.733
+  verbs                        889
+  content_translations         3.857
+  grammar_chapters             33
+  grammar_lessons              219
+  grammar_lesson_links         2
+  exercise_sets                364
+  exercises                    6.887
+  listening_clips              3
+  listening_segments           328
+  listening_questions          0
+  video_subtitles              6
+  reading_texts                2
+  reading_questions            2
+  writing_tasks                0
+  speaking_tasks               0
+  exam_sets                    1
+  exam_parts                   1
+  path_modules                 0
+  path_items                   0
+  content_sources              13
+  content_imports              0
+  content_import_items         0
+  content_revisions            0
+  media_assets                 21.750
+  trong đó thẻ riêng của người học 0, bài nghe riêng 0
+== Dữ liệu học (sẽ xoá hết dòng)
+  card_progress                101
+  review_logs                  151
+  user_card_notes              0
+  search_history               2
+  pronunciation_attempts       0
+  user_lesson_progress         0
+  exercise_runs                0
+  user_exercise_stats          0
+  listening_progress           6
+  reading_progress             1
+  writing_submissions          0
+  speaking_attempts            0
+  exam_attempts                0
+  exam_part_results            0
+  study_sessions               48
+  user_ai_lessons              0
+  content_reports              0
+  decks                        0
+  deck_cards                   0
+  assignments                  0
+  assignment_progress          0
+  user_courses.current_topic_id 4 (đặt về trống)
+== Người có dữ liệu học: 4 trên 6 tài khoản; tài khoản thử 0, nhân viên 1, khác 3 (khác hoạt động trong 30 ngày: 0)
+== Audio (có thư mục audio)
+  de_DE-kerstin-low            10.875 file, 47.9 MB, sẽ xoá
+  de_DE-thorsten-medium        10.875 file, 47.7 MB, sẽ xoá
+Tổng: 112.808 dòng.
+Đã sao lưu ra 20261215040629-truoc-xoa-noi-dung.sql.gz (4.5 MB)
+Đã xoá 112.808 dòng ở 28 bảng (một transaction).
+Đã xoá 2 thư mục audio, 21.750 file.
+✔ Đã xoá hết. Sao lưu trước khi xoá: 20261215040629-truoc-xoa-noi-dung.sql.gz (thư mục storage/app/sao-luu/giu).
+Sau khi chạy: /up của web thật trả 200
