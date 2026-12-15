@@ -1122,16 +1122,6 @@ dat	vitest	-	resources/js/app/screens/nghe/NgheHieu.test.tsx	Nghe hiểu › dan
 dat	vitest	-	resources/js/app/screens/nghe/TuVungBaiNghe.test.tsx	Từ vựng của bài nghe (AI rút từ) › rút: danh sách có checkbox và nhãn, mục đã có không chọn sẵn, loại bằng chữ, câu báo cắt bớt; lưu vào bộ mới với tên mặc định
 dat	vitest	-	resources/js/app/screens/nghe/TuVungBaiNghe.test.tsx	Từ vựng của bài nghe (AI rút từ) › lưu vào bộ có sẵn; bỏ chọn hết thì nút lưu tắt; lỗi 409 hiện chữ và xoá danh sách
 dat	vitest	-	resources/js/app/screens/nghe/TuVungBaiNghe.test.tsx	Từ vựng của bài nghe (AI rút từ) › chưa đồng ý AI: cổng AI, không có nút rút
-dat	vitest	-	resources/js/app/screens/viet/BaiViet.test.tsx	Bài viết: một đề › đề, các ý, tiêu chí và bài mẫu trong details; đếm từ; nút tắt khi rỗng và khi quá dài
-dat	vitest	-	resources/js/app/screens/viet/BaiViet.test.tsx	Bài viết: một đề › nộp: gọi đúng API, xoá nháp, hiện bảng điểm, lỗi, bài đã sửa, gợi ý, tiêu điểm tới tiêu đề kết quả
-dat	vitest	-	resources/js/app/screens/viet/BaiViet.test.tsx	Bài viết: một đề › lần hai: bảng so sánh có chữ tăng, giữ nguyên; chữ đã đổi có ins, del kèm chữ ẩn; chuyển lần xem tải đúng bài
-dat	vitest	-	resources/js/app/screens/viet/BaiViet.test.tsx	Bài viết: một đề › lỗi 422 hiện dưới ô và giữ chữ; hết lượt viết thì không có nút Thử lại
-dat	vitest	-	resources/js/app/screens/viet/BaiViet.test.tsx	Bài viết: một đề › nộp nhận 404 (đề vừa bị gỡ): câu báo và link về danh sách
-dat	vitest	-	resources/js/app/screens/viet/BaiViet.test.tsx	Bài viết: một đề › tài khoản không dùng được AI: câu khongAi, không có nút nộp; nháp vẫn lưu trong máy
-dat	vitest	-	resources/js/app/screens/viet/BaiViet.test.tsx	Bài viết: một đề › G5 tuần 8: mở từ đề luyện thì có dải đề, nộp gửi exam_attempt, exam_part; recorded đổi câu
-dat	vitest	-	resources/js/app/screens/viet/DanhSachViet.test.tsx	Bài viết: danh sách › dòng phụ ba dạng: chưa nộp, một lần, nhiều lần; tên tiếng Đức dẫn tới đề
-dat	vitest	-	resources/js/app/screens/viet/DanhSachViet.test.tsx	Bài viết: danh sách › lọc theo cấp; không khớp thì có câu báo; một cấp thì không có ô lọc
-dat	vitest	-	resources/js/app/screens/viet/DanhSachViet.test.tsx	Bài viết: danh sách › chưa có đề thì có câu báo
 dat	vitest	-	resources/js/app/screens/noi/BaiNoi.test.tsx	Bài nói: một đề › ghi âm: Bắt đầu → Đang ghi → Dừng và nộp gửi audio; kết quả đủ phần, tiêu điểm tới tiêu đề kết quả
 dat	vitest	-	resources/js/app/screens/noi/BaiNoi.test.tsx	Bài nói: một đề › hết giây thì tự nộp; Huỷ không gọi máy chủ và tắt micro; rời trang tắt micro
 dat	vitest	-	resources/js/app/screens/noi/BaiNoi.test.tsx	Bài nói: một đề › bản dự phòng: gửi heard, điểm Azure hiện "chưa chấm" kèm câu giải thích; trình duyệt không nghe được thì báo, không gọi máy chủ
@@ -1144,6 +1134,16 @@ dat	vitest	-	resources/js/app/screens/noi/BaiNoi.test.tsx	Bài nói: một đề
 dat	vitest	-	resources/js/app/screens/noi/BaiNoi.test.tsx	Bài nói: một đề › G5 tuần 8: mở từ đề luyện thì có dải đề, nộp gửi exam_attempt, exam_part; recorded false thì câu không ghi
 dat	vitest	-	resources/js/app/screens/noi/DanhSachNoi.test.tsx	Bài nói: danh sách › dòng phụ ba dạng: chưa nói, một lượt, nhiều lượt; tên tiếng Đức dẫn tới đề
 dat	vitest	-	resources/js/app/screens/noi/DanhSachNoi.test.tsx	Bài nói: danh sách › lọc theo cấp; chưa có đề thì có câu báo
+dat	vitest	-	resources/js/app/screens/viet/BaiViet.test.tsx	Bài viết: một đề › đề, các ý, tiêu chí và bài mẫu trong details; đếm từ; nút tắt khi rỗng và khi quá dài
+dat	vitest	-	resources/js/app/screens/viet/BaiViet.test.tsx	Bài viết: một đề › nộp: gọi đúng API, xoá nháp, hiện bảng điểm, lỗi, bài đã sửa, gợi ý, tiêu điểm tới tiêu đề kết quả
+dat	vitest	-	resources/js/app/screens/viet/BaiViet.test.tsx	Bài viết: một đề › lần hai: bảng so sánh có chữ tăng, giữ nguyên; chữ đã đổi có ins, del kèm chữ ẩn; chuyển lần xem tải đúng bài
+dat	vitest	-	resources/js/app/screens/viet/BaiViet.test.tsx	Bài viết: một đề › lỗi 422 hiện dưới ô và giữ chữ; hết lượt viết thì không có nút Thử lại
+dat	vitest	-	resources/js/app/screens/viet/BaiViet.test.tsx	Bài viết: một đề › nộp nhận 404 (đề vừa bị gỡ): câu báo và link về danh sách
+dat	vitest	-	resources/js/app/screens/viet/BaiViet.test.tsx	Bài viết: một đề › tài khoản không dùng được AI: câu khongAi, không có nút nộp; nháp vẫn lưu trong máy
+dat	vitest	-	resources/js/app/screens/viet/BaiViet.test.tsx	Bài viết: một đề › G5 tuần 8: mở từ đề luyện thì có dải đề, nộp gửi exam_attempt, exam_part; recorded đổi câu
+dat	vitest	-	resources/js/app/screens/viet/DanhSachViet.test.tsx	Bài viết: danh sách › dòng phụ ba dạng: chưa nộp, một lần, nhiều lần; tên tiếng Đức dẫn tới đề
+dat	vitest	-	resources/js/app/screens/viet/DanhSachViet.test.tsx	Bài viết: danh sách › lọc theo cấp; không khớp thì có câu báo; một cấp thì không có ô lọc
+dat	vitest	-	resources/js/app/screens/viet/DanhSachViet.test.tsx	Bài viết: danh sách › chưa có đề thì có câu báo
 dat	playwright	dang-nhap	tests/e2e/dang-nhap.setup.ts	đăng nhập bằng tài khoản người học thử
 dat	playwright	dang-nhap	tests/e2e/dang-nhap.setup.ts	đăng nhập trang quản trị bằng nhân viên thử
 dat	playwright	may-tinh	tests/e2e/ai.spec.ts	khai ngày sinh, đồng ý, Giải thích từ; hỏi lại sau khi tải lại trang thì lấy từ cache, không trừ lượt
@@ -1351,9 +1351,9 @@ dat	playwright	dien-thoai	tests/e2e/giao-dien-l.spec.ts	trang chủ và trang đ
 dat	playwright	may-tinh	tests/e2e/giao-dien-l.spec.ts	màu nền thật sự đổi khi có data-skin (thuộc tính có mà CSS không áp thì hỏng); thôi xem thử thì về giao diện cũ
 dat	playwright	dien-thoai	tests/e2e/giao-dien-l.spec.ts	màu nền thật sự đổi khi có data-skin (thuộc tính có mà CSS không áp thì hỏng); thôi xem thử thì về giao diện cũ
 dat	playwright	may-tinh	tests/e2e/giao-dien-l.spec.ts	khung L (sang): máy tính có 4 mục và ô Tài khoản dùng bằng bàn phím; điện thoại có thanh dưới 4 mục
-hong	playwright	dien-thoai	tests/e2e/giao-dien-l.spec.ts	khung L (sang): máy tính có 4 mục và ô Tài khoản dùng bằng bàn phím; điện thoại có thanh dưới 4 mục
+dat	playwright	dien-thoai	tests/e2e/giao-dien-l.spec.ts	khung L (sang): máy tính có 4 mục và ô Tài khoản dùng bằng bàn phím; điện thoại có thanh dưới 4 mục
 dat	playwright	may-tinh	tests/e2e/giao-dien-l.spec.ts	khung L (toi): máy tính có 4 mục và ô Tài khoản dùng bằng bàn phím; điện thoại có thanh dưới 4 mục
-hong	playwright	dien-thoai	tests/e2e/giao-dien-l.spec.ts	khung L (toi): máy tính có 4 mục và ô Tài khoản dùng bằng bàn phím; điện thoại có thanh dưới 4 mục
+dat	playwright	dien-thoai	tests/e2e/giao-dien-l.spec.ts	khung L (toi): máy tính có 4 mục và ô Tài khoản dùng bằng bàn phím; điện thoại có thanh dưới 4 mục
 dat	playwright	may-tinh	tests/e2e/giao-dien-l.spec.ts	trang chủ L: tiêu đề mới, không tràn ngang ở 320px, nút chính màu nhấn khác nút trên thanh nổi
 dat	playwright	dien-thoai	tests/e2e/giao-dien-l.spec.ts	trang chủ L: tiêu đề mới, không tràn ngang ở 320px, nút chính màu nhấn khác nút trên thanh nổi
 dat	playwright	may-tinh	tests/e2e/giao-dien-l.spec.ts	trang chủ L: ảnh của ngày tải được, có danh sách từ tiếng Đức, đạt WCAG, không tràn ở 320px
@@ -1470,7 +1470,7 @@ dat	playwright	may-tinh	tests/e2e/tuan8.spec.ts	chưa đồng ý điều khoản
 dat	playwright	dien-thoai	tests/e2e/tuan8.spec.ts	chưa đồng ý điều khoản: Hôm nay có dải mời, đồng ý xong thì mất, tải lại không hiện lại
 dat	playwright	may-tinh	tests/e2e/tuan8.spec.ts	tải dữ liệu của tôi rồi xin xoá tài khoản; đăng nhập lại thì báo đang chờ xoá
 dat	playwright	dien-thoai	tests/e2e/tuan8.spec.ts	tải dữ liệu của tôi rồi xin xoá tài khoản; đăng nhập lại thì báo đang chờ xoá
-hong	playwright	may-tinh	tests/e2e/tuan8.spec.ts	đăng ký thiếu ô đồng ý thì bị chặn; hai trang pháp lý mở được và đạt WCAG; chưa có mã Google thì không có nút
+dat	playwright	may-tinh	tests/e2e/tuan8.spec.ts	đăng ký thiếu ô đồng ý thì bị chặn; hai trang pháp lý mở được và đạt WCAG; chưa có mã Google thì không có nút
 dat	playwright	dien-thoai	tests/e2e/tuan8.spec.ts	đăng ký thiếu ô đồng ý thì bị chặn; hai trang pháp lý mở được và đạt WCAG; chưa có mã Google thì không có nút
 dat	playwright	may-tinh	tests/e2e/tuan9.spec.ts	tải chương "Danh từ & mạo từ" rồi mất mạng: đọc được bài, làm được bộ bài từ bản đã tải
 dat	playwright	dien-thoai	tests/e2e/tuan9.spec.ts	tải chương "Danh từ & mạo từ" rồi mất mạng: đọc được bài, làm được bộ bài từ bản đã tải
