@@ -163,7 +163,7 @@ Trong khối `@media (prefers-reduced-motion: reduce)` thêm `[data-skin="l"] su
 - [x] 5. Mục 1.5 và `tests/js/khoiGap.test.ts`.
 - [x] 6. `tests/e2e/giao-dien-l.spec.ts` (mục 3). Chạy `npm run typecheck`, `npm run lint`, `npm test`.
 - [x] 7. Tài liệu: bảng "**Có thêm từ đợt 5e của giao diện L**" trong `docs/huong-dan-lam-viec.md` (hai dòng: `DongThuVien` có `ngon`, `thanh` và dùng ở Lộ trình, Gói; `BangSoSanhL` và lớp `lb-gap`), bảng đợt trong `docs/viec-giao-dien-l.md`, `docs/phoi-hop.md`. Đẩy một lần (không `[anh]`, không `skip ci`), đọc CI (php và web).
-- [ ] 8. CI xanh: đưa lên `main` (thông điệp commit không có chữ `skip ci`), chờ job deploy đạt, ghi "lên `main`" vào `docs/viec-giao-dien-l.md` và `docs/phoi-hop.md` trong chính commit đưa lên.
+- [x] 8. CI xanh: đưa lên `main` (thông điệp commit không có chữ `skip ci`), chờ job deploy đạt, ghi "lên `main`" vào `docs/viec-giao-dien-l.md` và `docs/phoi-hop.md` trong chính commit đưa lên.
 
 ## 3. Test
 
