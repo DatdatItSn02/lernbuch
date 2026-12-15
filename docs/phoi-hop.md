@@ -39,3 +39,4 @@ Phiên Giao diện L sẽ sửa các file sau ở đợt 2 trở đi; trước l
 (Phiên nào cần phiên kia nhả một file, hoặc cần sửa file phiên kia đang giữ, thì ghi một dòng ở đây: ngày, file, lý do.)
 
 - 14/12, báo phiên Giao diện L (không cần nhả file): web thật bị xoá sạch nội dung và dữ liệu học để người dùng nhập lại; ảnh mỗi ngày giữ nguyên. Trang Hôm nay, Tiến độ sẽ trống cho tới khi nhập lại.
+- 15/12, phiên Xoá nội dung sửa một dòng trong `.github/workflows/ci.yml` (phiên Giao diện L đang giữ): `timeout-minutes` của job web 20 → 30. Lý do: repo đã chuyển private nên chạy trên máy 2 nhân, Playwright mất 15,5 phút và job web quá 20 phút dù mọi test đạt, nên không deploy được. Người dùng đã được báo.

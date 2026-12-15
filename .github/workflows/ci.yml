@@ -65,7 +65,7 @@ jobs:
   web:
     name: web (TypeScript, ESLint, Vitest, Vite, tương phản, Playwright)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     # App học cần đăng nhập: Playwright đăng nhập bằng tài khoản thử (NguoiHocThuSeeder) trên database này
     services:
       db:
