@@ -29,7 +29,7 @@ Người dùng duyệt 11/12/2026. Kế hoạch đầy đủ và mẫu vẽ nằ
 | 5c | Trang Tiến độ theo chủ đề leo núi Alps: sáu chặng thay hình cây, phiếu chặng có ảnh thật, lịch 14 ngày thành biểu đồ cột | `docs/viec-giao-dien-l-dot-5c.md` | xong, lên `main` 12/12 (công tắc tắt) |
 | 5d | Luyện tập chia hai nhóm; thư viện Nghe, Đọc, Viết, Nói, Đề luyện theo một kiểu (ô lọc bo tròn, dòng bấm được, kết quả trong ô nhỏ); form thêm đường dẫn sau nút | `docs/viec-giao-dien-l-dot-5d.md` | xong, lên `main` 16/12 (công tắc tắt) |
 | 5e | Gói của tôi trên điện thoại (bảng so sánh xếp lại, gói bán thành ô, đơn thành dòng); Lộ trình (ô bấm chọn nhánh, nút Học tiếp, dòng bấm được); mũi tên cho khối gập | `docs/viec-giao-dien-l-dot-5e.md` | xong, lên `main` 16/12 (công tắc tắt) |
-| 5f | Hỏi AI, màn làm đề và các màn làm bài còn lại (mở đầu bằng một lần chụp với tài khoản có AI) | chưa viết | |
+| 5f | Bảng điểm Viết và Nói xếp lại trên điện thoại; nút AI có biểu tượng không dính chữ (cả hai giao diện); đường quay lại ở Hỏi AI. Hỏi AI và các màn làm bài đã chụp 16/12, không cần sửa gì thêm | `docs/viec-giao-dien-l-dot-5f.md` | đã viết 16/12, chờ làm |
 | 5g | Trang công khai (cần cách xem thử ở L), thư | chưa viết | |
 | 6 | Cổng giao diện: chụp mọi màn, bộ dò, Lighthouse, bật công tắc | chưa viết | |
 
