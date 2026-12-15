@@ -84,10 +84,10 @@ Dùng ở hai chỗ, chỉ khi `laGiaoDienL()`; `<table>` cũ giữ nguyên ở 
 
 ## 2. Việc làm, theo thứ tự (làm xong ô nào tích ô đó)
 
-- [ ] 1. `docs/phoi-hop.md` (mục 0), đẩy với `[skip ci]`.
-- [ ] 2. Mục 1.1, 1.2, 1.3.
-- [ ] 3. Test ở mục 3. Chạy `npm run typecheck`, `npm run lint`, `npm test`.
-- [ ] 4. Tài liệu: một dòng "**Có thêm từ đợt 5f của giao diện L**" trong `docs/huong-dan-lam-viec.md` (`BangDiemL`: bảng điểm xếp lại trên điện thoại, dùng ở kết quả Viết và Nói; `NUT_AI` có `gap-2`), bảng đợt trong `docs/viec-giao-dien-l.md`, `docs/phoi-hop.md`. Đẩy một lần (không `[anh]`, không `skip ci`), đọc CI (php và web).
+- [x] 1. `docs/phoi-hop.md` (mục 0), đẩy với `[skip ci]`.
+- [x] 2. Mục 1.1, 1.2, 1.3.
+- [x] 3. Test ở mục 3. Chạy `npm run typecheck`, `npm run lint`, `npm test`.
+- [x] 4. Tài liệu: một dòng "**Có thêm từ đợt 5f của giao diện L**" trong `docs/huong-dan-lam-viec.md` (`BangDiemL`: bảng điểm xếp lại trên điện thoại, dùng ở kết quả Viết và Nói; `NUT_AI` có `gap-2`), bảng đợt trong `docs/viec-giao-dien-l.md`, `docs/phoi-hop.md`. Đẩy một lần (không `[anh]`, không `skip ci`), đọc CI (php và web).
 - [ ] 5. CI xanh: đưa lên `main` (thông điệp commit không có chữ `skip ci`), chờ job deploy đạt, ghi "lên `main`" vào `docs/viec-giao-dien-l.md` và `docs/phoi-hop.md` trong chính commit đưa lên.
 
 ## 3. Test
@@ -116,6 +116,8 @@ Vitest ở L đặt `document.documentElement.dataset.skin = 'l'` ở `beforeEac
 ## 5. Ghi chú
 
 (Opus ghi ở đây những chỗ làm khác file này và lý do.)
+
+- Opus, lúc làm: `comment` của tiêu chí bài viết có kiểu `string` nên bỏ `?? ''`. Test L của Viết và Nói dựng kết quả bằng `latest` trong dữ liệu đề (không nộp), dữ liệu giả viết gọn trong file test mới.
 
 - Fable, lúc soạn: chọn việc theo lần chụp thứ hai ngày 16/12 (tài khoản có AI, nền sáng; test tạm `tests/e2e/giao-dien-l-khao-sat.spec.ts` ở commit `0b3fad5`, đã xoá). 18 màn, hai cỡ: Hỏi AI bốn tab và kết quả, cuộc trò chuyện, bài học AI, Luyện tập có AI, bài viết và bài nói trước và sau khi chấm, chép chính tả sau khi kiểm, từ vựng bài nghe, Đơn, Gói, Lộ trình. **Màn nào cũng không tràn ngang và không có lỗi axe.** Ngoài ba việc của đợt này không thấy chỗ nào cần sửa: các màn Hỏi AI và làm bài đã theo đúng kiểu L.
 - Fable, lúc soạn: chưa chụp được bài đọc sau khi nộp, màn đang làm đề và kết quả đề (test khảo sát hết giờ trước khi tới). Ba màn này dùng lại khung của các màn đã xem; để đợt 6 (cổng giao diện) chụp nốt.

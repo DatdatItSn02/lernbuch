@@ -4,12 +4,14 @@ import { Link, useParams } from 'react-router';
 import { MoiNangCap } from '../../components/Goi';
 import { AudioButton } from '../../components/AudioButton';
 import { chuLoi, CongAi } from '../../components/ai/CongAi';
+import { BangDiemL } from '../../components/BangDiemL';
 import { DaiDeLuyen } from '../../components/DaiDeLuyen';
 import { ConLuotAi, DsLoi, gioMoi, NUT_AI, NUT_PHU_AI } from '../../components/ai/KetQuaAi';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { coTabAi } from '../../lib/ai';
 import { thanDe, useThamSoDe } from '../../lib/deLuyen';
+import { laGiaoDienL } from '../../lib/giaoDien';
 import { LoiApi } from '../../lib/api';
 import { batDauGhi, coMicro, LoiGhiAm, sangWav16k, type LoiMicro, type PhienGhi } from '../../lib/ghiAm';
 import { coNhanGiong, nhanGiong } from '../../lib/nhanGiong';
@@ -385,33 +387,41 @@ function KetQua({ luot }: { luot: LuotNoi }) {
             <p className="text-label font-semibold text-ink-2">{t('baiNoi.nhanAi')}</p>
             <p className="text-title font-bold tabular-nums">{t('baiNoi.tong', { x: so(s.overall) })}</p>
             <div>
-                <table className="w-full table-fixed border-collapse text-left">
-                    <caption className="sr-only">{t('baiNoi.bangDiem')}</caption>
-                    <thead>
-                        <tr className="border-b border-line-strong text-label text-ink-2">
-                            <th scope="col" className="w-1/3 py-2 pr-3 font-semibold sm:w-1/4">
-                                {t('baiNoi.cotPhan')}
-                            </th>
-                            <th scope="col" className="w-24 py-2 pr-3 font-semibold">
-                                {t('baiNoi.cotDiem')}
-                            </th>
-                            <th scope="col" className="py-2 font-semibold">
-                                {t('baiNoi.cotNhanXet')}
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {dong.map(([ten, d, nx]) => (
-                            <tr key={ten} className="border-b border-line align-top">
-                                <th scope="row" className="py-2 pr-3 font-semibold break-words">
-                                    {t(ten)}
+                {laGiaoDienL() ? (
+                    <BangDiemL
+                        nhan={t('baiNoi.bangDiem')}
+                        cot={[t('baiNoi.cotPhan'), t('baiNoi.cotDiem'), t('baiNoi.cotNhanXet')]}
+                        dong={dong.map(([ten, d, nx]) => ({ ma: ten, ten: t(ten), diem: diemChu(d), mo: d === null, nhanXet: nx }))}
+                    />
+                ) : (
+                    <table className="w-full table-fixed border-collapse text-left">
+                        <caption className="sr-only">{t('baiNoi.bangDiem')}</caption>
+                        <thead>
+                            <tr className="border-b border-line-strong text-label text-ink-2">
+                                <th scope="col" className="w-1/3 py-2 pr-3 font-semibold sm:w-1/4">
+                                    {t('baiNoi.cotPhan')}
                                 </th>
-                                <td className={`py-2 pr-3 tabular-nums ${d === null ? 'text-ink-2' : ''}`}>{diemChu(d)}</td>
-                                <td className="py-2 break-words">{nx}</td>
+                                <th scope="col" className="w-24 py-2 pr-3 font-semibold">
+                                    {t('baiNoi.cotDiem')}
+                                </th>
+                                <th scope="col" className="py-2 font-semibold">
+                                    {t('baiNoi.cotNhanXet')}
+                                </th>
                             </tr>
-                        ))}
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            {dong.map(([ten, d, nx]) => (
+                                <tr key={ten} className="border-b border-line align-top">
+                                    <th scope="row" className="py-2 pr-3 font-semibold break-words">
+                                        {t(ten)}
+                                    </th>
+                                    <td className={`py-2 pr-3 tabular-nums ${d === null ? 'text-ink-2' : ''}`}>{diemChu(d)}</td>
+                                    <td className="py-2 break-words">{nx}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                )}
                 {luot.provider === 'browser' && <p className="mt-2 text-label text-ink-2">{t('baiNoi.duPhongKq')}</p>}
             </div>
             <div>

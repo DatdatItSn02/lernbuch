@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { chupDu } from './phien';
+import { chupDu, dangNhap, emailHoc } from './phien';
 
 // Giao diện L, đợt 1 (docs/viec-giao-dien-l-dot-1.md, mục 3): cookie xem thử giao_dien=l đổi màu, phông, bo góc ở app học
 // và các trang Blade; bố cục chưa đổi. Không ghi dữ liệu, không đổi giao diện chung (test khác chạy song song ở giao diện cũ).
@@ -470,4 +470,36 @@ test('Gói, Lộ trình L ở 320px; khối gập có mũi tên; đạt WCAG, kh
     await tom.click();
     await expect(tom.locator('xpath=..')).toHaveAttribute('open', '');
     await kiemMan(page, 'viet-bai-l-320');
+});
+
+// Đợt 5f (docs/viec-giao-dien-l-dot-5f.md): bảng điểm Viết và Nói ở 320px; nút AI có khoảng cách biểu tượng và chữ.
+test.describe('bảng điểm L, tài khoản có AI', () => {
+    test.use({ storageState: { cookies: [], origins: [] } });
+
+    test('Viết, Nói: bảng điểm xếp lại ở 320px; đạt WCAG, không tràn', async ({ page }, info) => {
+        await page.setViewportSize({ width: 320, height: 720 });
+        await dangNhap(page, emailHoc(info.project.name, 15));
+        await batL(page);
+
+        await page.goto('/app/viet');
+        await page.locator('main li a').first().click();
+        const o = page.locator('textarea').first();
+        await o.fill(
+            'Liebe Lena, ich habe am Samstag Geburtstag und mache eine Party. Die Party ist um 18 Uhr bei mir zu Hause. Kannst du bitte einen Kuchen mitbringen? Ich freue mich auf dich. Viele Grüße, Anna',
+        );
+        await o.press('Control+Enter');
+        await expect(page.getByRole('table', { name: 'Điểm từng tiêu chí' })).toBeVisible({ timeout: 15_000 });
+        await kiemMan(page, 'viet-kq-l-320');
+
+        await page.goto('/app/noi');
+        await page.locator('main li a').first().click();
+        const nut = page.getByRole('button', { name: /Bắt đầu nói|Nói lại/ });
+        await expect(nut).toBeVisible();
+        expect(await nut.evaluate((el) => getComputedStyle(el).columnGap)).toBe('8px');
+        await nut.click();
+        await expect(page.getByText(/Đang ghi 2\//)).toBeVisible({ timeout: 6000 });
+        await page.getByRole('button', { name: 'Dừng và nộp' }).click();
+        await expect(page.getByRole('table', { name: 'Điểm từng phần' })).toBeVisible({ timeout: 20_000 });
+        await kiemMan(page, 'noi-kq-l-320');
+    });
 });

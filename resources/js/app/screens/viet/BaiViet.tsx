@@ -2,12 +2,14 @@ import { ChevronLeft } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useParams } from 'react-router';
 import { CongAi } from '../../components/ai/CongAi';
+import { BangDiemL } from '../../components/BangDiemL';
 import { DaiDeLuyen } from '../../components/DaiDeLuyen';
 import { ConLuotAi, DsLoi, NUT_AI, TrangThaiHoi, useHoiAi } from '../../components/ai/KetQuaAi';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { coTabAi } from '../../lib/ai';
 import { thanDe, useThamSoDe } from '../../lib/deLuyen';
+import { laGiaoDienL } from '../../lib/giaoDien';
 import { LoiApi } from '../../lib/api';
 import { soSanhTu } from '../../lib/soSanh';
 import { useApi } from '../../lib/useApi';
@@ -271,35 +273,43 @@ function KetQua({ bai }: { bai: BaiNop }) {
         <div className="mt-2 space-y-5">
             <p className="text-label font-semibold text-ink-2">{t('baiViet.nhanAi')}</p>
             <p className="text-title font-bold tabular-nums">{t('baiViet.tong', { x: so(bai.score), m: so(bai.max) })}</p>
-            <table className="w-full table-fixed border-collapse text-left">
-                <caption className="sr-only">{t('baiViet.bangDiem')}</caption>
-                <thead>
-                    <tr className="border-b border-line-strong text-label text-ink-2">
-                        <th scope="col" className="w-2/5 py-2 pr-3 font-semibold sm:w-1/4">
-                            {t('baiViet.cotTieuChi')}
-                        </th>
-                        <th scope="col" className="w-16 py-2 pr-3 font-semibold">
-                            {t('baiViet.cotDiem')}
-                        </th>
-                        <th scope="col" className="py-2 font-semibold">
-                            {t('baiViet.cotNhanXet')}
-                        </th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {bai.criteria.map((c) => (
-                        <tr key={c.code} className="border-b border-line align-top">
-                            <th scope="row" className="py-2 pr-3 font-semibold break-words">
-                                {c.name}
+            {laGiaoDienL() ? (
+                <BangDiemL
+                    nhan={t('baiViet.bangDiem')}
+                    cot={[t('baiViet.cotTieuChi'), t('baiViet.cotDiem'), t('baiViet.cotNhanXet')]}
+                    dong={bai.criteria.map((c) => ({ ma: c.code, ten: c.name, diem: `${so(c.score)}/${so(c.max)}`, nhanXet: c.comment }))}
+                />
+            ) : (
+                <table className="w-full table-fixed border-collapse text-left">
+                    <caption className="sr-only">{t('baiViet.bangDiem')}</caption>
+                    <thead>
+                        <tr className="border-b border-line-strong text-label text-ink-2">
+                            <th scope="col" className="w-2/5 py-2 pr-3 font-semibold sm:w-1/4">
+                                {t('baiViet.cotTieuChi')}
                             </th>
-                            <td className="py-2 pr-3 tabular-nums">
-                                {so(c.score)}/{so(c.max)}
-                            </td>
-                            <td className="py-2 break-words">{c.comment}</td>
+                            <th scope="col" className="w-16 py-2 pr-3 font-semibold">
+                                {t('baiViet.cotDiem')}
+                            </th>
+                            <th scope="col" className="py-2 font-semibold">
+                                {t('baiViet.cotNhanXet')}
+                            </th>
                         </tr>
-                    ))}
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        {bai.criteria.map((c) => (
+                            <tr key={c.code} className="border-b border-line align-top">
+                                <th scope="row" className="py-2 pr-3 font-semibold break-words">
+                                    {c.name}
+                                </th>
+                                <td className="py-2 pr-3 tabular-nums">
+                                    {so(c.score)}/{so(c.max)}
+                                </td>
+                                <td className="py-2 break-words">{c.comment}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            )}
             <div>
                 <h3 className="font-bold">{t('baiViet.nhanXet')}</h3>
                 <p className="mt-1 max-w-prose">{bai.summary}</p>

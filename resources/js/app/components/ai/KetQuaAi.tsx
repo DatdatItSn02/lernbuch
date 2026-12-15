@@ -11,7 +11,7 @@ import { chuLoi } from './CongAi';
 
 export const TIEU_DE_AI = 'text-label font-semibold text-ink-2';
 export const NUT_AI =
-    'inline-flex min-h-12 items-center rounded-md bg-tim px-5 font-semibold text-on-tim transition-colors duration-200 hover:bg-tim-strong disabled:opacity-60';
+    'inline-flex min-h-12 items-center gap-2 rounded-md bg-tim px-5 font-semibold text-on-tim transition-colors duration-200 hover:bg-tim-strong disabled:opacity-60';
 export const NUT_PHU_AI = 'inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong px-4 py-2 font-semibold transition-colors duration-200 hover:bg-sunken';
 
 /** Hết lượt, mất mạng, chưa mở AI…: những lỗi này bấm lại ngay cũng vô ích, không hiện nút Thử lại. */

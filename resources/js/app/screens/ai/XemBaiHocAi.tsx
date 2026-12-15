@@ -1,4 +1,5 @@
 import { useId, useState } from 'react';
+import { ChevronLeft } from 'lucide-react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { DsViDu, MucAiKq, NUT_AI, NUT_PHU_AI, TrangThaiHoi, useHoiAi } from '../../components/ai/KetQuaAi';
 import { Choice } from '../../components/Choice';
@@ -7,6 +8,7 @@ import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { t } from '../../i18n';
 import { ghiDiemBaiHoc, xoaBaiHoc, type BaiHocDaLuu, type NoiDungBaiHoc } from '../../lib/ai';
 import { strip } from '../../lib/baiTap';
+import { laGiaoDienL } from '../../lib/giaoDien';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
 import { KhongThay } from '../KhongThay';
@@ -47,9 +49,16 @@ function Bai({ bai, luu }: { bai: NoiDungBaiHoc; luu: BaiHocDaLuu }) {
 
     return (
         <Sheet className="px-5 py-6 md:px-8">
-            <Link to={VE.to} className="text-label font-semibold text-ink-2 hover:underline">
-                ← {VE.label}
-            </Link>
+            {laGiaoDienL() ? (
+                <Link to={VE.to} className="inline-flex min-h-11 items-center gap-1 text-label font-semibold text-ink-2 hover:text-ink">
+                    <ChevronLeft size={18} aria-hidden="true" />
+                    {VE.label}
+                </Link>
+            ) : (
+                <Link to={VE.to} className="text-label font-semibold text-ink-2 hover:underline">
+                    ← {VE.label}
+                </Link>
+            )}
             <h1 className="mt-2 text-headline font-bold">{bai.title}</h1>
             {bai.level && <p className="mt-1 text-ink-2">{bai.level}</p>}
 

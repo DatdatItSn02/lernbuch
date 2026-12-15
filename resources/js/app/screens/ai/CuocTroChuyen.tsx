@@ -1,5 +1,6 @@
 import { flushSync } from 'react-dom';
 import { useEffect, useRef, useState } from 'react';
+import { ChevronLeft } from 'lucide-react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { DsLoi, NUT_PHU_AI, TrangThaiHoi, useHoiAi } from '../../components/ai/KetQuaAi';
 import { OHoiAi } from '../../components/ai/OHoiAi';
@@ -7,6 +8,7 @@ import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { t } from '../../i18n';
 import { GIOI_HAN, guiTin, xoaCuoc, type CuocTroChuyen as Cuoc, type TinNhan } from '../../lib/ai';
+import { laGiaoDienL } from '../../lib/giaoDien';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
 import { KhongThay } from '../KhongThay';
@@ -52,9 +54,16 @@ function TrongCuoc({ cuoc, tinDau }: { cuoc: Cuoc; tinDau: TinNhan[] }) {
 
     return (
         <Sheet className="px-5 py-6 md:px-8">
-            <Link to={VE.to} className="text-label font-semibold text-ink-2 hover:underline">
-                ← {VE.label}
-            </Link>
+            {laGiaoDienL() ? (
+                <Link to={VE.to} className="inline-flex min-h-11 items-center gap-1 text-label font-semibold text-ink-2 hover:text-ink">
+                    <ChevronLeft size={18} aria-hidden="true" />
+                    {VE.label}
+                </Link>
+            ) : (
+                <Link to={VE.to} className="text-label font-semibold text-ink-2 hover:underline">
+                    ← {VE.label}
+                </Link>
+            )}
             <h1 className="mt-2 text-headline font-bold">{t(`ai.troChuyen.${cuoc.scenario}`)}</h1>
             <p className="mt-1 text-label text-ink-2">{t('ai.troChuyen.chiDoc10')}</p>
 

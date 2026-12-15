@@ -523,6 +523,8 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Dòng có thanh tiến độ, tên khác tiếng | `DongThuVien` thêm `ngon` (lang của tên), `thanh` (0–100, `aria-hidden`, `[data-thanh]`); dùng ở `LoTrinh.tsx`, `ModuleLoTrinh.tsx`, "Đơn của tôi" ở `Goi.tsx` | Lộ trình ở L chọn nhánh bằng ô bấm (chỉ nhánh có module và nhánh đang dùng), nút "Học tiếp"; test `loTrinh/LoTrinhL.test.tsx`, `GoiL.test.tsx` |
 | Bảng gói trên điện thoại, mũi tên khối gập | `BangSoSanhL` trong `Goi.tsx` (`role="table"` bằng lưới, không có `<table>`); lớp `lb-gap` trên `summary` (CSS ở `app.css`, chỉ `[data-skin="l"]`) | Thêm khối gập mới thì gắn `lb-gap` và sửa số đếm ở `tests/js/khoiGap.test.ts` |
 
+**Có thêm từ đợt 5f của giao diện L** (`docs/viec-giao-dien-l-dot-5f.md`): `components/BangDiemL.tsx` là bảng điểm theo tiêu chí bằng lưới (`role="table"`; điện thoại: tên và điểm một dòng, nhận xét dưới), dùng ở kết quả Viết và Nói khi `laGiaoDienL()`; `NUT_AI` có `gap-2` ở cả hai giao diện; test `BangDiemL.test.tsx`, `viet/BaiVietL.test.tsx`, `noi/BaiNoiL.test.tsx`, `ai/VeLaiL.test.tsx`.
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**
