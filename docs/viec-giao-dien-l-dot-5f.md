@@ -88,7 +88,7 @@ Dùng ở hai chỗ, chỉ khi `laGiaoDienL()`; `<table>` cũ giữ nguyên ở 
 - [x] 2. Mục 1.1, 1.2, 1.3.
 - [x] 3. Test ở mục 3. Chạy `npm run typecheck`, `npm run lint`, `npm test`.
 - [x] 4. Tài liệu: một dòng "**Có thêm từ đợt 5f của giao diện L**" trong `docs/huong-dan-lam-viec.md` (`BangDiemL`: bảng điểm xếp lại trên điện thoại, dùng ở kết quả Viết và Nói; `NUT_AI` có `gap-2`), bảng đợt trong `docs/viec-giao-dien-l.md`, `docs/phoi-hop.md`. Đẩy một lần (không `[anh]`, không `skip ci`), đọc CI (php và web).
-- [ ] 5. CI xanh: đưa lên `main` (thông điệp commit không có chữ `skip ci`), chờ job deploy đạt, ghi "lên `main`" vào `docs/viec-giao-dien-l.md` và `docs/phoi-hop.md` trong chính commit đưa lên.
+- [x] 5. CI xanh: đưa lên `main` (thông điệp commit không có chữ `skip ci`), chờ job deploy đạt, ghi "lên `main`" vào `docs/viec-giao-dien-l.md` và `docs/phoi-hop.md` trong chính commit đưa lên.
 
 ## 3. Test
 
