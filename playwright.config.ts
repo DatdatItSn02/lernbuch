@@ -15,6 +15,8 @@ const MICRO_GIA = {
 export default defineConfig({
     testDir: 'tests/e2e',
     fullyParallel: true,
+    // CI: hai worker như máy 4 nhân trước đây; repo private chạy trên máy 2 nhân, mặc định chỉ còn 1 worker và job web quá 20 phút
+    workers: process.env.CI ? 2 : undefined,
     forbidOnly: !!process.env.CI,
     retries: 0,
     reporter: [['list']],
