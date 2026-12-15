@@ -185,7 +185,10 @@ for (const theme of ['light', 'dark'] as const) {
             await muc.filter({ hasText: 'Luyện tập' }).click();
             await expect(page).toHaveURL(/\/app\/bai-tap$/);
             await expect(page.getByRole('heading', { level: 1, name: 'Luyện tập' })).toBeVisible();
-            await expect(page.getByRole('navigation', { name: 'Cách luyện' }).getByRole('link').first()).toHaveAttribute('href', '/app/ngu-phap');
+            // Đợt 5d: ô Ngữ pháp mở đầu nhóm thứ hai ("Ngữ pháp và bài tập")
+            await expect(
+                page.getByRole('navigation', { name: 'Cách luyện' }).getByRole('list', { name: 'Ngữ pháp và bài tập' }).getByRole('link').first(),
+            ).toHaveAttribute('href', '/app/ngu-phap');
             await kiemMan(page, 'bai-tap');
             await chupDu(page, info, `l-bai-tap-${duoi}`);
             return;

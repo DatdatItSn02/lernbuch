@@ -180,6 +180,7 @@ Vitest mới đặt `document.documentElement.dataset.skin = 'l'` ở `beforeEac
 (Opus ghi ở đây những chỗ làm khác file này và lý do.)
 
 - Opus, lúc làm: link quay lại trong test tìm theo "link có biểu tượng nằm trong `main`", vì thanh điều hướng L cũng có link tên "Luyện tập".
+- Opus, lúc làm: sửa thêm một dòng trong test cũ `giao-dien-l.spec.ts` (test khung L của đợt 2, bản điện thoại): nó đòi ô đầu của "Cách luyện" là Ngữ pháp; nay tìm ô đầu trong nhóm "Ngữ pháp và bài tập". Lỗi này là hệ quả của quyết định 1.5, file việc chưa ghi.
 - Opus, lúc làm: gộp việc 5 đến 7 vào cùng lượt đẩy để bớt một lần chạy CI (job web khoảng 25 phút).
 
 - Fable, lúc soạn: đợt 0 của lộ trình (người dùng duyệt mẫu vẽ các màn còn lại) vẫn chưa xong, nên đợt này lại chỉ sửa những chỗ thấy rõ trong ảnh chụp. Ảnh lấy từ một test khảo sát đẩy ngày 15/12 (commit `1a3d269`, file `tests/e2e/giao-dien-l-khao-sat.spec.ts`, đã xoá sau khi chụp; cần chụp lại ở đợt 6 thì lấy từ commit đó): 36 màn ở L, hai cỡ, **màn nào cũng không tràn ngang và không có lỗi axe**. Thấy: đường quay lại ghi "Bài tập" trong khi màn tên "Luyện tập"; năm danh sách lọc bằng ô thả xuống và chỉ là các dòng chữ; form thêm đường dẫn ở Nghe luôn mở; Luyện tập bày 9 đến 12 ô ngang hàng.
