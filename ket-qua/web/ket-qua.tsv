@@ -16,6 +16,8 @@ dat	vitest	-	tests/js/doTai.test.ts	phiên khách và tìm mã › demChuDe gọ
 dat	vitest	-	tests/js/doTai.test.ts	phiên khách và tìm mã › cổng G5: khamPhaG5 lấy mã bài nghe, bài đọc đầu tiên; danh sách rỗng hay API lỗi thì null
 dat	vitest	-	tests/js/doTai.test.ts	phiên khách và tìm mã › demLa đếm mục lá của cây
 dat	vitest	-	tests/js/doTai.test.ts	phiên khách và tìm mã › timLa lấy mục lá đầu tiên
+dat	vitest	-	tests/js/khoiGap.test.ts	khối gập lb-gap › app.css có mũi tên ở giao diện L; mọi dòng chọn lb-gap đều bắt đầu bằng [data-skin="l"]
+dat	vitest	-	tests/js/khoiGap.test.ts	khối gập lb-gap › đúng sáu summary trong năm file có lb-gap
 dat	vitest	-	tests/js/lighthouse.test.ts	trungVi › lẻ, chẵn, bỏ giá trị thiếu; rỗng là null
 dat	vitest	-	tests/js/lighthouse.test.ts	đọc và gộp báo cáo › điểm 0–100, thời gian ms; báo cáo hỏng thì null và mã lỗi
 dat	vitest	-	tests/js/lighthouse.test.ts	đọc và gộp báo cáo › trung vị ba lần; đạt khi P ≥ 90, A ≥ 95, B ≥ 90
@@ -150,6 +152,8 @@ dat	vitest	-	resources/js/app/components/ThuVienL.test.tsx	LocChip › gia="A2":
 dat	vitest	-	resources/js/app/components/ThuVienL.test.tsx	DongThuVien › href đúng, tên tiếng Đức có lang="de"; không có kết quả thì không có ô
 dat	vitest	-	resources/js/app/components/ThuVienL.test.tsx	DongThuVien › duc=false thì không có lang; khoá có chữ "Thuộc gói Premium"
 dat	vitest	-	resources/js/app/components/ThuVienL.test.tsx	DongThuVien › kết quả: dat cho "dat", không dat cho "chua"
+dat	vitest	-	resources/js/app/components/ThuVienL.test.tsx	DongThuVien: ngon, thanh (đợt 5e) › ngon="en" thì tên có lang="en" dù duc mặc định
+dat	vitest	-	resources/js/app/components/ThuVienL.test.tsx	DongThuVien: ngon, thanh (đợt 5e) › thanh: aria-hidden, làm tròn; quá 100 ra 100%, âm ra 0%; không truyền thì không có
 dat	vitest	-	resources/js/app/components/ThuVienL.test.tsx	SauNut › L: chưa bấm thì chưa có ô nhập; bấm thì ô đầu giữ tiêu điểm; đóng rồi mở lại vẫn còn chữ
 dat	vitest	-	resources/js/app/components/ThuVienL.test.tsx	SauNut › giao diện cũ: không có nút, ô nhập hiện sẵn
 dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › tiếng Việt, thay tham số
@@ -693,6 +697,13 @@ dat	vitest	-	resources/js/app/screens/GoiKhoa.test.tsx	Mở nội dung khoá: AP
 dat	vitest	-	resources/js/app/screens/GoiKhoa.test.tsx	Mở nội dung khoá: API trả 403 can_goi › /de-luyen/1: hiện khối CanGoi đúng kind, có link tới màn Gói
 dat	vitest	-	resources/js/app/screens/GoiKhoa.test.tsx	Mở nội dung khoá: API trả 403 can_goi › /lo-trinh/1: hiện khối CanGoi đúng kind, có link tới màn Gói
 dat	vitest	-	resources/js/app/screens/GoiKhoa.test.tsx	Mở nội dung khoá: API trả 403 can_goi › /hoc?chu-de=so-dem&che-do=listening: hiện khối CanGoi đúng kind, có link tới màn Gói
+dat	vitest	-	resources/js/app/screens/GoiL.test.tsx	Gói của tôi ở giao diện L › bảng so sánh: 13 hàng, đầu bảng ba cột, hàng có rowheader và hai cell; không còn thẻ table
+dat	vitest	-	resources/js/app/screens/GoiL.test.tsx	Gói của tôi ở giao diện L › không có Premium công khai: mỗi hàng một cell, đầu bảng hai cột
+dat	vitest	-	resources/js/app/screens/GoiL.test.tsx	Gói của tôi ở giao diện L › gói đang bán là ô có giá; giá cũ có chữ cho trình đọc màn hình; Mua gọi POST rồi sang màn Đơn
+dat	vitest	-	resources/js/app/screens/GoiL.test.tsx	Gói của tôi ở giao diện L › lỗi: Mua bị 409 thì hiện câu của máy chủ và nút bật lại
+dat	vitest	-	resources/js/app/screens/GoiL.test.tsx	Gói của tôi ở giao diện L › không được mua: không có nút Mua, còn câu "sắp có"
+dat	vitest	-	resources/js/app/screens/GoiL.test.tsx	Gói của tôi ở giao diện L › đơn của tôi là dòng bấm được: phụ đề gói và tiền, ô trạng thái; không còn bảng
+dat	vitest	-	resources/js/app/screens/GoiL.test.tsx	Gói của tôi ở giao diện L › không có đơn thì không có tiêu đề "Đơn của tôi"
 dat	vitest	-	resources/js/app/screens/Hoc.test.tsx	Học: phiên flashcard từ máy chủ › mở trang thì xin máy chủ một phiên; thẻ đầu chỉ có từ, chưa có nghĩa tới khi lật
 dat	vitest	-	resources/js/app/screens/Hoc.test.tsx	Học: phiên flashcard từ máy chủ › học một bộ tự tạo: gửi slug bộ; Esc về trang bộ (G5)
 dat	vitest	-	resources/js/app/screens/Hoc.test.tsx	Học: phiên flashcard từ máy chủ › học riêng một chủ đề, chỉ ôn: gửi đúng chủ đề; Esc về trang chủ đề đó
@@ -1041,6 +1052,16 @@ dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học
 dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › khách xem thử: hộp chọn bị khoá
 dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › mọi nhánh 0 module: câu "đang được soạn"; nhánh đang dùng 0 module: câu chọn nhánh khác
 dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › thanh điều hướng: không có mục riêng; đang ở Lộ trình thì Hôm nay sáng
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › ô bấm chỉ có nhánh có module; bấm nhánh khác gọi PUT; bấm lại nhánh đang chọn thì không
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › lỗi: PUT 500 thì báo và giữ nhánh cũ
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › khách xem thử: các nút bị khoá
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › chỉ một nhánh có module thì không có nhóm Nhánh
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › nhánh đang dùng 0 module: nút của nó có mặt và đang chọn; câu chọn nhánh khác
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › Tiếp theo: nút Học tiếp có mô tả là mục tiếp
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › lỗi: không có next thì không có nút Học tiếp
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › module là dòng bấm được: tiến độ, ô Xong, lang; trang chỉ còn thanh tổng
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › một module: mục là dòng bấm được; chưa làm thì không có ô và không có chữ "Chưa làm"
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện cũ › còn ô chọn Nhánh, không có nút Học tiếp
 dat	vitest	-	resources/js/app/screens/loTrinh/ModuleLoTrinh.test.tsx	Module của lộ trình › dòng tổng, thanh tiến độ, mô tả, mục đúng thứ tự, link, lang, trạng thái bốn dạng
 dat	vitest	-	resources/js/app/screens/loTrinh/ModuleLoTrinh.test.tsx	Module của lộ trình › module xong: câu báo xong; tên tiếng Anh có lang
 dat	vitest	-	resources/js/app/screens/loTrinh/ModuleLoTrinh.test.tsx	Module của lộ trình › 404 thì trang không thấy
@@ -1372,6 +1393,8 @@ dat	playwright	may-tinh	tests/e2e/giao-dien-l.spec.ts	Tiến độ L: đường 
 dat	playwright	dien-thoai	tests/e2e/giao-dien-l.spec.ts	Tiến độ L: đường lên đỉnh, phiếu chặng có ảnh; đạt WCAG, không tràn ở 320px
 dat	playwright	may-tinh	tests/e2e/giao-dien-l.spec.ts	Luyện tập L: hai nhóm ô; thư viện Đọc, Viết, Nói, Đề luyện, Nghe đạt WCAG, không tràn ở 320px
 dat	playwright	dien-thoai	tests/e2e/giao-dien-l.spec.ts	Luyện tập L: hai nhóm ô; thư viện Đọc, Viết, Nói, Đề luyện, Nghe đạt WCAG, không tràn ở 320px
+dat	playwright	may-tinh	tests/e2e/giao-dien-l.spec.ts	Gói, Lộ trình L ở 320px; khối gập có mũi tên; đạt WCAG, không tràn
+dat	playwright	dien-thoai	tests/e2e/giao-dien-l.spec.ts	Gói, Lộ trình L ở 320px; khối gập có mũi tên; đạt WCAG, không tràn
 dat	playwright	may-tinh	tests/e2e/ho-tro.spec.ts	báo lỗi một thẻ, nhân viên Nhận rồi Đã sửa
 dat	playwright	dien-thoai	tests/e2e/ho-tro.spec.ts	báo lỗi một thẻ, nhân viên Nhận rồi Đã sửa
 dat	playwright	may-tinh	tests/e2e/ho-tro.spec.ts	gửi yêu cầu Liên hệ, nhân viên trả lời, người học thấy câu trả lời
