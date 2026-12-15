@@ -509,6 +509,13 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | API trang Tiến độ | `GET /api/v1/tien-do` (`moved_up_today`), `GET /api/v1/tien-do/chang/{0..5}` (`TienDoController`, `App\Support\Hoc\TienDoChang`); `POST /hoc/phien` nhận tới 12 `cards` | Test `TienDoChangTest` |
 | Màn Tiến độ L | `components/DuongLenNui.tsx`, `PhieuChang.tsx`, `TienDoHoc.tsx`; `MuoiBonNgay` ở L vẽ cột (`[data-cot]`, lớp `lb-moc`) | Test `DuongLenNui.test.tsx`, `MuoiBonNgayL.test.tsx`, `LevelIconL.test.tsx`, `lib/chang.test.ts` |
 
+**Có thêm từ đợt 5d của giao diện L** (`docs/viec-giao-dien-l-dot-5d.md`)
+
+| Cần gì | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Lọc bằng ô bấm, dòng thư viện | `components/ThuVienL.tsx` (`LocChip`, `DongThuVien`); dùng ở `DanhSachDoc`, `DanhSachViet`, `DanhSachNoi`, `DanhSachDe`, `nghe/Nghe.tsx` | Cả dòng là link, tên đọc ra là toàn bộ chữ trong dòng (test tìm bằng `/^Tên/`); kết quả ở `[data-ket-qua="dat\|chua"]`; test `components/ThuVienL.test.tsx`, `screens/ThuVienL.test.tsx` |
+| Nội dung sau nút, Luyện tập hai nhóm | `components/SauNut.tsx` (form thêm đường dẫn ở Nghe); `BaiTap.tsx` ở L vẽ hai `h2` "Kỹ năng", "Ngữ pháp và bài tập" trong `nav` "Cách luyện" | `SauNut` giữ nội dung đã gõ khi đóng; giao diện cũ hiện luôn; test `BaiTapL.test.tsx` |
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**

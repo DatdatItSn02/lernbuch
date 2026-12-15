@@ -402,3 +402,38 @@ test('Tiến độ L: đường lên đỉnh, phiếu chặng có ảnh; đạt 
     await page.keyboard.press('Escape');
     await chupDu(page, info, 'l-tien-do-nui');
 });
+
+// Đợt 5d (docs/viec-giao-dien-l-dot-5d.md): Luyện tập hai nhóm, thư viện bốn kỹ năng. Chỉ đọc, không gửi form.
+test('Luyện tập L: hai nhóm ô; thư viện Đọc, Viết, Nói, Đề luyện, Nghe đạt WCAG, không tràn ở 320px', async ({ page }, info) => {
+    await batL(page);
+    await page.goto('/app/bai-tap');
+    const nav = page.getByRole('navigation', { name: 'Cách luyện' });
+    await expect(nav.getByRole('heading', { level: 2 })).toHaveText(['Kỹ năng', 'Ngữ pháp và bài tập']);
+    await kiemMan(page, 'luyen-tap-l');
+    await chupDu(page, info, 'l-luyen-tap');
+
+    await page.goto('/app/doc');
+    const vung = page.getByRole('region', { name: 'Bài đọc' });
+    await vung.getByRole('group', { name: 'Lọc theo cấp' }).getByRole('button', { name: 'A2' }).click();
+    await expect(vung.getByRole('link')).toHaveCount(1);
+    await expect(vung.getByRole('link', { name: /^Neue Fahrradwege/ })).toBeVisible();
+    await vung.getByRole('group', { name: 'Lọc theo cấp' }).getByRole('button', { name: 'Mọi cấp' }).click();
+    await expect(vung.getByRole('link')).toHaveCount(3);
+    await kiemMan(page, 'doc-l');
+    await chupDu(page, info, 'l-doc');
+
+    await page.setViewportSize({ width: 320, height: 720 });
+    for (const duong of ['/app/doc', '/app/viet', '/app/noi', '/app/de-luyen']) {
+        await page.goto(duong);
+        await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+        await expect(page.locator('main li a').first()).toBeVisible();
+        await kiemMan(page, `${duong.slice(5)}-l-320`);
+    }
+
+    await page.goto('/app/nghe');
+    const them = page.getByRole('button', { name: 'Thêm đường dẫn' });
+    await them.click();
+    await expect(page.getByRole('textbox', { name: 'Link YouTube' })).toBeFocused();
+    await kiemMan(page, 'nghe-l-320');
+    await chupDu(page, info, 'l-nghe');
+});

@@ -139,13 +139,13 @@ Các `<O …>` chép nguyên từ bản cũ (cùng `to`, biểu tượng, chữ,
 
 ## 2. Việc làm, theo thứ tự (làm xong ô nào tích ô đó)
 
-- [ ] 1. `docs/phoi-hop.md` (mục 0), đẩy.
-- [ ] 2. Mục 1.6, 1.1, 1.4 và `components/ThuVienL.test.tsx`.
-- [ ] 3. Mục 1.2 và phần Đọc, Viết, Nói, Đề luyện của `screens/ThuVienL.test.tsx`.
-- [ ] 4. Mục 1.3 và phần Nghe của `screens/ThuVienL.test.tsx`.
-- [ ] 5. Mục 1.5. Chạy `npm run typecheck`, `npm run lint`, `npm test`. Đẩy, đọc CI.
-- [ ] 6. `tests/e2e/giao-dien-l.spec.ts` (mục 3).
-- [ ] 7. Tài liệu: bảng "**Có thêm từ đợt 5d của giao diện L**" trong `docs/huong-dan-lam-viec.md` (hai dòng: `LocChip`, `DongThuVien` và năm màn dùng; `SauNut` và hai nhóm ô ở Luyện tập), bảng đợt trong `docs/viec-giao-dien-l.md`, `docs/phoi-hop.md`. Đẩy (không `[anh]`), đọc CI (php và web).
+- [x] 1. `docs/phoi-hop.md` (mục 0), đẩy.
+- [x] 2. Mục 1.6, 1.1, 1.4 và `components/ThuVienL.test.tsx`.
+- [x] 3. Mục 1.2 và phần Đọc, Viết, Nói, Đề luyện của `screens/ThuVienL.test.tsx`.
+- [x] 4. Mục 1.3 và phần Nghe của `screens/ThuVienL.test.tsx`.
+- [x] 5. Mục 1.5. Chạy `npm run typecheck`, `npm run lint`, `npm test`. Đẩy, đọc CI.
+- [x] 6. `tests/e2e/giao-dien-l.spec.ts` (mục 3).
+- [x] 7. Tài liệu: bảng "**Có thêm từ đợt 5d của giao diện L**" trong `docs/huong-dan-lam-viec.md` (hai dòng: `LocChip`, `DongThuVien` và năm màn dùng; `SauNut` và hai nhóm ô ở Luyện tập), bảng đợt trong `docs/viec-giao-dien-l.md`, `docs/phoi-hop.md`. Đẩy (không `[anh]`), đọc CI (php và web).
 - [ ] 8. CI xanh: đưa lên `main` (thông điệp commit không có chữ `skip ci`), chờ job deploy đạt, ghi "lên `main`" vào `docs/viec-giao-dien-l.md` và `docs/phoi-hop.md` trong chính commit đưa lên.
 
 ## 3. Test
@@ -178,6 +178,9 @@ Vitest mới đặt `document.documentElement.dataset.skin = 'l'` ở `beforeEac
 ## 5. Ghi chú
 
 (Opus ghi ở đây những chỗ làm khác file này và lý do.)
+
+- Opus, lúc làm: link quay lại trong test tìm theo "link có biểu tượng nằm trong `main`", vì thanh điều hướng L cũng có link tên "Luyện tập".
+- Opus, lúc làm: gộp việc 5 đến 7 vào cùng lượt đẩy để bớt một lần chạy CI (job web khoảng 25 phút).
 
 - Fable, lúc soạn: đợt 0 của lộ trình (người dùng duyệt mẫu vẽ các màn còn lại) vẫn chưa xong, nên đợt này lại chỉ sửa những chỗ thấy rõ trong ảnh chụp. Ảnh lấy từ một test khảo sát đẩy ngày 15/12 (commit `1a3d269`, file `tests/e2e/giao-dien-l-khao-sat.spec.ts`, đã xoá sau khi chụp; cần chụp lại ở đợt 6 thì lấy từ commit đó): 36 màn ở L, hai cỡ, **màn nào cũng không tràn ngang và không có lỗi axe**. Thấy: đường quay lại ghi "Bài tập" trong khi màn tên "Luyện tập"; năm danh sách lọc bằng ô thả xuống và chỉ là các dòng chữ; form thêm đường dẫn ở Nghe luôn mở; Luyện tập bày 9 đến 12 ô ngang hàng.
 - Fable, lúc soạn: ba điều để dành đợt sau. Trang công khai (`/vi/wort/…`, `/vi/grammatik`, `/vi/preise`) không theo cookie xem thử nên chưa ai thấy chúng ở L. Người học thử không có AI nên `/app/hoi-ai` ra "Không tìm thấy trang" và Luyện tập không có ô Viết, Nói (test Hỏi AI dùng `emailHoc(may, 14)`). `/app/nghe/:id/tu-vung` với tài khoản không có AI là trang trống chỉ có tiêu đề.
