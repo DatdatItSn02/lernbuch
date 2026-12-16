@@ -167,7 +167,7 @@ Job `web`: `timeout-minutes: 30` thành `40` (bộ test trình duyệt đã dài
 - [x] 4. Test trình duyệt ở mục 3. Chạy `npm run typecheck`, `npm run lint`.
 - [x] 5. Tài liệu: một dòng trong bảng lệnh của `docs/huong-dan-lam-viec.md` (lệnh `app:giao-dien` (`--thu`), workflow `giao-dien.yml`; web thật chạy giao diện L từ 16/12, database của CI vẫn giao diện cũ nên test mặc định ở giao diện cũ), bảng đợt trong `docs/viec-giao-dien-l.md` (dòng 6 trỏ tới file này: "lên `main` 16/12; bật bằng workflow `giao-dien` ngay sau khi deploy"), `docs/phoi-hop.md` (cùng câu đó). Đẩy một lần (không `[anh]`, không `skip ci`), đọc CI (php và web).
 - [x] 6. CI xanh: đưa lên `main` (thông điệp commit không có chữ `skip ci`), chờ job deploy đạt.
-- [ ] 7. Mục 1.4.
+- [x] 7. Mục 1.4.
 
 ## 3. Test
 
@@ -194,6 +194,9 @@ Job `web`: `timeout-minutes: 30` thành `40` (bộ test trình duyệt đã dài
 ## 5. Ghi chú
 
 (Opus ghi ở đây những chỗ làm khác file này, lý do, và kết quả bật công tắc.)
+
+- Opus, kết quả bật: workflow `giao-dien` chạy 16/12 lúc 09:05 giờ Việt Nam (lần `chay-thu` 49698277169, lần `ghi` 49698401686), cả hai đạt. Lúc chạy thử thấy giao diện chung **đã là `l` từ trước** (`l → l`: có người đã bật ở trang quản trị "Giao diện website"), nên lần ghi không đổi gì và không thêm nhật ký; phần kiểm ba trang báo `✓ Ba trang đã theo giao diện l` (`/`, `/vi/preise`, `/dieu-khoan`).
+- Opus, lúc làm: test trang công khai đạt ngay (sáng, tối, hai cỡ, 320px), không phải sửa CSS.
 
 - Fable, lúc soạn: lộ trình cũ ghi đợt 6 gồm "chụp mọi màn, bộ dò, Lighthouse". Rút gọn vì: mọi màn L đã có `kiemMan` (axe WCAG 2.2 AA và tràn ngang ở 320px) từ đợt 2 đến 5f; hai lần khảo sát 15/12 và 16/12 chụp 54 màn không có lỗi axe; lần đẩy có `[anh]` làm job web vượt giờ. Phần còn thiếu thật sự là trang công khai ở L và cách bật không cần đăng nhập quản trị: đó là đợt này.
 - Fable, lúc soạn: chưa chụp ảnh trang công khai ở L (cookie xem thử không có tác dụng ở đó). Dựa vào: cùng khung và cùng lớp với trang tài khoản đã xem. Sau khi bật, người dùng xem trực tiếp `lernbuch.alwaysdata.net/vi/preise`.
