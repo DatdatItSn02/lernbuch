@@ -1407,6 +1407,8 @@ dat	playwright	may-tinh	tests/e2e/giao-dien-l.spec.ts	Gói, Lộ trình L ở 32
 dat	playwright	dien-thoai	tests/e2e/giao-dien-l.spec.ts	Gói, Lộ trình L ở 320px; khối gập có mũi tên; đạt WCAG, không tràn
 dat	playwright	may-tinh	tests/e2e/giao-dien-l.spec.ts	bảng điểm L, tài khoản có AI › Viết, Nói: bảng điểm xếp lại ở 320px; đạt WCAG, không tràn
 dat	playwright	dien-thoai	tests/e2e/giao-dien-l.spec.ts	bảng điểm L, tài khoản có AI › Viết, Nói: bảng điểm xếp lại ở 320px; đạt WCAG, không tràn
+dat	playwright	may-tinh	tests/e2e/giao-dien-l.spec.ts	trang công khai ở giao diện L › trang công khai ở giao diện L: bảng giá, mục lục ngữ pháp, một trang từ; sáng và tối; đạt WCAG, không tràn ở 320px
+dat	playwright	dien-thoai	tests/e2e/giao-dien-l.spec.ts	trang công khai ở giao diện L › trang công khai ở giao diện L: bảng giá, mục lục ngữ pháp, một trang từ; sáng và tối; đạt WCAG, không tràn ở 320px
 dat	playwright	may-tinh	tests/e2e/ho-tro.spec.ts	báo lỗi một thẻ, nhân viên Nhận rồi Đã sửa
 dat	playwright	dien-thoai	tests/e2e/ho-tro.spec.ts	báo lỗi một thẻ, nhân viên Nhận rồi Đã sửa
 dat	playwright	may-tinh	tests/e2e/ho-tro.spec.ts	gửi yêu cầu Liên hệ, nhân viên trả lời, người học thấy câu trả lời
