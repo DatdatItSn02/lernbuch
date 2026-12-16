@@ -1088,6 +1088,12 @@ dat	pest	-	tests/Feature/DungLuongTest.php	không đo được database thì bá
 dat	pest	-	tests/Feature/DungThuTest.php	mặc định tắt: trial null, POST 409 hoặc 403
 dat	pest	-	tests/Feature/DungThuTest.php	bật: GET goi có trial; POST tạo dòng trialing đúng hạn, reminded_stage 1, GET toi ra bậc 2
 dat	pest	-	tests/Feature/DungThuTest.php	lỗi: lần hai 409; người từng có gói (đã hết hạn, đã thu hồi) 409; khách, nhân viên, bán tắt 403; công tắc bật thì trial null
+dat	pest	-	tests/Feature/GiaoDienLenhTest.php	bật l: ghi giao diện, tên người sửa, nhật ký; chạy lại không thêm nhật ký; về cu thì thêm một dòng
+dat	pest	-	tests/Feature/GiaoDienLenhTest.php	hai quản trị cao nhất: ghi tên người có id nhỏ hơn
+dat	pest	-	tests/Feature/GiaoDienLenhTest.php	--thu: in sẽ đổi gì, không ghi settings, không nhật ký
+dat	pest	-	tests/Feature/GiaoDienLenhTest.php	lỗi: mã lạ thất bại, không ghi gì
+dat	pest	-	tests/Feature/GiaoDienLenhTest.php	lỗi: không có quản trị cao nhất (chỉ admin và người học) thì thất bại, không ghi gì
+dat	pest	-	tests/Feature/GiaoDienLenhTest.php	lỗi: quản trị cao nhất nhưng không phải nhân viên thì coi như không có
 dat	pest	-	tests/Feature/GiaoDienTest.php	chưa có dòng settings: giao diện cũ ở mọi trang, không data-skin, màu thanh cũ
 dat	pest	-	tests/Feature/GiaoDienTest.php	quản trị cao nhất bật giao diện L: mọi trang, cả app học, có data-skin="l" và màu thanh mới
 dat	pest	-	tests/Feature/GiaoDienTest.php	giao diện chung cũ, cookie xem thử l: trang thường đổi, trang công khai không đổi
