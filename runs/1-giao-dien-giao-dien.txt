@@ -1,0 +1,8 @@
+workflow: giao-dien  job: giao-dien  status: success
+commit: 3ae68858d8f1577b58a2558391272a3a9683b7f5  ref: main  run: 49698277169
+
+
+----- cuối log -----
+== app:giao-dien l (chay-thu), bản 20261216020243-3ae6885
+Giao diện chung: l → l (ghi tên Admin Datdat)
+Chạy thử: chưa ghi gì.
