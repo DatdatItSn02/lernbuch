@@ -503,3 +503,44 @@ test.describe('bảng điểm L, tài khoản có AI', () => {
         await kiemMan(page, 'noi-kq-l-320');
     });
 });
+
+// Đợt 6 (docs/viec-giao-dien-l-dot-6.md): trang công khai ở giao diện L (không theo cookie xem thử, nên đặt data-skin ở trình duyệt).
+test.describe('trang công khai ở giao diện L', () => {
+    test.use({ storageState: { cookies: [], origins: [] } });
+
+    test('trang công khai ở giao diện L: bảng giá, mục lục ngữ pháp, một trang từ; sáng và tối; đạt WCAG, không tràn ở 320px', async ({ page }, info) => {
+        const goc = await (await page.request.get('/sitemap.xml')).text();
+        const tep = [...goc.matchAll(/<loc>([^<]+sitemap-wort-vi-[^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname)[0];
+        expect(tep, 'sitemap có file từ tiếng Việt').toBeTruthy();
+        const tu = [...(await (await page.request.get(tep!)).text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname)[0];
+        expect(tu, 'có một trang từ').toBeTruthy();
+
+        const batSkin = () => page.evaluate(() => (document.documentElement.dataset.skin = 'l'));
+
+        // Bảng màu L có tác dụng ở trang công khai
+        await page.goto('/vi/preise');
+        const nen = () => page.locator('header').first().evaluate((h) => getComputedStyle(h).backgroundColor);
+        const cu = await nen();
+        await batSkin();
+        expect(await nen()).not.toBe(cu);
+
+        const khung = info.project.use.viewport ?? { width: 1280, height: 800 };
+        for (const [ten, duong] of [
+            ['gia', '/vi/preise'],
+            ['ngu-phap', '/vi/grammatik'],
+            ['tu', tu!],
+        ] as const) {
+            for (const colorScheme of ['light', 'dark'] as const) {
+                await page.emulateMedia({ colorScheme });
+                for (const cho of [khung, { width: 320, height: 720 }]) {
+                    await page.setViewportSize(cho);
+                    await page.goto(duong);
+                    await batSkin();
+                    await expect(page.locator('h1').first()).toBeVisible();
+                    await kiemMan(page, `ck-${ten}-${colorScheme}-${cho.width}`);
+                }
+            }
+        }
+        await chupDu(page, info, 'l-cong-khai-tu');
+    });
+});

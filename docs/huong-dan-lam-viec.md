@@ -525,6 +525,8 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 
 **Có thêm từ đợt 5f của giao diện L** (`docs/viec-giao-dien-l-dot-5f.md`): `components/BangDiemL.tsx` là bảng điểm theo tiêu chí bằng lưới (`role="table"`; điện thoại: tên và điểm một dòng, nhận xét dưới), dùng ở kết quả Viết và Nói khi `laGiaoDienL()`; `NUT_AI` có `gap-2` ở cả hai giao diện; test `BangDiemL.test.tsx`, `viet/BaiVietL.test.tsx`, `noi/BaiNoiL.test.tsx`, `ai/VeLaiL.test.tsx`.
 
+**Có thêm từ đợt 6 của giao diện L** (`docs/viec-giao-dien-l-dot-6.md`): lệnh `app:giao-dien {l|cu}` (`--thu` chỉ in; ghi tên quản trị cao nhất có `id` nhỏ nhất, có nhật ký) và workflow `giao-dien.yml` (chọn `l`/`cu`, `chay-thu`/`ghi`; ghi xong kiểm `/`, `/vi/preise`, `/dieu-khoan` có `data-skin="l"`). Web thật chạy giao diện L từ 16/12; database của CI không có dòng `he_thong.giao_dien` nên test mặc định vẫn ở giao diện cũ (test L tự đặt cookie hay `data-skin`). Job web của CI có trần 40 phút.
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**

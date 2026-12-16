@@ -1,0 +1,68 @@
+name: giao-dien
+
+# Đổi giao diện chung của web thật (giao diện L, đợt 6): php artisan app:giao-dien trên alwaysdata. Bấm chạy ở
+# Actions → giao-dien → Run workflow.
+#   giao_dien: l (giao diện L) hoặc cu (giao diện cũ, dùng để lùi).
+#   che_do: chay-thu (mặc định) chỉ in sẽ đổi gì; ghi thì đổi thật rồi kiểm ba trang.
+# Báo cáo ghi vào nhánh ci-results (latest-giao-dien-giao-dien.txt).
+on:
+  workflow_dispatch:
+    inputs:
+      giao_dien:
+        description: 'l: giao diện L; cu: giao diện cũ'
+        type: choice
+        options: [l, cu]
+        default: l
+      che_do:
+        description: 'chay-thu: chỉ in; ghi: đổi trên web thật'
+        type: choice
+        options: [chay-thu, ghi]
+        default: chay-thu
+
+permissions:
+  contents: write   # chỉ để ghi kết quả vào nhánh ci-results
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  giao-dien:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SSH_HOST: ssh-lernbuch.alwaysdata.net
+      SSH_USER: lernbuch
+      SITE_URL: https://lernbuch.alwaysdata.net
+      GIAO_DIEN: ${{ inputs.giao_dien }}
+      CHE_DO: ${{ inputs.che_do }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Nạp khoá SSH
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.ALWAYSDATA_SSH_KEY }}" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+      - name: Chạy app:giao-dien trên máy chủ
+        run: |
+          set -o pipefail
+          case "$GIAO_DIEN" in l|cu) ;; *) echo "✘ giao_dien không hợp lệ" | tee /tmp/giao-dien.log; exit 1 ;; esac
+          co="--thu"; [ "$CHE_DO" = ghi ] && co=""
+          echo "== app:giao-dien $GIAO_DIEN ($CHE_DO), bản $(ssh "$SSH_USER@$SSH_HOST" 'basename "$(readlink -f ~/lernbuch/current)"')" | tee /tmp/giao-dien.log
+          ssh "$SSH_USER@$SSH_HOST" "php ~/lernbuch/current/artisan app:giao-dien $GIAO_DIEN $co -n" 2>&1 | tee -a /tmp/giao-dien.log
+      - name: Kiểm ba trang trên web thật
+        if: inputs.che_do == 'ghi'
+        run: |
+          hong=0
+          for duong in / /vi/preise /dieu-khoan; do
+            so=$(curl -sS -L --max-time 20 "$SITE_URL$duong" | grep -c 'data-skin="l"' || true)
+            echo "$duong: data-skin=\"l\" xuất hiện $so lần" | tee -a /tmp/giao-dien.log
+            if [ "$GIAO_DIEN" = l ]; then [ "$so" -ge 1 ] || hong=1; else [ "$so" -eq 0 ] || hong=1; fi
+          done
+          [ "$hong" -eq 0 ] || { echo "✘ Có trang chưa theo giao diện $GIAO_DIEN" | tee -a /tmp/giao-dien.log; exit 1; }
+          echo "✓ Ba trang đã theo giao diện $GIAO_DIEN" | tee -a /tmp/giao-dien.log
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/report.sh giao-dien "${{ job.status }}" /tmp/giao-dien.log
