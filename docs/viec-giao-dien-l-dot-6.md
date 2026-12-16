@@ -166,7 +166,7 @@ Job `web`: `timeout-minutes: 30` thành `40` (bộ test trình duyệt đã dài
 - [x] 3. Mục 1.2, 1.3.
 - [x] 4. Test trình duyệt ở mục 3. Chạy `npm run typecheck`, `npm run lint`.
 - [x] 5. Tài liệu: một dòng trong bảng lệnh của `docs/huong-dan-lam-viec.md` (lệnh `app:giao-dien` (`--thu`), workflow `giao-dien.yml`; web thật chạy giao diện L từ 16/12, database của CI vẫn giao diện cũ nên test mặc định ở giao diện cũ), bảng đợt trong `docs/viec-giao-dien-l.md` (dòng 6 trỏ tới file này: "lên `main` 16/12; bật bằng workflow `giao-dien` ngay sau khi deploy"), `docs/phoi-hop.md` (cùng câu đó). Đẩy một lần (không `[anh]`, không `skip ci`), đọc CI (php và web).
-- [ ] 6. CI xanh: đưa lên `main` (thông điệp commit không có chữ `skip ci`), chờ job deploy đạt.
+- [x] 6. CI xanh: đưa lên `main` (thông điệp commit không có chữ `skip ci`), chờ job deploy đạt.
 - [ ] 7. Mục 1.4.
 
 ## 3. Test
