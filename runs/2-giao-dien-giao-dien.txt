@@ -1,0 +1,12 @@
+workflow: giao-dien  job: giao-dien  status: success
+commit: 3ae68858d8f1577b58a2558391272a3a9683b7f5  ref: main  run: 49698401686
+
+
+----- cuối log -----
+== app:giao-dien l (ghi), bản 20261216020243-3ae6885
+Giao diện chung: l → l (ghi tên Admin Datdat)
+Đã ghi. Giao diện chung bây giờ: l
+/: data-skin="l" xuất hiện 1 lần
+/vi/preise: data-skin="l" xuất hiện 1 lần
+/dieu-khoan: data-skin="l" xuất hiện 1 lần
+✓ Ba trang đã theo giao diện l
