@@ -30,7 +30,7 @@ Người dùng duyệt 11/12/2026. Kế hoạch đầy đủ và mẫu vẽ nằ
 | 5d | Luyện tập chia hai nhóm; thư viện Nghe, Đọc, Viết, Nói, Đề luyện theo một kiểu (ô lọc bo tròn, dòng bấm được, kết quả trong ô nhỏ); form thêm đường dẫn sau nút | `docs/viec-giao-dien-l-dot-5d.md` | xong, lên `main` 16/12 (công tắc tắt) |
 | 5e | Gói của tôi trên điện thoại (bảng so sánh xếp lại, gói bán thành ô, đơn thành dòng); Lộ trình (ô bấm chọn nhánh, nút Học tiếp, dòng bấm được); mũi tên cho khối gập | `docs/viec-giao-dien-l-dot-5e.md` | xong, lên `main` 16/12 (công tắc tắt) |
 | 5f | Bảng điểm Viết và Nói xếp lại trên điện thoại; nút AI có biểu tượng không dính chữ (cả hai giao diện); đường quay lại ở Hỏi AI. Hỏi AI và các màn làm bài đã chụp 16/12, không cần sửa gì thêm | `docs/viec-giao-dien-l-dot-5f.md` | xong, lên `main` 16/12 (công tắc tắt) |
-| 5g | Trang công khai (cần cách xem thử ở L), thư | chưa viết | |
-| 6 | Cổng giao diện: chụp mọi màn, bộ dò, Lighthouse, bật công tắc | chưa viết | |
+| 5g | Thư (email) theo giao diện L; `theme_color` của manifest. Trang công khai đã theo công tắc chung (cùng khung với trang tài khoản), kiểm ở đợt 6 | chưa viết | làm sau khi bật |
+| 6 | Cổng bật công tắc: lệnh `app:giao-dien` và workflow `giao-dien`, test trình duyệt cho trang công khai ở L, rồi bật giao diện L trên web thật | `docs/viec-giao-dien-l-dot-6.md` | đã viết 16/12, chờ làm |
 
 Mỗi đợt: làm trên nhánh, CI xanh, báo người dùng, hỏi rồi mới đưa lên `main`.
