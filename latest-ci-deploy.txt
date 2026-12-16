@@ -1,11 +1,11 @@
 workflow: ci  job: deploy  status: success
-commit: dabd2b999dcd068d76038a39a36607c5de868b6a  ref: main  run: 49678894988
+commit: 3ae68858d8f1577b58a2558391272a3a9683b7f5  ref: main  run: 49694758779
 
-✔ Web đã chạy bản 20261216003031-dabd2b9 sau khoảng 0 giây
-✔ /up trả 200 (20261216003031-dabd2b9)
+✔ Web đã chạy bản 20261216020243-3ae6885 sau khoảng 0 giây
+✔ /up trả 200 (20261216020243-3ae6885)
 
 ----- cuối log -----
-ny/mailer (v8.2.1)
+ony/mailer (v8.2.1)
   - Downloading symfony/polyfill-deepclone (v1.44.1)
   - Downloading symfony/http-foundation (v8.2.1)
   - Downloading symfony/error-handler (v8.2.1)
@@ -337,7 +337,7 @@ Generating optimized autoload files
 85 packages you are using are looking for funding.
 Use the `composer fund` command to find out more!
 
-added 305 packages in 5s
+added 305 packages in 7s
 
 > build
 > vite build
@@ -419,16 +419,16 @@ public/build/assets/main-DuBXNpHb.js                                          68
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 1.68s[39m
--rw-r--r-- 1 runner runner 21M Dec 16 00:30 /tmp/20261216003031-dabd2b9.tgz
+[32m✓ built in 2.07s[39m
+-rw-r--r-- 1 runner runner 21M Dec 16 02:02 /tmp/20261216020243-3ae6885.tgz
 Trước deploy: /up trả 200
-Bản đang chạy: 20261215221908-7eae216
-Dung lượng: 130M	releases/20261215181957-157b0e9
+Bản đang chạy: 20261216003031-dabd2b9
 Dung lượng: 130M	releases/20261215221908-7eae216
+Dung lượng: 130M	releases/20261216003031-dabd2b9
 Dung lượng: 34M	shared
 Dung lượng: 30M	.
-Nhịp trong 10 phút qua: 10/10 (cần ít nhất 9).
-== Giải nén 20261216003031-dabd2b9
+Nhịp trong 10 phút qua: 8/10 (cần ít nhất 9).
+== Giải nén 20261216020243-3ae6885
 == Cập nhật .env (giữ APP_KEY cũ)
 == Sao lưu database (khi có migration mới, giữ 7 bản)
 Không có migration mới, không sao lưu
@@ -444,14 +444,14 @@ Không có migration mới, không sao lưu
 
    INFO  Caching framework bootstrap, configuration, and metadata.  
 
-  config ....................................................... 379.51ms DONE
-  events ......................................................... 4.50ms DONE
-  routes ....................................................... 100.35ms DONE
+  config ....................................................... 438.49ms DONE
+  events ......................................................... 3.38ms DONE
+  routes ........................................................ 79.95ms DONE
   views .......................................................... 1 giây DONE
-  blade-icons .................................................... 3.99ms DONE
-  filament ....................................................... 7.42ms DONE
+  blade-icons .................................................... 3.95ms DONE
+  filament ....................................................... 7.85ms DONE
 
-== Đổi current sang 20261216003031-dabd2b9
+== Đổi current sang 20261216020243-3ae6885
 
    INFO  Broadcasting queue restart signal.  
 
@@ -462,6 +462,6 @@ Cả thư mục nhà: 330M
 Database: 12.6M (116 bảng)
 Nội dung: 0 thẻ, 0 chủ đề nhỏ, 0 bài ngữ pháp, 0 câu bài tập, 0 động từ, 0 file audio
 Sao lưu: 7 bản, 26.9 MB
-Xong: 20261216003031-dabd2b9
-✔ Web đã chạy bản 20261216003031-dabd2b9 sau khoảng 0 giây
-✔ /up trả 200 (20261216003031-dabd2b9)
+Xong: 20261216020243-3ae6885
+✔ Web đã chạy bản 20261216020243-3ae6885 sau khoảng 0 giây
+✔ /up trả 200 (20261216020243-3ae6885)
