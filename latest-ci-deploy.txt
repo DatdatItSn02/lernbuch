@@ -1,14 +1,11 @@
 workflow: ci  job: deploy  status: success
-commit: 7eae216fbfb058fa80d684662f274ec6acc097e1  ref: main  run: 49657340048
+commit: dabd2b999dcd068d76038a39a36607c5de868b6a  ref: main  run: 49678894988
 
-✔ Web đã chạy bản 20261215221908-7eae216 sau khoảng 0 giây
-✔ /up trả 200 (20261215221908-7eae216)
+✔ Web đã chạy bản 20261216003031-dabd2b9 sau khoảng 0 giây
+✔ /up trả 200 (20261216003031-dabd2b9)
 
 ----- cuối log -----
-
-  - Downloading doctrine/lexer (3.0.3)
-  - Downloading egulias/email-validator (4.0.5)
-  - Downloading symfony/mailer (v8.2.1)
+ny/mailer (v8.2.1)
   - Downloading symfony/polyfill-deepclone (v1.44.1)
   - Downloading symfony/http-foundation (v8.2.1)
   - Downloading symfony/error-handler (v8.2.1)
@@ -347,7 +344,7 @@ added 305 packages in 5s
 
 [36mvite v8.3.8 [32mbuilding client environment for production...[36m[39m
 transforming...
-✓ 2387 modules transformed.
+✓ 2388 modules transformed.
 rendering chunks...
 computing gzip size...
 public/build/assets/wix-madefor-text-vietnamese-400-italic-_YBtF83J.woff2       4.02 kB
@@ -395,42 +392,43 @@ public/build/assets/be-vietnam-pro-latin-600-normal-BZDkUTrt.woff2             2
 public/build/assets/be-vietnam-pro-latin-700-normal-DlW1Zbsh.woff2             22.15 kB
 public/build/assets/be-vietnam-pro-latin-800-normal-BpHZASpI.woff2             22.32 kB
 public/build/assets/patrick-hand-latin-400-normal-B7HHA2Vw.woff2               23.94 kB
-public/build/manifest.json                                                     24.06 kB │ gzip:   2.02 kB
-public/build/assets/app-cyPwg2nI.css                                           81.12 kB │ gzip:  14.35 kB
+public/build/manifest.json                                                     24.27 kB │ gzip:   2.05 kB
+public/build/assets/app-DCM18iro.css                                           81.61 kB │ gzip:  14.42 kB
 public/build/assets/theme-MWrOZfiU.css                                        726.70 kB │ gzip:  73.76 kB
 public/build/assets/app-BvRk9kiK.js                                             0.00 kB │ gzip:   0.02 kB
-public/build/assets/TroGiup-CTNEC0vf.js                                         1.19 kB │ gzip:   0.59 kB
+public/build/assets/BangDiemL-3WgJb7sp.js                                       1.08 kB │ gzip:   0.48 kB
+public/build/assets/TroGiup-DdiF5fxk.js                                         1.19 kB │ gzip:   0.59 kB
 public/build/assets/chung-Db0sfSiw.js                                           1.22 kB │ gzip:   0.69 kB
-public/build/assets/TabHoiAi-DxKgwj2d.js                                        1.38 kB │ gzip:   0.65 kB
-public/build/assets/NgheHieu-DJv5rnrs.js                                        1.98 kB │ gzip:   0.98 kB
-public/build/assets/YeuCau-PuXB2zL8.js                                          2.84 kB │ gzip:   1.32 kB
-public/build/assets/LienHe-BeXe5Cdt.js                                          3.55 kB │ gzip:   1.49 kB
-public/build/assets/XemBaiHocAi-CGAxkIQp.js                                     4.27 kB │ gzip:   1.62 kB
-public/build/assets/CuocTroChuyen-3ptR7KpG.js                                   4.33 kB │ gzip:   1.64 kB
-public/build/assets/TuVungBaiNghe-9lZWy5l6.js                                   6.00 kB │ gzip:   2.14 kB
-public/build/assets/LoiThoai-BLttrgD_.js                                        6.56 kB │ gzip:   2.48 kB
-public/build/assets/HoiAi-FVof89IV.js                                           9.77 kB │ gzip:   3.24 kB
-public/build/assets/BaiViet-BHkni07y.js                                        12.11 kB │ gzip:   3.77 kB
-public/build/assets/BaiNoi-DCQeG1TI.js                                         13.20 kB │ gzip:   4.08 kB
+public/build/assets/TabHoiAi-Bl9-cmhV.js                                        1.38 kB │ gzip:   0.65 kB
+public/build/assets/NgheHieu-C0i6EjXp.js                                        1.98 kB │ gzip:   0.98 kB
+public/build/assets/YeuCau-BgIJ62VQ.js                                          2.84 kB │ gzip:   1.32 kB
+public/build/assets/LienHe-D0lKo0iK.js                                          3.55 kB │ gzip:   1.49 kB
+public/build/assets/XemBaiHocAi-i_SX2Aoh.js                                     4.48 kB │ gzip:   1.67 kB
+public/build/assets/CuocTroChuyen-Bw1a_1XS.js                                   4.54 kB │ gzip:   1.70 kB
+public/build/assets/TuVungBaiNghe-xDXT6nmq.js                                   6.01 kB │ gzip:   2.14 kB
+public/build/assets/LoiThoai-D285OT_q.js                                        6.56 kB │ gzip:   2.48 kB
+public/build/assets/HoiAi-fpeLHWwh.js                                           9.77 kB │ gzip:   3.24 kB
+public/build/assets/BaiViet-DjPVYz4Z.js                                        12.38 kB │ gzip:   3.88 kB
+public/build/assets/BaiNoi-BCLkNF8c.js                                         13.46 kB │ gzip:   4.17 kB
 public/build/assets/en-BCAS3Dhw.js                                             57.36 kB │ gzip:  20.88 kB
 public/build/assets/Goi-DOAaRLxi.js                                           127.82 kB │ gzip:  45.95 kB
-public/build/assets/main-BenKotJM.js                                          681.25 kB │ gzip: 184.95 kB
+public/build/assets/main-DuBXNpHb.js                                          681.30 kB │ gzip: 184.99 kB
 
 [33m[plugin builtin:vite-reporter] 
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 1.95s[39m
--rw-r--r-- 1 runner runner 21M Dec 15 22:19 /tmp/20261215221908-7eae216.tgz
+[32m✓ built in 1.68s[39m
+-rw-r--r-- 1 runner runner 21M Dec 16 00:30 /tmp/20261216003031-dabd2b9.tgz
 Trước deploy: /up trả 200
-Bản đang chạy: 20261215181957-157b0e9
-Dung lượng: 130M	releases/20261215040303-d127548
+Bản đang chạy: 20261215221908-7eae216
 Dung lượng: 130M	releases/20261215181957-157b0e9
+Dung lượng: 130M	releases/20261215221908-7eae216
 Dung lượng: 34M	shared
 Dung lượng: 30M	.
-Nhịp trong 10 phút qua: 9/10 (cần ít nhất 9).
-== Giải nén 20261215221908-7eae216
+Nhịp trong 10 phút qua: 10/10 (cần ít nhất 9).
+== Giải nén 20261216003031-dabd2b9
 == Cập nhật .env (giữ APP_KEY cũ)
 == Sao lưu database (khi có migration mới, giữ 7 bản)
 Không có migration mới, không sao lưu
@@ -446,24 +444,24 @@ Không có migration mới, không sao lưu
 
    INFO  Caching framework bootstrap, configuration, and metadata.  
 
-  config ....................................................... 102.86ms DONE
-  events ......................................................... 4.16ms DONE
-  routes ........................................................ 97.50ms DONE
+  config ....................................................... 379.51ms DONE
+  events ......................................................... 4.50ms DONE
+  routes ....................................................... 100.35ms DONE
   views .......................................................... 1 giây DONE
-  blade-icons .................................................... 6.12ms DONE
-  filament ....................................................... 9.57ms DONE
+  blade-icons .................................................... 3.99ms DONE
+  filament ....................................................... 7.42ms DONE
 
-== Đổi current sang 20261215221908-7eae216
+== Đổi current sang 20261216003031-dabd2b9
 
    INFO  Broadcasting queue restart signal.  
 
 == Giữ 2 bản gần nhất (và luôn giữ bản tốt gần nhất, bản vừa chạy trước, để còn chỗ quay lại)
 == Dung lượng (gói Free: 1 GB tính chung file, mail và database)
 Thư mục app: 324M
-Cả thư mục nhà: 332M
+Cả thư mục nhà: 330M
 Database: 12.6M (116 bảng)
 Nội dung: 0 thẻ, 0 chủ đề nhỏ, 0 bài ngữ pháp, 0 câu bài tập, 0 động từ, 0 file audio
 Sao lưu: 7 bản, 26.9 MB
-Xong: 20261215221908-7eae216
-✔ Web đã chạy bản 20261215221908-7eae216 sau khoảng 0 giây
-✔ /up trả 200 (20261215221908-7eae216)
+Xong: 20261216003031-dabd2b9
+✔ Web đã chạy bản 20261216003031-dabd2b9 sau khoảng 0 giây
+✔ /up trả 200 (20261216003031-dabd2b9)
