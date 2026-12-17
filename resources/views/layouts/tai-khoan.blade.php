@@ -22,7 +22,12 @@
             <p role="status" class="mt-4 rounded-md border border-line bg-tim-tint px-4 py-3 text-body">{{ session('status') }}</p>
         @endif
         @yield('noi-dung')
-        <x-doi-ngon-ngu class="mt-10 border-t border-line pt-3" />
+        {{-- Trang lỗi (errors/khung.blade.php) ẩn form đổi tiếng, chỉ giữ đường kẻ --}}
+        @hasSection('an-doi-ngon-ngu')
+            <div class="mt-10 border-t border-line pt-1"></div>
+        @else
+            <x-doi-ngon-ngu class="mt-10 border-t border-line pt-3" />
+        @endif
         <nav aria-label="{{ __('Pháp lý') }}" class="mt-2 flex flex-wrap gap-x-4 text-label">
             <a href="{{ route('dieu-khoan') }}" class="inline-flex min-h-11 items-center text-ink-2 underline-offset-4 hover:text-tim hover:underline">{{ __('Điều khoản') }}</a>
             <a href="{{ route('quyen-rieng-tu') }}" class="inline-flex min-h-11 items-center text-ink-2 underline-offset-4 hover:text-tim hover:underline">{{ __('Quyền riêng tư') }}</a>

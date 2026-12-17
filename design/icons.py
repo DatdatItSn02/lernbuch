@@ -1,6 +1,9 @@
-"""Sinh icon app (public/icons) theo thế giới "Vở ô li và hộp thẻ": nền mực tím đậm, lề đỏ, chữ L trắng.
+"""Sinh icon app (public/icons) và favicon (public/favicon.ico) theo giao diện L: nền xanh mực, chữ L màu ngà, chấm màu mơ.
 
-Chạy: python3 design/icons.py   (cần Pillow, fontTools, brotli; font lấy từ node_modules/@fontsource/be-vietnam-pro)
+Bản tạm cho tới khi có logo của người dùng (design/logo/). File tĩnh nên không theo công tắc giao diện: lùi về giao diện cũ thì
+icon vẫn là bản này.
+
+Chạy: python3 design/icons.py   (cần Pillow, fontTools, brotli; font lấy từ node_modules/@fontsource/wix-madefor-display)
 """
 
 import io
@@ -11,10 +14,11 @@ from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-FONT = ROOT / "node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-800-normal.woff2"
-BOX = "#2d2364"  # --color-box (sáng)
-PEN = "#e0473f"  # bút đỏ, sáng hơn --color-pen một chút để đọc được trên nền đậm
-WHITE = "#f6f4ff"
+FONT = ROOT / "node_modules/@fontsource/wix-madefor-display/files/wix-madefor-display-latin-800-normal.woff2"
+INK = "#161a25"  # --color-ink của giao diện L (sáng), cũng là theme_color của manifest
+NGA = "#faf6f1"  # --color-paper
+MO = "#f5ac69"  # --color-nhan
+CO_FAVICON = [(16, 16), (32, 32), (48, 48)]
 
 
 def font(px: int) -> ImageFont.FreeTypeFont:
@@ -29,26 +33,31 @@ def font(px: int) -> ImageFont.FreeTypeFont:
 def icon(size: int, maskable: bool = False) -> Image.Image:
     # Vẽ ở 4 lần cỡ rồi thu nhỏ để nét mịn
     s = size * 4
-    img = Image.new("RGB", (s, s), BOX) if maskable else Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    img = Image.new("RGB", (s, s), INK) if maskable else Image.new("RGBA", (s, s), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     if not maskable:
-        d.rounded_rectangle([0, 0, s - 1, s - 1], radius=round(s * 0.16), fill=BOX)
+        d.rounded_rectangle([0, 0, s - 1, s - 1], radius=round(s * 0.22), fill=INK)
     safe = 0.8 if maskable else 1.0  # icon maskable: nội dung nằm trong vùng an toàn 80%
-    x_line = round(s * (0.5 - 0.27 * safe))
-    w_line = max(2, round(s * 0.022))
-    d.rectangle([x_line, 0, x_line + w_line, s], fill=PEN)
-    f = font(round(s * 0.62 * safe))
+    f = font(round(s * 0.66 * safe))
     box = d.textbbox((0, 0), "L", font=f)
     w, h = box[2] - box[0], box[3] - box[1]
-    d.text(((s - w) / 2 - box[0] + s * 0.04 * safe, (s - h) / 2 - box[1]), "L", font=f, fill=WHITE)
+    r = round(s * 0.062 * safe)  # bán kính chấm
+    gap = round(s * 0.035 * safe)
+    x0 = (s - (w + gap + 2 * r)) / 2  # chữ và chấm cùng căn giữa
+    y0 = (s - h) / 2
+    d.text((x0 - box[0], y0 - box[1]), "L", font=f, fill=NGA)
+    cx, cy = x0 + w + gap + r, y0 + h - r  # chấm ngồi trên đường chân chữ
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=MO)
     return img.resize((size, size), Image.LANCZOS)
 
 
-def main(out: Path = ROOT / "public/icons") -> None:
+def main(out: Path = ROOT / "public/icons", favicon: Path | None = None) -> None:
     out.mkdir(parents=True, exist_ok=True)
     icon(192).save(out / "icon-192.png")
     icon(512).save(out / "icon-512.png")
     icon(512, maskable=True).save(out / "icon-maskable-512.png")
+    # Favicon: một file .ico chứa ba cỡ, trình duyệt tự lấy /favicon.ico
+    icon(256).save(favicon or out.parent / "favicon.ico", format="ICO", sizes=CO_FAVICON)
 
 
 if __name__ == "__main__":

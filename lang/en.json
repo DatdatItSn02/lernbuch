@@ -85,5 +85,22 @@
     "bài ngữ pháp": "grammar lessons",
     "câu bài tập": "exercise sentences",
     "Điều hướng chính": "Main navigation",
-    "Ảnh hôm nay": "Today's photo"
+    "Ảnh hôm nay": "Today's photo",
+    "Không tìm thấy trang": "Page not found",
+    "Đường dẫn này không có hoặc đã được đổi.": "This address doesn't exist or has been changed.",
+    "Bạn không có quyền mở trang này": "You don't have access to this page",
+    "Hãy đăng nhập bằng tài khoản có quyền, hoặc quay về trang chủ.": "Sign in with an account that has access, or go back to the home page.",
+    "Trang đã hết hạn": "This page has expired",
+    "Trang mở quá lâu nên không gửi được. Hãy quay lại, tải lại trang rồi thử lần nữa.": "The page was open for too long, so it couldn't be sent. Go back, reload the page and try again.",
+    "Quá nhiều lần thử": "Too many attempts",
+    "Hãy chờ một lát rồi thử lại.": "Please wait a moment and try again.",
+    "Lernbuch đang bảo trì": "Lernbuch is under maintenance",
+    "Lernbuch đang được cập nhật. Hãy quay lại sau ít phút.": "Lernbuch is being updated. Please come back in a few minutes.",
+    "Có lỗi ở phía Lernbuch": "Something went wrong on our side",
+    "Lỗi này không phải do bạn. Hãy thử lại sau ít phút.": "This isn't your fault. Please try again in a few minutes.",
+    "Không mở được trang": "This page can't be opened",
+    "Yêu cầu này không hợp lệ.": "This request isn't valid.",
+    "Mã lỗi: :ma": "Error code: :ma",
+    "Quay lại trang trước": "Back to the previous page",
+    "Về trang chủ": "Back to home"
 }

@@ -192,10 +192,11 @@ function voiHan(hua, ms) {
     });
 }
 
+// Màu theo giao diện L bản sáng (design/tokens.css: paper, ink, tim); trang này không nạp được CSS của app nên ghi mã màu thẳng
 function trangCanMang() {
     const html = `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lernbuch</title><style>body{margin:0;font-family:system-ui,sans-serif;background:#f8f9fe;color:#1c1a33;display:grid;place-items:center;min-height:100vh}
-main{max-width:28rem;padding:1.5rem}h1{font-size:1.5rem}button{min-height:3rem;padding:0 1.25rem;border:0;border-radius:.5rem;background:#2d2364;color:#fff;font:inherit;font-weight:600}</style></head>
+<title>Lernbuch</title><style>body{margin:0;font-family:system-ui,sans-serif;background:#faf6f1;color:#161a25;display:grid;place-items:center;min-height:100vh}
+main{max-width:28rem;padding:1.5rem}h1{font-size:1.5rem}button{min-height:3rem;padding:0 1.25rem;border:0;border-radius:.75rem;background:#1d253d;color:#faf6f1;font:inherit;font-weight:600}</style></head>
 <body><main><h1>Chưa mở được Lernbuch</h1><p>Lần đầu mở app trên máy này cần có mạng. Khi có mạng, mở app một lần và tải chủ đề về máy; sau đó học được cả khi mất mạng.</p>
 <button type="button" onclick="location.reload()">Thử lại</button></main></body></html>`;
     return new Response(html, { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
