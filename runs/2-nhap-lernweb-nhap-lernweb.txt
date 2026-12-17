@@ -1,0 +1,19 @@
+workflow: nhap-lernweb  job: nhap-lernweb  status: success
+commit: e1ab80a05f96a252081bacb76f60f634d73e16d9  ref: work/du-lieu-de-en  run: 50105970544
+
+
+----- cuối log -----
+Chép raw_v7 từ work/raw-lernweb (fe733e6, 4561612 byte)
+Có 88 file trong raw_v7
+== app:nhap-lernweb tu-vung (ghi, nháp: khong), bản 20261217115920-2555b54
+Gói tu-vung: /home/lernbuch/lernbuch/shared/lernweb/lo-trinh/raw_v7
+Bản ghi đọc được: 8.495, chủ đề nhỏ: 264
+  theo cấp: A1 1.208 · A2 1.144 · B1 1.294 · B2 1.531 · C1 1.679 · C2 1.639
+Nguồn: lernweb-kurs (vừa tạo, quyền dùng allowed)
+Nguồn: wiktionary-de (vừa tạo, quyền dùng allowed)
+Đã ghi vào database:
+  Chủ đề: cấp: mới 6, sửa 0, giữ nguyên 0
+  Chủ đề: chương, gói từ thêm: mới 78, sửa 0, giữ nguyên 0
+  Chủ đề: bài: mới 264, sửa 0, giữ nguyên 0
+  Thẻ: mới 8.495, sửa 0, giữ nguyên 0
+Sau khi chạy: /up của web thật trả 200
