@@ -543,4 +543,18 @@ test.describe('trang công khai ở giao diện L', () => {
         }
         await chupDu(page, info, 'l-cong-khai-tu');
     });
+
+    // Đợt 7 (docs/viec-giao-dien-l-dot-7.md): trang lỗi của web dùng khung trang tài khoản
+    test('trang lỗi 404 ở giao diện L: sáng và tối, đạt WCAG, không tràn ở 320px', async ({ page }) => {
+        for (const colorScheme of ['light', 'dark'] as const) {
+            await page.emulateMedia({ colorScheme });
+            await page.setViewportSize({ width: 320, height: 720 });
+            const tra = await page.goto('/trang-khong-co-that');
+            expect(tra?.status()).toBe(404);
+            await page.evaluate(() => (document.documentElement.dataset.skin = 'l'));
+            await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+            await expect(page.getByRole('link', { name: /Về trang chủ|Back to home/ })).toBeVisible();
+            await kiemMan(page, `loi-404-${colorScheme}`);
+        }
+    });
 });
