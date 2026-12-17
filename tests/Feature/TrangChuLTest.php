@@ -140,4 +140,3 @@ it('có ảnh của ngày: ảnh nền ba cỡ, điểm giữ, danh sách từ t
     $en = moTrangL($this, '/', 'l', 'en');
     expect($en)->toContain('der Nebel</b> fog')->toContain('Today&#039;s photo: Trees');
 });
-
