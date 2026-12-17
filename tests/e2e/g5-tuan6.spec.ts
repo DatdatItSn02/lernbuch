@@ -52,12 +52,15 @@ test('vào Bài viết từ Bài tập; lọc A2; nộp bằng Ctrl+Enter, sửa
     await page.goto('/app/bai-tap');
     await page.getByRole('link', { name: /Bài viết/ }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Bài viết' })).toBeVisible();
-    await expect(page.getByText('A1 · Khoảng 30 từ · Chưa nộp')).toBeVisible();
+    const deA1 = page.getByRole('link', { name: /^E-Mail: Einladung zum Geburtstag/ });
+    await expect(deA1).toContainText('A1 · Khoảng 30 từ');
+    await expect(deA1.locator('[data-ket-qua]')).toHaveCount(0);
     await kiem(page, info, 'danh-sach');
-    await page.getByLabel('Lọc theo cấp').selectOption('A2');
+    const cap = page.getByRole('group', { name: 'Lọc theo cấp' });
+    await cap.getByRole('button', { name: 'A2', exact: true }).click();
     await expect(page.getByRole('link', { name: 'E-Mail: Einladung zum Geburtstag' })).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'Meine Wohnung' })).toBeVisible();
-    await page.getByLabel('Lọc theo cấp').selectOption('');
+    await cap.getByRole('button').first().click();
 
     // Lần 1: gõ bằng bàn phím, Ctrl+Enter
     await page.getByRole('link', { name: 'E-Mail: Einladung zum Geburtstag' }).click();
@@ -91,7 +94,7 @@ test('vào Bài viết từ Bài tập; lọc A2; nộp bằng Ctrl+Enter, sửa
     await expect(page.getByLabel('Bài viết của bạn')).toHaveValue(BAI_1 + THEM);
 
     await page.getByRole('link', { name: 'Về danh sách đề viết' }).first().click();
-    await expect(page.getByText('A1 · Khoảng 30 từ · 2 lần nộp · gần nhất 20/20')).toBeVisible();
+    await expect(page.getByRole('link', { name: /^E-Mail: Einladung zum Geburtstag/ }).locator('[data-ket-qua]')).toHaveText('20/20');
 
     expect(await page.evaluate(() => (window as unknown as { __csp: string[] }).__csp)).toEqual([]);
     expect(loi).toEqual([]);

@@ -7,12 +7,10 @@ const doc = (p: string) => readFileSync(new URL(`../../${p}`, import.meta.url), 
 const dem = (s: string) => s.split('lb-gap').length - 1;
 
 describe('khối gập lb-gap', () => {
-    it('app.css có mũi tên ở giao diện L; mọi dòng chọn lb-gap đều bắt đầu bằng [data-skin="l"]', () => {
+    it('app.css có mũi tên cho khối gập; từ đợt 9 không còn tiền tố [data-skin="l"]', () => {
         const css = doc('resources/css/app.css');
-        expect(css).toContain('[data-skin="l"] summary.lb-gap::before {');
-        const dong = css.split('\n').filter((d) => d.includes('lb-gap') && !d.trim().startsWith('/*'));
-        expect(dong.length).toBeGreaterThan(0);
-        for (const d of dong) expect(d.trim().startsWith('[data-skin="l"]'), d).toBe(true);
+        expect(css).toContain('summary.lb-gap::before {');
+        expect(css).not.toContain('data-skin');
     });
 
     it('đúng sáu summary trong năm file có lb-gap', () => {

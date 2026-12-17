@@ -78,7 +78,7 @@ it('mọi chuỗi __() của trang tài khoản, trang chủ và app/Actions có
 
 it('trang chủ, đăng nhập, đăng ký, quên mật khẩu hiện tiếng Anh khi chọn tiếng Anh; có nút đổi tiếng', function (string $duong, string $chu) {
     $this->withUnencryptedCookie('ngon_ngu', 'en')->get($duong)->assertOk()
-        ->assertSee('<html lang="en">', false)
+        ->assertSee('<html lang="en"', false)
         ->assertSee($chu)
         ->assertSee('action="'.route('ngon-ngu').'"', false)
         ->assertSee('value="en" lang="en"', false)

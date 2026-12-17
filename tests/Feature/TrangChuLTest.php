@@ -3,17 +3,15 @@
 use App\Http\Middleware\KhachXemThu;
 use App\Models\DailyPhotoWord;
 use App\Models\User;
-use App\Support\GiaoDien;
 use App\Support\TaiKhoan\TranDangKy;
 use App\Support\TrangChu;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
-// Giao diện L, đợt 2: trang chủ mới (trang-chu-l.blade.php) khi giao diện là L; trang tài khoản, trang công khai thêm lớp lb-*.
+// Giao diện L, đợt 2: trang chủ mới (trang-chu-l.blade.php), từ đợt 9 là trang chủ duy nhất; trang tài khoản, trang công khai thêm lớp lb-*.
 
 const ANH_TRANG_CHU_L = 'anh/trang-chu-l.jpg';
 const H1_L_VI = 'Sáng mai ở Đức, bạn sẽ nói gì?';
-const H1_CU_VI = 'Học tiếng Đức từ A1 đến B2: từ vựng, ngữ pháp và bài tập trong một cuốn sổ.';
 
 beforeEach(function () {
     $this->seed();
@@ -26,13 +24,10 @@ afterEach(function () {
     @unlink(public_path(ANH_TRANG_CHU_L));
 });
 
-/** GET với cookie tiếng Việt và cookie giao diện (null: không đặt cookie giao diện). */
+/** GET với cookie tiếng (đợt 9: chỉ còn giao diện L, tham số giao diện giữ để không phải đổi các lời gọi cũ). */
 function moTrangL(object $test, string $duong, ?string $giaoDien = 'l', string $tieng = 'vi'): string
 {
     $test->withUnencryptedCookie('ngon_ngu', $tieng);
-    if ($giaoDien !== null) {
-        $test->withUnencryptedCookie(GiaoDien::COOKIE, $giaoDien);
-    }
 
     return (string) $test->get($duong)->assertOk()->getContent();
 }
@@ -43,11 +38,6 @@ function h1Cua(string $html): string
 
     return trim(html_entity_decode(strip_tags($m[1] ?? '')));
 }
-
-it('giao diện cũ: "/" vẫn là trang chủ cũ, không có lb-logo', function () {
-    $html = moTrangL($this, '/', null);
-    expect(h1Cua($html))->toBe(H1_CU_VI)->and($html)->not->toContain('lb-logo')->not->toContain('data-skin');
-});
 
 it('cookie giao diện L: trang chủ mới, có số liệu, dòng Bản, canonical, hreflang; không ảnh khi chưa có file', function () {
     config(['app.release' => '20261211000000-abc1234']);
@@ -77,12 +67,6 @@ it('/en và /vi với cookie L: đúng tiếng', function () {
 
     $vi = moTrangL($this, '/vi', 'l', 'en');
     expect(h1Cua($vi))->toBe(H1_L_VI)->and($vi)->toContain('<html lang="vi" data-skin="l">');
-});
-
-it('cài đặt chung L, không cookie: trang chủ mới; cookie cu: trang chủ cũ', function () {
-    DB::table('settings')->upsert([['name' => GiaoDien::TEN, 'value' => json_encode('l'), 'is_secret' => 0, 'updated_at' => time()]], ['name'], ['value']);
-    expect(h1Cua(moTrangL($this, '/', null)))->toBe(H1_L_VI);
-    expect(h1Cua(moTrangL($this, '/', 'cu')))->toBe(H1_CU_VI);
 });
 
 it('đăng nhập bật, còn chỗ: Tạo tài khoản và Đăng nhập, không có Xem thử', function () {
@@ -125,7 +109,7 @@ it('có file ảnh nền: đúng một ảnh, alt rỗng', function () {
         ->and($html)->toContain('src="'.asset(ANH_TRANG_CHU_L).'" alt=""');
 });
 
-it('trang đăng nhập và trang công khai có lớp lb-dau, lb-logo, lb-vo; ở giao diện cũ vẫn mở được', function (?string $giaoDien) {
+it('trang đăng nhập và trang công khai có lớp lb-dau, lb-logo, lb-vo', function (?string $giaoDien) {
     foreach (['/dang-nhap', '/vi/grammatik'] as $duong) {
         $html = moTrangL($this, $duong, $giaoDien);
         expect($html)->toMatch('/<header class="lb-dau /')->toContain('lb-logo')->toContain('lb-vo');
@@ -157,7 +141,3 @@ it('có ảnh của ngày: ảnh nền ba cỡ, điểm giữ, danh sách từ t
     expect($en)->toContain('der Nebel</b> fog')->toContain('Today&#039;s photo: Trees');
 });
 
-it('kho có ảnh nhưng giao diện cũ: không có danh sách từ của ảnh', function () {
-    taoAnhNgay();
-    expect(moTrangL($this, '/', null))->not->toContain('data-tu-anh');
-});

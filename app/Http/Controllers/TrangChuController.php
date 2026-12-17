@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Http\Middleware\KhachXemThu;
 use App\Models\User;
-use App\Support\GiaoDien;
 use App\Support\NgonNgu;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -18,13 +17,13 @@ class TrangChuController extends Controller
 {
     public function goc(Request $request): Response
     {
-        return response()->view(self::view($request), ['tiengDuong' => null]);
+        return response()->view('trang-chu-l', ['tiengDuong' => null]);
     }
 
     public function tieng(Request $request, string $tieng): Response
     {
         App::setLocale($tieng);
-        $phanHoi = response()->view(self::view($request), ['tiengDuong' => $tieng]);
+        $phanHoi = response()->view('trang-chu-l', ['tiengDuong' => $tieng]);
         $user = $request->user();
 
         if (! ($user instanceof User) || KhachXemThu::la($user)) {
@@ -32,11 +31,5 @@ class TrangChuController extends Controller
         }
 
         return $phanHoi;
-    }
-
-    /** Giao diện L (cài đặt chung hoặc cookie xem thử) dùng trang chủ mới; còn lại trang chủ cũ. */
-    private static function view(Request $request): string
-    {
-        return GiaoDien::cuaRequest($request) === GiaoDien::L ? 'trang-chu-l' : 'welcome';
     }
 }

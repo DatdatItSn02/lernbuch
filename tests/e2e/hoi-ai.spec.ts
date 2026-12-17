@@ -37,9 +37,10 @@ test('trang Hỏi AI: Dịch, Sửa ngữ pháp, Trò chuyện, Bài học AI', 
     const may = info.project.name;
     await dangNhap(page, emailHoc(may, 14));
 
-    // Vào bằng mục điều hướng (máy tính: thanh trên; điện thoại: nút ở đầu trang)
+    // Vào bằng ô Tài khoản ở đầu trang (giao diện L)
     await page.goto('/app/hom-nay');
-    await page.locator('a[href="/app/hoi-ai"]:visible').first().click();
+    await page.getByRole('button', { name: 'Tài khoản', exact: true }).click();
+    await page.getByRole('navigation', { name: 'Tài khoản' }).getByRole('link', { name: 'Hỏi AI' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Hỏi AI' })).toBeVisible();
 
     // Dịch; dán 10.000 ký tự thì nút tắt

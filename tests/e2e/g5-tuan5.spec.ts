@@ -65,10 +65,11 @@ test('vào Bài đọc từ Bài tập; lọc Tin; đọc "Im Supermarkt", tra c
     await expect(page.getByText('A1 · Truyện ·', { exact: false }).first()).toBeVisible();
     await kiem(page, info, 'danh-sach');
 
-    await page.getByLabel('Lọc theo kiểu').selectOption('news');
+    const kieu = page.getByRole('group', { name: 'Lọc theo kiểu' });
+    await kieu.getByRole('button', { name: 'Tin', exact: true }).click();
     await expect(page.getByRole('link', { name: 'Im Supermarkt' })).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'Neue Fahrradwege in der Stadt' })).toBeVisible();
-    await page.getByLabel('Lọc theo kiểu').selectOption('');
+    await kieu.getByRole('button', { name: 'Mọi kiểu' }).click();
 
     // Im Supermarkt: tra chữ "Brot", đánh sao
     await page.getByRole('link', { name: 'Im Supermarkt' }).click();
@@ -99,7 +100,9 @@ test('vào Bài đọc từ Bài tập; lọc Tin; đọc "Im Supermarkt", tra c
 
     // Danh sách: đã đọc và điểm
     await page.getByRole('link', { name: 'Về danh sách bài đọc' }).first().click();
-    await expect(page.getByText(/A1 · Truyện · \d+ từ · Đã đọc · Câu hỏi: 2\/3/)).toBeVisible();
+    const dong = page.getByRole('link', { name: /^Im Supermarkt/ });
+    await expect(dong).toContainText(/A1 · Truyện · \d+ từ/);
+    await expect(dong).toContainText('Câu hỏi: 2/3');
 
     // Bài tin: link bài gốc mở trang khác
     await page.getByRole('link', { name: 'Neue Fahrradwege in der Stadt' }).click();

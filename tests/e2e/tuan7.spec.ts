@@ -81,12 +81,10 @@ test('mục tiêu ngày, nhắc học, thành tích, chuỗi và huy hiệu', as
     await page.keyboard.press('Escape');
     await expect(page).toHaveURL(/\/app\/hom-nay$/);
     await expect(page.getByText('2/10 thẻ')).toBeVisible();
-    await expect(page.getByRole('link', { name: /Chuỗi 1 ngày/ })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Huy hiệu mới: Gieo hạt' })).toBeVisible();
     await kiem(page, info, 'hom-nay');
 
-    await page.getByRole('link', { name: 'Huy hiệu mới: Gieo hạt' }).click();
-    await expect(page).toHaveURL(/\/app\/thanh-tich$/);
+    // Giao diện L: chuỗi và huy hiệu nằm ở màn Tiến độ
+    await page.goto('/app/thanh-tich');
     const gieo = page.getByRole('region', { name: 'Huy hiệu' }).getByRole('listitem').filter({ hasText: 'Gieo hạt' });
     await expect(gieo).toContainText('Đã nhận');
     await expect(page.getByText('Hiện tại: 1 ngày')).toBeVisible();

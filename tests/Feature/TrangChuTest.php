@@ -85,8 +85,9 @@ it('số liệu đếm từ database (chỉ nội dung đã xuất bản, không
     Cache::forget(TrangChu::KHOA_NHO);
     expect(TrangChu::soLieu()['bai'])->toBe(0);
 
-    $this->withUnencryptedCookie('ngon_ngu', 'en')->get('/')->assertSee('0 grammar lessons')
-        ->assertSee(number_format($the, 0, ',', ',').' flashcards');
+    $this->withUnencryptedCookie('ngon_ngu', 'en')->get('/')
+        ->assertSee('grammar lessons</dt><dd class="text-headline font-bold">0</dd>', false)
+        ->assertSee('flashcards</dt><dd class="text-headline font-bold">'.number_format($the, 0, ',', ',').'</dd>', false);
 });
 
 it('robots.txt do máy chủ dựng: cho dò trang công khai, chặn /admin, /api, /app; dòng Sitemap chỉ khi công tắc bật', function () {
@@ -104,7 +105,7 @@ it('robots.txt do máy chủ dựng: cho dò trang công khai, chặn /admin, /a
 
 it('trang chủ theo tiếng: /vi, /en đúng tiếng dù cookie khác; canonical, hreflang, x-default; link đổi tiếng thay cho form', function () {
     $vi = $this->withUnencryptedCookie('ngon_ngu', 'en')->get('/vi')->assertOk()
-        ->assertSee('Học tiếng Đức từ A1 đến B2')->assertSee('<html lang="vi">', false)
+        ->assertSee('Học tiếng Đức từ A1 đến B2')->assertSee('<html lang="vi"', false)
         ->assertSee('<link rel="canonical" href="'.url('/vi').'">', false)
         ->assertSee('hreflang="en" href="'.url('/en').'"', false)->assertSee('hreflang="x-default" href="'.url('/').'"', false)
         ->assertSee('href="'.url('/en').'" lang="en"', false)->assertDontSee('action="'.route('ngon-ngu').'"', false);

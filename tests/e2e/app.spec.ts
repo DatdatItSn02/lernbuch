@@ -100,17 +100,17 @@ test('trang chủ đề: phím / vào ô tìm, máy chủ lọc khi ngừng gõ 
     await expect(page).toHaveURL(/trang=2$/);
 });
 
-test('font của app học đã nạp: Be Vietnam Pro cho tiêu đề và chữ', async ({ page }) => {
+test('font của app học đã nạp: Wix Madefor Display cho tiêu đề, Wix Madefor Text cho chữ', async ({ page }) => {
     await open(page, '/app/hom-nay');
     const fonts = await page.evaluate(() => ({
         loaded: [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/["']/g, '')),
         h1: getComputedStyle(document.querySelector('h1')!).fontFamily,
         body: getComputedStyle(document.body).fontFamily,
     }));
-    expect(fonts.loaded).toContain('Be Vietnam Pro');
+    expect(fonts.loaded).toContain('Wix Madefor Text');
     expect(fonts.loaded).not.toContain('Nunito');
-    expect(fonts.h1).toMatch(/^"?Be Vietnam Pro/);
-    expect(fonts.body).toMatch(/^"?Be Vietnam Pro/);
+    expect(fonts.h1).toMatch(/^"?Wix Madefor Display/);
+    expect(fonts.body).toMatch(/^"?Wix Madefor Text/);
 });
 
 test('giao diện tối lưu lại sau khi tải lại trang', async ({ page }) => {

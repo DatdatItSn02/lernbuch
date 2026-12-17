@@ -87,7 +87,7 @@ test('Chép chính tả "Im Café": có danh sách phím tắt và link lời th
     const loi = ghiLoi(page);
     await dangNhap(page, emailHoc(info.project.name, 38));
     await page.goto('/app/nghe');
-    await page.getByRole('link', { name: 'Im Café', exact: true }).click();
+    await page.getByRole('link', { name: /^Im Café/ }).click();
     await expect(page.getByText('Câu 1/3')).toBeVisible();
 
     await page.getByText('Phím tắt', { exact: true }).click();

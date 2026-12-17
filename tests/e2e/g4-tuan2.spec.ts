@@ -128,6 +128,7 @@ test('thay câu trả lời, gói Free: dấu khoá ở Đọc → khối "thu�
     await kiem(page, info, 'goi-free');
 
     await page.goto('/app/chu-de/banh-mi-tu-vung');
+    await page.getByRole('button', { name: 'Đổi chế độ' }).click();
     const cheDo = page.getByRole('navigation', { name: 'Chế độ học' });
     await expect(cheDo.getByRole('link', { name: /Listening/ })).toContainText(KHOA);
     await expect(cheDo.getByRole('link', { name: /Quiz/ })).not.toContainText(KHOA);

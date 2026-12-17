@@ -49,7 +49,9 @@ test('vào Bài nói từ Bài tập; nói 2 giây rồi nộp bằng bàn phím
     await page.goto('/app/bai-tap');
     await page.getByRole('link', { name: /Bài nói/ }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Bài nói' })).toBeVisible();
-    await expect(page.getByText('A1 · Tối đa 30 giây · Chưa nói')).toBeVisible();
+    const deA1 = page.getByRole('link', { name: /^Sich vorstellen/ });
+    await expect(deA1).toContainText('A1 · Tối đa 30 giây');
+    await expect(deA1.locator('[data-ket-qua]')).toHaveCount(0);
     await kiem(page, info, 'danh-sach');
 
     // Lượt 1: khoảng 2 giây
@@ -78,7 +80,7 @@ test('vào Bài nói từ Bài tập; nói 2 giây rồi nộp bằng bàn phím
     await expect(page.getByText('Điểm tổng: 78/100')).toBeVisible();
 
     await page.getByRole('link', { name: 'Về danh sách đề nói' }).first().click();
-    await expect(page.getByText('A1 · Tối đa 30 giây · 2 lượt · gần nhất 90/100')).toBeVisible();
+    await expect(page.getByRole('link', { name: /^Sich vorstellen/ }).locator('[data-ket-qua]')).toHaveText('90/100');
 
     expect(await page.evaluate(() => (window as unknown as { __csp: string[] }).__csp)).toEqual([]);
     expect(loi).toEqual([]);

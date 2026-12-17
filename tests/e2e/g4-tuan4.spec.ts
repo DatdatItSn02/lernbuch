@@ -76,8 +76,8 @@ test('Gói → mã sai báo lỗi → nhập thu10 → Mua → Đơn có giảm 
     await expect(page.getByRole('heading', { level: 1, name: 'Đã thanh toán' })).toBeVisible({ timeout: 15_000 });
 
     await page.goto('/app/goi');
-    const bang = page.getByRole('table', { name: 'Đơn của tôi' });
-    await expect(bang.getByRole('row', { name: new RegExp(ma) })).toContainText('Đã thanh toán');
+    const bang = page.getByRole('list', { name: 'Đơn của tôi' });
+    await expect(bang.getByRole('listitem').filter({ hasText: ma })).toContainText('Đã thanh toán');
     await kiem(page, info, 'goi-don-cua-toi');
     // Lỗi 422 của mã sai là câu trả lời có chủ ý: trình duyệt ghi lỗi tải tài nguyên, không phải lỗi của app
     expect(loi.filter((x) => !/status of 422/.test(x))).toEqual([]);

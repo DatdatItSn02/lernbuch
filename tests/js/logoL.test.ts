@@ -6,12 +6,11 @@ import { describe, expect, it } from 'vitest';
 const doc = (p: string) => readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8');
 
 describe('logo giao diện L', () => {
-    it('app.css gắn dấu trước lb-logo, chỉ dưới [data-skin="l"]', () => {
+    it('app.css gắn dấu trước lb-logo ở mọi trang (đợt 9: không còn tiền tố data-skin)', () => {
         const css = doc('resources/css/app.css');
-        expect(css).toContain('[data-skin="l"] .lb-logo::before {');
+        expect(css).toContain('.lb-logo::before {');
         expect(css).toContain("url('/logo/dau.svg')");
-        const dong = css.split('\n').filter((d) => d.includes('.lb-logo') && !d.trim().startsWith('/*'));
-        for (const d of dong) expect(d.trim().startsWith('[data-skin="l"]'), d).toBe(true);
+        expect(css).not.toContain('data-skin');
     });
 
     it('public/logo/dau.svg là SVG hợp lệ cùng bản trong design/logo, màu giao diện L', () => {

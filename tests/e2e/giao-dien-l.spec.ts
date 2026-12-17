@@ -26,8 +26,9 @@ async function renderedFonts(page: Page, selector: string): Promise<PlatformFont
 
 const ten = (fonts: PlatformFont[]) => fonts.map((f) => `${f.familyName}${f.isCustomFont ? '' : ' (máy)'}:${f.glyphCount}`).join(', ');
 
+// Đợt 9: chỉ còn giao diện L, không còn cookie xem thử; giữ hàm để các test cũ không phải đổi.
 async function batL(page: Page) {
-    await page.goto('/giao-dien/l');
+    void page;
 }
 
 async function axe(page: Page) {
@@ -140,26 +141,23 @@ test('trang chủ và trang đăng nhập ở giao diện L: không tràn ngang,
     await ctx.close();
 });
 
-test('màu nền thật sự đổi khi có data-skin (thuộc tính có mà CSS không áp thì hỏng); thôi xem thử thì về giao diện cũ', async ({ page }) => {
+test('đợt 9: chỉ còn giao diện L; màu nền là màu giấy L kể cả khi bỏ thuộc tính data-skin; đường xem thử đã bỏ', async ({ page }) => {
     await page.addInitScript(() => window.localStorage.setItem('lernbuch.caidat.v1', JSON.stringify({ theme: 'light' })));
-    await batL(page);
     await page.goto('/app/hom-nay');
     await expect(page.locator('html')).toHaveAttribute('data-skin', 'l');
     await page.addStyleTag({ content: TAT_CHUYEN_DONG });
-    const [nenL, nenCu] = await page.evaluate(() => {
+    const [nen, nenKhongSkin] = await page.evaluate(() => {
         const nen = () => getComputedStyle(document.body).backgroundColor;
-        const l = nen();
+        const co = nen();
         delete document.documentElement.dataset.skin;
-        const cu = nen();
+        const khong = nen();
         document.documentElement.dataset.skin = 'l';
-        return [l, cu];
+        return [co, khong];
     });
-    expect(nenL).not.toBe(nenCu);
+    expect(nen).toBe('oklch(0.975 0.008 75)');
+    expect(nenKhongSkin).toBe(nen);
 
-    await page.goto('/giao-dien/chung');
-    await page.goto('/app/hom-nay');
-    await expect(page.locator('h1').first()).toBeVisible();
-    await expect(page.locator('html')).not.toHaveAttribute('data-skin', /.*/);
+    expect((await page.goto('/giao-dien/cu'))?.status()).toBe(404);
 });
 
 // Đợt 2 (docs/viec-giao-dien-l-dot-2.md): khung app 4 mục, ô Tài khoản, trang chủ L
@@ -517,12 +515,9 @@ test.describe('trang công khai ở giao diện L', () => {
 
         const batSkin = () => page.evaluate(() => (document.documentElement.dataset.skin = 'l'));
 
-        // Bảng màu L có tác dụng ở trang công khai
+        // Bảng màu L có tác dụng ở trang công khai (đợt 9: không cần data-skin, nền đầu trang là màu giấy L)
         await page.goto('/vi/preise');
-        const nen = () => page.locator('header').first().evaluate((h) => getComputedStyle(h).backgroundColor);
-        const cu = await nen();
-        await batSkin();
-        expect(await nen()).not.toBe(cu);
+        expect(await page.locator('header').first().evaluate((h) => getComputedStyle(h).backgroundColor)).toBe('oklch(0.975 0.008 75)');
 
         const khung = info.project.use.viewport ?? { width: 1280, height: 800 };
         for (const [ten, duong] of [

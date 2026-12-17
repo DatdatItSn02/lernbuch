@@ -1,8 +1,6 @@
 <?php
 
-use App\Support\GiaoDien;
 use App\Support\NgonNgu;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\View;
 
@@ -13,15 +11,6 @@ beforeEach(function () {
     Route::middleware('web')->get('/_thu-loi/{ma}', fn (int $ma) => abort($ma));
     Route::middleware('web')->get('/_thu-loi-no', fn () => throw new RuntimeException('bí mật nội bộ'));
 });
-
-function ghiGiaoDienTrangLoi(mixed $gt): void
-{
-    DB::table('settings')->upsert(
-        [['name' => GiaoDien::TEN, 'value' => json_encode($gt), 'is_secret' => 0, 'updated_at' => now()->getTimestamp(), 'updated_by' => null]],
-        ['name'],
-        ['value', 'updated_at', 'updated_by'],
-    );
-}
 
 it('đường dẫn không có: trang 404 tiếng Việt có khung Lernbuch, nút về trang chủ, không có form đổi tiếng', function () {
     $this->get('/khong-co-trang-nay')->assertNotFound()
@@ -41,10 +30,8 @@ it('cookie tiếng Anh: trang 404 tiếng Anh', function () {
         ->assertSee('lang="en"', false);
 });
 
-it('trang lỗi theo giao diện chung', function () {
-    $this->get('/khong-co-trang-nay')->assertNotFound()->assertDontSee('data-skin="l"', false);
-    ghiGiaoDienTrangLoi('l');
-    $this->get('/khong-co-trang-nay')->assertNotFound()->assertSee('data-skin="l"', false);
+it('trang lỗi ở giao diện L', function () {
+    $this->get('/khong-co-trang-nay')->assertNotFound()->assertSee('data-skin="l"', false)->assertSee('lb-logo', false);
 });
 
 it('mỗi mã lỗi có tiêu đề riêng và mã trạng thái đúng', function (int $ma, string $tieuDe) {

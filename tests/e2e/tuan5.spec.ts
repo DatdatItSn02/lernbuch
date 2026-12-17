@@ -55,7 +55,7 @@ test('trợ năng, lịch học, tạm ngưng, sổ tay câu sai', async ({ page
     await kiem(page, info, 'cai-dat');
 
     await page.goto('/app/hom-nay');
-    await expect(page.getByRole('heading', { level: 1, name: /^Hôm nay (có|đã)/ })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: /^Chào buổi/ })).toBeVisible();
     await kiem(page, info, 'hom-nay');
 
     // (b) Tạm ngưng thẻ đầu phiên: thẻ kế hiện ra; Sổ tay mục Tạm ngưng có thẻ đó; Học lại thì hết
@@ -102,7 +102,8 @@ test('trợ năng, lịch học, tạm ngưng, sổ tay câu sai', async ({ page
     await page.keyboard.press('Enter');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Đúng ngay lần đầu 2/3 câu.');
 
-    await page.goto('/app/hom-nay');
+    // Giao diện L: dòng câu sai nằm ở màn Tiến độ
+    await page.goto('/app/thanh-tich');
     await expect(page.getByRole('link', { name: '1 câu sai cần ôn' })).toBeVisible();
     await page.getByRole('link', { name: '1 câu sai cần ôn' }).click();
     const sai = page.getByRole('region', { name: 'Câu sai trong sổ tay' });
@@ -114,7 +115,7 @@ test('trợ năng, lịch học, tạm ngưng, sổ tay câu sai', async ({ page
     await expect(page.getByText('Đã bỏ câu này khỏi sổ tay.')).toBeVisible();
     await expect(sai).not.toContainText('Hier ist ____ Lehrer.');
     await page.goto('/app/hom-nay');
-    await expect(page.getByRole('heading', { level: 1, name: /^Hôm nay (có|đã)/ })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: /^Chào buổi/ })).toBeVisible();
     await expect(page.getByRole('link', { name: /câu sai cần ôn/ })).toHaveCount(0);
 
     expect(loi).toEqual([]);

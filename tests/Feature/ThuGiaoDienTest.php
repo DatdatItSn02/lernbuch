@@ -2,40 +2,22 @@
 
 use App\Models\User;
 use App\Notifications\XacMinhEmail;
-use App\Support\GiaoDien;
 use App\Support\Thu;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Facades\DB;
 
-// Giao diện L, đợt 5g (docs/viec-giao-dien-l-dot-5g.md mục 2.1): thư theo giao diện chung, theme lernbuch-l khi chung là L.
+// Giao diện L, đợt 5g và đợt 9: mọi thư dùng theme lernbuch-l.
 
 beforeEach(function () {
     $this->seed();
 });
-
-function ghiGiaoDienThu(mixed $gt): void
-{
-    DB::table('settings')->upsert(
-        [['name' => GiaoDien::TEN, 'value' => json_encode($gt), 'is_secret' => 0, 'updated_at' => now()->getTimestamp(), 'updated_by' => null]],
-        ['name'],
-        ['value', 'updated_at', 'updated_by'],
-    );
-}
 
 function thuThu(): MailMessage
 {
     return Thu::moi()->subject('Thử')->line('Một dòng')->action('Bấm', 'https://example.com');
 }
 
-it('chưa có dòng giao diện: thư theo mẫu mặc định', function () {
-    $thu = thuThu();
-
-    expect($thu->theme)->toBeNull()
-        ->and((string) $thu->render())->not->toContain('#1d253d');
-});
-
-it('giao diện chung L: thư dùng theme lernbuch-l (nền ngà, nút xanh mực bo tròn)', function () {
-    ghiGiaoDienThu('l');
+it('thư dùng theme lernbuch-l (nền ngà, nút xanh mực bo tròn)', function () {
     $thu = thuThu();
     $html = (string) $thu->render();
 
@@ -43,22 +25,17 @@ it('giao diện chung L: thư dùng theme lernbuch-l (nền ngà, nút xanh mự
         ->and($html)->toContain('#1d253d')->toContain('#faf6f1')->toContain('border-radius: 12px')->toContain('Bấm');
 });
 
-it('giao diện chung cũ (có dòng): thư theo mẫu mặc định', function () {
-    ghiGiaoDienThu('cu');
+it('dòng giao diện cũ "cu" trong settings không đổi theme của thư', function () {
+    DB::table('settings')->upsert(
+        [['name' => 'he_thong.giao_dien', 'value' => json_encode('cu'), 'is_secret' => 0, 'updated_at' => now()->getTimestamp(), 'updated_by' => null]],
+        ['name'],
+        ['value', 'updated_at', 'updated_by'],
+    );
 
-    expect(thuThu()->theme)->toBeNull();
-});
-
-it('dòng giao diện mang giá trị lạ: thư theo mẫu mặc định, vẫn dựng được', function () {
-    ghiGiaoDienThu('xanh');
-    $thu = thuThu();
-
-    expect($thu->theme)->toBeNull()
-        ->and((string) $thu->render())->toContain('Bấm');
+    expect(thuThu()->theme)->toBe(Thu::THEME_L);
 });
 
 it('thông báo thật (thư xác minh) theo giao diện L', function () {
-    ghiGiaoDienThu('l');
     $thu = (new XacMinhEmail)->toMail(User::factory()->unverified()->create());
 
     expect($thu->theme)->toBe(Thu::THEME_L);

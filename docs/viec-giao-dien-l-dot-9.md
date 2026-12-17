@@ -33,4 +33,9 @@ Viết 17/12/2026 sau khi người dùng quyết định bỏ giao diện cũ ("
 
 ## 5. Ghi chú khi làm
 
-(ghi ở đây)
+- 17/12, lượt 1 (9a + 9b + phần CSS của 9c):
+  - `GiaoDien` chỉ còn L (`chung()`, `cuaRequest()` luôn trả L); đã bỏ `XemThuGiaoDienController` và route `/giao-dien/{ma}`, `TrangGiaoDien` và view, lệnh `GiaoDienLenh`, workflow `giao-dien.yml`, `GiaoDienLenhTest`, trang chủ cũ `welcome.blade.php`, cookie `giao_dien` khỏi danh sách không mã hoá. Dòng `he_thong.giao_dien` trong `settings` để yên.
+  - **Thẻ `<html>` vẫn mang `data-skin="l"`**: app học còn đọc nó (`laGiaoDienL()`) cho tới khi gỡ nhánh cũ trong 34 file (bước 9c phần app, lượt sau). Vì vậy test PHP kiểm `<html lang="vi"` không đóng ngoặc.
+  - CSS: giá trị của bốn khối `[data-skin="l"…]` thành giá trị gốc trong `@theme`, `:root`, `[data-theme="dark"]`, hai khối tương phản cao; bỏ mọi tiền tố `[data-skin="l"]` ở `app.css`. `palette_check.py` bỏ phần kiểm riêng giao diện L (bảng gốc giờ là L): 98/98 và 98/98 cặp đạt.
+  - Trang kiểm chữ dùng Wix Madefor Text, Display (có sẵn ẞ, không cần font dự phòng); manifest mẫu mang màu L.
+  - Sửa 26 test trình duyệt theo đường đi của L: Tiến độ (`/app/thanh-tich`) thay Hôm nay cho lộ trình, câu sai, chuỗi, huy hiệu; ô Tài khoản cho Hỏi AI, Sổ tay, Cài đặt; nút "Đổi chế độ", "Viết thẻ mới", "Thêm đường dẫn"; ô lọc bấm thay ô chọn; dòng thư viện là một link (tên + dòng phụ + kết quả).

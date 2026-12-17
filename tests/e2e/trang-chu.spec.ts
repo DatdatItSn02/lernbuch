@@ -10,8 +10,8 @@ test.use({ storageState: { cookies: [], origins: [] } });
 const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 for (const [tieng, cau, nut] of [
-    ['vi', 'Học tiếng Đức từ A1 đến B2', 'Tạo tài khoản'],
-    ['en', 'Learn German from A1 to B2', 'Create an account'],
+    ['vi', 'Sáng mai ở Đức, bạn sẽ nói gì?', 'Tạo tài khoản'],
+    ['en', 'Tomorrow morning in Germany, what will you say?', 'Create an account'],
 ] as const) {
     test(`trang chủ (${tieng})`, async ({ page, context, baseURL }, info) => {
         const loi: string[] = [];

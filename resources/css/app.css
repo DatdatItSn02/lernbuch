@@ -94,7 +94,7 @@
 }
 
 /* Giao diện L, đợt 5e: mũi tên trước chữ của khối gập (summary là flex nên không có dấu sẵn) */
-[data-skin="l"] summary.lb-gap::before {
+summary.lb-gap::before {
     content: "";
     flex: none;
     width: 0.5rem;
@@ -106,7 +106,7 @@
     transition: transform 200ms;
 }
 
-[data-skin="l"] details[open] > summary.lb-gap::before {
+details[open] > summary.lb-gap::before {
     transform: rotate(45deg);
 }
 
@@ -117,7 +117,7 @@
         animation-name: lb-fade;
     }
 
-    [data-skin="l"] summary.lb-gap::before {
+    summary.lb-gap::before {
         transition: none;
     }
 }
@@ -129,7 +129,7 @@
     animation-name: lb-fade;
 }
 
-[data-skin="l"][data-motion="reduce"] summary.lb-gap::before {
+[data-motion="reduce"] summary.lb-gap::before {
     transition: none;
 }
 
@@ -143,30 +143,30 @@
     }
 }
 
-/* Giao diện L: tiêu đề và từ đang học dùng phông tiêu đề; bỏ lề đỏ của trang vở */
-[data-skin="l"] :is(h1, h2, h3, .text-study-word) {
+/* Tiêu đề và từ đang học dùng phông tiêu đề; bỏ lề đỏ của trang vở */
+:is(h1, h2, h3, .text-study-word) {
     font-family: var(--font-display);
 }
 
-[data-skin="l"] .lb-le {
+.lb-le {
     display: none;
 }
 
-/* Giao diện L, đợt 2: chữ logo; đầu trang nền ngà và bỏ lề vở ở trang tài khoản, trang công khai */
-[data-skin="l"] .lb-logo {
+/* Chữ logo; đầu trang nền ngà và bỏ lề vở ở trang tài khoản, trang công khai */
+.lb-logo {
     font-family: var(--font-display);
     font-weight: 800;
     letter-spacing: -0.03em;
 }
 
 /* Logo (đợt 8): dấu "L." (public/logo/dau.svg, vẽ bằng design/logo/ve.py) đứng trước chữ Lernbuch, ở mọi đầu trang có lb-logo */
-[data-skin="l"] .lb-logo {
+.lb-logo {
     display: inline-flex;
     align-items: center;
     gap: 0.5em;
 }
 
-[data-skin="l"] .lb-logo::before {
+.lb-logo::before {
     content: '';
     flex: none;
     width: 1.6em;
@@ -177,16 +177,16 @@
     box-shadow: 0 0 0 1px var(--color-line);
 }
 
-[data-skin="l"] .lb-dau {
+.lb-dau {
     background: var(--color-paper);
     color: var(--color-ink);
     border-bottom: 1px solid var(--color-line);
 }
 
-[data-skin="l"] .lb-dau :focus-visible {
+.lb-dau :focus-visible {
     outline-color: var(--color-focus);
 }
 
-[data-skin="l"] .lb-vo {
+.lb-vo {
     padding-left: 1.5rem;
 }

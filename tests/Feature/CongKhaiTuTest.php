@@ -37,7 +37,7 @@ it('trang từ tiếng Việt: từ, dạng khác, cấp, nghĩa (tiếng Việt
     $r = $this->get($duong)->assertOk();
     $html = (string) $r->getContent();
 
-    $r->assertSee('<html lang="vi">', false)->assertSee('<title>das Brötchen: nghĩa tiếng Việt, câu ví dụ</title>', false)
+    $r->assertSee('<html lang="vi"', false)->assertSee('<title>das Brötchen: nghĩa tiếng Việt, câu ví dụ</title>', false)
         ->assertSee('<link rel="canonical" href="'.url($duong).'">', false)
         ->assertSee('hreflang="en" href="'.url(duongTu('en', $id, 'das Brötchen')).'"', false)
         ->assertSee('die Brötchen')->assertSee('Cấp A1')->assertSee('Ich möchte zwei Brötchen, bitte.')
@@ -51,7 +51,7 @@ it('trang từ tiếng Việt: từ, dạng khác, cấp, nghĩa (tiếng Việt
 it('trang từ tiếng Anh: nghĩa tiếng Anh đứng đầu, bản dịch câu ví dụ tiếng Anh, chữ giao diện tiếng Anh', function () {
     $id = $this->m->the['das Brötchen'];
     $this->get(duongTu('en', $id, 'das Brötchen'))->assertOk()
-        ->assertSee('<html lang="en">', false)->assertSee('das Brötchen: meaning in English, example sentence')
+        ->assertSee('<html lang="en"', false)->assertSee('das Brötchen: meaning in English, example sentence')
         ->assertSeeInOrder(['bread roll', 'bánh mì nhỏ (ổ tròn)'])->assertSee('Two bread rolls, please.')
         ->assertSee('Words in the same topic')->assertSee('Learn free with Lernbuch');
 });

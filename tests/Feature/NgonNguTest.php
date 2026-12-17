@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Notification;
 it('trang app học đặt <html lang> theo ngôn ngữ giao diện và có mã CSRF cho nút đăng xuất', function () {
     $user = User::factory()->create();
     $this->actingAs($user)->get('/app/hom-nay')->assertOk()
-        ->assertSee('<html lang="vi">', false)
+        ->assertSee('<html lang="vi"', false)
         ->assertSee('<meta name="csrf-token" content="', false);
 });
 
@@ -28,7 +28,7 @@ it('chọn ngôn ngữ chưa có bản dịch (vd tiếng Trung): trang, API và
 
     expect(NgonNgu::giaoDien())->toBe(['en', 'vi'])
         ->and($user->preferredLocale())->toBe('vi');
-    $this->actingAs($user)->get('/app/hom-nay')->assertSee('<html lang="vi">', false);
+    $this->actingAs($user)->get('/app/hom-nay')->assertSee('<html lang="vi"', false);
     $this->getJson('/api/v1/toi')->assertJsonPath('data.ui_locale', 'vi');
     $this->putJson('/api/v1/toi/ho-so', ['goal' => 'work'])->assertStatus(422)
         ->assertJsonPath('errors.goal.0', 'Chưa có khoá học nào để chọn mục tiêu và trình độ.');
@@ -41,7 +41,7 @@ it('chọn ngôn ngữ chưa có bản dịch (vd tiếng Trung): trang, API và
 it('tiếng Anh: trang, API, email bằng tiếng Anh; chữ còn thiếu bản dịch hiện tiếng Việt, không bao giờ hiện mã khoá', function () {
     $user = User::factory()->unverified()->create(['ui_locale' => 'en']);
 
-    $this->actingAs($user)->get('/xac-minh-email')->assertOk()->assertSee('<html lang="en">', false)->assertSee('Verify your email');
+    $this->actingAs($user)->get('/xac-minh-email')->assertOk()->assertSee('<html lang="en"', false)->assertSee('Verify your email');
     $this->getJson('/api/v1/toi')->assertStatus(403)->assertJsonPath('message', 'Please verify your email before you start learning.');
     $user->forceFill(['email_verified_at' => now()])->save();
     $this->getJson('/api/v1/toi')->assertJsonPath('data.ui_locale', 'en');
@@ -109,7 +109,7 @@ it('khách chưa chọn: tiếng Anh dù trình duyệt để tiếng Việt hay
     config(['app.ngon_ngu_mac_dinh' => 'en']);
 
     $this->withHeader('Accept-Language', $trinhDuyet)->get('/')->assertOk()
-        ->assertSee('<html lang="en">', false)
+        ->assertSee('<html lang="en"', false)
         ->assertCookie('ngon_ngu', 'en', false)
         ->assertSee('Learn German from A1 to B2');
 })->with(['vi-VN,vi;q=0.9', 'de-DE,de;q=0.9']);
@@ -118,9 +118,9 @@ it('khách có cookie: theo cookie, không ghi lại cookie; cookie lạ bị b�
     config(['app.ngon_ngu_mac_dinh' => 'en']);
 
     $this->withUnencryptedCookie('ngon_ngu', 'vi')->get('/dang-nhap')->assertOk()
-        ->assertSee('<html lang="vi">', false)->assertCookieMissing('ngon_ngu');
+        ->assertSee('<html lang="vi"', false)->assertCookieMissing('ngon_ngu');
     $this->withUnencryptedCookie('ngon_ngu', 'xx')->get('/dang-nhap')->assertOk()
-        ->assertSee('<html lang="en">', false)->assertCookie('ngon_ngu', 'en', false);
+        ->assertSee('<html lang="en"', false)->assertCookie('ngon_ngu', 'en', false);
 });
 
 it('người đã đăng nhập: theo tiếng của tài khoản, cookie không thắng; cookie được ghi lại cho khớp', function () {
@@ -128,7 +128,7 @@ it('người đã đăng nhập: theo tiếng của tài khoản, cookie không 
     $user = User::factory()->create(['ui_locale' => 'vi']);
 
     $this->actingAs($user)->withUnencryptedCookie('ngon_ngu', 'en')->get('/app/hom-nay')->assertOk()
-        ->assertSee('<html lang="vi">', false)->assertCookie('ngon_ngu', 'vi', false);
+        ->assertSee('<html lang="vi"', false)->assertCookie('ngon_ngu', 'vi', false);
     $this->withUnencryptedCookie('ngon_ngu', 'en')->getJson('/api/v1/toi')->assertJsonPath('data.ui_locale', 'vi');
 });
 

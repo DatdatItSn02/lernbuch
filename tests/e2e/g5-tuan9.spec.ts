@@ -52,7 +52,8 @@ test('Hôm nay → module → đánh dấu đã đọc hai mục → phần tră
     });
     await dangNhap(page, emailHoc(info.project.name, 33));
 
-    await page.goto('/app/hom-nay');
+    // Giao diện L: dòng lộ trình nằm ở màn Tiến độ
+    await page.goto('/app/thanh-tich');
     await page.getByRole('link', { name: `Lộ trình học (0%): tiếp theo là ${M01}.` }).click();
     await expect(page.getByRole('heading', { level: 1, name: M01 })).toBeVisible();
     await expect(page.getByText('A1 · 0/7 mục · 0%')).toBeVisible();
@@ -84,11 +85,11 @@ test('Hôm nay → module → đánh dấu đã đọc hai mục → phần tră
     await expect(kn.getByRole('row', { name: /Ngữ pháp/ })).toContainText('1/2');
     await kiem(page, info, 'lo-trinh');
 
-    const chon = page.getByLabel('Nhánh');
-    await chon.selectOption({ label: 'Luyện thi (1 module)' });
+    const chon = page.getByRole('group', { name: 'Nhánh' });
+    await chon.getByRole('button', { name: 'Luyện thi' }).click();
     await expect(capA1.getByRole('listitem')).toHaveCount(1);
     await expect(capA1.getByText('2/7 mục · 29%')).toBeVisible();
-    await chon.selectOption({ label: 'Tiếng Đức tổng quát (2 module)' });
+    await chon.getByRole('button', { name: 'Tổng quát' }).click();
     await expect(capA1.getByRole('listitem')).toHaveCount(2);
     await expect(capA1.getByText('2/7 mục · 29%')).toBeVisible();
 

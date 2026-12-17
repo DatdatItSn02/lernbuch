@@ -61,7 +61,9 @@ test('Bài tập → Đề luyện → làm bốn phần ở các màn đã có 
     await page.goto('/app/bai-tap');
     await page.getByRole('link', { name: /Đề luyện/ }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Đề luyện' })).toBeVisible();
-    await expect(page.getByText('A1 · 20 phút · 4 phần · Chưa làm')).toBeVisible();
+    const deA1 = page.getByRole('link', { name: /^Übungstest A1/ });
+    await expect(deA1).toContainText('A1 · 20 phút · 4 phần');
+    await expect(deA1.locator('[data-ket-qua]')).toHaveCount(0);
     await kiem(page, info, 'danh-sach');
 
     await page.getByRole('link', { name: 'Übungstest A1' }).click();
@@ -115,7 +117,7 @@ test('Bài tập → Đề luyện → làm bốn phần ở các màn đã có 
     await kiem(page, info, 'ket-qua');
 
     await page.getByRole('link', { name: 'Về danh sách đề luyện' }).click();
-    await expect(page.getByText('A1 · 20 phút · 4 phần · 1 lượt · cao nhất 82% · Đạt')).toBeVisible();
+    await expect(page.getByRole('link', { name: /^Übungstest A1/ }).locator('[data-ket-qua="dat"]')).toHaveText('82%');
 
     // Hôm nay có dòng gợi ý kỹ năng
     await page.goto('/app/hom-nay');

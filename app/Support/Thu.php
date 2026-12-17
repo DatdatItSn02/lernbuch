@@ -5,8 +5,7 @@ namespace App\Support;
 use Illuminate\Notifications\Messages\MailMessage;
 
 /**
- * Thư của mọi thông báo (giao diện L, đợt 5g): giao diện chung là L thì dùng theme lernbuch-l
- * (resources/views/vendor/mail/html/themes/lernbuch-l.css), không thì theme mặc định của Laravel.
+ * Thư của mọi thông báo (giao diện L, đợt 5g): theme lernbuch-l (resources/views/vendor/mail/html/themes/lernbuch-l.css).
  * Lớp trong app/Notifications không tự viết "new MailMessage" (tests/Feature/ThuGiaoDienTest.php canh).
  */
 final class Thu
@@ -15,8 +14,6 @@ final class Thu
 
     public static function moi(): MailMessage
     {
-        $thu = new MailMessage;
-
-        return GiaoDien::chung() === GiaoDien::L ? $thu->theme(self::THEME_L) : $thu;
+        return (new MailMessage)->theme(self::THEME_L);
     }
 }

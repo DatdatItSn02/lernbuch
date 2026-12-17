@@ -43,7 +43,8 @@ test('tra từ và thẻ từ mở rộng: gợi ý, dạng động từ, sắc 
     await expect(backen).toContainText('er backt · backte · hat gebacken');
     await backen.getByRole('link', { name: 'backen', exact: true }).click();
     await expect(page.locator('h1')).toHaveText('backen');
-    await expect(page.locator('header').filter({ has: page.locator('h1') })).toContainText('er backt · backte · hat gebacken');
+    const dau = page.locator('header').filter({ has: page.locator('h1') });
+    for (const dang of ['er backt', 'backte', 'hat gebacken']) await expect(dau).toContainText(dang);
 
     // (c) Sắc thái
     await page.goto('/app/tra-tu?q=h%C3%A4tte%20gern');
@@ -60,7 +61,7 @@ test('tra từ và thẻ từ mở rộng: gợi ý, dạng động từ, sắc 
     await expect(page).toHaveURL(/tien_do=dang-hoc/);
     await expect(ketQua.getByRole('listitem')).toHaveCount(1);
     await expect(ketQua.getByRole('link', { name: 'das Brot', exact: true })).toBeVisible();
-    await expect(ketQua.getByRole('img', { name: 'Lá: mức Quen' })).toBeVisible();
+    await expect(ketQua.getByRole('img', { name: /: mức Quen$/ })).toBeVisible();
     await kiem(page, info, 'tra-loc');
     await locTra.getByText('Chưa học').click();
     await expect(page).toHaveURL(/tien_do=chua-hoc/);

@@ -88,6 +88,7 @@ test('tạo bộ, thêm "das Brot", viết thẻ; tải bộ rồi mất mạng 
 
     // Viết một thẻ trong bộ
     await page.goto(trangBo);
+    await page.getByRole('button', { name: 'Viết thẻ mới' }).click();
     const form = page.getByRole('form', { name: 'Viết thẻ mới' });
     await form.getByLabel('Từ hoặc câu tiếng Đức').fill('Brezel');
     await form.getByLabel('Mạo từ').selectOption('die');

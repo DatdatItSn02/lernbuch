@@ -18,9 +18,8 @@ class ManifestController extends Controller
     {
         /** @var array<string, mixed> $m */
         $m = json_decode((string) file_get_contents(resource_path(self::MAU)), true, 16, JSON_THROW_ON_ERROR);
-        $giaoDien = GiaoDien::chung();
-        $m['theme_color'] = GiaoDien::mauThanh($giaoDien);
-        $m['background_color'] = GiaoDien::mauNen($giaoDien);
+        $m['theme_color'] = GiaoDien::mauThanh();
+        $m['background_color'] = GiaoDien::mauNen();
 
         return response((string) json_encode($m, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), 200, [
             'Content-Type' => 'application/manifest+json; charset=utf-8',

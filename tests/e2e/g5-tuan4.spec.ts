@@ -55,6 +55,7 @@ test('Tải subtitle điền ô lời thoại bằng câu đã ghép; hướng d
     await dangNhap(page, emailHoc(info.project.name, 28));
 
     await page.goto('/app/nghe');
+    await page.getByRole('button', { name: 'Thêm đường dẫn' }).click();
     const nut = page.getByRole('button', { name: 'Tải subtitle' });
     await expect(nut).toBeDisabled();
     await page.getByLabel('Link YouTube').fill('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
@@ -91,6 +92,7 @@ test('video không có subtitle: nhờ AI chép điền ô lời thoại; rút t
     const ma = info.project.name === 'may-tinh' ? 'nosub000001' : 'nosub000002';
 
     await page.goto('/app/nghe');
+    await page.getByRole('button', { name: 'Thêm đường dẫn' }).click();
     await page.getByLabel('Link YouTube').fill(`https://www.youtube.com/watch?v=${ma}`);
     await page.getByRole('button', { name: 'Tải subtitle' }).click();
     await expect(page.getByText('Video này không có subtitle.')).toBeVisible();
@@ -100,7 +102,7 @@ test('video không có subtitle: nhờ AI chép điền ô lời thoại; rút t
     await expect(page.getByText('AI đã chép 3 câu và có thể chép sai. Nghe lại, sửa rồi bấm Lưu.')).toBeVisible();
 
     await page.goto('/app/nghe');
-    await page.getByRole('link', { name: 'Im Café', exact: true }).click();
+    await page.getByRole('link', { name: /^Im Café/ }).click();
     await page.getByRole('link', { name: 'Rút từ vựng bằng AI' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Từ vựng của bài: Im Café' })).toBeVisible();
     await page.getByRole('button', { name: 'Rút từ' }).click();

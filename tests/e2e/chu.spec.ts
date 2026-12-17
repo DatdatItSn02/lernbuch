@@ -77,10 +77,10 @@ test('mọi mẫu chữ hiện đúng font, đủ dấu tiếng Việt và ä ö
     await expect.poll(() => problems(page), { timeout: 15_000 }).toBe('');
 });
 
-test('trang chào dùng Be Vietnam Pro cho tên và chữ', async ({ page }) => {
+test('trang chào dùng Wix Madefor Display cho tiêu đề, Wix Madefor Text cho chữ', async ({ page }) => {
     await open(page, '/');
-    await expect.poll(async () => (await renderedFonts(page, 'h1')).every((f) => isFamily(f, 'Be Vietnam Pro'))).toBe(true);
-    await expect.poll(async () => (await renderedFonts(page, 'main p')).every((f) => isFamily(f, 'Be Vietnam Pro'))).toBe(true);
+    await expect.poll(async () => (await renderedFonts(page, 'h1')).every((f) => isFamily(f, 'Wix Madefor Display'))).toBe(true);
+    await expect.poll(async () => (await renderedFonts(page, 'main p')).every((f) => isFamily(f, 'Wix Madefor Text'))).toBe(true);
 });
 
 test('trang chào và trang kiểm chữ không tràn ngang', async ({ page }) => {
@@ -92,16 +92,16 @@ test('trang chào và trang kiểm chữ không tràn ngang', async ({ page }) =
 });
 
 test('thiếu file font: phép kiểm báo lỗi, chữ vẫn đọc được bằng font dự phòng', async ({ page }) => {
-    // Giả lập mất file Be Vietnam Pro bộ chữ tiếng Việt, đậm 400.
-    await page.route(/be-vietnam-pro-vietnamese-400-normal.*\.woff2/, (route) => route.abort());
+    // Giả lập mất file Wix Madefor Text bộ chữ tiếng Việt, đậm 400: chữ có dấu rơi về Be Vietnam Pro (font kế tiếp trong --font-sans).
+    await page.route(/wix-madefor-text-vietnamese-400-normal.*\.woff2/, (route) => route.abort());
     await open(page, '/kiem-chu');
 
-    const sample = (await samples(page)).find((s) => s.font === 'Be Vietnam Pro' && s.text.startsWith('Học tiếng Đức'));
+    const sample = (await samples(page)).find((s) => s.font === 'Wix Madefor Text' && s.text.startsWith('Học tiếng Đức'));
     expect(sample).toBeDefined();
     const s = sample as Sample;
     await expect
         .poll(async () => sampleProblem(s, await renderedFonts(page, sampleSelector(s.index))) ?? '', { timeout: 10_000 })
-        .toMatch(/font của máy/);
+        .toMatch(/Be Vietnam Pro/);
 
     const line = page.locator(sampleSelector(s.index));
     await expect(line).toHaveText('Học tiếng Đức mỗi ngày một chút, ôn đều thì nhớ lâu.');

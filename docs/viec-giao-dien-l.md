@@ -33,7 +33,7 @@ Người dùng duyệt 11/12/2026. Kế hoạch đầy đủ và mẫu vẽ nằ
 | 5g | Thư (email) theo giao diện L (theme `lernbuch-l`, tạo thư qua `Thu::moi()`); manifest thành route, `theme_color` và `background_color` theo công tắc chung | `docs/viec-giao-dien-l-dot-5g.md` | xong, lên `main` 17/12 (kèm nâng các gói PHP có lỗ hổng 16/12) |
 | 6 | Cổng bật công tắc: lệnh `app:giao-dien` và workflow `giao-dien`, test trình duyệt cho trang công khai ở L, rồi bật giao diện L trên web thật | `docs/viec-giao-dien-l-dot-6.md` | xong, lên `main` 16/12; **giao diện L đang bật trên web thật** (kiểm bằng workflow `giao-dien` 16/12) |
 | 8 | Logo Lernbuch (người dùng giao Claude tự vẽ 17/12): dấu "L." cạnh chữ Lernbuch ở mọi đầu trang giao diện L, vẽ bằng `design/logo/ve.py` | (không có file việc riêng) | xong, lên `main` 17/12 |
-| 9 | Bỏ giao diện cũ (người dùng quyết định 17/12): chỉ còn L ở máy chủ, sửa test, dọn code và CSS cũ | `docs/viec-giao-dien-l-dot-9.md` | đã đo trên nhánh thử 17/12 (39 test PHP, 26 test trình duyệt vỡ), chờ làm |
+| 9 | Bỏ giao diện cũ (người dùng quyết định 17/12): chỉ còn L ở máy chủ, sửa test, dọn code và CSS cũ | `docs/viec-giao-dien-l-dot-9.md` | đang làm 17/12: máy chủ, CSS, test đã chuyển sang chỉ còn L; còn gỡ nhánh cũ trong code app |
 | 7 | Dọn dấu vết giao diện cũ: icon app và favicon theo L (bản tạm tới khi có logo), trang lỗi của web (404, 419, 500...) có khung Lernbuch và hai tiếng, trang chờ mạng của service worker theo màu L | `docs/viec-giao-dien-l-dot-7.md` | xong, lên `main` 17/12 |
 
 Mỗi đợt: làm trên nhánh, CI xanh, báo người dùng, hỏi rồi mới đưa lên `main`.

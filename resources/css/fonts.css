@@ -1,5 +1,5 @@
 /* Font tự lưu trữ của Lernbuch: Be Vietnam Pro (mọi chữ, kể cả tiêu đề), Patrick Hand (ghi chú viết tay);
-   giao diện L (data-skin="l") thêm Wix Madefor Text (chữ thường) và Wix Madefor Display (tiêu đề), khai ở cuối file.
+   giao diện L thêm Wix Madefor Text (chữ thường) và Wix Madefor Display (tiêu đề), khai ở cuối file.
    File font lấy từ gói npm @fontsource (giấy phép SIL OFL 1.1), Vite chép vào public/build khi build.
    Chỉ khai báo bộ chữ latin, latin-ext (có ẞ) và vietnamese; trình duyệt chỉ tải bộ có ký tự trên trang.
    Patrick Hand không có ẞ: ký tự này hiện bằng Be Vietnam Pro, font kế tiếp trong --font-hand. */
