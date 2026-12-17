@@ -3,6 +3,7 @@
 namespace App\Notifications;
 
 use App\Models\SupportTicket;
+use App\Support\Thu;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -26,7 +27,7 @@ class TraLoiHoTro extends Notification implements ShouldQueue
 
     public function toMail(object $notifiable): MailMessage
     {
-        $thu = (new MailMessage)
+        $thu = Thu::moi()
             ->subject(__('thu.ho_tro.tieu_de', ['chu_de' => mb_strimwidth($this->yeuCau->subject, 0, 80, '…')]))
             ->line(__('thu.ho_tro.loi_dau'));
 

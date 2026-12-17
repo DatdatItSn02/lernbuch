@@ -2,6 +2,7 @@
 
 namespace App\Notifications;
 
+use App\Support\Thu;
 use Carbon\CarbonImmutable;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -26,7 +27,7 @@ class SapMoBan extends Notification implements ShouldQueue
         $ngay = CarbonImmutable::createFromTimestamp($this->ngayTat, 'Asia/Ho_Chi_Minh')->format('d/m/Y');
         $tieng = app()->getLocale() === 'en' ? 'en' : 'vi';
 
-        return (new MailMessage)
+        return Thu::moi()
             ->subject(__('thu.sap_mo_ban.tieu_de', ['ngay' => $ngay]))
             ->line(__('thu.sap_mo_ban.loi_dau', ['ngay' => $ngay]))
             ->line(__('thu.sap_mo_ban.giu'))

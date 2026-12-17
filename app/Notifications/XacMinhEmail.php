@@ -2,6 +2,7 @@
 
 namespace App\Notifications;
 
+use App\Support\Thu;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -17,7 +18,7 @@ class XacMinhEmail extends VerifyEmail implements ShouldQueue
 
     protected function buildMailMessage($url): MailMessage
     {
-        return (new MailMessage)
+        return Thu::moi()
             ->subject(__('thu.xac_minh.tieu_de'))
             ->line(__('thu.xac_minh.loi_dau'))
             ->action(__('thu.xac_minh.nut'), $url)

@@ -37,7 +37,7 @@ it('không lộ file .env và log', function () {
 });
 
 it('có manifest đủ điều kiện cài app: tên, trang mở đầu, mở như app, biểu tượng 192 và 512 có trên máy chủ', function () {
-    $manifest = json_decode((string) file_get_contents(public_path('manifest.webmanifest')), true);
+    $manifest = $this->get('/manifest.webmanifest')->assertOk()->json();
 
     expect($manifest['start_url'])->toBe('/app')
         ->and($manifest['id'])->toBe('/app')

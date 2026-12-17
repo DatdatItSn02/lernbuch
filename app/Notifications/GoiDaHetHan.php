@@ -2,6 +2,7 @@
 
 namespace App\Notifications;
 
+use App\Support\Thu;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -22,7 +23,7 @@ class GoiDaHetHan extends Notification implements ShouldQueue
 
     public function toMail(object $notifiable): MailMessage
     {
-        return (new MailMessage)
+        return Thu::moi()
             ->subject(__('thu.goi_het.tieu_de', ['goi' => $this->goi]))
             ->line(__('thu.goi_het.loi_dau'))
             ->action(__('thu.goi_het.nut'), url('/app/goi'));

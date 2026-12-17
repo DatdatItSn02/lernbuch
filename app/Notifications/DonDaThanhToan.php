@@ -6,6 +6,7 @@ use App\Models\Order;
 use App\Models\Subscription;
 use App\Models\User;
 use App\Support\ThanhToan\CaiDatThanhToan;
+use App\Support\Thu;
 use Carbon\CarbonImmutable;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -33,7 +34,7 @@ class DonDaThanhToan extends Notification implements ShouldQueue
         $muiGio = $notifiable instanceof User && $notifiable->timezone !== '' ? $notifiable->timezone : 'Asia/Ho_Chi_Minh';
         $gio = fn (int $luc) => CarbonImmutable::createFromTimestamp($luc, $muiGio)->format('d/m/Y H:i');
         $sub = Subscription::query()->where('order_id', $this->don->id)->first();
-        $thu = (new MailMessage)
+        $thu = Thu::moi()
             ->subject(__('thu.don.tieu_de', ['ma' => $this->don->code]))
             ->line(__('thu.don.loi_dau', ['goi' => (string) $this->don->goi?->name]))
             ->line(__('thu.don.so_tien', ['tien' => number_format($this->don->total, 0, ',', '.')]))

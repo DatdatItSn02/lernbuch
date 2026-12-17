@@ -2,6 +2,7 @@
 
 namespace App\Notifications;
 
+use App\Support\Thu;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -16,7 +17,7 @@ class DatLaiMatKhau extends ResetPassword implements ShouldQueue
     {
         $kho = config('auth.defaults.passwords');
 
-        return (new MailMessage)
+        return Thu::moi()
             ->subject(__('thu.dat_lai.tieu_de'))
             ->line(__('thu.dat_lai.loi_dau'))
             ->action(__('thu.dat_lai.nut'), $url)

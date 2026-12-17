@@ -4,6 +4,7 @@ namespace App\Notifications;
 
 use App\Models\User;
 use App\Support\Hoc\NhacHoc;
+use App\Support\Thu;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -35,7 +36,7 @@ class NhacHocHomNay extends Notification implements ShouldQueue
         $nd = NhacHoc::noiDung($notifiable);
         $tat = self::duongTat($notifiable->id);
 
-        return (new MailMessage)
+        return Thu::moi()
             ->subject(__('thu.nhac_hoc.tieu_de'))
             ->line($nd['body'])
             ->action(__('thu.nhac_hoc.nut'), url($nd['url']))

@@ -527,6 +527,8 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 
 **Có thêm từ đợt 6 của giao diện L** (`docs/viec-giao-dien-l-dot-6.md`): lệnh `app:giao-dien {l|cu}` (`--thu` chỉ in; ghi tên quản trị cao nhất có `id` nhỏ nhất, có nhật ký) và workflow `giao-dien.yml` (chọn `l`/`cu`, `chay-thu`/`ghi`; ghi xong kiểm `/`, `/vi/preise`, `/dieu-khoan` có `data-skin="l"`). Web thật chạy giao diện L từ 16/12; database của CI không có dòng `he_thong.giao_dien` nên test mặc định vẫn ở giao diện cũ (test L tự đặt cookie hay `data-skin`). Job web của CI có trần 40 phút.
 
+**Có thêm từ đợt 5g của giao diện L** (`docs/viec-giao-dien-l-dot-5g.md`): thư mới luôn tạo bằng `App\Support\Thu::moi()` (không viết `new MailMessage`; `ThuGiaoDienTest.php` canh), giao diện chung là L thì thư dùng theme `lernbuch-l` ở `resources/views/vendor/mail/html/themes/lernbuch-l.css`. `/manifest.webmanifest` là route (`ManifestController`, mẫu `resources/sw/manifest.webmanifest`), `theme_color` và `background_color` theo giao diện chung (`GiaoDien::mauThanh`, `mauNen`); không đặt lại file manifest vào `public/`.
+
 ## 5. Bẫy đã gặp
 
 **PHP, Pint, Larastan**

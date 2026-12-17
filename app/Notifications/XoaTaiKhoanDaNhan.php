@@ -4,6 +4,7 @@ namespace App\Notifications;
 
 use App\Models\User;
 use App\Support\TaiKhoan\XoaTaiKhoan;
+use App\Support\Thu;
 use Carbon\CarbonImmutable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
@@ -26,7 +27,7 @@ class XoaTaiKhoanDaNhan extends Notification
     {
         $ngay = CarbonImmutable::createFromTimestamp($this->han, $notifiable->timezone)->format('d/m/Y');
 
-        return (new MailMessage)
+        return Thu::moi()
             ->subject(__('thu.xoa_tai_khoan.tieu_de', ['ngay' => $ngay]))
             ->line(__('thu.xoa_tai_khoan.than', ['email' => $notifiable->email, 'ngay' => $ngay]))
             ->action(__('thu.xoa_tai_khoan.nut'), XoaTaiKhoan::duongHuy($notifiable, $this->han));

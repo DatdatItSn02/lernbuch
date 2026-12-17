@@ -3,6 +3,7 @@
 use App\Http\Controllers\DoiNgonNguController;
 use App\Http\Controllers\GoogleController;
 use App\Http\Controllers\HuyXoaController;
+use App\Http\Controllers\ManifestController;
 use App\Http\Controllers\NhipController;
 use App\Http\Controllers\PhapLyController;
 use App\Http\Controllers\ServiceWorkerController;
@@ -33,6 +34,9 @@ Route::get('/giao-dien/{ma}', XemThuGiaoDienController::class)->whereIn('ma', ['
 
 // Service worker (PWA): cài được, mở app và học tiếp khi mất mạng. Không cần đăng nhập (trình duyệt tự hỏi bản mới).
 Route::get('/sw.js', ServiceWorkerController::class)->name('sw');
+
+// Manifest của app (PWA): màu theo giao diện chung (giao diện L, đợt 5g). Không cần đăng nhập.
+Route::get('/manifest.webmanifest', ManifestController::class)->name('manifest');
 
 // Tắt nhắc học qua email từ đường dẫn trong thư (G3 tuần 7): có chữ ký, không cần đăng nhập, POST không cần CSRF (bootstrap/app.php).
 Route::get('/nhac-hoc/tat-email/{user}', [TatNhacEmailController::class, 'hoi'])->middleware(['signed', 'throttle:30,1'])->name('nhac-hoc.tat-email');

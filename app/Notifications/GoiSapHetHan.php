@@ -3,6 +3,7 @@
 namespace App\Notifications;
 
 use App\Models\User;
+use App\Support\Thu;
 use Carbon\CarbonImmutable;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -26,7 +27,7 @@ class GoiSapHetHan extends Notification implements ShouldQueue
     {
         $muiGio = $notifiable instanceof User && $notifiable->timezone !== '' ? $notifiable->timezone : 'Asia/Ho_Chi_Minh';
 
-        return (new MailMessage)
+        return Thu::moi()
             ->subject(__($this->soNgay === 1 ? 'thu.goi_sap_het.tieu_de_1' : 'thu.goi_sap_het.tieu_de_7', ['goi' => $this->goi]))
             ->line(__('thu.goi_sap_het.loi_dau', ['han' => CarbonImmutable::createFromTimestamp($this->han, $muiGio)->format('d/m/Y H:i')]))
             ->action(__('thu.goi_sap_het.nut'), url('/app/goi'))

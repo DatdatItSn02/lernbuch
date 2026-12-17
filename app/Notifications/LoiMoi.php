@@ -4,6 +4,7 @@ namespace App\Notifications;
 
 use App\Filament\Resources\Lois\LoiResource;
 use App\Models\ErrorEvent;
+use App\Support\Thu;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 use Illuminate\Support\Collection;
@@ -26,7 +27,7 @@ class LoiMoi extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         $n = $this->loi->count();
-        $thu = (new MailMessage)
+        $thu = Thu::moi()
             ->subject(__('thu.loi_moi.tieu_de', ['n' => $n]))
             ->line(__('thu.loi_moi.mo_dau', ['n' => $n]));
 

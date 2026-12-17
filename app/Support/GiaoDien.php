@@ -62,6 +62,12 @@ final class GiaoDien
         return $ma === self::L ? '#161a25' : '#2d2364';
     }
 
+    /** Màu nền lúc app đã cài đang mở (background_color của manifest): màu giấy bản sáng. */
+    public static function mauNen(string $ma): string
+    {
+        return $ma === self::L ? '#faf6f1' : '#f8f9fe';
+    }
+
     /** Cookie xem thử: một năm, cả trang, SameSite Lax (như cookie ngon_ngu). */
     public static function cookie(string $ma): Cookie
     {

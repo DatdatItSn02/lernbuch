@@ -235,4 +235,5 @@ Bật bằng `<html data-skin="l">` (trang quản trị "Giao diện website", h
 - Điện thoại: thanh dưới 4 mục; biểu tượng của mục đang mở nằm trong viên `tim-tint`.
 - Trang chủ (`trang-chu-l.blade.php`): khối đầu trang phủ kín nền xanh mực (ảnh nền tuỳ chọn ở `public/anh/trang-chu-l.jpg`, có lớp phủ dưới chữ), thanh logo nổi nền ngà, một nút chính `nhan`.
 - Trang tài khoản, trang công khai: đầu trang nền ngà (`lb-dau`), bỏ lề vở (`lb-le`, `lb-vo`); chữ logo `lb-logo`, thay bằng logo thật khi có file.
+- Thư (email, đợt 5g): theme `lernbuch-l` (`resources/views/vendor/mail/html/themes/lernbuch-l.css`) khi giao diện chung là L: nền ngà, khung giấy bo 12px, nút chính xanh mực chữ ngà (không dùng màu mơ: chỉ 1,9:1 trên giấy), vạch ô ghi chú màu mơ. Chỉ bản sáng, không nạp phông từ mạng.
 
