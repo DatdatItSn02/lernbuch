@@ -21,7 +21,7 @@ Người dùng duyệt 11/12/2026. Kế hoạch đầy đủ và mẫu vẽ nằ
 | 1 | Nền: công tắc giao diện, bảng màu L (sáng, tối, tương phản cao), phông, bo góc, bóng | `docs/viec-giao-dien-l-dot-1.md` | xong, lên `main` 11/12 (công tắc tắt) |
 | 2 | Khung và trang chủ: thanh trên có logo, thanh dưới 4 mục, ô tài khoản; trang chủ ảnh nền | `docs/viec-giao-dien-l-dot-2.md` | xong, lên `main` 11/12 (công tắc tắt) |
 | 3 | Ảnh mỗi ngày: bảng, lịch, kho file, API, quản trị, lệnh nạp, ảnh nền trang chủ L | `docs/viec-giao-dien-l-dot-3.md` | xong, lên `main` 12/12 (công tắc tắt) |
-| 3b | Tìm và nạp 100 ảnh mẫu kèm từ vựng (Fable làm, sau đợt 3) | `database/data/anh-ngay.json` | chờ làm (đợt 3 xong) |
+| 3b | Tìm và nạp 100 ảnh mẫu kèm từ vựng | `database/data/anh-ngay.json` | xong, lên `main` 17/12: 99 ảnh CC0 từ Wikimedia Commons (phần lớn là ảnh gốc Unsplash thời CC0) cộng ảnh có sẵn; tìm bằng workflow `tim-anh` (`tools/anh-ngay/`), nạp bằng workflow `nap-anh` |
 | 4 | Hôm nay mới (ảnh của ngày, đổi chế độ), màn Ảnh hôm nay, Tiến độ, số từ mới sang Cài đặt | `docs/viec-giao-dien-l-dot-4.md` | xong, lên `main` 12/12 (công tắc tắt) |
 | 4b | Phiên học theo mẫu mới: khung thẻ phẳng, Flashcard, đáp án của sáu chế độ luyện | `docs/viec-giao-dien-l-dot-4b.md` | xong, lên `main` 12/12 (công tắc tắt) |
 | 5a | Một ảnh mẫu lên web thật (workflow `nap-anh`); đầu trang Thẻ từ, cây Chủ đề, mục lục Cài đặt | `docs/viec-giao-dien-l-dot-5a.md` | xong, lên `main` 12/12 (công tắc tắt) |
@@ -38,7 +38,6 @@ Mỗi đợt: làm trên nhánh, CI xanh, báo người dùng, hỏi rồi mới
 
 ## Còn lại sau đợt 7 (ghi 17/12)
 
-- **3b, 100 ảnh mẫu** (Fable làm): web thật mới có một ảnh nên ngày nào cũng hiện ảnh đó. Máy của Claude không tải được ảnh Unsplash để xem; cần một workflow tải ảnh thu nhỏ về nhánh `ci-results` (như `tai-anh-chang`) rồi mới đặt được nhãn từ.
 - **Logo**: chờ file của người dùng (`design/logo/`); có thì thay chữ `lb-logo`, đầu thư và icon.
 - **Gỡ giao diện cũ khỏi code**: chưa làm, phải hỏi người dùng trước (bỏ một chức năng). Nên giữ ít nhất hai tuần sau ngày bật để còn đường lùi.
 - **Trang quản trị** (Filament) vẫn màu tím của giao diện cũ; chỉ nhân viên thấy, chưa có yêu cầu đổi.
