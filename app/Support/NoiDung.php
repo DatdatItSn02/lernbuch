@@ -151,6 +151,29 @@ final class NoiDung
             ->map(fn ($d) => ['pos' => (string) $d->pos, 'count' => (int) $d->n])->values()->all();
     }
 
+    /**
+     * Nghĩa chính của một thẻ (Đức–Anh đợt 1): tiếng giao diện, rồi tiếng Anh, rồi tiếng Việt, rồi nghĩa đầu tiên có.
+     * Thẻ Đức–Anh chỉ có nghĩa tiếng Anh nên giao diện tiếng Việt cũng hiện tiếng Anh.
+     *
+     * @param  array<string, string>  $nghia  tiếng => nghĩa
+     */
+    public static function nghiaChinh(array $nghia, ?string $tieng = null): string
+    {
+        foreach (array_unique([$tieng ?? App::getLocale(), 'en', 'vi']) as $l) {
+            if (isset($nghia[$l]) && trim($nghia[$l]) !== '') {
+                return $nghia[$l];
+            }
+        }
+
+        foreach ($nghia as $chu) {
+            if (trim((string) $chu) !== '') {
+                return (string) $chu;
+            }
+        }
+
+        return '';
+    }
+
     public static function tenTheoNgonNgu(?string $vi, ?string $en): string
     {
         return App::getLocale() === 'en' && filled($en) ? (string) $en : (string) $vi;

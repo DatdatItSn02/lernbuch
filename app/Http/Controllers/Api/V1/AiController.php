@@ -15,7 +15,6 @@ use App\Support\NgonNgu;
 use App\Support\NoiDung;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -198,15 +197,14 @@ class AiController extends Controller
 
     private static function bai(string $slug): stdClass
     {
-        return NguPhap::cacBai()->where('slug', $slug)->first(['id', 'title', 'level', 'blocks']) ?? abort(404);
+        return BaiTap::uuTienTieng(NguPhap::cacBai()->where('slug', $slug))->first(['id', 'title', 'level', 'blocks']) ?? abort(404);
     }
 
-    /** Nghĩa của thẻ gửi cho AI: theo tiếng giao diện, thiếu thì tiếng Việt. */
+    /** Nghĩa của thẻ gửi cho AI: theo tiếng giao diện, thiếu thì tiếng Anh, rồi tiếng Việt. */
     private static function nghiaTheoTieng(int $id): string
     {
-        $nghia = NoiDung::nghia([$id])[$id] ?? [];
-        $chu = $nghia[App::getLocale()] ?? null;
+        $chu = NoiDung::nghiaChinh(NoiDung::nghia([$id])[$id] ?? []);
 
-        return filled($chu) ? (string) $chu : (string) ($nghia['vi'] ?? '?');
+        return $chu !== '' ? $chu : '?';
     }
 }

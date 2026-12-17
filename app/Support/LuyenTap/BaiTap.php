@@ -24,8 +24,11 @@ use stdClass;
  */
 final class BaiTap
 {
-    /** Ngôn ngữ giải thích của bài tập; G1 chỉ có tiếng Việt. */
+    /** Tiếng gốc được dịch máy sang tiếng giao diện khác (nội dung Lernbuch cũ viết tiếng Việt). */
     public const BASE_LANG = 'vi';
+
+    /** Tiếng giải thích người học thấy được (Đức–Anh đợt 1): nội dung tiếng Việt cũ và nội dung Đức–Anh, hiện nguyên văn. */
+    public const TIENG_GOC = ['vi', 'en'];
 
     /** Xu cho mỗi câu đúng (Lernbuch EX_COINS): câu bài tập 5, câu chia động từ 10. */
     public const XU_CAU = 5;
@@ -70,10 +73,19 @@ final class BaiTap
             ->where('exercises.status', 'published')->whereNull('exercises.deleted_at');
     }
 
+    /**
+     * Hai dòng cùng slug khác tiếng giải thích (hiếm: slug trùng giữa nội dung cũ và Đức–Anh): lấy dòng đúng tiếng giao diện,
+     * rồi tiếng Anh.
+     */
+    public static function uuTienTieng(Builder $q, string $cot = 'base_lang'): Builder
+    {
+        return $q->orderByRaw("CASE WHEN {$cot} = ? THEN 0 WHEN {$cot} = 'en' THEN 1 ELSE 2 END", [App::getLocale()]);
+    }
+
     private static function locBo(Builder $q): Builder
     {
         // Bộ chỉ dành cho người học qua một tiếng (vd dịch Việt → Đức) thì ẩn với người dùng giao diện tiếng khác
-        return $q->where('exercise_sets.lang', NoiDung::LANG)->where('exercise_sets.base_lang', self::BASE_LANG)
+        return $q->where('exercise_sets.lang', NoiDung::LANG)->whereIn('exercise_sets.base_lang', self::TIENG_GOC)
             ->where('exercise_sets.status', 'published')->whereNull('exercise_sets.deleted_at')
             ->where(fn (Builder $w) => $w->whereNull('exercise_sets.needs_base_lang')->orWhere('exercise_sets.needs_base_lang', App::getLocale()));
     }
@@ -111,7 +123,7 @@ final class BaiTap
     public static function danhSach(User $user): array
     {
         $bo = self::cacBo()->orderBy('sort')->orderBy('id')
-            ->get(['id', 'slug', 'title', 'title_en', 'section', 'level', 'grammar_lesson_id', 'description', 'group_name', 'group_name_en', 'session_size']);
+            ->get(['id', 'slug', 'title', 'title_en', 'section', 'level', 'grammar_lesson_id', 'description', 'group_name', 'group_name_en', 'session_size', 'base_lang']);
         $cot = 'exercises.set_id, COUNT(*) AS n, SUM(CASE WHEN s.correct_streak >= ? THEN 1 ELSE 0 END) AS done, '
             .'SUM(CASE WHEN s.exercise_id IS NOT NULL AND s.correct_streak = 0 AND s.dismissed_at IS NULL THEN 1 ELSE 0 END) AS weak';
         $dem = self::cacCau()
@@ -141,6 +153,7 @@ final class BaiTap
                 'slug' => (string) $b->slug,
                 'title' => $ten['title'],
                 'section' => (string) $b->section,
+                'base_lang' => (string) $b->base_lang,
                 'level' => NoiDung::CAP[(int) $b->level] ?? null,
                 'lesson' => $baiCua !== null ? (string) $baiCua->slug : null,
                 'group' => $ten['group'],
@@ -236,11 +249,14 @@ final class BaiTap
     /** @return list<array<string, mixed>>|null */
     public static function taiBo(string $slug): ?array
     {
-        if (! self::locBo(DB::table('exercise_sets'))->where('exercise_sets.slug', $slug)->exists()) {
+        $boId = self::uuTienTieng(self::locBo(DB::table('exercise_sets'))->where('exercise_sets.slug', $slug), 'exercise_sets.base_lang')
+            ->value('exercise_sets.id');
+
+        if ($boId === null) {
             return null;
         }
 
-        return self::dungCau(self::cacCau()->where('exercise_sets.slug', $slug)
+        return self::dungCau(self::cacCau()->where('exercise_sets.id', $boId)
             ->orderBy('exercises.sort')->orderBy('exercises.id')->limit(self::TAI_TOI_DA)->get(self::COT_CAU)->all());
     }
 
@@ -567,7 +583,7 @@ final class BaiTap
             $xu = $quaNhanh ? 0 : $dung * ($dongTu ? self::XU_DONG_TU : self::XU_CAU);
             $xong = intdiv($xongMs, 1000);
 
-            $boId = $vao['set'] !== null ? self::cacBo()->where('slug', $vao['set'])->value('id') : null;
+            $boId = $vao['set'] !== null ? self::uuTienTieng(self::cacBo()->where('slug', $vao['set']))->value('id') : null;
             $runId = (int) DB::table('exercise_runs')->insertGetId([
                 'user_id' => $user->id,
                 'client_uid' => $vao['uid'],

@@ -80,6 +80,7 @@ class NguPhapResource extends Resource
             Section::make('Bài')->columns(3)->schema([
                 TextInput::make('title')->label('Tiêu đề')->required()->maxLength(200)->columnSpan(2),
                 TextInput::make('slug')->label('Đường dẫn')->disabled()->dehydrated(false),
+                Select::make('base_lang')->label('Tiếng giải thích')->options(GrammarLesson::TIENG_GIAI_THICH)->disabled()->dehydrated(false),
                 Select::make('level')->label('Cấp')->options(self::CAP)->placeholder('Chuyên đề (không có cấp)'),
                 Select::make('chapter_id')->label('Chương')->relationship('chapter', 'name_vi')
                     ->getOptionLabelFromRecordUsing(fn (GrammarChapter $c) => $c->code.' · '.$c->name_vi)
@@ -126,6 +127,8 @@ class NguPhapResource extends Resource
                 TextColumn::make('title')->label('Bài')->searchable(['title', 'slug'])->sortable()->description(fn (GrammarLesson $record) => $record->slug),
                 TextColumn::make('level')->label('Cấp')->formatStateUsing(fn (?int $state) => $state !== null ? (self::CAP[$state] ?? (string) $state) : null)->placeholder('Chuyên đề'),
                 TextColumn::make('chapter.code')->label('Chương')->placeholder('—'),
+                TextColumn::make('base_lang')->label('Tiếng giải thích')->formatStateUsing(fn (string $state) => GrammarLesson::TIENG_GIAI_THICH[$state] ?? $state)
+                    ->toggleable(),
                 TextColumn::make('role')->label('Vai trò')->formatStateUsing(fn (string $state) => GrammarLesson::VAI_TRO[$state] ?? $state),
                 TextColumn::make('status')->label('Trạng thái')->badge()
                     ->formatStateUsing(fn (string $state) => QuyenNoiDung::TRANG_THAI[$state] ?? $state)

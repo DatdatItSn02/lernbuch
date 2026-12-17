@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Middleware\KhachXemThu;
 use App\Models\User;
 use App\Support\Goi\KhoaNoiDung;
+use App\Support\LuyenTap\BaiTap;
 use App\Support\LuyenTap\NguPhap;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -37,7 +38,7 @@ class NguPhapController extends Controller
     public function daDoc(Request $request, string $slug): JsonResponse
     {
         $user = $this->nguoiDung($request);
-        $id = NguPhap::cacBai()->where('slug', $slug)->value('id') ?? abort(404);
+        $id = BaiTap::uuTienTieng(NguPhap::cacBai()->where('slug', $slug))->value('id') ?? abort(404);
         $doc = (bool) $request->validate(['read' => ['required', 'boolean']])['read'];
 
         if (KhachXemThu::la($user)) {

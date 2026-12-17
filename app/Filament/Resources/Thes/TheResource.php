@@ -98,8 +98,11 @@ class TheResource extends Resource
                 QuyenNoiDung::oTrangThai(),
             ]),
             Section::make('Nghĩa')->columns(3)->schema([
-                TextInput::make('nghia_vi')->label('Tiếng Việt')->required()->maxLength(500)->live(onBlur: true),
-                TextInput::make('nghia_en')->label('Tiếng Anh')->maxLength(500)->live(onBlur: true),
+                // Đức–Anh đợt 1: thẻ chỉ có nghĩa tiếng Anh cũng lưu được; cần ít nhất một trong hai tiếng
+                TextInput::make('nghia_vi')->label('Tiếng Việt')->requiredWithout('nghia_en')->maxLength(500)->live(onBlur: true)
+                    ->validationMessages(['required_without' => 'Cần nghĩa tiếng Việt hoặc tiếng Anh.']),
+                TextInput::make('nghia_en')->label('Tiếng Anh')->requiredWithout('nghia_vi')->maxLength(500)->live(onBlur: true)
+                    ->validationMessages(['required_without' => 'Cần nghĩa tiếng Việt hoặc tiếng Anh.']),
                 TextInput::make('nghia_zh')->label('Tiếng Trung')->maxLength(500),
             ]),
             // Việc từ, nghe, đọc C2: lời giải thích hiện khi người học trả lời Quiz và ở mặt sau thẻ; cần có nghĩa cùng tiếng

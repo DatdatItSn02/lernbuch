@@ -64,7 +64,7 @@ class ChuDeResource extends Resource
         return $schema->components([
             TextInput::make('code')->label('Mã')->disabled()->dehydrated(false),
             TextInput::make('slug')->label('Đường dẫn')->disabled()->dehydrated(false),
-            TextInput::make('name_vi')->label('Tên tiếng Việt')->required()->maxLength(160),
+            TextInput::make('name_vi')->label('Tên tiếng Việt')->required()->maxLength(160)->helperText('Chưa có tên Việt thì ghi tên Anh.'),
             TextInput::make('name_en')->label('Tên tiếng Anh')->maxLength(160),
             TextInput::make('icon')->label('Biểu tượng (mã OpenMoji)')->maxLength(40)->regex('/^[A-Za-z0-9_-]*$/'),
             TextInput::make('sort')->label('Thứ tự')->integer()->required()->minValue(-100000)->maxValue(100000),

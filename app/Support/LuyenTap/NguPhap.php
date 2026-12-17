@@ -46,7 +46,7 @@ final class NguPhap
 
     public static function cacBai(): Builder
     {
-        return DB::table('grammar_lessons')->where('lang', NoiDung::LANG)->where('base_lang', BaiTap::BASE_LANG)
+        return DB::table('grammar_lessons')->where('lang', NoiDung::LANG)->whereIn('base_lang', BaiTap::TIENG_GOC)
             ->where('status', 'published')->whereNull('deleted_at');
     }
 
@@ -115,7 +115,8 @@ final class NguPhap
      */
     public static function bai(string $slug, bool $banGoc = false): ?array
     {
-        $b = self::cacBai()->where('slug', $slug)->first(['id', 'slug', 'title', 'level', 'chapter_id', 'blocks', ...self::COT_TEN]);
+        $b = BaiTap::uuTienTieng(self::cacBai()->where('slug', $slug))
+            ->first(['id', 'slug', 'title', 'level', 'chapter_id', 'blocks', 'base_lang', ...self::COT_TEN]);
 
         if ($b === null) {
             return null;
@@ -137,10 +138,13 @@ final class NguPhap
         $banBo = [];
 
         // Giao diện có bản dịch máy (và không xin xem bản gốc): thay chuỗi tiếng Việt của khối và tên bộ, một truy vấn bản dịch
+        // Bài viết sẵn tiếng Anh (Đức–Anh) thì khối hiện nguyên văn, không tra bản dịch
+        $dichKhoi = ! $banGoc && (string) $b->base_lang === BaiTap::BASE_LANG;
+
         if (KhoBanDich::bat()) {
             $chuoi = $boBai->map(fn ($s) => (string) $s->title)->all();
 
-            if (! $banGoc) {
+            if ($dichKhoi) {
                 foreach ($khoi as $k) {
                     if (is_array($k)) {
                         NguonDich::doiKhoi($k, function (string $chu) use (&$chuoi): string {
@@ -154,7 +158,7 @@ final class NguPhap
 
             $banBo = KhoBanDich::tra(array_values(array_filter($chuoi, KhoBanDich::laTiengViet(...))));
 
-            if (! $banGoc) {
+            if ($dichKhoi) {
                 [$khoi, $dich] = self::dichKhoi($khoi, $banBo);
             }
         }
@@ -167,6 +171,7 @@ final class NguPhap
             'slug' => (string) $b->slug,
             'title' => (string) $b->title,
             'level' => NoiDung::CAP[(int) $b->level] ?? null,
+            'base_lang' => (string) $b->base_lang,
             'chapter' => $chuong !== null ? array_diff_key($chuong, ['id' => 0]) : null,
             'blocks' => $khoi,
             'translation' => $dich,

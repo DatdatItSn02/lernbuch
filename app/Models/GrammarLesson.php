@@ -29,6 +29,9 @@ class GrammarLesson extends Model
     protected $dateFormat = 'U';
 
     /** Vai trò của bài: bài chính theo chương, bài tổng hợp và bảng tra, bài giao tiếp. */
+    /** Tiếng giải thích (cột base_lang; Đức–Anh đợt 1). Đặt khi nhập, quản trị chỉ xem. */
+    public const TIENG_GIAI_THICH = ['vi' => 'Tiếng Việt', 'en' => 'Tiếng Anh'];
+
     public const VAI_TRO = ['core' => 'Bài chính', 'reference' => 'Tra cứu, tổng hợp', 'functional' => 'Giao tiếp'];
 
     protected $fillable = ['access_tier', 'title', 'summary', 'level', 'chapter_id', 'blocks', 'status', 'sort', 'source_id', 'role', 'subgroup', 'title_de', 'title_vi', 'title_en', 'is_public'];

@@ -8,6 +8,7 @@ use App\Filament\Resources\BoBaiTaps\Pages\ListBoBaiTaps;
 use App\Filament\Resources\BoBaiTaps\RelationManagers\CauBaiTapRelationManager;
 use App\Filament\Resources\NguPhaps\NguPhapResource;
 use App\Models\ExerciseSet;
+use App\Models\GrammarLesson;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\EditAction;
@@ -68,6 +69,7 @@ class BoBaiTapResource extends Resource
             TextInput::make('slug')->label('Đường dẫn')->disabled()->dehydrated(false),
             TextInput::make('group_name')->label('Nhóm hiện trên trang')->maxLength(160)->columnSpan(2),
             Select::make('section')->label('Phần')->options(ExerciseSet::PHAN)->disabled()->dehydrated(false),
+            Select::make('base_lang')->label('Tiếng giải thích')->options(GrammarLesson::TIENG_GIAI_THICH)->disabled()->dehydrated(false),
             TextInput::make('description')->label('Mô tả (ghi nhớ khi làm cả bộ)')->maxLength(500)->columnSpan(2),
             Select::make('level')->label('Cấp')->options(NguPhapResource::CAP)->placeholder('Không có cấp'),
             TextInput::make('sort')->label('Thứ tự')->integer()->required()->minValue(-100000)->maxValue(100000),
@@ -90,6 +92,8 @@ class BoBaiTapResource extends Resource
                 TextColumn::make('title')->label('Bộ bài tập')->searchable(['title', 'slug', 'group_name'])->sortable()
                     ->description(fn (ExerciseSet $record) => $record->getAttribute('group_name')),
                 TextColumn::make('section')->label('Phần')->formatStateUsing(fn (string $state) => ExerciseSet::PHAN[$state] ?? $state),
+                TextColumn::make('base_lang')->label('Tiếng giải thích')->formatStateUsing(fn (string $state) => GrammarLesson::TIENG_GIAI_THICH[$state] ?? $state)
+                    ->toggleable(),
                 TextColumn::make('level')->label('Cấp')->formatStateUsing(fn (?int $state) => $state !== null ? (NguPhapResource::CAP[$state] ?? (string) $state) : null)->placeholder('—'),
                 TextColumn::make('item_count')->label('Số câu')->numeric(),
                 TextColumn::make('status')->label('Trạng thái')->badge()
