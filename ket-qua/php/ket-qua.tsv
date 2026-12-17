@@ -2009,6 +2009,21 @@ dat	pest	-	tests/Feature/TrangChuTest.php	robots.txt do máy chủ dựng: cho d
 dat	pest	-	tests/Feature/TrangChuTest.php	trang chủ theo tiếng: /vi, /en đúng tiếng dù cookie khác; canonical, hreflang, x-default; link đổi tiếng thay cho form
 dat	pest	-	tests/Feature/TrangChuTest.php	trang chủ theo tiếng: người học đã đăng nhập không bị đổi cookie, không đổi ui_locale
 dat	pest	-	tests/Feature/TrangChuTest.php	link "Xem ngữ pháp" ở trang chủ chỉ có khi trang công khai bật
+dat	pest	-	tests/Feature/TrangLoiTest.php	đường dẫn không có: trang 404 tiếng Việt có khung Lernbuch, nút về trang chủ, không có form đổi tiếng
+dat	pest	-	tests/Feature/TrangLoiTest.php	cookie tiếng Anh: trang 404 tiếng Anh
+dat	pest	-	tests/Feature/TrangLoiTest.php	trang lỗi theo giao diện chung
+dat	pest	-	tests/Feature/TrangLoiTest.php	mỗi mã lỗi có tiêu đề riêng và mã trạng thái đúng with data set "(401, 'Bạn không có quyền mở trang này')"
+dat	pest	-	tests/Feature/TrangLoiTest.php	mỗi mã lỗi có tiêu đề riêng và mã trạng thái đúng with data set "(403, 'Bạn không có quyền mở trang này')"
+dat	pest	-	tests/Feature/TrangLoiTest.php	mỗi mã lỗi có tiêu đề riêng và mã trạng thái đúng with data set "(402, 'Không mở được trang')"
+dat	pest	-	tests/Feature/TrangLoiTest.php	mỗi mã lỗi có tiêu đề riêng và mã trạng thái đúng with data set "(405, 'Không mở được trang')"
+dat	pest	-	tests/Feature/TrangLoiTest.php	mỗi mã lỗi có tiêu đề riêng và mã trạng thái đúng with data set "(429, 'Quá nhiều lần thử')"
+dat	pest	-	tests/Feature/TrangLoiTest.php	mỗi mã lỗi có tiêu đề riêng và mã trạng thái đúng with data set "(503, 'Lernbuch đang bảo trì')"
+dat	pest	-	tests/Feature/TrangLoiTest.php	mỗi mã lỗi có tiêu đề riêng và mã trạng thái đúng with data set "(500, 'Có lỗi ở phía Lernbuch')"
+dat	pest	-	tests/Feature/TrangLoiTest.php	419: nút chính quay lại trang trước, link phụ về trang chủ
+dat	pest	-	tests/Feature/TrangLoiTest.php	lỗi máy chủ: trang 500 không lộ chi tiết lỗi
+dat	pest	-	tests/Feature/TrangLoiTest.php	khung trang lỗi hỏng: vẫn trả đúng mã lỗi bằng trang mặc định
+dat	pest	-	tests/Feature/TrangLoiTest.php	lỗi của API giữ dạng JSON
+dat	pest	-	tests/Feature/TrangLoiTest.php	trang tài khoản thường vẫn có form đổi tiếng
 dat	pest	-	tests/Feature/TrangNguonTest.php	200 ở hai tiếng kể cả khi công tắc trang công khai tắt; không cookie; tiếng lạ 404
 dat	pest	-	tests/Feature/TrangNguonTest.php	liệt kê nguồn có lời ghi công: tên, giấy phép, lời ghi, liên kết; bỏ nguồn đã xoá hoặc không có lời ghi
 dat	pest	-	tests/Feature/TrangNguonTest.php	không có nguồn nào cần ghi công thì báo trống, vẫn 200
