@@ -157,7 +157,7 @@ Thư thử: `Thu::moi()->subject('Thử')->line('Một dòng')->action('Bấm', 
 - [x] 1.3, 1.4 (manifest); `php -l`; `python3 -c "import json;json.load(open('resources/sw/manifest.webmanifest'))"`.
 - [x] Test 2.1, 2.2.
 - [x] Tài liệu mục 3. Một commit, đẩy nhánh, chờ CI.
-- [ ] CI xanh: `git fetch -q origin && git merge-base --is-ancestor origin/main HEAD`, ghi "lên `main`" vào tài liệu trong cùng commit cuối (không `[skip ci]`), `git push origin HEAD:main`, chờ CI của `main` (php, web, deploy).
+- [x] CI xanh: `git fetch -q origin && git merge-base --is-ancestor origin/main HEAD`, ghi "lên `main`" vào tài liệu trong cùng commit cuối (không `[skip ci]`), `git push origin HEAD:main`, chờ CI của `main` (php, web, deploy).
 - [ ] Sau deploy: lấy `https://lernbuch.alwaysdata.net/manifest.webmanifest` bằng WebFetch, hỏi giá trị `theme_color` và `background_color`; mong đợi `#161a25` và `#faf6f1` (web thật đang ở L). Không lấy được thì báo người dùng tự mở địa chỉ đó. Ghi kết quả vào mục 5, đẩy nhánh (`[skip ci]`).
 - [ ] Báo người dùng (tiếng Việt, ngắn): đã lên `main`; muốn xem thư mới thì bấm "Quên mật khẩu" trên web thật để nhận một thư; cách lùi giao diện vẫn như đợt 6 (thư và manifest lùi theo).
 
