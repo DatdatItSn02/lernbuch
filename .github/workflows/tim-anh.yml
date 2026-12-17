@@ -1,0 +1,31 @@
+name: tim-anh
+
+# Tìm ảnh CC0 / phạm vi công cộng trên Wikimedia Commons cho bộ 100 ảnh mỗi ngày (giao diện L, việc 3b), theo
+# tools/anh-ngay/chu-de.json. Kết quả (ung-vien.json và tờ ảnh nhỏ có lưới) ghi vào nhánh ci-results, thư mục anh-ngay-tim/.
+on:
+  push:
+    branches: ['work/**']
+    paths: ['tools/anh-ngay/chu-de.json', 'tools/anh-ngay/tim.py']
+  workflow_dispatch:
+
+permissions:
+  contents: write   # chỉ để ghi kết quả vào nhánh ci-results
+
+jobs:
+  tim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tìm ảnh
+        run: |
+          set -o pipefail
+          python3 -m pip install -q pillow
+          python3 tools/anh-ngay/tim.py /tmp/anh-ngay-tim 2>&1 | tee /tmp/tim-anh.log
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_FILES: /tmp/anh-ngay-tim
+          REPORT_FILES_TO: anh-ngay-tim
+        run: bash .github/scripts/report.sh tim "${{ job.status }}" /tmp/tim-anh.log

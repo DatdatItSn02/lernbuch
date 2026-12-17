@@ -1,0 +1,18 @@
+{
+  "ghi_chu": "Từ khoá tìm ảnh cho bộ 100 ảnh mỗi ngày (giao diện L, việc 3b). Mỗi dòng một chủ đề đời thường; tim.py lấy tối đa 'moi_chu_de' ảnh CC0 hoặc phạm vi công cộng, ngang, rộng từ 2000px.",
+  "moi_chu_de": 5,
+  "chu_de": [
+    "bakery bread", "breakfast table", "coffee cup cafe", "kitchen", "vegetables market", "fruit market", "cheese", "pretzel",
+    "cake", "soup bowl", "restaurant table", "beer garden", "train station", "train", "tram city", "bus stop", "bicycle street",
+    "car street", "airport", "harbor boats", "bridge river", "old town street", "town square", "church", "castle", "village",
+    "farm cows", "sheep meadow", "horse field", "dog park", "cat window", "forest path", "mountain lake", "alps mountains",
+    "beach sea", "lake boat", "river city", "field flowers", "sunflowers", "autumn leaves", "snow winter", "rain umbrella",
+    "garden", "park bench", "playground", "library books", "school classroom", "desk laptop", "office", "shop window",
+    "supermarket", "pharmacy", "post office", "market stall", "bookshop", "clothes shop", "shoes", "living room", "bedroom",
+    "bathroom", "window house", "door house", "stairs", "clock tower", "street lamp", "christmas market", "birthday cake",
+    "picnic", "swimming pool", "football", "tennis", "hiking", "camping tent", "fishing", "musician street", "piano",
+    "museum", "zoo", "birds tree", "apples tree", "vineyard", "tractor field", "lighthouse", "windmill", "sunset city",
+    "night city lights", "fire place", "tea pot", "ice cream", "pizza", "wine glass", "tools workshop", "doctor", "kindergarten",
+    "family dinner", "friends laughing", "rowing boat", "ski slope", "waterfall", "flowers vase", "bicycle parking"
+  ]
+}
