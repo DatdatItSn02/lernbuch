@@ -1,2 +1,0 @@
-update symfony/serializer --with-dependencies
-# composer audit 16/12: symfony/serializer < 8.2.2
