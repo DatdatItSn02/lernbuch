@@ -2,6 +2,7 @@
 
 use App\Models\User;
 use Database\Seeders\NoiDungThuSeeder;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 // Đức–Anh đợt 1 (docs/viec-de-en-dot-1.md, A2): đáp án nhiễu của Quiz so theo nghĩa chính, không theo nghĩa tiếng Việt.
@@ -13,7 +14,7 @@ beforeEach(function () {
 });
 
 /** Phiên Quiz của chủ đề Số đếm, trả thẻ theo id. */
-function quizSoDem(string $tieng): Illuminate\Support\Collection
+function quizSoDem(string $tieng): Collection
 {
     test()->actingAs(User::factory()->create(['ui_locale' => $tieng]));
 
