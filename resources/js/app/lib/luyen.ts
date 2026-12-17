@@ -103,6 +103,18 @@ export function nghiaChinh(
 }
 
 /**
+ * Các tiếng nghĩa hiện ở mặt sau Flashcard: các tiếng đang bật có nghĩa; không tiếng nào đang bật có nghĩa (vd thẻ chỉ có
+ * nghĩa Anh khi chỉ bật tiếng Việt) thì nghĩa chính; tắt hết thì rỗng (màn hiện "đang tắt nghĩa").
+ */
+export function cacNghiaHien(the: { meanings: Partial<Record<NgonNguNghia, string>> }, langs: Record<NgonNguNghia, boolean>): NgonNguNghia[] {
+    const goc: NgonNguNghia[] = ['vi', 'en', 'zh'];
+    const ds = goc.filter((l) => langs[l] && the.meanings[l]);
+    if (ds.length > 0 || !goc.some((l) => langs[l])) return ds;
+    const chinh = nghiaChinh(the, langs);
+    return goc.filter((l) => the.meanings[l] === chinh).slice(0, 1);
+}
+
+/**
  * Quiz: nghĩa đúng và 3 nghĩa nhiễu khác nhau (bỏ nghĩa trùng), trộn thứ tự. cua song song với cacDapAn: đáp án nhiễu của ô đó,
  * null là đáp án đúng (chính thẻ đang hỏi).
  */

@@ -15,6 +15,7 @@ import { ChonCheDo } from '../components/ChonCheDo';
 import { DoiCheDo } from '../components/DoiCheDo';
 import { duongHocChuDe } from '../lib/cheDoGanNhat';
 import { laGiaoDienL } from '../lib/giaoDien';
+import { nghiaChinh } from '../lib/luyen';
 import { useApi } from '../lib/useApi';
 import { useTitle } from '../lib/useTitle';
 import { tenBai } from '../lib/nguPhap';
@@ -364,9 +365,10 @@ function TopicPage({ slug }: { slug: string }) {
     );
 }
 
-/** Một dòng của bảng: tiếng Đức (link sang thẻ từ, dạng từ, cấp) và nghĩa tiếng Việt; ô bị che thì chạm để xem. */
+/** Một dòng của bảng: tiếng Đức (link sang thẻ từ, dạng từ, cấp) và nghĩa chính (tiếng giao diện, rồi tiếng đang bật); ô bị che thì chạm để xem. */
 function Dong({ the, cover, open, reveal }: { the: TheTomTat; cover: Cover; open: boolean; reveal: () => void }) {
-    const nghia = the.meanings.vi ?? '';
+    const { settings } = useStore();
+    const nghia = nghiaChinh(the, settings.langs);
     const sacThai = tenSacThai(the);
     return (
         <tr className="align-top">

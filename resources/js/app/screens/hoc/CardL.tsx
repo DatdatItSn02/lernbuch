@@ -9,6 +9,8 @@ import { GRADES, formatInterval, xemTruoc } from '../../lib/srs';
 import { t } from '../../i18n';
 import { useTieuDiemThe, type CardProps } from './chung';
 import { KhungTheL } from './KhungTheL';
+import { cacNghiaHien } from '../../lib/luyen';
+import { PhienAm } from '../../components/MoRongThe';
 
 /**
  * Thẻ Flashcard ở giao diện L (đợt 4b): từ lớn và hai nút nghe, dạng từ mỗi dạng một dòng, đáp án dưới đường kẻ liền;
@@ -20,7 +22,7 @@ export function CardL(props: CardProps) {
     const [bayGio] = useState(() => Math.floor(Date.now() / 1000));
     const example = card.example;
     const { revealRef, answerRef } = useTieuDiemThe(revealed, focusReveal, !!reviewing);
-    const nghia = (['vi', 'en', 'zh'] as const).filter((l) => langs[l] && card.meanings[l]);
+    const nghia = cacNghiaHien(card, langs);
 
     const tamNgung = props.onSuspend && (
         <p className="mt-3 text-center">
@@ -51,6 +53,7 @@ export function CardL(props: CardProps) {
 
                 {revealed ? (
                     <div ref={answerRef} tabIndex={-1} aria-label={t('hoc.dapAn')} className="lb-reveal mt-6 border-t border-line pt-5">
+                        <PhienAm ipa={card.ipa ?? null} nho className="mb-2" />
                         {nghia.map((l, i) => (
                             <p key={l} lang={l} className={i === 0 ? 'text-headline font-bold' : `mt-1 text-ink-2 ${l === 'zh' ? 'font-zh' : ''}`}>
                                 {card.meanings[l]}

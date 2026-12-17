@@ -786,6 +786,10 @@ export const vi = {
         tamNgungThe: 'Tạm ngưng thẻ này',
         hocLaiThe: 'Học lại thẻ này',
         tamNgungMoTa: 'Thẻ tạm ngưng không vào phiên học và không tính đến hạn.',
+        phienAm: 'Phiên âm: {ipa}',
+        cumTu: 'Cụm từ thường gặp',
+        mauGioiTu: 'Đi với giới từ',
+        nguonPhienAm: 'Phiên âm: Wiktionary, CC BY-SA 4.0',
     },
     traTu: {
         oTim: 'Tra từ tiếng Đức, Việt, Anh hoặc Trung',

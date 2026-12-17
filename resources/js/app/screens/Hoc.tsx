@@ -29,6 +29,8 @@ import { tGhep } from '../i18n/ghep';
 import { CardL } from './hoc/CardL';
 import { Empty, Header, Summary, ketQua, useGhiLuot, useMuiGio, useTieuDiemThe, type CardProps, type Done } from './hoc/chung';
 import { PhienLuyen } from './hoc/PhienLuyen';
+import { cacNghiaHien } from '../lib/luyen';
+import { PhienAm } from '../components/MoRongThe';
 
 export { sessionLine } from './hoc/chung';
 
@@ -321,7 +323,7 @@ function CardCu(props: CardProps) {
     const [bayGio] = useState(() => Math.floor(Date.now() / 1000));
     const example = card.example;
     const { revealRef, answerRef } = useTieuDiemThe(revealed, focusReveal, !!reviewing);
-    const nghia = (['vi', 'en', 'zh'] as const).filter((l) => langs[l] && card.meanings[l]);
+    const nghia = cacNghiaHien(card, langs);
 
     return (
         <>
@@ -365,6 +367,7 @@ function CardCu(props: CardProps) {
 
                             {revealed && (
                                 <div ref={answerRef} tabIndex={-1} aria-label={t('hoc.dapAn')} className="lb-reveal mt-6 border-t border-dashed border-line-strong pt-5">
+                                    <PhienAm ipa={card.ipa ?? null} nho className="mb-2" />
                                     {nghia.map((l, i) => (
                                         <p key={l} lang={l} className={i === 0 ? 'text-title font-bold' : `mt-1 text-ink-2 ${l === 'zh' ? 'font-zh' : ''}`}>
                                             {card.meanings[l]}

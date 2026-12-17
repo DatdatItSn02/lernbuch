@@ -5,11 +5,13 @@ import { DongDang, TuDuc } from '../components/Article';
 import { Sheet } from '../components/Shell';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
 import { api } from '../lib/api';
+import { nghiaChinh } from '../lib/luyen';
 import { truyVan, type DemSoTay, type PhanTrang, type SoTay as SoTayApi, type TheSoTay } from '../lib/noiDung';
 import { suaHoacCho } from '../lib/ghiSau';
 import { quenDaTai, useApi } from '../lib/useApi';
 import { useTitle } from '../lib/useTitle';
 import { so, t, type Khoa } from '../i18n';
+import { useStore } from '../state/store';
 import { useTaiKhoan } from '../state/taiKhoan';
 import { CauSai } from './soTay/CauSai';
 import { laGiaoDienL } from '../lib/giaoDien';
@@ -34,6 +36,7 @@ export function SoTay() {
     const cauSai = loc === 'cau-sai';
     const tamNgung = loc === 'tam-ngung';
     const { toi } = useTaiKhoan();
+    const { settings } = useStore();
     const khach = toi?.guest === true;
     const [baoHocLai, setBaoHocLai] = useState<string | null>(null);
     const tim = params.get('tim') ?? '';
@@ -174,7 +177,7 @@ export function SoTay() {
                                     <span className="ml-2 text-label text-ink-2">
                                         <DongDang the={the} />
                                     </span>
-                                    {the.meanings.vi && <span className="block break-words">{the.meanings.vi}</span>}
+                                    {nghiaChinh(the, settings.langs) && <span className="block break-words">{nghiaChinh(the, settings.langs)}</span>}
                                     {the.bookmark.note && (
                                         <p className="mt-1 font-hand text-hand break-words whitespace-pre-line text-ink-2">
                                             <span className="sr-only">{t('soTay.ghiChuRieng')} </span>

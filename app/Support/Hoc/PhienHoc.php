@@ -570,11 +570,15 @@ final class PhienHoc
         [$nghia, $giai] = NoiDung::nghiaVaGiaiThich(array_map('intval', array_keys($kho + array_column($the, null, 'id'))));
         $ra = [];
 
+        // Đức–Anh đợt 1: so nghĩa chính theo tiếng giao diện (thẻ chỉ có nghĩa en vẫn có đáp án nhiễu khác nghĩa)
+        $chinh = array_map(fn (array $n) => NoiDung::nghiaChinh($n), $nghia);
+
         foreach ($the as $t) {
             $id = (int) $t->id;
+            $nghiaT = $chinh[$id] ?? '';
             $hopLe = fn (stdClass $x) => (int) $x->id !== $id && $x->collection === $t->collection
                 && mb_strtolower((string) $x->front) !== mb_strtolower((string) $t->front)
-                && ($nghia[(int) $x->id]['vi'] ?? null) !== ($nghia[$id]['vi'] ?? '');
+                && ($chinh[(int) $x->id] ?? '') !== '' && mb_strtolower($chinh[(int) $x->id]) !== mb_strtolower($nghiaT);
             $cungLoaiTu = array_filter($kho, fn (stdClass $x) => $hopLe($x) && $x->pos === $t->pos);
             $cungChuDe = array_filter($cungLoaiTu, fn (stdClass $x) => (int) $x->topic_id === (int) $t->topic_id);
             $chon = [...self::tron($cungChuDe), ...self::tron(array_diff_key($cungLoaiTu, $cungChuDe))];

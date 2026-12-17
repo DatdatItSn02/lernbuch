@@ -35,6 +35,7 @@ import { t, type Khoa } from '../../i18n';
 import { BaoKetQua, Empty, Header, NutDay, Summary, ketQua, laGo, laNut, phimNghe, useGhiLuot, useLucHien, useMuiGio, useTieuDiemTiep, type Done } from './chung';
 import { flushSync } from 'react-dom';
 import { KhungTheL } from './KhungTheL';
+import { PhienAm } from '../../components/MoRongThe';
 
 /** Thẻ sai quay lại trong phiên tối đa chừng này lần (để luyện, không tính vào tiến độ). */
 const MAX_ON_LAI = 2;
@@ -207,6 +208,7 @@ function DapAnThe({ the, langs, hienTu = true, sai = false, coGiaiThich = true }
                     <TuDuc the={the} />
                 </p>
             )}
+            {hienTu && <PhienAm ipa={the.ipa ?? null} nho />}
             {l ? (
                 <DangTungDong the={the} />
             ) : (

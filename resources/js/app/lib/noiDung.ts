@@ -34,6 +34,8 @@ export type TheTomTat = {
     box?: number;
     /** Việc từ, nghe, đọc C2: lời giải thích theo tiếng giao diện; chỉ có khi thẻ có. */
     explain?: string;
+    /** Đức–Anh đợt 1: phiên âm IPA (không có dấu /), chỉ có khi thẻ có. */
+    ipa?: string;
 };
 
 export type DemCap = { level: number; count: number };

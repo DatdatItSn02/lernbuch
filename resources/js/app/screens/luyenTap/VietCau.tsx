@@ -8,8 +8,10 @@ import { t } from '../../i18n';
 import { coTabAi, GIOI_HAN, vietCau, type KetQuaCau } from '../../lib/ai';
 import { laGiaoDienL } from '../../lib/giaoDien';
 import type { TheTomTat } from '../../lib/noiDung';
+import { nghiaChinh } from '../../lib/luyen';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
+import { useStore } from '../../state/store';
 import { useTaiKhoan } from '../../state/taiKhoan';
 import { KhongThay } from '../KhongThay';
 
@@ -89,6 +91,8 @@ function MotTu({ the, tienDo, cuoi, onTiep }: { the: TheTomTat; tienDo: string; 
     const [chu, setChu] = useState('');
     const { kq, dangHoi, loi, hoi, thuLai } = useHoiAi<Awaited<ReturnType<typeof vietCau>>>();
     const d = kq?.data;
+    const { settings } = useStore();
+    const nghia = nghiaChinh(the, settings.langs);
 
     return (
         <div>
@@ -96,7 +100,7 @@ function MotTu({ the, tienDo, cuoi, onTiep }: { the: TheTomTat; tienDo: string; 
             <p lang="de" className="mt-1 text-headline font-bold">
                 {the.front}
             </p>
-            {the.meanings.vi && <p className="text-ink-2">{the.meanings.vi}</p>}
+            {nghia && <p className="text-ink-2">{nghia}</p>}
             <div className="mt-4">
                 <OHoiAi
                     nhan={t('ai.vietCau.nhan', { tu: the.front })}

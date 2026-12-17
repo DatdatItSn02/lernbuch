@@ -788,6 +788,10 @@ export const en: TuDien = {
         tamNgungThe: 'Suspend this card',
         hocLaiThe: 'Resume this card',
         tamNgungMoTa: 'A suspended card is left out of sessions and is never due.',
+        phienAm: 'Pronunciation: {ipa}',
+        cumTu: 'Common phrases',
+        mauGioiTu: 'With prepositions',
+        nguonPhienAm: 'Pronunciation: Wiktionary, CC BY-SA 4.0',
     },
     traTu: {
         oTim: 'Look up a word in German, Vietnamese, English or Chinese',

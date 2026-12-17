@@ -9,6 +9,8 @@ import { CauBamDuoc } from '../components/CauBamDuoc';
 import { Sheet } from '../components/Shell';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
 import { api } from '../lib/api';
+import { nghiaChinh } from '../lib/luyen';
+import { docMoRong, KhoiMoRong, NguonPhienAm, PhienAm } from '../components/MoRongThe';
 import { coTabAi } from '../lib/ai';
 import { laGiaoDienL } from '../lib/giaoDien';
 import { tenLoaiTu, type MaoTu, type SoTay, type TheChiTiet } from '../lib/noiDung';
@@ -119,10 +121,15 @@ function WordSheet({ id }: { id: string }) {
     };
 
     const l = laGiaoDienL();
+    const moRong = docMoRong(word.extra);
     const tieuDe = (
-        <h1 className={`${word.front.length > 30 ? 'text-headline' : 'text-display'} font-extrabold break-words`}>
-                                <TuDuc the={word} />
-                            </h1>
+        <>
+            <h1 className={`${word.front.length > 30 ? 'text-headline' : 'text-display'} font-extrabold break-words`}>
+                <TuDuc the={word} />
+            </h1>
+            <PhienAm ipa={moRong.ipa} />
+            <NguonPhienAm m={moRong} />
+        </>
     );
     const nutSao = (
         <button
@@ -312,6 +319,10 @@ function MeaningTab({ word }: { word: TheChiTiet }) {
     const { settings, dispatch } = useStore();
     const langs = settings.langs;
     const none = !langs.vi && !langs.en && !langs.zh;
+    // Đức–Anh đợt 1: thẻ không có nghĩa ở tiếng nào đang bật (vd chỉ có nghĩa Anh, đang bật tiếng Việt) vẫn hiện nghĩa chính
+    const coNghiaBat = (['vi', 'en', 'zh'] as const).some((x) => langs[x] && word.meanings[x]);
+    const nghiaChinhThe = nghiaChinh(word, langs);
+    const langNghiaChinh = (['vi', 'en', 'zh'] as const).find((x) => word.meanings[x] === nghiaChinhThe);
     const toggle = (id: Lang) => dispatch({ type: 'settings', patch: { langs: { ...langs, [id]: !langs[id] } } });
     return (
         <>
@@ -356,8 +367,14 @@ function MeaningTab({ word }: { word: TheChiTiet }) {
                     </div>
                 )}
             </dl>
+            {!none && !coNghiaBat && nghiaChinhThe && (
+                <p lang={langNghiaChinh} className="mt-4 text-title font-bold" data-nghia-chinh>
+                    {nghiaChinhThe}
+                </p>
+            )}
             {none && <p className="mt-4 text-ink-2">{t('theTu.tatNghia')}</p>}
             <GiaiThich chu={word.explain} className="mt-4" />
+            <KhoiMoRong m={docMoRong(word.extra)} />
 
             {word.note && (
                 <>
