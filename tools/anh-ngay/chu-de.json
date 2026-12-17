@@ -1,6 +1,6 @@
 {
   "ghi_chu": "Từ khoá tìm ảnh cho bộ 100 ảnh mỗi ngày (giao diện L, việc 3b). Mỗi dòng một chủ đề đời thường; tim.py lấy tối đa 'moi_chu_de' ảnh CC0 hoặc phạm vi công cộng, ngang, rộng từ 2000px.",
-  "moi_chu_de": 5,
+  "moi_chu_de": 6,
   "chu_de": [
     "bakery bread", "breakfast table", "coffee cup cafe", "kitchen", "vegetables market", "fruit market", "cheese", "pretzel",
     "cake", "soup bowl", "restaurant table", "beer garden", "train station", "train", "tram city", "bus stop", "bicycle street",

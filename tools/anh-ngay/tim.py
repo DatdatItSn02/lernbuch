@@ -42,18 +42,41 @@ def giay_phep_duoc(meta: dict) -> str | None:
     return ten if ten.lower().startswith(GIAY_PHEP_DUOC) else None
 
 
+# Bỏ ảnh đồ vật chụp trong bảo tàng, bản đồ, ảnh tư liệu cũ
+TU_BO = ("museum", "metropolitan", "rijksmuseum", "cleveland", "brooklyn", "smithsonian", "map", "postcard", "stereo", "lantern slide",
+         "negative", "drawing", "painting", "engraving", "poster", "plate ", "bowl ")
+CACH_TIM = (
+    'insource:"unsplash.com" filetype:bitmap filew:>1999',  # ảnh gốc Unsplash trên Commons (CC0 thời đó)
+    'insource:"pexels.com" filetype:bitmap filew:>1999',
+    "filetype:bitmap filew:>1999 haswbstatement:P275=Q6938433",
+)
+
+
+def nam_chup(meta: dict) -> int | None:
+    import re
+
+    m = re.search(r"(1[89]\d\d|20\d\d)", meta.get("DateTimeOriginal", {}).get("value") or "")
+    return int(m.group(1)) if m else None
+
+
 def tim(chu_de: str, toi_da: int) -> list[dict]:
-    kq = goi({
-        "action": "query", "generator": "search", "gsrnamespace": 6, "gsrlimit": 40,
-        "gsrsearch": f"{chu_de} filetype:bitmap filew:>1999 haswbstatement:P275=Q6938433|P6216=Q19652",
-        "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 2400,
-    })
+    trang = []
+    for cach in CACH_TIM:
+        kq = goi({
+            "action": "query", "generator": "search", "gsrnamespace": 6, "gsrlimit": 50, "gsrsearch": f"{chu_de} {cach}",
+            "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 2400,
+        })
+        trang += sorted(kq.get("query", {}).get("pages", []), key=lambda p: p.get("index", 0))
+        time.sleep(0.3)
     ra = []
-    for tr in sorted(kq.get("query", {}).get("pages", []), key=lambda p: p.get("index", 0)):
+    for tr in trang:
+        if any(t in tr["title"].lower() for t in TU_BO):
+            continue
         ii = (tr.get("imageinfo") or [{}])[0]
         w, h = ii.get("width", 0), ii.get("height", 0)
         gp = giay_phep_duoc(ii.get("extmetadata", {}))
-        if ii.get("mime") != "image/jpeg" or w < 2000 or w < h * 1.3 or w > h * 2.2 or not gp:
+        nam = nam_chup(ii.get("extmetadata", {}))
+        if ii.get("mime") != "image/jpeg" or w < 2000 or w < h * 1.3 or w > h * 2.2 or not gp or (nam is not None and nam < 2005):
             continue
         ra.append({
             "chu_de": chu_de, "tieu_de": tr["title"], "url": ii.get("thumburl") or ii["url"],
@@ -66,11 +89,20 @@ def tim(chu_de: str, toi_da: int) -> list[dict]:
 
 
 def tai_nho(url: str) -> Image.Image | None:
-    try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=40) as r:
-            return Image.open(io.BytesIO(r.read())).convert("RGB")
-    except Exception:  # noqa: BLE001
-        return None
+    for lan in range(4):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=40) as r:
+                return Image.open(io.BytesIO(r.read())).convert("RGB")
+        except Exception:  # noqa: BLE001 - 429 khi tải dồn: chờ rồi thử lại
+            time.sleep(3 * (lan + 1))
+    return None
+
+
+def trang_den(anh: Image.Image) -> bool:
+    """Ảnh gần như không màu (trắng đen, nâu đỏ cũ)."""
+    hsv = anh.resize((64, 40)).convert("HSV")
+    bao_hoa = [p[1] for p in hsv.getdata()]
+    return sum(bao_hoa) / len(bao_hoa) < 35
 
 
 def o_anh(anh: Image.Image, so: int, font: ImageFont.ImageFont) -> Image.Image:
@@ -100,22 +132,29 @@ def main(ra: Path, file_chu_de: Path) -> None:
         print(f"{cd}: tổng {len(ung_vien)}", flush=True)
         time.sleep(0.5)
     font = ImageFont.load_default(size=18)
+    giu = []
+    for a in ung_vien:
+        anh = tai_nho(a["nho"])
+        time.sleep(0.4)
+        if anh is None or trang_den(anh):
+            continue
+        a["so"] = len(giu) + 1
+        a["_anh"] = anh
+        giu.append(a)
+    ung_vien = giu
     to, so_o = None, COT * HANG
     for i, a in enumerate(ung_vien):
         if i % so_o == 0:
             if to is not None:
                 to.save(ra / f"to-{i // so_o:02d}.png")
             to = Image.new("RGB", (COT * (O_RONG + 6), HANG * (O_CAO + 6)), (40, 40, 40))
-        anh = tai_nho(a["nho"])
-        if anh is None:
-            a["loi"] = "không tải được ảnh nhỏ"
-            continue
+        anh = a.pop("_anh")
         k = i % so_o
         to.paste(o_anh(anh, a["so"], font), ((k % COT) * (O_RONG + 6), (k // COT) * (O_CAO + 6)))
     if to is not None:
         to.save(ra / f"to-{(len(ung_vien) - 1) // so_o + 1:02d}.png")
     (ra / "ung-vien.json").write_text(json.dumps(ung_vien, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"KẾT QUẢ: {len(ung_vien)} ảnh ứng viên, {sum(1 for a in ung_vien if 'loi' in a)} ảnh nhỏ không tải được")
+    print(f"KẾT QUẢ: {len(ung_vien)} ảnh ứng viên (đã bỏ ảnh trắng đen và ảnh không tải được)")
 
 
 if __name__ == "__main__":
