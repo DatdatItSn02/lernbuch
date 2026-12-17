@@ -1,0 +1,113 @@
+workflow: nap-anh  job: nap-anh  status: success
+commit: 6a1ea49e3bbcee108434f529d9a0397377487658  ref: main  run: 50021930531
+
+
+----- cuối log -----
+== app:nap-anh-ngay (ghi), bản 20261217093148-6a1ea49
+GD: co
++------------------------+----------+---------+
+| Mã                     | Kết quả  | Ghi chú |
++------------------------+----------+---------+
+| suong-som-bayern       | cập nhật |         |
+| quay-banh-mi           | tạo mới  |         |
+| bang-gia-banh-mi       | tạo mới  |         |
+| o-banh-chua            | tạo mới  |         |
+| ban-an-sang            | tạo mới  |         |
+| banh-sung-bo           | tạo mới  |         |
+| doc-sach-buoi-sang     | tạo mới  |         |
+| dia-salad              | tạo mới  |         |
+| ban-quan-ca-phe        | tạo mới  |         |
+| tach-ca-phe            | tạo mới  |         |
+| choi-game              | tạo mới  |         |
+| rau-ngoai-cho          | tạo mới  |         |
+| sap-hoa-qua            | tạo mới  |         |
+| dau-tay                | tạo mới  |         |
+| can-hoa-qua            | tạo mới  |         |
+| quay-rau-cu            | tạo mới  |         |
+| pho-mat-va-nho         | tạo mới  |         |
+| cua-hang-pho-mat       | tạo mới  |         |
+| banh-mi-nuong          | tạo mới  |         |
+| banh-xoan              | tạo mới  |         |
+| may-tren-thanh-pho     | tạo mới  |         |
+| banh-quy-socola        | tạo mới  |         |
+| ghe-sofa               | tạo mới  |         |
+| mon-an-chay            | tạo mới  |         |
+| tau-dien-tren-pho      | tạo mới  |         |
+| tau-dien-vang          | tạo mới  |         |
+| pho-thanh-pho          | tạo mới  |         |
+| duong-xe-dap           | tạo mới  |         |
+| duong-qua-rung         | tạo mới  |         |
+| phong-cho-san-bay      | tạo mới  |         |
+| canh-dong-tulip        | tạo mới  |         |
+| bo-bien-co-thuyen      | tạo mới  |         |
+| ca-voi                 | tạo mới  |         |
+| tau-ven-song           | tạo mới  |         |
+| cau-treo               | tạo mới  |         |
+| pho-co-luc-toi         | tạo mới  |         |
+| quang-truong           | tạo mới  |         |
+| toa-thi-chinh          | tạo mới  |         |
+| nha-go-xanh            | tạo mới  |         |
+| nha-gach-cu            | tạo mới  |         |
+| lau-dai-neuschwanstein | tạo mới  |         |
+| day-nha-pho            | tạo mới  |         |
+| lang-nho               | tạo mới  |         |
+| dan-cuu                | tạo mới  |         |
+| con-cuu                | tạo mới  |         |
+| hai-con-ngua           | tạo mới  |         |
+| ngua-trong-suong       | tạo mới  |         |
+| meo-ngu                | tạo mới  |         |
+| meo-va-cua-so          | tạo mới  |         |
+| duong-mon-trong-rung   | tạo mới  |         |
+| ho-giua-nui            | tạo mới  |         |
+| nui-in-bong            | tạo mới  |         |
+| dong-co-duoi-nui       | tạo mới  |         |
+| bai-bien-o-du          | tạo mới  |         |
+| ben-thuyen             | tạo mới  |         |
+| bai-cat-vang           | tạo mới  |         |
+| hoa-sen                | tạo mới  |         |
+| hang-rao-dong-co       | tạo mới  |         |
+| canh-dong-cai          | tạo mới  |         |
+| hoa-huong-duong        | tạo mới  |         |
+| bong-huong-duong       | tạo mới  |         |
+| la-roi-mua-thu         | tạo mới  |         |
+| ghe-go-mua-thu         | tạo mới  |         |
+| nui-tuyet              | tạo mới  |         |
+| cao-tuyet              | tạo mới  |         |
+| vuon-nhat              | tạo mới  |         |
+| xem-bong-da            | tạo mới  |         |
+| nha-ben-duong          | tạo mới  |         |
+| ao-phong               | tạo mới  |         |
+| giay-da                | tạo mới  |         |
+| anh-tren-tuong         | tạo mới  |         |
+| phong-khach            | tạo mới  |         |
+| can-phong-cu           | tạo mới  |         |
+| phong-an               | tạo mới  |         |
+| phong-ngu-co           | tạo mới  |         |
+| giuong-hong            | tạo mới  |         |
+| phong-tam              | tạo mới  |         |
+| cua-so-vom             | tạo mới  |         |
+| khung-cua-sang         | tạo mới  |         |
+| nhin-qua-cua-so        | tạo mới  |         |
+| bo-bien-thanh-pho      | tạo mới  |         |
+| san-tennis             | tạo mới  |         |
+| san-quan-vot-xanh      | tạo mới  |         |
+| di-bo-hoang-hon        | tạo mới  |         |
+| ho-va-rung             | tạo mới  |         |
+| rung-trong-suong       | tạo mới  |         |
+| leu-cam-trai           | tạo mới  |         |
+| ba-chiec-leu           | tạo mới  |         |
+| leu-tren-doi           | tạo mới  |         |
+| may-pha-ca-phe         | tạo mới  |         |
+| phim-dan               | tạo mới  |         |
+| choi-piano             | tạo mới  |         |
+| thuy-phi-co            | tạo mới  |         |
+| chim-co-do             | tạo mới  |         |
+| gio-tao                | tạo mới  |         |
+| nha-tho-lang           | tạo mới  |         |
+| lang-va-vuon-nho       | tạo mới  |         |
+| chum-nho               | tạo mới  |         |
+| may-keo                | tạo mới  |         |
+| canh-dong-xanh         | tạo mới  |         |
++------------------------+----------+---------+
+Tạo mới 99, cập nhật 1, bỏ qua 0. Kho ảnh dùng 69.3 trên 200 MB.
+data-tu-anh: 1; ảnh /anh-ngay/p1-hiw9bjus-1920.jpg trả 200
