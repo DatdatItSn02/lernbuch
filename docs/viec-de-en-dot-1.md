@@ -216,7 +216,7 @@ IPA lấy từ Wiktionary (CC BY-SA 4.0): phải ghi công ở chỗ người h�
 - [x] 3. C. Đẩy lần 1.
 - [x] 4. B1, B3.
 - [x] 5. D. Đẩy lần 2.
-- [ ] 6. A2 app, B2 (khi 8 file đã được nhả).
+- [x] 6. A2 app, B2 (khi 8 file đã được nhả).
 - [x] 7. Kiểm chung, tài liệu. Đẩy lần 3.
 
 Mỗi bước xong thì commit và tích ô.
@@ -231,11 +231,11 @@ Mỗi bước xong thì commit và tích ô.
 
 (Opus ghi ở đây những chỗ làm khác file này và lý do.)
 
-- **Bước 6 chưa làm** (17/12): 8 file app và `PhienHoc.php` vẫn do phiên Giao diện L giữ. Còn lại: `PhienHoc.php` dòng 577 (đáp án nhiễu so nghĩa `['vi']`) dùng `NoiDung::nghiaChinh`; ba màn dùng `nghiaChinh`; IPA, cụm từ, mẫu giới từ và dòng ghi công Wiktionary trên Thẻ từ; test trình duyệt mục 5. Vì vậy `tests/Feature/PhienHocNghiaAnhTest.php` chưa viết.
+- **Bước 6 làm 17/12** sau khi Giao diện L nhả file: `PhienHoc.php` so đáp án nhiễu theo `NoiDung::nghiaChinh` (bỏ cả đáp án nhiễu không có nghĩa nào, so không phân biệt hoa thường); `components/MoRongThe.tsx` (`docMoRong`, `PhienAm`, `NguonPhienAm`, `KhoiMoRong`); dòng ghi công hiện khi `ipa_source` có chữ `wiktionary` (dữ liệu thật có `dewiktionary` và `enwiktionary_full_match`); Flashcard dùng `cacNghiaHien` (lib/luyen.ts) nên thẻ chỉ có nghĩa Anh không còn báo "đang tắt nghĩa". Test: `PhienHocNghiaAnhTest.php`, `components/MoRongThe.test.tsx`. **Chưa làm**: test trình duyệt ở mục 5 (Vitest đã phủ các khối; Thẻ từ có dữ liệu thật trên web để xem).
 - `base_lang` ở quản trị Ngữ pháp và Bộ bài tập chỉ để xem (ô khoá): hai trang đó không có nút tạo, bài và bộ đến từ lệnh nhập.
 - Còn 30 chỗ `['vi']` trong `app/` (đếm bằng grep): phần lớn là khoá tên ở bộ nhập cũ, tên tiếng, dữ liệu Nghe; chỗ chọn nghĩa cho người học chỉ còn `PhienHoc.php` 577.
 - Bộ nhập cũ `app:nhap-lernbuch` không lưu trữ chủ đề `lw-…` và thẻ `lw-…` (nếu không, nhập lại Lernbuch sẽ ẩn hết từ Đức–Anh).
 - Nguồn mặc định chỉ được tạo khi file sạch và có `--ghi` (chạy thử báo "sẽ tạo").
 - Thêm `BaiTap::idTheoSlug`: phiên luyện theo slug lấy một bộ theo tiếng giao diện, không trộn hai bộ cùng slug.
 - Câu của bộ `en` không qua kho bản dịch (`mt` = false, `vi` = []), như khối của bài ngữ pháp `en`.
-
+- Việc 55 làm 17/12 theo lời người dùng: dữ liệu `raw_v7` lấy từ thư mục DU LIEU WEB đã kết nối, nén thành `raw_v7.tar.gz` đẩy lên nhánh `work/raw-lernweb` (nhánh chỉ có file này, không chạy CI); workflow `nhap-lernweb` thêm bước chép từ nhánh đó. Chạy thử rồi ghi trên web thật: 6 cấp, 78 chương và gói từ, 264 bài, 8.495 thẻ mới, hai nguồn vừa tạo, không lỗi. Rồi chạy `audio` `tao-het` giọng `de_DE-kerstin-low` (giọng của lần trước).
