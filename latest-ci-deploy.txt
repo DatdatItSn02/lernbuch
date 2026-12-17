@@ -1,8 +1,8 @@
 workflow: ci  job: deploy  status: success
-commit: a875f620a32ce33673387f9b02a354528e2fbeb0  ref: main  run: 49972643122
+commit: d470c8275d5393e007359b428461680940b92f0e  ref: main  run: 49983832210
 
-✔ Web đã chạy bản 20261217042444-a875f62 sau khoảng 0 giây
-✔ /up trả 200 (20261217042444-a875f62)
+✔ Web đã chạy bản 20261217055144-d470c82 sau khoảng 0 giây
+✔ /up trả 200 (20261217055144-d470c82)
 
 ----- cuối log -----
 fony/mailer (v8.2.2)
@@ -419,16 +419,16 @@ public/build/assets/main-DuBXNpHb.js                                          68
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 1.50s[39m
--rw-r--r-- 1 runner runner 21M Dec 17 04:24 /tmp/20261217042444-a875f62.tgz
+[32m✓ built in 1.58s[39m
+-rw-r--r-- 1 runner runner 21M Dec 17 05:51 /tmp/20261217055144-d470c82.tgz
 Trước deploy: /up trả 200
-Bản đang chạy: 20261216020243-3ae6885
-Dung lượng: 130M	releases/20261216003031-dabd2b9
+Bản đang chạy: 20261217042444-a875f62
 Dung lượng: 130M	releases/20261216020243-3ae6885
+Dung lượng: 131M	releases/20261217042444-a875f62
 Dung lượng: 30M	shared
 Dung lượng: 30M	.
-Nhịp trong 10 phút qua: 9/10 (cần ít nhất 9).
-== Giải nén 20261217042444-a875f62
+Nhịp trong 10 phút qua: 8/10 (cần ít nhất 9).
+== Giải nén 20261217055144-d470c82
 == Cập nhật .env (giữ APP_KEY cũ)
 == Sao lưu database (khi có migration mới, giữ 7 bản)
 Không có migration mới, không sao lưu
@@ -444,24 +444,24 @@ Không có migration mới, không sao lưu
 
    INFO  Caching framework bootstrap, configuration, and metadata.  
 
-  config ........................................................ 96.23ms DONE
-  events ......................................................... 4.31ms DONE
-  routes ........................................................ 89.14ms DONE
-  views ........................................................ 863.04ms DONE
-  blade-icons .................................................... 4.73ms DONE
-  filament ...................................................... 10.08ms DONE
+  config ........................................................ 77.33ms DONE
+  events ......................................................... 4.85ms DONE
+  routes ........................................................ 88.88ms DONE
+  views ........................................................ 748.87ms DONE
+  blade-icons .................................................... 3.92ms DONE
+  filament ....................................................... 7.27ms DONE
 
-== Đổi current sang 20261217042444-a875f62
+== Đổi current sang 20261217055144-d470c82
 
    INFO  Broadcasting queue restart signal.  
 
 == Giữ 2 bản gần nhất (và luôn giữ bản tốt gần nhất, bản vừa chạy trước, để còn chỗ quay lại)
 == Dung lượng (gói Free: 1 GB tính chung file, mail và database)
 Thư mục app: 320M
-Cả thư mục nhà: 328M
+Cả thư mục nhà: 329M
 Database: 12.6M (116 bảng)
 Nội dung: 0 thẻ, 0 chủ đề nhỏ, 0 bài ngữ pháp, 0 câu bài tập, 0 động từ, 0 file audio
 Sao lưu: 7 bản, 22.8 MB
-Xong: 20261217042444-a875f62
-✔ Web đã chạy bản 20261217042444-a875f62 sau khoảng 0 giây
-✔ /up trả 200 (20261217042444-a875f62)
+Xong: 20261217055144-d470c82
+✔ Web đã chạy bản 20261217055144-d470c82 sau khoảng 0 giây
+✔ /up trả 200 (20261217055144-d470c82)
