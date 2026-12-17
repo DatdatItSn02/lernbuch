@@ -1366,7 +1366,7 @@ dat	pest	-	tests/Feature/LoiThoaiTest.php	ký tự điều khiển bị bỏ; xu
 dat	pest	-	tests/Feature/LuyenTapApiTest.php	danh sách ngữ pháp: bài theo thứ tự giáo trình, kèm chương và số câu bài tập; bài nháp không hiện
 dat	pest	-	tests/Feature/LuyenTapApiTest.php	một bài ngữ pháp: khối nội dung, bộ bài tập của bài, bài trước và bài sau cùng loại
 dat	pest	-	tests/Feature/LuyenTapApiTest.php	bài nháp, bài không có, slug lạ thì 404; chưa đăng nhập thì 401
-hong	pest	-	tests/Feature/LuyenTapApiTest.php	danh sách bộ bài: theo thứ tự, kèm bài ngữ pháp, chương, số câu; bộ nháp và câu nháp không tính
+dat	pest	-	tests/Feature/LuyenTapApiTest.php	danh sách bộ bài: theo thứ tự, kèm bài ngữ pháp, chương, số câu; bộ nháp và câu nháp không tính
 dat	pest	-	tests/Feature/LuyenTapApiTest.php	phiên theo bộ có thứ tự: đúng thứ tự trong bộ, đủ thông tin để làm và chấm 4 dạng câu
 dat	pest	-	tests/Feature/LuyenTapApiTest.php	trắc nghiệm: lựa chọn đủ và trộn; đáp án lưu khác lựa chọn chỉ ở hoa thường thì dùng chữ của lựa chọn; "fixed" giữ thứ tự
 dat	pest	-	tests/Feature/LuyenTapApiTest.php	Luyện nhanh: không lấy bộ Ôn tập; lọc cấp thì bộ không có cấp (Số nhiều) hợp mọi cấp; n từ 3 đến 60
@@ -1572,14 +1572,14 @@ dat	pest	-	tests/Feature/NhapLernbuchTest.php	kiểm từ đơn của Từ vựn
 dat	pest	-	tests/Feature/NhapLernbuchTest.php	chạy lại bộ nhập Lernbuch cũ sau một lượt nhập file mới: nội dung của lượt nhập vẫn hiện, kể cả nguồn "chưa rõ quyền"
 dat	pest	-	tests/Feature/NhapLernwebTuVungTest.php	chạy thử: đọc đủ, đếm theo cấp, cảnh báo loại từ lạ; không ghi dòng nào, không tạo nguồn
 dat	pest	-	tests/Feature/NhapLernwebTuVungTest.php	--ghi: hai nguồn mặc định, cây ba tầng, thẻ đã xuất bản với nghĩa en, câu ví dụ, extra, dạng từ, card_count; nhật ký
-hong	pest	-	tests/Feature/NhapLernwebTuVungTest.php	chạy lần hai: không tạo gì, tất cả giữ nguyên, nguồn không nhân đôi; đổi một nghĩa thì đúng một thẻ sửa, tăng version
-hong	pest	-	tests/Feature/NhapLernwebTuVungTest.php	--ban-nhap ghi nháp; chạy lại không --ban-nhap thì xuất bản; đã xuất bản thì --ban-nhap không kéo về nháp
+dat	pest	-	tests/Feature/NhapLernwebTuVungTest.php	chạy lần hai: không tạo gì, tất cả giữ nguyên, nguồn không nhân đôi; đổi một nghĩa thì đúng một thẻ sửa, tăng version
+dat	pest	-	tests/Feature/NhapLernwebTuVungTest.php	--ban-nhap ghi nháp; chạy lại không --ban-nhap thì xuất bản; đã xuất bản thì --ban-nhap không kéo về nháp
 dat	pest	-	tests/Feature/NhapLernwebTuVungTest.php	nguồn lernweb-kurs có sẵn với quyền chưa rõ: không ghi đè, thẻ nháp, có cảnh báo
-hong	pest	-	tests/Feature/NhapLernwebTuVungTest.php	một bản ghi hỏng thì mã 1, không ghi gì with data set "dataset "thiếu nghĩa""
-hong	pest	-	tests/Feature/NhapLernwebTuVungTest.php	một bản ghi hỏng thì mã 1, không ghi gì with data set "dataset "cấp lạ""
-hong	pest	-	tests/Feature/NhapLernwebTuVungTest.php	một bản ghi hỏng thì mã 1, không ghi gì with data set "dataset "form_id trùng""
-hong	pest	-	tests/Feature/NhapLernwebTuVungTest.php	một bản ghi hỏng thì mã 1, không ghi gì with data set "dataset "bài không có trong file chương""
-hong	pest	-	tests/Feature/NhapLernwebTuVungTest.php	một bản ghi hỏng thì mã 1, không ghi gì with data set "dataset "câu ví dụ quá dài""
+dat	pest	-	tests/Feature/NhapLernwebTuVungTest.php	một bản ghi hỏng thì mã 1, không ghi gì with data set "dataset "thiếu nghĩa""
+dat	pest	-	tests/Feature/NhapLernwebTuVungTest.php	một bản ghi hỏng thì mã 1, không ghi gì with data set "dataset "cấp lạ""
+dat	pest	-	tests/Feature/NhapLernwebTuVungTest.php	một bản ghi hỏng thì mã 1, không ghi gì with data set "dataset "form_id trùng""
+dat	pest	-	tests/Feature/NhapLernwebTuVungTest.php	một bản ghi hỏng thì mã 1, không ghi gì with data set "dataset "bài không có trong file chương""
+dat	pest	-	tests/Feature/NhapLernwebTuVungTest.php	một bản ghi hỏng thì mã 1, không ghi gì with data set "dataset "câu ví dụ quá dài""
 dat	pest	-	tests/Feature/NhapLernwebTuVungTest.php	file có BOM, bản ghi cuối không dấu phẩy: đọc được; JSON hỏng giữa file thì mã 1
 dat	pest	-	tests/Feature/NhapLernwebTuVungTest.php	tham số sai: gói lạ, thư mục sai, mã nguồn lạ thì mã 2
 dat	pest	-	tests/Feature/NhapLernwebTuVungTest.php	thẻ nhập xong học được: phiên Quiz của chủ đề có đủ đáp án, nghĩa tiếng Anh
@@ -1638,10 +1638,10 @@ dat	pest	-	tests/Feature/NoiDungApiTest.php	trang chủ đề lọc theo tiến 
 dat	pest	-	tests/Feature/NoiDungApiTest.php	chủ đề không có, đã ẩn, hay không phải chủ đề nhỏ thì 404 khong_thay
 dat	pest	-	tests/Feature/NoiDungApiTest.php	thẻ từ: nghĩa, câu ví dụ, mẹo, vị trí trong chủ đề, sổ tay của chính mình
 dat	pest	-	tests/Feature/NoiDungApiTest.php	thẻ nháp, thẻ không có, mã sai thì 404; thẻ riêng của người khác cũng 404 (mục tự kiểm 8)
-hong	pest	-	tests/Feature/NoiDungTiengAnhTest.php	bài và bộ tiếng Anh hiện ở thư viện cả hai tiếng giao diện, nguyên văn, có base_lang, không cờ tiếng Việt with data set "('en')"
+dat	pest	-	tests/Feature/NoiDungTiengAnhTest.php	bài và bộ tiếng Anh hiện ở thư viện cả hai tiếng giao diện, nguyên văn, có base_lang, không cờ tiếng Việt with data set "('en')"
 dat	pest	-	tests/Feature/NoiDungTiengAnhTest.php	bài và bộ tiếng Anh hiện ở thư viện cả hai tiếng giao diện, nguyên văn, có base_lang, không cờ tiếng Việt with data set "('vi')"
 dat	pest	-	tests/Feature/NoiDungTiengAnhTest.php	bài tiếng Việt cũ vẫn như trước: giao diện en có cờ vi khi chưa có bản dịch
-hong	pest	-	tests/Feature/NoiDungTiengAnhTest.php	hai bài cùng slug khác tiếng giải thích: mỗi tiếng giao diện lấy đúng bài của mình, không lẫn
+dat	pest	-	tests/Feature/NoiDungTiengAnhTest.php	hai bài cùng slug khác tiếng giải thích: mỗi tiếng giao diện lấy đúng bài của mình, không lẫn
 dat	pest	-	tests/Feature/NoiDungTiengAnhTest.php	bài tiếng Anh nháp hay đã xoá không hiện; slug lạ 404
 dat	pest	-	tests/Feature/PagesTest.php	trả 200 ở /up
 dat	pest	-	tests/Feature/PagesTest.php	trang chủ hiện chữ tiếng Việt có dấu đúng
@@ -1778,7 +1778,7 @@ dat	pest	-	tests/Feature/QuanTriNguoiHocTest.php	chỉ người có quyền qu�
 dat	pest	-	tests/Feature/QuanTriNguoiHocTest.php	nút Lọc của bảng có tên đọc được kèm số bộ lọc đang dùng, như số hiện trên nút (WCAG 2.5.3)
 dat	pest	-	tests/Feature/QuanTriNguoiHocTest.php	danh sách mở trang người học bằng mã ULID (không bằng id); nhãn tiếng Việt chỉ viết hoa chữ đầu
 dat	pest	-	tests/Feature/QuanTriNoiDungTest.php	trang nội dung cần quyền sửa nội dung; nhật ký thao tác và job lỗi cần quyền cấu hình hệ thống
-hong	pest	-	tests/Feature/QuanTriNoiDungTest.php	sửa thẻ: dạng, nghĩa, câu ví dụ; ghi nhật ký từng phần; tìm được bằng nghĩa mới; biên tập viên không đổi được trạng thái
+dat	pest	-	tests/Feature/QuanTriNoiDungTest.php	sửa thẻ: dạng, nghĩa, câu ví dụ; ghi nhật ký từng phần; tìm được bằng nghĩa mới; biên tập viên không đổi được trạng thái
 dat	pest	-	tests/Feature/QuanTriNoiDungTest.php	người duyệt đổi trạng thái: thẻ ẩn thì người học không thấy, số thẻ của chủ đề đếm lại; thẻ riêng của người học không sửa được
 dat	pest	-	tests/Feature/QuanTriNoiDungTest.php	sửa chủ đề: đổi tên, ghi nhật ký; mã và đường dẫn không đổi
 dat	pest	-	tests/Feature/QuanTriNoiDungTest.php	sửa bài ngữ pháp: nội dung sai dạng thì báo, đúng thì lưu (tăng phiên bản, ghi nhật ký) và app đọc được ngay
