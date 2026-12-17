@@ -1,0 +1,664 @@
+workflow: ci  job: php  status: failure
+commit: 63246a3510bbe0092836aca8f72df6946bda1e35  ref: work/bo-giao-dien-cu  run: 50006181518
+
+✔ Pint (định dạng code)
+✔ composer audit (lỗ hổng đã biết của gói PHP)
+✔ Larastan (phân tích tĩnh)
+✔ Dựng database tham chiếu từ schema.sql
+✔ Migrate lên
+✔ Khớp với schema.sql (0 khác biệt)
+✔ Quy ước LoWo (không khoá ngoại, thời gian số nguyên)
+✔ Migrate xuống hết
+✔ Sau khi xuống chỉ còn bảng migrations
+✔ Migrate lên lại
+✔ Seeder chạy hai lần không nhân đôi
+✔ test_schema.py (cấu trúc và tình huống)
+✔ Test công cụ so khớp và quy ước
+✔ Test trình kiểm file nhập
+✔ Test công cụ audio (giọng được dùng để bán, tên file theo hash)
+✔ Test công cụ tự kiểm G0, G1 (cả trường hợp lỗi)
+✔ Test script deploy trên máy chủ (quay lại, giữ bản, migration hỏng)
+✔ Test tạo .env cho alwaysdata (mật khẩu có ký tự đặc biệt)
+✔ Test công cụ cổng beta (kiểm từ ngoài, chấm ZAP)
+✘ Pest (database lernbuch_test)
+✔ Hiệu năng với dữ liệu cỡ thật (tạo phiên p95 < 150 ms, API khác < 200 ms)
+KẾT QUẢ: 20/21 bước đạt
+✘ lỗi: Pest (database lernbuch_test)
+
+----- cuối log -----
+ture/GiaoDienLenhTest.php[39m:[32m70[39m
+     66▕     $u = User::factory()->create();
+     67▕     $u->assignRole(Role::CAO_NHAT);
+     68▕ 
+     69▕     $this->artisan('app:giao-dien', ['ma' => 'l'])->assertFailed();
+  ➜  70▕     expect(GiaoDien::chung())->toBe('cu');
+     71▕ });
+     72▕
+
+  [33m1   [39m[39;1mtests/Feature/GiaoDienLenhTest.php[39;22m:[39;1m70[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\GiaoDienTest[22m [90m>[39m it chưa có dòng settings: giao diện…    
+[39;1m  Failed asserting that two strings are identical.
+  [39;22m[31m-'cu'[39m[39;1m
+  [39;22m[32m+'l'[39m[39;1m
+  [39;22m
+
+  at [32mtests/Feature/GiaoDienTest.php[39m:[32m39[39m
+     35▕     return preg_match(CO_SKIN_L, $html) === 1;
+     36▕ }
+     37▕ 
+     38▕ it('chưa có dòng settings: giao diện cũ ở mọi trang, không data-skin, màu thanh cũ', function () {
+  ➜  39▕     expect(GiaoDien::chung())->toBe('cu');
+     40▕ 
+     41▕     foreach ([...DUONG_THEO_COOKIE, DUONG_CONG_KHAI] as $duong) {
+     42▕         $html = (string) $this->get($duong)->assertOk()->getContent();
+     43▕         expect(coSkinL($html))->toBeFalse($duong)->and(str_contains($html, 'data-skin'))->toBeFalse($duong);
+
+  [33m1   [39m[39;1mtests/Feature/GiaoDienTest.php[39;22m:[39;1m39[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\GiaoDienTest[22m [90m>[39m it giao diện chung cũ, cookie xem th…   
+[39;1m  Failed asserting that true is false.[39;22m
+
+  at [32mtests/Feature/GiaoDienTest.php[39m:[32m69[39m
+     65▕     foreach (DUONG_THEO_COOKIE as $duong) {
+     66▕         expect(coSkinL((string) $this->get($duong)->assertOk()->getContent()))->toBeTrue($duong);
+     67▕     }
+     68▕ 
+  ➜  69▕     expect(coSkinL((string) $this->get(DUONG_CONG_KHAI)->assertOk()->getContent()))->toBeFalse();
+     70▕ });
+     71▕ 
+     72▕ it('giao diện chung L, cookie xem thử cu: trang thường về giao diện cũ, trang công khai vẫn L', function () {
+     73▕     datDongGiaoDien('l');
+
+  [33m1   [39m[39;1mtests/Feature/GiaoDienTest.php[39;22m:[39;1m69[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\GiaoDienTest[22m [90m>[39m it cookie giá trị lạ thì theo giao d…   
+[39;1m  Failed asserting that true is false.[39;22m
+
+  at [32mtests/Feature/GiaoDienTest.php[39m:[32m86[39m
+     82▕     $this->withUnencryptedCookie(GiaoDien::COOKIE, $la);
+     83▕     expect(coSkinL((string) $this->get('/')->getContent()))->toBeTrue();
+     84▕ 
+     85▕     datDongGiaoDien('cu');
+  ➜  86▕     expect(coSkinL((string) $this->get('/')->getContent()))->toBeFalse();
+     87▕ })->with(['x', '', 'L']);
+     88▕ 
+     89▕ it('dòng settings giá trị lạ thì giao diện cũ', function (mixed $la) {
+     90▕     datDongGiaoDien($la);
+
+  [33m1   [39m[39;1mtests/Feature/GiaoDienTest.php[39;22m:[39;1m86[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\GiaoDienTest[22m [90m>[39m it cookie giá trị lạ thì theo giao d…   
+[39;1m  Failed asserting that true is false.[39;22m
+
+  at [32mtests/Feature/GiaoDienTest.php[39m:[32m86[39m
+     82▕     $this->withUnencryptedCookie(GiaoDien::COOKIE, $la);
+     83▕     expect(coSkinL((string) $this->get('/')->getContent()))->toBeTrue();
+     84▕ 
+     85▕     datDongGiaoDien('cu');
+  ➜  86▕     expect(coSkinL((string) $this->get('/')->getContent()))->toBeFalse();
+     87▕ })->with(['x', '', 'L']);
+     88▕ 
+     89▕ it('dòng settings giá trị lạ thì giao diện cũ', function (mixed $la) {
+     90▕     datDongGiaoDien($la);
+
+  [33m1   [39m[39;1mtests/Feature/GiaoDienTest.php[39;22m:[39;1m86[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\GiaoDienTest[22m [90m>[39m it cookie giá trị lạ thì theo giao d…   
+[39;1m  Failed asserting that true is false.[39;22m
+
+  at [32mtests/Feature/GiaoDienTest.php[39m:[32m86[39m
+     82▕     $this->withUnencryptedCookie(GiaoDien::COOKIE, $la);
+     83▕     expect(coSkinL((string) $this->get('/')->getContent()))->toBeTrue();
+     84▕ 
+     85▕     datDongGiaoDien('cu');
+  ➜  86▕     expect(coSkinL((string) $this->get('/')->getContent()))->toBeFalse();
+     87▕ })->with(['x', '', 'L']);
+     88▕ 
+     89▕ it('dòng settings giá trị lạ thì giao diện cũ', function (mixed $la) {
+     90▕     datDongGiaoDien($la);
+
+  [33m1   [39m[39;1mtests/Feature/GiaoDienTest.php[39;22m:[39;1m86[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\GiaoDienTest[22m [90m>[39m it dòng settings giá trị lạ thì giao…   
+[39;1m  Failed asserting that two strings are identical.
+  [39;22m[31m-'cu'[39m[39;1m
+  [39;22m[32m+'l'[39m[39;1m
+  [39;22m
+
+  at [32mtests/Feature/GiaoDienTest.php[39m:[32m91[39m
+     87▕ })->with(['x', '', 'L']);
+     88▕ 
+     89▕ it('dòng settings giá trị lạ thì giao diện cũ', function (mixed $la) {
+     90▕     datDongGiaoDien($la);
+  ➜  91▕     expect(GiaoDien::chung())->toBe('cu')
+     92▕         ->and(coSkinL((string) $this->get('/')->getContent()))->toBeFalse();
+     93▕ })->with(['xanh', true, null, 'L']);
+     94▕ 
+     95▕ it('GET /giao-dien/{ma}: ghi, xoá cookie; mã lạ 404; chỉ quay về trang trước cùng máy chủ', function () {
+
+  [33m1   [39m[39;1mtests/Feature/GiaoDienTest.php[39;22m:[39;1m91[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\GiaoDienTest[22m [90m>[39m it dòng settings giá trị lạ thì giao…   
+[39;1m  Failed asserting that two strings are identical.
+  [39;22m[31m-'cu'[39m[39;1m
+  [39;22m[32m+'l'[39m[39;1m
+  [39;22m
+
+  at [32mtests/Feature/GiaoDienTest.php[39m:[32m91[39m
+     87▕ })->with(['x', '', 'L']);
+     88▕ 
+     89▕ it('dòng settings giá trị lạ thì giao diện cũ', function (mixed $la) {
+     90▕     datDongGiaoDien($la);
+  ➜  91▕     expect(GiaoDien::chung())->toBe('cu')
+     92▕         ->and(coSkinL((string) $this->get('/')->getContent()))->toBeFalse();
+     93▕ })->with(['xanh', true, null, 'L']);
+     94▕ 
+     95▕ it('GET /giao-dien/{ma}: ghi, xoá cookie; mã lạ 404; chỉ quay về trang trước cùng máy chủ', function () {
+
+  [33m1   [39m[39;1mtests/Feature/GiaoDienTest.php[39;22m:[39;1m91[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\GiaoDienTest[22m [90m>[39m it dòng settings giá trị lạ thì giao…   
+[39;1m  Failed asserting that two strings are identical.
+  [39;22m[31m-'cu'[39m[39;1m
+  [39;22m[32m+'l'[39m[39;1m
+  [39;22m
+
+  at [32mtests/Feature/GiaoDienTest.php[39m:[32m91[39m
+     87▕ })->with(['x', '', 'L']);
+     88▕ 
+     89▕ it('dòng settings giá trị lạ thì giao diện cũ', function (mixed $la) {
+     90▕     datDongGiaoDien($la);
+  ➜  91▕     expect(GiaoDien::chung())->toBe('cu')
+     92▕         ->and(coSkinL((string) $this->get('/')->getContent()))->toBeFalse();
+     93▕ })->with(['xanh', true, null, 'L']);
+     94▕ 
+     95▕ it('GET /giao-dien/{ma}: ghi, xoá cookie; mã lạ 404; chỉ quay về trang trước cùng máy chủ', function () {
+
+  [33m1   [39m[39;1mtests/Feature/GiaoDienTest.php[39;22m:[39;1m91[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\GiaoDienTest[22m [90m>[39m it dòng settings giá trị lạ thì giao…   
+[39;1m  Failed asserting that two strings are identical.
+  [39;22m[31m-'cu'[39m[39;1m
+  [39;22m[32m+'l'[39m[39;1m
+  [39;22m
+
+  at [32mtests/Feature/GiaoDienTest.php[39m:[32m91[39m
+     87▕ })->with(['x', '', 'L']);
+     88▕ 
+     89▕ it('dòng settings giá trị lạ thì giao diện cũ', function (mixed $la) {
+     90▕     datDongGiaoDien($la);
+  ➜  91▕     expect(GiaoDien::chung())->toBe('cu')
+     92▕         ->and(coSkinL((string) $this->get('/')->getContent()))->toBeFalse();
+     93▕ })->with(['xanh', true, null, 'L']);
+     94▕ 
+     95▕ it('GET /giao-dien/{ma}: ghi, xoá cookie; mã lạ 404; chỉ quay về trang trước cùng máy chủ', function () {
+
+  [33m1   [39m[39;1mtests/Feature/GiaoDienTest.php[39;22m:[39;1m91[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\GiaoDienTest[22m [90m>[39m it lưu bằng người không phải quản tr…   
+[39;1m  Failed asserting that 2 is identical to 0.[39;22m
+
+  at [32mtests/Feature/GiaoDienTest.php[39m:[32m116[39m
+    112▕     $this->actingAs($cao, 'web');
+    113▕     GiaoDien::luu('cu', $cao);
+    114▕     GiaoDien::luu('cu', $cao);
+    115▕     expect(DB::table('settings')->where('name', GiaoDien::TEN)->exists())->toBeTrue()
+  ➜ 116▕         ->and(DB::table('audit_logs')->where('action', 'setting.update')->count())->toBe(0);
+    117▕ 
+    118▕     expect(fn () => GiaoDien::luu('xanh', $cao))->toThrow(InvalidArgumentException::class);
+    119▕     expect(GiaoDien::chung())->toBe('cu');
+    120▕ });
+
+  [33m1   [39m[39;1mtests/Feature/GiaoDienTest.php[39;22m:[39;1m116[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\GiaoDienTest[22m [90m>[39m it trang quản trị: quản trị cao nhất…   
+[39;1m  Expected: [39;22m[31m<!DOCTYPE html>\n[39m[39;1m
+  [39;22m[31m<html\n[39m[39;1m
+  [39;22m[31m    lang="vi"\n[39m[39;1m
+  [39;22m[90m... (1972 more lines)[39m[39;1m
+
+  To contain: [39;22m[32mdata-giao-dien="cu"[39m
+
+  at [32mtests/Feature/GiaoDienTest.php[39m:[32m125[39m
+    121▕ 
+    122▕ it('trang quản trị: quản trị cao nhất mở được, bấm nút đổi và ghi nhật ký; bấm lần nữa đổi lại', function () {
+    123▕     $cao = nhanVien(Role::CAO_NHAT, ['name' => 'Quản trị Đạt']);
+    124▕     $this->actingAs($cao, 'web');
+  ➜ 125▕     $this->get('/admin/giao-dien-website')->assertOk()->assertSee('data-giao-dien="cu"', false)->assertSee('/giao-dien/l', false);
+    126▕     $this->get('/admin')->assertSee('Giao diện website');
+    127▕ 
+    128▕     Livewire::test(TrangGiaoDien::class)->assertActionHasLabel('doi', 'Bật giao diện L cho mọi người')->callAction('doi')->assertNotified('Đã bật giao diện L');
+    129▕     expect(GiaoDien::chung())->toBe('l')
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\ManifestTest[22m [90m>[39m it chưa có dòng giao diện: manifest…    
+[39;1m  Failed asserting that two strings are identical.
+  [39;22m[31m-'#2d2364'[39m[39;1m
+  [39;22m[32m+'#161a25'[39m[39;1m
+  [39;22m
+
+  at [32mtests/Feature/ManifestTest.php[39m:[32m26[39m
+     22▕     $r = $this->get('/manifest.webmanifest')->assertOk();
+     23▕     $m = $r->json();
+     24▕ 
+     25▕     expect((string) $r->headers->get('Content-Type'))->toStartWith('application/manifest+json')
+  ➜  26▕         ->and($m['theme_color'])->toBe('#2d2364')
+     27▕         ->and($m['background_color'])->toBe('#f8f9fe')
+     28▕         ->and($m['name'])->toBe('Lernbuch')
+     29▕         ->and($m['start_url'])->toBe('/app')
+     30▕         ->and($m['icons'])->toHaveCount(3);
+
+  [33m1   [39m[39;1mtests/Feature/ManifestTest.php[39;22m:[39;1m26[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\ManifestTest[22m [90m>[39m it giao diện chung cũ, cookie xem th…   
+[39;1m  Failed asserting that two strings are identical.
+  [39;22m[31m-'#2d2364'[39m[39;1m
+  [39;22m[32m+'#161a25'[39m[39;1m
+  [39;22m
+
+  at [32mtests/Feature/ManifestTest.php[39m:[32m44[39m
+     40▕ it('giao diện chung cũ, cookie xem thử L: manifest vẫn theo giao diện chung', function () {
+     41▕     ghiGiaoDienManifest('cu');
+     42▕     $m = $this->withUnencryptedCookie(GiaoDien::COOKIE, 'l')->get('/manifest.webmanifest')->assertOk()->json();
+     43▕ 
+  ➜  44▕     expect($m['theme_color'])->toBe('#2d2364');
+     45▕ });
+     46▕ 
+     47▕ it('dòng giao diện mang giá trị lạ: về màu giao diện cũ, vẫn trả được', function () {
+     48▕     ghiGiaoDienManifest('xanh');
+
+  [33m1   [39m[39;1mtests/Feature/ManifestTest.php[39;22m:[39;1m44[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\ManifestTest[22m [90m>[39m it dòng giao diện mang giá trị lạ: v…   
+[39;1m  Failed asserting that two strings are identical.
+  [39;22m[31m-'#2d2364'[39m[39;1m
+  [39;22m[32m+'#161a25'[39m[39;1m
+  [39;22m
+
+  at [32mtests/Feature/ManifestTest.php[39m:[32m51[39m
+     47▕ it('dòng giao diện mang giá trị lạ: về màu giao diện cũ, vẫn trả được', function () {
+     48▕     ghiGiaoDienManifest('xanh');
+     49▕     $m = $this->get('/manifest.webmanifest')->assertOk()->json();
+     50▕ 
+  ➜  51▕     expect($m['theme_color'])->toBe('#2d2364')->and($m['background_color'])->toBe('#f8f9fe');
+     52▕ });
+     53▕ 
+     54▕ it('không còn file manifest tĩnh trong public/, mẫu trong resources/sw là JSON hợp lệ', function () {
+     55▕     expect(is_file(public_path('manifest.webmanifest')))->toBeFalse()
+
+  [33m1   [39m[39;1mtests/Feature/ManifestTest.php[39;22m:[39;1m51[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NgonNguTest[22m [90m>[39m it trang app học đặt <html lang> theo…   
+[39;1m  Expected: [39;22m[31m<!DOCTYPE html>\n[39m[39;1m
+  [39;22m[31m<html lang="vi" data-skin="l">[39m[31m\n[39m[39;1m
+  [39;22m[31m<head>[39m[31m\n[39m[39;1m
+  [39;22m[90m... (24 more lines)[39m[39;1m
+
+  To contain: [39;22m[32m<html lang="vi">[39m
+
+  at [32mtests/Feature/NgonNguTest.php[39m:[32m22[39m
+     18▕ 
+     19▕ it('trang app học đặt <html lang> theo ngôn ngữ giao diện và có mã CSRF cho nút đăng xuất', function () {
+     20▕     $user = User::factory()->create();
+     21▕     $this->actingAs($user)->get('/app/hom-nay')->assertOk()
+  ➜  22▕         ->assertSee('<html lang="vi">', false)
+     23▕         ->assertSee('<meta name="csrf-token" content="', false);
+     24▕ });
+     25▕ 
+     26▕ it('chọn ngôn ngữ chưa có bản dịch (vd tiếng Trung): trang, API và email theo tiếng mặc định', function () {
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NgonNguTest[22m [90m>[39m it chọn ngôn ngữ chưa có bản dịch (vd…   
+[39;1m  Expected: [39;22m[31m<!DOCTYPE html>\n[39m[39;1m
+  [39;22m[31m<html lang="vi" data-skin="l">[39m[31m\n[39m[39;1m
+  [39;22m[31m<head>[39m[31m\n[39m[39;1m
+  [39;22m[90m... (24 more lines)[39m[39;1m
+
+  To contain: [39;22m[32m<html lang="vi">[39m
+
+  at [32mtests/Feature/NgonNguTest.php[39m:[32m31[39m
+     27▕     $user = User::factory()->create(['ui_locale' => 'zh']);
+     28▕ 
+     29▕     expect(NgonNgu::giaoDien())->toBe(['en', 'vi'])
+     30▕         ->and($user->preferredLocale())->toBe('vi');
+  ➜  31▕     $this->actingAs($user)->get('/app/hom-nay')->assertSee('<html lang="vi">', false);
+     32▕     $this->getJson('/api/v1/toi')->assertJsonPath('data.ui_locale', 'vi');
+     33▕     $this->putJson('/api/v1/toi/ho-so', ['goal' => 'work'])->assertStatus(422)
+     34▕         ->assertJsonPath('errors.goal.0', 'Chưa có khoá học nào để chọn mục tiêu và trình độ.');
+     35▕
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NgonNguTest[22m [90m>[39m it tiếng Anh: trang, API, email bằng…    
+[39;1m  Expected: [39;22m[31m<!DOCTYPE html>\n[39m[39;1m
+  [39;22m[31m<html lang="en" data-skin="l">[39m[31m\n[39m[39;1m
+  [39;22m[31m<head>[39m[31m\n[39m[39;1m
+  [39;22m[90m... (42 more lines)[39m[39;1m
+
+  To contain: [39;22m[32m<html lang="en">[39m
+
+  at [32mtests/Feature/NgonNguTest.php[39m:[32m44[39m
+     40▕ 
+     41▕ it('tiếng Anh: trang, API, email bằng tiếng Anh; chữ còn thiếu bản dịch hiện tiếng Việt, không bao giờ hiện mã khoá', function () {
+     42▕     $user = User::factory()->unverified()->create(['ui_locale' => 'en']);
+     43▕ 
+  ➜  44▕     $this->actingAs($user)->get('/xac-minh-email')->assertOk()->assertSee('<html lang="en">', false)->assertSee('Verify your email');
+     45▕     $this->getJson('/api/v1/toi')->assertStatus(403)->assertJsonPath('message', 'Please verify your email before you start learning.');
+     46▕     $user->forceFill(['email_verified_at' => now()])->save();
+     47▕     $this->getJson('/api/v1/toi')->assertJsonPath('data.ui_locale', 'en');
+     48▕     $loi = $this->putJson('/api/v1/toi/ho-so', ['goal' => 'work'])->assertStatus(422)->json('errors.goal.0');
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NgonNguTest[22m [90m>[39m it khách chưa chọn: tiếng Anh dù trìn…   
+[39;1m  Expected: [39;22m[31m<!DOCTYPE html>\n[39m[39;1m
+  [39;22m[31m<html lang="en" data-skin="l">[39m[31m\n[39m[39;1m
+  [39;22m[31m<head>[39m[31m\n[39m[39;1m
+  [39;22m[90m... (92 more lines)[39m[39;1m
+
+  To contain: [39;22m[32m<html lang="en">[39m
+
+  at [32mtests/Feature/NgonNguTest.php[39m:[32m112[39m
+    108▕ it('khách chưa chọn: tiếng Anh dù trình duyệt để tiếng Việt hay tiếng Đức; ghi cookie ngon_ngu không mã hoá', function (string $trinhDuyet) {
+    109▕     config(['app.ngon_ngu_mac_dinh' => 'en']);
+    110▕ 
+    111▕     $this->withHeader('Accept-Language', $trinhDuyet)->get('/')->assertOk()
+  ➜ 112▕         ->assertSee('<html lang="en">', false)
+    113▕         ->assertCookie('ngon_ngu', 'en', false)
+    114▕         ->assertSee('Learn German from A1 to B2');
+    115▕ })->with(['vi-VN,vi;q=0.9', 'de-DE,de;q=0.9']);
+    116▕
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NgonNguTest[22m [90m>[39m it khách chưa chọn: tiếng Anh dù trìn…   
+[39;1m  Expected: [39;22m[31m<!DOCTYPE html>\n[39m[39;1m
+  [39;22m[31m<html lang="en" data-skin="l">[39m[31m\n[39m[39;1m
+  [39;22m[31m<head>[39m[31m\n[39m[39;1m
+  [39;22m[90m... (92 more lines)[39m[39;1m
+
+  To contain: [39;22m[32m<html lang="en">[39m
+
+  at [32mtests/Feature/NgonNguTest.php[39m:[32m112[39m
+    108▕ it('khách chưa chọn: tiếng Anh dù trình duyệt để tiếng Việt hay tiếng Đức; ghi cookie ngon_ngu không mã hoá', function (string $trinhDuyet) {
+    109▕     config(['app.ngon_ngu_mac_dinh' => 'en']);
+    110▕ 
+    111▕     $this->withHeader('Accept-Language', $trinhDuyet)->get('/')->assertOk()
+  ➜ 112▕         ->assertSee('<html lang="en">', false)
+    113▕         ->assertCookie('ngon_ngu', 'en', false)
+    114▕         ->assertSee('Learn German from A1 to B2');
+    115▕ })->with(['vi-VN,vi;q=0.9', 'de-DE,de;q=0.9']);
+    116▕
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NgonNguTest[22m [90m>[39m it khách có cookie: theo cookie, khôn…   
+[39;1m  Expected: [39;22m[31m<!DOCTYPE html>\n[39m[39;1m
+  [39;22m[31m<html lang="vi" data-skin="l">[39m[31m\n[39m[39;1m
+  [39;22m[31m<head>[39m[31m\n[39m[39;1m
+  [39;22m[90m... (56 more lines)[39m[39;1m
+
+  To contain: [39;22m[32m<html lang="vi">[39m
+
+  at [32mtests/Feature/NgonNguTest.php[39m:[32m121[39m
+    117▕ it('khách có cookie: theo cookie, không ghi lại cookie; cookie lạ bị bỏ qua và ghi lại tiếng mặc định', function () {
+    118▕     config(['app.ngon_ngu_mac_dinh' => 'en']);
+    119▕ 
+    120▕     $this->withUnencryptedCookie('ngon_ngu', 'vi')->get('/dang-nhap')->assertOk()
+  ➜ 121▕         ->assertSee('<html lang="vi">', false)->assertCookieMissing('ngon_ngu');
+    122▕     $this->withUnencryptedCookie('ngon_ngu', 'xx')->get('/dang-nhap')->assertOk()
+    123▕         ->assertSee('<html lang="en">', false)->assertCookie('ngon_ngu', 'en', false);
+    124▕ });
+    125▕
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NgonNguTest[22m [90m>[39m it người đã đăng nhập: theo tiếng của…   
+[39;1m  Expected: [39;22m[31m<!DOCTYPE html>\n[39m[39;1m
+  [39;22m[31m<html lang="vi" data-skin="l">[39m[31m\n[39m[39;1m
+  [39;22m[31m<head>[39m[31m\n[39m[39;1m
+  [39;22m[90m... (24 more lines)[39m[39;1m
+
+  To contain: [39;22m[32m<html lang="vi">[39m
+
+  at [32mtests/Feature/NgonNguTest.php[39m:[32m131[39m
+    127▕     config(['app.ngon_ngu_mac_dinh' => 'en']);
+    128▕     $user = User::factory()->create(['ui_locale' => 'vi']);
+    129▕ 
+    130▕     $this->actingAs($user)->withUnencryptedCookie('ngon_ngu', 'en')->get('/app/hom-nay')->assertOk()
+  ➜ 131▕         ->assertSee('<html lang="vi">', false)->assertCookie('ngon_ngu', 'vi', false);
+    132▕     $this->withUnencryptedCookie('ngon_ngu', 'en')->getJson('/api/v1/toi')->assertJsonPath('data.ui_locale', 'vi');
+    133▕ });
+    134▕ 
+    135▕ it('trang quản trị luôn tiếng Việt, kể cả nhân viên chọn tiếng Anh; không ghi cookie', function () {
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\ThuGiaoDienTest[22m [90m>[39m it chưa có dòng giao diện: thư th…   
+[39;1m  Failed asserting that 'lernbuch-l' is null.[39;22m
+
+  at [32mtests/Feature/ThuGiaoDienTest.php[39m:[32m33[39m
+     29▕ 
+     30▕ it('chưa có dòng giao diện: thư theo mẫu mặc định', function () {
+     31▕     $thu = thuThu();
+     32▕ 
+  ➜  33▕     expect($thu->theme)->toBeNull()
+     34▕         ->and((string) $thu->render())->not->toContain('#1d253d');
+     35▕ });
+     36▕ 
+     37▕ it('giao diện chung L: thư dùng theme lernbuch-l (nền ngà, nút xanh mực bo tròn)', function () {
+
+  [33m1   [39m[39;1mtests/Feature/ThuGiaoDienTest.php[39;22m:[39;1m33[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\ThuGiaoDienTest[22m [90m>[39m it giao diện chung cũ (có dòng):…    
+[39;1m  Failed asserting that 'lernbuch-l' is null.[39;22m
+
+  at [32mtests/Feature/ThuGiaoDienTest.php[39m:[32m49[39m
+     45▕ 
+     46▕ it('giao diện chung cũ (có dòng): thư theo mẫu mặc định', function () {
+     47▕     ghiGiaoDienThu('cu');
+     48▕ 
+  ➜  49▕     expect(thuThu()->theme)->toBeNull();
+     50▕ });
+     51▕ 
+     52▕ it('dòng giao diện mang giá trị lạ: thư theo mẫu mặc định, vẫn dựng được', function () {
+     53▕     ghiGiaoDienThu('xanh');
+
+  [33m1   [39m[39;1mtests/Feature/ThuGiaoDienTest.php[39;22m:[39;1m49[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\ThuGiaoDienTest[22m [90m>[39m it dòng giao diện mang giá trị lạ…   
+[39;1m  Failed asserting that 'lernbuch-l' is null.[39;22m
+
+  at [32mtests/Feature/ThuGiaoDienTest.php[39m:[32m56[39m
+     52▕ it('dòng giao diện mang giá trị lạ: thư theo mẫu mặc định, vẫn dựng được', function () {
+     53▕     ghiGiaoDienThu('xanh');
+     54▕     $thu = thuThu();
+     55▕ 
+  ➜  56▕     expect($thu->theme)->toBeNull()
+     57▕         ->and((string) $thu->render())->toContain('Bấm');
+     58▕ });
+     59▕ 
+     60▕ it('thông báo thật (thư xác minh) theo giao diện L', function () {
+
+  [33m1   [39m[39;1mtests/Feature/ThuGiaoDienTest.php[39;22m:[39;1m56[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\TrangChuLTest[22m [90m>[39m it giao diện cũ: "/" vẫn là trang c…   
+[39;1m  Failed asserting that two strings are identical.
+  [39;22m[31m-'Học tiếng Đức từ A1 đến B2: từ vựng, ngữ pháp và bài tập trong một cuốn sổ.'[39m[39;1m
+  [39;22m[32m+'Sáng mai ở Đức, bạn sẽ nói gì?'[39m[39;1m
+  [39;22m
+
+  at [32mtests/Feature/TrangChuLTest.php[39m:[32m49[39m
+     45▕ }
+     46▕ 
+     47▕ it('giao diện cũ: "/" vẫn là trang chủ cũ, không có lb-logo', function () {
+     48▕     $html = moTrangL($this, '/', null);
+  ➜  49▕     expect(h1Cua($html))->toBe(H1_CU_VI)->and($html)->not->toContain('lb-logo')->not->toContain('data-skin');
+     50▕ });
+     51▕ 
+     52▕ it('cookie giao diện L: trang chủ mới, có số liệu, dòng Bản, canonical, hreflang; không ảnh khi chưa có file', function () {
+     53▕     config(['app.release' => '20261211000000-abc1234']);
+
+  [33m1   [39m[39;1mtests/Feature/TrangChuLTest.php[39;22m:[39;1m49[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\TrangChuLTest[22m [90m>[39m it kho có ảnh nhưng giao diện cũ: k…   
+[39;1m  Expecting '<!DOCTYPE html>[39;22m[39;1m<html lang="…tml>[39;22m[39;1m' not to contain 'data-tu-anh'.[39;22m
+
+  at [32mtests/Feature/TrangChuLTest.php[39m:[32m162[39m
+    158▕ });
+    159▕ 
+    160▕ it('kho có ảnh nhưng giao diện cũ: không có danh sách từ của ảnh', function () {
+    161▕     taoAnhNgay();
+  ➜ 162▕     expect(moTrangL($this, '/', null))->not->toContain('data-tu-anh');
+    163▕ });
+    164▕
+
+  [33m1   [39m[39;1mtests/Feature/TrangChuLTest.php[39;22m:[39;1m162[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\TrangChuTest[22m [90m>[39m it số liệu đếm từ database (chỉ nội…    
+[39;1m  Expected: [39;22m[31m<!DOCTYPE html>\n[39m[39;1m
+  [39;22m[31m<html lang="en" data-skin="l">[39m[31m\n[39m[39;1m
+  [39;22m[31m<head>[39m[31m\n[39m[39;1m
+  [39;22m[90m... (92 more lines)[39m[39;1m
+
+  To contain: [39;22m[32m0 grammar lessons[39m
+
+  at [32mtests/Feature/TrangChuTest.php[39m:[32m88[39m
+     84▕     expect(TrangChu::soLieu()['bai'])->toBe($bai);
+     85▕     Cache::forget(TrangChu::KHOA_NHO);
+     86▕     expect(TrangChu::soLieu()['bai'])->toBe(0);
+     87▕ 
+  ➜  88▕     $this->withUnencryptedCookie('ngon_ngu', 'en')->get('/')->assertSee('0 grammar lessons')
+     89▕         ->assertSee(number_format($the, 0, ',', ',').' flashcards');
+     90▕ });
+     91▕ 
+     92▕ it('robots.txt do máy chủ dựng: cho dò trang công khai, chặn /admin, /api, /app; dòng Sitemap chỉ khi công tắc bật', function () {
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\TrangChuTest[22m [90m>[39m it trang chủ theo tiếng: /vi, /en đú…   
+[39;1m  Expected: [39;22m[31m<!DOCTYPE html>\n[39m[39;1m
+  [39;22m[31m<html lang="vi" data-skin="l">[39m[31m\n[39m[39;1m
+  [39;22m[31m<head>[39m[31m\n[39m[39;1m
+  [39;22m[90m... (90 more lines)[39m[39;1m
+
+  To contain: [39;22m[32m<html lang="vi">[39m
+
+  at [32mtests/Feature/TrangChuTest.php[39m:[32m107[39m
+    103▕ });
+    104▕ 
+    105▕ it('trang chủ theo tiếng: /vi, /en đúng tiếng dù cookie khác; canonical, hreflang, x-default; link đổi tiếng thay cho form', function () {
+    106▕     $vi = $this->withUnencryptedCookie('ngon_ngu', 'en')->get('/vi')->assertOk()
+  ➜ 107▕         ->assertSee('Học tiếng Đức từ A1 đến B2')->assertSee('<html lang="vi">', false)
+    108▕         ->assertSee('<link rel="canonical" href="'.url('/vi').'">', false)
+    109▕         ->assertSee('hreflang="en" href="'.url('/en').'"', false)->assertSee('hreflang="x-default" href="'.url('/').'"', false)
+    110▕         ->assertSee('href="'.url('/en').'" lang="en"', false)->assertDontSee('action="'.route('ngon-ngu').'"', false);
+    111▕     expect($vi->getCookie('ngon_ngu', false)?->getValue())->toBe('vi');
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\TrangLoiTest[22m [90m>[39m it trang lỗi theo giao diện chung       
+[39;1m  Expected: [39;22m[31m<!DOCTYPE html>\n[39m[39;1m
+  [39;22m[31m<html lang="vi" data-skin="l">[39m[31m\n[39m[39;1m
+  [39;22m[31m<head>[39m[31m\n[39m[39;1m
+  [39;22m[90m... (28 more lines)[39m[39;1m
+
+  Not to contain: [39;22m[32mdata-skin="l"[39m
+
+  at [32mtests/Feature/TrangLoiTest.php[39m:[32m45[39m
+     41▕         ->assertSee('lang="en"', false);
+     42▕ });
+     43▕ 
+     44▕ it('trang lỗi theo giao diện chung', function () {
+  ➜  45▕     $this->get('/khong-co-trang-nay')->assertNotFound()->assertDontSee('data-skin="l"', false);
+     46▕     ghiGiaoDienTrangLoi('l');
+     47▕     $this->get('/khong-co-trang-nay')->assertNotFound()->assertSee('data-skin="l"', false);
+     48▕ });
+     49▕
+
+
+  [90mTests:[39m    [31;1m39 failed[39;22m[90m,[39m[39m [39m[32;1m2098 passed[39;22m[90m (18864 assertions)[39m
+  [90mDuration:[39m [39m259.60s[39m
+
+✘ Pest (database lernbuch_test)
+::endgroup::
+::group::Hiệu năng với dữ liệu cỡ thật (tạo phiên p95 < 150 ms, API khác < 200 ms)
+
+Hiệu năng AI (100000 dòng nhật ký):
+  AI chặng 1–5                   p50   36.4 ms   p95   41.0 ms   max   55.8 ms
+  AI trả từ cache (POST ai/giai-thich-tu) p50   10.0 ms   p95   11.4 ms   max   11.5 ms
+
+Dung lượng AI (10000 lượt, 3000 mục cache): ai_requests 4.2 MB, ai_cache 14.2 MB, tổng 18.4 MB
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\HieuNangAiTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit nhật ký AI 100.000 dòng: chặng 1 đến 5 p95 dưới 50 ms, trả từ ca[39m[90m…[39m [90m7.53s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit 10.000 lượt AI và 3.000 mục cache: database tăng dưới 30 MB[39m[90m      [39m [90m0.52s[39m  
+
+Hiệu năng G4 (10000 đơn, 10000 giao dịch):
+  GET goi                        p50   11.7 ms   p95   11.9 ms   max   12.1 ms
+  POST don (đơn chờ có sẵn)      p50    7.0 ms   p95    7.1 ms   max    8.0 ms
+  webhook khớp đơn               p50   10.0 ms   p95   13.7 ms   max   50.8 ms
+  DoanhThu::thang                p50   45.3 ms   p95   46.5 ms   max   81.8 ms
+Số truy vấn ít đơn / nhiều đơn: [{"GET goi":26,"POST don":13,"webhook":15,"DoanhThu::thang":6},{"GET goi":27,"POST don":11,"webhook":15,"DoanhThu::thang":6}]
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\HieuNangG4Test[39m
+  [32;1m✓[39;22m[90m [39m[90mit cổng mở bán: 10.000 đơn: GET goi, POST don, webhook khớp đơn, do[39m[90m…[39m [90m3.51s[39m  
+
+Hiệu năng G5 (54 module, 200 bài nghe, 100 bài đọc, 30 đề, 2000 thẻ đã học):
+  GET lo-trinh                   p50   80.0 ms   p95   83.3 ms   max   84.6 ms
+  GET lo-trinh/{id}              p50   83.2 ms   p95   94.5 ms   max   95.8 ms
+  GET hom-nay                    p50  100.1 ms   p95  105.7 ms   max  109.2 ms
+  GET nghe                       p50   13.6 ms   p95   15.4 ms   max   16.2 ms
+  GET doc                        p50    6.3 ms   p95    6.4 ms   max    6.5 ms
+  GET de-luyen                   p50   44.3 ms   p95   53.0 ms   max   66.4 ms
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\HieuNangG5Test[39m
+  [32;1m✓[39;22m[90m [39m[90mit cổng G5: dữ liệu cỡ thật: lộ trình, Hôm nay, Nghe, Đọc, Đề luyện[39m[90m…[39m [90m8.66s[39m  
+
+Hiệu năng (11882 thẻ, 620 chủ đề nhỏ, 5000 dòng tiến độ):
+  POST hoc/phien                 p50   20.5 ms   p95   20.9 ms   max   21.0 ms
+  POST hoc/phien (Quiz)          p50   76.1 ms   p95   77.2 ms   max   78.6 ms
+  GET hoc/con-lai                p50   10.4 ms   p95   11.5 ms   max   12.0 ms
+  GET hom-nay                    p50   57.8 ms   p95   60.8 ms   max   91.5 ms
+  GET chu-de/{slug}              p50   13.9 ms   p95   14.1 ms   max   14.2 ms
+  GET chu-de (cây)               p50   52.8 ms   p95   54.3 ms   max   55.4 ms
+  GET tra-tu                     p50   55.6 ms   p95   56.4 ms   max   58.0 ms
+  POST hoc/luot-cham (20 lượt)   p50   21.4 ms   p95   22.6 ms   max   23.4 ms
+  GET ngu-phap                   p50   14.9 ms   p95   15.2 ms   max   16.2 ms
+  GET ngu-phap/{slug}            p50    7.5 ms   p95    8.4 ms   max    8.7 ms
+  GET bai-tap                    p50   28.9 ms   p95   36.0 ms   max   49.6 ms
+  GET bai-tap/phien (Luyện nhanh) p50   14.8 ms   p95   23.7 ms   max   29.4 ms
+  GET bai-tap/phien (Ôn câu sai) p50   22.4 ms   p95   23.0 ms   max   24.0 ms
+  POST bai-tap/ket-qua (15 câu)  p50   10.9 ms   p95   12.0 ms   max   12.4 ms
+  GET dong-tu                    p50   11.6 ms   p95   11.8 ms   max   12.1 ms
+  GET dong-tu?q=                 p50    8.7 ms   p95    9.0 ms   max    9.2 ms
+  GET dong-tu/luyen              p50    5.7 ms   p95    5.8 ms   max    5.9 ms
+  GET bai-tap/dien-cau           p50   33.4 ms   p95   33.9 ms   max   34.2 ms
+  GET /vi/wort/{khoa}            p50    6.7 ms   p95    6.9 ms   max    7.1 ms
+  GET /vi/grammatik/{slug}       p50    8.1 ms   p95    8.2 ms   max    8.3 ms
+  GET /vi/grammatik              p50   14.3 ms   p95   14.8 ms   max   17.4 ms
+  GET /sitemap-wort-vi-1.xml (2.000) p50   18.4 ms   p95   18.7 ms   max   18.7 ms
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\HieuNangHocTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit dữ liệu cỡ thật: tạo phiên p95 dưới 150 ms, các API học và nội[39m[90m… [39m [90m14.44s[39m  
+
+  [90mTests:[39m    [32;1m5 passed[39;22m[90m (1423 assertions)[39m
+  [90mDuration:[39m [39m35.11s[39m
+
+✔ Hiệu năng với dữ liệu cỡ thật (tạo phiên p95 < 150 ms, API khác < 200 ms)
+::endgroup::
+
+KẾT QUẢ: 20/21 bước đạt
+✘ lỗi: Pest (database lernbuch_test)
