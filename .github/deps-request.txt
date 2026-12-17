@@ -1,0 +1,2 @@
+# composer audit 16/12: đợt vá bảo mật Symfony, guzzle, nette
+update symfony/* guzzlehttp/guzzle nette/php-generator --with-dependencies
