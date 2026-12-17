@@ -19,3 +19,5 @@ Route::get('{tieng}/grammatik', [CongKhaiController::class, 'mucLuc'])->whereIn(
 Route::get('{tieng}/grammatik/{slug}', [CongKhaiController::class, 'bai'])
     ->whereIn('tieng', NgonNgu::giaoDien())->where('slug', '[A-Za-z0-9-]{1,160}')->name('cong-khai.bai');
 Route::get('{tieng}/preise', [CongKhaiController::class, 'gia'])->whereIn('tieng', NgonNgu::giaoDien())->name('cong-khai.gia');
+// Đức–Anh đợt 1: ghi nguồn và giấy phép (Wiktionary CC BY-SA 4.0…); luôn 200 như bảng giá
+Route::get('{tieng}/quellen', [CongKhaiController::class, 'nguon'])->whereIn('tieng', NgonNgu::giaoDien())->name('cong-khai.nguon');

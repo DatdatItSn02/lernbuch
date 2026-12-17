@@ -18,7 +18,7 @@
         <p>Do not disrupt or slow down the website, do not scrape or copy content in bulk, do not get around the AI limits, and do not use the AI to produce illegal or harmful content. Do not upload illegal content, or content that belongs to someone else when you do not have the right to use it.</p>
 
         <h2 class="pt-4 text-title font-bold">Learning content</h2>
-        <p>The learning content belongs to Lernbuch and to the sources named on each item. Use it for your own study; do not republish or resell it.</p>
+        <p>The learning content belongs to Lernbuch and to the sources named on each item. Use it for your own study; do not republish or resell it. Authors and licences of open sources are listed on the <a href="{{ route('cong-khai.nguon', ['tieng' => 'en']) }}">Sources and licences page</a>.</p>
 
         <h2 class="pt-4 text-title font-bold">Content you add</h2>
         <p>Video links, transcripts, the cards you write and your texts are yours, and you are responsible for having the right to use them. Only you can see them. We only process them so that the features work. YouTube videos play in YouTube's own player, under YouTube's terms.</p>

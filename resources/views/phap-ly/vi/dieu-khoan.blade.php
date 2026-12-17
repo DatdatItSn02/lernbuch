@@ -18,7 +18,7 @@
         <p>Không phá hoặc làm chậm web, không cào hay sao chép hàng loạt nội dung, không lách giới hạn của AI, không dùng AI để viết nội dung trái pháp luật hay gây hại. Không đưa lên nội dung trái pháp luật, hay nội dung của người khác khi bạn không có quyền dùng.</p>
 
         <h2 class="pt-4 text-title font-bold">Nội dung học</h2>
-        <p>Nội dung học thuộc Lernbuch và các nguồn được ghi ở từng mục. Bạn dùng để tự học; không đăng lại hay bán lại.</p>
+        <p>Nội dung học thuộc Lernbuch và các nguồn được ghi ở từng mục. Bạn dùng để tự học; không đăng lại hay bán lại. Tác giả và giấy phép của các nguồn mở ghi ở <a href="{{ route('cong-khai.nguon', ['tieng' => 'vi']) }}">trang Nguồn và giấy phép</a>.</p>
 
         <h2 class="pt-4 text-title font-bold">Nội dung bạn đưa lên</h2>
         <p>Đường dẫn video, lời thoại, thẻ bạn tự viết và bài viết là của bạn; bạn chịu trách nhiệm về quyền dùng chúng. Chỉ bạn thấy chúng. Chúng tôi chỉ xử lý chúng để chức năng chạy được. Video YouTube phát bằng trình phát của YouTube và theo điều khoản của YouTube.</p>

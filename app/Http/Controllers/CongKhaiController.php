@@ -9,6 +9,7 @@ use App\Support\ThanhToan\CaiDatThanhToan;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 /**
@@ -76,6 +77,18 @@ class CongKhaiController extends Controller
             'nguoiBan' => CaiDatThanhToan::nguoiBan(),
             'hoanNgay' => (int) config('thanh-toan.hoan_ngay'),
         ]);
+    }
+
+    /**
+     * Ghi nguồn (Đức–Anh đợt 1): mọi nguồn nội dung chưa xoá có lời ghi công; luôn 200, không theo công tắc trang công khai.
+     */
+    public function nguon(string $tieng): Response
+    {
+        App::setLocale($tieng);
+        $ds = DB::table('content_sources')->whereNull('deleted_at')->whereNotNull('attribution')->where('attribution', '!=', '')
+            ->orderBy('name')->get(['name', 'license', 'attribution', 'url']);
+
+        return response()->view('cong-khai.nguon', ['tieng' => $tieng, 'ds' => $ds]);
     }
 
     public function sitemap(): Response
