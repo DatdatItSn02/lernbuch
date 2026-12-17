@@ -1,7 +1,7 @@
 name: nhap-lernweb
 
 # Nhập dữ liệu Lernweb Đức–Anh trên web thật (php artisan app:nhap-lernweb trên alwaysdata; docs/nhap-noi-dung.md mục
-# "Nhập dữ liệu Lernweb (Đức–Anh)"). Dữ liệu phải tải lên trước một lần: ~/lernbuch/shared/lernweb/lo-trinh/raw_v7.
+# "Nhập dữ liệu Lernweb (Đức–Anh)"). Dữ liệu: nhánh work/raw-lernweb (raw_v7.tar.gz) nếu có, không thì ~/lernbuch/shared/lernweb/lo-trinh/raw_v7 đã tải lên.
 # chay-thu (mặc định): đọc, kiểm, in báo cáo, không ghi gì. ghi: ghi và xuất bản (ban_nhap = co thì ghi nháp).
 # Báo cáo ghi vào nhánh ci-results (latest-nhap-lernweb-nhap-lernweb.txt).
 on:
@@ -48,6 +48,18 @@ jobs:
           printf '%s\n' "${{ secrets.ALWAYSDATA_SSH_KEY }}" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
           ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
           printf 'Host %s\n  ConnectTimeout 20\n  ServerAliveInterval 15\n  ServerAliveCountMax 8\n' "$SSH_HOST" >> ~/.ssh/config && chmod 600 ~/.ssh/config
+      - name: Chép dữ liệu từ nhánh work/raw-lernweb (nếu có)
+        run: |
+          # Nhánh chỉ chứa raw_v7.tar.gz; chép lên và giải nén đè, giữ bản cũ ở raw_v7.cu
+          if git fetch -q --depth 1 origin work/raw-lernweb 2>/dev/null; then
+            git show FETCH_HEAD:raw_v7.tar.gz > /tmp/raw_v7.tar.gz
+            echo "Chép raw_v7 từ work/raw-lernweb ($(git rev-parse --short FETCH_HEAD), $(stat -c %s /tmp/raw_v7.tar.gz) byte)" | tee -a /tmp/nhap-lernweb.log
+            ssh "$SSH_USER@$SSH_HOST" 'mkdir -p ~/lernbuch/shared/lernweb/lo-trinh'
+            scp -q /tmp/raw_v7.tar.gz "$SSH_USER@$SSH_HOST:lernbuch/shared/lernweb/raw_v7.tar.gz"
+            ssh "$SSH_USER@$SSH_HOST" 'set -e; cd ~/lernbuch/shared/lernweb/lo-trinh; rm -rf raw_v7.moi raw_v7.cu; mkdir raw_v7.moi; tar -xzf ../raw_v7.tar.gz -C raw_v7.moi; [ -d raw_v7 ] && mv raw_v7 raw_v7.cu; mv raw_v7.moi/raw_v7 raw_v7; rm -rf raw_v7.moi; echo "Có $(find raw_v7 -type f | wc -l) file trong raw_v7"' | tee -a /tmp/nhap-lernweb.log
+          else
+            echo "Không có nhánh work/raw-lernweb: dùng raw_v7 đã có trên máy chủ" | tee -a /tmp/nhap-lernweb.log
+          fi
       - name: Kiểm dữ liệu đã tải lên
         run: |
           if ! ssh "$SSH_USER@$SSH_HOST" 'test -f ~/lernbuch/shared/lernweb/lo-trinh/raw_v7/vocabulary_forms.json'; then

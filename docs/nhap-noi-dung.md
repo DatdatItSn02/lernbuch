@@ -118,6 +118,8 @@ ssh -i "$env:USERPROFILE\.ssh\lernbuch_deploy" lernbuch@ssh-lernbuch.alwaysdata.
 scp -i "$env:USERPROFILE\.ssh\lernbuch_deploy" -r "F:\CongViec\tài liệu test pdf\DU LIEU WEB-20261217T020924Z-1-001\DU LIEU WEB\lo trinh hoc\raw_v7" lernbuch@ssh-lernbuch.alwaysdata.net:lernbuch/shared/lernweb/lo-trinh/
 ```
 
+Cách khác (17/12): đẩy file `raw_v7.tar.gz` (nén cả thư mục `raw_v7`) lên nhánh `work/raw-lernweb`; workflow `nhap-lernweb` tự chép lên máy chủ và giải nén đè (bản cũ giữ ở `raw_v7.cu`) trước khi chạy. Claude làm được việc này khi thư mục DU LIEU WEB được kết nối với phiên.
+
 2. Actions → **nhap-lernweb** → Run workflow, chế độ `chay-thu`: đọc báo cáo (số từ theo cấp, chủ đề, cảnh báo, lỗi).
 3. Chạy lại chế độ `ghi`. Rồi workflow **audio** (`tao-het`) để có audio đọc từ.
 
