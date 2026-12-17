@@ -1,6 +1,6 @@
 # Dữ liệu Đức–Anh: lộ trình bổ sung chức năng còn thiếu
 
-Viết 17/12/2026, **chờ người dùng duyệt**. Nhánh `work/du-lieu-de-en`. Luật chung: `docs/huong-dan-lam-viec.md`; phối hợp với phiên khác: `docs/phoi-hop.md`. Mỗi đợt có một file việc riêng (`docs/viec-de-en-dot-N.md`); file việc viết khi tới đợt, vì phụ thuộc kết quả đợt trước. Đợt 1 đã viết sẵn.
+Viết 17/12/2026, **người dùng duyệt 17/12/2026** (kèm quyết định 3 về nguồn). Nhánh `work/du-lieu-de-en`. Luật chung: `docs/huong-dan-lam-viec.md`; phối hợp với phiên khác: `docs/phoi-hop.md`. Mỗi đợt có một file việc riêng (`docs/viec-de-en-dot-N.md`); file việc viết khi tới đợt, vì phụ thuộc kết quả đợt trước. Đợt 1 đã viết sẵn.
 
 ## Vì sao có lộ trình này
 
@@ -18,8 +18,8 @@ Người dùng tự tổng hợp bốn gói dữ liệu (thư mục "DU LIEU WEB
 ## Quyết định đã chốt
 
 1. **Nội dung gốc là Đức–Anh.** Nghĩa, lời giải thích, tên bài bằng tiếng Anh. Giao diện mặc định tiếng Anh và người học đổi tiếng ở Cài đặt: phần này **đã có từ G3 tuần 2** (`config/app.php`: `ngon_ngu_mac_dinh = en`, `ngon_ngu_giao_dien = [en, vi]`), không làm lại. Chỗ nào chưa có bản tiếng Việt thì giao diện tiếng Việt hiện bản tiếng Anh, không báo gì thêm. Trang quản trị vẫn tiếng Việt.
-2. **Dữ liệu thô không vào repo** (repo công khai, dữ liệu có đáp án). Mỗi gói một lệnh `php artisan app:nhap-lernweb <gói> <thư mục>`: mặc định chạy thử và in báo cáo, `--ghi` mới ghi; chạy lại không nhân đôi (khoá ổn định lấy từ mã trong dữ liệu). Người dùng tải thư mục lên máy chủ một lần (`~/lernbuch/shared/lernweb/`, khoảng 48 MB), rồi chạy bằng workflow `nhap-lernweb`. Test dùng mẫu nhỏ tự viết ở `tests/fixtures/lernweb/` (cùng hình dạng, không chép dữ liệu thật).
-3. **Quyền dùng do người dùng khai.** Lệnh nhận `--nguon-ma=<mã>` của một dòng đã có ở Quản trị → Nguồn; không tự tạo nguồn. Mặc định ghi nháp; `--xuat-ban` chỉ có tác dụng khi nguồn có `commercial_use` là `allowed` hoặc `licensed` (luật xuất bản cũ).
+2. **Dữ liệu thô không vào repo** (48 MB; repo đã riêng tư từ 15/12 nên đưa vào được nếu sau này người dùng muốn bỏ bước tải lên, lệnh không phải đổi). Mỗi gói một lệnh `php artisan app:nhap-lernweb <gói> <thư mục>`: mặc định chạy thử và in báo cáo, `--ghi` mới ghi; chạy lại không nhân đôi (khoá ổn định lấy từ mã trong dữ liệu). Người dùng tải thư mục lên máy chủ một lần (`~/lernbuch/shared/lernweb/`, khoảng 48 MB), rồi chạy bằng workflow `nhap-lernweb`. Test dùng mẫu nhỏ tự viết ở `tests/fixtures/lernweb/` (cùng hình dạng, không chép dữ liệu thật).
+3. **Lệnh nhập tự tạo nguồn mặc định và xuất bản luôn** (người dùng quyết định 17/12: nội dung nhập xong phải hiện trên web). Mỗi gói có một nguồn mặc định `commercial_use = allowed`, tạo khi chưa có: `lernweb-kurs` (từ vựng, khoá học), `lernweb-lesen`, `lernweb-schreiben`, `lernweb-sprechen`; thêm `wiktionary-de` (CC BY-SA 4.0, có lời ghi công) cho IPA. Dòng nguồn đã có thì không ghi đè: người dùng sửa quyền dùng thành `forbidden` hay `unknown` ở trang Nguồn thì lần nhập sau ghi nháp và báo. Cờ `--ban-nhap` để ghi nháp; `--nguon-ma=<mã>` để dùng nguồn khác.
 4. **Database chỉ thêm**: migration mới, thêm vào cuối `schema.sql`; không đổi, không xoá cột cũ. Cột `*_vi` bắt buộc (vd `topics.name_vi`) thì ghi bản tiếng Anh vào.
 5. **Dùng lại cái đang có trước khi thêm mới**: bộ chạy bài tập, phiên học thẻ, chấm viết và nói bằng AI (Gemini, Azure), trang quản trị. Các máy chủ Node và trang HTML trong các gói (`site/`, `server/`, `public/`) chỉ để tham khảo luật chấm, không đưa vào Lernbuch. Không dùng OpenAI.
 6. **Màn mới của app viết cho cả hai giao diện** (L đang bật trên web thật, giao diện cũ là mặc định của test): dùng token và lớp sẵn có, theo `docs/viec-giao-dien-l.md`. File phiên Giao diện L đang giữ thì không sửa khi chưa được nhả (mục "Yêu cầu" của `docs/phoi-hop.md`).
@@ -29,11 +29,11 @@ Người dùng tự tổng hợp bốn gói dữ liệu (thư mục "DU LIEU WEB
 
 | Đợt | Việc | Dữ liệu nhập được sau đợt | File việc | Tình trạng |
 | --- | --- | --- | --- | --- |
-| 1 | **Nền Đức–Anh và từ vựng**: nội dung gốc tiếng Anh hiện đúng ở mọi tiếng giao diện; thẻ có IPA, cụm từ, mẫu giới từ; lệnh nhập từ vựng và cây chủ đề (cấp → chương → bài); trang ghi nguồn | 8.495 từ | `docs/viec-de-en-dot-1.md` | đã viết, chờ duyệt |
+| 1 | **Nền Đức–Anh và từ vựng**: nội dung gốc tiếng Anh hiện đúng ở mọi tiếng giao diện; thẻ có IPA, cụm từ, mẫu giới từ; lệnh nhập từ vựng và cây chủ đề (cấp → chương → bài); trang ghi nguồn | 8.495 từ | `docs/viec-de-en-dot-1.md` | việc kế tiếp |
 | 1b | File nhập JSON (`lernbuch-import`) nhận nội dung chỉ có tiếng Anh: `meanings`, câu ví dụ, tên chủ đề, bài ngữ pháp cần ít nhất một trong hai tiếng; thêm `base_lang` | (nội dung AI soạn thêm sau này) | chưa viết | làm lúc nào cũng được sau đợt 1 |
 | 2 | **Khoá học theo chương, phần máy chủ**: bảng chương, phần, khối; ngữ pháp tiếng Anh tới C2; bài tập dạng mới (câu mở có bài mẫu, tự chấm khi máy không chấm chắc được, đoạn ngữ cảnh chung); lệnh nhập khoá học; quản trị | 72 chương, 216 bài ngữ pháp, 13.479 câu bài tập | chưa viết | |
 | 3 | **Khoá học theo chương, phần app**: màn Khoá học (chương theo cấp, trang chương, khối), đánh dấu xong, nút Học tiếp, lọc theo 15 tuyến chủ đề, lối vào từ Lộ trình và Hôm nay | (hiện dữ liệu đợt 2) | chưa viết | |
-| 4 | **Đọc**: dạng ghép, câu hỏi mở có bài mẫu, bảng từ theo bài và trắc nghiệm từ, tô sáng dẫn chứng, tới 8 câu ở dạng sắp xếp, tới 30 câu mỗi bài; lệnh nhập | 100 bài đọc | chưa viết | cần người dùng khai quyền dùng trước khi xuất bản |
+| 4 | **Đọc**: dạng ghép, câu hỏi mở có bài mẫu, bảng từ theo bài và trắc nghiệm từ, tô sáng dẫn chứng, tới 8 câu ở dạng sắp xếp, tới 30 câu mỗi bài; lệnh nhập | 100 bài đọc | chưa viết | |
 | 5 | **Viết**: đề điền biểu mẫu, đề viết lại câu, bảng tiêu chí theo chứng chỉ (thang điểm có mức, điểm lẻ, luật 0 điểm), cấp C1–C2 ở form, khoảng số từ; bộ câu dịch Anh → Đức; lệnh nhập | 97 đề, 16 bảng tiêu chí, 3.000 câu dịch | chưa viết | |
 | 6 | **Nói**: kho câu đọc theo, bài nói dài chấm theo bản chép lời, bài mẫu cho đề nói, bộ đề nhiều phần có câu hỏi phụ; lệnh nhập | 7.000 câu, 150 chủ đề, 60 bộ đề | chưa viết | |
 | 7 | **Nghe từ kịch bản**: workflow tạo âm thanh nhiều giọng (Piper, như audio của thẻ) có sẵn mốc từng câu; câu hỏi nghe thêm các dạng của bài đọc; nối khối kịch bản của khoá học với bài nghe | 72 bài nghe, 216 hội thoại | chưa viết | |
@@ -66,11 +66,10 @@ Thứ tự 4 đến 7 đổi được theo ý người dùng; đợt 2, 3 phải
 
 - Dịch nội dung sang tiếng Việt (có thể làm sau bằng `dich-may` theo chiều Anh → Việt).
 - Lịch học 20 tuần của gói Đọc, điểm thi chính thức, chấm phát âm cho bài nói dài.
-- Xác minh quyền dùng và độ đúng của từng mục: các gói tự ghi "chờ duyệt độc lập", gói Lộ trình ghi `release_allowed: false`, gói Đọc ghi chưa có xác nhận quyền phát hành từng bài. Người dùng quyết định khi khai nguồn và khi xuất bản.
+- Xác minh quyền dùng và độ đúng của từng mục: các gói tự ghi "chờ duyệt độc lập", gói Lộ trình ghi `release_allowed: false`, gói Đọc ghi chưa có xác nhận quyền phát hành từng bài. Người dùng đã quyết định xuất bản (quyết định 3); muốn giữ lại gói nào thì đổi quyền dùng của nguồn gói đó trước khi nhập.
 
 ## Việc của người dùng
 
-1. **Trước đợt 1:** báo phiên Giao diện L nhả các file ghi ở mục "Yêu cầu" của `docs/phoi-hop.md` (hoặc xác nhận phiên đó đã xong).
-2. **Sau đợt 1:** tạo nguồn ở Quản trị → Nguồn và khai quyền dùng (gợi ý mã: `lernweb-kurs`, `lernweb-lesen`, `lernweb-schreiben`, `lernweb-sprechen`); một dòng riêng cho Wiktionary (CC BY-SA 4.0) có ô Ghi công, vì IPA lấy từ đó.
-3. **Sau đợt 1:** tải dữ liệu lên máy chủ một lần (lệnh `scp` ghi ở file việc đợt 1), rồi chạy workflow `nhap-lernweb`.
-4. Khi sẵn sàng: cho xem thư mục "Luyện thi" (đợt 8).
+1. **Trước phần app của đợt 1:** báo phiên Giao diện L nhả các file ghi ở mục "Yêu cầu" của `docs/phoi-hop.md` (hoặc xác nhận phiên đó đã xong).
+2. **Sau đợt 1:** tải dữ liệu lên máy chủ một lần (lệnh `scp` ghi ở `docs/nhap-noi-dung.md` khi đợt 1 xong), rồi chạy workflow `nhap-lernweb` (chạy thử, đọc báo cáo, rồi ghi) và workflow `audio`.
+3. Khi sẵn sàng: cho xem thư mục "Luyện thi" (đợt 8).
