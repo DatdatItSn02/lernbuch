@@ -1,5 +1,6 @@
 <?php
 
+use App\Support\CongKhai\CongKhai;
 use App\Support\NhapLernweb\NguonMacDinh;
 use Illuminate\Support\Facades\DB;
 
@@ -10,8 +11,8 @@ beforeEach(function () {
 });
 
 it('200 ở hai tiếng kể cả khi công tắc trang công khai tắt; không cookie; tiếng lạ 404', function () {
-    DB::table('settings')->where('name', \App\Support\CongKhai\CongKhai::TEN)->delete();
-    expect(\App\Support\CongKhai\CongKhai::bat())->toBeFalse();
+    DB::table('settings')->where('name', CongKhai::TEN)->delete();
+    expect(CongKhai::bat())->toBeFalse();
     $vi = $this->get('/vi/quellen')->assertOk()->assertSee('<h1 class="text-headline font-bold">Nguồn và giấy phép</h1>', false)
         ->assertSee('hreflang="en" href="'.url('/en/quellen').'"', false)->assertSee('<link rel="canonical" href="'.url('/vi/quellen').'">', false);
     expect($vi->headers->getCookies())->toBe([]);

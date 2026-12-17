@@ -84,10 +84,10 @@ it('danh sách bộ bài: theo thứ tự, kèm bài ngữ pháp, chương, số
     $d = $this->getJson('/api/v1/bai-tap')->assertOk()->json('data');
 
     expect($d['sets'])->toBe([
-        ['slug' => 'bt-LB3', 'title' => 'Giống danh từ & mạo từ (der / die / das)', 'section' => 'level', 'level' => 'A1', 'lesson' => 'g-A1-22', 'group' => null, 'note' => null, 'count' => 4, 'done' => 0, 'weak' => 0, 'session' => null],
-        ['slug' => 'dx-g1-1A', 'title' => '1A · Điền der / die / das', 'section' => 'level', 'level' => 'A1', 'lesson' => 'g-A1-22', 'group' => 'Chương 1 · Artikel & Genus', 'note' => 'Mạo từ xác định ở Nominativ: der, die, das.', 'count' => 3, 'done' => 0, 'weak' => 0, 'session' => null],
-        ['slug' => 'dx-v1-1A', 'title' => '1A · Điền từ vào chỗ trống', 'section' => 'review', 'level' => null, 'lesson' => null, 'group' => 'Bài 1 · Person & Familie', 'note' => null, 'count' => 2, 'done' => 0, 'weak' => 0, 'session' => null],
-        ['slug' => 'pl-e', 'title' => 'Số nhiều: Thêm -e', 'section' => 'plural', 'level' => null, 'lesson' => 'g-A1-23', 'group' => 'Số nhiều', 'note' => 'Việc cần làm: viết dạng số nhiều của danh từ. Quy tắc: nhiều danh từ giống đực và giống trung một âm tiết thêm -e.', 'count' => 3, 'done' => 0, 'weak' => 0, 'session' => null],
+        ['slug' => 'bt-LB3', 'title' => 'Giống danh từ & mạo từ (der / die / das)', 'section' => 'level', 'base_lang' => 'vi', 'level' => 'A1', 'lesson' => 'g-A1-22', 'group' => null, 'note' => null, 'count' => 4, 'done' => 0, 'weak' => 0, 'session' => null],
+        ['slug' => 'dx-g1-1A', 'title' => '1A · Điền der / die / das', 'section' => 'level', 'base_lang' => 'vi', 'level' => 'A1', 'lesson' => 'g-A1-22', 'group' => 'Chương 1 · Artikel & Genus', 'note' => 'Mạo từ xác định ở Nominativ: der, die, das.', 'count' => 3, 'done' => 0, 'weak' => 0, 'session' => null],
+        ['slug' => 'dx-v1-1A', 'title' => '1A · Điền từ vào chỗ trống', 'section' => 'review', 'base_lang' => 'vi', 'level' => null, 'lesson' => null, 'group' => 'Bài 1 · Person & Familie', 'note' => null, 'count' => 2, 'done' => 0, 'weak' => 0, 'session' => null],
+        ['slug' => 'pl-e', 'title' => 'Số nhiều: Thêm -e', 'section' => 'plural', 'base_lang' => 'vi', 'level' => null, 'lesson' => 'g-A1-23', 'group' => 'Số nhiều', 'note' => 'Việc cần làm: viết dạng số nhiều của danh từ. Quy tắc: nhiều danh từ giống đực và giống trung một âm tiết thêm -e.', 'count' => 3, 'done' => 0, 'weak' => 0, 'session' => null],
     ])->and($d['lessons'])->toBe([
         ['slug' => 'g-A1-22', 'title' => 'Genus: der, die, das  ·  Giống: der, die, das', 'title_de' => null, 'title_local' => null, 'level' => 'A1', 'chapter' => 'A1-1'],
         ['slug' => 'g-A1-23', 'title' => 'Plural  ·  Số nhiều', 'title_de' => null, 'title_local' => null, 'level' => 'A1', 'chapter' => 'A1-1'],

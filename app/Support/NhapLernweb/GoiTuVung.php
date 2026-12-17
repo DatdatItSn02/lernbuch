@@ -58,8 +58,9 @@ final class GoiTuVung
         $ghi = $this->tuyChon['ghi'];
 
         $maNguon = $this->tuyChon['nguon_ma'] ?? self::NGUON;
-        $nguon = NguonMacDinh::bao($maNguon, $ghi) ?? throw new RuntimeException("Không có nguồn mã \"{$maNguon}\" (Quản trị → Nguồn).");
-        $ipa = NguonMacDinh::bao(self::NGUON_IPA, $ghi);
+        // Xem trước nguồn, chưa ghi: file hỏng thì không để lại nguồn nào
+        $nguon = NguonMacDinh::bao($maNguon, false) ?? throw new RuntimeException("Không có nguồn mã \"{$maNguon}\" (Quản trị → Nguồn).");
+        $ipa = NguonMacDinh::bao(self::NGUON_IPA, false);
 
         foreach ([$nguon, $ipa] as $n) {
             if ($n !== null) {
@@ -80,6 +81,8 @@ final class GoiTuVung
             return $this->bc;
         }
 
+        $nguon = NguonMacDinh::bao($maNguon, true) ?? throw new RuntimeException("Không có nguồn mã \"{$maNguon}\".");
+        NguonMacDinh::bao(self::NGUON_IPA, true);
         $chuDeId = $this->ghiChuDe($chuDe, $xuatBan);
         $this->ghiThe($the, $chuDeId, (int) $nguon['id'], $xuatBan);
         $this->demLaiChuDe(array_values($chuDeId));
@@ -382,7 +385,7 @@ final class GoiTuVung
     {
         $cu = DB::table('cards')->where('lang', NoiDung::LANG)->whereNull('owner_user_id')->where('collection', 'vocab')
             ->whereIn('card_key', array_column($lo, 'card_key'))
-            ->get(['id', 'card_key', 'front', 'article', 'gender', 'pos', 'forms', 'level', 'lektion', 'source_topic', 'topic_id', 'extra',
+            ->get(['id', 'card_key', 'front', 'article', 'gender', 'pos', 'forms', 'level', 'level_min', 'level_max', 'lektion', 'source_topic', 'topic_id', 'extra',
                 'status', 'source_id', 'version', 'published_at', 'deleted_at'])->keyBy('card_key');
         $idCu = $cu->pluck('id')->map(fn ($v) => (int) $v)->all();
         $nghiaCu = DB::table('card_translations')->whereIn('card_id', $idCu)->where('lang', 'en')->pluck('meaning', 'card_id')->all();

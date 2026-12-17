@@ -107,7 +107,7 @@ it('sửa thẻ: dạng, nghĩa, câu ví dụ; ghi nhật ký từng phần; t�
     Livewire::test(EditThe::class, ['record' => $id])
         ->fillForm(['cloze' => 'Das Brot ist frisch.', 'cloze_answer' => '', 'nghia_vi' => ''])
         ->call('save')
-        ->assertHasFormErrors(['cloze' => 'regex', 'nghia_vi' => 'required']);
+        ->assertHasFormErrors(['cloze' => 'regex', 'nghia_vi' => 'required_without']);
 });
 
 it('người duyệt đổi trạng thái: thẻ ẩn thì người học không thấy, số thẻ của chủ đề đếm lại; thẻ riêng của người học không sửa được', function () {

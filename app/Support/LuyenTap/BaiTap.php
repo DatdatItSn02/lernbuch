@@ -82,6 +82,25 @@ final class BaiTap
         return $q->orderByRaw("CASE WHEN {$cot} = ? THEN 0 WHEN {$cot} = 'en' THEN 1 ELSE 2 END", [App::getLocale()]);
     }
 
+    /**
+     * Mỗi slug một bộ: cùng slug có bản tiếng Việt và tiếng Anh thì lấy bản hợp tiếng giao diện (uuTienTieng).
+     *
+     * @param  list<string>  $slug
+     * @return list<int>
+     */
+    public static function idTheoSlug(array $slug): array
+    {
+        $ds = self::uuTienTieng(self::locBo(DB::table('exercise_sets'))->whereIn('exercise_sets.slug', $slug), 'exercise_sets.base_lang')
+            ->get(['exercise_sets.id', 'exercise_sets.slug']);
+        $id = [];
+
+        foreach ($ds as $d) {
+            $id[(string) $d->slug] ??= (int) $d->id;
+        }
+
+        return array_values($id);
+    }
+
     private static function locBo(Builder $q): Builder
     {
         // Bộ chỉ dành cho người học qua một tiếng (vd dịch Việt → Đức) thì ẩn với người dùng giao diện tiếng khác
@@ -203,7 +222,7 @@ final class BaiTap
             ->leftJoin('user_exercise_stats as s', fn (JoinClause $j) => $j->on('s.exercise_id', '=', 'exercises.id')->where('s.user_id', '=', $user->id));
 
         if ($boSlug !== []) {
-            $q->whereIn('exercise_sets.slug', $boSlug);
+            $q->whereIn('exercise_sets.id', self::idTheoSlug($boSlug));
         }
 
         if ($cap !== []) {
@@ -240,7 +259,7 @@ final class BaiTap
         'exercises.id', 'exercises.kind', 'exercises.prompt', 'exercises.answers', 'exercises.choices', 'exercises.hint',
         'exercises.explanation', 'exercises.extra', 'exercise_sets.slug as set_slug', 'exercise_sets.title as set_title',
         'exercise_sets.group_name as set_group', 'exercise_sets.description as set_note',
-        'exercise_sets.title_en as set_title_en', 'exercise_sets.group_name_en as set_group_en',
+        'exercise_sets.title_en as set_title_en', 'exercise_sets.group_name_en as set_group_en', 'exercise_sets.base_lang as set_base_lang',
     ];
 
     /** Tải cả một bộ để dùng khi mất mạng (G3 tuần 9): mọi câu đang hiện, đúng thứ tự trong bộ; bộ không có thì null. */
@@ -299,7 +318,8 @@ final class BaiTap
                     'note' => $ten['note'],
                 ],
             ];
-            $ds[] = $dich ? self::dichCau($motCau, $ban) : $motCau;
+            // Đức–Anh đợt 1: câu của bộ soạn bằng tiếng Anh giữ nguyên văn, không qua kho bản dịch
+            $ds[] = $dich ? (($e->set_base_lang ?? self::BASE_LANG) === self::BASE_LANG ? self::dichCau($motCau, $ban) : $motCau + ['mt' => false, 'vi' => []]) : $motCau;
         }
 
         return $ds;
@@ -335,7 +355,7 @@ final class BaiTap
             'exercises.id', 'exercises.kind', 'exercises.prompt', 'exercises.answers', 'exercises.choices', 'exercises.hint',
             'exercises.explanation', 'exercises.extra', 'exercise_sets.slug as set_slug', 'exercise_sets.title as set_title',
             'exercise_sets.group_name as set_group', 'exercise_sets.description as set_note',
-            'exercise_sets.title_en as set_title_en', 'exercise_sets.group_name_en as set_group_en', 'exercise_sets.grammar_lesson_id',
+            'exercise_sets.title_en as set_title_en', 'exercise_sets.group_name_en as set_group_en', 'exercise_sets.grammar_lesson_id', 'exercise_sets.base_lang as set_base_lang',
             's.last_answer', 's.wrong_count', 's.last_at',
         ]);
         $bai = NguPhap::cacBai()->whereIn('id', $dong->pluck('grammar_lesson_id')->filter()->unique()->values()->all())
@@ -361,7 +381,8 @@ final class BaiTap
                 'set' => ['slug' => (string) $e->set_slug, 'title' => $ten['title']],
                 'lesson' => $b !== null ? ['slug' => (string) $b->slug, 'title' => NguPhap::tenTheoTieng($b) ?? (string) $b->title] : null,
             ];
-            $ds[] = $dich ? self::dichCau($motCau, $ban) : $motCau;
+            // Đức–Anh đợt 1: câu của bộ soạn bằng tiếng Anh giữ nguyên văn, không qua kho bản dịch
+            $ds[] = $dich ? (($e->set_base_lang ?? self::BASE_LANG) === self::BASE_LANG ? self::dichCau($motCau, $ban) : $motCau + ['mt' => false, 'vi' => []]) : $motCau;
         }
 
         return ['data' => $ds, 'meta' => ['page' => $trang, 'pages' => $soTrang, 'total' => $tong]];

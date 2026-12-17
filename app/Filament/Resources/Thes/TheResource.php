@@ -192,7 +192,8 @@ class TheResource extends Resource
     /** Mẫu giới từ của thẻ (extra.patterns), mỗi mẫu một dòng; không có thì null. */
     public static function mauGioiTuChu(?Card $the): ?string
     {
-        $ds = is_array($the?->extra['patterns'] ?? null) ? $the->extra['patterns'] : [];
+        $x = $the?->getAttribute('extra');
+        $ds = is_array($x) && is_array($x['patterns'] ?? null) ? $x['patterns'] : [];
         $dong = array_map(fn ($p) => is_array($p) ? implode(' · ', array_filter([$p['pattern'] ?? null, $p['meaning'] ?? null, $p['example'] ?? null])) : '', $ds);
         $dong = array_values(array_filter($dong, fn (string $d) => $d !== ''));
 
