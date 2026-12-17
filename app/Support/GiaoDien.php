@@ -45,7 +45,7 @@ final class GiaoDien
     /** Giao diện chung của website. */
     public static function chung(): string
     {
-        return self::daLuu() ?? self::CU;
+        return self::L; // THỬ (đợt 9): đo xem bao nhiêu test vỡ khi chỉ còn giao diện L
     }
 
     /** Giao diện của một request: cookie xem thử hợp lệ, không thì giao diện chung. */
