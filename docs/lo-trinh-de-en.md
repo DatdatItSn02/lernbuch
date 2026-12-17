@@ -29,7 +29,7 @@ Người dùng tự tổng hợp bốn gói dữ liệu (thư mục "DU LIEU WEB
 
 | Đợt | Việc | Dữ liệu nhập được sau đợt | File việc | Tình trạng |
 | --- | --- | --- | --- | --- |
-| 1 | **Nền Đức–Anh và từ vựng**: nội dung gốc tiếng Anh hiện đúng ở mọi tiếng giao diện; thẻ có IPA, cụm từ, mẫu giới từ; lệnh nhập từ vựng và cây chủ đề (cấp → chương → bài); trang ghi nguồn | 8.495 từ | `docs/viec-de-en-dot-1.md` | việc kế tiếp |
+| 1 | **Nền Đức–Anh và từ vựng**: nội dung gốc tiếng Anh hiện đúng ở mọi tiếng giao diện; thẻ có IPA, cụm từ, mẫu giới từ; lệnh nhập từ vựng và cây chủ đề (cấp → chương → bài); trang ghi nguồn | 8.495 từ | `docs/viec-de-en-dot-1.md` | phần máy chủ xong trên `work/du-lieu-de-en` 17/12, chờ lên `main`; phần app (bước 6) chờ Giao diện L nhả file |
 | 1b | File nhập JSON (`lernbuch-import`) nhận nội dung chỉ có tiếng Anh: `meanings`, câu ví dụ, tên chủ đề, bài ngữ pháp cần ít nhất một trong hai tiếng; thêm `base_lang` | (nội dung AI soạn thêm sau này) | chưa viết | làm lúc nào cũng được sau đợt 1 |
 | 2 | **Khoá học theo chương, phần máy chủ**: bảng chương, phần, khối; ngữ pháp tiếng Anh tới C2; bài tập dạng mới (câu mở có bài mẫu, tự chấm khi máy không chấm chắc được, đoạn ngữ cảnh chung); lệnh nhập khoá học; quản trị | 72 chương, 216 bài ngữ pháp, 13.479 câu bài tập | chưa viết | |
 | 3 | **Khoá học theo chương, phần app**: màn Khoá học (chương theo cấp, trang chương, khối), đánh dấu xong, nút Học tiếp, lọc theo 15 tuyến chủ đề, lối vào từ Lộ trình và Hôm nay | (hiện dữ liệu đợt 2) | chưa viết | |

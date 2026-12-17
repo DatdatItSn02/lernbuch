@@ -210,14 +210,14 @@ IPA lấy từ Wiktionary (CC BY-SA 4.0): phải ghi công ở chỗ người h�
 
 ## 6. Thứ tự làm
 
-- [ ] 0. Phối hợp.
-- [ ] 1. A1.
-- [ ] 2. A2 máy chủ.
-- [ ] 3. C. Đẩy lần 1.
-- [ ] 4. B1, B3.
-- [ ] 5. D. Đẩy lần 2.
+- [x] 0. Phối hợp.
+- [x] 1. A1.
+- [x] 2. A2 máy chủ.
+- [x] 3. C. Đẩy lần 1.
+- [x] 4. B1, B3.
+- [x] 5. D. Đẩy lần 2.
 - [ ] 6. A2 app, B2 (khi 8 file đã được nhả).
-- [ ] 7. Kiểm chung, tài liệu. Đẩy lần 3.
+- [x] 7. Kiểm chung, tài liệu. Đẩy lần 3.
 
 Mỗi bước xong thì commit và tích ô.
 
@@ -230,3 +230,12 @@ Mỗi bước xong thì commit và tích ô.
 ## 8. Ghi chú khi làm
 
 (Opus ghi ở đây những chỗ làm khác file này và lý do.)
+
+- **Bước 6 chưa làm** (17/12): 8 file app và `PhienHoc.php` vẫn do phiên Giao diện L giữ. Còn lại: `PhienHoc.php` dòng 577 (đáp án nhiễu so nghĩa `['vi']`) dùng `NoiDung::nghiaChinh`; ba màn dùng `nghiaChinh`; IPA, cụm từ, mẫu giới từ và dòng ghi công Wiktionary trên Thẻ từ; test trình duyệt mục 5. Vì vậy `tests/Feature/PhienHocNghiaAnhTest.php` chưa viết.
+- `base_lang` ở quản trị Ngữ pháp và Bộ bài tập chỉ để xem (ô khoá): hai trang đó không có nút tạo, bài và bộ đến từ lệnh nhập.
+- Còn 30 chỗ `['vi']` trong `app/` (đếm bằng grep): phần lớn là khoá tên ở bộ nhập cũ, tên tiếng, dữ liệu Nghe; chỗ chọn nghĩa cho người học chỉ còn `PhienHoc.php` 577.
+- Bộ nhập cũ `app:nhap-lernbuch` không lưu trữ chủ đề `lw-…` và thẻ `lw-…` (nếu không, nhập lại Lernbuch sẽ ẩn hết từ Đức–Anh).
+- Nguồn mặc định chỉ được tạo khi file sạch và có `--ghi` (chạy thử báo "sẽ tạo").
+- Thêm `BaiTap::idTheoSlug`: phiên luyện theo slug lấy một bộ theo tiếng giao diện, không trộn hai bộ cùng slug.
+- Câu của bộ `en` không qua kho bản dịch (`mt` = false, `vi` = []), như khối của bài ngữ pháp `en`.
+

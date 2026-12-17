@@ -317,6 +317,12 @@ Tới ngày đã báo: trang Mở đủ chức năng hiện đủ ba điều ki�
 
 Nhắn Claude. Việc xoá dữ liệu mẫu trên web chưa làm.
 
+## 55. Nhập từ vựng Đức–Anh (sau khi đợt 1 lên web)
+
+1. Tải thư mục `raw_v7` lên máy chủ một lần (PowerShell, lệnh đủ ở `docs/nhap-noi-dung.md`, mục "Nhập dữ liệu Lernweb (Đức–Anh)").
+2. GitHub → Actions → `nhap-lernweb`: `goi` = `tu-vung`, `che_do` = `chay-thu`. Đọc báo cáo; không có lỗi thì chạy lại với `ghi`.
+3. Chạy workflow `audio` (`tao-het`) để có âm thanh cho từ mới.
+
 ## Nhắc thêm
 
 - Giao diện đăng nhập trên web thật vẫn đang tắt tạm theo yêu cầu của bạn (khách vào thẳng bằng tài khoản xem thử); bật lại theo mục 10.
