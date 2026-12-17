@@ -1,11 +1,11 @@
 workflow: ci  job: deploy  status: success
-commit: 6a1ea49e3bbcee108434f529d9a0397377487658  ref: main  run: 50011291548
+commit: 2555b547e7325ffe8a9dde2b2a6eda892aa1c4ab  ref: main  run: 50043888465
 
-✔ Web đã chạy bản 20261217093148-6a1ea49 sau khoảng 0 giây
-✔ /up trả 200 (20261217093148-6a1ea49)
+✔ Web đã chạy bản 20261217115920-2555b54 sau khoảng 0 giây
+✔ /up trả 200 (20261217115920-2555b54)
 
 ----- cuối log -----
- - Downloading symfony/error-handler (v8.2.2)
+ Downloading symfony/error-handler (v8.2.2)
   - Downloading symfony/http-kernel (v8.2.2)
   - Downloading symfony/finder (v8.2.2)
   - Downloading symfony/polyfill-intl-grapheme (v1.44.1)
@@ -391,8 +391,8 @@ public/build/assets/be-vietnam-pro-latin-600-normal-BZDkUTrt.woff2             2
 public/build/assets/be-vietnam-pro-latin-700-normal-DlW1Zbsh.woff2             22.15 kB
 public/build/assets/be-vietnam-pro-latin-800-normal-BpHZASpI.woff2             22.32 kB
 public/build/assets/patrick-hand-latin-400-normal-B7HHA2Vw.woff2               23.94 kB
-public/build/manifest.json                                                     24.27 kB │ gzip:   2.05 kB
-public/build/assets/app-DAiYC4aG.css                                           81.85 kB │ gzip:  14.50 kB
+public/build/manifest.json                                                     24.27 kB │ gzip:   2.04 kB
+public/build/assets/app-B96U--tT.css                                           75.50 kB │ gzip:  13.57 kB
 public/build/assets/theme-MWrOZfiU.css                                        726.70 kB │ gzip:  73.76 kB
 public/build/assets/app-BvRk9kiK.js                                             0.00 kB │ gzip:   0.02 kB
 public/build/assets/BangDiemL-3WgJb7sp.js                                       1.08 kB │ gzip:   0.48 kB
@@ -418,16 +418,16 @@ public/build/assets/main-DuBXNpHb.js                                          68
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 1.64s[39m
--rw-r--r-- 1 runner runner 21M Dec 17 09:31 /tmp/20261217093148-6a1ea49.tgz
+[32m✓ built in 1.71s[39m
+-rw-r--r-- 1 runner runner 21M Dec 17 11:59 /tmp/20261217115920-2555b54.tgz
 Trước deploy: /up trả 200
-Bản đang chạy: 20261217081401-292fa68
-Dung lượng: 131M	releases/20261217055144-d470c82
+Bản đang chạy: 20261217093148-6a1ea49
 Dung lượng: 131M	releases/20261217081401-292fa68
-Dung lượng: 30M	shared
+Dung lượng: 131M	releases/20261217093148-6a1ea49
+Dung lượng: 99M	shared
 Dung lượng: 30M	.
-Nhịp trong 10 phút qua: 8/10 (cần ít nhất 9).
-== Giải nén 20261217093148-6a1ea49
+Nhịp trong 10 phút qua: 10/10 (cần ít nhất 9).
+== Giải nén 20261217115920-2555b54
 == Cập nhật .env (giữ APP_KEY cũ)
 == Sao lưu database (khi có migration mới, giữ 7 bản)
 Không có migration mới, không sao lưu
@@ -443,24 +443,24 @@ Không có migration mới, không sao lưu
 
    INFO  Caching framework bootstrap, configuration, and metadata.  
 
-  config ........................................................ 82.30ms DONE
-  events ......................................................... 3.76ms DONE
-  routes ........................................................ 89.25ms DONE
-  views ........................................................ 942.04ms DONE
-  blade-icons .................................................... 4.05ms DONE
-  filament ....................................................... 8.62ms DONE
+  config ........................................................ 84.24ms DONE
+  events ......................................................... 4.23ms DONE
+  routes ........................................................ 83.81ms DONE
+  views .......................................................... 1 giây DONE
+  blade-icons .................................................... 4.19ms DONE
+  filament ....................................................... 8.05ms DONE
 
-== Đổi current sang 20261217093148-6a1ea49
+== Đổi current sang 20261217115920-2555b54
 
    INFO  Broadcasting queue restart signal.  
 
 == Giữ 2 bản gần nhất (và luôn giữ bản tốt gần nhất, bản vừa chạy trước, để còn chỗ quay lại)
 == Dung lượng (gói Free: 1 GB tính chung file, mail và database)
-Thư mục app: 321M
-Cả thư mục nhà: 329M
+Thư mục app: 390M
+Cả thư mục nhà: 399M
 Database: 12.7M (116 bảng)
 Nội dung: 0 thẻ, 0 chủ đề nhỏ, 0 bài ngữ pháp, 0 câu bài tập, 0 động từ, 0 file audio
 Sao lưu: 7 bản, 22.8 MB
-Xong: 20261217093148-6a1ea49
-✔ Web đã chạy bản 20261217093148-6a1ea49 sau khoảng 0 giây
-✔ /up trả 200 (20261217093148-6a1ea49)
+Xong: 20261217115920-2555b54
+✔ Web đã chạy bản 20261217115920-2555b54 sau khoảng 0 giây
+✔ /up trả 200 (20261217115920-2555b54)
