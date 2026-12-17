@@ -126,3 +126,16 @@ it('mức thuộc: chỉ thẻ đã học và không tạm ngưng; tiến độ 
         ->and($ta[$m->the['das Brötchen']])->not->toHaveKey('box')
         ->and(collect($tb)->filter(fn ($t) => array_key_exists('box', $t))->all())->toBe([]);
 });
+
+it('Đức–Anh đợt 1: tóm tắt có ipa khi extra có; không có, rỗng, hỏng thì không có khoá', function () {
+    $m = $this->m;
+    $u = User::factory()->create();
+    $co = $m->themThe('t-so.v', 'die Tafel', 'noun', null, 1, 1, 1, ['en' => 'board'], extra: ['ipa' => ' ˈtaːfl̩ ', 'collocations' => ['an die Tafel schreiben']]);
+    $rong = $m->themThe('t-so.v', 'das Heft', 'noun', null, 1, 1, 1, ['en' => 'exercise book'], extra: ['ipa' => '  ']);
+    $t = tomTatMoRong($u, [$co, $rong, $m->the['das Brot']]);
+
+    expect($t[$co]['ipa'])->toBe('ˈtaːfl̩')->and($t[$co])->not->toHaveKey('extra')
+        ->and($t[$rong])->not->toHaveKey('ipa')->and($t[$m->the['das Brot']])->not->toHaveKey('ipa')
+        ->and(NoiDung::ipa('{hỏng'))->toBeNull()->and(NoiDung::ipa('["a"]'))->toBeNull()->and(NoiDung::ipa(null))->toBeNull();
+    $this->actingAs($u)->getJson('/api/v1/the/'.$co)->assertOk()->assertJsonPath('data.extra.collocations.0', 'an die Tafel schreiben');
+});

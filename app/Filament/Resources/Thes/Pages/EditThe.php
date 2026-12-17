@@ -39,6 +39,9 @@ class EditThe extends EditRecord
             $data['giai_thich_'.$l] = DB::table('card_translations')->where('card_id', $the->id)->where('lang', $l)->value('note');
         }
 
+        $data['ipa'] = is_string($the->extra['ipa'] ?? null) ? $the->extra['ipa'] : null;
+        $data['cum_tu'] = is_array($the->extra['collocations'] ?? null) ? array_values($the->extra['collocations']) : [];
+
         $data['cau_vi_du'] = $the->examples()->get()->map(fn (CardExample $c) => [
             'sentence' => $c->sentence,
             'vi' => $c->translations['vi'] ?? null,
@@ -78,8 +81,16 @@ class EditThe extends EditRecord
             'en' => trim((string) ($c['en'] ?? '')),
         ], $cauNhap));
 
-        DB::transaction(function () use ($record, $data, $nghia, $giai, $cau): void {
+        // Đức–Anh đợt 1: IPA và cụm từ ghi vào extra, giữ nguyên các khoá khác
+        $extra = is_array($record->extra) ? $record->extra : [];
+        $ipa = trim((string) ($data['ipa'] ?? ''));
+        $cumTu = array_values(array_filter(array_map(fn ($v) => trim((string) $v), is_array($data['cum_tu'] ?? null) ? $data['cum_tu'] : []), fn (string $v) => $v !== ''));
+        unset($data['ipa'], $data['cum_tu'], $data['mau_gioi_tu']);
+        $extra = array_filter([...$extra, 'ipa' => $ipa !== '' ? $ipa : null, 'collocations' => $cumTu !== [] ? $cumTu : null], fn ($v) => $v !== null);
+
+        DB::transaction(function () use ($record, $data, $nghia, $giai, $cau, $extra): void {
             $chuDeTruoc = $record->topic_id;
+            $record->extra = $extra !== [] ? $extra : null;
             $record->update($data);
             $this->luuNghia($record, $nghia);
             $this->luuGiaiThich($record, $giai);

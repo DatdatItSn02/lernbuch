@@ -259,6 +259,8 @@ final class NoiDung
                     'perf' => (string) $dongTu[$id]->perfect,
                 ]] : []),
                 ...(($sac = self::sacThai($t->extra ?? null)) !== null ? ['register' => $sac] : []),
+                // Đức–Anh đợt 1: phiên âm IPA, chỉ có khi thẻ có
+                ...(($ipa = self::ipa($t->extra ?? null)) !== null ? ['ipa' => $ipa] : []),
                 // Việc từ, nghe, đọc C2: lời giải thích theo tiếng giao diện, chỉ có khi thẻ có
                 ...(isset($giai[$id]) ? ['explain' => $giai[$id]] : []),
                 ...(isset($muc[$id]) ? ['box' => $muc[$id]] : []),
@@ -273,6 +275,15 @@ final class NoiDung
     }
 
     /** Mã sắc thái của thẻ từ cột extra (JSON): 'formal', 'informal'; không có hoặc không nhận ra thì null. */
+    /** Phiên âm IPA trong cards.extra (Đức–Anh đợt 1); không có thì null. */
+    public static function ipa(mixed $extra): ?string
+    {
+        $du = is_string($extra) ? json_decode($extra, true) : $extra;
+        $ipa = is_array($du) && ! array_is_list($du) ? ($du['ipa'] ?? null) : null;
+
+        return is_string($ipa) && trim($ipa) !== '' ? trim($ipa) : null;
+    }
+
     public static function sacThai(mixed $extra): ?string
     {
         $du = is_string($extra) ? json_decode($extra, true) : null;

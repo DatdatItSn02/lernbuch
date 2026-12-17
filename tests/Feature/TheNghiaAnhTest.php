@@ -52,3 +52,34 @@ describe('form thẻ', function () {
         expect(DB::table('card_translations')->where('card_id', $this->brot)->where('lang', 'en')->exists())->toBeFalse();
     });
 });
+
+describe('quản trị: phát âm và cụm từ', function () {
+    beforeEach(function () {
+        $this->seed();
+        $this->m = (new NoiDungThuSeeder)->tao();
+        $this->brot = $this->m->the['das Brot'];
+        DB::table('cards')->where('id', $this->brot)->update(['extra' => json_encode(['register' => 'neutral', 'patterns' => [['pattern' => 'Brot mit + Dat.', 'meaning' => 'bread with']]])]);
+        $this->actingAs(nhanVien('content_editor'));
+    });
+
+    it('điền IPA, cụm từ thì ghi vào extra, giữ khoá khác; xoá trắng thì bỏ khoá; mẫu giới từ hiện để đọc', function () {
+        Livewire::test(EditThe::class, ['record' => $this->brot])
+            ->assertFormSet(['ipa' => null, 'cum_tu' => []])
+            ->assertSee('Brot mit + Dat. · bread with')
+            ->fillForm(['ipa' => ' bʁoːt ', 'cum_tu' => ['frisches Brot', ' ', 'Brot backen']])->call('save')->assertHasNoFormErrors();
+        $extra = json_decode((string) DB::table('cards')->where('id', $this->brot)->value('extra'), true);
+        expect($extra['ipa'])->toBe('bʁoːt')->and($extra['collocations'])->toBe(['frisches Brot', 'Brot backen'])
+            ->and($extra['register'])->toBe('neutral')->and($extra['patterns'][0]['pattern'])->toBe('Brot mit + Dat.');
+
+        Livewire::test(EditThe::class, ['record' => $this->brot])->assertFormSet(['ipa' => 'bʁoːt'])
+            ->fillForm(['ipa' => '', 'cum_tu' => []])->call('save')->assertHasNoFormErrors();
+        $extra = json_decode((string) DB::table('cards')->where('id', $this->brot)->value('extra'), true);
+        expect($extra)->not->toHaveKeys(['ipa', 'collocations'])->and($extra['register'])->toBe('neutral');
+    });
+
+    it('IPA có dấu /, quá dài hay quá 6 cụm từ thì lỗi', function () {
+        Livewire::test(EditThe::class, ['record' => $this->brot])->fillForm(['ipa' => '/bʁoːt/'])->call('save')->assertHasFormErrors(['ipa']);
+        Livewire::test(EditThe::class, ['record' => $this->brot])->fillForm(['ipa' => str_repeat('a', 121)])->call('save')->assertHasFormErrors(['ipa']);
+        Livewire::test(EditThe::class, ['record' => $this->brot])->fillForm(['cum_tu' => ['a', 'b', 'c', 'd', 'e', 'f', 'g']])->call('save')->assertHasFormErrors(['cum_tu']);
+    });
+});

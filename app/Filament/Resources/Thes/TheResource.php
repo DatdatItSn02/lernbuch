@@ -11,8 +11,10 @@ use BackedEnum;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
@@ -125,6 +127,13 @@ class TheResource extends Resource
                     ->reorderable()
                     ->addActionLabel('Thêm câu ví dụ'),
             ]),
+            // Đức–Anh đợt 1: phát âm và cụm từ (cards.extra); mẫu giới từ chỉ xem, sửa bằng nhập lại
+            Section::make('Phát âm và cụm từ')->columns(2)->schema([
+                TextInput::make('ipa')->label('Phiên âm IPA (không có dấu /)')->maxLength(120)->regex('/^[^\/\[\]]*$/'),
+                TagsInput::make('cum_tu')->label('Cụm từ thường gặp (tối đa 6)')->rules(['array', 'max:6'])->nestedRecursiveRules(['string', 'max:120']),
+                TextEntry::make('mau_gioi_tu')->label('Đi với giới từ')->columnSpanFull()->placeholder('Không có')
+                    ->state(fn (?Card $record) => self::mauGioiTuChu($record)),
+            ]),
             Section::make('Điền câu và ghi chú')->columns(2)->schema([
                 TextInput::make('cloze')->label('Câu Điền câu (chỗ trống là ____)')->maxLength(500)->regex('/_{4}/'),
                 TextInput::make('cloze_answer')->label('Đáp án Điền câu')->maxLength(120)->requiredWith('cloze'),
@@ -178,5 +187,15 @@ class TheResource extends Resource
             'index' => ListThes::route('/'),
             'edit' => EditThe::route('/{record}/edit'),
         ];
+    }
+
+    /** Mẫu giới từ của thẻ (extra.patterns), mỗi mẫu một dòng; không có thì null. */
+    public static function mauGioiTuChu(?Card $the): ?string
+    {
+        $ds = is_array($the?->extra['patterns'] ?? null) ? $the->extra['patterns'] : [];
+        $dong = array_map(fn ($p) => is_array($p) ? implode(' · ', array_filter([$p['pattern'] ?? null, $p['meaning'] ?? null, $p['example'] ?? null])) : '', $ds);
+        $dong = array_values(array_filter($dong, fn (string $d) => $d !== ''));
+
+        return $dong === [] ? null : implode("\n", $dong);
     }
 }
