@@ -76,6 +76,8 @@ class NapAnhNgay extends Command
     }
 
     /** Lý do bỏ qua một mục, null khi đủ trường. */
+    public const TEN_TRINH_GUI = 'Lernbuch/1.0 (+https://lernbuch.alwaysdata.net)';
+
     private static function kiem(mixed $m): ?string
     {
         if (! is_array($m)) {
@@ -169,7 +171,8 @@ class NapAnhNgay extends Command
     private static function tai(string $url): string
     {
         if (preg_match('#^https?://#i', $url) === 1) {
-            $tl = Http::timeout(30)->retry(2, 500, throw: false)->get($url);
+            // Wikimedia từ chối yêu cầu không ghi rõ tên trình gửi (việc 3b: ảnh lấy từ Wikimedia Commons)
+            $tl = Http::withUserAgent(self::TEN_TRINH_GUI)->timeout(30)->retry(2, 500, throw: false)->get($url);
 
             if (! $tl->successful()) {
                 throw new RuntimeException("tải ảnh lỗi (HTTP {$tl->status()})");

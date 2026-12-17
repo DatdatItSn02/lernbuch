@@ -1,5 +1,6 @@
 <?php
 
+use App\Console\Commands\NapAnhNgay;
 use App\Models\DailyPhoto;
 use App\Support\AnhNgay\KhoAnhNgay;
 use Illuminate\Support\Facades\Http;
@@ -112,6 +113,25 @@ it('file không có hay không phải mảng: mã thoát 1; --thu không ghi gì
     expect(DailyPhoto::query()->count())->toBe(0)->and(Storage::disk(KhoAnhNgay::O)->allFiles())->toBe([]);
 });
 
-it('file mặc định database/data/anh-ngay.json là mảng hợp lệ', function () {
-    $this->artisan('app:nap-anh-ngay', ['--thu' => true])->assertSuccessful();
+it('file mặc định database/data/anh-ngay.json: 100 ảnh, mã không trùng, mỗi ảnh 1 đến 3 từ, một từ chính, chạy thử không lỗi', function () {
+    $ds = json_decode((string) file_get_contents(base_path('database/data/anh-ngay.json')), true);
+
+    expect($ds)->toHaveCount(100)
+        ->and(array_unique(array_column($ds, 'code')))->toHaveCount(100);
+
+    foreach ($ds as $a) {
+        expect(count($a['words']))->toBeGreaterThanOrEqual(1)->toBeLessThanOrEqual(3)
+            ->and(collect($a['words'])->where('main', true)->count())->toBe(1, $a['code'])
+            ->and($a['alt_vi'] ?? '')->not->toBe('', $a['code']);
+    }
+
+    $this->artisan('app:nap-anh-ngay', ['--thu' => true])->assertSuccessful()->expectsOutputToContain('bỏ qua 0');
+});
+
+it('tải ảnh qua mạng có ghi tên trình gửi (Wikimedia từ chối yêu cầu không tên)', function () {
+    Http::fake(['anh.example/*' => Http::response(file_get_contents(base_path('tests/fixtures/anh-ngay/rong-1920.jpg')))]);
+
+    $this->artisan('app:nap-anh-ngay', ['file' => fileNap([mucNap(['url' => 'https://anh.example/a.jpg'])])])->assertSuccessful();
+
+    Http::assertSent(fn ($r) => $r->header('User-Agent') === [NapAnhNgay::TEN_TRINH_GUI]);
 });

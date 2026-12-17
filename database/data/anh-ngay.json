@@ -8,11 +8,3444 @@
         "alt_en": "A blue wooden bench on grass near a tree on a foggy morning",
         "url": "https://images.unsplash.com/photo-1510731998552-80a59c730173?fm=jpg&q=80&w=2400",
         "source_note": "Unsplash, Dominik Inmann, https://unsplash.com/photos/1bg7tYzg6BA, Unsplash License (kiểm 12/12/2026)",
-        "focus": [50, 55],
+        "focus": [
+            50,
+            55
+        ],
         "words": [
-            { "front": "der Nebel", "vi": "sương mù", "en": "fog", "x": 50, "y": 22, "main": true },
-            { "front": "der Baum", "vi": "cái cây", "en": "tree", "x": 68, "y": 45 },
-            { "front": "die Bank", "vi": "ghế dài", "en": "bench", "x": 38, "y": 72 }
+            {
+                "front": "der Nebel",
+                "vi": "sương mù",
+                "en": "fog",
+                "x": 50,
+                "y": 22,
+                "main": true
+            },
+            {
+                "front": "der Baum",
+                "vi": "cái cây",
+                "en": "tree",
+                "x": 68,
+                "y": 45
+            },
+            {
+                "front": "die Bank",
+                "vi": "ghế dài",
+                "en": "bench",
+                "x": 38,
+                "y": 72
+            }
+        ]
+    },
+    {
+        "code": "quay-banh-mi",
+        "title_vi": "Quầy bánh mì",
+        "title_en": "Bakery counter",
+        "alt_vi": "Quầy kính đầy bánh mì và bánh ngọt, người bán đứng phía sau",
+        "alt_en": "A glass counter full of bread and pastries, with staff behind it",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Bread_at_a_Bakery_%28Unsplash%29.jpg/1920px-Bread_at_a_Bakery_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Bread at a Bakery (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Bread_at_a_Bakery_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            60
+        ],
+        "words": [
+            {
+                "front": "das Brot",
+                "vi": "bánh mì",
+                "en": "bread",
+                "x": 30,
+                "y": 72,
+                "main": true
+            },
+            {
+                "front": "die Lampe",
+                "vi": "cái đèn",
+                "en": "lamp",
+                "x": 22,
+                "y": 9
+            },
+            {
+                "front": "die Theke",
+                "vi": "quầy hàng",
+                "en": "counter",
+                "x": 70,
+                "y": 88
+            }
+        ]
+    },
+    {
+        "code": "bang-gia-banh-mi",
+        "title_vi": "Bánh mì có ghi giá",
+        "title_en": "Bread with price tags",
+        "alt_vi": "Những ổ bánh mì tròn trên kệ kính, phía dưới có bảng giá viết tay",
+        "alt_en": "Round loaves on a glass shelf above handwritten price tags",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Fresh_Bread_%28Unsplash%29.jpg/1920px-Fresh_Bread_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Fresh Bread (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Fresh_Bread_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            45
+        ],
+        "words": [
+            {
+                "front": "das Brot",
+                "vi": "bánh mì",
+                "en": "bread",
+                "x": 55,
+                "y": 33,
+                "main": true
+            },
+            {
+                "front": "das Schild",
+                "vi": "tấm biển",
+                "en": "sign",
+                "x": 15,
+                "y": 75
+            }
+        ]
+    },
+    {
+        "code": "o-banh-chua",
+        "title_vi": "Ổ bánh mì chua",
+        "title_en": "Sourdough loaf",
+        "alt_vi": "Ổ bánh mì chua tròn trên bàn, bên cạnh có bình hoa vàng",
+        "alt_en": "A round sourdough loaf on a table next to yellow flowers",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Bread_%28Unsplash%29.jpg/1920px-Bread_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Bread (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Bread_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            55,
+            50
+        ],
+        "words": [
+            {
+                "front": "das Brot",
+                "vi": "bánh mì",
+                "en": "bread",
+                "x": 55,
+                "y": 42,
+                "main": true
+            },
+            {
+                "front": "die Blume",
+                "vi": "bông hoa",
+                "en": "flower",
+                "x": 35,
+                "y": 22
+            },
+            {
+                "front": "das Messer",
+                "vi": "con dao",
+                "en": "knife",
+                "x": 93,
+                "y": 70
+            }
+        ]
+    },
+    {
+        "code": "ban-an-sang",
+        "title_vi": "Bàn ăn sáng",
+        "title_en": "Breakfast table",
+        "alt_vi": "Nhìn từ trên xuống một bàn ăn sáng với bình cà phê, cốc ca cao và đĩa bánh",
+        "alt_en": "A breakfast table seen from above with a coffee pot, cups of cocoa and a plate of cake",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Breakfast_table_with_pancakes_%28Unsplash%29.jpg/1920px-Breakfast_table_with_pancakes_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Breakfast table with pancakes (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Breakfast_table_with_pancakes_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            50
+        ],
+        "words": [
+            {
+                "front": "die Tasse",
+                "vi": "cái tách",
+                "en": "cup",
+                "x": 76,
+                "y": 32,
+                "main": true
+            },
+            {
+                "front": "die Kanne",
+                "vi": "cái bình",
+                "en": "pot",
+                "x": 40,
+                "y": 14
+            },
+            {
+                "front": "der Teller",
+                "vi": "cái đĩa",
+                "en": "plate",
+                "x": 30,
+                "y": 75
+            }
+        ]
+    },
+    {
+        "code": "banh-sung-bo",
+        "title_vi": "Bánh sừng bò",
+        "title_en": "Croissant",
+        "alt_vi": "Bánh sừng bò rưới sô cô la bên cạnh ly cà phê sữa và vài hạt cà phê",
+        "alt_en": "A chocolate-drizzled croissant next to a glass of milky coffee and a few coffee beans",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Breakfast_%28Unsplash_c07dv6i8P4Q%29.jpg/1920px-Breakfast_%28Unsplash_c07dv6i8P4Q%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Breakfast (Unsplash c07dv6i8P4Q).jpg, https://commons.wikimedia.org/wiki/File:Breakfast_(Unsplash_c07dv6i8P4Q).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            55,
+            55
+        ],
+        "words": [
+            {
+                "front": "das Croissant",
+                "vi": "bánh sừng bò",
+                "en": "croissant",
+                "x": 45,
+                "y": 75,
+                "main": true
+            },
+            {
+                "front": "der Milchkaffee",
+                "vi": "cà phê sữa",
+                "en": "milky coffee",
+                "x": 83,
+                "y": 30
+            },
+            {
+                "front": "die Kaffeebohne",
+                "vi": "hạt cà phê",
+                "en": "coffee bean",
+                "x": 92,
+                "y": 75
+            }
+        ]
+    },
+    {
+        "code": "doc-sach-buoi-sang",
+        "title_vi": "Đọc sách buổi sáng",
+        "title_en": "Reading at breakfast",
+        "alt_vi": "Bữa sáng với bánh, xoài cắt miếng và một cuốn sách đang mở có cặp kính",
+        "alt_en": "Breakfast with buns, cut mango and an open book with glasses",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/David_Lezcano_2017-02-21_%28Unsplash%29.jpg/1920px-David_Lezcano_2017-02-21_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:David Lezcano 2017-02-21 (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:David_Lezcano_2017-02-21_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            45,
+            50
+        ],
+        "words": [
+            {
+                "front": "das Buch",
+                "vi": "cuốn sách",
+                "en": "book",
+                "x": 72,
+                "y": 22,
+                "main": true
+            },
+            {
+                "front": "die Mango",
+                "vi": "quả xoài",
+                "en": "mango",
+                "x": 28,
+                "y": 85
+            },
+            {
+                "front": "die Brille",
+                "vi": "cái kính",
+                "en": "glasses",
+                "x": 66,
+                "y": 33
+            }
+        ]
+    },
+    {
+        "code": "dia-salad",
+        "title_vi": "Đĩa salad",
+        "title_en": "Salad plates",
+        "alt_vi": "Hai đĩa salad trên bàn trắng, bên cạnh có dao nĩa",
+        "alt_en": "Two salad plates on a white table with cutlery beside them",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Bagel_Heaven_%28Unsplash%29.jpg/1920px-Bagel_Heaven_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Bagel Heaven (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Bagel_Heaven_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            55,
+            50
+        ],
+        "words": [
+            {
+                "front": "der Salat",
+                "vi": "món salad",
+                "en": "salad",
+                "x": 68,
+                "y": 28,
+                "main": true
+            },
+            {
+                "front": "der Teller",
+                "vi": "cái đĩa",
+                "en": "plate",
+                "x": 45,
+                "y": 80
+            },
+            {
+                "front": "das Besteck",
+                "vi": "dao nĩa",
+                "en": "cutlery",
+                "x": 88,
+                "y": 72
+            }
+        ]
+    },
+    {
+        "code": "ban-quan-ca-phe",
+        "title_vi": "Bàn trong quán cà phê",
+        "title_en": "Café table",
+        "alt_vi": "Chiếc bàn gỗ dài trong quán cà phê, trên bàn có một tách cà phê, cửa sổ lớn phía sau",
+        "alt_en": "A long wooden café table with a cup of coffee, a large window behind",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Coffee_in_Montreal_%28Unsplash%29.jpg/1920px-Coffee_in_Montreal_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Coffee in Montreal (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Coffee_in_Montreal_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            60,
+            60
+        ],
+        "words": [
+            {
+                "front": "der Tisch",
+                "vi": "cái bàn",
+                "en": "table",
+                "x": 40,
+                "y": 75,
+                "main": true
+            },
+            {
+                "front": "die Tasse",
+                "vi": "cái tách",
+                "en": "cup",
+                "x": 64,
+                "y": 70
+            },
+            {
+                "front": "das Fenster",
+                "vi": "cửa sổ",
+                "en": "window",
+                "x": 72,
+                "y": 20
+            }
+        ]
+    },
+    {
+        "code": "tach-ca-phe",
+        "title_vi": "Tách cà phê",
+        "title_en": "Coffee cup",
+        "alt_vi": "Tách cà phê uống dở trên đĩa lót màu đen, có chiếc thìa",
+        "alt_en": "A half-finished cup of coffee on a black saucer with a spoon",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Bandit_Coffee_Co.%2C_Saint_Petersburg%2C_United_States_%28Unsplash%29.jpg/1920px-Bandit_Coffee_Co.%2C_Saint_Petersburg%2C_United_States_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Bandit Coffee Co., Saint Petersburg, United States (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Bandit_Coffee_Co.,_Saint_Petersburg,_United_States_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            50
+        ],
+        "words": [
+            {
+                "front": "die Tasse",
+                "vi": "cái tách",
+                "en": "cup",
+                "x": 50,
+                "y": 45,
+                "main": true
+            },
+            {
+                "front": "der Löffel",
+                "vi": "cái thìa",
+                "en": "spoon",
+                "x": 35,
+                "y": 14
+            },
+            {
+                "front": "die Untertasse",
+                "vi": "đĩa lót tách",
+                "en": "saucer",
+                "x": 38,
+                "y": 82
+            }
+        ]
+    },
+    {
+        "code": "choi-game",
+        "title_vi": "Chơi trò chơi điện tử",
+        "title_en": "Playing a video game",
+        "alt_vi": "Hai người cầm tay cầm chơi trò bóng đá trên màn hình tivi",
+        "alt_en": "Two people holding controllers and playing a football game on TV",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Blur-close-up-device-display-442576.jpg/1920px-Blur-close-up-device-display-442576.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Blur-close-up-device-display-442576.jpg, https://commons.wikimedia.org/wiki/File:Blur-close-up-device-display-442576.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            45
+        ],
+        "words": [
+            {
+                "front": "der Fernseher",
+                "vi": "cái tivi",
+                "en": "television",
+                "x": 50,
+                "y": 28,
+                "main": true
+            },
+            {
+                "front": "der Controller",
+                "vi": "tay cầm chơi game",
+                "en": "controller",
+                "x": 22,
+                "y": 75
+            }
+        ]
+    },
+    {
+        "code": "rau-ngoai-cho",
+        "title_vi": "Rau ngoài chợ",
+        "title_en": "Vegetables at the market",
+        "alt_vi": "Những thùng rau xanh, cà rốt và hành ở một sạp chợ",
+        "alt_en": "Crates of greens, carrots and leeks at a market stall",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Vegetables_on_a_market_stall_in_Lannion.jpg/1920px-Vegetables_on_a_market_stall_in_Lannion.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Vegetables on a market stall in Lannion.jpg, https://commons.wikimedia.org/wiki/File:Vegetables_on_a_market_stall_in_Lannion.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            50
+        ],
+        "words": [
+            {
+                "front": "die Karotte",
+                "vi": "cà rốt",
+                "en": "carrot",
+                "x": 47,
+                "y": 30,
+                "main": true
+            },
+            {
+                "front": "der Salat",
+                "vi": "rau xà lách",
+                "en": "lettuce",
+                "x": 85,
+                "y": 85
+            },
+            {
+                "front": "die Kiste",
+                "vi": "cái thùng",
+                "en": "crate",
+                "x": 30,
+                "y": 75
+            }
+        ]
+    },
+    {
+        "code": "sap-hoa-qua",
+        "title_vi": "Sạp hoa quả",
+        "title_en": "Fruit stall",
+        "alt_vi": "Sạp hoa quả bày dứa, cam và nhiều tấm bảng giá",
+        "alt_en": "A fruit stall with pineapples, oranges and many price signs",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Fruit_Market_%28Unsplash%29.jpg/1920px-Fruit_Market_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Fruit Market (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Fruit_Market_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            60
+        ],
+        "words": [
+            {
+                "front": "die Orange",
+                "vi": "quả cam",
+                "en": "orange",
+                "x": 88,
+                "y": 58,
+                "main": true
+            },
+            {
+                "front": "die Ananas",
+                "vi": "quả dứa",
+                "en": "pineapple",
+                "x": 22,
+                "y": 62
+            },
+            {
+                "front": "der Preis",
+                "vi": "giá tiền",
+                "en": "price",
+                "x": 68,
+                "y": 30
+            }
+        ]
+    },
+    {
+        "code": "dau-tay",
+        "title_vi": "Dâu tây",
+        "title_en": "Strawberries",
+        "alt_vi": "Một thùng gỗ đầy dâu tây đỏ",
+        "alt_en": "A wooden crate full of red strawberries",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Farmer%27s_Market_Fruit_%28Unsplash%29.jpg/1920px-Farmer%27s_Market_Fruit_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Farmer's Market Fruit (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Farmer%27s_Market_Fruit_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            45
+        ],
+        "words": [
+            {
+                "front": "die Erdbeere",
+                "vi": "quả dâu tây",
+                "en": "strawberry",
+                "x": 55,
+                "y": 30,
+                "main": true
+            },
+            {
+                "front": "die Kiste",
+                "vi": "cái thùng",
+                "en": "crate",
+                "x": 30,
+                "y": 78
+            }
+        ]
+    },
+    {
+        "code": "can-hoa-qua",
+        "title_vi": "Cân hoa quả",
+        "title_en": "Weighing fruit",
+        "alt_vi": "Người bán chanh dùng chiếc cân nhỏ ở sạp chợ",
+        "alt_en": "A seller weighing limes on a small scale at a market stall",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Street_Fruit_Seller_at_work_%28Unsplash%29.jpg/1920px-Street_Fruit_Seller_at_work_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Street Fruit Seller at work (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Street_Fruit_Seller_at_work_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            60,
+            50
+        ],
+        "words": [
+            {
+                "front": "die Waage",
+                "vi": "cái cân",
+                "en": "scale",
+                "x": 68,
+                "y": 38,
+                "main": true
+            },
+            {
+                "front": "die Limette",
+                "vi": "quả chanh",
+                "en": "lime",
+                "x": 65,
+                "y": 18
+            }
+        ]
+    },
+    {
+        "code": "quay-rau-cu",
+        "title_vi": "Quầy rau củ",
+        "title_en": "Vegetable display",
+        "alt_vi": "Quầy rau củ đầy màu sắc với ớt chuông, bí ngô và cà chua",
+        "alt_en": "A colourful vegetable display with peppers, pumpkins and tomatoes",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Green_shop_%28Unsplash%29.jpg/1920px-Green_shop_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Green shop (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Green_shop_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            50
+        ],
+        "words": [
+            {
+                "front": "die Paprika",
+                "vi": "ớt chuông",
+                "en": "bell pepper",
+                "x": 40,
+                "y": 35,
+                "main": true
+            },
+            {
+                "front": "der Kürbis",
+                "vi": "quả bí ngô",
+                "en": "pumpkin",
+                "x": 82,
+                "y": 10
+            },
+            {
+                "front": "die Tomate",
+                "vi": "quả cà chua",
+                "en": "tomato",
+                "x": 25,
+                "y": 52
+            }
+        ]
+    },
+    {
+        "code": "pho-mat-va-nho",
+        "title_vi": "Phô mai và nho",
+        "title_en": "Cheese and grapes",
+        "alt_vi": "Những bánh phô mai xếp chồng, bên cạnh có chùm nho đen và hoa hồng",
+        "alt_en": "Stacked wheels of cheese with a bunch of black grapes and roses",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Grapes_and_cheese_%28Unsplash%29.jpg/1920px-Grapes_and_cheese_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Grapes and cheese (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Grapes_and_cheese_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            50
+        ],
+        "words": [
+            {
+                "front": "der Käse",
+                "vi": "phô mai",
+                "en": "cheese",
+                "x": 25,
+                "y": 60,
+                "main": true
+            },
+            {
+                "front": "die Traube",
+                "vi": "quả nho",
+                "en": "grape",
+                "x": 55,
+                "y": 30
+            },
+            {
+                "front": "die Rose",
+                "vi": "hoa hồng",
+                "en": "rose",
+                "x": 85,
+                "y": 72
+            }
+        ]
+    },
+    {
+        "code": "cua-hang-pho-mat",
+        "title_vi": "Cửa hàng phô mai",
+        "title_en": "Cheese shop",
+        "alt_vi": "Quầy phô mai trong một cửa hàng nhỏ có treo lá cờ",
+        "alt_en": "A cheese counter in a small shop with a flag hanging above",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/French_cheese_stall_%28Unsplash%29.jpg/1920px-French_cheese_stall_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:French cheese stall (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:French_cheese_stall_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            55,
+            55
+        ],
+        "words": [
+            {
+                "front": "der Käse",
+                "vi": "phô mai",
+                "en": "cheese",
+                "x": 45,
+                "y": 65,
+                "main": true
+            },
+            {
+                "front": "die Fahne",
+                "vi": "lá cờ",
+                "en": "flag",
+                "x": 47,
+                "y": 22
+            }
+        ]
+    },
+    {
+        "code": "banh-mi-nuong",
+        "title_vi": "Bánh mì kẹp nướng",
+        "title_en": "Toasted sandwich",
+        "alt_vi": "Bánh mì kẹp nướng trong chiếc bát gỗ trên nền xanh",
+        "alt_en": "A toasted sandwich in a wooden bowl on a blue table",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/A_Kollam_grilled_cheese_%28Unsplash%29.jpg/1920px-A_Kollam_grilled_cheese_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:A Kollam grilled cheese (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:A_Kollam_grilled_cheese_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            50
+        ],
+        "words": [
+            {
+                "front": "das Sandwich",
+                "vi": "bánh mì kẹp",
+                "en": "sandwich",
+                "x": 50,
+                "y": 42,
+                "main": true
+            },
+            {
+                "front": "die Schüssel",
+                "vi": "cái bát",
+                "en": "bowl",
+                "x": 33,
+                "y": 80
+            }
+        ]
+    },
+    {
+        "code": "banh-xoan",
+        "title_vi": "Bánh xoắn",
+        "title_en": "Pretzels",
+        "alt_vi": "Những chiếc bánh xoắn rắc mè treo trên thanh gỗ",
+        "alt_en": "Sesame pretzels hanging on a wooden stick",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Pretzel_pole_%28Unsplash%29.jpg/1920px-Pretzel_pole_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Pretzel pole (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Pretzel_pole_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            40,
+            50
+        ],
+        "words": [
+            {
+                "front": "die Brezel",
+                "vi": "bánh xoắn",
+                "en": "pretzel",
+                "x": 45,
+                "y": 60,
+                "main": true
+            },
+            {
+                "front": "der Stock",
+                "vi": "cây gậy",
+                "en": "stick",
+                "x": 50,
+                "y": 12
+            }
+        ]
+    },
+    {
+        "code": "may-tren-thanh-pho",
+        "title_vi": "Mây phủ thành phố",
+        "title_en": "Clouds over the city",
+        "alt_vi": "Biển mây phủ lên thành phố lên đèn dưới chân núi lúc hoàng hôn",
+        "alt_en": "A sea of clouds over a lit-up city below a mountain at dusk",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Cape_Town_in_clouds_%28Unsplash%29.jpg/1920px-Cape_Town_in_clouds_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Cape Town in clouds (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Cape_Town_in_clouds_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            45
+        ],
+        "words": [
+            {
+                "front": "die Wolke",
+                "vi": "đám mây",
+                "en": "cloud",
+                "x": 30,
+                "y": 55,
+                "main": true
+            },
+            {
+                "front": "der Berg",
+                "vi": "ngọn núi",
+                "en": "mountain",
+                "x": 50,
+                "y": 10
+            }
+        ]
+    },
+    {
+        "code": "banh-quy-socola",
+        "title_vi": "Bánh quy sô cô la",
+        "title_en": "Chocolate chip cookies",
+        "alt_vi": "Những chiếc bánh quy sô cô la bên tách cà phê đen",
+        "alt_en": "Chocolate chip cookies next to a cup of black coffee",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Caf%C3%A9_e_bolachas.jpg/1920px-Caf%C3%A9_e_bolachas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Café e bolachas.jpg, https://commons.wikimedia.org/wiki/File:Caf%C3%A9_e_bolachas.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            45,
+            55
+        ],
+        "words": [
+            {
+                "front": "der Keks",
+                "vi": "bánh quy",
+                "en": "cookie",
+                "x": 40,
+                "y": 60,
+                "main": true
+            },
+            {
+                "front": "die Tasse",
+                "vi": "cái tách",
+                "en": "cup",
+                "x": 40,
+                "y": 15
+            }
+        ]
+    },
+    {
+        "code": "ghe-sofa",
+        "title_vi": "Ghế sofa",
+        "title_en": "Sofa",
+        "alt_vi": "Phòng khách với ghế sofa xám, gối màu vàng và bàn nước có chậu cây",
+        "alt_en": "A living room with a grey sofa, yellow cushions and a coffee table with a plant",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Home_decor_accessories.jpg/1920px-Home_decor_accessories.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Home decor accessories.jpg, https://commons.wikimedia.org/wiki/File:Home_decor_accessories.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            50
+        ],
+        "words": [
+            {
+                "front": "das Sofa",
+                "vi": "ghế sofa",
+                "en": "sofa",
+                "x": 25,
+                "y": 60,
+                "main": true
+            },
+            {
+                "front": "das Kissen",
+                "vi": "cái gối",
+                "en": "cushion",
+                "x": 62,
+                "y": 32
+            },
+            {
+                "front": "die Pflanze",
+                "vi": "cái cây",
+                "en": "plant",
+                "x": 83,
+                "y": 20
+            }
+        ]
+    },
+    {
+        "code": "mon-an-chay",
+        "title_vi": "Món ăn chay",
+        "title_en": "Vegetarian dishes",
+        "alt_vi": "Nhiều bát salad, đậu và hạt trên bàn gỗ",
+        "alt_en": "Bowls of salad, beans and grains on a wooden table",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Vin_AOC_et_entr%C3%A9es.jpg/1920px-Vin_AOC_et_entr%C3%A9es.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Vin AOC et entrées.jpg, https://commons.wikimedia.org/wiki/File:Vin_AOC_et_entr%C3%A9es.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            55,
+            50
+        ],
+        "words": [
+            {
+                "front": "die Schüssel",
+                "vi": "cái bát",
+                "en": "bowl",
+                "x": 55,
+                "y": 55,
+                "main": true
+            },
+            {
+                "front": "die Linse",
+                "vi": "đậu lăng",
+                "en": "lentil",
+                "x": 18,
+                "y": 55
+            }
+        ]
+    },
+    {
+        "code": "tau-dien-tren-pho",
+        "title_vi": "Tàu điện trên phố",
+        "title_en": "Tram in the street",
+        "alt_vi": "Tàu điện trắng chạy trên phố giữa các toà nhà cao, hàng cây bên đường",
+        "alt_en": "A white tram on a street between tall buildings, trees along the road",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Tram_Salt_Lake_City_%28Unsplash%29.jpg/1920px-Tram_Salt_Lake_City_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Tram Salt Lake City (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Tram_Salt_Lake_City_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            45,
+            55
+        ],
+        "words": [
+            {
+                "front": "die Straßenbahn",
+                "vi": "tàu điện",
+                "en": "tram",
+                "x": 25,
+                "y": 50,
+                "main": true
+            },
+            {
+                "front": "die Ampel",
+                "vi": "đèn giao thông",
+                "en": "traffic light",
+                "x": 60,
+                "y": 42
+            },
+            {
+                "front": "der Baum",
+                "vi": "cái cây",
+                "en": "tree",
+                "x": 85,
+                "y": 25
+            }
+        ]
+    },
+    {
+        "code": "tau-dien-vang",
+        "title_vi": "Tàu điện vàng trắng",
+        "title_en": "Yellow and white tram",
+        "alt_vi": "Một toa tàu điện màu trắng vàng trên đường ray, dây điện phía trên",
+        "alt_en": "A white and yellow tram on the tracks with overhead wires",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Hakodate-City-Tram_Type7000-7001.jpg/1920px-Hakodate-City-Tram_Type7000-7001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Hakodate-City-Tram Type7000-7001.jpg, https://commons.wikimedia.org/wiki/File:Hakodate-City-Tram_Type7000-7001.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            45,
+            55
+        ],
+        "words": [
+            {
+                "front": "die Straßenbahn",
+                "vi": "tàu điện",
+                "en": "tram",
+                "x": 40,
+                "y": 55,
+                "main": true
+            },
+            {
+                "front": "die Tür",
+                "vi": "cửa",
+                "en": "door",
+                "x": 34,
+                "y": 72
+            },
+            {
+                "front": "der Himmel",
+                "vi": "bầu trời",
+                "en": "sky",
+                "x": 60,
+                "y": 10
+            }
+        ]
+    },
+    {
+        "code": "pho-thanh-pho",
+        "title_vi": "Phố thành phố",
+        "title_en": "City street",
+        "alt_vi": "Con phố dài giữa các toà nhà cao, xe đỗ hai bên đường",
+        "alt_en": "A long street between tall buildings with cars parked along both sides",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Broadway%2C_New_York%2C_United_States_%28Unsplash%29.jpg/1920px-Broadway%2C_New_York%2C_United_States_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Broadway, New York, United States (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Broadway,_New_York,_United_States_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            55
+        ],
+        "words": [
+            {
+                "front": "die Straße",
+                "vi": "con đường",
+                "en": "street",
+                "x": 50,
+                "y": 85,
+                "main": true
+            },
+            {
+                "front": "das Hochhaus",
+                "vi": "nhà cao tầng",
+                "en": "high-rise",
+                "x": 80,
+                "y": 35
+            },
+            {
+                "front": "das Auto",
+                "vi": "xe hơi",
+                "en": "car",
+                "x": 25,
+                "y": 72
+            }
+        ]
+    },
+    {
+        "code": "duong-xe-dap",
+        "title_vi": "Đường dành cho xe đạp",
+        "title_en": "Bicycle street",
+        "alt_vi": "Con đường có biển vẽ xe đạp, vài chiếc xe đạp dựng bên cây",
+        "alt_en": "A road marked as a bicycle street, with bikes parked by the trees",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Holsteiner_Ufer_in_Berlin_on_2026-05-13.jpg/1920px-Holsteiner_Ufer_in_Berlin_on_2026-05-13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Holsteiner Ufer in Berlin on 2026-05-13.jpg, https://commons.wikimedia.org/wiki/File:Holsteiner_Ufer_in_Berlin_on_2026-05-13.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            60
+        ],
+        "words": [
+            {
+                "front": "das Fahrrad",
+                "vi": "xe đạp",
+                "en": "bicycle",
+                "x": 90,
+                "y": 60,
+                "main": true
+            },
+            {
+                "front": "die Straße",
+                "vi": "con đường",
+                "en": "street",
+                "x": 50,
+                "y": 92
+            },
+            {
+                "front": "der Baum",
+                "vi": "cái cây",
+                "en": "tree",
+                "x": 20,
+                "y": 25
+            }
+        ]
+    },
+    {
+        "code": "duong-qua-rung",
+        "title_vi": "Đường qua rừng",
+        "title_en": "Path through the woods",
+        "alt_vi": "Con đường nhỏ thẳng tắp giữa hai hàng cây bạch dương",
+        "alt_en": "A straight narrow path between rows of birch trees",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Cyclestreet_in_Fehrbellin_2020-05-15_08.jpg/1920px-Cyclestreet_in_Fehrbellin_2020-05-15_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Cyclestreet in Fehrbellin 2020-05-15 08.jpg, https://commons.wikimedia.org/wiki/File:Cyclestreet_in_Fehrbellin_2020-05-15_08.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            50
+        ],
+        "words": [
+            {
+                "front": "der Weg",
+                "vi": "lối đi",
+                "en": "path",
+                "x": 55,
+                "y": 90,
+                "main": true
+            },
+            {
+                "front": "der Baum",
+                "vi": "cái cây",
+                "en": "tree",
+                "x": 30,
+                "y": 30
+            },
+            {
+                "front": "der Wald",
+                "vi": "khu rừng",
+                "en": "forest",
+                "x": 70,
+                "y": 20
+            }
+        ]
+    },
+    {
+        "code": "phong-cho-san-bay",
+        "title_vi": "Phòng chờ sân bay",
+        "title_en": "Airport waiting area",
+        "alt_vi": "Một chiếc vali đứng giữa phòng chờ rộng của sân bay",
+        "alt_en": "A suitcase standing in a large airport waiting area",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/At_the_Gdansk_airport_%28Unsplash%29.jpg/1920px-At_the_Gdansk_airport_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:At the Gdansk airport (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:At_the_Gdansk_airport_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            60,
+            60
+        ],
+        "words": [
+            {
+                "front": "der Koffer",
+                "vi": "cái vali",
+                "en": "suitcase",
+                "x": 78,
+                "y": 75,
+                "main": true
+            },
+            {
+                "front": "der Stuhl",
+                "vi": "cái ghế",
+                "en": "chair",
+                "x": 25,
+                "y": 45
+            },
+            {
+                "front": "der Boden",
+                "vi": "sàn nhà",
+                "en": "floor",
+                "x": 40,
+                "y": 85
+            }
+        ]
+    },
+    {
+        "code": "canh-dong-tulip",
+        "title_vi": "Cánh đồng hoa tulip",
+        "title_en": "Tulip field",
+        "alt_vi": "Cánh đồng hoa tulip hồng trải dài dưới bầu trời nhiều mây",
+        "alt_en": "A field of pink tulips stretching out under a cloudy sky",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Lelystad_Airport_flowerfield.jpg/1920px-Lelystad_Airport_flowerfield.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Lelystad Airport flowerfield.jpg, https://commons.wikimedia.org/wiki/File:Lelystad_Airport_flowerfield.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            60
+        ],
+        "words": [
+            {
+                "front": "die Tulpe",
+                "vi": "hoa tulip",
+                "en": "tulip",
+                "x": 50,
+                "y": 80,
+                "main": true
+            },
+            {
+                "front": "die Wolke",
+                "vi": "đám mây",
+                "en": "cloud",
+                "x": 50,
+                "y": 20
+            },
+            {
+                "front": "das Feld",
+                "vi": "cánh đồng",
+                "en": "field",
+                "x": 25,
+                "y": 65
+            }
+        ]
+    },
+    {
+        "code": "bo-bien-co-thuyen",
+        "title_vi": "Bờ biển có thuyền",
+        "title_en": "Coast with boats",
+        "alt_vi": "Bãi biển đá, ngoài xa có những chiếc thuyền buồm dưới trời xanh",
+        "alt_en": "A rocky beach with sailboats out on the water under a blue sky",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Tilted_boat_near_harbor_%28Unsplash%29.jpg/1920px-Tilted_boat_near_harbor_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Tilted boat near harbor (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Tilted_boat_near_harbor_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            55
+        ],
+        "words": [
+            {
+                "front": "das Boot",
+                "vi": "con thuyền",
+                "en": "boat",
+                "x": 68,
+                "y": 50,
+                "main": true
+            },
+            {
+                "front": "der Strand",
+                "vi": "bãi biển",
+                "en": "beach",
+                "x": 30,
+                "y": 85
+            },
+            {
+                "front": "das Meer",
+                "vi": "biển",
+                "en": "sea",
+                "x": 40,
+                "y": 60
+            }
+        ]
+    },
+    {
+        "code": "ca-voi",
+        "title_vi": "Cá voi",
+        "title_en": "Whale",
+        "alt_vi": "Một con cá voi nhảy lên khỏi mặt biển",
+        "alt_en": "A whale leaping out of the sea",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Bar_Harbor%2C_United_States_%28Unsplash%29.jpg/1920px-Bar_Harbor%2C_United_States_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Bar Harbor, United States (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Bar_Harbor,_United_States_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            60,
+            50
+        ],
+        "words": [
+            {
+                "front": "der Wal",
+                "vi": "cá voi",
+                "en": "whale",
+                "x": 62,
+                "y": 45,
+                "main": true
+            },
+            {
+                "front": "das Meer",
+                "vi": "biển",
+                "en": "sea",
+                "x": 30,
+                "y": 75
+            }
+        ]
+    },
+    {
+        "code": "tau-ven-song",
+        "title_vi": "Tàu chạy ven sông",
+        "title_en": "Train by the river",
+        "alt_vi": "Đoàn tàu chạy ven dòng sông rộng giữa hai bờ rừng",
+        "alt_en": "A train running beside a wide river between forested banks",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Passenger_train_crosses_the_river_bridge_%28Unsplash%29.jpg/1920px-Passenger_train_crosses_the_river_bridge_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Passenger train crosses the river bridge (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Passenger_train_crosses_the_river_bridge_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            70
+        ],
+        "words": [
+            {
+                "front": "der Zug",
+                "vi": "tàu hoả",
+                "en": "train",
+                "x": 30,
+                "y": 85,
+                "main": true
+            },
+            {
+                "front": "der Fluss",
+                "vi": "dòng sông",
+                "en": "river",
+                "x": 50,
+                "y": 45
+            },
+            {
+                "front": "der Wald",
+                "vi": "khu rừng",
+                "en": "forest",
+                "x": 82,
+                "y": 20
+            }
+        ]
+    },
+    {
+        "code": "cau-treo",
+        "title_vi": "Cầu treo",
+        "title_en": "Suspension bridge",
+        "alt_vi": "Cây cầu treo dài vắt qua mặt nước, núi tuyết phía xa",
+        "alt_en": "A long suspension bridge over the water with snowy mountains in the distance",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Bridge_over_icy_river_%28Unsplash%29.jpg/1920px-Bridge_over_icy_river_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Bridge over icy river (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Bridge_over_icy_river_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            60
+        ],
+        "words": [
+            {
+                "front": "die Brücke",
+                "vi": "cây cầu",
+                "en": "bridge",
+                "x": 60,
+                "y": 62,
+                "main": true
+            },
+            {
+                "front": "der Berg",
+                "vi": "ngọn núi",
+                "en": "mountain",
+                "x": 85,
+                "y": 50
+            },
+            {
+                "front": "das Wasser",
+                "vi": "nước",
+                "en": "water",
+                "x": 30,
+                "y": 72
+            }
+        ]
+    },
+    {
+        "code": "pho-co-luc-toi",
+        "title_vi": "Phố cổ lúc chiều tối",
+        "title_en": "Old town at dusk",
+        "alt_vi": "Con phố cổ hẹp với những ngôi nhà nhiều màu lúc chiều tối",
+        "alt_en": "A narrow old-town street with colourful houses at dusk",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Herzog-Friedrich-Stra%C3%9Fe_in_Innsbruck%27s_Historic_Old_Town%2C_Austria.jpg/1920px-Herzog-Friedrich-Stra%C3%9Fe_in_Innsbruck%27s_Historic_Old_Town%2C_Austria.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Herzog-Friedrich-Straße in Innsbruck's Historic Old Town, Austria.jpg, https://commons.wikimedia.org/wiki/File:Herzog-Friedrich-Stra%C3%9Fe_in_Innsbruck%27s_Historic_Old_Town,_Austria.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            55
+        ],
+        "words": [
+            {
+                "front": "die Altstadt",
+                "vi": "phố cổ",
+                "en": "old town",
+                "x": 50,
+                "y": 75,
+                "main": true
+            },
+            {
+                "front": "das Haus",
+                "vi": "ngôi nhà",
+                "en": "house",
+                "x": 15,
+                "y": 35
+            },
+            {
+                "front": "die Laterne",
+                "vi": "đèn đường",
+                "en": "street lamp",
+                "x": 82,
+                "y": 70
+            }
+        ]
+    },
+    {
+        "code": "quang-truong",
+        "title_vi": "Quảng trường",
+        "title_en": "Town square",
+        "alt_vi": "Quảng trường lát đá đông người, một người ngồi chơi đàn ghi ta",
+        "alt_en": "A busy paved town square with a man sitting and playing guitar",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Street_performer_Old_Town_Market_Square_Krak%C3%B3w_POLAND_October_2012.jpg/1920px-Street_performer_Old_Town_Market_Square_Krak%C3%B3w_POLAND_October_2012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Street performer Old Town Market Square Kraków POLAND October 2012.jpg, https://commons.wikimedia.org/wiki/File:Street_performer_Old_Town_Market_Square_Krak%C3%B3w_POLAND_October_2012.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            55,
+            55
+        ],
+        "words": [
+            {
+                "front": "der Platz",
+                "vi": "quảng trường",
+                "en": "square",
+                "x": 30,
+                "y": 80,
+                "main": true
+            },
+            {
+                "front": "die Gitarre",
+                "vi": "đàn ghi ta",
+                "en": "guitar",
+                "x": 82,
+                "y": 65
+            },
+            {
+                "front": "das Rathaus",
+                "vi": "toà thị chính",
+                "en": "town hall",
+                "x": 88,
+                "y": 15
+            }
+        ]
+    },
+    {
+        "code": "toa-thi-chinh",
+        "title_vi": "Toà thị chính",
+        "title_en": "Town hall",
+        "alt_vi": "Toà nhà gạch hồng có tháp đồng hồ nhỏ, phía trước là cột tưởng niệm giữa quảng trường",
+        "alt_en": "A pink brick building with a small clock tower and a memorial column in the square",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Carlisle_Tourist_Information_Centre%2C_Old_Town_Hall%2C_Market_Street%2C_Carlisle.jpg/1920px-Carlisle_Tourist_Information_Centre%2C_Old_Town_Hall%2C_Market_Street%2C_Carlisle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Carlisle Tourist Information Centre, Old Town Hall, Market Street, Carlisle.jpg, https://commons.wikimedia.org/wiki/File:Carlisle_Tourist_Information_Centre,_Old_Town_Hall,_Market_Street,_Carlisle.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            55
+        ],
+        "words": [
+            {
+                "front": "das Rathaus",
+                "vi": "toà thị chính",
+                "en": "town hall",
+                "x": 30,
+                "y": 45,
+                "main": true
+            },
+            {
+                "front": "die Uhr",
+                "vi": "đồng hồ",
+                "en": "clock",
+                "x": 79,
+                "y": 15
+            },
+            {
+                "front": "die Säule",
+                "vi": "cột đá",
+                "en": "column",
+                "x": 50,
+                "y": 45
+            }
+        ]
+    },
+    {
+        "code": "nha-go-xanh",
+        "title_vi": "Ngôi nhà gỗ xanh",
+        "title_en": "Green wooden house",
+        "alt_vi": "Ngôi nhà gỗ sơn xanh có cửa đỏ, xe hơi đỗ trước nhà",
+        "alt_en": "A green wooden house with a red door and cars parked in front",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/126_%26_130_Prince_Street%2C_Old_Town_Alexandria_Virginia_USA_2017.10.27.122116.jpg/1920px-126_%26_130_Prince_Street%2C_Old_Town_Alexandria_Virginia_USA_2017.10.27.122116.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:126 & 130 Prince Street, Old Town Alexandria Virginia USA 2017.10.27.122116.jpg, https://commons.wikimedia.org/wiki/File:126_%26_130_Prince_Street,_Old_Town_Alexandria_Virginia_USA_2017.10.27.122116.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            55,
+            55
+        ],
+        "words": [
+            {
+                "front": "die Tür",
+                "vi": "cửa",
+                "en": "door",
+                "x": 36,
+                "y": 65,
+                "main": true
+            },
+            {
+                "front": "das Fenster",
+                "vi": "cửa sổ",
+                "en": "window",
+                "x": 64,
+                "y": 50
+            },
+            {
+                "front": "das Auto",
+                "vi": "xe hơi",
+                "en": "car",
+                "x": 70,
+                "y": 82
+            }
+        ]
+    },
+    {
+        "code": "nha-gach-cu",
+        "title_vi": "Ngôi nhà gạch cũ",
+        "title_en": "Old brick house",
+        "alt_vi": "Ngôi nhà gạch cũ mái ngói đỏ, tường phủ đầy dây leo",
+        "alt_en": "An old brick house with a red tiled roof covered in climbing plants",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Barn%2C_St._Peter%27s_Refectory%2C_Church_Street%2C_Old_Town%2C_Bexhill.jpg/1920px-Barn%2C_St._Peter%27s_Refectory%2C_Church_Street%2C_Old_Town%2C_Bexhill.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Barn, St. Peter's Refectory, Church Street, Old Town, Bexhill.jpg, https://commons.wikimedia.org/wiki/File:Barn,_St._Peter%27s_Refectory,_Church_Street,_Old_Town,_Bexhill.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            45
+        ],
+        "words": [
+            {
+                "front": "das Dach",
+                "vi": "mái nhà",
+                "en": "roof",
+                "x": 40,
+                "y": 15,
+                "main": true
+            },
+            {
+                "front": "die Wand",
+                "vi": "bức tường",
+                "en": "wall",
+                "x": 35,
+                "y": 55
+            },
+            {
+                "front": "die Tür",
+                "vi": "cửa",
+                "en": "door",
+                "x": 54,
+                "y": 60
+            }
+        ]
+    },
+    {
+        "code": "lau-dai-neuschwanstein",
+        "title_vi": "Lâu đài Neuschwanstein",
+        "title_en": "Neuschwanstein Castle",
+        "alt_vi": "Lâu đài trắng trên đồi giữa rừng cây, bầu trời nhiều mây",
+        "alt_en": "A white castle on a hill surrounded by forest under a cloudy sky",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Castle_unsplash.jpg/1920px-Castle_unsplash.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Castle unsplash.jpg, https://commons.wikimedia.org/wiki/File:Castle_unsplash.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            55,
+            55
+        ],
+        "words": [
+            {
+                "front": "das Schloss",
+                "vi": "lâu đài",
+                "en": "castle",
+                "x": 55,
+                "y": 55,
+                "main": true
+            },
+            {
+                "front": "der Wald",
+                "vi": "khu rừng",
+                "en": "forest",
+                "x": 25,
+                "y": 80
+            },
+            {
+                "front": "die Wolke",
+                "vi": "đám mây",
+                "en": "cloud",
+                "x": 50,
+                "y": 15
+            }
+        ]
+    },
+    {
+        "code": "day-nha-pho",
+        "title_vi": "Dãy nhà phố",
+        "title_en": "Row of houses",
+        "alt_vi": "Dãy nhà đá liền nhau dọc con phố, xe đỗ bên đường",
+        "alt_en": "A row of stone terraced houses along a street with parked cars",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Abbey_Village%2C_main_street.jpg/1920px-Abbey_Village%2C_main_street.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Abbey Village, main street.jpg, https://commons.wikimedia.org/wiki/File:Abbey_Village,_main_street.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            60
+        ],
+        "words": [
+            {
+                "front": "das Haus",
+                "vi": "ngôi nhà",
+                "en": "house",
+                "x": 75,
+                "y": 35,
+                "main": true
+            },
+            {
+                "front": "die Straße",
+                "vi": "con đường",
+                "en": "street",
+                "x": 35,
+                "y": 85
+            },
+            {
+                "front": "das Auto",
+                "vi": "xe hơi",
+                "en": "car",
+                "x": 65,
+                "y": 78
+            }
+        ]
+    },
+    {
+        "code": "lang-nho",
+        "title_vi": "Làng nhỏ",
+        "title_en": "Small village",
+        "alt_vi": "Một ngôi làng nhỏ có bãi cỏ, ngôi nhà mái đỏ và tháp nhà thờ",
+        "alt_en": "A small village with a lawn, a red-roofed house and a church tower",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/2024_%C5%A0v%C3%A1bovce_village_green.jpg/1920px-2024_%C5%A0v%C3%A1bovce_village_green.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:2024 Švábovce village green.jpg, https://commons.wikimedia.org/wiki/File:2024_%C5%A0v%C3%A1bovce_village_green.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            55,
+            55
+        ],
+        "words": [
+            {
+                "front": "das Dorf",
+                "vi": "ngôi làng",
+                "en": "village",
+                "x": 75,
+                "y": 50,
+                "main": true
+            },
+            {
+                "front": "der Kirchturm",
+                "vi": "tháp nhà thờ",
+                "en": "church tower",
+                "x": 42,
+                "y": 30
+            },
+            {
+                "front": "die Wiese",
+                "vi": "bãi cỏ",
+                "en": "meadow",
+                "x": 40,
+                "y": 85
+            }
+        ]
+    },
+    {
+        "code": "dan-cuu",
+        "title_vi": "Đàn cừu",
+        "title_en": "Flock of sheep",
+        "alt_vi": "Đàn cừu đứng trên đồng cỏ trước rừng thông",
+        "alt_en": "A flock of sheep standing in a meadow in front of a pine forest",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/SheepLooking%28byJonasNilssonLee%29.jpeg/1920px-SheepLooking%28byJonasNilssonLee%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:SheepLooking(byJonasNilssonLee).jpeg, https://commons.wikimedia.org/wiki/File:SheepLooking(byJonasNilssonLee).jpeg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            65
+        ],
+        "words": [
+            {
+                "front": "das Schaf",
+                "vi": "con cừu",
+                "en": "sheep",
+                "x": 46,
+                "y": 68,
+                "main": true
+            },
+            {
+                "front": "die Wiese",
+                "vi": "bãi cỏ",
+                "en": "meadow",
+                "x": 25,
+                "y": 85
+            },
+            {
+                "front": "der Wald",
+                "vi": "khu rừng",
+                "en": "forest",
+                "x": 70,
+                "y": 25
+            }
+        ]
+    },
+    {
+        "code": "con-cuu",
+        "title_vi": "Con cừu",
+        "title_en": "Sheep",
+        "alt_vi": "Một con cừu lông trắng nhìn sang bên, phía sau là rừng thông",
+        "alt_en": "A white woolly sheep looking to the side with pine trees behind",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Sheep_laying_down_%28Unsplash%29.jpg/1920px-Sheep_laying_down_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Sheep laying down (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Sheep_laying_down_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            65,
+            55
+        ],
+        "words": [
+            {
+                "front": "das Schaf",
+                "vi": "con cừu",
+                "en": "sheep",
+                "x": 65,
+                "y": 60,
+                "main": true
+            },
+            {
+                "front": "die Wolle",
+                "vi": "lông cừu",
+                "en": "wool",
+                "x": 40,
+                "y": 80
+            }
+        ]
+    },
+    {
+        "code": "hai-con-ngua",
+        "title_vi": "Hai con ngựa",
+        "title_en": "Two horses",
+        "alt_vi": "Hai con ngựa đứng trên đồng cỏ khô, núi phía xa",
+        "alt_en": "Two horses standing on a dry field with mountains in the distance",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Horse_Whispers_%28Unsplash%29.jpg/1920px-Horse_Whispers_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Horse Whispers (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Horse_Whispers_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            45,
+            60
+        ],
+        "words": [
+            {
+                "front": "das Pferd",
+                "vi": "con ngựa",
+                "en": "horse",
+                "x": 30,
+                "y": 50,
+                "main": true
+            },
+            {
+                "front": "der Berg",
+                "vi": "ngọn núi",
+                "en": "mountain",
+                "x": 80,
+                "y": 30
+            }
+        ]
+    },
+    {
+        "code": "ngua-trong-suong",
+        "title_vi": "Ngựa trong sương",
+        "title_en": "Horse in the mist",
+        "alt_vi": "Con ngựa màu kem đứng nhìn thẳng trên đồng cỏ có sương",
+        "alt_en": "A cream-coloured horse looking straight ahead in a misty field",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Horse_%28Unsplash%29.jpg/1920px-Horse_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Horse (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Horse_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            50
+        ],
+        "words": [
+            {
+                "front": "das Pferd",
+                "vi": "con ngựa",
+                "en": "horse",
+                "x": 52,
+                "y": 50,
+                "main": true
+            },
+            {
+                "front": "der Eimer",
+                "vi": "cái xô",
+                "en": "bucket",
+                "x": 15,
+                "y": 88
+            },
+            {
+                "front": "der Nebel",
+                "vi": "sương mù",
+                "en": "fog",
+                "x": 75,
+                "y": 35
+            }
+        ]
+    },
+    {
+        "code": "meo-ngu",
+        "title_vi": "Mèo ngủ",
+        "title_en": "Sleeping cat",
+        "alt_vi": "Con mèo vàng nằm ngủ trên bậu cửa sổ gỗ",
+        "alt_en": "A ginger cat sleeping on a wooden window ledge",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Cat_napping_by_the_window_%28Unsplash%29.jpg/1920px-Cat_napping_by_the_window_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Cat napping by the window (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Cat_napping_by_the_window_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            55,
+            55
+        ],
+        "words": [
+            {
+                "front": "die Katze",
+                "vi": "con mèo",
+                "en": "cat",
+                "x": 58,
+                "y": 55,
+                "main": true
+            },
+            {
+                "front": "das Fenster",
+                "vi": "cửa sổ",
+                "en": "window",
+                "x": 20,
+                "y": 30
+            }
+        ]
+    },
+    {
+        "code": "meo-va-cua-so",
+        "title_vi": "Mèo dưới cửa sổ",
+        "title_en": "Cat below the window",
+        "alt_vi": "Con mèo đen trắng đứng lên nhìn về phía cửa sổ trên bức tường gạch",
+        "alt_en": "A black and white cat standing up towards a window in a brick wall",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Hungry_stray_cat_%28Unsplash%29.jpg/1920px-Hungry_stray_cat_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Hungry stray cat (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Hungry_stray_cat_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            55
+        ],
+        "words": [
+            {
+                "front": "die Katze",
+                "vi": "con mèo",
+                "en": "cat",
+                "x": 32,
+                "y": 65,
+                "main": true
+            },
+            {
+                "front": "das Fenster",
+                "vi": "cửa sổ",
+                "en": "window",
+                "x": 55,
+                "y": 20
+            },
+            {
+                "front": "der Schatten",
+                "vi": "cái bóng",
+                "en": "shadow",
+                "x": 20,
+                "y": 60
+            }
+        ]
+    },
+    {
+        "code": "duong-mon-trong-rung",
+        "title_vi": "Đường mòn trong rừng",
+        "title_en": "Forest trail",
+        "alt_vi": "Con đường mòn uốn cong giữa rừng thông, mặt đất phủ rêu",
+        "alt_en": "A winding trail through a pine forest with mossy ground",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Woodland_path_%28Unsplash%29.jpg/1920px-Woodland_path_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Woodland path (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Woodland_path_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            40,
+            60
+        ],
+        "words": [
+            {
+                "front": "der Weg",
+                "vi": "lối đi",
+                "en": "path",
+                "x": 30,
+                "y": 80,
+                "main": true
+            },
+            {
+                "front": "das Moos",
+                "vi": "rêu",
+                "en": "moss",
+                "x": 75,
+                "y": 85
+            },
+            {
+                "front": "der Baum",
+                "vi": "cái cây",
+                "en": "tree",
+                "x": 60,
+                "y": 30
+            }
+        ]
+    },
+    {
+        "code": "ho-giua-nui",
+        "title_vi": "Hồ giữa núi",
+        "title_en": "Lake among mountains",
+        "alt_vi": "Hồ nước xanh ngọc giữa thung lũng núi tuyết và rừng thông",
+        "alt_en": "A turquoise lake in a valley with snowy mountains and pine forest",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Adventure-Clouds-Conifers-Daylight-350418.jpg/1920px-Adventure-Clouds-Conifers-Daylight-350418.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Adventure-Clouds-Conifers-Daylight-350418.jpg, https://commons.wikimedia.org/wiki/File:Adventure-Clouds-Conifers-Daylight-350418.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            60
+        ],
+        "words": [
+            {
+                "front": "der See",
+                "vi": "cái hồ",
+                "en": "lake",
+                "x": 25,
+                "y": 88,
+                "main": true
+            },
+            {
+                "front": "der Berg",
+                "vi": "ngọn núi",
+                "en": "mountain",
+                "x": 15,
+                "y": 35
+            },
+            {
+                "front": "das Tal",
+                "vi": "thung lũng",
+                "en": "valley",
+                "x": 55,
+                "y": 55
+            }
+        ]
+    },
+    {
+        "code": "nui-in-bong",
+        "title_vi": "Núi in bóng nước",
+        "title_en": "Mountain reflection",
+        "alt_vi": "Núi đá in bóng xuống mặt hồ xanh, rừng thông ven hồ",
+        "alt_en": "A rocky mountain reflected in a blue lake with pine trees along the shore",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Pexels-eberhard-grossgasteiger-443446.jpg/1920px-Pexels-eberhard-grossgasteiger-443446.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Pexels-eberhard-grossgasteiger-443446.jpg, https://commons.wikimedia.org/wiki/File:Pexels-eberhard-grossgasteiger-443446.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            55
+        ],
+        "words": [
+            {
+                "front": "der Berg",
+                "vi": "ngọn núi",
+                "en": "mountain",
+                "x": 50,
+                "y": 25,
+                "main": true
+            },
+            {
+                "front": "der See",
+                "vi": "cái hồ",
+                "en": "lake",
+                "x": 50,
+                "y": 80
+            },
+            {
+                "front": "die Tanne",
+                "vi": "cây linh sam",
+                "en": "fir",
+                "x": 10,
+                "y": 30
+            }
+        ]
+    },
+    {
+        "code": "dong-co-duoi-nui",
+        "title_vi": "Đồng cỏ dưới chân núi",
+        "title_en": "Meadow below the mountain",
+        "alt_vi": "Những thùng ong trên đồng cỏ, phía sau là các nhà gỗ và ngọn núi",
+        "alt_en": "Beehives in a meadow with wooden huts and a mountain behind",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Alpine_meadows_and_mountains_02.jpg/1920px-Alpine_meadows_and_mountains_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Alpine meadows and mountains 02.jpg, https://commons.wikimedia.org/wiki/File:Alpine_meadows_and_mountains_02.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            55
+        ],
+        "words": [
+            {
+                "front": "der Bienenstock",
+                "vi": "tổ ong",
+                "en": "beehive",
+                "x": 70,
+                "y": 55,
+                "main": true
+            },
+            {
+                "front": "der Felsen",
+                "vi": "tảng đá",
+                "en": "rock",
+                "x": 25,
+                "y": 75
+            },
+            {
+                "front": "der Berg",
+                "vi": "ngọn núi",
+                "en": "mountain",
+                "x": 55,
+                "y": 15
+            }
+        ]
+    },
+    {
+        "code": "bai-bien-o-du",
+        "title_vi": "Bãi biển có ô dù",
+        "title_en": "Beach with umbrellas",
+        "alt_vi": "Bãi cát có hàng ô dù rơm và chồng ghế nằm, sóng biển phía trước",
+        "alt_en": "A sandy beach with straw umbrellas and a stack of loungers by the waves",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Parasols%2C_Evening%2C_Beach%2C_Rincon_de_la_Victoria%2C_Andalusia%2C_Spain.jpg/1920px-Parasols%2C_Evening%2C_Beach%2C_Rincon_de_la_Victoria%2C_Andalusia%2C_Spain.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Parasols, Evening, Beach, Rincon de la Victoria, Andalusia, Spain.jpg, https://commons.wikimedia.org/wiki/File:Parasols,_Evening,_Beach,_Rincon_de_la_Victoria,_Andalusia,_Spain.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            55
+        ],
+        "words": [
+            {
+                "front": "der Sonnenschirm",
+                "vi": "ô che nắng",
+                "en": "parasol",
+                "x": 55,
+                "y": 45,
+                "main": true
+            },
+            {
+                "front": "der Sand",
+                "vi": "cát",
+                "en": "sand",
+                "x": 25,
+                "y": 85
+            },
+            {
+                "front": "die Welle",
+                "vi": "con sóng",
+                "en": "wave",
+                "x": 50,
+                "y": 15
+            }
+        ]
+    },
+    {
+        "code": "ben-thuyen",
+        "title_vi": "Bến thuyền",
+        "title_en": "Harbour",
+        "alt_vi": "Những chiếc thuyền đỗ ở bến bên bãi biển, nước trong xanh",
+        "alt_en": "Boats moored at a pier by a beach with clear water",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Couple_wading_beside_fishing_boats_at_Juan_Griego_Beach%2C_Margarita_Island%2C_Venezuela.jpg/1920px-Couple_wading_beside_fishing_boats_at_Juan_Griego_Beach%2C_Margarita_Island%2C_Venezuela.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Couple wading beside fishing boats at Juan Griego Beach, Margarita Island, Venezuela.jpg, https://commons.wikimedia.org/wiki/File:Couple_wading_beside_fishing_boats_at_Juan_Griego_Beach,_Margarita_Island,_Venezuela.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            55,
+            45
+        ],
+        "words": [
+            {
+                "front": "der Hafen",
+                "vi": "bến cảng",
+                "en": "harbour",
+                "x": 70,
+                "y": 35,
+                "main": true
+            },
+            {
+                "front": "das Schiff",
+                "vi": "con tàu",
+                "en": "ship",
+                "x": 50,
+                "y": 30
+            },
+            {
+                "front": "das Wasser",
+                "vi": "nước",
+                "en": "water",
+                "x": 25,
+                "y": 60
+            }
+        ]
+    },
+    {
+        "code": "bai-cat-vang",
+        "title_vi": "Bãi cát vắng",
+        "title_en": "Empty beach",
+        "alt_vi": "Bãi cát rộng vắng người, có một quả bóng, mỏm núi đá phía xa",
+        "alt_en": "A wide empty beach with a single ball and a rocky headland in the distance",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Sea_garbage_on_Crystal_Beach_13.jpg/1920px-Sea_garbage_on_Crystal_Beach_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Sea garbage on Crystal Beach 13.jpg, https://commons.wikimedia.org/wiki/File:Sea_garbage_on_Crystal_Beach_13.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            55
+        ],
+        "words": [
+            {
+                "front": "der Ball",
+                "vi": "quả bóng",
+                "en": "ball",
+                "x": 31,
+                "y": 78,
+                "main": true
+            },
+            {
+                "front": "der Strand",
+                "vi": "bãi biển",
+                "en": "beach",
+                "x": 70,
+                "y": 65
+            },
+            {
+                "front": "der Felsen",
+                "vi": "tảng đá",
+                "en": "rock",
+                "x": 15,
+                "y": 20
+            }
+        ]
+    },
+    {
+        "code": "hoa-sen",
+        "title_vi": "Hoa sen",
+        "title_en": "Lotus flower",
+        "alt_vi": "Bông sen hồng nở trên nền lá xanh đậm",
+        "alt_en": "A pink lotus flower in bloom against dark green leaves",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Lotus_flower_%28978659%29.jpg/1920px-Lotus_flower_%28978659%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Lotus flower (978659).jpg, https://commons.wikimedia.org/wiki/File:Lotus_flower_(978659).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            50
+        ],
+        "words": [
+            {
+                "front": "die Lotusblume",
+                "vi": "hoa sen",
+                "en": "lotus flower",
+                "x": 50,
+                "y": 50,
+                "main": true
+            },
+            {
+                "front": "das Blatt",
+                "vi": "chiếc lá",
+                "en": "leaf",
+                "x": 15,
+                "y": 20
+            }
+        ]
+    },
+    {
+        "code": "hang-rao-dong-co",
+        "title_vi": "Hàng rào đồng cỏ",
+        "title_en": "Fence by the field",
+        "alt_vi": "Hàng rào dây thép có biển trên đồng cỏ đầy hoa xanh",
+        "alt_en": "A wire fence with a sign in a field of blue flowers",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Wild_flowers_at_field_-_Williamson_County_-_TX.jpg/1920px-Wild_flowers_at_field_-_Williamson_County_-_TX.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Wild flowers at field - Williamson County - TX.jpg, https://commons.wikimedia.org/wiki/File:Wild_flowers_at_field_-_Williamson_County_-_TX.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            55,
+            55
+        ],
+        "words": [
+            {
+                "front": "der Zaun",
+                "vi": "hàng rào",
+                "en": "fence",
+                "x": 77,
+                "y": 55,
+                "main": true
+            },
+            {
+                "front": "das Schild",
+                "vi": "tấm biển",
+                "en": "sign",
+                "x": 68,
+                "y": 38
+            },
+            {
+                "front": "der Himmel",
+                "vi": "bầu trời",
+                "en": "sky",
+                "x": 30,
+                "y": 15
+            }
+        ]
+    },
+    {
+        "code": "canh-dong-cai",
+        "title_vi": "Cánh đồng cải",
+        "title_en": "Rapeseed field",
+        "alt_vi": "Cánh đồng hoa cải vàng dưới mặt trời và bầu trời xanh",
+        "alt_en": "A field of yellow rapeseed under the sun and a blue sky",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Field-flowers-yellow-agriculture_%2824299836676%29.jpg/1920px-Field-flowers-yellow-agriculture_%2824299836676%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Field-flowers-yellow-agriculture (24299836676).jpg, https://commons.wikimedia.org/wiki/File:Field-flowers-yellow-agriculture_(24299836676).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            60,
+            55
+        ],
+        "words": [
+            {
+                "front": "das Feld",
+                "vi": "cánh đồng",
+                "en": "field",
+                "x": 40,
+                "y": 80,
+                "main": true
+            },
+            {
+                "front": "die Sonne",
+                "vi": "mặt trời",
+                "en": "sun",
+                "x": 62,
+                "y": 45
+            },
+            {
+                "front": "der Himmel",
+                "vi": "bầu trời",
+                "en": "sky",
+                "x": 30,
+                "y": 15
+            }
+        ]
+    },
+    {
+        "code": "hoa-huong-duong",
+        "title_vi": "Hoa hướng dương",
+        "title_en": "Sunflowers",
+        "alt_vi": "Những bông hướng dương lớn dưới bầu trời xanh đậm",
+        "alt_en": "Large sunflowers under a deep blue sky",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Ay%C3%A7i%C3%A7ekleri_-_Kara%C3%B6z%C3%BC.jpg/1920px-Ay%C3%A7i%C3%A7ekleri_-_Kara%C3%B6z%C3%BC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Ayçiçekleri - Karaözü.jpg, https://commons.wikimedia.org/wiki/File:Ay%C3%A7i%C3%A7ekleri_-_Kara%C3%B6z%C3%BC.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            55
+        ],
+        "words": [
+            {
+                "front": "die Sonnenblume",
+                "vi": "hoa hướng dương",
+                "en": "sunflower",
+                "x": 45,
+                "y": 65,
+                "main": true
+            },
+            {
+                "front": "der Himmel",
+                "vi": "bầu trời",
+                "en": "sky",
+                "x": 85,
+                "y": 15
+            }
+        ]
+    },
+    {
+        "code": "bong-huong-duong",
+        "title_vi": "Bông hướng dương",
+        "title_en": "A sunflower",
+        "alt_vi": "Một bông hướng dương lớn và nụ hoa dưới trời xanh",
+        "alt_en": "A big sunflower and a bud under a blue sky",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Son%C4%8Dnica_-_Sunflower_-_Helianthus_annuus_%282%29.JPG/1920px-Son%C4%8Dnica_-_Sunflower_-_Helianthus_annuus_%282%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Sončnica - Sunflower - Helianthus annuus (2).JPG, https://commons.wikimedia.org/wiki/File:Son%C4%8Dnica_-_Sunflower_-_Helianthus_annuus_(2).JPG, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            40
+        ],
+        "words": [
+            {
+                "front": "die Sonnenblume",
+                "vi": "hoa hướng dương",
+                "en": "sunflower",
+                "x": 50,
+                "y": 25,
+                "main": true
+            },
+            {
+                "front": "die Knospe",
+                "vi": "nụ hoa",
+                "en": "bud",
+                "x": 80,
+                "y": 70
+            }
+        ]
+    },
+    {
+        "code": "la-roi-mua-thu",
+        "title_vi": "Lá rụng mùa thu",
+        "title_en": "Fallen autumn leaves",
+        "alt_vi": "Lá phong đỏ vàng rụng đầy mặt đất mùa thu",
+        "alt_en": "Red and yellow maple leaves covering the ground in autumn",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Diverse_autumn_leaves_%28Unsplash%29.jpg/1920px-Diverse_autumn_leaves_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Diverse autumn leaves (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Diverse_autumn_leaves_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            50
+        ],
+        "words": [
+            {
+                "front": "das Laub",
+                "vi": "lá rụng",
+                "en": "fallen leaves",
+                "x": 50,
+                "y": 50,
+                "main": true
+            },
+            {
+                "front": "der Ahorn",
+                "vi": "cây phong",
+                "en": "maple",
+                "x": 33,
+                "y": 35
+            }
+        ]
+    },
+    {
+        "code": "ghe-go-mua-thu",
+        "title_vi": "Ghế gỗ mùa thu",
+        "title_en": "Bench in autumn",
+        "alt_vi": "Chiếc ghế gỗ cũ phủ lá khô mùa thu",
+        "alt_en": "An old wooden bench covered in dry autumn leaves",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Autumn_leaves_%28Unsplash%29.jpg/1920px-Autumn_leaves_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Autumn leaves (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Autumn_leaves_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            55,
+            55
+        ],
+        "words": [
+            {
+                "front": "die Bank",
+                "vi": "ghế dài",
+                "en": "bench",
+                "x": 60,
+                "y": 60,
+                "main": true
+            },
+            {
+                "front": "das Blatt",
+                "vi": "chiếc lá",
+                "en": "leaf",
+                "x": 30,
+                "y": 82
+            }
+        ]
+    },
+    {
+        "code": "nui-tuyet",
+        "title_vi": "Núi tuyết",
+        "title_en": "Snowy mountains",
+        "alt_vi": "Dãy núi phủ tuyết trắng dưới bầu trời xanh đậm",
+        "alt_en": "A snow-covered mountain range under a deep blue sky",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Cold-snow-winter-mountain_%2824243607271%29.jpg/1920px-Cold-snow-winter-mountain_%2824243607271%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Cold-snow-winter-mountain (24243607271).jpg, https://commons.wikimedia.org/wiki/File:Cold-snow-winter-mountain_(24243607271).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            50
+        ],
+        "words": [
+            {
+                "front": "der Schnee",
+                "vi": "tuyết",
+                "en": "snow",
+                "x": 60,
+                "y": 85,
+                "main": true
+            },
+            {
+                "front": "der Gipfel",
+                "vi": "đỉnh núi",
+                "en": "peak",
+                "x": 22,
+                "y": 15
+            }
+        ]
+    },
+    {
+        "code": "cao-tuyet",
+        "title_vi": "Cáo tuyết",
+        "title_en": "Arctic fox",
+        "alt_vi": "Con cáo trắng đứng trên nền tuyết",
+        "alt_en": "A white fox standing on the snow",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Arctic_fox_in_snow_%28Unsplash%29.jpg/1920px-Arctic_fox_in_snow_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Arctic fox in snow (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Arctic_fox_in_snow_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            65,
+            55
+        ],
+        "words": [
+            {
+                "front": "der Fuchs",
+                "vi": "con cáo",
+                "en": "fox",
+                "x": 66,
+                "y": 55,
+                "main": true
+            },
+            {
+                "front": "der Schnee",
+                "vi": "tuyết",
+                "en": "snow",
+                "x": 30,
+                "y": 85
+            }
+        ]
+    },
+    {
+        "code": "vuon-nhat",
+        "title_vi": "Vườn kiểu Nhật",
+        "title_en": "Japanese garden",
+        "alt_vi": "Ngôi nhà gỗ thấp và khu vườn có lối sỏi, đèn đá",
+        "alt_en": "A low wooden house and a garden with a gravel path and a stone lantern",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Zen_Garden_%28Unsplash%29.jpg/1920px-Zen_Garden_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Zen Garden (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Zen_Garden_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            55,
+            55
+        ],
+        "words": [
+            {
+                "front": "der Garten",
+                "vi": "khu vườn",
+                "en": "garden",
+                "x": 40,
+                "y": 80,
+                "main": true
+            },
+            {
+                "front": "das Haus",
+                "vi": "ngôi nhà",
+                "en": "house",
+                "x": 70,
+                "y": 30
+            },
+            {
+                "front": "der Stein",
+                "vi": "hòn đá",
+                "en": "stone",
+                "x": 12,
+                "y": 65
+            }
+        ]
+    },
+    {
+        "code": "xem-bong-da",
+        "title_vi": "Xem bóng đá",
+        "title_en": "Watching football",
+        "alt_vi": "Tay cầm điều khiển trước tivi đang chiếu bóng đá, trên bàn có chai và bát khoai tây chiên",
+        "alt_en": "A hand holding a remote in front of a TV showing football, with bottles and a bowl of crisps",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Pexels-jeshootscom-1201996.jpg/1920px-Pexels-jeshootscom-1201996.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Pexels-jeshootscom-1201996.jpg, https://commons.wikimedia.org/wiki/File:Pexels-jeshootscom-1201996.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            55,
+            50
+        ],
+        "words": [
+            {
+                "front": "die Fernbedienung",
+                "vi": "điều khiển từ xa",
+                "en": "remote control",
+                "x": 78,
+                "y": 58,
+                "main": true
+            },
+            {
+                "front": "die Flasche",
+                "vi": "cái chai",
+                "en": "bottle",
+                "x": 18,
+                "y": 70
+            },
+            {
+                "front": "die Chips",
+                "vi": "khoai tây chiên",
+                "en": "crisps",
+                "x": 50,
+                "y": 85
+            }
+        ]
+    },
+    {
+        "code": "nha-ben-duong",
+        "title_vi": "Ngôi nhà bên đường",
+        "title_en": "House by the road",
+        "alt_vi": "Ngôi nhà nhỏ màu đỏ bên con đường ướt sau cơn mưa",
+        "alt_en": "A small red house by a wet road after the rain",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Reconnected_Recycled_Clothes_shop%2C_14_Feb_2026.jpg/1920px-Reconnected_Recycled_Clothes_shop%2C_14_Feb_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Reconnected Recycled Clothes shop, 14 Feb 2026.jpg, https://commons.wikimedia.org/wiki/File:Reconnected_Recycled_Clothes_shop,_14_Feb_2026.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            45,
+            50
+        ],
+        "words": [
+            {
+                "front": "die Straße",
+                "vi": "con đường",
+                "en": "street",
+                "x": 75,
+                "y": 70,
+                "main": true
+            },
+            {
+                "front": "der Rasen",
+                "vi": "bãi cỏ",
+                "en": "lawn",
+                "x": 25,
+                "y": 75
+            },
+            {
+                "front": "der Strommast",
+                "vi": "cột điện",
+                "en": "power pole",
+                "x": 70,
+                "y": 25
+            }
+        ]
+    },
+    {
+        "code": "ao-phong",
+        "title_vi": "Áo phông",
+        "title_en": "T-shirts",
+        "alt_vi": "Những chiếc áo phông treo trên giá trong cửa hàng quần áo",
+        "alt_en": "T-shirts hanging on racks in a clothes shop",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Clothing_store_downtown_Boston.jpg/1920px-Clothing_store_downtown_Boston.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Clothing store downtown Boston.jpg, https://commons.wikimedia.org/wiki/File:Clothing_store_downtown_Boston.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            55,
+            50
+        ],
+        "words": [
+            {
+                "front": "das T-Shirt",
+                "vi": "áo phông",
+                "en": "T-shirt",
+                "x": 75,
+                "y": 35,
+                "main": true
+            },
+            {
+                "front": "der Kleiderbügel",
+                "vi": "móc áo",
+                "en": "hanger",
+                "x": 52,
+                "y": 18
+            },
+            {
+                "front": "das Regal",
+                "vi": "cái kệ",
+                "en": "shelf",
+                "x": 18,
+                "y": 55
+            }
+        ]
+    },
+    {
+        "code": "giay-da",
+        "title_vi": "Đôi giày da",
+        "title_en": "Leather shoes",
+        "alt_vi": "Đôi giày da đen buộc dây trên sàn gỗ",
+        "alt_en": "A pair of black lace-up leather shoes on a wooden floor",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Photostockeditor_2015_%28Unsplash%29.jpg/1920px-Photostockeditor_2015_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Photostockeditor 2015 (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Photostockeditor_2015_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            55
+        ],
+        "words": [
+            {
+                "front": "der Schuh",
+                "vi": "chiếc giày",
+                "en": "shoe",
+                "x": 55,
+                "y": 60,
+                "main": true
+            },
+            {
+                "front": "der Schnürsenkel",
+                "vi": "dây giày",
+                "en": "shoelace",
+                "x": 40,
+                "y": 18
+            }
+        ]
+    },
+    {
+        "code": "anh-tren-tuong",
+        "title_vi": "Ảnh trên tường",
+        "title_en": "Pictures on the wall",
+        "alt_vi": "Nhiều khung ảnh cũ treo trên bức tường màu hồng nhạt",
+        "alt_en": "Many old picture frames hanging on a pale pink wall",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Living_room_of_a_typical_rural_house_in_northeast_Brazil.jpg/1920px-Living_room_of_a_typical_rural_house_in_northeast_Brazil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Living room of a typical rural house in northeast Brazil.jpg, https://commons.wikimedia.org/wiki/File:Living_room_of_a_typical_rural_house_in_northeast_Brazil.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            55,
+            50
+        ],
+        "words": [
+            {
+                "front": "das Bild",
+                "vi": "bức ảnh",
+                "en": "picture",
+                "x": 65,
+                "y": 30,
+                "main": true
+            },
+            {
+                "front": "die Wand",
+                "vi": "bức tường",
+                "en": "wall",
+                "x": 25,
+                "y": 70
+            },
+            {
+                "front": "der Rahmen",
+                "vi": "khung ảnh",
+                "en": "frame",
+                "x": 82,
+                "y": 55
+            }
+        ]
+    },
+    {
+        "code": "phong-khach",
+        "title_vi": "Phòng khách",
+        "title_en": "Living room",
+        "alt_vi": "Phòng khách sáng có ghế sofa trắng, tivi và cây cảnh bên cửa sổ",
+        "alt_en": "A bright living room with white sofas, a TV and a plant by the window",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Living_room_in_apartment_of_Condom%C3%ADnio_do_Edif%C3%ADcio_Zaher%2C_Le_Blond%2C_Rio_de_Janeiro%2C_Brazil.jpg/1920px-Living_room_in_apartment_of_Condom%C3%ADnio_do_Edif%C3%ADcio_Zaher%2C_Le_Blond%2C_Rio_de_Janeiro%2C_Brazil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Living room in apartment of Condomínio do Edifício Zaher, Le Blond, Rio de Janeiro, Brazil.jpg, https://commons.wikimedia.org/wiki/File:Living_room_in_apartment_of_Condom%C3%ADnio_do_Edif%C3%ADcio_Zaher,_Le_Blond,_Rio_de_Janeiro,_Brazil.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            60
+        ],
+        "words": [
+            {
+                "front": "das Sofa",
+                "vi": "ghế sofa",
+                "en": "sofa",
+                "x": 30,
+                "y": 75,
+                "main": true
+            },
+            {
+                "front": "der Fernseher",
+                "vi": "cái tivi",
+                "en": "television",
+                "x": 22,
+                "y": 40
+            },
+            {
+                "front": "die Pflanze",
+                "vi": "cái cây",
+                "en": "plant",
+                "x": 80,
+                "y": 30
+            }
+        ]
+    },
+    {
+        "code": "can-phong-cu",
+        "title_vi": "Căn phòng cũ",
+        "title_en": "Old-fashioned room",
+        "alt_vi": "Căn phòng kiểu cũ có cửa sổ rèm trắng và nhiều khung ảnh",
+        "alt_en": "An old-fashioned room with a white-curtained window and many picture frames",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Living_room_in_Beit_HaRishonim_%28Herzliya%29_7888.jpg/1920px-Living_room_in_Beit_HaRishonim_%28Herzliya%29_7888.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Living room in Beit HaRishonim (Herzliya) 7888.jpg, https://commons.wikimedia.org/wiki/File:Living_room_in_Beit_HaRishonim_(Herzliya)_7888.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            55,
+            50
+        ],
+        "words": [
+            {
+                "front": "der Vorhang",
+                "vi": "rèm cửa",
+                "en": "curtain",
+                "x": 63,
+                "y": 22,
+                "main": true
+            },
+            {
+                "front": "das Bild",
+                "vi": "bức ảnh",
+                "en": "picture",
+                "x": 30,
+                "y": 30
+            },
+            {
+                "front": "der Sessel",
+                "vi": "ghế bành",
+                "en": "armchair",
+                "x": 70,
+                "y": 75
+            }
+        ]
+    },
+    {
+        "code": "phong-an",
+        "title_vi": "Phòng ăn",
+        "title_en": "Dining room",
+        "alt_vi": "Phòng ăn có bàn tròn trải khăn, ghế gỗ và tủ cao",
+        "alt_en": "A dining room with a round table with a cloth, wooden chairs and a tall cupboard",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Living_room_in_Beit_HaRishonim_%28Herzliya%29_7887.jpg/1920px-Living_room_in_Beit_HaRishonim_%28Herzliya%29_7887.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Living room in Beit HaRishonim (Herzliya) 7887.jpg, https://commons.wikimedia.org/wiki/File:Living_room_in_Beit_HaRishonim_(Herzliya)_7887.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            55
+        ],
+        "words": [
+            {
+                "front": "der Tisch",
+                "vi": "cái bàn",
+                "en": "table",
+                "x": 45,
+                "y": 52,
+                "main": true
+            },
+            {
+                "front": "der Schrank",
+                "vi": "cái tủ",
+                "en": "cupboard",
+                "x": 85,
+                "y": 40
+            },
+            {
+                "front": "der Teppich",
+                "vi": "tấm thảm",
+                "en": "rug",
+                "x": 55,
+                "y": 88
+            }
+        ]
+    },
+    {
+        "code": "phong-ngu-co",
+        "title_vi": "Phòng ngủ cổ",
+        "title_en": "Old bedroom",
+        "alt_vi": "Phòng ngủ kiểu cổ có giường trải ga hoa và tủ gỗ",
+        "alt_en": "An old-style bedroom with a flowery bedspread and a wooden cabinet",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Bedroom_in_Standen_House_2024-10-08.jpg/1920px-Bedroom_in_Standen_House_2024-10-08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Bedroom in Standen House 2024-10-08.jpg, https://commons.wikimedia.org/wiki/File:Bedroom_in_Standen_House_2024-10-08.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            40,
+            55
+        ],
+        "words": [
+            {
+                "front": "das Bett",
+                "vi": "cái giường",
+                "en": "bed",
+                "x": 45,
+                "y": 65,
+                "main": true
+            },
+            {
+                "front": "der Schrank",
+                "vi": "cái tủ",
+                "en": "cupboard",
+                "x": 30,
+                "y": 40
+            },
+            {
+                "front": "die Lampe",
+                "vi": "cái đèn",
+                "en": "lamp",
+                "x": 45,
+                "y": 25
+            }
+        ]
+    },
+    {
+        "code": "giuong-hong",
+        "title_vi": "Chiếc giường hồng",
+        "title_en": "Pink bed",
+        "alt_vi": "Chiếc giường có đầu giường chạm trổ và ghế bành đỏ bên cạnh",
+        "alt_en": "A bed with a carved headboard and a red armchair beside it",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Bedroom_from_the_Sagredo_Palace_MET_DP248830.jpg/1920px-Bedroom_from_the_Sagredo_Palace_MET_DP248830.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Bedroom from the Sagredo Palace MET DP248830.jpg, https://commons.wikimedia.org/wiki/File:Bedroom_from_the_Sagredo_Palace_MET_DP248830.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            55
+        ],
+        "words": [
+            {
+                "front": "das Bett",
+                "vi": "cái giường",
+                "en": "bed",
+                "x": 55,
+                "y": 70,
+                "main": true
+            },
+            {
+                "front": "der Sessel",
+                "vi": "ghế bành",
+                "en": "armchair",
+                "x": 15,
+                "y": 50
+            }
+        ]
+    },
+    {
+        "code": "phong-tam",
+        "title_vi": "Phòng tắm",
+        "title_en": "Bathroom",
+        "alt_vi": "Phòng tắm trắng có bồn tắm, bồn rửa và khăn đỏ",
+        "alt_en": "A white bathroom with a bathtub, a washbasin and a red towel",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Bathroom_%E2%80%93_Panorama_%28Greg_Zaal_via_Poly_Haven%29.jpg/1920px-Bathroom_%E2%80%93_Panorama_%28Greg_Zaal_via_Poly_Haven%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Bathroom – Panorama (Greg Zaal via Poly Haven).jpg, https://commons.wikimedia.org/wiki/File:Bathroom_%E2%80%93_Panorama_(Greg_Zaal_via_Poly_Haven).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            55,
+            55
+        ],
+        "words": [
+            {
+                "front": "die Badewanne",
+                "vi": "bồn tắm",
+                "en": "bathtub",
+                "x": 55,
+                "y": 58,
+                "main": true
+            },
+            {
+                "front": "das Waschbecken",
+                "vi": "bồn rửa",
+                "en": "washbasin",
+                "x": 28,
+                "y": 52
+            },
+            {
+                "front": "das Handtuch",
+                "vi": "khăn tắm",
+                "en": "towel",
+                "x": 87,
+                "y": 47
+            }
+        ]
+    },
+    {
+        "code": "cua-so-vom",
+        "title_vi": "Cửa sổ vòm",
+        "title_en": "Arched window",
+        "alt_vi": "Mặt tiền gạch đỏ có cửa sổ vòm và rèm xanh",
+        "alt_en": "A red brick facade with an arched window and blue curtains",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Window_Foss_Bridge_House_York_Sep24.jpg/1920px-Window_Foss_Bridge_House_York_Sep24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Window Foss Bridge House York Sep24.jpg, https://commons.wikimedia.org/wiki/File:Window_Foss_Bridge_House_York_Sep24.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            50
+        ],
+        "words": [
+            {
+                "front": "das Fenster",
+                "vi": "cửa sổ",
+                "en": "window",
+                "x": 52,
+                "y": 60,
+                "main": true
+            },
+            {
+                "front": "der Ziegel",
+                "vi": "viên gạch",
+                "en": "brick",
+                "x": 8,
+                "y": 75
+            }
+        ]
+    },
+    {
+        "code": "khung-cua-sang",
+        "title_vi": "Khung cửa sáng",
+        "title_en": "Bright doorway",
+        "alt_vi": "Khung cửa mở ra vườn xương rồng, trên bậu có bình nước và quả bí",
+        "alt_en": "A doorway opening onto a cactus garden, with a jug and a pumpkin on the sill",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Window_in_Colonial_House_of_Brazil.jpg/1920px-Window_in_Colonial_House_of_Brazil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Window in Colonial House of Brazil.jpg, https://commons.wikimedia.org/wiki/File:Window_in_Colonial_House_of_Brazil.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            55,
+            55
+        ],
+        "words": [
+            {
+                "front": "der Kaktus",
+                "vi": "cây xương rồng",
+                "en": "cactus",
+                "x": 65,
+                "y": 45,
+                "main": true
+            },
+            {
+                "front": "der Krug",
+                "vi": "cái bình",
+                "en": "jug",
+                "x": 15,
+                "y": 85
+            },
+            {
+                "front": "der Kürbis",
+                "vi": "quả bí ngô",
+                "en": "pumpkin",
+                "x": 37,
+                "y": 80
+            }
+        ]
+    },
+    {
+        "code": "nhin-qua-cua-so",
+        "title_vi": "Nhìn qua cửa sổ",
+        "title_en": "Looking out of the window",
+        "alt_vi": "Khung cửa sổ ô kính cũ nhìn ra hàng rào cây xanh",
+        "alt_en": "An old multi-pane window looking out onto a green hedge",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Window_detail_-_Ham_House_-_London%2C_UK_-_DSC07834.jpg/1920px-Window_detail_-_Ham_House_-_London%2C_UK_-_DSC07834.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Window detail - Ham House - London, UK - DSC07834.jpg, https://commons.wikimedia.org/wiki/File:Window_detail_-_Ham_House_-_London,_UK_-_DSC07834.jpg, Public domain (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            50
+        ],
+        "words": [
+            {
+                "front": "das Fenster",
+                "vi": "cửa sổ",
+                "en": "window",
+                "x": 30,
+                "y": 40,
+                "main": true
+            },
+            {
+                "front": "die Hecke",
+                "vi": "hàng rào cây",
+                "en": "hedge",
+                "x": 12,
+                "y": 50
+            }
+        ]
+    },
+    {
+        "code": "bo-bien-thanh-pho",
+        "title_vi": "Bờ biển thành phố",
+        "title_en": "City coast",
+        "alt_vi": "Toà nhà hình cánh buồm bên bờ biển xanh lặng",
+        "alt_en": "A sail-shaped building on the shore of a calm blue sea",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Burj_Al_Arab_and_the_beach_%28Pexels_823696%29_%28cropped%29.jpg/1920px-Burj_Al_Arab_and_the_beach_%28Pexels_823696%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Burj Al Arab and the beach (Pexels 823696) (cropped).jpg, https://commons.wikimedia.org/wiki/File:Burj_Al_Arab_and_the_beach_(Pexels_823696)_(cropped).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            40,
+            55
+        ],
+        "words": [
+            {
+                "front": "das Hotel",
+                "vi": "khách sạn",
+                "en": "hotel",
+                "x": 45,
+                "y": 40,
+                "main": true
+            },
+            {
+                "front": "das Meer",
+                "vi": "biển",
+                "en": "sea",
+                "x": 50,
+                "y": 80
+            }
+        ]
+    },
+    {
+        "code": "san-tennis",
+        "title_vi": "Sân quần vợt",
+        "title_en": "Tennis courts",
+        "alt_vi": "Những sân quần vợt xanh trên đồi, thành phố ở phía xa",
+        "alt_en": "Green tennis courts on a hill with a town in the distance",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Tennis_court_of_Cheyenne_Mountain_High_School.jpg/1920px-Tennis_court_of_Cheyenne_Mountain_High_School.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Tennis court of Cheyenne Mountain High School.jpg, https://commons.wikimedia.org/wiki/File:Tennis_court_of_Cheyenne_Mountain_High_School.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            60
+        ],
+        "words": [
+            {
+                "front": "der Tennisplatz",
+                "vi": "sân quần vợt",
+                "en": "tennis court",
+                "x": 55,
+                "y": 65,
+                "main": true
+            },
+            {
+                "front": "das Netz",
+                "vi": "cái lưới",
+                "en": "net",
+                "x": 70,
+                "y": 65
+            }
+        ]
+    },
+    {
+        "code": "san-quan-vot-xanh",
+        "title_vi": "Sân quần vợt xanh",
+        "title_en": "Blue tennis court",
+        "alt_vi": "Sân quần vợt màu xanh dương có lưới, hàng cây và đèn cao phía sau",
+        "alt_en": "A blue tennis court with a net, trees and floodlights behind",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Harry_B._Anderson_Tennis_Center_-_Tennis_Courts_1-3.jpg/1920px-Harry_B._Anderson_Tennis_Center_-_Tennis_Courts_1-3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Harry B. Anderson Tennis Center - Tennis Courts 1-3.jpg, https://commons.wikimedia.org/wiki/File:Harry_B._Anderson_Tennis_Center_-_Tennis_Courts_1-3.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            55
+        ],
+        "words": [
+            {
+                "front": "das Netz",
+                "vi": "cái lưới",
+                "en": "net",
+                "x": 50,
+                "y": 60,
+                "main": true
+            },
+            {
+                "front": "die Linie",
+                "vi": "đường kẻ",
+                "en": "line",
+                "x": 25,
+                "y": 75
+            },
+            {
+                "front": "der Baum",
+                "vi": "cái cây",
+                "en": "tree",
+                "x": 80,
+                "y": 30
+            }
+        ]
+    },
+    {
+        "code": "di-bo-hoang-hon",
+        "title_vi": "Đi bộ lúc hoàng hôn",
+        "title_en": "Hiking at dusk",
+        "alt_vi": "Bóng người đeo ba lô đứng trên đồi lúc chiều tà",
+        "alt_en": "The silhouette of a hiker with a backpack on a hill at dusk",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Sunrise_hiking_views_%28Unsplash%29.jpg/1920px-Sunrise_hiking_views_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Sunrise hiking views (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Sunrise_hiking_views_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            30,
+            50
+        ],
+        "words": [
+            {
+                "front": "der Rucksack",
+                "vi": "ba lô",
+                "en": "backpack",
+                "x": 30,
+                "y": 30,
+                "main": true
+            },
+            {
+                "front": "der Wanderer",
+                "vi": "người đi bộ đường dài",
+                "en": "hiker",
+                "x": 18,
+                "y": 75
+            }
+        ]
+    },
+    {
+        "code": "ho-va-rung",
+        "title_vi": "Hồ và rừng",
+        "title_en": "Lake and forest",
+        "alt_vi": "Nhìn từ trên cao xuống hồ rộng có đảo nhỏ và rừng cây xanh",
+        "alt_en": "A view from above over a wide lake with small islands and green forest",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Hiking_by_the_river_bend_%28Unsplash%29.jpg/1920px-Hiking_by_the_river_bend_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Hiking by the river bend (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Hiking_by_the_river_bend_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            50
+        ],
+        "words": [
+            {
+                "front": "der See",
+                "vi": "cái hồ",
+                "en": "lake",
+                "x": 40,
+                "y": 25,
+                "main": true
+            },
+            {
+                "front": "die Insel",
+                "vi": "hòn đảo",
+                "en": "island",
+                "x": 55,
+                "y": 30
+            },
+            {
+                "front": "der Wald",
+                "vi": "khu rừng",
+                "en": "forest",
+                "x": 35,
+                "y": 70
+            }
+        ]
+    },
+    {
+        "code": "rung-trong-suong",
+        "title_vi": "Rừng trong sương",
+        "title_en": "Forest in the mist",
+        "alt_vi": "Sườn núi rừng thông chìm trong sương mù",
+        "alt_en": "A pine-covered slope wrapped in mist",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Hikers_on_a_misty_slope_%28Unsplash%29.jpg/1920px-Hikers_on_a_misty_slope_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Hikers on a misty slope (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Hikers_on_a_misty_slope_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            50
+        ],
+        "words": [
+            {
+                "front": "der Nebel",
+                "vi": "sương mù",
+                "en": "fog",
+                "x": 25,
+                "y": 35,
+                "main": true
+            },
+            {
+                "front": "der Hang",
+                "vi": "sườn dốc",
+                "en": "slope",
+                "x": 70,
+                "y": 70
+            }
+        ]
+    },
+    {
+        "code": "leu-cam-trai",
+        "title_vi": "Lều cắm trại",
+        "title_en": "Camping tent",
+        "alt_vi": "Chiếc lều xanh dựng giữa rừng cây",
+        "alt_en": "A blue tent pitched in the woods",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Camping_tent_on_tarp.jpg/1920px-Camping_tent_on_tarp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Camping tent on tarp.jpg, https://commons.wikimedia.org/wiki/File:Camping_tent_on_tarp.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            40,
+            55
+        ],
+        "words": [
+            {
+                "front": "das Zelt",
+                "vi": "cái lều",
+                "en": "tent",
+                "x": 40,
+                "y": 55,
+                "main": true
+            },
+            {
+                "front": "der Wald",
+                "vi": "khu rừng",
+                "en": "forest",
+                "x": 75,
+                "y": 20
+            }
+        ]
+    },
+    {
+        "code": "ba-chiec-leu",
+        "title_vi": "Ba chiếc lều",
+        "title_en": "Three tents",
+        "alt_vi": "Ba chiếc lều nhiều màu dựng quanh chỗ đốt lửa giữa rừng thông",
+        "alt_en": "Three colourful tents around a fire pit in a pine forest",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Camping_lasy.jpg/1920px-Camping_lasy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Camping lasy.jpg, https://commons.wikimedia.org/wiki/File:Camping_lasy.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            60
+        ],
+        "words": [
+            {
+                "front": "das Zelt",
+                "vi": "cái lều",
+                "en": "tent",
+                "x": 45,
+                "y": 42,
+                "main": true
+            },
+            {
+                "front": "die Feuerstelle",
+                "vi": "chỗ đốt lửa",
+                "en": "fire pit",
+                "x": 50,
+                "y": 75
+            }
+        ]
+    },
+    {
+        "code": "leu-tren-doi",
+        "title_vi": "Lều trên đồi",
+        "title_en": "Tent on the hill",
+        "alt_vi": "Chiếc lều xanh lá dựng trên đồi đá phủ rêu",
+        "alt_en": "A green tent pitched on a mossy, rocky hillside",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Hiking_and_camping_between_Esja_and_Thingvellir.jpg/1920px-Hiking_and_camping_between_Esja_and_Thingvellir.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Hiking and camping between Esja and Thingvellir.jpg, https://commons.wikimedia.org/wiki/File:Hiking_and_camping_between_Esja_and_Thingvellir.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            55
+        ],
+        "words": [
+            {
+                "front": "das Zelt",
+                "vi": "cái lều",
+                "en": "tent",
+                "x": 45,
+                "y": 55,
+                "main": true
+            },
+            {
+                "front": "das Moos",
+                "vi": "rêu",
+                "en": "moss",
+                "x": 70,
+                "y": 88
+            },
+            {
+                "front": "der Himmel",
+                "vi": "bầu trời",
+                "en": "sky",
+                "x": 30,
+                "y": 10
+            }
+        ]
+    },
+    {
+        "code": "may-pha-ca-phe",
+        "title_vi": "Máy pha cà phê",
+        "title_en": "Espresso machine",
+        "alt_vi": "Cà phê chảy từ máy pha vào hai chiếc cốc",
+        "alt_en": "Coffee pouring from an espresso machine into two cups",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Close-up_of_espresso_machine_with_two_brown_coffee_cups.jpg/1920px-Close-up_of_espresso_machine_with_two_brown_coffee_cups.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Close-up of espresso machine with two brown coffee cups.jpg, https://commons.wikimedia.org/wiki/File:Close-up_of_espresso_machine_with_two_brown_coffee_cups.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            60,
+            50
+        ],
+        "words": [
+            {
+                "front": "die Kaffeemaschine",
+                "vi": "máy pha cà phê",
+                "en": "coffee machine",
+                "x": 40,
+                "y": 18,
+                "main": true
+            },
+            {
+                "front": "die Tasse",
+                "vi": "cái tách",
+                "en": "cup",
+                "x": 66,
+                "y": 60
+            }
+        ]
+    },
+    {
+        "code": "phim-dan",
+        "title_vi": "Phím đàn",
+        "title_en": "Piano keys",
+        "alt_vi": "Cận cảnh phím đàn piano đen trắng",
+        "alt_en": "A close-up of black and white piano keys",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Truxa_piano_%282014-12-01_16.02.38_%40pxhere_1295064%29.jpg/1920px-Truxa_piano_%282014-12-01_16.02.38_%40pxhere_1295064%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Truxa piano (2014-12-01 16.02.38 @pxhere 1295064).jpg, https://commons.wikimedia.org/wiki/File:Truxa_piano_(2014-12-01_16.02.38_@pxhere_1295064).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            60
+        ],
+        "words": [
+            {
+                "front": "das Klavier",
+                "vi": "đàn piano",
+                "en": "piano",
+                "x": 50,
+                "y": 35,
+                "main": true
+            },
+            {
+                "front": "die Taste",
+                "vi": "phím đàn",
+                "en": "key",
+                "x": 30,
+                "y": 80
+            }
+        ]
+    },
+    {
+        "code": "choi-piano",
+        "title_vi": "Chơi piano",
+        "title_en": "Playing the piano",
+        "alt_vi": "Hai bàn tay đặt trên phím đàn piano",
+        "alt_en": "Two hands on the keys of a piano",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Hupfeld_piano_played_%282018-10-04_%40pxhere_1546039%29.jpg/1920px-Hupfeld_piano_played_%282018-10-04_%40pxhere_1546039%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Hupfeld piano played (2018-10-04 @pxhere 1546039).jpg, https://commons.wikimedia.org/wiki/File:Hupfeld_piano_played_(2018-10-04_@pxhere_1546039).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            40,
+            50
+        ],
+        "words": [
+            {
+                "front": "die Hand",
+                "vi": "bàn tay",
+                "en": "hand",
+                "x": 45,
+                "y": 20,
+                "main": true
+            },
+            {
+                "front": "das Klavier",
+                "vi": "đàn piano",
+                "en": "piano",
+                "x": 75,
+                "y": 30
+            },
+            {
+                "front": "die Taste",
+                "vi": "phím đàn",
+                "en": "key",
+                "x": 55,
+                "y": 80
+            }
+        ]
+    },
+    {
+        "code": "thuy-phi-co",
+        "title_vi": "Thuỷ phi cơ",
+        "title_en": "Flying boat",
+        "alt_vi": "Chiếc thuỷ phi cơ cũ đỗ trên bãi dưới trời nhiều mây",
+        "alt_en": "An old flying boat parked on the ground under a cloudy sky",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Short_S-45_G-AKNP-808148.jpeg/1920px-Short_S-45_G-AKNP-808148.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Short S-45 G-AKNP-808148.jpeg, https://commons.wikimedia.org/wiki/File:Short_S-45_G-AKNP-808148.jpeg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            55,
+            55
+        ],
+        "words": [
+            {
+                "front": "das Flugzeug",
+                "vi": "máy bay",
+                "en": "plane",
+                "x": 55,
+                "y": 55,
+                "main": true
+            },
+            {
+                "front": "der Propeller",
+                "vi": "cánh quạt",
+                "en": "propeller",
+                "x": 40,
+                "y": 25
+            },
+            {
+                "front": "der Flügel",
+                "vi": "cánh máy bay",
+                "en": "wing",
+                "x": 20,
+                "y": 20
+            }
+        ]
+    },
+    {
+        "code": "chim-co-do",
+        "title_vi": "Chim cổ đỏ",
+        "title_en": "Robin",
+        "alt_vi": "Chú chim cổ đỏ đậu giữa cành thông tối",
+        "alt_en": "A robin perched among dark pine branches",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Robin_on_pine_tree_and_snow_%28Unsplash%29.jpg/1920px-Robin_on_pine_tree_and_snow_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Robin on pine tree and snow (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Robin_on_pine_tree_and_snow_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            60,
+            45
+        ],
+        "words": [
+            {
+                "front": "der Vogel",
+                "vi": "con chim",
+                "en": "bird",
+                "x": 60,
+                "y": 40,
+                "main": true
+            },
+            {
+                "front": "der Zweig",
+                "vi": "cành nhỏ",
+                "en": "twig",
+                "x": 30,
+                "y": 20
+            }
+        ]
+    },
+    {
+        "code": "gio-tao",
+        "title_vi": "Giỏ táo",
+        "title_en": "Basket of apples",
+        "alt_vi": "Chiếc giỏ mây đầy táo xanh trên bàn gỗ",
+        "alt_en": "A wicker basket full of green apples on a wooden table",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Annie_Spratt_2016-08-15_%28Unsplash%29.jpg/1920px-Annie_Spratt_2016-08-15_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Annie Spratt 2016-08-15 (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Annie_Spratt_2016-08-15_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            35,
+            50
+        ],
+        "words": [
+            {
+                "front": "der Apfel",
+                "vi": "quả táo",
+                "en": "apple",
+                "x": 45,
+                "y": 30,
+                "main": true
+            },
+            {
+                "front": "der Korb",
+                "vi": "cái giỏ",
+                "en": "basket",
+                "x": 30,
+                "y": 75
+            },
+            {
+                "front": "der Tisch",
+                "vi": "cái bàn",
+                "en": "table",
+                "x": 75,
+                "y": 75
+            }
+        ]
+    },
+    {
+        "code": "nha-tho-lang",
+        "title_vi": "Nhà thờ làng",
+        "title_en": "Village church",
+        "alt_vi": "Ngôi nhà thờ gạch đỏ có tháp chuông giữa cây xanh",
+        "alt_en": "A red sandstone church with a bell tower among green trees",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Nikolauskapelle_between_the_vineyards%2C_Klingenm%C3%BCnster%2C_2025.jpg/1920px-Nikolauskapelle_between_the_vineyards%2C_Klingenm%C3%BCnster%2C_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Nikolauskapelle between the vineyards, Klingenmünster, 2025.jpg, https://commons.wikimedia.org/wiki/File:Nikolauskapelle_between_the_vineyards,_Klingenm%C3%BCnster,_2025.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            50
+        ],
+        "words": [
+            {
+                "front": "die Kirche",
+                "vi": "nhà thờ",
+                "en": "church",
+                "x": 55,
+                "y": 50,
+                "main": true
+            },
+            {
+                "front": "der Turm",
+                "vi": "toà tháp",
+                "en": "tower",
+                "x": 37,
+                "y": 15
+            }
+        ]
+    },
+    {
+        "code": "lang-va-vuon-nho",
+        "title_vi": "Làng và vườn nho",
+        "title_en": "Village and vineyard",
+        "alt_vi": "Ngôi làng có tháp nhà thờ nằm giữa đồi rừng, vườn nho phía trước",
+        "alt_en": "A village with a church spire among wooded hills, vineyards in front",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/View_of_G%C3%B6cklingen_from_the_south_east_through_the_vineyards%2C_2025.jpg/1920px-View_of_G%C3%B6cklingen_from_the_south_east_through_the_vineyards%2C_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:View of Göcklingen from the south east through the vineyards, 2025.jpg, https://commons.wikimedia.org/wiki/File:View_of_G%C3%B6cklingen_from_the_south_east_through_the_vineyards,_2025.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            55
+        ],
+        "words": [
+            {
+                "front": "der Weinberg",
+                "vi": "vườn nho",
+                "en": "vineyard",
+                "x": 50,
+                "y": 88,
+                "main": true
+            },
+            {
+                "front": "die Kirche",
+                "vi": "nhà thờ",
+                "en": "church",
+                "x": 50,
+                "y": 30
+            },
+            {
+                "front": "das Dach",
+                "vi": "mái nhà",
+                "en": "roof",
+                "x": 30,
+                "y": 65
+            }
+        ]
+    },
+    {
+        "code": "chum-nho",
+        "title_vi": "Chùm nho",
+        "title_en": "Bunch of grapes",
+        "alt_vi": "Chùm nho xanh dưới nắng giữa lá xanh",
+        "alt_en": "A bunch of green grapes in the sunlight among green leaves",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Solaris_grapes_in_Chateaux_Luna_vineyard_24.jpg/1920px-Solaris_grapes_in_Chateaux_Luna_vineyard_24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Solaris grapes in Chateaux Luna vineyard 24.jpg, https://commons.wikimedia.org/wiki/File:Solaris_grapes_in_Chateaux_Luna_vineyard_24.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            45,
+            50
+        ],
+        "words": [
+            {
+                "front": "die Traube",
+                "vi": "quả nho",
+                "en": "grape",
+                "x": 40,
+                "y": 50,
+                "main": true
+            },
+            {
+                "front": "das Blatt",
+                "vi": "chiếc lá",
+                "en": "leaf",
+                "x": 85,
+                "y": 20
+            }
+        ]
+    },
+    {
+        "code": "may-keo",
+        "title_vi": "Máy kéo",
+        "title_en": "Tractor",
+        "alt_vi": "Chiếc máy kéo xanh làm đất trên cánh đồng, chim trắng bay phía sau",
+        "alt_en": "A blue tractor working a field with white birds behind it",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Tractor_fertilizing_a_field_in_Brittany.jpg/1920px-Tractor_fertilizing_a_field_in_Brittany.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Tractor fertilizing a field in Brittany.jpg, https://commons.wikimedia.org/wiki/File:Tractor_fertilizing_a_field_in_Brittany.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            55,
+            60
+        ],
+        "words": [
+            {
+                "front": "der Traktor",
+                "vi": "máy kéo",
+                "en": "tractor",
+                "x": 60,
+                "y": 55,
+                "main": true
+            },
+            {
+                "front": "das Feld",
+                "vi": "cánh đồng",
+                "en": "field",
+                "x": 30,
+                "y": 85
+            },
+            {
+                "front": "die Möwe",
+                "vi": "chim mòng biển",
+                "en": "seagull",
+                "x": 20,
+                "y": 55
+            }
+        ]
+    },
+    {
+        "code": "canh-dong-xanh",
+        "title_vi": "Cánh đồng xanh",
+        "title_en": "Green field",
+        "alt_vi": "Cánh đồng cỏ có vết bánh xe, rừng cây ở phía xa",
+        "alt_en": "A grassy field with tyre tracks and a forest in the distance",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Tractor_tracks_in_a_field_in_G%C3%A5seberg.jpg/1920px-Tractor_tracks_in_a_field_in_G%C3%A5seberg.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_note": "Wikimedia Commons, File:Tractor tracks in a field in Gåseberg.jpg, https://commons.wikimedia.org/wiki/File:Tractor_tracks_in_a_field_in_G%C3%A5seberg.jpg, CC0 (kiểm 17/12/2026)",
+        "focus": [
+            50,
+            60
+        ],
+        "words": [
+            {
+                "front": "das Feld",
+                "vi": "cánh đồng",
+                "en": "field",
+                "x": 30,
+                "y": 60,
+                "main": true
+            },
+            {
+                "front": "die Spur",
+                "vi": "vết bánh xe",
+                "en": "track",
+                "x": 65,
+                "y": 70
+            },
+            {
+                "front": "der Wald",
+                "vi": "khu rừng",
+                "en": "forest",
+                "x": 50,
+                "y": 15
+            }
         ]
     }
 ]
