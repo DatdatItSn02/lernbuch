@@ -1,0 +1,110 @@
+workflow: tim-anh  job: tim  status: success
+commit: 39daba3cf8a1cdf0a6aa56911b4d385bc83d1251  ref: work/anh-ngay  run: 50004473919
+
+KẾT QUẢ: 311 ảnh ứng viên (đã bỏ ảnh trắng đen và ảnh không tải được)
+
+----- cuối log -----
+bakery bread: tổng 6
+breakfast table: tổng 10
+coffee cup cafe: tổng 16
+kitchen: tổng 22
+vegetables market: tổng 28
+fruit market: tổng 34
+cheese: tổng 40
+pretzel: tổng 43
+cake: tổng 43
+soup bowl: tổng 49
+restaurant table: tổng 54
+beer garden: tổng 54
+train station: tổng 54
+train: tổng 54
+tram city: tổng 60
+bus stop: tổng 66
+bicycle street: tổng 72
+car street: tổng 72
+airport: tổng 78
+harbor boats: tổng 84
+bridge river: tổng 90
+old town street: tổng 96
+town square: tổng 102
+church: tổng 102
+castle: tổng 108
+village: tổng 114
+farm cows: tổng 114
+sheep meadow: tổng 116
+horse field: tổng 122
+dog park: tổng 122
+cat window: tổng 128
+forest path: tổng 134
+mountain lake: tổng 138
+alps mountains: tổng 144
+beach sea: tổng 150
+lake boat: tổng 150
+river city: tổng 150
+field flowers: tổng 156
+sunflowers: tổng 162
+autumn leaves: tổng 168
+snow winter: tổng 174
+rain umbrella: tổng 174
+garden: tổng 180
+park bench: tổng 180
+playground: tổng 180
+library books: tổng 180
+school classroom: tổng 180
+desk laptop: tổng 180
+office: tổng 186
+shop window: tổng 192
+supermarket: tổng 192
+pharmacy: tổng 192
+post office: tổng 192
+market stall: tổng 192
+bookshop: tổng 192
+clothes shop: tổng 198
+shoes: tổng 204
+living room: tổng 210
+bedroom: tổng 216
+bathroom: tổng 222
+window house: tổng 228
+door house: tổng 228
+stairs: tổng 233
+clock tower: tổng 233
+street lamp: tổng 233
+christmas market: tổng 233
+birthday cake: tổng 233
+picnic: tổng 233
+swimming pool: tổng 233
+football: tổng 233
+tennis: tổng 239
+hiking: tổng 245
+camping tent: tổng 251
+fishing: tổng 251
+musician street: tổng 251
+piano: tổng 257
+museum: tổng 258
+zoo: tổng 258
+birds tree: tổng 264
+apples tree: tổng 270
+vineyard: tổng 276
+tractor field: tổng 282
+lighthouse: tổng 282
+windmill: tổng 283
+sunset city: tổng 289
+night city lights: tổng 295
+fire place: tổng 301
+tea pot: tổng 305
+ice cream: tổng 311
+pizza: tổng 317
+wine glass: tổng 323
+tools workshop: tổng 329
+doctor: tổng 335
+kindergarten: tổng 335
+family dinner: tổng 335
+friends laughing: tổng 337
+rowing boat: tổng 343
+ski slope: tổng 349
+waterfall: tổng 355
+flowers vase: tổng 361
+bicycle parking: tổng 363
+/home/runner/work/lernbuch/lernbuch/tools/anh-ngay/tim.py:104: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  bao_hoa = [p[1] for p in hsv.getdata()]
+KẾT QUẢ: 311 ảnh ứng viên (đã bỏ ảnh trắng đen và ảnh không tải được)
