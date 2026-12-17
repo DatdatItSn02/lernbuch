@@ -159,6 +159,24 @@
     letter-spacing: -0.03em;
 }
 
+/* Logo (đợt 8): dấu "L." (public/logo/dau.svg, vẽ bằng design/logo/ve.py) đứng trước chữ Lernbuch, ở mọi đầu trang có lb-logo */
+[data-skin="l"] .lb-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+}
+
+[data-skin="l"] .lb-logo::before {
+    content: '';
+    flex: none;
+    width: 1.6em;
+    height: 1.6em;
+    border-radius: 22%;
+    background: url('/logo/dau.svg') center / contain no-repeat;
+    /* Nền tối: viền mảnh để dấu xanh mực không chìm vào nền */
+    box-shadow: 0 0 0 1px var(--color-line);
+}
+
 [data-skin="l"] .lb-dau {
     background: var(--color-paper);
     color: var(--color-ink);

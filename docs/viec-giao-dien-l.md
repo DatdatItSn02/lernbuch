@@ -10,7 +10,7 @@ Người dùng duyệt 11/12/2026. Kế hoạch đầy đủ và mẫu vẽ nằ
 4. Hôm nay chỉ giữ lời chào, thẻ chính (ảnh mỗi ngày, số thẻ, nút Bắt đầu học), mục tiêu ngày. Lịch 14 ngày, sáu mức thẻ, chuỗi, huy hiệu, câu sai sang màn Tiến độ; số từ mới mỗi lượt sang Cài đặt.
 5. Giao diện tối giữ. Bộ màu theo mùa bỏ ở giao diện L.
 6. Ảnh mỗi ngày: một ảnh chung mỗi ngày cho mọi người, đổi lúc 0 giờ theo múi giờ người học, tối đa 3 từ mỗi ảnh (từ lưu chữ của chính nó, nối với thẻ theo chữ lúc đọc); ba bảng mới `daily_photos`, `daily_photo_words`, `daily_photo_days`; trang quản trị thêm, sửa ảnh và lịch 14 ngày. Không hiện nguồn, tác giả, giấy phép; form không bắt nhập (chỉ có ô ghi chú nguồn cho quản trị). Bộ đầu 100 ảnh miễn phí kèm từ, chỉ lấy ảnh không buộc ghi tên tác giả.
-7. Logo: dùng logo của người dùng. **Chưa có file**; có thì đặt ở `design/logo/`.
+7. Logo: người dùng giao Claude tự vẽ (17/12): dấu "L." (nền xanh mực, chữ L ngà, chấm mơ) và chữ Lernbuch bằng Wix Madefor Display 800, ở `design/logo/` (`ve.py` sinh `dau.svg`, `logo.svg`, `logo-toi.svg` và `public/logo/dau.svg`).
 8. Database chỉ thêm (migration mới, thêm vào cuối `schema.sql`); không đổi, không xoá cột cũ.
 
 ## Các đợt
@@ -32,12 +32,13 @@ Người dùng duyệt 11/12/2026. Kế hoạch đầy đủ và mẫu vẽ nằ
 | 5f | Bảng điểm Viết và Nói xếp lại trên điện thoại; nút AI có biểu tượng không dính chữ (cả hai giao diện); đường quay lại ở Hỏi AI. Hỏi AI và các màn làm bài đã chụp 16/12, không cần sửa gì thêm | `docs/viec-giao-dien-l-dot-5f.md` | xong, lên `main` 16/12 (công tắc tắt) |
 | 5g | Thư (email) theo giao diện L (theme `lernbuch-l`, tạo thư qua `Thu::moi()`); manifest thành route, `theme_color` và `background_color` theo công tắc chung | `docs/viec-giao-dien-l-dot-5g.md` | xong, lên `main` 17/12 (kèm nâng các gói PHP có lỗ hổng 16/12) |
 | 6 | Cổng bật công tắc: lệnh `app:giao-dien` và workflow `giao-dien`, test trình duyệt cho trang công khai ở L, rồi bật giao diện L trên web thật | `docs/viec-giao-dien-l-dot-6.md` | xong, lên `main` 16/12; **giao diện L đang bật trên web thật** (kiểm bằng workflow `giao-dien` 16/12) |
+| 8 | Logo Lernbuch (người dùng giao Claude tự vẽ 17/12): dấu "L." cạnh chữ Lernbuch ở mọi đầu trang giao diện L, vẽ bằng `design/logo/ve.py` | (không có file việc riêng) | xong, lên `main` 17/12 |
 | 7 | Dọn dấu vết giao diện cũ: icon app và favicon theo L (bản tạm tới khi có logo), trang lỗi của web (404, 419, 500...) có khung Lernbuch và hai tiếng, trang chờ mạng của service worker theo màu L | `docs/viec-giao-dien-l-dot-7.md` | xong, lên `main` 17/12 |
 
 Mỗi đợt: làm trên nhánh, CI xanh, báo người dùng, hỏi rồi mới đưa lên `main`.
 
 ## Còn lại sau đợt 7 (ghi 17/12)
 
-- **Logo**: chờ file của người dùng (`design/logo/`); có thì thay chữ `lb-logo`, đầu thư và icon.
-- **Gỡ giao diện cũ khỏi code**: chưa làm, phải hỏi người dùng trước (bỏ một chức năng). Nên giữ ít nhất hai tuần sau ngày bật để còn đường lùi.
+- **Logo**: người dùng giao Claude tự vẽ (17/12), xong ở đợt 8.
+- **Gỡ giao diện cũ khỏi code**: người dùng quyết định bỏ (17/12); làm ở đợt 9.
 - **Trang quản trị** (Filament) vẫn màu tím của giao diện cũ; chỉ nhân viên thấy, chưa có yêu cầu đổi.
