@@ -165,3 +165,4 @@ Thư thử: `Thu::moi()->subject('Thử')->line('Một dòng')->action('Bấm', 
 
 - 17/12: `Thu::moi()` thay `(new MailMessage)` ở đủ 10 thông báo; `public/manifest.webmanifest` dời sang `resources/sw/`, trả bằng `ManifestController`. File theme `lernbuch-l.css` giữ nguyên như Fable viết. Không cần thêm khoá `markdown` vào `config/mail.php` trừ khi CI báo thiếu view.
 - Test mới: `ThuGiaoDienTest.php` (6), `ManifestTest.php` (5); sửa một dòng ở `PagesTest.php` (lấy manifest qua HTTP). `setup/tests/thu-web.ps1` đã lấy manifest qua HTTP nên không phải sửa.
+- CI lần đầu hỏng ở `composer audit`: lỗ hổng mới công bố 16/12 trong `symfony/serializer` 8.2.0 (cần ≥ 8.2.2), không do code đợt này. Nâng bằng workflow `deps` (nhánh `deps/symfony-serializer`, run 49967820586), chép `composer.lock` vào nhánh.
