@@ -1,0 +1,371 @@
+[
+ {
+  "occurrence_id": "vocab.00001",
+  "form_id": "vocab.00001.1",
+  "display_original": "Hallo!",
+  "article": null,
+  "lemma": "Hallo!",
+  "plural_display": null,
+  "english_original": "Hello!",
+  "chapter_or_level": "K01",
+  "lesson_or_theme": "K01A",
+  "ipa": "haˈloː",
+  "pos": "greeting",
+  "english": "Hello!",
+  "level": "A1",
+  "example_de": "Hallo, wie geht's?",
+  "combination_display_de": [],
+  "display_de": "Hallo!",
+  "ipa_status": "dewiktionary",
+  "ipa_history_v12": [
+   "x"
+  ],
+  "master_v3_link": {
+   "sense_id": "s1"
+  }
+ },
+ {
+  "occurrence_id": "vocab.00002",
+  "form_id": "vocab.00002.1",
+  "display_original": "Wie geht es Ihnen?",
+  "article": null,
+  "lemma": "Wie geht es Ihnen?",
+  "plural_display": null,
+  "english_original": "How are you?",
+  "chapter_or_level": "K01",
+  "lesson_or_theme": "K01A",
+  "ipa": "viː ɡeːt ɛs ˈiːnən",
+  "pos": "expression",
+  "english": "How are you?",
+  "level": "A1",
+  "example_de": "Guten Morgen! Wie geht es Ihnen?",
+  "combination_display_de": [],
+  "display_de": "Wie geht es Ihnen?",
+  "ipa_status": "dewiktionary",
+  "ipa_history_v12": [
+   "x"
+  ],
+  "master_v3_link": {
+   "sense_id": "s1"
+  },
+  "example_en": "Good morning! How are you?"
+ },
+ {
+  "occurrence_id": "vocab.00003",
+  "form_id": "vocab.00003.1",
+  "display_original": "der Name, -n",
+  "article": "der",
+  "lemma": "Name",
+  "plural_display": "-n",
+  "english_original": "name",
+  "chapter_or_level": "K01",
+  "lesson_or_theme": "K01B",
+  "ipa": "ˈnaːmə",
+  "pos": "noun_or_nominalized",
+  "english": "name",
+  "level": "A1",
+  "example_de": "Mein Name ist Tom.",
+  "combination_display_de": [
+   "den Namen sagen"
+  ],
+  "display_de": "der Name, -n",
+  "ipa_status": "dewiktionary",
+  "ipa_history_v12": [
+   "x"
+  ],
+  "master_v3_link": {
+   "sense_id": "s1"
+  }
+ },
+ {
+  "occurrence_id": "vocab.00004",
+  "form_id": "vocab.00004.1",
+  "display_original": "sprechen",
+  "article": null,
+  "lemma": "sprechen",
+  "plural_display": null,
+  "english_original": "to speak",
+  "chapter_or_level": "K01",
+  "lesson_or_theme": "K01B",
+  "ipa": "ˈʃpʁɛçn̩",
+  "pos": "verb",
+  "english": "to speak",
+  "level": "A1",
+  "example_de": "Sprechen Sie Deutsch?",
+  "combination_display_de": [
+   "eine Sprache sprechen"
+  ],
+  "display_de": "sprechen",
+  "ipa_status": "dewiktionary",
+  "ipa_history_v12": [
+   "x"
+  ],
+  "master_v3_link": {
+   "sense_id": "s1"
+  },
+  "preposition_patterns": [
+   {
+    "id": "G-1",
+    "pattern_de": "sprechen mit + Dat.",
+    "question_de": "Mit wem?",
+    "meaning_en": "to talk with",
+    "example_de": "Ich spreche mit Anna."
+   }
+  ]
+ },
+ {
+  "occurrence_id": "vocab.00005",
+  "form_id": "vocab.00005.1",
+  "display_original": "die USA (Pl.)",
+  "article": "die",
+  "lemma": "USA",
+  "plural_display": "(Pl.)",
+  "english_original": "the USA",
+  "chapter_or_level": "K01",
+  "lesson_or_theme": "K01B",
+  "ipa": "uː ɛs ˈʔaː",
+  "pos": "proper_noun",
+  "english": "the USA",
+  "level": "A1",
+  "example_de": "Er kommt aus den USA.",
+  "combination_display_de": [],
+  "display_de": "die USA (Pl.)",
+  "ipa_status": "dewiktionary",
+  "ipa_history_v12": [
+   "x"
+  ],
+  "master_v3_link": {
+   "sense_id": "s1"
+  }
+ },
+ {
+  "occurrence_id": "vocab.00006",
+  "form_id": "vocab.00006.1",
+  "display_original": "die Tafel, -n",
+  "article": "die",
+  "lemma": "Tafel",
+  "plural_display": "-n",
+  "english_original": "board",
+  "chapter_or_level": "K03",
+  "lesson_or_theme": "K03A",
+  "ipa": "ˈtaːfl̩",
+  "pos": "noun_or_nominalized",
+  "english": "board",
+  "level": "A1",
+  "example_de": "Die Tafel ist grün.",
+  "combination_display_de": [],
+  "display_de": "die Tafel, -n",
+  "ipa_status": "dewiktionary",
+  "ipa_history_v12": [
+   "x"
+  ],
+  "master_v3_link": {
+   "sense_id": "s1"
+  }
+ },
+ {
+  "occurrence_id": "vocab.00007",
+  "form_id": "vocab.00007.1",
+  "display_original": "das Heft, -e",
+  "article": "das",
+  "lemma": "Heft",
+  "plural_display": "-e",
+  "english_original": "exercise book",
+  "chapter_or_level": "K03",
+  "lesson_or_theme": "K03A",
+  "ipa": "hɛft",
+  "pos": "noun_or_nominalized",
+  "english": "exercise book",
+  "level": "A1",
+  "example_de": "Das Heft ist neu.",
+  "combination_display_de": [],
+  "display_de": "das Heft, -e",
+  "ipa_status": "dewiktionary",
+  "ipa_history_v12": [
+   "x"
+  ],
+  "master_v3_link": {
+   "sense_id": "s1"
+  },
+  "example_en": "The exercise book is new."
+ },
+ {
+  "occurrence_id": "vocab.00008",
+  "form_id": "vocab.00008.1",
+  "display_original": "der/die Jugendliche, -n",
+  "article": "der/die",
+  "lemma": "Jugendliche",
+  "plural_display": "-n",
+  "english_original": "young person",
+  "chapter_or_level": "K03",
+  "lesson_or_theme": "K03A",
+  "ipa": "ˈjuːɡn̩tlɪçə",
+  "pos": "nominalized_adjective",
+  "english": "young person",
+  "level": "A1",
+  "example_de": "Die Jugendlichen lernen.",
+  "combination_display_de": [],
+  "display_de": "der/die Jugendliche, -n",
+  "ipa_status": "dewiktionary",
+  "ipa_history_v12": [
+   "x"
+  ],
+  "master_v3_link": {
+   "sense_id": "s1"
+  },
+  "article_variants": [
+   "der",
+   "die"
+  ]
+ },
+ {
+  "occurrence_id": "vocab.00009",
+  "form_id": "vocab.00009.1",
+  "display_original": "groß",
+  "article": null,
+  "lemma": "groß",
+  "plural_display": null,
+  "english_original": "big",
+  "chapter_or_level": "K03",
+  "lesson_or_theme": "K03A",
+  "ipa": "ɡʁoːs",
+  "pos": "adjective_or_adverb",
+  "english": "big",
+  "level": "A1",
+  "example_de": "Der Raum ist groß.",
+  "combination_display_de": [],
+  "display_de": "groß",
+  "ipa_status": "dewiktionary",
+  "ipa_history_v12": [
+   "x"
+  ],
+  "master_v3_link": {
+   "sense_id": "s1"
+  }
+ },
+ {
+  "occurrence_id": "vocab.00010",
+  "form_id": "vocab.00010.1",
+  "display_original": "neben",
+  "article": null,
+  "lemma": "neben",
+  "plural_display": null,
+  "english_original": "next to",
+  "chapter_or_level": "K03",
+  "lesson_or_theme": "K03A",
+  "ipa": "ˈneːbn̩",
+  "pos": "preposition",
+  "english": "next to",
+  "level": "A1",
+  "example_de": "Das Heft liegt neben dem Buch.",
+  "combination_display_de": [],
+  "display_de": "neben",
+  "ipa_status": "dewiktionary",
+  "ipa_history_v12": [
+   "x"
+  ],
+  "master_v3_link": {
+   "sense_id": "s1"
+  }
+ },
+ {
+  "occurrence_id": "vocab.00011",
+  "form_id": "vocab.00011.1",
+  "display_original": "huch",
+  "article": null,
+  "lemma": "huch",
+  "plural_display": null,
+  "english_original": "oops",
+  "chapter_or_level": "K03",
+  "lesson_or_theme": "K03A",
+  "ipa": "hʊx",
+  "pos": "onomatopoeia_test",
+  "english": "oops",
+  "level": "A1",
+  "example_de": "Huch, das Heft!",
+  "combination_display_de": [],
+  "display_de": "huch",
+  "ipa_status": "dewiktionary",
+  "ipa_history_v12": [
+   "x"
+  ],
+  "master_v3_link": {
+   "sense_id": "s1"
+  }
+ },
+ {
+  "occurrence_id": "vocab_extra.00001",
+  "form_id": "vocab_extra.00001.1",
+  "display_original": "die Heizung, -en",
+  "article": "die",
+  "lemma": "Heizung",
+  "plural_display": "-en",
+  "english_original": "heating",
+  "chapter_or_level": "A1",
+  "lesson_or_theme": "Haus und Stadt",
+  "ipa": "ˈhaɪ̯t͡sʊŋ",
+  "pos": "noun_or_nominalized",
+  "english": "heating",
+  "level": "A1",
+  "example_de": "Die Heizung ist kaputt.",
+  "combination_display_de": [],
+  "display_de": "die Heizung, -en",
+  "ipa_status": "dewiktionary",
+  "ipa_history_v12": [
+   "x"
+  ],
+  "master_v3_link": {
+   "sense_id": "s1"
+  }
+ },
+ {
+  "occurrence_id": "vocab_extra.00002",
+  "form_id": "vocab_extra.00002.1",
+  "display_original": "der Mantel, ¨-",
+  "article": "der",
+  "lemma": "Mantel",
+  "plural_display": "¨-",
+  "english_original": "coat",
+  "chapter_or_level": "A1",
+  "lesson_or_theme": "Kleidung",
+  "ipa": "ˈmantl̩",
+  "pos": "noun_or_nominalized",
+  "english": "coat",
+  "level": "A1",
+  "example_de": "Der Mantel ist warm.",
+  "combination_display_de": [],
+  "display_de": "der Mantel, ¨-",
+  "ipa_status": "dewiktionary",
+  "ipa_history_v12": [
+   "x"
+  ],
+  "master_v3_link": {
+   "sense_id": "s1"
+  }
+ },
+ {
+  "occurrence_id": "vocab_extra.00003",
+  "form_id": "vocab_extra.00003.1",
+  "display_original": "die Miete, -n",
+  "article": "die",
+  "lemma": "Miete",
+  "plural_display": "-n",
+  "english_original": "rent",
+  "chapter_or_level": "A2",
+  "lesson_or_theme": "Haus und Stadt",
+  "ipa": "ˈmiːtə",
+  "pos": "noun_or_nominalized",
+  "english": "rent",
+  "level": "A2",
+  "example_de": "Die Miete ist hoch.",
+  "combination_display_de": [],
+  "display_de": "die Miete, -n",
+  "ipa_status": "dewiktionary",
+  "ipa_history_v12": [
+   "x"
+  ],
+  "master_v3_link": {
+   "sense_id": "s1"
+  }
+ }
+]

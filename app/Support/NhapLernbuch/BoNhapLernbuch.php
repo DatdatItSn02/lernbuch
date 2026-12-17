@@ -480,7 +480,8 @@ final class BoNhapLernbuch
         $giu = [...array_keys($nhom), ...array_keys($vua), ...array_column($nho, 'ma')];
         // Chủ đề của lượt nhập file mới (trang Nhập nội dung) và nhóm "Nội dung mới" không thuộc Lernbuch cũ: giữ nguyên
         $giu[] = AnhXa::NHOM_MOI['code'];
-        $an = DB::table('topics')->where('lang', self::LANG)->whereNotIn('code', $giu)->where('status', '!=', 'archived')
+        // Chủ đề của dữ liệu Lernweb Đức–Anh (mã lw-…, app:nhap-lernweb) cũng không thuộc Lernbuch cũ
+        $an = DB::table('topics')->where('lang', self::LANG)->whereNotIn('code', $giu)->where('code', 'not like', 'lw-%')->where('status', '!=', 'archived')
             ->whereNotIn('id', self::cuaLuotNhap('topic'))
             ->update(['status' => 'archived', 'card_count' => 0, 'updated_at' => $this->bay]);
         $this->bc->ghiNhan('chu_de', 0, 0, $an);
@@ -554,7 +555,8 @@ final class BoNhapLernbuch
         $an = 0;
         $theNhap = array_flip(self::cuaLuotNhap('card'));
         foreach (DB::table('cards')->where('lang', self::LANG)->whereNull('owner_user_id')->where('status', 'published')->get(['id', 'collection', 'card_key'])->chunk(self::LO) as $ds) {
-            $bo = $ds->filter(fn ($c) => ! isset($khoaDaNhap[$c->collection][$c->card_key]) && ! isset($theNhap[(int) $c->id]))->pluck('id')->all();
+            $bo = $ds->filter(fn ($c) => ! isset($khoaDaNhap[$c->collection][$c->card_key]) && ! isset($theNhap[(int) $c->id])
+                && ! str_starts_with((string) $c->card_key, 'lw-'))->pluck('id')->all();
 
             if ($bo !== []) {
                 $an += DB::table('cards')->whereIn('id', $bo)->update(['status' => 'archived', 'updated_at' => $this->bay]);

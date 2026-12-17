@@ -1,0 +1,105 @@
+<?php
+
+namespace App\Console\Commands;
+
+use App\Support\NhapLernweb\BaoCao;
+use App\Support\NhapLernweb\NhapLernweb as BoNhap;
+use Illuminate\Console\Command;
+use Illuminate\Database\QueryException;
+use RuntimeException;
+
+/** Nhập dữ liệu Lernweb Đức–Anh (docs/lo-trinh-de-en.md, docs/nhap-noi-dung.md mục "Nhập dữ liệu Lernweb (Đức–Anh)"). */
+class NhapLernweb extends Command
+{
+    protected $signature = 'app:nhap-lernweb
+        {goi : gói dữ liệu, vd tu-vung}
+        {nguon : thư mục gói Lộ trình (có raw_v7/) hoặc chính raw_v7/}
+        {--ghi : ghi vào database (không có thì chỉ chạy thử, in báo cáo)}
+        {--ban-nhap : ghi nháp thay vì xuất bản}
+        {--nguon-ma= : mã nguồn khác nguồn mặc định (dòng đã có ở Quản trị → Nguồn)}
+        {--json= : ghi thêm báo cáo dạng JSON ra file này}';
+
+    protected $description = 'Nhập dữ liệu Lernweb Đức–Anh: chạy thử, --ghi để ghi (mặc định xuất bản, tự tạo nguồn mặc định)';
+
+    private const TEN = [
+        'the' => 'Thẻ', 'chu_de_tang_1' => 'Chủ đề: cấp', 'chu_de_tang_2' => 'Chủ đề: chương, gói từ thêm', 'chu_de_tang_3' => 'Chủ đề: bài',
+    ];
+
+    public function handle(): int
+    {
+        $nguonMa = $this->option('nguon-ma');
+
+        try {
+            $bc = BoNhap::chay((string) $this->argument('goi'), (string) $this->argument('nguon'), [
+                'ghi' => (bool) $this->option('ghi'), 'ban_nhap' => (bool) $this->option('ban-nhap'),
+                'nguon_ma' => is_string($nguonMa) && $nguonMa !== '' ? $nguonMa : null,
+            ]);
+        } catch (QueryException $e) {
+            $this->error(NhapLernbuch::loiDatabase($e));
+            $this->line('Phần đã ghi trước lỗi vẫn giữ; sửa lỗi rồi chạy lại (chạy lại không nhân đôi).');
+
+            return 3;
+        } catch (RuntimeException $e) {
+            $this->error($e->getMessage());
+
+            return 2;
+        }
+
+        $this->inBaoCao($bc);
+
+        if (is_string($json = $this->option('json')) && $json !== '') {
+            file_put_contents($json, json_encode($bc->toArray(), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)."\n");
+        }
+
+        return $bc->coLoi() ? self::FAILURE : self::SUCCESS;
+    }
+
+    private function inBaoCao(BaoCao $bc): void
+    {
+        $so = fn (int $n) => number_format($n, 0, ',', '.');
+        $this->line("Gói {$bc->goi}: {$bc->thuMuc}");
+        $this->line('Bản ghi đọc được: '.$so($bc->so['doc'] ?? 0).', chủ đề nhỏ: '.$so($bc->so['chu_de_nho'] ?? 0));
+        $cap = array_filter($bc->so, fn ($k) => str_starts_with((string) $k, 'cap '), ARRAY_FILTER_USE_KEY);
+        ksort($cap);
+        $this->line('  theo cấp: '.implode(' · ', array_map(fn ($k, $n) => substr($k, 4).' '.$so($n), array_keys($cap), $cap)));
+
+        foreach ($bc->nguon as $n) {
+            $this->line("Nguồn: {$n}");
+        }
+
+        $canhBao = array_count_values($bc->canhBao);
+        foreach (array_slice($canhBao, 0, 30, true) as $c => $n) {
+            $this->warn('Cảnh báo: '.$c.($n > 1 ? " (×{$n})" : ''));
+        }
+
+        if (count($canhBao) > 30) {
+            $this->line('  … và '.(count($canhBao) - 30).' cảnh báo nữa (xem đủ bằng --json).');
+        }
+
+        if ($bc->coLoi()) {
+            $this->error('Lỗi dữ liệu: '.$so(count($bc->loi)).'. Không ghi gì vào database.');
+
+            foreach (array_slice($bc->loi, 0, 50) as $l) {
+                $this->line("  - {$l}");
+            }
+
+            if (count($bc->loi) > 50) {
+                $this->line('  … và '.$so(count($bc->loi) - 50).' lỗi nữa (xem đủ bằng --json).');
+            }
+
+            return;
+        }
+
+        if (! $bc->daGhiVao) {
+            $this->info('Chạy thử xong, chưa ghi gì. Thêm --ghi để ghi vào database.');
+
+            return;
+        }
+
+        $this->info('Đã ghi vào database:');
+
+        foreach ($bc->ghi as $k => $g) {
+            $this->line('  '.(self::TEN[$k] ?? $k).': mới '.$so($g['tao']).', sửa '.$so($g['sua']).', giữ nguyên '.$so($g['giu']));
+        }
+    }
+}

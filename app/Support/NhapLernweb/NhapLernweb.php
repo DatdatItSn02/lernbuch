@@ -1,0 +1,84 @@
+<?php
+
+namespace App\Support\NhapLernweb;
+
+use RuntimeException;
+
+/**
+ * Nhập dữ liệu Lernweb Đức–Anh của người dùng (docs/lo-trinh-de-en.md). Mỗi gói một lớp; đợt sau thêm gói vào GOI.
+ * Lỗi tham số hay không đọc được nguồn: RuntimeException (lệnh trả mã 2).
+ */
+final class NhapLernweb
+{
+    /** @var array<string, class-string<GoiTuVung>> */
+    public const GOI = ['tu-vung' => GoiTuVung::class];
+
+    /** @param  array{ghi: bool, ban_nhap: bool, nguon_ma: string|null}  $tuyChon */
+    public static function chay(string $goi, string $thuMuc, array $tuyChon): BaoCao
+    {
+        $lop = self::GOI[$goi] ?? throw new RuntimeException("Không có gói \"{$goi}\". Các gói: ".implode(', ', array_keys(self::GOI)).'.');
+
+        return (new $lop($thuMuc, $tuyChon))->chay();
+    }
+
+    /** Thư mục raw_v7 của gói Lộ trình: nhận thư mục gói (có raw_v7/) hoặc chính raw_v7/. */
+    public static function thuMucRaw(string $thuMuc): string
+    {
+        $thuMuc = rtrim($thuMuc, '/\\');
+
+        foreach ([$thuMuc.DIRECTORY_SEPARATOR.'raw_v7', $thuMuc] as $d) {
+            if (is_file($d.DIRECTORY_SEPARATOR.'vocabulary_forms.json') && is_dir($d.DIRECTORY_SEPARATOR.'chapters')) {
+                return $d;
+            }
+        }
+
+        throw new RuntimeException("Không thấy raw_v7/vocabulary_forms.json và raw_v7/chapters/ trong \"{$thuMuc}\".");
+    }
+
+    /**
+     * Đọc một mảng JSON lớn in thụt từng bản ghi (" {" … " }" hoặc " },"), mỗi lần một bản ghi, không nạp cả file.
+     *
+     * @return \Generator<int, array<string, mixed>|null> null khi bản ghi không đọc được (vị trí giữ nguyên)
+     */
+    public static function docTungBanGhi(string $tep): \Generator
+    {
+        $f = fopen($tep, 'rb') ?: throw new RuntimeException("Không mở được {$tep}.");
+        $gom = null;
+        $dau = true;
+
+        try {
+            while (($dong = fgets($f)) !== false) {
+                if ($dau) {
+                    $dong = (string) preg_replace('/^\xEF\xBB\xBF/', '', $dong);
+                    $dau = false;
+                }
+
+                $gon = rtrim($dong, "\r\n");
+
+                if ($gom === null) {
+                    if ($gon === ' {') {
+                        $gom = "{\n";
+                    }
+
+                    continue;
+                }
+
+                if ($gon === ' }' || $gon === ' },') {
+                    $d = json_decode($gom.'}', true);
+                    yield is_array($d) ? $d : null;
+                    $gom = null;
+
+                    continue;
+                }
+
+                $gom .= $gon."\n";
+            }
+        } finally {
+            fclose($f);
+        }
+
+        if ($gom !== null) {
+            yield null;
+        }
+    }
+}

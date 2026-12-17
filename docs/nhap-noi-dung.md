@@ -100,3 +100,27 @@ Xoá hẳn chứ không xoá mềm: bộ nhập so khớp thẻ chưa xoá theo 
 ## Ảnh mỗi ngày
 
 `php artisan app:nap-anh-ngay [file]` (mặc định `database/data/anh-ngay.json`) nạp ảnh kèm tối đa 3 từ: mỗi mục có `code`, `title_vi`, `url` (https hoặc đường dẫn trong repo), `words` (`front`, `vi`); chạy lại thì cập nhật theo `code`, không tải lại ảnh (trừ `--tai-lai`); `--bat` bật ảnh đủ điều kiện, `--thu` chỉ in sẽ làm gì. Ảnh tải tay và lịch 15 ngày ở trang quản trị "Ảnh mỗi ngày".
+
+## Nhập dữ liệu Lernweb (Đức–Anh)
+
+Dữ liệu Lernweb của người dùng (thư mục "DU LIEU WEB") nhập bằng lệnh `app:nhap-lernweb <gói> <thư mục>` (lộ trình `docs/lo-trinh-de-en.md`). Đợt 1 có gói `tu-vung`: 8.495 từ của `lo trinh hoc/raw_v7/vocabulary_forms.json` thành cây chủ đề cấp → chương → bài (mã `lw-a1`, `lw-k01`, `lw-k01a`; gói từ thêm `lw-x-a1`, `lw-x-a1-01`) và thẻ Từ vựng nghĩa tiếng Anh, có IPA, cụm từ, mẫu giới từ (`cards.extra`).
+
+- **Mặc định xuất bản luôn** (người dùng quyết định 17/12/2026). Lệnh tự tạo nguồn khi chưa có: `lernweb-kurs` (tự soạn, được phép) và `wiktionary-de` (CC BY-SA 4.0, có lời ghi công hiện ở trang `/{tiếng}/quellen`). Dòng nguồn đã có thì không ghi đè: đổi quyền dùng ở trang Nguồn sang `unknown` hay `forbidden` thì lần nhập sau ghi nháp và báo. `--ban-nhap` để ghi nháp; `--nguon-ma=<mã>` để dùng nguồn khác.
+- Chạy lại không nhân đôi (khoá `lw-v-…`, `lw-x-…` theo `form_id`): thẻ không đổi đếm "giữ nguyên", có đổi thì sửa. Thẻ `lw-*` không còn trong file chỉ được báo, không ẩn. Lệnh nhập Lernbuch cũ (`app:nhap-lernbuch`) không ẩn thẻ, chủ đề `lw-*`.
+- Mã thoát: 0 đạt; 1 lỗi dữ liệu (không ghi gì); 2 tham số sai hay không đọc được thư mục; 3 database từ chối giữa lúc ghi.
+
+**Trên web thật:**
+
+1. Tải dữ liệu lên một lần, chạy trong PowerShell trên Windows (giữ ngoặc kép vì đường dẫn có dấu cách):
+
+```powershell
+ssh -i "$env:USERPROFILE\.ssh\lernbuch_deploy" lernbuch@ssh-lernbuch.alwaysdata.net "mkdir -p lernbuch/shared/lernweb/lo-trinh"
+scp -i "$env:USERPROFILE\.ssh\lernbuch_deploy" -r "F:\CongViec\tài liệu test pdf\DU LIEU WEB-20261217T020924Z-1-001\DU LIEU WEB\lo trinh hoc\raw_v7" lernbuch@ssh-lernbuch.alwaysdata.net:lernbuch/shared/lernweb/lo-trinh/
+```
+
+2. Actions → **nhap-lernweb** → Run workflow, chế độ `chay-thu`: đọc báo cáo (số từ theo cấp, chủ đề, cảnh báo, lỗi).
+3. Chạy lại chế độ `ghi`. Rồi workflow **audio** (`tao-het`) để có audio đọc từ.
+
+Muốn thử trên bản sao trước: `gh workflow run dien-tap.yml --ref <nhánh> -f lenh="app:nhap-lernweb tu-vung /home/lernbuch/lernbuch/shared/lernweb/lo-trinh --ghi"` (sau bước 1).
+
+**Trên máy mình:** `php artisan app:nhap-lernweb tu-vung "F:\…\lo trinh hoc"` (chạy thử), thêm `--ghi` để ghi.

@@ -1,0 +1,31 @@
+{
+ "meta": {
+  "id": "K01",
+  "title_de": "Hallo!",
+  "title_en": "Hello!",
+  "level": "A1.1",
+  "hours": 8
+ },
+ "sections": [
+  {
+   "title": "Überblick · Overview",
+   "intro": [],
+   "blocks": []
+  },
+  {
+   "title": "K01A · Guten Tag! — Greeting",
+   "intro": [],
+   "blocks": []
+  },
+  {
+   "title": "K01B · Woher kommst du? — Where are you from?",
+   "intro": [],
+   "blocks": []
+  },
+  {
+   "title": "Aussprache · Pronunciation",
+   "intro": [],
+   "blocks": []
+  }
+ ]
+}

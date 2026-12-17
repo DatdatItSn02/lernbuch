@@ -1,0 +1,74 @@
+name: nhap-lernweb
+
+# Nhập dữ liệu Lernweb Đức–Anh trên web thật (php artisan app:nhap-lernweb trên alwaysdata; docs/nhap-noi-dung.md mục
+# "Nhập dữ liệu Lernweb (Đức–Anh)"). Dữ liệu phải tải lên trước một lần: ~/lernbuch/shared/lernweb/lo-trinh/raw_v7.
+# chay-thu (mặc định): đọc, kiểm, in báo cáo, không ghi gì. ghi: ghi và xuất bản (ban_nhap = co thì ghi nháp).
+# Báo cáo ghi vào nhánh ci-results (latest-nhap-lernweb-nhap-lernweb.txt).
+on:
+  workflow_dispatch:
+    inputs:
+      goi:
+        description: 'Gói dữ liệu'
+        type: choice
+        options: [tu-vung]
+        default: tu-vung
+      che_do:
+        description: 'chay-thu: chỉ kiểm; ghi: ghi vào database của web thật'
+        type: choice
+        options: [chay-thu, ghi]
+        default: chay-thu
+      ban_nhap:
+        description: 'co: ghi nháp thay vì xuất bản'
+        type: choice
+        options: [khong, co]
+        default: khong
+
+permissions:
+  contents: write   # chỉ để ghi kết quả vào nhánh ci-results
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  nhap-lernweb:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SSH_HOST: ssh-lernbuch.alwaysdata.net
+      SSH_USER: lernbuch
+      GOI: ${{ inputs.goi }}
+      CHE_DO: ${{ inputs.che_do }}
+      BAN_NHAP: ${{ inputs.ban_nhap }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Nạp khoá SSH
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.ALWAYSDATA_SSH_KEY }}" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          printf 'Host %s\n  ConnectTimeout 20\n  ServerAliveInterval 15\n  ServerAliveCountMax 8\n' "$SSH_HOST" >> ~/.ssh/config && chmod 600 ~/.ssh/config
+      - name: Kiểm dữ liệu đã tải lên
+        run: |
+          if ! ssh "$SSH_USER@$SSH_HOST" 'test -f ~/lernbuch/shared/lernweb/lo-trinh/raw_v7/vocabulary_forms.json'; then
+            { echo "✘ Chưa có ~/lernbuch/shared/lernweb/lo-trinh/raw_v7 trên máy chủ."
+              echo "Tải lên một lần từ PowerShell (docs/nhap-noi-dung.md, mục \"Nhập dữ liệu Lernweb (Đức–Anh)\"):"
+              echo '  scp -i "$env:USERPROFILE\.ssh\lernbuch_deploy" -r "<…>\lo trinh hoc\raw_v7" lernbuch@ssh-lernbuch.alwaysdata.net:lernbuch/shared/lernweb/lo-trinh/raw_v7'
+            } | tee /tmp/nhap-lernweb.log
+            exit 1
+          fi
+      - name: Chạy app:nhap-lernweb trên máy chủ
+        run: |
+          set -o pipefail
+          co=""; [ "$CHE_DO" = ghi ] && co="--ghi"; [ "$BAN_NHAP" = co ] && co="$co --ban-nhap"
+          echo "== app:nhap-lernweb $GOI ($CHE_DO, nháp: $BAN_NHAP), bản $(ssh "$SSH_USER@$SSH_HOST" 'basename "$(readlink -f ~/lernbuch/current)"')" | tee -a /tmp/nhap-lernweb.log
+          ssh "$SSH_USER@$SSH_HOST" "php ~/lernbuch/current/artisan app:nhap-lernweb $GOI ~/lernbuch/shared/lernweb/lo-trinh $co -n" 2>&1 | tee -a /tmp/nhap-lernweb.log
+      - name: Web thật vẫn chạy
+        if: always()
+        run: |
+          echo "Sau khi chạy: /up của web thật trả $(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 https://lernbuch.alwaysdata.net/up || true)" | tee -a /tmp/nhap-lernweb.log
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/report.sh nhap-lernweb "${{ job.status }}" /tmp/nhap-lernweb.log
