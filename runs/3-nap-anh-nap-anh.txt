@@ -1,0 +1,112 @@
+workflow: nap-anh  job: nap-anh  status: success
+commit: 6a1ea49e3bbcee108434f529d9a0397377487658  ref: main  run: 50021758007
+
+
+----- cuối log -----
+== app:nap-anh-ngay (chay-thu), bản 20261217093148-6a1ea49
+GD: co
++------------------------+-------------+---------+
+| Mã                     | Kết quả     | Ghi chú |
++------------------------+-------------+---------+
+| suong-som-bayern       | sẽ cập nhật | 3 từ    |
+| quay-banh-mi           | sẽ tạo      | 3 từ    |
+| bang-gia-banh-mi       | sẽ tạo      | 2 từ    |
+| o-banh-chua            | sẽ tạo      | 3 từ    |
+| ban-an-sang            | sẽ tạo      | 3 từ    |
+| banh-sung-bo           | sẽ tạo      | 3 từ    |
+| doc-sach-buoi-sang     | sẽ tạo      | 3 từ    |
+| dia-salad              | sẽ tạo      | 3 từ    |
+| ban-quan-ca-phe        | sẽ tạo      | 3 từ    |
+| tach-ca-phe            | sẽ tạo      | 3 từ    |
+| choi-game              | sẽ tạo      | 2 từ    |
+| rau-ngoai-cho          | sẽ tạo      | 3 từ    |
+| sap-hoa-qua            | sẽ tạo      | 3 từ    |
+| dau-tay                | sẽ tạo      | 2 từ    |
+| can-hoa-qua            | sẽ tạo      | 2 từ    |
+| quay-rau-cu            | sẽ tạo      | 3 từ    |
+| pho-mat-va-nho         | sẽ tạo      | 3 từ    |
+| cua-hang-pho-mat       | sẽ tạo      | 2 từ    |
+| banh-mi-nuong          | sẽ tạo      | 2 từ    |
+| banh-xoan              | sẽ tạo      | 2 từ    |
+| may-tren-thanh-pho     | sẽ tạo      | 2 từ    |
+| banh-quy-socola        | sẽ tạo      | 2 từ    |
+| ghe-sofa               | sẽ tạo      | 3 từ    |
+| mon-an-chay            | sẽ tạo      | 2 từ    |
+| tau-dien-tren-pho      | sẽ tạo      | 3 từ    |
+| tau-dien-vang          | sẽ tạo      | 3 từ    |
+| pho-thanh-pho          | sẽ tạo      | 3 từ    |
+| duong-xe-dap           | sẽ tạo      | 3 từ    |
+| duong-qua-rung         | sẽ tạo      | 3 từ    |
+| phong-cho-san-bay      | sẽ tạo      | 3 từ    |
+| canh-dong-tulip        | sẽ tạo      | 3 từ    |
+| bo-bien-co-thuyen      | sẽ tạo      | 3 từ    |
+| ca-voi                 | sẽ tạo      | 2 từ    |
+| tau-ven-song           | sẽ tạo      | 3 từ    |
+| cau-treo               | sẽ tạo      | 3 từ    |
+| pho-co-luc-toi         | sẽ tạo      | 3 từ    |
+| quang-truong           | sẽ tạo      | 3 từ    |
+| toa-thi-chinh          | sẽ tạo      | 3 từ    |
+| nha-go-xanh            | sẽ tạo      | 3 từ    |
+| nha-gach-cu            | sẽ tạo      | 3 từ    |
+| lau-dai-neuschwanstein | sẽ tạo      | 3 từ    |
+| day-nha-pho            | sẽ tạo      | 3 từ    |
+| lang-nho               | sẽ tạo      | 3 từ    |
+| dan-cuu                | sẽ tạo      | 3 từ    |
+| con-cuu                | sẽ tạo      | 2 từ    |
+| hai-con-ngua           | sẽ tạo      | 2 từ    |
+| ngua-trong-suong       | sẽ tạo      | 3 từ    |
+| meo-ngu                | sẽ tạo      | 2 từ    |
+| meo-va-cua-so          | sẽ tạo      | 3 từ    |
+| duong-mon-trong-rung   | sẽ tạo      | 3 từ    |
+| ho-giua-nui            | sẽ tạo      | 3 từ    |
+| nui-in-bong            | sẽ tạo      | 3 từ    |
+| dong-co-duoi-nui       | sẽ tạo      | 3 từ    |
+| bai-bien-o-du          | sẽ tạo      | 3 từ    |
+| ben-thuyen             | sẽ tạo      | 3 từ    |
+| bai-cat-vang           | sẽ tạo      | 3 từ    |
+| hoa-sen                | sẽ tạo      | 2 từ    |
+| hang-rao-dong-co       | sẽ tạo      | 3 từ    |
+| canh-dong-cai          | sẽ tạo      | 3 từ    |
+| hoa-huong-duong        | sẽ tạo      | 2 từ    |
+| bong-huong-duong       | sẽ tạo      | 2 từ    |
+| la-roi-mua-thu         | sẽ tạo      | 2 từ    |
+| ghe-go-mua-thu         | sẽ tạo      | 2 từ    |
+| nui-tuyet              | sẽ tạo      | 2 từ    |
+| cao-tuyet              | sẽ tạo      | 2 từ    |
+| vuon-nhat              | sẽ tạo      | 3 từ    |
+| xem-bong-da            | sẽ tạo      | 3 từ    |
+| nha-ben-duong          | sẽ tạo      | 3 từ    |
+| ao-phong               | sẽ tạo      | 3 từ    |
+| giay-da                | sẽ tạo      | 2 từ    |
+| anh-tren-tuong         | sẽ tạo      | 3 từ    |
+| phong-khach            | sẽ tạo      | 3 từ    |
+| can-phong-cu           | sẽ tạo      | 3 từ    |
+| phong-an               | sẽ tạo      | 3 từ    |
+| phong-ngu-co           | sẽ tạo      | 3 từ    |
+| giuong-hong            | sẽ tạo      | 2 từ    |
+| phong-tam              | sẽ tạo      | 3 từ    |
+| cua-so-vom             | sẽ tạo      | 2 từ    |
+| khung-cua-sang         | sẽ tạo      | 3 từ    |
+| nhin-qua-cua-so        | sẽ tạo      | 2 từ    |
+| bo-bien-thanh-pho      | sẽ tạo      | 2 từ    |
+| san-tennis             | sẽ tạo      | 2 từ    |
+| san-quan-vot-xanh      | sẽ tạo      | 3 từ    |
+| di-bo-hoang-hon        | sẽ tạo      | 2 từ    |
+| ho-va-rung             | sẽ tạo      | 3 từ    |
+| rung-trong-suong       | sẽ tạo      | 2 từ    |
+| leu-cam-trai           | sẽ tạo      | 2 từ    |
+| ba-chiec-leu           | sẽ tạo      | 2 từ    |
+| leu-tren-doi           | sẽ tạo      | 3 từ    |
+| may-pha-ca-phe         | sẽ tạo      | 2 từ    |
+| phim-dan               | sẽ tạo      | 2 từ    |
+| choi-piano             | sẽ tạo      | 3 từ    |
+| thuy-phi-co            | sẽ tạo      | 3 từ    |
+| chim-co-do             | sẽ tạo      | 2 từ    |
+| gio-tao                | sẽ tạo      | 3 từ    |
+| nha-tho-lang           | sẽ tạo      | 2 từ    |
+| lang-va-vuon-nho       | sẽ tạo      | 3 từ    |
+| chum-nho               | sẽ tạo      | 2 từ    |
+| may-keo                | sẽ tạo      | 3 từ    |
+| canh-dong-xanh         | sẽ tạo      | 3 từ    |
++------------------------+-------------+---------+
+Tạo mới 0, cập nhật 0, bỏ qua 0. Kho ảnh dùng 0.7 trên 200 MB.
