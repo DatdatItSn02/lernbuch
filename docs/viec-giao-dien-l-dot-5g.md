@@ -158,11 +158,13 @@ Thư thử: `Thu::moi()->subject('Thử')->line('Một dòng')->action('Bấm', 
 - [x] Test 2.1, 2.2.
 - [x] Tài liệu mục 3. Một commit, đẩy nhánh, chờ CI.
 - [x] CI xanh: `git fetch -q origin && git merge-base --is-ancestor origin/main HEAD`, ghi "lên `main`" vào tài liệu trong cùng commit cuối (không `[skip ci]`), `git push origin HEAD:main`, chờ CI của `main` (php, web, deploy).
-- [ ] Sau deploy: lấy `https://lernbuch.alwaysdata.net/manifest.webmanifest` bằng WebFetch, hỏi giá trị `theme_color` và `background_color`; mong đợi `#161a25` và `#faf6f1` (web thật đang ở L). Không lấy được thì báo người dùng tự mở địa chỉ đó. Ghi kết quả vào mục 5, đẩy nhánh (`[skip ci]`).
-- [ ] Báo người dùng (tiếng Việt, ngắn): đã lên `main`; muốn xem thư mới thì bấm "Quên mật khẩu" trên web thật để nhận một thư; cách lùi giao diện vẫn như đợt 6 (thư và manifest lùi theo).
+- [x] Sau deploy: lấy `https://lernbuch.alwaysdata.net/manifest.webmanifest` bằng WebFetch, hỏi giá trị `theme_color` và `background_color`; mong đợi `#161a25` và `#faf6f1` (web thật đang ở L). Không lấy được thì báo người dùng tự mở địa chỉ đó. Ghi kết quả vào mục 5, đẩy nhánh (`[skip ci]`).
+- [x] Báo người dùng (tiếng Việt, ngắn): đã lên `main`; muốn xem thư mới thì bấm "Quên mật khẩu" trên web thật để nhận một thư; cách lùi giao diện vẫn như đợt 6 (thư và manifest lùi theo).
 
 ## 5. Ghi chú khi làm
 
 - 17/12: `Thu::moi()` thay `(new MailMessage)` ở đủ 10 thông báo; `public/manifest.webmanifest` dời sang `resources/sw/`, trả bằng `ManifestController`. File theme `lernbuch-l.css` giữ nguyên như Fable viết. Không cần thêm khoá `markdown` vào `config/mail.php` trừ khi CI báo thiếu view.
 - Test mới: `ThuGiaoDienTest.php` (6), `ManifestTest.php` (5); sửa một dòng ở `PagesTest.php` (lấy manifest qua HTTP). `setup/tests/thu-web.ps1` đã lấy manifest qua HTTP nên không phải sửa.
 - CI lần đầu hỏng ở `composer audit`: lỗ hổng mới công bố 16/12 trong `symfony/serializer` 8.2.0 (cần ≥ 8.2.2), không do code đợt này. Nâng bằng workflow `deps` (nhánh `deps/symfony-serializer`, run 49967820586), chép `composer.lock` vào nhánh. Lần sau `composer audit` báo thêm cả đợt vá 16/12: nâng một lần `update symfony/* guzzlehttp/guzzle nette/php-generator --with-dependencies` (run 49969546253): Symfony 8.2.x → 8.2.2, guzzle 8.7.0 → 8.8.1, `composer.json` không đổi.
+- Lên `main` 17/12 (`a875f62`): php, web, deploy xanh. Web thật: `/manifest.webmanifest` trả `theme_color` `#161a25`, `background_color` `#faf6f1`.
+- Workflow `windows` trên `main` hỏng 3 test `AnhNgayNapTest` (chỉ trên Windows), giống hệt lần chạy 14/12: lỗi có từ trước, không do đợt này, chưa sửa.
