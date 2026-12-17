@@ -1,7 +1,7 @@
 """Tìm ảnh cho bộ 100 ảnh mỗi ngày (giao diện L, việc 3b) trên Wikimedia Commons, chạy trên GitHub (workflow tim-anh).
 
 Chỉ lấy ảnh CC0 hoặc phạm vi công cộng (không buộc ghi tên tác giả), ảnh ngang, rộng từ 2000px. Ghi vào thư mục ra:
-  ung-vien.json   danh sách ảnh (số thứ tự, tiêu đề, url ảnh 2400px, trang mô tả, giấy phép, cỡ)
+  ung-vien.json   danh sách ảnh (số thứ tự, tiêu đề, url ảnh 1920px, trang mô tả, giấy phép, cỡ)
   to-NN.png       tờ ảnh nhỏ 4 x 5, mỗi ô có số thứ tự và lưới 10% để đặt nhãn từ theo phần trăm
 Dùng: python3 tools/anh-ngay/tim.py <thư mục ra> [file chủ đề]
 """
@@ -64,7 +64,7 @@ def tim(chu_de: str, toi_da: int) -> list[dict]:
     for cach in CACH_TIM:
         kq = goi({
             "action": "query", "generator": "search", "gsrnamespace": 6, "gsrlimit": 50, "gsrsearch": f"{chu_de} {cach}",
-            "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 2400,
+            "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1920,
         })
         trang += sorted(kq.get("query", {}).get("pages", []), key=lambda p: p.get("index", 0))
         time.sleep(0.3)
@@ -81,7 +81,7 @@ def tim(chu_de: str, toi_da: int) -> list[dict]:
         ra.append({
             "chu_de": chu_de, "tieu_de": tr["title"], "url": ii.get("thumburl") or ii["url"],
             "trang": ii.get("descriptionurl"), "giay_phep": gp, "rong": w, "cao": h,
-            "nho": ii.get("thumburl", "").replace("/2400px-", "/480px-"),
+            "nho": ii.get("thumburl", "").replace("/1920px-", "/500px-"),  # cỡ chuẩn của Wikimedia, cỡ khác bị từ chối
         })
         if len(ra) >= toi_da:
             break
@@ -132,10 +132,12 @@ def main(ra: Path, file_chu_de: Path) -> None:
         print(f"{cd}: tổng {len(ung_vien)}", flush=True)
         time.sleep(0.5)
     font = ImageFont.load_default(size=18)
+    from concurrent.futures import ThreadPoolExecutor
+
+    with ThreadPoolExecutor(4) as pool:
+        cac_anh = list(pool.map(lambda a: tai_nho(a["nho"]), ung_vien))
     giu = []
-    for a in ung_vien:
-        anh = tai_nho(a["nho"])
-        time.sleep(0.4)
+    for a, anh in zip(ung_vien, cac_anh):
         if anh is None or trang_den(anh):
             continue
         a["so"] = len(giu) + 1
