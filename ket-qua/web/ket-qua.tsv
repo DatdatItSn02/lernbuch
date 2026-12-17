@@ -26,6 +26,9 @@ dat	vitest	-	tests/js/lighthouse.test.ts	đọc và gộp báo cáo › A hoặc
 dat	vitest	-	tests/js/lighthouse.test.ts	đọc và gộp báo cáo › mười trang mặc định, có slug và mã thật
 dat	vitest	-	tests/js/lighthouse.test.ts	đọc và gộp báo cáo › cổng G5: mười trang G5; trang chi tiết thiếu nội dung trên web thật thì là mục bỏ qua, không phải đường dẫn
 dat	vitest	-	tests/js/lighthouse.test.ts	đọc và gộp báo cáo › cổng mở bán: bảng giá công khai và màn Gói
+dat	vitest	-	tests/js/logoL.test.ts	logo giao diện L › app.css gắn dấu trước lb-logo, chỉ dưới [data-skin="l"]
+dat	vitest	-	tests/js/logoL.test.ts	logo giao diện L › public/logo/dau.svg là SVG hợp lệ cùng bản trong design/logo, màu giao diện L
+dat	vitest	-	tests/js/logoL.test.ts	logo giao diện L › bốn đầu trang đều có lb-logo (dấu hiện ở cả bốn)
 dat	vitest	-	tests/js/swPush.test.ts	service worker: nhắc học › máy chủ trả 200: hiện đúng tiêu đề, câu và đường dẫn; hỏi đúng địa chỉ, có cookie
 dat	vitest	-	tests/js/swPush.test.ts	service worker: nhắc học › 401, lỗi mạng, dữ liệu lạ: vẫn hiện thông báo mặc định
 dat	vitest	-	tests/js/swPush.test.ts	service worker: nhắc học › máy chủ chậm quá 5 giây: hiện thông báo mặc định
