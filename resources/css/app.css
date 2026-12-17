@@ -143,6 +143,11 @@ details[open] > summary.lb-gap::before {
     }
 }
 
+/* Chữ nghiêng tiếng Việt: Wix Madefor Text nghiêng thiếu hầu hết chữ có dấu (ả, ạ, ư, ơ…), dùng hẳn Be Vietnam Pro để không lẫn hai phông */
+:is(em, i, .italic):lang(vi) {
+    font-family: "Be Vietnam Pro", system-ui, sans-serif;
+}
+
 /* Tiêu đề và từ đang học dùng phông tiêu đề; bỏ lề đỏ của trang vở */
 :is(h1, h2, h3, .text-study-word) {
     font-family: var(--font-display);

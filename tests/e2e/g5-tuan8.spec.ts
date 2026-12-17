@@ -119,8 +119,8 @@ test('Bài tập → Đề luyện → làm bốn phần ở các màn đã có 
     await page.getByRole('link', { name: 'Về danh sách đề luyện' }).click();
     await expect(page.getByRole('link', { name: /^Übungstest A1/ }).locator('[data-ket-qua="dat"]')).toHaveText('82%');
 
-    // Hôm nay có dòng gợi ý kỹ năng
-    await page.goto('/app/hom-nay');
+    // Dòng gợi ý kỹ năng (giao diện L: ở màn Tiến độ)
+    await page.goto('/app/thanh-tich');
     await expect(page.getByRole('link', { name: /^Nên luyện / })).toBeVisible();
 
     expect(await page.evaluate(() => (window as unknown as { __csp: string[] }).__csp)).toEqual([]);
