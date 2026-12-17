@@ -1337,8 +1337,8 @@ dat	playwright	may-tinh	tests/e2e/che-do.spec.ts	Hỗn hợp: thẻ mới có c�
 dat	playwright	dien-thoai	tests/e2e/che-do.spec.ts	Hỗn hợp: thẻ mới có câu ví dụ thành Đặt câu, thẻ khác thành Quiz; xem đáp án là sai, câu quay lại
 dat	playwright	may-tinh	tests/e2e/che-do.spec.ts	Đặt câu: P và S nghe câu; sai thứ tự thì thử lại, Backspace bỏ chữ cuối, sửa rồi đúng là Khó; Enter kiểm tra và đi tiếp
 dat	playwright	dien-thoai	tests/e2e/che-do.spec.ts	Đặt câu: P và S nghe câu; sai thứ tự thì thử lại, Backspace bỏ chữ cuối, sửa rồi đúng là Khó; Enter kiểm tra và đi tiếp
-hong	playwright	may-tinh	tests/e2e/chu.spec.ts	mọi mẫu chữ hiện đúng font, đủ dấu tiếng Việt và ä ö ü ß ẞ
-hong	playwright	dien-thoai	tests/e2e/chu.spec.ts	mọi mẫu chữ hiện đúng font, đủ dấu tiếng Việt và ä ö ü ß ẞ
+dat	playwright	may-tinh	tests/e2e/chu.spec.ts	mọi mẫu chữ hiện đúng font, đủ dấu tiếng Việt và ä ö ü ß ẞ
+dat	playwright	dien-thoai	tests/e2e/chu.spec.ts	mọi mẫu chữ hiện đúng font, đủ dấu tiếng Việt và ä ö ü ß ẞ
 dat	playwright	may-tinh	tests/e2e/chu.spec.ts	trang chào dùng Wix Madefor Display cho tiêu đề, Wix Madefor Text cho chữ
 dat	playwright	dien-thoai	tests/e2e/chu.spec.ts	trang chào dùng Wix Madefor Display cho tiêu đề, Wix Madefor Text cho chữ
 dat	playwright	may-tinh	tests/e2e/chu.spec.ts	trang chào và trang kiểm chữ không tràn ngang
@@ -1373,8 +1373,8 @@ dat	playwright	may-tinh	tests/e2e/g5-tuan6.spec.ts	vào Bài viết từ Bài t�
 dat	playwright	dien-thoai	tests/e2e/g5-tuan6.spec.ts	vào Bài viết từ Bài tập; lọc A2; nộp bằng Ctrl+Enter, sửa rồi nộp lại, so sánh hai lần; nháp và lịch sử
 dat	playwright	may-tinh	tests/e2e/g5-tuan7.spec.ts	vào Bài nói từ Bài tập; nói 2 giây rồi nộp bằng bàn phím; nói lại 5 giây; xem lại lượt 1; danh sách có 2 lượt
 dat	playwright	dien-thoai	tests/e2e/g5-tuan7.spec.ts	vào Bài nói từ Bài tập; nói 2 giây rồi nộp bằng bàn phím; nói lại 5 giây; xem lại lượt 1; danh sách có 2 lượt
-hong	playwright	may-tinh	tests/e2e/g5-tuan8.spec.ts	Bài tập → Đề luyện → làm bốn phần ở các màn đã có → nộp đề bằng bàn phím → kết quả 82%, Đạt; danh sách và Hôm nay
-hong	playwright	dien-thoai	tests/e2e/g5-tuan8.spec.ts	Bài tập → Đề luyện → làm bốn phần ở các màn đã có → nộp đề bằng bàn phím → kết quả 82%, Đạt; danh sách và Hôm nay
+dat	playwright	may-tinh	tests/e2e/g5-tuan8.spec.ts	Bài tập → Đề luyện → làm bốn phần ở các màn đã có → nộp đề bằng bàn phím → kết quả 82%, Đạt; danh sách và Hôm nay
+dat	playwright	dien-thoai	tests/e2e/g5-tuan8.spec.ts	Bài tập → Đề luyện → làm bốn phần ở các màn đã có → nộp đề bằng bàn phím → kết quả 82%, Đạt; danh sách và Hôm nay
 dat	playwright	may-tinh	tests/e2e/g5-tuan9.spec.ts	Hôm nay → module → đánh dấu đã đọc hai mục → phần trăm tăng → bản đồ, bảng kỹ năng, đổi nhánh
 dat	playwright	dien-thoai	tests/e2e/g5-tuan9.spec.ts	Hôm nay → module → đánh dấu đã đọc hai mục → phần trăm tăng → bản đồ, bảng kỹ năng, đổi nhánh
 dat	playwright	may-tinh	tests/e2e/giao-dien-l.spec.ts	phông Wix Madefor cho chữ tiếng Việt, tiếng Đức và tiêu đề; mũi tên (không có trong phông) vẫn hiện
@@ -1469,7 +1469,7 @@ dat	playwright	may-tinh	tests/e2e/pwa.spec.ts	màn mới của PWA ở giao di�
 dat	playwright	dien-thoai	tests/e2e/pwa.spec.ts	màn mới của PWA ở giao diện tối › ô tải chủ đề, dòng báo mất mạng, phiên học từ chủ đề đã tải, phần cài app: đạt WCAG 2.2 AA
 dat	playwright	may-tinh	tests/e2e/quan-tri.spec.ts	trang quản trị (sáng): không lỗi, không tràn ngang, đạt WCAG 2.2 AA
 dat	playwright	dien-thoai	tests/e2e/quan-tri.spec.ts	trang quản trị (sáng): không lỗi, không tràn ngang, đạt WCAG 2.2 AA
-dat	playwright	may-tinh	tests/e2e/quan-tri.spec.ts	trang quản trị (tối): không lỗi, không tràn ngang, đạt WCAG 2.2 AA
+hong	playwright	may-tinh	tests/e2e/quan-tri.spec.ts	trang quản trị (tối): không lỗi, không tràn ngang, đạt WCAG 2.2 AA
 dat	playwright	dien-thoai	tests/e2e/quan-tri.spec.ts	trang quản trị (tối): không lỗi, không tràn ngang, đạt WCAG 2.2 AA
 dat	playwright	may-tinh	tests/e2e/quan-tri.spec.ts	Bài đọc: nút Hướng dẫn cho AI tải file .md; Nhập JSON chỉ kiểm báo số mục sẽ tạo
 dat	playwright	dien-thoai	tests/e2e/quan-tri.spec.ts	Bài đọc: nút Hướng dẫn cho AI tải file .md; Nhập JSON chỉ kiểm báo số mục sẽ tạo
