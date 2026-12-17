@@ -1,0 +1,5 @@
+workflow: ci  job: php  status: cancelled
+commit: 39daba3cf8a1cdf0a6aa56911b4d385bc83d1251  ref: work/anh-ngay  run: 50004473645
+
+
+----- cuối log -----
