@@ -1391,6 +1391,11 @@ dat	pest	-	tests/Feature/MaGiamGiaTest.php	giam: phần trăm làm tròn xuống
 dat	pest	-	tests/Feature/MaGiamGiaTest.php	tim: nhận viết thường, có dấu cách; mã days, tắt, đã xoá, sai khuôn thì null
 dat	pest	-	tests/Feature/MaGiamGiaTest.php	kiem: đúng từng mã lỗi theo thứ tự
 dat	pest	-	tests/Feature/MaGiamGiaTest.php	trả đủ qua webhook: đúng một lượt dùng; gửi lại không đếm thêm; tạo đơn mà chưa trả thì không đếm
+dat	pest	-	tests/Feature/ManifestTest.php	chưa có dòng giao diện: manifest không cần đăng nhập, đúng kiểu, màu giao diện cũ, đủ thông tin cài app
+dat	pest	-	tests/Feature/ManifestTest.php	giao diện chung L: màu thanh và màu nền của giao diện L
+dat	pest	-	tests/Feature/ManifestTest.php	giao diện chung cũ, cookie xem thử L: manifest vẫn theo giao diện chung
+dat	pest	-	tests/Feature/ManifestTest.php	dòng giao diện mang giá trị lạ: về màu giao diện cũ, vẫn trả được
+dat	pest	-	tests/Feature/ManifestTest.php	không còn file manifest tĩnh trong public/, mẫu trong resources/sw là JSON hợp lệ
 dat	pest	-	tests/Feature/MauQuanTriTest.php	nút mọi màu của trang quản trị đạt 4.5:1 ở giao diện sáng và tối, cả khi di chuột with data set "('primary')"
 dat	pest	-	tests/Feature/MauQuanTriTest.php	nút mọi màu của trang quản trị đạt 4.5:1 ở giao diện sáng và tối, cả khi di chuột with data set "('success')"
 dat	pest	-	tests/Feature/MauQuanTriTest.php	nút mọi màu của trang quản trị đạt 4.5:1 ở giao diện sáng và tối, cả khi di chuột with data set "('danger')"
@@ -1917,6 +1922,12 @@ dat	pest	-	tests/Feature/TheRiengTest.php	ô sai: mặt trước không có ch�
 dat	pest	-	tests/Feature/TheRiengTest.php	sửa thẻ: chỉ ô gửi đổi, search_text tính lại, nghĩa theo tiếng của người sửa, câu ví dụ thay được
 dat	pest	-	tests/Feature/TheRiengTest.php	bỏ khỏi bộ cuối thì thẻ bị xoá, còn ở bộ khác thì giữ; xoá bộ xoá thẻ chỉ nằm trong bộ đó; tiến độ và lịch sử học còn nguyên
 dat	pest	-	tests/Feature/TheRiengTest.php	thẻ tự viết: AI (3 đường), báo lỗi nội dung → 404; Viết câu không lấy; thẻ hệ thống không có own
+dat	pest	-	tests/Feature/ThuGiaoDienTest.php	chưa có dòng giao diện: thư theo mẫu mặc định
+dat	pest	-	tests/Feature/ThuGiaoDienTest.php	giao diện chung L: thư dùng theme lernbuch-l (nền ngà, nút xanh mực bo tròn)
+dat	pest	-	tests/Feature/ThuGiaoDienTest.php	giao diện chung cũ (có dòng): thư theo mẫu mặc định
+dat	pest	-	tests/Feature/ThuGiaoDienTest.php	dòng giao diện mang giá trị lạ: thư theo mẫu mặc định, vẫn dựng được
+dat	pest	-	tests/Feature/ThuGiaoDienTest.php	thông báo thật (thư xác minh) theo giao diện L
+dat	pest	-	tests/Feature/ThuGiaoDienTest.php	mọi thông báo gửi thư tạo thư qua Thu::moi(), không tự viết new MailMessage
 dat	pest	-	tests/Feature/TienDoChangTest.php	chưa đăng nhập 401; mức ngoài 0–5 hay mức chữ: 404
 dat	pest	-	tests/Feature/TienDoChangTest.php	total của mỗi mức bằng levels của /hom-nay; cards không quá 12; mức ≥ 1 xếp theo hạn gần nhất; due đúng
 dat	pest	-	tests/Feature/TienDoChangTest.php	thẻ tạm ngưng và thẻ ở chủ đề khoá theo gói không có trong cards
