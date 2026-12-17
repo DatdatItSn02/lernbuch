@@ -1729,6 +1729,10 @@ dat	pest	-	tests/Feature/PhatAmWavTest.php	sai định dạng: 8 kHz, hai kênh,
 dat	pest	-	tests/Feature/PhatAmWavTest.php	15,4 giây qua; 15,6 giây là quá dài
 dat	pest	-	tests/Feature/PhatAmWavTest.php	chuỗi quá dài bị chặn trước khi giải mã
 dat	pest	-	tests/Feature/PhatAmWavTest.php	im lặng, tiếng rất nhỏ và bản ghi dưới 0,3 giây là im lặng
+dat	pest	-	tests/Feature/PhienHocNghiaAnhTest.php	chủ đề chỉ có nghĩa en: mỗi thẻ có đáp án nhiễu, nghĩa khác nhau và khác nghĩa đúng, ở giao diện vi và en with data set "('vi')"
+dat	pest	-	tests/Feature/PhienHocNghiaAnhTest.php	chủ đề chỉ có nghĩa en: mỗi thẻ có đáp án nhiễu, nghĩa khác nhau và khác nghĩa đúng, ở giao diện vi và en with data set "('en')"
+dat	pest	-	tests/Feature/PhienHocNghiaAnhTest.php	chủ đề lẫn thẻ có nghĩa vi và thẻ chỉ có nghĩa en: không đáp án nhiễu nào trùng nghĩa đúng, không có mục rỗng
+dat	pest	-	tests/Feature/PhienHocNghiaAnhTest.php	thẻ khác cùng nghĩa (không phân biệt hoa thường) không thành đáp án nhiễu
 dat	pest	-	tests/Feature/PhuDeSupadataTest.php	gửi đúng địa chỉ, đầu x-api-key, url dựng từ mã, lang, text=false, mode=native; 200 thành mảnh đúng mốc
 dat	pest	-	tests/Feature/PhuDeSupadataTest.php	phần tử hỏng bị bỏ; không còn phần tử nào thì none
 dat	pest	-	tests/Feature/PhuDeSupadataTest.php	mã trạng thái thành trạng thái with data set "dataset "206 không có phụ đề""
