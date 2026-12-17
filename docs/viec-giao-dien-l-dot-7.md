@@ -100,7 +100,7 @@ Trong `describe('trang công khai ở giao diện L')`, sau test có sẵn:
 - [x] Kiểm phần làm sẵn còn nguyên sau rebase: `python3 -c "import json;json.load(open('lang/en.json'))"`, `python3 -m unittest design/test_icons.py`, `npx vitest run tests/js/swTrangChoMang.test.ts`.
 - [x] Test 1.1 (`php -l`), 1.2.
 - [x] Tài liệu mục 2. Một commit, đẩy nhánh, chờ CI.
-- [ ] CI xanh: `git fetch -q origin && git rebase origin/main` nếu `main` đã đi trước (rồi đẩy nhánh, chờ CI lại), `git merge-base --is-ancestor origin/main HEAD`, ghi "lên `main`" vào tài liệu trong cùng commit cuối (không `[skip ci]`), `git push origin HEAD:main`, chờ CI của `main` (php, web, deploy).
+- [x] CI xanh: `git fetch -q origin && git rebase origin/main` nếu `main` đã đi trước (rồi đẩy nhánh, chờ CI lại), `git merge-base --is-ancestor origin/main HEAD`, ghi "lên `main`" vào tài liệu trong cùng commit cuối (không `[skip ci]`), `git push origin HEAD:main`, chờ CI của `main` (php, web, deploy).
 - [ ] Sau deploy: máy của Claude không đọc được trang 404 và file ảnh của web thật bằng WebFetch. Nếu có công cụ `mcp__remote-devices__Claude_Browser__*` thì thử **một lần**: mở `https://lernbuch.alwaysdata.net/trang-khong-co-that`, đọc chữ trên trang (mong đợi "Không tìm thấy trang"). Không được thì thôi, ghi "chưa kiểm trên web thật" vào mục 4. Đẩy nhánh (`[skip ci]`).
 - [ ] Báo người dùng (tiếng Việt, ngắn): đã lên `main`; cách tự xem (mở một đường dẫn sai trên web thật; nhìn biểu tượng trên thẻ trình duyệt; app đã cài nhận icon mới sau khi cài lại hoặc sau một thời gian); việc còn lại của giao diện L (100 ảnh, logo, quyết định gỡ giao diện cũ).
 

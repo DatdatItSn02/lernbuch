@@ -32,7 +32,7 @@ Người dùng duyệt 11/12/2026. Kế hoạch đầy đủ và mẫu vẽ nằ
 | 5f | Bảng điểm Viết và Nói xếp lại trên điện thoại; nút AI có biểu tượng không dính chữ (cả hai giao diện); đường quay lại ở Hỏi AI. Hỏi AI và các màn làm bài đã chụp 16/12, không cần sửa gì thêm | `docs/viec-giao-dien-l-dot-5f.md` | xong, lên `main` 16/12 (công tắc tắt) |
 | 5g | Thư (email) theo giao diện L (theme `lernbuch-l`, tạo thư qua `Thu::moi()`); manifest thành route, `theme_color` và `background_color` theo công tắc chung | `docs/viec-giao-dien-l-dot-5g.md` | xong, lên `main` 17/12 (kèm nâng các gói PHP có lỗ hổng 16/12) |
 | 6 | Cổng bật công tắc: lệnh `app:giao-dien` và workflow `giao-dien`, test trình duyệt cho trang công khai ở L, rồi bật giao diện L trên web thật | `docs/viec-giao-dien-l-dot-6.md` | xong, lên `main` 16/12; **giao diện L đang bật trên web thật** (kiểm bằng workflow `giao-dien` 16/12) |
-| 7 | Dọn dấu vết giao diện cũ: icon app và favicon theo L (bản tạm tới khi có logo), trang lỗi của web (404, 419, 500...) có khung Lernbuch và hai tiếng, trang chờ mạng của service worker theo màu L | `docs/viec-giao-dien-l-dot-7.md` | đã có file việc 17/12 (icon, trang lỗi, màu trang chờ mạng đã nằm trên nhánh), chờ viết test và lên `main` |
+| 7 | Dọn dấu vết giao diện cũ: icon app và favicon theo L (bản tạm tới khi có logo), trang lỗi của web (404, 419, 500...) có khung Lernbuch và hai tiếng, trang chờ mạng của service worker theo màu L | `docs/viec-giao-dien-l-dot-7.md` | xong, lên `main` 17/12 |
 
 Mỗi đợt: làm trên nhánh, CI xanh, báo người dùng, hỏi rồi mới đưa lên `main`.
 
