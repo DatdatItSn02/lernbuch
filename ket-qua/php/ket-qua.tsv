@@ -684,10 +684,10 @@ dat	pest	-	tests/Feature/BanDichMayChuTest.php	lang/en có đủ năm file, cùn
 dat	pest	-	tests/Feature/BanDichMayChuTest.php	lang/en có đủ năm file, cùng khoá và cùng tham số với lang/vi with data set "('thu')"
 dat	pest	-	tests/Feature/BanDichMayChuTest.php	lang/en có đủ năm file, cùng khoá và cùng tham số với lang/vi with data set "('validation')"
 dat	pest	-	tests/Feature/BanDichMayChuTest.php	mọi chuỗi __() của trang tài khoản, trang chủ và app/Actions có bản tiếng Anh, cùng tham số
-hong	pest	-	tests/Feature/BanDichMayChuTest.php	trang chủ, đăng nhập, đăng ký, quên mật khẩu hiện tiếng Anh khi chọn tiếng Anh; có nút đổi tiếng with data set "('/', 'Learn German from A1 to B2')"
-hong	pest	-	tests/Feature/BanDichMayChuTest.php	trang chủ, đăng nhập, đăng ký, quên mật khẩu hiện tiếng Anh khi chọn tiếng Anh; có nút đổi tiếng with data set "('/dang-nhap', 'Keep me signed in on this device')"
-hong	pest	-	tests/Feature/BanDichMayChuTest.php	trang chủ, đăng nhập, đăng ký, quên mật khẩu hiện tiếng Anh khi chọn tiếng Anh; có nút đổi tiếng with data set "('/dang-ky', 'Create an account')"
-hong	pest	-	tests/Feature/BanDichMayChuTest.php	trang chủ, đăng nhập, đăng ký, quên mật khẩu hiện tiếng Anh khi chọn tiếng Anh; có nút đổi tiếng with data set "('/quen-mat-khau', 'Send reset link')"
+dat	pest	-	tests/Feature/BanDichMayChuTest.php	trang chủ, đăng nhập, đăng ký, quên mật khẩu hiện tiếng Anh khi chọn tiếng Anh; có nút đổi tiếng with data set "('/', 'Learn German from A1 to B2')"
+dat	pest	-	tests/Feature/BanDichMayChuTest.php	trang chủ, đăng nhập, đăng ký, quên mật khẩu hiện tiếng Anh khi chọn tiếng Anh; có nút đổi tiếng with data set "('/dang-nhap', 'Keep me signed in on this device')"
+dat	pest	-	tests/Feature/BanDichMayChuTest.php	trang chủ, đăng nhập, đăng ký, quên mật khẩu hiện tiếng Anh khi chọn tiếng Anh; có nút đổi tiếng with data set "('/dang-ky', 'Create an account')"
+dat	pest	-	tests/Feature/BanDichMayChuTest.php	trang chủ, đăng nhập, đăng ký, quên mật khẩu hiện tiếng Anh khi chọn tiếng Anh; có nút đổi tiếng with data set "('/quen-mat-khau', 'Send reset link')"
 dat	pest	-	tests/Feature/BanDichMayChuTest.php	trang chủ vẫn ghi "Bản <tên bản>" ở mọi tiếng (bước deploy dò chữ này)
 dat	pest	-	tests/Feature/BanDichMayChuTest.php	đăng nhập sai bằng tiếng Anh: thông báo lỗi tiếng Anh
 dat	pest	-	tests/Feature/BanDichQuanTriTest.php	trang cần content.edit: biên tập viên xem được, nhân viên hỗ trợ và người học thì 403
@@ -881,8 +881,8 @@ dat	pest	-	tests/Feature/CongKhaiSitemapTest.php	chỉ mục: sitemap-trang và 
 dat	pest	-	tests/Feature/CongKhaiSitemapTest.php	thẻ chỉ có nghĩa tiếng Việt không có trong file tiếng Anh; thẻ nháp, thẻ riêng không có ở đâu cả; có lastmod
 dat	pest	-	tests/Feature/CongKhaiSitemapTest.php	mỗi URL lấy mẫu trong sitemap mở ra 200; front có & được thoát trong XML
 dat	pest	-	tests/Feature/CongKhaiTuTest.php	khoaThe: id kèm slug tiếng Đức; mặt trước không có chữ thì chỉ id
-hong	pest	-	tests/Feature/CongKhaiTuTest.php	trang từ tiếng Việt: từ, dạng khác, cấp, nghĩa (tiếng Việt đứng đầu), câu ví dụ đầu và bản dịch, từ cùng chủ đề, thẻ meta
-hong	pest	-	tests/Feature/CongKhaiTuTest.php	trang từ tiếng Anh: nghĩa tiếng Anh đứng đầu, bản dịch câu ví dụ tiếng Anh, chữ giao diện tiếng Anh
+dat	pest	-	tests/Feature/CongKhaiTuTest.php	trang từ tiếng Việt: từ, dạng khác, cấp, nghĩa (tiếng Việt đứng đầu), câu ví dụ đầu và bản dịch, từ cùng chủ đề, thẻ meta
+dat	pest	-	tests/Feature/CongKhaiTuTest.php	trang từ tiếng Anh: nghĩa tiếng Anh đứng đầu, bản dịch câu ví dụ tiếng Anh, chữ giao diện tiếng Anh
 dat	pest	-	tests/Feature/CongKhaiTuTest.php	slug sai hoặc thiếu thì 301 về đường đúng, cùng tiếng
 dat	pest	-	tests/Feature/CongKhaiTuTest.php	không lộ: mẹo, câu ví dụ thứ hai, ghi chú không có trong HTML
 dat	pest	-	tests/Feature/CongKhaiTuTest.php	không lộ: thẻ nháp, đã xoá, thẻ tự viết, thẻ ở chủ đề đã ẩn, nguồn forbidden hay unknown đều 404 và không có trong từ cùng chủ đề
@@ -1088,26 +1088,26 @@ dat	pest	-	tests/Feature/DungLuongTest.php	không đo được database thì bá
 dat	pest	-	tests/Feature/DungThuTest.php	mặc định tắt: trial null, POST 409 hoặc 403
 dat	pest	-	tests/Feature/DungThuTest.php	bật: GET goi có trial; POST tạo dòng trialing đúng hạn, reminded_stage 1, GET toi ra bậc 2
 dat	pest	-	tests/Feature/DungThuTest.php	lỗi: lần hai 409; người từng có gói (đã hết hạn, đã thu hồi) 409; khách, nhân viên, bán tắt 403; công tắc bật thì trial null
-hong	pest	-	tests/Feature/GiaoDienLenhTest.php	bật l: ghi giao diện, tên người sửa, nhật ký; chạy lại không thêm nhật ký; về cu thì thêm một dòng
-hong	pest	-	tests/Feature/GiaoDienLenhTest.php	hai quản trị cao nhất: ghi tên người có id nhỏ hơn
-hong	pest	-	tests/Feature/GiaoDienLenhTest.php	--thu: in sẽ đổi gì, không ghi settings, không nhật ký
+dat	pest	-	tests/Feature/GiaoDienLenhTest.php	bật l: ghi giao diện, tên người sửa, nhật ký; chạy lại không thêm nhật ký; về cu thì thêm một dòng
+dat	pest	-	tests/Feature/GiaoDienLenhTest.php	hai quản trị cao nhất: ghi tên người có id nhỏ hơn
+dat	pest	-	tests/Feature/GiaoDienLenhTest.php	--thu: in sẽ đổi gì, không ghi settings, không nhật ký
 dat	pest	-	tests/Feature/GiaoDienLenhTest.php	lỗi: mã lạ thất bại, không ghi gì
 dat	pest	-	tests/Feature/GiaoDienLenhTest.php	lỗi: không có quản trị cao nhất (chỉ admin và người học) thì thất bại, không ghi gì
-hong	pest	-	tests/Feature/GiaoDienLenhTest.php	lỗi: quản trị cao nhất nhưng không phải nhân viên thì coi như không có
-hong	pest	-	tests/Feature/GiaoDienTest.php	chưa có dòng settings: giao diện cũ ở mọi trang, không data-skin, màu thanh cũ
+dat	pest	-	tests/Feature/GiaoDienLenhTest.php	lỗi: quản trị cao nhất nhưng không phải nhân viên thì coi như không có
+dat	pest	-	tests/Feature/GiaoDienTest.php	chưa có dòng settings: giao diện cũ ở mọi trang, không data-skin, màu thanh cũ
 dat	pest	-	tests/Feature/GiaoDienTest.php	quản trị cao nhất bật giao diện L: mọi trang, cả app học, có data-skin="l" và màu thanh mới
-hong	pest	-	tests/Feature/GiaoDienTest.php	giao diện chung cũ, cookie xem thử l: trang thường đổi, trang công khai không đổi
+dat	pest	-	tests/Feature/GiaoDienTest.php	giao diện chung cũ, cookie xem thử l: trang thường đổi, trang công khai không đổi
 dat	pest	-	tests/Feature/GiaoDienTest.php	giao diện chung L, cookie xem thử cu: trang thường về giao diện cũ, trang công khai vẫn L
-hong	pest	-	tests/Feature/GiaoDienTest.php	cookie giá trị lạ thì theo giao diện chung with data set "('x')"
-hong	pest	-	tests/Feature/GiaoDienTest.php	cookie giá trị lạ thì theo giao diện chung with data set "('')"
-hong	pest	-	tests/Feature/GiaoDienTest.php	cookie giá trị lạ thì theo giao diện chung with data set "('L')"
-hong	pest	-	tests/Feature/GiaoDienTest.php	dòng settings giá trị lạ thì giao diện cũ with data set "('xanh')"
-hong	pest	-	tests/Feature/GiaoDienTest.php	dòng settings giá trị lạ thì giao diện cũ with data set "(true)"
-hong	pest	-	tests/Feature/GiaoDienTest.php	dòng settings giá trị lạ thì giao diện cũ with data set "(null)"
-hong	pest	-	tests/Feature/GiaoDienTest.php	dòng settings giá trị lạ thì giao diện cũ with data set "('L')"
+dat	pest	-	tests/Feature/GiaoDienTest.php	cookie giá trị lạ thì theo giao diện chung with data set "('x')"
+dat	pest	-	tests/Feature/GiaoDienTest.php	cookie giá trị lạ thì theo giao diện chung with data set "('')"
+dat	pest	-	tests/Feature/GiaoDienTest.php	cookie giá trị lạ thì theo giao diện chung with data set "('L')"
+dat	pest	-	tests/Feature/GiaoDienTest.php	dòng settings giá trị lạ thì giao diện cũ with data set "('xanh')"
+dat	pest	-	tests/Feature/GiaoDienTest.php	dòng settings giá trị lạ thì giao diện cũ with data set "(true)"
+dat	pest	-	tests/Feature/GiaoDienTest.php	dòng settings giá trị lạ thì giao diện cũ with data set "(null)"
+dat	pest	-	tests/Feature/GiaoDienTest.php	dòng settings giá trị lạ thì giao diện cũ with data set "('L')"
 dat	pest	-	tests/Feature/GiaoDienTest.php	GET /giao-dien/{ma}: ghi, xoá cookie; mã lạ 404; chỉ quay về trang trước cùng máy chủ
-hong	pest	-	tests/Feature/GiaoDienTest.php	lưu bằng người không phải quản trị cao nhất: ném lỗi, không ghi gì; cùng giá trị: không nhật ký; mã lạ: ném lỗi
-hong	pest	-	tests/Feature/GiaoDienTest.php	trang quản trị: quản trị cao nhất mở được, bấm nút đổi và ghi nhật ký; bấm lần nữa đổi lại
+dat	pest	-	tests/Feature/GiaoDienTest.php	lưu bằng người không phải quản trị cao nhất: ném lỗi, không ghi gì; cùng giá trị: không nhật ký; mã lạ: ném lỗi
+dat	pest	-	tests/Feature/GiaoDienTest.php	trang quản trị: quản trị cao nhất mở được, bấm nút đổi và ghi nhật ký; bấm lần nữa đổi lại
 dat	pest	-	tests/Feature/GiaoDienTest.php	vai trò khác (kể cả admin) và người học: 403, không thấy mục
 dat	pest	-	tests/Feature/GiaoDienTest.php	giao diện L bật: trang đăng nhập quản trị không có data-skin
 dat	pest	-	tests/Feature/GoiApiTest.php	GET goi: đủ khoá, so sánh đúng số trong database, sửa số thì đổi theo; chưa gói nào đang bán thì offers rỗng
@@ -1391,10 +1391,10 @@ dat	pest	-	tests/Feature/MaGiamGiaTest.php	giam: phần trăm làm tròn xuống
 dat	pest	-	tests/Feature/MaGiamGiaTest.php	tim: nhận viết thường, có dấu cách; mã days, tắt, đã xoá, sai khuôn thì null
 dat	pest	-	tests/Feature/MaGiamGiaTest.php	kiem: đúng từng mã lỗi theo thứ tự
 dat	pest	-	tests/Feature/MaGiamGiaTest.php	trả đủ qua webhook: đúng một lượt dùng; gửi lại không đếm thêm; tạo đơn mà chưa trả thì không đếm
-hong	pest	-	tests/Feature/ManifestTest.php	chưa có dòng giao diện: manifest không cần đăng nhập, đúng kiểu, màu giao diện cũ, đủ thông tin cài app
+dat	pest	-	tests/Feature/ManifestTest.php	chưa có dòng giao diện: manifest không cần đăng nhập, đúng kiểu, màu giao diện cũ, đủ thông tin cài app
 dat	pest	-	tests/Feature/ManifestTest.php	giao diện chung L: màu thanh và màu nền của giao diện L
-hong	pest	-	tests/Feature/ManifestTest.php	giao diện chung cũ, cookie xem thử L: manifest vẫn theo giao diện chung
-hong	pest	-	tests/Feature/ManifestTest.php	dòng giao diện mang giá trị lạ: về màu giao diện cũ, vẫn trả được
+dat	pest	-	tests/Feature/ManifestTest.php	giao diện chung cũ, cookie xem thử L: manifest vẫn theo giao diện chung
+dat	pest	-	tests/Feature/ManifestTest.php	dòng giao diện mang giá trị lạ: về màu giao diện cũ, vẫn trả được
 dat	pest	-	tests/Feature/ManifestTest.php	không còn file manifest tĩnh trong public/, mẫu trong resources/sw là JSON hợp lệ
 dat	pest	-	tests/Feature/MauQuanTriTest.php	nút mọi màu của trang quản trị đạt 4.5:1 ở giao diện sáng và tối, cả khi di chuột with data set "('primary')"
 dat	pest	-	tests/Feature/MauQuanTriTest.php	nút mọi màu của trang quản trị đạt 4.5:1 ở giao diện sáng và tối, cả khi di chuột with data set "('success')"
@@ -1438,16 +1438,16 @@ dat	pest	-	tests/Feature/NgheThuVienTest.php	chi tiết bài file có audio_url,
 dat	pest	-	tests/Feature/NgheThuVienTest.php	kết quả: ghi mới, ghi lại tăng attempts và đổi passed; passed và failed đúng theo từng người
 dat	pest	-	tests/Feature/NgheThuVienTest.php	câu chưa đạt của bài đã ẩn không tính trong failed
 dat	pest	-	tests/Feature/NgheThuVienTest.php	kết quả sai: câu của bài khác, điểm 101, 51 dòng, thiếu passed, rỗng đều 422 và không ghi gì
-hong	pest	-	tests/Feature/NgonNguTest.php	trang app học đặt <html lang> theo ngôn ngữ giao diện và có mã CSRF cho nút đăng xuất
-hong	pest	-	tests/Feature/NgonNguTest.php	chọn ngôn ngữ chưa có bản dịch (vd tiếng Trung): trang, API và email theo tiếng mặc định
-hong	pest	-	tests/Feature/NgonNguTest.php	tiếng Anh: trang, API, email bằng tiếng Anh; chữ còn thiếu bản dịch hiện tiếng Việt, không bao giờ hiện mã khoá
+dat	pest	-	tests/Feature/NgonNguTest.php	trang app học đặt <html lang> theo ngôn ngữ giao diện và có mã CSRF cho nút đăng xuất
+dat	pest	-	tests/Feature/NgonNguTest.php	chọn ngôn ngữ chưa có bản dịch (vd tiếng Trung): trang, API và email theo tiếng mặc định
+dat	pest	-	tests/Feature/NgonNguTest.php	tiếng Anh: trang, API, email bằng tiếng Anh; chữ còn thiếu bản dịch hiện tiếng Việt, không bao giờ hiện mã khoá
 dat	pest	-	tests/Feature/NgonNguTest.php	bài ngữ pháp và bộ bài tập có ngôn ngữ giải thích, mặc định tiếng Việt; cùng slug được có bản giải thích khác
 dat	pest	-	tests/Feature/NgonNguTest.php	thông báo AI và chấm phát âm bằng tiếng Anh: có đủ bản dịch, không hiện mã khoá
 dat	pest	-	tests/Feature/NgonNguTest.php	mặc định ghi trong config/app.php là tiếng Anh; test chạy với NGON_NGU_MAC_DINH=vi
-hong	pest	-	tests/Feature/NgonNguTest.php	khách chưa chọn: tiếng Anh dù trình duyệt để tiếng Việt hay tiếng Đức; ghi cookie ngon_ngu không mã hoá with data set "('vi-VN,vi;q=0.9')"
-hong	pest	-	tests/Feature/NgonNguTest.php	khách chưa chọn: tiếng Anh dù trình duyệt để tiếng Việt hay tiếng Đức; ghi cookie ngon_ngu không mã hoá with data set "('de-DE,de;q=0.9')"
-hong	pest	-	tests/Feature/NgonNguTest.php	khách có cookie: theo cookie, không ghi lại cookie; cookie lạ bị bỏ qua và ghi lại tiếng mặc định
-hong	pest	-	tests/Feature/NgonNguTest.php	người đã đăng nhập: theo tiếng của tài khoản, cookie không thắng; cookie được ghi lại cho khớp
+dat	pest	-	tests/Feature/NgonNguTest.php	khách chưa chọn: tiếng Anh dù trình duyệt để tiếng Việt hay tiếng Đức; ghi cookie ngon_ngu không mã hoá with data set "('vi-VN,vi;q=0.9')"
+dat	pest	-	tests/Feature/NgonNguTest.php	khách chưa chọn: tiếng Anh dù trình duyệt để tiếng Việt hay tiếng Đức; ghi cookie ngon_ngu không mã hoá with data set "('de-DE,de;q=0.9')"
+dat	pest	-	tests/Feature/NgonNguTest.php	khách có cookie: theo cookie, không ghi lại cookie; cookie lạ bị bỏ qua và ghi lại tiếng mặc định
+dat	pest	-	tests/Feature/NgonNguTest.php	người đã đăng nhập: theo tiếng của tài khoản, cookie không thắng; cookie được ghi lại cho khớp
 dat	pest	-	tests/Feature/NgonNguTest.php	trang quản trị luôn tiếng Việt, kể cả nhân viên chọn tiếng Anh; không ghi cookie
 dat	pest	-	tests/Feature/NgonNguTest.php	PUT /toi/ho-so đổi tiếng: người thật lưu vào tài khoản và có cookie; mã lạ 422
 dat	pest	-	tests/Feature/NgonNguTest.php	khách xem thử đổi tiếng: không đổi tài khoản khách dùng chung, chỉ ghi cookie; lần sau theo cookie
@@ -1947,10 +1947,10 @@ dat	pest	-	tests/Feature/TheRiengTest.php	ô sai: mặt trước không có ch�
 dat	pest	-	tests/Feature/TheRiengTest.php	sửa thẻ: chỉ ô gửi đổi, search_text tính lại, nghĩa theo tiếng của người sửa, câu ví dụ thay được
 dat	pest	-	tests/Feature/TheRiengTest.php	bỏ khỏi bộ cuối thì thẻ bị xoá, còn ở bộ khác thì giữ; xoá bộ xoá thẻ chỉ nằm trong bộ đó; tiến độ và lịch sử học còn nguyên
 dat	pest	-	tests/Feature/TheRiengTest.php	thẻ tự viết: AI (3 đường), báo lỗi nội dung → 404; Viết câu không lấy; thẻ hệ thống không có own
-hong	pest	-	tests/Feature/ThuGiaoDienTest.php	chưa có dòng giao diện: thư theo mẫu mặc định
+dat	pest	-	tests/Feature/ThuGiaoDienTest.php	chưa có dòng giao diện: thư theo mẫu mặc định
 dat	pest	-	tests/Feature/ThuGiaoDienTest.php	giao diện chung L: thư dùng theme lernbuch-l (nền ngà, nút xanh mực bo tròn)
-hong	pest	-	tests/Feature/ThuGiaoDienTest.php	giao diện chung cũ (có dòng): thư theo mẫu mặc định
-hong	pest	-	tests/Feature/ThuGiaoDienTest.php	dòng giao diện mang giá trị lạ: thư theo mẫu mặc định, vẫn dựng được
+dat	pest	-	tests/Feature/ThuGiaoDienTest.php	giao diện chung cũ (có dòng): thư theo mẫu mặc định
+dat	pest	-	tests/Feature/ThuGiaoDienTest.php	dòng giao diện mang giá trị lạ: thư theo mẫu mặc định, vẫn dựng được
 dat	pest	-	tests/Feature/ThuGiaoDienTest.php	thông báo thật (thư xác minh) theo giao diện L
 dat	pest	-	tests/Feature/ThuGiaoDienTest.php	mọi thông báo gửi thư tạo thư qua Thu::moi(), không tự viết new MailMessage
 dat	pest	-	tests/Feature/TienDoChangTest.php	chưa đăng nhập 401; mức ngoài 0–5 hay mức chữ: 404
@@ -1984,7 +1984,7 @@ dat	pest	-	tests/Feature/TranDangKyTest.php	đúng trần thì lần đầu vào
 dat	pest	-	tests/Feature/TranDangKyTest.php	trần 0 không chặn
 dat	pest	-	tests/Feature/TranDangKyTest.php	giuCho: hết chỗ thì không gọi việc tạo; trong lúc giữ chỗ, dòng settings bị khoá trong giao dịch
 dat	pest	-	tests/Feature/TranDangKyTest.php	trang quản trị: quản trị cao nhất sửa trần, có nhật ký và dòng x/y; vai trò khác không vào được
-hong	pest	-	tests/Feature/TrangChuLTest.php	giao diện cũ: "/" vẫn là trang chủ cũ, không có lb-logo
+dat	pest	-	tests/Feature/TrangChuLTest.php	giao diện cũ: "/" vẫn là trang chủ cũ, không có lb-logo
 dat	pest	-	tests/Feature/TrangChuLTest.php	cookie giao diện L: trang chủ mới, có số liệu, dòng Bản, canonical, hreflang; không ảnh khi chưa có file
 dat	pest	-	tests/Feature/TrangChuLTest.php	/en và /vi với cookie L: đúng tiếng
 dat	pest	-	tests/Feature/TrangChuLTest.php	cài đặt chung L, không cookie: trang chủ mới; cookie cu: trang chủ cũ
@@ -1997,21 +1997,21 @@ dat	pest	-	tests/Feature/TrangChuLTest.php	trang đăng nhập và trang công k
 dat	pest	-	tests/Feature/TrangChuLTest.php	trang đăng nhập và trang công khai có lớp lb-dau, lb-logo, lb-vo; ở giao diện cũ vẫn mở được with data set "(null)"
 dat	pest	-	tests/Feature/TrangChuLTest.php	mọi chuỗi __() của trang chủ L có bản tiếng Anh
 dat	pest	-	tests/Feature/TrangChuLTest.php	có ảnh của ngày: ảnh nền ba cỡ, điểm giữ, danh sách từ tiếng Đức; tiếng Anh thì nghĩa tiếng Anh
-hong	pest	-	tests/Feature/TrangChuLTest.php	kho có ảnh nhưng giao diện cũ: không có danh sách từ của ảnh
+dat	pest	-	tests/Feature/TrangChuLTest.php	kho có ảnh nhưng giao diện cũ: không có danh sách từ của ảnh
 dat	pest	-	tests/Feature/TrangChuTest.php	hai tiếng: câu chính, năm điểm, dòng beta, link pháp lý và dòng "Bản …" with data set "dataset "vi""
 dat	pest	-	tests/Feature/TrangChuTest.php	hai tiếng: câu chính, năm điểm, dòng beta, link pháp lý và dòng "Bản …" with data set "dataset "en""
 dat	pest	-	tests/Feature/TrangChuTest.php	đăng nhập bật, còn chỗ: nút Tạo tài khoản và Đăng nhập, không có Xem thử
 dat	pest	-	tests/Feature/TrangChuTest.php	đủ trần: không có nút Tạo tài khoản mà có câu báo đủ chỗ; vẫn có Đăng nhập
 dat	pest	-	tests/Feature/TrangChuTest.php	đang xem thử: chỉ có nút Xem thử ngay vào app, không có Tạo tài khoản
 dat	pest	-	tests/Feature/TrangChuTest.php	người học đã đăng nhập thấy Mở app học; khách xem thử không tính là đã đăng nhập
-hong	pest	-	tests/Feature/TrangChuTest.php	số liệu đếm từ database (chỉ nội dung đã xuất bản, không tính thẻ riêng), nhớ đệm một giờ
+dat	pest	-	tests/Feature/TrangChuTest.php	số liệu đếm từ database (chỉ nội dung đã xuất bản, không tính thẻ riêng), nhớ đệm một giờ
 dat	pest	-	tests/Feature/TrangChuTest.php	robots.txt do máy chủ dựng: cho dò trang công khai, chặn /admin, /api, /app; dòng Sitemap chỉ khi công tắc bật
-hong	pest	-	tests/Feature/TrangChuTest.php	trang chủ theo tiếng: /vi, /en đúng tiếng dù cookie khác; canonical, hreflang, x-default; link đổi tiếng thay cho form
+dat	pest	-	tests/Feature/TrangChuTest.php	trang chủ theo tiếng: /vi, /en đúng tiếng dù cookie khác; canonical, hreflang, x-default; link đổi tiếng thay cho form
 dat	pest	-	tests/Feature/TrangChuTest.php	trang chủ theo tiếng: người học đã đăng nhập không bị đổi cookie, không đổi ui_locale
 dat	pest	-	tests/Feature/TrangChuTest.php	link "Xem ngữ pháp" ở trang chủ chỉ có khi trang công khai bật
 dat	pest	-	tests/Feature/TrangLoiTest.php	đường dẫn không có: trang 404 tiếng Việt có khung Lernbuch, nút về trang chủ, không có form đổi tiếng
 dat	pest	-	tests/Feature/TrangLoiTest.php	cookie tiếng Anh: trang 404 tiếng Anh
-hong	pest	-	tests/Feature/TrangLoiTest.php	trang lỗi theo giao diện chung
+dat	pest	-	tests/Feature/TrangLoiTest.php	trang lỗi theo giao diện chung
 dat	pest	-	tests/Feature/TrangLoiTest.php	mỗi mã lỗi có tiêu đề riêng và mã trạng thái đúng with data set "(401, 'Bạn không có quyền mở trang này')"
 dat	pest	-	tests/Feature/TrangLoiTest.php	mỗi mã lỗi có tiêu đề riêng và mã trạng thái đúng with data set "(403, 'Bạn không có quyền mở trang này')"
 dat	pest	-	tests/Feature/TrangLoiTest.php	mỗi mã lỗi có tiêu đề riêng và mã trạng thái đúng with data set "(402, 'Không mở được trang')"
