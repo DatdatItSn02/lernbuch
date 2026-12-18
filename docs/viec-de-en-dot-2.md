@@ -275,3 +275,16 @@ Tối đa 7 dòng, tiếng Việt, không thuật ngữ: đã làm gì (người
 ## Ghi chú khi làm
 
 (Opus ghi ở đây những chỗ làm khác file này và lý do.)
+
+- `exercises.kind`: không đổi chú thích cột trong `schema.sql` (CI so cả chú thích cột; đổi thì phải thêm câu sửa cột vào migration). `Exercise::DANG` đã có `open`.
+- `cauSai` không thêm cột `context`, `script`: sổ tay câu sai không hiện ngữ cảnh, không dùng tới.
+- Lượt có câu mở: `user_daily_stats.exercises` đếm mọi câu đã làm (kể cả câu mở); `exercise_runs.total`, `correct` và xu không tính câu mở.
+- Câu tự chấm không có nút "Kiểm đáp án" bằng AI (đã có đáp án mẫu và nút tự chấm).
+- Lời dặn của nhóm chỉ hiện ở màn làm từng câu với câu có `grp` (câu khoá học), để màn của bộ cũ không đổi.
+- Mẫu test K01 có 7 phần (giữ đúng tiêu đề đợt 1 dùng), K03 3 phần. Mẫu có 25 câu: `mc` 12, `fill` 7, `order` 2, `open` 4, tự chấm 4.
+- Quản trị: ô Cấp của Ngữ pháp và Bộ bài tập dùng `QuyenNoiDung::CAP` (A1 đến C2) thay `NguPhapResource::CAP` (bài C1, C2 lưu được); các trang khác giữ bốn cấp.
+- Trang công khai: khối `md` dùng `Str::markdown` (thoát HTML, chặn link không an toàn); bài nhập có `is_public = 0`.
+- Không chạy `dien-tap`: migration chỉ thêm bảng và hai cột trống, không đổi dữ liệu người học; lệnh nhập lớn chạy thử trên web thật được (chế độ `chay-thu` không ghi).
+- Yêu cầu gửi phiên Xoá nội dung (ba bảng mới vào lệnh xoá) ghi ở mục "Yêu cầu" của `docs/phoi-hop.md`; chưa sửa `XoaNoiDung.php`.
+- Workflow `windows` chạy trên nhánh `work/**` báo 4 test `AnhNgayNapTest` hỏng trên Windows (ảnh mỗi ngày, không thuộc đợt này).
+

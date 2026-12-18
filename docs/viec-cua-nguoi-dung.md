@@ -325,6 +325,11 @@ Nhắn Claude. Việc xoá dữ liệu mẫu trên web chưa làm.
 2. GitHub → Actions → `nhap-lernweb`: `goi` = `tu-vung`, `che_do` = `chay-thu`. Đọc báo cáo; không có lỗi thì chạy lại với `ghi`.
 3. Chạy workflow `audio` (`tao-het`) để có âm thanh cho từ mới.
 
+## 56. Nhập khoá học Đức–Anh (sau khi đợt 2 lên web)
+
+1. GitHub → Actions → `nhap-lernweb`: `goi` = `khoa-hoc`, `che_do` = `chay-thu`. So số trong báo cáo với `docs/nhap-noi-dung.md` (mục gói `khoa-hoc`): 72 chương, 216 bài ngữ pháp, 720 bộ, 13.479 câu. Không có lỗi thì chạy lại với `ghi`.
+2. Không cần chạy `audio`. Bài ngữ pháp mới hiện ở thư viện Ngữ pháp (lọc C1, C2 có từ đợt này); bài tập của từng bài nằm ở nút "Luyện tập bài này".
+
 ## Nhắc thêm
 
 - Giao diện đăng nhập trên web thật vẫn đang tắt tạm theo yêu cầu của bạn (khách vào thẳng bằng tài khoản xem thử); bật lại theo mục 10.
