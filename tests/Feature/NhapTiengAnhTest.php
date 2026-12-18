@@ -50,7 +50,7 @@ it('file mẫu tiếng Anh: chạy thử toàn tạo mới; xuất bản ghi đ�
 
     // Người học giao diện tiếng Việt thấy bài và bộ tiếng Anh ở thư viện
     test()->actingAs(User::factory()->create());
-    expect((string) test()->getJson('/api/v1/ngu-phap')->getContent())->toContain('The accusative after möchten and trinken')
+    expect(collect(test()->getJson('/api/v1/ngu-phap')->json('data.lessons'))->pluck('title')->all())->toContain('The accusative after möchten and trinken')
         ->and((string) test()->getJson('/api/v1/bai-tap')->getContent())->toContain('a1-trinken-en');
 });
 
