@@ -55,7 +55,10 @@ const NHAN_GIONG_GIA = () => {
             this.stop();
         }
     }
-    (window as unknown as { webkitSpeechRecognition: unknown }).webkitSpeechRecognition = May;
+    // Chromium mới có cả SpeechRecognition không tiền tố: thay cả hai
+    const w = window as unknown as { SpeechRecognition: unknown; webkitSpeechRecognition: unknown };
+    w.SpeechRecognition = May;
+    w.webkitSpeechRecognition = May;
 };
 
 test('đọc theo, nói dài, bộ đề nói', async ({ page }, info) => {
