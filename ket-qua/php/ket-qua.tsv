@@ -800,8 +800,8 @@ dat	pest	-	tests/Feature/BangGiaCongKhaiTest.php	bảng 12 hàng khớp Goi::ban
 dat	pest	-	tests/Feature/BangGiaCongKhaiTest.php	bán tắt: không có giá, có câu sắp bán, không nút mua; bán mở: có giá, giá cũ gạch, nút vào app
 dat	pest	-	tests/Feature/BangGiaCongKhaiTest.php	người bán và link Bộ Công Thương chỉ hiện khi đã điền
 dat	pest	-	tests/Feature/BangGiaCongKhaiTest.php	có trong sitemap trang (khi công tắc bật), chân trang công khai và trang chủ có link
-hong	pest	-	tests/Feature/BangNguoiHocTest.php	mọi bảng có cột người học được xoá tài khoản xử lý (BANG_XOA, BANG_GIU hay xử lý riêng có lý do)
-hong	pest	-	tests/Feature/BangNguoiHocTest.php	mọi bảng có cột người học có trong file tải dữ liệu, trừ danh sách không xuất có lý do
+dat	pest	-	tests/Feature/BangNguoiHocTest.php	mọi bảng có cột người học được xoá tài khoản xử lý (BANG_XOA, BANG_GIU hay xử lý riêng có lý do)
+dat	pest	-	tests/Feature/BangNguoiHocTest.php	mọi bảng có cột người học có trong file tải dữ liệu, trừ danh sách không xuất có lý do
 dat	pest	-	tests/Feature/BangNguoiHocTest.php	danh sách ngoại lệ không cũ: bảng nào ghi ở đây cũng còn và còn cột người học
 dat	pest	-	tests/Feature/BangNguoiHocTest.php	file tải dữ liệu có đủ phần G5: bộ thẻ, thẻ tự viết, đường dẫn nghe, tiến độ nghe, đọc, bài viết, lượt nói, lượt làm đề, nhánh lộ trình
 dat	pest	-	tests/Feature/BaoLoiQuanTriTest.php	thiếu reports.handle thì 403; content_editor và admin vào được
@@ -1042,6 +1042,7 @@ dat	pest	-	tests/Feature/DeNoiQuanTriTest.php	xuất bản thiếu nguồn, ngu�
 dat	pest	-	tests/Feature/DeNoiQuanTriTest.php	xuất bản thiếu nguồn, nguồn unknown, nguồn không giấy phép báo ở source_id; nháp không cần nguồn with data set "dataset "không giấy phép""
 dat	pest	-	tests/Feature/DeNoiQuanTriTest.php	người không có quyền xuất bản không đổi được trạng thái; vai trò không có quyền nội dung 403
 dat	pest	-	tests/Feature/DeNoiQuanTriTest.php	xoá đề: xoá mềm, lượt nói của người học giữ nguyên
+dat	pest	-	tests/Feature/DeNoiQuanTriTest.php	Đức–Anh đợt 6: đề tạo tay là short; đề dài sửa được bài mẫu, số từ, giữ kind, code, rubric; cột và lọc Kiểu
 dat	pest	-	tests/Feature/DeVietQuanTriTest.php	tạo, sửa: tiêu chí và các ý lưu thành mảng, mở lại form thấy đúng chữ; xuất bản đặt published_at; nhật ký
 dat	pest	-	tests/Feature/DeVietQuanTriTest.php	tiêu chí sai, các ý sai báo đúng ô, không lưu with data set "dataset "tiêu chí trống""
 dat	pest	-	tests/Feature/DeVietQuanTriTest.php	tiêu chí sai, các ý sai báo đúng ô, không lưu with data set "dataset "tiêu chí sai dòng""
