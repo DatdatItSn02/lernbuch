@@ -419,7 +419,7 @@ test('Luyện tập L: hai nhóm ô; thư viện Đọc, Viết, Nói, Đề luy
     await expect(vung.getByRole('link')).toHaveCount(1);
     await expect(vung.getByRole('link', { name: /^Neue Fahrradwege/ })).toBeVisible();
     await vung.getByRole('group', { name: 'Lọc theo cấp' }).getByRole('button', { name: 'Mọi cấp' }).click();
-    await expect(vung.getByRole('link')).toHaveCount(3);
+    await expect(vung.getByRole('link')).toHaveCount(5); // 3 bài của NoiDungThuSeeder + 2 bài Đức–Anh mẫu (đợt 4, web-checks.sh)
     await kiemMan(page, 'doc-l');
     await chupDu(page, info, 'l-doc');
 
