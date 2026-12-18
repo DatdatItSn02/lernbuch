@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
 // Đức–Anh đợt 7a (docs/viec-de-en-dot-7a.md mục 4): gói nghe dựng bài nghe từ khối dialog, script của khoá học đã nhập (mẫu K01:
@@ -86,7 +87,7 @@ it('thân đổi: đồng bộ câu (thêm, tách câu dài, bỏ lời dẫn), 
     // Rút ngắn: câu thừa và tiến độ của nó bị xoá
     $bai = baiNgheLw('K01.S01.B02');
     $thua = DB::table('listening_segments')->where('clip_id', $bai->id)->where('sort', 4)->value('id');
-    $u = DB::table('users')->value('id');
+    $u = User::factory()->create()->id;
     DB::table('listening_progress')->insert(['user_id' => $u, 'segment_id' => $thua, 'clip_id' => $bai->id, 'attempts' => 1, 'passed' => 1, 'score' => 100]);
     DB::table('course_blocks')->where('code', 'K01.S01.B02')->update(['body' => "| Wer | Deutsch |\n|---|---|\n| Ana | Hallo! |"]);
     nhapGoiLw(['--ghi' => true], goi: 'nghe');
