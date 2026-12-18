@@ -371,6 +371,11 @@ Nhắn Claude. Việc xoá dữ liệu mẫu trên web chưa làm.
 1. GitHub → Actions → `nhap-lernweb`: `goi` = `nghe`, `che_do` = `chay-thu`. So số với `docs/nhap-noi-dung.md` (gói `nghe`): 288 bài nghe, 3.329 câu, 0 lỗi. Rồi chạy lại với `ghi`. Không cần tải file nào lên.
 2. Bài nghe ở dạng nháp, **người học chưa thấy** cho tới đợt 7b (tạo âm thanh bằng giọng bạn chọn).
 
+## 63. Thử nhập nội dung tiếng Anh bằng file JSON (sau khi các đợt Đức–Anh lên web)
+
+1. Vào Quản trị → Thẻ, bấm "Hướng dẫn cho AI", đưa file `.md` tải về cho AI kèm yêu cầu "soạn bằng tiếng Anh" (hướng dẫn có mục "Soạn bằng tiếng Anh"). Bắt đầu với file nhỏ, khoảng 10 thẻ.
+2. Quản trị → Nhập nội dung: tải file lên, đi đủ sáu bước như file tiếng Việt. Thẻ đã có tiếng Việt thì nghĩa tiếng Việt được giữ.
+
 ## Nhắc thêm
 
 - Giao diện đăng nhập trên web thật vẫn đang tắt tạm theo yêu cầu của bạn (khách vào thẳng bằng tài khoản xem thử); bật lại theo mục 10.

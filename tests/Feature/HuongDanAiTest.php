@@ -157,3 +157,10 @@ it('người không có quyền sửa nội dung không vào được trang (nê
     $this->get(BaiDocResource::getUrl('index'))->assertForbidden();
     $this->get(TheResource::getUrl('index'))->assertForbidden();
 });
+
+it('Đức–Anh đợt 1b: hướng dẫn file nhập có tiếng gốc base_lang, các trường tiếng Anh, tên file mẫu tiếng Anh', function () {
+    $md = HuongDanAi::choLernbuchImport();
+
+    expect($md)->toContain('| `base_lang` |')->toContain('| `title_en` |')->toContain('| `meanings_en` |')->toContain('| `explain_en` |')
+        ->toContain('"base_lang": "en"')->toContain('vi-du-a1-essen-en.lernbuch.json');
+});

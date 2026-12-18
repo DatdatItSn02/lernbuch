@@ -2,6 +2,8 @@
 
 File nhập theo định dạng `lernbuch-import v1` (`import/lernbuch-import.schema.json`, ví dụ `import/vi-du-a1-essen.lernbuch.json`). Cách nhờ Claude soạn file: `import/huong-dan-claude.md`. Mọi bước làm trong trang quản trị, mục **Nội dung → Nhập nội dung** (`/admin/nhap-noi-dung`).
 
+**File tiếng Anh (Đức–Anh đợt 1b):** ghi `"base_lang": "en"` ở gốc file (không ghi là tiếng Việt, file cũ không đổi gì). Trường của tiếng gốc bắt buộc ở mọi mục (`meanings.en`, `examples[].en`, `title_en` của chủ đề và bài ngữ pháp, khối `example` có `en`, `meanings_en` của động từ; thiếu thì lỗi mã `base_lang`), tiếng kia tuỳ. Ví dụ: `import/vi-du-a1-essen-en.lernbuch.json`. Nhập đè lên thẻ, câu ví dụ, động từ đã có tiếng Việt thì tiếng Việt được giữ (chạy thử không báo xoá); file tiếng Anh không ghi chú thì ghi chú cũ của thẻ được giữ. Bài ngữ pháp và bộ bài tập tách theo tiếng gốc: bài `en` cùng khoá với bài `vi` là bài thứ hai. Cột tên tiếng Việt bắt buộc (`topics.name_vi`, `grammar_chapters.name_vi`) nhận bản tiếng Anh.
+
 ## Sáu bước
 
 1. **Kiểm tra.** Bấm "Tải file lên", chọn file `.json` (tối đa 2 MB), bấm "Kiểm tra và chạy thử". File sai định dạng thì lượt ở trạng thái "Có lỗi" và trang liệt kê từng lỗi kèm vị trí trong file; sửa file rồi tải lại.
