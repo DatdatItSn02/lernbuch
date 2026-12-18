@@ -41,7 +41,7 @@ class BaiDocController extends Controller
     {
         $user = $this->nguoiDung($request);
         $bai = BaiDoc::lay((int) $id);
-        $request->validate(['answers' => ['required', 'array', 'max:'.BaiDoc::CAU_HOI_TOI_DA], ...LamDe::LUAT]);
+        $request->validate(['answers' => ['required', 'array', 'max:'.BaiDoc::TRA_LOI_TOI_DA], ...LamDe::LUAT]);
         $kq = BaiDoc::cham($user, (int) $bai->id, $request->input('answers'));
         $de = LamDe::ghiNeuCo($request, $user, 'read', (int) $bai->id, $kq['correct'] / max(1, $kq['total']),
             ['correct' => $kq['correct'], 'total' => $kq['total']]);

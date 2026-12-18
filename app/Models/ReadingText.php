@@ -31,12 +31,12 @@ class ReadingText extends Model
 
     protected $dateFormat = 'U';
 
-    protected $fillable = ['access_tier', 'title', 'kind', 'intro', 'body', 'level', 'source_id', 'source_url', 'status', 'sort'];
+    protected $fillable = ['access_tier', 'title', 'kind', 'intro', 'body', 'level', 'source_id', 'source_url', 'objective', 'minutes', 'status', 'sort'];
 
     /** @return array<string, string> */
     protected function casts(): array
     {
-        return ['level' => 'integer', 'word_count' => 'integer', 'sort' => 'integer', 'source_id' => 'integer'];
+        return ['level' => 'integer', 'word_count' => 'integer', 'sort' => 'integer', 'source_id' => 'integer', 'minutes' => 'integer', 'glossary' => 'array'];
     }
 
     /** @return BelongsTo<ContentSource, $this> */

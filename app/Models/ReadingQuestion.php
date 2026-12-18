@@ -30,12 +30,25 @@ class ReadingQuestion extends Model
 {
     use GhiNhatKy, SoftDeletes;
 
-    public const DANG = ['main' => 'Ý chính', 'detail' => 'Chi tiết'];
+    /** Đức–Anh đợt 4: vocab là câu trắc nghiệm từ của bài (chỉ có ở bài nhập). */
+    public const DANG = ['main' => 'Ý chính', 'detail' => 'Chi tiết', 'vocab' => 'Từ vựng'];
+
+    /** Dạng tạo được bằng tay (quản trị, file nhập JSON). */
+    public const DANG_TAY = ['main', 'detail'];
 
     public const GOC = ['manual' => 'Tự viết', 'ai' => 'AI'];
 
     /** Loại câu hỏi (việc từ, nghe, đọc B1). */
-    public const LOAI = ['choice' => 'Chọn đáp án', 'tfn' => 'Đúng / Sai / Không có trong bài', 'order' => 'Sắp xếp câu', 'gap' => 'Điền từ'];
+    public const LOAI = ['choice' => 'Chọn đáp án', 'tfn' => 'Đúng / Sai / Không có trong bài', 'order' => 'Sắp xếp câu', 'gap' => 'Điền từ',
+        // Đức–Anh đợt 4: chỉ có ở bài nhập bằng app:nhap-lernweb doc; dữ liệu riêng ở cột extra
+        'match' => 'Ghép', 'open' => 'Câu hỏi mở'];
+
+    /** Loại tạo được bằng tay (quản trị, file nhập JSON). */
+    public const LOAI_TAY = ['choice', 'tfn', 'order', 'gap'];
+
+    public const GHEP_IT = 2;
+
+    public const GHEP_NHIEU = 6;
 
     /** Ba đáp án của câu Đúng / Sai / Không có trong bài, đúng thứ tự hiện cho người học. */
     public const TFN = ['richtig', 'falsch', 'nicht'];
@@ -45,24 +58,24 @@ class ReadingQuestion extends Model
 
     public const ORDER_IT = 3;
 
-    public const ORDER_NHIEU = 6;
+    public const ORDER_NHIEU = 8;
 
-    public const GAP_KHAC_TOI_DA = 3;
+    public const GAP_KHAC_TOI_DA = 5;
 
     protected $dateFormat = 'U';
 
-    protected $fillable = ['text_id', 'sort', 'kind', 'type', 'question', 'answer', 'distractors', 'items', 'evidence', 'origin', 'status'];
+    protected $fillable = ['text_id', 'sort', 'kind', 'type', 'question', 'answer', 'distractors', 'items', 'evidence', 'extra', 'origin', 'status'];
 
     /** @return array<string, string> */
     protected function casts(): array
     {
-        return ['distractors' => 'array', 'items' => 'array', 'sort' => 'integer', 'text_id' => 'integer', 'reviewed_at' => 'integer', 'reviewed_by' => 'integer'];
+        return ['distractors' => 'array', 'items' => 'array', 'extra' => 'array', 'sort' => 'integer', 'text_id' => 'integer', 'reviewed_at' => 'integer', 'reviewed_by' => 'integer'];
     }
 
     /**
      * Lỗi theo dạng câu hỏi (ô => lời báo); rỗng là hợp lệ. Dùng ở form quản trị, bộ nhập JSON và test.
      *
-     * @param  array<string, mixed>  $d  type, question, answer, distractors, items
+     * @param  array<string, mixed>  $d  type, question, answer, distractors, items, extra (match, open)
      * @return array<string, string>
      */
     public static function loiDang(array $d): array
@@ -101,7 +114,7 @@ class ReadingQuestion extends Model
                 break;
             case 'order':
                 if (count($muc) < self::ORDER_IT || count($muc) > self::ORDER_NHIEU) {
-                    $loi['items'] = 'Cần 3 đến 6 câu để sắp xếp.';
+                    $loi['items'] = 'Cần 3 đến 8 câu để sắp xếp.';
                 } elseif (count(array_unique(array_map('mb_strtolower', $muc))) !== count($muc)) {
                     $loi['items'] = 'Các câu không được trùng nhau.';
                 } elseif (array_filter($muc, fn (string $v) => mb_strlen($v) > 200) !== []) {
@@ -116,9 +129,33 @@ class ReadingQuestion extends Model
                     $loi['answer'] = 'Từ đúng cần 1 đến 200 ký tự.';
                 }
                 if (count($muc) > self::GAP_KHAC_TOI_DA) {
-                    $loi['items'] = 'Tối đa 3 đáp án khác.';
+                    $loi['items'] = 'Tối đa 5 đáp án khác.';
                 } elseif (array_filter($muc, fn (string $v) => mb_strlen($v) > 200) !== []) {
                     $loi['items'] = 'Mỗi đáp án khác tối đa 200 ký tự.';
+                }
+                break;
+            case 'match':
+                $cap = is_array($d['extra']['pairs'] ?? null) ? array_values($d['extra']['pairs']) : [];
+                $trai = $phai = [];
+                foreach ($cap as $c) {
+                    $trai[] = is_array($c) && is_string($c[0] ?? null) ? trim($c[0]) : '';
+                    $phai[] = is_array($c) && is_string($c[1] ?? null) ? trim($c[1]) : '';
+                }
+                if (count($cap) < self::GHEP_IT || count($cap) > self::GHEP_NHIEU) {
+                    $loi['extra'] = 'Cần 2 đến 6 cặp ghép.';
+                } elseif (array_filter([...$trai, ...$phai], fn (string $v) => $v === '' || mb_strlen($v) > 200) !== []) {
+                    $loi['extra'] = 'Mỗi vế ghép cần 1 đến 200 ký tự.';
+                } elseif (count(array_unique(array_map('mb_strtolower', $trai))) !== count($trai) || count(array_unique(array_map('mb_strtolower', $phai))) !== count($phai)) {
+                    $loi['extra'] = 'Các vế ghép không được trùng nhau.';
+                }
+                break;
+            case 'open':
+                $mau = trim(is_string($d['extra']['sample_de'] ?? null) ? $d['extra']['sample_de'] : '');
+                $tc = is_array($d['extra']['criteria'] ?? null) ? $d['extra']['criteria'] : [];
+                if ($mau === '' || mb_strlen($mau) > 600) {
+                    $loi['extra'] = 'Bài mẫu cần 1 đến 600 ký tự.';
+                } elseif (count($tc) > 5 || array_filter($tc, fn ($v) => ! is_string($v) || mb_strlen($v) > 200) !== []) {
+                    $loi['extra'] = 'Tối đa 5 tiêu chí, mỗi tiêu chí tới 200 ký tự.';
                 }
                 break;
         }
@@ -145,7 +182,7 @@ class ReadingQuestion extends Model
             if ($q->type !== 'choice') {
                 $q->distractors = [];
             }
-            if ($q->type === 'order') {
+            if (in_array($q->type, ['order', 'match', 'open'], true)) {
                 $q->answer = '';
             }
             $muc = array_values(array_filter(array_map(fn ($v) => trim((string) $v), (array) ($q->items ?? [])), fn (string $v) => $v !== ''));

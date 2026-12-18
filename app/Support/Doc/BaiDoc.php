@@ -29,6 +29,9 @@ final class BaiDoc
 
     public const CAU_HOI_TOI_DA = 20;
 
+    /** Đức–Anh đợt 4: số câu trả lời tối đa một lần nộp bài đọc (bài nhập có tới 32 câu đóng). */
+    public const TRA_LOI_TOI_DA = 40;
+
     public const DANH_SACH_TOI_DA = 300;
 
     public const KIEU = ['story' => 'Truyện', 'news' => 'Tin viết lại'];
@@ -101,8 +104,11 @@ final class BaiDoc
                 return ReadingQuestion::TFN;
             case 'gap':
                 return [];
+            case 'open':
+                return [];
+            case 'match':
             case 'order':
-                $dung = self::muc($q);
+                $dung = self::dang($q) === 'match' ? array_column(self::capGhep($q), 1) : self::muc($q);
                 $cac = $dung;
                 usort($cac, fn (string $a, string $b) => strcmp(md5($q->id.'|'.$a), md5($q->id.'|'.$b)));
 
@@ -116,10 +122,48 @@ final class BaiDoc
         }
     }
 
-    /** Chữ điền vào chỗ trống, chuẩn hoá để so: bỏ khoảng trắng hai đầu, gộp khoảng trắng, chữ thường. */
+    /**
+     * Chữ điền vào chỗ trống, chuẩn hoá để so: Unicode NFC, bỏ khoảng trắng hai đầu, bỏ ngoặc kép bao ngoài và dấu kết câu ở cuối
+     * (Đức–Anh đợt 4), gộp khoảng trắng, chữ thường.
+     */
     public static function chuanGap(string $chu): string
     {
+        if (class_exists(\Normalizer::class)) {
+            $chu = (string) (\Normalizer::normalize($chu, \Normalizer::FORM_C) ?: $chu);
+        }
+
+        $chu = trim($chu);
+        $chu = (string) preg_replace('/[.,!?;:]+$/u', '', $chu);
+        $chu = (string) preg_replace('/^["„“”‚‘’«»]+|["„“”‚‘’«»]+$/u', '', trim($chu));
+
         return mb_strtolower((string) preg_replace('/\s+/u', ' ', trim($chu)));
+    }
+
+    /**
+     * Dữ liệu riêng của câu (cột extra, Đức–Anh đợt 4); câu nghe hiểu không có cột này thì rỗng.
+     *
+     * @return array<string, mixed>
+     */
+    public static function extra(object $q): array
+    {
+        $e = $q->extra ?? null;
+        $d = is_array($e) ? $e : (is_string($e) ? json_decode($e, true) : null);
+
+        return is_array($d) ? $d : [];
+    }
+
+    /** @return list<array{0: string, 1: string}> các cặp đúng của câu ghép, theo thứ tự vế trái */
+    public static function capGhep(object $q): array
+    {
+        $ra = [];
+
+        foreach (is_array(self::extra($q)['pairs'] ?? null) ? self::extra($q)['pairs'] : [] as $c) {
+            if (is_array($c) && is_string($c[0] ?? null) && is_string($c[1] ?? null)) {
+                $ra[] = [$c[0], $c[1]];
+            }
+        }
+
+        return $ra;
     }
 
     /**
@@ -165,6 +209,12 @@ final class BaiDoc
             ->orderBy('sort')->orderBy('id');
     }
 
+    /** Câu chấm được (bỏ câu hỏi mở: không chấm, không tính điểm). */
+    public static function cauDong(int $baiId): Builder
+    {
+        return self::cauHoi($baiId)->where('type', '!=', 'open');
+    }
+
     /** @return list<array<string, mixed>> */
     public static function danhSach(User $user): array
     {
@@ -172,7 +222,7 @@ final class BaiDoc
             ->limit(self::DANH_SACH_TOI_DA)->get(['id', 'title', 'kind', 'level', 'word_count']);
         $ids = $bai->pluck('id')->all();
         $soCau = $ids === [] ? collect() : DB::table('reading_questions')->whereIn('text_id', $ids)->where('status', 'published')
-            ->whereNull('deleted_at')->groupBy('text_id')->selectRaw('text_id, COUNT(*) AS n')->pluck('n', 'text_id');
+            ->whereNull('deleted_at')->where('type', '!=', 'open')->groupBy('text_id')->selectRaw('text_id, COUNT(*) AS n')->pluck('n', 'text_id');
         $tienDo = $ids === [] ? collect() : DB::table('reading_progress')->where('user_id', $user->id)->whereIn('text_id', $ids)->get()->keyBy('text_id');
 
         return $bai->map(function (stdClass $b) use ($soCau, $tienDo): array {
@@ -200,11 +250,26 @@ final class BaiDoc
                 'attribution' => $nguon->attribution ?? null, 'url' => $nguon->url ?? null,
             ],
             'source_url' => $b->source_url !== null ? (string) $b->source_url : null,
-            'questions' => self::cauHoi((int) $b->id)->get(['id', 'kind', 'type', 'question', 'answer', 'distractors', 'items'])
-                ->map(fn (stdClass $q) => [
-                    'id' => (int) $q->id, 'kind' => (string) $q->kind, 'question' => (string) $q->question, 'options' => self::luaChonDang($q),
-                    ...(self::dang($q) !== 'choice' ? ['type' => self::dang($q)] : []),
-                ])
+            // Đức–Anh đợt 4: chỉ có khi bài có (bài cũ không đổi JSON)
+            ...(($b->objective ?? null) !== null ? ['objective' => (string) $b->objective] : []),
+            ...(($b->minutes ?? null) !== null ? ['minutes' => (int) $b->minutes] : []),
+            ...(($b->glossary ?? null) !== null ? ['glossary' => json_decode((string) $b->glossary, true) ?: []] : []),
+            'questions' => self::cauHoi((int) $b->id)->get(['id', 'kind', 'type', 'question', 'answer', 'distractors', 'items', 'extra'])
+                ->map(function (stdClass $q) {
+                    $loai = self::dang($q);
+                    $e = self::extra($q);
+
+                    return [
+                        'id' => (int) $q->id, 'kind' => (string) $q->kind, 'question' => (string) $q->question, 'options' => self::luaChonDang($q),
+                        ...($loai !== 'choice' ? ['type' => $loai] : []),
+                        ...($loai === 'match' ? ['left' => array_column(self::capGhep($q), 0)] : []),
+                        ...($loai === 'open' ? [
+                            'sample' => ['de' => (string) ($e['sample_de'] ?? ''), 'en' => isset($e['sample_en']) ? (string) $e['sample_en'] : null],
+                            'criteria' => array_values(array_map('strval', is_array($e['criteria'] ?? null) ? $e['criteria'] : [])),
+                        ] : []),
+                        ...(is_string($e['opt_lang'] ?? null) ? ['opt_lang' => $e['opt_lang']] : []),
+                    ];
+                })
                 ->values()->all(),
             'read' => $td !== null && $td->read_at !== null, 'quiz' => self::diem($td),
         ];
@@ -236,7 +301,7 @@ final class BaiDoc
      */
     public static function cham(User $user, int $baiId, mixed $traLoi): array
     {
-        $kqCham = self::chamCauHoi(self::cauHoi($baiId)->get(['id', 'type', 'answer', 'distractors', 'items', 'evidence'])->keyBy('id'), $traLoi);
+        $kqCham = self::chamCauHoi(self::cauDong($baiId)->get(['id', 'type', 'answer', 'distractors', 'items', 'evidence', 'extra'])->keyBy('id'), $traLoi);
         $dung = $kqCham['correct'];
         $kq = $kqCham['results'];
 
@@ -302,8 +367,10 @@ final class BaiDoc
 
         foreach ($cau as $ma => $q) {
             $loai = self::dang($q);
+            $e = self::extra($q);
             $ok = match ($loai) {
                 'order' => $chon[$ma] === self::muc($q),
+                'match' => $chon[$ma] === array_column(self::capGhep($q), 1),
                 'gap' => in_array(self::chuanGap((string) $chon[$ma]), array_map(fn (string $v) => self::chuanGap($v), [(string) $q->answer, ...self::muc($q)]), true),
                 default => $chon[$ma] === (string) $q->answer,
             };
@@ -313,6 +380,11 @@ final class BaiDoc
                 'evidence' => $q->evidence !== null ? (string) $q->evidence : null,
                 ...($loai !== 'choice' ? ['type' => $loai] : []),
                 ...($loai === 'order' ? ['items' => self::muc($q)] : []),
+                // Đức–Anh đợt 4: lời giải thích câu "nicht", câu chứng minh từng mục, các cặp đúng
+                ...(is_string($e['note'] ?? null) ? ['note' => $e['note']] : []),
+                ...(in_array($loai, ['order', 'match'], true) && is_array($e['ev'] ?? null)
+                    ? ['evidences' => array_map(fn ($v) => is_string($v) ? $v : null, array_values($e['ev']))] : []),
+                ...($loai === 'match' ? ['pairs' => self::capGhep($q)] : []),
             ];
         }
 
@@ -329,7 +401,25 @@ final class BaiDoc
     {
         $loai = self::dang($q);
 
+        if ($loai === 'match') {
+            $cap = $t['pairs'] ?? null;
+
+            if (array_key_exists('choice', $t) || array_key_exists('order', $t) || ! is_array($cap) || ! array_is_list($cap)
+                || array_filter($cap, fn ($v) => ! is_string($v)) !== []) {
+                return null;
+            }
+            $a = $cap;
+            $b = array_column(self::capGhep($q), 1);
+            sort($a);
+            sort($b);
+
+            return $a === $b ? $cap : null;
+        }
+
         if ($loai === 'order') {
+            if (array_key_exists('pairs', $t)) {
+                return null;
+            }
             $thu = $t['order'] ?? null;
 
             if (array_key_exists('choice', $t) || ! is_array($thu) || ! array_is_list($thu) || array_filter($thu, fn ($v) => ! is_string($v)) !== []) {
@@ -346,7 +436,7 @@ final class BaiDoc
 
         $lc = is_string($t['choice'] ?? null) ? $t['choice'] : null;
 
-        if ($lc === null || array_key_exists('order', $t)) {
+        if ($lc === null || array_key_exists('order', $t) || array_key_exists('pairs', $t)) {
             return null;
         }
 
