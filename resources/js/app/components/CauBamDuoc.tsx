@@ -27,8 +27,12 @@ export function tachChu(cau: string): { chu: string; laTu: boolean }[] {
  * Câu tiếng Đức bấm từng chữ để tra (GET /tra-chu). Cả câu là một điểm dừng Tab; mũi tên trái/phải đi giữa các chữ,
  * Enter hay Space để tra. sauCau (vd bản dịch) nằm ngay dưới câu; bảng tra hiện sau đó, không chen giữa câu và bản dịch.
  */
-export function CauBamDuoc({ cau, className = '', sauCau }: { cau: string; className?: string; sauCau?: ReactNode }) {
+export function CauBamDuoc({ cau, className = '', sauCau, sang }: { cau: string; className?: string; sauCau?: ReactNode; sang?: [number, number] }) {
     const phan = tachChu(cau);
+    // Đức–Anh đợt 4: mảnh nằm trong [đầu, cuối) của sang thì tô sáng (câu chứng minh của bài đọc)
+    const dau: number[] = [];
+    phan.reduce((n, p) => (dau.push(n), n + p.chu.length), 0);
+    const trongSang = (i: number) => sang !== undefined && dau[i] < sang[1] && dau[i] + phan[i].chu.length > sang[0];
     const tu = phan.flatMap((p, i) => (p.laTu ? [i] : []));
     const [chon, setChon] = useState<number | null>(null);
     const [dungO, setDungO] = useState(tu[0] ?? 0);
@@ -59,14 +63,17 @@ export function CauBamDuoc({ cau, className = '', sauCau }: { cau: string; class
                                 aria-controls={chon === i ? panelId : undefined}
                                 onFocus={() => setDungO(i)}
                                 onClick={() => setChon(chon === i ? null : i)}
+                                data-sang={trongSang(i) || undefined}
                                 className={`rounded-sm underline decoration-ink-3 decoration-dotted underline-offset-4 transition-colors duration-200 hover:bg-tim-tint ${
-                                    chon === i ? 'bg-tim-tint decoration-tim' : ''
+                                    chon === i || trongSang(i) ? 'bg-tim-tint decoration-tim' : ''
                                 }`}
                             >
                                 {p.chu}
                             </button>
                         ) : (
-                            <span key={i}>{p.chu}</span>
+                            <span key={i} data-sang={trongSang(i) || undefined} className={trongSang(i) ? 'bg-tim-tint' : undefined}>
+                                {p.chu}
+                            </span>
                         ),
                     )}
                 </span>

@@ -24,15 +24,44 @@ export type BaiDocTomTat = {
 export type NguonDoc = { name: string; license: string | null; attribution: string | null; url: string | null };
 
 /** Loại câu hỏi khác chọn đáp án (việc từ, nghe, đọc B4); không có là chọn đáp án. */
-export type LoaiCauHoi = 'tfn' | 'order' | 'gap';
+export type LoaiCauHoi = 'tfn' | 'order' | 'gap' | 'match' | 'open';
 
 /** options: chọn đáp án là các lựa chọn; tfn là richtig, falsch, nicht; order là các câu đã xáo; gap rỗng. */
-export type CauHoiDoc = { id: number; kind: 'main' | 'detail'; question: string; options: string[]; type?: LoaiCauHoi };
+export type CauHoiDoc = {
+    id: number;
+    /** vocab: câu trắc nghiệm từ của bài (Đức–Anh đợt 4). */
+    kind: 'main' | 'detail' | 'vocab';
+    question: string;
+    /** match: các vế phải đã xáo; open: rỗng. */
+    options: string[];
+    type?: LoaiCauHoi;
+    /** match: các vế trái theo thứ tự. */
+    left?: string[];
+    /** open: bài mẫu và tiêu chí tự kiểm. */
+    sample?: { de: string; en: string | null };
+    criteria?: string[];
+    /** Tiếng của các lựa chọn (câu từ chọn nghĩa Anh: en); không có là de. */
+    opt_lang?: string;
+};
 
 /** Câu trả lời gửi lên: chuỗi (chọn đáp án, tfn, gap) hoặc thứ tự các câu (order). */
-export type TraLoiDoc = { question_id: number; choice: string } | { question_id: number; order: string[] };
+export type TraLoiDoc = { question_id: number; choice: string } | { question_id: number; order: string[] } | { question_id: number; pairs: string[] };
 
-export type KetQuaCauDoc = { question_id: number; correct: boolean; answer: string; evidence: string | null; type?: LoaiCauHoi; items?: string[] };
+export type KetQuaCauDoc = {
+    question_id: number;
+    correct: boolean;
+    answer: string;
+    evidence: string | null;
+    type?: LoaiCauHoi;
+    items?: string[];
+    /** Đức–Anh đợt 4: lời giải thích (câu "nicht"), câu chứng minh từng mục (order, match), các cặp đúng (match). */
+    note?: string;
+    evidences?: (string | null)[];
+    pairs?: [string, string][];
+};
+
+/** Một mục bảng từ của bài: focus là từ trọng tâm. */
+export type MucTuDoc = { de: string; en: string; def?: string; focus?: boolean };
 
 export type BaiDocChiTiet = Omit<BaiDocTomTat, 'questions'> & {
     intro: string | null;
@@ -40,6 +69,9 @@ export type BaiDocChiTiet = Omit<BaiDocTomTat, 'questions'> & {
     source: NguonDoc | null;
     source_url: string | null;
     questions: CauHoiDoc[];
+    objective?: string;
+    minutes?: number;
+    glossary?: MucTuDoc[];
 };
 
 export type KetQuaDoc = {

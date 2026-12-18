@@ -37,21 +37,41 @@ export function CauHoiTracNghiem({
     nop: guiDi,
     khiGo,
     khiNop,
+    khiXemDanChung,
+    khiLamLai,
 }: {
     cauHoi: CauHoiDoc[];
     lanTruoc: DiemDoc | null;
     nop: (answers: TraLoiDoc[]) => Promise<KetQuaTracNghiem>;
     khiGo: () => void;
     khiNop: (kq: KetQuaTracNghiem) => void;
+    /** Đức–Anh đợt 4: có thì cạnh mỗi câu chứng minh có nút "Xem trong bài" (bài đọc). */
+    khiXemDanChung?: (cau: string) => void;
+    khiLamLai?: () => void;
 }) {
     const id = useId();
     const [chon, setChon] = useState<Record<number, string>>({});
     // Câu sắp xếp: thứ tự đang xếp (chưa động tới thì là options)
     const [thuTu, setThuTu] = useState<Record<number, string[]>>({});
+    // Câu ghép: vế phải đã chọn cho từng vế trái (theo vị trí)
+    const [ghep, setGhep] = useState<Record<number, Record<number, string>>>({});
     const [ketQua, setKetQua] = useState<KetQuaTracNghiem | null>(null);
     const [dangNop, setDangNop] = useState(false);
     const [loiNop, setLoiNop] = useState<string | null>(null);
-    const du = cauHoi.every((q) => (q.type === 'order' ? true : q.type === 'gap' ? (chon[q.id] ?? '').trim() !== '' : chon[q.id] !== undefined));
+    const capCua = (q: CauHoiDoc) => (q.left ?? []).map((_, i) => ghep[q.id]?.[i] ?? '');
+    const ghepDu = (q: CauHoiDoc) => {
+        const ds = capCua(q);
+        return ds.every((v) => v !== '') && new Set(ds).size === ds.length;
+    };
+    const ghepTrung = (q: CauHoiDoc) => {
+        const ds = capCua(q).filter((v) => v !== '');
+        return new Set(ds).size !== ds.length;
+    };
+    const daTraLoi = (q: CauHoiDoc) =>
+        q.type === 'order' ? true : q.type === 'match' ? ghepDu(q) : q.type === 'gap' ? (chon[q.id] ?? '').trim() !== '' : chon[q.id] !== undefined;
+    const conLai = cauHoi.filter((q) => !daTraLoi(q)).length;
+    const du = conLai === 0;
+    const dauTuVung = cauHoi.findIndex((q) => q.kind === 'vocab');
     const thuTuCua = (q: CauHoiDoc) => thuTu[q.id] ?? q.options;
     const doiCho = (q: CauHoiDoc, i: number, j: number) =>
         setThuTu((cu) => {
@@ -67,7 +87,16 @@ export function CauHoiTracNghiem({
         setDangNop(true);
         setLoiNop(null);
         try {
-            const kq = await guiDi(cauHoi.map((q): TraLoiDoc => (q.type === 'order' ? { question_id: q.id, order: thuTuCua(q) } : { question_id: q.id, choice: chon[q.id] })));
+            const kq = await guiDi(
+                cauHoi.map(
+                    (q): TraLoiDoc =>
+                        q.type === 'order'
+                            ? { question_id: q.id, order: thuTuCua(q) }
+                            : q.type === 'match'
+                              ? { question_id: q.id, pairs: capCua(q) }
+                              : { question_id: q.id, choice: chon[q.id] },
+                ),
+            );
             setKetQua(kq);
             khiNop(kq);
         } catch (x) {
@@ -81,7 +110,9 @@ export function CauHoiTracNghiem({
     const lamLai = () => {
         setChon({});
         setThuTu({});
+        setGhep({});
         setKetQua(null);
+        khiLamLai?.();
         setLoiNop(null);
     };
 
@@ -96,6 +127,12 @@ export function CauHoiTracNghiem({
                     const kq = theoCau.get(q.id);
                     return (
                         <fieldset key={q.id} className="pb-4">
+                            {i === dauTuVung && (
+                                <div className="pt-4">
+                                    <h3 className="font-bold">{t('doc.tuVungTieuDe')}</h3>
+                                    <p className="text-label text-ink-2">{t('doc.tuVungHuongDan')}</p>
+                                </div>
+                            )}
                             <legend lang="de" className="float-left w-full px-1 pt-4 font-semibold">
                                 {so(i + 1)}. {q.type === 'gap' ? q.question.split(CHO_TRONG)[0] : q.question}
                                 {q.type === 'gap' && (
@@ -144,6 +181,33 @@ export function CauHoiTracNghiem({
                                             </li>
                                         ))}
                                     </ol>
+                                ) : q.type === 'match' ? (
+                                    <div className="space-y-2 px-1">
+                                        {(q.left ?? []).map((trai, vi) => (
+                                            <label key={trai} className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                                                <span lang="de" className="min-w-24 font-semibold">
+                                                    {trai}
+                                                </span>
+                                                <select
+                                                    value={ghep[q.id]?.[vi] ?? ''}
+                                                    disabled={ketQua !== null}
+                                                    onChange={(e) => setGhep((cu) => ({ ...cu, [q.id]: { ...(cu[q.id] ?? {}), [vi]: e.target.value } }))}
+                                                    lang="de"
+                                                    className="min-h-11 max-w-full min-w-0 flex-1 rounded-md border border-line-strong bg-paper px-2 disabled:bg-sunken"
+                                                >
+                                                    <option value="" lang="vi">
+                                                        {t('doc.ghepChon')}
+                                                    </option>
+                                                    {q.options.map((o) => (
+                                                        <option key={o} value={o}>
+                                                            {o}
+                                                        </option>
+                                                    ))}
+                                                </select>
+                                            </label>
+                                        ))}
+                                        {ghepTrung(q) && !ketQua && <p className="text-label text-danger-ink">{t('doc.ghepTrung')}</p>}
+                                    </div>
                                 ) : q.type === 'gap' ? null : (
                                     q.options.map((o) => (
                                         <label key={o} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-2 hover:bg-sunken has-disabled:cursor-default">
@@ -156,7 +220,7 @@ export function CauHoiTracNghiem({
                                                 onChange={() => setChon((cu) => ({ ...cu, [q.id]: o }))}
                                                 className="size-5 accent-tim"
                                             />
-                                            {q.type === 'tfn' ? <span>{t(NHAN_TFN[o] ?? 'doc.tfnKhongCo')}</span> : <span lang="de">{o}</span>}
+                                            {q.type === 'tfn' ? <span>{t(NHAN_TFN[o] ?? 'doc.tfnKhongCo')}</span> : <span lang={q.opt_lang ?? 'de'}>{o}</span>}
                                         </label>
                                     ))
                                 )}
@@ -164,12 +228,27 @@ export function CauHoiTracNghiem({
                             {kq && (
                                 <div className="mt-3 border-t border-line pt-3">
                                     <p className={`font-bold ${kq.correct ? 'text-success-ink' : 'text-danger-ink'}`}>{kq.correct ? t('doc.dung') : t('doc.chuaDung')}</p>
-                                    {kq.type === 'order' ? (
+                                    {kq.type === 'match' ? (
+                                        <div>
+                                            <p>{t('doc.capDung')}</p>
+                                            <ul className="pl-1" lang="de">
+                                                {(kq.pairs ?? []).map(([a, b], vi) => (
+                                                    <li key={a}>
+                                                        {a} → {b}
+                                                        {kq.evidences?.[vi] && <NutDanChung cau={kq.evidences[vi]} xem={khiXemDanChung} />}
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    ) : kq.type === 'order' ? (
                                         <div>
                                             <p>{t('doc.thuTuDung')}</p>
                                             <ol className="list-decimal pl-6" lang="de">
-                                                {(kq.items ?? []).map((c) => (
-                                                    <li key={c}>{c}</li>
+                                                {(kq.items ?? []).map((c, vi) => (
+                                                    <li key={c}>
+                                                        {c}
+                                                        {kq.evidences?.[vi] && <NutDanChung cau={kq.evidences[vi]} xem={khiXemDanChung} />}
+                                                    </li>
                                                 ))}
                                             </ol>
                                         </div>
@@ -178,12 +257,19 @@ export function CauHoiTracNghiem({
                                             {t('doc.dapAn')} {kq.type === 'tfn' ? <span>{t(NHAN_TFN[kq.answer] ?? 'doc.tfnKhongCo')}</span> : <span lang="de">{kq.answer}</span>}
                                         </p>
                                     )}
+                                    {kq.note && (
+                                        <p className="mt-1">
+                                            <span className="text-label text-ink-2">{t('doc.ghiChu')} </span>
+                                            <span lang="en">{kq.note}</span>
+                                        </p>
+                                    )}
                                     {kq.evidence && (
                                         <div className="mt-1">
                                             <span className="text-label text-ink-2">{t('doc.trongBai')}</span>
                                             <div lang="de">
                                                 <CauBamDuoc cau={kq.evidence} />
                                             </div>
+                                            <NutDanChung cau={kq.evidence} xem={khiXemDanChung} />
                                         </div>
                                     )}
                                 </div>
@@ -204,11 +290,24 @@ export function CauHoiTracNghiem({
                         {t('doc.lamLai')}
                     </button>
                 ) : (
-                    <button type="submit" disabled={!du || dangNop} className={NUT_CHINH}>
-                        {t('doc.nop')}
-                    </button>
+                    <div className="flex flex-wrap items-center gap-3">
+                        <button type="submit" disabled={!du || dangNop} className={NUT_CHINH}>
+                            {t('doc.nop')}
+                        </button>
+                        {conLai > 0 && <span className="text-label text-ink-2 tabular-nums">{t('doc.conLai', { n: so(conLai) })}</span>}
+                    </div>
                 )}
             </form>
         </section>
+    );
+}
+
+/** Nút "Xem trong bài" cạnh một câu chứng minh; không có hàm xem (nghe hiểu) thì không vẽ. */
+function NutDanChung({ cau, xem }: { cau: string; xem?: (cau: string) => void }) {
+    if (!xem) return null;
+    return (
+        <button type="button" onClick={() => xem(cau)} className="ml-2 inline-flex min-h-11 items-center text-label font-semibold text-ink underline underline-offset-2" lang="vi">
+            {t('doc.xemTrongBai')}
+        </button>
     );
 }
