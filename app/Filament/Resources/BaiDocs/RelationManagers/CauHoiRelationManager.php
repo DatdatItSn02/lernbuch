@@ -38,8 +38,10 @@ class CauHoiRelationManager extends RelationManager
         return $schema->columns(2)->components([
             Select::make('kind')->label('Dạng')->options(ReadingQuestion::DANG)->required()->default('detail')->selectablePlaceholder(false),
             TextInput::make('sort')->label('Thứ tự')->integer()->required()->default(0)->minValue(-30000)->maxValue(30000),
-            Select::make('type')->label('Loại')->options(ReadingQuestion::LOAI)->required()->default('choice')->selectablePlaceholder(false)->live()
-                ->columnSpanFull(),
+            // Đức–Anh đợt 4: ghép, câu hỏi mở chỉ có ở bài nhập; tạo mới chỉ bốn loại cũ, sửa dòng ghép, mở thì khoá ô Loại
+            Select::make('type')->label('Loại')->required()->default('choice')->selectablePlaceholder(false)->live()->columnSpanFull()
+                ->options(fn (?ReadingQuestion $record) => self::laNhap($record) ? ReadingQuestion::LOAI : array_intersect_key(ReadingQuestion::LOAI, array_flip(ReadingQuestion::LOAI_TAY)))
+                ->disabled(fn (?ReadingQuestion $record) => self::laNhap($record))->dehydrated(),
             Textarea::make('question')->label(fn (Get $get) => match ($get('type')) {
                 'tfn' => 'Câu khẳng định', 'order' => 'Lời dẫn', 'gap' => 'Câu có chỗ trống', default => 'Câu hỏi',
             })->required()->rows(2)->maxLength(300)->columnSpanFull()
@@ -65,15 +67,23 @@ class CauHoiRelationManager extends RelationManager
                         $fail($loi);
                     }
                 }]),
-            Textarea::make('items_order')->label('Các câu theo đúng thứ tự (mỗi dòng một câu, 3 đến 6 câu)')->rows(6)->columnSpanFull()
+            Textarea::make('items_order')->label('Các câu theo đúng thứ tự (mỗi dòng một câu, 3 đến 8 câu)')->rows(6)->columnSpanFull()
                 ->visible(fn (Get $get) => $get('type') === 'order')->required(fn (Get $get) => $get('type') === 'order')
                 ->rules([self::luatDang('items')]),
-            TagsInput::make('items_gap')->label('Đáp án khác cũng nhận (tối đa 3)')->columnSpanFull()
+            TagsInput::make('items_gap')->label('Đáp án khác cũng nhận (tối đa 5)')->columnSpanFull()
                 ->visible(fn (Get $get) => $get('type') === 'gap')
                 ->rules([self::luatDang('items')]),
-            TextInput::make('evidence')->label('Câu chứng minh trong bài')->maxLength(300)->columnSpanFull(),
+            TextInput::make('evidence')->label('Câu chứng minh trong bài')->maxLength(700)->columnSpanFull(),
+            Textarea::make('extra_hien')->label('Dữ liệu riêng (nhập bằng lệnh, chỉ đọc)')->rows(8)->columnSpanFull()->disabled()->dehydrated(false)
+                ->visible(fn (Get $get) => filled($get('extra_hien'))),
             QuyenNoiDung::oTrangThai()->default('draft'),
         ]);
+    }
+
+    /** Câu ghép, câu hỏi mở (chỉ có ở bài nhập): không đổi loại được. */
+    private static function laNhap(?ReadingQuestion $record): bool
+    {
+        return $record !== null && in_array($record->type, ['match', 'open'], true);
     }
 
     /** Lời dẫn mặc định của câu sắp xếp. */
@@ -107,7 +117,7 @@ class CauHoiRelationManager extends RelationManager
         if ($loai !== 'choice') {
             $d['distractors'] = [];
         }
-        unset($d['answer_tfn'], $d['items_order'], $d['items_gap']);
+        unset($d['answer_tfn'], $d['items_order'], $d['items_gap'], $d['extra_hien']);
 
         return $d;
     }
@@ -123,7 +133,10 @@ class CauHoiRelationManager extends RelationManager
         $loai = is_string($d['type'] ?? null) ? $d['type'] : 'choice';
         $muc = is_array($d['items'] ?? null) ? $d['items'] : [];
 
+        $extra = is_array($d['extra'] ?? null) ? $d['extra'] : (is_string($d['extra'] ?? null) ? json_decode($d['extra'], true) : null);
+
         return [...$d, 'type' => $loai, 'answer_tfn' => $loai === 'tfn' ? ($d['answer'] ?? null) : null,
+            'extra_hien' => is_array($extra) && $extra !== [] ? json_encode($extra, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) : null,
             'items_order' => $loai === 'order' ? implode("\n", $muc) : null, 'items_gap' => $loai === 'gap' ? $muc : []];
     }
 
@@ -132,7 +145,8 @@ class CauHoiRelationManager extends RelationManager
     {
         return fn (Get $get): Closure => function (string $attribute, mixed $value, Closure $fail) use ($get, $o): void {
             $d = self::veCot(['type' => $get('type'), 'question' => $get('question'), 'answer' => $get('answer'), 'answer_tfn' => $get('answer_tfn'),
-                'distractors' => $get('distractors'), 'items_order' => $get('items_order'), 'items_gap' => $get('items_gap')]);
+                'distractors' => $get('distractors'), 'items_order' => $get('items_order'), 'items_gap' => $get('items_gap'),
+                'extra' => json_decode((string) $get('extra_hien'), true)]);
             $loi = ReadingQuestion::loiDang($d);
 
             // Lỗi lựa chọn sai đã có luật riêng ở ô distractors

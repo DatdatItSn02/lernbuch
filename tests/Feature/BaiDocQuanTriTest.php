@@ -172,6 +172,25 @@ it('câu hỏi: lỗi theo loại báo đúng ô, không lưu', function (array 
     'order 2 câu' => [['type' => 'order', 'question' => 'Ordnen', 'items_order' => "a\nb"], 'items_order'],
     'order trùng' => [['type' => 'order', 'question' => 'Ordnen', 'items_order' => "a\nb\na"], 'items_order'],
     'gap không có ___' => [['type' => 'gap', 'question' => 'Anna kauft Brot.', 'answer' => 'Brot'], 'question'],
-    'gap 4 đáp án khác' => [['type' => 'gap', 'question' => 'Anna kauft ___ .', 'answer' => 'Brot', 'items_gap' => ['a', 'b', 'c', 'd']], 'items_gap'],
+    'gap 6 đáp án khác' => [['type' => 'gap', 'question' => 'Anna kauft ___ .', 'answer' => 'Brot', 'items_gap' => ['a', 'b', 'c', 'd', 'e', 'f']], 'items_gap'],
+    'tạo câu ghép bằng tay' => [['type' => 'match', 'question' => 'Ordnen Sie zu.'], 'type'],
     'tfn chưa chọn' => [['type' => 'tfn', 'question' => 'Anna kauft Milch.'], 'answer_tfn'],
 ]);
+
+it('Đức–Anh đợt 4: sửa trạng thái câu ghép thì extra còn nguyên, ô Loại khoá; form bài đọc có mục tiêu, thời lượng', function () {
+    $this->actingAs(nhanVien('content_reviewer'));
+    $bai = taoBaiDoc(['code' => 'lesen-t-01', 'glossary' => json_encode([['de' => 'a', 'en' => 'b']])]);
+    $cap = ['pairs' => [['Anna', 'kauft Brot'], ['Ben', 'kocht']], 'ev' => [null, null]];
+    $id = taoCauHoiDoc($bai, ['type' => 'match', 'question' => 'Ordnen Sie zu.', 'answer' => '', 'distractors' => '[]', 'evidence' => null,
+        'status' => 'draft', 'extra' => json_encode($cap)]);
+    $q = ReadingQuestion::query()->findOrFail($id);
+
+    bangCauHoi($bai)->mountTableAction('edit', $q)->assertTableActionDataSet(['type' => 'match']);
+    bangCauHoi($bai)->callTableAction('edit', $q, data: ['status' => 'published'])->assertHasNoTableActionErrors();
+
+    expect($q->refresh()->status)->toBe('published')->and($q->extra)->toBe($cap)->and($q->type)->toBe('match');
+
+    Livewire::test(EditBaiDoc::class, ['record' => $bai])->assertSee('1 mục')
+        ->fillForm(['objective' => 'Understand a shopping trip.', 'minutes' => 25])->call('save')->assertHasNoFormErrors();
+    expect(ReadingText::query()->findOrFail($bai)->only(['objective', 'minutes']))->toBe(['objective' => 'Understand a shopping trip.', 'minutes' => 25]);
+});

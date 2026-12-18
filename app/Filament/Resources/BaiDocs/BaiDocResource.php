@@ -17,6 +17,7 @@ use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
@@ -89,6 +90,12 @@ class BaiDocResource extends Resource
                 QuyenNoiDung::oGoi(),
                 QuyenNoiDung::oTrangThai()->default('draft')->live(),
                 TextInput::make('sort')->label('Thứ tự')->integer()->default(0)->required()->minValue(-100000)->maxValue(100000),
+                // Đức–Anh đợt 4: bài nhập bằng app:nhap-lernweb doc
+                TextInput::make('code')->label('Mã nhập')->disabled()->dehydrated(false)->visible(fn (?ReadingText $record) => $record?->code !== null),
+                TextInput::make('minutes')->label('Thời lượng (phút)')->integer()->minValue(1)->maxValue(240),
+                TextEntry::make('so_muc_tu')->label('Bảng từ')
+                    ->state(fn (?ReadingText $record) => is_array($record?->glossary) ? count($record->glossary).' mục (nhập bằng lệnh, không sửa ở đây)' : 'Không có'),
+                TextInput::make('objective')->label('Mục tiêu (tiếng Anh)')->maxLength(200)->columnSpanFull(),
             ]),
             Section::make('Nội dung')->schema([
                 TextInput::make('intro')->label('Dòng dẫn')->maxLength(BaiDoc::DAN_TOI_DA),
