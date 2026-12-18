@@ -14,7 +14,7 @@ trait GhiBang
     private const COT_NGAY = [
         'course_chapters' => 'published_at', 'grammar_lessons' => 'published_at', 'reading_texts' => 'published_at', 'reading_questions' => 'reviewed_at',
         'writing_tasks' => 'published_at', 'speaking_tasks' => 'published_at', 'speaking_sets' => 'published_at', 'speaking_sentences' => 'published_at',
-        'exam_sets' => 'published_at',
+        'exam_sets' => 'published_at', 'listening_clips' => 'published_at',
     ];
 
     /**

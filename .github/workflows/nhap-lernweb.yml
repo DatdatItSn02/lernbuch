@@ -12,7 +12,7 @@ on:
       goi:
         description: 'Gói dữ liệu'
         type: choice
-        options: [tu-vung, khoa-hoc, doc, viet, noi]
+        options: [tu-vung, khoa-hoc, doc, viet, noi, nghe]
         default: tu-vung
       che_do:
         description: 'chay-thu: chỉ kiểm; ghi: ghi vào database của web thật'
@@ -51,7 +51,7 @@ jobs:
           ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
           printf 'Host %s\n  ConnectTimeout 20\n  ServerAliveInterval 15\n  ServerAliveCountMax 8\n' "$SSH_HOST" >> ~/.ssh/config && chmod 600 ~/.ssh/config
       - name: Chép dữ liệu từ nhánh work/raw-lernweb (nếu có)
-        if: inputs.goi != 'doc' && inputs.goi != 'viet' && inputs.goi != 'noi'
+        if: inputs.goi != 'doc' && inputs.goi != 'viet' && inputs.goi != 'noi' && inputs.goi != 'nghe'
         run: |
           # Nhánh chỉ chứa raw_v7.tar.gz; chép lên và giải nén đè, giữ bản cũ ở raw_v7.cu
           if git fetch -q --depth 1 origin work/raw-lernweb 2>/dev/null; then
@@ -64,7 +64,7 @@ jobs:
             echo "Không có nhánh work/raw-lernweb: dùng raw_v7 đã có trên máy chủ" | tee -a /tmp/nhap-lernweb.log
           fi
       - name: Kiểm dữ liệu đã tải lên
-        if: inputs.goi != 'doc' && inputs.goi != 'viet' && inputs.goi != 'noi'
+        if: inputs.goi != 'doc' && inputs.goi != 'viet' && inputs.goi != 'noi' && inputs.goi != 'nghe'
         run: |
           if ! ssh "$SSH_USER@$SSH_HOST" 'test -f ~/lernbuch/shared/lernweb/lo-trinh/raw_v7/vocabulary_forms.json'; then
             { echo "✘ Chưa có ~/lernbuch/shared/lernweb/lo-trinh/raw_v7 trên máy chủ."

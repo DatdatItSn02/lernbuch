@@ -12,7 +12,7 @@ use RuntimeException;
 class NhapLernweb extends Command
 {
     protected $signature = 'app:nhap-lernweb
-        {goi : gói dữ liệu: tu-vung, khoa-hoc, doc, viet, noi}
+        {goi : gói dữ liệu: tu-vung, khoa-hoc, doc, viet, noi, nghe (nghe đọc khối khoá học trong database, thư mục không dùng)}
         {nguon : thư mục gói Lộ trình (có raw_v7/) hoặc chính raw_v7/}
         {--ghi : ghi vào database (không có thì chỉ chạy thử, in báo cáo)}
         {--ban-nhap : ghi nháp thay vì xuất bản}
@@ -33,6 +33,8 @@ class NhapLernweb extends Command
         // Gói noi (Đức–Anh đợt 6)
         // Đức–Anh đợt 8
         'de_luyen' => 'Đề luyện', 'phan_de_luyen' => 'Phần của đề luyện', 'bang_thi_noi' => 'Bảng điểm thi nói',
+        // Gói nghe (Đức–Anh đợt 7a)
+        'bai_nghe' => 'Bài nghe (nháp tới khi có âm thanh)', 'cau_nghe' => 'Câu bài nghe', 'noi_khoi' => 'Khối nối bài nghe', 'noi_bo' => 'Bộ câu hỏi nối bài nghe',
         'bo_de_noi' => 'Bộ đề nói', 'phan_noi' => 'Phần của bộ đề nói', 'de_noi_dai' => 'Đề nói dài', 'cau_doc_theo' => 'Câu đọc theo',
     ];
 

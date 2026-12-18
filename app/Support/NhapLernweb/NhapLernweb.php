@@ -10,8 +10,11 @@ use RuntimeException;
  */
 final class NhapLernweb
 {
-    /** @var array<string, class-string<GoiTuVung|GoiKhoaHoc|GoiDoc|GoiViet|GoiNoi>> */
-    public const GOI = ['tu-vung' => GoiTuVung::class, 'khoa-hoc' => GoiKhoaHoc::class, 'doc' => GoiDoc::class, 'viet' => GoiViet::class, 'noi' => GoiNoi::class];
+    /** @var array<string, class-string<GoiTuVung|GoiKhoaHoc|GoiDoc|GoiViet|GoiNoi|GoiNghe>> */
+    public const GOI = ['tu-vung' => GoiTuVung::class, 'khoa-hoc' => GoiKhoaHoc::class, 'doc' => GoiDoc::class, 'viet' => GoiViet::class, 'noi' => GoiNoi::class,
+        // Đức–Anh đợt 7a: đọc khối khoá học trong database (chạy sau khoa-hoc)
+        'nghe' => GoiNghe::class,
+    ];
 
     /** @param  array{ghi: bool, ban_nhap: bool, nguon_ma: string|null}  $tuyChon */
     public static function chay(string $goi, string $thuMuc, array $tuyChon): BaoCao
