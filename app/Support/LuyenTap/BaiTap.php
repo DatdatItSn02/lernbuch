@@ -10,6 +10,7 @@ use App\Support\DichMay\NguonDich;
 use App\Support\Goi\KhoaNoiDung;
 use App\Support\Hoc\HuyHieu;
 use App\Support\Hoc\LapLich;
+use App\Support\KhoaHocChuong;
 use App\Support\NoiDung;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Database\Query\JoinClause;
@@ -218,7 +219,7 @@ final class BaiTap
      * @param  array<string, mixed>|null  $goi  gói khi còn nội dung khoá (G4 tuần 1); null là không lọc
      * @return list<array<string, mixed>>
      */
-    public static function phien(User $user, array $boSlug, array $cap, bool $chiSai, int $n, bool $theoThuTu, ?array $goi = null): array
+    public static function phien(User $user, array $boSlug, array $cap, bool $chiSai, int $n, bool $theoThuTu, ?array $goi = null, int $boQua = 0): array
     {
         $n = max(self::N_TOI_THIEU, min(self::N_TOI_DA, $n));
         $q = self::cacCau()
@@ -247,6 +248,10 @@ final class BaiTap
 
         if ($theoBo) {
             $q->orderBy('exercise_sets.sort')->orderBy('exercise_sets.id')->orderBy('exercises.sort')->orderBy('exercises.id');
+
+            if ($boQua > 0) {
+                $q->offset($boQua);
+            }
         } else {
             $q->orderByRaw('CASE WHEN s.exercise_id IS NULL THEN 1 WHEN s.correct_streak = 0 THEN 0 WHEN s.correct_streak = 1 THEN 2 ELSE 3 END')
                 ->inRandomOrder();
@@ -634,6 +639,11 @@ final class BaiTap
                 'started_at' => intdiv($batDauMs, 1000),
                 'finished_at' => $xong,
             ]);
+
+            // Đức–Anh đợt 3: nộp một lượt làm bộ thì khối khoá học dùng bộ này thành đã xong
+            if ($boId !== null) {
+                KhoaHocChuong::xongTheoBo($user, (int) $boId, $xong);
+            }
 
             if (! $dongTu) {
                 self::ghiThongKeCau($user->id, $cham, $xong);

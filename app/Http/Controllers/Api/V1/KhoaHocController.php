@@ -1,0 +1,70 @@
+<?php
+
+namespace App\Http\Controllers\Api\V1;
+
+use App\Http\Controllers\Controller;
+use App\Support\Goi\Goi;
+use App\Support\KhoaHocChuong;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
+use stdClass;
+
+/** Khoá học theo chương (Đức–Anh đợt 3): danh sách, một chương, một phần, đánh dấu khối đã xong. */
+class KhoaHocController extends Controller
+{
+    public function index(Request $request): JsonResponse
+    {
+        $user = $this->nguoiDung($request);
+        $goi = Goi::khiKhoa($user);
+
+        return response()->json([
+            'data' => KhoaHocChuong::danhSach($goi),
+            'meta' => ['done' => (object) KhoaHocChuong::tienDo($user), 'next' => KhoaHocChuong::hocTiep($user, $goi)],
+        ]);
+    }
+
+    public function show(Request $request, string $ma): JsonResponse
+    {
+        $user = $this->nguoiDung($request);
+        $c = $this->chuong($request, $ma);
+
+        return response()->json(['data' => KhoaHocChuong::chuong($c), 'meta' => ['done' => KhoaHocChuong::daXong($user, (int) $c->id)]]);
+    }
+
+    public function phan(Request $request, string $ma, string $phan): JsonResponse
+    {
+        $user = $this->nguoiDung($request);
+        $c = $this->chuong($request, $ma);
+        $p = KhoaHocChuong::timPhan($c, $phan) ?? abort(404);
+
+        return response()->json(['data' => KhoaHocChuong::phan($c, $p), 'meta' => ['done' => KhoaHocChuong::daXong($user, (int) $c->id)]]);
+    }
+
+    public function xong(Request $request, string $ma, string $phan): JsonResponse
+    {
+        $user = $this->nguoiDung($request);
+        $hopLe = $request->validate([
+            'done' => ['required', 'boolean'],
+            'block' => ['sometimes', 'nullable', 'string', 'regex:/^B[0-9]{2}$/'],
+        ]);
+        $c = $this->chuong($request, $ma);
+        $p = KhoaHocChuong::timPhan($c, $phan) ?? abort(404);
+        $khoi = $hopLe['block'] ?? null;
+        $xong = (bool) $hopLe['done'];
+
+        if ($khoi === null && ! $xong) {
+            throw ValidationException::withMessages(['block' => __('validation.required', ['attribute' => 'block'])]);
+        }
+
+        return response()->json(['data' => ['done' => KhoaHocChuong::danhDau($user, $c, $p, $khoi, $xong)]]);
+    }
+
+    private function chuong(Request $request, string $ma): stdClass
+    {
+        $c = KhoaHocChuong::timChuong($ma) ?? abort(404);
+        KhoaHocChuong::chan(Goi::khiKhoa($this->nguoiDung($request)), $c);
+
+        return $c;
+    }
+}

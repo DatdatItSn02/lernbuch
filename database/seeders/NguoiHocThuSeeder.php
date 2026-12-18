@@ -168,7 +168,7 @@ class NguoiHocThuSeeder extends Seeder
                 }
 
                 if (in_array($i, self::TAI_KHOAN_TUAN_9, true)) {
-                    foreach (['user_settings', 'card_progress', 'user_card_notes', 'review_logs', 'study_sessions', 'user_daily_stats', 'exercise_runs', 'user_exercise_stats', 'user_lesson_progress'] as $bang) {
+                    foreach (['user_settings', 'card_progress', 'user_card_notes', 'review_logs', 'study_sessions', 'user_daily_stats', 'exercise_runs', 'user_exercise_stats', 'user_lesson_progress', 'user_block_progress'] as $bang) {
                         DB::table($bang)->where('user_id', $user->id)->delete();
                     }
                 }
@@ -302,6 +302,7 @@ class NguoiHocThuSeeder extends Seeder
         DB::table('support_messages')->whereIn('ticket_id', $yeuCau)->delete();
         DB::table('support_tickets')->whereIn('id', $yeuCau)->delete();
         DB::table('user_lesson_progress')->where('user_id', $user->id)->delete();
+        DB::table('user_block_progress')->where('user_id', $user->id)->delete();
     }
 
     /** Gói Premium cấp tay (50 lượt AI mỗi ngày, gói free chỉ 3): test trình duyệt hỏi AI nhiều lượt. */

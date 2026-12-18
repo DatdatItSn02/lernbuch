@@ -71,6 +71,8 @@ class BaiTapController extends Controller
             'on' => ['sometimes', 'boolean'],
             'n' => ['sometimes', 'integer', 'min:1', 'max:1000'],
             'thu_tu' => ['sometimes', 'boolean'],
+            // Đức–Anh đợt 3: bỏ qua bấy nhiêu câu đầu khi làm theo thứ tự (bộ dài hơn 60 câu)
+            'tu' => ['sometimes', 'integer', 'min:0', 'max:1000'],
         ]);
         $bo = array_values(array_unique(array_filter(array_map('trim', explode(',', (string) ($hopLe['bo'] ?? ''))), fn (string $s) => $s !== '')));
 
@@ -87,7 +89,7 @@ class BaiTapController extends Controller
         }
 
         $cau = BaiTap::phien($user, $bo, NoiDung::docCap($hopLe['cap'] ?? null), (bool) ($hopLe['on'] ?? false), (int) ($hopLe['n'] ?? 15),
-            (bool) ($hopLe['thu_tu'] ?? false), $goi);
+            (bool) ($hopLe['thu_tu'] ?? false), $goi, (int) ($hopLe['tu'] ?? 0));
 
         return response()->json(['data' => $cau]);
     }

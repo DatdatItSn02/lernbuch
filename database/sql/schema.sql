@@ -2346,3 +2346,13 @@ CREATE TABLE course_blocks (
   KEY ix_cblocks_updated_by (updated_by),
   KEY ix_cblocks_deleted_by (deleted_by)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Khối nội dung của phần khoá học';
+
+CREATE TABLE user_block_progress (
+  user_id     BIGINT UNSIGNED NOT NULL,
+  block_id    INT UNSIGNED NOT NULL,
+  chapter_id  SMALLINT UNSIGNED NOT NULL COMMENT 'chép từ khối, để đếm theo chương',
+  done_at     INT UNSIGNED NOT NULL,
+  PRIMARY KEY (user_id, block_id),
+  KEY ix_ubp_block (block_id),
+  KEY ix_ubp_chapter (chapter_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Khối khoá học đã xong';

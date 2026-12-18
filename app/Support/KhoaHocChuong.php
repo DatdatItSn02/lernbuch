@@ -1,0 +1,345 @@
+<?php
+
+namespace App\Support;
+
+use App\Http\Middleware\KhachXemThu;
+use App\Models\User;
+use App\Support\Ai\TuChoiAi;
+use App\Support\LuyenTap\BaiTap;
+use App\Support\LuyenTap\NguPhap;
+use Illuminate\Database\Query\Builder;
+use Illuminate\Support\Facades\DB;
+use stdClass;
+
+/**
+ * Khoá học theo chương (Đức–Anh đợt 3, docs/viec-de-en-dot-3.md mục 3): danh sách chương, một chương, một phần, đánh dấu khối
+ * đã xong (user_block_progress) và "Học tiếp". Chỉ chương đã xuất bản của khoá đã xuất bản; phần và khối bỏ dòng đã xoá mềm.
+ */
+final class KhoaHocChuong
+{
+    /** Chương đã xuất bản của khoá đã xuất bản, xếp theo cấp, thứ tự. */
+    public static function cacChuong(): Builder
+    {
+        return DB::table('course_chapters')->join('courses', 'courses.id', '=', 'course_chapters.course_id')
+            ->where('course_chapters.status', 'published')->whereNull('course_chapters.deleted_at')
+            ->where('courses.status', 'published')->whereNull('courses.deleted_at')
+            ->orderBy('course_chapters.level')->orderBy('course_chapters.sort')->orderBy('course_chapters.id');
+    }
+
+    public static function coChuong(): bool
+    {
+        return self::cacChuong()->exists();
+    }
+
+    /**
+     * Chương khoá với gói này: luật như KhoaNoiDung::moTheoGoi (bậc, rồi cấp trong quyền lợi levels). $goi null là mở hết.
+     *
+     * @param  array<string, mixed>|null  $goi
+     */
+    public static function khoa(?array $goi, object $c): bool
+    {
+        if ($goi === null || max(1, (int) $c->access_tier) <= max(1, (int) ($goi['tier'] ?? 1))) {
+            return false;
+        }
+
+        return ! in_array((int) $c->level, array_values(array_filter((array) ($goi['entitlements']['levels'] ?? []), 'is_int')), true);
+    }
+
+    /** @param array<string, mixed>|null $goi */
+    public static function chan(?array $goi, object $c): void
+    {
+        if (self::khoa($goi, $c)) {
+            throw new TuChoiAi('can_goi', 403, ['kind' => 'chapter', 'need' => 'premium']);
+        }
+    }
+
+    /**
+     * @param  array<string, mixed>|null  $goi
+     * @return array{chapters: list<array<string, mixed>>, routes: list<array{id: string, theme: string}>}
+     */
+    public static function danhSach(?array $goi): array
+    {
+        $dong = self::cacChuong()->get(self::COT);
+        $soKhoi = DB::table('course_blocks')->whereNull('deleted_at')->whereIn('chapter_id', $dong->pluck('id')->all())
+            ->groupBy('chapter_id')->selectRaw('chapter_id, COUNT(*) AS n')->pluck('n', 'chapter_id');
+        $tuyen = [];
+        $ds = [];
+
+        foreach ($dong as $c) {
+            $meta = self::meta($c);
+            $maTuyen = [];
+
+            foreach (is_array($meta['routes'] ?? null) ? $meta['routes'] : [] as $r) {
+                if (is_array($r) && is_string($r['id'] ?? null)) {
+                    $maTuyen[] = $r['id'];
+                    $tuyen[$r['id']] ??= ['id' => $r['id'], 'theme' => (string) ($r['theme'] ?? '')];
+                }
+            }
+
+            $ds[] = [
+                ...self::dau($c, $meta),
+                'routes' => array_values(array_unique($maTuyen)),
+                'blocks' => (int) ($soKhoi[$c->id] ?? 0),
+                ...(self::khoa($goi, $c) ? ['locked' => true] : []),
+            ];
+        }
+
+        ksort($tuyen, SORT_STRING);
+
+        return ['chapters' => $ds, 'routes' => array_values($tuyen)];
+    }
+
+    /** @return array<string, int> mã chương → số khối đã xong (chỉ khối còn tồn tại) */
+    public static function tienDo(User $u): array
+    {
+        if (KhachXemThu::la($u)) {
+            return [];
+        }
+
+        return DB::table('user_block_progress as p')->join('course_blocks as b', 'b.id', '=', 'p.block_id')
+            ->join('course_chapters as c', 'c.id', '=', 'p.chapter_id')
+            ->where('p.user_id', $u->id)->whereNull('b.deleted_at')
+            ->groupBy('c.code')->selectRaw('c.code AS ma, COUNT(*) AS n')->pluck('n', 'ma')
+            ->map(fn ($n) => (int) $n)->all();
+    }
+
+    /** Một chương đã xuất bản theo mã; không thấy thì null. */
+    public static function timChuong(string $ma): ?stdClass
+    {
+        return self::cacChuong()->where('course_chapters.code', $ma)->orderBy('courses.sort')->first(self::COT);
+    }
+
+    /** @return array<string, mixed> */
+    public static function chuong(stdClass $c): array
+    {
+        $meta = self::meta($c);
+        $phan = self::cacPhan((int) $c->id)->get();
+        $khoi = DB::table('course_blocks')->where('chapter_id', $c->id)->whereNull('deleted_at')->orderBy('sort')->orderBy('id')
+            ->get(['section_id', 'code', 'kind', 'title_de', 'title_en'])->groupBy('section_id');
+        [$truoc, $sau] = self::lienKe($c);
+
+        return [
+            ...self::dau($c, $meta),
+            'grammar' => array_values(array_filter(is_array($meta['grammar'] ?? null) ? $meta['grammar'] : [], 'is_string')),
+            'prev' => $truoc, 'next' => $sau,
+            'sections' => $phan->map(fn ($p) => [
+                ...self::dauPhan($p),
+                'blocks' => ($khoi[$p->id] ?? collect())->map(fn ($k) => [
+                    'code' => (string) $k->code, 'kind' => (string) $k->kind, 'title_de' => (string) $k->title_de, 'title_en' => $k->title_en,
+                ])->values()->all(),
+            ])->values()->all(),
+        ];
+    }
+
+    /** Một phần của chương theo mã cuối (S01); không thấy thì null. */
+    public static function timPhan(stdClass $c, string $phan): ?stdClass
+    {
+        return self::cacPhan((int) $c->id)->where('code', "{$c->code}.{$phan}")->first();
+    }
+
+    /** @return array<string, mixed> */
+    public static function phan(stdClass $c, stdClass $p): array
+    {
+        $khoi = DB::table('course_blocks')->where('section_id', $p->id)->whereNull('deleted_at')->orderBy('sort')->orderBy('id')
+            ->get(['code', 'kind', 'title_de', 'title_en', 'body', 'visibility', 'grammar_lesson_id', 'exercise_set_id', 'topic_id']);
+        $bai = NguPhap::cacBai()->whereIn('id', $khoi->pluck('grammar_lesson_id')->filter()->unique()->values()->all())
+            ->get(['id', 'slug', 'title'])->keyBy('id');
+        $bo = BaiTap::cacBo()->whereIn('id', $khoi->pluck('exercise_set_id')->filter()->unique()->values()->all())
+            ->get(['id', 'slug', 'item_count'])->keyBy('id');
+        $chuDe = NoiDung::cacChuDe()->whereIn('id', $khoi->pluck('topic_id')->filter()->unique()->values()->all())
+            ->get(['id', 'slug', 'name_vi', 'name_en'])->keyBy('id');
+        $cacPhan = self::cacPhan((int) $c->id)->get(['id', 'code', 'title_de'])->values();
+        $i = $cacPhan->search(fn ($x) => (int) $x->id === (int) $p->id);
+        $ganPhan = fn ($x) => $x === null ? null : ['section' => self::maCuoi((string) $x->code), 'title_de' => (string) $x->title_de];
+
+        return [
+            'chapter' => ['code' => (string) $c->code, 'level' => (int) $c->level, 'title_de' => (string) $c->title_de, 'title_en' => $c->title_en],
+            ...self::dauPhan($p),
+            'intro' => $p->intro,
+            'blocks' => $khoi->map(function ($k) use ($bai, $bo, $chuDe) {
+                $b = $k->grammar_lesson_id !== null ? $bai->get($k->grammar_lesson_id) : null;
+                $s = $k->exercise_set_id !== null ? $bo->get($k->exercise_set_id) : null;
+                $t = $k->topic_id !== null ? $chuDe->get($k->topic_id) : null;
+
+                return [
+                    'code' => (string) $k->code, 'kind' => (string) $k->kind, 'title_de' => (string) $k->title_de, 'title_en' => $k->title_en,
+                    'body' => $k->body,
+                    ...($k->visibility === 'after_submit' ? ['hidden' => true] : []),
+                    ...($b !== null ? ['lesson' => ['slug' => (string) $b->slug, 'title' => (string) $b->title]] : []),
+                    ...($s !== null ? ['set' => ['slug' => (string) $s->slug, 'items' => (int) $s->item_count]] : []),
+                    ...($t !== null ? ['topic' => NoiDung::tenGon($t)] : []),
+                ];
+            })->values()->all(),
+            'prev' => $i === false || $i === 0 ? null : $ganPhan($cacPhan->get($i - 1)),
+            'next' => $i === false ? null : $ganPhan($cacPhan->get($i + 1)),
+        ];
+    }
+
+    /** @return list<string> mã đầy đủ của các khối đã xong trong chương */
+    public static function daXong(User $u, int $chuongId): array
+    {
+        if (KhachXemThu::la($u)) {
+            return [];
+        }
+
+        return DB::table('user_block_progress as p')->join('course_blocks as b', 'b.id', '=', 'p.block_id')
+            ->where('p.user_id', $u->id)->where('p.chapter_id', $chuongId)->whereNull('b.deleted_at')
+            ->orderBy('b.code')->pluck('b.code')->map(fn ($x) => (string) $x)->all();
+    }
+
+    /**
+     * Đánh dấu (hay bỏ) một khối; không nêu khối thì đánh dấu mọi khối không có bộ bài tập của phần. Khối lạ: 404.
+     *
+     * @return list<string>
+     */
+    public static function danhDau(User $u, stdClass $c, stdClass $p, ?string $khoi, bool $xong): array
+    {
+        $q = DB::table('course_blocks')->where('section_id', $p->id)->whereNull('deleted_at');
+        $ids = $khoi !== null
+            ? $q->where('code', "{$p->code}.{$khoi}")->pluck('id')->all()
+            : $q->whereNull('exercise_set_id')->pluck('id')->all();
+
+        if ($khoi !== null && $ids === []) {
+            abort(404);
+        }
+
+        if (KhachXemThu::la($u)) {
+            return [];
+        }
+
+        if ($xong) {
+            $luc = now()->getTimestamp();
+            DB::table('user_block_progress')->insertOrIgnore(array_map(
+                fn ($id) => ['user_id' => $u->id, 'block_id' => (int) $id, 'chapter_id' => (int) $c->id, 'done_at' => $luc],
+                $ids,
+            ));
+        } else {
+            DB::table('user_block_progress')->where('user_id', $u->id)->whereIn('block_id', $ids)->delete();
+        }
+
+        return self::daXong($u, (int) $c->id);
+    }
+
+    /** Nộp một lượt làm bộ: mọi khối dùng bộ này thành đã xong (đánh dấu lần hai giữ lúc cũ). */
+    public static function xongTheoBo(User $u, int $boId, int $luc): void
+    {
+        if (KhachXemThu::la($u)) {
+            return;
+        }
+
+        $dong = DB::table('course_blocks')->where('exercise_set_id', $boId)->whereNull('deleted_at')->get(['id', 'chapter_id']);
+
+        if ($dong->isNotEmpty()) {
+            DB::table('user_block_progress')->insertOrIgnore($dong->map(fn ($k) => [
+                'user_id' => $u->id, 'block_id' => (int) $k->id, 'chapter_id' => (int) $k->chapter_id, 'done_at' => $luc,
+            ])->all());
+        }
+    }
+
+    /**
+     * Phần nên học tiếp: từ chương của khối đánh dấu gần nhất, phần đầu tiên còn khối chưa xong; chương đó xong rồi thì sang chương
+     * kế mở được. Chưa đánh dấu gì, hay đã hết: null.
+     *
+     * @param  array<string, mixed>|null  $goi
+     * @return array{chapter: string, section: string, title_de: string, title_en: string|null}|null
+     */
+    public static function hocTiep(User $u, ?array $goi): ?array
+    {
+        if (KhachXemThu::la($u)) {
+            return null;
+        }
+
+        $cuoi = DB::table('user_block_progress as p')->join('course_blocks as b', 'b.id', '=', 'p.block_id')
+            ->where('p.user_id', $u->id)->whereNull('b.deleted_at')
+            ->orderByDesc('p.done_at')->orderByDesc('p.block_id')->value('p.chapter_id');
+
+        if ($cuoi === null) {
+            return null;
+        }
+
+        $chuong = self::cacChuong()->get(['course_chapters.id', 'course_chapters.code', 'course_chapters.level', 'course_chapters.access_tier'])->values();
+        $vt = $chuong->search(fn ($c) => (int) $c->id === (int) $cuoi);
+
+        if ($vt === false) {
+            return null;
+        }
+
+        $con = $chuong->slice($vt)->reject(fn ($c) => self::khoa($goi, $c))->values();
+
+        if ($con->isEmpty()) {
+            return null;
+        }
+
+        $thuTu = $con->pluck('id')->map(fn ($id) => (int) $id)->flip();
+        $dong = DB::table('course_blocks as b')->join('course_sections as s', 's.id', '=', 'b.section_id')
+            ->leftJoin('user_block_progress as p', fn ($j) => $j->on('p.block_id', '=', 'b.id')->where('p.user_id', '=', $u->id))
+            ->whereIn('b.chapter_id', $con->pluck('id')->all())->whereNull('b.deleted_at')->whereNull('s.deleted_at')->whereNull('p.block_id')
+            ->get(['b.chapter_id', 's.id', 's.code', 's.title_de', 's.title_en', 's.sort'])
+            ->sortBy(fn ($r) => [$thuTu[(int) $r->chapter_id], (int) $r->sort, (int) $r->id])->first();
+
+        if ($dong === null) {
+            return null;
+        }
+
+        $ma = explode('.', (string) $dong->code);
+
+        return ['chapter' => $ma[0], 'section' => $ma[1] ?? '', 'title_de' => (string) $dong->title_de, 'title_en' => $dong->title_en];
+    }
+
+    public static function maCuoi(string $code): string
+    {
+        $p = explode('.', $code);
+
+        return (string) end($p);
+    }
+
+    private const COT = [
+        'course_chapters.id', 'course_chapters.code', 'course_chapters.level', 'course_chapters.sublevel', 'course_chapters.title_de',
+        'course_chapters.title_en', 'course_chapters.title_vi', 'course_chapters.hours', 'course_chapters.meta', 'course_chapters.access_tier',
+        'course_chapters.course_id', 'course_chapters.sort',
+    ];
+
+    private static function cacPhan(int $chuongId): Builder
+    {
+        return DB::table('course_sections')->where('chapter_id', $chuongId)->whereNull('deleted_at')->orderBy('sort')->orderBy('id');
+    }
+
+    /** @return array<string, mixed> */
+    private static function meta(stdClass $c): array
+    {
+        $m = json_decode((string) $c->meta, true);
+
+        return is_array($m) ? $m : [];
+    }
+
+    /**
+     * @param  array<string, mixed>  $meta
+     * @return array<string, mixed>
+     */
+    private static function dau(stdClass $c, array $meta): array
+    {
+        return [
+            'code' => (string) $c->code, 'level' => (int) $c->level, 'sublevel' => $c->sublevel, 'title_de' => (string) $c->title_de,
+            'title_en' => $c->title_en, 'title_vi' => $c->title_vi, 'hours' => $c->hours !== null ? (int) $c->hours : null,
+            'theme' => is_string($meta['theme'] ?? null) ? $meta['theme'] : null,
+        ];
+    }
+
+    /** @return array<string, mixed> */
+    private static function dauPhan(stdClass $p): array
+    {
+        return [
+            'code' => (string) $p->code, 'kind' => (string) $p->kind, 'lesson_code' => $p->lesson_code,
+            'title_de' => (string) $p->title_de, 'title_en' => $p->title_en,
+        ];
+    }
+
+    /** @return array{0: string|null, 1: string|null} mã chương liền trước, liền sau trong cùng khoá */
+    private static function lienKe(stdClass $c): array
+    {
+        $ma = self::cacChuong()->where('course_chapters.course_id', $c->course_id)->pluck('course_chapters.code')->map(fn ($x) => (string) $x)->values();
+        $i = $ma->search((string) $c->code);
+
+        return $i === false ? [null, null] : [$ma->get($i - 1), $ma->get($i + 1)];
+    }
+}

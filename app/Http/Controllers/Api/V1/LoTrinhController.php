@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Support\KhoaHoc;
+use App\Support\KhoaHocChuong;
 use App\Support\LoTrinh\LoTrinh;
 use App\Support\Nghe\BaiNghe;
 use Illuminate\Http\JsonResponse;
@@ -19,7 +20,8 @@ class LoTrinhController extends Controller
 {
     public function index(Request $request): JsonResponse
     {
-        return response()->json(['data' => LoTrinh::choApi($this->nguoiDung($request))]);
+        // Đức–Anh đợt 3: meta.chapters để màn Lộ trình hiện link sang Khoá học
+        return response()->json(['data' => LoTrinh::choApi($this->nguoiDung($request)), 'meta' => ['chapters' => KhoaHocChuong::coChuong()]]);
     }
 
     public function show(Request $request, string $id): JsonResponse

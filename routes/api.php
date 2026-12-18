@@ -16,6 +16,7 @@ use App\Http\Controllers\Api\V1\DonController;
 use App\Http\Controllers\Api\V1\DongTuController;
 use App\Http\Controllers\Api\V1\GoiController;
 use App\Http\Controllers\Api\V1\HocController;
+use App\Http\Controllers\Api\V1\KhoaHocController;
 use App\Http\Controllers\Api\V1\LienHeController;
 use App\Http\Controllers\Api\V1\LoiMayController;
 use App\Http\Controllers\Api\V1\LoTrinhController;
@@ -147,6 +148,11 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     Route::get('ngu-phap', [NguPhapController::class, 'index']);
     Route::get('ngu-phap/{slug}', [NguPhapController::class, 'show'])->where('slug', '[A-Za-z0-9-]{1,160}')->middleware('goi:grammar');
     Route::put('ngu-phap/{slug}/da-doc', [NguPhapController::class, 'daDoc'])->where('slug', '[A-Za-z0-9-]{1,160}')->middleware('goi:grammar');
+    // Đức–Anh đợt 3: khoá học theo chương
+    Route::get('khoa-hoc', [KhoaHocController::class, 'index']);
+    Route::get('khoa-hoc/{ma}', [KhoaHocController::class, 'show'])->where('ma', 'K[0-9]{2,3}');
+    Route::get('khoa-hoc/{ma}/{phan}', [KhoaHocController::class, 'phan'])->where(['ma' => 'K[0-9]{2,3}', 'phan' => 'S[0-9]{2}']);
+    Route::put('khoa-hoc/{ma}/{phan}/xong', [KhoaHocController::class, 'xong'])->where(['ma' => 'K[0-9]{2,3}', 'phan' => 'S[0-9]{2}'])->middleware('throttle:120,1,khoa-hoc');
     Route::get('bai-tap', [BaiTapController::class, 'index']);
     Route::get('so-tay/cau-sai', [BaiTapController::class, 'cauSai']);
     Route::put('bai-tap/cau/{id}/da-hieu', [BaiTapController::class, 'daHieu'])->whereNumber('id');

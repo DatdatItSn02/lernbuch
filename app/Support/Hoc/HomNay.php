@@ -8,6 +8,7 @@ use App\Models\UserSetting;
 use App\Support\Goi\Goi;
 use App\Support\Goi\KhoaNoiDung;
 use App\Support\KhoaHoc;
+use App\Support\KhoaHocChuong;
 use App\Support\LoTrinh\LoTrinh;
 use App\Support\LuyenTap\BaiTap;
 use App\Support\NoiDung;
@@ -53,6 +54,8 @@ final class HomNay
         $ngayHoc = $caiDat['study_days'];
         $meo = KhachXemThu::la($user) ? null : KyNangYeu::cua($user);
         $loTrinh = LoTrinh::homNay($user);
+        // Đức–Anh đợt 3: lối vào khoá học theo chương, chỉ có khi đã có chương xuất bản
+        $khoaHoc = KhachXemThu::la($user) || ! KhoaHocChuong::coChuong() ? null : ['next' => KhoaHocChuong::hocTiep($user, Goi::khiKhoa($user))];
 
         return [
             'date' => self::ngay($homNay, $tz),
@@ -91,6 +94,7 @@ final class HomNay
             ...($meo !== null ? ['skill_tip' => $meo] : []),
             // G5 tuần 9: lộ trình học, chỉ có khi nhánh đang dùng có module
             ...($loTrinh !== null ? ['path' => $loTrinh] : []),
+            ...($khoaHoc !== null ? ['course' => $khoaHoc] : []),
         ];
     }
 
