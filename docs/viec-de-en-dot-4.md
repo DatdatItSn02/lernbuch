@@ -21,15 +21,15 @@ Sau đợt này người dùng nhập được 100 bài đọc A1 đến B2 (2.4
 
 | # | Việc | Sửa | Đọc làm mẫu | Test |
 | --- | --- | --- | --- | --- |
-| 0 | `git fetch -q origin && git rebase origin/main`. Sửa dòng của mình trong `docs/phoi-hop.md` (việc đợt 4, file giữ thêm ở mục 7) | `docs/phoi-hop.md` | | |
-| 1 | A: migration, `schema.sql`, hai model | `database/migrations/2027_05_04_000001_doc_lernweb.php` (mới), `database/sql/schema.sql` (hai bảng `reading_texts`, `reading_questions`), `app/Models/ReadingText.php` (dòng 34, 37), `ReadingQuestion.php` (hằng ở dòng 33 đến 50, `loiDang` 68, hook lưu 137 đến 158) | `2027_04_20_000001_khoa_hoc_chuong.php` (thêm cột có `after`) | CI so schema; sửa hai ca ở `BaiDocDangCauHoiTest.php` (dòng 43, 49) và thêm ca `match`, `open` |
-| 2 | B: máy chủ nhận dạng `match`, `open`, câu từ vựng; chấm; API. **Đẩy lần 1** | `app/Support/Doc/BaiDoc.php` (`luaChonDang` 97, `chuanGap` 120, `cauHoi` 162, `danhSach` 169, `chiTiet` 190, `cham` 237, `chamCauHoi` 266, `docTraLoi` 328), `BaiDocController.php` (dòng 44) | | `tests/Feature/BaiDocLernwebTest.php` (mới; helper `taoBaiDoc`, `taoCauHoiDoc` ở `tests/Pest.php` 372, 385) |
-| 3 | C: gói `doc` của `app:nhap-lernweb`, mẫu test, workflow, tài liệu nhập. **Đẩy lần 2** | `app/Support/NhapLernweb/{GoiDoc,ChuyenBaiDoc,GhiBang}.php` (mới), `GoiKhoaHoc.php` (cắt `ghiBang` sang trait), `NhapLernweb.php` (dòng 13, 14), `NguonMacDinh.php` (dòng 17), `app/Console/Commands/NhapLernweb.php` (dòng 24), `tests/fixtures/lernweb/lesen/lesen.json` (mới), `.github/workflows/nhap-lernweb.yml`, `docs/nhap-noi-dung.md` | `GoiKhoaHoc::chay` | `tests/Unit/ChuyenBaiDocLernwebTest.php`, `tests/Feature/NhapLernwebDocTest.php` (mới; helper `nhapGoiLw` ở `NhapLernwebKhoaHocTest.php` dòng 18) |
-| 4 | D1: kiểu dữ liệu và component câu hỏi | `resources/js/app/lib/doc.ts`, `components/CauHoiTracNghiem.tsx` (214 dòng, đọc cả file), `i18n/vi.ts`, `en.ts` (cuối nhóm `doc`) | | thêm ca vào `screens/doc/BaiDoc.test.tsx` |
-| 5 | D2: màn bài đọc. **Đẩy lần 3** | `screens/doc/BaiDoc.tsx` (`DocBai` 63 đến 140), `screens/doc/CauHoiMo.tsx` (mới), `components/CauBamDuoc.tsx` (thêm một prop, dòng 30 đến 73) | | `BaiDoc.test.tsx`; chạy lại `screens/nghe` (dùng chung component) |
-| 6 | E: quản trị | `app/Filament/Resources/BaiDocs/BaiDocResource.php` (dòng 78 đến 95), `RelationManagers/CauHoiRelationManager.php` (dòng 39 đến 74, `veCot` 86, `tuCot` 120) | | một ca ở `BaiDocQuanTriTest.php` |
-| 7 | F: test trình duyệt | `tests/e2e/doc-lernweb.spec.ts` (mới), `.github/scripts/web-checks.sh` (dòng 26), `NguoiHocThuSeeder.php` (dòng 47, 115, 218), `NguoiHocThuSeederTest.php` | `tests/e2e/khoa-hoc.spec.ts` (83 dòng) | chính nó |
-| 8 | Đếm trên dữ liệu thật (mục 6), kiểm chung, tài liệu (mục 7). **Đẩy lần 4**, báo người dùng (mục 8) | | | |
+| 0 ✅ | `git fetch -q origin && git rebase origin/main`. Sửa dòng của mình trong `docs/phoi-hop.md` (việc đợt 4, file giữ thêm ở mục 7) | `docs/phoi-hop.md` | | |
+| 1 ✅ | A: migration, `schema.sql`, hai model | `database/migrations/2027_05_04_000001_doc_lernweb.php` (mới), `database/sql/schema.sql` (hai bảng `reading_texts`, `reading_questions`), `app/Models/ReadingText.php` (dòng 34, 37), `ReadingQuestion.php` (hằng ở dòng 33 đến 50, `loiDang` 68, hook lưu 137 đến 158) | `2027_04_20_000001_khoa_hoc_chuong.php` (thêm cột có `after`) | CI so schema; sửa hai ca ở `BaiDocDangCauHoiTest.php` (dòng 43, 49) và thêm ca `match`, `open` |
+| 2 ✅ | B: máy chủ nhận dạng `match`, `open`, câu từ vựng; chấm; API. **Đẩy lần 1** | `app/Support/Doc/BaiDoc.php` (`luaChonDang` 97, `chuanGap` 120, `cauHoi` 162, `danhSach` 169, `chiTiet` 190, `cham` 237, `chamCauHoi` 266, `docTraLoi` 328), `BaiDocController.php` (dòng 44) | | `tests/Feature/BaiDocLernwebTest.php` (mới; helper `taoBaiDoc`, `taoCauHoiDoc` ở `tests/Pest.php` 372, 385) |
+| 3 ✅ | C: gói `doc` của `app:nhap-lernweb`, mẫu test, workflow, tài liệu nhập. **Đẩy lần 2** | `app/Support/NhapLernweb/{GoiDoc,ChuyenBaiDoc,GhiBang}.php` (mới), `GoiKhoaHoc.php` (cắt `ghiBang` sang trait), `NhapLernweb.php` (dòng 13, 14), `NguonMacDinh.php` (dòng 17), `app/Console/Commands/NhapLernweb.php` (dòng 24), `tests/fixtures/lernweb/lesen/lesen.json` (mới), `.github/workflows/nhap-lernweb.yml`, `docs/nhap-noi-dung.md` | `GoiKhoaHoc::chay` | `tests/Unit/ChuyenBaiDocLernwebTest.php`, `tests/Feature/NhapLernwebDocTest.php` (mới; helper `nhapGoiLw` ở `NhapLernwebKhoaHocTest.php` dòng 18) |
+| 4 ✅ | D1: kiểu dữ liệu và component câu hỏi | `resources/js/app/lib/doc.ts`, `components/CauHoiTracNghiem.tsx` (214 dòng, đọc cả file), `i18n/vi.ts`, `en.ts` (cuối nhóm `doc`) | | thêm ca vào `screens/doc/BaiDoc.test.tsx` |
+| 5 ✅ | D2: màn bài đọc. **Đẩy lần 3** | `screens/doc/BaiDoc.tsx` (`DocBai` 63 đến 140), `screens/doc/CauHoiMo.tsx` (mới), `components/CauBamDuoc.tsx` (thêm một prop, dòng 30 đến 73) | | `BaiDoc.test.tsx`; chạy lại `screens/nghe` (dùng chung component) |
+| 6 ✅ | E: quản trị | `app/Filament/Resources/BaiDocs/BaiDocResource.php` (dòng 78 đến 95), `RelationManagers/CauHoiRelationManager.php` (dòng 39 đến 74, `veCot` 86, `tuCot` 120) | | một ca ở `BaiDocQuanTriTest.php` |
+| 7 ✅ | F: test trình duyệt | `tests/e2e/doc-lernweb.spec.ts` (mới), `.github/scripts/web-checks.sh` (dòng 26), `NguoiHocThuSeeder.php` (dòng 47, 115, 218), `NguoiHocThuSeederTest.php` | `tests/e2e/khoa-hoc.spec.ts` (83 dòng) | chính nó |
+| 8 ✅ | Đếm trên dữ liệu thật (mục 6), kiểm chung, tài liệu (mục 7). **Đẩy lần 4**, báo người dùng (mục 8) | | | |
 
 **Không làm đợt này:** lịch học 20 tuần và `review_ids`; lưu câu trả lời mở lên máy chủ; AI chấm câu mở; nối bảng từ của bài với thẻ từ vựng; file nhập JSON `lernbuch-import` nhận dạng `match`, `open` (đợt 1b); trang công khai cho bài đọc; câu hỏi nghe dạng mới (đợt 7); tạo `match`, `open` bằng tay ở quản trị; đưa lên `main`.
 
@@ -218,3 +218,13 @@ Test `BaiDoc.test.tsx` (dữ liệu giả tự viết): `match` chưa chọn đ�
 ## Ghi chú khi làm
 
 (Opus ghi ở đây những chỗ làm khác file này và lý do.)
+
+- Gói `doc`: có một lỗi ở bất kỳ bài nào thì **không ghi gì** (như gói `khoa-hoc` thật sự làm), thay vì "bỏ bài lỗi, ghi bài khác".
+- `match` dùng `BaiDoc::capGhep` (tên `cap` đã có cho cấp độ).
+- `ghiBang` cắt sang trait `GhiBang` với bảng `COT_NGAY`: `reading_questions` ghi `reviewed_at` khi xuất bản (như cột `published_at` của bài).
+- `ReadingQuestion::LOAI_TAY`, `DANG_TAY`: file nhập JSON (`BoNhapBaiDoc`) và ô Loại khi tạo câu ở quản trị chỉ nhận bốn loại, hai dạng cũ.
+- `chuanGap` bỏ dấu kết câu và ngoặc kép hai lượt (dấu chấm có thể nằm trong ngoặc: `"Haus."`).
+- `CauHoiTracNghiem`: thêm prop `khiLamLai` để bỏ tô sáng khi Làm lại.
+- Bảng từ vẽ thành bảng ba cột trong `<details>` (cột tiêu đề Từ, Nghĩa, Định nghĩa).
+- Đếm trên dữ liệu thật (PHP trần, `ChuyenBaiDoc`): 100 bài, 0 lỗi, 0 cảnh báo; cấp 1 đến 4 = 20, 34, 39, 7; `tfn` 973, `choice` 801, `gap` 416, `order` 100, `match` 64, `open` 100 (tổng 2.454); câu từ 600; mục từ 4.729 (591 có định nghĩa); `note` 100; nhiều nhất 32 câu đóng một bài; câu chứng minh dài nhất 633. Khớp mục 1.2.
+- Thanh điều hướng: người dùng đồng ý 18/12, mục Hôm nay sáng ở `/khoa-hoc` (`Shell.tsx`, `ShellL.tsx`).

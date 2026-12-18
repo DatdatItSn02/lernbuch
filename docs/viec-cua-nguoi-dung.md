@@ -335,6 +335,15 @@ Nhắn Claude. Việc xoá dữ liệu mẫu trên web chưa làm.
 1. Mở `/app/khoa-hoc` trên web thật: 72 chương theo cấp, lọc theo chủ đề; mở một chương, một phần, bấm "Đánh dấu xong", làm một bộ bài tập rồi quay lại thấy khối đã xong. Hôm nay có link "Khoá học: học tiếp …".
 2. Người gói Free học được 12 chương A1; từ A2 trở lên cần Premium. Muốn mở thêm chương nào cho họ thì vào Quản trị → Chương khoá học, đổi "bậc truy cập" của chương đó.
 
+## 58. Nhập 100 bài đọc Đức–Anh (sau khi đợt 4 lên web)
+
+1. Tải file lên máy chủ một lần, từ PowerShell (đổi `<…>` thành thư mục "DU LIEU WEB" của bạn):
+   `ssh -i "$env:USERPROFILE\.ssh\lernbuch_deploy" lernbuch@ssh-lernbuch.alwaysdata.net "mkdir -p lernbuch/shared/lernweb/lesen"`
+   `scp -i "$env:USERPROFILE\.ssh\lernbuch_deploy" "<…>\Lesen_đọc\data\lesen.json" lernbuch@ssh-lernbuch.alwaysdata.net:lernbuch/shared/lernweb/lesen/lesen.json`
+2. GitHub → Actions → `nhap-lernweb`: `goi` = `doc`, `che_do` = `chay-thu`. So số với `docs/nhap-noi-dung.md` (gói `doc`): 100 bài, 2.454 câu, 4.729 mục từ, 0 lỗi. Rồi chạy lại với `ghi`.
+3. Mở `/app/doc`, chọn một bài: có mục tiêu, bảng từ, câu ghép, câu từ, câu mở; nộp xong bấm "Xem trong bài".
+4. Gói Đọc tự ghi là chưa có xác nhận quyền phát hành từng bài. Muốn giữ nháp thì trước khi `ghi`, vào Quản trị → Nguồn, sửa quyền dùng của `lernweb-lesen` (sau lần `chay-thu` đầu, nguồn chưa có; chạy `ghi` với `ban_nhap = co` để ghi nháp).
+
 ## Nhắc thêm
 
 - Giao diện đăng nhập trên web thật vẫn đang tắt tạm theo yêu cầu của bạn (khách vào thẳng bằng tài khoản xem thử); bật lại theo mục 10.
