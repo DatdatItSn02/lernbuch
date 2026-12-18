@@ -352,6 +352,14 @@ Nhắn Claude. Việc xoá dữ liệu mẫu trên web chưa làm.
 2. GitHub → Actions → `nhap-lernweb`: `goi` = `viet`, `che_do` = `chay-thu`. So số với `docs/nhap-noi-dung.md` (gói `viet`): 16 bảng tiêu chí, 97 đề, 60 bộ dịch, 3.000 câu, 0 lỗi. Rồi chạy lại với `ghi`.
 3. Mở `/app/viet`, thử một đề mỗi kiểu: viết tự do (cần AI bật), điền biểu mẫu, viết lại câu. Bộ dịch Anh → Đức chỉ hiện khi giao diện là tiếng Anh.
 
+## 60. Nhập gói Nói Đức–Anh (sau khi đợt 6 lên web)
+
+1. Tải sáu file lên máy chủ một lần, từ PowerShell, đứng trong thư mục `Sprechen_nói` của "DU LIEU WEB":
+   `ssh -i "$env:USERPROFILE\.ssh\lernbuch_deploy" lernbuch@ssh-lernbuch.alwaysdata.net "mkdir -p lernbuch/shared/lernweb/sprechen"`
+   `scp -i "$env:USERPROFILE\.ssh\lernbuch_deploy" content\speaking_sentences.json public\data\speaking_topics.json public\data\speaking_exams.json server\speaking_long_answers.json server\speaking_long_rubrics.json server\speaking_model_answers.json lernbuch@ssh-lernbuch.alwaysdata.net:lernbuch/shared/lernweb/sprechen/`
+2. GitHub → Actions → `nhap-lernweb`: `goi` = `noi`, `che_do` = `chay-thu`. So số với `docs/nhap-noi-dung.md` (gói `noi`): 7.000 câu, 60 nhóm, 6 bảng tiêu chí, 150 đề nói dài, 60 bộ đề, 150 phần, 0 lỗi. Rồi chạy lại với `ghi`.
+3. Mở `/app/noi`: thử một câu ở "Đọc theo", một đề nói dài (Chrome hoặc Edge, cần AI bật), một bộ đề ở "Bộ đề nói".
+
 ## Nhắc thêm
 
 - Giao diện đăng nhập trên web thật vẫn đang tắt tạm theo yêu cầu của bạn (khách vào thẳng bằng tài khoản xem thử); bật lại theo mục 10.
