@@ -1,0 +1,16 @@
+workflow: nhap-lernweb  job: nhap-lernweb  status: success
+commit: 01fe15f94e2cc5b1f6dff4b03a2f037185f99f4c  ref: main  run: 50408515060
+
+
+----- cuối log -----
+== app:nhap-lernweb nghe (ghi, nháp: khong), bản 20261218230921-01fe15f
+Gói nghe: /home/lernbuch/lernbuch/shared/lernweb/lo-trinh (không đọc: gói nghe đọc khối khoá học trong database)
+Đọc được: bai_nghe 288 · bai_nghe dialog 216 · bai_nghe A1 48 · luot_loi 3.317 · luot_tach 12 · cau_nghe 3.329 · bai_nghe script 72 · bai_nghe A2 48 · bai_nghe B1 48 · bai_nghe B2 48 · bai_nghe C1 48 · bai_nghe C2 48 · nguoi_noi 161 · bo_noi_bai_nghe 72 · khoi_noi_bai_nghe 288
+Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
+Cảnh báo: Bài nghe đọc bằng giọng có sẵn của máy người học cho tới khi có file âm thanh.
+Đã ghi vào database:
+  Bài nghe (nháp tới khi có âm thanh): mới 288, sửa 0, giữ nguyên 0
+  Câu bài nghe: mới 3.329, sửa 0, giữ nguyên 0
+  Khối nối bài nghe: mới 0, sửa 288, giữ nguyên 0
+  Bộ câu hỏi nối bài nghe: mới 0, sửa 72, giữ nguyên 0
+Sau khi chạy: /up của web thật trả 200

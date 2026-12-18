@@ -1,21 +1,16 @@
 workflow: nhap-lernweb  job: nhap-lernweb  status: success
-commit: 01fe15f94e2cc5b1f6dff4b03a2f037185f99f4c  ref: main  run: 50408386931
+commit: 01fe15f94e2cc5b1f6dff4b03a2f037185f99f4c  ref: main  run: 50408515060
 
 
 ----- cuối log -----
-Chép raw_v7 từ work/raw-lernweb (fe733e6, 4561612 byte)
-Có 88 file trong raw_v7
-== app:nhap-lernweb khoa-hoc (ghi, nháp: khong), bản 20261218230921-01fe15f
-Gói khoa-hoc: /home/lernbuch/lernbuch/shared/lernweb/lo-trinh/raw_v7
-Đọc được: chuong 72 · cap A1 12 · bai_ngu_phap 216 · phan 577 · khoi goals 216 · khoi vocab 216 · khoi dialog 216 · khoi grammar 216 · khoi exercises 432 · bo 720 · bo_co_ngu_canh 152 · bo_co_loi_thoai 72 · cau mc 6.423 · cau_tu_cham 2.201 · cau fill 4.994 · cau order 574 · cau open 1.488 · khoi reading 72 · khoi listening 72 · khoi script 72 · khoi writing 72 · khoi speaking 72 · cap A2 12 · cap B1 12 · khoi text 135 · cap B2 12 · cap C1 12 · cap C2 12 · cau_khong_con_trong_file 0
+== app:nhap-lernweb nghe (ghi, nháp: khong), bản 20261218230921-01fe15f
+Gói nghe: /home/lernbuch/lernbuch/shared/lernweb/lo-trinh (không đọc: gói nghe đọc khối khoá học trong database)
+Đọc được: bai_nghe 288 · bai_nghe dialog 216 · bai_nghe A1 48 · luot_loi 3.317 · luot_tach 12 · cau_nghe 3.329 · bai_nghe script 72 · bai_nghe A2 48 · bai_nghe B1 48 · bai_nghe B2 48 · bai_nghe C1 48 · bai_nghe C2 48 · nguoi_noi 161 · bo_noi_bai_nghe 72 · khoi_noi_bai_nghe 288
 Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
+Cảnh báo: Bài nghe đọc bằng giọng có sẵn của máy người học cho tới khi có file âm thanh.
 Đã ghi vào database:
-  Khoá học: mới 1, sửa 0, giữ nguyên 0
-  Chương ngữ pháp: mới 72, sửa 0, giữ nguyên 0
-  Chương khoá học: mới 72, sửa 0, giữ nguyên 0
-  Bài ngữ pháp: mới 216, sửa 0, giữ nguyên 0
-  Phần: mới 577, sửa 0, giữ nguyên 0
-  Bộ bài: mới 720, sửa 0, giữ nguyên 0
-  Câu bài tập: mới 13.479, sửa 0, giữ nguyên 0
-  Khối: mới 1.791, sửa 0, giữ nguyên 0
+  Bài nghe (nháp tới khi có âm thanh): mới 288, sửa 0, giữ nguyên 0
+  Câu bài nghe: mới 3.329, sửa 0, giữ nguyên 0
+  Khối nối bài nghe: mới 0, sửa 288, giữ nguyên 0
+  Bộ câu hỏi nối bài nghe: mới 0, sửa 72, giữ nguyên 0
 Sau khi chạy: /up của web thật trả 200
