@@ -227,4 +227,5 @@ Test `BaiDoc.test.tsx` (dữ liệu giả tự viết): `match` chưa chọn đ�
 - `CauHoiTracNghiem`: thêm prop `khiLamLai` để bỏ tô sáng khi Làm lại.
 - Bảng từ vẽ thành bảng ba cột trong `<details>` (cột tiêu đề Từ, Nghĩa, Định nghĩa).
 - Đếm trên dữ liệu thật (PHP trần, `ChuyenBaiDoc`): 100 bài, 0 lỗi, 0 cảnh báo; cấp 1 đến 4 = 20, 34, 39, 7; `tfn` 973, `choice` 801, `gap` 416, `order` 100, `match` 64, `open` 100 (tổng 2.454); câu từ 600; mục từ 4.729 (591 có định nghĩa); `note` 100; nhiều nhất 32 câu đóng một bài; câu chứng minh dài nhất 633. Khớp mục 1.2.
+- `tests/e2e/giao-dien-l.spec.ts` dòng 421: thư viện Bài đọc của máy thử 3 → 5 bài (thêm 2 bài mẫu nhập ở CI).
 - Thanh điều hướng: người dùng đồng ý 18/12, mục Hôm nay sáng ở `/khoa-hoc` (`Shell.tsx`, `ShellL.tsx`).
