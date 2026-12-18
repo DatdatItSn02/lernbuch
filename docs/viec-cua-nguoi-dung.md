@@ -349,7 +349,7 @@ Nhắn Claude. Việc xoá dữ liệu mẫu trên web chưa làm.
 1. Tải file lên máy chủ một lần, từ PowerShell (đổi `<…>` thành thư mục "DU LIEU WEB" của bạn):
    `ssh -i "$env:USERPROFILE\.ssh\lernbuch_deploy" lernbuch@ssh-lernbuch.alwaysdata.net "mkdir -p lernbuch/shared/lernweb/schreiben"`
    `scp -i "$env:USERPROFILE\.ssh\lernbuch_deploy" "<…>\Schreiben_viết\data\Lernweb_Schreiben_A1-C2_v4.json" lernbuch@ssh-lernbuch.alwaysdata.net:lernbuch/shared/lernweb/schreiben/`
-2. GitHub → Actions → `nhap-lernweb`: `goi` = `viet`, `che_do` = `chay-thu`. So số với `docs/nhap-noi-dung.md` (gói `viet`): 16 bảng tiêu chí, 97 đề, 60 bộ dịch, 3.000 câu, 0 lỗi. Rồi chạy lại với `ghi`.
+2. GitHub → Actions → `nhap-lernweb`: `goi` = `viet`, `che_do` = `chay-thu`. So số với `docs/nhap-noi-dung.md` (gói `viet`): 16 bảng tiêu chí, 97 đề, 60 bộ dịch, 3.000 câu, 90 đề luyện (195 phần, từ đợt 8), 0 lỗi. Rồi chạy lại với `ghi` (nếu đã nhập trước đợt 8 thì chạy lại sẽ có thêm 90 đề luyện ở `/app/de-luyen`).
 3. Mở `/app/viet`, thử một đề mỗi kiểu: viết tự do (cần AI bật), điền biểu mẫu, viết lại câu. Bộ dịch Anh → Đức chỉ hiện khi giao diện là tiếng Anh.
 
 ## 60. Nhập gói Nói Đức–Anh (sau khi đợt 6 lên web)
@@ -359,6 +359,12 @@ Nhắn Claude. Việc xoá dữ liệu mẫu trên web chưa làm.
    `scp -i "$env:USERPROFILE\.ssh\lernbuch_deploy" content\speaking_sentences.json public\data\speaking_topics.json public\data\speaking_exams.json server\speaking_long_answers.json server\speaking_long_rubrics.json server\speaking_model_answers.json server\speaking_exam_rubrics.json lernbuch@ssh-lernbuch.alwaysdata.net:lernbuch/shared/lernweb/sprechen/`
 2. GitHub → Actions → `nhap-lernweb`: `goi` = `noi`, `che_do` = `chay-thu`. So số với `docs/nhap-noi-dung.md` (gói `noi`): 7.000 câu, 60 nhóm, 6 bảng tiêu chí, 6 bảng điểm thi nói, 150 đề nói dài, 60 bộ đề, 150 phần, 0 lỗi. Rồi chạy lại với `ghi`.
 3. Mở `/app/noi`: thử một câu ở "Đọc theo", một đề nói dài (Chrome hoặc Edge, cần AI bật), một bộ đề ở "Bộ đề nói".
+
+## 61. Thử đề luyện theo chứng chỉ (sau khi các đợt Đức–Anh lên web, sau việc 59 và 60)
+
+1. Mở `/app/de-luyen`, làm một đề "… · Schreiben 01" cấp A1 và một đề cấp B1 (phần viết tự do cần AI bật). Kết quả có điểm thô và điểm quy đổi theo thang kỳ thi; đề A1, A2 không có kết luận đạt vì kỳ thi không có ngưỡng riêng cho phần Viết.
+2. Mở một bộ đề ở "Bộ đề nói", bấm "Tự chấm phần này" ở từng phần và chấm nhóm "cả bài" ở cuối trang; chấm đủ thì có điểm quy đổi.
+3. Điểm quy đổi là ước lượng để luyện tập, không phải điểm thi thật.
 
 ## Nhắc thêm
 
