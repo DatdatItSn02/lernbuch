@@ -108,12 +108,15 @@ final class LamDe
         }
 
         $phanTram = $max > 0 ? (int) round($diem * 100 / $max) : 0;
-        $de = DB::table('exam_sets')->where('id', $luot->set_id)->first(['pass_percent']);
+        $de = DB::table('exam_sets')->where('id', $luot->set_id)->first(['pass_percent', 'scoring']);
+        // Đức–Anh đợt 8: đề theo chứng chỉ đạt theo điểm quy đổi; không có ngưỡng thì không kết luận
+        $quyDoi = QuyDoiDiem::tinh(self::scoring($de), $diem);
+        $dat = $quyDoi !== null ? $quyDoi['passed'] : $phanTram >= (int) ($de->pass_percent ?? 60);
 
         DB::table('exam_attempts')->where('id', $luot->id)->where('status', 'doing')->update([
             'status' => 'done', 'finished_at' => min($luc ?? now()->getTimestamp(), (int) $luot->deadline_at),
             'score' => $diem, 'score_max' => $max, 'percent' => min(100, $phanTram),
-            'passed' => $phanTram >= (int) ($de->pass_percent ?? 60) ? 1 : 0,
+            'passed' => $dat === null ? null : ($dat ? 1 : 0),
         ]);
 
         return DB::table('exam_attempts')->where('id', $luot->id)->first();
@@ -181,6 +184,18 @@ final class LamDe
         return self::capNhat($luot);
     }
 
+    /**
+     * Quy đổi của đề (cột scoring), null khi đề không theo chứng chỉ.
+     *
+     * @return array<string, mixed>|null
+     */
+    public static function scoring(?stdClass $de): ?array
+    {
+        $s = $de !== null && ($de->scoring ?? null) !== null ? json_decode((string) $de->scoring, true) : null;
+
+        return is_array($s) ? $s : null;
+    }
+
     /** @return array<int, stdClass> theo part_id */
     private static function ketQua(int $luotId): array
     {
@@ -221,8 +236,21 @@ final class LamDe
             'score' => $xong ? (int) $luot->score : null,
             'max' => $xong ? (int) $luot->score_max : null,
             'percent' => $xong ? (int) $luot->percent : null,
-            'passed' => $xong ? (bool) $luot->passed : null,
+            'passed' => $xong && $luot->passed !== null ? (bool) $luot->passed : null,
+            ...($xong ? self::quyDoi((int) $luot->set_id, (int) $luot->score) : []),
         ];
+    }
+
+    /**
+     * Khoá scaled của lượt đã xong khi đề theo chứng chỉ (Đức–Anh đợt 8).
+     *
+     * @return array<string, mixed>
+     */
+    private static function quyDoi(int $setId, int $diem): array
+    {
+        $q = QuyDoiDiem::tinh(self::scoring(DB::table('exam_sets')->where('id', $setId)->first(['scoring'])), $diem);
+
+        return $q === null ? [] : ['scaled' => ['score' => $q['scaled'], 'max' => $q['scaled_max'], 'pass_points' => $q['pass_points']]];
     }
 
     /** @return array<string, int> */
@@ -244,13 +272,14 @@ final class LamDe
     public static function danhSach(User $user): array
     {
         $deCo = DeLuyen::thuVien()->orderByRaw('level IS NULL')->orderBy('level')->orderBy('sort')->orderBy('id')
-            ->limit(DeLuyen::DANH_SACH_TOI_DA)->get(['id', 'title', 'level', 'minutes']);
+            ->limit(DeLuyen::DANH_SACH_TOI_DA)->get(['id', 'title', 'level', 'minutes', 'certificate']);
+        $tatCaPhan = DeLuyen::cacPhanNhieu($deCo->pluck('id')->map(fn ($i) => (int) $i)->all());
         $luot = KhachXemThu::la($user) ? collect() : DB::table('exam_attempts')->where('user_id', $user->id)
             ->whereIn('set_id', $deCo->pluck('id'))->get(['id', 'set_id', 'status', 'percent', 'passed'])->groupBy('set_id');
         $ra = [];
 
         foreach ($deCo as $de) {
-            $phan = DeLuyen::cacPhan((int) $de->id);
+            $phan = $tatCaPhan[(int) $de->id] ?? [];
 
             if ($phan === []) {
                 continue;
@@ -264,8 +293,9 @@ final class LamDe
                 'level' => $de->level !== null ? (NoiDung::CAP[(int) $de->level] ?? null) : null,
                 'minutes' => (int) $de->minutes, 'parts' => count($phan), 'skills' => DeLuyen::kyNang($phan),
                 'attempts' => $xong->count(),
-                'best' => $tot !== null ? ['percent' => (int) $tot->percent, 'passed' => (bool) $tot->passed] : null,
+                'best' => $tot !== null ? ['percent' => (int) $tot->percent, 'passed' => $tot->passed !== null ? (bool) $tot->passed : null] : null,
                 'doing' => $cua->contains(fn ($l) => $l->status === 'doing'),
+                ...($de->certificate !== null ? ['certificate' => (string) $de->certificate] : []),
             ];
         }
 
@@ -290,7 +320,8 @@ final class LamDe
                 continue;
             }
 
-            $daLam[] = ['id' => (int) $l->id, 'no' => $i + 1, 'finished_at' => (int) $l->finished_at, 'percent' => (int) $l->percent, 'passed' => (bool) $l->passed];
+            $daLam[] = ['id' => (int) $l->id, 'no' => $i + 1, 'finished_at' => (int) $l->finished_at, 'percent' => (int) $l->percent,
+                'passed' => $l->passed !== null ? (bool) $l->passed : null];
         }
 
         return [
@@ -301,6 +332,11 @@ final class LamDe
             'attempts' => array_reverse($daLam),
             'doing' => $dang !== null ? self::luot($dang) : null,
             'quota' => $khach ? null : self::quota($user),
+            ...(($s = self::scoring($de)) !== null ? [
+                'certificate' => $de->certificate !== null ? (string) $de->certificate : null,
+                'scoring' => ['raw_max' => (int) ($s['raw_max'] ?? 0), 'scaled_max' => (int) (QuyDoiDiem::tinh($s, 0)['scaled_max'] ?? 0),
+                    'pass_points' => is_numeric($s['pass_points'] ?? null) ? (int) $s['pass_points'] : null],
+            ] : []),
         ];
     }
 }

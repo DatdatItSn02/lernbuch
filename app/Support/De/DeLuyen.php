@@ -63,11 +63,26 @@ final class DeLuyen
      */
     public static function cacPhan(int $setId): array
     {
-        $phan = DB::table('exam_parts')->where('set_id', $setId)->orderBy('sort')->orderBy('id')->get();
+        return self::cacPhanNhieu([$setId])[$setId] ?? [];
+    }
+
+    /**
+     * Các phần của nhiều đề một lần (Đức–Anh đợt 8): một truy vấn exam_parts, mỗi kỹ năng một truy vấn tên nội dung.
+     *
+     * @param  list<int>  $setIds
+     * @return array<int, list<array{id: int, skill: string, title: string, points: int, content_id: int}>>
+     */
+    public static function cacPhanNhieu(array $setIds): array
+    {
+        if ($setIds === []) {
+            return [];
+        }
+
+        $phan = DB::table('exam_parts')->whereIn('set_id', $setIds)->orderBy('set_id')->orderBy('sort')->orderBy('id')->get();
         $ten = [];
 
         foreach (array_keys(self::KY_NANG) as $k) {
-            $ids = $phan->where('skill', $k)->pluck('content_id')->map(fn ($i) => (int) $i)->all();
+            $ids = $phan->where('skill', $k)->pluck('content_id')->map(fn ($i) => (int) $i)->unique()->values()->all();
             $ten[$k] = $ids === [] ? [] : self::noiDung($k)->whereIn('id', $ids)->pluck('title', 'id')->all();
         }
 
@@ -80,7 +95,7 @@ final class DeLuyen
                 continue;
             }
 
-            $ra[] = [
+            $ra[(int) $p->set_id][] = [
                 'id' => (int) $p->id, 'skill' => (string) $p->skill, 'title' => filled($p->title) ? (string) $p->title : (string) $tenNoiDung,
                 'points' => (int) $p->points, 'content_id' => (int) $p->content_id,
             ];

@@ -18,6 +18,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property int $minutes
  * @property int $pass_percent
  * @property string $status
+ * @property string|null $code
+ * @property string|null $certificate
+ * @property array<string, mixed>|null $scoring
  */
 class ExamSet extends Model
 {
@@ -30,7 +33,7 @@ class ExamSet extends Model
     /** @return array<string, string> */
     protected function casts(): array
     {
-        return ['level' => 'integer', 'minutes' => 'integer', 'pass_percent' => 'integer', 'sort' => 'integer'];
+        return ['level' => 'integer', 'minutes' => 'integer', 'pass_percent' => 'integer', 'sort' => 'integer', 'scoring' => 'array'];
     }
 
     /** @return HasMany<ExamPart, $this> */

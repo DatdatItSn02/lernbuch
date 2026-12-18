@@ -274,7 +274,121 @@ final class ChuyenDuLieuNoi
             'code' => strtolower($ma), 'lang' => 'de', 'title' => mb_substr(trim((string) ($e['title_de'] ?? $ma)), 0, 160),
             'certificate' => mb_substr(trim((string) ($e['certificate'] ?? '')), 0, 120), 'level' => $cap,
             'meta' => $meta === [] ? null : json_encode($meta, JSON_UNESCAPED_UNICODE), 'access_tier' => 2, 'sort' => $cap * 1000 + $viTri,
+            // Đức–Anh đợt 8: mã bảng điểm kỳ thi (GoiNoi đổi thành rubric_id)
+            'rubric_code' => is_string($e['rubric_id'] ?? null) && trim($e['rubric_id']) !== '' ? trim($e['rubric_id']) : null,
         ], 'phan' => $phan, 'loi' => []];
+    }
+
+    /** Đức–Anh đợt 8: điểm từng phần của Sprechen Goethe A1 (15 điểm thô, quy đổi 25); file không có dòng điểm cho A1. */
+    public const DIEM_PHAN_A1 = [1 => 3, 2 => 6, 3 => 6];
+
+    /**
+     * Bảng điểm kỳ thi nói (Đức–Anh đợt 8, mục 4.1, quyết định 4, 6, 7) thành dòng rubrics skill speak_exam. Tiêu chí:
+     * [{code, part, name, levels: [{band, points}]}]; điểm quy đổi = thô × scaled_max / max_points.
+     *
+     * @param  array<string, mixed>  $r
+     * @return array{dong: array<string, mixed>|null, loi: list<string>, canh_bao: list<string>}
+     */
+    public static function bangThi(array $r): array
+    {
+        $ma = is_string($r['id'] ?? null) ? trim($r['id']) : '';
+
+        if (preg_match('/^[A-Za-z0-9.-]{2,24}$/', $ma) !== 1) {
+            return ['dong' => null, 'loi' => ['Bảng điểm thi nói có mã "'.mb_substr($ma, 0, 30).'" sai mẫu.'], 'canh_bao' => []];
+        }
+
+        $cap = (string) ($r['level'] ?? '');
+        $thang = (int) ($r['official_max_points'] ?? 0);
+        $heSo = is_numeric($r['raw_multiplier'] ?? null) ? (float) $r['raw_multiplier'] : 1.0;
+        $dong = is_array($r['point_rows'] ?? null) ? array_values($r['point_rows']) : [];
+        $loi = [];
+        $tc = [];
+        $dem = [];
+        $dung = false;
+
+        if ($dong === [] && $cap === 'A1') {
+            $dung = true;
+
+            foreach (self::DIEM_PHAN_A1 as $p => $d) {
+                $tc[] = ['code' => "p{$p}_1", 'part' => $p, 'name' => 'Teil '.$p,
+                    'levels' => [['band' => 'A', 'points' => $d], ['band' => 'B', 'points' => $d / 2], ['band' => 'C', 'points' => 0]]];
+            }
+        }
+
+        foreach ($dong as $d) {
+            $phan = $d['part'] ?? null;
+
+            if ($phan !== 'all' && (! is_int($phan) || $phan < 1 || $phan > 9)) {
+                $loi[] = "{$ma}: dòng có phần sai.";
+
+                continue;
+            }
+
+            $luoi = $d['points_A_to_E'] ?? null;
+
+            if ($luoi === null) {
+                $toiDa = $d['max_points'] ?? null;
+
+                if (! is_numeric($toiDa) || $toiDa <= 0) {
+                    $loi[] = "{$ma}: dòng không có lưới điểm cũng không có điểm tối đa.";
+
+                    continue;
+                }
+
+                $luoi = [$toiDa, $toiDa * 0.75, $toiDa * 0.5, $toiDa * 0.25, 0];
+            }
+
+            $so = is_array($luoi) ? array_values($luoi) : [];
+            $giam = count($so) === 5 && count(array_filter($so, 'is_numeric')) === 5 && (float) $so[4] === 0.0;
+
+            for ($i = 1; $giam && $i < 5; $i++) {
+                $giam = (float) $so[$i] <= (float) $so[$i - 1];
+            }
+
+            if (! $giam) {
+                $loi[] = "{$ma}: lưới điểm phải có 5 số giảm dần, số cuối là 0.";
+
+                continue;
+            }
+
+            $khoa = $phan === 'all' ? 'all' : 'p'.$phan;
+            $dem[$khoa] = ($dem[$khoa] ?? 0) + 1;
+            $tc[] = ['code' => $khoa.'_'.$dem[$khoa], 'part' => $phan === 'all' ? null : $phan,
+                'name' => mb_substr(trim((string) ($d['criterion'] ?? $khoa)), 0, 60),
+                'levels' => array_map(fn ($p, $b) => ['band' => $b, 'points' => $p + 0], $so, ['A', 'B', 'C', 'D', 'E'])];
+        }
+
+        $tho = array_sum(array_map(fn (array $c) => (float) $c['levels'][0]['points'], $tc));
+
+        if ($tc === [] && $loi === []) {
+            return ['dong' => null, 'loi' => [], 'canh_bao' => ["{$ma}: không có dòng điểm, bộ đề cấp {$cap} không có tự chấm."]];
+        }
+
+        if ($loi === [] && abs($tho - round($tho)) > 0.001) {
+            $loi[] = "{$ma}: tổng điểm thô không nguyên.";
+        }
+
+        if ($loi === [] && ! $dung && abs($tho * $heSo - $thang) > 0.01) {
+            $loi[] = "{$ma}: tổng điểm thô nhân hệ số khác official_max_points.";
+        }
+
+        $luat = array_filter([
+            'scaled_max' => $thang,
+            'guide' => is_string($r['grade_description_en'] ?? null) ? trim($r['grade_description_en']) : null,
+            'pass_rule' => is_string($r['official_pass_rule_en'] ?? null) ? trim($r['official_pass_rule_en']) : null,
+            'status' => is_string($r['scoring_status'] ?? null) ? $r['scoring_status'] : null,
+        ], fn ($v) => $v !== null && $v !== '');
+
+        if ($dung && is_string($r['official_a1_rule_en'] ?? null)) {
+            $luat['guide'] = trim($r['official_a1_rule_en']);
+        }
+
+        return ['dong' => $loi === [] ? [
+            'code' => $ma, 'skill' => 'speak_exam', 'certificate' => mb_substr(trim((string) ($r['provider'] ?? '')).' '.$cap.' Sprechen', 0, 120),
+            'part' => null, 'criteria' => json_encode($tc, JSON_UNESCAPED_UNICODE), 'max_points' => (int) round($tho), 'multiplier' => 1,
+            'zero_rule' => null, 'rules' => json_encode($luat, JSON_UNESCAPED_UNICODE),
+            'source_url' => is_string($r['source_url'] ?? null) ? mb_substr($r['source_url'], 0, 500) : null,
+        ] : null, 'loi' => $loi, 'canh_bao' => []];
     }
 
     /**

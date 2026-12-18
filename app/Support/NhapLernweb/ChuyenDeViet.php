@@ -150,6 +150,79 @@ final class ChuyenDeViet
     }
 
     /**
+     * Bộ đề viết (mock_sets) thành đề luyện (Đức–Anh đợt 8, docs/viec-de-en-dot-8.md mục 3.1). $diemDe: mã đề gốc → điểm tối
+     * đa của bảng tiêu chí. Phần: [{sort, skill, task_code, points}].
+     *
+     * @param  array<string, mixed>  $m
+     * @param  array<string, int>  $diemDe
+     * @return array{dong: array<string, mixed>|null, phan: list<array<string, mixed>>, loi: list<string>}
+     */
+    public static function boDe(array $m, array $diemDe, int $viTri): array
+    {
+        $ma = is_string($m['id'] ?? null) ? trim($m['id']) : '';
+
+        if (preg_match('/^[A-Z0-9-]{3,31}$/', $ma) !== 1) {
+            return ['dong' => null, 'phan' => [], 'loi' => ['Bộ đề viết có mã "'.mb_substr($ma, 0, 30).'" sai mẫu.']];
+        }
+
+        $loi = [];
+        $cap = self::CAP[(string) ($m['level'] ?? '')] ?? null;
+        $chungChi = trim((string) ($m['certificate'] ?? ''));
+        $de = is_array($m['task_ids'] ?? null) ? array_values($m['task_ids']) : [];
+        $phut = $m['duration_minutes'] ?? null;
+        $tho = $m['max_raw_points'] ?? null;
+        $bc = is_array($m['reporting_score'] ?? null) ? $m['reporting_score'] : [];
+
+        if ($cap === null) {
+            $loi[] = "{$ma}: cấp lạ.";
+        }
+
+        if ($chungChi === '') {
+            $loi[] = "{$ma}: thiếu certificate.";
+        }
+
+        if ($de === [] || count($de) > 12) {
+            $loi[] = "{$ma}: cần 1 đến 12 đề.";
+        }
+
+        if (! is_int($phut) || $phut < 5 || $phut > 240) {
+            $loi[] = "{$ma}: duration_minutes ngoài 5 đến 240.";
+        }
+
+        $phan = [];
+
+        foreach ($de as $i => $t) {
+            if (! is_string($t) || ! isset($diemDe[$t])) {
+                $loi[] = "{$ma}: không thấy đề ".(is_string($t) ? $t : '?').'.';
+
+                continue;
+            }
+
+            $phan[] = ['sort' => $i + 1, 'skill' => 'write', 'task_code' => 'schreiben-'.strtolower($t), 'points' => $diemDe[$t]];
+        }
+
+        if ($loi === [] && (! is_int($tho) || $tho !== array_sum(array_column($phan, 'points')))) {
+            $loi[] = "{$ma}: max_raw_points khác tổng điểm các phần.";
+        }
+
+        if ($loi !== [] || $cap === null || ! is_int($tho)) {
+            return ['dong' => null, 'phan' => [], 'loi' => $loi];
+        }
+
+        $heSo = $bc['factor'] ?? $bc['factor_for_overall_exam'] ?? 1;
+        $heSo = is_numeric($heSo) ? $heSo + 0 : 1;
+        $nguong = $bc['module_pass_points'] ?? $m['module_pass_points'] ?? $bc['standalone_pass_threshold'] ?? null;
+        $scoring = ['raw_max' => $tho, 'scaled_max' => is_numeric($bc['scaled_max'] ?? null) ? (int) $bc['scaled_max'] : (int) round($tho * $heSo),
+            'factor' => $heSo, 'pass_points' => is_numeric($nguong) ? (int) $nguong : null];
+
+        return ['dong' => [
+            'code' => 'schreiben-'.strtolower($ma), 'lang' => 'de', 'title' => mb_substr($chungChi.' · Schreiben '.substr($ma, -2), 0, 160), 'intro' => null,
+            'level' => $cap, 'minutes' => $phut, 'pass_percent' => 60, 'certificate' => mb_substr($chungChi, 0, 120),
+            'scoring' => json_encode($scoring), 'access_tier' => 2, 'sort' => $cap * 1000 + $viTri,
+        ], 'phan' => $phan, 'loi' => []];
+    }
+
+    /**
      * Câu dịch thành bộ theo (cấp, chủ đề), theo thứ tự xuất hiện.
      *
      * @param  list<array<string, mixed>>  $cacCau
