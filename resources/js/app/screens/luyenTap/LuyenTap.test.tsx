@@ -49,6 +49,21 @@ describe('Ngữ pháp', () => {
         expect(lienKet('Bảng động từ')).toBe('/dong-tu');
     });
 
+    it('Đức–Anh đợt 2: có bài C1 thì có nhóm C1 và nút lọc C1; chương mã C1-K49 hiện tên không có số', async () => {
+        const ds = {
+            chapters: [...DS_NGU_PHAP.chapters, { code: 'C1-K49', level: 'C1', no: 0, name: 'K49 · Wissenschaft · Science' }],
+            lessons: [...DS_NGU_PHAP.lessons, { slug: 'lw-k49a-grammatik', title: 'K49A · Nominalstil', level: 'C1', chapter: 'C1-K49', exercises: 9 }],
+        };
+        giaApi({ 'GET /api/v1/ngu-phap': () => ({ json: { data: ds } }) });
+        renderApp('/ngu-phap');
+
+        expect(await screen.findByRole('heading', { level: 2, name: /C1/ })).toBeTruthy();
+        expect(screen.getByText('K49 · Wissenschaft · Science')).toBeTruthy();
+        expect(screen.queryByText('0. K49 · Wissenschaft · Science')).toBeNull();
+        expect(screen.getByRole('radio', { name: 'C1' })).toBeTruthy();
+        expect(screen.queryByRole('radio', { name: 'C2' })).toBeNull();
+    });
+
     it('lọc một cấp (giữ trên đường dẫn); tìm theo tên bài không cần dấu; không khớp thì báo', async () => {
         giaApi({ 'GET /api/v1/ngu-phap': () => ({ json: { data: DS_NGU_PHAP } }) });
         renderApp('/ngu-phap');

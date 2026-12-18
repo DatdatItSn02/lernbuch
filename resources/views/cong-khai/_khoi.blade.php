@@ -1,5 +1,5 @@
 {{-- Các khối của bài ngữ pháp cho trang công khai (G5 tuần 2), theo components/KhoiNguPhap.tsx của app, khác ba điểm: không tô
-     đậm, không tách câu (chỉ xuống dòng theo \n), không có nút Hỏi AI. Biến: $khoi, $tieng. Mọi chữ in bằng {{ }}. --}}
+     đậm, không tách câu (chỉ xuống dòng theo \n), không có nút Hỏi AI. Biến: $khoi, $tieng. Mọi chữ in bằng {{ }}, trừ khối md (Str::markdown, thoát HTML). --}}
 @php
     use App\Support\CongKhai\ChuNguPhap;
 
@@ -125,6 +125,12 @@
                         @endforeach
                     </tbody>
                 </table>
+            </div>
+            @break
+        @case('md')
+            {{-- Đức–Anh đợt 2: thân markdown của bài nhập từ khoá học; HTML trong chữ bị thoát, không nhận link nguy hiểm --}}
+            <div class="lb-md mt-4 [&_table]:border-collapse [&_td]:border [&_td]:border-line [&_td]:px-3 [&_td]:py-1.5 [&_th]:border [&_th]:border-line [&_th]:px-3 [&_th]:py-1.5 [&_table]:block [&_table]:overflow-x-auto [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mt-3 [&_blockquote]:border-l-[3px] [&_blockquote]:border-line-strong [&_blockquote]:pl-3">
+                {!! \Illuminate\Support\Str::markdown((string) ($k['x'] ?? ''), ['html_input' => 'escape', 'allow_unsafe_links' => false]) !!}
             </div>
             @break
     @endswitch

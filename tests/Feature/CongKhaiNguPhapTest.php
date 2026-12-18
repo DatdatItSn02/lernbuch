@@ -78,3 +78,16 @@ it('mục lục: nhóm theo chương, bài không thuộc chương ở nhóm cu�
 
     $this->get('/en/grammatik')->assertOk()->assertSee('German grammar')->assertSee('Special topics and reference');
 });
+
+it('Đức–Anh đợt 2: khối md ra bảng, đậm, danh sách; HTML trong chữ bị thoát, link javascript không thành link', function () {
+    hienDu('g-A1-22', true);
+    DB::table('grammar_lessons')->where('slug', 'g-A1-22')->update(['blocks' => json_encode([
+        ['t' => 'h2', 'x' => 'Genus'],
+        ['t' => 'md', 'x' => "| Kasus | Artikel |\n|---|---|\n| **Nom** | der |\n\n- *eins*\n- zwei\n\n<script>alert(1)</script> [x](javascript:alert(2))"],
+    ], JSON_UNESCAPED_UNICODE)]);
+
+    $html = (string) $this->get('/vi/grammatik/g-A1-22')->assertOk()->getContent();
+
+    expect($html)->toContain('<table>')->toContain('<strong>Nom</strong>')->toContain('<em>eins</em>')->toContain('<li>zwei</li>')
+        ->not->toContain('<script>alert(1)</script>')->toContain('&lt;script&gt;')->not->toContain('href="javascript:');
+});

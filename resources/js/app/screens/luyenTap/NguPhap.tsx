@@ -25,6 +25,8 @@ import { CAC_CAP, LOP_NUT_PHU, NutLink } from './chung';
 import { NutBaoLoi } from '../../components/NutBaoLoi';
 
 const TEN_CAP = CAC_CAP.map((c) => tenCap(c));
+/** Đức–Anh đợt 2: bài nhập từ khoá học có tới C2; C1, C2 chỉ hiện khi có bài. */
+const CAP_THEM = ['C1', 'C2'];
 
 /** Bấm liên kết trong trang: cuộn mượt tới phần có id đó (giảm chuyển động thì nhảy thẳng). */
 const nhayToi = (id: string) => (e: MouseEvent) => {
@@ -33,7 +35,7 @@ const nhayToi = (id: string) => (e: MouseEvent) => {
 };
 
 /** Tên chương như Lernbuch: "3. Động từ"; chương 9 (bổ trợ) chỉ có tên. */
-const tenChuong = (c: Chuong) => (c.no === 9 ? c.name : t('nguPhap.chuong', { so: c.no, ten: c.name }));
+const tenChuong = (c: Chuong) => (c.no === 9 || c.no === 0 ? c.name : t('nguPhap.chuong', { so: c.no, ten: c.name }));
 
 function DongBai({ b, doc = false }: { b: BaiNguPhapTomTat; doc?: boolean }) {
     const ten = tenBai(b);
@@ -105,10 +107,11 @@ function BaiTrongChuong({ c, bai, daDoc }: { c: Chuong; bai: BaiNguPhapTomTat[];
 export function NguPhap() {
     useTitle(t('khung.nguPhap'));
     const [params, setParams] = useSearchParams();
-    const capChon = TEN_CAP.includes(params.get('cap') ?? '') ? (params.get('cap') as string) : '';
     const [tim, setTim] = useState('');
     const timTre = useDeferredValue(tim);
     const { duLieu, loi, taiLai } = useApi<{ data: DanhSachNguPhap; meta?: { read?: string[] } }>('/ngu-phap');
+    const cacCapCo = useMemo(() => [...TEN_CAP, ...CAP_THEM.filter((c) => duLieu?.data.lessons.some((b) => b.level === c))], [duLieu]);
+    const capChon = [...TEN_CAP, ...CAP_THEM].includes(params.get('cap') ?? '') ? (params.get('cap') as string) : '';
     const daDoc = useMemo(() => new Set(duLieu?.meta?.read ?? []), [duLieu]);
     const phuChuong = (bai: BaiNguPhapTomTat[]) =>
         `${t('nguPhap.soBai', { n: so(bai.length) })} · ${t('nguPhap.daDocSo', { n: so(bai.filter((b) => daDoc.has(b.slug)).length), tong: so(bai.length) })}`;
@@ -120,7 +123,7 @@ export function NguPhap() {
         const khop = (b: BaiNguPhapTomTat) => !f || fold(chuTimBai(b)).includes(f);
         const chuong = new Map(chapters.map((c) => [c.code, c]));
         const trongChuong = (b: BaiNguPhapTomTat) => b.chapter !== null && chuong.has(b.chapter);
-        const cacCap = TEN_CAP.filter((c) => !capChon || c === capChon);
+        const cacCap = cacCapCo.filter((c) => !capChon || c === capChon);
         const theoCap = cacCap.map((cap) => {
             const moi = lessons.filter((b) => b.level === cap && trongChuong(b) && khop(b));
             const cacChuong = chapters
@@ -137,7 +140,7 @@ export function NguPhap() {
             chuyenDe: capChon ? [] : lessons.filter((b) => b.level === null && khop(b)),
             tong: lessons.length,
         };
-    }, [duLieu, timTre, capChon]);
+    }, [duLieu, timTre, capChon, cacCapCo]);
 
     return (
         <Sheet className="px-5 py-6 md:px-8">
@@ -163,7 +166,7 @@ export function NguPhap() {
                     hideLegend
                     name="cap-ngu-phap"
                     value={capChon}
-                    options={[{ value: '', label: t('nguPhap.tatCaCap') }, ...TEN_CAP.map((c) => ({ value: c, label: c }))]}
+                    options={[{ value: '', label: t('nguPhap.tatCaCap') }, ...cacCapCo.map((c) => ({ value: c, label: c }))]}
                     onChange={(c) => setParams(new URLSearchParams(truyVan({ cap: c }).slice(1)), { replace: true })}
                 />
                 <div className="relative md:w-72">

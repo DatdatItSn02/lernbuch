@@ -4,6 +4,7 @@ import type { Khoi, Nghia } from '../lib/baiTap';
 import { cacDong, canNho, maPhan, tachNhan, tachTieng, tieuDeNho, tieuDePhan } from '../lib/nguPhap';
 import type { NgonNguNghia } from '../lib/noiDung';
 import { t, type Khoa } from '../i18n';
+import { VanBanMd } from './VanBanMd';
 
 type Langs = Record<NgonNguNghia, boolean>;
 const THU: NgonNguNghia[] = ['vi', 'en', 'zh'];
@@ -261,6 +262,9 @@ export function KhoiNguPhap({ khoi, langs, sauTieuDe }: { khoi: Khoi[]; langs: L
             }
             case 'tbl':
                 ra.push(<Bang key={i} rows={k.rows} lang={lang} />);
+                break;
+            case 'md':
+                ra.push(<VanBanMd key={i} chu={k.x} lang={lang} className="mt-4" />);
                 break;
             default:
                 break;

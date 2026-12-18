@@ -35,6 +35,8 @@ export type Khoi = CoDich &
         | { t: 'tipl'; L?: Nghia }
         | { t: 'ex'; x: string; L?: Nghia; tr?: string; who?: string }
         | { t: 'tbl'; rows: OBang[][] }
+        // Đức–Anh đợt 2: thân markdown của bài nhập từ khoá học (vẽ bằng VanBanMd)
+        | { t: 'md'; x: string }
     );
 
 export type BaiNguPhap = {

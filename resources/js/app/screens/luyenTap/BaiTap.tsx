@@ -19,7 +19,7 @@ import { useTaiKhoan } from '../../state/taiKhoan';
 import { so, t } from '../../i18n';
 import { LOP_CHIP, LocCap, NutLink, ThanhNho } from './chung';
 
-const tenChuong = (c: Chuong) => (c.no === 9 ? c.name : t('nguPhap.chuong', { so: c.no, ten: c.name }));
+const tenChuong = (c: Chuong) => (c.no === 9 || c.no === 0 ? c.name : t('nguPhap.chuong', { so: c.no, ten: c.name }));
 
 type BaiCua = DanhSachBaiTap['lessons'][number];
 
