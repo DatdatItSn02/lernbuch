@@ -17,13 +17,13 @@ Viết 18/12/2026 cho Opus. Lộ trình: `docs/lo-trinh-de-en.md` (dòng 1b). Nh
 
 | # | Việc | Sửa | Đọc | Test |
 | --- | --- | --- | --- | --- |
-| 0 | `git fetch -q origin && git rebase origin/main`; sửa dòng của mình trong `docs/phoi-hop.md` (đang làm đợt 1b; file giữ ở mục 7) | `docs/phoi-hop.md` | | |
-| 1 | A: schema và file mẫu tiếng Anh | `import/lernbuch-import.schema.json`, `import/vi-du-a1-essen-en.lernbuch.json` (mới) | schema (194 dòng), 60 dòng đầu của `import/vi-du-a1-essen.lernbuch.json` | |
-| 2 | B: luật R7 ở hai bộ kiểm, ca thử chung | `app/Support/NhapNoiDung/KiemTep.php` (sau R6, dòng 131), `import/validate_import.py`, `tests/chung/nhap-kiem-tra.json`, `tests/Feature/NhapKiemTepTest.php` (dòng 8 đến 90), `import/test_validate_import.py` (137 đến 176) | `KiemTep.php` 113 đến 131 (R6 làm mẫu) | hai file test vừa kể |
-| 3 | C: ánh xạ theo tiếng gốc. **Đẩy lần 1** | `app/Support/NhapNoiDung/AnhXa.php` (`the` 38, `khoi` 101, `bai` 124, `cau` 137, `dongTu` 163) | cả file (181 dòng) | `tests/Unit/AnhXaTiengGocTest.php` (mới) |
-| 4 | D: chạy thử và ghi theo tiếng gốc | `ChayThu.php` (`chuDeVaThe` 121 đến 316, `nguPhap` 318, `baiTap` 375, `dongTu` 452), `GhiNhap.php` (162 đến 230, 320 đến 400, 510) | đúng các khoảng đó | `tests/Feature/NhapTiengAnhTest.php` (mới) |
-| 5 | E: chỗ hiện khi chỉ có tiếng Anh | `resources/js/app/components/KhoiNguPhap.tsx` (`CacTieng` dòng 61), `ChuNguPhap::chonTieng` (`grep -rn "function chonTieng" app`) | hai hàm đó | test Vitest và một ca PHP |
-| 6 | F: hướng dẫn cho AI, tài liệu. **Đẩy lần 2**, báo người dùng | `app/Support/NhapModule/HuongDanAi.php` (`choLernbuchImport` 67), `import/huong-dan-claude.md`, `docs/nhap-noi-dung.md`, tài liệu ở mục 7 | | `HuongDanAiTest.php` |
+| 0 | ✅ `git fetch -q origin && git rebase origin/main`; sửa dòng của mình trong `docs/phoi-hop.md` (đang làm đợt 1b; file giữ ở mục 7) | `docs/phoi-hop.md` | | |
+| 1 | ✅ A: schema và file mẫu tiếng Anh | `import/lernbuch-import.schema.json`, `import/vi-du-a1-essen-en.lernbuch.json` (mới) | schema (194 dòng), 60 dòng đầu của `import/vi-du-a1-essen.lernbuch.json` | |
+| 2 | ✅ B: luật R7 ở hai bộ kiểm, ca thử chung | `app/Support/NhapNoiDung/KiemTep.php` (sau R6, dòng 131), `import/validate_import.py`, `tests/chung/nhap-kiem-tra.json`, `tests/Feature/NhapKiemTepTest.php` (dòng 8 đến 90), `import/test_validate_import.py` (137 đến 176) | `KiemTep.php` 113 đến 131 (R6 làm mẫu) | hai file test vừa kể |
+| 3 | ✅ C: ánh xạ theo tiếng gốc. **Đẩy lần 1** | `app/Support/NhapNoiDung/AnhXa.php` (`the` 38, `khoi` 101, `bai` 124, `cau` 137, `dongTu` 163) | cả file (181 dòng) | `tests/Unit/AnhXaTiengGocTest.php` (mới) |
+| 4 | ✅ D: chạy thử và ghi theo tiếng gốc | `ChayThu.php` (`chuDeVaThe` 121 đến 316, `nguPhap` 318, `baiTap` 375, `dongTu` 452), `GhiNhap.php` (162 đến 230, 320 đến 400, 510) | đúng các khoảng đó | `tests/Feature/NhapTiengAnhTest.php` (mới) |
+| 5 | ✅ E: chỗ hiện khi chỉ có tiếng Anh | `resources/js/app/components/KhoiNguPhap.tsx` (`CacTieng` dòng 61), `ChuNguPhap::chonTieng` (`grep -rn "function chonTieng" app`) | hai hàm đó | test Vitest và một ca PHP |
+| 6 | ✅ F: hướng dẫn cho AI, tài liệu. **Đẩy lần 2**, báo người dùng | `app/Support/NhapModule/HuongDanAi.php` (`choLernbuchImport` 67), `import/huong-dan-claude.md`, `docs/nhap-noi-dung.md`, tài liệu ở mục 7 | | `HuongDanAiTest.php` |
 
 **Không làm đợt này:** file `lernbuch-module` (bài đọc, nghe, đề viết, nói, đề luyện, lộ trình); lệnh `app:dien-goi`; bộ nhập cũ `app:nhap-lernbuch`; dịch nội dung; đổi chữ trên trang quản trị; tiếng thứ ba; test trình duyệt mới (quy trình sáu bước không đổi giao diện, `tests/e2e/nhap.spec.ts` giữ nguyên).
 
@@ -111,3 +111,11 @@ Test `NhapTiengAnhTest` (đi hết sáu bước bằng các hàm sẵn có trong
 ## Ghi chú khi làm
 
 (Opus ghi ở đây những chỗ làm khác file này và lý do.)
+
+- Mục 2: `meanings.en` giữ như cũ (không thêm `minItems`), để file cũ có `"en": []` vẫn hợp lệ; mảng rỗng của tiếng gốc bị R7 bắt.
+- Mục 3: R7 coi mảng rỗng và chuỗi chỉ có khoảng trắng là thiếu. Ca chung tăng từ 28 lên 43 (thêm 15 ca); không ca cũ nào đổi kết quả (ca cũ "nghĩa tiếng Việt rỗng" vẫn là lỗi `schema` vì `minItems: 1`).
+- Mục 4, 5: thêm luật không có trong file việc: file tiếng Anh không có ghi chú (`note_en`, `note_vi`) thì **giữ ghi chú đang có** của thẻ (không so, không ghi đè; cờ `_giu_note` đặt ở `ChayThu`, không đặt ở `AnhXa` vì `NhapChayThuTest` chèn thẳng dòng của `AnhXa::the` vào bảng). Lý do: cột `cards.note` chỉ có một tiếng, file tiếng Anh nhập đè sẽ xoá ghi chú tiếng Việt.
+- Mục 5: tên chủ đề cũng theo luật "chỉ đụng tiếng có trong file": file không có `title_vi` thì không so và không ghi `name_vi` khi áp dụng sửa (cờ `_co_vi`).
+- Mục 5: bản dịch ví dụ ở chạy thử giữ dạng cũ (chuỗi tiếng Việt) khi file chỉ có tiếng Việt, để trang xem thay đổi của file cũ không đổi.
+- Mục 5: gộp bản dịch ví dụ khi áp dụng sửa cũng áp dụng cho file tiếng Việt: thẻ có ví dụ hai tiếng, nhập lại bằng file tiếng Việt thì bản tiếng Anh của câu trùng được giữ (trước đây mất).
+- Mục 6: `CacTieng` và `ChuNguPhap::chonTieng` đã hiện đúng tiếng Anh khi không có tiếng người học chọn: chỉ thêm test, không sửa code.
