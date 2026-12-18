@@ -58,6 +58,20 @@ dat	vitest	-	resources/js/app/App.test.tsx	App: điều hướng › đường d
 dat	vitest	-	resources/js/app/App.test.tsx	App: điều hướng › Bảng động từ thuộc mục Ngữ pháp, Số nhiều thuộc mục Bài tập
 dat	vitest	-	resources/js/app/App.test.tsx	App: điều hướng › bấm mục điều hướng thì đổi màn hình, đổi tiêu đề và đặt tiêu điểm vào nội dung
 dat	vitest	-	resources/js/app/App.test.tsx	App: điều hướng › trang học và lượt làm bài không có thanh điều hướng
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › tiếng Việt, thay tham số
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › thiếu tham số thì giữ chỗ trống {ten} để dễ thấy, không làm hỏng câu
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › ngôn ngữ chưa có bản dịch (tiếng Anh) thì hiện tiếng Việt, không hiện mã khoá
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › bản dịch thiếu một phần: khoá đã dịch hiện bản dịch, khoá thiếu hiện tiếng Việt; mã vùng dùng bản chung
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › mã ngôn ngữ rỗng hoặc lạ không làm vỡ: dùng tiếng Việt
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › số viết theo tiếng Việt
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › từ điển tiếng Việt: mọi chữ khác rỗng, không thừa khoảng trắng đầu cuối
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	cả màn hình khi tài khoản đặt tiếng Anh mà chưa có bản dịch › Cài đặt vẫn hiện đủ chữ tiếng Việt
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › cùng tập khoá với vi.ts và cùng tham số ở từng khoá (hai vế số nhiều cũng vậy)
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › không còn chữ có dấu tiếng Việt, trừ tên riêng "Tiếng Việt"; không rỗng
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › số nhiều đúng với 0, 1, 2, kể cả n đã qua so() (là chữ)
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › tiếng Việt không có "||" nên không bị cắt; khoá thiếu trong bản dịch thì lùi về tiếng Việt
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	chọn tiếng của trang và tải từ điển › maTrang: cookie hợp lệ thắng <html lang>; cookie lạ bị bỏ; lang có mã vùng; lạ hết thì vi
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	chọn tiếng của trang và tải từ điển › taiNgonNgu("en") nạp từ điển tiếng Anh và đặt <html lang>; "vi" không nạp gì
 dat	vitest	-	resources/js/app/components/AnhNgay.test.tsx	Ảnh của ngày: nhãn và phiếu từ › ảnh lớn có đủ nhãn theo toạ độ, chữ Đức có lang="de"
 dat	vitest	-	resources/js/app/components/AnhNgay.test.tsx	Ảnh của ngày: nhãn và phiếu từ › bấm nhãn mở hộp thoại; nút sao gọi PUT so-tay và đổi aria-pressed; Esc đóng, tiêu điểm về nhãn
 dat	vitest	-	resources/js/app/components/AnhNgay.test.tsx	Ảnh của ngày: nhãn và phiếu từ › lưu Sổ tay lỗi: trả lại và báo
@@ -176,20 +190,6 @@ dat	vitest	-	resources/js/app/components/ThuVienL.test.tsx	SauNut › L: chưa b
 dat	vitest	-	resources/js/app/components/ThuVienL.test.tsx	SauNut › giao diện cũ: không có nút, ô nhập hiện sẵn
 dat	vitest	-	resources/js/app/components/VanBanMd.test.tsx	VanBanMd › ra đúng thẻ: bảng có thead và khung cuộn ngang, danh sách, trích dẫn, đậm, nghiêng
 dat	vitest	-	resources/js/app/components/VanBanMd.test.tsx	VanBanMd › chữ có thẻ HTML hiện thành chữ, không thành phần tử
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › tiếng Việt, thay tham số
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › thiếu tham số thì giữ chỗ trống {ten} để dễ thấy, không làm hỏng câu
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › ngôn ngữ chưa có bản dịch (tiếng Anh) thì hiện tiếng Việt, không hiện mã khoá
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › bản dịch thiếu một phần: khoá đã dịch hiện bản dịch, khoá thiếu hiện tiếng Việt; mã vùng dùng bản chung
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › mã ngôn ngữ rỗng hoặc lạ không làm vỡ: dùng tiếng Việt
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › số viết theo tiếng Việt
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › từ điển tiếng Việt: mọi chữ khác rỗng, không thừa khoảng trắng đầu cuối
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	cả màn hình khi tài khoản đặt tiếng Anh mà chưa có bản dịch › Cài đặt vẫn hiện đủ chữ tiếng Việt
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › cùng tập khoá với vi.ts và cùng tham số ở từng khoá (hai vế số nhiều cũng vậy)
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › không còn chữ có dấu tiếng Việt, trừ tên riêng "Tiếng Việt"; không rỗng
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › số nhiều đúng với 0, 1, 2, kể cả n đã qua so() (là chữ)
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › tiếng Việt không có "||" nên không bị cắt; khoá thiếu trong bản dịch thì lùi về tiếng Việt
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	chọn tiếng của trang và tải từ điển › maTrang: cookie hợp lệ thắng <html lang>; cookie lạ bị bỏ; lang có mã vùng; lạ hết thì vi
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	chọn tiếng của trang và tải từ điển › taiNgonNgu("en") nạp từ điển tiếng Anh và đặt <html lang>; "vi" không nạp gì
 dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 1. máy có giọng Đức, thẻ có file: đọc bằng giọng trình duyệt, không tạo Audio; nghe chậm ở 0,6
 dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 2. máy có giọng nam và nữ: từ và câu ví dụ cùng một giọng nữ
 dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 3. máy không có giọng Đức, có file: phát file; nghe chậm 0,65, giữ cao độ
@@ -980,15 +980,6 @@ dat	vitest	-	resources/js/app/components/ai/OHoiAi.test.tsx	Ô hỏi AI › ô t
 dat	vitest	-	resources/js/app/components/ai/OHoiAi.test.tsx	Ô hỏi AI › Ctrl+Enter gửi ở ô nhiều dòng; đúng giới hạn thì gửi được
 dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › YouTube: trước khi bấm tải không có iframe, chỉ có câu báo; bấm tải thì có iframe youtube-nocookie, không referrerpolicy
 dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › file có mốc: audio ẩn, không điều khiển; không có mốc: hiện điều khiển; gỡ thì báo null
-dat	vitest	-	resources/js/app/screens/de/DanhSachDe.test.tsx	Đề luyện: danh sách › dòng phụ bốn dạng; link tới đề; lọc cấp
-dat	vitest	-	resources/js/app/screens/de/DanhSachDe.test.tsx	Đề luyện: danh sách › chưa có đề nào: câu báo
-dat	vitest	-	resources/js/app/screens/de/DanhSachDe.test.tsx	Đề luyện: danh sách › trang Bài tập có ô Đề luyện
-dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › chưa làm: các phần, điểm tối đa, nút Bắt đầu; 403 hiện câu của máy chủ
-dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › khách xem thử: không có nút Bắt đầu
-dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › bắt đầu → đang làm: đồng hồ, link phần có đủ tham số, phần đã nộp không có link; còn 5 phút; nộp hỏi lại; kết quả
-dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › hết giờ: tải lại lượt, máy chủ đã chốt thì sang kết quả
-dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › xem lượt cũ; Làm lại đề gọi bắt đầu
-dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › đề không có (404) hay mã sai: trang không thấy
 dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › tách từ theo dấu phẩy hay xuống dòng, bỏ ô trống
 dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › danh sách bài kèm điểm; nút gợi ý điền chủ đề; soạn bài gửi đúng thân rồi mở bài
 dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › quá 10 từ, từ có ký hiệu, chủ đề trống: báo ngay, không gọi API
@@ -1018,6 +1009,15 @@ dat	vitest	-	resources/js/app/screens/ai/TroChuyen.test.tsx	Trò chuyện › xo
 dat	vitest	-	resources/js/app/screens/ai/VeLaiL.test.tsx	Đường quay lại ở Hỏi AI › L, cuộc trò chuyện: link có biểu tượng, tên không có mũi tên chữ
 dat	vitest	-	resources/js/app/screens/ai/VeLaiL.test.tsx	Đường quay lại ở Hỏi AI › L, bài học AI: link tới danh sách bài, có biểu tượng
 dat	vitest	-	resources/js/app/screens/ai/VeLaiL.test.tsx	Đường quay lại ở Hỏi AI › giao diện cũ: chữ bắt đầu bằng ←, không có biểu tượng
+dat	vitest	-	resources/js/app/screens/de/DanhSachDe.test.tsx	Đề luyện: danh sách › dòng phụ bốn dạng; link tới đề; lọc cấp
+dat	vitest	-	resources/js/app/screens/de/DanhSachDe.test.tsx	Đề luyện: danh sách › chưa có đề nào: câu báo
+dat	vitest	-	resources/js/app/screens/de/DanhSachDe.test.tsx	Đề luyện: danh sách › trang Bài tập có ô Đề luyện
+dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › chưa làm: các phần, điểm tối đa, nút Bắt đầu; 403 hiện câu của máy chủ
+dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › khách xem thử: không có nút Bắt đầu
+dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › bắt đầu → đang làm: đồng hồ, link phần có đủ tham số, phần đã nộp không có link; còn 5 phút; nộp hỏi lại; kết quả
+dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › hết giờ: tải lại lượt, máy chủ đã chốt thì sang kết quả
+dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › xem lượt cũ; Làm lại đề gọi bắt đầu
+dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › đề không có (404) hay mã sai: trang không thấy
 dat	vitest	-	resources/js/app/screens/doc/BaiDoc.test.tsx	Bài đọc: một bài › đầu bài, các đoạn bấm được chữ để tra, nguồn; truyện không có link bài gốc
 dat	vitest	-	resources/js/app/screens/doc/BaiDoc.test.tsx	Bài đọc: một bài › tin có link bài gốc mở trang khác, đủ thuộc tính
 dat	vitest	-	resources/js/app/screens/doc/BaiDoc.test.tsx	Bài đọc: một bài › nút đã đọc đổi trạng thái và gọi PUT; lỗi thì trả lại
@@ -1524,8 +1524,8 @@ dat	playwright	may-tinh	tests/e2e/noi-dung.spec.ts	Cấp độ: chọn cấp th�
 dat	playwright	dien-thoai	tests/e2e/noi-dung.spec.ts	Cấp độ: chọn cấp thì chỉ còn chủ đề có thẻ khớp, link sang trang chủ đề giữ bộ lọc
 dat	playwright	may-tinh	tests/e2e/noi-dung.spec.ts	điều hướng (giao diện L): Chủ đề sáng cả khi đang ở Giao tiếp; có Luyện tập, Tra từ; Sổ tay và Cài đặt ở ô Tài khoản
 dat	playwright	dien-thoai	tests/e2e/noi-dung.spec.ts	điều hướng (giao diện L): Chủ đề sáng cả khi đang ở Giao tiếp; có Luyện tập, Tra từ; Sổ tay và Cài đặt ở ô Tài khoản
-hong	playwright	may-tinh	tests/e2e/noi-lernweb.spec.ts	đọc theo, nói dài, bộ đề nói
-hong	playwright	dien-thoai	tests/e2e/noi-lernweb.spec.ts	đọc theo, nói dài, bộ đề nói
+dat	playwright	may-tinh	tests/e2e/noi-lernweb.spec.ts	đọc theo, nói dài, bộ đề nói
+dat	playwright	dien-thoai	tests/e2e/noi-lernweb.spec.ts	đọc theo, nói dài, bộ đề nói
 dat	playwright	may-tinh	tests/e2e/phat-am.spec.ts	thẻ từ: ghi 2 giây rồi Dừng thì thấy điểm và từng từ; đọc câu ví dụ; Đọc lại
 dat	playwright	dien-thoai	tests/e2e/phat-am.spec.ts	thẻ từ: ghi 2 giây rồi Dừng thì thấy điểm và từng từ; đọc câu ví dụ; Đọc lại
 dat	playwright	may-tinh	tests/e2e/pwa.spec.ts	cài app và học khi mất mạng › đủ điều kiện cài; mất mạng vẫn mở app và học tiếp chủ đề đã tải; có mạng lại thì gửi lượt chấm
