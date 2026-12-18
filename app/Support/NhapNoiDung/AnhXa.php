@@ -86,8 +86,6 @@ final class AnhXa
                 'front' => $front, 'article' => $maoTu, 'gender' => isset($c->gender) ? ($c->gender === 'pl' ? 'p' : (string) $c->gender) : null,
                 'pos' => $pos, 'forms' => $forms, 'level' => self::CAP[(string) $c->level],
                 'note' => self::theoGoc($c, 'note', $goc), 'extra' => $extra,
-                // Đức–Anh đợt 1b: file tiếng Anh không có ghi chú thì không đụng ghi chú đang có của thẻ
-                '_giu_note' => $goc !== 'vi' && self::theoGoc($c, 'note', $goc) === null,
                 'search_text' => NoiDung::chuTim($front, $forms, $dich),
             ],
             // Việc từ, nghe, đọc D1: lời giải thích theo tiếng (card_translations.note); file không có thì không đụng

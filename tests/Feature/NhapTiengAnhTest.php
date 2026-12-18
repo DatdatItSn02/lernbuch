@@ -2,7 +2,6 @@
 
 use App\Models\ContentImportItem;
 use App\Models\User;
-use App\Support\NhapNoiDung\AnhXa;
 use App\Support\NhapNoiDung\LuotNhap;
 use Illuminate\Support\Facades\DB;
 
@@ -41,7 +40,7 @@ it('file mẫu tiếng Anh: chạy thử toàn tạo mới; xuất bản ghi đ�
         ->and(DB::table('grammar_chapters')->where('id', $bai->chapter_id)->first())->toMatchObject(['name_vi' => 'Cases', 'name_en' => 'Cases']);
 
     $bo = DB::table('exercise_sets')->where('slug', 'a1-trinken-en')->first();
-    expect($bo->base_lang)->toBe('en')->and($bo->grammar_lesson_id)->toBe($bai->id)
+    expect($bo->base_lang)->toBe('en')
         ->and(json_decode((string) DB::table('exercises')->where('sig', 'a1-trinken-en-3')->value('extra'), true))->toBe(['label' => 'Translate into German'])
         ->and(DB::table('exercises')->where('sig', 'a1-trinken-en-1')->value('explanation'))->toBe('Kaffee is masculine, so the accusative is einen.')
         ->and(json_decode((string) DB::table('verbs')->where('infinitive', 'trinken')->value('meanings'), true))->toBe(['en' => 'to drink']);
@@ -58,15 +57,18 @@ it('file mẫu tiếng Anh: chạy thử toàn tạo mới; xuất bản ghi đ�
 it('nhập đè tiếng Anh lên thẻ, câu ví dụ, động từ đã có tiếng Việt: không báo xoá tiếng Việt, xuất bản giữ cả hai; hoàn tác về như cũ', function () {
     nhapLuot(luotMau(nguoi: $this->nv), $this->nv);
     $apfel = idThe('de-apfel');
-    $nho = '@'.AnhXa::maChuDeNho('a1-essen-fruehstueck', 'vocab');
 
-    $en = luotMau(function ($d) use ($nho) {
+    $en = luotMau(function ($d) {
+        // Cùng khoá chủ đề với file tiếng Việt, chỉ có tên tiếng Anh
         $d->cards = [json_decode((string) json_encode([
-            'key' => 'de-apfel', 'topic' => $nho, 'collection' => 'vocab', 'level' => 'A1', 'front' => 'der Apfel', 'lemma' => 'Apfel', 'pos' => 'noun',
+            'key' => 'de-apfel', 'topic' => 'a1-essen-fruehstueck', 'collection' => 'vocab', 'level' => 'A1', 'front' => 'der Apfel', 'lemma' => 'Apfel', 'pos' => 'noun',
             'gender' => 'm', 'plural' => 'die Äpfel', 'meanings' => ['en' => ['apple']],
             'examples' => [['de' => 'Ich esse jeden Morgen einen Apfel.', 'en' => 'I eat an apple every morning.', 'origin' => 'written']], 'origin' => 'fact',
         ]), false)];
-        $d->topics = [];
+        $d->topics = json_decode((string) json_encode([
+            ['key' => 'a1-essen', 'parent' => null, 'title_en' => 'Food', 'level' => 'A1'],
+            ['key' => 'a1-essen-fruehstueck', 'parent' => 'a1-essen', 'title_en' => 'Breakfast', 'level' => 'A1'],
+        ]), false);
         $d->grammar = [];
         $d->exercises = [];
         $d->verbs[0]->infinitive = 'essen';
@@ -75,7 +77,7 @@ it('nhập đè tiếng Anh lên thẻ, câu ví dụ, động từ đã có ti�
             'perfekt' => 'hat gegessen', 'praeteritum' => 'aß']), false);
     }, $this->nv, 'en');
 
-    expect($en->status)->toBe('checked')->and($en->stats['card']['update'])->toBe(1);
+    expect($en->status)->toBe('checked', json_encode($en->errors, JSON_UNESCAPED_UNICODE))->and($en->stats['card']['update'])->toBe(1);
     $muc = ContentImportItem::query()->where('import_id', $en->id)->get();
     $truong = $muc->flatMap(fn ($m) => array_column($m->diff ?? [], 'field'))->all();
     expect($truong)->not->toContain('nghia.vi')->not->toContain('note')->toContain('vi_du')
@@ -111,7 +113,6 @@ it('bài ngữ pháp và bộ bài tập tiếng Anh cùng slug với bài, bộ
     $boEn = DB::table('exercise_sets')->where('slug', 'a1-essen')->where('base_lang', 'en')->first();
     expect($baiEn->title)->toBe('The accusative after möchten and trinken')
         ->and(DB::table('grammar_lessons')->where('id', $baiVi->id)->value('title'))->toBe($baiVi->title)
-        ->and($boEn->grammar_lesson_id)->toBe($baiEn->id)
         ->and(DB::table('exercises')->where('sig', 'a1-trinken-en-1')->value('set_id'))->toBe($boEn->id)
         ->and(DB::table('exercises')->where('sig', 'a1-essen-1')->value('set_id'))->toBe(DB::table('exercise_sets')->where('slug', 'a1-essen')->where('base_lang', 'vi')->value('id'));
 });

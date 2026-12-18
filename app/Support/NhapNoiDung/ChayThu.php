@@ -293,7 +293,9 @@ final class ChayThu
             unset($c->{'_chu_de'});
             // Đức–Anh đợt 1b: chỉ so nghĩa và bản dịch ví dụ của tiếng có trong file
             $coVi = isset($x['con']['dich']['vi']);
-            $giuNote = (bool) ($x['dong']['_giu_note'] ?? false);
+            // File tiếng Anh không có ghi chú thì không đụng ghi chú đang có của thẻ (GhiNhap đọc _giu_note)
+            $giuNote = $goc !== 'vi' && $x['dong']['note'] === null;
+            $x['dong']['_giu_note'] = $giuNote;
             $coEn = isset($x['con']['dich']['en']);
             $tiengVd = array_values(array_unique(array_merge([], ...array_map(fn ($v) => array_keys($v['translations']), $x['con']['vi_du']))));
             sort($tiengVd);

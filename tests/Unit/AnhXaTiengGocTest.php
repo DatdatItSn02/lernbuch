@@ -6,7 +6,7 @@ use App\Support\NhapNoiDung\AnhXa;
 
 $o = fn (array $a) => json_decode((string) json_encode($a), false);
 
-it('thẻ tiếng Việt: nghĩa, ví dụ {vi}, ghi chú như trước; không giữ ghi chú cũ', function () use ($o) {
+it('thẻ tiếng Việt: nghĩa, ví dụ {vi}, ghi chú như trước', function () use ($o) {
     $c = $o(['key' => 'de-apfel', 'collection' => 'vocab', 'level' => 'A1', 'front' => 'der Apfel', 'pos' => 'noun', 'gender' => 'm',
         'meanings' => ['vi' => ['quả táo'], 'en' => ['apple']], 'examples' => [['de' => 'Ein Apfel.', 'vi' => 'Một quả táo.', 'origin' => 'written']],
         'note_vi' => 'Ghi chú.']);
@@ -14,21 +14,21 @@ it('thẻ tiếng Việt: nghĩa, ví dụ {vi}, ghi chú như trước; không 
 
     expect($x['con']['dich'])->toBe(['vi' => 'quả táo', 'en' => 'apple'])
         ->and($x['con']['vi_du'][0]['translations'])->toBe(['vi' => 'Một quả táo.'])
-        ->and($x['dong']['note'])->toBe('Ghi chú.')->and($x['dong']['_giu_note'])->toBeFalse();
+        ->and($x['dong']['note'])->toBe('Ghi chú.')->and($x['dong'])->not->toHaveKey('_giu_note');
 });
 
-it('thẻ tiếng Anh: nghĩa, ví dụ {en}, ghi chú tiếng Anh; không có ghi chú thì giữ ghi chú cũ; có cả hai tiếng thì ví dụ có cả hai', function () use ($o) {
+it('thẻ tiếng Anh: nghĩa, ví dụ {en}, ghi chú tiếng Anh; không có ghi chú thì null; có cả hai tiếng thì ví dụ có cả hai', function () use ($o) {
     $c = $o(['key' => 'de-kaffee', 'collection' => 'vocab', 'level' => 'A1', 'front' => 'der Kaffee', 'pos' => 'noun', 'gender' => 'm',
         'meanings' => ['en' => ['coffee']], 'examples' => [['de' => 'Ein Kaffee.', 'en' => 'A coffee.', 'origin' => 'written']], 'note_en' => 'Note.']);
     $x = AnhXa::the($c, 'n1.v', 'en');
     expect($x['con']['dich'])->toBe(['en' => 'coffee'])
         ->and($x['con']['vi_du'][0]['translations'])->toBe(['en' => 'A coffee.'])
-        ->and($x['dong']['note'])->toBe('Note.')->and($x['dong']['_giu_note'])->toBeFalse();
+        ->and($x['dong']['note'])->toBe('Note.');
 
     unset($c->note_en);
     $c->examples[0]->vi = 'Một ly cà phê.';
     $y = AnhXa::the($c, 'n1.v', 'en');
-    expect($y['dong']['note'])->toBeNull()->and($y['dong']['_giu_note'])->toBeTrue()
+    expect($y['dong']['note'])->toBeNull()
         ->and($y['con']['vi_du'][0]['translations'])->toBe(['vi' => 'Một ly cà phê.', 'en' => 'A coffee.']);
 });
 
