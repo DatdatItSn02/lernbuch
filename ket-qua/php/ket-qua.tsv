@@ -1559,7 +1559,7 @@ dat	pest	-	tests/Feature/MoDuChucNangTest.php	cổng mở bán: thư báo trư�
 dat	pest	-	tests/Feature/MoDuChucNangTest.php	cổng mở bán: GET toi có open_access_until khi công tắc bật và có ngày; tắt thì null
 dat	pest	-	tests/Feature/NgheAmThanhLenhTest.php	can-tao: in bài nhập thiếu file kèm câu và người nói; không in bài riêng, bài không có mã, bài đã có file (trừ --tat-ca)
 dat	pest	-	tests/Feature/NgheAmThanhLenhTest.php	dang-ky: ghi file, mốc, giọng, xuất bản; API trả audio_url; chạy lại không đổi
-hong	pest	-	tests/Feature/NgheAmThanhLenhTest.php	dang-ky --ban-nhap giữ nháp; nguồn forbidden giữ nháp và báo
+dat	pest	-	tests/Feature/NgheAmThanhLenhTest.php	dang-ky --ban-nhap giữ nháp; nguồn forbidden giữ nháp và báo
 dat	pest	-	tests/Feature/NgheAmThanhLenhTest.php	dang-ky: dòng sai bị bỏ, báo, mã lỗi; dòng đúng vẫn ghi with data set "dataset "không phải JSON""
 dat	pest	-	tests/Feature/NgheAmThanhLenhTest.php	dang-ky: dòng sai bị bỏ, báo, mã lỗi; dòng đúng vẫn ghi with data set "dataset "mã lạ""
 dat	pest	-	tests/Feature/NgheAmThanhLenhTest.php	dang-ky: dòng sai bị bỏ, báo, mã lỗi; dòng đúng vẫn ghi with data set "dataset "đường dẫn ra ngoài""
@@ -1573,7 +1573,7 @@ dat	pest	-	tests/Feature/NgheAmThanhLenhTest.php	dang-ky: dòng sai bị bỏ, b
 dat	pest	-	tests/Feature/NgheAmThanhLenhTest.php	dang-ky: dòng sai bị bỏ, báo, mã lỗi; dòng đúng vẫn ghi with data set "dataset "mốc không nguyên""
 dat	pest	-	tests/Feature/NgheAmThanhLenhTest.php	dang-ky: dòng sai bị bỏ, báo, mã lỗi; dòng đúng vẫn ghi with data set "dataset "mốc rỗng""
 dat	pest	-	tests/Feature/NgheAmThanhLenhTest.php	dang-ky: dòng sai bị bỏ, báo, mã lỗi; dòng đúng vẫn ghi with data set "dataset "quá độ dài file""
-hong	pest	-	tests/Feature/NgheAmThanhLenhTest.php	dang-ky: mốc lùi giữa hai câu; manifest không có
+dat	pest	-	tests/Feature/NgheAmThanhLenhTest.php	dang-ky: mốc lùi giữa hai câu; manifest không có
 dat	pest	-	tests/Feature/NgheApiTest.php	tạo, xem, sửa, xoá đường dẫn riêng; xem chỉ mình mình có lời thoại để sửa
 dat	pest	-	tests/Feature/NgheApiTest.php	bài nghe riêng của người khác, bài nháp, đã ẩn, đã xoá: 404 ở xem, sửa, xoá, gửi kết quả; không thấy trong danh sách (mục tự kiểm 3, 5)
 dat	pest	-	tests/Feature/NgheApiTest.php	khách xem thử: xem thư viện được, phần của tôi rỗng; tạo, gửi kết quả 403
@@ -1748,9 +1748,9 @@ dat	pest	-	tests/Feature/NhapLernwebKhoaHocTest.php	file chương hỏng: mã 2;
 dat	pest	-	tests/Feature/NhapLernwebKhoaHocTest.php	người học: trang bài ngữ pháp có bộ khoá học; phiên theo slug bộ có lời dặn, ngữ cảnh câu, ngữ cảnh bộ
 dat	pest	-	tests/Feature/NhapLernwebNgheTest.php	chưa nhập khoá học: mã 2, không ghi gì
 dat	pest	-	tests/Feature/NhapLernwebNgheTest.php	chạy thử: đếm bài, lượt, câu, người nói, nối; không ghi dòng nào
-hong	pest	-	tests/Feature/NhapLernwebNgheTest.php	ghi: hai bài nháp đúng tên, cấp, nguồn, câu; khối và bộ câu hỏi nghe nối bài; chạy lại không đổi
+dat	pest	-	tests/Feature/NhapLernwebNgheTest.php	ghi: hai bài nháp đúng tên, cấp, nguồn, câu; khối và bộ câu hỏi nghe nối bài; chạy lại không đổi
 hong	pest	-	tests/Feature/NhapLernwebNgheTest.php	thân đổi: đồng bộ câu (thêm, tách câu dài, bỏ lời dẫn), xoá câu thừa cùng tiến độ của nó
-hong	pest	-	tests/Feature/NhapLernwebNgheTest.php	bài đã có file mà thân đổi: giữ nguyên câu, cảnh báo, mã 0; bài đã xuất bản giữ xuất bản
+dat	pest	-	tests/Feature/NhapLernwebNgheTest.php	bài đã có file mà thân đổi: giữ nguyên câu, cảnh báo, mã 0; bài đã xuất bản giữ xuất bản
 dat	pest	-	tests/Feature/NhapLernwebNgheTest.php	khối thân hỏng: lỗi, mã 1, khối khác vẫn ghi
 dat	pest	-	tests/Feature/NhapLernwebNoiTest.php	chạy thử: đếm đủ, không ghi dòng nào
 dat	pest	-	tests/Feature/NhapLernwebNoiTest.php	ghi: câu, bảng skill speak, bộ đề và phần, đề dài nối bảng và bộ, xuất bản, nguồn lernweb-sprechen
