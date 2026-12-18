@@ -44,7 +44,7 @@ class NguoiHocThuSeeder extends Seeder
      * 30: Bài viết theo đề, AI chấm (G5 tuần 6, tests/e2e/g5-tuan6.spec.ts);
      * 31: Bài nói theo đề, Azure và AI chấm (G5 tuần 7, tests/e2e/g5-tuan7.spec.ts).
      */
-    public const SO_TAI_KHOAN_HOC = 38;
+    public const SO_TAI_KHOAN_HOC = 39;
 
     /** Tài khoản xin xoá trong tests/e2e/tuan8.spec.ts; mỗi lần chạy seeder thì về bình thường (đang học, không yêu cầu dữ liệu nào). */
     public const TAI_KHOAN_XOA = [23];
@@ -110,6 +110,9 @@ class NguoiHocThuSeeder extends Seeder
 
     /** Tài khoản của tests/e2e/tu-nghe-doc.spec.ts (lời thoại, phím tắt, bốn loại câu hỏi đọc, giải thích ở Quiz): Premium, xoá tiến độ đọc, nghe. */
     public const TAI_KHOAN_TU_NGHE_DOC = [38];
+
+    /** Tài khoản của tests/e2e/khoa-hoc.spec.ts (Đức–Anh đợt 3): xoá tiến độ khối và lượt làm bài mỗi lần chạy. */
+    public const TAI_KHOAN_KHOA_HOC = [39];
 
     /** Tài khoản dùng giao diện tiếng Anh; mỗi lần chạy seeder thì đặt lại ui_locale = en. */
     public const TAI_KHOAN_TIENG_ANH = [19];
@@ -210,6 +213,11 @@ class NguoiHocThuSeeder extends Seeder
                     DB::table('user_lesson_progress')->where('user_id', $user->id)->delete();
                     DB::table('reading_progress')->where('user_id', $user->id)->delete();
                     DB::table('user_courses')->where('user_id', $user->id)->update(['track' => null]);
+                }
+
+                if (in_array($i, self::TAI_KHOAN_KHOA_HOC, true)) {
+                    DB::table('user_block_progress')->where('user_id', $user->id)->delete();
+                    DB::table('exercise_runs')->where('user_id', $user->id)->delete();
                 }
 
                 if (in_array($i, self::TAI_KHOAN_TU_NGHE_DOC, true)) {
