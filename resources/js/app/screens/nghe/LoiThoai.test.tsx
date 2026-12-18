@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Tuyen } from '../../../test/fakeApi';
 import { giaNoiDung } from '../../../test/noiDungGia';
 import { renderApp } from '../../../test/render';
+import { fakeSpeech } from '../../../test/fakeSpeech';
 
 const CAU = [
     { id: 11, start_ms: 0, end_ms: 3000, text: 'Guten Morgen.' },
@@ -190,5 +191,22 @@ describe('Lời thoại', () => {
         expect(within(dong[0]).getByText('Good morning.').getAttribute('lang')).toBe('en');
         expect(dong[1].querySelector('strong')).toBeNull();
         expect(dong[1].querySelector('[lang="en"]')).toBeNull();
+    });
+
+    it('đợt 7b: bài giọng máy: bấm câu 2 thì giọng máy đọc từ câu 2, không có audio', async () => {
+        const s = fakeSpeech();
+        const { audio } = await mo({
+            kind: 'tts',
+            audio_url: null,
+            segments: CAU.map((c, i) => ({ ...c, start_ms: i * 10000, end_ms: i * 10000 + 9999 })),
+        });
+        expect(audio).toBeNull();
+        expect(screen.getByText('Đọc bằng giọng có sẵn của máy bạn.')).toBeTruthy();
+        await waitFor(() => expect((screen.getByRole('button', { name: 'Nghe từ câu 2' }) as HTMLButtonElement).disabled).toBe(false));
+        fireEvent.click(screen.getByRole('button', { name: 'Nghe từ câu 2' }));
+        await act(() => new Promise((r) => setTimeout(r, 0)));
+        expect(s.spoken.map((u) => u.text)).toEqual(['Ich hätte gern einen Kaffee.']);
+        expect(dangChon()).toBe(1);
+        vi.unstubAllGlobals();
     });
 });

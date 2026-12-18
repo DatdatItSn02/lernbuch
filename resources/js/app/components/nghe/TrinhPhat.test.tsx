@@ -37,4 +37,16 @@ describe('trình phát bài nghe', () => {
         unmount();
         expect(onMay).toHaveBeenLastCalledWith(null);
     });
+
+    it('đợt 7b: bài giọng máy có mốc: không có audio, có dòng giọng máy, đưa máy phát; không mốc (nghe hiểu): có nút nghe lời thoại', () => {
+        const tts = { kind: 'tts' as const, audio_url: null, video_id: null, title: 'K01A · Dialog', timed: true, segments: [{ id: 1, start_ms: 0, end_ms: 9999, text: 'Hallo!' }] };
+        const onMay = vi.fn();
+        const { container, rerender } = render(<TrinhPhat bai={tts} onMay={onMay} onTrangThai={() => {}} />);
+        expect(container.querySelector('audio')).toBeNull();
+        expect(screen.getByText('Đọc bằng giọng có sẵn của máy bạn.')).toBeTruthy();
+        expect(onMay).toHaveBeenLastCalledWith(expect.objectContaining({ phat: expect.any(Function), viTriMs: expect.any(Function) }));
+
+        rerender(<TrinhPhat bai={{ ...tts, timed: false }} onMay={onMay} onTrangThai={() => {}} />);
+        expect(screen.getByRole('button', { name: 'Nghe lời thoại' })).toBeTruthy();
+    });
 });

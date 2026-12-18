@@ -47,7 +47,7 @@ export type KhoiKhoaHoc = {
     set?: { slug: string; items: number };
     topic?: { slug: string; name: string };
     /** Đức–Anh đợt 7a: bài nghe đã có âm thanh của khối hội thoại, lời thoại. */
-    clip?: { id: number; audio_url: string };
+    clip?: { id: number; audio_url: string | null; tts?: true; lines?: { speaker: string | null; text: string }[] };
 };
 
 type PhanLienKe = { section: string; title_de: string } | null;

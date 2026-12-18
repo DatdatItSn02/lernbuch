@@ -6,7 +6,8 @@ import type { ThanDe } from './deLuyen';
 import type { CauHoiDoc, TraLoiDoc } from './doc';
 import { quenDaTai } from './useApi';
 
-export type KieuBai = 'file' | 'youtube';
+/** tts (Đức–Anh đợt 7b): đọc lời thoại bằng giọng có sẵn của máy người học. */
+export type KieuBai = 'file' | 'youtube' | 'tts';
 
 /** Một bài trong danh sách. passed: số câu người này đã đạt. */
 export type BaiNgheTomTat = {

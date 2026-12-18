@@ -112,6 +112,8 @@ const tuCau = (c: CauBaiTap): CauChay => ({
     loiThoai: c.set.script ?? null,
     // Đức–Anh đợt 7a: âm thanh bài nghe của bộ
     amThanh: c.set.audio?.url ?? null,
+    // Đức–Anh đợt 7b: bài nghe giọng máy đọc lời thoại tại chỗ
+    docLoiThoai: c.set.audio?.tts ? (c.set.audio.lines ?? []) : null,
 });
 
 /** Làm bộ bài: ?bo=…&n=&thu-tu=1&cham=phieu (một bộ theo thứ tự thì làm được cả phiếu), ?on=1 Ôn câu sai, không có bộ là Luyện nhanh. */

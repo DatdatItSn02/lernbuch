@@ -450,6 +450,11 @@ export const en: TuDien = {
         loiThoaiTieuDe: 'Transcript: {ten}',
         cauSo: '{n} / {tong}',
         dsCau: 'Sentences of the clip',
+        // German–English batch 7b: the device's built-in voice
+        giongMay: 'Read aloud by your device’s built-in voice.',
+        ngheLoiThoai: 'Play the dialogue',
+        dungDoc: 'Stop',
+        khongCoGiong: 'This device has no German voice. Try Edge or Safari, or add a German voice in your device settings.',
     },
     khung: {
         beta: 'Beta',

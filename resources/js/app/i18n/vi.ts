@@ -447,6 +447,11 @@ export const vi = {
         loiThoaiTieuDe: 'Lời thoại: {ten}',
         cauSo: '{n} / {tong}',
         dsCau: 'Các câu của bài',
+        // Đức–Anh đợt 7b: giọng có sẵn của máy
+        giongMay: 'Đọc bằng giọng có sẵn của máy bạn.',
+        ngheLoiThoai: 'Nghe lời thoại',
+        dungDoc: 'Dừng',
+        khongCoGiong: 'Máy này chưa có giọng tiếng Đức. Thử Edge, Safari hoặc cài giọng tiếng Đức trong cài đặt của máy.',
     },
     khung: {
         beta: 'Beta',

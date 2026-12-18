@@ -1,11 +1,13 @@
 import { Play } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { mayGiongMay } from '../../lib/mayGiongMay';
+import { DocLoiThoai } from './DocLoiThoai';
 import type { BaiNgheChiTiet } from '../../lib/nghe';
 import { duongNhung, mayFile, mayYouTube, type MayPhat, type TrangThaiPhat } from '../../lib/youtube';
 import { t } from '../../i18n';
 
 type Props = {
-    bai: Pick<BaiNgheChiTiet, 'kind' | 'audio_url' | 'video_id' | 'title' | 'timed'>;
+    bai: Pick<BaiNgheChiTiet, 'kind' | 'audio_url' | 'video_id' | 'title' | 'timed'> & { segments?: BaiNgheChiTiet['segments'] };
     /** Nhận bộ điều khiển khi trình phát có (null khi gỡ). */
     onMay: (may: MayPhat | null) => void;
     onTrangThai: (s: TrangThaiPhat) => void;
@@ -39,6 +41,17 @@ export function TrinhPhat({ bai, onMay, onTrangThai }: Props) {
         };
     }, [bai.kind, bai.audio_url]);
 
+    // Đức–Anh đợt 7b: bài giọng máy đọc từng câu bằng giọng có sẵn của máy
+    useEffect(() => {
+        if (bai.kind !== 'tts' || !bai.timed) return;
+        const may = mayGiongMay(bai.segments ?? [], bao);
+        goi.current.onMay(may);
+        return () => {
+            may.huy();
+            goi.current.onMay(null);
+        };
+    }, [bai.kind, bai.timed, bai.segments]);
+
     useEffect(() => {
         if (!taiYT || !iframe.current) return;
         const may = mayYouTube(iframe.current, bao);
@@ -51,6 +64,11 @@ export function TrinhPhat({ bai, onMay, onTrangThai }: Props) {
             goi.current.onMay(null);
         };
     }, [taiYT, bai.video_id]);
+
+    if (bai.kind === 'tts') {
+        // Màn không điều khiển theo câu (nghe hiểu) thì có nút nghe cả bài
+        return bai.timed ? <p className="text-label text-ink-2">{t('nghe.giongMay')}</p> : <DocLoiThoai lines={bai.segments ?? []} />;
+    }
 
     if (bai.kind === 'file') {
         return bai.audio_url ? (

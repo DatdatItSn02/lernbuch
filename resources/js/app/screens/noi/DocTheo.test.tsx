@@ -7,6 +7,7 @@ import { coNhanGiong, nhanGiong } from "../../lib/nhanGiong";
 import { SAN_SANG } from "../../../test/aiGia";
 import { giaApi, toiMau, type Tuyen } from "../../../test/fakeApi";
 import { renderAppCoTaiKhoan } from "../../../test/render";
+import { fakeSpeech } from "../../../test/fakeSpeech";
 
 vi.mock("../../lib/nhanGiong", () => ({
     coNhanGiong: vi.fn(),
@@ -236,5 +237,14 @@ describe("Đọc theo", () => {
         expect(
             screen.queryByRole("button", { name: "Đọc câu này" }),
         ).toBeNull();
+    });
+
+    it("đợt 7b: câu chưa có file âm thanh: bấm nghe thì giọng có sẵn của máy đọc đúng câu", async () => {
+        const s = fakeSpeech();
+        mo("/noi/doc-theo/a1-food", {}, { state: "hidden" } as TrangThaiAi);
+        expect(await screen.findByText("Wir trinken heute Tee.")).toBeTruthy();
+        fireEvent.click(screen.getByRole("button", { name: /Nghe/ }));
+        await waitFor(() => expect(s.spoken.map((u) => u.text)).toEqual(["Wir trinken heute Tee."]));
+        vi.unstubAllGlobals();
     });
 });

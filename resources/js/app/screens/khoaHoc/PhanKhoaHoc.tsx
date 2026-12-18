@@ -13,6 +13,7 @@ import { LOP_NUT_CHINH, LOP_NUT_PHU, NutLink } from '../luyenTap/chung';
 import { KhongThay } from '../KhongThay';
 import { MA_CHUONG } from './ChuongKhoaHoc';
 import { LE, LINK_VE } from './KhoaHoc';
+import { DocLoiThoai } from '../../components/nghe/DocLoiThoai';
 
 const LINK = 'inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-2';
 
@@ -138,7 +139,11 @@ function Khoi({ k, xong, ve, khoa, onDoi }: { k: KhoiKhoaHoc; xong: boolean; ve:
             </div>
             {k.clip && (
                 <div className="mt-3 space-y-2">
-                    <audio controls preload="none" src={k.clip.audio_url} aria-label={t('khoaHoc.ngheKhoi')} className="w-full" />
+                    {k.clip.audio_url ? (
+                        <audio controls preload="none" src={k.clip.audio_url} aria-label={t('khoaHoc.ngheKhoi')} className="w-full" />
+                    ) : (
+                        <DocLoiThoai lines={k.clip.lines ?? []} />
+                    )}
                     <NutLink to={`/nghe/${k.clip.id}`}>{t('khoaHoc.chepChinhTa')}</NutLink>
                 </div>
             )}

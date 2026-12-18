@@ -22,11 +22,32 @@ function nhomGioi(name: string): number {
     return GIONG_NAM.some((x) => n.includes(x)) ? 2 : 1;
 }
 
-/** Giọng tiếng Đức của máy, ưu tiên giọng nữ để cùng giọng với audio tạo sẵn. */
-export function germanVoice(): SpeechSynthesisVoice | undefined {
+/** Các giọng tiếng Đức của máy theo thứ tự ưu tiên: nữ, chưa rõ, nam; trong nhóm thì de-DE trước (Đức–Anh đợt 7b). */
+export function germanVoices(): SpeechSynthesisVoice[] {
     const de = window.speechSynthesis.getVoices().filter((v) => v.lang.replace('_', '-').toLowerCase().startsWith('de'));
     const thuTuVung = (v: SpeechSynthesisVoice) => (v.lang.replace('_', '-') === 'de-DE' ? 0 : 1);
-    return [...de].sort((a, b) => nhomGioi(a.name) - nhomGioi(b.name) || thuTuVung(a) - thuTuVung(b))[0];
+    return [...de].sort((a, b) => nhomGioi(a.name) - nhomGioi(b.name) || thuTuVung(a) - thuTuVung(b));
+}
+
+/** Giọng tiếng Đức của máy, ưu tiên giọng nữ để cùng giọng với audio tạo sẵn. */
+export function germanVoice(): SpeechSynthesisVoice | undefined {
+    return germanVoices()[0];
+}
+
+/** Đọc một câu bằng giọng đã chọn (máy phát bài nghe giọng máy, Đức–Anh đợt 7b). Huỷ câu đang đọc trước đó. */
+export function speakWith(text: string, { voice, rate }: { voice: SpeechSynthesisVoice; rate: number }): Promise<SpeakResult> {
+    if (!canSpeak()) return Promise.resolve('unsupported');
+    const synth = window.speechSynthesis;
+    return new Promise((resolve) => {
+        synth.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = voice.lang || 'de-DE';
+        u.voice = voice;
+        u.rate = rate;
+        u.onend = () => resolve('ok');
+        u.onerror = (e) => resolve(e.error === 'interrupted' || e.error === 'canceled' ? 'interrupted' : 'error');
+        synth.speak(u);
+    });
 }
 
 export function canSpeak(): boolean {

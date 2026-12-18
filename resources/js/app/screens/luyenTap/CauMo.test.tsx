@@ -179,4 +179,13 @@ describe('câu khoá học', () => {
         await screen.findByText('Wer?');
         expect(screen.queryByLabelText('Nghe bài nghe')).toBeNull();
     });
+
+    it('đợt 7b: bộ có bài nghe giọng máy: nút nghe lời thoại, không có audio, không có dòng chưa có âm thanh', async () => {
+        const boNghe = { ...bo, script: '| Wer | Deutsch |', audio: { clip_id: 9, url: null, tts: true as const, lines: [{ speaker: 'Frau', text: 'Maier.' }] } };
+        mo([cau(1, { prompt: 'Wer spricht?', answers: ['Maier'], set: boNghe })]);
+        await screen.findByText('Wer spricht?');
+        expect(screen.getByRole('button', { name: 'Nghe lời thoại' })).toBeTruthy();
+        expect(screen.queryByLabelText('Nghe bài nghe')).toBeNull();
+        expect(document.querySelector('details[data-loi-thoai]')?.textContent).not.toContain('Chưa có âm thanh');
+    });
 });

@@ -210,6 +210,19 @@ describe('Một phần', () => {
         expect(screen.getAllByLabelText('Nghe đoạn này')).toHaveLength(1);
         expect(screen.getByRole('link', { name: 'Luyện chép chính tả bài này' }).getAttribute('href')).toBe('/nghe/31');
     });
+
+    it('đợt 7b: khối có bài nghe giọng máy: nút nghe lời thoại, không có audio, vẫn có link chép chính tả', async () => {
+        const p = phan();
+        p.data.blocks = [
+            { code: 'K01.S01.B04', kind: 'dialog', title_de: 'Dialog', title_en: 'Dialogue', body: '| Wer | Deutsch |', clip: { id: 31, audio_url: null, tts: true, lines: [{ speaker: 'Ana', text: 'Hallo!' }] } },
+        ];
+        mo({ 'GET /api/v1/khoa-hoc/K01/S01': () => ({ json: p }) });
+        renderAppCoTaiKhoan('/khoa-hoc/K01/S01');
+        expect(await screen.findByRole('heading', { level: 1 })).toBeTruthy();
+        expect(screen.getByRole('button', { name: 'Nghe lời thoại' })).toBeTruthy();
+        expect(screen.queryByLabelText('Nghe đoạn này')).toBeNull();
+        expect(screen.getByRole('link', { name: 'Luyện chép chính tả bài này' }).getAttribute('href')).toBe('/nghe/31');
+    });
 });
 
 describe('Dòng khoá học ở Hôm nay', () => {
