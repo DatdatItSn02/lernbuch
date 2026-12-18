@@ -175,3 +175,17 @@ it('Đức–Anh đợt 7a: bài nhập từ khoá học: mã, giọng chỉ xem
     Livewire::test(CreateBaiNghe::class)->assertFormFieldIsHidden('code')->assertFormFieldIsHidden('voice');
     Livewire::test(ListBaiNghes::class)->assertCanSeeTableRecords([$bai])->assertTableColumnExists('code');
 });
+
+it('Đức–Anh đợt 7b: bài giọng máy: xuất bản không cần file; không có lời thoại thì lỗi; đổi sang file vẫn đòi file', function () {
+    Livewire::test(CreateBaiNghe::class)
+        ->fillForm(['title' => 'Im Café (giọng máy)', 'level' => 1, 'source_id' => $this->nguon, 'kind' => 'tts', 'status' => 'published', 'transcript' => LOI_THOAI_MAU, 'sort' => 1])
+        ->call('create')->assertHasNoFormErrors();
+    $bai = ListeningClip::query()->sole();
+    expect([$bai->kind, $bai->status, $bai->audio_path, $bai->video_id, $bai->segment_count])->toBe(['tts', 'published', null, null, 3]);
+
+    Livewire::test(CreateBaiNghe::class)
+        ->fillForm(['title' => 'Trống', 'level' => 1, 'source_id' => $this->nguon, 'kind' => 'tts', 'status' => 'published', 'transcript' => ''])
+        ->call('create')->assertHasFormErrors(['transcript']);
+
+    Livewire::test(EditBaiNghe::class, ['record' => $bai->id])->fillForm(['kind' => 'file'])->call('save')->assertHasFormErrors(['audio_path']);
+});

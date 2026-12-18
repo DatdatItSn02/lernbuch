@@ -2,9 +2,10 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
 import { chupDu, dangNhap, emailHoc } from "./phien";
 
-// Đức–Anh đợt 7a (docs/viec-de-en-dot-7a.md mục 7): bài nghe dựng từ hội thoại, lời thoại của khoá học mẫu (nhập và tạo âm thanh
-// im lặng ở .github/scripts/web-checks.sh), hai cỡ màn hình, tài khoản 44 (NguoiHocThuSeeder: Premium, xoá tiến độ mỗi lần chạy).
-// Khối Dialog có trình phát và link chép chính tả; lời thoại có người nói và bản dịch; bộ câu hỏi Hören có trình phát.
+// Đức–Anh đợt 7a, 7b (docs/viec-de-en-dot-7b.md mục 6): bài nghe dựng từ hội thoại, lời thoại của khoá học mẫu (nhập ở
+// .github/scripts/web-checks.sh, kiểu giọng máy, không file), hai cỡ màn hình, tài khoản 44 (NguoiHocThuSeeder: Premium, xoá tiến độ
+// mỗi lần chạy). Khối Dialog có nút nghe lời thoại và link chép chính tả; lời thoại có người nói và bản dịch; bộ câu hỏi Hören có
+// nút nghe lời thoại.
 // Đạt WCAG 2.2 AA hai nền, không tràn ngang, không lỗi console.
 
 test.use({ storageState: { cookies: [], origins: [] } });
@@ -59,19 +60,18 @@ async function kiem(page: Page, info: TestInfo, ten: string) {
     await chupDu(page, info, `nghe-khoa-hoc-${ten}`);
 }
 
-test("khối Dialog có trình phát, chép chính tả, lời thoại có người nói; bộ câu hỏi Hören có trình phát", async ({
+test("khối Dialog có nút nghe lời thoại (giọng máy), chép chính tả, lời thoại có người nói; bộ câu hỏi Hören có nút nghe", async ({
     page,
 }, info) => {
     const loi = ghiLoi(page);
     await dangNhap(page, emailHoc(info.project.name, 44));
 
     await page.goto("/app/khoa-hoc/K01/S01");
-    const phat = page.getByLabel("Nghe đoạn này");
-    await expect(phat).toHaveCount(1);
-    await expect(phat).toHaveAttribute(
-        "src",
-        /\/audio\/nghe\/lernweb\/K01\.S01\.B02\.wav$/,
-    );
+    // Đức–Anh đợt 7b: bài nghe đọc bằng giọng có sẵn của máy (không file); không bấm phát vì Chromium headless không có giọng
+    await expect(
+        page.getByRole("button", { name: "Nghe lời thoại" }),
+    ).toHaveCount(1);
+    await expect(page.getByLabel("Nghe đoạn này")).toHaveCount(0);
     const chep = page.getByRole("link", {
         name: "Luyện chép chính tả bài này",
     });
@@ -86,6 +86,10 @@ test("khối Dialog có trình phát, chép chính tả, lời thoại có ngư�
             level: 1,
             name: "K01A · Guten Tag! · Dialog",
         }),
+    ).toBeVisible();
+
+    await expect(
+        page.getByText("Đọc bằng giọng có sẵn của máy bạn.").first(),
     ).toBeVisible();
 
     await page.goto(`/app/nghe/${id}/loi-thoai`);
@@ -103,11 +107,10 @@ test("khối Dialog có trình phát, chép chính tả, lời thoại có ngư�
         .locator('section[aria-labelledby="khoi-K01-S05-B01"]')
         .getByRole("link", { name: /^Làm bài/ })
         .click();
-    const amThanh = page.getByLabel("Nghe bài nghe");
-    await expect(amThanh).toHaveAttribute(
-        "src",
-        /\/audio\/nghe\/lernweb\/K01\.S05\.B02\.wav$/,
-    );
+    await expect(
+        page.getByRole("button", { name: "Nghe lời thoại" }),
+    ).toBeVisible();
+    await expect(page.getByLabel("Nghe bài nghe")).toHaveCount(0);
     await expect(
         page.getByText("Chưa có âm thanh cho bài nghe này."),
     ).toHaveCount(0);
