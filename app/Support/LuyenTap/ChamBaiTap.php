@@ -41,7 +41,7 @@ final class ChamBaiTap
     }
 
     /**
-     * @param  array{kind: string, prompt: string, answers: list<string>, options: list<string>|null, case_sensitive: bool, frag: list<string>}  $cau
+     * @param  array{kind: string, prompt: string, answers: list<string>, options: list<string>|null, case_sensitive: bool, frag: list<string>, self?: bool}  $cau
      * @return 0|1|2
      */
     public static function cham(array $cau, string $traLoi): int
@@ -67,7 +67,7 @@ final class ChamBaiTap
      * Câu điền (và sửa lỗi): khớp đúng chữ (bỏ dấu câu cuối) thì 2; khớp khi bỏ dấu, hoa thường thì 2, câu phân biệt hoa thường
      * thì 1. Sửa lỗi: để nguyên câu sai thì 0; viết đúng cả câu, hoặc câu có chứa đúng phần đã sửa, thì 2.
      *
-     * @param  array{kind: string, prompt: string, answers: list<string>, options: list<string>|null, case_sensitive: bool, frag: list<string>}  $cau
+     * @param  array{kind: string, prompt: string, answers: list<string>, options: list<string>|null, case_sensitive: bool, frag: list<string>, self?: bool}  $cau
      * @return 0|1|2
      */
     private static function dien(array $cau, string $traLoi): int

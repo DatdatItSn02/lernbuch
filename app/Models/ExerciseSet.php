@@ -23,7 +23,7 @@ class ExerciseSet extends Model
 {
     use GhiNhatKy, SoftDeletes;
 
-    public const PHAN = ['level' => 'Theo cấp', 'review' => 'Ôn tập', 'plural' => 'Số nhiều'];
+    public const PHAN = ['level' => 'Theo cấp', 'review' => 'Ôn tập', 'plural' => 'Số nhiều', 'course' => 'Khoá học'];
 
     protected $dateFormat = 'U';
 

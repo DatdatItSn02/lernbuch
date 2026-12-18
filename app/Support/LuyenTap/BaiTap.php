@@ -57,6 +57,9 @@ final class BaiTap
     /** Bộ Ôn tập (tài liệu "Chương ngữ pháp") có slug bắt đầu bằng chữ này: để riêng, không trộn vào Luyện nhanh. */
     public const TIEN_TO_ON_TAP = 'dx-';
 
+    /** Đức–Anh đợt 2: bộ của khoá học theo chương; không hiện ở thư viện, không vào Luyện nhanh. */
+    public const PHAN_KHOA_HOC = 'course';
+
     /** Giờ trên máy được chạy nhanh hơn giờ máy chủ tối đa chừng này; quá thì lấy giờ máy chủ. */
     private const LECH_GIO_MS = 60_000;
 
@@ -141,7 +144,7 @@ final class BaiTap
      */
     public static function danhSach(User $user): array
     {
-        $bo = self::cacBo()->orderBy('sort')->orderBy('id')
+        $bo = self::cacBo()->where('section', '!=', self::PHAN_KHOA_HOC)->orderBy('sort')->orderBy('id')
             ->get(['id', 'slug', 'title', 'title_en', 'section', 'level', 'grammar_lesson_id', 'description', 'group_name', 'group_name_en', 'session_size', 'base_lang']);
         $cot = 'exercises.set_id, COUNT(*) AS n, SUM(CASE WHEN s.correct_streak >= ? THEN 1 ELSE 0 END) AS done, '
             .'SUM(CASE WHEN s.exercise_id IS NOT NULL AND s.correct_streak = 0 AND s.dismissed_at IS NULL THEN 1 ELSE 0 END) AS weak';
@@ -237,7 +240,7 @@ final class BaiTap
         if ($chiSai) {
             $q->whereNotNull('s.exercise_id')->where('s.correct_streak', '<', self::DA_THUOC)->whereNull('s.dismissed_at');
         } elseif ($boSlug === []) {
-            $q->where('exercise_sets.slug', 'not like', self::TIEN_TO_ON_TAP.'%');
+            $q->where('exercise_sets.slug', 'not like', self::TIEN_TO_ON_TAP.'%')->where('exercise_sets.section', '!=', self::PHAN_KHOA_HOC);
         }
 
         $theoBo = $theoThuTu && $boSlug !== [];
@@ -260,6 +263,7 @@ final class BaiTap
         'exercises.explanation', 'exercises.extra', 'exercise_sets.slug as set_slug', 'exercise_sets.title as set_title',
         'exercise_sets.group_name as set_group', 'exercise_sets.description as set_note',
         'exercise_sets.title_en as set_title_en', 'exercise_sets.group_name_en as set_group_en', 'exercise_sets.base_lang as set_base_lang',
+        'exercise_sets.context as set_context', 'exercise_sets.script as set_script',
     ];
 
     /** Tải cả một bộ để dùng khi mất mạng (G3 tuần 9): mọi câu đang hiện, đúng thứ tự trong bộ; bộ không có thì null. */
@@ -311,11 +315,19 @@ final class BaiTap
                 'tokens' => self::dsChu($extra['tokens'] ?? null),
                 'lead' => is_string($extra['lead'] ?? null) && $extra['lead'] !== '' ? $extra['lead'] : null,
                 'frag' => $cau['frag'],
+                // Đức–Anh đợt 2: tự chấm khi không khớp mẫu, ngữ cảnh của câu, kiểu câu mở, mã nhóm
+                'self' => $cau['self'],
+                'ctx' => self::chuHoacNull($extra['ctx'] ?? null),
+                'mode' => in_array($extra['mode'] ?? null, ['write', 'say'], true) ? (string) $extra['mode'] : null,
+                'example' => (bool) ($extra['example'] ?? false),
+                'grp' => self::chuHoacNull($extra['grp'] ?? null),
                 'set' => [
                     'slug' => (string) $e->set_slug,
                     'title' => $ten['title'],
                     'group' => $ten['group'],
                     'note' => $ten['note'],
+                    'context' => self::chuHoacNull($e->set_context ?? null),
+                    'script' => self::chuHoacNull($e->set_script ?? null),
                 ],
             ];
             // Đức–Anh đợt 1: câu của bộ soạn bằng tiếng Anh giữ nguyên văn, không qua kho bản dịch
@@ -517,7 +529,7 @@ final class BaiTap
      * Câu ở dạng để chấm: đáp án, lựa chọn (trắc nghiệm, đủ cả đáp án đúng), phân biệt hoa thường, phần đã sửa (câu sửa lỗi).
      * Như Lernbuch: đáp án lưu khác lựa chọn chỉ ở hoa thường hay dấu câu thì dùng đúng chữ của lựa chọn.
      *
-     * @return array{kind: string, prompt: string, answers: list<string>, options: list<string>|null, case_sensitive: bool, frag: list<string>}
+     * @return array{kind: string, prompt: string, answers: list<string>, options: list<string>|null, case_sensitive: bool, frag: list<string>, self: bool}
      */
     public static function cauCham(stdClass $e): array
     {
@@ -554,6 +566,7 @@ final class BaiTap
             'options' => $luaChon,
             'case_sensitive' => (bool) ($extra['case_sensitive'] ?? false),
             'frag' => self::dsChu($extra['frag'] ?? null) ?? [],
+            'self' => (bool) ($extra['self'] ?? false),
         ];
     }
 
@@ -561,7 +574,7 @@ final class BaiTap
      * Ghi một lượt làm bài. Máy chủ chấm lại từng câu theo chữ người học đã trả lời (cùng quy tắc với app), mỗi câu tính
      * lần trả lời đầu tiên. Gửi lại cùng mã (uid) thì không ghi lần hai, xu không cộng lần hai.
      *
-     * @param  array{uid: string, mode: string, grading: string, set: string|null, started_at_ms: int, finished_at_ms: int, items: list<array{id?: int, sig?: string, answer: string}>}  $vao
+     * @param  array{uid: string, mode: string, grading: string, set: string|null, started_at_ms: int, finished_at_ms: int, items: list<array{id?: int, sig?: string, answer: string, self?: bool}>}  $vao
      * @return array<string, mixed>
      */
     public static function ghiKetQua(User $user, array $vao): array
@@ -595,13 +608,16 @@ final class BaiTap
                 throw ValidationException::withMessages(['items' => __('api.khong_co_cau')]);
             }
 
-            $dung = count(array_filter($cham, fn (array $c) => $c['score'] === ChamBaiTap::DUNG));
-            $tongCau = count($cham);
+            // Đức–Anh đợt 2: câu mở không tính điểm; câu tự chấm đúng tính đúng nhưng không cộng xu
+            $tinh = array_values(array_filter($cham, fn (array $c) => ! ($c['open'] ?? false)));
+            $dung = count(array_filter($tinh, fn (array $c) => $c['score'] === ChamBaiTap::DUNG));
+            $dungTuCham = count(array_filter($tinh, fn (array $c) => ($c['self'] ?? false)));
+            $tongCau = count($tinh);
             $nowMs = (int) $now->getTimestampMs();
             $xongMs = $vao['finished_at_ms'] > $nowMs + self::LECH_GIO_MS ? $nowMs : $vao['finished_at_ms'];
             $batDauMs = min($vao['started_at_ms'], $xongMs);
-            $quaNhanh = $xongMs - $batDauMs < $tongCau * self::MS_MOI_CAU;
-            $xu = $quaNhanh ? 0 : $dung * ($dongTu ? self::XU_DONG_TU : self::XU_CAU);
+            $quaNhanh = $tongCau > 0 && $xongMs - $batDauMs < $tongCau * self::MS_MOI_CAU;
+            $xu = $quaNhanh ? 0 : ($dung - $dungTuCham) * ($dongTu ? self::XU_DONG_TU : self::XU_CAU);
             $xong = intdiv($xongMs, 1000);
 
             $boId = $vao['set'] !== null ? self::uuTienTieng(self::cacBo()->where('slug', $vao['set']))->value('id') : null;
@@ -641,7 +657,7 @@ final class BaiTap
                 ]);
             }
 
-            self::ghiNgay($user, $xong, $tongCau, $xu);
+            self::ghiNgay($user, $xong, count($cham), $xu);
             // G3 tuần 7: huy hiệu mới (vd làm đúng 100 câu), kèm vào kết quả chỉ khi có
             $huyHieu = HuyHieu::xet($user);
 
@@ -652,7 +668,7 @@ final class BaiTap
                 'correct' => $dung,
                 'total' => $tongCau,
                 'too_fast' => $quaNhanh,
-                'items' => array_map(fn (array $c) => array_diff_key($c, ['answer' => 0]), $cham),
+                'items' => array_map(fn (array $c) => array_diff_key($c, ['answer' => 0, 'open' => 0, 'self' => 0]), $cham),
                 'today' => self::homNay($user),
             ];
         }, 3);
@@ -661,8 +677,11 @@ final class BaiTap
     /**
      * Chấm lại câu bài tập; câu không còn (đã gỡ) thì bỏ, một câu gửi hai lần thì lấy lần đầu.
      *
-     * @param  list<array{id?: int, sig?: string, answer: string}>  $items
-     * @return list<array{id: int, score: int, answer: string}>
+     * Đức–Anh đợt 2: câu open không chấm (điểm 2, cờ open); câu có extra.self mà người học tự bấm đúng (self = true) thì 2,
+     * cờ self.
+     *
+     * @param  list<array{id?: int, sig?: string, answer: string, self?: bool}>  $items
+     * @return list<array{id: int, score: int, answer: string, open?: true, self?: true}>
      */
     private static function chamCau(array $items): array
     {
@@ -679,7 +698,23 @@ final class BaiTap
                 continue;
             }
 
-            $ra[$id] = ['id' => $id, 'score' => ChamBaiTap::cham(self::cauCham($cau[$id]), $i['answer']), 'answer' => $i['answer']];
+            $c = self::cauCham($cau[$id]);
+
+            if ($c['kind'] === 'open') {
+                $ra[$id] = ['id' => $id, 'score' => ChamBaiTap::DUNG, 'answer' => $i['answer'], 'open' => true];
+
+                continue;
+            }
+
+            $diem = ChamBaiTap::cham($c, $i['answer']);
+
+            if ($diem !== ChamBaiTap::DUNG && $c['self'] && ($i['self'] ?? false) === true) {
+                $ra[$id] = ['id' => $id, 'score' => ChamBaiTap::DUNG, 'answer' => $i['answer'], 'self' => true];
+
+                continue;
+            }
+
+            $ra[$id] = ['id' => $id, 'score' => $diem, 'answer' => $i['answer']];
         }
 
         return array_values($ra);
@@ -792,6 +827,12 @@ final class BaiTap
         $x = $e->extra !== null ? json_decode((string) $e->extra, true) : null;
 
         return is_array($x) ? $x : [];
+    }
+
+    /** Chữ khác trống thì trả nguyên, còn lại null. */
+    private static function chuHoacNull(mixed $v): ?string
+    {
+        return is_string($v) && trim($v) !== '' ? $v : null;
     }
 
     /** @return list<string>|null danh sách chữ (bỏ giá trị không phải chữ); không phải danh sách thì null */

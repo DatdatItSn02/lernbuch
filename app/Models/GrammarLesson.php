@@ -24,7 +24,7 @@ class GrammarLesson extends Model
     use GhiNhatKy, SoftDeletes;
 
     /** Loại khối app học vẽ được (t của mỗi khối). */
-    public const LOAI_KHOI = ['h2', 'h3', 'p', 'li', 'tip', 'recap', 'note', 'kv', 'fm', 'tipl', 'ex', 'tbl'];
+    public const LOAI_KHOI = ['h2', 'h3', 'p', 'li', 'tip', 'recap', 'note', 'kv', 'fm', 'tipl', 'ex', 'tbl', 'md'];
 
     protected $dateFormat = 'U';
 

@@ -125,12 +125,15 @@ class BaiTapController extends Controller
             'items.*.id' => ['required_unless:mode,conjugate', 'integer', 'min:1'],
             'items.*.sig' => ['required_if:mode,conjugate', 'string', 'max:200'],
             'items.*.answer' => ['present', 'nullable', 'string', 'max:500'],
+            // Đức–Anh đợt 2: người học tự bấm "Tôi làm đúng" ở câu máy không chấm chắc
+            'items.*.self' => ['sometimes', 'boolean'],
         ]);
 
         $items = array_map(fn (array $i) => [
             ...(isset($i['id']) ? ['id' => (int) $i['id']] : []),
             ...(isset($i['sig']) ? ['sig' => (string) $i['sig']] : []),
             'answer' => (string) ($i['answer'] ?? ''),
+            ...(isset($i['self']) ? ['self' => (bool) $i['self']] : []),
         ], array_values($hopLe['items']));
 
         return response()->json(['data' => BaiTap::ghiKetQua($user, [

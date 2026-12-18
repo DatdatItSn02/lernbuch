@@ -24,7 +24,7 @@ class Exercise extends Model
 {
     use GhiNhatKy, SoftDeletes;
 
-    public const DANG = ['fill' => 'Điền từ', 'mc' => 'Trắc nghiệm', 'order' => 'Sắp xếp', 'fix' => 'Sửa lỗi'];
+    public const DANG = ['fill' => 'Điền từ', 'mc' => 'Trắc nghiệm', 'order' => 'Sắp xếp', 'fix' => 'Sửa lỗi', 'open' => 'Câu mở (có bài mẫu)'];
 
     protected $dateFormat = 'U';
 

@@ -100,12 +100,13 @@ it('phiên theo bộ có thứ tự: đúng thứ tự trong bộ, đủ thông 
 
     $ds = $this->getJson('/api/v1/bai-tap/phien?bo=dx-g1-1A&thu_tu=1&n=20')->assertOk()->json('data');
 
-    $bo = ['slug' => 'dx-g1-1A', 'title' => '1A · Điền der / die / das', 'group' => 'Chương 1 · Artikel & Genus', 'note' => 'Mạo từ xác định ở Nominativ: der, die, das.'];
+    $bo = ['slug' => 'dx-g1-1A', 'title' => '1A · Điền der / die / das', 'group' => 'Chương 1 · Artikel & Genus', 'note' => 'Mạo từ xác định ở Nominativ: der, die, das.', 'context' => null, 'script' => null];
     expect(array_column($ds, 'kind'))->toBe(['fill', 'fix', 'order'])
         ->and($ds[0])->toBe([
             'id' => $this->m->cau['dx:g1:1A:1'], 'kind' => 'fill', 'prompt' => 'Hier ist ____ Lehrer.', 'answers' => ['der'], 'options' => null,
             'hint' => null, 'explanation' => 'Lehrer là giống đực: der Lehrer.', 'label' => 'Điền vào chỗ trống', 'instr' => 'Điền der, die hoặc das.',
-            'case_sensitive' => false, 'bank' => null, 'tokens' => null, 'lead' => null, 'frag' => [], 'set' => $bo,
+            'case_sensitive' => false, 'bank' => null, 'tokens' => null, 'lead' => null, 'frag' => [],
+            'self' => false, 'ctx' => null, 'mode' => null, 'example' => false, 'grp' => null, 'set' => $bo,
         ])
         ->and($ds[1])->toMatchArray(['prompt' => 'Das Frau heißt Anna.', 'answers' => ['Die Frau heißt Anna'], 'hint' => 'Sửa lại cho đúng', 'frag' => ['Die Frau']])
         ->and($ds[2])->toMatchArray(['prompt' => '', 'answers' => ['Das Kind spielt im Garten'], 'tokens' => ['spielt', 'Das Kind', 'im Garten'], 'lead' => null]);
