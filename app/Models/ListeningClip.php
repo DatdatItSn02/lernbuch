@@ -21,6 +21,8 @@ use Illuminate\Support\Facades\Storage;
  * @property string|null $video_id
  * @property string|null $audio_path
  * @property int|null $audio_bytes
+ * @property string|null $code
+ * @property string|null $voice
  * @property string $title
  * @property int|null $level
  * @property bool $timed

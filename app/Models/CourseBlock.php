@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $code
  * @property string $kind
  * @property int|null $exercise_set_id
+ * @property int|null $clip_id
  */
 class CourseBlock extends Model
 {

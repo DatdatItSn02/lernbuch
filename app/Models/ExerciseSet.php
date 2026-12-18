@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\DB;
  * @property string $section
  * @property int|null $level
  * @property string $status
+ * @property int|null $clip_id
  */
 class ExerciseSet extends Model
 {
