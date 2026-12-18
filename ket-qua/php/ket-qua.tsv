@@ -748,7 +748,7 @@ dat	pest	-	tests/Feature/BaiNgheQuanTriTest.php	quyền: vai trò không có quy
 dat	pest	-	tests/Feature/BaiNgheQuanTriTest.php	G5 tuần 4: nút Tải subtitle điền ô lời thoại và báo số câu; quản trị không bị tính lượt ngày
 dat	pest	-	tests/Feature/BaiNgheQuanTriTest.php	G5 tuần 4: Tải subtitle — link lạ và video không có phụ đề báo đỏ, ô không đổi; không có nguồn thì nút tắt; bài kiểu file không có nút
 dat	pest	-	tests/Feature/BaiNgheQuanTriTest.php	Đức–Anh đợt 7a: bài nhập từ khoá học: mã, giọng chỉ xem; sửa tên giữ mã, người nói, bản dịch; cấp C2 lưu được
-hong	pest	-	tests/Feature/BaiNgheQuanTriTest.php	Đức–Anh đợt 7b: bài giọng máy: xuất bản không cần file; không có lời thoại thì lỗi; đổi sang file vẫn đòi file
+dat	pest	-	tests/Feature/BaiNgheQuanTriTest.php	Đức–Anh đợt 7b: bài giọng máy: tạo và xuất bản không cần file; không có lời thoại thì lỗi; đổi sang file vẫn đòi file
 dat	pest	-	tests/Feature/BaiNoiApiTest.php	danh sách: chỉ đề đã xuất bản; xếp theo cấp, thứ tự, mã; attempts và last chỉ đếm dòng ok của từng người
 dat	pest	-	tests/Feature/BaiNoiApiTest.php	đề nháp, đã ẩn, đã xoá: không có trong danh sách và 404 ở cả bốn route có {id}
 dat	pest	-	tests/Feature/BaiNoiApiTest.php	chi tiết: đủ khoá, các lượt mới nhất trước, latest đầy đủ, quota theo gói, mode theo cài đặt
