@@ -1,0 +1,295 @@
+[
+ {
+  "id": "a1-01",
+  "group": "A1",
+  "n": 1,
+  "title": "Ein Tag am See",
+  "level": "A1",
+  "words": 80,
+  "minutes": 30,
+  "objective_en": "Understand a short story about a day at the lake.",
+  "paragraphs": [
+   "Mia wohnt in einer kleinen Stadt. Am Samstag fährt sie mit dem Fahrrad zum See.",
+   "## Am See",
+   "Am See trifft Mia ihren Freund Tom. Tom hat einen roten Ball dabei.",
+   "Zuerst schwimmen die beiden. Dann essen sie zwei Brote und trinken Wasser.",
+   "Am Abend fährt Mia nach Hause. Sie ist müde, aber glücklich."
+  ],
+  "glossary": [
+   {
+    "de": "der See",
+    "en": "lake"
+   },
+   {
+    "de": "das Fahrrad",
+    "en": "bicycle"
+   },
+   {
+    "de": "treffen",
+    "en": "to meet",
+    "def": "jemanden sehen und sprechen"
+   },
+   {
+    "de": "schwimmen",
+    "en": "to swim"
+   },
+   {
+    "de": "müde",
+    "en": "tired"
+   },
+   {
+    "de": "glücklich",
+    "en": "happy"
+   }
+  ],
+  "focus_vocab": [
+   0,
+   4
+  ],
+  "review_ids": [],
+  "exercises": [
+   {
+    "id": "a1-01.r01",
+    "type": "tf3",
+    "q": "Mia fährt mit dem Fahrrad.",
+    "a": "R",
+    "ev": "Am Samstag fährt sie mit dem Fahrrad zum See.",
+    "points": 1
+   },
+   {
+    "id": "a1-01.r02",
+    "type": "tf3",
+    "q": "Tom hat einen blauen Ball.",
+    "a": "F",
+    "ev": "Tom hat einen roten Ball dabei.",
+    "points": 1
+   },
+   {
+    "id": "a1-01.r03",
+    "type": "tf3",
+    "q": "Mia hat eine Schwester.",
+    "a": "N",
+    "ev": null,
+    "reason_en": "The story does not mention a sister.",
+    "points": 1
+   },
+   {
+    "id": "a1-01.r04",
+    "type": "mc",
+    "q": "Wen trifft Mia?",
+    "options": [
+     "ihre Mutter",
+     "Tom",
+     "einen Lehrer"
+    ],
+    "a": 1,
+    "ev": "Am See trifft Mia ihren Freund Tom.",
+    "points": 1
+   },
+   {
+    "id": "a1-01.r05",
+    "type": "order",
+    "prompt": "Ordnen Sie.",
+    "points": 1,
+    "items": [
+     {
+      "t": "Mia fährt zum See.",
+      "ev": "Am Samstag fährt sie mit dem Fahrrad zum See."
+     },
+     {
+      "t": "Mia trifft Tom.",
+      "ev": "Am See trifft Mia ihren Freund Tom."
+     },
+     {
+      "t": "Sie schwimmen.",
+      "ev": "Zuerst schwimmen die beiden."
+     },
+     {
+      "t": "Mia fährt nach Hause.",
+      "ev": "Am Abend fährt Mia nach Hause."
+     }
+    ]
+   },
+   {
+    "id": "a1-01.r06",
+    "type": "match",
+    "prompt": "Was passt zusammen?",
+    "points": 1,
+    "pairs": [
+     {
+      "l": "Mia",
+      "r": "wohnt in einer Stadt",
+      "ev": "Mia wohnt in einer kleinen Stadt."
+     },
+     {
+      "l": "Tom",
+      "r": "hat einen Ball",
+      "ev": "Tom hat einen roten Ball dabei."
+     },
+     {
+      "l": "Am Abend",
+      "r": "ist Mia müde",
+      "ev": "Sie ist müde, aber glücklich."
+     }
+    ]
+   },
+   {
+    "id": "a1-01.r07",
+    "type": "cloze",
+    "s": "Mia und Tom essen ___ Brote.",
+    "a": "zwei",
+    "accepted": [
+     "zwei",
+     "2"
+    ],
+    "ev": "Dann essen sie zwei Brote und trinken Wasser.",
+    "points": 1
+   },
+   {
+    "id": "a1-01.r08",
+    "type": "cloze",
+    "s": "Sie trinken ___.",
+    "a": "Wasser",
+    "accepted": [
+     "Wasser"
+    ],
+    "ev": "trinken Wasser",
+    "points": 1
+   },
+   {
+    "id": "a1-01.r09",
+    "type": "think",
+    "q": "Was machen Sie gern am Samstag?",
+    "model_de": "Am Samstag fahre ich gern Rad.",
+    "model_en": "On Saturday I like cycling.",
+    "criteria_de": [
+     "Aktivität",
+     "Tag",
+     "ganzer Satz"
+    ],
+    "grading": "self_review",
+    "points": 0
+   }
+  ],
+  "vocab": [
+   {
+    "id": "a1-01.v01",
+    "type": "vocab",
+    "de": "der See",
+    "options": [
+     "lake",
+     "sea",
+     "river",
+     "mountain"
+    ],
+    "a": 0,
+    "glossary_index": 0,
+    "points": 1
+   },
+   {
+    "id": "a1-01.v02",
+    "type": "def",
+    "de": "treffen",
+    "options": [
+     "schnell laufen",
+     "jemanden sehen und sprechen",
+     "etwas kaufen",
+     "schlafen gehen"
+    ],
+    "a": 1,
+    "glossary_index": 2,
+    "points": 1
+   }
+  ]
+ },
+ {
+  "id": "b2-01",
+  "group": "B2",
+  "n": 1,
+  "title": "Arbeit von zu Hause",
+  "level": "B1–B2",
+  "words": 120,
+  "minutes": 45,
+  "objective_en": "Follow arguments about working from home.",
+  "paragraphs": [
+   "Viele Menschen arbeiten heute einige Tage pro Woche von zu Hause. Sie sparen den langen Weg ins Büro.",
+   "Zuerst stehen sie später auf. Danach frühstücken sie in Ruhe. Dann öffnen sie den Computer.",
+   "Am Vormittag gibt es oft eine Videokonferenz. Mittags kochen sie selbst. Am Nachmittag schreiben sie Berichte.",
+   "Am Abend schließen sie den Laptop. Später treffen sie Freunde. Zum Schluss gehen sie früh ins Bett."
+  ],
+  "glossary": [
+   {
+    "de": "sparen",
+    "en": "to save"
+   }
+  ],
+  "focus_vocab": [
+   0
+  ],
+  "review_ids": [],
+  "exercises": [
+   {
+    "id": "b2-01.r01",
+    "type": "tf3",
+    "q": "Man spart den Weg ins Büro.",
+    "a": "R",
+    "ev": "Sie sparen den langen Weg ins Büro.",
+    "points": 1
+   },
+   {
+    "id": "b2-01.r02",
+    "type": "order",
+    "prompt": "Ordnen Sie den Tag.",
+    "points": 1,
+    "items": [
+     {
+      "t": "Später aufstehen.",
+      "ev": "Zuerst stehen sie später auf."
+     },
+     {
+      "t": "In Ruhe frühstücken.",
+      "ev": "Danach frühstücken sie in Ruhe."
+     },
+     {
+      "t": "Den Computer öffnen.",
+      "ev": "Dann öffnen sie den Computer."
+     },
+     {
+      "t": "Videokonferenz.",
+      "ev": "Am Vormittag gibt es oft eine Videokonferenz."
+     },
+     {
+      "t": "Selbst kochen.",
+      "ev": "Mittags kochen sie selbst."
+     },
+     {
+      "t": "Berichte schreiben.",
+      "ev": "Am Nachmittag schreiben sie Berichte."
+     },
+     {
+      "t": "Den Laptop schließen.",
+      "ev": "Am Abend schließen sie den Laptop."
+     },
+     {
+      "t": "Freunde treffen.",
+      "ev": "Später treffen sie Freunde."
+     }
+    ]
+   },
+   {
+    "id": "b2-01.r03",
+    "type": "think",
+    "q": "Möchten Sie von zu Hause arbeiten? Warum?",
+    "model_de": "Ja, weil ich Zeit spare.",
+    "model_en": "Yes, because I save time.",
+    "criteria_de": [
+     "Meinung",
+     "Grund"
+    ],
+    "grading": "self_review",
+    "points": 0
+   }
+  ],
+  "vocab": []
+ }
+]
