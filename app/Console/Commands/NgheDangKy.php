@@ -49,6 +49,10 @@ class NgheDangKy extends Command
             [$bai, $moc] = $x;
             $quyen = (string) (DB::table('content_sources')->where('id', $bai->source_id)->value('commercial_use') ?? 'unknown');
             $len = ! $this->option('ban-nhap') && NguonMacDinh::duocXuatBan($quyen);
+
+            if (! $len && ! $this->option('ban-nhap')) {
+                $this->components->warn("{$bai->code}: nguồn có quyền dùng \"{$quyen}\", giữ nháp.");
+            }
             $cu = DB::table('listening_segments')->where('clip_id', $bai->id)->get(['sort', 'start_ms', 'end_ms'])->keyBy('sort');
             $giongCu = $bai->audio_path === $x[2]['path'] && (int) $bai->audio_bytes === $x[2]['bytes'] && $bai->voice === $x[2]['voice'] && (int) $bai->timed === 1
                 && collect($moc)->every(fn (array $m) => isset($cu[$m['sort']]) && (int) $cu[$m['sort']]->start_ms === $m['start_ms'] && (int) $cu[$m['sort']]->end_ms === $m['end_ms'])
@@ -74,10 +78,6 @@ class NgheDangKy extends Command
 
             if ($len && $bai->status !== 'published') {
                 $xuatBan++;
-            }
-
-            if (! $len && ! $this->option('ban-nhap')) {
-                $this->components->warn("{$bai->code}: nguồn có quyền dùng \"{$quyen}\", giữ nháp.");
             }
         }
 

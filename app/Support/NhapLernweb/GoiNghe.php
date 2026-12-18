@@ -74,7 +74,7 @@ final class GoiNghe
             $bai[(string) $k->code] = [
                 'block_id' => (int) $k->id, 'kind' => (string) $k->kind, 'cau' => $cau,
                 'dong' => [
-                    'code' => (string) $k->code, 'lang' => 'de', 'owner_user_id' => null, 'kind' => 'file', 'title' => mb_substr($ten, 0, 120),
+                    'code' => (string) $k->code, 'lang' => 'de', 'status' => 'draft', 'owner_user_id' => null, 'kind' => 'file', 'title' => mb_substr($ten, 0, 120),
                     'level' => (int) $k->level, 'access_tier' => (int) $k->access_tier,
                     'sort' => (int) substr((string) $k->chapter_code, 1) * 100 + $thuTu[$k->chapter_id], 'source_id' => $nguon['id'],
                 ],
