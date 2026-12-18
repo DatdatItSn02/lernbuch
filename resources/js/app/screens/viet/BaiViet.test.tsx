@@ -76,8 +76,8 @@ describe('Bài viết: một đề', () => {
         fireEvent.change(ta, { target: { value: 'Liebe Lena, ich komme gern.' } });
         expect(screen.getByText(/^5 từ ·/)).toBeTruthy();
         expect(nut.disabled).toBe(false);
-        fireEvent.change(ta, { target: { value: 'a'.repeat(2501) } });
-        expect(screen.getByText('Bài dài quá 2500 ký tự.')).toBeTruthy();
+        fireEvent.change(ta, { target: { value: 'a'.repeat(4001) } });
+        expect(screen.getByText('Bài dài quá 4000 ký tự.')).toBeTruthy();
         expect(nut.disabled).toBe(true);
         expect(screen.getByText('Hôm nay còn 10 lượt chấm bài viết.')).toBeTruthy();
     });

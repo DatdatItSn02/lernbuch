@@ -14,10 +14,12 @@ import { LoiApi } from '../../lib/api';
 import { soSanhTu } from '../../lib/soSanh';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
-import { apiViet, BAI_TOI_DA, demTu, layNhap, luuNhap, xoaNhap, type BaiNop, type DeVietChiTiet, type KetQuaNop, type LanNop } from '../../lib/viet';
+import { apiViet, BAI_TOI_DA, chuSoTu, demTu, layNhap, luuNhap, xoaNhap, type BaiNop, type DeVietChiTiet, type KetQuaNop, type LanNop } from '../../lib/viet';
 import { ngonNgu, so, t } from '../../i18n';
 import { useTaiKhoan } from '../../state/taiKhoan';
 import { KhongThay } from '../KhongThay';
+import { BieuMau } from './BieuMau';
+import { VietLai } from './VietLai';
 
 const LE = 'px-5 md:px-8';
 const NUT_VIEN =
@@ -50,6 +52,9 @@ function TaiDe({ id }: { id: number }) {
             </Sheet>
         );
     }
+    // Đức–Anh đợt 5: đề biểu mẫu, viết lại câu có màn riêng
+    if (de.kind === 'form') return <BieuMau de={de} />;
+    if (de.kind === 'rewrite') return <VietLai de={de} />;
     return <VietDe de={de} />;
 }
 
@@ -136,7 +141,8 @@ function VietDe({ de }: { de: DeVietChiTiet }) {
                 <h1 lang="de" className="text-headline font-bold break-words">
                     {de.title}
                 </h1>
-                <p className="mt-1 text-label text-ink-2 tabular-nums">{[de.level, t('baiViet.soTu', { n: de.min_words })].filter(Boolean).join(' · ')}</p>
+                <p className="mt-1 text-label text-ink-2 tabular-nums">{[de.level, chuSoTu(de.min_words, de.max_words)].filter(Boolean).join(' · ')}</p>
+                {de.rubric && <p className="mt-1 text-label text-ink-2">{[de.rubric.certificate, de.rubric.part ? `Teil ${de.rubric.part}` : null].filter(Boolean).join(' · ')}</p>}
             </div>
             {daGo || la404(loi) ? (
                 <div role="alert" className={`border-t border-line ${LE} py-5`}>
@@ -231,7 +237,7 @@ function VietDe({ de }: { de: DeVietChiTiet }) {
                                 {t('baiViet.ketQua', { n: lan[viTri]?.attempt ?? 1 })}
                             </h2>
                             {loiTai && !baiXem && <p role="alert">{loiTai}</p>}
-                            {!baiXem ? !loiTai && <DangTai /> : <KetQua bai={baiXem} />}
+                            {!baiXem ? !loiTai && <DangTai /> : <KetQua bai={baiXem} bang={de.rubric !== undefined} />}
                             {baiXem && baiTruoc && <SoSanh truoc={baiTruoc} sau={baiXem} />}
                             {baiXem && <ConLuotAi meta={null} />}
                         </section>
@@ -268,16 +274,23 @@ function ngayNgan(luc: number): string {
     return new Intl.DateTimeFormat(ngonNgu(), { dateStyle: 'short' }).format(new Date(luc * 1000));
 }
 
-function KetQua({ bai }: { bai: BaiNop }) {
+/** Điểm một tiêu chí; đề theo bảng tiêu chí thì kèm mức (vd "B · 7,5/10"). */
+const diemTieuChi = (c: BaiNop['criteria'][number]) => `${c.band ? `${c.band} · ` : ''}${so(c.score)}/${so(c.max)}`;
+
+function KetQua({ bai, bang = false }: { bai: BaiNop; bang?: boolean }) {
     return (
         <div className="mt-2 space-y-5">
             <p className="text-label font-semibold text-ink-2">{t('baiViet.nhanAi')}</p>
-            <p className="text-title font-bold tabular-nums">{t('baiViet.tong', { x: so(bai.score), m: so(bai.max) })}</p>
+            <div>
+                <p className="text-title font-bold tabular-nums">{t('baiViet.tong', { x: so(bai.score), m: so(bai.max) })}</p>
+                {bai.zero && <p className="mt-1">{t('baiViet.khongDiem')}</p>}
+                {bang && <p className="mt-1 text-label text-ink-2">{t('baiViet.uocLuong')}</p>}
+            </div>
             {laGiaoDienL() ? (
                 <BangDiemL
                     nhan={t('baiViet.bangDiem')}
                     cot={[t('baiViet.cotTieuChi'), t('baiViet.cotDiem'), t('baiViet.cotNhanXet')]}
-                    dong={bai.criteria.map((c) => ({ ma: c.code, ten: c.name, diem: `${so(c.score)}/${so(c.max)}`, nhanXet: c.comment }))}
+                    dong={bai.criteria.map((c) => ({ ma: c.code, ten: c.name, diem: diemTieuChi(c), nhanXet: c.comment }))}
                 />
             ) : (
                 <table className="w-full table-fixed border-collapse text-left">
@@ -301,9 +314,7 @@ function KetQua({ bai }: { bai: BaiNop }) {
                                 <th scope="row" className="py-2 pr-3 font-semibold break-words">
                                     {c.name}
                                 </th>
-                                <td className="py-2 pr-3 tabular-nums">
-                                    {so(c.score)}/{so(c.max)}
-                                </td>
+                                <td className="py-2 pr-3 tabular-nums">{diemTieuChi(c)}</td>
                                 <td className="py-2 break-words">{c.comment}</td>
                             </tr>
                         ))}

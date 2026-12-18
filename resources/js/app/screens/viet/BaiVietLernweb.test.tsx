@@ -1,0 +1,364 @@
+// Đức–Anh đợt 5: đề viết theo bảng tiêu chí (mức, điểm lẻ, luật 0 điểm), đề biểu mẫu, đề viết lại câu; dữ liệu tự viết.
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { META, SAN_SANG } from "../../../test/aiGia";
+import { giaApi, toiMau, type Tuyen } from "../../../test/fakeApi";
+import { renderAppCoTaiKhoan } from "../../../test/render";
+
+const QUOTA = { limit: 10, used: 0, reset_at: 0 };
+const CHUNG = {
+    level: "B1",
+    note: null,
+    points: [],
+    sample: null,
+    submissions: [],
+    latest: null,
+    quota: QUOTA,
+    min_words: 60,
+    max: 20,
+};
+
+function mo(de: Record<string, unknown>, doi: Record<string, Tuyen> = {}) {
+    const goi = giaApi({
+        "GET /api/v1/toi": () => ({ json: { data: toiMau({ ai: SAN_SANG }) } }),
+        "GET /api/v1/viet/7": () => ({
+            json: {
+                data: {
+                    id: 7,
+                    title: "Thử đề",
+                    prompt: "Schreiben Sie.",
+                    criteria: [],
+                    ...CHUNG,
+                    ...de,
+                },
+            },
+        }),
+        ...doi,
+    });
+    renderAppCoTaiKhoan("/viet/7");
+    return goi;
+}
+
+const baiTuDo = (doi: Record<string, unknown> = {}) => ({
+    id: 31,
+    attempt: 1,
+    created_at: 1765000000,
+    words: 70,
+    score: 7.5,
+    max: 10,
+    text: "Hallo deshalb.",
+    criteria: [
+        {
+            code: "fulfillment",
+            name: "Erfüllung",
+            max: 10,
+            score: 7.5,
+            band: "B",
+            comment: "Gut.",
+        },
+    ],
+    errors: [],
+    corrected: "Hallo.",
+    summary: "Ổn.",
+    tips: [],
+    ...doi,
+});
+
+describe("Đề theo bảng tiêu chí", () => {
+    it("khoảng số từ, chứng chỉ; kết quả có mức, điểm lẻ, dòng ước lượng; luật 0 điểm hiện dòng riêng", async () => {
+        const tl = {
+            status: 201,
+            json: { data: baiTuDo(), meta: META, quota: { ...QUOTA, used: 1 } },
+        };
+        const goi = mo(
+            {
+                max_words: 80,
+                kind: "free",
+                rubric: {
+                    code: "G-B1-P1",
+                    certificate: "Goethe-Zertifikat B1",
+                    part: 1,
+                },
+            },
+            { "POST /api/v1/viet/7/nop": () => tl },
+        );
+        expect(await screen.findByText("B1 · 60–80 từ")).toBeTruthy();
+        expect(screen.getByText("Goethe-Zertifikat B1 · Teil 1")).toBeTruthy();
+        fireEvent.change(await screen.findByLabelText("Bài viết của bạn"), {
+            target: { value: "Hallo deshalb." },
+        });
+        fireEvent.click(
+            screen.getByRole("button", { name: "Nộp cho AI chấm" }),
+        );
+        expect(await screen.findByText("Tổng điểm: 7,5/10")).toBeTruthy();
+        expect(
+            within(
+                screen.getByRole("table", { name: "Điểm từng tiêu chí" }),
+            ).getByText("B · 7,5/10"),
+        ).toBeTruthy();
+        expect(screen.getByText(/không phải điểm thi chính thức/)).toBeTruthy();
+        expect(screen.queryByText(/0 điểm theo luật/)).toBeNull();
+        expect(goi.find((g) => g.method === "POST")?.body).toEqual({
+            text: "Hallo deshalb.",
+        });
+    });
+
+    it("bài bị luật 0 điểm", async () => {
+        mo({
+            kind: "free",
+            rubric: { code: "X", certificate: "Telc B1", part: null },
+            latest: baiTuDo({ score: 0, zero: true }),
+            submissions: [
+                {
+                    id: 31,
+                    attempt: 1,
+                    created_at: 1765000000,
+                    words: 5,
+                    score: 0,
+                    max: 10,
+                },
+            ],
+        });
+        expect(
+            await screen.findByText(/0 điểm theo luật của kỳ thi/),
+        ).toBeTruthy();
+        expect(screen.getByText("Telc B1")).toBeTruthy();
+    });
+});
+
+const FORM = {
+    kind: "form",
+    min_words: 10,
+    items: [
+        { id: "1", label: "Vorname" },
+        { id: "2", label: "Geburtsdatum" },
+    ],
+};
+
+describe("Đề biểu mẫu", () => {
+    it("chưa đủ ô thì báo, không gọi API; nộp đủ: đúng sai từng ô, đáp án ô sai, không dùng lượt AI; làm lại", async () => {
+        const kq = {
+            id: 40,
+            attempt: 1,
+            created_at: 1765000000,
+            words: 4,
+            score: 1,
+            max: 2,
+            text: "",
+            criteria: [],
+            errors: [],
+            corrected: "",
+            summary: "",
+            tips: [],
+            fields: [
+                {
+                    id: "1",
+                    label: "Vorname",
+                    value: "Peter",
+                    correct: true,
+                    key: "Peter",
+                },
+                {
+                    id: "2",
+                    label: "Geburtsdatum",
+                    value: "1.1.1990",
+                    correct: false,
+                    key: "5.3.1990",
+                },
+            ],
+        };
+        const goi = mo(FORM, {
+            "POST /api/v1/viet/7/nop": () => ({
+                status: 201,
+                json: { data: kq, meta: {}, quota: QUOTA },
+            }),
+        });
+        expect(await screen.findByText("B1 · Điền biểu mẫu")).toBeTruthy();
+        expect(screen.getByText(/không dùng lượt AI/)).toBeTruthy();
+        expect(screen.queryByLabelText("Bài viết của bạn")).toBeNull();
+        fireEvent.change(screen.getByLabelText("Vorname"), {
+            target: { value: "Peter" },
+        });
+        fireEvent.click(screen.getByRole("button", { name: "Nộp biểu mẫu" }));
+        expect((await screen.findByRole("alert")).textContent).toBe(
+            "Điền đủ các ô rồi nộp.",
+        );
+        expect(goi.some((g) => g.method === "POST")).toBe(false);
+
+        fireEvent.change(screen.getByLabelText("Geburtsdatum"), {
+            target: { value: "1.1.1990" },
+        });
+        fireEvent.click(screen.getByRole("button", { name: "Nộp biểu mẫu" }));
+        const h = await screen.findByRole("heading", {
+            name: "Tổng điểm: 1/2",
+        });
+        await waitFor(() => expect(document.activeElement).toBe(h));
+        expect(goi.find((g) => g.method === "POST")?.body).toEqual({
+            fields: { "1": "Peter", "2": "1.1.1990" },
+        });
+        expect(screen.getByText("Đáp án: 5.3.1990")).toBeTruthy();
+        expect(screen.queryByText("Đáp án: Peter")).toBeNull();
+        fireEvent.click(screen.getByRole("button", { name: "Làm lại" }));
+        expect(
+            screen.getByRole("button", { name: "Nộp biểu mẫu" }),
+        ).toBeTruthy();
+    });
+
+    it("máy chủ trả 422 thì hiện lỗi của ô", async () => {
+        mo(FORM, {
+            "POST /api/v1/viet/7/nop": () => ({
+                status: 422,
+                json: { message: "x", errors: { fields: ["Thiếu ô."] } },
+            }),
+        });
+        fireEvent.change(await screen.findByLabelText("Vorname"), {
+            target: { value: "A" },
+        });
+        fireEvent.change(screen.getByLabelText("Geburtsdatum"), {
+            target: { value: "B" },
+        });
+        fireEvent.click(screen.getByRole("button", { name: "Nộp biểu mẫu" }));
+        expect((await screen.findByRole("alert")).textContent).toBe("Thiếu ô.");
+    });
+});
+
+const VL = {
+    kind: "rewrite",
+    min_words: 0,
+    items: [
+        {
+            id: "1",
+            sentence: "Der Zug kam spät.",
+            keyword: "Verspätung",
+            sample: "Der Zug hatte Verspätung.",
+            checks: [
+                { id: "meaning", desc: "Same meaning" },
+                { id: "form", desc: "Correct form" },
+            ],
+        },
+        {
+            id: "2",
+            sentence: "Hilf mir!",
+            keyword: "Hilfe",
+            sample: "Ich brauche Hilfe.",
+            checks: [{ id: "meaning", desc: "Same meaning" }],
+        },
+    ],
+};
+
+describe("Đề viết lại câu", () => {
+    it("viết đủ mới xem mẫu; tự kiểm rồi lưu; kết quả điểm từng câu, báo thiếu từ bắt buộc", async () => {
+        const kq = {
+            id: 41,
+            attempt: 1,
+            created_at: 1765000000,
+            words: 8,
+            score: 1,
+            max: 3,
+            text: "",
+            criteria: [],
+            errors: [],
+            corrected: "",
+            summary: "",
+            tips: [],
+            items: [
+                {
+                    id: "1",
+                    answer: "Der Zug hatte Verspätung.",
+                    keyword_ok: true,
+                    score: 1,
+                    max: 2,
+                    sample: "Der Zug hatte Verspätung.",
+                },
+                {
+                    id: "2",
+                    answer: "Hilf mir bitte.",
+                    keyword_ok: false,
+                    score: 0,
+                    max: 1,
+                    sample: "Ich brauche Hilfe.",
+                },
+            ],
+        };
+        const goi = mo(VL, {
+            "POST /api/v1/viet/7/nop": () => ({
+                status: 201,
+                json: { data: kq, meta: {}, quota: QUOTA },
+            }),
+        });
+        expect(await screen.findByText("B1 · Viết lại câu")).toBeTruthy();
+        expect(screen.getByText("Verspätung").getAttribute("lang")).toBe("de");
+        fireEvent.change(screen.getByLabelText("Câu viết lại 1"), {
+            target: { value: "Der Zug hatte Verspätung." },
+        });
+        fireEvent.click(
+            screen.getByRole("button", { name: "Xem mẫu và tự chấm" }),
+        );
+        expect((await screen.findByRole("alert")).textContent).toBe(
+            "Điền đủ các ô rồi nộp.",
+        );
+        expect(
+            screen.queryByText(/Der Zug hatte Verspätung\.$/, {
+                selector: "span",
+            }),
+        ).toBeNull();
+
+        fireEvent.change(screen.getByLabelText("Câu viết lại 2"), {
+            target: { value: "Hilf mir bitte." },
+        });
+        fireEvent.click(
+            screen.getByRole("button", { name: "Xem mẫu và tự chấm" }),
+        );
+        expect(screen.getByText("Ich brauche Hilfe.")).toBeTruthy();
+        expect(
+            (screen.getByLabelText("Câu viết lại 1") as HTMLTextAreaElement)
+                .readOnly,
+        ).toBe(true);
+        fireEvent.click(screen.getAllByLabelText("Same meaning")[0]);
+        fireEvent.click(screen.getByRole("button", { name: "Lưu kết quả" }));
+
+        expect(
+            await screen.findByRole("heading", { name: "Tổng điểm: 1/3" }),
+        ).toBeTruthy();
+        expect(goi.find((g) => g.method === "POST")?.body).toEqual({
+            items: [
+                {
+                    id: "1",
+                    answer: "Der Zug hatte Verspätung.",
+                    checks: ["meaning"],
+                },
+                { id: "2", answer: "Hilf mir bitte.", checks: [] },
+            ],
+        });
+        expect(screen.getByText("Câu viết lại 2 · 0/1 điểm")).toBeTruthy();
+        expect(screen.getAllByText(/chưa có từ bắt buộc/)).toHaveLength(1);
+        fireEvent.click(screen.getByRole("button", { name: "Làm lại" }));
+        expect(
+            (screen.getByLabelText("Câu viết lại 1") as HTMLTextAreaElement)
+                .value,
+        ).toBe("");
+    });
+
+    it("lỗi mạng khi lưu thì báo và giữ bài", async () => {
+        mo(VL, {
+            "POST /api/v1/viet/7/nop": () => ({ status: 500, json: {} }),
+        });
+        fireEvent.change(await screen.findByLabelText("Câu viết lại 1"), {
+            target: { value: "a" },
+        });
+        fireEvent.change(screen.getByLabelText("Câu viết lại 2"), {
+            target: { value: "b" },
+        });
+        fireEvent.click(
+            screen.getByRole("button", { name: "Xem mẫu và tự chấm" }),
+        );
+        fireEvent.click(screen.getByRole("button", { name: "Lưu kết quả" }));
+        expect((await screen.findByRole("alert")).textContent).toBe(
+            "Chưa nộp được, thử lại.",
+        );
+        expect(
+            (screen.getByLabelText("Câu viết lại 1") as HTMLTextAreaElement)
+                .value,
+        ).toBe("a");
+    });
+});

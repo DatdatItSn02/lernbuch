@@ -8,15 +8,16 @@ import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
 import { laGiaoDienL } from '../../lib/giaoDien';
-import type { DeVietTomTat } from '../../lib/viet';
+import { chuSoTu, type DeVietTomTat } from '../../lib/viet';
 import { so, t } from '../../i18n';
 
 const LE = 'px-5 md:px-8';
 
 /** Dòng phụ của một đề: "A1 · Khoảng 30 từ · Chưa nộp" hoặc "… · 2 lần nộp · gần nhất 16/20". */
-export function dongPhuDe(d: Pick<DeVietTomTat, 'level' | 'min_words' | 'attempts' | 'last'>): string {
+export function dongPhuDe(d: Pick<DeVietTomTat, 'level' | 'min_words' | 'max_words' | 'kind' | 'attempts' | 'last'>): string {
     const nop = d.last ? t('baiViet.daNop', { n: d.attempts, x: so(d.last.score), m: so(d.last.max) }) : t('baiViet.chuaNop');
-    return [d.level, t('baiViet.soTu', { n: d.min_words }), nop].filter(Boolean).join(' · ');
+    const kieu = d.kind === 'form' ? t('baiViet.kieuForm') : d.kind === 'rewrite' ? t('baiViet.kieuRewrite') : chuSoTu(d.min_words, d.max_words);
+    return [d.level, kieu, nop].filter(Boolean).join(' · ');
 }
 
 /** Bài viết (G5 tuần 6): thư viện đề viết theo cấp. */
@@ -90,7 +91,7 @@ function ThuVien({ ds }: { ds: DeVietTomTat[] }) {
                                     to={`/viet/${d.id}`}
                                     ten={d.title}
                                     khoa={d.locked}
-                                    phu={[d.level, t('baiViet.soTu', { n: d.min_words })].filter(Boolean).join(' · ')}
+                                    phu={[d.level, d.kind === 'form' ? t('baiViet.kieuForm') : d.kind === 'rewrite' ? t('baiViet.kieuRewrite') : chuSoTu(d.min_words, d.max_words)].filter(Boolean).join(' · ')}
                                     ketQua={d.last ? t('thuVien.diem', { x: so(d.last.score), n: so(d.last.max) }) : null}
                                     dat
                                 />

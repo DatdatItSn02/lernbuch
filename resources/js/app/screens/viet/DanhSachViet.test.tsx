@@ -1,6 +1,7 @@
 // G5 tuần 6, mục tự kiểm 9: danh sách đề viết.
 import { fireEvent, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { dongPhuDe } from './DanhSachViet';
 import { giaNoiDung } from '../../../test/noiDungGia';
 import { renderApp } from '../../../test/render';
 
@@ -44,5 +45,14 @@ describe('Bài viết: danh sách', () => {
         giaNoiDung({ 'GET /api/v1/viet': ds([]) });
         renderApp('/viet');
         expect(await screen.findByText('Chưa có đề viết nào.')).toBeTruthy();
+    });
+});
+
+describe('dòng phụ của đề (Đức–Anh đợt 5)', () => {
+    it('khoảng số từ, tên kiểu đề biểu mẫu và viết lại câu', () => {
+        const goc = { level: 'B1', min_words: 60, attempts: 0, last: null };
+        expect(dongPhuDe({ ...goc, max_words: 80, kind: 'free' })).toBe('B1 · 60–80 từ · Chưa nộp');
+        expect(dongPhuDe({ ...goc, kind: 'form' })).toBe('B1 · Điền biểu mẫu · Chưa nộp');
+        expect(dongPhuDe({ ...goc, kind: 'rewrite', attempts: 1, last: { score: 1.5, max: 4 } })).toMatch(/^B1 · Viết lại câu · .*1,5\/4/);
     });
 });

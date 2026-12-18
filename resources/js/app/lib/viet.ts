@@ -3,10 +3,14 @@ import type { LoiSua, MetaAi } from './ai';
 import { api } from './api';
 import type { KetQuaGhiDe, ThanDe } from './deLuyen';
 import { quenDaTai } from './useApi';
+import { t } from '../i18n';
+
+/** Đức–Anh đợt 5: kiểu đề. */
+export type KieuDe = 'free' | 'form' | 'rewrite';
 
 export type DeVietTomTat = {
     /** G4 tuần 2: thuộc gói Premium (chỉ có khi khoá). */
-    locked?: true; id: number; title: string; level: string | null; min_words: number; attempts: number; last: { score: number; max: number } | null };
+    locked?: true; id: number; title: string; level: string | null; min_words: number; max_words?: number | null; kind?: KieuDe; attempts: number; last: { score: number; max: number } | null };
 
 export type TieuChi = { code: string; name: string; max: number; desc: string };
 
@@ -14,12 +18,21 @@ export type LanNop = { id: number; attempt: number; created_at: number; words: n
 
 export type BaiNop = LanNop & {
     text: string;
-    criteria: { code: string; name: string; max: number; score: number; comment: string }[];
+    criteria: { code: string; name: string; max: number; score: number; comment: string; band?: string }[];
     errors: LoiSua[];
     corrected: string;
     summary: string;
     tips: string[];
+    /** Đức–Anh đợt 5: luật 0 điểm đã áp; kết quả biểu mẫu; kết quả viết lại câu. */
+    zero?: boolean;
+    fields?: KetQuaO[];
+    items?: KetQuaCauVietLai[];
 };
+
+export type KetQuaO = { id: string; label: string; value: string; correct: boolean; key: string };
+export type KetQuaCauVietLai = { id: string; answer: string; keyword_ok: boolean; score: number; max: number; sample: string };
+export type OBieuMau = { id: string; label: string };
+export type CauVietLai = { id: string; sentence: string; keyword: string; sample: string; checks: { id: string; desc: string }[] };
 
 export type LuotViet = { limit: number; used: number; reset_at: number };
 
@@ -31,6 +44,10 @@ export type DeVietChiTiet = {
     note: string | null;
     points: string[];
     min_words: number;
+    max_words?: number | null;
+    kind?: KieuDe;
+    rubric?: { code: string; certificate: string; part: number | null };
+    items?: (OBieuMau | CauVietLai)[];
     criteria: TieuChi[];
     max: number;
     sample: string | null;
@@ -41,13 +58,26 @@ export type DeVietChiTiet = {
 
 export type KetQuaNop = { data: BaiNop; meta: MetaAi; quota: LuotViet; exam?: KetQuaGhiDe };
 
-export const BAI_TOI_DA = 2500;
+export const BAI_TOI_DA = 4000;
+
+/** "Khoảng n từ" hay "a–b từ" khi đề có số từ tối đa. */
+export const chuSoTu = (min: number, max?: number | null) => (max ? t('baiViet.soTuKhoang', { a: min, b: max }) : t('baiViet.soTu', { n: min }));
 
 export const apiViet = {
     bai: (deId: number, baiId: number) => api.lay<{ data: BaiNop }>(`/viet/${deId}/bai/${baiId}`),
     // Bài nộp đổi dòng ở danh sách và chi tiết: quên bản đã tải
     nop: async (deId: number, text: string, de: ThanDe = {}) => {
         const kq = await api.gui<KetQuaNop>(`/viet/${deId}/nop`, { text, ...de });
+        quenDaTai();
+        return kq;
+    },
+    nopBieuMau: async (deId: number, fields: Record<string, string>, de: ThanDe = {}) => {
+        const kq = await api.gui<KetQuaNop>(`/viet/${deId}/nop`, { fields, ...de });
+        quenDaTai();
+        return kq;
+    },
+    nopVietLai: async (deId: number, items: { id: string; answer: string; checks: string[] }[], de: ThanDe = {}) => {
+        const kq = await api.gui<KetQuaNop>(`/viet/${deId}/nop`, { items, ...de });
         quenDaTai();
         return kq;
     },
