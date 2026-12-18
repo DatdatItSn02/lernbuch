@@ -1,0 +1,45 @@
+{
+ "schema_version": "5.0",
+ "records": [
+  {
+   "id": "LW-SP-GOE-A1-01-LONG-01",
+   "parent_exam_id": "LW-SP-GOE-A1-01",
+   "level": "A1",
+   "mode": "long_speaking",
+   "title_de": "Mein Morgen",
+   "instructions_de": "Sprechen Sie über Ihren Morgen.",
+   "cue_cards_de": [
+    "Aufstehen",
+    "Frühstück",
+    "Weg",
+    "Arbeit"
+   ],
+   "target_seconds": [
+    20,
+    45
+   ],
+   "min_transcript_words": 12,
+   "rubric_id": "LW-LONG-TEXT-A1"
+  },
+  {
+   "id": "LW-SP-GOE-B1-01-LONG-01",
+   "parent_exam_id": "LW-SP-GOE-B1-01",
+   "level": "B1",
+   "mode": "long_speaking",
+   "title_de": "Mein Arbeitsplatz",
+   "instructions_de": "Sprechen Sie über Ihre Arbeit.",
+   "cue_cards_de": [
+    "Aufgaben",
+    "Kollegen",
+    "Wünsche"
+   ],
+   "target_seconds": [
+    120,
+    180
+   ],
+   "min_transcript_words": 40,
+   "rubric_id": "LW-LONG-TEXT-B1"
+  }
+ ],
+ "count": 2
+}

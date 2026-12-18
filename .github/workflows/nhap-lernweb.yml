@@ -3,8 +3,8 @@ name: nhap-lernweb
 # Nhập dữ liệu Lernweb Đức–Anh trên web thật (php artisan app:nhap-lernweb trên alwaysdata; docs/nhap-noi-dung.md mục
 # "Nhập dữ liệu Lernweb (Đức–Anh)"). Dữ liệu: nhánh work/raw-lernweb (raw_v7.tar.gz) nếu có, không thì ~/lernbuch/shared/lernweb/lo-trinh/raw_v7 đã tải lên.
 # chay-thu (mặc định): đọc, kiểm, in báo cáo, không ghi gì. ghi: ghi và xuất bản (ban_nhap = co thì ghi nháp).
-# Gói doc: ~/lernbuch/shared/lernweb/lesen/lesen.json; gói viet: ~/lernbuch/shared/lernweb/schreiben/Lernweb_Schreiben*.json.
-# Hai gói này người dùng tải lên bằng scp (không qua nhánh công khai).
+# Gói doc: ~/lernbuch/shared/lernweb/lesen/lesen.json; gói viet: ~/lernbuch/shared/lernweb/schreiben/Lernweb_Schreiben*.json;
+# gói noi: sáu file speaking_*.json ở ~/lernbuch/shared/lernweb/sprechen/. Ba gói này người dùng tải lên bằng scp (không qua nhánh công khai).
 # Báo cáo ghi vào nhánh ci-results (latest-nhap-lernweb-nhap-lernweb.txt).
 on:
   workflow_dispatch:
@@ -12,7 +12,7 @@ on:
       goi:
         description: 'Gói dữ liệu'
         type: choice
-        options: [tu-vung, khoa-hoc, doc, viet]
+        options: [tu-vung, khoa-hoc, doc, viet, noi]
         default: tu-vung
       che_do:
         description: 'chay-thu: chỉ kiểm; ghi: ghi vào database của web thật'
@@ -51,7 +51,7 @@ jobs:
           ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
           printf 'Host %s\n  ConnectTimeout 20\n  ServerAliveInterval 15\n  ServerAliveCountMax 8\n' "$SSH_HOST" >> ~/.ssh/config && chmod 600 ~/.ssh/config
       - name: Chép dữ liệu từ nhánh work/raw-lernweb (nếu có)
-        if: inputs.goi != 'doc' && inputs.goi != 'viet'
+        if: inputs.goi != 'doc' && inputs.goi != 'viet' && inputs.goi != 'noi'
         run: |
           # Nhánh chỉ chứa raw_v7.tar.gz; chép lên và giải nén đè, giữ bản cũ ở raw_v7.cu
           if git fetch -q --depth 1 origin work/raw-lernweb 2>/dev/null; then
@@ -64,7 +64,7 @@ jobs:
             echo "Không có nhánh work/raw-lernweb: dùng raw_v7 đã có trên máy chủ" | tee -a /tmp/nhap-lernweb.log
           fi
       - name: Kiểm dữ liệu đã tải lên
-        if: inputs.goi != 'doc' && inputs.goi != 'viet'
+        if: inputs.goi != 'doc' && inputs.goi != 'viet' && inputs.goi != 'noi'
         run: |
           if ! ssh "$SSH_USER@$SSH_HOST" 'test -f ~/lernbuch/shared/lernweb/lo-trinh/raw_v7/vocabulary_forms.json'; then
             { echo "✘ Chưa có ~/lernbuch/shared/lernweb/lo-trinh/raw_v7 trên máy chủ."
@@ -95,13 +95,25 @@ jobs:
             } | tee /tmp/nhap-lernweb.log
             exit 1
           fi
+      - name: Kiểm sáu file Nói đã tải lên (gói noi)
+        if: inputs.goi == 'noi'
+        run: |
+          thieu=$(ssh "$SSH_USER@$SSH_HOST" 'cd ~/lernbuch/shared/lernweb/sprechen 2>/dev/null || { echo "(chưa có thư mục)"; exit 0; }; for f in speaking_sentences speaking_topics speaking_exams speaking_long_answers speaking_long_rubrics speaking_model_answers; do [ -f "$f.json" ] || echo "$f.json"; done')
+          if [ -n "$thieu" ]; then
+            { echo "✘ Thiếu trong ~/lernbuch/shared/lernweb/sprechen/: $thieu"
+              echo "Tải lên một lần từ PowerShell (docs/nhap-noi-dung.md, gói noi), đứng trong thư mục Sprechen_nói:"
+              echo '  ssh -i "$env:USERPROFILE\.ssh\lernbuch_deploy" lernbuch@ssh-lernbuch.alwaysdata.net "mkdir -p lernbuch/shared/lernweb/sprechen"'
+              echo '  scp -i "$env:USERPROFILE\.ssh\lernbuch_deploy" content\speaking_sentences.json public\data\speaking_topics.json public\data\speaking_exams.json server\speaking_long_answers.json server\speaking_long_rubrics.json server\speaking_model_answers.json lernbuch@ssh-lernbuch.alwaysdata.net:lernbuch/shared/lernweb/sprechen/'
+            } | tee /tmp/nhap-lernweb.log
+            exit 1
+          fi
       - name: Chạy app:nhap-lernweb trên máy chủ
         run: |
           set -o pipefail
           co=""; [ "$CHE_DO" = ghi ] && co="--ghi"; [ "$BAN_NHAP" = co ] && co="$co --ban-nhap"
           echo "== app:nhap-lernweb $GOI ($CHE_DO, nháp: $BAN_NHAP), bản $(ssh "$SSH_USER@$SSH_HOST" 'basename "$(readlink -f ~/lernbuch/current)"')" | tee -a /tmp/nhap-lernweb.log
           # Dấu ~ để máy chủ tự hiểu (đặt trong nháy đơn để máy chạy CI không đổi)
-          thu_muc='~/lernbuch/shared/lernweb/lo-trinh'; [ "$GOI" = doc ] && thu_muc='~/lernbuch/shared/lernweb/lesen'; [ "$GOI" = viet ] && thu_muc='~/lernbuch/shared/lernweb/schreiben'
+          thu_muc='~/lernbuch/shared/lernweb/lo-trinh'; [ "$GOI" = doc ] && thu_muc='~/lernbuch/shared/lernweb/lesen'; [ "$GOI" = viet ] && thu_muc='~/lernbuch/shared/lernweb/schreiben'; [ "$GOI" = noi ] && thu_muc='~/lernbuch/shared/lernweb/sprechen'
           ssh "$SSH_USER@$SSH_HOST" "php ~/lernbuch/current/artisan app:nhap-lernweb $GOI $thu_muc $co -n" 2>&1 | tee -a /tmp/nhap-lernweb.log
       - name: Web thật vẫn chạy
         if: always()

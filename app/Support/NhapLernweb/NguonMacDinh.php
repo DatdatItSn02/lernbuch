@@ -24,6 +24,9 @@ final class NguonMacDinh
         'lernweb-schreiben' => [
             'name' => 'Lernweb Schreiben A1–C2', 'license' => 'tự soạn', 'commercial_use' => 'allowed', 'attribution' => null, 'url' => null,
         ],
+        'lernweb-sprechen' => [
+            'name' => 'Lernweb Sprechen A1–C2', 'license' => 'tự soạn', 'commercial_use' => 'allowed', 'attribution' => null, 'url' => null,
+        ],
         'wiktionary-de' => [
             'name' => 'German Wiktionary (Kaikki, Wiktextract), ipa-dict', 'license' => 'CC BY-SA 4.0', 'commercial_use' => 'allowed',
             'attribution' => 'Pronunciations (IPA) and word data: German Wiktionary contributors, CC BY-SA 4.0, via Kaikki.org (Wiktextract). Additional pronunciations: ipa-dict (MIT).',

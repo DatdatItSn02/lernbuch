@@ -1,0 +1,241 @@
+{
+ "schema_version": "3.0",
+ "access": "server_only",
+ "records": [
+  {
+   "id": "LW-SP-GOE-A1-01",
+   "parts": [
+    {
+     "part": 1,
+     "type": "self_introduction",
+     "title_de": "Sich vorstellen",
+     "instructions_de": "Stellen Sie sich vor.",
+     "cue_cards_de": [
+      "Name",
+      "Alter",
+      "Land"
+     ],
+     "follow_up": [
+      {
+       "question_de": "Wie ist Ihre Telefonnummer?",
+       "model_answer_de": "Null eins zwei drei.",
+       "note": "Fiktive Nummer."
+      },
+      {
+       "question_de": "Was ist Ihr Hobby?",
+       "model_answer_de": "Ich lese gern."
+      }
+     ],
+     "model_answer_de": "Ich heiße Mia und bin dreißig.",
+     "assessment_note_de": "Alle Angaben genannt."
+    },
+    {
+     "part": 2,
+     "type": "information_exchange",
+     "title_de": "Fragen stellen",
+     "instructions_de": "Fragen Sie und antworten Sie.",
+     "themes_de": [
+      "Essen",
+      "Freizeit"
+     ],
+     "cue_cards_de": [
+      "Brot",
+      "Kino"
+     ],
+     "additional_theme_cards": [
+      "Sport"
+     ],
+     "model_dialogues": [
+      {
+       "card_de": "Brot",
+       "turns": [
+        {
+         "speaker": "A",
+         "text_de": "Essen Sie gern Brot?"
+        },
+        {
+         "speaker": "B",
+         "text_de": "Ja, sehr gern."
+        }
+       ]
+      },
+      {
+       "card_de": "Kino",
+       "turns": [
+        {
+         "speaker": "A",
+         "text_de": "Gehen Sie ins Kino?"
+        },
+        {
+         "speaker": "B",
+         "text_de": "Ja, am Freitag."
+        }
+       ]
+      }
+     ],
+     "additional_theme_dialogues": [
+      {
+       "card_de": "Sport",
+       "turns": [
+        {
+         "speaker": "A",
+         "text_de": "Machen Sie Sport?"
+        },
+        {
+         "speaker": "B",
+         "text_de": "Ja, ich schwimme."
+        }
+       ]
+      }
+     ],
+     "assessment_note_de": "Fragen passen zur Karte."
+    },
+    {
+     "part": 3,
+     "type": "request_response",
+     "title_de": "Bitten",
+     "instructions_de": "Bitten Sie um etwas.",
+     "cue_cards_de": [
+      "Fenster",
+      "Stift"
+     ],
+     "visual_mode": "text_description",
+     "model_dialogues": [
+      {
+       "card_de": "Fenster",
+       "turns": [
+        {
+         "speaker": "A",
+         "text_de": "Können Sie das Fenster öffnen?"
+        },
+        {
+         "speaker": "B",
+         "text_de": "Ja, gern."
+        }
+       ]
+      },
+      {
+       "card_de": "Stift",
+       "turns": [
+        {
+         "speaker": "A",
+         "text_de": "Haben Sie einen Stift?"
+        },
+        {
+         "speaker": "B",
+         "text_de": "Hier, bitte."
+        }
+       ]
+      }
+     ],
+     "assessment_note_de": "Höfliche Bitten."
+    }
+   ]
+  },
+  {
+   "id": "LW-SP-GOE-B1-01",
+   "parts": [
+    {
+     "part": 1,
+     "type": "joint_planning",
+     "title_de": "Gemeinsam planen",
+     "instructions_de": "Planen Sie eine Feier.",
+     "cue_cards_de": [
+      "Wann?",
+      "Wo?",
+      "Essen?",
+      "Wer?"
+     ],
+     "model_dialogue": [
+      {
+       "speaker": "A",
+       "text_de": "Wann feiern wir?"
+      },
+      {
+       "speaker": "B",
+       "text_de": "Am Samstag."
+      },
+      {
+       "speaker": "A",
+       "text_de": "Wo denn?"
+      },
+      {
+       "speaker": "B",
+       "text_de": "Bei mir."
+      }
+     ],
+     "assessment_note_de": "Alle Punkte besprochen."
+    },
+    {
+     "part": 2,
+     "type": "presentation",
+     "title_de": "Ein Thema präsentieren",
+     "instructions_de": "Wählen Sie ein Thema.",
+     "options": [
+      {
+       "title_de": "Reisen",
+       "cue_cards_de": [
+        "Erfahrung",
+        "Meinung"
+       ],
+       "model_answer_de": "Ich reise gern ans Meer.",
+       "follow_up": [
+        {
+         "question_de": "Wohin reisen Sie gern?",
+         "model_answer_de": "Nach Italien."
+        }
+       ],
+       "partner_feedback": {
+        "question_de": "Reisen Sie allein?",
+        "model_answer_de": "Nein, mit Freunden."
+       }
+      },
+      {
+       "title_de": "Sport",
+       "cue_cards_de": [
+        "Erfahrung",
+        "Meinung"
+       ],
+       "model_answer_de": "Ich spiele Fußball.",
+       "follow_up": [
+        {
+         "question_de": "Welchen Sport mögen Sie?",
+         "model_answer_de": "Fußball."
+        }
+       ],
+       "partner_feedback": {
+        "question_de": "Wie oft?",
+        "model_answer_de": "Zweimal pro Woche."
+       }
+      }
+     ],
+     "assessment_note_de": "Klare Struktur."
+    },
+    {
+     "part": 3,
+     "type": "feedback_and_questions",
+     "title_de": "Rückmeldung",
+     "instructions_de": "Geben Sie Rückmeldung.",
+     "follow_up": [
+      {
+       "question_de": "Was war interessant?",
+       "model_answer_de": "Die Beispiele."
+      }
+     ],
+     "model_answer_de": "Der Vortrag war interessant.",
+     "partner_feedback": [
+      {
+       "question_de": "Hast du Fragen?",
+       "model_answer_de": "Ja, eine."
+      },
+      {
+       "question_de": "Welche?",
+       "model_answer_de": "Wie lange?"
+      }
+     ],
+     "assessment_note_de": "Höflich."
+    }
+   ]
+  }
+ ]
+}

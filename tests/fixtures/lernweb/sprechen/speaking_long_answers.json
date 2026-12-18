@@ -1,0 +1,18 @@
+{
+ "schema_version": "5.0",
+ "access": "server_only",
+ "records": [
+  {
+   "id": "LW-SP-GOE-A1-01-LONG-01",
+   "model_answer_de": "Ich stehe um sechs Uhr auf und frühstücke.",
+   "model_word_count": 8,
+   "note_en": "x"
+  },
+  {
+   "id": "LW-SP-GOE-B1-01-LONG-01",
+   "model_answer_de": "Ich arbeite gern in meinem Team.",
+   "model_word_count": 6,
+   "note_en": "x"
+  }
+ ]
+}

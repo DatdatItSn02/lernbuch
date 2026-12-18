@@ -1,0 +1,145 @@
+{
+ "schema_version": "3.0",
+ "records": [
+  {
+   "id": "LW-SP-GOE-A1-01",
+   "skill": "speaking",
+   "certificate": "Goethe-Zertifikat A1",
+   "level": "A1",
+   "title_de": "Alltag",
+   "source_type": "original_practice",
+   "rubric_id": "X",
+   "parts": [
+    {
+     "part": 1,
+     "type": "self_introduction",
+     "title_de": "Sich vorstellen",
+     "instructions_de": "Stellen Sie sich vor.",
+     "cue_cards_de": [
+      "Name",
+      "Alter",
+      "Land"
+     ],
+     "follow_up": [
+      {
+       "question_de": "Wie ist Ihre Telefonnummer?",
+       "note": "Fiktive Nummer."
+      },
+      {
+       "question_de": "Was ist Ihr Hobby?"
+      }
+     ]
+    },
+    {
+     "part": 2,
+     "type": "information_exchange",
+     "title_de": "Fragen stellen",
+     "instructions_de": "Fragen Sie und antworten Sie.",
+     "themes_de": [
+      "Essen",
+      "Freizeit"
+     ],
+     "cue_cards_de": [
+      "Brot",
+      "Kino"
+     ],
+     "additional_theme_cards": [
+      "Sport"
+     ]
+    },
+    {
+     "part": 3,
+     "type": "request_response",
+     "title_de": "Bitten",
+     "instructions_de": "Bitten Sie um etwas.",
+     "cue_cards_de": [
+      "Fenster",
+      "Stift"
+     ],
+     "visual_mode": "text_description"
+    }
+   ],
+   "format_version": "adult",
+   "time": {
+    "preparation_minutes": 0,
+    "exam_minutes": 15,
+    "mode": "group"
+   },
+   "notes_en": "x"
+  },
+  {
+   "id": "LW-SP-GOE-B1-01",
+   "skill": "speaking",
+   "certificate": "Goethe-Zertifikat B1",
+   "level": "B1",
+   "title_de": "Arbeit",
+   "source_type": "original_practice",
+   "rubric_id": "X",
+   "parts": [
+    {
+     "part": 1,
+     "type": "joint_planning",
+     "title_de": "Gemeinsam planen",
+     "instructions_de": "Planen Sie eine Feier.",
+     "cue_cards_de": [
+      "Wann?",
+      "Wo?",
+      "Essen?",
+      "Wer?"
+     ]
+    },
+    {
+     "part": 2,
+     "type": "presentation",
+     "title_de": "Ein Thema präsentieren",
+     "instructions_de": "Wählen Sie ein Thema.",
+     "options": [
+      {
+       "title_de": "Reisen",
+       "cue_cards_de": [
+        "Erfahrung",
+        "Meinung"
+       ],
+       "follow_up": [
+        {
+         "question_de": "Wohin reisen Sie gern?"
+        }
+       ]
+      },
+      {
+       "title_de": "Sport",
+       "cue_cards_de": [
+        "Erfahrung",
+        "Meinung"
+       ],
+       "follow_up": [
+        {
+         "question_de": "Welchen Sport mögen Sie?"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "part": 3,
+     "type": "feedback_and_questions",
+     "title_de": "Rückmeldung",
+     "instructions_de": "Geben Sie Rückmeldung.",
+     "follow_up": [
+      {
+       "question_de": "Was war interessant?"
+      }
+     ]
+    }
+   ],
+   "format_version": "adult",
+   "time": {
+    "preparation_minutes": 15,
+    "exam_minutes": 15,
+    "mode": "pair"
+   },
+   "notes_en": "x"
+  }
+ ],
+ "record_count": 2
+}

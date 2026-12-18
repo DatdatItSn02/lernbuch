@@ -13,7 +13,7 @@ trait GhiBang
     /** Bảng có cột ngày ghi khi xuất bản. */
     private const COT_NGAY = [
         'course_chapters' => 'published_at', 'grammar_lessons' => 'published_at', 'reading_texts' => 'published_at', 'reading_questions' => 'reviewed_at',
-        'writing_tasks' => 'published_at',
+        'writing_tasks' => 'published_at', 'speaking_tasks' => 'published_at', 'speaking_sets' => 'published_at', 'speaking_sentences' => 'published_at',
     ];
 
     /**

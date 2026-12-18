@@ -1,0 +1,81 @@
+{
+ "schema_version": "4.0",
+ "records": [
+  {
+   "id": "LW-LONG-TEXT-A1",
+   "level": "A1",
+   "max_score": 100,
+   "criteria": [
+    {
+     "id": "task",
+     "max": 35,
+     "label_en": "Task fulfilment",
+     "description": "Cover the cues."
+    },
+    {
+     "id": "vocabulary",
+     "max": 25,
+     "label_en": "Vocabulary",
+     "description": "Range of words."
+    },
+    {
+     "id": "grammar",
+     "max": 25,
+     "label_en": "Grammar",
+     "description": "Correct forms."
+    },
+    {
+     "id": "coherence",
+     "max": 15,
+     "label_en": "Coherence",
+     "description": "Clear links."
+    }
+   ],
+   "level_expectation_en": "Test level A1.",
+   "scale": "Test practice scale",
+   "unassessed": [
+    "pronunciation",
+    "intonation"
+   ],
+   "pass_rule": null
+  },
+  {
+   "id": "LW-LONG-TEXT-B1",
+   "level": "B1",
+   "max_score": 100,
+   "criteria": [
+    {
+     "id": "task",
+     "max": 35,
+     "label_en": "Task fulfilment",
+     "description": "Cover the cues."
+    },
+    {
+     "id": "vocabulary",
+     "max": 25,
+     "label_en": "Vocabulary",
+     "description": "Range of words."
+    },
+    {
+     "id": "grammar",
+     "max": 25,
+     "label_en": "Grammar",
+     "description": "Correct forms."
+    },
+    {
+     "id": "coherence",
+     "max": 15,
+     "label_en": "Coherence",
+     "description": "Clear links."
+    }
+   ],
+   "level_expectation_en": "Test level B1.",
+   "scale": "Test practice scale",
+   "unassessed": [
+    "pronunciation",
+    "intonation"
+   ],
+   "pass_rule": null
+  }
+ ]
+}
