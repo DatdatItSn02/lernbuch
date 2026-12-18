@@ -1,5 +1,5 @@
-dat	pest	-	tests/Unit/AnhXaTiengGocTest.php	thẻ tiếng Việt: nghĩa, ví dụ {vi}, ghi chú như trước; không giữ ghi chú cũ
-dat	pest	-	tests/Unit/AnhXaTiengGocTest.php	thẻ tiếng Anh: nghĩa, ví dụ {en}, ghi chú tiếng Anh; không có ghi chú thì giữ ghi chú cũ; có cả hai tiếng thì ví dụ có cả hai
+dat	pest	-	tests/Unit/AnhXaTiengGocTest.php	thẻ tiếng Việt: nghĩa, ví dụ {vi}, ghi chú như trước
+dat	pest	-	tests/Unit/AnhXaTiengGocTest.php	thẻ tiếng Anh: nghĩa, ví dụ {en}, ghi chú tiếng Anh; không có ghi chú thì null; có cả hai tiếng thì ví dụ có cả hai
 dat	pest	-	tests/Unit/AnhXaTiengGocTest.php	bài ngữ pháp: tên theo tiếng gốc, khối ví dụ chỉ tiếng có, base_lang
 dat	pest	-	tests/Unit/AnhXaTiengGocTest.php	câu bài tập: giải thích theo tiếng gốc rồi tiếng kia; nhãn câu dịch theo tiếng; _goc
 dat	pest	-	tests/Unit/AnhXaTiengGocTest.php	động từ: nghĩa của các tiếng có; chủ đề: name_vi nhận tiếng Anh khi không có tiếng Việt
@@ -1684,7 +1684,7 @@ dat	pest	-	tests/Feature/NhanChuAzureTest.php	thiếu khoá không gọi mạng
 dat	pest	-	tests/Feature/NhapAudioTest.php	sau bước Nhập: danh sách cần tạo có đủ 4 từ nháp của lượt, không có thẻ nháp khác; có file rồi thì không in nữa
 dat	pest	-	tests/Feature/NhapAudioTest.php	xuất bản khi còn thiếu file: ghi chữ thiếu kèm lý do; thẻ thiếu file trả audio rỗng, thẻ có file trả địa chỉ
 dat	pest	-	tests/Feature/NhapChayThuTest.php	file mẫu trên database trống: mọi mục là tạo mới, đúng số mục từng loại, không ghi dòng nào
-hong	pest	-	tests/Feature/NhapChayThuTest.php	thẻ giống hệt là giữ nguyên; đổi một nghĩa là sửa với đúng một trường khác
+dat	pest	-	tests/Feature/NhapChayThuTest.php	thẻ giống hệt là giữ nguyên; đổi một nghĩa là sửa với đúng một trường khác
 dat	pest	-	tests/Feature/NhapChayThuTest.php	chủ đề có sẵn trên web: @mã tìm chủ đề nhỏ cùng loại thẻ; không có thì missing_ref, khác loại thì topic_collection
 dat	pest	-	tests/Feature/NhapChayThuTest.php	lỗi của chạy thử: ba tầng chủ đề, khoá học lạ, nguồn đã có với quyền khác, đường dẫn bị chiếm
 dat	pest	-	tests/Feature/NhapChayThuTest.php	ánh xạ thẻ: mạo từ, giống (pl → p), số nhiều, dạng chia, nghĩa, câu ví dụ, dạng để tra, phần thêm
@@ -1823,8 +1823,8 @@ dat	pest	-	tests/Feature/NhapQuanTriTest.php	biên tập viên chỉ có content
 dat	pest	-	tests/Feature/NhapQuanTriTest.php	người duyệt đi hết Chọn mục, Duyệt, Nhập, Xuất bản, Hoàn tác; nút ẩn đúng theo trạng thái; lời hỏi xuất bản ghi số từ thiếu audio
 dat	pest	-	tests/Feature/NhapQuanTriTest.php	trang xem hiện khác biệt cũ → mới của mục sửa, chữ trong file đã thoát HTML
 hong	pest	-	tests/Feature/NhapTiengAnhTest.php	file mẫu tiếng Anh: chạy thử toàn tạo mới; xuất bản ghi đúng tiếng Anh ở mọi bảng; nhập lại thì giữ nguyên
-hong	pest	-	tests/Feature/NhapTiengAnhTest.php	nhập đè tiếng Anh lên thẻ, câu ví dụ, động từ đã có tiếng Việt: không báo xoá tiếng Việt, xuất bản giữ cả hai; hoàn tác về như cũ
-hong	pest	-	tests/Feature/NhapTiengAnhTest.php	bài ngữ pháp và bộ bài tập tiếng Anh cùng slug với bài, bộ tiếng Việt: tạo cái thứ hai, cái tiếng Việt không đổi; câu vào bộ tiếng Anh
+dat	pest	-	tests/Feature/NhapTiengAnhTest.php	nhập đè tiếng Anh lên thẻ, câu ví dụ, động từ đã có tiếng Việt: không báo xoá tiếng Việt, xuất bản giữ cả hai; hoàn tác về như cũ
+dat	pest	-	tests/Feature/NhapTiengAnhTest.php	bài ngữ pháp và bộ bài tập tiếng Anh cùng slug với bài, bộ tiếng Việt: tạo cái thứ hai, cái tiếng Việt không đổi; câu vào bộ tiếng Anh
 dat	pest	-	tests/Feature/NhapTiengAnhTest.php	file tiếng Anh thiếu tiếng gốc: lượt "Có lỗi" mã base_lang, không ghi gì
 dat	pest	-	tests/Feature/NhipTest.php	đủ 8 nhịp trong 10 phút: 200 {"ok":true}, không lộ gì khác, không lưu cache
 dat	pest	-	tests/Feature/NhipTest.php	thiếu nhịp (7 phút) hoặc không có nhịp nào: 503 {"ok":false} with data set "(7)"
