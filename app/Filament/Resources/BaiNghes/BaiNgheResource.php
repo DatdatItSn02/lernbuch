@@ -7,11 +7,11 @@ use App\Filament\Resources\BaiNghes\Pages\CreateBaiNghe;
 use App\Filament\Resources\BaiNghes\Pages\EditBaiNghe;
 use App\Filament\Resources\BaiNghes\Pages\ListBaiNghes;
 use App\Filament\Resources\BaiNghes\RelationManagers\CauHoiNgheRelationManager;
-use App\Filament\Resources\NguPhaps\NguPhapResource;
 use App\Models\ListeningClip;
 use App\Support\Nghe\BaiNghe;
 use App\Support\Nghe\LoiThoai;
 use App\Support\Nghe\YouTube;
+use App\Support\NoiDung;
 use BackedEnum;
 use Closure;
 use Filament\Actions\BulkActionGroup;
@@ -93,12 +93,15 @@ class BaiNgheResource extends Resource
         return $schema->columns(1)->components([
             Section::make('Bài')->columns(3)->schema([
                 TextInput::make('title')->label('Tiêu đề')->required()->maxLength(BaiNghe::TEN_TOI_DA)->columnSpan(2),
-                Select::make('level')->label('Cấp')->options(NguPhapResource::CAP)->placeholder('Chưa xếp cấp'),
+                Select::make('level')->label('Cấp')->options(NoiDung::CAP)->placeholder('Chưa xếp cấp'),
                 Select::make('source_id')->label('Nguồn')->relationship('nguon', 'name')->placeholder('Chưa có nguồn')
                     ->required($xuatBan)->validationMessages(['required' => 'Bài xuất bản phải có nguồn.']),
                 QuyenNoiDung::oGoi(),
                 QuyenNoiDung::oTrangThai()->default('draft')->live(),
                 TextInput::make('sort')->label('Thứ tự')->integer()->default(0)->required()->minValue(-100000)->maxValue(100000),
+                // Đức–Anh đợt 7a: bài nhập từ khoá học có mã khối và giọng đã tạo file, chỉ xem
+                TextInput::make('code')->label('Mã nhập')->disabled()->dehydrated(false)->visible(fn (?ListeningClip $record): bool => $record?->code !== null),
+                TextInput::make('voice')->label('Giọng')->disabled()->dehydrated(false)->visible(fn (?ListeningClip $record): bool => $record?->voice !== null),
             ]),
             Section::make('Âm thanh')->columns(1)->schema([
                 Select::make('kind')->label('Kiểu')->options(ListeningClip::KIEU)->required()->default('file')->selectablePlaceholder(false)->live(),
@@ -154,7 +157,8 @@ class BaiNgheResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('title')->label('Bài')->searchable()->sortable(),
-                TextColumn::make('level')->label('Cấp')->formatStateUsing(fn (?int $state) => $state !== null ? (NguPhapResource::CAP[$state] ?? (string) $state) : null)->placeholder('—'),
+                TextColumn::make('level')->label('Cấp')->formatStateUsing(fn (?int $state) => $state !== null ? (NoiDung::CAP[$state] ?? (string) $state) : null)->placeholder('—'),
+                TextColumn::make('code')->label('Mã nhập')->placeholder('—')->toggleable(isToggledHiddenByDefault: true)->searchable(),
                 TextColumn::make('kind')->label('Kiểu')->formatStateUsing(fn (string $state) => ListeningClip::KIEU[$state] ?? $state),
                 TextColumn::make('segment_count')->label('Số câu')->numeric(),
                 TextColumn::make('status')->label('Trạng thái')->badge()
@@ -165,7 +169,7 @@ class BaiNgheResource extends Resource
             ])
             ->filters([
                 QuyenNoiDung::locGoi(),
-                SelectFilter::make('level')->label('Cấp')->options(NguPhapResource::CAP),
+                SelectFilter::make('level')->label('Cấp')->options(NoiDung::CAP),
                 SelectFilter::make('kind')->label('Kiểu')->options(ListeningClip::KIEU),
                 SelectFilter::make('status')->label('Trạng thái')->options(QuyenNoiDung::TRANG_THAI),
             ])

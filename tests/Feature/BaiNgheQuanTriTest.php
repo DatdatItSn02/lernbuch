@@ -158,3 +158,20 @@ it('G5 tuần 4: Tải subtitle — link lạ và video không có phụ đề b
     config(['nghe.phu_de.bo' => null, 'nghe.phu_de.khoa' => '']);
     Livewire::test(EditBaiNghe::class, ['record' => $bai])->assertActionVisible('taiSubtitle')->assertActionDisabled('taiSubtitle');
 });
+
+it('Đức–Anh đợt 7a: bài nhập từ khoá học: mã, giọng chỉ xem; sửa tên giữ mã, người nói, bản dịch; cấp C2 lưu được', function () {
+    $id = taoBaiNghe(['kind' => 'file', 'video_id' => null, 'status' => 'draft', 'published_at' => null, 'code' => 'K70.S01.B02', 'voice' => 'de_DE-thu', 'level' => 6, 'source_id' => $this->nguon]);
+    DB::table('listening_segments')->where('clip_id', $id)->update(['speaker' => 'Ana', 'translation' => 'Hi.']);
+
+    Livewire::test(EditBaiNghe::class, ['record' => $id])
+        ->assertFormSet(['code' => 'K70.S01.B02', 'voice' => 'de_DE-thu', 'level' => 6])
+        ->assertFormFieldIsDisabled('code')->assertFormFieldIsDisabled('voice')
+        ->fillForm(['title' => 'K70A · Neu · Dialog', 'code' => 'khac'])->call('save')->assertHasNoFormErrors();
+
+    $bai = ListeningClip::query()->findOrFail($id);
+    expect([$bai->title, $bai->code, $bai->voice, $bai->level])->toBe(['K70A · Neu · Dialog', 'K70.S01.B02', 'de_DE-thu', 6])
+        ->and(DB::table('listening_segments')->where('clip_id', $id)->pluck('speaker')->unique()->all())->toBe(['Ana']);
+
+    Livewire::test(CreateBaiNghe::class)->assertFormFieldIsHidden('code')->assertFormFieldIsHidden('voice');
+    Livewire::test(ListBaiNghes::class)->assertCanSeeTableRecords([$bai])->assertTableColumnExists('code');
+});
