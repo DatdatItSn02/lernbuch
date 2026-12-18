@@ -1,0 +1,325 @@
+workflow: ci  job: php  status: cancelled
+commit: 47ee6ff218769397d991adfdb9ce9357db657cb7  ref: work/du-lieu-de-en  run: 50305807715
+
+✔ Pint (định dạng code)
+✔ composer audit (lỗ hổng đã biết của gói PHP)
+✔ Larastan (phân tích tĩnh)
+✔ Dựng database tham chiếu từ schema.sql
+✔ Migrate lên
+✔ Khớp với schema.sql (0 khác biệt)
+✔ Quy ước LoWo (không khoá ngoại, thời gian số nguyên)
+✔ Migrate xuống hết
+✔ Sau khi xuống chỉ còn bảng migrations
+✔ Migrate lên lại
+✔ Seeder chạy hai lần không nhân đôi
+✔ test_schema.py (cấu trúc và tình huống)
+✔ Test công cụ so khớp và quy ước
+✔ Test trình kiểm file nhập
+✔ Test công cụ audio (giọng được dùng để bán, tên file theo hash)
+✔ Test công cụ tự kiểm G0, G1 (cả trường hợp lỗi)
+✔ Test script deploy trên máy chủ (quay lại, giữ bản, migration hỏng)
+✔ Test tạo .env cho alwaysdata (mật khẩu có ký tự đặc biệt)
+✔ Test công cụ cổng beta (kiểm từ ngoài, chấm ZAP)
+
+----- cuối log -----
+ô, không ghi gì with dataset "thời gian[39m[90m…[39m [90m0.11s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lô rỗng, quá 200 lượt hoặc thiếu ô phiên thì 422[39m[90m                 [39m [90m0.20s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit giờ chấm trên máy: quá xa tương lai thì lấy giờ máy chủ, trước l[39m[90m…[39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit phiên ngày sau: thẻ đến hạn (quá hạn lâu nhất trước) xen kẽ với[39m[90m… [39m [90m0.16s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit hết từ mới của chủ đề đang học thì sang chủ đề kế theo thứ tự; "[39m[90m…[39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit "tất cả" từ mới: lấy hết từ mới của chủ đề đang học, không sang[39m[90m… [39m [90m0.12s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit học riêng một chủ đề: ôn và mới đều trong chủ đề đó, chủ đề đó t[39m[90m…[39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chuỗi ngày: ngày liền nhau thì tăng, bỏ một ngày thì về 1; lượt[39m[90m… [39m [90m0.19s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mục tiêu ngày: đủ số thẻ thì ghi đã đạt[39m[90m                          [39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit người mới mở Hôm nay: mọi số bằng 0, 14 ngày, chủ đề đang học là[39m[90m…[39m [90m0.11s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit trang chủ đề có tiến độ của người học: đến hạn, chưa học, số thẻ[39m[90m…[39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chưa đăng nhập thì 401[39m[90m                                           [39m [90m0.08s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\HocCacTuTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit hai thẻ, một đã học (chưa tới hạn) một chưa: 1 ôn 1 mới, giữ thứ[39m[90m…[39m [90m0.13s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit thẻ nháp, thẻ riêng của người khác, mã không có: bị bỏ, không lỗ[39m[90m…[39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit 13 mã, mã trùng, đi cùng chủ đề hay chỉ ôn: 422; 12 mã được (đợt[39m[90m…[39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit theo gói: chế độ ngoài gói 403 can_goi; thẻ ở chủ đề khoá bị bỏ[39m[90m  [39m [90m0.11s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\HocOfflineTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit service worker ở /sw.js: không cần đăng nhập, không lưu đệm, phi[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit tải chủ đề: mọi thẻ người học xem được theo thứ tự trong chủ đề,[39m[90m…[39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit tải chủ đề: chủ đề không có, đã ẩn hay không phải chủ đề nhỏ thì[39m[90m…[39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lượt chấm lúc mất mạng gửi sau, không có mã phiên: máy chủ nhận[39m[90m… [39m [90m0.10s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\HomNayBoSungTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit người chưa đổi gì: khoá mới ở giá trị trung tính, dải 14 ngày kh[39m[90m…[39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ngày nghỉ theo múi giờ người học: cùng một lúc, Hà Nội đã sang t[39m[90m…[39m [90m0.11s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit giới hạn ôn: review_left giảm theo lượt ôn, từ mới không tính; p[39m[90m…[39m [90m0.17s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit tiến độ tới cấp muốn đạt: thẻ hệ thống cấp 1 tới cấp đó, đã học[39m[90m… [39m [90m0.12s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit câu sai và thẻ tạm ngưng hiện số ở Hôm nay[39m[90m                       [39m [90m0.11s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\HuongDanAiTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit module mới: đủ mọi trường và luật; khối ví dụ trong file nhập đư[39m[90m…[39m [90m0.15s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit module mới: đủ mọi trường và luật; khối ví dụ trong file nhập đư[39m[90m…[39m [90m0.16s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit module mới: đủ mọi trường và luật; khối ví dụ trong file nhập đư[39m[90m…[39m [90m0.14s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit module mới: đủ mọi trường và luật; khối ví dụ trong file nhập đư[39m[90m…[39m [90m0.13s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit module mới: đủ mọi trường và luật; khối ví dụ trong file nhập đư[39m[90m…[39m [90m0.13s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit module mới: đủ mọi trường và luật; khối ví dụ trong file nhập đư[39m[90m…[39m [90m0.13s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đường nhập cũ: từng phần và bản đủ năm phần có phần đầu, bảng tr[39m[90m…[39m [90m0.14s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mọi trường của schema cũ có mô tả[39m[90m                                [39m [90m0.12s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mười một trang danh sách có hai nút; tải hướng dẫn ra file .md đ[39m[90m…[39m [90m0.70s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit nút Nhập JSON: file lỗi hiện lỗi, không ghi; chỉ kiểm thì không[39m[90m… [39m [90m0.56s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit người không có quyền sửa nội dung không vào được trang (nên khôn[39m[90m…[39m [90m0.14s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\HuyHieuTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit mỗi loại luật: dưới ngưỡng chưa nhận, đủ ngưỡng thì nhận và được[39m[90m…[39m [90m0.13s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit công tắc tắt, khách xem thử, huy hiệu ngưng dùng, luật lạ: không[39m[90m…[39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chấm thẻ và làm bài tập: kết quả có achievements chỉ khi có huy[39m[90m… [39m [90m0.16s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit trang Thành tích: xu, chuỗi, mọi huy hiệu kèm tiến độ (không vượ[39m[90m…[39m [90m0.14s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Hôm nay: ngày đóng băng trong dải 14 ngày có frozen; ngày khác k[39m[90m…[39m [90m0.12s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\KhoBanDichTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit laTiengViet: đúng với câu Việt (cả chữ hoa); sai với câu Đức, câ[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit laTiengViet: đúng với câu Việt (cả chữ hoa); sai với câu Đức, câ[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit laTiengViet: đúng với câu Việt (cả chữ hoa); sai với câu Đức, câ[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit laTiengViet: đúng với câu Việt (cả chữ hoa); sai với câu Đức, câ[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit laTiengViet: đúng với câu Việt (cả chữ hoa); sai với câu Đức, câ[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit laTiengViet: đúng với câu Việt (cả chữ hoa); sai với câu Đức, câ[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit laTiengViet: đúng với câu Việt (cả chữ hoa); sai với câu Đức, câ[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit laTiengViet: đúng với câu Việt (cả chữ hoa); sai với câu Đức, câ[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit laTiengViet: đúng với câu Việt (cả chữ hoa); sai với câu Đức, câ[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit khoa: giống nhau khi khác dạng Unicode hoặc khoảng trắng hai đầu[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit tra: một truy vấn cho cả danh sách, đúng tiếng, đánh dấu đã duyệ[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit dich: đã duyệt ok, chưa duyệt mt, thiếu mà là tiếng Việt vi, còn[39m[90m…[39m [90m0.02s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\KhoaHocApiTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit danh sách: hai chương đúng thứ tự, số khối, tuyến; chưa học thì[39m[90m… [39m [90m0.08s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chương nháp không hiện; không có chương thì danh sách rỗng, vẫn[39m[90m… [39m [90m0.08s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit gói Free: chương cấp A1 mở, chương cấp 2 khoá (locked, 403 can_g[39m[90m…[39m [90m0.12s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit một chương: 7 phần đúng loại, khối đúng thứ tự, prev và next; mã[39m[90m…[39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit một phần: thân markdown, bài ngữ pháp, bộ có số câu, khối lời th[39m[90m…[39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bộ của khối về nháp thì khối không còn set, nội dung vẫn trả[39m[90m     [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đánh dấu một khối, lần hai giữ lúc cũ, bỏ đánh dấu; xong phần đá[39m[90m…[39m [90m0.12s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit khách xem thử: đọc được, không ghi dòng nào, done rỗng, next nul[39m[90m…[39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit nộp một lượt làm bộ của khối thì khối thành đã xong; bộ ngoài kh[39m[90m…[39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit làm theo thứ tự với tu: bỏ qua câu đầu; tu âm 422[39m[90m                [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Học tiếp: theo khối gần nhất, sang phần kế, sang chương kế; Free[39m[90m…[39m [90m0.12s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Hôm nay có course khi có chương; Lộ trình có meta.chapters[39m[90m       [39m [90m0.13s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit xoá tài khoản xoá tiến độ khối[39m[90m                                   [39m [90m0.10s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\KhoaNoiDungTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit Free: luật khoá theo bậc và cấp, một ca mỗi dòng with dataset "P[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Free: luật khoá theo bậc và cấp, một ca mỗi dòng with dataset "P[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Free: luật khoá theo bậc và cấp, một ca mỗi dòng with dataset "P[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Free: luật khoá theo bậc và cấp, một ca mỗi dòng with dataset "F[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Free: luật khoá theo bậc và cấp, một ca mỗi dòng with dataset "k[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Free: luật khoá theo bậc và cấp, một ca mỗi dòng with dataset "c[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Free: luật khoá theo bậc và cấp, một ca mỗi dòng with dataset "c[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Free: luật khoá theo bậc và cấp, một ca mỗi dòng with dataset "m[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Free: luật khoá theo bậc và cấp, một ca mỗi dòng with dataset "m[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Free: luật khoá theo bậc và cấp, một ca mỗi dòng with dataset "b[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Free: luật khoá theo bậc và cấp, một ca mỗi dòng with dataset "b[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Free: luật khoá theo bậc và cấp, một ca mỗi dòng with dataset "đ[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Premium mở hết và không chạy truy vấn nào; chan ném can_goi đúng[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit phần của đề luyện: bài đọc cấp 2 mở khi là phần của đề cấp 1 đã[39m[90m… [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit loc trả đúng tập mở cho cả 9 loại; chuDeKhoa đúng[39m[90m                [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit khoaTrong: bài đọc khoá là phần của đề luyện Free thì không nằm[39m[90m… [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit danhDau: đi được mảng lồng ba tầng; mảng không có cột thì để ngu[39m[90m…[39m [90m0.04s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\KhopTayTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit khớp giao dịch không mã vào đơn chờ: đơn paid, gói mở, một thư,[39m[90m… [39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đơn hết hạn 30 ngày vẫn khớp tay được; thiếu tiền chỉ khớp khi b[39m[90m…[39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi khớp: đơn đã trả, mã không có, giao dịch đã khớp: từ chối, k[39m[90m…[39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ghi tay: giao dịch manual, đơn paid, gói mở; lỗi trùng mã tham c[39m[90m…[39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bỏ qua và bỏ bỏ qua; huỷ đơn chỉ khi pending[39m[90m                     [39m [90m0.08s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\KichHoatTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit 1 tháng từ 09/12 03:00 UTC hết 09/01; mua tiếp thì 09/02; một đơ[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit 31/01 thêm 1 tháng là 28/02; 12 tháng; trọn đời null[39m[90m             [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đã có gói cấp tay còn 10 ngày thì hạn mới tính từ hạn đó[39m[90m         [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit sau khi trả, gói của người học là bậc 2 (công tắc tắt)[39m[90m           [39m [90m0.05s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\KiemGoiTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit công tắc bật: không gì đổi, mọi route chi tiết của nội dung cấp[39m[90m… [39m [90m0.17s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit công tắc tắt, Free: mỗi route có goi trả 403 can_goi đúng kind k[39m[90m…[39m [90m0.25s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit công tắc tắt, Free: nội dung cấp 1 hay đặt Free thì 200; id khôn[39m[90m…[39m [90m0.17s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lượt đề luyện đang làm không kiểm gói; phần đề khoá nằm trong đề[39m[90m…[39m [90m0.15s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Premium (công tắc tắt): mọi nội dung khoá với Free đều mở; gói h[39m[90m…[39m [90m0.16s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\KiemTraChatLuongTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit mỗi mã đúng số; mẫu tối đa 10 dòng, có liên kết sửa khi loại đó[39m[90m… [39m [90m0.14s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit sửa cho hết lỗi thì số về 0[39m[90m                                      [39m [90m0.15s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit trang cần content.edit: biên tập viên xem được, người học và nhâ[39m[90m…[39m [90m0.24s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bản dịch: đếm chuỗi chưa dịch (nhớ 10 phút) và bản máy chưa duyệ[39m[90m…[39m [90m0.20s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit động từ chưa có dạng: thẻ động từ không dạng từ, không khớp bảng[39m[90m…[39m [90m0.18s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit nguồn chưa rõ quyền (G3 tuần 8): đếm thẻ và bài đang hiện có ngu[39m[90m…[39m [90m0.20s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\KyNangYeuTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit không có nội dung nào thì null; chưa luyện gì thì nghe trước[39m[90m     [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đã luyện nghe thì sang đọc; rồi viết; rồi nói; chỉ xét kỹ năng c[39m[90m…[39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit người không dùng được AI không bao giờ ra viết, nói[39m[90m              [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mọi kỹ năng đã luyện: ra kỹ năng trung bình thấp nhất dưới 70; m[39m[90m…[39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lượt cũ hơn 7 ngày không tính[39m[90m                                    [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit GET hom-nay có skill_tip khi có, không có khoá khi null; khách k[39m[90m…[39m [90m0.12s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\LamDeTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit bắt đầu: 201 rồi gọi lại 200 cùng lượt; hạn đúng; các phần chưa[39m[90m… [39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit khách xem thử bắt đầu: 403[39m[90m                                       [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit exam_prep: gói miễn phí mở được một đề; đề thứ hai 403 kèm limit[39m[90m…[39m [90m0.12s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ghi kết quả qua bốn route: 17/25, 25/25, 20/25, 20/25; tổng 82%,[39m[90m…[39m [90m0.18s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bản dự phòng của bài nói cũng ghi được[39m[90m                           [39m [90m0.08s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit nộp lại cùng phần: recorded false, điểm cũ giữ nguyên[39m[90m            [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit không ghi khi điều kiện không khớp, nhưng lượt nộp chính vẫn thà[39m[90m…[39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit không ghi khi điều kiện không khớp, nhưng lượt nộp chính vẫn thà[39m[90m…[39m [90m0.08s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit không ghi khi điều kiện không khớp, nhưng lượt nộp chính vẫn thà[39m[90m…[39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit không ghi khi điều kiện không khớp, nhưng lượt nộp chính vẫn thà[39m[90m…[39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit không ghi khi điều kiện không khớp, nhưng lượt nộp chính vẫn thà[39m[90m…[39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit sai content_id: cùng kỹ năng nhưng bài khác thì không ghi[39m[90m        [39m [90m0.08s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lượt đã chốt, quá hạn hơn 60 giây: không ghi; trong 60 giây gia[39m[90m… [39m [90m0.11s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit không có tham số thì không có khoá exam; tham số sai kiểu 422[39m[90m    [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit phần chưa làm tính 0; mức đạt 90 thì chưa đạt; phần bị gỡ nội du[39m[90m…[39m [90m0.08s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lượt làm đề của người khác, lượt của đề đã ẩn: 404 ở cả hai rout[39m[90m…[39m [90m0.09s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\LichFsrsTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit tắt (mặc định): lượt chấm tính theo 6 mức, S và D là NULL, API k[39m[90m…[39m [90m0.12s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: thẻ mới chấm Tốt, Dễ, Quên ra đúng S, D, mức, hạn ôn; Quên[39m[90m… [39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: thẻ mức cũ (S NULL) tự đổi ở lượt đầu; quên thì cộng lapses[39m[90m…[39m [90m0.12s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lượt tới trễ vắt qua mốc bật: lô tới theo thứ tự nào cũng ra một[39m[90m…[39m [90m0.13s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit tắt rồi chấm: về 6 mức, S và D về NULL; bật lại thì mốc mới, lượ[39m[90m…[39m [90m0.12s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit phiên học khi bật: thẻ mới có fsrs null, thẻ đã có S, D gửi đúng[39m[90m…[39m [90m0.10s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\LienHeQuanTriTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit thiếu tickets.handle thì 403; support và admin vào được[39m[90m          [39m [90m0.30s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Trả lời: ghi tin của nhân viên, chờ người học, gửi đúng một thư[39m[90m… [39m [90m0.11s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Trả lời rỗng báo lỗi ở ô; Đã xong, Đóng, Mở lại đổi trạng thái v[39m[90m…[39m [90m0.18s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bảng mặc định hiện yêu cầu đang mở và chờ người học, không hiện[39m[90m… [39m [90m0.06s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\LienHeTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit gửi yêu cầu: lưu yêu cầu và tin đầu tiên, email của người gửi; d[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit gửi thêm tin: thêm vào luồng, trạng thái về đang mở; yêu cầu đã[39m[90m… [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit yêu cầu của người khác, mã không có: 404 ở cả ba đường; không th[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit yêu cầu thứ 6 trong ngày bị chặn; sang ngày mới gửi được[39m[90m         [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chữ quá dài, toàn ký hiệu, loại lạ, thiếu chủ đề: 422, không ghi[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chữ quá dài, toàn ký hiệu, loại lạ, thiếu chủ đề: 422, không ghi[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chữ quá dài, toàn ký hiệu, loại lạ, thiếu chủ đề: 422, không ghi[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chữ quá dài, toàn ký hiệu, loại lạ, thiếu chủ đề: 422, không ghi[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chữ quá dài, toàn ký hiệu, loại lạ, thiếu chủ đề: 422, không ghi[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit khách xem thử: không gửi được, danh sách rỗng[39m[90m                    [39m [90m0.06s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\LoTrinhApiTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit chưa có module nào: tracks đủ 5 với 0, levels và skills rỗng; GE[39m[90m…[39m [90m0.14s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit module nháp, đã ẩn, đã xoá, module không còn mục nào hiện được:[39m[90m… [39m [90m0.17s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit xếp theo cấp rồi sort; chỉ cấp có module; đủ khoá; tên theo tiến[39m[90m…[39m [90m0.12s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mục không hiện được thì biến mất và không lộ tên, items giảm[39m[90m     [39m [90m0.13s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit người không dùng được AI không thấy mục viết, nói và vẫn lên 100[39m[90m…[39m [90m0.12s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit khách xem được, phần trăm 0; không có path ở hom-nay[39m[90m             [39m [90m0.12s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit GET toi có path khi có module đã xuất bản; GET hom-nay có percen[39m[90m…[39m [90m0.19s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\LoTrinhNhanhTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit chưa chọn nhánh thì theo mục tiêu with dataset "chưa có mục tiêu[39m[90m…[39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chưa chọn nhánh thì theo mục tiêu with dataset "du học"[39m[90m          [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chưa chọn nhánh thì theo mục tiêu with dataset "học nghề"[39m[90m        [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chưa chọn nhánh thì theo mục tiêu with dataset "đi làm"[39m[90m          [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chưa chọn nhánh thì theo mục tiêu with dataset "thi"[39m[90m             [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chưa chọn nhánh thì theo mục tiêu with dataset "du lịch"[39m[90m         [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chưa chọn nhánh thì theo mục tiêu with dataset "khác"[39m[90m            [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit nhánh theo mục tiêu chưa có module thì ra general[39m[90m                [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit PUT lưu nhánh: chosen true, bản đồ chỉ còn module của nhánh đó;[39m[90m… [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit PUT: track lạ hoặc thiếu 422; khách 403 và không ghi[39m[90m             [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit PUT khi chưa ghi danh thì tạo dòng user_courses; không có khoá h[39m[90m…[39m [90m0.06s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\LoTrinhQuanTriTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit tạo, sửa: chuẩn hoá; chưa có mục thì không xuất bản được, có mục[39m[90m…[39m [90m0.32s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ô sai báo đúng chỗ, không lưu with dataset "mã trùng (khác hoa t[39m[90m…[39m [90m0.12s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ô sai báo đúng chỗ, không lưu with dataset "mã có dấu cách"[39m[90m      [39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ô sai báo đúng chỗ, không lưu with dataset "mã quá dài"[39m[90m          [39m [90m0.12s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ô sai báo đúng chỗ, không lưu with dataset "thiếu tên Anh"[39m[90m       [39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ô sai báo đúng chỗ, không lưu with dataset "không chọn nhánh"[39m[90m    [39m [90m0.11s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ô sai báo đúng chỗ, không lưu with dataset "thiếu cấp"[39m[90m           [39m [90m0.12s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mã trùng với module đã xoá mềm cũng báo[39m[90m                          [39m [90m0.11s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bảng con: thêm đủ bảy loại; sai loại, trùng, nội dung nháp báo l[39m[90m…[39m [90m1.16s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit nút nhập khung: lần đầu thêm 54 module nháp (A0 có 6), lần hai t[39m[90m…[39m [90m0.25s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit file khung hỏng: báo lỗi, không tạo gì[39m[90m                           [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit người không có quyền xuất bản không đổi được trạng thái; vai trò[39m[90m…[39m [90m0.12s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit xoá module: xoá mềm, path_items giữ nguyên[39m[90m                       [39m [90m0.08s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\LoTrinhTienDoTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit tiến độ của bảy loại: trước 0, sau khi làm thì xong; chủ đề và b[39m[90m…[39m [90m0.20s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit cái không tính là xong: bài viết lỗi không có điểm, lượt nói lỗi[39m[90m…[39m [90m0.11s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit phần trăm làm tròn đúng; summary, next; hết thì next null[39m[90m        [39m [90m0.18s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit không mất tiến độ: gỡ mục, gắn lại, xoá mềm rồi khôi phục module[39m[90m…[39m [90m0.20s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit theo kỹ năng: cấp thấp nhất còn mục chưa xong, xong hết thì cấp[39m[90m… [39m [90m0.17s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\LoiThoaiTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit SRT: bỏ số thứ tự, thẻ [39m[90m<i>[39m[90m, [Musik], >>; gộp tới hết câu[39m[90m            [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit WebVTT: dòng WEBVTT, cài đặt sau mốc, mốc không có giờ[39m[90m           [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit YouTube mốc riêng dòng: gộp tới hết câu; mốc cuối của câu là mốc[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit YouTube mốc và chữ cùng dòng: mỗi dòng một câu, có giờ[39m[90m           [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chữ thường: tách câu ở dấu hết câu trước chữ hoa và ở mỗi dòng;[39m[90m… [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 4: phụ đề cuốn chồng thời gian, câu hết giữa mảnh được t[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 4: dạng mốc chữ giữ nguyên từng dòng, không tách lại; mố[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit câu dài hơn 400 ký tự bị cắt ở khoảng trắng, mốc chia theo số ký[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit giới hạn: trống, toàn khoảng trắng, quá 30.000 ký tự, quá 600 câ[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mốc lùi, mốc sai dạng: không lỗi, chữ nối vào câu trước[39m[90m          [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ký tự điều khiển bị bỏ; xuat rồi doc lại ra cùng câu và cùng mốc[39m[90m…[39m [90m0.02s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\LuyenTapApiTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit danh sách ngữ pháp: bài theo thứ tự giáo trình, kèm chương và số[39m[90m…[39m [90m0.11s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit một bài ngữ pháp: khối nội dung, bộ bài tập của bài, bài trước v[39m[90m…[39m [90m0.11s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bài nháp, bài không có, slug lạ thì 404; chưa đăng nhập thì 401[39m[90m  [39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit danh sách bộ bài: theo thứ tự, kèm bài ngữ pháp, chương, số câu;[39m[90m…[39m [90m0.12s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit phiên theo bộ có thứ tự: đúng thứ tự trong bộ, đủ thông tin để l[39m[90m…[39m [90m0.13s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit trắc nghiệm: lựa chọn đủ và trộn; đáp án lưu khác lựa chọn chỉ ở[39m[90m…[39m [90m0.11s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Luyện nhanh: không lấy bộ Ôn tập; lọc cấp thì bộ không có cấp (S[39m[90m…[39m [90m0.13s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ghi kết quả: máy chủ chấm lại từng câu, đếm đúng liên tiếp, cộng[39m[90m…[39m [90m0.14s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit gửi lại cùng mã: không ghi lần hai, xu không cộng lần hai, trả k[39m[90m…[39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit làm quá nhanh (dưới 1 giây mỗi câu): vẫn ghi đúng sai, không cộn[39m[90m…[39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit kết quả tới trễ (làm trước lần đã ghi): chỉ cộng vào số đếm, khô[39m[90m…[39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Ôn câu sai: câu đã làm mà chưa thuộc, ở mọi bộ (cả bộ Ôn tập); c[39m[90m…[39m [90m0.13s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit người khác không thấy và không đổi được tiến độ bài tập của mình[39m[90m [39m [90m0.11s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit kết quả sai dạng thì báo lỗi đúng ô; câu nháp, câu của bộ nháp,[39m[90m… [39m [90m0.13s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bảng động từ: theo chữ cái, tìm nguyên mẫu hoặc nghĩa không cần[39m[90m… [39m [90m0.14s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit luyện chia động từ: mỗi động từ một câu, đáp án đúng dạng hỏi; m[39m[90m…[39m [90m0.11s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Điền câu: thẻ Từ vựng có câu trống; câu đầy đủ kèm bản dịch; dan[39m[90m…[39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Điền câu: thẻ đã gặp đứng trước thẻ chưa học; kết quả gửi như lư[39m[90m…[39m [90m0.13s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\MaGiamGiaQuanTriTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit tạo: mã viết hoa, ngày lưu đầu ngày và cuối ngày giờ Việt Nam; s[39m[90m…[39m [90m0.14s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi: mã trùng, phần trăm 91, số tiền 500, ngày sai khuôn, ngày k[39m[90m…[39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi: mã trùng, phần trăm 91, số tiền 500, ngày sai khuôn, ngày k[39m[90m…[39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi: mã trùng, phần trăm 91, số tiền 500, ngày sai khuôn, ngày k[39m[90m…[39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi: mã trùng, phần trăm 91, số tiền 500, ngày sai khuôn, ngày k[39m[90m…[39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi: mã trùng, phần trăm 91, số tiền 500, ngày sai khuôn, ngày k[39m[90m…[39m [90m0.11s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\MaGiamGiaTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit giam: phần trăm làm tròn xuống, số tiền không quá giá[39m[90m            [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit tim: nhận viết thường, có dấu cách; mã days, tắt, đã xoá, sai kh[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit kiem: đúng từng mã lỗi theo thứ tự[39m[90m                               [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit trả đủ qua webhook: đúng một lượt dùng; gửi lại không đếm thêm;[39m[90m… [39m [90m0.15s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\ManifestTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit manifest không cần đăng nhập, đúng kiểu, màu giao diện L, đủ thô[39m[90m…[39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit dòng giao diện cũ "cu" trong settings và cookie xem thử cũ không[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit không còn file manifest tĩnh trong public/, mẫu trong resources/[39m[90m…[39m [90m0.04s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\MauQuanTriTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit nút mọi màu của trang quản trị đạt 4.5:1 ở giao diện sáng và tối[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit nút mọi màu của trang quản trị đạt 4.5:1 ở giao diện sáng và tối[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit nút mọi màu của trang quản trị đạt 4.5:1 ở giao diện sáng và tối[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit nút mọi màu của trang quản trị đạt 4.5:1 ở giao diện sáng và tối[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit nút mọi màu của trang quản trị đạt 4.5:1 ở giao diện sáng và tối[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chữ màu (bậc 600 trên nền trắng, bậc 400 trên nền tối slate-900,[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chữ màu (bậc 600 trên nền trắng, bậc 400 trên nền tối slate-900,[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chữ màu (bậc 600 trên nền trắng, bậc 400 trên nền tối slate-900,[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chữ màu (bậc 600 trên nền trắng, bậc 400 trên nền tối slate-900,[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chữ màu (bậc 600 trên nền trắng, bậc 400 trên nền tối slate-900,[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit primary bậc 600 đúng mực tím của app; bảng Filament tự sinh từ m[39m[90m…[39m [90m0.04s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\MoDuChucNangTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit xemTruoc đếm đúng người về Free, người có gói, người vượt hạn, n[39m[90m…[39m [90m0.12s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit không có nút tắt; luu(false) ném lỗi; admin xem được, không đổi[39m[90m… [39m [90m0.28s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit công tắc đang tắt: quản trị cao nhất bật lại được, có nhật ký; a[39m[90m…[39m [90m0.18s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit cổng mở bán: đặt ngày cách dưới 7 ngày bị từ chối; nhân viên thư[39m[90m…[39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit cổng mở bán: ba điều kiện, từng cái thiếu thì luu(false) ném đún[39m[90m…[39m [90m0.12s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit cổng mở bán: thư báo trước gửi chưa đủ 7 ngày thì chưa tắt được[39m[90m  [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit cổng mở bán: GET toi có open_access_until khi công tắc bật và có[39m[90m…[39m [90m0.09s[39m  
+2 bài nghe, 2 câu cần tạo âm thanh.
+1 bài nghe, 1 câu cần tạo âm thanh.
+2 bài nghe, 2 câu cần tạo âm thanh.
+1 bài nghe, 1 câu cần tạo âm thanh.
