@@ -606,7 +606,7 @@ dat	pest	-	tests/Feature/BaiDocDangCauHoiTest.php	bài mẫu bốn loại của 
 dat	pest	-	tests/Feature/BaiDocLernwebTest.php	GET: mục tiêu, thời lượng, bảng từ; match có left và options là hoán vị, không lộ cặp; open có mẫu; câu từ có opt_lang
 dat	pest	-	tests/Feature/BaiDocLernwebTest.php	bài cũ không có objective, minutes, glossary; danh sách không đếm câu mở
 dat	pest	-	tests/Feature/BaiDocLernwebTest.php	chấm: đúng hết 4/4 (câu mở không gửi, không tính); kết quả có note, evidences, pairs
-hong	pest	-	tests/Feature/BaiDocLernwebTest.php	chấm match sai một cặp; điền từ nhận đáp án khác thứ năm, ngoặc kép bao ngoài và dấu chấm cuối
+dat	pest	-	tests/Feature/BaiDocLernwebTest.php	chấm match sai một cặp; điền từ nhận đáp án khác thứ năm, ngoặc kép bao ngoài và dấu chấm cuối
 dat	pest	-	tests/Feature/BaiDocLernwebTest.php	lỗi: match thiếu vế, vế lạ, gửi choice cho match, gửi trả lời cho câu mở, thiếu câu đóng: 422, không ghi gì with data set "dataset "thiếu vế""
 dat	pest	-	tests/Feature/BaiDocLernwebTest.php	lỗi: match thiếu vế, vế lạ, gửi choice cho match, gửi trả lời cho câu mở, thiếu câu đóng: 422, không ghi gì with data set "dataset "vế lạ""
 dat	pest	-	tests/Feature/BaiDocLernwebTest.php	lỗi: match thiếu vế, vế lạ, gửi choice cho match, gửi trả lời cho câu mở, thiếu câu đóng: 422, không ghi gì with data set "dataset "vế trùng""
