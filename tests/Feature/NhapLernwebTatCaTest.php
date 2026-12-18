@@ -1,0 +1,95 @@
+<?php
+
+use App\Console\Commands\NhapLernwebTatCa;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
+
+// Đức–Anh đợt 9 (docs/viec-de-en-dot-9.md mục 3): nhập đủ sáu gói một lần, tự kiểm số lượng, nhập lại không đổi.
+
+beforeEach(fn () => $this->seed());
+
+function gocLw(): string
+{
+    return base_path('tests/fixtures/lernweb');
+}
+
+/** Số đọc được của từng gói trên mẫu (chạy thử từng gói; gói nghe cần khoá học đã nhập). @return array<string, array<string, int>> */
+function soMauLw(): array
+{
+    $mong = [];
+
+    foreach (NhapLernwebTatCa::GOI as $goi => $con) {
+        $thuMuc = $con !== null && is_dir(gocLw()."/{$con}") ? gocLw()."/{$con}" : gocLw();
+        $json = tempnam(sys_get_temp_dir(), 'lwt');
+        expect(Artisan::call('app:nhap-lernweb', ['goi' => $goi, 'nguon' => $thuMuc, '--json' => $json]))->toBe(0);
+        $mong[$goi] = json_decode((string) file_get_contents($json), true)['so'];
+    }
+
+    return $mong;
+}
+
+it('chạy thử: sáu gói, nghe chờ khoa-hoc, mã 0, không ghi dòng nào', function () {
+    test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => gocLw()])
+        ->expectsOutputToContain('chờ khoa-hoc')->expectsOutputToContain('✔ Đủ sáu gói')->assertExitCode(0);
+
+    expect(DB::table('reading_texts')->whereNotNull('code')->count())->toBe(0)
+        ->and(DB::table('listening_clips')->whereNotNull('code')->count())->toBe(0)
+        ->and(DB::table('course_chapters')->count())->toBe(0);
+});
+
+it('ghi: đủ nội dung của sáu gói; lần hai --kiem --khong-doi khớp số và 0 tạo, 0 sửa', function () {
+    test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => gocLw(), '--ghi' => true])->assertExitCode(0);
+
+    expect(DB::table('course_chapters')->count())->toBeGreaterThan(0)
+        ->and(DB::table('reading_texts')->whereNotNull('code')->count())->toBeGreaterThan(0)
+        ->and(DB::table('writing_tasks')->whereNotNull('code')->count())->toBeGreaterThan(0)
+        ->and(DB::table('exam_sets')->whereNotNull('code')->count())->toBeGreaterThan(0)
+        ->and(DB::table('speaking_sets')->count())->toBeGreaterThan(0)
+        ->and(DB::table('listening_clips')->whereNotNull('code')->count())->toBeGreaterThan(0);
+
+    config(['lernweb.mong_doi' => soMauLw()]);
+
+    test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => gocLw(), '--ghi' => true, '--kiem' => true, '--khong-doi' => true])
+        ->expectsOutputToContain('✔ Đủ sáu gói, số lượng khớp')->assertExitCode(0);
+});
+
+it('ghi lại sau khi câu bài nghe bị sửa tay: --khong-doi báo lệch, mã 1', function () {
+    test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => gocLw(), '--ghi' => true])->assertExitCode(0);
+    $clip = DB::table('listening_clips')->whereNotNull('code')->value('id');
+    DB::table('listening_segments')->where('clip_id', $clip)->update(['text' => 'Sửa tay']);
+
+    test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => gocLw(), '--ghi' => true, '--khong-doi' => true])
+        ->expectsOutputToContain('✘ nghe.cau_nghe')->expectsOutputToContain('✘ Chưa đạt')->assertExitCode(1);
+});
+
+it('--kiem: số mong đợi sai hoặc mục không có trong báo cáo thì mã 1', function () {
+    config(['lernweb.mong_doi' => ['doc' => ['bai' => 999, 'khong_co' => 1]]]);
+
+    test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => gocLw(), '--chi' => 'doc', '--kiem' => true])
+        ->expectsOutputToContain('✘ doc.bai: mong đợi 999')
+        ->expectsOutputToContain('✘ doc.khong_co: mong đợi 1, báo cáo không có mục này')->assertExitCode(1);
+});
+
+it('gốc chỉ có raw_v7: doc, viet, noi thiếu, mã 1; --bo-qua-thieu thì mã 0 và vẫn kể gói thiếu', function () {
+    $goc = sys_get_temp_dir().'/lwt-'.uniqid();
+    mkdir($goc);
+    symlink(gocLw().'/raw_v7', "{$goc}/raw_v7");
+
+    test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => $goc])
+        ->expectsOutputToContain('Gói thiếu file hoặc chưa đủ điều kiện: doc, viet, noi')->assertExitCode(1);
+
+    test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => $goc, '--bo-qua-thieu' => true])
+        ->expectsOutputToContain('Gói thiếu file hoặc chưa đủ điều kiện: doc, viet, noi')->assertExitCode(0);
+});
+
+it('--chi chỉ chạy một gói; gói lạ mã 2; --ban-nhap ghi bài đọc ở dạng nháp', function () {
+    test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => gocLw(), '--chi' => 'khac'])
+        ->expectsOutputToContain('Không có gói "khac"')->assertExitCode(2);
+
+    test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => gocLw(), '--chi' => 'doc', '--ghi' => true, '--ban-nhap' => true])
+        ->expectsOutputToContain('== doc ==')->doesntExpectOutputToContain('== tu-vung ==')->assertExitCode(0);
+
+    expect(DB::table('reading_texts')->whereNotNull('code')->count())->toBeGreaterThan(0)
+        ->and(DB::table('reading_texts')->whereNotNull('code')->where('status', '!=', 'draft')->count())->toBe(0)
+        ->and(DB::table('course_chapters')->count())->toBe(0);
+});

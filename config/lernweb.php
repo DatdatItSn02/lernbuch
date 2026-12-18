@@ -1,0 +1,29 @@
+<?php
+
+// Nhập dữ liệu Lernweb Đức–Anh một lần đủ sáu gói (docs/viec-de-en-dot-9.md): app:nhap-lernweb-tat-ca.
+// goc: thư mục gốc trên máy chủ (mặc định ~/lernbuch/shared/lernweb). mong_doi: số đọc được trên dữ liệu thật của người dùng
+// (đếm 16 đến 18/12, file việc đợt 1 đến 8 và 7a); khoá trong mỗi gói là tên mục của báo cáo, "tong:<tiền tố>" là tổng mọi mục
+// bắt đầu bằng tiền tố đó (so đúng từng ký tự, kể cả dấu cách).
+return [
+    'goc' => env('LERNWEB_GOC'),
+
+    'mong_doi' => [
+        'tu-vung' => ['doc' => 8495],
+        'khoa-hoc' => [
+            'chuong' => 72, 'phan' => 577, 'bai_ngu_phap' => 216, 'bo' => 720, 'bo_co_ngu_canh' => 152, 'bo_co_loi_thoai' => 72,
+            'cau_tu_cham' => 2201, 'tong:cau ' => 13479,
+        ],
+        'doc' => ['bai' => 100, 'muc_tu' => 4729, 'muc_tu_co_dinh_nghia' => 591, 'tong:cau ' => 2454],
+        'viet' => [
+            'bang_tieu_chi' => 16, 'de' => 97, 'bo_dich' => 60, 'cau_dich' => 3000, 'de_luyen' => 90, 'phan_de_luyen' => 195,
+        ],
+        'noi' => [
+            'cau' => 7000, 'nhom_cau' => 60, 'bang_tieu_chi' => 6, 'bang_thi_noi' => 6, 'dong_diem_thi_noi' => 50, 'de_dai' => 150,
+            'bo_de' => 60, 'phan' => 150, 'bo_de_co_bang' => 60,
+        ],
+        'nghe' => [
+            'bai_nghe' => 288, 'luot_loi' => 3317, 'luot_tach' => 12, 'cau_nghe' => 3329, 'nguoi_noi' => 161, 'bo_noi_bai_nghe' => 72,
+            'khoi_noi_bai_nghe' => 288,
+        ],
+    ],
+];

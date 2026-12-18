@@ -5,6 +5,8 @@ name: nhap-lernweb
 # chay-thu (mặc định): đọc, kiểm, in báo cáo, không ghi gì. ghi: ghi và xuất bản (ban_nhap = co thì ghi nháp).
 # Gói doc: ~/lernbuch/shared/lernweb/lesen/lesen.json; gói viet: ~/lernbuch/shared/lernweb/schreiben/Lernweb_Schreiben*.json;
 # gói noi: bảy file speaking_*.json ở ~/lernbuch/shared/lernweb/sprechen/. Ba gói này người dùng tải lên bằng scp (không qua nhánh công khai).
+# tat-ca: sáu gói theo thứ tự bằng app:nhap-lernweb-tat-ca --kiem (docs/viec-de-en-dot-9.md); kiem-lai (chỉ với tat-ca): ghi lại,
+# mọi mục phải 0 tạo, 0 sửa (--ghi --khong-doi).
 # Báo cáo ghi vào nhánh ci-results (latest-nhap-lernweb-nhap-lernweb.txt).
 on:
   workflow_dispatch:
@@ -12,12 +14,12 @@ on:
       goi:
         description: 'Gói dữ liệu'
         type: choice
-        options: [tu-vung, khoa-hoc, doc, viet, noi, nghe]
+        options: [tu-vung, khoa-hoc, doc, viet, noi, nghe, tat-ca]
         default: tu-vung
       che_do:
-        description: 'chay-thu: chỉ kiểm; ghi: ghi vào database của web thật'
+        description: 'chay-thu: chỉ kiểm; ghi: ghi vào database của web thật; kiem-lai (chỉ tat-ca): ghi lại, phải 0 tạo 0 sửa'
         type: choice
-        options: [chay-thu, ghi]
+        options: [chay-thu, ghi, kiem-lai]
         default: chay-thu
       ban_nhap:
         description: 'co: ghi nháp thay vì xuất bản'
@@ -35,7 +37,7 @@ concurrency:
 jobs:
   nhap-lernweb:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     env:
       SSH_HOST: ssh-lernbuch.alwaysdata.net
       SSH_USER: lernbuch
@@ -74,7 +76,7 @@ jobs:
             exit 1
           fi
       - name: Kiểm lesen.json đã tải lên (gói doc)
-        if: inputs.goi == 'doc'
+        if: inputs.goi == 'doc' || inputs.goi == 'tat-ca'
         run: |
           if ! ssh "$SSH_USER@$SSH_HOST" 'test -f ~/lernbuch/shared/lernweb/lesen/lesen.json'; then
             { echo "✘ Chưa có ~/lernbuch/shared/lernweb/lesen/lesen.json trên máy chủ."
@@ -85,7 +87,7 @@ jobs:
             exit 1
           fi
       - name: Kiểm file Viết đã tải lên (gói viet)
-        if: inputs.goi == 'viet'
+        if: inputs.goi == 'viet' || inputs.goi == 'tat-ca'
         run: |
           if ! ssh "$SSH_USER@$SSH_HOST" 'ls ~/lernbuch/shared/lernweb/schreiben/Lernweb_Schreiben*.json >/dev/null 2>&1'; then
             { echo "✘ Chưa có ~/lernbuch/shared/lernweb/schreiben/Lernweb_Schreiben*.json trên máy chủ."
@@ -96,7 +98,7 @@ jobs:
             exit 1
           fi
       - name: Kiểm bảy file Nói đã tải lên (gói noi)
-        if: inputs.goi == 'noi'
+        if: inputs.goi == 'noi' || inputs.goi == 'tat-ca'
         run: |
           thieu=$(ssh "$SSH_USER@$SSH_HOST" 'cd ~/lernbuch/shared/lernweb/sprechen 2>/dev/null || { echo "(chưa có thư mục)"; exit 0; }; for f in speaking_sentences speaking_topics speaking_exams speaking_long_answers speaking_long_rubrics speaking_model_answers speaking_exam_rubrics; do [ -f "$f.json" ] || echo "$f.json"; done')
           if [ -n "$thieu" ]; then
@@ -110,7 +112,15 @@ jobs:
       - name: Chạy app:nhap-lernweb trên máy chủ
         run: |
           set -o pipefail
-          co=""; [ "$CHE_DO" = ghi ] && co="--ghi"; [ "$BAN_NHAP" = co ] && co="$co --ban-nhap"
+          if [ "$CHE_DO" = kiem-lai ] && [ "$GOI" != tat-ca ]; then
+            echo "✘ Chế độ kiem-lai chỉ dùng với gói tat-ca." | tee -a /tmp/nhap-lernweb.log; exit 1
+          fi
+          co=""; [ "$CHE_DO" = ghi ] && co="--ghi"; [ "$CHE_DO" = kiem-lai ] && co="--ghi --khong-doi"; [ "$BAN_NHAP" = co ] && co="$co --ban-nhap"
+          if [ "$GOI" = tat-ca ]; then
+            echo "== app:nhap-lernweb-tat-ca ($CHE_DO, nháp: $BAN_NHAP), bản $(ssh "$SSH_USER@$SSH_HOST" 'basename "$(readlink -f ~/lernbuch/current)"')" | tee -a /tmp/nhap-lernweb.log
+            ssh "$SSH_USER@$SSH_HOST" "php ~/lernbuch/current/artisan app:nhap-lernweb-tat-ca --kiem $co -n" 2>&1 | tee -a /tmp/nhap-lernweb.log
+            exit 0
+          fi
           echo "== app:nhap-lernweb $GOI ($CHE_DO, nháp: $BAN_NHAP), bản $(ssh "$SSH_USER@$SSH_HOST" 'basename "$(readlink -f ~/lernbuch/current)"')" | tee -a /tmp/nhap-lernweb.log
           # Dấu ~ để máy chủ tự hiểu (đặt trong nháy đơn để máy chạy CI không đổi)
           thu_muc='~/lernbuch/shared/lernweb/lo-trinh'; [ "$GOI" = doc ] && thu_muc='~/lernbuch/shared/lernweb/lesen'; [ "$GOI" = viet ] && thu_muc='~/lernbuch/shared/lernweb/schreiben'; [ "$GOI" = noi ] && thu_muc='~/lernbuch/shared/lernweb/sprechen'
