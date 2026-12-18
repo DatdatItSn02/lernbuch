@@ -205,7 +205,7 @@ final class ChuyenDeViet
             $loi[] = "{$ma}: max_raw_points khác tổng điểm các phần.";
         }
 
-        if ($loi !== [] || $cap === null || ! is_int($tho)) {
+        if ($loi !== [] || $cap === null) {
             return ['dong' => null, 'phan' => [], 'loi' => $loi];
         }
 

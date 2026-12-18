@@ -36,12 +36,12 @@ it('chi tiết bộ: rubric có nhóm theo phần và nhóm cả bài, phần ch
 });
 
 it('B1: bốn nhóm ra thô 37,5/50, quy đổi 75; phần tự chấm thành đã luyện; danh sách có score; chấm lại ghi đè', function () {
-    tuCham(BO_B1, 1, ['p1_1' => 1, 'p1_2' => 0])->assertOk()->assertJsonPath('data.score', 10.0)->assertJsonPath('data.self.rated', 1);
+    tuCham(BO_B1, 1, ['p1_1' => 1, 'p1_2' => 0])->assertOk()->assertJsonPath('data.score', 10)->assertJsonPath('data.self.rated', 1);
     tuCham(BO_B1, 2, ['p2_1' => 0])->assertOk();
     tuCham(BO_B1, 3, ['p3_1' => 1])->assertOk()->assertJsonPath('data.score', 7.5);
     $r = tuCham(BO_B1, 0, ['all_1' => 2])->assertOk()->json('data');
     expect($r['self'])->toMatchArray(['raw' => 37.5, 'raw_max' => 50, 'scaled' => 75, 'scaled_max' => 100, 'complete' => true])
-        ->and($r['self']['all'])->toBe(['rating' => ['all_1' => 2], 'score' => 8.0]);
+        ->and($r['self']['all'])->toBe(['rating' => ['all_1' => 2], 'score' => 8]);
 
     $d = $this->getJson('/api/v1/noi/bo-de/'.BO_B1)->json('data');
     expect($d['parts'][0])->toMatchArray(['done' => true, 'rating' => ['p1_1' => 1, 'p1_2' => 0], 'self_score' => 10]);
