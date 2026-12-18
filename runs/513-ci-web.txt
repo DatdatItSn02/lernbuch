@@ -1,0 +1,52 @@
+workflow: ci  job: web  status: cancelled
+commit: 538a6a0c5a3800d3311e91e111f259dfbcdfdded  ref: work/du-lieu-de-en  run: 50306644260
+
+✔ Kiểm kiểu TypeScript
+✔ ESLint
+✔ npm audit (lỗ hổng mức cao của gói chạy trên trình duyệt)
+
+----- cuối log -----
+::group::Kiểm kiểu TypeScript
+✔ Kiểm kiểu TypeScript
+::endgroup::
+::group::ESLint
+✔ ESLint
+::endgroup::
+::group::npm audit (lỗ hổng mức cao của gói chạy trên trình duyệt)
+found 0 vulnerabilities
+✔ npm audit (lỗ hổng mức cao của gói chạy trên trình duyệt)
+::endgroup::
+::group::Vitest
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.1 [39m[90m/home/runner/work/lernbuch/lernbuch[39m
+
+ [32m✓[39m resources/js/app/screens/Hoc.test.tsx [2m([22m[2m30 tests[22m[2m)[22m[33m 2490[2mms[22m[39m
+   [32m✓[39m Học: phiên flashcard từ máy chủ [2m(22)[22m
+     [33m[2m✓[22m[39m còn thẻ ôn mà hết từ mới thì mời Ôn tiếp; thẻ Quên quay lại tối đa 2 lần nhưng chỉ lượt đầu được gửi[33m 311[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/luyenTap/LuyenTap.test.tsx [2m([22m[2m18 tests[22m[2m)[22m[33m 2913[2mms[22m[39m
+   [32m✓[39m Ngữ pháp [2m(6)[22m
+     [33m[2m✓[22m[39m danh sách theo cấp và chương; chương 9 chỉ có tên; bài không chương ở phần Tra cứu, chuyên đề riêng; số câu bài tập[33m 381[2mms[22m[39m
+   [32m✓[39m Bảng động từ [2m(1)[22m
+     [33m[2m✓[22m[39m danh sách; mở bảng chia; tìm, lọc động từ tách; hiện thêm trang sau[33m 399[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/offline.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 114[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/Goi.test.tsx [2m([22m[2m26 tests[22m[2m)[22m[33m 1233[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/CaiDat.test.tsx [2m([22m[2m27 tests[22m[2m)[22m[33m 7229[2mms[22m[39m
+   [32m✓[39m Cài đặt: phần tài khoản [2m(6)[22m
+     [33m[2m✓[22m[39m chọn mục tiêu và trình độ: gửi lên tài khoản, báo đã lưu[33m 558[2mms[22m[39m
+     [33m[2m✓[22m[39m tên để trống thì báo ngay, không gửi; máy chủ từ chối thì hiện lỗi của máy chủ[33m 415[2mms[22m[39m
+   [32m✓[39m Cài đặt: phần Gói (G4 tuần 2) [2m(3)[22m
+     [33m[2m✓[22m[39m lỗi: bản lưu cũ thiếu plan thì không có phần Gói[33m 3085[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/hoc/PhienLuyen.test.tsx [2m([22m[2m18 tests[22m[2m)[22m[33m 4338[2mms[22m[39m
+   [32m✓[39m Quiz [2m(6)[22m
+     [33m[2m✓[22m[39m chọn bằng phím 1–4; sai thì thẻ quay lại để luyện nhưng chỉ lượt đầu được tính; tổng kết đúng số[33m 372[2mms[22m[39m
+   [32m✓[39m Đặt câu [2m(3)[22m
+     [33m[2m✓[22m[39m chưa đủ chữ thì chưa kiểm được; Xem đáp án là Quên[33m 1539[2mms[22m[39m
+   [32m✓[39m Ghép cặp và Hỗn hợp [2m(3)[22m
+     [33m[2m✓[22m[39m Ghép cặp: nối đúng thì khoá cặp; thẻ từng nối sai là Khó; xong vòng thì tổng kết[33m 1464[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/nghe/Nghe.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 2511[2mms[22m[39m
+   [32m✓[39m Nghe chép chính tả: danh sách [2m(12)[22m
+     [33m[2m✓[22m[39m G5 tuần 4 phần C: không có ai_transcribe thì không có nút; hỏi hết 36 lần thì báo chép lâu và dừng hỏi[33m 1009[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/nghe/ChepChinhTa.test.tsx [2m([22m[2m14 tests[22m[2m)[22m[33m 1812[2mms[22m[39m
+   [32m✓[39m Chép chính tả [2m(14)[22m
+     [33m[2m✓[22m[39m lời thoại không có trong trang trước khi kiểm; Enter kiểm tra, hiện nhãn từng mảnh và tóm tắt; Enter lần nữa sang câu tiếp[33m 335[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/ai/ChamPhatAm.test.tsx [2m([22m[2m20 tests[22m[2m)[22m[33m 593[2mms[22m[39m
