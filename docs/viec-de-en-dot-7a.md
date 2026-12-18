@@ -16,15 +16,15 @@ Viết 18/12/2026 cho Opus. Lộ trình: `docs/lo-trinh-de-en.md` (đợt 7). Nh
 
 | # | Việc | Sửa | Đọc làm mẫu | Test |
 | --- | --- | --- | --- | --- |
-| 0 | `git fetch -q origin && git rebase origin/main`; sửa dòng của mình trong `docs/phoi-hop.md` (đang làm đợt 7a; file giữ thêm ở mục 8) | `docs/phoi-hop.md` | | |
-| 1 | A: migration, `schema.sql` | `database/migrations/2027_06_01_000001_bai_nghe_khoa_hoc.php` (mới), `database/sql/schema.sql` (bốn bảng, sửa tại chỗ như đợt 8) | `2027_05_25_000001_de_luyen_chung_chi.php` | CI (so schema, `down`) |
-| 2 | B: lớp thuần tách lời thoại. **Đẩy lần 1** | `app/Support/NhapLernweb/ChuyenLoiThoai.php` (mới) | `ChuyenDuLieuNoi::luot` (cách trả `{…, loi}`) | `tests/Unit/ChuyenLoiThoaiLernwebTest.php` |
-| 3 | C: gói `nghe` | `app/Support/NhapLernweb/GoiNghe.php` (mới), `NhapLernweb.php` (dòng 13, 14), `GhiBang.php` (dòng 14: `COT_NGAY` thêm `listening_clips`), `app/Console/Commands/NhapLernweb.php` (dòng 15, 24), `.github/workflows/nhap-lernweb.yml` (dòng 15) | `GoiViet::ghiDeLuyen` (đồng bộ dòng con theo `(cha, sort)`), `GoiNoi::chay` (khung một gói) | `tests/Feature/NhapLernwebNgheTest.php` |
-| 4 | D: hai lệnh âm thanh và script im lặng. **Đẩy lần 2** | `app/Console/Commands/{NgheCanTao,NgheDangKy}.php` (mới), `tools/audio/bai_nghe_im_lang.py` (mới), `.github/scripts/php-checks.sh` (dòng 52) | `AudioCanTao.php`, `AudioDangKy.php` | `tests/Feature/NgheAmThanhLenhTest.php`, `tools/audio/test_bai_nghe.py` |
-| 5 | E: API | `app/Support/Nghe/BaiNghe.php` (32, 154), `app/Support/LuyenTap/BaiTap.php` (266 đến 271, 334), `app/Support/KhoaHocChuong.php` (144 đến 170) | | thêm vào `NgheApiTest.php`, `KhoaHocApiTest.php`, test API bài tập đang kiểm `set.script` (`grep -rn "set_script\|'script'" tests/Feature`) |
-| 6 | F: app. **Đẩy lần 3** | `lib/{nghe,baiTap,khoaHoc}.ts`, `screens/luyenTap/{LamBai,ChayBai}.tsx` (112; 59, 377 đến 381), `screens/khoaHoc/PhanKhoaHoc.tsx` (139 đến 146), `screens/nghe/LoiThoai.tsx` (204, 256), `i18n/{vi,en}.ts` | | thêm vào `luyenTap/CauMo.test.tsx`, `nghe/LoiThoai.test.tsx`, `khoaHoc/KhoaHoc.test.tsx` |
-| 7 | G: quản trị, tài khoản thử 44, test trình duyệt | `app/Filament/Resources/BaiNghes/BaiNgheResource.php`, `database/seeders/NguoiHocThuSeeder.php` (47, sau 127, 244), `tests/Feature/NguoiHocThuSeederTest.php` (35 đến 37: 88 → 90), `.github/scripts/web-checks.sh` (dòng 26), `tests/e2e/nghe-khoa-hoc.spec.ts` (mới) | `tests/e2e/khoa-hoc.spec.ts` (80 dòng) | `BaiNgheQuanTriTest.php` |
-| 8 | Đếm trên dữ liệu thật (mục 7), tài liệu (mục 8). **Đẩy lần 4**, báo người dùng (mục 9) | | | |
+| 0 | ✅ `git fetch -q origin && git rebase origin/main`; sửa dòng của mình trong `docs/phoi-hop.md` (đang làm đợt 7a; file giữ thêm ở mục 8) | `docs/phoi-hop.md` | | |
+| 1 | ✅ A: migration, `schema.sql` | `database/migrations/2027_06_01_000001_bai_nghe_khoa_hoc.php` (mới), `database/sql/schema.sql` (bốn bảng, sửa tại chỗ như đợt 8) | `2027_05_25_000001_de_luyen_chung_chi.php` | CI (so schema, `down`) |
+| 2 | ✅ B: lớp thuần tách lời thoại. **Đẩy lần 1** | `app/Support/NhapLernweb/ChuyenLoiThoai.php` (mới) | `ChuyenDuLieuNoi::luot` (cách trả `{…, loi}`) | `tests/Unit/ChuyenLoiThoaiLernwebTest.php` |
+| 3 | ✅ C: gói `nghe` | `app/Support/NhapLernweb/GoiNghe.php` (mới), `NhapLernweb.php` (dòng 13, 14), `GhiBang.php` (dòng 14: `COT_NGAY` thêm `listening_clips`), `app/Console/Commands/NhapLernweb.php` (dòng 15, 24), `.github/workflows/nhap-lernweb.yml` (dòng 15) | `GoiViet::ghiDeLuyen` (đồng bộ dòng con theo `(cha, sort)`), `GoiNoi::chay` (khung một gói) | `tests/Feature/NhapLernwebNgheTest.php` |
+| 4 | ✅ D: hai lệnh âm thanh và script im lặng. **Đẩy lần 2** | `app/Console/Commands/{NgheCanTao,NgheDangKy}.php` (mới), `tools/audio/bai_nghe_im_lang.py` (mới), `.github/scripts/php-checks.sh` (dòng 52) | `AudioCanTao.php`, `AudioDangKy.php` | `tests/Feature/NgheAmThanhLenhTest.php`, `tools/audio/test_bai_nghe.py` |
+| 5 | ✅ E: API | `app/Support/Nghe/BaiNghe.php` (32, 154), `app/Support/LuyenTap/BaiTap.php` (266 đến 271, 334), `app/Support/KhoaHocChuong.php` (144 đến 170) | | thêm vào `NgheApiTest.php`, `KhoaHocApiTest.php`, test API bài tập đang kiểm `set.script` (`grep -rn "set_script\|'script'" tests/Feature`) |
+| 6 | ✅ F: app. **Đẩy lần 3** | `lib/{nghe,baiTap,khoaHoc}.ts`, `screens/luyenTap/{LamBai,ChayBai}.tsx` (112; 59, 377 đến 381), `screens/khoaHoc/PhanKhoaHoc.tsx` (139 đến 146), `screens/nghe/LoiThoai.tsx` (204, 256), `i18n/{vi,en}.ts` | | thêm vào `luyenTap/CauMo.test.tsx`, `nghe/LoiThoai.test.tsx`, `khoaHoc/KhoaHoc.test.tsx` |
+| 7 | ✅ G: quản trị, tài khoản thử 44, test trình duyệt | `app/Filament/Resources/BaiNghes/BaiNgheResource.php`, `database/seeders/NguoiHocThuSeeder.php` (47, sau 127, 244), `tests/Feature/NguoiHocThuSeederTest.php` (35 đến 37: 88 → 90), `.github/scripts/web-checks.sh` (dòng 26), `tests/e2e/nghe-khoa-hoc.spec.ts` (mới) | `tests/e2e/khoa-hoc.spec.ts` (80 dòng) | `BaiNgheQuanTriTest.php` |
+| 8 | ✅ Đếm trên dữ liệu thật (mục 7), tài liệu (mục 8). **Đẩy lần 4**, báo người dùng (mục 9) | | | |
 
 **Không làm đợt này:** tạo âm thanh thật và workflow tạo âm thanh (đợt 7b, sau quyết định 8); chọn giọng cho 161 tên người nói; âm thanh cho 7.000 câu đọc theo (7b); thêm `type`, `items` vào `listening_questions` (488 câu hỏi nghe của khoá học đã nằm trong bộ bài tập từ đợt 2, không chép sang bảng thứ hai); bài thi thử trong `appendix` (đợt 8b); đổi cách chấm chép chính tả; phát bằng giọng của trình duyệt cho bài nghe chưa có file (bài chưa có file thì giữ nháp).
 
@@ -135,3 +135,10 @@ Test `NgheAmThanhLenhTest`: `can-tao` in đúng bài thiếu file, không in bà
 ## Ghi chú khi làm
 
 (Opus ghi ở đây những chỗ làm khác file này và lý do.)
+
+- Mục 1.3 đếm lại trên dữ liệu thật bằng chính `ChuyenLoiThoai` (script ở `/tmp`, chỉ in số): khớp đủ, 0 lỗi: 288 bài (216 + 72), 3.317 lượt, 12 lượt tách, 3.329 câu, ít nhất 1 nhiều nhất 21 câu một bài, 0 câu quá 400, 161 người nói, bản dịch dài nhất 364, 339.988 ký tự tiếng Đức.
+- Mục 4, ý 2: `access_tier` của bài nghe lấy theo chương (không cố định 2), để chương mở cho gói Free thì bài nghe của chương cũng mở.
+- Mục 4, ý 4: báo cáo có thêm hai mục ghi `noi_khoi`, `noi_bo` (số khối, bộ được nối hoặc giữ nguyên) để chạy lại thấy 0 thay đổi.
+- Mục 6: trình phát của bộ đặt ở `ChayBai` (ngoài `MotCau`), vì `MotCau` có `key` theo từng câu nên đặt bên trong sẽ dựng lại và dừng âm thanh khi sang câu kế.
+- Mục 7: quản trị bài nghe đổi ô và bộ lọc cấp từ `NguPhapResource::CAP` (A1 đến B2) sang `NoiDung::CAP` (tới C2), vì bài nhập có cấp C1, C2.
+- Giới hạn còn lại: sửa lời thoại của bài nhập ở Quản trị → Bài nghe sẽ ghi lại câu bằng `BaiNghe::ghiLoiThoai` và mất người nói, bản dịch (giữ nguyên lời thoại thì không mất). Chạy lại gói `nghe` (khi bài chưa có file) sẽ điền lại.

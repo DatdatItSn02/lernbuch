@@ -366,6 +366,11 @@ Nhắn Claude. Việc xoá dữ liệu mẫu trên web chưa làm.
 2. Mở một bộ đề ở "Bộ đề nói", bấm "Tự chấm phần này" ở từng phần và chấm nhóm "cả bài" ở cuối trang; chấm đủ thì có điểm quy đổi.
 3. Điểm quy đổi là ước lượng để luyện tập, không phải điểm thi thật.
 
+## 62. Dựng bài nghe từ khoá học (sau khi các đợt Đức–Anh lên web, sau khi đã nhập gói `khoa-hoc`)
+
+1. GitHub → Actions → `nhap-lernweb`: `goi` = `nghe`, `che_do` = `chay-thu`. So số với `docs/nhap-noi-dung.md` (gói `nghe`): 288 bài nghe, 3.329 câu, 0 lỗi. Rồi chạy lại với `ghi`. Không cần tải file nào lên.
+2. Bài nghe ở dạng nháp, **người học chưa thấy** cho tới đợt 7b (tạo âm thanh bằng giọng bạn chọn).
+
 ## Nhắc thêm
 
 - Giao diện đăng nhập trên web thật vẫn đang tắt tạm theo yêu cầu của bạn (khách vào thẳng bằng tài khoản xem thử); bật lại theo mục 10.
