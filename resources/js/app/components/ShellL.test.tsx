@@ -73,6 +73,7 @@ describe('khung giao diện L', () => {
         ['/de-luyen', 'Luyện tập'],
         ['/tu/abc', 'Chủ đề'],
         ['/lo-trinh/2', 'Hôm nay'],
+        ['/khoa-hoc/K01/S01', 'Hôm nay'],
     ])('%s: mục %s sáng ở cả hai thanh', (duong, muc) => {
         ve(duong);
         for (const nav of thanh()) expect(dangSang(nav)).toEqual([muc]);
