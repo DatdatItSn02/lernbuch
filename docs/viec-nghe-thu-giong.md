@@ -1,5 +1,7 @@
 # Nghe thử giọng đọc trước khi tạo âm thanh
 
+**Tạm hoãn (người dùng 18/12, 22:40): hiện tại ưu tiên giọng có sẵn (giọng trình duyệt), chưa cần tạo file giọng đọc. Chỉ làm việc này khi người dùng muốn tạo file âm thanh.**
+
 Viết 18/12/2026 cho Opus. **Người dùng yêu cầu 18/12: trước khi tạo bất kỳ âm thanh mới nào, người dùng phải được nghe thử các loại giọng và tự chọn; mục tiêu là một giọng tự nhiên nhất có thể.** Đợt 6 (câu đọc theo) và đợt 7 (bài nghe, hội thoại) không được tạo âm thanh khi người dùng chưa chọn.
 
 Việc này nhỏ, không phụ thuộc đợt 5: làm lúc nào cũng được, nên làm sớm vì người dùng cần thời gian nghe. Nhánh `work/du-lieu-de-en`. Không đưa lên `main`. Không tạo âm thanh cho nội dung thật, không ghi gì lên web thật.
