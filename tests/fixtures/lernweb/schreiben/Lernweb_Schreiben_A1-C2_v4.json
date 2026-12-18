@@ -1,0 +1,478 @@
+{
+ "schema_version": "4.2.0",
+ "rubrics": [
+  {
+   "id": "G-B1-P1",
+   "certificate": "Goethe-Zertifikat B1",
+   "part": 1,
+   "source_url": "https://example.org/b1",
+   "max_points": 20,
+   "score_multiplier": 1,
+   "zero_rule": {
+    "criterion_id": "fulfillment",
+    "band": "E",
+    "task_points": 0
+   },
+   "eligibility_rules": {
+    "off_topic": true,
+    "word_count_below": 40,
+    "set_criterion_id": "fulfillment",
+    "set_band": "E"
+   },
+   "criteria": [
+    {
+     "id": "fulfillment",
+     "name_de": "Erfüllung",
+     "bands": [
+      {
+       "band": "A",
+       "points": 10,
+       "descriptor_en": "Level A"
+      },
+      {
+       "band": "B",
+       "points": 7.5,
+       "descriptor_en": "Level B"
+      },
+      {
+       "band": "C",
+       "points": 5.0,
+       "descriptor_en": "Level C"
+      },
+      {
+       "band": "D",
+       "points": 2.5,
+       "descriptor_en": "Level D"
+      },
+      {
+       "band": "E",
+       "points": 0,
+       "descriptor_en": "Level E"
+      }
+     ]
+    },
+    {
+     "id": "coherence",
+     "name_de": "Kohärenz",
+     "bands": [
+      {
+       "band": "A",
+       "points": 10,
+       "descriptor_en": "Level A"
+      },
+      {
+       "band": "B",
+       "points": 7.5,
+       "descriptor_en": "Level B"
+      },
+      {
+       "band": "C",
+       "points": 5.0,
+       "descriptor_en": "Level C"
+      },
+      {
+       "band": "D",
+       "points": 2.5,
+       "descriptor_en": "Level D"
+      },
+      {
+       "band": "E",
+       "points": 0,
+       "descriptor_en": "Level E"
+      }
+     ]
+    }
+   ],
+   "scoring_status": "x",
+   "source_checked_date": "2026-12-01"
+  },
+  {
+   "id": "G-A1-P2",
+   "certificate": "Goethe-Zertifikat A1",
+   "part": 2,
+   "source_url": "https://example.org/a1",
+   "max_points": 10,
+   "score_multiplier": 1,
+   "zero_rule": null,
+   "criteria": [
+    {
+     "id": "content_point",
+     "name_de": "Inhaltspunkt",
+     "repeat_per_required_content": true,
+     "items": 3,
+     "bands": [
+      {
+       "band": "A",
+       "points": 3,
+       "descriptor_en": "full"
+      },
+      {
+       "band": "B",
+       "points": 1.5,
+       "descriptor_en": "part"
+      },
+      {
+       "band": "C",
+       "points": 0,
+       "descriptor_en": "none"
+      }
+     ]
+    },
+    {
+     "id": "communication",
+     "name_de": "Kommunikation",
+     "bands": [
+      {
+       "band": "A",
+       "points": 1,
+       "descriptor_en": "ok"
+      },
+      {
+       "band": "B",
+       "points": 0.5,
+       "descriptor_en": "part"
+      },
+      {
+       "band": "C",
+       "points": 0,
+       "descriptor_en": "no"
+      }
+     ]
+    }
+   ],
+   "scoring_status": "x",
+   "source_checked_date": "2026-12-01"
+  },
+  {
+   "id": "G-A1-P1",
+   "certificate": "Goethe-Zertifikat A1",
+   "part": 1,
+   "source_url": "https://example.org/a1",
+   "max_points": 5,
+   "score_multiplier": 1,
+   "zero_rule": null,
+   "assessment_mode": "structured_key",
+   "criteria": [
+    {
+     "id": "field_accuracy",
+     "name_de": "Feld",
+     "repeat_per_item": true,
+     "items": 5,
+     "bands": [
+      {
+       "band": "full",
+       "points": 1,
+       "descriptor_en": "right"
+      },
+      {
+       "band": "none",
+       "points": 0,
+       "descriptor_en": "wrong"
+      }
+     ]
+    }
+   ],
+   "scoring_status": "x",
+   "source_checked_date": "2026-12-01"
+  },
+  {
+   "id": "G-C2-P1",
+   "certificate": "Goethe-Zertifikat C2",
+   "part": 1,
+   "source_url": "https://example.org/c2",
+   "max_points": 4,
+   "score_multiplier": 1,
+   "zero_rule": null,
+   "assessment_mode": "semantic_rewriting",
+   "criteria": [
+    {
+     "id": "rewrite_accuracy",
+     "name_de": "Umformung",
+     "repeat_per_item": true,
+     "items": 2,
+     "bands": [
+      {
+       "band": "A",
+       "points": 2,
+       "descriptor_en": "right"
+      },
+      {
+       "band": "B",
+       "points": 1,
+       "descriptor_en": "half"
+      },
+      {
+       "band": "C",
+       "points": 0,
+       "descriptor_en": "wrong"
+      }
+     ]
+    }
+   ],
+   "scoring_status": "x",
+   "source_checked_date": "2026-12-01"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "GOETHE-A1-NEW-01",
+   "level": "A1",
+   "title": "Nachricht an Tom",
+   "prompt_de": "Sie wollen mit Tom ins Kino gehen.\nSchreiben Sie eine kurze Nachricht.",
+   "task_type": "Teil 2",
+   "certificate": "Goethe-Zertifikat A1",
+   "part": 2,
+   "rubric_id": "G-A1-P2",
+   "max_points": 10,
+   "word_target": {
+    "approx": 30
+   },
+   "required_content_de": [
+    "Wann?",
+    "Welcher Film?",
+    "Wo treffen?"
+   ],
+   "runtime_grading_mode": "ai_rubric"
+  },
+  {
+   "id": "GOETHE-B1-NEW-01",
+   "level": "B1",
+   "title": "Forum: Sport",
+   "prompt_de": "Schreiben Sie im Forum Ihre Meinung zum Sport.",
+   "task_type": "Teil 1 Forum",
+   "certificate": "Goethe-Zertifikat B1",
+   "part": 1,
+   "rubric_id": "G-B1-P1",
+   "max_points": 20,
+   "word_target": {
+    "min": 60,
+    "max": 80
+   },
+   "required_content_de": [
+    "Meinung",
+    "Beispiel"
+   ],
+   "runtime_grading_mode": "ai_rubric"
+  },
+  {
+   "id": "GOETHE-A1-NEW-02",
+   "level": "A1",
+   "title": "Anmeldung Sprachkurs",
+   "prompt_de": "Herr Lang meldet sich zum Kurs an. Füllen Sie das Formular aus.",
+   "task_type": "Teil 1",
+   "certificate": "Goethe-Zertifikat A1",
+   "part": 1,
+   "rubric_id": "G-A1-P1",
+   "max_points": 5,
+   "word_target": null,
+   "required_content_de": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e"
+   ],
+   "runtime_grading_mode": "local_structured_key",
+   "items": [
+    {
+     "id": "1",
+     "field_de": "Vorname",
+     "answer_key_de": "Peter"
+    },
+    {
+     "id": "2",
+     "field_de": "Familienname",
+     "answer_key_de": "Lang"
+    },
+    {
+     "id": "3",
+     "field_de": "Geburtsdatum",
+     "answer_key_de": "5.3.1990"
+    },
+    {
+     "id": "4",
+     "field_de": "Telefonnummer",
+     "answer_key_de": "030 12345"
+    },
+    {
+     "id": "5",
+     "field_de": "Wohnort",
+     "answer_key_de": "Bonn"
+    }
+   ]
+  },
+  {
+   "id": "GOETHE-C2-NEW-01",
+   "level": "A1",
+   "title": "Umformung: Alltag",
+   "prompt_de": "Formen Sie die Sätze mit dem Wort in Klammern um.",
+   "task_type": "Aufgabe 1 Umformung",
+   "certificate": "Goethe-Zertifikat C2",
+   "part": 1,
+   "rubric_id": "G-C2-P1",
+   "max_points": 4,
+   "word_target": null,
+   "required_content_de": [],
+   "runtime_grading_mode": "self_review_with_reference_examples",
+   "items": [
+    {
+     "id": "1",
+     "sentence_de": "Er kam zu spät.",
+     "keyword_de": "Verspätung",
+     "sample_de": "Er kam mit Verspätung.",
+     "grading_checks": [
+      {
+       "id": "meaning",
+       "points": 1,
+       "description_en": "Same meaning"
+      },
+      {
+       "id": "form",
+       "points": 1,
+       "description_en": "Correct form"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "sentence_de": "Sie hat mir geholfen.",
+     "keyword_de": "Hilfe",
+     "sample_de": "Sie hat mir Hilfe geleistet.",
+     "grading_checks": [
+      {
+       "id": "meaning",
+       "points": 1,
+       "description_en": "Same meaning"
+      },
+      {
+       "id": "form",
+       "points": 1,
+       "description_en": "Correct form"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "model_answers": {
+  "GOETHE-A1-NEW-01": {
+   "model_answer_de": "Musterantwort für Nachricht an Tom.",
+   "model_word_count": 5,
+   "role": "reference_only"
+  },
+  "GOETHE-B1-NEW-01": {
+   "model_answer_de": "Musterantwort für Forum: Sport.",
+   "model_word_count": 5,
+   "role": "reference_only"
+  },
+  "GOETHE-A1-NEW-02": {
+   "model_answer_de": "Musterantwort für Anmeldung Sprachkurs.",
+   "model_word_count": 5,
+   "role": "reference_only"
+  },
+  "GOETHE-C2-NEW-01": {
+   "model_answer_de": "Musterantwort für Umformung: Alltag.",
+   "model_word_count": 5,
+   "role": "reference_only"
+  }
+ },
+ "mock_sets": [],
+ "translation_tasks": [
+  {
+   "id": "TR-A1-001",
+   "level": "A1",
+   "mode": "translation",
+   "topic": "Familie",
+   "prompt_en": "My brother is tall.",
+   "answer_de": "Mein Bruder ist groß.",
+   "accepted_answers_de": [
+    "Mein Bruder ist groß.",
+    "Mein Bruder ist gross."
+   ],
+   "grammar_focus": [
+    "x"
+   ],
+   "grading_mode": "local_answer_match"
+  },
+  {
+   "id": "TR-A1-002",
+   "level": "A1",
+   "mode": "translation",
+   "topic": "Familie",
+   "prompt_en": "We live in Bonn.",
+   "answer_de": "Wir wohnen in Bonn.",
+   "accepted_answers_de": [
+    "Wir wohnen in Bonn.",
+    "Wir leben in Bonn."
+   ],
+   "grammar_focus": [
+    "x"
+   ],
+   "grading_mode": "local_answer_match"
+  },
+  {
+   "id": "TR-A1-003",
+   "level": "A1",
+   "mode": "translation",
+   "topic": "Familie",
+   "prompt_en": "Her name is Anna.",
+   "answer_de": "Sie heißt Anna.",
+   "accepted_answers_de": [
+    "Sie heißt Anna.",
+    "Ihr Name ist Anna."
+   ],
+   "grammar_focus": [
+    "x"
+   ],
+   "grading_mode": "local_answer_match"
+  },
+  {
+   "id": "TR-A1-004",
+   "level": "A1",
+   "mode": "translation",
+   "topic": "Essen",
+   "prompt_en": "I drink coffee.",
+   "answer_de": "Ich trinke Kaffee.",
+   "accepted_answers_de": [
+    "Ich trinke Kaffee.",
+    "Ich trinke einen Kaffee."
+   ],
+   "grammar_focus": [
+    "x"
+   ],
+   "grading_mode": "local_answer_match"
+  },
+  {
+   "id": "TR-A1-005",
+   "level": "A1",
+   "mode": "translation",
+   "topic": "Essen",
+   "prompt_en": "The bread is fresh.",
+   "answer_de": "Das Brot ist frisch.",
+   "accepted_answers_de": [
+    "Das Brot ist frisch.",
+    "Das Brot ist frisch!"
+   ],
+   "grammar_focus": [
+    "x"
+   ],
+   "grading_mode": "local_answer_match"
+  },
+  {
+   "id": "TR-A1-006",
+   "level": "A1",
+   "mode": "translation",
+   "topic": "Essen",
+   "prompt_en": "We eat at noon.",
+   "answer_de": "Wir essen mittags.",
+   "accepted_answers_de": [
+    "Wir essen mittags.",
+    "Wir essen am Mittag."
+   ],
+   "grammar_focus": [
+    "x"
+   ],
+   "grading_mode": "local_answer_match"
+  }
+ ]
+}

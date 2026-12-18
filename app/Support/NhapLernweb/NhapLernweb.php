@@ -10,8 +10,8 @@ use RuntimeException;
  */
 final class NhapLernweb
 {
-    /** @var array<string, class-string<GoiTuVung|GoiKhoaHoc|GoiDoc>> */
-    public const GOI = ['tu-vung' => GoiTuVung::class, 'khoa-hoc' => GoiKhoaHoc::class, 'doc' => GoiDoc::class];
+    /** @var array<string, class-string<GoiTuVung|GoiKhoaHoc|GoiDoc|GoiViet>> */
+    public const GOI = ['tu-vung' => GoiTuVung::class, 'khoa-hoc' => GoiKhoaHoc::class, 'doc' => GoiDoc::class, 'viet' => GoiViet::class];
 
     /** @param  array{ghi: bool, ban_nhap: bool, nguon_ma: string|null}  $tuyChon */
     public static function chay(string $goi, string $thuMuc, array $tuyChon): BaoCao
