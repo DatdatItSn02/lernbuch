@@ -1569,7 +1569,7 @@ dat	pest	-	tests/Feature/NhapLernwebKhoaHocTest.php	chạy thử: đếm chươn
 dat	pest	-	tests/Feature/NhapLernwebKhoaHocTest.php	ghi: khoá học, chương, phần, khối, chương và bài ngữ pháp (h2 + md), bộ khoá học có ngữ cảnh và lời thoại
 dat	pest	-	tests/Feature/NhapLernwebKhoaHocTest.php	ghi: mỗi dạng câu chuyển đúng bảng C4
 dat	pest	-	tests/Feature/NhapLernwebKhoaHocTest.php	đã nhập từ vựng trước: chương, phần, khối từ vựng nối chủ đề; bài ngữ pháp nối chủ đề bài, không nhân đôi khi chạy lại
-hong	pest	-	tests/Feature/NhapLernwebKhoaHocTest.php	chạy lại: không tạo, không sửa; sửa một câu thì đúng một câu sửa; bỏ một câu thì chỉ báo, không xoá
+dat	pest	-	tests/Feature/NhapLernwebKhoaHocTest.php	chạy lại: không tạo, không sửa; sửa một câu thì đúng một câu sửa; bỏ một câu thì chỉ báo, không xoá
 dat	pest	-	tests/Feature/NhapLernwebKhoaHocTest.php	--ban-nhap ghi nháp; chạy lại không --ban-nhap thì xuất bản; nội dung đã xuất bản không bị kéo về nháp
 dat	pest	-	tests/Feature/NhapLernwebKhoaHocTest.php	file chương hỏng: mã 2; câu sai dạng hay thiếu đáp án: mã 1, không ghi gì
 dat	pest	-	tests/Feature/NhapLernwebKhoaHocTest.php	người học: trang bài ngữ pháp có bộ khoá học; phiên theo slug bộ có lời dặn, ngữ cảnh câu, ngữ cảnh bộ
@@ -1778,7 +1778,7 @@ dat	pest	-	tests/Feature/PushTest.php	404, 410, 403: xoá đăng ký, trả het;
 dat	pest	-	tests/Feature/PushTest.php	404, 410, 403: xoá đăng ký, trả het; 500, 429: trả loi, giữ đăng ký with data set "(429, 'loi', true)"
 dat	pest	-	tests/Feature/PushTest.php	lỗi mạng: loi, giữ đăng ký; host lạ: xoá, không gửi
 dat	pest	-	tests/Feature/PushTest.php	host được nhận: đúng bốn dịch vụ, chỉ https, không cổng, không đuôi giả
-hong	pest	-	tests/Feature/QuanTriKhoaHocTest.php	nhân viên nội dung: danh sách có chương, cấp C1; sửa tên và trạng thái lưu được; phần và khối hiện để xem
+dat	pest	-	tests/Feature/QuanTriKhoaHocTest.php	quản trị: danh sách có chương, cấp C1; sửa tên và trạng thái lưu được; phần và khối hiện để xem
 dat	pest	-	tests/Feature/QuanTriKhoaHocTest.php	tên tiếng Đức bắt buộc; số giờ quá 255 thì lỗi
 dat	pest	-	tests/Feature/QuanTriKhoaHocTest.php	người không có quyền sửa nội dung bị chặn
 dat	pest	-	tests/Feature/QuanTriNguoiHocTest.php	cần quyền xem người dùng; chỉ liệt kê người học (không có nhân viên), tìm theo email; không có trang tạo, sửa
