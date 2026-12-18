@@ -17,12 +17,12 @@ Viết 18/12/2026 cho Opus. Lộ trình: `docs/lo-trinh-de-en.md` (đợt 7, quy
 
 | # | Việc | Sửa | Đọc | Test |
 | --- | --- | --- | --- | --- |
-| 0 | `git fetch -q origin && git rebase origin/main`; sửa dòng của mình trong `docs/phoi-hop.md` (đang làm đợt 7b; file giữ ở mục 7) | `docs/phoi-hop.md` | | |
-| 1 | A: kiểu `tts` ở database, model, quản trị | migration mới (chỉ đổi chú thích cột `kind`), `schema.sql`, `app/Models/ListeningClip.php` (`KIEU`), `BaiNgheResource.php` (107 đến 116) | `2027_06_01_000001_bai_nghe_khoa_hoc.php` | `BaiNgheQuanTriTest.php` |
-| 2 | B: gói `nghe` ghi kiểu `tts` và xuất bản; `nghe-dang-ky` đổi sang `file`. **Đẩy lần 1** | `GoiNghe.php` (dòng 93, 156), `NgheDangKy.php`, `NgheCanTao.php` | | `NhapLernwebNgheTest.php`, `NgheAmThanhLenhTest.php` |
-| 3 | C: API | `BaiNghe.php` (`chiTiet` 290 đến 301, `tomTat` 214), `BaiTap.php` (`amThanhBo`), `KhoaHocChuong.php` (khối có `clip`) | | `NgheKhoaHocApiTest.php`, `NgheApiTest.php` |
-| 4 | D: máy phát giọng máy, trình phát, ba chỗ phát. **Đẩy lần 2** | `lib/speech.ts` (thêm), `lib/youtube.ts` (thêm `mayGiongMay`), `lib/nghe.ts` (`KieuBai` dòng 9), `components/nghe/TrinhPhat.tsx`, `components/nghe/DocLoiThoai.tsx` (mới), `screens/luyenTap/ChayBai.tsx` (655 đến 659), `screens/khoaHoc/PhanKhoaHoc.tsx` (139 đến 144), `lib/{baiTap,khoaHoc}.ts`, `i18n/{vi,en}.ts` | `lib/youtube.ts` 11 đến 36 (`MayPhat`), 120 đến 160 (`mayFile`); `screens/nghe/LoiThoai.tsx` 60 đến 130 | `lib/mayGiongMay.test.ts` (mới), `components/nghe/DocLoiThoai.test.tsx` (mới), thêm vào `TrinhPhat.test.tsx`, `CauMo.test.tsx`, `KhoaHoc.test.tsx`, `DocTheo.test.tsx` (mục 5) |
-| 5 | E: e2e, tài liệu (mục 7). **Đẩy lần 3**, báo người dùng (mục 8) | `tests/e2e/nghe-khoa-hoc.spec.ts`, `.github/scripts/web-checks.sh` (dòng 26) | | |
+| 0 | ✅ `git fetch -q origin && git rebase origin/main`; sửa dòng của mình trong `docs/phoi-hop.md` (đang làm đợt 7b; file giữ ở mục 7) | `docs/phoi-hop.md` | | |
+| 1 | ✅ A: kiểu `tts` ở database, model, quản trị | migration mới (chỉ đổi chú thích cột `kind`), `schema.sql`, `app/Models/ListeningClip.php` (`KIEU`), `BaiNgheResource.php` (107 đến 116) | `2027_06_01_000001_bai_nghe_khoa_hoc.php` | `BaiNgheQuanTriTest.php` |
+| 2 | ✅ B: gói `nghe` ghi kiểu `tts` và xuất bản; `nghe-dang-ky` đổi sang `file`. **Đẩy lần 1** | `GoiNghe.php` (dòng 93, 156), `NgheDangKy.php`, `NgheCanTao.php` | | `NhapLernwebNgheTest.php`, `NgheAmThanhLenhTest.php` |
+| 3 | ✅ C: API | `BaiNghe.php` (`chiTiet` 290 đến 301, `tomTat` 214), `BaiTap.php` (`amThanhBo`), `KhoaHocChuong.php` (khối có `clip`) | | `NgheKhoaHocApiTest.php`, `NgheApiTest.php` |
+| 4 | ✅ D: máy phát giọng máy, trình phát, ba chỗ phát. **Đẩy lần 2** | `lib/speech.ts` (thêm), `lib/youtube.ts` (thêm `mayGiongMay`), `lib/nghe.ts` (`KieuBai` dòng 9), `components/nghe/TrinhPhat.tsx`, `components/nghe/DocLoiThoai.tsx` (mới), `screens/luyenTap/ChayBai.tsx` (655 đến 659), `screens/khoaHoc/PhanKhoaHoc.tsx` (139 đến 144), `lib/{baiTap,khoaHoc}.ts`, `i18n/{vi,en}.ts` | `lib/youtube.ts` 11 đến 36 (`MayPhat`), 120 đến 160 (`mayFile`); `screens/nghe/LoiThoai.tsx` 60 đến 130 | `lib/mayGiongMay.test.ts` (mới), `components/nghe/DocLoiThoai.test.tsx` (mới), thêm vào `TrinhPhat.test.tsx`, `CauMo.test.tsx`, `KhoaHoc.test.tsx`, `DocTheo.test.tsx` (mục 5) |
+| 5 | ✅ E: e2e, tài liệu (mục 7). **Đẩy lần 3**, báo người dùng (mục 8) | `tests/e2e/nghe-khoa-hoc.spec.ts`, `.github/scripts/web-checks.sh` (dòng 26) | | |
 
 **Không làm đợt này:** tạo file âm thanh; chọn giọng cố định cho từng người nói qua tên (chỉ luân phiên theo thứ tự, mục 3); câu hỏi nghe thêm dạng; bài thi thử (đợt 8b); đổi cách chấm chép chính tả; phát giọng máy cho bài người học tự thêm (YouTube, file của họ).
 
@@ -94,3 +94,10 @@ Dùng `speechSynthesis` giả **có sẵn** ở `resources/js/test/fakeSpeech.ts
 ## Ghi chú khi làm
 
 (Opus ghi ở đây những chỗ làm khác file này và lý do.)
+
+- Mục 2: luật "bài giọng máy xuất bản phải có lời thoại" không cần thêm: ô lời thoại của quản trị đã bắt buộc với mọi kiểu bài.
+- Mục 3: thêm hàm dùng chung `BaiNghe::amThanh($ids)` cho khối khoá học và bộ câu hỏi (thay hai truy vấn riêng); bài kiểu `file` chưa có file thì không có mục, như trước.
+- Mục 4: máy phát đặt ở file riêng `lib/mayGiongMay.ts` (không đặt trong `lib/youtube.ts`) cho gọn; hằng `MOC_AO` ở đó khớp `BaiNghe::MOC_AO`.
+- Mục 4: màn nghe hiểu (`NgheHieu`, gọi `TrinhPhat` với `timed: false`) với bài giọng máy hiện nút "Nghe lời thoại" (`DocLoiThoai`) thay vì điều khiển của `<audio>`.
+- Mục 4: `DocLoiThoai` chỉ dựng lại máy khi nội dung lời thoại đổi (khoá theo chữ), để cha vẽ lại không ngắt giọng đang đọc.
+- Mục 2: `NgheAmThanhLenhTest` nhập gói `nghe` với `--ban-nhap` để giữ các ca "dang-ky xuất bản bài" của đợt 7a (gói giờ xuất bản bài giọng máy).

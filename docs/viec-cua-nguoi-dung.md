@@ -369,7 +369,7 @@ Nhắn Claude. Việc xoá dữ liệu mẫu trên web chưa làm.
 ## 62. Dựng bài nghe từ khoá học (sau khi các đợt Đức–Anh lên web, sau khi đã nhập gói `khoa-hoc`)
 
 1. GitHub → Actions → `nhap-lernweb`: `goi` = `nghe`, `che_do` = `chay-thu`. So số với `docs/nhap-noi-dung.md` (gói `nghe`): 288 bài nghe, 3.329 câu, 0 lỗi. Rồi chạy lại với `ghi`. Không cần tải file nào lên.
-2. Bài nghe ở dạng nháp, **người học chưa thấy** cho tới đợt 7b (tạo âm thanh bằng giọng bạn chọn).
+2. Bài nghe xuất bản ngay và đọc bằng giọng tiếng Đức có sẵn trên máy người học (Đức–Anh đợt 7b). Mở một bài trên Edge (Windows), Safari (iPhone) và Chrome (Android) để nghe thử giọng máy; máy nào báo "chưa có giọng tiếng Đức" thì cài giọng tiếng Đức trong cài đặt của máy.
 
 ## 63. Thử nhập nội dung tiếng Anh bằng file JSON (sau khi các đợt Đức–Anh lên web)
 
