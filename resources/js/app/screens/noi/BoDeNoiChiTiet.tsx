@@ -3,12 +3,13 @@ import { useId, useState } from "react";
 import { Link, useParams } from "react-router";
 import { Sheet } from "../../components/Shell";
 import { DangTai, LoiTai } from "../../components/TaiNoiDung";
-import { apiNoi, type BoDeChiTiet, type PhanBoDe } from "../../lib/noi";
+import { apiNoi, type BangThiNoi, type BoDeChiTiet, type KetQuaTuCham, type PhanBoDe, type TongTuCham } from "../../lib/noi";
 import { useApi } from "../../lib/useApi";
 import { useTitle } from "../../lib/useTitle";
 import { so, t, type Khoa } from "../../i18n";
 import { KhongThay } from "../KhongThay";
 import { KhoiNoi } from "./KhoiNoi";
+import { TuChamNhom } from "./TuChamNoi";
 
 const LE = "px-5 md:px-8";
 const HINH_THUC: Record<string, Khoa> = {
@@ -36,7 +37,13 @@ function TaiBo({ ma }: { ma: string }) {
                 {loi ? <LoiTai loi={loi} taiLai={taiLai} /> : <DangTai />}
             </Sheet>
         );
-    const b = duLieu.data;
+    return <Bo b={duLieu.data} />;
+}
+
+function Bo({ b }: { b: BoDeChiTiet }) {
+    // Đức–Anh đợt 8: tổng tự chấm cập nhật sau mỗi lần lưu một nhóm
+    const [tong, setTong] = useState<TongTuCham | undefined>(b.self);
+    const daLuu = (kq: KetQuaTuCham) => setTong(kq.self);
     const gio = [
         b.time.prep ? t("boDeNoi.chuanBi", { n: b.time.prep }) : null,
         b.time.exam ? t("boDeNoi.thi", { n: b.time.exam }) : null,
@@ -71,8 +78,15 @@ function TaiBo({ ma }: { ma: string }) {
                 </p>
             </div>
             {b.parts.map((p) => (
-                <Phan key={p.part} ma={b.code} p={p} />
+                <Phan
+                    key={p.part}
+                    ma={b.code}
+                    p={p}
+                    nhom={b.rubric?.groups.find((n) => n.part === p.part)?.criteria}
+                    daLuu={daLuu}
+                />
             ))}
+            {b.rubric && tong && <KetQuaTuChamBo ma={b.code} bang={b.rubric} tong={tong} daLuu={daLuu} />}
             {b.tasks.length > 0 && (
                 <section className={`border-t border-line ${LE} py-5`}>
                     <h2 className="text-title font-bold">
@@ -97,7 +111,17 @@ function TaiBo({ ma }: { ma: string }) {
     );
 }
 
-function Phan({ ma, p }: { ma: string; p: PhanBoDe }) {
+function Phan({
+    ma,
+    p,
+    nhom,
+    daLuu,
+}: {
+    ma: string;
+    p: PhanBoDe;
+    nhom?: BangThiNoi["groups"][number]["criteria"];
+    daLuu: (kq: KetQuaTuCham) => void;
+}) {
     const id = useId();
     const [xong, setXong] = useState(p.done);
     const [dang, setDang] = useState(false);
@@ -160,6 +184,74 @@ function Phan({ ma, p }: { ma: string; p: PhanBoDe }) {
             {loi && (
                 <p role="alert" className="text-danger-ink">
                     {loi}
+                </p>
+            )}
+            {nhom && nhom.length > 0 && (
+                <details className="mt-3">
+                    <summary className="lb-gap inline-flex min-h-11 cursor-pointer items-center font-semibold">
+                        {t("boDeNoi.tuChamPhan")}
+                    </summary>
+                    <div className="mt-2">
+                        <TuChamNhom
+                            ma={ma}
+                            part={p.part}
+                            criteria={nhom}
+                            rating={p.rating}
+                            score={p.self_score}
+                            daLuu={(kq) => {
+                                // máy chủ đã đánh dấu phần này là đã luyện
+                                setXong(true);
+                                daLuu(kq);
+                            }}
+                        />
+                    </div>
+                </details>
+            )}
+        </section>
+    );
+}
+
+function KetQuaTuChamBo({
+    ma,
+    bang,
+    tong,
+    daLuu,
+}: {
+    ma: string;
+    bang: BangThiNoi;
+    tong: TongTuCham;
+    daLuu: (kq: KetQuaTuCham) => void;
+}) {
+    const id = useId();
+    const caBai = bang.groups.find((n) => n.part === null)?.criteria;
+    return (
+        <section aria-labelledby={`${id}-kq`} className={`border-t border-line ${LE} py-5`}>
+            <h2 id={`${id}-kq`} className="text-title font-bold">
+                {t("boDeNoi.ketQuaTuCham")}
+            </h2>
+            {bang.guide && (
+                <p lang="en" className="mt-2 max-w-prose text-ink-2">
+                    {bang.guide}
+                </p>
+            )}
+            {caBai && caBai.length > 0 && (
+                <div className="mt-4">
+                    <h3 className="font-bold">{t("boDeNoi.caBai")}</h3>
+                    <div className="mt-2">
+                        <TuChamNhom ma={ma} part={0} criteria={caBai} rating={tong.all?.rating} score={tong.all?.score} daLuu={daLuu} />
+                    </div>
+                </div>
+            )}
+            <p className="mt-4 tabular-nums">{t("boDeNoi.daChamNhom", { n: so(tong.rated), m: so(tong.groups) })}</p>
+            <p className="mt-1 text-title font-bold tabular-nums">
+                {tong.complete
+                    ? t("boDeNoi.tongTuCham", { x: so(tong.raw), m: so(tong.raw_max), y: so(tong.scaled), n: so(tong.scaled_max) })
+                    : t("boDeNoi.chuaDuNhom")}
+            </p>
+            <p className="mt-1 text-label text-ink-2">{t("deLuyen.luyenTapThoi")}</p>
+            {bang.pass_rule && (
+                <p lang="en" className="mt-2 max-w-prose text-label text-ink-2">
+                    {bang.pass_rule}
                 </p>
             )}
         </section>

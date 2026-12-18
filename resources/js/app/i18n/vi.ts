@@ -1904,5 +1904,18 @@ export const vi = {
             length_note: 'Độ dài',
             note: 'Ghi chú chấm',
         },
+        // Đức–Anh đợt 8: tự chấm theo bảng điểm thi
+        tuChamPhan: 'Tự chấm phần này',
+        chonMuc: 'Chọn mức',
+        muc: 'Mức {b} · {x} điểm',
+        luuTuCham: 'Lưu điểm tự chấm',
+        diemNhom: 'Đã lưu: {x}/{m} điểm',
+        loiTuCham: 'Chưa lưu được điểm tự chấm. Thử lại sau.',
+        ketQuaTuCham: 'Kết quả tự chấm',
+        caBai: 'Tiêu chí chấm cả bài',
+        daChamNhom: 'Đã chấm {n}/{m} nhóm tiêu chí',
+        tongTuCham: 'Điểm thô {x}/{m} · quy đổi {y}/{n}',
+        chuaDuNhom: 'Chấm đủ mọi nhóm để có điểm quy đổi.',
+        daTuCham: 'tự chấm {x}/{m}',
     },
 };

@@ -73,9 +73,19 @@ export type Khoi =
     | { k: 'dialogue'; l: string; title?: string; turns: { s: string; t: string }[] }
     | { k: 'group'; l: string; title: string; b: Khoi[] };
 
-export type BoDeTomTat = { code: string; title: string; certificate: string; level: string | null; parts: number; done: number; locked?: true };
+export type BoDeTomTat = {
+    code: string;
+    title: string;
+    certificate: string;
+    level: string | null;
+    parts: number;
+    done: number;
+    locked?: true;
+    /** Đức–Anh đợt 8: có khi đã tự chấm đủ mọi nhóm. */
+    score?: { scaled: number; max: number };
+};
 
-export type PhanBoDe = { part: number; type: string; title: string; instructions: string; target_minutes: number | null; blocks: Khoi[]; sample: Khoi[]; done: boolean };
+export type PhanBoDe = { part: number; type: string; title: string; instructions: string; target_minutes: number | null; blocks: Khoi[]; sample: Khoi[]; done: boolean ; rating?: Record<string, number> | null; self_score?: number | null };
 
 export type BoDeChiTiet = {
     code: string;
@@ -85,7 +95,31 @@ export type BoDeChiTiet = {
     time: { prep: number | null; exam: number | null; mode: string | null };
     parts: PhanBoDe[];
     tasks: { id: number; title: string; level: string | null }[];
+    rubric?: BangThiNoi;
+    self?: TongTuCham;
 };
+
+/** Đức–Anh đợt 8: bảng điểm thi nói để tự chấm; nhóm part null là nhóm "cả bài" (gửi part 0). */
+export type TieuChiThi = { code: string; name: string; levels: { band: string; points: number }[] };
+export type BangThiNoi = {
+    code: string;
+    guide: string | null;
+    pass_rule: string | null;
+    raw_max: number;
+    scaled_max: number;
+    groups: { part: number | null; criteria: TieuChiThi[] }[];
+};
+export type TongTuCham = {
+    all: { rating: Record<string, number>; score: number } | null;
+    raw: number;
+    raw_max: number;
+    scaled: number;
+    scaled_max: number;
+    rated: number;
+    groups: number;
+    complete: boolean;
+};
+export type KetQuaTuCham = { part: number; rating: Record<string, number>; score: number; self: TongTuCham };
 
 /** "20–45 giây" hoặc "3–4 phút" (từ 60 giây trở lên tính phút). */
 export function chuThoiLuong(min: number, max: number): string {
@@ -107,6 +141,8 @@ export const apiNoi = {
     nopDai: (deId: number, transcript: string, seconds: number, de: ThanDe = {}) =>
         sauKhiGhi(api.gui<KetQuaNoi>(`/noi/${deId}/nop/dai`, { transcript, seconds, ...de })),
     danhDauPhan: (ma: string, so: number, done: boolean) => sauKhiGhi(api.sua<{ data: { done: boolean } }>(`/noi/bo-de/${ma}/phan/${so}/xong`, { done })),
+    tuCham: (ma: string, part: number, ratings: Record<string, number>) =>
+        sauKhiGhi(api.sua<{ data: KetQuaTuCham }>(`/noi/bo-de/${ma}/tu-cham`, { part, ratings })),
 };
 
 /** Từ cần luyện phát âm: điểm dưới 60 hoặc có lỗi; bỏ trùng (không phân biệt hoa thường), tối đa 12. */

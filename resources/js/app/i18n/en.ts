@@ -1906,5 +1906,18 @@ export const en: TuDien = {
             length_note: 'Length',
             note: 'Assessment note',
         },
+        // Đức–Anh đợt 8: self-scoring with the exam scale
+        tuChamPhan: 'Score this part yourself',
+        chonMuc: 'Choose a band',
+        muc: 'Band {b} · {x} points',
+        luuTuCham: 'Save my score',
+        diemNhom: 'Saved: {x}/{m} points',
+        loiTuCham: 'Your score could not be saved. Try again later.',
+        ketQuaTuCham: 'Self-scoring result',
+        caBai: 'Criteria for the whole exam',
+        daChamNhom: 'Scored {n}/{m} criteria groups',
+        tongTuCham: 'Raw score {x}/{m} · converted {y}/{n}',
+        chuaDuNhom: 'Score every group to get a converted score.',
+        daTuCham: 'self-scored {x}/{m}',
     },
 };

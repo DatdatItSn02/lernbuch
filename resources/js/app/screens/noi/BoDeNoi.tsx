@@ -95,7 +95,12 @@ export default function BoDeNoi() {
                                                 }),
                                             ].join(" · ")}
                                             ketQua={
-                                                b.done > 0
+                                                b.score
+                                                    ? t("boDeNoi.daTuCham", {
+                                                          x: so(b.score.scaled),
+                                                          m: so(b.score.max),
+                                                      })
+                                                    : b.done > 0
                                                     ? t("boDeNoi.daLuyen", {
                                                           x: so(b.done),
                                                           n: so(b.parts),
