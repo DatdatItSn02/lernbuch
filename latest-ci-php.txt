@@ -1,5 +1,5 @@
 workflow: ci  job: php  status: cancelled
-commit: 97d55b87e55e4270cc6cec1f27ff7f0ef70c42ee  ref: work/du-lieu-de-en  run: 50256424845
+commit: 0e0f8342a97128edae41a567fefd8f7369ff3af8  ref: work/du-lieu-de-en  run: 50257622608
 
 ✘ Pint (định dạng code)
 ✔ composer audit (lỗ hổng đã biết của gói PHP)
@@ -12,431 +12,287 @@ commit: 97d55b87e55e4270cc6cec1f27ff7f0ef70c42ee  ref: work/du-lieu-de-en  run: 
 ✔ Sau khi xuống chỉ còn bảng migrations
 ✔ Migrate lên lại
 ✔ Seeder chạy hai lần không nhân đôi
-✔ test_schema.py (cấu trúc và tình huống)
-✔ Test công cụ so khớp và quy ước
-✔ Test trình kiểm file nhập
-✔ Test công cụ audio (giọng được dùng để bán, tên file theo hash)
-✔ Test công cụ tự kiểm G0, G1 (cả trường hợp lỗi)
-✔ Test script deploy trên máy chủ (quay lại, giữ bản, migration hỏng)
-✔ Test tạo .env cho alwaysdata (mật khẩu có ký tự đặc biệt)
-✔ Test công cụ cổng beta (kiểm từ ngoài, chấm ZAP)
-✘ Pest (database lernbuch_test)
-✔ Hiệu năng với dữ liệu cỡ thật (tạo phiên p95 < 150 ms, API khác < 200 ms)
-KẾT QUẢ: 18/21 bước đạt
-✘ lỗi: Pint (định dạng code)
-✘ lỗi: Larastan (phân tích tĩnh)
-✘ lỗi: Pest (database lernbuch_test)
 
 ----- cuối log -----
- thử, tài khoản thử và tài kho[39m[90m…[39m [90m0.06s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit dưới trần đăng ký được; đúng trần thì đăng ký bằng email bị chặn[39m[90m…[39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit đúng trần thì lần đầu vào bằng Google bị chặn; người đã có tài k[39m[90m…[39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit trần 0 không chặn[39m[90m                                                [39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit giuCho: hết chỗ thì không gọi việc tạo; trong lúc giữ chỗ, dòng[39m[90m… [39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit trang quản trị: quản trị cao nhất sửa trần, có nhật ký và dòng x[39m[90m…[39m [90m0.16s[39m  
+mysql: [Warning] Using a password on the command line interface can be insecure.
+mysql: [Warning] Using a password on the command line interface can be insecure.
+Máy chủ database: 11.4.14-MariaDB-ubu2404
+PHP 8.4.29 (cli) (built: Dec 15 2026 22:21:37) (NTS)
+::group::Pint (định dạng code)
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\TrangChuLTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit cookie giao diện L: trang chủ mới, có số liệu, dòng Bản, canonic[39m[90m…[39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit /en và /vi với cookie L: đúng tiếng[39m[90m                              [39m [90m0.06s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit đăng nhập bật, còn chỗ: Tạo tài khoản và Đăng nhập, không có Xem[39m[90m…[39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit đủ trần đăng ký: câu báo đủ chỗ thay nút Tạo tài khoản; vẫn có Đ[39m[90m…[39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit đăng nhập tắt (xem thử): Xem thử ngay vào app, không có link đăn[39m[90m…[39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit người học đã đăng nhập: Mở app học; khách xem thử không tính là[39m[90m… [39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit có file ảnh nền: đúng một ảnh, alt rỗng[39m[90m                          [39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit trang đăng nhập và trang công khai có lớp lb-dau, lb-logo, lb-vo[39m[90m…[39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit trang đăng nhập và trang công khai có lớp lb-dau, lb-logo, lb-vo[39m[90m…[39m [90m0.06s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit mọi chuỗi __() của trang chủ L có bản tiếng Anh[39m[90m                  [39m [90m0.03s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit có ảnh của ngày: ảnh nền ba cỡ, điểm giữ, danh sách từ tiếng Đức[39m[90m…[39m [90m0.05s[39m  
+  ............................................................................
+  ............................................................................
+  .⨯..........................................................................
+  ............................................................................
+  ............................................................................
+  ............................................................................
+  ............................................................................
+  ............................................................................
+  ............................................................................
+  ............................................................................
+  ............................................................
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\TrangChuTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit hai tiếng: câu chính, năm điểm, dòng beta, link pháp lý và dòng[39m[90m… [39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit hai tiếng: câu chính, năm điểm, dòng beta, link pháp lý và dòng[39m[90m… [39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit đăng nhập bật, còn chỗ: nút Tạo tài khoản và Đăng nhập, không có[39m[90m…[39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit đủ trần: không có nút Tạo tài khoản mà có câu báo đủ chỗ; vẫn có[39m[90m…[39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit đang xem thử: chỉ có nút Xem thử ngay vào app, không có Tạo tài[39m[90m… [39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit người học đã đăng nhập thấy Mở app học; khách xem thử không tính[39m[90m…[39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit số liệu đếm từ database (chỉ nội dung đã xuất bản, không tính th[39m[90m…[39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit robots.txt do máy chủ dựng: cho dò trang công khai, chặn /admin,[39m[90m…[39m [90m0.03s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit trang chủ theo tiếng: /vi, /en đúng tiếng dù cookie khác; canoni[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit trang chủ theo tiếng: người học đã đăng nhập không bị đổi cookie[39m[90m…[39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit link "Xem ngữ pháp" ở trang chủ chỉ có khi trang công khai bật[39m[90m   [39m [90m0.05s[39m  
+  ──────────────────────────────────────────────────────────────────── Laravel  
+    FAIL   .......................................... 820 files, 1 style issue  
+  ⨯ app/Support/Noi/DocTheo.php unary_operator_spaces, not_operator_with_succe  
+  @@ -4,8 +4,8 @@
+   
+   use App\Http\Middleware\KhachXemThu;
+   use App\Models\User;
+  +use App\Support\Ai\TuChoiAi;
+   use App\Support\AmThanh;
+  -use App\Support\Ai\TuChoiAi;
+   use App\Support\Doc\BaiDoc;
+   use App\Support\Goi\Goi;
+   use App\Support\KhoaHocChuong;
+  
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\TrangLoiTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit đường dẫn không có: trang 404 tiếng Việt có khung Lernbuch, nút[39m[90m… [39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit cookie tiếng Anh: trang 404 tiếng Anh[39m[90m                            [39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit trang lỗi ở giao diện L[39m[90m                                          [39m [90m0.03s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit mỗi mã lỗi có tiêu đề riêng và mã trạng thái đúng with (401, 'Bạ[39m[90m…[39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit mỗi mã lỗi có tiêu đề riêng và mã trạng thái đúng with (403, 'Bạ[39m[90m…[39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit mỗi mã lỗi có tiêu đề riêng và mã trạng thái đúng with (402, 'Kh[39m[90m…[39m [90m0.03s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit mỗi mã lỗi có tiêu đề riêng và mã trạng thái đúng with (405, 'Kh[39m[90m…[39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit mỗi mã lỗi có tiêu đề riêng và mã trạng thái đúng with (429, 'Qu[39m[90m…[39m [90m0.03s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit mỗi mã lỗi có tiêu đề riêng và mã trạng thái đúng with (503, 'Le[39m[90m…[39m [90m0.03s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit mỗi mã lỗi có tiêu đề riêng và mã trạng thái đúng with (500, 'Có[39m[90m…[39m [90m0.03s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit 419: nút chính quay lại trang trước, link phụ về trang chủ[39m[90m       [39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit lỗi máy chủ: trang 500 không lộ chi tiết lỗi[39m[90m                     [39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit khung trang lỗi hỏng: vẫn trả đúng mã lỗi bằng trang mặc định[39m[90m    [39m [90m0.03s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit lỗi của API giữ dạng JSON[39m[90m                                        [39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit trang tài khoản thường vẫn có form đổi tiếng[39m[90m                     [39m [90m0.03s[39m  
-
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\TrangNguonTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit 200 ở hai tiếng kể cả khi công tắc trang công khai tắt; không co[39m[90m…[39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit liệt kê nguồn có lời ghi công: tên, giấy phép, lời ghi, liên kết[39m[90m…[39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit không có nguồn nào cần ghi công thì báo trống, vẫn 200[39m[90m           [39m [90m0.03s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit điều khoản dẫn tới trang nguồn[39m[90m                                   [39m [90m0.03s[39m  
-
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\TroGiupTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit database mới có faq.vi với 12 câu; API trả đủ[39m[90m                    [39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit nạp lại không nhân đôi, không ghi đè bản đã sửa[39m[90m                  [39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit ngôn ngữ giao diện chưa có bản câu hỏi riêng thì lùi về faq.vi;[39m[90m… [39m [90m0.23s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit thiếu content.edit thì 403; content_editor sửa được, có nhật ký[39m[90m… [39m [90m0.16s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit database mới có faq.en với 12 câu tiếng Anh; người học chọn tiến[39m[90m…[39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit nạp lại hai lần không nhân đôi faq.en; faq.vi đã sửa không bị đè[39m[90m…[39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit quản trị chọn bản tiếng Anh, sửa, lưu: chỉ faq.en đổi, nhật ký g[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit lưu 0 câu hoặc 41 câu báo lỗi, không đổi gì with (0)[39m[90m             [39m [90m0.07s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit lưu 0 câu hoặc 41 câu báo lỗi, không đổi gì with (41)[39m[90m            [39m [90m0.16s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit lớp xử lý từ chối câu rỗng và câu quá dài[39m[90m                        [39m [90m0.03s[39m  
-
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\TuHayTraTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit gộp theo từ gốc: số lần là tổng; Essen và essen là hai dòng; bản[39m[90m…[39m [90m0.07s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Tạo thẻ nháp: đúng mạo từ, nghĩa, câu ví dụ, nguồn AI soạn người[39m[90m…[39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit trang: thiếu content.edit thì 403; bấm Tạo thẻ nháp chuyển tới t[39m[90m…[39m [90m0.18s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit chưa có lượt Tra từ AI nào: trang báo chưa có, không lỗi[39m[90m         [39m [90m0.07s[39m  
-
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\Utf8DatabaseTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit ghi rồi đọc chữ có dấu qua database giữ nguyên with ('Brötchen')[39m[90m [39m [90m0.03s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit ghi rồi đọc chữ có dấu qua database giữ nguyên with ('Straße')[39m[90m   [39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit ghi rồi đọc chữ có dấu qua database giữ nguyên with ('tiếng Việt[39m[90m…[39m [90m0.03s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit ghi rồi đọc chữ có dấu qua database giữ nguyên with ('ẞ ắ ặ ộ ữ[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit kết nối sai bảng mã thì chữ có dấu đọc ra bị hỏng, nên test bắt[39m[90m… [39m [90m0.03s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit kết nối database dùng utf8mb4[39m[90m                                    [39m [90m0.02s[39m  
-
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\VaiTroCaoNhatTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit chưa ai là quản trị cao nhất: nhân viên đang hoạt động chưa có v[39m[90m…[39m [90m0.17s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit lỗi trên web thật: nhân viên chưa có vai trò vào được /admin như[39m[90m…[39m [90m0.07s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit không gán cho người học, nhân viên bị khoá, nhân viên đã có vai[39m[90m… [39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit đã có người giữ vai trò Quản trị cao nhất thì nhân viên chưa có[39m[90m… [39m [90m0.03s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit database chưa nạp vai trò: tạo vai trò rồi gán; không có nhân vi[39m[90m…[39m [90m0.04s[39m  
-
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\VapidTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit khoá công khai là điểm P-256 chưa nén 65 byte, base64url không đ[39m[90m…[39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit JWT: đầu ES256, aud là gốc endpoint, hết hạn sau 12 giờ, chữ ký[39m[90m… [39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit gốc của endpoint và tiêu đề Authorization[39m[90m                        [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit khoá không phải EC P-256, chữ ký DER hỏng thì báo lỗi rõ[39m[90m         [39m [90m0.06s[39m  
-
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\VietQrTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit CRC-16/CCITT-FALSE đúng hai mẫu[39m[90m                                  [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit chuỗi VietQR đúng từng ký tự ở hai mẫu[39m[90m                           [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit svg trả ảnh SVG[39m[90m                                                  [39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit lỗi: ghi chú có dấu, số tiền 0, BIN lạ, số tài khoản rỗng with d[39m[90m…[39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit lỗi: ghi chú có dấu, số tiền 0, BIN lạ, số tài khoản rỗng with d[39m[90m…[39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit lỗi: ghi chú có dấu, số tiền 0, BIN lạ, số tài khoản rỗng with d[39m[90m…[39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit lỗi: ghi chú có dấu, số tiền 0, BIN lạ, số tài khoản rỗng with d[39m[90m…[39m [90m0.02s[39m  
-
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\XemThuTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit tắt (mặc định): app học về trang đăng nhập, API trả 401, trang đ[39m[90m…[39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit bật: mở app học không cần đăng nhập; chỉ có một tài khoản khách,[39m[90m…[39m [90m0.07s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit bật: API của app học chạy với tài khoản khách và báo guest[39m[90m       [39m [90m0.07s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit bật: các trang đăng nhập, đăng ký, quên và đặt lại mật khẩu đưa[39m[90m… [39m [90m0.03s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit bật: các trang đăng nhập, đăng ký, quên và đặt lại mật khẩu đưa[39m[90m… [39m [90m0.03s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit bật: các trang đăng nhập, đăng ký, quên và đặt lại mật khẩu đưa[39m[90m… [39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit bật: các trang đăng nhập, đăng ký, quên và đặt lại mật khẩu đưa[39m[90m… [39m [90m0.03s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit bật: trang quản trị vẫn cần đăng nhập; khách không vào được[39m[90m      [39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit bật: người đã đăng nhập vẫn là chính họ, không bị đổi thành khác[39m[90m…[39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit bật: khách không đổi được tên, múi giờ của tài khoản chung; cài[39m[90m… [39m [90m0.06s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit bật: giới hạn số lần gọi API của khách tính theo IP, người này k[39m[90m…[39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit bật: tài khoản khách bị khoá thì app học đóng lại, không chuyển[39m[90m… [39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit bật rồi tắt: người chưa đăng nhập lại phải đăng nhập, tài khoản[39m[90m… [39m [90m0.26s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit bật: tài khoản khách chung không bao giờ dùng AI, không khai ngà[39m[90m…[39m [90m0.05s[39m  
-
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\XoaNoiDungLenhTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit không --ghi: chỉ đếm, in số người và audio, không xoá gì[39m[90m         [39m [90m0.14s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit --ghi thiếu hay sai xác nhận: mã 1, không xoá gì with dataset "t[39m[90m…[39m [90m0.12s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit --ghi thiếu hay sai xác nhận: mã 1, không xoá gì with dataset "s[39m[90m…[39m [90m0.13s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit --ghi: sao lưu, nén audio bài nghe, xoá hết bảng và audio; giữ t[39m[90m…[39m [90m0.15s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit sao lưu hỏng: mã 1, không xoá dòng nào, audio còn nguyên[39m[90m         [39m [90m0.18s[39m  
-
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\XoaTaiKhoanTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit sai email, thiếu hay sai mật khẩu: 422 đúng ô, không đổi gì with[39m[90m…[39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit sai email, thiếu hay sai mật khẩu: 422 đúng ô, không đổi gì with[39m[90m…[39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit sai email, thiếu hay sai mật khẩu: 422 đúng ô, không đổi gì with[39m[90m…[39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit sai email, thiếu hay sai mật khẩu: 422 đúng ô, không đổi gì with[39m[90m…[39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit đạt: 202, chờ xoá, yêu cầu có hạn 7 ngày, push bị xoá, thư đúng[39m[90m… [39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit tài khoản chỉ có Google: không cần mật khẩu[39m[90m                      [39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit khách xem thử 403, nhân viên 422[39m[90m                                 [39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit khách xem thử không xin xoá được[39m[90m                                 [39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit đang chờ xoá: đăng nhập bằng mật khẩu báo cho_xoa; phiên còn lại[39m[90m…[39m [90m0.24s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit giữ tài khoản: GET hiện nút, POST trả về active, yêu cầu cancele[39m[90m…[39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit chữ ký sai, sửa mã người dùng, hết hạn: 403[39m[90m                      [39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit xoá hẳn khi tới hạn: dữ liệu học của người này hết, người khác c[39m[90m…[39m [90m0.11s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit người đã giữ tài khoản không bị xoá khi tới hạn[39m[90m                  [39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit lỗi giữa chừng: lùi lại cả người đó, yêu cầu về pending, lần sau[39m[90m…[39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit lịch có xoa-tai-khoan mỗi ngày[39m[90m                                   [39m [90m0.03s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 1: xoá hẳn xoá thẻ tự viết cùng nghĩa, câu ví dụ của chú[39m[90m…[39m [90m0.13s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 3: xoá hẳn xoá đường dẫn nghe riêng, câu và kết quả chép[39m[90m…[39m [90m0.12s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 4: xoá hẳn giữ dòng phụ đề video dùng chung, chỉ bỏ ngườ[39m[90m…[39m [90m0.06s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 5: xoá hẳn xoá reading_progress của người đó, không đụng[39m[90m…[39m [90m0.06s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 6: xoá hẳn xoá bài viết theo đề của người đó, không đụng[39m[90m…[39m [90m0.06s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 7: xoá hẳn xoá lượt nói của người đó, không đụng người k[39m[90m…[39m [90m0.06s[39m  
-
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\XuatDuLieuTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit đủ khoá, đúng dạng, không lộ mật khẩu, mã 2FA, IP, endpoint push[39m[90m…[39m [90m0.21s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit không lộ dữ liệu của người khác[39m[90m                                  [39m [90m0.20s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit người chưa có dữ liệu gì vẫn ra JSON hợp lệ, các bảng là mảng rỗ[39m[90m…[39m [90m0.18s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit đọc theo lô: nhiều hơn một lô vẫn đủ dòng, không trùng[39m[90m           [39m [90m0.28s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit khách xem thử 403; lần thứ 4 trong một giờ 429[39m[90m                   [39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 1: có own_cards (thẻ tự viết chưa xoá, kèm nghĩa và câu[39m[90m… [39m [90m0.24s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 1: hạn mức tải dữ liệu (3 lần/giờ) đếm riêng, không bị c[39m[90m…[39m [90m0.06s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 3: có listening_links (đường dẫn riêng chưa xoá, kèm lời[39m[90m…[39m [90m0.23s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 5: có reading_progress (tên bài khi bài còn xem được)[39m[90m    [39m [90m0.18s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 6: writing_submissions có task_id, attempt, score, conte[39m[90m…[39m [90m0.19s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 7: có speaking_attempts (lời chép, điểm), không có user_[39m[90m…[39m [90m0.18s[39m  
-
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\YouTubeMaTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://www.youtube.com/wa[39m[90m…[39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://youtube.com/watch?[39m[90m…[39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('http://m.youtube.com/watch[39m[90m…[39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://youtu.be/dQw4w9WgX[39m[90m…[39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://www.youtube.com/sh[39m[90m…[39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://www.youtube.com/em[39m[90m…[39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://www.youtube-nocook[39m[90m…[39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://www.youtube.com/li[39m[90m…[39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://music.youtube.com/[39m[90m…[39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with (' HTTPS://WWW.YOUTUBE.COM/w[39m[90m…[39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.02s[39m  
-  [31m────────────────────────────────────────────────────────────────────────────[39m  
-  [41;1m FAILED [49;22m [1mTests\Feature\BangNguoiHocTest[22m [90m>[39m it mọi bảng có cột người học đượ…   
-[39;1m  Failed asserting that two arrays are identical.
-  [39;22m[31m-Array &0 [][39m[39;1m
-  [39;22m[32m+Array &0 [[39m[39;1m
-  [39;22m[32m+    0 => 'user_speaking_progress',[39m[39;1m
-  [39;22m[32m+][39m[39;1m
-  [39;22m
-
-  at [32mtests/Feature/BangNguoiHocTest.php[39m:[32m57[39m
-     53▕     $bang = bangCoNguoiHoc();
-     54▕     $daXuLy = [...XoaTaiKhoan::BANG_XOA, ...XoaTaiKhoan::BANG_GIU, ...array_keys(XOA_RIENG)];
-     55▕ 
-     56▕     expect($bang)->toContain('card_progress', 'exam_attempts')
-  ➜  57▕         ->and(array_values(array_diff($bang, $daXuLy)))->toBe([]);
-     58▕ });
-     59▕ 
-     60▕ it('mọi bảng có cột người học có trong file tải dữ liệu, trừ danh sách không xuất có lý do', function () {
-     61▕     $bang = bangCoNguoiHoc();
-
-  [33m1   [39m[39;1mtests/Feature/BangNguoiHocTest.php[39;22m:[39;1m57[39;22m
-
-  [31m────────────────────────────────────────────────────────────────────────────[39m  
-  [41;1m FAILED [49;22m [1mTests\Feature\BangNguoiHocTest[22m [90m>[39m it mọi bảng có cột người học có…    
-[39;1m  Failed asserting that two arrays are identical.
-  [39;22m[31m-Array &0 [][39m[39;1m
-  [39;22m[32m+Array &0 [[39m[39;1m
-  [39;22m[32m+    0 => 'user_speaking_progress',[39m[39;1m
-  [39;22m[32m+][39m[39;1m
-  [39;22m
-
-  at [32mtests/Feature/BangNguoiHocTest.php[39m:[32m64[39m
-     60▕ it('mọi bảng có cột người học có trong file tải dữ liệu, trừ danh sách không xuất có lý do', function () {
-     61▕     $bang = bangCoNguoiHoc();
-     62▕     $daXuat = [...array_keys(XuatDuLieu::BANG), ...array_keys(XUAT_RIENG)];
-     63▕ 
-  ➜  64▕     expect(array_values(array_diff($bang, $daXuat, array_keys(KHONG_XUAT))))->toBe([]);
-     65▕ });
-     66▕ 
-     67▕ it('danh sách ngoại lệ không cũ: bảng nào ghi ở đây cũng còn và còn cột người học', function () {
-     68▕     $bang = bangCoNguoiHoc();
-
-  [33m1   [39m[39;1mtests/Feature/BangNguoiHocTest.php[39;22m:[39;1m64[39;22m
-
-  [31m────────────────────────────────────────────────────────────────────────────[39m  
-  [41;1m FAILED [49;22m [1mTests\Feature\DuLieuNguoiKhacTest[22m [90m>[39m it mọi route api có tham số đ…   
-[39;1m  Failed asserting that two arrays are identical.
-  [39;22m[32m     21 => 'GET api/v1/nghe/phu-de/ai/{ma}',[39m[39;1m
-  [39;22m[32m     22 => 'GET api/v1/nghe/{id}',[39m[39;1m
-  [39;22m[32m     23 => 'GET api/v1/ngu-phap/{slug}',[39m[39;1m
-  [39;22m[31m-    24 => 'GET api/v1/noi/{id}',[39m[39;1m
-  [39;22m[31m-    25 => 'GET api/v1/noi/{id}/luot/{luot}',[39m[39;1m
-  [39;22m[31m-    26 => 'GET api/v1/the/{id}',[39m[39;1m
-  [39;22m[31m-    27 => 'GET api/v1/tien-do/chang/{muc}',[39m[39;1m
-  [39;22m[31m-    28 => 'GET api/v1/viet/{id}',[39m[39;1m
-  [39;22m[31m-    29 => 'GET api/v1/viet/{id}/bai/{bai}',[39m[39;1m
-  [39;22m[31m-    30 => 'POST api/v1/ai/tro-chuyen/{ma}/tin',[39m[39;1m
-  [39;22m[31m-    31 => 'POST api/v1/bo-cua-toi/{id}/the',[39m[39;1m
-  [39;22m[31m-    32 => 'POST api/v1/bo-cua-toi/{id}/the-rieng',[39m[39;1m
-  [39;22m[31m-    33 => 'POST api/v1/de-luyen/luot/{luot}/nop',[39m[39;1m
-  [39;22m[31m-    34 => 'POST api/v1/de-luyen/{id}/bat-dau',[39m[39;1m
-  [39;22m[31m-    35 => 'POST api/v1/doc/{id}/tra-loi',[39m[39;1m
-  [39;22m[31m-    36 => 'POST api/v1/lien-he/{id}/tin',[39m[39;1m
-  [39;22m[31m-    37 => 'POST api/v1/nghe/{id}/ket-qua',[39m[39;1m
-  [39;22m[31m-    38 => 'POST api/v1/nghe/{id}/tra-loi',[39m[39;1m
-  [39;22m[31m-    39 => 'POST api/v1/nghe/{id}/tu-vung',[39m[39;1m
-  [39;22m[31m-    40 => 'POST api/v1/nghe/{id}/tu-vung/luu',[39m[39;1m
-  [39;22m[31m-    41 => 'POST api/v1/noi/{id}/nop',[39m[39;1m
-  [39;22m[31m-    42 => 'POST api/v1/noi/{id}/nop/du-phong',[39m[39;1m
-  [39;22m[31m-    43 => 'POST api/v1/viet/{id}/nop',[39m[39;1m
-  [39;22m[31m-    44 => 'PUT api/v1/ai/bai-hoc/{id}/ket-qua',[39m[39;1m
-  [39;22m[31m-    45 => 'PUT api/v1/bai-tap/cau/{id}/da-hieu',[39m[39;1m
-  [39;22m[31m-    46 => 'PUT api/v1/bo-cua-toi/{id}',[39m[39;1m
-  [39;22m[31m-    47 => 'PUT api/v1/doc/{id}/da-doc',[39m[39;1m
-  [39;22m[31m-    48 => 'PUT api/v1/khoa-hoc/{ma}/{phan}/xong',[39m[39;1m
-  [39;22m[31m-    49 => 'PUT api/v1/nghe/{id}',[39m[39;1m
-  [39;22m[31m-    50 => 'PUT api/v1/ngu-phap/{slug}/da-doc',[39m[39;1m
-  [39;22m[31m-    51 => 'PUT api/v1/the-rieng/{id}',[39m[39;1m
-  [39;22m[31m-    52 => 'PUT api/v1/the/{id}/so-tay',[39m[39;1m
-  [39;22m[31m-    53 => 'PUT api/v1/the/{id}/tam-ngung',[39m[39;1m
-  [39;22m[32m+    24 => 'GET api/v1/noi/bo-de/{ma}',[39m[39;1m
-  [39;22m[32m+    25 => 'GET api/v1/noi/doc-theo/{nhom}',[39m[39;1m
-  [39;22m[32m+    26 => 'GET api/v1/noi/{id}',[39m[39;1m
-  [39;22m[32m+    27 => 'GET api/v1/noi/{id}/luot/{luot}',[39m[39;1m
-  [39;22m[32m+    28 => 'GET api/v1/the/{id}',[39m[39;1m
-  [39;22m[32m+    29 => 'GET api/v1/tien-do/chang/{muc}',[39m[39;1m
-  [39;22m[32m+    30 => 'GET api/v1/viet/{id}',[39m[39;1m
-  [39;22m[32m+    31 => 'GET api/v1/viet/{id}/bai/{bai}',[39m[39;1m
-  [39;22m[32m+    32 => 'POST api/v1/ai/tro-chuyen/{ma}/tin',[39m[39;1m
-  [39;22m[32m+    33 => 'POST api/v1/bo-cua-toi/{id}/the',[39m[39;1m
-  [39;22m[32m+    34 => 'POST api/v1/bo-cua-toi/{id}/the-rieng',[39m[39;1m
-  [39;22m[32m+    35 => 'POST api/v1/de-luyen/luot/{luot}/nop',[39m[39;1m
-  [39;22m[32m+    36 => 'POST api/v1/de-luyen/{id}/bat-dau',[39m[39;1m
-  [39;22m[32m+    37 => 'POST api/v1/doc/{id}/tra-loi',[39m[39;1m
-  [39;22m[32m+    38 => 'POST api/v1/lien-he/{id}/tin',[39m[39;1m
-  [39;22m[32m+    39 => 'POST api/v1/nghe/{id}/ket-qua',[39m[39;1m
-  [39;22m[32m+    40 => 'POST api/v1/nghe/{id}/tra-loi',[39m[39;1m
-  [39;22m[32m+    41 => 'POST api/v1/nghe/{id}/tu-vung',[39m[39;1m
-  [39;22m[32m+    42 => 'POST api/v1/nghe/{id}/tu-vung/luu',[39m[39;1m
-  [39;22m[32m+    43 => 'POST api/v1/noi/{id}/nop',[39m[39;1m
-  [39;22m[32m+    44 => 'POST api/v1/noi/{id}/nop/dai',[39m[39;1m
-  [39;22m[32m+    45 => 'POST api/v1/noi/{id}/nop/du-phong',[39m[39;1m
-  [39;22m[32m+    46 => 'POST api/v1/viet/{id}/nop',[39m[39;1m
-  [39;22m[32m+    47 => 'PUT api/v1/ai/bai-hoc/{id}/ket-qua',[39m[39;1m
-  [39;22m[32m+    48 => 'PUT api/v1/bai-tap/cau/{id}/da-hieu',[39m[39;1m
-  [39;22m[32m+    49 => 'PUT api/v1/bo-cua-toi/{id}',[39m[39;1m
-  [39;22m[32m+    50 => 'PUT api/v1/doc/{id}/da-doc',[39m[39;1m
-  [39;22m[32m+    51 => 'PUT api/v1/khoa-hoc/{ma}/{phan}/xong',[39m[39;1m
-  [39;22m[32m+    52 => 'PUT api/v1/nghe/{id}',[39m[39;1m
-  [39;22m[32m+    53 => 'PUT api/v1/ngu-phap/{slug}/da-doc',[39m[39;1m
-  [39;22m[32m+    54 => 'PUT api/v1/noi/bo-de/{ma}/phan/{so}/xong',[39m[39;1m
-  [39;22m[32m+    55 => 'PUT api/v1/the-rieng/{id}',[39m[39;1m
-  [39;22m[32m+    56 => 'PUT api/v1/the/{id}/so-tay',[39m[39;1m
-  [39;22m[32m+    57 => 'PUT api/v1/the/{id}/tam-ngung',[39m[39;1m
-  [39;22m[32m ][39m[39;1m
-  [39;22m
-
-  at [32mtests/Feature/DuLieuNguoiKhacTest.php[39m:[32m83[39m
-     79▕ 
-     80▕     sort($co);
-     81▕     $bang = array_keys(ROUTE_THAM_SO);
-     82▕     sort($bang);
-  ➜  83▕     expect($co)->toBe($bang);
-     84▕ });
-     85▕ 
-     86▕ it('test được dẫn tên có thật, đúng tên', function () {
-     87▕     foreach (ROUTE_THAM_SO as $route => $dong) {
-
-  [33m1   [39m[39;1mtests/Feature/DuLieuNguoiKhacTest.php[39;22m:[39;1m83[39;22m
-
-  [31m────────────────────────────────────────────────────────────────────────────[39m  
-  [41;1m FAILED [49;22m [1mTests\Feature\NoiDaiApiTest[22m [90m>[39m it nộp: 201, 92 điểm, bảng bốn tiêu…   
-[39;1m  Expected: [39;22m[31mtask | Task   fulfilment | tối đa 10 | Cover cues.\n[39m[39;1m
-  [39;22m[31mvocabulary | Vocabulary | tối đa 10 | \n[39m[39;1m
-  [39;22m[31mgrammar | Grammar | tối đa 10 | \n[39m[39;1m
-  [39;22m[31mcoherence | Coherence | tối đa 10 | [39m[39;1m
-
-  To contain: [39;22m[32mtask | Task fulfilment | tối đa 10 | Cover cues.[39m
-
-  at [32mtests/Feature/NoiDaiApiTest.php[39m:[32m50[39m
-     46▕         ->and(array_column($r->json('data.criteria'), 'score'))->toBe([32, 23, 23, 14])
-     47▕         ->and($r->json('data.seconds'))->toBe(30)->and($r->json('data.cut'))->toBeFalse()->and($r->json('data.provider'))->toBe('browser')
-     48▕         ->and($r->json('data.transcript'))->toBe(CHEP_DAI)->and($r->json('data.summary'))->not->toBe('');
-     49▕     $ts = aiGia()->daNhan[0]->thamSo;
-  ➜  50▕     expect($ts['criteria'])->toContain('task | Task fulfilment | tối đa 10 | Cover cues.')
-     51▕         ->and($ts['task'])->toStartWith('Mündliche Aufgabe.')->and($ts['task'])->toContain('Thema: Mein Tag. Erzählen Sie.')
-     52▕         ->and(DB::table('speaking_attempts')->first(['overall_score', 'vocab_score', 'grammar_score', 'audio_ms', 'pron_score']))
-     53▕         ->toEqual((object) ['overall_score' => 92, 'vocab_score' => 90, 'grammar_score' => 90, 'audio_ms' => 30000, 'pron_score' => null]);
-     54▕
-
-  [33m1   [39m[39;1mtests/Feature/NoiDaiApiTest.php[39;22m:[39;1m50[39;22m
-
-
-  [90mTests:[39m    [31;1m4 failed[39;22m[90m,[39m[39m [39m[32;1m2267 passed[39;22m[90m (21252 assertions)[39m
-  [90mDuration:[39m [39m242.43s[39m
-
-✘ Pest (database lernbuch_test)
+✘ Pint (định dạng code)
 ::endgroup::
-::group::Hiệu năng với dữ liệu cỡ thật (tạo phiên p95 < 150 ms, API khác < 200 ms)
-
-Hiệu năng AI (100000 dòng nhật ký):
-  AI chặng 1–5                   p50   27.9 ms   p95   28.2 ms   max   28.7 ms
-  AI trả từ cache (POST ai/giai-thich-tu) p50    8.3 ms   p95    8.6 ms   max    8.6 ms
-
-Dung lượng AI (10000 lượt, 3000 mục cache): ai_requests 4.2 MB, ai_cache 14.2 MB, tổng 18.4 MB
-
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\HieuNangAiTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit nhật ký AI 100.000 dòng: chặng 1 đến 5 p95 dưới 50 ms, trả từ ca[39m[90m…[39m [90m8.39s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit 10.000 lượt AI và 3.000 mục cache: database tăng dưới 30 MB[39m[90m      [39m [90m0.53s[39m  
-
-Hiệu năng G4 (10000 đơn, 10000 giao dịch):
-  GET goi                        p50    9.9 ms   p95   10.6 ms   max   10.6 ms
-  POST don (đơn chờ có sẵn)      p50    5.5 ms   p95    6.0 ms   max    6.1 ms
-  webhook khớp đơn               p50    7.7 ms   p95    7.8 ms   max    7.8 ms
-  DoanhThu::thang                p50   36.0 ms   p95   36.5 ms   max   36.8 ms
-Số truy vấn ít đơn / nhiều đơn: [{"GET goi":26,"POST don":13,"webhook":15,"DoanhThu::thang":6},{"GET goi":27,"POST don":11,"webhook":15,"DoanhThu::thang":6}]
-
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\HieuNangG4Test[39m
-  [32;1m✓[39;22m[90m [39m[90mit cổng mở bán: 10.000 đơn: GET goi, POST don, webhook khớp đơn, do[39m[90m…[39m [90m3.18s[39m  
-
-Hiệu năng G5 (54 module, 200 bài nghe, 100 bài đọc, 30 đề, 2000 thẻ đã học):
-  GET lo-trinh                   p50   65.6 ms   p95   67.7 ms   max   72.7 ms
-  GET lo-trinh/{id}              p50   66.7 ms   p95   77.8 ms   max   91.8 ms
-  GET hom-nay                    p50   84.0 ms   p95   87.3 ms   max   87.8 ms
-  GET nghe                       p50   10.8 ms   p95   14.6 ms   max   14.9 ms
-  GET doc                        p50    4.9 ms   p95    5.3 ms   max    5.3 ms
-  GET de-luyen                   p50   35.3 ms   p95   38.2 ms   max   38.2 ms
-
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\HieuNangG5Test[39m
-  [32;1m✓[39;22m[90m [39m[90mit cổng G5: dữ liệu cỡ thật: lộ trình, Hôm nay, Nghe, Đọc, Đề luyện[39m[90m…[39m [90m7.60s[39m  
-
-Hiệu năng (11882 thẻ, 620 chủ đề nhỏ, 5000 dòng tiến độ):
-  POST hoc/phien                 p50   14.8 ms   p95   15.5 ms   max   15.6 ms
-  POST hoc/phien (Quiz)          p50   73.4 ms   p95   75.4 ms   max   75.9 ms
-  GET hoc/con-lai                p50    7.7 ms   p95   11.6 ms   max   11.7 ms
-  GET hom-nay                    p50   46.6 ms   p95   53.5 ms   max   72.5 ms
-  GET chu-de/{slug}              p50   10.9 ms   p95   11.6 ms   max   12.4 ms
-  GET chu-de (cây)               p50   44.4 ms   p95   51.8 ms   max   56.2 ms
-  GET tra-tu                     p50   45.3 ms   p95   45.8 ms   max   45.8 ms
-  POST hoc/luot-cham (20 lượt)   p50   17.4 ms   p95   19.6 ms   max   22.2 ms
-  GET ngu-phap                   p50   12.0 ms   p95   12.4 ms   max   13.1 ms
-  GET ngu-phap/{slug}            p50    5.8 ms   p95    7.1 ms   max    7.5 ms
-  GET bai-tap                    p50   25.5 ms   p95   31.1 ms   max   39.4 ms
-  GET bai-tap/phien (Luyện nhanh) p50   13.4 ms   p95   14.2 ms   max   14.5 ms
-  GET bai-tap/phien (Ôn câu sai) p50   20.6 ms   p95   21.2 ms   max   21.3 ms
-  POST bai-tap/ket-qua (15 câu)  p50    9.3 ms   p95   10.0 ms   max   10.0 ms
-  GET dong-tu                    p50   10.1 ms   p95   11.4 ms   max   11.5 ms
-  GET dong-tu?q=                 p50    7.1 ms   p95    7.8 ms   max    7.9 ms
-  GET dong-tu/luyen              p50    4.9 ms   p95    5.5 ms   max    5.6 ms
-  GET bai-tap/dien-cau           p50   28.7 ms   p95   29.4 ms   max   29.6 ms
-  GET /vi/wort/{khoa}            p50    5.0 ms   p95    5.4 ms   max    5.5 ms
-  GET /vi/grammatik/{slug}       p50    5.5 ms   p95    5.5 ms   max    5.5 ms
-  GET /vi/grammatik              p50   10.7 ms   p95   11.2 ms   max   11.5 ms
-  GET /sitemap-wort-vi-1.xml (2.000) p50   18.3 ms   p95   19.5 ms   max   19.5 ms
-
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\HieuNangHocTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit dữ liệu cỡ thật: tạo phiên p95 dưới 150 ms, các API học và nội[39m[90m… [39m [90m12.97s[39m  
-
-  [90mTests:[39m    [32;1m5 passed[39;22m[90m (1423 assertions)[39m
-  [90mDuration:[39m [39m33.06s[39m
-
-✔ Hiệu năng với dữ liệu cỡ thật (tạo phiên p95 < 150 ms, API khác < 200 ms)
+::group::composer audit (lỗ hổng đã biết của gói PHP)
+No security vulnerability advisories found.
+✔ composer audit (lỗ hổng đã biết của gói PHP)
 ::endgroup::
+::group::Larastan (phân tích tĩnh)
+Note: Using configuration file /home/runner/work/lernbuch/lernbuch/phpstan.neon.
+::error file=app/Support/NhapLernweb/ChuyenDuLieuNoi.php,line=61,col=0::Strict comparison using === between 1|2|3|4|5|6 and null will always evaluate to false.
+::error file=app/Support/NhapLernweb/ChuyenDuLieuNoi.php,line=170,col=0::Strict comparison using === between 1|2|3|4|5|6 and null will always evaluate to false.
+::error file=app/Support/NhapLernweb/NhapLernweb.php,line=14,col=0::PHPDoc tag `@var` for constant App\Support\NhapLernweb\NhapLernweb::GOI with type array<string, class-string<App\Support\NhapLernweb\GoiDoc|App\Support\NhapLernweb\GoiKhoaHoc|App\Support\NhapLernweb\GoiTuVung|App\Support\NhapLernweb\GoiViet>> is not subtype of value array{tu-vung: 'App\\Support\\NhapLernweb\\GoiTuVung', khoa-hoc: 'App\\Support\\NhapLernweb\\GoiKhoaHoc', doc: 'App\\Support\\NhapLernweb\\GoiDoc', viet: 'App\\Support\\NhapLernweb\\GoiViet', noi: 'App\\Support\\NhapLernweb\\GoiNoi'}.
+::error file=app/Support/Noi/ChamNoiDai.php,line=44,col=0::Parameter #1 $array (list<array{code: string, name: string, max: int, desc: string}>) of array_values is already a list, call has no effect.
+ ------ ----------------------------------------------------------------------- 
+  Line   app/Support/NhapLernweb/ChuyenDuLieuNoi.php                            
+ ------ ----------------------------------------------------------------------- 
+  61     Strict comparison using === between 1|2|3|4|5|6 and null will always   
+         evaluate to false.                                                     
+         🪪  identical.alwaysFalse                                              
+         💡  Because the type is coming from a PHPDoc, you can turn off this    
+         check by setting treatPhpDocTypesAsCertain: false in your phpstan.neo  
+         n.                                                                     
+  170    Strict comparison using === between 1|2|3|4|5|6 and null will always   
+         evaluate to false.                                                     
+         🪪  identical.alwaysFalse                                              
+         💡  Because the type is coming from a PHPDoc, you can turn off this    
+         check by setting treatPhpDocTypesAsCertain: false in your phpstan.neo  
+         n.                                                                     
+ ------ ----------------------------------------------------------------------- 
 
-KẾT QUẢ: 18/21 bước đạt
-✘ lỗi: Pint (định dạng code)
-✘ lỗi: Larastan (phân tích tĩnh)
-✘ lỗi: Pest (database lernbuch_test)
+ ------ ----------------------------------------------------------------------- 
+  Line   app/Support/NhapLernweb/NhapLernweb.php                                
+ ------ ----------------------------------------------------------------------- 
+  14     PHPDoc tag @var for constant App\Support\NhapLernweb\NhapLernweb::GOI  
+         with type array<string, class-string<App\Support\NhapLernweb\GoiDoc|A  
+         pp\Support\NhapLernweb\GoiKhoaHoc|App\Support\NhapLernweb\GoiTuVung|A  
+         pp\Support\NhapLernweb\GoiViet>> is not subtype of value array{tu-vun  
+         g: 'App\\Support\\NhapLernweb\\GoiTuVung', khoa-hoc:                   
+         'App\\Support\\NhapLernweb\\GoiKhoaHoc', doc:                          
+         'App\\Support\\NhapLernweb\\GoiDoc', viet:                             
+         'App\\Support\\NhapLernweb\\GoiViet', noi:                             
+         'App\\Support\\NhapLernweb\\GoiNoi'}.                                  
+         🪪  classConstant.phpDocType                                           
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   app/Support/Noi/ChamNoiDai.php                                         
+ ------ ----------------------------------------------------------------------- 
+  44     Parameter #1 $array (list<array{code: string, name: string, max: int,  
+          desc: string}>) of array_values is already a list, call has no effec  
+         t.                                                                     
+         🪪  arrayValues.list                                                   
+         💡  Because the type is coming from a PHPDoc, you can turn off this    
+         check by setting treatPhpDocTypesAsCertain: false in your phpstan.neo  
+         n.                                                                     
+ ------ ----------------------------------------------------------------------- 
+
+ [ERROR] Found 4 errors                                                         
+
+✘ Larastan (phân tích tĩnh)
+::endgroup::
+::group::Dựng database tham chiếu từ schema.sql
+mysql: [Warning] Using a password on the command line interface can be insecure.
+mysql: [Warning] Using a password on the command line interface can be insecure.
+✔ Dựng database tham chiếu từ schema.sql
+::endgroup::
+::group::Migrate lên
+
+   INFO  Preparing database.  
+
+  Creating migration table ....................................... 4.18ms DONE
+
+   INFO  Running migrations.  
+
+  2026_11_25_000001_create_identity_tables ..................... 184.48ms DONE
+  2026_11_25_000002_create_content_tables ...................... 847.39ms DONE
+  2026_11_25_000003_create_learning_tables ..................... 197.61ms DONE
+  2026_11_25_000004_create_ai_tables ........................... 124.19ms DONE
+  2026_11_25_000005_create_billing_tables ...................... 295.41ms DONE
+  2026_11_25_000006_create_engagement_tables ................... 204.69ms DONE
+  2026_11_25_000007_create_support_config_tables ................ 96.22ms DONE
+  2026_11_25_000008_create_classroom_tables .................... 112.64ms DONE
+  2026_11_25_000009_create_framework_tables ..................... 53.22ms DONE
+  2026_11_27_000001_add_base_lang_to_grammar_lessons_and_exercise_sets  189.17ms DONE
+  2026_11_27_000002_add_group_name_and_extra_to_exercises ........ 6.19ms DONE
+  2026_11_27_000003_mark_lernbuch_sources_allowed ................ 0.65ms DONE
+  2026_11_27_000004_change_exercises_sig_to_utf8mb4_bin .......... 6.25ms DONE
+  2026_11_27_000005_add_no_coin_reason_to_review_logs ............ 5.44ms DONE
+  2026_11_27_000006_add_exercise_progress_columns ............... 15.15ms DONE
+  2026_11_29_000001_ai_prompt_ban_2 .............................. 1.41ms DONE
+  2026_11_30_000001_trang_tro_giup_mau ........................... 2.15ms DONE
+  2026_12_01_000001_nhap_noi_dung ............................... 50.15ms DONE
+  2026_12_08_000001_g3_ngu_phap_bai_tap ......................... 48.52ms DONE
+  2026_12_09_000001_quan_tri_cao_nhat_cho_tai_khoan_cu   Quản trị cao nhất: đã gán cho 0 tài khoản nhân viên chưa có vai trò.
+........... 7.69ms DONE
+  2026_12_15_000001_faq_tieng_anh ................................ 0.69ms DONE
+  2026_12_22_000001_ban_dich_noi_dung ........................... 91.71ms DONE
+  2026_12_29_000001_tam_ngung_va_cau_sai ....................... 213.56ms DONE
+  2027_01_05_000001_nhac_hoc ..................................... 2.89ms DONE
+  2027_01_12_000001_so_loi ...................................... 22.68ms DONE
+  2027_01_19_000001_bai_nghe .................................... 51.28ms DONE
+  2027_02_02_000001_phu_de_video ................................ 13.36ms DONE
+  2027_02_09_000001_prompt_rut_tu ................................ 0.67ms DONE
+  2027_02_16_000001_bai_doc ..................................... 44.09ms DONE
+  2027_02_23_000001_bai_viet .................................... 40.13ms DONE
+  2027_02_23_000002_prompt_cham_viet ............................. 0.76ms DONE
+  2027_03_02_000001_bai_noi ..................................... 53.82ms DONE
+  2027_03_02_000002_prompt_cham_noi .............................. 0.69ms DONE
+  2027_03_09_000001_de_luyen ................................... 383.79ms DONE
+  2027_03_16_000001_lo_trinh .................................... 33.24ms DONE
+  2027_03_23_000001_goi_noi_dung ................................ 17.43ms DONE
+  2027_03_30_000001_nhac_gia_han ................................. 2.97ms DONE
+  2027_04_06_000001_dang_cau_hoi_giai_thich ...................... 6.63ms DONE
+  2027_04_13_000001_anh_moi_ngay ............................... 179.51ms DONE
+  2027_04_20_000001_khoa_hoc_chuong ............................. 81.35ms DONE
+  2027_04_27_000001_tien_do_khoi ................................. 8.45ms DONE
+  2027_05_04_000001_doc_lernweb ................................. 38.14ms DONE
+  2027_05_11_000001_viet_lernweb ................................ 48.35ms DONE
+  2027_05_18_000001_noi_lernweb ................................ 126.94ms DONE
+
+✔ Migrate lên
+::endgroup::
+::group::Khớp với schema.sql (0 khác biệt)
+124 bảng tham chiếu, 124 bảng so sánh, 0 khác biệt
+✔ Khớp với schema.sql (0 khác biệt)
+::endgroup::
+::group::Quy ước LoWo (không khoá ngoại, thời gian số nguyên)
+0 vi phạm quy ước
+✔ Quy ước LoWo (không khoá ngoại, thời gian số nguyên)
+::endgroup::
+::group::Migrate xuống hết
+
+   INFO  Rolling back migrations.  
+
+  2027_05_18_000001_noi_lernweb ................................. 40.16ms DONE
+  2027_05_11_000001_viet_lernweb ................................ 13.15ms DONE
+  2027_05_04_000001_doc_lernweb ................................. 16.59ms DONE
+  2027_04_27_000001_tien_do_khoi ................................. 1.52ms DONE
+  2027_04_20_000001_khoa_hoc_chuong .............................. 8.31ms DONE
+  2027_04_13_000001_anh_moi_ngay ................................. 5.15ms DONE
+  2027_04_06_000001_dang_cau_hoi_giai_thich ...................... 2.97ms DONE
+  2027_03_30_000001_nhac_gia_han ................................. 2.62ms DONE
+  2027_03_23_000001_goi_noi_dung ................................ 14.91ms DONE
+  2027_03_16_000001_lo_trinh ..................................... 6.73ms DONE
+  2027_03_09_000001_de_luyen .................................... 12.50ms DONE
+  2027_03_02_000002_prompt_cham_noi .............................. 0.43ms DONE
+  2027_03_02_000001_bai_noi ...................................... 4.98ms DONE
+  2027_02_23_000002_prompt_cham_viet ............................. 0.36ms DONE
+  2027_02_23_000001_bai_viet ..................................... 9.87ms DONE
+  2027_02_16_000001_bai_doc ...................................... 6.03ms DONE
+  2027_02_09_000001_prompt_rut_tu ................................ 0.34ms DONE
+  2027_02_02_000001_phu_de_video ................................. 2.65ms DONE
+  2027_01_19_000001_bai_nghe ..................................... 8.32ms DONE
+  2027_01_12_000001_so_loi ....................................... 1.77ms DONE
+  2027_01_05_000001_nhac_hoc ..................................... 2.44ms DONE
+  2026_12_29_000001_tam_ngung_va_cau_sai ........................ 13.11ms DONE
+  2026_12_22_000001_ban_dich_noi_dung ............................ 1.80ms DONE
+  2026_12_15_000001_faq_tieng_anh ................................ 0.03ms DONE
+  2026_12_09_000001_quan_tri_cao_nhat_cho_tai_khoan_cu ........... 0.03ms DONE
+  2026_12_08_000001_g3_ngu_phap_bai_tap .......................... 9.42ms DONE
+  2026_12_01_000001_nhap_noi_dung ............................... 43.08ms DONE
+  2026_11_30_000001_trang_tro_giup_mau ........................... 0.03ms DONE
+  2026_11_29_000001_ai_prompt_ban_2 .............................. 0.03ms DONE
+  2026_11_27_000006_add_exercise_progress_columns ............... 11.62ms DONE
+  2026_11_27_000005_add_no_coin_reason_to_review_logs ............ 5.43ms DONE
+  2026_11_27_000004_change_exercises_sig_to_utf8mb4_bin .......... 6.14ms DONE
+  2026_11_27_000003_mark_lernbuch_sources_allowed ................ 0.45ms DONE
+  2026_11_27_000002_add_group_name_and_extra_to_exercises ........ 5.41ms DONE
+  2026_11_27_000001_add_base_lang_to_grammar_lessons_and_exercise_sets  42.96ms DONE
+  2026_11_25_000009_create_framework_tables ..................... 14.68ms DONE
+  2026_11_25_000008_create_classroom_tables ...................... 9.82ms DONE
+  2026_11_25_000007_create_support_config_tables ................ 21.25ms DONE
+  2026_11_25_000006_create_engagement_tables ..................... 7.68ms DONE
+  2026_11_25_000005_create_billing_tables ....................... 32.21ms DONE
+  2026_11_25_000004_create_ai_tables ............................ 38.29ms DONE
+  2026_11_25_000003_create_learning_tables ...................... 22.40ms DONE
+  2026_11_25_000002_create_content_tables ....................... 51.88ms DONE
+  2026_11_25_000001_create_identity_tables ...................... 21.81ms DONE
+
+✔ Migrate xuống hết
+::endgroup::
+::group::Sau khi xuống chỉ còn bảng migrations
+mysql: [Warning] Using a password on the command line interface can be insecure.
+✔ Sau khi xuống chỉ còn bảng migrations
+::endgroup::
+::group::Migrate lên lại
+
+   INFO  Running migrations.  
+
+  2026_11_25_000001_create_identity_tables ..................... 254.80ms DONE
+  2026_11_25_000002_create_content_tables ...................... 439.42ms DONE
+  2026_11_25_000003_create_learning_tables ..................... 135.13ms DONE
+  2026_11_25_000004_create_ai_tables ............................ 83.86ms DONE
+  2026_11_25_000005_create_billing_tables ...................... 179.06ms DONE
+  2026_11_25_000006_create_engagement_tables .................... 64.15ms DONE
+  2026_11_25_000007_create_support_config_tables ................ 88.23ms DONE
+  2026_11_25_000008_create_classroom_tables ..................... 73.41ms DONE
+  2026_11_25_000009_create_framework_tables ..................... 95.64ms DONE
+  2026_11_27_000001_add_base_lang_to_grammar_lessons_and_exercise_sets  28.55ms DONE
+  2026_11_27_000002_add_group_name_and_extra_to_exercises ........ 7.27ms DONE
+  2026_11_27_000003_mark_lernbuch_sources_allowed ................ 0.65ms DONE
+  2026_11_27_000004_change_exercises_sig_to_utf8mb4_bin .......... 6.33ms DONE
+  2026_11_27_000005_add_no_coin_reason_to_review_logs ........... 14.30ms DONE
+  2026_11_27_000006_add_exercise_progress_columns ............... 14.60ms DONE
+  2026_11_29_000001_ai_prompt_ban_2 .............................. 1.37ms DONE
+  2026_11_30_000001_trang_tro_giup_mau ........................... 2.33ms DONE
+  2026_12_01_000001_nhap_noi_dung ............................... 80.37ms DONE
+  2026_12_08_000001_g3_ngu_phap_bai_tap ......................... 64.24ms DONE
+  2026_12_09_000001_quan_tri_cao_nhat_cho_tai_khoan_cu   Quản trị cao nhất: đã gán cho 0 tài khoản nhân viên chưa có vai trò.
+........... 7.70ms DONE
+  2026_12_15_000001_faq_tieng_anh ................................ 0.69ms DONE
+  2026_12_22_000001_ban_dich_noi_dung ........................... 22.32ms DONE
+  2026_12_29_000001_tam_ngung_va_cau_sai ......................... 6.52ms DONE
+  2027_01_05_000001_nhac_hoc ..................................... 3.21ms DONE
+  2027_01_12_000001_so_loi ...................................... 11.62ms DONE
+  2027_01_19_000001_bai_nghe .................................... 38.99ms DONE
+  2027_02_02_000001_phu_de_video ................................ 26.81ms DONE
+  2027_02_09_000001_prompt_rut_tu ................................ 0.66ms DONE
+  2027_02_16_000001_bai_doc ..................................... 47.73ms DONE
+  2027_02_23_000001_bai_viet .................................... 35.74ms DONE
+  2027_02_23_000002_prompt_cham_viet ............................. 0.67ms DONE
+  2027_03_02_000001_bai_noi ..................................... 33.20ms DONE
+  2027_03_02_000002_prompt_cham_noi .............................. 0.74ms DONE
+  2027_03_09_000001_de_luyen .................................... 99.98ms DONE
+  2027_03_16_000001_lo_trinh .................................... 93.10ms DONE
+  2027_03_23_000001_goi_noi_dung ................................ 20.40ms DONE
+  2027_03_30_000001_nhac_gia_han ................................. 2.85ms DONE
+  2027_04_06_000001_dang_cau_hoi_giai_thich ...................... 6.57ms DONE
+  2027_04_13_000001_anh_moi_ngay ................................ 57.57ms DONE
+  2027_04_20_000001_khoa_hoc_chuong ............................. 88.92ms DONE
+  2027_04_27_000001_tien_do_khoi ................................. 9.29ms DONE
+  2027_05_04_000001_doc_lernweb ................................. 26.32ms DONE
+  2027_05_11_000001_viet_lernweb ................................ 38.81ms DONE
+  2027_05_18_000001_noi_lernweb ................................ 114.78ms DONE
+
+✔ Migrate lên lại
+::endgroup::
+::group::Seeder chạy hai lần không nhân đôi
+
+   INFO  Seeding database.  
+
+mysql: [Warning] Using a password on the command line interface can be insecure.
+
+   INFO  Seeding database.  
+
+mysql: [Warning] Using a password on the command line interface can be insecure.
+lần 1: 5 65 13 16 9 26 13 10 | lần 2: 5 65 13 16 9 26 13 10
+✔ Seeder chạy hai lần không nhân đôi
+::endgroup::
+::group::test_schema.py (cấu trúc và tình huống)
