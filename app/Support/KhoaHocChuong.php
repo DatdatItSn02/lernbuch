@@ -10,7 +10,6 @@ use App\Support\LuyenTap\NguPhap;
 use App\Support\Nghe\BaiNghe;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use stdClass;
 
 /**
@@ -150,9 +149,8 @@ final class KhoaHocChuong
             ->get(['id', 'slug', 'item_count'])->keyBy('id');
         $chuDe = NoiDung::cacChuDe()->whereIn('id', $khoi->pluck('topic_id')->filter()->unique()->values()->all())
             ->get(['id', 'slug', 'name_vi', 'name_en'])->keyBy('id');
-        // Đức–Anh đợt 7a: bài nghe đã xuất bản, có file của khối hội thoại, lời thoại
-        $nghe = BaiNghe::thuVien()->whereIn('id', $khoi->pluck('clip_id')->filter()->unique()->values()->all())->whereNotNull('audio_path')
-            ->get(['id', 'audio_path'])->keyBy('id');
+        // Đức–Anh đợt 7a, 7b: bài nghe đã xuất bản của khối hội thoại, lời thoại (file hoặc giọng máy)
+        $nghe = BaiNghe::amThanh($khoi->pluck('clip_id')->filter()->map(fn ($v) => (int) $v)->unique()->values()->all());
         $cacPhan = self::cacPhan((int) $c->id)->get(['id', 'code', 'title_de'])->values();
         $i = $cacPhan->search(fn ($x) => (int) $x->id === (int) $p->id);
         $ganPhan = fn ($x) => $x === null ? null : ['section' => self::maCuoi((string) $x->code), 'title_de' => (string) $x->title_de];
@@ -165,7 +163,7 @@ final class KhoaHocChuong
                 $b = $k->grammar_lesson_id !== null ? $bai->get($k->grammar_lesson_id) : null;
                 $s = $k->exercise_set_id !== null ? $bo->get($k->exercise_set_id) : null;
                 $t = $k->topic_id !== null ? $chuDe->get($k->topic_id) : null;
-                $n = $k->clip_id !== null ? $nghe->get($k->clip_id) : null;
+                $n = $k->clip_id !== null ? ($nghe[(int) $k->clip_id] ?? null) : null;
 
                 return [
                     'code' => (string) $k->code, 'kind' => (string) $k->kind, 'title_de' => (string) $k->title_de, 'title_en' => $k->title_en,
@@ -174,7 +172,7 @@ final class KhoaHocChuong
                     ...($b !== null ? ['lesson' => ['slug' => (string) $b->slug, 'title' => (string) $b->title]] : []),
                     ...($s !== null ? ['set' => ['slug' => (string) $s->slug, 'items' => (int) $s->item_count]] : []),
                     ...($t !== null ? ['topic' => NoiDung::tenGon($t)] : []),
-                    ...($n !== null ? ['clip' => ['id' => (int) $n->id, 'audio_url' => Storage::disk(BaiNghe::O)->url((string) $n->audio_path)]] : []),
+                    ...($n !== null ? ['clip' => ['id' => (int) $k->clip_id, 'audio_url' => $n['url'], ...array_diff_key($n, ['url' => true])]] : []),
                 ];
             })->values()->all(),
             'prev' => $i === false || $i === 0 ? null : $ganPhan($cacPhan->get($i - 1)),

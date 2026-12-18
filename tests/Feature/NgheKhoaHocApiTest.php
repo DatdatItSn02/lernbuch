@@ -26,39 +26,50 @@ function khoiCuaPhan(string $phan, string $kind): array
     return collect(test()->getJson("/api/v1/khoa-hoc/K01/{$phan}")->assertOk()->json('data.blocks'))->firstWhere('kind', $kind);
 }
 
-it('khối khoá học: bài nháp không có clip; có file và xuất bản thì có id, audio_url', function () {
-    expect(khoiCuaPhan('S01', 'dialog'))->not->toHaveKey('clip')
-        ->and(khoiCuaPhan('S05', 'script'))->not->toHaveKey('clip');
+it('khối khoá học: bài giọng máy có tts và lời thoại; có file thì về dạng file; bài ẩn thì không có clip', function () {
+    $k = khoiCuaPhan('S01', 'dialog');
+    expect($k['clip'])->toMatchArray(['audio_url' => null, 'tts' => true, 'lines' => [['speaker' => 'Ana', 'text' => 'Hallo!']]])
+        ->and(khoiCuaPhan('S05', 'script')['clip']['lines'])->toBe([['speaker' => 'Frau', 'text' => 'Maier.']]);
 
     $id = coFileNghe('K01.S01.B02');
+    DB::table('listening_clips')->where('id', $id)->update(['kind' => 'file']);
     $k = khoiCuaPhan('S01', 'dialog');
-    expect($k['clip']['id'])->toBe($id)->and($k['clip']['audio_url'])->toEndWith('lernweb/K01.S01.B02.wav')
-        ->and(khoiCuaPhan('S05', 'script'))->not->toHaveKey('clip');
+    expect($k['clip']['id'])->toBe($id)->and($k['clip']['audio_url'])->toEndWith('lernweb/K01.S01.B02.wav')->and($k['clip'])->not->toHaveKeys(['tts', 'lines']);
 
-    // Bài bị ẩn thì thôi
+    // Bài bị ẩn thì thôi; bài file chưa có file thì thôi
     DB::table('listening_clips')->where('id', $id)->update(['status' => 'archived']);
     expect(khoiCuaPhan('S01', 'dialog'))->not->toHaveKey('clip');
+    DB::table('listening_clips')->where('code', 'K01.S05.B02')->update(['kind' => 'file']);
+    expect(khoiCuaPhan('S05', 'script'))->not->toHaveKey('clip');
 });
 
-it('bộ câu hỏi nghe: set.audio khi bài nghe của bộ có file; chưa có thì không có khoá audio', function () {
+it('bộ câu hỏi nghe: set.audio của bài giọng máy có tts và lời thoại; có file thì có url', function () {
     $slug = DB::table('exercise_sets')->whereNotNull('clip_id')->value('slug');
-    expect($slug)->not->toBeNull()
-        ->and($this->getJson("/api/v1/bai-tap/tai/{$slug}")->assertOk()->json('data.0.set'))->not->toHaveKey('audio');
+    $set = $this->getJson("/api/v1/bai-tap/tai/{$slug}")->assertOk()->json('data.0.set');
+    $idNghe = (int) DB::table('listening_clips')->where('code', 'K01.S05.B02')->value('id');
+    expect($set['audio'])->toBe(['clip_id' => $idNghe, 'url' => null, 'tts' => true, 'lines' => [['speaker' => 'Frau', 'text' => 'Maier.']]]);
 
     $id = coFileNghe('K01.S05.B02');
+    DB::table('listening_clips')->where('id', $id)->update(['kind' => 'file']);
     $set = $this->getJson("/api/v1/bai-tap/tai/{$slug}")->assertOk()->json('data.0.set');
     expect($set['audio']['clip_id'])->toBe($id)->and($set['audio']['url'])->toEndWith('lernweb/K01.S05.B02.wav')
-        ->and($set['script'])->not->toBeNull();
+        ->and($set['audio'])->not->toHaveKey('tts')->and($set['script'])->not->toBeNull();
 });
 
-it('câu bài nghe nhập có người nói, bản dịch; bài cũ không có hai khoá này', function () {
-    $id = coFileNghe('K01.S01.B02');
+it('bài giọng máy: kind tts, timed, mốc ảo từng câu; câu có người nói, bản dịch; có ở thư viện; bài cũ không có hai khoá này', function () {
+    DB::table('course_blocks')->where('code', 'K01.S01.B02')->update(['body' => "| Wer | Deutsch | English |\n|---|---|---|\n| Ana | Hallo! | Hi! |\n| Ben | Tschüss. | Bye. |"]);
+    nhapGoiLw(['--ghi' => true], goi: 'nghe');
+    $id = (int) DB::table('listening_clips')->where('code', 'K01.S01.B02')->value('id');
     $cu = taoBaiNghe();
 
-    expect($this->getJson("/api/v1/nghe/{$id}")->assertOk()->json('data.segments.0'))->toMatchArray(['text' => 'Hallo!', 'speaker' => 'Ana', 'translation' => 'Hi!'])
-        ->and($this->getJson("/api/v1/nghe/{$id}")->json('data.title'))->toBe('K01A · Guten Tag! · Dialog')
-        ->and($this->getJson("/api/v1/nghe/{$cu}")->json('data.segments.0'))->not->toHaveKeys(['speaker', 'translation']);
+    $ct = $this->getJson("/api/v1/nghe/{$id}")->assertOk()->json('data');
+    expect($ct)->toMatchArray(['kind' => 'tts', 'timed' => true, 'audio_url' => null, 'video_id' => null, 'title' => 'K01A · Guten Tag! · Dialog'])
+        ->and($ct['segments'][0])->toMatchArray(['text' => 'Hallo!', 'speaker' => 'Ana', 'translation' => 'Hi!', 'start_ms' => 0, 'end_ms' => 9999])
+        ->and($ct['segments'][1])->toMatchArray(['start_ms' => 10000, 'end_ms' => 19999])
+        ->and($this->getJson("/api/v1/nghe/{$cu}")->json('data.segments.0'))->not->toHaveKeys(['speaker', 'translation'])
+        ->and(DB::table('listening_segments')->where('clip_id', $id)->whereNotNull('start_ms')->count())->toBe(0);
 
-    $ds = $this->getJson('/api/v1/nghe')->assertOk()->json('data.library');
-    expect(collect($ds)->pluck('id')->all())->toContain($id)->not->toContain((int) DB::table('listening_clips')->where('code', 'K01.S05.B02')->value('id'));
+    $ds = collect($this->getJson('/api/v1/nghe')->assertOk()->json('data.library'));
+    expect($ds->pluck('id')->all())->toContain($id)
+        ->and($ds->firstWhere('id', $id))->toMatchArray(['kind' => 'tts', 'timed' => true]);
 });

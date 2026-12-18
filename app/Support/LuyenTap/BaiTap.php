@@ -17,7 +17,6 @@ use Illuminate\Database\Query\Builder;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use stdClass;
 
@@ -352,7 +351,7 @@ final class BaiTap
      * Bài nghe (đã xuất bản, có file) của các bộ trong lô câu: một truy vấn cho cả lô (Đức–Anh đợt 7a).
      *
      * @param  list<stdClass>  $dong
-     * @return array<int, array{clip_id: int, url: string}>
+     * @return array<int, array<string, mixed>>
      */
     private static function amThanhBo(array $dong): array
     {
@@ -362,8 +361,14 @@ final class BaiTap
             return [];
         }
 
-        return BaiNghe::thuVien()->whereIn('id', $ids)->whereNotNull('audio_path')->get(['id', 'audio_path'])
-            ->mapWithKeys(fn ($b) => [(int) $b->id => ['clip_id' => (int) $b->id, 'url' => Storage::disk(BaiNghe::O)->url((string) $b->audio_path)]])->all();
+        // Đức–Anh đợt 7b: bài giọng máy có url null, tts, lines
+        $ra = [];
+
+        foreach (BaiNghe::amThanh($ids) as $id => $a) {
+            $ra[$id] = ['clip_id' => $id, ...$a];
+        }
+
+        return $ra;
     }
 
     /** Số câu mỗi trang của sổ tay câu sai. */

@@ -35,6 +35,9 @@ final class BaiNghe
     /** Ổ chứa file audio của bài nghe (config/filesystems.php). */
     public const O = 'nghe';
 
+    /** Khoảng ảo của một câu bài giọng máy (ms): câu thứ i chiếm [i * MOC_AO, i * MOC_AO + MOC_AO - 1]. */
+    public const MOC_AO = 10000;
+
     public static function thuVien(): Builder
     {
         return DB::table('listening_clips')->whereNull('owner_user_id')->where('status', 'published')->whereNull('deleted_at')
@@ -218,7 +221,8 @@ final class BaiNghe
             'title' => (string) $b->title,
             'level' => $b->level !== null ? (NoiDung::CAP[(int) $b->level] ?? null) : null,
             'kind' => (string) $b->kind,
-            'timed' => (bool) $b->timed,
+            // Đức–Anh đợt 7b: bài giọng máy luôn có mốc ảo
+            'timed' => (bool) $b->timed || $b->kind === 'tts',
             'segments' => (int) $b->segment_count,
             'passed' => $dat,
             'own' => $b->owner_user_id !== null,
@@ -290,6 +294,11 @@ final class BaiNghe
     public static function chiTiet(User $user, stdClass $b): array
     {
         $cau = self::cacCau((int) $b->id);
+
+        if ($b->kind === 'tts') {
+            $cau = self::mocAo($cau);
+        }
+
         $tienDo = DB::table('listening_progress')->where('user_id', $user->id)->where('clip_id', $b->id)->get(['segment_id', 'passed', 'score']);
         $rieng = (int) ($b->owner_user_id ?? 0) === (int) $user->id;
         $hoi = $b->owner_user_id === null ? self::cauHoi((int) $b->id)->get(['id', 'kind', 'question', 'answer', 'distractors']) : collect();
@@ -308,6 +317,70 @@ final class BaiNghe
             $ra['questions'] = $hoi->map(fn ($q) => [
                 'id' => (int) $q->id, 'kind' => (string) $q->kind, 'question' => (string) $q->question, 'options' => BaiDoc::luaChon($q),
             ])->values()->all();
+        }
+
+        return $ra;
+    }
+
+    /**
+     * Mốc ảo cho bài giọng máy (Đức–Anh đợt 7b): app phát theo mốc như bài file, máy giọng đổi mốc ra số thứ tự câu.
+     *
+     * @param  list<array<string, mixed>>  $cau
+     * @return list<array<string, mixed>>
+     */
+    public static function mocAo(array $cau): array
+    {
+        $ra = [];
+
+        foreach ($cau as $i => $c) {
+            $c['start_ms'] = $i * self::MOC_AO;
+            $c['end_ms'] = $i * self::MOC_AO + self::MOC_AO - 1;
+            $ra[] = $c;
+        }
+
+        return $ra;
+    }
+
+    /**
+     * Lời thoại của các bài giọng máy để đọc tại chỗ (khối khoá học, bộ câu hỏi nghe): một truy vấn cho mọi bài.
+     *
+     * @param  list<int>  $ids
+     * @return array<int, list<array{speaker: string|null, text: string}>>
+     */
+    public static function dongDoc(array $ids): array
+    {
+        if ($ids === []) {
+            return [];
+        }
+
+        return DB::table('listening_segments')->whereIn('clip_id', $ids)->orderBy('clip_id')->orderBy('sort')->get(['clip_id', 'speaker', 'text'])
+            ->groupBy('clip_id')->map(fn ($ds) => $ds->map(fn ($c) => ['speaker' => $c->speaker !== null ? (string) $c->speaker : null, 'text' => (string) $c->text])->values()->all())
+            ->all();
+    }
+
+    /**
+     * Âm thanh của các bài nghe (đã xuất bản) cho khối khoá học, bộ câu hỏi nghe: bài file có url; bài giọng máy (Đức–Anh
+     * đợt 7b) có url null, tts true và lời thoại để đọc tại chỗ. Bài file chưa có file thì không có mục.
+     *
+     * @param  list<int>  $ids
+     * @return array<int, array{url: string|null, tts?: true, lines?: list<array{speaker: string|null, text: string}>}>
+     */
+    public static function amThanh(array $ids): array
+    {
+        if ($ids === []) {
+            return [];
+        }
+
+        $bai = self::thuVien()->whereIn('id', $ids)
+            ->where(fn ($q) => $q->where('kind', 'tts')->orWhere(fn ($q) => $q->where('kind', 'file')->whereNotNull('audio_path')))
+            ->get(['id', 'kind', 'audio_path']);
+        $dong = self::dongDoc($bai->where('kind', 'tts')->pluck('id')->map(fn ($v) => (int) $v)->values()->all());
+        $ra = [];
+
+        foreach ($bai as $b) {
+            $ra[(int) $b->id] = $b->kind === 'tts'
+                ? ['url' => null, 'tts' => true, 'lines' => $dong[(int) $b->id] ?? []]
+                : ['url' => Storage::disk(self::O)->url((string) $b->audio_path)];
         }
 
         return $ra;
