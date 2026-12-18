@@ -29,7 +29,8 @@ final class BaiNghe
 
     public const FILE_TOI_DA_KB = 5120;
 
-    public const THU_VIEN_TOI_DA = 200;
+    /** Đức–Anh đợt 7a: thư viện có thêm khoảng 290 bài nhập từ khoá học. */
+    public const THU_VIEN_TOI_DA = 500;
 
     /** Ổ chứa file audio của bài nghe (config/filesystems.php). */
     public const O = 'nghe';
@@ -150,12 +151,18 @@ final class BaiNghe
         DB::table('listening_clips')->where('id', $clipId)->update(['timed' => $doc['timed'] ? 1 : 0, 'segment_count' => count($dong)]);
     }
 
-    /** @return list<array{id: int, start_ms: int|null, end_ms: int|null, text: string}> */
+    /**
+     * Câu của bài; người nói, bản dịch (Đức–Anh đợt 7a) chỉ có khi khác null.
+     *
+     * @return list<array{id: int, start_ms: int|null, end_ms: int|null, text: string, speaker?: string, translation?: string}>
+     */
     public static function cacCau(int $clipId): array
     {
-        return DB::table('listening_segments')->where('clip_id', $clipId)->orderBy('sort')->get(['id', 'start_ms', 'end_ms', 'text'])
+        return DB::table('listening_segments')->where('clip_id', $clipId)->orderBy('sort')->get(['id', 'start_ms', 'end_ms', 'text', 'speaker', 'translation'])
             ->map(fn ($c) => ['id' => (int) $c->id, 'start_ms' => $c->start_ms !== null ? (int) $c->start_ms : null,
-                'end_ms' => $c->end_ms !== null ? (int) $c->end_ms : null, 'text' => (string) $c->text])->all();
+                'end_ms' => $c->end_ms !== null ? (int) $c->end_ms : null, 'text' => (string) $c->text,
+                ...($c->speaker !== null ? ['speaker' => (string) $c->speaker] : []),
+                ...($c->translation !== null ? ['translation' => (string) $c->translation] : [])])->values()->all();
     }
 
     /** Xoá mềm bài, xoá câu, tiến độ và file audio. */

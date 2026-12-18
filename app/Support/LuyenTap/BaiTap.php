@@ -11,11 +11,13 @@ use App\Support\Goi\KhoaNoiDung;
 use App\Support\Hoc\HuyHieu;
 use App\Support\Hoc\LapLich;
 use App\Support\KhoaHocChuong;
+use App\Support\Nghe\BaiNghe;
 use App\Support\NoiDung;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use stdClass;
 
@@ -269,6 +271,8 @@ final class BaiTap
         'exercise_sets.group_name as set_group', 'exercise_sets.description as set_note',
         'exercise_sets.title_en as set_title_en', 'exercise_sets.group_name_en as set_group_en', 'exercise_sets.base_lang as set_base_lang',
         'exercise_sets.context as set_context', 'exercise_sets.script as set_script',
+        // Đức–Anh đợt 7a: bài nghe của bộ
+        'exercise_sets.clip_id as set_clip_id',
     ];
 
     /** Tải cả một bộ để dùng khi mất mạng (G3 tuần 9): mọi câu đang hiện, đúng thứ tự trong bộ; bộ không có thì null. */
@@ -299,6 +303,7 @@ final class BaiTap
         $ds = [];
         $dich = KhoBanDich::bat();
         $ban = $dich ? self::banDichPhien($dong) : [];
+        $amThanh = self::amThanhBo($dong);
 
         foreach ($dong as $e) {
             $cau = self::cauCham($e);
@@ -333,6 +338,7 @@ final class BaiTap
                     'note' => $ten['note'],
                     'context' => self::chuHoacNull($e->set_context ?? null),
                     'script' => self::chuHoacNull($e->set_script ?? null),
+                    ...(isset($amThanh[(int) ($e->set_clip_id ?? 0)]) ? ['audio' => $amThanh[(int) $e->set_clip_id]] : []),
                 ],
             ];
             // Đức–Anh đợt 1: câu của bộ soạn bằng tiếng Anh giữ nguyên văn, không qua kho bản dịch
@@ -340,6 +346,24 @@ final class BaiTap
         }
 
         return $ds;
+    }
+
+    /**
+     * Bài nghe (đã xuất bản, có file) của các bộ trong lô câu: một truy vấn cho cả lô (Đức–Anh đợt 7a).
+     *
+     * @param  list<stdClass>  $dong
+     * @return array<int, array{clip_id: int, url: string}>
+     */
+    private static function amThanhBo(array $dong): array
+    {
+        $ids = array_values(array_unique(array_filter(array_map(fn ($e) => (int) ($e->set_clip_id ?? 0), $dong))));
+
+        if ($ids === []) {
+            return [];
+        }
+
+        return BaiNghe::thuVien()->whereIn('id', $ids)->whereNotNull('audio_path')->get(['id', 'audio_path'])
+            ->mapWithKeys(fn ($b) => [(int) $b->id => ['clip_id' => (int) $b->id, 'url' => Storage::disk(BaiNghe::O)->url((string) $b->audio_path)]])->all();
     }
 
     /** Số câu mỗi trang của sổ tay câu sai. */

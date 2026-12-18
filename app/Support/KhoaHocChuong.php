@@ -7,8 +7,10 @@ use App\Models\User;
 use App\Support\Ai\TuChoiAi;
 use App\Support\LuyenTap\BaiTap;
 use App\Support\LuyenTap\NguPhap;
+use App\Support\Nghe\BaiNghe;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use stdClass;
 
 /**
@@ -141,13 +143,16 @@ final class KhoaHocChuong
     public static function phan(stdClass $c, stdClass $p): array
     {
         $khoi = DB::table('course_blocks')->where('section_id', $p->id)->whereNull('deleted_at')->orderBy('sort')->orderBy('id')
-            ->get(['code', 'kind', 'title_de', 'title_en', 'body', 'visibility', 'grammar_lesson_id', 'exercise_set_id', 'topic_id']);
+            ->get(['code', 'kind', 'title_de', 'title_en', 'body', 'visibility', 'grammar_lesson_id', 'exercise_set_id', 'topic_id', 'clip_id']);
         $bai = NguPhap::cacBai()->whereIn('id', $khoi->pluck('grammar_lesson_id')->filter()->unique()->values()->all())
             ->get(['id', 'slug', 'title'])->keyBy('id');
         $bo = BaiTap::cacBo()->whereIn('id', $khoi->pluck('exercise_set_id')->filter()->unique()->values()->all())
             ->get(['id', 'slug', 'item_count'])->keyBy('id');
         $chuDe = NoiDung::cacChuDe()->whereIn('id', $khoi->pluck('topic_id')->filter()->unique()->values()->all())
             ->get(['id', 'slug', 'name_vi', 'name_en'])->keyBy('id');
+        // Đức–Anh đợt 7a: bài nghe đã xuất bản, có file của khối hội thoại, lời thoại
+        $nghe = BaiNghe::thuVien()->whereIn('id', $khoi->pluck('clip_id')->filter()->unique()->values()->all())->whereNotNull('audio_path')
+            ->get(['id', 'audio_path'])->keyBy('id');
         $cacPhan = self::cacPhan((int) $c->id)->get(['id', 'code', 'title_de'])->values();
         $i = $cacPhan->search(fn ($x) => (int) $x->id === (int) $p->id);
         $ganPhan = fn ($x) => $x === null ? null : ['section' => self::maCuoi((string) $x->code), 'title_de' => (string) $x->title_de];
@@ -156,10 +161,11 @@ final class KhoaHocChuong
             'chapter' => ['code' => (string) $c->code, 'level' => (int) $c->level, 'title_de' => (string) $c->title_de, 'title_en' => $c->title_en],
             ...self::dauPhan($p),
             'intro' => $p->intro,
-            'blocks' => $khoi->map(function ($k) use ($bai, $bo, $chuDe) {
+            'blocks' => $khoi->map(function ($k) use ($bai, $bo, $chuDe, $nghe) {
                 $b = $k->grammar_lesson_id !== null ? $bai->get($k->grammar_lesson_id) : null;
                 $s = $k->exercise_set_id !== null ? $bo->get($k->exercise_set_id) : null;
                 $t = $k->topic_id !== null ? $chuDe->get($k->topic_id) : null;
+                $n = $k->clip_id !== null ? $nghe->get($k->clip_id) : null;
 
                 return [
                     'code' => (string) $k->code, 'kind' => (string) $k->kind, 'title_de' => (string) $k->title_de, 'title_en' => $k->title_en,
@@ -168,6 +174,7 @@ final class KhoaHocChuong
                     ...($b !== null ? ['lesson' => ['slug' => (string) $b->slug, 'title' => (string) $b->title]] : []),
                     ...($s !== null ? ['set' => ['slug' => (string) $s->slug, 'items' => (int) $s->item_count]] : []),
                     ...($t !== null ? ['topic' => NoiDung::tenGon($t)] : []),
+                    ...($n !== null ? ['clip' => ['id' => (int) $n->id, 'audio_url' => Storage::disk(BaiNghe::O)->url((string) $n->audio_path)]] : []),
                 ];
             })->values()->all(),
             'prev' => $i === false || $i === 0 ? null : $ganPhan($cacPhan->get($i - 1)),
