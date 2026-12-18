@@ -129,3 +129,21 @@ it('xoá đề: xoá mềm, lượt làm của người học giữ nguyên; b�
     expect(ExamSet::withTrashed()->find($de)->trashed())->toBeTrue()
         ->and(DB::table('exam_attempts')->count())->toBe(1);
 });
+
+it('Đức–Anh đợt 8: đề nhập theo chứng chỉ: sửa tên giữ nguyên mã, chứng chỉ, thang; cấp C2 lưu được; mã, chứng chỉ chỉ xem', function () {
+    $id = DB::table('exam_sets')->insertGetId(['code' => 'schreiben-thu-c2-01', 'certificate' => 'Thử C2', 'title' => 'Thử C2 · Schreiben 01',
+        'level' => 6, 'minutes' => 60, 'pass_percent' => 60, 'scoring' => json_encode(['raw_max' => 20, 'scaled_max' => 100, 'factor' => 5, 'pass_points' => 60]),
+        'status' => 'draft', 'sort' => 0, 'created_at' => time(), 'updated_at' => time()]);
+
+    Livewire::test(EditDeLuyen::class, ['record' => $id])
+        ->assertFormSet(['level' => 6, 'code' => 'schreiben-thu-c2-01', 'certificate' => 'Thử C2'])
+        ->assertFormFieldIsDisabled('code')->assertFormFieldIsDisabled('certificate')
+        ->fillForm(['title' => 'Thử C2 · Schreiben 01 (sửa)', 'code' => 'khac', 'certificate' => 'khac'])->call('save')->assertHasNoFormErrors();
+
+    $de = ExamSet::query()->findOrFail($id);
+    expect([$de->title, $de->code, $de->certificate, $de->level, $de->scoring['scaled_max']])
+        ->toBe(['Thử C2 · Schreiben 01 (sửa)', 'schreiben-thu-c2-01', 'Thử C2', 6, 100]);
+
+    Livewire::test(CreateDeLuyen::class)->assertFormFieldIsHidden('code')->assertFormFieldIsHidden('certificate');
+    Livewire::test(ListDeLuyens::class)->assertCanSeeTableRecords([$de])->assertTableColumnExists('certificate');
+});

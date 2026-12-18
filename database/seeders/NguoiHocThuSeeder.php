@@ -44,7 +44,7 @@ class NguoiHocThuSeeder extends Seeder
      * 30: Bài viết theo đề, AI chấm (G5 tuần 6, tests/e2e/g5-tuan6.spec.ts);
      * 31: Bài nói theo đề, Azure và AI chấm (G5 tuần 7, tests/e2e/g5-tuan7.spec.ts).
      */
-    public const SO_TAI_KHOAN_HOC = 42;
+    public const SO_TAI_KHOAN_HOC = 43;
 
     /** Tài khoản xin xoá trong tests/e2e/tuan8.spec.ts; mỗi lần chạy seeder thì về bình thường (đang học, không yêu cầu dữ liệu nào). */
     public const TAI_KHOAN_XOA = [23];
@@ -122,6 +122,9 @@ class NguoiHocThuSeeder extends Seeder
 
     /** Tài khoản của tests/e2e/noi-lernweb.spec.ts (Đức–Anh đợt 6): AI dùng được, Premium; xoá lượt nói, lượt phát âm, tiến độ nói mỗi lần chạy. */
     public const TAI_KHOAN_NOI_LERNWEB = [42];
+
+    /** Tài khoản của tests/e2e/de-luyen-chung-chi.spec.ts (Đức–Anh đợt 8): AI dùng được, Premium; xoá lượt đề, bài viết, tiến độ nói mỗi lần chạy. */
+    public const TAI_KHOAN_DE_CHUNG_CHI = [43];
 
     /** Tài khoản dùng giao diện tiếng Anh; mỗi lần chạy seeder thì đặt lại ui_locale = en. */
     public const TAI_KHOAN_TIENG_ANH = [19];
@@ -234,6 +237,18 @@ class NguoiHocThuSeeder extends Seeder
                     DongYAi::ghi($user, true);
                     $this->goiPremium($user);
                     foreach (['speaking_attempts', 'pronunciation_attempts', 'user_speaking_progress'] as $bang) {
+                        DB::table($bang)->where('user_id', $user->id)->delete();
+                    }
+                }
+
+                if (in_array($i, self::TAI_KHOAN_DE_CHUNG_CHI, true)) {
+                    $this->datLaiAi($user);
+                    $user->forceFill(['birth_date' => gmmktime(0, 0, 0, 1, 1, 1990)])->saveQuietly();
+                    DongYAi::ghi($user, true);
+                    $this->goiPremium($user);
+                    $luot = DB::table('exam_attempts')->where('user_id', $user->id)->pluck('id');
+                    DB::table('exam_part_results')->whereIn('attempt_id', $luot)->delete();
+                    foreach (['exam_attempts', 'writing_submissions', 'user_speaking_progress'] as $bang) {
                         DB::table($bang)->where('user_id', $user->id)->delete();
                     }
                 }

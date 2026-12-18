@@ -7,9 +7,9 @@ use App\Filament\Resources\DeLuyens\Pages\CreateDeLuyen;
 use App\Filament\Resources\DeLuyens\Pages\EditDeLuyen;
 use App\Filament\Resources\DeLuyens\Pages\ListDeLuyens;
 use App\Filament\Resources\DeLuyens\RelationManagers\PhanRelationManager;
-use App\Filament\Resources\NguPhaps\NguPhapResource;
 use App\Models\ExamSet;
 use App\Support\De\DeLuyen;
+use App\Support\NoiDung;
 use BackedEnum;
 use Closure;
 use Filament\Actions\BulkActionGroup;
@@ -59,10 +59,14 @@ class DeLuyenResource extends Resource
         return $schema->columns(1)->components([
             Section::make('Đề')->columns(3)->schema([
                 TextInput::make('title')->label('Tiêu đề')->required()->maxLength(DeLuyen::TEN_TOI_DA)->columnSpan(2),
-                Select::make('level')->label('Cấp')->options(NguPhapResource::CAP)->placeholder('Chưa xếp cấp'),
+                Select::make('level')->label('Cấp')->options(NoiDung::CAP)->placeholder('Chưa xếp cấp'),
                 TextInput::make('minutes')->label('Thời gian làm (phút)')->integer()->required()->default(60)
                     ->minValue(DeLuyen::PHUT_MIN)->maxValue(DeLuyen::PHUT_MAX),
-                TextInput::make('pass_percent')->label('Mức đạt (%)')->integer()->required()->default(60)->minValue(1)->maxValue(100),
+                TextInput::make('pass_percent')->label('Mức đạt (%)')->integer()->required()->default(60)->minValue(1)->maxValue(100)
+                    ->helperText(fn (?ExamSet $record): ?string => $record?->scoring !== null ? 'Đề nhập theo chứng chỉ dùng thang điểm riêng, mức này không dùng để kết luận.' : null),
+                // Đức–Anh đợt 8: đề nhập theo chứng chỉ có mã và tên chứng chỉ, chỉ xem
+                TextInput::make('code')->label('Mã nhập')->disabled()->dehydrated(false)->visible(fn (?ExamSet $record): bool => $record?->code !== null),
+                TextInput::make('certificate')->label('Chứng chỉ')->disabled()->dehydrated(false)->visible(fn (?ExamSet $record): bool => $record?->certificate !== null),
                 QuyenNoiDung::oGoi(),
                 QuyenNoiDung::oTrangThai()->default('draft')
                     ->rules([fn (?ExamSet $record): Closure => function (string $attribute, mixed $value, Closure $fail) use ($record): void {
@@ -83,7 +87,8 @@ class DeLuyenResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('title')->label('Đề')->searchable()->sortable(),
-                TextColumn::make('level')->label('Cấp')->formatStateUsing(fn (?int $state) => $state !== null ? (NguPhapResource::CAP[$state] ?? (string) $state) : null)->placeholder('—'),
+                TextColumn::make('level')->label('Cấp')->formatStateUsing(fn (?int $state) => $state !== null ? (NoiDung::CAP[$state] ?? (string) $state) : null)->placeholder('—'),
+                TextColumn::make('certificate')->label('Chứng chỉ')->placeholder('—')->toggleable(),
                 TextColumn::make('so_phan')->label('Số phần')->state(fn (ExamSet $record): int => DB::table('exam_parts')->where('set_id', $record->id)->count()),
                 TextColumn::make('minutes')->label('Phút'),
                 TextColumn::make('so_luot')->label('Số lượt làm')->state(fn (ExamSet $record): int => DB::table('exam_attempts')->where('set_id', $record->id)->count()),
@@ -94,7 +99,7 @@ class DeLuyenResource extends Resource
             ])
             ->filters([
                 QuyenNoiDung::locGoi(),
-                SelectFilter::make('level')->label('Cấp')->options(NguPhapResource::CAP),
+                SelectFilter::make('level')->label('Cấp')->options(NoiDung::CAP),
                 SelectFilter::make('status')->label('Trạng thái')->options(QuyenNoiDung::TRANG_THAI),
             ])
             ->defaultSort('sort')
