@@ -103,6 +103,15 @@ export function HomNayL() {
                     <Link to="/thanh-tich" className="mt-4 inline-flex min-h-11 items-center text-label font-semibold text-ink underline underline-offset-2">
                         {t('homNayL.xemTienDo')}
                     </Link>
+                    {/* Đức–Anh đợt 3: lối vào khoá học theo chương */}
+                    {d.course && (
+                        <Link
+                            to={d.course.next ? `/khoa-hoc/${d.course.next.chapter}/${d.course.next.section}` : '/khoa-hoc'}
+                            className="mt-4 ml-5 inline-flex min-h-11 items-center text-label font-semibold text-ink underline underline-offset-2"
+                        >
+                            {d.course.next ? t('khoaHoc.hocTiepDong', { ma: d.course.next.chapter, ten: d.course.next.title_de }) : t('khoaHoc.batDau')}
+                        </Link>
+                    )}
                 </div>
             </div>
         </div>
