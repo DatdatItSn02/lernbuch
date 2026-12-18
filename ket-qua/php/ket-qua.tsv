@@ -1189,7 +1189,7 @@ dat	pest	-	tests/Feature/DonThuTest.php	tiếng Việt: tiêu đề, số tiền
 dat	pest	-	tests/Feature/DonThuTest.php	tiếng Anh và gói trọn đời
 dat	pest	-	tests/Feature/DonThuTest.php	người bán chưa điền: không có dòng
 dat	pest	-	tests/Feature/DonThuTest.php	người bán đã điền: có dòng kèm mã số thuế
-hong	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	mọi route api có tham số đều có trong bảng, và bảng không có route đã bỏ
+dat	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	mọi route api có tham số đều có trong bảng, và bảng không có route đã bỏ
 dat	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	test được dẫn tên có thật, đúng tên
 dat	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	thẻ riêng của người A: người B đọc, tạm ngưng đều 404, không ghi gì; chính A thì được
 dat	pest	-	tests/Feature/DungLuongTest.php	in dung lượng database và số bảng, rồi số nội dung đã xuất bản, theo dạng deploy ghi lại
@@ -1755,7 +1755,7 @@ dat	pest	-	tests/Feature/NhipTest.php	thiếu nhịp (7 phút) hoặc không có
 dat	pest	-	tests/Feature/NhipTest.php	không cần đăng nhập, kể cả khi đăng nhập của website đang bật; lần 31 trong một phút bị chặn
 dat	pest	-	tests/Feature/NhipTest.php	app:kiem-nhip vẫn đếm như cũ
 dat	pest	-	tests/Feature/NoiDaiApiTest.php	danh sách và chi tiết đề dài: kind, giây, bảng tiêu chí, bài mẫu, bộ đề
-hong	pest	-	tests/Feature/NoiDaiApiTest.php	nộp: 201, 92 điểm, bảng bốn tiêu chí, AI nhận đúng đề (tối đa 10, tên bỏ "|"), lượt hiện ở chi tiết
+dat	pest	-	tests/Feature/NoiDaiApiTest.php	nộp: 201, 92 điểm, bảng bốn tiêu chí, AI nhận đúng đề (tối đa 10, tên bỏ "|"), lượt hiện ở chi tiết
 dat	pest	-	tests/Feature/NoiDaiApiTest.php	bản chép quá 3.000 ký tự thì cắt, cut true; dưới số từ tối thiểu thì 422 noi_ngan, không gọi AI
 dat	pest	-	tests/Feature/NoiDaiApiTest.php	lỗi: thiếu giây 422, sai kiểu đề 404 cả hai chiều, chế độ tắt 503, AI hỏng 502, hết lượt 429, khách 403
 dat	pest	-	tests/Feature/NoiDaiApiTest.php	đề không có bảng tiêu chí: 502, không gọi AI
