@@ -21,7 +21,7 @@ const LINK = 'font-semibold text-ink underline underline-offset-2';
 /** Lộ trình học (G5 tuần 9): chọn nhánh, các module theo cấp, mục tiếp theo, bảng theo kỹ năng. */
 export function LoTrinh() {
     useTitle(t('loTrinh.tieuDe'));
-    const { duLieu, loi, taiLai } = useApi<{ data: BanDo }>('/lo-trinh');
+    const { duLieu, loi, taiLai } = useApi<{ data: BanDo; meta?: { chapters?: boolean } }>('/lo-trinh');
 
     return (
         <Sheet>
@@ -32,6 +32,12 @@ export function LoTrinh() {
                 </Link>
                 <h1 className="text-headline font-bold">{t('loTrinh.tieuDe')}</h1>
                 <p className="mt-1 text-ink-2">{t('loTrinh.moTa')}</p>
+                {/* Đức–Anh đợt 3: lối sang khoá học theo chương */}
+                {duLieu?.meta?.chapters && (
+                    <Link to="/khoa-hoc" className={`mt-2 inline-flex min-h-11 items-center ${LINK}`}>
+                        {t('khoaHoc.batDau')}
+                    </Link>
+                )}
             </div>
             {duLieu ? (
                 // Dữ liệu mới (sau khi đổi nhánh hay quay về) thì dựng lại từ đầu

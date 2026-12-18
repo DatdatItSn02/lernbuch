@@ -30,6 +30,9 @@ import { BaiDoc } from './screens/doc/BaiDoc';
 import { DanhSachDe } from './screens/de/DanhSachDe';
 import { LoTrinh } from './screens/loTrinh/LoTrinh';
 import { ModuleLoTrinh } from './screens/loTrinh/ModuleLoTrinh';
+import { ChuongKhoaHoc } from './screens/khoaHoc/ChuongKhoaHoc';
+import { KhoaHoc } from './screens/khoaHoc/KhoaHoc';
+import { PhanKhoaHoc } from './screens/khoaHoc/PhanKhoaHoc';
 import { DeLuyen } from './screens/de/DeLuyen';
 import { DanhSachDoc } from './screens/doc/DanhSachDoc';
 import { DanhSachViet } from './screens/viet/DanhSachViet';
@@ -103,6 +106,9 @@ export function AppRoutes() {
                 <Route path="anh-hom-nay" element={<AnhHomNay />} />
                 <Route path="lo-trinh" element={<LoTrinh />} />
                 <Route path="lo-trinh/:id" element={<ModuleLoTrinh />} />
+                <Route path="khoa-hoc" element={<KhoaHoc />} />
+                <Route path="khoa-hoc/:chuong" element={<ChuongKhoaHoc />} />
+                <Route path="khoa-hoc/:chuong/:phan" element={<PhanKhoaHoc />} />
                 <Route path="chu-de" element={<ChuDeIndex key="chu-de" />} />
                 <Route path="cap-do" element={<CapDo />} />
                 <Route path="giao-tiep" element={<ChuDeIndex key="giao-tiep" kieu="giao-tiep" />} />

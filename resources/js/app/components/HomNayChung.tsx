@@ -221,6 +221,15 @@ export function ThemHomNay({ d }: { d: HomNayData }) {
                 </Link>
             ),
         );
+    // Đức–Anh đợt 3: khoá học theo chương
+    if (d.course) {
+        const tiep = d.course.next;
+        dong.push(
+            <Link to={tiep ? `/khoa-hoc/${tiep.chapter}/${tiep.section}` : '/khoa-hoc'} className={link}>
+                {tiep ? t('khoaHoc.hocTiepDong', { ma: tiep.chapter, ten: tiep.title_de }) : t('khoaHoc.batDau')}
+            </Link>,
+        );
+    }
     // G5 tuần 8: kỹ năng nên luyện trong 7 ngày qua
     if (d.skill_tip) {
         const kyNang = t(`deLuyen.kyNang.${d.skill_tip.skill}`).toLocaleLowerCase(ngonNgu());

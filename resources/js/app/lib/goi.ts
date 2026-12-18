@@ -57,7 +57,7 @@ export type BangGoi = {
 export type DonTomTat = { id: string; code: string; status: string; total: number; created_at: number | null; paid_at: number | null; plan_name: string };
 
 /** Các loại nội dung khoá được (kind của lỗi can_goi). */
-export const LOAI_KHOA = ['topic', 'grammar', 'exercise', 'read', 'listen', 'write', 'speak', 'exam', 'module', 'mode', 'offline'] as const;
+export const LOAI_KHOA = ['topic', 'grammar', 'exercise', 'read', 'listen', 'write', 'speak', 'exam', 'module', 'mode', 'offline', 'chapter'] as const;
 
 /** Mã lỗi hết lượt → quyền lợi (để màn Gói mở đúng dòng). */
 export const MA_HAN_MUC: Record<string, string> = {

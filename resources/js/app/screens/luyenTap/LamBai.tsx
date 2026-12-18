@@ -121,14 +121,16 @@ export function LamBai() {
     const thuTu = params.get('thu-tu') === '1' && bo.length > 0;
     const on = params.get('on') === '1';
     const n = Number(params.get('n') ?? '15') || 15;
+    // Đức–Anh đợt 3: bộ dài hơn 60 câu làm phần sau bằng ?tu=60
+    const tu = Math.max(0, Math.floor(Number(params.get('tu') ?? '0')) || 0);
     const cap = docCap(params.get('cap')).join(',');
     const ve = duongVe(params.get('ve'), '/bai-tap');
     const phieuMuon = params.get('cham') === 'phieu' && thuTu && bo.length === 1;
     const loai: LoaiLuot = on ? 'wrong_review' : bo.length === 0 ? 'quick' : bo.every((s) => s.startsWith('pl-')) ? 'plural' : 'set';
     const [lan, setLan] = useState(0);
-    const duongPhien = `/bai-tap/phien${truyVan({ bo: bo.join(','), cap: bo.length > 0 ? null : cap, on: on ? 1 : null, n, thu_tu: thuTu ? 1 : null, lan: lan || null })}`;
+    const duongPhien = `/bai-tap/phien${truyVan({ bo: bo.join(','), cap: bo.length > 0 ? null : cap, on: on ? 1 : null, n, thu_tu: thuTu ? 1 : null, tu: thuTu && tu > 0 ? tu : null, lan: lan || null })}`;
     const { duLieu, loi, taiLai, dangTai } = useApi<{ data: CauBaiTap[] }>(duongPhien);
-    const banTai = useBanTai(loai === 'set' && loi?.trangThai === 0, bo, n, thuTu, duongPhien);
+    const banTai = useBanTai(loai === 'set' && tu === 0 && loi?.trangThai === 0, bo, n, thuTu, duongPhien);
     const coBanTai = Array.isArray(banTai);
     const goc = duLieu?.data ?? (coBanTai ? banTai : undefined);
     // Đức–Anh đợt 2: bộ có câu mở hay câu tự chấm luôn làm từng câu
