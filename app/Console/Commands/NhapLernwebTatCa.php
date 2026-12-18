@@ -3,7 +3,8 @@
 namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\Artisan;
+use RuntimeException;
+use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\BufferedOutput;
 
 /**
@@ -63,7 +64,11 @@ class NhapLernwebTatCa extends Command
             $this->newLine();
             $this->line("== {$goi} ==");
             $ra = new BufferedOutput;
-            $ma = Artisan::call('app:nhap-lernweb', $thamSo, $ra);
+            // Chạy thẳng lệnh con với output riêng (Artisan::call lồng nhau ghi đè output của lần gọi ngoài)
+            $con = $this->getApplication()?->find('app:nhap-lernweb') ?? throw new RuntimeException('Không thấy lệnh app:nhap-lernweb.');
+            $vao = new ArrayInput($thamSo);
+            $vao->setInteractive(false);
+            $ma = $con->run($vao, $ra);
             $chu = $ra->fetch();
             $this->output->write($chu);
 
