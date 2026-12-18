@@ -1,13 +1,21 @@
 workflow: nhap-lernweb  job: nhap-lernweb  status: success
-commit: 01fe15f94e2cc5b1f6dff4b03a2f037185f99f4c  ref: main  run: 50408224837
+commit: 01fe15f94e2cc5b1f6dff4b03a2f037185f99f4c  ref: main  run: 50408386931
 
 
 ----- cuối log -----
 Chép raw_v7 từ work/raw-lernweb (fe733e6, 4561612 byte)
 Có 88 file trong raw_v7
-== app:nhap-lernweb khoa-hoc (chay-thu, nháp: khong), bản 20261218230921-01fe15f
+== app:nhap-lernweb khoa-hoc (ghi, nháp: khong), bản 20261218230921-01fe15f
 Gói khoa-hoc: /home/lernbuch/lernbuch/shared/lernweb/lo-trinh/raw_v7
-Đọc được: chuong 72 · cap A1 12 · bai_ngu_phap 216 · phan 577 · khoi goals 216 · khoi vocab 216 · khoi dialog 216 · khoi grammar 216 · khoi exercises 432 · bo 720 · bo_co_ngu_canh 152 · bo_co_loi_thoai 72 · cau mc 6.423 · cau_tu_cham 2.201 · cau fill 4.994 · cau order 574 · cau open 1.488 · khoi reading 72 · khoi listening 72 · khoi script 72 · khoi writing 72 · khoi speaking 72 · cap A2 12 · cap B1 12 · khoi text 135 · cap B2 12 · cap C1 12 · cap C2 12
+Đọc được: chuong 72 · cap A1 12 · bai_ngu_phap 216 · phan 577 · khoi goals 216 · khoi vocab 216 · khoi dialog 216 · khoi grammar 216 · khoi exercises 432 · bo 720 · bo_co_ngu_canh 152 · bo_co_loi_thoai 72 · cau mc 6.423 · cau_tu_cham 2.201 · cau fill 4.994 · cau order 574 · cau open 1.488 · khoi reading 72 · khoi listening 72 · khoi script 72 · khoi writing 72 · khoi speaking 72 · cap A2 12 · cap B1 12 · khoi text 135 · cap B2 12 · cap C1 12 · cap C2 12 · cau_khong_con_trong_file 0
 Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
-Chạy thử xong, chưa ghi gì. Thêm --ghi để ghi vào database.
+Đã ghi vào database:
+  Khoá học: mới 1, sửa 0, giữ nguyên 0
+  Chương ngữ pháp: mới 72, sửa 0, giữ nguyên 0
+  Chương khoá học: mới 72, sửa 0, giữ nguyên 0
+  Bài ngữ pháp: mới 216, sửa 0, giữ nguyên 0
+  Phần: mới 577, sửa 0, giữ nguyên 0
+  Bộ bài: mới 720, sửa 0, giữ nguyên 0
+  Câu bài tập: mới 13.479, sửa 0, giữ nguyên 0
+  Khối: mới 1.791, sửa 0, giữ nguyên 0
 Sau khi chạy: /up của web thật trả 200
