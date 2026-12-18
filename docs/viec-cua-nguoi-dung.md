@@ -400,7 +400,7 @@ Diễn tập 19/12 trên bản sao database thật: từ vựng, khoá học (72
    scp -i $k content\speaking_sentences.json public\data\speaking_topics.json public\data\speaking_exams.json server\speaking_long_answers.json server\speaking_long_rubrics.json server\speaking_model_answers.json server\speaking_exam_rubrics.json "${m}:lernbuch/shared/lernweb/sprechen/"
    cd ..
    ```
-2. Trả lời "đồng ý" trong chat để Claude: diễn tập lại đủ sáu gói, đưa nhánh `work/du-lieu-de-en` lên `main` (web thật deploy bản mới, 8 migration, khoảng vài giây), rồi chạy nhập thật sáu gói (`nhap-lernweb`, `goi` = `tat-ca`: chạy thử, ghi, kiểm lại) và viết báo cáo.
+2. **19/12: code đã lên web thật; khoá học (72 chương) và 288 bài nghe đã nhập** (việc 56, 62 xong). Tải xong file thì nhắn Claude nhập ba gói còn lại (`nhap-lernweb`, `goi` = `tat-ca`: chạy thử, ghi, kiểm lại) và viết báo cáo.
 3. Gói Đọc ghi nháp nếu nguồn `lernweb-lesen` chưa được xác nhận quyền phát hành (việc 58, bước 4). Muốn xuất bản thì sau khi nhập, sửa quyền dùng ở Quản trị → Nguồn rồi nhắn Claude chạy lại.
 
 ## Nhắc thêm

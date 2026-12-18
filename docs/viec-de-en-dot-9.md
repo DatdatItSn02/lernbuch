@@ -30,7 +30,7 @@ Viết 19/12/2026 cho Opus. Lộ trình: `docs/lo-trinh-de-en.md` (đợt 9). Nh
 | 5 | ✅ Tài liệu phần 1. **Đẩy lần 2. DỪNG, báo người dùng** | mục 5 | | |
 | **Phần 2** | (chỉ sau khi người dùng đồng ý) | | | |
 | 6 | Diễn tập đủ sáu gói (nếu lần 1 còn thiếu file) | | mục 6.1 | báo cáo `dien-tap` |
-| 7 | Đưa lên `main`, chờ deploy | | mục 6.2 | CI trên `main`, `/up` |
+| 7 | ✅ Đưa lên `main`, chờ deploy | | mục 6.2 | CI trên `main`, `/up` |
 | 8 | Nhập thật: `chay-thu`, `ghi`, `kiem-lai` | | mục 6.3 | báo cáo `nhap-lernweb` |
 | 9 | Báo cáo, tài liệu, nhả file. Báo người dùng | mục 7 | | |
 
@@ -131,4 +131,5 @@ Lỗi ở lần 2 (ghi dở): bộ nhập chạy lại không nhân đôi; đọ
 - Bước 2: lệnh con chạy bằng `find('app:nhap-lernweb')->run()` với output riêng, không dùng `Artisan::call` lồng nhau (lần gọi trong làm hỏng output và mã thoát của lần gọi ngoài trong test). Test chạy thử đọc output bằng `Artisan::call` ở ngoài.
 - Bước 3, mục 4.2: **giữ nguyên** dòng dựng database của `web-checks.sh`: dòng cũ không nhập `tu-vung` (thẻ, chủ đề Lernweb), đổi sang lệnh mới sẽ thêm thẻ vào database của test trình duyệt và có thể đổi số các spec đang đếm.
 - Bước 4 (diễn tập lần 1, 19/12, bản `ec78229`): migration 8 file trong 2 giây; `tu-vung` khớp (8.495, 0 tạo); `khoa-hoc` khớp đủ số mục 2 (72 chương, 577 phần, 216 bài, 720 bộ, 13.479 câu, 1.791 khối); `nghe` khớp (288 bài, 3.317 lượt, 12 tách, 3.329 câu, 161 người nói, 72 bộ, 288 khối); `doc`, `viet`, `noi` **thiếu file trên máy chủ**; lần hai `--khong-doi`: 0 tạo, 0 sửa; bảng người học không đổi (chỉ `audit_logs` 41 → 47); trang `/`, `/app`, API trả 200; database thử 39,6 MB; mỗi lệnh 11 và 4 giây. Nguồn `lernweb-kurs` quyền `allowed`: khoá học và bài nghe xuất bản. Báo cáo không ghi vào `latest-dien-tap-dien-tap.txt` (file đó vẫn là lần 14/12); đọc bằng `gh run view <id> --log`.
+- 19/12, 05:49 người dùng: "deploy lên web" (chưa tải file Đọc, Viết, Nói). Diễn tập lại trên `01fe15f`: như lần 1. Đưa lên `main` (`1aa75b8..01fe15f`), CI xanh, deploy xong, `/up` 200, bản `20261218230921-01fe15f`. Nhập thật từng gói có file bằng workflow `nhap-lernweb`: `khoa-hoc` chạy thử rồi ghi (1 khoá học, 72 chương, 216 bài, 577 phần, 720 bộ, 13.479 câu, 1.791 khối, tất cả mới), `nghe` ghi (288 bài, 3.329 câu, nối 288 khối và 72 bộ). Từ vựng đã có từ 17/12. **Còn lại**: `doc`, `viet`, `noi` chờ người dùng tải file (việc 64), rồi `tat-ca` ghi và `kiem-lai`, báo cáo (bước 8, 9).
 - Nhãn "Bài nghe (nháp tới khi có âm thanh)" trong báo cáo của gói `nghe` đã cũ từ đợt 7b (bài xuất bản ngay); chưa sửa.
