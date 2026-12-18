@@ -735,9 +735,9 @@ dat	pest	-	tests/Feature/BaiTapTaiTest.php	bộ hơn 60 câu trả đủ, đúng
 dat	pest	-	tests/Feature/BaiTapTaiTest.php	bộ quá 60 câu vẫn đủ: thêm câu cho tới 75
 dat	pest	-	tests/Feature/BaiTapTaiTest.php	slug lạ, bộ nháp: 404; slug sai dạng: 404
 dat	pest	-	tests/Feature/BaiTapTaiTest.php	khách xem thử dùng được
-hong	pest	-	tests/Feature/BaiVietApiTest.php	danh sách: chỉ đề đã xuất bản; xếp theo cấp (chưa xếp cấp cuối), thứ tự, mã; attempts và last theo từng người
+dat	pest	-	tests/Feature/BaiVietApiTest.php	danh sách: chỉ đề đã xuất bản; xếp theo cấp (chưa xếp cấp cuối), thứ tự, mã; attempts và last theo từng người
 dat	pest	-	tests/Feature/BaiVietApiTest.php	đề nháp, đã ẩn, đã xoá: không có trong danh sách và 404 ở cả ba route có {id}
-hong	pest	-	tests/Feature/BaiVietApiTest.php	chi tiết: đủ khoá, tổng điểm tối đa, các lần nộp mới nhất trước, latest đầy đủ, quota theo gói
+dat	pest	-	tests/Feature/BaiVietApiTest.php	chi tiết: đủ khoá, tổng điểm tối đa, các lần nộp mới nhất trước, latest đầy đủ, quota theo gói
 dat	pest	-	tests/Feature/BaiVietApiTest.php	khách xem thử xem được đề, không có lần nộp
 dat	pest	-	tests/Feature/BaiVietApiTest.php	bài nộp của người khác, của đề khác, của Viết câu: 404
 dat	pest	-	tests/Feature/BaiVietApiTest.php	đề mẫu của máy thử: chạy lại không nhân đôi; A1 có ba ý và bài mẫu, A2 không có
@@ -1038,7 +1038,7 @@ dat	pest	-	tests/Feature/DeVietQuanTriTest.php	xuất bản thiếu nguồn, ngu
 dat	pest	-	tests/Feature/DeVietQuanTriTest.php	xuất bản thiếu nguồn, nguồn unknown, nguồn không giấy phép báo ở source_id; nháp không cần nguồn with data set "dataset "không giấy phép""
 dat	pest	-	tests/Feature/DeVietQuanTriTest.php	người không có quyền xuất bản không đổi được trạng thái; vai trò không có quyền nội dung 403
 dat	pest	-	tests/Feature/DeVietQuanTriTest.php	xoá đề: xoá mềm, bài nộp của người học giữ nguyên
-hong	pest	-	tests/Feature/DeVietQuanTriTest.php	Đức–Anh đợt 5: đề có bảng tiêu chí của kỳ thi không cần ô tiêu chí; số từ tối đa; ô biểu mẫu chỉ xem; cột kiểu; lọc kiểu
+dat	pest	-	tests/Feature/DeVietQuanTriTest.php	Đức–Anh đợt 5: đề có bảng tiêu chí của kỳ thi không cần ô tiêu chí; số từ tối đa; ô biểu mẫu chỉ xem; cột kiểu; lọc kiểu
 dat	pest	-	tests/Feature/DeVietTest.php	bảng mặc định ra 4 tiêu chí tổng 20 điểm; viết rồi đọc lại ra đúng mảng; mô tả có dấu |
 dat	pest	-	tests/Feature/DeVietTest.php	bảng tiêu chí sai báo lỗi có số dòng with data set "dataset "0 dòng""
 dat	pest	-	tests/Feature/DeVietTest.php	bảng tiêu chí sai báo lỗi có số dòng with data set "dataset "7 dòng""
