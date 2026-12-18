@@ -74,6 +74,8 @@ test('đọc theo, nói dài, bộ đề nói', async ({ page }, info) => {
     await expect(page.getByText('Ich esse gern Brot.')).toBeVisible();
     await kiem(page, info, 'doc-theo');
     await page.getByRole('button', { name: 'Đọc câu này' }).click();
+    // Ghi ít nhất 2 giây (micro giả phát tiếng bíp; file quá ngắn bị coi là im lặng)
+    await expect(page.getByText(/Đang ghi 2\//)).toBeVisible({ timeout: 6000 });
     await page.getByRole('button', { name: 'Dừng' }).click();
     await expect(page.getByText('Đạt: khớp 4/4 từ')).toBeVisible({ timeout: 15_000 });
     await kiem(page, info, 'doc-theo-kq');
@@ -86,7 +88,7 @@ test('đọc theo, nói dài, bộ đề nói', async ({ page }, info) => {
     await page.goto('/app/noi');
     await page.getByRole('link', { name: /^Mein Morgen/ }).click();
     await page.getByRole('button', { name: 'Bắt đầu nói' }).click();
-    await expect(page.getByText(/Đang chép/)).toBeVisible();
+    await expect(page.getByText(/Đang chép .* · 17 từ/)).toBeVisible();
     await page.getByRole('button', { name: 'Dừng' }).click();
     await expect(page.getByText('Bản chép lời', { exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Nộp cho AI chấm' }).click();

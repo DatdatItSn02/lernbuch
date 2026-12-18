@@ -198,7 +198,7 @@ export function NutPhatAm({ cardId, exampleId, sentenceId, onKetQua, chu, url = 
                 </div>
             )}
 
-            {(tt.o === 'azure' || tt.o === 'duPhong') && tt.kq.pass && <DongDat kq={tt.kq.pass} />}
+            {(tt.o === 'azure' || tt.o === 'duPhong') && tt.kq.status === 'ok' && tt.kq.pass && <DongDat kq={tt.kq.pass} />}
             {tt.o === 'azure' && <KetQuaAzure kq={tt.kq} />}
             {tt.o === 'duPhong' && <KetQuaTrinhDuyet kq={tt.kq} nghe={tt.nghe} />}
 
