@@ -1,476 +1,94 @@
 workflow: ci  job: web  status: cancelled
-commit: 8760eb0c0a93021130a09c180c2aeb929aeb3c95  ref: work/du-lieu-de-en  run: 50329236537
+commit: ae2cb697685dfd3543c93343c8221834286fd025  ref: work/du-lieu-de-en  run: 50329981303
 
 ✔ Kiểm kiểu TypeScript
 ✔ ESLint
 ✔ npm audit (lỗ hổng mức cao của gói chạy trên trình duyệt)
-✔ Vitest
-✔ Build Vite (app học, trang chào, theme quản trị)
-✔ Mã Hỏi AI nằm trong gói tải riêng (manifest của Vite)
-✔ Tương phản màu WCAG AA (palette_check.py trên tokens.css)
-✔ Test palette_check (cả trường hợp lỗi)
-✔ Test sinh icon app (cả trường hợp lỗi)
-✔ Database cho test trình duyệt (migrate, dữ liệu khởi tạo, tài khoản người học thử, nội dung mẫu, bật lịch FSRS, hai ảnh mỗi ngày mẫu, khoá học, bài đọc, đề viết, đề nói và bài nghe Đức–Anh mẫu (âm thanh im lặng))
 
 ----- cuối log -----
-��[39m resources/js/app/screens/doc/BaiDocLernweb.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 665[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/hangCho.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 389[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/ai/TabHoiAi.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 1288[2mms[22m[39m
-   [32m✓[39m Tab Hỏi AI [2m(7)[22m
-     [33m[2m✓[22m[39m bấm giải thích: đang trả lời rồi bốn phần; gửi đúng mã thẻ; số lượt còn lại từ máy chủ[33m 647[2mms[22m[39m
- [32m✓[39m resources/js/app/components/Goi.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[32m 262[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/ai/TroChuyen.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 1013[2mms[22m[39m
-   [32m✓[39m Trò chuyện [2m(6)[22m
-     [33m[2m✓[22m[39m danh sách cuộc cũ; chọn tình huống rồi bắt đầu: tạo cuộc và mở cuộc đó[33m 552[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/noi/BoDeNoi.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 976[2mms[22m[39m
-   [32m✓[39m Bộ đề nói [2m(3)[22m
-     [33m[2m✓[22m[39m danh sách: chứng chỉ, số phần, đã luyện[33m 466[2mms[22m[39m
-     [33m[2m✓[22m[39m một bộ: thời gian, từng phần, khối lồng nhau, bài mẫu trong details, nhãn lạ không hiện, đề nói dài[33m 424[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/GoiL.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 749[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/hoc/CardL.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 840[2mms[22m[39m
- [32m✓[39m resources/js/app/i18n/i18n.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 450[2mms[22m[39m
- [32m✓[39m resources/js/app/components/ThuVienL.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[32m 233[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/taiVe.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 38[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/HomNayL.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 839[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/noiDung.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 412[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/srs.test.ts [2m([22m[2m101 tests[22m[2m)[22m[32m 83[2mms[22m[39m
- [32m✓[39m resources/js/app/components/TaiVeMay.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 312[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/nghe/TuVungBaiNghe.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 788[2mms[22m[39m
-   [32m✓[39m Từ vựng của bài nghe (AI rút từ) [2m(3)[22m
-     [33m[2m✓[22m[39m rút: danh sách có checkbox và nhãn, mục đã có không chọn sẵn, loại bằng chữ, câu báo cắt bớt; lưu vào bộ mới với tên mặc định[33m 610[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/TraTu.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 1881[2mms[22m[39m
-   [32m✓[39m Tra từ [2m(8)[22m
-     [33m[2m✓[22m[39m ô trống thì hiện tra gần đây: mở lại thẻ đã xem, bấm chữ cũ để tra lại[33m 489[2mms[22m[39m
-     [33m[2m✓[22m[39m gõ rồi ngừng thì tra; từ khớp đúng đứng đầu; đếm kết quả; chữ tra nằm trên đường dẫn[33m 375[2mms[22m[39m
-     [33m[2m✓[22m[39m mở đường dẫn có ?q= thì tra ngay; một chữ cái thì nhắc gõ thêm, không hỏi máy chủ[33m 368[2mms[22m[39m
-     [33m[2m✓[22m[39m phím / đưa tiêu điểm vào ô tra; Esc xoá chữ[33m 314[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/ai/HoiAi.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 842[2mms[22m[39m
-   [32m✓[39m Trang Hỏi AI [2m(5)[22m
-     [33m[2m✓[22m[39m AI chưa mở cho tài khoản: không có mục Hỏi AI, mở thẳng đường dẫn thì Không tìm thấy[33m 445[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/GoiKhoa.test.tsx [2m([22m[2m15 tests[22m[2m)[22m[33m 1848[2mms[22m[39m
-   [32m✓[39m Mở nội dung khoá: API trả 403 can_goi [2m(11)[22m
-     [33m[2m✓[22m[39m /nghe/1/loi-thoai: hiện khối CanGoi đúng kind, có link tới màn Gói[33m 358[2mms[22m[39m
-     [33m[2m✓[22m[39m /viet/1: hiện khối CanGoi đúng kind, có link tới màn Gói[33m 347[2mms[22m[39m
-     [33m[2m✓[22m[39m /noi/1: hiện khối CanGoi đúng kind, có link tới màn Gói[33m 398[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/de/DeLuyenChungChi.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 478[2mms[22m[39m
-   [32m✓[39m Đề luyện theo chứng chỉ [2m(4)[22m
-     [33m[2m✓[22m[39m A1: thang và không ngưỡng ở đầu đề; kết quả thô, quy đổi, dòng luyện tập, không có Đạt hay Chưa đạt; lượt không kết luận[33m 309[2mms[22m[39m
- [32m✓[39m resources/js/app/components/ThemVaoBo.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 741[2mms[22m[39m
-   [32m✓[39m Thêm vào bộ [2m(4)[22m
-     [33m[2m✓[22m[39m tích thì thêm, bỏ tích thì bỏ; có câu báo[33m 319[2mms[22m[39m
- [32m✓[39m resources/js/app/components/Article.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 77[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/nghe/NgheHieu.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 830[2mms[22m[39m
-   [32m✓[39m Nghe hiểu [2m(4)[22m
-     [33m[2m✓[22m[39m tiêu đề, trình phát có điều khiển, không lộ lời thoại; nộp, kết quả từng câu[33m 646[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/BoThe.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 550[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/ai/BaiHocAi.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 819[2mms[22m[39m
-   [32m✓[39m Bài học AI [2m(5)[22m
-     [33m[2m✓[22m[39m danh sách bài kèm điểm; nút gợi ý điền chủ đề; soạn bài gửi đúng thân rồi mở bài[33m 556[2mms[22m[39m
- [32m✓[39m resources/js/app/components/DuongLenNui.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 936[2mms[22m[39m
-   [32m✓[39m Đường lên đỉnh [2m(4)[22m
-     [33m[2m✓[22m[39m sáu chặng từ đỉnh xuống thung lũng, tên đọc ra là chữ nhìn thấy: độ cao, số từ, đến hạn[33m 419[2mms[22m[39m
- [32m✓[39m resources/js/app/components/AnhNgay.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 399[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/baiTap.test.ts [2m([22m[2m39 tests[22m[2m)[22m[32m 42[2mms[22m[39m
- [32m✓[39m tests/js/swTai.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 42[2mms[22m[39m
-Not implemented: navigation to another Document
- [32m✓[39m resources/js/app/lib/ghiSau.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 66[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/speech.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 17[2mms[22m[39m
- [32m✓[39m tests/js/lighthouse.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 16[2mms[22m[39m
- [32m✓[39m tests/js/swPush.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 45[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/SoTay.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 935[2mms[22m[39m
-   [32m✓[39m Sổ tay [2m(4)[22m
-     [33m[2m✓[22m[39m tìm trong sổ tay: ngừng gõ thì hỏi máy chủ; không khớp thì báo[33m 399[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/nguPhap.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 18[2mms[22m[39m
- [32m✓[39m resources/js/app/state/store.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 45[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/loTrinh/ModuleLoTrinh.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 489[2mms[22m[39m
-   [32m✓[39m Module của lộ trình [2m(3)[22m
-     [33m[2m✓[22m[39m dòng tổng, thanh tiến độ, mô tả, mục đúng thứ tự, link, lang, trạng thái bốn dạng[33m 366[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/doc/DanhSachDoc.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 585[2mms[22m[39m
- [32m✓[39m resources/js/app/App.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 595[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/api.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 28[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/baoLoiMay.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 43[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/nhacHoc.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 47[2mms[22m[39m
- [32m✓[39m resources/js/app/components/AudioButton.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 189[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/chepChinhTa.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 25[2mms[22m[39m
- [32m✓[39m resources/js/app/components/RanhGioiLoi.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 188[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/hoc/PhienLuyenL.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 339[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/viet/DanhSachViet.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 312[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/noi/BaiNoiL.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 531[2mms[22m[39m
-   [32m✓[39m Bài nói: bảng điểm ở L [2m(3)[22m
-     [33m[2m✓[22m[39m bốn phần đúng thứ tự, nhận xét từ vựng; điểm có số thì không data-mo[33m 452[2mms[22m[39m
- [32m✓[39m resources/js/app/components/DoiCheDo.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 734[2mms[22m[39m
-   [32m✓[39m Đổi chế độ ở trang chủ đề [2m(5)[22m
-     [33m[2m✓[22m[39m L: bảy ô ẩn sau nút; bấm mở 7 link; Esc đóng, tiêu điểm về nút[33m 454[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/HocCacThe.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 322[2mms[22m[39m
- [32m✓[39m resources/js/app/components/MucLucTrang.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 591[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/nhanGiongDai.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 13[2mms[22m[39m
- [32m✓[39m resources/js/app/components/ai/OHoiAi.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 136[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/ai/VeLaiL.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 541[2mms[22m[39m
-   [32m✓[39m Đường quay lại ở Hỏi AI [2m(3)[22m
-     [33m[2m✓[22m[39m L, cuộc trò chuyện: link có biểu tượng, tên không có mũi tên chữ[33m 419[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/BoTheChiTietL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 422[2mms[22m[39m
-   [32m✓[39m Viết thẻ mới ở giao diện L [2m(2)[22m
-     [33m[2m✓[22m[39m ẩn sau nút; mở thì ô đầu giữ tiêu điểm; lưu xong form vẫn mở[33m 302[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/boThe.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 8[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/viet/BaiVietL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 664[2mms[22m[39m
-   [32m✓[39m Bài viết: bảng điểm [2m(2)[22m
-     [33m[2m✓[22m[39m L: bảng lưới có tên tiêu chí, điểm x/y và nhận xét; không có caption[33m 537[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/de/DanhSachDe.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 356[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/luyenTap/BaiTapL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 457[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/TheTuL.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 529[2mms[22m[39m
-   [32m✓[39m Đầu trang Thẻ từ ở giao diện L [2m(3)[22m
-     [33m[2m✓[22m[39m nghe và sao cạnh từ, đứng trước nút Tạm ngưng; danh từ có dòng Số nhiều[33m 321[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/ai/DocLen.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 700[2mms[22m[39m
-   [32m✓[39m Hỏi AI đọc lên cho trình đọc màn hình [2m(3)[22m
-     [33m[2m✓[22m[39m lúc chờ: dòng "AI đang trả lời…" có role="status"[33m 519[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/AnhHomNay.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 441[2mms[22m[39m
- [32m✓[39m tests/js/chuVietThang.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1052[2mms[22m[39m
-   [32m✓[39m app học không còn chữ viết thẳng [2m(1)[22m
-     [33m[2m✓[22m[39m mọi file trong resources/js/app[33m 1031[2mms[22m[39m
- [32m✓[39m resources/js/app/components/nghe/TrinhPhat.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 120[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/md.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 16[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/TienDoL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 501[2mms[22m[39m
-   [32m✓[39m Tiến độ [2m(2)[22m
-     [33m[2m✓[22m[39m giao diện L: tiêu đề Tiến độ, có 14 ngày, sáu mức thẻ, đến hạn theo chủ đề, dòng câu sai, và phần chuỗi cũ[33m 409[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/phim.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 47[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/noi/DanhSachNoi.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 332[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/wav.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 20[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/fsrs.test.ts [2m([22m[2m62 tests[22m[2m)[22m[32m 22[2mms[22m[39m
- [32m✓[39m tests/js/vungDocAi.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 13[2mms[22m[39m
- [32m✓[39m resources/js/app/components/BangDiemL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 100[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/CaiDatL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 584[2mms[22m[39m
-   [32m✓[39m Cài đặt: số từ mới mỗi lượt [2m(2)[22m
-     [33m[2m✓[22m[39m giao diện L: đúng một ô Từ mới mỗi lượt học, có dòng giải thích (đợt 5b bỏ ô trùng của đợt 4)[33m 410[2mms[22m[39m
- [32m✓[39m tests/js/logoL.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 8[2mms[22m[39m
- [32m✓[39m resources/js/app/components/CayChuDeL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 363[2mms[22m[39m
- [32m✓[39m resources/js/app/components/MuoiBonNgayL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 176[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/cheDoGanNhat.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 12[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/soSanh.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 11[2mms[22m[39m
- [32m✓[39m resources/js/app/components/CacTieng.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 39[2mms[22m[39m
- [32m✓[39m resources/js/app/components/ChoiceL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 152[2mms[22m[39m
- [32m✓[39m resources/js/app/components/VanBanMd.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 63[2mms[22m[39m
- [32m✓[39m tests/js/swTrangChoMang.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 17[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/chang.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 29[2mms[22m[39m
- [32m✓[39m tests/js/khoiGap.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 7[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/nguPhap.chung.test.ts [2m([22m[2m28 tests[22m[2m)[22m[32m 21[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/muiGio.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 13[2mms[22m[39m
- [32m✓[39m resources/js/app/components/LevelIconL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 136[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/taiKhoanDuLieu.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 8[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/nghe.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 7[2mms[22m[39m
-
-[2m Test Files [22m [1m[32m136 passed[39m[22m[90m (136)[39m
-[2m      Tests [22m [1m[32m1260 passed[39m[22m[90m (1260)[39m
-[2m   Start at [22m 15:42:39
-[2m   Duration [22m 98.90s[2m (tests 40%, environment 32%, import 15%, setup 10%, transform 4%)[22m
-
-[2mEnvironment [22m [33mjsdom was created 136 times[39m[2m · 86.98s total, 32% of tracked time[22m
-[2m            [22m [2mcreate it once per worker with [22m[33mpool: 'vmThreads'[39m[2m (keeps per-file isolation) or [22m[33misolate: false[39m[2m (shares it across files)[22m
-[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#test-environments[22m
-
-JSON report written to /home/runner/work/lernbuch/lernbuch/ket-qua-tho/vitest.json
-✔ Vitest
+::group::Kiểm kiểu TypeScript
+✔ Kiểm kiểu TypeScript
 ::endgroup::
-::group::Build Vite (app học, trang chào, theme quản trị)
-[36mvite v8.3.8 [32mbuilding client environment for production...[36m[39m
-transforming...
-
-/logo/dau.svg referenced in /logo/dau.svg didn't resolve at build time, it will remain unchanged to be resolved at runtime
-✓ 2407 modules transformed.
-rendering chunks...
-computing gzip size...
-public/build/assets/wix-madefor-text-vietnamese-400-italic-_YBtF83J.woff2       4.02 kB
-public/build/assets/wix-madefor-display-vietnamese-800-normal-BUi0DAu1.woff2    4.45 kB
-public/build/assets/wix-madefor-text-vietnamese-600-normal-ClIcaQzF.woff2       4.47 kB
-public/build/assets/wix-madefor-display-vietnamese-600-normal-C6cPECHK.woff2    4.55 kB
-public/build/assets/wix-madefor-display-vietnamese-700-normal-DhELnwGF.woff2    4.56 kB
-public/build/assets/wix-madefor-text-latin-ext-600-normal-BQreaJbW.woff2        7.62 kB
-public/build/assets/wix-madefor-text-vietnamese-400-normal-Dnw10AEG.woff2       7.62 kB
-public/build/assets/wix-madefor-text-vietnamese-800-normal-DAjsty8o.woff2       7.69 kB
-public/build/assets/wix-madefor-display-latin-ext-800-normal-CFmfkecq.woff2     7.70 kB
-public/build/assets/wix-madefor-text-vietnamese-700-normal-bQVaHRWa.woff2       7.76 kB
-public/build/assets/wix-madefor-display-latin-ext-600-normal-LLU3vgXt.woff2     7.83 kB
-public/build/assets/wix-madefor-display-latin-ext-700-normal-DUyvg_Cm.woff2     7.85 kB
-public/build/assets/wix-madefor-text-latin-ext-400-italic-C8oxr-b6.woff2       10.76 kB
-public/build/assets/wix-madefor-text-latin-ext-400-normal-YUx8kuiw.woff2       11.36 kB
-public/build/assets/be-vietnam-pro-vietnamese-400-normal-CRcqvyg1.woff2        11.53 kB
-public/build/assets/patrick-hand-vietnamese-400-normal-65jA92mZ.woff2          11.57 kB
-public/build/assets/be-vietnam-pro-vietnamese-400-italic-CIY6FnMe.woff2        11.84 kB
-public/build/assets/wix-madefor-text-latin-ext-700-normal-CxEaBIWi.woff2       11.85 kB
-public/build/assets/wix-madefor-text-latin-600-normal-VRkU6i7S.woff2           11.99 kB
-public/build/assets/wix-madefor-display-latin-800-normal-CYhkuhL2.woff2        12.04 kB
-public/build/assets/be-vietnam-pro-vietnamese-500-normal-DREgrEoJ.woff2        12.17 kB
-public/build/assets/be-vietnam-pro-vietnamese-600-normal-nyU-ZL2p.woff2        12.17 kB
-public/build/assets/wix-madefor-text-latin-ext-800-normal-CsjgWjQM.woff2       12.27 kB
-public/build/assets/wix-madefor-display-latin-600-normal-D9gqXEXw.woff2        12.32 kB
-public/build/assets/wix-madefor-display-latin-700-normal-BNZ7w_tB.woff2        12.40 kB
-public/build/assets/be-vietnam-pro-vietnamese-800-normal-D4LFh2W4.woff2        12.40 kB
-public/build/assets/be-vietnam-pro-vietnamese-700-normal-Csr0PCuG.woff2        12.46 kB
-public/build/assets/be-vietnam-pro-latin-ext-400-normal-CiZNW1ec.woff2         13.05 kB
-public/build/assets/be-vietnam-pro-latin-ext-400-italic-Crz7h8Mn.woff2         13.12 kB
-public/build/assets/be-vietnam-pro-latin-ext-500-normal-h0Fp6aX0.woff2         13.54 kB
-public/build/assets/be-vietnam-pro-latin-ext-600-normal-BNd8euf0.woff2         13.60 kB
-public/build/assets/be-vietnam-pro-latin-ext-800-normal-GEpNgheG.woff2         13.75 kB
-public/build/assets/be-vietnam-pro-latin-ext-700-normal-C8_gqRu2.woff2         13.85 kB
-public/build/assets/wix-madefor-text-latin-400-normal-BDX3cb1I.woff2           16.46 kB
-public/build/assets/wix-madefor-text-latin-400-italic-6KKVZEXB.woff2           16.93 kB
-public/build/assets/wix-madefor-text-latin-700-normal-WuY3kuJ_.woff2           16.98 kB
-public/build/assets/wix-madefor-text-latin-800-normal-BSRZudiD.woff2           17.70 kB
-public/build/assets/patrick-hand-latin-ext-400-normal-Dno5CMlI.woff2           20.11 kB
-public/build/assets/be-vietnam-pro-latin-400-normal-PpnXBOrz.woff2             21.16 kB
-public/build/assets/be-vietnam-pro-latin-400-italic-Czf7pqeE.woff2             21.43 kB
-public/build/assets/be-vietnam-pro-latin-500-normal-B6LVzGNe.woff2             21.89 kB
-public/build/assets/be-vietnam-pro-latin-600-normal-BZDkUTrt.woff2             22.03 kB
-public/build/assets/be-vietnam-pro-latin-700-normal-DlW1Zbsh.woff2             22.15 kB
-public/build/assets/be-vietnam-pro-latin-800-normal-BpHZASpI.woff2             22.32 kB
-public/build/assets/patrick-hand-latin-400-normal-B7HHA2Vw.woff2               23.94 kB
-public/build/manifest.json                                                     25.67 kB │ gzip:   2.18 kB
-public/build/assets/app-DTx78JmX.css                                           76.92 kB │ gzip:  13.81 kB
-public/build/assets/theme-CQgohZUd.css                                        726.74 kB │ gzip:  73.76 kB
-public/build/assets/app-BvRk9kiK.js                                             0.00 kB │ gzip:   0.02 kB
-public/build/assets/BangDiemL-BL-hANzt.js                                       1.08 kB │ gzip:   0.49 kB
-public/build/assets/TroGiup-CU5ImtXF.js                                         1.20 kB │ gzip:   0.59 kB
-public/build/assets/chung-hdRzw0Y1.js                                           1.22 kB │ gzip:   0.69 kB
-public/build/assets/TabHoiAi-DivYdOJV.js                                        1.38 kB │ gzip:   0.65 kB
-public/build/assets/NgheHieu-uZPkQaG9.js                                        1.98 kB │ gzip:   0.98 kB
-public/build/assets/BoDeNoi-BStg3Nmy.js                                         2.07 kB │ gzip:   1.00 kB
-public/build/assets/DocTheo-TlUqk_Fg.js                                         2.20 kB │ gzip:   1.02 kB
-public/build/assets/YeuCau-BPmAb3ag.js                                          2.85 kB │ gzip:   1.33 kB
-public/build/assets/NhomDocTheo-CEGQatON.js                                     3.25 kB │ gzip:   1.37 kB
-public/build/assets/LienHe-B2vKaaWB.js                                          3.56 kB │ gzip:   1.49 kB
-public/build/assets/XemBaiHocAi-DStIanJa.js                                     4.49 kB │ gzip:   1.67 kB
-public/build/assets/CuocTroChuyen-B1h-DtlT.js                                   4.55 kB │ gzip:   1.69 kB
-public/build/assets/TuVungBaiNghe-f9xQe_HQ.js                                   6.01 kB │ gzip:   2.14 kB
-public/build/assets/LoiThoai-Bp-KbL4Y.js                                        6.82 kB │ gzip:   2.55 kB
-public/build/assets/BoDeNoiChiTiet-7N3FPuGW.js                                  8.80 kB │ gzip:   2.76 kB
-public/build/assets/HoiAi-CUZ--s21.js                                           9.77 kB │ gzip:   3.24 kB
-public/build/assets/BaiViet-IxUNUtco.js                                        21.14 kB │ gzip:   5.61 kB
-public/build/assets/BaiNoi-u_M6r3n8.js                                         21.67 kB │ gzip:   5.53 kB
-public/build/assets/en-BH_opbro.js                                             64.23 kB │ gzip:  23.26 kB
-public/build/assets/Goi-CQzGmK5J.js                                           135.44 kB │ gzip:  48.44 kB
-public/build/assets/main-hV1Mn--G.js                                          713.03 kB │ gzip: 193.15 kB
-
-[33m[plugin builtin:vite-reporter] 
-(!) Some chunks are larger than 500 kB after minification. Consider:
-- Using dynamic import() to code-split the application
-- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
-- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 1.28s[39m
-✔ Build Vite (app học, trang chào, theme quản trị)
+::group::ESLint
+✔ ESLint
 ::endgroup::
-::group::Mã Hỏi AI nằm trong gói tải riêng (manifest của Vite)
-Gói chính 829 KB, Hỏi AI 20 KB (tải riêng: 4/4 màn)
-✔ Mã Hỏi AI nằm trong gói tải riêng (manifest của Vite)
+::group::npm audit (lỗ hổng mức cao của gói chạy trên trình duyệt)
+found 0 vulnerabilities
+✔ npm audit (lỗ hổng mức cao của gói chạy trên trình duyệt)
 ::endgroup::
-::group::Tương phản màu WCAG AA (palette_check.py trên tokens.css)
-Tương phản: 98/98 cặp đạt WCAG 2 AA (sáng và tối)
-Tương phản cao: 98/98 cặp đạt (chữ 7:1, viền và biểu tượng 4,5:1)
-✔ Tương phản màu WCAG AA (palette_check.py trên tokens.css)
-::endgroup::
-::group::Test palette_check (cả trường hợp lỗi)
-.........
-----------------------------------------------------------------------
-Ran 9 tests in 0.109s
+::group::Vitest
 
-OK
-✔ Test palette_check (cả trường hợp lỗi)
-::endgroup::
-::group::Test sinh icon app (cả trường hợp lỗi)
-/home/runner/work/lernbuch/lernbuch/design/test_icons.py:54: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
-  diem = list(img.getdata())
-/usr/lib/python3.14/unittest/case.py:615: ResourceWarning: unclosed file <_io.BufferedReader name='/home/runner/work/lernbuch/lernbuch/public/favicon.ico'>
-  result = method()
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-.../home/runner/work/lernbuch/lernbuch/design/test_icons.py:36: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
-  diem = list(img.getdata())
-./home/runner/work/lernbuch/lernbuch/design/test_icons.py:21: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpowvch1et/icons/icon-512.png'>
-  sizes = {p.name: Image.open(p).size for p in (Path(d) / "icons").iterdir()}
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/runner/work/lernbuch/lernbuch/design/test_icons.py:21: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpowvch1et/icons/icon-maskable-512.png'>
-  sizes = {p.name: Image.open(p).size for p in (Path(d) / "icons").iterdir()}
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/runner/work/lernbuch/lernbuch/design/test_icons.py:21: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpowvch1et/icons/icon-192.png'>
-  sizes = {p.name: Image.open(p).size for p in (Path(d) / "icons").iterdir()}
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/lib/python3.14/unittest/case.py:615: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpowvch1et/favicon.ico'>
-  result = method()
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-..
-----------------------------------------------------------------------
-Ran 6 tests in 0.788s
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.1 [39m[90m/home/runner/work/lernbuch/lernbuch[39m
 
-OK
-✔ Test sinh icon app (cả trường hợp lỗi)
-::endgroup::
-::group::Database cho test trình duyệt (migrate, dữ liệu khởi tạo, tài khoản người học thử, nội dung mẫu, bật lịch FSRS, hai ảnh mỗi ngày mẫu, khoá học, bài đọc, đề viết, đề nói và bài nghe Đức–Anh mẫu (âm thanh im lặng))
-
-   INFO  Preparing database.  
-
-  Creating migration table ....................................... 6.86ms DONE
-
-   INFO  Running migrations.  
-
-  2026_11_25_000001_create_identity_tables ..................... 229.16ms DONE
-  2026_11_25_000002_create_content_tables ...................... 551.60ms DONE
-  2026_11_25_000003_create_learning_tables ..................... 208.71ms DONE
-  2026_11_25_000004_create_ai_tables ........................... 169.76ms DONE
-  2026_11_25_000005_create_billing_tables ...................... 299.87ms DONE
-  2026_11_25_000006_create_engagement_tables .................... 91.02ms DONE
-  2026_11_25_000007_create_support_config_tables ............... 167.00ms DONE
-  2026_11_25_000008_create_classroom_tables .................... 137.14ms DONE
-  2026_11_25_000009_create_framework_tables .................... 125.08ms DONE
-  2026_11_27_000001_add_base_lang_to_grammar_lessons_and_exercise_sets  48.63ms DONE
-  2026_11_27_000002_add_group_name_and_extra_to_exercises ........ 9.98ms DONE
-  2026_11_27_000003_mark_lernbuch_sources_allowed ................ 0.81ms DONE
-  2026_11_27_000004_change_exercises_sig_to_utf8mb4_bin .......... 9.24ms DONE
-  2026_11_27_000005_add_no_coin_reason_to_review_logs ............ 8.57ms DONE
-  2026_11_27_000006_add_exercise_progress_columns ............... 26.95ms DONE
-  2026_11_29_000001_ai_prompt_ban_2 .............................. 2.33ms DONE
-  2026_11_30_000001_trang_tro_giup_mau ........................... 3.04ms DONE
-  2026_12_01_000001_nhap_noi_dung ............................... 86.50ms DONE
-  2026_12_08_000001_g3_ngu_phap_bai_tap ........................ 116.05ms DONE
-  2026_12_09_000001_quan_tri_cao_nhat_cho_tai_khoan_cu   Quản trị cao nhất: đã gán cho 0 tài khoản nhân viên chưa có vai trò.
-........... 9.87ms DONE
-  2026_12_15_000001_faq_tieng_anh ................................ 0.79ms DONE
-  2026_12_22_000001_ban_dich_noi_dung ........................... 32.19ms DONE
-  2026_12_29_000001_tam_ngung_va_cau_sai ......................... 8.70ms DONE
-  2027_01_05_000001_nhac_hoc ..................................... 3.99ms DONE
-  2027_01_12_000001_so_loi ...................................... 18.76ms DONE
-  2027_01_19_000001_bai_nghe .................................... 71.00ms DONE
-  2027_02_02_000001_phu_de_video ................................ 28.34ms DONE
-  2027_02_09_000001_prompt_rut_tu ................................ 0.83ms DONE
-  2027_02_16_000001_bai_doc ..................................... 79.86ms DONE
-  2027_02_23_000001_bai_viet .................................... 53.01ms DONE
-  2027_02_23_000002_prompt_cham_viet ............................. 1.02ms DONE
-  2027_03_02_000001_bai_noi ..................................... 62.22ms DONE
-  2027_03_02_000002_prompt_cham_noi .............................. 0.94ms DONE
-  2027_03_09_000001_de_luyen ................................... 104.92ms DONE
-  2027_03_16_000001_lo_trinh .................................... 60.37ms DONE
-  2027_03_23_000001_goi_noi_dung ................................ 29.53ms DONE
-  2027_03_30_000001_nhac_gia_han ................................. 4.65ms DONE
-  2027_04_06_000001_dang_cau_hoi_giai_thich ..................... 11.23ms DONE
-  2027_04_13_000001_anh_moi_ngay ................................ 55.11ms DONE
-  2027_04_20_000001_khoa_hoc_chuong ............................ 137.56ms DONE
-  2027_04_27_000001_tien_do_khoi ................................ 14.59ms DONE
-  2027_05_04_000001_doc_lernweb ................................. 41.34ms DONE
-  2027_05_11_000001_viet_lernweb ................................ 55.77ms DONE
-  2027_05_18_000001_noi_lernweb ................................ 198.15ms DONE
-  2027_05_25_000001_de_luyen_chung_chi .......................... 35.74ms DONE
-  2027_06_01_000001_bai_nghe_khoa_hoc ........................... 43.05ms DONE
-
-
-   INFO  Seeding database.  
-
-
-   INFO  Seeding database.  
-
-  Database\Seeders\NguoiHocThuSeeder ................................. RUNNING  
-  Database\Seeders\NguoiHocThuSeeder .......................... 23,155 ms DONE  
-
-
-   INFO  Seeding database.  
-
-  Database\Seeders\NoiDungThuSeeder .................................. RUNNING  
-  Database\Seeders\NoiDungThuSeeder .............................. 216 ms DONE  
-
-Lịch đang dùng: 6 mức
-Tiến độ: 8 dòng, 8 thẻ đã học
-  mức 1: 4 thẻ cần chuyển
-  mức 2: 2 thẻ cần chuyển
-  mức 3: 0 thẻ cần chuyển
-  mức 4: 0 thẻ cần chuyển
-  mức 5: 2 thẻ cần chuyển
-Cần chuyển: 8 thẻ của 4 người
-+------------------------------+-------------+-------------+
-| Số                           | Trước       | Sau         |
-+------------------------------+-------------+-------------+
-| card_progress: số dòng       | 8           | 8           |
-| card_progress: tổng mức      | 18          | 18          |
-| card_progress: tổng hạn ôn   | 14385535136 | 14385535136 |
-| card_progress: tổng lượt     | 26          | 26          |
-| card_progress: tổng lần quên | 0           | 0           |
-| thẻ đến hạn                  | 6           | 6           |
-| review_logs: số dòng         | 0           | 0           |
-| review_logs: mã cuối         | 0           | 0           |
-+------------------------------+-------------+-------------+
-Đã chuyển 8 thẻ của 4 người. Lịch ôn: FSRS-6 từ 18/12/2026 22:44 (giờ Việt Nam).
-+---------------+---------+---------+
-| Mã            | Kết quả | Ghi chú |
-+---------------+---------+---------+
-| thu-cay-suong | tạo mới |         |
-| thu-mat-troi  | tạo mới |         |
-+---------------+---------+---------+
-Tạo mới 2, cập nhật 0, bỏ qua 0. Kho ảnh dùng 0.1 trên 200 MB.
-Gói khoa-hoc: tests/fixtures/lernweb/raw_v7
-Đọc được: chuong 2 · cap A1 2 · bai_ngu_phap 3 · phan 10 · khoi goals 1 · khoi vocab 1 · khoi dialog 1 · khoi grammar 3 · khoi exercises 6 · bo 10 · bo_co_ngu_canh 1 · bo_co_loi_thoai 1 · cau mc 12 · cau_tu_cham 4 · cau fill 7 · cau order 2 · cau open 4 · khoi text 1 · khoi reading 1 · khoi listening 1 · khoi script 1 · khoi writing 1 · khoi speaking 1 · cau_khong_con_trong_file 0
-Nguồn: lernweb-kurs (vừa tạo, quyền dùng allowed)
-Cảnh báo: Chưa có chủ đề từ vựng Lernweb: chạy gói tu-vung trước rồi chạy lại gói này để nối chương với từ vựng.
-Đã ghi vào database:
-  Khoá học: mới 1, sửa 0, giữ nguyên 0
-  Chương ngữ pháp: mới 2, sửa 0, giữ nguyên 0
-  Chương khoá học: mới 2, sửa 0, giữ nguyên 0
-  Bài ngữ pháp: mới 3, sửa 0, giữ nguyên 0
-  Phần: mới 10, sửa 0, giữ nguyên 0
-  Bộ bài: mới 10, sửa 0, giữ nguyên 0
-  Câu bài tập: mới 25, sửa 0, giữ nguyên 0
-  Khối: mới 18, sửa 0, giữ nguyên 0
-Gói doc: tests/fixtures/lernweb/lesen/lesen.json
-Đọc được: bai 2 · cap A1 1 · muc_tu 7 · muc_tu_co_dinh_nghia 1 · cau tfn 4 · cau_tu_vung 2 · cau choice 3 · cau order 2 · cau match 1 · cau gap 2 · cau open 2 · cap B1 1 · cau_khong_con_trong_file 0
-Nguồn: lernweb-lesen (vừa tạo, quyền dùng allowed)
-Đã ghi vào database:
-  Bài đọc: mới 2, sửa 0, giữ nguyên 0
-  Câu hỏi đọc: mới 14, sửa 0, giữ nguyên 0
-Gói viet: tests/fixtures/lernweb/schreiben/Lernweb_Schreiben_A1-C2_v4.json
-Đọc được: bang_tieu_chi 4 · de 4 · de free 2 · cap A1 3 · cap B1 1 · de form 1 · de rewrite 1 · bo_dich 2 · cau_dich 6 · dap_an_dich 12 · de_luyen 2 · de_luyen A1 1 · phan_de_luyen 3 · de_luyen B1 1 · cau_khong_con_trong_file 0
-Nguồn: lernweb-schreiben (vừa tạo, quyền dùng allowed)
-Đã ghi vào database:
-  Bảng tiêu chí: mới 4, sửa 0, giữ nguyên 0
-  Đề viết: mới 4, sửa 0, giữ nguyên 0
-  Bộ dịch: mới 2, sửa 0, giữ nguyên 0
-  Câu dịch: mới 6, sửa 0, giữ nguyên 0
-  Đề luyện: mới 2, sửa 0, giữ nguyên 0
-  Phần của đề luyện: mới 3, sửa 0, giữ nguyên 0
-Gói noi: tests/fixtures/lernweb/sprechen
-Đọc được: cau 8 · cau A1 5 · cau B1 3 · nhom_cau 3 · bang_tieu_chi 2 · de_dai 2 · de_dai A1 1 · de_dai B1 1 · bo_de 2 · phan 6 · khoi_de 14 · muc_de 23 · khoi_mau 25 · luot_thoai 14 · cap_hoi_dap 9 · bang_thi_noi 2 · dong_diem_thi_noi 8 · bo_de_co_bang 2 · khong_con_trong_file 0
-Nguồn: lernweb-sprechen (vừa tạo, quyền dùng allowed)
-Đã ghi vào database:
-  Bảng tiêu chí: mới 2, sửa 0, giữ nguyên 0
-  Bảng điểm thi nói: mới 2, sửa 0, giữ nguyên 0
-  Bộ đề nói: mới 2, sửa 0, giữ nguyên 0
-  Phần của bộ đề nói: mới 6, sửa 0, giữ nguyên 0
-  Đề nói dài: mới 2, sửa 0, giữ nguyên 0
-  Câu đọc theo: mới 8, sửa 0, giữ nguyên 0
-Gói nghe: tests/fixtures/lernweb (không đọc: gói nghe đọc khối khoá học trong database)
-Đọc được: bai_nghe 2 · bai_nghe dialog 1 · bai_nghe A1 2 · luot_loi 2 · luot_tach 0 · cau_nghe 2 · bai_nghe script 1 · nguoi_noi 2 · bo_noi_bai_nghe 1 · khoi_noi_bai_nghe 2
-Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
-Cảnh báo: Bài nghe ghi ở dạng nháp; app:nghe-dang-ky xuất bản khi đã có file âm thanh.
-Đã ghi vào database:
-  Bài nghe (nháp tới khi có âm thanh): mới 2, sửa 0, giữ nguyên 0
-  Câu bài nghe: mới 2, sửa 0, giữ nguyên 0
-  Khối nối bài nghe: mới 0, sửa 2, giữ nguyên 0
-  Bộ câu hỏi nối bài nghe: mới 0, sửa 1, giữ nguyên 0
-2 bài nghe, 2 câu cần tạo âm thanh.
-Đã tạo 2 file im lặng.
-Đã ghi 2 bài nghe (2 vừa xuất bản), 0 bài không đổi, bỏ 0 dòng lỗi.
-✔ Database cho test trình duyệt (migrate, dữ liệu khởi tạo, tài khoản người học thử, nội dung mẫu, bật lịch FSRS, hai ảnh mỗi ngày mẫu, khoá học, bài đọc, đề viết, đề nói và bài nghe Đức–Anh mẫu (âm thanh im lặng))
-::endgroup::
-::group::Playwright: font, bố cục, đăng nhập, app học (bàn phím, axe WCAG 2.2 AA, sáng/tối) trên máy tính, điện thoại
-
-Running 358 tests using 2 workers
-
-  ✓    1 [dang-nhap] › tests/e2e/dang-nhap.setup.ts:4:1 › đăng nhập bằng tài khoản người học thử (1.6s)
-  ✓    2 [dang-nhap] › tests/e2e/dang-nhap.setup.ts:15:1 › đăng nhập trang quản trị bằng nhân viên thử (3.1s)
-  ✓    3 [may-tinh] › tests/e2e/ai.spec.ts:86:1 › chưa đủ 18 tuổi: thấy câu giải thích; tải lại thì thẻ từ không còn tab Hỏi AI (4.8s)
-  ✓    5 [may-tinh] › tests/e2e/anh-app.spec.ts:27:5 › chụp ảnh app chu-de (683ms)
-  ✓    6 [may-tinh] › tests/e2e/anh-app.spec.ts:27:5 › chụp ảnh app cap-do (750ms)
-  ✓    7 [may-tinh] › tests/e2e/anh-app.spec.ts:27:5 › chụp ảnh app giao-tiep (614ms)
-  ✓    8 [may-tinh] › tests/e2e/anh-app.spec.ts:27:5 › chụp ảnh app trang-chu-de (631ms)
-  ✓    9 [may-tinh] › tests/e2e/anh-app.spec.ts:27:5 › chụp ảnh app tra-tu (646ms)
-  ✓   10 [may-tinh] › tests/e2e/anh-app.spec.ts:27:5 › chụp ảnh app so-tay (508ms)
-  ✓    4 [may-tinh] › tests/e2e/ai.spec.ts:52:1 › khai ngày sinh, đồng ý, Giải thích từ; hỏi lại sau khi tải lại trang thì lấy từ cache, không trừ lượt (9.6s)
-  ✓   11 [may-tinh] › tests/e2e/anh-app.spec.ts:34:5 › chụp ảnh app thẻ từ (light) (1.1s)
-  ✓   12 [may-tinh] › tests/e2e/anh-app.spec.ts:34:5 › chụp ảnh app thẻ từ (dark) (1.4s)
-  ✓   13 [may-tinh] › tests/e2e/anh-app.spec.ts:45:1 › chụp ảnh app thẻ từ động từ, tab Ngữ pháp (1.4s)
-  ✓   14 [may-tinh] › tests/e2e/anh.spec.ts:15:5 › chụp ảnh trang-chao (731ms)
-  ✓   15 [may-tinh] › tests/e2e/anh.spec.ts:15:5 › chụp ảnh quan-tri-dang-nhap (697ms)
-  ✓   16 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Hôm nay (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.9s)
-  ✓   17 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Học (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (2.0s)
+ [32m✓[39m resources/js/app/screens/Hoc.test.tsx [2m([22m[2m30 tests[22m[2m)[22m[33m 1890[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/luyenTap/LuyenTap.test.tsx [2m([22m[2m18 tests[22m[2m)[22m[33m 2215[2mms[22m[39m
+   [32m✓[39m Bảng động từ [2m(1)[22m
+     [33m[2m✓[22m[39m danh sách; mở bảng chia; tìm, lọc động từ tách; hiện thêm trang sau[33m 395[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/offline.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 95[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/Goi.test.tsx [2m([22m[2m26 tests[22m[2m)[22m[33m 758[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/CaiDat.test.tsx [2m([22m[2m27 tests[22m[2m)[22m[33m 6003[2mms[22m[39m
+   [32m✓[39m Cài đặt: phần tài khoản [2m(6)[22m
+     [33m[2m✓[22m[39m chọn mục tiêu và trình độ: gửi lên tài khoản, báo đã lưu[33m 462[2mms[22m[39m
+     [33m[2m✓[22m[39m tên để trống thì báo ngay, không gửi; máy chủ từ chối thì hiện lỗi của máy chủ[33m 353[2mms[22m[39m
+   [32m✓[39m Cài đặt: phần Gói (G4 tuần 2) [2m(3)[22m
+     [33m[2m✓[22m[39m lỗi: bản lưu cũ thiếu plan thì không có phần Gói[33m 3057[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/hoc/PhienLuyen.test.tsx [2m([22m[2m18 tests[22m[2m)[22m[33m 3813[2mms[22m[39m
+   [32m✓[39m Đặt câu [2m(3)[22m
+     [33m[2m✓[22m[39m chưa đủ chữ thì chưa kiểm được; Xem đáp án là Quên[33m 1530[2mms[22m[39m
+   [32m✓[39m Ghép cặp và Hỗn hợp [2m(3)[22m
+     [33m[2m✓[22m[39m Ghép cặp: nối đúng thì khoá cặp; thẻ từng nối sai là Khó; xong vòng thì tổng kết[33m 1343[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/nghe/Nghe.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 1669[2mms[22m[39m
+   [32m✓[39m Nghe chép chính tả: danh sách [2m(12)[22m
+     [33m[2m✓[22m[39m G5 tuần 4 phần C: không có ai_transcribe thì không có nút; hỏi hết 36 lần thì báo chép lâu và dừng hỏi[33m 888[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/nghe/ChepChinhTa.test.tsx [2m([22m[2m14 tests[22m[2m)[22m[33m 1067[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/ai/ChamPhatAm.test.tsx [2m([22m[2m20 tests[22m[2m)[22m[33m 528[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/doc/BaiDoc.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 1147[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/HomNay.test.tsx [2m([22m[2m22 tests[22m[2m)[22m[33m 998[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/TheTu.test.tsx [2m([22m[2m19 tests[22m[2m)[22m[33m 2399[2mms[22m[39m
+   [32m✓[39m Thẻ từ (API) [2m(19)[22m
+     [33m[2m✓[22m[39m ghi chú: ngừng gõ thì tự lưu; đếm chữ, tối đa 500; đổi tab rồi quay lại vẫn còn[33m 653[2mms[22m[39m
+     [33m[2m✓[22m[39m ghi chú lưu lỗi thì báo và có nút Lưu lại[33m 646[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/Tuan9.test.tsx [2m([22m[2m14 tests[22m[2m)[22m[33m 2127[2mms[22m[39m
+   [32m✓[39m Ghi sau khi mất mạng (mục 13) [2m(4)[22m
+     [33m[2m✓[22m[39m ghi chú lúc mất mạng: hiện "Sẽ lưu khi có mạng.", không có nút Lưu lại[33m 675[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/noi/BaiNoi.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 1282[2mms[22m[39m
+   [32m✓[39m Bài nói: một đề [2m(10)[22m
+     [33m[2m✓[22m[39m ghi âm: Bắt đầu → Đang ghi → Dừng và nộp gửi audio; kết quả đủ phần, tiêu điểm tới tiêu đề kết quả[33m 540[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/luyenTap/G3.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 1033[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/viet/BaiVietLernweb.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 931[2mms[22m[39m
+   [32m✓[39m Đề theo bảng tiêu chí [2m(4)[22m
+     [33m[2m✓[22m[39m khoảng số từ, chứng chỉ; kết quả có mức, điểm lẻ, dòng ước lượng; luật 0 điểm hiện dòng riêng[33m 476[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/Tuan5.test.tsx [2m([22m[2m14 tests[22m[2m)[22m[33m 1683[2mms[22m[39m
+   [32m✓[39m Trợ năng và lịch học (Cài đặt) [2m(3)[22m
+     [33m[2m✓[22m[39m Cài đặt: hai ô trợ năng; lịch học chọn ngày (không bỏ được ngày cuối) và giới hạn ôn, gửi lên tài khoản[33m 898[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/Tuan7.test.tsx [2m([22m[2m15 tests[22m[2m)[22m[33m 2076[2mms[22m[39m
+   [32m✓[39m Mục tiêu ngày [2m(2)[22m
+     [33m[2m✓[22m[39m Cài đặt: chọn mục tiêu thì gửi daily_goal; giá trị lạ đang lưu vẫn có trong lựa chọn[33m 793[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/ai/AiTrongApp.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[33m 1545[2mms[22m[39m
+   [32m✓[39m Giải thích từ trong phiên luyện [2m(2)[22m
+     [33m[2m✓[22m[39m gõ sai: có Giải thích từ này và Kiểm đáp án theo thẻ; chưa tự hỏi khi tuỳ chọn tắt[33m 397[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/khoaHoc/KhoaHoc.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 752[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/hoTro/HoTro.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[33m 1761[2mms[22m[39m
+   [32m✓[39m Liên hệ [2m(5)[22m
+     [33m[2m✓[22m[39m chưa có yêu cầu: báo danh sách rỗng; gửi form đúng thân rồi danh sách tải lại[33m 492[2mms[22m[39m
+   [32m✓[39m Một yêu cầu [2m(3)[22m
+     [33m[2m✓[22m[39m luồng tin: tin của nhân viên ghi Lernbuch, giữ xuống dòng; gửi thêm tin[33m 348[2mms[22m[39m
+   [32m✓[39m Trợ giúp [2m(3)[22m
+     [33m[2m✓[22m[39m mỗi câu một khối mở đóng được (summary là phần tử bấm được bằng bàn phím); cuối trang dẫn tới Liên hệ[33m 346[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/viet/BaiViet.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 1507[2mms[22m[39m
+   [32m✓[39m Bài viết: một đề [2m(7)[22m
+     [33m[2m✓[22m[39m đề, các ý, tiêu chí và bài mẫu trong details; đếm từ; nút tắt khi rỗng và khi quá dài[33m 501[2mms[22m[39m
+     [33m[2m✓[22m[39m tài khoản không dùng được AI: câu khongAi, không có nút nộp; nháp vẫn lưu trong máy[33m 553[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ChuDe.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[33m 1804[2mms[22m[39m
+   [32m✓[39m Trang chủ đề (API): sổ từ hai cột [2m(13)[22m
+     [33m[2m✓[22m[39m phím / vào ô tìm; ngừng gõ thì máy chủ lọc (không dấu vẫn ra); Esc xoá chữ[33m 738[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/Don.test.tsx [2m([22m[2m14 tests[22m[2m)[22m[33m 1317[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ChuDeIndex.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 1157[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ThuVienL.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 769[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/Tuan8.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 1285[2mms[22m[39m
+   [32m✓[39m Cài đặt: xoá tài khoản [2m(4)[22m
+     [33m[2m✓[22m[39m mở, huỷ; gửi sai: lỗi dưới từng ô; đúng: cả trang thay bằng lời báo có ngày và link về trang chủ[33m 389[2mms[22m[39m
+ [32m✓[39m tests/js/doTai.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 1734[2mms[22m[39m
+   [32m✓[39m chạy bậc trên máy giả [2m(2)[22m
+     [33m[2m✓[22m[39m gửi đủ số yêu cầu theo lịch, ghi kèm XSRF; không dừng sớm khi mọi thứ trả 200[33m 1031[2mms[22m[39m
+     [33m[2m✓[22m[39m quá 5% lỗi trong cửa sổ thì dừng sớm, không gửi hết lịch[33m 672[2mms[22m[39m
