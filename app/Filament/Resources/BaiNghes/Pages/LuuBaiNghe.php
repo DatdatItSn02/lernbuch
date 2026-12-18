@@ -114,6 +114,11 @@ trait LuuBaiNghe
             $data['audio_path'] = null;
         }
 
+        // Đức–Anh đợt 7b: bài giọng máy không có file, không có video
+        if ($kieu === 'tts') {
+            $data['video_id'] = null;
+        }
+
         unset($data['transcript'], $data['video_url']);
 
         return [$data, $loiThoai];

@@ -754,7 +754,7 @@ CREATE TABLE listening_clips (
   lang           VARCHAR(8) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'de',
   code           VARCHAR(24) CHARACTER SET ascii COLLATE ascii_bin NULL COMMENT 'mã nhập: mã khối khoá học',
   owner_user_id  BIGINT UNSIGNED NULL COMMENT 'NULL: bài của thư viện; có giá trị: đường dẫn riêng của người đó',
-  kind           VARCHAR(10) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT 'file, youtube',
+  kind           VARCHAR(10) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT 'file, youtube, tts',
   video_id       VARCHAR(11) CHARACTER SET ascii COLLATE ascii_bin NULL COMMENT 'mã video YouTube',
   audio_path     VARCHAR(255) NULL COMMENT 'đường dẫn trong ổ nghe',
   audio_bytes    INT UNSIGNED NULL,

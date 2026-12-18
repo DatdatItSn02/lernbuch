@@ -104,7 +104,8 @@ class BaiNgheResource extends Resource
                 TextInput::make('voice')->label('Giọng')->disabled()->dehydrated(false)->visible(fn (?ListeningClip $record): bool => $record?->voice !== null),
             ]),
             Section::make('Âm thanh')->columns(1)->schema([
-                Select::make('kind')->label('Kiểu')->options(ListeningClip::KIEU)->required()->default('file')->selectablePlaceholder(false)->live(),
+                Select::make('kind')->label('Kiểu')->options(ListeningClip::KIEU)->required()->default('file')->selectablePlaceholder(false)->live()
+                    ->helperText(fn (Get $get) => $get('kind') === 'tts' ? 'Người học nghe lời thoại bằng giọng tiếng Đức có sẵn trên máy họ; không cần file.' : null),
                 FileUpload::make('audio_path')->label('File audio (mp3, m4a; tối đa 5 MB)')
                     ->disk(BaiNghe::O)->visibility('public')
                     ->acceptedFileTypes(['audio/mpeg', 'audio/mp4', 'audio/x-m4a'])->maxSize(BaiNghe::FILE_TOI_DA_KB)

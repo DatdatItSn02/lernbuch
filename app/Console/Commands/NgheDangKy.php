@@ -54,7 +54,7 @@ class NgheDangKy extends Command
                 $this->components->warn("{$bai->code}: nguồn có quyền dùng \"{$quyen}\", giữ nháp.");
             }
             $cu = DB::table('listening_segments')->where('clip_id', $bai->id)->get(['sort', 'start_ms', 'end_ms'])->keyBy('sort');
-            $giongCu = $bai->audio_path === $x[2]['path'] && (int) $bai->audio_bytes === $x[2]['bytes'] && $bai->voice === $x[2]['voice'] && (int) $bai->timed === 1
+            $giongCu = $bai->kind === 'file' && $bai->audio_path === $x[2]['path'] && (int) $bai->audio_bytes === $x[2]['bytes'] && $bai->voice === $x[2]['voice'] && (int) $bai->timed === 1
                 && collect($moc)->every(fn (array $m) => isset($cu[$m['sort']]) && (int) $cu[$m['sort']]->start_ms === $m['start_ms'] && (int) $cu[$m['sort']]->end_ms === $m['end_ms'])
                 && (! $len || $bai->status === 'published');
 
@@ -70,7 +70,8 @@ class NgheDangKy extends Command
                 }
 
                 DB::table('listening_clips')->where('id', $bai->id)->update([
-                    'audio_path' => $x[2]['path'], 'audio_bytes' => $x[2]['bytes'], 'voice' => $x[2]['voice'], 'timed' => 1, 'updated_at' => $bay,
+                    // Đức–Anh đợt 7b: có file thì bài giọng máy thành bài file
+                    'kind' => 'file', 'audio_path' => $x[2]['path'], 'audio_bytes' => $x[2]['bytes'], 'voice' => $x[2]['voice'], 'timed' => 1, 'updated_at' => $bay,
                     ...($len ? ['status' => 'published', 'published_at' => $bai->published_at ?? $bay] : []),
                 ]);
             });

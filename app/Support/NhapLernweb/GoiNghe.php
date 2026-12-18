@@ -9,7 +9,8 @@ use RuntimeException;
  * Gói nghe (Đức–Anh đợt 7a, docs/viec-de-en-dot-7a.md mục 4): khối hội thoại (dialog) và lời thoại (script) mà gói khoa-hoc đã
  * nhập thành bài nghe thư viện (listening_clips, mã = mã khối) và câu có người nói, bản dịch (listening_segments); nối khối và
  * bộ câu hỏi nghe với bài nghe. Đọc từ database, không đọc thư mục (đối số thư mục chỉ để giữ cùng cú pháp lệnh).
- * Bài nghe mới luôn là nháp: chỉ app:nghe-dang-ky xuất bản, khi đã có file âm thanh. Bài đã có file thì không sửa câu.
+ * Đức–Anh đợt 7b: bài chưa có file là kiểu tts (đọc lời thoại bằng giọng có sẵn của máy người học) và xuất bản theo nguồn;
+ * app:nghe-dang-ky ghi file thì bài thành kiểu file. Bài đã có file thì không sửa câu, giữ kiểu file.
  */
 final class GoiNghe
 {
@@ -48,7 +49,12 @@ final class GoiNghe
         $maNguon = $this->tuyChon['nguon_ma'] ?? self::NGUON;
         $nguon = NguonMacDinh::bao($maNguon, false) ?? throw new RuntimeException("Không có nguồn mã \"{$maNguon}\" (Quản trị → Nguồn).");
         $this->bc->nguon[] = "{$nguon['code']} (".($nguon['tao_moi'] ? ($ghi ? 'vừa tạo' : 'sẽ tạo') : 'đã có').", quyền dùng {$nguon['commercial_use']})";
-        $this->bc->canhBao[] = 'Bài nghe ghi ở dạng nháp; app:nghe-dang-ky xuất bản khi đã có file âm thanh.';
+        $xuatBan = ! $this->tuyChon['ban_nhap'] && NguonMacDinh::duocXuatBan($nguon['commercial_use']);
+        $this->bc->canhBao[] = 'Bài nghe đọc bằng giọng có sẵn của máy người học cho tới khi có file âm thanh.';
+
+        if (! $this->tuyChon['ban_nhap'] && ! $xuatBan) {
+            $this->bc->canhBao[] = "Nguồn {$nguon['code']} có quyền dùng \"{$nguon['commercial_use']}\": ghi nháp, không xuất bản.";
+        }
 
         // Lượt 1: chuyển, kiểm, đếm
         $bai = [];
@@ -74,7 +80,7 @@ final class GoiNghe
             $bai[(string) $k->code] = [
                 'block_id' => (int) $k->id, 'kind' => (string) $k->kind, 'cau' => $cau,
                 'dong' => [
-                    'code' => (string) $k->code, 'lang' => 'de', 'status' => 'draft', 'owner_user_id' => null, 'kind' => 'file', 'title' => mb_substr($ten, 0, 120),
+                    'code' => (string) $k->code, 'lang' => 'de', 'status' => 'draft', 'owner_user_id' => null, 'kind' => 'tts', 'title' => mb_substr($ten, 0, 120),
                     'level' => (int) $k->level, 'access_tier' => (int) $k->access_tier,
                     'sort' => (int) substr((string) $k->chapter_code, 1) * 100 + $thuTu[$k->chapter_id], 'source_id' => $nguon['id'],
                 ],
@@ -104,7 +110,7 @@ final class GoiNghe
         $nguon = NguonMacDinh::bao($maNguon, true) ?? throw new RuntimeException("Không có nguồn mã \"{$maNguon}\".");
 
         foreach (array_chunk($bai, 40, true) as $lo) {
-            DB::transaction(fn () => $this->ghi($lo, (int) $nguon['id']));
+            DB::transaction(fn () => $this->ghi($lo, (int) $nguon['id'], $xuatBan));
         }
 
         DB::transaction(fn () => $this->noi($bai, $noiBo));
@@ -149,11 +155,12 @@ final class GoiNghe
     }
 
     /** @param  array<string, array{block_id: int, kind: string, cau: list<array{speaker: string, text: string, translation: string|null}>, dong: array<string, mixed>}>  $lo */
-    private function ghi(array $lo, int $nguonId): void
+    private function ghi(array $lo, int $nguonId, bool $xuatBan): void
     {
-        $hang = array_values(array_map(fn (array $b) => [...$b['dong'], 'source_id' => $nguonId], $lo));
-        // Luôn nháp (quyết định 2 của docs/viec-de-en-dot-7a.md); bài đang xuất bản giữ xuất bản
-        $id = $this->ghiBang('listening_clips', ['code'], $hang, [], 'bai_nghe', false, true);
+        // Bài đã có file giữ kiểu file; còn lại kiểu tts (giọng máy)
+        $coFile = array_flip(DB::table('listening_clips')->whereIn('code', array_keys($lo))->whereNotNull('audio_path')->pluck('code')->all());
+        $hang = array_values(array_map(fn (array $b) => [...$b['dong'], 'source_id' => $nguonId, 'kind' => isset($coFile[$b['dong']['code']]) ? 'file' : 'tts'], $lo));
+        $id = $this->ghiBang('listening_clips', ['code'], $hang, [], 'bai_nghe', $xuatBan, true);
         $baiCu = DB::table('listening_clips')->whereIn('id', array_values($id))->get(['id', 'code', 'audio_path'])->keyBy('code');
         $cauCu = DB::table('listening_segments')->whereIn('clip_id', array_values($id))->orderBy('sort')
             ->get(['id', 'clip_id', 'sort', 'text', 'speaker', 'translation'])->groupBy('clip_id');

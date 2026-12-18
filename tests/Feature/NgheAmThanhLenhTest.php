@@ -13,7 +13,8 @@ beforeEach(function () {
     $this->seed();
     Storage::fake(BaiNghe::O);
     nhapGoiLw(['--ghi' => true]);
-    nhapGoiLw(['--ghi' => true], goi: 'nghe');
+    // Bài để nháp (đợt 7b: gói nghe xuất bản bài giọng máy) để thấy dang-ky xuất bản
+    nhapGoiLw(['--ghi' => true, '--ban-nhap' => true], goi: 'nghe');
 });
 
 /** @return list<array<string, mixed>> */
@@ -65,7 +66,7 @@ it('dang-ky: ghi file, mốc, giọng, xuất bản; API trả audio_url; chạy
     dangKyNghe([dongNghe()]);
     $bai = DB::table('listening_clips')->where('code', 'K01.S05.B02')->first();
 
-    expect($bai)->toMatchObject(['audio_path' => 'lernweb/K01.S05.B02.wav', 'voice' => 'de_DE-thu', 'timed' => 1, 'status' => 'published'])
+    expect($bai)->toMatchObject(['audio_path' => 'lernweb/K01.S05.B02.wav', 'voice' => 'de_DE-thu', 'timed' => 1, 'status' => 'published', 'kind' => 'file'])
         ->and($bai->published_at)->not->toBeNull()
         ->and(DB::table('listening_segments')->where('clip_id', $bai->id)->first())->toMatchObject(['start_ms' => 0, 'end_ms' => 1000]);
 

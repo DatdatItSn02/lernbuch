@@ -33,7 +33,8 @@ class ListeningClip extends Model
 {
     use GhiNhatKy, SoftDeletes;
 
-    public const KIEU = ['file' => 'File audio', 'youtube' => 'Video YouTube'];
+    /** tts (Đức–Anh đợt 7b): đọc lời thoại bằng giọng có sẵn của máy người học, không có file. */
+    public const KIEU = ['file' => 'File audio', 'youtube' => 'Video YouTube', 'tts' => 'Giọng máy (đọc lời thoại)'];
 
     protected $dateFormat = 'U';
 

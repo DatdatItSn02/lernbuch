@@ -37,7 +37,7 @@ it('chạy thử: đếm bài, lượt, câu, người nói, nối; không ghi d
         ->and(DB::table('listening_clips')->whereNotNull('code')->count())->toBe(0);
 });
 
-it('ghi: hai bài nháp đúng tên, cấp, nguồn, câu; khối và bộ câu hỏi nghe nối bài; chạy lại không đổi', function () {
+it('ghi: hai bài giọng máy (tts) xuất bản, đúng tên, cấp, nguồn, câu; khối và bộ câu hỏi nghe nối bài; chạy lại không đổi', function () {
     nhapGoiLw(['--ghi' => true]);
     $bc = nhapGoiLw(['--ghi' => true], goi: 'nghe');
 
@@ -48,8 +48,9 @@ it('ghi: hai bài nháp đúng tên, cấp, nguồn, câu; khối và bộ câu 
     $ch = DB::table('course_chapters')->where('code', 'K01')->first();
     $hoi = baiNgheLw('K01.S01.B02');
     $nghe = baiNgheLw('K01.S05.B02');
-    expect($hoi)->toMatchObject(['title' => 'K01A · Guten Tag! · Dialog', 'level' => 1, 'kind' => 'file', 'lang' => 'de', 'status' => 'draft',
-        'owner_user_id' => null, 'audio_path' => null, 'segment_count' => 1, 'timed' => 0, 'access_tier' => $ch->access_tier, 'published_at' => null])
+    expect($hoi)->toMatchObject(['title' => 'K01A · Guten Tag! · Dialog', 'level' => 1, 'kind' => 'tts', 'lang' => 'de', 'status' => 'published',
+        'owner_user_id' => null, 'audio_path' => null, 'segment_count' => 1, 'timed' => 0, 'access_tier' => $ch->access_tier])
+        ->and($hoi->published_at)->not->toBeNull()
         ->and($hoi->source_id)->toBe(DB::table('content_sources')->where('code', 'lernweb-kurs')->value('id'))
         ->and($nghe->title)->toBe('K01 · Hallo! · Hörtext')
         ->and([$hoi->sort, $nghe->sort])->toBe([101, 102])
@@ -106,7 +107,22 @@ it('bài đã có file mà thân đổi: giữ nguyên câu, cảnh báo, mã 0;
 
     expect(collect($bc['canh_bao'])->contains('K01.S05.B02: lời thoại đổi sau khi đã có âm thanh, giữ nguyên.'))->toBeTrue()
         ->and(cauNgheLw('K01.S05.B02')[0]['text'])->toBe('Maier.')
-        ->and(baiNgheLw('K01.S05.B02'))->toMatchObject(['status' => 'published', 'published_at' => 5]);
+        ->and(baiNgheLw('K01.S05.B02'))->toMatchObject(['status' => 'published', 'published_at' => 5, 'kind' => 'file']);
+
+    // Chạy lại: bài có file giữ kiểu file, không đổi gì
+    expect(nhapGoiLw(['--ghi' => true], goi: 'nghe')['ghi']['bai_nghe'])->toBe(['tao' => 0, 'sua' => 0, 'giu' => 2]);
+});
+
+it('Đức–Anh đợt 7b: --ban-nhap giữ nháp; nguồn không cho xuất bản thì nháp và cảnh báo', function () {
+    nhapGoiLw(['--ghi' => true]);
+    nhapGoiLw(['--ghi' => true, '--ban-nhap' => true], goi: 'nghe');
+    expect(baiNgheLw('K01.S01.B02'))->toMatchObject(['kind' => 'tts', 'status' => 'draft']);
+
+    DB::table('listening_clips')->whereNotNull('code')->delete();
+    DB::table('content_sources')->where('code', 'lernweb-kurs')->update(['commercial_use' => 'forbidden']);
+    $bc = nhapGoiLw(['--ghi' => true], goi: 'nghe');
+    expect(baiNgheLw('K01.S01.B02')?->status)->toBe('draft')
+        ->and(collect($bc['canh_bao'])->contains(fn ($c) => str_contains($c, 'ghi nháp, không xuất bản')))->toBeTrue();
 });
 
 it('khối thân hỏng: lỗi, mã 1, khối khác vẫn ghi', function () {
@@ -116,5 +132,5 @@ it('khối thân hỏng: lỗi, mã 1, khối khác vẫn ghi', function () {
 
     expect($bc['loi'])->toBe(['K01.S01.B02: không có lượt lời nào.'])
         ->and(baiNgheLw('K01.S01.B02'))->toBeNull()
-        ->and(baiNgheLw('K01.S05.B02')?->status)->toBe('draft');
+        ->and(baiNgheLw('K01.S05.B02')?->status)->toBe('published');
 });
