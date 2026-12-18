@@ -24,6 +24,7 @@ Người dùng tự tổng hợp bốn gói dữ liệu (thư mục "DU LIEU WEB
 5. **Dùng lại cái đang có trước khi thêm mới**: bộ chạy bài tập, phiên học thẻ, chấm viết và nói bằng AI (Gemini, Azure), trang quản trị. Các máy chủ Node và trang HTML trong các gói (`site/`, `server/`, `public/`) chỉ để tham khảo luật chấm, không đưa vào Lernbuch. Không dùng OpenAI.
 6. **Màn mới của app viết cho giao diện L** (từ 17/12 chỉ còn một giao diện, không viết nhánh `laGiaoDienL()` cho code mới): dùng token và lớp sẵn có, theo `docs/viec-giao-dien-l.md`. File phiên Giao diện L đang giữ thì không sửa khi chưa được nhả (mục "Yêu cầu" của `docs/phoi-hop.md`).
 7. Mỗi đợt: làm trên nhánh, CI xanh, báo người dùng, **hỏi rồi mới đưa lên `main`**. Nhập thật trên web là việc người dùng bấm, làm được ngay sau mỗi đợt.
+8. **Giọng đọc (người dùng yêu cầu 18/12): trước khi tạo bất kỳ âm thanh mới nào, người dùng nghe thử các loại giọng và tự chọn; mục tiêu là giọng tự nhiên nhất có thể.** Cách nghe thử: `docs/viec-nghe-thu-giong.md` (Piper, Azure Neural, Gemini TTS trên cùng ba mẫu chữ). Đợt 6, 7 không tạo âm thanh khi mục này chưa ghi giọng đã chọn. Giọng đã chọn: (chưa có).
 
 ## Các đợt
 
@@ -34,9 +35,9 @@ Người dùng tự tổng hợp bốn gói dữ liệu (thư mục "DU LIEU WEB
 | 2 | **Khoá học theo chương, phần máy chủ**: bảng chương, phần, khối; ngữ pháp tiếng Anh tới C2; bài tập dạng mới (câu mở có bài mẫu, tự chấm khi máy không chấm chắc được, đoạn ngữ cảnh chung); lệnh nhập khoá học; quản trị | 72 chương, 216 bài ngữ pháp, 13.479 câu bài tập | `docs/viec-de-en-dot-2.md` (viết 18/12) | xong trên nhánh `work/du-lieu-de-en` 18/12, chờ lên `main` |
 | 3 | **Khoá học theo chương, phần app**: màn Khoá học (chương theo cấp, trang chương, khối), đánh dấu xong, nút Học tiếp, lọc theo 15 tuyến chủ đề, lối vào từ Lộ trình và Hôm nay | (hiện dữ liệu đợt 2) | `docs/viec-de-en-dot-3.md` (viết 18/12) | xong trên nhánh `work/du-lieu-de-en` 18/12, chưa lên `main` |
 | 4 | **Đọc**: dạng ghép, câu hỏi mở có bài mẫu, bảng từ theo bài và trắc nghiệm từ, tô sáng dẫn chứng, tới 8 câu ở dạng sắp xếp, tới 30 câu mỗi bài; lệnh nhập | 100 bài đọc | `docs/viec-de-en-dot-4.md` (viết 18/12) | xong trên nhánh `work/du-lieu-de-en` 18/12, chưa lên `main` |
-| 5 | **Viết**: đề điền biểu mẫu, đề viết lại câu, bảng tiêu chí theo chứng chỉ (thang điểm có mức, điểm lẻ, luật 0 điểm), cấp C1–C2 ở form, khoảng số từ; bộ câu dịch Anh → Đức; lệnh nhập | 97 đề, 16 bảng tiêu chí, 3.000 câu dịch | chưa viết | |
-| 6 | **Nói**: kho câu đọc theo, bài nói dài chấm theo bản chép lời, bài mẫu cho đề nói, bộ đề nhiều phần có câu hỏi phụ; lệnh nhập | 7.000 câu, 150 chủ đề, 60 bộ đề | chưa viết | |
-| 7 | **Nghe từ kịch bản**: workflow tạo âm thanh nhiều giọng (Piper, như audio của thẻ) có sẵn mốc từng câu; câu hỏi nghe thêm các dạng của bài đọc; nối khối kịch bản của khoá học với bài nghe | 72 bài nghe, 216 hội thoại | chưa viết | |
+| 5 | **Viết**: đề điền biểu mẫu, đề viết lại câu, bảng tiêu chí theo chứng chỉ (thang điểm có mức, điểm lẻ, luật 0 điểm), cấp C1–C2 ở form, khoảng số từ; bộ câu dịch Anh → Đức; lệnh nhập | 97 đề, 16 bảng tiêu chí, 3.000 câu dịch | `docs/viec-de-en-dot-5.md` (viết 18/12) | chưa làm |
+| 6 | **Nói** (có âm thanh mẫu: cần quyết định 8 trước): kho câu đọc theo, bài nói dài chấm theo bản chép lời, bài mẫu cho đề nói, bộ đề nhiều phần có câu hỏi phụ; lệnh nhập | 7.000 câu, 150 chủ đề, 60 bộ đề | chưa viết | |
+| 7 | **Nghe từ kịch bản** (cần quyết định 8 trước): workflow tạo âm thanh nhiều giọng (Piper, như audio của thẻ) có sẵn mốc từng câu; câu hỏi nghe thêm các dạng của bài đọc; nối khối kịch bản của khoá học với bài nghe | 72 bài nghe, 216 hội thoại | chưa viết | |
 | 8 | **Đề luyện theo chứng chỉ**: quy đổi điểm và ngưỡng đạt từng chứng chỉ (Goethe, telc, DTZ), bộ đề ghép từ đề viết và bộ nói; bài thi thử đầy đủ trong `appendix/03_*.md`; thư mục "Luyện thi" khi người dùng cho xem | 90 bộ đề viết, 60 bộ đề nói | chưa viết | |
 | 9 | **Cổng nhập thật**: diễn tập trên bản sao, nhập đủ trên web thật, tạo audio, tự kiểm số lượng từng gói, báo cáo | | chưa viết | |
 
