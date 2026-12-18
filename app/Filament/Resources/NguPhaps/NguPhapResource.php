@@ -81,7 +81,7 @@ class NguPhapResource extends Resource
                 TextInput::make('title')->label('Tiêu đề')->required()->maxLength(200)->columnSpan(2),
                 TextInput::make('slug')->label('Đường dẫn')->disabled()->dehydrated(false),
                 Select::make('base_lang')->label('Tiếng giải thích')->options(GrammarLesson::TIENG_GIAI_THICH)->disabled()->dehydrated(false),
-                Select::make('level')->label('Cấp')->options(self::CAP)->placeholder('Chuyên đề (không có cấp)'),
+                Select::make('level')->label('Cấp')->options(QuyenNoiDung::CAP)->placeholder('Chuyên đề (không có cấp)'),
                 Select::make('chapter_id')->label('Chương')->relationship('chapter', 'name_vi')
                     ->getOptionLabelFromRecordUsing(fn (GrammarChapter $c) => $c->code.' · '.$c->name_vi)
                     ->placeholder('Không thuộc chương')->live(),
@@ -125,7 +125,7 @@ class NguPhapResource extends Resource
             ->modifyQueryUsing(fn (Builder $query) => $query->with('chapter'))
             ->columns([
                 TextColumn::make('title')->label('Bài')->searchable(['title', 'slug'])->sortable()->description(fn (GrammarLesson $record) => $record->slug),
-                TextColumn::make('level')->label('Cấp')->formatStateUsing(fn (?int $state) => $state !== null ? (self::CAP[$state] ?? (string) $state) : null)->placeholder('Chuyên đề'),
+                TextColumn::make('level')->label('Cấp')->formatStateUsing(fn (?int $state) => $state !== null ? (QuyenNoiDung::CAP[$state] ?? (string) $state) : null)->placeholder('Chuyên đề'),
                 TextColumn::make('chapter.code')->label('Chương')->placeholder('—'),
                 TextColumn::make('base_lang')->label('Tiếng giải thích')->formatStateUsing(fn (string $state) => GrammarLesson::TIENG_GIAI_THICH[$state] ?? $state)
                     ->toggleable(),
@@ -139,7 +139,7 @@ class NguPhapResource extends Resource
             ])
             ->filters([
                 QuyenNoiDung::locGoi(),
-                SelectFilter::make('level')->label('Cấp')->options(self::CAP),
+                SelectFilter::make('level')->label('Cấp')->options(QuyenNoiDung::CAP),
                 SelectFilter::make('role')->label('Vai trò')->options(GrammarLesson::VAI_TRO),
                 SelectFilter::make('status')->label('Trạng thái')->options(QuyenNoiDung::TRANG_THAI),
                 TernaryFilter::make('is_public')->label('Công khai đủ'),

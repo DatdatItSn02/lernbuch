@@ -6,13 +6,13 @@ use App\Filament\QuyenNoiDung;
 use App\Filament\Resources\BoBaiTaps\Pages\EditBoBaiTap;
 use App\Filament\Resources\BoBaiTaps\Pages\ListBoBaiTaps;
 use App\Filament\Resources\BoBaiTaps\RelationManagers\CauBaiTapRelationManager;
-use App\Filament\Resources\NguPhaps\NguPhapResource;
 use App\Models\ExerciseSet;
 use App\Models\GrammarLesson;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -71,11 +71,16 @@ class BoBaiTapResource extends Resource
             Select::make('section')->label('Phần')->options(ExerciseSet::PHAN)->disabled()->dehydrated(false),
             Select::make('base_lang')->label('Tiếng giải thích')->options(GrammarLesson::TIENG_GIAI_THICH)->disabled()->dehydrated(false),
             TextInput::make('description')->label('Mô tả (ghi nhớ khi làm cả bộ)')->maxLength(500)->columnSpan(2),
-            Select::make('level')->label('Cấp')->options(NguPhapResource::CAP)->placeholder('Không có cấp'),
+            Select::make('level')->label('Cấp')->options(QuyenNoiDung::CAP)->placeholder('Không có cấp'),
             TextInput::make('sort')->label('Thứ tự')->integer()->required()->minValue(-100000)->maxValue(100000),
             QuyenNoiDung::oGoi(),
             QuyenNoiDung::oTrangThai(),
             TextInput::make('title_en')->label('Tên tiếng Anh')->maxLength(200)->columnSpan(2),
+            // Đức–Anh đợt 2: ngữ cảnh chung và lời thoại của bộ khoá học, chỉ xem (sửa bằng cách nhập lại)
+            Textarea::make('context')->label('Ngữ cảnh chung (markdown)')->rows(6)->disabled()->dehydrated(false)->columnSpanFull()
+                ->visible(fn (?ExerciseSet $record) => filled($record?->getAttribute('context'))),
+            Textarea::make('script')->label('Lời thoại bài nghe (markdown)')->rows(6)->disabled()->dehydrated(false)->columnSpanFull()
+                ->visible(fn (?ExerciseSet $record) => filled($record?->getAttribute('script'))),
             Select::make('needs_base_lang')->label('Chỉ hiện cho người học qua')->options(ExerciseSet::CHI_HIEN_CHO)->selectablePlaceholder(false)
                 ->formatStateUsing(fn (?string $state) => $state ?? 'moi')
                 ->dehydrateStateUsing(fn (?string $state) => $state === 'moi' || $state === null ? null : $state),
@@ -94,7 +99,7 @@ class BoBaiTapResource extends Resource
                 TextColumn::make('section')->label('Phần')->formatStateUsing(fn (string $state) => ExerciseSet::PHAN[$state] ?? $state),
                 TextColumn::make('base_lang')->label('Tiếng giải thích')->formatStateUsing(fn (string $state) => GrammarLesson::TIENG_GIAI_THICH[$state] ?? $state)
                     ->toggleable(),
-                TextColumn::make('level')->label('Cấp')->formatStateUsing(fn (?int $state) => $state !== null ? (NguPhapResource::CAP[$state] ?? (string) $state) : null)->placeholder('—'),
+                TextColumn::make('level')->label('Cấp')->formatStateUsing(fn (?int $state) => $state !== null ? (QuyenNoiDung::CAP[$state] ?? (string) $state) : null)->placeholder('—'),
                 TextColumn::make('item_count')->label('Số câu')->numeric(),
                 TextColumn::make('status')->label('Trạng thái')->badge()
                     ->formatStateUsing(fn (string $state) => QuyenNoiDung::TRANG_THAI[$state] ?? $state)
@@ -104,7 +109,7 @@ class BoBaiTapResource extends Resource
             ->filters([
                 QuyenNoiDung::locGoi(),
                 SelectFilter::make('section')->label('Phần')->options(ExerciseSet::PHAN),
-                SelectFilter::make('level')->label('Cấp')->options(NguPhapResource::CAP),
+                SelectFilter::make('level')->label('Cấp')->options(QuyenNoiDung::CAP),
                 SelectFilter::make('status')->label('Trạng thái')->options(QuyenNoiDung::TRANG_THAI),
             ])
             ->defaultSort('sort')
