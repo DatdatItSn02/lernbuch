@@ -80,7 +80,7 @@ final class ChuyenBaiDoc
                 continue;
             }
 
-            $def = is_array($g) && is_string($g['def'] ?? null) && trim($g['def']) !== '' ? trim($g['def']) : null;
+            $def = is_string($g['def'] ?? null) && trim($g['def']) !== '' ? trim($g['def']) : null;
             $bang[] = ['de' => $de, 'en' => $en, ...($def !== null ? ['def' => $def] : []), ...(isset($trongTam[$i]) ? ['focus' => true] : [])];
         }
 

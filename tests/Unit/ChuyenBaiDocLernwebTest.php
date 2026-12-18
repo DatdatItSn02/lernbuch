@@ -46,14 +46,47 @@ it('lỗi: câu chứng minh không khớp hay khớp hai chỗ, dạng lạ, đ
     expect($r['bai'])->toBeNull()->and($r['cau'])->toBe([])
         ->and(collect($r['loi'])->contains(fn ($l) => str_contains($l, $chua)))->toBeTrue();
 })->with([
-    'ev không khớp' => [function ($b) { $b['exercises'][0]['ev'] = 'Das steht nicht da.'; return $b; }, 'khớp 0 chỗ'],
-    'ev khớp hai chỗ' => [function ($b) { $b['exercises'][0]['ev'] = 'Mia'; return $b; }, 'cần đúng một'],
-    'dạng lạ' => [function ($b) { $b['exercises'][1]['type'] = 'xx'; return $b; }, 'dạng lạ'],
-    'mc ngoài khoảng' => [function ($b) { $b['exercises'][3]['a'] = 5; return $b; }, 'ngoài các lựa chọn'],
-    'vocab ngoài khoảng' => [function ($b) { $b['vocab'][0]['glossary_index'] = 99; return $b; }, 'glossary_index'],
-    'cấp lạ' => [function ($b) { $b['level'] = 'Z9'; return $b; }, 'cấp lạ'],
-    'mã câu trùng' => [function ($b) { $b['exercises'][1]['id'] = 'a1-01.r01'; return $b; }, 'trống hoặc trùng'],
-    'thân ngắn' => [function ($b) { $b['paragraphs'] = ['Kurz.']; $b['exercises'] = []; return $b; }, 'thân bài'],
+    'ev không khớp' => [function ($b) {
+        $b['exercises'][0]['ev'] = 'Das steht nicht da.';
+
+        return $b;
+    }, 'khớp 0 chỗ'],
+    'ev khớp hai chỗ' => [function ($b) {
+        $b['exercises'][0]['ev'] = 'Mia';
+
+        return $b;
+    }, 'cần đúng một'],
+    'dạng lạ' => [function ($b) {
+        $b['exercises'][1]['type'] = 'xx';
+
+        return $b;
+    }, 'dạng lạ'],
+    'mc ngoài khoảng' => [function ($b) {
+        $b['exercises'][3]['a'] = 5;
+
+        return $b;
+    }, 'ngoài các lựa chọn'],
+    'vocab ngoài khoảng' => [function ($b) {
+        $b['vocab'][0]['glossary_index'] = 99;
+
+        return $b;
+    }, 'glossary_index'],
+    'cấp lạ' => [function ($b) {
+        $b['level'] = 'Z9';
+
+        return $b;
+    }, 'cấp lạ'],
+    'mã câu trùng' => [function ($b) {
+        $b['exercises'][1]['id'] = 'a1-01.r01';
+
+        return $b;
+    }, 'trống hoặc trùng'],
+    'thân ngắn' => [function ($b) {
+        $b['paragraphs'] = ['Kurz.'];
+        $b['exercises'] = [];
+
+        return $b;
+    }, 'thân bài'],
 ]);
 
 it('id sai mẫu thì không chuyển', function () {

@@ -132,9 +132,11 @@ final class BaiDoc
             $chu = (string) (\Normalizer::normalize($chu, \Normalizer::FORM_C) ?: $chu);
         }
 
-        $chu = trim($chu);
-        $chu = (string) preg_replace('/[.,!?;:]+$/u', '', $chu);
-        $chu = (string) preg_replace('/^["„“”‚‘’«»]+|["„“”‚‘’«»]+$/u', '', trim($chu));
+        // Hai lượt: dấu kết câu có thể nằm trong hay ngoài ngoặc kép ("Haus." và "Haus".)
+        for ($i = 0; $i < 2; $i++) {
+            $chu = (string) preg_replace('/[.,!?;:]+$/u', '', trim($chu));
+            $chu = (string) preg_replace('/^["„“”‚‘’«»]+|["„“”‚‘’«»]+$/u', '', trim($chu));
+        }
 
         return mb_strtolower((string) preg_replace('/\s+/u', ' ', trim($chu)));
     }

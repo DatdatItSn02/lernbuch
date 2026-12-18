@@ -24,6 +24,10 @@ use Illuminate\Support\Facades\DB;
  * @property string $status
  * @property int|null $source_id
  * @property string|null $source_url
+ * @property string|null $code
+ * @property string|null $objective
+ * @property int|null $minutes
+ * @property list<array<string, mixed>>|null $glossary
  */
 class ReadingText extends Model
 {
