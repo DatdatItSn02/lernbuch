@@ -42,7 +42,8 @@ export type AiChep = { video_id?: string; status: 'none' | 'pending' | 'ok' | 'e
 
 export type PhuDeTai = { transcript: string; lang: string; wanted: string; sentences: number; cached: boolean; source: 'subtitle' | 'ai' };
 
-export type CauNghe = { id: number; start_ms: number | null; end_ms: number | null; text: string };
+/** speaker, translation: bài nghe nhập từ khoá học (Đức–Anh đợt 7a). */
+export type CauNghe = { id: number; start_ms: number | null; end_ms: number | null; text: string; speaker?: string; translation?: string };
 
 export type BaiNgheChiTiet = Omit<BaiNgheTomTat, 'segments' | 'questions'> & {
     /** Câu hỏi nghe hiểu (G5 tuần 8); chỉ có với bài thư viện có câu hỏi. */

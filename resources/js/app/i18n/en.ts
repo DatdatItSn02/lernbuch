@@ -1324,6 +1324,8 @@ export const en: TuDien = {
         docTruoc: 'Read first',
         loiThoai: 'Read the audio script',
         chuaCoAmThanh: 'There is no audio for this listening task yet.',
+        // German–English batch 7a
+        ngheBaiNghe: 'Play the listening audio',
     },
     phatAm: {
         nut: 'Read aloud and check pronunciation',
@@ -1852,6 +1854,9 @@ export const en: TuDien = {
         chuongTruoc: 'Previous chapter',
         chuongSau: 'Next chapter',
         khongLuuDuoc: 'Could not save. Try again later.',
+        // German–English batch 7a
+        ngheKhoi: 'Play this part',
+        chepChinhTa: 'Practise dictation with this audio',
     },
     docTheo: {
         tieuDe: 'Read aloud',

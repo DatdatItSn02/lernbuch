@@ -136,6 +136,12 @@ function Khoi({ k, xong, ve, khoa, onDoi }: { k: KhoiKhoaHoc; xong: boolean; ve:
                     {xong ? t('khoaHoc.xong') : t('khoaHoc.chuaXong')}
                 </button>
             </div>
+            {k.clip && (
+                <div className="mt-3 space-y-2">
+                    <audio controls preload="none" src={k.clip.audio_url} aria-label={t('khoaHoc.ngheKhoi')} className="w-full" />
+                    <NutLink to={`/nghe/${k.clip.id}`}>{t('khoaHoc.chepChinhTa')}</NutLink>
+                </div>
+            )}
             {k.body &&
                 (k.hidden ? (
                     <details className="mt-3">

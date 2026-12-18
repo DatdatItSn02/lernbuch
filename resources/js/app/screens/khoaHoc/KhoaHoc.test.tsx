@@ -196,6 +196,20 @@ describe('Một phần', () => {
         expect(await screen.findByRole('heading', { level: 1, name: /Woher/ })).toBeTruthy();
         expect(goi.find((g) => g.method === 'PUT')?.body).toEqual({ done: true });
     });
+
+    it('đợt 7a: khối có bài nghe: trình phát và link chép chính tả; khối không có thì không', async () => {
+        const p = phan();
+        p.data.blocks = [
+            { code: 'K01.S01.B04', kind: 'dialog', title_de: 'Dialog', title_en: 'Dialogue', body: '| Wer | Deutsch |', clip: { id: 31, audio_url: '/audio/nghe/lernweb/K01.S01.B04.wav' } },
+            { code: 'K01.S01.B03', kind: 'script', title_de: 'Hörtext', title_en: null, body: 'A: Hallo!', hidden: true },
+        ];
+        mo({ 'GET /api/v1/khoa-hoc/K01/S01': () => ({ json: p }) });
+        renderAppCoTaiKhoan('/khoa-hoc/K01/S01');
+        expect(await screen.findByRole('heading', { level: 1 })).toBeTruthy();
+        expect(screen.getByLabelText('Nghe đoạn này').getAttribute('src')).toBe('/audio/nghe/lernweb/K01.S01.B04.wav');
+        expect(screen.getAllByLabelText('Nghe đoạn này')).toHaveLength(1);
+        expect(screen.getByRole('link', { name: 'Luyện chép chính tả bài này' }).getAttribute('href')).toBe('/nghe/31');
+    });
 });
 
 describe('Dòng khoá học ở Hôm nay', () => {

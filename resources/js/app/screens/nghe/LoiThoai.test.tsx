@@ -176,4 +176,19 @@ describe('Lời thoại', () => {
         renderApp('/nghe/9/loi-thoai');
         expect(await screen.findByRole('heading', { level: 1, name: /Không tìm thấy/ })).toBeTruthy();
     });
+
+    it('đợt 7a: câu có người nói (đậm) và bản dịch tiếng Anh; câu không có thì như cũ', async () => {
+        await mo({
+            segments: [
+                { id: 11, start_ms: 0, end_ms: 3000, text: 'Guten Morgen.', speaker: 'Frau Weber', translation: 'Good morning.' },
+                { id: 12, start_ms: 3000, end_ms: null, text: 'Hallo.' },
+            ],
+            segment_count: 2,
+        });
+        const dong = ds().getAllByRole('listitem');
+        expect(within(dong[0]).getByText('Frau Weber:').tagName).toBe('STRONG');
+        expect(within(dong[0]).getByText('Good morning.').getAttribute('lang')).toBe('en');
+        expect(dong[1].querySelector('strong')).toBeNull();
+        expect(dong[1].querySelector('[lang="en"]')).toBeNull();
+    });
 });

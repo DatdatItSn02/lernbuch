@@ -57,6 +57,8 @@ export type CauChay = {
     ctx?: string | null;
     ngCanhBo?: string | null;
     loiThoai?: string | null;
+    /** Đức–Anh đợt 7a: địa chỉ file âm thanh bài nghe của bộ (phát ở trên câu, không dựng lại khi sang câu kế). */
+    amThanh?: string | null;
 };
 
 /** tuCham: người học tự bấm "Tôi làm đúng" (máy chủ tính đúng, không cộng xu). */
@@ -377,7 +379,7 @@ function MotCau({
             {c.loiThoai && (
                 <details className="mb-4 rounded-md border border-line bg-sheet px-5 py-3" data-loi-thoai>
                     <summary className="cursor-pointer font-semibold">{t('lamBai.loiThoai')}</summary>
-                    <p className="mt-2 text-label text-ink-2">{t('lamBai.chuaCoAmThanh')}</p>
+                    {!c.amThanh && <p className="mt-2 text-label text-ink-2">{t('lamBai.chuaCoAmThanh')}</p>}
                     <VanBanMd chu={c.loiThoai} lang="de" className="mt-3" />
                 </details>
             )}
@@ -650,6 +652,11 @@ export function ChayBai({
                 </div>
                 <span className="min-w-12 text-right text-label font-semibold tabular-nums text-ink-2">{`${het ? cau.length : xong}/${cau.length}`}</span>
             </header>
+            {muc?.c.amThanh && (
+                <div className="mx-auto w-full max-w-[640px] px-4 pt-4" data-am-thanh-bo>
+                    <audio controls preload="none" src={muc.c.amThanh} aria-label={t('lamBai.ngheBaiNghe')} className="w-full" />
+                </div>
+            )}
             {muc ? (
                 <MotCau key={vt} c={muc.c} onLai={muc.onLai} onTraLoi={(d, chu, tc) => traLoi(muc.c, d, chu, tc)} onTiep={tiep} />
             ) : (

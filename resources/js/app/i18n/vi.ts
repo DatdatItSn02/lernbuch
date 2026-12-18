@@ -1322,6 +1322,8 @@ export const vi = {
         docTruoc: 'Đọc trước',
         loiThoai: 'Đọc lời thoại',
         chuaCoAmThanh: 'Chưa có âm thanh cho bài nghe này.',
+        // Đức–Anh đợt 7a
+        ngheBaiNghe: 'Nghe bài nghe',
     },
     phatAm: {
         nut: 'Đọc và chấm phát âm',
@@ -1850,6 +1852,9 @@ export const vi = {
         chuongTruoc: 'Chương trước',
         chuongSau: 'Chương sau',
         khongLuuDuoc: 'Chưa lưu được. Thử lại sau.',
+        // Đức–Anh đợt 7a
+        ngheKhoi: 'Nghe đoạn này',
+        chepChinhTa: 'Luyện chép chính tả bài này',
     },
     docTheo: {
         tieuDe: 'Đọc theo',

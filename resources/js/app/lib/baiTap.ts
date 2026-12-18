@@ -111,7 +111,7 @@ export type CauBaiTap = {
     lead: string | null;
     /** Sửa lỗi: câu có chứa đúng phần đã sửa cũng tính là đúng. */
     frag: string[];
-    set: { slug: string; title: string; group: string | null; note: string | null; context?: string | null; script?: string | null };
+    set: { slug: string; title: string; group: string | null; note: string | null; context?: string | null; script?: string | null; audio?: { clip_id: number; url: string } };
     /** Chỉ có khi giao diện có bản dịch máy: mt = có trường đang hiện bản chưa duyệt; vi = các trường còn tiếng Việt. */
     mt?: boolean;
     vi?: string[];

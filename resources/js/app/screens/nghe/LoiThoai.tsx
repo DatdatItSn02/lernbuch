@@ -6,7 +6,7 @@ import { BangPhimTat } from '../../components/nghe/BangPhimTat';
 import { TrinhPhat } from '../../components/nghe/TrinhPhat';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
-import { cauDangPhat, type BaiNgheChiTiet } from '../../lib/nghe';
+import { cauDangPhat, type BaiNgheChiTiet, type CauNghe } from '../../lib/nghe';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
 import { NGHE_MOI_MS, type MayPhat, type TrangThaiPhat } from '../../lib/youtube';
@@ -201,7 +201,9 @@ function Xem({ bai }: { bai: BaiNgheChiTiet }) {
                         <p className="text-ink-2">{t('nghe.khongMoc')}</p>
                         <ol aria-label={t('nghe.dsCau')} lang="de" className="space-y-2">
                             {cau.map((c) => (
-                                <li key={c.id}>{c.text}</li>
+                                <li key={c.id}>
+                                    <ChuCau c={c} />
+                                </li>
                             ))}
                         </ol>
                     </>
@@ -253,7 +255,7 @@ function Xem({ bai }: { bai: BaiNgheChiTiet }) {
                                         {i === chon && dangPhat ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
                                     </button>
                                     <span lang="de" className="min-w-0 flex-1 pt-2 break-words">
-                                        {c.text}
+                                        <ChuCau c={c} />
                                     </span>
                                 </li>
                             ))}
@@ -270,5 +272,20 @@ function Xem({ bai }: { bai: BaiNgheChiTiet }) {
                 )}
             </div>
         </Sheet>
+    );
+}
+
+/** Một câu của lời thoại: người nói (đậm) và bản dịch tiếng Anh khi có (bài nhập từ khoá học, Đức–Anh đợt 7a). */
+function ChuCau({ c }: { c: CauNghe }) {
+    return (
+        <>
+            {c.speaker && <strong>{c.speaker}: </strong>}
+            {c.text}
+            {c.translation && (
+                <span lang="en" className="block text-label text-ink-2">
+                    {c.translation}
+                </span>
+            )}
+        </>
     );
 }

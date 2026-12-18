@@ -154,4 +154,29 @@ describe('câu khoá học', () => {
         expect(screen.queryByRole('button', { name: /Chấm bài/ })).toBeNull();
         expect(goi.some((g) => g.url.startsWith('/api/v1/bai-tap/phien'))).toBe(true);
     });
+
+    it('đợt 7a: bộ có âm thanh: trình phát trên câu, giữ nguyên khi sang câu kế; không còn dòng chưa có âm thanh', async () => {
+        const boNghe = { ...bo, script: '| Wer | Deutsch |\n|---|---|\n| Frau | Maier. |', audio: { clip_id: 9, url: '/audio/nghe/lernweb/K01.S05.B02.wav' } };
+        mo([
+            cau(1, { prompt: 'Wer spricht?', answers: ['Maier'], set: boNghe }),
+            cau(2, { prompt: 'Wo?', answers: ['Bonn'], set: boNghe }),
+        ]);
+        await screen.findByText('Wer spricht?');
+        const audio = screen.getByLabelText('Nghe bài nghe') as HTMLAudioElement;
+        expect(audio.getAttribute('src')).toBe('/audio/nghe/lernweb/K01.S05.B02.wav');
+        expect(document.querySelector('details[data-loi-thoai]')?.textContent).not.toContain('Chưa có âm thanh');
+
+        const o = screen.getByRole('textbox', { name: 'Câu trả lời' });
+        fireEvent.change(o, { target: { value: 'Maier' } });
+        fireEvent.keyDown(o, { key: 'Enter' });
+        key('Enter');
+        expect(await screen.findByText('Wo?')).toBeTruthy();
+        expect(screen.getByLabelText('Nghe bài nghe')).toBe(audio);
+    });
+
+    it('đợt 7a: bộ không có âm thanh thì không có trình phát', async () => {
+        mo([cau(1, { prompt: 'Wer?', answers: ['A'], set: { ...bo, script: 'x' } })]);
+        await screen.findByText('Wer?');
+        expect(screen.queryByLabelText('Nghe bài nghe')).toBeNull();
+    });
 });
