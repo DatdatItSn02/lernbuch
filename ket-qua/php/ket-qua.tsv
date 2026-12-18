@@ -2207,7 +2207,7 @@ dat	pest	-	tests/Feature/TroGiupTest.php	lưu 0 câu hoặc 41 câu báo lỗi, 
 dat	pest	-	tests/Feature/TroGiupTest.php	lưu 0 câu hoặc 41 câu báo lỗi, không đổi gì with data set "(41)"
 dat	pest	-	tests/Feature/TroGiupTest.php	lớp xử lý từ chối câu rỗng và câu quá dài
 dat	pest	-	tests/Feature/TuChamNoiApiTest.php	chi tiết bộ: rubric có nhóm theo phần và nhóm cả bài, phần chưa chấm; bộ không có bảng thì không có khoá
-hong	pest	-	tests/Feature/TuChamNoiApiTest.php	B1: bốn nhóm ra thô 37,5/50, quy đổi 75; phần tự chấm thành đã luyện; danh sách có score; chấm lại ghi đè
+dat	pest	-	tests/Feature/TuChamNoiApiTest.php	B1: bốn nhóm ra thô 37,5/50, quy đổi 75; phần tự chấm thành đã luyện; danh sách có score; chấm lại ghi đè
 dat	pest	-	tests/Feature/TuChamNoiApiTest.php	A1: ba phần mức cao nhất ra 15/15, quy đổi 25; không có nhóm cả bài
 dat	pest	-	tests/Feature/TuChamNoiApiTest.php	lỗi: thiếu mã, mã lạ, bậc 5, bậc 3 ở tiêu chí ba mức 422; phần lạ 404; bỏ dấu đã luyện xoá tự chấm; người khác không thấy
 dat	pest	-	tests/Feature/TuChamNoiApiTest.php	khách 403; gói Free với bộ B1 403
