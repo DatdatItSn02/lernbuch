@@ -86,3 +86,27 @@ it('xoá đề: xoá mềm, bài nộp của người học giữ nguyên', func
     expect(WritingTask::withTrashed()->find($de)->trashed())->toBeTrue()
         ->and(DB::table('writing_submissions')->count())->toBe(1);
 });
+
+it('Đức–Anh đợt 5: đề có bảng tiêu chí của kỳ thi không cần ô tiêu chí; số từ tối đa; ô biểu mẫu chỉ xem; cột kiểu; lọc kiểu', function () {
+    $bang = DB::table('rubrics')->insertGetId(['code' => 'G-B1-P1', 'skill' => 'write', 'certificate' => 'Goethe B1', 'part' => 1,
+        'criteria' => json_encode([['code' => 'fulfillment', 'name' => 'Erfüllung', 'levels' => [['band' => 'A', 'points' => 10, 'desc' => '']]]]),
+        'max_points' => 10, 'multiplier' => 1, 'created_at' => time(), 'updated_at' => time()]);
+
+    Livewire::test(CreateDeViet::class)->fillForm(deDu(['rubric_id' => $bang, 'criteria' => '', 'max_words' => 80]))->call('create')->assertHasNoFormErrors();
+    $de = WritingTask::query()->sole();
+    expect($de->rubric_id)->toBe($bang)->and($de->max_words)->toBe(80)->and($de->criteria)->toBe([])->and($de->kind)->toBe('free');
+
+    Livewire::test(CreateDeViet::class)->fillForm(deDu(['max_words' => 20]))->call('create')->assertHasFormErrors(['max_words']);
+    Livewire::test(CreateDeViet::class)->fillForm(deDu(['level' => 6, 'criteria' => '']))->call('create')->assertHasFormErrors(['criteria']);
+
+    $form = DB::table('writing_tasks')->insertGetId(['code' => 'schreiben-x', 'kind' => 'form', 'lang' => 'de', 'title' => 'Formular', 'prompt' => 'Füllen Sie aus.',
+        'min_words' => 10, 'criteria' => '[]', 'items' => json_encode([['id' => '1', 'label' => 'Vorname', 'key' => 'Peter']]), 'level' => 1,
+        'status' => 'draft', 'sort' => 0, 'created_at' => time(), 'updated_at' => time()]);
+    Livewire::test(EditDeViet::class, ['record' => $form])->assertFormFieldIsDisabled('kind')->assertFormFieldIsDisabled('items')
+        ->assertFormSet(['kind' => 'form'])->fillForm(['title' => 'Formular 2'])->call('save')->assertHasNoFormErrors();
+    expect(DB::table('writing_tasks')->where('id', $form)->first())->toMatchObject(['title' => 'Formular 2', 'kind' => 'form'])
+        ->and(json_decode((string) DB::table('writing_tasks')->where('id', $form)->value('items'), true)[0]['key'])->toBe('Peter');
+
+    Livewire::test(ListDeViets::class)->assertTableColumnFormattedStateSet('kind', 'Điền biểu mẫu', $form)
+        ->filterTable('kind', 'form')->assertCanSeeTableRecords([WritingTask::query()->find($form)])->assertCanNotSeeTableRecords([$de]);
+});

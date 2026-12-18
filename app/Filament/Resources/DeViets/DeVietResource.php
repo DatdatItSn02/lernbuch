@@ -6,7 +6,6 @@ use App\Filament\QuyenNoiDung;
 use App\Filament\Resources\DeViets\Pages\CreateDeViet;
 use App\Filament\Resources\DeViets\Pages\EditDeViet;
 use App\Filament\Resources\DeViets\Pages\ListDeViets;
-use App\Filament\Resources\NguPhaps\NguPhapResource;
 use App\Models\WritingTask;
 use App\Support\Viet\DeViet;
 use BackedEnum;
@@ -60,7 +59,12 @@ class DeVietResource extends Resource
         return $schema->columns(1)->components([
             Section::make('Đề')->columns(3)->schema([
                 TextInput::make('title')->label('Tiêu đề')->required()->maxLength(DeViet::TEN_TOI_DA)->columnSpan(2),
-                Select::make('level')->label('Cấp')->options(NguPhapResource::CAP)->placeholder('Chưa xếp cấp'),
+                Select::make('level')->label('Cấp')->options(QuyenNoiDung::CAP)->placeholder('Chưa xếp cấp'),
+                // Đức–Anh đợt 5: kiểu đề chỉ xem; đề tạo ở đây là free (mặc định của cột)
+                Select::make('kind')->label('Kiểu đề')->options(WritingTask::KIEU)->default('free')->required()->selectablePlaceholder(false)->live()
+                    ->disabled()->helperText('Đề tạo ở đây là viết tự do; biểu mẫu và viết lại câu chỉ nhập bằng gói viet.'),
+                Select::make('rubric_id')->label('Bảng tiêu chí của kỳ thi')->placeholder('Không dùng, chấm theo bảng tiêu chí bên dưới')
+                    ->options(fn (): array => DB::table('rubrics')->whereNull('deleted_at')->orderBy('code')->pluck('code', 'id')->all())->live(),
                 Select::make('source_id')->label('Nguồn')->relationship('nguon', 'name')->placeholder('Chưa có nguồn')
                     ->required(fn (Get $get): bool => $get('status') === 'published')->validationMessages(['required' => 'Đề xuất bản phải có nguồn.'])
                     ->rules([fn (Get $get): Closure => function (string $attribute, mixed $value, Closure $fail) use ($get): void {
@@ -72,6 +76,7 @@ class DeVietResource extends Resource
                 QuyenNoiDung::oTrangThai()->default('draft')->live(),
                 TextInput::make('sort')->label('Thứ tự')->integer()->default(0)->required()->minValue(-100000)->maxValue(100000),
                 TextInput::make('min_words')->label('Số từ gợi ý')->integer()->default(30)->required()->minValue(DeViet::SO_TU_MIN)->maxValue(DeViet::SO_TU_MAX),
+                TextInput::make('max_words')->label('Số từ tối đa')->integer()->nullable()->maxValue(DeViet::SO_TU_MAX)->gte('min_words'),
             ]),
             Section::make('Nội dung')->schema([
                 Textarea::make('prompt')->label('Đề bài (tiếng Đức)')->rows(5)->required()->maxLength(DeViet::DE_TOI_DA),
@@ -82,14 +87,16 @@ class DeVietResource extends Resource
                             $fail($loi);
                         }
                     }]),
-                Textarea::make('criteria')->label('Bảng tiêu chí')->rows(6)->required()->default(DeViet::TIEU_CHI_MAC_DINH)
-                    ->helperText('Mỗi dòng: mã | tên | điểm tối đa | mô tả. Mã viết thường không dấu, ví dụ grammar.')
-                    ->rules([fn (): Closure => function (string $attribute, mixed $value, Closure $fail): void {
-                        if (($loi = DeViet::docTieuChi((string) $value)[1]) !== null) {
+                Textarea::make('criteria')->label('Bảng tiêu chí')->rows(6)->required(fn (Get $get): bool => blank($get('rubric_id')))->default(DeViet::TIEU_CHI_MAC_DINH)
+                    ->helperText('Mỗi dòng: mã | tên | điểm tối đa | mô tả. Mã viết thường không dấu, ví dụ grammar. Đề có bảng tiêu chí của kỳ thi thì AI chấm theo bảng đó.')
+                    ->rules([fn (Get $get): Closure => function (string $attribute, mixed $value, Closure $fail) use ($get): void {
+                        if (blank($get('rubric_id')) && ($loi = DeViet::docTieuChi((string) $value)[1]) !== null) {
                             $fail($loi);
                         }
                     }]),
                 Textarea::make('sample')->label('Bài mẫu (tiếng Đức)')->rows(6)->maxLength(DeViet::MAU_TOI_DA),
+                Textarea::make('items')->label('Các ô, các câu (chỉ xem)')->rows(8)->disabled()->dehydrated(false)
+                    ->visible(fn (Get $get): bool => in_array($get('kind'), ['form', 'rewrite'], true)),
             ]),
         ]);
     }
@@ -107,8 +114,17 @@ class DeVietResource extends Resource
         }
 
         if (array_key_exists('criteria', $data)) {
-            $data['criteria'] = DeViet::docTieuChi((string) $data['criteria'])[0];
+            [$tc, $loi] = DeViet::docTieuChi((string) $data['criteria']);
+
+            // Đề có bảng tiêu chí của kỳ thi: ô bảng tiêu chí bên dưới không bắt buộc
+            if ($loi !== null && filled($data['rubric_id'] ?? null)) {
+                $tc = [];
+            }
+
+            $data['criteria'] = $tc;
         }
+
+        unset($data['items']);
 
         return $data;
     }
@@ -127,6 +143,7 @@ class DeVietResource extends Resource
         $tc = is_array($data['criteria'] ?? null) ? $data['criteria'] : [];
         $data['points'] = implode("\n", $y);
         $data['criteria'] = DeViet::vietTieuChi($tc);
+        $data['items'] = is_array($data['items'] ?? null) ? json_encode($data['items'], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) : null;
 
         return $data;
     }
@@ -136,7 +153,8 @@ class DeVietResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('title')->label('Đề')->searchable()->sortable(),
-                TextColumn::make('level')->label('Cấp')->formatStateUsing(fn (?int $state) => $state !== null ? (NguPhapResource::CAP[$state] ?? (string) $state) : null)->placeholder('—'),
+                TextColumn::make('level')->label('Cấp')->formatStateUsing(fn (?int $state) => $state !== null ? (QuyenNoiDung::CAP[$state] ?? (string) $state) : null)->placeholder('—'),
+                TextColumn::make('kind')->label('Kiểu')->formatStateUsing(fn (string $state) => WritingTask::KIEU[$state] ?? $state),
                 TextColumn::make('so_tieu_chi')->label('Số tiêu chí')->state(fn (WritingTask $record): int => count($record->criteria)),
                 TextColumn::make('so_bai')->label('Số bài nộp')->state(fn (WritingTask $record): int => DB::table('writing_submissions')
                     ->where('task_id', $record->id)->where('kind', 'exam_writing')->count()),
@@ -148,7 +166,8 @@ class DeVietResource extends Resource
             ])
             ->filters([
                 QuyenNoiDung::locGoi(),
-                SelectFilter::make('level')->label('Cấp')->options(NguPhapResource::CAP),
+                SelectFilter::make('level')->label('Cấp')->options(QuyenNoiDung::CAP),
+                SelectFilter::make('kind')->label('Kiểu')->options(WritingTask::KIEU),
                 SelectFilter::make('status')->label('Trạng thái')->options(QuyenNoiDung::TRANG_THAI),
             ])
             ->defaultSort('sort')
