@@ -22,6 +22,7 @@ import { sangBase64 } from '../../lib/wav';
 import { ngonNgu, so, t, type Khoa } from '../../i18n';
 import { useTaiKhoan } from '../../state/taiKhoan';
 import { KhongThay } from '../KhongThay';
+import { NoiDai } from './NoiDai';
 
 const LE = 'px-5 md:px-8';
 const NUT_VIEN =
@@ -55,6 +56,8 @@ function TaiDe({ id }: { id: number }) {
             </Sheet>
         );
     }
+    // Đức–Anh đợt 6: đề nói dài chép lời, chấm theo bảng tiêu chí
+    if (de.kind === 'long') return <NoiDai key={de.mode} de={de} />;
     // key: đề tải lại (đổi cách chấm) thì dựng lại màn với dữ liệu mới
     return <NoiDe key={`${de.mode}-${de.latest?.id ?? 0}`} de={de} taiLai={taiLai} />;
 }

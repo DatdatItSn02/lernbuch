@@ -4,12 +4,13 @@ import { api } from './api';
 import type { KetQuaGhiDe, ThanDe } from './deLuyen';
 import type { LoiTu } from './phatAm';
 import { quenDaTai } from './useApi';
+import { t } from '../i18n';
 
 export type CheDoNoi = 'azure' | 'browser' | 'off';
 
 export type DeNoiTomTat = {
     /** G4 tuần 2: thuộc gói Premium (chỉ có khi khoá). */
-    locked?: true; id: number; title: string; level: string | null; max_seconds: number; attempts: number; last: { overall: number } | null };
+    locked?: true; id: number; title: string; level: string | null; max_seconds: number; kind?: 'short' | 'long'; seconds?: [number, number] | null; attempts: number; last: { overall: number } | null };
 
 export type LuotNoiTomTat = { id: number; attempt: number; created_at: number; overall: number };
 
@@ -30,7 +31,16 @@ export type LuotNoi = {
     corrected: string;
     versions: { simple: CachTraLoi; neutral: CachTraLoi; advanced: CachTraLoi };
     tips: string[];
+    /** Đức–Anh đợt 6: lượt nói dài (chép lời, chấm theo bảng tiêu chí). */
+    kind?: 'long';
+    summary?: string;
+    cut?: boolean;
+    seconds?: number | null;
+    word_count?: number;
+    criteria?: { code: string; name: string; max: number; score: number; comment: string }[];
 };
+
+export type TieuChiNoi = { code: string; name: string; max: number; desc: string };
 
 export type LuotNoiNgay = { limit: number; used: number; reset_at: number };
 
@@ -46,7 +56,41 @@ export type DeNoiChiTiet = {
     latest: LuotNoi | null;
     quota: LuotNoiNgay;
     mode: CheDoNoi;
+    kind?: 'short' | 'long';
+    min_seconds?: number;
+    long_seconds?: number;
+    min_words?: number;
+    sample?: string | null;
+    criteria?: TieuChiNoi[];
+    set?: { code: string; title: string } | null;
 };
+
+/** Đức–Anh đợt 6: bộ đề nói tự luyện. */
+export type Khoi =
+    | { k: 'text'; l: string; t: string }
+    | { k: 'list'; l: string; i: string[] }
+    | { k: 'qa'; l: string; i: { q: string; a: string }[] }
+    | { k: 'dialogue'; l: string; title?: string; turns: { s: string; t: string }[] }
+    | { k: 'group'; l: string; title: string; b: Khoi[] };
+
+export type BoDeTomTat = { code: string; title: string; certificate: string; level: string | null; parts: number; done: number; locked?: true };
+
+export type PhanBoDe = { part: number; type: string; title: string; instructions: string; target_minutes: number | null; blocks: Khoi[]; sample: Khoi[]; done: boolean };
+
+export type BoDeChiTiet = {
+    code: string;
+    title: string;
+    certificate: string;
+    level: string | null;
+    time: { prep: number | null; exam: number | null; mode: string | null };
+    parts: PhanBoDe[];
+    tasks: { id: number; title: string; level: string | null }[];
+};
+
+/** "20–45 giây" hoặc "3–4 phút" (từ 60 giây trở lên tính phút). */
+export function chuThoiLuong(min: number, max: number): string {
+    return max < 60 ? t('baiNoi.giayKhoang', { a: min, b: max }) : t('baiNoi.phutKhoang', { a: Math.round(min / 60), b: Math.round(max / 60) });
+}
 
 export type KetQuaNoi = { data: LuotNoi; meta: MetaAi; quota: LuotNoiNgay; exam?: KetQuaGhiDe };
 
@@ -60,6 +104,9 @@ export const apiNoi = {
     luot: (deId: number, luotId: number) => api.lay<{ data: LuotNoi }>(`/noi/${deId}/luot/${luotId}`),
     nop: (deId: number, audio: string, de: ThanDe = {}) => sauKhiGhi(api.gui<KetQuaNoi>(`/noi/${deId}/nop`, { audio, ...de })),
     nopDuPhong: (deId: number, heard: string, de: ThanDe = {}) => sauKhiGhi(api.gui<KetQuaNoi>(`/noi/${deId}/nop/du-phong`, { heard, ...de })),
+    nopDai: (deId: number, transcript: string, seconds: number, de: ThanDe = {}) =>
+        sauKhiGhi(api.gui<KetQuaNoi>(`/noi/${deId}/nop/dai`, { transcript, seconds, ...de })),
+    danhDauPhan: (ma: string, so: number, done: boolean) => sauKhiGhi(api.sua<{ data: { done: boolean } }>(`/noi/bo-de/${ma}/phan/${so}/xong`, { done })),
 };
 
 /** Từ cần luyện phát âm: điểm dưới 60 hoặc có lỗi; bỏ trùng (không phân biệt hoa thường), tối đa 12. */

@@ -1,0 +1,179 @@
+// Đức–Anh đợt 6 (docs/viec-de-en-dot-6.md mục 5.4): bộ đề nói tự luyện: danh sách, khối đề và mẫu lồng nhau, đánh dấu đã
+// luyện, lỗi mạng trả ô về như cũ.
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { giaApi, toiMau, type Tuyen } from "../../../test/fakeApi";
+import { renderAppCoTaiKhoan } from "../../../test/render";
+
+const BO = {
+    code: "lw-sp-goe-b1-01",
+    title: "Arbeit",
+    certificate: "Goethe-Zertifikat B1",
+    level: "B1",
+    time: { prep: 15, exam: 15, mode: "pair" },
+    parts: [
+        {
+            part: 1,
+            type: "joint_planning",
+            title: "Gemeinsam planen",
+            instructions: "Planen Sie.",
+            target_minutes: null,
+            done: false,
+            blocks: [{ k: "list", l: "cards", i: ["Wann?", "Wo?"] }],
+            sample: [
+                {
+                    k: "dialogue",
+                    l: "dialogue",
+                    turns: [
+                        { s: "A", t: "Wann feiern wir?" },
+                        { s: "B", t: "Am Samstag." },
+                    ],
+                },
+            ],
+        },
+        {
+            part: 2,
+            type: "presentation",
+            title: "Präsentation",
+            instructions: "Wählen Sie.",
+            target_minutes: 4,
+            done: true,
+            blocks: [
+                {
+                    k: "group",
+                    l: "option",
+                    title: "Reisen",
+                    b: [{ k: "list", l: "cards", i: ["Erfahrung"] }],
+                },
+            ],
+            sample: [
+                {
+                    k: "group",
+                    l: "option",
+                    title: "Reisen",
+                    b: [
+                        { k: "text", l: "answer", t: "Ich reise gern." },
+                        {
+                            k: "qa",
+                            l: "feedback",
+                            i: [{ q: "Allein?", a: "Nein." }],
+                        },
+                    ],
+                },
+                { k: "text", l: "la_nhan", t: "Ohne Nhãn." },
+            ],
+        },
+    ],
+    tasks: [{ id: 44, title: "Mein Arbeitsplatz", level: "B1" }],
+};
+
+function mo(duong: string, doi: Record<string, Tuyen> = {}) {
+    const goi = giaApi({
+        "GET /api/v1/toi": () => ({ json: { data: toiMau() } }),
+        "GET /api/v1/noi/bo-de": () => ({
+            json: {
+                data: [
+                    {
+                        code: BO.code,
+                        title: "Arbeit",
+                        certificate: BO.certificate,
+                        level: "B1",
+                        parts: 2,
+                        done: 1,
+                    },
+                ],
+            },
+        }),
+        [`GET /api/v1/noi/bo-de/${BO.code}`]: () => ({ json: { data: BO } }),
+        ...doi,
+    });
+    renderAppCoTaiKhoan(duong);
+    return goi;
+}
+
+describe("Bộ đề nói", () => {
+    it("danh sách: chứng chỉ, số phần, đã luyện", async () => {
+        mo("/noi/bo-de");
+        const l = await screen.findByRole("link", { name: /Arbeit/ });
+        expect(l.textContent).toContain("Goethe-Zertifikat B1 · 2 phần");
+        expect(l.textContent).toContain("đã luyện 1/2");
+    });
+
+    it("một bộ: thời gian, từng phần, khối lồng nhau, bài mẫu trong details, nhãn lạ không hiện, đề nói dài", async () => {
+        mo(`/noi/bo-de/${BO.code}`);
+        expect(
+            await screen.findByRole("heading", { level: 1, name: "Arbeit" }),
+        ).toBeTruthy();
+        expect(
+            screen.getByText("chuẩn bị 15 phút · thi 15 phút · thi theo cặp"),
+        ).toBeTruthy();
+        const p2 = screen.getByRole("region", {
+            name: "Teil 2 · Präsentation",
+        });
+        expect(within(p2).getByText("Nên nói khoảng 4 phút.")).toBeTruthy();
+        expect(within(p2).getAllByText("Reisen")).toHaveLength(2);
+        expect(
+            within(p2).getByText("Ich reise gern.").closest("details"),
+        ).toBeTruthy();
+        expect(within(p2).getByText("Allein?").tagName).toBe("DT");
+        expect(within(p2).getByText("Ohne Nhãn.")).toBeTruthy();
+        expect(
+            (
+                within(p2).getByRole("checkbox", {
+                    name: "Đã luyện phần này",
+                }) as HTMLInputElement
+            ).checked,
+        ).toBe(true);
+        const p1 = screen.getByRole("region", {
+            name: "Teil 1 · Gemeinsam planen",
+        });
+        expect(
+            within(p1).getByText("Wann feiern wir?").closest("li")?.textContent,
+        ).toBe("A: Wann feiern wir?");
+        expect(
+            screen
+                .getByRole("link", { name: "Mein Arbeitsplatz" })
+                .getAttribute("href"),
+        ).toBe("/noi/44");
+    });
+
+    it("đánh dấu đã luyện: gửi PUT; lỗi mạng thì trả ô về và báo", async () => {
+        const goi = mo(`/noi/bo-de/${BO.code}`, {
+            [`PUT /api/v1/noi/bo-de/${BO.code}/phan/1/xong`]: () => ({
+                json: { data: { done: true } },
+            }),
+            [`PUT /api/v1/noi/bo-de/${BO.code}/phan/2/xong`]: () => ({
+                status: 500,
+                json: {},
+            }),
+        });
+        const p1 = await screen.findByRole("region", {
+            name: "Teil 1 · Gemeinsam planen",
+        });
+        const o1 = within(p1).getByRole("checkbox", {
+            name: "Đã luyện phần này",
+        }) as HTMLInputElement;
+        fireEvent.click(o1);
+        await waitFor(() =>
+            expect(
+                goi.some(
+                    (g) => g.method === "PUT" && g.url.endsWith("/phan/1/xong"),
+                ),
+            ).toBe(true),
+        );
+        expect(goi.find((g) => g.method === "PUT")?.body).toEqual({
+            done: true,
+        });
+        expect(o1.checked).toBe(true);
+
+        const p2 = screen.getByRole("region", {
+            name: "Teil 2 · Präsentation",
+        });
+        const o2 = within(p2).getByRole("checkbox", {
+            name: "Đã luyện phần này",
+        }) as HTMLInputElement;
+        fireEvent.click(o2);
+        expect(await within(p2).findByRole("alert")).toBeTruthy();
+        expect(o2.checked).toBe(true);
+    });
+});

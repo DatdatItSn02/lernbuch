@@ -48,6 +48,10 @@ const NgheHieu = lazy(() => import('./screens/nghe/NgheHieu'));
 const LoiThoai = lazy(() => import('./screens/nghe/LoiThoai'));
 const BaiViet = lazy(() => import('./screens/viet/BaiViet'));
 const BaiNoi = lazy(() => import('./screens/noi/BaiNoi'));
+const DocTheo = lazy(() => import('./screens/noi/DocTheo'));
+const NhomDocTheo = lazy(() => import('./screens/noi/NhomDocTheo'));
+const BoDeNoi = lazy(() => import('./screens/noi/BoDeNoi'));
+const BoDeNoiChiTiet = lazy(() => import('./screens/noi/BoDeNoiChiTiet'));
 const XemBaiHocAi = lazy(() => import('./screens/ai/XemBaiHocAi'));
 // Hỗ trợ: ít người mở, tải riêng
 const LienHe = lazy(() => import('./screens/hoTro/LienHe'));
@@ -129,6 +133,10 @@ export function AppRoutes() {
                 <Route path="viet/:id" element={<Cho><BaiViet /></Cho>} />
                 <Route path="noi" element={<DanhSachNoi />} />
                 <Route path="noi/:id" element={<Cho><BaiNoi /></Cho>} />
+                <Route path="noi/doc-theo" element={<Cho><DocTheo /></Cho>} />
+                <Route path="noi/doc-theo/:nhom" element={<Cho><NhomDocTheo /></Cho>} />
+                <Route path="noi/bo-de" element={<Cho><BoDeNoi /></Cho>} />
+                <Route path="noi/bo-de/:ma" element={<Cho><BoDeNoiChiTiet /></Cho>} />
                 <Route path="de-luyen" element={<DanhSachDe />} />
                 <Route path="de-luyen/:id" element={<DeLuyen />} />
                 <Route path="dong-tu" element={<DongTuBang />} />

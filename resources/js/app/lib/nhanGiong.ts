@@ -70,3 +70,103 @@ export function nhanGiong({ toiDaGiay }: { toiDaGiay: number }): { ketQua: Promi
         },
     };
 }
+
+export type KetQuaNhanDai = { text: string; giay: number } | { loi: 'khong-nghe' | 'tu-choi' | 'loi' };
+
+/** Số phiên nhận giọng tối đa cho một bài nói dài (máy tự ngắt thì mở phiên mới). */
+export const PHIEN_TOI_DA = 200;
+
+/**
+ * Đức–Anh đợt 6: nghe một bài nói dài. Máy nhận giọng hay tự ngắt (im lặng, hết thời lượng của dịch vụ): khi người dùng chưa
+ * bấm dừng và chưa hết giờ thì mở phiên mới, cộng dồn chữ. onChu nhận chữ đã có sau mỗi kết quả. Không gửi âm thanh đi đâu
+ * ngoài dịch vụ nhận giọng của trình duyệt.
+ */
+export function nhanGiongDai({ toiDaGiay, onChu }: { toiDaGiay: number; onChu?: (chu: string) => void }): {
+    ketQua: Promise<KetQuaNhanDai>;
+    dung(): void;
+    huy(): void;
+} {
+    const L = lop();
+    if (!L) return { ketQua: Promise.resolve({ loi: 'loi' }), dung: () => undefined, huy: () => undefined };
+
+    const batDau = Date.now();
+    const xongPhien: string[] = [];
+    let dangCo = '';
+    let may: MayNhan | null = null;
+    let dungRoi = false;
+    let huyRoi = false;
+    let soPhien = 0;
+    let loiCuoi: 'tu-choi' | 'loi' | null = null;
+    let hen: ReturnType<typeof setTimeout> | undefined;
+    let ketThuc: (kq: KetQuaNhanDai) => void = () => undefined;
+    const ketQua = new Promise<KetQuaNhanDai>((xong) => (ketThuc = xong));
+    const chu = () => [...xongPhien, dangCo].filter((x) => x !== '').join(' ').trim();
+
+    const xong = () => {
+        if (hen !== undefined) clearTimeout(hen);
+        const giay = Math.max(1, Math.round((Date.now() - batDau) / 1000));
+        const c = chu();
+        if (huyRoi) return ketThuc({ loi: 'loi' });
+        if (loiCuoi === 'tu-choi') return ketThuc({ loi: 'tu-choi' });
+        if (c !== '') return ketThuc({ text: c, giay });
+        ketThuc({ loi: loiCuoi ?? 'khong-nghe' });
+    };
+
+    const moPhien = () => {
+        soPhien++;
+        const m = new L();
+        may = m;
+        m.lang = 'de-DE';
+        m.interimResults = true;
+        m.maxAlternatives = 1;
+        m.continuous = true;
+        dangCo = '';
+        m.onresult = (e) => {
+            dangCo = Array.from(e.results, (r) => r[0]?.transcript ?? '').join(' ').trim();
+            onChu?.(chu());
+        };
+        m.onerror = (e) => {
+            if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+                loiCuoi = 'tu-choi';
+                dungRoi = true;
+            } else if (e.error !== 'no-speech' && e.error !== 'aborted') {
+                loiCuoi = 'loi';
+                if (chu() === '') dungRoi = true;
+            }
+        };
+        m.onend = () => {
+            if (dangCo !== '') xongPhien.push(dangCo);
+            dangCo = '';
+            const hetGio = Date.now() - batDau >= toiDaGiay * 1000;
+            if (dungRoi || huyRoi || hetGio || soPhien >= PHIEN_TOI_DA) return xong();
+            try {
+                moPhien();
+            } catch {
+                xong();
+            }
+        };
+        m.start();
+    };
+
+    try {
+        moPhien();
+        hen = setTimeout(() => {
+            dungRoi = true;
+            may?.stop();
+        }, toiDaGiay * 1000);
+    } catch {
+        return { ketQua: Promise.resolve({ loi: 'loi' }), dung: () => undefined, huy: () => undefined };
+    }
+
+    return {
+        ketQua,
+        dung: () => {
+            dungRoi = true;
+            may?.stop();
+        },
+        huy: () => {
+            huyRoi = true;
+            may?.abort();
+        },
+    };
+}

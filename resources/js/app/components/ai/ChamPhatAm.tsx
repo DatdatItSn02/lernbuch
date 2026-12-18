@@ -7,14 +7,23 @@ import { t, type Khoa } from '../../i18n';
 import { LoiApi } from '../../lib/api';
 import { batDauGhi, coMicro, LoiGhiAm, sangWav16k, type LoiMicro, type PhienGhi } from '../../lib/ghiAm';
 import { coNhanGiong, nhanGiong } from '../../lib/nhanGiong';
-import { chamDuPhong, chamPhatAm, type KetQuaDuPhong, type KetQuaPhatAm, type MucDoc, type TuCham } from '../../lib/phatAm';
+import { chamDuPhong, chamPhatAm, type KetQuaDat, type KetQuaDuPhong, type KetQuaPhatAm, type MucDoc, type TuCham } from '../../lib/phatAm';
 import { sangBase64 } from '../../lib/wav';
 import { useTaiKhoan } from '../../state/taiKhoan';
 import { AudioButton } from '../AudioButton';
 import { chuLoi } from './CongAi';
 import { gioMoi, NUT_PHU_AI } from './KetQuaAi';
 
-type Props = { cardId?: number; exampleId?: number; chu: string; url?: string | null; nhan?: string };
+type Props = {
+    cardId?: number;
+    exampleId?: number;
+    /** Đức–Anh đợt 6: câu đọc theo; kết quả có dòng đạt, chưa đạt và báo lên qua onKetQua. */
+    sentenceId?: number;
+    onKetQua?: (kq: KetQuaDat) => void;
+    chu: string;
+    url?: string | null;
+    nhan?: string;
+};
 
 type TrangThai =
     | { o: 'san' }
@@ -26,7 +35,7 @@ type TrangThai =
 
 const CHU_MICRO: Record<LoiMicro, Khoa> = { 'tu-choi': 'phatAm.tuChoiMicro', 'khong-co': 'phatAm.khongCoMicro', loi: 'phatAm.loiGhi' };
 
-export function NutPhatAm({ cardId, exampleId, chu, url = null, nhan }: Props) {
+export function NutPhatAm({ cardId, exampleId, sentenceId, onKetQua, chu, url = null, nhan }: Props) {
     const { toi, taiLaiToi } = useTaiKhoan();
     const ai = toi?.ai;
     const pron = ai?.state === 'ready' ? ai.pron : undefined;
@@ -37,7 +46,7 @@ export function NutPhatAm({ cardId, exampleId, chu, url = null, nhan }: Props) {
     const conSong = useRef(true);
     const dangXong = useRef(false);
 
-    const muc: MucDoc | null = exampleId ? { example_id: exampleId } : cardId ? { card_id: cardId } : null;
+    const muc: MucDoc | null = sentenceId ? { sentence_id: sentenceId } : exampleId ? { example_id: exampleId } : cardId ? { card_id: cardId } : null;
     const toiDa = pron?.max_seconds ?? 15;
 
     const donDep = useCallback(() => {
@@ -79,6 +88,7 @@ export function NutPhatAm({ cardId, exampleId, chu, url = null, nhan }: Props) {
             const wav = await sangWav16k(blob);
             const r = await chamPhatAm(muc, sangBase64(wav));
             datTt({ o: 'azure', kq: r.data, conLai: r.meta.remaining });
+            if (r.data.pass && conSong.current) onKetQua?.(r.data.pass);
         } catch (e) {
             if (e instanceof LoiGhiAm) datTt({ o: 'loi', chu: t(CHU_MICRO[e.loai]) });
             else baoLoiApi(e);
@@ -126,6 +136,7 @@ export function NutPhatAm({ cardId, exampleId, chu, url = null, nhan }: Props) {
         try {
             const r = await chamDuPhong(muc, kq.text);
             datTt({ o: 'duPhong', kq: r.data, nghe: kq.text });
+            if (r.data.pass && conSong.current) onKetQua?.(r.data.pass);
         } catch (e) {
             baoLoiApi(e);
         }
@@ -187,6 +198,7 @@ export function NutPhatAm({ cardId, exampleId, chu, url = null, nhan }: Props) {
                 </div>
             )}
 
+            {(tt.o === 'azure' || tt.o === 'duPhong') && tt.kq.pass && <DongDat kq={tt.kq.pass} />}
             {tt.o === 'azure' && <KetQuaAzure kq={tt.kq} />}
             {tt.o === 'duPhong' && <KetQuaTrinhDuyet kq={tt.kq} nghe={tt.nghe} />}
 
@@ -203,6 +215,15 @@ export function NutPhatAm({ cardId, exampleId, chu, url = null, nhan }: Props) {
                 </>
             )}
         </div>
+    );
+}
+
+/** Dòng đạt hay chưa đạt của câu đọc theo (Đức–Anh đợt 6). */
+function DongDat({ kq }: { kq: KetQuaDat }) {
+    return (
+        <p role="status" className={`mb-2 font-semibold ${kq.passed ? 'text-success-ink' : ''}`}>
+            {t(kq.passed ? 'docTheo.dat' : 'docTheo.chuaDat', { x: kq.matched, n: kq.total })}
+        </p>
     );
 }
 
