@@ -327,6 +327,8 @@ Nhắn Claude. Việc xoá dữ liệu mẫu trên web chưa làm.
 
 ## 56. Nhập khoá học Đức–Anh (sau khi đợt 2 lên web)
 
+*(19/12) Phần chạy workflow đã gộp vào việc 64: tải file ở đó rồi Claude nhập cả sáu gói một lần.*
+
 1. GitHub → Actions → `nhap-lernweb`: `goi` = `khoa-hoc`, `che_do` = `chay-thu`. So số trong báo cáo với `docs/nhap-noi-dung.md` (mục gói `khoa-hoc`): 72 chương, 216 bài ngữ pháp, 720 bộ, 13.479 câu. Không có lỗi thì chạy lại với `ghi`.
 2. Không cần chạy `audio`. Bài ngữ pháp mới hiện ở thư viện Ngữ pháp (lọc C1, C2 có từ đợt này); bài tập của từng bài nằm ở nút "Luyện tập bài này".
 
@@ -337,6 +339,8 @@ Nhắn Claude. Việc xoá dữ liệu mẫu trên web chưa làm.
 
 ## 58. Nhập 100 bài đọc Đức–Anh (sau khi đợt 4 lên web)
 
+*(19/12) Phần chạy workflow đã gộp vào việc 64: tải file ở đó rồi Claude nhập cả sáu gói một lần.*
+
 1. Tải file lên máy chủ một lần, từ PowerShell (đổi `<…>` thành thư mục "DU LIEU WEB" của bạn):
    `ssh -i "$env:USERPROFILE\.ssh\lernbuch_deploy" lernbuch@ssh-lernbuch.alwaysdata.net "mkdir -p lernbuch/shared/lernweb/lesen"`
    `scp -i "$env:USERPROFILE\.ssh\lernbuch_deploy" "<…>\Lesen_đọc\data\lesen.json" lernbuch@ssh-lernbuch.alwaysdata.net:lernbuch/shared/lernweb/lesen/lesen.json`
@@ -346,6 +350,8 @@ Nhắn Claude. Việc xoá dữ liệu mẫu trên web chưa làm.
 
 ## 59. Nhập đề Viết Đức–Anh (sau khi đợt 5 lên web)
 
+*(19/12) Phần chạy workflow đã gộp vào việc 64: tải file ở đó rồi Claude nhập cả sáu gói một lần.*
+
 1. Tải file lên máy chủ một lần, từ PowerShell (đổi `<…>` thành thư mục "DU LIEU WEB" của bạn):
    `ssh -i "$env:USERPROFILE\.ssh\lernbuch_deploy" lernbuch@ssh-lernbuch.alwaysdata.net "mkdir -p lernbuch/shared/lernweb/schreiben"`
    `scp -i "$env:USERPROFILE\.ssh\lernbuch_deploy" "<…>\Schreiben_viết\data\Lernweb_Schreiben_A1-C2_v4.json" lernbuch@ssh-lernbuch.alwaysdata.net:lernbuch/shared/lernweb/schreiben/`
@@ -353,6 +359,8 @@ Nhắn Claude. Việc xoá dữ liệu mẫu trên web chưa làm.
 3. Mở `/app/viet`, thử một đề mỗi kiểu: viết tự do (cần AI bật), điền biểu mẫu, viết lại câu. Bộ dịch Anh → Đức chỉ hiện khi giao diện là tiếng Anh.
 
 ## 60. Nhập gói Nói Đức–Anh (sau khi đợt 6 lên web)
+
+*(19/12) Phần chạy workflow đã gộp vào việc 64: tải file ở đó rồi Claude nhập cả sáu gói một lần.*
 
 1. Tải bảy file lên máy chủ một lần, từ PowerShell, đứng trong thư mục `Sprechen_nói` của "DU LIEU WEB":
    `ssh -i "$env:USERPROFILE\.ssh\lernbuch_deploy" lernbuch@ssh-lernbuch.alwaysdata.net "mkdir -p lernbuch/shared/lernweb/sprechen"`
@@ -368,6 +376,8 @@ Nhắn Claude. Việc xoá dữ liệu mẫu trên web chưa làm.
 
 ## 62. Dựng bài nghe từ khoá học (sau khi các đợt Đức–Anh lên web, sau khi đã nhập gói `khoa-hoc`)
 
+*(19/12) Phần chạy workflow đã gộp vào việc 64: tải file ở đó rồi Claude nhập cả sáu gói một lần.*
+
 1. GitHub → Actions → `nhap-lernweb`: `goi` = `nghe`, `che_do` = `chay-thu`. So số với `docs/nhap-noi-dung.md` (gói `nghe`): 288 bài nghe, 3.329 câu, 0 lỗi. Rồi chạy lại với `ghi`. Không cần tải file nào lên.
 2. Bài nghe xuất bản ngay và đọc bằng giọng tiếng Đức có sẵn trên máy người học (Đức–Anh đợt 7b). Mở một bài trên Edge (Windows), Safari (iPhone) và Chrome (Android) để nghe thử giọng máy; máy nào báo "chưa có giọng tiếng Đức" thì cài giọng tiếng Đức trong cài đặt của máy.
 
@@ -375,6 +385,23 @@ Nhắn Claude. Việc xoá dữ liệu mẫu trên web chưa làm.
 
 1. Vào Quản trị → Thẻ, bấm "Hướng dẫn cho AI", đưa file `.md` tải về cho AI kèm yêu cầu "soạn bằng tiếng Anh" (hướng dẫn có mục "Soạn bằng tiếng Anh"). Bắt đầu với file nhỏ, khoảng 10 thẻ.
 2. Quản trị → Nhập nội dung: tải file lên, đi đủ sáu bước như file tiếng Việt. Thẻ đã có tiếng Việt thì nghĩa tiếng Việt được giữ.
+
+## 64. Tải file Đọc, Viết, Nói lên máy chủ và cho Claude nhập thật (Đức–Anh đợt 9)
+
+Diễn tập 19/12 trên bản sao database thật: từ vựng, khoá học (72 chương, 13.479 câu) và 288 bài nghe nhập được, số khớp, nhập lại không đổi gì, tiến độ người học không bị đụng. Ba gói Đọc, Viết, Nói **chưa có file trên máy chủ**.
+
+1. Mở PowerShell, đứng trong thư mục "DU LIEU WEB" (`cd "<…>\DU LIEU WEB"`), dán cả khối:
+   ```powershell
+   $k = "$env:USERPROFILE\.ssh\lernbuch_deploy"; $m = "lernbuch@ssh-lernbuch.alwaysdata.net"
+   ssh -i $k $m "mkdir -p lernbuch/shared/lernweb/lesen lernbuch/shared/lernweb/schreiben lernbuch/shared/lernweb/sprechen"
+   scp -i $k "Lesen_đọc\data\lesen.json" "${m}:lernbuch/shared/lernweb/lesen/lesen.json"
+   scp -i $k "Schreiben_viết\data\Lernweb_Schreiben_A1-C2_v4.json" "${m}:lernbuch/shared/lernweb/schreiben/"
+   cd "Sprechen_nói"
+   scp -i $k content\speaking_sentences.json public\data\speaking_topics.json public\data\speaking_exams.json server\speaking_long_answers.json server\speaking_long_rubrics.json server\speaking_model_answers.json server\speaking_exam_rubrics.json "${m}:lernbuch/shared/lernweb/sprechen/"
+   cd ..
+   ```
+2. Trả lời "đồng ý" trong chat để Claude: diễn tập lại đủ sáu gói, đưa nhánh `work/du-lieu-de-en` lên `main` (web thật deploy bản mới, 8 migration, khoảng vài giây), rồi chạy nhập thật sáu gói (`nhap-lernweb`, `goi` = `tat-ca`: chạy thử, ghi, kiểm lại) và viết báo cáo.
+3. Gói Đọc ghi nháp nếu nguồn `lernweb-lesen` chưa được xác nhận quyền phát hành (việc 58, bước 4). Muốn xuất bản thì sau khi nhập, sửa quyền dùng ở Quản trị → Nguồn rồi nhắn Claude chạy lại.
 
 ## Nhắc thêm
 
