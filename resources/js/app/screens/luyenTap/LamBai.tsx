@@ -100,9 +100,16 @@ const tuCau = (c: CauBaiTap): CauChay => ({
     lead: c.lead,
     frag: c.frag,
     nhom: c.set.title,
-    ai: c.kind === 'fill' || c.kind === 'fix' ? { exercise_id: c.id } : null,
+    ai: (c.kind === 'fill' || c.kind === 'fix') && !c.self ? { exercise_id: c.id } : null,
     mt: c.mt,
     vi: c.vi,
+    // Đức–Anh đợt 2: câu khoá học (có mã nhóm) hiện lời dặn; câu mở, tự chấm, ngữ cảnh
+    tuCham: c.self ?? false,
+    mo: c.kind === 'open' ? { cach: c.mode === 'say' ? 'say' : 'write', viDu: c.example ?? false } : null,
+    loiDan: c.grp ? c.instr : null,
+    ctx: c.ctx ?? null,
+    ngCanhBo: c.set.context ?? null,
+    loiThoai: c.set.script ?? null,
 });
 
 /** Làm bộ bài: ?bo=…&n=&thu-tu=1&cham=phieu (một bộ theo thứ tự thì làm được cả phiếu), ?on=1 Ôn câu sai, không có bộ là Luyện nhanh. */
@@ -116,7 +123,7 @@ export function LamBai() {
     const n = Number(params.get('n') ?? '15') || 15;
     const cap = docCap(params.get('cap')).join(',');
     const ve = duongVe(params.get('ve'), '/bai-tap');
-    const phieu = params.get('cham') === 'phieu' && thuTu && bo.length === 1;
+    const phieuMuon = params.get('cham') === 'phieu' && thuTu && bo.length === 1;
     const loai: LoaiLuot = on ? 'wrong_review' : bo.length === 0 ? 'quick' : bo.every((s) => s.startsWith('pl-')) ? 'plural' : 'set';
     const [lan, setLan] = useState(0);
     const duongPhien = `/bai-tap/phien${truyVan({ bo: bo.join(','), cap: bo.length > 0 ? null : cap, on: on ? 1 : null, n, thu_tu: thuTu ? 1 : null, lan: lan || null })}`;
@@ -124,6 +131,8 @@ export function LamBai() {
     const banTai = useBanTai(loai === 'set' && loi?.trangThai === 0, bo, n, thuTu, duongPhien);
     const coBanTai = Array.isArray(banTai);
     const goc = duLieu?.data ?? (coBanTai ? banTai : undefined);
+    // Đức–Anh đợt 2: bộ có câu mở hay câu tự chấm luôn làm từng câu
+    const phieu = phieuMuon && !(goc ?? []).some((c) => c.kind === 'open' || c.self);
     const cacCau = useMemo(() => goc?.map(tuCau), [goc]);
     const { ds, so, lucBatDau, lamLai, datLai } = useLuot(cacCau);
 
@@ -135,7 +144,7 @@ export function LamBai() {
                 grading: phieu ? 'sheet' : 'instant',
                 set: cacBo.length === 1 ? cacBo[0] : null,
                 started_at_ms: lucBatDau(),
-                items: kq.map((k) => ({ id: Number(k.khoa), answer: k.traLoi })),
+                items: kq.map((k) => ({ id: Number(k.khoa), answer: k.traLoi, ...(k.tuCham ? { self: true } : {}) })),
             });
         },
         [loai, phieu, lucBatDau, boChu],

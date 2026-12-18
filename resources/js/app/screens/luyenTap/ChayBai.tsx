@@ -17,6 +17,7 @@ import { LOP_NUT_CHINH, LOP_NUT_PHU } from './chung';
 import { flushSync } from 'react-dom';
 import { NutBaoLoi } from '../../components/NutBaoLoi';
 import type { LoaiMuc } from '../../lib/hoTro';
+import { VanBanMd } from '../../components/VanBanMd';
 
 /** Một câu để làm: câu bài tập, câu chia động từ hay câu Điền câu, cùng một dạng. */
 export type CauChay = {
@@ -47,9 +48,19 @@ export type CauChay = {
     /** Bản dịch máy (giao diện khác tiếng Việt): mt = có trường đang hiện bản chưa duyệt; vi = các trường còn tiếng Việt. */
     mt?: boolean;
     vi?: string[];
+    /** Đức–Anh đợt 2: không khớp đáp án mẫu thì người học tự bấm đúng hay sai. */
+    tuCham?: boolean;
+    /** Câu mở (kind open): viết hoặc nói, xem bài mẫu, không chấm. */
+    mo?: { cach: 'write' | 'say'; viDu: boolean } | null;
+    /** Lời dặn của nhóm (câu khoá học), ngữ cảnh của câu, ngữ cảnh chung và lời thoại của bộ (markdown). */
+    loiDan?: string | null;
+    ctx?: string | null;
+    ngCanhBo?: string | null;
+    loiThoai?: string | null;
 };
 
-export type KetQuaCau = { khoa: string; diem: Diem; traLoi: string };
+/** tuCham: người học tự bấm "Tôi làm đúng" (máy chủ tính đúng, không cộng xu). */
+export type KetQuaCau = { khoa: string; diem: Diem; traLoi: string; tuCham?: boolean };
 
 /** Kết quả gửi lên máy chủ: xu (null là chưa biết), làm quá nhanh, chưa gửi được (mất mạng), máy chủ từ chối. */
 export type DaGui = { xu: number | null; quaNhanh: boolean; chuaGui: boolean; loi: boolean };
@@ -57,7 +68,7 @@ export type DaGui = { xu: number | null; quaNhanh: boolean; chuaGui: boolean; lo
 const CHU_DAC_BIET = ['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'];
 
 const nhanCua = (c: CauChay) =>
-    (c.vi?.includes('label') ? null : c.label) ?? (laTracNghiem(c) ? t('lamBai.chonDapAn') : c.kind === 'order' ? t('lamBai.sapXep') : c.kind === 'fix' ? t('lamBai.suaLoi') : t('lamBai.dienChoTrong'));
+    (c.vi?.includes('label') ? null : c.label) ?? (c.kind === 'open' ? t(c.mo?.cach === 'say' ? 'lamBai.cauNoi' : 'lamBai.cauViet') : laTracNghiem(c) ? t('lamBai.chonDapAn') : c.kind === 'order' ? t('lamBai.sapXep') : c.kind === 'fix' ? t('lamBai.suaLoi') : t('lamBai.dienChoTrong'));
 
 /** Đề có chỗ trống và chữ đậm; chỗ trống có thể thay bằng ô nhập (phiếu). */
 export function De({ chu, oTrong }: { chu: string; oTrong?: ReactNode }) {
@@ -262,26 +273,61 @@ function OGo({ c, giaTri, onDoi, khoa, oRef, nhan }: { c: CauChay; giaTri: strin
 }
 
 /** Một câu ở cách chấm ngay: chọn, xếp hay gõ; Enter kiểm tra, rồi Enter (hoặc Space) sang câu sau. */
-function MotCau({ c, onLai, onTraLoi, onTiep }: { c: CauChay; onLai: boolean; onTraLoi: (diem: Diem, traLoi: string) => void; onTiep: (diem: Diem) => void }) {
+function MotCau({
+    c,
+    onLai,
+    onTraLoi,
+    onTiep,
+}: {
+    c: CauChay;
+    onLai: boolean;
+    onTraLoi: (diem: Diem, traLoi: string, tuCham?: boolean) => void;
+    onTiep: (diem: Diem) => void;
+}) {
     const tn = laTracNghiem(c);
+    const mo = c.kind === 'open';
     const [go, setGo] = useState(c.kind === 'fix' ? deTron(c.prompt) : '');
+    const [viet, setViet] = useState('');
     const [xep, setXep] = useState({ chu: '', du: false });
-    const [kq, setKq] = useState<{ diem: Diem; traLoi: string; chon?: number } | null>(null);
+    // cho: câu tự chấm trả lời chưa khớp mẫu, đang chờ người học bấm đúng hay sai
+    const [kq, setKq] = useState<{ diem: Diem; traLoi: string; chon?: number; cho?: boolean } | null>(null);
     const oGo = useRef<HTMLInputElement>(null);
     const nutTiep = useTieuDiemTiep(kq !== null);
 
     const tra = useCallback(
         (traLoi: string, chon?: number) => {
             if (kq) return;
+            if (mo) {
+                // Câu mở: không chấm, xem bài mẫu
+                const chu = traLoi.trim().slice(0, 500) || '-';
+                setKq({ diem: 2, traLoi: chu });
+                onTraLoi(2, chu);
+                return;
+            }
             const diem = traLoi ? chamCau(c, traLoi) : 0;
+            if (c.tuCham && traLoi && diem < 2) {
+                setKq({ diem, traLoi, chon, cho: true });
+                return;
+            }
             setKq({ diem, traLoi, chon });
             onTraLoi(diem, traLoi);
         },
-        [kq, c, onTraLoi],
+        [kq, c, mo, onTraLoi],
     );
+
+    const tuCham = (dung: boolean) => {
+        if (!kq?.cho) return;
+        const diem: Diem = dung ? 2 : kq.diem;
+        setKq({ diem, traLoi: kq.traLoi });
+        onTraLoi(diem, kq.traLoi, dung || undefined);
+    };
 
     const kiem = useCallback(() => {
         if (kq) return;
+        if (mo) {
+            tra(viet);
+            return;
+        }
         if (c.kind === 'order') {
             if (xep.du) tra(xep.chu);
             return;
@@ -292,7 +338,7 @@ function MotCau({ c, onLai, onTraLoi, onTiep }: { c: CauChay; onLai: boolean; on
             return;
         }
         tra(v);
-    }, [kq, c.kind, xep, go, tra]);
+    }, [kq, c.kind, mo, viet, xep, go, tra]);
 
     useEffect(() => {
         if (c.kind === 'fix') oGo.current?.select();
@@ -309,10 +355,10 @@ function MotCau({ c, onLai, onTraLoi, onTiep }: { c: CauChay; onLai: boolean; on
                     e.preventDefault();
                     tra((c.options ?? [])[i], i);
                 }
-            } else if (!kq && e.key === 'Enter' && !tn && !laNut(e.target)) {
+            } else if (!kq && e.key === 'Enter' && !tn && !laNut(e.target) && !(e.target instanceof HTMLTextAreaElement)) {
                 e.preventDefault();
                 kiem();
-            } else if (kq && (e.key === 'Enter' || e.key === ' ') && !laNut(e.target)) {
+            } else if (kq && !kq.cho && (e.key === 'Enter' || e.key === ' ') && !laNut(e.target)) {
                 e.preventDefault();
                 onTiep(kq.diem);
             }
@@ -323,6 +369,18 @@ function MotCau({ c, onLai, onTraLoi, onTiep }: { c: CauChay; onLai: boolean; on
 
     return (
         <main className="mx-auto flex w-full max-w-[640px] flex-1 flex-col px-4 pt-4 pb-48">
+            {c.ngCanhBo && (
+                <section aria-label={t('lamBai.docTruoc')} className="mb-4 rounded-md border border-line bg-sheet px-5 py-4" data-ngu-canh-bo>
+                    <VanBanMd chu={c.ngCanhBo} lang="de" />
+                </section>
+            )}
+            {c.loiThoai && (
+                <details className="mb-4 rounded-md border border-line bg-sheet px-5 py-3" data-loi-thoai>
+                    <summary className="cursor-pointer font-semibold">{t('lamBai.loiThoai')}</summary>
+                    <p className="mt-2 text-label text-ink-2">{t('lamBai.chuaCoAmThanh')}</p>
+                    <VanBanMd chu={c.loiThoai} lang="de" className="mt-3" />
+                </details>
+            )}
             <article className="relative rounded-md border border-line bg-sheet shadow-sheet">
                 <div className="relative py-6 pr-5 pl-14 md:pl-16">
                     <span aria-hidden="true" className="absolute inset-y-0 left-10 w-[1.5px] bg-pen opacity-45 md:left-12" />
@@ -331,6 +389,12 @@ function MotCau({ c, onLai, onTraLoi, onTiep }: { c: CauChay; onLai: boolean; on
                         {onLai && <span className="font-semibold text-danger">{t('hoc.onLai')}</span>}
                     </p>
                     <h1 className="mb-2 text-label font-semibold tracking-wide text-ink-2 uppercase">{nhanCua(c)}</h1>
+                    {c.loiDan && (
+                        <p lang="de" className="mb-2 text-ink-2 break-words" data-loi-dan>
+                            {c.loiDan}
+                        </p>
+                    )}
+                    {c.ctx && <VanBanMd chu={c.ctx} lang="de" className="mb-3 rounded-md bg-sunken px-3 py-2" />}
                     {c.prompt && (
                         <p lang="de" className="text-title font-semibold break-words">
                             <De chu={c.prompt} />
@@ -368,12 +432,29 @@ function MotCau({ c, onLai, onTraLoi, onTiep }: { c: CauChay; onLai: boolean; on
                                     );
                                 })}
                             </div>
+                        ) : mo ? (
+                            c.mo?.cach === 'say' ? (
+                                <p className="text-ink-2">{t('lamBai.noiTo')}</p>
+                            ) : (
+                                <label className="block">
+                                    <span className="mb-1 block text-label font-semibold text-ink-2">{t('lamBai.vietO')}</span>
+                                    <textarea
+                                        lang="de"
+                                        rows={4}
+                                        maxLength={500}
+                                        value={viet}
+                                        disabled={kq !== null}
+                                        onChange={(e) => setViet(e.target.value)}
+                                        className="w-full rounded-md border border-line-strong bg-sheet px-3 py-2"
+                                    />
+                                </label>
+                            )
                         ) : c.kind === 'order' ? (
                             <SapXep c={c} khoa={kq !== null} coPhim onDoi={(chu, du) => setXep({ chu, du })} />
                         ) : (
                             <OGo c={c} giaTri={go} onDoi={setGo} khoa={kq !== null} oRef={oGo} nhan={t('luyen.traLoi')} />
                         )}
-                        {!kq && !tn && (
+                        {!kq && !tn && !mo && (
                             <button
                                 type="button"
                                 onClick={() => tra('')}
@@ -384,18 +465,46 @@ function MotCau({ c, onLai, onTraLoi, onTiep }: { c: CauChay; onLai: boolean; on
                         )}
                     </div>
 
-                    {kq && <SauTraLoi c={c} diem={kq.diem} traLoi={kq.traLoi} />}
+                    {kq?.cho ? (
+                        <div className="mt-4" data-tu-cham>
+                            <p>{t('lamBai.khongChamChac')}</p>
+                            <ul className="mt-2 list-disc pl-5">
+                                {c.answers.map((a) => (
+                                    <li key={a} lang="de" className="break-words">
+                                        {a}
+                                    </li>
+                                ))}
+                            </ul>
+                            <div className="mt-3 flex flex-wrap gap-2">
+                                <button type="button" onClick={() => tuCham(true)} className={LOP_NUT_CHINH}>
+                                    {t('lamBai.toiDung')}
+                                </button>
+                                <button type="button" onClick={() => tuCham(false)} className={LOP_NUT_PHU}>
+                                    {t('lamBai.toiSai')}
+                                </button>
+                            </div>
+                        </div>
+                    ) : kq && mo ? (
+                        <div className="mt-4" data-bai-mau>
+                            <p className="font-semibold">{t(c.mo?.viDu ? 'lamBai.viDu' : 'lamBai.baiMau')}</p>
+                            <p lang="de" className="mt-1 break-words whitespace-pre-line">
+                                {c.answers[0]}
+                            </p>
+                        </div>
+                    ) : (
+                        kq && <SauTraLoi c={c} diem={kq.diem} traLoi={kq.traLoi} />
+                    )}
                     {c.mt && <p className="mt-4 text-label text-ink-2">{t('chung.dichMay')}</p>}
                 </div>
             </article>
-            {kq ? (
+            {kq?.cho ? null : kq ? (
                 <NutDay nutRef={nutTiep} onClick={() => onTiep(kq.diem)}>
                     {t('luyen.tiep')} <Kbd>{t('phim.enter')}</Kbd>
                 </NutDay>
             ) : (
                 !tn && (
                     <NutDay onClick={kiem} disabled={c.kind === 'order' && !xep.du}>
-                        {t('luyen.kiemTra')} <Kbd>{t('phim.enter')}</Kbd>
+                        {mo ? t('lamBai.xemBaiMau') : t('luyen.kiemTra')} <Kbd>{t('phim.enter')}</Kbd>
                     </NutDay>
                 )
             )}
@@ -502,9 +611,9 @@ export function ChayBai({
     }, [het, cau, kq, onXong]);
 
     const traLoi = useCallback(
-        (c: CauChay, diem: Diem, chu: string) => {
+        (c: CauChay, diem: Diem, chu: string, tuCham?: boolean) => {
             if (kq[c.khoa]) return;
-            setKq((x) => ({ ...x, [c.khoa]: { khoa: c.khoa, diem, traLoi: chu } }));
+            setKq((x) => ({ ...x, [c.khoa]: { khoa: c.khoa, diem, traLoi: chu, ...(tuCham ? { tuCham: true } : {}) } }));
             onCham?.(c, diem, chu);
         },
         [kq, onCham],
@@ -518,8 +627,10 @@ export function ChayBai({
     };
 
     const pct = cau.length === 0 ? 0 : Math.round(((het ? cau.length : xong) / cau.length) * 100);
-    const dung = cau.filter((c) => kq[c.khoa]?.diem === 2);
-    const sai = cau.filter((c) => kq[c.khoa]?.diem !== 2);
+    // Câu mở không tính vào tỉ số
+    const tinh = cau.filter((c) => c.kind !== 'open');
+    const dung = tinh.filter((c) => kq[c.khoa]?.diem === 2);
+    const sai = tinh.filter((c) => kq[c.khoa]?.diem !== 2);
 
     return (
         <div className="flex min-h-dvh flex-col bg-paper text-ink">
@@ -540,11 +651,15 @@ export function ChayBai({
                 <span className="min-w-12 text-right text-label font-semibold tabular-nums text-ink-2">{`${het ? cau.length : xong}/${cau.length}`}</span>
             </header>
             {muc ? (
-                <MotCau key={vt} c={muc.c} onLai={muc.onLai} onTraLoi={(d, chu) => traLoi(muc.c, d, chu)} onTiep={tiep} />
+                <MotCau key={vt} c={muc.c} onLai={muc.onLai} onTraLoi={(d, chu, tc) => traLoi(muc.c, d, chu, tc)} onTiep={tiep} />
             ) : (
                 <main className="mx-auto w-full max-w-[640px] flex-1 px-5 py-6">
                     <h1 className="text-headline font-bold">
-                        {sai.length === 0 ? t('lamBai.dungHet', { tong: so(cau.length) }) : t('lamBai.ketQua', { ok: so(dung.length), tong: so(cau.length) })}
+                        {tinh.length === 0
+                            ? t('lamBai.daXong')
+                            : sai.length === 0
+                              ? t('lamBai.dungHet', { tong: so(tinh.length) })
+                              : t('lamBai.ketQua', { ok: so(dung.length), tong: so(tinh.length) })}
                     </h1>
                     {ghiChu && <p className="mt-1 text-ink-2">{ghiChu}</p>}
                     <DongXu daGui={daGui} />

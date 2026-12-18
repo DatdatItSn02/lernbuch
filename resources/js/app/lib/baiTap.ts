@@ -6,7 +6,7 @@ import { fold } from './luyen';
 import { quenDaTai } from './useApi';
 
 export type Diem = 0 | 1 | 2;
-export type LoaiCau = 'fill' | 'mc' | 'order' | 'fix';
+export type LoaiCau = 'fill' | 'mc' | 'order' | 'fix' | 'open';
 export type Nghia = Partial<Record<NgonNguNghia, string>>;
 
 // ---------------------------------------------------------------- ngữ pháp
@@ -111,10 +111,16 @@ export type CauBaiTap = {
     lead: string | null;
     /** Sửa lỗi: câu có chứa đúng phần đã sửa cũng tính là đúng. */
     frag: string[];
-    set: { slug: string; title: string; group: string | null; note: string | null };
+    set: { slug: string; title: string; group: string | null; note: string | null; context?: string | null; script?: string | null };
     /** Chỉ có khi giao diện có bản dịch máy: mt = có trường đang hiện bản chưa duyệt; vi = các trường còn tiếng Việt. */
     mt?: boolean;
     vi?: string[];
+    /** Đức–Anh đợt 2: máy không chấm chắc thì người học tự bấm đúng hay sai; ngữ cảnh markdown của câu; kiểu câu mở; mã nhóm. */
+    self?: boolean;
+    ctx?: string | null;
+    mode?: 'write' | 'say' | null;
+    example?: boolean;
+    grp?: string | null;
 };
 
 export type CauChiaDongTu = {
@@ -214,7 +220,7 @@ export type KetQuaGui = {
     set: string | null;
     started_at_ms: number;
     finished_at_ms: number;
-    items: ({ id: number; answer: string } | { sig: string; answer: string })[];
+    items: ({ id: number; answer: string; self?: boolean } | { sig: string; answer: string })[];
 };
 
 export type KetQuaNhan = {
