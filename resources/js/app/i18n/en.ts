@@ -255,6 +255,7 @@ export const en: TuDien = {
         lamLai: 'Try again',
         nopLoi: 'Could not submit. Try again.',
         khongDungAi: 'This task is checked instantly and uses no AI credits.',
+        theoThang: 'On the exam scale: {x} ({a}–{b} points)',
     },
     doc: {
         tieuDe: 'Reading',
@@ -1137,6 +1138,14 @@ export const en: TuDien = {
         quayLai: 'Back to the test',
         canMang: 'You need a connection to take practice tests.',
         nopLoi: 'Could not submit. Try again.',
+        // Đức–Anh đợt 8: certificate practice tests
+        thoiGianThang: 'Time: {n} minutes · Exam scale: {m} points',
+        datTu: 'pass from {x}/{m}',
+        khongNguong: 'no separate pass mark for this part',
+        thoQuyDoi: 'Raw score {x}/{m} · converted {y}/{n}',
+        luyenTapThoi: 'Practice result, not an official exam score.',
+        luotKhongKq: 'Attempt {n} · {x}% · {ngay}',
+        chungChi: 'Certificate',
     },
     loTrinh: {
         tieuDe: 'Learning path',

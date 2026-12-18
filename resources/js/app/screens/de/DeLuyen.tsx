@@ -76,7 +76,7 @@ function ManDe({ de }: { de: DeChiTiet }) {
         setDang(null);
         setXem(l);
         setCacLuot((cu) => [
-            { id: l.id, no: l.no, finished_at: l.finished_at ?? 0, percent: l.percent ?? 0, passed: l.passed ?? false },
+            { id: l.id, no: l.no, finished_at: l.finished_at ?? 0, percent: l.percent ?? 0, passed: l.passed },
             ...cu.filter((c) => c.id !== l.id),
         ]);
         setLanDua((n) => n + 1);
@@ -127,7 +127,15 @@ function ManDe({ de }: { de: DeChiTiet }) {
                 </Link>
                 <h1 className="text-headline font-bold break-words">{de.title}</h1>
                 <p className="mt-1 text-label text-ink-2 tabular-nums">
-                    {[de.level, t('deLuyen.thoiGian', { n: so(de.minutes), p: so(de.pass_percent) })].filter(Boolean).join(' · ')}
+                    {[
+                        de.level,
+                        de.scoring
+                            ? t('deLuyen.thoiGianThang', { n: so(de.minutes), m: so(de.scoring.scaled_max) })
+                            : t('deLuyen.thoiGian', { n: so(de.minutes), p: so(de.pass_percent) }),
+                        de.scoring ? (de.scoring.pass_points !== null ? t('deLuyen.datTu', { x: so(de.scoring.pass_points), m: so(de.scoring.scaled_max) }) : t('deLuyen.khongNguong')) : null,
+                    ]
+                        .filter(Boolean)
+                        .join(' · ')}
                 </p>
                 {de.intro && <p className="mt-2 text-ink-2">{de.intro}</p>}
             </div>
@@ -284,10 +292,25 @@ function KetQua({ de, luot, tieuDe }: { de: DeChiTiet; luot: LuotDe; tieuDe: Ref
             <p className="mt-3 text-title font-bold tabular-nums">
                 {t('deLuyen.tong', { p: so(luot.percent ?? 0), x: so(luot.score ?? 0), m: so(luot.max ?? 0) })}
             </p>
-            <p className="mt-1">
-                <strong className={luot.passed ? 'text-success-ink' : 'text-danger-ink'}>{luot.passed ? t('deLuyen.dat') : t('deLuyen.chuaDat')}</strong>
-                <span className="text-ink-2"> · {t('deLuyen.mucDat', { p: so(de.pass_percent) })}</span>
-            </p>
+            {luot.scaled && (
+                <>
+                    <p className="mt-1 font-semibold tabular-nums">
+                        {t('deLuyen.thoQuyDoi', { x: so(luot.score ?? 0), m: so(luot.max ?? 0), y: so(luot.scaled.score), n: so(luot.scaled.max) })}
+                    </p>
+                    <p className="mt-1 text-label text-ink-2">{t('deLuyen.luyenTapThoi')}</p>
+                </>
+            )}
+            {luot.passed !== null && (
+                <p className="mt-1">
+                    <strong className={luot.passed ? 'text-success-ink' : 'text-danger-ink'}>{luot.passed ? t('deLuyen.dat') : t('deLuyen.chuaDat')}</strong>
+                    <span className="text-ink-2">
+                        {' · '}
+                        {luot.scaled && luot.scaled.pass_points !== null
+                            ? t('deLuyen.datTu', { x: so(luot.scaled.pass_points), m: so(luot.scaled.max) })
+                            : t('deLuyen.mucDat', { p: so(de.pass_percent) })}
+                    </span>
+                </p>
+            )}
             <p className="mt-1 text-ink-2 tabular-nums">{t('deLuyen.daDung', { n: phut })}</p>
 
             <h3 id="de-kq-kn" className="mt-8 font-bold">
@@ -358,12 +381,14 @@ function CacLuot({ ds, xem, chon }: { ds: LuotDaLam[]; xem: number | null; chon:
                 {ds.map((l) => (
                     <li key={l.id}>
                         <button type="button" aria-pressed={xem === l.id} onClick={() => chon(l.id)} className={`${NUT_VIEN} tabular-nums aria-pressed:bg-sunken`}>
-                            {t('deLuyen.luot', {
-                                n: l.no,
-                                x: so(l.percent),
-                                kq: l.passed ? t('deLuyen.dat') : t('deLuyen.chuaDat'),
-                                ngay: ngayNgan(l.finished_at),
-                            })}
+                            {l.passed === null
+                                ? t('deLuyen.luotKhongKq', { n: l.no, x: so(l.percent), ngay: ngayNgan(l.finished_at) })
+                                : t('deLuyen.luot', {
+                                      n: l.no,
+                                      x: so(l.percent),
+                                      kq: l.passed ? t('deLuyen.dat') : t('deLuyen.chuaDat'),
+                                      ngay: ngayNgan(l.finished_at),
+                                  })}
                         </button>
                     </li>
                 ))}

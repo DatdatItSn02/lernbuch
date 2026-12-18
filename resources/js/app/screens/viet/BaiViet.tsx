@@ -237,7 +237,7 @@ function VietDe({ de }: { de: DeVietChiTiet }) {
                                 {t('baiViet.ketQua', { n: lan[viTri]?.attempt ?? 1 })}
                             </h2>
                             {loiTai && !baiXem && <p role="alert">{loiTai}</p>}
-                            {!baiXem ? !loiTai && <DangTai /> : <KetQua bai={baiXem} bang={de.rubric !== undefined} />}
+                            {!baiXem ? !loiTai && <DangTai /> : <KetQua bai={baiXem} bang={de.rubric !== undefined} thang={de.rubric?.thresholds} />}
                             {baiXem && baiTruoc && <SoSanh truoc={baiTruoc} sau={baiXem} />}
                             {baiXem && <ConLuotAi meta={null} />}
                         </section>
@@ -277,13 +277,16 @@ function ngayNgan(luc: number): string {
 /** Điểm một tiêu chí; đề theo bảng tiêu chí thì kèm mức (vd "B · 7,5/10"). */
 const diemTieuChi = (c: BaiNop['criteria'][number]) => `${c.band ? `${c.band} · ` : ''}${so(c.score)}/${so(c.max)}`;
 
-function KetQua({ bai, bang = false }: { bai: BaiNop; bang?: boolean }) {
+function KetQua({ bai, bang = false, thang }: { bai: BaiNop; bang?: boolean; thang?: { label: string; min: number; max: number }[] }) {
+    // Đức–Anh đợt 8: mức theo thang của kỳ thi (vd DTZ)
+    const muc = thang?.find((m) => bai.score >= m.min && bai.score <= m.max);
     return (
         <div className="mt-2 space-y-5">
             <p className="text-label font-semibold text-ink-2">{t('baiViet.nhanAi')}</p>
             <div>
                 <p className="text-title font-bold tabular-nums">{t('baiViet.tong', { x: so(bai.score), m: so(bai.max) })}</p>
                 {bai.zero && <p className="mt-1">{t('baiViet.khongDiem')}</p>}
+                {muc && <p className="mt-1 font-semibold">{t('baiViet.theoThang', { x: muc.label, a: so(muc.min), b: so(muc.max) })}</p>}
                 {bang && <p className="mt-1 text-label text-ink-2">{t('baiViet.uocLuong')}</p>}
             </div>
             {laGiaoDienL() ? (

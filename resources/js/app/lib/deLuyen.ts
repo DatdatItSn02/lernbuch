@@ -17,8 +17,10 @@ export type DeTomTat = {
     parts: number;
     skills: KyNang[];
     attempts: number;
-    best: { percent: number; passed: boolean } | null;
+    /** Đức–Anh đợt 8: passed null khi đề theo chứng chỉ không có ngưỡng. */
+    best: { percent: number; passed: boolean | null } | null;
     doing: boolean;
+    certificate?: string;
 };
 
 export type PhanDe = { id: number; skill: KyNang; title: string; points: number; content_id: number };
@@ -39,9 +41,11 @@ export type LuotDe = {
     max: number | null;
     percent: number | null;
     passed: boolean | null;
+    /** Đức–Anh đợt 8: điểm quy đổi của đề theo chứng chỉ. */
+    scaled?: { score: number; max: number; pass_points: number | null };
 };
 
-export type LuotDaLam = { id: number; no: number; finished_at: number; percent: number; passed: boolean };
+export type LuotDaLam = { id: number; no: number; finished_at: number; percent: number; passed: boolean | null };
 
 export type DeChiTiet = {
     id: number;
@@ -55,6 +59,8 @@ export type DeChiTiet = {
     attempts: LuotDaLam[];
     doing: LuotDe | null;
     quota: { limit: number; used: number } | null;
+    certificate?: string | null;
+    scoring?: { raw_max: number; scaled_max: number; pass_points: number | null };
 };
 
 /** Phần máy chủ trả thêm khi lượt nộp mang tham số của đề. */

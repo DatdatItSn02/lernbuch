@@ -18,7 +18,7 @@ export function dongPhuDeLuyen(d: Pick<DeTomTat, 'level' | 'minutes' | 'parts' |
     const trangThai = d.doing
         ? [t('deLuyen.dangLam')]
         : d.best
-          ? [t('deLuyen.daLam', { n: d.attempts, x: so(d.best.percent) }), d.best.passed ? t('deLuyen.dat') : t('deLuyen.chuaDat')]
+          ? [t('deLuyen.daLam', { n: d.attempts, x: so(d.best.percent) }), d.best.passed === null ? null : d.best.passed ? t('deLuyen.dat') : t('deLuyen.chuaDat')]
           : [t('deLuyen.chuaLam')];
     return [d.level, t('deLuyen.soPhut', { n: d.minutes }), t('deLuyen.soPhan', { n: d.parts }), ...trangThai].filter(Boolean).join(' · ');
 }

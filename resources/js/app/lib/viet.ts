@@ -46,7 +46,7 @@ export type DeVietChiTiet = {
     min_words: number;
     max_words?: number | null;
     kind?: KieuDe;
-    rubric?: { code: string; certificate: string; part: number | null };
+    rubric?: { code: string; certificate: string; part: number | null; thresholds?: { label: string; min: number; max: number }[] };
     items?: (OBieuMau | CauVietLai)[];
     criteria: TieuChi[];
     max: number;

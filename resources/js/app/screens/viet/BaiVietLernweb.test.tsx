@@ -124,6 +124,36 @@ describe("Đề theo bảng tiêu chí", () => {
         ).toBeTruthy();
         expect(screen.getByText("Telc B1")).toBeTruthy();
     });
+
+    it("đợt 8: có thang mức thì hiện mức theo điểm; không có thang thì không hiện", async () => {
+        mo({
+            kind: "free",
+            rubric: {
+                code: "DTZ",
+                certificate: "DTZ",
+                part: null,
+                thresholds: [
+                    { label: "B1", min: 15, max: 20 },
+                    { label: "A2", min: 7.5, max: 14.5 },
+                ],
+            },
+            max: 20,
+            latest: baiTuDo({ score: 16, max: 20 }),
+            submissions: [{ id: 31, attempt: 1, created_at: 1765000000, words: 70, score: 16, max: 20 }],
+        });
+        expect(await screen.findByText("Theo thang của kỳ thi: B1 (15–20 điểm)")).toBeTruthy();
+    });
+
+    it("đợt 8: điểm ngoài mọi mức của thang thì không hiện dòng mức", async () => {
+        mo({
+            kind: "free",
+            rubric: { code: "DTZ", certificate: "DTZ", part: null, thresholds: [{ label: "B1", min: 15, max: 20 }] },
+            latest: baiTuDo(),
+            submissions: [{ id: 31, attempt: 1, created_at: 1765000000, words: 70, score: 7.5, max: 10 }],
+        });
+        expect(await screen.findByText("Tổng điểm: 7,5/10")).toBeTruthy();
+        expect(screen.queryByText(/Theo thang của kỳ thi/)).toBeNull();
+    });
 });
 
 const FORM = {

@@ -252,6 +252,7 @@ export const vi = {
         lamLai: 'Làm lại',
         nopLoi: 'Chưa nộp được, thử lại.',
         khongDungAi: 'Đề này chấm ngay, không dùng lượt AI.',
+        theoThang: 'Theo thang của kỳ thi: {x} ({a}–{b} điểm)',
     },
     doc: {
         tieuDe: 'Bài đọc',
@@ -1135,6 +1136,14 @@ export const vi = {
         quayLai: 'Quay lại đề',
         canMang: 'Cần có mạng để làm đề luyện.',
         nopLoi: 'Chưa nộp được. Thử lại.',
+        // Đức–Anh đợt 8: đề luyện theo chứng chỉ
+        thoiGianThang: 'Thời gian: {n} phút · Thang điểm của kỳ thi: {m} điểm',
+        datTu: 'đạt từ {x}/{m}',
+        khongNguong: 'phần này không có ngưỡng đạt riêng',
+        thoQuyDoi: 'Điểm thô {x}/{m} · quy đổi {y}/{n}',
+        luyenTapThoi: 'Kết quả luyện tập, không phải điểm thi chính thức.',
+        luotKhongKq: 'Lượt {n} · {x}% · {ngay}',
+        chungChi: 'Chứng chỉ',
     },
     loTrinh: {
         tieuDe: 'Lộ trình học',
