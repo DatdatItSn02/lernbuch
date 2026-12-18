@@ -163,14 +163,16 @@ final class GhiNhap
     {
         $d = $m->data['dong'];
         $chung = ['created_at' => $this->bay, 'created_by' => $this->nguoi, 'updated_at' => $this->bay, 'updated_by' => $this->nguoi];
-        $tim = function (string $loai, ?string $khoa, bool $batBuoc = true) use ($id): ?int {
+        // Đức–Anh đợt 1b: tiếng gốc của mục (lượt nhập cũ không có khoá này: vi)
+        $goc = (string) ($d['base_lang'] ?? $d['_goc'] ?? 'vi');
+        $tim = function (string $loai, ?string $khoa, bool $batBuoc = true) use ($id, $goc): ?int {
             if ($khoa === null) {
                 return null;
             }
 
             $ra = $id[$loai][$khoa] ?? match ($loai) {
                 'topic' => DB::table('topics')->where('lang', NoiDung::LANG)->where('code', $khoa)->value('id'),
-                'grammar' => DB::table('grammar_lessons')->where('lang', NoiDung::LANG)->where('base_lang', 'vi')->where('slug', $khoa)->value('id'),
+                'grammar' => DB::table('grammar_lessons')->where('lang', NoiDung::LANG)->where('base_lang', $goc)->where('slug', $khoa)->value('id'),
                 default => null,
             };
 
@@ -188,7 +190,7 @@ final class GhiNhap
         return match ($m->kind) {
             'topic' => [
                 'lang' => NoiDung::LANG, 'parent_id' => $tim('topic', $d['_cha']), 'depth' => $d['depth'], 'collection' => $d['collection'],
-                'code' => $d['code'], 'slug' => $d['slug'], 'name_vi' => $d['name_vi'], 'sort' => $d['sort'], 'card_count' => 0, 'status' => 'draft', ...$chung,
+                'code' => $d['code'], 'slug' => $d['slug'], 'name_vi' => $d['name_vi'], 'name_en' => $d['name_en'] ?? null, 'sort' => $d['sort'], 'card_count' => 0, 'status' => 'draft', ...$chung,
             ],
             'card' => [
                 'lang' => NoiDung::LANG, 'collection' => $d['collection'], 'card_key' => $d['card_key'], 'owner_user_id' => null,
@@ -197,14 +199,14 @@ final class GhiNhap
                 'extra' => $d['extra'] !== [] ? json_encode($d['extra'], JSON_UNESCAPED_UNICODE) : null, 'search_text' => $d['search_text'],
                 'status' => 'draft', 'source_id' => $nguon, 'version' => 1, ...$chung,
             ],
-            'chapter' => ['lang' => NoiDung::LANG, 'code' => $d['code'], 'name_vi' => $d['name_vi'], 'sort' => $d['sort'], ...$chung],
+            'chapter' => ['lang' => NoiDung::LANG, 'code' => $d['code'], 'name_vi' => $d['name_vi'], 'name_en' => $d['name_en'] ?? null, 'sort' => $d['sort'], ...$chung],
             'grammar' => [
-                'lang' => NoiDung::LANG, 'base_lang' => 'vi', 'chapter_id' => $tim('chapter', $d['_chuong']), 'slug' => $d['slug'], 'level' => $d['level'],
+                'lang' => NoiDung::LANG, 'base_lang' => $goc, 'chapter_id' => $tim('chapter', $d['_chuong']), 'slug' => $d['slug'], 'level' => $d['level'],
                 'title' => $d['title'], 'blocks' => json_encode($d['blocks'], JSON_UNESCAPED_UNICODE), 'status' => 'draft', 'source_id' => $nguon,
                 'sort' => $d['sort'], 'version' => 1, ...$chung,
             ],
             'set' => [
-                'lang' => NoiDung::LANG, 'base_lang' => 'vi', 'slug' => $d['slug'], 'title' => $d['title'], 'section' => $d['section'], 'level' => $d['level'],
+                'lang' => NoiDung::LANG, 'base_lang' => $goc, 'slug' => $d['slug'], 'title' => $d['title'], 'section' => $d['section'], 'level' => $d['level'],
                 'grammar_lesson_id' => $tim('grammar', $d['_bai'], false), 'group_name' => $d['group_name'], 'item_count' => 0, 'status' => 'draft',
                 'source_id' => $nguon, 'sort' => $d['sort'], ...$chung,
             ],
@@ -321,7 +323,7 @@ final class GhiNhap
     {
         $dong = (array) DB::table(self::BANG[$m->kind])->where('id', $m->target_id)->first();
         $cot = match ($m->kind) {
-            'topic' => ['parent_id', 'slug', 'name_vi', 'status'],
+            'topic' => ['parent_id', 'slug', 'name_vi', 'name_en', 'status'],
             'card' => ['topic_id', 'front', 'article', 'gender', 'pos', 'forms', 'level', 'note', 'extra', 'search_text', 'status', 'version', 'published_at'],
             'grammar' => ['chapter_id', 'title', 'level', 'blocks', 'status', 'version', 'published_at'],
             'set' => ['status'],
@@ -354,7 +356,10 @@ final class GhiNhap
             case 'topic':
                 DB::table($bang)->where('id', $id)->update([
                     'parent_id' => $d['_cha'] !== null ? $timId('topics', ['lang' => NoiDung::LANG, 'code' => $d['_cha']]) : null,
-                    'slug' => $d['slug'], 'name_vi' => $d['name_vi'], ...$chung,
+                    'slug' => $d['slug'],
+                    // Đức–Anh đợt 1b: chỉ ghi tên của tiếng có trong file
+                    ...(($d['_co_vi'] ?? true) ? ['name_vi' => $d['name_vi']] : []),
+                    ...(($d['name_en'] ?? null) !== null ? ['name_en' => $d['name_en']] : []), ...$chung,
                 ]);
                 break;
             case 'card':
@@ -379,14 +384,20 @@ final class GhiNhap
                 $nghiaTatCa = DB::table('card_translations')->where('card_id', $id)->pluck('meaning', 'lang')->map(fn ($v) => (string) $v)->all();
                 DB::table($bang)->where('id', $id)->update([
                     'topic_id' => $timId('topics', ['lang' => NoiDung::LANG, 'code' => $d['_chu_de']]), 'front' => $d['front'], 'article' => $d['article'],
-                    'gender' => $d['gender'], 'pos' => $d['pos'], 'forms' => $d['forms'], 'level' => $d['level'], 'note' => $d['note'],
+                    'gender' => $d['gender'], 'pos' => $d['pos'], 'forms' => $d['forms'], 'level' => $d['level'],
+                    ...(($d['_giu_note'] ?? false) ? [] : ['note' => $d['note']]),
                     'extra' => $extra !== [] ? json_encode($extra, JSON_UNESCAPED_UNICODE) : null,
                     'search_text' => NoiDung::chuTim((string) $d['front'], $d['forms'], $nghiaTatCa),
                     'version' => (int) ($cu->version ?? 1) + 1, 'published_at' => DB::raw('COALESCE(published_at, '.$this->bay.')'), ...$chung,
                 ]);
+                // Đức–Anh đợt 1b: câu ví dụ trùng câu cũ giữ bản dịch của tiếng không có trong file (bản trong file thắng)
+                $dichCu = DB::table('card_examples')->where('card_id', $id)->get(['sentence', 'translations'])
+                    ->mapWithKeys(fn ($v) => [(string) $v->sentence => json_decode((string) $v->translations, true) ?: []])->all();
+                $con = $m->data['con'];
+                $con['vi_du'] = array_map(fn (array $v) => [...$v, 'translations' => [...($dichCu[$v['sentence']] ?? []), ...$v['translations']]], $con['vi_du']);
                 DB::table('card_examples')->where('card_id', $id)->delete();
                 DB::table('word_forms')->where('card_id', $id)->whereIn('kind', self::DANG_CUA_THE)->delete();
-                $this->ghiViDuVaDang($id, $m->data['con'], (int) $this->luot->source_id);
+                $this->ghiViDuVaDang($id, $con, (int) $this->luot->source_id);
                 break;
             case 'grammar':
                 DB::table($bang)->where('id', $id)->update([
@@ -400,7 +411,7 @@ final class GhiNhap
                 break;
             case 'exercise':
                 DB::table($bang)->where('id', $id)->update([
-                    'set_id' => $timId('exercise_sets', ['lang' => NoiDung::LANG, 'base_lang' => 'vi', 'slug' => $d['_bo']]), 'kind' => $d['kind'], 'prompt' => $d['prompt'],
+                    'set_id' => $timId('exercise_sets', ['lang' => NoiDung::LANG, 'base_lang' => $d['_goc'] ?? 'vi', 'slug' => $d['_bo']]), 'kind' => $d['kind'], 'prompt' => $d['prompt'],
                     'answers' => json_encode($d['answers'], JSON_UNESCAPED_UNICODE),
                     'choices' => $d['choices'] !== null ? json_encode($d['choices'], JSON_UNESCAPED_UNICODE) : null, 'explanation' => $d['explanation'],
                     'extra' => $d['extra'] !== null ? json_encode($d['extra'], JSON_UNESCAPED_UNICODE) : null, ...$chung,
@@ -499,7 +510,7 @@ final class GhiNhap
 
                 if ($loai === 'exercise') {
                     $bo[] = $m->before['dong']['set_id'] ?? null;
-                    $bo[] = $m->data['dong']['_bo'] ?? null;
+                    $bo[] = isset($m->data['dong']['_bo']) ? [(string) $m->data['dong']['_bo'], (string) ($m->data['dong']['_goc'] ?? 'vi')] : null;
                 }
 
                 $m->update(['state' => 'reverted']);
@@ -507,7 +518,7 @@ final class GhiNhap
         }
 
         $chuDeId = array_map(fn ($v) => is_string($v) ? DB::table('topics')->where('lang', NoiDung::LANG)->where('code', $v)->value('id') : $v, $chuDe);
-        $boId = array_map(fn ($v) => is_string($v) ? DB::table('exercise_sets')->where('lang', NoiDung::LANG)->where('base_lang', 'vi')->where('slug', $v)->value('id') : $v, $bo);
+        $boId = array_map(fn ($v) => is_array($v) ? DB::table('exercise_sets')->where('lang', NoiDung::LANG)->where('base_lang', $v[1])->where('slug', $v[0])->value('id') : $v, $bo);
         $g->demLai($chuDeId, $boId);
 
         // Nguồn do lượt này tạo mà không còn dòng nào dùng thì xoá

@@ -131,6 +131,42 @@ final class KiemTep
             }
         }
 
+        // R7 (Đức–Anh đợt 1b): tiếng gốc của file (base_lang, mặc định vi) phải có ở mọi mục; tiếng kia không bắt buộc
+        $goc = (string) ($data->base_lang ?? 'vi');
+        $can = function (stdClass $o, string $truong, string $duong, string $cai) use (&$loi, $goc): void {
+            $v = $o->{$truong} ?? null;
+
+            if ($v === null || (is_string($v) && trim($v) === '') || $v === []) {
+                $loi[] = self::muc('error', 'base_lang', $duong, "file tiếng gốc {$goc}: thiếu {$cai}");
+            }
+        };
+
+        foreach ($chuDe as $i => $t) {
+            $can($t, "title_{$goc}", "topics/{$i}/title_{$goc}", 'tên chủ đề');
+        }
+
+        foreach ($the as $i => $c) {
+            $can($c->meanings, $goc, "cards/{$i}/meanings/{$goc}", 'nghĩa');
+
+            foreach ($c->examples as $j => $vd) {
+                $can($vd, $goc, "cards/{$i}/examples/{$j}/{$goc}", 'bản dịch câu ví dụ');
+            }
+        }
+
+        foreach ($nguPhap as $i => $g) {
+            $can($g, "title_{$goc}", "grammar/{$i}/title_{$goc}", 'tên bài');
+
+            foreach ($g->blocks as $j => $k) {
+                if ($k->type === 'example') {
+                    $can($k, $goc, "grammar/{$i}/blocks/{$j}/{$goc}", 'bản dịch câu ví dụ');
+                }
+            }
+        }
+
+        foreach ($dongTu as $i => $v) {
+            $can($v, "meanings_{$goc}", "verbs/{$i}/meanings_{$goc}", 'nghĩa');
+        }
+
         // R4: nguồn chưa có quyền thì không được chép nguyên văn
         if (in_array($data->source->license, ['unknown', 'forbidden'], true)) {
             $khongChep = function (stdClass $o, string $duong) use (&$loi): void {

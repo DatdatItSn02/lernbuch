@@ -10,6 +10,7 @@
     "format": {"description": "Luôn là \"lernbuch-import\".", "const": "lernbuch-import"},
     "version": {"description": "Luôn là 1.", "const": 1},
     "language": {"description": "Ngôn ngữ đang học; hiện chỉ có \"de\".", "enum": ["de"]},
+    "base_lang": {"description": "Tiếng gốc của nghĩa, bản dịch, tên bài (Đức–Anh đợt 1b): \"vi\" (mặc định khi không ghi) hoặc \"en\". Trường của tiếng gốc phải có ở mọi mục; tiếng kia không bắt buộc.", "type": "string", "enum": ["vi", "en"]},
     "course": {"description": "Mã khoá học, chữ thường không dấu và gạch nối, vd \"a1-goethe\".", "type": "string", "pattern": "^[a-z0-9-]{3,40}$"},
     "source": {
       "description": "Tài liệu gốc của file.",
@@ -54,10 +55,11 @@
       "description": "Một câu ví dụ kèm bản dịch.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["de", "vi", "origin"],
+      "required": ["de", "origin"],
       "properties": {
         "de": {"description": "Câu tiếng Đức có chứa từ đang học.", "type": "string", "minLength": 2, "maxLength": 200},
-        "vi": {"description": "Bản dịch tiếng Việt.", "type": "string", "minLength": 1, "maxLength": 250},
+        "vi": {"description": "Bản dịch tiếng Việt (bắt buộc khi tiếng gốc là vi).", "type": "string", "minLength": 1, "maxLength": 250},
+        "en": {"description": "Bản dịch tiếng Anh (bắt buộc khi tiếng gốc là en).", "type": "string", "minLength": 1, "maxLength": 250},
         "origin": {"description": "Nguồn gốc của câu.", "$ref": "#/$defs/origin"}
       }
     },
@@ -65,11 +67,12 @@
       "description": "Một chủ đề từ vựng, tối đa hai tầng.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["key", "title_vi", "level"],
+      "required": ["key", "level"],
       "properties": {
         "key": {"description": "Khoá của chủ đề.", "$ref": "#/$defs/key"},
         "parent": {"description": "Chủ đề cha: khoá trong file hoặc @mã nhóm đã có (không bắt buộc).", "oneOf": [{"type": "null"}, {"$ref": "#/$defs/ref"}]},
-        "title_vi": {"description": "Tên tiếng Việt.", "type": "string", "minLength": 1, "maxLength": 120},
+        "title_vi": {"description": "Tên tiếng Việt (bắt buộc khi tiếng gốc là vi).", "type": "string", "minLength": 1, "maxLength": 120},
+        "title_en": {"description": "Tên tiếng Anh (bắt buộc khi tiếng gốc là en).", "type": "string", "minLength": 1, "maxLength": 120},
         "title_de": {"description": "Tên tiếng Đức (không bắt buộc).", "type": "string", "maxLength": 120},
         "level": {"description": "Cấp độ của chủ đề (không bắt buộc).", "$ref": "#/$defs/level"}
       }
@@ -94,14 +97,15 @@
           "description": "Nghĩa theo từng tiếng, mỗi tiếng tối đa 6 nghĩa.",
           "type": "object",
           "additionalProperties": false,
-          "required": ["vi"],
+          "required": [],
           "properties": {
-            "vi": {"description": "Các nghĩa tiếng Việt, ngắn và tự nhiên.", "type": "array", "minItems": 1, "maxItems": 6, "items": {"type": "string", "minLength": 1, "maxLength": 80}},
-            "en": {"description": "Các nghĩa tiếng Anh (không bắt buộc).", "type": "array", "maxItems": 6, "items": {"type": "string", "minLength": 1, "maxLength": 80}}
+            "vi": {"description": "Các nghĩa tiếng Việt, ngắn và tự nhiên (bắt buộc khi tiếng gốc là vi).", "type": "array", "minItems": 1, "maxItems": 6, "items": {"type": "string", "minLength": 1, "maxLength": 80}},
+            "en": {"description": "Các nghĩa tiếng Anh (bắt buộc khi tiếng gốc là en).", "type": "array", "maxItems": 6, "items": {"type": "string", "minLength": 1, "maxLength": 80}}
           }
         },
         "examples": {"description": "Câu ví dụ.", "type": "array", "minItems": 1, "maxItems": 4, "items": {"$ref": "#/$defs/example"}},
         "note_vi": {"description": "Ghi chú tiếng Việt (không bắt buộc).", "type": "string", "maxLength": 300},
+        "note_en": {"description": "Ghi chú tiếng Anh (không bắt buộc).", "type": "string", "maxLength": 300},
         "explain": {
           "description": "Lời giải thích hiện khi người học trả lời Quiz và ở mặt sau thẻ: một hai câu giúp phân biệt từ này (nghĩa đen, cách dùng, từ dễ nhầm). Tiếng nào có thì meanings phải có tiếng đó.",
           "type": "object", "additionalProperties": false,
@@ -117,8 +121,8 @@
       "oneOf": [
         {"type": "object", "additionalProperties": false, "required": ["type", "md"],
          "properties": {"type": {"const": "text"}, "md": {"type": "string", "minLength": 1, "maxLength": 2000}}},
-        {"type": "object", "additionalProperties": false, "required": ["type", "de", "vi"],
-         "properties": {"type": {"const": "example"}, "de": {"type": "string", "maxLength": 200}, "vi": {"type": "string", "maxLength": 250}}},
+        {"type": "object", "additionalProperties": false, "required": ["type", "de"],
+         "properties": {"type": {"const": "example"}, "de": {"type": "string", "maxLength": 200}, "vi": {"type": "string", "maxLength": 250}, "en": {"type": "string", "maxLength": 250}}},
         {"type": "object", "additionalProperties": false, "required": ["type", "rows"],
          "properties": {"type": {"const": "table"},
                         "rows": {"type": "array", "minItems": 2, "maxItems": 30,
@@ -129,12 +133,13 @@
       "description": "Một bài ngữ pháp.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["key", "chapter", "level", "title_vi", "blocks"],
+      "required": ["key", "chapter", "level", "blocks"],
       "properties": {
         "key": {"description": "Khoá của bài, cũng là slug trên web.", "$ref": "#/$defs/key"},
         "chapter": {"description": "Chương ngữ pháp chứa bài.", "type": "string", "minLength": 1, "maxLength": 120},
         "level": {"description": "Cấp độ của bài.", "$ref": "#/$defs/level"},
-        "title_vi": {"description": "Tên bài tiếng Việt.", "type": "string", "minLength": 1, "maxLength": 160},
+        "title_vi": {"description": "Tên bài tiếng Việt (bắt buộc khi tiếng gốc là vi).", "type": "string", "minLength": 1, "maxLength": 160},
+        "title_en": {"description": "Tên bài tiếng Anh (bắt buộc khi tiếng gốc là en).", "type": "string", "minLength": 1, "maxLength": 160},
         "blocks": {"description": "Các khối nội dung theo thứ tự.", "type": "array", "minItems": 1, "maxItems": 40, "items": {"$ref": "#/$defs/block"}},
         "source_ref": {"description": "Số trang trong tài liệu gốc.", "type": "string", "maxLength": 60},
         "origin": {"description": "Nguồn gốc của bài.", "$ref": "#/$defs/origin"}
@@ -154,6 +159,7 @@
         "answers": {"description": "Các đáp án đúng.", "type": "array", "minItems": 1, "maxItems": 6, "items": {"type": "string", "minLength": 1, "maxLength": 200}},
         "choices": {"description": "Các lựa chọn của bài chọn đáp án; phải chứa đáp án đúng.", "type": "array", "minItems": 2, "maxItems": 6, "items": {"type": "string", "minLength": 1, "maxLength": 120}},
         "explain_vi": {"description": "Giải thích tiếng Việt (không bắt buộc).", "type": "string", "maxLength": 400},
+        "explain_en": {"description": "Giải thích tiếng Anh (không bắt buộc).", "type": "string", "maxLength": 400},
         "grammar": {"description": "Bài ngữ pháp liên quan: khoá trong file hoặc @mã (không bắt buộc).", "$ref": "#/$defs/ref"},
         "source_ref": {"description": "Số trang trong tài liệu gốc.", "type": "string", "maxLength": 60},
         "origin": {"description": "Nguồn gốc của bài tập.", "$ref": "#/$defs/origin"}
@@ -163,11 +169,12 @@
       "description": "Bảng chia một động từ.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["infinitive", "level", "meanings_vi", "conjugation"],
+      "required": ["infinitive", "level", "conjugation"],
       "properties": {
         "infinitive": {"description": "Động từ nguyên mẫu.", "type": "string", "pattern": "^[a-zäöüß-]{2,40}$"},
         "level": {"description": "Cấp độ.", "$ref": "#/$defs/level"},
-        "meanings_vi": {"description": "Các nghĩa tiếng Việt.", "type": "array", "minItems": 1, "maxItems": 5, "items": {"type": "string", "maxLength": 80}},
+        "meanings_vi": {"description": "Các nghĩa tiếng Việt (bắt buộc khi tiếng gốc là vi).", "type": "array", "minItems": 1, "maxItems": 5, "items": {"type": "string", "maxLength": 80}},
+        "meanings_en": {"description": "Các nghĩa tiếng Anh (bắt buộc khi tiếng gốc là en).", "type": "array", "minItems": 1, "maxItems": 5, "items": {"type": "string", "maxLength": 80}},
         "conjugation": {
           "description": "Các dạng chia.",
           "type": "object",

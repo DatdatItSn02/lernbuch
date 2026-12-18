@@ -131,7 +131,7 @@ final class ChayThu
         }
 
         $chuDeCo = DB::table('topics')->where('lang', NoiDung::LANG)->whereNull('deleted_at')
-            ->get(['id', 'code', 'slug', 'depth', 'collection', 'parent_id', 'name_vi', 'status'])->keyBy('code');
+            ->get(['id', 'code', 'slug', 'depth', 'collection', 'parent_id', 'name_vi', 'name_en', 'status'])->keyBy('code');
         $maTheoId = $chuDeCo->mapWithKeys(fn ($t) => [(int) $t->id => (string) $t->code])->all();
 
         // Chủ đề gốc của từng chủ đề trong file, và nhóm của chủ đề gốc
@@ -207,13 +207,13 @@ final class ChayThu
             $r = $theoKhoa[$rootKhoa];
             $chuDeMoi[AnhXa::maChuDe($rootKhoa)] ??= [
                 'goc' => $r['t'], 'i' => $r['i'], 'dong' => [
-                    'depth' => 2, 'code' => AnhXa::maChuDe($rootKhoa), 'slug' => $rootKhoa, 'name_vi' => (string) $r['t']->title_vi,
+                    'depth' => 2, 'code' => AnhXa::maChuDe($rootKhoa), 'slug' => $rootKhoa, ...self::tenChuDe($r['t']),
                     'collection' => null, '_cha' => $maNhom, 'sort' => 90000 + $r['i'],
                 ],
             ];
             $chuDeMoi[$maNho] ??= [
                 'goc' => $t['t'], 'i' => $t['i'], 'dong' => [
-                    'depth' => 3, 'code' => $maNho, 'slug' => $chuDe.'-'.BoNhapLernbuch::SLUG_LOAI[$loai], 'name_vi' => (string) $t['t']->title_vi,
+                    'depth' => 3, 'code' => $maNho, 'slug' => $chuDe.'-'.BoNhapLernbuch::SLUG_LOAI[$loai], ...self::tenChuDe($t['t']),
                     'collection' => $loai, '_cha' => AnhXa::maChuDe($rootKhoa), 'sort' => 90000 + $t['i'],
                 ],
             ];
@@ -238,9 +238,13 @@ final class ChayThu
             }
 
             $co = $chuDeCo[$ma] ?? null;
-            $so = fn ($v) => ['slug' => $v['slug'], 'name_vi' => $v['name_vi'], 'depth' => (int) $v['depth'], 'collection' => $v['collection'], '_cha' => $v['_cha'], 'status' => $v['status']];
+            // Đức–Anh đợt 1b: chỉ so tên của tiếng có trong file (file tiếng Anh không báo sửa tên tiếng Việt và ngược lại)
+            $coVi = $d['_co_vi'] ?? true;
+            $coEn = ($d['name_en'] ?? null) !== null;
+            $so = fn ($v) => [...['slug' => $v['slug']], ...($coVi ? ['name_vi' => $v['name_vi']] : []), ...($coEn ? ['name_en' => $v['name_en'] ?? null] : []),
+                'depth' => (int) $v['depth'], 'collection' => $v['collection'], '_cha' => $v['_cha'], 'status' => $v['status']];
             $cu = $co === null ? null : $so([
-                'slug' => (string) $co->slug, 'name_vi' => (string) $co->name_vi, 'depth' => (int) $co->depth,
+                'slug' => (string) $co->slug, 'name_vi' => (string) $co->name_vi, 'name_en' => $co->name_en, 'depth' => (int) $co->depth,
                 'collection' => $co->collection, '_cha' => $co->parent_id !== null ? ($maTheoId[(int) $co->parent_id] ?? null) : null, 'status' => (string) $co->status,
             ]);
             // Nhóm "Nội dung mới" có sẵn thì giữ nguyên (biên tập viên có thể đã đổi tên)
@@ -256,6 +260,16 @@ final class ChayThu
         $this->cacThe($dsThe);
     }
 
+    /**
+     * Tên chủ đề từ file (Đức–Anh đợt 1b): name_vi bắt buộc nên file tiếng Anh ghi bản tiếng Anh; _co_vi cho biết file có tên Việt.
+     *
+     * @return array{name_vi: string, name_en: string|null, _co_vi: bool}
+     */
+    private static function tenChuDe(stdClass $t): array
+    {
+        return [...AnhXa::tenChuDe($t), '_co_vi' => isset($t->title_vi) && trim((string) $t->title_vi) !== ''];
+    }
+
     /** @param list<stdClass> $dsThe */
     private function cacThe(array $dsThe): void
     {
@@ -266,6 +280,7 @@ final class ChayThu
                 'cards.note', 'cards.extra', 'cards.status', 'topics.code as ma_chu_de'])
             ->keyBy(fn ($c) => $c->collection.'|'.$c->card_key);
         $ids = $co->pluck('id')->map(fn ($v) => (int) $v)->all();
+        $goc = (string) ($this->data->base_lang ?? 'vi');
         $dich = DB::table('card_translations')->whereIn('card_id', $ids)->get(['card_id', 'lang', 'meaning', 'note'])->groupBy('card_id');
         $viDu = DB::table('card_examples')->whereIn('card_id', $ids)->orderBy('sort')->get(['card_id', 'sentence', 'translations'])->groupBy('card_id');
 
@@ -274,17 +289,30 @@ final class ChayThu
                 continue; // chủ đề lỗi, đã báo
             }
 
-            $x = AnhXa::the($c, (string) $c->{'_chu_de'});
+            $x = AnhXa::the($c, (string) $c->{'_chu_de'}, $goc);
             unset($c->{'_chu_de'});
+            // Đức–Anh đợt 1b: chỉ so nghĩa và bản dịch ví dụ của tiếng có trong file
+            $coVi = isset($x['con']['dich']['vi']);
+            $giuNote = (bool) ($x['dong']['_giu_note'] ?? false);
             $coEn = isset($x['con']['dich']['en']);
+            $tiengVd = array_values(array_unique(array_merge([], ...array_map(fn ($v) => array_keys($v['translations']), $x['con']['vi_du']))));
+            sort($tiengVd);
+            $banVd = fn (array $tr) => $tiengVd === ['vi'] ? ($tr['vi'] ?? null) : array_intersect_key($tr, array_flip($tiengVd));
             $tiengGiai = array_keys($x['con']['giai']);
-            $so = function (array $d, array $dichCua, array $viDuCua, string $trangThai, array $giaiCua = []) use ($coEn, $tiengGiai): array {
+            $so = function (array $d, array $dichCua, array $viDuCua, string $trangThai, array $giaiCua = []) use ($coVi, $coEn, $tiengGiai, $giuNote): array {
                 $extra = array_intersect_key(is_array($d['extra']) ? $d['extra'] : [], array_flip(['lemma', 'tags', 'source_ref', 'origin']));
                 $ra = [
                     'front' => $d['front'], 'article' => $d['article'], 'gender' => $d['gender'], 'pos' => $d['pos'], 'forms' => $d['forms'],
                     'level' => $d['level'] !== null ? (int) $d['level'] : null, 'note' => $d['note'], 'extra' => $extra, '_chu_de' => $d['_chu_de'],
-                    'nghia.vi' => $dichCua['vi'] ?? null,
                 ];
+
+                if ($giuNote) {
+                    unset($ra['note']);
+                }
+
+                if ($coVi) {
+                    $ra['nghia.vi'] = $dichCua['vi'] ?? null;
+                }
 
                 if ($coEn) {
                     $ra['nghia.en'] = $dichCua['en'] ?? null;
@@ -296,13 +324,13 @@ final class ChayThu
 
                 return $ra + ['vi_du' => $viDuCua, 'status' => $trangThai];
             };
-            $moi = $so($x['dong'], $x['con']['dich'], array_map(fn ($v) => [$v['sentence'], $v['translations']['vi']], $x['con']['vi_du']), 'published', $x['con']['giai']);
+            $moi = $so($x['dong'], $x['con']['dich'], array_map(fn ($v) => [$v['sentence'], $banVd($v['translations'])], $x['con']['vi_du']), 'published', $x['con']['giai']);
             $hien = $co[$c->collection.'|'.$c->key] ?? null;
             $cu = null;
 
             if ($hien !== null) {
                 $dichCu = collect($dich[$hien->id] ?? [])->pluck('meaning', 'lang')->all();
-                $viDuCu = collect($viDu[$hien->id] ?? [])->map(fn ($v) => [(string) $v->sentence, json_decode((string) $v->translations, true)['vi'] ?? null])->values()->all();
+                $viDuCu = collect($viDu[$hien->id] ?? [])->map(fn ($v) => [(string) $v->sentence, $banVd(json_decode((string) $v->translations, true) ?: [])])->values()->all();
                 $cu = $so([
                     'front' => $hien->front, 'article' => $hien->article, 'gender' => $hien->gender, 'pos' => $hien->pos, 'forms' => $hien->forms,
                     'level' => $hien->level, 'note' => $hien->note, 'extra' => json_decode((string) $hien->extra, true), '_chu_de' => $hien->ma_chu_de,
@@ -336,7 +364,9 @@ final class ChayThu
         }
 
         $chuongMoi = [];
-        $baiCo = DB::table('grammar_lessons')->where('lang', NoiDung::LANG)->where('base_lang', 'vi')->whereNull('deleted_at')
+        // Đức–Anh đợt 1b: bài đã có tìm theo tiếng gốc của file (bài en và bài vi cùng slug là hai bài)
+        $goc = (string) ($this->data->base_lang ?? 'vi');
+        $baiCo = DB::table('grammar_lessons')->where('lang', NoiDung::LANG)->where('base_lang', $goc)->whereNull('deleted_at')
             ->whereIn('slug', array_map(fn ($g) => (string) $g->key, $ds))->get(['id', 'slug', 'title', 'level', 'blocks', 'chapter_id', 'status'])->keyBy('slug');
 
         foreach ($ds as $i => $g) {
@@ -350,7 +380,7 @@ final class ChayThu
             }
 
             $maChuong = $daCo[$tenKhoa];
-            $dong = AnhXa::bai($g, $maChuong, $i);
+            $dong = AnhXa::bai($g, $maChuong, $i, $goc);
             $so = fn (array $d, string $tt) => ['title' => $d['title'], 'level' => $d['level'] !== null ? (int) $d['level'] : null, 'blocks' => $d['blocks'], '_chuong' => $d['_chuong'], 'status' => $tt];
             $hien = $baiCo[(string) $g->key] ?? null;
             $cu = $hien === null ? null : $so([
@@ -364,7 +394,7 @@ final class ChayThu
 
         foreach (array_unique(array_map(fn ($g) => $daCo[$g->level.'|'.mb_strtolower((string) $g->chapter)], $ds)) as $ma) {
             $moi = isset($chuongMoi[$ma]);
-            $dong = ['code' => $ma, 'name_vi' => $moi ? $chuongMoi[$ma]['name_vi'] : null, 'sort' => 30000 + $thuTu];
+            $dong = ['code' => $ma, 'name_vi' => $moi ? $chuongMoi[$ma]['name_vi'] : null, 'name_en' => $moi && $goc === 'en' ? $chuongMoi[$ma]['name_vi'] : null, 'sort' => 30000 + $thuTu];
             $id = $moi ? null : (int) array_search($ma, $maTheoId, true);
             $this->them('chapter', $ma, $thuTu++, $id, $dong, ['code' => $ma], $moi ? null : ['code' => $ma], null);
         }
@@ -382,13 +412,14 @@ final class ChayThu
         }
 
         $baiTrongFile = [];
+        $goc = (string) ($this->data->base_lang ?? 'vi');
 
         foreach (is_array($this->data->grammar ?? null) ? $this->data->grammar : [] as $g) {
-            $baiTrongFile[(string) $g->key] = (string) $g->title_vi;
+            $baiTrongFile[(string) $g->key] = (string) ($g->{'title_'.$goc} ?? $g->title_vi ?? $g->title_en ?? '');
         }
 
         $slugCo = array_values(array_unique(array_filter(array_map(fn ($x) => isset($x->grammar) && str_starts_with((string) $x->grammar, '@') ? substr((string) $x->grammar, 1) : null, $ds))));
-        $baiCo = DB::table('grammar_lessons')->where('lang', NoiDung::LANG)->where('base_lang', 'vi')->whereNull('deleted_at')->whereIn('slug', $slugCo)->pluck('title', 'slug')->all();
+        $baiCo = DB::table('grammar_lessons')->where('lang', NoiDung::LANG)->where('base_lang', $goc)->whereNull('deleted_at')->whereIn('slug', $slugCo)->pluck('title', 'slug')->all();
         /** @var array<string, array{i: int, cap: int, bai: list<string|null>, so: int}> $bo */
         $bo = [];
 
@@ -411,7 +442,7 @@ final class ChayThu
             $bo[$khoaBo] = $b;
         }
 
-        $boCo = DB::table('exercise_sets')->where('lang', NoiDung::LANG)->where('base_lang', 'vi')->whereNull('deleted_at')
+        $boCo = DB::table('exercise_sets')->where('lang', NoiDung::LANG)->where('base_lang', $goc)->whereNull('deleted_at')
             ->whereIn('slug', array_map('strval', array_keys($bo)))->get(['id', 'slug', 'status'])->keyBy('slug');
         $thuTu = 0;
 
@@ -421,7 +452,7 @@ final class ChayThu
             $ten = $baiChung !== null ? ($baiTrongFile[$baiChung] ?? $baiCo[$baiChung] ?? null) : null;
             $dong = [
                 'slug' => (string) $slug, 'title' => mb_substr($ten ?? (string) $this->data->source->title, 0, 200), 'section' => 'level', 'level' => $b['cap'],
-                '_bai' => $baiChung, 'group_name' => mb_substr((string) $this->data->source->title, 0, 160), 'sort' => 90000 + $thuTu,
+                '_bai' => $baiChung, 'group_name' => mb_substr((string) $this->data->source->title, 0, 160), 'sort' => 90000 + $thuTu, 'base_lang' => $goc,
             ];
             $hien = $boCo[(string) $slug] ?? null;
             $this->them('set', (string) $slug, $thuTu++, $hien !== null ? (int) $hien->id : null, $dong, ['status' => 'published'],
@@ -434,7 +465,7 @@ final class ChayThu
         $soTrongBo = [];
 
         foreach ($ds as $i => $x) {
-            $dong = AnhXa::cau($x, $soTrongBo[(string) $x->set] = ($soTrongBo[(string) $x->set] ?? -1) + 1);
+            $dong = AnhXa::cau($x, $soTrongBo[(string) $x->set] = ($soTrongBo[(string) $x->set] ?? -1) + 1, $goc);
             $so = fn (array $d, string $tt) => ['kind' => $d['kind'], 'prompt' => $d['prompt'], 'answers' => $d['answers'], 'choices' => $d['choices'],
                 'explanation' => $d['explanation'], 'extra' => $d['extra'], '_bo' => $d['_bo'], 'status' => $tt];
             $hien = $cauCo[(string) $x->key] ?? null;
@@ -479,8 +510,12 @@ final class ChayThu
             $ten = (string) $v->infinitive;
             $d['_the'] = $theTrongFile[$ten] ?? null;
             $d['_the_id'] = $d['_the'] === null ? ($theCo[$ten] ?? $theCo['sich '.$ten] ?? null) : null;
+            // Đức–Anh đợt 1b: so nghĩa của từng tiếng có trong file (file tiếng Anh không báo sửa nghĩa tiếng Việt)
+            $tiengNghia = array_keys($d['meanings']);
             $so = fn (array $x, string $tt) => [
-                'level' => $x['level'] !== null ? (int) $x['level'] : null, 'nghia.vi' => $x['meanings']['vi'] ?? null, 'form_du' => $x['form_du'], 'form_er' => $x['form_er'],
+                'level' => $x['level'] !== null ? (int) $x['level'] : null,
+                ...array_combine(array_map(fn ($l) => 'nghia.'.$l, $tiengNghia), array_map(fn ($l) => $x['meanings'][$l] ?? null, $tiengNghia)),
+                'form_du' => $x['form_du'], 'form_er' => $x['form_er'],
                 'preterite' => $x['preterite'], 'perfect' => $x['perfect'], 'auxiliary' => $x['auxiliary'], 'chia.pres' => $x['conjugation']['pres'] ?? null, 'status' => $tt,
             ];
             $hien = $co[$ten] ?? null;

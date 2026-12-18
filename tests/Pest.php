@@ -220,10 +220,14 @@ function viDuMau(string $front): int
     return (int) DB::table('card_examples')->where('card_id', theMau($front))->orderBy('sort')->value('id');
 }
 
-/** File nhập mẫu A1 Essen (import/vi-du-a1-essen.lernbuch.json), dạng đối tượng để giữ được {} khác []; $sua đổi vài chỗ. */
-function fileMauNhap(?Closure $sua = null): stdClass
+/**
+ * File nhập mẫu A1 Essen (import/vi-du-a1-essen.lernbuch.json), dạng đối tượng để giữ được {} khác []; $sua đổi vài chỗ.
+ * $mau = 'en': file mẫu tiếng Anh (import/vi-du-a1-essen-en.lernbuch.json, Đức–Anh đợt 1b).
+ */
+function fileMauNhap(?Closure $sua = null, string $mau = 'vi'): stdClass
 {
-    $d = json_decode((string) file_get_contents(base_path('import/vi-du-a1-essen.lernbuch.json')), false);
+    $tep = $mau === 'en' ? 'import/vi-du-a1-essen-en.lernbuch.json' : 'import/vi-du-a1-essen.lernbuch.json';
+    $d = json_decode((string) file_get_contents(base_path($tep)), false);
 
     if ($sua !== null) {
         $sua($d);
@@ -233,12 +237,13 @@ function fileMauNhap(?Closure $sua = null): stdClass
 }
 
 /** Tải file mẫu (đã sửa bằng $sua) lên như một nhân viên duyệt nội dung (có đủ content.edit, review, publish). */
-function luotMau(?Closure $sua = null, ?User $nguoi = null): ContentImport
+function luotMau(?Closure $sua = null, ?User $nguoi = null, string $mau = 'vi'): ContentImport
 {
     $nguoi ??= nhanVien('content_reviewer');
     test()->actingAs($nguoi, 'web');
 
-    return LuotNhap::taiLen($nguoi, 'vi-du-a1-essen.lernbuch.json', (string) json_encode(fileMauNhap($sua), JSON_UNESCAPED_UNICODE));
+    return LuotNhap::taiLen($nguoi, $mau === 'en' ? 'vi-du-a1-essen-en.lernbuch.json' : 'vi-du-a1-essen.lernbuch.json',
+        (string) json_encode(fileMauNhap($sua, $mau), JSON_UNESCAPED_UNICODE));
 }
 
 /** Duyệt, nhập (hàng đợi sync trong test), và xuất bản nếu $xuatBan. */

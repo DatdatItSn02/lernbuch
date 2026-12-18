@@ -483,5 +483,290 @@
    ]
   ],
   "canh_bao": []
+ },
+ {
+  "ten": "1b: file mẫu tiếng Anh đạt, không cảnh báo",
+  "mau": "en",
+  "sua": [],
+  "loi": [],
+  "canh_bao": []
+ },
+ {
+  "ten": "1b: en thiếu nghĩa tiếng Anh",
+  "mau": "en",
+  "sua": [
+   {
+    "op": "xoa",
+    "duong": "cards/2/meanings/en"
+   }
+  ],
+  "loi": [
+   [
+    "base_lang",
+    "cards/2/meanings/en"
+   ]
+  ],
+  "canh_bao": []
+ },
+ {
+  "ten": "1b: en thẻ chỉ có nghĩa tiếng Việt",
+  "mau": "en",
+  "sua": [
+   {
+    "op": "xoa",
+    "duong": "cards/1/meanings/en"
+   },
+   {
+    "op": "dat",
+    "duong": "cards/1/meanings/vi",
+    "gia_tri": [
+     "uống"
+    ]
+   }
+  ],
+  "loi": [
+   [
+    "base_lang",
+    "cards/1/meanings/en"
+   ]
+  ],
+  "canh_bao": []
+ },
+ {
+  "ten": "1b: en ví dụ chỉ có tiếng Việt",
+  "mau": "en",
+  "sua": [
+   {
+    "op": "xoa",
+    "duong": "cards/0/examples/0/en"
+   },
+   {
+    "op": "dat",
+    "duong": "cards/0/examples/0/vi",
+    "gia_tri": "Buổi sáng tôi uống cà phê."
+   }
+  ],
+  "loi": [
+   [
+    "base_lang",
+    "cards/0/examples/0/en"
+   ]
+  ],
+  "canh_bao": []
+ },
+ {
+  "ten": "1b: en chủ đề thiếu tên tiếng Anh",
+  "mau": "en",
+  "sua": [
+   {
+    "op": "xoa",
+    "duong": "topics/0/title_en"
+   }
+  ],
+  "loi": [
+   [
+    "base_lang",
+    "topics/0/title_en"
+   ]
+  ],
+  "canh_bao": []
+ },
+ {
+  "ten": "1b: en bài ngữ pháp thiếu tên tiếng Anh",
+  "mau": "en",
+  "sua": [
+   {
+    "op": "xoa",
+    "duong": "grammar/0/title_en"
+   }
+  ],
+  "loi": [
+   [
+    "base_lang",
+    "grammar/0/title_en"
+   ]
+  ],
+  "canh_bao": []
+ },
+ {
+  "ten": "1b: en khối ví dụ thiếu tiếng Anh",
+  "mau": "en",
+  "sua": [
+   {
+    "op": "xoa",
+    "duong": "grammar/0/blocks/2/en"
+   }
+  ],
+  "loi": [
+   [
+    "base_lang",
+    "grammar/0/blocks/2/en"
+   ]
+  ],
+  "canh_bao": []
+ },
+ {
+  "ten": "1b: en động từ thiếu nghĩa tiếng Anh",
+  "mau": "en",
+  "sua": [
+   {
+    "op": "xoa",
+    "duong": "verbs/0/meanings_en"
+   }
+  ],
+  "loi": [
+   [
+    "base_lang",
+    "verbs/0/meanings_en"
+   ]
+  ],
+  "canh_bao": []
+ },
+ {
+  "ten": "1b: en nghĩa tiếng Anh chỉ có khoảng trắng ở tên chủ đề",
+  "mau": "en",
+  "sua": [
+   {
+    "op": "dat",
+    "duong": "topics/0/title_en",
+    "gia_tri": "  "
+   }
+  ],
+  "loi": [
+   [
+    "base_lang",
+    "topics/0/title_en"
+   ]
+  ],
+  "canh_bao": []
+ },
+ {
+  "ten": "1b: file cũ thiếu bản dịch câu ví dụ",
+  "sua": [
+   {
+    "op": "xoa",
+    "duong": "cards/0/examples/0/vi"
+   }
+  ],
+  "loi": [
+   [
+    "base_lang",
+    "cards/0/examples/0/vi"
+   ]
+  ],
+  "canh_bao": []
+ },
+ {
+  "ten": "1b: file cũ thiếu tên chủ đề tiếng Việt",
+  "sua": [
+   {
+    "op": "xoa",
+    "duong": "topics/0/title_vi"
+   }
+  ],
+  "loi": [
+   [
+    "base_lang",
+    "topics/0/title_vi"
+   ]
+  ],
+  "canh_bao": []
+ },
+ {
+  "ten": "1b: file cũ thiếu nghĩa tiếng Việt của thẻ và động từ",
+  "sua": [
+   {
+    "op": "xoa",
+    "duong": "cards/0/meanings/vi"
+   },
+   {
+    "op": "xoa",
+    "duong": "verbs/0/meanings_vi"
+   }
+  ],
+  "loi": [
+   [
+    "base_lang",
+    "cards/0/meanings/vi"
+   ],
+   [
+    "base_lang",
+    "verbs/0/meanings_vi"
+   ]
+  ],
+  "canh_bao": []
+ },
+ {
+  "ten": "1b: tiếng gốc lạ",
+  "sua": [
+   {
+    "op": "dat",
+    "duong": "base_lang",
+    "gia_tri": "fr"
+   }
+  ],
+  "loi": [
+   [
+    "schema",
+    "base_lang"
+   ]
+  ],
+  "canh_bao": []
+ },
+ {
+  "ten": "1b: file cũ ghi rõ tiếng gốc vi",
+  "sua": [
+   {
+    "op": "dat",
+    "duong": "base_lang",
+    "gia_tri": "vi"
+   }
+  ],
+  "loi": [],
+  "canh_bao": []
+ },
+ {
+  "ten": "1b: file cũ có thêm tiếng Anh ở mọi chỗ",
+  "sua": [
+   {
+    "op": "dat",
+    "duong": "topics/0/title_en",
+    "gia_tri": "Food"
+   },
+   {
+    "op": "dat",
+    "duong": "cards/0/examples/0/en",
+    "gia_tri": "I eat an apple every morning."
+   },
+   {
+    "op": "dat",
+    "duong": "grammar/0/title_en",
+    "gia_tri": "The three articles"
+   },
+   {
+    "op": "dat",
+    "duong": "grammar/0/blocks/2/en",
+    "gia_tri": "The roll is fresh."
+   },
+   {
+    "op": "dat",
+    "duong": "verbs/0/meanings_en",
+    "gia_tri": [
+     "to eat"
+    ]
+   },
+   {
+    "op": "dat",
+    "duong": "cards/1/note_en",
+    "gia_tri": "Usually no plural."
+   },
+   {
+    "op": "dat",
+    "duong": "exercises/0/explain_en",
+    "gia_tri": "Apfel is masculine."
+   }
+  ],
+  "loi": [],
+  "canh_bao": []
  }
 ]

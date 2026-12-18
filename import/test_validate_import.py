@@ -14,6 +14,7 @@ sys.path.insert(0, str(HERE))
 from validate_import import validate  # noqa: E402
 
 SAMPLE = json.loads((HERE / "vi-du-a1-essen.lernbuch.json").read_text(encoding="utf-8"))
+SAMPLE_EN = json.loads((HERE / "vi-du-a1-essen-en.lernbuch.json").read_text(encoding="utf-8"))  # Đức–Anh đợt 1b
 
 
 def codes(issues):
@@ -154,7 +155,7 @@ class SharedCasesTest(unittest.TestCase):
 
     def test_shared_cases(self):
         cases = json.loads((HERE.parent / "tests" / "chung" / "nhap-kiem-tra.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(cases), 28)
+        self.assertEqual(len(cases), 43)
         pair = lambda ds: [list(x) for x in sorted({(i["code"], i["path"]) for i in ds})]
         for c in cases:
             with self.subTest(c["ten"]):
@@ -167,7 +168,7 @@ class SharedCasesTest(unittest.TestCase):
                     finally:
                         path.unlink()
                     continue
-                errors, warnings = validate(ap_dung(SAMPLE, c["sua"]))
+                errors, warnings = validate(ap_dung(SAMPLE_EN if c.get("mau") == "en" else SAMPLE, c["sua"]))
                 self.assertEqual(pair(errors), c["loi"])
                 self.assertEqual(pair(warnings), c["canh_bao"])
 

@@ -36,7 +36,7 @@ final class AnhXa
     /**
      * @return array{dong: array<string, mixed>, con: array{dich: array<string, string>, vi_du: list<array{sentence: string, translations: array<string, string>, is_manual: int}>, dang: list<array{string, string}>, giai: array<string, string>}}
      */
-    public static function the(stdClass $c, string $maChuDeNho): array
+    public static function the(stdClass $c, string $maChuDeNho, string $goc = 'vi'): array
     {
         $front = (string) $c->front;
         $dau = mb_strtolower(explode(' ', $front, 2)[0]);
@@ -66,7 +66,8 @@ final class AnhXa
         ], fn ($v) => $v !== '');
         $viDu = array_map(fn (stdClass $v) => [
             'sentence' => (string) $v->de,
-            'translations' => ['vi' => (string) $v->vi],
+            // Đức–Anh đợt 1b: tiếng nào có trong file thì ghi tiếng đó
+            'translations' => self::cacTieng($v),
             'is_manual' => $v->origin === 'written' ? 1 : 0,
         ], array_values($c->examples));
         $dang = BoNhapLernbuch::cacDang((string) $c->collection, $front, $forms, $pos !== null ? (self::LOAI_TU_CU[$pos] ?? 'Other') : null);
@@ -84,7 +85,9 @@ final class AnhXa
                 'collection' => (string) $c->collection, 'card_key' => (string) $c->key, '_chu_de' => $maChuDeNho,
                 'front' => $front, 'article' => $maoTu, 'gender' => isset($c->gender) ? ($c->gender === 'pl' ? 'p' : (string) $c->gender) : null,
                 'pos' => $pos, 'forms' => $forms, 'level' => self::CAP[(string) $c->level],
-                'note' => isset($c->note_vi) ? (string) $c->note_vi : null, 'extra' => $extra,
+                'note' => self::theoGoc($c, 'note', $goc), 'extra' => $extra,
+                // Đức–Anh đợt 1b: file tiếng Anh không có ghi chú thì không đụng ghi chú đang có của thẻ
+                '_giu_note' => $goc !== 'vi' && self::theoGoc($c, 'note', $goc) === null,
                 'search_text' => NoiDung::chuTim($front, $forms, $dich),
             ],
             // Việc từ, nghe, đọc D1: lời giải thích theo tiếng (card_translations.note); file không có thì không đụng
@@ -99,7 +102,7 @@ final class AnhXa
      * @param  list<stdClass>  $khoi
      * @return list<array<string, mixed>>
      */
-    public static function khoi(array $khoi): array
+    public static function khoi(array $khoi, string $goc = 'vi'): array
     {
         $ra = [];
 
@@ -111,7 +114,7 @@ final class AnhXa
                     }
                 }
             } elseif ($k->type === 'example') {
-                $ra[] = ['t' => 'ex', 'x' => (string) $k->de, 'L' => ['vi' => (string) $k->vi]];
+                $ra[] = ['t' => 'ex', 'x' => (string) $k->de, 'L' => self::cacTieng($k)];
             } else {
                 $ra[] = ['t' => 'tbl', 'rows' => array_map(fn (array $hang) => array_map(fn ($o) => [(string) $o, 1, 1], $hang), $k->rows)];
             }
@@ -121,11 +124,11 @@ final class AnhXa
     }
 
     /** @return array<string, mixed> */
-    public static function bai(stdClass $g, string $maChuong, int $thuTu): array
+    public static function bai(stdClass $g, string $maChuong, int $thuTu, string $goc = 'vi'): array
     {
         return [
-            'slug' => (string) $g->key, 'title' => (string) $g->title_vi, 'level' => self::CAP[(string) $g->level],
-            'blocks' => self::khoi($g->blocks), '_chuong' => $maChuong, 'sort' => 90000 + $thuTu,
+            'slug' => (string) $g->key, 'title' => (string) self::theoGoc($g, 'title', $goc), 'level' => self::CAP[(string) $g->level],
+            'blocks' => self::khoi($g->blocks, $goc), '_chuong' => $maChuong, 'sort' => 90000 + $thuTu, 'base_lang' => $goc,
         ];
     }
 
@@ -134,7 +137,7 @@ final class AnhXa
      *
      * @return array<string, mixed>
      */
-    public static function cau(stdClass $x, int $thuTu): array
+    public static function cau(stdClass $x, int $thuTu, string $goc = 'vi'): array
     {
         $de = str_replace('___', '____', (string) $x->prompt);
         $dapAn = array_map('strval', $x->answers);
@@ -148,14 +151,14 @@ final class AnhXa
             $extra = ['label' => mb_substr($de, 0, 160), 'tokens' => $manh];
             $de = '';
         } elseif ($x->type === 'translate') {
-            $extra = ['label' => 'Dịch sang tiếng Đức'];
+            $extra = ['label' => $goc === 'en' ? 'Translate into German' : 'Dịch sang tiếng Đức'];
         }
 
         return [
             'sig' => (string) $x->key, 'kind' => $kieu, 'prompt' => $de, 'answers' => array_values($dapAn),
             'choices' => $x->type === 'choice' ? array_map('strval', $x->choices) : null,
-            'explanation' => isset($x->explain_vi) ? (string) $x->explain_vi : null,
-            'extra' => $extra !== [] ? $extra : null, '_bo' => (string) $x->set, 'sort' => $thuTu,
+            'explanation' => self::theoGoc($x, 'explain', $goc),
+            'extra' => $extra !== [] ? $extra : null, '_bo' => (string) $x->set, 'sort' => $thuTu, '_goc' => $goc,
         ];
     }
 
@@ -167,7 +170,7 @@ final class AnhXa
 
         return [
             'infinitive' => (string) $v->infinitive, 'level' => self::CAP[(string) $v->level],
-            'meanings' => ['vi' => implode('; ', $v->meanings_vi)],
+            'meanings' => array_filter(['vi' => implode('; ', $v->meanings_vi ?? []), 'en' => implode('; ', $v->meanings_en ?? [])], fn (string $n) => $n !== ''),
             'form_du' => (string) $p->du, 'form_er' => (string) $p->er,
             'preterite' => (string) $v->conjugation->praeteritum, 'perfect' => $perf,
             'auxiliary' => match (true) {
@@ -177,5 +180,50 @@ final class AnhXa
             },
             'conjugation' => ['pres' => [(string) $p->ich, (string) $p->du, (string) $p->er, (string) $p->wir, (string) $p->ihr, (string) $p->sie]],
         ];
+    }
+
+    /**
+     * Tên chủ đề (Đức–Anh đợt 1b): name_vi là cột bắt buộc nên file chỉ có tiếng Anh thì nhận bản tiếng Anh.
+     *
+     * @return array{name_vi: string, name_en: string|null}
+     */
+    public static function tenChuDe(stdClass $t): array
+    {
+        $vi = isset($t->title_vi) && trim((string) $t->title_vi) !== '' ? (string) $t->title_vi : null;
+        $en = isset($t->title_en) && trim((string) $t->title_en) !== '' ? (string) $t->title_en : null;
+
+        return ['name_vi' => (string) ($vi ?? $en), 'name_en' => $en];
+    }
+
+    /**
+     * Bản dịch theo tiếng của một câu (vi, en), chỉ tiếng có trong file.
+     *
+     * @return array<string, string>
+     */
+    public static function cacTieng(stdClass $o): array
+    {
+        $ra = [];
+
+        foreach (['vi', 'en'] as $l) {
+            if (isset($o->{$l}) && trim((string) $o->{$l}) !== '') {
+                $ra[$l] = (string) $o->{$l};
+            }
+        }
+
+        return $ra;
+    }
+
+    /** Trường <ten>_<tiếng gốc>, không có thì trường của tiếng kia, không có nữa thì null. */
+    private static function theoGoc(stdClass $o, string $ten, string $goc): ?string
+    {
+        foreach ([$goc, $goc === 'vi' ? 'en' : 'vi'] as $l) {
+            $v = $o->{"{$ten}_{$l}"} ?? null;
+
+            if (is_string($v) && trim($v) !== '') {
+                return $v;
+            }
+        }
+
+        return null;
     }
 }

@@ -60,6 +60,28 @@ def validate(data):
                 errors.append(_issue("error", "explain", f"cards/{i}/explain/{lang}",
                                      f"có lời giải thích tiếng {lang} nhưng meanings không có tiếng {lang}"))
 
+    # R7 (Đức–Anh đợt 1b): tiếng gốc của file (base_lang, mặc định vi) phải có ở mọi mục; tiếng kia không bắt buộc
+    base = data.get("base_lang", "vi")
+
+    def need(obj, field, path, what):
+        v = obj.get(field)
+        if v is None or (isinstance(v, str) and not v.strip()) or (isinstance(v, list) and not v):
+            errors.append(_issue("error", "base_lang", path, f"file tiếng gốc {base}: thiếu {what}"))
+
+    for i, t in enumerate(topics):
+        need(t, f"title_{base}", f"topics/{i}/title_{base}", "tên chủ đề")
+    for i, c in enumerate(cards):
+        need(c["meanings"], base, f"cards/{i}/meanings/{base}", "nghĩa")
+        for j, ex in enumerate(c["examples"]):
+            need(ex, base, f"cards/{i}/examples/{j}/{base}", "bản dịch câu ví dụ")
+    for i, g in enumerate(grammar):
+        need(g, f"title_{base}", f"grammar/{i}/title_{base}", "tên bài")
+        for j, k in enumerate(g["blocks"]):
+            if k["type"] == "example":
+                need(k, base, f"grammar/{i}/blocks/{j}/{base}", "bản dịch câu ví dụ")
+    for i, v in enumerate(verbs):
+        need(v, f"meanings_{base}", f"verbs/{i}/meanings_{base}", "nghĩa")
+
     # R2: tham chiếu phải có trong file, hoặc bắt đầu bằng @ (mục đã có trên web, kiểm lúc nhập)
     topic_keys = {t["key"] for t in topics}
     grammar_keys = {g["key"] for g in grammar}

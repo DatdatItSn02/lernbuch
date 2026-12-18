@@ -60,9 +60,9 @@ function capLoi(array $ds): array
     return array_map(fn ($c) => explode("\0", $c), $cap);
 }
 
-it('28 ca dùng chung: cùng tập [mã, đường dẫn] ở lỗi và cảnh báo như bản Python', function () {
+it('43 ca dùng chung (15 ca tiếng gốc của Đức–Anh đợt 1b): cùng tập [mã, đường dẫn] ở lỗi và cảnh báo như bản Python', function () {
     $ca = json_decode((string) file_get_contents(base_path('tests/chung/nhap-kiem-tra.json')), true);
-    expect($ca)->toHaveCount(28);
+    expect($ca)->toHaveCount(43);
 
     foreach ($ca as $c) {
         if (isset($c['tho'])) {
@@ -72,7 +72,7 @@ it('28 ca dùng chung: cùng tập [mã, đường dẫn] ở lỗi và cảnh b
             continue;
         }
 
-        $kq = KiemTep::kiem(apDungSua(fileMauNhap(), $c['sua']));
+        $kq = KiemTep::kiem(apDungSua(fileMauNhap(mau: $c['mau'] ?? 'vi'), $c['sua']));
         expect(capLoi($kq['errors']))->toBe($c['loi'], $c['ten'])
             ->and(capLoi($kq['warnings']))->toBe($c['canh_bao'], $c['ten']);
 

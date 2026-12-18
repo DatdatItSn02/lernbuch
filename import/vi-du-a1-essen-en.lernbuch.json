@@ -1,0 +1,68 @@
+{
+  "format": "lernbuch-import",
+  "version": 1,
+  "language": "de",
+  "base_lang": "en",
+  "course": "tieng-duc",
+  "source": {
+    "code": "tu-soan-a1-trinken-en",
+    "title": "Sample written for the project: Drinks A1 (English)",
+    "kind": "own",
+    "license": "allowed",
+    "license_note": "Written for the project, not copied from a book."
+  },
+  "generated_by": {"tool": "claude", "model": "claude-opus-5-5", "date": "2026-12-18"},
+  "topics": [
+    {"key": "a1-trinken-en", "parent": null, "title_en": "Drinks", "title_de": "Getränke", "level": "A1"}
+  ],
+  "cards": [
+    {
+      "key": "de-kaffee-en", "topic": "a1-trinken-en", "collection": "vocab", "level": "A1",
+      "front": "der Kaffee", "lemma": "Kaffee", "pos": "noun", "gender": "m", "plural": "die Kaffees",
+      "meanings": {"en": ["coffee"]},
+      "examples": [{"de": "Morgens trinke ich einen Kaffee.", "en": "In the morning I drink a coffee.", "origin": "written"}],
+      "note_en": "In a café, \"einen Kaffee\" means one cup.",
+      "explain": {"en": "The usual hot drink; ordering in a café you say \"einen Kaffee, bitte\"."},
+      "origin": "fact"
+    },
+    {
+      "key": "de-trinken-en", "topic": "a1-trinken-en", "collection": "vocab", "level": "A1",
+      "front": "trinken", "lemma": "trinken", "pos": "verb",
+      "forms": {"er": "trinkt", "perfekt": "hat getrunken"},
+      "meanings": {"en": ["to drink"]},
+      "examples": [{"de": "Wir trinken Wasser.", "en": "We drink water.", "origin": "written"}],
+      "origin": "fact"
+    },
+    {
+      "key": "de-prost-en", "topic": "a1-trinken-en", "collection": "phrase", "level": "A1",
+      "front": "Zum Wohl!", "lemma": "Wohl", "pos": "phrase",
+      "meanings": {"en": ["Cheers!"]},
+      "examples": [{"de": "Zum Wohl, Anna! Auf dein Wohl!", "en": "Cheers, Anna! To your health!", "origin": "written"}],
+      "origin": "written"
+    }
+  ],
+  "grammar": [
+    {
+      "key": "a1-akkusativ-en", "chapter": "Cases", "level": "A1", "title_en": "The accusative after möchten and trinken",
+      "blocks": [
+        {"type": "text", "md": "The direct object is in the accusative. Only the masculine article changes: **der** becomes **den**, **ein** becomes **einen**."},
+        {"type": "table", "rows": [["Gender", "Nominative", "Accusative"], ["masculine", "der Kaffee", "den Kaffee"], ["feminine", "die Milch", "die Milch"], ["neuter", "das Wasser", "das Wasser"]]},
+        {"type": "example", "de": "Ich möchte einen Kaffee.", "en": "I would like a coffee."}
+      ],
+      "origin": "written"
+    }
+  ],
+  "exercises": [
+    {"key": "a1-trinken-en-1", "set": "a1-trinken-en", "type": "choice", "level": "A1", "prompt": "Choose the article: Ich trinke ___ Kaffee.",
+     "answers": ["einen"], "choices": ["ein", "einen", "eine"], "explain_en": "Kaffee is masculine, so the accusative is einen.", "grammar": "a1-akkusativ-en", "origin": "written"},
+    {"key": "a1-trinken-en-2", "set": "a1-trinken-en", "type": "gap", "level": "A1", "prompt": "Er ___ gern Tee. (trinken)",
+     "answers": ["trinkt"], "origin": "written"},
+    {"key": "a1-trinken-en-3", "set": "a1-trinken-en", "type": "translate", "level": "A1", "prompt": "Translate: We drink water.",
+     "answers": ["Wir trinken Wasser."], "origin": "written"}
+  ],
+  "verbs": [
+    {"infinitive": "trinken", "level": "A1", "meanings_en": ["to drink"],
+     "conjugation": {"praesens": {"ich": "trinke", "du": "trinkst", "er": "trinkt", "wir": "trinken", "ihr": "trinkt", "sie": "trinken"},
+                     "perfekt": "hat getrunken", "praeteritum": "trank"}}
+  ]
+}
