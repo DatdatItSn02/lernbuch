@@ -177,7 +177,8 @@ it('chạy lại: không tạo, không sửa; sửa một câu thì đúng một
 
     $thu = chepMauKhoaHoc(function (array $k) {
         $k['sections'][1]['blocks'][4]['exercises'][1]['items'][0]['answer_spec']['candidates'] = ['bin', 'Bin'];
-        array_pop($k['sections'][1]['blocks'][4]['exercises'][0]['items']);
+        // Bỏ câu cuối của khối (không làm lệch thứ tự các câu khác)
+        array_pop($k['sections'][1]['blocks'][4]['exercises'][7]['items']);
 
         return $k;
     });
@@ -185,7 +186,7 @@ it('chạy lại: không tạo, không sửa; sửa một câu thì đúng một
 
     expect($bc['ghi']['cau'])->toBe(['tao' => 0, 'sua' => 1, 'giu' => 23])
         ->and(json_decode((string) cauLw('K01.S01.B04.Ü2.01')->answers, true))->toBe(['bin', 'Bin'])
-        ->and(cauLw('K01.S01.B04.Ü1.02'))->not->toBeNull()
+        ->and(cauLw('K01.S01.B04.Ü8.02'))->not->toBeNull()
         ->and(collect($bc['canh_bao'])->contains('1 câu lw: trong database không còn trong file (giữ nguyên, không xoá).'))->toBeTrue()
         ->and($bc['ghi']['bo']['sua'])->toBe(1);
 });

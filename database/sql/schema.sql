@@ -2282,6 +2282,9 @@ CREATE TABLE course_chapters (
   PRIMARY KEY (id),
   UNIQUE KEY uq_course_chapters (course_id, code),
   KEY ix_cchapters_browse (course_id, status, level, sort),
+  KEY ix_cchapters_topic (topic_id),
+  KEY ix_cchapters_gchapter (grammar_chapter_id),
+  KEY ix_cchapters_source (source_id),
   KEY ix_cchapters_created_by (created_by),
   KEY ix_cchapters_updated_by (updated_by),
   KEY ix_cchapters_deleted_by (deleted_by)
@@ -2306,6 +2309,7 @@ CREATE TABLE course_sections (
   deleted_by   BIGINT UNSIGNED NULL,
   PRIMARY KEY (id),
   UNIQUE KEY uq_course_sections (chapter_id, code),
+  KEY ix_csections_topic (topic_id),
   KEY ix_csections_created_by (created_by),
   KEY ix_csections_updated_by (updated_by),
   KEY ix_csections_deleted_by (deleted_by)
@@ -2337,6 +2341,7 @@ CREATE TABLE course_blocks (
   KEY ix_cblocks_section (section_id, sort),
   KEY ix_cblocks_set (exercise_set_id),
   KEY ix_cblocks_lesson (grammar_lesson_id),
+  KEY ix_cblocks_topic (topic_id),
   KEY ix_cblocks_created_by (created_by),
   KEY ix_cblocks_updated_by (updated_by),
   KEY ix_cblocks_deleted_by (deleted_by)

@@ -24,8 +24,8 @@ beforeEach(function () {
     $this->bo = $bo;
 });
 
-it('nhân viên nội dung: danh sách có chương, cấp C1; sửa tên và trạng thái lưu được; phần và khối hiện để xem', function () {
-    $this->actingAs(nhanVien('content_editor'));
+it('quản trị: danh sách có chương, cấp C1; sửa tên và trạng thái lưu được; phần và khối hiện để xem', function () {
+    $this->actingAs(nhanVien('admin'));
 
     $this->get('/admin/chuong-khoa-hoc')->assertOk()->assertSee('K49')->assertSee('Wissenschaft')->assertSee('C1');
     Livewire::test(ListChuongKhoaHocs::class)->assertCanSeeTableRecords([$this->chuong]);

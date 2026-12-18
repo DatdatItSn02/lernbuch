@@ -39,6 +39,9 @@ return new class extends Migration
             $table->unsignedBigInteger('deleted_by')->nullable();
             $table->unique(['course_id', 'code'], 'uq_course_chapters');
             $table->index(['course_id', 'status', 'level', 'sort'], 'ix_cchapters_browse');
+            $table->index('topic_id', 'ix_cchapters_topic');
+            $table->index('grammar_chapter_id', 'ix_cchapters_gchapter');
+            $table->index('source_id', 'ix_cchapters_source');
             $table->index('created_by', 'ix_cchapters_created_by');
             $table->index('updated_by', 'ix_cchapters_updated_by');
             $table->index('deleted_by', 'ix_cchapters_deleted_by');
@@ -63,6 +66,7 @@ return new class extends Migration
             $table->unsignedInteger('deleted_at')->nullable();
             $table->unsignedBigInteger('deleted_by')->nullable();
             $table->unique(['chapter_id', 'code'], 'uq_course_sections');
+            $table->index('topic_id', 'ix_csections_topic');
             $table->index('created_by', 'ix_csections_created_by');
             $table->index('updated_by', 'ix_csections_updated_by');
             $table->index('deleted_by', 'ix_csections_deleted_by');
@@ -95,6 +99,7 @@ return new class extends Migration
             $table->index(['section_id', 'sort'], 'ix_cblocks_section');
             $table->index('exercise_set_id', 'ix_cblocks_set');
             $table->index('grammar_lesson_id', 'ix_cblocks_lesson');
+            $table->index('topic_id', 'ix_cblocks_topic');
             $table->index('created_by', 'ix_cblocks_created_by');
             $table->index('updated_by', 'ix_cblocks_updated_by');
             $table->index('deleted_by', 'ix_cblocks_deleted_by');
