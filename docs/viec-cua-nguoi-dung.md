@@ -344,6 +344,14 @@ Nhắn Claude. Việc xoá dữ liệu mẫu trên web chưa làm.
 3. Mở `/app/doc`, chọn một bài: có mục tiêu, bảng từ, câu ghép, câu từ, câu mở; nộp xong bấm "Xem trong bài".
 4. Gói Đọc tự ghi là chưa có xác nhận quyền phát hành từng bài. Muốn giữ nháp thì trước khi `ghi`, vào Quản trị → Nguồn, sửa quyền dùng của `lernweb-lesen` (sau lần `chay-thu` đầu, nguồn chưa có; chạy `ghi` với `ban_nhap = co` để ghi nháp).
 
+## 59. Nhập đề Viết Đức–Anh (sau khi đợt 5 lên web)
+
+1. Tải file lên máy chủ một lần, từ PowerShell (đổi `<…>` thành thư mục "DU LIEU WEB" của bạn):
+   `ssh -i "$env:USERPROFILE\.ssh\lernbuch_deploy" lernbuch@ssh-lernbuch.alwaysdata.net "mkdir -p lernbuch/shared/lernweb/schreiben"`
+   `scp -i "$env:USERPROFILE\.ssh\lernbuch_deploy" "<…>\Schreiben_viết\data\Lernweb_Schreiben_A1-C2_v4.json" lernbuch@ssh-lernbuch.alwaysdata.net:lernbuch/shared/lernweb/schreiben/`
+2. GitHub → Actions → `nhap-lernweb`: `goi` = `viet`, `che_do` = `chay-thu`. So số với `docs/nhap-noi-dung.md` (gói `viet`): 16 bảng tiêu chí, 97 đề, 60 bộ dịch, 3.000 câu, 0 lỗi. Rồi chạy lại với `ghi`.
+3. Mở `/app/viet`, thử một đề mỗi kiểu: viết tự do (cần AI bật), điền biểu mẫu, viết lại câu. Bộ dịch Anh → Đức chỉ hiện khi giao diện là tiếng Anh.
+
 ## Nhắc thêm
 
 - Giao diện đăng nhập trên web thật vẫn đang tắt tạm theo yêu cầu của bạn (khách vào thẳng bằng tài khoản xem thử); bật lại theo mục 10.

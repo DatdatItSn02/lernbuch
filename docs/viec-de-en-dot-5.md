@@ -24,16 +24,16 @@ Sau đợt này người dùng nhập được 97 đề viết A1 đến C2 và 
 
 | # | Việc | Sửa | Đọc làm mẫu | Test |
 | --- | --- | --- | --- | --- |
-| 0 | `git fetch -q origin && git rebase origin/main`. Sửa dòng của mình trong `docs/phoi-hop.md`; ghi một dòng "Yêu cầu" gửi phiên Xoá nội dung: bảng `rubrics` là khung (giữ khi xoá nội dung) | `docs/phoi-hop.md` | | |
-| 1 | A: migration, `schema.sql`, model | `database/migrations/2027_05_11_000001_viet_lernweb.php` (mới), `database/sql/schema.sql`, `tools/schema/test_compare_schema.py` (dòng 44: 119 → 120), `app/Models/Rubric.php` (mới), `WritingTask.php` (dòng 33, 36) | `2027_05_04_000001_doc_lernweb.php` | CI so schema |
-| 2 | B1: lớp thuần tính điểm theo bảng tiêu chí, chấm biểu mẫu, chấm viết lại | `app/Support/Viet/{BangTieuChi,ChamBieuMau}.php` (mới) | | `tests/Unit/BangTieuChiTest.php`, `tests/Unit/ChamBieuMauTest.php` (mới) |
-| 3 | B2: nộp bài theo `kind`, API đề viết. **Đẩy lần 1** | `app/Support/Viet/ChamBaiViet.php` (`nop` 43, `baiNop` 119), `DeViet.php` (hằng 20 đến 44, `danhSach` 197, `chiTiet` 218), `BaiVietController.php` (`nop` 46) | | `tests/Feature/BaiVietLernwebTest.php` (mới; helper `taoDeViet` ở `tests/Pest.php`; cách bật AI giả ở `BaiVietNopTest.php`, chỉ mấy dòng đầu) |
-| 4 | C1: gói `viet`: bảng tiêu chí và đề viết | `app/Support/NhapLernweb/{GoiViet,ChuyenDeViet}.php` (mới), `GhiBang.php` (`COT_NGAY` thêm `writing_tasks`), `NhapLernweb.php`, `NguonMacDinh.php`, `Commands/NhapLernweb.php` (tên mục), `tests/fixtures/lernweb/schreiben/Lernweb_Schreiben_A1-C2_v4.json` (mới) | `GoiDoc.php` (cả file, 181 dòng) | `tests/Unit/ChuyenDeVietLernwebTest.php`, `tests/Feature/NhapLernwebVietTest.php` (mới; helper như `NhapLernwebDocTest.php`) |
-| 5 | C2: câu dịch thành bộ bài; workflow; tài liệu nhập. **Đẩy lần 2** | `GoiViet.php`, `.github/workflows/nhap-lernweb.yml`, `docs/nhap-noi-dung.md` | `GoiKhoaHoc.php` dòng 500 đến 560 (cột của `exercise_sets`, `exercises`) | thêm ca vào `NhapLernwebVietTest.php` |
-| 6 | D1: app: kiểu dữ liệu, đề tự do có bảng tiêu chí | `resources/js/app/lib/viet.ts`, `screens/viet/BaiViet.tsx`, `DanhSachViet.tsx`, `i18n/vi.ts`, `en.ts` (cuối nhóm `baiViet`) | | thêm ca vào `screens/viet/BaiViet.test.tsx` |
-| 7 | D2: màn điền biểu mẫu, màn viết lại câu. **Đẩy lần 3** | `screens/viet/{BieuMau,VietLai}.tsx` (mới), `BaiViet.tsx` (chọn màn theo `kind`) | `screens/doc/CauHoiMo.tsx` (ô nhập, khối mẫu) | `screens/viet/BaiVietLernweb.test.tsx` (mới) |
-| 8 | E, F: quản trị; test trình duyệt | `app/Filament/Resources/DeViets/DeVietResource.php` (dòng 61 đến 95, 138 đến 146); `tests/e2e/viet-lernweb.spec.ts` (mới), `.github/scripts/web-checks.sh` (dòng 26), `NguoiHocThuSeeder.php` (dòng 47, 118, 221), `NguoiHocThuSeederTest.php` | `tests/e2e/doc-lernweb.spec.ts` | một ca ở `DeVietQuanTriTest.php` |
-| 9 | Đếm trên dữ liệu thật (mục 7), kiểm chung, tài liệu (mục 8). **Đẩy lần 4**, báo người dùng (mục 9) | | | |
+| 0 ✅ | `git fetch -q origin && git rebase origin/main`. Sửa dòng của mình trong `docs/phoi-hop.md`; ghi một dòng "Yêu cầu" gửi phiên Xoá nội dung: bảng `rubrics` là khung (giữ khi xoá nội dung) | `docs/phoi-hop.md` | | |
+| 1 ✅ | A: migration, `schema.sql`, model | `database/migrations/2027_05_11_000001_viet_lernweb.php` (mới), `database/sql/schema.sql`, `tools/schema/test_compare_schema.py` (dòng 44: 119 → 120), `app/Models/Rubric.php` (mới), `WritingTask.php` (dòng 33, 36) | `2027_05_04_000001_doc_lernweb.php` | CI so schema |
+| 2 ✅ | B1: lớp thuần tính điểm theo bảng tiêu chí, chấm biểu mẫu, chấm viết lại | `app/Support/Viet/{BangTieuChi,ChamBieuMau}.php` (mới) | | `tests/Unit/BangTieuChiTest.php`, `tests/Unit/ChamBieuMauTest.php` (mới) |
+| 3 ✅ | B2: nộp bài theo `kind`, API đề viết. **Đẩy lần 1** | `app/Support/Viet/ChamBaiViet.php` (`nop` 43, `baiNop` 119), `DeViet.php` (hằng 20 đến 44, `danhSach` 197, `chiTiet` 218), `BaiVietController.php` (`nop` 46) | | `tests/Feature/BaiVietLernwebTest.php` (mới; helper `taoDeViet` ở `tests/Pest.php`; cách bật AI giả ở `BaiVietNopTest.php`, chỉ mấy dòng đầu) |
+| 4 ✅ | C1: gói `viet`: bảng tiêu chí và đề viết | `app/Support/NhapLernweb/{GoiViet,ChuyenDeViet}.php` (mới), `GhiBang.php` (`COT_NGAY` thêm `writing_tasks`), `NhapLernweb.php`, `NguonMacDinh.php`, `Commands/NhapLernweb.php` (tên mục), `tests/fixtures/lernweb/schreiben/Lernweb_Schreiben_A1-C2_v4.json` (mới) | `GoiDoc.php` (cả file, 181 dòng) | `tests/Unit/ChuyenDeVietLernwebTest.php`, `tests/Feature/NhapLernwebVietTest.php` (mới; helper như `NhapLernwebDocTest.php`) |
+| 5 ✅ | C2: câu dịch thành bộ bài; workflow; tài liệu nhập. **Đẩy lần 2** | `GoiViet.php`, `.github/workflows/nhap-lernweb.yml`, `docs/nhap-noi-dung.md` | `GoiKhoaHoc.php` dòng 500 đến 560 (cột của `exercise_sets`, `exercises`) | thêm ca vào `NhapLernwebVietTest.php` |
+| 6 ✅ | D1: app: kiểu dữ liệu, đề tự do có bảng tiêu chí | `resources/js/app/lib/viet.ts`, `screens/viet/BaiViet.tsx`, `DanhSachViet.tsx`, `i18n/vi.ts`, `en.ts` (cuối nhóm `baiViet`) | | thêm ca vào `screens/viet/BaiViet.test.tsx` |
+| 7 ✅ | D2: màn điền biểu mẫu, màn viết lại câu. **Đẩy lần 3** | `screens/viet/{BieuMau,VietLai}.tsx` (mới), `BaiViet.tsx` (chọn màn theo `kind`) | `screens/doc/CauHoiMo.tsx` (ô nhập, khối mẫu) | `screens/viet/BaiVietLernweb.test.tsx` (mới) |
+| 8 ✅ | E, F: quản trị; test trình duyệt | `app/Filament/Resources/DeViets/DeVietResource.php` (dòng 61 đến 95, 138 đến 146); `tests/e2e/viet-lernweb.spec.ts` (mới), `.github/scripts/web-checks.sh` (dòng 26), `NguoiHocThuSeeder.php` (dòng 47, 118, 221), `NguoiHocThuSeederTest.php` | `tests/e2e/doc-lernweb.spec.ts` | một ca ở `DeVietQuanTriTest.php` |
+| 9 ✅ | Đếm trên dữ liệu thật (mục 7), kiểm chung, tài liệu (mục 8). **Đẩy lần 4**, báo người dùng (mục 9) | | | |
 
 **Không làm đợt này:** 90 bộ đề ghép (`mock_sets`) và quy đổi điểm theo chứng chỉ (đợt 8); trang quản trị để tạo, sửa bảng tiêu chí (chỉ nhập bằng lệnh); AI kiểm nghĩa câu viết lại; AI chấm câu dịch; `source_registry` của gói; file nhập JSON `lernbuch-import` nhận `kind`, bảng tiêu chí (đợt 1b); âm thanh; đưa lên `main`.
 
@@ -211,4 +211,14 @@ File đã nằm sẵn ở `/mnt/user-data/uploads/DU LIEU WEB/Schreiben_viết/d
 
 ## Ghi chú khi làm
 
-(Opus ghi ở đây những chỗ làm khác file này và lý do.)
+Xong 18/12 trên nhánh `work/du-lieu-de-en`, chưa lên `main`.
+
+- Lượt 2 của gói `viet` ghi mọi thứ trong một transaction (bảng tiêu chí, đề, bộ dịch, câu dịch): lỗi giữa chừng thì không còn gì nửa vời.
+- `writing_tasks.criteria` của đề `free` nhập vào giữ tiêu chí của bảng **chưa tách** theo ý (`per_point`), điểm tối đa là số nguyên (làm tròn lên); máy chủ chấm luôn theo `rubrics`. Đề `form`, `rewrite` giữ một tiêu chí `points` cho đủ cột.
+- Khách (chưa đăng nhập) nộp đề biểu mẫu nhận 403 sau bước kiểm dữ liệu, như đề tự do.
+- `ChamBaiViet::luot()` không đếm bài của đề `form`, `rewrite` vào lượt AI.
+- Đề `rewrite` bắt buộc đủ câu trả lời không rỗng ngay ở bước kiểm (422 `items`), không chấm nửa bài.
+- App: hai màn mới dùng chung khung `screens/viet/ChungDeLe.tsx` (về danh sách, đề bài, dòng "không dùng lượt AI"). Màn viết lại câu khoá ô trả lời khi đã mở câu mẫu; "Làm lại" xoá trắng.
+- Quản trị: ô "Kiểu đề" chỉ xem (đề tạo tay luôn là `free`, mặc định của cột); ô tiêu chí chỉ bắt buộc khi đề `free` không có bảng tiêu chí; ô các câu, các ô biểu mẫu chỉ xem. Đề có bảng mà ô tiêu chí trống thì lưu `[]`.
+- Tài khoản thử 41 được gói Premium cấp tay (đề nhập có `access_tier = 2`).
+- Đếm trên dữ liệu thật khớp đủ các số ở mục 7, 0 lỗi; mọi bảng dùng cho đề `free` ở bậc cao nhất đúng `max_points`.
