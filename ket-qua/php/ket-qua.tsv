@@ -1749,7 +1749,7 @@ dat	pest	-	tests/Feature/NhapLernwebKhoaHocTest.php	người học: trang bài n
 dat	pest	-	tests/Feature/NhapLernwebNgheTest.php	chưa nhập khoá học: mã 2, không ghi gì
 dat	pest	-	tests/Feature/NhapLernwebNgheTest.php	chạy thử: đếm bài, lượt, câu, người nói, nối; không ghi dòng nào
 dat	pest	-	tests/Feature/NhapLernwebNgheTest.php	ghi: hai bài nháp đúng tên, cấp, nguồn, câu; khối và bộ câu hỏi nghe nối bài; chạy lại không đổi
-hong	pest	-	tests/Feature/NhapLernwebNgheTest.php	thân đổi: đồng bộ câu (thêm, tách câu dài, bỏ lời dẫn), xoá câu thừa cùng tiến độ của nó
+dat	pest	-	tests/Feature/NhapLernwebNgheTest.php	thân đổi: đồng bộ câu (thêm, tách câu dài, bỏ lời dẫn), xoá câu thừa cùng tiến độ của nó
 dat	pest	-	tests/Feature/NhapLernwebNgheTest.php	bài đã có file mà thân đổi: giữ nguyên câu, cảnh báo, mã 0; bài đã xuất bản giữ xuất bản
 dat	pest	-	tests/Feature/NhapLernwebNgheTest.php	khối thân hỏng: lỗi, mã 1, khối khác vẫn ghi
 dat	pest	-	tests/Feature/NhapLernwebNoiTest.php	chạy thử: đếm đủ, không ghi dòng nào
