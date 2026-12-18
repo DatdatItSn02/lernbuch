@@ -1822,7 +1822,7 @@ dat	pest	-	tests/Feature/NhapQuanTriTest.php	file không phải JSON, sai đuôi
 dat	pest	-	tests/Feature/NhapQuanTriTest.php	biên tập viên chỉ có content.edit: không thấy nút Chọn mục, Duyệt, Nhập, Xuất bản, Hoàn tác
 dat	pest	-	tests/Feature/NhapQuanTriTest.php	người duyệt đi hết Chọn mục, Duyệt, Nhập, Xuất bản, Hoàn tác; nút ẩn đúng theo trạng thái; lời hỏi xuất bản ghi số từ thiếu audio
 dat	pest	-	tests/Feature/NhapQuanTriTest.php	trang xem hiện khác biệt cũ → mới của mục sửa, chữ trong file đã thoát HTML
-hong	pest	-	tests/Feature/NhapTiengAnhTest.php	file mẫu tiếng Anh: chạy thử toàn tạo mới; xuất bản ghi đúng tiếng Anh ở mọi bảng; nhập lại thì giữ nguyên
+dat	pest	-	tests/Feature/NhapTiengAnhTest.php	file mẫu tiếng Anh: chạy thử toàn tạo mới; xuất bản ghi đúng tiếng Anh ở mọi bảng; nhập lại thì giữ nguyên
 dat	pest	-	tests/Feature/NhapTiengAnhTest.php	nhập đè tiếng Anh lên thẻ, câu ví dụ, động từ đã có tiếng Việt: không báo xoá tiếng Việt, xuất bản giữ cả hai; hoàn tác về như cũ
 dat	pest	-	tests/Feature/NhapTiengAnhTest.php	bài ngữ pháp và bộ bài tập tiếng Anh cùng slug với bài, bộ tiếng Việt: tạo cái thứ hai, cái tiếng Việt không đổi; câu vào bộ tiếng Anh
 dat	pest	-	tests/Feature/NhapTiengAnhTest.php	file tiếng Anh thiếu tiếng gốc: lượt "Có lỗi" mã base_lang, không ghi gì
