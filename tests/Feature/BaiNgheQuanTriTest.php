@@ -176,12 +176,16 @@ it('Đức–Anh đợt 7a: bài nhập từ khoá học: mã, giọng chỉ xem
     Livewire::test(ListBaiNghes::class)->assertCanSeeTableRecords([$bai])->assertTableColumnExists('code');
 });
 
-it('Đức–Anh đợt 7b: bài giọng máy: xuất bản không cần file; không có lời thoại thì lỗi; đổi sang file vẫn đòi file', function () {
+it('Đức–Anh đợt 7b: bài giọng máy: tạo và xuất bản không cần file; không có lời thoại thì lỗi; đổi sang file vẫn đòi file', function () {
     Livewire::test(CreateBaiNghe::class)
         ->fillForm(['title' => 'Im Café (giọng máy)', 'level' => 1, 'source_id' => $this->nguon, 'kind' => 'tts', 'status' => 'published', 'transcript' => LOI_THOAI_MAU, 'sort' => 1])
         ->call('create')->assertHasNoFormErrors();
     $bai = ListeningClip::query()->sole();
-    expect([$bai->kind, $bai->status, $bai->audio_path, $bai->video_id, $bai->segment_count])->toBe(['tts', 'published', null, null, 3]);
+    expect([$bai->kind, $bai->audio_path, $bai->video_id, $bai->segment_count])->toBe(['tts', null, null, 3]);
+
+    // Xuất bản bài giọng máy không cần file
+    Livewire::test(EditBaiNghe::class, ['record' => $bai->id])->fillForm(['status' => 'published'])->call('save')->assertHasNoFormErrors(['audio_path']);
+    DB::table('listening_clips')->where('id', $bai->id)->update(['status' => 'published']);
 
     Livewire::test(CreateBaiNghe::class)
         ->fillForm(['title' => 'Trống', 'level' => 1, 'source_id' => $this->nguon, 'kind' => 'tts', 'status' => 'published', 'transcript' => ''])
