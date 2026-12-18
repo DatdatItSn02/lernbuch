@@ -29,8 +29,10 @@ function soMauLw(): array
 }
 
 it('chạy thử: sáu gói, nghe chờ khoa-hoc, mã 0, không ghi dòng nào', function () {
-    test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => gocLw()])
-        ->expectsOutputToContain('chờ khoa-hoc')->expectsOutputToContain('✔ Đủ sáu gói')->assertExitCode(0);
+    $ma = Artisan::call('app:nhap-lernweb-tat-ca', ['--goc' => gocLw()]);
+    $ra = Artisan::output();
+
+    expect($ma)->toBe(0, $ra)->and($ra)->toContain('chờ khoa-hoc')->toContain('✔ Đủ sáu gói');
 
     expect(DB::table('reading_texts')->whereNotNull('code')->count())->toBe(0)
         ->and(DB::table('listening_clips')->whereNotNull('code')->count())->toBe(0)
