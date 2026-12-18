@@ -87,10 +87,10 @@ class DeVietResource extends Resource
                             $fail($loi);
                         }
                     }]),
-                Textarea::make('criteria')->label('Bảng tiêu chí')->rows(6)->required(fn (Get $get): bool => blank($get('rubric_id')))->default(DeViet::TIEU_CHI_MAC_DINH)
+                Textarea::make('criteria')->label('Bảng tiêu chí')->rows(6)->required(fn (Get $get): bool => self::canTieuChi($get))->default(DeViet::TIEU_CHI_MAC_DINH)
                     ->helperText('Mỗi dòng: mã | tên | điểm tối đa | mô tả. Mã viết thường không dấu, ví dụ grammar. Đề có bảng tiêu chí của kỳ thi thì AI chấm theo bảng đó.')
                     ->rules([fn (Get $get): Closure => function (string $attribute, mixed $value, Closure $fail) use ($get): void {
-                        if (blank($get('rubric_id')) && ($loi = DeViet::docTieuChi((string) $value)[1]) !== null) {
+                        if (self::canTieuChi($get) && ($loi = DeViet::docTieuChi((string) $value)[1]) !== null) {
                             $fail($loi);
                         }
                     }]),
@@ -99,6 +99,12 @@ class DeVietResource extends Resource
                     ->visible(fn (Get $get): bool => in_array($get('kind'), ['form', 'rewrite'], true)),
             ]),
         ]);
+    }
+
+    /** Ô bảng tiêu chí chỉ bắt buộc với đề viết tự do không dùng bảng tiêu chí của kỳ thi. */
+    private static function canTieuChi(Get $get): bool
+    {
+        return blank($get('rubric_id')) && in_array($get('kind'), [null, '', 'free'], true);
     }
 
     /**
@@ -116,12 +122,12 @@ class DeVietResource extends Resource
         if (array_key_exists('criteria', $data)) {
             [$tc, $loi] = DeViet::docTieuChi((string) $data['criteria']);
 
-            // Đề có bảng tiêu chí của kỳ thi: ô bảng tiêu chí bên dưới không bắt buộc
-            if ($loi !== null && filled($data['rubric_id'] ?? null)) {
-                $tc = [];
+            // Đề có bảng tiêu chí của kỳ thi: ô bảng tiêu chí bên dưới không bắt buộc; đề biểu mẫu, viết lại câu giữ nguyên cột
+            if ($loi === null || filled($data['rubric_id'] ?? null)) {
+                $data['criteria'] = $loi === null ? $tc : [];
+            } else {
+                unset($data['criteria']);
             }
-
-            $data['criteria'] = $tc;
         }
 
         unset($data['items']);

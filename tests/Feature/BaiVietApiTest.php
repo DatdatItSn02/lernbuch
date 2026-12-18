@@ -37,7 +37,7 @@ it('danh sách: chỉ đề đã xuất bản; xếp theo cấp (chưa xếp c�
 
     $ds = $this->getJson('/api/v1/viet')->assertOk()->json('data');
     expect(array_column($ds, 'id'))->toBe([$a1, $a2, $b, $c])
-        ->and($ds[0])->toBe(['id' => $a1, 'title' => 'A1', 'level' => 'A1', 'min_words' => 40, 'attempts' => 2, 'last' => ['score' => 18, 'max' => 20]])
+        ->and($ds[0])->toBe(['id' => $a1, 'title' => 'A1', 'level' => 'A1', 'min_words' => 40, 'max_words' => null, 'kind' => 'free', 'attempts' => 2, 'last' => ['score' => 18, 'max' => 20]])
         ->and($ds[2]['attempts'])->toBe(0)->and($ds[2]['last'])->toBeNull()
         ->and($ds[3]['level'])->toBeNull();
 });
@@ -66,7 +66,7 @@ it('chi tiết: đủ khoá, tổng điểm tối đa, các lần nộp mới nh
     $moi = baiNopMau($this->u->id, $de, 2, 18);
 
     $d = $this->getJson("/api/v1/viet/{$de}")->assertOk()->json('data');
-    expect(array_keys($d))->toBe(['id', 'title', 'level', 'prompt', 'note', 'points', 'min_words', 'criteria', 'max', 'sample', 'submissions', 'latest', 'quota'])
+    expect(array_keys($d))->toBe(['id', 'title', 'level', 'prompt', 'note', 'points', 'min_words', 'max_words', 'kind', 'criteria', 'max', 'sample', 'submissions', 'latest', 'quota'])
         ->and($d['points'])->toBe(['Warum schreiben Sie?', 'Wann ist die Party?'])
         ->and($d['max'])->toBe(20)->and($d['criteria'][0])->toBe(['code' => 'task', 'name' => 'Đúng yêu cầu đề', 'max' => 5, 'desc' => 'Viết đủ các ý của đề, đúng thể loại và người nhận.'])
         ->and($d['sample'])->toBe("Liebe Lena,\nViele Grüße")
