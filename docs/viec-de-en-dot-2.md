@@ -25,7 +25,7 @@ Sau đợt này người dùng nhập được 72 chương, 216 bài ngữ pháp
 | 4 ✅ | D1, D2: khối markdown và thư viện Ngữ pháp tới C2 | `resources/js/app/lib/md.ts`, `components/VanBanMd.tsx` (mới), `components/KhoiNguPhap.tsx` (switch dòng 262), `lib/baiTap.ts` (kiểu `Khoi` dòng 30), `screens/luyenTap/NguPhap.tsx` (dòng 27, 36), `BaiTap.tsx` (dòng 22), `app/Models/GrammarLesson.php` (dòng 27), `resources/views/cong-khai/_khoi.blade.php` | `Bang` trong `KhoiNguPhap.tsx` (dòng 102) để dùng lại lớp CSS | `lib/md.test.ts`, `components/VanBanMd.test.tsx` (mới); một ca ở `CongKhaiNguPhapTest.php` |
 | 5 ✅ | D3: màn chạy bài nhận câu mở, tự chấm, ngữ cảnh. **Đẩy lần 3** | `screens/luyenTap/ChayBai.tsx` (`SauTraLoi` 90, `MotCau` 265, `ChayBai` 462), `LamBai.tsx` (`gui` 64, `tuCau` 87, `LamBai` 109), `lib/baiTap.ts` (`CauBaiTap` quanh dòng 93, `KetQuaGui`), `i18n/vi.ts`, `en.ts` (cuối nhóm `lamBai`) | | `screens/luyenTap/CauMo.test.tsx` (mới; khung chép từ `TiengAnh.test.tsx`) |
 | 6 ✅ | E: quản trị | `app/Filament/Resources/ChuongKhoaHocs/**` (mới), `BoBaiTaps/BoBaiTapResource.php`, `NguPhaps/NguPhapResource.php` (không cần sửa nếu chỉ dựa `LOAI_KHOI`) | `Nguons/NguonResource.php`; ô chỉ đọc `mau_gioi_tu` trong `Thes/TheResource.php` | `tests/Feature/QuanTriKhoaHocTest.php` (mới, ngắn) |
-| 7 | Kiểm chung, tài liệu (mục 7). **Đẩy lần 4**, báo người dùng (mục 8) | | | |
+| 7 ✅ | Kiểm chung, tài liệu (mục 7). **Đẩy lần 4**, báo người dùng (mục 8) | | | |
 
 **Không làm đợt này:** API và màn Khoá học, bảng `user_block_progress`, đánh dấu xong, lọc theo tuyến (đợt 3); âm thanh bài nghe (đợt 7); thư mục `raw_v7/practice/`, bài "transfer", "review_pool" (dữ liệu tự ghi là nháp); file `lernbuch-import` nhận tiếng Anh (đợt 1b); đổi `courses.level_max` hay hằng `CAC_CAP` của app; dịch sang tiếng Việt; test trình duyệt mới (đợt 3 viết cùng màn Khoá học).
 
@@ -287,5 +287,6 @@ Tối đa 7 dòng, tiếng Việt, không thuật ngữ: đã làm gì (người
 - Không chạy `dien-tap`: migration chỉ thêm bảng và hai cột trống, không đổi dữ liệu người học; lệnh nhập lớn chạy thử trên web thật được (chế độ `chay-thu` không ghi).
 - Yêu cầu gửi phiên Xoá nội dung (ba bảng mới vào lệnh xoá) ghi ở mục "Yêu cầu" của `docs/phoi-hop.md`; chưa sửa `XoaNoiDung.php`.
 - `tools/schema/test_compare_schema.py`: số bảng 115 → 118 (ba bảng mới); thêm chỉ mục cho mọi cột `*_id` (luật `test_schema.py`).
+- Đã chạy phần đọc và chuyển đổi của gói trên dữ liệu thật bằng PHP (không database): số khớp mục C4 và C7, 0 lỗi, 0 cảnh báo, 4 MB bộ nhớ.
 - Workflow `windows` chạy trên nhánh `work/**` báo 4 test `AnhNgayNapTest` hỏng trên Windows (ảnh mỗi ngày, không thuộc đợt này).
 
