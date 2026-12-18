@@ -286,5 +286,6 @@ Tối đa 7 dòng, tiếng Việt, không thuật ngữ: đã làm gì (người
 - Trang công khai: khối `md` dùng `Str::markdown` (thoát HTML, chặn link không an toàn); bài nhập có `is_public = 0`.
 - Không chạy `dien-tap`: migration chỉ thêm bảng và hai cột trống, không đổi dữ liệu người học; lệnh nhập lớn chạy thử trên web thật được (chế độ `chay-thu` không ghi).
 - Yêu cầu gửi phiên Xoá nội dung (ba bảng mới vào lệnh xoá) ghi ở mục "Yêu cầu" của `docs/phoi-hop.md`; chưa sửa `XoaNoiDung.php`.
+- `tools/schema/test_compare_schema.py`: số bảng 115 → 118 (ba bảng mới); thêm chỉ mục cho mọi cột `*_id` (luật `test_schema.py`).
 - Workflow `windows` chạy trên nhánh `work/**` báo 4 test `AnhNgayNapTest` hỏng trên Windows (ảnh mỗi ngày, không thuộc đợt này).
 
