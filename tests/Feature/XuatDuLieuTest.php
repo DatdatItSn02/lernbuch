@@ -28,6 +28,7 @@ it('đủ khoá, đúng dạng, không lộ mật khẩu, mã 2FA, IP, endpoint 
     $u = User::factory()->create(['email' => 'xuat@example.com', 'name' => 'Người Xuất']);
     $u->forceFill(['two_factor_secret' => 'bi-mat-2fa', 'remember_token' => 'nho-toi-123'])->save();
     dienDuLieuHoc($u, 'a');
+    DB::table('user_speaking_progress')->insert(['user_id' => $u->id, 'kind' => 'part', 'item_id' => 3, 'attempts' => 0, 'done_at' => 1000, 'updated_at' => 1000]);
 
     $d = taiVe($u);
     $chu = json_encode($d, JSON_UNESCAPED_UNICODE);
@@ -37,6 +38,7 @@ it('đủ khoá, đúng dạng, không lộ mật khẩu, mã 2FA, IP, endpoint 
         ->and($d['user'])->not->toHaveKeys(['id', 'password'])
         ->and(array_keys($d))->toContain(...array_keys(XuatDuLieu::BANG), ...['ai_conversations', 'support_tickets', 'decks', 'social_accounts', 'push_devices'])
         ->and($d['card_progress'][0])->toMatchArray(['card_id' => 900000 + $u->id, 'box' => 2])->not->toHaveKey('user_id')
+        ->and($d['user_speaking_progress'][0])->toMatchArray(['kind' => 'part', 'item_id' => 3, 'done_at' => 1000])->not->toHaveKey('user_id')
         ->and($d['user_card_notes'][0]['note'])->toBe('ghi chú a')
         ->and($d['login_events'][0])->toMatchArray(['event' => 'login', 'user_agent' => 'Trình duyệt a'])->not->toHaveKey('ip')
         ->and($d['user_devices'][0])->not->toHaveKey('last_ip')

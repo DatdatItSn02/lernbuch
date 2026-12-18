@@ -6,7 +6,6 @@ use App\Filament\QuyenNoiDung;
 use App\Filament\Resources\DeNois\Pages\CreateDeNoi;
 use App\Filament\Resources\DeNois\Pages\EditDeNoi;
 use App\Filament\Resources\DeNois\Pages\ListDeNois;
-use App\Filament\Resources\NguPhaps\NguPhapResource;
 use App\Models\SpeakingTask;
 use App\Support\Noi\DeNoi;
 use App\Support\Viet\DeViet;
@@ -60,7 +59,10 @@ class DeNoiResource extends Resource
         return $schema->columns(1)->components([
             Section::make('Đề')->columns(3)->schema([
                 TextInput::make('title')->label('Tiêu đề')->required()->maxLength(DeNoi::TEN_TOI_DA)->columnSpan(2),
-                Select::make('level')->label('Cấp')->options(NguPhapResource::CAP)->placeholder('Chưa xếp cấp'),
+                Select::make('level')->label('Cấp')->options(QuyenNoiDung::CAP)->placeholder('Chưa xếp cấp'),
+                // Đức–Anh đợt 6: kiểu đề chỉ xem; đề tạo ở đây là short (mặc định của cột), đề dài chỉ nhập bằng gói noi
+                Select::make('kind')->label('Kiểu đề')->options(SpeakingTask::KIEU)->default('short')->selectablePlaceholder(false)->disabled()
+                    ->helperText('Đề tạo ở đây là nói ngắn; đề nói dài chỉ nhập bằng gói noi.'),
                 Select::make('source_id')->label('Nguồn')->relationship('nguon', 'name')->placeholder('Chưa có nguồn')
                     ->required(fn (Get $get): bool => $get('status') === 'published')->validationMessages(['required' => 'Đề xuất bản phải có nguồn.'])
                     ->rules([fn (Get $get): Closure => function (string $attribute, mixed $value, Closure $fail) use ($get): void {
@@ -72,6 +74,11 @@ class DeNoiResource extends Resource
                 QuyenNoiDung::oTrangThai()->default('draft')->live(),
                 TextInput::make('sort')->label('Thứ tự')->integer()->default(0)->required()->minValue(-100000)->maxValue(100000),
                 TextInput::make('max_seconds')->label('Số giây tối đa')->integer()->default(DeNoi::GIAY_MAX)->required()->minValue(DeNoi::GIAY_MIN)->maxValue(DeNoi::GIAY_MAX),
+                TextInput::make('min_seconds')->label('Giây gợi ý, ít nhất')->integer()->minValue(1)->maxValue(3600)->visible(fn (Get $get): bool => $get('kind') === 'long'),
+                TextInput::make('long_seconds')->label('Giây gợi ý, nhiều nhất')->integer()->minValue(1)->maxValue(3600)->gte('min_seconds')
+                    ->visible(fn (Get $get): bool => $get('kind') === 'long'),
+                TextInput::make('min_words')->label('Số từ tối thiểu của bản chép')->integer()->minValue(DeNoi::TU_TOI_THIEU)->maxValue(500)
+                    ->visible(fn (Get $get): bool => $get('kind') === 'long'),
             ]),
             Section::make('Nội dung')->schema([
                 Textarea::make('prompt')->label('Đề bài (tiếng Đức)')->rows(5)->required()->maxLength(DeNoi::DE_TOI_DA),
@@ -82,6 +89,7 @@ class DeNoiResource extends Resource
                             $fail($loi);
                         }
                     }]),
+                Textarea::make('sample')->label('Bài nói mẫu (tiếng Đức)')->rows(6)->maxLength(DeViet::MAU_TOI_DA)->visible(fn (Get $get): bool => $get('kind') === 'long'),
             ]),
         ]);
     }
@@ -121,7 +129,8 @@ class DeNoiResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('title')->label('Đề')->searchable()->sortable(),
-                TextColumn::make('level')->label('Cấp')->formatStateUsing(fn (?int $state) => $state !== null ? (NguPhapResource::CAP[$state] ?? (string) $state) : null)->placeholder('—'),
+                TextColumn::make('level')->label('Cấp')->formatStateUsing(fn (?int $state) => $state !== null ? (QuyenNoiDung::CAP[$state] ?? (string) $state) : null)->placeholder('—'),
+                TextColumn::make('kind')->label('Kiểu')->formatStateUsing(fn (string $state) => SpeakingTask::KIEU[$state] ?? $state),
                 TextColumn::make('max_seconds')->label('Số giây'),
                 TextColumn::make('so_luot')->label('Số lượt nói')->state(fn (SpeakingTask $record): int => DB::table('speaking_attempts')
                     ->where('task_id', $record->id)->whereIn('status', ['ok', 'old'])->count()),
@@ -133,7 +142,8 @@ class DeNoiResource extends Resource
             ])
             ->filters([
                 QuyenNoiDung::locGoi(),
-                SelectFilter::make('level')->label('Cấp')->options(NguPhapResource::CAP),
+                SelectFilter::make('level')->label('Cấp')->options(QuyenNoiDung::CAP),
+                SelectFilter::make('kind')->label('Kiểu')->options(SpeakingTask::KIEU),
                 SelectFilter::make('status')->label('Trạng thái')->options(QuyenNoiDung::TRANG_THAI),
             ])
             ->defaultSort('sort')

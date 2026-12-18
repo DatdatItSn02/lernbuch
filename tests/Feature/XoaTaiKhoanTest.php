@@ -137,6 +137,8 @@ it('xoá hẳn khi tới hạn: dữ liệu học của người này hết, ng�
     $khac = User::factory()->create();
     dienDuLieuHoc($u, 'u');
     dienDuLieuHoc($khac, 'k');
+    // Đức–Anh đợt 6: tiến độ đọc theo và bộ đề nói (BANG_XOA kiểm ở dưới)
+    DB::table('user_speaking_progress')->insert(['user_id' => $u->id, 'kind' => 'sentence', 'item_id' => 5, 'attempts' => 1, 'updated_at' => time()]);
     XoaTaiKhoan::yeuCau($u);
 
     $this->artisan('app:xoa-tai-khoan')->assertSuccessful()->expectsOutputToContain('Đã xoá 0 tài khoản');

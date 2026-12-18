@@ -82,3 +82,24 @@ it('xoá đề: xoá mềm, lượt nói của người học giữ nguyên', fu
     expect(SpeakingTask::withTrashed()->find($de)->trashed())->toBeTrue()
         ->and(DB::table('speaking_attempts')->count())->toBe(1);
 });
+
+it('Đức–Anh đợt 6: đề tạo tay là short; đề dài sửa được bài mẫu, số từ, giữ kind, code, rubric; cột và lọc Kiểu', function () {
+    Livewire::test(CreateDeNoi::class)->fillForm(deNoiDu(['level' => 6]))->call('create')->assertHasNoFormErrors();
+    $ngan = SpeakingTask::query()->sole();
+    expect($ngan->kind)->toBe('short')->and($ngan->level)->toBe(6);
+
+    $dai = DB::table('speaking_tasks')->insertGetId(['code' => 'sprechen-x', 'kind' => 'long', 'lang' => 'de', 'title' => 'Mein Tag', 'prompt' => 'Erzählen Sie.',
+        'max_seconds' => 30, 'min_seconds' => 20, 'long_seconds' => 45, 'min_words' => 12, 'sample' => 'Ich stehe auf.', 'rubric_id' => 7, 'level' => 1,
+        'status' => 'draft', 'sort' => 1001, 'created_at' => time(), 'updated_at' => time()]);
+    Livewire::test(EditDeNoi::class, ['record' => $dai])->assertFormFieldIsDisabled('kind')->assertFormSet(['kind' => 'long', 'sample' => 'Ich stehe auf.'])
+        ->assertFormFieldIsVisible('min_words')
+        ->fillForm(['sample' => 'Ich stehe früh auf.', 'min_words' => 15])->call('save')->assertHasNoFormErrors();
+    expect(DB::table('speaking_tasks')->where('id', $dai)->first())->toMatchObject(['kind' => 'long', 'code' => 'sprechen-x', 'rubric_id' => 7,
+        'sample' => 'Ich stehe früh auf.', 'min_words' => 15]);
+
+    Livewire::test(EditDeNoi::class, ['record' => $dai])->fillForm(['long_seconds' => 10])->call('save')->assertHasFormErrors(['long_seconds']);
+    Livewire::test(EditDeNoi::class, ['record' => $ngan->id])->assertFormFieldIsHidden('sample');
+
+    Livewire::test(ListDeNois::class)->assertTableColumnFormattedStateSet('kind', 'Nói dài', $dai)
+        ->filterTable('kind', 'long')->assertCanSeeTableRecords([SpeakingTask::query()->find($dai)])->assertCanNotSeeTableRecords([$ngan]);
+});

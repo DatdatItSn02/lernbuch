@@ -64,7 +64,7 @@ class DeVietResource extends Resource
                 Select::make('kind')->label('Kiểu đề')->options(WritingTask::KIEU)->default('free')->required()->selectablePlaceholder(false)->live()
                     ->disabled()->helperText('Đề tạo ở đây là viết tự do; biểu mẫu và viết lại câu chỉ nhập bằng gói viet.'),
                 Select::make('rubric_id')->label('Bảng tiêu chí của kỳ thi')->placeholder('Không dùng, chấm theo bảng tiêu chí bên dưới')
-                    ->options(fn (): array => DB::table('rubrics')->whereNull('deleted_at')->orderBy('code')->pluck('code', 'id')->all())->live(),
+                    ->options(fn (): array => DB::table('rubrics')->where('skill', 'write')->whereNull('deleted_at')->orderBy('code')->pluck('code', 'id')->all())->live(),
                 Select::make('source_id')->label('Nguồn')->relationship('nguon', 'name')->placeholder('Chưa có nguồn')
                     ->required(fn (Get $get): bool => $get('status') === 'published')->validationMessages(['required' => 'Đề xuất bản phải có nguồn.'])
                     ->rules([fn (Get $get): Closure => function (string $attribute, mixed $value, Closure $fail) use ($get): void {
