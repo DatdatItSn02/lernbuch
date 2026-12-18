@@ -23,22 +23,36 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property int|null $level
  * @property string $status
  * @property int|null $source_id
+ * @property string|null $code
+ * @property string $kind
+ * @property list<array<string, mixed>>|null $items
+ * @property int|null $max_words
+ * @property int|null $rubric_id
  */
 class WritingTask extends Model
 {
     use GhiNhatKy, SoftDeletes;
 
+    /** Đức–Anh đợt 5: kiểu đề. */
+    public const KIEU = ['free' => 'Viết tự do', 'form' => 'Điền biểu mẫu', 'rewrite' => 'Viết lại câu'];
+
     protected $dateFormat = 'U';
 
-    protected $fillable = ['access_tier', 'title', 'prompt', 'prompt_note', 'points', 'min_words', 'criteria', 'sample', 'level', 'source_id', 'status', 'sort'];
+    protected $fillable = ['access_tier', 'title', 'prompt', 'prompt_note', 'points', 'min_words', 'criteria', 'sample', 'level', 'source_id', 'status', 'sort', 'kind', 'max_words', 'rubric_id'];
 
     /** @return array<string, string> */
     protected function casts(): array
     {
         return [
             'points' => 'array', 'criteria' => 'array', 'level' => 'integer', 'min_words' => 'integer',
-            'sort' => 'integer', 'source_id' => 'integer',
+            'sort' => 'integer', 'source_id' => 'integer', 'items' => 'array', 'max_words' => 'integer', 'rubric_id' => 'integer',
         ];
+    }
+
+    /** @return BelongsTo<Rubric, $this> */
+    public function bangTieuChi(): BelongsTo
+    {
+        return $this->belongsTo(Rubric::class, 'rubric_id');
     }
 
     /** @return BelongsTo<ContentSource, $this> */

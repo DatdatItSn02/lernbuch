@@ -35,7 +35,7 @@ final class DeViet
 
     public const SO_TU_MAX = 500;
 
-    public const BAI_TOI_DA = 2500;
+    public const BAI_TOI_DA = 4000;
 
     public const BAI_TU_TOI_THIEU = 10;
 
@@ -166,6 +166,22 @@ final class DeViet
         return self::thuVien()->where('id', $id)->first() ?? abort(404);
     }
 
+    /** Bảng tiêu chí của đề (Đức–Anh đợt 5); không có hay đã xoá thì null. */
+    public static function bangCua(stdClass $de): ?stdClass
+    {
+        $id = $de->rubric_id ?? null;
+
+        return $id === null ? null : DB::table('rubrics')->where('id', (int) $id)->whereNull('deleted_at')->first();
+    }
+
+    /** @return list<array<string, mixed>> ô biểu mẫu hay câu viết lại của đề (cột items) */
+    public static function cacO(stdClass $de): array
+    {
+        $ds = json_decode((string) ($de->items ?? 'null'), true);
+
+        return is_array($ds) ? array_values(array_filter($ds, 'is_array')) : [];
+    }
+
     /** Bài nộp theo đề của một người, mới nhất trước. */
     public static function cacLan(int $userId, int $deId): Builder
     {
@@ -197,10 +213,10 @@ final class DeViet
     public static function danhSach(User $user): array
     {
         $de = self::thuVien()->orderByRaw('level IS NULL')->orderBy('level')->orderBy('sort')->orderBy('id')
-            ->limit(self::DANH_SACH_TOI_DA)->get(['id', 'title', 'level', 'min_words']);
+            ->limit(self::DANH_SACH_TOI_DA)->get(['id', 'title', 'level', 'min_words', 'max_words', 'kind']);
         $ids = $de->pluck('id')->all();
         $bai = $ids === [] ? collect() : DB::table('writing_submissions')->where('user_id', $user->id)->where('kind', 'exam_writing')
-            ->whereIn('task_id', $ids)->orderByDesc('id')->get(['task_id', 'score', 'score_max'])->groupBy('task_id');
+            ->whereIn('task_id', $ids)->orderByDesc('id')->get(['task_id', 'score', 'score_max', 'score_exact'])->groupBy('task_id');
 
         return $de->map(function (stdClass $d) use ($bai): array {
             $cua = $bai->get($d->id);
@@ -208,8 +224,9 @@ final class DeViet
 
             return [
                 'id' => (int) $d->id, 'title' => (string) $d->title, 'level' => BaiDoc::cap($d->level), 'min_words' => (int) $d->min_words,
+                'max_words' => $d->max_words !== null ? (int) $d->max_words : null, 'kind' => (string) $d->kind,
                 'attempts' => $cua === null ? 0 : $cua->count(),
-                'last' => $moi === null ? null : ['score' => (int) $moi->score, 'max' => (int) $moi->score_max],
+                'last' => $moi === null ? null : ['score' => $moi->score_exact !== null ? ChamBaiViet::so($moi->score_exact) : (int) $moi->score, 'max' => (int) $moi->score_max],
             ];
         })->values()->all();
     }
@@ -218,6 +235,19 @@ final class DeViet
     public static function chiTiet(User $user, stdClass $de): array
     {
         $tieuChi = self::tieuChi($de);
+        $tong = array_sum(array_column($tieuChi, 'max'));
+        // Đức–Anh đợt 5: đề có bảng tiêu chí thì tiêu chí và điểm tối đa lấy từ bảng (đã nhân hệ số)
+        $bang = self::bangCua($de);
+
+        if ($bang !== null) {
+            $he = max(1, (int) $bang->multiplier);
+            $tieuChi = array_map(fn (array $m) => ['code' => $m['code'], 'name' => $m['name'], 'max' => ChamBaiViet::so(($m['levels'][0]['points'] ?? 0) * $he), 'desc' => ''],
+                BangTieuChi::cacMuc(json_decode((string) $bang->criteria, true) ?: [], self::cacY($de)));
+            $tong = (int) $bang->max_points;
+        }
+
+        $kieu = (string) ($de->kind ?? 'free');
+        $o = self::cacO($de);
         $lan = KhachXemThu::la($user) ? collect() : self::cacLan((int) $user->id, (int) $de->id)->get();
         $moi = $lan->first();
 
@@ -225,11 +255,20 @@ final class DeViet
             'id' => (int) $de->id, 'title' => (string) $de->title, 'level' => BaiDoc::cap($de->level),
             'prompt' => (string) $de->prompt, 'note' => $de->prompt_note !== null ? (string) $de->prompt_note : null,
             'points' => self::cacY($de), 'min_words' => (int) $de->min_words,
-            'criteria' => $tieuChi, 'max' => array_sum(array_column($tieuChi, 'max')),
+            'max_words' => ($de->max_words ?? null) !== null ? (int) $de->max_words : null, 'kind' => $kieu,
+            'criteria' => $tieuChi, 'max' => $tong,
+            ...($bang !== null ? ['rubric' => ['code' => (string) $bang->code, 'certificate' => (string) $bang->certificate, 'part' => $bang->part !== null ? (int) $bang->part : null]] : []),
+            // Biểu mẫu: không lộ khoá; viết lại: câu mẫu có sẵn (bài tự học)
+            ...($kieu === 'form' ? ['items' => array_map(fn (array $x) => ['id' => (string) ($x['id'] ?? ''), 'label' => (string) ($x['label'] ?? '')], $o)] : []),
+            ...($kieu === 'rewrite' ? ['items' => array_map(fn (array $x) => [
+                'id' => (string) ($x['id'] ?? ''), 'sentence' => (string) ($x['sentence'] ?? ''), 'keyword' => (string) ($x['keyword'] ?? ''),
+                'sample' => (string) ($x['sample'] ?? ''),
+                'checks' => array_map(fn ($c) => ['id' => (string) ($c['id'] ?? ''), 'desc' => (string) ($c['desc'] ?? '')], is_array($x['checks'] ?? null) ? $x['checks'] : []),
+            ], $o)] : []),
             'sample' => $de->sample !== null ? (string) $de->sample : null,
             'submissions' => $lan->map(fn (stdClass $b) => [
                 'id' => (int) $b->id, 'attempt' => (int) $b->attempt, 'created_at' => (int) $b->created_at,
-                'words' => (int) $b->word_count, 'score' => (int) $b->score, 'max' => (int) $b->score_max,
+                'words' => (int) $b->word_count, 'score' => $b->score_exact !== null ? ChamBaiViet::so($b->score_exact) : (int) $b->score, 'max' => (int) $b->score_max,
             ])->values()->all(),
             'latest' => $moi === null ? null : ChamBaiViet::baiNop($moi),
             'quota' => ChamBaiViet::luot($user),

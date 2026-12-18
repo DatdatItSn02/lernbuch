@@ -14,6 +14,7 @@ use App\Support\Nghe\BaiNghe;
 use App\Support\QuyenLoi;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use InvalidArgumentException;
 use stdClass;
 
 /**
@@ -33,16 +34,34 @@ final class ChamBaiViet
 
         return [
             'limit' => QuyenLoi::so($user, 'writing_daily'),
+            // Đức–Anh đợt 5: đề biểu mẫu, viết lại câu không gọi AI nên không tính lượt
             'used' => DB::table('writing_submissions')->where('user_id', $user->id)->where('kind', 'exam_writing')
-                ->where('created_at', '>=', LapLich::dauNgay($bay, $muiGio))->count(),
+                ->where('created_at', '>=', LapLich::dauNgay($bay, $muiGio))
+                ->whereNotIn('task_id', DB::table('writing_tasks')->where('kind', '!=', 'free')->select('id'))->count(),
             'reset_at' => LapLich::dauNgayMai($bay, $muiGio),
         ];
     }
 
-    /** @return array<string, mixed> bài nộp đã lưu, dạng trả cho API */
-    public static function nop(User $user, stdClass $de, string $chu): array
+    /**
+     * Nộp bài theo kiểu đề (Đức–Anh đợt 5): free gọi AI (theo bảng tiêu chí nếu đề có), form và rewrite chấm tại máy chủ.
+     *
+     * @param  array<string, mixed>  $vao  text (free), fields (form), items (rewrite)
+     * @return array{bai: array<string, mixed>, meta: array<string, mixed>}
+     */
+    public static function nop(User $user, stdClass $de, array $vao): array
     {
         BaiNghe::chanKhach($user);
+
+        return match ((string) ($de->kind ?? 'free')) {
+            'form' => self::nopBieuMau($user, $de, is_array($vao['fields'] ?? null) ? $vao['fields'] : []),
+            'rewrite' => self::nopVietLai($user, $de, is_array($vao['items'] ?? null) ? array_values($vao['items']) : []),
+            default => self::nopTuDo($user, $de, (string) ($vao['text'] ?? '')),
+        };
+    }
+
+    /** @return array{bai: array<string, mixed>, meta: array<string, mixed>} */
+    private static function nopTuDo(User $user, stdClass $de, string $chu): array
+    {
         $chu = BaiDoc::chuanThan($chu);
         $soTu = BaiDoc::soTu($chu);
 
@@ -66,11 +85,15 @@ final class ChamBaiViet
         $tieuChi = DeViet::tieuChi($de);
         $cacY = DeViet::cacY($de);
         $cap = BaiDoc::cap($de->level) ?? TrinhDoAi::cua($user);
+        // Đức–Anh đợt 5: đề có bảng tiêu chí thì AI chọn bậc của từng tiêu chí, máy chủ tính điểm
+        $bang = DeViet::bangCua($de);
+        $muc = $bang !== null ? BangTieuChi::cacMuc(json_decode((string) $bang->criteria, true) ?: [], $cacY) : [];
         $kq = HoiAi::hoiKem($user, self::LOAI_AI, [
             'level' => $cap,
             'task' => (string) $de->prompt,
             'points' => $cacY === [] ? '(không có)' : implode('; ', $cacY),
-            'criteria' => implode("\n", array_map(fn (array $c) => "{$c['code']} | {$c['name']} | tối đa {$c['max']} | {$c['desc']}", $tieuChi)),
+            'criteria' => $bang !== null ? BangTieuChi::dongAi($muc)
+                : implode("\n", array_map(fn (array $c) => "{$c['code']} | {$c['name']} | tối đa {$c['max']} | {$c['desc']}", $tieuChi)),
             'text' => $chu,
         ], 'đề viết #'.$de->id, 'writing_task', (int) $de->id);
 
@@ -82,25 +105,113 @@ final class ChamBaiViet
             $theoMa[$c['code']] ??= $c;
         }
 
-        $chamXong = [];
+        $ketQua = ['errors' => $kq['data']['errors'], 'corrected' => $kq['data']['corrected'], 'summary' => $kq['data']['summary'], 'tips' => $kq['data']['tips']];
 
-        foreach ($tieuChi as $c) {
-            $ai = $theoMa[$c['code']] ?? throw new TuChoiAi('ai_tra_loi_hong', 502);
-            $chamXong[] = ['code' => $c['code'], 'name' => $c['name'], 'max' => $c['max'], 'score' => min($ai['score'], $c['max']), 'comment' => $ai['comment']];
+        if ($bang !== null) {
+            try {
+                $tinh = BangTieuChi::tinh([
+                    'max_points' => (int) $bang->max_points, 'multiplier' => (int) $bang->multiplier,
+                    'zero_rule' => json_decode((string) $bang->zero_rule, true), 'rules' => json_decode((string) $bang->rules, true),
+                ], $muc, array_map(fn (array $c) => (int) $c['score'], $theoMa), $soTu);
+            } catch (InvalidArgumentException) {
+                throw new TuChoiAi('ai_tra_loi_hong', 502);
+            }
+
+            $chamXong = array_map(fn (array $c) => [...$c, 'comment' => (string) ($theoMa[strtolower($c['code'])]['comment'] ?? '')], $tinh['criteria']);
+            $ketQua = ['criteria' => $chamXong, 'zero' => $tinh['zero'], ...$ketQua];
+            $id = self::luu($user, $de, $chu, $ketQua, $tinh['total'], (float) $tinh['max'], $soTu, $kq['request_id'], true);
+        } else {
+            $chamXong = [];
+
+            foreach ($tieuChi as $c) {
+                $ai = $theoMa[$c['code']] ?? throw new TuChoiAi('ai_tra_loi_hong', 502);
+                $chamXong[] = ['code' => $c['code'], 'name' => $c['name'], 'max' => $c['max'], 'score' => min($ai['score'], $c['max']), 'comment' => $ai['comment']];
+            }
+
+            $id = self::luu($user, $de, $chu, ['criteria' => $chamXong, ...$ketQua], (float) array_sum(array_column($chamXong, 'score')),
+                (float) array_sum(array_column($chamXong, 'max')), $soTu, $kq['request_id'], false);
         }
 
-        $ketQua = [
-            'criteria' => $chamXong, 'errors' => $kq['data']['errors'], 'corrected' => $kq['data']['corrected'],
-            'summary' => $kq['data']['summary'], 'tips' => $kq['data']['tips'],
-        ];
+        /** @var stdClass $dong */
+        $dong = DB::table('writing_submissions')->where('id', $id)->first();
 
-        $id = DB::transaction(function () use ($user, $de, $chu, $soTu, $chamXong, $ketQua, $kq): int {
+        return ['bai' => self::baiNop($dong), 'meta' => $kq['meta']];
+    }
+
+    /**
+     * Đề điền biểu mẫu: chấm theo khoá, không AI, không tốn lượt.
+     *
+     * @param  array<mixed>  $giaTri
+     * @return array{bai: array<string, mixed>, meta: array<string, mixed>}
+     */
+    private static function nopBieuMau(User $user, stdClass $de, array $giaTri): array
+    {
+        $o = array_map(fn ($x) => [
+            'id' => (string) ($x['id'] ?? ''), 'label' => (string) ($x['label'] ?? ''), 'key' => (string) ($x['key'] ?? ''),
+            'accept' => array_map('strval', is_array($x['accept'] ?? null) ? $x['accept'] : []),
+        ], DeViet::cacO($de));
+        $kq = ChamBieuMau::cham($o, array_map(fn ($v) => is_string($v) ? $v : '', $giaTri));
+        $chu = implode("\n", array_map(fn (array $f) => "{$f['label']}: {$f['value']}", $kq['fields']));
+        $id = self::luu($user, $de, $chu, ['fields' => $kq['fields']], (float) $kq['score'], (float) $kq['max'], BaiDoc::soTu($chu), null, false);
+
+        /** @var stdClass $dong */
+        $dong = DB::table('writing_submissions')->where('id', $id)->first();
+
+        return ['bai' => self::baiNop($dong), 'meta' => []];
+    }
+
+    /**
+     * Đề viết lại câu: phải đủ mọi câu; điểm theo từ khoá và ô tự kiểm.
+     *
+     * @param  list<mixed>  $vao
+     * @return array{bai: array<string, mixed>, meta: array<string, mixed>}
+     */
+    private static function nopVietLai(User $user, stdClass $de, array $vao): array
+    {
+        $cau = array_map(fn ($x) => [
+            'id' => (string) ($x['id'] ?? ''), 'sentence' => (string) ($x['sentence'] ?? ''), 'keyword' => (string) ($x['keyword'] ?? ''),
+            'sample' => (string) ($x['sample'] ?? ''),
+            'checks' => array_map(fn ($c) => ['id' => (string) ($c['id'] ?? ''), 'desc' => (string) ($c['desc'] ?? '')], is_array($x['checks'] ?? null) ? $x['checks'] : []),
+        ], DeViet::cacO($de));
+        $bai = [];
+
+        foreach ($vao as $x) {
+            if (is_array($x) && is_string($x['id'] ?? null)) {
+                $bai[$x['id']] = ['answer' => is_string($x['answer'] ?? null) ? $x['answer'] : '',
+                    'checks' => array_values(array_filter(is_array($x['checks'] ?? null) ? $x['checks'] : [], 'is_string'))];
+            }
+        }
+
+        foreach ($cau as $c) {
+            if (trim($bai[$c['id']]['answer'] ?? '') === '') {
+                throw ValidationException::withMessages(['items' => __('api.viet_thieu_cau')]);
+            }
+        }
+
+        $kq = ChamBieuMau::chamVietLai($cau, $bai);
+        $chu = implode("\n", array_column($kq['items'], 'answer'));
+        $id = self::luu($user, $de, $chu, ['items' => $kq['items']], (float) $kq['score'], (float) $kq['max'], BaiDoc::soTu($chu), null, false);
+
+        /** @var stdClass $dong */
+        $dong = DB::table('writing_submissions')->where('id', $id)->first();
+
+        return ['bai' => self::baiNop($dong), 'meta' => []];
+    }
+
+    /**
+     * Lưu một lần nộp; giữ LAN_GIU lần gần nhất. $le: ghi score_exact (điểm có nửa điểm).
+     *
+     * @param  array<string, mixed>  $ketQua
+     */
+    private static function luu(User $user, stdClass $de, string $chu, array $ketQua, float $diem, float $toiDa, int $soTu, ?int $yeuCau, bool $le): int
+    {
+        return DB::transaction(function () use ($user, $de, $chu, $ketQua, $diem, $toiDa, $soTu, $yeuCau, $le): int {
             $lan = (int) DeViet::cacLan((int) $user->id, (int) $de->id)->max('attempt');
             $id = (int) DB::table('writing_submissions')->insertGetId([
                 'user_id' => $user->id, 'card_id' => null, 'kind' => 'exam_writing', 'content' => $chu, 'verdict' => null,
-                'result' => json_encode($ketQua, JSON_UNESCAPED_UNICODE), 'ai_request_id' => $kq['request_id'],
+                'result' => json_encode($ketQua, JSON_UNESCAPED_UNICODE), 'ai_request_id' => $yeuCau,
                 'created_at' => now()->getTimestamp(), 'task_id' => $de->id, 'attempt' => $lan + 1,
-                'score' => array_sum(array_column($chamXong, 'score')), 'score_max' => array_sum(array_column($chamXong, 'max')),
+                'score' => (int) round($diem), 'score_max' => (int) round($toiDa), 'score_exact' => $le ? $diem : null,
                 'word_count' => min(65535, $soTu),
             ]);
             $giu = DeViet::cacLan((int) $user->id, (int) $de->id)->limit(DeViet::LAN_GIU)->pluck('id')->all();
@@ -108,11 +219,14 @@ final class ChamBaiViet
 
             return $id;
         });
+    }
 
-        /** @var stdClass $dong */
-        $dong = DB::table('writing_submissions')->where('id', $id)->first();
+    /** Số điểm: nguyên thì trả int, lẻ thì float. */
+    public static function so(float|int|string|null $v): float|int
+    {
+        $f = round((float) $v, 1);
 
-        return ['bai' => self::baiNop($dong), 'meta' => $kq['meta']];
+        return floor($f) == $f ? (int) $f : $f;
     }
 
     /** @return array<string, mixed> */
@@ -123,12 +237,18 @@ final class ChamBaiViet
 
         return [
             'id' => (int) $dong->id, 'attempt' => (int) $dong->attempt, 'created_at' => (int) $dong->created_at,
-            'text' => (string) $dong->content, 'words' => (int) $dong->word_count, 'score' => (int) $dong->score, 'max' => (int) $dong->score_max,
+            'text' => (string) $dong->content, 'words' => (int) $dong->word_count,
+            'score' => ($dong->score_exact ?? null) !== null ? self::so($dong->score_exact) : (int) $dong->score, 'max' => (int) $dong->score_max,
             // MySQL xếp lại khoá của cột JSON: đặt lại thứ tự cho ổn định
             'criteria' => array_map(fn (array $c) => [
-                'code' => (string) ($c['code'] ?? ''), 'name' => (string) ($c['name'] ?? ''), 'max' => (int) ($c['max'] ?? 0),
-                'score' => (int) ($c['score'] ?? 0), 'comment' => (string) ($c['comment'] ?? ''),
+                'code' => (string) ($c['code'] ?? ''), 'name' => (string) ($c['name'] ?? ''), 'max' => self::so($c['max'] ?? 0),
+                'score' => self::so($c['score'] ?? 0), 'comment' => (string) ($c['comment'] ?? ''),
+                ...(isset($c['band']) ? ['band' => (string) $c['band']] : []),
             ], is_array($kq['criteria'] ?? null) ? $kq['criteria'] : []),
+            // Đức–Anh đợt 5: luật 0 điểm, kết quả biểu mẫu, viết lại câu
+            ...(isset($kq['zero']) ? ['zero' => (bool) $kq['zero']] : []),
+            ...(is_array($kq['fields'] ?? null) ? ['fields' => $kq['fields']] : []),
+            ...(is_array($kq['items'] ?? null) ? ['items' => $kq['items']] : []),
             'errors' => array_map(fn (array $l) => ['wrong' => (string) ($l['wrong'] ?? ''), 'right' => (string) ($l['right'] ?? ''), 'why' => (string) ($l['why'] ?? '')],
                 is_array($kq['errors'] ?? null) ? $kq['errors'] : []), 'corrected' => (string) ($kq['corrected'] ?? ''),
             'summary' => (string) ($kq['summary'] ?? ''), 'tips' => $kq['tips'] ?? [],

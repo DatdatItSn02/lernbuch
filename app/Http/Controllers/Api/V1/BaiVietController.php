@@ -46,8 +46,18 @@ class BaiVietController extends Controller
     {
         $user = $this->nguoiDung($request);
         $de = DeViet::lay((int) $id);
-        $hopLe = $request->validate(['text' => ChuNhap::luat(DeViet::BAI_TOI_DA), ...LamDe::LUAT]);
-        $kq = ChamBaiViet::nop($user, $de, ChuNhap::sach((string) $hopLe['text']));
+        // Đức–Anh đợt 5: thân gửi lên theo kiểu đề
+        $kq = match ((string) $de->kind) {
+            'form' => ChamBaiViet::nop($user, $de, $request->validate([
+                'fields' => ['required', 'array', 'max:20'], 'fields.*' => ['nullable', 'string', 'max:200'], ...LamDe::LUAT,
+            ])),
+            'rewrite' => ChamBaiViet::nop($user, $de, $request->validate([
+                'items' => ['required', 'array', 'list', 'max:20'], 'items.*.id' => ['required', 'string', 'max:20'],
+                'items.*.answer' => ['required', 'string', 'max:400'], 'items.*.checks' => ['sometimes', 'array', 'max:5'],
+                'items.*.checks.*' => ['string', 'max:20'], ...LamDe::LUAT,
+            ])),
+            default => ChamBaiViet::nop($user, $de, ['text' => ChuNhap::sach((string) $request->validate(['text' => ChuNhap::luat(DeViet::BAI_TOI_DA), ...LamDe::LUAT])['text'])]),
+        };
         $bai = $kq['bai'];
         $thi = LamDe::ghiNeuCo($request, $user, 'write', (int) $de->id, $bai['score'] / max(1, $bai['max']),
             ['submission_id' => $bai['id'], 'score' => $bai['score'], 'max' => $bai['max']]);

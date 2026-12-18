@@ -57,6 +57,7 @@ return [
     'rut_tu_ngan' => 'This clip is too short to pick vocabulary from.',
     'rut_tu_doi' => 'The suggestions have changed. Pick vocabulary again.',
     'viet_ngan' => 'Your text needs at least :n words.',
+    'viet_thieu_cau' => 'Write every sentence before saving.',
     'viet_chua_sua' => 'Your text is unchanged since the last submission. Revise it, then submit again.',
     'de_luyen_gioi_han' => 'Your plan includes :limit practice tests and you have used them all. You can still retake the tests you have opened.',
     'can_goi' => 'This is part of Premium.',
