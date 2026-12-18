@@ -1,0 +1,5 @@
+workflow: ci  job: web  status: cancelled
+commit: f86280587ba41ddcfac9787a6ac4368479a15ef5  ref: work/du-lieu-de-en  run: 50289796866
+
+
+----- cuối log -----
