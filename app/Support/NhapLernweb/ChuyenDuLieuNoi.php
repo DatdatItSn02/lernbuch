@@ -58,7 +58,7 @@ final class ChuyenDuLieuNoi
             $loi[] = "{$ma}: câu quá ".self::CAU_TOI_DA.' ký tự.';
         }
 
-        if ($loi !== [] || $cap === null) {
+        if ($loi !== []) {
             return ['dong' => null, 'loi' => $loi];
         }
 
@@ -167,7 +167,7 @@ final class ChuyenDuLieuNoi
             $loi[] = "{$ma}: không có bài mẫu.";
         }
 
-        if ($loi !== [] || $cap === null) {
+        if ($loi !== []) {
             return ['dong' => null, 'loi' => $loi];
         }
 

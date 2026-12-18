@@ -10,7 +10,7 @@ use RuntimeException;
  */
 final class NhapLernweb
 {
-    /** @var array<string, class-string<GoiTuVung|GoiKhoaHoc|GoiDoc|GoiViet>> */
+    /** @var array<string, class-string<GoiTuVung|GoiKhoaHoc|GoiDoc|GoiViet|GoiNoi>> */
     public const GOI = ['tu-vung' => GoiTuVung::class, 'khoa-hoc' => GoiKhoaHoc::class, 'doc' => GoiDoc::class, 'viet' => GoiViet::class, 'noi' => GoiNoi::class];
 
     /** @param  array{ghi: bool, ban_nhap: bool, nguon_ma: string|null}  $tuyChon */

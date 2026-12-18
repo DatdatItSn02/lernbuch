@@ -41,8 +41,8 @@ final class ChamNoiDai
         /** @var list<array<string, mixed>> $tc */
         $tc = $bang !== null ? (json_decode((string) $bang->criteria, true) ?: []) : [];
 
-        return array_values(array_map(fn (array $c) => ['code' => (string) ($c['code'] ?? ''), 'name' => (string) ($c['name'] ?? ''),
-            'max' => (int) ($c['max'] ?? 0), 'desc' => (string) ($c['desc'] ?? '')], $tc));
+        return array_map(fn (array $c) => ['code' => (string) ($c['code'] ?? ''), 'name' => (string) ($c['name'] ?? ''),
+            'max' => (int) ($c['max'] ?? 0), 'desc' => (string) ($c['desc'] ?? '')], $tc);
     }
 
     /** @return array{luot: array<string, mixed>, meta: array<string, mixed>} */
@@ -115,6 +115,6 @@ final class ChamNoiDai
 
     private static function sach(string $chu): string
     {
-        return trim((string) preg_replace('/[|\r\n]+/', ' ', $chu));
+        return trim((string) preg_replace('/\s*[|\r\n]+\s*/', ' ', $chu));
     }
 }
