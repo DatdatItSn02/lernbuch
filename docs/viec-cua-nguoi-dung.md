@@ -330,6 +330,11 @@ Nhắn Claude. Việc xoá dữ liệu mẫu trên web chưa làm.
 1. GitHub → Actions → `nhap-lernweb`: `goi` = `khoa-hoc`, `che_do` = `chay-thu`. So số trong báo cáo với `docs/nhap-noi-dung.md` (mục gói `khoa-hoc`): 72 chương, 216 bài ngữ pháp, 720 bộ, 13.479 câu. Không có lỗi thì chạy lại với `ghi`.
 2. Không cần chạy `audio`. Bài ngữ pháp mới hiện ở thư viện Ngữ pháp (lọc C1, C2 có từ đợt này); bài tập của từng bài nằm ở nút "Luyện tập bài này".
 
+## 57. Xem màn Khoá học (sau khi đợt 3 lên web và xong việc 56)
+
+1. Mở `/app/khoa-hoc` trên web thật: 72 chương theo cấp, lọc theo chủ đề; mở một chương, một phần, bấm "Đánh dấu xong", làm một bộ bài tập rồi quay lại thấy khối đã xong. Hôm nay có link "Khoá học: học tiếp …".
+2. Người gói Free học được 12 chương A1; từ A2 trở lên cần Premium. Muốn mở thêm chương nào cho họ thì vào Quản trị → Chương khoá học, đổi "bậc truy cập" của chương đó.
+
 ## Nhắc thêm
 
 - Giao diện đăng nhập trên web thật vẫn đang tắt tạm theo yêu cầu của bạn (khách vào thẳng bằng tài khoản xem thử); bật lại theo mục 10.
