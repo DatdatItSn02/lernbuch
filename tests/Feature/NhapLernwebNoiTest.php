@@ -47,7 +47,8 @@ it('chạy thử: đếm đủ, không ghi dòng nào', function () {
 
     expect($bc['loi'])->toBe([])->and($bc['da_ghi'])->toBeFalse()
         ->and($bc['so'])->toMatchArray(['cau' => 8, 'cau A1' => 5, 'cau B1' => 3, 'nhom_cau' => 3, 'bang_tieu_chi' => 2, 'de_dai' => 2, 'bo_de' => 2, 'phan' => 6,
-            'khoi_de' => 14, 'muc_de' => 23, 'khoi_mau' => 25, 'luot_thoai' => 14, 'cap_hoi_dap' => 9])
+            'khoi_de' => 14, 'muc_de' => 23, 'khoi_mau' => 25, 'luot_thoai' => 14, 'cap_hoi_dap' => 9,
+            'bang_thi_noi' => 2, 'dong_diem_thi_noi' => 8, 'bo_de_co_bang' => 2])
         ->and(DB::table('speaking_sentences')->count())->toBe(0)->and(DB::table('speaking_sets')->count())->toBe(0);
 });
 
@@ -133,4 +134,24 @@ it('lỗi: thiếu file mã 2 và kể tên; JSON hỏng mã 2; phần lệch b�
     $bc = nhapNoiLw(['--ghi' => true]);
     expect(implode("\n", $bc['canh_bao']))->toContain('ghi nháp')
         ->and(DB::table('speaking_sentences')->where('status', 'published')->count())->toBe(0);
+});
+
+it('Đức–Anh đợt 8: bảng điểm thi nói ghi skill speak_exam, bộ đề nối bảng; bảng lỗi thì mã 1, không ghi gì', function () {
+    $bc = nhapNoiLw(['--ghi' => true]);
+    expect($bc['ghi']['bang_thi_noi']['tao'])->toBe(2)->and($bc['ghi']['bang_tieu_chi']['tao'])->toBe(2);
+    $b1 = DB::table('rubrics')->where('code', 'LW-B1-TEST-v1')->first();
+    expect($b1)->toMatchObject(['skill' => 'speak_exam', 'max_points' => 50])
+        ->and(json_decode((string) $b1->rules, true)['scaled_max'])->toBe(100)
+        ->and((int) DB::table('speaking_sets')->where('code', 'lw-sp-goe-b1-01')->value('rubric_id'))->toBe((int) $b1->id);
+
+    DB::table('rubrics')->delete();
+    DB::table('speaking_sets')->delete();
+    $bc = nhapNoiLw(['--ghi' => true], 1, chepMauNoi(function (string $ten, array $d) {
+        if ($ten === 'speaking_exam_rubrics.json') {
+            $d['records'][1]['official_max_points'] = 90;
+        }
+
+        return $d;
+    }));
+    expect(implode("\n", $bc['loi']))->toContain('LW-B1-TEST-v1')->and(DB::table('rubrics')->count())->toBe(0);
 });

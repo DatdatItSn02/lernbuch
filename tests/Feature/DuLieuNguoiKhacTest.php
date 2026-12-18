@@ -59,6 +59,7 @@ const ROUTE_THAM_SO = [
     'POST api/v1/noi/{id}/nop/dai' => ['test', 'NoiDaiApiTest.php', 'lỗi: thiếu giây 422, sai kiểu đề 404 cả hai chiều, chế độ tắt 503, AI hỏng 502, hết lượt 429, khách 403'],
     'GET api/v1/noi/doc-theo/{nhom}' => ['chung', 'nhóm câu đọc theo hệ thống; câu đã đạt lấy của người đang đăng nhập'],
     'GET api/v1/noi/bo-de/{ma}' => ['chung', 'bộ đề nói hệ thống; phần đã luyện lấy của người đang đăng nhập'],
+    'PUT api/v1/noi/bo-de/{ma}/tu-cham' => ['chung', 'ghi tự chấm vào dòng của chính người gọi; bảng điểm là của hệ thống'],
     'PUT api/v1/noi/bo-de/{ma}/phan/{so}/xong' => ['chung', 'ghi phần đã luyện vào dòng của chính người gọi'],
     'POST api/v1/nghe/{id}/tra-loi' => ['test', 'NgheHieuTest.php', 'nghe hiểu: bài nháp, bài riêng của người khác 404; bài không có câu hỏi 422'],
     'GET api/v1/lo-trinh/{id}' => ['test', 'LoTrinhApiTest.php', 'module nháp, đã ẩn, đã xoá, module không còn mục nào hiện được: không có trong bản đồ và 404 ở route có {id}'],

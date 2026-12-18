@@ -23,6 +23,8 @@ final class GoiNoi
     public const TEP = [
         'speaking_sentences.json' => 'content', 'speaking_topics.json' => 'public/data', 'speaking_exams.json' => 'public/data',
         'speaking_long_answers.json' => 'server', 'speaking_long_rubrics.json' => 'server', 'speaking_model_answers.json' => 'server',
+        // Đức–Anh đợt 8: bảng điểm kỳ thi nói (tự chấm bộ đề)
+        'speaking_exam_rubrics.json' => 'server',
     ];
 
     private BaoCao $bc;
@@ -94,6 +96,21 @@ final class GoiNoi
         $cau = $this->theoMa(array_map(fn (array $r, int $i) => ChuyenDuLieuNoi::cau($r, $i), $ds, array_keys($ds)), 'câu');
         unset($ds);
         $bang = $this->theoMa(array_map(fn (array $r) => ChuyenDuLieuNoi::bang($r), $doc('speaking_long_rubrics.json')), 'bảng tiêu chí');
+        $bangThi = [];
+
+        foreach ($doc('speaking_exam_rubrics.json') as $r) {
+            $k = ChuyenDuLieuNoi::bangThi($r);
+            array_push($this->bc->loi, ...$k['loi']);
+            array_push($this->bc->canhBao, ...$k['canh_bao']);
+
+            if ($k['dong'] !== null) {
+                if (isset($bangThi[$k['dong']['code']]) || isset($bang[$k['dong']['code']])) {
+                    $this->bc->loi[] = "{$k['dong']['code']}: mã bảng điểm thi nói trùng.";
+                }
+
+                $bangThi[$k['dong']['code']] = $k['dong'];
+            }
+        }
         $mauDai = [];
 
         foreach ($doc('speaking_long_answers.json') as $r) {
@@ -139,6 +156,9 @@ final class GoiNoi
         }
 
         $this->dem($cau, $bang, $de, $bo, $phan);
+        $this->bc->dem('bang_thi_noi', count($bangThi));
+        $this->bc->dem('dong_diem_thi_noi', array_sum(array_map(fn (array $b) => count(json_decode((string) $b['criteria'], true) ?: []), $bangThi)));
+        $this->bc->dem('bo_de_co_bang', count(array_filter($bo, fn (array $b) => isset($bangThi[$b['rubric_code'] ?? '']))));
 
         if ($this->bc->coLoi() || ! $ghi) {
             return $this->bc;
@@ -146,7 +166,7 @@ final class GoiNoi
 
         // Lượt 2: ghi
         $nguon = NguonMacDinh::bao($maNguon, true) ?? throw new RuntimeException("Không có nguồn mã \"{$maNguon}\".");
-        DB::transaction(fn () => $this->ghi($cau, $bang, $de, $bo, $phan, (int) $nguon['id'], $xuatBan));
+        DB::transaction(fn () => $this->ghi($cau, $bang, $de, $bo, $phan, (int) $nguon['id'], $xuatBan, $bangThi));
         $this->baoKhongConTrongFile(array_keys($cau), array_keys($de), array_keys($bo));
 
         DB::table('audit_logs')->insert([
@@ -238,11 +258,18 @@ final class GoiNoi
      * @param  array<string, array<string, mixed>>  $de
      * @param  array<string, array<string, mixed>>  $bo
      * @param  array<string, list<array<string, mixed>>>  $phan
+     * @param  array<string, array<string, mixed>>  $bangThi
      */
-    private function ghi(array $cau, array $bang, array $de, array $bo, array $phan, int $nguonId, bool $xuatBan): void
+    private function ghi(array $cau, array $bang, array $de, array $bo, array $phan, int $nguonId, bool $xuatBan, array $bangThi = []): void
     {
         $bangId = $this->ghiBang('rubrics', ['code'], array_values($bang), ['criteria', 'zero_rule', 'rules'], 'bang_tieu_chi', $xuatBan);
-        $boId = $this->ghiBang('speaking_sets', ['code'], array_values(array_map(fn (array $b) => [...$b, 'source_id' => $nguonId, 'status' => 'draft'], $bo)),
+        $thiId = $this->ghiBang('rubrics', ['code'], array_values($bangThi), ['criteria', 'zero_rule', 'rules'], 'bang_thi_noi', $xuatBan);
+        $boId = $this->ghiBang('speaking_sets', ['code'], array_values(array_map(function (array $b) use ($nguonId, $thiId) {
+            $ma = $b['rubric_code'] ?? null;
+            unset($b['rubric_code']);
+
+            return [...$b, 'rubric_id' => $ma !== null ? ($thiId[$ma] ?? null) : null, 'source_id' => $nguonId, 'status' => 'draft'];
+        }, $bo)),
             ['meta'], 'bo_de_noi', $xuatBan, true);
 
         $dongPhan = [];

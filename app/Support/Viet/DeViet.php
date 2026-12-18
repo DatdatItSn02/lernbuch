@@ -174,6 +174,27 @@ final class DeViet
         return $id === null ? null : DB::table('rubrics')->where('id', (int) $id)->whereNull('deleted_at')->first();
     }
 
+    /**
+     * Thang mức của kỳ thi (Đức–Anh đợt 8): rules.thresholds {"B1": [15, 20], …} thành [{label, min, max}], min giảm dần.
+     *
+     * @return list<array{label: string, min: float, max: float}>
+     */
+    public static function thangMuc(stdClass $bang): array
+    {
+        $luat = json_decode((string) ($bang->rules ?? 'null'), true);
+        $ra = [];
+
+        foreach (is_array($luat['thresholds'] ?? null) ? $luat['thresholds'] : [] as $ten => $k) {
+            if (is_array($k) && count($k) === 2 && is_numeric($k[0]) && is_numeric($k[1])) {
+                $ra[] = ['label' => str_replace('_', ' ', (string) $ten), 'min' => $k[0] + 0, 'max' => $k[1] + 0];
+            }
+        }
+
+        usort($ra, fn (array $a, array $b) => $b['min'] <=> $a['min']);
+
+        return $ra;
+    }
+
     /** @return list<array<string, mixed>> ô biểu mẫu hay câu viết lại của đề (cột items) */
     public static function cacO(stdClass $de): array
     {
@@ -257,7 +278,8 @@ final class DeViet
             'points' => self::cacY($de), 'min_words' => (int) $de->min_words,
             'max_words' => ($de->max_words ?? null) !== null ? (int) $de->max_words : null, 'kind' => $kieu,
             'criteria' => $tieuChi, 'max' => $tong,
-            ...($bang !== null ? ['rubric' => ['code' => (string) $bang->code, 'certificate' => (string) $bang->certificate, 'part' => $bang->part !== null ? (int) $bang->part : null]] : []),
+            ...($bang !== null ? ['rubric' => ['code' => (string) $bang->code, 'certificate' => (string) $bang->certificate, 'part' => $bang->part !== null ? (int) $bang->part : null,
+                ...(($nguong = self::thangMuc($bang)) !== [] ? ['thresholds' => $nguong] : [])]] : []),
             // Biểu mẫu: không lộ khoá; viết lại: câu mẫu có sẵn (bài tự học)
             ...($kieu === 'form' ? ['items' => array_map(fn (array $x) => ['id' => (string) ($x['id'] ?? ''), 'label' => (string) ($x['label'] ?? '')], $o)] : []),
             ...($kieu === 'rewrite' ? ['items' => array_map(fn (array $x) => [

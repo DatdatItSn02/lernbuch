@@ -115,6 +115,7 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     Route::get('noi/doc-theo/{nhom}', [DocTheoController::class, 'show'])->where('nhom', '[a-z0-9-]{3,40}');
     Route::get('noi/bo-de', [BoDeNoiController::class, 'index']);
     Route::get('noi/bo-de/{ma}', [BoDeNoiController::class, 'show'])->where('ma', '[a-z0-9-]{3,24}');
+    Route::put('noi/bo-de/{ma}/tu-cham', [BoDeNoiController::class, 'tuCham'])->where('ma', '[a-z0-9-]{3,24}')->middleware('throttle:120,1,bo-de-noi');
     Route::put('noi/bo-de/{ma}/phan/{so}/xong', [BoDeNoiController::class, 'xong'])->where(['ma' => '[a-z0-9-]{3,24}', 'so' => '[1-9]'])->middleware('throttle:120,1,bo-de-noi');
     // G5 tuần 9: lộ trình học
     Route::get('goi', [GoiController::class, 'show']);

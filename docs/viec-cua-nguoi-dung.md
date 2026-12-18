@@ -354,10 +354,10 @@ Nhắn Claude. Việc xoá dữ liệu mẫu trên web chưa làm.
 
 ## 60. Nhập gói Nói Đức–Anh (sau khi đợt 6 lên web)
 
-1. Tải sáu file lên máy chủ một lần, từ PowerShell, đứng trong thư mục `Sprechen_nói` của "DU LIEU WEB":
+1. Tải bảy file lên máy chủ một lần, từ PowerShell, đứng trong thư mục `Sprechen_nói` của "DU LIEU WEB":
    `ssh -i "$env:USERPROFILE\.ssh\lernbuch_deploy" lernbuch@ssh-lernbuch.alwaysdata.net "mkdir -p lernbuch/shared/lernweb/sprechen"`
-   `scp -i "$env:USERPROFILE\.ssh\lernbuch_deploy" content\speaking_sentences.json public\data\speaking_topics.json public\data\speaking_exams.json server\speaking_long_answers.json server\speaking_long_rubrics.json server\speaking_model_answers.json lernbuch@ssh-lernbuch.alwaysdata.net:lernbuch/shared/lernweb/sprechen/`
-2. GitHub → Actions → `nhap-lernweb`: `goi` = `noi`, `che_do` = `chay-thu`. So số với `docs/nhap-noi-dung.md` (gói `noi`): 7.000 câu, 60 nhóm, 6 bảng tiêu chí, 150 đề nói dài, 60 bộ đề, 150 phần, 0 lỗi. Rồi chạy lại với `ghi`.
+   `scp -i "$env:USERPROFILE\.ssh\lernbuch_deploy" content\speaking_sentences.json public\data\speaking_topics.json public\data\speaking_exams.json server\speaking_long_answers.json server\speaking_long_rubrics.json server\speaking_model_answers.json server\speaking_exam_rubrics.json lernbuch@ssh-lernbuch.alwaysdata.net:lernbuch/shared/lernweb/sprechen/`
+2. GitHub → Actions → `nhap-lernweb`: `goi` = `noi`, `che_do` = `chay-thu`. So số với `docs/nhap-noi-dung.md` (gói `noi`): 7.000 câu, 60 nhóm, 6 bảng tiêu chí, 6 bảng điểm thi nói, 150 đề nói dài, 60 bộ đề, 150 phần, 0 lỗi. Rồi chạy lại với `ghi`.
 3. Mở `/app/noi`: thử một câu ở "Đọc theo", một đề nói dài (Chrome hoặc Edge, cần AI bật), một bộ đề ở "Bộ đề nói".
 
 ## Nhắc thêm

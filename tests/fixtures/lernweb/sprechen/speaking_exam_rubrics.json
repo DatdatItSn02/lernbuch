@@ -1,0 +1,88 @@
+{
+ "schema_version": "3.0",
+ "records": [
+  {
+   "id": "LW-A1-TEST-v1",
+   "provider": "Goethe",
+   "level": "A1",
+   "source_url": "https://example.test/a1",
+   "criteria_de": [
+    "Aufgabe"
+   ],
+   "official_max_points": 25,
+   "point_rows": [],
+   "raw_multiplier": 1,
+   "scoring_status": "test",
+   "official_pass_rule_en": "Test pass rule A1.",
+   "official_a1_rule_en": "Full, half or zero points per answer.",
+   "grade_description_en": "Test bands."
+  },
+  {
+   "id": "LW-B1-TEST-v1",
+   "provider": "Goethe",
+   "level": "B1",
+   "source_url": "https://example.test/b1",
+   "criteria_de": [
+    "Erfüllung"
+   ],
+   "official_max_points": 100,
+   "raw_multiplier": 2,
+   "point_rows": [
+    {
+     "part": 1,
+     "criterion": "Erfüllung",
+     "points_A_to_E": null,
+     "max_points": 8
+    },
+    {
+     "part": 1,
+     "criterion": "Interaktion",
+     "points_A_to_E": [
+      4,
+      3,
+      2,
+      1,
+      0
+     ]
+    },
+    {
+     "part": 2,
+     "criterion": "Erfüllung",
+     "points_A_to_E": [
+      12,
+      9,
+      6,
+      3,
+      0
+     ]
+    },
+    {
+     "part": 3,
+     "criterion": "Erfüllung",
+     "points_A_to_E": [
+      10,
+      7.5,
+      5,
+      2.5,
+      0
+     ]
+    },
+    {
+     "part": "all",
+     "criterion": "Aussprache",
+     "points_A_to_E": [
+      16,
+      12,
+      8,
+      4,
+      0
+     ]
+    }
+   ],
+   "scoring_status": "test",
+   "official_pass_rule_en": "Test pass rule B1.",
+   "official_a1_rule_en": "x",
+   "grade_description_en": "Test bands A to E."
+  }
+ ]
+}

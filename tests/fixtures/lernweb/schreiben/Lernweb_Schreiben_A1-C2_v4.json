@@ -376,7 +376,45 @@
    "role": "reference_only"
   }
  },
- "mock_sets": [],
+ "mock_sets": [
+  {
+   "id": "GOETHE-A1-MOCK-01",
+   "level": "A1",
+   "certificate": "Goethe-Zertifikat A1",
+   "task_ids": [
+    "GOETHE-A1-NEW-02",
+    "GOETHE-A1-NEW-01"
+   ],
+   "duration_minutes": 20,
+   "max_raw_points": 15,
+   "module_pass_points": null,
+   "reporting_score": {
+    "raw_max": 15,
+    "factor_for_overall_exam": 1.66
+   },
+   "source_type": "assembled_practice",
+   "is_official_exam": false
+  },
+  {
+   "id": "GOETHE-B1-MOCK-01",
+   "level": "B1",
+   "certificate": "Goethe-Zertifikat B1",
+   "task_ids": [
+    "GOETHE-B1-NEW-01"
+   ],
+   "duration_minutes": 60,
+   "max_raw_points": 20,
+   "module_pass_points": 60,
+   "reporting_score": {
+    "raw_max": 20,
+    "scaled_max": 100,
+    "factor": 5,
+    "module_pass_points": 60
+   },
+   "source_type": "assembled_practice",
+   "is_official_exam": false
+  }
+ ],
  "translation_tasks": [
   {
    "id": "TR-A1-001",

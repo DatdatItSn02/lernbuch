@@ -31,6 +31,8 @@ class NhapLernweb extends Command
         // Gói viet (Đức–Anh đợt 5)
         'bang_tieu_chi' => 'Bảng tiêu chí', 'de_viet' => 'Đề viết', 'bo_dich' => 'Bộ dịch', 'cau_dich' => 'Câu dịch',
         // Gói noi (Đức–Anh đợt 6)
+        // Đức–Anh đợt 8
+        'de_luyen' => 'Đề luyện', 'phan_de_luyen' => 'Phần của đề luyện', 'bang_thi_noi' => 'Bảng điểm thi nói',
         'bo_de_noi' => 'Bộ đề nói', 'phan_noi' => 'Phần của bộ đề nói', 'de_noi_dai' => 'Đề nói dài', 'cau_doc_theo' => 'Câu đọc theo',
     ];
 

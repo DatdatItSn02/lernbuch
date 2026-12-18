@@ -4,7 +4,7 @@ name: nhap-lernweb
 # "Nhập dữ liệu Lernweb (Đức–Anh)"). Dữ liệu: nhánh work/raw-lernweb (raw_v7.tar.gz) nếu có, không thì ~/lernbuch/shared/lernweb/lo-trinh/raw_v7 đã tải lên.
 # chay-thu (mặc định): đọc, kiểm, in báo cáo, không ghi gì. ghi: ghi và xuất bản (ban_nhap = co thì ghi nháp).
 # Gói doc: ~/lernbuch/shared/lernweb/lesen/lesen.json; gói viet: ~/lernbuch/shared/lernweb/schreiben/Lernweb_Schreiben*.json;
-# gói noi: sáu file speaking_*.json ở ~/lernbuch/shared/lernweb/sprechen/. Ba gói này người dùng tải lên bằng scp (không qua nhánh công khai).
+# gói noi: bảy file speaking_*.json ở ~/lernbuch/shared/lernweb/sprechen/. Ba gói này người dùng tải lên bằng scp (không qua nhánh công khai).
 # Báo cáo ghi vào nhánh ci-results (latest-nhap-lernweb-nhap-lernweb.txt).
 on:
   workflow_dispatch:
@@ -95,15 +95,15 @@ jobs:
             } | tee /tmp/nhap-lernweb.log
             exit 1
           fi
-      - name: Kiểm sáu file Nói đã tải lên (gói noi)
+      - name: Kiểm bảy file Nói đã tải lên (gói noi)
         if: inputs.goi == 'noi'
         run: |
-          thieu=$(ssh "$SSH_USER@$SSH_HOST" 'cd ~/lernbuch/shared/lernweb/sprechen 2>/dev/null || { echo "(chưa có thư mục)"; exit 0; }; for f in speaking_sentences speaking_topics speaking_exams speaking_long_answers speaking_long_rubrics speaking_model_answers; do [ -f "$f.json" ] || echo "$f.json"; done')
+          thieu=$(ssh "$SSH_USER@$SSH_HOST" 'cd ~/lernbuch/shared/lernweb/sprechen 2>/dev/null || { echo "(chưa có thư mục)"; exit 0; }; for f in speaking_sentences speaking_topics speaking_exams speaking_long_answers speaking_long_rubrics speaking_model_answers speaking_exam_rubrics; do [ -f "$f.json" ] || echo "$f.json"; done')
           if [ -n "$thieu" ]; then
             { echo "✘ Thiếu trong ~/lernbuch/shared/lernweb/sprechen/: $thieu"
               echo "Tải lên một lần từ PowerShell (docs/nhap-noi-dung.md, gói noi), đứng trong thư mục Sprechen_nói:"
               echo '  ssh -i "$env:USERPROFILE\.ssh\lernbuch_deploy" lernbuch@ssh-lernbuch.alwaysdata.net "mkdir -p lernbuch/shared/lernweb/sprechen"'
-              echo '  scp -i "$env:USERPROFILE\.ssh\lernbuch_deploy" content\speaking_sentences.json public\data\speaking_topics.json public\data\speaking_exams.json server\speaking_long_answers.json server\speaking_long_rubrics.json server\speaking_model_answers.json lernbuch@ssh-lernbuch.alwaysdata.net:lernbuch/shared/lernweb/sprechen/'
+              echo '  scp -i "$env:USERPROFILE\.ssh\lernbuch_deploy" content\speaking_sentences.json public\data\speaking_topics.json public\data\speaking_exams.json server\speaking_long_answers.json server\speaking_long_rubrics.json server\speaking_model_answers.json server\speaking_exam_rubrics.json lernbuch@ssh-lernbuch.alwaysdata.net:lernbuch/shared/lernweb/sprechen/'
             } | tee /tmp/nhap-lernweb.log
             exit 1
           fi

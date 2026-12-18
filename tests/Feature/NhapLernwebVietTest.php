@@ -104,3 +104,47 @@ it('lỗi: không có file thì mã 2; JSON hỏng mã 2; một đề trỏ bả
 
     expect(implode("\n", $bc['loi']))->toContain('GOETHE-B1-NEW-01')->and(DB::table('rubrics')->count())->toBe(0);
 });
+
+it('Đức–Anh đợt 8: bộ đề viết thành đề luyện: đếm, ghi, chạy lại, sửa phút, đề lạ; làm trọn đề A1 ra thô 15, quy đổi 25, không kết luận', function () {
+    $bc = nhapVietLw();
+    expect($bc['so'])->toMatchArray(['de_luyen' => 2, 'de_luyen A1' => 1, 'de_luyen B1' => 1, 'phan_de_luyen' => 3]);
+
+    $bc = nhapVietLw(['--ghi' => true]);
+    expect($bc['ghi']['de_luyen']['tao'])->toBe(2)->and($bc['ghi']['phan_de_luyen']['tao'])->toBe(3);
+    $a1 = DB::table('exam_sets')->where('code', 'schreiben-goethe-a1-mock-01')->first();
+    expect($a1)->toMatchObject(['title' => 'Goethe-Zertifikat A1 · Schreiben 01', 'level' => 1, 'minutes' => 20, 'status' => 'published', 'certificate' => 'Goethe-Zertifikat A1'])
+        ->and(json_decode((string) $a1->scoring, true))->toBe(['raw_max' => 15, 'scaled_max' => 25, 'factor' => 1.66, 'pass_points' => null])
+        ->and(DB::table('exam_parts')->where('set_id', $a1->id)->orderBy('sort')->get(['content_id', 'points'])->map(fn ($p) => [(int) $p->content_id, (int) $p->points])->all())
+        ->toBe([[(int) DB::table('writing_tasks')->where('code', 'schreiben-goethe-a1-new-02')->value('id'), 5],
+            [(int) DB::table('writing_tasks')->where('code', 'schreiben-goethe-a1-new-01')->value('id'), 10]]);
+
+    $bc = nhapVietLw(['--ghi' => true]);
+    expect([$bc['ghi']['de_luyen']['tao'], $bc['ghi']['de_luyen']['sua'], $bc['ghi']['phan_de_luyen']['tao'], $bc['ghi']['phan_de_luyen']['sua']])->toBe([0, 0, 0, 0]);
+
+    $bc = nhapVietLw(['--ghi' => true], nguon: chepMauViet(function (array $d) {
+        $d['mock_sets'][1]['duration_minutes'] = 65;
+
+        return $d;
+    }));
+    expect($bc['ghi']['de_luyen'])->toMatchArray(['tao' => 0, 'sua' => 1]);
+
+    $bc = nhapVietLw(['--ghi' => true], 1, chepMauViet(function (array $d) {
+        $d['mock_sets'][0]['task_ids'][] = 'GOETHE-X-NEW-99';
+
+        return $d;
+    }));
+    expect(implode("\n", $bc['loi']))->toContain('GOETHE-X-NEW-99');
+
+    // Làm trọn đề A1 qua API
+    batAi();
+    $this->actingAs(nguoiHocAi());
+    $luot = $this->postJson("/api/v1/de-luyen/{$a1->id}/bat-dau")->assertCreated()->json('data');
+    [$pForm, $pViet] = array_column($luot['parts'], 'id');
+    [$form, $viet] = array_column($luot['parts'], 'content_id');
+    $this->postJson("/api/v1/viet/{$form}/nop", ['fields' => ['1' => 'Peter', '2' => 'Lang', '3' => '5.3.1990', '4' => '030 12345', '5' => 'Bonn'],
+        'exam_attempt' => $luot['id'], 'exam_part' => $pForm])->assertCreated()->assertJsonPath('exam.recorded', true);
+    $this->postJson("/api/v1/viet/{$viet}/nop", ['text' => 'Hallo Tom, ich gehe gern mit dir ins Kino, deshalb treffen wir uns um acht Uhr vor dem Kino.',
+        'exam_attempt' => $luot['id'], 'exam_part' => $pViet])->assertCreated()->assertJsonPath('exam.recorded', true);
+    $kq = $this->postJson("/api/v1/de-luyen/luot/{$luot['id']}/nop")->assertOk()->json('data');
+    expect($kq['score'])->toBe(15)->and($kq['scaled'])->toBe(['score' => 25, 'max' => 25, 'pass_points' => null])->and($kq['passed'])->toBeNull();
+});

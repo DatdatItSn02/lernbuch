@@ -29,4 +29,17 @@ class BoDeNoiController extends Controller
 
         return response()->json(['data' => ['done' => BoDeNoi::danhDau($user, BoDeNoi::lay($user, $ma), (int) $so, (bool) $hopLe['done'])]]);
     }
+
+    /** Đức–Anh đợt 8: tự chấm một nhóm theo bảng điểm kỳ thi (part 0 là nhóm "cả bài"). */
+    public function tuCham(Request $request, string $ma): JsonResponse
+    {
+        $user = $this->nguoiDung($request);
+        $hopLe = $request->validate([
+            'part' => ['required', 'integer', 'min:0', 'max:9'],
+            'ratings' => ['required', 'array', 'max:12'],
+            'ratings.*' => ['required', 'integer', 'min:0', 'max:4'],
+        ]);
+
+        return response()->json(['data' => BoDeNoi::tuCham($user, BoDeNoi::lay($user, $ma), (int) $hopLe['part'], $hopLe['ratings'])]);
+    }
 }

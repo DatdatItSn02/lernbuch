@@ -114,3 +114,14 @@ it('đề viết lại: đủ điểm; thiếu từ khoá thì câu đó 0; thi�
     $this->postJson("/api/v1/viet/{$de}/nop", ['items' => [['id' => '1', 'answer' => 'Mit Verspätung.', 'checks' => []]]])
         ->assertUnprocessable()->assertJsonValidationErrors('items');
 });
+
+it('Đức–Anh đợt 8: bảng có thang mức thì rubric có thresholds xếp min giảm dần, tên bỏ "_"; bảng khác không có khoá này', function () {
+    $bang = taoBang('T-DTZ', baTieuChi(), 30, ['rules' => json_encode(['thresholds' => ['B1' => [15, 20], 'A2' => [7, 14], 'below_A2' => [0, 6], 'hong' => [1]]])]);
+    $de = taoDeViet(['rubric_id' => $bang]);
+    $this->getJson("/api/v1/viet/{$de}")->assertOk()->assertJsonPath('data.rubric.thresholds', [
+        ['label' => 'B1', 'min' => 15, 'max' => 20], ['label' => 'A2', 'min' => 7, 'max' => 14], ['label' => 'below A2', 'min' => 0, 'max' => 6],
+    ]);
+
+    $khac = taoDeViet(['rubric_id' => taoBang('T-X', baTieuChi(), 30)]);
+    expect($this->getJson("/api/v1/viet/{$khac}")->json('data.rubric'))->not->toHaveKey('thresholds');
+});
