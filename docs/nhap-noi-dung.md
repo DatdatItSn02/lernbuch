@@ -109,6 +109,8 @@ Dữ liệu Lernweb của người dùng (thư mục "DU LIEU WEB") nhập bằn
 - Chạy lại không nhân đôi (khoá `lw-v-…`, `lw-x-…` theo `form_id`): thẻ không đổi đếm "giữ nguyên", có đổi thì sửa. Thẻ `lw-*` không còn trong file chỉ được báo, không ẩn. Lệnh nhập Lernbuch cũ (`app:nhap-lernbuch`) không ẩn thẻ, chủ đề `lw-*`.
 - Mã thoát: 0 đạt; 1 lỗi dữ liệu (không ghi gì); 2 tham số sai hay không đọc được thư mục; 3 database từ chối giữa lúc ghi.
 
+**Gói `khoa-hoc` (Đức–Anh đợt 2, `docs/viec-de-en-dot-2.md`):** 72 file `raw_v7/chapters/K*.json` thành khoá học theo chương (dòng `courses` slug `deutsch-a1-c2`; bảng `course_chapters`, `course_sections`, `course_blocks`), 216 bài ngữ pháp tiếng Anh (slug `lw-k01a-grammatik`, chương ngữ pháp mã `A1-K01`) và 720 bộ bài `section = course` (slug `lw-k01-s01-b04`, không hiện ở thư viện Luyện tập, người học vào qua bài ngữ pháp) với 13.479 câu (mã `lw:<item_id>`). Chạy **sau** gói `tu-vung` để chương, phần và khối từ vựng nối với chủ đề `lw-k01…`; chạy trước thì báo cảnh báo, chạy lại sau là nối. Chạy lại an toàn: không nhân đôi; câu, bộ không còn trong file chỉ được báo, không xoá. Không cần chạy `audio`. Số mong đợi trong báo cáo trên dữ liệu ngày 18/12: chương 72, phần 577, bài ngữ pháp 216, bộ 720 (152 có ngữ cảnh, 72 có lời thoại), câu `mc` 6.423, `fill` 4.994, `order` 574, `open` 1.488, câu tự chấm 2.201.
+
 **Trên web thật:**
 
 1. Tải dữ liệu lên một lần, chạy trong PowerShell trên Windows (giữ ngoặc kép vì đường dẫn có dấu cách):

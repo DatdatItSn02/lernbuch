@@ -15,7 +15,56 @@
   {
    "title": "K03A · Im Klassenzimmer — In the classroom",
    "intro": [],
-   "blocks": []
+   "blocks": [
+    {
+     "title": "Grammatik · Grammar",
+     "lines": [
+      "",
+      "**1. Der Artikel.** der, die, das."
+     ],
+     "exercises": [],
+     "block_id": "K03.S01.B00"
+    },
+    {
+     "title": "Übungen · Exercises",
+     "lines": [
+      ""
+     ],
+     "exercises": [
+      {
+       "id": "Ü1",
+       "type": "gap",
+       "prompt": "Ergänzen Sie. — Complete.",
+       "instruction": "Ergänzen Sie. — Complete.",
+       "group_id": "K03.S01.B01.Ü1",
+       "context_markdown": "",
+       "block_context_markdown": "",
+       "lines": [
+        ""
+       ],
+       "source_block_ids": [],
+       "available_input_block_ids": [],
+       "items": [
+        {
+         "n": 1,
+         "q": "___ Tisch",
+         "a": "der",
+         "item_id": "K03.S01.B01.Ü1.01",
+         "answer_spec": {
+          "mode": "exact_candidates_with_manual_fallback",
+          "candidates": [
+           "der"
+          ],
+          "original": "der",
+          "review_status": "pending_independent_review"
+         }
+        }
+       ]
+      }
+     ],
+     "block_id": "K03.S01.B01"
+    }
+   ]
   },
   {
    "title": "Aussprache · Pronunciation",

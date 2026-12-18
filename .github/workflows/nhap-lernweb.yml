@@ -10,7 +10,7 @@ on:
       goi:
         description: 'Gói dữ liệu'
         type: choice
-        options: [tu-vung]
+        options: [tu-vung, khoa-hoc]
         default: tu-vung
       che_do:
         description: 'chay-thu: chỉ kiểm; ghi: ghi vào database của web thật'

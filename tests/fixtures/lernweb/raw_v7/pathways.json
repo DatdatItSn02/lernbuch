@@ -1,0 +1,27 @@
+{
+ "routes": [
+  {
+   "id": "R01",
+   "theme": "Erste Kontakte",
+   "steps": [
+    {
+     "chapter": "K01",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "id": "R02",
+   "theme": "Dinge",
+   "steps": [
+    {
+     "chapter": "K01"
+    },
+    {
+     "chapter": "K03"
+    }
+   ]
+  }
+ ],
+ "units": {}
+}

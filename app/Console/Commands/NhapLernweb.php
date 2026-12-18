@@ -23,6 +23,9 @@ class NhapLernweb extends Command
 
     private const TEN = [
         'the' => 'Thẻ', 'chu_de_tang_1' => 'Chủ đề: cấp', 'chu_de_tang_2' => 'Chủ đề: chương, gói từ thêm', 'chu_de_tang_3' => 'Chủ đề: bài',
+        // Gói khoa-hoc (Đức–Anh đợt 2)
+        'khoa_hoc' => 'Khoá học', 'chuong_ngu_phap' => 'Chương ngữ pháp', 'chuong' => 'Chương khoá học', 'bai_ngu_phap' => 'Bài ngữ pháp',
+        'phan' => 'Phần', 'bo' => 'Bộ bài', 'cau' => 'Câu bài tập', 'khoi' => 'Khối',
     ];
 
     public function handle(): int
@@ -58,11 +61,29 @@ class NhapLernweb extends Command
     {
         $so = fn (int $n) => number_format($n, 0, ',', '.');
         $this->line("Gói {$bc->goi}: {$bc->thuMuc}");
+
+        if ($bc->goi !== 'tu-vung') {
+            // Gói khoa-hoc: in mọi số đếm theo tên
+            $this->line('Đọc được: '.implode(' · ', array_map(fn ($k, $n) => "{$k} ".$so($n), array_keys($bc->so), $bc->so)));
+        } else {
+            $this->inSoTuVung($bc, $so);
+        }
+
+        $this->inPhanChung($bc, $so);
+    }
+
+    /** @param  callable(int): string  $so */
+    private function inSoTuVung(BaoCao $bc, callable $so): void
+    {
         $this->line('Bản ghi đọc được: '.$so($bc->so['doc'] ?? 0).', chủ đề nhỏ: '.$so($bc->so['chu_de_nho'] ?? 0));
         $cap = array_filter($bc->so, fn ($k) => str_starts_with((string) $k, 'cap '), ARRAY_FILTER_USE_KEY);
         ksort($cap);
         $this->line('  theo cấp: '.implode(' · ', array_map(fn ($k, $n) => substr($k, 4).' '.$so($n), array_keys($cap), $cap)));
+    }
 
+    /** @param  callable(int): string  $so */
+    private function inPhanChung(BaoCao $bc, callable $so): void
+    {
         foreach ($bc->nguon as $n) {
             $this->line("Nguồn: {$n}");
         }
