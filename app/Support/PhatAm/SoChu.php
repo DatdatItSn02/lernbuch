@@ -39,6 +39,55 @@ final class SoChu
         return $ra;
     }
 
+    /** Đức–Anh đợt 6: số từ nghe được xét tối đa khi so theo thứ tự. */
+    public const NGHE_TOI_DA = 200;
+
+    /**
+     * Đức–Anh đợt 6 (câu đọc theo): so theo thứ tự bằng dãy con chung dài nhất, mỗi từ nghe được chỉ ghép một lần, nói thừa
+     * không trừ. Cách tách và chuẩn chữ như so(); khác so() ở chỗ không ghép tham lam (câu có từ lặp không nhảy cóc).
+     *
+     * @return list<array{word: string, heard: bool}>
+     */
+    public static function soThuTu(string $cauMau, string $ngheDuoc): array
+    {
+        $nghe = array_slice(self::cacTu($ngheDuoc), 0, self::NGHE_TOI_DA);
+        $mau = [];
+
+        foreach (preg_split('/\s+/u', trim($cauMau), -1, PREG_SPLIT_NO_EMPTY) ?: [] as $goc) {
+            $sach = self::cacTu($goc);
+
+            if ($sach !== []) {
+                $mau[] = ['word' => trim($goc, " \t.,!?;:\"'()«»„“”"), 'key' => $sach[0]];
+            }
+        }
+
+        $a = count($mau);
+        $b = count($nghe);
+        $dp = array_fill(0, $a + 1, array_fill(0, $b + 1, 0));
+
+        for ($i = 1; $i <= $a; $i++) {
+            for ($j = 1; $j <= $b; $j++) {
+                $dp[$i][$j] = $mau[$i - 1]['key'] === $nghe[$j - 1] ? $dp[$i - 1][$j - 1] + 1 : max($dp[$i - 1][$j], $dp[$i][$j - 1]);
+            }
+        }
+
+        $khop = [];
+
+        for ($i = $a, $j = $b; $i > 0 && $j > 0;) {
+            if ($mau[$i - 1]['key'] === $nghe[$j - 1]) {
+                $khop[$i - 1] = true;
+                $i--;
+                $j--;
+            } elseif ($dp[$i - 1][$j] >= $dp[$i][$j - 1]) {
+                $i--;
+            } else {
+                $j--;
+            }
+        }
+
+        return array_map(fn (int $k, array $m) => ['word' => $m['word'], 'heard' => isset($khop[$k])], array_keys($mau), $mau);
+    }
+
     public static function rong(string $ngheDuoc): bool
     {
         return self::cacTu($ngheDuoc) === [];

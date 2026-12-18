@@ -9,9 +9,11 @@ use App\Http\Controllers\Api\V1\BaiNoiController;
 use App\Http\Controllers\Api\V1\BaiTapController;
 use App\Http\Controllers\Api\V1\BaiVietController;
 use App\Http\Controllers\Api\V1\BaoLoiController;
+use App\Http\Controllers\Api\V1\BoDeNoiController;
 use App\Http\Controllers\Api\V1\BoTheController;
 use App\Http\Controllers\Api\V1\CaiDatController;
 use App\Http\Controllers\Api\V1\DeLuyenController;
+use App\Http\Controllers\Api\V1\DocTheoController;
 use App\Http\Controllers\Api\V1\DonController;
 use App\Http\Controllers\Api\V1\DongTuController;
 use App\Http\Controllers\Api\V1\GoiController;
@@ -107,6 +109,13 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     Route::get('noi/{id}/luot/{luot}', [BaiNoiController::class, 'luot'])->whereNumber('id')->whereNumber('luot')->middleware('goi:speak');
     Route::post('noi/{id}/nop', [BaiNoiController::class, 'nop'])->whereNumber('id')->middleware(['throttle:10,1,noi', 'goi:speak']);
     Route::post('noi/{id}/nop/du-phong', [BaiNoiController::class, 'nopDuPhong'])->whereNumber('id')->middleware(['throttle:10,1,noi', 'goi:speak']);
+    // Đức–Anh đợt 6: bài nói dài, câu đọc theo, bộ đề nói
+    Route::post('noi/{id}/nop/dai', [BaiNoiController::class, 'nopDai'])->whereNumber('id')->middleware(['throttle:10,1,noi', 'goi:speak']);
+    Route::get('noi/doc-theo', [DocTheoController::class, 'index']);
+    Route::get('noi/doc-theo/{nhom}', [DocTheoController::class, 'show'])->where('nhom', '[a-z0-9-]{3,40}');
+    Route::get('noi/bo-de', [BoDeNoiController::class, 'index']);
+    Route::get('noi/bo-de/{ma}', [BoDeNoiController::class, 'show'])->where('ma', '[a-z0-9-]{3,24}');
+    Route::put('noi/bo-de/{ma}/phan/{so}/xong', [BoDeNoiController::class, 'xong'])->where(['ma' => '[a-z0-9-]{3,24}', 'so' => '[1-9]'])->middleware('throttle:120,1,bo-de-noi');
     // G5 tuần 9: lộ trình học
     Route::get('goi', [GoiController::class, 'show']);
     Route::post('goi/dung-thu', [GoiController::class, 'dungThu'])->middleware('throttle:5,1,dung-thu');

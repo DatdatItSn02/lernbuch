@@ -1178,6 +1178,14 @@ CREATE TABLE speaking_tasks (
   prompt_note   VARCHAR(1000) NULL COMMENT 'giải thích đề bằng tiếng Việt',
   points        JSON NULL COMMENT 'các ý nên nói, tối đa 6',
   max_seconds   TINYINT UNSIGNED NOT NULL DEFAULT 30 COMMENT 'số giây nói tối đa, 10–30',
+  code          VARCHAR(40) CHARACTER SET ascii COLLATE ascii_bin NULL COMMENT 'mã nhập, vd sprechen-lw-sp-goe-a1-01-long-01',
+  kind          VARCHAR(8) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'short' COMMENT 'short, long',
+  min_seconds   SMALLINT UNSIGNED NULL COMMENT 'đề dài: thời lượng gợi ý',
+  long_seconds  SMALLINT UNSIGNED NULL,
+  min_words     SMALLINT UNSIGNED NULL COMMENT 'đề dài: số từ tối thiểu của bản chép',
+  sample        TEXT NULL COMMENT 'bài nói mẫu, tiếng Đức',
+  rubric_id     SMALLINT UNSIGNED NULL,
+  set_id        INT UNSIGNED NULL COMMENT 'bộ đề nói cùng chủ đề',
   level         TINYINT UNSIGNED NULL COMMENT '1–6 = A1–C2',
   access_tier   TINYINT UNSIGNED NOT NULL DEFAULT 2 COMMENT 'như grammar_lessons',
   status        VARCHAR(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'draft' COMMENT 'draft, published, archived',
@@ -1191,7 +1199,10 @@ CREATE TABLE speaking_tasks (
   deleted_at    INT UNSIGNED NULL,
   deleted_by    BIGINT UNSIGNED NULL,
   PRIMARY KEY (id),
+  UNIQUE KEY uq_stasks_code (code),
   KEY ix_stasks_browse (status, level, sort),
+  KEY ix_stasks_rubric (rubric_id),
+  KEY ix_stasks_set (set_id),
   KEY ix_stasks_source (source_id),
   KEY ix_stasks_created_by (created_by),
   KEY ix_stasks_updated_by (updated_by),
@@ -1462,6 +1473,7 @@ CREATE TABLE pronunciation_attempts (
   user_id             BIGINT UNSIGNED NOT NULL,
   card_id             BIGINT UNSIGNED NULL,
   example_id          BIGINT UNSIGNED NULL,
+  sentence_id         BIGINT UNSIGNED NULL COMMENT 'câu đọc theo',
   lang                VARCHAR(10) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'de-DE',
   reference_text      VARCHAR(600) NOT NULL COMMENT 'câu hoặc từ phải đọc',
   provider            VARCHAR(12) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT 'azure, browser',
@@ -1476,7 +1488,8 @@ CREATE TABLE pronunciation_attempts (
   PRIMARY KEY (id),
   KEY ix_pron_user (user_id, created_at),
   KEY ix_pron_card (card_id),
-  KEY ix_pron_example (example_id)
+  KEY ix_pron_example (example_id),
+  KEY ix_pron_sentence (sentence_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Lượt chấm phát âm; không giữ file ghi âm';
 
 -- =====================================================================
@@ -2397,3 +2410,98 @@ CREATE TABLE rubrics (
   KEY ix_rubrics_updated_by (updated_by),
   KEY ix_rubrics_deleted_by (deleted_by)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Bảng tiêu chí chấm theo chứng chỉ';
+
+CREATE TABLE speaking_sentences (
+  id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  code          VARCHAR(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT 'LW-REP-A1-001-01',
+  lang          VARCHAR(8) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'de',
+  level         TINYINT UNSIGNED NOT NULL COMMENT '1–6 = A1–C2',
+  group_key     VARCHAR(40) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT 'cấp và chủ đề, vd a1-daily-life',
+  topic         VARCHAR(60) NOT NULL COMMENT 'tên chủ đề, tiếng Anh',
+  grammar       VARCHAR(60) NULL,
+  family        VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NULL,
+  text          VARCHAR(300) NOT NULL COMMENT 'câu tiếng Đức',
+  meaning_en    VARCHAR(400) NOT NULL,
+  audio_path    VARCHAR(160) CHARACTER SET ascii COLLATE ascii_bin NULL COMMENT 'file giọng đọc, để trống tới khi người dùng chọn giọng',
+  access_tier   TINYINT UNSIGNED NOT NULL DEFAULT 2,
+  status        VARCHAR(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'draft',
+  source_id     SMALLINT UNSIGNED NULL,
+  sort          INT NOT NULL DEFAULT 0,
+  published_at  INT UNSIGNED NULL,
+  created_at    INT UNSIGNED NULL,
+  created_by    BIGINT UNSIGNED NULL,
+  updated_at    INT UNSIGNED NULL,
+  updated_by    BIGINT UNSIGNED NULL,
+  deleted_at    INT UNSIGNED NULL,
+  deleted_by    BIGINT UNSIGNED NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_ssent_code (code),
+  KEY ix_ssent_group (status, group_key, sort),
+  KEY ix_ssent_source (source_id),
+  KEY ix_ssent_created_by (created_by),
+  KEY ix_ssent_updated_by (updated_by),
+  KEY ix_ssent_deleted_by (deleted_by)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Câu đọc theo';
+
+CREATE TABLE speaking_sets (
+  id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  code          VARCHAR(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT 'lw-sp-goe-a1-01',
+  lang          VARCHAR(8) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'de',
+  title         VARCHAR(160) NOT NULL,
+  certificate   VARCHAR(120) NOT NULL,
+  level         TINYINT UNSIGNED NULL COMMENT '1–6 = A1–C2',
+  meta          JSON NULL COMMENT '{prep_minutes, exam_minutes, mode, format}',
+  access_tier   TINYINT UNSIGNED NOT NULL DEFAULT 2,
+  status        VARCHAR(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'draft',
+  source_id     SMALLINT UNSIGNED NULL,
+  sort          INT NOT NULL DEFAULT 0,
+  published_at  INT UNSIGNED NULL,
+  created_at    INT UNSIGNED NULL,
+  created_by    BIGINT UNSIGNED NULL,
+  updated_at    INT UNSIGNED NULL,
+  updated_by    BIGINT UNSIGNED NULL,
+  deleted_at    INT UNSIGNED NULL,
+  deleted_by    BIGINT UNSIGNED NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_ssets_code (code),
+  KEY ix_ssets_browse (status, level, sort),
+  KEY ix_ssets_source (source_id),
+  KEY ix_ssets_created_by (created_by),
+  KEY ix_ssets_updated_by (updated_by),
+  KEY ix_ssets_deleted_by (deleted_by)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Bộ đề nói';
+
+CREATE TABLE speaking_parts (
+  id              INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  set_id          INT UNSIGNED NOT NULL,
+  part            TINYINT UNSIGNED NOT NULL,
+  type            VARCHAR(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT 'self_introduction, presentation, discussion…',
+  title           VARCHAR(160) NOT NULL,
+  instructions    TEXT NOT NULL,
+  target_minutes  TINYINT UNSIGNED NULL,
+  content         JSON NOT NULL COMMENT 'khối đề: [{k, l, …}]',
+  sample          JSON NULL COMMENT 'khối bài mẫu',
+  created_at      INT UNSIGNED NULL,
+  created_by      BIGINT UNSIGNED NULL,
+  updated_at      INT UNSIGNED NULL,
+  updated_by      BIGINT UNSIGNED NULL,
+  deleted_at      INT UNSIGNED NULL,
+  deleted_by      BIGINT UNSIGNED NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_sparts (set_id, part),
+  KEY ix_sparts_created_by (created_by),
+  KEY ix_sparts_updated_by (updated_by),
+  KEY ix_sparts_deleted_by (deleted_by)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Phần của bộ đề nói';
+
+CREATE TABLE user_speaking_progress (
+  user_id     BIGINT UNSIGNED NOT NULL,
+  kind        VARCHAR(8) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT 'sentence, part',
+  item_id     BIGINT UNSIGNED NOT NULL,
+  attempts    SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  best        TINYINT UNSIGNED NULL COMMENT 'câu: phần trăm từ khớp cao nhất',
+  done_at     INT UNSIGNED NULL COMMENT 'câu: lần đầu đạt; phần: lúc đánh dấu',
+  updated_at  INT UNSIGNED NOT NULL,
+  PRIMARY KEY (user_id, kind, item_id),
+  KEY ix_usp_item (item_id, kind)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Tiến độ đọc theo và bộ đề nói';

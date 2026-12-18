@@ -64,6 +64,7 @@ return [
     'viet_het_luot' => 'You have used all :limit writing checks for today.',
     'noi_khong_nghe' => 'Could not hear a full sentence. Speak up, say at least one sentence, and try again.',
     'noi_het_luot' => 'You have used all :limit speaking checks for today.',
+    'noi_ngan' => 'The transcript needs at least :n words. Say a bit more, then submit again.',
     'the_rieng_du_so' => 'You already have 1,000 cards of your own. Delete some to write new ones.',
     'nhan_vien_khong_xoa' => 'Staff accounts are removed from the admin panel.',
     'xoa_sai_email' => 'This email does not match your account.',

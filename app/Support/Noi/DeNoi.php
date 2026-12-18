@@ -66,7 +66,7 @@ final class DeNoi
     public static function danhSach(User $user): array
     {
         $de = self::thuVien()->orderByRaw('level IS NULL')->orderBy('level')->orderBy('sort')->orderBy('id')
-            ->limit(self::DANH_SACH_TOI_DA)->get(['id', 'title', 'level', 'max_seconds']);
+            ->limit(self::DANH_SACH_TOI_DA)->get(['id', 'title', 'level', 'max_seconds', 'kind', 'min_seconds', 'long_seconds']);
         $ids = $de->pluck('id')->all();
         $luot = $ids === [] ? collect() : DB::table('speaking_attempts')->where('user_id', $user->id)->where('status', 'ok')
             ->whereIn('task_id', $ids)->orderByDesc('id')->get(['task_id', 'overall_score'])->groupBy('task_id');
@@ -77,6 +77,7 @@ final class DeNoi
 
             return [
                 'id' => (int) $d->id, 'title' => (string) $d->title, 'level' => BaiDoc::cap($d->level), 'max_seconds' => (int) $d->max_seconds,
+                'kind' => (string) $d->kind, 'seconds' => $d->kind === 'long' ? [(int) $d->min_seconds, (int) $d->long_seconds] : null,
                 'attempts' => $cua === null ? 0 : $cua->count(),
                 'last' => $moi === null ? null : ['overall' => (int) $moi->overall_score],
             ];
@@ -99,6 +100,21 @@ final class DeNoi
             'latest' => $moi === null ? null : ChamBaiNoi::luotNoi($moi),
             'quota' => ChamBaiNoi::luot($user),
             'mode' => CheDoPhatAm::cua(),
+            'kind' => (string) $de->kind,
+            // Đức–Anh đợt 6: đề nói dài
+            ...($de->kind === 'long' ? self::phanDai($de) : []),
+        ];
+    }
+
+    /** @return array<string, mixed> */
+    private static function phanDai(stdClass $de): array
+    {
+        $bo = $de->set_id !== null ? BoDeNoi::cacBo()->where('id', (int) $de->set_id)->first(['code', 'title']) : null;
+
+        return [
+            'min_seconds' => (int) $de->min_seconds, 'long_seconds' => (int) $de->long_seconds, 'min_words' => max(self::TU_TOI_THIEU, (int) $de->min_words),
+            'sample' => $de->sample !== null ? (string) $de->sample : null, 'criteria' => ChamNoiDai::tieuChi($de),
+            'set' => $bo !== null ? ['code' => (string) $bo->code, 'title' => (string) $bo->title] : null,
         ];
     }
 }

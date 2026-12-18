@@ -8,6 +8,8 @@ use App\Support\Ai\CaiDatAi;
 use App\Support\Ai\TrangThaiAi;
 use App\Support\Ai\TuChoiAi;
 use App\Support\AmThanh;
+use App\Support\Noi\DiemDocTheo;
+use App\Support\Noi\DocTheo;
 use App\Support\NoiDung;
 use Illuminate\Support\Facades\DB;
 
@@ -18,16 +20,24 @@ use Illuminate\Support\Facades\DB;
 final class ChamPhatAm
 {
     /**
-     * Câu mẫu và ngữ cảnh: thẻ người học xem được, hoặc câu ví dụ của một thẻ như vậy. Không có thì 404.
+     * Câu mẫu và ngữ cảnh: thẻ người học xem được, câu ví dụ của một thẻ như vậy, hoặc câu đọc theo (Đức–Anh đợt 6). Không có
+     * thì 404.
      *
-     * @return array{cau: string, kieu: string, ma: int, card_id: int|null, example_id: int|null}
+     * @return array{cau: string, kieu: string, ma: int, card_id: int|null, example_id: int|null, sentence_id: int|null}
      */
-    public static function cauMau(User $user, ?int $theId, ?int $viDuId): array
+    public static function cauMau(User $user, ?int $theId, ?int $viDuId, ?int $cauId = null): array
     {
+        if ($cauId !== null) {
+            $c = DocTheo::cau($user, $cauId);
+
+            return ['cau' => trim((string) $c->text), 'kieu' => 'speaking_sentence', 'ma' => (int) $c->id, 'card_id' => null, 'example_id' => null,
+                'sentence_id' => (int) $c->id];
+        }
+
         if ($theId !== null) {
             $the = NoiDung::cacThe($user)->where('cards.id', $theId)->first(['cards.id', 'cards.front']) ?? abort(404);
 
-            return ['cau' => AmThanh::chuCanDoc((string) $the->front), 'kieu' => 'card', 'ma' => (int) $the->id, 'card_id' => (int) $the->id, 'example_id' => null];
+            return ['cau' => AmThanh::chuCanDoc((string) $the->front), 'kieu' => 'card', 'ma' => (int) $the->id, 'card_id' => (int) $the->id, 'example_id' => null, 'sentence_id' => null];
         }
 
         $vd = DB::table('card_examples')->where('id', (int) $viDuId)->first(['id', 'card_id', 'sentence']) ?? abort(404);
@@ -36,11 +46,11 @@ final class ChamPhatAm
             abort(404);
         }
 
-        return ['cau' => trim((string) $vd->sentence), 'kieu' => 'card_example', 'ma' => (int) $vd->id, 'card_id' => null, 'example_id' => (int) $vd->id];
+        return ['cau' => trim((string) $vd->sentence), 'kieu' => 'card_example', 'ma' => (int) $vd->id, 'card_id' => null, 'example_id' => (int) $vd->id, 'sentence_id' => null];
     }
 
     /** @return array{data: array<string, mixed>, meta: array<string, mixed>} */
-    public static function cham(User $user, ?int $theId, ?int $viDuId, string $base64): array
+    public static function cham(User $user, ?int $theId, ?int $viDuId, string $base64, ?int $cauId = null): array
     {
         TrangThaiAi::kiem($user, CaiDatAi::tatCa());
         $cheDo = CheDoPhatAm::cua();
@@ -53,7 +63,7 @@ final class ChamPhatAm
             throw new TuChoiAi('phat_am_doi_che_do', 409);
         }
 
-        $mau = self::cauMau($user, $theId, $viDuId);
+        $mau = self::cauMau($user, $theId, $viDuId, $cauId);
         $tt = HanMucPhatAm::trangThai($user);
 
         if (! HanMucPhatAm::conLuot($tt)) {
@@ -74,6 +84,7 @@ final class ChamPhatAm
             'user_id' => $user->id,
             'card_id' => $mau['card_id'],
             'example_id' => $mau['example_id'],
+            'sentence_id' => $mau['sentence_id'],
             'lang' => BoChamAzure::NGON_NGU,
             'reference_text' => mb_substr($mau['cau'], 0, 600),
             'provider' => CheDoPhatAm::AZURE,
@@ -101,6 +112,7 @@ final class ChamPhatAm
                 'completeness' => $kq->dayDu,
                 'words' => $kq->tu,
                 'reference' => $mau['cau'],
+                ...self::dat($user, $mau, $kq->trangThai === KetQuaCham::OK, $kq->tu, CheDoPhatAm::AZURE),
             ],
             'meta' => ['mode' => CheDoPhatAm::AZURE, ...HanMucPhatAm::meta(HanMucPhatAm::trangThai($user))],
         ];
@@ -111,7 +123,7 @@ final class ChamPhatAm
      *
      * @return array{data: array<string, mixed>, meta: array<string, mixed>}
      */
-    public static function duPhong(User $user, ?int $theId, ?int $viDuId, string $ngheDuoc): array
+    public static function duPhong(User $user, ?int $theId, ?int $viDuId, string $ngheDuoc, ?int $cauId = null): array
     {
         TrangThaiAi::kiem($user, CaiDatAi::tatCa());
         $cheDo = CheDoPhatAm::cua();
@@ -124,14 +136,16 @@ final class ChamPhatAm
             throw new TuChoiAi('phat_am_doi_che_do', 409);
         }
 
-        $mau = self::cauMau($user, $theId, $viDuId);
+        $mau = self::cauMau($user, $theId, $viDuId, $cauId);
         $rong = SoChu::rong($ngheDuoc);
-        $tu = SoChu::so($mau['cau'], $ngheDuoc);
+        // Câu đọc theo so theo thứ tự (dãy con chung dài nhất); thẻ và câu ví dụ giữ cách so cũ
+        $tu = $mau['sentence_id'] !== null ? SoChu::soThuTu($mau['cau'], $ngheDuoc) : SoChu::so($mau['cau'], $ngheDuoc);
 
         PronunciationAttempt::query()->create([
             'user_id' => $user->id,
             'card_id' => $mau['card_id'],
             'example_id' => $mau['example_id'],
+            'sentence_id' => $mau['sentence_id'],
             'lang' => BoChamAzure::NGON_NGU,
             'reference_text' => mb_substr($mau['cau'], 0, 600),
             'provider' => CheDoPhatAm::TRINH_DUYET,
@@ -140,9 +154,28 @@ final class ChamPhatAm
         ]);
 
         return [
-            'data' => ['status' => $rong ? KetQuaCham::RONG : KetQuaCham::OK, 'words' => $tu, 'reference' => $mau['cau']],
+            'data' => ['status' => $rong ? KetQuaCham::RONG : KetQuaCham::OK, 'words' => $tu, 'reference' => $mau['cau'],
+                ...self::dat($user, $mau, ! $rong, $tu, CheDoPhatAm::TRINH_DUYET)],
             'meta' => ['mode' => CheDoPhatAm::TRINH_DUYET],
         ];
+    }
+
+    /**
+     * Câu đọc theo: luật đạt và tiến độ (Đức–Anh đợt 6). Lượt rỗng, lỗi không tính; thẻ, câu ví dụ thì không có khoá pass.
+     *
+     * @param  array{sentence_id: int|null}  $mau
+     * @param  list<array<string, mixed>>  $tu
+     * @return array<string, mixed>
+     */
+    private static function dat(User $user, array $mau, bool $coTieng, array $tu, string $nha): array
+    {
+        if ($mau['sentence_id'] === null) {
+            return [];
+        }
+
+        $kq = DiemDocTheo::tu($tu, $nha);
+
+        return ['pass' => $coTieng ? DocTheo::ghi($user, $mau['sentence_id'], $kq) : [...array_diff_key($kq, ['percent' => 0]), 'passed' => false, 'first' => false]];
     }
 
     /** Khối "pron" trong khối ai của GET /toi (chỉ khi AI sẵn sàng). @return array<string, mixed> */

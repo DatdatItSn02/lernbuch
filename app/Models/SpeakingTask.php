@@ -21,6 +21,14 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property int|null $level
  * @property string $status
  * @property int|null $source_id
+ * @property string|null $code
+ * @property string $kind
+ * @property int|null $min_seconds
+ * @property int|null $long_seconds
+ * @property int|null $min_words
+ * @property string|null $sample
+ * @property int|null $rubric_id
+ * @property int|null $set_id
  */
 class SpeakingTask extends Model
 {
@@ -28,14 +36,18 @@ class SpeakingTask extends Model
 
     protected $dateFormat = 'U';
 
-    protected $fillable = ['access_tier', 'title', 'prompt', 'prompt_note', 'points', 'max_seconds', 'level', 'source_id', 'status', 'sort'];
+    protected $fillable = ['access_tier', 'title', 'prompt', 'prompt_note', 'points', 'max_seconds', 'level', 'source_id', 'status', 'sort', 'min_seconds', 'long_seconds', 'min_words', 'sample'];
+
+    /** Đức–Anh đợt 6: đề nói ngắn (ghi âm) và đề nói dài (chép lời, chấm theo bảng tiêu chí). */
+    public const KIEU = ['short' => 'Nói ngắn', 'long' => 'Nói dài'];
 
     /** @return array<string, string> */
     protected function casts(): array
     {
         return [
             'points' => 'array', 'level' => 'integer', 'max_seconds' => 'integer',
-            'sort' => 'integer', 'source_id' => 'integer',
+            'sort' => 'integer', 'source_id' => 'integer', 'min_seconds' => 'integer', 'long_seconds' => 'integer',
+            'min_words' => 'integer', 'rubric_id' => 'integer', 'set_id' => 'integer',
         ];
     }
 
@@ -53,6 +65,7 @@ class SpeakingTask extends Model
             $d->prompt = BaiDoc::chuanThan((string) $d->prompt);
             $d->prompt_note = filled($d->prompt_note) ? trim((string) $d->prompt_note) : null;
             $d->points = $d->points === null || $d->points === [] ? null : $d->points;
+            $d->sample = filled($d->sample) ? BaiDoc::chuanThan((string) $d->sample) : null;
 
             if ($d->status === 'published' && $d->published_at === null) {
                 $d->published_at = now()->getTimestamp();

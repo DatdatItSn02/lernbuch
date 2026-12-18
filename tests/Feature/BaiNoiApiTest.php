@@ -39,7 +39,7 @@ it('danh sách: chỉ đề đã xuất bản; xếp theo cấp, thứ tự, mã
 
     $ds = $this->getJson('/api/v1/noi')->assertOk()->json('data');
     expect(array_column($ds, 'id'))->toBe([$a, $b, $c])
-        ->and($ds[0])->toBe(['id' => $a, 'title' => 'A', 'level' => 'A1', 'max_seconds' => 30, 'attempts' => 2, 'last' => ['overall' => 85]])
+        ->and($ds[0])->toBe(['id' => $a, 'title' => 'A', 'level' => 'A1', 'max_seconds' => 30, 'kind' => 'short', 'seconds' => null, 'attempts' => 2, 'last' => ['overall' => 85]])
         ->and($ds[1]['attempts'])->toBe(0)->and($ds[1]['last'])->toBeNull()->and($ds[1]['max_seconds'])->toBe(20);
 });
 
@@ -66,7 +66,7 @@ it('chi tiết: đủ khoá, các lượt mới nhất trước, latest đầy �
     $moi = luotNoiMau($this->u->id, $de, 2, 85);
 
     $d = $this->getJson("/api/v1/noi/{$de}")->assertOk()->json('data');
-    expect(array_keys($d))->toBe(['id', 'title', 'level', 'prompt', 'note', 'points', 'max_seconds', 'submissions', 'latest', 'quota', 'mode'])
+    expect(array_keys($d))->toBe(['id', 'title', 'level', 'prompt', 'note', 'points', 'max_seconds', 'submissions', 'latest', 'quota', 'mode', 'kind'])
         ->and($d['points'])->toBe(['Wie heißen Sie?', 'Woher kommen Sie?'])
         ->and($d['submissions'])->toBe([['id' => $moi, 'attempt' => 2, 'created_at' => 1002, 'overall' => 85], ['id' => $moi - 1, 'attempt' => 1, 'created_at' => 1001, 'overall' => 60]])
         ->and($d['latest']['transcript'])->toBe('Lời chép 2')

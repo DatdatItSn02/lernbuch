@@ -7,10 +7,14 @@ use App\Models\User;
 use App\Support\Ai\ChuNhap;
 use App\Support\De\LamDe;
 use App\Support\Goi\KhoaNoiDung;
+use App\Support\Noi\BoDeNoi;
 use App\Support\Noi\ChamBaiNoi;
+use App\Support\Noi\ChamNoiDai;
 use App\Support\Noi\DeNoi;
+use App\Support\Noi\DocTheo;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use stdClass;
 
 /**
  * Bài nói theo đề (G5 tuần 7): thư viện đề, một đề và các lượt của mình, một lượt, nộp ghi âm (Azure) hoặc lời chép của
@@ -22,7 +26,11 @@ class BaiNoiController extends Controller
     {
         $user = $this->nguoiDung($request);
 
-        return response()->json(['data' => KhoaNoiDung::choDanhSach($user, 'speak', DeNoi::thuVien(), DeNoi::danhSach($user))]);
+        return response()->json([
+            'data' => KhoaNoiDung::choDanhSach($user, 'speak', DeNoi::thuVien(), DeNoi::danhSach($user)),
+            // Đức–Anh đợt 6: có câu đọc theo, bộ đề nói thì app hiện lối vào
+            'extra' => ['sentences' => DocTheo::coCau(), 'sets' => BoDeNoi::coBo()],
+        ]);
     }
 
     public function show(Request $request, string $id): JsonResponse
@@ -44,7 +52,7 @@ class BaiNoiController extends Controller
     public function nop(Request $request, string $id): JsonResponse
     {
         $user = $this->nguoiDung($request);
-        $de = DeNoi::lay((int) $id);
+        $de = self::deKieu((int) $id, 'short');
         // Giới hạn độ dài nằm trong Wav::doc, kiểm trước khi giải mã
         $hopLe = $request->validate(['audio' => ['required', 'string'], ...LamDe::LUAT]);
         $kq = ChamBaiNoi::nop($user, $de, (string) $hopLe['audio']);
@@ -55,11 +63,34 @@ class BaiNoiController extends Controller
     public function nopDuPhong(Request $request, string $id): JsonResponse
     {
         $user = $this->nguoiDung($request);
-        $de = DeNoi::lay((int) $id);
+        $de = self::deKieu((int) $id, 'short');
         $hopLe = $request->validate(['heard' => ChuNhap::luat(DeNoi::CHEP_TOI_DA), ...LamDe::LUAT]);
         $kq = ChamBaiNoi::nopDuPhong($user, $de, ChuNhap::sach((string) $hopLe['heard']));
 
         return $this->traVe($request, $user, (int) $de->id, $kq);
+    }
+
+    /** Đức–Anh đợt 6: bài nói dài, trình duyệt gửi bản chép lời và số giây (không gửi âm thanh). */
+    public function nopDai(Request $request, string $id): JsonResponse
+    {
+        $user = $this->nguoiDung($request);
+        $de = self::deKieu((int) $id, 'long');
+        $hopLe = $request->validate([
+            'transcript' => ['required', 'string', 'max:'.ChamNoiDai::CHEP_TOI_DA],
+            'seconds' => ['required', 'integer', 'min:1', 'max:'.ChamNoiDai::GIAY_TOI_DA],
+            ...LamDe::LUAT,
+        ]);
+        $kq = ChamNoiDai::nop($user, $de, (string) $hopLe['transcript'], (int) $hopLe['seconds']);
+
+        return $this->traVe($request, $user, (int) $de->id, $kq);
+    }
+
+    /** Đề đúng kiểu (short ghi âm, long chép lời); sai kiểu thì 404. */
+    private static function deKieu(int $id, string $kieu): stdClass
+    {
+        $de = DeNoi::lay($id);
+
+        return $de->kind === $kieu ? $de : abort(404);
     }
 
     /**

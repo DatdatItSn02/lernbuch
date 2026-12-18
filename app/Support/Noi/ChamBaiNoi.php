@@ -45,8 +45,8 @@ final class ChamBaiNoi
         ];
     }
 
-    /** Bước chung: khách, cổng AI, chế độ chấm, lượt bài nói, lượt AI chung. */
-    private static function kiemTruoc(User $user, string $cheDoCan): void
+    /** Bước chung: khách, cổng AI, chế độ chấm, lượt bài nói, lượt AI chung. $cheDoCan null: chế độ nào cũng được trừ tắt (nói dài). */
+    public static function kiemTruoc(User $user, ?string $cheDoCan): void
     {
         BaiNghe::chanKhach($user);
         $cd = CaiDatAi::tatCa();
@@ -57,7 +57,7 @@ final class ChamBaiNoi
             throw new TuChoiAi('phat_am_tam_tat', 503);
         }
 
-        if ($cheDo !== $cheDoCan) {
+        if ($cheDoCan !== null && $cheDo !== $cheDoCan) {
             throw new TuChoiAi('phat_am_doi_che_do', 409);
         }
 
@@ -240,6 +240,13 @@ final class ChamBaiNoi
             'corrected' => (string) ($kq['corrected'] ?? ''),
             'versions' => ['simple' => $cach('simple'), 'neutral' => $cach('neutral'), 'advanced' => $cach('advanced')],
             'tips' => array_values(array_map('strval', $ds('tips'))),
+            // Đức–Anh đợt 6: lượt nói dài (chép lời, chấm theo bảng tiêu chí)
+            ...(($kq['kind'] ?? null) === 'long' ? [
+                'kind' => 'long', 'summary' => (string) ($kq['summary'] ?? ''), 'cut' => ($kq['cut'] ?? false) === true,
+                'seconds' => $dong->audio_ms !== null ? (int) round((int) $dong->audio_ms / 1000) : null, 'word_count' => (int) ($kq['words_count'] ?? 0),
+                'criteria' => array_map(fn (array $c) => ['code' => (string) ($c['code'] ?? ''), 'name' => (string) ($c['name'] ?? ''), 'max' => (int) ($c['max'] ?? 0),
+                    'score' => (int) ($c['score'] ?? 0), 'comment' => (string) ($c['comment'] ?? '')], $ds('criteria')),
+            ] : []),
         ];
     }
 }
