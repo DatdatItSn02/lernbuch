@@ -466,6 +466,7 @@ export const en: TuDien = {
         taiKhoan: 'Account',
         // Giao diện L, đợt 4: Thành tích thành màn Tiến độ
         tienDo: 'Progress',
+        loTrinh: 'Path',
     },
     chung: {
         tenApp: 'Lernbuch',
@@ -1874,6 +1875,35 @@ export const en: TuDien = {
         // German–English batch 7a
         ngheKhoi: 'Play this part',
         chepChinhTa: 'Practise dictation with this audio',
+        // Learning path batch 1
+        tieuDeLoTrinh: 'Learning path',
+        moTaLoTrinh: 'Work through the chapters of your level in order. Each chapter has three lessons, pronunciation, culture, four skills and a self-check.',
+        chonTrinhDo: 'What is your level?',
+        chonTrinhDoMoTa: 'Your path starts at the level you choose. You can change it at any time.',
+        capCanGoi: 'Needs Premium',
+        batDauHoc: 'Start learning',
+        luuTrinhDo: 'Save',
+        trinhDoCuaBan: 'Your level: {cap}',
+        doiTrinhDo: 'Change level',
+        chonTrinhDoNut: 'Choose your level',
+        capBiKhoa: 'Chapters from {cap} upwards are part of Premium.',
+        xemChuongMo: 'See the open chapters',
+        hocHet: 'You have finished every open chapter.',
+        daXong: 'Done',
+        dangHoc: 'In progress · {x}/{n}',
+        locTheoChuDe: 'Filter by topic',
+        hocTiepPhan: 'Continue: {ten}',
+        batDauChuong: 'Start the chapter',
+        chuongXong: 'You have finished this chapter.',
+        veLoTrinh: 'Back to the path',
+        capMoTa: {
+            1: 'Just starting: little or no German.',
+            2: 'You can greet, introduce yourself and handle simple shopping.',
+            3: 'You can talk about everyday life and read short messages and notices.',
+            4: 'You talk fairly fluently and follow the main points of longer texts.',
+            5: 'You use German for study and work.',
+            6: 'You understand almost everything and want precise expression.',
+        },
     },
     docTheo: {
         tieuDe: 'Read aloud',

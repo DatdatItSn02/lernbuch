@@ -53,14 +53,14 @@ afterEach(() => {
 });
 
 describe('khung giao diện L', () => {
-    it('mỗi thanh điều hướng có đúng 4 mục theo thứ tự; không còn Ngữ pháp, Bài tập, Sổ tay, Cài đặt trên thanh', () => {
+    it('mỗi thanh điều hướng có đúng 5 mục theo thứ tự (lộ trình học đợt 1: thêm Lộ trình); không còn Ngữ pháp, Bài tập, Sổ tay, Cài đặt trên thanh', () => {
         ve('/hom-nay');
         const ds = thanh();
         expect(ds).toHaveLength(2);
         for (const nav of ds) {
             const links = within(nav).getAllByRole('link');
-            expect(links.map((a) => a.textContent)).toEqual(['Hôm nay', 'Chủ đề', 'Luyện tập', 'Tra từ']);
-            expect(links.map((a) => a.getAttribute('href'))).toEqual(['/hom-nay', '/chu-de', '/bai-tap', '/tra-tu']);
+            expect(links.map((a) => a.textContent)).toEqual(['Hôm nay', 'Lộ trình', 'Chủ đề', 'Luyện tập', 'Tra từ']);
+            expect(links.map((a) => a.getAttribute('href'))).toEqual(['/hom-nay', '/khoa-hoc', '/chu-de', '/bai-tap', '/tra-tu']);
         }
         for (const ten of ['Ngữ pháp', 'Bài tập', 'Sổ tay', 'Cài đặt']) expect(screen.queryByRole('link', { name: ten })).toBeNull();
     });
@@ -73,7 +73,8 @@ describe('khung giao diện L', () => {
         ['/de-luyen', 'Luyện tập'],
         ['/tu/abc', 'Chủ đề'],
         ['/lo-trinh/2', 'Hôm nay'],
-        ['/khoa-hoc/K01/S01', 'Hôm nay'],
+        ['/khoa-hoc/K01/S01', 'Lộ trình'],
+        ['/khoa-hoc', 'Lộ trình'],
     ])('%s: mục %s sáng ở cả hai thanh', (duong, muc) => {
         ve(duong);
         for (const nav of thanh()) expect(dangSang(nav)).toEqual([muc]);

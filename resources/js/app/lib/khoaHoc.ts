@@ -19,7 +19,8 @@ export type HocTiep = { chapter: string; section: string; title_de: string; titl
 
 export type DanhSachKhoaHoc = {
     data: { chapters: ChuongTomTat[]; routes: { id: string; theme: string }[] };
-    meta: { done: Record<string, number>; next: HocTiep | null };
+    /** Lộ trình học đợt 1: level = trình độ đã chọn (1–6), levels = các cấp có chương. */
+    meta: { done: Record<string, number>; next: HocTiep | null; level: number | null; levels: number[] };
 };
 
 export type LoaiPhan = 'overview' | 'lesson' | 'pronunciation' | 'culture' | 'skills' | 'selftest';
@@ -81,3 +82,30 @@ export function duongLamBo(slug: string, items: number, ve: string, tu = 0): str
 
 /** Tiêu đề phụ: tiếng Việt khi giao diện tiếng Việt và có, không thì tiếng Anh. */
 export const tenPhu = (c: { title_en: string | null; title_vi?: string | null }, ngon: string) => (ngon === 'vi' && c.title_vi ? c.title_vi : c.title_en);
+
+// Lộ trình học đợt 1 (docs/viec-lo-trinh-hoc-dot-1.md mục 4.1)
+
+/** Chọn trình độ cho lộ trình; trả trình độ đã lưu (khách: null) và "Học tiếp" mới. */
+export const datTrinhDo = (level: number) => api.sua<{ data: { level: number | null; next: HocTiep | null } }>('/khoa-hoc/trinh-do', { level });
+
+export type TrangThaiChuong = 'xong' | 'dang' | 'chua';
+
+/** Xong khi mọi khối xong; đang học khi xong một phần hoặc là chương của "Học tiếp"; còn lại chưa học. */
+export function trangThaiChuong(c: Pick<ChuongTomTat, 'code' | 'blocks'>, done: number, next: HocTiep | null): TrangThaiChuong {
+    if (c.blocks > 0 && done >= c.blocks) return 'xong';
+    if (done > 0 || next?.chapter === c.code) return 'dang';
+    return 'chua';
+}
+
+/** Cấp mở sẵn trên bản đồ: cấp của chương "Học tiếp", không có thì trình độ đã chọn, không có thì cấp nhỏ nhất. */
+export function capMacDinh(meta: DanhSachKhoaHoc['meta'], chapters: Pick<ChuongTomTat, 'code' | 'level'>[]): number | null {
+    const cuaNext = meta.next ? chapters.find((c) => c.code === meta.next?.chapter)?.level : undefined;
+    if (cuaNext !== undefined) return cuaNext;
+    if (meta.level !== null && meta.levels.includes(meta.level)) return meta.level;
+    return meta.levels.length > 0 ? Math.min(...meta.levels) : null;
+}
+
+/** Phần đầu tiên còn khối chưa xong (mã đầy đủ); mọi phần xong hoặc không có khối: null. */
+export function phanDangHoc(sections: { code: string; blocks: { code: string }[] }[], done: Set<string>): string | null {
+    return sections.find((p) => p.blocks.some((k) => !done.has(k.code)))?.code ?? null;
+}

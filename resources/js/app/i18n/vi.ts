@@ -463,6 +463,7 @@ export const vi = {
         taiKhoan: 'Tài khoản',
         // Giao diện L, đợt 4: Thành tích thành màn Tiến độ
         tienDo: 'Tiến độ',
+        loTrinh: 'Lộ trình',
     },
     chung: {
         tenApp: 'Lernbuch',
@@ -1872,6 +1873,35 @@ export const vi = {
         // Đức–Anh đợt 7a
         ngheKhoi: 'Nghe đoạn này',
         chepChinhTa: 'Luyện chép chính tả bài này',
+        // Lộ trình học đợt 1
+        tieuDeLoTrinh: 'Lộ trình học',
+        moTaLoTrinh: 'Học theo thứ tự từng chương của cấp bạn chọn. Mỗi chương có ba bài, phát âm, văn hoá, bốn kỹ năng và bài tự kiểm.',
+        chonTrinhDo: 'Bạn đang ở trình độ nào?',
+        chonTrinhDoMoTa: 'Lộ trình sẽ bắt đầu từ cấp bạn chọn. Đổi lại được bất cứ lúc nào.',
+        capCanGoi: 'Cần gói Premium',
+        batDauHoc: 'Bắt đầu học',
+        luuTrinhDo: 'Lưu',
+        trinhDoCuaBan: 'Trình độ của bạn: {cap}',
+        doiTrinhDo: 'Đổi trình độ',
+        chonTrinhDoNut: 'Chọn trình độ',
+        capBiKhoa: 'Các chương từ {cap} trở lên thuộc gói Premium.',
+        xemChuongMo: 'Xem các chương đang mở',
+        hocHet: 'Bạn đã học hết các chương đang mở.',
+        daXong: 'Đã xong',
+        dangHoc: 'Đang học · {x}/{n}',
+        locTheoChuDe: 'Lọc theo chủ đề',
+        hocTiepPhan: 'Học tiếp: {ten}',
+        batDauChuong: 'Bắt đầu chương',
+        chuongXong: 'Bạn đã học xong chương này.',
+        veLoTrinh: 'Về lộ trình',
+        capMoTa: {
+            1: 'Mới bắt đầu, chưa biết hoặc biết rất ít.',
+            2: 'Chào hỏi, giới thiệu, mua bán đơn giản được rồi.',
+            3: 'Nói được về việc hằng ngày, đọc tin nhắn và thông báo ngắn.',
+            4: 'Trao đổi khá trôi chảy, hiểu ý chính của bài dài.',
+            5: 'Dùng tiếng Đức trong học tập và công việc.',
+            6: 'Hiểu gần như mọi thứ, muốn diễn đạt thật chính xác.',
+        },
     },
     docTheo: {
         tieuDe: 'Đọc theo',

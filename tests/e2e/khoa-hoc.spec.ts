@@ -41,7 +41,9 @@ test('danh sách, lọc tuyến, đánh dấu khối, làm bộ thì khối xong
     await dangNhap(page, emailHoc(info.project.name, 39));
 
     await page.goto('/app/khoa-hoc');
-    await expect(page.getByRole('heading', { level: 1, name: 'Khoá học' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Lộ trình học' })).toBeVisible();
+    // Lộ trình học đợt 1: tài khoản chưa học gì được hỏi trình độ trước
+    await page.getByRole('button', { name: 'Bắt đầu học' }).click();
     await expect(page.getByRole('link', { name: /K01 · Hallo!/ })).toBeVisible();
     await expect(page.getByRole('link', { name: /K03 · Dinge um uns/ })).toBeVisible();
     await kiem(page, info, 'danh-sach');
