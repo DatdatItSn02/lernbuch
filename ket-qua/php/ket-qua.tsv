@@ -2347,6 +2347,14 @@ dat	pest	-	tests/Feature/XemThuTest.php	bật: giới hạn số lần gọi API
 dat	pest	-	tests/Feature/XemThuTest.php	bật: tài khoản khách bị khoá thì app học đóng lại, không chuyển trang vòng quanh
 dat	pest	-	tests/Feature/XemThuTest.php	bật rồi tắt: người chưa đăng nhập lại phải đăng nhập, tài khoản khách còn đó nhưng không đăng nhập được
 dat	pest	-	tests/Feature/XemThuTest.php	bật: tài khoản khách chung không bao giờ dùng AI, không khai ngày sinh, không đồng ý thay ai được
+dat	pest	-	tests/Feature/XepTrinhDoApiTest.php	chưa đăng nhập 401; thiếu cap, cap lạ 422
+dat	pest	-	tests/Feature/XepTrinhDoApiTest.php	10 câu ở bộ tự kiểm: trả 8 câu trắc nghiệm 3 lựa chọn, bỏ gợi ý và giải thích, need 6
+hong	pest	-	tests/Feature/XepTrinhDoApiTest.php	không lấy câu 2 lựa chọn, câu có ngữ cảnh, câu của bộ bài thường, câu đã xoá
+dat	pest	-	tests/Feature/XepTrinhDoApiTest.php	bộ có ngữ cảnh chung hay bài nghe: không lấy
+dat	pest	-	tests/Feature/XepTrinhDoApiTest.php	cấu hình số câu và mức vững
+dat	pest	-	tests/Feature/XepTrinhDoApiTest.php	chương nháp không tính
+dat	pest	-	tests/Feature/XepTrinhDoApiTest.php	người Free nhận câu của cấp chưa mở, locked đúng; Premium locked rỗng; chương vẫn 403 với Free
+dat	pest	-	tests/Feature/XepTrinhDoApiTest.php	không ghi gì; khách xem thử gọi được
 dat	pest	-	tests/Feature/XoaNoiDungLenhTest.php	không --ghi: chỉ đếm, in số người và audio, không xoá gì
 dat	pest	-	tests/Feature/XoaNoiDungLenhTest.php	--ghi thiếu hay sai xác nhận: mã 1, không xoá gì with data set "dataset "thiếu""
 dat	pest	-	tests/Feature/XoaNoiDungLenhTest.php	--ghi thiếu hay sai xác nhận: mã 1, không xoá gì with data set "dataset "sai""
