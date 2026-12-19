@@ -85,9 +85,11 @@ test('Học tiếp vào trình học, đi từng bước tới Xong bài; bướ
     // Bài tập: bỏ qua (khoá mềm), các bước còn lại bấm Tiếp tới Xong bài
     await expect(page.getByRole('link', { name: /^Làm bài/ })).toBeVisible();
     await page.getByRole('button', { name: 'Bỏ qua' }).click();
-    while (!page.url().endsWith('?b=xong')) {
+    for (let i = 0; i < 10 && !page.url().endsWith('?b=xong'); i++) {
+        // Chờ địa chỉ đổi thật (PUT đánh dấu khối xong rồi mới sang bước kế), không bấm lại khi nút còn khoá
+        const truoc = page.url();
         await tiep(page).click();
-        await page.waitForURL(/\?b=(\d+|xong)$/);
+        await page.waitForURL((u) => u.toString() !== truoc);
     }
     await expect(h1(page)).toHaveText('Xong bài');
     await expect(page.getByText(/^Còn \d+ bước chưa xong\./)).toBeVisible();
