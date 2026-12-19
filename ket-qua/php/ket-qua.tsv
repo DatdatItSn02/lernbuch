@@ -2349,7 +2349,7 @@ dat	pest	-	tests/Feature/XemThuTest.php	bật rồi tắt: người chưa đăng
 dat	pest	-	tests/Feature/XemThuTest.php	bật: tài khoản khách chung không bao giờ dùng AI, không khai ngày sinh, không đồng ý thay ai được
 dat	pest	-	tests/Feature/XepTrinhDoApiTest.php	chưa đăng nhập 401; thiếu cap, cap lạ 422
 dat	pest	-	tests/Feature/XepTrinhDoApiTest.php	10 câu ở bộ tự kiểm: trả 8 câu trắc nghiệm 3 lựa chọn, bỏ gợi ý và giải thích, need 6
-hong	pest	-	tests/Feature/XepTrinhDoApiTest.php	không lấy câu 2 lựa chọn, câu có ngữ cảnh, câu của bộ bài thường, câu đã xoá
+dat	pest	-	tests/Feature/XepTrinhDoApiTest.php	không lấy câu 2 lựa chọn, câu có ngữ cảnh, câu của bộ bài thường, câu đã xoá
 dat	pest	-	tests/Feature/XepTrinhDoApiTest.php	bộ có ngữ cảnh chung hay bài nghe: không lấy
 dat	pest	-	tests/Feature/XepTrinhDoApiTest.php	cấu hình số câu và mức vững
 dat	pest	-	tests/Feature/XepTrinhDoApiTest.php	chương nháp không tính
