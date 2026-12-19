@@ -1,0 +1,5 @@
+workflow: ci  job: web  status: cancelled
+commit: d23f8f5c5ea659099974cce7ce3cf43ec4d97b60  ref: work/giao-dien-l  run: 50430957594
+
+
+----- cuối log -----
