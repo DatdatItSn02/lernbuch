@@ -1,14 +1,14 @@
 workflow: windows  job: setup  status: failure
-commit: c6504af267a26bb63bf63768f2f725d71d1906ac  ref: work/lo-trinh-hoc  run: 50505989751
+commit: 437230e08144e52add862debcd1dd2be86e47a4c  ref: work/lo-trinh-hoc  run: 50512211780
 
-✔ Định dạng PHP (Pint) (61.2 giây)
-✔ Phân tích tĩnh PHP (Larastan) (28.6 giây)
-✘ Test PHP (Pest, MySQL lernbuch_test) (mã 1, 515.2 giây)
-✔ Kiểu TypeScript (tsc) (13.1 giây)
-✔ ESLint (19.8 giây)
-✘ Test giao diện (Vitest) (mã 1, 99.5 giây)
-✔ Build giao diện (Vite) (2.2 giây)
-KẾT QUẢ: 5/7 bước đạt
+✘ Định dạng PHP (Pint) (mã 1, 32.9 giây)
+✔ Phân tích tĩnh PHP (Larastan) (18.4 giây)
+✘ Test PHP (Pest, MySQL lernbuch_test) (mã 1, 342 giây)
+✔ Kiểu TypeScript (tsc) (7.8 giây)
+✔ ESLint (37.7 giây)
+✘ Test giao diện (Vitest) (mã 1, 63.5 giây)
+✔ Build giao diện (Vite) (1.4 giây)
+KẾT QUẢ: 4/7 bước đạt
 ✔ test-cai-dat.ps1
 ✔ test-cap-nhat.ps1
 ✔ test-chung.ps1
@@ -17,50 +17,175 @@ KẾT QUẢ: 5/7 bước đạt
 KẾT QUẢ: 5/5 file test đạt
 
 ----- cuối log -----
-s="divide-y divide-line border-t border-line"%0A+               >%0A+                 <tr>%0A+                   <th%0A+                     class="py-2 pr-3 font-semibold"%0A+                     scope="row"%0A+                   >%0A+                     Đọc%0A+                   </th>%0A+                   <td%0A+                     class="py-2 pr-3"%0A+                   >%0A+                     17/25%0A+                   </td>%0A+                   <td%0A+                     class="py-2"%0A+                   >%0A+                     68%25%0A+                   </td>%0A+                 </tr>%0A+                 <tr>%0A+                   <th%0A+                     class="py-2 pr-3 font-semibold"%0A+                     scope="row"%0A+                   >%0A+                     Nghe%0A+                   </th>%0A+                   <td%0A+                     class="py-2 pr-3"%0A+                   >%0A+                     0/25%0A+                   </td>%0A+                   <td%0A+                     class="py-2"%0A+                   >%0A+                     0%25%0A+                   </td>%0A+                 </tr>%0A+                 <tr>%0A+                   <th%0A+                     class="py-2 pr-3 font-semibold"%0A+                     scope="row"%0A+                   >%0A+                     Viết%0A+                   </th>%0A+                   <td%0A+                     class="py-2 pr-3"%0A+                   >%0A+                     20/25%0A+                   </td>%0A+                   <td%0A+                     class="py-2"%0A+                   >%0A+                     80%25%0A+                   </td>%0A+                 </tr>%0A+                 <tr>%0A+                   <th%0A+                     class="py-2 pr-3 font-semibold"%0A+                     scope="row"%0A+                   >%0A+                     Nói%0A+                   </th>%0A+                   <td%0A+                     class="py-2 pr-3"%0A+                   >%0A+                     20/25%0A+                   </td>%0A+                   <td%0A+                     class="py-2"%0A+                   >%0A+                     80%25%0A+                   </td>%0A+                 </tr>%0A+               </tbody>%0A+             </table>%0A+             <h3%0A+               class="mt-8 font-bold"%0A+               id="de-kq-p"%0A+             >%0A+               Điểm từng phần%0A+             </h3>%0A+             <table%0A+               aria-labelledby="de-kq-p"%0A+               class="mt-2 w-full text-left tabular-nums"%0A+             >%0A+               <thead%0A+                 class="text-label text-ink-2"%0A+               >%0A+                 <tr>%0A+                   <th%0A+                     class="py-2 pr-3 font-semibold"%0A+                     scope="col"%0A+                   >%0A+                     Phần%0A+                   </th>%0A+                   <th%0A+                     class="py-2 pr-3 font-semibold"%0A+                     scope="col"%0A+                   >%0A+                     Kỹ năng%0A+                   </th>%0A+                   <th%0A+                     class="py-2 font-semibold"%0A+                     scope="col"%0A+                   >%0A+                     Điểm%0A+                   </th>%0A+                 </tr>%0A+               </thead>%0A+               <tbody%0A+                 class="divide-y divide-line border-t border-line"%0A+               >%0A+                 <tr>%0A+                   <th%0A+                     class="py-2 pr-3 font-semibold break-words"%0A+                     lang="de"%0A+                     scope="row"%0A+                   >%0A+                     Im Supermarkt%0A+                   </th>%0A+                   <td%0A+                     class="py-2 pr-3"%0A+                   >%0A+                     Đọc%0A+                   </td>%0A+                   <td%0A+                     class="py-2"%0A+                   >%0A+                     17/25%0A+                   </td>%0A+                 </tr>%0A+                 <tr>%0A+                   <th%0A+                     class="py-2 pr-3 font-semibold break-words"%0A+                     lang="de"%0A+                     scope="row"%0A+                   >%0A+                     Im Café%0A+                   </th>%0A+                   <td%0A+                     class="py-2 pr-3"%0A+                   >%0A+                     Nghe%0A+                   </td>%0A+                   <td%0A+                     class="py-2"%0A+                   >%0A+                     Không làm · 0/25%0A+                   </td>%0A+                 </tr>%0A+                 <tr>%0A+                   <th%0A+                     class="py-2 pr-3 font-semibold break-words"%0A+                     lang="de"%0A+                     scope="row"%0A+                   >%0A+                     E-Mail%0A+                     <a%0A+                       class="mt-1 flex min-h-11 w-fit items-center text-label font-semibold text-ink underline underline-offset-2"%0A+                       data-discover="true"%0A+                       href="/viet/7"%0A+                       lang="vi"%0A+                     >%0A+                       Xem bài đã nộp%0A+                     </a>%0A+                   </th>%0A+                   <td%0A+                     class="py-2 pr-3"%0A+                   >%0A+                     Viết%0A+                   </td>%0A+                   <td%0A+                     class="py-2"%0A+                   >%0A+                     20/25%0A+                   </td>%0A+                 </tr>%0A+                 <tr>%0A+                   <th%0A+                     class="py-2 pr-3 font-semibold break-words"%0A+                     lang="de"%0A+                     scope="row"%0A+                   >%0A+                     Sich vorstellen%0A+                     <a%0A+                       class="mt-1 flex min-h-11 w-fit items-center text-label font-semibold text-ink underline underline-offset-2"%0A+                       data-discover="true"%0A+                       href="/noi/8"%0A+                       lang="vi"%0A+                     >%0A+                       Xem bài đã nộp%0A+                     </a>%0A+                   </th>%0A+                   <td%0A+                     class="py-2 pr-3"%0A+                   >%0A+                     Nói%0A+                   </td>%0A+                   <td%0A+                     class="py-2"%0A+                   >%0A+                     20/25%0A+                   </td>%0A+                 </tr>%0A+               </tbody>%0A+             </table>%0A+           </section>%0A+           <div%0A+             class="border-t border-line px-5 md:px-8 py-5"%0A+           >%0A+             <button%0A+               class="inline-flex min-h-11 items-center rounded-md bg-tim px-4 font-semibold text-on-tim transition-colors duration-200 hover:bg-tim-strong disabled:opacity-60"%0A+               type="button"%0A+             >%0A+               Làm lại đề%0A+             </button>%0A+           </div>%0A+           <section%0A+             aria-labelledby="_r_4_-l"%0A+             class="border-t border-line px-5 md:px-8 py-5"%0A+           >%0A+             <h2%0A+               class="text-title font-bold"%0A+               id="_r_4_-l"%0A+             >%0A+               Các lượt đã làm%0A+             </h2>%0A+             <ul%0A+               class="mt-3 flex flex-col gap-2"%0A+             >%0A+               <li>%0A+                 <button%0A+                   aria-pressed="true"%0A+                   class="inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong px-4 font-semibold transition-colors duration-200 hover:bg-sunken disabled:opacity-60 tabular-nums aria-pressed:bg-sunken"%0A+                   type="button"%0A+                 >%0A+                   Lượt 1 · 57%25 · Chưa đạt · 15/1/27%0A+                 </button>%0A+               </li>%0A+             </ul>%0A+           </section>%0A+         </div>%0A+       </main>%0A+       <nav%0A+         aria-label="Điều hướng chính"%0A+         class="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-sheet pb-[env(safe-area-inset-bottom)] md:hidden print:hidden"%0A+       >%0A+         <ul%0A+           class="grid grid-cols-5"%0A+         >%0A+           <li>%0A+             <a%0A+               class="relative flex min-h-16 flex-col items-center justify-center gap-1 text-[calc(0.75rem*var(--type-scale))] font-semibold leading-tight text-ink-2"%0A+               data-discover="true"%0A+               href="/hom-nay"%0A+             >%0A+               <svg%0A+                 aria-hidden="true"%0A+                 class="lucide lucide-calendar-days"%0A+                 fill="none"%0A+                 height="22"%0A+                 stroke="currentColor"%0A+                 stroke-linecap="round"%0A+                 stroke-linejoin="round"%0A+                 stroke-width="2"%0A+                 viewBox="0 0 24 24"%0A+                 width="22"%0A+                 xmlns="http://www.w3.org/2000/svg"%0A+               >%0A+                 <path%0A+                   d="M8 2v3"%0A+                 />%0A+                 <path%0A+                   d="M16 2v3"%0A+                 />%0A+                 <rect%0A+                   height="18"%0A+                   rx="2"%0A+                   width="18"%0A+                   x="3"%0A+                   y="3"%0A+                 />%0A+                 <path%0A+                   d="M3 9h18"%0A+                 />%0A+                 <path%0A+                   d="M8 13h.01"%0A+                 />%0A+                 <path%0A+                   d="M12 13h.01"%0A+                 />%0A+                 <path%0A+                   d="M16 13h.01"%0A+                 />%0A+                 <path%0A+                   d="M8 17h.01"%0A+                 />%0A+                 <path%0A+                   d="M12 17h.01"%0A+                 />%0A+                 <path%0A+                   d="M16 17h.01"%0A+                 />%0A+               </svg>%0A+               Hôm nay%0A+             </a>%0A+           </li>%0A+           <li>%0A+             <a%0A+               class="relative flex min-h-16 flex-col items-center justify-center gap-1 text-[calc(0.75rem*var(--type-scale))] font-semibold leading-tight text-ink-2"%0A+               data-discover="true"%0A+               href="/chu-de"%0A+             >%0A+               <svg%0A+                 aria-hidden="true"%0A+                 class="lucide lucide-library"%0A+                 fill="none"%0A+                 height="22"%0A+                 stroke="currentColor"%0A+                 stroke-linecap="round"%0A+                 stroke-linejoin="round"%0A+                 stroke-width="2"%0A+                 viewBox="0 0 24 24"%0A+                 width="22"%0A+                 xmlns="http://www.w3.org/2000/svg"%0A+               >%0A+                 <path%0A+                   d="m16 6 4 14"%0A+                 />%0A+                 <path%0A+                   d="M12 6v14"%0A+                 />%0A+                 <path%0A+                   d="M8 8v12"%0A+                 />%0A+                 <path%0A+                   d="M4 4v16"%0A+                 />%0A+               </svg>%0A+               Chủ đề%0A+             </a>%0A+           </li>%0A+           <li>%0A+             <a%0A+               class="relative flex min-h-16 flex-col items-center justify-center gap-1 text-[calc(0.75rem*var(--type-scale))] font-semibold leading-tight text-ink-2"%0A+               data-discover="true"%0A+               href="/ngu-phap"%0A+             >%0A+               <svg%0A+                 aria-hidden="true"%0A+                 class="lucide lucide-book-open"%0A+                 fill="none"%0A+                 height="22"%0A+                 stroke="currentColor"%0A+                 stroke-linecap="round"%0A+                 stroke-linejoin="round"%0A+                 stroke-width="2"%0A+                 viewBox="0 0 24 24"%0A+                 width="22"%0A+                 xmlns="http://www.w3.org/2000/svg"%0A+               >%0A+                 <path%0A+                   d="M12 5v16"%0A+                 />%0A+                 <path%0A+                   d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"%0A+                 />%0A+               </svg>%0A+               Ngữ pháp%0A+             </a>%0A+           </li>%0A+           <li>%0A+             <a%0A+               aria-current="page"%0A+               class="relative flex min-h-16 flex-col items-center justify-center gap-1 text-[calc(0.75rem*var(--type-scale))] font-semibold leading-tight text-tim before:absolute before:inset-x-5 before:top-0 before:h-[3px] before:bg-tim"%0A+               data-discover="true"%0A+               href="/bai-tap"%0A+             >%0A+               <svg%0A+                 aria-hidden="true"%0A+                 class="lucide lucide-pencil-line"%0A+                 fill="none"%0A+                 height="22"%0A+                 stroke="currentColor"%0A+                 stroke-linecap="round"%0A+                 stroke-linejoin="round"%0A+                 stroke-width="2"%0A+                 viewBox="0 0 24 24"%0A+                 width="22"%0A+                 xmlns="http://www.w3.org/2000/svg"%0A+               >%0A+                 <path%0A+                   d="M13 21h8"%0A+                 />%0A+                 <path%0A+                   d="m15 5 4 4"%0A+                 />%0A+                 <path%0A+                   d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"%0A+                 />%0A+               </svg>%0A+               Bài tập%0A+             </a>%0A+           </li>%0A+           <li>%0A+             <a%0A+               class="relative flex min-h-16 flex-col items-center justify-center gap-1 text-[calc(0.75rem*var(--type-scale))] font-semibold leading-tight text-ink-2"%0A+               data-discover="true"%0A+               href="/tra-tu"%0A+             >%0A+               <svg%0A+                 aria-hidden="true"%0A+                 class="lucide lucide-search"%0A+                 fill="none"%0A+                 height="22"%0A+                 stroke="currentColor"%0A+                 stroke-linecap="round"%0A+                 stroke-linejoin="round"%0A+                 stroke-width="2"%0A+                 viewBox="0 0 24 24"%0A+                 width="22"%0A+                 xmlns="http://www.w3.org/2000/svg"%0A+               >%0A+                 <path%0A+                   d="m21 21-4.34-4.34"%0A+                 />%0A+                 <circle%0A+                   cx="11"%0A+                   cy="11"%0A+                   r="8"%0A+                 />%0A+               </svg>%0A+               Tra từ%0A+             </a>%0A+           </li>%0A+         </ul>%0A+       </nav>%0A+     </div>%0A+     <output%0A+       data-testid="duong-dan"%0A+     >%0A+       /de-luyen/3%0A+     </output>%0A+   </div>%0A+ </body>%0A%0A ❯ resources/js/app/screens/de/DeLuyen.test.tsx:124:60%0A ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12%0A ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77%0A ❯ node_modules/@testing-library/dom/dist/wait-for.js:97:7%0A ❯ waitFor node_modules/@testing-library/dom/dist/wait-for.js:36:10%0A ❯ node_modules/@testing-library/dom/dist/wait-for.js:164:54%0A ❯ Object.asyncWrapper node_modules/@testing-library/react/dist/pure.js:88:28%0A ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:164:35%0A ❯ resources/js/app/screens/de/DeLuyen.test.tsx:124:15%0A%0A
-[31m+                 xmlns="http://www.w3.org/2000/svg"[39m
-[31m+               >[39m
-[31m+                 <path[39m
-[31m+                   d="m21 21-4.34-4.34"[39m
-[31m+                 />[39m
-[31m+                 <circle[39m
-[31m+                   cx="11"[39m
-[31m+                   cy="11"[39m
-[31m+                   r="8"[39m
-[31m+                 />[39m
-[31m+               </svg>[39m
-[31m+               Tra từ[39m
-[31m+             </a>[39m
-[31m+           </li>[39m
-[31m+         </ul>[39m
-[31m+       </nav>[39m
-[31m+     </div>[39m
-[31m+     <output[39m
-[31m+       data-testid="duong-dan"[39m
-[31m+     >[39m
-[31m+       /de-luyen/3[39m
-[31m+     </output>[39m
-[31m+   </div>[39m
-[31m+ </body>[39m
+)[22m[33m 466[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/TaiVeMay.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 315[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/noi/NoiDai.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 675[2mms[22m[39m
+   [32m✓[39m Nói dài [2m(6)[22m
+     [33m[2m✓[22m[39m đề, thời lượng gợi ý, tiêu chí và bài mẫu trong details, liên kết bộ đề[33m 396[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/hocBai.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/ai/CongAi.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 931[2mms[22m[39m
+   [32m✓[39m Cổng AI [2m(8)[22m
+     [33m[2m✓[22m[39m khai ngày sinh: chọn thiếu hay ngày không có thật thì báo ngay, không gọi API[33m 371[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/ShellL.test.tsx [2m([22m[2m23 tests[22m[2m)[22m[33m 419[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/MoRongThe.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 355[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/NutBaoLoi.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 537[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/youtube.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 55[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/loTrinh/LoTrinh.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 377[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/doc/BaiDocLernweb.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 391[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ai/TabHoiAi.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 939[2mms[22m[39m
+   [32m✓[39m Tab Hỏi AI [2m(7)[22m
+     [33m[2m✓[22m[39m bấm giải thích: đang trả lời rồi bốn phần; gửi đúng mã thẻ; số lượt còn lại từ máy chủ[33m 499[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/hangCho.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 179[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/Goi.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[32m 152[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/noiDung.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 416[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ai/TroChuyen.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 903[2mms[22m[39m
+   [32m✓[39m Trò chuyện [2m(6)[22m
+     [33m[2m✓[22m[39m danh sách cuộc cũ; chọn tình huống rồi bắt đầu: tạo cuộc và mở cuộc đó[33m 409[2mms[22m[39m
+     [33m[2m✓[22m[39m gửi tin: thêm hai tin, phần sửa câu dưới tin của bạn, nghĩa tiếng Việt bấm mới hiện, ô nhập trống lại[33m 361[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/GoiL.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 328[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/noi/BoDeNoi.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 815[2mms[22m[39m
+   [32m✓[39m Bộ đề nói [2m(3)[22m
+     [33m[2m✓[22m[39m danh sách: chứng chỉ, số phần, đã luyện[33m 394[2mms[22m[39m
+     [33m[2m✓[22m[39m một bộ: thời gian, từng phần, khối lồng nhau, bài mẫu trong details, nhãn lạ không hiện, đề nói dài[33m 344[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/hoc/CardL.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 395[2mms[22m[39m
+ [32m✓[39m resources/js/app/i18n/i18n.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 192[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/AnhNgay.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[32m 227[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/ThuVienL.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[32m 120[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/taiVe.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/srs.test.ts [2m([22m[2m101 tests[22m[2m)[22m[32m 58[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/HomNayL.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 438[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/nghe/TuVungBaiNghe.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 561[2mms[22m[39m
+   [32m✓[39m Từ vựng của bài nghe (AI rút từ) [2m(3)[22m
+     [33m[2m✓[22m[39m rút: danh sách có checkbox và nhãn, mục đã có không chọn sẵn, loại bằng chữ, câu báo cắt bớt; lưu vào bộ mới với tên mặc định[33m 466[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ai/HoiAi.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 569[2mms[22m[39m
+   [32m✓[39m Trang Hỏi AI [2m(5)[22m
+     [33m[2m✓[22m[39m AI chưa mở cho tài khoản: không có mục Hỏi AI, mở thẳng đường dẫn thì Không tìm thấy[33m 386[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/TraTu.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 1412[2mms[22m[39m
+   [32m✓[39m Tra từ [2m(8)[22m
+     [33m[2m✓[22m[39m ô trống thì hiện tra gần đây: mở lại thẻ đã xem, bấm chữ cũ để tra lại[33m 374[2mms[22m[39m
+     [33m[2m✓[22m[39m gõ rồi ngừng thì tra; từ khớp đúng đứng đầu; đếm kết quả; chữ tra nằm trên đường dẫn[33m 335[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/de/DeLuyenChungChi.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 192[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/GoiKhoa.test.tsx [2m([22m[2m15 tests[22m[2m)[22m[33m 1170[2mms[22m[39m
+   [32m✓[39m Mở nội dung khoá: API trả 403 can_goi [2m(11)[22m
+     [33m[2m✓[22m[39m /viet/1: hiện khối CanGoi đúng kind, có link tới màn Gói[33m 325[2mms[22m[39m
+     [33m[2m✓[22m[39m /noi/1: hiện khối CanGoi đúng kind, có link tới màn Gói[33m 340[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/ThemVaoBo.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 388[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/Article.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/nghe/NgheHieu.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 610[2mms[22m[39m
+   [32m✓[39m Nghe hiểu [2m(4)[22m
+     [33m[2m✓[22m[39m tiêu đề, trình phát có điều khiển, không lộ lời thoại; nộp, kết quả từng câu[33m 481[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/BoThe.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 289[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/baiTap.test.ts [2m([22m[2m39 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ai/BaiHocAi.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 620[2mms[22m[39m
+   [32m✓[39m Bài học AI [2m(5)[22m
+     [33m[2m✓[22m[39m danh sách bài kèm điểm; nút gợi ý điền chủ đề; soạn bài gửi đúng thân rồi mở bài[33m 462[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/DuongLenNui.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 521[2mms[22m[39m
+ [32m✓[39m tests/js/swTai.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+Not implemented: navigation to another Document
+ [32m✓[39m resources/js/app/lib/ghiSau.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/doc/DanhSachDoc.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 273[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/SoTay.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 649[2mms[22m[39m
+   [32m✓[39m Sổ tay [2m(4)[22m
+     [33m[2m✓[22m[39m tìm trong sổ tay: ngừng gõ thì hỏi máy chủ; không khớp thì báo[33m 364[2mms[22m[39m
+ [32m✓[39m tests/js/lighthouse.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m tests/js/swPush.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/speech.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/nguPhap.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m resources/js/app/state/store.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/loTrinh/ModuleLoTrinh.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 212[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/api.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m resources/js/app/App.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 310[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/baoLoiMay.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/OAnh.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 101[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/nhacHoc.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/mayGiongMay.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 147[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/nghe/TrinhPhat.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 83[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/viet/DanhSachViet.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 241[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/RanhGioiLoi.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 98[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/AudioButton.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 92[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/chepChinhTa.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/khoaHoc.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/hoc/PhienLuyenL.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 165[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/noi/BaiNoiL.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 438[2mms[22m[39m
+   [32m✓[39m Bài nói: bảng điểm ở L [2m(3)[22m
+     [33m[2m✓[22m[39m bốn phần đúng thứ tự, nhận xét từ vựng; điểm có số thì không data-mo[33m 402[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/khoaHoc/ChonTrinhDo.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 123[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/MucLucTrang.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 312[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/de/DanhSachDe.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 227[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/HocCacThe.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 157[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/nhanGiongDai.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/ai/OHoiAi.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 86[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/BoTheChiTietL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 187[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/nghe/DocLoiThoai.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 97[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ai/VeLaiL.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 782[2mms[22m[39m
+   [32m✓[39m Đường quay lại ở Hỏi AI [2m(3)[22m
+     [33m[2m✓[22m[39m L, cuộc trò chuyện: link có biểu tượng, tên không có mũi tên chữ[33m 388[2mms[22m[39m
+     [33m[2m✓[22m[39m L, bài học AI: link tới danh sách bài, có biểu tượng[33m 346[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/boThe.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/viet/BaiVietL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 438[2mms[22m[39m
+   [32m✓[39m Bài viết: bảng điểm [2m(2)[22m
+     [33m[2m✓[22m[39m L: bảng lưới có tên tiêu chí, điểm x/y và nhận xét; không có caption[33m 397[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/TheTuL.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 286[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ai/DocLen.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 499[2mms[22m[39m
+   [32m✓[39m Hỏi AI đọc lên cho trình đọc màn hình [2m(3)[22m
+     [33m[2m✓[22m[39m lúc chờ: dòng "AI đang trả lời…" có role="status"[33m 403[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/AnhHomNay.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 221[2mms[22m[39m
+ [32m✓[39m tests/js/chuVietThang.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 648[2mms[22m[39m
+   [32m✓[39m app học không còn chữ viết thẳng [2m(1)[22m
+     [33m[2m✓[22m[39m mọi file trong resources/js/app[33m 636[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/md.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/noi/DanhSachNoi.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 247[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/AnXu.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 158[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/phim.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/wav.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/TienDoL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 225[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/fsrs.test.ts [2m([22m[2m62 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m tests/js/vungDocAi.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/BangDiemL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 47[2mms[22m[39m
+ [32m✓[39m tests/js/logoL.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/CaiDatL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 281[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/MuoiBonNgayL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 79[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/cheDoGanNhat.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/CacTieng.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/soSanh.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/ChoiceL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 64[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/VanBanMd.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/chang.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m tests/js/swTrangChoMang.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m tests/js/khoiGap.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/bia.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/LevelIconL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 51[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/nguPhap.chung.test.ts [2m([22m[2m28 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/muiGio.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/taiKhoanDuLieu.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/nghe.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
 
-[36m [2m❯[22m resources/js/app/screens/de/DeLuyen.test.tsx:[2m124:60[22m[39m
-    [90m122|[39m         fireEvent.click(within(screen.getByRole('group')).getByRole('b…
-    [90m123|[39m         const h = await screen.findByRole('heading', { name: 'Kết quả …
-    [90m124|[39m         [35mawait[39m [34mwaitFor[39m(() [33m=>[39m [34mexpect[39m(document[33m.[39mactiveElement)[33m.[39m[34mtoBe[39m(h))[33m;[39m
-    [90m   |[39m                                                            [31m^[39m
-    [90m125|[39m         [34mexpect[39m(screen[33m.[39m[34mgetByText[39m([32m'Tổng: 57% (57/100)'[39m))[33m.[39m[34mtoBeTruthy[39m()[33m;[39m
-    [90m126|[39m         [34mexpect[39m(screen[33m.[39m[34mgetByText[39m([32m'Chưa đạt'[39m))[33m.[39m[34mtoBeTruthy[39m()[33m;[39m
-[90m [2m❯[22m runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:[2m47:12[22m[39m
-[90m [2m❯[22m checkCallback node_modules/@testing-library/dom/dist/wait-for.js:[2m124:77[22m[39m
-[90m [2m❯[22m node_modules/@testing-library/dom/dist/wait-for.js:[2m97:7[22m[39m
-[90m [2m❯[22m waitFor node_modules/@testing-library/dom/dist/wait-for.js:[2m36:10[22m[39m
-[90m [2m❯[22m node_modules/@testing-library/dom/dist/wait-for.js:[2m164:54[22m[39m
-[90m [2m❯[22m Object.asyncWrapper node_modules/@testing-library/react/dist/pure.js:[2m88:28[22m[39m
-[90m [2m❯[22m waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:[2m164:35[22m[39m
-[90m [2m❯[22m resources/js/app/screens/de/DeLuyen.test.tsx:[2m124:15[22m[39m
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m resources/js/app/screens/nghe/ChepChinhTa.test.tsx[2m > [22mChép chính tả[2m > [22mnhả riêng Ctrl nghe lại tốc độ 1; Ctrl+Enter nghe chậm; có danh sách phím tắt và link lời thoại
+[31m[1mAssertionError[22m: expected "vi.fn()" to be called 2 times, but got 1 times[39m
+[36m [2m❯[22m resources/js/app/screens/nghe/ChepChinhTa.test.tsx:[2m270:22[22m[39m
+    [90m268|[39m         [34mexpect[39m(audio[33m.[39mplaybackRate)[33m.[39m[34mtoBe[39m([34m0.75[39m)[33m;[39m
+    [90m269|[39m         [34mnhaCtrl[39m()[33m;[39m
+    [90m270|[39m         [34mexpect[39m(play)[33m.[39m[34mtoHaveBeenCalledTimes[39m([34m2[39m)[33m;[39m
+    [90m   |[39m                      [31m^[39m
+    [90m271|[39m         [34mexpect[39m(audio[33m.[39mplaybackRate)[33m.[39m[34mtoBe[39m([34m1[39m)[33m;[39m
+    [90m272|[39m         [34mexpect[39m([34moGo[39m()[33m.[39mvalue)[33m.[39m[34mtoBe[39m([32m''[39m)[33m;[39m
 
 [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
 
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m141 passed[39m[22m[90m (142)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1368 passed[39m[22m[90m (1369)[39m
+[2m   Start at [22m 16:48:12
+[2m   Duration [22m 63.01s[2m (tests 42%, environment 34%, import 13%, setup 7%, transform 4%)[22m
+
+[2mEnvironment [22m [33mjsdom was created 142 times[39m[2m · 59.73s total, 34% of tracked time[22m
+[2m            [22m [2mcreate it once per worker with [22m[33mpool: 'vmThreads'[39m[2m (keeps per-file isolation) or [22m[33misolate: false[39m[2m (shares it across files)[22m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#test-environments[22m
+
+
+::error file=D%3A/a/lernbuch/lernbuch/resources/js/app/screens/nghe/ChepChinhTa.test.tsx,title=resources/js/app/screens/nghe/ChepChinhTa.test.tsx > Chép chính tả > nhả riêng Ctrl nghe lại tốc độ 1; Ctrl+Enter nghe chậm; có danh sách phím tắt và link lời thoại,line=270,column=22::AssertionError: expected "vi.fn()" to be called 2 times, but got 1 times%0A ❯ resources/js/app/screens/nghe/ChepChinhTa.test.tsx:270:22%0A%0A
 
 ==> Build giao diện (Vite)
 
@@ -71,7 +196,7 @@ s="divide-y divide-line border-t border-line"%0A+               >%0A+           
 transforming...
 
 /logo/dau.svg referenced in /logo/dau.svg didn't resolve at build time, it will remain unchanged to be resolved at runtime
-✓ 2418 modules transformed.
+✓ 2419 modules transformed.
 rendering chunks...
 computing gzip size...
 public/build/assets/wix-madefor-text-vietnamese-400-italic-_YBtF83J.woff2       4.02 kB
@@ -123,53 +248,53 @@ public/build/manifest.json                                                     2
 public/build/assets/app-44XYA0Ik.css                                           85.91 kB │ gzip:  15.32 kB
 public/build/assets/theme-CQgohZUd.css                                        726.74 kB │ gzip:  73.76 kB
 public/build/assets/app-BvRk9kiK.js                                             0.00 kB │ gzip:   0.02 kB
-public/build/assets/BangDiemL-CSoMy4Xa.js                                       1.08 kB │ gzip:   0.49 kB
-public/build/assets/TroGiup-BI0S86im.js                                         1.20 kB │ gzip:   0.59 kB
-public/build/assets/chung-BZmgwowu.js                                           1.22 kB │ gzip:   0.69 kB
-public/build/assets/TabHoiAi-D0c1O4Bx.js                                        1.38 kB │ gzip:   0.65 kB
-public/build/assets/speech-B0XOZeJI.js                                          1.95 kB │ gzip:   0.92 kB
-public/build/assets/NgheHieu-BnUJ_jyI.js                                        1.98 kB │ gzip:   0.98 kB
-public/build/assets/BoDeNoi-0hsIbvJQ.js                                         2.07 kB │ gzip:   1.00 kB
-public/build/assets/DocTheo-BVD9pqX1.js                                         2.20 kB │ gzip:   1.02 kB
-public/build/assets/YeuCau-CW-0Bh3e.js                                          2.85 kB │ gzip:   1.33 kB
-public/build/assets/NhomDocTheo-BO-cLhR2.js                                     3.25 kB │ gzip:   1.37 kB
-public/build/assets/LienHe-CuBGDTb4.js                                          3.56 kB │ gzip:   1.49 kB
-public/build/assets/XemBaiHocAi-Cy0pfVj9.js                                     4.49 kB │ gzip:   1.67 kB
-public/build/assets/CuocTroChuyen-BSdRk-Rs.js                                   4.55 kB │ gzip:   1.69 kB
-public/build/assets/TuVungBaiNghe-D7fnXUbX.js                                   6.01 kB │ gzip:   2.14 kB
-public/build/assets/LoiThoai-CCB5Yq03.js                                        6.64 kB │ gzip:   2.46 kB
-public/build/assets/BoDeNoiChiTiet-6ZLWyJnZ.js                                  8.80 kB │ gzip:   2.76 kB
-public/build/assets/HoiAi-I0N8_pc9.js                                           9.77 kB │ gzip:   3.24 kB
-public/build/assets/BaiViet-DLMhrp2i.js                                        21.14 kB │ gzip:   5.61 kB
-public/build/assets/BaiNoi-D-Jesx_a.js                                         21.67 kB │ gzip:   5.52 kB
-public/build/assets/en-B9bW8m2S.js                                             69.23 kB │ gzip:  24.81 kB
-public/build/assets/Goi-BTkO5MrI.js                                           141.18 kB │ gzip:  50.07 kB
-public/build/assets/main-DZimlthL.js                                          742.36 kB │ gzip: 204.12 kB
+public/build/assets/BangDiemL-Bu6jr5Oh.js                                       1.08 kB │ gzip:   0.48 kB
+public/build/assets/TroGiup-BsFhcoXF.js                                         1.20 kB │ gzip:   0.59 kB
+public/build/assets/chung-CpzgK7YJ.js                                           1.22 kB │ gzip:   0.69 kB
+public/build/assets/TabHoiAi-BdJMLw6r.js                                        1.38 kB │ gzip:   0.65 kB
+public/build/assets/speech-2CukkTO7.js                                          1.95 kB │ gzip:   0.91 kB
+public/build/assets/NgheHieu-BXm_ygum.js                                        1.98 kB │ gzip:   0.98 kB
+public/build/assets/BoDeNoi-BllTk1_N.js                                         2.07 kB │ gzip:   1.00 kB
+public/build/assets/DocTheo-CIn5NkEN.js                                         2.20 kB │ gzip:   1.02 kB
+public/build/assets/YeuCau-DnjUEyOI.js                                          2.85 kB │ gzip:   1.33 kB
+public/build/assets/NhomDocTheo-BsBYuYzy.js                                     3.25 kB │ gzip:   1.37 kB
+public/build/assets/LienHe-B-MCCuLR.js                                          3.56 kB │ gzip:   1.49 kB
+public/build/assets/XemBaiHocAi-OhCEa5S_.js                                     4.49 kB │ gzip:   1.67 kB
+public/build/assets/CuocTroChuyen-DUKtf5Qd.js                                   4.55 kB │ gzip:   1.69 kB
+public/build/assets/TuVungBaiNghe-CK7dtf2t.js                                   6.01 kB │ gzip:   2.14 kB
+public/build/assets/LoiThoai-CRBm30eQ.js                                        6.64 kB │ gzip:   2.46 kB
+public/build/assets/BoDeNoiChiTiet-S2rngfUw.js                                  8.80 kB │ gzip:   2.76 kB
+public/build/assets/HoiAi-pXd00C5v.js                                           9.77 kB │ gzip:   3.24 kB
+public/build/assets/BaiViet-1rYWdWR8.js                                        21.14 kB │ gzip:   5.61 kB
+public/build/assets/BaiNoi-Cs5I87_K.js                                         21.67 kB │ gzip:   5.53 kB
+public/build/assets/en-8feXKxm4.js                                             69.50 kB │ gzip:  24.91 kB
+public/build/assets/Goi-A0sr5Dsa.js                                           141.44 kB │ gzip:  50.17 kB
+public/build/assets/main-CAJzuTXt.js                                          744.71 kB │ gzip: 204.80 kB
 
 [33m[plugin builtin:vite-reporter]
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 1.56s[39m
+[32m✓ built in 963ms[39m
 
 ==> TỔNG KẾT
-✔ Định dạng PHP (Pint) (61.2 giây)
-✔ Phân tích tĩnh PHP (Larastan) (28.6 giây)
-✘ Test PHP (Pest, MySQL lernbuch_test) (mã 1, 515.2 giây)
-✔ Kiểu TypeScript (tsc) (13.1 giây)
-✔ ESLint (19.8 giây)
-✘ Test giao diện (Vitest) (mã 1, 99.5 giây)
-✔ Build giao diện (Vite) (2.2 giây)
-KẾT QUẢ: 5/7 bước đạt
+✘ Định dạng PHP (Pint) (mã 1, 32.9 giây)
+✔ Phân tích tĩnh PHP (Larastan) (18.4 giây)
+✘ Test PHP (Pest, MySQL lernbuch_test) (mã 1, 342 giây)
+✔ Kiểu TypeScript (tsc) (7.8 giây)
+✔ ESLint (37.7 giây)
+✘ Test giao diện (Vitest) (mã 1, 63.5 giây)
+✔ Build giao diện (Vite) (1.4 giây)
+KẾT QUẢ: 4/7 bước đạt
 CÓ BƯỚC CHƯA QUA - báo Claude đọc setup\ket-qua-test.txt
 **********************
 Windows PowerShell transcript end
-End time: 20261219155338
+End time: 20261219164917
 **********************
 
 ===== setup/ket-qua-kiem-tra.txt
-=== Kiem tra moi truong Lernbuch Sat 12/19/2026 15:53:39.13
+=== Kiem tra moi truong Lernbuch Sat 12/19/2026 16:49:17.17
 --- PHP
 PHP 8.5.14 (cli) (built: Dec 15 2026 22:46:17) (NTS Visual C++ 2022 x64)
 Copyright (c) The PHP Group
@@ -243,7 +368,7 @@ performance_schema
 sys
 --- Git
 git version 2.56.1.windows.2
-c6504af 2026-12-19 22:37:58 +0700 Lộ trình học đợt 3: số câu đúng theo bộ (meta.sets), bài tự kiểm đạt từ 70% (lernweb.diem_dat), ôn câu sai ở bước, Xong bài và trang chương; Hôm nay mở trình học; test
+437230e 2026-12-19 23:38:30 +0700 Lộ trình học đợt 1b: course_chapters.free_access (quản trị chọn chương mở hay khoá với gói Free), nội dung của chương đi theo chương; trang quản trị; test
 --- Lernbuch
 Laravel Framework 13.46.0
 .env: co
@@ -353,7 +478,7 @@ PASS  file lạ: giữ nguyên nội dung
 PASS  bỏ file lạ thì cập nhật được
 PASS  không ở nhánh main: dừng và nêu tên nhánh
 PASS  máy có commit riêng: dừng
-fatal: 'C:\Users\runneradmin\AppData\Local\Temp\lernbuch-git-2e82fccd\khong-co.git' does not appear to be a git repository
+fatal: 'C:\Users\runneradmin\AppData\Local\Temp\lernbuch-git-abe2a55d\khong-co.git' does not appear to be a git repository
 fatal: Could not read from remote repository.
 
 Please make sure you have the correct access rights
