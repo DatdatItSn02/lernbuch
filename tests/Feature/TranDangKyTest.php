@@ -52,7 +52,7 @@ it('mặc định 200; nhân viên, khách xem thử, tài khoản thử và tà
 
 it('dưới trần đăng ký được; đúng trần thì đăng ký bằng email bị chặn, có câu báo, trang đăng ký báo trước', function () {
     datTran(1);
-    $this->post('/dang-ky', dangKyTran('mot@gmail.com'))->assertRedirect('/app/hom-nay');
+    $this->post('/dang-ky', dangKyTran('mot@gmail.com'))->assertRedirect('/app/khoa-hoc');
     auth()->logout();
     $this->post('/dang-ky', dangKyTran('hai@gmail.com'))->assertSessionHasErrors(['email' => 'Bản beta đã đủ chỗ. Mời bạn quay lại sau.']);
     expect(User::query()->where('email', 'hai@gmail.com')->exists())->toBeFalse()
@@ -74,7 +74,7 @@ it('trần 0 không chặn', function () {
     User::factory()->count(3)->create();
     datTran(0);
     expect(TranDangKy::conCho())->toBeTrue();
-    $this->post('/dang-ky', dangKyTran('bon@gmail.com'))->assertRedirect('/app/hom-nay');
+    $this->post('/dang-ky', dangKyTran('bon@gmail.com'))->assertRedirect('/app/khoa-hoc');
 });
 
 it('giuCho: hết chỗ thì không gọi việc tạo; trong lúc giữ chỗ, dòng settings bị khoá trong giao dịch', function () {

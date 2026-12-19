@@ -7,6 +7,7 @@ use App\Support\Goi\Goi;
 use App\Support\KhoaHocChuong;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use stdClass;
 
@@ -20,7 +21,10 @@ class KhoaHocController extends Controller
 
         return response()->json([
             'data' => KhoaHocChuong::danhSach($goi),
-            'meta' => ['done' => (object) KhoaHocChuong::tienDo($user), 'next' => KhoaHocChuong::hocTiep($user, $goi)],
+            'meta' => [
+                'done' => (object) KhoaHocChuong::tienDo($user), 'next' => KhoaHocChuong::hocTiep($user, $goi),
+                'level' => KhoaHocChuong::trinhDo($user), 'levels' => KhoaHocChuong::cacCap(),
+            ],
         ]);
     }
 
@@ -58,6 +62,22 @@ class KhoaHocController extends Controller
         }
 
         return response()->json(['data' => ['done' => KhoaHocChuong::danhDau($user, $c, $p, $khoi, $xong)]]);
+    }
+
+    /** Lộ trình học đợt 1: người học chọn trình độ (cấp có chương); trả trình độ và "Học tiếp" mới. */
+    public function trinhDo(Request $request): JsonResponse
+    {
+        $user = $this->nguoiDung($request);
+        $cac = KhoaHocChuong::cacCap();
+
+        if ($cac === []) {
+            abort(404);
+        }
+
+        $hopLe = $request->validate(['level' => ['required', 'integer', Rule::in($cac)]]);
+        KhoaHocChuong::datTrinhDo($user, (int) $hopLe['level']);
+
+        return response()->json(['data' => ['level' => KhoaHocChuong::trinhDo($user), 'next' => KhoaHocChuong::hocTiep($user, Goi::khiKhoa($user))]]);
     }
 
     private function chuong(Request $request, string $ma): stdClass

@@ -178,7 +178,7 @@ it('xoá hẳn khi tới hạn: dữ liệu học của người này hết, ng�
 
     auth()->logout();
     $this->post('/dang-ky', ['name' => 'Lại', 'email' => 'het@example.com', 'password' => 'hoc-tieng-duc-1', 'password_confirmation' => 'hoc-tieng-duc-1', 'dong_y' => '1'])
-        ->assertRedirect('/app/hom-nay');
+        ->assertRedirect('/app/khoa-hoc');
 });
 
 it('người đã giữ tài khoản không bị xoá khi tới hạn', function () {

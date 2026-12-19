@@ -68,10 +68,12 @@ class GoogleController extends Controller
             return $this->loi($ketQua);
         }
 
+        $moi = $ketQua->wasRecentlyCreated;
         Auth::login($ketQua, true);
         $request->session()->regenerate();
 
-        return redirect()->intended('/app');
+        // Lộ trình học đợt 1: tài khoản vừa tạo vào thẳng Lộ trình
+        return $moi ? redirect('/app/khoa-hoc') : redirect()->intended('/app');
     }
 
     /** @return array<string, mixed>|null */

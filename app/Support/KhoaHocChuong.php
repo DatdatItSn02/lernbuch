@@ -257,13 +257,23 @@ final class KhoaHocChuong
         $cuoi = DB::table('user_block_progress as p')->join('course_blocks as b', 'b.id', '=', 'p.block_id')
             ->where('p.user_id', $u->id)->whereNull('b.deleted_at')
             ->orderByDesc('p.done_at')->orderByDesc('p.block_id')->value('p.chapter_id');
+        $cap = self::trinhDo($u);
 
-        if ($cuoi === null) {
+        if ($cuoi === null && $cap === null) {
             return null;
         }
 
         $chuong = self::cacChuong()->get(['course_chapters.id', 'course_chapters.code', 'course_chapters.level', 'course_chapters.access_tier'])->values();
-        $vt = $chuong->search(fn ($c) => (int) $c->id === (int) $cuoi);
+        // Lộ trình học đợt 1: tiếp chương đang học nếu nó không dưới trình độ đã chọn; không thì chương đầu của trình độ đó
+        $vt = $cuoi !== null ? $chuong->search(fn ($c) => (int) $c->id === (int) $cuoi) : false;
+
+        if ($vt !== false && $cap !== null && (int) $chuong[$vt]->level < $cap) {
+            $vt = false;
+        }
+
+        if ($vt === false && $cap !== null) {
+            $vt = $chuong->search(fn ($c) => (int) $c->level >= $cap);
+        }
 
         if ($vt === false) {
             return null;
@@ -289,6 +299,44 @@ final class KhoaHocChuong
         $ma = explode('.', (string) $dong->code);
 
         return ['chapter' => $ma[0], 'section' => $ma[1] ?? '', 'title_de' => (string) $dong->title_de, 'title_en' => $dong->title_en];
+    }
+
+    /** Khoá có chương (khoá của lộ trình học); chưa có chương thì null. */
+    public static function khoaLoTrinh(): ?stdClass
+    {
+        $id = self::cacChuong()->value('course_chapters.course_id');
+
+        return $id === null ? null : DB::table('courses')->where('id', $id)->first();
+    }
+
+    /** @return list<int> các cấp có chương đã xuất bản, tăng dần */
+    public static function cacCap(): array
+    {
+        return self::cacChuong()->reorder()->distinct()->orderBy('course_chapters.level')->pluck('course_chapters.level')
+            ->map(fn ($c) => (int) $c)->values()->all();
+    }
+
+    /** Trình độ người học tự chọn cho lộ trình (user_courses.placement_level của khoá có chương); khách hay chưa chọn: null. */
+    public static function trinhDo(User $u): ?int
+    {
+        $khoa = KhachXemThu::la($u) ? null : self::khoaLoTrinh();
+
+        if ($khoa === null) {
+            return null;
+        }
+
+        $cap = DB::table('user_courses')->where('user_id', $u->id)->where('course_id', $khoa->id)->value('placement_level');
+
+        return $cap === null ? null : (int) $cap;
+    }
+
+    public static function datTrinhDo(User $u, int $cap): void
+    {
+        $khoa = KhachXemThu::la($u) ? null : self::khoaLoTrinh();
+
+        if ($khoa !== null) {
+            KhoaHoc::luuMucTieu($u, $khoa, ['placement_level' => $cap]);
+        }
     }
 
     public static function maCuoi(string $code): string

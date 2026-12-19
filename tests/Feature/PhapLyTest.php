@@ -25,7 +25,7 @@ it('đăng ký thiếu ô đồng ý: lỗi can_dong_y, không tạo người; c
     $this->from('/dang-ky')->post('/dang-ky', $mau)->assertRedirect('/dang-ky')->assertSessionHasErrors(['dong_y' => __('auth.can_dong_y')]);
     expect(User::query()->where('email', 'lan.dk@example.com')->exists())->toBeFalse();
 
-    $this->post('/dang-ky', dangKyDongY())->assertRedirect('/app/hom-nay');
+    $this->post('/dang-ky', dangKyDongY())->assertRedirect('/app/khoa-hoc');
     $u = User::query()->where('email', 'lan.dk@example.com')->firstOrFail();
     $dong = DB::table('consents')->where('user_id', $u->id)->orderBy('kind')->get();
     expect($dong->pluck('kind')->all())->toBe(['privacy', 'terms'])

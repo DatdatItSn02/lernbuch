@@ -193,7 +193,7 @@ it('đăng ký khi đang dùng tiếng Anh: tài khoản mới có ui_locale = e
 
     $this->withUnencryptedCookie('ngon_ngu', 'en')->post('/dang-ky', [
         'name' => 'Anna', 'email' => 'anna@example.com', 'password' => 'hoc-tieng-duc-1', 'password_confirmation' => 'hoc-tieng-duc-1', 'dong_y' => '1',
-    ])->assertRedirect('/app/hom-nay');
+    ])->assertRedirect('/app/khoa-hoc');
 
     $user = User::query()->where('email', 'anna@example.com')->firstOrFail();
     expect($user->ui_locale)->toBe('en');

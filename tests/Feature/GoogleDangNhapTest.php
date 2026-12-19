@@ -90,7 +90,7 @@ it('state sai, thiếu, dùng lại lần hai: báo lỗi, không tạo người
     // state đã bị lấy ra ở lần trên: dùng lại cũng hỏng
     $this->get('/dang-nhap/google');
     $state = (string) session('google.state');
-    $this->get('/dang-nhap/google/ve?state='.$state.'&code=x')->assertRedirect('/app');
+    $this->get('/dang-nhap/google/ve?state='.$state.'&code=x')->assertRedirect('/app/khoa-hoc');
     Auth::logout();
     $this->get('/dang-nhap/google/ve?state='.$state.'&code=x')->assertRedirect('/dang-nhap')->assertSessionHasErrors('email');
 
@@ -121,7 +121,7 @@ it('Google lỗi (token 400, userinfo 500, lỗi mạng): google_loi, không t�
 it('người mới: tạo tài khoản đã xác minh, không mật khẩu, có liên kết, hai dòng đồng ý, tiếng đúng, có lịch sử đăng nhập', function () {
     giaGoogle(nguoiGoogle());
 
-    veTuGoogle($this)->assertRedirect('/app');
+    veTuGoogle($this)->assertRedirect('/app/khoa-hoc');
 
     $u = User::query()->where('email', 'mai.google@example.com')->firstOrFail();
     $this->assertAuthenticatedAs($u);
@@ -143,7 +143,7 @@ it('người mới không có tên ở Google: lấy phần trước @; đăng k
     giaGoogle(nguoiGoogle(['name' => '', 'email' => 'anna.k@example.com']));
     $this->withUnencryptedCookie('ngon_ngu', 'en');
 
-    veTuGoogle($this)->assertRedirect('/app');
+    veTuGoogle($this)->assertRedirect('/app/khoa-hoc');
     $u = User::query()->where('email', 'anna.k@example.com')->firstOrFail();
     expect($u->name)->toBe('anna.k')->and($u->ui_locale)->toBe('en');
 });

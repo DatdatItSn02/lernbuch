@@ -15,6 +15,8 @@ return [
     'email' => 'email',
     'lowercase_usernames' => true,
     'home' => '/app/hom-nay',
+    // Lộ trình học đợt 1: tài khoản mới đăng ký vào thẳng Lộ trình (chọn trình độ)
+    'redirects' => ['register' => '/app/khoa-hoc'],
     'prefix' => '',
     'domain' => null,
 
