@@ -1852,7 +1852,7 @@ dat	pest	-	tests/Feature/NoiDungApiTest.php	chưa đăng nhập thì 401, chưa 
 dat	pest	-	tests/Feature/NoiDungApiTest.php	loại thẻ: chỉ loại có thẻ đã xuất bản, theo thứ tự, kèm số thẻ
 dat	pest	-	tests/Feature/NoiDungApiTest.php	cây chủ đề Từ vựng: nhóm › chủ đề vừa › chủ đề nhỏ theo thứ tự; bỏ chủ đề đã ẩn, thẻ nháp, thẻ riêng của người khác
 dat	pest	-	tests/Feature/NoiDungApiTest.php	lọc theo cấp (khoảng cấp, 0 = chưa xếp) và loại từ: chỉ còn chủ đề có thẻ khớp, số đếm theo bộ lọc
-hong	pest	-	tests/Feature/NoiDungApiTest.php	Giao tiếp và loại thẻ khác dùng cùng cây chủ đề; loại chưa có thẻ thì rỗng
+dat	pest	-	tests/Feature/NoiDungApiTest.php	Giao tiếp và loại thẻ khác dùng cùng cây chủ đề; loại chưa có thẻ thì rỗng
 dat	pest	-	tests/Feature/NoiDungApiTest.php	bộ lọc sai thì 422 đúng ô
 dat	pest	-	tests/Feature/NoiDungApiTest.php	trang chủ đề: thông tin, vị trí, số thẻ theo cấp và loại từ, 20 thẻ mỗi trang theo thứ tự cấp
 dat	pest	-	tests/Feature/NoiDungApiTest.php	trang chủ đề: lọc theo chữ (không dấu, ae/oe/ue, tiếng Việt không dấu), loại từ, cấp
