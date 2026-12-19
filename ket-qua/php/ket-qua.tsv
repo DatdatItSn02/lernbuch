@@ -1493,6 +1493,8 @@ dat	pest	-	tests/Feature/LoTrinhHocApiTest.php	Học tiếp: chưa chọn trình
 dat	pest	-	tests/Feature/LoTrinhHocApiTest.php	xong hết hai chương thì không còn Học tiếp
 dat	pest	-	tests/Feature/LoTrinhHocApiTest.php	khách xem thử: chọn trình độ trả 200 nhưng không lưu gì
 dat	pest	-	tests/Feature/LoTrinhHocApiTest.php	Hôm nay: người chưa học gì đã chọn cấp 1 có Học tiếp K01
+dat	pest	-	tests/Feature/LoTrinhHocApiTest.php	chương: vị trí trong chặng, giai đoạn và chương kế
+dat	pest	-	tests/Feature/LoTrinhHocApiTest.php	chương: chương kế ở cấp khác thì mỗi chặng chỉ có một chương; chương khoá vẫn 403
 dat	pest	-	tests/Feature/LoTrinhNhanhTest.php	chưa chọn nhánh thì theo mục tiêu with data set "dataset "chưa có mục tiêu""
 dat	pest	-	tests/Feature/LoTrinhNhanhTest.php	chưa chọn nhánh thì theo mục tiêu with data set "dataset "du học""
 dat	pest	-	tests/Feature/LoTrinhNhanhTest.php	chưa chọn nhánh thì theo mục tiêu with data set "dataset "học nghề""
