@@ -1860,6 +1860,7 @@ dat	pest	-	tests/Feature/NoiDungApiTest.php	trang chủ đề lọc theo tiến 
 dat	pest	-	tests/Feature/NoiDungApiTest.php	chủ đề không có, đã ẩn, hay không phải chủ đề nhỏ thì 404 khong_thay
 dat	pest	-	tests/Feature/NoiDungApiTest.php	thẻ từ: nghĩa, câu ví dụ, mẹo, vị trí trong chủ đề, sổ tay của chính mình
 dat	pest	-	tests/Feature/NoiDungApiTest.php	thẻ nháp, thẻ không có, mã sai thì 404; thẻ riêng của người khác cũng 404 (mục tự kiểm 8)
+dat	pest	-	tests/Feature/NoiDungApiTest.php	learned_count: chưa học thì 0; chỉ đếm thẻ mức 1 trở lên của chính mình, không tạm ngưng; theo bộ lọc cấp
 dat	pest	-	tests/Feature/NoiDungTiengAnhTest.php	bài và bộ tiếng Anh hiện ở thư viện cả hai tiếng giao diện, nguyên văn, có base_lang, không cờ tiếng Việt with data set "('en')"
 dat	pest	-	tests/Feature/NoiDungTiengAnhTest.php	bài và bộ tiếng Anh hiện ở thư viện cả hai tiếng giao diện, nguyên văn, có base_lang, không cờ tiếng Việt with data set "('vi')"
 dat	pest	-	tests/Feature/NoiDungTiengAnhTest.php	bài tiếng Việt cũ vẫn như trước: giao diện en có cờ vi khi chưa có bản dịch
