@@ -1,0 +1,78 @@
+import { DongDang, TuDuc } from '../../../components/Article';
+import { AudioButton } from '../../../components/AudioButton';
+import type { TheHoc } from '../../../lib/hoc';
+import { cacNghiaHien } from '../../../lib/luyen';
+import { useStore } from '../../../state/store';
+import { useTaiKhoan } from '../../../state/taiKhoan';
+import { so, t } from '../../../i18n';
+import { useGhiLuot } from '../../hoc/chung';
+import { HangThe } from './BuocTuVung';
+
+/**
+ * Lộ trình học đợt 3b: bước Từ vựng bằng thẻ thật của bài. "Nhớ rồi" (Tốt) và "Chưa nhớ" (Quên) ở thẻ chưa học (box 0) ghi một
+ * lượt chấm qua hàng chờ sẵn có (không gắn phiên, chế độ flashcard): từ vào hàng ôn. Thẻ đã ở hàng ôn, thẻ đã chấm trong lần mở
+ * trình học này (daCham giữ ở TrinhHoc, rời bước rồi quay lại không chấm lại) và khách xem thử thì chỉ xem, không ghi.
+ */
+export function BuocTheTu({
+    cards,
+    daCham,
+    onCham,
+    body,
+    topic,
+}: {
+    cards: TheHoc[];
+    daCham: ReadonlySet<number>;
+    onCham: (id: number) => void;
+    body: string;
+    topic?: { slug: string; name: string };
+}) {
+    const { settings } = useStore();
+    const { toi } = useTaiKhoan();
+    const khach = toi?.guest === true;
+    const { ghi } = useGhiLuot(null, 'flashcard', false);
+    const soDaCham = cards.filter((c) => daCham.has(c.id)).length;
+    const daTrongHang = (c: TheHoc) => c.box > 0 || daCham.has(c.id);
+
+    return (
+        <HangThe
+            ds={cards}
+            khoa={(c) => c.id}
+            matTruoc={(c) => (
+                <>
+                    <TuDuc the={c} className="block text-study-word font-bold break-words" />
+                    <span className="mt-1 block text-ink-2">
+                        <DongDang the={c} />
+                    </span>
+                </>
+            )}
+            matSau={(c) => {
+                const ngu = cacNghiaHien(c, settings.langs);
+                const nghia = ngu.length > 0 ? ngu.map((l) => c.meanings[l]) : [c.meanings.en ?? c.meanings.vi ?? ''];
+                return (
+                    <>
+                        {nghia.map((n, i) => (
+                            <span key={i} className="block text-title font-bold">
+                                {n}
+                            </span>
+                        ))}
+                        {c.example?.sentence && (
+                            <span lang="de" className="mt-2 block text-label text-ink-2">
+                                {c.example.sentence}
+                            </span>
+                        )}
+                    </>
+                );
+            }}
+            nghe={(c) => <AudioButton text={c.front} url={c.audio} />}
+            dongPhu={khach ? undefined : (c) => (daTrongHang(c) ? t('hocBai.daTrongHangOn') : t('hocBai.seVaoHangOn'))}
+            onTraLoi={(c, nho, lucHien) => {
+                if (khach || c.box !== 0 || daCham.has(c.id)) return;
+                ghi(c, nho ? 'tot' : 'quen', lucHien);
+                onCham(c.id);
+            }}
+            hetThem={soDaCham > 0 ? <p className="mt-2">{t('hocBai.daVaoHangOn', { k: so(soDaCham) })}</p> : undefined}
+            body={body}
+            topic={topic}
+        />
+    );
+}

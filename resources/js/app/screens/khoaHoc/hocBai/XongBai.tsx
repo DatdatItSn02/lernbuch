@@ -18,6 +18,7 @@ export function XongBai({
     xong,
     toiBuoc,
     sets,
+    soVaoHangOn = 0,
 }: {
     chuong: string;
     p: PhanChiTiet["data"];
@@ -25,6 +26,7 @@ export function XongBai({
     xong: Set<string>;
     toiBuoc: (i: number | "xong") => string;
     sets?: Record<string, KetQuaBo>;
+    soVaoHangOn?: number;
 }) {
     const khoi = p.blocks;
     const daXong = khoi.filter((k) => xong.has(k.code)).length;
@@ -84,6 +86,17 @@ export function XongBai({
                         </div>
                     ))}
                 </dl>
+            )}
+            {soVaoHangOn > 0 && (
+                <p className="mt-4">
+                    {t("hocBai.daVaoHangOn", { k: so(soVaoHangOn) })}{" "}
+                    <Link
+                        to="/hoc?on=1"
+                        className="inline-flex min-h-11 items-center font-semibold underline underline-offset-2"
+                    >
+                        {t("hocBai.onTheHomNay")}
+                    </Link>
+                </p>
             )}
             {kq.wrong > 0 && (
                 <NutLink

@@ -1,5 +1,6 @@
 // Đức–Anh đợt 3: khoá học theo chương (API /khoa-hoc, docs/viec-de-en-dot-3.md mục 3 B2).
 import { api } from './api';
+import type { TheHoc } from './hoc';
 
 export type ChuongTomTat = {
     code: string;
@@ -29,6 +30,9 @@ type DauPhan = { code: string; kind: LoaiPhan; lesson_code: string | null; title
 
 /** Lộ trình học đợt 3: kết quả một bộ của khối (lần trả lời gần nhất của từng câu); need, passed chỉ có ở bài tự kiểm. */
 export type KetQuaBo = { slug: string; items: number; scored: number; answered: number; correct: number; wrong: number; need?: number; passed?: boolean };
+
+/** Lộ trình học đợt 3b: thẻ từ vựng của bài (GET khoa-hoc/{ma}/{phan}/the), như thẻ của phiên học. */
+export type TheCuaBai = { data: { cards: TheHoc[] } };
 
 export type ChuongChiTiet = {
     data: Omit<ChuongTomTat, 'routes' | 'blocks' | 'locked'> & {

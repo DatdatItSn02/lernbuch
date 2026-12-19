@@ -159,6 +159,20 @@ final class PhienHoc
     }
 
     /**
+     * Lộ trình học đợt 3b: thẻ chung đang xuất bản của một chủ đề (thẻ của bài khoá học), theo thứ tự trong chủ đề, như thẻ của phiên
+     * (mức, hạn ôn, câu ví dụ chính). Không xét khoá theo chủ đề: chương đã qua KhoaHocChuong::chan. Không ghi gì.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function theCuaChuDe(User $user, int $chuDeId, int $toiDa = 200): array
+    {
+        $ids = NoiDung::xepThe(NoiDung::cacThe($user)->where('cards.topic_id', $chuDeId)->whereNull('cards.owner_user_id'))
+            ->limit($toiDa)->pluck('cards.id')->map(fn ($v) => (int) $v)->all();
+
+        return self::theChoPhien($user, $ids, 'flashcard');
+    }
+
+    /**
      * Gói học khi mất mạng của một chủ đề: mọi thẻ người học xem được theo thứ tự trong chủ đề, như thẻ của phiên
      * (câu ví dụ chính, mức và hạn ôn hiện tại, đáp án nhiễu để chạy đủ 7 chế độ), kèm múi giờ và số từ mới mỗi phiên
      * để app tự lập phiên như máy chủ. Không ghi gì; lượt chấm khi mất mạng gửi sau, không có mã phiên.

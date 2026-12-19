@@ -98,6 +98,8 @@ function TrinhHoc({
     const [dangGui, datDangGui] = useState(false);
     const [loiGhi, datLoiGhi] = useState(false);
     const h1 = useRef<HTMLHeadingElement>(null);
+    // Lộ trình học đợt 3b: thẻ đã chấm (vào hàng ôn) trong lần mở trình học này
+    const [daCham, datDaCham] = useState<ReadonlySet<number>>(() => new Set());
     const choDang = `${vi}:${trang}`;
     const truoc = useRef(choDang);
 
@@ -281,6 +283,7 @@ function TrinhHoc({
                             xong={xong}
                             toiBuoc={toiBuoc}
                             sets={sets}
+                            soVaoHangOn={daCham.size}
                         />
                     ) : tuVung && khoi ? (
                         <BuocTuVung
@@ -288,6 +291,10 @@ function TrinhHoc({
                             tuVung={tuVung}
                             body={khoi.body ?? ""}
                             topic={khoi.topic}
+                            chuong={chuong}
+                            phan={phan}
+                            daCham={daCham}
+                            onCham={(id) => datDaCham((s) => new Set(s).add(id))}
                         />
                     ) : hoiThoai && khoi ? (
                         <BuocHoiThoai hoi={hoiThoai} clip={khoi.clip} />

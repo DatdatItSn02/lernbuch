@@ -2096,5 +2096,10 @@ export const vi = {
         chuaDatNgan: 'Chưa đạt {x}/{n}',
         datNgan: 'Đạt {x}/{n}',
         onSaiChuong: 'Ôn {k} câu sai của chương',
+        // Lộ trình học đợt 3b: từ của bài vào hàng ôn thẻ
+        daTrongHangOn: 'Từ này đã ở trong hàng ôn.',
+        seVaoHangOn: 'Chọn Nhớ rồi hay Chưa nhớ để đưa từ này vào hàng ôn.',
+        daVaoHangOn: '{k} từ đã vào hàng ôn. Tới hạn, chúng hiện ở Ôn hôm nay.',
+        onTheHomNay: 'Ôn thẻ hôm nay',
     },
 };

@@ -1,4 +1,4 @@
-# Lộ trình học đợt 3b: từ của bài vào hàng ôn thẻ
+# Lộ trình học đợt 3b: từ của bài vào hàng ôn thẻ ✅
 
 Viết 19/12/2026 cho Opus. Lộ trình: `docs/lo-trinh-hoc.md`. Nhánh `work/lo-trinh-hoc`. Làm **sau đợt 3** (cùng sửa `HocBai.tsx`, `XongBai.tsx`); không phụ thuộc đợt 1b.
 
@@ -101,4 +101,10 @@ Props: `cards: TheHoc[]`, `daCham: RefObject<Set<number>>` (giữ ở `TrinhHoc`
 
 ## Ghi chú khi làm
 
-(Opus ghi ở đây những chỗ làm khác file này và lý do.)
+(Opus, 19/12)
+
+- `daCham` giữ bằng state (`ReadonlySet<number>`) ở `TrinhHoc`, không bằng ref: đọc ref lúc vẽ bị luật React chặn; `soVaoHangOn` là `daCham.size`.
+- Phần chung của hai chế độ tách thành `HangThe<T>` trong `BuocTuVung.tsx` (chế độ bảng giữ nguyên hành vi đợt 2); `BuocTheTu.tsx` chỉ còn mặt thẻ, dòng gợi ý và lượt chấm.
+- Mặt trước thẻ thật có thêm dòng dạng từ (`DongDang`); nghĩa theo các tiếng đang bật, không bật tiếng nào thì nghĩa tiếng Anh rồi tiếng Việt.
+- `useGhiLuot(…, false)`: không xả hàng chờ khi hết thẻ; hàng chờ tự gửi theo hẹn giờ sẵn có.
+- Test Vitest "khối không có chủ đề" tách thành ca riêng: cùng đường `/khoa-hoc/K01/S01` trong một ca thì `useApi` dùng lại bản cũ có chủ đề.

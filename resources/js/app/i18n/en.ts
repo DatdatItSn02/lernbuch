@@ -2098,5 +2098,10 @@ export const en: TuDien = {
         chuaDatNgan: 'Not passed {x}/{n}',
         datNgan: 'Passed {x}/{n}',
         onSaiChuong: 'Review {k} wrong answers of this chapter',
+        // Lộ trình học đợt 3b: từ của bài vào hàng ôn thẻ
+        daTrongHangOn: 'This word is already in your review queue.',
+        seVaoHangOn: 'Choose Got it or Not yet to add this word to your review queue.',
+        daVaoHangOn: '{k} words were added to your review queue. They show up in today\'s review when due.',
+        onTheHomNay: 'Review today\'s cards',
     },
 };

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Support\Goi\Goi;
+use App\Support\Hoc\PhienHoc;
 use App\Support\KhoaHocChuong;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -69,6 +70,16 @@ class KhoaHocController extends Controller
         }
 
         return response()->json(['data' => ['done' => KhoaHocChuong::danhDau($user, $c, $p, $khoi, $xong)]]);
+    }
+
+    /** Lộ trình học đợt 3b: thẻ từ vựng của bài (chủ đề gắn với phần); phần không có chủ đề thì rỗng. */
+    public function the(Request $request, string $ma, string $phan): JsonResponse
+    {
+        $user = $this->nguoiDung($request);
+        $c = $this->chuong($request, $ma);
+        $p = KhoaHocChuong::timPhan($c, $phan) ?? abort(404);
+
+        return response()->json(['data' => ['cards' => $p->topic_id !== null ? PhienHoc::theCuaChuDe($user, (int) $p->topic_id) : []]]);
     }
 
     /** Lộ trình học đợt 1: người học chọn trình độ (cấp có chương); trả trình độ và "Học tiếp" mới. */
