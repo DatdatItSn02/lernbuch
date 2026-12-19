@@ -11,6 +11,8 @@ Mẫu tham khảo: artifact "Deutsch mit System A1 · Lernpfad" (khoá → chư�
 - App: `/khoa-hoc` (danh sách chương, lọc cấp và tuyến), `/khoa-hoc/K01` (các phần), `/khoa-hoc/K01/S01` (đọc cả phần trên một trang, tick từng khối, bấm bài tập thì sang `/bai-tap/lam` rồi quay về).
 - Chỗ yếu với người mới: khoá học không nằm trên thanh điều hướng (chỉ là một dòng link ở Hôm nay); không hỏi trình độ; "Học tiếp" chỉ có sau khi đã đánh dấu một khối; một phần là một trang dài phải tự tick.
 
+Bản mẫu giao diện người dùng đã chốt 19/12 (9 màn, artifact riêng của người dùng): https://claude.ai/artifact/JtoephtuU1pxxrYbwQJqre . File việc tả lại đủ, không cần mở.
+
 ## Quyết định
 
 1. **Lộ trình học = khoá học theo chương**, không dựng hệ thống thứ hai. Tên trên giao diện: "Lộ trình" (`/khoa-hoc`, giữ đường dẫn).
@@ -78,6 +80,7 @@ Mẫu tham khảo: artifact "Deutsch mit System A1 · Lernpfad" (khoá → chư�
 | Đợt | Nội dung | File việc | Trạng thái |
 | --- | --- | --- | --- |
 | 1 | **Chọn trình độ và bản đồ lộ trình**: API trình độ, "Học tiếp" theo trình độ, màn Lộ trình (chọn trình độ, tab cấp mặc định theo người học, trạng thái chương), trang chương có "Học tiếp" và bài đang học, mục "Lộ trình" trên thanh điều hướng, tài khoản mới vào thẳng Lộ trình | `docs/viec-lo-trinh-hoc-dot-1.md` | xong trên nhánh 19/12, chưa lên `main` |
+| 1c | **Bản đồ theo chặng và giai đoạn** (người dùng chốt bản mẫu 19/12): thanh 6 chặng A1 đến C2, mỗi chặng hai giai đoạn, chương nằm trên đường đi dọc có thẻ "Bạn đang ở đây", mốc cuối giai đoạn, ô về đích; trang chương chia bốn giai đoạn (khởi động, học bài mới, luyện thêm, về đích) | `docs/viec-lo-trinh-hoc-dot-1c.md` | viết 19/12, chưa làm |
 | 1b | **Chương mở hay khoá với gói Free do quản trị chọn**: cột `course_chapters.free_access`, luật khoá chương, nội dung của chương đi theo chương, trang quản trị (ô chọn, lọc, thao tác hàng loạt) | `docs/viec-lo-trinh-hoc-dot-1b.md` | viết 19/12, chưa làm |
 | 2 | **Trình học từng bước** (`/khoa-hoc/K01/S01/hoc`): mỗi khối một màn, thanh tiến độ, "Tiếp" tự đánh dấu khối; từ vựng lật thẻ và nghe; hội thoại nghe từng lượt; ngữ pháp chia trang theo mục đánh số; bài tập chạy bằng trình làm bài sẵn có rồi quay về bước kế; lưu chỗ đang học; màn "Xong bài" dẫn sang bài kế | chưa viết | |
 | 3 | **Cổng cuối chương và ôn**: Selbsttest có điểm đạt, chương "xong" khi đạt; câu sai của chương gom lại để ôn; từ của bài vào hàng ôn thẻ; Hôm nay lấy "Học tiếp" làm thẻ chính (file của phiên Giao diện L, phải phối hợp) | chưa viết | |
