@@ -21,6 +21,7 @@ const ROUTE_THAM_SO = [
     'PUT api/v1/ngu-phap/{slug}/da-doc' => ['chung', 'ghi dấu đã đọc vào dòng của chính người gọi'],
     'GET api/v1/khoa-hoc/{ma}' => ['chung', 'chương khoá học hệ thống; khối đã xong lấy của người đang đăng nhập'],
     'GET api/v1/khoa-hoc/{ma}/{phan}' => ['chung', 'phần của chương khoá học hệ thống; khối đã xong lấy của người đang đăng nhập'],
+    'GET api/v1/khoa-hoc/{ma}/{phan}/the' => ['chung', 'thẻ hệ thống của chủ đề gắn với phần (không lấy thẻ riêng); mức ôn lấy của người đang đăng nhập'],
     'PUT api/v1/khoa-hoc/{ma}/{phan}/xong' => ['chung', 'ghi khối đã xong vào dòng của chính người gọi'],
     'PUT api/v1/bai-tap/cau/{id}/da-hieu' => ['chung', 'mã câu bài tập hệ thống; ghi vào dòng của chính người gọi'],
     'GET api/v1/bai-tap/tai/{slug}' => ['chung', 'gói bài tập hệ thống'],

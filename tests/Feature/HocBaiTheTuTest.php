@@ -58,14 +58,15 @@ it('thẻ riêng của người khác cùng chủ đề không lọt vào', func
 
 it('phần không có chủ đề, chưa nhập từ vựng: rỗng; phần lạ 404; chưa đăng nhập 401', function () {
     nhapGoiThe('khoa-hoc');
+    auth()->logout();
+    $this->app['auth']->forgetGuards();
+    $this->getJson('/api/v1/khoa-hoc/K01/S01/the')->assertUnauthorized();
+
+    $this->actingAs($this->user);
     $this->getJson('/api/v1/khoa-hoc/K01/S00/the')->assertOk()->assertJsonPath('data.cards', []);
     $this->getJson('/api/v1/khoa-hoc/K01/S01/the')->assertOk()->assertJsonPath('data.cards', []);
     $this->getJson('/api/v1/khoa-hoc/K01/S09/the')->assertNotFound();
     $this->getJson('/api/v1/khoa-hoc/K99/S01/the')->assertNotFound();
-
-    auth()->logout();
-    $this->app['auth']->forgetGuards();
-    $this->getJson('/api/v1/khoa-hoc/K01/S01/the')->assertUnauthorized();
 });
 
 it('chương khoá với gói Free: 403', function () {
