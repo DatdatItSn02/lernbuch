@@ -114,7 +114,6 @@ function OHocTiep({ cd, to, bia }: { cd: ChuDeNho; to: string; bia?: string }) {
     return (
         <Link
             to={to}
-            aria-label={t('chuDeL.hocTiepNhan', { ten, x: cd.learned_count, n: cd.card_count })}
             data-testid="o-hoc-tiep"
             className="mt-4 flex min-h-[92px] max-w-[520px] items-stretch overflow-hidden rounded-md bg-box text-on-box transition-colors duration-200 hover:bg-box/90"
         >
@@ -124,6 +123,8 @@ function OHocTiep({ cd, to, bia }: { cd: ChuDeNho; to: string; bia?: string }) {
                 <span lang={sau ? 'de' : undefined} className="mt-0.5 block font-display text-title font-bold break-words">
                     {ten}
                 </span>
+                {/* Tên cho trình đọc là chữ nhìn thấy cộng phần tiến độ (axe: label-content-name-mismatch) */}
+                <span className="sr-only">{`, ${t('chuDeL.daHocSr', { x: cd.learned_count, n: cd.card_count })}`}</span>
                 <span aria-hidden="true" className="mt-3 block h-[5px] overflow-hidden rounded-sm bg-on-box/25">
                     <span className="block h-full bg-nhan" style={{ width: `${phanTram}%` }} />
                 </span>

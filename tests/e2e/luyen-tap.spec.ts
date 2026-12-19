@@ -141,7 +141,8 @@ test('làm bài chấm ngay bằng bàn phím: chọn, gõ, câu sai quay lại;
         await expect(page.getByRole('heading', { level: 1 })).toHaveText('Đúng ngay lần đầu 2/4 câu.');
     }
 
-    // Đợt 11: xu đang ẩn (lib/xu.ts)
+    // Đợt 11: xu đang ẩn (lib/xu.ts); chờ gửi kết quả xong (dòng "Đang tải…" của tổng kết mất) rồi mới kiểm
+    await expect(page.getByRole('main').getByText('Đang tải…')).toHaveCount(0);
     await expect(page.getByText(/^\+\d+ xu$/)).toHaveCount(0);
     await expect(page.getByRole('region', { name: 'Cần ôn lại' }).getByRole('listitem')).toHaveCount(dienThoai ? 1 : 2);
     await kiem(page, 'tổng kết', `app-tong-ket-bai-${info.project.name}`);
@@ -181,7 +182,8 @@ test('làm cả phiếu rồi chấm: Enter sang câu sau, Ctrl+Enter chấm, gh
         await page.getByRole('button', { name: 'Vẫn chấm' }).click();
     }
     await expect(page.getByText(dienThoai ? 'Đúng 1/2 câu.' : 'Đúng 2/3 câu.', { exact: true })).toBeVisible();
-    // Đợt 11: xu đang ẩn (lib/xu.ts)
+    // Đợt 11: xu đang ẩn (lib/xu.ts); chờ gửi kết quả xong (dòng "Đang tải…" của tổng kết mất) rồi mới kiểm
+    await expect(page.getByRole('main').getByText('Đang tải…')).toHaveCount(0);
     await expect(page.getByText(/^\+\d+ xu$/)).toHaveCount(0);
     if (!dienThoai) await expect(page.getByText('Mạo từ xác định ở Nominativ: der, die, das.')).toBeVisible();
     await kiem(page, 'phiếu đã chấm', `app-phieu-da-cham-${info.project.name}`);

@@ -146,7 +146,8 @@ describe('Chủ đề L: ô Học tiếp', () => {
         ]);
         renderApp('/chu-de');
         const o = await screen.findByTestId('o-hoc-tiep');
-        expect(o.getAttribute('aria-label')).toBe('Học tiếp: Guten Tag!, đã học 3/12 từ');
+        expect(o.getAttribute('aria-label')).toBeNull();
+        expect(o.textContent).toBe('Học tiếpGuten Tag!, đã học 3/12 từ');
         expect(o.getAttribute('href')).toBe('/hoc?chu-de=o3');
         expect(within(o).getByText('Guten Tag!').getAttribute('lang')).toBe('de');
         // Đợt 11: nền hộp tối ở cả hai bản (bản tối tim và nhan cùng một màu nên thanh chìm vào nền)
@@ -159,7 +160,7 @@ describe('Chủ đề L: ô Học tiếp', () => {
         moCay([{ slug: 'a1', name: 'A1', parents: [muc('p1', [{ slug: 'q1', hoc: 10 }, { slug: 'q2' }, { slug: 'q3' }])] }]);
         renderApp('/chu-de');
         const o = await screen.findByTestId('o-hoc-tiep');
-        expect(o.getAttribute('aria-label')).toBe('Học tiếp: Chủ đề q2, đã học 0/10 từ');
+        expect(o.textContent).toBe('Học tiếpChủ đề q2, đã học 0/10 từ');
         expect(o.querySelector('img')).toBeNull();
     });
 
