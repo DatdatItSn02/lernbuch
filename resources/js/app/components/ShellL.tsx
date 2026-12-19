@@ -14,7 +14,7 @@ type Muc = { to: string; khoa: Khoa; icon: typeof Sunrise; cung?: string[]; ai?:
 
 const NAV_L: Muc[] = [
     { to: '/hom-nay', khoa: 'khung.homNay', icon: Sunrise, cung: ['/lo-trinh', '/khoa-hoc'] },
-    { to: '/chu-de', khoa: 'khung.chuDe', icon: Library, cung: ['/cap-do', '/giao-tiep', '/tu/'] },
+    { to: '/chu-de', khoa: 'khung.chuDe', icon: Library, cung: ['/giao-tiep', '/tu/'] },
     { to: '/bai-tap', khoa: 'khung.luyenTap', icon: PencilLine, cung: ['/ngu-phap', '/dong-tu', '/so-nhieu', '/nghe', '/doc', '/viet', '/noi', '/de-luyen'] },
     { to: '/tra-tu', khoa: 'khung.traTu', icon: Search },
 ];

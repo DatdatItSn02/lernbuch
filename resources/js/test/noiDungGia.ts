@@ -122,10 +122,10 @@ export function cayChuDe(u: URL): CayChuDe {
         const cd = CHU_DE[slug];
         const n = loc.filter((th) => th.chuDe === slug).length;
         if (cd.bo !== bo || n === 0) continue;
-        const g = nhom.get(cd.group[0]) ?? { slug: cd.group[0], name: cd.group[1], topic_count: 0, card_count: 0, parents: [] };
+        const g = nhom.get(cd.group[0]) ?? { slug: cd.group[0], name: cd.group[1], topic_count: 0, card_count: 0, learned_count: 0, parents: [] };
         g.topic_count += 1;
         g.card_count += n;
-        g.parents.push({ slug: cd.parent[0], name: cd.parent[1], topics: [{ slug, name: cd.name, icon: null, card_count: n }] });
+        g.parents.push({ slug: cd.parent[0], name: cd.parent[1], topics: [{ slug, name: cd.name, icon: null, card_count: n, learned_count: 0 }] });
         nhom.set(cd.group[0], g);
     }
     const groups = [...nhom.values()];

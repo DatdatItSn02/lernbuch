@@ -2,7 +2,7 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { tachChu } from '../components/CauBamDuoc';
 import { giaApi } from '../../test/fakeApi';
-import { demThe, docCap, tenCap, tenLoaiTu, trangCuaBo, truyVan } from './noiDung';
+import { demThe, docCap, tenCap, tachTen, tenLoaiTu, trangCuaBo, truyVan } from './noiDung';
 import { useApi } from './useApi';
 
 describe('noiDung: hàm phụ', () => {
@@ -29,7 +29,7 @@ describe('noiDung: hàm phụ', () => {
         expect(demThe('pattern', 1)).toBe('1 câu');
         expect(trangCuaBo('vocab')).toEqual({ to: '/chu-de', khoa: 'khung.chuDe' });
         expect(trangCuaBo('comm')).toEqual({ to: '/giao-tiep', khoa: 'noiDung.giaoTiep' });
-        expect(trangCuaBo('phrase')).toEqual({ to: '/cap-do?bo=phrase', khoa: 'noiDung.capDo' });
+        expect(trangCuaBo('phrase')).toEqual({ to: '/chu-de', khoa: 'khung.chuDe' });
     });
 
     it('tachChu: chữ có lược, dấu nối, số; dấu câu và khoảng trắng để riêng', () => {
@@ -98,5 +98,21 @@ describe('useApi', () => {
         const sau = renderHook(() => useApi<{ n: number }>('/d'));
         expect(sau.result.current).toMatchObject({ duLieu: { n: 1 }, dangTai: true });
         await waitFor(() => expect(sau.result.current.duLieu).toEqual({ n: 2 }));
+    });
+});
+
+describe('tachTen', () => {
+    it('tách ở lần đầu gặp dấu có dấu cách hai bên', () => {
+        expect(tachTen('Guten Tag! — Greeting and introducing yourself', '—')).toEqual(['Guten Tag!', 'Greeting and introducing yourself']);
+        expect(tachTen('Hallo! · Hello!', '·')).toEqual(['Hallo!', 'Hello!']);
+        expect(tachTen('A · B · C', '·')).toEqual(['A', 'B · C']);
+    });
+
+    it('không có dấu, dấu không có dấu cách, dấu ở đầu hay cuối thì không tách', () => {
+        expect(tachTen('Bánh mì', '·')).toEqual(['Bánh mì', null]);
+        expect(tachTen('A·B', '·')).toEqual(['A·B', null]);
+        expect(tachTen('Wort—Bedeutung', '—')).toEqual(['Wort—Bedeutung', null]);
+        expect(tachTen(' — chỉ nghĩa', '—')).toEqual([' — chỉ nghĩa', null]);
+        expect(tachTen('Tên — ', '—')).toEqual(['Tên — ', null]);
     });
 });

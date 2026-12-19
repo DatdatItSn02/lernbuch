@@ -59,6 +59,12 @@ class NoiDungController extends Controller
         $dem = $theoLoaiTu(NoiDung::locCap($goc(), $cap))->selectRaw('cards.topic_id AS id, COUNT(*) AS n')->groupBy('cards.topic_id')
             ->pluck('n', 'id')->map(fn ($n) => (int) $n);
 
+        // Giao diện L, đợt 10: số từ đã học (mức 1 trở lên, không tạm ngưng; cùng cách đếm với PhienHoc::demTheoMuc), một truy vấn
+        /** @var Collection<int, int> $daHoc */
+        $daHoc = $theoLoaiTu(NoiDung::locCap(PhienHoc::theVaTienDo($user)->where('cards.collection', $bo)->whereNotNull('cards.topic_id'), $cap))
+            ->where('p.box', '>', 0)->selectRaw('cards.topic_id AS id, COUNT(*) AS n')->groupBy('cards.topic_id')
+            ->pluck('n', 'id')->map(fn ($n) => (int) $n);
+
         $nho = NoiDung::cacChuDe()->where('depth', 3)->where('collection', $bo)->whereIn('id', $dem->keys()->all())->get();
         $vua = NoiDung::cacChuDe()->whereIn('id', $nho->pluck('parent_id')->unique()->values()->all())->get()->keyBy('id');
         $nhom = NoiDung::cacChuDe()->whereIn('id', $vua->pluck('parent_id')->unique()->values()->all())->get()->keyBy('id');
@@ -74,7 +80,12 @@ class NoiDungController extends Controller
 
             $cay[$ong->id] ??= ['t' => $ong, 'vua' => []];
             $cay[$ong->id]['vua'][$cha->id] ??= ['t' => $cha, 'nho' => []];
-            $cay[$ong->id]['vua'][$cha->id]['nho'][] = [...NoiDung::tenGon($t), 'icon' => $t->icon, 'card_count' => $dem[(int) $t->id]];
+            $cay[$ong->id]['vua'][$cha->id]['nho'][] = [
+                ...NoiDung::tenGon($t),
+                'icon' => $t->icon,
+                'card_count' => $dem[(int) $t->id],
+                'learned_count' => $daHoc[(int) $t->id] ?? 0,
+            ];
         }
 
         $nhomRa = [];
@@ -85,7 +96,13 @@ class NoiDungController extends Controller
             }
 
             $cacNho = array_merge(...array_column($cacVua, 'topics'));
-            $nhomRa[] = [...NoiDung::tenGon($g), 'topic_count' => count($cacNho), 'card_count' => array_sum(array_column($cacNho, 'card_count')), 'parents' => $cacVua];
+            $nhomRa[] = [
+                ...NoiDung::tenGon($g),
+                'topic_count' => count($cacNho),
+                'card_count' => array_sum(array_column($cacNho, 'card_count')),
+                'learned_count' => array_sum(array_column($cacNho, 'learned_count')),
+                'parents' => $cacVua,
+            ];
         }
 
         // G4 tuần 2: chủ đề nhỏ khoá theo gói có locked

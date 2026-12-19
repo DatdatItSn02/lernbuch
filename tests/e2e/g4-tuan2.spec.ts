@@ -128,11 +128,12 @@ test('thay câu trả lời, gói Free: dấu khoá ở Đọc → khối "thu�
     await kiem(page, info, 'goi-free');
 
     await page.goto('/app/chu-de/banh-mi-tu-vung');
-    await page.getByRole('button', { name: 'Đổi chế độ' }).click();
+    await page.getByRole('button', { name: /^Đổi chế độ/ }).click();
     const cheDo = page.getByRole('navigation', { name: 'Chế độ học' });
     await expect(cheDo.getByRole('link', { name: /Listening/ })).toContainText(KHOA);
     await expect(cheDo.getByRole('link', { name: /Quiz/ })).not.toContainText(KHOA);
-    await expect(page.getByText(/Tải về máy thuộc gói Premium\./)).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Tải để học khi không có mạng' })).toHaveCount(0);
+    // Đợt 10: trang chủ đề chỉ có biểu tượng khoá, link tới màn Gói
+    await expect(page.getByRole('link', { name: /^Tải về máy thuộc gói Premium\./ })).toBeVisible();
+    await expect(page.getByRole('button', { name: /^Tải về máy:/ })).toHaveCount(0);
     expect(loi).toEqual([]);
 });

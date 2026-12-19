@@ -1,5 +1,6 @@
-import { CircleCheck, Download, RotateCw, Square, Trash2 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { CircleCheck, Download, LoaderCircle, Lock, RotateCw, Square, Trash2 } from 'lucide-react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { Link } from 'react-router';
 import { OfflineCanGoi } from './Goi';
 import { demThe } from '../lib/noiDung';
 import { cacGoi, goiCua, taiChuDe, taiNhieu, tomTatGoi, xoaChuDeTai, type TienDoTai, type TomTatGoi } from '../lib/offline';
@@ -17,19 +18,25 @@ type TrangThai =
 const gio = (luc: number) => new Intl.DateTimeFormat(ngonNgu(), { dateStyle: 'short', timeStyle: 'short' }).format(new Date(luc * 1000));
 
 const NUT = 'inline-flex min-h-11 items-center gap-2 rounded-md px-3 text-label font-semibold transition-colors duration-200';
+/** Đợt 10: nút vuông chỉ có biểu tượng (trang một chủ đề). */
+export const NUT_ICON =
+    'relative inline-flex size-11 shrink-0 items-center justify-center rounded-md text-ink-2 transition-colors duration-200 hover:bg-sunken hover:text-ink disabled:opacity-60';
+/** Đợt 10: nút chữ nhỏ không viền (cuối một mục ở trang Chủ đề). */
+const NUT_NHO = 'inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 text-label font-semibold text-ink-2 transition-colors duration-200 hover:bg-sunken hover:text-ink';
 
 /**
  * Tải về máy để học khi không có mạng. Một chủ đề (`slug`): thẻ, mức hiện tại, đáp án nhiễu, audio; bấm tải, thấy tiến độ,
  * xong thì ghi đã tải lúc nào, tải lại bản mới hoặc xoá khỏi máy. Cả một mục (`slugs`, G3 tuần 9): xem TaiCaMuc.
  * Trình duyệt không lưu được (không có IndexedDB) thì ẩn.
  */
-export function TaiVeMay(p: { slug: string; bo: string; soThe: number } | { slugs: string[] }) {
+export function TaiVeMay(p: ({ slug: string; bo: string; soThe: number } | { slugs: string[] }) & { gon?: boolean }) {
     // G4 tuần 2: gói không có học offline thì không tải mới được; cái đã tải vẫn hiện, vẫn xoá được
     const choTai = coOffline(useTaiKhoan().toi);
-    return 'slugs' in p ? <TaiCaMuc slugs={p.slugs} choTai={choTai} /> : <TaiMotChuDe {...p} choTai={choTai} />;
+    const gon = p.gon ?? false;
+    return 'slugs' in p ? <TaiCaMuc slugs={p.slugs} choTai={choTai} gon={gon} /> : <TaiMotChuDe slug={p.slug} bo={p.bo} soThe={p.soThe} choTai={choTai} gon={gon} />;
 }
 
-function TaiMotChuDe({ slug, bo, soThe, choTai }: { slug: string; bo: string; soThe: number; choTai: boolean }) {
+function TaiMotChuDe({ slug, bo, soThe, choTai, gon }: { slug: string; bo: string; soThe: number; choTai: boolean; gon: boolean }) {
     const [tt, setTt] = useState<TrangThai>({ kieu: 'dang-xem' });
 
     useEffect(() => {
@@ -41,7 +48,16 @@ function TaiMotChuDe({ slug, bo, soThe, choTai }: { slug: string; bo: string; so
     }, [slug]);
 
     if (typeof indexedDB === 'undefined' || tt.kieu === 'dang-xem') return null;
-    if (!choTai && (tt.kieu === 'chua' || tt.kieu === 'loi')) return <OfflineCanGoi className="mt-3" />;
+    if (!choTai && (tt.kieu === 'chua' || tt.kieu === 'loi')) {
+        // Đợt 10: trang chủ đề chỉ có biểu tượng; bấm thì tới trang gói
+        return gon ? (
+            <Link to="/goi?vi=offline" aria-label={`${t('goi.offlineCanGoi')} ${t('goi.xemGoi')}`} title={t('goi.offlineCanGoi')} className={NUT_ICON}>
+                <Lock size={18} aria-hidden="true" />
+            </Link>
+        ) : (
+            <OfflineCanGoi className="mt-3" />
+        );
+    }
 
     const tai = () => {
         setTt({ kieu: 'dang-tai', tienDo: { buoc: 'the', xong: 0, tong: 1 } });
@@ -53,6 +69,8 @@ function TaiMotChuDe({ slug, bo, soThe, choTai }: { slug: string; bo: string; so
     const xoa = () => {
         void xoaChuDeTai(slug).then(() => setTt({ kieu: 'chua', vuaXoa: true }));
     };
+
+    if (gon) return <TaiMotGon tt={tt} bo={bo} soThe={soThe} choTai={choTai} tai={tai} xoa={xoa} />;
 
     const nut = NUT;
     return (
@@ -93,6 +111,65 @@ function TaiMotChuDe({ slug, bo, soThe, choTai }: { slug: string; bo: string; so
     );
 }
 
+/**
+ * Đợt 10: cách vẽ gọn ở trang một chủ đề: một nút biểu tượng đứng ở dòng đầu danh sách; câu mô tả thành tên cho trình đọc.
+ * Dòng chữ nhỏ bên dưới (chiếm trọn một hàng của khối flex cha) chỉ có chữ khi đang tải, có lỗi, vừa xoá hay mở mục đã tải.
+ */
+function TaiMotGon({ tt, bo, soThe, choTai, tai, xoa }: { tt: TrangThai; bo: string; soThe: number; choTai: boolean; tai: () => void; xoa: () => void }) {
+    const [mo, setMo] = useState(false);
+    const vung = useId();
+    const moTa = t('taiVe.moTa', { the: demThe(bo, soThe) });
+    return (
+        <>
+            {tt.kieu === 'xong' ? (
+                <button
+                    type="button"
+                    aria-expanded={mo}
+                    aria-controls={vung}
+                    aria-label={t('taiVe.daTai', { the: demThe(bo, tt.goi.so_the), luc: gio(tt.goi.saved_at) })}
+                    title={t('taiVe.daTaiGon')}
+                    onClick={() => setMo((x) => !x)}
+                    className={`${NUT_ICON} text-tim`}
+                >
+                    <CircleCheck size={20} aria-hidden="true" />
+                </button>
+            ) : (
+                <button
+                    type="button"
+                    onClick={tai}
+                    disabled={tt.kieu === 'dang-tai'}
+                    aria-label={`${t('taiVe.nutGon')}: ${moTa}`}
+                    title={`${t('taiVe.nutGon')}: ${moTa}`}
+                    className={NUT_ICON}
+                >
+                    {tt.kieu === 'dang-tai' ? <LoaderCircle size={20} aria-hidden="true" className="animate-spin" /> : <Download size={20} aria-hidden="true" />}
+                </button>
+            )}
+            <div id={vung} role="status" data-testid="dong-tai" className="order-last basis-full text-label text-ink-2 tabular-nums empty:hidden">
+                {tt.kieu === 'chua' && tt.vuaXoa && t('taiVe.daXoa')}
+                {tt.kieu === 'dang-tai' &&
+                    (tt.tienDo.buoc === 'the' ? t('taiVe.dangTaiThe') : t('taiVe.dangTaiAudio', { xong: tt.tienDo.xong, tong: tt.tienDo.tong }))}
+                {tt.kieu === 'loi' && <span className="font-semibold text-danger">{t('taiVe.loi')}</span>}
+                {tt.kieu === 'xong' && mo && (
+                    <span className="flex flex-wrap items-center gap-x-1">
+                        <span className="mr-1">{t('taiVe.daTai', { the: demThe(bo, tt.goi.so_the), luc: gio(tt.goi.saved_at) })}</span>
+                        {choTai && (
+                            <button type="button" onClick={tai} className={`${NUT_NHO} text-tim`}>
+                                <RotateCw size={16} aria-hidden="true" />
+                                {t('taiVe.taiLai')}
+                            </button>
+                        )}
+                        <button type="button" onClick={xoa} className={NUT_NHO}>
+                            <Trash2 size={16} aria-hidden="true" />
+                            {t('taiVe.xoa')}
+                        </button>
+                    </span>
+                )}
+            </div>
+        </>
+    );
+}
+
 type TrangThaiMuc = { kieu: 'dang-xem' } | { kieu: 'yen'; coSan: number; loi?: boolean } | { kieu: 'dang-tai'; xong: number; tong: number; dangDung: boolean };
 
 /**
@@ -100,7 +177,7 @@ type TrangThaiMuc = { kieu: 'dang-xem' } | { kieu: 'yen'; coSan: number; loi?: b
  * (giữ cái đã xong). Xong hoặc lỗi giữa chừng thì hiện số chủ đề đã có trên máy; bấm lại chỉ tải cái còn thiếu.
  * Đã có đủ thì nút thành "Tải lại bản mới" (tải lại cả mục).
  */
-function TaiCaMuc({ slugs, choTai }: { slugs: string[]; choTai: boolean }) {
+function TaiCaMuc({ slugs, choTai, gon }: { slugs: string[]; choTai: boolean; gon: boolean }) {
     const [tt, setTt] = useState<TrangThaiMuc>({ kieu: 'dang-xem' });
     const dung = useRef(false);
     const khoa = slugs.join('|');
@@ -142,6 +219,35 @@ function TaiCaMuc({ slugs, choTai }: { slugs: string[]; choTai: boolean }) {
     };
 
     const du = tt.kieu === 'yen' && tt.coSan === tong;
+    if (gon) {
+        // Đợt 10: nút chữ nhỏ không viền ở cuối mục đang mở; số chủ đề đã có trên máy đứng sau
+        return (
+            <div className="flex flex-wrap items-center gap-x-2 py-1">
+                {tt.kieu === 'dang-tai' ? (
+                    <>
+                        <p role="status" className="text-label text-ink-2 tabular-nums">
+                            {t('taiVe.dangTaiMuc', { xong: tt.xong, tong: tt.tong })}
+                        </p>
+                        <button type="button" onClick={bamDung} disabled={tt.dangDung} className={`${NUT_NHO} disabled:opacity-60`}>
+                            <Square size={14} aria-hidden="true" />
+                            {t('taiVe.dung')}
+                        </button>
+                    </>
+                ) : (
+                    <>
+                        <button type="button" onClick={() => void tai()} className={NUT_NHO}>
+                            {du ? <RotateCw size={16} aria-hidden="true" /> : <Download size={16} aria-hidden="true" />}
+                            {du ? t('taiVe.taiLai') : t('taiVe.nutGon')}
+                        </button>
+                        <p role="status" className="text-label text-ink-2 tabular-nums">
+                            {tt.loi && <span className="mr-2 font-semibold text-danger">{t('taiVe.loi')}</span>}
+                            {tt.coSan > 0 && t('taiVe.daTaiMuc', { xong: tt.coSan, tong })}
+                        </p>
+                    </>
+                )}
+            </div>
+        );
+    }
     return (
         <div className="mt-1 mb-2 flex flex-wrap items-center gap-x-3 gap-y-1">
             {tt.kieu === 'dang-tai' ? (

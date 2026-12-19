@@ -6,7 +6,6 @@ import { DangTai } from './components/TaiNoiDung';
 import { CaiDat } from './screens/CaiDat';
 import { Don } from './screens/Don';
 import { Goi } from './screens/Goi';
-import { CapDo } from './screens/CapDo';
 import { ChuDe } from './screens/ChuDe';
 import { ChuDeIndex } from './screens/ChuDeIndex';
 import { Hoc } from './screens/Hoc';
@@ -114,7 +113,7 @@ export function AppRoutes() {
                 <Route path="khoa-hoc/:chuong" element={<ChuongKhoaHoc />} />
                 <Route path="khoa-hoc/:chuong/:phan" element={<PhanKhoaHoc />} />
                 <Route path="chu-de" element={<ChuDeIndex key="chu-de" />} />
-                <Route path="cap-do" element={<CapDo />} />
+                <Route path="cap-do" element={<Navigate to="/chu-de" replace />} />
                 <Route path="giao-tiep" element={<ChuDeIndex key="giao-tiep" kieu="giao-tiep" />} />
                 <Route path="chu-de/:ma" element={<ChuDe />} />
                 <Route path="tu/:ma" element={<TheTu />} />

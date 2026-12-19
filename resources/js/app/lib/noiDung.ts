@@ -44,8 +44,10 @@ export type TenGon = { slug: string; name: string };
 
 export type ChuDeNho = TenGon & {
     /** G4 tuần 2: thuộc gói Premium (chỉ có khi khoá). */
-    locked?: true; icon: string | null; card_count: number };
-export type NhomChuDe = TenGon & { topic_count: number; card_count: number; parents: (TenGon & { topics: ChuDeNho[] })[] };
+    locked?: true; icon: string | null; card_count: number;
+    /** Giao diện L, đợt 10: số thẻ người đang xem đã học (mức 1 trở lên, không tạm ngưng). */
+    learned_count: number };
+export type NhomChuDe = TenGon & { topic_count: number; card_count: number; learned_count: number; parents: (TenGon & { topics: ChuDeNho[] })[] };
 
 export type CayChuDe = {
     collection: { code: string; name: string };
@@ -153,11 +155,21 @@ const LOAI_TU: Record<string, Khoa> = {
 /** Tên loại từ viết thường ("danh từ"); mã lạ thì hiện "khác". */
 export const tenLoaiTu = (pos: string | null) => (pos ? t(LOAI_TU[pos] ?? 'loaiTu.khac') : '');
 
-/** Tên trang danh sách chứa một loại thẻ: Từ vựng theo chủ đề, Giao tiếp, còn lại ở Cấp độ. */
+/** Trang danh sách chứa một loại thẻ: Giao tiếp có trang riêng, còn lại ở Chủ đề (đợt 10 bỏ trang Cấp độ). */
 export function trangCuaBo(bo: string): { to: string; khoa: Khoa } {
-    if (bo === 'vocab') return { to: '/chu-de', khoa: 'khung.chuDe' };
     if (bo === 'comm') return { to: '/giao-tiep', khoa: 'noiDung.giaoTiep' };
-    return { to: `/cap-do?bo=${bo}`, khoa: 'noiDung.capDo' };
+    return { to: '/chu-de', khoa: 'khung.chuDe' };
+}
+
+/**
+ * Giao diện L, đợt 10: tách tên ở lần đầu gặp dấu (có dấu cách hai bên), vd "Hallo! · Hello!" với " · " thành
+ * ["Hallo!", "Hello!"]. Không có dấu (hoặc dấu không có dấu cách hai bên) thì [tên, null].
+ */
+export function tachTen(name: string, dau: string): [string, string | null] {
+    const i = name.indexOf(` ${dau} `);
+    if (i <= 0) return [name, null];
+    const sau = name.slice(i + dau.length + 2).trim();
+    return sau ? [name.slice(0, i).trim(), sau] : [name, null];
 }
 
 /** Đơn vị đếm: câu cho Giao tiếp, Mẫu câu; từ cho các loại khác. */

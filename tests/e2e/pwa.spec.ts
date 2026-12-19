@@ -49,8 +49,9 @@ const homNay = (page: Page) =>
 
 async function taiChuDe(page: Page) {
     await page.goto('/app/chu-de/so-dem-tu-vung');
-    await page.getByRole('button', { name: 'Tải để học khi không có mạng' }).click();
-    await expect(page.getByText(/^Đã tải về máy 25 từ lúc/)).toBeVisible({ timeout: 30_000 });
+    // Đợt 10: nút tải chỉ có biểu tượng; xong thì thành nút "đã tải" (tên đọc ra lúc tải)
+    await page.getByRole('button', { name: /^Tải về máy:/ }).click();
+    await expect(page.getByRole('button', { name: /^Đã tải về máy 25 từ lúc/ })).toBeVisible({ timeout: 30_000 });
 }
 
 test.describe('cài app và học khi mất mạng', () => {

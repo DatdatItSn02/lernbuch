@@ -1,3 +1,4 @@
+import 'fake-indexeddb/auto';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { giaNoiDung, trangChuDe, tuyenChuDe } from '../../test/noiDungGia';
@@ -10,6 +11,8 @@ const bodyRows = () => {
 const words = () => bodyRows().map((r) => within(r).getAllByRole('cell')[0].querySelector('a')?.textContent);
 const where = () => screen.getByTestId('duong-dan').textContent;
 
+const moLoc = () => fireEvent.click(screen.getByRole('button', { name: /^Lọc/ }));
+
 async function mo(duong: string) {
     const goi = giaNoiDung({ ...tuyenChuDe('banh-mi-tu-vung'), ...tuyenChuDe('so-dem-tu-vung'), ...tuyenChuDe('o-tiem-banh-giao-tiep') });
     renderApp(duong);
@@ -18,37 +21,103 @@ async function mo(duong: string) {
 }
 
 describe('Trang chủ đề (API): sổ từ hai cột', () => {
-    it('đầu trang: vị trí trong cây, tên hai thứ tiếng, loại thẻ và số từ, ô học chủ đề', async () => {
+    it('đầu trang: link về nhóm, tên hai thứ tiếng, một thanh tiến độ, nút Bắt đầu học và nút đổi chế độ', async () => {
         await mo('/chu-de/banh-mi-tu-vung');
         expect(screen.getByRole('heading', { level: 1, name: 'Bánh mì · bánh ngọt' })).toBeTruthy();
         expect(screen.getByText('Bread · cake').getAttribute('lang')).toBe('en');
-        const crumbs = within(screen.getByRole('navigation', { name: 'Vị trí' })).getAllByRole('listitem');
-        expect(crumbs.map((c) => c.textContent)).toEqual(['Chủ đề', 'Ăn uống', 'Bánh và tiệm bánh']);
-        expect(within(crumbs[0]).getByRole('link').getAttribute('href')).toBe('/chu-de');
-        expect(screen.getByText('Từ vựng · 5 từ')).toBeTruthy();
-        // Người học chưa học thẻ nào: 5 chưa học, nút học lấy 5 từ mới (số mỗi lượt là 10)
-        expect(screen.getByText('0 đến hạn · 5 chưa học · 0 đã thành quả')).toBeTruthy();
-        const hoc = screen.getByRole('link', { name: /Học chủ đề này/ });
+        const ve = within(screen.getByRole('navigation', { name: 'Vị trí' })).getByRole('link');
+        expect(ve.textContent).toBe('Ăn uống');
+        expect(ve.getAttribute('href')).toBe('/chu-de?nhom=an-uong');
+        // Không còn dòng "Từ vựng · n từ" và dòng tiến độ bằng chữ
+        expect(screen.queryByText('Từ vựng · 5 từ')).toBeNull();
+        expect(screen.queryByText(/chưa học · 0 đã thành quả/)).toBeNull();
+        expect(screen.getByRole('img', { name: 'Đã học 0/5 từ, 0 đến hạn' })).toBeTruthy();
+        // Người học chưa học thẻ nào: nút "Bắt đầu học", số ôn và mới nằm trong tên cho trình đọc
+        const hoc = screen.getByRole('link', { name: 'Bắt đầu học: 0 ôn · 5 mới' });
         expect(hoc.getAttribute('href')).toBe('/hoc?chu-de=banh-mi-tu-vung');
-        expect(hoc.textContent).toContain('0 ôn · 5 mới');
-        // Các chế độ khác học ngay trong chủ đề này
+        expect(hoc.textContent).toBe('Bắt đầu học');
+        // Nút vuông mở bảy ô chế độ ngay dưới; Esc đóng và trả tiêu điểm
+        const doi = screen.getByRole('button', { name: 'Đổi chế độ, đang là Flashcard' });
+        expect(doi.getAttribute('aria-expanded')).toBe('false');
+        expect(screen.queryByRole('navigation', { name: 'Chế độ học' })).toBeNull();
+        fireEvent.click(doi);
+        expect(doi.getAttribute('aria-expanded')).toBe('true');
         const cheDo = within(screen.getByRole('navigation', { name: 'Chế độ học' })).getAllByRole('link');
         expect(cheDo).toHaveLength(7);
         expect(cheDo[1].getAttribute('href')).toBe('/hoc?chu-de=banh-mi-tu-vung&che-do=quiz');
-        // Tiêu đề trang đặt trong useEffect, có thể chạy sau lúc bảng đã hiện: chờ chứ không kiểm ngay
+        fireEvent.keyDown(cheDo[1], { key: 'Escape' });
+        expect(doi.getAttribute('aria-expanded')).toBe('false');
+        expect(document.activeElement).toBe(doi);
+        // Nút tải gọn chỉ có biểu tượng, câu mô tả thành tên cho trình đọc
+        expect((await screen.findByRole('button', { name: 'Tải về máy: 5 từ, kèm audio. Học được cả khi mất mạng.' })).textContent).toBe('');
         await waitFor(() => expect(document.title).toBe('Bánh mì · bánh ngọt · Lernbuch'));
     });
 
-    it('bảng: mạo từ tách riêng, link sang thẻ, dòng dạng từ và cấp; "–" là không có số nhiều; thẻ chưa xếp cấp không ghi cấp', async () => {
+    it('tên có " — ": h1 là phần trước (tiếng Đức), dòng dưới là nghĩa', async () => {
+        giaNoiDung({
+            'GET /api/v1/chu-de/gt': () => ({
+                json: {
+                    data: {
+                        topic: { slug: 'gt', name: 'Guten Tag! — Greeting', name_en: null, icon: null, collection: { code: 'vocab', name: 'Từ vựng' }, card_count: 0 },
+                        parent: null,
+                        group: null,
+                        levels: [],
+                        pos: [],
+                        progress: { due: 0, new: 0, levels: [0, 0, 0, 0, 0, 0] },
+                        cards: [],
+                    },
+                    meta: { page: 1, per_page: 20, total: 0, pages: 1 },
+                },
+            }),
+        });
+        renderApp('/chu-de/gt');
+        const h1 = await screen.findByRole('heading', { level: 1, name: 'Guten Tag!' });
+        expect(h1.getAttribute('lang')).toBe('de');
+        expect(screen.getByText('Greeting')).toBeTruthy();
+        // Không có nhóm: link về danh sách
+        expect(within(screen.getByRole('navigation', { name: 'Vị trí' })).getByRole('link').getAttribute('href')).toBe('/chu-de');
+        // Không có thẻ để học: không có nút học, không có nút đổi chế độ
+        expect(screen.getByText('Đã học hết chủ đề này')).toBeTruthy();
+        expect(screen.queryByRole('button', { name: /Đổi chế độ/ })).toBeNull();
+    });
+
+    it('khối Lọc đóng mặc định; bấm thì mở, bấm lần nữa thì đóng', async () => {
+        await mo('/chu-de/banh-mi-tu-vung');
+        const loc = screen.getByRole('button', { name: 'Lọc' });
+        expect(loc.getAttribute('aria-expanded')).toBe('false');
+        expect(screen.queryByRole('searchbox')).toBeNull();
+        expect(screen.queryByRole('group', { name: 'Cấp của thẻ' })).toBeNull();
+        fireEvent.click(loc);
+        expect(loc.getAttribute('aria-expanded')).toBe('true');
+        expect(document.getElementById(loc.getAttribute('aria-controls')!)?.hidden).toBe(false);
+        expect(screen.getByRole('searchbox', { name: 'Tìm trong chủ đề' })).toBeTruthy();
+        expect(screen.getByRole('group', { name: 'Cấp của thẻ' })).toBeTruthy();
+        expect(screen.getByRole('group', { name: 'Che cột để tự kiểm' })).toBeTruthy();
+        fireEvent.click(loc);
+        expect(screen.queryByRole('searchbox')).toBeNull();
+        expect(screen.queryByTestId('cham-loc')).toBeNull();
+    });
+
+    it('đường dẫn có bộ lọc thì khối Lọc tự mở; tên nút đếm số bộ lọc, có chấm', async () => {
+        await mo('/chu-de/banh-mi-tu-vung?cap=2&loai=verb');
+        const loc = screen.getByRole('button', { name: 'Lọc, đang có 2' });
+        expect(loc.getAttribute('aria-expanded')).toBe('true');
+        expect(within(loc).getByTestId('cham-loc')).toBeTruthy();
+        fireEvent.click(screen.getByRole('radio', { name: 'Tiếng Đức' }));
+        expect(screen.getByRole('button', { name: 'Lọc, đang có 3' })).toBeTruthy();
+    });
+
+    it('bảng: mạo từ tách riêng, link sang thẻ; mỗi dòng chỉ có từ và nghĩa (không còn dòng phụ); đề cột chỉ cho trình đọc', async () => {
         await mo('/chu-de/banh-mi-tu-vung');
         expect(words()).toEqual(['das Brötchen', 'das Brot', 'das Mehl', 'backen', 'süß']);
         const [broetchen, , mehl, , suess] = bodyRows();
         expect(within(broetchen).getByRole('link').getAttribute('href')).toBe('/tu/1');
-        expect(broetchen.textContent).toContain('die Brötchen · A1');
-        expect(broetchen.textContent).toContain('bánh mì nhỏ (ổ tròn)');
-        expect(mehl.textContent).toContain('thường chỉ dùng số ít · A2');
-        expect(suess.textContent).toContain('süßer · am süßesten');
-        expect(suess.textContent).not.toContain(' · A');
+        expect(broetchen.textContent).toBe('das Brötchenbánh mì nhỏ (ổ tròn)');
+        expect(broetchen.className).toContain('h-14');
+        expect(mehl.textContent).not.toContain('số ít');
+        expect(mehl.textContent).not.toContain('A2');
+        expect(suess.textContent).not.toContain('süßer');
+        expect(screen.getByRole('table').querySelector('thead')?.className).toContain('sr-only');
         // Mạo từ có chữ riêng (người mù màu vẫn đọc được) và lang="de"
         const link = within(broetchen).getByRole('link');
         expect(link.querySelector('[lang="de"]')?.textContent).toBe('das Brötchen');
@@ -57,6 +126,7 @@ describe('Trang chủ đề (API): sổ từ hai cột', () => {
 
     it('lọc theo cấp: bấm chọn, bấm lần nữa bỏ; đường dẫn và câu hỏi máy chủ đổi theo', async () => {
         const goi = await mo('/chu-de/banh-mi-tu-vung');
+        moLoc();
         const nhom = screen.getByRole('group', { name: 'Cấp của thẻ' });
         expect(within(nhom).getAllByRole('button').map((b) => b.textContent)).toEqual(['A12', 'A22', 'Chưa xếp cấp1']);
         fireEvent.click(within(nhom).getByRole('button', { name: /^A2/ }));
@@ -77,6 +147,7 @@ describe('Trang chủ đề (API): sổ từ hai cột', () => {
 
     it('lọc theo loại từ: chỉ có loại từ của chủ đề, kèm số thẻ', async () => {
         await mo('/chu-de/banh-mi-tu-vung');
+        moLoc();
         const select = screen.getByRole('combobox', { name: 'Loại từ' }) as HTMLSelectElement;
         expect([...select.options].map((o) => o.textContent)).toEqual(['Mọi loại từ', 'danh từ (3)', 'tính từ (1)', 'động từ (1)']);
         fireEvent.change(select, { target: { value: 'verb' } });
@@ -84,11 +155,11 @@ describe('Trang chủ đề (API): sổ từ hai cột', () => {
         expect(where()).toBe('/chu-de/banh-mi-tu-vung?loai=verb');
     });
 
-    it('phím / vào ô tìm; ngừng gõ thì máy chủ lọc (không dấu vẫn ra); Esc xoá chữ', async () => {
+    it('phím / mở khối Lọc và vào ô tìm; ngừng gõ thì máy chủ lọc (không dấu vẫn ra); Esc xoá chữ', async () => {
         const goi = await mo('/chu-de/banh-mi-tu-vung');
         fireEvent.keyDown(window, { key: '/' });
-        const box = screen.getByRole('searchbox', { name: 'Tìm trong chủ đề' });
-        expect(document.activeElement).toBe(box);
+        const box = await screen.findByRole('searchbox', { name: 'Tìm trong chủ đề' });
+        await waitFor(() => expect(document.activeElement).toBe(box));
         fireEvent.change(box, { target: { value: 'brotchen' } });
         await waitFor(() => expect(words()).toEqual(['das Brötchen']));
         expect(where()).toBe('/chu-de/banh-mi-tu-vung?tim=brotchen');
@@ -128,6 +199,7 @@ describe('Trang chủ đề (API): sổ từ hai cột', () => {
 
     it('che cột tiếng Đức: chỉ còn nút Xem; chạm vào thì hiện từ của dòng đó; Hiện hết', async () => {
         await mo('/chu-de/banh-mi-tu-vung');
+        moLoc();
         fireEvent.click(screen.getByRole('radio', { name: 'Tiếng Đức' }));
         expect(screen.queryByRole('link', { name: /Brötchen/ })).toBeNull();
         fireEvent.click(screen.getByRole('button', { name: 'Xem tiếng Đức của “bánh mì nhỏ (ổ tròn)”' }));
@@ -139,18 +211,18 @@ describe('Trang chủ đề (API): sổ từ hai cột', () => {
 
     it('che cột tiếng Việt: nhãn nút đọc ra từ tiếng Đức của dòng', async () => {
         await mo('/chu-de/banh-mi-tu-vung');
+        moLoc();
         fireEvent.click(screen.getByRole('radio', { name: 'Tiếng Việt' }));
         expect(screen.queryByText('bánh mì')).toBeNull();
         fireEvent.click(screen.getByRole('button', { name: 'Xem tiếng Việt của “das Brot”' }));
         expect(screen.getByText('bánh mì')).toBeTruthy();
     });
 
-    it('chủ đề Giao tiếp: đường dẫn đầu về trang Giao tiếp, đếm theo câu', async () => {
+    it('chủ đề Giao tiếp: link về nhóm ở trang Giao tiếp, đếm theo câu', async () => {
         await mo('/chu-de/o-tiem-banh-giao-tiep');
-        const crumbs = within(screen.getByRole('navigation', { name: 'Vị trí' })).getAllByRole('link');
-        expect(crumbs[0].textContent).toBe('Giao tiếp');
-        expect(crumbs[0].getAttribute('href')).toBe('/giao-tiep');
-        expect(screen.getByText('Giao tiếp · 1 câu')).toBeTruthy();
+        const ve = within(screen.getByRole('navigation', { name: 'Vị trí' })).getByRole('link');
+        expect(ve.getAttribute('href')).toBe('/giao-tiep?nhom=an-uong');
+        expect(screen.getByRole('heading', { level: 2, name: '1 câu' })).toBeTruthy();
     });
 
     it('chủ đề không có thì báo không tìm thấy, có đường về danh sách', async () => {

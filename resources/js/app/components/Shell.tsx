@@ -16,7 +16,7 @@ type MucDieuHuong = { to: string; khoa: Khoa; icon: typeof CalendarDays; cung?: 
 const NAV: MucDieuHuong[] = [
     // G5 tuần 9: Lộ trình thuộc Hôm nay (vào từ dòng lộ trình ở Hôm nay), không thêm mục cho thanh trên đỡ chật
     { to: '/hom-nay', khoa: 'khung.homNay', icon: CalendarDays, cung: ['/lo-trinh', '/khoa-hoc'] },
-    { to: '/chu-de', khoa: 'khung.chuDe', icon: Library, cung: ['/cap-do', '/giao-tiep', '/tu/'] },
+    { to: '/chu-de', khoa: 'khung.chuDe', icon: Library, cung: ['/giao-tiep', '/tu/'] },
     { to: '/ngu-phap', khoa: 'khung.nguPhap', icon: BookOpen, cung: ['/dong-tu'] },
     { to: '/bai-tap', khoa: 'khung.baiTap', icon: PencilLine, cung: ['/so-nhieu', '/nghe', '/doc', '/viet', '/noi', '/de-luyen'] },
     { to: '/tra-tu', khoa: 'khung.traTu', icon: Search },

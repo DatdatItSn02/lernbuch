@@ -107,3 +107,56 @@ describe('Tải về máy theo gói (G4 tuần 2)', () => {
         expect(screen.queryByText('Tải về máy thuộc gói Premium.')).toBeNull();
     });
 });
+
+// Giao diện L, đợt 10 (docs/viec-giao-dien-l-dot-10.md mục 2.3): cách vẽ gọn ở trang một chủ đề.
+describe('Tải về máy, cách vẽ gọn', () => {
+    const TEN = 'Tải về máy: 3 từ, kèm audio. Học được cả khi mất mạng.';
+    const moGon = () => renderWith(<TaiVeMay slug="so-dem-tu-vung" bo="vocab" soThe={3} gon />);
+
+    it('chỉ có biểu tượng, câu mô tả là tên cho trình đọc; dòng chữ chỉ có khi đang tải; xong thì nút đã tải mở Tải lại, Xoá', async () => {
+        giaCaches();
+        giaApi({ 'GET /api/v1/hoc/tai/so-dem-tu-vung': () => ({ json: { data: GOI } }) });
+        moGon();
+        const nut = await screen.findByRole('button', { name: TEN });
+        expect(nut.textContent).toBe('');
+        expect(screen.getByTestId('dong-tai').textContent).toBe('');
+        fireEvent.click(nut);
+        expect(screen.getByTestId('dong-tai').textContent).toBe('Đang tải thẻ…');
+        expect(screen.getByRole('button', { name: TEN }).hasAttribute('disabled')).toBe(true);
+
+        const daTai = await screen.findByRole('button', { name: /^Đã tải về máy 3 từ lúc / });
+        expect(daTai.getAttribute('aria-expanded')).toBe('false');
+        expect(screen.getByTestId('dong-tai').textContent).toBe('');
+        fireEvent.click(daTai);
+        expect(daTai.getAttribute('aria-expanded')).toBe('true');
+        fireEvent.click(screen.getByRole('button', { name: 'Xoá khỏi máy' }));
+        expect(await screen.findByText('Đã xoá chủ đề khỏi máy.')).toBeTruthy();
+        expect(await goiCua('so-dem-tu-vung')).toBeNull();
+        expect(screen.getByRole('button', { name: TEN })).toBeTruthy();
+    });
+
+    it('lỗi thì báo ở dòng chữ, bấm lại được', async () => {
+        giaApi({ 'GET /api/v1/hoc/tai/so-dem-tu-vung': () => ({ status: 503, json: { code: 'loi', message: '' } }) });
+        moGon();
+        fireEvent.click(await screen.findByRole('button', { name: TEN }));
+        expect(await screen.findByText('Không tải được. Kiểm tra mạng rồi thử lại.')).toBeTruthy();
+        expect(screen.getByRole('button', { name: TEN }).hasAttribute('disabled')).toBe(false);
+    });
+
+    it('Free: biểu tượng khoá là link tới màn Gói, không có nút tải', async () => {
+        giaCaches();
+        giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiFree() } }) });
+        render(
+            <StoreProvider>
+                <TaiKhoanProvider>
+                    <MemoryRouter>
+                        <TaiVeMay slug="so-dem-tu-vung" bo="vocab" soThe={3} gon />
+                    </MemoryRouter>
+                </TaiKhoanProvider>
+            </StoreProvider>,
+        );
+        const link = await screen.findByRole('link', { name: 'Tải về máy thuộc gói Premium. Xem gói Premium' });
+        expect(link.getAttribute('href')).toBe('/goi?vi=offline');
+        expect(screen.queryByRole('button', { name: TEN })).toBeNull();
+    });
+});

@@ -1,100 +1,167 @@
-import { ChevronRight } from 'lucide-react';
-import { Link } from 'react-router';
+import { ChevronRight, Play } from 'lucide-react';
+import { useId, useState } from 'react';
+import { Link, useSearchParams } from 'react-router';
 import { DauKhoa } from './Goi';
-import { demThe, type CayChuDe } from '../lib/noiDung';
-import { laGiaoDienL } from '../lib/giaoDien';
 import { TaiVeMay } from './TaiVeMay';
-import { so, t, type Khoa } from '../i18n';
+import { VongTienDo } from './VongTienDo';
+import { LOP_CHIP } from '../screens/luyenTap/chung';
+import { duongHocChuDe } from '../lib/cheDoGanNhat';
+import { tachTen, type CayChuDe, type ChuDeNho, type NhomChuDe } from '../lib/noiDung';
+import { useTaiKhoan } from '../state/taiKhoan';
+import { t } from '../i18n';
 
-const CACH_XEM: { to: string; khoa: Khoa }[] = [
-    { to: '/chu-de', khoa: 'noiDung.chuDe' },
-    { to: '/cap-do', khoa: 'noiDung.capDo' },
-    { to: '/giao-tiep', khoa: 'noiDung.giaoTiep' },
-];
+const cacChuDe = (g: NhomChuDe) => g.parents.flatMap((p) => p.topics);
+/** Chủ đề đang học dở: đã học ít nhất một từ, chưa học hết. */
+export const dangHocDo = (cd: ChuDeNho) => cd.learned_count > 0 && cd.learned_count < cd.card_count;
 
-/** Ba cách xem nội dung (Chủ đề, Cấp độ, Giao tiếp) là ba trang; dải này chuyển giữa chúng. */
-export function CachXem({ dang }: { dang: string }) {
+/**
+ * Nhóm mở mặc định (khi `?nhom=` không có hoặc lạ): nhóm đầu có chủ đề đang học dở; không có thì nhóm đầu còn chủ đề
+ * chưa học xong; không có thì nhóm đầu.
+ */
+export function nhomMacDinh(groups: NhomChuDe[]): NhomChuDe | undefined {
     return (
-        <nav aria-label={t('noiDung.cachXem')} className="flex overflow-x-auto border-b border-line px-2 md:px-6">
-            {CACH_XEM.map((c) => {
-                const on = c.to === dang;
-                return (
-                    <Link
-                        key={c.to}
-                        to={c.to}
-                        aria-current={on ? 'page' : undefined}
-                        className={`-mb-px flex min-h-12 shrink-0 items-center border-b-2 px-3 text-label font-semibold whitespace-nowrap transition-colors duration-200 ${
-                            on ? 'border-tim text-ink' : 'border-transparent text-ink-2 hover:text-ink'
-                        }`}
-                    >
-                        {t(c.khoa)}
-                    </Link>
-                );
-            })}
-        </nav>
+        groups.find((g) => cacChuDe(g).some(dangHocDo)) ?? groups.find((g) => cacChuDe(g).some((cd) => cd.learned_count < cd.card_count)) ?? groups[0]
     );
 }
 
+/** Chủ đề của ô "Học tiếp": chủ đề đầu đang học dở; không có thì chủ đề đầu chưa học từ nào; học hết cả nhóm thì không có. */
+export function chuDeHocTiep(g: NhomChuDe): ChuDeNho | null {
+    const ds = cacChuDe(g);
+    return ds.find(dangHocDo) ?? ds.find((cd) => cd.learned_count === 0) ?? null;
+}
+
 /**
- * Cây chủ đề: nhóm (h2) › chủ đề vừa (h3) › chủ đề nhỏ (dòng có số thẻ). Nhiều nhóm thì có dải "Đến nhóm" ở đầu.
- * duongChuDe dựng đường dẫn tới trang chủ đề (trang Cấp độ gắn thêm bộ lọc). taiMuc: mỗi chủ đề vừa có nút tải cả mục về máy.
+ * Giao diện L, đợt 10: trang Chủ đề chỉ hiện một nhóm (A1..C2 với dữ liệu thật), chọn bằng dãy ô; nhóm nằm trên
+ * đường dẫn (?nhom=). Dưới dãy ô là ô "Học tiếp" rồi danh sách chủ đề vừa gập mở từng mục, mỗi dòng một vòng tiến độ.
  */
-export function CayChuDeView({ cay, duongChuDe, taiMuc = false }: { cay: CayChuDe; duongChuDe: (slug: string) => string; taiMuc?: boolean }) {
-    const bo = cay.collection.code;
-    // Giao diện L, đợt 5a: ô bo tròn, nút tải đứng sau danh sách, số thẻ thành nhãn
-    const l = laGiaoDienL();
+export function CayChuDeView({ cay }: { cay: CayChuDe }) {
+    const [params, setParams] = useSearchParams();
+    const { toi } = useTaiKhoan();
+    const nhom = cay.groups.find((g) => g.slug === params.get('nhom')) ?? nhomMacDinh(cay.groups);
+    if (!nhom) return null;
+    const hocTiep = chuDeHocTiep(nhom);
+    const mucDau = (hocTiep && nhom.parents.find((p) => p.topics.some((cd) => cd.slug === hocTiep.slug))) || nhom.parents[0];
+
     return (
         <>
             {cay.groups.length > 1 && (
-                <nav aria-label={t('noiDung.denNhom')} className="mt-5">
-                    <ul className="flex flex-wrap gap-1.5">
-                        {cay.groups.map((g) => (
-                            <li key={g.slug}>
-                                <a
-                                    href={`#nhom-${g.slug}`}
-                                    className={`inline-flex min-h-11 items-center ${l ? 'rounded-pill' : 'rounded-md'} border border-line px-3 text-label font-semibold text-ink-2 transition-colors duration-200 hover:border-line-strong hover:text-ink`}
-                                >
-                                    {g.name}
-                                </a>
-                            </li>
-                        ))}
-                    </ul>
-                </nav>
+                <div role="group" aria-label={t('chuDeL.nhom')} className="-mx-5 mt-1 flex gap-1.5 overflow-x-auto px-5 py-1 md:mx-0 md:px-0">
+                    {cay.groups.map((g) => {
+                        const on = g.slug === nhom.slug;
+                        return (
+                            <button
+                                key={g.slug}
+                                type="button"
+                                aria-pressed={on}
+                                onClick={() => setParams({ nhom: g.slug }, { replace: true })}
+                                className={`${LOP_CHIP(on)} shrink-0 whitespace-nowrap`}
+                            >
+                                {g.name}
+                            </button>
+                        );
+                    })}
+                </div>
             )}
-            {cay.groups.map((g) => (
-                <section key={g.slug} aria-labelledby={`nhom-${g.slug}`} className="mt-8">
-                    <h2 id={`nhom-${g.slug}`} tabIndex={-1} className="scroll-mt-20 text-title font-bold">
-                        {g.name}
-                    </h2>
-                    <p className="text-label text-ink-2 tabular-nums">{t('noiDung.tong', { chuDe: so(g.topic_count), the: demThe(bo, g.card_count) })}</p>
-                    {g.parents.map((p) => (
-                        <div key={p.slug} className="mt-4">
-                            <h3 className="text-label font-semibold text-ink-2">{p.name}</h3>
-                            {taiMuc && !l && <TaiVeMay slugs={p.topics.map((cd) => cd.slug)} />}
-                            {/* Máy tính lớn: hai cột để danh sách dài (gần 200 chủ đề) ngắn đi một nửa */}
-                            <ul className="mt-1 border-t border-line lg:grid lg:grid-cols-2 lg:gap-x-10">
-                                {p.topics.map((cd) => (
-                                    <li key={cd.slug} className="border-b border-line">
-                                        <Link to={duongChuDe(cd.slug)} className={`group flex ${l ? 'min-h-14' : 'min-h-12'} items-center gap-4 py-2.5`}>
-                                            <span className="min-w-0 flex-1 font-semibold break-words group-hover:underline">
-                                                {cd.name}
-                                                {cd.locked && <DauKhoa className="ml-1.5" />}
-                                            </span>
-                                            <span
-                                                className={`shrink-0 text-label text-ink-2 tabular-nums ${l ? 'inline-flex min-h-7 items-center rounded-pill bg-sunken px-2.5' : ''}`}
-                                            >
-                                                {demThe(bo, cd.card_count)}
-                                            </span>
-                                            <ChevronRight size={20} aria-hidden="true" className="shrink-0 text-ink-3" />
-                                        </Link>
-                                    </li>
-                                ))}
-                            </ul>
-                            {taiMuc && l && <TaiVeMay slugs={p.topics.map((cd) => cd.slug)} />}
-                        </div>
-                    ))}
-                </section>
-            ))}
+
+            {hocTiep && <OHocTiep cd={hocTiep} to={hocTiep.locked ? `/chu-de/${hocTiep.slug}` : duongHocChuDe(toi, hocTiep.slug)} />}
+
+            <DanhSachMuc key={nhom.slug} nhom={nhom} moDau={mucDau?.slug ?? null} />
         </>
+    );
+}
+
+/** Ô "Học tiếp": tên tiếng Đức của chủ đề, thanh tiến độ, nút chạy; cả ô là một link tới phiên học. */
+function OHocTiep({ cd, to }: { cd: ChuDeNho; to: string }) {
+    const [ten, sau] = tachTen(cd.name, '—');
+    const phanTram = cd.card_count > 0 ? Math.round((cd.learned_count / cd.card_count) * 100) : 0;
+    return (
+        <Link
+            to={to}
+            aria-label={t('chuDeL.hocTiepNhan', { ten, x: cd.learned_count, n: cd.card_count })}
+            data-testid="o-hoc-tiep"
+            className="mt-4 flex max-w-2xl items-center gap-4 rounded-lg bg-tim p-4 text-on-tim transition-colors duration-200 hover:bg-tim-strong"
+        >
+            <span className="min-w-0 flex-1">
+                <span lang={sau ? 'de' : undefined} className="block text-title font-bold break-words">
+                    {ten}
+                </span>
+                <span aria-hidden="true" className="mt-3 block h-1.5 overflow-hidden rounded-pill bg-on-tim/25">
+                    <span className="block h-full rounded-pill bg-nhan" style={{ width: `${phanTram}%` }} />
+                </span>
+            </span>
+            <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-full bg-nhan text-on-nhan">
+                <Play size={20} fill="currentColor" className="ml-0.5" />
+            </span>
+        </Link>
+    );
+}
+
+/** Danh sách chủ đề vừa của một nhóm; mỗi mục là một nút gập mở. Mặc định mở một mục; bấm mục khác thì mở thêm. */
+function DanhSachMuc({ nhom, moDau }: { nhom: NhomChuDe; moDau: string | null }) {
+    const [mo, setMo] = useState<Set<string>>(() => new Set(moDau ? [moDau] : []));
+    const uid = useId();
+    const bat = (slug: string) =>
+        setMo((cu) => {
+            const moi = new Set(cu);
+            if (moi.has(slug)) moi.delete(slug);
+            else moi.add(slug);
+            return moi;
+        });
+
+    return (
+        <ol className="mt-5 max-w-2xl border-t border-line">
+            {nhom.parents.map((p, i) => {
+                const [ten, sau] = tachTen(p.name, '·');
+                const tong = p.topics.reduce((a, cd) => a + cd.card_count, 0);
+                const daHoc = p.topics.reduce((a, cd) => a + Math.min(cd.learned_count, cd.card_count), 0);
+                const dangMo = mo.has(p.slug);
+                const vung = `${uid}-${i}`;
+                return (
+                    <li key={p.slug} className="border-b border-line">
+                        <h2>
+                            <button
+                                type="button"
+                                aria-expanded={dangMo}
+                                aria-controls={vung}
+                                onClick={() => bat(p.slug)}
+                                title={sau ?? undefined}
+                                className="group flex min-h-14 w-full items-center gap-3 py-2 text-left"
+                            >
+                                <span className="w-6 shrink-0 text-label text-ink-3 tabular-nums">{i + 1}</span>
+                                <span className="min-w-0 flex-1 font-bold break-words group-hover:underline">{ten}</span>
+                                <VongTienDo daHoc={daHoc} tong={tong} />
+                                <ChevronRight size={20} aria-hidden="true" className={`shrink-0 text-ink-3 transition-transform duration-200 ${dangMo ? 'rotate-90' : ''}`} />
+                            </button>
+                        </h2>
+                        <div id={vung} hidden={!dangMo}>
+                            {dangMo && (
+                                <div className="pb-2 pl-9">
+                                    <ul>
+                                        {p.topics.map((cd) => (
+                                            <li key={cd.slug}>
+                                                <DongChuDe cd={cd} dam={dangHocDo(cd)} />
+                                            </li>
+                                        ))}
+                                    </ul>
+                                    <TaiVeMay slugs={p.topics.map((cd) => cd.slug)} gon />
+                                </div>
+                            )}
+                        </div>
+                    </li>
+                );
+            })}
+        </ol>
+    );
+}
+
+function DongChuDe({ cd, dam }: { cd: ChuDeNho; dam: boolean }) {
+    const [ten, sau] = tachTen(cd.name, '—');
+    return (
+        <Link to={`/chu-de/${cd.slug}`} title={sau ?? undefined} className="group flex min-h-12 items-center gap-3 py-1.5">
+            <span lang={sau ? 'de' : undefined} className={`min-w-0 flex-1 break-words group-hover:underline ${dam ? 'font-bold' : ''}`}>
+                {ten}
+            </span>
+            {cd.locked ? <DauKhoa /> : <VongTienDo daHoc={cd.learned_count} tong={cd.card_count} />}
+        </Link>
     );
 }

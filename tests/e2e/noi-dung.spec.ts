@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 // Trang nội dung trên API thật với nội dung mẫu (NoiDungThuSeeder): thẻ từ, bấm chữ để tra, sao và ghi chú lưu theo
-// tài khoản, tra từ (mục tự kiểm 16), Cấp độ đưa bộ lọc sang trang chủ đề. Hai cỡ màn hình chạy song song trên cùng tài khoản
+// tài khoản, tra từ (mục tự kiểm 16), Chủ đề chọn nhóm và lọc trong chủ đề. Hai cỡ màn hình chạy song song trên cùng tài khoản
 // nên mỗi cỡ dùng một thẻ riêng khi ghi dữ liệu.
 
 const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -136,15 +136,22 @@ test('tra từ: "zahlen" và "zählen" ra đúng thẻ đứng đầu; gõ khôn
     expect(errors).toEqual([]);
 });
 
-test('Cấp độ: chọn cấp thì chỉ còn chủ đề có thẻ khớp, link sang trang chủ đề giữ bộ lọc', async ({ page }) => {
-    await page.goto('/app/cap-do');
-    await page.getByRole('group', { name: 'Lọc theo cấp' }).getByRole('button', { name: /^A2/ }).click();
-    await expect(page).toHaveURL(/\/app\/cap-do\?cap=2$/);
-    await expect(page.getByRole('link', { name: /Số đếm/ })).toHaveCount(0);
-    await page.getByRole('link', { name: /Bánh mì · bánh ngọt/ }).click();
+test('Chủ đề (đợt 10): /cap-do về /chu-de; chọn nhóm, mở chủ đề; lọc cấp trong chủ đề nằm sau nút Lọc', async ({ page }) => {
+    await page.goto('/app/cap-do?cap=2');
+    await expect(page).toHaveURL(/\/app\/chu-de$/);
+    await page.getByRole('group', { name: 'Nhóm' }).getByRole('button', { name: 'Ăn uống' }).click();
+    await expect(page).toHaveURL(/\/app\/chu-de\?nhom=an-uong$/);
+    await expect(page.getByRole('link', { name: /^Số đếm/ })).toHaveCount(0);
+    await page.getByRole('link', { name: /^Bánh mì · bánh ngọt/ }).click();
+    await expect(page).toHaveURL(/\/app\/chu-de\/banh-mi-tu-vung$/);
+    await expect(page.getByRole('navigation', { name: 'Vị trí' }).getByRole('link')).toHaveAttribute('href', '/app/chu-de?nhom=an-uong');
+    const loc = page.getByRole('button', { name: 'Lọc', exact: true });
+    await expect(loc).toHaveAttribute('aria-expanded', 'false');
+    await loc.click();
+    await page.getByRole('group', { name: 'Cấp của thẻ' }).getByRole('button', { name: /^A2/ }).click();
     await expect(page).toHaveURL(/\/app\/chu-de\/banh-mi-tu-vung\?cap=2$/);
-    await expect(page.getByRole('group', { name: 'Cấp của thẻ' }).getByRole('button', { name: /^A2/ })).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('tbody tr')).toHaveCount(2);
+    await expect(page.getByRole('button', { name: 'Lọc, đang có 1' })).toHaveAttribute('aria-expanded', 'true');
 });
 
 test('điều hướng (giao diện L): Chủ đề sáng cả khi đang ở Giao tiếp; có Luyện tập, Tra từ; Sổ tay và Cài đặt ở ô Tài khoản', async ({ page }) => {

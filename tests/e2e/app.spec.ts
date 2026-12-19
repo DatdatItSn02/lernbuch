@@ -19,7 +19,6 @@ const SCREENS = [
     ['Học: Hỗn hợp', '/app/hoc?che-do=mixed&chu-de=banh-mi-tu-vung', 'hoc-hon-hop'],
     ['Học: Đặt câu', '/app/hoc?che-do=sentence&chu-de=banh-mi-tu-vung', 'hoc-dat-cau'],
     ['Chủ đề', '/app/chu-de', 'chu-de'],
-    ['Cấp độ', '/app/cap-do', 'cap-do'],
     ['Giao tiếp', '/app/giao-tiep', 'giao-tiep'],
     ['Trang chủ đề', '/app/chu-de/banh-mi-tu-vung', 'trang-chu-de'],
     ['Tra từ', '/app/tra-tu?q=brot', 'tra-tu'],

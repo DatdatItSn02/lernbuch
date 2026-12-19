@@ -110,6 +110,7 @@ describe('Trang chủ đề: lọc theo tiến độ', () => {
         const goi = giaNoiDung(tuyenTienDo());
         renderApp('/chu-de/banh-mi-tu-vung');
         await screen.findByRole('heading', { level: 1 });
+        fireEvent.click(screen.getByRole('button', { name: 'Lọc' }));
         const loc = screen.getByRole('group', { name: 'Lọc theo tiến độ' });
         expect(within(loc).getAllByRole('radio').map((r) => r.closest('label')!.textContent)).toEqual([
             'Tất cả 5',

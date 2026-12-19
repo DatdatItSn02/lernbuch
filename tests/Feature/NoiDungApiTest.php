@@ -47,11 +47,11 @@ it('cây chủ đề Từ vựng: nhóm › chủ đề vừa › chủ đề nh
         ->assertJsonPath('data.levels', [['level' => 1, 'count' => 27], ['level' => 2, 'count' => 2], ['level' => 0, 'count' => 1]])
         ->assertJsonPath('data.pos', [['pos' => 'other', 'count' => 22], ['pos' => 'noun', 'count' => 4], ['pos' => 'verb', 'count' => 3], ['pos' => 'adj', 'count' => 1]])
         ->assertJsonPath('data.groups', [
-            ['slug' => 'con-so', 'name' => 'Con số', 'topic_count' => 1, 'card_count' => 25, 'parents' => [
-                ['slug' => 'dem-so', 'name' => 'Đếm số', 'topics' => [['slug' => 'so-dem-tu-vung', 'name' => 'Số đếm', 'icon' => '1F35E', 'card_count' => 25]]],
+            ['slug' => 'con-so', 'name' => 'Con số', 'topic_count' => 1, 'card_count' => 25, 'learned_count' => 0, 'parents' => [
+                ['slug' => 'dem-so', 'name' => 'Đếm số', 'topics' => [['slug' => 'so-dem-tu-vung', 'name' => 'Số đếm', 'icon' => '1F35E', 'card_count' => 25, 'learned_count' => 0]]],
             ]],
-            ['slug' => 'an-uong', 'name' => 'Ăn uống', 'topic_count' => 1, 'card_count' => 5, 'parents' => [
-                ['slug' => 'banh-va-tiem-banh', 'name' => 'Bánh và tiệm bánh', 'topics' => [['slug' => 'banh-mi-tu-vung', 'name' => 'Bánh mì · bánh ngọt', 'icon' => '1F35E', 'card_count' => 5]]],
+            ['slug' => 'an-uong', 'name' => 'Ăn uống', 'topic_count' => 1, 'card_count' => 5, 'learned_count' => 0, 'parents' => [
+                ['slug' => 'banh-va-tiem-banh', 'name' => 'Bánh và tiệm bánh', 'topics' => [['slug' => 'banh-mi-tu-vung', 'name' => 'Bánh mì · bánh ngọt', 'icon' => '1F35E', 'card_count' => 5, 'learned_count' => 0]]],
             ]],
         ]);
     expect(json_encode($r->json()))->not->toContain('chu-de-da-an')->not->toContain('Hefezopf')->not->toContain('Teig');
@@ -234,4 +234,49 @@ it('thẻ nháp, thẻ không có, mã sai thì 404; thẻ riêng của người
 
     // Chủ thẻ thì xem được
     $this->actingAs($chu)->getJson('/api/v1/the/'.$rieng)->assertOk()->assertJsonPath('data.front', 'der Hefezopf');
+});
+
+// Giao diện L, đợt 10 (docs/viec-giao-dien-l-dot-10.md 2.1): số từ đã học theo chủ đề và nhóm
+function hocTheApi(int $user, int $the, int $box = 2, ?int $ngung = null): void
+{
+    $bay = now()->getTimestamp();
+    DB::table('card_progress')->insert(['user_id' => $user, 'card_id' => $the, 'box' => $box, 'due_at' => $bay + 86400, 'reps' => 1, 'lapses' => 0,
+        'last_rating' => 2, 'first_seen_at' => $bay, 'last_seen_at' => $bay, 'suspended_at' => $ngung]);
+}
+
+it('learned_count: chưa học thì 0; chỉ đếm thẻ mức 1 trở lên của chính mình, không tạm ngưng; theo bộ lọc cấp', function () {
+    (new NoiDungThuSeeder)->tao();
+    $u = User::factory()->create();
+    $khac = User::factory()->create();
+    $dem = function (array $r): array {
+        $chuDe = collect($r['data']['groups'])->flatMap(fn ($g) => collect($g['parents'])->flatMap(fn ($p) => $p['topics']))
+            ->mapWithKeys(fn ($t) => [$t['slug'] => $t['learned_count']])->all();
+
+        return [$chuDe, collect($r['data']['groups'])->mapWithKeys(fn ($g) => [$g['slug'] => $g['learned_count']])->all()];
+    };
+
+    expect($dem($this->actingAs($u)->getJson('/api/v1/chu-de')->assertOk()->json()))
+        ->toBe([['so-dem-tu-vung' => 0, 'banh-mi-tu-vung' => 0], ['con-so' => 0, 'an-uong' => 0]]);
+
+    $banhMi = DB::table('cards')->join('topics', 'topics.id', '=', 'cards.topic_id')->where('topics.slug', 'banh-mi-tu-vung')
+        ->whereNull('cards.owner_user_id')->orderBy('cards.id')->pluck('cards.id', 'cards.front')->all();
+    $ds = array_values($banhMi);
+    hocTheApi($u->id, $ds[0]);
+    hocTheApi($u->id, $ds[1], 5);
+    hocTheApi($u->id, $ds[2], 0);                 // đã gặp nhưng còn mức 0: chưa tính
+    hocTheApi($u->id, $ds[3], 3, now()->getTimestamp()); // tạm ngưng: không tính
+    foreach ($ds as $id) {
+        hocTheApi($khac->id, $id, 4);             // người khác học không đổi số của mình
+    }
+
+    expect($dem($this->actingAs($u)->getJson('/api/v1/chu-de')->json()))
+        ->toBe([['so-dem-tu-vung' => 0, 'banh-mi-tu-vung' => 2], ['con-so' => 0, 'an-uong' => 2]]);
+
+    // Lọc cấp: chỉ thẻ khớp mới được đếm, không vượt card_count
+    $loc = $this->getJson('/api/v1/chu-de?cap=0')->assertOk()->json();
+    foreach (collect($loc['data']['groups'])->flatMap(fn ($g) => collect($g['parents'])->flatMap(fn ($p) => $p['topics'])) as $t) {
+        expect($t['learned_count'])->toBeLessThanOrEqual($t['card_count']);
+    }
+    $capThe = DB::table('cards')->whereIn('id', [$ds[0], $ds[1]])->where('level', 0)->count();
+    expect($dem($loc)[0]['banh-mi-tu-vung'] ?? 0)->toBe($capThe);
 });

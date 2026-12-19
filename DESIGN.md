@@ -238,5 +238,6 @@ Bật bằng `<html data-skin="l">` (trang quản trị "Giao diện website", h
 - Thư (email, đợt 5g): theme `lernbuch-l` (`resources/views/vendor/mail/html/themes/lernbuch-l.css`) khi giao diện chung là L: nền ngà, khung giấy bo 12px, nút chính xanh mực chữ ngà (không dùng màu mơ: chỉ 1,9:1 trên giấy), vạch ô ghi chú màu mơ. Chỉ bản sáng, không nạp phông từ mạng.
 - Icon app và favicon (đợt 7): nền xanh mực `#161a25`, chữ L màu ngà, chấm màu mơ (`design/icons.py`); cùng dấu với logo. Trang lỗi (đợt 7): khung trang tài khoản, một nút chính (về trang chủ; 419 và 429 là quay lại trang trước).
 - Logo (đợt 8): dấu "L." giống icon app đứng trước chữ Lernbuch (`lb-logo::before`, ảnh `public/logo/dau.svg`); bản đầy đủ có chữ ở `design/logo/logo.svg` (nền sáng) và `logo-toi.svg` (nền tối). Sửa logo thì sửa `design/logo/ve.py` rồi chạy lại.
+- Danh sách dài (đợt 10): chọn một nhóm bằng dãy ô thay vì hiện hết; mỗi dòng một việc (tên và một vòng tiến độ, không ô số, không mũi tên); mục gập mở; bộ lọc nằm sau nút "Lọc" chỉ có biểu tượng (chấm màu mơ khi đang lọc); nút phụ ở đầu danh sách chỉ có biểu tượng, chữ thành tên cho trình đọc màn hình.
 - Chữ nghiêng tiếng Việt (đợt 9): Wix Madefor Text nghiêng thiếu hầu hết chữ có dấu, nên `:is(em, i, .italic):lang(vi)` dùng Be Vietnam Pro; chữ nghiêng tiếng Đức vẫn là Wix.
 

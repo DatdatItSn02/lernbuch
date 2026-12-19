@@ -70,6 +70,7 @@ test('tra từ và thẻ từ mở rộng: gợi ý, dạng động từ, sắc 
 
     // (e) Trang chủ đề: ô lọc có số, lọc Đến hạn, Đã thuộc, bỏ lọc
     await page.goto('/app/chu-de/banh-mi-tu-vung');
+    await page.getByRole('button', { name: 'Lọc', exact: true }).click();
     const locCd = page.getByRole('group', { name: 'Lọc theo tiến độ' });
     for (const nhan of ['Tất cả 5', 'Chưa học 3', 'Đang học 1', 'Đã thuộc 1', 'Đến hạn 1']) {
         await expect(locCd.getByText(nhan, { exact: true })).toBeVisible();

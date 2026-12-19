@@ -16,7 +16,6 @@ async function mo(page: Page, duong: string, theme: 'light' | 'dark') {
 
 const MAN = [
     ['chu-de', '/app/chu-de'],
-    ['cap-do', '/app/cap-do?cap=1'],
     ['giao-tiep', '/app/giao-tiep'],
     ['trang-chu-de', '/app/chu-de/banh-mi-tu-vung'],
     ['tra-tu', '/app/tra-tu?q=brot'],

@@ -107,11 +107,19 @@ for (const theme of ['light', 'dark'] as const) {
         await chupDu(page, info, `l-hom-nay-${duoi}`);
 
         await page.goto('/app/chu-de');
-        await expect(page.locator('h1').first()).toBeVisible();
+        await expect(page.getByRole('group', { name: 'Nhóm' })).toBeVisible();
         await kiemMan(page, 'chu-de');
         await chupDu(page, info, `l-chu-de-${duoi}`);
 
+        // Đợt 10: trang một chủ đề, khối Lọc đóng rồi mở
         await page.goto('/app/chu-de/banh-mi-tu-vung');
+        await expect(page.locator('tbody tr').first()).toBeVisible();
+        await kiemMan(page, 'trang-chu-de');
+        await page.getByRole('button', { name: 'Lọc', exact: true }).click();
+        await expect(page.getByRole('searchbox', { name: 'Tìm trong chủ đề' })).toBeVisible();
+        await kiemMan(page, 'trang-chu-de-loc');
+        await chupDu(page, info, `l-trang-chu-de-loc-${duoi}`);
+
         await page.getByRole('link', { name: 'das Brötchen', exact: true }).click();
         await expect(page.locator('h1')).toHaveText('das Brötchen');
         await kiemMan(page, 'the-tu');
@@ -356,16 +364,16 @@ test('Thẻ từ, Cài đặt (mục lục), Chủ đề ở giao diện L: đ�
     await kiemMan(page, 'cai-dat-l-320');
 
     await page.goto('/app/chu-de');
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.getByRole('group', { name: 'Nhóm' })).toBeVisible();
     await kiemMan(page, 'chu-de-l-320');
     await chupDu(page, info, 'l-chu-de-gon');
 });
 
-// Đợt 5b (docs/viec-giao-dien-l-dot-5b.md): trang chủ đề có "Đổi chế độ"; ô lọc và nút sao bo tròn ở Tra từ, Sổ tay. Chỉ đọc.
+// Đợt 5b, 10: trang chủ đề có nút vuông đổi chế độ và nút Lọc; ô lọc và nút sao bo tròn ở Tra từ, Sổ tay. Chỉ đọc.
 test('trang chủ đề, Tra từ, Sổ tay ở giao diện L: đạt WCAG, không tràn ở 320px', async ({ page }, info) => {
     await batL(page);
     await page.goto('/app/chu-de/banh-mi-tu-vung');
-    const doi = page.getByRole('button', { name: 'Đổi chế độ' });
+    const doi = page.getByRole('button', { name: /^Đổi chế độ, đang là / });
     await expect(doi).toBeVisible();
     await doi.click();
     await expect(page.getByRole('navigation', { name: 'Chế độ học' }).getByRole('link')).toHaveCount(7);
@@ -373,6 +381,10 @@ test('trang chủ đề, Tra từ, Sổ tay ở giao diện L: đạt WCAG, khô
     await chupDu(page, info, 'l-trang-chu-de');
     await page.setViewportSize({ width: 320, height: 720 });
     await kiemMan(page, 'trang-chu-de-l-320');
+    await page.getByRole('button', { name: 'Lọc', exact: true }).click();
+    await expect(page.getByRole('searchbox', { name: 'Tìm trong chủ đề' })).toBeVisible();
+    await kiemMan(page, 'trang-chu-de-loc-l-320');
+    await chupDu(page, info, 'l-trang-chu-de-loc-320');
 
     await page.goto('/app/tra-tu');
     await page.getByRole('searchbox').first().fill('brot');
