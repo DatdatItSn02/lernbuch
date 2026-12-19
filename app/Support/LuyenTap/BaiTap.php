@@ -263,6 +263,39 @@ final class BaiTap
         return $theoBo ? $ds : self::tron($ds);
     }
 
+    /**
+     * Lộ trình học đợt 4: câu trắc nghiệm (từ 3 lựa chọn, không có ngữ cảnh, bộ không có bài nghe) của các bộ cho bài kiểm tra
+     * xếp trình độ, lấy ngẫu nhiên $n câu, bỏ gợi ý và lời giải thích. Không xét gói: người Free cũng cần câu của cấp trên để
+     * được xếp lên; mỗi lần chỉ vài câu của bài tự kiểm. Không ghi gì.
+     *
+     * @param  list<int>  $boIds
+     * @return list<array<string, mixed>>
+     */
+    public static function cauTracNghiem(array $boIds, int $n): array
+    {
+        if ($boIds === [] || $n < 1) {
+            return [];
+        }
+
+        $dong = self::cacCau()->whereIn('exercise_sets.id', $boIds)->where('exercises.kind', 'mc')->whereNull('exercise_sets.clip_id')
+            ->inRandomOrder()->limit(max(40, $n * 5))->get(self::COT_CAU)->all();
+        $ra = [];
+
+        foreach (self::dungCau($dong) as $c) {
+            if (count($c['options'] ?? []) < 3 || $c['ctx'] !== null || $c['set']['context'] !== null || $c['set']['script'] !== null) {
+                continue;
+            }
+
+            $ra[] = ['hint' => null, 'explanation' => null] + $c;
+
+            if (count($ra) >= $n) {
+                break;
+            }
+        }
+
+        return $ra;
+    }
+
     /** Cột của một câu khi dựng câu cho app (phiên làm bài, tải bộ). */
     private const COT_CAU = [
         'exercises.id', 'exercises.kind', 'exercises.prompt', 'exercises.answers', 'exercises.choices', 'exercises.hint',

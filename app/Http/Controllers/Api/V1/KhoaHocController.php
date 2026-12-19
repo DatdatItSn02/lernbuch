@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Support\Goi\Goi;
 use App\Support\Hoc\PhienHoc;
 use App\Support\KhoaHocChuong;
+use App\Support\LuyenTap\BaiTap;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -96,6 +97,26 @@ class KhoaHocController extends Controller
         KhoaHocChuong::datTrinhDo($user, (int) $hopLe['level']);
 
         return response()->json(['data' => ['level' => KhoaHocChuong::trinhDo($user), 'next' => KhoaHocChuong::hocTiep($user, Goi::khiKhoa($user))]]);
+    }
+
+    /** Lộ trình học đợt 4: câu trắc nghiệm của một cấp cho bài kiểm tra xếp trình độ (chấm ở máy người học, không ghi gì). */
+    public function xepTrinhDo(Request $request): JsonResponse
+    {
+        $user = $this->nguoiDung($request);
+        $cac = KhoaHocChuong::cacCap();
+
+        if ($cac === []) {
+            abort(404);
+        }
+
+        $cap = (int) $request->validate(['cap' => ['required', 'integer', Rule::in($cac)]])['cap'];
+        $cau = BaiTap::cauTracNghiem(KhoaHocChuong::boTuKiem($cap), max(1, (int) config('lernweb.xep_trinh_do.cau', 8)));
+        $can = $cau === [] ? 0 : max(1, (int) ceil(count($cau) * (int) config('lernweb.xep_trinh_do.dat', 75) / 100));
+
+        return response()->json([
+            'data' => ['level' => $cap, 'questions' => $cau],
+            'meta' => ['need' => $can, 'levels' => $cac, 'locked' => KhoaHocChuong::capKhoa(Goi::khiKhoa($user))],
+        ]);
     }
 
     private function chuong(Request $request, string $ma): stdClass

@@ -155,6 +155,12 @@ export function KhoaHoc() {
                             {meta.level !== null ? t('khoaHoc.doiTrinhDo') : t('khoaHoc.chonTrinhDoNut')}
                         </button>
                     )}
+                    {/* Lộ trình học đợt 4: khách không lưu trình độ nhưng làm được bài kiểm tra */}
+                    {khach && (
+                        <Link to="/khoa-hoc/xep-trinh-do" className="inline-flex min-h-11 shrink-0 items-center text-label font-semibold text-nhan underline underline-offset-2">
+                            {t('xepTrinhDo.loiVaoKhach')}
+                        </Link>
+                    )}
                 </div>
                 <div className="mt-4 flex items-center">
                     {meta.levels.map((l, i) => {

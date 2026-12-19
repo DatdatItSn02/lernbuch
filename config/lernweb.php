@@ -10,6 +10,9 @@ return [
     // Lộ trình học đợt 3: phần trăm câu đúng (lần trả lời gần nhất của từng câu) để bài tự kiểm cuối chương đạt
     'diem_dat' => 70,
 
+    // Lộ trình học đợt 4: bài kiểm tra xếp trình độ, số câu mỗi cấp và phần trăm đúng để coi là vững
+    'xep_trinh_do' => ['cau' => 8, 'dat' => 75],
+
     'mong_doi' => [
         'tu-vung' => ['doc' => 8495],
         'khoa-hoc' => [

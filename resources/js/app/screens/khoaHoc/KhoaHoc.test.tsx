@@ -257,6 +257,8 @@ describe('Lộ trình (chặng, giai đoạn)', () => {
         expect(await screen.findByText('A1 · Người mới bắt đầu')).toBeTruthy();
         expect(screen.queryByRole('group', { name: 'Bạn đang ở trình độ nào?' })).toBeNull();
         expect(screen.queryByRole('button', { name: 'Chọn trình độ' })).toBeNull();
+        // Lộ trình học đợt 4: khách vẫn làm được bài kiểm tra xếp trình độ
+        expect(screen.getByRole('link', { name: 'Kiểm tra trình độ' }).getAttribute('href')).toBe('/khoa-hoc/xep-trinh-do');
     });
 
     it('đã có tiến độ mà chưa chọn: không chặn, có nút Chọn trình độ; mở, huỷ thì focus về nút', async () => {

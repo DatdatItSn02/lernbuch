@@ -431,6 +431,55 @@ final class KhoaHocChuong
         return $ra;
     }
 
+    /**
+     * Lộ trình học đợt 4: id bộ bài tập của các bài tự kiểm thuộc chương đã xuất bản của một cấp (nguồn câu xếp trình độ).
+     *
+     * @return list<int>
+     */
+    public static function boTuKiem(int $cap): array
+    {
+        $chuong = self::cacChuong()->where('course_chapters.level', $cap)->pluck('course_chapters.id')->map(fn ($v) => (int) $v)->all();
+
+        if ($chuong === []) {
+            return [];
+        }
+
+        return self::khoiTuKiem()->whereIn('course_blocks.chapter_id', $chuong)->distinct()->pluck('course_blocks.exercise_set_id')
+            ->map(fn ($v) => (int) $v)->values()->all();
+    }
+
+    /**
+     * Lộ trình học đợt 4: cấp mà mọi chương đã xuất bản đều khoá với gói này; $goi null (mở hết) thì rỗng.
+     *
+     * @param  array<string, mixed>|null  $goi
+     * @return list<int>
+     */
+    public static function capKhoa(?array $goi): array
+    {
+        if ($goi === null) {
+            return [];
+        }
+
+        $khoa = self::chuongTheoGoi($goi)['khoa'];
+        $theoCap = [];
+
+        foreach (self::cacChuong()->get(['course_chapters.id', 'course_chapters.level']) as $c) {
+            $theoCap[(int) $c->level][] = in_array((int) $c->id, $khoa, true);
+        }
+
+        $ra = [];
+
+        foreach ($theoCap as $cap => $ds) {
+            if (! in_array(false, $ds, true)) {
+                $ra[] = $cap;
+            }
+        }
+
+        sort($ra);
+
+        return $ra;
+    }
+
     /** Khối có bộ, chưa xoá, nằm trong phần bài tự kiểm. */
     private static function khoiTuKiem(): Builder
     {

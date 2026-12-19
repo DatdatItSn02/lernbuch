@@ -1,5 +1,6 @@
 // Đức–Anh đợt 3: khoá học theo chương (API /khoa-hoc, docs/viec-de-en-dot-3.md mục 3 B2).
 import { api } from './api';
+import type { CauBaiTap } from './baiTap';
 import type { TheHoc } from './hoc';
 
 export type ChuongTomTat = {
@@ -172,3 +173,6 @@ export function gomBuoc(blocks: { code: string; kind: string }[], done: Set<stri
     const dau = nhom.findIndex((b) => !b.xong);
     return nhom.map((b, i) => ({ kind: b.kind, tt: b.xong ? 'xong' : i === dau ? 'dang' : 'chua' }));
 }
+
+/** Lộ trình học đợt 4: câu của một cấp cho bài kiểm tra xếp trình độ (GET khoa-hoc/xep-trinh-do?cap=). */
+export type CauXepTrinhDo = { data: { level: number; questions: CauBaiTap[] }; meta: { need: number; levels: number[]; locked: number[] } };

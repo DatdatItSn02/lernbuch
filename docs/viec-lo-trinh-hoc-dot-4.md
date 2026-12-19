@@ -1,4 +1,4 @@
-# Lộ trình học đợt 4: bài kiểm tra xếp trình độ
+# Lộ trình học đợt 4: bài kiểm tra xếp trình độ ✅
 
 Viết 20/12/2026 cho Opus. Lộ trình: `docs/lo-trinh-hoc.md`. Nhánh `work/lo-trinh-hoc` (đợt 1, 1b, 1c, 2, 3, 3b đã xong trên nhánh, CI xanh ở `36bd3241`, chưa lên `main`).
 
@@ -155,4 +155,10 @@ Bốn màn theo `buoc: 'mo-dau' | 'dang-tai' | 'cau' | 'ket-qua'`:
 
 ## Ghi chú khi làm
 
-(Opus ghi ở đây những chỗ làm khác file này và lý do.)
+(Opus, 20/12)
+
+- Lời dặn `instr` của câu nằm ngay trên `<fieldset>`, không trong đó: `<legend>` phải là con đầu của `fieldset`.
+- Cấp đầu tiên luôn gọi với cấp thấp nhất đã biết, lần đầu là `cap=1`; trả 422 hay 404 thì màn "Chưa có câu kiểm tra".
+- Màn kết quả có thêm link "Tự chọn trình độ" dạng nút phụ (cùng hàng nút) thay vì link chữ.
+- `ChonTrinhDo.test.tsx`: bọc `MemoryRouter` (component giờ có `Link`).
+- Tài khoản thử 47 dùng chung luật xoá với 45, 46 (`TAI_KHOAN_LO_TRINH_HOC = [45, 46, 47]`).

@@ -73,7 +73,7 @@ Bản mẫu giao diện người dùng đã chốt 19/12 (9 màn, artifact riên
 
 **Phía quản trị:** sửa tên chương, số giờ, trạng thái xuất bản; chọn chương mở hay khoá với Free; nội dung nhập bằng `app:nhap-lernweb` (nhập lại không đè lựa chọn của quản trị).
 
-**Chưa có trong mô hình:** bài kiểm tra xếp trình độ; bản giải thích tiếng Việt; chứng nhận hoàn thành cấp; bài thi thử đầy đủ cuối cấp (dữ liệu `appendix` chưa có).
+**Chưa có trong mô hình:** bản giải thích tiếng Việt; chứng nhận hoàn thành cấp; bài thi thử đầy đủ cuối cấp (dữ liệu `appendix` chưa có).
 
 ## Các đợt
 
@@ -85,7 +85,7 @@ Bản mẫu giao diện người dùng đã chốt 19/12 (9 màn, artifact riên
 | 2 | **Trình học từng bước** (`/khoa-hoc/K01/S01/hoc`): mỗi khối một màn, thanh tiến độ, "Tiếp" tự đánh dấu khối; từ vựng lật thẻ và nghe; hội thoại nghe từng lượt; ngữ pháp chia trang theo mục đánh số; bài tập chạy bằng trình làm bài sẵn có rồi quay về bước kế; lưu chỗ đang học; màn "Xong bài" dẫn sang bài kế | `docs/viec-lo-trinh-hoc-dot-2.md` | ✅ xong trên nhánh 19/12, chưa lên `main` |
 | 3 | **Kết quả bài tập, điểm đạt, ôn câu sai**: bước bài tập và màn Xong bài hiện số câu đúng; bài tự kiểm (Selbsttest) đạt từ 70%, chương "xong" khi đạt; nút ôn câu sai ở bước, ở Xong bài và ở trang chương; dòng khoá học ở Hôm nay mở trình học | `docs/viec-lo-trinh-hoc-dot-3.md` | ✅ xong trên nhánh 19/12, chưa lên `main` |
 | 3b | **Từ của bài vào hàng ôn thẻ**: bước Từ vựng dùng thẻ thật của bài; "Nhớ rồi", "Chưa nhớ" chấm thẻ chưa học, từ hiện ở Ôn hôm nay khi tới hạn | `docs/viec-lo-trinh-hoc-dot-3b.md` | ✅ xong trên nhánh 19/12, chưa lên `main` |
-| 4 | **Bài kiểm tra xếp trình độ**: câu trắc nghiệm của bài tự kiểm đi từ A1 lên dần, dừng ở cấp chưa vững, gợi ý cấp bắt đầu; lối vào ở chỗ chọn trình độ | `docs/viec-lo-trinh-hoc-dot-4.md` | viết 20/12, chưa làm |
+| 4 | **Bài kiểm tra xếp trình độ**: câu trắc nghiệm của bài tự kiểm đi từ A1 lên dần, dừng ở cấp chưa vững, gợi ý cấp bắt đầu; lối vào ở chỗ chọn trình độ | `docs/viec-lo-trinh-hoc-dot-4.md` | ✅ xong trên nhánh 20/12, chưa lên `main` |
 | 5 | **Chờ phiên Giao diện L nhả file**: bài tập làm ngay trong trình học (cần thêm tham số cho `screens/luyenTap/ChayBai.tsx`); Hôm nay lấy "Học tiếp" của lộ trình làm thẻ chính (`HomNayL.tsx`) | chưa viết | chờ |
 | 6 | **Chờ người dùng quyết**: gộp hay bỏ màn Lộ trình cũ; bản giải thích tiếng Việt; trang công khai giới thiệu lộ trình | chưa viết | |
 

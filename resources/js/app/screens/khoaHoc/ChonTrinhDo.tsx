@@ -1,5 +1,6 @@
 // Lộ trình học đợt 1 (docs/viec-lo-trinh-hoc-dot-1.md mục 4.2): người học chọn trình độ A1–C2 cho lộ trình.
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { Link } from "react-router";
 import { DauKhoa } from "../../components/Goi";
 import { datTrinhDo, type HocTiep } from "../../lib/khoaHoc";
 import { TEN_CAP } from "../../lib/noiDung";
@@ -57,6 +58,13 @@ export function ChonTrinhDo({
                 <p id={`${uid}-mo-ta`} className="mt-1 text-ink-2">
                     {t("khoaHoc.chonTrinhDoMoTa")}
                 </p>
+                {/* Lộ trình học đợt 4: chưa chắc thì làm bài kiểm tra xếp trình độ */}
+                <Link
+                    to="/khoa-hoc/xep-trinh-do"
+                    className="inline-flex min-h-11 items-center font-semibold underline underline-offset-2"
+                >
+                    {t("xepTrinhDo.loiVao")}
+                </Link>
                 <div className="mt-4 flex flex-col gap-2">
                     {cac.map((cap, i) => (
                         <label

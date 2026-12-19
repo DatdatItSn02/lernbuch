@@ -1,8 +1,13 @@
 // Lộ trình học đợt 1: thành phần chọn trình độ. Dữ liệu giả tự viết.
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render as renderGoc, screen, waitFor } from "@testing-library/react";
+import type { ReactElement } from "react";
+import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 import { giaApi } from "../../../test/fakeApi";
 import { ChonTrinhDo } from "./ChonTrinhDo";
+
+// Lộ trình học đợt 4: ChonTrinhDo có link tới bài kiểm tra xếp trình độ nên cần router
+const render = (ui: ReactElement) => renderGoc(<MemoryRouter>{ui}</MemoryRouter>);
 
 describe("ChonTrinhDo", () => {
     it("đủ các cấp kèm mô tả, chọn sẵn trình độ đang có, nhãn Premium; gửi PUT rồi gọi onXong; nút Huỷ", async () => {
@@ -84,5 +89,14 @@ describe("ChonTrinhDo", () => {
         fireEvent.click(screen.getByRole("button", { name: "Bắt đầu học" }));
         expect(await screen.findByRole("alert")).toBeTruthy();
         expect(onXong).not.toHaveBeenCalled();
+    });
+
+    it("có link tới bài kiểm tra xếp trình độ (lộ trình học đợt 4)", () => {
+        render(<ChonTrinhDo cac={[1, 2]} dangChon={null} khoaCap={new Set()} onXong={vi.fn()} />);
+        expect(
+            screen
+                .getByRole("link", { name: "Chưa chắc? Làm bài kiểm tra xếp trình độ" })
+                .getAttribute("href"),
+        ).toBe("/khoa-hoc/xep-trinh-do");
     });
 });

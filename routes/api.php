@@ -160,6 +160,8 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     Route::put('ngu-phap/{slug}/da-doc', [NguPhapController::class, 'daDoc'])->where('slug', '[A-Za-z0-9-]{1,160}')->middleware('goi:grammar');
     // Đức–Anh đợt 3: khoá học theo chương
     Route::get('khoa-hoc', [KhoaHocController::class, 'index']);
+    // Lộ trình học đợt 4: bài kiểm tra xếp trình độ
+    Route::get('khoa-hoc/xep-trinh-do', [KhoaHocController::class, 'xepTrinhDo'])->middleware('throttle:60,1,khoa-hoc-xep');
     Route::get('khoa-hoc/{ma}', [KhoaHocController::class, 'show'])->where('ma', 'K[0-9]{2,3}');
     Route::get('khoa-hoc/{ma}/{phan}', [KhoaHocController::class, 'phan'])->where(['ma' => 'K[0-9]{2,3}', 'phan' => 'S[0-9]{2}']);
     // Lộ trình học đợt 3b: thẻ từ vựng của bài cho trình học từng bước
