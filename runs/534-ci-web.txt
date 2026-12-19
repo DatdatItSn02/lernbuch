@@ -1,0 +1,511 @@
+workflow: ci  job: web  status: failure
+commit: 3cc3d11187cf2470fc6a7c32bfeab749cf4f7cb7  ref: work/giao-dien-l  run: 50421835412
+
+✘ Kiểm kiểu TypeScript
+✔ ESLint
+✔ npm audit (lỗ hổng mức cao của gói chạy trên trình duyệt)
+✘ Vitest
+✘ Build Vite (app học, trang chào, theme quản trị)
+✘ Không đọc được public/build/manifest.json: [Errno 2] No such file or directory: 'public/build/manifest.json'
+✘ Mã Hỏi AI nằm trong gói tải riêng (manifest của Vite)
+✔ Tương phản màu WCAG AA (palette_check.py trên tokens.css)
+✔ Test palette_check (cả trường hợp lỗi)
+✔ Test sinh icon app (cả trường hợp lỗi)
+✔ Database cho test trình duyệt (migrate, dữ liệu khởi tạo, tài khoản người học thử, nội dung mẫu, bật lịch FSRS, hai ảnh mỗi ngày mẫu, khoá học, bài đọc, đề viết, đề nói và bài nghe Đức–Anh mẫu (giọng máy, không file))
+✘ Playwright: font, bố cục, đăng nhập, app học (bàn phím, axe WCAG 2.2 AA, sáng/tối) trên máy tính, điện thoại
+KẾT QUẢ: 6/11 bước đạt
+✘ lỗi: Kiểm kiểu TypeScript
+✘ lỗi: Vitest
+✘ lỗi: Build Vite (app học, trang chào, theme quản trị)
+✘ lỗi: Mã Hỏi AI nằm trong gói tải riêng (manifest của Vite)
+✘ lỗi: Playwright: font, bố cục, đăng nhập, app học (bàn phím, axe WCAG 2.2 AA, sáng/tối) trên máy tính, điện thoại
+
+----- cuối log -----
+��[39m resources/js/app/lib/mayGiongMay.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/nghe/TrinhPhat.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 186[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/AudioButton.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 165[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/RanhGioiLoi.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 147[2mms[22m[39m
+ [31m❯[39m resources/js/app/screens/hoc/PhienLuyenL.test.tsx [2m([22m[2m0 test[22m[2m)[22m
+ [32m✓[39m resources/js/app/lib/chepChinhTa.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [31m❯[39m resources/js/app/screens/noi/BaiNoiL.test.tsx [2m([22m[2m0 test[22m[2m)[22m
+ [31m❯[39m resources/js/app/components/MucLucTrang.test.tsx [2m([22m[2m0 test[22m[2m)[22m
+ [31m❯[39m resources/js/app/screens/HocCacThe.test.tsx [2m([22m[2m0 test[22m[2m)[22m
+ [31m❯[39m resources/js/app/screens/viet/DanhSachViet.test.tsx [2m([22m[2m0 test[22m[2m)[22m
+ [32m✓[39m resources/js/app/lib/nhanGiongDai.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [31m❯[39m resources/js/app/screens/ai/VeLaiL.test.tsx [2m([22m[2m0 test[22m[2m)[22m
+ [32m✓[39m resources/js/app/components/ai/OHoiAi.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 146[2mms[22m[39m
+ [31m❯[39m resources/js/app/screens/BoTheChiTietL.test.tsx [2m([22m[2m0 test[22m[2m)[22m
+ [31m❯[39m resources/js/app/screens/viet/BaiVietL.test.tsx [2m([22m[2m0 test[22m[2m)[22m
+ [32m✓[39m resources/js/app/components/nghe/DocLoiThoai.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 130[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/boThe.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [31m❯[39m resources/js/app/screens/luyenTap/BaiTapL.test.tsx [2m([22m[2m0 test[22m[2m)[22m
+ [31m❯[39m resources/js/app/screens/de/DanhSachDe.test.tsx [2m([22m[2m0 test[22m[2m)[22m
+ [31m❯[39m resources/js/app/screens/TheTuL.test.tsx [2m([22m[2m0 test[22m[2m)[22m
+ [31m❯[39m resources/js/app/screens/AnhHomNay.test.tsx [2m([22m[2m0 test[22m[2m)[22m
+ [31m❯[39m resources/js/app/screens/ai/DocLen.test.tsx [2m([22m[2m0 test[22m[2m)[22m
+ [32m✓[39m resources/js/app/lib/md.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m tests/js/chuVietThang.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1000[2mms[22m[39m
+   [32m✓[39m app học không còn chữ viết thẳng [2m(1)[22m
+     [33m[2m✓[22m[39m mọi file trong resources/js/app[33m 983[2mms[22m[39m
+ [31m❯[39m resources/js/app/screens/TienDoL.test.tsx [2m([22m[2m0 test[22m[2m)[22m
+ [31m❯[39m resources/js/app/screens/noi/DanhSachNoi.test.tsx [2m([22m[2m0 test[22m[2m)[22m
+ [32m✓[39m resources/js/app/lib/phim.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/wav.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/fsrs.test.ts [2m([22m[2m62 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [31m❯[39m resources/js/app/screens/CaiDatL.test.tsx [2m([22m[2m0 test[22m[2m)[22m
+ [32m✓[39m resources/js/app/components/BangDiemL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 82[2mms[22m[39m
+ [32m✓[39m tests/js/vungDocAi.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m tests/js/logoL.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/cheDoGanNhat.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/MuoiBonNgayL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 136[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/CacTieng.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/soSanh.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/ChoiceL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 122[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/VanBanMd.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+ [32m✓[39m tests/js/khoiGap.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m tests/js/swTrangChoMang.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/chang.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/LevelIconL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 85[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/muiGio.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/nguPhap.chung.test.ts [2m([22m[2m28 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/taiKhoanDuLieu.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/nghe.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 6[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Suites 79 [49m[22m[31m⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m resources/js/app/App.test.tsx[2m [ resources/js/app/App.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/CaiDat.test.tsx[2m [ resources/js/app/screens/CaiDat.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/de/DanhSachDe.test.tsx[2m [ resources/js/app/screens/de/DanhSachDe.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/doc/DanhSachDoc.test.tsx[2m [ resources/js/app/screens/doc/DanhSachDoc.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/luyenTap/BaiTapL.test.tsx[2m [ resources/js/app/screens/luyenTap/BaiTapL.test.tsx ][22m
+[31m[1mError[22m: Failed to resolve import "./screens/CapDo" from "resources/js/app/App.tsx". Does the file exist?[39m
+  Plugin: [35mvite:import-analysis[39m
+  File: [36m/home/runner/work/lernbuch/lernbuch/resources/js/app/App.tsx[39m:9:22
+[33m  7  |  import { Don } from "./screens/Don";
+  8  |  import { Goi } from "./screens/Goi";
+  9  |  import { CapDo } from "./screens/CapDo";
+     |                         ^
+  10 |  import { ChuDe } from "./screens/ChuDe";
+  11 |  import { ChuDeIndex } from "./screens/ChuDeIndex";[39m
+[90m [2m❯[22m TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:[2m8865:39[22m[39m
+[90m [2m❯[22m TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:[2m8862:14[22m[39m
+[90m [2m❯[22m resolveId node_modules/vite/dist/node/chunks/node.js:[2m26552:18[22m[39m
+[90m [2m❯[22m node_modules/vite/dist/node/chunks/node.js:[2m26651:23[22m[39m
+[90m [2m❯[22m TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:[2m26624:4[22m[39m
+[90m [2m❯[22m EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:[2m8636:14[22m[39m
+[90m [2m❯[22m loadAndTransform node_modules/vite/dist/node/chunks/node.js:[2m20112:26[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m resources/js/app/i18n/i18n.test.ts[2m [ resources/js/app/i18n/i18n.test.ts ][22m
+[41m[1m FAIL [22m[49m resources/js/app/components/DuongLenNui.test.tsx[2m [ resources/js/app/components/DuongLenNui.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/components/MoRongThe.test.tsx[2m [ resources/js/app/components/MoRongThe.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/components/MucLucTrang.test.tsx[2m [ resources/js/app/components/MucLucTrang.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/components/NutBaoLoi.test.tsx[2m [ resources/js/app/components/NutBaoLoi.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/components/TaiVeMay.test.tsx[2m [ resources/js/app/components/TaiVeMay.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/components/ThemVaoBo.test.tsx[2m [ resources/js/app/components/ThemVaoBo.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/state/taiKhoan.test.tsx[2m [ resources/js/app/state/taiKhoan.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/AnhHomNay.test.tsx[2m [ resources/js/app/screens/AnhHomNay.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/BoThe.test.tsx[2m [ resources/js/app/screens/BoThe.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/BoTheChiTiet.test.tsx[2m [ resources/js/app/screens/BoTheChiTiet.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/BoTheChiTietL.test.tsx[2m [ resources/js/app/screens/BoTheChiTietL.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/CaiDatL.test.tsx[2m [ resources/js/app/screens/CaiDatL.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/ChuDe.test.tsx[2m [ resources/js/app/screens/ChuDe.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/ChuDeIndex.test.tsx[2m [ resources/js/app/screens/ChuDeIndex.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/Don.test.tsx[2m [ resources/js/app/screens/Don.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/Goi.test.tsx[2m [ resources/js/app/screens/Goi.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/GoiKhoa.test.tsx[2m [ resources/js/app/screens/GoiKhoa.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/GoiL.test.tsx[2m [ resources/js/app/screens/GoiL.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/Hoc.test.tsx[2m [ resources/js/app/screens/Hoc.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/HocCacThe.test.tsx[2m [ resources/js/app/screens/HocCacThe.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/HomNay.test.tsx[2m [ resources/js/app/screens/HomNay.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/HomNayL.test.tsx[2m [ resources/js/app/screens/HomNayL.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/SoTay.test.tsx[2m [ resources/js/app/screens/SoTay.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/TheTu.test.tsx[2m [ resources/js/app/screens/TheTu.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/TheTuL.test.tsx[2m [ resources/js/app/screens/TheTuL.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/ThuVienL.test.tsx[2m [ resources/js/app/screens/ThuVienL.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/TienDoL.test.tsx[2m [ resources/js/app/screens/TienDoL.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/TraTu.test.tsx[2m [ resources/js/app/screens/TraTu.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/Tuan5.test.tsx[2m [ resources/js/app/screens/Tuan5.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/Tuan6.test.tsx[2m [ resources/js/app/screens/Tuan6.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/Tuan7.test.tsx[2m [ resources/js/app/screens/Tuan7.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/Tuan8.test.tsx[2m [ resources/js/app/screens/Tuan8.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/Tuan9.test.tsx[2m [ resources/js/app/screens/Tuan9.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/components/ai/AiTrongApp.test.tsx[2m [ resources/js/app/components/ai/AiTrongApp.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/components/ai/CongAi.test.tsx[2m [ resources/js/app/components/ai/CongAi.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/ai/BaiHocAi.test.tsx[2m [ resources/js/app/screens/ai/BaiHocAi.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/ai/DocLen.test.tsx[2m [ resources/js/app/screens/ai/DocLen.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/ai/HoiAi.test.tsx[2m [ resources/js/app/screens/ai/HoiAi.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/ai/TabHoiAi.test.tsx[2m [ resources/js/app/screens/ai/TabHoiAi.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/ai/TroChuyen.test.tsx[2m [ resources/js/app/screens/ai/TroChuyen.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/ai/VeLaiL.test.tsx[2m [ resources/js/app/screens/ai/VeLaiL.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/de/DeLuyen.test.tsx[2m [ resources/js/app/screens/de/DeLuyen.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/de/DeLuyenChungChi.test.tsx[2m [ resources/js/app/screens/de/DeLuyenChungChi.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/doc/BaiDoc.test.tsx[2m [ resources/js/app/screens/doc/BaiDoc.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/doc/BaiDocLernweb.test.tsx[2m [ resources/js/app/screens/doc/BaiDocLernweb.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/hoTro/HoTro.test.tsx[2m [ resources/js/app/screens/hoTro/HoTro.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/hoc/CardL.test.tsx[2m [ resources/js/app/screens/hoc/CardL.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/hoc/PhienLuyen.test.tsx[2m [ resources/js/app/screens/hoc/PhienLuyen.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/hoc/PhienLuyenL.test.tsx[2m [ resources/js/app/screens/hoc/PhienLuyenL.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/khoaHoc/KhoaHoc.test.tsx[2m [ resources/js/app/screens/khoaHoc/KhoaHoc.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/loTrinh/LoTrinh.test.tsx[2m [ resources/js/app/screens/loTrinh/LoTrinh.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/loTrinh/LoTrinhL.test.tsx[2m [ resources/js/app/screens/loTrinh/LoTrinhL.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/loTrinh/ModuleLoTrinh.test.tsx[2m [ resources/js/app/screens/loTrinh/ModuleLoTrinh.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/luyenTap/CauMo.test.tsx[2m [ resources/js/app/screens/luyenTap/CauMo.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/luyenTap/G3.test.tsx[2m [ resources/js/app/screens/luyenTap/G3.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/luyenTap/LuyenTap.test.tsx[2m [ resources/js/app/screens/luyenTap/LuyenTap.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/luyenTap/TiengAnh.test.tsx[2m [ resources/js/app/screens/luyenTap/TiengAnh.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/nghe/ChepChinhTa.test.tsx[2m [ resources/js/app/screens/nghe/ChepChinhTa.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/nghe/LoiThoai.test.tsx[2m [ resources/js/app/screens/nghe/LoiThoai.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/nghe/Nghe.test.tsx[2m [ resources/js/app/screens/nghe/Nghe.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/nghe/NgheHieu.test.tsx[2m [ resources/js/app/screens/nghe/NgheHieu.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/nghe/TuVungBaiNghe.test.tsx[2m [ resources/js/app/screens/nghe/TuVungBaiNghe.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/noi/BaiNoi.test.tsx[2m [ resources/js/app/screens/noi/BaiNoi.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/noi/BaiNoiL.test.tsx[2m [ resources/js/app/screens/noi/BaiNoiL.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/noi/BoDeNoi.test.tsx[2m [ resources/js/app/screens/noi/BoDeNoi.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/noi/DanhSachNoi.test.tsx[2m [ resources/js/app/screens/noi/DanhSachNoi.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/noi/DocTheo.test.tsx[2m [ resources/js/app/screens/noi/DocTheo.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/noi/NoiDai.test.tsx[2m [ resources/js/app/screens/noi/NoiDai.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/noi/TuChamNoi.test.tsx[2m [ resources/js/app/screens/noi/TuChamNoi.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/viet/BaiViet.test.tsx[2m [ resources/js/app/screens/viet/BaiViet.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/viet/BaiVietL.test.tsx[2m [ resources/js/app/screens/viet/BaiVietL.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/viet/BaiVietLernweb.test.tsx[2m [ resources/js/app/screens/viet/BaiVietLernweb.test.tsx ][22m
+[41m[1m FAIL [22m[49m resources/js/app/screens/viet/DanhSachViet.test.tsx[2m [ resources/js/app/screens/viet/DanhSachViet.test.tsx ][22m
+[31m[1mError[22m: Failed to resolve import "./screens/CapDo" from "resources/js/app/App.tsx". Does the file exist?[39m
+  Plugin: [35mvite:import-analysis[39m
+  File: [36m/home/runner/work/lernbuch/lernbuch/resources/js/app/App.tsx[39m:9:22
+[33m  7  |  import { Don } from "./screens/Don";
+  8  |  import { Goi } from "./screens/Goi";
+  9  |  import { CapDo } from "./screens/CapDo";
+     |                         ^
+  10 |  import { ChuDe } from "./screens/ChuDe";
+  11 |  import { ChuDeIndex } from "./screens/ChuDeIndex";[39m
+[90m [2m❯[22m TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:[2m8865:39[22m[39m
+[90m [2m❯[22m TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:[2m8862:14[22m[39m
+[90m [2m❯[22m resolveId node_modules/vite/dist/node/chunks/node.js:[2m26552:18[22m[39m
+[90m [2m❯[22m node_modules/vite/dist/node/chunks/node.js:[2m26651:23[22m[39m
+[90m [2m❯[22m TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:[2m26624:4[22m[39m
+[90m [2m❯[22m EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:[2m8636:14[22m[39m
+[90m [2m❯[22m loadAndTransform node_modules/vite/dist/node/chunks/node.js:[2m20112:26[22m[39m
+[90m [2m❯[22m fetchModule node_modules/vite/dist/node/chunks/node.js:[2m36229:15[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m79 failed[39m[22m[2m | [22m[1m[32m57 passed[39m[22m[90m (136)[39m
+[2m      Tests [22m [1m[32m590 passed[39m[22m[90m (590)[39m
+[2m   Start at [22m 00:59:24
+[2m   Duration [22m 51.07s[2m (environment 65%, setup 20%, tests 8%, import 4%, transform 2%, worker 1%)[22m
+
+[2mEnvironment [22m [33mjsdom was created 136 times[39m[2m · 76.07s total, 65% of tracked time[22m
+[2m            [22m [2mcreate it once per worker with [22m[33mpool: 'vmThreads'[39m[2m (keeps per-file isolation) or [22m[33misolate: false[39m[2m (shares it across files)[22m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#test-environments[22m
+
+JSON report written to /home/runner/work/lernbuch/lernbuch/ket-qua-tho/vitest.json
+✘ Vitest
+::endgroup::
+::group::Build Vite (app học, trang chào, theme quản trị)
+[36mvite v8.3.8 [32mbuilding client environment for production...[36m[39m
+transforming...
+
+/logo/dau.svg referenced in /logo/dau.svg didn't resolve at build time, it will remain unchanged to be resolved at runtime
+✓ 2170 modules transformed.
+[31m✗[39m Build failed in 844ms
+[31merror during build:
+[31mBuild failed with 1 error:
+
+[31m[UNRESOLVED_IMPORT] [0mCould not resolve './screens/CapDo' in resources/js/app/App.tsx
+   [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m resources/js/app/App.tsx:9:23 [38;5;246m][0m
+   [38;5;246m│[0m
+ [38;5;246m9 │[0m [38;5;249mi[0m[38;5;249mm[0m[38;5;249mp[0m[38;5;249mo[0m[38;5;249mr[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249m{[0m[38;5;249m [0m[38;5;249mC[0m[38;5;249ma[0m[38;5;249mp[0m[38;5;249mD[0m[38;5;249mo[0m[38;5;249m [0m[38;5;249m}[0m[38;5;249m [0m[38;5;249mf[0m[38;5;249mr[0m[38;5;249mo[0m[38;5;249mm[0m[38;5;249m [0m"./screens/CapDo"[38;5;249m;[0m
+ [38;5;240m  │[0m                       ────────┬────────  
+ [38;5;240m  │[0m                               ╰────────── Module not found.
+ [38;5;240m  │[0m 
+ [38;5;240m  │[0m [38;5;115mHelp[0m: 'resources/js/app/App.tsx' is imported by the following path:
+ [38;5;240m  │[0m         - resources/js/app/App.tsx
+ [38;5;240m  │[0m         - resources/js/app/main.tsx
+[38;5;246m───╯[0m
+[31m
+    at aggregateBindingErrorsIntoJsError (file:///home/runner/work/lernbuch/lernbuch/node_modules/rolldown/dist/shared/error-CLo6EJKG.mjs:50:18)
+    at unwrapBindingResult (file:///home/runner/work/lernbuch/lernbuch/node_modules/rolldown/dist/shared/error-CLo6EJKG.mjs:20:128)
+    at #build (file:///home/runner/work/lernbuch/lernbuch/node_modules/rolldown/dist/shared/rolldown-AohEFLrh.mjs:146:34)
+    at async buildEnvironment (file:///home/runner/work/lernbuch/lernbuch/node_modules/vite/dist/node/chunks/node.js:34787:66)
+    at async Object.build (file:///home/runner/work/lernbuch/lernbuch/node_modules/vite/dist/node/chunks/node.js:35208:19)
+    at async Object.buildApp (file:///home/runner/work/lernbuch/lernbuch/node_modules/vite/dist/node/chunks/node.js:35205:153)
+    at async CAC.<anonymous> (file:///home/runner/work/lernbuch/lernbuch/node_modules/vite/dist/node/cli.js:789:3) {
+  errors: [Getter/Setter]
+}[39m
+✘ Build Vite (app học, trang chào, theme quản trị)
+::endgroup::
+::group::Mã Hỏi AI nằm trong gói tải riêng (manifest của Vite)
+✘ Không đọc được public/build/manifest.json: [Errno 2] No such file or directory: 'public/build/manifest.json'
+✘ Mã Hỏi AI nằm trong gói tải riêng (manifest của Vite)
+::endgroup::
+::group::Tương phản màu WCAG AA (palette_check.py trên tokens.css)
+Tương phản: 98/98 cặp đạt WCAG 2 AA (sáng và tối)
+Tương phản cao: 98/98 cặp đạt (chữ 7:1, viền và biểu tượng 4,5:1)
+✔ Tương phản màu WCAG AA (palette_check.py trên tokens.css)
+::endgroup::
+::group::Test palette_check (cả trường hợp lỗi)
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.093s
+
+OK
+✔ Test palette_check (cả trường hợp lỗi)
+::endgroup::
+::group::Test sinh icon app (cả trường hợp lỗi)
+/home/runner/work/lernbuch/lernbuch/design/test_icons.py:54: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  diem = list(img.getdata())
+/usr/lib/python3.14/unittest/case.py:615: ResourceWarning: unclosed file <_io.BufferedReader name='/home/runner/work/lernbuch/lernbuch/public/favicon.ico'>
+  result = method()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.../home/runner/work/lernbuch/lernbuch/design/test_icons.py:36: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  diem = list(img.getdata())
+./home/runner/work/lernbuch/lernbuch/design/test_icons.py:21: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpm7a52_6e/icons/icon-512.png'>
+  sizes = {p.name: Image.open(p).size for p in (Path(d) / "icons").iterdir()}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/design/test_icons.py:21: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpm7a52_6e/icons/icon-maskable-512.png'>
+  sizes = {p.name: Image.open(p).size for p in (Path(d) / "icons").iterdir()}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/design/test_icons.py:21: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpm7a52_6e/icons/icon-192.png'>
+  sizes = {p.name: Image.open(p).size for p in (Path(d) / "icons").iterdir()}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.14/unittest/case.py:615: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpm7a52_6e/favicon.ico'>
+  result = method()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..
+----------------------------------------------------------------------
+Ran 6 tests in 0.842s
+
+OK
+✔ Test sinh icon app (cả trường hợp lỗi)
+::endgroup::
+::group::Database cho test trình duyệt (migrate, dữ liệu khởi tạo, tài khoản người học thử, nội dung mẫu, bật lịch FSRS, hai ảnh mỗi ngày mẫu, khoá học, bài đọc, đề viết, đề nói và bài nghe Đức–Anh mẫu (giọng máy, không file))
+
+   INFO  Preparing database.  
+
+  Creating migration table ....................................... 4.70ms DONE
+
+   INFO  Running migrations.  
+
+  2026_11_25_000001_create_identity_tables ..................... 149.88ms DONE
+  2026_11_25_000002_create_content_tables ...................... 486.90ms DONE
+  2026_11_25_000003_create_learning_tables ..................... 209.51ms DONE
+  2026_11_25_000004_create_ai_tables ........................... 121.98ms DONE
+  2026_11_25_000005_create_billing_tables ...................... 215.93ms DONE
+  2026_11_25_000006_create_engagement_tables ................... 111.81ms DONE
+  2026_11_25_000007_create_support_config_tables ............... 135.74ms DONE
+  2026_11_25_000008_create_classroom_tables .................... 137.07ms DONE
+  2026_11_25_000009_create_framework_tables .................... 154.94ms DONE
+  2026_11_27_000001_add_base_lang_to_grammar_lessons_and_exercise_sets  51.01ms DONE
+  2026_11_27_000002_add_group_name_and_extra_to_exercises ....... 19.69ms DONE
+  2026_11_27_000003_mark_lernbuch_sources_allowed ................ 0.66ms DONE
+  2026_11_27_000004_change_exercises_sig_to_utf8mb4_bin .......... 5.82ms DONE
+  2026_11_27_000005_add_no_coin_reason_to_review_logs ............ 5.62ms DONE
+  2026_11_27_000006_add_exercise_progress_columns ............... 22.87ms DONE
+  2026_11_29_000001_ai_prompt_ban_2 .............................. 1.34ms DONE
+  2026_11_30_000001_trang_tro_giup_mau ........................... 2.08ms DONE
+  2026_12_01_000001_nhap_noi_dung ............................... 74.76ms DONE
+  2026_12_08_000001_g3_ngu_phap_bai_tap ........................ 133.17ms DONE
+  2026_12_09_000001_quan_tri_cao_nhat_cho_tai_khoan_cu   Quản trị cao nhất: đã gán cho 0 tài khoản nhân viên chưa có vai trò.
+........... 7.75ms DONE
+  2026_12_15_000001_faq_tieng_anh ................................ 0.69ms DONE
+  2026_12_22_000001_ban_dich_noi_dung ........................... 22.29ms DONE
+  2026_12_29_000001_tam_ngung_va_cau_sai ......................... 5.35ms DONE
+  2027_01_05_000001_nhac_hoc ..................................... 2.62ms DONE
+  2027_01_12_000001_so_loi ...................................... 17.32ms DONE
+  2027_01_19_000001_bai_nghe .................................... 56.08ms DONE
+  2027_02_02_000001_phu_de_video ................................ 13.66ms DONE
+  2027_02_09_000001_prompt_rut_tu ................................ 0.68ms DONE
+  2027_02_16_000001_bai_doc .................................... 124.75ms DONE
+  2027_02_23_000001_bai_viet .................................... 80.00ms DONE
+  2027_02_23_000002_prompt_cham_viet ............................. 0.68ms DONE
+  2027_03_02_000001_bai_noi ..................................... 84.43ms DONE
+  2027_03_02_000002_prompt_cham_noi .............................. 0.73ms DONE
+  2027_03_09_000001_de_luyen ................................... 167.90ms DONE
+  2027_03_16_000001_lo_trinh ................................... 102.24ms DONE
+  2027_03_23_000001_goi_noi_dung ............................... 231.77ms DONE
+  2027_03_30_000001_nhac_gia_han ................................. 2.82ms DONE
+  2027_04_06_000001_dang_cau_hoi_giai_thich ...................... 6.89ms DONE
+  2027_04_13_000001_anh_moi_ngay ................................ 34.88ms DONE
+  2027_04_20_000001_khoa_hoc_chuong ............................. 81.76ms DONE
+  2027_04_27_000001_tien_do_khoi ................................ 11.70ms DONE
+  2027_05_04_000001_doc_lernweb ................................. 50.06ms DONE
+  2027_05_11_000001_viet_lernweb ................................ 37.38ms DONE
+  2027_05_18_000001_noi_lernweb ................................ 113.96ms DONE
+  2027_05_25_000001_de_luyen_chung_chi .......................... 29.39ms DONE
+  2027_06_01_000001_bai_nghe_khoa_hoc ........................... 74.73ms DONE
+  2027_06_08_000001_bai_nghe_giong_may ........................... 2.43ms DONE
+  2027_06_15_000001_ten_huy_hieu_leo_nui ......................... 3.42ms DONE
+
+
+   INFO  Seeding database.  
+
+
+   INFO  Seeding database.  
+
+  Database\Seeders\NguoiHocThuSeeder ................................. RUNNING  
+  Database\Seeders\NguoiHocThuSeeder .......................... 19,141 ms DONE  
+
+
+   INFO  Seeding database.  
+
+  Database\Seeders\NoiDungThuSeeder .................................. RUNNING  
+  Database\Seeders\NoiDungThuSeeder .............................. 173 ms DONE  
+
+Lịch đang dùng: 6 mức
+Tiến độ: 8 dòng, 8 thẻ đã học
+  mức 1: 4 thẻ cần chuyển
+  mức 2: 2 thẻ cần chuyển
+  mức 3: 0 thẻ cần chuyển
+  mức 4: 0 thẻ cần chuyển
+  mức 5: 2 thẻ cần chuyển
+Cần chuyển: 8 thẻ của 4 người
++------------------------------+-------------+-------------+
+| Số                           | Trước       | Sau         |
++------------------------------+-------------+-------------+
+| card_progress: số dòng       | 8           | 8           |
+| card_progress: tổng mức      | 18          | 18          |
+| card_progress: tổng hạn ôn   | 14385801960 | 14385801960 |
+| card_progress: tổng lượt     | 26          | 26          |
+| card_progress: tổng lần quên | 0           | 0           |
+| thẻ đến hạn                  | 6           | 6           |
+| review_logs: số dòng         | 0           | 0           |
+| review_logs: mã cuối         | 0           | 0           |
++------------------------------+-------------+-------------+
+Đã chuyển 8 thẻ của 4 người. Lịch ôn: FSRS-6 từ 19/12/2026 08:00 (giờ Việt Nam).
++---------------+---------+---------+
+| Mã            | Kết quả | Ghi chú |
++---------------+---------+---------+
+| thu-cay-suong | tạo mới |         |
+| thu-mat-troi  | tạo mới |         |
++---------------+---------+---------+
+Tạo mới 2, cập nhật 0, bỏ qua 0. Kho ảnh dùng 0.1 trên 200 MB.
+Gói khoa-hoc: tests/fixtures/lernweb/raw_v7
+Đọc được: chuong 2 · cap A1 2 · bai_ngu_phap 3 · phan 10 · khoi goals 1 · khoi vocab 1 · khoi dialog 1 · khoi grammar 3 · khoi exercises 6 · bo 10 · bo_co_ngu_canh 1 · bo_co_loi_thoai 1 · cau mc 12 · cau_tu_cham 4 · cau fill 7 · cau order 2 · cau open 4 · khoi text 1 · khoi reading 1 · khoi listening 1 · khoi script 1 · khoi writing 1 · khoi speaking 1 · cau_khong_con_trong_file 0
+Nguồn: lernweb-kurs (vừa tạo, quyền dùng allowed)
+Cảnh báo: Chưa có chủ đề từ vựng Lernweb: chạy gói tu-vung trước rồi chạy lại gói này để nối chương với từ vựng.
+Đã ghi vào database:
+  Khoá học: mới 1, sửa 0, giữ nguyên 0
+  Chương ngữ pháp: mới 2, sửa 0, giữ nguyên 0
+  Chương khoá học: mới 2, sửa 0, giữ nguyên 0
+  Bài ngữ pháp: mới 3, sửa 0, giữ nguyên 0
+  Phần: mới 10, sửa 0, giữ nguyên 0
+  Bộ bài: mới 10, sửa 0, giữ nguyên 0
+  Câu bài tập: mới 25, sửa 0, giữ nguyên 0
+  Khối: mới 18, sửa 0, giữ nguyên 0
+Gói doc: tests/fixtures/lernweb/lesen/lesen.json
+Đọc được: bai 2 · cap A1 1 · muc_tu 7 · muc_tu_co_dinh_nghia 1 · cau tfn 4 · cau_tu_vung 2 · cau choice 3 · cau order 2 · cau match 1 · cau gap 2 · cau open 2 · cap B1 1 · cau_khong_con_trong_file 0
+Nguồn: lernweb-lesen (vừa tạo, quyền dùng allowed)
+Đã ghi vào database:
+  Bài đọc: mới 2, sửa 0, giữ nguyên 0
+  Câu hỏi đọc: mới 14, sửa 0, giữ nguyên 0
+Gói viet: tests/fixtures/lernweb/schreiben/Lernweb_Schreiben_A1-C2_v4.json
+Đọc được: bang_tieu_chi 4 · de 4 · de free 2 · cap A1 3 · cap B1 1 · de form 1 · de rewrite 1 · bo_dich 2 · cau_dich 6 · dap_an_dich 12 · de_luyen 2 · de_luyen A1 1 · phan_de_luyen 3 · de_luyen B1 1 · cau_khong_con_trong_file 0
+Nguồn: lernweb-schreiben (vừa tạo, quyền dùng allowed)
+Đã ghi vào database:
+  Bảng tiêu chí: mới 4, sửa 0, giữ nguyên 0
+  Đề viết: mới 4, sửa 0, giữ nguyên 0
+  Bộ dịch: mới 2, sửa 0, giữ nguyên 0
+  Câu dịch: mới 6, sửa 0, giữ nguyên 0
+  Đề luyện: mới 2, sửa 0, giữ nguyên 0
+  Phần của đề luyện: mới 3, sửa 0, giữ nguyên 0
+Gói noi: tests/fixtures/lernweb/sprechen
+Đọc được: cau 8 · cau A1 5 · cau B1 3 · nhom_cau 3 · bang_tieu_chi 2 · de_dai 2 · de_dai A1 1 · de_dai B1 1 · bo_de 2 · phan 6 · khoi_de 14 · muc_de 23 · khoi_mau 25 · luot_thoai 14 · cap_hoi_dap 9 · bang_thi_noi 2 · dong_diem_thi_noi 8 · bo_de_co_bang 2 · khong_con_trong_file 0
+Nguồn: lernweb-sprechen (vừa tạo, quyền dùng allowed)
+Đã ghi vào database:
+  Bảng tiêu chí: mới 2, sửa 0, giữ nguyên 0
+  Bảng điểm thi nói: mới 2, sửa 0, giữ nguyên 0
+  Bộ đề nói: mới 2, sửa 0, giữ nguyên 0
+  Phần của bộ đề nói: mới 6, sửa 0, giữ nguyên 0
+  Đề nói dài: mới 2, sửa 0, giữ nguyên 0
+  Câu đọc theo: mới 8, sửa 0, giữ nguyên 0
+Gói nghe: tests/fixtures/lernweb (không đọc: gói nghe đọc khối khoá học trong database)
+Đọc được: bai_nghe 2 · bai_nghe dialog 1 · bai_nghe A1 2 · luot_loi 2 · luot_tach 0 · cau_nghe 2 · bai_nghe script 1 · nguoi_noi 2 · bo_noi_bai_nghe 1 · khoi_noi_bai_nghe 2
+Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
+Cảnh báo: Bài nghe đọc bằng giọng có sẵn của máy người học cho tới khi có file âm thanh.
+Đã ghi vào database:
+  Bài nghe (nháp tới khi có âm thanh): mới 2, sửa 0, giữ nguyên 0
+  Câu bài nghe: mới 2, sửa 0, giữ nguyên 0
+  Khối nối bài nghe: mới 0, sửa 2, giữ nguyên 0
+  Bộ câu hỏi nối bài nghe: mới 0, sửa 1, giữ nguyên 0
+✔ Database cho test trình duyệt (migrate, dữ liệu khởi tạo, tài khoản người học thử, nội dung mẫu, bật lịch FSRS, hai ảnh mỗi ngày mẫu, khoá học, bài đọc, đề viết, đề nói và bài nghe Đức–Anh mẫu (giọng máy, không file))
+::endgroup::
+::group::Playwright: font, bố cục, đăng nhập, app học (bàn phím, axe WCAG 2.2 AA, sáng/tối) trên máy tính, điện thoại
+
+Running 358 tests using 2 workers
+
+  ✘    2 [dang-nhap] › tests/e2e/dang-nhap.setup.ts:4:1 › đăng nhập bằng tài khoản người học thử (30.1s)
+  ✘    1 [dang-nhap] › tests/e2e/dang-nhap.setup.ts:15:1 › đăng nhập trang quản trị bằng nhân viên thử (30.3s)
+
+
+  1) [dang-nhap] › tests/e2e/dang-nhap.setup.ts:4:1 › đăng nhập bằng tài khoản người học thử ───────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Email')
+
+
+       6 |     // Chưa đăng nhập thì app học đưa về trang đăng nhập, đăng nhập xong quay lại đúng trang đang mở
+       7 |     await expect(page).toHaveURL(/\/dang-nhap$/);
+    >  8 |     await page.getByLabel('Email').fill(NGUOI_HOC_THU.email);
+         |                                    ^
+       9 |     await page.getByLabel('Mật khẩu').fill(NGUOI_HOC_THU.matKhau);
+      10 |     await page.getByRole('button', { name: 'Đăng nhập' }).click();
+      11 |     await expect(page).toHaveURL(/\/app\/hom-nay$/);
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/dang-nhap.setup.ts:8:36
+
+    Error Context: test-results/dang-nhap.setup.ts-đăng-nhập-bằng-tài-khoản-người-học-thử-dang-nhap/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/dang-nhap.setup.ts-đăng-nhập-bằng-tài-khoản-người-học-thử-dang-nhap/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/dang-nhap.setup.ts-đăng-nhập-bằng-tài-khoản-người-học-thử-dang-nhap/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [dang-nhap] › tests/e2e/dang-nhap.setup.ts:15:1 › đăng nhập trang quản trị bằng nhân viên thử ─
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('input[type="email"]')
+
+
+      18 |     // Form đăng nhập là Livewire: đợi tải xong mới gõ, kẻo bấm khi script chưa chạy
+      19 |     await page.waitForLoadState('networkidle');
+    > 20 |     await page.locator('input[type="email"]').fill(NHAN_VIEN_THU);
+         |                                               ^
+      21 |     await page.locator('input[type="password"]').fill(NGUOI_HOC_THU.matKhau);
+      22 |     await page.locator('form button[type="submit"]').click();
+      23 |     await expect(page).toHaveURL(/\/admin$/, { timeout: 20_000 });
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/dang-nhap.setup.ts:20:47
+
+    Error Context: test-results/dang-nhap.setup.ts-đăng-nh-3e221-quản-trị-bằng-nhân-viên-thử-dang-nhap/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/dang-nhap.setup.ts-đăng-nh-3e221-quản-trị-bằng-nhân-viên-thử-dang-nhap/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/dang-nhap.setup.ts-đăng-nh-3e221-quản-trị-bằng-nhân-viên-thử-dang-nhap/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [dang-nhap] › tests/e2e/dang-nhap.setup.ts:4:1 › đăng nhập bằng tài khoản người học thử ────────
+    [dang-nhap] › tests/e2e/dang-nhap.setup.ts:15:1 › đăng nhập trang quản trị bằng nhân viên thử ──
+  356 did not run
+✘ Playwright: font, bố cục, đăng nhập, app học (bàn phím, axe WCAG 2.2 AA, sáng/tối) trên máy tính, điện thoại
+::endgroup::
+
+KẾT QUẢ: 6/11 bước đạt
+✘ lỗi: Kiểm kiểu TypeScript
+✘ lỗi: Vitest
+✘ lỗi: Build Vite (app học, trang chào, theme quản trị)
+✘ lỗi: Mã Hỏi AI nằm trong gói tải riêng (manifest của Vite)
+✘ lỗi: Playwright: font, bố cục, đăng nhập, app học (bàn phím, axe WCAG 2.2 AA, sáng/tối) trên máy tính, điện thoại
