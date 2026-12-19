@@ -34,7 +34,12 @@ export type ChuongChiTiet = {
         next: string | null;
         sections: (DauPhan & { blocks: { code: string; kind: string; title_de: string; title_en: string | null }[] })[];
     };
-    meta: { done: string[] };
+    /** Lộ trình học đợt 1c: vị trí trong chặng (cấp) và giai đoạn (nửa cấp), chương kế. */
+    meta: {
+        done: string[];
+        position: { index: number; total: number; stage: number; stages: number };
+        after: { code: string; title_de: string } | null;
+    };
 };
 
 export type KhoiKhoaHoc = {
@@ -108,4 +113,54 @@ export function capMacDinh(meta: DanhSachKhoaHoc['meta'], chapters: Pick<ChuongT
 /** Phần đầu tiên còn khối chưa xong (mã đầy đủ); mọi phần xong hoặc không có khối: null. */
 export function phanDangHoc(sections: { code: string; blocks: { code: string }[] }[], done: Set<string>): string | null {
     return sections.find((p) => p.blocks.some((k) => !done.has(k.code)))?.code ?? null;
+}
+
+// Lộ trình học đợt 1c (docs/viec-lo-trinh-hoc-dot-1c.md mục 3.1)
+
+export type GiaiDoan = { ten: string | null; ds: ChuongTomTat[]; gio: number };
+
+/** Gom các chương của một cấp theo nửa cấp (sublevel), giữ thứ tự; sublevel null gom chung một giai đoạn. */
+export function chiaGiaiDoan(chapters: ChuongTomTat[]): GiaiDoan[] {
+    const ra: GiaiDoan[] = [];
+    for (const c of chapters) {
+        let g = ra.find((x) => x.ten === c.sublevel);
+        if (!g) {
+            g = { ten: c.sublevel, ds: [], gio: 0 };
+            ra.push(g);
+        }
+        g.ds.push(c);
+        g.gio += c.hours ?? 0;
+    }
+    return ra;
+}
+
+/** Trạng thái từng phần: phần đang học là phần đầu còn khối chưa xong; phần không khối xong khi đứng trước phần đó. */
+export function trangThaiPhan(sections: { code: string; blocks: { code: string }[] }[], done: Set<string>): Record<string, TrangThaiChuong> {
+    const dang = phanDangHoc(sections, done);
+    const viTriDang = dang === null ? sections.length : sections.findIndex((p) => p.code === dang);
+    const ra: Record<string, TrangThaiChuong> = {};
+    sections.forEach((p, i) => {
+        if (p.code === dang) ra[p.code] = 'dang';
+        else if (p.blocks.length > 0) ra[p.code] = p.blocks.every((k) => done.has(k.code)) ? 'xong' : 'chua';
+        else ra[p.code] = i < viTriDang ? 'xong' : 'chua';
+    });
+    return ra;
+}
+
+/** Bốn giai đoạn của một chương: khởi động, học bài mới, luyện thêm, về đích. */
+export const NHOM_PHAN: Record<LoaiPhan, 1 | 2 | 3 | 4> = { overview: 1, lesson: 2, pronunciation: 3, culture: 3, skills: 3, selftest: 4 };
+export const nhomPhan = (kind: string): 1 | 2 | 3 | 4 => NHOM_PHAN[kind as LoaiPhan] ?? 3;
+
+export type Buoc = { kind: string; tt: TrangThaiChuong };
+
+/** Gộp các khối liền nhau cùng loại thành một bước; bước đang học là bước đầu tiên chưa xong. */
+export function gomBuoc(blocks: { code: string; kind: string }[], done: Set<string>): Buoc[] {
+    const nhom: { kind: string; xong: boolean }[] = [];
+    for (const k of blocks) {
+        const cuoi = nhom[nhom.length - 1];
+        if (cuoi && cuoi.kind === k.kind) cuoi.xong = cuoi.xong && done.has(k.code);
+        else nhom.push({ kind: k.kind, xong: done.has(k.code) });
+    }
+    const dau = nhom.findIndex((b) => !b.xong);
+    return nhom.map((b, i) => ({ kind: b.kind, tt: b.xong ? 'xong' : i === dau ? 'dang' : 'chua' }));
 }

@@ -83,26 +83,41 @@ test("chọn trình độ, bản đồ, Học tiếp, đổi trình độ", asyn
 
     await hoi.getByRole("radio", { name: /A1/ }).check();
     await page.getByRole("button", { name: "Bắt đầu học" }).click();
-    await expect(page.getByText("Trình độ của bạn: A1")).toBeVisible();
+    await expect(page.getByText("A1 · Người mới bắt đầu")).toBeVisible();
+    // Lộ trình học đợt 1c: thanh chặng, thẻ "Bạn đang ở đây" (360 px: sáu nút chặng không tràn)
     await expect(
-        page.getByRole("link", { name: /K01 · Hallo!/ }),
-    ).toBeVisible();
+        page.getByRole("button", { name: "Chặng A1" }),
+    ).toHaveAttribute("aria-current", "true");
+    await expect(page.getByText("Bạn đang ở đây · chương 1")).toBeVisible();
     await kiem(page, info, "ban-do");
+    const coCu = page.viewportSize();
+    await page.setViewportSize({ width: 360, height: 800 });
+    expect(
+        await page.evaluate(
+            () => document.documentElement.scrollWidth - window.innerWidth,
+        ),
+        "tràn ngang ở 360 px",
+    ).toBeLessThanOrEqual(0);
+    if (coCu) await page.setViewportSize(coCu);
 
-    await page
-        .getByRole("region", { name: "Học tiếp" })
-        .getByRole("link", { name: "Học tiếp" })
-        .click();
+    await page.getByRole("link", { name: "Học tiếp", exact: true }).click();
     await expect(page).toHaveURL(/\/app\/khoa-hoc\/K01\/S\d{2}$/);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+
+    await page.goto("/app/khoa-hoc");
+    await page.getByRole("link", { name: "Xem chương" }).click();
+    await expect(
+        page.getByRole("heading", { level: 2, name: /Khởi động/ }),
+    ).toBeVisible();
+    await kiem(page, info, "chuong");
 
     await page.goto("/app/khoa-hoc");
     await page.getByRole("button", { name: "Đổi trình độ" }).click();
     await page.getByRole("radio", { name: /A1/ }).check();
     await page.getByRole("button", { name: "Lưu" }).click();
-    await expect(page.getByText("Trình độ của bạn: A1")).toBeVisible();
+    await expect(page.getByText("A1 · Người mới bắt đầu")).toBeVisible();
     await page.reload();
-    await expect(page.getByText("Trình độ của bạn: A1")).toBeVisible();
+    await expect(page.getByText("A1 · Người mới bắt đầu")).toBeVisible();
     await expect(
         page.getByRole("group", { name: "Bạn đang ở trình độ nào?" }),
     ).toHaveCount(0);

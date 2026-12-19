@@ -110,6 +110,31 @@ final class KhoaHocChuong
         return self::cacChuong()->where('course_chapters.code', $ma)->orderBy('courses.sort')->first(self::COT);
     }
 
+    /**
+     * Lộ trình học đợt 1c: vị trí của chương trong chặng (cấp) và giai đoạn (nửa cấp), và chương kế.
+     *
+     * @return array{position: array{index: int, total: int, stage: int, stages: int}, after: array{code: string, title_de: string}|null}
+     */
+    public static function viTri(stdClass $c): array
+    {
+        $ds = self::cacChuong()->where('course_chapters.level', $c->level)
+            ->get(['course_chapters.code', 'course_chapters.sublevel'])->values();
+        $i = $ds->search(fn ($x) => $x->code === $c->code);
+        $giai = $ds->map(fn ($x) => $x->sublevel === null ? '' : (string) $x->sublevel)->unique()->values();
+        $cua = $c->sublevel ?? null;
+        $g = $giai->search($cua === null ? '' : (string) $cua);
+        [, $sau] = self::lienKe($c);
+        $ke = $sau === null ? null : self::cacChuong()->where('course_chapters.code', $sau)->value('course_chapters.title_de');
+
+        return [
+            'position' => [
+                'index' => $i === false ? 1 : $i + 1, 'total' => max(1, $ds->count()),
+                'stage' => $g === false ? 1 : $g + 1, 'stages' => max(1, $giai->count()),
+            ],
+            'after' => $sau === null ? null : ['code' => (string) $sau, 'title_de' => (string) $ke],
+        ];
+    }
+
     /** @return array<string, mixed> */
     public static function chuong(stdClass $c): array
     {

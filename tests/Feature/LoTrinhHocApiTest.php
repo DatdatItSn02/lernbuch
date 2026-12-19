@@ -99,3 +99,27 @@ it('Hôm nay: người chưa học gì đã chọn cấp 1 có Học tiếp K01'
     $this->putJson('/api/v1/khoa-hoc/trinh-do', ['level' => 1]);
     expect($this->getJson('/api/v1/hom-nay')->json('data.course.next.chapter'))->toBe('K01');
 });
+
+// Lộ trình học đợt 1c: vị trí của chương trong chặng và giai đoạn, chương kế
+it('chương: vị trí trong chặng, giai đoạn và chương kế', function () {
+    $this->getJson('/api/v1/khoa-hoc/K01')->assertOk()
+        ->assertJsonPath('meta.position', ['index' => 1, 'total' => 2, 'stage' => 1, 'stages' => 1])
+        ->assertJsonPath('meta.after.code', 'K03');
+    $this->getJson('/api/v1/khoa-hoc/K03')->assertOk()
+        ->assertJsonPath('meta.position.index', 2)->assertJsonPath('meta.after', null);
+
+    DB::table('course_chapters')->where('code', 'K01')->update(['sublevel' => 'A1.1']);
+    DB::table('course_chapters')->where('code', 'K03')->update(['sublevel' => 'A1.2']);
+    $this->getJson('/api/v1/khoa-hoc/K01')->assertJsonPath('meta.position.stage', 1)->assertJsonPath('meta.position.stages', 2);
+    $this->getJson('/api/v1/khoa-hoc/K03')->assertJsonPath('meta.position.stage', 2)->assertJsonPath('meta.position.stages', 2);
+});
+
+it('chương: chương kế ở cấp khác thì mỗi chặng chỉ có một chương; chương khoá vẫn 403', function () {
+    DB::table('course_chapters')->where('code', 'K03')->update(['level' => 2]);
+    capGoi($this->user);
+    $this->getJson('/api/v1/khoa-hoc/K01')->assertJsonPath('meta.position.total', 1)->assertJsonPath('meta.after.code', 'K03');
+    $this->getJson('/api/v1/khoa-hoc/K03')->assertJsonPath('meta.position', ['index' => 1, 'total' => 1, 'stage' => 1, 'stages' => 1]);
+
+    $this->actingAs(nguoiFree());
+    $this->getJson('/api/v1/khoa-hoc/K03')->assertForbidden()->assertJsonMissingPath('meta.position');
+});

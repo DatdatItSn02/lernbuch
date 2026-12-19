@@ -33,7 +33,7 @@ class KhoaHocController extends Controller
         $user = $this->nguoiDung($request);
         $c = $this->chuong($request, $ma);
 
-        return response()->json(['data' => KhoaHocChuong::chuong($c), 'meta' => ['done' => KhoaHocChuong::daXong($user, (int) $c->id)]]);
+        return response()->json(['data' => KhoaHocChuong::chuong($c), 'meta' => ['done' => KhoaHocChuong::daXong($user, (int) $c->id), ...KhoaHocChuong::viTri($c)]]);
     }
 
     public function phan(Request $request, string $ma, string $phan): JsonResponse

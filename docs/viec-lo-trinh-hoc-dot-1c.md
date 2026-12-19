@@ -18,13 +18,13 @@ Người dùng 19/12, 15:14: hai màn của đợt 1 (danh sách chương, trang
 
 | # | Việc | Sửa | Đọc | Test |
 | --- | --- | --- | --- | --- |
-| 0 | Rebase theo `main`, đọc `docs/phoi-hop.md`, sửa dòng của mình | `docs/phoi-hop.md` | | |
-| 1 | Máy chủ: vị trí của chương trong chặng | `app/Support/KhoaHocChuong.php` (hàm mới), `KhoaHocController.php` (`show`) | mục 2 | thêm ca vào `tests/Feature/LoTrinhHocApiTest.php` |
-| 2 | Thư viện và đường đi dùng chung | `resources/js/app/lib/khoaHoc.ts`, `screens/khoaHoc/DuongDi.tsx` (mới), `i18n` | mục 3.1, 3.2 | `lib/khoaHoc.test.ts` (mới, hàm thuần) |
-| 3 | Màn Lộ trình | `screens/khoaHoc/KhoaHoc.tsx` | mục 3.3 | `KhoaHoc.test.tsx` (nhóm "Lộ trình") |
-| 4 | Trang chương | `screens/khoaHoc/ChuongKhoaHoc.tsx` | mục 4 | `KhoaHoc.test.tsx` (nhóm "Một chương") |
-| 5 | Test trình duyệt | `tests/e2e/lo-trinh-hoc.spec.ts`, `khoa-hoc.spec.ts`, `nghe-khoa-hoc.spec.ts` (chỉ chỗ vỡ) | mục 5 | CI web |
-| 6 | Tài liệu, đẩy, CI xanh, báo người dùng | mục 6 | | |
+| 0 | ✅ Rebase theo `main`, đọc `docs/phoi-hop.md`, sửa dòng của mình | `docs/phoi-hop.md` | | |
+| 1 | ✅ Máy chủ: vị trí của chương trong chặng | `app/Support/KhoaHocChuong.php` (hàm mới), `KhoaHocController.php` (`show`) | mục 2 | thêm ca vào `tests/Feature/LoTrinhHocApiTest.php` |
+| 2 | ✅ Thư viện và đường đi dùng chung | `resources/js/app/lib/khoaHoc.ts`, `screens/khoaHoc/DuongDi.tsx` (mới), `i18n` | mục 3.1, 3.2 | `lib/khoaHoc.test.ts` (mới, hàm thuần) |
+| 3 | ✅ Màn Lộ trình | `screens/khoaHoc/KhoaHoc.tsx` | mục 3.3 | `KhoaHoc.test.tsx` (nhóm "Lộ trình") |
+| 4 | ✅ Trang chương | `screens/khoaHoc/ChuongKhoaHoc.tsx` | mục 4 | `KhoaHoc.test.tsx` (nhóm "Một chương") |
+| 5 | ✅ Test trình duyệt | `tests/e2e/lo-trinh-hoc.spec.ts`, `khoa-hoc.spec.ts`, `nghe-khoa-hoc.spec.ts` (chỉ chỗ vỡ) | mục 5 | CI web |
+| 6 | ✅ Tài liệu, đẩy, CI xanh, báo người dùng | mục 6 | | |
 
 **Không làm đợt này:** trình học từng bước (đợt 2); điểm đạt của Selbsttest (đợt 3); chương mở, khoá với Free (đợt 1b, file riêng); mô tả riêng cho từng giai đoạn A1.1 … C2.2 (chưa có nội dung, xem quyết định 3); thời lượng từng bài (dữ liệu không có); Hôm nay.
 
@@ -132,4 +132,6 @@ Bỏ khỏi trang: `ThanhTienDo` và nút "Học tiếp: …" riêng của đợ
 
 ## Ghi chú khi làm
 
-(Opus ghi ở đây những chỗ làm khác file này và lý do.)
+- Mục 3.3: khối đầu không còn dòng "Trình độ của bạn: …" (bản mẫu chỉ có nút "Đổi trình độ"); chặng đang xem ghi ở dòng "A1 · Người mới bắt đầu". Ô về đích có `aria-label` "Về đích A1". Dòng chương trên đường đi ghi trạng thái bằng chữ trong dòng phụ ("· Đã xong", "· Đang học x/n", "· chữ khoá").
+- Mục 4: nhãn chấm của phần không phải bài học là số thứ tự (Überblick là 1, phần luyện thêm 5, 6, 7 khi có ba bài); `selftest` dùng chấm mốc. Hàng bước là `role="img"` có `aria-label` "Bước x trên n: tên". Tiêu đề h1 của trang chương chỉ là tên chương (mã chương ở dòng nhỏ phía trên).
+- Mục 5: e2e kiểm thêm tràn ngang ở 360 px bằng cách đổi cỡ khung trong `lo-trinh-hoc.spec.ts`.

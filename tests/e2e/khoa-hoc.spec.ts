@@ -44,17 +44,20 @@ test('danh sách, lọc tuyến, đánh dấu khối, làm bộ thì khối xong
     await expect(page.getByRole('heading', { level: 1, name: 'Lộ trình học' })).toBeVisible();
     // Lộ trình học đợt 1: tài khoản chưa học gì được hỏi trình độ trước
     await page.getByRole('button', { name: 'Bắt đầu học' }).click();
-    await expect(page.getByRole('link', { name: /K01 · Hallo!/ })).toBeVisible();
-    await expect(page.getByRole('link', { name: /K03 · Dinge um uns/ })).toBeVisible();
+    // Lộ trình học đợt 1c: chương Học tiếp là thẻ "Bạn đang ở đây", các chương khác là dòng trên đường đi
+    await expect(page.getByText('Bạn đang ở đây · chương 1')).toBeVisible();
+    await expect(page.getByRole('link', { name: /Dinge um uns/ })).toBeVisible();
     await kiem(page, info, 'danh-sach');
 
     await page.getByText('Lọc theo chủ đề').click();
     await page.getByRole('combobox', { name: 'Chủ đề' }).selectOption('R01');
-    await expect(page.getByRole('link', { name: /K03/ })).toHaveCount(0);
-    await page.getByRole('link', { name: /K01 · Hallo!/ }).click();
+    await expect(page.getByRole('link', { name: /Dinge um uns/ })).toHaveCount(0);
+    await page.getByRole('link', { name: 'Xem chương' }).click();
 
-    await expect(page.getByRole('heading', { level: 1, name: /K01 · Hallo!/ })).toBeVisible();
-    await page.getByRole('link', { name: /K01A · Guten Tag!/ }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Hallo!' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: /Học bài mới/ })).toBeVisible();
+    await kiem(page, info, 'chuong');
+    await page.getByRole('link', { name: /^Học tiếp: bước 1/ }).click();
     const lernziele = page.getByRole('region', { name: /Lernziele/ });
     await expect(lernziele).toBeVisible();
     await kiem(page, info, 'phan');
