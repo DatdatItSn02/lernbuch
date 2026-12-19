@@ -48,6 +48,7 @@ test('danh sách, lọc tuyến, đánh dấu khối, làm bộ thì khối xong
     await expect(page.getByRole('link', { name: /K03 · Dinge um uns/ })).toBeVisible();
     await kiem(page, info, 'danh-sach');
 
+    await page.getByText('Lọc theo chủ đề').click();
     await page.getByRole('combobox', { name: 'Chủ đề' }).selectOption('R01');
     await expect(page.getByRole('link', { name: /K03/ })).toHaveCount(0);
     await page.getByRole('link', { name: /K01 · Hallo!/ }).click();

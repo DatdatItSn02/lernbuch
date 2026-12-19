@@ -43,7 +43,7 @@ it('hiện trang đăng nhập, đăng ký, quên mật khẩu bằng tiếng Vi
 it('đăng ký: tạo tài khoản, email viết thường, gửi thư xác minh qua hàng đợi', function () {
     Notification::fake();
 
-    $this->post('/dang-ky', duLieuDangKy())->assertRedirect('/app/hom-nay');
+    $this->post('/dang-ky', duLieuDangKy())->assertRedirect('/app/khoa-hoc');
 
     $user = User::where('email', 'lan.anh@example.com')->firstOrFail();
     expect($user->name)->toBe('Lan Anh')
@@ -77,7 +77,7 @@ it('đăng ký: mỗi địa chỉ IP tạo tối đa 5 tài khoản mỗi giờ
     Notification::fake();
 
     foreach (range(1, CreateNewUser::GIOI_HAN_MOI_GIO) as $i) {
-        $this->post('/dang-ky', duLieuDangKy(['email' => "nguoi{$i}@example.com"]))->assertRedirect('/app/hom-nay');
+        $this->post('/dang-ky', duLieuDangKy(['email' => "nguoi{$i}@example.com"]))->assertRedirect('/app/khoa-hoc');
         Auth::logout();
     }
 

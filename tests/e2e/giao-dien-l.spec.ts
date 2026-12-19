@@ -192,7 +192,7 @@ test('đợt 9: chỉ còn giao diện L; màu nền là màu giấy L kể cả
 for (const theme of ['light', 'dark'] as const) {
     const duoi = theme === 'light' ? 'sang' : 'toi';
 
-    test(`khung L (${duoi}): máy tính có 4 mục và ô Tài khoản dùng bằng bàn phím; điện thoại có thanh dưới 4 mục`, async ({ page }, info) => {
+    test(`khung L (${duoi}): máy tính có 5 mục và ô Tài khoản dùng bằng bàn phím; điện thoại có thanh dưới 5 mục`, async ({ page }, info) => {
         await page.addInitScript((t) => {
             window.localStorage.setItem('lernbuch.caidat.v1', JSON.stringify({ theme: t }));
             window.localStorage.setItem('lernbuch.caidat.cho', JSON.stringify({ theme: t }));
@@ -205,7 +205,7 @@ for (const theme of ['light', 'dark'] as const) {
         if (info.project.name === 'dien-thoai') {
             const duoiNav = page.locator('nav.fixed[aria-label="Điều hướng chính"]');
             const muc = duoiNav.getByRole('link');
-            await expect(muc).toHaveText(['Hôm nay', 'Chủ đề', 'Luyện tập', 'Tra từ']);
+            await expect(muc).toHaveText(['Hôm nay', 'Lộ trình', 'Chủ đề', 'Luyện tập', 'Tra từ']);
             for (const cao of await muc.evaluateAll((ds) => ds.map((a) => a.getBoundingClientRect().height))) expect(cao).toBeGreaterThanOrEqual(44);
             await muc.filter({ hasText: 'Luyện tập' }).click();
             await expect(page).toHaveURL(/\/app\/bai-tap$/);
@@ -220,7 +220,7 @@ for (const theme of ['light', 'dark'] as const) {
         }
 
         const tren = page.locator('header nav[aria-label="Điều hướng chính"]');
-        await expect(tren.getByRole('link')).toHaveText(['Hôm nay', 'Chủ đề', 'Luyện tập', 'Tra từ']);
+        await expect(tren.getByRole('link')).toHaveText(['Hôm nay', 'Lộ trình', 'Chủ đề', 'Luyện tập', 'Tra từ']);
         const nut = page.getByRole('button', { name: 'Tài khoản', exact: true });
         await nut.focus();
         await page.keyboard.press('Enter');
