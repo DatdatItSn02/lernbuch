@@ -962,12 +962,6 @@ dat	vitest	-	resources/js/app/screens/Tuan9.test.tsx	Cài đặt → Học khi m
 dat	vitest	-	resources/js/app/screens/Tuan9.test.tsx	Cài đặt → Học khi mất mạng (mục 14) › dòng chờ gửi chỉ hiện khi có việc chờ; Gửi ngay gửi cả kết quả bài tập và thay đổi
 dat	vitest	-	resources/js/app/screens/Tuan9.test.tsx	Cài đặt → Học khi mất mạng (mục 14) › không có việc chờ thì không có dòng chờ gửi
 dat	vitest	-	resources/js/app/screens/Tuan9.test.tsx	Cài đặt → Học khi mất mạng (mục 14) › khách xem thử không có phần này
-dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › bấm nghe đọc đủ các dòng, mỗi người một giọng; nút thành Dừng; đọc xong về như cũ
-dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › bấm Dừng thì ngắt giọng
-dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › máy không có giọng tiếng Đức: báo
-dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › YouTube: trước khi bấm tải không có iframe, chỉ có câu báo; bấm tải thì có iframe youtube-nocookie, không referrerpolicy
-dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › file có mốc: audio ẩn, không điều khiển; không có mốc: hiện điều khiển; gỡ thì báo null
-dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › đợt 7b: bài giọng máy có mốc: không có audio, có dòng giọng máy, đưa máy phát; không mốc (nghe hiểu): có nút nghe lời thoại
 dat	vitest	-	resources/js/app/components/ai/AiTrongApp.test.tsx	Tra từ AI › từ điển không có từ: khối "chưa có" và nút hỏi AI; kết quả có mạo từ, dạng, nghĩa
 dat	vitest	-	resources/js/app/components/ai/AiTrongApp.test.tsx	Tra từ AI › có kết quả thì không có khối AI; AI chưa mở thì cũng không có
 dat	vitest	-	resources/js/app/components/ai/AiTrongApp.test.tsx	Tra từ AI › AI chưa mở: từ không có chỉ báo không có kết quả
@@ -1013,6 +1007,25 @@ dat	vitest	-	resources/js/app/components/ai/OHoiAi.test.tsx	Ô hỏi AI › bộ
 dat	vitest	-	resources/js/app/components/ai/OHoiAi.test.tsx	Ô hỏi AI › dán quá dài: báo, nút gửi tắt, không gửi; không chặn dán
 dat	vitest	-	resources/js/app/components/ai/OHoiAi.test.tsx	Ô hỏi AI › ô trống, toàn số và ký hiệu: báo ngay, không gửi; gõ lại thì hết báo
 dat	vitest	-	resources/js/app/components/ai/OHoiAi.test.tsx	Ô hỏi AI › Ctrl+Enter gửi ở ô nhiều dòng; đúng giới hạn thì gửi được
+dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › bấm nghe đọc đủ các dòng, mỗi người một giọng; nút thành Dừng; đọc xong về như cũ
+dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › bấm Dừng thì ngắt giọng
+dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › máy không có giọng tiếng Đức: báo
+dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › YouTube: trước khi bấm tải không có iframe, chỉ có câu báo; bấm tải thì có iframe youtube-nocookie, không referrerpolicy
+dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › file có mốc: audio ẩn, không điều khiển; không có mốc: hiện điều khiển; gỡ thì báo null
+dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › đợt 7b: bài giọng máy có mốc: không có audio, có dòng giọng máy, đưa máy phát; không mốc (nghe hiểu): có nút nghe lời thoại
+dat	vitest	-	resources/js/app/screens/de/DanhSachDe.test.tsx	Đề luyện: danh sách › dòng phụ bốn dạng; link tới đề; lọc cấp
+dat	vitest	-	resources/js/app/screens/de/DanhSachDe.test.tsx	Đề luyện: danh sách › chưa có đề nào: câu báo
+dat	vitest	-	resources/js/app/screens/de/DanhSachDe.test.tsx	Đề luyện: danh sách › trang Bài tập có ô Đề luyện
+dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › chưa làm: các phần, điểm tối đa, nút Bắt đầu; 403 hiện câu của máy chủ
+dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › khách xem thử: không có nút Bắt đầu
+dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › bắt đầu → đang làm: đồng hồ, link phần có đủ tham số, phần đã nộp không có link; còn 5 phút; nộp hỏi lại; kết quả
+dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › hết giờ: tải lại lượt, máy chủ đã chốt thì sang kết quả
+dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › xem lượt cũ; Làm lại đề gọi bắt đầu
+dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › đề không có (404) hay mã sai: trang không thấy
+dat	vitest	-	resources/js/app/screens/de/DeLuyenChungChi.test.tsx	Đề luyện theo chứng chỉ › A1: thang và không ngưỡng ở đầu đề; kết quả thô, quy đổi, dòng luyện tập, không có Đạt hay Chưa đạt; lượt không kết luận
+dat	vitest	-	resources/js/app/screens/de/DeLuyenChungChi.test.tsx	Đề luyện theo chứng chỉ › B1: đạt từ 60/100; chưa đạt hiện kèm ngưỡng quy đổi
+dat	vitest	-	resources/js/app/screens/de/DeLuyenChungChi.test.tsx	Đề luyện theo chứng chỉ › đề cũ không có scoring: giữ câu cũ, không có dòng quy đổi
+dat	vitest	-	resources/js/app/screens/de/DeLuyenChungChi.test.tsx	Đề luyện theo chứng chỉ › dòng phụ danh sách: passed null thì không có kết luận
 dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › tách từ theo dấu phẩy hay xuống dòng, bỏ ô trống
 dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › danh sách bài kèm điểm; nút gợi ý điền chủ đề; soạn bài gửi đúng thân rồi mở bài
 dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › quá 10 từ, từ có ký hiệu, chủ đề trống: báo ngay, không gọi API
@@ -1063,19 +1076,19 @@ dat	vitest	-	resources/js/app/screens/doc/DanhSachDoc.test.tsx	Bài đọc: danh
 dat	vitest	-	resources/js/app/screens/doc/DanhSachDoc.test.tsx	Bài đọc: danh sách › chỉ một cấp thì không có lọc cấp; thư viện trống thì có câu báo
 dat	vitest	-	resources/js/app/screens/doc/DanhSachDoc.test.tsx	Bài đọc: danh sách › tải lỗi: có nút Thử lại
 dat	vitest	-	resources/js/app/screens/doc/DanhSachDoc.test.tsx	Bài đọc: danh sách › Bài tập có ô Bài đọc dẫn tới /doc
-dat	vitest	-	resources/js/app/screens/de/DanhSachDe.test.tsx	Đề luyện: danh sách › dòng phụ bốn dạng; link tới đề; lọc cấp
-dat	vitest	-	resources/js/app/screens/de/DanhSachDe.test.tsx	Đề luyện: danh sách › chưa có đề nào: câu báo
-dat	vitest	-	resources/js/app/screens/de/DanhSachDe.test.tsx	Đề luyện: danh sách › trang Bài tập có ô Đề luyện
-dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › chưa làm: các phần, điểm tối đa, nút Bắt đầu; 403 hiện câu của máy chủ
-dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › khách xem thử: không có nút Bắt đầu
-dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › bắt đầu → đang làm: đồng hồ, link phần có đủ tham số, phần đã nộp không có link; còn 5 phút; nộp hỏi lại; kết quả
-dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › hết giờ: tải lại lượt, máy chủ đã chốt thì sang kết quả
-dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › xem lượt cũ; Làm lại đề gọi bắt đầu
-dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › đề không có (404) hay mã sai: trang không thấy
-dat	vitest	-	resources/js/app/screens/de/DeLuyenChungChi.test.tsx	Đề luyện theo chứng chỉ › A1: thang và không ngưỡng ở đầu đề; kết quả thô, quy đổi, dòng luyện tập, không có Đạt hay Chưa đạt; lượt không kết luận
-dat	vitest	-	resources/js/app/screens/de/DeLuyenChungChi.test.tsx	Đề luyện theo chứng chỉ › B1: đạt từ 60/100; chưa đạt hiện kèm ngưỡng quy đổi
-dat	vitest	-	resources/js/app/screens/de/DeLuyenChungChi.test.tsx	Đề luyện theo chứng chỉ › đề cũ không có scoring: giữ câu cũ, không có dòng quy đổi
-dat	vitest	-	resources/js/app/screens/de/DeLuyenChungChi.test.tsx	Đề luyện theo chứng chỉ › dòng phụ danh sách: passed null thì không có kết luận
+dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Liên hệ › chưa có yêu cầu: báo danh sách rỗng; gửi form đúng thân rồi danh sách tải lại
+dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Liên hệ › danh sách hiện trạng thái Đã trả lời, Đã xong, Đã đóng
+dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Liên hệ › lỗi 422 hiện ngay dưới ô; ô trống thì báo, không gửi
+dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Liên hệ › quá 2.000 ký tự: báo và tắt nút gửi
+dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Liên hệ › khách xem thử: câu mời đăng nhập thay cho form
+dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Một yêu cầu › luồng tin: tin của nhân viên ghi Lernbuch, giữ xuống dòng; gửi thêm tin
+dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Một yêu cầu › yêu cầu đã đóng: không có ô gửi thêm
+dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Một yêu cầu › yêu cầu không có (404) hoặc mã sai: Không tìm thấy, có đường về Liên hệ
+dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Trợ giúp › mỗi câu một khối mở đóng được (summary là phần tử bấm được bằng bàn phím); cuối trang dẫn tới Liên hệ
+dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Trợ giúp › chưa có câu hỏi (404): báo chưa có
+dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Trợ giúp › Cài đặt có mục Trợ giúp với hai liên kết
+dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Đánh dấu bài ngữ pháp đã đọc › danh sách có dấu tích ở bài đã đọc và dòng Đã đọc n/tong ở chương
+dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Đánh dấu bài ngữ pháp đã đọc › bấm Đánh dấu đã đọc: nút đổi ngay, gửi PUT; lỗi mạng thì trả nút về như cũ và báo
 dat	vitest	-	resources/js/app/screens/hoc/CardL.test.tsx	Flashcard ở giao diện L › thẻ phẳng: h1 là từ, nhãn mức không ghép giai đoạn, không có lề vở
 dat	vitest	-	resources/js/app/screens/hoc/CardL.test.tsx	Flashcard ở giao diện L › thẻ mới có nhãn Từ mới; Space lật: đáp án giữ tiêu điểm, câu hỏi và 4 nút chấm có phím 1–4
 dat	vitest	-	resources/js/app/screens/hoc/CardL.test.tsx	Flashcard ở giao diện L › chấm Tốt: gửi rating 2 (Tốt), sang thẻ kế; bấm chuột thì tiêu điểm vào nút Lật thẻ
@@ -1127,19 +1140,24 @@ dat	vitest	-	resources/js/app/screens/khoaHoc/KhoaHoc.test.tsx	Một phần › 
 dat	vitest	-	resources/js/app/screens/khoaHoc/KhoaHoc.test.tsx	Một phần › đợt 7a: khối có bài nghe: trình phát và link chép chính tả; khối không có thì không
 dat	vitest	-	resources/js/app/screens/khoaHoc/KhoaHoc.test.tsx	Một phần › đợt 7b: khối có bài nghe giọng máy: nút nghe lời thoại, không có audio, vẫn có link chép chính tả
 dat	vitest	-	resources/js/app/screens/khoaHoc/KhoaHoc.test.tsx	Dòng khoá học ở Hôm nay › chưa học: link tới danh sách; có Học tiếp: link tới phần
-dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Liên hệ › chưa có yêu cầu: báo danh sách rỗng; gửi form đúng thân rồi danh sách tải lại
-dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Liên hệ › danh sách hiện trạng thái Đã trả lời, Đã xong, Đã đóng
-dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Liên hệ › lỗi 422 hiện ngay dưới ô; ô trống thì báo, không gửi
-dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Liên hệ › quá 2.000 ký tự: báo và tắt nút gửi
-dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Liên hệ › khách xem thử: câu mời đăng nhập thay cho form
-dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Một yêu cầu › luồng tin: tin của nhân viên ghi Lernbuch, giữ xuống dòng; gửi thêm tin
-dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Một yêu cầu › yêu cầu đã đóng: không có ô gửi thêm
-dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Một yêu cầu › yêu cầu không có (404) hoặc mã sai: Không tìm thấy, có đường về Liên hệ
-dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Trợ giúp › mỗi câu một khối mở đóng được (summary là phần tử bấm được bằng bàn phím); cuối trang dẫn tới Liên hệ
-dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Trợ giúp › chưa có câu hỏi (404): báo chưa có
-dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Trợ giúp › Cài đặt có mục Trợ giúp với hai liên kết
-dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Đánh dấu bài ngữ pháp đã đọc › danh sách có dấu tích ở bài đã đọc và dòng Đã đọc n/tong ở chương
-dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Đánh dấu bài ngữ pháp đã đọc › bấm Đánh dấu đã đọc: nút đổi ngay, gửi PUT; lỗi mạng thì trả nút về như cũ và báo
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › nhánh, tổng có thanh tiến độ, tiếp theo, các cấp, module xong, bảng kỹ năng; không nói đạt cấp
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › đổi nhánh gọi PUT và hiện dữ liệu mới; lỗi thì báo và giữ nhánh cũ
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › khách xem thử: hộp chọn bị khoá
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › mọi nhánh 0 module: câu "đang được soạn"; nhánh đang dùng 0 module: câu chọn nhánh khác
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › thanh điều hướng: không có mục riêng; đang ở Lộ trình thì Hôm nay sáng
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › ô bấm chỉ có nhánh có module; bấm nhánh khác gọi PUT; bấm lại nhánh đang chọn thì không
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › lỗi: PUT 500 thì báo và giữ nhánh cũ
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › khách xem thử: các nút bị khoá
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › chỉ một nhánh có module thì không có nhóm Nhánh
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › nhánh đang dùng 0 module: nút của nó có mặt và đang chọn; câu chọn nhánh khác
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › Tiếp theo: nút Học tiếp có mô tả là mục tiếp
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › lỗi: không có next thì không có nút Học tiếp
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › module là dòng bấm được: tiến độ, ô Xong, lang; trang chỉ còn thanh tổng
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › một module: mục là dòng bấm được; chưa làm thì không có ô và không có chữ "Chưa làm"
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện cũ › còn ô chọn Nhánh, không có nút Học tiếp
+dat	vitest	-	resources/js/app/screens/loTrinh/ModuleLoTrinh.test.tsx	Module của lộ trình › dòng tổng, thanh tiến độ, mô tả, mục đúng thứ tự, link, lang, trạng thái bốn dạng
+dat	vitest	-	resources/js/app/screens/loTrinh/ModuleLoTrinh.test.tsx	Module của lộ trình › module xong: câu báo xong; tên tiếng Anh có lang
+dat	vitest	-	resources/js/app/screens/loTrinh/ModuleLoTrinh.test.tsx	Module của lộ trình › 404 thì trang không thấy
 dat	vitest	-	resources/js/app/screens/luyenTap/CauMo.test.tsx	câu khoá học › ngữ cảnh của bộ hiện sẵn, lời thoại đóng sẵn kèm dòng chưa có âm thanh; ngữ cảnh câu và lời dặn trên đề
 dat	vitest	-	resources/js/app/screens/luyenTap/CauMo.test.tsx	câu khoá học › câu viết: xem bài mẫu rồi tiếp, không báo đúng sai; câu nói không có ô; lượt toàn câu mở không có tỉ số; gửi chữ đã viết
 dat	vitest	-	resources/js/app/screens/luyenTap/CauMo.test.tsx	câu khoá học › câu tự chấm: khớp mẫu thì không hỏi; không khớp thì hỏi, bấm "Tôi làm đúng" gửi self, bấm "Tôi làm sai" vào câu cần ôn
@@ -1265,24 +1283,6 @@ dat	vitest	-	resources/js/app/screens/noi/TuChamNoi.test.tsx	Tự chấm bộ đ
 dat	vitest	-	resources/js/app/screens/noi/TuChamNoi.test.tsx	Tự chấm bộ đề nói › lỗi mạng: báo lỗi, không đánh dấu đã luyện
 dat	vitest	-	resources/js/app/screens/noi/TuChamNoi.test.tsx	Tự chấm bộ đề nói › bộ đề không có bảng điểm: không có phần tự chấm; có điểm cũ thì hiện sẵn
 dat	vitest	-	resources/js/app/screens/noi/TuChamNoi.test.tsx	Tự chấm bộ đề nói › điểm đã lưu từ trước hiện sẵn mức đã chọn
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › nhánh, tổng có thanh tiến độ, tiếp theo, các cấp, module xong, bảng kỹ năng; không nói đạt cấp
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › đổi nhánh gọi PUT và hiện dữ liệu mới; lỗi thì báo và giữ nhánh cũ
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › khách xem thử: hộp chọn bị khoá
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › mọi nhánh 0 module: câu "đang được soạn"; nhánh đang dùng 0 module: câu chọn nhánh khác
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › thanh điều hướng: không có mục riêng; đang ở Lộ trình thì Hôm nay sáng
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › ô bấm chỉ có nhánh có module; bấm nhánh khác gọi PUT; bấm lại nhánh đang chọn thì không
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › lỗi: PUT 500 thì báo và giữ nhánh cũ
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › khách xem thử: các nút bị khoá
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › chỉ một nhánh có module thì không có nhóm Nhánh
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › nhánh đang dùng 0 module: nút của nó có mặt và đang chọn; câu chọn nhánh khác
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › Tiếp theo: nút Học tiếp có mô tả là mục tiếp
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › lỗi: không có next thì không có nút Học tiếp
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › module là dòng bấm được: tiến độ, ô Xong, lang; trang chỉ còn thanh tổng
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › một module: mục là dòng bấm được; chưa làm thì không có ô và không có chữ "Chưa làm"
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện cũ › còn ô chọn Nhánh, không có nút Học tiếp
-dat	vitest	-	resources/js/app/screens/loTrinh/ModuleLoTrinh.test.tsx	Module của lộ trình › dòng tổng, thanh tiến độ, mô tả, mục đúng thứ tự, link, lang, trạng thái bốn dạng
-dat	vitest	-	resources/js/app/screens/loTrinh/ModuleLoTrinh.test.tsx	Module của lộ trình › module xong: câu báo xong; tên tiếng Anh có lang
-dat	vitest	-	resources/js/app/screens/loTrinh/ModuleLoTrinh.test.tsx	Module của lộ trình › 404 thì trang không thấy
 dat	vitest	-	resources/js/app/screens/viet/BaiViet.test.tsx	Bài viết: một đề › đề, các ý, tiêu chí và bài mẫu trong details; đếm từ; nút tắt khi rỗng và khi quá dài
 dat	vitest	-	resources/js/app/screens/viet/BaiViet.test.tsx	Bài viết: một đề › nộp: gọi đúng API, xoá nháp, hiện bảng điểm, lỗi, bài đã sửa, gợi ý, tiêu điểm tới tiêu đề kết quả
 dat	vitest	-	resources/js/app/screens/viet/BaiViet.test.tsx	Bài viết: một đề › lần hai: bảng so sánh có chữ tăng, giữ nguyên; chữ đã đổi có ins, del kèm chữ ẩn; chuyển lần xem tải đúng bài
@@ -1514,10 +1514,10 @@ dat	playwright	may-tinh	tests/e2e/giao-dien-l.spec.ts	trang chủ và trang đă
 dat	playwright	dien-thoai	tests/e2e/giao-dien-l.spec.ts	trang chủ và trang đăng nhập ở giao diện L: không tràn ngang, đạt WCAG 2.2 AA
 dat	playwright	may-tinh	tests/e2e/giao-dien-l.spec.ts	đợt 9: chỉ còn giao diện L; màu nền là màu giấy L kể cả khi bỏ thuộc tính data-skin; đường xem thử đã bỏ
 dat	playwright	dien-thoai	tests/e2e/giao-dien-l.spec.ts	đợt 9: chỉ còn giao diện L; màu nền là màu giấy L kể cả khi bỏ thuộc tính data-skin; đường xem thử đã bỏ
-hong	playwright	may-tinh	tests/e2e/giao-dien-l.spec.ts	khung L (sang): máy tính có 4 mục và ô Tài khoản dùng bằng bàn phím; điện thoại có thanh dưới 4 mục
-hong	playwright	dien-thoai	tests/e2e/giao-dien-l.spec.ts	khung L (sang): máy tính có 4 mục và ô Tài khoản dùng bằng bàn phím; điện thoại có thanh dưới 4 mục
-hong	playwright	may-tinh	tests/e2e/giao-dien-l.spec.ts	khung L (toi): máy tính có 4 mục và ô Tài khoản dùng bằng bàn phím; điện thoại có thanh dưới 4 mục
-hong	playwright	dien-thoai	tests/e2e/giao-dien-l.spec.ts	khung L (toi): máy tính có 4 mục và ô Tài khoản dùng bằng bàn phím; điện thoại có thanh dưới 4 mục
+dat	playwright	may-tinh	tests/e2e/giao-dien-l.spec.ts	khung L (sang): máy tính có 5 mục và ô Tài khoản dùng bằng bàn phím; điện thoại có thanh dưới 5 mục
+dat	playwright	dien-thoai	tests/e2e/giao-dien-l.spec.ts	khung L (sang): máy tính có 5 mục và ô Tài khoản dùng bằng bàn phím; điện thoại có thanh dưới 5 mục
+dat	playwright	may-tinh	tests/e2e/giao-dien-l.spec.ts	khung L (toi): máy tính có 5 mục và ô Tài khoản dùng bằng bàn phím; điện thoại có thanh dưới 5 mục
+dat	playwright	dien-thoai	tests/e2e/giao-dien-l.spec.ts	khung L (toi): máy tính có 5 mục và ô Tài khoản dùng bằng bàn phím; điện thoại có thanh dưới 5 mục
 dat	playwright	may-tinh	tests/e2e/giao-dien-l.spec.ts	trang chủ L: tiêu đề mới, không tràn ngang ở 320px, nút chính màu nhấn khác nút trên thanh nổi
 dat	playwright	dien-thoai	tests/e2e/giao-dien-l.spec.ts	trang chủ L: tiêu đề mới, không tràn ngang ở 320px, nút chính màu nhấn khác nút trên thanh nổi
 dat	playwright	may-tinh	tests/e2e/giao-dien-l.spec.ts	trang chủ L: ảnh của ngày tải được, có danh sách từ tiếng Đức, đạt WCAG, không tràn ở 320px
@@ -1560,8 +1560,8 @@ dat	playwright	may-tinh	tests/e2e/hoi-ai.spec.ts	trang Hỏi AI: Dịch, Sửa n
 dat	playwright	dien-thoai	tests/e2e/hoi-ai.spec.ts	trang Hỏi AI: Dịch, Sửa ngữ pháp, Trò chuyện, Bài học AI
 dat	playwright	may-tinh	tests/e2e/hoi-ai.spec.ts	AI ở các màn đang có: Tra từ, bài ngữ pháp, Kiểm đáp án, Viết câu, Giải thích từ trong phiên học
 dat	playwright	dien-thoai	tests/e2e/hoi-ai.spec.ts	AI ở các màn đang có: Tra từ, bài ngữ pháp, Kiểm đáp án, Viết câu, Giải thích từ trong phiên học
-hong	playwright	may-tinh	tests/e2e/khoa-hoc.spec.ts	danh sách, lọc tuyến, đánh dấu khối, làm bộ thì khối xong, Học tiếp ở Hôm nay
-hong	playwright	dien-thoai	tests/e2e/khoa-hoc.spec.ts	danh sách, lọc tuyến, đánh dấu khối, làm bộ thì khối xong, Học tiếp ở Hôm nay
+dat	playwright	may-tinh	tests/e2e/khoa-hoc.spec.ts	danh sách, lọc tuyến, đánh dấu khối, làm bộ thì khối xong, Học tiếp ở Hôm nay
+dat	playwright	dien-thoai	tests/e2e/khoa-hoc.spec.ts	danh sách, lọc tuyến, đánh dấu khối, làm bộ thì khối xong, Học tiếp ở Hôm nay
 dat	playwright	may-tinh	tests/e2e/lo-trinh-hoc.spec.ts	chọn trình độ, bản đồ, Học tiếp, đổi trình độ
 dat	playwright	dien-thoai	tests/e2e/lo-trinh-hoc.spec.ts	chọn trình độ, bản đồ, Học tiếp, đổi trình độ
 dat	playwright	may-tinh	tests/e2e/luyen-tap.spec.ts	đọc ngữ pháp, xem bài tập, bảng động từ (sáng): không tràn, không lỗi, WCAG 2.2 AA
