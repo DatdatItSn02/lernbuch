@@ -88,7 +88,7 @@ it('Giao tiếp và loại thẻ khác dùng cùng cây chủ đề; loại chư
 
     $this->getJson('/api/v1/chu-de?bo=comm')->assertOk()
         ->assertJsonPath('data.collection.name', 'Giao tiếp')
-        ->assertJsonPath('data.groups.0.parents.0.topics', [['slug' => 'o-tiem-banh-giao-tiep', 'name' => 'Ở tiệm bánh', 'icon' => '1F35E', 'card_count' => 1]]);
+        ->assertJsonPath('data.groups.0.parents.0.topics', [['slug' => 'o-tiem-banh-giao-tiep', 'name' => 'Ở tiệm bánh', 'icon' => '1F35E', 'card_count' => 1, 'learned_count' => 0]]);
     $this->getJson('/api/v1/chu-de?bo=phrase')->assertOk()->assertJsonPath('data.groups', [])->assertJsonPath('data.topic_count', 0);
 });
 
