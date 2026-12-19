@@ -403,6 +403,14 @@ Diễn tập 19/12 trên bản sao database thật: từ vựng, khoá học (72
 2. **19/12: code đã lên web thật; khoá học (72 chương) và 288 bài nghe đã nhập** (việc 56, 62 xong). Tải xong file thì nhắn Claude nhập ba gói còn lại (`nhap-lernweb`, `goi` = `tat-ca`: chạy thử, ghi, kiểm lại) và viết báo cáo.
 3. Gói Đọc ghi nháp nếu nguồn `lernweb-lesen` chưa được xác nhận quyền phát hành (việc 58, bước 4). Muốn xuất bản thì sau khi nhập, sửa quyền dùng ở Quản trị → Nguồn rồi nhắn Claude chạy lại.
 
+## 65. Mở thử chương cho gói Free (sau khi nhánh lộ trình học lên web thật)
+
+1. Vào Quản trị → Nội dung → Chương khoá học. Cột "Gói Free" cho biết người Free đang thấy chương mở hay khoá ("(mặc định)" là chưa chọn gì, theo quyền lợi cấp của gói Free).
+2. Tích chọn các chương, bấm nút thao tác hàng loạt → "Mở với gói Free", "Khoá với gói Free" hay "Theo mặc định của gói", rồi xác nhận. Sửa từng chương thì dùng ô "Gói Free" trong trang sửa.
+3. Đăng nhập bằng một tài khoản Free (không gói) để xem thử.
+
+Lưu ý: chương mở thì bộ bài tập, bài nghe, bài ngữ pháp của chương mở theo; chương khoá thì chúng khoá theo. Chủ đề từ vựng của bài chỉ đi theo khi bạn đã chọn Mở hay Khoá (để mặc định không đổi gì). Gói Premium luôn mở hết.
+
 ## Nhắc thêm
 
 - Giao diện đăng nhập trên web thật vẫn đang tắt tạm theo yêu cầu của bạn (khách vào thẳng bằng tài khoản xem thử); bật lại theo mục 10.

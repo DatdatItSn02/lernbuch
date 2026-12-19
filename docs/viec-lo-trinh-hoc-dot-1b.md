@@ -1,4 +1,4 @@
-# Lộ trình học đợt 1b: quản trị chọn chương mở hay khoá với gói Free
+# Lộ trình học đợt 1b: quản trị chọn chương mở hay khoá với gói Free ✅
 
 Viết 19/12/2026 cho Opus. Lộ trình: `docs/lo-trinh-hoc.md` (quyết định 3b, mục "Quyền truy cập"). Nhánh `work/lo-trinh-hoc`. Đợt 1, 1c đã xong trên nhánh; đợt này không phụ thuộc đợt 2 (làm trước hay sau đợt 2 đều được). Bản đồ lộ trình và trang chương chỉ đọc cờ `locked`, nên không phải sửa app.
 
@@ -111,4 +111,10 @@ Dựng: seed, nhập gói `khoa-hoc` rồi `nghe` từ `tests/fixtures/lernweb` 
 
 ## Ghi chú khi làm
 
-(Opus ghi ở đây những chỗ làm khác file này và lý do.)
+(Opus, 19/12)
+
+- **Chủ đề từ vựng chỉ đi theo chương mà quản trị đã chọn** (`free_access` khác null), không theo mặc định: chủ đề không có cột cấp, chủ đề `lw-*` có `access_tier = 2`, nên nếu đi theo mặc định thì mọi chủ đề của chương A1 sẽ mở cho Free, trái với "mặc định không đổi gì". Bộ bài tập, bài nghe, bài ngữ pháp thì đi theo cả mặc định (mức của chúng bằng mức của chương nên kết quả mặc định như cũ, test ca 1 kiểm).
+- Nhớ `chuongTheoGoi` theo đối tượng request (`WeakMap`), không theo mảng tĩnh: Pest chạy mọi test trong một tiến trình, mảng tĩnh sẽ giữ kết quả của test trước. `CourseChapter` tự `quenBoNho()` khi lưu.
+- Cột "Gói Free" ở bảng tính bằng `Goi::goiFree()` (thêm vào `Goi.php`), gói Free dựng từ quyền lợi của plan `free`.
+- Ba thao tác hàng loạt nằm trong `BulkActionGroup` như các resource khác; nhật ký `content.free_access`.
+- Bộ nhập: không sửa code (`ghiBang` chỉ cập nhật cột có trong dòng); test ở `ChuongGoiFreeTest.php`, không ở `NhapLernwebKhoaHocTest.php`.

@@ -5,6 +5,7 @@ use App\Support\Goi\Goi;
 use App\Support\Goi\KhoaNoiDung;
 use App\Support\KhoaHocChuong;
 use App\Support\LuyenTap\BaiTap;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
 
 // Lộ trình học đợt 1b (docs/viec-lo-trinh-hoc-dot-1b.md mục 4): course_chapters.free_access, nội dung của chương đi theo chương.
@@ -34,7 +35,7 @@ function datChuong(string $ma, array $doi): void
 }
 
 /** Bảng của kind (dùng cho khoaTrong, loc). */
-function thuVienLoai(string $kind): Illuminate\Database\Query\Builder
+function thuVienLoai(string $kind): Builder
 {
     [$bang] = KhoaNoiDung::bang($kind);
 
