@@ -995,6 +995,16 @@ dat	pest	-	tests/Feature/ChuoiTest.php	(h) cùng một lúc, hai múi giờ: ng�
 dat	pest	-	tests/Feature/ChuoiTest.php	(i) vắng quá 60 ngày thì đứt, kể cả khi mọi ngày học đều đã đóng băng
 dat	pest	-	tests/Feature/ChuoiTest.php	mua đóng băng: trừ 300 xu, cộng một lượt, sổ xu đúng; thiếu xu, đủ lượt thì 422; khách 403
 dat	pest	-	tests/Feature/ChuoiTest.php	mua liền hai lần chỉ với 400 xu: lần hai thiếu xu, số dư không âm
+dat	pest	-	tests/Feature/ChuongGoiFreeTest.php	mặc định (free_access null) không đổi gì: khoaTrong và loc như luật cũ, K03 cấp 1 và cấp 2
+dat	pest	-	tests/Feature/ChuongGoiFreeTest.php	K03 cấp 2 mặc định: chương khoá, bộ của K03 403; free_access 1: mở chương, phần, bộ, Học tiếp
+dat	pest	-	tests/Feature/ChuongGoiFreeTest.php	K01 cấp 1, free_access 0: chương, bộ, bài nghe, bài ngữ pháp của K01 khoá; Học tiếp bỏ qua K01
+dat	pest	-	tests/Feature/ChuongGoiFreeTest.php	nội dung không thuộc chương: luật cũ (cấp 1 mở dù K01 khoá; cấp 2 khoá dù K03 mở)
+dat	pest	-	tests/Feature/ChuongGoiFreeTest.php	nội dung hai chương cùng trỏ: mở khi một chương mở, khoá khi cả hai khoá
+dat	pest	-	tests/Feature/ChuongGoiFreeTest.php	Premium và công tắc mở đủ chức năng: mở hết dù free_access 0
+dat	pest	-	tests/Feature/ChuongGoiFreeTest.php	bài nghe riêng của người học và chương nháp có free_access 1
+dat	pest	-	tests/Feature/ChuongGoiFreeTest.php	chủ đề từ vựng chỉ đi theo chương đã chọn: mặc định giữ luật cũ, chọn mở thì mở, chọn khoá thì khoá
+dat	pest	-	tests/Feature/ChuongGoiFreeTest.php	bộ nhập không đè lựa chọn của quản trị; nhập lại không sửa dòng chương nào
+dat	pest	-	tests/Feature/ChuongGoiFreeTest.php	Luyện nhanh của người Free không bốc câu của bộ thuộc chương khoá
 dat	pest	-	tests/Feature/ChuyenFsrsLenhTest.php	chạy thử: đếm theo mức, không đổi bảng nào, không bật
 dat	pest	-	tests/Feature/ChuyenFsrsLenhTest.php	--ghi: S, D đúng theo mức và số lần quên (0, 3, 8, 20), giữ dòng đã có; mức, hạn, lượt, nhật ký không đổi; bật; có nhật ký
 dat	pest	-	tests/Feature/ChuyenFsrsLenhTest.php	kiểm sau khi chuyển sai (một thẻ có mức khác mức suy từ S): lùi hết, công tắc vẫn tắt, mã 1
@@ -2029,6 +2039,7 @@ dat	pest	-	tests/Feature/PushTest.php	host được nhận: đúng bốn dịch 
 dat	pest	-	tests/Feature/QuanTriKhoaHocTest.php	quản trị: danh sách có chương, cấp C1; sửa tên và trạng thái lưu được; phần và khối hiện để xem
 dat	pest	-	tests/Feature/QuanTriKhoaHocTest.php	tên tiếng Đức bắt buộc; số giờ quá 255 thì lỗi
 dat	pest	-	tests/Feature/QuanTriKhoaHocTest.php	người không có quyền sửa nội dung bị chặn
+dat	pest	-	tests/Feature/QuanTriKhoaHocTest.php	Gói Free: sửa sang Mở, Khoá, về mặc định lưu đúng; cột hiện kết quả thật; thao tác hàng loạt; nhật ký
 dat	pest	-	tests/Feature/QuanTriNguoiHocTest.php	cần quyền xem người dùng; chỉ liệt kê người học (không có nhân viên), tìm theo email; không có trang tạo, sửa
 dat	pest	-	tests/Feature/QuanTriNguoiHocTest.php	xem tiến độ: cùng số liệu với trang Hôm nay của người học (thẻ theo mức, đã ôn hôm nay, chuỗi, xu, phiên học)
 dat	pest	-	tests/Feature/QuanTriNguoiHocTest.php	khoá: đăng xuất mọi máy, API trả 403, trang app về đăng nhập, không đăng nhập lại được; mở khoá thì vào lại; ghi nhật ký có lý do
