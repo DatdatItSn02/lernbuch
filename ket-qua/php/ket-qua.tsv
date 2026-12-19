@@ -1368,6 +1368,7 @@ dat	pest	-	tests/Feature/HuyHieuTest.php	công tắc tắt, khách xem thử, hu
 dat	pest	-	tests/Feature/HuyHieuTest.php	chấm thẻ và làm bài tập: kết quả có achievements chỉ khi có huy hiệu mới
 dat	pest	-	tests/Feature/HuyHieuTest.php	trang Thành tích: xu, chuỗi, mọi huy hiệu kèm tiến độ (không vượt ngưỡng), 10 dòng sổ xu mới nhất; Hôm nay có badges_today
 dat	pest	-	tests/Feature/HuyHieuTest.php	Hôm nay: ngày đóng băng trong dải 14 ngày có frozen; ngày khác không có khoá này
+dat	pest	-	tests/Feature/HuyHieuTest.php	migration đổi tên huy hiệu sang leo núi, không còn chữ trồng cây; down trả tên cũ
 dat	pest	-	tests/Feature/KhoBanDichTest.php	laTiengViet: đúng với câu Việt (cả chữ hoa); sai với câu Đức, câu Anh, chữ Hán, chữ Pháp mượn with data set "dataset "câu Việt""
 dat	pest	-	tests/Feature/KhoBanDichTest.php	laTiengViet: đúng với câu Việt (cả chữ hoa); sai với câu Đức, câu Anh, chữ Hán, chữ Pháp mượn with data set "dataset "chữ hoa""
 dat	pest	-	tests/Feature/KhoBanDichTest.php	laTiengViet: đúng với câu Việt (cả chữ hoa); sai với câu Đức, câu Anh, chữ Hán, chữ Pháp mượn with data set "dataset "chỉ có ã""
