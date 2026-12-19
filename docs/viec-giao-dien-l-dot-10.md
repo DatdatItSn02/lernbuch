@@ -8,11 +8,11 @@ Viết 19/12/2026, `main` ở `93d9fdb` (giao diện L là giao diện duy nhấ
 2. Trang Hôm nay trên điện thoại: ảnh mỗi ngày hiện từ hai lần (nhãn theo vị trí và nhãn ở góc trái dưới, đè lên nhau).
 3. Các trang Chủ đề, Cấp độ "quá rối rắm": làm lại cho gọn.
 
-**Cần có trong lời giao việc của người dùng:** đồng ý đưa lên `main` khi CI xanh, và đồng ý **bỏ trang Cấp độ** (mục 2.4, là bỏ một chức năng; Fable đã hỏi 19/12). Lời giao việc có cả hai thì không hỏi lại. Thiếu câu đồng ý bỏ trang Cấp độ thì làm hết các mục khác, riêng 2.4 dừng lại hỏi (tạm giữ `/cap-do` như cũ, thêm một link "Lọc theo cấp và loại từ" cuối trang Chủ đề dẫn tới nó).
+**Người dùng đã quyết 19/12 (07:04):** bỏ trang Cấp độ; thiết kế lại hẳn trang Chủ đề vì "có quá nhiều chữ trên màn hình"; sẽ dùng ảnh thật cho từ vựng (làm ở đợt 11, chưa làm ở đợt này). Lời giao việc đồng ý đưa lên `main` khi CI xanh thì không hỏi lại gì nữa.
 
 **Không làm đợt này:** ảnh minh hoạ cho từ vựng (chờ người dùng quyết), lượt 2 của đợt 9 ngoài các file đợt này đụng tới, màn Khoá học, Tra từ, Sổ tay, trang Thẻ từ.
 
-Bản xem thử bố cục mới: Fable dựng bằng CSS thật và gửi người dùng 19/12; mục 2.2 và 3.1 mô tả đúng hai màn trong ảnh đó. Người dùng muốn đổi gì thì ghi trong lời giao việc, lời đó thắng file này.
+Bản xem thử: Fable dựng bằng CSS thật và gửi người dùng 19/12 (bản thứ hai, ít chữ); mục 2.2 và 3.1 mô tả đúng hai màn đó. **Luật chung của đợt này: mỗi dòng một ý, số liệu thành hình (vòng, thanh), nút phụ chỉ còn biểu tượng (có `aria-label` và `title`), chữ giải thích bỏ khỏi màn hình.** Người dùng muốn đổi gì thì ghi trong lời giao việc, lời đó thắng file này.
 
 ## 0. Tình trạng lúc soạn (đã kiểm trong code, không cần dò lại)
 
@@ -80,25 +80,29 @@ Test (`tests/Feature`, file test API chủ đề có sẵn): chưa học thì 0 
 
 ### 2.2 Bố cục mới (`screens/ChuDeIndex.tsx`, `components/CayChuDe.tsx`)
 
-Từ trên xuống, không còn dải ba tab `CachXem`:
+Từ trên xuống. Không còn dải ba tab `CachXem`, dòng mô tả, dòng đếm, dãy "Đến nhóm", mũi tên và ô số từ ở từng dòng:
 
-1. `h1` "Chủ đề" (trang `/giao-tiep`: "Giao tiếp"). Bỏ dòng mô tả.
-2. Chỉ khi `GET /bo-the` cho thấy cả `vocab` và `comm` đều có thẻ: một công tắc hai ô (link) "Từ vựng | Giao tiếp". Bộ nào rỗng thì không có công tắc.
-3. **Một dãy ô nhóm, chọn một** (dùng `LocChip` như chỗ chọn nhánh ở `loTrinh/LoTrinh.tsx`, cuộn ngang ở điện thoại): mỗi nhóm một ô, tên nhóm (A1..C2 với dữ liệu thật). **Trang chỉ hiện một nhóm.** Nhóm đang chọn nằm trên đường dẫn `?nhom=<slug>` (đổi bằng `replace`). Không có `nhom` hoặc `nhom` lạ: nhóm đầu tiên có chủ đề đang học dở (`0 < learned_count < card_count`); không có thì nhóm đầu tiên còn chủ đề chưa học xong; không có thì nhóm đầu. Chỉ có một nhóm thì không vẽ dãy ô.
-4. Một dòng nhỏ: "{chuDe} chủ đề · đã học {x}/{n} từ" của nhóm đang chọn (`aria-live="polite"`).
-5. Ô "Học tiếp" (nền `bg-tim-tint`, bo `rounded-lg`): chủ đề đầu tiên của nhóm đang chọn có `0 < learned_count < card_count`; nếu không có thì chủ đề đầu tiên có `learned_count === 0`; học hết cả nhóm thì không có ô. Trong ô: chữ "Học tiếp", tên tiếng Đức của chủ đề, `x/n`, một thanh tiến độ. Cả ô là link tới phiên học của chủ đề (`duongHocChuDe(toi, slug)`, hàm đang dùng ở `ChuDe.tsx`); chủ đề khoá thì link tới trang chủ đề.
-6. Mỗi chủ đề vừa: một dòng đầu (`h2`, cỡ `text-label`, đậm, màu `text-ink-2`) với tên; bên phải là **nút tải chỉ có biểu tượng** (44px, `aria-label` "Tải cả mục về máy", xem 2.3). Dưới là danh sách chủ đề nhỏ, một cột ở điện thoại, hai cột từ `lg`.
-7. Mỗi dòng chủ đề nhỏ (cả dòng là link, cao tối thiểu 64px, không có mũi tên):
-   - trái: tên tách ở ` — ` lần đầu: phần trước đậm (`lang="de"` khi có phần sau), phần sau ở dòng dưới cỡ `text-label` màu `text-ink-2`. Không có ` — ` thì một dòng như cũ. Viết hàm `tachTen(name)` ở `lib/noiDung.ts`, có test (có gạch, không gạch, hai gạch, gạch không có dấu cách thì không tách).
-   - phải: chưa học (`learned_count === 0`): "{n} từ" màu `text-ink-2`; đang học: `x/n` đậm và một thanh mảnh 4px; xong (`learned_count >= card_count`): dấu tích và `n` (có chữ cho trình đọc màn hình: "đã học hết"). Chủ đề khoá: giữ `DauKhoa` như cũ.
+1. `h1` "Chủ đề" (trang `/giao-tiep`: "Giao tiếp") chỉ cho trình đọc màn hình (`sr-only`); thanh điều hướng đã cho biết đang ở đâu.
+2. Chỉ khi `GET /bo-the` cho thấy cả `vocab` và `comm` đều có thẻ: một công tắc hai ô (link) "Từ vựng | Giao tiếp" đứng trước dãy ô nhóm. Bộ nào rỗng thì không có công tắc.
+3. **Một dãy ô nhóm, chọn một** (dùng `LocChip` như chỗ chọn nhánh ở `loTrinh/LoTrinh.tsx`; cuộn ngang khi không đủ chỗ): mỗi nhóm một ô, tên nhóm (A1..C2 với dữ liệu thật). **Trang chỉ hiện một nhóm.** Nhóm đang chọn nằm trên đường dẫn `?nhom=<slug>` (đổi bằng `replace`). Không có `nhom` hoặc `nhom` lạ: nhóm đầu tiên có chủ đề đang học dở (`0 < learned_count < card_count`); không có thì nhóm đầu tiên còn chủ đề chưa học xong; không có thì nhóm đầu. Chỉ có một nhóm thì không vẽ dãy ô.
+4. Ô "Học tiếp" (nền `bg-tim`, chữ `text-on-tim`, bo `rounded-lg`): chủ đề đầu tiên của nhóm đang chọn có `0 < learned_count < card_count`; không có thì chủ đề đầu tiên có `learned_count === 0`; học hết cả nhóm thì không có ô. Trong ô chỉ có: tên tiếng Đức của chủ đề, một thanh tiến độ (màu `bg-nhan`), một nút tròn có hình tam giác "chạy" (nền `bg-nhan`). Cả ô là một link, tên cho trình đọc "Học tiếp: {tên}, đã học {x}/{n} từ", tới phiên học của chủ đề (`duongHocChuDe(toi, slug)`, hàm đang dùng ở `ChuDe.tsx`); chủ đề khoá thì tới trang chủ đề. (Đợt 11 sẽ thêm ảnh bìa bên trái khi chủ đề có ảnh; đợt này không có ảnh.)
+5. **Danh sách chủ đề vừa, gập mở từng mục** (một cột; máy tính giữ `max-w-2xl`): mỗi dòng là một nút `aria-expanded`: số thứ tự (màu `text-ink-3`), tên (đậm), **vòng tiến độ** của cả mục, mũi tên (phải khi đóng, xuống khi mở). Tên chủ đề vừa tách ở ` · ` lần đầu, chỉ hiện phần trước (dữ liệu Đức–Anh: "Hallo! · Hello!" hiện "Hallo!"); phần sau thành `title`.
+   - Mặc định mở đúng một mục: mục chứa chủ đề của ô "Học tiếp"; không có ô thì mục đầu. Bấm mục khác thì mở thêm (không tự đóng mục đang mở). Trạng thái mở không ghi vào đường dẫn.
+   - Trong mục đang mở: mỗi chủ đề nhỏ một dòng là link tới trang chủ đề (cao tối thiểu 48px): tên tách ở ` — ` lần đầu, chỉ hiện phần trước (`lang="de"` khi có phần sau; phần sau thành `title`), bên phải là vòng tiến độ. Chủ đề đang học dở in đậm. Chủ đề khoá: `DauKhoa` thay vòng.
+   - Cuối mục đang mở: nút tải của mục (2.3).
+6. **Vòng tiến độ** (component mới `components/VongTienDo.tsx`, SVG 20 đến 22px, `role="img"`, `aria-label` "{x}/{n} từ" hoặc "đã học hết"): 0 thì vòng rỗng màu `line`; đang học thì cung theo tỉ lệ màu `tim`; hết thì hình tròn đặc màu `tim` có dấu tích. Màu lấy từ biến CSS (không ghi mã màu thẳng), đạt tương phản 3:1 ở cả nền sáng, tối, tương phản cao.
+
+Hai hàm tách tên ở `lib/noiDung.ts`: `tachTen(name, dau)` trả `[truoc, sau | null]`, chỉ tách khi dấu có dấu cách hai bên; có test (có dấu, không dấu, hai dấu, dấu không có dấu cách thì không tách).
 
 Trạng thái đang tải, lỗi, rỗng: giữ như cũ.
 
 ### 2.3 Nút tải gọn
 
-`components/TaiVeMay.tsx`: thêm cách vẽ gọn cho `TaiCaMuc` (prop `gon`): chỉ biểu tượng, đủ các trạng thái đang có (chưa tải, đang tải có phần trăm, đã tải, không có quyền tải theo gói) bằng `aria-label` và một dòng chữ nhỏ dưới dòng đầu của chủ đề vừa **chỉ khi** đang tải hoặc vừa có lỗi. Không đổi cách tải.
+`components/TaiVeMay.tsx`: thêm cách vẽ gọn (prop `gon`) cho cả `TaiCaMuc` và `TaiMotChuDe`: đủ các trạng thái đang có (chưa tải, đang tải có phần trăm, đã tải và xoá, không có quyền tải theo gói), không đổi cách tải.
+- Ở cuối một mục đang mở của trang Chủ đề: một nút nhỏ không viền, biểu tượng tải và chữ "Tải về máy" (màu `text-ink-2`, cỡ `text-label`).
+- Ở trang một chủ đề: chỉ biểu tượng (mục 3.1). Câu "n từ, kèm audio. Học được cả khi mất mạng." thành `aria-label`/`title`; tiến độ tải và lỗi hiện thành một dòng chữ nhỏ dưới dòng đầu danh sách **chỉ khi** đang tải hoặc có lỗi.
 
-### 2.4 Gộp trang Cấp độ (bỏ một chức năng: cần câu đồng ý trong lời giao việc)
+### 2.4 Bỏ trang Cấp độ (người dùng đã đồng ý 19/12)
 
 - `/cap-do` thành `<Navigate to="/chu-de" replace />`; xoá `screens/CapDo.tsx`, test và khoá `i18n` chỉ nó dùng (`noiDung.capDoMoTa`, `noiDung.loaiThe`, `noiDung.locCap`...; khoá nào `ChuDe.tsx` còn dùng thì giữ). Xoá `CachXem` và `noiDung.cachXem`, `noiDung.denNhom`, `noiDung.chuDeMoTa`, `noiDung.giaoTiepMoTa` nếu không còn nơi dùng.
 - Mất đi: lọc danh sách chủ đề theo nhiều cấp cùng lúc và theo loại từ. Lọc theo cấp, loại từ **trong một chủ đề** vẫn còn (mục 3). Tham số `cap`, `loai_tu` của API giữ nguyên (không bỏ ở máy chủ).
@@ -108,14 +112,17 @@ Trạng thái đang tải, lỗi, rỗng: giữ như cũ.
 
 ### 3.1 Bố cục mới, từ trên xuống
 
-1. Một link quay lại "‹ {nhóm} · {chủ đề vừa}" tới `/chu-de?nhom=<slug nhóm>` (thay dải vị trí ba tầng; giữ `nav aria-label` vị trí).
-2. `h1`: phần tiếng Đức của tên (`tachTen`), dòng dưới là nghĩa. Bỏ dòng "Từ vựng · n từ".
-3. Khối học (`HocChuDe`): một dòng "Đã học {x}/{n} từ" (trái) và "{n} đến hạn" (phải), thanh tiến độ, nút chính, dòng chế độ với "Đổi chế độ". Chữ nút: có thẻ đã học thì "Học tiếp", chưa thì "Bắt đầu học"; dòng phụ trong nút giữ như cũ (số ôn, số mới).
-4. **Danh sách từ ngay sau đó.** Dòng đầu danh sách: bên trái số từ (hoặc "khớp x/n" khi đang lọc, vẫn là `h2` nhận tiêu điểm như cũ); bên phải nút **"Lọc"** và nút tải chỉ có biểu tượng (`TaiMotChuDe` cách vẽ gọn như 2.3; câu "n từ, kèm audio..." thành `aria-label`/tiêu đề).
-5. Nút "Lọc" (`aria-expanded`, `aria-controls`): mở một khối ngay dưới (không phải hộp thoại) chứa **mọi thứ đang có**: lọc cấp, lọc tiến độ, loại từ, ô tìm trong chủ đề, che cột để tự kiểm, "Bỏ lọc". Mặc định đóng; tự mở khi đường dẫn có `cap`, `loai`, `tim`, `tien_do` hoặc đang che cột. Đang có n bộ lọc thì nút ghi "Lọc ({n})". Không bỏ bộ lọc nào, không đổi tham số đường dẫn.
-6. "Ngữ pháp liên quan" (nếu có): chuyển xuống sau danh sách và phân trang.
+1. Một link quay lại "‹ {nhóm}" tới `/chu-de?nhom=<slug nhóm>` (thay dải vị trí ba tầng; giữ `nav aria-label` vị trí).
+2. `h1`: phần trước ` — ` của tên (`tachTen`), dòng dưới là phần sau (nghĩa), màu `text-ink-2`. Bỏ dòng "Từ vựng · n từ".
+3. Khối học (`HocChuDe`): chỉ còn **một thanh tiến độ** (`role="img"`, `aria-label` "Đã học {x}/{n} từ, {d} đến hạn") và một hàng hai nút: nút chính (có thẻ đã học thì "Học tiếp", chưa thì "Bắt đầu học"; số ôn, số mới chuyển vào `aria-label`), bên phải là **nút vuông chỉ có biểu tượng** đổi chế độ (`aria-label` "Đổi chế độ, đang là {chế độ}", `aria-expanded`), bấm thì mở khối `DoiCheDo` đang có ngay dưới. Bỏ dòng chữ "Chế độ: … Đổi chế độ" và dòng "Tiến độ của bạn …".
+4. **Danh sách từ ngay sau đó.** Dòng đầu: bên trái số từ (hoặc "khớp x/n" khi đang lọc; vẫn là `h2` nhận tiêu điểm như cũ); bên phải hai nút chỉ có biểu tượng: **Lọc** và tải (2.3).
+5. Nút Lọc (`aria-label` "Lọc" hoặc "Lọc, đang có {n}", `aria-expanded`, `aria-controls`; đang lọc thì có chấm màu `nhan` ở góc nút): mở một khối ngay dưới (không phải hộp thoại) chứa **mọi thứ đang có**: lọc cấp, lọc tiến độ, loại từ, ô tìm trong chủ đề, che cột để tự kiểm, "Bỏ lọc". Mặc định đóng; tự mở khi đường dẫn có `cap`, `loai`, `tim`, `tien_do` hoặc đang che cột. Không bỏ bộ lọc nào, không đổi tham số đường dẫn.
+6. Mỗi dòng từ: cột trái là từ (mạo từ có màu, biểu tượng mức giữ như cũ đứng sau từ), cột phải là nghĩa. **Bỏ dòng phụ** (số nhiều, dạng động từ, cấp, sắc thái) khỏi danh sách: các thứ đó vẫn có ở trang Thẻ từ và Tra từ. Cao tối thiểu 56px. Che cột để tự kiểm vẫn chạy như cũ. Đề bảng "Tiếng Đức | Tiếng Việt" chỉ cho trình đọc màn hình.
+7. "Ngữ pháp liên quan" (nếu có): chuyển xuống sau danh sách và phân trang.
 
-Bảng từ, dòng từ (`Dong`), phân trang: giữ nguyên.
+Chỗ cho ảnh (đợt 11, **không làm ở đợt này**, chỉ không làm gì cản nó): dòng từ sẽ có ảnh nhỏ 48px ở cuối dòng khi từ có ảnh; cột ảnh chỉ có khi trang có ít nhất một từ có ảnh; từ không có ảnh thì dòng chỉ có chữ, không có ô trống thay ảnh.
+
+Phân trang: giữ nguyên.
 
 ### 3.2 Dọn nhánh cũ trong file đụng tới
 
@@ -123,8 +130,8 @@ Trong `CayChuDe.tsx`, `ChuDe.tsx`, `TaiVeMay.tsx`, `lib/srs.ts`: bỏ nhánh `!l
 
 ## 4. Test của bước 2 và 3
 
-- Vitest: viết lại `ChuDeIndex.test.tsx` (một nhóm thì không có dãy ô; nhiều nhóm thì chỉ hiện nhóm đang chọn, bấm ô đổi `?nhom`; nhóm mặc định theo ba luật ở 2.2; ô Học tiếp theo ba trường hợp; ba dạng cột phải; tên có gạch dài tách hai dòng; công tắc Giao tiếp chỉ khi `comm` có thẻ; `nhom` lạ trên đường dẫn; lỗi tải; chủ đề khoá). `ChuDe.test.tsx`: khối Lọc đóng mặc định, mở khi có tham số, đếm số bộ lọc, mọi bộ lọc cũ còn chạy sau khi mở; link quay lại đúng nhóm; nút tải gọn có tên cho trình đọc. `tachTen` có test riêng. Mỗi test dùng dữ liệu riêng (bẫy cache của `useApi`).
-- Trình duyệt: `grep -rn "cap-do\|Cấp độ\|Lọc theo\|Che cột\|Tải cả mục\|Tải để học\|Đến nhóm\|Cách xem" tests/e2e` rồi sửa từng chỗ theo bố cục mới (bấm "Lọc" trước khi dùng bộ lọc; bỏ bước vào `/cap-do`). `giao-dien-l.spec.ts`: `kiemMan` cho `/app/chu-de` và một trang chủ đề, sáng và tối, thêm khung 320px, cả khi khối Lọc đang mở.
+- Vitest: viết lại `ChuDeIndex.test.tsx` (một nhóm thì không có dãy ô; nhiều nhóm thì chỉ hiện nhóm đang chọn, bấm ô đổi `?nhom`; nhóm mặc định theo ba luật ở 2.2; ô Học tiếp theo ba trường hợp; mục mở mặc định và bấm mở thêm; ba trạng thái của `VongTienDo` kèm tên cho trình đọc; tên có ` — ` và ` · ` chỉ hiện phần trước; công tắc Giao tiếp chỉ khi `comm` có thẻ; `nhom` lạ trên đường dẫn; lỗi tải; chủ đề khoá). `ChuDe.test.tsx`: không còn dòng phụ trong danh sách; nút đổi chế độ mở đúng khối; khối Lọc đóng mặc định, mở khi có tham số, đếm số bộ lọc, mọi bộ lọc cũ còn chạy sau khi mở; link quay lại đúng nhóm; nút tải gọn có tên cho trình đọc. `tachTen` có test riêng. Mỗi test dùng dữ liệu riêng (bẫy cache của `useApi`).
+- Trình duyệt: `grep -rn "cap-do\|Cấp độ\|Lọc theo\|Che cột\|Tải cả mục\|Tải để học\|Đến nhóm\|Cách xem\|Đổi chế độ\|Chế độ học\|mức Quen\|chủ đề ·" tests/e2e` rồi sửa từng chỗ theo bố cục mới (bấm "Lọc" trước khi dùng bộ lọc; bỏ bước vào `/cap-do`). `giao-dien-l.spec.ts`: `kiemMan` cho `/app/chu-de` và một trang chủ đề, sáng và tối, thêm khung 320px, cả khi khối Lọc đang mở.
 - PHP: mục 2.1 và 1.2.
 
 ## 5. Thứ tự làm
@@ -134,7 +141,7 @@ Trong `CayChuDe.tsx`, `ChuDe.tsx`, `TaiVeMay.tsx`, `lib/srs.ts`: bỏ nhánh `!l
 - [ ] Bước 2 (mục 2) và bước 3 (mục 3) cùng test mục 4: một hoặc hai lần đẩy nhánh tuỳ CI.
 - [ ] Tài liệu: file này (mục 6), `docs/viec-giao-dien-l.md` (dòng đợt 10), `docs/phoi-hop.md`, `docs/huong-dan-lam-viec.md` (đoạn "Có thêm từ đợt 10": không còn trang Cấp độ và dải ba tab; `?nhom=`; `learned_count`; `tachTen`; khối Lọc ở trang chủ đề; lớp hiển thị của nhãn ảnh), `DESIGN.md` (một gạch đầu dòng: danh sách dài thì chọn một nhóm, mỗi dòng một việc, bộ lọc nằm sau nút Lọc).
 - [ ] CI xanh thì lên `main`, chờ php, web, deploy.
-- [ ] Báo người dùng (tiếng Việt, ngắn): đã lên `main`; nhờ xem lại trên điện thoại ba chỗ: ảnh ở Hôm nay, màn Xong phiên và Huy hiệu, trang Chủ đề; nhắc phần đã bỏ (trang Cấp độ).
+- [ ] Báo người dùng (tiếng Việt, ngắn): đã lên `main`; nhờ xem lại trên điện thoại ba chỗ: ảnh ở Hôm nay, màn Xong phiên và Huy hiệu, trang Chủ đề; nhắc phần đã bỏ (trang Cấp độ; dòng phụ của từ trong danh sách; nghĩa của tên chủ đề ở trang danh sách).
 
 ## 6. Ghi chú khi làm
 

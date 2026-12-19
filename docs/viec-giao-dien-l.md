@@ -33,7 +33,7 @@ Người dùng duyệt 11/12/2026. Kế hoạch đầy đủ và mẫu vẽ nằ
 | 5g | Thư (email) theo giao diện L (theme `lernbuch-l`, tạo thư qua `Thu::moi()`); manifest thành route, `theme_color` và `background_color` theo công tắc chung | `docs/viec-giao-dien-l-dot-5g.md` | xong, lên `main` 17/12 (kèm nâng các gói PHP có lỗ hổng 16/12) |
 | 6 | Cổng bật công tắc: lệnh `app:giao-dien` và workflow `giao-dien`, test trình duyệt cho trang công khai ở L, rồi bật giao diện L trên web thật | `docs/viec-giao-dien-l-dot-6.md` | xong, lên `main` 16/12; **giao diện L đang bật trên web thật** (kiểm bằng workflow `giao-dien` 16/12) |
 | 8 | Logo Lernbuch (người dùng giao Claude tự vẽ 17/12): dấu "L." cạnh chữ Lernbuch ở mọi đầu trang giao diện L, vẽ bằng `design/logo/ve.py` | (không có file việc riêng) | xong, lên `main` 17/12 |
-| 10 | Người dùng báo 19/12: sửa nhãn ảnh mỗi ngày hiện hai lần ở điện thoại, đổi chữ trồng cây sang leo núi (màn Xong phiên, tên huy hiệu); làm gọn trang Chủ đề (chọn một nhóm, tiến độ từng chủ đề, gộp trang Cấp độ) và trang một chủ đề (bộ lọc sau nút Lọc) | `docs/viec-giao-dien-l-dot-10.md` | đã có file việc 19/12, chờ làm |
+| 10 | Người dùng báo 19/12: sửa nhãn ảnh mỗi ngày hiện hai lần ở điện thoại, đổi chữ trồng cây sang leo núi (màn Xong phiên, tên huy hiệu); thiết kế lại trang Chủ đề cho ít chữ (chọn một nhóm, mục gập mở, vòng tiến độ, bỏ trang Cấp độ) và trang một chủ đề (nút phụ chỉ còn biểu tượng, bộ lọc sau nút Lọc) | `docs/viec-giao-dien-l-dot-10.md` | đã có file việc 19/12, chờ làm |
 | 9 | Bỏ giao diện cũ (người dùng quyết định 17/12): chỉ còn L ở máy chủ, sửa test, dọn code và CSS cũ | `docs/viec-giao-dien-l-dot-9.md` | lượt 1 lên `main` 17/12: máy chủ, CSS, test chỉ còn L; còn gỡ nhánh cũ trong code app (46 chỗ, 34 file) và 85 test Vitest kiểm nhánh cũ |
 | 7 | Dọn dấu vết giao diện cũ: icon app và favicon theo L (bản tạm tới khi có logo), trang lỗi của web (404, 419, 500...) có khung Lernbuch và hai tiếng, trang chờ mạng của service worker theo màu L | `docs/viec-giao-dien-l-dot-7.md` | xong, lên `main` 17/12 |
 
@@ -44,4 +44,10 @@ Mỗi đợt: làm trên nhánh, CI xanh, báo người dùng, hỏi rồi mới
 - **Logo**: người dùng giao Claude tự vẽ (17/12), xong ở đợt 8.
 - **Gỡ giao diện cũ khỏi code**: người dùng quyết định bỏ (17/12); kế hoạch ở `docs/viec-giao-dien-l-dot-9.md`.
 - **Trang quản trị** (Filament) vẫn màu tím của giao diện cũ; chỉ nhân viên thấy, chưa có yêu cầu đổi.
-- **Ảnh minh hoạ cho từ vựng** (người dùng hỏi 19/12, gửi ba ảnh mẫu thẻ có tranh): chưa quyết. Fable đề xuất thử trước với danh từ cụ thể cấp A1, ảnh là tuỳ chọn của từng thẻ; chờ người dùng chọn tranh vẽ hay ảnh thật.
+- **Đợt 11, ảnh thật cho từ vựng** (người dùng chốt dùng ảnh thật 19/12; file việc chưa viết, chờ người dùng duyệt cách hiện và phạm vi thử). Cách hiện Fable đề xuất 19/12 (đã gửi ảnh xem thử):
+  - Không bao giờ có ô trống, biểu tượng hay hình thay thế cho từ không có ảnh.
+  - Danh sách từ: ảnh nhỏ 48px ở **cuối dòng**; từ không có ảnh thì dòng chỉ có chữ; cột ảnh chỉ có khi trang có ít nhất một ảnh.
+  - Thẻ học: có ảnh thì ảnh ở nửa trên, từ ở dưới; không có ảnh thì từ to hơn, nằm giữa thẻ, kèm một câu ví dụ làm ngữ cảnh. Khung thẻ và vị trí nút như nhau ở hai dạng.
+  - Ô "Học tiếp" và bìa chủ đề lấy ảnh của một từ trong chủ đề nếu có.
+  - Chỉ gắn ảnh khi ảnh cho thấy rõ nghĩa (danh từ cụ thể trước); từ trừu tượng để không ảnh. Bảng `cards` đã có cột `image`, `image_quality`; API tóm tắt thẻ đã trả `image`.
+  - Nguồn: Wikimedia Commons, chỉ CC0 hoặc phạm vi công cộng, tìm bằng cách của `tools/anh-ngay/tim.py`, Fable xem từng ảnh. Đề xuất thử 100 đến 200 danh từ A1 trước.
