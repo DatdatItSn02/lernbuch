@@ -1237,7 +1237,7 @@ dat	pest	-	tests/Feature/DonThuTest.php	tiếng Việt: tiêu đề, số tiền
 dat	pest	-	tests/Feature/DonThuTest.php	tiếng Anh và gói trọn đời
 dat	pest	-	tests/Feature/DonThuTest.php	người bán chưa điền: không có dòng
 dat	pest	-	tests/Feature/DonThuTest.php	người bán đã điền: có dòng kèm mã số thuế
-hong	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	mọi route api có tham số đều có trong bảng, và bảng không có route đã bỏ
+dat	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	mọi route api có tham số đều có trong bảng, và bảng không có route đã bỏ
 dat	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	test được dẫn tên có thật, đúng tên
 dat	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	thẻ riêng của người A: người B đọc, tạm ngưng đều 404, không ghi gì; chính A thì được
 dat	pest	-	tests/Feature/DungLuongTest.php	in dung lượng database và số bảng, rồi số nội dung đã xuất bản, theo dạng deploy ghi lại
@@ -1349,7 +1349,7 @@ dat	pest	-	tests/Feature/HocBaiKetQuaTest.php	khách xem thử: số 0, nộp b�
 dat	pest	-	tests/Feature/HocBaiKetQuaTest.php	"Xong phần này" (không có block) ở phần tự kiểm không đánh dấu khối có bộ
 dat	pest	-	tests/Feature/HocBaiTheTuTest.php	thẻ của bài: đủ, đúng thứ tự, có box 0, nghĩa, ví dụ; chấm một thẻ thì box tăng, có hạn ôn
 dat	pest	-	tests/Feature/HocBaiTheTuTest.php	thẻ riêng của người khác cùng chủ đề không lọt vào
-hong	pest	-	tests/Feature/HocBaiTheTuTest.php	phần không có chủ đề, chưa nhập từ vựng: rỗng; phần lạ 404; chưa đăng nhập 401
+dat	pest	-	tests/Feature/HocBaiTheTuTest.php	phần không có chủ đề, chưa nhập từ vựng: rỗng; phần lạ 404; chưa đăng nhập 401
 dat	pest	-	tests/Feature/HocBaiTheTuTest.php	chương khoá với gói Free: 403
 dat	pest	-	tests/Feature/HocCacTuTest.php	hai thẻ, một đã học (chưa tới hạn) một chưa: 1 ôn 1 mới, giữ thứ tự, phiên không có chủ đề, chủ đề đang học không đổi
 dat	pest	-	tests/Feature/HocCacTuTest.php	thẻ nháp, thẻ riêng của người khác, mã không có: bị bỏ, không lỗi
