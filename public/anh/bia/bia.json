@@ -1,0 +1,249 @@
+[
+ {
+  "ten": "lt-nghe",
+  "rong": 1200,
+  "cao": 800,
+  "focus": [
+   55,
+   55
+  ],
+  "alt_vi": "Một chiếc tai nghe đặt trên bàn",
+  "alt_en": "Headphones lying on a table",
+  "nguon": "https://commons.wikimedia.org/wiki/File:Alphacolor_13_2016_(Unsplash).jpg",
+  "giay_phep": "CC0"
+ },
+ {
+  "ten": "lt-doc",
+  "rong": 1200,
+  "cao": 797,
+  "focus": [
+   50,
+   60
+  ],
+  "alt_vi": "Một cuốn sách mở trên bàn",
+  "alt_en": "An open book on a table",
+  "nguon": "https://commons.wikimedia.org/wiki/File:Open_book_(Unsplash).jpg",
+  "giay_phep": "CC0"
+ },
+ {
+  "ten": "lt-viet",
+  "rong": 1200,
+  "cao": 901,
+  "focus": [
+   55,
+   50
+  ],
+  "alt_vi": "Ngòi bút máy đang viết trên giấy",
+  "alt_en": "A fountain pen writing on paper",
+  "nguon": "https://commons.wikimedia.org/wiki/File:Writing_with_a_fountain_pen_(Unsplash).jpg",
+  "giay_phep": "CC0"
+ },
+ {
+  "ten": "lt-noi",
+  "rong": 1200,
+  "cao": 800,
+  "focus": [
+   50,
+   45
+  ],
+  "alt_vi": "Hai người ngồi nói chuyện bên cửa sổ",
+  "alt_en": "Two people talking at a table by a window",
+  "nguon": "https://commons.wikimedia.org/wiki/File:Pexels-photo-1181717.jpg",
+  "giay_phep": "CC0"
+ },
+ {
+  "ten": "lt-de",
+  "rong": 1200,
+  "cao": 817,
+  "focus": [
+   50,
+   60
+  ],
+  "alt_vi": "Một phòng thi có nhiều dãy bàn ghế",
+  "alt_en": "An exam hall with rows of desks",
+  "nguon": "https://commons.wikimedia.org/wiki/File:Exam_hall.jpg",
+  "giay_phep": "CC0"
+ },
+ {
+  "ten": "lt-ngu-phap",
+  "rong": 1200,
+  "cao": 800,
+  "focus": [
+   45,
+   50
+  ],
+  "alt_vi": "Một hàng phím chữ cái A, B, C",
+  "alt_en": "A row of letter keys A, B, C",
+  "nguon": "https://commons.wikimedia.org/wiki/File:Typography_(Unsplash).jpg",
+  "giay_phep": "CC0"
+ },
+ {
+  "ten": "lt-bai-tap",
+  "rong": 1200,
+  "cao": 899,
+  "focus": [
+   55,
+   50
+  ],
+  "alt_vi": "Một lớp học có bảng đen",
+  "alt_en": "A classroom with a blackboard",
+  "nguon": "https://commons.wikimedia.org/wiki/File:MPEI_main_building_interior_details_2015-02_10.jpg",
+  "giay_phep": "CC0"
+ },
+ {
+  "ten": "k01",
+  "rong": 1200,
+  "cao": 800,
+  "focus": [
+   50,
+   40
+  ],
+  "alt_vi": "Ba người trẻ đứng nói chuyện",
+  "alt_en": "Three young people chatting",
+  "nguon": "https://commons.wikimedia.org/wiki/File:Young_people_in_conversation_(Unsplash).jpg",
+  "giay_phep": "CC0"
+ },
+ {
+  "ten": "k02",
+  "rong": 1200,
+  "cao": 800,
+  "focus": [
+   40,
+   45
+  ],
+  "alt_vi": "Một em bé chơi xích đu dưới trời xanh",
+  "alt_en": "A child on a swing under a blue sky",
+  "nguon": "https://commons.wikimedia.org/wiki/File:Myles_Tan_2016-04-16_(Unsplash).jpg",
+  "giay_phep": "CC0"
+ },
+ {
+  "ten": "k03",
+  "rong": 1200,
+  "cao": 868,
+  "focus": [
+   50,
+   50
+  ],
+  "alt_vi": "Mặt bàn làm việc nhìn từ trên xuống",
+  "alt_en": "A desk seen from above",
+  "nguon": "https://commons.wikimedia.org/wiki/File:Jeff_Sheldon_2014-11-18_(Unsplash).jpg",
+  "giay_phep": "CC0"
+ },
+ {
+  "ten": "k04",
+  "rong": 1200,
+  "cao": 800,
+  "focus": [
+   50,
+   55
+  ],
+  "alt_vi": "Một đĩa bánh cuộn quế",
+  "alt_en": "A plate of cinnamon rolls",
+  "nguon": "https://commons.wikimedia.org/wiki/File:Pexels-photo-351962.jpg",
+  "giay_phep": "CC0"
+ },
+ {
+  "ten": "k05",
+  "rong": 1200,
+  "cao": 893,
+  "focus": [
+   50,
+   55
+  ],
+  "alt_vi": "Một chiếc đồng hồ báo thức",
+  "alt_en": "An alarm clock",
+  "nguon": "https://commons.wikimedia.org/wiki/File:Roman_numerals_on_alarm_clock_(Unsplash).jpg",
+  "giay_phep": "CC0"
+ },
+ {
+  "ten": "k06",
+  "rong": 1200,
+  "cao": 800,
+  "focus": [
+   50,
+   45
+  ],
+  "alt_vi": "Hai người bạn ngồi bên bờ biển",
+  "alt_en": "Two friends sitting by the sea",
+  "nguon": "https://commons.wikimedia.org/wiki/File:Two_guys_on_Laguna_Beach_rocks_(Unsplash).jpg",
+  "giay_phep": "CC0"
+ },
+ {
+  "ten": "k07",
+  "rong": 1200,
+  "cao": 857,
+  "focus": [
+   50,
+   55
+  ],
+  "alt_vi": "Phòng khách có ghế sofa và bàn trà",
+  "alt_en": "A living room with a sofa and coffee tables",
+  "nguon": "https://commons.wikimedia.org/wiki/File:Coffee_tables_in_front_of_a_comfy_sofa_(Unsplash).jpg",
+  "giay_phep": "CC0"
+ },
+ {
+  "ten": "k08",
+  "rong": 1200,
+  "cao": 800,
+  "focus": [
+   50,
+   55
+  ],
+  "alt_vi": "Một con phố đông người và xe",
+  "alt_en": "A busy city street",
+  "nguon": "https://commons.wikimedia.org/wiki/File:Pedestrians_on_a_crosswalk_(Unsplash).jpg",
+  "giay_phep": "CC0"
+ },
+ {
+  "ten": "k09",
+  "rong": 1200,
+  "cao": 800,
+  "focus": [
+   50,
+   50
+  ],
+  "alt_vi": "Một dãy quần áo treo trên giá",
+  "alt_en": "Clothes hanging on a rack",
+  "nguon": "https://commons.wikimedia.org/wiki/File:Women%27s_clothes_store_(Unsplash).jpg",
+  "giay_phep": "CC0"
+ },
+ {
+  "ten": "k10",
+  "rong": 1200,
+  "cao": 797,
+  "focus": [
+   50,
+   45
+  ],
+  "alt_vi": "Một người chạy bộ trên đường ven hồ",
+  "alt_en": "A runner on a road by a lake",
+  "nguon": "https://commons.wikimedia.org/wiki/File:Sports2.jpg",
+  "giay_phep": "CC0"
+ },
+ {
+  "ten": "k11",
+  "rong": 1200,
+  "cao": 801,
+  "focus": [
+   45,
+   55
+  ],
+  "alt_vi": "Bãi biển có một cây lớn",
+  "alt_en": "A beach with a large tree",
+  "nguon": "https://commons.wikimedia.org/wiki/File:Trees_on_a_white_sand_beach_(Unsplash).jpg",
+  "giay_phep": "CC0"
+ },
+ {
+  "ten": "k12",
+  "rong": 1200,
+  "cao": 800,
+  "focus": [
+   55,
+   45
+  ],
+  "alt_vi": "Một người làm việc bên máy tính",
+  "alt_en": "A person working at a computer",
+  "nguon": "https://commons.wikimedia.org/wiki/File:Apple-blogging-coder-36990.jpg",
+  "giay_phep": "CC0"
+ }
+]
