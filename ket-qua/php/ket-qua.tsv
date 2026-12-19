@@ -2131,10 +2131,10 @@ dat	pest	-	tests/Feature/TachCauTest.php	không ngắt ở chữ viết tắt v�
 dat	pest	-	tests/Feature/TachCauTest.php	phụ đề không có dấu câu: câu không dài quá giới hạn
 dat	pest	-	tests/Feature/TachCauTest.php	đầu vào hỏng: rỗng, chỉ chú thích, mốc lùi không làm hỏng thứ tự; thiếu mốc thì lỗi
 dat	pest	-	tests/Feature/TaiKhoanTest.php	hiện trang đăng nhập, đăng ký, quên mật khẩu bằng tiếng Việt
-hong	pest	-	tests/Feature/TaiKhoanTest.php	đăng ký: tạo tài khoản, email viết thường, gửi thư xác minh qua hàng đợi
+dat	pest	-	tests/Feature/TaiKhoanTest.php	đăng ký: tạo tài khoản, email viết thường, gửi thư xác minh qua hàng đợi
 dat	pest	-	tests/Feature/TaiKhoanTest.php	đăng ký: email đã có thì báo lỗi ngay ô email
 dat	pest	-	tests/Feature/TaiKhoanTest.php	đăng ký: mật khẩu thiếu số hoặc nhập lại không khớp thì báo lỗi
-hong	pest	-	tests/Feature/TaiKhoanTest.php	đăng ký: mỗi địa chỉ IP tạo tối đa 5 tài khoản mỗi giờ, lần thứ 6 bị chặn tạm
+dat	pest	-	tests/Feature/TaiKhoanTest.php	đăng ký: mỗi địa chỉ IP tạo tối đa 5 tài khoản mỗi giờ, lần thứ 6 bị chặn tạm
 dat	pest	-	tests/Feature/TaiKhoanTest.php	chưa xác minh email mà vào học thì được dẫn tới trang gửi lại thư
 dat	pest	-	tests/Feature/TaiKhoanTest.php	bấm link xác minh thì xác minh xong và vào học
 dat	pest	-	tests/Feature/TaiKhoanTest.php	link xác minh hết hạn hoặc không khớp email thì không dùng được
