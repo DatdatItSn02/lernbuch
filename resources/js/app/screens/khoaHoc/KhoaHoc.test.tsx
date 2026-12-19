@@ -146,7 +146,7 @@ describe('Lộ trình (chặng, giai đoạn)', () => {
         renderAppCoTaiKhoan('/khoa-hoc');
         const the = (await screen.findByText('Bạn đang ở đây · chương 1')).closest('li') as HTMLElement;
         expect(the.getAttribute('aria-current')).toBe('step');
-        expect(within(the).getByRole('link', { name: 'Học tiếp' }).getAttribute('href')).toBe('/khoa-hoc/K01/S01');
+        expect(within(the).getByRole('link', { name: 'Học tiếp' }).getAttribute('href')).toBe('/khoa-hoc/K01/S01/hoc');
         expect(within(the).getByRole('link', { name: 'Xem chương' }).getAttribute('href')).toBe('/khoa-hoc/K01');
         // chiTiet có 2 phần: Überblick (không khối, trước phần đang học: xong), K01A đang học
         expect(await within(the).findByRole('img', { name: 'Xong 1 trên 2 bài' })).toBeTruthy();
@@ -231,7 +231,7 @@ describe('Lộ trình (chặng, giai đoạn)', () => {
         expect(await screen.findByText('B1 · Trung cấp')).toBeTruthy();
         expect(goi.find((g) => g.method === 'PUT')?.body).toEqual({ level: 3 });
         const the = screen.getByText('Bạn đang ở đây · chương 1').closest('li') as HTMLElement;
-        expect(within(the).getByRole('link', { name: 'Học tiếp' }).getAttribute('href')).toBe('/khoa-hoc/K25/S01');
+        expect(within(the).getByRole('link', { name: 'Học tiếp' }).getAttribute('href')).toBe('/khoa-hoc/K25/S01/hoc');
     });
 
     it('chọn trình độ lỗi: báo lỗi, giữ lựa chọn, nút bật lại', async () => {
@@ -353,9 +353,9 @@ describe('Một chương (bốn giai đoạn)', () => {
         const the = screen.getByText('Bạn đang ở đây · bài B').closest('li') as HTMLElement;
         expect(the.getAttribute('aria-current')).toBe('step');
         expect(within(the).getByRole('img', { name: 'Bước 2 trên 3: Từ vựng' }).textContent).toBe('Mục tiêuTừ vựngBài tập');
-        expect(within(the).getByRole('link', { name: 'Học tiếp: bước 2 · Từ vựng' }).getAttribute('href')).toBe('/khoa-hoc/K01/S02');
+        expect(within(the).getByRole('link', { name: 'Học tiếp: bước 2 · Từ vựng' }).getAttribute('href')).toBe('/khoa-hoc/K01/S02/hoc');
         expect(within(screen.getByRole('link', { name: /Guten Tag/ })).getByText('Đã xong')).toBeTruthy();
-        expect(screen.getByRole('link', { name: /Selbsttest/ }).getAttribute('href')).toBe('/khoa-hoc/K01/S07');
+        expect(screen.getByRole('link', { name: /Selbsttest/ }).getAttribute('href')).toBe('/khoa-hoc/K01/S07/hoc');
     });
 
     it('ô Sau chương này; học hết thì câu báo và nút sang chương kế', async () => {

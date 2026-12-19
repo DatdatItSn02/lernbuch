@@ -44,7 +44,7 @@ class NguoiHocThuSeeder extends Seeder
      * 30: Bài viết theo đề, AI chấm (G5 tuần 6, tests/e2e/g5-tuan6.spec.ts);
      * 31: Bài nói theo đề, Azure và AI chấm (G5 tuần 7, tests/e2e/g5-tuan7.spec.ts).
      */
-    public const SO_TAI_KHOAN_HOC = 45;
+    public const SO_TAI_KHOAN_HOC = 46;
 
     /** Tài khoản xin xoá trong tests/e2e/tuan8.spec.ts; mỗi lần chạy seeder thì về bình thường (đang học, không yêu cầu dữ liệu nào). */
     public const TAI_KHOAN_XOA = [23];
@@ -129,8 +129,11 @@ class NguoiHocThuSeeder extends Seeder
     /** Tài khoản của tests/e2e/nghe-khoa-hoc.spec.ts (Đức–Anh đợt 7a): Premium; xoá tiến độ nghe, khối khoá học, lượt làm bài mỗi lần chạy. */
     public const TAI_KHOAN_NGHE_KHOA_HOC = [44];
 
-    /** Tài khoản của tests/e2e/lo-trinh-hoc.spec.ts (lộ trình học đợt 1): người mới, xoá tiến độ khối, lượt làm bài và trình độ đã chọn mỗi lần chạy. */
-    public const TAI_KHOAN_LO_TRINH_HOC = [45];
+    /**
+     * Tài khoản của tests/e2e/lo-trinh-hoc.spec.ts (lộ trình học đợt 1, số 45) và tests/e2e/hoc-bai.spec.ts (đợt 2, trình học từng bước, số 46):
+     * người mới, xoá tiến độ khối, lượt làm bài và trình độ đã chọn mỗi lần chạy.
+     */
+    public const TAI_KHOAN_LO_TRINH_HOC = [45, 46];
 
     /** Tài khoản dùng giao diện tiếng Anh; mỗi lần chạy seeder thì đặt lại ui_locale = en. */
     public const TAI_KHOAN_TIENG_ANH = [19];

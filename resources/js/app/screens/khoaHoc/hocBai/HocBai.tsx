@@ -1,0 +1,396 @@
+import { ChevronLeft, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router";
+import { DangTai, LoiTai } from "../../../components/TaiNoiDung";
+import {
+    buocMacDinh,
+    cacBuoc,
+    docBuoc,
+    tachHoiThoai,
+    tachTrang,
+    tachTuVung,
+    tenBuoc,
+    type BuocHoc,
+} from "../../../lib/hocBai";
+import {
+    CAU_MOT_LUOT,
+    danhDauKhoi,
+    duongLamBo,
+    maCuoi,
+    type PhanChiTiet,
+} from "../../../lib/khoaHoc";
+import { useApi } from "../../../lib/useApi";
+import { useTitle } from "../../../lib/useTitle";
+import { so, t } from "../../../i18n";
+import { LOP_NUT_CHINH, LOP_NUT_PHU, NutLink } from "../../luyenTap/chung";
+import { KhongThay } from "../../KhongThay";
+import { MA_CHUONG } from "../ChuongKhoaHoc";
+import { ThanhDoan } from "../DuongDi";
+import { BuocHoiThoai } from "./BuocHoiThoai";
+import { BuocNoiDung } from "./BuocNoiDung";
+import { BuocTuVung } from "./BuocTuVung";
+import { XongBai } from "./XongBai";
+
+const KHUNG = "mx-auto w-full max-w-xl px-5";
+
+/** Trình học một bài (lộ trình học đợt 2): mỗi bước một màn, thanh tiến độ trên, nút "Tiếp" dưới tự đánh dấu bước đã xong. */
+export function HocBai() {
+    const { chuong = "", phan = "" } = useParams();
+    if (!MA_CHUONG.test(chuong) || !/^S\d{2}$/.test(phan)) return <KhongThay />;
+    return <TaiBai key={`${chuong}/${phan}`} chuong={chuong} phan={phan} />;
+}
+
+function TaiBai({ chuong, phan }: { chuong: string; phan: string }) {
+    const { duLieu, loi, taiLai } = useApi<PhanChiTiet>(
+        `/khoa-hoc/${chuong}/${phan}`,
+    );
+    const [xongMoi, datXong] = useState<string[] | null>(null);
+    const p = duLieu?.data;
+    useTitle(p ? p.title_de : t("khoaHoc.tieuDe"));
+
+    if (!p || !duLieu) {
+        if (loi?.trangThai === 404) return <KhongThay />;
+        return (
+            <div className={`${KHUNG} min-h-dvh bg-paper py-6`}>
+                {loi ? <LoiTai loi={loi} taiLai={taiLai} /> : <DangTai />}
+            </div>
+        );
+    }
+    return (
+        <TrinhHoc
+            chuong={chuong}
+            phan={phan}
+            p={p}
+            xong={new Set(xongMoi ?? duLieu.meta.done)}
+            datXong={datXong}
+        />
+    );
+}
+
+function TrinhHoc({
+    chuong,
+    phan,
+    p,
+    xong,
+    datXong,
+}: {
+    chuong: string;
+    phan: string;
+    p: PhanChiTiet["data"];
+    xong: Set<string>;
+    datXong: (d: string[]) => void;
+}) {
+    const navigate = useNavigate();
+    const [tim] = useSearchParams();
+    const buoc = cacBuoc(p);
+    const doc = docBuoc(tim.get("b"), buoc.length);
+    const vi: number | "xong" =
+        buoc.length === 0 ? "xong" : (doc ?? buocMacDinh(buoc, xong));
+    const [trangO, datTrangO] = useState<{
+        vi: number | "xong";
+        trang: number;
+    }>({ vi, trang: 0 });
+    const trang = trangO.vi === vi ? trangO.trang : 0;
+    const [dangGui, datDangGui] = useState(false);
+    const [loiGhi, datLoiGhi] = useState(false);
+    const h1 = useRef<HTMLHeadingElement>(null);
+    const choDang = `${vi}:${trang}`;
+    const truoc = useRef(choDang);
+
+    // Đổi bước (hay trang) thì đưa focus vào tiêu đề của bước
+    useEffect(() => {
+        if (truoc.current === choDang) return;
+        truoc.current = choDang;
+        h1.current?.focus();
+    }, [choDang]);
+
+    const day = `/khoa-hoc/${chuong}/${phan}`;
+    const toiBuoc = (i: number | "xong") =>
+        `${day}/hoc?b=${i === "xong" ? "xong" : i + 1}`;
+    const soNhom = buoc[0]?.soNhom ?? 0;
+    const nhomXong = (g: number) =>
+        buoc
+            .filter((b) => b.nhom === g)
+            .every((b) => b.khoi && xong.has(b.khoi.code));
+    const b: BuocHoc | null = vi === "xong" ? null : buoc[vi];
+    const nhomDang = b ? b.nhom : soNhom + 1;
+    const cacDoan = Array.from({ length: soNhom }, (_, i) => {
+        const g = i + 1;
+        if (vi === "xong" || nhomXong(g)) return "bg-tim";
+        return g === nhomDang ? "bg-nhan" : "bg-line";
+    });
+
+    const sang = (i: number | "xong") => {
+        datLoiGhi(false);
+        navigate(toiBuoc(i));
+    };
+    const ke = vi === "xong" ? "xong" : vi + 1 < buoc.length ? vi + 1 : "xong";
+
+    const tiep = async () => {
+        const k = b?.khoi;
+        if (k && !k.set && !xong.has(k.code)) {
+            datDangGui(true);
+            datLoiGhi(false);
+            try {
+                const r = await danhDauKhoi(chuong, phan, true, maCuoi(k.code));
+                datXong(r.data.done);
+            } catch {
+                datLoiGhi(true);
+                return;
+            } finally {
+                datDangGui(false);
+            }
+        }
+        sang(ke);
+    };
+
+    const ma = p.lesson_code ?? phan;
+    const ngucanh = !b
+        ? null
+        : b.loai === "mo-dau"
+          ? `${ma} · ${t("hocBai.moDau")}`
+          : [
+                ma,
+                t("hocBai.buoc", { x: so(b.nhom) }),
+                tenBuoc(b.kind),
+                ...(b.trongNhom[1] > 1
+                    ? [
+                          t("hocBai.trongNhom", {
+                              i: so(b.trongNhom[0]),
+                              m: so(b.trongNhom[1]),
+                          }),
+                      ]
+                    : []),
+            ].join(" · ");
+
+    const khoi = b?.khoi;
+    const tuVung = khoi?.kind === "vocab" ? tachTuVung(khoi.body) : null;
+    const hoiThoai = khoi?.kind === "dialog" ? tachHoiThoai(khoi.body) : null;
+    const trangNP =
+        khoi?.kind === "grammar" && khoi.body && !khoi.set
+            ? tachTrang(khoi.body)
+            : null;
+    const nhieuTrang = trangNP !== null && trangNP.length > 1;
+    const conTrang = nhieuTrang && trang < trangNP.length - 1;
+
+    let tieuDe;
+    if (!b) tieuDe = t("hocBai.xongBai");
+    else if (tuVung) tieuDe = t("hocBai.tuVung");
+    else if (hoiThoai) tieuDe = t("hocBai.hoiThoai");
+    else {
+        const ten = khoi ?? p;
+        tieuDe = (
+            <>
+                <span lang="de">{ten.title_de}</span>
+                {ten.title_en && (
+                    <span className="mt-0.5 block text-label font-normal text-ink-2">
+                        {ten.title_en}
+                    </span>
+                )}
+            </>
+        );
+    }
+
+    const lui = () => {
+        if (nhieuTrang && trang > 0) datTrangO({ vi, trang: trang - 1 });
+        else if (vi === "xong") sang(buoc.length - 1);
+        else if (vi > 0) sang(vi - 1);
+    };
+    const coLui =
+        (nhieuTrang && trang > 0) || (vi === "xong" ? buoc.length > 0 : vi > 0);
+    const tenKe =
+        ke === "xong"
+            ? t("hocBai.xongBaiNut")
+            : t("hocBai.tiep", { ten: tenBuoc(buoc[ke].kind) });
+    const nhanThanh =
+        b && b.nhom > 0
+            ? t("hocBai.buocThu", { x: so(b.nhom), n: so(soNhom) })
+            : b
+              ? t("hocBai.moDau")
+              : t("hocBai.xongBai");
+
+    return (
+        <div className="flex min-h-dvh flex-col bg-paper">
+            <header className={`${KHUNG} pt-3`}>
+                <div className="flex items-center gap-3">
+                    <Link
+                        to={`/khoa-hoc/${chuong}`}
+                        aria-label={t("hocBai.thoat")}
+                        className="-ml-2 inline-flex size-11 shrink-0 items-center justify-center rounded-md text-ink-2 hover:bg-sunken hover:text-ink"
+                    >
+                        <X size={22} aria-hidden="true" />
+                    </Link>
+                    <div className="min-w-0 flex-1">
+                        {soNhom > 0 && (
+                            <ThanhDoan
+                                cac={cacDoan}
+                                nhan={nhanThanh}
+                                cao="h-2"
+                            />
+                        )}
+                    </div>
+                    {soNhom > 0 && (
+                        <span
+                            aria-hidden="true"
+                            className="shrink-0 text-label font-semibold text-ink-2 tabular-nums"
+                        >
+                            {so(b ? b.nhom : soNhom)}/{so(soNhom)}
+                        </span>
+                    )}
+                </div>
+                {ngucanh && (
+                    <div className="mt-1 flex flex-wrap items-center justify-between gap-x-3">
+                        <p className="text-label text-ink-2">{ngucanh}</p>
+                        <Link
+                            to={day}
+                            className="inline-flex min-h-11 items-center text-label font-semibold text-ink-2 underline underline-offset-2 hover:text-ink"
+                        >
+                            {t("hocBai.xemCaBai")}
+                        </Link>
+                    </div>
+                )}
+            </header>
+
+            <main className={`${KHUNG} flex-1 pt-3 pb-8`}>
+                {!b && (
+                    <p
+                        lang="de"
+                        className="text-label font-semibold text-ink-2"
+                    >
+                        {p.title_de}
+                    </p>
+                )}
+                <h1
+                    ref={h1}
+                    tabIndex={-1}
+                    className="text-headline font-bold break-words outline-none"
+                >
+                    {tieuDe}
+                </h1>
+                <div className="mt-4">
+                    {!b ? (
+                        <XongBai
+                            chuong={chuong}
+                            p={p}
+                            buoc={buoc}
+                            xong={xong}
+                            toiBuoc={toiBuoc}
+                        />
+                    ) : tuVung && khoi ? (
+                        <BuocTuVung
+                            key={khoi.code}
+                            tuVung={tuVung}
+                            body={khoi.body ?? ""}
+                            topic={khoi.topic}
+                        />
+                    ) : hoiThoai && khoi ? (
+                        <BuocHoiThoai hoi={hoiThoai} clip={khoi.clip} />
+                    ) : (
+                        <BuocNoiDung
+                            khoi={khoi}
+                            intro={b.loai === "mo-dau" ? p.intro : null}
+                            trang={trangNP ? { ds: trangNP, i: trang } : null}
+                            xong={khoi ? xong.has(khoi.code) : false}
+                            ve={toiBuoc(vi)}
+                        />
+                    )}
+                </div>
+            </main>
+
+            {b && (
+                <footer className="sticky bottom-0 border-t border-line bg-sheet pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+                    <div className={KHUNG}>
+                        {loiGhi && (
+                            <p role="alert" className="mb-2 font-semibold">
+                                {t("khoaHoc.khongLuuDuoc")}
+                            </p>
+                        )}
+                        {khoi?.set && xong.has(khoi.code) && (
+                            <p className="mb-2 font-semibold">
+                                {t("hocBai.daLam")}
+                            </p>
+                        )}
+                        <div className="flex items-center gap-2">
+                            {coLui && (
+                                <button
+                                    type="button"
+                                    disabled={dangGui}
+                                    onClick={lui}
+                                    aria-label={
+                                        nhieuTrang && trang > 0
+                                            ? t("hocBai.trangTruoc")
+                                            : t("hocBai.buocTruoc")
+                                    }
+                                    className={`${LOP_NUT_PHU} w-11 shrink-0 px-0`}
+                                >
+                                    <ChevronLeft size={20} aria-hidden="true" />
+                                </button>
+                            )}
+                            {khoi?.set && !xong.has(khoi.code) ? (
+                                <>
+                                    <button
+                                        type="button"
+                                        disabled={dangGui}
+                                        onClick={() => sang(ke)}
+                                        className={`${LOP_NUT_PHU} shrink-0`}
+                                    >
+                                        {t("hocBai.boQua")}
+                                    </button>
+                                    <NutLink
+                                        chinh
+                                        to={duongLamBo(
+                                            khoi.set.slug,
+                                            khoi.set.items,
+                                            toiBuoc(vi),
+                                        )}
+                                        className="flex-1"
+                                    >
+                                        {t("khoaHoc.lamBai", {
+                                            n: so(
+                                                Math.min(
+                                                    khoi.set.items,
+                                                    CAU_MOT_LUOT,
+                                                ),
+                                            ),
+                                        })}
+                                    </NutLink>
+                                </>
+                            ) : (
+                                <>
+                                    {khoi?.set && (
+                                        <NutLink
+                                            to={duongLamBo(
+                                                khoi.set.slug,
+                                                khoi.set.items,
+                                                toiBuoc(vi),
+                                            )}
+                                            className="shrink-0"
+                                        >
+                                            {t("hocBai.lamLai")}
+                                        </NutLink>
+                                    )}
+                                    <button
+                                        type="button"
+                                        disabled={dangGui}
+                                        onClick={
+                                            conTrang
+                                                ? () =>
+                                                      datTrangO({
+                                                          vi,
+                                                          trang: trang + 1,
+                                                      })
+                                                : () => void tiep()
+                                        }
+                                        className={`${LOP_NUT_CHINH} min-w-0 flex-1`}
+                                    >
+                                        {conTrang ? t("hocBai.trangKe") : tenKe}
+                                    </button>
+                                </>
+                            )}
+                        </div>
+                    </div>
+                </footer>
+            )}
+        </div>
+    );
+}

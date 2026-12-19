@@ -101,7 +101,8 @@ test("chọn trình độ, bản đồ, Học tiếp, đổi trình độ", asyn
     if (coCu) await page.setViewportSize(coCu);
 
     await page.getByRole("link", { name: "Học tiếp", exact: true }).click();
-    await expect(page).toHaveURL(/\/app\/khoa-hoc\/K01\/S\d{2}$/);
+    // Lộ trình học đợt 2: Học tiếp vào trình học từng bước
+    await expect(page).toHaveURL(/\/app\/khoa-hoc\/K01\/S\d{2}\/hoc$/);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
     await page.goto("/app/khoa-hoc");

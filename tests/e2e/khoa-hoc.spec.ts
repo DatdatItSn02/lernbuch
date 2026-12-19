@@ -58,6 +58,9 @@ test('danh sách, lọc tuyến, đánh dấu khối, làm bộ thì khối xong
     await expect(page.getByRole('heading', { level: 2, name: /Học bài mới/ })).toBeVisible();
     await kiem(page, info, 'chuong');
     await page.getByRole('link', { name: /^Học tiếp: bước 1/ }).click();
+    // Lộ trình học đợt 2: Học tiếp vào trình học từng bước; trang cả bài qua link Xem cả bài
+    await expect(page).toHaveURL(/\/hoc$/);
+    await page.getByRole('link', { name: 'Xem cả bài' }).click();
     const lernziele = page.getByRole('region', { name: /Lernziele/ });
     await expect(lernziele).toBeVisible();
     await kiem(page, info, 'phan');

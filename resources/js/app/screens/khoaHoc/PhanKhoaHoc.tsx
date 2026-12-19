@@ -70,6 +70,11 @@ function TaiPhan({ chuong, phan }: { chuong: string; phan: string }) {
                 </h1>
                 <p className="mt-1 text-ink-2">{[p.title_en, t(`khoaHoc.loaiPhan.${p.kind}`)].filter(Boolean).join(' · ')}</p>
                 {p.intro && <VanBanMd chu={p.intro} lang="de" className="mt-4" />}
+                {p.blocks.length > 0 && (
+                    <NutLink chinh to={`${day}/hoc`} className="mt-4">
+                        {t('hocBai.hocTungBuoc')}
+                    </NutLink>
+                )}
             </div>
             {p.blocks.map((k) => (
                 <Khoi key={k.code} k={k} xong={xong.has(k.code)} ve={day} khoa={dangGui} onDoi={(d) => void gui(d, maCuoi(k.code))} />

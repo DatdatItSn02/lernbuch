@@ -405,7 +405,7 @@ function TheChuongDang({
                 </>
             )}
             <div className="flex flex-wrap gap-2">
-                <NutLink chinh to={`/khoa-hoc/${next.chapter}/${next.section}`} className="flex-1">
+                <NutLink chinh to={`/khoa-hoc/${next.chapter}/${next.section}/hoc`} className="flex-1">
                     {t('khoaHoc.hocTiep')}
                 </NutLink>
                 <NutLink to={`/khoa-hoc/${next.chapter}`}>{t('khoaHoc.xemChuongNut')}</NutLink>

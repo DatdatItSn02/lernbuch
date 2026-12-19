@@ -5,6 +5,7 @@ import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { gomBuoc, maCuoi, nhomPhan, phanDangHoc, trangThaiPhan, type ChuongChiTiet } from '../../lib/khoaHoc';
 import { TEN_CAP } from '../../lib/noiDung';
+import { tenBuoc } from '../../lib/hocBai';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
 import { so, t, type Khoa } from '../../i18n';
@@ -25,7 +26,6 @@ export function ChuongKhoaHoc() {
 
 const DOAN_DAU = { xong: 'bg-nhan', dang: 'bg-on-box', chua: 'bg-on-box/30' } as const;
 const NHAN_BUOC = { xong: 'bg-tim text-on-tim', dang: 'bg-nhan text-on-nhan', chua: 'bg-sunken text-ink-2' } as const;
-const tenBuoc = (kind: string) => t((['goals', 'vocab', 'dialog', 'grammar', 'exercises', 'text', 'reading', 'listening', 'script', 'writing', 'speaking'].includes(kind) ? `khoaHoc.buoc.${kind}` : 'khoaHoc.buoc.khac') as Khoa);
 
 function TaiChuong({ ma }: { ma: string }) {
     const uid = useId();
@@ -104,7 +104,7 @@ function TaiChuong({ ma }: { ma: string }) {
                     const nhan = nhanPhan[i];
                     const cuoi = i === c.sections.length - 1;
                     const ten = p.lesson_code ? `${chu} · ${p.title_de}` : p.title_de;
-                    const toi = `/khoa-hoc/${c.code}/${maCuoi(p.code)}`;
+                    const toi = `/khoa-hoc/${c.code}/${maCuoi(p.code)}/hoc`;
                     let muc;
                     if (trang === 'dang') {
                         const buoc = gomBuoc(p.blocks, xong);

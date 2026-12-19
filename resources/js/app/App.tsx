@@ -32,6 +32,7 @@ import { ModuleLoTrinh } from './screens/loTrinh/ModuleLoTrinh';
 import { ChuongKhoaHoc } from './screens/khoaHoc/ChuongKhoaHoc';
 import { KhoaHoc } from './screens/khoaHoc/KhoaHoc';
 import { PhanKhoaHoc } from './screens/khoaHoc/PhanKhoaHoc';
+import { HocBai } from './screens/khoaHoc/hocBai/HocBai';
 import { DeLuyen } from './screens/de/DeLuyen';
 import { DanhSachDoc } from './screens/doc/DanhSachDoc';
 import { DanhSachViet } from './screens/viet/DanhSachViet';
@@ -103,6 +104,7 @@ export function AppRoutes() {
             <Route path="bai-tap/lam" element={<KhoaTheoDuong>{(k) => <LamBai key={k} />}</KhoaTheoDuong>} />
             <Route path="bai-tap/dien-cau" element={<KhoaTheoDuong>{(k) => <DienCau key={k} />}</KhoaTheoDuong>} />
             <Route path="bai-tap/chia-dong-tu" element={<KhoaTheoDuong>{(k) => <ChiaDongTu key={k} />}</KhoaTheoDuong>} />
+            <Route path="khoa-hoc/:chuong/:phan/hoc" element={<HocBai />} />
             <Route element={<ShellLayout />}>
                 <Route index element={<Navigate to="/hom-nay" replace />} />
                 <Route path="hom-nay" element={<HomNay />} />

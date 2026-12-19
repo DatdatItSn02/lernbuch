@@ -1,4 +1,4 @@
-# Lộ trình học đợt 2: trình học từng bước
+# Lộ trình học đợt 2: trình học từng bước ✅
 
 Viết 19/12/2026 cho Opus. Lộ trình: `docs/lo-trinh-hoc.md`. Nhánh `work/lo-trinh-hoc` (đợt 1 và 1c đã xong trên nhánh, CI xanh ở `a584f011`, chưa lên `main`).
 
@@ -132,4 +132,14 @@ Chữ (vi / en; đặt nhóm `hocBai` ở cuối hai file): `thoat` "Thoát bài
 
 ## Ghi chú khi làm
 
-(Opus ghi ở đây những chỗ làm khác file này và lý do.)
+(Opus, 19/12)
+
+- `buocMacDinh`, `docBuoc` trả chỉ số **đếm từ 0** (địa chỉ `?b=` vẫn đếm từ 1). Chưa xong khối nào thì mở bước 1 (kể cả bước mở đầu), không nhảy qua mở đầu.
+- Thẻ từ vựng không có `aria-label` "Lật thẻ": nhãn đó che mất chữ Đức trên thẻ với trình đọc màn hình; nút giữ nội dung (từ, "Chạm để xem nghĩa") và `aria-pressed`. Khoá `hocBai.latThe` không thêm.
+- "Thẻ i trên n": n là số thẻ đã trả lời cộng số còn trong hàng (tăng khi bấm "Chưa nhớ").
+- Thêm khoá `hocBai.trangTruoc` cho nút lùi khi đang ở trang 2 trở đi của bài ngữ pháp.
+- Link "Câu 61–73" của bộ dài nằm trong thẻ bài tập ở thân, không ở thanh dưới (thanh dưới đã có Bỏ qua và Làm bài). Bài tập đã làm: "Làm lại" là link phụ ở thanh dưới cạnh nút Tiếp.
+- Ở màn Xong bài thanh dưới ẩn; vẫn có ✕ và "Bước trước" không có (lùi bằng nút Back hay "Về bước chưa xong").
+- Bộ nằm trong khối ngữ pháp có `set` thì không chia trang.
+- `tenBuoc` chuyển sang `lib/hocBai.ts`, `ChuongKhoaHoc.tsx` import lại.
+- Tài khoản thử 46 dùng chung luật xoá với 45 (`TAI_KHOAN_LO_TRINH_HOC = [45, 46]`).
