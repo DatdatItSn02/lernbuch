@@ -6,6 +6,7 @@ import { DangTai, LoiTai } from '../components/TaiNoiDung';
 import { TienDoHoc } from '../components/TienDoHoc';
 import { api, LoiApi } from '../lib/api';
 import { laGiaoDienL } from '../lib/giaoDien';
+import { HIEN_XU } from '../lib/xu';
 import { chuHuyHieu, mucHinh, tenLyDo, type ThanhTich as DuLieu } from '../lib/thanhTich';
 import { quenDaTai, useApi } from '../lib/useApi';
 import { useTitle } from '../lib/useTitle';
@@ -14,7 +15,7 @@ import { ngonNgu, so, t } from '../i18n';
 
 const ngay = (giay: number) => new Intl.DateTimeFormat(ngonNgu(), { day: 'numeric', month: 'numeric', year: 'numeric' }).format(new Date(giay * 1000));
 
-/** Trang Thành tích (G3 tuần 7): chuỗi và đóng băng (mua bằng xu), xu và sổ xu gần đây, huy hiệu kèm tiến độ. */
+/** Trang Thành tích (G3 tuần 7): chuỗi và đóng băng (mua bằng xu), xu và sổ xu gần đây, huy hiệu kèm tiến độ. Đợt 11: xu ẩn theo HIEN_XU. */
 export function ThanhTich() {
     // Giao diện L, đợt 4: trang này là màn Tiến độ, thêm phần tiến độ học ở đầu
     const l = laGiaoDienL();
@@ -71,7 +72,7 @@ export function ThanhTich() {
                     </h3>
                     <p className="mt-1 text-label text-ink-2">{t('thanhTich.dongBangMoTa')}</p>
                     <p className="mt-2 tabular-nums">{t('thanhTich.dongBangCo', { n: so(s.freezes), toiDa: so(s.freeze_max) })}</p>
-                    {!khach && (
+                    {HIEN_XU && !khach && (
                         <div className="mt-3">
                             <button
                                 type="button"
@@ -89,11 +90,14 @@ export function ThanhTich() {
                             )}
                         </div>
                     )}
-                    <p role="status" className={`mt-2 min-h-6 text-label ${bao?.loi ? 'font-semibold text-danger' : ''}`}>
-                        {bao?.chu ?? ''}
-                    </p>
+                    {HIEN_XU && (
+                        <p role="status" className={`mt-2 min-h-6 text-label ${bao?.loi ? 'font-semibold text-danger' : ''}`}>
+                            {bao?.chu ?? ''}
+                        </p>
+                    )}
                 </section>
 
+                {HIEN_XU && (
                 <section aria-labelledby="tt-xu" className="mt-6 border-t border-line pt-6">
                     <h2 id="tt-xu" className="flex items-center gap-2 text-title font-bold">
                         <Coins size={20} aria-hidden="true" className="text-warning-ink" />
@@ -117,6 +121,7 @@ export function ThanhTich() {
                         </>
                     )}
                 </section>
+                )}
 
                 <section aria-labelledby="tt-huy-hieu" className="mt-6 border-t border-line pt-6">
                     <h2 id="tt-huy-hieu" className="text-title font-bold">
@@ -134,7 +139,7 @@ export function ThanhTich() {
                                         <p className="text-label text-ink-2">{chu.moTa}</p>
                                         <p className="text-label text-ink-2 tabular-nums">
                                             {co ? t('thanhTich.daNhan', { ngay: ngay(h.earned_at ?? 0) }) : `${so(h.have)}/${so(h.need)}`}
-                                            {` · ${t('thanhTich.thuong', { n: so(h.coins) })}`}
+                                            {HIEN_XU && ` · ${t('thanhTich.thuong', { n: so(h.coins) })}`}
                                         </p>
                                     </div>
                                 </li>

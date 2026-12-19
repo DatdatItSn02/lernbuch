@@ -7,6 +7,9 @@ import { renderApp } from '../../../test/render';
 import { CHO_KET_QUA, type KetQuaGui } from '../../lib/baiTap';
 import { datLaiChoTest, type LuotCham } from '../../lib/hangCho';
 
+// Đợt 11: xu đang ẩn (lib/xu.ts); file này kiểm nhánh bật để bật lại vẫn đúng
+vi.mock('../../lib/xu', () => ({ HIEN_XU: true }));
+
 const key = (k: string, doi: Partial<KeyboardEventInit> = {}) => fireEvent.keyDown(window, { key: k, ...doi });
 const where = () => screen.getByTestId('duong-dan').textContent;
 const lienKet = (ten: string | RegExp) => screen.getByRole('link', { name: ten }).getAttribute('href');

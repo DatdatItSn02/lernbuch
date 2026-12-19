@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { DauKhoa } from './Goi';
 import { CAC_CHE_DO, XU } from '../lib/hoc';
+import { HIEN_XU } from '../lib/xu';
 import { truyVan } from '../lib/noiDung';
 import { t } from '../i18n';
 import { coCheDo } from '../lib/goi';
@@ -26,7 +27,7 @@ export function ChonCheDo({ chuDe, nhan }: { chuDe?: string; nhan: string }) {
                                 {!coCheDo(toi, m) && <DauKhoa className="ml-1.5" />}
                             </span>
                             <span className="text-label text-ink-2">{t(`cheDoMoTa.${m}`)}</span>
-                            <span className="mt-auto text-label font-semibold tabular-nums text-tim">{t('cheDo.xu', { n: XU[m] })}</span>
+                            {HIEN_XU && <span className="mt-auto text-label font-semibold tabular-nums text-tim">{t('cheDo.xu', { n: XU[m] })}</span>}
                         </Link>
                     </li>
                 ))}

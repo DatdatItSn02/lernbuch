@@ -10,6 +10,7 @@ import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { coTabAi } from '../../lib/ai';
 import { laGiaoDienL } from '../../lib/giaoDien';
 import { XU } from '../../lib/hoc';
+import { HIEN_XU } from '../../lib/xu';
 import { XU_CAU, XU_DONG_TU, docCachCham, ghiCachCham, type BoBai, type CachCham, type Chuong, type DanhSachBaiTap } from '../../lib/baiTap';
 import { tenBai } from '../../lib/nguPhap';
 import { docCap, tenCap, truyVan } from '../../lib/noiDung';
@@ -97,7 +98,7 @@ function O({ to, Icon, ten, moTa, xu }: { to: string; Icon: LucideIcon; ten: str
             <Icon size={22} aria-hidden="true" className="text-ink-2" />
             <span className="font-bold">{ten}</span>
             <span className="text-label text-ink-2">{moTa}</span>
-            {xu !== undefined && (
+            {HIEN_XU && xu !== undefined && (
                 <span className="mt-auto flex items-center gap-1 text-label text-ink-2">
                     <Coins size={14} aria-hidden="true" />
                     {t('baiTap.xuMoiCau', { n: xu })}

@@ -145,6 +145,9 @@ describe('Chủ đề L: ô Học tiếp', () => {
         expect(o.getAttribute('aria-label')).toBe('Học tiếp: Guten Tag!, đã học 3/12 từ');
         expect(o.getAttribute('href')).toBe('/hoc?chu-de=o3');
         expect(within(o).getByText('Guten Tag!').getAttribute('lang')).toBe('de');
+        // Đợt 11: nền hộp tối ở cả hai bản (bản tối tim và nhan cùng một màu nên thanh chìm vào nền)
+        expect(o.className).toContain('bg-box');
+        expect(o.className).not.toContain('bg-tim');
     });
 
     it('không có chủ đề học dở thì chủ đề đầu chưa học từ nào', async () => {

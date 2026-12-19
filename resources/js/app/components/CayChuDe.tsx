@@ -1,4 +1,4 @@
-import { ChevronRight, Play } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { useId, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { DauKhoa } from './Goi';
@@ -79,18 +79,15 @@ function OHocTiep({ cd, to }: { cd: ChuDeNho; to: string }) {
             to={to}
             aria-label={t('chuDeL.hocTiepNhan', { ten, x: cd.learned_count, n: cd.card_count })}
             data-testid="o-hoc-tiep"
-            className="mt-4 flex max-w-2xl items-center gap-4 rounded-lg bg-tim p-4 text-on-tim transition-colors duration-200 hover:bg-tim-strong"
+            className="mt-4 flex max-w-2xl items-center gap-4 rounded-lg bg-box p-4 text-on-box transition-colors duration-200 hover:bg-box/90"
         >
             <span className="min-w-0 flex-1">
                 <span lang={sau ? 'de' : undefined} className="block text-title font-bold break-words">
                     {ten}
                 </span>
-                <span aria-hidden="true" className="mt-3 block h-1.5 overflow-hidden rounded-pill bg-on-tim/25">
+                <span aria-hidden="true" className="mt-3 block h-1.5 overflow-hidden rounded-pill bg-on-box/25">
                     <span className="block h-full rounded-pill bg-nhan" style={{ width: `${phanTram}%` }} />
                 </span>
-            </span>
-            <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-full bg-nhan text-on-nhan">
-                <Play size={20} fill="currentColor" className="ml-0.5" />
             </span>
         </Link>
     );

@@ -9,6 +9,7 @@ import { Sheet } from '../components/Shell';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
 import { InkSprig, Margin } from '../components/Vo';
 import { laGiaoDienL } from '../lib/giaoDien';
+import { HIEN_XU } from '../lib/xu';
 import { khiNhanLo } from '../lib/hangCho';
 import { soOnHomNay, type HomNayData } from '../lib/hoc';
 import { useApi } from '../lib/useApi';
@@ -62,10 +63,12 @@ function HomNayCu() {
                                     <Flame size={15} aria-hidden="true" className="text-pen" />
                                     {t('homNay.chuoi', { n: d.streak })}
                                 </span>
-                                <span className="inline-flex items-center gap-1">
-                                    <Coins size={15} aria-hidden="true" className="text-warning-ink" />
-                                    {t('homNay.xu', { n: so(d.coins) })}
-                                </span>
+                                {HIEN_XU && (
+                                    <span className="inline-flex items-center gap-1">
+                                        <Coins size={15} aria-hidden="true" className="text-warning-ink" />
+                                        {t('homNay.xu', { n: so(d.coins) })}
+                                    </span>
+                                )}
                                 <span className="sr-only">{`, ${t('homNay.xemThanhTich')}`}</span>
                             </Link>
                         </p>

@@ -4,6 +4,7 @@ import { KiemDapAn } from '../../components/ai/KiemDapAn';
 import { nenTuGiaiThich } from '../../components/ai/NutGiaiThichTu';
 import { useTaiKhoan } from '../../state/taiKhoan';
 import { Check, Coins, X } from 'lucide-react';
+import { HIEN_XU } from '../../lib/xu';
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { AudioButton } from '../../components/AudioButton';
@@ -522,13 +523,13 @@ function DongXu({ daGui }: { daGui: DaGui | null }) {
     if (!daGui) return <p className="mt-3 text-label text-ink-2">{t('chung.dangTai')}</p>;
     return (
         <>
-            {daGui.xu !== null && (
+            {HIEN_XU && daGui.xu !== null && (
                 <p className="mt-3 flex items-center gap-2 font-semibold">
                     <Coins size={20} aria-hidden="true" />
                     {t('lamBai.xu', { n: so(daGui.xu) })}
                 </p>
             )}
-            {daGui.quaNhanh && <p className="mt-1 text-label text-ink-2">{t('lamBai.quaNhanh')}</p>}
+            {HIEN_XU && daGui.quaNhanh && <p className="mt-1 text-label text-ink-2">{t('lamBai.quaNhanh')}</p>}
             {daGui.chuaGui && <p className="mt-1 text-label text-ink-2">{t('lamBai.chuaGui')}</p>}
             {daGui.loi && (
                 <p role="alert" className="mt-1 text-label font-semibold text-danger">

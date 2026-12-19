@@ -108,6 +108,13 @@ for (const theme of ['light', 'dark'] as const) {
 
         await page.goto('/app/chu-de');
         await expect(page.getByRole('group', { name: 'Nhóm' })).toBeVisible();
+        // Đợt 11: thanh tiến độ của ô Học tiếp khác màu nền ô (bản tối từng trùng màu)
+        const oTiep = page.getByTestId('o-hoc-tiep');
+        if ((await oTiep.count()) > 0) {
+            const nen = await oTiep.evaluate((e) => getComputedStyle(e).backgroundColor);
+            const thanh = await oTiep.locator('.bg-nhan').first().evaluate((e) => getComputedStyle(e).backgroundColor);
+            expect(thanh, 'màu thanh khác màu nền ô Học tiếp').not.toBe(nen);
+        }
         await kiemMan(page, 'chu-de');
         await chupDu(page, info, `l-chu-de-${duoi}`);
 

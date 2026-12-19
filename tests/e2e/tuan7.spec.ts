@@ -53,18 +53,11 @@ test('mục tiêu ngày, nhắc học, thành tích, chuỗi và huy hiệu', as
     await page.goto('/app/hom-nay');
     await expect(page.getByText('0/10 thẻ')).toBeVisible();
 
-    // (c) Thành tích: 400 xu, mua một lượt đóng băng
+    // (c) Thành tích: đợt 11 ẩn xu (lib/xu.ts): không có mục Xu, không có nút mua đóng băng; số lượt đóng băng vẫn hiện
     await page.goto('/app/thanh-tich');
-    await expect(page.getByText('Đang có 400 xu, đã nhận tổng cộng 400 xu.')).toBeVisible();
     await expect(page.getByText('Đang có 0/2 lượt')).toBeVisible();
-    await page.getByRole('button', { name: 'Mua 1 lượt (300 xu)' }).click();
-    await expect(page.getByText('Đã mua một lượt đóng băng.')).toBeVisible();
-    await expect(page.getByText('Đang có 1/2 lượt')).toBeVisible();
-    await expect(page.getByText('Đang có 100 xu, đã nhận tổng cộng 400 xu.')).toBeVisible();
-    await expect(page.getByRole('region', { name: 'Xu' }).getByRole('listitem').first()).toContainText('Đóng băng chuỗi');
-    await expect(page.getByRole('region', { name: 'Xu' }).getByRole('listitem').first()).toContainText('−300');
-    await expect(page.getByRole('button', { name: 'Mua 1 lượt (300 xu)' })).toBeDisabled();
-    await expect(page.getByText('Chưa đủ xu.')).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Xu' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /Mua 1 lượt/ })).toHaveCount(0);
     await kiem(page, info, 'thanh-tich');
 
     // (d) Học một phiên Flashcard, chấm 2 thẻ rồi thoát: chuỗi 1 ngày, huy hiệu Bước đầu tiên

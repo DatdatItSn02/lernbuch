@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { giaApi, toiMau, type Tuyen } from '../../test/fakeApi';
 import { homNayMau } from '../../test/noiDungGia';
 import { caiPushGia, goPushGia } from '../../test/pushGia';
@@ -14,6 +14,9 @@ import type { ThanhTich as DuLieu } from '../lib/thanhTich';
 import { defaultSettings, sanitizeSettings } from '../state/store';
 import { khacNhau } from '../state/taiKhoan';
 import { HomNay } from './HomNay';
+
+// Đợt 11: xu đang ẩn (lib/xu.ts); file này kiểm nhánh bật để bật lại vẫn đúng
+vi.mock('../lib/xu', () => ({ HIEN_XU: true }));
 
 // G3 tuần 7, mục tự kiểm 12 đến 14: mục tiêu ngày, Hôm nay, trang Thành tích, nhắc học ở Cài đặt.
 

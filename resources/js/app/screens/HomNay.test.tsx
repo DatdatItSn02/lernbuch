@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { giaApi, type LanGoi, type Tuyen } from '../../test/fakeApi';
 import { homNayMau } from '../../test/noiDungGia';
 import { renderAppCoTaiKhoan, renderWith } from '../../test/render';
@@ -12,6 +12,9 @@ import { datLaiChoTest, guiDi, themLuot } from '../lib/hangCho';
 import type { HomNayData } from '../lib/hoc';
 import { initialState } from '../state/store';
 import { HomNay } from './HomNay';
+
+// Đợt 11: xu đang ẩn (lib/xu.ts); file này kiểm nhánh bật để bật lại vẫn đúng
+vi.mock('../lib/xu', () => ({ HIEN_XU: true }));
 
 // Hôm nay đọc /api/v1/hom-nay: thứ Sáu 27/11/2026 theo múi giờ người học (máy chủ tính ngày).
 const mo = (doi: Partial<HomNayData> = {}, state = initialState(), them: Record<string, Tuyen> = {}): LanGoi[] => {
