@@ -33,7 +33,7 @@ function themTracNghiem(string $slugBo, int $soCau, array $doi = [], int $soLuaC
     for ($i = 0; $i < $soCau; $i++) {
         $ids[] = (int) DB::table('exercises')->insertGetId([...$dong, 'kind' => 'mc', 'prompt' => "Frage {$i}: Das ist ein ____.",
             'answers' => json_encode(['Haus']), 'choices' => json_encode($luaChon), 'hint' => 'Gợi ý', 'explanation' => 'Giải thích',
-            'extra' => '{}', 'sig' => "xtd-{$slugBo}-{$i}-".$soLuaChon.'-'.count($doi), 'sort' => 1000 + $i, ...$doi]);
+            'extra' => '{}', 'sig' => 'xtd-'.uniqid('', true), 'sort' => 1000 + $i, ...$doi]);
     }
 
     return $ids;
