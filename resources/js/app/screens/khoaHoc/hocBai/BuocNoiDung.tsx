@@ -3,8 +3,10 @@ import { VanBanMd } from "../../../components/VanBanMd";
 import {
     CAU_MOT_LUOT,
     duongLamBo,
+    type KetQuaBo,
     type KhoiKhoaHoc,
 } from "../../../lib/khoaHoc";
+import { duongOnSai, trangThaiTuKiem } from "../../../lib/hocBai";
 import { so, t } from "../../../i18n";
 import { NutLink } from "../../luyenTap/chung";
 
@@ -15,12 +17,14 @@ export function BuocNoiDung({
     trang,
     xong,
     ve,
+    kq,
 }: {
     khoi?: KhoiKhoaHoc;
     intro: string | null;
     trang: { ds: string[]; i: number } | null;
     xong: boolean;
     ve: string;
+    kq?: KetQuaBo;
 }) {
     if (!khoi) return intro ? <VanBanMd chu={intro} lang="de" /> : null;
     const body = trang ? trang.ds[trang.i] : khoi.body;
@@ -68,10 +72,42 @@ export function BuocNoiDung({
                     <p lang="de" className="font-bold">
                         {khoi.title_de}
                     </p>
-                    <p className="text-ink-2">
-                        {t("hocBai.soCau", { n: so(khoi.set.items) })} ·{" "}
-                        {xong ? t("hocBai.daLam") : t("hocBai.chuaLam")}
-                    </p>
+                    {!kq || kq.answered === 0 ? (
+                        <p className="text-ink-2">
+                            {t("hocBai.soCau", { n: so(khoi.set.items) })} ·{" "}
+                            {xong ? t("hocBai.daLam") : t("hocBai.chuaLam")}
+                        </p>
+                    ) : (
+                        <p className="text-ink-2">
+                            {t("hocBai.dung", {
+                                x: so(kq.correct),
+                                n: so(kq.scored),
+                            })}
+                            {kq.answered < kq.items &&
+                                ` · ${t("hocBai.daLamMotPhan", { a: so(kq.answered), m: so(kq.items) })}`}
+                        </p>
+                    )}
+                    {/* Lộ trình học đợt 3: bài tự kiểm có điểm đạt; nhãn bằng chữ, không chỉ màu */}
+                    {kq?.need !== undefined &&
+                        (trangThaiTuKiem(kq) === "chua-lam" ? (
+                            <p className="mt-1">
+                                {t("hocBai.canDat", {
+                                    need: so(kq.need),
+                                    n: so(kq.scored),
+                                })}
+                            </p>
+                        ) : (
+                            <p className="mt-1 font-bold">
+                                {kq.passed
+                                    ? t("hocBai.dat")
+                                    : t("hocBai.chuaDat", { need: so(kq.need) })}
+                            </p>
+                        ))}
+                    {kq && kq.wrong > 0 && (
+                        <NutLink to={duongOnSai([kq.slug], ve)} className="mt-3">
+                            {t("hocBai.onSai", { k: so(kq.wrong) })}
+                        </NutLink>
+                    )}
                     {khoi.set.items > CAU_MOT_LUOT && (
                         <NutLink
                             to={duongLamBo(

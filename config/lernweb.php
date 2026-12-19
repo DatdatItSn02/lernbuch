@@ -7,6 +7,9 @@
 return [
     'goc' => env('LERNWEB_GOC'),
 
+    // Lộ trình học đợt 3: phần trăm câu đúng (lần trả lời gần nhất của từng câu) để bài tự kiểm cuối chương đạt
+    'diem_dat' => 70,
+
     'mong_doi' => [
         'tu-vung' => ['doc' => 8495],
         'khoa-hoc' => [

@@ -5,7 +5,7 @@ import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { gomBuoc, maCuoi, nhomPhan, phanDangHoc, trangThaiPhan, type ChuongChiTiet } from '../../lib/khoaHoc';
 import { TEN_CAP } from '../../lib/noiDung';
-import { tenBuoc } from '../../lib/hocBai';
+import { duongOnSai, tenBuoc, tongKetQua, trangThaiTuKiem } from '../../lib/hocBai';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
 import { so, t, type Khoa } from '../../i18n';
@@ -48,6 +48,17 @@ function TaiChuong({ ma }: { ma: string }) {
     const hetChuong = dang === null && c.sections.some((p) => p.blocks.length > 0);
     const soBai = c.sections.filter((p) => p.kind === 'lesson').length;
     const cap = TEN_CAP[c.level] ?? String(c.level);
+    // Lộ trình học đợt 3: nhãn điểm đạt của bài tự kiểm, câu sai của cả chương
+    const sets = duLieu.meta.sets;
+    const kqChuong = tongKetQua(sets);
+    const nhanTuKiem = (p: (typeof c.sections)[number]) => {
+        if (p.kind !== 'selftest') return null;
+        const k = p.blocks.map((b) => sets?.[b.code]).find((x) => x?.need !== undefined);
+        const tt = trangThaiTuKiem(k);
+        if (!k || tt === 'khong') return null;
+        const so2 = { x: so(k.correct), n: so(k.scored), need: so(k.need ?? 0) };
+        return tt === 'dat' ? t('hocBai.datNgan', so2) : tt === 'chua-dat' ? t('hocBai.chuaDatNgan', so2) : t('hocBai.canDatNgan', so2);
+    };
     // Nhãn chấm (chữ cái bài, không thì số thứ tự) và chỗ bắt đầu mỗi giai đoạn, tính trước khi vẽ
     const nhanPhan: string[] = [];
     const dauNhomPhan: boolean[] = [];
@@ -117,6 +128,7 @@ function TaiChuong({ ma }: { ma: string }) {
                                             {p.title_de}
                                         </p>
                                         {p.title_en && <p className="text-label text-ink-2">{p.title_en}</p>}
+                                        {nhanTuKiem(p) && <p className="text-label font-semibold">{nhanTuKiem(p)}</p>}
                                     </div>
                                     {buoc.length > 0 && (
                                         <div
@@ -151,7 +163,7 @@ function TaiChuong({ ma }: { ma: string }) {
                                             {ten}
                                         </span>
                                         <span className="block text-label text-ink-2">
-                                            {[p.title_en, t(`khoaHoc.loaiPhan.${p.kind}`)].filter(Boolean).join(' · ')}
+                                            {[p.title_en, t(`khoaHoc.loaiPhan.${p.kind}`), nhanTuKiem(p)].filter(Boolean).join(' · ')}
                                         </span>
                                     </span>
                                     {trang === 'xong' && <span className="shrink-0 text-label font-semibold">{t('khoaHoc.daXong')}</span>}
@@ -174,6 +186,11 @@ function TaiChuong({ ma }: { ma: string }) {
                 })}
             </ol>
 
+            {kqChuong.wrong > 0 && (
+                <div className="mx-5 mb-4 md:mx-8">
+                    <NutLink to={duongOnSai(kqChuong.slugSai, `/khoa-hoc/${c.code}`)}>{t('hocBai.onSaiChuong', { k: so(kqChuong.wrong) })}</NutLink>
+                </div>
+            )}
             {(after || hetChuong) && (
                 <section aria-label={t('khoaHoc.sauChuong')} className="mx-5 mb-5 rounded-lg border border-dashed border-line-strong p-4 md:mx-8">
                     {hetChuong && <p className="mb-2 font-semibold">{t('khoaHoc.chuongXong')}</p>}

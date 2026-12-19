@@ -10,6 +10,7 @@ use App\Support\LuyenTap\NguPhap;
 use App\Support\Nghe\BaiNghe;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use stdClass;
 
 /**
@@ -233,6 +234,19 @@ final class KhoaHocChuong
             abort(404);
         }
 
+        // Lộ trình học đợt 3: khối có bộ của bài tự kiểm chỉ thành xong khi đạt, không đánh dấu tay được
+        if ($khoi !== null && $xong && $p->kind === 'selftest') {
+            $boId = DB::table('course_blocks')->whereIn('id', $ids)->value('exercise_set_id');
+
+            if ($boId !== null) {
+                $tk = BaiTap::thongKeBo($u, [(int) $boId])[(int) $boId] ?? null;
+
+                if ($tk === null || ! self::dat($tk)) {
+                    throw ValidationException::withMessages(['block' => __('api.chua_dat')]);
+                }
+            }
+        }
+
         if (KhachXemThu::la($u)) {
             return [];
         }
@@ -257,13 +271,114 @@ final class KhoaHocChuong
             return;
         }
 
-        $dong = DB::table('course_blocks')->where('exercise_set_id', $boId)->whereNull('deleted_at')->get(['id', 'chapter_id']);
+        // Lộ trình học đợt 3: khối của bài tự kiểm theo luật đạt (xetTuKiem), không theo lượt
+        $dong = DB::table('course_blocks')->join('course_sections', 'course_sections.id', '=', 'course_blocks.section_id')
+            ->where('course_blocks.exercise_set_id', $boId)->whereNull('course_blocks.deleted_at')->where('course_sections.kind', '<>', 'selftest')
+            ->get(['course_blocks.id', 'course_blocks.chapter_id']);
 
         if ($dong->isNotEmpty()) {
             DB::table('user_block_progress')->insertOrIgnore($dong->map(fn ($k) => [
                 'user_id' => $u->id, 'block_id' => (int) $k->id, 'chapter_id' => (int) $k->chapter_id, 'done_at' => $luc,
             ])->all());
         }
+    }
+
+    /**
+     * Lộ trình học đợt 3: sau khi chấm câu của các bộ $boIds, khối của bài tự kiểm dùng bộ đã đạt thì thành xong (đã xong thì giữ).
+     *
+     * @param  list<int>  $boIds
+     */
+    public static function xetTuKiem(User $u, array $boIds, int $luc): void
+    {
+        if ($boIds === [] || KhachXemThu::la($u)) {
+            return;
+        }
+
+        $dong = self::khoiTuKiem()->whereIn('course_blocks.exercise_set_id', $boIds)
+            ->get(['course_blocks.id', 'course_blocks.chapter_id', 'course_blocks.exercise_set_id']);
+
+        if ($dong->isEmpty()) {
+            return;
+        }
+
+        $tk = BaiTap::thongKeBo($u, $dong->pluck('exercise_set_id')->map(fn ($v) => (int) $v)->unique()->values()->all());
+        $dat = $dong->filter(fn ($k) => isset($tk[(int) $k->exercise_set_id]) && self::dat($tk[(int) $k->exercise_set_id]));
+
+        if ($dat->isNotEmpty()) {
+            DB::table('user_block_progress')->insertOrIgnore($dat->map(fn ($k) => [
+                'user_id' => $u->id, 'block_id' => (int) $k->id, 'chapter_id' => (int) $k->chapter_id, 'done_at' => $luc,
+            ])->values()->all());
+        }
+    }
+
+    /** Lộ trình học đợt 3: số câu cần đúng để đạt (config lernweb.diem_dat phần trăm, ít nhất 1). */
+    public static function canDat(int $scored): int
+    {
+        return max(1, (int) ceil($scored * (int) config('lernweb.diem_dat', 70) / 100));
+    }
+
+    /**
+     * Lộ trình học đợt 3: bộ đạt khi số câu đúng đủ mức; bộ không có câu tính điểm thì đạt khi đã trả lời mọi câu.
+     *
+     * @param  array{items: int, scored: int, answered: int, correct: int, wrong?: int}  $tk
+     */
+    public static function dat(array $tk): bool
+    {
+        return $tk['scored'] === 0 ? $tk['items'] > 0 && $tk['answered'] >= $tk['items'] : $tk['correct'] >= self::canDat($tk['scored']);
+    }
+
+    /**
+     * Lộ trình học đợt 3: kết quả theo mã khối cho các khối có bộ của chương (hoặc một phần). Khối của bài tự kiểm có thêm need, passed.
+     *
+     * @return array<string, array{slug: string, items: int, scored: int, answered: int, correct: int, wrong: int, need?: int, passed?: bool}>
+     */
+    public static function ketQuaBo(User $u, int $chuongId, ?int $phanId = null): array
+    {
+        $q = DB::table('course_blocks')->join('course_sections', 'course_sections.id', '=', 'course_blocks.section_id')
+            ->where('course_blocks.chapter_id', $chuongId)->whereNull('course_blocks.deleted_at')->whereNotNull('course_blocks.exercise_set_id');
+
+        if ($phanId !== null) {
+            $q->where('course_blocks.section_id', $phanId);
+        }
+
+        $khoi = $q->orderBy('course_blocks.sort')->orderBy('course_blocks.id')
+            ->get(['course_blocks.code', 'course_blocks.exercise_set_id', 'course_sections.kind']);
+
+        if ($khoi->isEmpty()) {
+            return [];
+        }
+
+        $boIds = $khoi->pluck('exercise_set_id')->map(fn ($v) => (int) $v)->unique()->values()->all();
+        $bo = BaiTap::cacBo()->whereIn('id', $boIds)->get(['id', 'slug', 'item_count'])->keyBy('id');
+        $tk = BaiTap::thongKeBo($u, $boIds);
+        $ra = [];
+
+        foreach ($khoi as $k) {
+            $id = (int) $k->exercise_set_id;
+
+            if (! isset($bo[$id])) {
+                continue;
+            }
+
+            $so = $tk[$id] ?? ['items' => (int) $bo[$id]->item_count, 'scored' => (int) $bo[$id]->item_count, 'answered' => 0, 'correct' => 0, 'wrong' => 0];
+            $dong = ['slug' => (string) $bo[$id]->slug, ...$so];
+
+            if ($k->kind === 'selftest') {
+                $dong['need'] = self::canDat($so['scored']);
+                $dong['passed'] = self::dat($so);
+            }
+
+            $ra[(string) $k->code] = $dong;
+        }
+
+        return $ra;
+    }
+
+    /** Khối có bộ, chưa xoá, nằm trong phần bài tự kiểm. */
+    private static function khoiTuKiem(): Builder
+    {
+        return DB::table('course_blocks')->join('course_sections', 'course_sections.id', '=', 'course_blocks.section_id')
+            ->whereNull('course_blocks.deleted_at')->whereNotNull('course_blocks.exercise_set_id')->where('course_sections.kind', 'selftest');
     }
 
     /**

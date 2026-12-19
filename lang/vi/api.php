@@ -90,4 +90,6 @@ return [
     'ma_het_luot' => 'Mã giảm giá đã hết lượt dùng.',
     'ma_qua_lon' => 'Mã này giảm quá giá của gói. Chọn gói khác.',
     'da_dung_thu' => 'Tài khoản này đã dùng thử hoặc đã có gói Premium.',
+    // Lộ trình học đợt 3
+    'chua_dat' => 'Bài tự kiểm chưa đạt: làm bài để đạt điểm.',
 ];

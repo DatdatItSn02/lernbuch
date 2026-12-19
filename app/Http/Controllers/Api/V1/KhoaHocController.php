@@ -33,7 +33,11 @@ class KhoaHocController extends Controller
         $user = $this->nguoiDung($request);
         $c = $this->chuong($request, $ma);
 
-        return response()->json(['data' => KhoaHocChuong::chuong($c), 'meta' => ['done' => KhoaHocChuong::daXong($user, (int) $c->id), ...KhoaHocChuong::viTri($c)]]);
+        return response()->json(['data' => KhoaHocChuong::chuong($c), 'meta' => [
+            'done' => KhoaHocChuong::daXong($user, (int) $c->id), ...KhoaHocChuong::viTri($c),
+            // Lộ trình học đợt 3: kết quả các bộ của chương theo mã khối
+            'sets' => (object) KhoaHocChuong::ketQuaBo($user, (int) $c->id),
+        ]]);
     }
 
     public function phan(Request $request, string $ma, string $phan): JsonResponse
@@ -42,7 +46,10 @@ class KhoaHocController extends Controller
         $c = $this->chuong($request, $ma);
         $p = KhoaHocChuong::timPhan($c, $phan) ?? abort(404);
 
-        return response()->json(['data' => KhoaHocChuong::phan($c, $p), 'meta' => ['done' => KhoaHocChuong::daXong($user, (int) $c->id)]]);
+        return response()->json(['data' => KhoaHocChuong::phan($c, $p), 'meta' => [
+            'done' => KhoaHocChuong::daXong($user, (int) $c->id),
+            'sets' => (object) KhoaHocChuong::ketQuaBo($user, (int) $c->id, (int) $p->id),
+        ]]);
     }
 
     public function xong(Request $request, string $ma, string $phan): JsonResponse

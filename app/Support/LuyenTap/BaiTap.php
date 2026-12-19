@@ -382,6 +382,44 @@ final class BaiTap
             ->where('s.wrong_count', '>', 0)->where('s.correct_streak', '<', self::DA_THUOC)->whereNull('s.dismissed_at');
     }
 
+    /**
+     * Lộ trình học đợt 3: thống kê theo bộ của một người, tính trên lần trả lời gần nhất của từng câu. items: số câu đang xuất bản;
+     * scored: câu tính điểm (trừ câu mở); answered: câu đã trả lời; correct: câu tính điểm lần gần nhất đúng; wrong: câu đang trong
+     * sổ tay câu sai. Khách xem thử: rỗng.
+     *
+     * @param  list<int>  $boIds
+     * @return array<int, array{items: int, scored: int, answered: int, correct: int, wrong: int}>
+     */
+    public static function thongKeBo(User $user, array $boIds): array
+    {
+        if ($boIds === [] || KhachXemThu::la($user)) {
+            return [];
+        }
+
+        $dong = self::cacCau()
+            ->leftJoin('user_exercise_stats as s', fn (JoinClause $j) => $j->on('s.exercise_id', '=', 'exercises.id')->where('s.user_id', '=', $user->id))
+            ->whereIn('exercise_sets.id', $boIds)
+            ->groupBy('exercise_sets.id')
+            ->selectRaw(
+                "exercise_sets.id as bo, COUNT(*) as items, SUM(CASE WHEN exercises.kind <> 'open' THEN 1 ELSE 0 END) as scored,
+                SUM(CASE WHEN s.exercise_id IS NOT NULL THEN 1 ELSE 0 END) as answered,
+                SUM(CASE WHEN exercises.kind <> 'open' AND s.last_correct = 1 THEN 1 ELSE 0 END) as correct,
+                SUM(CASE WHEN s.wrong_count > 0 AND s.correct_streak < ? AND s.dismissed_at IS NULL THEN 1 ELSE 0 END) as wrong",
+                [self::DA_THUOC],
+            )
+            ->get();
+        $ra = [];
+
+        foreach ($dong as $d) {
+            $ra[(int) $d->bo] = [
+                'items' => (int) $d->items, 'scored' => (int) $d->scored, 'answered' => (int) $d->answered,
+                'correct' => (int) $d->correct, 'wrong' => (int) $d->wrong,
+            ];
+        }
+
+        return $ra;
+    }
+
     public static function demCauSai(User $user): int
     {
         return self::locCauSai($user)->count();
@@ -676,6 +714,10 @@ final class BaiTap
 
             if (! $dongTu) {
                 self::ghiThongKeCau($user->id, $cham, $xong);
+                // Lộ trình học đợt 3: bài tự kiểm thành xong khi đạt (tính cả lượt ôn câu sai không có bộ)
+                $boCuaCau = DB::table('exercises')->whereIn('id', array_column($cham, 'id'))->distinct()->pluck('set_id')
+                    ->map(fn ($v) => (int) $v)->values()->all();
+                KhoaHocChuong::xetTuKiem($user, $boCuaCau, $xong);
             }
 
             if ($xu > 0) {

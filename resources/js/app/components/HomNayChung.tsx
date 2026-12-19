@@ -225,7 +225,7 @@ export function ThemHomNay({ d }: { d: HomNayData }) {
     if (d.course) {
         const tiep = d.course.next;
         dong.push(
-            <Link to={tiep ? `/khoa-hoc/${tiep.chapter}/${tiep.section}` : '/khoa-hoc'} className={link}>
+            <Link to={tiep ? `/khoa-hoc/${tiep.chapter}/${tiep.section}/hoc` : '/khoa-hoc'} className={link}>
                 {tiep ? t('khoaHoc.hocTiepDong', { ma: tiep.chapter, ten: tiep.title_de }) : t('khoaHoc.batDau')}
             </Link>,
         );

@@ -27,6 +27,9 @@ export type LoaiPhan = 'overview' | 'lesson' | 'pronunciation' | 'culture' | 'sk
 
 type DauPhan = { code: string; kind: LoaiPhan; lesson_code: string | null; title_de: string; title_en: string | null };
 
+/** Lộ trình học đợt 3: kết quả một bộ của khối (lần trả lời gần nhất của từng câu); need, passed chỉ có ở bài tự kiểm. */
+export type KetQuaBo = { slug: string; items: number; scored: number; answered: number; correct: number; wrong: number; need?: number; passed?: boolean };
+
 export type ChuongChiTiet = {
     data: Omit<ChuongTomTat, 'routes' | 'blocks' | 'locked'> & {
         grammar: string[];
@@ -39,6 +42,7 @@ export type ChuongChiTiet = {
         done: string[];
         position: { index: number; total: number; stage: number; stages: number };
         after: { code: string; title_de: string } | null;
+        sets?: Record<string, KetQuaBo>;
     };
 };
 
@@ -66,7 +70,7 @@ export type PhanChiTiet = {
         prev: PhanLienKe;
         next: PhanLienKe;
     };
-    meta: { done: string[] };
+    meta: { done: string[]; sets?: Record<string, KetQuaBo> };
 };
 
 /** Số câu tối đa một lượt làm bài (BaiTap::N_TOI_DA). */

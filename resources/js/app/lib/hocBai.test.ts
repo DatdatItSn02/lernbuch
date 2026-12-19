@@ -10,8 +10,11 @@ import {
     tachHoiThoai,
     tachTrang,
     tachTuVung,
+    duongOnSai,
+    tongKetQua,
+    trangThaiTuKiem,
 } from "./hocBai";
-import type { KhoiKhoaHoc } from "./khoaHoc";
+import type { KetQuaBo, KhoiKhoaHoc } from "./khoaHoc";
 
 const khoi = (code: string, kind: string): KhoiKhoaHoc => ({
     code,
@@ -164,5 +167,35 @@ describe("cacBuoc, buocMacDinh, docBuoc", () => {
         expect(docBuoc("0", 4)).toBeNull();
         expect(docBuoc("abc", 4)).toBeNull();
         expect(docBuoc("2.5", 4)).toBeNull();
+    });
+});
+
+// Lộ trình học đợt 3
+describe("duongOnSai, tongKetQua, trangThaiTuKiem", () => {
+    const bo = (doi: Partial<KetQuaBo>): KetQuaBo => ({ slug: "b", items: 5, scored: 5, answered: 5, correct: 3, wrong: 2, ...doi });
+    it("đường ôn câu sai: nhiều bộ, mã hoá", () => {
+        const u = new URL(duongOnSai(["lw-a", "lw b"], "/khoa-hoc/K01/S01/hoc?b=xong"), "http://x");
+        expect(u.pathname).toBe("/bai-tap/lam");
+        expect(u.searchParams.get("bo")).toBe("lw-a,lw b");
+        expect(u.searchParams.get("on")).toBe("1");
+        expect(u.searchParams.get("ve")).toBe("/khoa-hoc/K01/S01/hoc?b=xong");
+    });
+    it("tổng: bỏ bộ chưa làm, lọc theo mã, slug sai không trùng", () => {
+        const sets = {
+            A: bo({ slug: "s1" }),
+            B: bo({ slug: "s1", correct: 1, wrong: 1 }),
+            C: bo({ slug: "s3", answered: 0, correct: 0, wrong: 0 }),
+            D: bo({ slug: "s4", wrong: 0, correct: 5 }),
+        };
+        expect(tongKetQua(sets)).toEqual({ correct: 9, scored: 15, wrong: 3, slugSai: ["s1"] });
+        expect(tongKetQua(sets, ["D"])).toEqual({ correct: 5, scored: 5, wrong: 0, slugSai: [] });
+        expect(tongKetQua(undefined)).toEqual({ correct: 0, scored: 0, wrong: 0, slugSai: [] });
+    });
+    it("trạng thái tự kiểm bốn nhánh", () => {
+        expect(trangThaiTuKiem(undefined)).toBe("khong");
+        expect(trangThaiTuKiem(bo({}))).toBe("khong");
+        expect(trangThaiTuKiem(bo({ need: 4, passed: false, answered: 0 }))).toBe("chua-lam");
+        expect(trangThaiTuKiem(bo({ need: 4, passed: false }))).toBe("chua-dat");
+        expect(trangThaiTuKiem(bo({ need: 3, passed: true }))).toBe("dat");
     });
 });

@@ -90,4 +90,6 @@ return [
     'ma_het_luot' => 'This discount code has been used up.',
     'ma_qua_lon' => 'This code exceeds the price of this plan. Choose another plan.',
     'da_dung_thu' => 'This account has already had a trial or a Premium plan.',
+    // Lộ trình học đợt 3
+    'chua_dat' => 'Self-check not passed yet: do the exercises to pass.',
 ];

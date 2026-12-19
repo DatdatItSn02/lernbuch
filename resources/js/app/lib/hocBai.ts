@@ -1,6 +1,6 @@
 // Lộ trình học đợt 2: trình học từng bước (docs/viec-lo-trinh-hoc-dot-2.md mục 1, 3). Hàm thuần.
 import { t, type Khoa } from "../i18n";
-import type { KhoiKhoaHoc, PhanChiTiet } from "./khoaHoc";
+import type { KetQuaBo, KhoiKhoaHoc, PhanChiTiet } from "./khoaHoc";
 
 const LOAI_BUOC = [
     "goals",
@@ -190,4 +190,32 @@ export function chuDoc(de: string): string {
         .replace(/,\s*(?:¨-?|-)[A-Za-zÄÖÜäöüß]*\.?\s*$/, "")
         .replace(/\s+/g, " ")
         .trim();
+}
+
+/** Lộ trình học đợt 3: làm lại các câu đang sai của các bộ (trình làm bài sẵn có, ?on=1). */
+export function duongOnSai(slugs: string[], ve: string): string {
+    return `/bai-tap/lam?bo=${slugs.map(encodeURIComponent).join(',')}&on=1&n=60&ve=${encodeURIComponent(ve)}`;
+}
+
+/** Cộng kết quả các bộ đã làm (answered > 0), lọc theo mã khối nếu có; slugSai: bộ còn câu sai. */
+export function tongKetQua(
+    sets: Record<string, KetQuaBo> | undefined,
+    codes?: string[],
+): { correct: number; scored: number; wrong: number; slugSai: string[] } {
+    const kq = { correct: 0, scored: 0, wrong: 0, slugSai: [] as string[] };
+    for (const [ma, b] of Object.entries(sets ?? {})) {
+        if ((codes && !codes.includes(ma)) || b.answered === 0) continue;
+        kq.correct += b.correct;
+        kq.scored += b.scored;
+        kq.wrong += b.wrong;
+        if (b.wrong > 0 && !kq.slugSai.includes(b.slug)) kq.slugSai.push(b.slug);
+    }
+    return kq;
+}
+
+/** Trạng thái của bài tự kiểm: khong (không phải bài tự kiểm), chua-lam, chua-dat, dat. */
+export function trangThaiTuKiem(k: KetQuaBo | undefined): 'khong' | 'chua-lam' | 'chua-dat' | 'dat' {
+    if (!k || k.need === undefined) return 'khong';
+    if (k.passed) return 'dat';
+    return k.answered === 0 ? 'chua-lam' : 'chua-dat';
 }

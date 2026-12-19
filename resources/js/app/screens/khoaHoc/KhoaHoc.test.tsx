@@ -470,6 +470,70 @@ describe('Dòng khoá học ở Hôm nay', () => {
         expect(screen.getByRole('link', { name: 'Khoá học theo chương A1–C2' }).getAttribute('href')).toBe('/khoa-hoc');
         unmount();
         ve({ next: { chapter: 'K03', section: 'S01', title_de: 'Im Klassenzimmer', title_en: null } });
-        expect(screen.getByRole('link', { name: 'Khoá học: học tiếp K03 · Im Klassenzimmer' }).getAttribute('href')).toBe('/khoa-hoc/K03/S01');
+        expect(screen.getByRole('link', { name: 'Khoá học: học tiếp K03 · Im Klassenzimmer' }).getAttribute('href')).toBe('/khoa-hoc/K03/S01/hoc');
+    });
+});
+
+// Lộ trình học đợt 3: nhãn điểm đạt của bài tự kiểm, ôn câu sai của chương, trang cả bài không đánh dấu tay bài tự kiểm chưa đạt
+describe('Điểm đạt và câu sai (lộ trình học đợt 3)', () => {
+    const kq = (slug: string, doi: Record<string, unknown> = {}) => ({ slug, items: 5, scored: 5, answered: 0, correct: 0, wrong: 0, ...doi });
+    const coTuKiem = (tk: Record<string, unknown>, them: Record<string, unknown> = {}): ChuongChiTiet => ({
+        ...chiTiet,
+        data: {
+            ...chiTiet.data,
+            sections: [
+                ...chiTiet.data.sections,
+                { code: 'K01.S07', kind: 'selftest', lesson_code: null, title_de: 'Selbsttest', title_en: 'Self-check', blocks: [{ code: 'K01.S07.B00', kind: 'exercises', title_de: 'T1', title_en: null }] },
+            ],
+        },
+        meta: { ...chiTiet.meta, sets: { 'K01.S07.B00': kq('lw-st', { scored: 19, items: 19, need: 14, passed: false, ...tk }), ...them } as ChuongChiTiet['meta']['sets'] },
+    });
+
+    it('ba trạng thái nhãn tự kiểm ở trang chương', async () => {
+        const ca: [Record<string, unknown>, RegExp][] = [
+            [{}, /Cần đúng 14\/19/],
+            [{ answered: 19, correct: 10 }, /Chưa đạt 10\/19/],
+            [{ answered: 19, correct: 15, passed: true }, /Đạt 15\/19/],
+        ];
+        for (const [tk, chu] of ca) {
+            mo({ 'GET /api/v1/khoa-hoc/K01': () => ({ json: coTuKiem(tk) }) });
+            const { unmount } = renderAppCoTaiKhoan('/khoa-hoc/K01');
+            await screen.findByRole('heading', { level: 1, name: 'Hallo!' });
+            expect(screen.getByText(chu)).toBeTruthy();
+            unmount();
+        }
+    });
+
+    it('nút ôn câu sai của chương gom các bộ có câu sai; không có câu sai thì không có nút', async () => {
+        mo({
+            'GET /api/v1/khoa-hoc/K01': () => ({
+                json: coTuKiem({ answered: 19, correct: 10, wrong: 9 }, { 'K01.S01.B01': kq('lw-b01', { answered: 5, correct: 3, wrong: 2 }) }),
+            }),
+        });
+        const { unmount } = renderAppCoTaiKhoan('/khoa-hoc/K01');
+        const u = new URL((await screen.findByRole('link', { name: 'Ôn 11 câu sai của chương' })).getAttribute('href') ?? '', 'http://x');
+        expect(u.searchParams.get('bo')).toBe('lw-st,lw-b01');
+        expect(u.searchParams.get('on')).toBe('1');
+        expect(u.searchParams.get('ve')).toBe('/khoa-hoc/K01');
+        unmount();
+
+        mo({ 'GET /api/v1/khoa-hoc/K01': () => ({ json: coTuKiem({}) }) });
+        renderAppCoTaiKhoan('/khoa-hoc/K01');
+        await screen.findByRole('heading', { level: 1, name: 'Hallo!' });
+        expect(screen.queryByRole('link', { name: /câu sai của chương/ })).toBeNull();
+    });
+
+    it('trang cả bài: khối tự kiểm chưa đạt không có nút đánh dấu; khối thường vẫn có', async () => {
+        const p = phan();
+        mo({
+            'GET /api/v1/khoa-hoc/K01/S01': () => ({
+                json: { ...p, meta: { done: [], sets: { 'K01.S01.B02': kq('lw-k01-s01-b02', { items: 73, scored: 73, answered: 73, correct: 20, need: 52, passed: false }) } } },
+            }),
+        });
+        renderAppCoTaiKhoan('/khoa-hoc/K01/S01');
+        const khoi = await screen.findByRole('region', { name: /Übungen/ });
+        expect(within(khoi).queryByRole('button', { name: 'Đánh dấu xong' })).toBeNull();
+        expect(within(khoi).getByText('Chưa đạt 20/73')).toBeTruthy();
+        expect(within(screen.getByRole('region', { name: /Lernziele/ })).getByRole('button', { name: 'Đánh dấu xong' })).toBeTruthy();
     });
 });

@@ -115,3 +115,49 @@ test('Học tiếp vào trình học, đi từng bước tới Xong bài; bướ
 
     expect(loi).toEqual([]);
 });
+
+// Lộ trình học đợt 3: bài tự kiểm K01/S06 (một câu gap, đáp án "bist") có điểm đạt; sai thì "Chưa đạt", ôn câu sai đúng thì "Đạt".
+test('bài tự kiểm: trả lời sai thì chưa đạt, ôn câu sai đúng thì đạt; trang chương hiện Đạt 1/1', async ({ page }, info) => {
+    const loi = ghiLoi(page);
+    await dangNhap(page, emailHoc(info.project.name, 46));
+
+    const lamMotCau = async (lanDau: string) => {
+        const o = page.getByRole('textbox', { name: 'Câu trả lời' });
+        const nop = page.waitForResponse((r) => r.url().includes('/api/v1/bai-tap/ket-qua') && r.ok());
+        await o.fill(lanDau);
+        await o.press('Enter');
+        await page.keyboard.press('Enter');
+        // Sai lần đầu thì câu quay lại cuối lượt: trả lời đúng để kết thúc (máy chủ ghi lần trả lời đầu)
+        if (lanDau !== 'bist') {
+            await o.fill('bist');
+            await o.press('Enter');
+            await page.keyboard.press('Enter');
+        }
+        await nop;
+    };
+
+    await page.goto('/app/khoa-hoc/K01/S06/hoc');
+    await expect(h1(page)).toBeVisible();
+    if (await page.getByRole('button', { name: 'Tiếp: Bài tập' }).isVisible()) await page.getByRole('button', { name: 'Tiếp: Bài tập' }).click();
+    const buoc = page.url();
+    await expect(page.getByText('Cần đúng 1 trên 1 câu để đạt.')).toBeVisible();
+    await page.getByRole('link', { name: 'Làm bài (1 câu)' }).click();
+    await lamMotCau('falsch');
+
+    await page.goto(buoc);
+    await expect(page.getByText('Chưa đạt: cần đúng 1 câu')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Làm lại' })).toBeVisible();
+    await kiem(page, info, 'tu-kiem-chua-dat');
+
+    await page.getByRole('link', { name: 'Ôn 1 câu sai' }).click();
+    await expect(page).toHaveURL(/\/app\/bai-tap\/lam\?.*on=1/);
+    await lamMotCau('bist');
+
+    await page.goto(buoc);
+    await expect(page.getByText('Đạt', { exact: true })).toBeVisible();
+    await expect(page.getByText('Đã làm xong').first()).toBeVisible();
+
+    await page.goto('/app/khoa-hoc/K01');
+    await expect(page.getByText(/Đạt 1\/1/)).toBeVisible();
+    expect(loi).toEqual([]);
+});

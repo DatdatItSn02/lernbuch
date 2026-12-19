@@ -17,6 +17,7 @@ import {
     danhDauKhoi,
     duongLamBo,
     maCuoi,
+    type KetQuaBo,
     type PhanChiTiet,
 } from "../../../lib/khoaHoc";
 import { useApi } from "../../../lib/useApi";
@@ -63,6 +64,7 @@ function TaiBai({ chuong, phan }: { chuong: string; phan: string }) {
             p={p}
             xong={new Set(xongMoi ?? duLieu.meta.done)}
             datXong={datXong}
+            sets={duLieu.meta.sets}
         />
     );
 }
@@ -73,11 +75,13 @@ function TrinhHoc({
     p,
     xong,
     datXong,
+    sets,
 }: {
     chuong: string;
     phan: string;
     p: PhanChiTiet["data"];
     xong: Set<string>;
+    sets?: Record<string, KetQuaBo>;
     datXong: (d: string[]) => void;
 }) {
     const navigate = useNavigate();
@@ -164,6 +168,7 @@ function TrinhHoc({
             ].join(" · ");
 
     const khoi = b?.khoi;
+    const kq = khoi ? sets?.[khoi.code] : undefined;
     const tuVung = khoi?.kind === "vocab" ? tachTuVung(khoi.body) : null;
     const hoiThoai = khoi?.kind === "dialog" ? tachHoiThoai(khoi.body) : null;
     const trangNP =
@@ -275,6 +280,7 @@ function TrinhHoc({
                             buoc={buoc}
                             xong={xong}
                             toiBuoc={toiBuoc}
+                            sets={sets}
                         />
                     ) : tuVung && khoi ? (
                         <BuocTuVung
@@ -292,6 +298,7 @@ function TrinhHoc({
                             trang={trangNP ? { ds: trangNP, i: trang } : null}
                             xong={khoi ? xong.has(khoi.code) : false}
                             ve={toiBuoc(vi)}
+                            kq={kq}
                         />
                     )}
                 </div>
@@ -345,14 +352,17 @@ function TrinhHoc({
                                         )}
                                         className="flex-1"
                                     >
-                                        {t("khoaHoc.lamBai", {
-                                            n: so(
-                                                Math.min(
-                                                    khoi.set.items,
-                                                    CAU_MOT_LUOT,
-                                                ),
-                                            ),
-                                        })}
+                                        {/* Lộ trình học đợt 3: bài tự kiểm đã làm mà chưa đạt thì nút chính là Làm lại */}
+                                        {kq && kq.need !== undefined && kq.answered > 0
+                                            ? t("hocBai.lamLai")
+                                            : t("khoaHoc.lamBai", {
+                                                  n: so(
+                                                      Math.min(
+                                                          khoi.set.items,
+                                                          CAU_MOT_LUOT,
+                                                      ),
+                                                  ),
+                                              })}
                                     </NutLink>
                                 </>
                             ) : (

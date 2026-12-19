@@ -1,4 +1,4 @@
-# Lộ trình học đợt 3: kết quả bài tập, điểm đạt của bài tự kiểm, ôn câu sai
+# Lộ trình học đợt 3: kết quả bài tập, điểm đạt của bài tự kiểm, ôn câu sai ✅
 
 Viết 19/12/2026 cho Opus. Lộ trình: `docs/lo-trinh-hoc.md`. Nhánh `work/lo-trinh-hoc` (đợt 1, 1c, 2 đã xong trên nhánh, CI xanh ở `e9d3dabc`, chưa lên `main`).
 
@@ -152,4 +152,12 @@ Test cũ có thể vỡ: ca nào đánh dấu tay khối tự kiểm qua API, ho
 
 ## Ghi chú khi làm
 
-(Opus ghi ở đây những chỗ làm khác file này và lý do.)
+(Opus, 19/12)
+
+- `danhDau` của khách xem thử ở khối tự kiểm cũng trả 422 (thống kê của khách rỗng nên không bao giờ đạt); khách không ghi gì nên không ảnh hưởng.
+- `ketQuaBo`: bộ không có dòng thống kê (khách, hay bộ không còn câu xuất bản) lấy `items` = `scored` = `item_count`.
+- Trang chương: nhãn tự kiểm nằm trong dòng phụ của phần (hoặc dưới tên bài ở thẻ đang học); nút "Ôn câu sai của chương" đặt ngay trên ô "Sau chương này".
+- Màn Xong bài: link "Làm lại" của bài tự kiểm chưa đạt trỏ bước của khối đó (`?b=<n>`), không mở thẳng trình làm bài.
+- Sau khi đạt nhờ ôn câu sai, câu đó vẫn trong sổ tay câu sai tới khi đúng liền hai lần (`DA_THUOC`), nên nút "Ôn 1 câu sai" có thể vẫn hiện cạnh nhãn "Đạt".
+- e2e: trình làm bài ghi lần trả lời **đầu** của mỗi câu, câu sai quay lại cuối lượt; ca mới trả lời sai rồi đúng để kết thúc lượt.
+- Không có `.prettierrc` trong kho: file mới của đợt 2 đã bị prettier mặc định (nháy kép, 80 cột); đợt này sửa theo kiểu sẵn có của từng file.

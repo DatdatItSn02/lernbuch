@@ -277,6 +277,8 @@ class NguoiHocThuSeeder extends Seeder
                 if (in_array($i, self::TAI_KHOAN_LO_TRINH_HOC, true)) {
                     DB::table('user_block_progress')->where('user_id', $user->id)->delete();
                     DB::table('exercise_runs')->where('user_id', $user->id)->delete();
+                    // Lộ trình học đợt 3: điểm đạt của bài tự kiểm tính trên thống kê từng câu
+                    DB::table('user_exercise_stats')->where('user_id', $user->id)->delete();
                     DB::table('user_courses')->where('user_id', $user->id)->update(['placement_level' => null]);
                 }
 

@@ -7,7 +7,7 @@ import {
     within,
 } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { PhanChiTiet } from "../../../lib/khoaHoc";
+import type { KetQuaBo, PhanChiTiet } from "../../../lib/khoaHoc";
 import { giaApi, toiMau } from "../../../../test/fakeApi";
 import { fakeSpeech } from "../../../../test/fakeSpeech";
 import { renderAppCoTaiKhoan } from "../../../../test/render";
@@ -446,5 +446,104 @@ describe("Trình học: Xong bài", () => {
         expect(
             screen.getByRole("link", { name: "Về trang chương" }).className,
         ).toContain("bg-tim");
+    });
+});
+
+// Lộ trình học đợt 3: kết quả bộ (meta.sets), điểm đạt của bài tự kiểm, ôn câu sai
+const voiSets = (p: PhanChiTiet, sets: NonNullable<PhanChiTiet["meta"]["sets"]>): PhanChiTiet => ({ ...p, meta: { ...p.meta, sets } });
+const kqBo = (slug: string, doi: Partial<KetQuaBo> = {}): KetQuaBo => ({ slug, items: 5, scored: 5, answered: 0, correct: 0, wrong: 0, ...doi });
+const tuKiem = (kq: Partial<KetQuaBo>, done: string[] = []) =>
+    voiSets(
+        phan(
+            {
+                kind: "selftest",
+                lesson_code: null,
+                title_de: "Selbsttest",
+                blocks: [{ code: "K01.S01.B00", kind: "exercises", title_de: "Übungen", title_en: null, body: null, set: { slug: "lw-st", items: 1 } }],
+                next: null,
+            },
+            done,
+        ),
+        { "K01.S01.B00": kqBo("lw-st", { items: 1, scored: 1, need: 1, passed: false, ...kq }) },
+    );
+
+describe("Trình học: kết quả bài tập (đợt 3)", () => {
+    it("đã làm một phần: Đúng x trên n, đã làm a trên m, Ôn câu sai về đúng bước", async () => {
+        mo(voiSets(phan(), { "K01.S01.B04": kqBo("bo-73", { items: 73, scored: 70, answered: 20, correct: 10, wrong: 3 }) }));
+        renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=5");
+        await h1();
+        expect(screen.getByText("Đúng 10 trên 70 câu · đã làm 20 trên 73")).toBeTruthy();
+        const u = new URL(screen.getByRole("link", { name: "Ôn 3 câu sai" }).getAttribute("href") ?? "", "http://x");
+        expect(u.pathname).toBe("/bai-tap/lam");
+        expect(u.searchParams.get("bo")).toBe("bo-73");
+        expect(u.searchParams.get("on")).toBe("1");
+        expect(u.searchParams.get("ve")).toBe("/khoa-hoc/K01/S01/hoc?b=5");
+        // Bài thường: không có nhãn đạt
+        expect(screen.queryByText(/Cần đúng|Chưa đạt|^Đạt$/)).toBeNull();
+    });
+
+    it("tự kiểm chưa làm: Cần đúng, nút Làm bài", async () => {
+        mo(tuKiem({}));
+        renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=1");
+        await h1();
+        expect(screen.getByText("Cần đúng 1 trên 1 câu để đạt.")).toBeTruthy();
+        expect(screen.getByRole("link", { name: "Làm bài (1 câu)" })).toBeTruthy();
+        expect(screen.getByRole("button", { name: "Bỏ qua" })).toBeTruthy();
+    });
+
+    it("tự kiểm làm rồi chưa đạt: Chưa đạt, nút chính Làm lại, Ôn câu sai", async () => {
+        mo(tuKiem({ answered: 1, wrong: 1 }));
+        renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=1");
+        await h1();
+        expect(screen.getByText("Chưa đạt: cần đúng 1 câu")).toBeTruthy();
+        expect(screen.getByRole("link", { name: "Làm lại" }).className).toContain("bg-tim");
+        expect(screen.getByRole("link", { name: "Ôn 1 câu sai" })).toBeTruthy();
+        expect(screen.getByRole("button", { name: "Bỏ qua" })).toBeTruthy();
+    });
+
+    it("tự kiểm đạt: Đạt, Đã làm xong, Tiếp", async () => {
+        mo(tuKiem({ answered: 1, correct: 1, passed: true }, ["K01.S01.B00"]));
+        renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=1");
+        await h1();
+        expect(screen.getByText("Đạt")).toBeTruthy();
+        expect(screen.getAllByText("Đã làm xong").length).toBeGreaterThan(0);
+        expect(screen.getByRole("button", { name: "Xong bài" })).toBeTruthy();
+    });
+
+    it("Xong bài: ô câu đúng, ôn câu sai của bài (nhiều bộ), tự kiểm chưa đạt rồi đạt", async () => {
+        mo(
+            voiSets(phan(), {
+                "K01.S01.B04": kqBo("bo-73", { items: 73, scored: 70, answered: 70, correct: 60, wrong: 4 }),
+                "K01.S01.B05": kqBo("bo-5", { answered: 5, correct: 2, wrong: 3 }),
+            }),
+        );
+        const { unmount } = renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=xong");
+        await h1();
+        expect(screen.getByText("câu đúng").parentElement?.textContent).toContain("62/75");
+        const u = new URL(screen.getByRole("link", { name: "Ôn 7 câu sai của bài" }).getAttribute("href") ?? "", "http://x");
+        expect(u.searchParams.get("bo")).toBe("bo-73,bo-5");
+        expect(u.searchParams.get("ve")).toBe("/khoa-hoc/K01/S01/hoc?b=xong");
+        expect(screen.queryByText(/Bài tự kiểm/)).toBeNull();
+        unmount();
+
+        mo(tuKiem({ answered: 1, wrong: 1 }));
+        const r2 = renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=xong");
+        await h1();
+        expect(screen.getByText(/Bài tự kiểm chưa đạt: đúng 0 trên 1, cần 1\./)).toBeTruthy();
+        expect(screen.getByRole("link", { name: "Làm lại" }).getAttribute("href")).toBe("/khoa-hoc/K01/S01/hoc?b=1");
+        r2.unmount();
+
+        mo(tuKiem({ answered: 1, correct: 1, passed: true }, ["K01.S01.B00"]));
+        renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=xong");
+        await h1();
+        expect(screen.getByText("Bài tự kiểm đã đạt.")).toBeTruthy();
+    });
+
+    it("không có sets: như đợt 2", async () => {
+        mo(phan());
+        renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=xong");
+        await h1();
+        expect(screen.queryByText("câu đúng")).toBeNull();
+        expect(screen.queryByRole("link", { name: /câu sai/ })).toBeNull();
     });
 });

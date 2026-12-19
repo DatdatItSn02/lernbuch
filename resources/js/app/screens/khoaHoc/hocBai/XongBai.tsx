@@ -1,6 +1,12 @@
 import { Link } from "react-router";
-import { tachTuVung, type BuocHoc } from "../../../lib/hocBai";
-import type { PhanChiTiet } from "../../../lib/khoaHoc";
+import {
+    duongOnSai,
+    tachTuVung,
+    tongKetQua,
+    trangThaiTuKiem,
+    type BuocHoc,
+} from "../../../lib/hocBai";
+import type { KetQuaBo, PhanChiTiet } from "../../../lib/khoaHoc";
 import { so, t } from "../../../i18n";
 import { NutLink } from "../../luyenTap/chung";
 
@@ -11,12 +17,14 @@ export function XongBai({
     buoc,
     xong,
     toiBuoc,
+    sets,
 }: {
     chuong: string;
     p: PhanChiTiet["data"];
     buoc: BuocHoc[];
     xong: Set<string>;
-    toiBuoc: (i: number) => string;
+    toiBuoc: (i: number | "xong") => string;
+    sets?: Record<string, KetQuaBo>;
 }) {
     const khoi = p.blocks;
     const daXong = khoi.filter((k) => xong.has(k.code)).length;
@@ -42,12 +50,28 @@ export function XongBai({
             ? [{ so: `${so(boXong)}/${so(bo.length)}`, nhan: t("hocBai.oBo") }]
             : []),
     ];
+    // Lộ trình học đợt 3: số câu đúng của các bộ đã làm, câu sai để ôn, bài tự kiểm đạt hay chưa
+    const kq = tongKetQua(
+        sets,
+        khoi.map((k) => k.code),
+    );
+    if (kq.scored > 0)
+        o.push({
+            so: `${so(kq.correct)}/${so(kq.scored)}`,
+            nhan: t("hocBai.oDung"),
+        });
+    const tuKiem = khoi.flatMap((k) => {
+        const s = sets?.[k.code];
+        const tt = trangThaiTuKiem(s);
+        return s && tt !== "khong" ? [{ k, s, tt }] : [];
+    });
+    const chuaDat = tuKiem.find((x) => x.tt !== "dat");
     const chuongDay = `/khoa-hoc/${chuong}`;
 
     return (
         <div>
             {o.length > 0 && (
-                <dl className="grid grid-cols-3 gap-2">
+                <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                     {o.map((x) => (
                         <div
                             key={x.nhan}
@@ -61,6 +85,34 @@ export function XongBai({
                     ))}
                 </dl>
             )}
+            {kq.wrong > 0 && (
+                <NutLink
+                    to={duongOnSai(kq.slugSai, toiBuoc("xong"))}
+                    className="mt-4"
+                >
+                    {t("hocBai.onSaiBai", { k: so(kq.wrong) })}
+                </NutLink>
+            )}
+            {tuKiem.length > 0 &&
+                (chuaDat ? (
+                    <p className="mt-4">
+                        {t("hocBai.tuKiemChuaDat", {
+                            x: so(chuaDat.s.correct),
+                            n: so(chuaDat.s.scored),
+                            need: so(chuaDat.s.need ?? 0),
+                        })}{" "}
+                        <Link
+                            to={toiBuoc(
+                                buoc.findIndex((b) => b.khoi?.code === chuaDat.k.code),
+                            )}
+                            className="inline-flex min-h-11 items-center font-semibold underline underline-offset-2"
+                        >
+                            {t("hocBai.lamLai")}
+                        </Link>
+                    </p>
+                ) : (
+                    <p className="mt-4 font-semibold">{t("hocBai.tuKiemDat")}</p>
+                ))}
             {dauChua >= 0 && (
                 <p className="mt-4">
                     {t("hocBai.conBuoc", { k: so(khoi.length - daXong) })}{" "}

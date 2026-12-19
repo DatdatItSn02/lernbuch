@@ -5,7 +5,8 @@ import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { VanBanMd } from '../../components/VanBanMd';
 import { PenTick } from '../../components/Vo';
-import { CAU_MOT_LUOT, danhDauKhoi, duongLamBo, maCuoi, type KhoiKhoaHoc, type PhanChiTiet } from '../../lib/khoaHoc';
+import { CAU_MOT_LUOT, danhDauKhoi, duongLamBo, maCuoi, type KetQuaBo, type KhoiKhoaHoc, type PhanChiTiet } from '../../lib/khoaHoc';
+import { trangThaiTuKiem } from '../../lib/hocBai';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
 import { so, t } from '../../i18n';
@@ -77,7 +78,7 @@ function TaiPhan({ chuong, phan }: { chuong: string; phan: string }) {
                 )}
             </div>
             {p.blocks.map((k) => (
-                <Khoi key={k.code} k={k} xong={xong.has(k.code)} ve={day} khoa={dangGui} onDoi={(d) => void gui(d, maCuoi(k.code))} />
+                <Khoi key={k.code} k={k} xong={xong.has(k.code)} ve={day} khoa={dangGui} kq={duLieu.meta.sets?.[k.code]} onDoi={(d) => void gui(d, maCuoi(k.code))} />
             ))}
             <div className={`border-t border-line ${LE} py-5`}>
                 {loiGhi && (
@@ -122,7 +123,23 @@ function TaiPhan({ chuong, phan }: { chuong: string; phan: string }) {
     );
 }
 
-function Khoi({ k, xong, ve, khoa, onDoi }: { k: KhoiKhoaHoc; xong: boolean; ve: string; khoa: boolean; onDoi: (done: boolean) => void }) {
+function Khoi({
+    k,
+    xong,
+    ve,
+    khoa,
+    kq,
+    onDoi,
+}: {
+    k: KhoiKhoaHoc;
+    xong: boolean;
+    ve: string;
+    khoa: boolean;
+    kq?: KetQuaBo;
+    onDoi: (done: boolean) => void;
+}) {
+    // Lộ trình học đợt 3: bài tự kiểm chưa đạt thì không đánh dấu tay, hiện điểm cần đạt
+    const tt = trangThaiTuKiem(kq);
     const id = `khoi-${k.code.replaceAll('.', '-')}`;
     return (
         <section aria-labelledby={id} className={`border-t border-line ${LE} py-5`}>
@@ -131,6 +148,11 @@ function Khoi({ k, xong, ve, khoa, onDoi }: { k: KhoiKhoaHoc; xong: boolean; ve:
                     <span lang="de">{k.title_de}</span>
                     {k.title_en && <span className="block text-label font-normal text-ink-2">{k.title_en}</span>}
                 </h2>
+                {!xong && kq && (tt === 'chua-lam' || tt === 'chua-dat') ? (
+                    <span className="text-label font-semibold">
+                        {t(tt === 'chua-dat' ? 'hocBai.chuaDatNgan' : 'hocBai.canDatNgan', { x: so(kq.correct), n: so(kq.scored), need: so(kq.need ?? 0) })}
+                    </span>
+                ) : (
                 <button
                     type="button"
                     aria-pressed={xong}
@@ -141,6 +163,7 @@ function Khoi({ k, xong, ve, khoa, onDoi }: { k: KhoiKhoaHoc; xong: boolean; ve:
                     {xong && <PenTick />}
                     {xong ? t('khoaHoc.xong') : t('khoaHoc.chuaXong')}
                 </button>
+                )}
             </div>
             {k.clip && (
                 <div className="mt-3 space-y-2">
