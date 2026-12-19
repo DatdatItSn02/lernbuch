@@ -1,0 +1,31 @@
+name: tim-bia
+
+# Giao diện L, đợt 11: tìm ảnh bìa CC0 / phạm vi công cộng trên Wikimedia Commons theo tools/anh-ngay/bia.json (cùng
+# công cụ với tim-anh). Kết quả (ung-vien.json, tờ ảnh nhỏ) ghi vào nhánh ci-results, thư mục anh-bia-tim/.
+on:
+  push:
+    branches: ['work/**']
+    paths: ['tools/anh-ngay/bia.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write   # chỉ để ghi kết quả vào nhánh ci-results
+
+jobs:
+  tim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tìm ảnh
+        run: |
+          set -o pipefail
+          python3 -m pip install -q pillow
+          python3 tools/anh-ngay/tim.py /tmp/anh-bia-tim tools/anh-ngay/bia.json 2>&1 | tee /tmp/tim-bia.log
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_FILES: /tmp/anh-bia-tim
+          REPORT_FILES_TO: anh-bia-tim
+        run: bash .github/scripts/report.sh tim "${{ job.status }}" /tmp/tim-bia.log
