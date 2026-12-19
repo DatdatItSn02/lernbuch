@@ -18,16 +18,16 @@ Sau đợt này: thanh điều hướng có mục **Lộ trình**; người mớ
 
 | # | Việc | Sửa | Đọc | Test |
 | --- | --- | --- | --- | --- |
-| 0 | `git fetch -q origin && git rebase origin/main`; đọc `docs/phoi-hop.md` trên `origin/main`; sửa dòng của mình | `docs/phoi-hop.md` | | |
-| 1 | Máy chủ: trình độ và "Học tiếp" theo trình độ | `app/Support/KhoaHocChuong.php` (thêm hàm; `hocTiep` dòng 251 đến 292), `app/Http/Controllers/Api/V1/KhoaHocController.php` (`index` dòng 18 đến 26, hàm mới), `routes/api.php` (sau dòng 165) | mục 2; `app/Support/KhoaHoc.php` dòng 66 đến 87 (`luuMucTieu`) | `tests/Feature/LoTrinhHocApiTest.php` (mới) |
-| 2 | Tài khoản mới vào `/app/khoa-hoc` | `config/fortify.php` (dòng 17), nơi tạo tài khoản qua Google nếu có chuyển hướng riêng | mục 3 | thêm vào test đăng ký sẵn có |
-| 3 | **Đẩy lần 1**, chờ CI php xanh | | | CI |
-| 4 | App: thư viện, màn chọn trình độ | `resources/js/app/lib/khoaHoc.ts`, `screens/khoaHoc/ChonTrinhDo.tsx` (mới), `i18n/vi.ts`, `en.ts` (cuối nhóm `khoaHoc`, dòng 1875 của `vi.ts`) | mục 4.1, 4.2 | `screens/khoaHoc/ChonTrinhDo.test.tsx` (mới) |
-| 5 | App: màn Lộ trình | `screens/khoaHoc/KhoaHoc.tsx` | mục 4.3 | `screens/khoaHoc/KhoaHoc.test.tsx` (sửa ca cũ, thêm ca mới) |
-| 6 | App: trang chương | `screens/khoaHoc/ChuongKhoaHoc.tsx` | mục 4.4 | cùng file test |
-| 7 | Thanh điều hướng | `components/ShellL.tsx` (`NAV_L`, dòng 15 đến 20), `i18n` (`khung.loTrinh`) | mục 4.5 | test của `ShellL` sẵn có |
-| 8 | Test trình duyệt | `tests/e2e/lo-trinh-hoc.spec.ts` (mới); `khoa-hoc.spec.ts` chỉ sửa chỗ vỡ vì luồng đổi | mục 5 | CI web |
-| 9 | Tài liệu, **đẩy lần 2**, CI xanh, báo người dùng | mục 6 | | |
+| 0 | ✅ `git fetch -q origin && git rebase origin/main`; đọc `docs/phoi-hop.md` trên `origin/main`; sửa dòng của mình | `docs/phoi-hop.md` | | |
+| 1 | ✅ Máy chủ: trình độ và "Học tiếp" theo trình độ | `app/Support/KhoaHocChuong.php` (thêm hàm; `hocTiep` dòng 251 đến 292), `app/Http/Controllers/Api/V1/KhoaHocController.php` (`index` dòng 18 đến 26, hàm mới), `routes/api.php` (sau dòng 165) | mục 2; `app/Support/KhoaHoc.php` dòng 66 đến 87 (`luuMucTieu`) | `tests/Feature/LoTrinhHocApiTest.php` (mới) |
+| 2 | ✅ Tài khoản mới vào `/app/khoa-hoc` | `config/fortify.php` (dòng 17), nơi tạo tài khoản qua Google nếu có chuyển hướng riêng | mục 3 | thêm vào test đăng ký sẵn có |
+| 3 | ✅ **Đẩy lần 1**, chờ CI php xanh | | | CI |
+| 4 | ✅ App: thư viện, màn chọn trình độ | `resources/js/app/lib/khoaHoc.ts`, `screens/khoaHoc/ChonTrinhDo.tsx` (mới), `i18n/vi.ts`, `en.ts` (cuối nhóm `khoaHoc`, dòng 1875 của `vi.ts`) | mục 4.1, 4.2 | `screens/khoaHoc/ChonTrinhDo.test.tsx` (mới) |
+| 5 | ✅ App: màn Lộ trình | `screens/khoaHoc/KhoaHoc.tsx` | mục 4.3 | `screens/khoaHoc/KhoaHoc.test.tsx` (sửa ca cũ, thêm ca mới) |
+| 6 | ✅ App: trang chương | `screens/khoaHoc/ChuongKhoaHoc.tsx` | mục 4.4 | cùng file test |
+| 7 | ✅ Thanh điều hướng | `components/ShellL.tsx` (`NAV_L`, dòng 15 đến 20), `i18n` (`khung.loTrinh`) | mục 4.5 | test của `ShellL` sẵn có |
+| 8 | ✅ Test trình duyệt | `tests/e2e/lo-trinh-hoc.spec.ts` (mới); `khoa-hoc.spec.ts` chỉ sửa chỗ vỡ vì luồng đổi | mục 5 | CI web |
+| 9 | ✅ Tài liệu, **đẩy lần 2**, CI xanh, báo người dùng | mục 6 | | |
 
 **Không làm đợt này:** trình học từng bước; Selbsttest có điểm đạt; ôn câu sai theo chương; thẻ "Học tiếp" ở Hôm nay (file của phiên kia; đường link hiện có ở Hôm nay tự đúng theo `hocTiep` mới); bài kiểm tra xếp lớp; khoá cứng theo thứ tự; đổi màn Lộ trình cũ `/lo-trinh`; đổi ô "Trình độ" ở Cài đặt; khung cũ `Shell.tsx`.
 
@@ -148,4 +148,7 @@ Giữ: tải `/khoa-hoc`, lọc `?cap=` và `?tuyen=`, `phuChuong`, hằng `LE`,
 
 ## Ghi chú khi làm
 
-(Opus ghi ở đây những chỗ làm khác file này và lý do.)
+- Mục 3: `config/fortify.php` đã có mảng `redirects` (với `'register' => null`) ở dưới, đè lên khoá thêm ở trên: đặt `'register' => '/app/khoa-hoc'` vào mảng có sẵn. Google: `GoogleController` dùng `$user->wasRecentlyCreated` (tài khoản vừa tạo vào `/app/khoa-hoc`, tài khoản cũ vẫn `intended('/app')`). Sửa các test đăng ký đang trông vào `/app/hom-nay` (`PhapLyTest`, `TranDangKyTest`, `XoaTaiKhoanTest`, `NgonNguTest`) và ba ca Google tạo người mới.
+- Mục 4.3: nút ở khối "Học tiếp" chỉ ghi "Học tiếp" (khoá `khoaHoc.hocTiep`), tên chương nằm ở dòng phía trên; câu `hocTiepDong` ("Khoá học: học tiếp …") để cho dòng ở Hôm nay. Khối "Học tiếp" luôn có (tiêu đề h2) để chứa dòng trình độ và nút đổi. Dòng chương đang học dùng nền `bg-tim-tint` (lớp nền mục đang chọn của thanh điều hướng). Link "Về Hôm nay" bỏ; trang chương có link "Về lộ trình" (khoá mới `khoaHoc.veLoTrinh`).
+- Mục 4.2: kiểm axe chạy ở e2e (unit test của kho không có axe).
+- Mục 5: thêm tài khoản thử 45; tài khoản 39 (`khoa-hoc.spec.ts`) cũng đặt lại `placement_level` mỗi lần chạy và spec bấm "Bắt đầu học" trước.
