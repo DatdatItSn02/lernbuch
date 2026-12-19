@@ -45,6 +45,18 @@ final class Goi
     }
 
     /**
+     * Lộ trình học đợt 1b: gói Free (bậc 1, quyền lợi của plan free) để trang quản trị tính chương mở hay khoá với người Free.
+     *
+     * @return array{tier: int, entitlements: array<string, mixed>}
+     */
+    public static function goiFree(): array
+    {
+        $free = DB::table('plans')->where('code', 'free')->whereNull('deleted_at')->first(['id']);
+
+        return ['tier' => 1, 'entitlements' => self::gop($free !== null ? [(int) $free->id] : [])];
+    }
+
+    /**
      * Cho màn Gói của tôi (G4 tuần 2): gói đang tính, bảng Free và Premium (gói bậc 2 công khai đầu tiên), các gói đang bán.
      *
      * @return array{plan: array<string, mixed>, compare: array{free: array{name: string, entitlements: array<string, mixed>}, premium: array{name: string, entitlements: array<string, mixed>}|null}, offers: list<array<string, mixed>>}

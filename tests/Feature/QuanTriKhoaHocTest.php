@@ -51,3 +51,31 @@ it('người không có quyền sửa nội dung bị chặn', function () {
     $this->actingAs(nhanVien('support'));
     $this->get('/admin/chuong-khoa-hoc')->assertForbidden();
 });
+
+// Lộ trình học đợt 1b: ô "Gói Free" (mặc định, mở, khoá), cột kết quả thật, thao tác hàng loạt
+it('Gói Free: sửa sang Mở, Khoá, về mặc định lưu đúng; cột hiện kết quả thật; thao tác hàng loạt; nhật ký', function () {
+    datGoiMo(false);
+    $this->actingAs(nhanVien('admin'));
+    $giu = fn () => DB::table('course_chapters')->where('id', $this->chuong)->value('free_access');
+
+    foreach ([1 => 1, 0 => 0, '' => null] as $chon => $mong) {
+        Livewire::test(EditChuongKhoaHoc::class, ['record' => $this->chuong])
+            ->fillForm(['free_access' => $chon === '' ? null : $chon])->call('save')->assertHasNoFormErrors();
+        expect($giu())->toBe($mong);
+    }
+
+    // K49 cấp C1, mặc định: Free bị khoá; thêm một chương A1 mặc định: mở
+    $a1 = (int) DB::table('course_chapters')->insertGetId(['course_id' => DB::table('course_chapters')->where('id', $this->chuong)->value('course_id'),
+        'code' => 'K01', 'level' => 1, 'title_de' => 'Hallo', 'status' => 'published', 'sort' => 1, 'created_at' => time(), 'updated_at' => time()]);
+    $this->get('/admin/chuong-khoa-hoc')->assertOk()->assertSee('Khoá (mặc định)')->assertSee('Mở (mặc định)');
+
+    Livewire::test(ListChuongKhoaHocs::class)->callTableBulkAction('mo-free', [$this->chuong, $a1]);
+    expect(DB::table('course_chapters')->whereIn('id', [$this->chuong, $a1])->pluck('free_access')->unique()->values()->all())->toBe([1])
+        ->and(DB::table('audit_logs')->where('action', 'content.free_access')->exists())->toBeTrue();
+    $this->get('/admin/chuong-khoa-hoc')->assertOk()->assertDontSee('(mặc định)');
+
+    Livewire::test(ListChuongKhoaHocs::class)->callTableBulkAction('khoa-free', [$a1]);
+    expect(DB::table('course_chapters')->where('id', $a1)->value('free_access'))->toBe(0);
+    Livewire::test(ListChuongKhoaHocs::class)->callTableBulkAction('mac-dinh-free', [$a1, $this->chuong]);
+    expect(DB::table('course_chapters')->whereIn('id', [$this->chuong, $a1])->whereNotNull('free_access')->count())->toBe(0);
+});

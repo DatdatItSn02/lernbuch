@@ -2309,6 +2309,7 @@ CREATE TABLE course_chapters (
   grammar_chapter_id  SMALLINT UNSIGNED NULL,
   meta                JSON NULL COMMENT 'goethe, grammar, topics, theme, routes',
   access_tier         TINYINT UNSIGNED NOT NULL DEFAULT 2 COMMENT '0 khách, 1 Free, 2 Premium',
+  free_access         TINYINT UNSIGNED NULL COMMENT 'gói dưới bậc access_tier: null theo quyền lợi levels của gói, 1 mở, 0 khoá',
   status              VARCHAR(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'draft',
   source_id           SMALLINT UNSIGNED NULL,
   sort                INT NOT NULL DEFAULT 0,

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Support\GhiNhatKy;
+use App\Support\KhoaHocChuong;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -17,6 +18,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $title_de
  * @property string|null $title_en
  * @property string $status
+ * @property int|null $free_access
  */
 class CourseChapter extends Model
 {
@@ -26,12 +28,18 @@ class CourseChapter extends Model
 
     protected $dateFormat = 'U';
 
-    protected $fillable = ['title_de', 'title_en', 'title_vi', 'hours', 'access_tier', 'status'];
+    protected $fillable = ['title_de', 'title_en', 'title_vi', 'hours', 'access_tier', 'free_access', 'status'];
 
     /** @return array<string, string> */
     protected function casts(): array
     {
-        return ['meta' => 'array'];
+        return ['meta' => 'array', 'free_access' => 'integer'];
+    }
+
+    protected static function booted(): void
+    {
+        // Lộ trình học đợt 1b: chương đổi thì tính lại chương mở, khoá theo gói
+        static::saved(fn () => KhoaHocChuong::quenBoNho());
     }
 
     /** @return HasMany<CourseSection, $this> */

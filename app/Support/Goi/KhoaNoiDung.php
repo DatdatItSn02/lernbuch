@@ -4,6 +4,7 @@ namespace App\Support\Goi;
 
 use App\Models\User;
 use App\Support\Ai\TuChoiAi;
+use App\Support\KhoaHocChuong;
 use App\Support\NoiDung;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
@@ -15,6 +16,10 @@ use stdClass;
  * (0 coi như 1) không lớn hơn bậc của họ, hoặc cấp của nó nằm trong quyền lợi levels của họ. Bài nghe riêng không bao giờ khoá;
  * module cấp 0 (A0) tính như cấp 1. Bài đọc, nghe, đề viết, đề nói đang khoá vẫn mở nếu là phần của một đề luyện đã xuất bản
  * mà đề đó mở. Gói bậc 2 trở lên mở hết: mọi hàm trả ngay, không truy vấn.
+ *
+ * Lộ trình học đợt 1b: bộ bài tập, bài nghe, bài ngữ pháp, chủ đề từ vựng mà khối của một chương khoá học đã xuất bản trỏ tới
+ * thì đi theo chương (KhoaHocChuong::khoa, kể cả lựa chọn free_access của quản trị): mở khi có ít nhất một chương chứa nó mở,
+ * khoá khi mọi chương chứa nó khoá; luật bậc, cấp của riêng nó không xét nữa. Nội dung không thuộc chương nào: luật cũ.
  *
  * $goi là kết quả của Goi::cua.
  */
@@ -32,6 +37,9 @@ final class KhoaNoiDung
         'exam' => ['exam_sets', true],
         'module' => ['path_modules', true],
     ];
+
+    /** Lộ trình học đợt 1b: loại nội dung đi theo chương → cột của course_blocks trỏ tới nó. */
+    private const COT_KHOI = ['exercise' => 'exercise_set_id', 'listen' => 'clip_id', 'grammar' => 'grammar_lesson_id', 'topic' => 'topic_id'];
 
     /** Loại có thể là phần của đề luyện (exam_parts.skill). */
     private const PHAN_DE = ['read', 'listen', 'write', 'speak'];
@@ -55,7 +63,13 @@ final class KhoaNoiDung
             return false;
         }
 
-        if (self::moTheoGoi($goi, $kind, $dong)) {
+        $theoChuong = self::theoChuong($goi, $kind, (int) $dong->id);
+
+        if ($theoChuong === true) {
+            return false;
+        }
+
+        if ($theoChuong === null && self::moTheoGoi($goi, $kind, $dong)) {
             return false;
         }
 
@@ -85,8 +99,7 @@ final class KhoaNoiDung
 
         $tier = max(1, (int) ($goi['tier'] ?? 1));
         $cap = self::cap($goi);
-
-        return $q->where(function (Builder $w) use ($bang, $coCap, $kind, $tier, $cap): void {
+        $luatCu = function (Builder $w) use ($bang, $coCap, $kind, $tier, $cap): void {
             $w->where("{$bang}.access_tier", '<=', $tier);
 
             if ($coCap && $cap !== []) {
@@ -95,6 +108,23 @@ final class KhoaNoiDung
                 if ($kind === 'module' && in_array(1, $cap, true)) {
                     $w->orWhere("{$bang}.level", 0);
                 }
+            }
+        };
+        $chuong = self::chuong($goi, $kind);
+        $coChuong = $chuong['mo'] !== [] || $chuong['khoa'] !== [];
+
+        return $q->where(function (Builder $w) use ($bang, $kind, $luatCu, $chuong, $coChuong): void {
+            if ($coChuong) {
+                // Lộ trình học đợt 1b: thuộc chương mở thì mở; thuộc chương (nào cũng khoá) thì khoá; không thuộc chương nào thì luật cũ
+                if ($chuong['mo'] !== []) {
+                    $w->whereIn("{$bang}.id", self::khoiCuaChuong($kind, $chuong['mo']));
+                }
+
+                $w->orWhere(function (Builder $v) use ($bang, $kind, $luatCu, $chuong): void {
+                    $v->whereNotIn("{$bang}.id", self::khoiCuaChuong($kind, [...$chuong['mo'], ...$chuong['khoa']]))->where($luatCu);
+                });
+            } else {
+                $w->where($luatCu);
             }
 
             if ($kind === 'listen') {
@@ -119,6 +149,24 @@ final class KhoaNoiDung
 
         foreach (NoiDung::cacChuDe()->where('depth', 3)->where('access_tier', '>', max(1, (int) ($goi['tier'] ?? 1)))->pluck('id') as $id) {
             $ra[(int) $id] = true;
+        }
+
+        // Lộ trình học đợt 1b: chủ đề của khối khoá học đi theo chương mà quản trị đã chọn mở hay khoá
+        $chuong = self::chuong($goi, 'topic');
+
+        if ($chuong['mo'] !== []) {
+            foreach (self::khoiCuaChuong('topic', $chuong['mo'])->distinct()->pluck('topic_id') as $id) {
+                unset($ra[(int) $id]);
+            }
+        }
+
+        if ($chuong['khoa'] !== []) {
+            $mo = $chuong['mo'] === [] ? [] : self::khoiCuaChuong('topic', $chuong['mo'])->distinct()->pluck('topic_id')->map(fn ($v) => (int) $v)->all();
+            $chiKhoa = self::khoiCuaChuong('topic', $chuong['khoa'])->whereNotIn('topic_id', $mo === [] ? [0] : $mo)->distinct()->pluck('topic_id')->all();
+
+            foreach (NoiDung::cacChuDe()->where('depth', 3)->whereIn('id', $chiKhoa === [] ? [0] : $chiKhoa)->pluck('id') as $id) {
+                $ra[(int) $id] = true;
+            }
         }
 
         return $ra;
@@ -167,11 +215,34 @@ final class KhoaNoiDung
 
         $tier = max(1, (int) ($goi['tier'] ?? 1));
         $cap = self::cap($goi);
-        $q = (clone $thuVien)->where("{$bang}.access_tier", '>', $tier);
+        $luatCu = function (Builder $w) use ($bang, $kind, $tier, $cap): void {
+            $w->where("{$bang}.access_tier", '>', $tier);
 
-        if (self::BANG[$kind][1]) {
-            $capMo = $kind === 'module' && in_array(1, $cap, true) ? [...$cap, 0] : $cap;
-            $q->where(fn (Builder $w) => $w->whereNull("{$bang}.level")->orWhereNotIn("{$bang}.level", $capMo === [] ? [-1] : $capMo));
+            if (self::BANG[$kind][1]) {
+                $capMo = $kind === 'module' && in_array(1, $cap, true) ? [...$cap, 0] : $cap;
+                $w->where(fn (Builder $v) => $v->whereNull("{$bang}.level")->orWhereNotIn("{$bang}.level", $capMo === [] ? [-1] : $capMo));
+            }
+        };
+        $chuong = self::chuong($goi, $kind);
+        $q = clone $thuVien;
+
+        if ($chuong['mo'] === [] && $chuong['khoa'] === []) {
+            $q->where($luatCu);
+        } else {
+            // Lộ trình học đợt 1b: bỏ nội dung thuộc chương mở; thêm nội dung chỉ thuộc chương khoá; nội dung ngoài chương theo luật cũ
+            $q->where(function (Builder $w) use ($bang, $kind, $luatCu, $chuong): void {
+                $w->where(function (Builder $v) use ($bang, $kind, $luatCu, $chuong): void {
+                    $v->whereNotIn("{$bang}.id", self::khoiCuaChuong($kind, [...$chuong['mo'], ...$chuong['khoa']]))->where($luatCu);
+                });
+
+                if ($chuong['khoa'] !== []) {
+                    $w->orWhereIn("{$bang}.id", self::khoiCuaChuong($kind, $chuong['khoa']));
+                }
+            });
+
+            if ($chuong['mo'] !== []) {
+                $q->whereNotIn("{$bang}.id", self::khoiCuaChuong($kind, $chuong['mo']));
+            }
         }
 
         if ($kind === 'listen') {
@@ -293,6 +364,60 @@ final class KhoaNoiDung
         }
 
         return in_array($level, self::cap($goi), true);
+    }
+
+    /**
+     * Lộ trình học đợt 1b: chương mà nội dung loại $kind đi theo. Chủ đề từ vựng chỉ theo chương quản trị đã chọn free_access
+     * (chủ đề không có cấp, nên theo mặc định của gói thì chủ đề Premium của chương A1 sẽ mở: giữ như cũ tới khi quản trị chọn).
+     *
+     * @param  array<string, mixed>  $goi
+     * @return array{mo: list<int>, khoa: list<int>}
+     */
+    private static function chuong(array $goi, string $kind): array
+    {
+        return isset(self::COT_KHOI[$kind]) ? KhoaHocChuong::chuongTheoGoi($goi, $kind === 'topic') : ['mo' => [], 'khoa' => []];
+    }
+
+    /**
+     * Lộ trình học đợt 1b: id nội dung loại $kind mà khối chưa xoá của các chương $chuongIds trỏ tới (truy vấn con một cột).
+     *
+     * @param  list<int>  $chuongIds
+     */
+    private static function khoiCuaChuong(string $kind, array $chuongIds): Builder
+    {
+        $cot = self::COT_KHOI[$kind];
+
+        return DB::table('course_blocks')->whereNull('deleted_at')->whereIn('chapter_id', $chuongIds === [] ? [0] : $chuongIds)
+            ->whereNotNull($cot)->select($cot);
+    }
+
+    /**
+     * Lộ trình học đợt 1b: nội dung có thuộc chương đã xuất bản nào không; null = không thuộc (hay loại không đi theo chương),
+     * true = thuộc ít nhất một chương mở với gói này, false = chỉ thuộc chương khoá.
+     *
+     * @param  array<string, mixed>  $goi
+     */
+    private static function theoChuong(array $goi, string $kind, int $id): ?bool
+    {
+        if (! isset(self::COT_KHOI[$kind])) {
+            return null;
+        }
+
+        $chuong = self::chuong($goi, $kind);
+        $tatCa = [...$chuong['mo'], ...$chuong['khoa']];
+
+        if ($tatCa === []) {
+            return null;
+        }
+
+        $cua = DB::table('course_blocks')->whereNull('deleted_at')->where(self::COT_KHOI[$kind], $id)->whereIn('chapter_id', $tatCa)
+            ->distinct()->pluck('chapter_id')->map(fn ($v) => (int) $v)->all();
+
+        if ($cua === []) {
+            return null;
+        }
+
+        return array_intersect($cua, $chuong['mo']) !== [];
     }
 
     /** @param array<string, mixed> $goi */

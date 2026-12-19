@@ -12,6 +12,7 @@ use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use stdClass;
+use WeakMap;
 
 /**
  * Khoá học theo chương (Đức–Anh đợt 3, docs/viec-de-en-dot-3.md mục 3): danh sách chương, một chương, một phần, đánh dấu khối
@@ -34,7 +35,15 @@ final class KhoaHocChuong
     }
 
     /**
+     * Nhớ chuongTheoGoi trong một request (theo đối tượng request, nên request sau và test sau tự tính lại), theo bậc và cấp của gói.
+     *
+     * @var WeakMap<object, array<string, array{mo: list<int>, khoa: list<int>}>>|null
+     */
+    private static ?WeakMap $boNho = null;
+
+    /**
      * Chương khoá với gói này: luật như KhoaNoiDung::moTheoGoi (bậc, rồi cấp trong quyền lợi levels). $goi null là mở hết.
+     * Lộ trình học đợt 1b: gói dưới bậc của chương mà quản trị đã chọn free_access (1 mở, 0 khoá) thì theo lựa chọn đó.
      *
      * @param  array<string, mixed>|null  $goi
      */
@@ -44,7 +53,55 @@ final class KhoaHocChuong
             return false;
         }
 
+        $chon = $c->free_access ?? null;
+
+        if ($chon !== null) {
+            return (int) $chon === 0;
+        }
+
         return ! in_array((int) $c->level, array_values(array_filter((array) ($goi['entitlements']['levels'] ?? []), 'is_int')), true);
+    }
+
+    /**
+     * Lộ trình học đợt 1b: id các chương đã xuất bản chia theo mở hay khoá với gói này (nội dung của chương đi theo chương).
+     * $chiChon: chỉ các chương quản trị đã chọn free_access (chủ đề từ vựng chỉ đi theo lựa chọn này, để mặc định không đổi).
+     *
+     * @param  array<string, mixed>  $goi
+     * @return array{mo: list<int>, khoa: list<int>}
+     */
+    public static function chuongTheoGoi(array $goi, bool $chiChon = false): array
+    {
+        $khoa = json_encode([(int) ($goi['tier'] ?? 1), $goi['entitlements']['levels'] ?? [], $chiChon]) ?: '';
+        $req = app('request');
+        self::$boNho ??= new WeakMap;
+        $nho = self::$boNho[$req] ?? [];
+
+        if (isset($nho[$khoa])) {
+            return $nho[$khoa];
+        }
+
+        $ra = ['mo' => [], 'khoa' => []];
+
+        $q = self::cacChuong();
+
+        if ($chiChon) {
+            $q->whereNotNull('course_chapters.free_access');
+        }
+
+        foreach ($q->get(['course_chapters.id', 'course_chapters.level', 'course_chapters.access_tier', 'course_chapters.free_access']) as $c) {
+            $ra[self::khoa($goi, $c) ? 'khoa' : 'mo'][] = (int) $c->id;
+        }
+
+        $nho[$khoa] = $ra;
+        self::$boNho[$req] = $nho;
+
+        return $ra;
+    }
+
+    /** Quên kết quả chuongTheoGoi đã nhớ (sau khi quản trị sửa chương; test sửa thẳng bảng rồi gọi lại trong cùng request). */
+    public static function quenBoNho(): void
+    {
+        self::$boNho = null;
     }
 
     /** @param array<string, mixed>|null $goi */
@@ -403,7 +460,7 @@ final class KhoaHocChuong
             return null;
         }
 
-        $chuong = self::cacChuong()->get(['course_chapters.id', 'course_chapters.code', 'course_chapters.level', 'course_chapters.access_tier'])->values();
+        $chuong = self::cacChuong()->get(['course_chapters.id', 'course_chapters.code', 'course_chapters.level', 'course_chapters.access_tier', 'course_chapters.free_access'])->values();
         // Lộ trình học đợt 1: tiếp chương đang học nếu nó không dưới trình độ đã chọn; không thì chương đầu của trình độ đó
         $vt = $cuoi !== null ? $chuong->search(fn ($c) => (int) $c->id === (int) $cuoi) : false;
 
@@ -489,7 +546,7 @@ final class KhoaHocChuong
     private const COT = [
         'course_chapters.id', 'course_chapters.code', 'course_chapters.level', 'course_chapters.sublevel', 'course_chapters.title_de',
         'course_chapters.title_en', 'course_chapters.title_vi', 'course_chapters.hours', 'course_chapters.meta', 'course_chapters.access_tier',
-        'course_chapters.course_id', 'course_chapters.sort',
+        'course_chapters.free_access', 'course_chapters.course_id', 'course_chapters.sort',
     ];
 
     private static function cacPhan(int $chuongId): Builder
