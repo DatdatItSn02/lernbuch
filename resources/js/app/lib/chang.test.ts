@@ -19,8 +19,9 @@ describe('chặng leo núi', () => {
         expect([mocKe(0), mocKe(10), mocKe(49), mocKe(999), mocKe(1000), mocKe(2500)]).toEqual([10, 25, 50, 1000, 2000, 3000]);
     });
 
-    it('stageName theo giao diện', () => {
-        expect(stageName(2)).toBe('Lá');
+    it('stageName luôn là tên chặng, có hay không có data-skin (đợt 10)', () => {
+        expect(stageName(0)).toBe('Thung lũng');
+        expect(stageName(2)).toBe('Đồng cỏ');
         document.documentElement.dataset.skin = 'l';
         expect(stageName(2)).toBe('Đồng cỏ');
         expect(stageName(5)).toBe('Đỉnh núi');

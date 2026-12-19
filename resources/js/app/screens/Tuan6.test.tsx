@@ -66,7 +66,7 @@ describe('Tra từ mở rộng', () => {
         const link = await screen.findByRole('link', { name: 'backen' });
         const dong = link.closest('li')!;
         expect(dong.textContent).toContain('A2 · er backt · backte · hat gebacken');
-        expect(within(dong).getByRole('img', { name: 'Lá: mức Quen' })).toBeTruthy();
+        expect(within(dong).getByRole('img', { name: 'Đồng cỏ: mức Quen' })).toBeTruthy();
         fireEvent.change(oTra(), { target: { value: 'hätte gern' } });
         const cau = await screen.findByRole('link', { name: 'Ich hätte gern zwei Brötchen.' });
         expect(cau.closest('li')!.textContent).toContain('· Trang trọng');
@@ -119,7 +119,7 @@ describe('Trang chủ đề: lọc theo tiến độ', () => {
             'Đến hạn 1',
         ]);
         // Dòng thẻ đã học có hình mức
-        expect(screen.getByRole('img', { name: 'Quả: mức Thành thạo' })).toBeTruthy();
+        expect(screen.getByRole('img', { name: 'Đỉnh núi: mức Thành thạo' })).toBeTruthy();
         fireEvent.click(within(loc).getByRole('radio', { name: 'Đến hạn 1' }));
         await waitFor(() => expect(where()).toBe('/chu-de/banh-mi-tu-vung?tien_do=den-han'));
         await waitFor(() => expect(screen.getByText('1/5 từ khớp bộ lọc')).toBeTruthy());

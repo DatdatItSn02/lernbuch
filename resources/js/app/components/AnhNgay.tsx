@@ -45,7 +45,7 @@ export function AnhCuaNgay({ anh, kieu }: { anh: AnhNgay; kieu: 'the' | 'lon' })
             aria-haspopup="dialog"
             onClick={() => setMo(i)}
             style={viTri ? { left: `${kep(w.x)}%`, top: `${kep(w.y)}%` } : undefined}
-            className={`absolute inline-flex min-h-11 max-w-[80%] items-center gap-1.5 rounded-pill bg-paper px-4 text-label text-ink shadow-raised transition-transform duration-200 hover:-translate-y-0.5 ${lop}`}
+            className={`absolute min-h-11 max-w-[80%] items-center gap-1.5 rounded-pill bg-paper px-4 text-label text-ink shadow-raised transition-transform duration-200 hover:-translate-y-0.5 ${lop}`}
         >
             <b lang="de" className="truncate font-semibold">
                 {w.front}
@@ -68,8 +68,8 @@ export function AnhCuaNgay({ anh, kieu }: { anh: AnhNgay; kieu: 'the' | 'lon' })
                     decoding="async"
                     className="absolute inset-0 size-full object-cover"
                 />
-                {anh.words.map((w, i) => nutNhan(w, i, `-translate-x-1/2 -translate-y-1/2 ${kieu === 'the' ? 'hidden md:inline-flex' : ''}`, true))}
-                {kieu === 'the' && chinh && nutNhan(chinh, iChinh, 'bottom-3 left-3 md:hidden', false)}
+                {anh.words.map((w, i) => nutNhan(w, i, `-translate-x-1/2 -translate-y-1/2 ${kieu === 'the' ? 'hidden md:inline-flex' : 'inline-flex'}`, true))}
+                {kieu === 'the' && chinh && nutNhan(chinh, iChinh, 'bottom-3 left-3 inline-flex md:hidden', false)}
             </div>
 
             {kieu === 'the' && n > 0 && (

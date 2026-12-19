@@ -230,7 +230,7 @@ export function Summary(props: {
             <p className="mt-1 text-label text-ink-2 tabular-nums">{GRADES.map((g) => `${g.label} ${stats.perGrade[g.id]}`).join(' · ')}</p>
             {props.daGuiHet && cho > 0 && <p className="mt-3 text-label text-ink-2">{t('hoc.conChoGui', { n: cho })}</p>}
 
-            {stats.grown.length > 0 && <CayLonLen grown={stats.grown} byId={byId} />}
+            {stats.grown.length > 0 && <LenChang grown={stats.grown} byId={byId} />}
 
             {xong && <p className="mt-8 font-semibold">{t('hoc.hetChoNay')}</p>}
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -256,22 +256,22 @@ export function Summary(props: {
     );
 }
 
-function CayLonLen({ grown, byId }: { grown: { id: number; from: number; to: number }[]; byId: Map<number, TheHoc> }) {
+function LenChang({ grown, byId }: { grown: { id: number; from: number; to: number }[]; byId: Map<number, TheHoc> }) {
     return (
-        <section aria-labelledby="cay-lon" className="mt-8">
-            <h2 id="cay-lon" className="text-title font-bold">
-                {t('hoc.cayLonLen')}
+        <section aria-labelledby="len-chang" className="mt-8">
+            <h2 id="len-chang" className="text-title font-bold">
+                {t('hoc.lenChang')}
             </h2>
             <ul className="mt-2 grid gap-x-8 sm:grid-cols-2">
                 {grown.map((c, i) => (
-                    <CayMot key={c.id} c={c} i={i} the={byId.get(c.id)} />
+                    <LenChangMot key={c.id} c={c} i={i} the={byId.get(c.id)} />
                 ))}
             </ul>
         </section>
     );
 }
 
-function CayMot({ c, i, the }: { c: { id: number; from: number; to: number }; i: number; the: TheHoc | undefined }) {
+function LenChangMot({ c, i, the }: { c: { id: number; from: number; to: number }; i: number; the: TheHoc | undefined }) {
     return (
         <li className="flex min-h-12 items-center justify-between gap-4 border-b border-line py-2">
             <span className="min-w-0 font-semibold break-words">{the && <TuDuc the={the} />}</span>

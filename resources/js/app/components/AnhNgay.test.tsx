@@ -9,8 +9,9 @@ import { AnhCuaNgay } from './AnhNgay';
 
 // Giao diện L, đợt 4: nhãn từ trên ảnh và phiếu từ (docs/viec-giao-dien-l-dot-4.md 1.5).
 /** Chờ GET /toi về rồi mới vẽ ảnh (nút sao cần biết có phải khách không). */
+let kieuVe: 'lon' | 'the' = 'lon';
 function SauKhiCoToi() {
-    return useTaiKhoan().toi ? <AnhCuaNgay anh={anhMau()} kieu="lon" /> : null;
+    return useTaiKhoan().toi ? <AnhCuaNgay anh={anhMau()} kieu={kieuVe} /> : null;
 }
 const mo = async (o: { khach?: boolean; tuyen?: Record<string, Tuyen> } = {}) => {
     const goi = giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau(o.khach ? { guest: true } : {}) } }), ...o.tuyen });
@@ -37,6 +38,33 @@ beforeEach(() => {
 
 afterEach(() => {
     vi.unstubAllGlobals();
+    kieuVe = 'lon';
+});
+
+// Đợt 10 (docs/viec-giao-dien-l-dot-10.md 1.1): mỗi từ chỉ hiện một nhãn. Lớp hiển thị do nơi gọi đưa vào, không để
+// inline-flex ở lớp gốc cạnh hidden (CSS dựng ra .hidden đứng trước .inline-flex nên inline-flex thắng, điện thoại hiện hai nhãn).
+describe('Ảnh của ngày: lớp hiển thị của nhãn', () => {
+    const lop = () => screen.getAllByRole('button', { name: /^(das|die|der) / }).map((b) => b.className.split(/\s+/));
+
+    it('kiểu thẻ (Hôm nay): nhãn nào có hidden thì không có inline-flex trần; đúng một nhãn góc chỉ hiện ở điện thoại', async () => {
+        kieuVe = 'the';
+        await mo();
+        const ds = lop();
+        for (const l of ds) if (l.includes('hidden')) expect(l).not.toContain('inline-flex');
+        expect(ds.filter((l) => l.includes('md:hidden'))).toHaveLength(1);
+        expect(ds.filter((l) => l.includes('md:inline-flex'))).toHaveLength(ds.length - 1);
+    });
+
+    it('kiểu lớn (màn Ảnh hôm nay): mọi nhãn hiện, không có nhãn góc', async () => {
+        await mo();
+        const ds = lop();
+        expect(ds.length).toBeGreaterThan(0);
+        for (const l of ds) {
+            expect(l).toContain('inline-flex');
+            expect(l).not.toContain('hidden');
+            expect(l).not.toContain('md:hidden');
+        }
+    });
 });
 
 describe('Ảnh của ngày: nhãn và phiếu từ', () => {

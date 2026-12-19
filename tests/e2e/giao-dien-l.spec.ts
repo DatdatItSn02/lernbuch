@@ -271,6 +271,15 @@ test('Hôm nay L: ảnh của ngày, phiếu từ, màn Ảnh hôm nay, học c�
         await expect(nhan).toBeFocused();
     }
 
+    // Đợt 10 (docs/viec-giao-dien-l-dot-10.md 1.1): điện thoại chỉ một nhãn (từ chính ở góc), máy tính đủ nhãn theo vị trí
+    const cacNhan = page.locator('[data-anh-ngay] > div button[aria-haspopup="dialog"]');
+    const tong = await cacNhan.count();
+    expect(tong).toBeGreaterThan(1);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.locator('[data-anh-ngay] > div button[aria-haspopup="dialog"]:visible')).toHaveCount(1);
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect(page.locator('[data-anh-ngay] > div button[aria-haspopup="dialog"]:visible')).toHaveCount(tong - 1);
+
     await page.setViewportSize({ width: 320, height: 720 });
     await kiemMan(page, 'hom-nay-l-320');
 

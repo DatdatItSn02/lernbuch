@@ -104,7 +104,7 @@ it('trang Thành tích: xu, chuỗi, mọi huy hiệu kèm tiến độ (không 
     expect($d['coins'])->toBe(['balance' => 60, 'total' => 60])   // seen_100 vừa nhận: +50
         ->and($d['streak'])->toBe(['current' => 0, 'longest' => 3, 'freezes' => 1, 'freeze_max' => 2, 'freeze_price' => 300])
         ->and($d['badges'])->toHaveCount(10)
-        ->and($theoMa['seen_100'])->toMatchArray(['have' => 100, 'need' => 100, 'coins' => 50, 'icon' => 'seed', 'name' => 'Trăm hạt giống'])
+        ->and($theoMa['seen_100'])->toMatchArray(['have' => 100, 'need' => 100, 'coins' => 50, 'icon' => 'seed', 'name' => 'Trăm bước đầu'])
         ->and($theoMa['seen_100']['earned_at'])->toBeInt()
         ->and($theoMa['seen_500'])->toMatchArray(['have' => 140, 'need' => 500, 'earned_at' => null])
         ->and($theoMa['streak_7'])->toMatchArray(['have' => 3, 'need' => 7])
@@ -125,3 +125,25 @@ it('Hôm nay: ngày đóng băng trong dải 14 ngày có frozen; ngày khác kh
     expect($ngay->where('frozen', true)->pluck('date')->all())->toBe(['2026-12-06'])
         ->and($ngay->filter(fn ($d) => array_key_exists('frozen', $d))->count())->toBe(1);
 });
+
+// Giao diện L, đợt 10 (docs/viec-giao-dien-l-dot-10.md 1.2): tên huy hiệu theo leo núi; migration đổi được cả hai chiều
+it('migration đổi tên huy hiệu sang leo núi, không còn chữ trồng cây; down trả tên cũ', function () {
+    $mig = require database_path('migrations/2027_06_15_000001_ten_huy_hieu_leo_nui.php');
+    $ten = fn () => DB::table('achievements')->pluck('name_vi', 'code')->all();
+
+    $mig->down();
+    expect($ten()['first_session'])->toBe('Gieo hạt')
+        ->and(DB::table('achievements')->where('code', 'mastered_100')->value('description_vi'))->toBe('100 thẻ đạt mức Thành thạo');
+
+    $mig->up();
+    $moi = $ten();
+    expect($moi['first_session'])->toBe('Bước đầu tiên')
+        ->and($moi['streak_7'])->toBe('Một tuần trên đường')
+        ->and($moi['mastered_100'])->toBe('Trăm từ lên đỉnh')
+        ->and(DB::table('achievements')->where('code', 'mastered_100')->value('description_vi'))->toBe('100 thẻ lên tới Đỉnh núi');
+
+    foreach ($moi as $ma => $t) {
+        expect(mb_strtolower((string) $t))->not->toMatch('/hạt|cây|vườn|tưới|mầm|gặt|luống/u', (string) $ma);
+    }
+});
+

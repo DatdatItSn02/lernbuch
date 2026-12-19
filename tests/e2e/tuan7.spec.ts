@@ -3,7 +3,7 @@ import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import { chupDu, dangNhap, emailHoc } from './phien';
 
 // G3 tuần 7, mục tự kiểm 16 trên trình duyệt thật, hai cỡ màn hình: mục tiêu ngày, nhắc học ở Cài đặt, trang Thành tích
-// (mua đóng băng), học một phiên thì có chuỗi và huy hiệu "Gieo hạt". Tài khoản 22 của mỗi cỡ màn hình: NguoiHocThuSeeder
+// (mua đóng băng), học một phiên thì có chuỗi và huy hiệu "Bước đầu tiên". Tài khoản 22 của mỗi cỡ màn hình: NguoiHocThuSeeder
 // xoá dữ liệu học, xu, huy hiệu của nó và đặt 400 xu mỗi lần chạy.
 
 test.use({ storageState: { cookies: [], origins: [] } });
@@ -67,7 +67,7 @@ test('mục tiêu ngày, nhắc học, thành tích, chuỗi và huy hiệu', as
     await expect(page.getByText('Chưa đủ xu.')).toBeVisible();
     await kiem(page, info, 'thanh-tich');
 
-    // (d) Học một phiên Flashcard, chấm 2 thẻ rồi thoát: chuỗi 1 ngày, huy hiệu Gieo hạt
+    // (d) Học một phiên Flashcard, chấm 2 thẻ rồi thoát: chuỗi 1 ngày, huy hiệu Bước đầu tiên
     await page.goto('/app/hoc');
     await expect(page.getByText(/^1\/\d+$/)).toBeVisible();
     for (let i = 0; i < 2; i++) {
@@ -85,7 +85,7 @@ test('mục tiêu ngày, nhắc học, thành tích, chuỗi và huy hiệu', as
 
     // Giao diện L: chuỗi và huy hiệu nằm ở màn Tiến độ
     await page.goto('/app/thanh-tich');
-    const gieo = page.getByRole('region', { name: 'Huy hiệu' }).getByRole('listitem').filter({ hasText: 'Gieo hạt' });
+    const gieo = page.getByRole('region', { name: 'Huy hiệu' }).getByRole('listitem').filter({ hasText: 'Bước đầu tiên' });
     await expect(gieo).toContainText('Đã nhận');
     await expect(page.getByText('Hiện tại: 1 ngày')).toBeVisible();
 

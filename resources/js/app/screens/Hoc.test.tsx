@@ -153,7 +153,7 @@ describe('Học: phiên flashcard từ máy chủ', () => {
         for (let i = 0; i < 3; i++) cham('3');
         expect(word()).toBe('die Zahl');
         // Lần gặp lại: mức sau khi Quên (Đang học)
-        expect(screen.getByText('Mầm · Đang học')).toBeTruthy();
+        expect(screen.getByText('Rừng thông · Đang học')).toBeTruthy();
     });
 
     it('P nghe từ, S nghe chậm, E nghe câu ví dụ (cả trước khi lật); thẻ không có câu ví dụ thì E không đọc', async () => {
@@ -194,7 +194,7 @@ describe('Học: phiên flashcard từ máy chủ', () => {
         expect(screen.getByRole('heading', { level: 1, name: 'Xong phiên' })).toBeTruthy();
         expect(screen.getByText('Đã học 4 thẻ: 2 từ mới, 2 thẻ ôn. 4 thẻ lên mức.')).toBeTruthy();
         expect(screen.getByText('Quên 0 · Khó 0 · Tốt 4 · Dễ 0')).toBeTruthy();
-        const grown = within(screen.getByRole('region', { name: 'Cây lớn lên' })).getAllByRole('listitem');
+        const grown = within(screen.getByRole('region', { name: 'Lên chặng mới' })).getAllByRole('listitem');
         expect(grown.map((li) => li.textContent)).toEqual(['die Zahltừ Quen lênKhá', 'zahlentừ Mới lênQuen', 'das Brottừ Đang học lênQuen', 'zählentừ Mới lênQuen']);
 
         await waitFor(() => expect(guiLuot(goi).map((l) => l.card_id)).toEqual([10, 8, 2, 9]));

@@ -136,7 +136,7 @@ Trong `CayChuDe.tsx`, `ChuDe.tsx`, `TaiVeMay.tsx`, `lib/srs.ts`: bỏ nhánh `!l
 
 ## 5. Thứ tự làm
 
-- [ ] Đầu lượt: rebase, ghi `docs/phoi-hop.md`, đẩy (`[skip ci]`).
+- [x] Đầu lượt: rebase, ghi `docs/phoi-hop.md`, đẩy (`[skip ci]`).
 - [ ] Bước 1 (mục 1.1, 1.2 và test). Tài liệu: đánh dấu ở đây. Đẩy nhánh, CI xanh, `git merge-base --is-ancestor origin/main HEAD`, `git push origin HEAD:main`, chờ deploy. Migration tên huy hiệu chạy theo deploy.
 - [ ] Bước 2 (mục 2) và bước 3 (mục 3) cùng test mục 4: một hoặc hai lần đẩy nhánh tuỳ CI.
 - [ ] Tài liệu: file này (mục 6), `docs/viec-giao-dien-l.md` (dòng đợt 10), `docs/phoi-hop.md`, `docs/huong-dan-lam-viec.md` (đoạn "Có thêm từ đợt 10": không còn trang Cấp độ và dải ba tab; `?nhom=`; `learned_count`; `tachTen`; khối Lọc ở trang chủ đề; lớp hiển thị của nhãn ảnh), `DESIGN.md` (một gạch đầu dòng: danh sách dài thì chọn một nhóm, mỗi dòng một việc, bộ lọc nằm sau nút Lọc).
@@ -145,4 +145,5 @@ Trong `CayChuDe.tsx`, `ChuDe.tsx`, `TaiVeMay.tsx`, `lib/srs.ts`: bỏ nhánh `!l
 
 ## 6. Ghi chú khi làm
 
-(Opus ghi: số test, lỗi gặp trên CI, chỗ làm khác file này và lý do.)
+- 19/12, bước 1: lớp hiển thị nhãn ảnh đưa vào từ nơi gọi; chữ leo núi ở `vi.ts`, `en.ts`, `seed.sql`, migration `2027_06_15_000001_ten_huy_hieu_leo_nui.php` (đổi `name_vi` 10 mã và mô tả `mastered_100`); bỏ khối `giaiDoan`, `stageName` chỉ còn tên chặng. Test: 2 Vitest nhãn ảnh, 1 e2e đếm nhãn đang hiện (390 và 1280), 1 Pest migration hai chiều; sửa 7 test có chữ cũ (gồm `LevelIconL`, `chang.test.ts`).
+- Bẫy gặp: thay chuỗi bằng regex `'[^']*'` làm hỏng `'Gardener\'s hands'` (dấu nháy có gạch chéo); ở `i18n` nên thay cả dòng.

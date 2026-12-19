@@ -16,8 +16,8 @@ describe('LevelIcon ở giao diện L', () => {
         expect(new Set(hinh).size).toBe(6);
     });
 
-    it('giao diện cũ: cây', () => {
+    it('tên cho trình đọc là tên chặng leo núi (đợt 10: không còn tên giai đoạn cây)', () => {
         render(<LevelIcon level={5} />);
-        expect(screen.getByRole('img').getAttribute('aria-label')).toContain('Quả');
+        expect(screen.getByRole('img').getAttribute('aria-label')).toContain('Đỉnh núi');
     });
 });

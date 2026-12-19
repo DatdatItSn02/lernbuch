@@ -48,10 +48,10 @@ describe('Hôm nay: số liệu thật từ máy chủ', () => {
         mo();
         await tieuDe();
         const name = screen.getByRole('img', { name: /^Hộp thẻ theo mức thuộc/ }).getAttribute('aria-label')!;
-        expect(name).toContain('Hạt (Mới) 12 thẻ, 9 sắp học');
-        expect(name).toContain('Mầm (Đang học) 7 thẻ, 4 đến hạn');
-        expect(name).toContain('Quả (Thành thạo) 2 thẻ');
-        expect(name).not.toContain('Quả (Thành thạo) 2 thẻ,');
+        expect(name).toContain('Thung lũng (Mới) 12 thẻ, 9 sắp học');
+        expect(name).toContain('Rừng thông (Đang học) 7 thẻ, 4 đến hạn');
+        expect(name).toContain('Đỉnh núi (Thành thạo) 2 thẻ');
+        expect(name).not.toContain('Đỉnh núi (Thành thạo) 2 thẻ,');
     });
 
     it('14 ô ngày: 10 ngày qua, hôm nay đang chọn, 3 ngày tới, thứ theo ngày của máy chủ', async () => {

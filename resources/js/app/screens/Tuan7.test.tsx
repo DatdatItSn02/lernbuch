@@ -68,7 +68,7 @@ describe('Hôm nay: dòng của tuần 7', () => {
         const days = homNayMau().days.map((d, i) => (i === 9 ? { ...d, frozen: true as const } : d));
         mo({ reviewed_today: 20, goal: 20, badges_today: ['first_session', 'streak_7'], freezes: 1, days });
         expect(await screen.findByText('20/20 thẻ · Đã đạt mục tiêu hôm nay')).toBeTruthy();
-        expect(screen.getByRole('link', { name: 'Huy hiệu mới: Gieo hạt, Một tuần tưới cây' }).getAttribute('href')).toBe('/thanh-tich');
+        expect(screen.getByRole('link', { name: 'Huy hiệu mới: Bước đầu tiên, Một tuần trên đường' }).getAttribute('href')).toBe('/thanh-tich');
         expect(screen.getByText('Hôm qua chuỗi được giữ nhờ một lượt đóng băng.')).toBeTruthy();
         expect(within(screen.getByRole('tablist')).getAllByRole('tab')[9].textContent).toContain('(đóng băng)');
     });
@@ -78,8 +78,8 @@ const DL: DuLieu = {
     coins: { balance: 400, total: 900 },
     streak: { current: 5, longest: 12, freezes: 0, freeze_max: 2, freeze_price: 300 },
     badges: [
-        { code: 'first_session', name: 'Gieo hạt', description: 'Học xong phiên đầu tiên', icon: 'seed', coins: 20, earned_at: 1764201600, have: 1, need: 1 },
-        { code: 'streak_7', name: 'Một tuần tưới cây', description: 'x', icon: 'sprout', coins: 50, earned_at: null, have: 5, need: 7 },
+        { code: 'first_session', name: 'Bước đầu tiên', description: 'Học xong phiên đầu tiên', icon: 'seed', coins: 20, earned_at: 1764201600, have: 1, need: 1 },
+        { code: 'streak_7', name: 'Một tuần trên đường', description: 'x', icon: 'sprout', coins: 50, earned_at: null, have: 5, need: 7 },
         { code: 'moi_la', name: 'Huy hiệu lạ', description: 'Mô tả từ máy chủ', icon: 'la', coins: 5, earned_at: null, have: 0, need: 3 },
     ],
     coin_log: [
@@ -108,7 +108,7 @@ describe('Trang Thành tích', () => {
         expect(so[0]).toMatch(/^Huy hiệu.*\+20$/);
         expect(so[1]).toMatch(/^Đóng băng chuỗi.*−300$/);
         const huy = within(screen.getByRole('region', { name: 'Huy hiệu' })).getAllByRole('listitem');
-        expect(huy[0].textContent).toMatch(/Gieo hạt.*Học phiên đầu tiên.*Đã nhận.*\+20 xu/);
+        expect(huy[0].textContent).toMatch(/Bước đầu tiên.*Học phiên đầu tiên.*Đã nhận.*\+20 xu/);
         expect(huy[1].textContent).toContain('5/7 · +50 xu');
         expect(huy[2].textContent).toContain('Huy hiệu lạ');
         expect(huy[2].textContent).toContain('Mô tả từ máy chủ');
@@ -148,7 +148,7 @@ describe('Trang Thành tích', () => {
         datNgonNgu('en');
         mo(DL, () => ({ json: {} }));
         expect(await screen.findByRole('heading', { level: 1, name: 'Achievements' })).toBeTruthy();
-        expect(screen.getByText('Seed sown')).toBeTruthy();
+        expect(screen.getByText('First step')).toBeTruthy();
         expect(screen.getByRole('button', { name: 'Buy 1 freeze (300 coins)' })).toBeTruthy();
     });
 });
