@@ -12,7 +12,7 @@ import { Hoc } from './screens/Hoc';
 import { HomNay } from './screens/HomNay';
 import { AnhHomNay } from './screens/AnhHomNay';
 import { KhongThay } from './screens/KhongThay';
-import { BaiTap, SoNhieu } from './screens/luyenTap/BaiTap';
+import { BaiTap, BaiTapBo, SoNhieu } from './screens/luyenTap/BaiTap';
 import { DongTuBang } from './screens/luyenTap/DongTu';
 import { ChiaDongTu, DienCau, LamBai } from './screens/luyenTap/LamBai';
 import { BaiNguPhap, NguPhap } from './screens/luyenTap/NguPhap';
@@ -120,6 +120,7 @@ export function AppRoutes() {
                 <Route path="ngu-phap" element={<NguPhap />} />
                 <Route path="ngu-phap/:slug" element={<BaiNguPhap />} />
                 <Route path="bai-tap" element={<BaiTap />} />
+                <Route path="bai-tap/bo" element={<BaiTapBo />} />
                 <Route path="so-nhieu" element={<SoNhieu />} />
                 <Route path="nghe" element={<Nghe />} />
                 <Route path="nghe/:id" element={<KhoaTheoDuong>{(k) => <ChepChinhTa key={k} />}</KhoaTheoDuong>} />

@@ -19,26 +19,30 @@ describe('Bài viết: danh sách', () => {
         });
         renderApp('/viet');
         expect(await screen.findByRole('heading', { level: 1, name: 'Bài viết' })).toBeTruthy();
-        const a = screen.getByRole('link', { name: 'E-Mail: Einladung' });
+        // Đợt 11: dòng chỉ có tên và kết quả; cấp, số từ thành title
+        const a = screen.getByRole('link', { name: /^E-Mail: Einladung/ });
         expect(a.getAttribute('href')).toBe('/viet/1');
-        expect(a.getAttribute('lang')).toBe('de');
-        expect(screen.getByText('A1 · Khoảng 30 từ · Chưa nộp')).toBeTruthy();
-        expect(screen.getByText('A2 · Khoảng 1 từ · 1 lần nộp · gần nhất 12/20')).toBeTruthy();
-        expect(screen.getByText('Khoảng 30 từ · 2 lần nộp · gần nhất 16/20')).toBeTruthy();
+        expect(within(a).getByText('E-Mail: Einladung').getAttribute('lang')).toBe('de');
+        expect(a.getAttribute('title')).toBe('A1 · Khoảng 30 từ');
+        expect(a.querySelector('[data-ket-qua]')).toBeNull();
+        const b = screen.getByRole('link', { name: /^Meine Wohnung/ });
+        expect(b.getAttribute('title')).toBe('A2 · Khoảng 1 từ');
+        expect(b.querySelector('[data-ket-qua]')?.textContent).toBe('12/20');
+        expect(screen.getByRole('link', { name: /^Ohne Stufe/ }).getAttribute('title')).toBe('Khoảng 30 từ');
     });
 
     it('lọc theo cấp; không khớp thì có câu báo; một cấp thì không có ô lọc', async () => {
         giaNoiDung({ 'GET /api/v1/viet': ds([de(1, 'Eins'), de(2, 'Zwei', { level: 'A2' })]) });
         const { unmount } = renderApp('/viet');
         const vung = await screen.findByRole('region', { name: 'Bài viết' });
-        fireEvent.change(within(vung).getByLabelText('Lọc theo cấp'), { target: { value: 'A2' } });
-        expect(within(vung).getAllByRole('link').map((x) => x.textContent)).toEqual(['Zwei']);
+        fireEvent.click(within(within(vung).getByRole('group', { name: 'Lọc theo cấp' })).getByRole('button', { name: 'A2' }));
+        expect([...vung.querySelectorAll('a [lang="de"]')].map((x) => x.textContent)).toEqual(['Zwei']);
         unmount();
 
         giaNoiDung({ 'GET /api/v1/viet': ds([de(1, 'Eins')]) });
         renderApp('/viet');
-        await screen.findByRole('link', { name: 'Eins' });
-        expect(screen.queryByLabelText('Lọc theo cấp')).toBeNull();
+        await screen.findByRole('link', { name: /^Eins/ });
+        expect(screen.queryByRole('group', { name: 'Lọc theo cấp' })).toBeNull();
     });
 
     it('chưa có đề thì có câu báo', async () => {

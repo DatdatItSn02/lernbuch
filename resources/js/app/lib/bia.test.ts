@@ -1,0 +1,26 @@
+import { describe, expect, it } from 'vitest';
+import tep from '../../../../public/anh/bia/bia.json';
+import { bia, biaChuDeVua, CAC_BIA } from './bia';
+
+// Chỉ lấy tên file (không nạp ảnh): kiểm mỗi ảnh có đủ hai cỡ trong public/anh/bia/
+const CAC_FILE = Object.keys(import.meta.glob('../../../../public/anh/bia/*.jpg', { query: '?url' })).map((p) => p.split('/').pop());
+
+describe('ảnh bìa', () => {
+    it('danh sách khớp public/anh/bia/bia.json (tên, điểm nhìn)', () => {
+        expect(CAC_BIA).toEqual(tep.map(({ ten, focus }) => ({ ten, focus })));
+    });
+
+    it('mỗi ảnh có đủ hai cỡ trong public/', () => {
+        for (const b of CAC_BIA) for (const r of [600, 1200]) expect(CAC_FILE).toContain(`${b.ten}-${r}.jpg`);
+    });
+
+    it('bia theo tên; chủ đề vừa theo slug', () => {
+        expect(bia('lt-doc')?.ten).toBe('lt-doc');
+        expect(bia('khong-co')).toBeNull();
+        expect(biaChuDeVua('lw-k01-hallo')?.ten).toBe('k01');
+        expect(biaChuDeVua('lw-k12-arbeit-lernen')?.ten).toBe('k12');
+        expect(biaChuDeVua('lw-k13-neu-in-der-nachbarschaft')).toBeNull();
+        expect(biaChuDeVua('lw-x-a1')).toBeNull();
+        expect(biaChuDeVua('banh-va-tiem-banh')).toBeNull();
+    });
+});

@@ -19,7 +19,7 @@ describe('Dấu khoá ở danh sách', () => {
             'GET /api/v1/doc': () => ({ json: { data: [bai(1, 'Im Supermarkt'), bai(2, 'Neue Fahrradwege', { level: 'A2', locked: true })] } }),
         });
         renderAppCoTaiKhoan('/doc');
-        const mo = await screen.findByRole('link', { name: 'Im Supermarkt' });
+        const mo = await screen.findByRole('link', { name: /^Im Supermarkt/ });
         expect(mo.getAttribute('href')).toBe('/doc/1');
         const khoa = screen.getByRole('link', { name: /Neue Fahrradwege/ });
         expect(khoa.getAttribute('href')).toBe('/doc/2');
@@ -34,7 +34,7 @@ describe('Dấu khoá ở danh sách', () => {
             'GET /api/v1/doc': () => ({ json: { data: [bai(1, 'Im Supermarkt'), bai(2, 'Neue Fahrradwege', { level: 'A2' })] } }),
         });
         renderAppCoTaiKhoan('/doc');
-        await screen.findByRole('link', { name: 'Neue Fahrradwege' });
+        await screen.findByRole('link', { name: /^Neue Fahrradwege/ });
         expect(screen.queryByText('Thuộc gói Premium')).toBeNull();
     });
 });

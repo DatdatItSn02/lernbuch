@@ -59,10 +59,10 @@ test('vào Bài đọc từ Bài tập; lọc Tin; đọc "Im Supermarkt", tra c
 
     // Bài tập → Bài đọc
     await page.goto('/app/bai-tap');
-    await page.getByRole('link', { name: /Bài đọc/ }).click();
+    await page.getByRole('navigation', { name: 'Cách luyện' }).getByRole('link', { name: 'Đọc', exact: true }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Bài đọc' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Im Supermarkt' })).toBeVisible();
-    await expect(page.getByText('A1 · Truyện ·', { exact: false }).first()).toBeVisible();
+    // Đợt 11: cấp, kiểu, số từ thành title của dòng
+    await expect(page.getByRole('link', { name: /^Im Supermarkt/ })).toHaveAttribute('title', /^A1 · Truyện ·/);
     await kiem(page, info, 'danh-sach');
 
     const kieu = page.getByRole('group', { name: 'Lọc theo kiểu' });

@@ -33,12 +33,15 @@ describe('Nghe chép chính tả: danh sách', () => {
         expect(within(chuaDat).getByRole('link', { name: 'Luyện lại: Im Café' }).getAttribute('href')).toBe('/nghe/1?on=1');
 
         const tv = screen.getByRole('region', { name: 'Thư viện' });
-        expect(within(tv).getByRole('link', { name: 'Im Café' }).getAttribute('href')).toBe('/nghe/1');
-        expect(within(tv).getByText('A1 · 3 câu · 2/3 câu đạt')).toBeTruthy();
-        expect(within(tv).getByText('A2 · 1 câu · 0/1 câu đạt')).toBeTruthy();
+        // Đợt 11: dòng chỉ có tên và kết quả; cấp, số câu thành title
+        const cafe = within(tv).getByRole('link', { name: /^Im Café/ });
+        expect(cafe.getAttribute('href')).toBe('/nghe/1');
+        expect(cafe.getAttribute('title')).toBe('A1 · 3 câu');
+        expect(cafe.querySelector('[data-ket-qua]')?.textContent).toBe('2/3 câu đạt');
+        expect(within(tv).getByRole('link', { name: /^Am Bahnhof/ }).getAttribute('title')).toBe('A2 · 1 câu');
 
         const toi = screen.getByRole('region', { name: 'Đường dẫn của tôi' });
-        expect(within(toi).getByText('3 câu · 0/3 câu đạt')).toBeTruthy();
+        expect(within(toi).getByRole('link', { name: /^Mein Video/ }).getAttribute('title')).toBe('3 câu');
         expect(within(toi).getByText(/Chỉ bạn thấy đường dẫn này/)).toBeTruthy();
     });
 
@@ -46,8 +49,8 @@ describe('Nghe chép chính tả: danh sách', () => {
         giaNoiDung({ 'GET /api/v1/nghe': danhSach({ library: [bai(1, 'Im Café'), bai(2, 'Am Bahnhof', { level: 'A2' })] }) });
         const { unmount } = renderApp('/nghe');
         const tv = await screen.findByRole('region', { name: 'Thư viện' });
-        fireEvent.change(within(tv).getByLabelText('Lọc theo cấp'), { target: { value: 'A2' } });
-        expect(within(tv).getAllByRole('link').filter((a) => a.getAttribute('lang') === 'de').map((a) => a.textContent)).toEqual(['Am Bahnhof']);
+        fireEvent.click(within(within(tv).getByRole('group', { name: 'Lọc theo cấp' })).getByRole('button', { name: 'A2' }));
+        expect([...tv.querySelectorAll('a [lang="de"]')].map((a) => a.textContent)).toEqual(['Am Bahnhof']);
         // Việc từ, nghe, đọc A2: mỗi bài có link Lời thoại
         expect(within(tv).getByRole('link', { name: 'Lời thoại: Am Bahnhof' }).getAttribute('href')).toBe('/nghe/2/loi-thoai');
         unmount();
@@ -249,7 +252,7 @@ describe('Nghe chép chính tả: danh sách', () => {
     it('khách xem thử: thấy thư viện, không có phần của tôi', async () => {
         giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau({ guest: true }) } }), 'GET /api/v1/nghe': danhSach({ library: [bai(1, 'Im Café')] }) });
         renderAppCoTaiKhoan('/nghe');
-        expect(await screen.findByRole('link', { name: 'Im Café' })).toBeTruthy();
+        expect(await screen.findByRole('link', { name: /^Im Café/ })).toBeTruthy();
         expect(screen.queryByRole('region', { name: 'Đường dẫn của tôi' })).toBeNull();
     });
 

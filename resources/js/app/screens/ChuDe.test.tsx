@@ -21,13 +21,14 @@ async function mo(duong: string) {
 }
 
 describe('Trang chủ đề (API): sổ từ hai cột', () => {
-    it('đầu trang: link về nhóm, tên hai thứ tiếng, một thanh tiến độ, nút Bắt đầu học và nút đổi chế độ', async () => {
+    it('đầu trang: link về chủ đề vừa, tên hai thứ tiếng, một thanh tiến độ, nút Bắt đầu học và nút đổi chế độ', async () => {
         await mo('/chu-de/banh-mi-tu-vung');
         expect(screen.getByRole('heading', { level: 1, name: 'Bánh mì · bánh ngọt' })).toBeTruthy();
         expect(screen.getByText('Bread · cake').getAttribute('lang')).toBe('en');
         const ve = within(screen.getByRole('navigation', { name: 'Vị trí' })).getByRole('link');
-        expect(ve.textContent).toBe('Ăn uống');
-        expect(ve.getAttribute('href')).toBe('/chu-de?nhom=an-uong');
+        // Đợt 11: về màn của chủ đề vừa
+        expect(ve.textContent).toBe('Bánh và tiệm bánh');
+        expect(ve.getAttribute('href')).toBe('/chu-de?nhom=an-uong&muc=banh-va-tiem-banh');
         // Không còn dòng "Từ vựng · n từ" và dòng tiến độ bằng chữ
         expect(screen.queryByText('Từ vựng · 5 từ')).toBeNull();
         expect(screen.queryByText(/chưa học · 0 đã thành quả/)).toBeNull();
@@ -218,10 +219,10 @@ describe('Trang chủ đề (API): sổ từ hai cột', () => {
         expect(screen.getByText('bánh mì')).toBeTruthy();
     });
 
-    it('chủ đề Giao tiếp: link về nhóm ở trang Giao tiếp, đếm theo câu', async () => {
+    it('chủ đề Giao tiếp: link về chủ đề vừa ở trang Giao tiếp, đếm theo câu', async () => {
         await mo('/chu-de/o-tiem-banh-giao-tiep');
         const ve = within(screen.getByRole('navigation', { name: 'Vị trí' })).getByRole('link');
-        expect(ve.getAttribute('href')).toBe('/giao-tiep?nhom=an-uong');
+        expect(ve.getAttribute('href')).toBe('/giao-tiep?nhom=an-uong&muc=banh-va-tiem-banh');
         expect(screen.getByRole('heading', { level: 2, name: '1 câu' })).toBeTruthy();
     });
 

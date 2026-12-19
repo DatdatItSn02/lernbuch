@@ -26,8 +26,6 @@ const danhSachNghe = (data: Partial<{ library: unknown[]; mine: unknown[]; faile
 });
 
 const ketQua = (a: HTMLElement) => a.querySelector('[data-ket-qua]');
-/** Link quay lại ở đầu trang (thanh điều hướng cũng có link cùng tên). */
-const quayLai = (ten: string) => screen.getAllByRole('link', { name: ten }).filter((a) => a.querySelector('svg') && a.closest('main'));
 
 describe('thư viện ở giao diện L', () => {
     beforeEach(() => {
@@ -53,7 +51,7 @@ describe('thư viện ở giao diện L', () => {
         expect(ketQua(within(vung).getByRole('link', { name: /^Neue Fahrradwege/ }))).toBeNull();
         expect(ketQua(within(vung).getByRole('link', { name: /^Ein Tag im Park/ }))?.textContent).toBe('Đã đọc');
         expect(screen.queryByRole('combobox')).toBeNull();
-        expect(quayLai('Luyện tập').map((x) => x.getAttribute('href'))).toEqual(['/bai-tap']);
+        expect(screen.getByRole('link', { name: 'Về Luyện tập' }).getAttribute('href')).toBe('/bai-tap');
 
         const ten = () => within(vung).queryAllByRole('link').map((x) => x.querySelector('[lang="de"]')?.textContent);
         const kieu = within(vung).getByRole('group', { name: 'Lọc theo kiểu' });
@@ -136,7 +134,7 @@ describe('thư viện ở giao diện L', () => {
         expect(within(tv).getByRole('link', { name: 'Nghe hiểu (2 câu hỏi)' }).getAttribute('href')).toBe('/nghe/1/cau-hoi');
         expect(within(tv).getByRole('link', { name: 'Lời thoại: Im Café' }).getAttribute('href')).toBe('/nghe/1/loi-thoai');
         expect(within(tv).getByRole('group', { name: 'Lọc theo cấp' })).toBeTruthy();
-        expect(quayLai('Luyện tập').map((x) => x.getAttribute('href'))).toEqual(['/bai-tap']);
+        expect(screen.getByRole('link', { name: 'Về Luyện tập' }).getAttribute('href')).toBe('/bai-tap');
 
         const toi = screen.getByRole('region', { name: 'Đường dẫn của tôi' });
         const nut = within(toi).getByRole('button', { name: 'Thêm đường dẫn' });
@@ -150,23 +148,6 @@ describe('thư viện ở giao diện L', () => {
         giaNoiDung({ 'GET /api/v1/nghe': danhSachNghe({}, { can_create: false }) });
         renderApp('/nghe');
         expect(await screen.findByText('Bạn đã dùng hết 3 đường dẫn của gói.')).toBeTruthy();
-        expect(screen.queryByRole('button', { name: 'Thêm đường dẫn' })).toBeNull();
-    });
-});
-
-describe('thư viện ở giao diện cũ', () => {
-    it('Đọc có ô chọn thả xuống, không có ô bấm, quay lại "Bài tập"; Nghe thấy sẵn ô Link YouTube', async () => {
-        giaNoiDung({ 'GET /api/v1/doc': ds([baiDoc(1, 'Im Supermarkt'), baiDoc(2, 'Zwei', { level: 'A2' })]) });
-        const { unmount } = renderApp('/doc');
-        expect(await screen.findByRole('combobox', { name: 'Lọc theo cấp' })).toBeTruthy();
-        expect(screen.queryByRole('group', { name: 'Lọc theo cấp' })).toBeNull();
-        expect(quayLai('Bài tập').map((x) => x.getAttribute('href'))).toEqual(['/bai-tap']);
-        expect(screen.getByRole('link', { name: 'Im Supermarkt' })).toBeTruthy();
-        unmount();
-
-        giaNoiDung({ 'GET /api/v1/nghe': danhSachNghe() });
-        renderApp('/nghe');
-        expect(await screen.findByRole('textbox', { name: 'Link YouTube' })).toBeTruthy();
         expect(screen.queryByRole('button', { name: 'Thêm đường dẫn' })).toBeNull();
     });
 });

@@ -38,6 +38,12 @@ async function axe(page: Page) {
     return violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`);
 }
 
+async function choAnhDau(page: Page) {
+    // Đợt 11: chờ ảnh bìa đầu tiên tải xong rồi mới kiểm hay chụp
+    const anh = page.locator('main img').first();
+    await expect.poll(() => anh.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), { timeout: 15_000 }).toBe(true);
+}
+
 async function kiemMan(page: Page, ten: string) {
     await expect(page.locator('html')).toHaveAttribute('data-skin', 'l');
     await page.evaluate(() => document.fonts.ready);
@@ -117,6 +123,12 @@ for (const theme of ['light', 'dark'] as const) {
         }
         await kiemMan(page, 'chu-de');
         await chupDu(page, info, `l-chu-de-${duoi}`);
+        // Đợt 11: màn của một chủ đề vừa (?muc=)
+        await page.locator('main ul li a').first().click();
+        await expect(page).toHaveURL(/muc=/);
+        await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+        await kiemMan(page, 'chu-de-muc');
+        await chupDu(page, info, `l-chu-de-muc-${duoi}`);
 
         // Đợt 10: trang một chủ đề, khối Lọc đóng rồi mở
         await page.goto('/app/chu-de/banh-mi-tu-vung');
@@ -198,10 +210,10 @@ for (const theme of ['light', 'dark'] as const) {
             await muc.filter({ hasText: 'Luyện tập' }).click();
             await expect(page).toHaveURL(/\/app\/bai-tap$/);
             await expect(page.getByRole('heading', { level: 1, name: 'Luyện tập' })).toBeVisible();
-            // Đợt 5d: ô Ngữ pháp mở đầu nhóm thứ hai ("Ngữ pháp và bài tập")
-            await expect(
-                page.getByRole('navigation', { name: 'Cách luyện' }).getByRole('list', { name: 'Ngữ pháp và bài tập' }).getByRole('link').first(),
-            ).toHaveAttribute('href', '/app/ngu-phap');
+            // Đợt 11: lưới ô ảnh, ô đầu là Nghe; không còn chữ xu
+            await expect(page.getByRole('navigation', { name: 'Cách luyện' }).getByRole('link').first()).toHaveAttribute('href', '/app/nghe');
+            await choAnhDau(page);
+            await expect(page.getByText(/\bxu\b/)).toHaveCount(0);
             await kiemMan(page, 'bai-tap');
             await chupDu(page, info, `l-bai-tap-${duoi}`);
             return;
@@ -373,6 +385,9 @@ test('Thẻ từ, Cài đặt (mục lục), Chủ đề ở giao diện L: đ�
     await page.goto('/app/chu-de');
     await expect(page.getByRole('group', { name: 'Nhóm' })).toBeVisible();
     await kiemMan(page, 'chu-de-l-320');
+    await page.locator('main ul li a').first().click();
+    await expect(page).toHaveURL(/muc=/);
+    await kiemMan(page, 'chu-de-muc-l-320');
     await chupDu(page, info, 'l-chu-de-gon');
 });
 
@@ -432,12 +447,14 @@ test('Tiến độ L: đường lên đỉnh, phiếu chặng có ảnh; đạt 
     await chupDu(page, info, 'l-tien-do-nui');
 });
 
-// Đợt 5d (docs/viec-giao-dien-l-dot-5d.md): Luyện tập hai nhóm, thư viện bốn kỹ năng. Chỉ đọc, không gửi form.
-test('Luyện tập L: hai nhóm ô; thư viện Đọc, Viết, Nói, Đề luyện, Nghe đạt WCAG, không tràn ở 320px', async ({ page }, info) => {
+// Đợt 5d, 11: Luyện tập là lưới ô ảnh; thư viện Đọc, Viết, Nói, Đề luyện, Nghe có banner ảnh. Chỉ đọc, không gửi form.
+test('Luyện tập L: lưới ô ảnh; thư viện Đọc, Viết, Nói, Đề luyện, Nghe đạt WCAG, không tràn ở 320px', async ({ page }, info) => {
     await batL(page);
     await page.goto('/app/bai-tap');
     const nav = page.getByRole('navigation', { name: 'Cách luyện' });
-    await expect(nav.getByRole('heading', { level: 2 })).toHaveText(['Kỹ năng', 'Ngữ pháp và bài tập']);
+    await expect(nav.getByRole('link', { name: 'Ngữ pháp', exact: true })).toHaveAttribute('href', '/app/ngu-phap');
+    await expect(nav.getByRole('heading', { level: 2 })).toHaveText(['Luyện nhanh']);
+    await choAnhDau(page);
     await kiemMan(page, 'luyen-tap-l');
     await chupDu(page, info, 'l-luyen-tap');
 
@@ -455,8 +472,15 @@ test('Luyện tập L: hai nhóm ô; thư viện Đọc, Viết, Nói, Đề luy
     for (const duong of ['/app/doc', '/app/viet', '/app/noi', '/app/de-luyen']) {
         await page.goto(duong);
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+        await expect(page.getByRole('link', { name: 'Về Luyện tập' })).toHaveAttribute('href', '/app/bai-tap');
         await expect(page.locator('main li a').first()).toBeVisible();
         await kiemMan(page, `${duong.slice(5)}-l-320`);
+    }
+    for (const duong of ['/app/bai-tap', '/app/bai-tap/bo', '/app/ngu-phap']) {
+        await page.goto(duong);
+        await expect(page.locator('h1')).toHaveCount(1);
+        await choAnhDau(page);
+        await kiemMan(page, `${duong.slice(5).replace('/', '-')}-l-320`);
     }
 
     await page.goto('/app/nghe');

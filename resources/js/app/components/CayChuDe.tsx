@@ -1,14 +1,16 @@
-import { ChevronRight } from 'lucide-react';
-import { useId, useState } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { Check } from 'lucide-react';
+import { Link, useLocation, useSearchParams } from 'react-router';
 import { DauKhoa } from './Goi';
+import { BannerTrang, OAnh } from './OAnh';
 import { TaiVeMay } from './TaiVeMay';
-import { VongTienDo } from './VongTienDo';
-import { LOP_CHIP } from '../screens/luyenTap/chung';
+import { LOP_HANG_TAB, LOP_TAB } from '../screens/luyenTap/chung';
+import { biaChuDeVua, duongBia } from '../lib/bia';
 import { duongHocChuDe } from '../lib/cheDoGanNhat';
 import { tachTen, type CayChuDe, type ChuDeNho, type NhomChuDe } from '../lib/noiDung';
 import { useTaiKhoan } from '../state/taiKhoan';
 import { t } from '../i18n';
+
+type MucChuDe = NhomChuDe['parents'][number];
 
 const cacChuDe = (g: NhomChuDe) => g.parents.flatMap((p) => p.topics);
 /** Chủ đề đang học dở: đã học ít nhất một từ, chưa học hết. */
@@ -30,32 +32,45 @@ export function chuDeHocTiep(g: NhomChuDe): ChuDeNho | null {
     return ds.find(dangHocDo) ?? ds.find((cd) => cd.learned_count === 0) ?? null;
 }
 
+/** Đợt 11: chủ đề vừa theo `?muc=` (kèm nhóm chứa nó); slug lạ thì null. */
+export function timMuc(cay: CayChuDe, slug: string | null): { nhom: NhomChuDe; muc: MucChuDe } | null {
+    if (!slug) return null;
+    for (const nhom of cay.groups) {
+        const muc = nhom.parents.find((p) => p.slug === slug);
+        if (muc) return { nhom, muc };
+    }
+    return null;
+}
+
+const demMuc = (p: MucChuDe) => ({
+    tong: p.topics.reduce((a, cd) => a + cd.card_count, 0),
+    daHoc: p.topics.reduce((a, cd) => a + Math.min(cd.learned_count, cd.card_count), 0),
+});
+
 /**
- * Giao diện L, đợt 10: trang Chủ đề chỉ hiện một nhóm (A1..C2 với dữ liệu thật), chọn bằng dãy ô; nhóm nằm trên
- * đường dẫn (?nhom=). Dưới dãy ô là ô "Học tiếp" rồi danh sách chủ đề vừa gập mở từng mục, mỗi dòng một vòng tiến độ.
+ * Giao diện L, đợt 11: trang Chủ đề chỉ hiện một nhóm (A1..C2), chọn bằng hàng tab; nhóm nằm trên đường dẫn (?nhom=).
+ * Dưới tab là ô "Học tiếp" rồi lưới ô ảnh, mỗi ô một chủ đề vừa (bìa chương). Bấm ô thì ?muc= mở màn của mục đó.
  */
 export function CayChuDeView({ cay }: { cay: CayChuDe }) {
     const [params, setParams] = useSearchParams();
+    const { pathname } = useLocation();
     const { toi } = useTaiKhoan();
+    const mo = timMuc(cay, params.get('muc'));
+    if (mo) return <ManMuc nhom={mo.nhom} muc={mo.muc} duong={pathname} />;
+
     const nhom = cay.groups.find((g) => g.slug === params.get('nhom')) ?? nhomMacDinh(cay.groups);
     if (!nhom) return null;
     const hocTiep = chuDeHocTiep(nhom);
-    const mucDau = (hocTiep && nhom.parents.find((p) => p.topics.some((cd) => cd.slug === hocTiep.slug))) || nhom.parents[0];
+    const mucTiep = hocTiep ? nhom.parents.find((p) => p.topics.some((cd) => cd.slug === hocTiep.slug)) : undefined;
 
     return (
         <>
             {cay.groups.length > 1 && (
-                <div role="group" aria-label={t('chuDeL.nhom')} className="-mx-5 mt-1 flex gap-1.5 overflow-x-auto px-5 py-1 md:mx-0 md:px-0">
+                <div role="group" aria-label={t('chuDeL.nhom')} className={`-mx-5 px-5 md:mx-0 md:px-0 ${LOP_HANG_TAB}`}>
                     {cay.groups.map((g) => {
                         const on = g.slug === nhom.slug;
                         return (
-                            <button
-                                key={g.slug}
-                                type="button"
-                                aria-pressed={on}
-                                onClick={() => setParams({ nhom: g.slug }, { replace: true })}
-                                className={`${LOP_CHIP(on)} shrink-0 whitespace-nowrap`}
-                            >
+                            <button key={g.slug} type="button" aria-pressed={on} onClick={() => setParams({ nhom: g.slug }, { replace: true })} className={LOP_TAB(on)}>
                                 {g.name}
                             </button>
                         );
@@ -63,15 +78,37 @@ export function CayChuDeView({ cay }: { cay: CayChuDe }) {
                 </div>
             )}
 
-            {hocTiep && <OHocTiep cd={hocTiep} to={hocTiep.locked ? `/chu-de/${hocTiep.slug}` : duongHocChuDe(toi, hocTiep.slug)} />}
+            {hocTiep && (
+                <OHocTiep cd={hocTiep} bia={mucTiep ? biaChuDeVua(mucTiep.slug)?.ten : undefined} to={hocTiep.locked ? `/chu-de/${hocTiep.slug}` : duongHocChuDe(toi, hocTiep.slug)} />
+            )}
 
-            <DanhSachMuc key={nhom.slug} nhom={nhom} moDau={mucDau?.slug ?? null} />
+            <ul className="mt-4 grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-3.5 lg:grid-cols-4">
+                {nhom.parents.map((p) => {
+                    const [ten, sau] = tachTen(p.name, '·');
+                    const { tong, daHoc } = demMuc(p);
+                    return (
+                        <li key={p.slug}>
+                            <OAnh
+                                to={`${pathname}?nhom=${encodeURIComponent(nhom.slug)}&muc=${encodeURIComponent(p.slug)}`}
+                                ten={ten}
+                                title={sau ?? undefined}
+                                lang={sau ? 'de' : undefined}
+                                bia={biaChuDeVua(p.slug)}
+                                tienDo={tong > 0 ? (daHoc / tong) * 100 : 0}
+                                xong={tong > 0 && daHoc >= tong}
+                                nhanDoc={t('chuDeL.oNhan', { ten, x: daHoc, n: tong })}
+                                sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                            />
+                        </li>
+                    );
+                })}
+            </ul>
         </>
     );
 }
 
-/** Ô "Học tiếp": tên tiếng Đức của chủ đề, thanh tiến độ, nút chạy; cả ô là một link tới phiên học. */
-function OHocTiep({ cd, to }: { cd: ChuDeNho; to: string }) {
+/** Ô "Học tiếp": ảnh bìa của chương (nếu có), chữ nhỏ "Học tiếp", tên tiếng Đức, thanh tiến độ; cả ô là một link tới phiên học. */
+function OHocTiep({ cd, to, bia }: { cd: ChuDeNho; to: string; bia?: string }) {
     const [ten, sau] = tachTen(cd.name, '—');
     const phanTram = cd.card_count > 0 ? Math.round((cd.learned_count / cd.card_count) * 100) : 0;
     return (
@@ -79,86 +116,77 @@ function OHocTiep({ cd, to }: { cd: ChuDeNho; to: string }) {
             to={to}
             aria-label={t('chuDeL.hocTiepNhan', { ten, x: cd.learned_count, n: cd.card_count })}
             data-testid="o-hoc-tiep"
-            className="mt-4 flex max-w-2xl items-center gap-4 rounded-lg bg-box p-4 text-on-box transition-colors duration-200 hover:bg-box/90"
+            className="mt-4 flex min-h-[92px] max-w-[520px] items-stretch overflow-hidden rounded-md bg-box text-on-box transition-colors duration-200 hover:bg-box/90"
         >
-            <span className="min-w-0 flex-1">
-                <span lang={sau ? 'de' : undefined} className="block text-title font-bold break-words">
+            {bia && <img src={duongBia(bia, 600)} alt="" className="w-28 shrink-0 object-cover" decoding="async" />}
+            <span className="flex min-w-0 flex-1 flex-col justify-center px-4 py-3">
+                <span className="text-label font-semibold opacity-80">{t('chuDe.hocTiep')}</span>
+                <span lang={sau ? 'de' : undefined} className="mt-0.5 block font-display text-title font-bold break-words">
                     {ten}
                 </span>
-                <span aria-hidden="true" className="mt-3 block h-1.5 overflow-hidden rounded-pill bg-on-box/25">
-                    <span className="block h-full rounded-pill bg-nhan" style={{ width: `${phanTram}%` }} />
+                <span aria-hidden="true" className="mt-3 block h-[5px] overflow-hidden rounded-sm bg-on-box/25">
+                    <span className="block h-full bg-nhan" style={{ width: `${phanTram}%` }} />
                 </span>
             </span>
         </Link>
     );
 }
 
-/** Danh sách chủ đề vừa của một nhóm; mỗi mục là một nút gập mở. Mặc định mở một mục; bấm mục khác thì mở thêm. */
-function DanhSachMuc({ nhom, moDau }: { nhom: NhomChuDe; moDau: string | null }) {
-    const [mo, setMo] = useState<Set<string>>(() => new Set(moDau ? [moDau] : []));
-    const uid = useId();
-    const bat = (slug: string) =>
-        setMo((cu) => {
-            const moi = new Set(cu);
-            if (moi.has(slug)) moi.delete(slug);
-            else moi.add(slug);
-            return moi;
-        });
-
+/** Màn của một chủ đề vừa (?muc=): banner ảnh có nút về nhóm, danh sách chủ đề nhỏ, nút tải cả mục. */
+function ManMuc({ nhom, muc, duong }: { nhom: NhomChuDe; muc: MucChuDe; duong: string }) {
+    const [ten, sau] = tachTen(muc.name, '·');
     return (
-        <ol className="mt-5 max-w-2xl border-t border-line">
-            {nhom.parents.map((p, i) => {
-                const [ten, sau] = tachTen(p.name, '·');
-                const tong = p.topics.reduce((a, cd) => a + cd.card_count, 0);
-                const daHoc = p.topics.reduce((a, cd) => a + Math.min(cd.learned_count, cd.card_count), 0);
-                const dangMo = mo.has(p.slug);
-                const vung = `${uid}-${i}`;
-                return (
-                    <li key={p.slug} className="border-b border-line">
-                        <h2>
-                            <button
-                                type="button"
-                                aria-expanded={dangMo}
-                                aria-controls={vung}
-                                onClick={() => bat(p.slug)}
-                                title={sau ?? undefined}
-                                className="group flex min-h-14 w-full items-center gap-3 py-2 text-left"
-                            >
-                                <span className="w-6 shrink-0 text-label text-ink-3 tabular-nums">{i + 1}</span>
-                                <span className="min-w-0 flex-1 font-bold break-words group-hover:underline">{ten}</span>
-                                <VongTienDo daHoc={daHoc} tong={tong} />
-                                <ChevronRight size={20} aria-hidden="true" className={`shrink-0 text-ink-3 transition-transform duration-200 ${dangMo ? 'rotate-90' : ''}`} />
-                            </button>
-                        </h2>
-                        <div id={vung} hidden={!dangMo}>
-                            {dangMo && (
-                                <div className="pb-2 pl-9">
-                                    <ul>
-                                        {p.topics.map((cd) => (
-                                            <li key={cd.slug}>
-                                                <DongChuDe cd={cd} dam={dangHocDo(cd)} />
-                                            </li>
-                                        ))}
-                                    </ul>
-                                    <TaiVeMay slugs={p.topics.map((cd) => cd.slug)} gon />
-                                </div>
-                            )}
-                        </div>
+        <>
+            <BannerTrang
+                bia={biaChuDeVua(muc.slug)}
+                ten={ten}
+                title={sau ?? undefined}
+                lang={sau ? 'de' : undefined}
+                ve={`${duong}?nhom=${encodeURIComponent(nhom.slug)}`}
+                tenVe={nhom.name}
+                cao="lon"
+            />
+            <ul className="mt-2 max-w-2xl">
+                {muc.topics.map((cd) => (
+                    <li key={cd.slug} className="border-b border-line">
+                        <DongChuDe cd={cd} />
                     </li>
-                );
-            })}
-        </ol>
+                ))}
+            </ul>
+            <div className="mt-1 max-w-2xl">
+                <TaiVeMay slugs={muc.topics.map((cd) => cd.slug)} gon />
+            </div>
+        </>
     );
 }
 
-function DongChuDe({ cd, dam }: { cd: ChuDeNho; dam: boolean }) {
+function DongChuDe({ cd }: { cd: ChuDeNho }) {
     const [ten, sau] = tachTen(cd.name, '—');
+    const het = cd.card_count > 0 && cd.learned_count >= cd.card_count;
     return (
-        <Link to={`/chu-de/${cd.slug}`} title={sau ?? undefined} className="group flex min-h-12 items-center gap-3 py-1.5">
-            <span lang={sau ? 'de' : undefined} className={`min-w-0 flex-1 break-words group-hover:underline ${dam ? 'font-bold' : ''}`}>
+        <Link to={`/chu-de/${cd.slug}`} title={sau ?? undefined} className="group flex min-h-14 items-center gap-3 py-2">
+            <span lang={sau ? 'de' : undefined} className={`min-w-0 flex-1 break-words group-hover:underline ${dangHocDo(cd) ? 'font-bold' : ''}`}>
                 {ten}
             </span>
-            {cd.locked ? <DauKhoa /> : <VongTienDo daHoc={cd.learned_count} tong={cd.card_count} />}
+            {cd.locked ? (
+                <DauKhoa />
+            ) : het ? (
+                <span role="img" aria-label={t('chuDeL.daHocHet')} data-thanh-nho="het" className="text-tim">
+                    <Check size={20} strokeWidth={2.6} aria-hidden="true" />
+                </span>
+            ) : (
+                <ThanhTienDoNho x={cd.learned_count} n={cd.card_count} />
+            )}
         </Link>
+    );
+}
+
+/** Thanh tiến độ nhỏ 44×5px của một chủ đề; trình đọc màn hình đọc "{x}/{n} từ". */
+function ThanhTienDoNho({ x, n }: { x: number; n: number }) {
+    const pct = n > 0 ? Math.round((Math.max(0, Math.min(x, n)) / n) * 100) : 0;
+    return (
+        <span role="img" aria-label={t('chuDeL.vong', { x, n })} data-thanh-nho={x > 0 ? 'dang' : 'rong'} className="block h-[5px] w-11 shrink-0 overflow-hidden rounded-sm bg-sunken">
+            <span className="block h-full bg-tim" style={{ width: `${pct}%` }} />
+        </span>
     );
 }

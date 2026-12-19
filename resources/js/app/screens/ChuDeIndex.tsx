@@ -1,5 +1,5 @@
-import { Link } from 'react-router';
-import { CayChuDeView } from '../components/CayChuDe';
+import { Link, useSearchParams } from 'react-router';
+import { CayChuDeView, timMuc } from '../components/CayChuDe';
 import { Sheet } from '../components/Shell';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
 import { type BoThe, type CayChuDe } from '../lib/noiDung';
@@ -26,12 +26,15 @@ export function ChuDeIndex({ kieu = 'chu-de' }: { kieu?: Kieu }) {
     const cay = duLieu?.data;
     const coThe = (ma: string) => (boThe.duLieu?.data ?? []).some((b) => b.code === ma && b.card_count > 0);
     const congTac = coThe('vocab') && coThe('comm');
+    // Đợt 11: màn một chủ đề vừa (?muc=) có h1 riêng ở banner
+    const [params] = useSearchParams();
+    const coMuc = cay ? timMuc(cay, params.get('muc')) !== null : false;
 
     return (
         <Sheet>
             <div className="px-5 py-5 md:px-8 md:py-6">
-                <h1 className="sr-only">{t(k.tieuDe)}</h1>
-                {congTac && (
+                {!coMuc && <h1 className="sr-only">{t(k.tieuDe)}</h1>}
+                {congTac && !coMuc && (
                     <nav aria-label={t('chuDeL.loaiThe')} className="mb-3 inline-flex rounded-pill border border-line p-0.5">
                         {(['chu-de', 'giao-tiep'] as const).map((ma) => {
                             const on = ma === kieu;

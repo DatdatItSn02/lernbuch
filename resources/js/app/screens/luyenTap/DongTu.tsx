@@ -13,6 +13,8 @@ import { useTitle } from '../../lib/useTitle';
 import { useStore } from '../../state/store';
 import { so, t } from '../../i18n';
 import { LOP_CHIP, LocCap, NutLink } from './chung';
+import { BannerTrang } from '../../components/OAnh';
+import { bia } from '../../lib/bia';
 import { NutBaoLoi } from '../../components/NutBaoLoi';
 
 const CHO_TIM_MS = 220;
@@ -141,9 +143,9 @@ export function DongTuBang() {
     const conLai = trang ? trang.meta.total - trang.ds.length : 0;
 
     return (
-        <Sheet className="px-5 py-6 md:px-8">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-                <h1 className="text-headline font-bold">{t('nguPhap.bangDongTu')}</h1>
+        <Sheet className="px-5 py-5 md:px-8 md:py-7">
+            <BannerTrang bia={bia('lt-ngu-phap')} ten={t('nguPhap.bangDongTu')} ve="/ngu-phap" tenVe={t('khung.nguPhap')} />
+            <div className="mt-3 flex flex-wrap items-center gap-3">
                 <NutLink to={`/bai-tap/chia-dong-tu${truyVan({ cap: cap.join(','), tach: tach ? 1 : null })}`} chinh>
                     {t('dongTu.luyenChia')}
                 </NutLink>

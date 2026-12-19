@@ -3,7 +3,6 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { tenCap } from '../../lib/noiDung';
 import { t } from '../../i18n';
-import { laGiaoDienL } from '../../lib/giaoDien';
 
 /** Cấp có nội dung luyện tập (A1–B2). */
 export const CAC_CAP = [1, 2, 3, 4] as const;
@@ -11,10 +10,17 @@ export const CAC_CAP = [1, 2, 3, 4] as const;
 const NUT = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 py-2 text-center font-semibold transition-colors duration-200';
 export const LOP_NUT_CHINH = `${NUT} bg-tim font-bold text-on-tim hover:bg-tim-strong`;
 export const LOP_NUT_PHU = `${NUT} border border-line-strong hover:bg-sunken`;
+/** Ô lọc (đợt 11: chữ nhật bo góc, không còn viên tròn). */
 export const LOP_CHIP = (on: boolean) =>
-    `flex min-h-11 items-center gap-1.5 ${laGiaoDienL() ? 'rounded-pill' : 'rounded-md'} border px-3 text-label font-semibold transition-colors duration-200 ${
+    `flex min-h-11 items-center gap-1.5 rounded-md border px-3 text-label font-semibold transition-colors duration-200 ${
         on ? 'border-tim bg-tim-tint text-ink' : 'border-line text-ink-2 hover:border-line-strong hover:text-ink'
     }`;
+/** Đợt 11: tab chữ gạch chân (chọn cấp); hàng tab dùng LOP_HANG_TAB. */
+export const LOP_TAB = (on: boolean) =>
+    `-mb-px flex min-h-11 shrink-0 items-center border-b-[3px] px-4 font-semibold whitespace-nowrap transition-colors duration-200 ${
+        on ? 'border-tim text-ink' : 'border-transparent text-ink-2 hover:text-ink'
+    }`;
+export const LOP_HANG_TAB = 'flex overflow-x-auto border-b border-line';
 
 export function NutLink({ to, chinh = false, children, className = '' }: { to: string; chinh?: boolean; children: ReactNode; className?: string }) {
     return (

@@ -8,50 +8,58 @@ const bai = (id: number, title: string, doi = {}) => ({ id, title, kind: 'story'
 const ds = (data: unknown[]) => () => ({ json: { data } });
 
 describe('Bài đọc: danh sách', () => {
-    it('dòng phụ có cấp, kiểu, số từ; thêm "Đã đọc" và điểm khi có; tên là tiếng Đức và dẫn tới bài', async () => {
+    it('đợt 11: banner về Luyện tập, không mô tả; dòng chỉ có tên (lang="de") và kết quả; cấp, kiểu, số từ thành title', async () => {
         giaNoiDung({
             'GET /api/v1/doc': ds([
                 bai(1, 'Im Supermarkt', { read: true, quiz: { correct: 2, total: 3 } }),
                 bai(2, 'Neue Fahrradwege', { kind: 'news', level: 'A2', words: 1 }),
-                bai(3, 'Ohne Stufe', { level: null, words: 120 }),
+                bai(3, 'Ohne Stufe', { level: null, words: 120, read: true }),
             ]),
         });
         renderApp('/doc');
         expect(await screen.findByRole('heading', { level: 1, name: 'Bài đọc' })).toBeTruthy();
-        const link = screen.getByRole('link', { name: 'Im Supermarkt' });
+        expect(screen.getByRole('link', { name: 'Về Luyện tập' }).getAttribute('href')).toBe('/bai-tap');
+        expect(screen.queryByText('Truyện ngắn và tin ngắn có câu hỏi', { exact: false })).toBeNull();
+        const link = screen.getByRole('link', { name: /^Im Supermarkt/ });
         expect(link.getAttribute('href')).toBe('/doc/1');
-        expect(link.getAttribute('lang')).toBe('de');
-        expect(screen.getByText('A1 · Truyện · 68 từ · Đã đọc · Câu hỏi: 2/3')).toBeTruthy();
-        expect(screen.getByText('A2 · Tin · 1 từ')).toBeTruthy();
-        expect(screen.getByText('Truyện · 120 từ')).toBeTruthy();
-        expect(screen.getAllByRole('link', { name: 'Bài tập' }).every((a) => a.getAttribute('href') === '/bai-tap')).toBe(true);
+        expect(link.getAttribute('title')).toBe('A1 · Truyện · 68 từ');
+        expect(within(link).getByText('Im Supermarkt').getAttribute('lang')).toBe('de');
+        expect(link.querySelector('[data-ket-qua]')?.textContent).toBe('Câu hỏi: 2/3');
+        expect(screen.getByRole('link', { name: /^Neue Fahrradwege/ }).getAttribute('title')).toBe('A2 · Tin · 1 từ');
+        // Đã đọc mà chưa có điểm: dấu tích có tên
+        const tich = screen.getByRole('link', { name: /^Ohne Stufe/ });
+        expect(tich.getAttribute('title')).toBe('Truyện · 120 từ');
+        expect(tich.querySelector('[data-ket-qua="dat"] svg')).toBeTruthy();
+        expect(tich.querySelector('[data-ket-qua="dat"]')?.textContent).toBe('Đã đọc');
     });
 
-    it('lọc theo cấp và theo kiểu; lọc không ra bài nào thì có câu báo riêng', async () => {
+    it('lọc theo cấp (tab) và theo kiểu (ô); lọc không ra bài nào thì có câu báo riêng', async () => {
         giaNoiDung({ 'GET /api/v1/doc': ds([bai(1, 'Im Supermarkt'), bai(2, 'Neue Fahrradwege', { kind: 'news', level: 'A2' })]) });
         renderApp('/doc');
         const vung = await screen.findByRole('region', { name: 'Bài đọc' });
-        const ten = () => within(vung).queryAllByRole('link').map((a) => a.textContent);
-        fireEvent.change(within(vung).getByLabelText('Lọc theo kiểu'), { target: { value: 'news' } });
+        const ten = () => within(vung).queryAllByRole('link').map((a) => a.querySelector('[lang="de"]')?.textContent);
+        const cap = within(vung).getByRole('group', { name: 'Lọc theo cấp' });
+        expect(cap.className).toContain('border-b');
+        fireEvent.click(within(vung).getByRole('button', { name: 'Tin' }));
         expect(ten()).toEqual(['Neue Fahrradwege']);
-        fireEvent.change(within(vung).getByLabelText('Lọc theo cấp'), { target: { value: 'A1' } });
+        fireEvent.click(within(cap).getByRole('button', { name: 'A1' }));
         expect(ten()).toEqual([]);
         expect(within(vung).getByText('Không có bài nào khớp bộ lọc.')).toBeTruthy();
-        fireEvent.change(within(vung).getByLabelText('Lọc theo kiểu'), { target: { value: '' } });
+        fireEvent.click(within(vung).getByRole('button', { name: 'Mọi kiểu' }));
         expect(ten()).toEqual(['Im Supermarkt']);
     });
 
-    it('chỉ một cấp thì không có ô lọc cấp; thư viện trống thì có câu báo', async () => {
+    it('chỉ một cấp thì không có lọc cấp; thư viện trống thì có câu báo', async () => {
         giaNoiDung({ 'GET /api/v1/doc': ds([bai(1, 'Im Supermarkt'), bai(2, 'Zweiter Text')]) });
         const { unmount } = renderApp('/doc');
-        await screen.findByRole('link', { name: 'Im Supermarkt' });
-        expect(screen.queryByLabelText('Lọc theo cấp')).toBeNull();
+        await screen.findByRole('link', { name: /^Im Supermarkt/ });
+        expect(screen.queryByRole('group', { name: 'Lọc theo cấp' })).toBeNull();
         unmount();
 
         giaNoiDung({ 'GET /api/v1/doc': ds([]) });
         renderApp('/doc');
         expect(await screen.findByText('Chưa có bài đọc nào.')).toBeTruthy();
-        expect(screen.queryByLabelText('Lọc theo kiểu')).toBeNull();
+        expect(screen.queryByRole('group', { name: 'Lọc theo kiểu' })).toBeNull();
     });
 
     it('tải lỗi: có nút Thử lại', async () => {
@@ -63,7 +71,7 @@ describe('Bài đọc: danh sách', () => {
     it('Bài tập có ô Bài đọc dẫn tới /doc', async () => {
         giaNoiDung({ 'GET /api/v1/doc': ds([]) });
         renderApp('/bai-tap');
-        const o = await screen.findByRole('link', { name: /Bài đọc/ });
+        const o = await screen.findByRole('link', { name: 'Đọc' });
         expect(o.getAttribute('href')).toBe('/doc');
     });
 });

@@ -7,7 +7,9 @@ import { DauKhoa } from '../../components/Goi';
 import { HoiNguPhap } from '../../components/ai/HoiNguPhap';
 import { DongChiCoTiengViet } from '../../components/ChiCoTiengViet';
 import { TaiChuong } from '../../components/TaiChuong';
-import { Choice } from '../../components/Choice';
+import { BannerTrang } from '../../components/OAnh';
+import { LocChip } from '../../components/ThuVienL';
+import { bia } from '../../lib/bia';
 import { KhoiNguPhap, cacPhan } from '../../components/KhoiNguPhap';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
@@ -143,9 +145,9 @@ export function NguPhap() {
     }, [duLieu, timTre, capChon, cacCapCo]);
 
     return (
-        <Sheet className="px-5 py-6 md:px-8">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-                <h1 className="text-headline font-bold">{t('khung.nguPhap')}</h1>
+        <Sheet className="px-5 py-5 md:px-8 md:py-7">
+            <BannerTrang bia={bia('lt-ngu-phap')} ten={t('khung.nguPhap')} ve="/bai-tap" tenVe={t('khung.luyenTap')} />
+            <div className="mt-3">
                 <div className="flex flex-wrap gap-2">
                     <NutLink to="/dong-tu">{t('nguPhap.bangDongTu')}</NutLink>
                     <NutLink to="/so-nhieu">{t('nguPhap.soNhieu')}</NutLink>
@@ -154,20 +156,20 @@ export function NguPhap() {
                             {t('nguPhap.traCuuSo', { n: so(nhom.soTraCuu) })}
                         </a>
                     )}
-                    <NutLink to="/bai-tap" chinh>
+                    <NutLink to="/bai-tap/bo" chinh>
                         {t('nguPhap.lamBaiTap')}
                     </NutLink>
                 </div>
             </div>
 
-            <div className="mt-5 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-                <Choice
-                    legend={t('noiDung.locCap')}
-                    hideLegend
-                    name="cap-ngu-phap"
-                    value={capChon}
-                    options={[{ value: '', label: t('nguPhap.tatCaCap') }, ...cacCapCo.map((c) => ({ value: c, label: c }))]}
-                    onChange={(c) => setParams(new URLSearchParams(truyVan({ cap: c }).slice(1)), { replace: true })}
+            <div className="mt-4 flex flex-col gap-3">
+                <LocChip
+                    nhan={t('noiDung.locCap')}
+                    tatCa={t('nguPhap.tatCaCap')}
+                    cac={cacCapCo.map((c) => ({ gia: c, ten: c }))}
+                    gia={capChon}
+                    onDoi={(c) => setParams(new URLSearchParams(truyVan({ cap: c }).slice(1)), { replace: true })}
+                    dang="tab"
                 />
                 <div className="relative md:w-72">
                     <Search size={18} aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-ink-2" />
@@ -194,8 +196,8 @@ export function NguPhap() {
                 <>
                     {nhom.theoCap.map((x) => (
                         <section key={x.cap} aria-labelledby={`cap-${x.cap}`} className="mt-7">
-                            <h2 id={`cap-${x.cap}`} className="flex items-baseline gap-3 border-b-2 border-ink pb-1">
-                                <span className="text-title font-extrabold">{x.cap}</span>
+                            <h2 id={`cap-${x.cap}`} className="flex items-baseline gap-3 border-b border-line pb-1">
+                                <span className="font-bold">{x.cap}</span>
                                 <span className="text-label text-ink-2">{t('nguPhap.soDiem', { n: so(x.soMoi) })}</span>
                             </h2>
                             {x.cacChuong.map(({ c, bai }) => (
@@ -207,7 +209,7 @@ export function NguPhap() {
                     ))}
                     {nhom.chuyenDe.length > 0 && (
                         <section aria-labelledby="chuyen-de" className="mt-7">
-                            <h2 id="chuyen-de" className="border-b-2 border-ink pb-1 text-title font-extrabold">
+                            <h2 id="chuyen-de" className="border-b border-line pb-1 text-label font-semibold text-ink-2">
                                 {t('nguPhap.chuyenDe')}
                             </h2>
                             <ul>
@@ -219,7 +221,7 @@ export function NguPhap() {
                     )}
                     {nhom.traCuu.length > 0 && (
                         <section aria-labelledby="tra-cuu" className="mt-7 scroll-mt-4">
-                            <h2 id="tra-cuu" className="border-b-2 border-ink pb-1 text-title font-extrabold">
+                            <h2 id="tra-cuu" className="border-b border-line pb-1 text-label font-semibold text-ink-2">
                                 {t('nguPhap.traCuu')}
                             </h2>
                             <p className="mt-2 text-ink-2">{t('nguPhap.traCuuMoTa')}</p>

@@ -59,10 +59,10 @@ test('Bài tập → Đề luyện → làm bốn phần ở các màn đã có 
     await dangNhap(page, emailHoc(info.project.name, 32));
 
     await page.goto('/app/bai-tap');
-    await page.getByRole('link', { name: /Đề luyện/ }).click();
+    await page.getByRole('navigation', { name: 'Cách luyện' }).getByRole('link', { name: 'Đề luyện', exact: true }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Đề luyện' })).toBeVisible();
     const deA1 = page.getByRole('link', { name: /^Übungstest A1/ });
-    await expect(deA1).toContainText('A1 · 20 phút · 4 phần');
+    await expect(deA1).toHaveAttribute('title', 'A1 · 20 phút · 4 phần');
     await expect(deA1.locator('[data-ket-qua]')).toHaveCount(0);
     await kiem(page, info, 'danh-sach');
 

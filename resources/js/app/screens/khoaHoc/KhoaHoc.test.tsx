@@ -100,7 +100,8 @@ describe('Danh sách khoá học', () => {
         const k01 = screen.getByRole('link', { name: /K01 · Titel K01/ });
         expect(k01.getAttribute('href')).toBe('/khoa-hoc/K01');
         expect(within(k01).getByText('2/4')).toBeTruthy();
-        expect(within(k01).getByText('Title K01 · A1.1 · 8 giờ')).toBeTruthy();
+        // Đợt 11: dòng phụ của dòng thư viện thành title (DongThuVien dùng chung)
+        expect(k01.getAttribute('title')).toBe('Title K01 · A1.1 · 8 giờ');
         expect(within(screen.getByRole('link', { name: /K13/ })).getByText(t('goi.khoa'))).toBeTruthy();
         const hoc = within(screen.getByRole('region', { name: 'Học tiếp' })).getByRole('link', { name: 'Học tiếp' });
         expect(hoc.getAttribute('href')).toBe('/khoa-hoc/K01/S02');

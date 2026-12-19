@@ -63,6 +63,8 @@ for (const theme of ['light', 'dark'] as const) {
 
         await mo(page, '/app/bai-tap', theme);
         await expect(page.getByRole('navigation', { name: 'Cách luyện' }).getByRole('link')).not.toHaveCount(0);
+        await kiem(page, 'luyện tập', `app-luyen-tap-${duoi}`);
+        await mo(page, '/app/bai-tap/bo', theme);
         await page.getByText('1. Danh từ & mạo từ').click();
         await expect(page.getByRole('link', { name: /Giống danh từ & mạo từ/ })).toBeVisible();
         await kiem(page, 'bài tập theo cấp', `app-bai-tap-${duoi}`);
@@ -145,7 +147,7 @@ test('làm bài chấm ngay bằng bàn phím: chọn, gõ, câu sai quay lại;
     await kiem(page, 'tổng kết', `app-tong-ket-bai-${info.project.name}`);
 
     // Máy chủ đã ghi: bộ vừa làm có câu đang sai
-    await mo(page, dienThoai ? '/app/so-nhieu' : '/app/bai-tap');
+    await mo(page, dienThoai ? '/app/so-nhieu' : '/app/bai-tap/bo');
     if (dienThoai) await expect(page.getByRole('link', { name: /Thêm -e/ })).toContainText('0/3 từ');
     else {
         await page.getByText('1. Danh từ & mạo từ').click();

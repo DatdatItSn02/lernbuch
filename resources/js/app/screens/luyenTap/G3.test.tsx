@@ -135,12 +135,12 @@ describe('Ngữ pháp G3', () => {
         renderApp('/ngu-phap');
         await screen.findByRole('region', { name: 'Tra cứu và ôn tổng hợp' });
 
-        fireEvent.click(screen.getByRole('radio', { name: 'B2' }));
+        fireEvent.click(screen.getByRole('button', { name: 'B2' }));
         expect(screen.queryByRole('region', { name: 'Tra cứu và ôn tổng hợp' })).toBeNull();
         expect(screen.queryByRole('link', { name: /Tra cứu \(/ })).toBeNull();
         expect(screen.getByText('6. Từ nối và mệnh đề')).toBeTruthy();
 
-        fireEvent.click(screen.getByRole('radio', { name: 'Tất cả cấp' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Tất cả cấp' }));
         const tim = screen.getByRole('searchbox', { name: 'Tìm bài ngữ pháp' });
         fireEvent.change(tim, { target: { value: 'finalsaetze' } });
         await waitFor(() => expect(screen.queryByRole('link', { name: /Konnektoren/ })).toBeNull());
@@ -299,22 +299,22 @@ describe('Bài tập G3', () => {
 
     it('bộ dài hơn cỡ phiên: nút chính "Luyện 10 câu", nút phụ "Cả bộ (40)"; bộ ngắn như cũ', async () => {
         giaApi({ 'GET /api/v1/bai-tap': () => ({ json: { data: ds } }) });
-        renderApp('/bai-tap');
+        renderApp('/bai-tap/bo');
 
         const phien = await screen.findByRole('link', {
             name: 'Luyện 10 câu: Từ nối: bộ dài',
         });
-        expect(phien.getAttribute('href')).toBe('/bai-tap/lam?bo=bt-dai&n=10&ve=%2Fbai-tap');
+        expect(phien.getAttribute('href')).toBe('/bai-tap/lam?bo=bt-dai&n=10&ve=%2Fbai-tap%2Fbo');
         expect(within(phien).getByText('Luyện 10 câu')).toBeTruthy();
-        expect(screen.getByRole('link', { name: 'Cả bộ (40): Từ nối: bộ dài' }).getAttribute('href')).toBe('/bai-tap/lam?bo=bt-dai&n=20&ve=%2Fbai-tap');
+        expect(screen.getByRole('link', { name: 'Cả bộ (40): Từ nối: bộ dài' }).getAttribute('href')).toBe('/bai-tap/lam?bo=bt-dai&n=20&ve=%2Fbai-tap%2Fbo');
         // Bộ 8 câu, cỡ phiên 10: một liên kết cả hàng như trước
-        expect(screen.getByRole('link', { name: /^Bộ ngắn/ }).getAttribute('href')).toBe('/bai-tap/lam?bo=bt-ngan&n=20&ve=%2Fbai-tap');
+        expect(screen.getByRole('link', { name: /^Bộ ngắn/ }).getAttribute('href')).toBe('/bai-tap/lam?bo=bt-ngan&n=20&ve=%2Fbai-tap%2Fbo');
         expect(screen.getAllByText(/^Luyện \d+ câu$/)).toHaveLength(1);
     });
 
     it('chương chưa có bài luyện hiện đúng chỗ theo thứ tự chương, không bấm được', async () => {
         giaApi({ 'GET /api/v1/bai-tap': () => ({ json: { data: ds } }) });
-        renderApp('/bai-tap');
+        renderApp('/bai-tap/bo');
 
         const a2 = await screen.findByRole('region', { name: 'A2' });
         const dong = within(a2).getByText('1. Động từ khuyết thiếu').parentElement as HTMLElement;

@@ -152,12 +152,19 @@ function TopicPage({ slug }: { slug: string }) {
         <Sheet>
             <header className="px-5 pt-2 pb-5 md:px-8 md:pt-5">
                 <nav aria-label={t('chung.viTri')}>
+                    {/* Đợt 11: về màn của chủ đề vừa (?muc=) khi biết nhóm và mục */}
                     <Link
-                        to={dl.group ? `${danhSach.to}?nhom=${encodeURIComponent(dl.group.slug)}` : danhSach.to}
+                        to={
+                            dl.group && dl.parent
+                                ? `${danhSach.to}?nhom=${encodeURIComponent(dl.group.slug)}&muc=${encodeURIComponent(dl.parent.slug)}`
+                                : dl.group
+                                  ? `${danhSach.to}?nhom=${encodeURIComponent(dl.group.slug)}`
+                                  : danhSach.to
+                        }
                         className="-ml-1 inline-flex min-h-11 items-center gap-0.5 text-label font-semibold text-ink-2 hover:text-ink"
                     >
                         <ChevronLeft size={18} aria-hidden="true" />
-                        {dl.group?.name ?? t(danhSach.khoa)}
+                        {dl.parent ? tachTen(dl.parent.name, '·')[0] : (dl.group?.name ?? t(danhSach.khoa))}
                     </Link>
                 </nav>
                 <h1 lang={nghiaTen ? 'de' : undefined} className="text-headline font-bold break-words">

@@ -18,20 +18,21 @@ describe('Bài nói: danh sách', () => {
         });
         renderApp('/noi');
         expect(await screen.findByRole('heading', { level: 1, name: 'Bài nói' })).toBeTruthy();
-        const a = screen.getByRole('link', { name: 'Sich vorstellen' });
+        // Đợt 11: dòng chỉ có tên và kết quả; cấp, thời lượng thành title
+        const a = screen.getByRole('link', { name: /^Sich vorstellen/ });
         expect(a.getAttribute('href')).toBe('/noi/1');
-        expect(a.getAttribute('lang')).toBe('de');
-        expect(screen.getByText('A1 · Tối đa 30 giây · Chưa nói')).toBeTruthy();
-        expect(screen.getByText('A2 · Tối đa 20 giây · 1 lượt · gần nhất 60/100')).toBeTruthy();
-        expect(screen.getByText('Tối đa 30 giây · 2 lượt · gần nhất 78/100')).toBeTruthy();
+        expect(within(a).getByText('Sich vorstellen').getAttribute('lang')).toBe('de');
+        expect(a.getAttribute('title')).toBe('A1 · Tối đa 30 giây');
+        expect(screen.getByRole('link', { name: /^Mein Wochenende/ }).querySelector('[data-ket-qua]')?.textContent).toBe('60/100');
+        expect(screen.getByRole('link', { name: /^Ohne Stufe/ }).getAttribute('title')).toBe('Tối đa 30 giây');
     });
 
     it('lọc theo cấp; chưa có đề thì có câu báo', async () => {
         giaNoiDung({ 'GET /api/v1/noi': ds([de(1, 'Eins'), de(2, 'Zwei', { level: 'A2' })]) });
         const { unmount } = renderApp('/noi');
         const vung = await screen.findByRole('region', { name: 'Bài nói' });
-        fireEvent.change(within(vung).getByLabelText('Lọc theo cấp'), { target: { value: 'A2' } });
-        expect(within(vung).getAllByRole('link').map((x) => x.textContent)).toEqual(['Zwei']);
+        fireEvent.click(within(within(vung).getByRole('group', { name: 'Lọc theo cấp' })).getByRole('button', { name: 'A2' }));
+        expect([...vung.querySelectorAll('a [lang="de"]')].map((x) => x.textContent)).toEqual(['Zwei']);
         unmount();
 
         giaNoiDung({ 'GET /api/v1/noi': ds([]) });

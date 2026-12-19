@@ -47,10 +47,10 @@ test('vào Bài nói từ Bài tập; nói 2 giây rồi nộp bằng bàn phím
 
     // Bài tập → Bài nói
     await page.goto('/app/bai-tap');
-    await page.getByRole('link', { name: /Bài nói/ }).click();
+    await page.getByRole('navigation', { name: 'Cách luyện' }).getByRole('link', { name: 'Nói', exact: true }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Bài nói' })).toBeVisible();
     const deA1 = page.getByRole('link', { name: /^Sich vorstellen/ });
-    await expect(deA1).toContainText('A1 · Tối đa 30 giây');
+    await expect(deA1).toHaveAttribute('title', 'A1 · Tối đa 30 giây');
     await expect(deA1.locator('[data-ket-qua]')).toHaveCount(0);
     await kiem(page, info, 'danh-sach');
 

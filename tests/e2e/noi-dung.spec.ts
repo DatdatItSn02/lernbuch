@@ -136,15 +136,18 @@ test('tra từ: "zahlen" và "zählen" ra đúng thẻ đứng đầu; gõ khôn
     expect(errors).toEqual([]);
 });
 
-test('Chủ đề (đợt 10): /cap-do về /chu-de; chọn nhóm, mở chủ đề; lọc cấp trong chủ đề nằm sau nút Lọc', async ({ page }) => {
+test('Chủ đề (đợt 10, 11): /cap-do về /chu-de; chọn nhóm, mở ô chủ đề vừa rồi chủ đề nhỏ; lọc cấp trong chủ đề nằm sau nút Lọc', async ({ page }) => {
     await page.goto('/app/cap-do?cap=2');
     await expect(page).toHaveURL(/\/app\/chu-de$/);
     await page.getByRole('group', { name: 'Nhóm' }).getByRole('button', { name: 'Ăn uống' }).click();
     await expect(page).toHaveURL(/\/app\/chu-de\?nhom=an-uong$/);
-    await expect(page.getByRole('link', { name: /^Số đếm/ })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: /^Đếm số, đã học/ })).toHaveCount(0);
+    await page.getByRole('link', { name: /^Bánh và tiệm bánh, đã học/ }).click();
+    await expect(page).toHaveURL(/\/app\/chu-de\?nhom=an-uong&muc=banh-va-tiem-banh$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Bánh và tiệm bánh' })).toBeVisible();
     await page.getByRole('link', { name: /^Bánh mì · bánh ngọt/ }).click();
     await expect(page).toHaveURL(/\/app\/chu-de\/banh-mi-tu-vung$/);
-    await expect(page.getByRole('navigation', { name: 'Vị trí' }).getByRole('link')).toHaveAttribute('href', '/app/chu-de?nhom=an-uong');
+    await expect(page.getByRole('navigation', { name: 'Vị trí' }).getByRole('link')).toHaveAttribute('href', '/app/chu-de?nhom=an-uong&muc=banh-va-tiem-banh');
     const loc = page.getByRole('button', { name: 'Lọc', exact: true });
     await expect(loc).toHaveAttribute('aria-expanded', 'false');
     await loc.click();

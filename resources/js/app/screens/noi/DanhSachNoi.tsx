@@ -1,11 +1,9 @@
-import { ChevronLeft } from 'lucide-react';
-import { useId, useMemo, useState } from 'react';
-import { Link } from 'react-router';
-import { DauKhoa } from '../../components/Goi';
+import { useMemo, useState } from 'react';
 import { DongThuVien, LocChip } from '../../components/ThuVienL';
+import { BannerTrang } from '../../components/OAnh';
 import { Sheet } from '../../components/Shell';
+import { bia } from '../../lib/bia';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
-import { laGiaoDienL } from '../../lib/giaoDien';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
 import { chuThoiLuong, type DeNoiTomTat } from '../../lib/noi';
@@ -33,13 +31,8 @@ export function DanhSachNoi() {
 
     return (
         <Sheet>
-            <div className={`${LE} pt-6 pb-4`}>
-                <Link to="/bai-tap" className="inline-flex min-h-11 items-center gap-1 text-label font-semibold text-ink-2 hover:text-ink">
-                    <ChevronLeft size={18} aria-hidden="true" />
-                    {t(laGiaoDienL() ? 'khung.luyenTap' : 'khung.baiTap')}
-                </Link>
-                <h1 className="text-headline font-bold">{t('baiNoi.tieuDe')}</h1>
-                <p className="mt-1 text-ink-2">{t('baiNoi.moTa')}</p>
+            <div className={`${LE} pt-5 pb-4`}>
+                <BannerTrang bia={bia('lt-noi')} ten={t('baiNoi.tieuDe')} ve="/bai-tap" tenVe={t('khung.luyenTap')} />
                 {/* Đức–Anh đợt 6: lối vào không nằm trong li (e2e giao-dien-l bấm "main li a" đầu tiên) */}
                 {(them?.sentences || them?.sets) && (
                     <div className="mt-3 flex flex-wrap gap-2">
@@ -66,8 +59,6 @@ export function DanhSachNoi() {
 }
 
 function ThuVien({ ds }: { ds: DeNoiTomTat[] }) {
-    const id = useId();
-    const l = laGiaoDienL();
     const [cap, setCap] = useState('');
     const cacCap = useMemo(() => [...new Set(ds.map((d) => d.level).filter((c): c is string => c !== null))], [ds]);
     const hien = ds.filter((d) => cap === '' || d.level === cap);
@@ -75,22 +66,8 @@ function ThuVien({ ds }: { ds: DeNoiTomTat[] }) {
     return (
         <section aria-label={t('baiNoi.tieuDe')} className={`border-t border-line ${LE} py-5`}>
             {cacCap.length > 1 && (
-                l ? (
-                    <LocChip nhan={t('doc.locCap')} tatCa={t('doc.tatCaCap')} cac={cacCap.map((c) => ({ gia: c, ten: c }))} gia={cap} onDoi={setCap} />
-                ) : (
-                    <div>
-                        <label htmlFor={`${id}-cap`} className="block text-label font-semibold">
-                            {t('doc.locCap')}
-                        </label>
-                        <select id={`${id}-cap`} value={cap} onChange={(e) => setCap(e.target.value)} className="mt-1 min-h-11 rounded-md border border-line-strong bg-paper px-3">
-                            <option value="">{t('doc.tatCaCap')}</option>
-                            {cacCap.map((c) => (
-                                <option key={c} value={c}>
-                                    {c}
-                                </option>
-                            ))}
-                        </select>
-                    </div>
+                (
+                    <LocChip nhan={t('doc.locCap')} tatCa={t('doc.tatCaCap')} cac={cacCap.map((c) => ({ gia: c, ten: c }))} gia={cap} onDoi={setCap} dang="tab" />
                 )
             )}
             {hien.length === 0 ? (
@@ -98,7 +75,7 @@ function ThuVien({ ds }: { ds: DeNoiTomTat[] }) {
             ) : (
                 <ul className="mt-3 divide-y divide-line">
                     {hien.map((d) => (
-                        l ? (
+                        (
                             <li key={d.id}>
                                 <DongThuVien
                                     to={`/noi/${d.id}`}
@@ -108,14 +85,6 @@ function ThuVien({ ds }: { ds: DeNoiTomTat[] }) {
                                     ketQua={d.last ? t('thuVien.diem', { x: so(d.last.overall), n: so(100) }) : null}
                                     dat
                                 />
-                            </li>
-                        ) : (
-                            <li key={d.id} className="py-3">
-                                <Link to={`/noi/${d.id}`} lang="de" className="font-bold break-words underline-offset-2 hover:underline">
-                                    {d.title}
-                                </Link>
-                                {d.locked && <DauKhoa className="ml-1.5" />}
-                                <p className="text-label text-ink-2 tabular-nums">{dongPhuDeNoi(d)}</p>
                             </li>
                         )
                     ))}
