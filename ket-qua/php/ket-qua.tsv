@@ -1338,6 +1338,15 @@ dat	pest	-	tests/Feature/HocApiTest.php	mục tiêu ngày: đủ số thẻ thì
 dat	pest	-	tests/Feature/HocApiTest.php	người mới mở Hôm nay: mọi số bằng 0, 14 ngày, chủ đề đang học là chủ đề đầu tiên
 dat	pest	-	tests/Feature/HocApiTest.php	trang chủ đề có tiến độ của người học: đến hạn, chưa học, số thẻ theo mức
 dat	pest	-	tests/Feature/HocApiTest.php	chưa đăng nhập thì 401
+dat	pest	-	tests/Feature/HocBaiKetQuaTest.php	chưa làm gì: khối tự kiểm có need và passed false, khối bộ thường không có need, phần không có bộ trả {}
+dat	pest	-	tests/Feature/HocBaiKetQuaTest.php	tự kiểm sai: chưa xong, đánh dấu tay 422, bỏ đánh dấu 200; đúng thì xong; làm lại sai vẫn giữ xong
+dat	pest	-	tests/Feature/HocBaiKetQuaTest.php	sai rồi sửa bằng lượt ôn câu sai không có bộ: khối tự kiểm thành xong
+dat	pest	-	tests/Feature/HocBaiKetQuaTest.php	bộ của bài thường: nộp sai vẫn xong (luật cũ); số đúng, đã làm, câu sai đúng; làm một phần thì answered < items
+dat	pest	-	tests/Feature/HocBaiKetQuaTest.php	điểm đạt đổi theo lernweb.diem_dat; bộ hai câu đúng một nửa
+dat	pest	-	tests/Feature/HocBaiKetQuaTest.php	bộ chỉ có câu mở: đạt khi đã trả lời mọi câu
+dat	pest	-	tests/Feature/HocBaiKetQuaTest.php	GET khoa-hoc/K01: meta.sets có mọi khối có bộ của chương, kèm slug
+dat	pest	-	tests/Feature/HocBaiKetQuaTest.php	khách xem thử: số 0, nộp bài đúng không tạo dòng tiến độ
+dat	pest	-	tests/Feature/HocBaiKetQuaTest.php	"Xong phần này" (không có block) ở phần tự kiểm không đánh dấu khối có bộ
 dat	pest	-	tests/Feature/HocCacTuTest.php	hai thẻ, một đã học (chưa tới hạn) một chưa: 1 ôn 1 mới, giữ thứ tự, phiên không có chủ đề, chủ đề đang học không đổi
 dat	pest	-	tests/Feature/HocCacTuTest.php	thẻ nháp, thẻ riêng của người khác, mã không có: bị bỏ, không lỗi
 dat	pest	-	tests/Feature/HocCacTuTest.php	13 mã, mã trùng, đi cùng chủ đề hay chỉ ôn: 422; 12 mã được (đợt 5c)
