@@ -1640,7 +1640,7 @@ dat	pest	-	tests/Feature/NgonNguTest.php	trang quản trị luôn tiếng Việt
 dat	pest	-	tests/Feature/NgonNguTest.php	PUT /toi/ho-so đổi tiếng: người thật lưu vào tài khoản và có cookie; mã lạ 422
 dat	pest	-	tests/Feature/NgonNguTest.php	khách xem thử đổi tiếng: không đổi tài khoản khách dùng chung, chỉ ghi cookie; lần sau theo cookie
 dat	pest	-	tests/Feature/NgonNguTest.php	POST /ngon-ngu: khách thì ghi cookie rồi quay lại trang trước; người thật lưu vào tài khoản; mã lạ 422
-hong	pest	-	tests/Feature/NgonNguTest.php	đăng ký khi đang dùng tiếng Anh: tài khoản mới có ui_locale = en, thư xác minh bằng tiếng Anh
+dat	pest	-	tests/Feature/NgonNguTest.php	đăng ký khi đang dùng tiếng Anh: tài khoản mới có ui_locale = en, thư xác minh bằng tiếng Anh
 dat	pest	-	tests/Feature/NguPhapDaDocTest.php	đánh dấu, đánh dấu lần hai giữ read_at cũ, bỏ đánh dấu
 dat	pest	-	tests/Feature/NguPhapDaDocTest.php	người A không thấy dấu của người B
 dat	pest	-	tests/Feature/NguPhapDaDocTest.php	bài không có, bài nháp: 404; read không phải boolean: 422
@@ -1893,7 +1893,7 @@ dat	pest	-	tests/Feature/PhapLyMuaBanTest.php	bản tiếng Anh có cùng các �
 dat	pest	-	tests/Feature/PhapLyMuaBanTest.php	số ngày hoàn đổi theo config
 dat	pest	-	tests/Feature/PhapLyMuaBanTest.php	người bán: chưa điền thì không có dòng; điền thì có tên, địa chỉ, mã số thuế
 dat	pest	-	tests/Feature/PhapLyMuaBanTest.php	người đã đồng ý bản 2026-12-08 được hỏi lại; đồng ý xong thì hết
-hong	pest	-	tests/Feature/PhapLyTest.php	đăng ký thiếu ô đồng ý: lỗi can_dong_y, không tạo người; có thì hai dòng consents đúng phiên bản
+dat	pest	-	tests/Feature/PhapLyTest.php	đăng ký thiếu ô đồng ý: lỗi can_dong_y, không tạo người; có thì hai dòng consents đúng phiên bản
 dat	pest	-	tests/Feature/PhapLyTest.php	trang đăng ký có ô đồng ý và hai link
 dat	pest	-	tests/Feature/PhapLyTest.php	GET /toi: legal có khi chưa đồng ý, mất sau khi đồng ý; đổi phiên bản thì có lại
 dat	pest	-	tests/Feature/PhapLyTest.php	rút đồng ý (dòng mới nhất granted = 0) thì hỏi lại
@@ -2131,10 +2131,10 @@ dat	pest	-	tests/Feature/TachCauTest.php	không ngắt ở chữ viết tắt v�
 dat	pest	-	tests/Feature/TachCauTest.php	phụ đề không có dấu câu: câu không dài quá giới hạn
 dat	pest	-	tests/Feature/TachCauTest.php	đầu vào hỏng: rỗng, chỉ chú thích, mốc lùi không làm hỏng thứ tự; thiếu mốc thì lỗi
 dat	pest	-	tests/Feature/TaiKhoanTest.php	hiện trang đăng nhập, đăng ký, quên mật khẩu bằng tiếng Việt
-dat	pest	-	tests/Feature/TaiKhoanTest.php	đăng ký: tạo tài khoản, email viết thường, gửi thư xác minh qua hàng đợi
+hong	pest	-	tests/Feature/TaiKhoanTest.php	đăng ký: tạo tài khoản, email viết thường, gửi thư xác minh qua hàng đợi
 dat	pest	-	tests/Feature/TaiKhoanTest.php	đăng ký: email đã có thì báo lỗi ngay ô email
 dat	pest	-	tests/Feature/TaiKhoanTest.php	đăng ký: mật khẩu thiếu số hoặc nhập lại không khớp thì báo lỗi
-dat	pest	-	tests/Feature/TaiKhoanTest.php	đăng ký: mỗi địa chỉ IP tạo tối đa 5 tài khoản mỗi giờ, lần thứ 6 bị chặn tạm
+hong	pest	-	tests/Feature/TaiKhoanTest.php	đăng ký: mỗi địa chỉ IP tạo tối đa 5 tài khoản mỗi giờ, lần thứ 6 bị chặn tạm
 dat	pest	-	tests/Feature/TaiKhoanTest.php	chưa xác minh email mà vào học thì được dẫn tới trang gửi lại thư
 dat	pest	-	tests/Feature/TaiKhoanTest.php	bấm link xác minh thì xác minh xong và vào học
 dat	pest	-	tests/Feature/TaiKhoanTest.php	link xác minh hết hạn hoặc không khớp email thì không dùng được
@@ -2220,9 +2220,9 @@ dat	pest	-	tests/Feature/TraTuApiTest.php	lọc theo tiến độ: chưa học, 
 dat	pest	-	tests/Feature/TraTuApiTest.php	đến hạn tính theo múi giờ người học: cùng một lúc, người ở Việt Nam chưa đến hạn, người ở Los Angeles đã đến hạn
 dat	pest	-	tests/Feature/TraTuApiTest.php	gõ sai thì gợi ý tối đa 3 từ cùng chữ đầu; có kết quả, đang lọc, chữ lạ, nhiều từ thì không gợi ý
 dat	pest	-	tests/Feature/TranDangKyTest.php	mặc định 200; nhân viên, khách xem thử, tài khoản thử và tài khoản đã xoá không tính
-hong	pest	-	tests/Feature/TranDangKyTest.php	dưới trần đăng ký được; đúng trần thì đăng ký bằng email bị chặn, có câu báo, trang đăng ký báo trước
+dat	pest	-	tests/Feature/TranDangKyTest.php	dưới trần đăng ký được; đúng trần thì đăng ký bằng email bị chặn, có câu báo, trang đăng ký báo trước
 dat	pest	-	tests/Feature/TranDangKyTest.php	đúng trần thì lần đầu vào bằng Google bị chặn; người đã có tài khoản vẫn vào
-hong	pest	-	tests/Feature/TranDangKyTest.php	trần 0 không chặn
+dat	pest	-	tests/Feature/TranDangKyTest.php	trần 0 không chặn
 dat	pest	-	tests/Feature/TranDangKyTest.php	giuCho: hết chỗ thì không gọi việc tạo; trong lúc giữ chỗ, dòng settings bị khoá trong giao dịch
 dat	pest	-	tests/Feature/TranDangKyTest.php	trang quản trị: quản trị cao nhất sửa trần, có nhật ký và dòng x/y; vai trò khác không vào được
 dat	pest	-	tests/Feature/TrangChuLTest.php	cookie giao diện L: trang chủ mới, có số liệu, dòng Bản, canonical, hreflang; không ảnh khi chưa có file
@@ -2337,7 +2337,7 @@ dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	khách xem thử không xin xoá đ
 dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	đang chờ xoá: đăng nhập bằng mật khẩu báo cho_xoa; phiên còn lại bị đăng xuất với cùng lời báo
 dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	giữ tài khoản: GET hiện nút, POST trả về active, yêu cầu canceled; lần hai báo không còn
 dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	chữ ký sai, sửa mã người dùng, hết hạn: 403
-hong	pest	-	tests/Feature/XoaTaiKhoanTest.php	xoá hẳn khi tới hạn: dữ liệu học của người này hết, người khác còn nguyên, sổ sách giữ lại, users ẩn danh; email đăng ký lại được
+dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	xoá hẳn khi tới hạn: dữ liệu học của người này hết, người khác còn nguyên, sổ sách giữ lại, users ẩn danh; email đăng ký lại được
 dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	người đã giữ tài khoản không bị xoá khi tới hạn
 dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	lỗi giữa chừng: lùi lại cả người đó, yêu cầu về pending, lần sau thử lại được
 dat	pest	-	tests/Feature/XoaTaiKhoanTest.php	lịch có xoa-tai-khoan mỗi ngày
