@@ -1,0 +1,31 @@
+name: tai-bia
+
+# Giao diện L, đợt 11: tải ảnh bìa đã chọn (tools/anh-ngay/bia-chon.json), thu nhỏ còn 1200 và 600px. Kết quả (ảnh và
+# bia.json) ghi vào nhánh ci-results, thư mục anh-bia/; chép vào public/anh/bia/ bằng git show.
+on:
+  push:
+    branches: ['work/**']
+    paths: ['tools/anh-ngay/bia-chon.json', 'tools/anh-ngay/tai_bia.py']
+  workflow_dispatch:
+
+permissions:
+  contents: write   # chỉ để ghi kết quả vào nhánh ci-results
+
+jobs:
+  tai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tải ảnh
+        run: |
+          set -o pipefail
+          python3 -m pip install -q pillow
+          python3 tools/anh-ngay/tai_bia.py /tmp/anh-bia 2>&1 | tee /tmp/tai-bia.log
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_FILES: /tmp/anh-bia
+          REPORT_FILES_TO: anh-bia
+        run: bash .github/scripts/report.sh tai "${{ job.status }}" /tmp/tai-bia.log
