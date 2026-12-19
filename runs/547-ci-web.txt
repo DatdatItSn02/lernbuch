@@ -1,0 +1,618 @@
+workflow: ci  job: web  status: failure
+commit: 903061f733094ed19d3c7ee7409a8609e09931e4  ref: work/giao-dien-l  run: 50438397903
+
+✔ Kiểm kiểu TypeScript
+✔ ESLint
+✔ npm audit (lỗ hổng mức cao của gói chạy trên trình duyệt)
+✔ Vitest
+✔ Build Vite (app học, trang chào, theme quản trị)
+✔ Mã Hỏi AI nằm trong gói tải riêng (manifest của Vite)
+✔ Tương phản màu WCAG AA (palette_check.py trên tokens.css)
+✔ Test palette_check (cả trường hợp lỗi)
+✔ Test sinh icon app (cả trường hợp lỗi)
+✔ Database cho test trình duyệt (migrate, dữ liệu khởi tạo, tài khoản người học thử, nội dung mẫu, bật lịch FSRS, hai ảnh mỗi ngày mẫu, khoá học, bài đọc, đề viết, đề nói và bài nghe Đức–Anh mẫu (giọng máy, không file))
+✘ Playwright: font, bố cục, đăng nhập, app học (bàn phím, axe WCAG 2.2 AA, sáng/tối) trên máy tính, điện thoại
+KẾT QUẢ: 10/11 bước đạt
+✘ lỗi: Playwright: font, bố cục, đăng nhập, app học (bàn phím, axe WCAG 2.2 AA, sáng/tối) trên máy tính, điện thoại
+
+----- cuối log -----
+ie (517ms)
+  ✓  340 [dien-thoai] › tests/e2e/trang-chu.spec.ts:16:5 › trang chủ (vi) (838ms)
+  ✓  341 [dien-thoai] › tests/e2e/trang-chu.spec.ts:16:5 › trang chủ (en) (739ms)
+  ✘  338 [dien-thoai] › tests/e2e/tieng-anh.spec.ts:49:1 › tài khoản tiếng Anh: Hôm nay, Chủ đề, bài ngữ pháp, Bài tập, Cài đặt bằng tiếng Anh (2.8s)
+  ✓  343 [dien-thoai] › tests/e2e/tu-nghe-doc.spec.ts:86:1 › Chép chính tả "Im Café": có danh sách phím tắt và link lời thoại; gõ sai, Enter, Esc thì ô trống để gõ lại (2.3s)
+  ✓  342 [dien-thoai] › tests/e2e/tu-nghe-doc.spec.ts:50:1 › lời thoại "Im Café": ba câu; → đổi câu đang chọn; Space phát rồi dừng; R bật lặp, S bật chậm (6.4s)
+  ✓  344 [dien-thoai] › tests/e2e/tu-nghe-doc.spec.ts:110:1 › bài đọc "Ein Tag im Park": trả lời bốn loại (đổi thứ tự bằng nút, điền từ), nộp, đúng 4/4 (4.1s)
+  ✓  345 [dien-thoai] › tests/e2e/tu-nghe-doc.spec.ts:142:1 › Quiz chủ đề số đếm: trả lời thẻ có lời giải thích thì khung đáp án mở sẵn và hiện lời giải thích (1.9s)
+  ✓  347 [dien-thoai] › tests/e2e/tuan6.spec.ts:27:1 › tra từ và thẻ từ mở rộng: gợi ý, dạng động từ, sắc thái, lọc theo tiến độ (5.5s)
+  ✓  346 [dien-thoai] › tests/e2e/tuan5.spec.ts:30:1 › trợ năng, lịch học, tạm ngưng, sổ tay câu sai (12.9s)
+  ✓  349 [dien-thoai] › tests/e2e/tuan8.spec.ts:27:1 › chưa đồng ý điều khoản: Hôm nay có dải mời, đồng ý xong thì mất, tải lại không hiện lại (2.2s)
+  ✓  348 [dien-thoai] › tests/e2e/tuan7.spec.ts:27:1 › mục tiêu ngày, nhắc học, thành tích, chuỗi và huy hiệu (12.1s)
+  ✓  350 [dien-thoai] › tests/e2e/tuan8.spec.ts:41:1 › tải dữ liệu của tôi rồi xin xoá tài khoản; đăng nhập lại thì báo đang chờ xoá (5.3s)
+  ✓  351 [dien-thoai] › tests/e2e/tuan8.spec.ts:74:1 › đăng ký thiếu ô đồng ý thì bị chặn; hai trang pháp lý mở được và đạt WCAG; chưa có mã Google thì không có nút (2.5s)
+  ✓  352 [dien-thoai] › tests/e2e/tuan9.spec.ts:64:1 › tải chương "Danh từ & mạo từ" rồi mất mạng: đọc được bài, làm được bộ bài từ bản đã tải (2.6s)
+  ✓  354 [dien-thoai] › tests/e2e/tuan9.spec.ts:108:1 › đánh sao lúc mất mạng: giữ sao, không báo lỗi; có mạng lại thì máy chủ có sao (1.6s)
+  ✓  353 [dien-thoai] › tests/e2e/tuan9.spec.ts:86:1 › học một phiên lúc có mạng: chủ đề tự tải; mất mạng vẫn lập được phiên (chưa bấm Tải); Cài đặt đạt WCAG (4.5s)
+  ✓  355 [dien-thoai] › tests/e2e/tuan9.spec.ts:137:1 › lỗi trong trang hiện ở Sổ lỗi của nhân viên thử (1.8s)
+  ✓  356 [dien-thoai] › tests/e2e/viet-lernweb.spec.ts:38:1 › đề viết nhập: danh sách, biểu mẫu chấm ngay, viết lại câu tự kiểm (7.0s)
+
+
+  1) [may-tinh] › tests/e2e/app.spec.ts:68:9 › Chủ đề (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "label-content-name-mismatch: .min-h-\\[92px\\]",
+    + ]
+
+      72 |             const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      73 |             expect(overflow, 'tràn ngang (px)').toBeLessThanOrEqual(0);
+    > 74 |             expect(await axe(page)).toEqual([]);
+         |                                     ^
+      75 |             // Trang chủ đề không có: API trả 404 là đúng, trình duyệt ghi dòng "Failed to load resource" vào console
+      76 |             const coY = path === '/app/chu-de/khong-co' ? /status of 404/ : null;
+      77 |             expect(errors.filter((e) => !coY?.test(e))).toEqual([]);
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/app.spec.ts:74:37
+
+    Error Context: test-results/app-Chủ-đề-sáng-không-tràn-ngang-không-lỗi-đạt-WCAG-2-2-AA-may-tinh/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/app-Chủ-đề-sáng-không-tràn-ngang-không-lỗi-đạt-WCAG-2-2-AA-may-tinh/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/app-Chủ-đề-sáng-không-tràn-ngang-không-lỗi-đạt-WCAG-2-2-AA-may-tinh/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [may-tinh] › tests/e2e/app.spec.ts:68:9 › Giao tiếp (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "label-content-name-mismatch: .min-h-\\[92px\\]",
+    + ]
+
+      72 |             const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      73 |             expect(overflow, 'tràn ngang (px)').toBeLessThanOrEqual(0);
+    > 74 |             expect(await axe(page)).toEqual([]);
+         |                                     ^
+      75 |             // Trang chủ đề không có: API trả 404 là đúng, trình duyệt ghi dòng "Failed to load resource" vào console
+      76 |             const coY = path === '/app/chu-de/khong-co' ? /status of 404/ : null;
+      77 |             expect(errors.filter((e) => !coY?.test(e))).toEqual([]);
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/app.spec.ts:74:37
+
+    Error Context: test-results/app-Giao-tiếp-sáng-không-t-58bc4-g-không-lỗi-đạt-WCAG-2-2-AA-may-tinh/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/app-Giao-tiếp-sáng-không-t-58bc4-g-không-lỗi-đạt-WCAG-2-2-AA-may-tinh/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/app-Giao-tiếp-sáng-không-t-58bc4-g-không-lỗi-đạt-WCAG-2-2-AA-may-tinh/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [may-tinh] › tests/e2e/app.spec.ts:68:9 › Chủ đề (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "label-content-name-mismatch: .min-h-\\[92px\\]",
+    + ]
+
+      72 |             const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      73 |             expect(overflow, 'tràn ngang (px)').toBeLessThanOrEqual(0);
+    > 74 |             expect(await axe(page)).toEqual([]);
+         |                                     ^
+      75 |             // Trang chủ đề không có: API trả 404 là đúng, trình duyệt ghi dòng "Failed to load resource" vào console
+      76 |             const coY = path === '/app/chu-de/khong-co' ? /status of 404/ : null;
+      77 |             expect(errors.filter((e) => !coY?.test(e))).toEqual([]);
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/app.spec.ts:74:37
+
+    Error Context: test-results/app-Chủ-đề-tối-không-tràn-ngang-không-lỗi-đạt-WCAG-2-2-AA-may-tinh/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/app-Chủ-đề-tối-không-tràn-ngang-không-lỗi-đạt-WCAG-2-2-AA-may-tinh/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/app-Chủ-đề-tối-không-tràn-ngang-không-lỗi-đạt-WCAG-2-2-AA-may-tinh/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [may-tinh] › tests/e2e/app.spec.ts:68:9 › Giao tiếp (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "label-content-name-mismatch: .min-h-\\[92px\\]",
+    + ]
+
+      72 |             const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      73 |             expect(overflow, 'tràn ngang (px)').toBeLessThanOrEqual(0);
+    > 74 |             expect(await axe(page)).toEqual([]);
+         |                                     ^
+      75 |             // Trang chủ đề không có: API trả 404 là đúng, trình duyệt ghi dòng "Failed to load resource" vào console
+      76 |             const coY = path === '/app/chu-de/khong-co' ? /status of 404/ : null;
+      77 |             expect(errors.filter((e) => !coY?.test(e))).toEqual([]);
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/app.spec.ts:74:37
+
+    Error Context: test-results/app-Giao-tiếp-tối-không-tràn-ngang-không-lỗi-đạt-WCAG-2-2-AA-may-tinh/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/app-Giao-tiếp-tối-không-tràn-ngang-không-lỗi-đạt-WCAG-2-2-AA-may-tinh/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/app-Giao-tiếp-tối-không-tràn-ngang-không-lỗi-đạt-WCAG-2-2-AA-may-tinh/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [may-tinh] › tests/e2e/giao-dien-l.spec.ts:102:5 › app học ở giao diện L (sáng): Hôm nay, Chủ đề, thẻ từ, Cài đặt không tràn ngang, đạt WCAG 2.2 AA 
+
+    Error: chu-de: axe
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "label-content-name-mismatch: .min-h-\\[92px\\]",
+    + ]
+
+      50 |     const tran = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      51 |     expect.soft(tran, `${ten}: tràn ngang ${tran}px`).toBeLessThanOrEqual(0);
+    > 52 |     expect.soft(await axe(page), `${ten}: axe`).toEqual([]);
+         |                                                 ^
+      53 | }
+      54 |
+      55 | test('phông Wix Madefor cho chữ tiếng Việt, tiếng Đức và tiêu đề; mũi tên (không có trong phông) vẫn hiện', async ({ page }) => {
+        at kiemMan (/home/runner/work/lernbuch/lernbuch/tests/e2e/giao-dien-l.spec.ts:52:49)
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/giao-dien-l.spec.ts:124:9
+
+    Error Context: test-results/giao-dien-l-app-học-ở-giao-f4b88--tràn-ngang-đạt-WCAG-2-2-AA-may-tinh/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/giao-dien-l-app-học-ở-giao-f4b88--tràn-ngang-đạt-WCAG-2-2-AA-may-tinh/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/giao-dien-l-app-học-ở-giao-f4b88--tràn-ngang-đạt-WCAG-2-2-AA-may-tinh/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [may-tinh] › tests/e2e/giao-dien-l.spec.ts:102:5 › app học ở giao diện L (tối): Hôm nay, Chủ đề, thẻ từ, Cài đặt không tràn ngang, đạt WCAG 2.2 AA 
+
+    Error: chu-de: axe
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "label-content-name-mismatch: .min-h-\\[92px\\]",
+    + ]
+
+      50 |     const tran = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      51 |     expect.soft(tran, `${ten}: tràn ngang ${tran}px`).toBeLessThanOrEqual(0);
+    > 52 |     expect.soft(await axe(page), `${ten}: axe`).toEqual([]);
+         |                                                 ^
+      53 | }
+      54 |
+      55 | test('phông Wix Madefor cho chữ tiếng Việt, tiếng Đức và tiêu đề; mũi tên (không có trong phông) vẫn hiện', async ({ page }) => {
+        at kiemMan (/home/runner/work/lernbuch/lernbuch/tests/e2e/giao-dien-l.spec.ts:52:49)
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/giao-dien-l.spec.ts:124:9
+
+    Error Context: test-results/giao-dien-l-app-học-ở-giao-7fdb7--tràn-ngang-đạt-WCAG-2-2-AA-may-tinh/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/giao-dien-l-app-học-ở-giao-7fdb7--tràn-ngang-đạt-WCAG-2-2-AA-may-tinh/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/giao-dien-l-app-học-ở-giao-7fdb7--tràn-ngang-đạt-WCAG-2-2-AA-may-tinh/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [may-tinh] › tests/e2e/giao-dien-l.spec.ts:368:1 › Thẻ từ, Cài đặt (mục lục), Chủ đề ở giao diện L: đạt WCAG, không tràn ở 320px 
+
+    Error: chu-de-l-320: axe
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "label-content-name-mismatch: .min-h-\\[92px\\]",
+    + ]
+
+      50 |     const tran = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      51 |     expect.soft(tran, `${ten}: tràn ngang ${tran}px`).toBeLessThanOrEqual(0);
+    > 52 |     expect.soft(await axe(page), `${ten}: axe`).toEqual([]);
+         |                                                 ^
+      53 | }
+      54 |
+      55 | test('phông Wix Madefor cho chữ tiếng Việt, tiếng Đức và tiêu đề; mũi tên (không có trong phông) vẫn hiện', async ({ page }) => {
+        at kiemMan (/home/runner/work/lernbuch/lernbuch/tests/e2e/giao-dien-l.spec.ts:52:49)
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/giao-dien-l.spec.ts:387:5
+
+    Error Context: test-results/giao-dien-l-Thẻ-từ-Cài-đặt-09cb7-đạt-WCAG-không-tràn-ở-320px-may-tinh/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/giao-dien-l-Thẻ-từ-Cài-đặt-09cb7-đạt-WCAG-không-tràn-ở-320px-may-tinh/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/giao-dien-l-Thẻ-từ-Cài-đặt-09cb7-đạt-WCAG-không-tràn-ở-320px-may-tinh/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [may-tinh] › tests/e2e/tieng-anh.spec.ts:49:1 › tài khoản tiếng Anh: Hôm nay, Chủ đề, bài ngữ pháp, Bài tập, Cài đặt bằng tiếng Anh 
+
+    Error: chu-de (light)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "label-content-name-mismatch: .min-h-\\[92px\\]",
+    + ]
+
+      40 |         await page.evaluate((t) => (document.documentElement.dataset.theme = t), theme);
+      41 |         const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
+    > 42 |         expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`), `${ten} (${theme})`).toEqual([]);
+         |                                                                                                                              ^
+      43 |         expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), `tràn ngang ở ${ten} (${theme})`).toBeLessThanOrEqual(0);
+      44 |     }
+      45 |     await page.evaluate(() => (document.documentElement.dataset.theme = 'light'));
+        at kiem (/home/runner/work/lernbuch/lernbuch/tests/e2e/tieng-anh.spec.ts:42:126)
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/tieng-anh.spec.ts:59:5
+
+    Error Context: test-results/tieng-anh-tài-khoản-tiếng--4b2be--tập-Cài-đặt-bằng-tiếng-Anh-may-tinh/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tieng-anh-tài-khoản-tiếng--4b2be--tập-Cài-đặt-bằng-tiếng-Anh-may-tinh/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tieng-anh-tài-khoản-tiếng--4b2be--tập-Cài-đặt-bằng-tiếng-Anh-may-tinh/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Chủ đề (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "label-content-name-mismatch: .min-h-\\[92px\\]",
+    + ]
+
+      72 |             const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      73 |             expect(overflow, 'tràn ngang (px)').toBeLessThanOrEqual(0);
+    > 74 |             expect(await axe(page)).toEqual([]);
+         |                                     ^
+      75 |             // Trang chủ đề không có: API trả 404 là đúng, trình duyệt ghi dòng "Failed to load resource" vào console
+      76 |             const coY = path === '/app/chu-de/khong-co' ? /status of 404/ : null;
+      77 |             expect(errors.filter((e) => !coY?.test(e))).toEqual([]);
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/app.spec.ts:74:37
+
+    Error Context: test-results/app-Chủ-đề-sáng-không-tràn-ngang-không-lỗi-đạt-WCAG-2-2-AA-dien-thoai/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/app-Chủ-đề-sáng-không-tràn-ngang-không-lỗi-đạt-WCAG-2-2-AA-dien-thoai/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/app-Chủ-đề-sáng-không-tràn-ngang-không-lỗi-đạt-WCAG-2-2-AA-dien-thoai/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Giao tiếp (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "label-content-name-mismatch: .min-h-\\[92px\\]",
+    + ]
+
+      72 |             const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      73 |             expect(overflow, 'tràn ngang (px)').toBeLessThanOrEqual(0);
+    > 74 |             expect(await axe(page)).toEqual([]);
+         |                                     ^
+      75 |             // Trang chủ đề không có: API trả 404 là đúng, trình duyệt ghi dòng "Failed to load resource" vào console
+      76 |             const coY = path === '/app/chu-de/khong-co' ? /status of 404/ : null;
+      77 |             expect(errors.filter((e) => !coY?.test(e))).toEqual([]);
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/app.spec.ts:74:37
+
+    Error Context: test-results/app-Giao-tiếp-sáng-không-t-58bc4-g-không-lỗi-đạt-WCAG-2-2-AA-dien-thoai/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/app-Giao-tiếp-sáng-không-t-58bc4-g-không-lỗi-đạt-WCAG-2-2-AA-dien-thoai/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/app-Giao-tiếp-sáng-không-t-58bc4-g-không-lỗi-đạt-WCAG-2-2-AA-dien-thoai/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Chủ đề (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "label-content-name-mismatch: .min-h-\\[92px\\]",
+    + ]
+
+      72 |             const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      73 |             expect(overflow, 'tràn ngang (px)').toBeLessThanOrEqual(0);
+    > 74 |             expect(await axe(page)).toEqual([]);
+         |                                     ^
+      75 |             // Trang chủ đề không có: API trả 404 là đúng, trình duyệt ghi dòng "Failed to load resource" vào console
+      76 |             const coY = path === '/app/chu-de/khong-co' ? /status of 404/ : null;
+      77 |             expect(errors.filter((e) => !coY?.test(e))).toEqual([]);
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/app.spec.ts:74:37
+
+    Error Context: test-results/app-Chủ-đề-tối-không-tràn-ngang-không-lỗi-đạt-WCAG-2-2-AA-dien-thoai/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/app-Chủ-đề-tối-không-tràn-ngang-không-lỗi-đạt-WCAG-2-2-AA-dien-thoai/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/app-Chủ-đề-tối-không-tràn-ngang-không-lỗi-đạt-WCAG-2-2-AA-dien-thoai/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Giao tiếp (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "label-content-name-mismatch: .min-h-\\[92px\\]",
+    + ]
+
+      72 |             const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      73 |             expect(overflow, 'tràn ngang (px)').toBeLessThanOrEqual(0);
+    > 74 |             expect(await axe(page)).toEqual([]);
+         |                                     ^
+      75 |             // Trang chủ đề không có: API trả 404 là đúng, trình duyệt ghi dòng "Failed to load resource" vào console
+      76 |             const coY = path === '/app/chu-de/khong-co' ? /status of 404/ : null;
+      77 |             expect(errors.filter((e) => !coY?.test(e))).toEqual([]);
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/app.spec.ts:74:37
+
+    Error Context: test-results/app-Giao-tiếp-tối-không-tràn-ngang-không-lỗi-đạt-WCAG-2-2-AA-dien-thoai/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/app-Giao-tiếp-tối-không-tràn-ngang-không-lỗi-đạt-WCAG-2-2-AA-dien-thoai/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/app-Giao-tiếp-tối-không-tràn-ngang-không-lỗi-đạt-WCAG-2-2-AA-dien-thoai/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:102:5 › app học ở giao diện L (sáng): Hôm nay, Chủ đề, thẻ từ, Cài đặt không tràn ngang, đạt WCAG 2.2 AA 
+
+    Error: chu-de: axe
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "label-content-name-mismatch: .min-h-\\[92px\\]",
+    + ]
+
+      50 |     const tran = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      51 |     expect.soft(tran, `${ten}: tràn ngang ${tran}px`).toBeLessThanOrEqual(0);
+    > 52 |     expect.soft(await axe(page), `${ten}: axe`).toEqual([]);
+         |                                                 ^
+      53 | }
+      54 |
+      55 | test('phông Wix Madefor cho chữ tiếng Việt, tiếng Đức và tiêu đề; mũi tên (không có trong phông) vẫn hiện', async ({ page }) => {
+        at kiemMan (/home/runner/work/lernbuch/lernbuch/tests/e2e/giao-dien-l.spec.ts:52:49)
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/giao-dien-l.spec.ts:124:9
+
+    Error Context: test-results/giao-dien-l-app-học-ở-giao-f4b88--tràn-ngang-đạt-WCAG-2-2-AA-dien-thoai/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/giao-dien-l-app-học-ở-giao-f4b88--tràn-ngang-đạt-WCAG-2-2-AA-dien-thoai/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/giao-dien-l-app-học-ở-giao-f4b88--tràn-ngang-đạt-WCAG-2-2-AA-dien-thoai/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:102:5 › app học ở giao diện L (tối): Hôm nay, Chủ đề, thẻ từ, Cài đặt không tràn ngang, đạt WCAG 2.2 AA 
+
+    Error: chu-de: axe
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "label-content-name-mismatch: .min-h-\\[92px\\]",
+    + ]
+
+      50 |     const tran = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      51 |     expect.soft(tran, `${ten}: tràn ngang ${tran}px`).toBeLessThanOrEqual(0);
+    > 52 |     expect.soft(await axe(page), `${ten}: axe`).toEqual([]);
+         |                                                 ^
+      53 | }
+      54 |
+      55 | test('phông Wix Madefor cho chữ tiếng Việt, tiếng Đức và tiêu đề; mũi tên (không có trong phông) vẫn hiện', async ({ page }) => {
+        at kiemMan (/home/runner/work/lernbuch/lernbuch/tests/e2e/giao-dien-l.spec.ts:52:49)
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/giao-dien-l.spec.ts:124:9
+
+    Error Context: test-results/giao-dien-l-app-học-ở-giao-7fdb7--tràn-ngang-đạt-WCAG-2-2-AA-dien-thoai/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/giao-dien-l-app-học-ở-giao-7fdb7--tràn-ngang-đạt-WCAG-2-2-AA-dien-thoai/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/giao-dien-l-app-học-ở-giao-7fdb7--tràn-ngang-đạt-WCAG-2-2-AA-dien-thoai/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15) [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:368:1 › Thẻ từ, Cài đặt (mục lục), Chủ đề ở giao diện L: đạt WCAG, không tràn ở 320px 
+
+    Error: chu-de-l-320: axe
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "label-content-name-mismatch: .min-h-\\[92px\\]",
+    + ]
+
+      50 |     const tran = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      51 |     expect.soft(tran, `${ten}: tràn ngang ${tran}px`).toBeLessThanOrEqual(0);
+    > 52 |     expect.soft(await axe(page), `${ten}: axe`).toEqual([]);
+         |                                                 ^
+      53 | }
+      54 |
+      55 | test('phông Wix Madefor cho chữ tiếng Việt, tiếng Đức và tiêu đề; mũi tên (không có trong phông) vẫn hiện', async ({ page }) => {
+        at kiemMan (/home/runner/work/lernbuch/lernbuch/tests/e2e/giao-dien-l.spec.ts:52:49)
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/giao-dien-l.spec.ts:387:5
+
+    Error Context: test-results/giao-dien-l-Thẻ-từ-Cài-đặt-09cb7-đạt-WCAG-không-tràn-ở-320px-dien-thoai/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/giao-dien-l-Thẻ-từ-Cài-đặt-09cb7-đạt-WCAG-không-tràn-ở-320px-dien-thoai/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/giao-dien-l-Thẻ-từ-Cài-đặt-09cb7-đạt-WCAG-không-tràn-ở-320px-dien-thoai/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  16) [dien-thoai] › tests/e2e/luyen-tap.spec.ts:159:1 › làm cả phiếu rồi chấm: Enter sang câu sau, Ctrl+Enter chấm, ghi nhớ 
+
+    Error: phiếu đã chấm
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "color-contrast: .justify-center.px-4.py-2:nth-child(2)",
+    + ]
+
+      36 | async function kiem(page: Page, ten: string, anh?: string) {
+      37 |     expect(await tranNgang(page), `tràn ngang: ${ten}`).toBeLessThanOrEqual(0);
+    > 38 |     expect(await axe(page), ten).toEqual([]);
+         |                                  ^
+      39 |     if (anh) {
+      40 |         await page.evaluate(() => document.fonts.ready);
+      41 |         await page.screenshot({ path: `test-results/anh/${anh}.png`, fullPage: true });
+        at kiem (/home/runner/work/lernbuch/lernbuch/tests/e2e/luyen-tap.spec.ts:38:34)
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/luyen-tap.spec.ts:187:5
+
+    Error Context: test-results/luyen-tap-làm-cả-phiếu-rồi-4a81c-sau-Ctrl-Enter-chấm-ghi-nhớ-dien-thoai/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/luyen-tap-làm-cả-phiếu-rồi-4a81c-sau-Ctrl-Enter-chấm-ghi-nhớ-dien-thoai/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/luyen-tap-làm-cả-phiếu-rồi-4a81c-sau-Ctrl-Enter-chấm-ghi-nhớ-dien-thoai/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  17) [dien-thoai] › tests/e2e/tieng-anh.spec.ts:49:1 › tài khoản tiếng Anh: Hôm nay, Chủ đề, bài ngữ pháp, Bài tập, Cài đặt bằng tiếng Anh 
+
+    Error: chu-de (light)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "label-content-name-mismatch: .min-h-\\[92px\\]",
+    + ]
+
+      40 |         await page.evaluate((t) => (document.documentElement.dataset.theme = t), theme);
+      41 |         const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
+    > 42 |         expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`), `${ten} (${theme})`).toEqual([]);
+         |                                                                                                                              ^
+      43 |         expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), `tràn ngang ở ${ten} (${theme})`).toBeLessThanOrEqual(0);
+      44 |     }
+      45 |     await page.evaluate(() => (document.documentElement.dataset.theme = 'light'));
+        at kiem (/home/runner/work/lernbuch/lernbuch/tests/e2e/tieng-anh.spec.ts:42:126)
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/tieng-anh.spec.ts:59:5
+
+    Error Context: test-results/tieng-anh-tài-khoản-tiếng--4b2be--tập-Cài-đặt-bằng-tiếng-Anh-dien-thoai/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tieng-anh-tài-khoản-tiếng--4b2be--tập-Cài-đặt-bằng-tiếng-Anh-dien-thoai/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tieng-anh-tài-khoản-tiếng--4b2be--tập-Cài-đặt-bằng-tiếng-Anh-dien-thoai/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  17 failed
+    [may-tinh] › tests/e2e/app.spec.ts:68:9 › Chủ đề (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA 
+    [may-tinh] › tests/e2e/app.spec.ts:68:9 › Giao tiếp (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA 
+    [may-tinh] › tests/e2e/app.spec.ts:68:9 › Chủ đề (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA 
+    [may-tinh] › tests/e2e/app.spec.ts:68:9 › Giao tiếp (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA 
+    [may-tinh] › tests/e2e/giao-dien-l.spec.ts:102:5 › app học ở giao diện L (sáng): Hôm nay, Chủ đề, thẻ từ, Cài đặt không tràn ngang, đạt WCAG 2.2 AA 
+    [may-tinh] › tests/e2e/giao-dien-l.spec.ts:102:5 › app học ở giao diện L (tối): Hôm nay, Chủ đề, thẻ từ, Cài đặt không tràn ngang, đạt WCAG 2.2 AA 
+    [may-tinh] › tests/e2e/giao-dien-l.spec.ts:368:1 › Thẻ từ, Cài đặt (mục lục), Chủ đề ở giao diện L: đạt WCAG, không tràn ở 320px 
+    [may-tinh] › tests/e2e/tieng-anh.spec.ts:49:1 › tài khoản tiếng Anh: Hôm nay, Chủ đề, bài ngữ pháp, Bài tập, Cài đặt bằng tiếng Anh 
+    [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Chủ đề (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA 
+    [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Giao tiếp (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA 
+    [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Chủ đề (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA 
+    [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Giao tiếp (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA 
+    [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:102:5 › app học ở giao diện L (sáng): Hôm nay, Chủ đề, thẻ từ, Cài đặt không tràn ngang, đạt WCAG 2.2 AA 
+    [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:102:5 › app học ở giao diện L (tối): Hôm nay, Chủ đề, thẻ từ, Cài đặt không tràn ngang, đạt WCAG 2.2 AA 
+    [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:368:1 › Thẻ từ, Cài đặt (mục lục), Chủ đề ở giao diện L: đạt WCAG, không tràn ở 320px 
+    [dien-thoai] › tests/e2e/luyen-tap.spec.ts:159:1 › làm cả phiếu rồi chấm: Enter sang câu sau, Ctrl+Enter chấm, ghi nhớ 
+    [dien-thoai] › tests/e2e/tieng-anh.spec.ts:49:1 › tài khoản tiếng Anh: Hôm nay, Chủ đề, bài ngữ pháp, Bài tập, Cài đặt bằng tiếng Anh 
+  1 skipped
+  338 passed (11.4m)
+✘ Playwright: font, bố cục, đăng nhập, app học (bàn phím, axe WCAG 2.2 AA, sáng/tối) trên máy tính, điện thoại
+::endgroup::
+
+KẾT QUẢ: 10/11 bước đạt
+✘ lỗi: Playwright: font, bố cục, đăng nhập, app học (bàn phím, axe WCAG 2.2 AA, sáng/tối) trên máy tính, điện thoại
