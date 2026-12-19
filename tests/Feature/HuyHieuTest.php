@@ -146,4 +146,3 @@ it('migration đổi tên huy hiệu sang leo núi, không còn chữ trồng c�
         expect(mb_strtolower((string) $t))->not->toMatch('/hạt|cây|vườn|tưới|mầm|gặt|luống/u', (string) $ma);
     }
 });
-
