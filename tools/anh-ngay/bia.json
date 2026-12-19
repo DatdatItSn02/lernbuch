@@ -1,6 +1,6 @@
 {
   "ghi_chu": "Từ khoá tìm ảnh bìa (giao diện L, đợt 11): ô kỹ năng ở Luyện tập và bìa chủ đề vừa (72 chương K01..K72). tim.py lấy tối đa 'moi_chu_de' ảnh CC0 hoặc phạm vi công cộng, ngang, rộng từ 2000px. Chạy bằng workflow tim-bia, kết quả ở ci-results:anh-bia-tim/.",
-  "moi_chu_de": 5,
+  "moi_chu_de": 6,
   "chu_de": [
     "headphones", "earphones", "vinyl record", "radio",
     "open book", "reading book", "newspaper", "magazine",
