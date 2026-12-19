@@ -137,11 +137,11 @@ Trong `CayChuDe.tsx`, `ChuDe.tsx`, `TaiVeMay.tsx`, `lib/srs.ts`: bỏ nhánh `!l
 ## 5. Thứ tự làm
 
 - [x] Đầu lượt: rebase, ghi `docs/phoi-hop.md`, đẩy (`[skip ci]`).
-- [ ] Bước 1 (mục 1.1, 1.2 và test). Tài liệu: đánh dấu ở đây. Đẩy nhánh, CI xanh, `git merge-base --is-ancestor origin/main HEAD`, `git push origin HEAD:main`, chờ deploy. Migration tên huy hiệu chạy theo deploy.
+- [x] Bước 1 (mục 1.1, 1.2 và test). Tài liệu: đánh dấu ở đây. Đẩy nhánh, CI xanh, `git merge-base --is-ancestor origin/main HEAD`, `git push origin HEAD:main`, chờ deploy. Migration tên huy hiệu chạy theo deploy.
 - [x] Bước 2 (mục 2) và bước 3 (mục 3) cùng test mục 4: một hoặc hai lần đẩy nhánh tuỳ CI.
 - [x] Tài liệu: file này (mục 6), `docs/viec-giao-dien-l.md` (dòng đợt 10), `docs/phoi-hop.md`, `docs/huong-dan-lam-viec.md` (đoạn "Có thêm từ đợt 10": không còn trang Cấp độ và dải ba tab; `?nhom=`; `learned_count`; `tachTen`; khối Lọc ở trang chủ đề; lớp hiển thị của nhãn ảnh), `DESIGN.md` (một gạch đầu dòng: danh sách dài thì chọn một nhóm, mỗi dòng một việc, bộ lọc nằm sau nút Lọc).
-- [ ] CI xanh thì lên `main`, chờ php, web, deploy.
-- [ ] Báo người dùng (tiếng Việt, ngắn): đã lên `main`; nhờ xem lại trên điện thoại ba chỗ: ảnh ở Hôm nay, màn Xong phiên và Huy hiệu, trang Chủ đề; nhắc phần đã bỏ (trang Cấp độ; dòng phụ của từ trong danh sách; nghĩa của tên chủ đề ở trang danh sách).
+- [x] CI xanh thì lên `main`, chờ php, web, deploy (bước 1: `d096bad`; bước 2, 3: `dc7a162`, 19/12).
+- [x] Báo người dùng (tiếng Việt, ngắn): đã lên `main`; nhờ xem lại trên điện thoại ba chỗ: ảnh ở Hôm nay, màn Xong phiên và Huy hiệu, trang Chủ đề; nhắc phần đã bỏ (trang Cấp độ; dòng phụ của từ trong danh sách; nghĩa của tên chủ đề ở trang danh sách).
 
 ## 6. Ghi chú khi làm
 
@@ -149,4 +149,5 @@ Trong `CayChuDe.tsx`, `ChuDe.tsx`, `TaiVeMay.tsx`, `lib/srs.ts`: bỏ nhánh `!l
 - 19/12, bước 2 và 3: `learned_count` đếm `p.box > 0` qua `PhienHoc::theVaTienDo` (đã bỏ thẻ tạm ngưng), theo bộ lọc `cap`, `loai_tu` như `card_count`. Hàm chọn nhóm và chủ đề Học tiếp ở `CayChuDe.tsx` (`nhomMacDinh`, `chuDeHocTiep`). Ô Học tiếp có `data-testid="o-hoc-tiep"`; vòng có `data-vong` (`rong`, `dang`, `het`). Vòng rỗng vẽ bằng `line-strong` (màu `line` dưới 3:1 trên giấy). Nút đổi chế độ mở thẳng `ChonCheDo` (khối `DoiCheDo` có dòng "Chế độ: … Đổi chế độ" mà mục 3.1 bỏ, nên xoá `DoiCheDo.tsx` và test của nó). Nút "Bỏ lọc" trong khối Lọc ẩn khi không có từ khớp (ô báo rỗng đã có nút này). Trang bộ thẻ vẫn dùng `TaiVeMay` cách vẽ cũ và nhãn "Học bộ này".
 - Mất thêm: loại thẻ khác Từ vựng và Giao tiếp (vd Cụm câu) không còn trang danh sách (trước ở Cấp độ); `trangCuaBo` đưa về `/chu-de`. Dữ liệu thật hiện chỉ có `vocab`.
 - Test: `ChuDeIndex.test.tsx` viết lại (20 test), `ChuDe.test.tsx` (16), `TaiVeMay.test.tsx` thêm 3 (cách vẽ gọn), `noiDung.test.ts` thêm `tachTen`; xoá `CayChuDeL.test.tsx`, `DoiCheDo.test.tsx`. Pest `learned_count`. e2e: `noi-dung.spec.ts` (thay test Cấp độ bằng chọn nhóm, Lọc), `app.spec.ts`, `anh-app.spec.ts` (bỏ màn Cấp độ), `g4-tuan2`, `pwa`, `tuan6`, `giao-dien-l.spec.ts` (trang chủ đề sáng, tối, 320px có khối Lọc mở).
+- Bẫy gặp: `git add <một file>` rồi `commit` vẫn đưa vào commit những file đã `git rm` trước đó (đang nằm trong index); bước 1 lỡ xoá `CapDo.tsx`, `DoiCheDo.tsx` nên CI đỏ, commit sau trả lại. Pint đòi file PHP không có dòng trống ở cuối (hai lần).
 - Bẫy gặp: thay chuỗi bằng regex `'[^']*'` làm hỏng `'Gardener\'s hands'` (dấu nháy có gạch chéo); ở `i18n` nên thay cả dòng.
