@@ -1,6 +1,6 @@
 # Lộ trình học đợt 1b: quản trị chọn chương mở hay khoá với gói Free
 
-Viết 19/12/2026 cho Opus. Lộ trình: `docs/lo-trinh-hoc.md` (quyết định 3b, mục "Quyền truy cập"). Nhánh `work/lo-trinh-hoc`. Làm **sau** đợt 1 (`docs/viec-lo-trinh-hoc-dot-1.md`), không phụ thuộc code của đợt 1 ngoài cờ `locked` sẵn có.
+Viết 19/12/2026 cho Opus. Lộ trình: `docs/lo-trinh-hoc.md` (quyết định 3b, mục "Quyền truy cập"). Nhánh `work/lo-trinh-hoc`. Đợt 1, 1c đã xong trên nhánh; đợt này không phụ thuộc đợt 2 (làm trước hay sau đợt 2 đều được). Bản đồ lộ trình và trang chương chỉ đọc cờ `locked`, nên không phải sửa app.
 
 Người dùng 19/12: "tôi muốn tuỳ chỉnh có thể mở hoặc khoá các chương của gói free".
 
@@ -21,7 +21,7 @@ Sau đợt này: ở Quản trị → Nội dung → Chương khoá học, mỗi
 | --- | --- | --- | --- | --- |
 | 0 | Rebase theo `main`, đọc `docs/phoi-hop.md`, sửa dòng của mình | `docs/phoi-hop.md` | | |
 | 1 | Cột `free_access` | `database/migrations/2027_06_22_000001_chuong_mo_voi_goi_free.php` (mới; đổi ngày nếu `main` đã có file muộn hơn), `database/sql/schema.sql` (bảng `course_chapters`, sau `access_tier` dòng 2311), `app/Models/CourseChapter.php` | mục 2 | test migration sẵn có của kho (nếu có ca đếm cột) |
-| 2 | Luật khoá chương | `app/Support/KhoaHocChuong.php` (`khoa` dòng 40 đến 47, `COT` dòng 301) | mục 3 | `tests/Feature/ChuongGoiFreeTest.php` (mới) |
+| 2 | Luật khoá chương | `app/Support/KhoaHocChuong.php` (`khoa` dòng 40 đến 47, `COT` dòng 374; số dòng theo bản `a584f011`) | mục 3 | `tests/Feature/ChuongGoiFreeTest.php` (mới) |
 | 3 | Nội dung của chương đi theo chương | `app/Support/Goi/KhoaNoiDung.php` (`biKhoa`, `loc`, `khoaTrong`, `chuDeKhoa`) | mục 4 | cùng file test; các test gói cũ phải xanh nguyên |
 | 4 | **Đẩy lần 1**, CI php xanh | | | CI |
 | 5 | Trang quản trị | `app/Filament/Resources/ChuongKhoaHocs/ChuongKhoaHocResource.php` (form dòng 66 đến 76, bảng dòng 88 đến 104) | mục 5 | `tests/Feature/QuanTriKhoaHocTest.php` (thêm ca) |
@@ -50,7 +50,7 @@ Sau đợt này: ở Quản trị → Nội dung → Chương khoá học, mỗi
 2. `free_access` khác null: khoá khi và chỉ khi `(int) free_access === 0`.
 3. Còn lại: luật cũ theo `levels`.
 
-Thêm `'course_chapters.free_access'` vào `COT` và vào mọi `get([...])` đang lấy chương để gọi `khoa` (`hocTiep` dòng 265 đang lấy `id, code, level, access_tier`; `timChuong`). Đối tượng thiếu thuộc tính thì coi như null (`$c->free_access ?? null`).
+Thêm `'course_chapters.free_access'` vào `COT` và vào mọi `get([...])` đang lấy chương để gọi `khoa` (`hocTiep` dòng 291 đang lấy `id, code, level, access_tier`; `timChuong`; `viTri` của đợt 1c không cần). Đối tượng thiếu thuộc tính thì coi như null (`$c->free_access ?? null`).
 
 Thêm `KhoaHocChuong::chuongTheoGoi(array $goi): array{mo: list<int>, khoa: list<int>}`: id các chương đã xuất bản (của `cacChuong()`) chia theo `khoa($goi, $c)`. Nhớ kết quả trong một request theo mã gói (`static` mảng theo `tier` và `levels`; có hàm `quenBoNho()` để test và trang quản trị gọi sau khi sửa). Bảng nhỏ (72 dòng): một truy vấn.
 
