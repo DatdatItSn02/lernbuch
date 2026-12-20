@@ -200,6 +200,11 @@ final class GoiTuChuDe
                 $thuTu[$chuDe] = ($thuTu[$chuDe] ?? 0) + 1;
                 $sl = $maVua.'-'.(Str::slug($bst) ?: $bam);
 
+                // Bộ cùng tên với chủ đề vừa (vd bộ "Wetter" trong chủ đề Wetter): thêm mã băm để slug không trùng
+                if ($sl === $vua[$maVua]['slug']) {
+                    $sl .= '-'.$bam;
+                }
+
                 if (isset($slug[$sl])) {
                     $loi("bộ \"{$bst}\" ra slug trùng với bộ khác ({$sl}).");
 
@@ -259,12 +264,38 @@ final class GoiTuChuDe
             $this->bc->loi[] = 'Không có nghĩa route = reference nào trong senses.jsonl.';
         }
 
+        $this->kiemSlug($vua, $nho);
         $this->bc->dem('bo_trung', 0);
         $this->bc->dem('the', count($the));
         $this->bc->dem('chu_de_vua', count($vua));
         $this->bc->dem('chu_de_nho', count($nho));
 
         return [$the, $vua, $nho];
+    }
+
+    /**
+     * Slug của chủ đề sắp ghi không được đang thuộc một chủ đề mã khác (upsert sẽ ghi đè dòng đó).
+     *
+     * @param  array<string, array<string, mixed>>  $vua
+     * @param  array<string, array<string, mixed>>  $nho
+     */
+    private function kiemSlug(array $vua, array $nho): void
+    {
+        $theoSlug = [];
+
+        foreach ([...$vua, ...$nho] as $ma => $c) {
+            $theoSlug[(string) $c['slug']] = (string) $ma;
+        }
+
+        if ($theoSlug === []) {
+            return;
+        }
+
+        foreach (DB::table('topics')->whereIn('slug', array_keys($theoSlug))->get(['slug', 'code']) as $t) {
+            if ($t->code !== $theoSlug[(string) $t->slug]) {
+                $this->bc->loi[] = "Slug {$t->slug} đã thuộc chủ đề mã ".($t->code ?? '(trống)').' (Quản trị → Chủ đề).';
+            }
+        }
     }
 
     private static function khoaTrung(mixed $duc, mixed $nghia): string

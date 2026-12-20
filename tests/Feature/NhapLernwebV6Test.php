@@ -163,7 +163,10 @@ it('tu-chu-de: thẻ theo chủ đề, bỏ trùng, cây ba tầng, nguồn lern
         ->and(DB::table('topics')->where('code', 'lw-t03')->exists())->toBeFalse()
         ->and($haus->name_en)->toBe('Das Haus')->and($haus->slug)->toBe('lw-t01-das-haus')->and($haus->collection)->toBe('vocab')
         ->and((int) $haus->depth)->toBe(3)->and((int) $haus->parent_id)->toBe((int) $t01->id)->and((int) $haus->sort)->toBe(1)
-        ->and((int) $haus->card_count)->toBe(3)->and((int) $wetter->card_count)->toBe(3)->and($wetter->slug)->toBe('lw-t02-wetter')
+        ->and((int) $haus->card_count)->toBe(3)->and((int) $wetter->card_count)->toBe(3)
+        // bộ cùng tên với chủ đề vừa: slug thêm mã băm
+        ->and($wetter->slug)->toBe('lw-t02-wetter-'.substr(sha1('T02|Wetter'), 0, 8))
+        ->and(DB::table('topics')->where('code', 'lw-t02')->value('slug'))->toBe('lw-t02-wetter')
         ->and((int) DB::table('topics')->where('slug', 'lw-t01-the-essentials')->value('sort'))->toBe(2)
         ->and((int) DB::table('topics')->where('slug', 'lw-t01-the-essentials')->value('card_count'))->toBe(2)
         ->and((int) $haus->access_tier)->toBe(2);
@@ -234,6 +237,11 @@ it('tu-chu-de: không có wortschatz/ thì mã 2; dữ liệu hỏng thì mã 1,
         expect(implode("\n", $bc['loi']))->toContain($loi);
     }
 
+    // slug đã thuộc chủ đề người quản trị tạo (mã khác)
+    DB::table('topics')->insert(['lang' => 'de', 'code' => 'tay-1', 'depth' => 1, 'slug' => 'lw-t01-das-haus', 'name_vi' => 'Tay', 'created_at' => time()]);
+    $bc = nhapV6('tu-chu-de', ['--ghi' => true], 1);
+    expect(implode("\n", $bc['loi']))->toContain('Slug lw-t01-das-haus đã thuộc chủ đề mã tay-1');
+
     expect(DB::table('cards')->where('card_key', 'like', 'lw-s-%')->count())->toBe(0)
         ->and(DB::table('topics')->where('code', 'like', 'lw-%')->count())->toBe(0)
         ->and(DB::table('content_sources')->where('code', 'lernweb-wortschatz')->exists())->toBeFalse();
@@ -247,10 +255,11 @@ it('API: nhóm "Wortschatz nach Themen" có ở Chủ đề; mở chủ đề nh
     expect($nhom)->not->toBeNull()->and($nhom['topic_count'])->toBe(3)->and($nhom['card_count'])->toBe(8)
         ->and(array_column($nhom['parents'], 'slug'))->toContain('lw-t01-wohnen');
 
-    $ra = $this->getJson('/api/v1/chu-de/lw-t02-wetter')->assertOk();
+    $slug = 'lw-t02-wetter-'.substr(sha1('T02|Wetter'), 0, 8);
+    $ra = $this->getJson("/api/v1/chu-de/{$slug}")->assertOk();
     expect($ra->json('data.topic.card_count'))->toBe(3)
         ->and(collect($ra->json('data.cards'))->every(fn ($c) => isset($c['meanings']['en']) && $c['level'] === null))->toBeTrue();
 
     $this->actingAs(nguoiFree());
-    $this->getJson('/api/v1/chu-de/lw-t02-wetter')->assertForbidden();
+    $this->getJson("/api/v1/chu-de/{$slug}")->assertForbidden();
 });
