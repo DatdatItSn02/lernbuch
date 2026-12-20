@@ -1,11 +1,11 @@
 workflow: ci  job: deploy  status: success
-commit: c5254232d7e89f877cf2f19bf79d8b483d090fec  ref: main  run: 50554985094
+commit: ec6aeed306e097778189c5f8a7f9447651fb6ca5  ref: main  run: 50645385988
 
-✔ Web đã chạy bản 20261219235710-c525423 sau khoảng 0 giây
-✔ /up trả 200 (20261219235710-c525423)
+✔ Web đã chạy bản 20261220163957-ec6aeed sau khoảng 0 giây
+✔ /up trả 200 (20261220163957-ec6aeed)
 
 ----- cuối log -----
-1.0.0)
+ (1.0.0)
   - Downloading symfony/clock (v8.2.0)
   - Downloading carbonphp/carbon-doctrine-types (3.2.1)
   - Downloading nesbot/carbon (3.15.2)
@@ -319,7 +319,7 @@ Generating optimized autoload files
 85 packages you are using are looking for funding.
 Use the `composer fund` command to find out more!
 
-added 305 packages in 6s
+added 305 packages in 4s
 
 > build
 > vite build
@@ -408,24 +408,24 @@ public/build/assets/main-BtSQ8X1I.js                                          75
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 1.48s[39m
--rw-r--r-- 1 runner runner 24M Dec 19 23:57 /tmp/20261219235710-c525423.tgz
+[32m✓ built in 981ms[39m
+-rw-r--r-- 1 runner runner 24M Dec 20 16:39 /tmp/20261220163957-ec6aeed.tgz
 Trước deploy: /up trả 200
-Bản đang chạy: 20261219043216-5308c76
-Dung lượng: 135M	releases/20261219035152-a6aaedd
+Bản đang chạy: 20261219235710-c525423
 Dung lượng: 135M	releases/20261219043216-5308c76
-Dung lượng: 214M	shared
+Dung lượng: 135M	releases/20261219235710-c525423
+Dung lượng: 243M	shared
 Dung lượng: 30M	.
-Nhịp trong 10 phút qua: 10/10 (cần ít nhất 9).
-== Giải nén 20261219235710-c525423
+Nhịp trong 10 phút qua: 9/10 (cần ít nhất 9).
+== Giải nén 20261220163957-ec6aeed
 == Cập nhật .env (giữ APP_KEY cũ)
 == Sao lưu database (khi có migration mới, giữ 7 bản)
-Đã sao lưu: 20261219235817-20261219235710-c525423.sql.gz (4.1 MB), đang giữ 7 bản
+Đã sao lưu: 20261220164112-20261220163957-ec6aeed.sql.gz (4.1 MB), đang giữ 7 bản
 == Migration
 
    INFO  Running migrations.  
 
-  2027_06_22_000001_chuong_mo_voi_goi_free ...................... 18.47ms DONE
+  2027_06_29_000001_dong_tu_vi_du ............................... 18.91ms DONE
 
 == Dữ liệu khởi tạo (seed.sql: ngôn ngữ, khoá học, vai trò; chạy lại không nhân đôi, không đè chỗ đã sửa trong admin)
 
@@ -435,24 +435,24 @@ Nhịp trong 10 phút qua: 10/10 (cần ít nhất 9).
 
    INFO  Caching framework bootstrap, configuration, and metadata.  
 
-  config ........................................................ 84.96ms DONE
-  events ......................................................... 4.87ms DONE
-  routes ....................................................... 119.00ms DONE
-  views .......................................................... 1 giây DONE
-  blade-icons .................................................... 9.93ms DONE
-  filament ...................................................... 20.11ms DONE
+  config ....................................................... 165.93ms DONE
+  events ......................................................... 4.36ms DONE
+  routes ....................................................... 140.84ms DONE
+  views ........................................................ 903.99ms DONE
+  blade-icons .................................................... 6.39ms DONE
+  filament ...................................................... 12.01ms DONE
 
-== Đổi current sang 20261219235710-c525423
+== Đổi current sang 20261220163957-ec6aeed
 
    INFO  Broadcasting queue restart signal.  
 
 == Giữ 2 bản gần nhất (và luôn giữ bản tốt gần nhất, bản vừa chạy trước, để còn chỗ quay lại)
 == Dung lượng (gói Free: 1 GB tính chung file, mail và database)
-Thư mục app: 516M
-Cả thư mục nhà: 531M
+Thư mục app: 545M
+Cả thư mục nhà: 562M
 Database: 41.3M (125 bảng)
 Nội dung: 8495 thẻ, 264 chủ đề nhỏ, 216 bài ngữ pháp, 13479 câu bài tập, 0 động từ, 8466 file audio
-Sao lưu: 7 bản, 17.4 MB
-Xong: 20261219235710-c525423
-✔ Web đã chạy bản 20261219235710-c525423 sau khoảng 0 giây
-✔ /up trả 200 (20261219235710-c525423)
+Sao lưu: 7 bản, 21.2 MB
+Xong: 20261220163957-ec6aeed
+✔ Web đã chạy bản 20261220163957-ec6aeed sau khoảng 0 giây
+✔ /up trả 200 (20261220163957-ec6aeed)
