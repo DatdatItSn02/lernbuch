@@ -1,26 +1,35 @@
-workflow: dien-tap  job: dien-tap  status: success
-commit: 5a25352df33f053ed6e6d3fa5fed944c95de3df6  ref: work/wortschatz-phrase  run: 50637050366
+workflow: dien-tap  job: dien-tap  status: failure
+commit: 160f8545d88aad43b6556840595c21372c557e3a  ref: work/wortschatz-phrase  run: 50642173607
 
 ✔ Bản thử nối lernbuch_staging, web thật nối database khác
-✔ Migration xong trong 2 giây
+✔ Migration xong trong 1 giây
 ✔ Đạt với các gói đã chạy
-✔ app:nhap-lernweb-tat-ca --ghi --kiem --chi=tu-vung (5 giây)
+✔ app:nhap-lernweb-tat-ca --ghi --kiem --chi=tu-vung (7 giây)
 ✔ Đạt với các gói đã chạy
 ✔ app:nhap-lernweb-tat-ca --ghi --kiem --chi=tu-chu-de (3 giây)
-✔ Đạt với các gói đã chạy
-✔ app:nhap-lernweb-tat-ca --ghi --kiem --khong-doi --chi=tu-vung (2 giây)
-✔ Đạt với các gói đã chạy
-✔ app:nhap-lernweb-tat-ca --ghi --kiem --khong-doi --chi=tu-chu-de (2 giây)
-✔ /up: 200 (92 ms)
-✔ /: 200 (198 ms)
-✔ /app: 200 (34 ms)
-✔ /api/v1/chu-de: 200 (133 ms)
-✔ /api/v1/ngu-phap: 200 (30 ms)
-✔ /api/v1/bai-tap: 200 (38 ms)
-✔ Diễn tập đạt: 20261220142435-5a25352-thu
+✘ cum-tu.the_nhan_mau: mong đợi 121, đọc được 116
+✘ cum-tu.mau_khong_noi_the: mong đợi 109, đọc được 111
+✘ Chưa đạt
+✘ app:nhap-lernweb-tat-ca --ghi --kiem --chi=cum-tu hỏng; bỏ các lệnh sau
+✔ /up: 200 (104 ms)
+✔ /: 200 (205 ms)
+✔ /app: 200 (44 ms)
+✔ /api/v1/chu-de: 200 (193 ms)
+✔ /api/v1/ngu-phap: 200 (48 ms)
+✔ /api/v1/bai-tap: 200 (56 ms)
+✘ Diễn tập không đạt: 20261220151245-160f854-thu
 
 ----- cuối log -----
- symfony/process (v8.2.2): Extracting archive
+archive
+  - Installing graham-campbell/result-type (v1.2.0): Extracting archive
+  - Installing vlucas/phpdotenv (v5.8.1): Extracting archive
+  - Installing symfony/css-selector (v8.2.1): Extracting archive
+  - Installing tijsverkoyen/css-to-inline-styles (v2.4.0): Extracting archive
+  - Installing symfony/var-dumper (v8.2.1): Extracting archive
+  - Installing symfony/uid (v8.2.1): Extracting archive
+  - Installing symfony/deprecation-contracts (v3.8.1): Extracting archive
+  - Installing symfony/routing (v8.2.2): Extracting archive
+  - Installing symfony/process (v8.2.2): Extracting archive
   - Installing symfony/polyfill-php86 (v1.44.1): Extracting archive
   - Installing symfony/polyfill-php85 (v1.44.0): Extracting archive
   - Installing symfony/polyfill-php84 (v1.43.0): Extracting archive
@@ -232,7 +241,7 @@ Generating optimized autoload files
 85 packages you are using are looking for funding.
 Use the `composer fund` command to find out more!
 
-added 305 packages in 6s
+added 305 packages in 5s
 
 > build
 > vite build
@@ -321,10 +330,10 @@ public/build/assets/main-BtSQ8X1I.js                                          75
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 1.08s[39m
--rw-r--r-- 1 runner runner 24M Dec 20 14:24 /tmp/20261220142435-5a25352-thu.tgz
-== Diễn tập 20261220142435-5a25352-thu (nhánh work/wortschatz-phrase); web thật đang chạy 20261219235710-c525423
-== 1. Giải nén 20261220142435-5a25352-thu vào bản diễn tập
+[32m✓ built in 1.24s[39m
+-rw-r--r-- 1 runner runner 24M Dec 20 15:12 /tmp/20261220151245-160f854-thu.tgz
+== Diễn tập 20261220151245-160f854-thu (nhánh work/wortschatz-phrase); web thật đang chạy 20261219235710-c525423
+== 1. Giải nén 20261220151245-160f854-thu vào bản diễn tập
 == 2. Chốt: bản thử phải nối lernbuch_staging, khác database của web thật
 ✔ Bản thử nối lernbuch_staging, web thật nối database khác
 == 3. Sao lưu database thật (bản đang chạy chỉ đọc, không ghi gì vào nó)
@@ -333,15 +342,18 @@ public/build/assets/main-BtSQ8X1I.js                                          75
 
    INFO  Dropped all tables successfully.  
 
-Đã nạp goc.sql.gz (4.1 MB nén) trong 4.1 giây
+Đã nạp goc.sql.gz (4.1 MB nén) trong 4.2 giây
 == 5. Migration
 
-   INFO  No pending migrations.  
+  Migration name .............................................. Batch / Status  
+  2027_06_29_000001_dong_tu_vi_du .................................... Pending  
 
 
-   INFO  Nothing to migrate.  
+   INFO  Running migrations.  
 
-✔ Migration xong trong 2 giây
+  2027_06_29_000001_dong_tu_vi_du ............................... 26.26ms DONE
+
+✔ Migration xong trong 1 giây
 == 6. Lệnh
 Thư mục gốc: /home/lernbuch/lernbuch/shared/lernweb
 
@@ -366,7 +378,7 @@ Nguồn: Dữ liệu: wortschatz V6 6.3.1
 | tu-vung | xong    | 0   | 0        | 0   | 8495 | 348 |      |
 +---------+---------+-----+----------+-----+------+-----+------+
 ✔ Đạt với các gói đã chạy
-✔ app:nhap-lernweb-tat-ca --ghi --kiem --chi=tu-vung (5 giây)
+✔ app:nhap-lernweb-tat-ca --ghi --kiem --chi=tu-vung (7 giây)
 Thư mục gốc: /home/lernbuch/lernbuch/shared/lernweb
 
 == tu-chu-de ==
@@ -391,66 +403,51 @@ Nguồn: Dữ liệu: wortschatz V6 6.3.1
 ✔ app:nhap-lernweb-tat-ca --ghi --kiem --chi=tu-chu-de (3 giây)
 Thư mục gốc: /home/lernbuch/lernbuch/shared/lernweb
 
-== tu-vung ==
-Gói tu-vung: /home/lernbuch/lernbuch/shared/lernweb/lo-trinh/raw_v7
-Bản ghi đọc được: 8.495, chủ đề nhỏ: 264
-  theo cấp: A1 1.208 · A2 1.144 · B1 1.294 · B2 1.531 · C1 1.679 · C2 1.639
-  khác: vi_du 9.037 · co_ipa 4.829 · co_ghi_chu 2.380 · so_nhieu full_form 3.967 · so_nhieu normally_singular 1.283 · so_nhieu plural_entry 103
-Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
-Nguồn: wiktionary-de (đã có, quyền dùng allowed)
-Nguồn: Dữ liệu: wortschatz V6 6.3.1
+== cum-tu ==
+Gói cum-tu: /home/lernbuch/lernbuch/shared/lernweb/lo-trinh/raw_v7/phrase/lernweb_de_en.json
+Đọc được: cau 856 · kind phrase 774 · kind qa 52 · kind pattern 30 · chu_de_cau 41 · mau 225 · mau verb 181 · mau adjective 33 · mau noun 11 · chu_de_mau 10 · dong_tu 935 · dong_tu cap A1 276 · dong_tu_tach 289 · dong_tu_bat_quy_tac 341 · dong_tu_sein 118 · dong_tu_co_ghi_chu 557 · dong_tu_noi_the 613 · dong_tu_chua_noi_the 322 · dong_tu cap A2 353 · dong_tu cap B1 181 · dong_tu cap B2 121 · dong_tu cap C1 4 · the_nhan_mau 116 · mau_khong_noi_the 111 · dong_tu_bo_sung 0 · dong_tu_da_xoa 0
+Nguồn: lernweb-phrasen (vừa tạo, quyền dùng allowed)
+Nguồn: Dữ liệu: phrase 2.2.1
 Đã ghi vào database:
-  Chủ đề: cấp: mới 0, sửa 0, giữ nguyên 6
-  Chủ đề: chương, gói từ thêm: mới 0, sửa 0, giữ nguyên 78
-  Chủ đề: bài: mới 0, sửa 0, giữ nguyên 264
-  Thẻ: mới 0, sửa 0, giữ nguyên 8.495
+  Chủ đề câu: nhóm: mới 1, sửa 0, giữ nguyên 0
+  Chủ đề câu: vừa: mới 3, sửa 0, giữ nguyên 0
+  Chủ đề câu: nhỏ: mới 41, sửa 0, giữ nguyên 0
+  Thẻ câu giao tiếp: mới 856, sửa 0, giữ nguyên 0
+  Chủ đề mẫu: nhóm: mới 1, sửa 0, giữ nguyên 0
+  Chủ đề mẫu: loại từ: mới 3, sửa 0, giữ nguyên 0
+  Chủ đề mẫu: cấp: mới 10, sửa 0, giữ nguyên 0
+  Thẻ mẫu giới từ: mới 225, sửa 0, giữ nguyên 0
+  Động từ: mới 935, sửa 0, giữ nguyên 0
+  Thẻ từ nhận mẫu giới từ: mới 0, sửa 34, giữ nguyên 82
 
 == Tóm tắt ==
-+---------+---------+-----+----------+-----+-----+------+------+
-| Gói     | Kết quả | Lỗi | Cảnh báo | Tạo | Sửa | Giữ  | Nháp |
-+---------+---------+-----+----------+-----+-----+------+------+
-| tu-vung | xong    | 0   | 0        | 0   | 0   | 8843 |      |
-+---------+---------+-----+----------+-----+-----+------+------+
-✔ Đạt với các gói đã chạy
-✔ app:nhap-lernweb-tat-ca --ghi --kiem --khong-doi --chi=tu-vung (2 giây)
-Thư mục gốc: /home/lernbuch/lernbuch/shared/lernweb
-
-== tu-chu-de ==
-Gói tu-chu-de: /home/lernbuch/lernbuch/shared/lernweb/lo-trinh/raw_v7/wortschatz
-Đọc được: doc 6.509 · loai expression 303 · vi_du 6.828 · co_ipa 2.219 · co_domain 3.224 · loai formula 5 · loai noun_or_nominal_phrase 5.210 · bo_trung 21 · loai adjective 151 · loai adverb 7 · loai noun 63 · loai numeral 47 · loai verb 240 · loai verb_phrase 264 · loai combining_form 3 · loai proper_noun 191 · loai nominalized_adjective 2 · loai determiner_or_pronoun 2 · the 6.488 · chu_de_vua 24 · chu_de_nho 195
-Nguồn: lernweb-wortschatz (đã có, quyền dùng allowed)
-Nguồn: wiktionary-de (đã có, quyền dùng allowed)
-Nguồn: Dữ liệu: wortschatz V6 6.3.1
-Đã ghi vào database:
-  Chủ đề: cấp: mới 0, sửa 0, giữ nguyên 1
-  Chủ đề: chương, gói từ thêm: mới 0, sửa 0, giữ nguyên 24
-  Chủ đề: bài: mới 0, sửa 0, giữ nguyên 195
-  Thẻ: mới 0, sửa 0, giữ nguyên 6.488
-
-== Tóm tắt ==
-+-----------+---------+-----+----------+-----+-----+------+------+
-| Gói       | Kết quả | Lỗi | Cảnh báo | Tạo | Sửa | Giữ  | Nháp |
-+-----------+---------+-----+----------+-----+-----+------+------+
-| tu-chu-de | xong    | 0   | 0        | 0   | 0   | 6708 |      |
-+-----------+---------+-----+----------+-----+-----+------+------+
-✔ Đạt với các gói đã chạy
-✔ app:nhap-lernweb-tat-ca --ghi --kiem --khong-doi --chi=tu-chu-de (2 giây)
++--------+---------+-----+----------+------+-----+-----+------+
+| Gói    | Kết quả | Lỗi | Cảnh báo | Tạo  | Sửa | Giữ | Nháp |
++--------+---------+-----+----------+------+-----+-----+------+
+| cum-tu | xong    | 0   | 0        | 2075 | 34  | 82  |      |
++--------+---------+-----+----------+------+-----+-----+------+
+✘ cum-tu.the_nhan_mau: mong đợi 121, đọc được 116
+✘ cum-tu.mau_khong_noi_the: mong đợi 109, đọc được 111
+✘ Chưa đạt
+✘ app:nhap-lernweb-tat-ca --ghi --kiem --chi=cum-tu hỏng; bỏ các lệnh sau
 == 7. Đếm bảng sau, gọi thử trang
 Bảng đổi số dòng (trước → sau):
-  audit_logs: 44 → 48
-  card_examples: 8495 → 15865
-  card_translations: 8495 → 14983
-  cards: 8495 → 14983
-  content_sources: 15 → 16
-  topics: 348 → 568
-  word_forms: 8495 → 14983
-✔ /up: 200 (92 ms)
-✔ /: 200 (198 ms)
-✔ /app: 200 (34 ms)
-✔ /api/v1/chu-de: 200 (133 ms)
-✔ /api/v1/ngu-phap: 200 (30 ms)
-✔ /api/v1/bai-tap: 200 (38 ms)
+  audit_logs: 44 → 47
+  card_examples: 8495 → 17171
+  card_translations: 8495 → 16064
+  cards: 8495 → 16064
+  content_sources: 15 → 17
+  migrations: 49 → 50
+  topics: 348 → 627
+  verbs: 0 → 935
+  word_forms: 8495 → 16064
+✔ /up: 200 (104 ms)
+✔ /: 200 (205 ms)
+✔ /app: 200 (44 ms)
+✔ /api/v1/chu-de: 200 (193 ms)
+✔ /api/v1/ngu-phap: 200 (48 ms)
+✔ /api/v1/bai-tap: 200 (56 ms)
 == 8. Dung lượng database thử
-Database: 49.4M (125 bảng)
-✔ Diễn tập đạt: 20261220142435-5a25352-thu
+Database: 49.9M (125 bảng)
+✘ Diễn tập không đạt: 20261220151245-160f854-thu
 Sau diễn tập: /up của web thật trả 200
