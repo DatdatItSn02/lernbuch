@@ -219,7 +219,7 @@ dat	pest	-	tests/Unit/LapLichTest.php	mức hoặc cách chấm ngoài khoảng 
 dat	pest	-	tests/Unit/LapLichTest.php	mức hoặc cách chấm ngoài khoảng thì báo lỗi with data set "dataset "chấm âm""
 dat	pest	-	tests/Unit/LapLichTest.php	bảng ca thử phủ đủ 6 mức × 4 cách chấm và có ca đổi giờ, đổi múi giờ
 dat	pest	-	tests/Unit/LapLichTest.php	đầu ngày mai và đầu ngày trước đúng cả ngày 23 giờ và 25 giờ
-dat	pest	-	tests/Unit/LernwebSoMongDoiTest.php	config lernweb có đủ sáu gói, mọi số là số nguyên dương
+dat	pest	-	tests/Unit/LernwebSoMongDoiTest.php	config lernweb có đủ các gói, mọi số là số nguyên dương
 dat	pest	-	tests/Unit/LernwebSoMongDoiTest.php	so khớp: không có dòng lệch; tong: cộng đúng tiền tố có dấu cách
 dat	pest	-	tests/Unit/LernwebSoMongDoiTest.php	so lệch: báo số sai, mục không có và tổng sai
 dat	pest	-	tests/Unit/QuyDoiDiemTest.php	A1: hệ số 1,66, không vượt thang, không có ngưỡng thì passed null
@@ -1809,9 +1809,9 @@ dat	pest	-	tests/Feature/NhapLernwebNoiTest.php	chạy lại: không tạo, khô
 dat	pest	-	tests/Feature/NhapLernwebNoiTest.php	--ban-nhap ghi nháp; đã xuất bản thì không kéo về nháp
 dat	pest	-	tests/Feature/NhapLernwebNoiTest.php	lỗi: thiếu file mã 2 và kể tên; JSON hỏng mã 2; phần lệch bài mẫu mã 1, không ghi gì; nguồn cấm thì ghi nháp
 dat	pest	-	tests/Feature/NhapLernwebNoiTest.php	Đức–Anh đợt 8: bảng điểm thi nói ghi skill speak_exam, bộ đề nối bảng; bảng lỗi thì mã 1, không ghi gì
-dat	pest	-	tests/Feature/NhapLernwebTatCaTest.php	chạy thử: sáu gói, nghe chờ khoa-hoc, mã 0, không ghi dòng nào
-dat	pest	-	tests/Feature/NhapLernwebTatCaTest.php	ghi: đủ nội dung của sáu gói; lần hai --kiem --khong-doi khớp số và 0 tạo, 0 sửa
-dat	pest	-	tests/Feature/NhapLernwebTatCaTest.php	ghi lại sau khi câu bài nghe bị sửa tay: --khong-doi báo lệch, mã 1
+dat	pest	-	tests/Feature/NhapLernwebTatCaTest.php	chạy thử: đủ các gói, nghe chờ khoa-hoc, mã 0, không ghi dòng nào
+hong	pest	-	tests/Feature/NhapLernwebTatCaTest.php	ghi: đủ nội dung của các gói; lần hai --kiem --khong-doi khớp số và 0 tạo, 0 sửa
+hong	pest	-	tests/Feature/NhapLernwebTatCaTest.php	ghi lại sau khi câu bài nghe bị sửa tay: --khong-doi báo lệch, mã 1
 dat	pest	-	tests/Feature/NhapLernwebTatCaTest.php	--kiem: số mong đợi sai hoặc mục không có trong báo cáo thì mã 1
 dat	pest	-	tests/Feature/NhapLernwebTatCaTest.php	gốc chỉ có raw_v7: doc, viet, noi thiếu, mã 1; --bo-qua-thieu thì mã 0 và vẫn kể gói thiếu
 dat	pest	-	tests/Feature/NhapLernwebTatCaTest.php	--chi chỉ chạy một gói; gói lạ mã 2; --ban-nhap ghi bài đọc ở dạng nháp
@@ -1828,6 +1828,14 @@ dat	pest	-	tests/Feature/NhapLernwebTuVungTest.php	một bản ghi hỏng thì m
 dat	pest	-	tests/Feature/NhapLernwebTuVungTest.php	file có BOM, bản ghi cuối không dấu phẩy: đọc được; JSON hỏng giữa file thì mã 1
 dat	pest	-	tests/Feature/NhapLernwebTuVungTest.php	tham số sai: gói lạ, thư mục sai, mã nguồn lạ thì mã 2
 dat	pest	-	tests/Feature/NhapLernwebTuVungTest.php	thẻ nhập xong học được: phiên Quiz của chủ đề có đủ đáp án, nghĩa tiếng Anh
+dat	pest	-	tests/Feature/NhapLernwebV6Test.php	tu-vung: bản cũ rồi bản V6, không thẻ nào tạo mới, id giữ, tiến độ còn; số nhiều, IPA, ví dụ, ghi chú theo bản mới
+dat	pest	-	tests/Feature/NhapLernwebV6Test.php	tu-vung V6 chạy lại: mọi mục 0 tạo, 0 sửa; chạy thử in số khác
+dat	pest	-	tests/Feature/NhapLernwebV6Test.php	tu-vung V6: nghĩa của từ không có trong senses.jsonl hay dòng JSONL hỏng thì mã 1, không ghi gì with data set "dataset "nghĩa thiếu""
+dat	pest	-	tests/Feature/NhapLernwebV6Test.php	tu-vung V6: nghĩa của từ không có trong senses.jsonl hay dòng JSONL hỏng thì mã 1, không ghi gì with data set "dataset "dòng hỏng""
+hong	pest	-	tests/Feature/NhapLernwebV6Test.php	tu-chu-de: thẻ theo chủ đề, bỏ trùng, cây ba tầng, nguồn lernweb-wortschatz; chạy lại 0 tạo 0 sửa, giữ patterns
+hong	pest	-	tests/Feature/NhapLernwebV6Test.php	tu-chu-de chạy thử không ghi gì; --ban-nhap ghi nháp
+dat	pest	-	tests/Feature/NhapLernwebV6Test.php	tu-chu-de: không có wortschatz/ thì mã 2; dữ liệu hỏng thì mã 1, không ghi gì
+hong	pest	-	tests/Feature/NhapLernwebV6Test.php	API: nhóm "Wortschatz nach Themen" có ở Chủ đề; mở chủ đề nhỏ thấy thẻ nghĩa tiếng Anh; gói Free bị khoá
 dat	pest	-	tests/Feature/NhapLernwebVietTest.php	chạy thử: đếm, không ghi dòng nào
 dat	pest	-	tests/Feature/NhapLernwebVietTest.php	ghi: bảng, đề xuất bản nối bảng, bộ dịch chỉ cho giao diện tiếng Anh; người học nộp đề biểu mẫu đủ điểm
 dat	pest	-	tests/Feature/NhapLernwebVietTest.php	chạy lại: không tạo, không sửa; sửa một câu dịch thì đúng một dòng sửa; bỏ một đề thì chỉ báo
