@@ -281,6 +281,8 @@ final class GoiCumTu
                     ['de' => $p['additional_example_de'] ?? null, 'en' => $p['additional_example_en'] ?? null],
                 ]),
                 'dong_tu' => array_values(array_filter(is_array($p['related_verb_ids'] ?? null) ? $p['related_verb_ids'] : [], 'is_string')),
+                // vài mẫu (tính từ, danh từ) tự trỏ tới nghĩa Wortschatz
+                'nghia_id' => array_values(array_filter(is_array($p['lookup_sense_ids'] ?? null) ? $p['lookup_sense_ids'] : [], 'is_string')),
             ];
         }
 
@@ -505,7 +507,7 @@ final class GoiCumTu
     }
 
     /**
-     * Thẻ từ → danh sách mẫu (thứ tự id mẫu, tối đa 6), qua động từ liên quan → nghĩa → thẻ.
+     * Thẻ từ → danh sách mẫu (thứ tự id mẫu, tối đa 6), qua nghĩa của chính mẫu và động từ liên quan → nghĩa → thẻ.
      *
      * @param  array<string, array<string, mixed>>  $mau
      * @param  array<string, array<string, mixed>>  $dongTu
@@ -519,12 +521,15 @@ final class GoiCumTu
 
         foreach ($mau as $m) {
             $the = [];
+            $nghia = $m['nghia_id'];
 
             foreach ($m['dong_tu'] as $vid) {
-                foreach ($dongTu[$vid]['sense'] ?? [] as $s) {
-                    foreach ($theCuaNghia[$s] ?? [] as $id) {
-                        $the[$id] = true;
-                    }
+                array_push($nghia, ...($dongTu[$vid]['sense'] ?? []));
+            }
+
+            foreach ($nghia as $s) {
+                foreach ($theCuaNghia[$s] ?? [] as $id) {
+                    $the[$id] = true;
                 }
             }
 

@@ -249,7 +249,10 @@
    "additional_example_de": "Wir sind stolz auf das Team.",
    "additional_example_en": "We are proud of the team.",
    "related_verb_id": null,
-   "related_verb_ids": []
+   "related_verb_ids": [],
+   "lookup_sense_ids": [
+    "sense_0000000000000000000a"
+   ]
   },
   {
    "id": "G-0004",

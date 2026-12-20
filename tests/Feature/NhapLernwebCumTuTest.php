@@ -162,8 +162,10 @@ it('mẫu giới từ: gắn vào thẻ từ nối được, giữ khoá extra k
     DB::table('cards')->where('id', $name->id)->update(['extra' => json_encode($cu, JSON_UNESCAPED_UNICODE)]);
     $bc = nhapCt('cum-tu', ['--ghi' => true]);
 
-    expect($bc['so'])->toMatchArray(['mau' => 4, 'the_nhan_mau' => 2, 'mau_khong_noi_the' => 2, 'chu_de_mau' => 4])
-        ->and($bc['ghi']['the_co_mau'])->toBe(['tao' => 0, 'sua' => 2, 'giu' => 0])
+    expect($bc['so'])->toMatchArray(['mau' => 4, 'the_nhan_mau' => 3, 'mau_khong_noi_the' => 1, 'chu_de_mau' => 4])
+        ->and($bc['ghi']['the_co_mau'])->toBe(['tao' => 0, 'sua' => 3, 'giu' => 0])
+        // mẫu tính từ tự trỏ nghĩa của "groß"
+        ->and(json_decode(theCt('lw-v-00009-1')->extra, true)['patterns'][0]['pattern'])->toBe('stolz auf + Akk.')
         ->and($bc['ghi']['the_mau'])->toBe(['tao' => 4, 'sua' => 0, 'giu' => 0]);
 
     $sp = theCt('lw-v-00004-1');
