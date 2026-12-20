@@ -1,77 +1,19 @@
 workflow: tim-bia  job: tim  status: success
-commit: d23f8f5c5ea659099974cce7ce3cf43ec4d97b60  ref: work/giao-dien-l  run: 50430957764
+commit: 37503aea0d85652fb3f97ca641505f7eb9b58a23  ref: work/giao-dien-l  run: 50653876598
 
-KẾT QUẢ: 209 ảnh ứng viên (đã bỏ ảnh trắng đen và ảnh không tải được)
+KẾT QUẢ: 40 ảnh ứng viên (đã bỏ ảnh trắng đen và ảnh không tải được)
 
 ----- cuối log -----
-headphones: tổng 6
-earphones: tổng 9
-vinyl record: tổng 10
-radio: tổng 16
-open book: tổng 22
-reading book: tổng 22
-newspaper: tổng 22
-magazine: tổng 22
-notebook pen: tổng 28
-fountain pen: tổng 28
-handwriting: tổng 32
-typewriter: tổng 32
-letter envelope: tổng 32
-microphone: tổng 32
-conversation: tổng 38
-people talking: tổng 43
-telephone: tổng 49
-exam: tổng 55
-pencil: tổng 60
-students: tổng 66
-classroom: tổng 72
-lecture hall: tổng 78
-stopwatch: tổng 78
-blackboard: tổng 84
-chalkboard: tổng 90
-dictionary: tổng 96
-alphabet letters: tổng 102
-scrabble: tổng 102
-desk: tổng 108
-handshake: tổng 114
-greeting: tổng 120
-family: tổng 126
-children playing: tổng 132
-grandparents: tổng 132
-breakfast: tổng 133
-dinner table: tổng 133
-alarm clock: tổng 138
-calendar: tổng 144
-cinema: tổng 150
-cafe friends: tổng 156
-apartment building: tổng 159
-living room: tổng 165
-sofa: tổng 171
-subway: tổng 177
-city street: tổng 183
-crosswalk: tổng 189
-clothes: tổng 195
-shopping: tổng 201
-stethoscope: tổng 201
-running: tổng 207
-yoga: tổng 213
-umbrella: tổng 213
-suitcase: tổng 219
-beach holiday: tổng 225
-office: tổng 231
-laptop work: tổng 236
-neighbourhood houses: tổng 242
-balcony: tổng 248
-party: tổng 248
-birthday: tổng 248
-gift: tổng 254
-school: tổng 255
-playground children: tổng 256
-backpack: tổng 262
-bank: tổng 268
-mailbox: tổng 274
-old photographs: tổng 280
-photo album: tổng 286
+mountain summit: tổng 8
+summit cross: tổng 8
+hiker summit: tổng 16
+mountain peak sunrise: tổng 24
+alpine panorama: tổng 32
+mountain hut: tổng 40
+mountain trail: tổng 48
+Gipfel: tổng 51
+Alps hiking: tổng 51
+summit view: tổng 51
 /home/runner/work/lernbuch/lernbuch/tools/anh-ngay/tim.py:104: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
   bao_hoa = [p[1] for p in hsv.getdata()]
-KẾT QUẢ: 209 ảnh ứng viên (đã bỏ ảnh trắng đen và ảnh không tải được)
+KẾT QUẢ: 40 ảnh ứng viên (đã bỏ ảnh trắng đen và ảnh không tải được)

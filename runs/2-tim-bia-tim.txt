@@ -1,0 +1,19 @@
+workflow: tim-bia  job: tim  status: success
+commit: 37503aea0d85652fb3f97ca641505f7eb9b58a23  ref: work/giao-dien-l  run: 50653876598
+
+KẾT QUẢ: 40 ảnh ứng viên (đã bỏ ảnh trắng đen và ảnh không tải được)
+
+----- cuối log -----
+mountain summit: tổng 8
+summit cross: tổng 8
+hiker summit: tổng 16
+mountain peak sunrise: tổng 24
+alpine panorama: tổng 32
+mountain hut: tổng 40
+mountain trail: tổng 48
+Gipfel: tổng 51
+Alps hiking: tổng 51
+summit view: tổng 51
+/home/runner/work/lernbuch/lernbuch/tools/anh-ngay/tim.py:104: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  bao_hoa = [p[1] for p in hsv.getdata()]
+KẾT QUẢ: 40 ảnh ứng viên (đã bỏ ảnh trắng đen và ảnh không tải được)
