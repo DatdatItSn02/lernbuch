@@ -167,7 +167,8 @@ describe('Đánh dấu bài ngữ pháp đã đọc', () => {
         const bai = await screen.findByRole('link', { name: /Genus: der, die, das/ });
         expect(within(bai).getByText('đã đọc')).toBeTruthy();
         expect(within(screen.getByRole('link', { name: /Plural/ })).queryByText('đã đọc')).toBeNull();
-        expect(screen.getByText('1. Danh từ & mạo từ').closest('summary')?.textContent).toContain('2 bài · Đã đọc 1/2');
+        // Đợt 12: thanh nhỏ thay chữ, chữ cũ là tên cho trình đọc
+        expect(within(screen.getByText('1. Danh từ & mạo từ').closest('summary')!).getByRole('img', { name: '2 bài · Đã đọc 1/2' }).dataset.thanhNho).toBe('dang');
     });
 
     it('bấm Đánh dấu đã đọc: nút đổi ngay, gửi PUT; lỗi mạng thì trả nút về như cũ và báo', async () => {

@@ -6,8 +6,9 @@ import { bia, biaChuDeVua, biaChuong, biaTheoChuDe, CAC_BIA } from './bia';
 const CAC_FILE = Object.keys(import.meta.glob('../../../../public/anh/bia/*.jpg', { query: '?url' })).map((p) => p.split('/').pop());
 
 describe('ảnh bìa', () => {
-    it('danh sách khớp public/anh/bia/bia.json (tên, điểm nhìn)', () => {
-        expect(CAC_BIA).toEqual(tep.map(({ ten, focus }) => ({ ten, focus })));
+    it('danh sách khớp public/anh/bia/bia.json (tên, điểm nhìn, màu nền)', () => {
+        expect(CAC_BIA).toEqual(tep.map(({ ten, focus, mau }) => ({ ten, focus, mau })));
+        for (const b of CAC_BIA) expect(b.mau).toMatch(/^#[0-9a-f]{6}$/);
     });
 
     it('mỗi ảnh có đủ hai cỡ trong public/', () => {

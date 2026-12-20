@@ -114,5 +114,6 @@ test('Trợ giúp mở từng câu; đánh dấu bài ngữ pháp đã đọc r�
 
     await page.goto('/app/ngu-phap');
     await expect(page.getByRole('link', { name: /Plural/ }).getByText('đã đọc')).toBeAttached();
-    await expect(page.getByText(/Đã đọc 1\/2/)).toBeVisible();
+    // Đợt 12: thanh nhỏ thay chữ, chữ cũ là tên cho trình đọc
+    await expect(page.getByRole('img', { name: /Đã đọc 1\/2/ })).toBeVisible();
 });

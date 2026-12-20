@@ -288,7 +288,7 @@ export function BaiTap() {
                 <ul className="grid grid-cols-2 gap-2.5 md:grid-cols-4 md:gap-3.5">
                     {o.map((x, i) => (
                         <li key={x.to} className={o.length % 2 === 1 && i === 0 ? 'col-span-2 md:col-span-1' : undefined}>
-                            <OAnh to={x.to} ten={t(x.khoa)} bia={bia(x.anh)} rong={o.length % 2 === 1 && i === 0} />
+                            <OAnh to={x.to} ten={t(x.khoa)} bia={bia(x.anh)} rong={o.length % 2 === 1 && i === 0} uuTien />
                         </li>
                     ))}
                 </ul>

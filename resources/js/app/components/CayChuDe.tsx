@@ -3,6 +3,7 @@ import { Link, useLocation, useSearchParams } from 'react-router';
 import { DauKhoa } from './Goi';
 import { BannerTrang, OAnh } from './OAnh';
 import { TaiVeMay } from './TaiVeMay';
+import { ThanhTienDoNho } from './ThanhTienDoNho';
 import { LOP_HANG_TAB, LOP_TAB } from '../screens/luyenTap/chung';
 import { biaChuDeVua, duongBia } from '../lib/bia';
 import { duongHocChuDe } from '../lib/cheDoGanNhat';
@@ -69,9 +70,19 @@ export function CayChuDeView({ cay }: { cay: CayChuDe }) {
                 <div role="group" aria-label={t('chuDeL.nhom')} className={`-mx-5 px-5 md:mx-0 md:px-0 ${LOP_HANG_TAB}`}>
                     {cay.groups.map((g) => {
                         const on = g.slug === nhom.slug;
+                        // Đợt 12: tab chỉ ghi phần trước " · " (tên dài thành title); tab đang chọn tự cuộn vào tầm nhìn
+                        const [tenTab, sauTab] = tachTen(g.name, '·');
                         return (
-                            <button key={g.slug} type="button" aria-pressed={on} onClick={() => setParams({ nhom: g.slug }, { replace: true })} className={LOP_TAB(on)}>
-                                {g.name}
+                            <button
+                                key={g.slug}
+                                ref={on ? cuonVaoTam : undefined}
+                                type="button"
+                                aria-pressed={on}
+                                title={sauTab ? g.name : undefined}
+                                onClick={() => setParams({ nhom: g.slug }, { replace: true })}
+                                className={LOP_TAB(on)}
+                            >
+                                {tenTab}
                             </button>
                         );
                     })}
@@ -83,7 +94,7 @@ export function CayChuDeView({ cay }: { cay: CayChuDe }) {
             )}
 
             <ul className="mt-4 grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-3.5 lg:grid-cols-4">
-                {nhom.parents.map((p) => {
+                {nhom.parents.map((p, i) => {
                     const [ten, sau] = tachTen(p.name, '·');
                     const { tong, daHoc } = demMuc(p);
                     return (
@@ -98,6 +109,7 @@ export function CayChuDeView({ cay }: { cay: CayChuDe }) {
                                 xong={tong > 0 && daHoc >= tong}
                                 nhanDoc={t('chuDeL.oNhan', { ten, x: daHoc, n: tong })}
                                 sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                                uuTien={i < 6}
                             />
                         </li>
                     );
@@ -176,18 +188,13 @@ function DongChuDe({ cd }: { cd: ChuDeNho }) {
                     <Check size={20} strokeWidth={2.6} aria-hidden="true" />
                 </span>
             ) : (
-                <ThanhTienDoNho x={cd.learned_count} n={cd.card_count} />
+                <ThanhTienDoNho x={cd.learned_count} n={cd.card_count} nhan={t('chuDeL.vong', { x: cd.learned_count, n: cd.card_count })} />
             )}
         </Link>
     );
 }
 
-/** Thanh tiến độ nhỏ 44×5px của một chủ đề; trình đọc màn hình đọc "{x}/{n} từ". */
-function ThanhTienDoNho({ x, n }: { x: number; n: number }) {
-    const pct = n > 0 ? Math.round((Math.max(0, Math.min(x, n)) / n) * 100) : 0;
-    return (
-        <span role="img" aria-label={t('chuDeL.vong', { x, n })} data-thanh-nho={x > 0 ? 'dang' : 'rong'} className="block h-[5px] w-11 shrink-0 overflow-hidden rounded-sm bg-sunken">
-            <span className="block h-full bg-tim" style={{ width: `${pct}%` }} />
-        </span>
-    );
+/** Tab đang chọn cuộn vào tầm nhìn khi gắn (hàng tab cuộn ngang trên điện thoại). */
+function cuonVaoTam(el: HTMLElement | null) {
+    el?.scrollIntoView?.({ inline: 'nearest', block: 'nearest' });
 }

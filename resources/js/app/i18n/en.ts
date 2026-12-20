@@ -1095,6 +1095,7 @@ export const en: TuDien = {
         bangDongTu: 'Verb tables',
         soNhieu: 'Plurals',
         lamBaiTap: 'Do exercises',
+        baiTap: 'Exercises',
         tatCaCap: 'All levels',
         soDiem: '{n} grammar point||{n} grammar points',
         soBai: '{n} lesson||{n} lessons',
@@ -1276,6 +1277,9 @@ export const en: TuDien = {
         chuaCo: 'No plural exercises yet.',
     },
     dongTu: {
+        viDu: 'Example',
+        ghiChu: 'Note',
+        mau: 'Patterns',
         luyenChia: 'Practice conjugation',
         tim: 'Search a verb or meaning',
         dongTuTach: 'Separable verbs',

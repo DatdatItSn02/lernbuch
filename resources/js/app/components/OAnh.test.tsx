@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import { bia } from '../lib/bia';
 import { BannerTrang, OAnh } from './OAnh';
+import { ThanhTienDoNho } from './ThanhTienDoNho';
 
 // Giao diện L, đợt 11 (docs/viec-giao-dien-l-dot-11.md 2.1): ô ảnh và banner trang con.
 const ve = (ui: React.ReactNode) => render(<MemoryRouter>{ui}</MemoryRouter>);
@@ -63,5 +64,64 @@ describe('BannerTrang', () => {
         ve(<BannerTrang bia={null} ten="Wohnen" ve="/chu-de" tenVe="A1" lang="de" />);
         expect(document.querySelector('[data-banner]')?.className).toContain('bg-box');
         expect(screen.getByRole('heading', { level: 1, name: 'Wohnen' }).getAttribute('lang')).toBe('de');
+    });
+});
+
+describe('ảnh bìa, đợt 12', () => {
+    it('khung có nền màu trung bình của ảnh; ảnh mờ rồi hiện khi tải xong; ưu tiên tải khi uuTien', () => {
+        ve(
+            <>
+                <OAnh to="/a" ten="A" bia={bia('lt-doc')} uuTien />
+                <OAnh to="/b" ten="B" bia={bia('k01')} />
+            </>,
+        );
+        const a = screen.getByRole('link', { name: 'A' });
+        expect(a.style.backgroundColor).toBe('rgb(185, 179, 167)');
+        const img = a.querySelector('img')!;
+        expect(img.getAttribute('loading')).toBe('eager');
+        expect(img.getAttribute('fetchpriority')).toBe('high');
+        expect(img.className).toContain('opacity-0');
+        fireEvent.load(img);
+        expect(img.className).toContain('opacity-100');
+        const b = screen.getByRole('link', { name: 'B' }).querySelector('img')!;
+        expect(b.getAttribute('loading')).toBe('lazy');
+        expect(b.getAttribute('fetchpriority')).toBeNull();
+    });
+
+    it('giảm chuyển động: ảnh hiện ngay, không mờ dần; ô chữ không có nền màu ảnh; banner cũng có nền màu', () => {
+        document.documentElement.dataset.motion = 'reduce';
+        try {
+            ve(
+                <>
+                    <OAnh to="/a" ten="A" bia={bia('k02')} />
+                    <OAnh to="/c" ten="C" bia={null} />
+                    <BannerTrang bia={bia('xong')} ten="T" ve="/" tenVe="Hôm nay" />
+                </>,
+            );
+            expect(screen.getByRole('link', { name: 'A' }).querySelector('img')!.className).toContain('opacity-100');
+            expect(screen.getByRole('link', { name: 'C' }).style.backgroundColor).toBe('');
+            expect(document.querySelector<HTMLElement>('[data-banner]')!.style.backgroundColor).toBe('rgb(166, 162, 150)');
+        } finally {
+            delete document.documentElement.dataset.motion;
+        }
+    });
+});
+
+describe('ThanhTienDoNho', () => {
+    it('thanh theo tỉ lệ, tên cho trình đọc; hết thì dấu tích khi hetThiDau', () => {
+        const { container } = render(
+            <>
+                <ThanhTienDoNho x={1} n={4} nhan="1/4" />
+                <ThanhTienDoNho x={0} n={4} nhan="0/4" />
+                <ThanhTienDoNho x={4} n={4} nhan="4/4" hetThiDau />
+                <ThanhTienDoNho x={4} n={4} nhan="4/4 thanh" />
+            </>,
+        );
+        expect(screen.getByRole('img', { name: '1/4' }).dataset.thanhNho).toBe('dang');
+        expect((screen.getByRole('img', { name: '1/4' }).firstChild as HTMLElement).style.width).toBe('25%');
+        expect(screen.getByRole('img', { name: '0/4' }).dataset.thanhNho).toBe('rong');
+        expect(screen.getByRole('img', { name: '4/4' }).dataset.thanhNho).toBe('het');
+        expect(screen.getByRole('img', { name: '4/4 thanh' }).dataset.thanhNho).toBe('dang');
+        expect(container.querySelectorAll('svg')).toHaveLength(1);
     });
 });

@@ -4,24 +4,38 @@ import { Link } from 'react-router';
 import { DauKhoa } from './Goi';
 import { duongBia, type Bia } from '../lib/bia';
 import { t } from '../i18n';
+import { giamChuyenDong } from '../state/store';
 
 /** Chữ trên ảnh: màu ngà cố định (không theo bản sáng tối) vì nằm trên lớp phủ tối. */
 export const CHU_TREN_ANH = 'text-[oklch(97.5%_0.008_75)] [text-shadow:0_1px_2px_rgb(0_0_0/0.45)]';
 /** Lớp phủ tối dần từ dưới lên, đủ cho chữ ngà trên ảnh sáng nhất. */
 const PHU = 'pointer-events-none absolute inset-x-0 top-[30%] bottom-0 bg-gradient-to-t from-[rgb(15_18_28/0.92)] via-[rgb(15_18_28/0.55)] to-transparent';
 
-/** Ảnh phủ kín khung theo điểm nhìn; lỗi tải thì báo để nơi gọi chuyển sang dạng chữ. */
+/** Nền khung lúc ảnh chưa tải xong: màu trung bình của ảnh (đợt 12). */
+export const nenBia = (b: Bia | null) => (b ? { backgroundColor: b.mau } : undefined);
+
+/**
+ * Ảnh phủ kín khung theo điểm nhìn; lỗi tải thì báo để nơi gọi chuyển sang dạng chữ. Đợt 12: ảnh mờ dần vào khi tải xong
+ * (đã có trong bộ nhớ đệm thì hiện ngay; giảm chuyển động thì không mờ dần); uuTien: tải ngay, ưu tiên cao.
+ */
 export function AnhPhu({ b, sizes, uuTien = false, onLoi }: { b: Bia; sizes: string; uuTien?: boolean; onLoi: () => void }) {
+    const [hien, setHien] = useState(giamChuyenDong);
     return (
         <img
+            ref={(i) => {
+                if (i?.complete && i.naturalWidth > 0) setHien(true);
+            }}
             src={duongBia(b.ten, 600)}
             srcSet={`${duongBia(b.ten, 600)} 600w, ${duongBia(b.ten, 1200)} 1200w`}
             sizes={sizes}
             alt=""
             loading={uuTien ? 'eager' : 'lazy'}
+            fetchPriority={uuTien ? 'high' : undefined}
             decoding="async"
+            onLoad={() => setHien(true)}
             onError={onLoi}
-            className="absolute inset-0 size-full object-cover"
+            data-hien={hien ? '' : undefined}
+            className={`absolute inset-0 size-full object-cover transition-opacity duration-200 ${hien ? 'opacity-100' : 'opacity-0'}`}
             style={{ objectPosition: `${b.focus[0]}% ${b.focus[1]}%` }}
         />
     );
@@ -43,6 +57,7 @@ export function OAnh({
     lang,
     title,
     sizes = '(min-width: 768px) 25vw, 50vw',
+    uuTien = false,
 }: {
     to: string;
     ten: string;
@@ -58,6 +73,8 @@ export function OAnh({
     lang?: string;
     title?: string;
     sizes?: string;
+    /** Ô ở đầu trang (thấy ngay khi mở): tải ảnh ngay, ưu tiên cao. */
+    uuTien?: boolean;
 }) {
     const [loi, setLoi] = useState(false);
     const coAnh = bia !== null && !loi;
@@ -67,13 +84,14 @@ export function OAnh({
             aria-label={nhanDoc}
             title={title}
             data-o-anh={coAnh ? 'anh' : 'chu'}
+            style={coAnh ? nenBia(bia) : undefined}
             className={`group relative block overflow-hidden rounded-md bg-sunken outline-offset-2 focus-visible:outline-2 focus-visible:outline-focus ${
                 rong ? 'col-span-2 aspect-[2/1] md:col-span-1 md:aspect-[4/3]' : 'aspect-[4/3]'
             } ${coAnh ? '' : 'border border-line transition-colors duration-200 hover:border-line-strong'}`}
         >
             {coAnh && (
                 <>
-                    <AnhPhu b={bia} sizes={rong ? '(min-width: 768px) 25vw, 100vw' : sizes} onLoi={() => setLoi(true)} />
+                    <AnhPhu b={bia} sizes={rong ? '(min-width: 768px) 25vw, 100vw' : sizes} uuTien={uuTien} onLoi={() => setLoi(true)} />
                     <span aria-hidden="true" className={`${PHU} transition-opacity duration-200 group-hover:opacity-90`} />
                 </>
             )}
@@ -129,6 +147,7 @@ export function BannerTrang({
     return (
         <div
             data-banner={coAnh ? 'anh' : 'chu'}
+            style={coAnh ? nenBia(bia) : undefined}
             className={`relative overflow-hidden rounded-md ${coAnh ? 'bg-sunken' : 'bg-box'} ${cao === 'lon' ? 'h-[168px] md:h-[220px]' : 'h-[132px] md:h-[180px]'}`}
         >
             {coAnh && (

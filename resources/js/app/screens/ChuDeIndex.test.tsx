@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { giaApi, type Tuyen } from '../../test/fakeApi';
 import { giaCaches } from '../../test/fakeCaches';
 import { giaNoiDung } from '../../test/noiDungGia';
@@ -87,6 +87,28 @@ describe('Chủ đề L: một nhóm mỗi lần', () => {
         expect(oMuc('Mục p2')).toBeTruthy();
         expect(queryOMuc('Mục p1')).toBeNull();
         expect(where()).toBe('/chu-de?nhom=a2');
+    });
+
+    it('đợt 12: tab chỉ ghi phần trước " · ", tên đủ ở title; tab đang chọn cuộn vào tầm nhìn; hàng tab ẩn thanh cuộn; 6 ô đầu tải ưu tiên', async () => {
+        const cuon = vi.fn();
+        Element.prototype.scrollIntoView = cuon;
+        moCay([
+            { slug: 'a1', name: 'A1', parents: [muc('p1', [{ slug: 'x1' }])] },
+            { slug: 'wn', name: 'Wortschatz nach Themen · Từ vựng theo chủ đề', parents: Array.from({ length: 8 }, (_, i) => muc(`lw-k0${(i % 9) + 1}-m${i}`, [{ slug: `y${i}` }])) },
+        ]);
+        renderApp('/chu-de?nhom=wn');
+        const chip = await screen.findByRole('group', { name: 'Nhóm' });
+        const tab = within(chip).getByRole('button', { name: 'Wortschatz nach Themen' });
+        expect(tab.getAttribute('title')).toBe('Wortschatz nach Themen · Từ vựng theo chủ đề');
+        expect(within(chip).getByRole('button', { name: 'A1' }).getAttribute('title')).toBeNull();
+        expect(chip.className).toContain('[scrollbar-width:none]');
+        expect(cuon).toHaveBeenCalledWith({ inline: 'nearest', block: 'nearest' });
+        expect(cuon.mock.contexts[0]).toBe(tab);
+        const anh = [...document.querySelectorAll('[data-o-anh="anh"] img')];
+        expect(anh.map((i) => i.getAttribute('loading'))).toEqual([...Array(6).fill('eager'), 'lazy', 'lazy']);
+        expect(anh[0].getAttribute('fetchpriority')).toBe('high');
+        // @ts-expect-error dọn lại hàm giả
+        delete Element.prototype.scrollIntoView;
     });
 
     it('nhóm mặc định: nhóm đầu có chủ đề đang học dở', async () => {

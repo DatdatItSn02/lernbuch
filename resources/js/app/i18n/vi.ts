@@ -1093,6 +1093,7 @@ export const vi = {
         bangDongTu: 'Bảng động từ',
         soNhieu: 'Số nhiều',
         lamBaiTap: 'Làm bài tập',
+        baiTap: 'Bài tập',
         tatCaCap: 'Tất cả cấp',
         soDiem: '{n} điểm ngữ pháp',
         soBai: '{n} bài',
@@ -1274,6 +1275,9 @@ export const vi = {
         chuaCo: 'Chưa có bài số nhiều.',
     },
     dongTu: {
+        viDu: 'Ví dụ',
+        ghiChu: 'Ghi chú',
+        mau: 'Mẫu câu',
         luyenChia: 'Luyện chia động từ',
         tim: 'Tìm động từ hoặc nghĩa',
         dongTuTach: 'Động từ tách',

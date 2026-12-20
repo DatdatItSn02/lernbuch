@@ -20,9 +20,61 @@ import { NutBaoLoi } from '../../components/NutBaoLoi';
 const CHO_TIM_MS = 220;
 const NGOI = ['ich', 'du', 'er / sie / es', 'wir', 'ihr', 'sie / Sie'];
 
+/** Đợt 12: câu ví dụ, ghi chú, mẫu giới từ của động từ (API có thì hiện). */
+function ThemDongTu({ v }: { v: DongTuApi }) {
+    const mau = v.patterns ?? [];
+    if (!v.example && !v.note && mau.length === 0) return null;
+    return (
+        <div data-them-dong-tu className="mt-3 flex flex-col gap-3">
+            {v.example && (
+                <div>
+                    <h4 className="text-label font-semibold text-ink-2">{t('dongTu.viDu')}</h4>
+                    <p lang="de" className="font-semibold">
+                        {v.example.de}
+                    </p>
+                    {v.example.en && (
+                        <p lang="en" className="text-ink-2">
+                            {v.example.en}
+                        </p>
+                    )}
+                </div>
+            )}
+            {v.note && (
+                <div>
+                    <h4 className="text-label font-semibold text-ink-2">{t('dongTu.ghiChu')}</h4>
+                    <p lang="en">{v.note}</p>
+                </div>
+            )}
+            {mau.length > 0 && (
+                <div>
+                    <h4 className="text-label font-semibold text-ink-2">{t('dongTu.mau')}</h4>
+                    <ul className="flex flex-col gap-1.5">
+                        {mau.map((m, i) => (
+                            <li key={i}>
+                                <span lang="de" className="font-semibold">
+                                    {m.pattern}
+                                </span>
+                                {m.meaning && <span lang="en" className="text-ink-2">{` · ${m.meaning}`}</span>}
+                                {m.example && (
+                                    <span lang="de" className="block italic">
+                                        {m.example}
+                                    </span>
+                                )}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            )}
+        </div>
+    );
+}
+
 function BangChia({ v }: { v: DongTuApi }) {
     const c = v.conjugation;
-    if (!c) return null;
+    if (!c) {
+        const them = <ThemDongTu v={v} />;
+        return v.example || v.note || (v.patterns ?? []).length > 0 ? <div className="py-2">{them}</div> : null;
+    }
     const imp = (c.imp ?? []).filter(Boolean);
     return (
         <div className="py-2">
@@ -64,11 +116,12 @@ function BangChia({ v }: { v: DongTuApi }) {
                     {x}
                 </p>
             ))}
-            {c.example && (
+            {c.example && !v.example && (
                 <p lang="de" className="mt-2 italic">
                     {c.example}
                 </p>
             )}
+            <ThemDongTu v={v} />
             {v.card_id !== null && (
                 <Link to={`/tu/${v.card_id}`} className="mt-2 inline-flex min-h-11 items-center font-semibold text-tim underline-offset-2 hover:underline">
                     {t('dongTu.xemThe')}
@@ -215,12 +268,13 @@ export function DongTuBang() {
                             <tbody>
                                 {trang.ds.map((v) => {
                                     const dangMo = mo === v.infinitive;
+                                    const moDuoc = !!v.conjugation || !!v.example || !!v.note || (v.patterns ?? []).length > 0;
                                     const id = `chia-${v.infinitive.replace(/\s+/g, '-')}`;
                                     return (
                                         <Fragment key={v.infinitive}>
                                             <tr className="border-b border-line align-top">
                                                 <th scope="row" className="px-3 py-1 text-left">
-                                                    {v.conjugation ? (
+                                                    {moDuoc ? (
                                                         <button
                                                             type="button"
                                                             aria-expanded={dangMo}

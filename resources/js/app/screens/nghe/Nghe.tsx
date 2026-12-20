@@ -1,4 +1,4 @@
-import { Trash2 } from 'lucide-react';
+import { CircleHelp, FileText, Trash2 } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { MoiNangCap } from '../../components/Goi';
@@ -87,37 +87,50 @@ export function Nghe() {
     );
 }
 
-const LOP_LINK_PHU_L =
-    'inline-flex min-h-11 items-center rounded-md border border-line px-3 text-label font-semibold transition-colors duration-200 hover:border-line-strong hover:bg-sunken';
+/** Đợt 12: nút biểu tượng 44px ở cuối dòng bài. */
+const LOP_NUT_BT = 'grid size-11 shrink-0 place-items-center rounded-md text-ink-2 transition-colors duration-200 hover:bg-sunken hover:text-ink';
+
+/** Đợt 12: mã đầu tên ("K01A · Hallo") thành nhãn nhỏ đứng trước tên. */
+export function tachMaBai(ten: string): [string | null, string] {
+    const m = /^(K\d\d[A-Z]?) · (.+)$/.exec(ten);
+    return m ? [m[1], m[2]] : [null, ten];
+}
 
 function DongBai({ b }: { b: BaiNgheTomTat }) {
     const coHieu = b.questions !== undefined && b.questions > 0;
     const coLoi = !b.locked && b.segments > 0;
+    const [ma, ten] = tachMaBai(b.title);
     return (
-        <>
-            <DongThuVien
-                to={`/nghe/${b.id}`}
-                ten={b.title}
-                khoa={b.locked}
-                phu={[b.level, t('nghe.soCau', { n: b.segments })].filter(Boolean).join(' · ')}
-                ketQua={b.passed > 0 ? t('nghe.daDat', { x: so(b.passed), n: so(b.segments) }) : null}
-                dat={b.passed >= b.segments}
-            />
-            {(coHieu || coLoi) && (
-                <p className="flex flex-wrap gap-2 pb-2">
-                    {coHieu && (
-                        <Link to={`/nghe/${b.id}/cau-hoi`} className={LOP_LINK_PHU_L}>
-                            {t('nghe.hieu', { n: b.questions ?? 0 })}
-                        </Link>
-                    )}
-                    {coLoi && (
-                        <Link to={`/nghe/${b.id}/loi-thoai`} aria-label={`${t('nghe.loiThoai')}: ${b.title}`} className={LOP_LINK_PHU_L}>
-                            {t('nghe.loiThoai')}
-                        </Link>
-                    )}
-                </p>
-            )}
-        </>
+        <DongThuVien
+            to={`/nghe/${b.id}`}
+            ten={ten}
+            ma={ma}
+            khoa={b.locked}
+            phu={[b.level, t('nghe.soCau', { n: b.segments })].filter(Boolean).join(' · ')}
+            ketQua={b.passed > 0 ? t('nghe.daDat', { x: so(b.passed), n: so(b.segments) }) : null}
+            dat={b.passed >= b.segments}
+            sau={
+                (coHieu || coLoi) && (
+                    <>
+                        {coLoi && (
+                            <Link to={`/nghe/${b.id}/loi-thoai`} aria-label={`${t('nghe.loiThoai')}: ${b.title}`} title={t('nghe.loiThoai')} className={LOP_NUT_BT}>
+                                <FileText size={20} aria-hidden="true" />
+                            </Link>
+                        )}
+                        {coHieu && (
+                            <Link
+                                to={`/nghe/${b.id}/cau-hoi`}
+                                aria-label={t('nghe.hieu', { n: b.questions ?? 0 })}
+                                title={t('nghe.hieu', { n: b.questions ?? 0 })}
+                                className={LOP_NUT_BT}
+                            >
+                                <CircleHelp size={20} aria-hidden="true" />
+                            </Link>
+                        )}
+                    </>
+                )
+            }
+        />
     );
 }
 

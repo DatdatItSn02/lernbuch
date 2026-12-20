@@ -2,7 +2,7 @@ import { Check, Flag, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router';
 import { THU_NGAN, phanNgay } from './HomNayChung';
-import { AnhPhu, CHU_TREN_ANH } from './OAnh';
+import { AnhPhu, CHU_TREN_ANH, nenBia } from './OAnh';
 import type { Bia } from '../lib/bia';
 import { useDemLen } from '../lib/demLen';
 import type { NgayHoc } from '../lib/hoc';
@@ -87,7 +87,7 @@ export function MungXong({
     const lopDong =
         'absolute top-2.5 left-2.5 z-10 grid size-11 place-items-center rounded-md bg-[rgb(15_18_28/0.55)] text-[oklch(97.5%_0.008_75)] transition-colors duration-200 hover:bg-[rgb(15_18_28/0.75)]';
     return (
-        <div data-mung={kieu} className="relative h-[248px] overflow-hidden bg-box md:h-[300px] md:rounded-b-lg">
+        <div data-mung={kieu} style={coAnh ? nenBia(bia) : undefined} className="relative h-[248px] overflow-hidden bg-box md:h-[300px] md:rounded-b-lg">
             {coAnh && (
                 <span className="lb-anh absolute inset-0 block">
                     <AnhPhu b={bia} sizes="(min-width: 640px) 640px, 100vw" uuTien onLoi={() => setLoi(true)} />

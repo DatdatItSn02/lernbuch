@@ -1,5 +1,6 @@
 // Giao diện L, đợt 5d: lọc bằng ô bấm và dòng thư viện dùng chung cho Nghe, Đọc, Viết, Nói, Đề luyện.
 import { Check } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { LOP_CHIP, LOP_HANG_TAB, LOP_TAB } from '../screens/luyenTap/chung';
 import { DauKhoa } from './Goi';
@@ -47,6 +48,8 @@ export function DongThuVien({
     dat = false,
     ngon,
     thanh,
+    ma,
+    sau,
 }: {
     to: string;
     ten: string;
@@ -59,12 +62,17 @@ export function DongThuVien({
     ngon?: string;
     /** Thanh tiến độ trang trí 0–100 dưới tên (aria-hidden). */
     thanh?: number;
+    /** Đợt 12: mã (K01A) làm nhãn nhỏ đứng trước tên. */
+    ma?: string | null;
+    /** Đợt 12: vẽ sau dòng, ngoài link (nút biểu tượng). */
+    sau?: ReactNode;
 }) {
     const tich = !!ketQua && dat && !/\d/.test(ketQua);
-    return (
-        <Link to={to} title={phu || undefined} className="group flex min-h-14 items-center gap-3 py-2.5">
+    const dong = (
+        <Link to={to} title={phu || undefined} className={`group flex min-h-14 items-center gap-3 py-2.5 ${sau ? 'min-w-0 flex-1' : ''}`}>
             <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-1.5 font-semibold">
+                    {ma && <span className="shrink-0 text-label text-ink-2 tabular-nums">{ma}</span>}
                     <span lang={ngon ?? (duc ? 'de' : undefined)} className="break-words underline-offset-2 group-hover:underline">
                         {ten}
                     </span>
@@ -92,5 +100,12 @@ export function DongThuVien({
                     </span>
                 ))}
         </Link>
+    );
+    if (!sau) return dong;
+    return (
+        <div className="flex items-center gap-1">
+            {dong}
+            {sau}
+        </div>
     );
 }

@@ -48,8 +48,13 @@ describe('Ngữ pháp', () => {
         expect(within(screen.getByRole('link', { name: /Genus/ })).getByText('Genus: der, die, das').getAttribute('lang')).toBe('de');
         // Cấp có 3 chương trở xuống thì mở sẵn
         expect(screen.getByText('1. Danh từ & mạo từ').closest('details')?.open).toBe(true);
-        expect(lienKet('Làm bài tập')).toBe('/bai-tap/bo');
-        expect(lienKet('Bảng động từ')).toBe('/dong-tu');
+        // Đợt 12: ba ô nhỏ đầu trang
+        const o = document.querySelector<HTMLElement>('[data-o-nhanh]')!;
+        expect(within(o).getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
+            ['Bảng động từ', '/dong-tu'],
+            ['Số nhiều', '/so-nhieu'],
+            ['Bài tập', '/bai-tap/bo'],
+        ]);
     });
 
     it('Đức–Anh đợt 2: có bài C1 thì có nhóm C1 và nút lọc C1; chương mã C1-K49 hiện tên không có số', async () => {
@@ -61,8 +66,14 @@ describe('Ngữ pháp', () => {
         renderApp('/ngu-phap');
 
         expect(await screen.findByRole('heading', { level: 2, name: /C1/ })).toBeTruthy();
-        expect(screen.getByText('K49 · Wissenschaft · Science')).toBeTruthy();
-        expect(screen.queryByText('0. K49 · Wissenschaft · Science')).toBeNull();
+        // Đợt 12: mã chương thành nhãn nhỏ, tên Đức, bản dịch vào title
+        const ten = screen.getByText('Wissenschaft');
+        expect(ten.getAttribute('lang')).toBe('de');
+        const dong = ten.closest('summary')!;
+        expect(dong.getAttribute('title')).toBe('Science');
+        expect(within(dong).getByText('K49')).toBeTruthy();
+        expect(within(dong).getByRole('img', { name: '1 bài · Đã đọc 0/1' }).dataset.thanhNho).toBe('rong');
+        expect(screen.queryByText(/0\. K49/)).toBeNull();
         expect(screen.getByRole('button', { name: 'C1' })).toBeTruthy();
         expect(screen.queryByRole('button', { name: 'C2' })).toBeNull();
     });
@@ -287,6 +298,36 @@ describe('Bài tập', () => {
 });
 
 describe('Bảng động từ', () => {
+    it('đợt 12: dòng mở rộng có câu ví dụ, ghi chú, mẫu giới từ khi API có; không có thì không hiện; chỉ có phần thêm vẫn mở được', async () => {
+        const co = {
+            ...DONG_TU[1],
+            example: { de: 'Ich backe einen Kuchen.', en: 'I bake a cake.' },
+            note: 'Strong verb in older German.',
+            patterns: [{ pattern: 'backen für + Akk', meaning: 'bake for someone', example: 'Ich backe für dich.' }],
+        };
+        const chiThem = { ...DONG_TU[0], infinitive: 'warten', conjugation: null, example: null, note: null, patterns: [{ pattern: 'warten auf + Akk' }] };
+        giaApi({ 'GET /api/v1/dong-tu': () => ({ json: { data: [co, DONG_TU[0], chiThem], meta: { page: 1, per_page: 80, total: 3, pages: 1 } } }) });
+        renderApp('/dong-tu');
+
+        fireEvent.click(await screen.findByRole('button', { name: /backen/ }));
+        const them = document.querySelector<HTMLElement>('[data-them-dong-tu]')!;
+        expect(within(them).getByText('Ich backe einen Kuchen.').getAttribute('lang')).toBe('de');
+        expect(within(them).getByText('I bake a cake.').getAttribute('lang')).toBe('en');
+        expect(within(them).getByText('Strong verb in older German.')).toBeTruthy();
+        expect(within(them).getByText('backen für + Akk').getAttribute('lang')).toBe('de');
+        expect(within(them).getByText('Ich backe für dich.')).toBeTruthy();
+        expect(within(them).getAllByRole('heading', { level: 4 }).map((h) => h.textContent)).toEqual(['Ví dụ', 'Ghi chú', 'Mẫu câu']);
+
+        // anrufen: không bảng chia, không phần thêm: không mở được
+        expect(screen.queryByRole('button', { name: /anrufen/ })).toBeNull();
+
+        fireEvent.click(screen.getByRole('button', { name: /warten/ }));
+        const chi = document.querySelector<HTMLElement>('[data-them-dong-tu]')!;
+        expect(within(chi).getByText('warten auf + Akk')).toBeTruthy();
+        expect(within(chi).queryByText('Ví dụ')).toBeNull();
+        expect(screen.queryByRole('table', { name: /warten/ })).toBeNull();
+    });
+
     it('danh sách; mở bảng chia; tìm, lọc động từ tách; hiện thêm trang sau', async () => {
         const goi = giaApi({
             'GET /api/v1/dong-tu': (_b, u) => {

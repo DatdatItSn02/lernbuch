@@ -144,6 +144,30 @@ describe('thư viện ở giao diện L', () => {
         expect(document.activeElement).toBe(within(toi).getByRole('textbox', { name: 'Link YouTube' }));
     });
 
+    it('đợt 12 Nghe: Lời thoại và Hiểu là nút biểu tượng cuối dòng (có title), mã bài thành nhãn nhỏ; bài khoá không có Lời thoại', async () => {
+        giaNoiDung({
+            'GET /api/v1/nghe': danhSachNghe({
+                library: [baiNghe(1, 'K01A · Hallo', { questions: 2 }), baiNghe(2, 'Am Bahnhof'), baiNghe(3, 'K02B · Familie', { locked: true })],
+            }),
+        });
+        renderApp('/nghe');
+        const tv = await screen.findByRole('region', { name: 'Thư viện' });
+        const dong = within(tv).getByRole('link', { name: /^K01A\s*Hallo/ });
+        expect(within(dong).getByText('K01A').className).toContain('text-label');
+        expect(within(dong).getByText('Hallo').getAttribute('lang')).toBe('de');
+        const loi = within(tv).getByRole('link', { name: 'Lời thoại: K01A · Hallo' });
+        expect(loi.getAttribute('title')).toBe('Lời thoại');
+        expect(loi.querySelector('svg')).toBeTruthy();
+        expect(loi.textContent).toBe('');
+        expect(loi.parentElement).toBe(dong.parentElement);
+        const hieu = within(tv).getByRole('link', { name: 'Nghe hiểu (2 câu hỏi)' });
+        expect(hieu.getAttribute('title')).toBe('Nghe hiểu (2 câu hỏi)');
+        expect(hieu.className).toContain('size-11');
+        expect(within(tv).getByRole('link', { name: 'Lời thoại: Am Bahnhof' })).toBeTruthy();
+        expect(within(tv).getAllByRole('link', { name: /Nghe hiểu/ })).toHaveLength(1);
+        expect(within(tv).queryByRole('link', { name: 'Lời thoại: K02B · Familie' })).toBeNull();
+    });
+
     it('Nghe: hết lượt thì có câu báo, không có nút thêm', async () => {
         giaNoiDung({ 'GET /api/v1/nghe': danhSachNghe({}, { can_create: false }) });
         renderApp('/nghe');

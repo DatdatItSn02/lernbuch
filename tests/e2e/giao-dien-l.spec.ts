@@ -679,3 +679,17 @@ test('Xong phiên L: giấy màu rơi khi không giảm chuyển động rồi t
     await expect(page.locator('[data-giay]')).toHaveCount(0, { timeout: 6000 });
 });
 
+// Đợt 12 (mục 3): Ngữ pháp có ba ô nhỏ và thanh nhỏ ở dòng chương; Nghe có nút biểu tượng cuối dòng; tab Chủ đề tên ngắn.
+test('đợt 12: Ngữ pháp, Nghe, Chủ đề ở 320px: đạt WCAG, không tràn ngang', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 720 });
+    await page.goto('/app/ngu-phap');
+    await expect(page.locator('[data-o-nhanh] a')).toHaveCount(3);
+    await expect(page.locator('summary [data-thanh-nho]').first()).toBeVisible();
+    await kiemMan(page, 'ngu-phap-320');
+    await page.goto('/app/nghe');
+    await expect(page.getByRole('region', { name: 'Thư viện' })).toBeVisible();
+    await kiemMan(page, 'nghe-320');
+    await page.goto('/app/chu-de');
+    await expect(page.locator('main h1')).toBeAttached();
+    await kiemMan(page, 'chu-de-320-dot-12');
+});

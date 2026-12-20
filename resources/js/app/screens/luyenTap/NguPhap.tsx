@@ -1,6 +1,6 @@
 // Ngữ pháp theo Lernbuch (viewGrammar, viewDoc): danh sách theo cấp và chương, tìm bài; trang bài có mục lục,
 // nội dung theo khối, nút luyện tập bài này, bài trước và bài sau.
-import { ArrowLeft, ArrowRight, Check, Search } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, PencilLine, Search, Table2, Tally5 } from 'lucide-react';
 import { useDeferredValue, useMemo, useState, type MouseEvent, type ReactNode } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { DauKhoa } from '../../components/Goi';
@@ -9,6 +9,7 @@ import { DongChiCoTiengViet } from '../../components/ChiCoTiengViet';
 import { TaiChuong } from '../../components/TaiChuong';
 import { BannerTrang } from '../../components/OAnh';
 import { LocChip } from '../../components/ThuVienL';
+import { ThanhTienDoNho } from '../../components/ThanhTienDoNho';
 import { bia } from '../../lib/bia';
 import { KhoiNguPhap, cacPhan } from '../../components/KhoiNguPhap';
 import { Sheet } from '../../components/Shell';
@@ -23,7 +24,7 @@ import { giamChuyenDong, useStore } from '../../state/store';
 import { useTaiKhoan } from '../../state/taiKhoan';
 import { coTabAi } from '../../lib/ai';
 import { so, t } from '../../i18n';
-import { CAC_CAP, LOP_NUT_PHU, NutLink } from './chung';
+import { CAC_CAP, NutLink } from './chung';
 import { NutBaoLoi } from '../../components/NutBaoLoi';
 
 const TEN_CAP = CAC_CAP.map((c) => tenCap(c));
@@ -38,6 +39,17 @@ const nhayToi = (id: string) => (e: MouseEvent) => {
 
 /** Tên chương như Lernbuch: "3. Động từ"; chương 9 (bổ trợ) chỉ có tên. */
 const tenChuong = (c: Chuong) => (c.no === 9 || c.no === 0 ? c.name : t('nguPhap.chuong', { so: c.no, ten: c.name }));
+
+/**
+ * Đợt 12: dòng chương gọn: "K02 · Familie · Family" thành nhãn mã "K02", tên "Familie" (phần trước dấu " · " cuối),
+ * bản dịch vào title. Chương không có mã thì như cũ.
+ */
+export function dongChuong(c: Chuong): { ma: string | null; ten: string; title: string | null } {
+    const m = /^(K\d\d[A-Z]?) · (.+)$/.exec(c.name);
+    if (!m) return { ma: null, ten: tenChuong(c), title: null };
+    const i = m[2].lastIndexOf(' · ');
+    return i > 0 ? { ma: m[1], ten: m[2].slice(0, i).trim(), title: m[2].slice(i + 3).trim() } : { ma: m[1], ten: m[2], title: null };
+}
 
 function DongBai({ b, doc = false }: { b: BaiNguPhapTomTat; doc?: boolean }) {
     const ten = tenBai(b);
@@ -65,15 +77,38 @@ function DongBai({ b, doc = false }: { b: BaiNguPhapTomTat; doc?: boolean }) {
     );
 }
 
-function Mo({ tieuDe, phu, mo, dau, children }: { tieuDe: string; phu: string; mo: boolean; dau?: ReactNode; children: ReactNode }) {
+function Mo({
+    tieuDe,
+    ma,
+    title,
+    phu,
+    mo,
+    dau,
+    children,
+}: {
+    tieuDe: string;
+    /** Mã chương (K02): nhãn nhỏ đứng trước tên. */
+    ma?: string | null;
+    title?: string | null;
+    phu: ReactNode;
+    mo: boolean;
+    dau?: ReactNode;
+    children: ReactNode;
+}) {
     return (
         <details open={mo} className="group border-b border-line">
-            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-2 font-semibold [&::-webkit-details-marker]:hidden">
-                <span className="flex items-center gap-2">
+            <summary
+                title={title ?? undefined}
+                className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-2 font-semibold [&::-webkit-details-marker]:hidden"
+            >
+                <span className="flex min-w-0 items-center gap-2">
                     <ArrowRight size={16} aria-hidden="true" className="shrink-0 transition-transform duration-200 group-open:rotate-90" />
-                    {tieuDe}
+                    {ma && <span className="shrink-0 text-label font-semibold text-ink-2 tabular-nums">{ma}</span>}
+                    <span lang={ma ? 'de' : undefined} className="min-w-0 break-words">
+                        {tieuDe}
+                    </span>
                 </span>
-                <span className="shrink-0 text-label font-normal text-ink-2 tabular-nums">{phu}</span>
+                {phu}
             </summary>
             {dau && <div className="pl-6">{dau}</div>}
             <ul className="pb-3 pl-6">{children}</ul>
@@ -115,8 +150,12 @@ export function NguPhap() {
     const cacCapCo = useMemo(() => [...TEN_CAP, ...CAP_THEM.filter((c) => duLieu?.data.lessons.some((b) => b.level === c))], [duLieu]);
     const capChon = [...TEN_CAP, ...CAP_THEM].includes(params.get('cap') ?? '') ? (params.get('cap') as string) : '';
     const daDoc = useMemo(() => new Set(duLieu?.meta?.read ?? []), [duLieu]);
-    const phuChuong = (bai: BaiNguPhapTomTat[]) =>
-        `${t('nguPhap.soBai', { n: so(bai.length) })} · ${t('nguPhap.daDocSo', { n: so(bai.filter((b) => daDoc.has(b.slug)).length), tong: so(bai.length) })}`;
+    // Đợt 12: thanh nhỏ thay chữ "3 bài · Đã đọc 0/3" (chữ cũ thành tên cho trình đọc); đọc hết thì dấu tích
+    const phuChuong = (bai: BaiNguPhapTomTat[]) => {
+        const doc = bai.filter((b) => daDoc.has(b.slug)).length;
+        const nhan = `${t('nguPhap.soBai', { n: so(bai.length) })} · ${t('nguPhap.daDocSo', { n: so(doc), tong: so(bai.length) })}`;
+        return <ThanhTienDoNho x={doc} n={bai.length} nhan={nhan} hetThiDau />;
+    };
 
     const nhom = useMemo(() => {
         if (!duLieu) return null;
@@ -148,18 +187,31 @@ export function NguPhap() {
         <Sheet className="px-5 py-5 md:px-8 md:py-7">
             <BannerTrang bia={bia('lt-ngu-phap')} ten={t('khung.nguPhap')} ve="/bai-tap" tenVe={t('khung.luyenTap')} />
             <div className="mt-3">
-                <div className="flex flex-wrap gap-2">
-                    <NutLink to="/dong-tu">{t('nguPhap.bangDongTu')}</NutLink>
-                    <NutLink to="/so-nhieu">{t('nguPhap.soNhieu')}</NutLink>
-                    {nhom && nhom.soTraCuu > 0 && (
-                        <a href="#tra-cuu" onClick={nhayToi('tra-cuu')} className={LOP_NUT_PHU}>
-                            {t('nguPhap.traCuuSo', { n: so(nhom.soTraCuu) })}
-                        </a>
-                    )}
-                    <NutLink to="/bai-tap/bo" chinh>
-                        {t('nguPhap.lamBaiTap')}
-                    </NutLink>
-                </div>
+                {/* Đợt 12: ba ô nhỏ kiểu "Luyện nhanh" của trang Luyện tập */}
+                <ul data-o-nhanh className="grid grid-cols-3 gap-2 md:grid-cols-[repeat(3,150px)]">
+                    {(
+                        [
+                            ['/dong-tu', Table2, t('nguPhap.bangDongTu')],
+                            ['/so-nhieu', Tally5, t('nguPhap.soNhieu')],
+                            ['/bai-tap/bo', PencilLine, t('nguPhap.baiTap')],
+                        ] as const
+                    ).map(([to, Icon, ten]) => (
+                        <li key={to}>
+                            <Link
+                                to={to}
+                                className="flex min-h-[76px] flex-col items-center justify-center gap-1.5 rounded-md bg-sunken p-1.5 text-center text-label leading-tight font-semibold transition-colors duration-200 hover:bg-tim-tint"
+                            >
+                                <Icon size={22} aria-hidden="true" className="text-ink-2" />
+                                {ten}
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
+                {nhom && nhom.soTraCuu > 0 && (
+                    <a href="#tra-cuu" onClick={nhayToi('tra-cuu')} className="mt-2 inline-flex min-h-11 items-center text-label font-semibold text-ink-2 underline underline-offset-2 hover:text-ink">
+                        {t('nguPhap.traCuuSo', { n: so(nhom.soTraCuu) })}
+                    </a>
+                )}
             </div>
 
             <div className="mt-4 flex flex-col gap-3">
@@ -201,7 +253,7 @@ export function NguPhap() {
                                 <span className="text-label text-ink-2">{t('nguPhap.soDiem', { n: so(x.soMoi) })}</span>
                             </h2>
                             {x.cacChuong.map(({ c, bai }) => (
-                                <Mo key={c.code} tieuDe={tenChuong(c)} phu={phuChuong(bai)} mo={!!timTre || x.cacChuong.length <= 3} dau={<TaiChuong code={c.code} />}>
+                                <Mo key={c.code} {...(({ ma, ten, title }) => ({ ma, title, tieuDe: ten }))(dongChuong(c))} phu={phuChuong(bai)} mo={!!timTre || x.cacChuong.length <= 3} dau={<TaiChuong code={c.code} />}>
                                     <BaiTrongChuong c={c} bai={bai} daDoc={daDoc} />
                                 </Mo>
                             ))}

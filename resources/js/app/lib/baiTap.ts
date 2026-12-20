@@ -144,7 +144,18 @@ export type TheDienCau = TheTomTat & {
     box: number;
 };
 
-export type DongTuBang = DongTu & { id?: number; level: string | null; meanings: Nghia; card_id: number | null };
+/** Mẫu giới từ của một động từ (Đức–Anh đợt 11, verbs.extra). */
+export type MauDongTu = { pattern: string; question?: string; meaning?: string; example?: string };
+export type DongTuBang = DongTu & {
+    id?: number;
+    level: string | null;
+    meanings: Nghia;
+    card_id: number | null;
+    /** Đức–Anh đợt 11: câu ví dụ, ghi chú, mẫu giới từ (có thể không có ở API cũ). */
+    example?: { de: string; en: string | null } | null;
+    note?: string | null;
+    patterns?: MauDongTu[];
+};
 
 /** Loại lượt làm bài: theo bộ, Luyện nhanh, Số nhiều, Ôn câu sai, Chia động từ (máy chủ: BaiTap::LOAI). */
 export type LoaiLuot = 'set' | 'quick' | 'plural' | 'wrong_review' | 'conjugate';

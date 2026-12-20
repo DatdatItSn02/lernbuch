@@ -20,7 +20,8 @@ export const LOP_TAB = (on: boolean) =>
     `-mb-px flex min-h-11 shrink-0 items-center border-b-[3px] px-4 font-semibold whitespace-nowrap transition-colors duration-200 ${
         on ? 'border-tim text-ink' : 'border-transparent text-ink-2 hover:text-ink'
     }`;
-export const LOP_HANG_TAB = 'flex overflow-x-auto border-b border-line';
+/** Đợt 12: ẩn thanh cuộn, vẫn cuộn ngang được. */
+export const LOP_HANG_TAB = 'flex overflow-x-auto border-b border-line [scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
 
 export function NutLink({ to, chinh = false, children, className = '' }: { to: string; chinh?: boolean; children: ReactNode; className?: string }) {
     return (
