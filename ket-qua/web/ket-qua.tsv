@@ -152,6 +152,9 @@ dat	vitest	-	resources/js/app/components/OAnh.test.tsx	OAnh › có ảnh: link 
 dat	vitest	-	resources/js/app/components/OAnh.test.tsx	OAnh › không có ảnh, hoặc ảnh lỗi tải: ô chữ, không có img
 dat	vitest	-	resources/js/app/components/OAnh.test.tsx	OAnh › tiến độ, xong, khoá, tên cho trình đọc, ô rộng
 dat	vitest	-	resources/js/app/components/OAnh.test.tsx	BannerTrang › h1 trên ảnh, nút quay lại có tên; không có ảnh thì nền box
+dat	vitest	-	resources/js/app/components/OAnh.test.tsx	ảnh bìa, đợt 12 › khung có nền màu trung bình của ảnh; ảnh mờ rồi hiện khi tải xong; ưu tiên tải khi uuTien
+dat	vitest	-	resources/js/app/components/OAnh.test.tsx	ảnh bìa, đợt 12 › giảm chuyển động: ảnh hiện ngay, không mờ dần; ô chữ không có nền màu ảnh; banner cũng có nền màu
+dat	vitest	-	resources/js/app/components/OAnh.test.tsx	ThanhTienDoNho › thanh theo tỉ lệ, tên cho trình đọc; hết thì dấu tích khi hetThiDau
 dat	vitest	-	resources/js/app/components/RanhGioiLoi.test.tsx	RanhGioiLoi › con ném lỗi: hiện màn lỗi, gửi kind react; đổi key thì hiện lại nội dung
 dat	vitest	-	resources/js/app/components/RanhGioiLoi.test.tsx	RanhGioiLoi › nút Tải lại trang tải lại
 dat	vitest	-	resources/js/app/components/RanhGioiLoi.test.tsx	RanhGioiLoi › lỗi tải chunk: tự tải lại một lần (không gửi), lần hai trong lúc ngắn thì hiện màn lỗi
@@ -267,7 +270,7 @@ dat	vitest	-	resources/js/app/lib/baoLoiMay.test.ts	baoLoiMay › lỗi thườn
 dat	vitest	-	resources/js/app/lib/baoLoiMay.test.ts	baoLoiMay › không gửi: LoiApi, AbortError, lỗi mạng, lỗi tải chunk, lỗi từ tiện ích, lúc mất mạng
 dat	vitest	-	resources/js/app/lib/baoLoiMay.test.ts	baoLoiMay › mỗi thông điệp một lần, tối đa 5 lỗi mỗi lần tải trang; gửi hỏng thì bỏ qua
 dat	vitest	-	resources/js/app/lib/baoLoiMay.test.ts	baoLoiMay › nhận ra lỗi tải chunk
-dat	vitest	-	resources/js/app/lib/bia.test.ts	ảnh bìa › danh sách khớp public/anh/bia/bia.json (tên, điểm nhìn)
+dat	vitest	-	resources/js/app/lib/bia.test.ts	ảnh bìa › danh sách khớp public/anh/bia/bia.json (tên, điểm nhìn, màu nền)
 dat	vitest	-	resources/js/app/lib/bia.test.ts	ảnh bìa › mỗi ảnh có đủ hai cỡ trong public/
 dat	vitest	-	resources/js/app/lib/bia.test.ts	ảnh bìa › bia theo tên; chủ đề vừa theo slug
 dat	vitest	-	resources/js/app/lib/bia.test.ts	ảnh bìa › đợt 12: bìa theo chủ đề nhỏ và mã chương
@@ -752,6 +755,7 @@ dat	vitest	-	resources/js/app/screens/ChuDe.test.tsx	Trang chủ đề (API): s�
 dat	vitest	-	resources/js/app/screens/ChuDe.test.tsx	Trang chủ đề (API): sổ từ hai cột › mất mạng: báo rõ và có nút Thử lại; thử lại được thì hiện chủ đề
 dat	vitest	-	resources/js/app/screens/ChuDeIndex.test.tsx	Chủ đề L: một nhóm mỗi lần › một nhóm thì không có hàng tab nhóm; tiêu đề chỉ cho trình đọc màn hình; mỗi chủ đề vừa một ô
 dat	vitest	-	resources/js/app/screens/ChuDeIndex.test.tsx	Chủ đề L: một nhóm mỗi lần › nhiều nhóm: tab gạch chân, chỉ hiện nhóm đang chọn; bấm tab khác thì đổi ?nhom (thay đường dẫn)
+dat	vitest	-	resources/js/app/screens/ChuDeIndex.test.tsx	Chủ đề L: một nhóm mỗi lần › đợt 12: tab chỉ ghi phần trước " · ", tên đủ ở title; tab đang chọn cuộn vào tầm nhìn; hàng tab ẩn thanh cuộn; 6 ô đầu tải ưu tiên
 dat	vitest	-	resources/js/app/screens/ChuDeIndex.test.tsx	Chủ đề L: một nhóm mỗi lần › nhóm mặc định: nhóm đầu có chủ đề đang học dở
 dat	vitest	-	resources/js/app/screens/ChuDeIndex.test.tsx	Chủ đề L: một nhóm mỗi lần › nhóm mặc định: không có chủ đề học dở thì nhóm đầu còn chủ đề chưa học xong
 dat	vitest	-	resources/js/app/screens/ChuDeIndex.test.tsx	Chủ đề L: một nhóm mỗi lần › nhóm mặc định: học hết cả thì nhóm đầu; nhom lạ trên đường dẫn cũng theo luật mặc định
@@ -933,6 +937,7 @@ dat	vitest	-	resources/js/app/screens/ThuVienL.test.tsx	thư viện ở giao di�
 dat	vitest	-	resources/js/app/screens/ThuVienL.test.tsx	thư viện ở giao diện L › Nói: điểm trên 100 trong ô; không có chữ "Chưa nói"
 dat	vitest	-	resources/js/app/screens/ThuVienL.test.tsx	thư viện ở giao diện L › Đề luyện: đang làm và chưa đạt là "chua", đạt là "dat", chưa làm không có ô; đề khoá có dấu khoá
 dat	vitest	-	resources/js/app/screens/ThuVienL.test.tsx	thư viện ở giao diện L › Nghe: dòng thư viện, link phụ giữ đường dẫn; form thêm đường dẫn sau nút
+dat	vitest	-	resources/js/app/screens/ThuVienL.test.tsx	thư viện ở giao diện L › đợt 12 Nghe: Lời thoại và Hiểu là nút biểu tượng cuối dòng (có title), mã bài thành nhãn nhỏ; bài khoá không có Lời thoại
 dat	vitest	-	resources/js/app/screens/ThuVienL.test.tsx	thư viện ở giao diện L › Nghe: hết lượt thì có câu báo, không có nút thêm
 dat	vitest	-	resources/js/app/screens/TienDoL.test.tsx	Tiến độ › giao diện L: tiêu đề Tiến độ, có 14 ngày, sáu mức thẻ, đến hạn theo chủ đề, dòng câu sai, và phần chuỗi cũ
 dat	vitest	-	resources/js/app/screens/TienDoL.test.tsx	Tiến độ › giao diện cũ: vẫn là Thành tích, không có 14 ngày
@@ -1085,6 +1090,19 @@ dat	vitest	-	resources/js/app/screens/ai/TroChuyen.test.tsx	Trò chuyện › xo
 dat	vitest	-	resources/js/app/screens/ai/VeLaiL.test.tsx	Đường quay lại ở Hỏi AI › L, cuộc trò chuyện: link có biểu tượng, tên không có mũi tên chữ
 dat	vitest	-	resources/js/app/screens/ai/VeLaiL.test.tsx	Đường quay lại ở Hỏi AI › L, bài học AI: link tới danh sách bài, có biểu tượng
 dat	vitest	-	resources/js/app/screens/ai/VeLaiL.test.tsx	Đường quay lại ở Hỏi AI › giao diện cũ: chữ bắt đầu bằng ←, không có biểu tượng
+dat	vitest	-	resources/js/app/screens/de/DanhSachDe.test.tsx	Đề luyện: danh sách › dòng phụ bốn dạng; link tới đề; lọc cấp
+dat	vitest	-	resources/js/app/screens/de/DanhSachDe.test.tsx	Đề luyện: danh sách › chưa có đề nào: câu báo
+dat	vitest	-	resources/js/app/screens/de/DanhSachDe.test.tsx	Đề luyện: danh sách › trang Bài tập có ô Đề luyện
+dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › chưa làm: các phần, điểm tối đa, nút Bắt đầu; 403 hiện câu của máy chủ
+dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › khách xem thử: không có nút Bắt đầu
+dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › bắt đầu → đang làm: đồng hồ, link phần có đủ tham số, phần đã nộp không có link; còn 5 phút; nộp hỏi lại; kết quả
+dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › hết giờ: tải lại lượt, máy chủ đã chốt thì sang kết quả
+dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › xem lượt cũ; Làm lại đề gọi bắt đầu
+dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › đề không có (404) hay mã sai: trang không thấy
+dat	vitest	-	resources/js/app/screens/de/DeLuyenChungChi.test.tsx	Đề luyện theo chứng chỉ › A1: thang và không ngưỡng ở đầu đề; kết quả thô, quy đổi, dòng luyện tập, không có Đạt hay Chưa đạt; lượt không kết luận
+dat	vitest	-	resources/js/app/screens/de/DeLuyenChungChi.test.tsx	Đề luyện theo chứng chỉ › B1: đạt từ 60/100; chưa đạt hiện kèm ngưỡng quy đổi
+dat	vitest	-	resources/js/app/screens/de/DeLuyenChungChi.test.tsx	Đề luyện theo chứng chỉ › đề cũ không có scoring: giữ câu cũ, không có dòng quy đổi
+dat	vitest	-	resources/js/app/screens/de/DeLuyenChungChi.test.tsx	Đề luyện theo chứng chỉ › dòng phụ danh sách: passed null thì không có kết luận
 dat	vitest	-	resources/js/app/screens/doc/BaiDoc.test.tsx	Bài đọc: một bài › đầu bài, các đoạn bấm được chữ để tra, nguồn; truyện không có link bài gốc
 dat	vitest	-	resources/js/app/screens/doc/BaiDoc.test.tsx	Bài đọc: một bài › tin có link bài gốc mở trang khác, đủ thuộc tính
 dat	vitest	-	resources/js/app/screens/doc/BaiDoc.test.tsx	Bài đọc: một bài › nút đã đọc đổi trạng thái và gọi PUT; lỗi thì trả lại
@@ -1119,19 +1137,6 @@ dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Trợ giúp › chưa
 dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Trợ giúp › Cài đặt có mục Trợ giúp với hai liên kết
 dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Đánh dấu bài ngữ pháp đã đọc › danh sách có dấu tích ở bài đã đọc và dòng Đã đọc n/tong ở chương
 dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Đánh dấu bài ngữ pháp đã đọc › bấm Đánh dấu đã đọc: nút đổi ngay, gửi PUT; lỗi mạng thì trả nút về như cũ và báo
-dat	vitest	-	resources/js/app/screens/de/DanhSachDe.test.tsx	Đề luyện: danh sách › dòng phụ bốn dạng; link tới đề; lọc cấp
-dat	vitest	-	resources/js/app/screens/de/DanhSachDe.test.tsx	Đề luyện: danh sách › chưa có đề nào: câu báo
-dat	vitest	-	resources/js/app/screens/de/DanhSachDe.test.tsx	Đề luyện: danh sách › trang Bài tập có ô Đề luyện
-dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › chưa làm: các phần, điểm tối đa, nút Bắt đầu; 403 hiện câu của máy chủ
-dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › khách xem thử: không có nút Bắt đầu
-dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › bắt đầu → đang làm: đồng hồ, link phần có đủ tham số, phần đã nộp không có link; còn 5 phút; nộp hỏi lại; kết quả
-dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › hết giờ: tải lại lượt, máy chủ đã chốt thì sang kết quả
-dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › xem lượt cũ; Làm lại đề gọi bắt đầu
-dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › đề không có (404) hay mã sai: trang không thấy
-dat	vitest	-	resources/js/app/screens/de/DeLuyenChungChi.test.tsx	Đề luyện theo chứng chỉ › A1: thang và không ngưỡng ở đầu đề; kết quả thô, quy đổi, dòng luyện tập, không có Đạt hay Chưa đạt; lượt không kết luận
-dat	vitest	-	resources/js/app/screens/de/DeLuyenChungChi.test.tsx	Đề luyện theo chứng chỉ › B1: đạt từ 60/100; chưa đạt hiện kèm ngưỡng quy đổi
-dat	vitest	-	resources/js/app/screens/de/DeLuyenChungChi.test.tsx	Đề luyện theo chứng chỉ › đề cũ không có scoring: giữ câu cũ, không có dòng quy đổi
-dat	vitest	-	resources/js/app/screens/de/DeLuyenChungChi.test.tsx	Đề luyện theo chứng chỉ › dòng phụ danh sách: passed null thì không có kết luận
 dat	vitest	-	resources/js/app/screens/hoc/CardL.test.tsx	Flashcard ở giao diện L › thẻ phẳng: h1 là từ, nhãn mức không ghép giai đoạn, không có lề vở
 dat	vitest	-	resources/js/app/screens/hoc/CardL.test.tsx	Flashcard ở giao diện L › thẻ mới có nhãn Từ mới; Space lật: đáp án giữ tiêu điểm, câu hỏi và 4 nút chấm có phím 1–4
 dat	vitest	-	resources/js/app/screens/hoc/CardL.test.tsx	Flashcard ở giao diện L › chấm Tốt: gửi rating 2 (Tốt), sang thẻ kế; bấm chuột thì tiêu điểm vào nút Lật thẻ
@@ -1250,6 +1255,7 @@ dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Bài tập › 
 dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Bài tập › chưa có bộ nào: Luyện tập không có ô Bài tập, Trộn câu, Số nhiều, Câu sai, không báo gì; trang Bài tập báo chưa có
 dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Bài tập › máy chủ lỗi: Luyện tập vẫn có các ô không cần bộ bài, không báo lỗi
 dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Bài tập › Số nhiều: mỗi quy tắc một ô, kèm tiến độ; ôn trộn tất cả; bài lý thuyết
+dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Bảng động từ › đợt 12: dòng mở rộng có câu ví dụ, ghi chú, mẫu giới từ khi API có; không có thì không hiện; chỉ có phần thêm vẫn mở được
 dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Bảng động từ › danh sách; mở bảng chia; tìm, lọc động từ tách; hiện thêm trang sau
 dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Làm bài: chấm ngay từng câu › 4 dạng câu, câu sai quay lại để luyện, tổng kết đúng số; gửi lần trả lời đầu của từng câu; làm lại câu sai
 dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Làm bài: chấm ngay từng câu › Xem đáp án là sai; Esc thoát về trang trước; mất mạng thì kết quả nằm chờ trên máy
@@ -1391,7 +1397,7 @@ dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình họ
 dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: thẻ thật của bài (đợt 3b) › Nhớ rồi ở thẻ chưa học ghi một lượt Tốt; Chưa nhớ ghi Quên, gặp lại không ghi nữa; mạo từ tô màu
 dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: thẻ thật của bài (đợt 3b) › thẻ đã ở hàng ôn (box 2): chỉ xem, không ghi
 dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: thẻ thật của bài (đợt 3b) › rời bước rồi quay lại: thẻ đã chấm không ghi lần hai
-hong	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: thẻ thật của bài (đợt 3b) › Xong bài: dòng số từ vào hàng ôn và link /hoc?on=1
+dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: thẻ thật của bài (đợt 3b) › Xong bài: dòng số từ vào hàng ôn và link /hoc?on=1
 dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: thẻ thật của bài (đợt 3b) › khách xem thử: không ghi, không có dòng gợi ý
 dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: thẻ thật của bài (đợt 3b) › API thẻ lỗi: chế độ bảng
 dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: thẻ thật của bài (đợt 3b) › khối không có chủ đề: không gọi API thẻ
@@ -1635,6 +1641,8 @@ dat	playwright	may-tinh	tests/e2e/giao-dien-l.spec.ts	Xong phiên L (toi): ảnh
 dat	playwright	dien-thoai	tests/e2e/giao-dien-l.spec.ts	Xong phiên L (toi): ảnh ăn mừng, ba ô số, không thanh tiến độ; đạt WCAG, không tràn ở 320px
 dat	playwright	may-tinh	tests/e2e/giao-dien-l.spec.ts	Xong phiên L: giấy màu rơi khi không giảm chuyển động rồi tự biến mất
 dat	playwright	dien-thoai	tests/e2e/giao-dien-l.spec.ts	Xong phiên L: giấy màu rơi khi không giảm chuyển động rồi tự biến mất
+dat	playwright	may-tinh	tests/e2e/giao-dien-l.spec.ts	đợt 12: Ngữ pháp, Nghe, Chủ đề ở 320px: đạt WCAG, không tràn ngang
+dat	playwright	dien-thoai	tests/e2e/giao-dien-l.spec.ts	đợt 12: Ngữ pháp, Nghe, Chủ đề ở 320px: đạt WCAG, không tràn ngang
 dat	playwright	may-tinh	tests/e2e/giao-dien-l.spec.ts	bảng điểm L, tài khoản có AI › Viết, Nói: bảng điểm xếp lại ở 320px; đạt WCAG, không tràn
 dat	playwright	dien-thoai	tests/e2e/giao-dien-l.spec.ts	bảng điểm L, tài khoản có AI › Viết, Nói: bảng điểm xếp lại ở 320px; đạt WCAG, không tràn
 dat	playwright	may-tinh	tests/e2e/giao-dien-l.spec.ts	trang công khai ở giao diện L › trang công khai ở giao diện L: bảng giá, mục lục ngữ pháp, một trang từ; sáng và tối; đạt WCAG, không tràn ở 320px
