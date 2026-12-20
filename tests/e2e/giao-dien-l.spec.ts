@@ -639,10 +639,11 @@ for (const theme of ['light', 'dark'] as const) {
 
     test(`Xong phiên L (${duoi}): ảnh ăn mừng, ba ô số, không thanh tiến độ; đạt WCAG, không tràn ở 320px`, async ({ page }, info) => {
         await page.addInitScript((t) => {
-            const caiDat = JSON.stringify({ theme: t, reducedMotion: true });
-            window.localStorage.setItem('lernbuch.caidat.v1', caiDat);
-            window.localStorage.setItem('lernbuch.caidat.cho', caiDat);
+            window.localStorage.setItem('lernbuch.caidat.v1', JSON.stringify({ theme: t }));
+            window.localStorage.setItem('lernbuch.caidat.cho', JSON.stringify({ theme: t }));
         }, theme);
+        // Giảm chuyển động theo máy (không đổi cài đặt của tài khoản dùng chung): ảnh chụp ổn định, không giấy màu
+        await page.emulateMedia({ reducedMotion: 'reduce' });
         await phienHaiThe(page);
         await hocHaiThe(page);
         await expect(page.locator('[data-mung]')).toBeVisible();
@@ -661,9 +662,20 @@ for (const theme of ['light', 'dark'] as const) {
 }
 
 test('Xong phiên L: giấy màu rơi khi không giảm chuyển động rồi tự biến mất', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    // Test khác có thể bật Giảm chuyển động ở tài khoản dùng chung: ở đây đọc như đang tắt
+    await page.route('**/api/v1/toi', async (r) => {
+        if (r.request().method() !== 'GET') return r.continue();
+        const res = await r.fetch();
+        const body = (await res.json()) as { data: { settings: Record<string, unknown> } };
+        body.data.settings.reduced_motion = false;
+        await r.fulfill({ response: res, json: body });
+    });
     await phienHaiThe(page);
     await hocHaiThe(page);
+    await expect(page.locator('html')).not.toHaveAttribute('data-motion', 'reduce');
     await expect(page.locator('[data-giay] i').first()).toBeAttached();
     expect(await page.locator('[data-giay] i').count()).toBeGreaterThanOrEqual(30);
     await expect(page.locator('[data-giay]')).toHaveCount(0, { timeout: 6000 });
 });
+
