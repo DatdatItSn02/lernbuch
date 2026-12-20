@@ -10,10 +10,12 @@ use RuntimeException;
  */
 final class NhapLernweb
 {
-    /** @var array<string, class-string<GoiTuVung|GoiTuChuDe|GoiKhoaHoc|GoiDoc|GoiViet|GoiNoi|GoiNghe>> */
+    /** @var array<string, class-string<GoiTuVung|GoiTuChuDe|GoiCumTu|GoiKhoaHoc|GoiDoc|GoiViet|GoiNoi|GoiNghe>> */
     public const GOI = ['tu-vung' => GoiTuVung::class,
         // Đức–Anh đợt 10: từ theo chủ đề của Wortschatz V6
         'tu-chu-de' => GoiTuChuDe::class,
+        // Đức–Anh đợt 11: câu giao tiếp, động từ, mẫu giới từ (đọc thẻ từ đã nhập, chạy sau tu-vung và tu-chu-de)
+        'cum-tu' => GoiCumTu::class,
         'khoa-hoc' => GoiKhoaHoc::class, 'doc' => GoiDoc::class, 'viet' => GoiViet::class, 'noi' => GoiNoi::class,
         // Đức–Anh đợt 7a: đọc khối khoá học trong database (chạy sau khoa-hoc)
         'nghe' => GoiNghe::class,

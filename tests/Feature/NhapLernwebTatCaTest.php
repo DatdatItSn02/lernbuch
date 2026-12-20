@@ -4,7 +4,7 @@ use App\Console\Commands\NhapLernwebTatCa;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 
-// Đức–Anh đợt 9 (docs/viec-de-en-dot-9.md mục 3): nhập đủ các gói một lần (đợt 10 thêm tu-chu-de), tự kiểm số lượng, nhập lại không đổi.
+// Đức–Anh đợt 9 (docs/viec-de-en-dot-9.md mục 3): nhập đủ các gói một lần (đợt 10 thêm tu-chu-de, đợt 11 thêm cum-tu), tự kiểm số lượng, nhập lại không đổi.
 
 beforeEach(fn () => $this->seed());
 
@@ -61,7 +61,9 @@ it('ghi: đủ nội dung của các gói; lần hai --kiem --khong-doi khớp s
         ->and(DB::table('exam_sets')->whereNotNull('code')->count())->toBeGreaterThan(0)
         ->and(DB::table('speaking_sets')->count())->toBeGreaterThan(0)
         ->and(DB::table('listening_clips')->whereNotNull('code')->count())->toBeGreaterThan(0)
-        ->and(DB::table('cards')->where('card_key', 'like', 'lw-s-%')->count())->toBeGreaterThan(0);
+        ->and(DB::table('cards')->where('card_key', 'like', 'lw-s-%')->count())->toBeGreaterThan(0)
+        ->and(DB::table('cards')->where('card_key', 'like', 'lw-p-%')->count())->toBeGreaterThan(0)
+        ->and(DB::table('verbs')->whereNotNull('extra')->count())->toBeGreaterThan(0);
 
     config(['lernweb.mong_doi' => soMauLw()]);
 

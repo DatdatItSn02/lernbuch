@@ -46,6 +46,8 @@ final class GhiThe
         private readonly int $bay,
         private readonly string $boThe = 'vocab',
         private readonly string $tienToKhoa = 'lw-',
+        // Đức–Anh đợt 11: gói ghi hai bộ thẻ thì tên mục báo cáo thêm hậu tố (the_cau, chu_de_tang_1_mau…)
+        private readonly string $hauTo = '',
     ) {}
 
     /**
@@ -87,7 +89,7 @@ final class GhiThe
                 ['parent_id', 'depth', 'collection', 'slug', 'name_vi', 'name_en', 'sort', 'status', 'deleted_at', 'updated_at']);
         }
 
-        $this->bc->ghiNhan('chu_de_tang_'.$tang, $tao, $sua, $giu);
+        $this->bc->ghiNhan('chu_de_tang_'.$tang.$this->hauTo, $tao, $sua, $giu);
     }
 
     /** @return array<string, int> mã chủ đề → id, mọi chủ đề có mã bắt đầu bằng tiền tố của lớp */
@@ -187,7 +189,7 @@ final class GhiThe
             ];
         }
 
-        $this->bc->ghiNhan('the', $tao, $sua, $giu);
+        $this->bc->ghiNhan('the'.$this->hauTo, $tao, $sua, $giu);
 
         if ($doi === []) {
             return;

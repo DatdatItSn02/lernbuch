@@ -172,7 +172,30 @@ final class DongTu
             'meanings' => (object) (is_array($nghia) ? array_filter($nghia, 'is_string') : []),
             'conjugation' => is_array($chia) ? $chia : null,
             'card_id' => $v->card_id !== null ? (int) $v->card_id : null,
+            ...self::themDongTu($v->extra ?? null),
         ];
+    }
+
+    /**
+     * Đức–Anh đợt 11: câu ví dụ, ghi chú ngữ pháp, mẫu giới từ trong verbs.extra; null hay hỏng thì giá trị mặc định.
+     *
+     * @return array{example: array{de: string, en: string|null}|null, note: string|null, patterns: list<array<string, string>>}
+     */
+    public static function themDongTu(mixed $extra): array
+    {
+        $x = is_string($extra) ? json_decode($extra, true) : null;
+        $x = is_array($x) ? $x : [];
+        $vd = is_array($x['example'] ?? null) && is_string($x['example']['de'] ?? null) && $x['example']['de'] !== ''
+            ? ['de' => $x['example']['de'], 'en' => is_string($x['example']['en'] ?? null) ? $x['example']['en'] : null] : null;
+        $mau = [];
+
+        foreach (is_array($x['patterns'] ?? null) ? $x['patterns'] : [] as $m) {
+            if (is_array($m) && is_string($m['pattern'] ?? null)) {
+                $mau[] = array_filter($m, fn ($v, $k) => is_string($k) && is_string($v), ARRAY_FILTER_USE_BOTH);
+            }
+        }
+
+        return ['example' => $vd, 'note' => is_string($x['note'] ?? null) && $x['note'] !== '' ? $x['note'] : null, 'patterns' => $mau];
     }
 
     /**

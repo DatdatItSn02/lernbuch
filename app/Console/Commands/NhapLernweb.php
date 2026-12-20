@@ -12,7 +12,7 @@ use RuntimeException;
 class NhapLernweb extends Command
 {
     protected $signature = 'app:nhap-lernweb
-        {goi : gói dữ liệu: tu-vung, tu-chu-de (từ theo chủ đề, cần raw_v7/wortschatz/), khoa-hoc, doc, viet, noi, nghe (nghe đọc khối khoá học trong database, thư mục không dùng)}
+        {goi : gói dữ liệu: tu-vung, tu-chu-de (từ theo chủ đề, cần raw_v7/wortschatz/), cum-tu (câu giao tiếp, động từ, mẫu giới từ: raw_v7/phrase/), khoa-hoc, doc, viet, noi, nghe (nghe đọc khối khoá học trong database, thư mục không dùng)}
         {nguon : thư mục gói Lộ trình (có raw_v7/) hoặc chính raw_v7/}
         {--ghi : ghi vào database (không có thì chỉ chạy thử, in báo cáo)}
         {--ban-nhap : ghi nháp thay vì xuất bản}
@@ -36,6 +36,10 @@ class NhapLernweb extends Command
         // Gói nghe (Đức–Anh đợt 7a)
         'bai_nghe' => 'Bài nghe (nháp tới khi có âm thanh)', 'cau_nghe' => 'Câu bài nghe', 'noi_khoi' => 'Khối nối bài nghe', 'noi_bo' => 'Bộ câu hỏi nối bài nghe',
         // Gói tu-chu-de (Đức–Anh đợt 10) dùng lại the, chu_de_tang_1…3
+        // Gói cum-tu (Đức–Anh đợt 11)
+        'the_cau' => 'Thẻ câu giao tiếp', 'chu_de_tang_1_cau' => 'Chủ đề câu: nhóm', 'chu_de_tang_2_cau' => 'Chủ đề câu: vừa', 'chu_de_tang_3_cau' => 'Chủ đề câu: nhỏ',
+        'the_mau' => 'Thẻ mẫu giới từ', 'chu_de_tang_1_mau' => 'Chủ đề mẫu: nhóm', 'chu_de_tang_2_mau' => 'Chủ đề mẫu: loại từ', 'chu_de_tang_3_mau' => 'Chủ đề mẫu: cấp',
+        'dong_tu' => 'Động từ', 'the_co_mau' => 'Thẻ từ nhận mẫu giới từ',
         'bo_de_noi' => 'Bộ đề nói', 'phan_noi' => 'Phần của bộ đề nói', 'de_noi_dai' => 'Đề nói dài', 'cau_doc_theo' => 'Câu đọc theo',
     ];
 

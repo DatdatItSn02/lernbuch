@@ -1,0 +1,275 @@
+{
+ "schema_version": "2.2.1-test",
+ "languages": [
+  "de",
+  "en"
+ ],
+ "counts": {
+  "phrases": 8,
+  "verbs": 6,
+  "prepositional_patterns": 4
+ },
+ "phrases": [
+  {
+   "id": "P-0001",
+   "topic": "Greetings",
+   "kind": "Phrase",
+   "phrase_de": "Guten Tag!",
+   "meaning_en": "Good day!",
+   "example_or_reply_de": "Guten Tag, Frau Müller!",
+   "example_en": "Good day, Mrs Müller!",
+   "lookup_sense_ids": []
+  },
+  {
+   "id": "P-0002",
+   "topic": "Greetings",
+   "kind": "Q & A",
+   "phrase_de": "Wie geht's?",
+   "meaning_en": "How are you?",
+   "example_or_reply_de": "Danke, gut!",
+   "example_en": "Fine, thanks!",
+   "lookup_sense_ids": []
+  },
+  {
+   "id": "P-0003",
+   "topic": "Fixed expressions",
+   "kind": "Phrase",
+   "phrase_de": "Das ist mir egal.",
+   "meaning_en": "I don't care.",
+   "example_or_reply_de": "Kaffee oder Tee? Das ist mir egal.",
+   "example_en": null,
+   "lookup_sense_ids": []
+  },
+  {
+   "id": "P-0004",
+   "topic": "Fixed expressions",
+   "kind": "Pattern",
+   "phrase_de": "Ich hätte gern …",
+   "meaning_en": "I would like …",
+   "example_or_reply_de": "Ich hätte gern ein Brötchen.",
+   "example_en": "I would like a bread roll.",
+   "lookup_sense_ids": []
+  },
+  {
+   "id": "P-0005",
+   "topic": "Opinions & agreeing",
+   "kind": "Phrase",
+   "phrase_de": "Meiner Meinung nach …",
+   "meaning_en": "In my opinion …",
+   "example_or_reply_de": "Meiner Meinung nach ist das richtig.",
+   "example_en": "In my opinion that is right.",
+   "lookup_sense_ids": []
+  },
+  {
+   "id": "P-0006",
+   "topic": "Opinions & agreeing",
+   "kind": "Phrase",
+   "phrase_de": "Da stimme ich zu.",
+   "meaning_en": "I agree.",
+   "example_or_reply_de": "Da stimme ich dir zu.",
+   "example_en": "I agree with you.",
+   "lookup_sense_ids": []
+  },
+  {
+   "id": "P-0007",
+   "topic": "Greetings",
+   "kind": "Phrase",
+   "phrase_de": "Bis bald!",
+   "meaning_en": "See you soon!",
+   "example_or_reply_de": "Tschüss, bis bald!",
+   "example_en": "Bye, see you soon!",
+   "lookup_sense_ids": []
+  },
+  {
+   "id": "P-0008",
+   "topic": "Space Travel",
+   "kind": "Phrase",
+   "phrase_de": "Wir landen gleich.",
+   "meaning_en": "We are landing soon.",
+   "example_or_reply_de": "Bitte anschnallen, wir landen gleich.",
+   "example_en": "Please fasten your seatbelts, we are landing soon.",
+   "lookup_sense_ids": []
+  }
+ ],
+ "verbs": [
+  {
+   "id": "V-0001",
+   "cefr": "A1",
+   "infinitive_de": "sprechen",
+   "present_du_de": "sprichst",
+   "present_er_sie_es_de": "spricht",
+   "preterite_er_de": "sprach",
+   "perfect_er_de": "hat gesprochen",
+   "meaning_en": "to speak",
+   "example_de": "Wir sprechen Deutsch.",
+   "example_en": "We speak German.",
+   "pattern_ids": [
+    "G-0001"
+   ],
+   "lookup_sense_ids": [
+    "sense_00000000000000000004"
+   ]
+  },
+  {
+   "id": "V-0002",
+   "cefr": "A1",
+   "infinitive_de": "regnen",
+   "present_du_de": "regnest",
+   "present_er_sie_es_de": "regnet",
+   "preterite_er_de": "regnete",
+   "perfect_er_de": "hat geregnet",
+   "meaning_en": "to rain",
+   "example_de": "Es regnet seit Stunden.",
+   "example_en": "It has been raining for hours.",
+   "pattern_ids": [],
+   "lookup_sense_ids": [
+    "sense_0000000000000000006d"
+   ],
+   "grammar_note_en_de": "Meist unpersönlich: es regnet."
+  },
+  {
+   "id": "V-0003",
+   "cefr": "A1",
+   "infinitive_de": "anrufen",
+   "present_du_de": "rufst an",
+   "present_er_sie_es_de": "ruft an",
+   "preterite_er_de": "rief an",
+   "perfect_er_de": "hat angerufen",
+   "meaning_en": "to call (phone)",
+   "example_de": "Ich rufe dich morgen an.",
+   "example_en": "I will call you tomorrow.",
+   "pattern_ids": [],
+   "lookup_sense_ids": [
+    "sense_ffffffffffffffffffff"
+   ],
+   "separable_prefix_de": "an",
+   "grammar_note_en_de": "Trennbar: an|rufen."
+  },
+  {
+   "id": "V-0004",
+   "cefr": "A2",
+   "infinitive_de": "sich freuen",
+   "present_du_de": "freust dich",
+   "present_er_sie_es_de": "freut sich",
+   "preterite_er_de": "freute sich",
+   "perfect_er_de": "hat sich gefreut",
+   "meaning_en": "to be happy",
+   "example_de": "Ich freue mich sehr.",
+   "example_en": "I am very happy.",
+   "pattern_ids": [
+    "G-0002",
+    "G-0009"
+   ],
+   "lookup_sense_ids": []
+  },
+  {
+   "id": "V-0005",
+   "cefr": "A1",
+   "infinitive_de": "fahren",
+   "present_du_de": "fährst",
+   "present_er_sie_es_de": "fährt",
+   "preterite_er_de": "fuhr",
+   "perfect_er_de": "ist gefahren / hat gefahren",
+   "meaning_en": "to drive, to go",
+   "example_de": "Wir fahren nach Berlin.",
+   "example_en": "We are going to Berlin.",
+   "pattern_ids": [],
+   "lookup_sense_ids": []
+  },
+  {
+   "id": "V-0006",
+   "cefr": "A1",
+   "infinitive_de": "lesen",
+   "present_du_de": "liest",
+   "present_er_sie_es_de": "liest",
+   "preterite_er_de": "las",
+   "perfect_er_de": "hat gelesen",
+   "meaning_en": "to read",
+   "example_de": "Sie liest ein Buch.",
+   "example_en": "She is reading a book.",
+   "pattern_ids": [],
+   "lookup_sense_ids": []
+  }
+ ],
+ "prepositional_patterns": [
+  {
+   "id": "G-0001",
+   "cefr": "A1",
+   "word_class": "verb",
+   "case_tags": [
+    "Dat"
+   ],
+   "pattern_de": "sprechen mit + Dat.",
+   "question_de": "Mit wem?",
+   "collocations_de": "mit Freunden; mit dem Chef",
+   "meaning_en": "to talk with",
+   "example_de": "Ich spreche mit Anna.",
+   "example_en": "I am talking with Anna.",
+   "additional_example_de": "Wir sprechen mit dem Lehrer.",
+   "additional_example_en": "We talk with the teacher.",
+   "related_verb_id": "V-0001",
+   "related_verb_ids": [
+    "V-0001"
+   ]
+  },
+  {
+   "id": "G-0002",
+   "cefr": "B1",
+   "word_class": "verb",
+   "case_tags": [
+    "Akk"
+   ],
+   "pattern_de": "sich freuen auf + Akk.",
+   "question_de": "Worauf?",
+   "collocations_de": "auf den Urlaub, auf das Wochenende",
+   "meaning_en": "to look forward to",
+   "example_de": "Ich freue mich auf den Urlaub.",
+   "example_en": "I am looking forward to the holiday.",
+   "additional_example_de": "Sie freut sich auf das Wochenende.",
+   "additional_example_en": null,
+   "related_verb_id": "V-0004",
+   "related_verb_ids": [
+    "V-0004"
+   ],
+   "usage_note_en_de": "auf = etwas in der Zukunft"
+  },
+  {
+   "id": "G-0003",
+   "cefr": "B2",
+   "word_class": "adjective",
+   "case_tags": [
+    "Akk"
+   ],
+   "pattern_de": "stolz auf + Akk.",
+   "question_de": "Worauf?",
+   "collocations_de": "stolz auf die Kinder, stolz auf sich",
+   "meaning_en": "proud of",
+   "example_de": "Er ist stolz auf seine Tochter.",
+   "example_en": "He is proud of his daughter.",
+   "additional_example_de": "Wir sind stolz auf das Team.",
+   "additional_example_en": "We are proud of the team.",
+   "related_verb_id": null,
+   "related_verb_ids": []
+  },
+  {
+   "id": "G-0004",
+   "cefr": "B2",
+   "word_class": "noun",
+   "case_tags": [
+    "Dat"
+   ],
+   "pattern_de": "die Angst vor + Dat.",
+   "question_de": "Wovor?",
+   "collocations_de": "Angst vor Gewitter",
+   "meaning_en": "fear of",
+   "example_de": "Viele haben Angst vor Gewitter.",
+   "example_en": "Many people are afraid of thunderstorms.",
+   "additional_example_de": "Hast du Angst vor Regen?",
+   "additional_example_en": "Are you afraid of rain?",
+   "related_verb_id": "V-0002",
+   "related_verb_ids": [
+    "V-0002"
+   ]
+  }
+ ]
+}

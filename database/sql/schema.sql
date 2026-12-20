@@ -729,6 +729,7 @@ CREATE TABLE verbs (
   perfect       VARCHAR(120) NULL,
   meanings      JSON NULL,
   conjugation   JSON NULL COMMENT 'bảng Präsens, Präteritum, Perfekt, Imperativ…',
+  extra         JSON NULL COMMENT 'câu ví dụ, ghi chú ngữ pháp, mẫu giới từ',
   access_tier   TINYINT UNSIGNED NOT NULL DEFAULT 1,
   status        VARCHAR(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'published',
   source_id     SMALLINT UNSIGNED NULL,
