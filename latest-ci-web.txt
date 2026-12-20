@@ -1,5 +1,5 @@
-workflow: ci  job: web  status: success
-commit: c5254232d7e89f877cf2f19bf79d8b483d090fec  ref: main  run: 50554985094
+workflow: ci  job: web  status: cancelled
+commit: 189ce78108d4ce7f27ea51cd67f928834337045b  ref: work/wortschatz-phrase  run: 50634803908
 
 ✔ Kiểm kiểu TypeScript
 ✔ ESLint
@@ -11,250 +11,351 @@ commit: c5254232d7e89f877cf2f19bf79d8b483d090fec  ref: main  run: 50554985094
 ✔ Test palette_check (cả trường hợp lỗi)
 ✔ Test sinh icon app (cả trường hợp lỗi)
 ✔ Database cho test trình duyệt (migrate, dữ liệu khởi tạo, tài khoản người học thử, nội dung mẫu, bật lịch FSRS, hai ảnh mỗi ngày mẫu, khoá học, bài đọc, đề viết, đề nói và bài nghe Đức–Anh mẫu (giọng máy, không file))
-✔ Playwright: font, bố cục, đăng nhập, app học (bàn phím, axe WCAG 2.2 AA, sáng/tối) trên máy tính, điện thoại
-KẾT QUẢ: 11/11 bước đạt
 
 ----- cuối log -----
-đủ 8 lượt tới máy chủ, mỗi lượt một lần (3.5s)
-  ✓  130 [may-tinh] › tests/e2e/hoi-ai.spec.ts:35:1 › trang Hỏi AI: Dịch, Sửa ngữ pháp, Trò chuyện, Bài học AI (8.9s)
-  ✓  131 [may-tinh] › tests/e2e/hoi-ai.spec.ts:103:1 › AI ở các màn đang có: Tra từ, bài ngữ pháp, Kiểm đáp án, Viết câu, Giải thích từ trong phiên học (8.6s)
-  ✓  132 [may-tinh] › tests/e2e/khoa-hoc.spec.ts:39:1 › danh sách, lọc tuyến, đánh dấu khối, làm bộ thì khối xong, Học tiếp ở Hôm nay (6.3s)
-  ✓  133 [may-tinh] › tests/e2e/lo-trinh-hoc.spec.ts:61:1 › chọn trình độ, bản đồ, Học tiếp, đổi trình độ (6.3s)
-  ✓  134 [may-tinh] › tests/e2e/luyen-tap.spec.ts:46:5 › đọc ngữ pháp, xem bài tập, bảng động từ (sáng): không tràn, không lỗi, WCAG 2.2 AA (7.2s)
-  ✓  135 [may-tinh] › tests/e2e/luyen-tap.spec.ts:46:5 › đọc ngữ pháp, xem bài tập, bảng động từ (tối): không tràn, không lỗi, WCAG 2.2 AA (7.1s)
-  ✓  136 [may-tinh] › tests/e2e/luyen-tap.spec.ts:93:1 › làm bài chấm ngay bằng bàn phím: chọn, gõ, câu sai quay lại; tổng kết; kết quả lên máy chủ (2.1s)
-  ✓  137 [may-tinh] › tests/e2e/luyen-tap.spec.ts:160:1 › làm cả phiếu rồi chấm: Enter sang câu sau, Ctrl+Enter chấm, ghi nhớ (1.8s)
-  ✓  138 [may-tinh] › tests/e2e/luyen-tap.spec.ts:193:1 › Chia động từ và Điền câu: xem đáp án, câu quay lại, tổng kết (2.6s)
-  ✓  139 [may-tinh] › tests/e2e/nghe-khoa-hoc.spec.ts:63:1 › khối Dialog có nút nghe lời thoại (giọng máy), chép chính tả, lời thoại có người nói; bộ câu hỏi Hören có nút nghe (5.1s)
-  ✓  141 [may-tinh] › tests/e2e/noi-dung.spec.ts:37:5 › thẻ từ danh từ và động từ (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA ở mọi tab (4.3s)
-  ✓  140 [may-tinh] › tests/e2e/nhap.spec.ts:30:1 › nhập file mẫu: chạy thử, duyệt, nhập nháp, audio, hoàn tác; trang xem đạt WCAG ở sáng và tối (12.5s)
-  ✓  142 [may-tinh] › tests/e2e/noi-dung.spec.ts:37:5 › thẻ từ danh từ và động từ (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA ở mọi tab (4.2s)
-  ✓  143 [may-tinh] › tests/e2e/noi-dung.spec.ts:52:1 › thẻ từ: Tab tới dải tab, mũi tên đổi tab; bảng chia động từ (548ms)
-  ✓  144 [may-tinh] › tests/e2e/noi-dung.spec.ts:61:1 › bấm một chữ trong câu ví dụ thì hiện nghĩa, có link mở thẻ; đạt WCAG khi bảng tra đang mở (1.5s)
-  ✓  145 [may-tinh] › tests/e2e/noi-dung.spec.ts:78:1 › sao và ghi chú lưu theo tài khoản: tải lại trang vẫn còn, Sổ tay có thẻ; bỏ sao, xoá ghi chú thì hết (3.7s)
-  ✓  147 [may-tinh] › tests/e2e/noi-dung.spec.ts:139:1 › Chủ đề (đợt 10, 11): /cap-do về /chu-de; chọn nhóm, mở ô chủ đề vừa rồi chủ đề nhỏ; lọc cấp trong chủ đề nằm sau nút Lọc (855ms)
-  ✓  146 [may-tinh] › tests/e2e/noi-dung.spec.ts:116:1 › tra từ: "zahlen" và "zählen" ra đúng thẻ đứng đầu; gõ không dấu tiếng Việt, tiếng Đức (mục tự kiểm 16) (3.4s)
-  ✓  148 [may-tinh] › tests/e2e/noi-dung.spec.ts:160:1 › điều hướng (giao diện L): Chủ đề sáng cả khi đang ở Giao tiếp; có Luyện tập, Tra từ; Sổ tay và Cài đặt ở ô Tài khoản (756ms)
-  ✓  150 [may-tinh] › tests/e2e/phat-am.spec.ts:25:1 › thẻ từ: ghi 2 giây rồi Dừng thì thấy điểm và từng từ; đọc câu ví dụ; Đọc lại (11.7s)
-  ✓  149 [may-tinh] › tests/e2e/noi-lernweb.spec.ts:64:1 › đọc theo, nói dài, bộ đề nói (13.3s)
-  ✓  151 [may-tinh] › tests/e2e/pwa.spec.ts:60:5 › cài app và học khi mất mạng › đủ điều kiện cài; mất mạng vẫn mở app và học tiếp chủ đề đã tải; có mạng lại thì gửi lượt chấm (4.5s)
-  ✓  152 [may-tinh] › tests/e2e/pwa.spec.ts:128:5 › màn mới của PWA ở giao diện tối › ô tải chủ đề, dòng báo mất mạng, phiên học từ chủ đề đã tải, phần cài app: đạt WCAG 2.2 AA (4.0s)
-  ✓  154 [may-tinh] › tests/e2e/quan-tri.spec.ts:106:5 › trang quản trị (tối): không lỗi, không tràn ngang, đạt WCAG 2.2 AA (1.6m)
-  ✓  153 [may-tinh] › tests/e2e/quan-tri.spec.ts:106:5 › trang quản trị (sáng): không lỗi, không tràn ngang, đạt WCAG 2.2 AA (1.6m)
-  ✓  156 [may-tinh] › tests/e2e/tai-khoan-app.spec.ts:8:1 › Cài đặt có phần tài khoản từ API: email, máy này; chọn mục tiêu thì gửi lên tài khoản (2.3s)
-  ✓  157 [may-tinh] › tests/e2e/tai-khoan-app.spec.ts:35:1 › API trả 401 khi không có phiên đăng nhập, không lộ dữ liệu (46ms)
-  ✓  158 [may-tinh] › tests/e2e/tai-khoan.spec.ts:17:5 › trang Đăng nhập: đạt WCAG 2.2 AA, không tràn ngang (936ms)
-  ✓  159 [may-tinh] › tests/e2e/tai-khoan.spec.ts:17:5 › trang Tạo tài khoản: đạt WCAG 2.2 AA, không tràn ngang (797ms)
-  ✓  160 [may-tinh] › tests/e2e/tai-khoan.spec.ts:17:5 › trang Quên mật khẩu: đạt WCAG 2.2 AA, không tràn ngang (665ms)
-  ✓  155 [may-tinh] › tests/e2e/quan-tri.spec.ts:140:1 › Bài đọc: nút Hướng dẫn cho AI tải file .md; Nhập JSON chỉ kiểm báo số mục sẽ tạo (5.6s)
-  ✓  162 [may-tinh] › tests/e2e/tai-khoan.spec.ts:43:1 › chưa đăng nhập mà mở app học thì về trang đăng nhập (277ms)
-  ✓  161 [may-tinh] › tests/e2e/tai-khoan.spec.ts:28:1 › đăng ký xong thì tới trang Xác minh email: đạt WCAG 2.2 AA, không tràn ngang (1.5s)
-  ✓  163 [may-tinh] › tests/e2e/tai-khoan.spec.ts:48:1 › sai mật khẩu thì báo lỗi ngay dưới ô email, giữ email đã gõ (772ms)
-  ✓  165 [may-tinh] › tests/e2e/tieng-anh.spec.ts:94:1 › trang đăng nhập: cookie ngon_ngu=en thì tiếng Anh; bấm "Tiếng Việt" thì đổi sang tiếng Việt và ghi cookie (624ms)
-  ✓  166 [may-tinh] › tests/e2e/trang-chu.spec.ts:16:5 › trang chủ (vi) (815ms)
-  ✓  167 [may-tinh] › tests/e2e/trang-chu.spec.ts:16:5 › trang chủ (en) (818ms)
-  ✓  164 [may-tinh] › tests/e2e/tieng-anh.spec.ts:49:1 › tài khoản tiếng Anh: Hôm nay, Chủ đề, bài ngữ pháp, Bài tập, Cài đặt bằng tiếng Anh (7.7s)
-  ✓  168 [may-tinh] › tests/e2e/tu-nghe-doc.spec.ts:50:1 › lời thoại "Im Café": ba câu; → đổi câu đang chọn; Space phát rồi dừng; R bật lặp, S bật chậm (6.6s)
-  ✓  169 [may-tinh] › tests/e2e/tu-nghe-doc.spec.ts:86:1 › Chép chính tả "Im Café": có danh sách phím tắt và link lời thoại; gõ sai, Enter, Esc thì ô trống để gõ lại (2.3s)
-  ✓  171 [may-tinh] › tests/e2e/tu-nghe-doc.spec.ts:142:1 › Quiz chủ đề số đếm: trả lời thẻ có lời giải thích thì khung đáp án mở sẵn và hiện lời giải thích (2.4s)
-  ✓  170 [may-tinh] › tests/e2e/tu-nghe-doc.spec.ts:110:1 › bài đọc "Ein Tag im Park": trả lời bốn loại (đổi thứ tự bằng nút, điền từ), nộp, đúng 4/4 (5.2s)
-  ✓  173 [may-tinh] › tests/e2e/tuan6.spec.ts:27:1 › tra từ và thẻ từ mở rộng: gợi ý, dạng động từ, sắc thái, lọc theo tiến độ (6.8s)
-  ✓  172 [may-tinh] › tests/e2e/tuan5.spec.ts:30:1 › trợ năng, lịch học, tạm ngưng, sổ tay câu sai (14.0s)
-  ✓  175 [may-tinh] › tests/e2e/tuan8.spec.ts:27:1 › chưa đồng ý điều khoản: Hôm nay có dải mời, đồng ý xong thì mất, tải lại không hiện lại (2.2s)
-  ✓  174 [may-tinh] › tests/e2e/tuan7.spec.ts:27:1 › mục tiêu ngày, nhắc học, thành tích, chuỗi và huy hiệu (12.5s)
-  ✓  176 [may-tinh] › tests/e2e/tuan8.spec.ts:41:1 › tải dữ liệu của tôi rồi xin xoá tài khoản; đăng nhập lại thì báo đang chờ xoá (6.1s)
-  ✓  177 [may-tinh] › tests/e2e/tuan8.spec.ts:74:1 › đăng ký thiếu ô đồng ý thì bị chặn; hai trang pháp lý mở được và đạt WCAG; chưa có mã Google thì không có nút (3.1s)
-  ✓  178 [may-tinh] › tests/e2e/tuan9.spec.ts:64:1 › tải chương "Danh từ & mạo từ" rồi mất mạng: đọc được bài, làm được bộ bài từ bản đã tải (2.4s)
-  ✓  180 [may-tinh] › tests/e2e/tuan9.spec.ts:108:1 › đánh sao lúc mất mạng: giữ sao, không báo lỗi; có mạng lại thì máy chủ có sao (2.6s)
-  ✓  181 [may-tinh] › tests/e2e/tuan9.spec.ts:137:1 › lỗi trong trang hiện ở Sổ lỗi của nhân viên thử (1.8s)
-  ✓  179 [may-tinh] › tests/e2e/tuan9.spec.ts:86:1 › học một phiên lúc có mạng: chủ đề tự tải; mất mạng vẫn lập được phiên (chưa bấm Tải); Cài đặt đạt WCAG (5.2s)
-  ✓  183 [may-tinh] › tests/e2e/xep-trinh-do.spec.ts:68:1 › từ màn chọn trình độ làm bài kiểm tra, được gợi ý A1, bắt đầu ở A1 thì lưu trình độ và về bản đồ (3.0s)
-  ✓  182 [may-tinh] › tests/e2e/viet-lernweb.spec.ts:38:1 › đề viết nhập: danh sách, biểu mẫu chấm ngay, viết lại câu tự kiểm (8.4s)
-  ✓  184 [dien-thoai] › tests/e2e/ai.spec.ts:52:1 › khai ngày sinh, đồng ý, Giải thích từ; hỏi lại sau khi tải lại trang thì lấy từ cache, không trừ lượt (7.2s)
-  ✓  186 [dien-thoai] › tests/e2e/anh-app.spec.ts:26:5 › chụp ảnh app chu-de (541ms)
-  ✓  187 [dien-thoai] › tests/e2e/anh-app.spec.ts:26:5 › chụp ảnh app giao-tiep (502ms)
-  ✓  185 [dien-thoai] › tests/e2e/ai.spec.ts:86:1 › chưa đủ 18 tuổi: thấy câu giải thích; tải lại thì thẻ từ không còn tab Hỏi AI (4.0s)
-  ✓  188 [dien-thoai] › tests/e2e/anh-app.spec.ts:26:5 › chụp ảnh app trang-chu-de (649ms)
-  ✓  189 [dien-thoai] › tests/e2e/anh-app.spec.ts:26:5 › chụp ảnh app tra-tu (544ms)
-  ✓  190 [dien-thoai] › tests/e2e/anh-app.spec.ts:26:5 › chụp ảnh app so-tay (489ms)
-  ✓  191 [dien-thoai] › tests/e2e/anh-app.spec.ts:33:5 › chụp ảnh app thẻ từ (light) (919ms)
-  ✓  192 [dien-thoai] › tests/e2e/anh-app.spec.ts:33:5 › chụp ảnh app thẻ từ (dark) (987ms)
-  ✓  193 [dien-thoai] › tests/e2e/anh-app.spec.ts:44:1 › chụp ảnh app thẻ từ động từ, tab Ngữ pháp (764ms)
-  ✓  194 [dien-thoai] › tests/e2e/anh.spec.ts:15:5 › chụp ảnh trang-chao (422ms)
-  ✓  195 [dien-thoai] › tests/e2e/anh.spec.ts:15:5 › chụp ảnh quan-tri-dang-nhap (522ms)
-  ✓  196 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Hôm nay (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.1s)
-  ✓  197 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Học (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (966ms)
-  ✓  198 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Học: Flashcard (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (945ms)
-  ✓  199 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Học: Quiz (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (962ms)
-  ✓  200 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Học: Listening (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.0s)
-  ✓  201 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Học: Typing (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (975ms)
-  ✓  202 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Học: Ghép cặp (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.0s)
-  ✓  203 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Học: Hỗn hợp (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (938ms)
-  ✓  204 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Học: Đặt câu (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.0s)
-  ✓  205 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Chủ đề (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.0s)
-  ✓  206 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Giao tiếp (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (986ms)
-  ✓  207 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Trang chủ đề (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.1s)
-  ✓  208 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Tra từ (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.1s)
-  ✓  209 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Tra từ, lịch sử (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.0s)
-  ✓  210 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Sổ tay (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (964ms)
-  ✓  211 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Cài đặt (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.6s)
-  ✓  212 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Ngữ pháp (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.1s)
-  ✓  213 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Bài ngữ pháp (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.0s)
-  ✓  214 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Bài tập (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.1s)
-  ✓  215 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Bài tập (danh sách bộ) (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.1s)
-  ✓  216 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Bài tập, Ôn tập (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.2s)
-  ✓  217 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Số nhiều (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.0s)
-  ✓  218 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Bảng động từ (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.2s)
-  ✓  219 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Không tìm thấy (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.0s)
-  ✓  220 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Chủ đề không có (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.0s)
-  ✓  221 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Hôm nay (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.2s)
-  ✓  222 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Học (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.0s)
-  ✓  223 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Học: Flashcard (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (959ms)
-  ✓  224 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Học: Quiz (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (984ms)
-  ✓  225 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Học: Listening (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.2s)
-  ✓  226 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Học: Typing (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.1s)
-  ✓  227 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Học: Ghép cặp (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.0s)
-  ✓  228 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Học: Hỗn hợp (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (967ms)
-  ✓  229 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Học: Đặt câu (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (958ms)
-  ✓  230 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Chủ đề (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.1s)
-  ✓  231 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Giao tiếp (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (964ms)
-  ✓  232 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Trang chủ đề (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.1s)
-  ✓  233 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Tra từ (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.0s)
-  ✓  234 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Tra từ, lịch sử (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (986ms)
-  ✓  235 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Sổ tay (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.0s)
-  ✓  236 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Cài đặt (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.7s)
-  ✓  237 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Ngữ pháp (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.1s)
-  ✓  238 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Bài ngữ pháp (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.2s)
-  ✓  239 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Bài tập (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.1s)
-  ✓  240 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Bài tập (danh sách bộ) (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.0s)
-  ✓  241 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Bài tập, Ôn tập (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.1s)
-  ✓  242 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Số nhiều (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (924ms)
-  ✓  243 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Bảng động từ (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.2s)
-  ✓  244 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Không tìm thấy (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (909ms)
-  ✓  245 [dien-thoai] › tests/e2e/app.spec.ts:68:9 › Chủ đề không có (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (950ms)
-  ✓  247 [dien-thoai] › tests/e2e/app.spec.ts:103:1 › font của app học đã nạp: Wix Madefor Display cho tiêu đề, Wix Madefor Text cho chữ (511ms)
-  ✓  248 [dien-thoai] › tests/e2e/app.spec.ts:116:1 › giao diện tối lưu lại sau khi tải lại trang (582ms)
-  ✓  246 [dien-thoai] › tests/e2e/app.spec.ts:83:1 › trang chủ đề: phím / vào ô tìm, máy chủ lọc khi ngừng gõ (không dấu vẫn ra), che cột rồi chạm để xem, sang trang 2 (2.8s)
-  ✓  250 [dien-thoai] › tests/e2e/ban-phim-g2.spec.ts:76:1 › chỉ bàn phím: báo lỗi một thẻ, gửi yêu cầu Liên hệ (2.5s)
-  ✓  249 [dien-thoai] › tests/e2e/ban-phim-g2.spec.ts:29:1 › chỉ bàn phím: Dịch, đổi tab, Giải thích từ trên thẻ, chấm phát âm (6.4s)
-  ✓  252 [dien-thoai] › tests/e2e/bao-mat.spec.ts:54:5 › trang công khai › trang chủ, đăng nhập, quyền riêng tư không vi phạm CSP (3.7s)
-  ✓  253 [dien-thoai] › tests/e2e/che-do.spec.ts:162:1 › Flashcard: Space lật, 1–4 chấm, P, S, E nghe, ← → xem lại, Esc thoát (2.4s)
-  ✓  254 [dien-thoai] › tests/e2e/che-do.spec.ts:245:1 › Quiz: phím 1–4 chọn, Enter và Space đi tiếp, P và S nghe; chọn sai thì câu quay lại sau 3 câu (2.7s)
-  ✓  255 [dien-thoai] › tests/e2e/che-do.spec.ts:286:1 › Listening: đọc từ khi câu hiện; đang gõ thì Alt+P, Alt+S nghe lại, P là chữ p; gợi ý nghĩa là Khó; gõ sai thì câu quay lại (2.5s)
-  ✓  251 [dien-thoai] › tests/e2e/bao-mat.spec.ts:41:1 › mười một màn của app học không vi phạm CSP (14.7s)
-  ✓  256 [dien-thoai] › tests/e2e/che-do.spec.ts:338:1 › Typing: chưa trả lời thì không nghe được, trả lời rồi P, S nghe; nút ä; thiếu mạo từ, gợi ý chữ đầu là Khó; gõ sai thì câu quay lại (3.1s)
-  ✓  258 [dien-thoai] › tests/e2e/che-do.spec.ts:452:1 › Hỗn hợp: thẻ mới có câu ví dụ thành Đặt câu, thẻ khác thành Quiz; xem đáp án là sai, câu quay lại (2.8s)
-  ✓  257 [dien-thoai] › tests/e2e/che-do.spec.ts:407:1 › Ghép cặp: Enter chọn ô, P và S nghe từ vừa chọn; nối sai thì báo, thẻ đó chỉ được Khó; 10 thẻ thành 2 vòng 5 cặp (5.2s)
-  ✓  260 [dien-thoai] › tests/e2e/chu.spec.ts:74:1 › mọi mẫu chữ hiện đúng font, đủ dấu tiếng Việt và ä ö ü ß ẞ (595ms)
-  ✓  261 [dien-thoai] › tests/e2e/chu.spec.ts:80:1 › trang chào dùng Wix Madefor Display cho tiêu đề, Wix Madefor Text cho chữ (319ms)
-  ✓  262 [dien-thoai] › tests/e2e/chu.spec.ts:86:1 › trang chào và trang kiểm chữ không tràn ngang (419ms)
-  ✓  263 [dien-thoai] › tests/e2e/chu.spec.ts:94:1 › thiếu file font: phép kiểm báo lỗi, chữ vẫn đọc được bằng font dự phòng (283ms)
-  ✓  259 [dien-thoai] › tests/e2e/che-do.spec.ts:508:1 › Đặt câu: P và S nghe câu; sai thứ tự thì thử lại, Backspace bỏ chữ cuối, sửa rồi đúng là Khó; Enter kiểm tra và đi tiếp (3.1s)
-  ✓  264 [dien-thoai] › tests/e2e/cong-mo-ban.spec.ts:53:1 › bảng giá công khai hai tiếng: bảng 12 hàng, giá 99.000 đ, link vào app; đạt axe, không tràn ngang (1.5s)
-  ✓  265 [dien-thoai] › tests/e2e/cong-mo-ban.spec.ts:71:1 › dải báo trước ở Hôm nay: có ngày, link Xem gói; Đóng rồi tải lại vẫn đóng; màn Gói có câu beta có ngày và câu đồng ý mua (3.9s)
-  ✓  266 [dien-thoai] › tests/e2e/de-luyen-chung-chi.spec.ts:70:1 › đề luyện Viết A1 theo chứng chỉ: điểm thô, quy đổi, không kết luận đạt (5.2s)
-  ✓  267 [dien-thoai] › tests/e2e/de-luyen-chung-chi.spec.ts:141:1 › bộ đề nói "Arbeit": tự chấm ba phần và cả bài ra quy đổi 75/100; danh sách hiện điểm tự chấm (5.2s)
-  ✓  268 [dien-thoai] › tests/e2e/doc-lernweb.spec.ts:38:1 › bài đọc nhập: mục tiêu, bảng từ, sáu dạng câu, nộp, xem trong bài, câu mở (6.2s)
-  ✓  269 [dien-thoai] › tests/e2e/g4-tuan2.spec.ts:76:1 › thật, công tắc bật: Cài đặt có phần Gói ghi beta → màn Gói có câu beta và bảng 12 hàng; danh sách Đọc không có dấu khoá (2.7s)
-  ✓  270 [dien-thoai] › tests/e2e/g4-tuan2.spec.ts:96:1 › thay câu trả lời, gói Free: dấu khoá ở Đọc → khối "thuộc gói Premium" → màn Gói có dòng đầu; Chủ đề: Listening khoá, không có nút tải (4.2s)
-  ✓  271 [dien-thoai] › tests/e2e/g4-tuan3.spec.ts:51:1 › Gói → Mua gói 1 tháng → màn Đơn có QR → webhook SePay → tự đổi sang Đã thanh toán; gửi lại không đổi gì (7.5s)
-  ✓  272 [dien-thoai] › tests/e2e/g4-tuan4.spec.ts:51:1 › Gói → mã sai báo lỗi → nhập thu10 → Mua → Đơn có giảm 89.100 đ → webhook → Đã thanh toán → Đơn của tôi (8.1s)
-  ✓  273 [dien-thoai] › tests/e2e/g5-tuan1.spec.ts:57:1 › tạo bộ, thêm "das Brot", viết thẻ; tải bộ rồi mất mạng vẫn học được; có mạng học bộ, về trang bộ (5.2s)
-  ✓  274 [dien-thoai] › tests/e2e/g5-tuan2.spec.ts:49:1 › sitemap → trang từ, mục lục, bài hiện đủ và bài chỉ phần mở đầu, đổi tiếng, nút vào app (3.9s)
-  ✓  275 [dien-thoai] › tests/e2e/g5-tuan3.spec.ts:55:1 › vào Nghe từ Bài tập; chép "Im Café" bằng bàn phím, luyện lại; YouTube giả nhận seekTo; thêm rồi xoá đường dẫn riêng (5.6s)
-  ✓  276 [dien-thoai] › tests/e2e/g5-tuan4.spec.ts:49:1 › Tải subtitle điền ô lời thoại bằng câu đã ghép; hướng dẫn tự lấy; lưu rồi chép được 6 câu; xoá đường dẫn (3.7s)
-  ✓  277 [dien-thoai] › tests/e2e/g5-tuan4.spec.ts:89:1 › video không có subtitle: nhờ AI chép điền ô lời thoại; rút từ vựng bằng AI từ "Im Café" rồi lưu vào bộ mới (4.5s)
-  ✓  278 [dien-thoai] › tests/e2e/g5-tuan5.spec.ts:52:1 › vào Bài đọc từ Bài tập; lọc Tin; đọc "Im Supermarkt", tra chữ và đánh sao, trả lời bằng bàn phím, đã đọc; tin có link bài gốc (5.6s)
-  ✓  279 [dien-thoai] › tests/e2e/g5-tuan6.spec.ts:43:1 › vào Bài viết từ Bài tập; lọc A2; nộp bằng Ctrl+Enter, sửa rồi nộp lại, so sánh hai lần; nháp và lịch sử (5.6s)
-  ✓  280 [dien-thoai] › tests/e2e/g5-tuan7.spec.ts:40:1 › vào Bài nói từ Bài tập; nói 2 giây rồi nộp bằng bàn phím; nói lại 5 giây; xem lại lượt 1; danh sách có 2 lượt (12.2s)
-  ✓  281 [dien-thoai] › tests/e2e/g5-tuan8.spec.ts:53:1 › Bài tập → Đề luyện → làm bốn phần ở các màn đã có → nộp đề bằng bàn phím → kết quả 82%, Đạt; danh sách và Hôm nay (11.6s)
-  ✓  283 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:55:1 › phông Wix Madefor cho chữ tiếng Việt, tiếng Đức và tiêu đề; mũi tên (không có trong phông) vẫn hiện (313ms)
-  ✓  282 [dien-thoai] › tests/e2e/g5-tuan9.spec.ts:47:1 › Hôm nay → module → đánh dấu đã đọc hai mục → phần trăm tăng → bản đồ, bảng kỹ năng, đổi nhánh (5.5s)
-  ✓  284 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:102:5 › app học ở giao diện L (sáng): Hôm nay, Chủ đề, thẻ từ, Cài đặt không tràn ngang, đạt WCAG 2.2 AA (6.1s)
-  ✓  286 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:154:1 › trang chủ và trang đăng nhập ở giao diện L: không tràn ngang, đạt WCAG 2.2 AA (1.7s)
-  ✓  287 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:171:1 › đợt 9: chỉ còn giao diện L; màu nền là màu giấy L kể cả khi bỏ thuộc tính data-skin; đường xem thử đã bỏ (489ms)
-  ✓  285 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:102:5 › app học ở giao diện L (tối): Hôm nay, Chủ đề, thẻ từ, Cài đặt không tràn ngang, đạt WCAG 2.2 AA (6.2s)
-  ✓  288 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:195:5 › khung L (sang): máy tính có 5 mục và ô Tài khoản dùng bằng bàn phím; điện thoại có thanh dưới 5 mục (1.3s)
-  ✓  289 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:195:5 › khung L (toi): máy tính có 5 mục và ô Tài khoản dùng bằng bàn phím; điện thoại có thanh dưới 5 mục (1.3s)
-  ✓  290 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:245:1 › trang chủ L: tiêu đề mới, không tràn ngang ở 320px, nút chính màu nhấn khác nút trên thanh nổi (866ms)
-  ✓  291 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:264:1 › trang chủ L: ảnh của ngày tải được, có danh sách từ tiếng Đức, đạt WCAG, không tràn ở 320px (1.3s)
-  ✓  293 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:336:5 › phiên học L (sang): Flashcard trước và sau khi lật, Quiz; đạt WCAG, không tràn ở 320px (2.9s)
-  ✓  292 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:279:1 › Hôm nay L: ảnh của ngày, phiếu từ, màn Ảnh hôm nay, học các từ, Tiến độ; đạt WCAG, không tràn ở 320px (4.3s)
-  ✓  294 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:336:5 › phiên học L (toi): Flashcard trước và sau khi lật, Quiz; đạt WCAG, không tràn ở 320px (3.0s)
-  ✓  295 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:368:1 › Thẻ từ, Cài đặt (mục lục), Chủ đề ở giao diện L: đạt WCAG, không tràn ở 320px (5.2s)
-  ✓  296 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:395:1 › trang chủ đề, Tra từ, Sổ tay ở giao diện L: đạt WCAG, không tràn ở 320px (4.5s)
-  ✓  297 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:424:1 › Tiến độ L: đường lên đỉnh, phiếu chặng có ảnh; đạt WCAG, không tràn ở 320px (4.3s)
-  ✓  299 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:495:1 › Gói, Lộ trình L ở 320px; khối gập có mũi tên; đạt WCAG, không tràn (4.3s)
-  ✓  298 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:451:1 › Luyện tập L: lưới ô ảnh; thư viện Đọc, Viết, Nói, Đề luyện, Nghe đạt WCAG, không tràn ở 320px (8.4s)
-  ✓  300 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:529:5 › bảng điểm L, tài khoản có AI › Viết, Nói: bảng điểm xếp lại ở 320px; đạt WCAG, không tràn (7.1s)
-  ✓  301 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:561:5 › trang công khai ở giao diện L › trang công khai ở giao diện L: bảng giá, mục lục ngữ pháp, một trang từ; sáng và tối; đạt WCAG, không tràn ở 320px (6.2s)
-  ✓  302 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:595:5 › trang công khai ở giao diện L › trang lỗi 404 ở giao diện L: sáng và tối, đạt WCAG, không tràn ở 320px (1.3s)
-  ✓  303 [dien-thoai] › tests/e2e/ho-tro.spec.ts:43:1 › báo lỗi một thẻ, nhân viên Nhận rồi Đã sửa (5.6s)
-  ✓  304 [dien-thoai] › tests/e2e/ho-tro.spec.ts:68:1 › gửi yêu cầu Liên hệ, nhân viên trả lời, người học thấy câu trả lời (8.0s)
-  ✓  305 [dien-thoai] › tests/e2e/ho-tro.spec.ts:100:1 › Trợ giúp mở từng câu; đánh dấu bài ngữ pháp đã đọc rồi thấy dấu tích ở danh sách (3.1s)
-  ✓  307 [dien-thoai] › tests/e2e/hoc-bai.spec.ts:120:1 › bài tự kiểm: trả lời sai thì chưa đạt, ôn câu sai đúng thì đạt; trang chương hiện Đạt 1/1 (3.5s)
-  ✓  308 [dien-thoai] › tests/e2e/hoc.spec.ts:29:1 › phiên học bằng bàn phím: Space lật, 1–4 chấm, ← xem lại, Esc thoát (2.1s)
-  ✓  306 [dien-thoai] › tests/e2e/hoc-bai.spec.ts:49:1 › Học tiếp vào trình học, đi từng bước tới Xong bài; bước bài tập làm xong thì quay về đúng bước (6.7s)
-  ✓  309 [dien-thoai] › tests/e2e/hoc.spec.ts:56:1 › đi hết một phiên, xem tổng kết, Học tiếp mở phiên mới với từ mới kế tiếp (2.3s)
-  ✓  310 [dien-thoai] › tests/e2e/hoc.spec.ts:73:1 › mục 5: mất mạng sau thẻ 3, chấm tiếp 5 thẻ, tải lại trang, có mạng lại: đủ 8 lượt tới máy chủ, mỗi lượt một lần (3.6s)
-  ✓  311 [dien-thoai] › tests/e2e/hoi-ai.spec.ts:35:1 › trang Hỏi AI: Dịch, Sửa ngữ pháp, Trò chuyện, Bài học AI (8.8s)
-  ✓  312 [dien-thoai] › tests/e2e/hoi-ai.spec.ts:103:1 › AI ở các màn đang có: Tra từ, bài ngữ pháp, Kiểm đáp án, Viết câu, Giải thích từ trong phiên học (8.7s)
-  ✓  313 [dien-thoai] › tests/e2e/khoa-hoc.spec.ts:39:1 › danh sách, lọc tuyến, đánh dấu khối, làm bộ thì khối xong, Học tiếp ở Hôm nay (6.2s)
-  ✓  314 [dien-thoai] › tests/e2e/lo-trinh-hoc.spec.ts:61:1 › chọn trình độ, bản đồ, Học tiếp, đổi trình độ (5.8s)
-  ✓  315 [dien-thoai] › tests/e2e/luyen-tap.spec.ts:46:5 › đọc ngữ pháp, xem bài tập, bảng động từ (sáng): không tràn, không lỗi, WCAG 2.2 AA (7.9s)
-  ✓  316 [dien-thoai] › tests/e2e/luyen-tap.spec.ts:46:5 › đọc ngữ pháp, xem bài tập, bảng động từ (tối): không tràn, không lỗi, WCAG 2.2 AA (8.1s)
-  ✓  317 [dien-thoai] › tests/e2e/luyen-tap.spec.ts:93:1 › làm bài chấm ngay bằng bàn phím: chọn, gõ, câu sai quay lại; tổng kết; kết quả lên máy chủ (2.1s)
-  ✓  318 [dien-thoai] › tests/e2e/luyen-tap.spec.ts:160:1 › làm cả phiếu rồi chấm: Enter sang câu sau, Ctrl+Enter chấm, ghi nhớ (1.9s)
-  ✓  319 [dien-thoai] › tests/e2e/luyen-tap.spec.ts:193:1 › Chia động từ và Điền câu: xem đáp án, câu quay lại, tổng kết (2.6s)
-  -  321 [dien-thoai] › tests/e2e/nhap.spec.ts:30:1 › nhập file mẫu: chạy thử, duyệt, nhập nháp, audio, hoàn tác; trang xem đạt WCAG ở sáng và tối
-  ✓  320 [dien-thoai] › tests/e2e/nghe-khoa-hoc.spec.ts:63:1 › khối Dialog có nút nghe lời thoại (giọng máy), chép chính tả, lời thoại có người nói; bộ câu hỏi Hören có nút nghe (5.1s)
-  ✓  322 [dien-thoai] › tests/e2e/noi-dung.spec.ts:37:5 › thẻ từ danh từ và động từ (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA ở mọi tab (4.7s)
-  ✓  324 [dien-thoai] › tests/e2e/noi-dung.spec.ts:52:1 › thẻ từ: Tab tới dải tab, mũi tên đổi tab; bảng chia động từ (588ms)
-  ✓  325 [dien-thoai] › tests/e2e/noi-dung.spec.ts:61:1 › bấm một chữ trong câu ví dụ thì hiện nghĩa, có link mở thẻ; đạt WCAG khi bảng tra đang mở (1.6s)
-  ✓  323 [dien-thoai] › tests/e2e/noi-dung.spec.ts:37:5 › thẻ từ danh từ và động từ (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA ở mọi tab (4.4s)
-  ✓  326 [dien-thoai] › tests/e2e/noi-dung.spec.ts:78:1 › sao và ghi chú lưu theo tài khoản: tải lại trang vẫn còn, Sổ tay có thẻ; bỏ sao, xoá ghi chú thì hết (3.8s)
-  ✓  328 [dien-thoai] › tests/e2e/noi-dung.spec.ts:139:1 › Chủ đề (đợt 10, 11): /cap-do về /chu-de; chọn nhóm, mở ô chủ đề vừa rồi chủ đề nhỏ; lọc cấp trong chủ đề nằm sau nút Lọc (758ms)
-  ✓  327 [dien-thoai] › tests/e2e/noi-dung.spec.ts:116:1 › tra từ: "zahlen" và "zählen" ra đúng thẻ đứng đầu; gõ không dấu tiếng Việt, tiếng Đức (mục tự kiểm 16) (3.3s)
-  ✓  329 [dien-thoai] › tests/e2e/noi-dung.spec.ts:160:1 › điều hướng (giao diện L): Chủ đề sáng cả khi đang ở Giao tiếp; có Luyện tập, Tra từ; Sổ tay và Cài đặt ở ô Tài khoản (661ms)
-  ✓  331 [dien-thoai] › tests/e2e/phat-am.spec.ts:25:1 › thẻ từ: ghi 2 giây rồi Dừng thì thấy điểm và từng từ; đọc câu ví dụ; Đọc lại (11.9s)
-  ✓  330 [dien-thoai] › tests/e2e/noi-lernweb.spec.ts:64:1 › đọc theo, nói dài, bộ đề nói (13.7s)
-  ✓  332 [dien-thoai] › tests/e2e/pwa.spec.ts:60:5 › cài app và học khi mất mạng › đủ điều kiện cài; mất mạng vẫn mở app và học tiếp chủ đề đã tải; có mạng lại thì gửi lượt chấm (4.5s)
-  ✓  333 [dien-thoai] › tests/e2e/pwa.spec.ts:128:5 › màn mới của PWA ở giao diện tối › ô tải chủ đề, dòng báo mất mạng, phiên học từ chủ đề đã tải, phần cài app: đạt WCAG 2.2 AA (3.9s)
-  ✓  334 [dien-thoai] › tests/e2e/quan-tri.spec.ts:106:5 › trang quản trị (sáng): không lỗi, không tràn ngang, đạt WCAG 2.2 AA (1.3m)
-  ✓  335 [dien-thoai] › tests/e2e/quan-tri.spec.ts:106:5 › trang quản trị (tối): không lỗi, không tràn ngang, đạt WCAG 2.2 AA (1.3m)
-  ✓  337 [dien-thoai] › tests/e2e/tai-khoan-app.spec.ts:8:1 › Cài đặt có phần tài khoản từ API: email, máy này; chọn mục tiêu thì gửi lên tài khoản (2.0s)
-  ✓  338 [dien-thoai] › tests/e2e/tai-khoan-app.spec.ts:35:1 › API trả 401 khi không có phiên đăng nhập, không lộ dữ liệu (45ms)
-  ✓  339 [dien-thoai] › tests/e2e/tai-khoan.spec.ts:17:5 › trang Đăng nhập: đạt WCAG 2.2 AA, không tràn ngang (806ms)
-  ✓  340 [dien-thoai] › tests/e2e/tai-khoan.spec.ts:17:5 › trang Tạo tài khoản: đạt WCAG 2.2 AA, không tràn ngang (643ms)
-  ✓  341 [dien-thoai] › tests/e2e/tai-khoan.spec.ts:17:5 › trang Quên mật khẩu: đạt WCAG 2.2 AA, không tràn ngang (590ms)
-  ✓  342 [dien-thoai] › tests/e2e/tai-khoan.spec.ts:28:1 › đăng ký xong thì tới trang Xác minh email: đạt WCAG 2.2 AA, không tràn ngang (1.1s)
-  ✓  336 [dien-thoai] › tests/e2e/quan-tri.spec.ts:140:1 › Bài đọc: nút Hướng dẫn cho AI tải file .md; Nhập JSON chỉ kiểm báo số mục sẽ tạo (6.0s)
-  ✓  343 [dien-thoai] › tests/e2e/tai-khoan.spec.ts:43:1 › chưa đăng nhập mà mở app học thì về trang đăng nhập (233ms)
-  ✓  344 [dien-thoai] › tests/e2e/tai-khoan.spec.ts:48:1 › sai mật khẩu thì báo lỗi ngay dưới ô email, giữ email đã gõ (668ms)
-  ✓  346 [dien-thoai] › tests/e2e/tieng-anh.spec.ts:94:1 › trang đăng nhập: cookie ngon_ngu=en thì tiếng Anh; bấm "Tiếng Việt" thì đổi sang tiếng Việt và ghi cookie (701ms)
-  ✓  347 [dien-thoai] › tests/e2e/trang-chu.spec.ts:16:5 › trang chủ (vi) (782ms)
-  ✓  348 [dien-thoai] › tests/e2e/trang-chu.spec.ts:16:5 › trang chủ (en) (806ms)
-  ✓  345 [dien-thoai] › tests/e2e/tieng-anh.spec.ts:49:1 › tài khoản tiếng Anh: Hôm nay, Chủ đề, bài ngữ pháp, Bài tập, Cài đặt bằng tiếng Anh (8.0s)
-  ✓  349 [dien-thoai] › tests/e2e/tu-nghe-doc.spec.ts:50:1 › lời thoại "Im Café": ba câu; → đổi câu đang chọn; Space phát rồi dừng; R bật lặp, S bật chậm (6.8s)
-  ✓  350 [dien-thoai] › tests/e2e/tu-nghe-doc.spec.ts:86:1 › Chép chính tả "Im Café": có danh sách phím tắt và link lời thoại; gõ sai, Enter, Esc thì ô trống để gõ lại (2.1s)
-  ✓  352 [dien-thoai] › tests/e2e/tu-nghe-doc.spec.ts:142:1 › Quiz chủ đề số đếm: trả lời thẻ có lời giải thích thì khung đáp án mở sẵn và hiện lời giải thích (2.2s)
-  ✓  351 [dien-thoai] › tests/e2e/tu-nghe-doc.spec.ts:110:1 › bài đọc "Ein Tag im Park": trả lời bốn loại (đổi thứ tự bằng nút, điền từ), nộp, đúng 4/4 (5.1s)
-  ✓  354 [dien-thoai] › tests/e2e/tuan6.spec.ts:27:1 › tra từ và thẻ từ mở rộng: gợi ý, dạng động từ, sắc thái, lọc theo tiến độ (6.3s)
-  ✓  353 [dien-thoai] › tests/e2e/tuan5.spec.ts:30:1 › trợ năng, lịch học, tạm ngưng, sổ tay câu sai (13.7s)
-  ✓  356 [dien-thoai] › tests/e2e/tuan8.spec.ts:27:1 › chưa đồng ý điều khoản: Hôm nay có dải mời, đồng ý xong thì mất, tải lại không hiện lại (2.4s)
-  ✓  355 [dien-thoai] › tests/e2e/tuan7.spec.ts:27:1 › mục tiêu ngày, nhắc học, thành tích, chuỗi và huy hiệu (12.3s)
-  ✓  357 [dien-thoai] › tests/e2e/tuan8.spec.ts:41:1 › tải dữ liệu của tôi rồi xin xoá tài khoản; đăng nhập lại thì báo đang chờ xoá (5.8s)
-  ✓  358 [dien-thoai] › tests/e2e/tuan8.spec.ts:74:1 › đăng ký thiếu ô đồng ý thì bị chặn; hai trang pháp lý mở được và đạt WCAG; chưa có mã Google thì không có nút (2.8s)
-  ✓  359 [dien-thoai] › tests/e2e/tuan9.spec.ts:64:1 › tải chương "Danh từ & mạo từ" rồi mất mạng: đọc được bài, làm được bộ bài từ bản đã tải (2.3s)
-  ✓  361 [dien-thoai] › tests/e2e/tuan9.spec.ts:108:1 › đánh sao lúc mất mạng: giữ sao, không báo lỗi; có mạng lại thì máy chủ có sao (2.2s)
-  ✓  362 [dien-thoai] › tests/e2e/tuan9.spec.ts:137:1 › lỗi trong trang hiện ở Sổ lỗi của nhân viên thử (1.7s)
-  ✓  360 [dien-thoai] › tests/e2e/tuan9.spec.ts:86:1 › học một phiên lúc có mạng: chủ đề tự tải; mất mạng vẫn lập được phiên (chưa bấm Tải); Cài đặt đạt WCAG (5.2s)
-  ✓  364 [dien-thoai] › tests/e2e/xep-trinh-do.spec.ts:68:1 › từ màn chọn trình độ làm bài kiểm tra, được gợi ý A1, bắt đầu ở A1 thì lưu trình độ và về bản đồ (2.8s)
-  ✓  363 [dien-thoai] › tests/e2e/viet-lernweb.spec.ts:38:1 › đề viết nhập: danh sách, biểu mẫu chấm ngay, viết lại câu tự kiểm (7.8s)
+eader name='/tmp/tmpwpy5yvg7/icons/icon-512.png'>
+  sizes = {p.name: Image.open(p).size for p in (Path(d) / "icons").iterdir()}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/design/test_icons.py:21: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpwpy5yvg7/icons/icon-maskable-512.png'>
+  sizes = {p.name: Image.open(p).size for p in (Path(d) / "icons").iterdir()}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/design/test_icons.py:21: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpwpy5yvg7/icons/icon-192.png'>
+  sizes = {p.name: Image.open(p).size for p in (Path(d) / "icons").iterdir()}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.14/unittest/case.py:615: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpwpy5yvg7/favicon.ico'>
+  result = method()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..
+----------------------------------------------------------------------
+Ran 6 tests in 0.797s
 
-  1 skipped
-  363 passed (12.5m)
-✔ Playwright: font, bố cục, đăng nhập, app học (bàn phím, axe WCAG 2.2 AA, sáng/tối) trên máy tính, điện thoại
+OK
+✔ Test sinh icon app (cả trường hợp lỗi)
 ::endgroup::
+::group::Database cho test trình duyệt (migrate, dữ liệu khởi tạo, tài khoản người học thử, nội dung mẫu, bật lịch FSRS, hai ảnh mỗi ngày mẫu, khoá học, bài đọc, đề viết, đề nói và bài nghe Đức–Anh mẫu (giọng máy, không file))
 
-KẾT QUẢ: 11/11 bước đạt
+   INFO  Preparing database.  
+
+  Creating migration table ....................................... 6.81ms DONE
+
+   INFO  Running migrations.  
+
+  2026_11_25_000001_create_identity_tables ..................... 204.83ms DONE
+  2026_11_25_000002_create_content_tables ...................... 416.09ms DONE
+  2026_11_25_000003_create_learning_tables ..................... 166.57ms DONE
+  2026_11_25_000004_create_ai_tables ........................... 124.33ms DONE
+  2026_11_25_000005_create_billing_tables ...................... 239.91ms DONE
+  2026_11_25_000006_create_engagement_tables .................... 73.93ms DONE
+  2026_11_25_000007_create_support_config_tables ............... 133.92ms DONE
+  2026_11_25_000008_create_classroom_tables .................... 102.68ms DONE
+  2026_11_25_000009_create_framework_tables ..................... 84.04ms DONE
+  2026_11_27_000001_add_base_lang_to_grammar_lessons_and_exercise_sets  42.58ms DONE
+  2026_11_27_000002_add_group_name_and_extra_to_exercises ........ 9.17ms DONE
+  2026_11_27_000003_mark_lernbuch_sources_allowed ................ 0.82ms DONE
+  2026_11_27_000004_change_exercises_sig_to_utf8mb4_bin .......... 8.77ms DONE
+  2026_11_27_000005_add_no_coin_reason_to_review_logs ............ 7.44ms DONE
+  2026_11_27_000006_add_exercise_progress_columns ............... 21.24ms DONE
+  2026_11_29_000001_ai_prompt_ban_2 .............................. 1.62ms DONE
+  2026_11_30_000001_trang_tro_giup_mau ........................... 2.74ms DONE
+  2026_12_01_000001_nhap_noi_dung ............................... 86.82ms DONE
+  2026_12_08_000001_g3_ngu_phap_bai_tap ......................... 66.74ms DONE
+  2026_12_09_000001_quan_tri_cao_nhat_cho_tai_khoan_cu   Quản trị cao nhất: đã gán cho 0 tài khoản nhân viên chưa có vai trò.
+........... 9.21ms DONE
+  2026_12_15_000001_faq_tieng_anh ................................ 0.76ms DONE
+  2026_12_22_000001_ban_dich_noi_dung ........................... 30.11ms DONE
+  2026_12_29_000001_tam_ngung_va_cau_sai ......................... 6.97ms DONE
+  2027_01_05_000001_nhac_hoc ..................................... 3.98ms DONE
+  2027_01_12_000001_so_loi ...................................... 18.19ms DONE
+  2027_01_19_000001_bai_nghe .................................... 65.93ms DONE
+  2027_02_02_000001_phu_de_video ................................ 22.90ms DONE
+  2027_02_09_000001_prompt_rut_tu ................................ 0.92ms DONE
+  2027_02_16_000001_bai_doc ..................................... 61.40ms DONE
+  2027_02_23_000001_bai_viet .................................... 47.13ms DONE
+  2027_02_23_000002_prompt_cham_viet ............................. 0.79ms DONE
+  2027_03_02_000001_bai_noi ..................................... 47.97ms DONE
+  2027_03_02_000002_prompt_cham_noi .............................. 0.75ms DONE
+  2027_03_09_000001_de_luyen .................................... 84.09ms DONE
+  2027_03_16_000001_lo_trinh .................................... 49.26ms DONE
+  2027_03_23_000001_goi_noi_dung ................................ 20.84ms DONE
+  2027_03_30_000001_nhac_gia_han ................................. 3.73ms DONE
+  2027_04_06_000001_dang_cau_hoi_giai_thich ...................... 9.18ms DONE
+  2027_04_13_000001_anh_moi_ngay ................................ 47.23ms DONE
+  2027_04_20_000001_khoa_hoc_chuong ............................ 107.82ms DONE
+  2027_04_27_000001_tien_do_khoi ................................ 13.08ms DONE
+  2027_05_04_000001_doc_lernweb ................................. 35.61ms DONE
+  2027_05_11_000001_viet_lernweb ................................ 50.53ms DONE
+  2027_05_18_000001_noi_lernweb ................................ 138.28ms DONE
+  2027_05_25_000001_de_luyen_chung_chi .......................... 29.56ms DONE
+  2027_06_01_000001_bai_nghe_khoa_hoc ........................... 33.70ms DONE
+  2027_06_08_000001_bai_nghe_giong_may ........................... 3.33ms DONE
+  2027_06_15_000001_ten_huy_hieu_leo_nui ......................... 3.43ms DONE
+  2027_06_22_000001_chuong_mo_voi_goi_free ....................... 4.37ms DONE
+
+
+   INFO  Seeding database.  
+
+
+   INFO  Seeding database.  
+
+  Database\Seeders\NguoiHocThuSeeder ................................. RUNNING  
+  Database\Seeders\NguoiHocThuSeeder .......................... 24,509 ms DONE  
+
+
+   INFO  Seeding database.  
+
+  Database\Seeders\NoiDungThuSeeder .................................. RUNNING  
+  Database\Seeders\NoiDungThuSeeder .............................. 172 ms DONE  
+
+Lịch đang dùng: 6 mức
+Tiến độ: 8 dòng, 8 thẻ đã học
+  mức 1: 4 thẻ cần chuyển
+  mức 2: 2 thẻ cần chuyển
+  mức 3: 0 thẻ cần chuyển
+  mức 4: 0 thẻ cần chuyển
+  mức 5: 2 thẻ cần chuyển
+Cần chuyển: 8 thẻ của 4 người
++------------------------------+-------------+-------------+
+| Số                           | Trước       | Sau         |
++------------------------------+-------------+-------------+
+| card_progress: số dòng       | 8           | 8           |
+| card_progress: tổng mức      | 18          | 18          |
+| card_progress: tổng hạn ôn   | 14386870376 | 14386870376 |
+| card_progress: tổng lượt     | 26          | 26          |
+| card_progress: tổng lần quên | 0           | 0           |
+| thẻ đến hạn                  | 6           | 6           |
+| review_logs: số dòng         | 0           | 0           |
+| review_logs: mã cuối         | 0           | 0           |
++------------------------------+-------------+-------------+
+Đã chuyển 8 thẻ của 4 người. Lịch ôn: FSRS-6 từ 20/12/2026 21:06 (giờ Việt Nam).
++---------------+---------+---------+
+| Mã            | Kết quả | Ghi chú |
++---------------+---------+---------+
+| thu-cay-suong | tạo mới |         |
+| thu-mat-troi  | tạo mới |         |
++---------------+---------+---------+
+Tạo mới 2, cập nhật 0, bỏ qua 0. Kho ảnh dùng 0.1 trên 200 MB.
+Gói khoa-hoc: tests/fixtures/lernweb/raw_v7
+Đọc được: chuong 2 · cap A1 2 · bai_ngu_phap 3 · phan 10 · khoi goals 1 · khoi vocab 1 · khoi dialog 1 · khoi grammar 3 · khoi exercises 6 · bo 10 · bo_co_ngu_canh 1 · bo_co_loi_thoai 1 · cau mc 12 · cau_tu_cham 4 · cau fill 7 · cau order 2 · cau open 4 · khoi text 1 · khoi reading 1 · khoi listening 1 · khoi script 1 · khoi writing 1 · khoi speaking 1 · cau_khong_con_trong_file 0
+Nguồn: lernweb-kurs (vừa tạo, quyền dùng allowed)
+Cảnh báo: Chưa có chủ đề từ vựng Lernweb: chạy gói tu-vung trước rồi chạy lại gói này để nối chương với từ vựng.
+Đã ghi vào database:
+  Khoá học: mới 1, sửa 0, giữ nguyên 0
+  Chương ngữ pháp: mới 2, sửa 0, giữ nguyên 0
+  Chương khoá học: mới 2, sửa 0, giữ nguyên 0
+  Bài ngữ pháp: mới 3, sửa 0, giữ nguyên 0
+  Phần: mới 10, sửa 0, giữ nguyên 0
+  Bộ bài: mới 10, sửa 0, giữ nguyên 0
+  Câu bài tập: mới 25, sửa 0, giữ nguyên 0
+  Khối: mới 18, sửa 0, giữ nguyên 0
+Gói doc: tests/fixtures/lernweb/lesen/lesen.json
+Đọc được: bai 2 · cap A1 1 · muc_tu 7 · muc_tu_co_dinh_nghia 1 · cau tfn 4 · cau_tu_vung 2 · cau choice 3 · cau order 2 · cau match 1 · cau gap 2 · cau open 2 · cap B1 1 · cau_khong_con_trong_file 0
+Nguồn: lernweb-lesen (vừa tạo, quyền dùng allowed)
+Đã ghi vào database:
+  Bài đọc: mới 2, sửa 0, giữ nguyên 0
+  Câu hỏi đọc: mới 14, sửa 0, giữ nguyên 0
+Gói viet: tests/fixtures/lernweb/schreiben/Lernweb_Schreiben_A1-C2_v4.json
+Đọc được: bang_tieu_chi 4 · de 4 · de free 2 · cap A1 3 · cap B1 1 · de form 1 · de rewrite 1 · bo_dich 2 · cau_dich 6 · dap_an_dich 12 · de_luyen 2 · de_luyen A1 1 · phan_de_luyen 3 · de_luyen B1 1 · cau_khong_con_trong_file 0
+Nguồn: lernweb-schreiben (vừa tạo, quyền dùng allowed)
+Đã ghi vào database:
+  Bảng tiêu chí: mới 4, sửa 0, giữ nguyên 0
+  Đề viết: mới 4, sửa 0, giữ nguyên 0
+  Bộ dịch: mới 2, sửa 0, giữ nguyên 0
+  Câu dịch: mới 6, sửa 0, giữ nguyên 0
+  Đề luyện: mới 2, sửa 0, giữ nguyên 0
+  Phần của đề luyện: mới 3, sửa 0, giữ nguyên 0
+Gói noi: tests/fixtures/lernweb/sprechen
+Đọc được: cau 8 · cau A1 5 · cau B1 3 · nhom_cau 3 · bang_tieu_chi 2 · de_dai 2 · de_dai A1 1 · de_dai B1 1 · bo_de 2 · phan 6 · khoi_de 14 · muc_de 23 · khoi_mau 25 · luot_thoai 14 · cap_hoi_dap 9 · bang_thi_noi 2 · dong_diem_thi_noi 8 · bo_de_co_bang 2 · khong_con_trong_file 0
+Nguồn: lernweb-sprechen (vừa tạo, quyền dùng allowed)
+Đã ghi vào database:
+  Bảng tiêu chí: mới 2, sửa 0, giữ nguyên 0
+  Bảng điểm thi nói: mới 2, sửa 0, giữ nguyên 0
+  Bộ đề nói: mới 2, sửa 0, giữ nguyên 0
+  Phần của bộ đề nói: mới 6, sửa 0, giữ nguyên 0
+  Đề nói dài: mới 2, sửa 0, giữ nguyên 0
+  Câu đọc theo: mới 8, sửa 0, giữ nguyên 0
+Gói nghe: tests/fixtures/lernweb (không đọc: gói nghe đọc khối khoá học trong database)
+Đọc được: bai_nghe 2 · bai_nghe dialog 1 · bai_nghe A1 2 · luot_loi 2 · luot_tach 0 · cau_nghe 2 · bai_nghe script 1 · nguoi_noi 2 · bo_noi_bai_nghe 1 · khoi_noi_bai_nghe 2
+Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
+Cảnh báo: Bài nghe đọc bằng giọng có sẵn của máy người học cho tới khi có file âm thanh.
+Đã ghi vào database:
+  Bài nghe (nháp tới khi có âm thanh): mới 2, sửa 0, giữ nguyên 0
+  Câu bài nghe: mới 2, sửa 0, giữ nguyên 0
+  Khối nối bài nghe: mới 0, sửa 2, giữ nguyên 0
+  Bộ câu hỏi nối bài nghe: mới 0, sửa 1, giữ nguyên 0
+✔ Database cho test trình duyệt (migrate, dữ liệu khởi tạo, tài khoản người học thử, nội dung mẫu, bật lịch FSRS, hai ảnh mỗi ngày mẫu, khoá học, bài đọc, đề viết, đề nói và bài nghe Đức–Anh mẫu (giọng máy, không file))
+::endgroup::
+::group::Playwright: font, bố cục, đăng nhập, app học (bàn phím, axe WCAG 2.2 AA, sáng/tối) trên máy tính, điện thoại
+
+Running 364 tests using 2 workers
+
+  ✓    1 [dang-nhap] › tests/e2e/dang-nhap.setup.ts:4:1 › đăng nhập bằng tài khoản người học thử (2.3s)
+  ✓    2 [dang-nhap] › tests/e2e/dang-nhap.setup.ts:15:1 › đăng nhập trang quản trị bằng nhân viên thử (2.8s)
+  ✓    4 [may-tinh] › tests/e2e/ai.spec.ts:86:1 › chưa đủ 18 tuổi: thấy câu giải thích; tải lại thì thẻ từ không còn tab Hỏi AI (5.2s)
+  ✓    5 [may-tinh] › tests/e2e/anh-app.spec.ts:26:5 › chụp ảnh app chu-de (968ms)
+  ✓    6 [may-tinh] › tests/e2e/anh-app.spec.ts:26:5 › chụp ảnh app giao-tiep (614ms)
+  ✓    7 [may-tinh] › tests/e2e/anh-app.spec.ts:26:5 › chụp ảnh app trang-chu-de (580ms)
+  ✓    8 [may-tinh] › tests/e2e/anh-app.spec.ts:26:5 › chụp ảnh app tra-tu (532ms)
+  ✓    9 [may-tinh] › tests/e2e/anh-app.spec.ts:26:5 › chụp ảnh app so-tay (624ms)
+  ✓    3 [may-tinh] › tests/e2e/ai.spec.ts:52:1 › khai ngày sinh, đồng ý, Giải thích từ; hỏi lại sau khi tải lại trang thì lấy từ cache, không trừ lượt (9.2s)
+  ✓   10 [may-tinh] › tests/e2e/anh-app.spec.ts:33:5 › chụp ảnh app thẻ từ (light) (979ms)
+  ✓   11 [may-tinh] › tests/e2e/anh-app.spec.ts:33:5 › chụp ảnh app thẻ từ (dark) (1.2s)
+  ✓   12 [may-tinh] › tests/e2e/anh-app.spec.ts:44:1 › chụp ảnh app thẻ từ động từ, tab Ngữ pháp (917ms)
+  ✓   13 [may-tinh] › tests/e2e/anh.spec.ts:15:5 › chụp ảnh trang-chao (553ms)
+  ✓   14 [may-tinh] › tests/e2e/anh.spec.ts:15:5 › chụp ảnh quan-tri-dang-nhap (608ms)
+  ✓   15 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Hôm nay (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.4s)
+  ✓   16 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Học (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.3s)
+  ✓   17 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Học: Flashcard (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.2s)
+  ✓   18 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Học: Quiz (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.3s)
+  ✓   19 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Học: Listening (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.4s)
+  ✓   20 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Học: Typing (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.4s)
+  ✓   21 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Học: Ghép cặp (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.3s)
+  ✓   22 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Học: Hỗn hợp (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.3s)
+  ✓   23 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Học: Đặt câu (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.3s)
+  ✓   24 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Chủ đề (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.3s)
+  ✓   25 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Giao tiếp (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.3s)
+  ✓   26 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Trang chủ đề (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.4s)
+  ✓   27 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Tra từ (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.4s)
+  ✓   28 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Tra từ, lịch sử (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.2s)
+  ✓   29 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Sổ tay (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.2s)
+  ✓   30 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Cài đặt (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (2.1s)
+  ✓   31 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Ngữ pháp (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.4s)
+  ✓   32 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Bài ngữ pháp (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.4s)
+  ✓   33 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Bài tập (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.4s)
+  ✓   34 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Bài tập (danh sách bộ) (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.3s)
+  ✓   35 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Bài tập, Ôn tập (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.4s)
+  ✓   36 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Số nhiều (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.3s)
+  ✓   37 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Bảng động từ (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.4s)
+  ✓   38 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Không tìm thấy (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.2s)
+  ✓   39 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Chủ đề không có (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.2s)
+  ✓   40 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Hôm nay (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.4s)
+  ✓   41 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Học (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.2s)
+  ✓   42 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Học: Flashcard (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.3s)
+  ✓   43 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Học: Quiz (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.3s)
+  ✓   44 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Học: Listening (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.4s)
+  ✓   45 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Học: Typing (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.4s)
+  ✓   46 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Học: Ghép cặp (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.3s)
+  ✓   47 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Học: Hỗn hợp (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.2s)
+  ✓   48 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Học: Đặt câu (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.2s)
+  ✓   49 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Chủ đề (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.7s)
+  ✓   50 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Giao tiếp (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.2s)
+  ✓   51 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Trang chủ đề (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.4s)
+  ✓   52 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Tra từ (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.3s)
+  ✓   53 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Tra từ, lịch sử (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.3s)
+  ✓   54 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Sổ tay (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.2s)
+  ✓   56 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Ngữ pháp (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.4s)
+  ✓   55 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Cài đặt (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (2.2s)
+  ✓   57 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Bài ngữ pháp (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.3s)
+  ✓   58 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Bài tập (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.3s)
+  ✓   59 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Bài tập (danh sách bộ) (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.3s)
+  ✓   60 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Bài tập, Ôn tập (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.3s)
+  ✓   61 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Số nhiều (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.3s)
+  ✓   62 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Bảng động từ (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.3s)
+  ✓   63 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Không tìm thấy (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.1s)
+  ✓   64 [may-tinh] › tests/e2e/app.spec.ts:68:9 › Chủ đề không có (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA (1.2s)
+  ✓   66 [may-tinh] › tests/e2e/app.spec.ts:103:1 › font của app học đã nạp: Wix Madefor Display cho tiêu đề, Wix Madefor Text cho chữ (505ms)
+  ✓   67 [may-tinh] › tests/e2e/app.spec.ts:116:1 › giao diện tối lưu lại sau khi tải lại trang (756ms)
+  ✓   65 [may-tinh] › tests/e2e/app.spec.ts:83:1 › trang chủ đề: phím / vào ô tìm, máy chủ lọc khi ngừng gõ (không dấu vẫn ra), che cột rồi chạm để xem, sang trang 2 (3.3s)
+  ✓   69 [may-tinh] › tests/e2e/ban-phim-g2.spec.ts:76:1 › chỉ bàn phím: báo lỗi một thẻ, gửi yêu cầu Liên hệ (3.7s)
+  ✓   68 [may-tinh] › tests/e2e/ban-phim-g2.spec.ts:29:1 › chỉ bàn phím: Dịch, đổi tab, Giải thích từ trên thẻ, chấm phát âm (8.0s)
+  ✓   71 [may-tinh] › tests/e2e/bao-mat.spec.ts:54:5 › trang công khai › trang chủ, đăng nhập, quyền riêng tư không vi phạm CSP (3.8s)
+  ✓   72 [may-tinh] › tests/e2e/che-do.spec.ts:162:1 › Flashcard: Space lật, 1–4 chấm, P, S, E nghe, ← → xem lại, Esc thoát (2.9s)
+  ✓   73 [may-tinh] › tests/e2e/che-do.spec.ts:245:1 › Quiz: phím 1–4 chọn, Enter và Space đi tiếp, P và S nghe; chọn sai thì câu quay lại sau 3 câu (3.6s)
+  ✓   70 [may-tinh] › tests/e2e/bao-mat.spec.ts:41:1 › mười một màn của app học không vi phạm CSP (16.0s)
+  ✓   74 [may-tinh] › tests/e2e/che-do.spec.ts:286:1 › Listening: đọc từ khi câu hiện; đang gõ thì Alt+P, Alt+S nghe lại, P là chữ p; gợi ý nghĩa là Khó; gõ sai thì câu quay lại (3.2s)
+  ✓   75 [may-tinh] › tests/e2e/che-do.spec.ts:338:1 › Typing: chưa trả lời thì không nghe được, trả lời rồi P, S nghe; nút ä; thiếu mạo từ, gợi ý chữ đầu là Khó; gõ sai thì câu quay lại (4.0s)
+  ✓   76 [may-tinh] › tests/e2e/che-do.spec.ts:407:1 › Ghép cặp: Enter chọn ô, P và S nghe từ vừa chọn; nối sai thì báo, thẻ đó chỉ được Khó; 10 thẻ thành 2 vòng 5 cặp (6.4s)
+  ✓   77 [may-tinh] › tests/e2e/che-do.spec.ts:452:1 › Hỗn hợp: thẻ mới có câu ví dụ thành Đặt câu, thẻ khác thành Quiz; xem đáp án là sai, câu quay lại (3.4s)
+  ✓   79 [may-tinh] › tests/e2e/chu.spec.ts:74:1 › mọi mẫu chữ hiện đúng font, đủ dấu tiếng Việt và ä ö ü ß ẞ (988ms)
+  ✓   80 [may-tinh] › tests/e2e/chu.spec.ts:80:1 › trang chào dùng Wix Madefor Display cho tiêu đề, Wix Madefor Text cho chữ (380ms)
+  ✓   81 [may-tinh] › tests/e2e/chu.spec.ts:86:1 › trang chào và trang kiểm chữ không tràn ngang (543ms)
+  ✓   82 [may-tinh] › tests/e2e/chu.spec.ts:94:1 › thiếu file font: phép kiểm báo lỗi, chữ vẫn đọc được bằng font dự phòng (416ms)
+  ✓   78 [may-tinh] › tests/e2e/che-do.spec.ts:508:1 › Đặt câu: P và S nghe câu; sai thứ tự thì thử lại, Backspace bỏ chữ cuối, sửa rồi đúng là Khó; Enter kiểm tra và đi tiếp (3.8s)
+  ✓   83 [may-tinh] › tests/e2e/cong-mo-ban.spec.ts:53:1 › bảng giá công khai hai tiếng: bảng 12 hàng, giá 99.000 đ, link vào app; đạt axe, không tràn ngang (2.0s)
+  ✓   84 [may-tinh] › tests/e2e/cong-mo-ban.spec.ts:71:1 › dải báo trước ở Hôm nay: có ngày, link Xem gói; Đóng rồi tải lại vẫn đóng; màn Gói có câu beta có ngày và câu đồng ý mua (5.2s)
+  ✓   85 [may-tinh] › tests/e2e/de-luyen-chung-chi.spec.ts:70:1 › đề luyện Viết A1 theo chứng chỉ: điểm thô, quy đổi, không kết luận đạt (6.3s)
+  ✓   86 [may-tinh] › tests/e2e/de-luyen-chung-chi.spec.ts:141:1 › bộ đề nói "Arbeit": tự chấm ba phần và cả bài ra quy đổi 75/100; danh sách hiện điểm tự chấm (6.7s)
+  ✓   87 [may-tinh] › tests/e2e/doc-lernweb.spec.ts:38:1 › bài đọc nhập: mục tiêu, bảng từ, sáu dạng câu, nộp, xem trong bài, câu mở (7.8s)
+  ✓   88 [may-tinh] › tests/e2e/g4-tuan2.spec.ts:76:1 › thật, công tắc bật: Cài đặt có phần Gói ghi beta → màn Gói có câu beta và bảng 12 hàng; danh sách Đọc không có dấu khoá (3.5s)
+  ✓   89 [may-tinh] › tests/e2e/g4-tuan2.spec.ts:96:1 › thay câu trả lời, gói Free: dấu khoá ở Đọc → khối "thuộc gói Premium" → màn Gói có dòng đầu; Chủ đề: Listening khoá, không có nút tải (5.2s)
+  ✓   90 [may-tinh] › tests/e2e/g4-tuan3.spec.ts:51:1 › Gói → Mua gói 1 tháng → màn Đơn có QR → webhook SePay → tự đổi sang Đã thanh toán; gửi lại không đổi gì (8.1s)
+  ✓   91 [may-tinh] › tests/e2e/g4-tuan4.spec.ts:51:1 › Gói → mã sai báo lỗi → nhập thu10 → Mua → Đơn có giảm 89.100 đ → webhook → Đã thanh toán → Đơn của tôi (9.3s)
+  ✓   92 [may-tinh] › tests/e2e/g5-tuan1.spec.ts:57:1 › tạo bộ, thêm "das Brot", viết thẻ; tải bộ rồi mất mạng vẫn học được; có mạng học bộ, về trang bộ (6.7s)
+  ✓   93 [may-tinh] › tests/e2e/g5-tuan2.spec.ts:49:1 › sitemap → trang từ, mục lục, bài hiện đủ và bài chỉ phần mở đầu, đổi tiếng, nút vào app (6.1s)
+  ✓   94 [may-tinh] › tests/e2e/g5-tuan3.spec.ts:55:1 › vào Nghe từ Bài tập; chép "Im Café" bằng bàn phím, luyện lại; YouTube giả nhận seekTo; thêm rồi xoá đường dẫn riêng (7.6s)
+  ✓   95 [may-tinh] › tests/e2e/g5-tuan4.spec.ts:49:1 › Tải subtitle điền ô lời thoại bằng câu đã ghép; hướng dẫn tự lấy; lưu rồi chép được 6 câu; xoá đường dẫn (4.3s)
+  ✓   96 [may-tinh] › tests/e2e/g5-tuan4.spec.ts:89:1 › video không có subtitle: nhờ AI chép điền ô lời thoại; rút từ vựng bằng AI từ "Im Café" rồi lưu vào bộ mới (5.0s)
+  ✓   97 [may-tinh] › tests/e2e/g5-tuan5.spec.ts:52:1 › vào Bài đọc từ Bài tập; lọc Tin; đọc "Im Supermarkt", tra chữ và đánh sao, trả lời bằng bàn phím, đã đọc; tin có link bài gốc (7.0s)
+  ✓   98 [may-tinh] › tests/e2e/g5-tuan6.spec.ts:43:1 › vào Bài viết từ Bài tập; lọc A2; nộp bằng Ctrl+Enter, sửa rồi nộp lại, so sánh hai lần; nháp và lịch sử (7.0s)
+  ✓   99 [may-tinh] › tests/e2e/g5-tuan7.spec.ts:40:1 › vào Bài nói từ Bài tập; nói 2 giây rồi nộp bằng bàn phím; nói lại 5 giây; xem lại lượt 1; danh sách có 2 lượt (13.5s)
+  ✓  100 [may-tinh] › tests/e2e/g5-tuan8.spec.ts:53:1 › Bài tập → Đề luyện → làm bốn phần ở các màn đã có → nộp đề bằng bàn phím → kết quả 82%, Đạt; danh sách và Hôm nay (13.3s)
+  ✓  102 [may-tinh] › tests/e2e/giao-dien-l.spec.ts:55:1 › phông Wix Madefor cho chữ tiếng Việt, tiếng Đức và tiêu đề; mũi tên (không có trong phông) vẫn hiện (369ms)
+  ✓  101 [may-tinh] › tests/e2e/g5-tuan9.spec.ts:47:1 › Hôm nay → module → đánh dấu đã đọc hai mục → phần trăm tăng → bản đồ, bảng kỹ năng, đổi nhánh (6.2s)
+  ✓  103 [may-tinh] › tests/e2e/giao-dien-l.spec.ts:102:5 › app học ở giao diện L (sáng): Hôm nay, Chủ đề, thẻ từ, Cài đặt không tràn ngang, đạt WCAG 2.2 AA (7.5s)
+  ✓  105 [may-tinh] › tests/e2e/giao-dien-l.spec.ts:154:1 › trang chủ và trang đăng nhập ở giao diện L: không tràn ngang, đạt WCAG 2.2 AA (2.1s)
+  ✓  106 [may-tinh] › tests/e2e/giao-dien-l.spec.ts:171:1 › đợt 9: chỉ còn giao diện L; màu nền là màu giấy L kể cả khi bỏ thuộc tính data-skin; đường xem thử đã bỏ (640ms)
+  ✓  104 [may-tinh] › tests/e2e/giao-dien-l.spec.ts:102:5 › app học ở giao diện L (tối): Hôm nay, Chủ đề, thẻ từ, Cài đặt không tràn ngang, đạt WCAG 2.2 AA (7.5s)
+  ✓  107 [may-tinh] › tests/e2e/giao-dien-l.spec.ts:195:5 › khung L (sang): máy tính có 5 mục và ô Tài khoản dùng bằng bàn phím; điện thoại có thanh dưới 5 mục (1.7s)
+  ✓  108 [may-tinh] › tests/e2e/giao-dien-l.spec.ts:195:5 › khung L (toi): máy tính có 5 mục và ô Tài khoản dùng bằng bàn phím; điện thoại có thanh dưới 5 mục (1.8s)
+  ✓  109 [may-tinh] › tests/e2e/giao-dien-l.spec.ts:245:1 › trang chủ L: tiêu đề mới, không tràn ngang ở 320px, nút chính màu nhấn khác nút trên thanh nổi (1.1s)
+  ✓  110 [may-tinh] › tests/e2e/giao-dien-l.spec.ts:264:1 › trang chủ L: ảnh của ngày tải được, có danh sách từ tiếng Đức, đạt WCAG, không tràn ở 320px (1.6s)
+  ✓  112 [may-tinh] › tests/e2e/giao-dien-l.spec.ts:336:5 › phiên học L (sang): Flashcard trước và sau khi lật, Quiz; đạt WCAG, không tràn ở 320px (3.4s)
+  ✓  111 [may-tinh] › tests/e2e/giao-dien-l.spec.ts:279:1 › Hôm nay L: ảnh của ngày, phiếu từ, màn Ảnh hôm nay, học các từ, Tiến độ; đạt WCAG, không tràn ở 320px (5.7s)
+  ✓  113 [may-tinh] › tests/e2e/giao-dien-l.spec.ts:336:5 › phiên học L (toi): Flashcard trước và sau khi lật, Quiz; đạt WCAG, không tràn ở 320px (3.5s)
+  ✓  114 [may-tinh] › tests/e2e/giao-dien-l.spec.ts:368:1 › Thẻ từ, Cài đặt (mục lục), Chủ đề ở giao diện L: đạt WCAG, không tràn ở 320px (5.9s)
+  ✓  115 [may-tinh] › tests/e2e/giao-dien-l.spec.ts:395:1 › trang chủ đề, Tra từ, Sổ tay ở giao diện L: đạt WCAG, không tràn ở 320px (5.3s)
+  ✓  116 [may-tinh] › tests/e2e/giao-dien-l.spec.ts:424:1 › Tiến độ L: đường lên đỉnh, phiếu chặng có ảnh; đạt WCAG, không tràn ở 320px (5.2s)
+  ✓  118 [may-tinh] › tests/e2e/giao-dien-l.spec.ts:495:1 › Gói, Lộ trình L ở 320px; khối gập có mũi tên; đạt WCAG, không tràn (4.8s)
+  ✓  117 [may-tinh] › tests/e2e/giao-dien-l.spec.ts:451:1 › Luyện tập L: lưới ô ảnh; thư viện Đọc, Viết, Nói, Đề luyện, Nghe đạt WCAG, không tràn ở 320px (10.6s)
+  ✓  119 [may-tinh] › tests/e2e/giao-dien-l.spec.ts:529:5 › bảng điểm L, tài khoản có AI › Viết, Nói: bảng điểm xếp lại ở 320px; đạt WCAG, không tràn (7.8s)
+  ✓  121 [may-tinh] › tests/e2e/giao-dien-l.spec.ts:595:5 › trang công khai ở giao diện L › trang lỗi 404 ở giao diện L: sáng và tối, đạt WCAG, không tràn ở 320px (1.5s)
+  ✓  120 [may-tinh] › tests/e2e/giao-dien-l.spec.ts:561:5 › trang công khai ở giao diện L › trang công khai ở giao diện L: bảng giá, mục lục ngữ pháp, một trang từ; sáng và tối; đạt WCAG, không tràn ở 320px (8.0s)
+  ✓  122 [may-tinh] › tests/e2e/ho-tro.spec.ts:43:1 › báo lỗi một thẻ, nhân viên Nhận rồi Đã sửa (8.4s)
+  ✓  123 [may-tinh] › tests/e2e/ho-tro.spec.ts:68:1 › gửi yêu cầu Liên hệ, nhân viên trả lời, người học thấy câu trả lời (9.6s)
+  ✓  124 [may-tinh] › tests/e2e/ho-tro.spec.ts:100:1 › Trợ giúp mở từng câu; đánh dấu bài ngữ pháp đã đọc rồi thấy dấu tích ở danh sách (4.7s)
+  ✓  125 [may-tinh] › tests/e2e/hoc-bai.spec.ts:49:1 › Học tiếp vào trình học, đi từng bước tới Xong bài; bước bài tập làm xong thì quay về đúng bước (7.0s)
+  ✓  126 [may-tinh] › tests/e2e/hoc-bai.spec.ts:120:1 › bài tự kiểm: trả lời sai thì chưa đạt, ôn câu sai đúng thì đạt; trang chương hiện Đạt 1/1 (4.2s)
+  ✓  127 [may-tinh] › tests/e2e/hoc.spec.ts:29:1 › phiên học bằng bàn phím: Space lật, 1–4 chấm, ← xem lại, Esc thoát (2.9s)
+  ✓  128 [may-tinh] › tests/e2e/hoc.spec.ts:56:1 › đi hết một phiên, xem tổng kết, Học tiếp mở phiên mới với từ mới kế tiếp (3.2s)
+  ✓  129 [may-tinh] › tests/e2e/hoc.spec.ts:73:1 › mục 5: mất mạng sau thẻ 3, chấm tiếp 5 thẻ, tải lại trang, có mạng lại: đủ 8 lượt tới máy chủ, mỗi lượt một lần (4.3s)
+  ✓  130 [may-tinh] › tests/e2e/hoi-ai.spec.ts:35:1 › trang Hỏi AI: Dịch, Sửa ngữ pháp, Trò chuyện, Bài học AI (11.3s)
+  ✓  131 [may-tinh] › tests/e2e/hoi-ai.spec.ts:103:1 › AI ở các màn đang có: Tra từ, bài ngữ pháp, Kiểm đáp án, Viết câu, Giải thích từ trong phiên học (10.6s)
+  ✓  132 [may-tinh] › tests/e2e/khoa-hoc.spec.ts:39:1 › danh sách, lọc tuyến, đánh dấu khối, làm bộ thì khối xong, Học tiếp ở Hôm nay (8.1s)
+  ✓  133 [may-tinh] › tests/e2e/lo-trinh-hoc.spec.ts:61:1 › chọn trình độ, bản đồ, Học tiếp, đổi trình độ (7.5s)
+  ✓  134 [may-tinh] › tests/e2e/luyen-tap.spec.ts:46:5 › đọc ngữ pháp, xem bài tập, bảng động từ (sáng): không tràn, không lỗi, WCAG 2.2 AA (9.4s)
+  ✓  135 [may-tinh] › tests/e2e/luyen-tap.spec.ts:46:5 › đọc ngữ pháp, xem bài tập, bảng động từ (tối): không tràn, không lỗi, WCAG 2.2 AA (8.6s)
+  ✓  136 [may-tinh] › tests/e2e/luyen-tap.spec.ts:93:1 › làm bài chấm ngay bằng bàn phím: chọn, gõ, câu sai quay lại; tổng kết; kết quả lên máy chủ (2.6s)
+  ✓  137 [may-tinh] › tests/e2e/luyen-tap.spec.ts:160:1 › làm cả phiếu rồi chấm: Enter sang câu sau, Ctrl+Enter chấm, ghi nhớ (2.2s)
+  ✓  138 [may-tinh] › tests/e2e/luyen-tap.spec.ts:193:1 › Chia động từ và Điền câu: xem đáp án, câu quay lại, tổng kết (2.9s)
+  ✓  139 [may-tinh] › tests/e2e/nghe-khoa-hoc.spec.ts:63:1 › khối Dialog có nút nghe lời thoại (giọng máy), chép chính tả, lời thoại có người nói; bộ câu hỏi Hören có nút nghe (6.6s)
+  ✓  141 [may-tinh] › tests/e2e/noi-dung.spec.ts:37:5 › thẻ từ danh từ và động từ (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA ở mọi tab (5.7s)
+  ✓  140 [may-tinh] › tests/e2e/nhap.spec.ts:30:1 › nhập file mẫu: chạy thử, duyệt, nhập nháp, audio, hoàn tác; trang xem đạt WCAG ở sáng và tối (14.2s)
+  ✓  143 [may-tinh] › tests/e2e/noi-dung.spec.ts:52:1 › thẻ từ: Tab tới dải tab, mũi tên đổi tab; bảng chia động từ (687ms)
+  ✓  142 [may-tinh] › tests/e2e/noi-dung.spec.ts:37:5 › thẻ từ danh từ và động từ (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA ở mọi tab (5.6s)
+  ✓  144 [may-tinh] › tests/e2e/noi-dung.spec.ts:61:1 › bấm một chữ trong câu ví dụ thì hiện nghĩa, có link mở thẻ; đạt WCAG khi bảng tra đang mở (1.8s)
+  ✓  145 [may-tinh] › tests/e2e/noi-dung.spec.ts:78:1 › sao và ghi chú lưu theo tài khoản: tải lại trang vẫn còn, Sổ tay có thẻ; bỏ sao, xoá ghi chú thì hết (4.2s)
+  ✓  146 [may-tinh] › tests/e2e/noi-dung.spec.ts:116:1 › tra từ: "zahlen" và "zählen" ra đúng thẻ đứng đầu; gõ không dấu tiếng Việt, tiếng Đức (mục tự kiểm 16) (4.8s)
+  ✓  147 [may-tinh] › tests/e2e/noi-dung.spec.ts:139:1 › Chủ đề (đợt 10, 11): /cap-do về /chu-de; chọn nhóm, mở ô chủ đề vừa rồi chủ đề nhỏ; lọc cấp trong chủ đề nằm sau nút Lọc (1.4s)
+  ✓  148 [may-tinh] › tests/e2e/noi-dung.spec.ts:160:1 › điều hướng (giao diện L): Chủ đề sáng cả khi đang ở Giao tiếp; có Luyện tập, Tra từ; Sổ tay và Cài đặt ở ô Tài khoản (792ms)
+  ✓  150 [may-tinh] › tests/e2e/phat-am.spec.ts:25:1 › thẻ từ: ghi 2 giây rồi Dừng thì thấy điểm và từng từ; đọc câu ví dụ; Đọc lại (13.3s)
+  ✓  149 [may-tinh] › tests/e2e/noi-lernweb.spec.ts:64:1 › đọc theo, nói dài, bộ đề nói (15.5s)
+  ✓  151 [may-tinh] › tests/e2e/pwa.spec.ts:60:5 › cài app và học khi mất mạng › đủ điều kiện cài; mất mạng vẫn mở app và học tiếp chủ đề đã tải; có mạng lại thì gửi lượt chấm (4.9s)
+  ✓  152 [may-tinh] › tests/e2e/pwa.spec.ts:128:5 › màn mới của PWA ở giao diện tối › ô tải chủ đề, dòng báo mất mạng, phiên học từ chủ đề đã tải, phần cài app: đạt WCAG 2.2 AA (5.4s)
+  ✓  153 [may-tinh] › tests/e2e/quan-tri.spec.ts:106:5 › trang quản trị (sáng): không lỗi, không tràn ngang, đạt WCAG 2.2 AA (1.8m)
+  ✓  154 [may-tinh] › tests/e2e/quan-tri.spec.ts:106:5 › trang quản trị (tối): không lỗi, không tràn ngang, đạt WCAG 2.2 AA (1.8m)
+  ✓  156 [may-tinh] › tests/e2e/tai-khoan-app.spec.ts:8:1 › Cài đặt có phần tài khoản từ API: email, máy này; chọn mục tiêu thì gửi lên tài khoản (2.9s)
+  ✓  157 [may-tinh] › tests/e2e/tai-khoan-app.spec.ts:35:1 › API trả 401 khi không có phiên đăng nhập, không lộ dữ liệu (61ms)
+  ✓  158 [may-tinh] › tests/e2e/tai-khoan.spec.ts:17:5 › trang Đăng nhập: đạt WCAG 2.2 AA, không tràn ngang (1.1s)
+  ✓  159 [may-tinh] › tests/e2e/tai-khoan.spec.ts:17:5 › trang Tạo tài khoản: đạt WCAG 2.2 AA, không tràn ngang (913ms)
+  ✓  155 [may-tinh] › tests/e2e/quan-tri.spec.ts:140:1 › Bài đọc: nút Hướng dẫn cho AI tải file .md; Nhập JSON chỉ kiểm báo số mục sẽ tạo (6.3s)
+  ✓  160 [may-tinh] › tests/e2e/tai-khoan.spec.ts:17:5 › trang Quên mật khẩu: đạt WCAG 2.2 AA, không tràn ngang (1.1s)
+  ✓  162 [may-tinh] › tests/e2e/tai-khoan.spec.ts:43:1 › chưa đăng nhập mà mở app học thì về trang đăng nhập (441ms)
+  ✓  161 [may-tinh] › tests/e2e/tai-khoan.spec.ts:28:1 › đăng ký xong thì tới trang Xác minh email: đạt WCAG 2.2 AA, không tràn ngang (1.7s)
+  ✓  163 [may-tinh] › tests/e2e/tai-khoan.spec.ts:48:1 › sai mật khẩu thì báo lỗi ngay dưới ô email, giữ email đã gõ (813ms)
+  ✓  165 [may-tinh] › tests/e2e/tieng-anh.spec.ts:94:1 › trang đăng nhập: cookie ngon_ngu=en thì tiếng Anh; bấm "Tiếng Việt" thì đổi sang tiếng Việt và ghi cookie (774ms)
+  ✓  166 [may-tinh] › tests/e2e/trang-chu.spec.ts:16:5 › trang chủ (vi) (1.1s)
+  ✓  167 [may-tinh] › tests/e2e/trang-chu.spec.ts:16:5 › trang chủ (en) (1.1s)
+  ✓  164 [may-tinh] › tests/e2e/tieng-anh.spec.ts:49:1 › tài khoản tiếng Anh: Hôm nay, Chủ đề, bài ngữ pháp, Bài tập, Cài đặt bằng tiếng Anh (9.6s)
+  ✓  168 [may-tinh] › tests/e2e/tu-nghe-doc.spec.ts:50:1 › lời thoại "Im Café": ba câu; → đổi câu đang chọn; Space phát rồi dừng; R bật lặp, S bật chậm (7.2s)
+  ✓  169 [may-tinh] › tests/e2e/tu-nghe-doc.spec.ts:86:1 › Chép chính tả "Im Café": có danh sách phím tắt và link lời thoại; gõ sai, Enter, Esc thì ô trống để gõ lại (3.5s)
+  ✓  171 [may-tinh] › tests/e2e/tu-nghe-doc.spec.ts:142:1 › Quiz chủ đề số đếm: trả lời thẻ có lời giải thích thì khung đáp án mở sẵn và hiện lời giải thích (2.7s)
+  ✓  170 [may-tinh] › tests/e2e/tu-nghe-doc.spec.ts:110:1 › bài đọc "Ein Tag im Park": trả lời bốn loại (đổi thứ tự bằng nút, điền từ), nộp, đúng 4/4 (6.6s)
