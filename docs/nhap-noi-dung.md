@@ -134,6 +134,8 @@ scp -i "$env:USERPROFILE\.ssh\lernbuch_deploy" -r "F:\CongViec\tài liệu test 
 
 Cách khác (17/12): đẩy file `raw_v7.tar.gz` (nén cả thư mục `raw_v7`) lên nhánh `work/raw-lernweb`; workflow `nhap-lernweb` tự chép lên máy chủ và giải nén đè (bản cũ giữ ở `raw_v7.cu`) trước khi chạy. Claude làm được việc này khi thư mục DU LIEU WEB được kết nối với phiên.
 
+**Bản Wortschatz V6 và Phrase (20/12):** hai file gốc `Lernweb_Wortschatz_Master_V6.json`, `course_forms.json` là JSON một dòng (19 MB), bộ nhập không đọc theo dòng được. Tách trước bằng `python3 tools/lernweb/tach_wortschatz.py <Master.json> <course_forms.json> <lernweb_de_en.json> <thư mục raw_v7>`: ra `raw_v7/wortschatz/{meta.json,senses.jsonl,forms.jsonl}` và `raw_v7/phrase/lernweb_de_en.json`, rồi nén lại `raw_v7.tar.gz` và đẩy lên `work/raw-lernweb` như trên. Gói nhập: `docs/viec-de-en-dot-10.md`, `viec-de-en-dot-11.md`.
+
 2. Actions → **nhap-lernweb** → Run workflow, chế độ `chay-thu`: đọc báo cáo (số từ theo cấp, chủ đề, cảnh báo, lỗi).
 3. Chạy lại chế độ `ghi`. Rồi workflow **audio** (`tao-het`) để có audio đọc từ.
 
