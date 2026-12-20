@@ -1,4 +1,4 @@
-# Đức–Anh đợt 10: Wortschatz V6 (cập nhật 8.495 từ của khoá học, thêm 6.488 từ theo chủ đề)
+# ✅ Đức–Anh đợt 10: Wortschatz V6 (cập nhật 8.495 từ của khoá học, thêm 6.488 từ theo chủ đề)
 
 Viết 20/12/2026 cho Opus. Nhánh `work/wortschatz-phrase` (tách từ `main` bản `c525423`). Đợt 11 (`docs/viec-de-en-dot-11.md`, gói Phrase) làm **sau** đợt này, cùng nhánh.
 
@@ -135,4 +135,7 @@ Chủ đề mới để `access_tier` mặc định (2, Premium) như các chủ
 
 ## Ghi chú khi làm
 
-(Opus ghi ở đây những chỗ làm khác file này và lý do.)
+- 20/12 (Opus): code xong trên nhánh, CI php xanh ở `5a25352`. Dữ liệu đã chép lên máy chủ (chạy thử `nhap-lernweb` run 50635907198: "Chép raw_v7 từ work/raw-lernweb (276ac15, 7763805 byte)", 8.495 bản ghi, /up 200).
+- **Diễn tập đạt** (run 50637050366, bản `5a25352`): migration 2 giây; `tu-vung` 8.495 đọc, 0 tạo, sửa 8.495, chủ đề 0 tạo 0 sửa (6, 78, 264 giữ nguyên), 5 giây; `tu-chu-de` đọc 6.509, bỏ trùng 21, thẻ 6.488 tạo, chủ đề 1 + 24 + 195 tạo, 3 giây; lần hai cả hai gói 0 tạo, 0 sửa. Số khớp mục 6, trừ **câu ví dụ `tu-vung` 9.037** (mục 6 ghi 9.036: số đó chỉ đếm nghĩa đầu; theo mục 4 ví dụ lấy từ mọi nghĩa trong `sense_ids`, một từ có hai nghĩa nên thêm một câu). Bảng đổi: cards 8.495 → 14.983, card_examples 8.495 → 15.865, topics 348 → 568, content_sources +1. Database thử 49,4 MB.
+- **Chưa lên `main`, chưa ghi web thật**: chờ người dùng đồng ý trong chat (mục 8 bước 4).
+- Làm khác: (1) slug chủ đề nhỏ trùng slug chủ đề vừa (bộ cùng tên với chủ đề, vd "Wetter" trong Wetter) thì thêm `-<mã băm 8 chữ>`: không có thì upsert theo khoá slug ghi đè dòng chủ đề vừa (dữ liệu thật không có ca này, mẫu có); thêm kiểm slug đã thuộc chủ đề mã khác trong database → lỗi, không ghi. (2) Thẻ của bộ đọc cũ (không có khoá `note`) không đụng cột `note`. (3) Câu ví dụ tự nhập lấy số thứ tự còn trống, câu viết tay (`is_manual = 1`) giữ chỗ của nó (khoá duy nhất `card_id, sort`). (4) Báo cáo `tu-vung` in thêm dòng "khác" (vi_du, co_ipa, co_ghi_chu, so_nhieu …). (5) Test `tat-ca` chạy trên gốc tạm: `raw_v7` của mẫu V6 và `lesen`, `schreiben`, `sprechen` của mẫu cũ; chữ "Đủ sáu gói" thành "Đủ các gói".
