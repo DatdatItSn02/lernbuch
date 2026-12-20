@@ -138,6 +138,8 @@ Cách khác (17/12): đẩy file `raw_v7.tar.gz` (nén cả thư mục `raw_v7`)
 
 **Gói `tu-vung` bản V6 và gói `tu-chu-de` (Đức–Anh đợt 10, `docs/viec-de-en-dot-10.md`):** có `raw_v7/wortschatz/` thì `tu-vung` đọc `forms.jsonl` thay cho `vocabulary_forms.json` (cùng mã thẻ, cùng chủ đề; số nhiều viết đủ "die Namen", "–" là chỉ số ít; tối đa 5 câu ví dụ; ghi chú dùng từ vào cột `note`; IPA chỉ còn ở từ có trong từ điển; khoá `patterns`, `register`, `article_variants` đang có ở thẻ được giữ). Gói `tu-chu-de` nhập các nghĩa `reference` (từ theo chủ đề, không cấp) thành thẻ `lw-s-…` dưới nhóm "Wortschatz nach Themen" (mã `lw-t`, chủ đề `lw-t01`…, bộ `lw-c-<băm>`), nguồn `lernweb-wortschatz`, bỏ nghĩa trùng (chữ Đức + nghĩa tiếng Anh) với từ khoá học. Chủ đề mới mặc định Premium. `app:nhap-lernweb-tat-ca` chạy `tu-chu-de` ngay sau `tu-vung`.
 
+**Gói `cum-tu` (Đức–Anh đợt 11, `docs/viec-de-en-dot-11.md`):** `raw_v7/phrase/lernweb_de_en.json` thành 856 thẻ Giao tiếp (`lw-p-…`, nhóm "Redemittel"), 935 dòng `verbs` (dạng chia, nghĩa tiếng Anh, `verbs.extra` câu ví dụ, ghi chú, mẫu giới từ; dòng của nguồn khác chỉ được điền chỗ trống), 225 thẻ mẫu giới từ (`lw-g-…`, nhóm "Wörter mit Präpositionen") và khối "Đi với giới từ" (`extra.patterns`) trên thẻ từ nối được qua nghĩa Wortschatz. Chạy sau `tu-vung` và `tu-chu-de` (cần thẻ từ để nối), nguồn `lernweb-phrasen`.
+
 2. Actions → **nhap-lernweb** → Run workflow, chế độ `chay-thu`: đọc báo cáo (số từ theo cấp, chủ đề, cảnh báo, lỗi).
 3. Chạy lại chế độ `ghi`. Rồi workflow **audio** (`tao-het`) để có audio đọc từ.
 

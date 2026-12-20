@@ -1,4 +1,4 @@
-# Đức–Anh đợt 11: gói `cum-tu` (856 câu giao tiếp, 935 động từ, 225 mẫu đi với giới từ)
+# ✅ Đức–Anh đợt 11: gói `cum-tu` (856 câu giao tiếp, 935 động từ, 225 mẫu đi với giới từ)
 
 Viết 20/12/2026 cho Opus. Nhánh `work/wortschatz-phrase`, làm **sau** đợt 10 (`docs/viec-de-en-dot-10.md`: dùng `GhiThe`, `docJsonl`, `thuMucWortschatz` của đợt đó). Dữ liệu: `raw_v7/phrase/lernweb_de_en.json` (đã ở nhánh `work/raw-lernweb`, 0,8 MB, `json_decode` thẳng được).
 
@@ -125,4 +125,8 @@ Fixture tự viết trong `tests/fixtures/lernweb-v6/raw_v7/phrase/`: khoảng 8
 
 ## Ghi chú khi làm
 
-(Opus ghi ở đây những chỗ làm khác file này và lý do.)
+- 20/12 (Opus): code xong, CI php và web xanh (`160f854`, rồi `351bea7`).
+- **Diễn tập đạt** (run 50644305853, bản `351bea7`, gồm cả hai gói đợt 10 trước): migration `verbs.extra` 1 giây; `cum-tu` 3 giây: câu 856 (phrase 774, qa 52, pattern 30), chủ đề câu 1 + 3 + 41; thẻ mẫu 225, chủ đề mẫu 1 + 3 + 10; động từ 935 tạo (web thật chưa có động từ nào nên không có dòng "bổ sung"), bất quy tắc 341, `sein` 118, tách 289, có ghi chú 557, nối thẻ 613; thẻ nhận mẫu 121 (sửa 35, giữ 86: 86 thẻ đã có đúng mẫu đó từ đợt 1), mẫu không nối thẻ 109. Lần hai `cum-tu`, `tu-vung`, `tu-chu-de`: 0 tạo, 0 sửa. Bảng đổi: cards 8.495 → 16.064, verbs 0 → 935, topics 348 → 627, content_sources +2.
+- Lần diễn tập đầu (run 50642173607) lệch `the_nhan_mau` 116 và `mau_khong_noi_the` 111: 5 mẫu (tính từ, danh từ) tự có `lookup_sense_ids` mà file việc không ghi; đã thêm vào đường nối (mẫu → nghĩa của chính mẫu và của động từ liên quan → thẻ), số về đúng 121 và 109.
+- **Chưa lên `main`, chưa ghi web thật**: chờ người dùng đồng ý, và xác nhận nguồn `lernweb-phrasen` là tự soạn.
+- Làm khác: (1) `GhiThe` nhận hậu tố tên mục báo cáo (`the_cau`, `the_mau`, `chu_de_tang_N_cau|_mau`) vì gói ghi hai bộ thẻ. (2) Gắn mẫu vào thẻ tăng `cards.version` (để bản tải về máy biết thẻ đổi). (3) Báo cáo đếm thêm `kind …`, `mau …`, `dong_tu cap …`, `dong_tu_tach`, `dong_tu_bat_quy_tac`, `dong_tu_sein`, `dong_tu_co_ghi_chu`, `chu_de_mau`. (4) `DongTu::themDongTu` đọc `verbs.extra` (hàm công khai để test).
