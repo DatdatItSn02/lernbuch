@@ -1,0 +1,19 @@
+workflow: nhap-lernweb  job: nhap-lernweb  status: success
+commit: ec6aeed306e097778189c5f8a7f9447651fb6ca5  ref: main  run: 50652086786
+
+
+----- cuối log -----
+Chép raw_v7 từ work/raw-lernweb (276ac15, 7763805 byte)
+Có 92 file trong raw_v7
+== app:nhap-lernweb tu-chu-de (ghi, nháp: khong), bản 20261220163957-ec6aeed
+Gói tu-chu-de: /home/lernbuch/lernbuch/shared/lernweb/lo-trinh/raw_v7/wortschatz
+Đọc được: doc 6.509 · loai expression 303 · vi_du 6.828 · co_ipa 2.219 · co_domain 3.224 · loai formula 5 · loai noun_or_nominal_phrase 5.210 · bo_trung 21 · loai adjective 151 · loai adverb 7 · loai noun 63 · loai numeral 47 · loai verb 240 · loai verb_phrase 264 · loai combining_form 3 · loai proper_noun 191 · loai nominalized_adjective 2 · loai determiner_or_pronoun 2 · the 6.488 · chu_de_vua 24 · chu_de_nho 195
+Nguồn: lernweb-wortschatz (vừa tạo, quyền dùng allowed)
+Nguồn: wiktionary-de (đã có, quyền dùng allowed)
+Nguồn: Dữ liệu: wortschatz V6 6.3.1
+Đã ghi vào database:
+  Chủ đề: cấp: mới 1, sửa 0, giữ nguyên 0
+  Chủ đề: chương, gói từ thêm: mới 24, sửa 0, giữ nguyên 0
+  Chủ đề: bài: mới 195, sửa 0, giữ nguyên 0
+  Thẻ: mới 6.488, sửa 0, giữ nguyên 0
+Sau khi chạy: /up của web thật trả 200
