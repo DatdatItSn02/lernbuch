@@ -16,7 +16,7 @@ import { tGhep } from '../i18n/ghep';
 // Phần dùng chung của Hôm nay cũ (screens/HomNay.tsx), Hôm nay L (HomNayL.tsx) và màn Tiến độ (TienDoHoc.tsx), giao diện L đợt 4.
 
 // Tên thứ trong tuần theo getUTCDay() (0 = Chủ nhật)
-const THU_NGAN = ['ngay.cnNgan', 'ngay.t2Ngan', 'ngay.t3Ngan', 'ngay.t4Ngan', 'ngay.t5Ngan', 'ngay.t6Ngan', 'ngay.t7Ngan'] as const;
+export const THU_NGAN = ['ngay.cnNgan', 'ngay.t2Ngan', 'ngay.t3Ngan', 'ngay.t4Ngan', 'ngay.t5Ngan', 'ngay.t6Ngan', 'ngay.t7Ngan'] as const;
 const THU_DAI = ['ngay.cn', 'ngay.t2', 'ngay.t3', 'ngay.t4', 'ngay.t5', 'ngay.t6', 'ngay.t7'] as const;
 
 /** Ngày "YYYY-MM-DD" (ngày theo múi giờ người học, máy chủ đã tính) thành thứ, ngày, tháng; không phụ thuộc giờ của máy. */

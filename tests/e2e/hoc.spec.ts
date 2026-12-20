@@ -60,7 +60,10 @@ test('đi hết một phiên, xem tổng kết, Học tiếp mở phiên mới v
     await expect(page.getByText('1/10', { exact: true })).toBeVisible();
     for (let i = 1; i <= 10; i++) await chamTot(page, i, 10);
     await expect(page.getByRole('heading', { name: 'Xong phiên' })).toBeVisible();
-    await expect(page.getByText('Đã học 10 từ mới. 10 thẻ lên mức.')).toBeVisible();
+    // Đợt 12: ba ô số thay câu tổng kết; chờ giấy màu rơi xong (3,5 giây) rồi mới chạy axe
+    await expect(page.getByText('10 thẻ đã học', { exact: true })).toHaveCount(1);
+    await expect(page.locator('[data-giay]')).toHaveCount(0, { timeout: 6000 });
+    await expect(page.locator('[data-len-chang] summary')).toHaveText('10 thẻ lên chặng mới');
     expect(await axe(page)).toEqual([]);
     const tiep = page.getByRole('link', { name: /Học tiếp/ });
     await expect(tiep).toContainText('0 ôn · 10 mới');

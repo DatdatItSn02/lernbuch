@@ -282,15 +282,20 @@ function Phien({ phien, chuDe, chiOn, onExit }: { phien: PhienHoc; chuDe: string
 
     return (
         <div className="flex min-h-dvh flex-col bg-paper text-ink">
-            <Header onExit={onExit} pos={pos} total={queue.length} finished={finished} offline={phien.offline} />
-            <p role="status" className="mx-auto min-h-6 w-full max-w-[640px] px-5 text-center text-label text-ink-2">
-                {status}
-            </p>
+            {/* Đợt 12: màn Xong phiên có nút đóng trên ảnh, không vẽ thanh trên và dòng trạng thái */}
+            {!(queue.length > 0 && finished && !reviewing) && (
+                <>
+                    <Header onExit={onExit} pos={pos} total={queue.length} finished={finished} offline={phien.offline} />
+                    <p role="status" className="mx-auto min-h-6 w-full max-w-[640px] px-5 text-center text-label text-ink-2">
+                        {status}
+                    </p>
+                </>
+            )}
 
             {queue.length === 0 ? (
                 <Empty onExit={onExit} />
             ) : finished && !reviewing ? (
-                <Summary done={done} byId={byId} chuDe={chuDe} chiOn={chiOn} cheDo="flashcard" tenChuDe={phien.topic?.name} daGuiHet={daGuiHet} />
+                <Summary done={done} byId={byId} chuDe={chuDe} chiOn={chiOn} cheDo="flashcard" tenChuDe={phien.topic?.name} daGuiHet={daGuiHet} onExit={onExit} />
             ) : card ? (
                 <Card
                     key={`${card.id}-${pos}-${lookBack}`}

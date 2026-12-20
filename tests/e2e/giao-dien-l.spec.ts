@@ -605,3 +605,65 @@ test.describe('trang công khai ở giao diện L', () => {
         }
     });
 });
+
+// Đợt 12 (docs/viec-giao-dien-l-dot-12.md, mục 2.4): màn Xong phiên có ảnh ăn mừng. Phiên rút còn 2 thẻ, lượt chấm không tới
+// máy chủ (trả lời giả), nên không đổi tiến độ của người học thử dùng chung.
+async function phienHaiThe(page: Page) {
+    await page.route('**/api/v1/hoc/phien*', async (r) => {
+        const res = await r.fetch();
+        const body = (await res.json()) as { data: { cards: unknown[] } };
+        body.data.cards = body.data.cards.slice(0, 2);
+        await r.fulfill({ response: res, json: body });
+    });
+    await page.route('**/api/v1/hoc/luot-cham', async (r) => {
+        const { reviews } = r.request().postDataJSON() as { reviews: unknown[] };
+        await r.fulfill({
+            json: { data: { received: reviews.length, duplicates: 0, skipped: [], coins: 0, too_fast: 0, cards: [], today: { reviewed: 2, goal: 20, coins: 0, streak: 3 } } },
+        });
+    });
+}
+
+async function hocHaiThe(page: Page) {
+    await page.goto('/app/hoc');
+    await expect(page.getByText('1/2', { exact: true })).toBeVisible();
+    for (let i = 1; i <= 2; i++) {
+        await page.keyboard.press('Space');
+        await expect(page.getByRole('group', { name: 'Tự chấm' })).toBeVisible();
+        await page.keyboard.press('3');
+    }
+    await expect(page.getByRole('heading', { level: 1, name: /Xong phiên|Xong chủ đề/ })).toBeVisible();
+}
+
+for (const theme of ['light', 'dark'] as const) {
+    const duoi = theme === 'light' ? 'sang' : 'toi';
+
+    test(`Xong phiên L (${duoi}): ảnh ăn mừng, ba ô số, không thanh tiến độ; đạt WCAG, không tràn ở 320px`, async ({ page }, info) => {
+        await page.addInitScript((t) => {
+            const caiDat = JSON.stringify({ theme: t, reducedMotion: true });
+            window.localStorage.setItem('lernbuch.caidat.v1', caiDat);
+            window.localStorage.setItem('lernbuch.caidat.cho', caiDat);
+        }, theme);
+        await phienHaiThe(page);
+        await hocHaiThe(page);
+        await expect(page.locator('[data-mung]')).toBeVisible();
+        await expect(page.locator('[data-giay]')).toHaveCount(0);
+        await expect(page.getByRole('progressbar')).toHaveCount(0);
+        await expect(page.getByText('2 thẻ đã học', { exact: true })).toHaveCount(1);
+        await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
+        await choAnhDau(page);
+        await kiemMan(page, `xong-phien-${duoi}`);
+        await chupDu(page, info, `l-xong-phien-${duoi}`);
+        await page.setViewportSize({ width: 320, height: 720 });
+        await kiemMan(page, `xong-phien-320-${duoi}`);
+        await page.getByRole('button', { name: 'Đóng' }).click();
+        await expect(page).not.toHaveURL(/\/app\/hoc/);
+    });
+}
+
+test('Xong phiên L: giấy màu rơi khi không giảm chuyển động rồi tự biến mất', async ({ page }) => {
+    await phienHaiThe(page);
+    await hocHaiThe(page);
+    await expect(page.locator('[data-giay] i').first()).toBeAttached();
+    expect(await page.locator('[data-giay] i').count()).toBeGreaterThanOrEqual(30);
+    await expect(page.locator('[data-giay]')).toHaveCount(0, { timeout: 6000 });
+});

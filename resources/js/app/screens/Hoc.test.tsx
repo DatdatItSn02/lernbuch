@@ -3,7 +3,7 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { giaApi, type LanGoi, type Tuyen } from '../../test/fakeApi';
 import { fakeSpeech } from '../../test/fakeSpeech';
-import { phienMau, theHoc } from '../../test/noiDungGia';
+import { homNayMau, phienMau, theHoc } from '../../test/noiDungGia';
 import { giaCaches } from '../../test/fakeCaches';
 import { toiFree, toiPremium } from '../../test/goiGia';
 import { renderApp, renderAppCoTaiKhoan } from '../../test/render';
@@ -192,8 +192,14 @@ describe('Học: phiên flashcard từ máy chủ', () => {
         await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
         for (let i = 0; i < 4; i++) cham('3');
         expect(screen.getByRole('heading', { level: 1, name: 'Xong phiên' })).toBeTruthy();
-        expect(screen.getByText('Đã học 4 thẻ: 2 từ mới, 2 thẻ ôn. 4 thẻ lên mức.')).toBeTruthy();
-        expect(screen.getByText('Quên 0 · Khó 0 · Tốt 4 · Dễ 0')).toBeTruthy();
+        // Đợt 12: ba ô số liệu (giá trị cuối ở chữ sr-only); dòng đếm mức và danh sách lên chặng trong khối gập
+        expect(screen.getByText('4 thẻ đã học')).toBeTruthy();
+        expect(screen.getByText('4/4 nhớ được')).toBeTruthy();
+        expect(screen.getByText('4 lên chặng')).toBeTruthy();
+        const gap = document.querySelector('details[data-len-chang]') as HTMLDetailsElement;
+        expect(gap.open).toBe(false);
+        expect(within(gap).getByText('4 thẻ lên chặng mới')).toBeTruthy();
+        expect(within(gap).getByText('Quên 0 · Khó 0 · Tốt 4 · Dễ 0')).toBeTruthy();
         const grown = within(screen.getByRole('region', { name: 'Lên chặng mới' })).getAllByRole('listitem');
         expect(grown.map((li) => li.textContent)).toEqual(['die Zahltừ Quen lênKhá', 'zahlentừ Mới lênQuen', 'das Brottừ Đang học lênQuen', 'zählentừ Mới lênQuen']);
 
@@ -236,7 +242,7 @@ describe('Học: phiên flashcard từ máy chủ', () => {
         expect(guiLuot(goi).map((l) => l.card_id).sort((a, b) => a - b)).toEqual([2, 8, 9, 10]);
     });
 
-    it('mất mạng giữa phiên: vẫn chấm tiếp; đầu trang và bảng tổng kết ghi số lượt chờ gửi', async () => {
+    it('mất mạng giữa phiên: vẫn chấm tiếp; bảng tổng kết ghi số lượt chờ gửi', async () => {
         const goi = moPhien();
         const fetchGia = globalThis.fetch;
         vi.stubGlobal('fetch', (url: string, init?: RequestInit) =>
@@ -245,7 +251,8 @@ describe('Học: phiên flashcard từ máy chủ', () => {
         await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
         for (let i = 0; i < 4; i++) cham('3');
         expect(await screen.findByText('4 lượt chấm đang chờ gửi; có mạng sẽ tự gửi.')).toBeTruthy();
-        expect(await screen.findByText('4 lượt chờ gửi')).toBeTruthy();
+        // Đợt 12: màn Xong phiên không có thanh trên (nút đóng ở trên ảnh)
+        expect(screen.queryByRole('progressbar')).toBeNull();
         expect((await cacLuot()).map((l) => l.card_id).sort((a, b) => a - b)).toEqual([2, 8, 9, 10]);
         // Chưa gửi được thì chưa hỏi phiên tới
         expect(goi.some((g) => g.url.startsWith('/api/v1/hoc/con-lai'))).toBe(false);
@@ -424,5 +431,101 @@ describe('Học: tự tải chủ đề theo gói (G4 tuần 2)', () => {
         await screen.findByText(/^\d+\/\d+$/);
         await new Promise((r) => setTimeout(r, 50));
         expect(daTai(lan)).toBe(false);
+    });
+});
+
+// Giao diện L, đợt 12 (docs/viec-giao-dien-l-dot-12.md mục 2.1): màn Xong phiên có ảnh ăn mừng, tiến độ chủ đề, chuỗi ngày.
+describe('Xong phiên (đợt 12)', () => {
+    const trangChuDe = (soChuaHoc: number, doi: Record<string, unknown> = {}) => () => ({
+        json: {
+            data: {
+                topic: { slug: 'lw-k01b-woher-kommst-du', name: 'Woher kommst du? — Where are you from?', name_en: null, icon: null, collection: { code: 'vocab', name: 'Từ vựng' }, card_count: 10 },
+                parent: null,
+                group: null,
+                levels: [],
+                pos: [],
+                progress: { due: 0, new: soChuaHoc, levels: [soChuaHoc, 10 - soChuaHoc, 0, 0, 0, 0] },
+                cards: [],
+                ...doi,
+            },
+            meta: { page: 1, per_page: 20, total: 0, pages: 1 },
+        },
+    });
+    const PHIEN_CD = () => phienMau([theHoc(10, 2), theHoc(8), theHoc(2, 1), theHoc(9)], { topic: { slug: 'lw-k01b-woher-kommst-du', name: 'Woher kommst du? — Where are you from?' } });
+    const cay = {
+        collection: { code: 'vocab', name: 'Từ vựng' },
+        topic_count: 0,
+        card_count: 0,
+        levels: [],
+        pos: [],
+        groups: [
+            {
+                slug: 'a1',
+                name: 'A1',
+                topic_count: 3,
+                card_count: 30,
+                learned_count: 0,
+                parents: [
+                    {
+                        slug: 'lw-k01-hallo',
+                        name: 'Hallo!',
+                        topics: [
+                            { slug: 'lw-k01a-guten-tag', name: 'Guten Tag!', icon: null, card_count: 10, learned_count: 10 },
+                            { slug: 'lw-k01b-woher-kommst-du', name: 'Woher kommst du?', icon: null, card_count: 10, learned_count: 10 },
+                            { slug: 'lw-k01c-khoa', name: 'Khoá', icon: null, card_count: 10, learned_count: 0, locked: true },
+                            { slug: 'lw-k01d-buchstabieren', name: 'Buchstabieren und Zahlen — Spelling', icon: null, card_count: 10, learned_count: 0 },
+                        ],
+                    },
+                ],
+            },
+        ],
+    };
+
+    it('ảnh bìa theo chương, tên chủ đề ngắn, thẻ tiến độ chủ đề, chuỗi bảy ngày, huy hiệu mới; nút Đóng thoát', async () => {
+        moPhien('/hoc?chu-de=lw-k01b-woher-kommst-du', PHIEN_CD(), { review: 0, new: 3 }, {
+            'GET /api/v1/chu-de/lw-k01b-woher-kommst-du': trangChuDe(4),
+            'GET /api/v1/hom-nay': () => ({ json: { data: homNayMau({ streak: 6, badges_today: ['first_session'] }) } }),
+        });
+        await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
+        for (let i = 0; i < 4; i++) cham('3');
+        const h1 = screen.getByRole('heading', { level: 1, name: 'Xong phiên' });
+        expect(document.activeElement).toBe(h1);
+        const mung = document.querySelector('[data-mung]') as HTMLElement;
+        expect(mung.dataset.mung).toBe('thuong');
+        expect(mung.querySelector('img')?.getAttribute('src')).toBe('/anh/bia/k01-600.jpg');
+        expect(within(mung).getByText('Woher kommst du?').getAttribute('lang')).toBe('de');
+        // 2 thẻ mới trong phiên: thanh chạy từ 4 lên 6 từ
+        expect((await screen.findByRole('img', { name: 'Woher kommst du?: 6/10 từ, thêm 2' })).getAttribute('data-tien-do-xong')).not.toBeNull();
+        expect(await screen.findByText('Chuỗi 6 ngày, Hôm nay đã học')).toBeTruthy();
+        expect(document.querySelectorAll('[data-tuan-hoc] [data-ngay]')).toHaveLength(7);
+        expect(document.querySelector('[data-tuan-hoc] [data-ngay="nay"]')).toBeTruthy();
+        expect(screen.getByRole('link', { name: 'Huy hiệu mới: Bước đầu tiên' }).getAttribute('href')).toBe('/thanh-tich');
+        fireEvent.click(screen.getByRole('button', { name: 'Đóng' }));
+        await waitFor(() => expect(where()).toBe('/chu-de/lw-k01b-woher-kommst-du'));
+    });
+
+    it('học hết chủ đề: bản lớn, "Xong chủ đề!", nút Chủ đề kế bỏ qua chủ đề khoá', async () => {
+        moPhien('/hoc?chu-de=lw-k01b-woher-kommst-du', PHIEN_CD(), { review: 0, new: 0 }, {
+            'GET /api/v1/chu-de/lw-k01b-woher-kommst-du': trangChuDe(0),
+            'GET /api/v1/chu-de?bo=vocab': () => ({ json: { data: cay } }),
+        });
+        await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
+        for (let i = 0; i < 4; i++) cham('3');
+        expect(await screen.findByRole('heading', { level: 1, name: 'Xong chủ đề!' })).toBeTruthy();
+        expect((document.querySelector('[data-mung]') as HTMLElement).dataset.mung).toBe('lon');
+        expect(screen.getByText('Woher kommst du? · 10/10 từ')).toBeTruthy();
+        const ke = await screen.findByRole('link', { name: /^Chủ đề kế/ });
+        expect(ke.getAttribute('href')).toBe('/chu-de/lw-k01d-buchstabieren');
+        expect(ke.textContent).toBe('Chủ đề kếBuchstabieren und Zahlen');
+    });
+
+    it('bộ thẻ hay API lỗi: không có thẻ tiến độ chủ đề, không có chuỗi; ảnh đỉnh núi khi không có bìa', async () => {
+        moPhien('/hoc', PHIEN(), { review: 0, new: 3 }, { 'GET /api/v1/hom-nay': () => ({ status: 500, json: null }) });
+        await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
+        for (let i = 0; i < 4; i++) cham('3');
+        await screen.findByRole('link', { name: /Học tiếp/ });
+        expect(document.querySelector('[data-mung] img')?.getAttribute('src')).toBe('/anh/bia/xong-600.jpg');
+        expect(document.querySelector('[data-tien-do-xong]')).toBeNull();
+        expect(document.querySelector('[data-tuan-hoc]')).toBeNull();
     });
 });

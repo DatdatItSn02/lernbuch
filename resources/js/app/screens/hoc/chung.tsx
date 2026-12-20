@@ -9,15 +9,17 @@ import { LevelIcon } from '../../components/LevelIcon';
 import { nghe as ngheChu } from '../../lib/amThanh';
 import { api } from '../../lib/api';
 import { guiDi, themLuot, useHangCho } from '../../lib/hangCho';
-import type { CheDo, ConLai, TheHoc } from '../../lib/hoc';
-import { truyVan } from '../../lib/noiDung';
-import { laGiaoDienL } from '../../lib/giaoDien';
+import type { CheDo, ConLai, HomNayData, TheHoc } from '../../lib/hoc';
+import { tachTen, truyVan, type CayChuDe, type TrangChuDe } from '../../lib/noiDung';
+import { MungXong, OSoLieu, TheTienDoXong, TuanHoc } from '../../components/MungXong';
+import { bia, biaTheoChuDe } from '../../lib/bia';
+import { tenHuyHieu } from '../../lib/thanhTich';
 import { boPhienDo, chamTrenMay, danhDauDaCham } from '../../lib/offline';
 import { GRADES, SO_CHAM, levelName, muiGioMay, xemTruoc, type Grade } from '../../lib/srs';
 import { ulidTangDan } from '../../lib/ulid';
 import { useStore } from '../../state/store';
 import { useTaiKhoan } from '../../state/taiKhoan';
-import { t } from '../../i18n';
+import { so, t } from '../../i18n';
 
 /** Props của thẻ Flashcard (CardCu ở Hoc.tsx, CardL ở hoc/CardL.tsx). */
 export type CardProps = {
@@ -130,8 +132,7 @@ export function useMuiGio(): string {
 export function Header(props: { onExit: () => void; pos: number; total: number; finished?: boolean; offline?: boolean }) {
     const { onExit, pos, total, finished = false, offline = false } = props;
     const pct = total === 0 ? 0 : Math.round((Math.min(pos, total) / total) * 100);
-    // Giao diện L, đợt 4b: bo tròn; phần đầy chạy bằng transform
-    const l = laGiaoDienL();
+    // Giao diện L, đợt 4b: phần đầy chạy bằng transform; đợt 12: nút thoát bo góc, không tròn
     return (
         <>
             <header className="mx-auto flex w-full max-w-[640px] items-center gap-4 px-4 pt-3 pb-2">
@@ -139,7 +140,7 @@ export function Header(props: { onExit: () => void; pos: number; total: number; 
                     type="button"
                     onClick={onExit}
                     aria-label={t('hoc.thoat')}
-                    className={`flex size-11 items-center justify-center ${l ? 'rounded-pill' : 'rounded-md'} text-ink-2 hover:bg-sunken hover:text-ink`}
+                    className={`flex size-11 items-center justify-center rounded-md text-ink-2 hover:bg-sunken hover:text-ink`}
                 >
                     <X size={24} aria-hidden="true" />
                 </button>
@@ -149,13 +150,9 @@ export function Header(props: { onExit: () => void; pos: number; total: number; 
                     aria-valuemin={0}
                     aria-valuemax={total}
                     aria-valuenow={Math.min(pos, total)}
-                    className={`h-2 flex-1 overflow-hidden ${l ? 'rounded-pill' : 'rounded-sm'} bg-sunken`}
+                    className={`h-2 flex-1 overflow-hidden rounded-sm bg-sunken`}
                 >
-                    {l ? (
-                        <div className="h-full origin-left bg-tim transition-transform duration-200" style={{ transform: `scaleX(${pct / 100})` }} />
-                    ) : (
-                        <div className="h-full bg-tim transition-[width] duration-300" style={{ width: `${pct}%` }} />
-                    )}
+                    <div className="h-full origin-left bg-tim transition-transform duration-200" style={{ transform: `scaleX(${pct / 100})` }} />
                 </div>
                 <span className="min-w-12 text-right text-label font-semibold tabular-nums text-ink-2">
                     {Math.min(pos + (finished || total === 0 ? 0 : 1), total)}/{total}
@@ -179,6 +176,18 @@ export function sessionLine(total: number, fresh: number) {
     return t('hoc.tongKet', { n: total, moi: fresh, on: total - fresh });
 }
 
+/** Chủ đề nhỏ đứng ngay sau `slug` trong cây (bỏ chủ đề khoá); không có thì null. */
+export function chuDeKe(cay: CayChuDe, slug: string): { slug: string; name: string } | null {
+    const ds = cay.groups.flatMap((g) => g.parents.flatMap((p) => p.topics));
+    const i = ds.findIndex((cd) => cd.slug === slug);
+    if (i < 0) return null;
+    return ds.slice(i + 1).find((cd) => !cd.locked) ?? null;
+}
+
+/**
+ * Màn Xong phiên (giao diện L, đợt 12; design/mau/xong-phien.html): ảnh ăn mừng, ba ô số đếm lên, tiến độ của chủ đề,
+ * chuỗi bảy ngày, huy hiệu mới; học hết chủ đề thì bản lớn và nút sang chủ đề kế. Danh sách lên chặng nằm trong khối gập.
+ */
 export function Summary(props: {
     done: Done[];
     byId: Map<number, TheHoc>;
@@ -187,15 +196,20 @@ export function Summary(props: {
     cheDo: CheDo;
     tenChuDe?: string;
     daGuiHet: boolean;
+    onExit: () => void;
 }) {
-    const { done, byId, chuDe, chiOn, cheDo, tenChuDe } = props;
+    const { done, byId, chuDe, chiOn, cheDo, tenChuDe, onExit } = props;
     const { settings } = useStore();
     const { cho } = useHangCho();
     const [conLai, setConLai] = useState<ConLai | null>(null);
+    const [trang, setTrang] = useState<TrangChuDe['data'] | null>(null);
+    const [homNay, setHomNay] = useState<HomNayData | null>(null);
+    const [ke, setKe] = useState<{ slug: string; name: string } | null>(null);
     // Máy chủ đã nhận hết lượt của phiên này (mất mạng thì chờ tới khi hàng chờ gửi được)
     const daGui = props.daGuiHet && cho === 0;
+    const laChuDe = chuDe !== null && idBo(chuDe) === null;
 
-    // Biết phiên tới còn gì sau khi máy chủ đã nhận hết lượt của phiên này
+    // Biết phiên tới còn gì, tiến độ của chủ đề và chuỗi ngày sau khi máy chủ đã nhận hết lượt; lỗi thì bỏ qua
     useEffect(() => {
         if (!daGui) return;
         let bo = false;
@@ -203,10 +217,19 @@ export function Summary(props: {
             ({ data }) => !bo && setConLai(data),
             () => {},
         );
+        api.lay<{ data: HomNayData }>('/hom-nay').then(
+            ({ data }) => !bo && setHomNay(data),
+            () => {},
+        );
+        if (laChuDe)
+            api.lay<TrangChuDe>(`/chu-de/${chuDe}`).then(
+                ({ data }) => !bo && setTrang(data),
+                () => {},
+            );
         return () => {
             bo = true;
         };
-    }, [daGui, chuDe, chiOn, cheDo]);
+    }, [daGui, chuDe, chiOn, cheDo, laChuDe]);
 
     // Chỉ lượt được tính (lượt đầu của mỗi thẻ): lượt ôn lại sau khi Quên không đổi mức, không đếm
     const stats = useMemo(() => {
@@ -215,42 +238,96 @@ export function Summary(props: {
         const perGrade = Object.fromEntries(GRADES.map((g) => [g.id, tinh.filter((d) => d.grade === g.id).length])) as Record<Grade, number>;
         return { total: tinh.length, fresh: tinh.filter((d) => d.before === 0).length, grown, perGrade };
     }, [done]);
+
+    const n = trang?.topic.card_count ?? 0;
+    const den = trang ? Math.max(0, n - (trang.progress.levels[0] ?? 0)) : 0;
+    const xongChuDe = trang !== null && n > 0 && den >= n && stats.fresh > 0;
+    const boChuDe = trang?.topic.collection.code ?? null;
+
+    useEffect(() => {
+        if (!xongChuDe || !chuDe || !boChuDe) return;
+        let bo = false;
+        api.lay<{ data: CayChuDe }>(`/chu-de?bo=${boChuDe}`).then(
+            ({ data }) => !bo && setKe(chuDeKe(data, chuDe)),
+            () => {},
+        );
+        return () => {
+            bo = true;
+        };
+    }, [xongChuDe, chuDe, boChuDe]);
+
     const newLimit = settings.newPerSession === 'all' ? Infinity : settings.newPerSession;
     const more = conLai !== null && conLai.review + conLai.new > 0;
     const xong = conLai !== null && !more;
     const back = chuDe ? { to: duongVe(chuDe), label: t(idBo(chuDe) !== null ? 'boThe.veBo' : 'chuDe.veChuDe') } : { to: '/hom-nay', label: t('chung.veHomNay') };
+    const [tenNgan, phuTen] = tenChuDe ? tachTen(tenChuDe, '—') : ['', null];
+    const langTen = phuTen ? 'de' : undefined;
+    const huyHieu = homNay?.badges_today ?? [];
+    const lopChinh = 'flex min-h-12 items-center justify-center gap-2 rounded-md bg-tim px-6 font-bold text-on-tim hover:bg-tim-strong';
+    const lopPhu = 'flex min-h-12 items-center justify-center rounded-md border border-line-strong px-6 font-semibold hover:bg-sunken';
+    const tenKe = ke ? tachTen(ke.name, '—')[0] : '';
 
     return (
-        <main className="mx-auto w-full max-w-[640px] flex-1 px-5 py-6">
-            <h1 className="text-headline font-bold">{t('hoc.xongPhien')}</h1>
-            {tenChuDe && <p className="text-ink-2">{tenChuDe}</p>}
-            <p className="mt-4 text-title">
-                {sessionLine(stats.total, stats.fresh)} {stats.grown.length > 0 ? t('hoc.theLenMuc', { n: stats.grown.length }) : t('hoc.chuaLenMuc')}
-            </p>
-            <p className="mt-1 text-label text-ink-2 tabular-nums">{GRADES.map((g) => `${g.label} ${stats.perGrade[g.id]}`).join(' · ')}</p>
-            {props.daGuiHet && cho > 0 && <p className="mt-3 text-label text-ink-2">{t('hoc.conChoGui', { n: cho })}</p>}
-
-            {stats.grown.length > 0 && <LenChang grown={stats.grown} byId={byId} />}
-
-            {xong && <p className="mt-8 font-semibold">{t('hoc.hetChoNay')}</p>}
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                {more && (
-                    <Link
-                        to={duongHoc(chuDe, chiOn, cheDo)}
-                        className="flex min-h-12 items-center justify-center rounded-md bg-tim px-6 font-bold text-on-tim hover:bg-tim-strong"
-                    >
-                        {conLai.new > 0 ? t('chuDe.hocTiep') : t('hoc.onTiep')}
-                        <span className="ml-2 text-label font-semibold tabular-nums">{t('chuDe.onVaMoi', { on: conLai.review, moi: Math.min(conLai.new, newLimit) })}</span>
-                    </Link>
+        <main className="mx-auto w-full max-w-[640px] flex-1 pb-6">
+            <MungXong
+                bia={biaTheoChuDe(chuDe) ?? bia('xong')}
+                tua={xongChuDe ? t('xongL.xongChuDe') : t('hoc.xongPhien')}
+                phu={tenChuDe ? (xongChuDe ? `${tenNgan} · ${t('xongL.soTu', { x: so(n), n: so(n) })}` : tenNgan) : undefined}
+                langPhu={langTen}
+                kieu={xongChuDe ? 'lon' : 'thuong'}
+                dong={{ onClick: onExit }}
+                tenDong={t('xongL.dong')}
+            />
+            <div className="px-4 pt-3.5 md:px-0">
+                <OSoLieu
+                    ds={[
+                        { so: stats.total, nhan: t('xongL.theDaHoc') },
+                        { so: stats.total - stats.perGrade.quen, sau: `/${so(stats.total)}`, nhan: t('xongL.nhoDuoc') },
+                        { so: stats.grown.length, nhan: t('xongL.lenChang') },
+                    ]}
+                />
+                {props.daGuiHet && cho > 0 && <p className="mt-3 text-label text-ink-2">{t('hoc.conChoGui', { n: cho })}</p>}
+                {trang && n > 0 && <TheTienDoXong ten={tenNgan || trang.topic.name} lang={langTen} tu={Math.max(0, den - stats.fresh)} den={den} n={n} />}
+                {homNay && <TuanHoc streak={homNay.streak} days={homNay.days} />}
+                {huyHieu.length > 0 && (
+                    <p className="mt-2.5">
+                        <Link to="/thanh-tich" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-2">
+                            {t('xongL.huyHieuMoi', { ten: huyHieu.map(tenHuyHieu).join(', ') })}
+                        </Link>
+                    </p>
                 )}
-                <Link
-                    to={back.to}
-                    className={`flex min-h-12 items-center justify-center rounded-md px-6 font-semibold ${
-                        more ? 'border border-line-strong hover:bg-sunken' : 'bg-tim font-bold text-on-tim hover:bg-tim-strong'
-                    }`}
-                >
-                    {back.label}
-                </Link>
+
+                {xong && !ke && <p className="mt-6 font-semibold">{t('hoc.hetChoNay')}</p>}
+                <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+                    {ke ? (
+                        <Link to={`/chu-de/${ke.slug}`} className={lopChinh}>
+                            {t('xongL.chuDeKe')}
+                            <span lang="de" className="text-label font-semibold opacity-80">
+                                {tenKe}
+                            </span>
+                        </Link>
+                    ) : (
+                        more && (
+                            <Link to={duongHoc(chuDe, chiOn, cheDo)} className={lopChinh}>
+                                {conLai.new > 0 ? t('chuDe.hocTiep') : t('hoc.onTiep')}
+                                <span className="text-label font-semibold tabular-nums opacity-80">{t('chuDe.onVaMoi', { on: conLai.review, moi: Math.min(conLai.new, newLimit) })}</span>
+                            </Link>
+                        )
+                    )}
+                    <Link to={back.to} className={more || ke ? lopPhu : lopChinh}>
+                        {back.label}
+                    </Link>
+                </div>
+
+                {stats.grown.length > 0 && (
+                    <details data-len-chang className="mt-5 border-t border-line pt-1">
+                        <summary className="lb-gap flex min-h-11 cursor-pointer items-center text-label font-semibold text-ink-2">
+                            {t('xongL.theLenChang', { n: so(stats.grown.length) })}
+                        </summary>
+                        <p className="text-label text-ink-2 tabular-nums">{GRADES.map((g) => `${g.label} ${stats.perGrade[g.id]}`).join(' · ')}</p>
+                        <LenChang grown={stats.grown} byId={byId} />
+                    </details>
+                )}
             </div>
         </main>
     );
@@ -258,11 +335,8 @@ export function Summary(props: {
 
 function LenChang({ grown, byId }: { grown: { id: number; from: number; to: number }[]; byId: Map<number, TheHoc> }) {
     return (
-        <section aria-labelledby="len-chang" className="mt-8">
-            <h2 id="len-chang" className="text-title font-bold">
-                {t('hoc.lenChang')}
-            </h2>
-            <ul className="mt-2 grid gap-x-8 sm:grid-cols-2">
+        <section aria-label={t('hoc.lenChang')} className="mt-1">
+            <ul className="grid gap-x-8 sm:grid-cols-2">
                 {grown.map((c, i) => (
                     <LenChangMot key={c.id} c={c} i={i} the={byId.get(c.id)} />
                 ))}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import tep from '../../../../public/anh/bia/bia.json';
-import { bia, biaChuDeVua, CAC_BIA } from './bia';
+import { bia, biaChuDeVua, biaChuong, biaTheoChuDe, CAC_BIA } from './bia';
 
 // Chỉ lấy tên file (không nạp ảnh): kiểm mỗi ảnh có đủ hai cỡ trong public/anh/bia/
 const CAC_FILE = Object.keys(import.meta.glob('../../../../public/anh/bia/*.jpg', { query: '?url' })).map((p) => p.split('/').pop());
@@ -22,5 +22,16 @@ describe('ảnh bìa', () => {
         expect(biaChuDeVua('lw-k13-neu-in-der-nachbarschaft')).toBeNull();
         expect(biaChuDeVua('lw-x-a1')).toBeNull();
         expect(biaChuDeVua('banh-va-tiem-banh')).toBeNull();
+    });
+
+    it('đợt 12: bìa theo chủ đề nhỏ và mã chương', () => {
+        expect(biaTheoChuDe('lw-k01b-woher-kommst-du')?.ten).toBe('k01');
+        expect(biaTheoChuDe('lw-k01-hallo')?.ten).toBe('k01');
+        expect(biaTheoChuDe('bo-12')).toBeNull();
+        expect(biaTheoChuDe(null)).toBeNull();
+        expect(biaTheoChuDe('lw-k40a-abc')).toBeNull();
+        expect(biaChuong('K01')?.ten).toBe('k01');
+        expect(biaChuong('K13')).toBeNull();
+        expect(bia('xong')?.ten).toBe('xong');
     });
 });

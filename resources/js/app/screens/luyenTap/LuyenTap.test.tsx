@@ -563,6 +563,14 @@ describe('Điền câu và Chia động từ', () => {
         key('Enter');
 
         expect(await screen.findByRole('heading', { level: 1, name: 'Đúng ngay lần đầu 1/2 câu.' })).toBeTruthy();
+        // Đợt 12: tổng kết có ảnh ăn mừng (bản thường vì còn câu sai), ba ô số liệu, nút Đóng tới trang về; không thanh trên
+        expect((document.querySelector('[data-mung]') as HTMLElement).dataset.mung).toBe('thuong');
+        expect(document.querySelector('[data-mung] img')?.getAttribute('src')).toBe('/anh/bia/xong-600.jpg');
+        expect(screen.getByText('1 câu đúng')).toBeTruthy();
+        expect(screen.getByText('1 câu cần ôn')).toBeTruthy();
+        expect(screen.getByText('2 câu đã làm')).toBeTruthy();
+        expect(screen.getByRole('link', { name: 'Thoát (Esc)' }).getAttribute('href')).toBe('/bai-tap');
+        expect(screen.queryByRole('progressbar')).toBeNull();
         const gui = ketQuaGui(goi);
         expect(gui).toHaveLength(1);
         expect(gui[0]).toMatchObject({ mode: 'conjugate', grading: 'instant', set: null });

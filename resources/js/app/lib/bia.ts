@@ -36,9 +36,17 @@ export const bia = (ten: string): Bia | null => THEO_TEN.get(ten) ?? null;
 
 /** Bìa của chủ đề vừa theo slug dữ liệu Đức–Anh (lw-k01-hallo → k01); mục "Extra vocabulary" (lw-x-…) hay chương chưa có ảnh thì null. */
 export function biaChuDeVua(slug: string): Bia | null {
-    const m = /^lw-(k\d\d)-/.exec(slug);
+    return biaTheoChuDe(slug);
+}
+
+/** Đợt 12: bìa theo slug chủ đề vừa (lw-k01-hallo) hay chủ đề nhỏ (lw-k01b-woher-kommst-du); bộ thẻ, null, chương chưa có ảnh thì null. */
+export function biaTheoChuDe(slug: string | null): Bia | null {
+    const m = slug ? /^lw-(k\d\d)[a-z]?-/.exec(slug) : null;
     return m ? bia(m[1]) : null;
 }
+
+/** Đợt 12: bìa theo mã chương của Lộ trình (K01 → k01). */
+export const biaChuong = (ma: string): Bia | null => bia(ma.toLowerCase());
 
 /** Đường ảnh hai cỡ cho srcSet. */
 export const duongBia = (ten: string, rong: 600 | 1200) => `/anh/bia/${ten}-${rong}.jpg`;

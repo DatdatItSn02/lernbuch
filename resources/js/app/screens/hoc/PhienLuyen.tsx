@@ -123,11 +123,12 @@ export function PhienLuyen({ phien, chuDe, chiOn, onExit }: { phien: PhienHoc; c
     const level = muc && muc.kieu !== 'match' ? (levels[muc.the.id] ?? 0) : 0;
     return (
         <div className="flex min-h-dvh flex-col bg-paper text-ink">
-            <Header onExit={onExit} pos={xong} total={phien.cards.length} finished={finished} offline={phien.offline} />
+            {/* Đợt 12: màn Xong phiên có nút đóng trên ảnh, không vẽ thanh trên */}
+            {!(phien.cards.length > 0 && (finished || !muc)) && <Header onExit={onExit} pos={xong} total={phien.cards.length} finished={finished} offline={phien.offline} />}
             {phien.cards.length === 0 ? (
                 <Empty onExit={onExit} lyDo={cheDo === 'sentence' ? t('hoc.khongCoCau') : undefined} />
             ) : finished || !muc ? (
-                <Summary done={done} byId={byId} chuDe={chuDe} chiOn={chiOn} cheDo={cheDo} tenChuDe={phien.topic?.name} daGuiHet={daGuiHet} />
+                <Summary done={done} byId={byId} chuDe={chuDe} chiOn={chiOn} cheDo={cheDo} tenChuDe={phien.topic?.name} daGuiHet={daGuiHet} onExit={onExit} />
             ) : muc.kieu === 'match' ? (
                 <VongGhep key={vt} muc={muc} langs={settings.langs} onCham={cham} onTiep={() => tiep(null)} />
             ) : (

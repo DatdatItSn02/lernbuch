@@ -6,12 +6,12 @@ import { duongBia, type Bia } from '../lib/bia';
 import { t } from '../i18n';
 
 /** Chữ trên ảnh: màu ngà cố định (không theo bản sáng tối) vì nằm trên lớp phủ tối. */
-const CHU_TREN_ANH = 'text-[oklch(97.5%_0.008_75)] [text-shadow:0_1px_2px_rgb(0_0_0/0.45)]';
+export const CHU_TREN_ANH = 'text-[oklch(97.5%_0.008_75)] [text-shadow:0_1px_2px_rgb(0_0_0/0.45)]';
 /** Lớp phủ tối dần từ dưới lên, đủ cho chữ ngà trên ảnh sáng nhất. */
 const PHU = 'pointer-events-none absolute inset-x-0 top-[30%] bottom-0 bg-gradient-to-t from-[rgb(15_18_28/0.92)] via-[rgb(15_18_28/0.55)] to-transparent';
 
 /** Ảnh phủ kín khung theo điểm nhìn; lỗi tải thì báo để nơi gọi chuyển sang dạng chữ. */
-function AnhPhu({ b, sizes, uuTien = false, onLoi }: { b: Bia; sizes: string; uuTien?: boolean; onLoi: () => void }) {
+export function AnhPhu({ b, sizes, uuTien = false, onLoi }: { b: Bia; sizes: string; uuTien?: boolean; onLoi: () => void }) {
     return (
         <img
             src={duongBia(b.ten, 600)}

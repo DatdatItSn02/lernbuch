@@ -5,6 +5,8 @@ import { nenTuGiaiThich } from '../../components/ai/NutGiaiThichTu';
 import { useTaiKhoan } from '../../state/taiKhoan';
 import { Check, Coins, X } from 'lucide-react';
 import { HIEN_XU } from '../../lib/xu';
+import { MungXong, OSoLieu } from '../../components/MungXong';
+import { bia } from '../../lib/bia';
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { AudioButton } from '../../components/AudioButton';
@@ -582,6 +584,7 @@ export function ChayBai({
     onLamLai,
     onLuyenTiep,
     ghiChu,
+    nhung,
 }: {
     cau: CauChay[];
     ve: string;
@@ -590,6 +593,8 @@ export function ChayBai({
     onLamLai: (sai: CauChay[]) => void;
     onLuyenTiep?: () => void;
     ghiChu?: string;
+    /** Đợt 12: nhúng vào trình học từng bước: không thanh trên, hết câu gửi kết quả rồi gọi onXong thay màn tổng kết. */
+    nhung?: { onXong: (kq: { dung: number; tong: number; sai: number }) => void };
 }) {
     const navigate = useNavigate();
     const [hang, setHang] = useState(() => cau.map((c) => ({ c, onLai: false })));
@@ -637,9 +642,16 @@ export function ChayBai({
     const tinh = cau.filter((c) => c.kind !== 'open');
     const dung = tinh.filter((c) => kq[c.khoa]?.diem === 2);
     const sai = tinh.filter((c) => kq[c.khoa]?.diem !== 2);
+    const daBaoNhung = useRef(false);
+    useEffect(() => {
+        if (!nhung || !het || !daGui || daBaoNhung.current) return;
+        daBaoNhung.current = true;
+        nhung.onXong({ dung: dung.length, tong: tinh.length, sai: sai.length });
+    }, [nhung, het, daGui, dung.length, tinh.length, sai.length]);
 
     return (
         <div className="flex min-h-dvh flex-col bg-paper text-ink">
+            {!het && !nhung && (
             <header className="mx-auto flex w-full max-w-[640px] items-center gap-4 px-4 pt-3 pb-2">
                 <Link to={ve} aria-label={t('lamBai.thoat')} className="flex size-11 items-center justify-center rounded-md text-ink-2 hover:bg-sunken hover:text-ink">
                     <X size={24} aria-hidden="true" />
@@ -656,6 +668,7 @@ export function ChayBai({
                 </div>
                 <span className="min-w-12 text-right text-label font-semibold tabular-nums text-ink-2">{`${het ? cau.length : xong}/${cau.length}`}</span>
             </header>
+            )}
             {muc?.c.amThanh ? (
                 <div className="mx-auto w-full max-w-[640px] px-4 pt-4" data-am-thanh-bo>
                     <audio controls preload="none" src={muc.c.amThanh} aria-label={t('lamBai.ngheBaiNghe')} className="w-full" />
@@ -669,16 +682,37 @@ export function ChayBai({
             )}
             {muc ? (
                 <MotCau key={vt} c={muc.c} onLai={muc.onLai} onTraLoi={(d, chu, tc) => traLoi(muc.c, d, chu, tc)} onTiep={tiep} />
-            ) : (
+            ) : nhung ? (
                 <main className="mx-auto w-full max-w-[640px] flex-1 px-5 py-6">
-                    <h1 className="text-headline font-bold">
-                        {tinh.length === 0
-                            ? t('lamBai.daXong')
-                            : sai.length === 0
-                              ? t('lamBai.dungHet', { tong: so(tinh.length) })
-                              : t('lamBai.ketQua', { ok: so(dung.length), tong: so(tinh.length) })}
-                    </h1>
-                    {ghiChu && <p className="mt-1 text-ink-2">{ghiChu}</p>}
+                    <DongXu daGui={daGui} />
+                </main>
+            ) : (
+                <main className="mx-auto w-full max-w-[640px] flex-1 pb-6">
+                    {/* Đợt 12: màn tổng kết có ảnh ăn mừng (design/mau/xong-phien.html); đúng hết thì bản lớn */}
+                    <MungXong
+                        bia={bia('xong')}
+                        tua={
+                            tinh.length === 0
+                                ? t('lamBai.daXong')
+                                : sai.length === 0
+                                  ? t('lamBai.dungHet', { tong: so(tinh.length) })
+                                  : t('lamBai.ketQua', { ok: so(dung.length), tong: so(tinh.length) })
+                        }
+                        phu={ghiChu}
+                        kieu={tinh.length > 0 && sai.length === 0 ? 'lon' : 'thuong'}
+                        dong={{ to: ve }}
+                        tenDong={t('lamBai.thoat')}
+                    />
+                    <div className="px-5 pt-3.5 md:px-0">
+                    {tinh.length > 0 && (
+                        <OSoLieu
+                            ds={[
+                                { so: dung.length, nhan: t('xongL.cauDung') },
+                                { so: sai.length, nhan: t('xongL.cauCanOn') },
+                                { so: tinh.length, nhan: t('xongL.cauDaLam') },
+                            ]}
+                        />
+                    )}
                     <DongXu daGui={daGui} />
                     <DanhSachSai ds={sai} />
                     <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -695,6 +729,7 @@ export function ChayBai({
                         <Link to={ve} className={LOP_NUT_PHU}>
                             {t('chung.quayLai')}
                         </Link>
+                    </div>
                     </div>
                 </main>
             )}
