@@ -1,0 +1,47 @@
+workflow: tai-bia  job: tai  status: success
+commit: 897fc7f27ca71a403a8b287ab2237a55ad99143b  ref: work/giao-dien-l  run: 50654214927
+
+✔ lt-nghe
+✔ lt-doc
+✔ lt-viet
+✔ lt-noi
+✔ lt-de
+✔ lt-ngu-phap
+✔ lt-bai-tap
+✔ k01
+✔ k02
+✔ k03
+✔ k04
+✔ k05
+✔ k06
+✔ k07
+✔ k08
+✔ k09
+✔ k10
+✔ k11
+✔ k12
+✔ xong
+KẾT QUẢ: 20 ảnh bìa, 0 lỗi
+
+----- cuối log -----
+✔ lt-nghe
+✔ lt-doc
+✔ lt-viet
+✔ lt-noi
+✔ lt-de
+✔ lt-ngu-phap
+✔ lt-bai-tap
+✔ k01
+✔ k02
+✔ k03
+✔ k04
+✔ k05
+✔ k06
+✔ k07
+✔ k08
+✔ k09
+✔ k10
+✔ k11
+✔ k12
+✔ xong
+KẾT QUẢ: 20 ảnh bìa, 0 lỗi

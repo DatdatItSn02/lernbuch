@@ -245,5 +245,18 @@
   "alt_en": "A person working at a computer",
   "nguon": "https://commons.wikimedia.org/wiki/File:Apple-blogging-coder-36990.jpg",
   "giay_phep": "CC0"
+ },
+ {
+  "ten": "xong",
+  "rong": 1200,
+  "cao": 826,
+  "focus": [
+   52,
+   55
+  ],
+  "alt_vi": "Một người đứng trên đỉnh núi lúc bình minh",
+  "alt_en": "A person standing on a summit at sunrise",
+  "nguon": "https://commons.wikimedia.org/wiki/File:Watching_a_Silver_Rock_Sunrise_(Unsplash).jpg",
+  "giay_phep": "CC0"
  }
 ]

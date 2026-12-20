@@ -1,5 +1,5 @@
 workflow: tai-bia  job: tai  status: success
-commit: be479d93288b57bc1d066e3d51e726a48003ebcb  ref: work/giao-dien-l  run: 50431692222
+commit: 897fc7f27ca71a403a8b287ab2237a55ad99143b  ref: work/giao-dien-l  run: 50654214927
 
 ✔ lt-nghe
 ✔ lt-doc
@@ -20,7 +20,8 @@ commit: be479d93288b57bc1d066e3d51e726a48003ebcb  ref: work/giao-dien-l  run: 50
 ✔ k10
 ✔ k11
 ✔ k12
-KẾT QUẢ: 19 ảnh bìa, 0 lỗi
+✔ xong
+KẾT QUẢ: 20 ảnh bìa, 0 lỗi
 
 ----- cuối log -----
 ✔ lt-nghe
@@ -42,4 +43,5 @@ KẾT QUẢ: 19 ảnh bìa, 0 lỗi
 ✔ k10
 ✔ k11
 ✔ k12
-KẾT QUẢ: 19 ảnh bìa, 0 lỗi
+✔ xong
+KẾT QUẢ: 20 ảnh bìa, 0 lỗi
