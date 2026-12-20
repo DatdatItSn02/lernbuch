@@ -1,19 +1,16 @@
 {
-  "ghi_chu": "Từ khoá tìm ảnh bìa (giao diện L, đợt 11): ô kỹ năng ở Luyện tập và bìa chủ đề vừa (72 chương K01..K72). tim.py lấy tối đa 'moi_chu_de' ảnh CC0 hoặc phạm vi công cộng, ngang, rộng từ 2000px. Chạy bằng workflow tim-bia, kết quả ở ci-results:anh-bia-tim/.",
-  "moi_chu_de": 6,
+  "ghi_chu": "Từ khoá tìm ảnh bìa (giao diện L, đợt 11): ô kỹ năng ở Luyện tập và bìa chủ đề vừa (72 chương K01..K72). tim.py lấy tối đa 'moi_chu_de' ảnh CC0 hoặc phạm vi công cộng, ngang, rộng từ 2000px. Chạy bằng workflow tim-bia, kết quả ở ci-results:anh-bia-tim/. Lượt 21/12 (đợt 12): ảnh đỉnh núi cho màn \"Xong phiên\"; danh sách từ khoá của lượt 19/12 (ô Luyện tập, bìa A1) xem ở lịch sử git của file này.",
+  "moi_chu_de": 8,
   "chu_de": [
-    "headphones", "earphones", "vinyl record", "radio",
-    "open book", "reading book", "newspaper", "magazine",
-    "notebook pen", "fountain pen", "handwriting", "typewriter", "letter envelope",
-    "microphone", "conversation", "people talking", "telephone",
-    "exam", "pencil", "students", "classroom", "lecture hall", "stopwatch",
-    "blackboard", "chalkboard", "dictionary", "alphabet letters", "scrabble", "desk",
-    "handshake", "greeting", "family", "children playing", "grandparents",
-    "breakfast", "dinner table", "alarm clock", "calendar", "cinema", "cafe friends",
-    "apartment building", "living room", "sofa", "subway", "city street", "crosswalk",
-    "clothes", "shopping", "stethoscope", "running", "yoga",
-    "umbrella", "suitcase", "beach holiday", "office", "laptop work",
-    "neighbourhood houses", "balcony", "party", "birthday", "gift",
-    "school", "playground children", "backpack", "bank", "mailbox", "old photographs", "photo album"
+    "mountain summit",
+    "summit cross",
+    "hiker summit",
+    "mountain peak sunrise",
+    "alpine panorama",
+    "mountain hut",
+    "mountain trail",
+    "Gipfel",
+    "Alps hiking",
+    "summit view"
   ]
 }
