@@ -4,13 +4,26 @@ use App\Console\Commands\NhapLernwebTatCa;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 
-// Đức–Anh đợt 9 (docs/viec-de-en-dot-9.md mục 3): nhập đủ sáu gói một lần, tự kiểm số lượng, nhập lại không đổi.
+// Đức–Anh đợt 9 (docs/viec-de-en-dot-9.md mục 3): nhập đủ các gói một lần (đợt 10 thêm tu-chu-de), tự kiểm số lượng, nhập lại không đổi.
 
 beforeEach(fn () => $this->seed());
 
+/** Gốc mẫu: raw_v7 bản V6 (có wortschatz/, Đức–Anh đợt 10) và ba thư mục lesen, schreiben, sprechen của mẫu cũ. */
 function gocLw(): string
 {
-    return base_path('tests/fixtures/lernweb');
+    static $goc = null;
+
+    if ($goc === null) {
+        $goc = sys_get_temp_dir().'/lwg-'.uniqid();
+        mkdir($goc);
+        symlink(base_path('tests/fixtures/lernweb-v6/raw_v7'), "{$goc}/raw_v7");
+
+        foreach (['lesen', 'schreiben', 'sprechen'] as $d) {
+            symlink(base_path("tests/fixtures/lernweb/{$d}"), "{$goc}/{$d}");
+        }
+    }
+
+    return $goc;
 }
 
 /** Số đọc được của từng gói trên mẫu (chạy thử từng gói; gói nghe cần khoá học đã nhập). @return array<string, array<string, int>> */
@@ -28,18 +41,18 @@ function soMauLw(): array
     return $mong;
 }
 
-it('chạy thử: sáu gói, nghe chờ khoa-hoc, mã 0, không ghi dòng nào', function () {
+it('chạy thử: đủ các gói, nghe chờ khoa-hoc, mã 0, không ghi dòng nào', function () {
     $ma = Artisan::call('app:nhap-lernweb-tat-ca', ['--goc' => gocLw()]);
     $ra = Artisan::output();
 
-    expect($ma)->toBe(0, $ra)->and($ra)->toContain('chờ khoa-hoc')->toContain('✔ Đủ sáu gói');
+    expect($ma)->toBe(0, $ra)->and($ra)->toContain('chờ khoa-hoc')->toContain('✔ Đủ các gói');
 
     expect(DB::table('reading_texts')->whereNotNull('code')->count())->toBe(0)
         ->and(DB::table('listening_clips')->whereNotNull('code')->count())->toBe(0)
         ->and(DB::table('course_chapters')->count())->toBe(0);
 });
 
-it('ghi: đủ nội dung của sáu gói; lần hai --kiem --khong-doi khớp số và 0 tạo, 0 sửa', function () {
+it('ghi: đủ nội dung của các gói; lần hai --kiem --khong-doi khớp số và 0 tạo, 0 sửa', function () {
     test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => gocLw(), '--ghi' => true])->assertExitCode(0);
 
     expect(DB::table('course_chapters')->count())->toBeGreaterThan(0)
@@ -47,12 +60,13 @@ it('ghi: đủ nội dung của sáu gói; lần hai --kiem --khong-doi khớp s
         ->and(DB::table('writing_tasks')->whereNotNull('code')->count())->toBeGreaterThan(0)
         ->and(DB::table('exam_sets')->whereNotNull('code')->count())->toBeGreaterThan(0)
         ->and(DB::table('speaking_sets')->count())->toBeGreaterThan(0)
-        ->and(DB::table('listening_clips')->whereNotNull('code')->count())->toBeGreaterThan(0);
+        ->and(DB::table('listening_clips')->whereNotNull('code')->count())->toBeGreaterThan(0)
+        ->and(DB::table('cards')->where('card_key', 'like', 'lw-s-%')->count())->toBeGreaterThan(0);
 
     config(['lernweb.mong_doi' => soMauLw()]);
 
     test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => gocLw(), '--ghi' => true, '--kiem' => true, '--khong-doi' => true])
-        ->expectsOutputToContain('✔ Đủ sáu gói, số lượng khớp')->assertExitCode(0);
+        ->expectsOutputToContain('✔ Đủ các gói, số lượng khớp')->assertExitCode(0);
 });
 
 it('ghi lại sau khi câu bài nghe bị sửa tay: --khong-doi báo lệch, mã 1', function () {

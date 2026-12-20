@@ -12,7 +12,7 @@ use RuntimeException;
 class NhapLernweb extends Command
 {
     protected $signature = 'app:nhap-lernweb
-        {goi : gói dữ liệu: tu-vung, khoa-hoc, doc, viet, noi, nghe (nghe đọc khối khoá học trong database, thư mục không dùng)}
+        {goi : gói dữ liệu: tu-vung, tu-chu-de (từ theo chủ đề, cần raw_v7/wortschatz/), khoa-hoc, doc, viet, noi, nghe (nghe đọc khối khoá học trong database, thư mục không dùng)}
         {nguon : thư mục gói Lộ trình (có raw_v7/) hoặc chính raw_v7/}
         {--ghi : ghi vào database (không có thì chỉ chạy thử, in báo cáo)}
         {--ban-nhap : ghi nháp thay vì xuất bản}
@@ -35,6 +35,7 @@ class NhapLernweb extends Command
         'de_luyen' => 'Đề luyện', 'phan_de_luyen' => 'Phần của đề luyện', 'bang_thi_noi' => 'Bảng điểm thi nói',
         // Gói nghe (Đức–Anh đợt 7a)
         'bai_nghe' => 'Bài nghe (nháp tới khi có âm thanh)', 'cau_nghe' => 'Câu bài nghe', 'noi_khoi' => 'Khối nối bài nghe', 'noi_bo' => 'Bộ câu hỏi nối bài nghe',
+        // Gói tu-chu-de (Đức–Anh đợt 10) dùng lại the, chu_de_tang_1…3
         'bo_de_noi' => 'Bộ đề nói', 'phan_noi' => 'Phần của bộ đề nói', 'de_noi_dai' => 'Đề nói dài', 'cau_doc_theo' => 'Câu đọc theo',
     ];
 
@@ -89,6 +90,12 @@ class NhapLernweb extends Command
         $cap = array_filter($bc->so, fn ($k) => str_starts_with((string) $k, 'cap '), ARRAY_FILTER_USE_KEY);
         ksort($cap);
         $this->line('  theo cấp: '.implode(' · ', array_map(fn ($k, $n) => substr($k, 4).' '.$so($n), array_keys($cap), $cap)));
+        // Bản Wortschatz V6 (đợt 10): câu ví dụ, IPA, ghi chú, số nhiều
+        $khac = array_diff_key($bc->so, $cap, ['doc' => 0, 'chu_de_nho' => 0]);
+
+        if ($khac !== []) {
+            $this->line('  khác: '.implode(' · ', array_map(fn ($k, $n) => "{$k} ".$so($n), array_keys($khac), $khac)));
+        }
     }
 
     /** @param  callable(int): string  $so */

@@ -27,6 +27,10 @@ final class NguonMacDinh
         'lernweb-sprechen' => [
             'name' => 'Lernweb Sprechen A1–C2', 'license' => 'tự soạn', 'commercial_use' => 'allowed', 'attribution' => null, 'url' => null,
         ],
+        // Đức–Anh đợt 10: từ theo chủ đề của Wortschatz V6 (người dùng 20/12: tự soạn, được phép)
+        'lernweb-wortschatz' => [
+            'name' => 'Lernweb Wortschatz nach Themen', 'license' => 'tự soạn', 'commercial_use' => 'allowed', 'attribution' => null, 'url' => null,
+        ],
         'wiktionary-de' => [
             'name' => 'German Wiktionary (Kaikki, Wiktextract), ipa-dict', 'license' => 'CC BY-SA 4.0', 'commercial_use' => 'allowed',
             'attribution' => 'Pronunciations (IPA) and word data: German Wiktionary contributors, CC BY-SA 4.0, via Kaikki.org (Wiktextract). Additional pronunciations: ipa-dict (MIT).',

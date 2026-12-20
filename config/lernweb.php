@@ -1,6 +1,6 @@
 <?php
 
-// Nhập dữ liệu Lernweb Đức–Anh một lần đủ sáu gói (docs/viec-de-en-dot-9.md): app:nhap-lernweb-tat-ca.
+// Nhập dữ liệu Lernweb Đức–Anh một lần đủ các gói (docs/viec-de-en-dot-9.md): app:nhap-lernweb-tat-ca.
 // goc: thư mục gốc trên máy chủ (mặc định ~/lernbuch/shared/lernweb). mong_doi: số đọc được trên dữ liệu thật của người dùng
 // (đếm 16 đến 18/12, file việc đợt 1 đến 8 và 7a); khoá trong mỗi gói là tên mục của báo cáo, "tong:<tiền tố>" là tổng mọi mục
 // bắt đầu bằng tiền tố đó (so đúng từng ký tự, kể cả dấu cách).
@@ -15,6 +15,8 @@ return [
 
     'mong_doi' => [
         'tu-vung' => ['doc' => 8495],
+        // Đức–Anh đợt 10 (docs/viec-de-en-dot-10.md mục 6): nghĩa reference của Wortschatz V6
+        'tu-chu-de' => ['doc' => 6509, 'bo_trung' => 21, 'chu_de_nho' => 195],
         'khoa-hoc' => [
             'chuong' => 72, 'phan' => 577, 'bai_ngu_phap' => 216, 'bo' => 720, 'bo_co_ngu_canh' => 152, 'bo_co_loi_thoai' => 72,
             'cau_tu_cham' => 2201, 'tong:cau ' => 13479,

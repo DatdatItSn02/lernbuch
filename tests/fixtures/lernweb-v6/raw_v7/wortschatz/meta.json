@@ -1,0 +1,40 @@
+{
+ "schema_version": "6.3.1-test",
+ "language": "de",
+ "topics": [
+  {
+   "topic_id": "T01",
+   "de": "Wohnen",
+   "en": "Living"
+  },
+  {
+   "topic_id": "T02",
+   "de": "Wetter",
+   "en": "Weather"
+  },
+  {
+   "topic_id": "T03",
+   "de": "Arbeit",
+   "en": "Work"
+  }
+ ],
+ "domains": [
+  {
+   "domain_id": "F01",
+   "de": "Alltag",
+   "en": "Everyday life"
+  },
+  {
+   "domain_id": "F02",
+   "de": "Technik",
+   "en": "Technology"
+  }
+ ],
+ "chapters": [],
+ "lessons": [],
+ "attribution": [],
+ "counts": {
+  "forms": 14,
+  "senses": 25
+ }
+}

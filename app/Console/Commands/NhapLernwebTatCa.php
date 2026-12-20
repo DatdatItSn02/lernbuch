@@ -8,7 +8,7 @@ use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\BufferedOutput;
 
 /**
- * Nhập đủ sáu gói Lernweb Đức–Anh một lần theo thứ tự và tự kiểm số lượng (docs/viec-de-en-dot-9.md).
+ * Nhập đủ các gói Lernweb Đức–Anh một lần theo thứ tự và tự kiểm số lượng (docs/viec-de-en-dot-9.md).
  * Không có tham số vị trí để workflow dien-tap nhận được.
  */
 class NhapLernwebTatCa extends Command
@@ -22,10 +22,10 @@ class NhapLernwebTatCa extends Command
         {--chi= : chỉ chạy một gói}
         {--goc= : thư mục gốc (mặc định LERNWEB_GOC hoặc ~/lernbuch/shared/lernweb)}';
 
-    protected $description = 'Nhập đủ sáu gói Lernweb Đức–Anh theo thứ tự, tự kiểm số lượng';
+    protected $description = 'Nhập đủ các gói Lernweb Đức–Anh theo thứ tự, tự kiểm số lượng';
 
     /** Thứ tự cố định và thư mục con của từng gói (gói nghe đọc database, nhận thư mục gốc). */
-    public const GOI = ['tu-vung' => 'lo-trinh', 'khoa-hoc' => 'lo-trinh', 'doc' => 'lesen', 'viet' => 'schreiben', 'noi' => 'sprechen', 'nghe' => null];
+    public const GOI = ['tu-vung' => 'lo-trinh', 'tu-chu-de' => 'lo-trinh', 'khoa-hoc' => 'lo-trinh', 'doc' => 'lesen', 'viet' => 'schreiben', 'noi' => 'sprechen', 'nghe' => null];
 
     public function handle(): int
     {
@@ -174,7 +174,7 @@ class NhapLernwebTatCa extends Command
         }
 
         $this->line(count($ketQua) === count(self::GOI) && $thieu === []
-            ? '✔ Đủ sáu gói'.($this->option('kiem') ? ', số lượng khớp' : '')
+            ? '✔ Đủ các gói'.($this->option('kiem') ? ', số lượng khớp' : '')
             : '✔ Đạt với các gói đã chạy');
 
         return self::SUCCESS;

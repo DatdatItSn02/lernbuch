@@ -2,9 +2,9 @@
 
 use App\Console\Commands\NhapLernwebTatCa;
 
-// Đức–Anh đợt 9 (docs/viec-de-en-dot-9.md mục 2, 3): số mong đợi của sáu gói và cách so.
+// Đức–Anh đợt 9 (docs/viec-de-en-dot-9.md mục 2, 3): số mong đợi của các gói và cách so.
 
-it('config lernweb có đủ sáu gói, mọi số là số nguyên dương', function () {
+it('config lernweb có đủ các gói, mọi số là số nguyên dương', function () {
     $cfg = require __DIR__.'/../../config/lernweb.php';
 
     expect(array_keys($cfg['mong_doi']))->toBe(array_keys(NhapLernwebTatCa::GOI));

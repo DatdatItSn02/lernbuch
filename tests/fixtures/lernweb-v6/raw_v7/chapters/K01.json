@@ -1,0 +1,938 @@
+{
+ "meta": {
+  "id": "K01",
+  "title_de": "Hallo!",
+  "title_en": "Hello!",
+  "level": "A1.1",
+  "hours": 8,
+  "goethe": [
+   "Sprechen Teil 1"
+  ],
+  "grammar": [
+   "sein"
+  ],
+  "topics": [
+   "Begrüßung"
+  ]
+ },
+ "curriculum_links": {
+  "id": "K01",
+  "theme": "Erste Kontakte",
+  "review_pool": [],
+  "transfer_task": {
+   "id": "K01.TRANSFER.01"
+  }
+ },
+ "review_status": "probe",
+ "sections": [
+  {
+   "title": "Überblick · Overview",
+   "intro": [
+    "",
+    "**Willkommen.** Ein kurzer Überblick.",
+    "",
+    "| | |",
+    "|---|---|",
+    "| **Zeit** | 8 Stunden |",
+    ""
+   ],
+   "blocks": []
+  },
+  {
+   "title": "K01A · Guten Tag! — Greeting",
+   "intro": [
+    ""
+   ],
+   "blocks": [
+    {
+     "title": "Lernziele · Can-do",
+     "lines": [
+      "",
+      "- Ich kann grüßen. — *I can greet.*",
+      ""
+     ],
+     "exercises": [],
+     "block_id": "K01.S01.B00"
+    },
+    {
+     "title": "Wortschatz · Vocabulary",
+     "lines": [
+      "",
+      "| Deutsch | English |",
+      "|---|---|",
+      "| Hallo! | Hello! |"
+     ],
+     "exercises": [],
+     "block_id": "K01.S01.B01"
+    },
+    {
+     "title": "Dialog · Dialogue",
+     "lines": [
+      "",
+      "| Wer | Deutsch | English |",
+      "|---|---|---|",
+      "| Ana | Hallo! | Hi! |"
+     ],
+     "exercises": [],
+     "block_id": "K01.S01.B02"
+    },
+    {
+     "title": "Grammatik · Grammar",
+     "lines": [
+      "",
+      "Drei Punkte für den Anfang.",
+      "",
+      "**1. Sie oder du?** Zwei Formen.",
+      "",
+      "| | Beispiel |",
+      "|---|---|",
+      "| **Sie** | Wie heißen *Sie*? |",
+      "",
+      "**2. Das Verb.** Position 2.",
+      "",
+      "> **Tipp:** Laut lesen.",
+      "",
+      "**3. *sein*.** Ich bin, du bist."
+     ],
+     "exercises": [],
+     "block_id": "K01.S01.B03"
+    },
+    {
+     "title": "Übungen · Exercises",
+     "lines": [
+      "",
+      ""
+     ],
+     "exercises": [
+      {
+       "id": "Ü1",
+       "type": "mc",
+       "prompt": "Was passt? — What fits?",
+       "instruction": "Was passt? — What fits?",
+       "group_id": "K01.S01.B04.Ü1",
+       "context_markdown": "",
+       "block_context_markdown": "",
+       "lines": [
+        ""
+       ],
+       "source_block_ids": [],
+       "available_input_block_ids": [],
+       "items": [
+        {
+         "n": 1,
+         "q": "Es ist *früh*. a) Guten Morgen! | b) Gute Nacht!",
+         "a": "a",
+         "item_id": "K01.S01.B04.Ü1.01",
+         "answer_spec": {
+          "mode": "option_id",
+          "correct_option_id": "a",
+          "original": "a",
+          "review_status": "pending_independent_review"
+         },
+         "options": [
+          {
+           "id": "a",
+           "text": "Guten Morgen!"
+          },
+          {
+           "id": "b",
+           "text": "Gute *Nacht*!"
+          }
+         ],
+         "question_stem": "Es ist *früh*. Sie sagen:"
+        },
+        {
+         "n": 2,
+         "q": "Preis? a) 2 € | b) 3 € | c) 4 €",
+         "a": "c",
+         "item_id": "K01.S01.B04.Ü1.02",
+         "answer_spec": {
+          "mode": "option_id",
+          "correct_option_id": "c",
+          "explanation_de": "Auf der Karte steht *4 €*.",
+          "original": "c",
+          "review_status": "pending_independent_review"
+         },
+         "options": [
+          {
+           "id": "a",
+           "text": "2 €"
+          },
+          {
+           "id": "b",
+           "text": "3 €"
+          },
+          {
+           "id": "c",
+           "text": "4 €"
+          }
+         ],
+         "question_stem": "Was kostet der Tee?"
+        }
+       ]
+      },
+      {
+       "id": "Ü2",
+       "type": "gap",
+       "prompt": "Ergänzen Sie *sein*. — Complete.",
+       "instruction": "Ergänzen Sie *sein*. — Complete.",
+       "group_id": "K01.S01.B04.Ü2",
+       "context_markdown": "",
+       "block_context_markdown": "",
+       "lines": [
+        ""
+       ],
+       "source_block_ids": [],
+       "available_input_block_ids": [],
+       "items": [
+        {
+         "n": 1,
+         "q": "Ich ___ Ana.",
+         "a": "bin",
+         "item_id": "K01.S01.B04.Ü2.01",
+         "answer_spec": {
+          "mode": "exact_candidates_with_manual_fallback",
+          "candidates": [
+           "bin"
+          ],
+          "case_policy": "preserve_case",
+          "normalization": "NFC_trim_only",
+          "original": "bin",
+          "review_status": "pending_independent_review"
+         }
+        },
+        {
+         "n": 2,
+         "q": "Der Ball ist ___.",
+         "a": "rot / blau",
+         "item_id": "K01.S01.B04.Ü2.02",
+         "answer_spec": {
+          "mode": "exact_candidates_with_manual_fallback",
+          "candidates": [
+           "rot",
+           "blau"
+          ],
+          "on_unlisted": "manual_review",
+          "case_policy": "preserve_case",
+          "original": "rot / blau",
+          "review_status": "pending_independent_review"
+         }
+        }
+       ]
+      },
+      {
+       "id": "Ü3",
+       "type": "transform",
+       "prompt": "Sie → du. — Formal to informal.",
+       "instruction": "Sie → du. — Formal to informal.",
+       "group_id": "K01.S01.B04.Ü3",
+       "context_markdown": "**Situation:** Sie treffen Ben.",
+       "block_context_markdown": "",
+       "lines": [
+        "**Situation:** Sie treffen Ben."
+       ],
+       "source_block_ids": [],
+       "available_input_block_ids": [],
+       "items": [
+        {
+         "n": 1,
+         "q": "Wie heißen Sie?",
+         "a": "Wie heißt du?",
+         "item_id": "K01.S01.B04.Ü3.01",
+         "answer_spec": {
+          "mode": "manual_review",
+          "model_variants": [
+           "Wie heißt du?",
+           "Wie heißt du denn?"
+          ],
+          "do_not_auto_reject": true,
+          "original": "Wie heißt du?",
+          "review_status": "pending_independent_review"
+         }
+        }
+       ]
+      },
+      {
+       "id": "Ü4",
+       "type": "order",
+       "prompt": "Ordnen Sie. — Put in order.",
+       "instruction": "Ordnen Sie. — Put in order.",
+       "group_id": "K01.S01.B04.Ü4",
+       "context_markdown": "",
+       "block_context_markdown": "",
+       "lines": [
+        ""
+       ],
+       "source_block_ids": [],
+       "available_input_block_ids": [],
+       "items": [
+        {
+         "n": 1,
+         "q": "bin / ich / Ana",
+         "a": "Ich bin Ana.",
+         "item_id": "K01.S01.B04.Ü4.01",
+         "answer_spec": {
+          "mode": "manual_review",
+          "model_variants": [
+           "Ich bin Ana."
+          ],
+          "original": "Ich bin Ana.",
+          "review_status": "pending_independent_review"
+         }
+        },
+        {
+         "n": 2,
+         "q": "nicht / habe / ich / gelesen / das Buch (Beginnen Sie mit dem Partizip II.)",
+         "a": "Gelesen habe ich das Buch nicht.",
+         "item_id": "K01.S01.B04.Ü4.02",
+         "answer_spec": {
+          "mode": "manual_review",
+          "model_variants": [
+           "Gelesen habe ich das Buch nicht."
+          ],
+          "original": "Gelesen habe ich das Buch nicht.",
+          "review_status": "pending_independent_review"
+         }
+        },
+        {
+         "n": 3,
+         "q": "Tisch, Apfel",
+         "a": "Apfel, Tisch",
+         "item_id": "K01.S01.B04.Ü4.03",
+         "answer_spec": {
+          "mode": "manual_review",
+          "model_variants": [
+           "Apfel, Tisch"
+          ],
+          "original": "Apfel, Tisch",
+          "review_status": "pending_independent_review"
+         }
+        }
+       ]
+      },
+      {
+       "id": "Ü5",
+       "type": "say",
+       "prompt": "Sagen Sie es. — Say it aloud!",
+       "instruction": "Sagen Sie es. — Say it aloud!",
+       "group_id": "K01.S01.B04.Ü5",
+       "context_markdown": "",
+       "block_context_markdown": "",
+       "lines": [
+        ""
+       ],
+       "source_block_ids": [],
+       "available_input_block_ids": [],
+       "items": [
+        {
+         "n": 1,
+         "q": "Say your name.",
+         "a": "Ich heiße Mia.",
+         "item_id": "K01.S01.B04.Ü5.01",
+         "answer_spec": {
+          "mode": "open_response",
+          "model_answer": "Ich heiße Mia.",
+          "example_only": true,
+          "not_an_exact_key": true,
+          "original": "Ich heiße Mia.",
+          "review_status": "pending_independent_review"
+         }
+        }
+       ]
+      },
+      {
+       "id": "Ü6",
+       "type": "match",
+       "prompt": "Welche Antwort passt? — Which fits? (a: Aus Rom. | b: In Wien.)",
+       "instruction": "Welche Antwort passt? — Which fits? (a: Aus Rom. | b: In Wien.)",
+       "group_id": "K01.S01.B04.Ü6",
+       "context_markdown": "",
+       "block_context_markdown": "",
+       "lines": [
+        ""
+       ],
+       "source_block_ids": [],
+       "available_input_block_ids": [],
+       "items": [
+        {
+         "n": 1,
+         "q": "Woher kommst du?",
+         "a": "a",
+         "item_id": "K01.S01.B04.Ü6.01",
+         "answer_spec": {
+          "mode": "group_option_id",
+          "correct_option_id": "a",
+          "original": "a",
+          "review_status": "pending_independent_review"
+         }
+        },
+        {
+         "n": 2,
+         "q": "Wo wohnst du?",
+         "a": "b",
+         "item_id": "K01.S01.B04.Ü6.02",
+         "answer_spec": {
+          "mode": "group_option_id",
+          "correct_option_id": "b",
+          "original": "b",
+          "review_status": "pending_independent_review"
+         }
+        }
+       ],
+       "group_options": [
+        {
+         "id": "a",
+         "text": "Aus Rom."
+        },
+        {
+         "id": "b",
+         "text": "In Wien."
+        }
+       ],
+       "group_option_parse_status": "candidate_preserve_original_prompt"
+      },
+      {
+       "id": "Ü7",
+       "type": "gap",
+       "prompt": "Ergänzen Sie. — Complete.",
+       "instruction": "Ergänzen Sie. — Complete.",
+       "group_id": "K01.S01.B04.Ü7",
+       "context_markdown": "",
+       "block_context_markdown": "",
+       "lines": [
+        ""
+       ],
+       "source_block_ids": [],
+       "available_input_block_ids": [],
+       "items": [
+        {
+         "n": 1,
+         "q": "Der Zug ___ um 9 Uhr ___.",
+         "a": "fährt ab",
+         "item_id": "K01.S01.B04.Ü7.01",
+         "answer_spec": {
+          "mode": "slot_tuple",
+          "accepted_tuples": [
+           [
+            "fährt",
+            "ab"
+           ]
+          ],
+          "original": "fährt ab",
+          "review_status": "pending_independent_review"
+         }
+        }
+       ]
+      },
+      {
+       "id": "Ü8",
+       "type": "order",
+       "prompt": "Ordnen Sie das Gespräch. — Order it. (a) Hallo! b) Tschüss!)",
+       "instruction": "Ordnen Sie das Gespräch. — Order it. (a) Hallo! b) Tschüss!)",
+       "group_id": "K01.S01.B04.Ü8",
+       "context_markdown": "",
+       "block_context_markdown": "",
+       "lines": [
+        ""
+       ],
+       "source_block_ids": [],
+       "available_input_block_ids": [],
+       "items": [
+        {
+         "n": 1,
+         "q": "Anfang",
+         "a": "a",
+         "item_id": "K01.S01.B04.Ü8.01",
+         "answer_spec": {
+          "mode": "group_option_id",
+          "correct_option_id": "a",
+          "original": "a",
+          "review_status": "pending_independent_review"
+         }
+        },
+        {
+         "n": 2,
+         "q": "Ende",
+         "a": "b",
+         "item_id": "K01.S01.B04.Ü8.02",
+         "answer_spec": {
+          "mode": "group_option_id",
+          "correct_option_id": "b",
+          "original": "b",
+          "review_status": "pending_independent_review"
+         }
+        }
+       ],
+       "group_options": [
+        {
+         "id": "a",
+         "text": "Hallo!"
+        },
+        {
+         "id": "b",
+         "text": "Tschüss!"
+        }
+       ],
+       "group_option_parse_status": "candidate_preserve_original_prompt"
+      }
+     ],
+     "block_id": "K01.S01.B04"
+    },
+    {
+     "title": "Text · Reading",
+     "lines": [
+      "",
+      "> **Mein Tag**",
+      ">",
+      "> Ich stehe früh auf.",
+      ""
+     ],
+     "exercises": [],
+     "block_id": "K01.S01.B05"
+    }
+   ]
+  },
+  {
+   "title": "K01B · Woher kommst du? — Where are you from?",
+   "intro": [
+    ""
+   ],
+   "blocks": [
+    {
+     "title": "Grammatik · Grammar",
+     "lines": [
+      "",
+      "**1. W-Fragen.** Woher? Wo?",
+      "- *Woher* kommst du?"
+     ],
+     "exercises": [],
+     "block_id": "K01.S02.B00"
+    },
+    {
+     "title": "Übungen · Exercises",
+     "lines": [
+      ""
+     ],
+     "exercises": [
+      {
+       "id": "Ü9",
+       "type": "tf",
+       "prompt": "Richtig oder falsch? — True or false?",
+       "instruction": "Richtig oder falsch? — True or false?",
+       "group_id": "K01.S02.B01.Ü9",
+       "context_markdown": "",
+       "block_context_markdown": "",
+       "lines": [
+        ""
+       ],
+       "source_block_ids": [],
+       "available_input_block_ids": [],
+       "items": [
+        {
+         "n": 1,
+         "q": "Wien liegt in Österreich.",
+         "a": "richtig",
+         "item_id": "K01.S02.B01.Ü9.01",
+         "answer_spec": {
+          "mode": "boolean_label",
+          "correct_label": "richtig",
+          "original": "richtig",
+          "review_status": "pending_independent_review"
+         }
+        },
+        {
+         "n": 2,
+         "q": "Rom liegt in Spanien.",
+         "a": "falsch",
+         "item_id": "K01.S02.B01.Ü9.02",
+         "answer_spec": {
+          "mode": "boolean_label",
+          "correct_label": "falsch",
+          "original": "falsch",
+          "review_status": "pending_independent_review"
+         }
+        }
+       ]
+      },
+      {
+       "id": "Ü10",
+       "type": "write",
+       "prompt": "Schreiben Sie. — Write.",
+       "instruction": "Schreiben Sie. — Write.",
+       "group_id": "K01.S02.B01.Ü10",
+       "context_markdown": "",
+       "block_context_markdown": "",
+       "lines": [
+        ""
+       ],
+       "source_block_ids": [],
+       "available_input_block_ids": [],
+       "items": [
+        {
+         "n": 1,
+         "q": "Ana / Rom / Wien",
+         "a": "Ana kommt aus Rom. Sie wohnt in Wien.",
+         "item_id": "K01.S02.B01.Ü10.01",
+         "answer_spec": {
+          "mode": "open_response",
+          "model_answer": "Ana kommt aus Rom. Sie wohnt in Wien.",
+          "original": "Ana kommt aus Rom. Sie wohnt in Wien.",
+          "review_status": "pending_independent_review"
+         }
+        }
+       ]
+      }
+     ],
+     "block_id": "K01.S02.B01"
+    }
+   ]
+  },
+  {
+   "title": "Aussprache · Pronunciation",
+   "intro": [
+    "",
+    "Lesen Sie laut."
+   ],
+   "blocks": [
+    {
+     "title": "Übungen · Exercises",
+     "lines": [
+      ""
+     ],
+     "exercises": [
+      {
+       "id": "Ü11",
+       "type": "mc",
+       "prompt": "Welches Wort? — Which word?",
+       "instruction": "Welches Wort? — Which word?",
+       "group_id": "K01.S03.B00.Ü11",
+       "context_markdown": "",
+       "block_context_markdown": "",
+       "lines": [
+        ""
+       ],
+       "source_block_ids": [],
+       "available_input_block_ids": [],
+       "items": [
+        {
+         "n": 1,
+         "q": "Langes a? a) Tag | b) Mann",
+         "a": "a",
+         "item_id": "K01.S03.B00.Ü11.01",
+         "answer_spec": {
+          "mode": "option_id",
+          "correct_option_id": "a",
+          "original": "a",
+          "review_status": "pending_independent_review"
+         },
+         "options": [
+          {
+           "id": "a",
+           "text": "Tag"
+          },
+          {
+           "id": "b",
+           "text": "Mann"
+          }
+         ],
+         "question_stem": "Langes a?"
+        }
+       ]
+      }
+     ],
+     "block_id": "K01.S03.B00"
+    }
+   ]
+  },
+  {
+   "title": "Landeskunde · Culture",
+   "intro": [
+    "",
+    "**D-A-CH.** Drei Länder."
+   ],
+   "blocks": [
+    {
+     "title": "Übungen · Exercises",
+     "lines": [
+      ""
+     ],
+     "exercises": [
+      {
+       "id": "Ü12",
+       "type": "tf",
+       "prompt": "Richtig oder falsch? — True or false?",
+       "instruction": "Richtig oder falsch? — True or false?",
+       "group_id": "K01.S04.B00.Ü12",
+       "context_markdown": "",
+       "block_context_markdown": "",
+       "lines": [
+        ""
+       ],
+       "source_block_ids": [],
+       "available_input_block_ids": [],
+       "items": [
+        {
+         "n": 1,
+         "q": "Moin sagt man im Norden.",
+         "a": "richtig",
+         "item_id": "K01.S04.B00.Ü12.01",
+         "answer_spec": {
+          "mode": "boolean_label",
+          "correct_label": "richtig",
+          "original": "richtig",
+          "review_status": "pending_independent_review"
+         }
+        }
+       ]
+      }
+     ],
+     "block_id": "K01.S04.B00"
+    }
+   ]
+  },
+  {
+   "title": "Vier Fertigkeiten · Four-skills lab",
+   "intro": [
+    ""
+   ],
+   "blocks": [
+    {
+     "title": "Lesen · Reading",
+     "lines": [
+      "",
+      "**Text:** Ich heiße Ana und wohne in Wien.",
+      ""
+     ],
+     "exercises": [
+      {
+       "id": "S1",
+       "type": "mc",
+       "prompt": "Lesen Sie. — Read.",
+       "instruction": "Lesen Sie. — Read.",
+       "group_id": "K01.S05.B00.S1",
+       "context_markdown": "",
+       "block_context_markdown": "**Text:** Ich heiße Ana und wohne in Wien.",
+       "lines": [
+        ""
+       ],
+       "source_block_ids": [],
+       "available_input_block_ids": [],
+       "items": [
+        {
+         "n": 1,
+         "q": "Wo wohnt Ana? a) Wien | b) Rom",
+         "a": "a",
+         "item_id": "K01.S05.B00.S1.01",
+         "answer_spec": {
+          "mode": "option_id",
+          "correct_option_id": "a",
+          "original": "a",
+          "review_status": "pending_independent_review"
+         },
+         "options": [
+          {
+           "id": "a",
+           "text": "Wien"
+          },
+          {
+           "id": "b",
+           "text": "Rom"
+          }
+         ],
+         "question_stem": "Wo wohnt Ana?"
+        }
+       ]
+      }
+     ],
+     "block_id": "K01.S05.B00"
+    },
+    {
+     "title": "Hören · Listening",
+     "lines": [
+      ""
+     ],
+     "exercises": [
+      {
+       "id": "S2",
+       "type": "mc",
+       "prompt": "Hören Sie. — Listen.",
+       "instruction": "Hören Sie. — Listen.",
+       "group_id": "K01.S05.B01.S2",
+       "context_markdown": "",
+       "block_context_markdown": "",
+       "lines": [
+        ""
+       ],
+       "source_block_ids": [
+        "K01.S05.B02"
+       ],
+       "available_input_block_ids": [],
+       "items": [
+        {
+         "n": 1,
+         "q": "Wie heißt die Frau? a) Maier | b) Müller",
+         "a": "a",
+         "item_id": "K01.S05.B01.S2.01",
+         "answer_spec": {
+          "mode": "option_id",
+          "correct_option_id": "a",
+          "original": "a",
+          "review_status": "pending_independent_review"
+         },
+         "options": [
+          {
+           "id": "a",
+           "text": "Maier"
+          },
+          {
+           "id": "b",
+           "text": "Müller"
+          }
+         ],
+         "question_stem": "Wie heißt die Frau?"
+        }
+       ],
+       "source_visibility": "after_submit"
+      }
+     ],
+     "block_id": "K01.S05.B01"
+    },
+    {
+     "title": "Hörtext · Audio script *(hide until after listening)*",
+     "lines": [
+      "",
+      "| Wer | Deutsch |",
+      "|---|---|",
+      "| Frau | Maier. |",
+      ""
+     ],
+     "exercises": [],
+     "block_id": "K01.S05.B02",
+     "visibility": "after_submit",
+     "asset_status": "audio_excluded_from_scope"
+    },
+    {
+     "title": "Schreiben · Writing",
+     "lines": [
+      ""
+     ],
+     "exercises": [
+      {
+       "id": "S3",
+       "type": "write",
+       "prompt": "Schreiben Sie eine Absage. — Decline.",
+       "instruction": "Schreiben Sie eine Absage. — Decline.",
+       "group_id": "K01.S05.B03.S3",
+       "context_markdown": "**Situation:** Anna hat Geburtstag.",
+       "block_context_markdown": "",
+       "lines": [
+        "**Situation:** Anna hat Geburtstag."
+       ],
+       "source_block_ids": [],
+       "available_input_block_ids": [],
+       "items": [
+        {
+         "n": 1,
+         "q": "Schreiben Sie 3 Sätze.",
+         "a": "Liebe Anna, leider kann ich nicht kommen.",
+         "item_id": "K01.S05.B03.S3.01",
+         "answer_spec": {
+          "mode": "open_response",
+          "model_answer": "Liebe Anna, leider kann ich nicht kommen.",
+          "original": "Liebe Anna, leider kann ich nicht kommen.",
+          "review_status": "pending_independent_review"
+         }
+        }
+       ]
+      }
+     ],
+     "block_id": "K01.S05.B03"
+    },
+    {
+     "title": "Sprechen · Speaking",
+     "lines": [
+      ""
+     ],
+     "exercises": [
+      {
+       "id": "S4",
+       "type": "say",
+       "prompt": "Fragen Sie. — Ask.",
+       "instruction": "Fragen Sie. — Ask.",
+       "group_id": "K01.S05.B04.S4",
+       "context_markdown": "",
+       "block_context_markdown": "",
+       "lines": [
+        ""
+       ],
+       "source_block_ids": [],
+       "available_input_block_ids": [],
+       "items": [
+        {
+         "n": 1,
+         "q": "Wohnort?",
+         "a": "Wo wohnst du?",
+         "item_id": "K01.S05.B04.S4.01",
+         "answer_spec": {
+          "mode": "open_response",
+          "model_answer": "Wo wohnst du?",
+          "original": "Wo wohnst du?",
+          "review_status": "pending_independent_review"
+         }
+        }
+       ]
+      }
+     ],
+     "block_id": "K01.S05.B04"
+    }
+   ]
+  },
+  {
+   "title": "Selbsttest · Self-check",
+   "intro": [
+    ""
+   ],
+   "blocks": [
+    {
+     "title": "Übungen · Exercises",
+     "lines": [
+      ""
+     ],
+     "exercises": [
+      {
+       "id": "T1",
+       "type": "gap",
+       "prompt": "Ergänzen Sie. — Complete.",
+       "instruction": "Ergänzen Sie. — Complete.",
+       "group_id": "K01.S06.B00.T1",
+       "context_markdown": "",
+       "block_context_markdown": "",
+       "lines": [
+        ""
+       ],
+       "source_block_ids": [],
+       "available_input_block_ids": [],
+       "items": [
+        {
+         "n": 1,
+         "q": "Du ___ Ben.",
+         "a": "bist",
+         "item_id": "K01.S06.B00.T1.01",
+         "answer_spec": {
+          "mode": "exact_candidates_with_manual_fallback",
+          "candidates": [
+           "bist"
+          ],
+          "original": "bist",
+          "review_status": "pending_independent_review"
+         }
+        }
+       ]
+      }
+     ],
+     "block_id": "K01.S06.B00"
+    }
+   ]
+  }
+ ]
+}

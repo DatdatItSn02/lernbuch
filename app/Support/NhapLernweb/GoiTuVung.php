@@ -2,7 +2,6 @@
 
 namespace App\Support\NhapLernweb;
 
-use App\Support\NoiDung;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use RuntimeException;
@@ -13,36 +12,28 @@ use RuntimeException;
  */
 final class GoiTuVung
 {
-    private const LO = 500;
-
     private const NGUON = 'lernweb-kurs';
 
     private const NGUON_IPA = 'wiktionary-de';
 
-    private const CAP = ['A1' => 1, 'A2' => 2, 'B1' => 3, 'B2' => 4, 'C1' => 5, 'C2' => 6];
+    private const CAP = GhiThe::CAP;
 
-    /** Loại từ của dữ liệu → loại từ Lernbuch (như AnhXa::the). Loại không có ở đây và không ở KHAC thì là "lạ". */
-    private const LOAI_TU = [
-        'noun_or_nominalized' => 'noun', 'noun' => 'noun', 'proper_noun' => 'noun', 'language_name' => 'noun',
-        'nominalized_adjective' => 'noun', 'abbreviation' => 'noun', 'verb' => 'verb', 'adjective_or_adverb' => 'adj',
-        'adjective' => 'adj', 'adverb' => 'adv', 'interrogative_adverb' => 'adv', 'adverb_or_conjunction' => 'adv',
-        'expression' => 'phrase', 'verb_phrase' => 'phrase', 'greeting' => 'phrase', 'farewell' => 'phrase', 'formula' => 'phrase',
-        'discourse_marker' => 'phrase',
-    ];
+    private const LOAI_TU = GhiThe::LOAI_TU;
 
-    /** Loại từ có trong dữ liệu, ghi thành other mà không cảnh báo. */
-    private const KHAC = [
-        'preposition', 'conjunction', 'numeral', 'pronoun', 'particle', 'determiner_or_pronoun', 'possessive_determiner',
-        'interrogative_pronoun', 'personal_pronoun_dative', 'response_particle', 'interjection', 'conjunction_or_preposition',
-    ];
+    private const KHAC = GhiThe::KHAC;
 
-    private const GIONG = ['der' => 'm', 'die' => 'f', 'das' => 'n'];
+    private const GIONG = GhiThe::GIONG;
+
+    /** Khoá extra mà bản V6 không có: giữ giá trị đang có ở thẻ (patterns do gói cum-tu ghi từ đợt 11). */
+    private const GIU_EXTRA = ['article_variants', 'patterns', 'register'];
 
     private BaoCao $bc;
 
     private string $raw;
 
     private int $bay;
+
+    private GhiThe $ghi;
 
     /** @var array<string, array{level: string, title_de: string, title_en: string, bai: array<string, string>}> mã chương → thông tin */
     private array $chuong = [];
@@ -75,7 +66,9 @@ final class GoiTuVung
         }
 
         $this->napChuong();
-        [$the, $chuDe] = $this->docThe();
+        $v6 = NhapLernweb::thuMucWortschatz($this->raw);
+        $this->bc->nguon[] = $v6 !== null ? 'Dữ liệu: wortschatz V6 '.NhapLernweb::phienBanWortschatz($v6) : 'Dữ liệu: vocabulary_forms.json';
+        [$the, $chuDe] = $v6 !== null ? $this->docTheV6($v6) : $this->docThe();
 
         if ($this->bc->coLoi() || ! $ghi) {
             return $this->bc;
@@ -83,9 +76,10 @@ final class GoiTuVung
 
         $nguon = NguonMacDinh::bao($maNguon, true) ?? throw new RuntimeException("Không có nguồn mã \"{$maNguon}\".");
         NguonMacDinh::bao(self::NGUON_IPA, true);
+        $this->ghi = new GhiThe($this->bc, $this->bay);
         $chuDeId = $this->ghiChuDe($chuDe, $xuatBan);
-        $this->ghiThe($the, $chuDeId, (int) $nguon['id'], $xuatBan);
-        $this->demLaiChuDe(array_values($chuDeId));
+        $this->ghi->ghiThe($the, $chuDeId, (int) $nguon['id'], $xuatBan, ['lw-v-', 'lw-x-']);
+        $this->ghi->demLaiChuDe(array_values($chuDeId));
 
         DB::table('audit_logs')->insert([
             'actor_id' => null, 'action' => 'noi_dung.nhap_lernweb',
@@ -130,11 +124,14 @@ final class GoiTuVung
     }
 
     /**
-     * Đọc, kiểm từng bản ghi; dựng dữ liệu thẻ và các chủ đề nhỏ cần có.
+     * Đọc, kiểm từng bản ghi; dựng dữ liệu thẻ và các chủ đề nhỏ cần có. $ds null: đọc vocabulary_forms.json; có: bản ghi V6 đã đổi
+     * sang tên trường cũ (docTheV6), $nghia là bảng nghĩa gọn theo sense_id.
      *
+     * @param  iterable<int, array<string, mixed>|null>|null  $ds
+     * @param  array<string, array<string, mixed>>|null  $nghiaV6
      * @return array{0: list<array<string, mixed>>, 1: array<string, array<string, mixed>>}
      */
-    private function docThe(): array
+    private function docThe(?iterable $ds = null, ?array $nghiaV6 = null): array
     {
         $the = [];
         $chuDe = [];
@@ -142,7 +139,7 @@ final class GoiTuVung
         $thuTuThem = [];
         $viTri = 0;
 
-        foreach (NhapLernweb::docTungBanGhi($this->raw.'/vocabulary_forms.json') as $r) {
+        foreach ($ds ?? NhapLernweb::docTungBanGhi($this->raw.'/vocabulary_forms.json') as $r) {
             $viTri++;
 
             if ($r === null) {
@@ -229,13 +226,30 @@ final class GoiTuVung
                 $this->bc->canhBao[] = "{$ma}: loại từ lạ \"{$loaiGoc}\", ghi là other.";
             }
 
+            if ($nghiaV6 !== null) {
+                $x = $this->theV6($r, $nghiaV6, $maoTu, $loi);
+
+                if ($x === null) {
+                    continue;
+                }
+
+                $this->bc->dem('cap '.$r['level']);
+                $the[] = [
+                    'card_key' => 'lw-'.($them ? 'x' : 'v')."-{$m[2]}-{$m[3]}", 'chu_de' => $maChuDe, 'front' => $truoc, 'article' => $maoTu,
+                    ...$x, 'pos' => $loai, 'level' => $cap, 'lektion' => $baiMa, 'source_topic' => (string) ($r['chapter_or_level'] ?? ''),
+                    'nghia' => $nghia, 'goc' => mb_strtolower($goc !== '' ? $goc : $hien),
+                ];
+
+                continue;
+            }
+
             $soNhieu = is_string($r['plural_display'] ?? null) && $r['plural_display'] !== '' ? $r['plural_display'] : null;
             $extra = array_filter([
                 'ipa' => is_string($r['ipa'] ?? null) && trim($r['ipa']) !== '' ? Str::limit(trim($r['ipa'], " /[]\t"), 120, '') : null,
-                'collocations' => self::dsChu($r['combination_display_de'] ?? null, 6, 120),
+                'collocations' => GhiThe::dsChu($r['combination_display_de'] ?? null, 6, 120),
                 'patterns' => self::mauGioiTu($r['preposition_patterns'] ?? null),
                 'register' => is_string($r['register'] ?? null) && $r['register'] !== '' ? $r['register'] : null,
-                'article_variants' => self::dsChu($r['article_variants'] ?? null, 4, 10),
+                'article_variants' => GhiThe::dsChu($r['article_variants'] ?? null, 4, 10),
                 'ipa_source' => is_string($r['ipa_status'] ?? null) && $r['ipa_status'] !== '' ? $r['ipa_status'] : null,
             ], fn ($v) => $v !== null && $v !== []);
             ksort($extra);
@@ -246,19 +260,135 @@ final class GoiTuVung
                 'front' => $truoc, 'article' => $maoTu, 'gender' => $soNhieu === '(Pl.)' ? 'p' : (self::GIONG[$maoTu] ?? null),
                 'forms' => $soNhieu === '(Pl.)' ? null : $soNhieu, 'pos' => $loai, 'level' => $cap, 'lektion' => $baiMa,
                 'source_topic' => (string) ($r['chapter_or_level'] ?? ''), 'extra' => $extra,
-                'nghia' => $nghia, 'vi_du' => $viDu !== '' ? $viDu : null,
-                'vi_du_en' => is_string($r['example_en'] ?? null) && trim($r['example_en']) !== '' ? trim($r['example_en']) : null,
+                'nghia' => $nghia,
+                'vi_du' => $viDu !== '' ? [['de' => $viDu, 'en' => is_string($r['example_en'] ?? null) && trim($r['example_en']) !== '' ? trim($r['example_en']) : null]] : [],
                 'goc' => mb_strtolower($goc !== '' ? $goc : $hien),
             ];
         }
 
         if ($the === [] && ! $this->bc->coLoi()) {
-            $this->bc->loi[] = 'Không có bản ghi nào trong vocabulary_forms.json.';
+            $this->bc->loi[] = 'Không có bản ghi nào trong '.($ds === null ? 'vocabulary_forms.json' : 'wortschatz/forms.jsonl').'.';
         }
 
         $this->bc->dem('chu_de_nho', count($chuDe));
 
         return [$the, $chuDe];
+    }
+
+    /**
+     * Bản Wortschatz V6 (đợt 10, docs/viec-de-en-dot-10.md mục 4): forms.jsonl cùng form_id với vocabulary_forms.json, thêm sense_ids
+     * trỏ vào senses.jsonl (số nhiều, câu ví dụ, ghi chú dùng từ, nguồn IPA). Đổi sang tên trường cũ rồi đọc như docThe.
+     *
+     * @return array{0: list<array<string, mixed>>, 1: array<string, array<string, mixed>>}
+     */
+    private function docTheV6(string $thuMuc): array
+    {
+        $dong = [];
+        $can = [];
+
+        foreach (NhapLernweb::docJsonl($thuMuc.'/forms.jsonl') as $so => $r) {
+            if ($r === null) {
+                $this->bc->loi[] = "forms.jsonl dòng {$so}: không đọc được JSON.";
+
+                continue;
+            }
+
+            $them = str_starts_with((string) ($r['form_id'] ?? ''), 'vocab_extra.');
+            $sid = array_values(array_filter(is_array($r['sense_ids'] ?? null) ? $r['sense_ids'] : [], 'is_string'));
+
+            foreach ($sid as $s) {
+                $can[$s] = true;
+            }
+
+            $dong[] = [
+                ...$r, 'sense_ids' => $sid,
+                'lesson_or_theme' => $them ? ($r['theme'] ?? null) : ($r['lesson_id'] ?? null),
+                'chapter_or_level' => $them ? ($r['level'] ?? null) : ($r['chapter_id'] ?? null),
+            ];
+        }
+
+        $nghia = [];
+
+        foreach (NhapLernweb::docJsonl($thuMuc.'/senses.jsonl') as $so => $s) {
+            if ($s === null) {
+                $this->bc->loi[] = "senses.jsonl dòng {$so}: không đọc được JSON.";
+
+                continue;
+            }
+
+            $sid = is_string($s['sense_id'] ?? null) ? $s['sense_id'] : '';
+
+            if (! isset($can[$sid])) {
+                continue;
+            }
+
+            $quaDai = 0;
+            $nghia[$sid] = [
+                'plural_status' => is_string($s['plural_status'] ?? null) ? $s['plural_status'] : null,
+                'ipa_dictionary' => is_string($s['ipa_dictionary'] ?? null) && trim($s['ipa_dictionary']) !== '' ? trim($s['ipa_dictionary']) : null,
+                'vi_du' => GhiThe::viDu($s['examples'] ?? null, $quaDai),
+                'ghi_chu' => GhiThe::dsChu($s['usage_notes'] ?? null, 20, 500),
+            ];
+
+            if ($quaDai > 0) {
+                $this->bc->canhBao[] = "{$sid}: {$quaDai} câu ví dụ quá 600 ký tự, bỏ qua.";
+            }
+        }
+
+        return $this->docThe($dong, $nghia);
+    }
+
+    /**
+     * Các cột của thẻ theo bản V6: gender, forms, extra, giu_extra, vi_du, note. Null khi lỗi (đã ghi vào báo cáo).
+     *
+     * @param  array<string, mixed>  $r
+     * @param  array<string, array<string, mixed>>  $nghia
+     * @param  callable(string): mixed  $loi
+     * @return array<string, mixed>|null
+     */
+    private function theV6(array $r, array $nghia, ?string $maoTu, callable $loi): ?array
+    {
+        $sid = $r['sense_ids'];
+
+        if ($sid === [] || ! isset($nghia[$sid[0]])) {
+            $loi('sense_ids trống hoặc nghĩa '.($sid[0] ?? '?').' không có trong senses.jsonl.');
+
+            return null;
+        }
+
+        $dau = $nghia[$sid[0]];
+        [$giong, $soNhieu] = GhiThe::soNhieu($dau['plural_status'], $r['plural_display'] ?? null);
+        $viDu = [];
+        $ghiChu = [];
+
+        foreach ($sid as $s) {
+            array_push($viDu, ...($nghia[$s]['vi_du'] ?? []));
+            array_push($ghiChu, ...($nghia[$s]['ghi_chu'] ?? []));
+        }
+
+        $viDu = array_slice($viDu, 0, GhiThe::VI_DU);
+        $ghiChu = GhiThe::ghiChu($ghiChu);
+        $ipa = GhiThe::ipa($r['ipa'] ?? null);
+        $nguonIpa = $dau['ipa_dictionary'] ?? (is_string($r['ipa_status'] ?? null) && $r['ipa_status'] !== '' ? $r['ipa_status'] : null);
+        $extra = array_filter([
+            'ipa' => $ipa,
+            'ipa_source' => $ipa !== null ? $nguonIpa : null,
+            'collocations' => GhiThe::dsChu($r['combination_display_de'] ?? null, 6, 120),
+        ], fn ($v) => $v !== null && $v !== []);
+        ksort($extra);
+
+        $this->bc->dem('vi_du', count($viDu));
+        $this->bc->dem('co_ipa', $ipa !== null ? 1 : 0);
+        $this->bc->dem('co_ghi_chu', $ghiChu !== null ? 1 : 0);
+
+        if (in_array($dau['plural_status'], ['full_form', 'normally_singular', 'plural_entry'], true)) {
+            $this->bc->dem('so_nhieu '.$dau['plural_status']);
+        }
+
+        return [
+            'gender' => $giong ?? (self::GIONG[$maoTu] ?? null), 'forms' => $soNhieu, 'extra' => $extra, 'giu_extra' => self::GIU_EXTRA,
+            'vi_du' => $viDu, 'note' => $ghiChu,
+        ];
     }
 
     /**
@@ -292,230 +422,14 @@ final class GoiTuVung
             }
         }
 
-        $this->upsertChuDe(1, $nhom, fn () => null, null, $xuatBan);
-        $id = $this->idChuDe();
-        $this->upsertChuDe(2, $vua, fn (array $c) => $id['lw-'.strtolower($c['cap'])], null, $xuatBan);
-        $id = $this->idChuDe();
-        $this->upsertChuDe(3, $nho, fn (array $c) => $id[$c['cha']], 'vocab', $xuatBan);
-        $id = $this->idChuDe();
+        $this->ghi->chuDe(1, $nhom, fn () => null, null, $xuatBan);
+        $id = $this->ghi->idChuDe();
+        $this->ghi->chuDe(2, $vua, fn (array $c) => $id['lw-'.strtolower($c['cap'])], null, $xuatBan);
+        $id = $this->ghi->idChuDe();
+        $this->ghi->chuDe(3, $nho, fn (array $c) => $id[$c['cha']], 'vocab', $xuatBan);
+        $id = $this->ghi->idChuDe();
 
         return array_intersect_key($id, $nho);
-    }
-
-    /**
-     * @param  array<string, array<string, mixed>>  $ds  mã → {ten, sort, slug}
-     * @param  callable(array<string, mixed>): ?int  $cha
-     */
-    private function upsertChuDe(int $tang, array $ds, callable $cha, ?string $loai, bool $xuatBan): void
-    {
-        if ($ds === []) {
-            return;
-        }
-
-        $cu = DB::table('topics')->where('lang', NoiDung::LANG)->whereIn('code', array_keys($ds))
-            ->get(['code', 'parent_id', 'slug', 'name_vi', 'name_en', 'sort', 'status', 'deleted_at'])->keyBy('code');
-        $hang = [];
-        $tao = $sua = $giu = 0;
-
-        foreach ($ds as $ma => $c) {
-            $ten = Str::limit((string) $c['ten'], 160, '');
-            $d = $cu[$ma] ?? null;
-            $trangThai = $xuatBan || ($d !== null && $d->status === 'published') ? 'published' : 'draft';
-            $moi = ['parent_id' => $cha($c), 'slug' => Str::limit((string) $c['slug'], 160, ''), 'name_vi' => $ten, 'name_en' => $ten,
-                'sort' => (int) $c['sort'], 'status' => $trangThai];
-
-            if ($d !== null && $d->deleted_at === null && (int) $d->parent_id === (int) $moi['parent_id'] && $d->slug === $moi['slug']
-                && $d->name_vi === $ten && $d->name_en === $ten && (int) $d->sort === $moi['sort'] && $d->status === $trangThai) {
-                $giu++;
-
-                continue;
-            }
-
-            $d === null ? $tao++ : $sua++;
-            $hang[] = ['lang' => NoiDung::LANG, 'code' => $ma, 'depth' => $tang, 'collection' => $loai, ...$moi, 'icon' => null,
-                'card_count' => 0, 'deleted_at' => null, 'created_at' => $this->bay, 'updated_at' => $this->bay];
-        }
-
-        if ($hang !== []) {
-            DB::table('topics')->upsert($hang, ['lang', 'code'],
-                ['parent_id', 'depth', 'collection', 'slug', 'name_vi', 'name_en', 'sort', 'status', 'deleted_at', 'updated_at']);
-        }
-
-        $this->bc->ghiNhan('chu_de_tang_'.$tang, $tao, $sua, $giu);
-    }
-
-    /** @return array<string, int> */
-    private function idChuDe(): array
-    {
-        return DB::table('topics')->where('lang', NoiDung::LANG)->where('code', 'like', 'lw-%')->pluck('id', 'code')
-            ->map(fn ($v) => (int) $v)->all();
-    }
-
-    /**
-     * @param  list<array<string, mixed>>  $the
-     * @param  array<string, int>  $chuDeId
-     */
-    private function ghiThe(array $the, array $chuDeId, int $nguonId, bool $xuatBan): void
-    {
-        $khoa = [];
-
-        foreach (array_chunk($the, self::LO) as $lo) {
-            DB::transaction(fn () => $this->ghiLo($lo, $chuDeId, $nguonId, $xuatBan));
-            array_push($khoa, ...array_column($lo, 'card_key'));
-        }
-
-        $khoa = array_flip($khoa);
-        $conLai = 0;
-
-        foreach (DB::table('cards')->where('lang', NoiDung::LANG)->whereNull('owner_user_id')->where('collection', 'vocab')
-            ->where('card_key', 'like', 'lw-%')->whereNull('deleted_at')->pluck('card_key') as $k) {
-            $conLai += isset($khoa[(string) $k]) ? 0 : 1;
-        }
-
-        if ($conLai > 0) {
-            $this->bc->canhBao[] = "{$conLai} thẻ lw-* trong database không còn trong file (giữ nguyên, không ẩn).";
-        }
-    }
-
-    /**
-     * @param  list<array<string, mixed>>  $lo
-     * @param  array<string, int>  $chuDeId
-     */
-    private function ghiLo(array $lo, array $chuDeId, int $nguonId, bool $xuatBan): void
-    {
-        $cu = DB::table('cards')->where('lang', NoiDung::LANG)->whereNull('owner_user_id')->where('collection', 'vocab')
-            ->whereIn('card_key', array_column($lo, 'card_key'))
-            ->get(['id', 'card_key', 'front', 'article', 'gender', 'pos', 'forms', 'level', 'level_min', 'level_max', 'lektion', 'source_topic', 'topic_id', 'extra',
-                'status', 'source_id', 'version', 'published_at', 'deleted_at'])->keyBy('card_key');
-        $idCu = $cu->pluck('id')->map(fn ($v) => (int) $v)->all();
-        $nghiaCu = DB::table('card_translations')->whereIn('card_id', $idCu)->where('lang', 'en')->pluck('meaning', 'card_id')->all();
-        $viDuCu = DB::table('card_examples')->whereIn('card_id', $idCu)->where('sort', 0)->get(['card_id', 'sentence', 'translations'])->keyBy('card_id');
-        $tao = $sua = $giu = 0;
-        $doi = [];
-
-        foreach ($lo as $x) {
-            $d = $cu[$x['card_key']] ?? null;
-            $trangThai = $xuatBan || ($d !== null && $d->status === 'published') ? 'published' : 'draft';
-            $cot = [
-                'front' => $x['front'], 'article' => $x['article'], 'gender' => $x['gender'], 'pos' => $x['pos'], 'forms' => $x['forms'],
-                'level' => $x['level'], 'level_min' => $x['level'], 'level_max' => $x['level'], 'lektion' => $x['lektion'],
-                'source_topic' => $x['source_topic'], 'topic_id' => $chuDeId[$x['chu_de']], 'extra' => $x['extra'] !== [] ? $x['extra'] : null,
-                'status' => $trangThai, 'source_id' => $nguonId,
-            ];
-
-            if ($d !== null && $d->deleted_at === null && $this->giongCu($d, $cot, $nghiaCu[(int) $d->id] ?? null, $viDuCu[(int) $d->id] ?? null, $x)) {
-                $giu++;
-
-                continue;
-            }
-
-            $d === null ? $tao++ : $sua++;
-            $doi[] = [
-                'lang' => NoiDung::LANG, 'collection' => 'vocab', 'card_key' => $x['card_key'], 'owner_user_id' => null, ...$cot,
-                'extra' => $cot['extra'] !== null ? json_encode($cot['extra'], JSON_UNESCAPED_UNICODE) : null,
-                'search_text' => Str::limit(NoiDung::chuTim($x['front'], $x['forms'], ['en' => $x['nghia']]), 1500, ''),
-                'version' => $d !== null ? (int) $d->version + 1 : 1,
-                'published_at' => $trangThai === 'published' ? ($d !== null && $d->published_at !== null ? (int) $d->published_at : $this->bay) : null,
-                'deleted_at' => null, 'created_at' => $this->bay, 'updated_at' => $this->bay, '_x' => $x,
-            ];
-        }
-
-        $this->bc->ghiNhan('the', $tao, $sua, $giu);
-
-        if ($doi === []) {
-            return;
-        }
-
-        $hang = array_map(fn ($h) => array_diff_key($h, ['_x' => 0]), $doi);
-        DB::table('cards')->upsert($hang, ['lang', 'collection', 'card_key'],
-            array_values(array_diff(array_keys($hang[0]), ['lang', 'collection', 'card_key', 'owner_user_id', 'created_at'])));
-
-        $id = DB::table('cards')->where('lang', NoiDung::LANG)->whereNull('owner_user_id')->where('collection', 'vocab')
-            ->whereIn('card_key', array_column($hang, 'card_key'))->pluck('id', 'card_key')->map(fn ($v) => (int) $v)->all();
-        $ids = array_values($id);
-        DB::table('card_translations')->whereIn('card_id', $ids)->where('lang', 'en')->delete();
-        DB::table('card_examples')->whereIn('card_id', $ids)->where('sort', 0)->delete();
-        DB::table('word_forms')->whereIn('card_id', $ids)->where('kind', 'lemma')->delete();
-        $nghia = $viDu = $dang = [];
-
-        foreach ($doi as $h) {
-            $x = $h['_x'];
-            $cardId = $id[$x['card_key']];
-            $nghia[] = ['card_id' => $cardId, 'lang' => 'en', 'meaning' => $x['nghia'], 'is_verified' => 0, 'source_id' => $nguonId, 'updated_at' => $this->bay];
-
-            if ($x['vi_du'] !== null) {
-                $viDu[] = ['card_id' => $cardId, 'sort' => 0, 'sentence' => $x['vi_du'],
-                    'translations' => $x['vi_du_en'] !== null ? json_encode(['en' => $x['vi_du_en']], JSON_UNESCAPED_UNICODE) : null,
-                    'is_manual' => 0, 'source_id' => $nguonId, 'created_at' => $this->bay, 'updated_at' => $this->bay];
-            }
-
-            $dang[] = ['lang' => NoiDung::LANG, 'form' => Str::limit($x['goc'], 120, ''), 'card_id' => $cardId, 'kind' => 'lemma'];
-        }
-
-        DB::table('card_translations')->insert($nghia);
-
-        if ($viDu !== []) {
-            DB::table('card_examples')->insert($viDu);
-        }
-
-        DB::table('word_forms')->insertOrIgnore($dang);
-    }
-
-    /**
-     * @param  array<string, mixed>  $cot
-     * @param  array<string, mixed>  $x
-     */
-    private function giongCu(object $d, array $cot, ?string $nghia, ?object $viDu, array $x): bool
-    {
-        foreach ($cot as $k => $v) {
-            $cu = $d->{$k};
-
-            if ($k === 'extra') {
-                $cu = is_string($cu) ? json_decode($cu, true) : null;
-                $cu = is_array($cu) ? $cu : null;
-
-                if (is_array($cu)) {
-                    ksort($cu);
-                }
-
-                if ($cu != $v) {
-                    return false;
-                }
-
-                continue;
-            }
-
-            if ((string) ($cu ?? '') !== (string) ($v ?? '')) {
-                return false;
-            }
-        }
-
-        $dichCu = $viDu !== null && is_string($viDu->translations) ? json_decode($viDu->translations, true) : null;
-
-        return $nghia === $x['nghia'] && ($viDu?->sentence) === $x['vi_du'] && (is_array($dichCu) ? ($dichCu['en'] ?? null) : null) === $x['vi_du_en'];
-    }
-
-    /** @param  list<int>  $ids */
-    private function demLaiChuDe(array $ids): void
-    {
-        $dem = DB::table('cards')->whereIn('topic_id', $ids)->whereNull('owner_user_id')->where('status', 'published')->whereNull('deleted_at')
-            ->groupBy('topic_id')->selectRaw('topic_id, COUNT(*) AS n')->pluck('n', 'topic_id')->all();
-
-        foreach ($ids as $id) {
-            DB::table('topics')->where('id', $id)->update(['card_count' => (int) ($dem[$id] ?? 0)]);
-        }
-    }
-
-    /** @return list<string> */
-    private static function dsChu(mixed $ds, int $toiDa, int $dai): array
-    {
-        if (! is_array($ds)) {
-            return [];
-        }
-
-        $ra = array_values(array_filter(array_map(fn ($v) => is_string($v) ? Str::limit(trim($v), $dai, '') : '', $ds), fn (string $v) => $v !== ''));
-
-        return array_slice(array_values(array_unique($ra)), 0, $toiDa);
     }
 
     /** @return list<array<string, string>> */

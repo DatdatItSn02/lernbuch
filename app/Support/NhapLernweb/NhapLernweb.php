@@ -10,8 +10,11 @@ use RuntimeException;
  */
 final class NhapLernweb
 {
-    /** @var array<string, class-string<GoiTuVung|GoiKhoaHoc|GoiDoc|GoiViet|GoiNoi|GoiNghe>> */
-    public const GOI = ['tu-vung' => GoiTuVung::class, 'khoa-hoc' => GoiKhoaHoc::class, 'doc' => GoiDoc::class, 'viet' => GoiViet::class, 'noi' => GoiNoi::class,
+    /** @var array<string, class-string<GoiTuVung|GoiTuChuDe|GoiKhoaHoc|GoiDoc|GoiViet|GoiNoi|GoiNghe>> */
+    public const GOI = ['tu-vung' => GoiTuVung::class,
+        // Đức–Anh đợt 10: từ theo chủ đề của Wortschatz V6
+        'tu-chu-de' => GoiTuChuDe::class,
+        'khoa-hoc' => GoiKhoaHoc::class, 'doc' => GoiDoc::class, 'viet' => GoiViet::class, 'noi' => GoiNoi::class,
         // Đức–Anh đợt 7a: đọc khối khoá học trong database (chạy sau khoa-hoc)
         'nghe' => GoiNghe::class,
     ];
@@ -36,6 +39,58 @@ final class NhapLernweb
         }
 
         throw new RuntimeException("Không thấy raw_v7/vocabulary_forms.json và raw_v7/chapters/ trong \"{$thuMuc}\".");
+    }
+
+    /** Thư mục raw_v7/wortschatz (Đức–Anh đợt 10) khi có đủ forms.jsonl, senses.jsonl, meta.json; không thì null. */
+    public static function thuMucWortschatz(string $raw): ?string
+    {
+        $d = rtrim($raw, '/\\').DIRECTORY_SEPARATOR.'wortschatz';
+
+        foreach (['forms.jsonl', 'senses.jsonl', 'meta.json'] as $tep) {
+            if (! is_file($d.DIRECTORY_SEPARATOR.$tep)) {
+                return null;
+            }
+        }
+
+        return $d;
+    }
+
+    /** schema_version trong wortschatz/meta.json ("?" khi không đọc được). */
+    public static function phienBanWortschatz(string $thuMuc): string
+    {
+        $meta = json_decode((string) @file_get_contents($thuMuc.DIRECTORY_SEPARATOR.'meta.json'), true);
+
+        return is_array($meta) && is_scalar($meta['schema_version'] ?? null) ? (string) $meta['schema_version'] : '?';
+    }
+
+    /**
+     * Đọc file JSONL từng dòng, bỏ dòng trắng, không nạp cả file. Khoá là số dòng (từ 1).
+     *
+     * @return \Generator<int, array<string, mixed>|null> null khi dòng không đọc được
+     */
+    public static function docJsonl(string $tep): \Generator
+    {
+        $f = fopen($tep, 'rb') ?: throw new RuntimeException("Không mở được {$tep}.");
+        $so = 0;
+
+        try {
+            while (($dong = fgets($f)) !== false) {
+                $so++;
+
+                if ($so === 1) {
+                    $dong = (string) preg_replace('/^\xEF\xBB\xBF/', '', $dong);
+                }
+
+                if (trim($dong) === '') {
+                    continue;
+                }
+
+                $d = json_decode($dong, true);
+                yield $so => is_array($d) ? $d : null;
+            }
+        } finally {
+            fclose($f);
+        }
     }
 
     /**

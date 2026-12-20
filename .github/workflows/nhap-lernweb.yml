@@ -5,7 +5,7 @@ name: nhap-lernweb
 # chay-thu (mặc định): đọc, kiểm, in báo cáo, không ghi gì. ghi: ghi và xuất bản (ban_nhap = co thì ghi nháp).
 # Gói doc: ~/lernbuch/shared/lernweb/lesen/lesen.json; gói viet: ~/lernbuch/shared/lernweb/schreiben/Lernweb_Schreiben*.json;
 # gói noi: bảy file speaking_*.json ở ~/lernbuch/shared/lernweb/sprechen/. Ba gói này người dùng tải lên bằng scp (không qua nhánh công khai).
-# tat-ca: sáu gói theo thứ tự bằng app:nhap-lernweb-tat-ca --kiem (docs/viec-de-en-dot-9.md); kiem-lai (chỉ với tat-ca): ghi lại,
+# tat-ca: các gói theo thứ tự bằng app:nhap-lernweb-tat-ca --kiem (docs/viec-de-en-dot-9.md); kiem-lai (chỉ với tat-ca): ghi lại,
 # mọi mục phải 0 tạo, 0 sửa (--ghi --khong-doi).
 # Báo cáo ghi vào nhánh ci-results (latest-nhap-lernweb-nhap-lernweb.txt).
 on:
@@ -14,7 +14,7 @@ on:
       goi:
         description: 'Gói dữ liệu'
         type: choice
-        options: [tu-vung, khoa-hoc, doc, viet, noi, nghe, tat-ca]
+        options: [tu-vung, tu-chu-de, cum-tu, khoa-hoc, doc, viet, noi, nghe, tat-ca]
         default: tu-vung
       che_do:
         description: 'chay-thu: chỉ kiểm; ghi: ghi vào database của web thật; kiem-lai (chỉ tat-ca): ghi lại, phải 0 tạo 0 sửa'
