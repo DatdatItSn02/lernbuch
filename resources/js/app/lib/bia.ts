@@ -26,6 +26,7 @@ export const CAC_BIA: Bia[] = [
     { ten: 'k10', focus: [50, 45] },
     { ten: 'k11', focus: [45, 55] },
     { ten: 'k12', focus: [55, 45] },
+    { ten: 'xong', focus: [52, 55] },
 ];
 
 const THEO_TEN = new Map(CAC_BIA.map((b) => [b.ten, b]));

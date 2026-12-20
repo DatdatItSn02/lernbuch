@@ -35,7 +35,8 @@ Người dùng duyệt 11/12/2026. Kế hoạch đầy đủ và mẫu vẽ nằ
 | 8 | Logo Lernbuch (người dùng giao Claude tự vẽ 17/12): dấu "L." cạnh chữ Lernbuch ở mọi đầu trang giao diện L, vẽ bằng `design/logo/ve.py` | (không có file việc riêng) | xong, lên `main` 17/12 |
 | 10 | Người dùng báo 19/12: sửa nhãn ảnh mỗi ngày hiện hai lần ở điện thoại, đổi chữ trồng cây sang leo núi (màn Xong phiên, tên huy hiệu); thiết kế lại trang Chủ đề cho ít chữ (chọn một nhóm, mục gập mở, vòng tiến độ, bỏ trang Cấp độ) và trang một chủ đề (nút phụ chỉ còn biểu tượng, bộ lọc sau nút Lọc) | `docs/viec-giao-dien-l-dot-10.md` | đã lên `main` 19/12 (bước 1 `d096bad`, bước 2, 3 `dc7a162`) |
 | 11 | Người dùng báo 19/12 (09:15): Luyện tập còn rối, ẩn xu, Chủ đề nhiều hình tròn và lỗi bản tối, muốn nhiều ảnh hơn chữ. Luyện tập thành lưới ô ảnh và hàng Luyện nhanh, danh sách bộ bài sang `/bai-tap/bo`; trang con có banner ảnh, tab cấp, dòng chỉ còn tên và kết quả; Chủ đề thành lưới ô ảnh bìa chương (A1 có ảnh), `?muc=`; `HIEN_XU`; ô Học tiếp dùng `box` | `docs/viec-giao-dien-l-dot-11.md` | đã lên `main` 19/12 (bước 1 `a6aaedd`, bước 2 đến 4 `5308c76`) |
-| 12 | Ảnh bìa cho 60 chương A2 đến C2 (Fable tìm bằng `tim-bia`, chọn vào `bia-chon.json`; Opus chỉ chép ảnh và thêm vào `lib/bia.ts`) | chưa viết | chờ đợt 11 |
+| 12 | Người dùng 20/12 (23:56): xem lại giao diện mới, cải thiện UX, nhất là hiệu ứng khi học xong. Màn Xong phiên và tổng kết bài tập có ảnh, giấy rơi, số đếm lên, thanh tiến độ chủ đề, chuỗi 7 ngày (`MungXong`); ảnh ô hiện nhanh hơn; tab nhóm tên ngắn; Ngữ pháp, Nghe gọn; ví dụ ở bảng Động từ | `docs/viec-giao-dien-l-dot-12.md`, bản mẫu `design/mau/xong-phien.html` | đã có file việc 21/12, chờ làm |
+| 13 | Ảnh bìa cho 60 chương A2 đến C2 (Fable tìm bằng `tim-bia`, chọn vào `bia-chon.json`; Opus chỉ chép ảnh và thêm vào `lib/bia.ts`) | chưa viết | chờ |
 | 9 | Bỏ giao diện cũ (người dùng quyết định 17/12): chỉ còn L ở máy chủ, sửa test, dọn code và CSS cũ | `docs/viec-giao-dien-l-dot-9.md` | lượt 1 lên `main` 17/12: máy chủ, CSS, test chỉ còn L; còn gỡ nhánh cũ trong code app (46 chỗ, 34 file) và 85 test Vitest kiểm nhánh cũ |
 | 7 | Dọn dấu vết giao diện cũ: icon app và favicon theo L (bản tạm tới khi có logo), trang lỗi của web (404, 419, 500...) có khung Lernbuch và hai tiếng, trang chờ mạng của service worker theo màu L | `docs/viec-giao-dien-l-dot-7.md` | xong, lên `main` 17/12 |
 
@@ -46,7 +47,7 @@ Mỗi đợt: làm trên nhánh, CI xanh, báo người dùng, hỏi rồi mới
 - **Logo**: người dùng giao Claude tự vẽ (17/12), xong ở đợt 8.
 - **Gỡ giao diện cũ khỏi code**: người dùng quyết định bỏ (17/12); kế hoạch ở `docs/viec-giao-dien-l-dot-9.md`.
 - **Trang quản trị** (Filament) vẫn màu tím của giao diện cũ; chỉ nhân viên thấy, chưa có yêu cầu đổi.
-- **Đợt 13, ảnh thật cho từ vựng** (trước 19/12 09:15 gọi là đợt 11; người dùng chốt dùng ảnh thật 19/12; file việc chưa viết, chờ người dùng duyệt cách hiện và phạm vi thử). Cách hiện Fable đề xuất 19/12 (đã gửi ảnh xem thử):
+- **Đợt 14, ảnh thật cho từ vựng** (trước 19/12 gọi là đợt 11, trước 21/12 gọi là đợt 13; người dùng chốt dùng ảnh thật 19/12; file việc chưa viết, chờ người dùng duyệt cách hiện và phạm vi thử). Cách hiện Fable đề xuất 19/12 (đã gửi ảnh xem thử):
   - Không bao giờ có ô trống, biểu tượng hay hình thay thế cho từ không có ảnh.
   - Danh sách từ: ảnh nhỏ 48px ở **cuối dòng**; từ không có ảnh thì dòng chỉ có chữ; cột ảnh chỉ có khi trang có ít nhất một ảnh.
   - Thẻ học: có ảnh thì ảnh ở nửa trên, từ ở dưới; không có ảnh thì từ to hơn, nằm giữa thẻ, kèm một câu ví dụ làm ngữ cảnh. Khung thẻ và vị trí nút như nhau ở hai dạng.
