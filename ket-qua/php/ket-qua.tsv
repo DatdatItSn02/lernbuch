@@ -1783,6 +1783,21 @@ dat	pest	-	tests/Feature/NhapLernbuchTest.php	kiểm từ đơn của Từ vựn
 dat	pest	-	tests/Feature/NhapLernbuchTest.php	kiểm từ đơn của Từ vựng: bỏ mạo từ, ngoặc, sich; các cách viết ngăn bằng / with data set "('eine Tasse Kaffee', false)"
 dat	pest	-	tests/Feature/NhapLernbuchTest.php	kiểm từ đơn của Từ vựng: bỏ mạo từ, ngoặc, sich; các cách viết ngăn bằng / with data set "('zu Hause', false)"
 dat	pest	-	tests/Feature/NhapLernbuchTest.php	chạy lại bộ nhập Lernbuch cũ sau một lượt nhập file mới: nội dung của lượt nhập vẫn hiện, kể cả nguồn "chưa rõ quyền"
+dat	pest	-	tests/Feature/NhapLernwebCumTuTest.php	câu giao tiếp: thẻ comm, cây Redemittel ba tầng, chủ đề lạ vào Weitere; API Giao tiếp thấy nhóm
+dat	pest	-	tests/Feature/NhapLernwebCumTuTest.php	động từ: cột theo file, card_id ưu tiên thẻ khoá học, extra ví dụ, ghi chú, mẫu; API bảng động từ trả ba trường
+dat	pest	-	tests/Feature/NhapLernwebCumTuTest.php	dòng động từ của nguồn khác chỉ được bổ sung; dòng xoá mềm để yên
+dat	pest	-	tests/Feature/NhapLernwebCumTuTest.php	mẫu giới từ: gắn vào thẻ từ nối được, giữ khoá extra khác; thẻ không chạm tới giữ patterns cũ; thẻ lw-g và cây lw-g
+dat	pest	-	tests/Feature/NhapLernwebCumTuTest.php	chạy lại cum-tu, tu-vung, tu-chu-de: 0 tạo 0 sửa, patterns còn
+dat	pest	-	tests/Feature/NhapLernwebCumTuTest.php	--ban-nhap ghi nháp; chưa có thẻ từ vựng: ghi được, card_id null, không thẻ nào nhận mẫu
+dat	pest	-	tests/Feature/NhapLernwebCumTuTest.php	dữ liệu hỏng thì mã 1, database không đổi; thiếu file mã 2 with data set "dataset "id sai dạng""
+dat	pest	-	tests/Feature/NhapLernwebCumTuTest.php	dữ liệu hỏng thì mã 1, database không đổi; thiếu file mã 2 with data set "dataset "id trùng""
+dat	pest	-	tests/Feature/NhapLernwebCumTuTest.php	dữ liệu hỏng thì mã 1, database không đổi; thiếu file mã 2 with data set "dataset "kind lạ""
+dat	pest	-	tests/Feature/NhapLernwebCumTuTest.php	dữ liệu hỏng thì mã 1, database không đổi; thiếu file mã 2 with data set "dataset "cefr lạ""
+dat	pest	-	tests/Feature/NhapLernwebCumTuTest.php	dữ liệu hỏng thì mã 1, database không đổi; thiếu file mã 2 with data set "dataset "word_class lạ""
+dat	pest	-	tests/Feature/NhapLernwebCumTuTest.php	dữ liệu hỏng thì mã 1, database không đổi; thiếu file mã 2 with data set "dataset "thiếu phrase_de""
+dat	pest	-	tests/Feature/NhapLernwebCumTuTest.php	dữ liệu hỏng thì mã 1, database không đổi; thiếu file mã 2 with data set "dataset "không phải JSON""
+dat	pest	-	tests/Feature/NhapLernwebCumTuTest.php	thiếu file Phrase thì mã 2
+dat	pest	-	tests/Feature/NhapLernwebCumTuTest.php	DongTu::themDongTu: extra null, hỏng hay sai kiểu thì giá trị mặc định
 dat	pest	-	tests/Feature/NhapLernwebDocTest.php	chạy thử: đếm bài, cấp, câu theo dạng, mục từ; không ghi dòng nào
 dat	pest	-	tests/Feature/NhapLernwebDocTest.php	ghi: bài xuất bản có mục tiêu, bảng từ, nguồn mặc định; người học mở được và nộp đúng hết thì đủ điểm
 dat	pest	-	tests/Feature/NhapLernwebDocTest.php	chạy lại: không tạo, không sửa; sửa một câu thì đúng một dòng sửa; bỏ một câu thì chỉ báo, không xoá
