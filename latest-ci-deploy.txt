@@ -1,8 +1,8 @@
 workflow: ci  job: deploy  status: success
-commit: cfd6bed347b81ce429ae7eab1ac988023730199a  ref: main  run: 50702977303
+commit: e55ee985aca9c63bf54f4d6fadbcc0031b78cc2d  ref: main  run: 50710985109
 
-✔ Web đã chạy bản 20261221010723-cfd6bed sau khoảng 0 giây
-✔ /up trả 200 (20261221010723-cfd6bed)
+✔ Web đã chạy bản 20261221023105-e55ee98 sau khoảng 0 giây
+✔ /up trả 200 (20261221023105-e55ee98)
 
 ----- cuối log -----
 .1)
@@ -322,7 +322,7 @@ Generating optimized autoload files
 85 packages you are using are looking for funding.
 Use the `composer fund` command to find out more!
 
-added 305 packages in 3s
+added 305 packages in 4s
 
 > build
 > vite build
@@ -411,16 +411,16 @@ public/build/assets/main-D8S1xoXd.js                                          76
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 861ms[39m
--rw-r--r-- 1 runner runner 24M Dec 21 01:07 /tmp/20261221010723-cfd6bed.tgz
+[32m✓ built in 1.24s[39m
+-rw-r--r-- 1 runner runner 24M Dec 21 02:31 /tmp/20261221023105-e55ee98.tgz
 Trước deploy: /up trả 200
-Bản đang chạy: 20261220184203-ce22900
-Dung lượng: 135M	releases/20261220163957-ec6aeed
+Bản đang chạy: 20261221010723-cfd6bed
 Dung lượng: 135M	releases/20261220184203-ce22900
-Dung lượng: 272M	shared
+Dung lượng: 135M	releases/20261221010723-cfd6bed
+Dung lượng: 281M	shared
 Dung lượng: 30M	.
-Nhịp trong 10 phút qua: 7/10 (cần ít nhất 9).
-== Giải nén 20261221010723-cfd6bed
+Nhịp trong 10 phút qua: 9/10 (cần ít nhất 9).
+== Giải nén 20261221023105-e55ee98
 == Cập nhật .env (giữ APP_KEY cũ)
 == Sao lưu database (khi có migration mới, giữ 7 bản)
 Không có migration mới, không sao lưu
@@ -436,24 +436,24 @@ Không có migration mới, không sao lưu
 
    INFO  Caching framework bootstrap, configuration, and metadata.  
 
-  config ....................................................... 111.36ms DONE
-  events ......................................................... 4.79ms DONE
-  routes ....................................................... 121.04ms DONE
+  config ....................................................... 161.04ms DONE
+  events ......................................................... 3.85ms DONE
+  routes ....................................................... 101.30ms DONE
   views .......................................................... 1 giây DONE
-  blade-icons .................................................... 8.95ms DONE
-  filament ...................................................... 15.48ms DONE
+  blade-icons .................................................... 4.41ms DONE
+  filament ....................................................... 8.45ms DONE
 
-== Đổi current sang 20261221010723-cfd6bed
+== Đổi current sang 20261221023105-e55ee98
 
    INFO  Broadcasting queue restart signal.  
 
 == Giữ 2 bản gần nhất (và luôn giữ bản tốt gần nhất, bản vừa chạy trước, để còn chỗ quay lại)
 == Dung lượng (gói Free: 1 GB tính chung file, mail và database)
-Thư mục app: 571M
-Cả thư mục nhà: 588M
-Database: 53.9M (125 bảng)
-Nội dung: 16064 thẻ, 510 chủ đề nhỏ, 216 bài ngữ pháp, 13479 câu bài tập, 935 động từ, 8466 file audio
+Thư mục app: 580M
+Cả thư mục nhà: 598M
+Database: 64.1M (125 bảng)
+Nội dung: 16064 thẻ, 510 chủ đề nhỏ, 216 bài ngữ pháp, 16479 câu bài tập, 935 động từ, 8466 file audio
 Sao lưu: 7 bản, 24.8 MB
-Xong: 20261221010723-cfd6bed
-✔ Web đã chạy bản 20261221010723-cfd6bed sau khoảng 0 giây
-✔ /up trả 200 (20261221010723-cfd6bed)
+Xong: 20261221023105-e55ee98
+✔ Web đã chạy bản 20261221023105-e55ee98 sau khoảng 0 giây
+✔ /up trả 200 (20261221023105-e55ee98)
