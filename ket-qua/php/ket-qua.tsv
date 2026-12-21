@@ -626,6 +626,7 @@ dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	sửa: đổi thứ tự và to�
 dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	danh sách: hàng loạt "Bật" bỏ qua ảnh thiếu điều kiện; "Tắt"
 dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	lịch: 15 dòng; Đổi ảnh ghim đúng ngày; Bỏ ghim; Bốc lại
 dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	xoá ảnh: file mất, lịch từ hôm nay bỏ
+dat	pest	-	tests/Feature/AnhTheApiTest.php	ảnh p-…: image_url và image_thumb trỏ vào kho anh-tu; lỗi: mã OpenMoji hay không ảnh thì không có hai khoá
 dat	pest	-	tests/Feature/AnhTuNapTest.php	gắn ảnh: thẻ có image p-…, image_quality 2, file trong kho, sổ media_assets có nguồn và ghi chú
 dat	pest	-	tests/Feature/AnhTuNapTest.php	ảnh Pixabay (file trong kho mã nguồn): nguồn pixabay, giấy phép Pixabay được nhận; điểm giữ lệch vẫn ra đúng khung
 dat	pest	-	tests/Feature/AnhTuNapTest.php	không có GD: giữ nguyên file gốc cho cả ảnh thẻ và ảnh nhỏ
