@@ -27,10 +27,13 @@ class GoiSapHetHan extends Notification implements ShouldQueue
     {
         $muiGio = $notifiable instanceof User && $notifiable->timezone !== '' ? $notifiable->timezone : 'Asia/Ho_Chi_Minh';
 
-        return Thu::moi()
-            ->subject(__($this->soNgay === 1 ? 'thu.goi_sap_het.tieu_de_1' : 'thu.goi_sap_het.tieu_de_7', ['goi' => $this->goi]))
-            ->line(__('thu.goi_sap_het.loi_dau', ['han' => CarbonImmutable::createFromTimestamp($this->han, $muiGio)->format('d/m/Y H:i')]))
-            ->action(__('thu.goi_sap_het.nut'), url('/app/goi'))
-            ->line(__('thu.goi_sap_het.loi_cuoi'));
+        $tieuDe = __($this->soNgay === 1 ? 'thu.goi_sap_het.tieu_de_1' : 'thu.goi_sap_het.tieu_de_7', ['goi' => $this->goi]);
+        $o = [__('thu.goi_sap_het.loi_dau', ['han' => CarbonImmutable::createFromTimestamp($this->han, $muiGio)->format('d/m/Y H:i')])];
+        $tg = ['tua' => __($this->soNgay === 1 ? 'thu.goi_sap_het.tua_1' : 'thu.goi_sap_het.tua_7'), 'xem_truoc' => $o[0], 'o' => $o,
+            'nut' => __('thu.goi_sap_het.nut'), 'url' => url('/app/goi'), 'chan' => [__('thu.goi_sap_het.loi_cuoi')]];
+
+        // Giao diện L, đợt 17c: khung chung của thư về gói (resources/views/thu/goi.blade.php)
+        return Thu::moi()->subject($tieuDe)->line($o[0])->action($tg['nut'], $tg['url'])->line($tg['chan'][0])
+            ->view(['html' => 'thu.goi', 'text' => 'thu.goi-text'], ['tg' => $tg]);
     }
 }

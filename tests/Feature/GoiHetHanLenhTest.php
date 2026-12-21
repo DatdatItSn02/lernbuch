@@ -110,3 +110,29 @@ it('thư nhắc và thư hết hạn đúng chữ hai tiếng', function () {
         ->and((new GoiDaHetHan('Premium'))->toMail($u)->subject)->toBe('Your Premium plan has ended');
     app()->setLocale('vi');
 });
+
+// Giao diện L, đợt 17c: ba thư về gói dùng khung chung (resources/views/thu/goi.blade.php): một h1, một ô, một nút.
+it('thư về gói: h1, ô sự việc, nút đúng; bản chữ thường có link', function () {
+    $u = User::factory()->create(['ui_locale' => 'vi']);
+    app()->setLocale('vi');
+    $sap = (new GoiSapHetHan('Premium 1 tháng', 1799466000, 7))->toMail($u);
+    $html = (string) $sap->render();
+    expect($html)->toContain('Premium còn 7 ngày')->toContain('Gói dùng tới ')->toContain('>Gia hạn</a>')->toContain('href="'.url('/app/goi').'"')
+        ->and(substr_count($html, '<h1'))->toBe(1)
+        ->and(view('thu.goi-text', $sap->viewData)->render())->toContain('Gia hạn: '.url('/app/goi'));
+    expect((string) (new GoiSapHetHan('Premium 1 tháng', 1799466000, 1))->toMail($u)->render())->toContain('Premium hết hạn ngày mai');
+
+    $het = (string) (new GoiDaHetHan('Premium 1 tháng'))->toMail($u)->render();
+    expect($het)->toContain('Premium đã hết hạn')->toContain('>Mua lại Premium</a>')->toContain('bài đã học vẫn giữ nguyên');
+
+    app()->setLocale('en');
+    expect((string) (new GoiDaHetHan('Premium'))->toMail($u)->render())->toContain('Buy Premium again')->toContain('Premium has ended');
+    app()->setLocale('vi');
+});
+
+it('lỗi: thư về gói không có nút thừa hay chữ người bán', function () {
+    batBan('off', ['seller_tax_id' => '0101234567']);
+    $u = User::factory()->create(['ui_locale' => 'vi']);
+    $html = (string) (new GoiDaHetHan('Premium 1 tháng'))->toMail($u)->render();
+    expect(substr_count($html, '<a '))->toBe(1)->and($html)->not->toContain('Nguyễn Văn Thử');
+});

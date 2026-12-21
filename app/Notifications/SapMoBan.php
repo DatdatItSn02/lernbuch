@@ -27,11 +27,17 @@ class SapMoBan extends Notification implements ShouldQueue
         $ngay = CarbonImmutable::createFromTimestamp($this->ngayTat, 'Asia/Ho_Chi_Minh')->format('d/m/Y');
         $tieng = app()->getLocale() === 'en' ? 'en' : 'vi';
 
+        $o = [__('thu.sap_mo_ban.loi_dau', ['ngay' => $ngay]), __('thu.sap_mo_ban.giu')];
+        $tg = ['tua' => __('thu.sap_mo_ban.tieu_de', ['ngay' => $ngay]), 'xem_truoc' => $o[0], 'o' => $o,
+            'nut' => __('thu.sap_mo_ban.nut'), 'url' => url('/'.$tieng.'/preise'), 'chan' => [__('thu.sap_mo_ban.loi_cuoi')]];
+
+        // Giao diện L, đợt 17c: giữ nội dung, đổi sang khung chung của thư về gói
         return Thu::moi()
-            ->subject(__('thu.sap_mo_ban.tieu_de', ['ngay' => $ngay]))
-            ->line(__('thu.sap_mo_ban.loi_dau', ['ngay' => $ngay]))
-            ->line(__('thu.sap_mo_ban.giu'))
-            ->action(__('thu.sap_mo_ban.nut'), url('/'.$tieng.'/preise'))
-            ->line(__('thu.sap_mo_ban.loi_cuoi'));
+            ->subject($tg['tua'])
+            ->line($o[0])
+            ->line($o[1])
+            ->action($tg['nut'], $tg['url'])
+            ->line($tg['chan'][0])
+            ->view(['html' => 'thu.goi', 'text' => 'thu.goi-text'], ['tg' => $tg]);
     }
 }

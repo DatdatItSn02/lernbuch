@@ -23,9 +23,14 @@ class GoiDaHetHan extends Notification implements ShouldQueue
 
     public function toMail(object $notifiable): MailMessage
     {
+        $tg = ['tua' => __('thu.goi_het.tua'), 'xem_truoc' => __('thu.goi_het.loi_dau'), 'o' => [__('thu.goi_het.loi_dau')],
+            'nut' => __('thu.goi_het.nut'), 'url' => url('/app/goi'), 'chan' => []];
+
+        // Giao diện L, đợt 17c: khung chung của thư về gói
         return Thu::moi()
             ->subject(__('thu.goi_het.tieu_de', ['goi' => $this->goi]))
-            ->line(__('thu.goi_het.loi_dau'))
-            ->action(__('thu.goi_het.nut'), url('/app/goi'));
+            ->line($tg['o'][0])
+            ->action($tg['nut'], $tg['url'])
+            ->view(['html' => 'thu.goi', 'text' => 'thu.goi-text'], ['tg' => $tg]);
     }
 }
