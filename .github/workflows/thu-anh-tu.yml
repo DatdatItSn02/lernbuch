@@ -1,7 +1,8 @@
 name: thu-anh-tu
 
-# Đợt 14 của giao diện L, bước thử: tìm ảnh chụp thật miễn phí (lượt 2: chỉ Wikimedia, chỉ ảnh không cần ghi tên) cho 120 thẻ từ mẫu
-# (tools/anh-tu/mau.json). Chỉ đọc nguồn ảnh, không đụng web thật. Kết quả ghi vào nhánh ci-results, thư mục anh-tu-thu/.
+# Ảnh chụp thật cho thẻ từ (docs/ke-hoach-anh-tu-vung.md): tìm ảnh Wikimedia CC0 / phạm vi công cộng (không cần ghi tên)
+# cho một lô thẻ (tools/anh-tu/<lô>.json), chia ba phần chạy song song. Chỉ đọc nguồn ảnh, không đụng web thật.
+# Kết quả ghi vào nhánh ci-results, thư mục anh-tu-<lô>-<phần>/.
 on:
   push:
     branches: ['thu/anh-tu-vung']
@@ -11,21 +12,28 @@ on:
 permissions:
   contents: write   # chỉ để ghi kết quả vào nhánh ci-results
 
+env:
+  LO: a1
+
 jobs:
   tim:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        phan: [1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - name: Tìm ảnh
         run: |
           set -o pipefail
           python3 -m pip install -q pillow
-          python3 tools/anh-tu/tim_tu.py /tmp/anh-tu-thu 2>&1 | tee /tmp/thu-anh-tu.log
+          python3 tools/anh-tu/tim_tu.py /tmp/ra tools/anh-tu/${LO}.json ${{ matrix.phan }}/3 2>&1 | tee /tmp/thu-anh-tu.log
       - name: Ghi kết quả vào nhánh ci-results
         if: always()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REPORT_FILES: /tmp/anh-tu-thu
-          REPORT_FILES_TO: anh-tu-thu
-        run: bash .github/scripts/report.sh tim "${{ job.status }}" /tmp/thu-anh-tu.log
+          REPORT_FILES: /tmp/ra
+          REPORT_FILES_TO: anh-tu-${{ env.LO }}-${{ matrix.phan }}
+        run: bash .github/scripts/report.sh tim-${{ matrix.phan }} "${{ job.status }}" /tmp/thu-anh-tu.log

@@ -24,7 +24,8 @@ UA = "LernbuchBot/1.0 (https://lernbuch.alwaysdata.net; thu anh tu vung)"
 COMMONS = "https://commons.wikimedia.org/w/api.php"
 WIKIDATA = "https://www.wikidata.org/w/api.php"
 OPENVERSE = "https://api.openverse.org/v1/images/"
-TU_BO = ("drawing", "illustration", "clipart", "clip art", "icon", "logo", "diagram", "map", "painting", "engraving", "poster",
+NHAY_CAM = ("nude", "naked", "nsfw", "erotic", "topless", "sex", "porn", "corpse", "blood", "carcinoma", "autopsy", "wound")
+TU_BO = NHAY_CAM + ("drawing", "illustration", "clipart", "clip art", "icon", "logo", "diagram", "map", "painting", "engraving", "poster",
          "cartoon", "vector", "symbol", "sketch", "lithograph", "postcard", "stamp", "coat of arms", "flag of", "chart")
 
 
@@ -211,6 +212,10 @@ def main() -> None:
     ra = Path(sys.argv[1])
     ra.mkdir(parents=True, exist_ok=True)
     mau = json.loads(Path(sys.argv[2] if len(sys.argv) > 2 else "tools/anh-tu/mau.json").read_text())
+    if len(sys.argv) > 3:  # phần k trên n: "2/3"
+        k, n = (int(x) for x in sys.argv[3].split("/"))
+        co = -(-len(mau) // n)
+        mau = mau[(k - 1) * co:k * co]
     try:
         font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 22)
         font_nho = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 16)
