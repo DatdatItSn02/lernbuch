@@ -1,312 +1,312 @@
 workflow: thu-anh-tu  job: tim-1  status: success
-commit: 52aa77239cad07f846811b4f421dae33ceb07b62  ref: thu/anh-tu-vung  run: 50729163636
+commit: cd6aaec09ab7e78fa1d69085124a9005531eac42  ref: thu/anh-tu-vung  run: 50734093313
 
-KẾT QUẢ {"so_tu": 305, "W": 78, "W_tu_do": 78, "C": 274, "O": 0, "it_nhat_mot_tu_do": 282, "openverse_bi_chan": false}
+KẾT QUẢ {"so_tu": 305, "W": 73, "W_tu_do": 73, "C": 278, "O": 0, "it_nhat_mot_tu_do": 285, "openverse_bi_chan": false}
 
 ----- cuối log -----
   1. die Familie: W1 C0 O0
   2. die Eltern: W1 C2 O0
-  3. das Kind: W0 C2 O0
-  4. die Großeltern: W1 C0 O0
-  5. der Großvater: W1 C3 O0
-  6. die Großmutter: W1 C2 O0
+  3. das Kind: W0 C6 O0
+  4. die Großeltern: W1 C1 O0
+  5. der Großvater: W1 C2 O0
+  6. die Großmutter: W1 C3 O0
   7. der Mann: W1 C2 O0
-  8. die Frau: W1 C1 O0
-  9. der Lehrer: W1 C1 O0
+  8. die Frau: W1 C2 O0
+  9. der Lehrer: W1 C2 O0
  10. die Lehrerin: W1 C2 O0
- 11. der Student: W1 C1 O0
- 12. der Schüler: W0 C1 O0
- 13. der Arzt: W1 C1 O0
- 14. die Ärztin: W1 C2 O0
+ 11. der Student: W1 C2 O0
+ 12. der Schüler: W0 C0 O0
+ 13. der Arzt: W1 C6 O0
+ 14. die Ärztin: W1 C6 O0
  15. der Krankenpfleger: W1 C2 O0
- 16. die Krankenschwester: W1 C2 O0
- 17. der Koch: W0 C1 O0
- 18. die Köchin: W0 C3 O0
- 19. der Verkäufer: W0 C1 O0
+ 16. die Krankenschwester: W1 C3 O0
+ 17. der Koch: W0 C2 O0
+ 18. die Köchin: W0 C4 O0
+ 19. der Verkäufer: W0 C2 O0
  20. die Verkäuferin: W0 C2 O0
- 21. der Elektriker: W0 C1 O0
- 22. die Elektrikerin: W0 C1 O0
- 23. der Friseur: W0 C0 O0
- 24. die Friseurin: W0 C0 O0
+ 21. der Elektriker: W0 C2 O0
+ 22. die Elektrikerin: W0 C2 O0
+ 23. der Friseur: W0 C2 O0
+ 24. die Friseurin: W0 C3 O0
  25. der Kellner: W0 C2 O0
  26. die Kellnerin: W0 C0 O0
- 27. das Krankenhaus: W1 C2 O0
- 28. das Restaurant: W0 C1 O0
+ 27. das Krankenhaus: W1 C4 O0
+ 28. das Restaurant: W0 C2 O0
  29. die Schule: W1 C2 O0
- 30. der Tisch: W0 C3 O0
- 31. der Stuhl: W0 C1 O0
- 32. die Tafel: W0 C1 O0
- 33. die Tür: W1 C1 O0
- 34. das Fenster: W0 C4 O0
- 35. das Buch: W1 C1 O0
- 36. das Heft: W0 C1 O0
- 37. der Stift: W0 C2 O0
+ 30. der Tisch: W0 C4 O0
+ 31. der Stuhl: W0 C4 O0
+ 32. die Tafel: W0 C2 O0
+ 33. die Tür: W1 C0 O0
+ 34. das Fenster: W0 C6 O0
+ 35. das Buch: W1 C4 O0
+ 36. das Heft: W0 C0 O0
+ 37. der Stift: W0 C0 O0
  38. der Kugelschreiber: W0 C2 O0
- 39. der Bleistift: W0 C2 O0
- 40. das Blatt: W0 C1 O0
- 41. das Papier: W1 C3 O0
- 42. die Tasche: W0 C3 O0
- 43. der Rucksack: W1 C3 O0
- 44. die Lampe: W0 C2 O0
- 45. der Computer: W0 C0 O0
- 46. das Handy: W1 C3 O0
- 47. die Uhr: W1 C3 O0
- 48. der Schlüssel: W1 C3 O0
- 49. das Wörterbuch: W0 C3 O0
+ 39. der Bleistift: W0 C4 O0
+ 40. das Blatt: W0 C4 O0
+ 41. das Papier: W0 C4 O0
+ 42. die Tasche: W0 C4 O0
+ 43. der Rucksack: W1 C4 O0
+ 44. die Lampe: W0 C4 O0
+ 45. der Computer: W0 C2 O0
+ 46. das Handy: W1 C4 O0
+ 47. die Uhr: W1 C6 O0
+ 48. der Schlüssel: W1 C2 O0
+ 49. das Wörterbuch: W0 C5 O0
  50. die Brille: W0 C2 O0
- 51. das Büro: W1 C1 O0
- 52. der Schreibtisch: W0 C0 O0
- 53. der Drucker: W1 C1 O0
- 54. der Bildschirm: W0 C1 O0
- 55. die Tastatur: W0 C0 O0
- 56. die Maus: W0 C1 O0
+ 51. das Büro: W0 C4 O0
+ 52. der Schreibtisch: W0 C6 O0
+ 53. der Drucker: W1 C0 O0
+ 54. der Bildschirm: W0 C4 O0
+ 55. die Tastatur: W0 C4 O0
+ 56. die Maus: W0 C2 O0
  57. das Telefon: W0 C4 O0
- 58. die Zeitung: W1 C2 O0
- 59. der Brief: W0 C1 O0
- 60. der Schrank: W1 C0 O0
- 61. das Regal: W0 C3 O0
- 62. das Zimmer: W0 C4 O0
- 63. das Haus: W0 C3 O0
+ 58. die Zeitung: W0 C2 O0
+ 59. der Brief: W0 C4 O0
+ 60. der Schrank: W1 C2 O0
+ 61. das Regal: W0 C1 O0
+ 62. das Zimmer: W0 C0 O0
+ 63. das Haus: W0 C4 O0
  64. die Wohnung: W0 C2 O0
- 65. der Hund: W0 C3 O0
- 66. die Katze: W1 C3 O0
- 67. der Euro: W1 C0 O0
- 68. das Obst: W0 C2 O0
+ 65. der Hund: W0 C2 O0
+ 66. die Katze: W1 C2 O0
+ 67. der Euro: W1 C2 O0
+ 68. das Obst: W0 C4 O0
  69. der Apfel: W0 C2 O0
- 70. die Banane: W0 C1 O0
- 71. die Orange: W0 C0 O0
- 72. die Erdbeere: W0 C4 O0
- 73. das Gemüse: W0 C3 O0
- 74. die Kartoffel: W0 C1 O0
- 75. die Tomate: W0 C0 O0
- 76. die Gurke: W0 C1 O0
- 77. der Salat: W0 C2 O0
- 78. die Zwiebel: W0 C2 O0
- 79. die Möhre: W1 C2 O0
- 80. der Reis: W0 C3 O0
- 81. die Nudeln: W0 C1 O0
- 82. das Brot: W0 C1 O0
- 83. das Brötchen: W0 C1 O0
- 84. die Butter: W0 C2 O0
+ 70. die Banane: W0 C2 O0
+ 71. die Orange: W0 C4 O0
+ 72. die Erdbeere: W0 C3 O0
+ 73. das Gemüse: W0 C4 O0
+ 74. die Kartoffel: W0 C4 O0
+ 75. die Tomate: W0 C2 O0
+ 76. die Gurke: W0 C0 O0
+ 77. der Salat: W0 C6 O0
+ 78. die Zwiebel: W0 C4 O0
+ 79. die Möhre: W1 C0 O0
+ 80. der Reis: W0 C2 O0
+ 81. die Nudeln: W0 C3 O0
+ 82. das Brot: W0 C3 O0
+ 83. das Brötchen: W0 C2 O0
+ 84. die Butter: W0 C5 O0
  85. der Käse: W0 C2 O0
- 86. das Ei: W1 C3 O0
- 87. die Milch: W0 C1 O0
- 88. das Fleisch: W1 C1 O0
- 89. die Wurst: W0 C1 O0
+ 86. das Ei: W1 C2 O0
+ 87. die Milch: W0 C2 O0
+ 88. das Fleisch: W1 C4 O0
+ 89. die Wurst: W0 C3 O0
  90. der Fisch: W0 C3 O0
- 91. das Hähnchen: W0 C2 O0
+ 91. das Hähnchen: W0 C6 O0
  92. der Zucker: W0 C2 O0
- 93. das Salz: W0 C1 O0
- 94. der Joghurt: W0 C1 O0
- 95. das Wasser: W0 C1 O0
- 96. der Saft: W0 C4 O0
+ 93. das Salz: W0 C2 O0
+ 94. der Joghurt: W0 C2 O0
+ 95. das Wasser: W0 C4 O0
+ 96. der Saft: W0 C2 O0
  97. der Kaffee: W0 C2 O0
- 98. der Tee: W1 C1 O0
- 99. das Bier: W1 C3 O0
-100. der Wein: W0 C2 O0
+ 98. der Tee: W1 C2 O0
+ 99. das Bier: W1 C2 O0
+100. der Wein: W0 C6 O0
 101. die Flasche: W1 C2 O0
-102. die Dose: W0 C3 O0
-103. die Packung: W0 C3 O0
-104. die Tüte: W0 C3 O0
-105. der Supermarkt: W0 C1 O0
+102. die Dose: W0 C2 O0
+103. die Packung: W0 C6 O0
+104. die Tüte: W0 C4 O0
+105. der Supermarkt: W0 C4 O0
 106. die Bäckerei: W1 C2 O0
-107. die Kasse: W0 C2 O0
-108. das Frühstück: W0 C2 O0
-109. die Marmelade: W0 C2 O0
+107. die Kasse: W0 C3 O0
+108. das Frühstück: W0 C3 O0
+109. die Marmelade: W0 C4 O0
 110. der Honig: W1 C2 O0
-111. das Müsli: W0 C1 O0
-112. die Schokolade: W0 C3 O0
-113. der Kuchen: W0 C3 O0
+111. das Müsli: W0 C2 O0
+112. die Schokolade: W0 C0 O0
+113. der Kuchen: W0 C4 O0
 114. das Eis: W0 C2 O0
-115. die Suppe: W1 C1 O0
-116. die Pizza: W0 C3 O0
-117. die Pommes: W0 C3 O0
-118. der Kakao: W0 C3 O0
-119. die Limonade: W0 C1 O0
-120. das Café: W1 C3 O0
-121. die Speisekarte: W0 C3 O0
+115. die Suppe: W1 C2 O0
+116. die Pizza: W0 C2 O0
+117. die Pommes: W0 C0 O0
+118. der Kakao: W0 C2 O0
+119. die Limonade: W0 C2 O0
+120. das Café: W1 C4 O0
+121. die Speisekarte: W0 C4 O0
 122. der Nachtisch: W0 C2 O0
 123. das Schnitzel: W0 C2 O0
-124. die Bratwurst: W0 C3 O0
-125. der Kartoffelsalat: W0 C1 O0
-126. die Tomatensuppe: W0 C0 O0
-127. der Apfelkuchen: W0 C1 O0
-128. die Torte: W0 C2 O0
-129. der Apfelsaft: W0 C1 O0
+124. die Bratwurst: W0 C4 O0
+125. der Kartoffelsalat: W0 C2 O0
+126. die Tomatensuppe: W0 C2 O0
+127. der Apfelkuchen: W0 C0 O0
+128. die Torte: W0 C0 O0
+129. der Apfelsaft: W0 C2 O0
 130. das Mineralwasser: W0 C2 O0
-131. die Tasse: W0 C3 O0
+131. die Tasse: W0 C2 O0
 132. das Glas: W1 C2 O0
-133. das Bett: W0 C4 O0
-134. der Bus: W0 C3 O0
+133. das Bett: W0 C6 O0
+134. der Bus: W0 C4 O0
 135. der Zug: W0 C2 O0
-136. der Kalender: W1 C0 O0
-137. der Geburtstag: W0 C2 O0
-138. die Party: W1 C3 O0
-139. das Kino: W0 C1 O0
+136. der Kalender: W1 C2 O0
+137. der Geburtstag: W0 C3 O0
+138. die Party: W1 C4 O0
+139. das Kino: W0 C2 O0
 140. das Konzert: W1 C2 O0
-141. der Park: W0 C2 O0
-142. das Schwimmbad: W0 C3 O0
+141. der Park: W0 C4 O0
+142. das Schwimmbad: W0 C2 O0
 143. das Museum: W0 C2 O0
-144. die Gitarre: W0 C3 O0
+144. die Gitarre: W0 C0 O0
 145. das Klavier: W0 C2 O0
-146. der Fußball: W0 C0 O0
-147. das Theater: W0 C2 O0
-148. der Garten: W0 C2 O0
-149. das Wohnzimmer: W0 C4 O0
+146. der Fußball: W0 C4 O0
+147. das Theater: W0 C6 O0
+148. der Garten: W0 C3 O0
+149. das Wohnzimmer: W0 C5 O0
 150. das Schlafzimmer: W0 C0 O0
-151. das Kinderzimmer: W1 C1 O0
-152. die Küche: W1 C0 O0
-153. das Bad: W0 C3 O0
-154. die Toilette: W1 C0 O0
-155. der Flur: W0 C2 O0
+151. das Kinderzimmer: W1 C2 O0
+152. die Küche: W1 C4 O0
+153. das Bad: W0 C0 O0
+154. die Toilette: W1 C4 O0
+155. der Flur: W0 C3 O0
 156. der Balkon: W0 C2 O0
-157. der Keller: W1 C1 O0
-158. das Erdgeschoss: W0 C1 O0
-159. der Stock: W0 C0 O0
+157. der Keller: W1 C4 O0
+158. das Erdgeschoss: W0 C5 O0
+159. der Stock: W0 C6 O0
 160. der Aufzug: W0 C2 O0
-161. die Möbel: W0 C1 O0
-162. das Sofa: W0 C3 O0
-163. der Sessel: W0 C3 O0
-164. der Herd: W0 C2 O0
-165. der Kühlschrank: W1 C1 O0
-166. die Waschmaschine: W0 C2 O0
-167. der Fernseher: W0 C1 O0
+161. die Möbel: W0 C2 O0
+162. das Sofa: W0 C4 O0
+163. der Sessel: W0 C4 O0
+164. der Herd: W0 C3 O0
+165. der Kühlschrank: W0 C2 O0
+166. die Waschmaschine: W0 C4 O0
+167. der Fernseher: W0 C3 O0
 168. der Teppich: W0 C2 O0
 169. der Spiegel: W0 C2 O0
-170. die Dusche: W0 C1 O0
-171. die Wand: W0 C1 O0
-172. der Boden: W1 C1 O0
-173. das Licht: W0 C3 O0
-174. der Müll: W0 C1 O0
-175. die Tonne: W0 C3 O0
-176. der Bahnhof: W0 C3 O0
+170. die Dusche: W0 C2 O0
+171. die Wand: W0 C2 O0
+172. der Boden: W1 C6 O0
+173. das Licht: W0 C4 O0
+174. der Müll: W0 C0 O0
+175. die Tonne: W0 C2 O0
+176. der Bahnhof: W0 C2 O0
 177. die Post: W0 C2 O0
-178. die Bank: W0 C1 O0
-179. die Apotheke: W0 C0 O0
-180. das Rathaus: W0 C1 O0
-181. die Kirche: W0 C2 O0
-182. das Hotel: W0 C1 O0
+178. die Bank: W0 C2 O0
+179. die Apotheke: W0 C2 O0
+180. das Rathaus: W0 C3 O0
+181. die Kirche: W0 C4 O0
+182. das Hotel: W0 C2 O0
 183. die Bibliothek: W0 C2 O0
-184. der Markt: W0 C0 O0
-185. der Parkplatz: W0 C2 O0
-186. das Geschäft: W0 C4 O0
-187. die Brücke: W0 C1 O0
-188. der Fluss: W0 C3 O0
-189. der Berg: W0 C3 O0
-190. das Dorf: W0 C3 O0
+184. der Markt: W0 C4 O0
+185. der Parkplatz: W0 C4 O0
+186. das Geschäft: W0 C2 O0
+187. die Brücke: W0 C2 O0
+188. der Fluss: W0 C4 O0
+189. der Berg: W0 C2 O0
+190. das Dorf: W0 C4 O0
 191. die Ampel: W1 C2 O0
-192. die Kreuzung: W0 C1 O0
+192. die Kreuzung: W0 C4 O0
 193. die Haltestelle: W0 C2 O0
-194. der Weg: W0 C1 O0
-195. das Auto: W0 C3 O0
-196. das Fahrrad: W0 C2 O0
-197. das Motorrad: W0 C0 O0
+194. der Weg: W0 C4 O0
+195. das Auto: W0 C4 O0
+196. das Fahrrad: W0 C3 O0
+197. das Motorrad: W0 C2 O0
 198. die Straßenbahn: W0 C2 O0
-199. die U-Bahn: W0 C1 O0
-200. die S-Bahn: W0 C1 O0
-201. die Bahn: W0 C2 O0
-202. das Flugzeug: W0 C1 O0
-203. der Flughafen: W0 C1 O0
-204. das Taxi: W0 C2 O0
-205. das Schiff: W0 C0 O0
-206. das Gleis: W0 C1 O0
-207. die Kleidung: W1 C2 O0
-208. der Pullover: W0 C1 O0
-209. die Jacke: W1 C1 O0
-210. der Mantel: W1 C1 O0
+199. die U-Bahn: W0 C4 O0
+200. die S-Bahn: W0 C2 O0
+201. die Bahn: W0 C1 O0
+202. das Flugzeug: W0 C4 O0
+203. der Flughafen: W0 C4 O0
+204. das Taxi: W0 C4 O0
+205. das Schiff: W0 C2 O0
+206. das Gleis: W0 C4 O0
+207. die Kleidung: W1 C6 O0
+208. der Pullover: W0 C2 O0
+209. die Jacke: W1 C6 O0
+210. der Mantel: W1 C4 O0
 211. die Hose: W0 C2 O0
 212. die Jeans: W0 C2 O0
-213. das Hemd: W0 C3 O0
+213. das Hemd: W0 C4 O0
 214. das T-Shirt: W1 C2 O0
 215. die Bluse: W1 C4 O0
 216. das Kleid: W1 C4 O0
-217. der Rock: W0 C1 O0
+217. der Rock: W0 C2 O0
 218. der Schuh: W0 C2 O0
-219. die Socke: W1 C3 O0
+219. die Socke: W1 C2 O0
 220. die Mütze: W0 C1 O0
-221. der Schal: W1 C2 O0
+221. der Schal: W1 C0 O0
 222. das Kaufhaus: W0 C2 O0
-223. das Geschenk: W1 C2 O0
-224. die Umkleidekabine: W0 C2 O0
-225. der Preis: W1 C1 O0
-226. der Kopf: W0 C3 O0
-227. das Gesicht: W1 C2 O0
-228. das Auge: W0 C0 O0
+223. das Geschenk: W0 C2 O0
+224. die Umkleidekabine: W0 C3 O0
+225. der Preis: W1 C2 O0
+226. der Kopf: W0 C4 O0
+227. das Gesicht: W1 C0 O0
+228. das Auge: W0 C6 O0
 229. das Ohr: W1 C2 O0
-230. die Nase: W0 C1 O0
+230. die Nase: W0 C2 O0
 231. der Mund: W0 C0 O0
-232. der Zahn: W0 C2 O0
-233. der Hals: W1 C2 O0
-234. der Rücken: W1 C1 O0
-235. der Bauch: W0 C2 O0
-236. der Arm: W0 C2 O0
-237. die Hand: W0 C3 O0
-238. der Finger: W0 C4 O0
-239. das Bein: W0 C2 O0
-240. das Knie: W0 C2 O0
-241. der Fuß: W0 C0 O0
+232. der Zahn: W0 C4 O0
+233. der Hals: W1 C4 O0
+234. der Rücken: W1 C4 O0
+235. der Bauch: W0 C4 O0
+236. der Arm: W0 C5 O0
+237. die Hand: W0 C2 O0
+238. der Finger: W0 C2 O0
+239. das Bein: W0 C0 O0
+240. das Knie: W0 C4 O0
+241. der Fuß: W0 C3 O0
 242. das Medikament: W0 C2 O0
-243. die Tablette: W0 C2 O0
-244. der Hustensaft: W0 C1 O0
+243. die Tablette: W0 C4 O0
+244. der Hustensaft: W0 C2 O0
 245. die Salbe: W0 C2 O0
-246. der Löffel: W0 C1 O0
-247. der Krankenwagen: W0 C2 O0
-248. die Polizei: W0 C1 O0
-249. die Feuerwehr: W0 C1 O0
-250. die Sonne: W0 C4 O0
-251. der Regen: W0 C2 O0
-252. der Schnee: W1 C3 O0
-253. die Wolke: W0 C0 O0
-254. das Gewitter: W0 C1 O0
-255. der Himmel: W0 C3 O0
-256. der Frühling: W0 C2 O0
+246. der Löffel: W0 C3 O0
+247. der Krankenwagen: W0 C4 O0
+248. die Polizei: W0 C4 O0
+249. die Feuerwehr: W0 C2 O0
+250. die Sonne: W0 C2 O0
+251. der Regen: W0 C1 O0
+252. der Schnee: W1 C4 O0
+253. die Wolke: W0 C4 O0
+254. das Gewitter: W0 C0 O0
+255. der Himmel: W0 C4 O0
+256. der Frühling: W0 C5 O0
 257. der Sommer: W0 C2 O0
-258. der Herbst: W1 C3 O0
-259. der Winter: W0 C2 O0
-260. das Picknick: W1 C2 O0
+258. der Herbst: W1 C4 O0
+259. der Winter: W0 C4 O0
+260. das Picknick: W1 C4 O0
 261. der Nebel: W0 C2 O0
-262. der Regenschirm: W0 C3 O0
-263. das Blatt: W0 C1 O0
+262. der Regenschirm: W0 C4 O0
+263. das Blatt: W0 C2 O0
 264. die Blume: W0 C2 O0
-265. der Berg: W0 C3 O0
-266. der Fluss: W0 C3 O0
+265. der Berg: W0 C6 O0
+266. der Fluss: W0 C4 O0
 267. der Hafen: W0 C2 O0
-268. das Meer: W0 C1 O0
-269. der Strand: W0 C1 O0
-270. die Insel: W1 C1 O0
-271. der See: W0 C2 O0
+268. das Meer: W0 C4 O0
+269. der Strand: W0 C4 O0
+270. die Insel: W1 C2 O0
+271. der See: W0 C4 O0
 272. der Koffer: W0 C2 O0
 273. der Tourist: W0 C2 O0
 274. das Einzelzimmer: W0 C2 O0
-275. das Doppelzimmer: W0 C3 O0
-276. die Postkarte: W0 C0 O0
+275. das Doppelzimmer: W0 C2 O0
+276. die Postkarte: W0 C4 O0
 277. der Reiseführer: W1 C2 O0
-278. die Kantine: W1 C1 O0
-279. die Werkstatt: W0 C1 O0
-280. die Besprechung: W1 C3 O0
-281. der Mechaniker: W0 C2 O0
-282. der Taxifahrer: W1 C3 O0
-283. der Bäcker: W1 C3 O0
-284. die Universität: W1 C2 O0
-285. der Kindergarten: W0 C1 O0
-286. die Grundschule: W0 C0 O0
+278. die Kantine: W1 C2 O0
+279. die Werkstatt: W0 C2 O0
+280. die Besprechung: W1 C2 O0
+281. der Mechaniker: W0 C6 O0
+282. der Taxifahrer: W1 C2 O0
+283. der Bäcker: W1 C0 O0
+284. die Universität: W1 C3 O0
+285. der Kindergarten: W0 C0 O0
+286. die Grundschule: W0 C1 O0
 287. der Spaziergang: W0 C2 O0
-288. der Schinken: W0 C1 O0
-289. die Sahne: W0 C2 O0
-290. der Pfeffer: W0 C1 O0
+288. der Schinken: W0 C2 O0
+289. die Sahne: W0 C6 O0
+290. der Pfeffer: W0 C2 O0
 291. der Orangensaft: W0 C2 O0
-292. die Birne: W1 C0 O0
-293. die Olive: W0 C1 O0
+292. die Birne: W1 C3 O0
+293. die Olive: W0 C6 O0
 294. das Kaffeehaus: W1 C2 O0
-295. der Biergarten: W0 C0 O0
-296. die Heizung: W0 C2 O0
-297. die Spülmaschine: W0 C1 O0
-298. das Handtuch: W0 C2 O0
-299. die Garage: W1 C2 O0
-300. der Spielplatz: W0 C2 O0
-301. der Turm: W0 C4 O0
-302. die Altstadt: W0 C1 O0
+295. der Biergarten: W0 C2 O0
+296. die Heizung: W0 C0 O0
+297. die Spülmaschine: W0 C2 O0
+298. das Handtuch: W0 C0 O0
+299. die Garage: W1 C4 O0
+300. der Spielplatz: W0 C3 O0
+301. der Turm: W0 C2 O0
+302. die Altstadt: W0 C6 O0
 303. die Landschaft: W0 C2 O0
 304. das Gepäck: W1 C2 O0
-305. das Paket: W0 C1 O0
-KẾT QUẢ {"so_tu": 305, "W": 78, "W_tu_do": 78, "C": 274, "O": 0, "it_nhat_mot_tu_do": 282, "openverse_bi_chan": false}
+305. das Paket: W0 C2 O0
+KẾT QUẢ {"so_tu": 305, "W": 73, "W_tu_do": 73, "C": 278, "O": 0, "it_nhat_mot_tu_do": 285, "openverse_bi_chan": false}
