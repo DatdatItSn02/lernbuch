@@ -413,6 +413,15 @@ Diễn tập 19/12 trên bản sao database thật: từ vựng, khoá học (72
 
 Lưu ý: chương mở thì bộ bài tập, bài nghe, bài ngữ pháp của chương mở theo; chương khoá thì chúng khoá theo. Chủ đề từ vựng của bài chỉ đi theo khi bạn đã chọn Mở hay Khoá (để mặc định không đổi gì). Gói Premium luôn mở hết.
 
+## 66. Quét thử mã QR có logo ngân hàng (sau khi đợt 17b của giao diện L lên web thật)
+
+Từ đợt 17b, mã QR ở màn thanh toán có biểu tượng tròn của ngân hàng ở giữa (mã tạo ở mức sửa lỗi cao nhất nên vẫn quét được; Claude đã thử đọc bằng máy).
+
+1. Vào Gói của tôi, bấm mua một gói để có đơn chờ (không cần chuyển tiền).
+2. Mở app ngân hàng trên điện thoại khác (hoặc chụp màn hình rồi chọn ảnh trong app), quét mã: app phải hiện đúng số tài khoản, số tiền và nội dung `LB…`. Không cần bấm chuyển.
+3. Bấm "Lưu ảnh mã QR" rồi thử quét ảnh vừa lưu (ảnh này không có biểu tượng).
+4. Quét không được thì nhắn Claude: sẽ bỏ biểu tượng giữa mã, chỉ giữ logo ở đầu thẻ.
+
 ## Nhắc thêm
 
 - Giao diện đăng nhập trên web thật vẫn đang tắt tạm theo yêu cầu của bạn (khách vào thẳng bằng tài khoản xem thử); bật lại theo mục 10.

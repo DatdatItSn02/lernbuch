@@ -191,10 +191,12 @@ File: `app/Notifications/{DonDaThanhToan,GoiSapHetHan,GoiDaHetHan,SapMoBan}.php`
 ## 7. Thứ tự
 
 - [ ] 17a: Gói, `CanGoi`, trang giá công khai. CI xanh, hỏi lên `main`.
-- [ ] 17b: Đơn ba trạng thái (đếm ngược, logo ngân hàng giữa mã), bản in. Logo đã có sẵn (mục 4b). Sau deploy: người dùng quét thử mã có biểu tượng bằng app ngân hàng. CI xanh, hỏi lên `main`.
+- [x] 17b (làm 21/12, Opus): Đơn ba trạng thái (đếm ngược, logo ngân hàng giữa mã), bản in. Logo đã có sẵn (mục 4b). Sau deploy: người dùng quét thử mã có biểu tượng bằng app ngân hàng. CI xanh, hỏi lên `main`.
 - [ ] 17c: bốn thư. CI xanh, hỏi lên `main`. Sau deploy: nhờ người dùng tạo một đơn thử (Test mode SePay) và xem thư trên Gmail điện thoại.
 - [ ] Tài liệu: `DESIGN.md` (mục Giao diện L: gói và thanh toán), `docs/viec-giao-dien-l.md`, `docs/phoi-hop.md`, `docs/huong-dan-lam-viec.md`; sửa việc 47 của `docs/viec-cua-nguoi-dung.md` (nhóm "Người bán" chỉ còn hiện ở trang giá và Điều khoản).
 
 ## 8. Ghi chú khi làm
 
-- (để trống cho lượt làm)
+- 17b (21/12, Opus): máy chủ `VietQr::svg` mức H, `VietQr::logo`, `pay.bank_logo`; app `lib/demNguoc.ts`, `screens/Don.tsx` viết lại (ba bước, số tiền, đếm ngược `role="timer"` đổi màu dưới 10 phút `data-gap`, thẻ QR nền trắng có logo, nút "Lưu ảnh mã QR" `a[download]`, dải chờ có vòng lan `lb-lan` trong `app.css`, nút Chép chỉ biểu tượng có `role="status"` và báo lỗi khi bị từ chối, chân trang luôn có "Kiểm tra lại"; màn xong dùng `MungXong` `lon` khi tiền về lúc đang xem, `thuong` khi mở lại; thẻ biên nhận không có người bán; bản in qua lớp `print:`). Khoá i18n cũ không còn dùng đã bỏ (`giuToi`, `nguoiBan`, `mst`, `dangCho`, `huongDan`, `dungNoiDung`, `xongCau`, `thanhToanLuc`, `maDon`, `giaGoi`, `giam`, `chep`).
+- Lệch so với kế hoạch: nút "Học tiếp" luôn về `/hom-nay` (thẻ chính ở đó đã là Học tiếp của lộ trình), không gọi thêm API khoá học. Hết hạn và đã huỷ có nút chính "Tạo đơn mới"; đã hoàn không có (API không trả số tiền đã hoàn nên không ghi số).
+- Test: `VietQrTest` (mức H, logo), `LogoNganHangTest` (mới), `DonApiTest` (`bank_logo`), `lib/demNguoc.test.ts` (mới), `Don.test.tsx` (thêm 7 ca), e2e `g4-tuan3.spec.ts` (đếm ngược, logo tải được), `g4-tuan4.spec.ts` (chữ mới).

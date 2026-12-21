@@ -1,7 +1,16 @@
 // G4 tuần 3: đơn mua gói bằng chuyển khoản (POST don, GET don/{id}); ảnh mã QR ở pay.qr.
 import { api } from './api';
 
-export type ThongTinChuyen = { bank: string; account_number: string; account_name: string; amount: number; memo: string; qr: string };
+export type ThongTinChuyen = {
+    bank: string;
+    account_number: string;
+    account_name: string;
+    amount: number;
+    memo: string;
+    qr: string;
+    /** Giao diện L, đợt 17b: logo ngang và biểu tượng tròn của ngân hàng; bản máy chủ cũ không có khoá này. */
+    bank_logo?: { wide: string; round: string | null } | null;
+};
 
 export type Don = {
     id: string;

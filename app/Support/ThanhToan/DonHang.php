@@ -138,6 +138,7 @@ final class DonHang
             'pay' => $coPay ? [
                 'bank' => VietQr::NGAN_HANG[$cd['bank_bin']] ?? $cd['bank_bin'], 'account_number' => $cd['account_number'], 'account_name' => $cd['account_name'],
                 'amount' => $d->total, 'memo' => $d->code, 'qr' => '/api/v1/don/'.$d->public_id.'/qr',
+                'bank_logo' => VietQr::logo((string) $cd['bank_bin']),
             ] : null,
             'plan_ends_at' => $sub?->ends_at !== null ? (int) $sub->ends_at : null,
             'lifetime' => $sub !== null && $sub->ends_at === null,

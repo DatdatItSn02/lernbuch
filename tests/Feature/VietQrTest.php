@@ -1,6 +1,11 @@
 <?php
 
 use App\Support\ThanhToan\VietQr;
+use BaconQrCode\Common\ErrorCorrectionLevel;
+use BaconQrCode\Renderer\Image\SvgImageBackEnd;
+use BaconQrCode\Renderer\ImageRenderer;
+use BaconQrCode\Renderer\RendererStyle\RendererStyle;
+use BaconQrCode\Writer;
 
 // G4 tuần 3 (docs/viec-g4-tuan-3.md 1.2, mục tự kiểm 1): mã VietQR dựng trên máy chủ.
 
@@ -29,3 +34,19 @@ it('lỗi: ghi chú có dấu, số tiền 0, BIN lạ, số tài khoản rỗng
     'BIN lạ' => ['123456', '0123456789', 99000, 'LB2612090042'],
     'tài khoản rỗng' => ['970422', '', 99000, 'LB2612090042'],
 ]);
+
+// Giao diện L, đợt 17b: mã ở mức sửa lỗi H để biểu tượng ngân hàng che giữa mã vẫn quét được; logo theo file có thật.
+it('svg dùng mức sửa lỗi H, khác mức mặc định L', function () {
+    $chuoi = VietQr::noiDung('970422', '0123456789', 99000, 'LB2612090042');
+    $ve = fn (ErrorCorrectionLevel $muc) => (new Writer(new ImageRenderer(new RendererStyle(240, 2), new SvgImageBackEnd)))->writeString($chuoi, ecLevel: $muc);
+    expect(VietQr::svg($chuoi))->toBe($ve(ErrorCorrectionLevel::H()))->not->toBe($ve(ErrorCorrectionLevel::L()));
+});
+
+it('logo: BIN có file trả hai đường dẫn tới file có thật', function () {
+    expect(VietQr::logo('970422'))->toBe(['wide' => '/anh/ngan-hang/970422.png', 'round' => '/anh/ngan-hang/970422-tron.png'])
+        ->and(is_file(public_path('anh/ngan-hang/970422.png')))->toBeTrue();
+});
+
+it('lỗi: logo của BIN không có file, sai khuôn hay có đường dẫn là null', function (string $bin) {
+    expect(VietQr::logo($bin))->toBeNull();
+})->with(['không có file' => '123456', 'đi ngược thư mục' => '../x', 'rỗng' => '', 'dài' => '9704220']);

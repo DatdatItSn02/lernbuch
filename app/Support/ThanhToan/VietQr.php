@@ -2,6 +2,7 @@
 
 namespace App\Support\ThanhToan;
 
+use BaconQrCode\Common\ErrorCorrectionLevel;
 use BaconQrCode\Renderer\Image\SvgImageBackEnd;
 use BaconQrCode\Renderer\ImageRenderer;
 use BaconQrCode\Renderer\RendererStyle\RendererStyle;
@@ -70,9 +71,24 @@ final class VietQr
         return sprintf('%04X', $crc);
     }
 
+    /** Mức sửa lỗi H (chịu che khoảng 30%): biểu tượng ngân hàng đặt giữa mã (giao diện L, đợt 17b) vẫn quét được. */
     public static function svg(string $noiDung): string
     {
-        return (new Writer(new ImageRenderer(new RendererStyle(240, 2), new SvgImageBackEnd)))->writeString($noiDung);
+        return (new Writer(new ImageRenderer(new RendererStyle(240, 2), new SvgImageBackEnd)))->writeString($noiDung, ecLevel: ErrorCorrectionLevel::H());
+    }
+
+    /**
+     * Logo ngân hàng nếu có file (public/anh/ngan-hang/, lấy từ danh bạ VietQR): logo ngang và biểu tượng tròn đặt giữa mã.
+     *
+     * @return array{wide: string, round: string|null}|null
+     */
+    public static function logo(string $bin): ?array
+    {
+        if (preg_match('/^\d{6}$/', $bin) !== 1 || ! is_file(public_path("anh/ngan-hang/{$bin}.png"))) {
+            return null;
+        }
+
+        return ['wide' => "/anh/ngan-hang/{$bin}.png", 'round' => is_file(public_path("anh/ngan-hang/{$bin}-tron.png")) ? "/anh/ngan-hang/{$bin}-tron.png" : null];
     }
 
     private static function truong(string $ma, string $giaTri): string

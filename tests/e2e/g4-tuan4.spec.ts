@@ -62,7 +62,7 @@ test('Gói → mã sai báo lỗi → nhập thu10 → Mua → Đơn có giảm 
     await page.getByRole('button', { name: 'Mua Premium 1 tháng' }).click();
     await expect(page).toHaveURL(/\/app\/don\/[0-9A-Z]{26}$/);
     const dl = page.locator('dl');
-    await expect(dl).toContainText('Giảm (THU10)');
+    await expect(page.getByText('Đã trừ 9.900 đ (mã THU10)')).toBeVisible();
     await expect(dl).toContainText('89.100 đ');
     const ma = ((await page.getByRole('heading', { level: 1 }).textContent()) ?? '').match(/LB\d{10}/)?.[0] ?? '';
     expect(ma).toMatch(/^LB\d{10}$/);
@@ -73,7 +73,7 @@ test('Gói → mã sai báo lỗi → nhập thu10 → Mua → Đơn có giảm 
     };
     const r = await guiWebhook(page, than);
     expect(r.status()).toBe(200);
-    await expect(page.getByRole('heading', { level: 1, name: 'Đã thanh toán' })).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByRole('heading', { level: 1, name: 'Premium 1 tháng đã mở' })).toBeVisible({ timeout: 15_000 });
 
     await page.goto('/app/goi');
     const bang = page.getByRole('list', { name: 'Đơn của tôi' });

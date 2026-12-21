@@ -113,6 +113,12 @@
     to { width: var(--den); }
 }
 
+/* Giao diện L, đợt 17b: vòng lan quanh ô vuông của dải "Đang chờ tiền về" */
+@keyframes lb-lan {
+    from { opacity: 0.7; transform: scale(0.5); }
+    to { opacity: 0; transform: scale(1.25); }
+}
+
 @keyframes lb-roi {
     0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0); }
     8% { opacity: 1; }

@@ -64,6 +64,11 @@ test('Gói → Mua gói 1 tháng → màn Đơn có QR → webhook SePay → t�
     const ma = ((await page.getByRole('heading', { level: 1 }).textContent()) ?? '').match(/LB\d{10}/)?.[0] ?? '';
     expect(ma).toMatch(/^LB\d{10}$/);
     await expect(dl).toContainText(ma);
+    // Giao diện L, đợt 17b: đếm ngược và logo ngân hàng (file thật trong public/anh/ngan-hang/)
+    await expect(page.getByRole('timer')).toContainText(/\d{2}:\d{2}:\d{2}/);
+    const logo = page.getByRole('img', { name: 'MBBank' });
+    await expect.poll(() => logo.evaluate((a) => (a as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    await expect.poll(() => page.locator('[data-logo-giua]').evaluate((a) => (a as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     await kiem(page, info, 'don-cho');
 
     const than = {
@@ -74,12 +79,12 @@ test('Gói → Mua gói 1 tháng → màn Đơn có QR → webhook SePay → t�
     expect(r.status()).toBe(200);
     expect(await r.text()).toBe('{"success": true}');
 
-    await expect(page.getByRole('heading', { level: 1, name: 'Đã thanh toán' })).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByRole('heading', { level: 1, name: 'Premium 1 tháng đã mở' })).toBeVisible({ timeout: 15_000 });
     await expect(dl).toContainText('Dùng tới');
     await kiem(page, info, 'don-xong');
 
     const lai = await guiWebhook(page, than);
     expect(lai.status()).toBe(200);
-    await expect(page.getByRole('heading', { level: 1, name: 'Đã thanh toán' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Premium 1 tháng đã mở' })).toBeVisible();
     expect(loi).toEqual([]);
 });
