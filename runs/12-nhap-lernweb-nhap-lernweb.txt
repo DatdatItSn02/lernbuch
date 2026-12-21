@@ -1,0 +1,11 @@
+workflow: nhap-lernweb  job: nhap-lernweb  status: success
+commit: cfd6bed347b81ce429ae7eab1ac988023730199a  ref: main  run: 50708819345
+
+
+----- cuối log -----
+== app:nhap-lernweb noi (chay-thu, nháp: khong), bản 20261221010723-cfd6bed
+Gói noi: /home/lernbuch/lernbuch/shared/lernweb/sprechen
+Đọc được: cau 7.000 · cau A1 1.000 · cau A2 1.000 · cau B1 1.500 · cau B2 1.500 · cau C1 1.000 · cau C2 1.000 · nhom_cau 60 · bang_tieu_chi 6 · de_dai 150 · de_dai A1 10 · de_dai A2 20 · de_dai B1 20 · de_dai B2 40 · de_dai C1 40 · de_dai C2 20 · bo_de 60 · phan 150 · khoi_de 630 · muc_de 1.250 · khoi_mau 870 · luot_thoai 680 · cap_hoi_dap 210 · bang_thi_noi 6 · dong_diem_thi_noi 50 · bo_de_co_bang 60
+Nguồn: lernweb-sprechen (sẽ tạo, quyền dùng allowed)
+Chạy thử xong, chưa ghi gì. Thêm --ghi để ghi vào database.
+Sau khi chạy: /up của web thật trả 200
