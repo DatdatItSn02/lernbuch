@@ -32,3 +32,11 @@ Chưa có gì trên web thật. Nhánh thử `thu/anh-tu-vung` (không chạy CI
 6. **Code (nhánh `work/anh-tu-vung`, ghi vào `docs/phoi-hop.md` trước):** lệnh `app:nap-anh-tu {file} {--thu}` theo mẫu `app:nap-anh-ngay` (tải bằng User-Agent riêng, kiểm JPEG, thu nhỏ bằng GD, một ảnh hỏng thì bỏ qua, `--thu` chỉ kiểm); dòng `deploy/remote-deploy.sh` nối `shared/anh-tu`; test bằng `Http::fake`; diễn tập trên bản sao database.
 7. **Hiện ảnh trên app:** đợt 14 của phiên Giao diện L (cách hiện Fable đề xuất 19/12: ảnh nhỏ cuối dòng ở danh sách, nửa trên thẻ học; từ không ảnh thì không có ô trống). Dữ liệu nạp trước cũng không hiện gì cho tới khi đợt 14 xong.
 8. **Lên web thật (chờ người dùng đồng ý):** đưa code lên `main`, deploy, chạy `app:nap-anh-tu --thu`, rồi chạy thật cho lô đã duyệt.
+
+## 4. Lô A1 (21/12, người dùng đồng ý làm lô A1)
+
+- 591 danh từ A1 của gói tu-vung → lọc tay còn 305 từ cụ thể đáng có ảnh (`tools/anh-tu/a1.json`; bỏ thứ, tháng, đơn vị, từ ngữ pháp, từ trừu tượng).
+- Tìm bằng `tools/anh-tu/tim_tu.py` (workflow `thu-anh-tu` trên nhánh `thu/anh-tu-vung`, chạy tuần tự vì Wikimedia trả 429 khi gọi song song): 282/305 từ có ít nhất một ứng viên.
+- Duyệt: bốn lượt xem tờ ảnh theo luật ở mục 2 (ảnh chụp, đúng nghĩa, đúng giới cho từ chỉ người, hợp app học, rõ khi nhỏ), rồi xem lại toàn bộ ảnh đã chọn; bỏ thêm 13 ảnh (sai nghĩa như Umkleidekabine ra tủ khoá, Kaffeehaus ra quán Paris, Taxifahrer không có taxi; ảnh mờ, ảnh cũ; hai ảnh Wikidata có giấy phép "Attribution" và "No restrictions").
+- Kết quả: **134 thẻ A1 có ảnh** (`database/data/anh-tu.json`: `card_key`, `de` để người đọc, `url` ảnh thu nhỏ của Commons, `giay_phep`, `file_commons`, `tac_gia`, `trang`).
+- Lên web thật (chờ người dùng đồng ý): đưa nhánh `work/anh-tu-vung` lên `main`, deploy (tạo `shared/anh-tu`), chạy `php artisan app:nap-anh-tu --thu` rồi `php artisan app:nap-anh-tu` trên máy chủ. Khoảng 134 × 30 KB ≈ 4 MB.

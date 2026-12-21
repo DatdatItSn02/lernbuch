@@ -1,0 +1,2442 @@
+[
+{
+"id": "lw-v-00128-1",
+"card_key": "lw-v-00128-1",
+"level": "A1",
+"de": "die Familie",
+"lemma": "Familie",
+"en": "family"
+},
+{
+"id": "lw-v-00129-1",
+"card_key": "lw-v-00129-1",
+"level": "A1",
+"de": "die Eltern",
+"lemma": "Eltern",
+"en": "parents"
+},
+{
+"id": "lw-v-00137-1",
+"card_key": "lw-v-00137-1",
+"level": "A1",
+"de": "das Kind",
+"lemma": "Kind",
+"en": "child"
+},
+{
+"id": "lw-v-00138-1",
+"card_key": "lw-v-00138-1",
+"level": "A1",
+"de": "die Großeltern",
+"lemma": "Großeltern",
+"en": "grandparents"
+},
+{
+"id": "lw-v-00139-1",
+"card_key": "lw-v-00139-1",
+"level": "A1",
+"de": "der Großvater",
+"lemma": "Großvater",
+"en": "grandfather"
+},
+{
+"id": "lw-v-00140-1",
+"card_key": "lw-v-00140-1",
+"level": "A1",
+"de": "die Großmutter",
+"lemma": "Großmutter",
+"en": "grandmother"
+},
+{
+"id": "lw-v-00145-1",
+"card_key": "lw-v-00145-1",
+"level": "A1",
+"de": "der Mann",
+"lemma": "Mann",
+"en": "man; husband"
+},
+{
+"id": "lw-v-00146-1",
+"card_key": "lw-v-00146-1",
+"level": "A1",
+"de": "die Frau",
+"lemma": "Frau",
+"en": "woman; wife"
+},
+{
+"id": "lw-v-00158-1",
+"card_key": "lw-v-00158-1",
+"level": "A1",
+"de": "der Lehrer",
+"lemma": "Lehrer",
+"en": "teacher"
+},
+{
+"id": "lw-v-00158-2",
+"card_key": "lw-v-00158-2",
+"level": "A1",
+"de": "die Lehrerin",
+"lemma": "Lehrerin",
+"en": "teacher"
+},
+{
+"id": "lw-v-00159-1",
+"card_key": "lw-v-00159-1",
+"level": "A1",
+"de": "der Student",
+"lemma": "Student",
+"en": "university student"
+},
+{
+"id": "lw-v-00160-1",
+"card_key": "lw-v-00160-1",
+"level": "A1",
+"de": "der Schüler",
+"lemma": "Schüler",
+"en": "pupil"
+},
+{
+"id": "lw-v-00161-1",
+"card_key": "lw-v-00161-1",
+"level": "A1",
+"de": "der Arzt",
+"lemma": "Arzt",
+"en": "doctor"
+},
+{
+"id": "lw-v-00161-2",
+"card_key": "lw-v-00161-2",
+"level": "A1",
+"de": "die Ärztin",
+"lemma": "Ärztin",
+"en": "doctor"
+},
+{
+"id": "lw-v-00162-1",
+"card_key": "lw-v-00162-1",
+"level": "A1",
+"de": "der Krankenpfleger",
+"lemma": "Krankenpfleger",
+"en": "nurse"
+},
+{
+"id": "lw-v-00162-2",
+"card_key": "lw-v-00162-2",
+"level": "A1",
+"de": "die Krankenschwester",
+"lemma": "Krankenschwester",
+"en": "nurse"
+},
+{
+"id": "lw-v-00163-1",
+"card_key": "lw-v-00163-1",
+"level": "A1",
+"de": "der Koch",
+"lemma": "Koch",
+"en": "cook, chef"
+},
+{
+"id": "lw-v-00163-2",
+"card_key": "lw-v-00163-2",
+"level": "A1",
+"de": "die Köchin",
+"lemma": "Köchin",
+"en": "cook, chef"
+},
+{
+"id": "lw-v-00164-1",
+"card_key": "lw-v-00164-1",
+"level": "A1",
+"de": "der Verkäufer",
+"lemma": "Verkäufer",
+"en": "shop assistant"
+},
+{
+"id": "lw-v-00164-2",
+"card_key": "lw-v-00164-2",
+"level": "A1",
+"de": "die Verkäuferin",
+"lemma": "Verkäuferin",
+"en": "shop assistant"
+},
+{
+"id": "lw-v-00165-1",
+"card_key": "lw-v-00165-1",
+"level": "A1",
+"de": "der Elektriker",
+"lemma": "Elektriker",
+"en": "electrician"
+},
+{
+"id": "lw-v-00165-2",
+"card_key": "lw-v-00165-2",
+"level": "A1",
+"de": "die Elektrikerin",
+"lemma": "Elektrikerin",
+"en": "electrician"
+},
+{
+"id": "lw-v-00168-1",
+"card_key": "lw-v-00168-1",
+"level": "A1",
+"de": "der Friseur",
+"lemma": "Friseur",
+"en": "hairdresser"
+},
+{
+"id": "lw-v-00168-2",
+"card_key": "lw-v-00168-2",
+"level": "A1",
+"de": "die Friseurin",
+"lemma": "Friseurin",
+"en": "hairdresser"
+},
+{
+"id": "lw-v-00169-1",
+"card_key": "lw-v-00169-1",
+"level": "A1",
+"de": "der Kellner",
+"lemma": "Kellner",
+"en": "waiter"
+},
+{
+"id": "lw-v-00169-2",
+"card_key": "lw-v-00169-2",
+"level": "A1",
+"de": "die Kellnerin",
+"lemma": "Kellnerin",
+"en": "waitress"
+},
+{
+"id": "lw-v-00172-1",
+"card_key": "lw-v-00172-1",
+"level": "A1",
+"de": "das Krankenhaus",
+"lemma": "Krankenhaus",
+"en": "hospital"
+},
+{
+"id": "lw-v-00173-1",
+"card_key": "lw-v-00173-1",
+"level": "A1",
+"de": "das Restaurant",
+"lemma": "Restaurant",
+"en": "restaurant"
+},
+{
+"id": "lw-v-00174-1",
+"card_key": "lw-v-00174-1",
+"level": "A1",
+"de": "die Schule",
+"lemma": "Schule",
+"en": "school"
+},
+{
+"id": "lw-v-00188-1",
+"card_key": "lw-v-00188-1",
+"level": "A1",
+"de": "der Tisch",
+"lemma": "Tisch",
+"en": "table"
+},
+{
+"id": "lw-v-00189-1",
+"card_key": "lw-v-00189-1",
+"level": "A1",
+"de": "der Stuhl",
+"lemma": "Stuhl",
+"en": "chair"
+},
+{
+"id": "lw-v-00190-1",
+"card_key": "lw-v-00190-1",
+"level": "A1",
+"de": "die Tafel",
+"lemma": "Tafel",
+"en": "board"
+},
+{
+"id": "lw-v-00191-1",
+"card_key": "lw-v-00191-1",
+"level": "A1",
+"de": "die Tür",
+"lemma": "Tür",
+"en": "door"
+},
+{
+"id": "lw-v-00192-1",
+"card_key": "lw-v-00192-1",
+"level": "A1",
+"de": "das Fenster",
+"lemma": "Fenster",
+"en": "window"
+},
+{
+"id": "lw-v-00193-1",
+"card_key": "lw-v-00193-1",
+"level": "A1",
+"de": "das Buch",
+"lemma": "Buch",
+"en": "book"
+},
+{
+"id": "lw-v-00194-1",
+"card_key": "lw-v-00194-1",
+"level": "A1",
+"de": "das Heft",
+"lemma": "Heft",
+"en": "exercise book"
+},
+{
+"id": "lw-v-00195-1",
+"card_key": "lw-v-00195-1",
+"level": "A1",
+"de": "der Stift",
+"lemma": "Stift",
+"en": "pen, pencil (general)"
+},
+{
+"id": "lw-v-00196-1",
+"card_key": "lw-v-00196-1",
+"level": "A1",
+"de": "der Kugelschreiber",
+"lemma": "Kugelschreiber",
+"en": "ballpoint pen"
+},
+{
+"id": "lw-v-00197-1",
+"card_key": "lw-v-00197-1",
+"level": "A1",
+"de": "der Bleistift",
+"lemma": "Bleistift",
+"en": "pencil"
+},
+{
+"id": "lw-v-00198-1",
+"card_key": "lw-v-00198-1",
+"level": "A1",
+"de": "das Blatt",
+"lemma": "Blatt",
+"en": "sheet of paper; leaf"
+},
+{
+"id": "lw-v-00199-1",
+"card_key": "lw-v-00199-1",
+"level": "A1",
+"de": "das Papier",
+"lemma": "Papier",
+"en": "paper"
+},
+{
+"id": "lw-v-00200-1",
+"card_key": "lw-v-00200-1",
+"level": "A1",
+"de": "die Tasche",
+"lemma": "Tasche",
+"en": "bag"
+},
+{
+"id": "lw-v-00201-1",
+"card_key": "lw-v-00201-1",
+"level": "A1",
+"de": "der Rucksack",
+"lemma": "Rucksack",
+"en": "backpack"
+},
+{
+"id": "lw-v-00202-1",
+"card_key": "lw-v-00202-1",
+"level": "A1",
+"de": "die Lampe",
+"lemma": "Lampe",
+"en": "lamp"
+},
+{
+"id": "lw-v-00203-1",
+"card_key": "lw-v-00203-1",
+"level": "A1",
+"de": "der Computer",
+"lemma": "Computer",
+"en": "computer"
+},
+{
+"id": "lw-v-00204-1",
+"card_key": "lw-v-00204-1",
+"level": "A1",
+"de": "das Handy",
+"lemma": "Handy",
+"en": "mobile phone"
+},
+{
+"id": "lw-v-00205-1",
+"card_key": "lw-v-00205-1",
+"level": "A1",
+"de": "die Uhr",
+"lemma": "Uhr",
+"en": "clock; watch"
+},
+{
+"id": "lw-v-00206-1",
+"card_key": "lw-v-00206-1",
+"level": "A1",
+"de": "der Schlüssel",
+"lemma": "Schlüssel",
+"en": "key"
+},
+{
+"id": "lw-v-00207-1",
+"card_key": "lw-v-00207-1",
+"level": "A1",
+"de": "das Wörterbuch",
+"lemma": "Wörterbuch",
+"en": "dictionary"
+},
+{
+"id": "lw-v-00208-1",
+"card_key": "lw-v-00208-1",
+"level": "A1",
+"de": "die Brille",
+"lemma": "Brille",
+"en": "glasses"
+},
+{
+"id": "lw-v-00222-1",
+"card_key": "lw-v-00222-1",
+"level": "A1",
+"de": "das Büro",
+"lemma": "Büro",
+"en": "office"
+},
+{
+"id": "lw-v-00223-1",
+"card_key": "lw-v-00223-1",
+"level": "A1",
+"de": "der Schreibtisch",
+"lemma": "Schreibtisch",
+"en": "desk"
+},
+{
+"id": "lw-v-00224-1",
+"card_key": "lw-v-00224-1",
+"level": "A1",
+"de": "der Drucker",
+"lemma": "Drucker",
+"en": "printer"
+},
+{
+"id": "lw-v-00225-1",
+"card_key": "lw-v-00225-1",
+"level": "A1",
+"de": "der Bildschirm",
+"lemma": "Bildschirm",
+"en": "screen, monitor"
+},
+{
+"id": "lw-v-00226-1",
+"card_key": "lw-v-00226-1",
+"level": "A1",
+"de": "die Tastatur",
+"lemma": "Tastatur",
+"en": "keyboard"
+},
+{
+"id": "lw-v-00227-1",
+"card_key": "lw-v-00227-1",
+"level": "A1",
+"de": "die Maus",
+"lemma": "Maus",
+"en": "mouse (also computer mouse)"
+},
+{
+"id": "lw-v-00231-1",
+"card_key": "lw-v-00231-1",
+"level": "A1",
+"de": "das Telefon",
+"lemma": "Telefon",
+"en": "telephone"
+},
+{
+"id": "lw-v-00232-1",
+"card_key": "lw-v-00232-1",
+"level": "A1",
+"de": "die Zeitung",
+"lemma": "Zeitung",
+"en": "newspaper"
+},
+{
+"id": "lw-v-00233-1",
+"card_key": "lw-v-00233-1",
+"level": "A1",
+"de": "der Brief",
+"lemma": "Brief",
+"en": "letter"
+},
+{
+"id": "lw-v-00236-1",
+"card_key": "lw-v-00236-1",
+"level": "A1",
+"de": "der Schrank",
+"lemma": "Schrank",
+"en": "cupboard, wardrobe"
+},
+{
+"id": "lw-v-00237-1",
+"card_key": "lw-v-00237-1",
+"level": "A1",
+"de": "das Regal",
+"lemma": "Regal",
+"en": "shelf"
+},
+{
+"id": "lw-v-00238-1",
+"card_key": "lw-v-00238-1",
+"level": "A1",
+"de": "das Zimmer",
+"lemma": "Zimmer",
+"en": "room"
+},
+{
+"id": "lw-v-00239-1",
+"card_key": "lw-v-00239-1",
+"level": "A1",
+"de": "das Haus",
+"lemma": "Haus",
+"en": "house"
+},
+{
+"id": "lw-v-00240-1",
+"card_key": "lw-v-00240-1",
+"level": "A1",
+"de": "die Wohnung",
+"lemma": "Wohnung",
+"en": "flat, apartment"
+},
+{
+"id": "lw-v-00241-1",
+"card_key": "lw-v-00241-1",
+"level": "A1",
+"de": "der Hund",
+"lemma": "Hund",
+"en": "dog"
+},
+{
+"id": "lw-v-00242-1",
+"card_key": "lw-v-00242-1",
+"level": "A1",
+"de": "die Katze",
+"lemma": "Katze",
+"en": "cat"
+},
+{
+"id": "lw-v-00274-1",
+"card_key": "lw-v-00274-1",
+"level": "A1",
+"de": "der Euro",
+"lemma": "Euro",
+"en": "euro"
+},
+{
+"id": "lw-v-00278-1",
+"card_key": "lw-v-00278-1",
+"level": "A1",
+"de": "das Obst",
+"lemma": "Obst",
+"en": "fruit"
+},
+{
+"id": "lw-v-00279-1",
+"card_key": "lw-v-00279-1",
+"level": "A1",
+"de": "der Apfel",
+"lemma": "Apfel",
+"en": "apple"
+},
+{
+"id": "lw-v-00280-1",
+"card_key": "lw-v-00280-1",
+"level": "A1",
+"de": "die Banane",
+"lemma": "Banane",
+"en": "banana"
+},
+{
+"id": "lw-v-00281-1",
+"card_key": "lw-v-00281-1",
+"level": "A1",
+"de": "die Orange",
+"lemma": "Orange",
+"en": "orange"
+},
+{
+"id": "lw-v-00282-1",
+"card_key": "lw-v-00282-1",
+"level": "A1",
+"de": "die Erdbeere",
+"lemma": "Erdbeere",
+"en": "strawberry"
+},
+{
+"id": "lw-v-00283-1",
+"card_key": "lw-v-00283-1",
+"level": "A1",
+"de": "das Gemüse",
+"lemma": "Gemüse",
+"en": "vegetables"
+},
+{
+"id": "lw-v-00284-1",
+"card_key": "lw-v-00284-1",
+"level": "A1",
+"de": "die Kartoffel",
+"lemma": "Kartoffel",
+"en": "potato"
+},
+{
+"id": "lw-v-00285-1",
+"card_key": "lw-v-00285-1",
+"level": "A1",
+"de": "die Tomate",
+"lemma": "Tomate",
+"en": "tomato"
+},
+{
+"id": "lw-v-00286-1",
+"card_key": "lw-v-00286-1",
+"level": "A1",
+"de": "die Gurke",
+"lemma": "Gurke",
+"en": "cucumber"
+},
+{
+"id": "lw-v-00287-1",
+"card_key": "lw-v-00287-1",
+"level": "A1",
+"de": "der Salat",
+"lemma": "Salat",
+"en": "salad; lettuce"
+},
+{
+"id": "lw-v-00288-1",
+"card_key": "lw-v-00288-1",
+"level": "A1",
+"de": "die Zwiebel",
+"lemma": "Zwiebel",
+"en": "onion"
+},
+{
+"id": "lw-v-00289-1",
+"card_key": "lw-v-00289-1",
+"level": "A1",
+"de": "die Möhre",
+"lemma": "Möhre",
+"en": "carrot"
+},
+{
+"id": "lw-v-00290-1",
+"card_key": "lw-v-00290-1",
+"level": "A1",
+"de": "der Reis",
+"lemma": "Reis",
+"en": "rice"
+},
+{
+"id": "lw-v-00291-1",
+"card_key": "lw-v-00291-1",
+"level": "A1",
+"de": "die Nudeln",
+"lemma": "Nudeln",
+"en": "pasta, noodles"
+},
+{
+"id": "lw-v-00292-1",
+"card_key": "lw-v-00292-1",
+"level": "A1",
+"de": "das Brot",
+"lemma": "Brot",
+"en": "bread"
+},
+{
+"id": "lw-v-00293-1",
+"card_key": "lw-v-00293-1",
+"level": "A1",
+"de": "das Brötchen",
+"lemma": "Brötchen",
+"en": "bread roll"
+},
+{
+"id": "lw-v-00294-1",
+"card_key": "lw-v-00294-1",
+"level": "A1",
+"de": "die Butter",
+"lemma": "Butter",
+"en": "butter"
+},
+{
+"id": "lw-v-00295-1",
+"card_key": "lw-v-00295-1",
+"level": "A1",
+"de": "der Käse",
+"lemma": "Käse",
+"en": "cheese"
+},
+{
+"id": "lw-v-00296-1",
+"card_key": "lw-v-00296-1",
+"level": "A1",
+"de": "das Ei",
+"lemma": "Ei",
+"en": "egg"
+},
+{
+"id": "lw-v-00297-1",
+"card_key": "lw-v-00297-1",
+"level": "A1",
+"de": "die Milch",
+"lemma": "Milch",
+"en": "milk"
+},
+{
+"id": "lw-v-00298-1",
+"card_key": "lw-v-00298-1",
+"level": "A1",
+"de": "das Fleisch",
+"lemma": "Fleisch",
+"en": "meat"
+},
+{
+"id": "lw-v-00299-1",
+"card_key": "lw-v-00299-1",
+"level": "A1",
+"de": "die Wurst",
+"lemma": "Wurst",
+"en": "sausage; cold cuts"
+},
+{
+"id": "lw-v-00300-1",
+"card_key": "lw-v-00300-1",
+"level": "A1",
+"de": "der Fisch",
+"lemma": "Fisch",
+"en": "fish"
+},
+{
+"id": "lw-v-00301-1",
+"card_key": "lw-v-00301-1",
+"level": "A1",
+"de": "das Hähnchen",
+"lemma": "Hähnchen",
+"en": "chicken"
+},
+{
+"id": "lw-v-00302-1",
+"card_key": "lw-v-00302-1",
+"level": "A1",
+"de": "der Zucker",
+"lemma": "Zucker",
+"en": "sugar"
+},
+{
+"id": "lw-v-00303-1",
+"card_key": "lw-v-00303-1",
+"level": "A1",
+"de": "das Salz",
+"lemma": "Salz",
+"en": "salt"
+},
+{
+"id": "lw-v-00304-1",
+"card_key": "lw-v-00304-1",
+"level": "A1",
+"de": "der Joghurt",
+"lemma": "Joghurt",
+"en": "yoghurt"
+},
+{
+"id": "lw-v-00305-1",
+"card_key": "lw-v-00305-1",
+"level": "A1",
+"de": "das Wasser",
+"lemma": "Wasser",
+"en": "water"
+},
+{
+"id": "lw-v-00306-1",
+"card_key": "lw-v-00306-1",
+"level": "A1",
+"de": "der Saft",
+"lemma": "Saft",
+"en": "juice"
+},
+{
+"id": "lw-v-00307-1",
+"card_key": "lw-v-00307-1",
+"level": "A1",
+"de": "der Kaffee",
+"lemma": "Kaffee",
+"en": "coffee"
+},
+{
+"id": "lw-v-00308-1",
+"card_key": "lw-v-00308-1",
+"level": "A1",
+"de": "der Tee",
+"lemma": "Tee",
+"en": "tea"
+},
+{
+"id": "lw-v-00309-1",
+"card_key": "lw-v-00309-1",
+"level": "A1",
+"de": "das Bier",
+"lemma": "Bier",
+"en": "beer"
+},
+{
+"id": "lw-v-00310-1",
+"card_key": "lw-v-00310-1",
+"level": "A1",
+"de": "der Wein",
+"lemma": "Wein",
+"en": "wine"
+},
+{
+"id": "lw-v-00315-1",
+"card_key": "lw-v-00315-1",
+"level": "A1",
+"de": "die Flasche",
+"lemma": "Flasche",
+"en": "bottle"
+},
+{
+"id": "lw-v-00316-1",
+"card_key": "lw-v-00316-1",
+"level": "A1",
+"de": "die Dose",
+"lemma": "Dose",
+"en": "can, tin"
+},
+{
+"id": "lw-v-00317-1",
+"card_key": "lw-v-00317-1",
+"level": "A1",
+"de": "die Packung",
+"lemma": "Packung",
+"en": "pack, packet"
+},
+{
+"id": "lw-v-00318-1",
+"card_key": "lw-v-00318-1",
+"level": "A1",
+"de": "die Tüte",
+"lemma": "Tüte",
+"en": "bag (paper/plastic)"
+},
+{
+"id": "lw-v-00320-1",
+"card_key": "lw-v-00320-1",
+"level": "A1",
+"de": "der Supermarkt",
+"lemma": "Supermarkt",
+"en": "supermarket"
+},
+{
+"id": "lw-v-00321-1",
+"card_key": "lw-v-00321-1",
+"level": "A1",
+"de": "die Bäckerei",
+"lemma": "Bäckerei",
+"en": "bakery"
+},
+{
+"id": "lw-v-00323-1",
+"card_key": "lw-v-00323-1",
+"level": "A1",
+"de": "die Kasse",
+"lemma": "Kasse",
+"en": "checkout"
+},
+{
+"id": "lw-v-00333-1",
+"card_key": "lw-v-00333-1",
+"level": "A1",
+"de": "das Frühstück",
+"lemma": "Frühstück",
+"en": "breakfast"
+},
+{
+"id": "lw-v-00339-1",
+"card_key": "lw-v-00339-1",
+"level": "A1",
+"de": "die Marmelade",
+"lemma": "Marmelade",
+"en": "jam"
+},
+{
+"id": "lw-v-00340-1",
+"card_key": "lw-v-00340-1",
+"level": "A1",
+"de": "der Honig",
+"lemma": "Honig",
+"en": "honey"
+},
+{
+"id": "lw-v-00341-1",
+"card_key": "lw-v-00341-1",
+"level": "A1",
+"de": "das Müsli",
+"lemma": "Müsli",
+"en": "muesli"
+},
+{
+"id": "lw-v-00342-1",
+"card_key": "lw-v-00342-1",
+"level": "A1",
+"de": "die Schokolade",
+"lemma": "Schokolade",
+"en": "chocolate"
+},
+{
+"id": "lw-v-00343-1",
+"card_key": "lw-v-00343-1",
+"level": "A1",
+"de": "der Kuchen",
+"lemma": "Kuchen",
+"en": "cake"
+},
+{
+"id": "lw-v-00344-1",
+"card_key": "lw-v-00344-1",
+"level": "A1",
+"de": "das Eis",
+"lemma": "Eis",
+"en": "ice cream"
+},
+{
+"id": "lw-v-00345-1",
+"card_key": "lw-v-00345-1",
+"level": "A1",
+"de": "die Suppe",
+"lemma": "Suppe",
+"en": "soup"
+},
+{
+"id": "lw-v-00346-1",
+"card_key": "lw-v-00346-1",
+"level": "A1",
+"de": "die Pizza",
+"lemma": "Pizza",
+"en": "pizza"
+},
+{
+"id": "lw-v-00347-1",
+"card_key": "lw-v-00347-1",
+"level": "A1",
+"de": "die Pommes",
+"lemma": "Pommes",
+"en": "chips, fries"
+},
+{
+"id": "lw-v-00348-1",
+"card_key": "lw-v-00348-1",
+"level": "A1",
+"de": "der Kakao",
+"lemma": "Kakao",
+"en": "cocoa"
+},
+{
+"id": "lw-v-00349-1",
+"card_key": "lw-v-00349-1",
+"level": "A1",
+"de": "die Limonade",
+"lemma": "Limonade",
+"en": "lemonade"
+},
+{
+"id": "lw-v-00368-1",
+"card_key": "lw-v-00368-1",
+"level": "A1",
+"de": "das Café",
+"lemma": "Café",
+"en": "café"
+},
+{
+"id": "lw-v-00369-1",
+"card_key": "lw-v-00369-1",
+"level": "A1",
+"de": "die Speisekarte",
+"lemma": "Speisekarte",
+"en": "menu"
+},
+{
+"id": "lw-v-00374-1",
+"card_key": "lw-v-00374-1",
+"level": "A1",
+"de": "der Nachtisch",
+"lemma": "Nachtisch",
+"en": "dessert"
+},
+{
+"id": "lw-v-00375-1",
+"card_key": "lw-v-00375-1",
+"level": "A1",
+"de": "das Schnitzel",
+"lemma": "Schnitzel",
+"en": "schnitzel"
+},
+{
+"id": "lw-v-00376-1",
+"card_key": "lw-v-00376-1",
+"level": "A1",
+"de": "die Bratwurst",
+"lemma": "Bratwurst",
+"en": "grilled sausage"
+},
+{
+"id": "lw-v-00377-1",
+"card_key": "lw-v-00377-1",
+"level": "A1",
+"de": "der Kartoffelsalat",
+"lemma": "Kartoffelsalat",
+"en": "potato salad"
+},
+{
+"id": "lw-v-00378-1",
+"card_key": "lw-v-00378-1",
+"level": "A1",
+"de": "die Tomatensuppe",
+"lemma": "Tomatensuppe",
+"en": "tomato soup"
+},
+{
+"id": "lw-v-00379-1",
+"card_key": "lw-v-00379-1",
+"level": "A1",
+"de": "der Apfelkuchen",
+"lemma": "Apfelkuchen",
+"en": "apple cake"
+},
+{
+"id": "lw-v-00380-1",
+"card_key": "lw-v-00380-1",
+"level": "A1",
+"de": "die Torte",
+"lemma": "Torte",
+"en": "gateau, cream cake"
+},
+{
+"id": "lw-v-00381-1",
+"card_key": "lw-v-00381-1",
+"level": "A1",
+"de": "der Apfelsaft",
+"lemma": "Apfelsaft",
+"en": "apple juice"
+},
+{
+"id": "lw-v-00382-1",
+"card_key": "lw-v-00382-1",
+"level": "A1",
+"de": "das Mineralwasser",
+"lemma": "Mineralwasser",
+"en": "mineral water"
+},
+{
+"id": "lw-v-00384-1",
+"card_key": "lw-v-00384-1",
+"level": "A1",
+"de": "die Tasse",
+"lemma": "Tasse",
+"en": "cup"
+},
+{
+"id": "lw-v-00385-1",
+"card_key": "lw-v-00385-1",
+"level": "A1",
+"de": "das Glas",
+"lemma": "Glas",
+"en": "glass"
+},
+{
+"id": "lw-v-00457-1",
+"card_key": "lw-v-00457-1",
+"level": "A1",
+"de": "das Bett",
+"lemma": "Bett",
+"en": "bed"
+},
+{
+"id": "lw-v-00458-1",
+"card_key": "lw-v-00458-1",
+"level": "A1",
+"de": "der Bus",
+"lemma": "Bus",
+"en": "bus"
+},
+{
+"id": "lw-v-00459-1",
+"card_key": "lw-v-00459-1",
+"level": "A1",
+"de": "der Zug",
+"lemma": "Zug",
+"en": "train"
+},
+{
+"id": "lw-v-00474-1",
+"card_key": "lw-v-00474-1",
+"level": "A1",
+"de": "der Kalender",
+"lemma": "Kalender",
+"en": "calendar"
+},
+{
+"id": "lw-v-00487-1",
+"card_key": "lw-v-00487-1",
+"level": "A1",
+"de": "der Geburtstag",
+"lemma": "Geburtstag",
+"en": "birthday"
+},
+{
+"id": "lw-v-00489-1",
+"card_key": "lw-v-00489-1",
+"level": "A1",
+"de": "die Party",
+"lemma": "Party",
+"en": "party"
+},
+{
+"id": "lw-v-00517-1",
+"card_key": "lw-v-00517-1",
+"level": "A1",
+"de": "das Kino",
+"lemma": "Kino",
+"en": "cinema"
+},
+{
+"id": "lw-v-00518-1",
+"card_key": "lw-v-00518-1",
+"level": "A1",
+"de": "das Konzert",
+"lemma": "Konzert",
+"en": "concert"
+},
+{
+"id": "lw-v-00519-1",
+"card_key": "lw-v-00519-1",
+"level": "A1",
+"de": "der Park",
+"lemma": "Park",
+"en": "park"
+},
+{
+"id": "lw-v-00520-1",
+"card_key": "lw-v-00520-1",
+"level": "A1",
+"de": "das Schwimmbad",
+"lemma": "Schwimmbad",
+"en": "swimming pool"
+},
+{
+"id": "lw-v-00521-1",
+"card_key": "lw-v-00521-1",
+"level": "A1",
+"de": "das Museum",
+"lemma": "Museum",
+"en": "museum"
+},
+{
+"id": "lw-v-00522-1",
+"card_key": "lw-v-00522-1",
+"level": "A1",
+"de": "die Gitarre",
+"lemma": "Gitarre",
+"en": "guitar"
+},
+{
+"id": "lw-v-00523-1",
+"card_key": "lw-v-00523-1",
+"level": "A1",
+"de": "das Klavier",
+"lemma": "Klavier",
+"en": "piano"
+},
+{
+"id": "lw-v-00524-1",
+"card_key": "lw-v-00524-1",
+"level": "A1",
+"de": "der Fußball",
+"lemma": "Fußball",
+"en": "football, soccer"
+},
+{
+"id": "lw-v-00562-1",
+"card_key": "lw-v-00562-1",
+"level": "A1",
+"de": "das Theater",
+"lemma": "Theater",
+"en": "theatre"
+},
+{
+"id": "lw-v-00563-1",
+"card_key": "lw-v-00563-1",
+"level": "A1",
+"de": "der Garten",
+"lemma": "Garten",
+"en": "garden"
+},
+{
+"id": "lw-v-00605-1",
+"card_key": "lw-v-00605-1",
+"level": "A1",
+"de": "das Wohnzimmer",
+"lemma": "Wohnzimmer",
+"en": "living room"
+},
+{
+"id": "lw-v-00606-1",
+"card_key": "lw-v-00606-1",
+"level": "A1",
+"de": "das Schlafzimmer",
+"lemma": "Schlafzimmer",
+"en": "bedroom"
+},
+{
+"id": "lw-v-00607-1",
+"card_key": "lw-v-00607-1",
+"level": "A1",
+"de": "das Kinderzimmer",
+"lemma": "Kinderzimmer",
+"en": "children's room"
+},
+{
+"id": "lw-v-00608-1",
+"card_key": "lw-v-00608-1",
+"level": "A1",
+"de": "die Küche",
+"lemma": "Küche",
+"en": "kitchen"
+},
+{
+"id": "lw-v-00609-1",
+"card_key": "lw-v-00609-1",
+"level": "A1",
+"de": "das Bad",
+"lemma": "Bad",
+"en": "bathroom"
+},
+{
+"id": "lw-v-00610-1",
+"card_key": "lw-v-00610-1",
+"level": "A1",
+"de": "die Toilette",
+"lemma": "Toilette",
+"en": "toilet"
+},
+{
+"id": "lw-v-00611-1",
+"card_key": "lw-v-00611-1",
+"level": "A1",
+"de": "der Flur",
+"lemma": "Flur",
+"en": "hall, corridor"
+},
+{
+"id": "lw-v-00612-1",
+"card_key": "lw-v-00612-1",
+"level": "A1",
+"de": "der Balkon",
+"lemma": "Balkon",
+"en": "balcony"
+},
+{
+"id": "lw-v-00613-1",
+"card_key": "lw-v-00613-1",
+"level": "A1",
+"de": "der Keller",
+"lemma": "Keller",
+"en": "cellar, basement"
+},
+{
+"id": "lw-v-00614-1",
+"card_key": "lw-v-00614-1",
+"level": "A1",
+"de": "das Erdgeschoss",
+"lemma": "Erdgeschoss",
+"en": "ground floor"
+},
+{
+"id": "lw-v-00615-1",
+"card_key": "lw-v-00615-1",
+"level": "A1",
+"de": "der Stock",
+"lemma": "Stock",
+"en": "floor, storey"
+},
+{
+"id": "lw-v-00616-1",
+"card_key": "lw-v-00616-1",
+"level": "A1",
+"de": "der Aufzug",
+"lemma": "Aufzug",
+"en": "lift, elevator"
+},
+{
+"id": "lw-v-00618-1",
+"card_key": "lw-v-00618-1",
+"level": "A1",
+"de": "die Möbel",
+"lemma": "Möbel",
+"en": "furniture"
+},
+{
+"id": "lw-v-00619-1",
+"card_key": "lw-v-00619-1",
+"level": "A1",
+"de": "das Sofa",
+"lemma": "Sofa",
+"en": "sofa"
+},
+{
+"id": "lw-v-00620-1",
+"card_key": "lw-v-00620-1",
+"level": "A1",
+"de": "der Sessel",
+"lemma": "Sessel",
+"en": "armchair"
+},
+{
+"id": "lw-v-00621-1",
+"card_key": "lw-v-00621-1",
+"level": "A1",
+"de": "der Herd",
+"lemma": "Herd",
+"en": "cooker, stove"
+},
+{
+"id": "lw-v-00622-1",
+"card_key": "lw-v-00622-1",
+"level": "A1",
+"de": "der Kühlschrank",
+"lemma": "Kühlschrank",
+"en": "fridge"
+},
+{
+"id": "lw-v-00623-1",
+"card_key": "lw-v-00623-1",
+"level": "A1",
+"de": "die Waschmaschine",
+"lemma": "Waschmaschine",
+"en": "washing machine"
+},
+{
+"id": "lw-v-00624-1",
+"card_key": "lw-v-00624-1",
+"level": "A1",
+"de": "der Fernseher",
+"lemma": "Fernseher",
+"en": "TV set"
+},
+{
+"id": "lw-v-00625-1",
+"card_key": "lw-v-00625-1",
+"level": "A1",
+"de": "der Teppich",
+"lemma": "Teppich",
+"en": "carpet"
+},
+{
+"id": "lw-v-00626-1",
+"card_key": "lw-v-00626-1",
+"level": "A1",
+"de": "der Spiegel",
+"lemma": "Spiegel",
+"en": "mirror"
+},
+{
+"id": "lw-v-00627-1",
+"card_key": "lw-v-00627-1",
+"level": "A1",
+"de": "die Dusche",
+"lemma": "Dusche",
+"en": "shower"
+},
+{
+"id": "lw-v-00628-1",
+"card_key": "lw-v-00628-1",
+"level": "A1",
+"de": "die Wand",
+"lemma": "Wand",
+"en": "wall"
+},
+{
+"id": "lw-v-00629-1",
+"card_key": "lw-v-00629-1",
+"level": "A1",
+"de": "der Boden",
+"lemma": "Boden",
+"en": "floor; ground"
+},
+{
+"id": "lw-v-00630-1",
+"card_key": "lw-v-00630-1",
+"level": "A1",
+"de": "das Licht",
+"lemma": "Licht",
+"en": "light"
+},
+{
+"id": "lw-v-00677-1",
+"card_key": "lw-v-00677-1",
+"level": "A1",
+"de": "der Müll",
+"lemma": "Müll",
+"en": "rubbish, waste"
+},
+{
+"id": "lw-v-00678-1",
+"card_key": "lw-v-00678-1",
+"level": "A1",
+"de": "die Tonne",
+"lemma": "Tonne",
+"en": "bin"
+},
+{
+"id": "lw-v-00689-1",
+"card_key": "lw-v-00689-1",
+"level": "A1",
+"de": "der Bahnhof",
+"lemma": "Bahnhof",
+"en": "railway station"
+},
+{
+"id": "lw-v-00690-1",
+"card_key": "lw-v-00690-1",
+"level": "A1",
+"de": "die Post",
+"lemma": "Post",
+"en": "post office"
+},
+{
+"id": "lw-v-00691-1",
+"card_key": "lw-v-00691-1",
+"level": "A1",
+"de": "die Bank",
+"lemma": "Bank",
+"en": "bank"
+},
+{
+"id": "lw-v-00692-1",
+"card_key": "lw-v-00692-1",
+"level": "A1",
+"de": "die Apotheke",
+"lemma": "Apotheke",
+"en": "pharmacy"
+},
+{
+"id": "lw-v-00693-1",
+"card_key": "lw-v-00693-1",
+"level": "A1",
+"de": "das Rathaus",
+"lemma": "Rathaus",
+"en": "town hall"
+},
+{
+"id": "lw-v-00694-1",
+"card_key": "lw-v-00694-1",
+"level": "A1",
+"de": "die Kirche",
+"lemma": "Kirche",
+"en": "church"
+},
+{
+"id": "lw-v-00695-1",
+"card_key": "lw-v-00695-1",
+"level": "A1",
+"de": "das Hotel",
+"lemma": "Hotel",
+"en": "hotel"
+},
+{
+"id": "lw-v-00696-1",
+"card_key": "lw-v-00696-1",
+"level": "A1",
+"de": "die Bibliothek",
+"lemma": "Bibliothek",
+"en": "library"
+},
+{
+"id": "lw-v-00697-1",
+"card_key": "lw-v-00697-1",
+"level": "A1",
+"de": "der Markt",
+"lemma": "Markt",
+"en": "market"
+},
+{
+"id": "lw-v-00699-1",
+"card_key": "lw-v-00699-1",
+"level": "A1",
+"de": "der Parkplatz",
+"lemma": "Parkplatz",
+"en": "car park"
+},
+{
+"id": "lw-v-00700-1",
+"card_key": "lw-v-00700-1",
+"level": "A1",
+"de": "das Geschäft",
+"lemma": "Geschäft",
+"en": "shop"
+},
+{
+"id": "lw-v-00701-1",
+"card_key": "lw-v-00701-1",
+"level": "A1",
+"de": "die Brücke",
+"lemma": "Brücke",
+"en": "bridge"
+},
+{
+"id": "lw-v-00702-1",
+"card_key": "lw-v-00702-1",
+"level": "A1",
+"de": "der Fluss",
+"lemma": "Fluss",
+"en": "river"
+},
+{
+"id": "lw-v-00703-1",
+"card_key": "lw-v-00703-1",
+"level": "A1",
+"de": "der Berg",
+"lemma": "Berg",
+"en": "mountain; hill"
+},
+{
+"id": "lw-v-00704-1",
+"card_key": "lw-v-00704-1",
+"level": "A1",
+"de": "das Dorf",
+"lemma": "Dorf",
+"en": "village"
+},
+{
+"id": "lw-v-00706-1",
+"card_key": "lw-v-00706-1",
+"level": "A1",
+"de": "die Ampel",
+"lemma": "Ampel",
+"en": "traffic light"
+},
+{
+"id": "lw-v-00707-1",
+"card_key": "lw-v-00707-1",
+"level": "A1",
+"de": "die Kreuzung",
+"lemma": "Kreuzung",
+"en": "crossroads"
+},
+{
+"id": "lw-v-00708-1",
+"card_key": "lw-v-00708-1",
+"level": "A1",
+"de": "die Haltestelle",
+"lemma": "Haltestelle",
+"en": "stop"
+},
+{
+"id": "lw-v-00720-1",
+"card_key": "lw-v-00720-1",
+"level": "A1",
+"de": "der Weg",
+"lemma": "Weg",
+"en": "way, path"
+},
+{
+"id": "lw-v-00743-1",
+"card_key": "lw-v-00743-1",
+"level": "A1",
+"de": "das Auto",
+"lemma": "Auto",
+"en": "car"
+},
+{
+"id": "lw-v-00744-1",
+"card_key": "lw-v-00744-1",
+"level": "A1",
+"de": "das Fahrrad",
+"lemma": "Fahrrad",
+"en": "bicycle"
+},
+{
+"id": "lw-v-00745-1",
+"card_key": "lw-v-00745-1",
+"level": "A1",
+"de": "das Motorrad",
+"lemma": "Motorrad",
+"en": "motorbike"
+},
+{
+"id": "lw-v-00746-1",
+"card_key": "lw-v-00746-1",
+"level": "A1",
+"de": "die Straßenbahn",
+"lemma": "Straßenbahn",
+"en": "tram"
+},
+{
+"id": "lw-v-00747-1",
+"card_key": "lw-v-00747-1",
+"level": "A1",
+"de": "die U-Bahn",
+"lemma": "U-Bahn",
+"en": "underground, subway"
+},
+{
+"id": "lw-v-00748-1",
+"card_key": "lw-v-00748-1",
+"level": "A1",
+"de": "die S-Bahn",
+"lemma": "S-Bahn",
+"en": "suburban train"
+},
+{
+"id": "lw-v-00749-1",
+"card_key": "lw-v-00749-1",
+"level": "A1",
+"de": "die Bahn",
+"lemma": "Bahn",
+"en": "railway; train"
+},
+{
+"id": "lw-v-00750-1",
+"card_key": "lw-v-00750-1",
+"level": "A1",
+"de": "das Flugzeug",
+"lemma": "Flugzeug",
+"en": "aeroplane"
+},
+{
+"id": "lw-v-00751-1",
+"card_key": "lw-v-00751-1",
+"level": "A1",
+"de": "der Flughafen",
+"lemma": "Flughafen",
+"en": "airport"
+},
+{
+"id": "lw-v-00752-1",
+"card_key": "lw-v-00752-1",
+"level": "A1",
+"de": "das Taxi",
+"lemma": "Taxi",
+"en": "taxi"
+},
+{
+"id": "lw-v-00753-1",
+"card_key": "lw-v-00753-1",
+"level": "A1",
+"de": "das Schiff",
+"lemma": "Schiff",
+"en": "ship"
+},
+{
+"id": "lw-v-00757-1",
+"card_key": "lw-v-00757-1",
+"level": "A1",
+"de": "das Gleis",
+"lemma": "Gleis",
+"en": "platform; track"
+},
+{
+"id": "lw-v-00775-1",
+"card_key": "lw-v-00775-1",
+"level": "A1",
+"de": "die Kleidung",
+"lemma": "Kleidung",
+"en": "clothes"
+},
+{
+"id": "lw-v-00776-1",
+"card_key": "lw-v-00776-1",
+"level": "A1",
+"de": "der Pullover",
+"lemma": "Pullover",
+"en": "sweater"
+},
+{
+"id": "lw-v-00777-1",
+"card_key": "lw-v-00777-1",
+"level": "A1",
+"de": "die Jacke",
+"lemma": "Jacke",
+"en": "jacket"
+},
+{
+"id": "lw-v-00778-1",
+"card_key": "lw-v-00778-1",
+"level": "A1",
+"de": "der Mantel",
+"lemma": "Mantel",
+"en": "coat"
+},
+{
+"id": "lw-v-00779-1",
+"card_key": "lw-v-00779-1",
+"level": "A1",
+"de": "die Hose",
+"lemma": "Hose",
+"en": "trousers"
+},
+{
+"id": "lw-v-00780-1",
+"card_key": "lw-v-00780-1",
+"level": "A1",
+"de": "die Jeans",
+"lemma": "Jeans",
+"en": "jeans"
+},
+{
+"id": "lw-v-00781-1",
+"card_key": "lw-v-00781-1",
+"level": "A1",
+"de": "das Hemd",
+"lemma": "Hemd",
+"en": "shirt"
+},
+{
+"id": "lw-v-00782-1",
+"card_key": "lw-v-00782-1",
+"level": "A1",
+"de": "das T-Shirt",
+"lemma": "T-Shirt",
+"en": "T-shirt"
+},
+{
+"id": "lw-v-00783-1",
+"card_key": "lw-v-00783-1",
+"level": "A1",
+"de": "die Bluse",
+"lemma": "Bluse",
+"en": "blouse"
+},
+{
+"id": "lw-v-00784-1",
+"card_key": "lw-v-00784-1",
+"level": "A1",
+"de": "das Kleid",
+"lemma": "Kleid",
+"en": "dress"
+},
+{
+"id": "lw-v-00785-1",
+"card_key": "lw-v-00785-1",
+"level": "A1",
+"de": "der Rock",
+"lemma": "Rock",
+"en": "skirt"
+},
+{
+"id": "lw-v-00786-1",
+"card_key": "lw-v-00786-1",
+"level": "A1",
+"de": "der Schuh",
+"lemma": "Schuh",
+"en": "shoe"
+},
+{
+"id": "lw-v-00787-1",
+"card_key": "lw-v-00787-1",
+"level": "A1",
+"de": "die Socke",
+"lemma": "Socke",
+"en": "sock"
+},
+{
+"id": "lw-v-00788-1",
+"card_key": "lw-v-00788-1",
+"level": "A1",
+"de": "die Mütze",
+"lemma": "Mütze",
+"en": "cap, hat"
+},
+{
+"id": "lw-v-00789-1",
+"card_key": "lw-v-00789-1",
+"level": "A1",
+"de": "der Schal",
+"lemma": "Schal",
+"en": "scarf"
+},
+{
+"id": "lw-v-00796-1",
+"card_key": "lw-v-00796-1",
+"level": "A1",
+"de": "das Kaufhaus",
+"lemma": "Kaufhaus",
+"en": "department store"
+},
+{
+"id": "lw-v-00809-1",
+"card_key": "lw-v-00809-1",
+"level": "A1",
+"de": "das Geschenk",
+"lemma": "Geschenk",
+"en": "present, gift"
+},
+{
+"id": "lw-v-00810-1",
+"card_key": "lw-v-00810-1",
+"level": "A1",
+"de": "die Umkleidekabine",
+"lemma": "Umkleidekabine",
+"en": "changing room"
+},
+{
+"id": "lw-v-00828-1",
+"card_key": "lw-v-00828-1",
+"level": "A1",
+"de": "der Preis",
+"lemma": "Preis",
+"en": "price"
+},
+{
+"id": "lw-v-00842-1",
+"card_key": "lw-v-00842-1",
+"level": "A1",
+"de": "der Kopf",
+"lemma": "Kopf",
+"en": "head"
+},
+{
+"id": "lw-v-00843-1",
+"card_key": "lw-v-00843-1",
+"level": "A1",
+"de": "das Gesicht",
+"lemma": "Gesicht",
+"en": "face"
+},
+{
+"id": "lw-v-00844-1",
+"card_key": "lw-v-00844-1",
+"level": "A1",
+"de": "das Auge",
+"lemma": "Auge",
+"en": "eye"
+},
+{
+"id": "lw-v-00845-1",
+"card_key": "lw-v-00845-1",
+"level": "A1",
+"de": "das Ohr",
+"lemma": "Ohr",
+"en": "ear"
+},
+{
+"id": "lw-v-00846-1",
+"card_key": "lw-v-00846-1",
+"level": "A1",
+"de": "die Nase",
+"lemma": "Nase",
+"en": "nose"
+},
+{
+"id": "lw-v-00847-1",
+"card_key": "lw-v-00847-1",
+"level": "A1",
+"de": "der Mund",
+"lemma": "Mund",
+"en": "mouth"
+},
+{
+"id": "lw-v-00848-1",
+"card_key": "lw-v-00848-1",
+"level": "A1",
+"de": "der Zahn",
+"lemma": "Zahn",
+"en": "tooth"
+},
+{
+"id": "lw-v-00849-1",
+"card_key": "lw-v-00849-1",
+"level": "A1",
+"de": "der Hals",
+"lemma": "Hals",
+"en": "neck; throat"
+},
+{
+"id": "lw-v-00850-1",
+"card_key": "lw-v-00850-1",
+"level": "A1",
+"de": "der Rücken",
+"lemma": "Rücken",
+"en": "back"
+},
+{
+"id": "lw-v-00851-1",
+"card_key": "lw-v-00851-1",
+"level": "A1",
+"de": "der Bauch",
+"lemma": "Bauch",
+"en": "stomach, belly"
+},
+{
+"id": "lw-v-00852-1",
+"card_key": "lw-v-00852-1",
+"level": "A1",
+"de": "der Arm",
+"lemma": "Arm",
+"en": "arm"
+},
+{
+"id": "lw-v-00853-1",
+"card_key": "lw-v-00853-1",
+"level": "A1",
+"de": "die Hand",
+"lemma": "Hand",
+"en": "hand"
+},
+{
+"id": "lw-v-00854-1",
+"card_key": "lw-v-00854-1",
+"level": "A1",
+"de": "der Finger",
+"lemma": "Finger",
+"en": "finger"
+},
+{
+"id": "lw-v-00855-1",
+"card_key": "lw-v-00855-1",
+"level": "A1",
+"de": "das Bein",
+"lemma": "Bein",
+"en": "leg"
+},
+{
+"id": "lw-v-00856-1",
+"card_key": "lw-v-00856-1",
+"level": "A1",
+"de": "das Knie",
+"lemma": "Knie",
+"en": "knee"
+},
+{
+"id": "lw-v-00857-1",
+"card_key": "lw-v-00857-1",
+"level": "A1",
+"de": "der Fuß",
+"lemma": "Fuß",
+"en": "foot"
+},
+{
+"id": "lw-v-00882-1",
+"card_key": "lw-v-00882-1",
+"level": "A1",
+"de": "das Medikament",
+"lemma": "Medikament",
+"en": "medicine"
+},
+{
+"id": "lw-v-00883-1",
+"card_key": "lw-v-00883-1",
+"level": "A1",
+"de": "die Tablette",
+"lemma": "Tablette",
+"en": "tablet, pill"
+},
+{
+"id": "lw-v-00903-1",
+"card_key": "lw-v-00903-1",
+"level": "A1",
+"de": "der Hustensaft",
+"lemma": "Hustensaft",
+"en": "cough syrup"
+},
+{
+"id": "lw-v-00904-1",
+"card_key": "lw-v-00904-1",
+"level": "A1",
+"de": "die Salbe",
+"lemma": "Salbe",
+"en": "ointment"
+},
+{
+"id": "lw-v-00905-1",
+"card_key": "lw-v-00905-1",
+"level": "A1",
+"de": "der Löffel",
+"lemma": "Löffel",
+"en": "spoon"
+},
+{
+"id": "lw-v-00909-1",
+"card_key": "lw-v-00909-1",
+"level": "A1",
+"de": "der Krankenwagen",
+"lemma": "Krankenwagen",
+"en": "ambulance"
+},
+{
+"id": "lw-v-00911-1",
+"card_key": "lw-v-00911-1",
+"level": "A1",
+"de": "die Polizei",
+"lemma": "Polizei",
+"en": "police"
+},
+{
+"id": "lw-v-00912-1",
+"card_key": "lw-v-00912-1",
+"level": "A1",
+"de": "die Feuerwehr",
+"lemma": "Feuerwehr",
+"en": "fire brigade"
+},
+{
+"id": "lw-v-00929-1",
+"card_key": "lw-v-00929-1",
+"level": "A1",
+"de": "die Sonne",
+"lemma": "Sonne",
+"en": "sun"
+},
+{
+"id": "lw-v-00930-1",
+"card_key": "lw-v-00930-1",
+"level": "A1",
+"de": "der Regen",
+"lemma": "Regen",
+"en": "rain"
+},
+{
+"id": "lw-v-00931-1",
+"card_key": "lw-v-00931-1",
+"level": "A1",
+"de": "der Schnee",
+"lemma": "Schnee",
+"en": "snow"
+},
+{
+"id": "lw-v-00933-1",
+"card_key": "lw-v-00933-1",
+"level": "A1",
+"de": "die Wolke",
+"lemma": "Wolke",
+"en": "cloud"
+},
+{
+"id": "lw-v-00934-1",
+"card_key": "lw-v-00934-1",
+"level": "A1",
+"de": "das Gewitter",
+"lemma": "Gewitter",
+"en": "thunderstorm"
+},
+{
+"id": "lw-v-00935-1",
+"card_key": "lw-v-00935-1",
+"level": "A1",
+"de": "der Himmel",
+"lemma": "Himmel",
+"en": "sky"
+},
+{
+"id": "lw-v-00937-1",
+"card_key": "lw-v-00937-1",
+"level": "A1",
+"de": "der Frühling",
+"lemma": "Frühling",
+"en": "spring"
+},
+{
+"id": "lw-v-00938-1",
+"card_key": "lw-v-00938-1",
+"level": "A1",
+"de": "der Sommer",
+"lemma": "Sommer",
+"en": "summer"
+},
+{
+"id": "lw-v-00939-1",
+"card_key": "lw-v-00939-1",
+"level": "A1",
+"de": "der Herbst",
+"lemma": "Herbst",
+"en": "autumn"
+},
+{
+"id": "lw-v-00940-1",
+"card_key": "lw-v-00940-1",
+"level": "A1",
+"de": "der Winter",
+"lemma": "Winter",
+"en": "winter"
+},
+{
+"id": "lw-v-00954-1",
+"card_key": "lw-v-00954-1",
+"level": "A1",
+"de": "das Picknick",
+"lemma": "Picknick",
+"en": "picnic"
+},
+{
+"id": "lw-v-00955-1",
+"card_key": "lw-v-00955-1",
+"level": "A1",
+"de": "der Nebel",
+"lemma": "Nebel",
+"en": "fog"
+},
+{
+"id": "lw-v-00958-1",
+"card_key": "lw-v-00958-1",
+"level": "A1",
+"de": "der Regenschirm",
+"lemma": "Regenschirm",
+"en": "umbrella"
+},
+{
+"id": "lw-v-00959-1",
+"card_key": "lw-v-00959-1",
+"level": "A1",
+"de": "das Blatt",
+"lemma": "Blatt",
+"en": "leaf"
+},
+{
+"id": "lw-v-00960-1",
+"card_key": "lw-v-00960-1",
+"level": "A1",
+"de": "die Blume",
+"lemma": "Blume",
+"en": "flower"
+},
+{
+"id": "lw-v-00964-1",
+"card_key": "lw-v-00964-1",
+"level": "A1",
+"de": "der Berg",
+"lemma": "Berg",
+"en": "mountain"
+},
+{
+"id": "lw-v-00965-1",
+"card_key": "lw-v-00965-1",
+"level": "A1",
+"de": "der Fluss",
+"lemma": "Fluss",
+"en": "river"
+},
+{
+"id": "lw-v-00966-1",
+"card_key": "lw-v-00966-1",
+"level": "A1",
+"de": "der Hafen",
+"lemma": "Hafen",
+"en": "harbour, port"
+},
+{
+"id": "lw-v-00971-1",
+"card_key": "lw-v-00971-1",
+"level": "A1",
+"de": "das Meer",
+"lemma": "Meer",
+"en": "sea"
+},
+{
+"id": "lw-v-00972-1",
+"card_key": "lw-v-00972-1",
+"level": "A1",
+"de": "der Strand",
+"lemma": "Strand",
+"en": "beach"
+},
+{
+"id": "lw-v-00973-1",
+"card_key": "lw-v-00973-1",
+"level": "A1",
+"de": "die Insel",
+"lemma": "Insel",
+"en": "island"
+},
+{
+"id": "lw-v-00974-1",
+"card_key": "lw-v-00974-1",
+"level": "A1",
+"de": "der See",
+"lemma": "See",
+"en": "lake"
+},
+{
+"id": "lw-v-00975-1",
+"card_key": "lw-v-00975-1",
+"level": "A1",
+"de": "der Koffer",
+"lemma": "Koffer",
+"en": "suitcase"
+},
+{
+"id": "lw-v-00982-1",
+"card_key": "lw-v-00982-1",
+"level": "A1",
+"de": "der Tourist",
+"lemma": "Tourist",
+"en": "tourist"
+},
+{
+"id": "lw-v-01005-1",
+"card_key": "lw-v-01005-1",
+"level": "A1",
+"de": "das Einzelzimmer",
+"lemma": "Einzelzimmer",
+"en": "single room"
+},
+{
+"id": "lw-v-01006-1",
+"card_key": "lw-v-01006-1",
+"level": "A1",
+"de": "das Doppelzimmer",
+"lemma": "Doppelzimmer",
+"en": "double room"
+},
+{
+"id": "lw-v-01014-1",
+"card_key": "lw-v-01014-1",
+"level": "A1",
+"de": "die Postkarte",
+"lemma": "Postkarte",
+"en": "postcard"
+},
+{
+"id": "lw-v-01016-1",
+"card_key": "lw-v-01016-1",
+"level": "A1",
+"de": "der Reiseführer",
+"lemma": "Reiseführer",
+"en": "guidebook"
+},
+{
+"id": "lw-v-01031-1",
+"card_key": "lw-v-01031-1",
+"level": "A1",
+"de": "die Kantine",
+"lemma": "Kantine",
+"en": "canteen"
+},
+{
+"id": "lw-v-01032-1",
+"card_key": "lw-v-01032-1",
+"level": "A1",
+"de": "die Werkstatt",
+"lemma": "Werkstatt",
+"en": "workshop, garage"
+},
+{
+"id": "lw-v-01033-1",
+"card_key": "lw-v-01033-1",
+"level": "A1",
+"de": "die Besprechung",
+"lemma": "Besprechung",
+"en": "meeting"
+},
+{
+"id": "lw-v-01037-1",
+"card_key": "lw-v-01037-1",
+"level": "A1",
+"de": "der Mechaniker",
+"lemma": "Mechaniker",
+"en": "mechanic"
+},
+{
+"id": "lw-v-01038-1",
+"card_key": "lw-v-01038-1",
+"level": "A1",
+"de": "der Taxifahrer",
+"lemma": "Taxifahrer",
+"en": "taxi driver"
+},
+{
+"id": "lw-v-01041-1",
+"card_key": "lw-v-01041-1",
+"level": "A1",
+"de": "der Bäcker",
+"lemma": "Bäcker",
+"en": "baker"
+},
+{
+"id": "lw-v-01061-1",
+"card_key": "lw-v-01061-1",
+"level": "A1",
+"de": "die Universität",
+"lemma": "Universität",
+"en": "university"
+},
+{
+"id": "lw-v-01086-1",
+"card_key": "lw-v-01086-1",
+"level": "A1",
+"de": "der Kindergarten",
+"lemma": "Kindergarten",
+"en": "kindergarten"
+},
+{
+"id": "lw-v-01087-1",
+"card_key": "lw-v-01087-1",
+"level": "A1",
+"de": "die Grundschule",
+"lemma": "Grundschule",
+"en": "primary school"
+},
+{
+"id": "lw-v-01105-1",
+"card_key": "lw-v-01105-1",
+"level": "A1",
+"de": "der Spaziergang",
+"lemma": "Spaziergang",
+"en": "walk, stroll"
+},
+{
+"id": "lw-x-00003-1",
+"card_key": "lw-x-00003-1",
+"level": "A1",
+"de": "der Schinken",
+"lemma": "Schinken",
+"en": "ham"
+},
+{
+"id": "lw-x-00004-1",
+"card_key": "lw-x-00004-1",
+"level": "A1",
+"de": "die Sahne",
+"lemma": "Sahne",
+"en": "cream"
+},
+{
+"id": "lw-x-00005-1",
+"card_key": "lw-x-00005-1",
+"level": "A1",
+"de": "der Pfeffer",
+"lemma": "Pfeffer",
+"en": "pepper"
+},
+{
+"id": "lw-x-00006-1",
+"card_key": "lw-x-00006-1",
+"level": "A1",
+"de": "der Orangensaft",
+"lemma": "Orangensaft",
+"en": "orange juice"
+},
+{
+"id": "lw-x-00007-1",
+"card_key": "lw-x-00007-1",
+"level": "A1",
+"de": "die Birne",
+"lemma": "Birne",
+"en": "pear"
+},
+{
+"id": "lw-x-00008-1",
+"card_key": "lw-x-00008-1",
+"level": "A1",
+"de": "die Olive",
+"lemma": "Olive",
+"en": "olive"
+},
+{
+"id": "lw-x-00010-1",
+"card_key": "lw-x-00010-1",
+"level": "A1",
+"de": "das Kaffeehaus",
+"lemma": "Kaffeehaus",
+"en": "coffee house (Austria)"
+},
+{
+"id": "lw-x-00011-1",
+"card_key": "lw-x-00011-1",
+"level": "A1",
+"de": "der Biergarten",
+"lemma": "Biergarten",
+"en": "beer garden"
+},
+{
+"id": "lw-x-00012-1",
+"card_key": "lw-x-00012-1",
+"level": "A1",
+"de": "die Heizung",
+"lemma": "Heizung",
+"en": "heating"
+},
+{
+"id": "lw-x-00013-1",
+"card_key": "lw-x-00013-1",
+"level": "A1",
+"de": "die Spülmaschine",
+"lemma": "Spülmaschine",
+"en": "dishwasher"
+},
+{
+"id": "lw-x-00014-1",
+"card_key": "lw-x-00014-1",
+"level": "A1",
+"de": "das Handtuch",
+"lemma": "Handtuch",
+"en": "towel"
+},
+{
+"id": "lw-x-00015-1",
+"card_key": "lw-x-00015-1",
+"level": "A1",
+"de": "die Garage",
+"lemma": "Garage",
+"en": "garage"
+},
+{
+"id": "lw-x-00016-1",
+"card_key": "lw-x-00016-1",
+"level": "A1",
+"de": "der Spielplatz",
+"lemma": "Spielplatz",
+"en": "playground"
+},
+{
+"id": "lw-x-00017-1",
+"card_key": "lw-x-00017-1",
+"level": "A1",
+"de": "der Turm",
+"lemma": "Turm",
+"en": "tower"
+},
+{
+"id": "lw-x-00018-1",
+"card_key": "lw-x-00018-1",
+"level": "A1",
+"de": "die Altstadt",
+"lemma": "Altstadt",
+"en": "old town"
+},
+{
+"id": "lw-x-00021-1",
+"card_key": "lw-x-00021-1",
+"level": "A1",
+"de": "die Landschaft",
+"lemma": "Landschaft",
+"en": "landscape"
+},
+{
+"id": "lw-x-00022-1",
+"card_key": "lw-x-00022-1",
+"level": "A1",
+"de": "das Gepäck",
+"lemma": "Gepäck",
+"en": "luggage"
+},
+{
+"id": "lw-x-00040-1",
+"card_key": "lw-x-00040-1",
+"level": "A1",
+"de": "das Paket",
+"lemma": "Paket",
+"en": "parcel"
+}
+]
