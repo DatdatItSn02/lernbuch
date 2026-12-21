@@ -144,17 +144,17 @@ it('có ảnh của ngày: ảnh nền ba cỡ, điểm giữ, danh sách từ t
     expect($html)->toMatch('/srcset="[^"]*-480\.jpg 480w, [^"]*-960\.jpg 960w, [^"]*-1920\.jpg 1920w"/')
         ->toContain('object-position: 62% 40%')
         ->toContain('data-tu-anh')
-        // Đợt 15: từ của ảnh thành thẻ lật, góc cận theo điểm giữ khi từ không có x, y
+        // Đợt 15: từ của ảnh thành thẻ lật, góc cận theo x, y của từ (cột mặc định 50)
         ->toMatch("/--anh: url\('[^']*-960\.jpg'\)/")
         ->toContain('<h2 id="h-tu">2 từ trong tấm ảnh hôm nay</h2>')
         ->toContain('<span class="text-der">der</span> Nebel')
         ->toContain('<strong>sương mù</strong>')
         ->toContain('<strong>cái cây</strong>')
-        ->toContain('background-position: 62% 40%')
+        ->toContain('background-position: 50% 50%')
         ->not->toContain('Zimtschnecke');
 
     $en = moTrangL($this, '/', 'l', 'en');
-    expect($en)->toContain('<strong>fog</strong>')->toContain("2 words in today&#039;s photo");
+    expect($en)->toContain('<strong>fog</strong>')->toContain('2 words in today&#039;s photo');
 });
 
 it('ảnh của ngày: tối đa bốn thẻ, từ chính đứng đầu, góc cận theo x, y của từ; một từ thì tiêu đề số ít', function () {
