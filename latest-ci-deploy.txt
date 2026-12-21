@@ -1,8 +1,8 @@
 workflow: ci  job: deploy  status: success
-commit: 7e76dc7fb2f3a65e00688d191c7fd218b1d4d273  ref: main  run: 50825343203
+commit: 7e0d43dce01ff22d48d9c23bcb16c6f8f9a628f1  ref: main  run: 50841281509
 
-✔ Web đã chạy bản 20261221150511-7e76dc7 sau khoảng 0 giây
-✔ /up trả 200 (20261221150511-7e76dc7)
+✔ Web đã chạy bản 20261221161950-7e0d43d sau khoảng 0 giây
+✔ /up trả 200 (20261221161950-7e0d43d)
 
 ----- cuối log -----
 es (3.2.1)
@@ -317,7 +317,7 @@ Generating optimized autoload files
 85 packages you are using are looking for funding.
 Use the `composer fund` command to find out more!
 
-added 305 packages in 5s
+added 305 packages in 4s
 
 > build
 > vite build
@@ -408,16 +408,16 @@ public/build/assets/main-BT7sjLnE.js                                          78
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 1.21s[39m
--rw-r--r-- 1 runner runner 34M Dec 21 15:05 /tmp/20261221150511-7e76dc7.tgz
+[32m✓ built in 1.03s[39m
+-rw-r--r-- 1 runner runner 34M Dec 21 16:19 /tmp/20261221161950-7e0d43d.tgz
 Trước deploy: /up trả 200
-Bản đang chạy: 20261221132407-4b8e835
-Dung lượng: 145M	releases/20261221114958-8447f82
+Bản đang chạy: 20261221150511-7e76dc7
 Dung lượng: 145M	releases/20261221132407-4b8e835
+Dung lượng: 145M	releases/20261221150511-7e76dc7
 Dung lượng: 297M	shared
 Dung lượng: 30M	.
 Nhịp trong 10 phút qua: 8/10 (cần ít nhất 9).
-== Giải nén 20261221150511-7e76dc7
+== Giải nén 20261221161950-7e0d43d
 == Cập nhật .env (giữ APP_KEY cũ)
 == Sao lưu database (khi có migration mới, giữ 7 bản)
 Không có migration mới, không sao lưu
@@ -433,14 +433,14 @@ Không có migration mới, không sao lưu
 
    INFO  Caching framework bootstrap, configuration, and metadata.  
 
-  config ....................................................... 116.68ms DONE
-  events ......................................................... 4.20ms DONE
-  routes ........................................................ 96.75ms DONE
-  views ........................................................ 967.63ms DONE
-  blade-icons .................................................... 5.43ms DONE
-  filament ...................................................... 10.49ms DONE
+  config ........................................................ 84.31ms DONE
+  events ......................................................... 3.66ms DONE
+  routes ....................................................... 102.66ms DONE
+  views ........................................................ 827.57ms DONE
+  blade-icons .................................................... 4.23ms DONE
+  filament ....................................................... 7.95ms DONE
 
-== Đổi current sang 20261221150511-7e76dc7
+== Đổi current sang 20261221161950-7e0d43d
 
    INFO  Broadcasting queue restart signal.  
 
@@ -451,6 +451,6 @@ Cả thư mục nhà: 636M
 Database: 64.1M (125 bảng)
 Nội dung: 16064 thẻ, 510 chủ đề nhỏ, 216 bài ngữ pháp, 16479 câu bài tập, 935 động từ, 8466 file audio
 Sao lưu: 7 bản, 24.8 MB
-Xong: 20261221150511-7e76dc7
-✔ Web đã chạy bản 20261221150511-7e76dc7 sau khoảng 0 giây
-✔ /up trả 200 (20261221150511-7e76dc7)
+Xong: 20261221161950-7e0d43d
+✔ Web đã chạy bản 20261221161950-7e0d43d sau khoảng 0 giây
+✔ /up trả 200 (20261221161950-7e0d43d)
