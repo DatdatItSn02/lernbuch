@@ -2284,7 +2284,7 @@ dat	pest	-	tests/Feature/TrangChuLTest.php	có file ảnh nền tuỳ chọn (kh
 dat	pest	-	tests/Feature/TrangChuLTest.php	trang đăng nhập và trang công khai có lớp lb-dau, lb-logo, lb-vo with data set "('l')"
 dat	pest	-	tests/Feature/TrangChuLTest.php	trang đăng nhập và trang công khai có lớp lb-dau, lb-logo, lb-vo with data set "(null)"
 dat	pest	-	tests/Feature/TrangChuLTest.php	mọi chuỗi __() của trang chủ L có bản tiếng Anh
-hong	pest	-	tests/Feature/TrangChuLTest.php	có ảnh của ngày: ảnh nền ba cỡ, điểm giữ, danh sách từ tiếng Đức; tiếng Anh thì nghĩa tiếng Anh
+dat	pest	-	tests/Feature/TrangChuLTest.php	có ảnh của ngày: ảnh nền ba cỡ, điểm giữ, danh sách từ tiếng Đức; tiếng Anh thì nghĩa tiếng Anh
 dat	pest	-	tests/Feature/TrangChuLTest.php	ảnh của ngày: tối đa bốn thẻ, từ chính đứng đầu, góc cận theo x, y của từ; một từ thì tiêu đề số ít
 dat	pest	-	tests/Feature/TrangChuLTest.php	lộ trình: có chương thì có dải ảnh theo thứ tự, số chương, cấp cao nhất, các chặng có chương; chương nháp không tính
 dat	pest	-	tests/Feature/TrangChuLTest.php	lộ trình: chỉ có chương A1 thì một chặng, câu không ghi cấp; không có chương thì không có khối, khối kết dự phòng
