@@ -29,6 +29,7 @@ final class TrangChu
      */
     public static function soLieu(): array
     {
+        /** @var mixed $so nhớ đệm có thể là dạng cũ hay hỏng */
         $so = Cache::remember(self::KHOA_NHO, 3600, function (): array {
             $dem = fn (string $bang): Builder => DB::table($bang)->whereNull('deleted_at')->where('status', 'published');
 
