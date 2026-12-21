@@ -823,7 +823,7 @@ dat	pest	-	tests/Feature/BanDichMayChuTest.php	lang/en có đủ năm file, cùn
 dat	pest	-	tests/Feature/BanDichMayChuTest.php	lang/en có đủ năm file, cùng khoá và cùng tham số với lang/vi with data set "('thu')"
 dat	pest	-	tests/Feature/BanDichMayChuTest.php	lang/en có đủ năm file, cùng khoá và cùng tham số với lang/vi with data set "('validation')"
 dat	pest	-	tests/Feature/BanDichMayChuTest.php	mọi chuỗi __() của trang tài khoản, trang chủ và app/Actions có bản tiếng Anh, cùng tham số
-dat	pest	-	tests/Feature/BanDichMayChuTest.php	trang chủ, đăng nhập, đăng ký, quên mật khẩu hiện tiếng Anh khi chọn tiếng Anh; có nút đổi tiếng with data set "('/', 'Learn German from A1 to B2')"
+dat	pest	-	tests/Feature/BanDichMayChuTest.php	trang chủ, đăng nhập, đăng ký, quên mật khẩu hiện tiếng Anh khi chọn tiếng Anh; có nút đổi tiếng with data set "('/', 'Tomorrow morning in Germany, …u say?')"
 dat	pest	-	tests/Feature/BanDichMayChuTest.php	trang chủ, đăng nhập, đăng ký, quên mật khẩu hiện tiếng Anh khi chọn tiếng Anh; có nút đổi tiếng with data set "('/dang-nhap', 'Keep me signed in on this device')"
 dat	pest	-	tests/Feature/BanDichMayChuTest.php	trang chủ, đăng nhập, đăng ký, quên mật khẩu hiện tiếng Anh khi chọn tiếng Anh; có nút đổi tiếng with data set "('/dang-ky', 'Create an account')"
 dat	pest	-	tests/Feature/BanDichMayChuTest.php	trang chủ, đăng nhập, đăng ký, quên mật khẩu hiện tiếng Anh khi chọn tiếng Anh; có nút đổi tiếng with data set "('/quen-mat-khau', 'Send reset link')"
@@ -1808,7 +1808,6 @@ dat	pest	-	tests/Feature/NhapLernwebKhoaHocTest.php	ghi: khoá học, chương, 
 dat	pest	-	tests/Feature/NhapLernwebKhoaHocTest.php	ghi: mỗi dạng câu chuyển đúng bảng C4
 dat	pest	-	tests/Feature/NhapLernwebKhoaHocTest.php	đã nhập từ vựng trước: chương, phần, khối từ vựng nối chủ đề; bài ngữ pháp nối chủ đề bài, không nhân đôi khi chạy lại
 dat	pest	-	tests/Feature/NhapLernwebKhoaHocTest.php	chạy lại: không tạo, không sửa; sửa một câu thì đúng một câu sửa; bỏ một câu thì chỉ báo, không xoá
-dat	pest	-	tests/Feature/NhapLernwebKhoaHocTest.php	câu dịch lw:TR-… của gói viet không bị đếm là câu khoá học không còn trong file
 dat	pest	-	tests/Feature/NhapLernwebKhoaHocTest.php	--ban-nhap ghi nháp; chạy lại không --ban-nhap thì xuất bản; nội dung đã xuất bản không bị kéo về nháp
 dat	pest	-	tests/Feature/NhapLernwebKhoaHocTest.php	file chương hỏng: mã 2; câu sai dạng hay thiếu đáp án: mã 1, không ghi gì
 dat	pest	-	tests/Feature/NhapLernwebKhoaHocTest.php	người học: trang bài ngữ pháp có bộ khoá học; phiên theo slug bộ có lời dặn, ngữ cảnh câu, ngữ cảnh bộ
@@ -2275,19 +2274,23 @@ dat	pest	-	tests/Feature/TranDangKyTest.php	đúng trần thì lần đầu vào
 dat	pest	-	tests/Feature/TranDangKyTest.php	trần 0 không chặn
 dat	pest	-	tests/Feature/TranDangKyTest.php	giuCho: hết chỗ thì không gọi việc tạo; trong lúc giữ chỗ, dòng settings bị khoá trong giao dịch
 dat	pest	-	tests/Feature/TranDangKyTest.php	trang quản trị: quản trị cao nhất sửa trần, có nhật ký và dòng x/y; vai trò khác không vào được
-dat	pest	-	tests/Feature/TrangChuLTest.php	cookie giao diện L: trang chủ mới, có số liệu, dòng Bản, canonical, hreflang; không ảnh khi chưa có file
+dat	pest	-	tests/Feature/TrangChuLTest.php	trang chủ L: dòng Bản, canonical, hreflang; không ảnh của ngày thì ảnh bìa k04 và ba thẻ dự phòng; bốn câu trả lời cho trình đọc
 dat	pest	-	tests/Feature/TrangChuLTest.php	/en và /vi với cookie L: đúng tiếng
 dat	pest	-	tests/Feature/TrangChuLTest.php	đăng nhập bật, còn chỗ: Tạo tài khoản và Đăng nhập, không có Xem thử
 dat	pest	-	tests/Feature/TrangChuLTest.php	đủ trần đăng ký: câu báo đủ chỗ thay nút Tạo tài khoản; vẫn có Đăng nhập
 dat	pest	-	tests/Feature/TrangChuLTest.php	đăng nhập tắt (xem thử): Xem thử ngay vào app, không có link đăng nhập
 dat	pest	-	tests/Feature/TrangChuLTest.php	người học đã đăng nhập: Mở app học; khách xem thử không tính là đã đăng nhập
-dat	pest	-	tests/Feature/TrangChuLTest.php	có file ảnh nền: đúng một ảnh, alt rỗng
+dat	pest	-	tests/Feature/TrangChuLTest.php	có file ảnh nền tuỳ chọn (không có ảnh của ngày): ảnh đầu trang là file đó, alt rỗng
 dat	pest	-	tests/Feature/TrangChuLTest.php	trang đăng nhập và trang công khai có lớp lb-dau, lb-logo, lb-vo with data set "('l')"
 dat	pest	-	tests/Feature/TrangChuLTest.php	trang đăng nhập và trang công khai có lớp lb-dau, lb-logo, lb-vo with data set "(null)"
 dat	pest	-	tests/Feature/TrangChuLTest.php	mọi chuỗi __() của trang chủ L có bản tiếng Anh
-dat	pest	-	tests/Feature/TrangChuLTest.php	có ảnh của ngày: ảnh nền ba cỡ, điểm giữ, danh sách từ tiếng Đức; tiếng Anh thì nghĩa tiếng Anh
-dat	pest	-	tests/Feature/TrangChuTest.php	hai tiếng: câu chính, năm điểm, dòng beta, link pháp lý và dòng "Bản …" with data set "dataset "vi""
-dat	pest	-	tests/Feature/TrangChuTest.php	hai tiếng: câu chính, năm điểm, dòng beta, link pháp lý và dòng "Bản …" with data set "dataset "en""
+hong	pest	-	tests/Feature/TrangChuLTest.php	có ảnh của ngày: ảnh nền ba cỡ, điểm giữ, danh sách từ tiếng Đức; tiếng Anh thì nghĩa tiếng Anh
+dat	pest	-	tests/Feature/TrangChuLTest.php	ảnh của ngày: tối đa bốn thẻ, từ chính đứng đầu, góc cận theo x, y của từ; một từ thì tiêu đề số ít
+dat	pest	-	tests/Feature/TrangChuLTest.php	lộ trình: có chương thì có dải ảnh theo thứ tự, số chương, cấp cao nhất, các chặng có chương; chương nháp không tính
+dat	pest	-	tests/Feature/TrangChuLTest.php	lộ trình: chỉ có chương A1 thì một chặng, câu không ghi cấp; không có chương thì không có khối, khối kết dự phòng
+bo_qua	pest	-	tests/Feature/TrangChuLTest.php	kỹ năng: chỉ ô có số lớn hơn 0, số viết theo tiếng; dưới ba ô thì ẩn cả khối
+dat	pest	-	tests/Feature/TrangChuTest.php	hai tiếng: câu chính, câu giới thiệu, dòng beta, link pháp lý và dòng "Bản …" with data set "dataset "vi""
+dat	pest	-	tests/Feature/TrangChuTest.php	hai tiếng: câu chính, câu giới thiệu, dòng beta, link pháp lý và dòng "Bản …" with data set "dataset "en""
 dat	pest	-	tests/Feature/TrangChuTest.php	đăng nhập bật, còn chỗ: nút Tạo tài khoản và Đăng nhập, không có Xem thử
 dat	pest	-	tests/Feature/TrangChuTest.php	đủ trần: không có nút Tạo tài khoản mà có câu báo đủ chỗ; vẫn có Đăng nhập
 dat	pest	-	tests/Feature/TrangChuTest.php	đang xem thử: chỉ có nút Xem thử ngay vào app, không có Tạo tài khoản
