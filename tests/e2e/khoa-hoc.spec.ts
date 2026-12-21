@@ -82,8 +82,12 @@ test('danh sách, lọc tuyến, đánh dấu khối, làm bộ thì khối xong
     await page.goto('/app/khoa-hoc/K01/S03');
     await expect(page.getByRole('region', { name: /Übungen/ }).getByRole('button', { name: 'Đã xong' })).toBeVisible();
 
+    // Lộ trình học đợt 5: Học tiếp của lộ trình là thẻ chính của Hôm nay
     await page.goto('/app/hom-nay');
-    await expect(page.getByRole('link', { name: /^Khoá học: học tiếp K01/ })).toBeVisible();
+    const loTrinh = page.getByRole('region', { name: 'Lộ trình học' });
+    await expect(loTrinh.getByText(/^Lộ trình học · Chương K01$/)).toBeVisible();
+    await expect(loTrinh.getByRole('link', { name: 'Học tiếp' })).toHaveAttribute('href', /\/khoa-hoc\/K01\/S\d{2}\/hoc$/);
+    await expect(page.getByRole('region', { name: 'Ôn thẻ hôm nay' })).toBeVisible();
 
     expect(loi).toEqual([]);
 });

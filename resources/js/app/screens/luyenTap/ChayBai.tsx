@@ -650,7 +650,8 @@ export function ChayBai({
     }, [nhung, het, daGui, dung.length, tinh.length, sai.length]);
 
     return (
-        <div className="flex min-h-dvh flex-col bg-paper text-ink">
+        // Lộ trình học đợt 5: nhúng thì nằm trong khung của trình học (không chiếm cả màn, không nền riêng)
+        <div className={nhung ? 'flex flex-1 flex-col text-ink' : 'flex min-h-dvh flex-col bg-paper text-ink'}>
             {!het && !nhung && (
             <header className="mx-auto flex w-full max-w-[640px] items-center gap-4 px-4 pt-3 pb-2">
                 <Link to={ve} aria-label={t('lamBai.thoat')} className="flex size-11 items-center justify-center rounded-md text-ink-2 hover:bg-sunken hover:text-ink">

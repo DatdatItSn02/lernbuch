@@ -15,7 +15,6 @@ import {
 import {
     CAU_MOT_LUOT,
     danhDauKhoi,
-    duongLamBo,
     maCuoi,
     type KetQuaBo,
     type PhanChiTiet,
@@ -27,6 +26,7 @@ import { LOP_NUT_CHINH, LOP_NUT_PHU, NutLink } from "../../luyenTap/chung";
 import { KhongThay } from "../../KhongThay";
 import { MA_CHUONG } from "../ChuongKhoaHoc";
 import { ThanhDoan } from "../DuongDi";
+import { BuocBaiTap, type KetQuaNhung } from "./BuocBaiTap";
 import { BuocHoiThoai } from "./BuocHoiThoai";
 import { BuocNoiDung } from "./BuocNoiDung";
 import { BuocTuVung } from "./BuocTuVung";
@@ -62,9 +62,11 @@ function TaiBai({ chuong, phan }: { chuong: string; phan: string }) {
             chuong={chuong}
             phan={phan}
             p={p}
-            xong={new Set(xongMoi ?? duLieu.meta.done)}
+            // Lộ trình học đợt 5: hợp với kết quả PUT gần nhất, để tải lại (sau khi làm bài nhúng) không mất bước vừa xong
+            xong={new Set([...duLieu.meta.done, ...(xongMoi ?? [])])}
             datXong={datXong}
             sets={duLieu.meta.sets}
+            taiLai={taiLai}
         />
     );
 }
@@ -76,6 +78,7 @@ function TrinhHoc({
     xong,
     datXong,
     sets,
+    taiLai,
 }: {
     chuong: string;
     phan: string;
@@ -83,6 +86,7 @@ function TrinhHoc({
     xong: Set<string>;
     sets?: Record<string, KetQuaBo>;
     datXong: (d: string[]) => void;
+    taiLai: () => void;
 }) {
     const navigate = useNavigate();
     const [tim] = useSearchParams();
@@ -100,6 +104,8 @@ function TrinhHoc({
     const h1 = useRef<HTMLHeadingElement>(null);
     // Lộ trình học đợt 3b: thẻ đã chấm (vào hàng ôn) trong lần mở trình học này
     const [daCham, datDaCham] = useState<ReadonlySet<number>>(() => new Set());
+    // Lộ trình học đợt 5: kết quả bộ vừa làm ngay trong trình học
+    const [vuaLam, datVuaLam] = useState<(KetQuaNhung & { code: string }) | null>(null);
     const choDang = `${vi}:${trang}`;
     const truoc = useRef(choDang);
 
@@ -171,6 +177,14 @@ function TrinhHoc({
 
     const khoi = b?.khoi;
     const kq = khoi ? sets?.[khoi.code] : undefined;
+    // Lộ trình học đợt 5: ?lam=1 ở bước có bộ bài tập thì làm bài ngay trong trình học
+    const dangLam = tim.get("lam") === "1" && !!khoi?.set;
+    const toiLam = `${toiBuoc(vi)}&lam=1`;
+    const xongLam = (k: KetQuaNhung) => {
+        if (khoi) datVuaLam({ ...k, code: khoi.code });
+        taiLai();
+        navigate(toiBuoc(vi), { replace: true });
+    };
     const tuVung = khoi?.kind === "vocab" ? tachTuVung(khoi.body) : null;
     const hoiThoai = khoi?.kind === "dialog" ? tachHoiThoai(khoi.body) : null;
     const trangNP =
@@ -218,6 +232,8 @@ function TrinhHoc({
 
     return (
         <div className="flex min-h-dvh flex-col bg-paper">
+            {/* Lộ trình học đợt 5: màn Xong bài không có đầu trang (MungXong có nút đóng về trang chương) */}
+            {b && (
             <header className={`${KHUNG} pt-3`}>
                 <div className="flex items-center gap-3">
                     <Link
@@ -257,16 +273,30 @@ function TrinhHoc({
                     </div>
                 )}
             </header>
+            )}
 
+            {!b ? (
+                <main className="mx-auto w-full max-w-xl flex-1 pb-8">
+                    <XongBai
+                        chuong={chuong}
+                        p={p}
+                        buoc={buoc}
+                        xong={xong}
+                        toiBuoc={toiBuoc}
+                        sets={sets}
+                        soVaoHangOn={daCham.size}
+                    />
+                </main>
+            ) : dangLam && khoi?.set ? (
+                <BuocBaiTap
+                    key={khoi.code}
+                    slug={khoi.set.slug}
+                    items={khoi.set.items}
+                    ve={toiBuoc(vi)}
+                    onXong={xongLam}
+                />
+            ) : (
             <main className={`${KHUNG} flex-1 pt-3 pb-8`}>
-                {!b && (
-                    <p
-                        lang="de"
-                        className="text-label font-semibold text-ink-2"
-                    >
-                        {p.title_de}
-                    </p>
-                )}
                 <h1
                     ref={h1}
                     tabIndex={-1}
@@ -275,17 +305,7 @@ function TrinhHoc({
                     {tieuDe}
                 </h1>
                 <div className="mt-4">
-                    {!b ? (
-                        <XongBai
-                            chuong={chuong}
-                            p={p}
-                            buoc={buoc}
-                            xong={xong}
-                            toiBuoc={toiBuoc}
-                            sets={sets}
-                            soVaoHangOn={daCham.size}
-                        />
-                    ) : tuVung && khoi ? (
+                    {tuVung && khoi ? (
                         <BuocTuVung
                             key={khoi.code}
                             tuVung={tuVung}
@@ -310,8 +330,9 @@ function TrinhHoc({
                     )}
                 </div>
             </main>
+            )}
 
-            {b && (
+            {b && !dangLam && (
                 <footer className="sticky bottom-0 border-t border-line bg-sheet pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
                     <div className={KHUNG}>
                         {loiGhi && (
@@ -322,6 +343,11 @@ function TrinhHoc({
                         {khoi?.set && xong.has(khoi.code) && (
                             <p className="mb-2 font-semibold">
                                 {t("hocBai.daLam")}
+                            </p>
+                        )}
+                        {vuaLam && vuaLam.code === khoi?.code && vuaLam.tong > 0 && (
+                            <p role="status" className="mb-2">
+                                {t("hocBai.vuaLam", { x: so(vuaLam.dung), n: so(vuaLam.tong) })}
                             </p>
                         )}
                         <div className="flex items-center gap-2">
@@ -352,11 +378,7 @@ function TrinhHoc({
                                     </button>
                                     <NutLink
                                         chinh
-                                        to={duongLamBo(
-                                            khoi.set.slug,
-                                            khoi.set.items,
-                                            toiBuoc(vi),
-                                        )}
+                                        to={toiLam}
                                         className="flex-1"
                                     >
                                         {/* Lộ trình học đợt 3: bài tự kiểm đã làm mà chưa đạt thì nút chính là Làm lại */}
@@ -376,11 +398,7 @@ function TrinhHoc({
                                 <>
                                     {khoi?.set && (
                                         <NutLink
-                                            to={duongLamBo(
-                                                khoi.set.slug,
-                                                khoi.set.items,
-                                                toiBuoc(vi),
-                                            )}
+                                            to={toiLam}
                                             className="shrink-0"
                                         >
                                             {t("hocBai.lamLai")}

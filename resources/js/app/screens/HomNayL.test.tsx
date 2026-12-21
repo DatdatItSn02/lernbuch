@@ -85,6 +85,31 @@ describe('Hôm nay L', () => {
         expect(document.activeElement).toBe(nut);
     });
 
+    // Lộ trình học đợt 5: có bài để học tiếp thì lộ trình là thẻ chính, ôn thẻ nằm dưới (nút phụ)
+    it('có Học tiếp của lộ trình: thẻ Lộ trình học trước, nút Học tiếp vào trình học; thẻ ôn thẻ dưới, nút phụ', async () => {
+        mo({ doi: { course: { next: { chapter: 'K03', section: 'S02', title_de: 'Im Café', title_en: 'At the café' } } } });
+        const lt = await screen.findByRole('region', { name: 'Lộ trình học' });
+        expect(within(lt).getByText('Lộ trình học · Chương K03')).toBeTruthy();
+        expect(within(lt).getByText('Im Café').getAttribute('lang')).toBe('de');
+        expect(within(lt).getByText('At the café')).toBeTruthy();
+        expect(within(lt).getByRole('link', { name: 'Học tiếp' }).getAttribute('href')).toBe('/khoa-hoc/K03/S02/hoc');
+        expect(within(lt).getByRole('link', { name: 'Xem lộ trình' }).getAttribute('href')).toBe('/khoa-hoc');
+        const on = screen.getByRole('region', { name: 'Ôn thẻ hôm nay' });
+        expect(lt.compareDocumentPosition(on) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(within(on).getByText('21 thẻ').className).toContain('text-title');
+        const nut = within(on).getByRole('link', { name: 'Bắt đầu học' });
+        expect(nut.className).not.toContain('bg-tim');
+        expect(screen.queryByRole('link', { name: /^Khoá học: học tiếp/ })).toBeNull();
+    });
+
+    it('khoá học chưa có bài học tiếp: thẻ ôn thẻ là thẻ chính, link Khoá học như cũ', async () => {
+        mo({ doi: { course: { next: null } } });
+        expect((await nutHoc()).className).toContain('bg-tim');
+        expect(screen.queryByRole('region', { name: 'Lộ trình học' })).toBeNull();
+        expect(screen.getByRole('region', { name: 'Bắt đầu học' })).toBeTruthy();
+        expect(screen.getByRole('link', { name: 'Khoá học theo chương A1–C2' }).getAttribute('href')).toBe('/khoa-hoc');
+    });
+
     it('lời chào theo giờ ở múi giờ người học', () => {
         expect(loiChao(gioO('Asia/Ho_Chi_Minh', new Date('2026-11-27T01:00:00Z')))).toBe('Chào buổi sáng');
         expect(loiChao(gioO('Asia/Ho_Chi_Minh', new Date('2026-11-27T07:00:00Z')))).toBe('Chào buổi chiều');

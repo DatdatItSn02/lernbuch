@@ -60,8 +60,8 @@ function useBanTai(dung: boolean, bo: string[], n: number, thuTu: boolean, khoa:
     return dung && kq?.khoa === khoa ? kq.cau : null;
 }
 
-/** Gửi kết quả một lượt làm bài và đổi sang dòng xu ở tổng kết. */
-async function gui(kq: Omit<KetQuaGui, 'uid' | 'finished_at_ms'>): Promise<DaGui> {
+/** Gửi kết quả một lượt làm bài và đổi sang dòng xu ở tổng kết. Lộ trình học đợt 5: trình học dùng lại khi làm bài nhúng. */
+export async function gui(kq: Omit<KetQuaGui, 'uid' | 'finished_at_ms'>): Promise<DaGui> {
     try {
         const r = await guiKetQua({ ...kq, uid: ulidTangDan(Date.now()), finished_at_ms: Date.now() });
         return r ? { xu: r.coins, quaNhanh: r.too_fast, chuaGui: false, loi: false } : { xu: null, quaNhanh: false, chuaGui: true, loi: false };
@@ -84,7 +84,7 @@ function useLuot<T>(dau: T[] | undefined) {
     return { ds: luot.ds ?? dau, so: luot.so, lucBatDau, lamLai, datLai };
 }
 
-const tuCau = (c: CauBaiTap): CauChay => ({
+export const tuCau = (c: CauBaiTap): CauChay => ({
     khoa: String(c.id),
     baoLoi: { loai: 'exercise', ma: c.id },
     kind: c.kind,

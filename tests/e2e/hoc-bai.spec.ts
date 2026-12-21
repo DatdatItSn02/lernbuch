@@ -3,7 +3,7 @@ import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import { chupDu, dangNhap, emailHoc } from './phien';
 
 // Lộ trình học đợt 2 (docs/viec-lo-trinh-hoc-dot-2.md mục 8): trình học từng bước trên mẫu tests/fixtures/lernweb, tài khoản 46
-// (NguoiHocThuSeeder: xoá tiến độ khối, lượt làm bài, trình độ mỗi lần chạy). Từ Lộ trình bấm Học tiếp vào …/hoc, đi qua mục tiêu,
+// (NguoiHocThuSeeder: xoá tiến độ khối, lượt làm bài, trình độ mỗi lần chạy). Lộ trình học đợt 5: bài tập làm ngay trong trình học. Từ Lộ trình bấm Học tiếp vào …/hoc, đi qua mục tiêu,
 // từ vựng, hội thoại, ngữ pháp, bỏ qua bài tập, tới Xong bài và bài kế; bước bài tập ở K01/S03 làm xong một bộ 1 câu rồi quay về.
 // Bước từ vựng, hội thoại, màn Xong bài đạt WCAG 2.2 AA hai nền, không tràn ngang (cả 360 px), không lỗi console.
 
@@ -98,18 +98,22 @@ test('Học tiếp vào trình học, đi từng bước tới Xong bài; bướ
     await expect(page).toHaveURL(/\/app\/khoa-hoc\/K01\/S\d{2}\/hoc$/);
     expect(new URL(page.url()).pathname).not.toBe(baiNay);
 
-    // Phần Aussprache: bước bài tập một câu; làm xong rồi quay về đúng bước thấy "Đã làm xong"
+    // Phần Aussprache: bước bài tập một câu, làm ngay trong trình học (lộ trình học đợt 5); xong thì tự về đúng bước, "Đã làm xong"
     await page.goto('/app/khoa-hoc/K01/S03/hoc');
     await expect(page.getByText(/Mở đầu/)).toBeVisible();
     await page.getByRole('button', { name: 'Tiếp: Bài tập' }).click();
     await expect(page).toHaveURL(/\?b=2$/);
     await page.getByRole('link', { name: 'Làm bài (1 câu)' }).click();
-    await expect(page).toHaveURL(/\/app\/bai-tap\/lam\?/);
-    await page.getByRole('group', { name: 'Các đáp án' }).getByRole('button', { name: /Tag/ }).click();
+    await expect(page).toHaveURL(/\/app\/khoa-hoc\/K01\/S03\/hoc\?b=2&lam=1$/);
+    const dapAn = page.getByRole('group', { name: 'Các đáp án' });
+    await expect(dapAn).toBeVisible();
+    await kiem(page, info, 'bai-tap-nhung');
+    await dapAn.getByRole('button', { name: /Tag/ }).click();
     const nop = page.waitForResponse((r) => r.url().includes('/api/v1/bai-tap/ket-qua') && r.ok());
     await page.keyboard.press('Enter');
     await nop;
-    await page.goto('/app/khoa-hoc/K01/S03/hoc?b=2');
+    await expect(page).toHaveURL(/\/app\/khoa-hoc\/K01\/S03\/hoc\?b=2$/);
+    await expect(page.getByText(/^Vừa làm: đúng \d+ trên 1 câu\.$/)).toBeVisible();
     await expect(page.getByText('Đã làm xong').first()).toBeVisible();
     await expect(page.getByRole('button', { name: /^Tiếp:|^Xong bài$/ })).toBeVisible();
 

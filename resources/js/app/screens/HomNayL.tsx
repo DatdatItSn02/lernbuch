@@ -56,6 +56,8 @@ export function HomNayL() {
     const newNext = settings.newPerSession === 'all' ? (d.new_topic?.new ?? 0) : Math.min(settings.newPerSession, d.new_available);
     const on = soOnHomNay(d);
     const pct = d.goal === 0 ? 1 : Math.min(1, d.reviewed_today / d.goal);
+    // Lộ trình học đợt 5: có bài để học tiếp thì lộ trình là thẻ chính, ôn thẻ xuống dưới
+    const tiep = d.course?.next ?? null;
 
     return (
         <div data-hom-nay-l>
@@ -73,11 +75,38 @@ export function HomNayL() {
                     </div>
                 )}
 
+                {tiep && (
+                    <section
+                        aria-label={t('homNayL.loTrinh')}
+                        data-the-lo-trinh
+                        className={`bg-sheet p-5 shadow-raised md:col-start-2 md:mt-6 md:rounded-lg md:p-6 ${anh ? 'rounded-b-lg' : 'mt-5 rounded-lg'}`}
+                    >
+                        <p className="text-label font-semibold text-ink-2">{t('homNayL.loTrinhChuong', { ma: tiep.chapter })}</p>
+                        <p lang="de" className="mt-1 text-display font-bold break-words">
+                            {tiep.title_de}
+                        </p>
+                        {tiep.title_en && (
+                            <p lang="en" className="mt-1 text-ink-2 break-words">
+                                {tiep.title_en}
+                            </p>
+                        )}
+                        <Link
+                            to={`/khoa-hoc/${tiep.chapter}/${tiep.section}/hoc`}
+                            className="mt-5 flex min-h-13 w-full items-center justify-center rounded-md bg-tim px-5 text-title font-bold text-on-tim transition-colors duration-200 hover:bg-tim-strong"
+                        >
+                            {t('homNayL.hocTiep')}
+                        </Link>
+                        <Link to="/khoa-hoc" className="mt-3 inline-flex min-h-11 items-center text-label font-semibold text-ink underline underline-offset-2">
+                            {t('homNayL.xemLoTrinh')}
+                        </Link>
+                    </section>
+                )}
+
                 <section
-                    aria-label={t('homNayL.batDau')}
-                    className={`bg-sheet p-5 shadow-raised md:col-start-2 md:mt-6 md:rounded-lg md:p-6 ${anh ? 'rounded-b-lg' : 'mt-5 rounded-lg'}`}
+                    aria-label={tiep ? t('homNayL.onThe') : t('homNayL.batDau')}
+                    className={`bg-sheet p-5 md:col-start-2 md:rounded-lg md:p-6 ${tiep ? 'mt-5 rounded-lg border border-line' : `shadow-raised md:mt-6 ${anh ? 'rounded-b-lg' : 'mt-5 rounded-lg'}`}`}
                 >
-                    <TheChinh d={d} on={on} newNext={newNext} toi={toi} />
+                    <TheChinh d={d} on={on} newNext={newNext} toi={toi} phu={tiep !== null} />
                 </section>
 
                 <div className="mt-6 md:col-start-2">
@@ -103,8 +132,8 @@ export function HomNayL() {
                     <Link to="/thanh-tich" className="mt-4 inline-flex min-h-11 items-center text-label font-semibold text-ink underline underline-offset-2">
                         {t('homNayL.xemTienDo')}
                     </Link>
-                    {/* Đức–Anh đợt 3: lối vào khoá học theo chương */}
-                    {d.course && (
+                    {/* Đức–Anh đợt 3: lối vào khoá học theo chương (có bài học tiếp thì đã là thẻ chính ở trên) */}
+                    {d.course && !tiep && (
                         <Link
                             to={d.course.next ? `/khoa-hoc/${d.course.next.chapter}/${d.course.next.section}` : '/khoa-hoc'}
                             className="mt-4 ml-5 inline-flex min-h-11 items-center text-label font-semibold text-ink underline underline-offset-2"
@@ -118,7 +147,8 @@ export function HomNayL() {
     );
 }
 
-function TheChinh({ d, on, newNext, toi }: { d: HomNayData; on: number; newNext: number; toi: Parameters<typeof duongBatDau>[0] }) {
+/** Thẻ ôn thẻ: số thẻ, Bắt đầu học (chế độ gần nhất), đổi chế độ. phu: nằm dưới thẻ lộ trình, chữ nhỏ hơn, nút phụ. */
+function TheChinh({ d, on, newNext, toi, phu = false }: { d: HomNayData; on: number; newNext: number; toi: Parameters<typeof duongBatDau>[0]; phu?: boolean }) {
     const [mo, setMo] = useState(false);
     const nut = useRef<HTMLButtonElement>(null);
     const vung = useId();
@@ -149,7 +179,7 @@ function TheChinh({ d, on, newNext, toi }: { d: HomNayData; on: number; newNext:
 
     return (
         <>
-            <p className="text-display font-bold tabular-nums">{t('homNayL.soThe', { n: on + newNext })}</p>
+            <p className={`${phu ? 'text-title' : 'text-display'} font-bold tabular-nums`}>{t('homNayL.soThe', { n: on + newNext })}</p>
             <p className="mt-1 text-ink-2">
                 {t('homNayL.chiTiet', { on: t('homNay.theCanOn', { n: on }), moi: t('homNay.tuMoiN', { n: newNext }) })}
                 {d.new_topic && (
@@ -164,7 +194,11 @@ function TheChinh({ d, on, newNext, toi }: { d: HomNayData; on: number; newNext:
             </p>
             <Link
                 to={duongBatDau(toi)}
-                className="mt-5 flex min-h-13 w-full items-center justify-center rounded-md bg-tim px-5 text-title font-bold text-on-tim transition-colors duration-200 hover:bg-tim-strong"
+                className={
+                    phu
+                        ? 'mt-4 flex min-h-12 w-full items-center justify-center rounded-md border border-line-strong bg-sheet px-5 font-bold text-ink transition-colors duration-200 hover:bg-sunken'
+                        : 'mt-5 flex min-h-13 w-full items-center justify-center rounded-md bg-tim px-5 text-title font-bold text-on-tim transition-colors duration-200 hover:bg-tim-strong'
+                }
             >
                 {t('homNayL.batDau')}
             </Link>

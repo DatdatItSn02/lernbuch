@@ -1795,6 +1795,12 @@ export const vi = {
         cheDo: 'Chế độ: {ten}.',
         doiCheDo: 'Đổi chế độ',
         xemTienDo: 'Xem tiến độ',
+        // Lộ trình học đợt 5: thẻ Học tiếp của lộ trình
+        loTrinh: 'Lộ trình học',
+        loTrinhChuong: 'Lộ trình học · Chương {ma}',
+        hocTiep: 'Học tiếp',
+        xemLoTrinh: 'Xem lộ trình',
+        onThe: 'Ôn thẻ hôm nay',
     },
     anhNgay: {
         tieuDe: 'Ảnh hôm nay',
@@ -2113,6 +2119,7 @@ export const vi = {
         onSaiBai: 'Ôn {k} câu sai của bài',
         tuKiemChuaDat: 'Bài tự kiểm chưa đạt: đúng {x} trên {n}, cần {need}.',
         tuKiemDat: 'Bài tự kiểm đã đạt.',
+        vuaLam: 'Vừa làm: đúng {x} trên {n} câu.',
         canDatNgan: 'Cần đúng {need}/{n}',
         chuaDatNgan: 'Chưa đạt {x}/{n}',
         datNgan: 'Đạt {x}/{n}',
