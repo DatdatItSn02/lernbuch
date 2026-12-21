@@ -172,6 +172,9 @@ dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data 
 dat	pest	-	tests/Unit/FsrsTest.php	dòng thời gian theo ngày giờ with data set "dataset "múi giờ: 22:00 và 02:00 UTC ở Pacific/Auckland""
 dat	pest	-	tests/Unit/FsrsTest.php	doc: một cột null thì cả hai null; giá trị đọc ra được làm tròn và kẹp
 dat	pest	-	tests/Unit/FsrsTest.php	mức hay cách chấm ngoài khoảng thì báo lỗi
+dat	pest	-	tests/Unit/GiaGoiTest.php	giá mỗi tháng làm tròn tới nghìn; trọn đời null
+dat	pest	-	tests/Unit/GiaGoiTest.php	tiết kiệm so với kỳ ngắn nhất; lỗi: dưới 5%, kỳ ngắn nhất, một kỳ thì null
+dat	pest	-	tests/Unit/GiaGoiTest.php	năm điều; hai gói bằng nhau thì không có điều nào
 dat	pest	-	tests/Unit/LapLichTest.php	tính đúng như bảng ca thử chung with data set "dataset "mức 0, chấm Quên""
 dat	pest	-	tests/Unit/LapLichTest.php	tính đúng như bảng ca thử chung with data set "dataset "mức 0, chấm Khó""
 dat	pest	-	tests/Unit/LapLichTest.php	tính đúng như bảng ca thử chung with data set "dataset "mức 0, chấm Tốt""
@@ -851,6 +854,8 @@ dat	pest	-	tests/Feature/BanHangQuanTriTest.php	khớp giao dịch qua trang xem
 dat	pest	-	tests/Feature/BangGiaCongKhaiTest.php	200 ở hai tiếng kể cả khi công tắc trang công khai tắt; không cookie; tiếng lạ 404
 dat	pest	-	tests/Feature/BangGiaCongKhaiTest.php	bảng 12 hàng khớp Goi::bangSoSanh, cùng cách ghi số với màn Gói
 dat	pest	-	tests/Feature/BangGiaCongKhaiTest.php	bán tắt: không có giá, có câu sắp bán, không nút mua; bán mở: có giá, giá cũ gạch, nút vào app
+dat	pest	-	tests/Feature/BangGiaCongKhaiTest.php	ô giá có tiết kiệm và giá mỗi tháng; năm điều; bảng nằm trong details; ô tin cậy có số ngày hoàn
+dat	pest	-	tests/Feature/BangGiaCongKhaiTest.php	lỗi: chưa bán thì không có nút vào app hay tạo tài khoản, vẫn có ô tin cậy
 dat	pest	-	tests/Feature/BangGiaCongKhaiTest.php	người bán và link Bộ Công Thương chỉ hiện khi đã điền
 dat	pest	-	tests/Feature/BangGiaCongKhaiTest.php	có trong sitemap trang (khi công tắc bật), chân trang công khai và trang chủ có link
 dat	pest	-	tests/Feature/BangNguoiHocTest.php	mọi bảng có cột người học được xoá tài khoản xử lý (BANG_XOA, BANG_GIU hay xử lý riêng có lý do)
