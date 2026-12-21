@@ -1,11 +1,11 @@
 workflow: nhap-lernweb  job: nhap-lernweb  status: success
-commit: cfd6bed347b81ce429ae7eab1ac988023730199a  ref: main  run: 50708625538
+commit: cfd6bed347b81ce429ae7eab1ac988023730199a  ref: main  run: 50708704403
 
 
 ----- cuối log -----
-== app:nhap-lernweb doc (chay-thu, nháp: khong), bản 20261221010723-cfd6bed
-Gói doc: /home/lernbuch/lernbuch/shared/lernweb/lesen/lesen.json
-Đọc được: bai 100 · cap A1 20 · muc_tu 4.729 · muc_tu_co_dinh_nghia 591 · cau tfn 973 · cau_tu_vung 600 · cau choice 801 · cau order 100 · cau match 64 · cau gap 416 · cau open 100 · cap A2 34 · cap B1 39 · cap B2 7
-Nguồn: lernweb-lesen (sẽ tạo, quyền dùng allowed)
+== app:nhap-lernweb viet (chay-thu, nháp: khong), bản 20261221010723-cfd6bed
+Gói viet: /home/lernbuch/lernbuch/shared/lernweb/schreiben/Lernweb_Schreiben_A1-C2_v4.json
+Đọc được: bang_tieu_chi 16 · de 97 · de form 6 · cap A1 16 · de free 85 · cap A2 16 · cap B1 18 · cap B2 17 · cap C1 15 · de rewrite 6 · cap C2 15 · bo_dich 60 · cau_dich 3.000 · dap_an_dich 6.127 · de_luyen 90 · de_luyen A1 15 · phan_de_luyen 195 · de_luyen A2 15 · de_luyen B1 15 · de_luyen B2 15 · de_luyen C1 15 · de_luyen C2 15
+Nguồn: lernweb-schreiben (sẽ tạo, quyền dùng allowed)
 Chạy thử xong, chưa ghi gì. Thêm --ghi để ghi vào database.
 Sau khi chạy: /up của web thật trả 200
