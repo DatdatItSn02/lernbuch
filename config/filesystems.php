@@ -66,6 +66,15 @@ return [
             'throw' => false,
         ],
 
+        // Ảnh chụp thật cho thẻ từ: public/anh-tu nối vào shared/anh-tu trên máy chủ (docs/ke-hoach-anh-tu-vung.md)
+        'anh-tu' => [
+            'driver' => 'local',
+            'root' => public_path('anh-tu'),
+            'url' => '/anh-tu',
+            'visibility' => 'public',
+            'throw' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

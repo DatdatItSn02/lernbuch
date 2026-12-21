@@ -10,7 +10,7 @@ IN="$APP/incoming"
 
 mkdir -p "$APP/releases" "$APP/shared/storage/app/public" "$APP/shared/storage/logs" \
          "$APP/shared/storage/framework/cache" "$APP/shared/storage/framework/sessions" "$APP/shared/storage/framework/views" \
-         "$APP/shared/audio" "$APP/shared/anh-ngay"
+         "$APP/shared/audio" "$APP/shared/anh-ngay" "$APP/shared/anh-tu"
 
 php -r 'exit(version_compare(PHP_VERSION, "8.4.0", ">=") ? 0 : 1);' || {
   echo "Cần PHP 8.4 cho tài khoản alwaysdata (đang dùng $(php -r 'echo PHP_VERSION;'))"; exit 1; }
@@ -37,6 +37,8 @@ rm -rf "$REL/storage" && ln -s "$APP/shared/storage" "$REL/storage"
 mkdir -p "$REL/public" && ln -sfn "$APP/shared/audio" "$REL/public/audio"
 # Ảnh mỗi ngày (giao diện L, đợt 3): file ảnh tải lên ở quản trị, dùng chung cho mọi bản, web đọc ở /anh-ngay
 ln -sfn "$APP/shared/anh-ngay" "$REL/public/anh-ngay"
+# Ảnh chụp thật cho thẻ từ (lệnh app:nap-anh-tu), web đọc ở /anh-tu
+ln -sfn "$APP/shared/anh-tu" "$REL/public/anh-tu"
 
 echo "== Cập nhật .env (giữ APP_KEY cũ)"
 KEY=""

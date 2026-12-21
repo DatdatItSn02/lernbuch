@@ -1,0 +1,167 @@
+<?php
+
+namespace App\Console\Commands;
+
+use App\Support\AnhTu\KhoAnhTu;
+use App\Support\NoiDung;
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
+use RuntimeException;
+use Throwable;
+
+/**
+ * Gắn ảnh chụp thật (Wikimedia, CC0 hoặc phạm vi công cộng) cho thẻ từ hệ thống, từ một file JSON đã duyệt
+ * (docs/ke-hoach-anh-tu-vung.md). Mỗi mục: card_key, url (https hoặc đường dẫn tính từ gốc dự án), giay_phep; tuỳ chọn file_commons,
+ * tac_gia, trang. Thẻ đã có ảnh p-… thì bỏ qua, trừ --tai-lai. Một mục hỏng thì bỏ qua mục đó, làm tiếp. --thu: chỉ kiểm, không tải, không ghi.
+ * Không hiện nguồn cho người học: nguồn, giấy phép, tác giả nằm ở media_assets.text_content và content_sources (code wikimedia-commons).
+ */
+class NapAnhTu extends Command
+{
+    protected $signature = 'app:nap-anh-tu {file=database/data/anh-tu.json : File JSON, tính từ gốc dự án}
+        {--bo=vocab : Bộ thẻ (collection) của thẻ hệ thống}
+        {--tai-lai : Thẻ đã có ảnh thì vẫn tải và thay}
+        {--thu : Chỉ kiểm file và thẻ, không tải, không ghi}';
+
+    protected $description = 'Gắn ảnh chụp thật cho thẻ từ từ file JSON đã duyệt';
+
+    public const TEN_TRINH_GUI = 'Lernbuch/1.0 (+https://lernbuch.alwaysdata.net)';
+
+    public const MA_NGUON = 'wikimedia-commons';
+
+    public function handle(): int
+    {
+        $duong = (string) $this->argument('file');
+        $duong = str_starts_with($duong, '/') ? $duong : base_path($duong);
+        $ds = is_file($duong) ? json_decode((string) file_get_contents($duong), true) : null;
+
+        if (! is_array($ds) || ! array_is_list($ds)) {
+            $this->error("Không đọc được file hoặc file không phải một mảng JSON: {$duong}");
+
+            return self::FAILURE;
+        }
+
+        $dem = ['gan' => 0, 'co_roi' => 0, 'bo' => 0];
+        $bang = [];
+        $nguonId = $this->option('thu') ? null : self::nguon();
+
+        foreach ($ds as $i => $muc) {
+            $khoa = is_array($muc) && is_string($muc['card_key'] ?? null) ? $muc['card_key'] : "#{$i}";
+            $loi = self::kiem($muc);
+            $the = $loi === null ? $this->the($khoa) : null;
+            $loi ??= $the === null ? 'không có thẻ này' : null;
+
+            if ($loi !== null) {
+                $dem['bo']++;
+                $bang[] = [$khoa, 'bỏ qua', $loi];
+
+                continue;
+            }
+
+            if (str_starts_with((string) $the->image, KhoAnhTu::TIEN_TO) && ! $this->option('tai-lai')) {
+                $dem['co_roi']++;
+                $bang[] = [$khoa, 'đã có ảnh', (string) $the->image];
+
+                continue;
+            }
+
+            if ($this->option('thu')) {
+                $bang[] = [$khoa, 'sẽ gắn', (string) $the->front];
+
+                continue;
+            }
+
+            try {
+                $kq = KhoAnhTu::nhan(self::tai((string) $muc['url']), $nguonId, self::ghiChu($muc));
+                $cu = (string) $the->image;
+                DB::table('cards')->where('id', $the->id)->update(['image' => KhoAnhTu::TIEN_TO.$kq['ma'], 'image_quality' => 2, 'updated_at' => time()]);
+
+                if ($cu !== '' && $cu !== KhoAnhTu::TIEN_TO.$kq['ma']) {
+                    KhoAnhTu::donNeuThua($cu);
+                }
+
+                $dem['gan']++;
+                $bang[] = [$khoa, 'đã gắn', KhoAnhTu::TIEN_TO.$kq['ma']];
+            } catch (Throwable $e) {
+                $dem['bo']++;
+                $bang[] = [$khoa, 'bỏ qua', $e->getMessage()];
+            }
+        }
+
+        $this->table(['Thẻ', 'Kết quả', 'Ghi chú'], $bang);
+        $this->info(sprintf('%s %d, đã có ảnh %d, bỏ qua %d. Kho ảnh thẻ dùng %.1f trên %d MB.', $this->option('thu') ? 'Sẽ gắn' : 'Gắn',
+            $this->option('thu') ? count(array_filter($bang, fn ($d) => $d[1] === 'sẽ gắn')) : $dem['gan'], $dem['co_roi'], $dem['bo'],
+            KhoAnhTu::daDung() / 1048576, (int) config('anh_tu.tran_mb')));
+
+        return self::SUCCESS;
+    }
+
+    /** Lý do bỏ qua một mục, null khi dùng được. */
+    private static function kiem(mixed $m): ?string
+    {
+        if (! is_array($m)) {
+            return 'không phải một đối tượng';
+        }
+
+        if (! is_string($m['card_key'] ?? null) || preg_match('/^[A-Za-z0-9._-]{1,64}$/', $m['card_key']) !== 1) {
+            return 'thiếu hoặc sai card_key';
+        }
+
+        if (! is_string($m['url'] ?? null) || trim($m['url']) === '') {
+            return 'thiếu url';
+        }
+
+        if (! KhoAnhTu::giayPhepDuoc(is_string($m['giay_phep'] ?? null) ? $m['giay_phep'] : null)) {
+            return 'giấy phép không thuộc CC0 hay phạm vi công cộng';
+        }
+
+        return null;
+    }
+
+    private function the(string $khoa): ?\stdClass
+    {
+        return DB::table('cards')->where('lang', NoiDung::LANG)->where('collection', (string) $this->option('bo'))
+            ->whereNull('owner_user_id')->whereNull('deleted_at')->where('card_key', $khoa)->first(['id', 'front', 'image']);
+    }
+
+    private static function nguon(): int
+    {
+        $id = DB::table('content_sources')->where('code', self::MA_NGUON)->value('id');
+
+        return (int) ($id ?? DB::table('content_sources')->insertGetId([
+            'code' => self::MA_NGUON, 'name' => 'Wikimedia Commons', 'license' => 'CC0 / phạm vi công cộng', 'commercial_use' => 'allowed',
+            'url' => 'https://commons.wikimedia.org', 'notes' => 'Ảnh chụp cho thẻ từ, lệnh app:nap-anh-tu; từng ảnh ghi ở media_assets.text_content',
+            'created_at' => time(), 'updated_at' => time(),
+        ]));
+    }
+
+    /** @param array<string, mixed> $m */
+    private static function ghiChu(array $m): string
+    {
+        return implode(' | ', array_filter([
+            'Wikimedia Commons', $m['file_commons'] ?? null, $m['giay_phep'] ?? null, $m['tac_gia'] ?? null, $m['trang'] ?? null,
+        ], fn ($x) => is_string($x) && trim($x) !== ''));
+    }
+
+    private static function tai(string $url): string
+    {
+        if (preg_match('#^https?://#i', $url) === 1) {
+            // Wikimedia từ chối yêu cầu không ghi rõ tên trình gửi
+            $tl = Http::withUserAgent(self::TEN_TRINH_GUI)->timeout(30)->retry(2, 500, throw: false)->get($url);
+
+            if (! $tl->successful()) {
+                throw new RuntimeException("tải ảnh lỗi (HTTP {$tl->status()})");
+            }
+
+            return $tl->body();
+        }
+
+        $duong = base_path(ltrim($url, '/'));
+
+        if (! is_file($duong)) {
+            throw new RuntimeException("không có file {$url}");
+        }
+
+        return (string) file_get_contents($duong);
+    }
+}

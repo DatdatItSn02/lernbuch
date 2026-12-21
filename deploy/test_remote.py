@@ -134,6 +134,9 @@ class RemoteScriptsTest(unittest.TestCase):
         # Ảnh mỗi ngày cũng dùng chung: public/anh-ngay trỏ vào shared/anh-ngay
         self.assertTrue((self.app / "shared" / "anh-ngay").is_dir())
         self.assertEqual(Path(os.readlink(self.app / "releases" / name / "public" / "anh-ngay")), self.app / "shared" / "anh-ngay")
+        # Ảnh thẻ từ cũng dùng chung: public/anh-tu trỏ vào shared/anh-tu
+        self.assertTrue((self.app / "shared" / "anh-tu").is_dir())
+        self.assertEqual(Path(os.readlink(self.app / "releases" / name / "public" / "anh-tu")), self.app / "shared" / "anh-tu")
         con = sorted(p.name for p in (self.app / "releases").iterdir())
         # 2 bản mới nhất (ccccccc vừa chạy trước, bản mới) + bản tốt gần nhất (aaaaaaa); bbbbbbb bị xoá
         self.assertEqual(con, ["20260101000000-aaaaaaa", "20260103000000-ccccccc", name])

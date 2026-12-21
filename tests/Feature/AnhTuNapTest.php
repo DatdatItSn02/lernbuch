@@ -1,0 +1,140 @@
+<?php
+
+use App\Support\AnhTu\KhoAnhTu;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+
+// Ảnh chụp thật cho thẻ từ: lệnh app:nap-anh-tu (docs/ke-hoach-anh-tu-vung.md).
+
+beforeEach(function () {
+    Storage::fake(KhoAnhTu::O);
+    Http::preventStrayRequests();
+});
+
+function theAnhTu(string $khoa, array $doi = []): int
+{
+    return DB::table('cards')->insertGetId(['lang' => 'de', 'collection' => 'vocab', 'card_key' => $khoa, 'front' => 'der Hund',
+        'status' => 'published', 'created_at' => time(), ...$doi]);
+}
+
+function fileAnhTu(array $ds): string
+{
+    $duong = storage_path('framework/testing/anh-tu-'.Str::random(6).'.json');
+    @mkdir(dirname($duong), 0777, true);
+    file_put_contents($duong, json_encode($ds, JSON_UNESCAPED_UNICODE));
+
+    return $duong;
+}
+
+function mucAnhTu(array $doi = []): array
+{
+    return ['card_key' => 'lw-v-00001-1', 'url' => 'tests/fixtures/anh-ngay/rong-1920.jpg', 'giay_phep' => 'CC0',
+        'file_commons' => 'File:Dog.jpg', 'tac_gia' => 'Ai đó', 'trang' => 'https://commons.wikimedia.org/wiki/File:Dog.jpg', ...$doi];
+}
+
+it('gắn ảnh: thẻ có image p-…, image_quality 2, file trong kho, sổ media_assets có nguồn và ghi chú', function () {
+    $id = theAnhTu('lw-v-00001-1');
+
+    $this->artisan('app:nap-anh-tu', ['file' => fileAnhTu([mucAnhTu()])])->assertSuccessful()->expectsOutputToContain('Gắn 1, đã có ảnh 0, bỏ qua 0');
+
+    $the = DB::table('cards')->find($id);
+    $ma = KhoAnhTu::ma(file_get_contents(base_path('tests/fixtures/anh-ngay/rong-1920.jpg')));
+    expect($the->image)->toBe('p-'.$ma)->and((int) $the->image_quality)->toBe(2);
+    Storage::disk(KhoAnhTu::O)->assertExists("{$ma}.jpg");
+
+    $tep = DB::table('media_assets')->where('kind', 'image')->where('disk', 'anh-tu')->first();
+    expect($tep->path)->toBe("{$ma}.jpg")
+        ->and($tep->text_content)->toContain('File:Dog.jpg')->toContain('CC0')
+        ->and(DB::table('content_sources')->where('id', $tep->source_id)->value('code'))->toBe('wikimedia-commons');
+
+    if (KhoAnhTu::coGd()) {
+        expect(getimagesizefromstring(Storage::disk(KhoAnhTu::O)->get("{$ma}.jpg"))[0])->toBe(480);
+    }
+});
+
+it('chạy lại: thẻ đã có ảnh thì bỏ qua, không tải; --tai-lai thì thay ảnh và dọn file cũ không còn ai dùng', function () {
+    Http::fake([
+        'anh.example/a.jpg' => Http::response(file_get_contents(base_path('tests/fixtures/anh-ngay/rong-1920.jpg'))),
+        'anh.example/b.jpg' => Http::response(file_get_contents(base_path('tests/fixtures/anh-ngay/rong-2400.jpg'))),
+    ]);
+    $id = theAnhTu('lw-v-00001-1');
+    $this->artisan('app:nap-anh-tu', ['file' => fileAnhTu([mucAnhTu(['url' => 'https://anh.example/a.jpg'])])])->assertSuccessful();
+    $cu = DB::table('cards')->find($id)->image;
+
+    $file = fileAnhTu([mucAnhTu(['url' => 'https://anh.example/b.jpg'])]);
+    $this->artisan('app:nap-anh-tu', ['file' => $file])->assertSuccessful()->expectsOutputToContain('Gắn 0, đã có ảnh 1');
+    Http::assertSentCount(1);
+    expect(DB::table('cards')->find($id)->image)->toBe($cu);
+
+    $this->artisan('app:nap-anh-tu', ['file' => $file, '--tai-lai' => true])->assertSuccessful()->expectsOutputToContain('Gắn 1');
+    $moi = DB::table('cards')->find($id)->image;
+    expect($moi)->not->toBe($cu)->and(DB::table('media_assets')->where('kind', 'image')->count())->toBe(1);
+    Storage::disk(KhoAnhTu::O)->assertMissing(substr($cu, 2).'.jpg');
+    Storage::disk(KhoAnhTu::O)->assertExists(substr($moi, 2).'.jpg');
+});
+
+it('hai thẻ cùng một ảnh: một file, một dòng sổ', function () {
+    theAnhTu('lw-v-00001-1');
+    theAnhTu('lw-v-00002-1');
+
+    $this->artisan('app:nap-anh-tu', ['file' => fileAnhTu([mucAnhTu(), mucAnhTu(['card_key' => 'lw-v-00002-1'])])])->assertSuccessful()
+        ->expectsOutputToContain('Gắn 2');
+
+    expect(DB::table('cards')->whereIn('card_key', ['lw-v-00001-1', 'lw-v-00002-1'])->pluck('image')->unique()->count())->toBe(1)
+        ->and(DB::table('media_assets')->where('kind', 'image')->count())->toBe(1);
+});
+
+it('mục hỏng bị bỏ qua, mục khác vẫn vào, mã thoát 0: giấy phép buộc ghi tên, thẻ không có, 404, không phải ảnh, thẻ của người dùng, thẻ đã xoá', function () {
+    Http::fake(['anh.example/mat.jpg' => Http::response('không có', 404)]);
+    theAnhTu('k-404');
+    theAnhTu('k-chu');
+    theAnhTu('k-ok');
+    theAnhTu('k-rieng', ['owner_user_id' => 5]);
+    theAnhTu('k-xoa', ['deleted_at' => time()]);
+
+    $this->artisan('app:nap-anh-tu', ['file' => fileAnhTu([
+        mucAnhTu(['card_key' => 'k-ok', 'giay_phep' => 'CC BY-SA 4.0']),
+        mucAnhTu(['card_key' => 'k-khong-co']),
+        mucAnhTu(['card_key' => 'k-404', 'url' => 'https://anh.example/mat.jpg']),
+        mucAnhTu(['card_key' => 'k-chu', 'url' => 'tests/fixtures/anh-ngay/khong-phai-anh.jpg']),
+        mucAnhTu(['card_key' => 'k-rieng']),
+        mucAnhTu(['card_key' => 'k-xoa']),
+        'chuỗi',
+        mucAnhTu(['card_key' => 'k-ok', 'giay_phep' => 'Public domain']),
+    ])])->assertSuccessful()->expectsOutputToContain('Gắn 1, đã có ảnh 0, bỏ qua 7')
+        ->expectsOutputToContain('giấy phép không thuộc CC0')->expectsOutputToContain('HTTP 404')->expectsOutputToContain('Không phải ảnh JPEG');
+
+    expect(DB::table('cards')->where('card_key', 'k-ok')->value('image'))->toStartWith('p-')
+        ->and(DB::table('cards')->whereIn('card_key', ['k-404', 'k-chu', 'k-rieng', 'k-xoa'])->whereNotNull('image')->count())->toBe(0);
+});
+
+it('--thu: chỉ kiểm, không tải, không ghi gì', function () {
+    theAnhTu('lw-v-00001-1');
+
+    $this->artisan('app:nap-anh-tu', ['file' => fileAnhTu([mucAnhTu(['url' => 'https://anh.example/a.jpg'])]), '--thu' => true])
+        ->assertSuccessful()->expectsOutputToContain('Sẽ gắn 1');
+
+    Http::assertNothingSent();
+    expect(DB::table('cards')->where('card_key', 'lw-v-00001-1')->value('image'))->toBeNull()
+        ->and(DB::table('media_assets')->count())->toBe(0)->and(DB::table('content_sources')->where('code', 'wikimedia-commons')->exists())->toBeFalse();
+});
+
+it('vượt trần kho thì bỏ qua mục đó, không để lại file', function () {
+    config(['anh_tu.tran_mb' => 0]);
+    theAnhTu('lw-v-00001-1');
+
+    $this->artisan('app:nap-anh-tu', ['file' => fileAnhTu([mucAnhTu()])])->assertSuccessful()->expectsOutputToContain('Vượt trần');
+
+    expect(Storage::disk(KhoAnhTu::O)->allFiles())->toBe([])->and(DB::table('cards')->where('card_key', 'lw-v-00001-1')->value('image'))->toBeNull();
+});
+
+it('file không đọc được thì mã thoát 1', function () {
+    $this->artisan('app:nap-anh-tu', ['file' => 'khong/co.json'])->assertFailed();
+});
+
+it('url ảnh của thẻ: p-… ra /anh-tu/<mã>.jpg, mã OpenMoji thì null', function () {
+    expect(KhoAnhTu::url('p-abc'))->toBe(Storage::disk(KhoAnhTu::O)->url('abc.jpg'))->and(KhoAnhTu::url('1F436'))->toBeNull()
+        ->and(config('filesystems.disks.anh-tu.url'))->toBe('/anh-tu');
+});
