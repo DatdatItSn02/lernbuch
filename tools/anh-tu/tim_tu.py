@@ -131,17 +131,20 @@ def tim_wikidata(tu: dict) -> list[dict]:
     return ra
 
 
-# Lượt 2 (người dùng 21/12 chọn chỉ Wikimedia, chỉ ảnh không cần ghi tên): ưu tiên ảnh gốc Unsplash, Pexels trên Commons
-# (CC0 thời đó) và ảnh gắn CC0 (P275=Q6938433), rồi mới tới tìm thường lọc CC0/phạm vi công cộng.
+# Lượt 3 (người dùng 21/12: ảnh có tính nghệ thuật, nghĩa rõ): chỉ Wikimedia, chỉ CC0 / phạm vi công cộng; ưu tiên ảnh gốc
+# Unsplash, Pexels trên Commons (ảnh stock có bố cục, ánh sáng đẹp), mỗi cách lấy tới 2 ảnh; tìm thường chỉ khi còn thiếu.
 CACH_TIM = ('{q} insource:"unsplash.com" filetype:bitmap', '{q} insource:"pexels.com" filetype:bitmap',
             '{q} filetype:bitmap haswbstatement:P275=Q6938433', '"{q}" filetype:bitmap')
+MOI_CACH, TOI_DA = 2, 6
 
 
 def tim_commons(tu: dict) -> list[dict]:
     ra, da_co = [], set()
     q = nghia(tu["en"])[0] if nghia(tu["en"]) else tu["en"]
-    for cach in CACH_TIM:
-        kq = lay(COMMONS, {"action": "query", "generator": "search", "gsrnamespace": 6, "gsrlimit": 15,
+    for j, cach in enumerate(CACH_TIM):
+        if j == len(CACH_TIM) - 1 and len(ra) >= 2:
+            break
+        kq = lay(COMMONS, {"action": "query", "generator": "search", "gsrnamespace": 6, "gsrlimit": 20,
                            "gsrsearch": cach.format(q=q), "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata",
                            "iiurlwidth": 480, "format": "json", "formatversion": 2})
         trang = sorted(kq.get("query", {}).get("pages", []), key=lambda p: p.get("index", 0))
@@ -156,9 +159,9 @@ def tim_commons(tu: dict) -> list[dict]:
             ra.append(u)
             da_co.add(tr["title"])
             so += 1
-            if so >= 1 or len(ra) >= 4:
+            if so >= MOI_CACH or len(ra) >= TOI_DA:
                 break
-        if len(ra) >= 4:
+        if len(ra) >= TOI_DA:
             break
         time.sleep(0.2)
     return ra
@@ -193,7 +196,7 @@ def tai_anh(url: str) -> Image.Image | None:
 
 
 def ve_to(ds: list[dict], duong: Path, font: ImageFont.ImageFont, font_nho: ImageFont.ImageFont) -> None:
-    O, H, NHAN, SO_O = 260, 200, 300, 5
+    O, H, NHAN, SO_O = 260, 200, 300, 7
     to = Image.new("RGB", (NHAN + O * SO_O, H * len(ds)), "white")
     ve = ImageDraw.Draw(to)
     for h, tu in enumerate(ds):
