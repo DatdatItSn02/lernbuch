@@ -20,7 +20,7 @@ function tranTrangChu(int $so): void
     DB::table('settings')->upsert([['name' => TranDangKy::TEN, 'value' => json_encode($so), 'is_secret' => 0, 'updated_at' => time()]], ['name'], ['value']);
 }
 
-it('hai tiếng: câu chính, năm điểm, dòng beta, link pháp lý và dòng "Bản …"', function (string $tieng, array $chu) {
+it('hai tiếng: câu chính, câu giới thiệu, dòng beta, link pháp lý và dòng "Bản …"', function (string $tieng, array $chu) {
     config(['app.release' => '20261204000000-abc1234']);
     $r = $this->withUnencryptedCookie('ngon_ngu', $tieng)->get('/')->assertOk();
 
@@ -33,8 +33,8 @@ it('hai tiếng: câu chính, năm điểm, dòng beta, link pháp lý và dòng
         ->assertSee('<meta name="description"', false)->assertSee('property="og:title"', false)
         ->assertDontSee('đang xây dựng')->assertDontSee('under construction');
 })->with([
-    'vi' => ['vi', ['Học tiếng Đức từ A1 đến B2', 'lịch ôn tự điều chỉnh', 'Học được khi mất mạng', 'Bản beta: miễn phí']],
-    'en' => ['en', ['Learn German from A1 to B2', 'adapts to your memory', 'Works offline', 'Beta: free, with every feature open']],
+    'vi' => ['vi', ['Sáng mai ở Đức, bạn sẽ nói gì?', 'từ đã học tự quay lại đúng lúc bạn sắp quên', 'Bản beta: miễn phí']],
+    'en' => ['en', ['Tomorrow morning in Germany, what will you say?', 'come back just before you forget them', 'Beta: free, with every feature open']],
 ]);
 
 it('đăng nhập bật, còn chỗ: nút Tạo tài khoản và Đăng nhập, không có Xem thử', function () {
@@ -76,7 +76,7 @@ it('số liệu đếm từ database (chỉ nội dung đã xuất bản, không
     $bai = DB::table('grammar_lessons')->whereNull('deleted_at')->where('status', 'published')->count();
     $cau = DB::table('exercises')->whereNull('deleted_at')->where('status', 'published')->count();
 
-    expect(TrangChu::soLieu())->toBe(['the' => $the, 'bai' => $bai, 'cau' => $cau])
+    expect(TrangChu::soLieu())->toMatchArray(['the' => $the, 'bai' => $bai, 'cau' => $cau])
         ->and(Cache::has(TrangChu::KHOA_NHO))->toBeTrue();
 
     // Nội dung đổi trong giờ nhớ đệm: trang chưa đổi số; hết nhớ đệm thì đổi
@@ -85,9 +85,9 @@ it('số liệu đếm từ database (chỉ nội dung đã xuất bản, không
     Cache::forget(TrangChu::KHOA_NHO);
     expect(TrangChu::soLieu()['bai'])->toBe(0);
 
+    // Đợt 15: số thẻ nằm trong câu của khối "từ trong tấm ảnh", viết theo tiếng
     $this->withUnencryptedCookie('ngon_ngu', 'en')->get('/')
-        ->assertSee('grammar lessons</dt><dd class="text-headline font-bold">0</dd>', false)
-        ->assertSee('flashcards</dt><dd class="text-headline font-bold">'.number_format($the, 0, ',', ',').'</dd>', false);
+        ->assertSee('Lernbuch has <span data-dem="'.$the.'">'.number_format($the, 0, ',', ',').'</span> cards like these.', false);
 });
 
 it('robots.txt do máy chủ dựng: cho dò trang công khai, chặn /admin, /api, /app; dòng Sitemap chỉ khi công tắc bật', function () {
@@ -105,13 +105,13 @@ it('robots.txt do máy chủ dựng: cho dò trang công khai, chặn /admin, /a
 
 it('trang chủ theo tiếng: /vi, /en đúng tiếng dù cookie khác; canonical, hreflang, x-default; link đổi tiếng thay cho form', function () {
     $vi = $this->withUnencryptedCookie('ngon_ngu', 'en')->get('/vi')->assertOk()
-        ->assertSee('Học tiếng Đức từ A1 đến B2')->assertSee('<html lang="vi"', false)
+        ->assertSee('Sáng mai ở Đức, bạn sẽ nói gì?')->assertSee('<html lang="vi"', false)
         ->assertSee('<link rel="canonical" href="'.url('/vi').'">', false)
         ->assertSee('hreflang="en" href="'.url('/en').'"', false)->assertSee('hreflang="x-default" href="'.url('/').'"', false)
         ->assertSee('href="'.url('/en').'" lang="en"', false)->assertDontSee('action="'.route('ngon-ngu').'"', false);
     expect($vi->getCookie('ngon_ngu', false)?->getValue())->toBe('vi');
 
-    $this->withUnencryptedCookie('ngon_ngu', 'vi')->get('/en')->assertOk()->assertSee('Learn German from A1 to B2')
+    $this->withUnencryptedCookie('ngon_ngu', 'vi')->get('/en')->assertOk()->assertSee('Tomorrow morning in Germany, what will you say?')
         ->assertSee('<link rel="canonical" href="'.url('/en').'">', false);
 
     // Trang "/" giữ form POST đổi tiếng, canonical là "/"
@@ -124,7 +124,7 @@ it('trang chủ theo tiếng: /vi, /en đúng tiếng dù cookie khác; canonica
 
 it('trang chủ theo tiếng: người học đã đăng nhập không bị đổi cookie, không đổi ui_locale', function () {
     $u = User::factory()->create(['ui_locale' => 'en']);
-    $r = $this->actingAs($u)->withUnencryptedCookie('ngon_ngu', 'en')->get('/vi')->assertOk()->assertSee('Học tiếng Đức từ A1 đến B2');
+    $r = $this->actingAs($u)->withUnencryptedCookie('ngon_ngu', 'en')->get('/vi')->assertOk()->assertSee('Sáng mai ở Đức, bạn sẽ nói gì?');
 
     expect($r->getCookie('ngon_ngu', false))->toBeNull()->and($u->fresh()->ui_locale)->toBe('en');
 });

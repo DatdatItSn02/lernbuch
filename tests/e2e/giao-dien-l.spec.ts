@@ -153,6 +153,7 @@ for (const theme of ['light', 'dark'] as const) {
 
 test('trang chủ và trang đăng nhập ở giao diện L: không tràn ngang, đạt WCAG 2.2 AA', async ({ browser, page }, info) => {
     await batL(page);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     await kiemMan(page, 'trang-chu');
     await chupDu(page, info, 'l-trang-chu-sang');
@@ -244,17 +245,22 @@ for (const theme of ['light', 'dark'] as const) {
 
 test('trang chủ L: tiêu đề mới, không tràn ngang ở 320px, nút chính màu nhấn khác nút trên thanh nổi', async ({ page }) => {
     await batL(page);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('data-skin', 'l');
     await expect(page.locator('h1')).toHaveText('Sáng mai ở Đức, bạn sẽ nói gì?');
 
+    // Đợt 15: nút vào app trên menu chỉ có nền khi menu đã nổi (cuộn xuống)
+    await page.evaluate(() => window.scrollTo(0, 400));
+    await expect(page.locator('html')).toHaveAttribute('data-cuon', '');
     const [chinh, thanh] = await page.evaluate(() => {
         const nen = (e: Element | null) => (e ? getComputedStyle(e).backgroundColor : '');
-        return [nen(document.querySelector('header .mt-7 a')), nen(document.querySelector('header nav a.bg-tim'))];
+        return [nen(document.querySelector('.lb-tc-dau .lb-tc-nut-chinh')), nen(document.querySelector('.lb-tc-menu .lb-tc-vao'))];
     });
     expect(chinh).not.toBe('');
-    expect(thanh).not.toBe('');
+    expect(thanh).not.toBe('rgba(0, 0, 0, 0)');
     expect(chinh).not.toBe(thanh);
+    await page.evaluate(() => window.scrollTo(0, 0));
 
     await page.setViewportSize({ width: 320, height: 720 });
     await kiemMan(page, 'trang-chu-320');
@@ -263,6 +269,7 @@ test('trang chủ L: tiêu đề mới, không tràn ngang ở 320px, nút chín
 // Đợt 3 (docs/viec-giao-dien-l-dot-3.md): ảnh mỗi ngày làm ảnh nền trang chủ L (web-checks.sh nạp hai ảnh mẫu đang bật)
 test('trang chủ L: ảnh của ngày tải được, có danh sách từ tiếng Đức, đạt WCAG, không tràn ở 320px', async ({ page }) => {
     await batL(page);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     const anh = page.locator('header img[srcset]').first();
     await expect(anh).toBeVisible();
@@ -692,4 +699,100 @@ test('đợt 12: Ngữ pháp, Nghe, Chủ đề ở 320px: đạt WCAG, không t
     await page.goto('/app/chu-de');
     await expect(page.locator('main h1')).toBeAttached();
     await kiemMan(page, 'chu-de-320-dot-12');
+});
+
+// Đợt 15 (docs/viec-giao-dien-l-dot-15.md, mục 3.7 và 6): trang giới thiệu có menu nổi khi cuộn, hiện dần, số đếm lên, thẻ lật
+test.describe('trang chủ L, đợt 15', () => {
+    test.use({ storageState: { cookies: [], origins: [] } });
+
+    test('menu nằm trên ảnh rồi nổi lên khi cuộn; phần tử hiện dần khi cuộn tới; số đếm lên đúng số thật', async ({ page }) => {
+        await page.emulateMedia({ reducedMotion: 'no-preference' });
+        await page.goto('/');
+        const html = page.locator('html');
+        await expect(html).toHaveClass(/\bjs\b/);
+        await expect(html).not.toHaveAttribute('data-cuon', '');
+        expect(await page.locator('.lb-tc-thanh').evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgba(0, 0, 0, 0)');
+        expect(await page.locator('.lb-tc-thanh').evaluate((e) => e.getBoundingClientRect().height)).toBeLessThanOrEqual(58);
+
+        await page.mouse.wheel(0, 300);
+        await expect(html).toHaveAttribute('data-cuon', '');
+        await expect.poll(() => page.locator('.lb-tc-thanh').evaluate((e) => getComputedStyle(e).backgroundColor)).not.toBe('rgba(0, 0, 0, 0)');
+
+        // Khối từ: chưa tới thì mờ, cuộn tới thì hiện; số thẻ đếm xong bằng số thật
+        const chu = page.locator('.lb-tc-tu-chu');
+        const so = chu.locator('[data-dem]');
+        const that = Number(await so.getAttribute('data-dem'));
+        await chu.scrollIntoViewIfNeeded();
+        await expect.poll(() => chu.evaluate((e) => Number(getComputedStyle(e).opacity)), { timeout: 5000 }).toBe(1);
+        const vi = (await html.getAttribute('lang'))?.startsWith('vi');
+        await expect(so).toHaveText(new Intl.NumberFormat(vi ? 'de-DE' : 'en-US').format(that), { timeout: 5000 });
+
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await expect(html).not.toHaveAttribute('data-cuon', '');
+
+        // Cuộn hết trang: không còn phần tử nào mờ
+        for (let y = 0; y < 12; y++) {
+            await page.mouse.wheel(0, 700);
+            await page.waitForTimeout(120);
+        }
+        await page.waitForTimeout(1500);
+        expect(await page.evaluate(() => [...document.querySelectorAll('[data-hien]')].filter((e) => getComputedStyle(e).opacity !== '1').length)).toBe(0);
+    });
+
+    test('giảm chuyển động: nội dung hiện sẵn, chữ không chạy, ảnh không trôi; thẻ lật bằng bàn phím, dải nhịp đổi màu', async ({ page }) => {
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await page.goto('/');
+        const dap = page.locator('[data-dap]');
+        const dau = await dap.textContent();
+        await page.waitForTimeout(3500);
+        await expect(dap).toHaveText(dau ?? '');
+        expect(await page.locator('.lb-tc-tu-chu').evaluate((e) => getComputedStyle(e).opacity)).toBe('1');
+        await page.mouse.wheel(0, 300);
+        await page.waitForTimeout(300);
+        expect(await page.locator('.lb-tc-dau > img').evaluate((e) => getComputedStyle(e).translate)).toBe('none');
+
+        const the = page.locator('.lb-tc-the').first();
+        const o = the.locator('input');
+        await o.focus();
+        await page.keyboard.press('Space');
+        await expect(o).toBeChecked();
+        await expect.poll(() => page.locator('.lb-tc-nhip li').nth(3).evaluate((e) => getComputedStyle(e, '::before').backgroundColor)).not.toBe(
+            await page.locator('.lb-tc-nhip ol').evaluate((e) => getComputedStyle(e, '::before').backgroundColor),
+        );
+        await kiemMan(page, 'trang-chu-dot-15');
+    });
+
+    test('không giảm chuyển động: câu trả lời tiếng Đức đổi sau vài giây; nút Chương sau cuộn dải chương', async ({ page }) => {
+        await page.emulateMedia({ reducedMotion: 'no-preference' });
+        await page.setViewportSize({ width: 1280, height: 800 });
+        await page.goto('/');
+        const dap = page.locator('[data-dap]');
+        const dau = await dap.textContent();
+        await expect.poll(() => dap.textContent(), { timeout: 6000 }).not.toBe(dau);
+
+        const dai = page.locator('.lb-tc-dai');
+        if ((await dai.count()) === 0) return;
+        await dai.scrollIntoViewIfNeeded();
+        const sau = page.locator('[data-cuon-dai="1"]');
+        if (!(await sau.isVisible())) return;
+        const x0 = await dai.evaluate((e) => e.scrollLeft);
+        const coCuon = await dai.evaluate((e) => e.scrollWidth > e.clientWidth);
+        await sau.click();
+        if (coCuon) await expect.poll(() => dai.evaluate((e) => e.scrollLeft)).toBeGreaterThan(x0);
+    });
+
+    for (const [rong, cao] of [
+        [1440, 900],
+        [390, 844],
+        [320, 640],
+    ] as const) {
+        test(`ảnh chụp và WCAG ở ${rong}px (giảm chuyển động)`, async ({ page }, info) => {
+            await page.emulateMedia({ reducedMotion: 'reduce' });
+            await page.setViewportSize({ width: rong, height: cao });
+            await page.goto('/');
+            await expect(page.locator('.lb-tc-the').first()).toBeVisible();
+            await kiemMan(page, `trang-chu-${rong}`);
+            await chupDu(page, info, `l-trang-chu-dot-15-${rong}`);
+        });
+    }
 });

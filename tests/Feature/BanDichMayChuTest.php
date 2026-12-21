@@ -85,7 +85,7 @@ it('trang chủ, đăng nhập, đăng ký, quên mật khẩu hiện tiếng An
         ->assertSee('aria-current="true"', false)
         ->assertSee('Tiếng Việt');
 })->with([
-    ['/', 'Learn German from A1 to B2'],
+    ['/', 'Tomorrow morning in Germany, what will you say?'],
     ['/dang-nhap', 'Keep me signed in on this device'],
     ['/dang-ky', 'Create an account'],
     ['/quen-mat-khau', 'Send reset link'],

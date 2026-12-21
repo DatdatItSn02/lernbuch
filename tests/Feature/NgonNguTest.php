@@ -111,7 +111,7 @@ it('khách chưa chọn: tiếng Anh dù trình duyệt để tiếng Việt hay
     $this->withHeader('Accept-Language', $trinhDuyet)->get('/')->assertOk()
         ->assertSee('<html lang="en"', false)
         ->assertCookie('ngon_ngu', 'en', false)
-        ->assertSee('Learn German from A1 to B2');
+        ->assertSee('Tomorrow morning in Germany, what will you say?');
 })->with(['vi-VN,vi;q=0.9', 'de-DE,de;q=0.9']);
 
 it('khách có cookie: theo cookie, không ghi lại cookie; cookie lạ bị bỏ qua và ghi lại tiếng mặc định', function () {

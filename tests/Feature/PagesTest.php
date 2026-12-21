@@ -11,8 +11,8 @@ it('trả 200 ở /up', function () {
 it('trang chủ hiện chữ tiếng Việt có dấu đúng', function () {
     $this->withUnencryptedCookie('ngon_ngu', 'vi')->get('/')
         ->assertOk()
-        ->assertSee('Học tiếng Đức từ A1 đến B2')
-        ->assertSee('Học được khi mất mạng; tiến độ tự gửi khi có mạng lại.');
+        ->assertSee('Sáng mai ở Đức, bạn sẽ nói gì?')
+        ->assertSee('Từ bạn vừa lật sẽ tự quay lại, mỗi lần một thưa hơn.');
 });
 
 it('mở được khung app học, cả đường dẫn con, khi đã đăng nhập và xác minh email', function () {
