@@ -191,6 +191,16 @@ it('chạy lại: không tạo, không sửa; sửa một câu thì đúng một
         ->and($bc['ghi']['bo']['sua'])->toBe(1);
 });
 
+it('câu dịch lw:TR-… của gói viet không bị đếm là câu khoá học không còn trong file', function () {
+    nhapGoiLw(['--ghi' => true]);
+    $mau = (array) DB::table('exercises')->where('sig', 'like', 'lw:%')->first();
+    DB::table('exercises')->insert([...array_diff_key($mau, ['id' => 0]), 'sig' => 'lw:TR-A1-01-01']);
+
+    $bc = nhapGoiLw(['--ghi' => true]);
+    expect(collect($bc['canh_bao'])->contains(fn ($c) => str_contains($c, 'câu lw:')))->toBeFalse()
+        ->and(DB::table('exercises')->where('sig', 'lw:TR-A1-01-01')->exists())->toBeTrue();
+});
+
 it('--ban-nhap ghi nháp; chạy lại không --ban-nhap thì xuất bản; nội dung đã xuất bản không bị kéo về nháp', function () {
     nhapGoiLw(['--ghi' => true, '--ban-nhap' => true]);
     expect(DB::table('course_chapters')->where('code', 'K01')->value('status'))->toBe('draft')

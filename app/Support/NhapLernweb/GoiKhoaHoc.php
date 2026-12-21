@@ -626,7 +626,8 @@ final class GoiKhoaHoc
     private function baoKhongConTrongFile(array $sig, array $maKhoi): void
     {
         $sigCo = array_flip($sig);
-        $cauThua = DB::table('exercises')->where('sig', 'like', 'lw:%')->whereNull('deleted_at')->pluck('sig')
+        // Câu dịch lw:TR-… thuộc gói viet (gói đó tự đếm), không phải câu của khoá học
+        $cauThua = DB::table('exercises')->where('sig', 'like', 'lw:%')->where('sig', 'not like', 'lw:TR-%')->whereNull('deleted_at')->pluck('sig')
             ->filter(fn ($s) => ! isset($sigCo[$s]))->count();
         $slugCo = array_flip(array_map(fn (string $m) => 'lw-'.strtolower(str_replace('.', '-', $m)), $maKhoi));
         $boThua = DB::table('exercise_sets')->where('section', 'course')->where('slug', 'like', 'lw-%')->whereNull('deleted_at')->pluck('slug')
