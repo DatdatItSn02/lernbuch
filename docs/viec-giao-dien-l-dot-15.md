@@ -193,9 +193,9 @@ Một file `resources/js/trang-chu.ts` (khoảng 90 dòng, chép từ bản mẫ
 - [x] Đầu lượt: `git fetch`, cập nhật theo `main`, đọc `docs/phoi-hop.md`, ghi file đang giữ: `resources/views/trang-chu-l.blade.php`, `app/Support/TrangChu.php`, `resources/css/app.css` (khối `lb-tc-`), `resources/js/trang-chu.ts` (mới), `vite.config.*` (một dòng), `tests/Feature/TrangChuLTest.php`, `tests/e2e/trang-chu.spec.ts`, `lang/en.json` (chỉ thêm).
 - [x] `TrangChu::soLieu()` và test số liệu.
 - [x] Blade và CSS theo mục 3 (kể cả 3.7), câu chữ mục 4, script mục 5.
-- [ ] Test mục 6; đẩy nhánh; CI xanh.
+- [x] Test mục 6; đẩy nhánh; CI xanh (21/12, `8d77f9e`).
 - [ ] Người dùng đồng ý thì đưa lên `main`, chờ deploy, mở web thật xem ở điện thoại và máy tính.
-- [ ] Tài liệu: dòng "Trang chủ" trong `DESIGN.md` (mục Giao diện L), `docs/viec-giao-dien-l.md` dòng 15, `docs/phoi-hop.md` (nhả file), `docs/huong-dan-lam-viec.md` ("Có thêm từ đợt 15").
+- [x] Tài liệu: dòng "Trang chủ" trong `DESIGN.md` (mục Giao diện L), `docs/viec-giao-dien-l.md` dòng 15, `docs/phoi-hop.md` (nhả file), `docs/huong-dan-lam-viec.md` ("Có thêm từ đợt 15").
 
 ## 8. Ghi chú khi làm
 
