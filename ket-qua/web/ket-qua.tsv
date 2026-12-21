@@ -1020,12 +1020,6 @@ dat	vitest	-	resources/js/app/screens/Tuan9.test.tsx	Cài đặt → Học khi m
 dat	vitest	-	resources/js/app/screens/Tuan9.test.tsx	Cài đặt → Học khi mất mạng (mục 14) › dòng chờ gửi chỉ hiện khi có việc chờ; Gửi ngay gửi cả kết quả bài tập và thay đổi
 dat	vitest	-	resources/js/app/screens/Tuan9.test.tsx	Cài đặt → Học khi mất mạng (mục 14) › không có việc chờ thì không có dòng chờ gửi
 dat	vitest	-	resources/js/app/screens/Tuan9.test.tsx	Cài đặt → Học khi mất mạng (mục 14) › khách xem thử không có phần này
-dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › bấm nghe đọc đủ các dòng, mỗi người một giọng; nút thành Dừng; đọc xong về như cũ
-dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › bấm Dừng thì ngắt giọng
-dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › máy không có giọng tiếng Đức: báo
-dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › YouTube: trước khi bấm tải không có iframe, chỉ có câu báo; bấm tải thì có iframe youtube-nocookie, không referrerpolicy
-dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › file có mốc: audio ẩn, không điều khiển; không có mốc: hiện điều khiển; gỡ thì báo null
-dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › đợt 7b: bài giọng máy có mốc: không có audio, có dòng giọng máy, đưa máy phát; không mốc (nghe hiểu): có nút nghe lời thoại
 dat	vitest	-	resources/js/app/components/ai/AiTrongApp.test.tsx	Tra từ AI › từ điển không có từ: khối "chưa có" và nút hỏi AI; kết quả có mạo từ, dạng, nghĩa
 dat	vitest	-	resources/js/app/components/ai/AiTrongApp.test.tsx	Tra từ AI › có kết quả thì không có khối AI; AI chưa mở thì cũng không có
 dat	vitest	-	resources/js/app/components/ai/AiTrongApp.test.tsx	Tra từ AI › AI chưa mở: từ không có chỉ báo không có kết quả
@@ -1071,6 +1065,25 @@ dat	vitest	-	resources/js/app/components/ai/OHoiAi.test.tsx	Ô hỏi AI › bộ
 dat	vitest	-	resources/js/app/components/ai/OHoiAi.test.tsx	Ô hỏi AI › dán quá dài: báo, nút gửi tắt, không gửi; không chặn dán
 dat	vitest	-	resources/js/app/components/ai/OHoiAi.test.tsx	Ô hỏi AI › ô trống, toàn số và ký hiệu: báo ngay, không gửi; gõ lại thì hết báo
 dat	vitest	-	resources/js/app/components/ai/OHoiAi.test.tsx	Ô hỏi AI › Ctrl+Enter gửi ở ô nhiều dòng; đúng giới hạn thì gửi được
+dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › bấm nghe đọc đủ các dòng, mỗi người một giọng; nút thành Dừng; đọc xong về như cũ
+dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › bấm Dừng thì ngắt giọng
+dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › máy không có giọng tiếng Đức: báo
+dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › YouTube: trước khi bấm tải không có iframe, chỉ có câu báo; bấm tải thì có iframe youtube-nocookie, không referrerpolicy
+dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › file có mốc: audio ẩn, không điều khiển; không có mốc: hiện điều khiển; gỡ thì báo null
+dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › đợt 7b: bài giọng máy có mốc: không có audio, có dòng giọng máy, đưa máy phát; không mốc (nghe hiểu): có nút nghe lời thoại
+dat	vitest	-	resources/js/app/screens/de/DanhSachDe.test.tsx	Đề luyện: danh sách › dòng phụ bốn dạng; link tới đề; lọc cấp
+dat	vitest	-	resources/js/app/screens/de/DanhSachDe.test.tsx	Đề luyện: danh sách › chưa có đề nào: câu báo
+dat	vitest	-	resources/js/app/screens/de/DanhSachDe.test.tsx	Đề luyện: danh sách › trang Bài tập có ô Đề luyện
+dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › chưa làm: các phần, điểm tối đa, nút Bắt đầu; 403 hiện câu của máy chủ
+dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › khách xem thử: không có nút Bắt đầu
+dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › bắt đầu → đang làm: đồng hồ, link phần có đủ tham số, phần đã nộp không có link; còn 5 phút; nộp hỏi lại; kết quả
+dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › hết giờ: tải lại lượt, máy chủ đã chốt thì sang kết quả
+dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › xem lượt cũ; Làm lại đề gọi bắt đầu
+dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › đề không có (404) hay mã sai: trang không thấy
+dat	vitest	-	resources/js/app/screens/de/DeLuyenChungChi.test.tsx	Đề luyện theo chứng chỉ › A1: thang và không ngưỡng ở đầu đề; kết quả thô, quy đổi, dòng luyện tập, không có Đạt hay Chưa đạt; lượt không kết luận
+dat	vitest	-	resources/js/app/screens/de/DeLuyenChungChi.test.tsx	Đề luyện theo chứng chỉ › B1: đạt từ 60/100; chưa đạt hiện kèm ngưỡng quy đổi
+dat	vitest	-	resources/js/app/screens/de/DeLuyenChungChi.test.tsx	Đề luyện theo chứng chỉ › đề cũ không có scoring: giữ câu cũ, không có dòng quy đổi
+dat	vitest	-	resources/js/app/screens/de/DeLuyenChungChi.test.tsx	Đề luyện theo chứng chỉ › dòng phụ danh sách: passed null thì không có kết luận
 dat	vitest	-	resources/js/app/screens/doc/BaiDoc.test.tsx	Bài đọc: một bài › đầu bài, các đoạn bấm được chữ để tra, nguồn; truyện không có link bài gốc
 dat	vitest	-	resources/js/app/screens/doc/BaiDoc.test.tsx	Bài đọc: một bài › tin có link bài gốc mở trang khác, đủ thuộc tính
 dat	vitest	-	resources/js/app/screens/doc/BaiDoc.test.tsx	Bài đọc: một bài › nút đã đọc đổi trạng thái và gọi PUT; lỗi thì trả lại
@@ -1092,19 +1105,35 @@ dat	vitest	-	resources/js/app/screens/doc/DanhSachDoc.test.tsx	Bài đọc: danh
 dat	vitest	-	resources/js/app/screens/doc/DanhSachDoc.test.tsx	Bài đọc: danh sách › chỉ một cấp thì không có lọc cấp; thư viện trống thì có câu báo
 dat	vitest	-	resources/js/app/screens/doc/DanhSachDoc.test.tsx	Bài đọc: danh sách › tải lỗi: có nút Thử lại
 dat	vitest	-	resources/js/app/screens/doc/DanhSachDoc.test.tsx	Bài đọc: danh sách › Bài tập có ô Bài đọc dẫn tới /doc
-dat	vitest	-	resources/js/app/screens/de/DanhSachDe.test.tsx	Đề luyện: danh sách › dòng phụ bốn dạng; link tới đề; lọc cấp
-dat	vitest	-	resources/js/app/screens/de/DanhSachDe.test.tsx	Đề luyện: danh sách › chưa có đề nào: câu báo
-dat	vitest	-	resources/js/app/screens/de/DanhSachDe.test.tsx	Đề luyện: danh sách › trang Bài tập có ô Đề luyện
-dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › chưa làm: các phần, điểm tối đa, nút Bắt đầu; 403 hiện câu của máy chủ
-dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › khách xem thử: không có nút Bắt đầu
-dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › bắt đầu → đang làm: đồng hồ, link phần có đủ tham số, phần đã nộp không có link; còn 5 phút; nộp hỏi lại; kết quả
-dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › hết giờ: tải lại lượt, máy chủ đã chốt thì sang kết quả
-dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › xem lượt cũ; Làm lại đề gọi bắt đầu
-dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › đề không có (404) hay mã sai: trang không thấy
-dat	vitest	-	resources/js/app/screens/de/DeLuyenChungChi.test.tsx	Đề luyện theo chứng chỉ › A1: thang và không ngưỡng ở đầu đề; kết quả thô, quy đổi, dòng luyện tập, không có Đạt hay Chưa đạt; lượt không kết luận
-dat	vitest	-	resources/js/app/screens/de/DeLuyenChungChi.test.tsx	Đề luyện theo chứng chỉ › B1: đạt từ 60/100; chưa đạt hiện kèm ngưỡng quy đổi
-dat	vitest	-	resources/js/app/screens/de/DeLuyenChungChi.test.tsx	Đề luyện theo chứng chỉ › đề cũ không có scoring: giữ câu cũ, không có dòng quy đổi
-dat	vitest	-	resources/js/app/screens/de/DeLuyenChungChi.test.tsx	Đề luyện theo chứng chỉ › dòng phụ danh sách: passed null thì không có kết luận
+dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › tách từ theo dấu phẩy hay xuống dòng, bỏ ô trống
+dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › danh sách bài kèm điểm; nút gợi ý điền chủ đề; soạn bài gửi đúng thân rồi mở bài
+dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › quá 10 từ, từ có ký hiệu, chủ đề trống: báo ngay, không gọi API
+dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › làm bài: chọn đáp án, điền từ, chấm bài thì báo điểm và gửi điểm
+dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › bài không có (404): Không tìm thấy, có đường về danh sách bài
+dat	vitest	-	resources/js/app/screens/ai/DocLen.test.tsx	Hỏi AI đọc lên cho trình đọc màn hình › lúc chờ: dòng "AI đang trả lời…" có role="status"
+dat	vitest	-	resources/js/app/screens/ai/DocLen.test.tsx	Hỏi AI đọc lên cho trình đọc màn hình › kết quả về nằm trong vùng aria-live="polite"
+dat	vitest	-	resources/js/app/screens/ai/DocLen.test.tsx	Hỏi AI đọc lên cho trình đọc màn hình › máy chủ trả 503: câu lỗi nằm trong role="alert", không có kết quả
+dat	vitest	-	resources/js/app/screens/ai/HoiAi.test.tsx	Trang Hỏi AI › AI chưa mở cho tài khoản: không có mục Hỏi AI, mở thẳng đường dẫn thì Không tìm thấy
+dat	vitest	-	resources/js/app/screens/ai/HoiAi.test.tsx	Trang Hỏi AI › có mục Hỏi AI ở thanh trên và nút ở đầu trang điện thoại; chưa đồng ý thì thấy bước đồng ý
+dat	vitest	-	resources/js/app/screens/ai/HoiAi.test.tsx	Trang Hỏi AI › bốn tab; đổi tab ghi vào ?tab; mở bằng ?tab=sua thì vào thẳng tab đó
+dat	vitest	-	resources/js/app/screens/ai/HoiAi.test.tsx	Trang Hỏi AI › Dịch: gửi chữ và chiều dịch; hiện các phần có chữ, ẩn phần rỗng; thẻ HTML hiện nguyên văn; số lượt còn lại
+dat	vitest	-	resources/js/app/screens/ai/HoiAi.test.tsx	Trang Hỏi AI › Sửa ngữ pháp: không có lỗi thì nói rõ; hết lượt thì có giờ có lượt mới, không có nút Thử lại
+dat	vitest	-	resources/js/app/screens/ai/TabHoiAi.test.tsx	Tab Hỏi AI › bấm giải thích: đang trả lời rồi bốn phần; gửi đúng mã thẻ; số lượt còn lại từ máy chủ
+dat	vitest	-	resources/js/app/screens/ai/TabHoiAi.test.tsx	Tab Hỏi AI › phần rỗng bị ẩn; chữ có thẻ HTML hiện nguyên văn, không sinh phần tử
+dat	vitest	-	resources/js/app/screens/ai/TabHoiAi.test.tsx	Tab Hỏi AI › hết lượt: chữ của máy chủ và giờ có lượt mới theo múi giờ tài khoản; không có nút Thử lại
+dat	vitest	-	resources/js/app/screens/ai/TabHoiAi.test.tsx	Tab Hỏi AI › G5 việc lẻ 0: hết ngân sách tháng: chữ của máy chủ, không có giờ có lượt mới, không có nút Thử lại
+dat	vitest	-	resources/js/app/screens/ai/TabHoiAi.test.tsx	Tab Hỏi AI › quá tải hay lỗi tạm thời: chữ của máy chủ và nút Thử lại gọi lại
+dat	vitest	-	resources/js/app/screens/ai/TabHoiAi.test.tsx	Tab Hỏi AI › mất mạng: báo cần có mạng
+dat	vitest	-	resources/js/app/screens/ai/TabHoiAi.test.tsx	Tab Hỏi AI › máy chủ báo cần đồng ý lại: tải lại hồ sơ và hiện bước đồng ý
+dat	vitest	-	resources/js/app/screens/ai/TroChuyen.test.tsx	Trò chuyện › danh sách cuộc cũ; chọn tình huống rồi bắt đầu: tạo cuộc và mở cuộc đó
+dat	vitest	-	resources/js/app/screens/ai/TroChuyen.test.tsx	Trò chuyện › gửi tin: thêm hai tin, phần sửa câu dưới tin của bạn, nghĩa tiếng Việt bấm mới hiện, ô nhập trống lại
+dat	vitest	-	resources/js/app/screens/ai/TroChuyen.test.tsx	Trò chuyện › gửi hai tin liền nhau trong cùng cuộc: cả bốn tin hiện theo thứ tự
+dat	vitest	-	resources/js/app/screens/ai/TroChuyen.test.tsx	Trò chuyện › AI lỗi: chữ vẫn còn trong ô, có nút Thử lại
+dat	vitest	-	resources/js/app/screens/ai/TroChuyen.test.tsx	Trò chuyện › cuộc không có (404): Không tìm thấy, có đường về danh sách
+dat	vitest	-	resources/js/app/screens/ai/TroChuyen.test.tsx	Trò chuyện › xoá: hỏi lại; Huỷ thì thôi; Xoá hẳn thì gọi xoá rồi về danh sách
+dat	vitest	-	resources/js/app/screens/ai/VeLaiL.test.tsx	Đường quay lại ở Hỏi AI › L, cuộc trò chuyện: link có biểu tượng, tên không có mũi tên chữ
+dat	vitest	-	resources/js/app/screens/ai/VeLaiL.test.tsx	Đường quay lại ở Hỏi AI › L, bài học AI: link tới danh sách bài, có biểu tượng
+dat	vitest	-	resources/js/app/screens/ai/VeLaiL.test.tsx	Đường quay lại ở Hỏi AI › giao diện cũ: chữ bắt đầu bằng ←, không có biểu tượng
 dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Liên hệ › chưa có yêu cầu: báo danh sách rỗng; gửi form đúng thân rồi danh sách tải lại
 dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Liên hệ › danh sách hiện trạng thái Đã trả lời, Đã xong, Đã đóng
 dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Liên hệ › lỗi 422 hiện ngay dưới ô; ô trống thì báo, không gửi
@@ -1205,35 +1234,6 @@ dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở 
 dat	vitest	-	resources/js/app/screens/loTrinh/ModuleLoTrinh.test.tsx	Module của lộ trình › dòng tổng, thanh tiến độ, mô tả, mục đúng thứ tự, link, lang, trạng thái bốn dạng
 dat	vitest	-	resources/js/app/screens/loTrinh/ModuleLoTrinh.test.tsx	Module của lộ trình › module xong: câu báo xong; tên tiếng Anh có lang
 dat	vitest	-	resources/js/app/screens/loTrinh/ModuleLoTrinh.test.tsx	Module của lộ trình › 404 thì trang không thấy
-dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › tách từ theo dấu phẩy hay xuống dòng, bỏ ô trống
-dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › danh sách bài kèm điểm; nút gợi ý điền chủ đề; soạn bài gửi đúng thân rồi mở bài
-dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › quá 10 từ, từ có ký hiệu, chủ đề trống: báo ngay, không gọi API
-dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › làm bài: chọn đáp án, điền từ, chấm bài thì báo điểm và gửi điểm
-dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › bài không có (404): Không tìm thấy, có đường về danh sách bài
-dat	vitest	-	resources/js/app/screens/ai/DocLen.test.tsx	Hỏi AI đọc lên cho trình đọc màn hình › lúc chờ: dòng "AI đang trả lời…" có role="status"
-dat	vitest	-	resources/js/app/screens/ai/DocLen.test.tsx	Hỏi AI đọc lên cho trình đọc màn hình › kết quả về nằm trong vùng aria-live="polite"
-dat	vitest	-	resources/js/app/screens/ai/DocLen.test.tsx	Hỏi AI đọc lên cho trình đọc màn hình › máy chủ trả 503: câu lỗi nằm trong role="alert", không có kết quả
-dat	vitest	-	resources/js/app/screens/ai/HoiAi.test.tsx	Trang Hỏi AI › AI chưa mở cho tài khoản: không có mục Hỏi AI, mở thẳng đường dẫn thì Không tìm thấy
-dat	vitest	-	resources/js/app/screens/ai/HoiAi.test.tsx	Trang Hỏi AI › có mục Hỏi AI ở thanh trên và nút ở đầu trang điện thoại; chưa đồng ý thì thấy bước đồng ý
-dat	vitest	-	resources/js/app/screens/ai/HoiAi.test.tsx	Trang Hỏi AI › bốn tab; đổi tab ghi vào ?tab; mở bằng ?tab=sua thì vào thẳng tab đó
-dat	vitest	-	resources/js/app/screens/ai/HoiAi.test.tsx	Trang Hỏi AI › Dịch: gửi chữ và chiều dịch; hiện các phần có chữ, ẩn phần rỗng; thẻ HTML hiện nguyên văn; số lượt còn lại
-dat	vitest	-	resources/js/app/screens/ai/HoiAi.test.tsx	Trang Hỏi AI › Sửa ngữ pháp: không có lỗi thì nói rõ; hết lượt thì có giờ có lượt mới, không có nút Thử lại
-dat	vitest	-	resources/js/app/screens/ai/TabHoiAi.test.tsx	Tab Hỏi AI › bấm giải thích: đang trả lời rồi bốn phần; gửi đúng mã thẻ; số lượt còn lại từ máy chủ
-dat	vitest	-	resources/js/app/screens/ai/TabHoiAi.test.tsx	Tab Hỏi AI › phần rỗng bị ẩn; chữ có thẻ HTML hiện nguyên văn, không sinh phần tử
-dat	vitest	-	resources/js/app/screens/ai/TabHoiAi.test.tsx	Tab Hỏi AI › hết lượt: chữ của máy chủ và giờ có lượt mới theo múi giờ tài khoản; không có nút Thử lại
-dat	vitest	-	resources/js/app/screens/ai/TabHoiAi.test.tsx	Tab Hỏi AI › G5 việc lẻ 0: hết ngân sách tháng: chữ của máy chủ, không có giờ có lượt mới, không có nút Thử lại
-dat	vitest	-	resources/js/app/screens/ai/TabHoiAi.test.tsx	Tab Hỏi AI › quá tải hay lỗi tạm thời: chữ của máy chủ và nút Thử lại gọi lại
-dat	vitest	-	resources/js/app/screens/ai/TabHoiAi.test.tsx	Tab Hỏi AI › mất mạng: báo cần có mạng
-dat	vitest	-	resources/js/app/screens/ai/TabHoiAi.test.tsx	Tab Hỏi AI › máy chủ báo cần đồng ý lại: tải lại hồ sơ và hiện bước đồng ý
-dat	vitest	-	resources/js/app/screens/ai/TroChuyen.test.tsx	Trò chuyện › danh sách cuộc cũ; chọn tình huống rồi bắt đầu: tạo cuộc và mở cuộc đó
-dat	vitest	-	resources/js/app/screens/ai/TroChuyen.test.tsx	Trò chuyện › gửi tin: thêm hai tin, phần sửa câu dưới tin của bạn, nghĩa tiếng Việt bấm mới hiện, ô nhập trống lại
-dat	vitest	-	resources/js/app/screens/ai/TroChuyen.test.tsx	Trò chuyện › gửi hai tin liền nhau trong cùng cuộc: cả bốn tin hiện theo thứ tự
-dat	vitest	-	resources/js/app/screens/ai/TroChuyen.test.tsx	Trò chuyện › AI lỗi: chữ vẫn còn trong ô, có nút Thử lại
-dat	vitest	-	resources/js/app/screens/ai/TroChuyen.test.tsx	Trò chuyện › cuộc không có (404): Không tìm thấy, có đường về danh sách
-dat	vitest	-	resources/js/app/screens/ai/TroChuyen.test.tsx	Trò chuyện › xoá: hỏi lại; Huỷ thì thôi; Xoá hẳn thì gọi xoá rồi về danh sách
-dat	vitest	-	resources/js/app/screens/ai/VeLaiL.test.tsx	Đường quay lại ở Hỏi AI › L, cuộc trò chuyện: link có biểu tượng, tên không có mũi tên chữ
-dat	vitest	-	resources/js/app/screens/ai/VeLaiL.test.tsx	Đường quay lại ở Hỏi AI › L, bài học AI: link tới danh sách bài, có biểu tượng
-dat	vitest	-	resources/js/app/screens/ai/VeLaiL.test.tsx	Đường quay lại ở Hỏi AI › giao diện cũ: chữ bắt đầu bằng ←, không có biểu tượng
 dat	vitest	-	resources/js/app/screens/luyenTap/CauMo.test.tsx	câu khoá học › ngữ cảnh của bộ hiện sẵn, lời thoại đóng sẵn kèm dòng chưa có âm thanh; ngữ cảnh câu và lời dặn trên đề
 dat	vitest	-	resources/js/app/screens/luyenTap/CauMo.test.tsx	câu khoá học › câu viết: xem bài mẫu rồi tiếp, không báo đúng sai; câu nói không có ô; lượt toàn câu mở không có tỉ số; gửi chữ đã viết
 dat	vitest	-	resources/js/app/screens/luyenTap/CauMo.test.tsx	câu khoá học › câu tự chấm: khớp mẫu thì không hỏi; không khớp thì hỏi, bấm "Tôi làm đúng" gửi self, bấm "Tôi làm sai" vào câu cần ôn
@@ -1335,7 +1335,7 @@ dat	vitest	-	resources/js/app/screens/nghe/ChepChinhTa.test.tsx	Chép chính t�
 dat	vitest	-	resources/js/app/screens/nghe/ChepChinhTa.test.tsx	Chép chính tả › Esc sau khi kiểm thì gõ lại; Esc khi chưa kiểm không làm gì
 dat	vitest	-	resources/js/app/screens/nghe/ChepChinhTa.test.tsx	Chép chính tả › bài không mốc hoặc đang sửa lời thoại: Ctrl không phát
 dat	vitest	-	resources/js/app/screens/nghe/LoiThoai.test.tsx	Lời thoại › đủ câu, câu 1 đang chọn, chưa tự phát; bấm câu 2 thì phát từ mốc câu 2 tới hết, câu 2 được chọn; link sang chép chính tả
-hong	vitest	-	resources/js/app/screens/nghe/LoiThoai.test.tsx	Lời thoại › → ← đổi câu và phát; Space phát rồi dừng; câu đang chọn chạy theo vị trí phát
+dat	vitest	-	resources/js/app/screens/nghe/LoiThoai.test.tsx	Lời thoại › → ← đổi câu và phát; Space phát rồi dừng; câu đang chọn chạy theo vị trí phát
 dat	vitest	-	resources/js/app/screens/nghe/LoiThoai.test.tsx	Lời thoại › R bật lặp: phát có mốc cuối, tới cuối câu thì phát lại; người học dừng thì không phát lại
 dat	vitest	-	resources/js/app/screens/nghe/LoiThoai.test.tsx	Lời thoại › S đổi tốc độ 0,75 rồi 1; đang gõ trong ô hay trong câu bấm-để-tra thì phím không ăn
 dat	vitest	-	resources/js/app/screens/nghe/LoiThoai.test.tsx	Lời thoại › bài không mốc: chỉ có chữ, câu báo, không nút, phím không ăn
