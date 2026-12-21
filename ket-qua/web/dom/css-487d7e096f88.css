@@ -412,6 +412,7 @@
   .overflow-y-auto { overflow-y: auto; }
   .rounded-\[2px\] { border-radius: 2px; }
   .rounded-\[3px\] { border-radius: 3px; }
+  .rounded-\[50\%\] { border-radius: 50%; }
   .rounded-full { border-radius: 2.14748e+09px; }
   .rounded-lg { border-radius: var(--radius-lg); }
   .rounded-md { border-radius: var(--radius-md); }
@@ -474,6 +475,7 @@
   .border-tim { border-color: var(--color-tim); }
   .border-transparent { border-color: rgba(0, 0, 0, 0); }
   .border-warning-ink { border-color: var(--color-warning-ink); }
+  .bg-\[\#fff\] { background-color: rgb(255, 255, 255); }
   .bg-\[rgb\(15_18_28\/0\.55\)\] { background-color: rgba(15, 18, 28, 0.55); }
   .bg-box { background-color: var(--color-box); }
   .bg-danger { background-color: var(--color-danger); }
@@ -962,6 +964,7 @@
   .print\:mt-0 { margin-top: 0px; }
   .print\:flex { display: flex; }
   .print\:hidden { display: none; }
+  .print\:border-ink { border-color: var(--color-ink); }
   .print\:pt-4 { padding-top: calc(var(--spacing) * 4); }
   .print\:shadow-none { --tw-shadow: 0 0 #0000; box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow); }
 }
@@ -1405,3 +1408,4 @@ details[open] > summary.lb-gap::before { transform: rotate(45deg); }
   .lb-tc-the { transform: none; }
   .lb-tc-the-trong, .lb-tc-menu, .lb-tc-thanh, .lb-tc-dai img, .lb-tc-luoi img { transition: none; }
 }
+*, ::before, ::after { transition: none !important; animation: auto ease 0s 1 normal none running none !important; }
