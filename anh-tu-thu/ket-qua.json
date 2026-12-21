@@ -1,0 +1,3613 @@
+[
+ {
+  "id": "vocab.00158.1",
+  "level": "A1",
+  "de": "der Lehrer",
+  "lemma": "Lehrer",
+  "en": "teacher",
+  "stt": 1,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Classroom at a seconday school in Pendembu Sierra Leone.jpg",
+    "anh": "https://upload.wikimedia.org/wikipedia/commons/d/db/Classroom_at_a_seconday_school_in_Pendembu_Sierra_Leone.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/d/db/Classroom_at_a_seconday_school_in_Pendembu_Sierra_Leone.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Classroom_at_a_seconday_school_in_Pendembu_Sierra_Leone.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "L. Lartigue",
+    "rong": 450,
+    "cao": 294,
+    "mime": "image/jpeg",
+    "qid": "Q37226",
+    "la_anh_chup": true,
+    "ma": "W1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:1939 Locust Grove Elementary School, Lamine, Cooper County, Missouri.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/1939_Locust_Grove_Elementary_School%2C_Lamine%2C_Cooper_County%2C_Missouri.jpg/500px-1939_Locust_Grove_Elementary_School%2C_Lamine%2C_Cooper_County%2C_Missouri.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/c/cc/1939_Locust_Grove_Elementary_School%2C_Lamine%2C_Cooper_County%2C_Missouri.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:1939_Locust_Grove_Elementary_School,_Lamine,_Cooper_County,_Missouri.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Unknown authorUnknown author",
+    "rong": 2166,
+    "cao": 1539,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Sirajul Islam.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Sirajul_Islam.jpg/500px-Sirajul_Islam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/9/92/Sirajul_Islam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Sirajul_Islam.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Imrul 45",
+    "rong": 820,
+    "cao": 1044,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   },
+   {
+    "nguon": "O",
+    "tieu_de": "Teachers' Day 2022 (26)",
+    "anh": "https://api.openverse.org/v1/images/6bafea00-28f0-4457-847b-317eecd32307/thumb/",
+    "goc": "https://live.staticflickr.com/65535/52423249525_fe23a312c2_b.jpg",
+    "trang": "https://www.flickr.com/photos/154931759@N04/52423249525",
+    "giay_phep": "pdm 1.0",
+    "ghi_ten": false,
+    "tac_gia": "Ramakrishna Mission Vidyapith",
+    "kho": "flickr",
+    "rong": 1024,
+    "cao": 683,
+    "ma": "O1"
+   },
+   {
+    "nguon": "O",
+    "tieu_de": "Parents and Teachers being mean to their kids and destroying their toys and belongings and yelling GOD DAM HELL and GOD IN HELL at them as punishments MUST BE BANNED AND ILLEGAL EVERYWHERE",
+    "anh": "https://api.openverse.org/v1/images/40c04860-eeec-4fa6-ba75-75e2386c581c/thumb/",
+    "goc": "https://live.staticflickr.com/65535/51951524145_837ff6af7c_b.jpg",
+    "trang": "https://www.flickr.com/photos/91689877@N03/51951524145",
+    "giay_phep": "pdm 1.0",
+    "ghi_ten": false,
+    "tac_gia": "PatrickRich",
+    "kho": "flickr",
+    "rong": 1024,
+    "cao": 912,
+    "ma": "O2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.00171.1",
+  "level": "A1",
+  "de": "die Firma",
+  "lemma": "Firma",
+  "en": "company",
+  "stt": 2,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Wolfsburg VW-Werk.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Wolfsburg_VW-Werk.jpg/500px-Wolfsburg_VW-Werk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/7/71/Wolfsburg_VW-Werk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Wolfsburg_VW-Werk.jpg",
+    "giay_phep": "CC BY 3.0",
+    "ghi_ten": true,
+    "tac_gia": "AndreasPraefcke",
+    "rong": 1024,
+    "cao": 768,
+    "mime": "image/jpeg",
+    "qid": "Q6881511",
+    "la_anh_chup": true,
+    "ma": "W1"
+   },
+   {
+    "nguon": "O",
+    "tieu_de": "Philadelphia - Pennsylvania - Abandon 1996 - New York Mutual Life Insurance Company Building - AKA - The Victory Building Apartments - Restored",
+    "anh": "https://api.openverse.org/v1/images/51fac95c-aa58-4ad0-98f6-d27d9e2a88b8/thumb/",
+    "goc": "https://live.staticflickr.com/65535/51693610310_e2e91a9aaa_b.jpg",
+    "trang": "https://www.flickr.com/photos/7156765@N05/51693610310",
+    "giay_phep": "pdm 1.0",
+    "ghi_ten": false,
+    "tac_gia": "Onasill - Bill Badzo - 149 Million Views - Thank Y",
+    "kho": "flickr",
+    "rong": 674,
+    "cao": 1024,
+    "ma": "O1"
+   },
+   {
+    "nguon": "O",
+    "tieu_de": "Philadelphia - Pennsylvania - Abandon 1996 - New York Mutual Life Insurance Company Building - AKA - The Victory Building Apartments - Restored",
+    "anh": "https://api.openverse.org/v1/images/1b30e55d-cc39-4696-90d2-54c1a408fdff/thumb/",
+    "goc": "https://live.staticflickr.com/65535/51692689113_3fa85614fb_b.jpg",
+    "trang": "https://www.flickr.com/photos/7156765@N05/51692689113",
+    "giay_phep": "pdm 1.0",
+    "ghi_ten": false,
+    "tac_gia": "Onasill - Bill Badzo - 149 Million Views - Thank Y",
+    "kho": "flickr",
+    "rong": 665,
+    "cao": 1024,
+    "ma": "O2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.00931.1",
+  "level": "A1",
+  "de": "der Schnee",
+  "lemma": "Schnee",
+  "en": "snow",
+  "stt": 3,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Düsseldorf Hofgarten 2009.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/D%C3%BCsseldorf_Hofgarten_2009.jpg/500px-D%C3%BCsseldorf_Hofgarten_2009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/9/9e/D%C3%BCsseldorf_Hofgarten_2009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:D%C3%BCsseldorf_Hofgarten_2009.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "--Stöhrfall (talk) 11:31, 6 May 2010 (UTC)",
+    "rong": 2048,
+    "cao": 1536,
+    "mime": "image/jpeg",
+    "qid": "Q7561",
+    "la_anh_chup": true,
+    "ma": "W1"
+   },
+   {
+    "nguon": "O",
+    "tieu_de": "Long shadows on the snow near Mt. Bachelor, Oregon",
+    "anh": "https://api.openverse.org/v1/images/4d1c4880-5a2b-4507-9298-4ba5ce25b711/thumb/",
+    "goc": "https://live.staticflickr.com/65535/51962907916_0701ed2639_b.jpg",
+    "trang": "https://www.flickr.com/photos/66741228@N05/51962907916",
+    "giay_phep": "pdm 1.0",
+    "ghi_ten": false,
+    "tac_gia": "Bonnie Moreland (free images)",
+    "kho": "flickr",
+    "rong": 1024,
+    "cao": 682,
+    "ma": "O1"
+   },
+   {
+    "nguon": "O",
+    "tieu_de": "Thomas Creek in snow, Oregon",
+    "anh": "https://api.openverse.org/v1/images/fd4a3792-5ee2-41eb-a07b-e19e12426309/thumb/",
+    "goc": "https://live.staticflickr.com/65535/52598616516_3e16bb3fa5_b.jpg",
+    "trang": "https://www.flickr.com/photos/66741228@N05/52598616516",
+    "giay_phep": "pdm 1.0",
+    "ghi_ten": false,
+    "tac_gia": "Bonnie Moreland (free images)",
+    "kho": "flickr",
+    "rong": 1024,
+    "cao": 682,
+    "ma": "O2"
+   }
+  ]
+ },
+ {
+  "id": "vocab_extra.00026.1",
+  "level": "A1",
+  "de": "das Computerspiel",
+  "lemma": "Computerspiel",
+  "en": "computer game",
+  "stt": 4,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:ArcadeGames.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/ArcadeGames.jpg/500px-ArcadeGames.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/e/ed/ArcadeGames.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:ArcadeGames.jpg",
+    "giay_phep": "CC BY-SA 2.0",
+    "ghi_ten": true,
+    "tac_gia": "George Hotelling",
+    "rong": 1800,
+    "cao": 1200,
+    "mime": "image/jpeg",
+    "qid": "Q7889",
+    "la_anh_chup": true,
+    "ma": "W1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Vertical Modern Ride With Digital Screen and Controller.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Vertical_Modern_Ride_With_Digital_Screen_and_Controller.jpg/500px-Vertical_Modern_Ride_With_Digital_Screen_and_Controller.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/2/29/Vertical_Modern_Ride_With_Digital_Screen_and_Controller.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Vertical_Modern_Ride_With_Digital_Screen_and_Controller.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Tim-desser",
+    "rong": 2040,
+    "cao": 4032,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Consoles-computerspielemuseum.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Consoles-computerspielemuseum.jpg/500px-Consoles-computerspielemuseum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Consoles-computerspielemuseum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Consoles-computerspielemuseum.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Hanno Böck",
+    "rong": 4000,
+    "cao": 3000,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   },
+   {
+    "nguon": "O",
+    "tieu_de": "Altered Mind: Disablement of Personality",
+    "anh": "https://api.openverse.org/v1/images/4b292140-ced6-4713-80de-b00d24e61b3d/thumb/",
+    "goc": "https://live.staticflickr.com/65535/52720975560_6cf5306922_b.jpg",
+    "trang": "https://www.flickr.com/photos/148598741@N02/52720975560",
+    "giay_phep": "cc0 1.0",
+    "ghi_ten": false,
+    "tac_gia": "₡ґǘșϯγ Ɗᶏ Ⱪᶅṏⱳդ",
+    "kho": "flickr",
+    "rong": 1024,
+    "cao": 683,
+    "ma": "O1"
+   },
+   {
+    "nguon": "O",
+    "tieu_de": "HP Omen Gaming PC",
+    "anh": "https://api.openverse.org/v1/images/40d86cdd-c13c-419f-a057-a2a045ce09e9/thumb/",
+    "goc": "https://live.staticflickr.com/65535/52544791468_9229a631ae_b.jpg",
+    "trang": "https://www.flickr.com/photos/47121680@N00/52544791468",
+    "giay_phep": "cc0 1.0",
+    "ghi_ten": false,
+    "tac_gia": "joncutrer",
+    "kho": "flickr",
+    "rong": 1024,
+    "cao": 768,
+    "ma": "O2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.00168.1",
+  "level": "A1",
+  "de": "der Friseur",
+  "lemma": "Friseur",
+  "en": "hairdresser",
+  "stt": 5,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Amanda Françozo 10.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Amanda_Fran%C3%A7ozo_10.jpg/500px-Amanda_Fran%C3%A7ozo_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/d/db/Amanda_Fran%C3%A7ozo_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Amanda_Fran%C3%A7ozo_10.jpg",
+    "giay_phep": "CC BY 2.0",
+    "ghi_ten": true,
+    "tac_gia": "Sérgio Savarese",
+    "rong": 1329,
+    "cao": 1772,
+    "mime": "image/jpeg",
+    "qid": "Q55187",
+    "la_anh_chup": true,
+    "ma": "W1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Hairdresser, Saint Anthony Street, Tomaszów Mazowiecki, Poland.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Hairdresser%2C_Saint_Anthony_Street%2C_Tomasz%C3%B3w_Mazowiecki%2C_Poland.jpg/500px-Hairdresser%2C_Saint_Anthony_Street%2C_Tomasz%C3%B3w_Mazowiecki%2C_Poland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Hairdresser%2C_Saint_Anthony_Street%2C_Tomasz%C3%B3w_Mazowiecki%2C_Poland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Hairdresser,_Saint_Anthony_Street,_Tomasz%C3%B3w_Mazowiecki,_Poland.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "WrS.tm.pl",
+    "rong": 1874,
+    "cao": 1431,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Hairdresser, Saint Anthony Street, Tomaszów Mazowiecki.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Hairdresser%2C_Saint_Anthony_Street%2C_Tomasz%C3%B3w_Mazowiecki.jpg/500px-Hairdresser%2C_Saint_Anthony_Street%2C_Tomasz%C3%B3w_Mazowiecki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Hairdresser%2C_Saint_Anthony_Street%2C_Tomasz%C3%B3w_Mazowiecki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Hairdresser,_Saint_Anthony_Street,_Tomasz%C3%B3w_Mazowiecki.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "WrS.tm.pl",
+    "rong": 2560,
+    "cao": 1440,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   },
+   {
+    "nguon": "O",
+    "tieu_de": "Toni & Guy (stylised as TONI&GUY) is a British international chain of hairdressing salons founded in the UK in 1963 by brothers Toni and Guy Mascolo.",
+    "anh": "https://api.openverse.org/v1/images/e361c439-dfb3-49e2-8292-a060eaf1dd8b/thumb/",
+    "goc": "https://live.staticflickr.com/65535/53988179594_c269ce6837_b.jpg",
+    "trang": "https://www.flickr.com/photos/89918055@N05/53988179594",
+    "giay_phep": "cc0 1.0",
+    "ghi_ten": false,
+    "tac_gia": "JOHN K THORNE",
+    "kho": "flickr",
+    "rong": 1024,
+    "cao": 768,
+    "ma": "O1"
+   },
+   {
+    "nguon": "O",
+    "tieu_de": "Hairdresser Cut",
+    "anh": "https://api.openverse.org/v1/images/09a8a4ef-978b-41d2-aaaa-7ad295a5b878/thumb/",
+    "goc": "https://cdn.stocksnap.io/img-thumbs/960w/S7UEWWIRTD.jpg",
+    "trang": "https://stocksnap.io/photo/hairdresser-cut-S7UEWWIRTD",
+    "giay_phep": "cc0 1.0",
+    "ghi_ten": false,
+    "tac_gia": "Matt Moloney",
+    "kho": "stocksnap",
+    "rong": 8256,
+    "cao": 5504,
+    "ma": "O2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.00472.1",
+  "level": "A1",
+  "de": "der Monat",
+  "lemma": "Monat",
+  "en": "month",
+  "stt": 6,
+  "ung_vien": [
+   {
+    "nguon": "O",
+    "tieu_de": "A razorbill, typically seen in the winter months, swims parallel to the shoreline within Oregon Inlet",
+    "anh": "https://api.openverse.org/v1/images/17d52800-bc10-45fc-8295-b717a4f1c453/thumb/",
+    "goc": "https://live.staticflickr.com/65535/52045869400_43b8f6c8c9_b.jpg",
+    "trang": "https://www.flickr.com/photos/106602675@N05/52045869400",
+    "giay_phep": "pdm 1.0",
+    "ghi_ten": false,
+    "tac_gia": "CapeHatterasNPS",
+    "kho": "flickr",
+    "rong": 1024,
+    "cao": 679,
+    "ma": "O1"
+   },
+   {
+    "nguon": "O",
+    "tieu_de": "U.S. Army Spc. Montez Williams is awarded Soldier of the Month",
+    "anh": "https://api.openverse.org/v1/images/595b9ced-4e4d-4461-85cd-a514e7e673ff/thumb/",
+    "goc": "https://live.staticflickr.com/65535/52395773989_d6cc705fb5_b.jpg",
+    "trang": "https://www.flickr.com/photos/58720666@N05/52395773989",
+    "giay_phep": "pdm 1.0",
+    "ghi_ten": false,
+    "tac_gia": "SC Guard",
+    "kho": "flickr",
+    "rong": 944,
+    "cao": 1024,
+    "ma": "O2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.00474.1",
+  "level": "A1",
+  "de": "der Kalender",
+  "lemma": "Kalender",
+  "en": "calendar",
+  "stt": 7,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Revolution kalendar.jpg",
+    "anh": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Revolution_kalendar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Revolution_kalendar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Revolution_kalendar.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "",
+    "rong": 359,
+    "cao": 514,
+    "mime": "image/jpeg",
+    "qid": "Q12132",
+    "la_anh_chup": true,
+    "ma": "W1"
+   },
+   {
+    "nguon": "O",
+    "tieu_de": "Calendars",
+    "anh": "https://api.openverse.org/v1/images/eabdb9ef-8676-4c5f-aaff-51509ba649da/thumb/",
+    "goc": "https://live.staticflickr.com/65535/48684181793_b56a924573_b.jpg",
+    "trang": "https://www.flickr.com/photos/47282338@N03/48684181793",
+    "giay_phep": "pdm 1.0",
+    "ghi_ten": false,
+    "tac_gia": "ghs1922",
+    "kho": "flickr",
+    "rong": 1024,
+    "cao": 1012,
+    "ma": "O1"
+   },
+   {
+    "nguon": "O",
+    "tieu_de": "M. L. Montgomery Commercial Printing Calendar",
+    "anh": "https://api.openverse.org/v1/images/152ceed5-9203-46b2-8f5d-9bb05bbd3835/thumb/",
+    "goc": "https://live.staticflickr.com/65535/51499021074_09b69312b3_b.jpg",
+    "trang": "https://www.flickr.com/photos/115892967@N03/51499021074",
+    "giay_phep": "pdm 1.0",
+    "ghi_ten": false,
+    "tac_gia": "Ashtabula Archive",
+    "kho": "flickr",
+    "rong": 563,
+    "cao": 1024,
+    "ma": "O2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.00283.1",
+  "level": "A1",
+  "de": "das Gemüse",
+  "lemma": "Gemüse",
+  "en": "vegetables",
+  "stt": 8,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Kleinmarkthalle Frankfurt Gemüsestand.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Kleinmarkthalle_Frankfurt_Gem%C3%BCsestand.jpg/500px-Kleinmarkthalle_Frankfurt_Gem%C3%BCsestand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Kleinmarkthalle_Frankfurt_Gem%C3%BCsestand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Kleinmarkthalle_Frankfurt_Gem%C3%BCsestand.jpg",
+    "giay_phep": "CC BY-SA 2.5",
+    "ghi_ten": true,
+    "tac_gia": "EvaK",
+    "rong": 3008,
+    "cao": 2000,
+    "mime": "image/jpeg",
+    "qid": "Q11004",
+    "la_anh_chup": true,
+    "ma": "W1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Child working selling vegetables in downtown Maracaibo.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Child_working_selling_vegetables_in_downtown_Maracaibo.jpg/500px-Child_working_selling_vegetables_in_downtown_Maracaibo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/9/97/Child_working_selling_vegetables_in_downtown_Maracaibo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Child_working_selling_vegetables_in_downtown_Maracaibo.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Wilfredo Rodríguez (Wilfredor)",
+    "rong": 3775,
+    "cao": 2823,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Zentralbibliothek Zürich - Gemüsehändler - 991152109349705501.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Zentralbibliothek_Z%C3%BCrich_-_Gem%C3%BCseh%C3%A4ndler_-_991152109349705501.jpg/500px-Zentralbibliothek_Z%C3%BCrich_-_Gem%C3%BCseh%C3%A4ndler_-_991152109349705501.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Zentralbibliothek_Z%C3%BCrich_-_Gem%C3%BCseh%C3%A4ndler_-_991152109349705501.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Zentralbibliothek_Z%C3%BCrich_-_Gem%C3%BCseh%C3%A4ndler_-_991152109349705501.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Robert Breitinger",
+    "rong": 1738,
+    "cao": 1658,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   },
+   {
+    "nguon": "O",
+    "tieu_de": "2021 USFWS Fire Employee Photo Contest Category: Animals and Vegetation - Winner",
+    "anh": "https://api.openverse.org/v1/images/077a7456-4701-4120-827b-338ab4338ad8/thumb/",
+    "goc": "https://live.staticflickr.com/65535/51840328381_7f197639e3_b.jpg",
+    "trang": "https://www.flickr.com/photos/165415395@N07/51840328381",
+    "giay_phep": "pdm 1.0",
+    "ghi_ten": false,
+    "tac_gia": "National Interagency Fire Center",
+    "kho": "flickr",
+    "rong": 1024,
+    "cao": 683,
+    "ma": "O1"
+   },
+   {
+    "nguon": "O",
+    "tieu_de": "Fruit Vegetables",
+    "anh": "https://api.openverse.org/v1/images/053c96d9-f115-43f2-b3a9-fdf48ed5c8ae/thumb/",
+    "goc": "https://cdn.stocksnap.io/img-thumbs/960w/F8B73CPSBK.jpg",
+    "trang": "https://stocksnap.io/photo/fruit-vegetables-F8B73CPSBK",
+    "giay_phep": "cc0 1.0",
+    "ghi_ten": false,
+    "tac_gia": "Jamie Hamel-Smith",
+    "kho": "stocksnap",
+    "rong": 4502,
+    "cao": 3240,
+    "ma": "O2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.00161.2",
+  "level": "A1",
+  "de": "die Ärztin",
+  "lemma": "Ärztin",
+  "en": "doctor",
+  "stt": 9,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Auscultation of a women.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Auscultation_of_a_women.jpg/500px-Auscultation_of_a_women.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Auscultation_of_a_women.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Auscultation_of_a_women.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Wesley Carter, U.S. Air Force",
+    "rong": 1523,
+    "cao": 1974,
+    "mime": "image/jpeg",
+    "qid": "Q39631",
+    "la_anh_chup": true,
+    "ma": "W1"
+   },
+   {
+    "nguon": "O",
+    "tieu_de": "LEGO® Doctor Who: Tomb of the Cybermen",
+    "anh": "https://api.openverse.org/v1/images/8d3c6edd-48c6-4404-bd37-ee81da9f1f10/thumb/",
+    "goc": "https://live.staticflickr.com/360/18625565534_5f2d714f28_b.jpg",
+    "trang": "https://www.flickr.com/photos/67167663@N02/18625565534",
+    "giay_phep": "pdm 1.0",
+    "ghi_ten": false,
+    "tac_gia": "Umm, Who?",
+    "kho": "flickr",
+    "rong": 746,
+    "cao": 1024,
+    "ma": "O1"
+   },
+   {
+    "nguon": "O",
+    "tieu_de": "LEGO® Doctor Who: Tomb of the Cybermen",
+    "anh": "https://api.openverse.org/v1/images/9ce4b336-4827-4417-9a70-49cb3b026329/thumb/",
+    "goc": "https://live.staticflickr.com/3716/18625564934_54b3de317d_b.jpg",
+    "trang": "https://www.flickr.com/photos/67167663@N02/18625564934",
+    "giay_phep": "pdm 1.0",
+    "ghi_ten": false,
+    "tac_gia": "Umm, Who?",
+    "kho": "flickr",
+    "rong": 1024,
+    "cao": 577,
+    "ma": "O2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.00374.1",
+  "level": "A1",
+  "de": "der Nachtisch",
+  "lemma": "Nachtisch",
+  "en": "dessert",
+  "stt": 10,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab.00524.1",
+  "level": "A1",
+  "de": "der Fußball",
+  "lemma": "Fußball",
+  "en": "football, soccer",
+  "stt": 11,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Football in Bloomington, Indiana, 1995.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Football_in_Bloomington%2C_Indiana%2C_1995.jpg/500px-Football_in_Bloomington%2C_Indiana%2C_1995.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/4/42/Football_in_Bloomington%2C_Indiana%2C_1995.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Football_in_Bloomington,_Indiana,_1995.jpg",
+    "giay_phep": "CC BY-SA 3.0",
+    "ghi_ten": true,
+    "tac_gia": "Rick Dikeman",
+    "rong": 3420,
+    "cao": 2328,
+    "mime": "image/jpeg",
+    "qid": "Q2736",
+    "la_anh_chup": true,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.01041.1",
+  "level": "A1",
+  "de": "der Bäcker",
+  "lemma": "Bäcker",
+  "en": "baker",
+  "stt": 12,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Baker New Ulm 1974.jpg",
+    "anh": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Baker_New_Ulm_1974.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Baker_New_Ulm_1974.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Baker_New_Ulm_1974.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Abul Haque",
+    "rong": 397,
+    "cao": 590,
+    "mime": "image/jpeg",
+    "qid": "Q160131",
+    "la_anh_chup": true,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.01086.1",
+  "level": "A1",
+  "de": "der Kindergarten",
+  "lemma": "Kindergarten",
+  "en": "kindergarten",
+  "stt": 13,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:ADO 5721.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/ADO_5721.jpg/500px-ADO_5721.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/d/dd/ADO_5721.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:ADO_5721.jpg",
+    "giay_phep": "CC BY 3.0",
+    "ghi_ten": true,
+    "tac_gia": "user:ozgurmulazimoglu",
+    "rong": 2090,
+    "cao": 1371,
+    "mime": "image/jpeg",
+    "qid": "Q126807",
+    "la_anh_chup": true,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.00408.1",
+  "level": "A1",
+  "de": "der Freitag",
+  "lemma": "Freitag",
+  "en": "Friday",
+  "stt": 14,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:FridaysForFuture protest Berlin 2023-02-10 218.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/FridaysForFuture_protest_Berlin_2023-02-10_218.jpg/500px-FridaysForFuture_protest_Berlin_2023-02-10_218.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/3/3b/FridaysForFuture_protest_Berlin_2023-02-10_218.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:FridaysForFuture_protest_Berlin_2023-02-10_218.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Leonhard Lenz",
+    "rong": 8384,
+    "cao": 5612,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Ragib Ishrak Apurbo.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Ragib_Ishrak_Apurbo.jpg/500px-Ragib_Ishrak_Apurbo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/9/90/Ragib_Ishrak_Apurbo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Ragib_Ishrak_Apurbo.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "RAGIB ISHRAK APURBO",
+    "rong": 958,
+    "cao": 960,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.00226.1",
+  "level": "A1",
+  "de": "die Tastatur",
+  "lemma": "Tastatur",
+  "en": "keyboard",
+  "stt": 15,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Die Regeln brechen 004 2022 12 15.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Die_Regeln_brechen_004_2022_12_15.jpg/500px-Die_Regeln_brechen_004_2022_12_15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Die_Regeln_brechen_004_2022_12_15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Die_Regeln_brechen_004_2022_12_15.jpg",
+    "giay_phep": "CC BY-SA 4.0",
+    "ghi_ten": true,
+    "tac_gia": "Friedrich Haag",
+    "rong": 4970,
+    "cao": 2092,
+    "mime": "image/jpeg",
+    "qid": "Q250",
+    "la_anh_chup": true,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.00301.1",
+  "level": "A1",
+  "de": "das Hähnchen",
+  "lemma": "Hähnchen",
+  "en": "chicken",
+  "stt": 16,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Ayam kampung free range chicken meat Indonesia.JPG",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Ayam_kampung_free_range_chicken_meat_Indonesia.JPG/500px-Ayam_kampung_free_range_chicken_meat_Indonesia.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Ayam_kampung_free_range_chicken_meat_Indonesia.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Ayam_kampung_free_range_chicken_meat_Indonesia.JPG",
+    "giay_phep": "CC BY 3.0",
+    "ghi_ten": true,
+    "tac_gia": "Sakurai Midori",
+    "rong": 3616,
+    "cao": 2712,
+    "mime": "image/jpeg",
+    "qid": "Q864693",
+    "la_anh_chup": true,
+    "ma": "W1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Eugenio Zampighi - Reading The News.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Eugenio_Zampighi_-_Reading_The_News.jpg/500px-Eugenio_Zampighi_-_Reading_The_News.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Eugenio_Zampighi_-_Reading_The_News.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Eugenio_Zampighi_-_Reading_The_News.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Eugenio Zampighi",
+    "rong": 1000,
+    "cao": 733,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.01063.1",
+  "level": "A1",
+  "de": "die Lektion",
+  "lemma": "Lektion",
+  "en": "lesson, unit",
+  "stt": 17,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Estamos en el salón.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Estamos_en_el_sal%C3%B3n.jpg/500px-Estamos_en_el_sal%C3%B3n.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/3/34/Estamos_en_el_sal%C3%B3n.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Estamos_en_el_sal%C3%B3n.jpg",
+    "giay_phep": "CC BY-SA 4.0",
+    "ghi_ten": true,
+    "tac_gia": "Ali Edith Córdoba",
+    "rong": 1152,
+    "cao": 864,
+    "mime": "image/jpeg",
+    "qid": "Q379833",
+    "la_anh_chup": true,
+    "ma": "W1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Louis Charles Arsenne - Portrait de René Primevère Lesson.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Louis_Charles_Arsenne_-_Portrait_de_Ren%C3%A9_Primev%C3%A8re_Lesson.jpg/500px-Louis_Charles_Arsenne_-_Portrait_de_Ren%C3%A9_Primev%C3%A8re_Lesson.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Louis_Charles_Arsenne_-_Portrait_de_Ren%C3%A9_Primev%C3%A8re_Lesson.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Louis_Charles_Arsenne_-_Portrait_de_Ren%C3%A9_Primev%C3%A8re_Lesson.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Louis Charles Arsenne",
+    "rong": 842,
+    "cao": 1000,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:René Primevère Lesson.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Ren%C3%A9_Primev%C3%A8re_Lesson.jpg/500px-Ren%C3%A9_Primev%C3%A8re_Lesson.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/6/67/Ren%C3%A9_Primev%C3%A8re_Lesson.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Ren%C3%A9_Primev%C3%A8re_Lesson.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Ambroise Tardieu",
+    "rong": 927,
+    "cao": 1224,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.00909.1",
+  "level": "A1",
+  "de": "der Krankenwagen",
+  "lemma": "Krankenwagen",
+  "en": "ambulance",
+  "stt": 18,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Krankentransportwagen in Passau.JPG",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Krankentransportwagen_in_Passau.JPG/500px-Krankentransportwagen_in_Passau.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Krankentransportwagen_in_Passau.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Krankentransportwagen_in_Passau.JPG",
+    "giay_phep": "CC BY 3.0 de",
+    "ghi_ten": true,
+    "tac_gia": "High Contrast",
+    "rong": 2500,
+    "cao": 1800,
+    "mime": "image/jpeg",
+    "qid": "Q180481",
+    "la_anh_chup": true,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.00120.1",
+  "level": "A1",
+  "de": "die Straße",
+  "lemma": "Straße",
+  "en": "street",
+  "stt": 19,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Tverskaya Street2.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Tverskaya_Street2.jpg/500px-Tverskaya_Street2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/9/98/Tverskaya_Street2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Tverskaya_Street2.jpg",
+    "giay_phep": "CC BY 4.0",
+    "ghi_ten": true,
+    "tac_gia": "mos.ru",
+    "rong": 1600,
+    "cao": 800,
+    "mime": "image/jpeg",
+    "qid": "Q79007",
+    "la_anh_chup": true,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.00828.1",
+  "level": "A1",
+  "de": "der Preis",
+  "lemma": "Preis",
+  "en": "price",
+  "stt": 20,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Wireless in-store price display at a clothing retailer in NJ.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Wireless_in-store_price_display_at_a_clothing_retailer_in_NJ.jpg/500px-Wireless_in-store_price_display_at_a_clothing_retailer_in_NJ.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/0/05/Wireless_in-store_price_display_at_a_clothing_retailer_in_NJ.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Wireless_in-store_price_display_at_a_clothing_retailer_in_NJ.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Tomwsulcer",
+    "rong": 591,
+    "cao": 702,
+    "mime": "image/jpeg",
+    "qid": "Q160151",
+    "la_anh_chup": true,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.02098.1",
+  "level": "A2",
+  "de": "das Bürgeramt",
+  "lemma": "Bürgeramt",
+  "en": "citizens' office",
+  "stt": 21,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Berlin Bürgeramt Tegel lub 2025-03-02.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Berlin_B%C3%BCrgeramt_Tegel_lub_2025-03-02.jpg/500px-Berlin_B%C3%BCrgeramt_Tegel_lub_2025-03-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/1/10/Berlin_B%C3%BCrgeramt_Tegel_lub_2025-03-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Berlin_B%C3%BCrgeramt_Tegel_lub_2025-03-02.jpg",
+    "giay_phep": "CC BY 4.0",
+    "ghi_ten": true,
+    "tac_gia": "Lukas Beck",
+    "rong": 4032,
+    "cao": 3024,
+    "mime": "image/jpeg",
+    "qid": "Q1021033",
+    "la_anh_chup": true,
+    "ma": "W1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Heidelberg Wieblingen Rathaus 20070325.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Heidelberg_Wieblingen_Rathaus_20070325.jpg/500px-Heidelberg_Wieblingen_Rathaus_20070325.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Heidelberg_Wieblingen_Rathaus_20070325.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Heidelberg_Wieblingen_Rathaus_20070325.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Rudolf Stricker",
+    "rong": 2240,
+    "cao": 1680,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.01676.1",
+  "level": "A2",
+  "de": "die Sommerferien",
+  "lemma": "Sommerferien",
+  "en": "summer holidays",
+  "stt": 22,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:RDECOM Picnic 2017-27 (36178550396).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/RDECOM_Picnic_2017-27_%2836178550396%29.jpg/500px-RDECOM_Picnic_2017-27_%2836178550396%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/f/fa/RDECOM_Picnic_2017-27_%2836178550396%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:RDECOM_Picnic_2017-27_(36178550396).jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "U.S. Army RDECOM from Aberdeen Proving Ground, MD, USA",
+    "rong": 6048,
+    "cao": 4032,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Viareggio, 1970 Summer.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Viareggio%2C_1970_Summer.jpg/500px-Viareggio%2C_1970_Summer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Viareggio%2C_1970_Summer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Viareggio,_1970_Summer.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Foto Moisio",
+    "rong": 801,
+    "cao": 590,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.01507.1",
+  "level": "A2",
+  "de": "die Gewerkschaft",
+  "lemma": "Gewerkschaft",
+  "en": "trade union",
+  "stt": 23,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:The hand that will rule the world.jpg",
+    "anh": "https://upload.wikimedia.org/wikipedia/commons/3/3c/The_hand_that_will_rule_the_world.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/3/3c/The_hand_that_will_rule_the_world.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:The_hand_that_will_rule_the_world.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Ralph Chaplin",
+    "rong": 443,
+    "cao": 360,
+    "mime": "image/jpeg",
+    "qid": "Q178790",
+    "la_anh_chup": true,
+    "ma": "W1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Grand Island Federation of Labor Temple 01.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Grand_Island_Federation_of_Labor_Temple_01.jpg/500px-Grand_Island_Federation_of_Labor_Temple_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Grand_Island_Federation_of_Labor_Temple_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Grand_Island_Federation_of_Labor_Temple_01.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Myotus",
+    "rong": 3024,
+    "cao": 4032,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Newport To Be Policed By The State Soldiers; Military Rule, Denhardt Says Undesirables Must Go.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Newport_To_Be_Policed_By_The_State_Soldiers%3B_Military_Rule%2C_Denhardt_Says_Undesirables_Must_Go.jpg/500px-Newport_To_Be_Policed_By_The_State_Soldiers%3B_Military_Rule%2C_Denhardt_Says_Undesirables_Must_Go.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Newport_To_Be_Policed_By_The_State_Soldiers%3B_Military_Rule%2C_Denhardt_Says_Undesirables_Must_Go.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Newport_To_Be_Policed_By_The_State_Soldiers;_Military_Rule,_Denhardt_Says_Undesirables_Must_Go.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Unknown authorUnknown author",
+    "rong": 5396,
+    "cao": 7615,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.01270.1",
+  "level": "A2",
+  "de": "das WLAN",
+  "lemma": "WLAN",
+  "en": "Wi-Fi",
+  "stt": 24,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:WLAN PCI Card cleaned.png",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/WLAN_PCI_Card_cleaned.png/500px-WLAN_PCI_Card_cleaned.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/b/b8/WLAN_PCI_Card_cleaned.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:WLAN_PCI_Card_cleaned.png",
+    "giay_phep": "CC BY-SA 3.0",
+    "ghi_ten": true,
+    "tac_gia": "Zephyris at en.wikipedia",
+    "rong": 1024,
+    "cao": 768,
+    "mime": "image/png",
+    "qid": "Q29643",
+    "la_anh_chup": false,
+    "ma": "W1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:IRKit, Arduino-based Wi-Fi-enabled Open Source infrared remote controller device 3.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/IRKit%2C_Arduino-based_Wi-Fi-enabled_Open_Source_infrared_remote_controller_device_3.jpg/500px-IRKit%2C_Arduino-based_Wi-Fi-enabled_Open_Source_infrared_remote_controller_device_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/a/a5/IRKit%2C_Arduino-based_Wi-Fi-enabled_Open_Source_infrared_remote_controller_device_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:IRKit,_Arduino-based_Wi-Fi-enabled_Open_Source_infrared_remote_controller_device_3.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Syced",
+    "rong": 4032,
+    "cao": 3024,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Ubit AX200 Wifi6 3000 Mbps PCIE card.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Ubit_AX200_Wifi6_3000_Mbps_PCIE_card.jpg/500px-Ubit_AX200_Wifi6_3000_Mbps_PCIE_card.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/0/06/Ubit_AX200_Wifi6_3000_Mbps_PCIE_card.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Ubit_AX200_Wifi6_3000_Mbps_PCIE_card.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Abhi25t",
+    "rong": 1038,
+    "cao": 630,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.01495.1",
+  "level": "A2",
+  "de": "das Gehalt",
+  "lemma": "Gehalt",
+  "en": "salary (monthly)",
+  "stt": 25,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Daily salary IMG 0077.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Daily_salary_IMG_0077.jpg/500px-Daily_salary_IMG_0077.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/7/71/Daily_salary_IMG_0077.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Daily_salary_IMG_0077.jpg",
+    "giay_phep": "CC BY-SA 2.0 fr",
+    "ghi_ten": true,
+    "tac_gia": "",
+    "rong": 2000,
+    "cao": 2000,
+    "mime": "image/jpeg",
+    "qid": "Q194489",
+    "la_anh_chup": true,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.01979.1",
+  "level": "A2",
+  "de": "das Navi",
+  "lemma": "Navi",
+  "en": "satnav",
+  "stt": 26,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Garmin-geko-201-01.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Garmin-geko-201-01.jpg/500px-Garmin-geko-201-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/9/91/Garmin-geko-201-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Garmin-geko-201-01.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Priwo",
+    "rong": 1100,
+    "cao": 1914,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Le Museum de Florence ou collection des pierres gravées, statues, médailles et peintures qui se trouvent à Florence, principalement dans le cabinet du Grand Duc de Toscane... - gravé par M. David... - btv1b8490114x (452 of 467).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Le_Museum_de_Florence_ou_collection_des_pierres_grav%C3%A9es%2C_statues%2C_m%C3%A9dailles_et_peintures_qui_se_trouvent_%C3%A0_Florence%2C_principalement_dans_le_cabinet_du_Grand_Duc_de_Toscane..._-_grav%C3%A9_par_M._David..._-_btv1b8490114x_%28452_of_467%29.jpg/500px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/9/98/Le_Museum_de_Florence_ou_collection_des_pierres_grav%C3%A9es%2C_statues%2C_m%C3%A9dailles_et_peintures_qui_se_trouvent_%C3%A0_Florence%2C_principalement_dans_le_cabinet_du_Grand_Duc_de_Toscane..._-_grav%C3%A9_par_M._David..._-_btv1b8490114x_%28452_of_467%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Le_Museum_de_Florence_ou_collection_des_pierres_grav%C3%A9es,_statues,_m%C3%A9dailles_et_peintures_qui_se_trouvent_%C3%A0_Florence,_principalement_dans_le_cabinet_du_Grand_Duc_de_Toscane..._-_grav%C3%A9_par_M._David..._-_btv1b8490114x_(452_of_467).jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "David, F. A.. Illustrateur\n\nMulot. Auteur du texte",
+    "rong": 2993,
+    "cao": 4051,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.01506.1",
+  "level": "A2",
+  "de": "die Pflicht",
+  "lemma": "Pflicht",
+  "en": "duty",
+  "stt": 27,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Sea Breeze 2021 (6727689).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Sea_Breeze_2021_%286727689%29.jpg/500px-Sea_Breeze_2021_%286727689%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/4/46/Sea_Breeze_2021_%286727689%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Sea_Breeze_2021_(6727689).jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "U.S. Navy photo by Petty Officer 1st Class Richard Hoffner",
+    "rong": 4928,
+    "cao": 3280,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:입국 면세점 인천공항.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/%EC%9E%85%EA%B5%AD_%EB%A9%B4%EC%84%B8%EC%A0%90_%EC%9D%B8%EC%B2%9C%EA%B3%B5%ED%95%AD.jpg/500px-%EC%9E%85%EA%B5%AD_%EB%A9%B4%EC%84%B8%EC%A0%90_%EC%9D%B8%EC%B2%9C%EA%B3%B5%ED%95%AD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/a/a3/%EC%9E%85%EA%B5%AD_%EB%A9%B4%EC%84%B8%EC%A0%90_%EC%9D%B8%EC%B2%9C%EA%B3%B5%ED%95%AD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:%EC%9E%85%EA%B5%AD_%EB%A9%B4%EC%84%B8%EC%A0%90_%EC%9D%B8%EC%B2%9C%EA%B3%B5%ED%95%AD.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Bykim2012",
+    "rong": 4032,
+    "cao": 3024,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab_extra.00114.1",
+  "level": "A2",
+  "de": "die Zahl",
+  "lemma": "Zahl",
+  "en": "number, figure",
+  "stt": 28,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Numbers grid in NY.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Numbers_grid_in_NY.jpg/500px-Numbers_grid_in_NY.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/8/85/Numbers_grid_in_NY.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Numbers_grid_in_NY.jpg",
+    "giay_phep": "CC BY 2.0",
+    "ghi_ten": true,
+    "tac_gia": "Procsilas Moscas",
+    "rong": 2560,
+    "cao": 1920,
+    "mime": "image/jpeg",
+    "qid": "Q11563",
+    "la_anh_chup": true,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.01946.1",
+  "level": "A2",
+  "de": "die Versandkosten",
+  "lemma": "Versandkosten",
+  "en": "shipping costs",
+  "stt": 29,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Miami and Erie Canal boat photographs - DPLA - 07a43a8c74588092e2b210a612a2527e (page 6).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Miami_and_Erie_Canal_boat_photographs_-_DPLA_-_07a43a8c74588092e2b210a612a2527e_%28page_6%29.jpg/500px-Miami_and_Erie_Canal_boat_photographs_-_DPLA_-_07a43a8c74588092e2b210a612a2527e_%28page_6%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Miami_and_Erie_Canal_boat_photographs_-_DPLA_-_07a43a8c74588092e2b210a612a2527e_%28page_6%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Miami_and_Erie_Canal_boat_photographs_-_DPLA_-_07a43a8c74588092e2b210a612a2527e_(page_6).jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "",
+    "rong": 3858,
+    "cao": 3107,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Alta West Salisbury - 03d43d79ae.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Alta_West_Salisbury_-_03d43d79ae.jpg/500px-Alta_West_Salisbury_-_03d43d79ae.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Alta_West_Salisbury_-_03d43d79ae.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Alta_West_Salisbury_-_03d43d79ae.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Alta West Salisbury",
+    "rong": 1775,
+    "cao": 1000,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.02119.1",
+  "level": "A2",
+  "de": "die Übersetzung",
+  "lemma": "Übersetzung",
+  "en": "translation",
+  "stt": 30,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Rosetta Stone.JPG",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Rosetta_Stone.JPG/500px-Rosetta_Stone.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/2/23/Rosetta_Stone.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Rosetta_Stone.JPG",
+    "giay_phep": "CC BY-SA 4.0",
+    "ghi_ten": true,
+    "tac_gia": "Hans Hillewaert",
+    "rong": 3665,
+    "cao": 4288,
+    "mime": "image/jpeg",
+    "qid": "Q7553",
+    "la_anh_chup": true,
+    "ma": "W1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Rosetta Stone BW.jpeg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Rosetta_Stone_BW.jpeg/500px-Rosetta_Stone_BW.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Rosetta_Stone_BW.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Rosetta_Stone_BW.jpeg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Unknown authorUnknown author",
+    "rong": 1612,
+    "cao": 2066,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Schelling, Sistema dell'idealismo trascendentale.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Schelling%2C_Sistema_dell%27idealismo_trascendentale.jpg/500px-Schelling%2C_Sistema_dell%27idealismo_trascendentale.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Schelling%2C_Sistema_dell%27idealismo_trascendentale.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Schelling,_Sistema_dell%27idealismo_trascendentale.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Friedrich Wilhelm Joseph Schelling (1775–1854)",
+    "rong": 1011,
+    "cao": 1600,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.01452.1",
+  "level": "A2",
+  "de": "der Bewerber",
+  "lemma": "Bewerber",
+  "en": "applicant",
+  "stt": 31,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab.02124.1",
+  "level": "A2",
+  "de": "das Geschlecht",
+  "lemma": "Geschlecht",
+  "en": "sex, gender",
+  "stt": 32,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab.01596.1",
+  "level": "A2",
+  "de": "der Verband",
+  "lemma": "Verband",
+  "en": "bandage",
+  "stt": 33,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab_extra.00109.1",
+  "level": "A2",
+  "de": "das Heimatland",
+  "lemma": "Heimatland",
+  "en": "home country",
+  "stt": 34,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Thomas davatz 01.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Thomas_davatz_01.jpg/500px-Thomas_davatz_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Thomas_davatz_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Thomas_davatz_01.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Unknown authorUnknown author",
+    "rong": 1968,
+    "cao": 2632,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Australian emigrant ship 1873.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Australian_emigrant_ship_1873.jpg/500px-Australian_emigrant_ship_1873.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Australian_emigrant_ship_1873.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Australian_emigrant_ship_1873.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Australian town and country journal",
+    "rong": 3284,
+    "cao": 2839,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.01604.1",
+  "level": "A2",
+  "de": "die Halsschmerzen",
+  "lemma": "Halsschmerzen",
+  "en": "sore throat",
+  "stt": 35,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:US Navy 040113-N-4614W-005 Capt. Wan Mun Chin examines a patient suffering from a sore throat and high fever.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/US_Navy_040113-N-4614W-005_Capt._Wan_Mun_Chin_examines_a_patient_suffering_from_a_sore_throat_and_high_fever.jpg/500px-US_Navy_040113-N-4614W-005_Capt._Wan_Mun_Chin_examines_a_patient_suffering_from_a_sore_throat_and_high_fever.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/a/ab/US_Navy_040113-N-4614W-005_Capt._Wan_Mun_Chin_examines_a_patient_suffering_from_a_sore_throat_and_high_fever.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:US_Navy_040113-N-4614W-005_Capt._Wan_Mun_Chin_examines_a_patient_suffering_from_a_sore_throat_and_high_fever.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "U.S. Navy photo by Journalist 1st Class Jeremy L. Wood.",
+    "rong": 3008,
+    "cao": 1960,
+    "mime": "image/jpeg",
+    "qid": "Q1292082",
+    "la_anh_chup": true,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.01128.1",
+  "level": "A2",
+  "de": "der Umzug",
+  "lemma": "Umzug",
+  "en": "move (to a new home)",
+  "stt": 36,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab_extra.00087.1",
+  "level": "A2",
+  "de": "der Anruf",
+  "lemma": "Anruf",
+  "en": "(phone) call",
+  "stt": 37,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab.01194.1",
+  "level": "A2",
+  "de": "das Schild",
+  "lemma": "Schild",
+  "en": "sign",
+  "stt": 38,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Borg beers.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Borg_beers.jpg/500px-Borg_beers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/5/54/Borg_beers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Borg_beers.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "User:Mahlum",
+    "rong": 784,
+    "cao": 585,
+    "mime": "image/jpeg",
+    "qid": "Q722218",
+    "la_anh_chup": true,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.01752.1",
+  "level": "A2",
+  "de": "das Paar",
+  "lemma": "Paar",
+  "en": "couple",
+  "stt": 39,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:A Dagomba couple from farm 02.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/A_Dagomba_couple_from_farm_02.jpg/500px-A_Dagomba_couple_from_farm_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/9/99/A_Dagomba_couple_from_farm_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:A_Dagomba_couple_from_farm_02.jpg",
+    "giay_phep": "CC BY-SA 4.0",
+    "ghi_ten": true,
+    "tac_gia": "Sir Amugi",
+    "rong": 935,
+    "cao": 1335,
+    "mime": "image/jpeg",
+    "qid": "Q219160",
+    "la_anh_chup": true,
+    "ma": "W1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Histoire de M. Crépin.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Histoire_de_M._Cr%C3%A9pin.jpg/500px-Histoire_de_M._Cr%C3%A9pin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/6/65/Histoire_de_M._Cr%C3%A9pin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Histoire_de_M._Cr%C3%A9pin.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Rodolphe Töpffer",
+    "rong": 1150,
+    "cao": 633,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Трироговы Г.В. и Н.Н. (Зузина) диньдя и малюля.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/%D0%A2%D1%80%D0%B8%D1%80%D0%BE%D0%B3%D0%BE%D0%B2%D1%8B_%D0%93.%D0%92._%D0%B8_%D0%9D.%D0%9D._%28%D0%97%D1%83%D0%B7%D0%B8%D0%BD%D0%B0%29_%D0%B4%D0%B8%D0%BD%D1%8C%D0%B4%D1%8F_%D0%B8_%D0%BC%D0%B0%D0%BB%D1%8E%D0%BB%D1%8F.jpg/500px-%D0%A2%D1%80%D0%B8%D1%80%D0%BE%D0%B3%D0%BE%D0%B2%D1%8B_%D0%93.%D0%92._%D0%B8_%D0%9D.%D0%9D._%28%D0%97%D1%83%D0%B7%D0%B8%D0%BD%D0%B0%29_%D0%B4%D0%B8%D0%BD%D1%8C%D0%B4%D1%8F_%D0%B8_%D0%BC%D0%B0%D0%BB%D1%8E%D0%BB%D1%8F.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/d/db/%D0%A2%D1%80%D0%B8%D1%80%D0%BE%D0%B3%D0%BE%D0%B2%D1%8B_%D0%93.%D0%92._%D0%B8_%D0%9D.%D0%9D._%28%D0%97%D1%83%D0%B7%D0%B8%D0%BD%D0%B0%29_%D0%B4%D0%B8%D0%BD%D1%8C%D0%B4%D1%8F_%D0%B8_%D0%BC%D0%B0%D0%BB%D1%8E%D0%BB%D1%8F.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:%D0%A2%D1%80%D0%B8%D1%80%D0%BE%D0%B3%D0%BE%D0%B2%D1%8B_%D0%93.%D0%92._%D0%B8_%D0%9D.%D0%9D._(%D0%97%D1%83%D0%B7%D0%B8%D0%BD%D0%B0)_%D0%B4%D0%B8%D0%BD%D1%8C%D0%B4%D1%8F_%D0%B8_%D0%BC%D0%B0%D0%BB%D1%8E%D0%BB%D1%8F.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Вознесенский Д.С.",
+    "rong": 6689,
+    "cao": 7935,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.01471.1",
+  "level": "A2",
+  "de": "der Chef",
+  "lemma": "Chef",
+  "en": "boss",
+  "stt": 40,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab.02329.1",
+  "level": "B1",
+  "de": "die Tiefgarage",
+  "lemma": "Tiefgarage",
+  "en": "underground garage",
+  "stt": 41,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Apakszemes stavvieta - panoramio (1).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Apakszemes_stavvieta_-_panoramio_%281%29.jpg/500px-Apakszemes_stavvieta_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Apakszemes_stavvieta_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Apakszemes_stavvieta_-_panoramio_(1).jpg",
+    "giay_phep": "CC BY 3.0",
+    "ghi_ten": true,
+    "tac_gia": "Dmitrijs Purgalvis",
+    "rong": 1600,
+    "cao": 1200,
+    "mime": "image/jpeg",
+    "qid": "Q2431970",
+    "la_anh_chup": true,
+    "ma": "W1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Многоэтажный гараж в Бирюлёво Бирюлёвская улица 51к2.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D1%8D%D1%82%D0%B0%D0%B6%D0%BD%D1%8B%D0%B9_%D0%B3%D0%B0%D1%80%D0%B0%D0%B6_%D0%B2_%D0%91%D0%B8%D1%80%D1%8E%D0%BB%D1%91%D0%B2%D0%BE_%D0%91%D0%B8%D1%80%D1%8E%D0%BB%D1%91%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D1%83%D0%BB%D0%B8%D1%86%D0%B0_51%D0%BA2.jpg/500px-%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D1%8D%D1%82%D0%B0%D0%B6%D0%BD%D1%8B%D0%B9_%D0%B3%D0%B0%D1%80%D0%B0%D0%B6_%D0%B2_%D0%91%D0%B8%D1%80%D1%8E%D0%BB%D1%91%D0%B2%D0%BE_%D0%91%D0%B8%D1%80%D1%8E%D0%BB%D1%91%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D1%83%D0%BB%D0%B8%D1%86%D0%B0_51%D0%BA2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/a/a6/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D1%8D%D1%82%D0%B0%D0%B6%D0%BD%D1%8B%D0%B9_%D0%B3%D0%B0%D1%80%D0%B0%D0%B6_%D0%B2_%D0%91%D0%B8%D1%80%D1%8E%D0%BB%D1%91%D0%B2%D0%BE_%D0%91%D0%B8%D1%80%D1%8E%D0%BB%D1%91%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D1%83%D0%BB%D0%B8%D1%86%D0%B0_51%D0%BA2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D1%8D%D1%82%D0%B0%D0%B6%D0%BD%D1%8B%D0%B9_%D0%B3%D0%B0%D1%80%D0%B0%D0%B6_%D0%B2_%D0%91%D0%B8%D1%80%D1%8E%D0%BB%D1%91%D0%B2%D0%BE_%D0%91%D0%B8%D1%80%D1%8E%D0%BB%D1%91%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D1%83%D0%BB%D0%B8%D1%86%D0%B0_51%D0%BA2.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Svetlov Artem",
+    "rong": 4608,
+    "cao": 3072,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.03216.1",
+  "level": "B1",
+  "de": "die Hauptaussage",
+  "lemma": "Hauptaussage",
+  "en": "main message",
+  "stt": 42,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:No, Not the Steam Roller - DPLA - 3b163f71efd87455e3f66d6c403f305c.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/No%2C_Not_the_Steam_Roller_-_DPLA_-_3b163f71efd87455e3f66d6c403f305c.jpg/500px-No%2C_Not_the_Steam_Roller_-_DPLA_-_3b163f71efd87455e3f66d6c403f305c.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/2/2b/No%2C_Not_the_Steam_Roller_-_DPLA_-_3b163f71efd87455e3f66d6c403f305c.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:No,_Not_the_Steam_Roller_-_DPLA_-_3b163f71efd87455e3f66d6c403f305c.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Bartholomew, Charles Lewis 'Bart', 1869-1949",
+    "rong": 3396,
+    "cao": 4446,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Address by the President of Ukraine on the Fourth Anniversary of the Beginning of Russia’s Full-Scale Invasion of Ukraine. (55113242776).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Address_by_the_President_of_Ukraine_on_the_Fourth_Anniversary_of_the_Beginning_of_Russia%E2%80%99s_Full-Scale_Invasion_of_Ukraine._%2855113242776%29.jpg/500px-Address_by_the_President_of_Ukraine_on_the_Fourth_Anniversary_of_the_Beginning_of_Russia%E2%80%99s_Full-Scale_Invasion_of_Ukraine._%2855113242776%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/0/05/Address_by_the_President_of_Ukraine_on_the_Fourth_Anniversary_of_the_Beginning_of_Russia%E2%80%99s_Full-Scale_Invasion_of_Ukraine._%2855113242776%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Address_by_the_President_of_Ukraine_on_the_Fourth_Anniversary_of_the_Beginning_of_Russia%E2%80%99s_Full-Scale_Invasion_of_Ukraine._(55113242776).jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "President Of Ukraine from Україна",
+    "rong": 2400,
+    "cao": 1601,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.02573.1",
+  "level": "B1",
+  "de": "die Einwegflasche",
+  "lemma": "Einwegflasche",
+  "en": "single-use bottle",
+  "stt": 43,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab.02722.1",
+  "level": "B1",
+  "de": "der Ablauf",
+  "lemma": "Ablauf",
+  "en": "order of events, schedule",
+  "stt": 44,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Medical Readiness Command Europe Strategic Offsite 2024 (8236155).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Medical_Readiness_Command_Europe_Strategic_Offsite_2024_%288236155%29.jpg/500px-Medical_Readiness_Command_Europe_Strategic_Offsite_2024_%288236155%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Medical_Readiness_Command_Europe_Strategic_Offsite_2024_%288236155%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Medical_Readiness_Command_Europe_Strategic_Offsite_2024_(8236155).jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "U.S. Department of Defense photo by Staff Sgt. Krystal England",
+    "rong": 8256,
+    "cao": 4640,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:USAF, USMC, ROKAF EOD train interoperability (9006571).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/USAF%2C_USMC%2C_ROKAF_EOD_train_interoperability_%289006571%29.jpg/500px-USAF%2C_USMC%2C_ROKAF_EOD_train_interoperability_%289006571%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/e/ec/USAF%2C_USMC%2C_ROKAF_EOD_train_interoperability_%289006571%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:USAF,_USMC,_ROKAF_EOD_train_interoperability_(9006571).jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "U.S. Air Force 138FW by Senior Airman Landon Gunsauls",
+    "rong": 6048,
+    "cao": 4024,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab_extra.00155.1",
+  "level": "B1",
+  "de": "das Pech",
+  "lemma": "Pech",
+  "en": "bad luck",
+  "stt": 45,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab.03200.1",
+  "level": "B1",
+  "de": "das Kindergeld",
+  "lemma": "Kindergeld",
+  "en": "child benefit",
+  "stt": 46,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Simin Hossain Speech National Level Research Finding Dissemination Program Dhaka 2024-06-10 (PID-0007951).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Simin_Hossain_Speech_National_Level_Research_Finding_Dissemination_Program_Dhaka_2024-06-10_%28PID-0007951%29.jpg/500px-Simin_Hossain_Speech_National_Level_Research_Finding_Dissemination_Program_Dhaka_2024-06-10_%28PID-0007951%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Simin_Hossain_Speech_National_Level_Research_Finding_Dissemination_Program_Dhaka_2024-06-10_%28PID-0007951%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Simin_Hossain_Speech_National_Level_Research_Finding_Dissemination_Program_Dhaka_2024-06-10_(PID-0007951).jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Press Information Department",
+    "rong": 2589,
+    "cao": 1428,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Health Minister Samanta Lal Sen Speech At Research Finding Dissemination Program 2024-06-10 (PID-0007945).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Health_Minister_Samanta_Lal_Sen_Speech_At_Research_Finding_Dissemination_Program_2024-06-10_%28PID-0007945%29.jpg/500px-Health_Minister_Samanta_Lal_Sen_Speech_At_Research_Finding_Dissemination_Program_2024-06-10_%28PID-0007945%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Health_Minister_Samanta_Lal_Sen_Speech_At_Research_Finding_Dissemination_Program_2024-06-10_%28PID-0007945%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Health_Minister_Samanta_Lal_Sen_Speech_At_Research_Finding_Dissemination_Program_2024-06-10_(PID-0007945).jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Press Information Department",
+    "rong": 7485,
+    "cao": 2555,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.02476.1",
+  "level": "B1",
+  "de": "die Buchhandlung",
+  "lemma": "Buchhandlung",
+  "en": "bookshop",
+  "stt": 47,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:ChungyoEslite fullsize.png",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/ChungyoEslite_fullsize.png/500px-ChungyoEslite_fullsize.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/c/c8/ChungyoEslite_fullsize.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:ChungyoEslite_fullsize.png",
+    "giay_phep": "CC BY-SA 3.0",
+    "ghi_ten": true,
+    "tac_gia": "Essolo",
+    "rong": 1600,
+    "cao": 1200,
+    "mime": "image/png",
+    "qid": "Q200764",
+    "la_anh_chup": false,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.03152.1",
+  "level": "B1",
+  "de": "die Demokratie",
+  "lemma": "Demokratie",
+  "en": "democracy",
+  "stt": 48,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Election MG 3455.JPG",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Election_MG_3455.JPG/500px-Election_MG_3455.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Election_MG_3455.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Election_MG_3455.JPG",
+    "giay_phep": "CC BY-SA 2.0 fr",
+    "ghi_ten": true,
+    "tac_gia": "Rama",
+    "rong": 4368,
+    "cao": 2912,
+    "mime": "image/jpeg",
+    "qid": "Q7174",
+    "la_anh_chup": true,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.03240.1",
+  "level": "B1",
+  "de": "der Satz",
+  "lemma": "Satz",
+  "en": "sentence",
+  "stt": 49,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab.02693.1",
+  "level": "B1",
+  "de": "die Kleiderspende",
+  "lemma": "Kleiderspende",
+  "en": "donation of clothes",
+  "stt": 50,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab.02470.1",
+  "level": "B1",
+  "de": "die Tätigkeit",
+  "lemma": "Tätigkeit",
+  "en": "activity, duties",
+  "stt": 51,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Kampfanzug See.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Kampfanzug_See.jpg/500px-Kampfanzug_See.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/4/44/Kampfanzug_See.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Kampfanzug_See.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Ricky Selvan",
+    "rong": 1280,
+    "cao": 960,
+    "mime": "image/jpeg",
+    "qid": "Q1914636",
+    "la_anh_chup": true,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.02383.1",
+  "level": "B1",
+  "de": "die Journalistin",
+  "lemma": "Journalistin",
+  "en": "(female) journalist",
+  "stt": 52,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Landes wla bfkuu denkmayr 0192 (35381936821).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Landes_wla_bfkuu_denkmayr_0192_%2835381936821%29.jpg/500px-Landes_wla_bfkuu_denkmayr_0192_%2835381936821%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Landes_wla_bfkuu_denkmayr_0192_%2835381936821%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Landes_wla_bfkuu_denkmayr_0192_(35381936821).jpg",
+    "giay_phep": "CC BY 2.0",
+    "ghi_ten": true,
+    "tac_gia": "Pressestelle BFK Urfahr-Umgebung",
+    "rong": 2465,
+    "cao": 1648,
+    "mime": "image/jpeg",
+    "qid": "Q1930187",
+    "la_anh_chup": true,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.02345.1",
+  "level": "B1",
+  "de": "der Respekt",
+  "lemma": "Respekt",
+  "en": "respect",
+  "stt": 53,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Frédéric Soulacroix - The Cavalier's Kiss.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Fr%C3%A9d%C3%A9ric_Soulacroix_-_The_Cavalier%27s_Kiss.jpg/500px-Fr%C3%A9d%C3%A9ric_Soulacroix_-_The_Cavalier%27s_Kiss.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Fr%C3%A9d%C3%A9ric_Soulacroix_-_The_Cavalier%27s_Kiss.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Fr%C3%A9d%C3%A9ric_Soulacroix_-_The_Cavalier%27s_Kiss.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Frédéric Soulacroix",
+    "rong": 1000,
+    "cao": 1550,
+    "mime": "image/jpeg",
+    "qid": "Q28510",
+    "la_anh_chup": true,
+    "ma": "W1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Sea Breeze 2021 (6727689).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Sea_Breeze_2021_%286727689%29.jpg/500px-Sea_Breeze_2021_%286727689%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/4/46/Sea_Breeze_2021_%286727689%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Sea_Breeze_2021_(6727689).jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "U.S. Navy photo by Petty Officer 1st Class Richard Hoffner",
+    "rong": 4928,
+    "cao": 3280,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Capa do livro \"De repente, nas profundezas do bosque\".jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Capa_do_livro_%22De_repente%2C_nas_profundezas_do_bosque%22.jpg/500px-Capa_do_livro_%22De_repente%2C_nas_profundezas_do_bosque%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/3/31/Capa_do_livro_%22De_repente%2C_nas_profundezas_do_bosque%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Capa_do_livro_%22De_repente,_nas_profundezas_do_bosque%22.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Mariana G. Tizzatto",
+    "rong": 1200,
+    "cao": 1600,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.03000.1",
+  "level": "B1",
+  "de": "der Ladenschluss",
+  "lemma": "Ladenschluss",
+  "en": "closing time of shops",
+  "stt": 54,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab.02925.1",
+  "level": "B1",
+  "de": "die Reiseroute",
+  "lemma": "Reiseroute",
+  "en": "route, itinerary",
+  "stt": 55,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab_extra.00202.1",
+  "level": "B1",
+  "de": "das Werk",
+  "lemma": "Werk",
+  "en": "factory, plant; work",
+  "stt": 56,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Caboclo by Jean-Baptiste Debret 1834.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Caboclo_by_Jean-Baptiste_Debret_1834.jpg/500px-Caboclo_by_Jean-Baptiste_Debret_1834.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/d/df/Caboclo_by_Jean-Baptiste_Debret_1834.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Caboclo_by_Jean-Baptiste_Debret_1834.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Jean-Baptiste Debret",
+    "rong": 3000,
+    "cao": 2058,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Boletus luridus 2011 G1.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Boletus_luridus_2011_G1.jpg/500px-Boletus_luridus_2011_G1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/3/31/Boletus_luridus_2011_G1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Boletus_luridus_2011_G1.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "George Chernilevsky",
+    "rong": 3600,
+    "cao": 2800,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.02641.1",
+  "level": "B1",
+  "de": "der Komfort",
+  "lemma": "Komfort",
+  "en": "comfort",
+  "stt": 57,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab.02819.1",
+  "level": "B1",
+  "de": "der Gesundheitstag",
+  "lemma": "Gesundheitstag",
+  "en": "health day (at work)",
+  "stt": 58,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:LIY 1980 MiNr0811 pm B002.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/LIY_1980_MiNr0811_pm_B002.jpg/500px-LIY_1980_MiNr0811_pm_B002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/a/ad/LIY_1980_MiNr0811_pm_B002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:LIY_1980_MiNr0811_pm_B002.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Post of Libya",
+    "rong": 1604,
+    "cao": 1236,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.02658.1",
+  "level": "B1",
+  "de": "das Schach",
+  "lemma": "Schach",
+  "en": "chess",
+  "stt": 59,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Opening chess position from black side.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Opening_chess_position_from_black_side.jpg/500px-Opening_chess_position_from_black_side.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Opening_chess_position_from_black_side.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Opening_chess_position_from_black_side.jpg",
+    "giay_phep": "CC BY-SA 3.0",
+    "ghi_ten": true,
+    "tac_gia": "MichaelMaggs",
+    "rong": 3190,
+    "cao": 2196,
+    "mime": "image/jpeg",
+    "qid": "Q718",
+    "la_anh_chup": true,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.03204.1",
+  "level": "B1",
+  "de": "das Diagramm",
+  "lemma": "Diagramm",
+  "en": "diagram, chart",
+  "stt": 60,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:CPT-Databases-ExampleLinkTables.svg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/CPT-Databases-ExampleLinkTables.svg/500px-CPT-Databases-ExampleLinkTables.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/f/f8/CPT-Databases-ExampleLinkTables.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:CPT-Databases-ExampleLinkTables.svg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Pluke",
+    "rong": 632,
+    "cao": 253,
+    "mime": "image/svg+xml",
+    "qid": "Q959962",
+    "la_anh_chup": false,
+    "ma": "W1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Greek Buildings Represented by Fragments in the British Museum (1908), page 3.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Greek_Buildings_Represented_by_Fragments_in_the_British_Museum_%281908%29%2C_page_3.jpg/500px-Greek_Buildings_Represented_by_Fragments_in_the_British_Museum_%281908%29%2C_page_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Greek_Buildings_Represented_by_Fragments_in_the_British_Museum_%281908%29%2C_page_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Greek_Buildings_Represented_by_Fragments_in_the_British_Museum_(1908),_page_3.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Unknown authorUnknown author",
+    "rong": 1195,
+    "cao": 505,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Punching shear in foundation.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Punching_shear_in_foundation.jpg/500px-Punching_shear_in_foundation.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/4/42/Punching_shear_in_foundation.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Punching_shear_in_foundation.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Mautassim khan",
+    "rong": 1558,
+    "cao": 1005,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.04126.1",
+  "level": "B2",
+  "de": "die Bücherei",
+  "lemma": "Bücherei",
+  "en": "(public) library",
+  "stt": 61,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Austria - Göttweig Abbey - 2015.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Austria_-_G%C3%B6ttweig_Abbey_-_2015.jpg/500px-Austria_-_G%C3%B6ttweig_Abbey_-_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Austria_-_G%C3%B6ttweig_Abbey_-_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Austria_-_G%C3%B6ttweig_Abbey_-_2015.jpg",
+    "giay_phep": "CC BY-SA 3.0",
+    "ghi_ten": true,
+    "tac_gia": "Jorge Royan",
+    "rong": 4368,
+    "cao": 2912,
+    "mime": "image/jpeg",
+    "qid": "Q7075",
+    "la_anh_chup": true,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.03864.1",
+  "level": "B2",
+  "de": "die Patenschaft",
+  "lemma": "Patenschaft",
+  "en": "sponsorship, godparenthood",
+  "stt": 62,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Voetbalteam voor auto sponsor Bowling Heemskerk De Boerderij BV, aug. 1974.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Voetbalteam_voor_auto_sponsor_Bowling_Heemskerk_De_Boerderij_BV%2C_aug._1974.jpg/500px-Voetbalteam_voor_auto_sponsor_Bowling_Heemskerk_De_Boerderij_BV%2C_aug._1974.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Voetbalteam_voor_auto_sponsor_Bowling_Heemskerk_De_Boerderij_BV%2C_aug._1974.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Voetbalteam_voor_auto_sponsor_Bowling_Heemskerk_De_Boerderij_BV,_aug._1974.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Fotopersbureau De Boer",
+    "rong": 3490,
+    "cao": 2343,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:NASCAR practice.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/NASCAR_practice.jpg/500px-NASCAR_practice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/d/d6/NASCAR_practice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:NASCAR_practice.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "U.S. Air Force photo by Larry McTighe",
+    "rong": 2094,
+    "cao": 1368,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.04217.1",
+  "level": "B2",
+  "de": "der Wahlkreis",
+  "lemma": "Wahlkreis",
+  "en": "constituency",
+  "stt": 63,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:The Ohio Senate - DPLA - 8363e15020ee154831886768381905fc (page 11).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/The_Ohio_Senate_-_DPLA_-_8363e15020ee154831886768381905fc_%28page_11%29.jpg/500px-The_Ohio_Senate_-_DPLA_-_8363e15020ee154831886768381905fc_%28page_11%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/e/eb/The_Ohio_Senate_-_DPLA_-_8363e15020ee154831886768381905fc_%28page_11%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:The_Ohio_Senate_-_DPLA_-_8363e15020ee154831886768381905fc_(page_11).jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Ohio General Assembly",
+    "rong": 3261,
+    "cao": 4315,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Ohio Senate 116th General Assembly 1993-1994 - DPLA - f6883d0776f30f81b4c0ebe18e9c9587 (page 14).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Ohio_Senate_116th_General_Assembly_1993-1994_-_DPLA_-_f6883d0776f30f81b4c0ebe18e9c9587_%28page_14%29.jpg/500px-Ohio_Senate_116th_General_Assembly_1993-1994_-_DPLA_-_f6883d0776f30f81b4c0ebe18e9c9587_%28page_14%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/1/18/Ohio_Senate_116th_General_Assembly_1993-1994_-_DPLA_-_f6883d0776f30f81b4c0ebe18e9c9587_%28page_14%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Ohio_Senate_116th_General_Assembly_1993-1994_-_DPLA_-_f6883d0776f30f81b4c0ebe18e9c9587_(page_14).jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Ohio General Assembly",
+    "rong": 3400,
+    "cao": 3400,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.04421.1",
+  "level": "B2",
+  "de": "die Partnerschaft",
+  "lemma": "Partnerschaft",
+  "en": "partnership",
+  "stt": 64,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Москва. Товарищество скоропечатни А. А. Левенсон - реклама.1912-13,вып.Метрополь.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0._%D0%A2%D0%BE%D0%B2%D0%B0%D1%80%D0%B8%D1%89%D0%B5%D1%81%D1%82%D0%B2%D0%BE_%D1%81%D0%BA%D0%BE%D1%80%D0%BE%D0%BF%D0%B5%D1%87%D0%B0%D1%82%D0%BD%D0%B8_%D0%90._%D0%90._%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D1%81%D0%BE%D0%BD_-_%D1%80%D0%B5%D0%BA%D0%BB%D0%B0%D0%BC%D0%B0.1912-13%2C%D0%B2%D1%8B%D0%BF.%D0%9C%D0%B5%D1%82%D1%80%D0%BE%D0%BF%D0%BE%D0%BB%D1%8C.jpg/500px-%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0._%D0%A2%D0%BE%D0%B2%D0%B0%D1%80%D0%B8%D1%89%D0%B5%D1%81%D1%82%D0%B2%D0%BE_%D1%81%D0%BA%D0%BE%D1%80%D0%BE%D0%BF%D0%B5%D1%87%D0%B0%D1%82%D0%BD%D0%B8_%D0%90._%D0%90._%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D1%81%D0%BE%D0%BD_-_%D1%80%D0%B5%D0%BA%D0%BB%D0%B0%D0%BC%D0%B0.1912-13%2C%D0%B2%D1%8B%D0%BF.%D0%9C%D0%B5%D1%82%D1%80%D0%BE%D0%BF%D0%BE%D0%BB%D1%8C.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/7/7a/%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0._%D0%A2%D0%BE%D0%B2%D0%B0%D1%80%D0%B8%D1%89%D0%B5%D1%81%D1%82%D0%B2%D0%BE_%D1%81%D0%BA%D0%BE%D1%80%D0%BE%D0%BF%D0%B5%D1%87%D0%B0%D1%82%D0%BD%D0%B8_%D0%90._%D0%90._%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D1%81%D0%BE%D0%BD_-_%D1%80%D0%B5%D0%BA%D0%BB%D0%B0%D0%BC%D0%B0.1912-13%2C%D0%B2%D1%8B%D0%BF.%D0%9C%D0%B5%D1%82%D1%80%D0%BE%D0%BF%D0%BE%D0%BB%D1%8C.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0._%D0%A2%D0%BE%D0%B2%D0%B0%D1%80%D0%B8%D1%89%D0%B5%D1%81%D1%82%D0%B2%D0%BE_%D1%81%D0%BA%D0%BE%D1%80%D0%BE%D0%BF%D0%B5%D1%87%D0%B0%D1%82%D0%BD%D0%B8_%D0%90._%D0%90._%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D1%81%D0%BE%D0%BD_-_%D1%80%D0%B5%D0%BA%D0%BB%D0%B0%D0%BC%D0%B0.1912-13,%D0%B2%D1%8B%D0%BF.%D0%9C%D0%B5%D1%82%D1%80%D0%BE%D0%BF%D0%BE%D0%BB%D1%8C.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Левенсон",
+    "rong": 1402,
+    "cao": 922,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Chief Ladosu Ladapo Sons and Co Bashorun Ibadan.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Chief_Ladosu_Ladapo_Sons_and_Co_Bashorun_Ibadan.jpg/500px-Chief_Ladosu_Ladapo_Sons_and_Co_Bashorun_Ibadan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/6/66/Chief_Ladosu_Ladapo_Sons_and_Co_Bashorun_Ibadan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Chief_Ladosu_Ladapo_Sons_and_Co_Bashorun_Ibadan.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Ourlibrary",
+    "rong": 1080,
+    "cao": 810,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.04516.1",
+  "level": "B2",
+  "de": "das Feedback",
+  "lemma": "Feedback",
+  "en": "feedback",
+  "stt": 65,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:General Feedback Loop.svg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/General_Feedback_Loop.svg/500px-General_Feedback_Loop.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/b/b0/General_Feedback_Loop.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:General_Feedback_Loop.svg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "GliderMaven",
+    "rong": 771,
+    "cao": 359,
+    "mime": "image/svg+xml",
+    "qid": "Q183635",
+    "la_anh_chup": false,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "vocab_extra.00385.1",
+  "level": "B2",
+  "de": "der Rand",
+  "lemma": "Rand",
+  "en": "edge",
+  "stt": 66,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab.03855.1",
+  "level": "B2",
+  "de": "die Begegnung",
+  "lemma": "Begegnung",
+  "en": "meeting, encounter",
+  "stt": 67,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Staff meeting (3).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Staff_meeting_%283%29.jpg/500px-Staff_meeting_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Staff_meeting_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Staff_meeting_(3).jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Bill Branson (Photographer)",
+    "rong": 2700,
+    "cao": 1800,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Nla.obj-150672660-1.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Nla.obj-150672660-1.jpg/500px-Nla.obj-150672660-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Nla.obj-150672660-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Nla.obj-150672660-1.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "G. M. Matthews",
+    "rong": 1000,
+    "cao": 766,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.04534.1",
+  "level": "B2",
+  "de": "der Lesestil",
+  "lemma": "Lesestil",
+  "en": "reading style",
+  "stt": 68,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab.04388.1",
+  "level": "B2",
+  "de": "der Balken",
+  "lemma": "Balken",
+  "en": "bar",
+  "stt": 69,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Wikipedia Bär Berlin, Germany.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Wikipedia_B%C3%A4r_Berlin%2C_Germany.jpg/500px-Wikipedia_B%C3%A4r_Berlin%2C_Germany.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Wikipedia_B%C3%A4r_Berlin%2C_Germany.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Wikipedia_B%C3%A4r_Berlin,_Germany.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Editorq35",
+    "rong": 828,
+    "cao": 621,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Pinkbärhintersofa.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Pinkb%C3%A4rhintersofa.jpg/500px-Pinkb%C3%A4rhintersofa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/2/24/Pinkb%C3%A4rhintersofa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Pinkb%C3%A4rhintersofa.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Tobilifetime",
+    "rong": 3024,
+    "cao": 4032,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.03626.1",
+  "level": "B2",
+  "de": "die Nutzungsbedingungen",
+  "lemma": "Nutzungsbedingungen",
+  "en": "terms of use",
+  "stt": 70,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab.03461.1",
+  "level": "B2",
+  "de": "die Einigung",
+  "lemma": "Einigung",
+  "en": "agreement",
+  "stt": 71,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab.03573.1",
+  "level": "B2",
+  "de": "die Desinformation",
+  "lemma": "Desinformation",
+  "en": "disinformation",
+  "stt": 72,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Disinformation vs Misinformation.svg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Disinformation_vs_Misinformation.svg/500px-Disinformation_vs_Misinformation.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Disinformation_vs_Misinformation.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Disinformation_vs_Misinformation.svg",
+    "giay_phep": "CC BY-SA 4.0",
+    "ghi_ten": true,
+    "tac_gia": "Srijankedia (original), Eman235 (vector recreation)",
+    "rong": 800,
+    "cao": 600,
+    "mime": "image/svg+xml",
+    "qid": "Q189656",
+    "la_anh_chup": false,
+    "ma": "W1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Foto en negro.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Foto_en_negro.jpg/500px-Foto_en_negro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/a/af/Foto_en_negro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Foto_en_negro.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Juanmi El guapo",
+    "rong": 1080,
+    "cao": 1920,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.04494.1",
+  "level": "B2",
+  "de": "die Mimik",
+  "lemma": "Mimik",
+  "en": "facial expression",
+  "stt": 73,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Darwin, The expression of the emotions... Wellcome L0029489.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Darwin%2C_The_expression_of_the_emotions..._Wellcome_L0029489.jpg/500px-Darwin%2C_The_expression_of_the_emotions..._Wellcome_L0029489.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Darwin%2C_The_expression_of_the_emotions..._Wellcome_L0029489.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Darwin,_The_expression_of_the_emotions..._Wellcome_L0029489.jpg",
+    "giay_phep": "CC BY 4.0",
+    "ghi_ten": true,
+    "tac_gia": "",
+    "rong": 1179,
+    "cao": 1848,
+    "mime": "image/jpeg",
+    "qid": "Q327968",
+    "la_anh_chup": true,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.04106.1",
+  "level": "B2",
+  "de": "die Kurzgeschichte",
+  "lemma": "Kurzgeschichte",
+  "en": "short story",
+  "stt": 74,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Uncle Tim's Compromise on Christmas, by Ruth McEnery Stuart, page 2 of 3.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Uncle_Tim%27s_Compromise_on_Christmas%2C_by_Ruth_McEnery_Stuart%2C_page_2_of_3.jpg/500px-Uncle_Tim%27s_Compromise_on_Christmas%2C_by_Ruth_McEnery_Stuart%2C_page_2_of_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Uncle_Tim%27s_Compromise_on_Christmas%2C_by_Ruth_McEnery_Stuart%2C_page_2_of_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Uncle_Tim%27s_Compromise_on_Christmas,_by_Ruth_McEnery_Stuart,_page_2_of_3.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Painting by Henry Ossawa Tanner\n\nText by Ruth McEnery Stuart",
+    "rong": 2184,
+    "cao": 3198,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Борец (медведь).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/%D0%91%D0%BE%D1%80%D0%B5%D1%86_%28%D0%BC%D0%B5%D0%B4%D0%B2%D0%B5%D0%B4%D1%8C%29.jpg/500px-%D0%91%D0%BE%D1%80%D0%B5%D1%86_%28%D0%BC%D0%B5%D0%B4%D0%B2%D0%B5%D0%B4%D1%8C%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/a/a1/%D0%91%D0%BE%D1%80%D0%B5%D1%86_%28%D0%BC%D0%B5%D0%B4%D0%B2%D0%B5%D0%B4%D1%8C%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%BE%D1%80%D0%B5%D1%86_(%D0%BC%D0%B5%D0%B4%D0%B2%D0%B5%D0%B4%D1%8C).jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Unknown authorUnknown author",
+    "rong": 882,
+    "cao": 993,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.03531.1",
+  "level": "B2",
+  "de": "die Nachrichtenagentur",
+  "lemma": "Nachrichtenagentur",
+  "en": "news agency",
+  "stt": 75,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Bundesarchiv B 145 Bild-F079071-0007, Bonn, Nachrichtenagentur Reuters.jpg",
+    "anh": "https://upload.wikimedia.org/wikipedia/commons/7/72/Bundesarchiv_B_145_Bild-F079071-0007%2C_Bonn%2C_Nachrichtenagentur_Reuters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/7/72/Bundesarchiv_B_145_Bild-F079071-0007%2C_Bonn%2C_Nachrichtenagentur_Reuters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_B_145_Bild-F079071-0007,_Bonn,_Nachrichtenagentur_Reuters.jpg",
+    "giay_phep": "CC BY-SA 3.0 de",
+    "ghi_ten": true,
+    "tac_gia": "Unknown authorUnknown author",
+    "rong": 490,
+    "cao": 783,
+    "mime": "image/jpeg",
+    "qid": "Q192283",
+    "la_anh_chup": true,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.03527.1",
+  "level": "B2",
+  "de": "der Widerspruch",
+  "lemma": "Widerspruch",
+  "en": "objection",
+  "stt": 76,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab.04594.1",
+  "level": "B2",
+  "de": "das Handout",
+  "lemma": "Handout",
+  "en": "handout",
+  "stt": 77,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Unemployed men queued outside a depression soup kitchen opened in Chicago by Al Capone, 02-1931 - NARA - 541927.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Unemployed_men_queued_outside_a_depression_soup_kitchen_opened_in_Chicago_by_Al_Capone%2C_02-1931_-_NARA_-_541927.jpg/500px-Unemployed_men_queued_outside_a_depression_soup_kitchen_opened_in_Chicago_by_Al_Capone%2C_02-1931_-_NARA_-_541927.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Unemployed_men_queued_outside_a_depression_soup_kitchen_opened_in_Chicago_by_Al_Capone%2C_02-1931_-_NARA_-_541927.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Unemployed_men_queued_outside_a_depression_soup_kitchen_opened_in_Chicago_by_Al_Capone,_02-1931_-_NARA_-_541927.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Unknown authorUnknown author or not provided",
+    "rong": 2939,
+    "cao": 2392,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Squad Day Optic (SDO).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Squad_Day_Optic_%28SDO%29.jpg/500px-Squad_Day_Optic_%28SDO%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Squad_Day_Optic_%28SDO%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Squad_Day_Optic_(SDO).jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "US Marine Corps Training Command",
+    "rong": 972,
+    "cao": 584,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.03930.1",
+  "level": "B2",
+  "de": "die Ladesäule",
+  "lemma": "Ladesäule",
+  "en": "charging point",
+  "stt": 78,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Car2Go Charging Station Stuttgart 2013 01.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Car2Go_Charging_Station_Stuttgart_2013_01.jpg/500px-Car2Go_Charging_Station_Stuttgart_2013_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/5/54/Car2Go_Charging_Station_Stuttgart_2013_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Car2Go_Charging_Station_Stuttgart_2013_01.jpg",
+    "giay_phep": "CC BY 4.0",
+    "ghi_ten": true,
+    "tac_gia": "Julian Herzog (Website)",
+    "rong": 3400,
+    "cao": 2258,
+    "mime": "image/jpeg",
+    "qid": "Q2140665",
+    "la_anh_chup": true,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.04556.1",
+  "level": "B2",
+  "de": "die Einschränkung",
+  "lemma": "Einschränkung",
+  "en": "restriction, qualification",
+  "stt": 79,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:No unauthorised.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/No_unauthorised.jpg/500px-No_unauthorised.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/3/38/No_unauthorised.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:No_unauthorised.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Norman Rogers",
+    "rong": 1012,
+    "cao": 468,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:PDB 1fzr EBI.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/PDB_1fzr_EBI.jpg/500px-PDB_1fzr_EBI.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/f/f0/PDB_1fzr_EBI.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:PDB_1fzr_EBI.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Jawahar Swaminathan and MSD staff at the European Bioinformatics Institute",
+    "rong": 800,
+    "cao": 600,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.03744.1",
+  "level": "B2",
+  "de": "der Dünger",
+  "lemma": "Dünger",
+  "en": "fertiliser",
+  "stt": 80,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Ammonium nitrate 33,5 EC-fertilizer by Borealis.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Ammonium_nitrate_33%2C5_EC-fertilizer_by_Borealis.jpg/500px-Ammonium_nitrate_33%2C5_EC-fertilizer_by_Borealis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Ammonium_nitrate_33%2C5_EC-fertilizer_by_Borealis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Ammonium_nitrate_33,5_EC-fertilizer_by_Borealis.jpg",
+    "giay_phep": "CC BY-SA 4.0",
+    "ghi_ten": true,
+    "tac_gia": "Cjp24",
+    "rong": 1892,
+    "cao": 2828,
+    "mime": "image/jpeg",
+    "qid": "Q83323",
+    "la_anh_chup": true,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.05180.1",
+  "level": "C1",
+  "de": "die Tilgung",
+  "lemma": "Tilgung",
+  "en": "repayment",
+  "stt": 81,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab.04800.1",
+  "level": "C1",
+  "de": "der Ekel",
+  "lemma": "Ekel",
+  "en": "disgust",
+  "stt": 82,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Expression of the Emotions Plate V, 2+3.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Expression_of_the_Emotions_Plate_V%2C_2%2B3.jpg/500px-Expression_of_the_Emotions_Plate_V%2C_2%2B3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/9/90/Expression_of_the_Emotions_Plate_V%2C_2%2B3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Expression_of_the_Emotions_Plate_V,_2%2B3.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Oscar Gustave Rejlander",
+    "rong": 2668,
+    "cao": 2401,
+    "mime": "image/jpeg",
+    "qid": "Q208351",
+    "la_anh_chup": true,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.05478.1",
+  "level": "C1",
+  "de": "der Untersuchungsgegenstand",
+  "lemma": "Untersuchungsgegenstand",
+  "en": "object of study",
+  "stt": 83,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab.04912.1",
+  "level": "C1",
+  "de": "der Anwalt",
+  "lemma": "Anwalt",
+  "en": "lawyer",
+  "stt": 84,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Diana Ellis - 19 Oct 2011.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Diana_Ellis_-_19_Oct_2011.jpg/500px-Diana_Ellis_-_19_Oct_2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/3/38/Diana_Ellis_-_19_Oct_2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Diana_Ellis_-_19_Oct_2011.jpg",
+    "giay_phep": "CC BY-SA 2.0",
+    "ghi_ten": true,
+    "tac_gia": "Extraordinary Chambers in the Courts of Cambodia",
+    "rong": 2935,
+    "cao": 1884,
+    "mime": "image/jpeg",
+    "qid": "Q40348",
+    "la_anh_chup": true,
+    "ma": "W1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Lewis Carroll - Henry Holiday - Hunting of the Snark - Plate 8.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Lewis_Carroll_-_Henry_Holiday_-_Hunting_of_the_Snark_-_Plate_8.jpg/500px-Lewis_Carroll_-_Henry_Holiday_-_Hunting_of_the_Snark_-_Plate_8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Lewis_Carroll_-_Henry_Holiday_-_Hunting_of_the_Snark_-_Plate_8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Lewis_Carroll_-_Henry_Holiday_-_Hunting_of_the_Snark_-_Plate_8.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Henry Holiday (1839-1927) after Lewis Carroll [Real name: Charles Lutwidge Dodgs",
+    "rong": 5184,
+    "cao": 3600,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Frederick Douglas Williams.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Frederick_Douglas_Williams.jpg/500px-Frederick_Douglas_Williams.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/9/92/Frederick_Douglas_Williams.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Frederick_Douglas_Williams.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Unknown; military photograph",
+    "rong": 1170,
+    "cao": 1191,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.05368.1",
+  "level": "C1",
+  "de": "das Assistenzsystem",
+  "lemma": "Assistenzsystem",
+  "en": "assistance system",
+  "stt": 85,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:65 ABS, Portuguese participate in joint exercise (7236429).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/65_ABS%2C_Portuguese_participate_in_joint_exercise_%287236429%29.jpg/500px-65_ABS%2C_Portuguese_participate_in_joint_exercise_%287236429%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/3/35/65_ABS%2C_Portuguese_participate_in_joint_exercise_%287236429%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:65_ABS,_Portuguese_participate_in_joint_exercise_(7236429).jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "U.S. Air Force photo by Airman 1st Class Edgar Grimaldo",
+    "rong": 6048,
+    "cao": 4024,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Inauguration of online land services complaint and technical assistance system at Land Service Fair, Bhumi Bhaban, Dhaka, 2026-05-19.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Inauguration_of_online_land_services_complaint_and_technical_assistance_system_at_Land_Service_Fair%2C_Bhumi_Bhaban%2C_Dhaka%2C_2026-05-19.jpg/500px-Inauguration_of_online_land_services_complaint_and_technical_assistance_system_at_Land_Service_Fair%2C_Bhumi_Bhaban%2C_Dhaka%2C_2026-05-19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/7/75/Inauguration_of_online_land_services_complaint_and_technical_assistance_system_at_Land_Service_Fair%2C_Bhumi_Bhaban%2C_Dhaka%2C_2026-05-19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Inauguration_of_online_land_services_complaint_and_technical_assistance_system_at_Land_Service_Fair,_Bhumi_Bhaban,_Dhaka,_2026-05-19.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Press Information Department",
+    "rong": 4138,
+    "cao": 1798,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.04865.1",
+  "level": "C1",
+  "de": "die Beratungsstelle",
+  "lemma": "Beratungsstelle",
+  "en": "advice centre",
+  "stt": 86,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab.06128.1",
+  "level": "C1",
+  "de": "die Kenntnisprüfung",
+  "lemma": "Kenntnisprüfung",
+  "en": "knowledge examination",
+  "stt": 87,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:US Navy 101109-N-3620B-022 Boatswain's Mate 2nd Class Kerry McGee takes a medical level-of-knowledge examination aboard the amphibious transport do.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/US_Navy_101109-N-3620B-022_Boatswain%27s_Mate_2nd_Class_Kerry_McGee_takes_a_medical_level-of-knowledge_examination_aboard_the_amphibious_transport_do.jpg/500px-US_Navy_101109-N-3620B-022_Boatswain%27s_Mate_2nd_Class_Kerry_McGee_takes_a_medical_level-of-knowledge_examination_aboard_the_amphibious_transport_do.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/b/bf/US_Navy_101109-N-3620B-022_Boatswain%27s_Mate_2nd_Class_Kerry_McGee_takes_a_medical_level-of-knowledge_examination_aboard_the_amphibious_transport_do.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:US_Navy_101109-N-3620B-022_Boatswain%27s_Mate_2nd_Class_Kerry_McGee_takes_a_medical_level-of-knowledge_examination_aboard_the_amphibious_transport_do.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "U.S. Navy photo by Mass Communication Specialist 3rd Class Bryan Blair",
+    "rong": 2100,
+    "cao": 1500,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.05408.1",
+  "level": "C1",
+  "de": "der Fachbegriff",
+  "lemma": "Fachbegriff",
+  "en": "technical term",
+  "stt": 88,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Madmans Window in Antrim.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Madmans_Window_in_Antrim.jpg/500px-Madmans_Window_in_Antrim.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/9/92/Madmans_Window_in_Antrim.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Madmans_Window_in_Antrim.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "National Library of Ireland on The Commons",
+    "rong": 2000,
+    "cao": 1922,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Retrato Otto Rossbach - Victor Emil Janssen 02.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Retrato_Otto_Rossbach_-_Victor_Emil_Janssen_02.jpg/500px-Retrato_Otto_Rossbach_-_Victor_Emil_Janssen_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/4/44/Retrato_Otto_Rossbach_-_Victor_Emil_Janssen_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Retrato_Otto_Rossbach_-_Victor_Emil_Janssen_02.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Victor Emil Janssen",
+    "rong": 1393,
+    "cao": 2047,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.05658.1",
+  "level": "C1",
+  "de": "die Verkürzung",
+  "lemma": "Verkürzung",
+  "en": "shortening, oversimplification",
+  "stt": 89,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Cottolene.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Cottolene.jpg/500px-Cottolene.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Cottolene.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Cottolene.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Unknown authorUnknown author",
+    "rong": 935,
+    "cao": 1366,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:The Ladies' home journal (1948) (14788220443).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/The_Ladies%27_home_journal_%281948%29_%2814788220443%29.jpg/500px-The_Ladies%27_home_journal_%281948%29_%2814788220443%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/6/67/The_Ladies%27_home_journal_%281948%29_%2814788220443%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:The_Ladies%27_home_journal_(1948)_(14788220443).jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Internet Archive Book Images",
+    "rong": 3405,
+    "cao": 4637,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.05846.1",
+  "level": "C1",
+  "de": "die Komposition",
+  "lemma": "Komposition",
+  "en": "composition",
+  "stt": 90,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Ricercare a 6 from The Musical Offering.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Ricercare_a_6_from_The_Musical_Offering.jpg/500px-Ricercare_a_6_from_The_Musical_Offering.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Ricercare_a_6_from_The_Musical_Offering.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Ricercare_a_6_from_The_Musical_Offering.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Johann Sebastian Bach.",
+    "rong": 1224,
+    "cao": 1805,
+    "mime": "image/jpeg",
+    "qid": "Q207628",
+    "la_anh_chup": true,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.05527.1",
+  "level": "C1",
+  "de": "die Erwerbsbevölkerung",
+  "lemma": "Erwerbsbevölkerung",
+  "en": "working-age population",
+  "stt": 91,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab.05047.1",
+  "level": "C1",
+  "de": "der Gegenvorschlag",
+  "lemma": "Gegenvorschlag",
+  "en": "counter-proposal",
+  "stt": 92,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab_extra.00612.1",
+  "level": "C1",
+  "de": "der Puls",
+  "lemma": "Puls",
+  "en": "pulse",
+  "stt": 93,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Pulse evaluation.JPG",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Pulse_evaluation.JPG/500px-Pulse_evaluation.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Pulse_evaluation.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Pulse_evaluation.JPG",
+    "giay_phep": "GFDL",
+    "ghi_ten": true,
+    "tac_gia": "Pia von Lützau",
+    "rong": 2272,
+    "cao": 1704,
+    "mime": "image/jpeg",
+    "qid": "Q191733",
+    "la_anh_chup": true,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.05245.1",
+  "level": "C1",
+  "de": "der Energiepreis",
+  "lemma": "Energiepreis",
+  "en": "energy price",
+  "stt": 94,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab.04657.1",
+  "level": "C1",
+  "de": "die Zeitverschwendung",
+  "lemma": "Zeitverschwendung",
+  "en": "waste of time",
+  "stt": 95,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Letter signed Sara, London, to Ernst, Stockholm, September 14, 1923 - DPLA - e1e19b34961e47f4c87e219f66f73f3b (page 4).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Letter_signed_Sara%2C_London%2C_to_Ernst%2C_Stockholm%2C_September_14%2C_1923_-_DPLA_-_e1e19b34961e47f4c87e219f66f73f3b_%28page_4%29.jpg/500px-Letter_signed_Sara%2C_London%2C_to_Ernst%2C_Stockholm%2C_September_14%2C_1923_-_DPLA_-_e1e19b34961e47f4c87e219f66f73f3b_%28page_4%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Letter_signed_Sara%2C_London%2C_to_Ernst%2C_Stockholm%2C_September_14%2C_1923_-_DPLA_-_e1e19b34961e47f4c87e219f66f73f3b_%28page_4%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Letter_signed_Sara,_London,_to_Ernst,_Stockholm,_September_14,_1923_-_DPLA_-_e1e19b34961e47f4c87e219f66f73f3b_(page_4).jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Teasdale, Sara, 1884-1933",
+    "rong": 1532,
+    "cao": 2000,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:To swat 'em is waste of time - L.M. Glackens. LCCN2011649366.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/To_swat_%27em_is_waste_of_time_-_L.M._Glackens._LCCN2011649366.jpg/500px-To_swat_%27em_is_waste_of_time_-_L.M._Glackens._LCCN2011649366.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/1/1b/To_swat_%27em_is_waste_of_time_-_L.M._Glackens._LCCN2011649366.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:To_swat_%27em_is_waste_of_time_-_L.M._Glackens._LCCN2011649366.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Glackens, L. M. (Louis M.), 1866-1933, artist",
+    "rong": 4165,
+    "cao": 5897,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.05242.1",
+  "level": "C1",
+  "de": "der Engpass",
+  "lemma": "Engpass",
+  "en": "bottleneck, shortage",
+  "stt": 96,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Break the Bottlenecks with Ideas. Use the Suggestion Box - NARA - 534150.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Break_the_Bottlenecks_with_Ideas._Use_the_Suggestion_Box_-_NARA_-_534150.jpg/500px-Break_the_Bottlenecks_with_Ideas._Use_the_Suggestion_Box_-_NARA_-_534150.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/7/71/Break_the_Bottlenecks_with_Ideas._Use_the_Suggestion_Box_-_NARA_-_534150.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Break_the_Bottlenecks_with_Ideas._Use_the_Suggestion_Box_-_NARA_-_534150.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Unknown authorUnknown author or not provided",
+    "rong": 2275,
+    "cao": 3000,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Maats Jerusalem bottleneck.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Maats_Jerusalem_bottleneck.jpg/500px-Maats_Jerusalem_bottleneck.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/8/89/Maats_Jerusalem_bottleneck.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Maats_Jerusalem_bottleneck.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "photographers unknown, PD in Israel after 50 years.",
+    "rong": 2391,
+    "cao": 1994,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.05074.1",
+  "level": "C1",
+  "de": "die Zielvereinbarung",
+  "lemma": "Zielvereinbarung",
+  "en": "agreed targets",
+  "stt": 97,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab.05473.1",
+  "level": "C1",
+  "de": "der Fachtext",
+  "lemma": "Fachtext",
+  "en": "specialist text",
+  "stt": 98,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab.05039.1",
+  "level": "C1",
+  "de": "der Handlungsspielraum",
+  "lemma": "Handlungsspielraum",
+  "en": "scope for action",
+  "stt": 99,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab.05184.1",
+  "level": "C1",
+  "de": "das Wertpapier",
+  "lemma": "Wertpapier",
+  "en": "security (share, bond)",
+  "stt": 100,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Vereinigte Ostindische Compagnie bond - Middelburg - Amsterdam - 1622.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Vereinigte_Ostindische_Compagnie_bond_-_Middelburg_-_Amsterdam_-_1622.jpg/500px-Vereinigte_Ostindische_Compagnie_bond_-_Middelburg_-_Amsterdam_-_1622.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Vereinigte_Ostindische_Compagnie_bond_-_Middelburg_-_Amsterdam_-_1622.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Vereinigte_Ostindische_Compagnie_bond_-_Middelburg_-_Amsterdam_-_1622.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Jacob Cornelisz. van Neck (Necq)",
+    "rong": 640,
+    "cao": 528,
+    "mime": "image/jpeg",
+    "qid": "Q169489",
+    "la_anh_chup": true,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.06737.1",
+  "level": "C2",
+  "de": "der Schulträger",
+  "lemma": "Schulträger",
+  "en": "school authority (owner)",
+  "stt": 101,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:St. Peter School Board Minutes, 1865 to 1899 - DPLA - 0e842e2c561d9a3ee01152588d72b6fd (page 414).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/St._Peter_School_Board_Minutes%2C_1865_to_1899_-_DPLA_-_0e842e2c561d9a3ee01152588d72b6fd_%28page_414%29.jpg/500px-St._Peter_School_Board_Minutes%2C_1865_to_1899_-_DPLA_-_0e842e2c561d9a3ee01152588d72b6fd_%28page_414%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/b/bb/St._Peter_School_Board_Minutes%2C_1865_to_1899_-_DPLA_-_0e842e2c561d9a3ee01152588d72b6fd_%28page_414%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:St._Peter_School_Board_Minutes,_1865_to_1899_-_DPLA_-_0e842e2c561d9a3ee01152588d72b6fd_(page_414).jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "",
+    "rong": 4106,
+    "cao": 5676,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:St. Peter School Board Minutes, 1865 to 1899 - DPLA - 0e842e2c561d9a3ee01152588d72b6fd (page 213).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/St._Peter_School_Board_Minutes%2C_1865_to_1899_-_DPLA_-_0e842e2c561d9a3ee01152588d72b6fd_%28page_213%29.jpg/500px-St._Peter_School_Board_Minutes%2C_1865_to_1899_-_DPLA_-_0e842e2c561d9a3ee01152588d72b6fd_%28page_213%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/0/02/St._Peter_School_Board_Minutes%2C_1865_to_1899_-_DPLA_-_0e842e2c561d9a3ee01152588d72b6fd_%28page_213%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:St._Peter_School_Board_Minutes,_1865_to_1899_-_DPLA_-_0e842e2c561d9a3ee01152588d72b6fd_(page_213).jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "",
+    "rong": 4004,
+    "cao": 5811,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.06352.1",
+  "level": "C2",
+  "de": "der Kunstraub",
+  "lemma": "Kunstraub",
+  "en": "art theft",
+  "stt": 102,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab.06468.1",
+  "level": "C2",
+  "de": "der Reisemangel",
+  "lemma": "Reisemangel",
+  "en": "travel defect",
+  "stt": 103,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab.07348.1",
+  "level": "C2",
+  "de": "die Konversion",
+  "lemma": "Konversion",
+  "en": "conversion (change of word class without an ending)",
+  "stt": 104,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Conversion marketing example.svg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Conversion_marketing_example.svg/500px-Conversion_marketing_example.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Conversion_marketing_example.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Conversion_marketing_example.svg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Syced",
+    "rong": 1052,
+    "cao": 744,
+    "mime": "image/svg+xml",
+    "qid": "Q3294606",
+    "la_anh_chup": false,
+    "ma": "W1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Art Museum Riga Bourse 007.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Art_Museum_Riga_Bourse_007.jpg/500px-Art_Museum_Riga_Bourse_007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Art_Museum_Riga_Bourse_007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Art_Museum_Riga_Bourse_007.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "JoJan",
+    "rong": 2008,
+    "cao": 1600,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Parte del techo del salón principal del Palacio Arzobispal de Sevilla.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Parte_del_techo_del_sal%C3%B3n_principal_del_Palacio_Arzobispal_de_Sevilla.jpg/500px-Parte_del_techo_del_sal%C3%B3n_principal_del_Palacio_Arzobispal_de_Sevilla.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Parte_del_techo_del_sal%C3%B3n_principal_del_Palacio_Arzobispal_de_Sevilla.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Parte_del_techo_del_sal%C3%B3n_principal_del_Palacio_Arzobispal_de_Sevilla.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "AnonymousUnknown author",
+    "rong": 3776,
+    "cao": 2520,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.07189.1",
+  "level": "C2",
+  "de": "die Entwicklungskosten",
+  "lemma": "Entwicklungskosten",
+  "en": "development costs",
+  "stt": 105,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab.06506.1",
+  "level": "C2",
+  "de": "der Dauerstress",
+  "lemma": "Dauerstress",
+  "en": "constant stress",
+  "stt": 106,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab.06384.1",
+  "level": "C2",
+  "de": "der Übernachtungsgast",
+  "lemma": "Übernachtungsgast",
+  "en": "overnight guest",
+  "stt": 107,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab_extra.00754.1",
+  "level": "C2",
+  "de": "die Korruption",
+  "lemma": "Korruption",
+  "en": "corruption",
+  "stt": 108,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Campaign Contributions Cause Colossal Crimes -1924 cartoon.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Campaign_Contributions_Cause_Colossal_Crimes_-1924_cartoon.jpg/500px-Campaign_Contributions_Cause_Colossal_Crimes_-1924_cartoon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/6/64/Campaign_Contributions_Cause_Colossal_Crimes_-1924_cartoon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Campaign_Contributions_Cause_Colossal_Crimes_-1924_cartoon.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Clifford Berryman",
+    "rong": 991,
+    "cao": 887,
+    "mime": "image/jpeg",
+    "qid": "Q366",
+    "la_anh_chup": false,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.06382.1",
+  "level": "C2",
+  "de": "die Saison",
+  "lemma": "Saison",
+  "en": "season",
+  "stt": 109,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Jahreszeiten Jahresringe.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Jahreszeiten_Jahresringe.jpg/500px-Jahreszeiten_Jahresringe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Jahreszeiten_Jahresringe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Jahreszeiten_Jahresringe.jpg",
+    "giay_phep": "CC BY 3.0",
+    "ghi_ten": true,
+    "tac_gia": "Meinolf Wewel",
+    "rong": 2497,
+    "cao": 2497,
+    "mime": "image/jpeg",
+    "qid": "Q24384",
+    "la_anh_chup": true,
+    "ma": "W1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Heaps Peak Arboretum in Autumn (28021215917).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Heaps_Peak_Arboretum_in_Autumn_%2828021215917%29.jpg/500px-Heaps_Peak_Arboretum_in_Autumn_%2828021215917%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/1/12/Heaps_Peak_Arboretum_in_Autumn_%2828021215917%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Heaps_Peak_Arboretum_in_Autumn_(28021215917).jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "San Bernardino Nat'l Forest",
+    "rong": 6000,
+    "cao": 3376,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Henri Maigrot, dit Henriot - Autographe dans le Livre d'or de Stop, XIXe siècle.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Henri_Maigrot%2C_dit_Henriot_-_Autographe_dans_le_Livre_d%27or_de_Stop%2C_XIXe_si%C3%A8cle.jpg/500px-Henri_Maigrot%2C_dit_Henriot_-_Autographe_dans_le_Livre_d%27or_de_Stop%2C_XIXe_si%C3%A8cle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/7/77/Henri_Maigrot%2C_dit_Henriot_-_Autographe_dans_le_Livre_d%27or_de_Stop%2C_XIXe_si%C3%A8cle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Henri_Maigrot,_dit_Henriot_-_Autographe_dans_le_Livre_d%27or_de_Stop,_XIXe_si%C3%A8cle.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Henriot",
+    "rong": 1044,
+    "cao": 1314,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.07125.1",
+  "level": "C2",
+  "de": "die Reproduzierbarkeit",
+  "lemma": "Reproduzierbarkeit",
+  "en": "reproducibility",
+  "stt": 110,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab.06784.1",
+  "level": "C2",
+  "de": "die Dürreperiode",
+  "lemma": "Dürreperiode",
+  "en": "period of drought",
+  "stt": 111,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Wamakua 06.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Wamakua_06.jpg/500px-Wamakua_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Wamakua_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Wamakua_06.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Nadya Issa",
+    "rong": 3024,
+    "cao": 4032,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:It Goes To the Spot - DPLA - 04257ff18f8603e842fe305c7a7170d0.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/It_Goes_To_the_Spot_-_DPLA_-_04257ff18f8603e842fe305c7a7170d0.jpg/500px-It_Goes_To_the_Spot_-_DPLA_-_04257ff18f8603e842fe305c7a7170d0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/2/2f/It_Goes_To_the_Spot_-_DPLA_-_04257ff18f8603e842fe305c7a7170d0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:It_Goes_To_the_Spot_-_DPLA_-_04257ff18f8603e842fe305c7a7170d0.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Bartholomew, Charles Lewis 'Bart', 1869-1949",
+    "rong": 3396,
+    "cao": 4052,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.06351.1",
+  "level": "C2",
+  "de": "das Auktionshaus",
+  "lemma": "Auktionshaus",
+  "en": "auction house",
+  "stt": 112,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Duo Yun Xuan Auction House.JPG",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Duo_Yun_Xuan_Auction_House.JPG/500px-Duo_Yun_Xuan_Auction_House.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Duo_Yun_Xuan_Auction_House.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Duo_Yun_Xuan_Auction_House.JPG",
+    "giay_phep": "CC BY-SA 4.0",
+    "ghi_ten": true,
+    "tac_gia": "Chongkian",
+    "rong": 1984,
+    "cao": 1488,
+    "mime": "image/jpeg",
+    "qid": "Q9209474",
+    "la_anh_chup": true,
+    "ma": "W1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Reklame der Galerie Hugo Helbing.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Reklame_der_Galerie_Hugo_Helbing.jpg/500px-Reklame_der_Galerie_Hugo_Helbing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/6/66/Reklame_der_Galerie_Hugo_Helbing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Reklame_der_Galerie_Hugo_Helbing.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "ohne Fotograf",
+    "rong": 908,
+    "cao": 1200,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Friedrich-Ebert-Straße 12, Düsseldorf, August 2021 (1).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Friedrich-Ebert-Stra%C3%9Fe_12%2C_D%C3%BCsseldorf%2C_August_2021_%281%29.jpg/500px-Friedrich-Ebert-Stra%C3%9Fe_12%2C_D%C3%BCsseldorf%2C_August_2021_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Friedrich-Ebert-Stra%C3%9Fe_12%2C_D%C3%BCsseldorf%2C_August_2021_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Friedrich-Ebert-Stra%C3%9Fe_12,_D%C3%BCsseldorf,_August_2021_(1).jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Kürschner (talk) 08:36, 26 August 2021 (UTC)",
+    "rong": 5472,
+    "cao": 3648,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.06573.1",
+  "level": "C2",
+  "de": "der Lebensstandard",
+  "lemma": "Lebensstandard",
+  "en": "standard of living",
+  "stt": 113,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:\"Freedom From Want\" - NARA - 513539.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/%22Freedom_From_Want%22_-_NARA_-_513539.jpg/500px-%22Freedom_From_Want%22_-_NARA_-_513539.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/9/95/%22Freedom_From_Want%22_-_NARA_-_513539.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:%22Freedom_From_Want%22_-_NARA_-_513539.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Norman Rockwell",
+    "rong": 2361,
+    "cao": 3000,
+    "mime": "image/jpeg",
+    "qid": "Q175850",
+    "la_anh_chup": true,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "vocab_extra.00757.1",
+  "level": "C2",
+  "de": "das Gefängnis",
+  "lemma": "Gefängnis",
+  "en": "prison",
+  "stt": 114,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Abu Ghraib cell block.jpg",
+    "anh": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Abu_Ghraib_cell_block.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Abu_Ghraib_cell_block.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Abu_Ghraib_cell_block.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "USDOJ Office of the Inspector General",
+    "rong": 485,
+    "cao": 360,
+    "mime": "image/jpeg",
+    "qid": "Q40357",
+    "la_anh_chup": true,
+    "ma": "W1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Alcatraz recreation yard, NW view.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Alcatraz_recreation_yard%2C_NW_view.jpg/500px-Alcatraz_recreation_yard%2C_NW_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/2/22/Alcatraz_recreation_yard%2C_NW_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Alcatraz_recreation_yard,_NW_view.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Photograph:  Radomianin",
+    "rong": 5104,
+    "cao": 3251,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Zentralbibliothek Zürich - Verhaftanstalt - 991064015619705501.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Zentralbibliothek_Z%C3%BCrich_-_Verhaftanstalt_-_991064015619705501.jpg/500px-Zentralbibliothek_Z%C3%BCrich_-_Verhaftanstalt_-_991064015619705501.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/b/be/Zentralbibliothek_Z%C3%BCrich_-_Verhaftanstalt_-_991064015619705501.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Zentralbibliothek_Z%C3%BCrich_-_Verhaftanstalt_-_991064015619705501.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Robert Breitinger",
+    "rong": 2938,
+    "cao": 3146,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.06731.1",
+  "level": "C2",
+  "de": "die Differenzierung",
+  "lemma": "Differenzierung",
+  "en": "differentiation",
+  "stt": 115,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:20251540730 GOES19-ABI-FD-DayNightCloudMicroCombo-21696x21696.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/20251540730_GOES19-ABI-FD-DayNightCloudMicroCombo-21696x21696.jpg/500px-20251540730_GOES19-ABI-FD-DayNightCloudMicroCombo-21696x21696.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/a/a9/20251540730_GOES19-ABI-FD-DayNightCloudMicroCombo-21696x21696.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:20251540730_GOES19-ABI-FD-DayNightCloudMicroCombo-21696x21696.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "NOAA / NESDIS Center for Satellite Applications and Research",
+    "rong": 21696,
+    "cao": 21696,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:20251491510 GOES19-ABI-FD-DayNightCloudMicroCombo-21696x21696.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/20251491510_GOES19-ABI-FD-DayNightCloudMicroCombo-21696x21696.jpg/500px-20251491510_GOES19-ABI-FD-DayNightCloudMicroCombo-21696x21696.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/0/0d/20251491510_GOES19-ABI-FD-DayNightCloudMicroCombo-21696x21696.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:20251491510_GOES19-ABI-FD-DayNightCloudMicroCombo-21696x21696.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "NOAA / NESDIS Center for Satellite Applications and Research",
+    "rong": 21696,
+    "cao": 21696,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.06918.1",
+  "level": "C2",
+  "de": "das Lohndumping",
+  "lemma": "Lohndumping",
+  "en": "wage dumping",
+  "stt": 116,
+  "ung_vien": []
+ },
+ {
+  "id": "vocab.06777.1",
+  "level": "C2",
+  "de": "die Schifffahrt",
+  "lemma": "Schifffahrt",
+  "en": "shipping",
+  "stt": 117,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Nyk Aphrodite p2 approaching Port of Rotterdam, Holland 09-Apr-2007.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Nyk_Aphrodite_p2_approaching_Port_of_Rotterdam%2C_Holland_09-Apr-2007.jpg/500px-Nyk_Aphrodite_p2_approaching_Port_of_Rotterdam%2C_Holland_09-Apr-2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/6/68/Nyk_Aphrodite_p2_approaching_Port_of_Rotterdam%2C_Holland_09-Apr-2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Nyk_Aphrodite_p2_approaching_Port_of_Rotterdam,_Holland_09-Apr-2007.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "AlfvanBeem",
+    "rong": 3488,
+    "cao": 2616,
+    "mime": "image/jpeg",
+    "qid": "Q155930",
+    "la_anh_chup": true,
+    "ma": "W1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Labourers shovelling barytes ore from narrow to broad gauge wagons, Terowie railway station, 1909 (SLSA B 32911).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Labourers_shovelling_barytes_ore_from_narrow_to_broad_gauge_wagons%2C_Terowie_railway_station%2C_1909_%28SLSA_B_32911%29.jpg/500px-Labourers_shovelling_barytes_ore_from_narrow_to_broad_gauge_wagons%2C_Terowie_railway_station%2C_1909_%28SLSA_B_32911%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Labourers_shovelling_barytes_ore_from_narrow_to_broad_gauge_wagons%2C_Terowie_railway_station%2C_1909_%28SLSA_B_32911%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Labourers_shovelling_barytes_ore_from_narrow_to_broad_gauge_wagons,_Terowie_railway_station,_1909_(SLSA_B_32911).jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Unknown authorUnknown author",
+    "rong": 1013,
+    "cao": 638,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.06750.1",
+  "level": "C2",
+  "de": "der Wasserhaushalt",
+  "lemma": "Wasserhaushalt",
+  "en": "water balance",
+  "stt": 118,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Ciclo da água.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Ciclo_da_%C3%A1gua.jpg/500px-Ciclo_da_%C3%A1gua.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Ciclo_da_%C3%A1gua.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Ciclo_da_%C3%A1gua.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "John M. Evans/USGS-USA Gov",
+    "rong": 885,
+    "cao": 616,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:UMTRAP 45 080 (26892780914).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/UMTRAP_45_080_%2826892780914%29.jpg/500px-UMTRAP_45_080_%2826892780914%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/e/e0/UMTRAP_45_080_%2826892780914%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:UMTRAP_45_080_(26892780914).jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "U.S. Department of Energy from United States",
+    "rong": 2533,
+    "cao": 3168,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "vocab.07183.1",
+  "level": "C2",
+  "de": "der Pionier",
+  "lemma": "Pionier",
+  "en": "pioneer",
+  "stt": 119,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Sapeur-23RIL.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Sapeur-23RIL.jpg/500px-Sapeur-23RIL.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/9/95/Sapeur-23RIL.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Sapeur-23RIL.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Davric",
+    "rong": 1048,
+    "cao": 2268,
+    "mime": "image/jpeg",
+    "qid": "Q13393921",
+    "la_anh_chup": true,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "vocab.07380.1",
+  "level": "C2",
+  "de": "das Korpus",
+  "lemma": "Korpus",
+  "en": "corpus",
+  "stt": 120,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:1919 Florida Keys Hurricane Exhibit (3).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/1919_Florida_Keys_Hurricane_Exhibit_%283%29.jpg/500px-1919_Florida_Keys_Hurricane_Exhibit_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/e/e3/1919_Florida_Keys_Hurricane_Exhibit_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:1919_Florida_Keys_Hurricane_Exhibit_(3).jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Unknown authorUnknown author",
+    "rong": 2592,
+    "cao": 1936,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:STS-31 Hubble Space Telescope (HST) solar array (SA) deploy aboard Discovery.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/STS-31_Hubble_Space_Telescope_%28HST%29_solar_array_%28SA%29_deploy_aboard_Discovery.jpg/500px-STS-31_Hubble_Space_Telescope_%28HST%29_solar_array_%28SA%29_deploy_aboard_Discovery.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/a/a6/STS-31_Hubble_Space_Telescope_%28HST%29_solar_array_%28SA%29_deploy_aboard_Discovery.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:STS-31_Hubble_Space_Telescope_(HST)_solar_array_(SA)_deploy_aboard_Discovery.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "NASA",
+    "rong": 4170,
+    "cao": 4128,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ }
+]

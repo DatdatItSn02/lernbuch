@@ -1,371 +1,129 @@
-workflow: thu-anh-tu  job: tim  status: cancelled
-commit: 1acef08655066763c0520eaae5340accc38fda0a  ref: thu/anh-tu-vung  run: 50719232614
+workflow: thu-anh-tu  job: tim  status: success
+commit: 8ab1565f50bfe9d1bcd8e1b426dfd255912a34ff  ref: thu/anh-tu-vung  run: 50724004087
 
+KẾT QUẢ {"so_tu": 120, "W": 54, "W_tu_do": 22, "C": 51, "O": 9, "it_nhat_mot_tu_do": 68, "openverse_bi_chan": true}
 
 ----- cuối log -----
   1. der Lehrer: W1 C2 O2
   2. die Firma: W1 C0 O2
-  3. der Schnee: W1 C2 O2
+  3. der Schnee: W1 C0 O2
   4. das Computerspiel: W1 C2 O2
   5. der Friseur: W1 C2 O2
-  6. der Monat: W0 C2 O2
+  6. der Monat: W0 C0 O2
   7. der Kalender: W1 C0 O2
   8. das Gemüse: W1 C2 O2
-  9. die Ärztin: W1 C2 O2
- 10. der Nachtisch: W0 C0 O2
+  9. die Ärztin: W1 C0 O2
   lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
- 11. der Fußball: W1 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
+  api.openverse.org giới hạn yêu cầu ẩn danh: bỏ nguồn này
+ 10. der Nachtisch: W0 C0 O0
+ 11. der Fußball: W1 C0 O0
  12. der Bäcker: W1 C0 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
- 13. der Kindergarten: W1 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
+ 13. der Kindergarten: W1 C0 O0
  14. der Freitag: W0 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
  15. die Tastatur: W1 C0 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
- 16. das Hähnchen: W1 C0 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
+ 16. das Hähnchen: W1 C1 O0
  17. die Lektion: W1 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
  18. der Krankenwagen: W1 C0 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
- 19. die Straße: W1 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
- 20. der Preis: W1 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
+ 19. die Straße: W1 C0 O0
+ 20. der Preis: W1 C0 O0
  21. das Bürgeramt: W1 C1 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
  22. die Sommerferien: W0 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
- 23. die Gewerkschaft: W1 C0 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
+ 23. die Gewerkschaft: W1 C2 O0
  24. das WLAN: W1 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
- 25. das Gehalt: W1 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
+ 25. das Gehalt: W1 C0 O0
  26. das Navi: W0 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
  27. die Pflicht: W0 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
- 28. die Zahl: W1 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
+ 28. die Zahl: W1 C0 O0
  29. die Versandkosten: W0 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
  30. die Übersetzung: W1 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
- 31. der Bewerber: W0 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
+ 31. der Bewerber: W0 C0 O0
  32. das Geschlecht: W0 C0 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
  33. der Verband: W0 C0 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
  34. das Heimatland: W0 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
- 35. die Halsschmerzen: W1 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
- 36. der Umzug: W0 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
+ 35. die Halsschmerzen: W1 C0 O0
+ 36. der Umzug: W0 C0 O0
  37. der Anruf: W0 C0 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
- 38. das Schild: W1 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
+ 38. das Schild: W1 C0 O0
  39. das Paar: W1 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
  40. der Chef: W0 C0 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
- 41. die Tiefgarage: W1 C0 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
- 42. die Hauptaussage: W0 C0 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
+ 41. die Tiefgarage: W1 C1 O0
+ 42. die Hauptaussage: W0 C2 O0
  43. die Einwegflasche: W0 C0 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
  44. der Ablauf: W0 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
- 45. das Pech: W0 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
- 46. das Kindergeld: W0 C0 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
- 47. die Buchhandlung: W1 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
- 48. die Demokratie: W1 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
- 49. der Satz: W0 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
- 50. die Kleiderspende: W0 C1 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
- 51. die Tätigkeit: W1 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
+ 45. das Pech: W0 C0 O0
+ 46. das Kindergeld: W0 C2 O0
+ 47. die Buchhandlung: W1 C0 O0
+ 48. die Demokratie: W1 C0 O0
+ 49. der Satz: W0 C0 O0
+ 50. die Kleiderspende: W0 C0 O0
+ 51. die Tätigkeit: W1 C0 O0
  52. die Journalistin: W1 C0 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
  53. der Respekt: W1 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
  54. der Ladenschluss: W0 C0 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
  55. die Reiseroute: W0 C0 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
  56. das Werk: W0 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
  57. der Komfort: W0 C0 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
- 58. der Gesundheitstag: W0 C0 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
+ 58. der Gesundheitstag: W0 C1 O0
  59. das Schach: W1 C0 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
- 60. das Diagramm: W1 C0 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
- 61. die Bücherei: W1 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
+ 60. das Diagramm: W1 C2 O0
+ 61. die Bücherei: W1 C0 O0
  62. die Patenschaft: W0 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
  63. der Wahlkreis: W0 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
  64. die Partnerschaft: W0 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
  65. das Feedback: W1 C0 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
- 66. der Rand: W0 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
+ 66. der Rand: W0 C0 O0
  67. die Begegnung: W0 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
  68. der Lesestil: W0 C0 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
  69. der Balken: W0 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
- 70. die Nutzungsbedingungen: W0 C1 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
+ 70. die Nutzungsbedingungen: W0 C0 O0
  71. die Einigung: W0 C0 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
  72. die Desinformation: W1 C1 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
- 73. die Mimik: W1 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
- 74. die Kurzgeschichte: W0 C0 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
- 75. die Nachrichtenagentur: W1 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
+ 73. die Mimik: W1 C0 O0
+ 74. die Kurzgeschichte: W0 C2 O0
+ 75. die Nachrichtenagentur: W1 C0 O0
  76. der Widerspruch: W0 C0 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
- 77. das Handout: W0 C0 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
+ 77. das Handout: W0 C2 O0
  78. die Ladesäule: W1 C0 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
  79. die Einschränkung: W0 C2 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
  80. der Dünger: W1 C0 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
  81. die Tilgung: W0 C0 O0
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
+ 82. der Ekel: W1 C0 O0
+ 83. der Untersuchungsgegenstand: W0 C0 O0
+ 84. der Anwalt: W1 C2 O0
+ 85. das Assistenzsystem: W0 C2 O0
+ 86. die Beratungsstelle: W0 C0 O0
+ 87. die Kenntnisprüfung: W0 C1 O0
+ 88. der Fachbegriff: W0 C2 O0
+ 89. die Verkürzung: W0 C2 O0
+ 90. die Komposition: W1 C0 O0
+ 91. die Erwerbsbevölkerung: W0 C0 O0
+ 92. der Gegenvorschlag: W0 C0 O0
+ 93. der Puls: W1 C0 O0
+ 94. der Energiepreis: W0 C0 O0
+ 95. die Zeitverschwendung: W0 C2 O0
+ 96. der Engpass: W0 C2 O0
+ 97. die Zielvereinbarung: W0 C0 O0
+ 98. der Fachtext: W0 C0 O0
+ 99. der Handlungsspielraum: W0 C0 O0
+100. das Wertpapier: W1 C0 O0
+101. der Schulträger: W0 C2 O0
+102. der Kunstraub: W0 C0 O0
+103. der Reisemangel: W0 C0 O0
+104. die Konversion: W1 C2 O0
+105. die Entwicklungskosten: W0 C0 O0
+106. der Dauerstress: W0 C0 O0
+107. der Übernachtungsgast: W0 C0 O0
+108. die Korruption: W1 C0 O0
+109. die Saison: W1 C2 O0
+110. die Reproduzierbarkeit: W0 C0 O0
+111. die Dürreperiode: W0 C2 O0
+112. das Auktionshaus: W1 C2 O0
+113. der Lebensstandard: W1 C0 O0
+114. das Gefängnis: W1 C2 O0
+115. die Differenzierung: W0 C2 O0
+116. das Lohndumping: W0 C0 O0
+117. die Schifffahrt: W1 C1 O0
+118. der Wasserhaushalt: W0 C2 O0
+119. der Pionier: W1 C0 O0
+120. das Korpus: W0 C2 O0
+KẾT QUẢ {"so_tu": 120, "W": 54, "W_tu_do": 22, "C": 51, "O": 9, "it_nhat_mot_tu_do": 68, "openverse_bi_chan": true}
