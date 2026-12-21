@@ -47,3 +47,12 @@ Chưa có gì trên web thật. Nhánh thử `thu/anh-tu-vung` (không chạy CI
 - Duyệt theo chuẩn mới: ảnh đẹp kiểu stock hay tạp chí (bố cục có chủ ý, ánh sáng và màu đẹp, nền gọn, chủ thể nét), nghĩa nhìn là hiểu kể cả khi nhỏ 48px; bỏ ảnh chụp vội, ảnh tư liệu, ảnh cũ đen trắng, cảnh rối. Giữ thêm 23 ảnh của lần đầu đạt chuẩn này.
 - Kết quả: **155 thẻ A1 có ảnh** (`database/data/anh-tu.json`), thay cho 134 ảnh lần đầu.
 - Giới hạn của Wikimedia: ảnh stock CC0 trên Commons ít; từ chỉ người, nghề, đồ dùng văn phòng thường chỉ có ảnh tư liệu. Muốn nhiều ảnh đẹp hơn thì cần nguồn stock như Pixabay (người dùng 21/12 đã chọn chỉ Wikimedia).
+
+## 6. Một khung cố định, thêm Pixabay (người dùng 21/12)
+
+- Câu hỏi: "có cần phải chọn ảnh có chung 1 kích thước nhất định để khi bỏ lên hệ thống thì khi học từ vựng giao diện không bị nhảy không". Có: lệnh nạp cắt mọi ảnh về hai file cố định, không phụ thuộc ảnh gốc.
+  - `<mã>.jpg` 640 × 480 (4:3): thẻ học rộng tối đa 640px, ảnh chiếm khoảng nửa trên; 4:3 đủ thấp để chữ vẫn nằm trong màn điện thoại (360px rộng → ảnh cao 270px) và gần tỉ lệ của phần lớn ảnh chụp, nên cắt mất ít.
+  - `<mã>-v.jpg` 96 × 96: ảnh nhỏ cuối dòng danh sách (48px, màn 2x).
+  - Cắt quanh điểm giữ `tam` = [x%, y%] của từng mục trong `anh-tu.json` (mặc định giữa ảnh), để vật chính không bị cắt mất. Máy không có GD thì giữ file gốc cho cả hai.
+- Màn học **chưa hiện ảnh thẻ** (21/12): API đã trả `image`, nhưng app chưa vẽ. Phần hiện ảnh là đợt 14 của phiên Giao diện L; đã ghi khung đề nghị ở `docs/phoi-hop.md`.
+- Pixabay: cần khoá API miễn phí, người dùng tự đăng ký và lưu thành secret `PIXABAY_KEY` của repo (không dán vào chat, không ghi vào mã). Điều khoản Pixabay không cho dùng thẳng link ảnh lâu dài, nên ảnh được chọn sẽ tải về lúc tìm và lưu trong `database/data/anh-tu/`, mục trong `anh-tu.json` có `"nguon": "pixabay"`, `url` là đường dẫn file đó; máy chủ không cần khoá. Giấy phép: Pixabay Content License (không bắt ghi tên, vẫn lưu tên tác giả và trang gốc).

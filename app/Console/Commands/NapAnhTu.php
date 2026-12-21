@@ -12,9 +12,9 @@ use Throwable;
 
 /**
  * Gắn ảnh chụp thật (Wikimedia, CC0 hoặc phạm vi công cộng) cho thẻ từ hệ thống, từ một file JSON đã duyệt
- * (docs/ke-hoach-anh-tu-vung.md). Mỗi mục: card_key, url (https hoặc đường dẫn tính từ gốc dự án), giay_phep; tuỳ chọn file_commons,
- * tac_gia, trang. Thẻ đã có ảnh p-… thì bỏ qua, trừ --tai-lai. Một mục hỏng thì bỏ qua mục đó, làm tiếp. --thu: chỉ kiểm, không tải, không ghi.
- * Không hiện nguồn cho người học: nguồn, giấy phép, tác giả nằm ở media_assets.text_content và content_sources (code wikimedia-commons).
+ * (docs/ke-hoach-anh-tu-vung.md). Mỗi mục: card_key, url (https hoặc đường dẫn tính từ gốc dự án), giay_phep; tuỳ chọn nguon
+ * (wikimedia mặc định, hoặc pixabay), file_commons, tac_gia, trang, tam [x, y] (điểm giữ khi cắt khung 4:3, phần trăm). Thẻ đã có ảnh p-… thì bỏ qua, trừ --tai-lai. Một mục hỏng thì bỏ qua mục đó, làm tiếp. --thu: chỉ kiểm, không tải, không ghi.
+ * Không hiện nguồn cho người học: nguồn, giấy phép, tác giả nằm ở media_assets.text_content và content_sources (wikimedia-commons, pixabay).
  */
 class NapAnhTu extends Command
 {
@@ -26,8 +26,6 @@ class NapAnhTu extends Command
     protected $description = 'Gắn ảnh chụp thật cho thẻ từ từ file JSON đã duyệt';
 
     public const TEN_TRINH_GUI = 'Lernbuch/1.0 (+https://lernbuch.alwaysdata.net)';
-
-    public const MA_NGUON = 'wikimedia-commons';
 
     public function handle(): int
     {
@@ -43,7 +41,7 @@ class NapAnhTu extends Command
 
         $dem = ['gan' => 0, 'co_roi' => 0, 'bo' => 0];
         $bang = [];
-        $nguonId = $this->option('thu') ? null : self::nguon();
+        $nguonId = $this->option('thu') ? ['wikimedia' => null, 'pixabay' => null] : ['wikimedia' => self::nguon('wikimedia'), 'pixabay' => self::nguon('pixabay')];
 
         foreach ($ds as $i => $muc) {
             $khoa = is_array($muc) && is_string($muc['card_key'] ?? null) ? $muc['card_key'] : "#{$i}";
@@ -72,7 +70,9 @@ class NapAnhTu extends Command
             }
 
             try {
-                $kq = KhoAnhTu::nhan(self::tai((string) $muc['url']), $nguonId, self::ghiChu($muc));
+                $nguon = ($muc['nguon'] ?? 'wikimedia') === 'pixabay' ? 'pixabay' : 'wikimedia';
+                $tam = is_array($muc['tam'] ?? null) ? array_values($muc['tam']) : [50, 50];
+                $kq = KhoAnhTu::nhan(self::tai((string) $muc['url']), $nguonId[$nguon], self::ghiChu($muc, $nguon), $tam);
                 $cu = (string) $the->image;
                 DB::table('cards')->where('id', $the->id)->update(['image' => KhoAnhTu::TIEN_TO.$kq['ma'], 'image_quality' => 2, 'updated_at' => time()]);
 
@@ -111,8 +111,12 @@ class NapAnhTu extends Command
             return 'thiếu url';
         }
 
+        if (isset($m['nguon']) && ! in_array($m['nguon'], ['wikimedia', 'pixabay'], true)) {
+            return 'nguồn phải là wikimedia hay pixabay';
+        }
+
         if (! KhoAnhTu::giayPhepDuoc(is_string($m['giay_phep'] ?? null) ? $m['giay_phep'] : null)) {
-            return 'giấy phép không thuộc CC0 hay phạm vi công cộng';
+            return 'giấy phép không thuộc CC0, phạm vi công cộng hay Pixabay';
         }
 
         return null;
@@ -124,22 +128,27 @@ class NapAnhTu extends Command
             ->whereNull('owner_user_id')->whereNull('deleted_at')->where('card_key', $khoa)->first(['id', 'front', 'image']);
     }
 
-    private static function nguon(): int
+    public const NGUON = [
+        'wikimedia' => ['code' => 'wikimedia-commons', 'name' => 'Wikimedia Commons', 'license' => 'CC0 / phạm vi công cộng', 'url' => 'https://commons.wikimedia.org'],
+        'pixabay' => ['code' => 'pixabay', 'name' => 'Pixabay', 'license' => 'Pixabay Content License', 'url' => 'https://pixabay.com'],
+    ];
+
+    private static function nguon(string $loai): int
     {
-        $id = DB::table('content_sources')->where('code', self::MA_NGUON)->value('id');
+        $n = self::NGUON[$loai];
+        $id = DB::table('content_sources')->where('code', $n['code'])->value('id');
 
         return (int) ($id ?? DB::table('content_sources')->insertGetId([
-            'code' => self::MA_NGUON, 'name' => 'Wikimedia Commons', 'license' => 'CC0 / phạm vi công cộng', 'commercial_use' => 'allowed',
-            'url' => 'https://commons.wikimedia.org', 'notes' => 'Ảnh chụp cho thẻ từ, lệnh app:nap-anh-tu; từng ảnh ghi ở media_assets.text_content',
-            'created_at' => time(), 'updated_at' => time(),
+            'code' => $n['code'], 'name' => $n['name'], 'license' => $n['license'], 'commercial_use' => 'allowed', 'url' => $n['url'],
+            'notes' => 'Ảnh chụp cho thẻ từ, lệnh app:nap-anh-tu; từng ảnh ghi ở media_assets.text_content', 'created_at' => time(), 'updated_at' => time(),
         ]));
     }
 
     /** @param array<string, mixed> $m */
-    private static function ghiChu(array $m): string
+    private static function ghiChu(array $m, string $nguon): string
     {
         return implode(' | ', array_filter([
-            'Wikimedia Commons', $m['file_commons'] ?? null, $m['giay_phep'] ?? null, $m['tac_gia'] ?? null, $m['trang'] ?? null,
+            self::NGUON[$nguon]['name'], $m['file_commons'] ?? null, $m['giay_phep'] ?? null, $m['tac_gia'] ?? null, $m['trang'] ?? null,
         ], fn ($x) => is_string($x) && trim($x) !== ''));
     }
 

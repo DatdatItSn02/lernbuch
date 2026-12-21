@@ -11,6 +11,7 @@ use Illuminate\Support\Str;
 beforeEach(function () {
     Storage::fake(KhoAnhTu::O);
     Http::preventStrayRequests();
+    KhoAnhTu::$gdThu = null;
 });
 
 function theAnhTu(string $khoa, array $doi = []): int
@@ -43,6 +44,7 @@ it('gắn ảnh: thẻ có image p-…, image_quality 2, file trong kho, sổ me
     $ma = KhoAnhTu::ma(file_get_contents(base_path('tests/fixtures/anh-ngay/rong-1920.jpg')));
     expect($the->image)->toBe('p-'.$ma)->and((int) $the->image_quality)->toBe(2);
     Storage::disk(KhoAnhTu::O)->assertExists("{$ma}.jpg");
+    Storage::disk(KhoAnhTu::O)->assertExists("{$ma}-v.jpg");
 
     $tep = DB::table('media_assets')->where('kind', 'image')->where('disk', 'anh-tu')->first();
     expect($tep->path)->toBe("{$ma}.jpg")
@@ -50,8 +52,37 @@ it('gắn ảnh: thẻ có image p-…, image_quality 2, file trong kho, sổ me
         ->and(DB::table('content_sources')->where('id', $tep->source_id)->value('code'))->toBe('wikimedia-commons');
 
     if (KhoAnhTu::coGd()) {
-        expect(getimagesizefromstring(Storage::disk(KhoAnhTu::O)->get("{$ma}.jpg"))[0])->toBe(480);
+        // mọi ảnh cùng khung: ảnh thẻ 640 x 480 (4:3), ảnh nhỏ 96 x 96, dù ảnh gốc 3:2
+        expect(array_slice(getimagesizefromstring(Storage::disk(KhoAnhTu::O)->get("{$ma}.jpg")), 0, 2))->toBe([640, 480])
+            ->and(array_slice(getimagesizefromstring(Storage::disk(KhoAnhTu::O)->get("{$ma}-v.jpg")), 0, 2))->toBe([96, 96]);
     }
+});
+
+it('ảnh Pixabay (file trong kho mã nguồn): nguồn pixabay, giấy phép Pixabay được nhận; điểm giữ lệch vẫn ra đúng khung', function () {
+    theAnhTu('lw-v-00001-1');
+
+    $this->artisan('app:nap-anh-tu', ['file' => fileAnhTu([mucAnhTu(['nguon' => 'pixabay', 'giay_phep' => 'Pixabay Content License',
+        'file_commons' => 'Pixabay 12345', 'tam' => [0, 100]])])])->assertSuccessful()->expectsOutputToContain('Gắn 1');
+
+    $tep = DB::table('media_assets')->where('kind', 'image')->first();
+    expect(DB::table('content_sources')->where('id', $tep->source_id)->value('code'))->toBe('pixabay')
+        ->and($tep->text_content)->toStartWith('Pixabay');
+
+    if (KhoAnhTu::coGd()) {
+        expect(array_slice(getimagesizefromstring(Storage::disk(KhoAnhTu::O)->get($tep->path)), 0, 2))->toBe([640, 480]);
+    }
+});
+
+it('không có GD: giữ nguyên file gốc cho cả ảnh thẻ và ảnh nhỏ', function () {
+    KhoAnhTu::$gdThu = false;
+    theAnhTu('lw-v-00001-1');
+
+    $this->artisan('app:nap-anh-tu', ['file' => fileAnhTu([mucAnhTu()])])->assertSuccessful();
+
+    $goc = file_get_contents(base_path('tests/fixtures/anh-ngay/rong-1920.jpg'));
+    $ma = KhoAnhTu::ma($goc);
+    expect(Storage::disk(KhoAnhTu::O)->get("{$ma}.jpg"))->toBe($goc)->and(Storage::disk(KhoAnhTu::O)->get("{$ma}-v.jpg"))->toBe($goc);
+    KhoAnhTu::$gdThu = null;
 });
 
 it('chạy lại: thẻ đã có ảnh thì bỏ qua, không tải; --tai-lai thì thay ảnh và dọn file cũ không còn ai dùng', function () {
@@ -72,6 +103,7 @@ it('chạy lại: thẻ đã có ảnh thì bỏ qua, không tải; --tai-lai th
     $moi = DB::table('cards')->find($id)->image;
     expect($moi)->not->toBe($cu)->and(DB::table('media_assets')->where('kind', 'image')->count())->toBe(1);
     Storage::disk(KhoAnhTu::O)->assertMissing(substr($cu, 2).'.jpg');
+    Storage::disk(KhoAnhTu::O)->assertMissing(substr($cu, 2).'-v.jpg');
     Storage::disk(KhoAnhTu::O)->assertExists(substr($moi, 2).'.jpg');
 });
 
@@ -136,5 +168,6 @@ it('file không đọc được thì mã thoát 1', function () {
 
 it('url ảnh của thẻ: p-… ra /anh-tu/<mã>.jpg, mã OpenMoji thì null', function () {
     expect(KhoAnhTu::url('p-abc'))->toBe(Storage::disk(KhoAnhTu::O)->url('abc.jpg'))->and(KhoAnhTu::url('1F436'))->toBeNull()
+        ->and(KhoAnhTu::url('p-abc', true))->toBe(Storage::disk(KhoAnhTu::O)->url('abc-v.jpg'))
         ->and(config('filesystems.disks.anh-tu.url'))->toBe('/anh-tu');
 });
