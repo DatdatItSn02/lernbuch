@@ -170,25 +170,28 @@ function DongChep({ ten, giaTri, chep, can }: { ten: string; giaTri: string; che
         }
     };
     return (
-        <div className={`grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-0.5 py-2.5 ${can ? '-mx-3 rounded-md bg-tim-tint px-3' : 'border-b border-line'}`}>
+        <div className={`py-2.5 ${can ? '-mx-3 rounded-md bg-tim-tint px-3' : 'border-b border-line'}`}>
             <dt className="text-label text-ink-2">{ten}</dt>
-            <dd className="col-start-1 font-semibold tabular-nums break-all">{giaTri}</dd>
-            {coChep && (
-                <button
-                    type="button"
-                    aria-label={t('don.chepGi', { ten })}
-                    onClick={() => void bam()}
-                    className="col-start-2 row-span-2 row-start-1 grid size-11 place-items-center rounded-md border border-line bg-sheet transition-colors duration-200 hover:bg-sunken"
-                >
-                    {kq === 'xong' ? <Check size={18} strokeWidth={3} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
-                </button>
-            )}
-            {coChep && (
-                <span role="status" className={kq === 'loi' ? 'col-span-2 text-label text-pen' : 'sr-only'}>
-                    {kq === 'xong' ? t('don.daChep') : kq === 'loi' ? t('don.chepLoi') : ''}
-                </span>
-            )}
-            {can && <small className="col-span-2 text-label text-ink-2">{t('don.ghiDung')}</small>}
+            {/* axe definition-list: nút, câu báo và ghi chú đều nằm trong dd */}
+            <dd className="flex flex-wrap items-center justify-between gap-x-3">
+                <span className="min-w-0 font-semibold tabular-nums break-all">{giaTri}</span>
+                {coChep && (
+                    <button
+                        type="button"
+                        aria-label={t('don.chepGi', { ten })}
+                        onClick={() => void bam()}
+                        className="-mt-5 grid size-11 shrink-0 place-items-center rounded-md border border-line bg-sheet transition-colors duration-200 hover:bg-sunken"
+                    >
+                        {kq === 'xong' ? <Check size={18} strokeWidth={3} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
+                    </button>
+                )}
+                {coChep && (
+                    <span role="status" className={kq === 'loi' ? 'w-full text-label text-pen' : 'sr-only'}>
+                        {kq === 'xong' ? t('don.daChep') : kq === 'loi' ? t('don.chepLoi') : ''}
+                    </span>
+                )}
+                {can && <small className="w-full text-label text-ink-2">{t('don.ghiDung')}</small>}
+            </dd>
         </div>
     );
 }
