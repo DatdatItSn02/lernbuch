@@ -124,3 +124,24 @@ describe('Flashcard ở giao diện L', () => {
         expect(document.querySelector('[data-the-l]')).toBeNull();
     });
 });
+
+// Giao diện L, đợt 14: ảnh chụp thật ở nửa trên thẻ Flashcard; thẻ không ảnh thì không có ô
+describe('CardL: ảnh thẻ', () => {
+    beforeEach(() => {
+        document.documentElement.dataset.skin = 'l';
+    });
+    afterEach(() => {
+        delete document.documentElement.dataset.skin;
+    });
+
+    it('thẻ có image_url: khung ảnh đứng trước từ; lỗi: thẻ không ảnh thì không có khung', async () => {
+        mo(phienMau([{ ...theHoc(10, 2), image_url: '/anh-tu/abc.jpg', image_thumb: '/anh-tu/abc-v.jpg' }, theHoc(8)]));
+        await screen.findByRole('heading', { level: 1 });
+        const khung = document.querySelector('[data-anh-the]') as HTMLElement;
+        expect(khung.querySelector('img')?.getAttribute('src')).toBe('/anh-tu/abc.jpg');
+        expect(khung.compareDocumentPosition(screen.getByRole('heading', { level: 1 })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        cham();
+        await waitFor(() => expect(document.querySelector('[data-anh-the]')).toBeNull());
+    });
+});
+

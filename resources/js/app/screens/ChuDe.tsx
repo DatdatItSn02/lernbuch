@@ -31,6 +31,7 @@ import { useApi } from '../lib/useApi';
 import { useTitle } from '../lib/useTitle';
 import { tenBai } from '../lib/nguPhap';
 import { useStore } from '../state/store';
+import { AnhNho } from '../components/AnhTu';
 import { useTaiKhoan } from '../state/taiKhoan';
 import { KhongThay } from './KhongThay';
 import { so, t } from '../i18n';
@@ -402,7 +403,15 @@ function Dong({ the, cover, open, reveal }: { the: TheTomTat; cover: Cover; open
                 )}
             </td>
             <td className="py-2 pr-5 md:pr-8">
-                {cover === 'vi' && !open ? <Covered label={t('chuDe.xemTiengViet', { tu: the.front })} onClick={reveal} /> : <span className="break-words">{nghia}</span>}
+                {cover === 'vi' && !open ? (
+                    <Covered label={t('chuDe.xemTiengViet', { tu: the.front })} onClick={reveal} />
+                ) : (
+                    // Đợt 14: ảnh nhỏ cuối dòng; ô nghĩa đang che thì không có (ảnh lộ nghĩa)
+                    <span className="flex items-center justify-between gap-3">
+                        <span className="min-w-0 break-words">{nghia}</span>
+                        <AnhNho the={the} />
+                    </span>
+                )}
             </td>
         </tr>
     );

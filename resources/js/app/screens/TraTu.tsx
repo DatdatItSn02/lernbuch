@@ -7,6 +7,7 @@ import { LevelIcon } from '../components/LevelIcon';
 import { TraTuAi } from '../components/ai/TraTuAi';
 import { Kbd } from '../components/Kbd';
 import { Sheet } from '../components/Shell';
+import { AnhNho } from '../components/AnhTu';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
 import { coTabAi, GIOI_HAN } from '../lib/ai';
 import { api } from '../lib/api';
@@ -230,6 +231,7 @@ function KetQua({ the, onMo, onSao }: { the: KetQuaTra; onMo: () => void; onSao:
                 ))}
                 <NutPhatAm cardId={the.id} chu={the.front} url={the.audio} />
             </div>
+            <AnhNho the={the} className="mt-1" />
             <button
                 type="button"
                 aria-pressed={the.starred}

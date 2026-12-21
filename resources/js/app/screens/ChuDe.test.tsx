@@ -249,3 +249,17 @@ describe('Trang chủ đề (API): sổ từ hai cột', () => {
         expect(await screen.findByRole('heading', { level: 1, name: 'Bánh mì · bánh ngọt' })).toBeTruthy();
     });
 });
+
+// Giao diện L, đợt 14: ảnh nhỏ cuối dòng; che cột tiếng Việt thì không có (ảnh lộ nghĩa)
+describe('Trang chủ đề: ảnh nhỏ', () => {
+    it('thẻ có ảnh thì có ảnh nhỏ ở ô nghĩa, thẻ không ảnh thì không; lỗi: đang che tiếng Việt thì ảnh ẩn theo', async () => {
+        await mo('/chu-de/banh-mi-tu-vung');
+        const dong = bodyRows();
+        expect(dong[0].querySelector('[data-anh-nho]')?.getAttribute('src')).toBe('/anh-tu/brot-v.jpg');
+        expect(dong.slice(1).every((r) => r.querySelector('[data-anh-nho]') === null)).toBe(true);
+        fireEvent.click(screen.getByRole('button', { name: /^Lọc/ }));
+        fireEvent.click(screen.getByRole('radio', { name: 'Tiếng Việt' }));
+        expect(document.querySelector('[data-anh-nho]')).toBeNull();
+    });
+});
+

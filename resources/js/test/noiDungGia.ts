@@ -37,7 +37,13 @@ const SO_DEM: [string, string][] = [
 ];
 
 export const CAC_THE: TheMau[] = [
-    the(1, 'banh-mi-tu-vung', 'das Brötchen', { forms: 'die Brötchen', meanings: { vi: 'bánh mì nhỏ (ổ tròn)', en: 'bread roll', zh: '小面包' } }),
+    // Đợt 14: thẻ mẫu có ảnh chụp thật
+    the(1, 'banh-mi-tu-vung', 'das Brötchen', {
+        forms: 'die Brötchen',
+        meanings: { vi: 'bánh mì nhỏ (ổ tròn)', en: 'bread roll', zh: '小面包' },
+        image_url: '/anh-tu/brot.jpg',
+        image_thumb: '/anh-tu/brot-v.jpg',
+    }),
     the(2, 'banh-mi-tu-vung', 'das Brot', { forms: 'die Brote', meanings: { vi: 'bánh mì', en: 'bread', zh: '面包' } }),
     the(3, 'banh-mi-tu-vung', 'das Mehl', { forms: '–', level: 'A2', capThap: 2, capCao: 2, meanings: { vi: 'bột mì', en: 'flour', zh: '面粉' } }),
     the(4, 'banh-mi-tu-vung', 'backen', { pos: 'verb', forms: 'er backt · hat gebacken', level: 'A2', capThap: 2, capCao: 2, meanings: { vi: 'nướng (bánh)', en: 'to bake', zh: '烤' } }),

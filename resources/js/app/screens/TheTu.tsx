@@ -13,6 +13,7 @@ import { nghiaChinh } from '../lib/luyen';
 import { docMoRong, KhoiMoRong, NguonPhienAm, PhienAm } from '../components/MoRongThe';
 import { coTabAi } from '../lib/ai';
 import { laGiaoDienL } from '../lib/giaoDien';
+import { AnhThe } from '../components/AnhTu';
 import { tenLoaiTu, type MaoTu, type SoTay, type TheChiTiet } from '../lib/noiDung';
 import { tamNgungTrenMay } from '../lib/offline';
 import { suaHoacCho } from '../lib/ghiSau';
@@ -206,6 +207,7 @@ function WordSheet({ id }: { id: string }) {
             <Sheet>
                 {l ? (
                     <header className="px-5 pt-5 pb-4 md:px-8 md:pt-8" data-dau-the-l>
+                        <AnhThe the={word} className="mb-4" />
                         <div className="flex flex-wrap items-start gap-3">
                             <div className="min-w-0 flex-1 basis-56">{tieuDe}</div>
                             <div className="flex shrink-0 gap-2">

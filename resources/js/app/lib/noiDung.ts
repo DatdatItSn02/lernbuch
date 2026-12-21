@@ -18,6 +18,9 @@ export type TheTomTat = {
     /** "A1", "A1–B2"; null là chưa xếp cấp. */
     level: string | null;
     image: string | null;
+    /** Giao diện L, đợt 14: ảnh chụp thật 4:3 (640 × 480) và ảnh nhỏ vuông (96 × 96); chỉ có khi thẻ có ảnh. */
+    image_url?: string;
+    image_thumb?: string;
     meanings: Partial<Record<NgonNguNghia, string>>;
     /** Địa chỉ file audio Piper của từ, dự phòng khi giọng trình duyệt không đọc được (xem nghe() trong amThanh.ts); null là chưa có. */
     audio: string | null;

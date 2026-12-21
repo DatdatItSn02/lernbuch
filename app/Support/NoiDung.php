@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Models\User;
+use App\Support\AnhTu\KhoAnhTu;
 use App\Support\Hoc\TienDoThe;
 use App\Support\LuyenTap\DongTu;
 use App\Support\Nghe\RutTu;
@@ -248,6 +249,8 @@ final class NoiDung
                 'forms' => $t->forms !== null ? (string) $t->forms : null,
                 'level' => self::chuCap($t),
                 'image' => $t->image !== null ? (string) $t->image : null,
+                // Giao diện L, đợt 14: ảnh chụp thật (mã p-…, docs/ke-hoach-anh-tu-vung.md): ảnh thẻ 4:3 và ảnh nhỏ vuông; chỉ có khi thẻ có ảnh
+                ...(($anh = KhoAnhTu::url((string) $t->image)) !== null ? ['image_url' => $anh, 'image_thumb' => KhoAnhTu::url((string) $t->image, true)] : []),
                 'meanings' => (object) ($nghia[$id] ?? []),
                 // Audio Piper tạo sẵn; null thì app đọc bằng giọng của trình duyệt
                 'audio' => $audio[$id] ?? null,

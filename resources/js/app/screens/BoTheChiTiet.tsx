@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { DongDang, TuDuc } from '../components/Article';
 import { FormTheRieng, SuaTheRieng } from '../components/FormTheRieng';
 import { Sheet } from '../components/Shell';
+import { AnhNho } from '../components/AnhTu';
 import { TaiVeMay } from '../components/TaiVeMay';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
 import { LoiApi } from '../lib/api';
@@ -173,6 +174,7 @@ function TrangBo({ id }: { id: number }) {
                                                 </div>
                                             )}
                                         </div>
+                                        <AnhNho the={the} className="mt-0.5" />
                                         {the.own && (
                                             <button type="button" disabled={!coMang} onClick={() => setDangSua(the.id)} className={`${NUT_VIEN} shrink-0 px-3`}>
                                                 {t('boThe.suaThe')}

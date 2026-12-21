@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { NutGiaiThichTu } from '../../components/ai/NutGiaiThichTu';
 import { DangTungDong, TuDuc } from '../../components/Article';
 import { AudioButton } from '../../components/AudioButton';
+import { AnhThe } from '../../components/AnhTu';
 import { GiaiThich } from '../../components/GiaiThich';
 import { Kbd } from '../../components/Kbd';
 import { GRADES, formatInterval, xemTruoc } from '../../lib/srs';
@@ -40,6 +41,8 @@ export function CardL(props: CardProps) {
     return (
         <>
             <KhungTheL the={card} level={level} onLai={props.onLai} duoi={tamNgung}>
+                {/* Đợt 14: ảnh chụp thật ở nửa trên thẻ (chỉ Flashcard: từ đã hiện, ảnh không lộ đáp án của chế độ đoán) */}
+                <AnhThe the={card} className="mb-4" />
                 <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
                     <h1 className="min-w-0 flex-1 basis-48 text-study-word font-extrabold break-words">
                         <TuDuc the={card} />

@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { DongDang, TuDuc } from '../components/Article';
 import { Sheet } from '../components/Shell';
+import { AnhNho } from '../components/AnhTu';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
 import { api } from '../lib/api';
 import { nghiaChinh } from '../lib/luyen';
@@ -185,6 +186,7 @@ export function SoTay() {
                                         </p>
                                     )}
                                 </div>
+                                <AnhNho the={the} className="mt-0.5" />
                                 {tamNgung && !khach && (
                                     <button
                                         type="button"
