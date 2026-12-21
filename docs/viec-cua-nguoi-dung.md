@@ -386,7 +386,9 @@ Nhắn Claude. Việc xoá dữ liệu mẫu trên web chưa làm.
 1. Vào Quản trị → Thẻ, bấm "Hướng dẫn cho AI", đưa file `.md` tải về cho AI kèm yêu cầu "soạn bằng tiếng Anh" (hướng dẫn có mục "Soạn bằng tiếng Anh"). Bắt đầu với file nhỏ, khoảng 10 thẻ.
 2. Quản trị → Nhập nội dung: tải file lên, đi đủ sáu bước như file tiếng Việt. Thẻ đã có tiếng Việt thì nghĩa tiếng Việt được giữ.
 
-## 64. Tải file Đọc, Viết, Nói lên máy chủ và cho Claude nhập thật (Đức–Anh đợt 9)
+## 64. ✅ Tải file Đọc, Viết, Nói lên máy chủ và cho Claude nhập thật (Đức–Anh đợt 9)
+
+*(21/12) Xong: người dùng tải 9 file bằng scp, Claude nhập `doc` (100 bài, 2.454 câu hỏi), `viet` (97 đề, 90 đề luyện, 3.000 câu dịch), `noi` (7.000 câu đọc theo, 150 đề nói dài, 60 bộ đề); `tat-ca kiem-lai` đạt.*
 
 Diễn tập 19/12 trên bản sao database thật: từ vựng, khoá học (72 chương, 13.479 câu) và 288 bài nghe nhập được, số khớp, nhập lại không đổi gì, tiến độ người học không bị đụng. Ba gói Đọc, Viết, Nói **chưa có file trên máy chủ**.
 
