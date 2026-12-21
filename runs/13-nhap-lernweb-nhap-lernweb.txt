@@ -1,0 +1,13 @@
+workflow: nhap-lernweb  job: nhap-lernweb  status: success
+commit: cfd6bed347b81ce429ae7eab1ac988023730199a  ref: main  run: 50708901699
+
+
+----- cuối log -----
+== app:nhap-lernweb doc (ghi, nháp: khong), bản 20261221010723-cfd6bed
+Gói doc: /home/lernbuch/lernbuch/shared/lernweb/lesen/lesen.json
+Đọc được: bai 100 · cap A1 20 · muc_tu 4.729 · muc_tu_co_dinh_nghia 591 · cau tfn 973 · cau_tu_vung 600 · cau choice 801 · cau order 100 · cau match 64 · cau gap 416 · cau open 100 · cap A2 34 · cap B1 39 · cap B2 7 · cau_khong_con_trong_file 0
+Nguồn: lernweb-lesen (vừa tạo, quyền dùng allowed)
+Đã ghi vào database:
+  Bài đọc: mới 100, sửa 0, giữ nguyên 0
+  Câu hỏi đọc: mới 2.454, sửa 0, giữ nguyên 0
+Sau khi chạy: /up của web thật trả 200
