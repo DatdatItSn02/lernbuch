@@ -67,6 +67,20 @@ dat	vitest	-	resources/js/app/App.test.tsx	App: điều hướng › đường d
 dat	vitest	-	resources/js/app/App.test.tsx	App: điều hướng › Bảng động từ thuộc mục Ngữ pháp, Số nhiều thuộc mục Bài tập
 dat	vitest	-	resources/js/app/App.test.tsx	App: điều hướng › bấm mục điều hướng thì đổi màn hình, đổi tiêu đề và đặt tiêu điểm vào nội dung
 dat	vitest	-	resources/js/app/App.test.tsx	App: điều hướng › trang học và lượt làm bài không có thanh điều hướng
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › tiếng Việt, thay tham số
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › thiếu tham số thì giữ chỗ trống {ten} để dễ thấy, không làm hỏng câu
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › ngôn ngữ chưa có bản dịch (tiếng Anh) thì hiện tiếng Việt, không hiện mã khoá
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › bản dịch thiếu một phần: khoá đã dịch hiện bản dịch, khoá thiếu hiện tiếng Việt; mã vùng dùng bản chung
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › mã ngôn ngữ rỗng hoặc lạ không làm vỡ: dùng tiếng Việt
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › số viết theo tiếng Việt
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › từ điển tiếng Việt: mọi chữ khác rỗng, không thừa khoảng trắng đầu cuối
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	cả màn hình khi tài khoản đặt tiếng Anh mà chưa có bản dịch › Cài đặt vẫn hiện đủ chữ tiếng Việt
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › cùng tập khoá với vi.ts và cùng tham số ở từng khoá (hai vế số nhiều cũng vậy)
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › không còn chữ có dấu tiếng Việt, trừ tên riêng "Tiếng Việt"; không rỗng
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › số nhiều đúng với 0, 1, 2, kể cả n đã qua so() (là chữ)
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › tiếng Việt không có "||" nên không bị cắt; khoá thiếu trong bản dịch thì lùi về tiếng Việt
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	chọn tiếng của trang và tải từ điển › maTrang: cookie hợp lệ thắng <html lang>; cookie lạ bị bỏ; lang có mã vùng; lạ hết thì vi
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	chọn tiếng của trang và tải từ điển › taiNgonNgu("en") nạp từ điển tiếng Anh và đặt <html lang>; "vi" không nạp gì
 dat	vitest	-	resources/js/app/components/AnhNgay.test.tsx	Ảnh của ngày: lớp hiển thị của nhãn › kiểu thẻ (Hôm nay): nhãn nào có hidden thì không có inline-flex trần; đúng một nhãn góc chỉ hiện ở điện thoại
 dat	vitest	-	resources/js/app/components/AnhNgay.test.tsx	Ảnh của ngày: lớp hiển thị của nhãn › kiểu lớn (màn Ảnh hôm nay): mọi nhãn hiện, không có nhãn góc
 dat	vitest	-	resources/js/app/components/AnhNgay.test.tsx	Ảnh của ngày: nhãn và phiếu từ › ảnh lớn có đủ nhãn theo toạ độ, chữ Đức có lang="de"
@@ -199,20 +213,6 @@ dat	vitest	-	resources/js/app/components/ThuVienL.test.tsx	SauNut › L: chưa b
 dat	vitest	-	resources/js/app/components/ThuVienL.test.tsx	SauNut › giao diện cũ: không có nút, ô nhập hiện sẵn
 dat	vitest	-	resources/js/app/components/VanBanMd.test.tsx	VanBanMd › ra đúng thẻ: bảng có thead và khung cuộn ngang, danh sách, trích dẫn, đậm, nghiêng
 dat	vitest	-	resources/js/app/components/VanBanMd.test.tsx	VanBanMd › chữ có thẻ HTML hiện thành chữ, không thành phần tử
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › tiếng Việt, thay tham số
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › thiếu tham số thì giữ chỗ trống {ten} để dễ thấy, không làm hỏng câu
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › ngôn ngữ chưa có bản dịch (tiếng Anh) thì hiện tiếng Việt, không hiện mã khoá
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › bản dịch thiếu một phần: khoá đã dịch hiện bản dịch, khoá thiếu hiện tiếng Việt; mã vùng dùng bản chung
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › mã ngôn ngữ rỗng hoặc lạ không làm vỡ: dùng tiếng Việt
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › số viết theo tiếng Việt
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › từ điển tiếng Việt: mọi chữ khác rỗng, không thừa khoảng trắng đầu cuối
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	cả màn hình khi tài khoản đặt tiếng Anh mà chưa có bản dịch › Cài đặt vẫn hiện đủ chữ tiếng Việt
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › cùng tập khoá với vi.ts và cùng tham số ở từng khoá (hai vế số nhiều cũng vậy)
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › không còn chữ có dấu tiếng Việt, trừ tên riêng "Tiếng Việt"; không rỗng
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › số nhiều đúng với 0, 1, 2, kể cả n đã qua so() (là chữ)
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › tiếng Việt không có "||" nên không bị cắt; khoá thiếu trong bản dịch thì lùi về tiếng Việt
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	chọn tiếng của trang và tải từ điển › maTrang: cookie hợp lệ thắng <html lang>; cookie lạ bị bỏ; lang có mã vùng; lạ hết thì vi
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	chọn tiếng của trang và tải từ điển › taiNgonNgu("en") nạp từ điển tiếng Anh và đặt <html lang>; "vi" không nạp gì
 dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 1. máy có giọng Đức, thẻ có file: đọc bằng giọng trình duyệt, không tạo Audio; nghe chậm ở 0,6
 dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 2. máy có giọng nam và nữ: từ và câu ví dụ cùng một giọng nữ
 dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 3. máy không có giọng Đức, có file: phát file; nghe chậm 0,65, giữ cao độ
@@ -312,10 +312,6 @@ dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép ch
 dat	vitest	-	resources/js/app/lib/demLen.test.ts	useDemLen › bắt đầu từ tu, tới đích sau thời gian chờ và thời gian chạy
 dat	vitest	-	resources/js/app/lib/demLen.test.ts	useDemLen › giảm chuyển động thì trả đích ngay
 dat	vitest	-	resources/js/app/lib/demLen.test.ts	useDemLen › gỡ component thì huỷ khung hình
-dat	vitest	-	resources/js/app/lib/demNguoc.test.ts	chuConLai › từ một giờ trở lên HH:MM:SS, dưới một giờ MM:SS
-dat	vitest	-	resources/js/app/lib/demNguoc.test.ts	chuConLai › lỗi: số âm là 00:00
-dat	vitest	-	resources/js/app/lib/demNguoc.test.ts	useConLai › giảm theo giây và dừng ở 0; gỡ thì dọn setInterval
-dat	vitest	-	resources/js/app/lib/demNguoc.test.ts	useConLai › lỗi: không có mốc thì null
 dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › hằng số khớp
 dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S, D của thẻ mới
 dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › nhớ sau 0 ngày với S = 1
@@ -790,23 +786,16 @@ dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn › chờ: ảnh Q
 dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn › lỗi: không có clipboard thì không có nút chép
 dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn › hỏi lại mỗi 5 giây; trang ẩn thì không hỏi; đã trả thì dừng, tải lại tài khoản và hiện biên nhận
 dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn › sau 30 phút thôi hỏi, hiện "chưa thấy" và nút kiểm tra lại (hỏi thêm một lần)
-dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn › đã trả: biên nhận có mã, số tiền, hình thức, hạn; trọn đời ghi "Trọn đời"; nút in gọi window.print; Học tiếp
+dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn › đã trả: biên nhận có mã đơn, số tiền, hạn; trọn đời ghi "Trọn đời"; nút in gọi window.print
 dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn › hết hạn: câu báo, link tạo đơn mới và liên hệ; không có QR
 dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn › lỗi: còn chờ mà máy chủ không có thông tin chuyển khoản (pay null) thì chỉ có câu "chưa thấy" và liên hệ
 dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn › lỗi: 404 và mã sai khuôn ra màn không thấy
 dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn › tiếng Anh
-dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn: giảm giá, hoàn tiền, huỷ (G4 tuần 4) › có giảm giá: dòng "Đã trừ" ở trạng thái chờ; biên nhận có tạm tính, mã giảm, tổng đã trả; không giảm thì không có
+dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn: giảm giá, hoàn tiền, huỷ (G4 tuần 4) › có giảm giá: thêm giá gói và dòng giảm ở trạng thái chờ và biên nhận; không giảm thì không có
 dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn: giảm giá, hoàn tiền, huỷ (G4 tuần 4) › refunded: câu riêng, không có QR
 dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn: giảm giá, hoàn tiền, huỷ (G4 tuần 4) › partially_refunded: câu riêng, không có QR
 dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn: giảm giá, hoàn tiền, huỷ (G4 tuần 4) › canceled: câu riêng, không có QR
-dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn: giảm giá, hoàn tiền, huỷ (G4 tuần 4) › lỗi: biên nhận không có người bán (tên, địa chỉ, mã số thuế) dù API trả seller
-dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn: đếm ngược và logo ngân hàng (giao diện L, đợt 17b) › trên một giờ thì HH:MM:SS; câu đọc cho máy đọc màn hình theo giờ và phút
-dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn: đếm ngược và logo ngân hàng (giao diện L, đợt 17b) › dưới 10 phút đổi màu, câu đọc chỉ đổi theo phút; về 0 thì hỏi lại một lần và sang màn hết hạn
-dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn: đếm ngược và logo ngân hàng (giao diện L, đợt 17b) › lỗi: đơn không có expires_at thì không có đếm ngược
-dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn: đếm ngược và logo ngân hàng (giao diện L, đợt 17b) › có bank_logo: logo ngang ở đầu thẻ, biểu tượng tròn giữa mã; nút Lưu ảnh mã QR tải ảnh mã
-dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn: đếm ngược và logo ngân hàng (giao diện L, đợt 17b) › lỗi: không có bank_logo (hoặc null) thì tên ngân hàng bằng chữ, giữa mã không có gì
-dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn: đếm ngược và logo ngân hàng (giao diện L, đợt 17b) › ba bước: bước Chuyển khoản là bước hiện tại
-dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn: đếm ngược và logo ngân hàng (giao diện L, đợt 17b) › lỗi: chép bị trình duyệt từ chối thì báo chép tay
+dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn: giảm giá, hoàn tiền, huỷ (G4 tuần 4) › cổng mở bán: biên nhận có dòng người bán khi có, không có khi null
 dat	vitest	-	resources/js/app/screens/Goi.test.tsx	Màn Gói của tôi › Free: câu gói đang dùng, bảng 12 hàng đúng thứ tự và đúng chữ, chưa bán thì "sắp mở bán"
 dat	vitest	-	resources/js/app/screens/Goi.test.tsx	Màn Gói của tôi › Premium có hạn: tên gói và ngày hết hạn; có gói đang bán: giá có dấu chấm và chu kỳ, không có nút mua
 dat	vitest	-	resources/js/app/screens/Goi.test.tsx	Màn Gói của tôi › cổng mở bán: có ngày tắt thì câu beta có ngày cuối còn miễn phí (trước ngày tắt một ngày)
@@ -1604,8 +1593,8 @@ dat	playwright	may-tinh	tests/e2e/g4-tuan2.spec.ts	thật, công tắc bật: C�
 dat	playwright	dien-thoai	tests/e2e/g4-tuan2.spec.ts	thật, công tắc bật: Cài đặt có phần Gói ghi beta → màn Gói có câu beta và bảng 12 hàng; danh sách Đọc không có dấu khoá
 dat	playwright	may-tinh	tests/e2e/g4-tuan2.spec.ts	thay câu trả lời, gói Free: dấu khoá ở Đọc → khối "thuộc gói Premium" → màn Gói có dòng đầu; Chủ đề: Listening khoá, không có nút tải
 dat	playwright	dien-thoai	tests/e2e/g4-tuan2.spec.ts	thay câu trả lời, gói Free: dấu khoá ở Đọc → khối "thuộc gói Premium" → màn Gói có dòng đầu; Chủ đề: Listening khoá, không có nút tải
-hong	playwright	may-tinh	tests/e2e/g4-tuan3.spec.ts	Gói → Mua gói 1 tháng → màn Đơn có QR → webhook SePay → tự đổi sang Đã thanh toán; gửi lại không đổi gì
-hong	playwright	dien-thoai	tests/e2e/g4-tuan3.spec.ts	Gói → Mua gói 1 tháng → màn Đơn có QR → webhook SePay → tự đổi sang Đã thanh toán; gửi lại không đổi gì
+dat	playwright	may-tinh	tests/e2e/g4-tuan3.spec.ts	Gói → Mua gói 1 tháng → màn Đơn có QR → webhook SePay → tự đổi sang Đã thanh toán; gửi lại không đổi gì
+dat	playwright	dien-thoai	tests/e2e/g4-tuan3.spec.ts	Gói → Mua gói 1 tháng → màn Đơn có QR → webhook SePay → tự đổi sang Đã thanh toán; gửi lại không đổi gì
 dat	playwright	may-tinh	tests/e2e/g4-tuan4.spec.ts	Gói → mã sai báo lỗi → nhập thu10 → Mua → Đơn có giảm 89.100 đ → webhook → Đã thanh toán → Đơn của tôi
 dat	playwright	dien-thoai	tests/e2e/g4-tuan4.spec.ts	Gói → mã sai báo lỗi → nhập thu10 → Mua → Đơn có giảm 89.100 đ → webhook → Đã thanh toán → Đơn của tôi
 dat	playwright	may-tinh	tests/e2e/g5-tuan1.spec.ts	tạo bộ, thêm "das Brot", viết thẻ; tải bộ rồi mất mạng vẫn học được; có mạng học bộ, về trang bộ
