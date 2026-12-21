@@ -236,7 +236,7 @@ function DonCho({ don, hoiLai }: { don: DonApi; hoiLai: () => Promise<void> }) {
 
             <div className={`${LE} pt-5`}>
                 {/* Thẻ mã QR nền trắng cố định, kể cả bản tối */}
-                <div data-the-qr className="rounded-lg border border-line bg-white px-5 pt-5 pb-4 text-center text-[oklch(22%_0.022_268)] shadow-sheet">
+                <div data-the-qr className="rounded-lg border border-line bg-[#fff] px-5 pt-5 pb-4 text-center text-[oklch(22%_0.022_268)] shadow-sheet">
                     <p className="flex items-center justify-center gap-2.5 text-label text-[oklch(42%_0.02_265)]">
                         {logo ? <img src={logo.wide} alt={pay.bank} className="block h-7 w-auto" /> : <b className="text-[oklch(22%_0.022_268)]">{pay.bank}</b>}
                         <span className="border-l border-[oklch(88%_0.01_75)] pl-2.5">{pay.account_name}</span>
@@ -244,7 +244,7 @@ function DonCho({ don, hoiLai }: { don: DonApi; hoiLai: () => Promise<void> }) {
                     <div className="relative mx-auto mt-3.5 w-[216px] max-w-full">
                         <img src={pay.qr} width={216} height={216} alt={t('don.qrAlt', { tien: soTien, nganHang: pay.bank, ma: pay.memo })} className="block aspect-square w-full" />
                         {logo?.round && (
-                            <img data-logo-giua src={logo.round} alt="" className="absolute inset-[39%] size-[22%] rounded-full bg-white shadow-[0_0_0_4px_#fff]" />
+                            <img data-logo-giua src={logo.round} alt="" className="absolute inset-[39%] size-[22%] rounded-[50%] bg-[#fff] shadow-[0_0_0_4px_#fff]" />
                         )}
                     </div>
                     <p className="mt-3 text-[oklch(42%_0.02_265)]">{t('don.quetMa')}</p>
@@ -335,12 +335,12 @@ function DonXong({ don, vuaTra }: { don: DonApi; vuaTra: boolean }) {
             {/* Bản in: chỉ logo, tiêu đề, thẻ biên nhận và câu "chưa phải hoá đơn" */}
             <div className="hidden items-center gap-2 pb-4 print:flex">
                 <img src="/logo/dau.svg" alt="" width={28} height={28} />
-                <span className="text-xl font-extrabold">{TEN_APP}</span>
-                <span className="ml-auto text-xl font-bold">{t('don.bienNhanIn')}</span>
+                <span className="text-headline font-extrabold">{TEN_APP}</span>
+                <span className="ml-auto text-headline font-bold">{t('don.bienNhanIn')}</span>
             </div>
             <div
                 data-the-bien-nhan
-                className="relative z-10 mx-5 -mt-3.5 rounded-lg border border-line bg-sheet px-5 pt-5 pb-1.5 shadow-sheet md:mx-8 print:mx-0 print:mt-0 print:border-black print:shadow-none"
+                className="relative z-10 mx-5 -mt-3.5 rounded-lg border border-line bg-sheet px-5 pt-5 pb-1.5 shadow-sheet md:mx-8 print:mx-0 print:mt-0 print:border-ink print:shadow-none"
             >
                 <p className="border-b-[1.5px] border-dashed border-line-strong pb-4 text-center">
                     <small className="text-label text-ink-2">{t('don.daTra')}</small>
