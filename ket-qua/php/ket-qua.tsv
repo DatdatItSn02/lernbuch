@@ -1258,10 +1258,11 @@ dat	pest	-	tests/Feature/DonHetHanLenhTest.php	chỉ đơn pending quá hạn th
 dat	pest	-	tests/Feature/DonHetHanLenhTest.php	lệnh có trong lịch
 dat	pest	-	tests/Feature/DonKhachTest.php	--thu chỉ đếm, không xoá; chạy thật thì xoá dữ liệu học của khách, giữ dòng users; người học khác còn nguyên
 dat	pest	-	tests/Feature/DonKhachTest.php	không có tài khoản khách thì từ chối, không xoá gì
-dat	pest	-	tests/Feature/DonThuTest.php	tiếng Việt: tiêu đề, số tiền có dấu chấm, giờ theo múi giờ người nhận, hạn, nút tới biên nhận
-dat	pest	-	tests/Feature/DonThuTest.php	tiếng Anh và gói trọn đời
-dat	pest	-	tests/Feature/DonThuTest.php	người bán chưa điền: không có dòng
-dat	pest	-	tests/Feature/DonThuTest.php	người bán đã điền: có dòng kèm mã số thuế
+hong	pest	-	tests/Feature/DonThuTest.php	tiếng Việt: tiêu đề có số tiền và mã, giờ theo múi giờ người nhận, hạn, email, hình thức, tổng, nút tới biên nhận
+hong	pest	-	tests/Feature/DonThuTest.php	múi giờ khác thì ngày theo múi giờ người nhận
+hong	pest	-	tests/Feature/DonThuTest.php	tiếng Anh và gói trọn đời
+hong	pest	-	tests/Feature/DonThuTest.php	có giảm giá: dòng giá gốc, dòng mã giảm và số trừ, tổng đã trả là số sau giảm; không giảm thì không có dòng mã
+hong	pest	-	tests/Feature/DonThuTest.php	lỗi: người bán đã điền vẫn không xuất hiện trong thư (HTML, chữ thường, các dòng)
 dat	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	mọi route api có tham số đều có trong bảng, và bảng không có route đã bỏ
 dat	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	test được dẫn tên có thật, đúng tên
 dat	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	thẻ riêng của người A: người B đọc, tạm ngưng đều 404, không ghi gì; chính A thì được
@@ -1289,6 +1290,8 @@ dat	pest	-	tests/Feature/GoiHetHanLenhTest.php	nhắc: còn 8 ngày không gửi
 dat	pest	-	tests/Feature/GoiHetHanLenhTest.php	trọn đời, khách xem thử, nhân viên không nhắc; dùng thử chỉ nhận thư 1 ngày
 dat	pest	-	tests/Feature/GoiHetHanLenhTest.php	--thu không gửi, không ghi; lệnh có trong lịch
 dat	pest	-	tests/Feature/GoiHetHanLenhTest.php	thư nhắc và thư hết hạn đúng chữ hai tiếng
+hong	pest	-	tests/Feature/GoiHetHanLenhTest.php	thư về gói: h1, ô sự việc, nút đúng; bản chữ thường có link
+dat	pest	-	tests/Feature/GoiHetHanLenhTest.php	lỗi: thư về gói không có nút thừa hay chữ người bán
 dat	pest	-	tests/Feature/GoiNoiDungQuanTriTest.php	ô, cột, bộ lọc, hành động hàng loạt có ở cả 9 trang nội dung; động từ thì không
 dat	pest	-	tests/Feature/GoiNoiDungQuanTriTest.php	sửa một bài đọc thành Free; bộ lọc Free; đặt hàng loạt đổi đúng các dòng, một dòng nhật ký
 dat	pest	-	tests/Feature/GoiNoiDungQuanTriTest.php	chủ đề: đặt Free cho nhóm lớn kéo theo mọi chủ đề con; người không có quyền nội dung không vào được
