@@ -22,5 +22,5 @@ Dữ liệu ảnh do phiên Ảnh thẻ từ làm (`docs/ke-hoach-anh-tu-vung.md
 ## 3. Thứ tự
 
 - [x] Code, test, CI xanh trên nhánh.
-- [ ] Lên `main` khi người dùng đồng ý.
+- [x] Lên `main` 22/12 (người dùng đồng ý 03:18).
 - [ ] Việc của người dùng: chạy workflow `nap-anh-tu` (phiên Ảnh thẻ từ) để gắn 260 ảnh A1 trên web thật nếu chưa chạy; rồi mở một chủ đề A1 trên điện thoại xem ảnh nhỏ và thẻ học.

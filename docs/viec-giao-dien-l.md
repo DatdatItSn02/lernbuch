@@ -50,7 +50,7 @@ Mỗi đợt: làm trên nhánh, CI xanh, báo người dùng, hỏi rồi mới
 - **Logo**: người dùng giao Claude tự vẽ (17/12), xong ở đợt 8.
 - **Gỡ giao diện cũ khỏi code**: người dùng quyết định bỏ (17/12); kế hoạch ở `docs/viec-giao-dien-l-dot-9.md`.
 - **Trang quản trị** (Filament) vẫn màu tím của giao diện cũ; chỉ nhân viên thấy, chưa có yêu cầu đổi.
-- **Đợt 14, ảnh thật cho từ vựng** (trước 19/12 gọi là đợt 11, trước 21/12 gọi là đợt 13; người dùng chốt dùng ảnh thật 19/12; người dùng duyệt cách hiện 21/12, 23:45; file việc `docs/viec-giao-dien-l-dot-14.md`, làm xong trên nhánh 21/12; dữ liệu ảnh do phiên Ảnh thẻ từ nạp). Cách hiện Fable đề xuất 19/12 (đã gửi ảnh xem thử; phần đã làm và phần chưa làm ghi ở file việc):
+- **Đợt 14, ảnh thật cho từ vựng** (trước 19/12 gọi là đợt 11, trước 21/12 gọi là đợt 13; người dùng chốt dùng ảnh thật 19/12; người dùng duyệt cách hiện 21/12, 23:45; file việc `docs/viec-giao-dien-l-dot-14.md`, làm xong 21/12, lên `main` 22/12; dữ liệu ảnh do phiên Ảnh thẻ từ nạp). Cách hiện Fable đề xuất 19/12 (đã gửi ảnh xem thử; phần đã làm và phần chưa làm ghi ở file việc):
   - Không bao giờ có ô trống, biểu tượng hay hình thay thế cho từ không có ảnh.
   - Danh sách từ: ảnh nhỏ 48px ở **cuối dòng**; từ không có ảnh thì dòng chỉ có chữ; cột ảnh chỉ có khi trang có ít nhất một ảnh.
   - Thẻ học: có ảnh thì ảnh ở nửa trên, từ ở dưới; không có ảnh thì từ to hơn, nằm giữa thẻ, kèm một câu ví dụ làm ngữ cảnh. Khung thẻ và vị trí nút như nhau ở hai dạng.
