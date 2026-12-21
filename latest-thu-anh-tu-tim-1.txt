@@ -1,0 +1,113 @@
+workflow: thu-anh-tu  job: tim-1  status: success
+commit: 2c1e55cecbbc0a219ba22b7b9eeccf429efb2fcb  ref: thu/anh-tu-vung  run: 50728667696
+
+KẾT QUẢ {"so_tu": 102, "W": 14, "W_tu_do": 14, "C": 16, "O": 0, "it_nhat_mot_tu_do": 18, "openverse_bi_chan": false}
+
+----- cuối log -----
+  1. die Familie: W1 C2 O0
+  2. die Eltern: W1 C2 O0
+  3. das Kind: W0 C2 O0
+  4. die Großeltern: W1 C2 O0
+  5. der Großvater: W1 C2 O0
+  6. die Großmutter: W1 C1 O0
+  7. der Mann: W1 C3 O0
+  8. die Frau: W1 C1 O0
+  9. der Lehrer: W1 C0 O0
+ 10. die Lehrerin: W1 C2 O0
+ 11. der Student: W1 C0 O0
+ 12. der Schüler: W0 C1 O0
+ 13. der Arzt: W1 C2 O0
+ 14. die Ärztin: W1 C2 O0
+ 15. der Krankenpfleger: W1 C1 O0
+ 16. die Krankenschwester: W1 C1 O0
+ 17. der Koch: W0 C1 O0
+  lỗi www.wikidata.org: HTTP Error 429: Too Many Requests
+  www.wikidata.org giới hạn yêu cầu ẩn danh: bỏ nguồn này
+  lỗi commons.wikimedia.org: HTTP Error 429: Too Many Requests
+  commons.wikimedia.org giới hạn yêu cầu ẩn danh: bỏ nguồn này
+ 18. die Köchin: W0 C1 O0
+ 19. der Verkäufer: W0 C0 O0
+ 20. die Verkäuferin: W0 C0 O0
+ 21. der Elektriker: W0 C0 O0
+ 22. die Elektrikerin: W0 C0 O0
+ 23. der Friseur: W0 C0 O0
+ 24. die Friseurin: W0 C0 O0
+ 25. der Kellner: W0 C0 O0
+ 26. die Kellnerin: W0 C0 O0
+ 27. das Krankenhaus: W0 C0 O0
+ 28. das Restaurant: W0 C0 O0
+ 29. die Schule: W0 C0 O0
+ 30. der Tisch: W0 C0 O0
+ 31. der Stuhl: W0 C0 O0
+ 32. die Tafel: W0 C0 O0
+ 33. die Tür: W0 C0 O0
+ 34. das Fenster: W0 C0 O0
+ 35. das Buch: W0 C0 O0
+ 36. das Heft: W0 C0 O0
+ 37. der Stift: W0 C0 O0
+ 38. der Kugelschreiber: W0 C0 O0
+ 39. der Bleistift: W0 C0 O0
+ 40. das Blatt: W0 C0 O0
+ 41. das Papier: W0 C0 O0
+ 42. die Tasche: W0 C0 O0
+ 43. der Rucksack: W0 C0 O0
+ 44. die Lampe: W0 C0 O0
+ 45. der Computer: W0 C0 O0
+ 46. das Handy: W0 C0 O0
+ 47. die Uhr: W0 C0 O0
+ 48. der Schlüssel: W0 C0 O0
+ 49. das Wörterbuch: W0 C0 O0
+ 50. die Brille: W0 C0 O0
+ 51. das Büro: W0 C0 O0
+ 52. der Schreibtisch: W0 C0 O0
+ 53. der Drucker: W0 C0 O0
+ 54. der Bildschirm: W0 C0 O0
+ 55. die Tastatur: W0 C0 O0
+ 56. die Maus: W0 C0 O0
+ 57. das Telefon: W0 C0 O0
+ 58. die Zeitung: W0 C0 O0
+ 59. der Brief: W0 C0 O0
+ 60. der Schrank: W0 C0 O0
+ 61. das Regal: W0 C0 O0
+ 62. das Zimmer: W0 C0 O0
+ 63. das Haus: W0 C0 O0
+ 64. die Wohnung: W0 C0 O0
+ 65. der Hund: W0 C0 O0
+ 66. die Katze: W0 C0 O0
+ 67. der Euro: W0 C0 O0
+ 68. das Obst: W0 C0 O0
+ 69. der Apfel: W0 C0 O0
+ 70. die Banane: W0 C0 O0
+ 71. die Orange: W0 C0 O0
+ 72. die Erdbeere: W0 C0 O0
+ 73. das Gemüse: W0 C0 O0
+ 74. die Kartoffel: W0 C0 O0
+ 75. die Tomate: W0 C0 O0
+ 76. die Gurke: W0 C0 O0
+ 77. der Salat: W0 C0 O0
+ 78. die Zwiebel: W0 C0 O0
+ 79. die Möhre: W0 C0 O0
+ 80. der Reis: W0 C0 O0
+ 81. die Nudeln: W0 C0 O0
+ 82. das Brot: W0 C0 O0
+ 83. das Brötchen: W0 C0 O0
+ 84. die Butter: W0 C0 O0
+ 85. der Käse: W0 C0 O0
+ 86. das Ei: W0 C0 O0
+ 87. die Milch: W0 C0 O0
+ 88. das Fleisch: W0 C0 O0
+ 89. die Wurst: W0 C0 O0
+ 90. der Fisch: W0 C0 O0
+ 91. das Hähnchen: W0 C0 O0
+ 92. der Zucker: W0 C0 O0
+ 93. das Salz: W0 C0 O0
+ 94. der Joghurt: W0 C0 O0
+ 95. das Wasser: W0 C0 O0
+ 96. der Saft: W0 C0 O0
+ 97. der Kaffee: W0 C0 O0
+ 98. der Tee: W0 C0 O0
+ 99. das Bier: W0 C0 O0
+100. der Wein: W0 C0 O0
+101. die Flasche: W0 C0 O0
+102. die Dose: W0 C0 O0
+KẾT QUẢ {"so_tu": 102, "W": 14, "W_tu_do": 14, "C": 16, "O": 0, "it_nhat_mot_tu_do": 18, "openverse_bi_chan": false}
