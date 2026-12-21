@@ -38,5 +38,12 @@ Chưa có gì trên web thật. Nhánh thử `thu/anh-tu-vung` (không chạy CI
 - 591 danh từ A1 của gói tu-vung → lọc tay còn 305 từ cụ thể đáng có ảnh (`tools/anh-tu/a1.json`; bỏ thứ, tháng, đơn vị, từ ngữ pháp, từ trừu tượng).
 - Tìm bằng `tools/anh-tu/tim_tu.py` (workflow `thu-anh-tu` trên nhánh `thu/anh-tu-vung`, chạy tuần tự vì Wikimedia trả 429 khi gọi song song): 282/305 từ có ít nhất một ứng viên.
 - Duyệt: bốn lượt xem tờ ảnh theo luật ở mục 2 (ảnh chụp, đúng nghĩa, đúng giới cho từ chỉ người, hợp app học, rõ khi nhỏ), rồi xem lại toàn bộ ảnh đã chọn; bỏ thêm 13 ảnh (sai nghĩa như Umkleidekabine ra tủ khoá, Kaffeehaus ra quán Paris, Taxifahrer không có taxi; ảnh mờ, ảnh cũ; hai ảnh Wikidata có giấy phép "Attribution" và "No restrictions").
-- Kết quả: **134 thẻ A1 có ảnh** (`database/data/anh-tu.json`: `card_key`, `de` để người đọc, `url` ảnh thu nhỏ của Commons, `giay_phep`, `file_commons`, `tac_gia`, `trang`).
+- Kết quả lần đầu: 134 thẻ A1 có ảnh (thay ở mục 5) (`database/data/anh-tu.json`: `card_key`, `de` để người đọc, `url` ảnh thu nhỏ của Commons, `giay_phep`, `file_commons`, `tac_gia`, `trang`).
 - Lên web thật (chờ người dùng đồng ý): đưa nhánh `work/anh-tu-vung` lên `main`, deploy (tạo `shared/anh-tu`), chạy `php artisan app:nap-anh-tu --thu` rồi `php artisan app:nap-anh-tu` trên máy chủ. Khoảng 134 × 30 KB ≈ 4 MB.
+
+## 5. Chuẩn "ảnh nghệ thuật" (người dùng 21/12, sau khi xem 134 ảnh: "hình ảnh có yếu tố nghệ thuật, ý nghĩa rõ ràng")
+
+- Tìm lại 305 từ A1 (lượt 3): mỗi từ tới 6 ứng viên, ưu tiên ảnh gốc Unsplash, Pexels trên Commons (ảnh stock, CC0 lúc đăng); 288 ảnh stock mới.
+- Duyệt theo chuẩn mới: ảnh đẹp kiểu stock hay tạp chí (bố cục có chủ ý, ánh sáng và màu đẹp, nền gọn, chủ thể nét), nghĩa nhìn là hiểu kể cả khi nhỏ 48px; bỏ ảnh chụp vội, ảnh tư liệu, ảnh cũ đen trắng, cảnh rối. Giữ thêm 23 ảnh của lần đầu đạt chuẩn này.
+- Kết quả: **155 thẻ A1 có ảnh** (`database/data/anh-tu.json`), thay cho 134 ảnh lần đầu.
+- Giới hạn của Wikimedia: ảnh stock CC0 trên Commons ít; từ chỉ người, nghề, đồ dùng văn phòng thường chỉ có ảnh tư liệu. Muốn nhiều ảnh đẹp hơn thì cần nguồn stock như Pixabay (người dùng 21/12 đã chọn chỉ Wikimedia).
