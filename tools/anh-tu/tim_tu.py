@@ -14,6 +14,7 @@ import re
 import sys
 import time
 import urllib.parse
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -27,15 +28,27 @@ TU_BO = ("drawing", "illustration", "clipart", "clip art", "icon", "logo", "diag
          "cartoon", "vector", "symbol", "sketch", "lithograph", "postcard", "stamp", "coat of arms", "flag of", "chart")
 
 
+BI_CHAN: set[str] = set()  # nguồn đã trả 429: không gọi nữa trong lượt chạy này
+
+
 def lay(url: str, params: dict) -> dict:
+    may = url.split("/")[2]
+    if may in BI_CHAN:
+        return {}
     yc = urllib.request.Request(url + "?" + urllib.parse.urlencode(params), headers={"User-Agent": UA})
-    for lan in range(4):
+    for lan in range(3):
         try:
             with urllib.request.urlopen(yc, timeout=40) as r:
                 return json.load(r)
-        except Exception as e:  # noqa: BLE001 - mạng chập chờn hoặc bị giới hạn: chờ rồi thử lại
-            print(f"  lỗi {url.split('/')[2]}: {e}", flush=True)
-            time.sleep(3 * (lan + 1))
+        except urllib.error.HTTPError as e:
+            print(f"  lỗi {may}: {e}", flush=True)
+            if e.code == 429:
+                BI_CHAN.add(may)
+                print(f"  {may} giới hạn yêu cầu ẩn danh: bỏ nguồn này", flush=True)
+                return {}
+        except Exception as e:  # noqa: BLE001 - mạng chập chờn: chờ rồi thử lại
+            print(f"  lỗi {may}: {e}", flush=True)
+        time.sleep(3 * (lan + 1))
     return {}
 
 
@@ -208,8 +221,9 @@ def main() -> None:
         dem["O"] += bool(o)
         dem["it_nhat_mot_tu_do"] += any(not u["ghi_ten"] for u in tu["ung_vien"])
         print(f"{stt:3}. {tu['de']}: W{len(w)} C{len(c)} O{len(o)}", flush=True)
+        (ra / "ket-qua.json").write_text(json.dumps(mau[:stt], ensure_ascii=False, indent=1))
         time.sleep(0.3)
-    (ra / "ket-qua.json").write_text(json.dumps(mau, ensure_ascii=False, indent=1))
+    dem["openverse_bi_chan"] = "api.openverse.org" in BI_CHAN
     for i in range(0, len(mau), 10):
         ve_to(mau[i:i + 10], ra / f"to-{i // 10 + 1:02}.png", font, font_nho)
     print("KẾT QUẢ", json.dumps({"so_tu": len(mau), **dem}, ensure_ascii=False))
