@@ -86,7 +86,7 @@ Bản mẫu giao diện người dùng đã chốt 19/12 (9 màn, artifact riên
 | 3 | **Kết quả bài tập, điểm đạt, ôn câu sai**: bước bài tập và màn Xong bài hiện số câu đúng; bài tự kiểm (Selbsttest) đạt từ 70%, chương "xong" khi đạt; nút ôn câu sai ở bước, ở Xong bài và ở trang chương; dòng khoá học ở Hôm nay mở trình học | `docs/viec-lo-trinh-hoc-dot-3.md` | ✅ lên `main` và web thật 20/12 |
 | 3b | **Từ của bài vào hàng ôn thẻ**: bước Từ vựng dùng thẻ thật của bài; "Nhớ rồi", "Chưa nhớ" chấm thẻ chưa học, từ hiện ở Ôn hôm nay khi tới hạn | `docs/viec-lo-trinh-hoc-dot-3b.md` | ✅ lên `main` và web thật 20/12 |
 | 4 | **Bài kiểm tra xếp trình độ**: câu trắc nghiệm của bài tự kiểm đi từ A1 lên dần, dừng ở cấp chưa vững, gợi ý cấp bắt đầu; lối vào ở chỗ chọn trình độ | `docs/viec-lo-trinh-hoc-dot-4.md` | ✅ lên `main` và web thật 20/12 |
-| 5 | Bài tập làm ngay trong trình học (`ChayBai` nhúng); Hôm nay lấy "Học tiếp" của lộ trình làm thẻ chính (`HomNayL.tsx`); màn Xong bài dùng `MungXong`, `OSoLieu`; sửa test "Xong bài" hay hỏng | `docs/viec-lo-trinh-hoc-dot-5.md` | Làm 21/12, nhánh `work/lo-trinh-hoc-5` (người dùng đồng ý lên `main` khi CI xanh) |
+| 5 | Bài tập làm ngay trong trình học (`ChayBai` nhúng); Hôm nay lấy "Học tiếp" của lộ trình làm thẻ chính (`HomNayL.tsx`); màn Xong bài dùng `MungXong`, `OSoLieu`; sửa test "Xong bài" hay hỏng | `docs/viec-lo-trinh-hoc-dot-5.md` | ✅ Lên `main` 21/12 (người dùng đồng ý lên `main` khi CI xanh) |
 | 6 | **Chờ người dùng quyết**: gộp hay bỏ màn Lộ trình cũ; bản giải thích tiếng Việt; trang công khai giới thiệu lộ trình | chưa viết | |
 
 ## Việc cần người dùng quyết (không chặn đợt 1, 1b)

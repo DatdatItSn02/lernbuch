@@ -29,4 +29,6 @@ Vòng bấm "Tiếp" trong `HocBai.test.tsx` (đợt 3b) bấm vào nút còn kh
 
 ## Ghi chú khi làm
 
-(ghi chỗ làm khác ở đây)
+- 21/12: CI nhánh xanh ở `07c1665` (php; web lần đầu hỏng đúng test chập chờn target-size ở trang Quyền riêng tư của `tuan8.spec.ts`, không liên quan, chạy lại thì xanh), lên `main` cùng ngày.
+- Làm khác: nút đóng của `MungXong` ở màn Xong bài nhãn "Thoát bài, về trang chương" (cùng nhãn nút X của trình học) thay `xongL.dong`; chưa dùng bộ đã tải về máy khi mất mạng ở bước bài tập nhúng (mất mạng thì báo lỗi, có Thử lại).
+- Còn lại: test target-size ở trang pháp lý (`tests/e2e/tuan8.spec.ts`) hỏng ngẫu nhiên ba lần 21/12, thuộc trang công khai (phiên Giao diện L).
