@@ -1,5 +1,5 @@
 workflow: tai-logo-ngan-hang  job: tai  status: success
-commit: 2f061b9268c12fd0cad1c88c95b2eb5a84dd19a6  ref: work/giao-dien-l  run: 50766445610
+commit: 4a33f6f542312be19649583174d6c10635868d70  ref: work/anh-tu-vung  run: 50783142328
 
 ✔ 970416 ACB: 241x96, có biểu tượng
 ✔ 970422 MBBank: 231x96, có biểu tượng

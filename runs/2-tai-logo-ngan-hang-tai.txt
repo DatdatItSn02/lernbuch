@@ -1,0 +1,31 @@
+workflow: tai-logo-ngan-hang  job: tai  status: success
+commit: 4a33f6f542312be19649583174d6c10635868d70  ref: work/anh-tu-vung  run: 50783142328
+
+✔ 970416 ACB: 241x96, có biểu tượng
+✔ 970422 MBBank: 231x96, có biểu tượng
+✔ 970403 Sacombank: 551x96, có biểu tượng
+✔ 970415 VietinBank: 381x96, có biểu tượng
+✔ 970423 TPBank: 429x96, có biểu tượng
+✔ 970432 VPBank: 278x96, có biểu tượng
+✔ 970418 BIDV: 299x96, có biểu tượng
+✔ 970452 KienlongBank: 511x96, có biểu tượng
+✔ 970426 MSB: 398x96, có biểu tượng
+✔ 970448 OCB: 272x96, có biểu tượng
+✔ 970436 Vietcombank: 283x96, có biểu tượng
+✔ 970424 Shinhan Bank: 547x83, có biểu tượng
+KẾT QUẢ: 12 logo, 0 thiếu
+
+----- cuối log -----
+✔ 970416 ACB: 241x96, có biểu tượng
+✔ 970422 MBBank: 231x96, có biểu tượng
+✔ 970403 Sacombank: 551x96, có biểu tượng
+✔ 970415 VietinBank: 381x96, có biểu tượng
+✔ 970423 TPBank: 429x96, có biểu tượng
+✔ 970432 VPBank: 278x96, có biểu tượng
+✔ 970418 BIDV: 299x96, có biểu tượng
+✔ 970452 KienlongBank: 511x96, có biểu tượng
+✔ 970426 MSB: 398x96, có biểu tượng
+✔ 970448 OCB: 272x96, có biểu tượng
+✔ 970436 Vietcombank: 283x96, có biểu tượng
+✔ 970424 Shinhan Bank: 547x83, có biểu tượng
+KẾT QUẢ: 12 logo, 0 thiếu
