@@ -1,3 +1,3 @@
 # Đổi dòng dưới để chạy workflow thu-anh-pixabay (việc: tim hoặc tai; file: danh sách từ hoặc file đã chọn)
-tim tools/anh-tu/a1-pixabay.json
-# lượt 1: 2026-12-21T10:20:39Z
+tai tools/anh-tu/chon-pixabay.json
+# lượt 2: tải 109 ảnh đã chọn

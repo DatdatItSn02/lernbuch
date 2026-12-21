@@ -1,0 +1,983 @@
+[
+ {
+  "card_key": "lw-v-00128-1",
+  "de": "die Familie",
+  "id": 6398107,
+  "tam": [
+   50,
+   55
+  ]
+ },
+ {
+  "card_key": "lw-v-00137-1",
+  "de": "das Kind",
+  "id": 390555,
+  "tam": [
+   55,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-v-00138-1",
+  "de": "die Großeltern",
+  "id": 1054311,
+  "tam": [
+   50,
+   55
+  ]
+ },
+ {
+  "card_key": "lw-v-00140-1",
+  "de": "die Großmutter",
+  "id": 5833786,
+  "tam": [
+   50,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-v-00145-1",
+  "de": "der Mann",
+  "id": 1845166,
+  "tam": [
+   50,
+   40
+  ]
+ },
+ {
+  "card_key": "lw-v-00146-1",
+  "de": "die Frau",
+  "id": 787522,
+  "tam": [
+   65,
+   45
+  ]
+ },
+ {
+  "card_key": "lw-v-00158-1",
+  "de": "der Lehrer",
+  "id": 10562970,
+  "tam": [
+   45,
+   45
+  ]
+ },
+ {
+  "card_key": "lw-v-00161-2",
+  "de": "die Ärztin",
+  "id": 563429,
+  "tam": [
+   60,
+   35
+  ]
+ },
+ {
+  "card_key": "lw-v-00163-1",
+  "de": "der Koch",
+  "id": 4807317,
+  "tam": [
+   68,
+   40
+  ]
+ },
+ {
+  "card_key": "lw-v-00164-1",
+  "de": "der Verkäufer",
+  "id": 1853361,
+  "tam": [
+   40,
+   55
+  ]
+ },
+ {
+  "card_key": "lw-v-00165-1",
+  "de": "der Elektriker",
+  "id": 2755683,
+  "tam": [
+   65,
+   40
+  ]
+ },
+ {
+  "card_key": "lw-v-00169-1",
+  "de": "der Kellner",
+  "id": 492872,
+  "tam": [
+   60,
+   40
+  ]
+ },
+ {
+  "card_key": "lw-v-00169-2",
+  "de": "die Kellnerin",
+  "id": 2376728,
+  "tam": [
+   60,
+   40
+  ]
+ },
+ {
+  "card_key": "lw-v-00172-1",
+  "de": "das Krankenhaus",
+  "id": 1807541,
+  "tam": [
+   55,
+   45
+  ]
+ },
+ {
+  "card_key": "lw-v-00188-1",
+  "de": "der Tisch",
+  "id": 1840463,
+  "tam": [
+   42,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-v-00191-1",
+  "de": "die Tür",
+  "id": 681835,
+  "tam": [
+   50,
+   55
+  ]
+ },
+ {
+  "card_key": "lw-v-00195-1",
+  "de": "der Stift",
+  "id": 1854169,
+  "tam": [
+   60,
+   40
+  ]
+ },
+ {
+  "card_key": "lw-v-00200-1",
+  "de": "die Tasche",
+  "id": 1854148,
+  "tam": [
+   48,
+   45
+  ]
+ },
+ {
+  "card_key": "lw-v-00202-1",
+  "de": "die Lampe",
+  "id": 1202277,
+  "tam": [
+   50,
+   55
+  ]
+ },
+ {
+  "card_key": "lw-v-00203-1",
+  "de": "der Computer",
+  "id": 5673901,
+  "tam": [
+   50,
+   45
+  ]
+ },
+ {
+  "card_key": "lw-v-00224-1",
+  "de": "der Drucker",
+  "id": 4395086,
+  "tam": [
+   50,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-v-00231-1",
+  "de": "das Telefon",
+  "id": 499991,
+  "tam": [
+   65,
+   55
+  ]
+ },
+ {
+  "card_key": "lw-v-00233-1",
+  "de": "der Brief",
+  "id": 623167,
+  "tam": [
+   50,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-v-00237-1",
+  "de": "das Regal",
+  "id": 1204029,
+  "tam": [
+   50,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-v-00238-1",
+  "de": "das Zimmer",
+  "id": 5339245,
+  "tam": [
+   50,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-v-00239-1",
+  "de": "das Haus",
+  "id": 1836070,
+  "tam": [
+   50,
+   55
+  ]
+ },
+ {
+  "card_key": "lw-v-00240-1",
+  "de": "die Wohnung",
+  "id": 1845884,
+  "tam": [
+   50,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-v-00280-1",
+  "de": "die Banane",
+  "id": 652497,
+  "tam": [
+   60,
+   40
+  ]
+ },
+ {
+  "card_key": "lw-v-00286-1",
+  "de": "die Gurke",
+  "id": 849269,
+  "tam": [
+   50,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-v-00290-1",
+  "de": "der Reis",
+  "id": 7176354,
+  "tam": [
+   50,
+   45
+  ]
+ },
+ {
+  "card_key": "lw-v-00292-1",
+  "de": "das Brot",
+  "id": 9865309,
+  "tam": [
+   60,
+   55
+  ]
+ },
+ {
+  "card_key": "lw-v-00293-1",
+  "de": "das Brötchen",
+  "id": 3467243,
+  "tam": [
+   50,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-v-00297-1",
+  "de": "die Milch",
+  "id": 2474993,
+  "tam": [
+   55,
+   60
+  ]
+ },
+ {
+  "card_key": "lw-v-00303-1",
+  "de": "das Salz",
+  "id": 8955103,
+  "tam": [
+   45,
+   55
+  ]
+ },
+ {
+  "card_key": "lw-v-00305-1",
+  "de": "das Wasser",
+  "id": 3240211,
+  "tam": [
+   50,
+   45
+  ]
+ },
+ {
+  "card_key": "lw-v-00316-1",
+  "de": "die Dose",
+  "id": 3984776,
+  "tam": [
+   45,
+   45
+  ]
+ },
+ {
+  "card_key": "lw-v-00318-1",
+  "de": "die Tüte",
+  "id": 1624345,
+  "tam": [
+   55,
+   40
+  ]
+ },
+ {
+  "card_key": "lw-v-00320-1",
+  "de": "der Supermarkt",
+  "id": 1232944,
+  "tam": [
+   50,
+   55
+  ]
+ },
+ {
+  "card_key": "lw-v-00323-1",
+  "de": "die Kasse",
+  "id": 10383557,
+  "tam": [
+   45,
+   55
+  ]
+ },
+ {
+  "card_key": "lw-v-00342-1",
+  "de": "die Schokolade",
+  "id": 2562840,
+  "tam": [
+   50,
+   45
+  ]
+ },
+ {
+  "card_key": "lw-v-00347-1",
+  "de": "die Pommes",
+  "id": 1842294,
+  "tam": [
+   50,
+   45
+  ]
+ },
+ {
+  "card_key": "lw-v-00349-1",
+  "de": "die Limonade",
+  "id": 795029,
+  "tam": [
+   60,
+   55
+  ]
+ },
+ {
+  "card_key": "lw-v-00375-1",
+  "de": "das Schnitzel",
+  "id": 356436,
+  "tam": [
+   55,
+   45
+  ]
+ },
+ {
+  "card_key": "lw-v-00376-1",
+  "de": "die Bratwurst",
+  "id": 3524649,
+  "tam": [
+   50,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-v-00380-1",
+  "de": "die Torte",
+  "id": 58676,
+  "tam": [
+   50,
+   55
+  ]
+ },
+ {
+  "card_key": "lw-v-00382-1",
+  "de": "das Mineralwasser",
+  "id": 2032980,
+  "tam": [
+   55,
+   60
+  ]
+ },
+ {
+  "card_key": "lw-v-00474-1",
+  "de": "der Kalender",
+  "id": 10045176,
+  "tam": [
+   50,
+   45
+  ]
+ },
+ {
+  "card_key": "lw-v-00489-1",
+  "de": "die Party",
+  "id": 2527495,
+  "tam": [
+   50,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-v-00521-1",
+  "de": "das Museum",
+  "id": 7159870,
+  "tam": [
+   50,
+   60
+  ]
+ },
+ {
+  "card_key": "lw-v-00524-1",
+  "de": "der Fußball",
+  "id": 488717,
+  "tam": [
+   52,
+   55
+  ]
+ },
+ {
+  "card_key": "lw-v-00563-1",
+  "de": "der Garten",
+  "id": 4565700,
+  "tam": [
+   50,
+   60
+  ]
+ },
+ {
+  "card_key": "lw-v-00606-1",
+  "de": "das Schlafzimmer",
+  "id": 5664221,
+  "tam": [
+   50,
+   60
+  ]
+ },
+ {
+  "card_key": "lw-v-00609-1",
+  "de": "das Bad",
+  "id": 6686057,
+  "tam": [
+   50,
+   60
+  ]
+ },
+ {
+  "card_key": "lw-v-00612-1",
+  "de": "der Balkon",
+  "id": 1834990,
+  "tam": [
+   50,
+   55
+  ]
+ },
+ {
+  "card_key": "lw-v-00613-1",
+  "de": "der Keller",
+  "id": 247391,
+  "tam": [
+   50,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-v-00616-1",
+  "de": "der Aufzug",
+  "id": 1598431,
+  "tam": [
+   50,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-v-00618-1",
+  "de": "die Möbel",
+  "id": 1336497,
+  "tam": [
+   50,
+   55
+  ]
+ },
+ {
+  "card_key": "lw-v-00621-1",
+  "de": "der Herd",
+  "id": 4474822,
+  "tam": [
+   50,
+   45
+  ]
+ },
+ {
+  "card_key": "lw-v-00622-1",
+  "de": "der Kühlschrank",
+  "id": 3136863,
+  "tam": [
+   52,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-v-00628-1",
+  "de": "die Wand",
+  "id": 21534,
+  "tam": [
+   50,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-v-00629-1",
+  "de": "der Boden",
+  "id": 3197611,
+  "tam": [
+   50,
+   80
+  ]
+ },
+ {
+  "card_key": "lw-v-00677-1",
+  "de": "der Müll",
+  "id": 1846033,
+  "tam": [
+   50,
+   65
+  ]
+ },
+ {
+  "card_key": "lw-v-00678-1",
+  "de": "die Tonne",
+  "id": 8003640,
+  "tam": [
+   50,
+   60
+  ]
+ },
+ {
+  "card_key": "lw-v-00689-1",
+  "de": "der Bahnhof",
+  "id": 619082,
+  "tam": [
+   40,
+   60
+  ]
+ },
+ {
+  "card_key": "lw-v-00692-1",
+  "de": "die Apotheke",
+  "id": 3377670,
+  "tam": [
+   50,
+   45
+  ]
+ },
+ {
+  "card_key": "lw-v-00695-1",
+  "de": "das Hotel",
+  "id": 5975962,
+  "tam": [
+   55,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-v-00700-1",
+  "de": "das Geschäft",
+  "id": 1850804,
+  "tam": [
+   50,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-v-00704-1",
+  "de": "das Dorf",
+  "id": 8254024,
+  "tam": [
+   50,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-v-00707-1",
+  "de": "die Kreuzung",
+  "id": 1837176,
+  "tam": [
+   50,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-v-00745-1",
+  "de": "das Motorrad",
+  "id": 1313343,
+  "tam": [
+   48,
+   55
+  ]
+ },
+ {
+  "card_key": "lw-v-00748-1",
+  "de": "die S-Bahn",
+  "id": 6907884,
+  "tam": [
+   52,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-v-00752-1",
+  "de": "das Taxi",
+  "id": 7856666,
+  "tam": [
+   53,
+   52
+  ]
+ },
+ {
+  "card_key": "lw-v-00778-1",
+  "de": "der Mantel",
+  "id": 789663,
+  "tam": [
+   50,
+   65
+  ]
+ },
+ {
+  "card_key": "lw-v-00781-1",
+  "de": "das Hemd",
+  "id": 5961193,
+  "tam": [
+   38,
+   60
+  ]
+ },
+ {
+  "card_key": "lw-v-00784-1",
+  "de": "das Kleid",
+  "id": 864107,
+  "tam": [
+   38,
+   55
+  ]
+ },
+ {
+  "card_key": "lw-v-00785-1",
+  "de": "der Rock",
+  "id": 1822586,
+  "tam": [
+   52,
+   65
+  ]
+ },
+ {
+  "card_key": "lw-v-00788-1",
+  "de": "die Mütze",
+  "id": 9739906,
+  "tam": [
+   60,
+   35
+  ]
+ },
+ {
+  "card_key": "lw-v-00789-1",
+  "de": "der Schal",
+  "id": 2971961,
+  "tam": [
+   46,
+   60
+  ]
+ },
+ {
+  "card_key": "lw-v-00796-1",
+  "de": "das Kaufhaus",
+  "id": 283448,
+  "tam": [
+   50,
+   55
+  ]
+ },
+ {
+  "card_key": "lw-v-00809-1",
+  "de": "das Geschenk",
+  "id": 553149,
+  "tam": [
+   55,
+   45
+  ]
+ },
+ {
+  "card_key": "lw-v-00828-1",
+  "de": "der Preis",
+  "id": 3867742,
+  "tam": [
+   18,
+   55
+  ]
+ },
+ {
+  "card_key": "lw-v-00844-1",
+  "de": "das Auge",
+  "id": 3805227,
+  "tam": [
+   52,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-v-00847-1",
+  "de": "der Mund",
+  "id": 1690875,
+  "tam": [
+   50,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-v-00855-1",
+  "de": "das Bein",
+  "id": 2343558,
+  "tam": [
+   30,
+   55
+  ]
+ },
+ {
+  "card_key": "lw-v-00856-1",
+  "de": "das Knie",
+  "id": 10309879,
+  "tam": [
+   55,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-v-00857-1",
+  "de": "der Fuß",
+  "id": 718146,
+  "tam": [
+   42,
+   60
+  ]
+ },
+ {
+  "card_key": "lw-v-00909-1",
+  "de": "der Krankenwagen",
+  "id": 4267434,
+  "tam": [
+   56,
+   55
+  ]
+ },
+ {
+  "card_key": "lw-v-00911-1",
+  "de": "die Polizei",
+  "id": 1531273,
+  "tam": [
+   50,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-v-00912-1",
+  "de": "die Feuerwehr",
+  "id": 6820125,
+  "tam": [
+   55,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-v-00934-1",
+  "de": "das Gewitter",
+  "id": 2568381,
+  "tam": [
+   45,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-v-00940-1",
+  "de": "der Winter",
+  "id": 7624034,
+  "tam": [
+   50,
+   55
+  ]
+ },
+ {
+  "card_key": "lw-v-00974-1",
+  "de": "der See",
+  "id": 2297204,
+  "tam": [
+   50,
+   65
+  ]
+ },
+ {
+  "card_key": "lw-v-01014-1",
+  "de": "die Postkarte",
+  "id": 1390463,
+  "tam": [
+   55,
+   55
+  ]
+ },
+ {
+  "card_key": "lw-v-01016-1",
+  "de": "der Reiseführer",
+  "id": 4026455,
+  "tam": [
+   60,
+   45
+  ]
+ },
+ {
+  "card_key": "lw-v-01031-1",
+  "de": "die Kantine",
+  "id": 2179044,
+  "tam": [
+   45,
+   60
+  ]
+ },
+ {
+  "card_key": "lw-v-01033-1",
+  "de": "die Besprechung",
+  "id": 5382501,
+  "tam": [
+   55,
+   45
+  ]
+ },
+ {
+  "card_key": "lw-v-01037-1",
+  "de": "der Mechaniker",
+  "id": 362150,
+  "tam": [
+   60,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-v-01041-1",
+  "de": "der Bäcker",
+  "id": 4840960,
+  "tam": [
+   60,
+   45
+  ]
+ },
+ {
+  "card_key": "lw-v-01061-1",
+  "de": "die Universität",
+  "id": 5757815,
+  "tam": [
+   50,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-v-01086-1",
+  "de": "der Kindergarten",
+  "id": 2801332,
+  "tam": [
+   60,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-v-01087-1",
+  "de": "die Grundschule",
+  "id": 1093758,
+  "tam": [
+   40,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-v-01105-1",
+  "de": "der Spaziergang",
+  "id": 4852225,
+  "tam": [
+   55,
+   60
+  ]
+ },
+ {
+  "card_key": "lw-x-00004-1",
+  "de": "die Sahne",
+  "id": 1283822,
+  "tam": [
+   45,
+   45
+  ]
+ },
+ {
+  "card_key": "lw-x-00005-1",
+  "de": "der Pfeffer",
+  "id": 3061211,
+  "tam": [
+   45,
+   55
+  ]
+ },
+ {
+  "card_key": "lw-x-00006-1",
+  "de": "der Orangensaft",
+  "id": 1614822,
+  "tam": [
+   33,
+   55
+  ]
+ },
+ {
+  "card_key": "lw-x-00008-1",
+  "de": "die Olive",
+  "id": 10590655,
+  "tam": [
+   45,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-x-00013-1",
+  "de": "die Spülmaschine",
+  "id": 1772579,
+  "tam": [
+   50,
+   50
+  ]
+ },
+ {
+  "card_key": "lw-x-00016-1",
+  "de": "der Spielplatz",
+  "id": 1218654,
+  "tam": [
+   50,
+   60
+  ]
+ },
+ {
+  "card_key": "lw-x-00022-1",
+  "de": "das Gepäck",
+  "id": 1872682,
+  "tam": [
+   68,
+   65
+  ]
+ }
+]
