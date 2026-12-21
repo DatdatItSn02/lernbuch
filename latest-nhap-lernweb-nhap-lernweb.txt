@@ -1,17 +1,17 @@
 workflow: nhap-lernweb  job: nhap-lernweb  status: success
-commit: cfd6bed347b81ce429ae7eab1ac988023730199a  ref: main  run: 50708977552
+commit: cfd6bed347b81ce429ae7eab1ac988023730199a  ref: main  run: 50709060371
 
 
 ----- cuối log -----
-== app:nhap-lernweb viet (ghi, nháp: khong), bản 20261221010723-cfd6bed
-Gói viet: /home/lernbuch/lernbuch/shared/lernweb/schreiben/Lernweb_Schreiben_A1-C2_v4.json
-Đọc được: bang_tieu_chi 16 · de 97 · de form 6 · cap A1 16 · de free 85 · cap A2 16 · cap B1 18 · cap B2 17 · cap C1 15 · de rewrite 6 · cap C2 15 · bo_dich 60 · cau_dich 3.000 · dap_an_dich 6.127 · de_luyen 90 · de_luyen A1 15 · phan_de_luyen 195 · de_luyen A2 15 · de_luyen B1 15 · de_luyen B2 15 · de_luyen C1 15 · de_luyen C2 15 · cau_khong_con_trong_file 0
-Nguồn: lernweb-schreiben (vừa tạo, quyền dùng allowed)
+== app:nhap-lernweb noi (ghi, nháp: khong), bản 20261221010723-cfd6bed
+Gói noi: /home/lernbuch/lernbuch/shared/lernweb/sprechen
+Đọc được: cau 7.000 · cau A1 1.000 · cau A2 1.000 · cau B1 1.500 · cau B2 1.500 · cau C1 1.000 · cau C2 1.000 · nhom_cau 60 · bang_tieu_chi 6 · de_dai 150 · de_dai A1 10 · de_dai A2 20 · de_dai B1 20 · de_dai B2 40 · de_dai C1 40 · de_dai C2 20 · bo_de 60 · phan 150 · khoi_de 630 · muc_de 1.250 · khoi_mau 870 · luot_thoai 680 · cap_hoi_dap 210 · bang_thi_noi 6 · dong_diem_thi_noi 50 · bo_de_co_bang 60 · khong_con_trong_file 0
+Nguồn: lernweb-sprechen (vừa tạo, quyền dùng allowed)
 Đã ghi vào database:
-  Bảng tiêu chí: mới 16, sửa 0, giữ nguyên 0
-  Đề viết: mới 97, sửa 0, giữ nguyên 0
-  Bộ dịch: mới 60, sửa 0, giữ nguyên 0
-  Câu dịch: mới 3.000, sửa 0, giữ nguyên 0
-  Đề luyện: mới 90, sửa 0, giữ nguyên 0
-  Phần của đề luyện: mới 195, sửa 0, giữ nguyên 0
+  Bảng tiêu chí: mới 6, sửa 0, giữ nguyên 0
+  Bảng điểm thi nói: mới 6, sửa 0, giữ nguyên 0
+  Bộ đề nói: mới 60, sửa 0, giữ nguyên 0
+  Phần của bộ đề nói: mới 150, sửa 0, giữ nguyên 0
+  Đề nói dài: mới 150, sửa 0, giữ nguyên 0
+  Câu đọc theo: mới 7.000, sửa 0, giữ nguyên 0
 Sau khi chạy: /up của web thật trả 200
