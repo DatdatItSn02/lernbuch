@@ -1,0 +1,31 @@
+name: tai-logo-ngan-hang
+
+# Giao diện L, đợt 17: tải logo của các ngân hàng nhận chuyển khoản (danh bạ VietQR). Kết quả ghi vào nhánh ci-results,
+# thư mục logo-ngan-hang/; chép vào public/anh/ngan-hang/ bằng git show.
+on:
+  push:
+    branches: ['work/**']
+    paths: ['tools/ngan-hang/tai_logo.py']
+  workflow_dispatch:
+
+permissions:
+  contents: write   # chỉ để ghi kết quả vào nhánh ci-results
+
+jobs:
+  tai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tải logo
+        run: |
+          set -o pipefail
+          python3 -m pip install -q pillow
+          python3 tools/ngan-hang/tai_logo.py /tmp/logo-ngan-hang 2>&1 | tee /tmp/tai-logo.log
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_FILES: /tmp/logo-ngan-hang
+          REPORT_FILES_TO: logo-ngan-hang
+        run: bash .github/scripts/report.sh tai "${{ job.status }}" /tmp/tai-logo.log
