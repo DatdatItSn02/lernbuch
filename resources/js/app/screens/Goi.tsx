@@ -13,6 +13,8 @@ import { LOAI_KHOA, MA_HAN_MUC, ngayTat, type BangGoi, type DonTomTat, type GoiB
 import { useApi } from '../lib/useApi';
 import { useTitle } from '../lib/useTitle';
 import { useTaiKhoan } from '../state/taiKhoan';
+import { giaTien } from '../lib/tien';
+import { GoiManL } from './GoiL';
 import { LOP_NUT_CHINH } from './luyenTap/chung';
 
 const LE = 'px-5 md:px-8';
@@ -20,8 +22,8 @@ const QUYEN_LOI_SO = ['custom_decks', 'dictation_links', 'exam_prep'] as const;
 const QUYEN_LOI_NGAY = ['ai_daily', 'pron_daily', 'writing_daily', 'speaking_daily', 'transcribe_daily', 'subtitle_fetches'] as const;
 const CHU_KY = ['day', 'month', 'year', 'lifetime'];
 
-/** Số có dấu chấm ngăn nghìn (giá tiền đồng, cả khi giao diện tiếng Anh). */
-export const giaTien = (n: number) => String(Math.trunc(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+// Đợt 17a: giaTien chuyển sang lib/tien.ts (khối khoá CanGoi cũng dùng); giữ lối xuất cũ cho nơi đang nhập từ đây
+export { giaTien };
 
 function oSo(v: unknown, moiNgay: boolean): string {
     const n = typeof v === 'number' ? v : 0;
@@ -41,11 +43,11 @@ function cacHang(): { ma: string; ten: string; o: (q: QuyenLoiGoi, laPrem: boole
     ];
 }
 
-function chuKy(g: GoiBan): string {
+export function chuKy(g: GoiBan): string {
     return CHU_KY.includes(g.period_unit) ? t(`goi.chuKy.${g.period_unit}` as Khoa, { n: g.period_count }) : `${g.period_count} ${g.period_unit}`;
 }
 
-function ngayHet(ends: number, muiGio: string | undefined): string {
+export function ngayHet(ends: number, muiGio: string | undefined): string {
     const d = new Date(ends * 1000);
     try {
         return new Intl.DateTimeFormat(ngonNgu(), { dateStyle: 'long', timeZone: muiGio }).format(d);
@@ -55,7 +57,7 @@ function ngayHet(ends: number, muiGio: string | undefined): string {
 }
 
 /** Dòng đầu khi đến từ một chỗ khoá (?vi=read) hay hết lượt (?vi=ai_daily); giá trị lạ thì không có. */
-function dongVi(vi: string | null): string | null {
+export function dongVi(vi: string | null): string | null {
     if (!vi) return null;
     if ((LOAI_KHOA as readonly string[]).includes(vi)) return t(`goi.can.${vi}` as Khoa);
     if (Object.values(MA_HAN_MUC).includes(vi)) return t('goi.viHanMuc');
@@ -63,6 +65,11 @@ function dongVi(vi: string | null): string | null {
 }
 
 export function Goi() {
+    // Giao diện L, đợt 17a: màn Gói mới (screens/GoiL.tsx); giao diện cũ giữ nguyên tới khi dọn (đợt 9 lượt 2)
+    return laGiaoDienL() ? <GoiManL /> : <GoiCu />;
+}
+
+function GoiCu() {
     useTitle(t('goi.tieuDe'));
     const [hoi] = useSearchParams();
     const { duLieu, loi, taiLai } = useApi<{ data: BangGoi }>('/goi');
@@ -146,7 +153,7 @@ function BangCua({ d, taiLai }: { d: BangGoi; taiLai: () => void }) {
 }
 
 /** Giao diện L, đợt 5e: bảng so sánh xếp lại trên điện thoại (tên quyền lợi trên, hai giá trị dưới). */
-function BangSoSanhL({ d }: { d: BangGoi }) {
+export function BangSoSanhL({ d }: { d: BangGoi }) {
     const prem = d.compare.premium;
     const luoi = prem ? 'grid grid-cols-2 gap-x-3 sm:grid-cols-[2fr_1.5fr_1.5fr]' : 'grid grid-cols-1 gap-x-3 sm:grid-cols-[2fr_3fr]';
     return (
@@ -320,7 +327,7 @@ function GoiDangBan({ d }: { d: BangGoi }) {
 }
 
 /** G4 tuần 4: nút dùng thử Premium (mỗi tài khoản một lần). */
-function DungThu({ thu, taiLai }: { thu: { days: number; plan_name: string }; taiLai: () => void }) {
+export function DungThu({ thu, taiLai }: { thu: { days: number; plan_name: string }; taiLai: () => void }) {
     const { taiLaiToi } = useTaiKhoan();
     const [dang, setDang] = useState(false);
     const [xong, setXong] = useState(false);
@@ -366,7 +373,7 @@ function chuTrangThai(d: DonTomTat): string {
     return TT_DON.includes(d.status) ? t(`goi.ttDon.${d.status}` as Khoa) : d.status;
 }
 
-function DonCuaToi({ ds }: { ds: DonTomTat[] }) {
+export function DonCuaToi({ ds }: { ds: DonTomTat[] }) {
     const id = useId();
     if (laGiaoDienL()) {
         return (

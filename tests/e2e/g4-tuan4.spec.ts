@@ -53,6 +53,10 @@ test('Gói → mã sai báo lỗi → nhập thu10 → Mua → Đơn có giảm 
     await dangNhap(page, emailHoc(info.project.name, 36));
 
     await page.goto('/app/goi');
+    // Đợt 17a: nhiều kỳ đang bán thì chọn kỳ 1 tháng trước (thanh mua chỉ có nút của kỳ đang chọn)
+    const ky1 = page.getByRole('radio', { name: /^1 tháng/ });
+    if ((await ky1.count()) > 0) await ky1.check();
+    await page.getByRole('button', { name: 'Có mã giảm giá?' }).click();
     const o = page.getByLabel('Mã giảm giá (nếu có)');
     await o.fill('KHONGCO');
     await page.getByRole('button', { name: 'Mua Premium 1 tháng' }).click();

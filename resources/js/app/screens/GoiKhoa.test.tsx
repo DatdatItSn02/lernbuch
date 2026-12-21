@@ -1,6 +1,6 @@
 // G4 tuần 2: dấu khoá ở danh sách, ChonCheDo theo gói, khối "thuộc gói Premium" khi mở nội dung khoá.
 import 'fake-indexeddb/auto';
-import { render, screen, within } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 import { ChonCheDo } from '../components/ChonCheDo';
@@ -100,5 +100,43 @@ describe('Mở nội dung khoá: API trả 403 can_goi', () => {
         expect(await screen.findByText(cau)).toBeTruthy();
         expect(screen.getAllByRole('link', { name: 'Xem gói Premium' })[0].getAttribute('href')).toBe(`/goi?vi=${kind}`);
         expect(screen.queryByRole('button', { name: 'Thử lại' })).toBeNull();
+    });
+});
+
+// Giao diện L, đợt 17a: khối khoá có ảnh, giá mỗi tháng thấp nhất của các kỳ đang bán, nút chính tới màn Gói.
+describe('CanGoi: giá mỗi tháng', () => {
+    const goiBan = (code: string, price: number, n: number) => ({ code, name: code, price, compare_at_price: null, period_unit: 'month', period_count: n, trial_days: 0 });
+    const moVoi = (goi: { status: number; json: unknown }, kind = 'read') => {
+        vi.stubGlobal(
+            'fetch',
+            vi.fn(async (url: string) => {
+                const u = new URL(url, 'http://lernbuch.test');
+                const kq =
+                    u.pathname === '/api/v1/toi'
+                        ? { status: 200, json: { data: toiFree() } }
+                        : u.pathname === '/api/v1/goi'
+                          ? goi
+                          : { status: 403, json: { code: 'can_goi', kind, need: 'premium', message: '' } };
+                return new Response(JSON.stringify(kq.json), { status: kq.status, headers: { 'Content-Type': 'application/json' } });
+            }),
+        );
+        renderAppCoTaiKhoan('/doc/1');
+    };
+
+    it('có kỳ đang bán: "Từ n đ mỗi tháng" theo kỳ rẻ nhất mỗi tháng', async () => {
+        moVoi({ status: 200, json: { data: { offers: [goiBan('p1', 99000, 1), goiBan('p12', 899000, 12)] } } });
+        expect(await screen.findByText('Từ 75.000 đ mỗi tháng')).toBeTruthy();
+        expect(screen.getByText('Bài đọc này thuộc gói Premium.')).toBeTruthy();
+    });
+
+    it('lỗi: chưa bán (offers rỗng) hay GET goi lỗi thì không có dòng giá, vẫn có nút tới màn Gói', async () => {
+        moVoi({ status: 200, json: { data: { offers: [] } } });
+        expect(await screen.findByText('Bài đọc này thuộc gói Premium.')).toBeTruthy();
+        expect(document.querySelector('[data-gia-thang]')).toBeNull();
+        cleanup();
+        moVoi({ status: 500, json: { code: 'loi', message: '' } }, 'zzz');
+        expect(await screen.findByText('Nội dung này thuộc gói Premium.')).toBeTruthy();
+        expect(document.querySelector('[data-gia-thang]')).toBeNull();
+        expect(screen.getAllByRole('link', { name: 'Xem gói Premium' })[0].getAttribute('href')).toBe('/goi?vi=');
     });
 });

@@ -38,9 +38,26 @@ it('bán tắt: không có giá, có câu sắp bán, không nút mua; bán mở
 
     batBan('on');
     DB::table('plans')->where('code', 'premium_1m')->update(['compare_at_price' => 149000]);
+    // Đợt 17a: khách thấy Tạo tài khoản và Đăng nhập; người đã vào thấy Vào app để mua
     $this->get('/vi/preise')->assertDontSee('sắp mở bán')->assertSee('99.000 đ / 1 tháng')->assertSee('<s>149.000</s>', false)
-        ->assertSee('href="'.url('/app/goi').'"', false)->assertSee('Vào app để mua');
+        ->assertSee('href="'.route('register').'"', false)->assertSee('Tạo tài khoản')->assertSee('href="'.route('login').'"', false)->assertDontSee('Vào app để mua');
+    $this->actingAs(User::factory()->create())->get('/vi/preise')->assertSee('href="'.url('/app/goi').'"', false)->assertSee('Vào app để mua');
     $this->get('/en/preise')->assertSee('99.000 VND / 1 month');
+});
+
+// Giao diện L, đợt 17a: cùng thứ tự với màn Gói: ảnh đầu trang, ô giá có "Tiết kiệm n%", năm điều, bảng gập, ô tin cậy.
+it('ô giá có tiết kiệm và giá mỗi tháng; năm điều; bảng nằm trong details; ô tin cậy có số ngày hoàn', function () {
+    batBan('on');
+    DB::table('plans')->where('code', 'premium_12m')->update(['price' => 899000, 'is_active' => 1, 'is_public' => 1, 'period_unit' => 'month', 'period_count' => 12]);
+    $html = (string) $this->get('/vi/preise')->getContent();
+    expect($html)->toContain('Tiết kiệm 24%')->toContain('75.000 đ mỗi tháng')->toContain('data-nam-dieu')
+        ->toContain('Trả bằng chuyển khoản, quét mã QR.')->toContain('Hoàn tiền trong 7 ngày.')
+        ->and(preg_match('/<details[^>]*>.*<th scope="row"/s', $html))->toBe(1);
+});
+
+it('lỗi: chưa bán thì không có nút vào app hay tạo tài khoản, vẫn có ô tin cậy', function () {
+    batBan('off');
+    $this->get('/vi/preise')->assertDontSee('Tạo tài khoản')->assertDontSee('Vào app để mua')->assertSee('Trả bằng chuyển khoản, quét mã QR.');
 });
 
 it('người bán và link Bộ Công Thương chỉ hiện khi đã điền', function () {

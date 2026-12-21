@@ -506,6 +506,8 @@ test('Gói, Lộ trình L ở 320px; khối gập có mũi tên; đạt WCAG, kh
     await batL(page);
 
     await page.goto('/app/goi');
+    // Đợt 17a: bảng so sánh gập sau "Xem bảng so sánh đầy đủ"
+    await page.getByText('Xem bảng so sánh đầy đủ').click();
     await expect(page.getByRole('table', { name: 'Free và Premium' }).getByRole('row')).toHaveCount(13);
     await kiemMan(page, 'goi-l-320');
     await chupDu(page, info, 'l-goi');

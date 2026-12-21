@@ -53,6 +53,9 @@ test('Gói → Mua gói 1 tháng → màn Đơn có QR → webhook SePay → t�
     await dangNhap(page, emailHoc(info.project.name, 35));
 
     await page.goto('/app/goi');
+    // Đợt 17a: nhiều kỳ đang bán thì chọn kỳ 1 tháng trước (thanh mua chỉ có nút của kỳ đang chọn)
+    const ky1 = page.getByRole('radio', { name: /^1 tháng/ });
+    if ((await ky1.count()) > 0) await ky1.check();
     await page.getByRole('button', { name: 'Mua Premium 1 tháng' }).click();
     await expect(page).toHaveURL(/\/app\/don\/[0-9A-Z]{26}$/);
     await expect(page.getByRole('heading', { level: 1, name: /^Thanh toán đơn LB\d{10}$/ })).toBeVisible();

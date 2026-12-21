@@ -3,11 +3,15 @@ import { Lock } from 'lucide-react';
 import { Link } from 'react-router';
 import { t, type Khoa } from '../i18n';
 import type { LoiApi } from '../lib/api';
-import { gioMoi, laFree, LOAI_KHOA, MA_HAN_MUC } from '../lib/goi';
+import { bia, duongBia } from '../lib/bia';
+import { giaThangThapNhat } from '../lib/giaGoi';
+import { gioMoi, laFree, LOAI_KHOA, MA_HAN_MUC, type BangGoi } from '../lib/goi';
+import { useApi } from '../lib/useApi';
+import { giaTien } from '../lib/tien';
 import { useTaiKhoan } from '../state/taiKhoan';
 
-const NUT_VIEN =
-    'mt-3 inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong px-4 font-semibold transition-colors duration-200 hover:bg-sunken';
+const NUT_NHAN =
+    'mt-4 inline-flex min-h-11 items-center gap-2 rounded-md bg-nhan px-5 font-bold text-on-nhan transition-colors duration-200 hover:bg-nhan-strong';
 
 /** Dấu khoá đặt sau tên một mục thuộc gói Premium; trình đọc màn hình đọc "Thuộc gói Premium". */
 export function DauKhoa({ className = '' }: { className?: string }) {
@@ -19,14 +23,30 @@ export function DauKhoa({ className = '' }: { className?: string }) {
     );
 }
 
-/** Khối thay cho lỗi khi mở nội dung khoá (403 can_goi). */
+/**
+ * Khối thay cho lỗi khi mở nội dung khoá (403 can_goi). Giao diện L, đợt 17a: ảnh nhỏ, tiêu đề, giá mỗi tháng thấp nhất của
+ * các kỳ đang bán (GET /goi; lỗi hay chưa bán thì không có dòng giá), một nút chính tới màn Gói.
+ */
 export function CanGoi({ kind, className = '' }: { kind: string; className?: string }) {
     const loai = (LOAI_KHOA as readonly string[]).includes(kind) ? kind : 'khac';
+    const { duLieu } = useApi<{ data: BangGoi }>('/goi');
+    const gia = duLieu ? giaThangThapNhat(duLieu.data.offers ?? []) : null;
+    const b = bia('xong');
     return (
-        <div role="status" className={`py-8 ${className}`}>
-            <p className="font-semibold">{t(`goi.can.${loai}` as Khoa)}</p>
+        <div role="status" data-can-goi className={`py-8 ${className}`}>
+            {b && (
+                <span aria-hidden="true" style={{ backgroundColor: b.mau }} className="relative mb-4 block h-28 max-w-sm overflow-hidden rounded-md">
+                    <img src={duongBia(b.ten, 600)} alt="" loading="lazy" className="size-full object-cover" style={{ objectPosition: `${b.focus[0]}% ${b.focus[1]}%` }} />
+                </span>
+            )}
+            <p className="font-display text-title font-bold">{t(`goi.can.${loai}` as Khoa)}</p>
+            {gia !== null && (
+                <p data-gia-thang className="mt-1 font-semibold">
+                    {t('goi.tuMoiThang', { gia: giaTien(gia) })}
+                </p>
+            )}
             <p className="mt-1 text-ink-2">{t('goi.canGiaiThich')}</p>
-            <Link to={`/goi?vi=${encodeURIComponent(loai === 'khac' ? '' : loai)}`} className={NUT_VIEN}>
+            <Link to={`/goi?vi=${encodeURIComponent(loai === 'khac' ? '' : loai)}`} className={NUT_NHAN}>
                 {t('goi.xemGoi')}
             </Link>
         </div>

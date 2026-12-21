@@ -24,6 +24,8 @@ class GoiController extends Controller
             // G4 tuần 4: dùng thử, đơn của tôi
             'trial' => $thu !== null ? ['days' => (int) $thu->trial_days, 'plan_name' => (string) $thu->name] : null,
             'orders' => DonHang::cuaToi($u),
+            // Giao diện L, đợt 17a: ô tin cậy ở màn Gói
+            'refund_days' => (int) config('thanh-toan.hoan_ngay'),
         ]]);
     }
 

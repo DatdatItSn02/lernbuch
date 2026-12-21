@@ -51,6 +51,8 @@ export type BangGoi = {
     pending_order?: { id: string; code: string; total: number; expires_at: number | null } | null;
     trial?: { days: number; plan_name: string } | null;
     orders?: DonTomTat[];
+    /** Giao diện L, đợt 17a: số ngày được yêu cầu hoàn tiền (config thanh-toan.hoan_ngay). */
+    refund_days?: number;
 };
 
 /** Một dòng ở "Đơn của tôi" (G4 tuần 4). */
