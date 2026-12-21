@@ -623,6 +623,16 @@ dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	sửa: đổi thứ tự và to�
 dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	danh sách: hàng loạt "Bật" bỏ qua ảnh thiếu điều kiện; "Tắt"
 dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	lịch: 15 dòng; Đổi ảnh ghim đúng ngày; Bỏ ghim; Bốc lại
 dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	xoá ảnh: file mất, lịch từ hôm nay bỏ
+dat	pest	-	tests/Feature/AnhTuNapTest.php	gắn ảnh: thẻ có image p-…, image_quality 2, file trong kho, sổ media_assets có nguồn và ghi chú
+dat	pest	-	tests/Feature/AnhTuNapTest.php	ảnh Pixabay (file trong kho mã nguồn): nguồn pixabay, giấy phép Pixabay được nhận; điểm giữ lệch vẫn ra đúng khung
+dat	pest	-	tests/Feature/AnhTuNapTest.php	không có GD: giữ nguyên file gốc cho cả ảnh thẻ và ảnh nhỏ
+dat	pest	-	tests/Feature/AnhTuNapTest.php	chạy lại: thẻ đã có ảnh thì bỏ qua, không tải; --tai-lai thì thay ảnh và dọn file cũ không còn ai dùng
+dat	pest	-	tests/Feature/AnhTuNapTest.php	hai thẻ cùng một ảnh: một file, một dòng sổ
+dat	pest	-	tests/Feature/AnhTuNapTest.php	mục hỏng bị bỏ qua, mục khác vẫn vào, mã thoát 0: giấy phép buộc ghi tên, thẻ không có, 404, không phải ảnh, thẻ của người dùng, thẻ đã xoá
+dat	pest	-	tests/Feature/AnhTuNapTest.php	--thu: chỉ kiểm, không tải, không ghi gì
+dat	pest	-	tests/Feature/AnhTuNapTest.php	vượt trần kho thì bỏ qua mục đó, không để lại file
+dat	pest	-	tests/Feature/AnhTuNapTest.php	file không đọc được thì mã thoát 1
+dat	pest	-	tests/Feature/AnhTuNapTest.php	url ảnh của thẻ: p-… ra /anh-tu/<mã>.jpg, mã OpenMoji thì null
 dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	chưa đăng nhập: 401 có mã chua_dang_nhap, lời nhắn tiếng Việt, không lộ dữ liệu
 dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	chưa xác minh email: 403 có mã chua_xac_minh
 dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	GET /toi: mã ULID thay cho id số, cài đặt mặc định, khoá học từ dữ liệu khởi tạo
@@ -1547,8 +1557,6 @@ dat	pest	-	tests/Feature/LoTrinhTienDoTest.php	cái không tính là xong: bài 
 dat	pest	-	tests/Feature/LoTrinhTienDoTest.php	phần trăm làm tròn đúng; summary, next; hết thì next null
 dat	pest	-	tests/Feature/LoTrinhTienDoTest.php	không mất tiến độ: gỡ mục, gắn lại, xoá mềm rồi khôi phục module, đổi nhánh
 dat	pest	-	tests/Feature/LoTrinhTienDoTest.php	theo kỹ năng: cấp thấp nhất còn mục chưa xong, xong hết thì cấp cao nhất; đề luyện không tính; chỉ nhánh đang dùng
-dat	pest	-	tests/Feature/LogoNganHangTest.php	mỗi BIN của NGAN_HANG có <BIN>.png và <BIN>-tron.png là ảnh PNG đọc được
-dat	pest	-	tests/Feature/LogoNganHangTest.php	lỗi: thư mục không có PNG nào ngoài các BIN đang dùng
 dat	pest	-	tests/Feature/LoiThoaiTest.php	SRT: bỏ số thứ tự, thẻ <i>, [Musik], >>; gộp tới hết câu
 dat	pest	-	tests/Feature/LoiThoaiTest.php	WebVTT: dòng WEBVTT, cài đặt sau mốc, mốc không có giờ
 dat	pest	-	tests/Feature/LoiThoaiTest.php	YouTube mốc riêng dòng: gộp tới hết câu; mốc cuối của câu là mốc đầu câu sau
@@ -2364,12 +2372,6 @@ dat	pest	-	tests/Feature/VietQrTest.php	lỗi: ghi chú có dấu, số tiền 0
 dat	pest	-	tests/Feature/VietQrTest.php	lỗi: ghi chú có dấu, số tiền 0, BIN lạ, số tài khoản rỗng with data set "dataset "tiền 0""
 dat	pest	-	tests/Feature/VietQrTest.php	lỗi: ghi chú có dấu, số tiền 0, BIN lạ, số tài khoản rỗng with data set "dataset "BIN lạ""
 dat	pest	-	tests/Feature/VietQrTest.php	lỗi: ghi chú có dấu, số tiền 0, BIN lạ, số tài khoản rỗng with data set "dataset "tài khoản rỗng""
-dat	pest	-	tests/Feature/VietQrTest.php	svg dùng mức sửa lỗi H, khác mức mặc định L
-dat	pest	-	tests/Feature/VietQrTest.php	logo: BIN có file trả hai đường dẫn tới file có thật
-dat	pest	-	tests/Feature/VietQrTest.php	lỗi: logo của BIN không có file, sai khuôn hay có đường dẫn là null with data set "dataset "không có file""
-dat	pest	-	tests/Feature/VietQrTest.php	lỗi: logo của BIN không có file, sai khuôn hay có đường dẫn là null with data set "dataset "đi ngược thư mục""
-dat	pest	-	tests/Feature/VietQrTest.php	lỗi: logo của BIN không có file, sai khuôn hay có đường dẫn là null with data set "dataset "rỗng""
-dat	pest	-	tests/Feature/VietQrTest.php	lỗi: logo của BIN không có file, sai khuôn hay có đường dẫn là null with data set "dataset "dài""
 dat	pest	-	tests/Feature/XemThuTest.php	tắt (mặc định): app học về trang đăng nhập, API trả 401, trang đăng nhập và đăng ký vẫn mở, không tạo khách
 dat	pest	-	tests/Feature/XemThuTest.php	bật: mở app học không cần đăng nhập; chỉ có một tài khoản khách, không mật khẩu, không phải nhân viên, không ghi đăng nhập
 dat	pest	-	tests/Feature/XemThuTest.php	bật: API của app học chạy với tài khoản khách và báo guest
