@@ -1,0 +1,1463 @@
+[
+ {
+  "id": "lw-v-00317-1",
+  "card_key": "lw-v-00317-1",
+  "level": "A1",
+  "de": "die Packung",
+  "lemma": "Packung",
+  "en": "pack, packet",
+  "stt": 1,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Pack A Bag (Unsplash).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Pack_A_Bag_%28Unsplash%29.jpg/500px-Pack_A_Bag_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/5/51/Pack_A_Bag_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Pack_A_Bag_(Unsplash).jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "William Stitt willpower",
+    "rong": 5184,
+    "cao": 3456,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Portrait of Robert Pack D.D. Manchester (4673402).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Portrait_of_Robert_Pack_D.D._Manchester_%284673402%29.jpg/500px-Portrait_of_Robert_Pack_D.D._Manchester_%284673402%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/6/67/Portrait_of_Robert_Pack_D.D._Manchester_%284673402%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Portrait_of_Robert_Pack_D.D._Manchester_(4673402).jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Thomas Blood",
+    "rong": 1200,
+    "cao": 2333,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00318-1",
+  "card_key": "lw-v-00318-1",
+  "level": "A1",
+  "de": "die Tüte",
+  "lemma": "Tüte",
+  "en": "bag (paper/plastic)",
+  "stt": 2,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Lander bag (Unsplash).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Lander_bag_%28Unsplash%29.jpg/500px-Lander_bag_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Lander_bag_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Lander_bag_(Unsplash).jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Jonathan Simcoe jdsimcoe",
+    "rong": 4896,
+    "cao": 3264,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00320-1",
+  "card_key": "lw-v-00320-1",
+  "level": "A1",
+  "de": "der Supermarkt",
+  "lemma": "Supermarkt",
+  "en": "supermarket",
+  "stt": 3,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Tom Sodoge 2016-02-01 (Unsplash).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Tom_Sodoge_2016-02-01_%28Unsplash%29.jpg/500px-Tom_Sodoge_2016-02-01_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Tom_Sodoge_2016-02-01_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Tom_Sodoge_2016-02-01_(Unsplash).jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Tom Sodoge tomsdg",
+    "rong": 5184,
+    "cao": 3456,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Friendly Express Supermarket El Socorro Main Road San Juan, Trinidad.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Friendly_Express_Supermarket_El_Socorro_Main_Road_San_Juan%2C_Trinidad.jpg/500px-Friendly_Express_Supermarket_El_Socorro_Main_Road_San_Juan%2C_Trinidad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Friendly_Express_Supermarket_El_Socorro_Main_Road_San_Juan%2C_Trinidad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Friendly_Express_Supermarket_El_Socorro_Main_Road_San_Juan,_Trinidad.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "999real",
+    "rong": 2386,
+    "cao": 1643,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00321-1",
+  "card_key": "lw-v-00321-1",
+  "level": "A1",
+  "de": "die Bäckerei",
+  "lemma": "Bäckerei",
+  "en": "bakery",
+  "stt": 4,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Feature. James P. Lloyd. Cake Baker BAnQ P48S1P09086.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Feature._James_P._Lloyd._Cake_Baker_BAnQ_P48S1P09086.jpg/500px-Feature._James_P._Lloyd._Cake_Baker_BAnQ_P48S1P09086.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Feature._James_P._Lloyd._Cake_Baker_BAnQ_P48S1P09086.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Feature._James_P._Lloyd._Cake_Baker_BAnQ_P48S1P09086.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Conrad Poirier",
+    "rong": 960,
+    "cao": 712,
+    "mime": "image/jpeg",
+    "qid": "Q274393",
+    "la_anh_chup": true,
+    "ma": "W1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:The Bakery (Unsplash).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/The_Bakery_%28Unsplash%29.jpg/500px-The_Bakery_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/e/e9/The_Bakery_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:The_Bakery_(Unsplash).jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Rhett Noonan rhett_noonan",
+    "rong": 5760,
+    "cao": 3840,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Feature. James P. Lloyd. Cake Baker BAnQ P48S1P09086.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Feature._James_P._Lloyd._Cake_Baker_BAnQ_P48S1P09086.jpg/500px-Feature._James_P._Lloyd._Cake_Baker_BAnQ_P48S1P09086.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Feature._James_P._Lloyd._Cake_Baker_BAnQ_P48S1P09086.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Feature._James_P._Lloyd._Cake_Baker_BAnQ_P48S1P09086.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Conrad Poirier",
+    "rong": 960,
+    "cao": 712,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00323-1",
+  "card_key": "lw-v-00323-1",
+  "level": "A1",
+  "de": "die Kasse",
+  "lemma": "Kasse",
+  "en": "checkout",
+  "stt": 5,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Self-checkout at UNIQLO in Tokyo.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Self-checkout_at_UNIQLO_in_Tokyo.jpg/500px-Self-checkout_at_UNIQLO_in_Tokyo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Self-checkout_at_UNIQLO_in_Tokyo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Self-checkout_at_UNIQLO_in_Tokyo.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Syced",
+    "rong": 4080,
+    "cao": 3072,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00333-1",
+  "card_key": "lw-v-00333-1",
+  "level": "A1",
+  "de": "das Frühstück",
+  "lemma": "Frühstück",
+  "en": "breakfast",
+  "stt": 6,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Breakfast 1 (Unsplash).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Breakfast_1_%28Unsplash%29.jpg/500px-Breakfast_1_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Breakfast_1_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Breakfast_1_(Unsplash).jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Alex McCarthy 4lexmccarthy",
+    "rong": 4921,
+    "cao": 3280,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00339-1",
+  "card_key": "lw-v-00339-1",
+  "level": "A1",
+  "de": "die Marmelade",
+  "lemma": "Marmelade",
+  "en": "jam",
+  "stt": 7,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Peach Jam (Unsplash).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Peach_Jam_%28Unsplash%29.jpg/500px-Peach_Jam_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Peach_Jam_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Peach_Jam_(Unsplash).jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Caroline Attwood carolineattwood",
+    "rong": 5046,
+    "cao": 2838,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00340-1",
+  "card_key": "lw-v-00340-1",
+  "level": "A1",
+  "de": "der Honig",
+  "lemma": "Honig",
+  "en": "honey",
+  "stt": 8,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Runny hunny.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Runny_hunny.jpg/500px-Runny_hunny.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Runny_hunny.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Runny_hunny.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Scott Bauer, USDA ARS",
+    "rong": 1780,
+    "cao": 2700,
+    "mime": "image/jpeg",
+    "qid": "Q10987",
+    "la_anh_chup": true,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00341-1",
+  "card_key": "lw-v-00341-1",
+  "level": "A1",
+  "de": "das Müsli",
+  "lemma": "Müsli",
+  "en": "muesli",
+  "stt": 9,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Мюсли.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/%D0%9C%D1%8E%D1%81%D0%BB%D0%B8.jpg/500px-%D0%9C%D1%8E%D1%81%D0%BB%D0%B8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/e/e7/%D0%9C%D1%8E%D1%81%D0%BB%D0%B8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:%D0%9C%D1%8E%D1%81%D0%BB%D0%B8.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "George Shuklin",
+    "rong": 3072,
+    "cao": 2304,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00342-1",
+  "card_key": "lw-v-00342-1",
+  "level": "A1",
+  "de": "die Schokolade",
+  "lemma": "Schokolade",
+  "en": "chocolate",
+  "stt": 10,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Sliced chocolate cake.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Sliced_chocolate_cake.jpg/500px-Sliced_chocolate_cake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Sliced_chocolate_cake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Sliced_chocolate_cake.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Abhinav Goswami",
+    "rong": 2564,
+    "cao": 2160,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Piece of chocolate cake on a white plate decorated with chocolate sauce.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Piece_of_chocolate_cake_on_a_white_plate_decorated_with_chocolate_sauce.jpg/500px-Piece_of_chocolate_cake_on_a_white_plate_decorated_with_chocolate_sauce.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Piece_of_chocolate_cake_on_a_white_plate_decorated_with_chocolate_sauce.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Piece_of_chocolate_cake_on_a_white_plate_decorated_with_chocolate_sauce.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Daria YakovlevaMinor edits made by Subsidiary account",
+    "rong": 5536,
+    "cao": 3766,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Bûche de Noël chocolat framboise maison.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/B%C3%BBche_de_No%C3%ABl_chocolat_framboise_maison.jpg/500px-B%C3%BBche_de_No%C3%ABl_chocolat_framboise_maison.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/7/7a/B%C3%BBche_de_No%C3%ABl_chocolat_framboise_maison.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:B%C3%BBche_de_No%C3%ABl_chocolat_framboise_maison.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Jebulon",
+    "rong": 3008,
+    "cao": 2156,
+    "mime": "image/jpeg",
+    "ma": "C3"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00343-1",
+  "card_key": "lw-v-00343-1",
+  "level": "A1",
+  "de": "der Kuchen",
+  "lemma": "Kuchen",
+  "en": "cake",
+  "stt": 11,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Fondant Cake decorated with flowers.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Fondant_Cake_decorated_with_flowers.jpg/500px-Fondant_Cake_decorated_with_flowers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Fondant_Cake_decorated_with_flowers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Fondant_Cake_decorated_with_flowers.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "https://www.pexels.com/@aliciazinn",
+    "rong": 1328,
+    "cao": 2000,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Piece of chocolate cake on a white plate decorated with chocolate sauce.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Piece_of_chocolate_cake_on_a_white_plate_decorated_with_chocolate_sauce.jpg/500px-Piece_of_chocolate_cake_on_a_white_plate_decorated_with_chocolate_sauce.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Piece_of_chocolate_cake_on_a_white_plate_decorated_with_chocolate_sauce.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Piece_of_chocolate_cake_on_a_white_plate_decorated_with_chocolate_sauce.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Daria YakovlevaMinor edits made by Subsidiary account",
+    "rong": 5536,
+    "cao": 3766,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Cakes at kfc.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Cakes_at_kfc.jpg/500px-Cakes_at_kfc.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/b/be/Cakes_at_kfc.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Cakes_at_kfc.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Very excited potato",
+    "rong": 3000,
+    "cao": 4000,
+    "mime": "image/jpeg",
+    "ma": "C3"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00344-1",
+  "card_key": "lw-v-00344-1",
+  "level": "A1",
+  "de": "das Eis",
+  "lemma": "Eis",
+  "en": "ice cream",
+  "stt": 12,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00345-1",
+  "card_key": "lw-v-00345-1",
+  "level": "A1",
+  "de": "die Suppe",
+  "lemma": "Suppe",
+  "en": "soup",
+  "stt": 13,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Vegetable beef barley soup.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Vegetable_beef_barley_soup.jpg/500px-Vegetable_beef_barley_soup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Vegetable_beef_barley_soup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Vegetable_beef_barley_soup.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Photographer: Peggy Greb, Original uploader: Fredrik",
+    "rong": 982,
+    "cao": 733,
+    "mime": "image/jpeg",
+    "qid": "Q41415",
+    "la_anh_chup": true,
+    "ma": "W1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Autumn Soup (Unsplash).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Autumn_Soup_%28Unsplash%29.jpg/500px-Autumn_Soup_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Autumn_Soup_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Autumn_Soup_(Unsplash).jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Cala cala_maffia",
+    "rong": 2000,
+    "cao": 3000,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Ragoût de porc en plat du jour.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Rago%C3%BBt_de_porc_en_plat_du_jour.jpg/500px-Rago%C3%BBt_de_porc_en_plat_du_jour.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/0/02/Rago%C3%BBt_de_porc_en_plat_du_jour.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Rago%C3%BBt_de_porc_en_plat_du_jour.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Timur Saglambilek",
+    "rong": 890,
+    "cao": 593,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Knoephla Soup.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Knoephla_Soup.jpg/500px-Knoephla_Soup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/8/87/Knoephla_Soup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Knoephla_Soup.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Upjav",
+    "rong": 2617,
+    "cao": 2400,
+    "mime": "image/jpeg",
+    "ma": "C3"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Vegetable beef barley soup.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Vegetable_beef_barley_soup.jpg/500px-Vegetable_beef_barley_soup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Vegetable_beef_barley_soup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Vegetable_beef_barley_soup.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Photographer: Peggy Greb, Original uploader: Fredrik",
+    "rong": 982,
+    "cao": 733,
+    "mime": "image/jpeg",
+    "ma": "C4"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00346-1",
+  "card_key": "lw-v-00346-1",
+  "level": "A1",
+  "de": "die Pizza",
+  "lemma": "Pizza",
+  "en": "pizza",
+  "stt": 14,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Pexels-dana-tentis-725993.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Pexels-dana-tentis-725993.jpg/500px-Pexels-dana-tentis-725993.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/0/03/Pexels-dana-tentis-725993.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Pexels-dana-tentis-725993.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Dana Tentis",
+    "rong": 3371,
+    "cao": 2528,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Pizza pan and pizza.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Pizza_pan_and_pizza.jpg/500px-Pizza_pan_and_pizza.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/2/29/Pizza_pan_and_pizza.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Pizza_pan_and_pizza.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Rajalakshmi duraikathiresan",
+    "rong": 960,
+    "cao": 1280,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00347-1",
+  "card_key": "lw-v-00347-1",
+  "level": "A1",
+  "de": "die Pommes",
+  "lemma": "Pommes",
+  "en": "chips, fries",
+  "stt": 15,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Chocolate Chip Cookies (Unsplash).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Chocolate_Chip_Cookies_%28Unsplash%29.jpg/500px-Chocolate_Chip_Cookies_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Chocolate_Chip_Cookies_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Chocolate_Chip_Cookies_(Unsplash).jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Erol Ahmed erol",
+    "rong": 2916,
+    "cao": 4374,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Pizza Pringles.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Pizza_Pringles.jpg/500px-Pizza_Pringles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/5/51/Pizza_Pringles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Pizza_Pringles.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "C809",
+    "rong": 3024,
+    "cao": 4032,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Erik Estrada Larry Wilcox CHiPS 1977.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Erik_Estrada_Larry_Wilcox_CHiPS_1977.jpg/500px-Erik_Estrada_Larry_Wilcox_CHiPS_1977.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/2/25/Erik_Estrada_Larry_Wilcox_CHiPS_1977.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Erik_Estrada_Larry_Wilcox_CHiPS_1977.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "NBC Television",
+    "rong": 1194,
+    "cao": 918,
+    "mime": "image/jpeg",
+    "ma": "C3"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00348-1",
+  "card_key": "lw-v-00348-1",
+  "level": "A1",
+  "de": "der Kakao",
+  "lemma": "Kakao",
+  "en": "cocoa",
+  "stt": 16,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Cocoa-powder-1883108.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Cocoa-powder-1883108.jpg/500px-Cocoa-powder-1883108.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Cocoa-powder-1883108.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Cocoa-powder-1883108.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "thecakeschool",
+    "rong": 3456,
+    "cao": 3456,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00349-1",
+  "card_key": "lw-v-00349-1",
+  "level": "A1",
+  "de": "die Limonade",
+  "lemma": "Limonade",
+  "en": "lemonade",
+  "stt": 17,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00368-1",
+  "card_key": "lw-v-00368-1",
+  "level": "A1",
+  "de": "das Café",
+  "lemma": "Café",
+  "en": "café",
+  "stt": 18,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00369-1",
+  "card_key": "lw-v-00369-1",
+  "level": "A1",
+  "de": "die Speisekarte",
+  "lemma": "Speisekarte",
+  "en": "menu",
+  "stt": 19,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00374-1",
+  "card_key": "lw-v-00374-1",
+  "level": "A1",
+  "de": "der Nachtisch",
+  "lemma": "Nachtisch",
+  "en": "dessert",
+  "stt": 20,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00375-1",
+  "card_key": "lw-v-00375-1",
+  "level": "A1",
+  "de": "das Schnitzel",
+  "lemma": "Schnitzel",
+  "en": "schnitzel",
+  "stt": 21,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00376-1",
+  "card_key": "lw-v-00376-1",
+  "level": "A1",
+  "de": "die Bratwurst",
+  "lemma": "Bratwurst",
+  "en": "grilled sausage",
+  "stt": 22,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00377-1",
+  "card_key": "lw-v-00377-1",
+  "level": "A1",
+  "de": "der Kartoffelsalat",
+  "lemma": "Kartoffelsalat",
+  "en": "potato salad",
+  "stt": 23,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00378-1",
+  "card_key": "lw-v-00378-1",
+  "level": "A1",
+  "de": "die Tomatensuppe",
+  "lemma": "Tomatensuppe",
+  "en": "tomato soup",
+  "stt": 24,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00379-1",
+  "card_key": "lw-v-00379-1",
+  "level": "A1",
+  "de": "der Apfelkuchen",
+  "lemma": "Apfelkuchen",
+  "en": "apple cake",
+  "stt": 25,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00380-1",
+  "card_key": "lw-v-00380-1",
+  "level": "A1",
+  "de": "die Torte",
+  "lemma": "Torte",
+  "en": "gateau, cream cake",
+  "stt": 26,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00381-1",
+  "card_key": "lw-v-00381-1",
+  "level": "A1",
+  "de": "der Apfelsaft",
+  "lemma": "Apfelsaft",
+  "en": "apple juice",
+  "stt": 27,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00382-1",
+  "card_key": "lw-v-00382-1",
+  "level": "A1",
+  "de": "das Mineralwasser",
+  "lemma": "Mineralwasser",
+  "en": "mineral water",
+  "stt": 28,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00384-1",
+  "card_key": "lw-v-00384-1",
+  "level": "A1",
+  "de": "die Tasse",
+  "lemma": "Tasse",
+  "en": "cup",
+  "stt": 29,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00385-1",
+  "card_key": "lw-v-00385-1",
+  "level": "A1",
+  "de": "das Glas",
+  "lemma": "Glas",
+  "en": "glass",
+  "stt": 30,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00457-1",
+  "card_key": "lw-v-00457-1",
+  "level": "A1",
+  "de": "das Bett",
+  "lemma": "Bett",
+  "en": "bed",
+  "stt": 31,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00458-1",
+  "card_key": "lw-v-00458-1",
+  "level": "A1",
+  "de": "der Bus",
+  "lemma": "Bus",
+  "en": "bus",
+  "stt": 32,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00459-1",
+  "card_key": "lw-v-00459-1",
+  "level": "A1",
+  "de": "der Zug",
+  "lemma": "Zug",
+  "en": "train",
+  "stt": 33,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00474-1",
+  "card_key": "lw-v-00474-1",
+  "level": "A1",
+  "de": "der Kalender",
+  "lemma": "Kalender",
+  "en": "calendar",
+  "stt": 34,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00487-1",
+  "card_key": "lw-v-00487-1",
+  "level": "A1",
+  "de": "der Geburtstag",
+  "lemma": "Geburtstag",
+  "en": "birthday",
+  "stt": 35,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00489-1",
+  "card_key": "lw-v-00489-1",
+  "level": "A1",
+  "de": "die Party",
+  "lemma": "Party",
+  "en": "party",
+  "stt": 36,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00517-1",
+  "card_key": "lw-v-00517-1",
+  "level": "A1",
+  "de": "das Kino",
+  "lemma": "Kino",
+  "en": "cinema",
+  "stt": 37,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00518-1",
+  "card_key": "lw-v-00518-1",
+  "level": "A1",
+  "de": "das Konzert",
+  "lemma": "Konzert",
+  "en": "concert",
+  "stt": 38,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00519-1",
+  "card_key": "lw-v-00519-1",
+  "level": "A1",
+  "de": "der Park",
+  "lemma": "Park",
+  "en": "park",
+  "stt": 39,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00520-1",
+  "card_key": "lw-v-00520-1",
+  "level": "A1",
+  "de": "das Schwimmbad",
+  "lemma": "Schwimmbad",
+  "en": "swimming pool",
+  "stt": 40,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00521-1",
+  "card_key": "lw-v-00521-1",
+  "level": "A1",
+  "de": "das Museum",
+  "lemma": "Museum",
+  "en": "museum",
+  "stt": 41,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00522-1",
+  "card_key": "lw-v-00522-1",
+  "level": "A1",
+  "de": "die Gitarre",
+  "lemma": "Gitarre",
+  "en": "guitar",
+  "stt": 42,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00523-1",
+  "card_key": "lw-v-00523-1",
+  "level": "A1",
+  "de": "das Klavier",
+  "lemma": "Klavier",
+  "en": "piano",
+  "stt": 43,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00524-1",
+  "card_key": "lw-v-00524-1",
+  "level": "A1",
+  "de": "der Fußball",
+  "lemma": "Fußball",
+  "en": "football, soccer",
+  "stt": 44,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00562-1",
+  "card_key": "lw-v-00562-1",
+  "level": "A1",
+  "de": "das Theater",
+  "lemma": "Theater",
+  "en": "theatre",
+  "stt": 45,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00563-1",
+  "card_key": "lw-v-00563-1",
+  "level": "A1",
+  "de": "der Garten",
+  "lemma": "Garten",
+  "en": "garden",
+  "stt": 46,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00605-1",
+  "card_key": "lw-v-00605-1",
+  "level": "A1",
+  "de": "das Wohnzimmer",
+  "lemma": "Wohnzimmer",
+  "en": "living room",
+  "stt": 47,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00606-1",
+  "card_key": "lw-v-00606-1",
+  "level": "A1",
+  "de": "das Schlafzimmer",
+  "lemma": "Schlafzimmer",
+  "en": "bedroom",
+  "stt": 48,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00607-1",
+  "card_key": "lw-v-00607-1",
+  "level": "A1",
+  "de": "das Kinderzimmer",
+  "lemma": "Kinderzimmer",
+  "en": "children's room",
+  "stt": 49,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00608-1",
+  "card_key": "lw-v-00608-1",
+  "level": "A1",
+  "de": "die Küche",
+  "lemma": "Küche",
+  "en": "kitchen",
+  "stt": 50,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00609-1",
+  "card_key": "lw-v-00609-1",
+  "level": "A1",
+  "de": "das Bad",
+  "lemma": "Bad",
+  "en": "bathroom",
+  "stt": 51,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00610-1",
+  "card_key": "lw-v-00610-1",
+  "level": "A1",
+  "de": "die Toilette",
+  "lemma": "Toilette",
+  "en": "toilet",
+  "stt": 52,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00611-1",
+  "card_key": "lw-v-00611-1",
+  "level": "A1",
+  "de": "der Flur",
+  "lemma": "Flur",
+  "en": "hall, corridor",
+  "stt": 53,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00612-1",
+  "card_key": "lw-v-00612-1",
+  "level": "A1",
+  "de": "der Balkon",
+  "lemma": "Balkon",
+  "en": "balcony",
+  "stt": 54,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00613-1",
+  "card_key": "lw-v-00613-1",
+  "level": "A1",
+  "de": "der Keller",
+  "lemma": "Keller",
+  "en": "cellar, basement",
+  "stt": 55,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00614-1",
+  "card_key": "lw-v-00614-1",
+  "level": "A1",
+  "de": "das Erdgeschoss",
+  "lemma": "Erdgeschoss",
+  "en": "ground floor",
+  "stt": 56,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00615-1",
+  "card_key": "lw-v-00615-1",
+  "level": "A1",
+  "de": "der Stock",
+  "lemma": "Stock",
+  "en": "floor, storey",
+  "stt": 57,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00616-1",
+  "card_key": "lw-v-00616-1",
+  "level": "A1",
+  "de": "der Aufzug",
+  "lemma": "Aufzug",
+  "en": "lift, elevator",
+  "stt": 58,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00618-1",
+  "card_key": "lw-v-00618-1",
+  "level": "A1",
+  "de": "die Möbel",
+  "lemma": "Möbel",
+  "en": "furniture",
+  "stt": 59,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00619-1",
+  "card_key": "lw-v-00619-1",
+  "level": "A1",
+  "de": "das Sofa",
+  "lemma": "Sofa",
+  "en": "sofa",
+  "stt": 60,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00620-1",
+  "card_key": "lw-v-00620-1",
+  "level": "A1",
+  "de": "der Sessel",
+  "lemma": "Sessel",
+  "en": "armchair",
+  "stt": 61,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00621-1",
+  "card_key": "lw-v-00621-1",
+  "level": "A1",
+  "de": "der Herd",
+  "lemma": "Herd",
+  "en": "cooker, stove",
+  "stt": 62,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00622-1",
+  "card_key": "lw-v-00622-1",
+  "level": "A1",
+  "de": "der Kühlschrank",
+  "lemma": "Kühlschrank",
+  "en": "fridge",
+  "stt": 63,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00623-1",
+  "card_key": "lw-v-00623-1",
+  "level": "A1",
+  "de": "die Waschmaschine",
+  "lemma": "Waschmaschine",
+  "en": "washing machine",
+  "stt": 64,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00624-1",
+  "card_key": "lw-v-00624-1",
+  "level": "A1",
+  "de": "der Fernseher",
+  "lemma": "Fernseher",
+  "en": "TV set",
+  "stt": 65,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00625-1",
+  "card_key": "lw-v-00625-1",
+  "level": "A1",
+  "de": "der Teppich",
+  "lemma": "Teppich",
+  "en": "carpet",
+  "stt": 66,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00626-1",
+  "card_key": "lw-v-00626-1",
+  "level": "A1",
+  "de": "der Spiegel",
+  "lemma": "Spiegel",
+  "en": "mirror",
+  "stt": 67,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00627-1",
+  "card_key": "lw-v-00627-1",
+  "level": "A1",
+  "de": "die Dusche",
+  "lemma": "Dusche",
+  "en": "shower",
+  "stt": 68,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00628-1",
+  "card_key": "lw-v-00628-1",
+  "level": "A1",
+  "de": "die Wand",
+  "lemma": "Wand",
+  "en": "wall",
+  "stt": 69,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00629-1",
+  "card_key": "lw-v-00629-1",
+  "level": "A1",
+  "de": "der Boden",
+  "lemma": "Boden",
+  "en": "floor; ground",
+  "stt": 70,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00630-1",
+  "card_key": "lw-v-00630-1",
+  "level": "A1",
+  "de": "das Licht",
+  "lemma": "Licht",
+  "en": "light",
+  "stt": 71,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00677-1",
+  "card_key": "lw-v-00677-1",
+  "level": "A1",
+  "de": "der Müll",
+  "lemma": "Müll",
+  "en": "rubbish, waste",
+  "stt": 72,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00678-1",
+  "card_key": "lw-v-00678-1",
+  "level": "A1",
+  "de": "die Tonne",
+  "lemma": "Tonne",
+  "en": "bin",
+  "stt": 73,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00689-1",
+  "card_key": "lw-v-00689-1",
+  "level": "A1",
+  "de": "der Bahnhof",
+  "lemma": "Bahnhof",
+  "en": "railway station",
+  "stt": 74,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00690-1",
+  "card_key": "lw-v-00690-1",
+  "level": "A1",
+  "de": "die Post",
+  "lemma": "Post",
+  "en": "post office",
+  "stt": 75,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00691-1",
+  "card_key": "lw-v-00691-1",
+  "level": "A1",
+  "de": "die Bank",
+  "lemma": "Bank",
+  "en": "bank",
+  "stt": 76,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00692-1",
+  "card_key": "lw-v-00692-1",
+  "level": "A1",
+  "de": "die Apotheke",
+  "lemma": "Apotheke",
+  "en": "pharmacy",
+  "stt": 77,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00693-1",
+  "card_key": "lw-v-00693-1",
+  "level": "A1",
+  "de": "das Rathaus",
+  "lemma": "Rathaus",
+  "en": "town hall",
+  "stt": 78,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00694-1",
+  "card_key": "lw-v-00694-1",
+  "level": "A1",
+  "de": "die Kirche",
+  "lemma": "Kirche",
+  "en": "church",
+  "stt": 79,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00695-1",
+  "card_key": "lw-v-00695-1",
+  "level": "A1",
+  "de": "das Hotel",
+  "lemma": "Hotel",
+  "en": "hotel",
+  "stt": 80,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00696-1",
+  "card_key": "lw-v-00696-1",
+  "level": "A1",
+  "de": "die Bibliothek",
+  "lemma": "Bibliothek",
+  "en": "library",
+  "stt": 81,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00697-1",
+  "card_key": "lw-v-00697-1",
+  "level": "A1",
+  "de": "der Markt",
+  "lemma": "Markt",
+  "en": "market",
+  "stt": 82,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00699-1",
+  "card_key": "lw-v-00699-1",
+  "level": "A1",
+  "de": "der Parkplatz",
+  "lemma": "Parkplatz",
+  "en": "car park",
+  "stt": 83,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00700-1",
+  "card_key": "lw-v-00700-1",
+  "level": "A1",
+  "de": "das Geschäft",
+  "lemma": "Geschäft",
+  "en": "shop",
+  "stt": 84,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00701-1",
+  "card_key": "lw-v-00701-1",
+  "level": "A1",
+  "de": "die Brücke",
+  "lemma": "Brücke",
+  "en": "bridge",
+  "stt": 85,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00702-1",
+  "card_key": "lw-v-00702-1",
+  "level": "A1",
+  "de": "der Fluss",
+  "lemma": "Fluss",
+  "en": "river",
+  "stt": 86,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00703-1",
+  "card_key": "lw-v-00703-1",
+  "level": "A1",
+  "de": "der Berg",
+  "lemma": "Berg",
+  "en": "mountain; hill",
+  "stt": 87,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00704-1",
+  "card_key": "lw-v-00704-1",
+  "level": "A1",
+  "de": "das Dorf",
+  "lemma": "Dorf",
+  "en": "village",
+  "stt": 88,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00706-1",
+  "card_key": "lw-v-00706-1",
+  "level": "A1",
+  "de": "die Ampel",
+  "lemma": "Ampel",
+  "en": "traffic light",
+  "stt": 89,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00707-1",
+  "card_key": "lw-v-00707-1",
+  "level": "A1",
+  "de": "die Kreuzung",
+  "lemma": "Kreuzung",
+  "en": "crossroads",
+  "stt": 90,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00708-1",
+  "card_key": "lw-v-00708-1",
+  "level": "A1",
+  "de": "die Haltestelle",
+  "lemma": "Haltestelle",
+  "en": "stop",
+  "stt": 91,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00720-1",
+  "card_key": "lw-v-00720-1",
+  "level": "A1",
+  "de": "der Weg",
+  "lemma": "Weg",
+  "en": "way, path",
+  "stt": 92,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00743-1",
+  "card_key": "lw-v-00743-1",
+  "level": "A1",
+  "de": "das Auto",
+  "lemma": "Auto",
+  "en": "car",
+  "stt": 93,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00744-1",
+  "card_key": "lw-v-00744-1",
+  "level": "A1",
+  "de": "das Fahrrad",
+  "lemma": "Fahrrad",
+  "en": "bicycle",
+  "stt": 94,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00745-1",
+  "card_key": "lw-v-00745-1",
+  "level": "A1",
+  "de": "das Motorrad",
+  "lemma": "Motorrad",
+  "en": "motorbike",
+  "stt": 95,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00746-1",
+  "card_key": "lw-v-00746-1",
+  "level": "A1",
+  "de": "die Straßenbahn",
+  "lemma": "Straßenbahn",
+  "en": "tram",
+  "stt": 96,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00747-1",
+  "card_key": "lw-v-00747-1",
+  "level": "A1",
+  "de": "die U-Bahn",
+  "lemma": "U-Bahn",
+  "en": "underground, subway",
+  "stt": 97,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00748-1",
+  "card_key": "lw-v-00748-1",
+  "level": "A1",
+  "de": "die S-Bahn",
+  "lemma": "S-Bahn",
+  "en": "suburban train",
+  "stt": 98,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00749-1",
+  "card_key": "lw-v-00749-1",
+  "level": "A1",
+  "de": "die Bahn",
+  "lemma": "Bahn",
+  "en": "railway; train",
+  "stt": 99,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00750-1",
+  "card_key": "lw-v-00750-1",
+  "level": "A1",
+  "de": "das Flugzeug",
+  "lemma": "Flugzeug",
+  "en": "aeroplane",
+  "stt": 100,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00751-1",
+  "card_key": "lw-v-00751-1",
+  "level": "A1",
+  "de": "der Flughafen",
+  "lemma": "Flughafen",
+  "en": "airport",
+  "stt": 101,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00752-1",
+  "card_key": "lw-v-00752-1",
+  "level": "A1",
+  "de": "das Taxi",
+  "lemma": "Taxi",
+  "en": "taxi",
+  "stt": 102,
+  "ung_vien": []
+ }
+]

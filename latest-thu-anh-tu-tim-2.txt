@@ -1,0 +1,113 @@
+workflow: thu-anh-tu  job: tim-2  status: success
+commit: 2c1e55cecbbc0a219ba22b7b9eeccf429efb2fcb  ref: thu/anh-tu-vung  run: 50728667696
+
+KẾT QUẢ {"so_tu": 102, "W": 3, "W_tu_do": 3, "C": 14, "O": 0, "it_nhat_mot_tu_do": 15, "openverse_bi_chan": false}
+
+----- cuối log -----
+  1. die Packung: W0 C2 O0
+  2. die Tüte: W0 C1 O0
+  3. der Supermarkt: W0 C2 O0
+  4. die Bäckerei: W1 C2 O0
+  5. die Kasse: W0 C1 O0
+  6. das Frühstück: W0 C1 O0
+  7. die Marmelade: W0 C1 O0
+  8. der Honig: W1 C0 O0
+  9. das Müsli: W0 C1 O0
+ 10. die Schokolade: W0 C3 O0
+ 11. der Kuchen: W0 C3 O0
+ 12. das Eis: W0 C0 O0
+ 13. die Suppe: W1 C4 O0
+ 14. die Pizza: W0 C2 O0
+ 15. die Pommes: W0 C3 O0
+ 16. der Kakao: W0 C1 O0
+  lỗi www.wikidata.org: HTTP Error 429: Too Many Requests
+  www.wikidata.org giới hạn yêu cầu ẩn danh: bỏ nguồn này
+  lỗi commons.wikimedia.org: HTTP Error 429: Too Many Requests
+  commons.wikimedia.org giới hạn yêu cầu ẩn danh: bỏ nguồn này
+ 17. die Limonade: W0 C0 O0
+ 18. das Café: W0 C0 O0
+ 19. die Speisekarte: W0 C0 O0
+ 20. der Nachtisch: W0 C0 O0
+ 21. das Schnitzel: W0 C0 O0
+ 22. die Bratwurst: W0 C0 O0
+ 23. der Kartoffelsalat: W0 C0 O0
+ 24. die Tomatensuppe: W0 C0 O0
+ 25. der Apfelkuchen: W0 C0 O0
+ 26. die Torte: W0 C0 O0
+ 27. der Apfelsaft: W0 C0 O0
+ 28. das Mineralwasser: W0 C0 O0
+ 29. die Tasse: W0 C0 O0
+ 30. das Glas: W0 C0 O0
+ 31. das Bett: W0 C0 O0
+ 32. der Bus: W0 C0 O0
+ 33. der Zug: W0 C0 O0
+ 34. der Kalender: W0 C0 O0
+ 35. der Geburtstag: W0 C0 O0
+ 36. die Party: W0 C0 O0
+ 37. das Kino: W0 C0 O0
+ 38. das Konzert: W0 C0 O0
+ 39. der Park: W0 C0 O0
+ 40. das Schwimmbad: W0 C0 O0
+ 41. das Museum: W0 C0 O0
+ 42. die Gitarre: W0 C0 O0
+ 43. das Klavier: W0 C0 O0
+ 44. der Fußball: W0 C0 O0
+ 45. das Theater: W0 C0 O0
+ 46. der Garten: W0 C0 O0
+ 47. das Wohnzimmer: W0 C0 O0
+ 48. das Schlafzimmer: W0 C0 O0
+ 49. das Kinderzimmer: W0 C0 O0
+ 50. die Küche: W0 C0 O0
+ 51. das Bad: W0 C0 O0
+ 52. die Toilette: W0 C0 O0
+ 53. der Flur: W0 C0 O0
+ 54. der Balkon: W0 C0 O0
+ 55. der Keller: W0 C0 O0
+ 56. das Erdgeschoss: W0 C0 O0
+ 57. der Stock: W0 C0 O0
+ 58. der Aufzug: W0 C0 O0
+ 59. die Möbel: W0 C0 O0
+ 60. das Sofa: W0 C0 O0
+ 61. der Sessel: W0 C0 O0
+ 62. der Herd: W0 C0 O0
+ 63. der Kühlschrank: W0 C0 O0
+ 64. die Waschmaschine: W0 C0 O0
+ 65. der Fernseher: W0 C0 O0
+ 66. der Teppich: W0 C0 O0
+ 67. der Spiegel: W0 C0 O0
+ 68. die Dusche: W0 C0 O0
+ 69. die Wand: W0 C0 O0
+ 70. der Boden: W0 C0 O0
+ 71. das Licht: W0 C0 O0
+ 72. der Müll: W0 C0 O0
+ 73. die Tonne: W0 C0 O0
+ 74. der Bahnhof: W0 C0 O0
+ 75. die Post: W0 C0 O0
+ 76. die Bank: W0 C0 O0
+ 77. die Apotheke: W0 C0 O0
+ 78. das Rathaus: W0 C0 O0
+ 79. die Kirche: W0 C0 O0
+ 80. das Hotel: W0 C0 O0
+ 81. die Bibliothek: W0 C0 O0
+ 82. der Markt: W0 C0 O0
+ 83. der Parkplatz: W0 C0 O0
+ 84. das Geschäft: W0 C0 O0
+ 85. die Brücke: W0 C0 O0
+ 86. der Fluss: W0 C0 O0
+ 87. der Berg: W0 C0 O0
+ 88. das Dorf: W0 C0 O0
+ 89. die Ampel: W0 C0 O0
+ 90. die Kreuzung: W0 C0 O0
+ 91. die Haltestelle: W0 C0 O0
+ 92. der Weg: W0 C0 O0
+ 93. das Auto: W0 C0 O0
+ 94. das Fahrrad: W0 C0 O0
+ 95. das Motorrad: W0 C0 O0
+ 96. die Straßenbahn: W0 C0 O0
+ 97. die U-Bahn: W0 C0 O0
+ 98. die S-Bahn: W0 C0 O0
+ 99. die Bahn: W0 C0 O0
+100. das Flugzeug: W0 C0 O0
+101. der Flughafen: W0 C0 O0
+102. das Taxi: W0 C0 O0
+KẾT QUẢ {"so_tu": 102, "W": 3, "W_tu_do": 3, "C": 14, "O": 0, "it_nhat_mot_tu_do": 15, "openverse_bi_chan": false}
