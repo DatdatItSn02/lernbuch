@@ -229,7 +229,7 @@ def main() -> None:
     dem = {"W": 0, "W_tu_do": 0, "C": 0, "O": 0, "it_nhat_mot_tu_do": 0}
     for stt, tu in enumerate(mau, 1):
         tu["stt"] = stt
-        w = [u for u in tim_wikidata(tu) if not u["ghi_ten"]]
+        w = [u for u in tim_wikidata(tu) if not u["ghi_ten"] and u["giay_phep"].lower().startswith(("cc0", "public domain", "pd"))]
         c = tim_commons(tu)
         o = []
         tu["ung_vien"] = []
