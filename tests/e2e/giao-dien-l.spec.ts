@@ -735,8 +735,10 @@ test.describe('trang chủ L, đợt 15', () => {
             await page.mouse.wheel(0, 700);
             await page.waitForTimeout(120);
         }
-        await page.waitForTimeout(1500);
-        expect(await page.evaluate(() => [...document.querySelectorAll('[data-hien]')].filter((e) => getComputedStyle(e).opacity !== '1').length)).toBe(0);
+        // Hiện dần mất tới 0,9 giây cộng độ trễ theo lượt: chờ có điều kiện, không chờ cố định
+        await expect
+            .poll(() => page.evaluate(() => [...document.querySelectorAll('[data-hien]')].filter((e) => getComputedStyle(e).opacity !== '1').length), { timeout: 6000 })
+            .toBe(0);
     });
 
     test('giảm chuyển động: nội dung hiện sẵn, chữ không chạy, ảnh không trôi; thẻ lật bằng bàn phím, dải nhịp đổi màu', async ({ page }) => {
