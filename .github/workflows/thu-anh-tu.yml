@@ -1,7 +1,7 @@
 name: thu-anh-tu
 
 # Ảnh chụp thật cho thẻ từ (docs/ke-hoach-anh-tu-vung.md): tìm ảnh Wikimedia CC0 / phạm vi công cộng (không cần ghi tên)
-# cho một lô thẻ (tools/anh-tu/<lô>.json), chia ba phần chạy song song. Chỉ đọc nguồn ảnh, không đụng web thật.
+# cho một lô thẻ (tools/anh-tu/<lô>.json), chạy tuần tự một job (Wikimedia trả 429 khi gọi song song). Chỉ đọc nguồn ảnh, không đụng web thật.
 # Kết quả ghi vào nhánh ci-results, thư mục anh-tu-<lô>-<phần>/.
 on:
   push:
@@ -18,18 +18,17 @@ env:
 jobs:
   tim:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     strategy:
-      fail-fast: false
       matrix:
-        phan: [1, 2, 3]
+        phan: [1]
     steps:
       - uses: actions/checkout@v4
       - name: Tìm ảnh
         run: |
           set -o pipefail
           python3 -m pip install -q pillow
-          python3 tools/anh-tu/tim_tu.py /tmp/ra tools/anh-tu/${LO}.json ${{ matrix.phan }}/3 2>&1 | tee /tmp/thu-anh-tu.log
+          python3 tools/anh-tu/tim_tu.py /tmp/ra tools/anh-tu/${LO}.json ${{ matrix.phan }}/1 2>&1 | tee /tmp/thu-anh-tu.log
       - name: Ghi kết quả vào nhánh ci-results
         if: always()
         env:

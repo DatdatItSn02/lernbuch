@@ -37,16 +37,21 @@ def lay(url: str, params: dict) -> dict:
     if may in BI_CHAN:
         return {}
     yc = urllib.request.Request(url + "?" + urllib.parse.urlencode(params), headers={"User-Agent": UA})
-    for lan in range(3):
+    for lan in range(5):
         try:
             with urllib.request.urlopen(yc, timeout=40) as r:
                 return json.load(r)
         except urllib.error.HTTPError as e:
             print(f"  lỗi {may}: {e}", flush=True)
-            if e.code == 429:
+            if e.code == 429 and "openverse" in may:
                 BI_CHAN.add(may)
                 print(f"  {may} giới hạn yêu cầu ẩn danh: bỏ nguồn này", flush=True)
                 return {}
+            if e.code == 429:  # Wikimedia: chờ theo Retry-After rồi thử lại, gọi tuần tự
+                cho = int(e.headers.get("Retry-After") or 30)
+                print(f"  {may} bảo chờ {cho} giây", flush=True)
+                time.sleep(min(cho, 120))
+                continue
         except Exception as e:  # noqa: BLE001 - mạng chập chờn: chờ rồi thử lại
             print(f"  lỗi {may}: {e}", flush=True)
         time.sleep(3 * (lan + 1))
