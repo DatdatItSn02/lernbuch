@@ -193,7 +193,8 @@ export function DenHanTheoChuDe({ topics }: { topics: HomNayData['due_topics'] }
 }
 
 /** Các dòng của tuần 5 dưới mục tiêu ngày; dòng nào không áp dụng thì không hiện (người chưa đổi gì: không có dòng nào). */
-export function ThemHomNay({ d }: { d: HomNayData }) {
+/** coKhoaHoc: false khi đã có lối vào khoá học ở chỗ khác trên màn (khối Tiến độ trong Hôm nay, đợt 16). */
+export function ThemHomNay({ d, coKhoaHoc = true }: { d: HomNayData; coKhoaHoc?: boolean }) {
     const dong: ReactNode[] = [];
     const link = 'font-semibold text-ink underline underline-offset-2';
 
@@ -222,7 +223,7 @@ export function ThemHomNay({ d }: { d: HomNayData }) {
             ),
         );
     // Đức–Anh đợt 3: khoá học theo chương
-    if (d.course) {
+    if (d.course && coKhoaHoc) {
         const tiep = d.course.next;
         dong.push(
             <Link to={tiep ? `/khoa-hoc/${tiep.chapter}/${tiep.section}/hoc` : '/khoa-hoc'} className={link}>

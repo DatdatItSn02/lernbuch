@@ -8,7 +8,7 @@ import { useStore } from '../state/store';
 import { t } from '../i18n';
 
 /**
- * Phần đầu màn Tiến độ (giao diện L, đợt 4, 5c; /thanh-tich): dòng tóm tắt (lên chặng hôm nay, mốc kế tiếp), lịch 14 ngày
+ * Phần đầu khối Tiến độ (giao diện L, đợt 4, 5c; từ đợt 16 nằm cuối màn Hôm nay): dòng tóm tắt (lên chặng hôm nay, mốc kế tiếp), lịch 14 ngày
  * dạng cột, đường lên đỉnh (sáu chặng), các dòng nhắc, đến hạn theo chủ đề. Dữ liệu từ /hom-nay và /tien-do.
  */
 export function TienDoHoc() {
@@ -48,7 +48,8 @@ export function TienDoHoc() {
             </div>
             <DuongLenNui levels={d.levels} due={d.due_by_level} fresh={newNext} />
             <div className="px-5 md:px-8">
-                <ThemHomNay d={d} />
+                {/* Đợt 16: khối này nằm cuối Hôm nay, nơi đã có thẻ Lộ trình học và link khoá học */}
+                <ThemHomNay d={d} coKhoaHoc={false} />
             </div>
             <DenHanTheoChuDe topics={d.due_topics} />
         </div>

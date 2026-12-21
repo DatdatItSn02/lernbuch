@@ -45,7 +45,11 @@ describe('Hôm nay L', () => {
         expect(screen.getByText('21 thẻ')).toBeTruthy();
         expect(screen.getByText(/12 thẻ cần ôn và 9 từ mới, chủ đề/)).toBeTruthy();
         expect(screen.getByRole('link', { name: 'Bánh mì · bánh ngọt' }).getAttribute('href')).toBe('/chu-de/banh-mi-tu-vung');
-        expect(screen.queryByRole('tablist')).toBeNull();
+        // Đợt 16: 14 ngày nằm ở khối Tiến độ cuối trang, sau thẻ chính; không còn hộp thẻ
+        const tien = document.getElementById('tien-do')!;
+        expect(within(tien).getByRole('tablist', { name: 'Chọn ngày' })).toBeTruthy();
+        expect(screen.getAllByRole('tablist')).toHaveLength(1);
+        expect(screen.getByRole('region', { name: 'Bắt đầu học' }).compareDocumentPosition(tien) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(screen.queryByRole('img', { name: /^Hộp thẻ theo mức thuộc/ })).toBeNull();
         expect(screen.queryByRole('navigation', { name: 'Chế độ học' })).toBeNull();
         expect(screen.getByRole('progressbar', { name: 'Mục tiêu ngày' }).getAttribute('aria-valuenow')).toBe('8');
@@ -136,5 +140,46 @@ describe('Hôm nay L', () => {
         await screen.findByText('Hôm nay đã ôn hết thẻ đến hạn.');
         expect(screen.queryByRole('link', { name: 'Bắt đầu học' })).toBeNull();
         expect(screen.getAllByRole('link', { name: 'Chủ đề' }).some((a) => a.getAttribute('href') === '/chu-de')).toBe(true);
+    });
+
+    it('đợt 16: kéo xuống là Tiến độ (tiêu đề h2, chuỗi, huy hiệu, đường lên đỉnh); link Xem tiến độ trỏ #tien-do; khối Tiến độ không lặp link khoá học', async () => {
+        giaApi({
+            'GET /api/v1/toi': () => ({ json: { data: toiBeta() } }),
+            'GET /api/v1/hom-nay': () => ({ json: { data: homNayMau({ course: { next: null } } as Partial<HomNayData>) } }),
+            'GET /api/v1/anh-hom-nay': () => ({ json: { data: anhMau() } }),
+            'GET /api/v1/thanh-tich': () => ({
+                json: { data: { coins: { balance: 0, total: 0 }, streak: { current: 4, longest: 9, freezes: 1, freeze_max: 2, freeze_price: 300 }, badges: [], coin_log: [] } },
+            }),
+        });
+        renderAppCoTaiKhoan('/hom-nay');
+        await nutHoc();
+        const tien = document.getElementById('tien-do')!;
+        expect(within(tien).getByRole('heading', { level: 2, name: 'Tiến độ' })).toBeTruthy();
+        expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+        expect(within(tien).getByRole('heading', { level: 2, name: 'Đường lên đỉnh' })).toBeTruthy();
+        expect(await within(tien).findByText('Hiện tại: 4 ngày')).toBeTruthy();
+        expect(within(tien).getByRole('region', { name: 'Huy hiệu' })).toBeTruthy();
+        expect(screen.getByRole('link', { name: 'Xem tiến độ' }).getAttribute('href')).toBe('/hom-nay#tien-do');
+        expect(within(tien).queryByRole('link', { name: 'Khoá học theo chương A1–C2' })).toBeNull();
+        expect(screen.getAllByRole('link', { name: 'Khoá học theo chương A1–C2' })).toHaveLength(1);
+    });
+
+    it('đợt 16: /thanh-tich chuyển về Hôm nay và cuộn tới khối Tiến độ; Tiến độ lỗi thì Hôm nay vẫn dùng được', async () => {
+        const cuon = vi.fn();
+        Element.prototype.scrollIntoView = cuon;
+        giaApi({
+            'GET /api/v1/toi': () => ({ json: { data: toiBeta() } }),
+            'GET /api/v1/hom-nay': () => ({ json: { data: homNayMau() } }),
+            'GET /api/v1/anh-hom-nay': () => ({ json: { data: anhMau() } }),
+            'GET /api/v1/thanh-tich': () => ({ status: 500, json: { message: 'Lỗi' } }),
+        });
+        renderAppCoTaiKhoan('/thanh-tich');
+        await nutHoc();
+        expect(screen.getByRole('heading', { level: 1, name: /^Chào buổi/ })).toBeTruthy();
+        await waitFor(() => expect(cuon).toHaveBeenCalled());
+        expect(cuon.mock.contexts[0]).toBe(document.getElementById('tien-do'));
+        expect(await within(document.getElementById('tien-do')!).findByRole('alert')).toBeTruthy();
+        // @ts-expect-error dọn hàm giả
+        delete Element.prototype.scrollIntoView;
     });
 });

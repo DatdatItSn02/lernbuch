@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { AnhCuaNgay } from '../components/AnhNgay';
 import { ChonCheDo } from '../components/ChonCheDo';
 import { DaiBaoMoBan, DaiDieuKhoan, dayLabel } from '../components/HomNayChung';
@@ -14,6 +14,7 @@ import { useStore } from '../state/store';
 import { useTaiKhoan } from '../state/taiKhoan';
 import { t } from '../i18n';
 import { tGhep } from '../i18n/ghep';
+import { ID_TIEN_DO, KhoiTienDo } from './ThanhTich';
 
 /** Giờ hiện tại (0–23) ở múi giờ của người học; múi giờ sai thì giờ của máy. */
 export function gioO(muiGio: string, luc: Date = new Date()): number {
@@ -31,7 +32,8 @@ export function loiChao(gio: number): string {
 
 /**
  * Hôm nay ở giao diện L (đợt 4): lời chào, ảnh của ngày, thẻ chính (số thẻ, nút Bắt đầu học mở chế độ gần nhất, đổi chế độ),
- * mục tiêu ngày. Lịch 14 ngày, sáu mức thẻ, đến hạn theo chủ đề, các dòng nhắc nằm ở màn Tiến độ (/thanh-tich).
+ * mục tiêu ngày. Đợt 16 (người dùng 21/12): kéo xuống là Tiến độ (lịch 14 ngày, sáu mức thẻ, đến hạn theo chủ đề, các dòng nhắc,
+ * chuỗi, huy hiệu: KhoiTienDo, id tien-do); /thanh-tich chuyển về /hom-nay#tien-do.
  * Điện thoại: một cột, ảnh nằm liền trên thẻ chính. Máy tính: ảnh bên trái, phần còn lại bên phải. Một cây DOM cho cả hai cỡ.
  */
 export function HomNayL() {
@@ -42,6 +44,14 @@ export function HomNayL() {
     const anh = useAnhHomNay().duLieu?.data ?? null;
 
     useEffect(() => khiNhanLo(() => taiLai()), [taiLai]);
+
+    // Đợt 16: /hom-nay#tien-do (từ /thanh-tich, link "Xem tiến độ", mục Tiến độ của ô Tài khoản) cuộn tới khối Tiến độ
+    const { hash, key } = useLocation();
+    const coDuLieu = duLieu !== undefined && duLieu !== null;
+    useEffect(() => {
+        if (hash !== `#${ID_TIEN_DO}` || !coDuLieu) return;
+        document.getElementById(ID_TIEN_DO)?.scrollIntoView?.({ block: 'start' });
+    }, [hash, key, coDuLieu]);
 
     if (!duLieu) {
         return (
@@ -129,7 +139,7 @@ export function HomNayL() {
                     >
                         <div className="h-full origin-left bg-tim transition-transform duration-200" style={{ transform: `scaleX(${pct})` }} />
                     </div>
-                    <Link to="/thanh-tich" className="mt-4 inline-flex min-h-11 items-center text-label font-semibold text-ink underline underline-offset-2">
+                    <Link to={{ hash: ID_TIEN_DO }} className="mt-4 inline-flex min-h-11 items-center text-label font-semibold text-ink underline underline-offset-2">
                         {t('homNayL.xemTienDo')}
                     </Link>
                     {/* Đức–Anh đợt 3: lối vào khoá học theo chương (có bài học tiếp thì đã là thẻ chính ở trên) */}
@@ -143,6 +153,7 @@ export function HomNayL() {
                     )}
                 </div>
             </div>
+            <KhoiTienDo />
         </div>
     );
 }

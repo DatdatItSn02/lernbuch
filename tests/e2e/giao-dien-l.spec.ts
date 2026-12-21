@@ -329,8 +329,10 @@ test('Hôm nay L: ảnh của ngày, phiếu từ, màn Ảnh hôm nay, học c�
         await expect(page).toHaveURL(/\/app\/hoc\?the=\d+/);
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     }
+    // Đợt 16: Tiến độ gộp vào cuối Hôm nay; đường cũ chuyển về /hom-nay#tien-do
     await page.goto('/app/thanh-tich');
-    await expect(page.getByRole('heading', { level: 1, name: 'Tiến độ' })).toBeVisible();
+    await expect(page).toHaveURL(/\/app\/hom-nay#tien-do$/);
+    await expect(page.getByRole('heading', { level: 2, name: 'Tiến độ' })).toBeInViewport();
     await expect(page.getByRole('tablist', { name: 'Chọn ngày' })).toBeVisible();
     await kiemMan(page, 'tien-do');
     await chupDu(page, info, 'l-tien-do');

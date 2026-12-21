@@ -1,5 +1,6 @@
 import { Coins, Flame, Snowflake } from 'lucide-react';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
+import { Navigate } from 'react-router';
 import { LevelIcon } from '../components/LevelIcon';
 import { Sheet } from '../components/Shell';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
@@ -15,22 +16,58 @@ import { ngonNgu, so, t } from '../i18n';
 
 const ngay = (giay: number) => new Intl.DateTimeFormat(ngonNgu(), { day: 'numeric', month: 'numeric', year: 'numeric' }).format(new Date(giay * 1000));
 
-/** Trang Thành tích (G3 tuần 7): chuỗi và đóng băng (mua bằng xu), xu và sổ xu gần đây, huy hiệu kèm tiến độ. Đợt 11: xu ẩn theo HIEN_XU. */
+/** Id của khối Tiến độ nằm cuối màn Hôm nay (giao diện L, đợt 16); /thanh-tich chuyển về /hom-nay#tien-do. */
+export const ID_TIEN_DO = 'tien-do';
+
+/**
+ * Trang Thành tích (G3 tuần 7): chuỗi và đóng băng (mua bằng xu), xu và sổ xu gần đây, huy hiệu kèm tiến độ. Đợt 11: xu ẩn theo HIEN_XU.
+ * Giao diện L, đợt 16 (người dùng 21/12): Tiến độ gộp vào cuối màn Hôm nay (KhoiTienDo), đường cũ chuyển về đó.
+ */
 export function ThanhTich() {
-    // Giao diện L, đợt 4: trang này là màn Tiến độ, thêm phần tiến độ học ở đầu
-    const l = laGiaoDienL();
-    useTitle(t(l ? 'khung.tienDo' : 'thanhTich.tieuDe'));
+    if (laGiaoDienL()) return <Navigate to={`/hom-nay#${ID_TIEN_DO}`} replace />;
+    return <TrangThanhTich />;
+}
+
+function TrangThanhTich() {
+    useTitle(t('thanhTich.tieuDe'));
+    return <NoiDungThanhTich l={false} />;
+}
+
+/** Khối Tiến độ ở cuối màn Hôm nay (giao diện L, đợt 16): tiêu đề h2, phần tiến độ học, chuỗi, huy hiệu. */
+export function KhoiTienDo() {
+    return <NoiDungThanhTich l />;
+}
+
+function NoiDungThanhTich({ l }: { l: boolean }) {
     const { duLieu, loi, taiLai, sua } = useApi<{ data: DuLieu }>('/thanh-tich');
     const khach = useTaiKhoan().toi?.guest === true;
     const [bao, setBao] = useState<{ chu: string; loi: boolean } | null>(null);
     const [dangMua, setDangMua] = useState(false);
 
+    // Giao diện L: khối nằm trong Hôm nay, có id để cuộn tới (#tien-do), tiêu đề h2; phần tiến độ học hiện ngay, không chờ /thanh-tich
+    const Tua = l ? 'h2' : 'h1';
+    const vo = (than: ReactNode) => (
+        <div id={l ? ID_TIEN_DO : undefined} data-khoi-tien-do={l ? '' : undefined} className={`mx-auto max-w-[720px] ${l ? 'scroll-mt-24 pb-10' : ''}`}>
+            <Sheet className="px-5 py-6 md:px-8">
+                <Tua id={l ? 'h-tien-do' : undefined} className="text-headline font-bold">
+                    {t(l ? 'khung.tienDo' : 'thanhTich.tieuDe')}
+                </Tua>
+                {l && <TienDoHoc />}
+                {than}
+            </Sheet>
+        </div>
+    );
+
     if (!duLieu) {
-        return (
-            <div className="mx-auto max-w-[720px]">
-                <Sheet className="px-5 md:px-8">{loi ? <LoiTai loi={loi} taiLai={taiLai} /> : <DangTai />}</Sheet>
-            </div>
-        );
+        // Trang Thành tích cũ: chưa có tiêu đề khi đang tải (như trước); khối Tiến độ: tiêu đề và phần tiến độ học hiện ngay
+        if (!l) {
+            return (
+                <div className="mx-auto max-w-[720px]">
+                    <Sheet className="px-5 md:px-8">{loi ? <LoiTai loi={loi} taiLai={taiLai} /> : <DangTai />}</Sheet>
+                </div>
+            );
+        }
+        return vo(loi ? <LoiTai loi={loi} taiLai={taiLai} className="mt-6" /> : <DangTai />);
     }
 
     const d = duLieu.data;
@@ -53,12 +90,8 @@ export function ThanhTich() {
         }
     };
 
-    return (
-        <div className="mx-auto max-w-[720px]">
-            <Sheet className="px-5 py-6 md:px-8">
-                <h1 className="text-headline font-bold">{t(l ? 'khung.tienDo' : 'thanhTich.tieuDe')}</h1>
-                {l && <TienDoHoc />}
-
+    return vo(
+        <>
                 <section aria-labelledby="tt-chuoi" className="mt-6 border-t border-line pt-6">
                     <h2 id="tt-chuoi" className="flex items-center gap-2 text-title font-bold">
                         <Flame size={20} aria-hidden="true" className="text-pen" />
@@ -147,7 +180,6 @@ export function ThanhTich() {
                         })}
                     </ul>
                 </section>
-            </Sheet>
-        </div>
+        </>,
     );
 }

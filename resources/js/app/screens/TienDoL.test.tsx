@@ -7,7 +7,7 @@ import { renderAppCoTaiKhoan } from '../../test/render';
 import { datLaiChoTest } from '../lib/hangCho';
 import type { ThanhTich as DuLieu } from '../lib/thanhTich';
 
-// Giao diện L, đợt 4: /thanh-tich là màn Tiến độ (docs/viec-giao-dien-l-dot-4.md 1.8).
+// Giao diện L, đợt 4: /thanh-tich là màn Tiến độ (docs/viec-giao-dien-l-dot-4.md 1.8). Đợt 16: Tiến độ gộp vào cuối Hôm nay.
 const DL: DuLieu = {
     coins: { balance: 400, total: 900 },
     streak: { current: 5, longest: 12, freezes: 0, freeze_max: 2, freeze_price: 300 },
@@ -34,10 +34,11 @@ afterEach(async () => {
 });
 
 describe('Tiến độ', () => {
-    it('giao diện L: tiêu đề Tiến độ, có 14 ngày, sáu mức thẻ, đến hạn theo chủ đề, dòng câu sai, và phần chuỗi cũ', async () => {
+    it('giao diện L: /thanh-tich mở Hôm nay; khối Tiến độ có 14 ngày, sáu mức thẻ, đến hạn theo chủ đề, dòng câu sai, và phần chuỗi cũ', async () => {
         document.documentElement.dataset.skin = 'l';
         mo();
-        expect(await screen.findByRole('heading', { level: 1, name: 'Tiến độ' })).toBeTruthy();
+        expect(await screen.findByRole('heading', { level: 2, name: 'Tiến độ' })).toBeTruthy();
+        expect(screen.getByRole('heading', { level: 1, name: /^Chào buổi/ })).toBeTruthy();
         expect(await screen.findByRole('tablist', { name: 'Chọn ngày' })).toBeTruthy();
         expect(screen.getByRole('heading', { level: 2, name: 'Đường lên đỉnh' })).toBeTruthy();
         expect(screen.getByRole('heading', { level: 2, name: 'Đến hạn theo chủ đề' })).toBeTruthy();

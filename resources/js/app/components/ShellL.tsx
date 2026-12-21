@@ -24,7 +24,8 @@ const NAV_L: Muc[] = [
 const MUC_TAI_KHOAN: Muc[] = [
     { to: '/so-tay', khoa: 'khung.soTay', icon: Star, cung: ['/bo-the'] },
     { to: '/hoi-ai', khoa: 'khung.hoiAi', icon: MessageCircleQuestion, ai: true },
-    { to: '/thanh-tich', khoa: 'khung.tienDo', icon: ChartNoAxesColumn },
+    // Đợt 16: Tiến độ nằm cuối màn Hôm nay
+    { to: '/hom-nay#tien-do', khoa: 'khung.tienDo', icon: ChartNoAxesColumn },
     { to: '/cai-dat', khoa: 'khung.caiDat', icon: Settings, cung: ['/goi', '/don/'] },
     { to: '/lien-he', khoa: 'khung.gopY', icon: MessageSquareText, cung: ['/tro-giup'] },
 ];
