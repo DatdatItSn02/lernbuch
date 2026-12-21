@@ -1,157 +1,116 @@
 workflow: thu-anh-pixabay  job: pixabay  status: success
-commit: d8cea29f266c2f087cf87f1688cab25c58bc94db  ref: thu/anh-tu-vung  run: 50779185954
+commit: 41518e0927791a50df289904752341cfe1e0f231  ref: thu/anh-tu-vung  run: 50781117038
 
-KẾT QUẢ {"so_tu": 150, "co_ung_vien": 150}
+KẾT QUẢ {"da_chon": 109, "tai_duoc": 109, "loi": []}
 
 ----- cuối log -----
-  1. die Familie: P6
-  2. das Kind: P6
-  3. die Großeltern: P6
-  4. die Großmutter: P6
-  5. der Mann: P6
-  6. die Frau: P6
-  7. der Lehrer: P6
-  8. die Lehrerin: P6
-  9. der Student: P6
- 10. der Schüler: P6
- 11. die Ärztin: P6
- 12. der Krankenpfleger: P6
- 13. der Koch: P6
- 14. die Köchin: P6
- 15. der Verkäufer: P6
- 16. die Verkäuferin: P6
- 17. der Elektriker: P6
- 18. die Elektrikerin: P6
- 19. der Friseur: P6
- 20. die Friseurin: P6
- 21. der Kellner: P6
- 22. die Kellnerin: P6
- 23. das Krankenhaus: P6
- 24. der Tisch: P6
- 25. die Tafel: P6
- 26. die Tür: P6
- 27. das Heft: P6
- 28. der Stift: P6
- 29. die Tasche: P6
- 30. die Lampe: P6
- 31. der Computer: P6
- 32. der Drucker: P6
- 33. das Telefon: P6
- 34. der Brief: P6
- 35. das Regal: P6
- 36. das Zimmer: P6
- 37. das Haus: P6
- 38. die Wohnung: P6
- 39. die Banane: P6
- 40. die Gurke: P6
- 41. der Reis: P6
- 42. das Brot: P6
- 43. das Brötchen: P6
- 44. die Milch: P6
- 45. das Salz: P6
- 46. das Wasser: P6
- 47. die Dose: P6
- 48. die Packung: P6
- 49. die Tüte: P6
- 50. der Supermarkt: P6
- 51. die Kasse: P6
- 52. die Schokolade: P6
- 53. die Pommes: P6
- 54. die Limonade: P6
- 55. das Schnitzel: P6
- 56. die Bratwurst: P6
- 57. der Kartoffelsalat: P6
- 58. die Tomatensuppe: P6
- 59. die Torte: P6
- 60. das Mineralwasser: P6
- 61. der Kalender: P6
- 62. die Party: P6
- 63. das Museum: P6
- 64. der Fußball: P6
- 65. der Garten: P6
- 66. das Schlafzimmer: P6
- 67. das Kinderzimmer: P6
- 68. das Bad: P6
- 69. der Balkon: P6
- 70. der Keller: P6
- 71. das Erdgeschoss: P6
- 72. der Stock: P6
- 73. der Aufzug: P6
- 74. die Möbel: P6
- 75. der Herd: P6
- 76. der Kühlschrank: P6
- 77. die Dusche: P6
- 78. die Wand: P6
- 79. der Boden: P6
- 80. der Müll: P6
- 81. die Tonne: P6
- 82. der Bahnhof: P6
- 83. die Post: P6
- 84. die Bank: P6
- 85. die Apotheke: P6
- 86. das Hotel: P6
- 87. der Parkplatz: P6
- 88. das Geschäft: P6
- 89. das Dorf: P6
- 90. die Kreuzung: P6
- 91. die Haltestelle: P6
- 92. der Weg: P6
- 93. das Motorrad: P6
- 94. die S-Bahn: P6
- 95. das Taxi: P6
- 96. der Mantel: P6
- 97. die Jeans: P6
- 98. das Hemd: P6
- 99. das Kleid: P6
-100. der Rock: P6
-101. die Mütze: P6
-102. der Schal: P6
-103. das Kaufhaus: P6
-104. das Geschenk: P6
-105. die Umkleidekabine: P6
-106. der Preis: P6
-107. der Kopf: P6
-108. das Auge: P6
-109. die Nase: P6
-110. der Mund: P6
-111. der Zahn: P6
-112. der Hals: P6
-113. der Rücken: P6
-114. der Bauch: P6
-115. das Bein: P6
-116. das Knie: P6
-117. der Fuß: P6
-118. der Hustensaft: P6
-119. der Krankenwagen: P6
-120. die Polizei: P6
-121. die Feuerwehr: P6
-122. das Gewitter: P6
-123. der Winter: P6
-124. der See: P6
-125. der Tourist: P6
-126. das Einzelzimmer: P6
-127. das Doppelzimmer: P6
-128. die Postkarte: P6
-129. der Reiseführer: P6
-130. die Kantine: P6
-131. die Besprechung: P6
-132. der Mechaniker: P6
-133. der Taxifahrer: P6
-134. der Bäcker: P6
-135. die Universität: P6
-136. der Kindergarten: P6
-137. die Grundschule: P6
-138. der Spaziergang: P6
-139. der Schinken: P6
-140. die Sahne: P6
-141. der Pfeffer: P6
-142. der Orangensaft: P6
-143. die Olive: P6
-144. das Kaffeehaus: P6
-145. der Biergarten: P6
-146. die Heizung: P6
-147. die Spülmaschine: P6
-148. die Garage: P6
-149. der Spielplatz: P6
-150. das Gepäck: P6
-KẾT QUẢ {"so_tu": 150, "co_ung_vien": 150}
+  die Familie: pixabay-6398107.jpg
+  das Kind: pixabay-390555.jpg
+  die Großeltern: pixabay-1054311.jpg
+  die Großmutter: pixabay-5833786.jpg
+  der Mann: pixabay-1845166.jpg
+  die Frau: pixabay-787522.jpg
+  der Lehrer: pixabay-10562970.jpg
+  die Ärztin: pixabay-563429.jpg
+  der Koch: pixabay-4807317.jpg
+  der Verkäufer: pixabay-1853361.jpg
+  der Elektriker: pixabay-2755683.jpg
+  der Kellner: pixabay-492872.jpg
+  die Kellnerin: pixabay-2376728.jpg
+  das Krankenhaus: pixabay-1807541.jpg
+  der Tisch: pixabay-1840463.jpg
+  die Tür: pixabay-681835.jpg
+  der Stift: pixabay-1854169.jpg
+  die Tasche: pixabay-1854148.jpg
+  die Lampe: pixabay-1202277.jpg
+  der Computer: pixabay-5673901.jpg
+  der Drucker: pixabay-4395086.jpg
+  das Telefon: pixabay-499991.jpg
+  der Brief: pixabay-623167.jpg
+  das Regal: pixabay-1204029.jpg
+  das Zimmer: pixabay-5339245.jpg
+  das Haus: pixabay-1836070.jpg
+  die Wohnung: pixabay-1845884.jpg
+  die Banane: pixabay-652497.jpg
+  die Gurke: pixabay-849269.jpg
+  der Reis: pixabay-7176354.jpg
+  das Brot: pixabay-9865309.jpg
+  das Brötchen: pixabay-3467243.jpg
+  die Milch: pixabay-2474993.jpg
+  das Salz: pixabay-8955103.jpg
+  das Wasser: pixabay-3240211.jpg
+  die Dose: pixabay-3984776.jpg
+  die Tüte: pixabay-1624345.jpg
+  der Supermarkt: pixabay-1232944.jpg
+  die Kasse: pixabay-10383557.jpg
+  die Schokolade: pixabay-2562840.jpg
+  die Pommes: pixabay-1842294.jpg
+  die Limonade: pixabay-795029.jpg
+  das Schnitzel: pixabay-356436.jpg
+  die Bratwurst: pixabay-3524649.jpg
+  die Torte: pixabay-58676.jpg
+  das Mineralwasser: pixabay-2032980.jpg
+  der Kalender: pixabay-10045176.jpg
+  die Party: pixabay-2527495.jpg
+  das Museum: pixabay-7159870.jpg
+  der Fußball: pixabay-488717.jpg
+  der Garten: pixabay-4565700.jpg
+  das Schlafzimmer: pixabay-5664221.jpg
+  das Bad: pixabay-6686057.jpg
+  der Balkon: pixabay-1834990.jpg
+  der Keller: pixabay-247391.jpg
+  der Aufzug: pixabay-1598431.jpg
+  die Möbel: pixabay-1336497.jpg
+  der Herd: pixabay-4474822.jpg
+  der Kühlschrank: pixabay-3136863.jpg
+  die Wand: pixabay-21534.jpg
+  der Boden: pixabay-3197611.jpg
+  der Müll: pixabay-1846033.jpg
+  die Tonne: pixabay-8003640.jpg
+  der Bahnhof: pixabay-619082.jpg
+  die Apotheke: pixabay-3377670.jpg
+  das Hotel: pixabay-5975962.jpg
+  das Geschäft: pixabay-1850804.jpg
+  das Dorf: pixabay-8254024.jpg
+  die Kreuzung: pixabay-1837176.jpg
+  das Motorrad: pixabay-1313343.jpg
+  die S-Bahn: pixabay-6907884.jpg
+  das Taxi: pixabay-7856666.jpg
+  der Mantel: pixabay-789663.jpg
+  das Hemd: pixabay-5961193.jpg
+  das Kleid: pixabay-864107.jpg
+  der Rock: pixabay-1822586.jpg
+  die Mütze: pixabay-9739906.jpg
+  der Schal: pixabay-2971961.jpg
+  das Kaufhaus: pixabay-283448.jpg
+  das Geschenk: pixabay-553149.jpg
+  der Preis: pixabay-3867742.jpg
+  das Auge: pixabay-3805227.jpg
+  der Mund: pixabay-1690875.jpg
+  das Bein: pixabay-2343558.jpg
+  das Knie: pixabay-10309879.jpg
+  der Fuß: pixabay-718146.jpg
+  der Krankenwagen: pixabay-4267434.jpg
+  die Polizei: pixabay-1531273.jpg
+  die Feuerwehr: pixabay-6820125.jpg
+  das Gewitter: pixabay-2568381.jpg
+  der Winter: pixabay-7624034.jpg
+  der See: pixabay-2297204.jpg
+  die Postkarte: pixabay-1390463.jpg
+  der Reiseführer: pixabay-4026455.jpg
+  die Kantine: pixabay-2179044.jpg
+  die Besprechung: pixabay-5382501.jpg
+  der Mechaniker: pixabay-362150.jpg
+  der Bäcker: pixabay-4840960.jpg
+  die Universität: pixabay-5757815.jpg
+  der Kindergarten: pixabay-2801332.jpg
+  die Grundschule: pixabay-1093758.jpg
+  der Spaziergang: pixabay-4852225.jpg
+  die Sahne: pixabay-1283822.jpg
+  der Pfeffer: pixabay-3061211.jpg
+  der Orangensaft: pixabay-1614822.jpg
+  die Olive: pixabay-10590655.jpg
+  die Spülmaschine: pixabay-1772579.jpg
+  der Spielplatz: pixabay-1218654.jpg
+  das Gepäck: pixabay-1872682.jpg
+KẾT QUẢ {"da_chon": 109, "tai_duoc": 109, "loi": []}
