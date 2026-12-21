@@ -194,7 +194,7 @@ Một file `resources/js/trang-chu.ts` (khoảng 90 dòng, chép từ bản mẫ
 - [x] `TrangChu::soLieu()` và test số liệu.
 - [x] Blade và CSS theo mục 3 (kể cả 3.7), câu chữ mục 4, script mục 5.
 - [x] Test mục 6; đẩy nhánh; CI xanh (21/12, `8d77f9e`).
-- [ ] Người dùng đồng ý thì đưa lên `main`, chờ deploy, mở web thật xem ở điện thoại và máy tính.
+- [x] Người dùng đồng ý (21/12, 10:32) thì đưa lên `main`, chờ deploy, mở web thật xem ở điện thoại và máy tính.
 - [x] Tài liệu: dòng "Trang chủ" trong `DESIGN.md` (mục Giao diện L), `docs/viec-giao-dien-l.md` dòng 15, `docs/phoi-hop.md` (nhả file), `docs/huong-dan-lam-viec.md` ("Có thêm từ đợt 15").
 
 ## 8. Ghi chú khi làm
