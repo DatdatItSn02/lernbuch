@@ -204,3 +204,4 @@ Một file `resources/js/trang-chu.ts` (khoảng 90 dòng, chép từ bản mẫ
 - Ô kỹ năng Đọc ghi ":n bài đọc" (không phải ":n bài") để khác ô Ngữ pháp.
 - Số đếm lên lấy mốc thời gian từ khung hình (`requestAnimationFrame`), không từ `performance.now()`, để test Vitest dùng đồng hồ giả được.
 - Dải chương cuộn ngang có `tabindex="0"` (axe `scrollable-region-focusable` ở 320px: dải không có phần tử nào nhận tiêu điểm).
+- Nút "Xem tiếp" (mũi tên xuống) chỉ hiện từ `md`: ở điện thoại nó đè lên nút "Đăng nhập" khi hàng có hai nút (ảnh chụp CI 21/12).

@@ -27,7 +27,8 @@ for (const [tieng, cau, nut] of [
         await expect(page.locator('h1')).toContainText(cau);
         expect(await page.locator('[data-tu-anh] .lb-tc-the').count()).toBeGreaterThan(0);
         await expect(page.locator('[data-dem]').first()).toHaveText(/\d/);
-        await expect(page.getByRole('link', { name: nut })).toBeVisible();
+        await expect(page.getByRole('banner').getByRole('link', { name: nut })).toBeVisible();
+        await expect(page.getByRole('main').getByRole('link', { name: nut })).toBeVisible();
         await expect(page.locator('footer')).toContainText('Bản ');
 
         const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
