@@ -1,0 +1,110 @@
+{
+ "970416": {
+  "ten": "ACB",
+  "ma": "ACB",
+  "rong": 241,
+  "cao": 96,
+  "tron": true,
+  "nguon": "https://cdn.vietqr.io/img/ACB.png",
+  "nguon_tron": "https://cdn.vietqr.io/bank-assets/round/970416.png"
+ },
+ "970422": {
+  "ten": "MBBank",
+  "ma": "MB",
+  "rong": 231,
+  "cao": 96,
+  "tron": true,
+  "nguon": "https://cdn.vietqr.io/img/MB.png",
+  "nguon_tron": "https://cdn.vietqr.io/bank-assets/round/970422.png"
+ },
+ "970403": {
+  "ten": "Sacombank",
+  "ma": "STB",
+  "rong": 551,
+  "cao": 96,
+  "tron": true,
+  "nguon": "https://cdn.vietqr.io/img/SACOMBANK.png",
+  "nguon_tron": "https://cdn.vietqr.io/bank-assets/round/970403.png"
+ },
+ "970415": {
+  "ten": "VietinBank",
+  "ma": "ICB",
+  "rong": 381,
+  "cao": 96,
+  "tron": true,
+  "nguon": "https://cdn.vietqr.io/img/ICB.png",
+  "nguon_tron": "https://cdn.vietqr.io/bank-assets/round/970415.png"
+ },
+ "970423": {
+  "ten": "TPBank",
+  "ma": "TPB",
+  "rong": 429,
+  "cao": 96,
+  "tron": true,
+  "nguon": "https://cdn.vietqr.io/img/TPB.png",
+  "nguon_tron": "https://cdn.vietqr.io/bank-assets/round/970423.png"
+ },
+ "970432": {
+  "ten": "VPBank",
+  "ma": "VPB",
+  "rong": 278,
+  "cao": 96,
+  "tron": true,
+  "nguon": "https://cdn.vietqr.io/img/VPB.png",
+  "nguon_tron": "https://cdn.vietqr.io/bank-assets/round/970432.png"
+ },
+ "970418": {
+  "ten": "BIDV",
+  "ma": "BIDV",
+  "rong": 299,
+  "cao": 96,
+  "tron": true,
+  "nguon": "https://cdn.vietqr.io/img/BIDV.png",
+  "nguon_tron": "https://cdn.vietqr.io/bank-assets/round/970418.png"
+ },
+ "970452": {
+  "ten": "KienlongBank",
+  "ma": "KLB",
+  "rong": 511,
+  "cao": 96,
+  "tron": true,
+  "nguon": "https://cdn.vietqr.io/img/KLB.png",
+  "nguon_tron": "https://cdn.vietqr.io/bank-assets/round/970452.png"
+ },
+ "970426": {
+  "ten": "MSB",
+  "ma": "MSB",
+  "rong": 398,
+  "cao": 96,
+  "tron": true,
+  "nguon": "https://cdn.vietqr.io/img/MSB.png",
+  "nguon_tron": "https://cdn.vietqr.io/bank-assets/round/970426.png"
+ },
+ "970448": {
+  "ten": "OCB",
+  "ma": "OCB",
+  "rong": 272,
+  "cao": 96,
+  "tron": true,
+  "nguon": "https://cdn.vietqr.io/img/OCB.png",
+  "nguon_tron": "https://cdn.vietqr.io/bank-assets/round/970448.png"
+ },
+ "970436": {
+  "ten": "Vietcombank",
+  "ma": "VCB",
+  "rong": 283,
+  "cao": 96,
+  "tron": true,
+  "nguon": "https://cdn.vietqr.io/img/VCB.png",
+  "nguon_tron": "https://cdn.vietqr.io/bank-assets/round/970436.png"
+ },
+ "970424": {
+  "ten": "Shinhan Bank",
+  "ma": "SHBVN",
+  "rong": 547,
+  "cao": 83,
+  "tron": true,
+  "nguon": "https://cdn.vietqr.io/img/SHBVN.png",
+  "nguon_tron": "https://cdn.vietqr.io/bank-assets/round/970424.png"
+ }
+}
