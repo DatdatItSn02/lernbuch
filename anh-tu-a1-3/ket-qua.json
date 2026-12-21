@@ -1,0 +1,1639 @@
+[
+ {
+  "id": "lw-v-00753-1",
+  "card_key": "lw-v-00753-1",
+  "level": "A1",
+  "de": "das Schiff",
+  "lemma": "Schiff",
+  "en": "ship",
+  "stt": 1,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Cruise ship in Manaus, Brazil.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Cruise_ship_in_Manaus%2C_Brazil.jpg/500px-Cruise_ship_in_Manaus%2C_Brazil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/1/11/Cruise_ship_in_Manaus%2C_Brazil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Cruise_ship_in_Manaus,_Brazil.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Ivo Brasil",
+    "rong": 3968,
+    "cao": 2976,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:OSV Ship Island.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/OSV_Ship_Island.jpg/500px-OSV_Ship_Island.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/6/69/OSV_Ship_Island.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:OSV_Ship_Island.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "GuavaTrain",
+    "rong": 4000,
+    "cao": 1518,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00757-1",
+  "card_key": "lw-v-00757-1",
+  "level": "A1",
+  "de": "das Gleis",
+  "lemma": "Gleis",
+  "en": "platform; track",
+  "stt": 2,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00775-1",
+  "card_key": "lw-v-00775-1",
+  "level": "A1",
+  "de": "die Kleidung",
+  "lemma": "Kleidung",
+  "en": "clothes",
+  "stt": 3,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Clothes.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Clothes.jpg/500px-Clothes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/9/96/Clothes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Clothes.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Unknown authorUnknown author",
+    "rong": 1566,
+    "cao": 2460,
+    "mime": "image/jpeg",
+    "qid": "Q11460",
+    "la_anh_chup": true,
+    "ma": "W1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Clothes hangers on railing (Unsplash).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Clothes_hangers_on_railing_%28Unsplash%29.jpg/500px-Clothes_hangers_on_railing_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Clothes_hangers_on_railing_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Clothes_hangers_on_railing_(Unsplash).jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Christian Fregnan christianfregnan",
+    "rong": 5902,
+    "cao": 3935,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:MilliyKiyimlar.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/MilliyKiyimlar.jpg/500px-MilliyKiyimlar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/f/ff/MilliyKiyimlar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:MilliyKiyimlar.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "UzbekistanWikiEditor",
+    "rong": 6240,
+    "cao": 4160,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00776-1",
+  "card_key": "lw-v-00776-1",
+  "level": "A1",
+  "de": "der Pullover",
+  "lemma": "Pullover",
+  "en": "sweater",
+  "stt": 4,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Sweater (Unsplash).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Sweater_%28Unsplash%29.jpg/500px-Sweater_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/2/27/Sweater_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Sweater_(Unsplash).jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Victoria Bilsborough vicbils",
+    "rong": 5184,
+    "cao": 3456,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:... question of discretion.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/..._question_of_discretion.jpg/500px-..._question_of_discretion.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/6/6f/..._question_of_discretion.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:..._question_of_discretion.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "@VanveenJF",
+    "rong": 4147,
+    "cao": 1462,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Dog sweater 2.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Dog_sweater_2.jpg/500px-Dog_sweater_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Dog_sweater_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Dog_sweater_2.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Sciencia58",
+    "rong": 4144,
+    "cao": 2896,
+    "mime": "image/jpeg",
+    "ma": "C3"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00777-1",
+  "card_key": "lw-v-00777-1",
+  "level": "A1",
+  "de": "die Jacke",
+  "lemma": "Jacke",
+  "en": "jacket",
+  "stt": 5,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Windbreaker Jacket, Hood Outside.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Windbreaker_Jacket%2C_Hood_Outside.jpg/500px-Windbreaker_Jacket%2C_Hood_Outside.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/4/46/Windbreaker_Jacket%2C_Hood_Outside.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Windbreaker_Jacket,_Hood_Outside.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Ingolfson",
+    "rong": 1208,
+    "cao": 1060,
+    "mime": "image/jpeg",
+    "qid": "Q849964",
+    "la_anh_chup": true,
+    "ma": "W1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Imani-bahati-man-wearing-black-jacket-on-street.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Imani-bahati-man-wearing-black-jacket-on-street.jpg/500px-Imani-bahati-man-wearing-black-jacket-on-street.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Imani-bahati-man-wearing-black-jacket-on-street.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Imani-bahati-man-wearing-black-jacket-on-street.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Imani Bahati\n\nhttps://www.imani-bht.com/",
+    "rong": 5472,
+    "cao": 3648,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Suede jacket on a chair.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Suede_jacket_on_a_chair.jpg/500px-Suede_jacket_on_a_chair.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/3/37/Suede_jacket_on_a_chair.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Suede_jacket_on_a_chair.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Ірина Бучнєва",
+    "rong": 2717,
+    "cao": 3562,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Windbreaker Jacket, Hood Outside.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Windbreaker_Jacket%2C_Hood_Outside.jpg/500px-Windbreaker_Jacket%2C_Hood_Outside.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/4/46/Windbreaker_Jacket%2C_Hood_Outside.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Windbreaker_Jacket,_Hood_Outside.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Ingolfson",
+    "rong": 1208,
+    "cao": 1060,
+    "mime": "image/jpeg",
+    "ma": "C3"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00778-1",
+  "card_key": "lw-v-00778-1",
+  "level": "A1",
+  "de": "der Mantel",
+  "lemma": "Mantel",
+  "en": "coat",
+  "stt": 6,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:ROCK (regn-) med kapuschong Av mörkgrått ylletyg, med svarta hornknappar - Hallwylska museet - 89134.tif",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/ROCK_%28regn-%29_med_kapuschong_Av_m%C3%B6rkgr%C3%A5tt_ylletyg%2C_med_svarta_hornknappar_-_Hallwylska_museet_-_89134.tif/lossy-page1-500px-ROCK_%28regn-%29_med_kapuschong_Av_m%C3%B6rkgr%C3%A5tt_ylletyg%2C_med_svarta_hornknappar_-_Hallwylska_museet_-_89134.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/6/68/ROCK_%28regn-%29_med_kapuschong_Av_m%C3%B6rkgr%C3%A5tt_ylletyg%2C_med_svarta_hornknappar_-_Hallwylska_museet_-_89134.tif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:ROCK_(regn-)_med_kapuschong_Av_m%C3%B6rkgr%C3%A5tt_ylletyg,_med_svarta_hornknappar_-_Hallwylska_museet_-_89134.tif",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Unknown authorUnknown author",
+    "rong": 3744,
+    "cao": 5616,
+    "mime": "image/tiff",
+    "qid": "Q152574",
+    "la_anh_chup": false,
+    "ma": "W1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Woman Shopping LV.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Woman_Shopping_LV.jpg/500px-Woman_Shopping_LV.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Woman_Shopping_LV.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Woman_Shopping_LV.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Blake Bronstad",
+    "rong": 2000,
+    "cao": 1335,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00779-1",
+  "card_key": "lw-v-00779-1",
+  "level": "A1",
+  "de": "die Hose",
+  "lemma": "Hose",
+  "en": "trousers",
+  "stt": 7,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Chuttersnap 2016-11-10 (Unsplash).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Chuttersnap_2016-11-10_%28Unsplash%29.jpg/500px-Chuttersnap_2016-11-10_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/8/88/Chuttersnap_2016-11-10_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Chuttersnap_2016-11-10_(Unsplash).jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "chuttersnap chuttersnap",
+    "rong": 4016,
+    "cao": 6016,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Men's trousers inside out.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Men%27s_trousers_inside_out.jpg/500px-Men%27s_trousers_inside_out.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/0/09/Men%27s_trousers_inside_out.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Men%27s_trousers_inside_out.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Kotivalo",
+    "rong": 2246,
+    "cao": 3665,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00780-1",
+  "card_key": "lw-v-00780-1",
+  "level": "A1",
+  "de": "die Jeans",
+  "lemma": "Jeans",
+  "en": "jeans",
+  "stt": 8,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Jeans mexicanos.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Jeans_mexicanos.jpg/500px-Jeans_mexicanos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/9/99/Jeans_mexicanos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Jeans_mexicanos.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "El Nuevo Doge",
+    "rong": 4128,
+    "cao": 2322,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00781-1",
+  "card_key": "lw-v-00781-1",
+  "level": "A1",
+  "de": "das Hemd",
+  "lemma": "Hemd",
+  "en": "shirt",
+  "stt": 9,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Man in t-shirt posing (Unsplash).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Man_in_t-shirt_posing_%28Unsplash%29.jpg/500px-Man_in_t-shirt_posing_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/7/76/Man_in_t-shirt_posing_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Man_in_t-shirt_posing_(Unsplash).jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Mohammad Faruque primitivestudios",
+    "rong": 3593,
+    "cao": 4650,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:LIMEX long sleeve shirt 2.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/LIMEX_long_sleeve_shirt_2.jpg/500px-LIMEX_long_sleeve_shirt_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/0/03/LIMEX_long_sleeve_shirt_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:LIMEX_long_sleeve_shirt_2.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Syced",
+    "rong": 4032,
+    "cao": 3024,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Boy closet.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Boy_closet.jpg/500px-Boy_closet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/4/46/Boy_closet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Boy_closet.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Aavindraa",
+    "rong": 3264,
+    "cao": 2448,
+    "mime": "image/jpeg",
+    "ma": "C3"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00782-1",
+  "card_key": "lw-v-00782-1",
+  "level": "A1",
+  "de": "das T-Shirt",
+  "lemma": "T-Shirt",
+  "en": "T-shirt",
+  "stt": 10,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:T-shirt (drawing).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/T-shirt_%28drawing%29.jpg/500px-T-shirt_%28drawing%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/c/c9/T-shirt_%28drawing%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:T-shirt_(drawing).jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "David Ring",
+    "rong": 734,
+    "cao": 1026,
+    "mime": "image/jpeg",
+    "qid": "Q131151",
+    "la_anh_chup": false,
+    "ma": "W1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Protest t-shirt against DRM on HTML.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Protest_t-shirt_against_DRM_on_HTML.jpg/500px-Protest_t-shirt_against_DRM_on_HTML.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Protest_t-shirt_against_DRM_on_HTML.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Protest_t-shirt_against_DRM_on_HTML.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Mind Booster Noori",
+    "rong": 3468,
+    "cao": 4624,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00783-1",
+  "card_key": "lw-v-00783-1",
+  "level": "A1",
+  "de": "die Bluse",
+  "lemma": "Bluse",
+  "en": "blouse",
+  "stt": 11,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Blouse.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Blouse.jpg/500px-Blouse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Blouse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Blouse.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "David Ring",
+    "rong": 734,
+    "cao": 1026,
+    "mime": "image/jpeg",
+    "qid": "Q152563",
+    "la_anh_chup": true,
+    "ma": "W1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Woman smiling pink shirt2.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Woman_smiling_pink_shirt2.jpg/500px-Woman_smiling_pink_shirt2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Woman_smiling_pink_shirt2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Woman_smiling_pink_shirt2.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Joshue McKnight",
+    "rong": 2304,
+    "cao": 3456,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00784-1",
+  "card_key": "lw-v-00784-1",
+  "level": "A1",
+  "de": "das Kleid",
+  "lemma": "Kleid",
+  "en": "dress",
+  "stt": 12,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Clothes.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Clothes.jpg/500px-Clothes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/9/96/Clothes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Clothes.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Unknown authorUnknown author",
+    "rong": 1566,
+    "cao": 2460,
+    "mime": "image/jpeg",
+    "qid": "Q11460",
+    "la_anh_chup": true,
+    "ma": "W1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Dress MET DT11836.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Dress_MET_DT11836.jpg/500px-Dress_MET_DT11836.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Dress_MET_DT11836.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Dress_MET_DT11836.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "",
+    "rong": 2904,
+    "cao": 3722,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Flaming June, by Frederic Lord Leighton (1830-1896).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Flaming_June%2C_by_Frederic_Lord_Leighton_%281830-1896%29.jpg/500px-Flaming_June%2C_by_Frederic_Lord_Leighton_%281830-1896%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Flaming_June%2C_by_Frederic_Lord_Leighton_%281830-1896%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Flaming_June,_by_Frederic_Lord_Leighton_(1830-1896).jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Frederic Leighton",
+    "rong": 2550,
+    "cao": 2552,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00785-1",
+  "card_key": "lw-v-00785-1",
+  "level": "A1",
+  "de": "der Rock",
+  "lemma": "Rock",
+  "en": "skirt",
+  "stt": 13,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Woman in a skirt posing (Unsplash).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Woman_in_a_skirt_posing_%28Unsplash%29.jpg/500px-Woman_in_a_skirt_posing_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Woman_in_a_skirt_posing_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Woman_in_a_skirt_posing_(Unsplash).jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Timothy Paul Smith timothypaulsmith",
+    "rong": 4752,
+    "cao": 3168,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Shirred skirt detail.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Shirred_skirt_detail.jpg/500px-Shirred_skirt_detail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Shirred_skirt_detail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Shirred_skirt_detail.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Naberacka",
+    "rong": 1024,
+    "cao": 681,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Malong (tube skirt) from Mindanao, Honolulu Museum of Art 14180.1.JPG",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Malong_%28tube_skirt%29_from_Mindanao%2C_Honolulu_Museum_of_Art_14180.1.JPG/500px-Malong_%28tube_skirt%29_from_Mindanao%2C_Honolulu_Museum_of_Art_14180.1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Malong_%28tube_skirt%29_from_Mindanao%2C_Honolulu_Museum_of_Art_14180.1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Malong_(tube_skirt)_from_Mindanao,_Honolulu_Museum_of_Art_14180.1.JPG",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Hiart",
+    "rong": 1684,
+    "cao": 2840,
+    "mime": "image/jpeg",
+    "ma": "C3"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00786-1",
+  "card_key": "lw-v-00786-1",
+  "level": "A1",
+  "de": "der Schuh",
+  "lemma": "Schuh",
+  "en": "shoe",
+  "stt": 14,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Photostockeditor 2015 (Unsplash).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Photostockeditor_2015_%28Unsplash%29.jpg/500px-Photostockeditor_2015_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Photostockeditor_2015_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Photostockeditor_2015_(Unsplash).jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "photostockeditor photostockeditor",
+    "rong": 4288,
+    "cao": 2848,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Welcome on Board.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Welcome_on_Board.jpg/500px-Welcome_on_Board.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Welcome_on_Board.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Welcome_on_Board.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Mabel Amber",
+    "rong": 5461,
+    "cao": 3072,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:PalmercarpenterA.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/PalmercarpenterA.jpg/500px-PalmercarpenterA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/a/ae/PalmercarpenterA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:PalmercarpenterA.jpg",
+    "giay_phep": "Public domain",
+    "ghi_ten": false,
+    "tac_gia": "Alfred T. Palmer",
+    "rong": 2301,
+    "cao": 3000,
+    "mime": "image/jpeg",
+    "ma": "C3"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00787-1",
+  "card_key": "lw-v-00787-1",
+  "level": "A1",
+  "de": "die Socke",
+  "lemma": "Socke",
+  "en": "sock",
+  "stt": 15,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Villased sokid, STM 1998.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Villased_sokid%2C_STM_1998.jpg/500px-Villased_sokid%2C_STM_1998.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Villased_sokid%2C_STM_1998.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Villased_sokid,_STM_1998.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Venemaa; Petseri rajoon, Põrste küla; valmistaja: Helü, Linda; fotograaf: Tuul, ",
+    "rong": 699,
+    "cao": 800,
+    "mime": "image/jpeg",
+    "qid": "Q43663",
+    "la_anh_chup": true,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00788-1",
+  "card_key": "lw-v-00788-1",
+  "level": "A1",
+  "de": "die Mütze",
+  "lemma": "Mütze",
+  "en": "cap, hat",
+  "stt": 16,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00789-1",
+  "card_key": "lw-v-00789-1",
+  "level": "A1",
+  "de": "der Schal",
+  "lemma": "Schal",
+  "en": "scarf",
+  "stt": 17,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Scarf (costume accessory).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Scarf_%28costume_accessory%29.jpg/500px-Scarf_%28costume_accessory%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Scarf_%28costume_accessory%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Scarf_(costume_accessory).jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "David Ring",
+    "rong": 734,
+    "cao": 1026,
+    "mime": "image/jpeg",
+    "qid": "Q191022",
+    "la_anh_chup": true,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00796-1",
+  "card_key": "lw-v-00796-1",
+  "level": "A1",
+  "de": "das Kaufhaus",
+  "lemma": "Kaufhaus",
+  "en": "department store",
+  "stt": 18,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:Atkinsons Department Store Sheffield.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Atkinsons_Department_Store_Sheffield.jpg/500px-Atkinsons_Department_Store_Sheffield.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Atkinsons_Department_Store_Sheffield.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Atkinsons_Department_Store_Sheffield.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "EffectiveWiki",
+    "rong": 843,
+    "cao": 843,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00809-1",
+  "card_key": "lw-v-00809-1",
+  "level": "A1",
+  "de": "das Geschenk",
+  "lemma": "Geschenk",
+  "en": "present, gift",
+  "stt": 19,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Klein meisje geeft groot cadeau aan haar vader - Little girl handing over a big present to her father (6437677653).jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Klein_meisje_geeft_groot_cadeau_aan_haar_vader_-_Little_girl_handing_over_a_big_present_to_her_father_%286437677653%29.jpg/500px-Klein_meisje_geeft_groot_cadeau_aan_haar_vader_-_Little_girl_handing_over_a_big_present_to_her_father_%286437677653%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/0/09/Klein_meisje_geeft_groot_cadeau_aan_haar_vader_-_Little_girl_handing_over_a_big_present_to_her_father_%286437677653%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Klein_meisje_geeft_groot_cadeau_aan_haar_vader_-_Little_girl_handing_over_a_big_present_to_her_father_(6437677653).jpg",
+    "giay_phep": "No restrictions",
+    "ghi_ten": false,
+    "tac_gia": "Nationaal Archief",
+    "rong": 2676,
+    "cao": 2616,
+    "mime": "image/jpeg",
+    "qid": "Q184303",
+    "la_anh_chup": true,
+    "ma": "W1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Foto grupal después de acción de la escuela libre 04.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Foto_grupal_despu%C3%A9s_de_acci%C3%B3n_de_la_escuela_libre_04.jpg/500px-Foto_grupal_despu%C3%A9s_de_acci%C3%B3n_de_la_escuela_libre_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Foto_grupal_despu%C3%A9s_de_acci%C3%B3n_de_la_escuela_libre_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Foto_grupal_despu%C3%A9s_de_acci%C3%B3n_de_la_escuela_libre_04.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Luisalvaz",
+    "rong": 4000,
+    "cao": 2250,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00810-1",
+  "card_key": "lw-v-00810-1",
+  "level": "A1",
+  "de": "die Umkleidekabine",
+  "lemma": "Umkleidekabine",
+  "en": "changing room",
+  "stt": 20,
+  "ung_vien": [
+   {
+    "nguon": "C",
+    "tieu_de": "File:The box room at the gym Repeat Fitness.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/The_box_room_at_the_gym_Repeat_Fitness.jpg/500px-The_box_room_at_the_gym_Repeat_Fitness.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/f/f7/The_box_room_at_the_gym_Repeat_Fitness.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:The_box_room_at_the_gym_Repeat_Fitness.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Jan Laugesen fotofyn",
+    "rong": 4256,
+    "cao": 2832,
+    "mime": "image/jpeg",
+    "ma": "C1"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Ladies' Changing Room, Effingham Golf Club, Effingham, Surrey - September 2025 - 01.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Ladies%27_Changing_Room%2C_Effingham_Golf_Club%2C_Effingham%2C_Surrey_-_September_2025_-_01.jpg/500px-Ladies%27_Changing_Room%2C_Effingham_Golf_Club%2C_Effingham%2C_Surrey_-_September_2025_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Ladies%27_Changing_Room%2C_Effingham_Golf_Club%2C_Effingham%2C_Surrey_-_September_2025_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Ladies%27_Changing_Room,_Effingham_Golf_Club,_Effingham,_Surrey_-_September_2025_-_01.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Mertbiol",
+    "rong": 2445,
+    "cao": 1833,
+    "mime": "image/jpeg",
+    "ma": "C2"
+   },
+   {
+    "nguon": "C",
+    "tieu_de": "File:Private cabins at the pool, Francis Ford Coppola Winery, near Geyserville, 2011.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Private_cabins_at_the_pool%2C_Francis_Ford_Coppola_Winery%2C_near_Geyserville%2C_2011.jpg/500px-Private_cabins_at_the_pool%2C_Francis_Ford_Coppola_Winery%2C_near_Geyserville%2C_2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Private_cabins_at_the_pool%2C_Francis_Ford_Coppola_Winery%2C_near_Geyserville%2C_2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Private_cabins_at_the_pool,_Francis_Ford_Coppola_Winery,_near_Geyserville,_2011.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "DimiTalen",
+    "rong": 3008,
+    "cao": 2000,
+    "mime": "image/jpeg",
+    "ma": "C3"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00828-1",
+  "card_key": "lw-v-00828-1",
+  "level": "A1",
+  "de": "der Preis",
+  "lemma": "Preis",
+  "en": "price",
+  "stt": 21,
+  "ung_vien": [
+   {
+    "nguon": "W",
+    "tieu_de": "File:Wireless in-store price display at a clothing retailer in NJ.jpg",
+    "anh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Wireless_in-store_price_display_at_a_clothing_retailer_in_NJ.jpg/500px-Wireless_in-store_price_display_at_a_clothing_retailer_in_NJ.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "goc": "https://upload.wikimedia.org/wikipedia/commons/0/05/Wireless_in-store_price_display_at_a_clothing_retailer_in_NJ.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "trang": "https://commons.wikimedia.org/wiki/File:Wireless_in-store_price_display_at_a_clothing_retailer_in_NJ.jpg",
+    "giay_phep": "CC0",
+    "ghi_ten": false,
+    "tac_gia": "Tomwsulcer",
+    "rong": 591,
+    "cao": 702,
+    "mime": "image/jpeg",
+    "qid": "Q160151",
+    "la_anh_chup": true,
+    "ma": "W1"
+   }
+  ]
+ },
+ {
+  "id": "lw-v-00842-1",
+  "card_key": "lw-v-00842-1",
+  "level": "A1",
+  "de": "der Kopf",
+  "lemma": "Kopf",
+  "en": "head",
+  "stt": 22,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00843-1",
+  "card_key": "lw-v-00843-1",
+  "level": "A1",
+  "de": "das Gesicht",
+  "lemma": "Gesicht",
+  "en": "face",
+  "stt": 23,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00844-1",
+  "card_key": "lw-v-00844-1",
+  "level": "A1",
+  "de": "das Auge",
+  "lemma": "Auge",
+  "en": "eye",
+  "stt": 24,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00845-1",
+  "card_key": "lw-v-00845-1",
+  "level": "A1",
+  "de": "das Ohr",
+  "lemma": "Ohr",
+  "en": "ear",
+  "stt": 25,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00846-1",
+  "card_key": "lw-v-00846-1",
+  "level": "A1",
+  "de": "die Nase",
+  "lemma": "Nase",
+  "en": "nose",
+  "stt": 26,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00847-1",
+  "card_key": "lw-v-00847-1",
+  "level": "A1",
+  "de": "der Mund",
+  "lemma": "Mund",
+  "en": "mouth",
+  "stt": 27,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00848-1",
+  "card_key": "lw-v-00848-1",
+  "level": "A1",
+  "de": "der Zahn",
+  "lemma": "Zahn",
+  "en": "tooth",
+  "stt": 28,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00849-1",
+  "card_key": "lw-v-00849-1",
+  "level": "A1",
+  "de": "der Hals",
+  "lemma": "Hals",
+  "en": "neck; throat",
+  "stt": 29,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00850-1",
+  "card_key": "lw-v-00850-1",
+  "level": "A1",
+  "de": "der Rücken",
+  "lemma": "Rücken",
+  "en": "back",
+  "stt": 30,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00851-1",
+  "card_key": "lw-v-00851-1",
+  "level": "A1",
+  "de": "der Bauch",
+  "lemma": "Bauch",
+  "en": "stomach, belly",
+  "stt": 31,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00852-1",
+  "card_key": "lw-v-00852-1",
+  "level": "A1",
+  "de": "der Arm",
+  "lemma": "Arm",
+  "en": "arm",
+  "stt": 32,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00853-1",
+  "card_key": "lw-v-00853-1",
+  "level": "A1",
+  "de": "die Hand",
+  "lemma": "Hand",
+  "en": "hand",
+  "stt": 33,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00854-1",
+  "card_key": "lw-v-00854-1",
+  "level": "A1",
+  "de": "der Finger",
+  "lemma": "Finger",
+  "en": "finger",
+  "stt": 34,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00855-1",
+  "card_key": "lw-v-00855-1",
+  "level": "A1",
+  "de": "das Bein",
+  "lemma": "Bein",
+  "en": "leg",
+  "stt": 35,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00856-1",
+  "card_key": "lw-v-00856-1",
+  "level": "A1",
+  "de": "das Knie",
+  "lemma": "Knie",
+  "en": "knee",
+  "stt": 36,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00857-1",
+  "card_key": "lw-v-00857-1",
+  "level": "A1",
+  "de": "der Fuß",
+  "lemma": "Fuß",
+  "en": "foot",
+  "stt": 37,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00882-1",
+  "card_key": "lw-v-00882-1",
+  "level": "A1",
+  "de": "das Medikament",
+  "lemma": "Medikament",
+  "en": "medicine",
+  "stt": 38,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00883-1",
+  "card_key": "lw-v-00883-1",
+  "level": "A1",
+  "de": "die Tablette",
+  "lemma": "Tablette",
+  "en": "tablet, pill",
+  "stt": 39,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00903-1",
+  "card_key": "lw-v-00903-1",
+  "level": "A1",
+  "de": "der Hustensaft",
+  "lemma": "Hustensaft",
+  "en": "cough syrup",
+  "stt": 40,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00904-1",
+  "card_key": "lw-v-00904-1",
+  "level": "A1",
+  "de": "die Salbe",
+  "lemma": "Salbe",
+  "en": "ointment",
+  "stt": 41,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00905-1",
+  "card_key": "lw-v-00905-1",
+  "level": "A1",
+  "de": "der Löffel",
+  "lemma": "Löffel",
+  "en": "spoon",
+  "stt": 42,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00909-1",
+  "card_key": "lw-v-00909-1",
+  "level": "A1",
+  "de": "der Krankenwagen",
+  "lemma": "Krankenwagen",
+  "en": "ambulance",
+  "stt": 43,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00911-1",
+  "card_key": "lw-v-00911-1",
+  "level": "A1",
+  "de": "die Polizei",
+  "lemma": "Polizei",
+  "en": "police",
+  "stt": 44,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00912-1",
+  "card_key": "lw-v-00912-1",
+  "level": "A1",
+  "de": "die Feuerwehr",
+  "lemma": "Feuerwehr",
+  "en": "fire brigade",
+  "stt": 45,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00929-1",
+  "card_key": "lw-v-00929-1",
+  "level": "A1",
+  "de": "die Sonne",
+  "lemma": "Sonne",
+  "en": "sun",
+  "stt": 46,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00930-1",
+  "card_key": "lw-v-00930-1",
+  "level": "A1",
+  "de": "der Regen",
+  "lemma": "Regen",
+  "en": "rain",
+  "stt": 47,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00931-1",
+  "card_key": "lw-v-00931-1",
+  "level": "A1",
+  "de": "der Schnee",
+  "lemma": "Schnee",
+  "en": "snow",
+  "stt": 48,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00933-1",
+  "card_key": "lw-v-00933-1",
+  "level": "A1",
+  "de": "die Wolke",
+  "lemma": "Wolke",
+  "en": "cloud",
+  "stt": 49,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00934-1",
+  "card_key": "lw-v-00934-1",
+  "level": "A1",
+  "de": "das Gewitter",
+  "lemma": "Gewitter",
+  "en": "thunderstorm",
+  "stt": 50,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00935-1",
+  "card_key": "lw-v-00935-1",
+  "level": "A1",
+  "de": "der Himmel",
+  "lemma": "Himmel",
+  "en": "sky",
+  "stt": 51,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00937-1",
+  "card_key": "lw-v-00937-1",
+  "level": "A1",
+  "de": "der Frühling",
+  "lemma": "Frühling",
+  "en": "spring",
+  "stt": 52,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00938-1",
+  "card_key": "lw-v-00938-1",
+  "level": "A1",
+  "de": "der Sommer",
+  "lemma": "Sommer",
+  "en": "summer",
+  "stt": 53,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00939-1",
+  "card_key": "lw-v-00939-1",
+  "level": "A1",
+  "de": "der Herbst",
+  "lemma": "Herbst",
+  "en": "autumn",
+  "stt": 54,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00940-1",
+  "card_key": "lw-v-00940-1",
+  "level": "A1",
+  "de": "der Winter",
+  "lemma": "Winter",
+  "en": "winter",
+  "stt": 55,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00954-1",
+  "card_key": "lw-v-00954-1",
+  "level": "A1",
+  "de": "das Picknick",
+  "lemma": "Picknick",
+  "en": "picnic",
+  "stt": 56,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00955-1",
+  "card_key": "lw-v-00955-1",
+  "level": "A1",
+  "de": "der Nebel",
+  "lemma": "Nebel",
+  "en": "fog",
+  "stt": 57,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00958-1",
+  "card_key": "lw-v-00958-1",
+  "level": "A1",
+  "de": "der Regenschirm",
+  "lemma": "Regenschirm",
+  "en": "umbrella",
+  "stt": 58,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00959-1",
+  "card_key": "lw-v-00959-1",
+  "level": "A1",
+  "de": "das Blatt",
+  "lemma": "Blatt",
+  "en": "leaf",
+  "stt": 59,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00960-1",
+  "card_key": "lw-v-00960-1",
+  "level": "A1",
+  "de": "die Blume",
+  "lemma": "Blume",
+  "en": "flower",
+  "stt": 60,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00964-1",
+  "card_key": "lw-v-00964-1",
+  "level": "A1",
+  "de": "der Berg",
+  "lemma": "Berg",
+  "en": "mountain",
+  "stt": 61,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00965-1",
+  "card_key": "lw-v-00965-1",
+  "level": "A1",
+  "de": "der Fluss",
+  "lemma": "Fluss",
+  "en": "river",
+  "stt": 62,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00966-1",
+  "card_key": "lw-v-00966-1",
+  "level": "A1",
+  "de": "der Hafen",
+  "lemma": "Hafen",
+  "en": "harbour, port",
+  "stt": 63,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00971-1",
+  "card_key": "lw-v-00971-1",
+  "level": "A1",
+  "de": "das Meer",
+  "lemma": "Meer",
+  "en": "sea",
+  "stt": 64,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00972-1",
+  "card_key": "lw-v-00972-1",
+  "level": "A1",
+  "de": "der Strand",
+  "lemma": "Strand",
+  "en": "beach",
+  "stt": 65,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00973-1",
+  "card_key": "lw-v-00973-1",
+  "level": "A1",
+  "de": "die Insel",
+  "lemma": "Insel",
+  "en": "island",
+  "stt": 66,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00974-1",
+  "card_key": "lw-v-00974-1",
+  "level": "A1",
+  "de": "der See",
+  "lemma": "See",
+  "en": "lake",
+  "stt": 67,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00975-1",
+  "card_key": "lw-v-00975-1",
+  "level": "A1",
+  "de": "der Koffer",
+  "lemma": "Koffer",
+  "en": "suitcase",
+  "stt": 68,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-00982-1",
+  "card_key": "lw-v-00982-1",
+  "level": "A1",
+  "de": "der Tourist",
+  "lemma": "Tourist",
+  "en": "tourist",
+  "stt": 69,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-01005-1",
+  "card_key": "lw-v-01005-1",
+  "level": "A1",
+  "de": "das Einzelzimmer",
+  "lemma": "Einzelzimmer",
+  "en": "single room",
+  "stt": 70,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-01006-1",
+  "card_key": "lw-v-01006-1",
+  "level": "A1",
+  "de": "das Doppelzimmer",
+  "lemma": "Doppelzimmer",
+  "en": "double room",
+  "stt": 71,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-01014-1",
+  "card_key": "lw-v-01014-1",
+  "level": "A1",
+  "de": "die Postkarte",
+  "lemma": "Postkarte",
+  "en": "postcard",
+  "stt": 72,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-01016-1",
+  "card_key": "lw-v-01016-1",
+  "level": "A1",
+  "de": "der Reiseführer",
+  "lemma": "Reiseführer",
+  "en": "guidebook",
+  "stt": 73,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-01031-1",
+  "card_key": "lw-v-01031-1",
+  "level": "A1",
+  "de": "die Kantine",
+  "lemma": "Kantine",
+  "en": "canteen",
+  "stt": 74,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-01032-1",
+  "card_key": "lw-v-01032-1",
+  "level": "A1",
+  "de": "die Werkstatt",
+  "lemma": "Werkstatt",
+  "en": "workshop, garage",
+  "stt": 75,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-01033-1",
+  "card_key": "lw-v-01033-1",
+  "level": "A1",
+  "de": "die Besprechung",
+  "lemma": "Besprechung",
+  "en": "meeting",
+  "stt": 76,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-01037-1",
+  "card_key": "lw-v-01037-1",
+  "level": "A1",
+  "de": "der Mechaniker",
+  "lemma": "Mechaniker",
+  "en": "mechanic",
+  "stt": 77,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-01038-1",
+  "card_key": "lw-v-01038-1",
+  "level": "A1",
+  "de": "der Taxifahrer",
+  "lemma": "Taxifahrer",
+  "en": "taxi driver",
+  "stt": 78,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-01041-1",
+  "card_key": "lw-v-01041-1",
+  "level": "A1",
+  "de": "der Bäcker",
+  "lemma": "Bäcker",
+  "en": "baker",
+  "stt": 79,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-01061-1",
+  "card_key": "lw-v-01061-1",
+  "level": "A1",
+  "de": "die Universität",
+  "lemma": "Universität",
+  "en": "university",
+  "stt": 80,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-01086-1",
+  "card_key": "lw-v-01086-1",
+  "level": "A1",
+  "de": "der Kindergarten",
+  "lemma": "Kindergarten",
+  "en": "kindergarten",
+  "stt": 81,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-01087-1",
+  "card_key": "lw-v-01087-1",
+  "level": "A1",
+  "de": "die Grundschule",
+  "lemma": "Grundschule",
+  "en": "primary school",
+  "stt": 82,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-v-01105-1",
+  "card_key": "lw-v-01105-1",
+  "level": "A1",
+  "de": "der Spaziergang",
+  "lemma": "Spaziergang",
+  "en": "walk, stroll",
+  "stt": 83,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-x-00003-1",
+  "card_key": "lw-x-00003-1",
+  "level": "A1",
+  "de": "der Schinken",
+  "lemma": "Schinken",
+  "en": "ham",
+  "stt": 84,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-x-00004-1",
+  "card_key": "lw-x-00004-1",
+  "level": "A1",
+  "de": "die Sahne",
+  "lemma": "Sahne",
+  "en": "cream",
+  "stt": 85,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-x-00005-1",
+  "card_key": "lw-x-00005-1",
+  "level": "A1",
+  "de": "der Pfeffer",
+  "lemma": "Pfeffer",
+  "en": "pepper",
+  "stt": 86,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-x-00006-1",
+  "card_key": "lw-x-00006-1",
+  "level": "A1",
+  "de": "der Orangensaft",
+  "lemma": "Orangensaft",
+  "en": "orange juice",
+  "stt": 87,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-x-00007-1",
+  "card_key": "lw-x-00007-1",
+  "level": "A1",
+  "de": "die Birne",
+  "lemma": "Birne",
+  "en": "pear",
+  "stt": 88,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-x-00008-1",
+  "card_key": "lw-x-00008-1",
+  "level": "A1",
+  "de": "die Olive",
+  "lemma": "Olive",
+  "en": "olive",
+  "stt": 89,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-x-00010-1",
+  "card_key": "lw-x-00010-1",
+  "level": "A1",
+  "de": "das Kaffeehaus",
+  "lemma": "Kaffeehaus",
+  "en": "coffee house (Austria)",
+  "stt": 90,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-x-00011-1",
+  "card_key": "lw-x-00011-1",
+  "level": "A1",
+  "de": "der Biergarten",
+  "lemma": "Biergarten",
+  "en": "beer garden",
+  "stt": 91,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-x-00012-1",
+  "card_key": "lw-x-00012-1",
+  "level": "A1",
+  "de": "die Heizung",
+  "lemma": "Heizung",
+  "en": "heating",
+  "stt": 92,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-x-00013-1",
+  "card_key": "lw-x-00013-1",
+  "level": "A1",
+  "de": "die Spülmaschine",
+  "lemma": "Spülmaschine",
+  "en": "dishwasher",
+  "stt": 93,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-x-00014-1",
+  "card_key": "lw-x-00014-1",
+  "level": "A1",
+  "de": "das Handtuch",
+  "lemma": "Handtuch",
+  "en": "towel",
+  "stt": 94,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-x-00015-1",
+  "card_key": "lw-x-00015-1",
+  "level": "A1",
+  "de": "die Garage",
+  "lemma": "Garage",
+  "en": "garage",
+  "stt": 95,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-x-00016-1",
+  "card_key": "lw-x-00016-1",
+  "level": "A1",
+  "de": "der Spielplatz",
+  "lemma": "Spielplatz",
+  "en": "playground",
+  "stt": 96,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-x-00017-1",
+  "card_key": "lw-x-00017-1",
+  "level": "A1",
+  "de": "der Turm",
+  "lemma": "Turm",
+  "en": "tower",
+  "stt": 97,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-x-00018-1",
+  "card_key": "lw-x-00018-1",
+  "level": "A1",
+  "de": "die Altstadt",
+  "lemma": "Altstadt",
+  "en": "old town",
+  "stt": 98,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-x-00021-1",
+  "card_key": "lw-x-00021-1",
+  "level": "A1",
+  "de": "die Landschaft",
+  "lemma": "Landschaft",
+  "en": "landscape",
+  "stt": 99,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-x-00022-1",
+  "card_key": "lw-x-00022-1",
+  "level": "A1",
+  "de": "das Gepäck",
+  "lemma": "Gepäck",
+  "en": "luggage",
+  "stt": 100,
+  "ung_vien": []
+ },
+ {
+  "id": "lw-x-00040-1",
+  "card_key": "lw-x-00040-1",
+  "level": "A1",
+  "de": "das Paket",
+  "lemma": "Paket",
+  "en": "parcel",
+  "stt": 101,
+  "ung_vien": []
+ }
+]

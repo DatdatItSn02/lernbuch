@@ -1,0 +1,112 @@
+workflow: thu-anh-tu  job: tim-3  status: success
+commit: 2c1e55cecbbc0a219ba22b7b9eeccf429efb2fcb  ref: thu/anh-tu-vung  run: 50728667696
+
+KẾT QUẢ {"so_tu": 101, "W": 10, "W_tu_do": 10, "C": 16, "O": 0, "it_nhat_mot_tu_do": 19, "openverse_bi_chan": false}
+
+----- cuối log -----
+  1. das Schiff: W0 C2 O0
+  2. das Gleis: W0 C0 O0
+  3. die Kleidung: W1 C2 O0
+  4. der Pullover: W0 C3 O0
+  5. die Jacke: W1 C3 O0
+  6. der Mantel: W1 C1 O0
+  7. die Hose: W0 C2 O0
+  8. die Jeans: W0 C1 O0
+  9. das Hemd: W0 C3 O0
+ 10. das T-Shirt: W1 C1 O0
+ 11. die Bluse: W1 C1 O0
+ 12. das Kleid: W1 C2 O0
+ 13. der Rock: W0 C3 O0
+ 14. der Schuh: W0 C3 O0
+ 15. die Socke: W1 C0 O0
+ 16. die Mütze: W0 C0 O0
+ 17. der Schal: W1 C0 O0
+ 18. das Kaufhaus: W0 C1 O0
+ 19. das Geschenk: W1 C1 O0
+ 20. die Umkleidekabine: W0 C3 O0
+ 21. der Preis: W1 C0 O0
+  lỗi www.wikidata.org: HTTP Error 429: Too Many Requests
+  www.wikidata.org giới hạn yêu cầu ẩn danh: bỏ nguồn này
+  lỗi commons.wikimedia.org: HTTP Error 429: Too Many Requests
+  commons.wikimedia.org giới hạn yêu cầu ẩn danh: bỏ nguồn này
+ 22. der Kopf: W0 C0 O0
+ 23. das Gesicht: W0 C0 O0
+ 24. das Auge: W0 C0 O0
+ 25. das Ohr: W0 C0 O0
+ 26. die Nase: W0 C0 O0
+ 27. der Mund: W0 C0 O0
+ 28. der Zahn: W0 C0 O0
+ 29. der Hals: W0 C0 O0
+ 30. der Rücken: W0 C0 O0
+ 31. der Bauch: W0 C0 O0
+ 32. der Arm: W0 C0 O0
+ 33. die Hand: W0 C0 O0
+ 34. der Finger: W0 C0 O0
+ 35. das Bein: W0 C0 O0
+ 36. das Knie: W0 C0 O0
+ 37. der Fuß: W0 C0 O0
+ 38. das Medikament: W0 C0 O0
+ 39. die Tablette: W0 C0 O0
+ 40. der Hustensaft: W0 C0 O0
+ 41. die Salbe: W0 C0 O0
+ 42. der Löffel: W0 C0 O0
+ 43. der Krankenwagen: W0 C0 O0
+ 44. die Polizei: W0 C0 O0
+ 45. die Feuerwehr: W0 C0 O0
+ 46. die Sonne: W0 C0 O0
+ 47. der Regen: W0 C0 O0
+ 48. der Schnee: W0 C0 O0
+ 49. die Wolke: W0 C0 O0
+ 50. das Gewitter: W0 C0 O0
+ 51. der Himmel: W0 C0 O0
+ 52. der Frühling: W0 C0 O0
+ 53. der Sommer: W0 C0 O0
+ 54. der Herbst: W0 C0 O0
+ 55. der Winter: W0 C0 O0
+ 56. das Picknick: W0 C0 O0
+ 57. der Nebel: W0 C0 O0
+ 58. der Regenschirm: W0 C0 O0
+ 59. das Blatt: W0 C0 O0
+ 60. die Blume: W0 C0 O0
+ 61. der Berg: W0 C0 O0
+ 62. der Fluss: W0 C0 O0
+ 63. der Hafen: W0 C0 O0
+ 64. das Meer: W0 C0 O0
+ 65. der Strand: W0 C0 O0
+ 66. die Insel: W0 C0 O0
+ 67. der See: W0 C0 O0
+ 68. der Koffer: W0 C0 O0
+ 69. der Tourist: W0 C0 O0
+ 70. das Einzelzimmer: W0 C0 O0
+ 71. das Doppelzimmer: W0 C0 O0
+ 72. die Postkarte: W0 C0 O0
+ 73. der Reiseführer: W0 C0 O0
+ 74. die Kantine: W0 C0 O0
+ 75. die Werkstatt: W0 C0 O0
+ 76. die Besprechung: W0 C0 O0
+ 77. der Mechaniker: W0 C0 O0
+ 78. der Taxifahrer: W0 C0 O0
+ 79. der Bäcker: W0 C0 O0
+ 80. die Universität: W0 C0 O0
+ 81. der Kindergarten: W0 C0 O0
+ 82. die Grundschule: W0 C0 O0
+ 83. der Spaziergang: W0 C0 O0
+ 84. der Schinken: W0 C0 O0
+ 85. die Sahne: W0 C0 O0
+ 86. der Pfeffer: W0 C0 O0
+ 87. der Orangensaft: W0 C0 O0
+ 88. die Birne: W0 C0 O0
+ 89. die Olive: W0 C0 O0
+ 90. das Kaffeehaus: W0 C0 O0
+ 91. der Biergarten: W0 C0 O0
+ 92. die Heizung: W0 C0 O0
+ 93. die Spülmaschine: W0 C0 O0
+ 94. das Handtuch: W0 C0 O0
+ 95. die Garage: W0 C0 O0
+ 96. der Spielplatz: W0 C0 O0
+ 97. der Turm: W0 C0 O0
+ 98. die Altstadt: W0 C0 O0
+ 99. die Landschaft: W0 C0 O0
+100. das Gepäck: W0 C0 O0
+101. das Paket: W0 C0 O0
+KẾT QUẢ {"so_tu": 101, "W": 10, "W_tu_do": 10, "C": 16, "O": 0, "it_nhat_mot_tu_do": 19, "openverse_bi_chan": false}
