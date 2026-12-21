@@ -125,24 +125,36 @@ def tim_wikidata(tu: dict) -> list[dict]:
     return ra
 
 
+# Lượt 2 (người dùng 21/12 chọn chỉ Wikimedia, chỉ ảnh không cần ghi tên): ưu tiên ảnh gốc Unsplash, Pexels trên Commons
+# (CC0 thời đó) và ảnh gắn CC0 (P275=Q6938433), rồi mới tới tìm thường lọc CC0/phạm vi công cộng.
+CACH_TIM = ('{q} insource:"unsplash.com" filetype:bitmap', '{q} insource:"pexels.com" filetype:bitmap',
+            '{q} filetype:bitmap haswbstatement:P275=Q6938433', '"{q}" filetype:bitmap')
+
+
 def tim_commons(tu: dict) -> list[dict]:
-    ra = []
-    for q in nghia(tu["en"])[:2]:
-        kq = lay(COMMONS, {"action": "query", "generator": "search", "gsrnamespace": 6, "gsrlimit": 40,
-                           "gsrsearch": f'"{q}" filetype:bitmap', "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata",
+    ra, da_co = [], set()
+    q = nghia(tu["en"])[0] if nghia(tu["en"]) else tu["en"]
+    for cach in CACH_TIM:
+        kq = lay(COMMONS, {"action": "query", "generator": "search", "gsrnamespace": 6, "gsrlimit": 15,
+                           "gsrsearch": cach.format(q=q), "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata",
                            "iiurlwidth": 480, "format": "json", "formatversion": 2})
         trang = sorted(kq.get("query", {}).get("pages", []), key=lambda p: p.get("index", 0))
+        so = 0
         for tr in trang:
             ii = (tr.get("imageinfo") or [None])[0]
-            if not ii or not la_anh_chup(tr["title"], ii.get("mime")) or ii.get("width", 0) < 800:
+            if not ii or tr["title"] in da_co or not la_anh_chup(tr["title"], ii.get("mime")) or ii.get("width", 0) < 800:
                 continue
             u = ung_vien_commons(tr["title"], ii, "C")
             if u["ghi_ten"] or not u["giay_phep"].lower().startswith(("cc0", "public domain", "pd")):
                 continue
             ra.append(u)
-            if len(ra) >= 2:
-                return ra
-        time.sleep(0.3)
+            da_co.add(tr["title"])
+            so += 1
+            if so >= 1 or len(ra) >= 4:
+                break
+        if len(ra) >= 4:
+            break
+        time.sleep(0.2)
     return ra
 
 
@@ -207,9 +219,9 @@ def main() -> None:
     dem = {"W": 0, "W_tu_do": 0, "C": 0, "O": 0, "it_nhat_mot_tu_do": 0}
     for stt, tu in enumerate(mau, 1):
         tu["stt"] = stt
-        w = tim_wikidata(tu)
+        w = [u for u in tim_wikidata(tu) if not u["ghi_ten"]]
         c = tim_commons(tu)
-        o = tim_openverse(tu)
+        o = []
         tu["ung_vien"] = []
         for nhom in (w, c, o):
             for j, u in enumerate(nhom, 1):

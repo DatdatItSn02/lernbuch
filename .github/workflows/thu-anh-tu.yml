@@ -1,6 +1,6 @@
 name: thu-anh-tu
 
-# Đợt 14 của giao diện L, bước thử: tìm ảnh chụp thật miễn phí (Wikidata, Wikimedia Commons, Openverse) cho 120 thẻ từ mẫu
+# Đợt 14 của giao diện L, bước thử: tìm ảnh chụp thật miễn phí (lượt 2: chỉ Wikimedia, chỉ ảnh không cần ghi tên) cho 120 thẻ từ mẫu
 # (tools/anh-tu/mau.json). Chỉ đọc nguồn ảnh, không đụng web thật. Kết quả ghi vào nhánh ci-results, thư mục anh-tu-thu/.
 on:
   push:
