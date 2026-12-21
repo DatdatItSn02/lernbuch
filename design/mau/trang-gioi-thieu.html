@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernbuch: trang giới thiệu mới (bản xem thử, đợt 15)</title>
+<!--
+  Bản mẫu cho docs/viec-giao-dien-l-dot-15.md. Mở thẳng file này từ kho (ảnh và phông lấy theo đường dẫn tương đối).
+  Dữ liệu trong bản mẫu là dữ liệu thử: ảnh "hôm nay" là bìa k04, ba từ và tên chương K03 đến K12 do bản mẫu đặt;
+  trang thật lấy ảnh của ngày, từ của ảnh, tên chương và các con số từ database.
+-->
+<style>
+/*FONT*/
+@font-face{font-family:'Wix Madefor Text';font-weight:400;font-display:swap;src:url(../../node_modules/@fontsource/wix-madefor-text/files/wix-madefor-text-vietnamese-400-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Wix Madefor Text';font-weight:400;font-display:swap;src:url(../../node_modules/@fontsource/wix-madefor-text/files/wix-madefor-text-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Wix Madefor Text';font-weight:600;font-display:swap;src:url(../../node_modules/@fontsource/wix-madefor-text/files/wix-madefor-text-vietnamese-600-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Wix Madefor Text';font-weight:600;font-display:swap;src:url(../../node_modules/@fontsource/wix-madefor-text/files/wix-madefor-text-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Wix Madefor Display';font-weight:700;font-display:swap;src:url(../../node_modules/@fontsource/wix-madefor-display/files/wix-madefor-display-vietnamese-700-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Wix Madefor Display';font-weight:700;font-display:swap;src:url(../../node_modules/@fontsource/wix-madefor-display/files/wix-madefor-display-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Wix Madefor Display';font-weight:800;font-display:swap;src:url(../../node_modules/@fontsource/wix-madefor-display/files/wix-madefor-display-vietnamese-800-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Wix Madefor Display';font-weight:800;font-display:swap;src:url(../../node_modules/@fontsource/wix-madefor-display/files/wix-madefor-display-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/*/FONT*/
+
+/* Màu, bo góc, bóng: chép từ design/tokens.css (giao diện L, bản sáng). Trang thật dùng lớp Tailwind sẵn có. */
+:root{
+  --paper:oklch(97.5% 0.008 75);--sheet:oklch(99.5% 0.003 75);--sunken:oklch(94.5% 0.012 75);--line:oklch(89% 0.012 75);
+  --ink:oklch(22% 0.022 268);--ink-2:oklch(42% 0.02 265);
+  --tim:oklch(27% 0.045 268);--tim-strong:oklch(19% 0.035 268);--tim-tint:oklch(93% 0.05 70);--on-tim:oklch(97.5% 0.008 75);
+  --nhan:oklch(80% 0.12 62);--nhan-strong:oklch(75% 0.13 60);--on-nhan:oklch(22% 0.022 268);
+  --box:oklch(22% 0.022 268);--on-box:oklch(96% 0.008 75);--on-box-2:oklch(82% 0.018 268);--box-line:oklch(36% 0.025 268);
+  --focus:oklch(52% 0.16 255);--der:oklch(47% 0.15 255);--die:oklch(48% 0.19 350);--das:oklch(48% 0.1 165);
+  --r-sm:6px;--r-md:12px;--r-lg:20px;
+  --shadow-sheet:0 1px 2px oklch(22% 0.022 268 / .06),0 12px 28px -18px oklch(22% 0.022 268 / .35);
+  --shadow-raised:0 2px 6px oklch(22% 0.022 268 / .10),0 18px 40px -16px oklch(22% 0.022 268 / .40);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --text:'Wix Madefor Text','Be Vietnam Pro',system-ui,sans-serif;--display:'Wix Madefor Display','Be Vietnam Pro',system-ui,sans-serif;
+  --le:clamp(20px,5vw,32px);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font:400 1rem/1.55 var(--text);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--tim-tint);color:var(--ink)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);text-wrap:balance}
+[lang=de]{hyphens:manual}
+.an{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.khung{width:100%;max-width:1120px;margin-inline:auto;padding-inline:var(--le)}
+
+/* Nút: như trang hiện tại */
+.nut{display:inline-flex;align-items:center;min-height:48px;padding-inline:24px;border-radius:var(--r-md);font-weight:600;text-decoration:none;transition:background-color .2s,transform .12s}
+.nut:active{transform:translateY(1px)}
+.nut-chinh{background:var(--nhan);color:var(--on-nhan)}.nut-chinh:hover{background:var(--nhan-strong)}
+.nut-phu{border:1px solid color-mix(in oklch,var(--on-box) 70%,transparent);color:var(--on-box);padding-inline:20px}.nut-phu:hover{background:color-mix(in oklch,var(--on-box) 10%,transparent)}
+
+/* 1. Đầu trang: ảnh của ngày phủ kín, câu hỏi, câu trả lời tiếng Đức là chữ lớn nhất */
+.dau{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:min(100svh,56rem);background:var(--box);color:var(--on-box);overflow:hidden}
+.dau>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 62%;animation:lui 1.8s var(--ease) both}
+.dau::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--box) 8%,color-mix(in oklch,var(--box) 86%,transparent) 36%,color-mix(in oklch,var(--box) 34%,transparent) 62%,transparent 86%)}
+@keyframes lui{from{transform:scale(1.08)}to{transform:none}}
+.thanh{position:absolute;inset:16px 16px auto;display:flex;align-items:center;gap:16px;min-height:64px;padding-inline:16px;border-radius:var(--r-lg);background:var(--paper);color:var(--ink);box-shadow:var(--shadow-raised)}
+.logo{display:flex;align-items:center;gap:8px;font:800 1.25rem/1 var(--display);letter-spacing:-.02em}
+.logo img{width:28px;height:28px;border-radius:var(--r-sm)}
+.logo small{font:600 .875rem var(--text);color:var(--ink-2);letter-spacing:0}
+@media (max-width:359px){.logo small{display:none}}
+.thanh nav{margin-left:auto;display:flex;align-items:center;gap:4px}
+.thanh nav a{display:none;align-items:center;min-height:44px;padding-inline:12px;border-radius:var(--r-md);font-size:.875rem;font-weight:600;text-decoration:none}
+.thanh nav a:hover{background:var(--sunken)}
+.thanh nav a.vao{display:inline-flex;white-space:nowrap;background:var(--tim);color:var(--on-tim);padding-inline:16px}.thanh nav a.vao:hover{background:var(--tim-strong)}
+.dau-chu{padding-block:128px clamp(28px,6vh,56px)}
+.dau h1{font-size:clamp(1.25rem,2.2vw,1.625rem);font-weight:700;line-height:1.25;letter-spacing:-.01em}
+.tra{margin-top:10px;min-height:calc(clamp(2.4rem,9.6vw,5.5rem) * 2.06 + 2.4rem)}
+.dap{font:800 clamp(2.4rem,9.6vw,5.5rem)/1.03 var(--display);letter-spacing:-.035em;color:var(--nhan);text-wrap:balance}
+.dap .tro{display:inline-block;width:.06em;height:.82em;margin-left:.06em;background:currentColor;vertical-align:-.06em;animation:nhay 1s steps(1) infinite}
+@keyframes nhay{50%{opacity:0}}
+.nghia{margin-top:10px;font-size:1.125rem;color:var(--on-box-2)}
+.dau .gioi{margin-top:4px;max-width:34rem;font-size:1.125rem;line-height:1.45}
+.dau .hang-nut{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px}
+.len{animation:len .7s var(--ease) both}.len:nth-child(2){animation-delay:.08s}.len:nth-child(3){animation-delay:.16s}.len:nth-child(4){animation-delay:.24s}.len:nth-child(5){animation-delay:.32s}
+@keyframes len{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* Khoảng cách giữa các khối */
+.khoi{padding-block:clamp(56px,9vw,104px)}
+.khoi h2{font-size:clamp(1.75rem,4.4vw,2.75rem);font-weight:800;line-height:1.1;letter-spacing:-.03em}
+.khoi .dan{margin-top:14px;max-width:36rem;font-size:1.125rem;color:var(--ink-2)}
+
+/* 2. Ba từ trong ảnh hôm nay: thẻ lật thật */
+.tu{display:grid;grid-template-areas:'chu' 'the' 'nhip';gap:24px}
+.tu-chu{grid-area:chu}.day-the{grid-area:the}.nhip{grid-area:nhip}
+.day-the{display:flex;gap:14px;margin-inline:calc(var(--le) * -1);padding:4px var(--le) 18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.day-the::-webkit-scrollbar{display:none}
+.the{position:relative;display:block;flex:0 0 min(66vw,240px);scroll-snap-align:center;perspective:1000px;cursor:pointer;border-radius:var(--r-lg)}
+.the:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:3px}
+.the-trong{position:relative;display:block;width:100%;transform-style:preserve-3d;transition:transform .6s var(--ease)}
+.the:has(input:checked) .the-trong{transform:rotateY(180deg)}
+.mat{display:flex;flex-direction:column;border-radius:var(--r-lg);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--sheet);box-shadow:var(--shadow-sheet);border:1px solid var(--line)}
+.mat-truoc .can{aspect-ratio:1/1;background-image:var(--anh);background-size:310%;background-repeat:no-repeat;background-color:#c8af92}
+.mat-truoc .chu{display:flex;flex-direction:column;min-height:6.6rem;padding:14px 16px 16px}
+.mat-truoc b{display:block;font:800 1.375rem/1.15 var(--display);letter-spacing:-.02em}
+.mat-truoc .mt{font-weight:800}.der{color:var(--der)}.die{color:var(--die)}.das{color:var(--das)}
+.mat-truoc small{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:6px;font-size:.875rem;color:var(--ink-2)}
+.mat-truoc small svg{width:15px;height:15px}
+.mat-sau{position:absolute;inset:0;transform:rotateY(180deg);justify-content:center;padding:20px;background:var(--tim-tint);border-color:transparent}
+.mat-sau span{font-size:1rem;color:var(--ink-2)}
+.mat-sau strong{margin-top:6px;font:800 1.75rem/1.15 var(--display);letter-spacing:-.02em}
+.the:hover .the-trong{translate:0 -4px}.the-trong{transition:transform .6s var(--ease),translate .25s var(--ease)}
+.nhip{max-width:30rem}
+.nhip ol{position:relative;display:flex;list-style:none;padding:0;margin-top:14px;font-size:.875rem;color:var(--ink-2)}
+.nhip ol::before{content:'';position:absolute;left:5px;right:5px;top:5px;height:2px;background:var(--line)}
+.nhip li{position:relative;padding-top:20px}
+.nhip li::before{content:'';position:absolute;left:0;top:0;width:12px;height:12px;border-radius:3px;background:var(--line);transition:background-color .4s}
+.nhip li:nth-child(1){width:20%}.nhip li:nth-child(2){width:26%}.nhip li:nth-child(3){width:30%}.nhip li:nth-child(4){flex:1;text-align:right}.nhip li:nth-child(4)::before{left:auto;right:0}
+.tu:has(input:checked) .nhip li::before{background:var(--nhan)}
+.tu:has(input:checked) .nhip li:nth-child(2)::before{transition-delay:.25s}.tu:has(input:checked) .nhip li:nth-child(3)::before{transition-delay:.5s}.tu:has(input:checked) .nhip li:nth-child(4)::before{transition-delay:.75s}
+
+/* 3. Lộ trình: khối tối, dải ảnh 12 chương A1, sáu chặng */
+.lo{background:var(--box);color:var(--on-box)}
+.lo .dan{color:var(--on-box-2)}
+.lo-dau{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.mui{display:none;gap:8px}
+.mui button{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--r-md);border:1px solid var(--box-line);background:none;color:var(--on-box);cursor:pointer;transition:background-color .2s}
+.mui button:hover{background:color-mix(in oklch,var(--on-box) 10%,transparent)}
+.mui svg{width:20px;height:20px}
+.dai{display:flex;gap:12px;margin-top:32px;padding:0 var(--le) 4px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--le);scrollbar-width:none}
+.dai::-webkit-scrollbar{display:none}
+.dai li{position:relative;flex:0 0 clamp(150px,42vw,212px);aspect-ratio:3/4;list-style:none;border-radius:var(--r-lg);overflow:hidden;scroll-snap-align:start;background:var(--box-line)}
+.dai img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.dai li:hover img{transform:scale(1.05)}
+.dai li::after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(to top,oklch(16% 0.02 268 / .92),transparent)}
+.dai .ten{position:absolute;z-index:1;left:14px;right:14px;bottom:13px;color:oklch(96% 0.008 75)}
+.dai .ten small{display:block;font-size:.875rem;font-weight:600;opacity:.85;font-variant-numeric:tabular-nums}
+.dai .ten b{display:block;font:700 1.125rem/1.2 var(--display);letter-spacing:-.01em}
+.dai .day{position:absolute;z-index:1;left:12px;top:12px;padding:5px 10px;border-radius:var(--r-sm);background:var(--nhan);color:var(--on-nhan);font-size:.875rem;font-weight:600}
+.chang{position:relative;display:grid;gap:0;margin-top:clamp(36px,6vw,56px);padding:0;list-style:none}
+.chang li{position:relative;display:grid;grid-template-columns:44px 1fr;align-items:baseline;column-gap:6px;padding-bottom:18px}
+.chang li::before{content:'';position:absolute;left:5px;top:11px;width:12px;height:12px;border-radius:3px;background:var(--box-line)}
+.chang li::after{content:'';position:absolute;left:10px;top:23px;bottom:-11px;width:2px;background:var(--box-line)}
+.chang li:last-child{padding-bottom:0}.chang li:last-child::after{display:none}
+.chang li:first-child::before{background:var(--nhan)}
+.chang b{grid-column:2;font:800 1.25rem/1.3 var(--display)}
+.chang span{grid-column:2;color:var(--on-box-2);font-size:1rem}
+.lo .xep{margin-top:28px;color:var(--on-box-2);font-size:1rem}
+
+/* 4. Kỹ năng: lưới ô ảnh lệch cỡ */
+.luoi{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:32px;padding:0;list-style:none}
+.luoi li{position:relative;min-height:150px;border-radius:var(--r-lg);overflow:hidden;background:var(--sunken)}
+.luoi li:first-child,.luoi li:last-child{grid-column:span 2;min-height:190px}
+.luoi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.luoi li:hover img{transform:scale(1.04)}
+.luoi li::after{content:'';position:absolute;inset:30% 0 0;background:linear-gradient(to top,oklch(16% 0.02 268 / .9),transparent)}
+.luoi .ten{position:absolute;z-index:1;left:16px;right:16px;bottom:14px;color:oklch(96% 0.008 75)}
+.luoi .ten b{display:block;font:800 1.375rem/1.15 var(--display);letter-spacing:-.02em}
+.luoi .ten span{font-size:.875rem;opacity:.9;font-variant-numeric:tabular-nums}
+
+/* 5. Ba điều nhỏ: chỉ chữ */
+.dieu{margin-top:8px;padding:0;list-style:none;border-top:1px solid var(--line)}
+.dieu li{display:grid;gap:4px;padding-block:20px;border-bottom:1px solid var(--line)}
+.dieu b{font:700 clamp(1.25rem,3vw,1.625rem)/1.25 var(--display);letter-spacing:-.015em}
+.dieu span{color:var(--ink-2)}
+
+/* 6. Kết: ảnh đỉnh núi, một nút */
+.ket{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(26rem,70vh,38rem);background:#a6a296;color:var(--on-box);overflow:hidden}
+.ket img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:52% 55%}
+.ket::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--box) 4%,color-mix(in oklch,var(--box) 70%,transparent) 40%,transparent 78%)}
+.ket .khung{padding-block:clamp(32px,6vw,56px)}
+.ket h2{font-size:clamp(2rem,6vw,3.5rem);font-weight:800;line-height:1.05;letter-spacing:-.03em}
+.ket p{margin-top:12px;max-width:32rem;font-size:1.125rem}
+.ket .nut{margin-top:24px}
+
+footer{padding-block:28px 32px;font-size:.875rem;color:var(--ink-2)}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 16px}
+footer a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px;text-decoration:none}
+footer a:hover{color:var(--tim);text-decoration:underline}
+footer a[aria-current]{color:var(--ink);font-weight:600;text-decoration:underline}
+
+@media (min-width:768px){
+  .thanh{inset:24px 32px auto;padding-inline:20px}.thanh nav a{display:inline-flex}
+  .tra{min-height:calc(clamp(2.4rem,9.6vw,5.5rem) * 1.03 + 3.4rem)}
+  .tu{grid-template-areas:'chu the' 'nhip the';grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto;column-gap:clamp(32px,5vw,72px);row-gap:28px}
+  .tu-chu{align-self:end}.nhip{align-self:start}
+  .day-the{margin:0;padding:28px 0 44px;overflow:visible;justify-content:flex-end;align-items:flex-start}
+  .the{flex:1 1 0;max-width:232px}
+  .the:nth-child(2){margin-top:40px}.the:nth-child(3){margin-top:-24px}
+  .mui{display:flex}
+  .dai{padding-inline:max(var(--le),calc((100vw - 1120px)/2 + var(--le)));scroll-padding-inline:max(var(--le),calc((100vw - 1120px)/2 + var(--le)))}
+  .chang{grid-template-columns:repeat(6,1fr)}
+  .chang li{display:block;padding:30px 16px 0 0}
+  .chang li::before{left:0;top:0}
+  .chang li::after{left:12px;right:0;top:5px;bottom:auto;width:auto;height:2px}
+  .chang b,.chang span{display:block}
+  .luoi{grid-template-columns:repeat(6,1fr);grid-auto-rows:170px;gap:12px}
+  .luoi li,.luoi li:last-child{grid-column:span 2;min-height:0}
+  .luoi li:first-child{grid-column:span 3;grid-row:span 2}
+  .luoi li:nth-child(2),.luoi li:nth-child(3){grid-column:span 3}
+  .luoi li:first-child .ten b{font-size:2rem}
+  .dieu li{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:baseline;gap:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .dau>img,.len{animation:none}.dap .tro{display:none}
+  .the-trong{transition:none}.dai img,.luoi img{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="dau">
+  <img src="../../public/anh/bia/k04-1200.jpg" alt="" fetchpriority="high">
+  <div class="thanh">
+    <p class="logo"><img src="../../public/logo/dau.svg" alt="">Lernbuch <small>Beta</small></p>
+    <nav aria-label="Điều hướng chính">
+      <a href="#">Xem ngữ pháp tiếng Đức</a>
+      <a href="#">Bảng giá Lernbuch</a>
+      <a class="vao" href="#">Xem thử ngay</a>
+    </nav>
+  </div>
+  <div class="khung dau-chu">
+    <h1 class="len">Sáng mai ở Đức, bạn sẽ nói gì?</h1>
+    <!-- Trình đọc màn hình đọc danh sách ẩn; dòng chạy chữ là trang trí -->
+    <div class="tra len" aria-hidden="true">
+      <p class="dap" lang="de"><span id="dap">Guten Morgen!</span><i class="tro"></i></p>
+      <p class="nghia" id="nghia">Chào buổi sáng!</p>
+    </div>
+    <ul class="an">
+      <li><span lang="de">Guten Morgen!</span> Chào buổi sáng!</li>
+      <li><span lang="de">Ein Brötchen, bitte.</span> Cho tôi một ổ bánh mì nhỏ.</li>
+      <li><span lang="de">Wo ist der Bahnhof?</span> Nhà ga ở đâu?</li>
+      <li><span lang="de">Ich komme aus Vietnam.</span> Tôi đến từ Việt Nam.</li>
+    </ul>
+    <p class="gioi len">Lộ trình tiếng Đức từ A1 đến C2. Mỗi ngày một bài ngắn, từ đã học tự quay lại đúng lúc bạn sắp quên.</p>
+    <div class="hang-nut len">
+      <a class="nut nut-chinh" href="#">Xem thử ngay</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="khoi khung tu" aria-labelledby="h-tu">
+    <div class="tu-chu">
+      <h2 id="h-tu">Ba từ trong tấm ảnh hôm nay</h2>
+      <p class="dan">Chạm vào thẻ để lật. Lernbuch có 16.064 thẻ như thế.</p>
+    </div>
+    <div class="nhip">
+      <p>Từ bạn vừa lật sẽ tự quay lại, mỗi lần một thưa hơn.</p>
+      <ol><li>hôm nay</li><li>ngày mai</li><li>vài ngày sau</li><li>vài tuần sau</li></ol>
+    </div>
+    <div class="day-the" style="--anh:url(../../public/anh/bia/k04-1200.jpg)">
+      <label class="the"><input type="checkbox" class="an">
+        <span class="the-trong">
+          <span class="mat mat-truoc"><span class="can" style="background-position:44% 70%"></span><span class="chu"><b lang="de"><span class="mt die">die</span> Zimtschnecke</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Chạm để xem nghĩa</small></span></span>
+          <span class="mat mat-sau"><span lang="de">die Zimtschnecke</span><strong>bánh cuộn quế</strong></span>
+        </span>
+      </label>
+      <label class="the"><input type="checkbox" class="an">
+        <span class="the-trong">
+          <span class="mat mat-truoc"><span class="can" style="background-position:96% 74%"></span><span class="chu"><b lang="de"><span class="mt der">der</span> Teller</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Chạm để xem nghĩa</small></span></span>
+          <span class="mat mat-sau"><span lang="de">der Teller</span><strong>cái đĩa</strong></span>
+        </span>
+      </label>
+      <label class="the"><input type="checkbox" class="an">
+        <span class="the-trong">
+          <span class="mat mat-truoc"><span class="can" style="background-position:8% 98%"></span><span class="chu"><b lang="de"><span class="mt der">der</span> Tisch</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Chạm để xem nghĩa</small></span></span>
+          <span class="mat mat-sau"><span lang="de">der Tisch</span><strong>cái bàn</strong></span>
+        </span>
+      </label>
+    </div>
+  </section>
+
+  <section class="khoi lo" aria-labelledby="h-lo">
+    <div class="khung lo-dau">
+      <div>
+        <h2 id="h-lo">72 chương, từ <span lang="de">„Hallo!“</span> tới C2</h2>
+        <p class="dan">Mỗi chương là một chuyện đời thường: chào hỏi, gia đình, bữa sáng, đi làm.</p>
+      </div>
+      <div class="mui">
+        <button type="button" aria-label="Chương trước" data-cuon="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button>
+        <button type="button" aria-label="Chương sau" data-cuon="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <ul class="dai" id="dai" aria-label="12 chương của chặng A1">
+      <li><img src="../../public/anh/bia/k01-600.jpg" alt="" loading="lazy"><span class="day">Bắt đầu ở đây</span><span class="ten"><small>K01</small><b lang="de">Hallo!</b></span></li>
+      <li><img src="../../public/anh/bia/k02-600.jpg" alt="" loading="lazy"><span class="ten"><small>K02</small><b lang="de">Familie</b></span></li>
+      <li><img src="../../public/anh/bia/k03-600.jpg" alt="" loading="lazy"><span class="ten"><small>K03</small><b lang="de">Im Büro</b></span></li>
+      <li><img src="../../public/anh/bia/k04-600.jpg" alt="" loading="lazy"><span class="ten"><small>K04</small><b lang="de">Essen und Trinken</b></span></li>
+      <li><img src="../../public/anh/bia/k05-600.jpg" alt="" loading="lazy"><span class="ten"><small>K05</small><b lang="de">Mein Tag</b></span></li>
+      <li><img src="../../public/anh/bia/k06-600.jpg" alt="" loading="lazy"><span class="ten"><small>K06</small><b lang="de">Freunde</b></span></li>
+      <li><img src="../../public/anh/bia/k07-600.jpg" alt="" loading="lazy"><span class="ten"><small>K07</small><b lang="de">Wohnen</b></span></li>
+      <li><img src="../../public/anh/bia/k08-600.jpg" alt="" loading="lazy"><span class="ten"><small>K08</small><b lang="de">In der Stadt</b></span></li>
+      <li><img src="../../public/anh/bia/k09-600.jpg" alt="" loading="lazy"><span class="ten"><small>K09</small><b lang="de">Kleidung</b></span></li>
+      <li><img src="../../public/anh/bia/k10-600.jpg" alt="" loading="lazy"><span class="ten"><small>K10</small><b lang="de">Sport</b></span></li>
+      <li><img src="../../public/anh/bia/k11-600.jpg" alt="" loading="lazy"><span class="ten"><small>K11</small><b lang="de">Urlaub</b></span></li>
+      <li><img src="../../public/anh/bia/k12-600.jpg" alt="" loading="lazy"><span class="ten"><small>K12</small><b lang="de">Beruf</b></span></li>
+    </ul>
+    <div class="khung">
+      <ol class="chang" aria-label="Sáu chặng">
+        <li><b>A1</b><span>chào hỏi, gọi món</span></li>
+        <li><b>A2</b><span>kể chuyện hằng ngày</span></li>
+        <li><b>B1</b><span>đi làm, đi học nghề</span></li>
+        <li><b>B2</b><span>tranh luận, viết thư dài</span></li>
+        <li><b>C1</b><span>học đại học</span></li>
+        <li><b>C2</b><span>đọc, nghe gần như mọi thứ</span></li>
+      </ol>
+      <p class="xep">Mỗi chặng 12 chương. Chưa biết mình đang ở chặng nào? Trong app có bài xếp trình độ.</p>
+    </div>
+  </section>
+
+  <section class="khoi khung" aria-labelledby="h-kn">
+    <h2 id="h-kn">Nghe, đọc, viết, nói ở cùng một chỗ</h2>
+    <ul class="luoi">
+      <li><img src="../../public/anh/bia/lt-nghe-1200.jpg" alt="" loading="lazy" style="object-position:55% 55%"><span class="ten"><b>Nghe</b><span>288 bài, chép chính tả từng câu</span></span></li>
+      <li><img src="../../public/anh/bia/lt-ngu-phap-600.jpg" alt="" loading="lazy"><span class="ten"><b>Ngữ pháp</b><span>216 bài</span></span></li>
+      <li><img src="../../public/anh/bia/lt-bai-tap-600.jpg" alt="" loading="lazy"><span class="ten"><b>Bài tập</b><span>13.479 câu, máy chấm ngay</span></span></li>
+      <li><img src="../../public/anh/bia/lt-doc-600.jpg" alt="" loading="lazy"><span class="ten"><b>Đọc</b><span>100 bài</span></span></li>
+      <li><img src="../../public/anh/bia/lt-viet-600.jpg" alt="" loading="lazy"><span class="ten"><b>Viết</b><span>97 đề</span></span></li>
+      <li><img src="../../public/anh/bia/lt-noi-600.jpg" alt="" loading="lazy" style="object-position:50% 30%"><span class="ten"><b>Nói</b><span>7.000 câu đọc theo</span></span></li>
+    </ul>
+  </section>
+
+  <section class="khung" aria-label="Tiện khi học" style="padding-bottom:clamp(56px,9vw,104px)">
+    <ul class="dieu">
+      <li><b>Mất mạng vẫn học được.</b><span>Tiến độ tự gửi khi có mạng lại.</span></li>
+      <li><b>Cài lên điện thoại như một app.</b><span>Mở từ màn hình chính, không cần cửa hàng ứng dụng.</span></li>
+      <li><b>Tiếng Việt hoặc English.</b><span>Bản sáng, bản tối; đổi trong Cài đặt bất cứ lúc nào.</span></li>
+    </ul>
+  </section>
+
+  <section class="ket" aria-labelledby="h-ket">
+    <img src="../../public/anh/bia/xong-1200.jpg" alt="" loading="lazy">
+    <div class="khung">
+      <h2 id="h-ket">Chương đầu tiên: <span lang="de">„Hallo!“</span></h2>
+      <p>Bản beta: miễn phí, mở đủ chức năng. Tiến độ của bạn được giữ.</p>
+      <a class="nut nut-chinh" href="#">Xem thử ngay</a>
+    </div>
+  </section>
+</main>
+
+<footer class="khung">
+  <nav aria-label="Ngôn ngữ"><a href="#">English</a><a href="#" aria-current="true">Tiếng Việt</a></nav>
+  <nav aria-label="Pháp lý"><a href="#">Bảng giá Lernbuch</a><a href="#">Điều khoản</a><a href="#">Quyền riêng tư</a></nav>
+  <p style="margin-top:8px">Bản xem thử</p>
+</footer>
+
+<script>
+(() => {
+  const giam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. Câu trả lời tiếng Đức gõ ra từng chữ, đổi câu sau vài giây. Giảm chuyển động: đứng yên ở câu đầu.
+  const cau = [
+    ['Guten Morgen!', 'Chào buổi sáng!'],
+    ['Ein Brötchen, bitte.', 'Cho tôi một ổ bánh mì nhỏ.'],
+    ['Wo ist der Bahnhof?', 'Nhà ga ở đâu?'],
+    ['Ich komme aus Vietnam.', 'Tôi đến từ Việt Nam.'],
+  ];
+  const dap = document.getElementById('dap');
+  const nghia = document.getElementById('nghia');
+  if (!giam && !new URLSearchParams(location.search).has('dung')) {
+    let i = 0, n = cau[0][0].length, xoa = true;
+    const buoc = () => {
+      const [de, vi] = cau[i];
+      if (xoa) {
+        n--;
+        if (n <= 0) { xoa = false; i = (i + 1) % cau.length; nghia.textContent = cau[i][1]; }
+      } else {
+        n++;
+        if (n >= cau[i][0].length) { xoa = true; dap.textContent = cau[i][0]; return setTimeout(buoc, 2600); }
+      }
+      dap.textContent = cau[i][0].slice(0, Math.max(n, 0));
+      setTimeout(buoc, xoa ? 28 : 62);
+    };
+    setTimeout(buoc, 2600);
+  }
+
+  // 2. Thẻ lật bằng CSS (ô chọn ẩn trong nhãn), không cần script
+
+  // 3. Hai nút cuộn dải chương
+  const dai = document.getElementById('dai');
+  document.querySelectorAll('[data-cuon]').forEach((b) => b.addEventListener('click', () => {
+    dai.scrollBy({ left: Number(b.dataset.cuon) * dai.clientWidth * 0.8, behavior: giam ? 'auto' : 'smooth' });
+  }));
+})();
+</script>
+</body>
+</html>
