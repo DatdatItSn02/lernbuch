@@ -1,0 +1,842 @@
+[
+ {
+  "id": "vocab.00158.1",
+  "level": "A1",
+  "de": "der Lehrer",
+  "lemma": "Lehrer",
+  "en": "teacher"
+ },
+ {
+  "id": "vocab.00171.1",
+  "level": "A1",
+  "de": "die Firma",
+  "lemma": "Firma",
+  "en": "company"
+ },
+ {
+  "id": "vocab.00931.1",
+  "level": "A1",
+  "de": "der Schnee",
+  "lemma": "Schnee",
+  "en": "snow"
+ },
+ {
+  "id": "vocab_extra.00026.1",
+  "level": "A1",
+  "de": "das Computerspiel",
+  "lemma": "Computerspiel",
+  "en": "computer game"
+ },
+ {
+  "id": "vocab.00168.1",
+  "level": "A1",
+  "de": "der Friseur",
+  "lemma": "Friseur",
+  "en": "hairdresser"
+ },
+ {
+  "id": "vocab.00472.1",
+  "level": "A1",
+  "de": "der Monat",
+  "lemma": "Monat",
+  "en": "month"
+ },
+ {
+  "id": "vocab.00474.1",
+  "level": "A1",
+  "de": "der Kalender",
+  "lemma": "Kalender",
+  "en": "calendar"
+ },
+ {
+  "id": "vocab.00283.1",
+  "level": "A1",
+  "de": "das Gemüse",
+  "lemma": "Gemüse",
+  "en": "vegetables"
+ },
+ {
+  "id": "vocab.00161.2",
+  "level": "A1",
+  "de": "die Ärztin",
+  "lemma": "Ärztin",
+  "en": "doctor"
+ },
+ {
+  "id": "vocab.00374.1",
+  "level": "A1",
+  "de": "der Nachtisch",
+  "lemma": "Nachtisch",
+  "en": "dessert"
+ },
+ {
+  "id": "vocab.00524.1",
+  "level": "A1",
+  "de": "der Fußball",
+  "lemma": "Fußball",
+  "en": "football, soccer"
+ },
+ {
+  "id": "vocab.01041.1",
+  "level": "A1",
+  "de": "der Bäcker",
+  "lemma": "Bäcker",
+  "en": "baker"
+ },
+ {
+  "id": "vocab.01086.1",
+  "level": "A1",
+  "de": "der Kindergarten",
+  "lemma": "Kindergarten",
+  "en": "kindergarten"
+ },
+ {
+  "id": "vocab.00408.1",
+  "level": "A1",
+  "de": "der Freitag",
+  "lemma": "Freitag",
+  "en": "Friday"
+ },
+ {
+  "id": "vocab.00226.1",
+  "level": "A1",
+  "de": "die Tastatur",
+  "lemma": "Tastatur",
+  "en": "keyboard"
+ },
+ {
+  "id": "vocab.00301.1",
+  "level": "A1",
+  "de": "das Hähnchen",
+  "lemma": "Hähnchen",
+  "en": "chicken"
+ },
+ {
+  "id": "vocab.01063.1",
+  "level": "A1",
+  "de": "die Lektion",
+  "lemma": "Lektion",
+  "en": "lesson, unit"
+ },
+ {
+  "id": "vocab.00909.1",
+  "level": "A1",
+  "de": "der Krankenwagen",
+  "lemma": "Krankenwagen",
+  "en": "ambulance"
+ },
+ {
+  "id": "vocab.00120.1",
+  "level": "A1",
+  "de": "die Straße",
+  "lemma": "Straße",
+  "en": "street"
+ },
+ {
+  "id": "vocab.00828.1",
+  "level": "A1",
+  "de": "der Preis",
+  "lemma": "Preis",
+  "en": "price"
+ },
+ {
+  "id": "vocab.02098.1",
+  "level": "A2",
+  "de": "das Bürgeramt",
+  "lemma": "Bürgeramt",
+  "en": "citizens' office"
+ },
+ {
+  "id": "vocab.01676.1",
+  "level": "A2",
+  "de": "die Sommerferien",
+  "lemma": "Sommerferien",
+  "en": "summer holidays"
+ },
+ {
+  "id": "vocab.01507.1",
+  "level": "A2",
+  "de": "die Gewerkschaft",
+  "lemma": "Gewerkschaft",
+  "en": "trade union"
+ },
+ {
+  "id": "vocab.01270.1",
+  "level": "A2",
+  "de": "das WLAN",
+  "lemma": "WLAN",
+  "en": "Wi-Fi"
+ },
+ {
+  "id": "vocab.01495.1",
+  "level": "A2",
+  "de": "das Gehalt",
+  "lemma": "Gehalt",
+  "en": "salary (monthly)"
+ },
+ {
+  "id": "vocab.01979.1",
+  "level": "A2",
+  "de": "das Navi",
+  "lemma": "Navi",
+  "en": "satnav"
+ },
+ {
+  "id": "vocab.01506.1",
+  "level": "A2",
+  "de": "die Pflicht",
+  "lemma": "Pflicht",
+  "en": "duty"
+ },
+ {
+  "id": "vocab_extra.00114.1",
+  "level": "A2",
+  "de": "die Zahl",
+  "lemma": "Zahl",
+  "en": "number, figure"
+ },
+ {
+  "id": "vocab.01946.1",
+  "level": "A2",
+  "de": "die Versandkosten",
+  "lemma": "Versandkosten",
+  "en": "shipping costs"
+ },
+ {
+  "id": "vocab.02119.1",
+  "level": "A2",
+  "de": "die Übersetzung",
+  "lemma": "Übersetzung",
+  "en": "translation"
+ },
+ {
+  "id": "vocab.01452.1",
+  "level": "A2",
+  "de": "der Bewerber",
+  "lemma": "Bewerber",
+  "en": "applicant"
+ },
+ {
+  "id": "vocab.02124.1",
+  "level": "A2",
+  "de": "das Geschlecht",
+  "lemma": "Geschlecht",
+  "en": "sex, gender"
+ },
+ {
+  "id": "vocab.01596.1",
+  "level": "A2",
+  "de": "der Verband",
+  "lemma": "Verband",
+  "en": "bandage"
+ },
+ {
+  "id": "vocab_extra.00109.1",
+  "level": "A2",
+  "de": "das Heimatland",
+  "lemma": "Heimatland",
+  "en": "home country"
+ },
+ {
+  "id": "vocab.01604.1",
+  "level": "A2",
+  "de": "die Halsschmerzen",
+  "lemma": "Halsschmerzen",
+  "en": "sore throat"
+ },
+ {
+  "id": "vocab.01128.1",
+  "level": "A2",
+  "de": "der Umzug",
+  "lemma": "Umzug",
+  "en": "move (to a new home)"
+ },
+ {
+  "id": "vocab_extra.00087.1",
+  "level": "A2",
+  "de": "der Anruf",
+  "lemma": "Anruf",
+  "en": "(phone) call"
+ },
+ {
+  "id": "vocab.01194.1",
+  "level": "A2",
+  "de": "das Schild",
+  "lemma": "Schild",
+  "en": "sign"
+ },
+ {
+  "id": "vocab.01752.1",
+  "level": "A2",
+  "de": "das Paar",
+  "lemma": "Paar",
+  "en": "couple"
+ },
+ {
+  "id": "vocab.01471.1",
+  "level": "A2",
+  "de": "der Chef",
+  "lemma": "Chef",
+  "en": "boss"
+ },
+ {
+  "id": "vocab.02329.1",
+  "level": "B1",
+  "de": "die Tiefgarage",
+  "lemma": "Tiefgarage",
+  "en": "underground garage"
+ },
+ {
+  "id": "vocab.03216.1",
+  "level": "B1",
+  "de": "die Hauptaussage",
+  "lemma": "Hauptaussage",
+  "en": "main message"
+ },
+ {
+  "id": "vocab.02573.1",
+  "level": "B1",
+  "de": "die Einwegflasche",
+  "lemma": "Einwegflasche",
+  "en": "single-use bottle"
+ },
+ {
+  "id": "vocab.02722.1",
+  "level": "B1",
+  "de": "der Ablauf",
+  "lemma": "Ablauf",
+  "en": "order of events, schedule"
+ },
+ {
+  "id": "vocab_extra.00155.1",
+  "level": "B1",
+  "de": "das Pech",
+  "lemma": "Pech",
+  "en": "bad luck"
+ },
+ {
+  "id": "vocab.03200.1",
+  "level": "B1",
+  "de": "das Kindergeld",
+  "lemma": "Kindergeld",
+  "en": "child benefit"
+ },
+ {
+  "id": "vocab.02476.1",
+  "level": "B1",
+  "de": "die Buchhandlung",
+  "lemma": "Buchhandlung",
+  "en": "bookshop"
+ },
+ {
+  "id": "vocab.03152.1",
+  "level": "B1",
+  "de": "die Demokratie",
+  "lemma": "Demokratie",
+  "en": "democracy"
+ },
+ {
+  "id": "vocab.03240.1",
+  "level": "B1",
+  "de": "der Satz",
+  "lemma": "Satz",
+  "en": "sentence"
+ },
+ {
+  "id": "vocab.02693.1",
+  "level": "B1",
+  "de": "die Kleiderspende",
+  "lemma": "Kleiderspende",
+  "en": "donation of clothes"
+ },
+ {
+  "id": "vocab.02470.1",
+  "level": "B1",
+  "de": "die Tätigkeit",
+  "lemma": "Tätigkeit",
+  "en": "activity, duties"
+ },
+ {
+  "id": "vocab.02383.1",
+  "level": "B1",
+  "de": "die Journalistin",
+  "lemma": "Journalistin",
+  "en": "(female) journalist"
+ },
+ {
+  "id": "vocab.02345.1",
+  "level": "B1",
+  "de": "der Respekt",
+  "lemma": "Respekt",
+  "en": "respect"
+ },
+ {
+  "id": "vocab.03000.1",
+  "level": "B1",
+  "de": "der Ladenschluss",
+  "lemma": "Ladenschluss",
+  "en": "closing time of shops"
+ },
+ {
+  "id": "vocab.02925.1",
+  "level": "B1",
+  "de": "die Reiseroute",
+  "lemma": "Reiseroute",
+  "en": "route, itinerary"
+ },
+ {
+  "id": "vocab_extra.00202.1",
+  "level": "B1",
+  "de": "das Werk",
+  "lemma": "Werk",
+  "en": "factory, plant; work"
+ },
+ {
+  "id": "vocab.02641.1",
+  "level": "B1",
+  "de": "der Komfort",
+  "lemma": "Komfort",
+  "en": "comfort"
+ },
+ {
+  "id": "vocab.02819.1",
+  "level": "B1",
+  "de": "der Gesundheitstag",
+  "lemma": "Gesundheitstag",
+  "en": "health day (at work)"
+ },
+ {
+  "id": "vocab.02658.1",
+  "level": "B1",
+  "de": "das Schach",
+  "lemma": "Schach",
+  "en": "chess"
+ },
+ {
+  "id": "vocab.03204.1",
+  "level": "B1",
+  "de": "das Diagramm",
+  "lemma": "Diagramm",
+  "en": "diagram, chart"
+ },
+ {
+  "id": "vocab.04126.1",
+  "level": "B2",
+  "de": "die Bücherei",
+  "lemma": "Bücherei",
+  "en": "(public) library"
+ },
+ {
+  "id": "vocab.03864.1",
+  "level": "B2",
+  "de": "die Patenschaft",
+  "lemma": "Patenschaft",
+  "en": "sponsorship, godparenthood"
+ },
+ {
+  "id": "vocab.04217.1",
+  "level": "B2",
+  "de": "der Wahlkreis",
+  "lemma": "Wahlkreis",
+  "en": "constituency"
+ },
+ {
+  "id": "vocab.04421.1",
+  "level": "B2",
+  "de": "die Partnerschaft",
+  "lemma": "Partnerschaft",
+  "en": "partnership"
+ },
+ {
+  "id": "vocab.04516.1",
+  "level": "B2",
+  "de": "das Feedback",
+  "lemma": "Feedback",
+  "en": "feedback"
+ },
+ {
+  "id": "vocab_extra.00385.1",
+  "level": "B2",
+  "de": "der Rand",
+  "lemma": "Rand",
+  "en": "edge"
+ },
+ {
+  "id": "vocab.03855.1",
+  "level": "B2",
+  "de": "die Begegnung",
+  "lemma": "Begegnung",
+  "en": "meeting, encounter"
+ },
+ {
+  "id": "vocab.04534.1",
+  "level": "B2",
+  "de": "der Lesestil",
+  "lemma": "Lesestil",
+  "en": "reading style"
+ },
+ {
+  "id": "vocab.04388.1",
+  "level": "B2",
+  "de": "der Balken",
+  "lemma": "Balken",
+  "en": "bar"
+ },
+ {
+  "id": "vocab.03626.1",
+  "level": "B2",
+  "de": "die Nutzungsbedingungen",
+  "lemma": "Nutzungsbedingungen",
+  "en": "terms of use"
+ },
+ {
+  "id": "vocab.03461.1",
+  "level": "B2",
+  "de": "die Einigung",
+  "lemma": "Einigung",
+  "en": "agreement"
+ },
+ {
+  "id": "vocab.03573.1",
+  "level": "B2",
+  "de": "die Desinformation",
+  "lemma": "Desinformation",
+  "en": "disinformation"
+ },
+ {
+  "id": "vocab.04494.1",
+  "level": "B2",
+  "de": "die Mimik",
+  "lemma": "Mimik",
+  "en": "facial expression"
+ },
+ {
+  "id": "vocab.04106.1",
+  "level": "B2",
+  "de": "die Kurzgeschichte",
+  "lemma": "Kurzgeschichte",
+  "en": "short story"
+ },
+ {
+  "id": "vocab.03531.1",
+  "level": "B2",
+  "de": "die Nachrichtenagentur",
+  "lemma": "Nachrichtenagentur",
+  "en": "news agency"
+ },
+ {
+  "id": "vocab.03527.1",
+  "level": "B2",
+  "de": "der Widerspruch",
+  "lemma": "Widerspruch",
+  "en": "objection"
+ },
+ {
+  "id": "vocab.04594.1",
+  "level": "B2",
+  "de": "das Handout",
+  "lemma": "Handout",
+  "en": "handout"
+ },
+ {
+  "id": "vocab.03930.1",
+  "level": "B2",
+  "de": "die Ladesäule",
+  "lemma": "Ladesäule",
+  "en": "charging point"
+ },
+ {
+  "id": "vocab.04556.1",
+  "level": "B2",
+  "de": "die Einschränkung",
+  "lemma": "Einschränkung",
+  "en": "restriction, qualification"
+ },
+ {
+  "id": "vocab.03744.1",
+  "level": "B2",
+  "de": "der Dünger",
+  "lemma": "Dünger",
+  "en": "fertiliser"
+ },
+ {
+  "id": "vocab.05180.1",
+  "level": "C1",
+  "de": "die Tilgung",
+  "lemma": "Tilgung",
+  "en": "repayment"
+ },
+ {
+  "id": "vocab.04800.1",
+  "level": "C1",
+  "de": "der Ekel",
+  "lemma": "Ekel",
+  "en": "disgust"
+ },
+ {
+  "id": "vocab.05478.1",
+  "level": "C1",
+  "de": "der Untersuchungsgegenstand",
+  "lemma": "Untersuchungsgegenstand",
+  "en": "object of study"
+ },
+ {
+  "id": "vocab.04912.1",
+  "level": "C1",
+  "de": "der Anwalt",
+  "lemma": "Anwalt",
+  "en": "lawyer"
+ },
+ {
+  "id": "vocab.05368.1",
+  "level": "C1",
+  "de": "das Assistenzsystem",
+  "lemma": "Assistenzsystem",
+  "en": "assistance system"
+ },
+ {
+  "id": "vocab.04865.1",
+  "level": "C1",
+  "de": "die Beratungsstelle",
+  "lemma": "Beratungsstelle",
+  "en": "advice centre"
+ },
+ {
+  "id": "vocab.06128.1",
+  "level": "C1",
+  "de": "die Kenntnisprüfung",
+  "lemma": "Kenntnisprüfung",
+  "en": "knowledge examination"
+ },
+ {
+  "id": "vocab.05408.1",
+  "level": "C1",
+  "de": "der Fachbegriff",
+  "lemma": "Fachbegriff",
+  "en": "technical term"
+ },
+ {
+  "id": "vocab.05658.1",
+  "level": "C1",
+  "de": "die Verkürzung",
+  "lemma": "Verkürzung",
+  "en": "shortening, oversimplification"
+ },
+ {
+  "id": "vocab.05846.1",
+  "level": "C1",
+  "de": "die Komposition",
+  "lemma": "Komposition",
+  "en": "composition"
+ },
+ {
+  "id": "vocab.05527.1",
+  "level": "C1",
+  "de": "die Erwerbsbevölkerung",
+  "lemma": "Erwerbsbevölkerung",
+  "en": "working-age population"
+ },
+ {
+  "id": "vocab.05047.1",
+  "level": "C1",
+  "de": "der Gegenvorschlag",
+  "lemma": "Gegenvorschlag",
+  "en": "counter-proposal"
+ },
+ {
+  "id": "vocab_extra.00612.1",
+  "level": "C1",
+  "de": "der Puls",
+  "lemma": "Puls",
+  "en": "pulse"
+ },
+ {
+  "id": "vocab.05245.1",
+  "level": "C1",
+  "de": "der Energiepreis",
+  "lemma": "Energiepreis",
+  "en": "energy price"
+ },
+ {
+  "id": "vocab.04657.1",
+  "level": "C1",
+  "de": "die Zeitverschwendung",
+  "lemma": "Zeitverschwendung",
+  "en": "waste of time"
+ },
+ {
+  "id": "vocab.05242.1",
+  "level": "C1",
+  "de": "der Engpass",
+  "lemma": "Engpass",
+  "en": "bottleneck, shortage"
+ },
+ {
+  "id": "vocab.05074.1",
+  "level": "C1",
+  "de": "die Zielvereinbarung",
+  "lemma": "Zielvereinbarung",
+  "en": "agreed targets"
+ },
+ {
+  "id": "vocab.05473.1",
+  "level": "C1",
+  "de": "der Fachtext",
+  "lemma": "Fachtext",
+  "en": "specialist text"
+ },
+ {
+  "id": "vocab.05039.1",
+  "level": "C1",
+  "de": "der Handlungsspielraum",
+  "lemma": "Handlungsspielraum",
+  "en": "scope for action"
+ },
+ {
+  "id": "vocab.05184.1",
+  "level": "C1",
+  "de": "das Wertpapier",
+  "lemma": "Wertpapier",
+  "en": "security (share, bond)"
+ },
+ {
+  "id": "vocab.06737.1",
+  "level": "C2",
+  "de": "der Schulträger",
+  "lemma": "Schulträger",
+  "en": "school authority (owner)"
+ },
+ {
+  "id": "vocab.06352.1",
+  "level": "C2",
+  "de": "der Kunstraub",
+  "lemma": "Kunstraub",
+  "en": "art theft"
+ },
+ {
+  "id": "vocab.06468.1",
+  "level": "C2",
+  "de": "der Reisemangel",
+  "lemma": "Reisemangel",
+  "en": "travel defect"
+ },
+ {
+  "id": "vocab.07348.1",
+  "level": "C2",
+  "de": "die Konversion",
+  "lemma": "Konversion",
+  "en": "conversion (change of word class without an ending)"
+ },
+ {
+  "id": "vocab.07189.1",
+  "level": "C2",
+  "de": "die Entwicklungskosten",
+  "lemma": "Entwicklungskosten",
+  "en": "development costs"
+ },
+ {
+  "id": "vocab.06506.1",
+  "level": "C2",
+  "de": "der Dauerstress",
+  "lemma": "Dauerstress",
+  "en": "constant stress"
+ },
+ {
+  "id": "vocab.06384.1",
+  "level": "C2",
+  "de": "der Übernachtungsgast",
+  "lemma": "Übernachtungsgast",
+  "en": "overnight guest"
+ },
+ {
+  "id": "vocab_extra.00754.1",
+  "level": "C2",
+  "de": "die Korruption",
+  "lemma": "Korruption",
+  "en": "corruption"
+ },
+ {
+  "id": "vocab.06382.1",
+  "level": "C2",
+  "de": "die Saison",
+  "lemma": "Saison",
+  "en": "season"
+ },
+ {
+  "id": "vocab.07125.1",
+  "level": "C2",
+  "de": "die Reproduzierbarkeit",
+  "lemma": "Reproduzierbarkeit",
+  "en": "reproducibility"
+ },
+ {
+  "id": "vocab.06784.1",
+  "level": "C2",
+  "de": "die Dürreperiode",
+  "lemma": "Dürreperiode",
+  "en": "period of drought"
+ },
+ {
+  "id": "vocab.06351.1",
+  "level": "C2",
+  "de": "das Auktionshaus",
+  "lemma": "Auktionshaus",
+  "en": "auction house"
+ },
+ {
+  "id": "vocab.06573.1",
+  "level": "C2",
+  "de": "der Lebensstandard",
+  "lemma": "Lebensstandard",
+  "en": "standard of living"
+ },
+ {
+  "id": "vocab_extra.00757.1",
+  "level": "C2",
+  "de": "das Gefängnis",
+  "lemma": "Gefängnis",
+  "en": "prison"
+ },
+ {
+  "id": "vocab.06731.1",
+  "level": "C2",
+  "de": "die Differenzierung",
+  "lemma": "Differenzierung",
+  "en": "differentiation"
+ },
+ {
+  "id": "vocab.06918.1",
+  "level": "C2",
+  "de": "das Lohndumping",
+  "lemma": "Lohndumping",
+  "en": "wage dumping"
+ },
+ {
+  "id": "vocab.06777.1",
+  "level": "C2",
+  "de": "die Schifffahrt",
+  "lemma": "Schifffahrt",
+  "en": "shipping"
+ },
+ {
+  "id": "vocab.06750.1",
+  "level": "C2",
+  "de": "der Wasserhaushalt",
+  "lemma": "Wasserhaushalt",
+  "en": "water balance"
+ },
+ {
+  "id": "vocab.07183.1",
+  "level": "C2",
+  "de": "der Pionier",
+  "lemma": "Pionier",
+  "en": "pioneer"
+ },
+ {
+  "id": "vocab.07380.1",
+  "level": "C2",
+  "de": "das Korpus",
+  "lemma": "Korpus",
+  "en": "corpus"
+ }
+]
