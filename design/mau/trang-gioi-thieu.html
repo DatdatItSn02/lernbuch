@@ -49,26 +49,36 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance}
 .khung{width:100%;max-width:1120px;margin-inline:auto;padding-inline:var(--le)}
 
 /* Nút: như trang hiện tại */
-.nut{display:inline-flex;align-items:center;min-height:48px;padding-inline:24px;border-radius:var(--r-md);font-weight:600;text-decoration:none;transition:background-color .2s,transform .12s}
+.nut{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding-inline:24px;border-radius:var(--r-md);font-weight:600;text-decoration:none;transition:background-color .25s,translate .25s var(--ease),box-shadow .25s var(--ease),transform .12s}
+.nut svg{width:18px;height:18px;transition:translate .3s var(--ease)}
 .nut:active{transform:translateY(1px)}
 .nut-chinh{background:var(--nhan);color:var(--on-nhan)}.nut-chinh:hover{background:var(--nhan-strong)}
 .nut-phu{border:1px solid color-mix(in oklch,var(--on-box) 70%,transparent);color:var(--on-box);padding-inline:20px}.nut-phu:hover{background:color-mix(in oklch,var(--on-box) 10%,transparent)}
 
 /* 1. Đầu trang: ảnh của ngày phủ kín, câu hỏi, câu trả lời tiếng Đức là chữ lớn nhất */
 .dau{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:min(100svh,56rem);background:var(--box);color:var(--on-box);overflow:hidden}
-.dau>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 62%;animation:lui 1.8s var(--ease) both}
-.dau::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--box) 8%,color-mix(in oklch,var(--box) 86%,transparent) 36%,color-mix(in oklch,var(--box) 34%,transparent) 62%,transparent 86%)}
+.dau>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 62%;animation:lui 1.8s var(--ease) both;translate:0 calc(var(--cuon,0) * .3px);will-change:translate}
+.dau::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,color-mix(in oklch,var(--box) 46%,transparent),transparent 24%),linear-gradient(to top,var(--box) 8%,color-mix(in oklch,var(--box) 86%,transparent) 36%,color-mix(in oklch,var(--box) 34%,transparent) 62%,transparent 86%)}
 @keyframes lui{from{transform:scale(1.08)}to{transform:none}}
-.thanh{position:absolute;inset:16px 16px auto;display:flex;align-items:center;gap:16px;min-height:64px;padding-inline:16px;border-radius:var(--r-lg);background:var(--paper);color:var(--ink);box-shadow:var(--shadow-raised)}
+/* Thanh trên: ở đầu trang nằm thẳng trên ảnh (không nền); cuộn xuống thì thành thanh nổi nền ngà, cao 56px */
+.dau-thanh{position:absolute;inset:0 0 auto;z-index:30;padding:10px var(--le) 0;transition:padding .4s var(--ease)}
+.js .dau-thanh{position:fixed}
+.thanh{display:flex;align-items:center;gap:16px;max-width:calc(1120px - 2 * var(--le));min-height:56px;margin-inline:auto;border-radius:var(--r-lg);color:var(--on-box);transition:background-color .4s var(--ease),box-shadow .4s var(--ease),padding .4s var(--ease),max-width .4s var(--ease),color .25s}
+[data-cuon] .dau-thanh{padding-inline:calc(var(--le) - 14px)}
+[data-cuon] .thanh{max-width:calc(1120px - 2 * var(--le) + 28px);padding-inline:14px 6px;background:var(--paper);color:var(--ink);box-shadow:var(--shadow-raised)}
 .logo{display:flex;align-items:center;gap:8px;font:800 1.25rem/1 var(--display);letter-spacing:-.02em}
 .logo img{width:28px;height:28px;border-radius:var(--r-sm)}
-.logo small{font:600 .875rem var(--text);color:var(--ink-2);letter-spacing:0}
+.logo small{font:600 .875rem var(--text);opacity:.72;letter-spacing:0}
 @media (max-width:359px){.logo small{display:none}}
 .thanh nav{margin-left:auto;display:flex;align-items:center;gap:4px}
-.thanh nav a{display:none;align-items:center;min-height:44px;padding-inline:12px;border-radius:var(--r-md);font-size:.875rem;font-weight:600;text-decoration:none}
-.thanh nav a:hover{background:var(--sunken)}
-.thanh nav a.vao{display:inline-flex;white-space:nowrap;background:var(--tim);color:var(--on-tim);padding-inline:16px}.thanh nav a.vao:hover{background:var(--tim-strong)}
-.dau-chu{padding-block:128px clamp(28px,6vh,56px)}
+.thanh nav a{position:relative;display:none;align-items:center;min-height:44px;padding-inline:12px;font-size:.875rem;font-weight:600;text-decoration:none}
+.thanh nav a:not(.vao)::after{content:'';position:absolute;left:12px;right:12px;bottom:9px;height:2px;border-radius:1px;background:currentColor;scale:0 1;transform-origin:left;transition:scale .35s var(--ease)}
+.thanh nav a.vao{display:inline-flex;white-space:nowrap;margin-left:8px;padding-inline:16px;border-radius:var(--r-md);border:1px solid color-mix(in oklch,var(--on-box) 70%,transparent);transition:background-color .25s,border-color .25s,color .25s}
+[data-cuon] .thanh nav a.vao{background:var(--tim);border-color:var(--tim);color:var(--on-tim)}
+.dau-chu{position:relative;padding-block:128px clamp(28px,6vh,56px);opacity:clamp(0,calc(1 - var(--cuon,0) / 560),1);translate:0 calc(var(--cuon,0) * -.08px)}
+.xuong{position:absolute;right:var(--le);bottom:clamp(28px,6vh,56px);display:grid;place-items:center;width:48px;height:48px;border-radius:var(--r-md);border:1px solid color-mix(in oklch,var(--on-box) 45%,transparent);color:var(--on-box);transition:background-color .25s,border-color .25s}
+.xuong svg{width:22px;height:22px;animation:nhun 1.8s var(--ease) infinite}
+@keyframes nhun{0%,100%{translate:0 -3px}50%{translate:0 4px}}
 .dau h1{font-size:clamp(1.25rem,2.2vw,1.625rem);font-weight:700;line-height:1.25;letter-spacing:-.01em}
 .tra{margin-top:10px;min-height:calc(clamp(2.4rem,9.6vw,5.5rem) * 2.06 + 2.4rem)}
 .dap{font:800 clamp(2.4rem,9.6vw,5.5rem)/1.03 var(--display);letter-spacing:-.035em;color:var(--nhan);text-wrap:balance}
@@ -90,7 +100,8 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance}
 .tu-chu{grid-area:chu}.day-the{grid-area:the}.nhip{grid-area:nhip}
 .day-the{display:flex;gap:14px;margin-inline:calc(var(--le) * -1);padding:4px var(--le) 18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .day-the::-webkit-scrollbar{display:none}
-.the{position:relative;display:block;flex:0 0 min(66vw,240px);scroll-snap-align:center;perspective:1000px;cursor:pointer;border-radius:var(--r-lg)}
+.the{position:relative;display:block;flex:0 0 min(66vw,240px);scroll-snap-align:center;perspective:1000px;cursor:pointer;border-radius:var(--r-lg);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s var(--ease)}
+.the:active{transform:scale(.98)}
 .the:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:3px}
 .the-trong{position:relative;display:block;width:100%;transform-style:preserve-3d;transition:transform .6s var(--ease)}
 .the:has(input:checked) .the-trong{transform:rotateY(180deg)}
@@ -104,7 +115,8 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance}
 .mat-sau{position:absolute;inset:0;transform:rotateY(180deg);justify-content:center;padding:20px;background:var(--tim-tint);border-color:transparent}
 .mat-sau span{font-size:1rem;color:var(--ink-2)}
 .mat-sau strong{margin-top:6px;font:800 1.75rem/1.15 var(--display);letter-spacing:-.02em}
-.the:hover .the-trong{translate:0 -4px}.the-trong{transition:transform .6s var(--ease),translate .25s var(--ease)}
+.the-trong{transition:transform .6s var(--ease),translate .3s var(--ease)}
+.mat-truoc .can{transition:background-size .6s var(--ease)}.mat-truoc small svg{transition:rotate .5s var(--ease)}
 .nhip{max-width:30rem}
 .nhip ol{position:relative;display:flex;list-style:none;padding:0;margin-top:14px;font-size:.875rem;color:var(--ink-2)}
 .nhip ol::before{content:'';position:absolute;left:5px;right:5px;top:5px;height:2px;background:var(--line)}
@@ -124,17 +136,18 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance}
 .mui svg{width:20px;height:20px}
 .dai{display:flex;gap:12px;margin-top:32px;padding:0 var(--le) 4px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--le);scrollbar-width:none}
 .dai::-webkit-scrollbar{display:none}
-.dai li{position:relative;flex:0 0 clamp(150px,42vw,212px);aspect-ratio:3/4;list-style:none;border-radius:var(--r-lg);overflow:hidden;scroll-snap-align:start;background:var(--box-line)}
+.dai li{transition:opacity .35s;position:relative;flex:0 0 clamp(150px,42vw,212px);aspect-ratio:3/4;list-style:none;border-radius:var(--r-lg);overflow:hidden;scroll-snap-align:start;background:var(--box-line)}
 .dai img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .dai li:hover img{transform:scale(1.05)}
 .dai li::after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(to top,oklch(16% 0.02 268 / .92),transparent)}
-.dai .ten{position:absolute;z-index:1;left:14px;right:14px;bottom:13px;color:oklch(96% 0.008 75)}
-.dai .ten small{display:block;font-size:.875rem;font-weight:600;opacity:.85;font-variant-numeric:tabular-nums}
+.dai .ten{position:absolute;z-index:1;left:14px;right:14px;bottom:13px;color:oklch(96% 0.008 75);transition:translate .35s var(--ease)}
+.dai .ten small{display:block;font-size:.875rem;font-weight:600;opacity:.85;font-variant-numeric:tabular-nums;transition:color .3s,opacity .3s}
 .dai .ten b{display:block;font:700 1.125rem/1.2 var(--display);letter-spacing:-.01em}
 .dai .day{position:absolute;z-index:1;left:12px;top:12px;padding:5px 10px;border-radius:var(--r-sm);background:var(--nhan);color:var(--on-nhan);font-size:.875rem;font-weight:600}
 .chang{position:relative;display:grid;gap:0;margin-top:clamp(36px,6vw,56px);padding:0;list-style:none}
 .chang li{position:relative;display:grid;grid-template-columns:44px 1fr;align-items:baseline;column-gap:6px;padding-bottom:18px}
-.chang li::before{content:'';position:absolute;left:5px;top:11px;width:12px;height:12px;border-radius:3px;background:var(--box-line)}
+.chang li::before{content:'';position:absolute;left:5px;top:11px;width:12px;height:12px;border-radius:3px;background:var(--box-line);transition:background-color .3s}
+.chang b{transition:color .3s}
 .chang li::after{content:'';position:absolute;left:10px;top:23px;bottom:-11px;width:2px;background:var(--box-line)}
 .chang li:last-child{padding-bottom:0}.chang li:last-child::after{display:none}
 .chang li:first-child::before{background:var(--nhan)}
@@ -144,24 +157,25 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance}
 
 /* 4. Kỹ năng: lưới ô ảnh lệch cỡ */
 .luoi{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:32px;padding:0;list-style:none}
-.luoi li{position:relative;min-height:150px;border-radius:var(--r-lg);overflow:hidden;background:var(--sunken)}
+.luoi li{transition:opacity .35s;position:relative;min-height:150px;border-radius:var(--r-lg);overflow:hidden;background:var(--sunken)}
 .luoi li:first-child,.luoi li:last-child{grid-column:span 2;min-height:190px}
 .luoi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .luoi li:hover img{transform:scale(1.04)}
 .luoi li::after{content:'';position:absolute;inset:30% 0 0;background:linear-gradient(to top,oklch(16% 0.02 268 / .9),transparent)}
-.luoi .ten{position:absolute;z-index:1;left:16px;right:16px;bottom:14px;color:oklch(96% 0.008 75)}
+.luoi .ten{position:absolute;z-index:1;left:16px;right:16px;bottom:14px;color:oklch(96% 0.008 75);transition:translate .35s var(--ease)}
+.them{margin-top:20px;color:var(--ink-2)}
 .luoi .ten b{display:block;font:800 1.375rem/1.15 var(--display);letter-spacing:-.02em}
 .luoi .ten span{font-size:.875rem;opacity:.9;font-variant-numeric:tabular-nums}
 
-/* 5. Ba điều nhỏ: chỉ chữ */
-.dieu{margin-top:8px;padding:0;list-style:none;border-top:1px solid var(--line)}
-.dieu li{display:grid;gap:4px;padding-block:20px;border-bottom:1px solid var(--line)}
-.dieu b{font:700 clamp(1.25rem,3vw,1.625rem)/1.25 var(--display);letter-spacing:-.015em}
-.dieu span{color:var(--ink-2)}
+/* 5. Dải câu tiếng Đức: hai hàng chữ lớn trôi ngược chiều nhau theo độ cuộn (trang trí, aria-hidden) */
+.bang{overflow:hidden;padding-block:clamp(8px,2vw,24px) clamp(48px,8vw,96px)}
+.bang p{width:max-content;white-space:nowrap;font:800 clamp(2.25rem,7.2vw,5rem)/1.12 var(--display);letter-spacing:-.03em;translate:calc(var(--d,0) * var(--huong) * 1px) 0;will-change:translate}
+.bang p:nth-child(2){margin-left:-38vw;color:var(--nhan)}
+.bang i{font-style:normal;opacity:.28;margin-inline:.32em}
 
 /* 6. Kết: ảnh đỉnh núi, một nút */
 .ket{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(26rem,70vh,38rem);background:#a6a296;color:var(--on-box);overflow:hidden}
-.ket img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:52% 55%}
+.ket img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:52% 55%;scale:calc(1.16 - var(--vao,1) * .16);will-change:scale}
 .ket::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--box) 4%,color-mix(in oklch,var(--box) 70%,transparent) 40%,transparent 78%)}
 .ket .khung{padding-block:clamp(32px,6vw,56px)}
 .ket h2{font-size:clamp(2rem,6vw,3.5rem);font-weight:800;line-height:1.05;letter-spacing:-.03em}
@@ -175,7 +189,7 @@ footer a:hover{color:var(--tim);text-decoration:underline}
 footer a[aria-current]{color:var(--ink);font-weight:600;text-decoration:underline}
 
 @media (min-width:768px){
-  .thanh{inset:24px 32px auto;padding-inline:20px}.thanh nav a{display:inline-flex}
+  .dau-thanh{padding-top:14px}.thanh nav a{display:inline-flex}
   .tra{min-height:calc(clamp(2.4rem,9.6vw,5.5rem) * 1.03 + 3.4rem)}
   .tu{grid-template-areas:'chu the' 'nhip the';grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto;column-gap:clamp(32px,5vw,72px);row-gap:28px}
   .tu-chu{align-self:end}.nhip{align-self:start}
@@ -194,9 +208,33 @@ footer a[aria-current]{color:var(--ink);font-weight:600;text-decoration:underlin
   .luoi li:first-child{grid-column:span 3;grid-row:span 2}
   .luoi li:nth-child(2),.luoi li:nth-child(3){grid-column:span 3}
   .luoi li:first-child .ten b{font-size:2rem}
-  .dieu li{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:baseline;gap:24px}
+}
+/* Hiện dần khi cuộn tới: chỉ khi script chạy (lớp js); phần tử hiện xong thì script gỡ data-hien */
+.js [data-hien]{opacity:0;translate:0 30px;transition:opacity .9s var(--ease),translate .9s var(--ease);transition-delay:calc(var(--i,0) * 80ms)}
+.js [data-hien].da-hien{opacity:1;translate:none}
+.js .chang li::after{scale:1 0;transform-origin:top;transition:scale .7s var(--ease) calc(var(--i,0) * 140ms + 250ms)}
+.js .chang li.da-hien::after{scale:1}
+@media (min-width:768px){.js .chang li::after{scale:0 1;transform-origin:left}.js .chang li.da-hien::after{scale:1}}
+
+@media (hover:hover){
+  .thanh nav a:not(.vao):hover::after{scale:1}
+  .thanh nav a.vao:hover{background:color-mix(in oklch,var(--on-box) 14%,transparent)}
+  [data-cuon] .thanh nav a.vao:hover{background:var(--tim-strong);border-color:var(--tim-strong)}
+  .nut-chinh:hover{translate:0 -2px;box-shadow:0 14px 28px -14px oklch(62% 0.14 58 / .9)}
+  .nut:hover svg{translate:4px 0}
+  .xuong:hover{background:color-mix(in oklch,var(--on-box) 12%,transparent);border-color:var(--on-box)}
+  .the:hover .the-trong{translate:0 -6px}
+  .the:hover .mat-truoc .can{background-size:340%}
+  .the:hover .mat-truoc small svg{rotate:-180deg}
+  .dai:has(li:hover) li:not(:hover),.luoi:has(li:hover) li:not(:hover){opacity:.62}
+  .dai li:hover .ten,.luoi li:hover .ten{translate:0 -6px}
+  .dai li:hover .ten small{color:var(--nhan);opacity:1}
+  .chang li:hover::before{background:var(--nhan)}.chang li:hover b{color:var(--nhan)}
 }
 @media (prefers-reduced-motion:reduce){
+  .js [data-hien]{opacity:1;translate:none;transition:none}.js .chang li::after{scale:1;transition:none}
+  .dau>img,.dau-chu{translate:none}.dau-chu{opacity:1}.xuong svg{animation:none}.bang p{translate:none}.ket img{scale:1}
+  .the{transform:none}.thanh,.dau-thanh{transition:none}
   html{scroll-behavior:auto}
   .dau>img,.len{animation:none}.dap .tro{display:none}
   .the-trong{transition:none}.dai img,.luoi img{transition:none}
@@ -205,8 +243,7 @@ footer a[aria-current]{color:var(--ink);font-weight:600;text-decoration:underlin
 </head>
 <body>
 
-<header class="dau">
-  <img src="../../public/anh/bia/k04-1200.jpg" alt="" fetchpriority="high">
+<div class="dau-thanh">
   <div class="thanh">
     <p class="logo"><img src="../../public/logo/dau.svg" alt="">Lernbuch <small>Beta</small></p>
     <nav aria-label="Điều hướng chính">
@@ -215,6 +252,10 @@ footer a[aria-current]{color:var(--ink);font-weight:600;text-decoration:underlin
       <a class="vao" href="#">Xem thử ngay</a>
     </nav>
   </div>
+</div>
+
+<header class="dau">
+  <img src="../../public/anh/bia/k04-1200.jpg" alt="" fetchpriority="high">
   <div class="khung dau-chu">
     <h1 class="len">Sáng mai ở Đức, bạn sẽ nói gì?</h1>
     <!-- Trình đọc màn hình đọc danh sách ẩn; dòng chạy chữ là trang trí -->
@@ -230,35 +271,36 @@ footer a[aria-current]{color:var(--ink);font-weight:600;text-decoration:underlin
     </ul>
     <p class="gioi len">Lộ trình tiếng Đức từ A1 đến C2. Mỗi ngày một bài ngắn, từ đã học tự quay lại đúng lúc bạn sắp quên.</p>
     <div class="hang-nut len">
-      <a class="nut nut-chinh" href="#">Xem thử ngay</a>
+      <a class="nut nut-chinh" href="#">Xem thử ngay<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
     </div>
+    <a class="xuong" href="#h-tu" aria-label="Xem tiếp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></a>
   </div>
 </header>
 
 <main>
   <section class="khoi khung tu" aria-labelledby="h-tu">
-    <div class="tu-chu">
+    <div class="tu-chu" data-hien>
       <h2 id="h-tu">Ba từ trong tấm ảnh hôm nay</h2>
-      <p class="dan">Chạm vào thẻ để lật. Lernbuch có 16.064 thẻ như thế.</p>
+      <p class="dan">Chạm vào thẻ để lật. Lernbuch có <span data-dem="16064">16.064</span> thẻ như thế.</p>
     </div>
-    <div class="nhip">
+    <div class="nhip" data-hien style="--i:3">
       <p>Từ bạn vừa lật sẽ tự quay lại, mỗi lần một thưa hơn.</p>
       <ol><li>hôm nay</li><li>ngày mai</li><li>vài ngày sau</li><li>vài tuần sau</li></ol>
     </div>
     <div class="day-the" style="--anh:url(../../public/anh/bia/k04-1200.jpg)">
-      <label class="the"><input type="checkbox" class="an">
+      <label class="the" data-hien style="--i:1"><input type="checkbox" class="an">
         <span class="the-trong">
           <span class="mat mat-truoc"><span class="can" style="background-position:44% 70%"></span><span class="chu"><b lang="de"><span class="mt die">die</span> Zimtschnecke</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Chạm để xem nghĩa</small></span></span>
           <span class="mat mat-sau"><span lang="de">die Zimtschnecke</span><strong>bánh cuộn quế</strong></span>
         </span>
       </label>
-      <label class="the"><input type="checkbox" class="an">
+      <label class="the" data-hien style="--i:2"><input type="checkbox" class="an">
         <span class="the-trong">
           <span class="mat mat-truoc"><span class="can" style="background-position:96% 74%"></span><span class="chu"><b lang="de"><span class="mt der">der</span> Teller</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Chạm để xem nghĩa</small></span></span>
           <span class="mat mat-sau"><span lang="de">der Teller</span><strong>cái đĩa</strong></span>
         </span>
       </label>
-      <label class="the"><input type="checkbox" class="an">
+      <label class="the" data-hien style="--i:3"><input type="checkbox" class="an">
         <span class="the-trong">
           <span class="mat mat-truoc"><span class="can" style="background-position:8% 98%"></span><span class="chu"><b lang="de"><span class="mt der">der</span> Tisch</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Chạm để xem nghĩa</small></span></span>
           <span class="mat mat-sau"><span lang="de">der Tisch</span><strong>cái bàn</strong></span>
@@ -268,69 +310,68 @@ footer a[aria-current]{color:var(--ink);font-weight:600;text-decoration:underlin
   </section>
 
   <section class="khoi lo" aria-labelledby="h-lo">
-    <div class="khung lo-dau">
+    <div class="khung lo-dau" data-hien>
       <div>
         <h2 id="h-lo">72 chương, từ <span lang="de">„Hallo!“</span> tới C2</h2>
         <p class="dan">Mỗi chương là một chuyện đời thường: chào hỏi, gia đình, bữa sáng, đi làm.</p>
       </div>
       <div class="mui">
-        <button type="button" aria-label="Chương trước" data-cuon="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button>
-        <button type="button" aria-label="Chương sau" data-cuon="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+        <button type="button" aria-label="Chương trước" data-cuon-dai="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button>
+        <button type="button" aria-label="Chương sau" data-cuon-dai="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
       </div>
     </div>
     <ul class="dai" id="dai" aria-label="12 chương của chặng A1">
-      <li><img src="../../public/anh/bia/k01-600.jpg" alt="" loading="lazy"><span class="day">Bắt đầu ở đây</span><span class="ten"><small>K01</small><b lang="de">Hallo!</b></span></li>
-      <li><img src="../../public/anh/bia/k02-600.jpg" alt="" loading="lazy"><span class="ten"><small>K02</small><b lang="de">Familie</b></span></li>
-      <li><img src="../../public/anh/bia/k03-600.jpg" alt="" loading="lazy"><span class="ten"><small>K03</small><b lang="de">Im Büro</b></span></li>
-      <li><img src="../../public/anh/bia/k04-600.jpg" alt="" loading="lazy"><span class="ten"><small>K04</small><b lang="de">Essen und Trinken</b></span></li>
-      <li><img src="../../public/anh/bia/k05-600.jpg" alt="" loading="lazy"><span class="ten"><small>K05</small><b lang="de">Mein Tag</b></span></li>
-      <li><img src="../../public/anh/bia/k06-600.jpg" alt="" loading="lazy"><span class="ten"><small>K06</small><b lang="de">Freunde</b></span></li>
-      <li><img src="../../public/anh/bia/k07-600.jpg" alt="" loading="lazy"><span class="ten"><small>K07</small><b lang="de">Wohnen</b></span></li>
-      <li><img src="../../public/anh/bia/k08-600.jpg" alt="" loading="lazy"><span class="ten"><small>K08</small><b lang="de">In der Stadt</b></span></li>
-      <li><img src="../../public/anh/bia/k09-600.jpg" alt="" loading="lazy"><span class="ten"><small>K09</small><b lang="de">Kleidung</b></span></li>
-      <li><img src="../../public/anh/bia/k10-600.jpg" alt="" loading="lazy"><span class="ten"><small>K10</small><b lang="de">Sport</b></span></li>
-      <li><img src="../../public/anh/bia/k11-600.jpg" alt="" loading="lazy"><span class="ten"><small>K11</small><b lang="de">Urlaub</b></span></li>
-      <li><img src="../../public/anh/bia/k12-600.jpg" alt="" loading="lazy"><span class="ten"><small>K12</small><b lang="de">Beruf</b></span></li>
+      <li data-hien style="--i:0"><img src="../../public/anh/bia/k01-600.jpg" alt="" loading="lazy"><span class="day">Bắt đầu ở đây</span><span class="ten"><small>K01</small><b lang="de">Hallo!</b></span></li>
+      <li data-hien style="--i:1"><img src="../../public/anh/bia/k02-600.jpg" alt="" loading="lazy"><span class="ten"><small>K02</small><b lang="de">Familie</b></span></li>
+      <li data-hien style="--i:2"><img src="../../public/anh/bia/k03-600.jpg" alt="" loading="lazy"><span class="ten"><small>K03</small><b lang="de">Im Büro</b></span></li>
+      <li data-hien style="--i:3"><img src="../../public/anh/bia/k04-600.jpg" alt="" loading="lazy"><span class="ten"><small>K04</small><b lang="de">Essen und Trinken</b></span></li>
+      <li data-hien style="--i:4"><img src="../../public/anh/bia/k05-600.jpg" alt="" loading="lazy"><span class="ten"><small>K05</small><b lang="de">Mein Tag</b></span></li>
+      <li data-hien style="--i:5"><img src="../../public/anh/bia/k06-600.jpg" alt="" loading="lazy"><span class="ten"><small>K06</small><b lang="de">Freunde</b></span></li>
+      <li data-hien style="--i:0"><img src="../../public/anh/bia/k07-600.jpg" alt="" loading="lazy"><span class="ten"><small>K07</small><b lang="de">Wohnen</b></span></li>
+      <li data-hien style="--i:0"><img src="../../public/anh/bia/k08-600.jpg" alt="" loading="lazy"><span class="ten"><small>K08</small><b lang="de">In der Stadt</b></span></li>
+      <li data-hien style="--i:0"><img src="../../public/anh/bia/k09-600.jpg" alt="" loading="lazy"><span class="ten"><small>K09</small><b lang="de">Kleidung</b></span></li>
+      <li data-hien style="--i:0"><img src="../../public/anh/bia/k10-600.jpg" alt="" loading="lazy"><span class="ten"><small>K10</small><b lang="de">Sport</b></span></li>
+      <li data-hien style="--i:0"><img src="../../public/anh/bia/k11-600.jpg" alt="" loading="lazy"><span class="ten"><small>K11</small><b lang="de">Urlaub</b></span></li>
+      <li data-hien style="--i:0"><img src="../../public/anh/bia/k12-600.jpg" alt="" loading="lazy"><span class="ten"><small>K12</small><b lang="de">Beruf</b></span></li>
     </ul>
     <div class="khung">
       <ol class="chang" aria-label="Sáu chặng">
-        <li><b>A1</b><span>chào hỏi, gọi món</span></li>
-        <li><b>A2</b><span>kể chuyện hằng ngày</span></li>
-        <li><b>B1</b><span>đi làm, đi học nghề</span></li>
-        <li><b>B2</b><span>tranh luận, viết thư dài</span></li>
-        <li><b>C1</b><span>học đại học</span></li>
-        <li><b>C2</b><span>đọc, nghe gần như mọi thứ</span></li>
+        <li data-hien style="--i:0"><b>A1</b><span>chào hỏi, gọi món</span></li>
+        <li data-hien style="--i:1"><b>A2</b><span>kể chuyện hằng ngày</span></li>
+        <li data-hien style="--i:2"><b>B1</b><span>đi làm, đi học nghề</span></li>
+        <li data-hien style="--i:3"><b>B2</b><span>tranh luận, viết thư dài</span></li>
+        <li data-hien style="--i:4"><b>C1</b><span>học đại học</span></li>
+        <li data-hien style="--i:5"><b>C2</b><span>đọc, nghe gần như mọi thứ</span></li>
       </ol>
-      <p class="xep">Mỗi chặng 12 chương. Chưa biết mình đang ở chặng nào? Trong app có bài xếp trình độ.</p>
+      <p class="xep" data-hien>Mỗi chặng 12 chương. Chưa biết mình đang ở chặng nào? Trong app có bài xếp trình độ.</p>
     </div>
   </section>
 
   <section class="khoi khung" aria-labelledby="h-kn">
-    <h2 id="h-kn">Nghe, đọc, viết, nói ở cùng một chỗ</h2>
+    <h2 id="h-kn" data-hien>Nghe, đọc, viết, nói ở cùng một chỗ</h2>
     <ul class="luoi">
-      <li><img src="../../public/anh/bia/lt-nghe-1200.jpg" alt="" loading="lazy" style="object-position:55% 55%"><span class="ten"><b>Nghe</b><span>288 bài, chép chính tả từng câu</span></span></li>
-      <li><img src="../../public/anh/bia/lt-ngu-phap-600.jpg" alt="" loading="lazy"><span class="ten"><b>Ngữ pháp</b><span>216 bài</span></span></li>
-      <li><img src="../../public/anh/bia/lt-bai-tap-600.jpg" alt="" loading="lazy"><span class="ten"><b>Bài tập</b><span>13.479 câu, máy chấm ngay</span></span></li>
-      <li><img src="../../public/anh/bia/lt-doc-600.jpg" alt="" loading="lazy"><span class="ten"><b>Đọc</b><span>100 bài</span></span></li>
-      <li><img src="../../public/anh/bia/lt-viet-600.jpg" alt="" loading="lazy"><span class="ten"><b>Viết</b><span>97 đề</span></span></li>
-      <li><img src="../../public/anh/bia/lt-noi-600.jpg" alt="" loading="lazy" style="object-position:50% 30%"><span class="ten"><b>Nói</b><span>7.000 câu đọc theo</span></span></li>
+      <li data-hien style="--i:0"><img src="../../public/anh/bia/lt-nghe-1200.jpg" alt="" loading="lazy" style="object-position:55% 55%"><span class="ten"><b>Nghe</b><span><span data-dem="288">288</span> bài, chép chính tả từng câu</span></span></li>
+      <li data-hien style="--i:1"><img src="../../public/anh/bia/lt-ngu-phap-600.jpg" alt="" loading="lazy"><span class="ten"><b>Ngữ pháp</b><span><span data-dem="216">216</span> bài</span></span></li>
+      <li data-hien style="--i:2"><img src="../../public/anh/bia/lt-bai-tap-600.jpg" alt="" loading="lazy"><span class="ten"><b>Bài tập</b><span><span data-dem="13479">13.479</span> câu, máy chấm ngay</span></span></li>
+      <li data-hien style="--i:3"><img src="../../public/anh/bia/lt-doc-600.jpg" alt="" loading="lazy"><span class="ten"><b>Đọc</b><span><span data-dem="100">100</span> bài</span></span></li>
+      <li data-hien style="--i:4"><img src="../../public/anh/bia/lt-viet-600.jpg" alt="" loading="lazy"><span class="ten"><b>Viết</b><span><span data-dem="97">97</span> đề</span></span></li>
+      <li data-hien style="--i:5"><img src="../../public/anh/bia/lt-noi-600.jpg" alt="" loading="lazy" style="object-position:50% 30%"><span class="ten"><b>Nói</b><span><span data-dem="7000">7.000</span> câu đọc theo</span></span></li>
     </ul>
+    <p class="them" data-hien>Mất mạng vẫn học được: tiến độ tự gửi khi có mạng lại.</p>
   </section>
 
-  <section class="khung" aria-label="Tiện khi học" style="padding-bottom:clamp(56px,9vw,104px)">
-    <ul class="dieu">
-      <li><b>Mất mạng vẫn học được.</b><span>Tiến độ tự gửi khi có mạng lại.</span></li>
-      <li><b>Cài lên điện thoại như một app.</b><span>Mở từ màn hình chính, không cần cửa hàng ứng dụng.</span></li>
-      <li><b>Tiếng Việt hoặc English.</b><span>Bản sáng, bản tối; đổi trong Cài đặt bất cứ lúc nào.</span></li>
-    </ul>
-  </section>
+  <!-- Trang trí: trình đọc màn hình bỏ qua -->
+  <div class="bang" aria-hidden="true" lang="de">
+    <p style="--huong:-1">Guten Tag!<i>·</i>Wie geht’s?<i>·</i>Danke schön!<i>·</i>Bis morgen!<i>·</i>Ich lerne Deutsch.<i>·</i>Alles klar!<i>·</i>Guten Appetit!<i>·</i>Guten Tag!<i>·</i>Wie geht’s?<i>·</i>Danke schön!<i>·</i>Bis morgen!<i>·</i>Ich lerne Deutsch.<i>·</i>Alles klar!<i>·</i>Guten Appetit!<i>·</i>Guten Tag!<i>·</i>Wie geht’s?<i>·</i>Danke schön!<i>·</i>Bis morgen!<i>·</i>Ich lerne Deutsch.<i>·</i>Alles klar!<i>·</i>Guten Appetit!</p>
+    <p style="--huong:1">Entschuldigung!<i>·</i>Wie bitte?<i>·</i>Sehr gern!<i>·</i>Viel Erfolg!<i>·</i>Schönen Feierabend!<i>·</i>Bis bald!<i>·</i>Genau!<i>·</i>Entschuldigung!<i>·</i>Wie bitte?<i>·</i>Sehr gern!<i>·</i>Viel Erfolg!<i>·</i>Schönen Feierabend!<i>·</i>Bis bald!<i>·</i>Genau!<i>·</i>Entschuldigung!<i>·</i>Wie bitte?<i>·</i>Sehr gern!<i>·</i>Viel Erfolg!<i>·</i>Schönen Feierabend!<i>·</i>Bis bald!<i>·</i>Genau!</p>
+  </div>
 
   <section class="ket" aria-labelledby="h-ket">
     <img src="../../public/anh/bia/xong-1200.jpg" alt="" loading="lazy">
-    <div class="khung">
+    <div class="khung" data-hien>
       <h2 id="h-ket">Chương đầu tiên: <span lang="de">„Hallo!“</span></h2>
       <p>Bản beta: miễn phí, mở đủ chức năng. Tiến độ của bạn được giữ.</p>
-      <a class="nut nut-chinh" href="#">Xem thử ngay</a>
+      <a class="nut nut-chinh" href="#">Xem thử ngay<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
     </div>
   </section>
 </main>
@@ -343,7 +384,10 @@ footer a[aria-current]{color:var(--ink);font-weight:600;text-decoration:underlin
 
 <script>
 (() => {
+  const goc = document.documentElement;
+  goc.classList.add('js');
   const giam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const dung = new URLSearchParams(location.search).has('dung'); // chỉ để chụp ảnh bản mẫu
 
   // 1. Câu trả lời tiếng Đức gõ ra từng chữ, đổi câu sau vài giây. Giảm chuyển động: đứng yên ở câu đầu.
   const cau = [
@@ -354,10 +398,9 @@ footer a[aria-current]{color:var(--ink);font-weight:600;text-decoration:underlin
   ];
   const dap = document.getElementById('dap');
   const nghia = document.getElementById('nghia');
-  if (!giam && !new URLSearchParams(location.search).has('dung')) {
+  if (!giam && !dung) {
     let i = 0, n = cau[0][0].length, xoa = true;
     const buoc = () => {
-      const [de, vi] = cau[i];
       if (xoa) {
         n--;
         if (n <= 0) { xoa = false; i = (i + 1) % cau.length; nghia.textContent = cau[i][1]; }
@@ -371,12 +414,56 @@ footer a[aria-current]{color:var(--ink);font-weight:600;text-decoration:underlin
     setTimeout(buoc, 2600);
   }
 
-  // 2. Thẻ lật bằng CSS (ô chọn ẩn trong nhãn), không cần script
+  // 2. Cuộn: thanh trên nổi lên sau 24px; ảnh đầu trang trôi chậm; dải chữ Đức trôi ngang; ảnh kết thu dần
+  const dau = document.querySelector('.dau');
+  const bang = document.querySelector('.bang');
+  const ket = document.querySelector('.ket');
+  let cho = false;
+  const cuon = () => {
+    cho = false;
+    const y = scrollY, cao = innerHeight;
+    goc.toggleAttribute('data-cuon', y > 24);
+    if (giam) return;
+    if (y < dau.offsetHeight) dau.style.setProperty('--cuon', y.toFixed(0));
+    const b = bang.getBoundingClientRect();
+    if (b.top < cao && b.bottom > 0) bang.style.setProperty('--d', ((cao - b.top) * 0.32).toFixed(1));
+    const k = ket.getBoundingClientRect();
+    if (k.top < cao && k.bottom > 0) ket.style.setProperty('--vao', Math.min(1, (cao - k.top) / (cao * 0.9)).toFixed(3));
+  };
+  addEventListener('scroll', () => { if (!cho) { cho = true; requestAnimationFrame(cuon); } }, { passive: true });
+  cuon();
 
-  // 3. Hai nút cuộn dải chương
+  // 3. Hiện dần khi cuộn tới; số đếm lên một lần
+  const so = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const dem = (el) => {
+    const den = Number(el.dataset.dem), t0 = performance.now();
+    const ve = (t) => { const p = Math.min(1, (t - t0) / 1100); el.textContent = so(den * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(ve); };
+    requestAnimationFrame(ve);
+  };
+  const xem = new IntersectionObserver((ds) => ds.forEach((d) => {
+    if (!d.isIntersecting) return;
+    const el = d.target; xem.unobserve(el);
+    el.classList.add('da-hien');
+    const i = Number(getComputedStyle(el).getPropertyValue('--i')) || 0;
+    if (!giam) el.querySelectorAll('[data-dem]').forEach((x) => setTimeout(() => dem(x), i * 80));
+    setTimeout(() => el.removeAttribute('data-hien'), 1000 + i * 80);
+  }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  document.querySelectorAll('[data-hien]').forEach((el) => xem.observe(el));
+
+  // 4. Thẻ nghiêng theo chuột (chỉ máy có chuột). Lật thẻ là CSS, không cần script.
+  if (!giam && matchMedia('(hover: hover)').matches) document.querySelectorAll('.the').forEach((t) => {
+    t.addEventListener('pointermove', (e) => {
+      const r = t.getBoundingClientRect();
+      t.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 12).toFixed(1) + 'deg');
+      t.style.setProperty('--rx', (((e.clientY - r.top) / r.height - 0.5) * -10).toFixed(1) + 'deg');
+    });
+    t.addEventListener('pointerleave', () => { t.style.removeProperty('--rx'); t.style.removeProperty('--ry'); });
+  });
+
+  // 5. Hai nút cuộn dải chương
   const dai = document.getElementById('dai');
-  document.querySelectorAll('[data-cuon]').forEach((b) => b.addEventListener('click', () => {
-    dai.scrollBy({ left: Number(b.dataset.cuon) * dai.clientWidth * 0.8, behavior: giam ? 'auto' : 'smooth' });
+  document.querySelectorAll('[data-cuon-dai]').forEach((b) => b.addEventListener('click', () => {
+    dai.scrollBy({ left: Number(b.dataset.cuonDai) * dai.clientWidth * 0.8, behavior: giam ? 'auto' : 'smooth' });
   }));
 })();
 </script>

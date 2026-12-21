@@ -4,9 +4,11 @@ Viết 21/12/2026 (Fable), `main` ở `cfd6bed`. Nhánh `work/giao-dien-l`. Đ�
 
 **Người dùng 21/12 (08:22):** "bạn hãy thiết kế lại nội dung trang giới thiệu khi mới vào website lernbuch cho thật bắt mắt". Ý cũ vẫn giữ (19/12): "Tôi muốn website có nhiều hình ảnh hơn là chữ rối mắt".
 
+**Người dùng 21/12 (08:46), sau khi xem bản mẫu đầu:** "Tôi không thích phần cài lên điện thoại như một app và Tiếng việt hoạc english. Tôi muốn có các hiệu ứng UXUI khi cuộn trang và hover trên trang giới thiệu và thêm các hiệu ứng nào bạn thấy hay và hợp lý. Phần menu đầu trang hãy làm cho nội dung nằm trong tấm hình background và khi cuộn xuống thì mới nổi lên giống hiện tại (chỉnh chiều cao của menu hiện tại ngắn lại chút cho đẹp)." Bản mẫu và file này đã sửa theo (mục 3.1, 3.5, 3.7).
+
 **Bản mẫu chạy được:** `design/mau/trang-gioi-thieu.html` (mở thẳng từ kho; đóng thành một file gửi người xem bằng `python3 design/mau/dong_goi.py <nguồn> <đích>`). Bản mẫu là chuẩn về bố cục, khoảng cách, cỡ chữ, chuyển động. Dữ liệu trong bản mẫu là dữ liệu thử (ảnh "hôm nay" là bìa `k04`, tên chương K03 đến K12 do bản mẫu đặt): trang thật lấy từ database như mục 2.
 
-**Chưa được đưa lên `main`:** người dùng chưa xem bản mẫu lúc viết file này. Chỉ làm khi người dùng giao "Làm đợt 15"; lên `main` khi họ nói đồng ý.
+**Chưa được đưa lên `main`:** người dùng chưa duyệt bản mẫu thứ hai lúc viết file này. Chỉ làm khi người dùng giao "Làm đợt 15"; lên `main` khi họ nói đồng ý.
 
 **Không làm đợt này:** trang giá, trang đăng nhập, trang công khai ngữ pháp; bản tối cho trang chủ (trang chủ hiện chỉ có bản sáng, giữ vậy); ảnh bìa A2 đến C2 (đợt 13).
 
@@ -23,14 +25,14 @@ Viết 21/12/2026 (Fable), `main` ở `cfd6bed`. Nhánh `work/giao-dien-l`. Đ�
 
 Trang kể một chuyện ngắn, mỗi khối một ý, ảnh nhiều hơn chữ:
 
-1. **Đầu trang**: ảnh của ngày phủ kín. Câu hỏi "Sáng mai ở Đức, bạn sẽ nói gì?" giữ làm `h1` nhưng cỡ nhỏ; **câu trả lời tiếng Đức là chữ lớn nhất**, màu `nhan`, tự gõ ra từng chữ rồi đổi câu, kèm nghĩa bên dưới.
+1. **Đầu trang**: ảnh của ngày phủ kín; menu nằm thẳng trên ảnh, cuộn xuống mới thành thanh nổi. Câu hỏi "Sáng mai ở Đức, bạn sẽ nói gì?" giữ làm `h1` nhưng cỡ nhỏ; **câu trả lời tiếng Đức là chữ lớn nhất**, màu `nhan`, tự gõ ra từng chữ rồi đổi câu, kèm nghĩa bên dưới.
 2. **Vài từ trong tấm ảnh hôm nay**: chính các từ của ảnh ngày thành thẻ lật được ngay trên trang. Mặt trước là một góc cận của tấm ảnh quanh vật đó và từ tiếng Đức; lật ra nghĩa. Dưới là dải bốn mốc "hôm nay, ngày mai, vài ngày sau, vài tuần sau" sáng lên sau lần lật đầu.
 3. **Lộ trình** (khối tối): dải ảnh 12 chương A1 cuộn ngang, rồi sáu chặng A1 đến C2.
 4. **Kỹ năng**: lưới ô ảnh lệch cỡ, mỗi ô một tên và một con số thật.
-5. **Ba điều tiện**: ba dòng chữ lớn, không biểu tượng, không thẻ.
+5. **Dải câu tiếng Đức**: hai hàng chữ lớn trôi ngang ngược chiều nhau theo độ cuộn (thay khối ba điều tiện mà người dùng không thích; ý "mất mạng vẫn học được" còn một dòng dưới lưới kỹ năng).
 6. **Kết**: ảnh đỉnh núi, một nút.
 
-Bỏ khỏi trang: danh sách "Có gì trong sổ" và khối ba con số (số chuyển vào khối 2 và khối 4). Giữ nguyên: thanh nổi trên cùng, mọi nhánh nút (đã đăng nhập, xem thử, còn chỗ, đủ chỗ `data-du-cho`), chân trang (đổi tiếng, pháp lý, dòng "Bản …" mà bước deploy dò), canonical, hreflang, `og:*`.
+Bỏ khỏi trang: danh sách "Có gì trong sổ" và khối ba con số (số chuyển vào khối 2 và khối 4). Giữ nguyên: các link và nút của menu, mọi nhánh nút (đã đăng nhập, xem thử, còn chỗ, đủ chỗ `data-du-cho`), chân trang (đổi tiếng, pháp lý, dòng "Bản …" mà bước deploy dò), canonical, hreflang, `og:*`.
 
 ## 2. Dữ liệu (`app/Support/TrangChu.php`)
 
@@ -61,7 +63,13 @@ Cỡ chữ theo thang sẵn có (`text-label`, `text-body`, `text-hand` 1,125rem
 - Câu trả lời: bốn câu cố định (mục 4). Dòng chạy chữ và dòng nghĩa `aria-hidden="true"`; ngay sau có `ul.sr-only` liệt kê đủ bốn câu kèm nghĩa (`lang="de"` cho phần tiếng Đức). Khối giữ chỗ cao bằng hai dòng chữ lớn ở điện thoại, một dòng từ `md` (bản mẫu: `.tra`), để trang không giật khi câu dài xuống dòng.
 - Script (mục 5): gõ 62ms mỗi chữ, dừng 2,6 giây, xoá 28ms mỗi chữ, sang câu kế; nghĩa đổi lúc bắt đầu gõ câu mới. Con trỏ là một vạch nhấp nháy. `prefers-reduced-motion: reduce`: không gõ, không con trỏ, đứng ở câu đầu. Không có script thì cũng đứng ở câu đầu.
 - Chuyển động lúc mở: ảnh thu từ 1,08 về 1 trong 1,8 giây; bốn phần chữ trượt lên lần lượt (dùng `lb-len`, trễ 80ms mỗi phần). Giảm chuyển động: không có cả hai.
-- Thanh nổi: như cũ. Thêm: nút trên thanh `whitespace-nowrap`; chữ "Beta" ẩn dưới 360px (ở 320px nút đang đè lên chữ này).
+- **Menu** (người dùng 21/12): một khối riêng đứng trước `header`, `position: absolute` ở đầu trang, script chạy thì `fixed` (lớp `js` trên `html`). Hai trạng thái, đổi bằng thuộc tính `data-cuon` trên `html` khi `scrollY > 24`:
+  - **Ở đầu trang**: không nền, không bóng; logo, chữ và link màu `on-box` nằm thẳng trên ảnh; mép trái phải thẳng với khung nội dung; nút vào app là nút viền (`border-on-box/70`, không nền). Ảnh có thêm lớp phủ tối nhẹ từ trên xuống (`box` 46% tới trong suốt ở 24%) để chữ menu luôn đọc được.
+  - **Đã cuộn**: thanh nổi nền `bg-paper`, chữ `text-ink`, bo `rounded-lg`, bóng `shadow-raised`, rộng hơn khung 14px mỗi bên; nút vào app nền `bg-tim`. Chuyển trong 400ms `ease-out` (nền, bóng, lề, màu).
+  - Cao 56px (trước là 64px), nút và link vẫn cao 44px. Cách mép trên 10px (từ `md`: 14px).
+  - Link có gạch chân 2px chạy ra từ trái khi rê chuột. Nút vào app `whitespace-nowrap`; chữ "Beta" ẩn dưới 360px.
+  - Không có script: menu đứng yên ở đầu trang, không nền (không nổi theo).
+- Nút chính có mũi tên bên phải. Góc dưới phải của khối chữ có nút vuông 48px viền mảnh, mũi tên xuống nhún nhẹ, `aria-label` "Xem tiếp", nhảy tới khối 2.
 
 ### 3.2 Từ trong tấm ảnh hôm nay
 
@@ -87,13 +95,46 @@ Cỡ chữ theo thang sẵn có (`text-label`, `text-body`, `text-hand` 1,125rem
 - Điện thoại: hai cột, ô đầu và ô cuối (khi số ô lẻ hoặc đủ sáu) rộng hai cột. Từ `md`: lưới 6 cột, hàng cao 170px; ô đầu rộng 3 cột cao 2 hàng, ô hai và ba rộng 3 cột, các ô còn lại chia đều hàng dưới. Đủ sáu ô thì đúng như bản mẫu.
 - Ô: ảnh phủ kín (`lt-*`, ô đầu dùng cỡ 1200 kèm `srcset`), lớp phủ, tên (1,375rem; ô đầu 2rem từ `md`) và một dòng số (mục 4). Ô không phải link.
 
-### 3.5 Ba điều tiện
+### 3.5 Dải câu tiếng Đức
 
-`ul` kẻ ngang `border-line`, ba dòng; mỗi dòng một câu đậm (`clamp(1.25rem, 3vw, 1.625rem)`, phông tiêu đề) và một câu phụ `text-ink-2`; từ `md` hai cột 5:7.
+`div.lb-tc-bang`, `aria-hidden="true"`, `lang="de"`, tràn hai mép. Hai hàng chữ `clamp(2.25rem, 7.2vw, 5rem)`, đậm 800, không xuống dòng: hàng trên màu `ink`, hàng dưới màu `nhan` và bắt đầu lệch trái 38vw. Mỗi hàng là bảy câu (mục 4) lặp ba lần, cách nhau bằng dấu `·` mờ. Script đặt `--d` theo độ cuộn (0,32px cho mỗi px cuộn kể từ lúc dải vào màn hình): hàng trên trôi sang trái, hàng dưới sang phải. Giảm chuyển động hoặc không có script: đứng yên.
+
+Dưới lưới kỹ năng (khối 4) có một dòng `text-ink-2`: "Mất mạng vẫn học được: tiến độ tự gửi khi có mạng lại."
 
 ### 3.6 Kết
 
 Khối ảnh `xong-1200.jpg` cao `clamp(26rem, 70vh, 38rem)`, điểm giữ 52% 55%, lớp phủ từ dưới; `h2`, câu beta (giữ nguyên chữ hiện có), các nút theo cùng nhánh với đầu trang (đủ chỗ thì câu `auth.beta_du_cho` và nút Đăng nhập).
+
+### 3.7 Chuyển động khi cuộn và khi rê chuột (người dùng 21/12)
+
+Mọi thứ dưới đây tắt khi `prefers-reduced-motion: reduce` (nội dung hiện sẵn, không trôi, không nghiêng); hiệu ứng rê chuột chỉ nằm trong `@media (hover: hover)`. Không có script thì nội dung hiện sẵn (kiểu ẩn chờ chỉ áp khi `html` có lớp `js`).
+
+**Khi cuộn**
+
+| Chỗ | Hiệu ứng |
+| --- | --- |
+| Menu | nổi lên sau 24px (mục 3.1) |
+| Ảnh đầu trang | trôi chậm hơn trang: `translate: 0 calc(var(--cuon) * .3px)`; khối chữ mờ dần tới 0 ở 560px và nhích lên 8% |
+| Phần tử có `data-hien` | hiện dần khi vào màn hình: mờ → rõ, trượt lên 30px, 900ms `ease-out`, trễ `--i × 80ms` (thẻ 1 đến 4, 6 ô ảnh đầu của dải chương, sáu chặng, các ô kỹ năng lần lượt). `IntersectionObserver` một lần, ngưỡng 12%, lề dưới 8%. Hiện xong (1 giây) thì gỡ `data-hien` để hiệu ứng rê chuột không bị trễ theo |
+| Sáu chặng | đường nối vẽ ra lần lượt từ A1 tới C2 (`scale` từ 0, mỗi đoạn 700ms, trễ `--i × 140ms`): ngang từ `md`, dọc ở điện thoại |
+| Con số (`data-dem`) | đếm từ 0 lên trong 1,1 giây khi khối chứa nó hiện ra (số thẻ ở khối 2, số ở các ô kỹ năng); viết theo tiếng |
+| Dải câu tiếng Đức | hai hàng trôi ngược chiều theo độ cuộn (mục 3.5) |
+| Ảnh khối kết | thu từ 1,16 về 1 khi khối đi vào màn hình (`--vao` từ 0 tới 1) |
+
+Bộ nghe cuộn dùng `requestAnimationFrame` (một lần mỗi khung), `passive: true`; chỉ đổi biến CSS, không đọc bố cục ngoài `getBoundingClientRect` của hai khối.
+
+**Khi rê chuột**
+
+| Chỗ | Hiệu ứng |
+| --- | --- |
+| Link menu | gạch chân chạy ra từ trái |
+| Nút chính | nhấc lên 2px, có bóng màu mơ, mũi tên nhích phải 4px |
+| Thẻ từ | nghiêng theo vị trí chuột (tối đa 6° ngang, 5° dọc; script đặt `--rx`, `--ry`), nhấc lên 6px, ảnh cận phóng thêm, biểu tượng xoay quay nửa vòng |
+| Ô chương, ô kỹ năng | ảnh phóng 1,05; chữ nhích lên 6px; mã chương đổi màu `nhan`; các ô còn lại mờ xuống 62% (`:has(li:hover)`, không dùng `ul:hover` vì chuột ở khe giữa các ô sẽ làm mờ cả lưới) |
+| Chặng | ô mốc và tên cấp đổi màu `nhan` |
+| Nút mũi tên, nút "Xem tiếp" | nền sáng lên |
+
+Màn chạm: thẻ có `:active` thu 0,98; không hiệu ứng rê.
 
 ## 4. Câu chữ (thêm bản tiếng Anh vào `lang/en.json`; test "mọi chuỗi `__()` có bản tiếng Anh" phải qua)
 
@@ -119,9 +160,10 @@ Khối ảnh `xong-1200.jpg` cao `clamp(26rem, 70vh, 38rem)`, điểm giữ 52% 
 | Xếp trình độ | Chưa biết mình đang ở chặng nào? Trong app có bài xếp trình độ. | Not sure where you stand? The app has a placement test. |
 | Khối 4, `h2` | Nghe, đọc, viết, nói ở cùng một chỗ | Listening, reading, writing and speaking in one place |
 | Ô | Nghe: :n bài, chép chính tả từng câu · Ngữ pháp: :n bài · Bài tập: :n câu, máy chấm ngay · Đọc: :n bài · Viết: :n đề · Nói: :n câu đọc theo | Listening: :n clips, dictation sentence by sentence · Grammar: :n lessons · Exercises: :n questions, marked at once · Reading: :n texts · Writing: :n tasks · Speaking: :n sentences to repeat |
-| Khối 5 | Mất mạng vẫn học được. · Tiến độ tự gửi khi có mạng lại. | Keep learning offline. · Your progress syncs when you are back online. |
-| | Cài lên điện thoại như một app. · Mở từ màn hình chính, không cần cửa hàng ứng dụng. | Install it on your phone like an app. · Open it from the home screen, no app store needed. |
-| | Tiếng Việt hoặc English. · Bản sáng, bản tối; đổi trong Cài đặt bất cứ lúc nào. | Vietnamese or English. · Light or dark; change it in Settings at any time. |
+| Dưới lưới | Mất mạng vẫn học được: tiến độ tự gửi khi có mạng lại. | Keep learning offline: your progress syncs when you are back online. |
+| Dải, hàng trên | Guten Tag! · Wie geht’s? · Danke schön! · Bis morgen! · Ich lerne Deutsch. · Alles klar! · Guten Appetit! | (giữ tiếng Đức) |
+| Dải, hàng dưới | Entschuldigung! · Wie bitte? · Sehr gern! · Viel Erfolg! · Schönen Feierabend! · Bis bald! · Genau! | (giữ tiếng Đức) |
+| Nút xuống | Xem tiếp | Scroll down |
 | Khối 6, `h2` | Chương đầu tiên: „:dau“ (không có chương: "Bắt đầu từ hôm nay") | First chapter: „:dau“ / Start today |
 
 `:cap` ở câu giới thiệu là tên cấp cao nhất đang có chương. Không có chương nào thì câu giới thiệu dùng bản không có cấp: "Mỗi ngày một bài tiếng Đức ngắn, từ đã học tự quay lại đúng lúc bạn sắp quên." ("One short German lesson a day, and the words you learned come back just before you forget them.").
@@ -130,7 +172,7 @@ Số viết theo tiếng (`16.064` ở tiếng Việt, `16,064` ở tiếng Anh)
 
 ## 5. Script
 
-Một khối `<script nonce="…">` cuối `body`, không thêm file vào Vite, dưới 50 dòng, chép từ bản mẫu: (1) chạy chữ, đọc bốn câu từ `data-cau` (JSON) trên khối câu trả lời; (2) hai nút cuộn dải chương, hiện nút khi script chạy. Thẻ lật không dùng script. Không `alert`, không gọi mạng.
+Một file `resources/js/trang-chu.ts` (khoảng 90 dòng, chép từ bản mẫu, viết kiểu chặt), thêm vào `input` của `vite.config` và nạp ở cuối `body` bằng `@vite('resources/js/trang-chu.ts')` (Vite tự gắn `nonce`; kiểm đầu `Content-Security-Policy` không chặn). Nếu thêm điểm vào Vite làm hỏng bước build hay danh sách file của service worker thì dùng khối `<script nonce="{{ Vite::cspNonce() }}">` trong Blade và ghi lại ở mục 8. Việc của script: (1) thêm lớp `js` vào `html`; (2) chạy chữ, đọc bốn câu từ `data-cau` (JSON); (3) bộ nghe cuộn: `data-cuon`, `--cuon`, `--d`, `--vao`; (4) hiện dần và đếm số; (5) nghiêng thẻ theo chuột; (6) hai nút cuộn dải chương. Thẻ lật không dùng script. Không `alert`, không gọi mạng. Hàm thuần (viết số theo tiếng, tính bước chạy chữ) tách ra để có test Vitest.
 
 ## 6. Test (viết cùng lúc, chạy trước khi giao)
 
@@ -141,16 +183,16 @@ Một khối `<script nonce="…">` cuối `body`, không thêm file vào Vite, 
 - Số liệu: ô kỹ năng nào có số 0 thì không hiện; ít hơn ba ô thì không có khối; số viết đúng theo tiếng.
 - Lộ trình: có chương thì có dải ảnh đúng thứ tự `sort`, tên Đức có `lang="de"`, số chương và cấp cao nhất đúng; chỉ có chương A1 thì chỉ một chặng; không có chương thì không có khối 3 và `h2` khối kết là bản dự phòng.
 - Bốn câu trả lời có trong `ul.sr-only`; khối chạy chữ `aria-hidden`.
-- Script có `nonce`; trang không còn `dl[data-so-lieu]` và danh sách "Có gì trong sổ".
+- Script nạp được dưới CSP (có `nonce`); trang không còn `dl[data-so-lieu]`, danh sách "Có gì trong sổ", hai câu "Cài lên điện thoại như một app" và "Tiếng Việt hoặc English"; dải câu tiếng Đức có `aria-hidden`.
 - Các test nhánh nút, canonical, hreflang, dòng "Bản" giữ nguyên và phải qua.
 
-`tests/e2e/giao-dien-l.spec.ts` (trang chủ): `kiemMan` ở 1440px, 390px, 320px (giảm chuyển động bằng `page.emulateMedia`); lật một thẻ bằng bàn phím (Tab, Space) thấy nghĩa và dải nhịp đổi màu; không giảm chuyển động thì chữ câu trả lời đổi sau vài giây; giảm chuyển động thì đứng yên; nút "Chương sau" làm dải cuộn. `tests/e2e/trang-chu.spec.ts`: sửa chỗ dò chữ cũ.
+`tests/e2e/giao-dien-l.spec.ts` (trang chủ): ở đầu trang menu không nền (`html` không có `data-cuon`), cuộn 200px thì có `data-cuon` và thanh có nền, cuộn về 0 thì mất; phần tử `data-hien` dưới màn hình có `opacity: 0` rồi thành 1 sau khi cuộn tới; con số đếm xong đúng bằng số thật; giảm chuyển động thì mọi `data-hien` hiện ngay và ảnh không trôi; không còn phần tử nào `opacity: 0` sau khi cuộn hết trang (chụp ảnh cả trang phải cuộn qua một lượt trước, hoặc bật giảm chuyển động). `kiemMan` ở 1440px, 390px, 320px (giảm chuyển động bằng `page.emulateMedia`); lật một thẻ bằng bàn phím (Tab, Space) thấy nghĩa và dải nhịp đổi màu; không giảm chuyển động thì chữ câu trả lời đổi sau vài giây; giảm chuyển động thì đứng yên; nút "Chương sau" làm dải cuộn. `tests/e2e/trang-chu.spec.ts`: sửa chỗ dò chữ cũ.
 
 ## 7. Thứ tự làm
 
-- [ ] Đầu lượt: `git fetch`, cập nhật theo `main`, đọc `docs/phoi-hop.md`, ghi file đang giữ: `resources/views/trang-chu-l.blade.php`, `app/Support/TrangChu.php`, `resources/css/app.css` (khối `lb-tc-`), `tests/Feature/TrangChuLTest.php`, `tests/e2e/trang-chu.spec.ts`, `lang/en.json` (chỉ thêm).
+- [ ] Đầu lượt: `git fetch`, cập nhật theo `main`, đọc `docs/phoi-hop.md`, ghi file đang giữ: `resources/views/trang-chu-l.blade.php`, `app/Support/TrangChu.php`, `resources/css/app.css` (khối `lb-tc-`), `resources/js/trang-chu.ts` (mới), `vite.config.*` (một dòng), `tests/Feature/TrangChuLTest.php`, `tests/e2e/trang-chu.spec.ts`, `lang/en.json` (chỉ thêm).
 - [ ] `TrangChu::soLieu()` và test số liệu.
-- [ ] Blade và CSS theo mục 3, câu chữ mục 4, script mục 5.
+- [ ] Blade và CSS theo mục 3 (kể cả 3.7), câu chữ mục 4, script mục 5.
 - [ ] Test mục 6; đẩy nhánh; CI xanh.
 - [ ] Người dùng đồng ý thì đưa lên `main`, chờ deploy, mở web thật xem ở điện thoại và máy tính.
 - [ ] Tài liệu: dòng "Trang chủ" trong `DESIGN.md` (mục Giao diện L), `docs/viec-giao-dien-l.md` dòng 15, `docs/phoi-hop.md` (nhả file), `docs/huong-dan-lam-viec.md` ("Có thêm từ đợt 15").
