@@ -66,7 +66,7 @@ test('Gói → Mua gói 1 tháng → màn Đơn có QR → webhook SePay → t�
     await expect(dl).toContainText(ma);
     // Giao diện L, đợt 17b: đếm ngược và logo ngân hàng (file thật trong public/anh/ngan-hang/)
     await expect(page.getByRole('timer')).toContainText(/\d{2}:\d{2}:\d{2}/);
-    const logo = page.getByRole('img', { name: 'MBBank' });
+    const logo = page.getByRole('img', { name: 'MBBank', exact: true });
     await expect.poll(() => logo.evaluate((a) => (a as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     await expect.poll(() => page.locator('[data-logo-giua]').evaluate((a) => (a as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     await kiem(page, info, 'don-cho');

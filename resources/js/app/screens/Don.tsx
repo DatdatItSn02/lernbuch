@@ -27,6 +27,8 @@ const NUT_CHINH =
 /** Hỏi lại trạng thái đơn mỗi 5 giây, tối đa 30 phút một lượt. */
 export const HOI_MOI_MS = 5000;
 export const HOI_TOI_DA_MS = 30 * 60 * 1000;
+/** Tên thương hiệu trên bản in (không dịch). */
+const TEN_APP = 'Lernbuch';
 /** Còn dưới 10 phút thì nhãn đếm ngược đổi màu. */
 export const GAP_GIAY = 600;
 
@@ -330,7 +332,7 @@ function DonXong({ don, vuaTra }: { don: DonApi; vuaTra: boolean }) {
             {/* Bản in: chỉ logo, tiêu đề, thẻ biên nhận và câu "chưa phải hoá đơn" */}
             <div className="hidden items-center gap-2 pb-4 print:flex">
                 <img src="/logo/dau.svg" alt="" width={28} height={28} />
-                <span className="text-xl font-extrabold">Lernbuch</span>
+                <span className="text-xl font-extrabold">{TEN_APP}</span>
                 <span className="ml-auto text-xl font-bold">{t('don.bienNhanIn')}</span>
             </div>
             <div
