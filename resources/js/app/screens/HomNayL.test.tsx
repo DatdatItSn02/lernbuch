@@ -18,6 +18,10 @@ const mo = (o: { doi?: Partial<HomNayData>; anh?: Tuyen; toi?: Toi } = {}) => {
         'GET /api/v1/toi': () => ({ json: { data: o.toi ?? toiBeta() } }),
         'GET /api/v1/hom-nay': () => ({ json: { data: homNayMau(o.doi) } }),
         'GET /api/v1/anh-hom-nay': o.anh ?? (() => ({ json: { data: anhMau() } })),
+        // Đợt 16: khối Tiến độ ở cuối màn gọi GET thanh-tich; thiếu thì khối báo lỗi (role alert) tuỳ lúc về
+        'GET /api/v1/thanh-tich': () => ({
+            json: { data: { coins: { balance: 0, total: 0 }, streak: { current: 5, longest: 12, freezes: 0, freeze_max: 2, freeze_price: 300 }, badges: [], coin_log: [] } },
+        }),
     });
     renderAppCoTaiKhoan('/hom-nay');
     return goi;
