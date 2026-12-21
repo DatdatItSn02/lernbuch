@@ -312,6 +312,10 @@ dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép ch
 dat	vitest	-	resources/js/app/lib/demLen.test.ts	useDemLen › bắt đầu từ tu, tới đích sau thời gian chờ và thời gian chạy
 dat	vitest	-	resources/js/app/lib/demLen.test.ts	useDemLen › giảm chuyển động thì trả đích ngay
 dat	vitest	-	resources/js/app/lib/demLen.test.ts	useDemLen › gỡ component thì huỷ khung hình
+dat	vitest	-	resources/js/app/lib/demNguoc.test.ts	chuConLai › từ một giờ trở lên HH:MM:SS, dưới một giờ MM:SS
+dat	vitest	-	resources/js/app/lib/demNguoc.test.ts	chuConLai › lỗi: số âm là 00:00
+dat	vitest	-	resources/js/app/lib/demNguoc.test.ts	useConLai › giảm theo giây và dừng ở 0; gỡ thì dọn setInterval
+dat	vitest	-	resources/js/app/lib/demNguoc.test.ts	useConLai › lỗi: không có mốc thì null
 dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › hằng số khớp
 dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S, D của thẻ mới
 dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › nhớ sau 0 ngày với S = 1
@@ -786,16 +790,23 @@ dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn › chờ: ảnh Q
 dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn › lỗi: không có clipboard thì không có nút chép
 dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn › hỏi lại mỗi 5 giây; trang ẩn thì không hỏi; đã trả thì dừng, tải lại tài khoản và hiện biên nhận
 dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn › sau 30 phút thôi hỏi, hiện "chưa thấy" và nút kiểm tra lại (hỏi thêm một lần)
-dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn › đã trả: biên nhận có mã đơn, số tiền, hạn; trọn đời ghi "Trọn đời"; nút in gọi window.print
+dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn › đã trả: biên nhận có mã, số tiền, hình thức, hạn; trọn đời ghi "Trọn đời"; nút in gọi window.print; Học tiếp
 dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn › hết hạn: câu báo, link tạo đơn mới và liên hệ; không có QR
 dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn › lỗi: còn chờ mà máy chủ không có thông tin chuyển khoản (pay null) thì chỉ có câu "chưa thấy" và liên hệ
 dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn › lỗi: 404 và mã sai khuôn ra màn không thấy
 dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn › tiếng Anh
-dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn: giảm giá, hoàn tiền, huỷ (G4 tuần 4) › có giảm giá: thêm giá gói và dòng giảm ở trạng thái chờ và biên nhận; không giảm thì không có
+dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn: giảm giá, hoàn tiền, huỷ (G4 tuần 4) › có giảm giá: dòng "Đã trừ" ở trạng thái chờ; biên nhận có tạm tính, mã giảm, tổng đã trả; không giảm thì không có
 dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn: giảm giá, hoàn tiền, huỷ (G4 tuần 4) › refunded: câu riêng, không có QR
 dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn: giảm giá, hoàn tiền, huỷ (G4 tuần 4) › partially_refunded: câu riêng, không có QR
 dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn: giảm giá, hoàn tiền, huỷ (G4 tuần 4) › canceled: câu riêng, không có QR
-dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn: giảm giá, hoàn tiền, huỷ (G4 tuần 4) › cổng mở bán: biên nhận có dòng người bán khi có, không có khi null
+dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn: giảm giá, hoàn tiền, huỷ (G4 tuần 4) › lỗi: biên nhận không có người bán (tên, địa chỉ, mã số thuế) dù API trả seller
+dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn: đếm ngược và logo ngân hàng (giao diện L, đợt 17b) › trên một giờ thì HH:MM:SS; câu đọc cho máy đọc màn hình theo giờ và phút
+dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn: đếm ngược và logo ngân hàng (giao diện L, đợt 17b) › dưới 10 phút đổi màu, câu đọc chỉ đổi theo phút; về 0 thì hỏi lại một lần và sang màn hết hạn
+dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn: đếm ngược và logo ngân hàng (giao diện L, đợt 17b) › lỗi: đơn không có expires_at thì không có đếm ngược
+dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn: đếm ngược và logo ngân hàng (giao diện L, đợt 17b) › có bank_logo: logo ngang ở đầu thẻ, biểu tượng tròn giữa mã; nút Lưu ảnh mã QR tải ảnh mã
+dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn: đếm ngược và logo ngân hàng (giao diện L, đợt 17b) › lỗi: không có bank_logo (hoặc null) thì tên ngân hàng bằng chữ, giữa mã không có gì
+dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn: đếm ngược và logo ngân hàng (giao diện L, đợt 17b) › ba bước: bước Chuyển khoản là bước hiện tại
+dat	vitest	-	resources/js/app/screens/Don.test.tsx	Màn Đơn: đếm ngược và logo ngân hàng (giao diện L, đợt 17b) › lỗi: chép bị trình duyệt từ chối thì báo chép tay
 dat	vitest	-	resources/js/app/screens/Goi.test.tsx	Màn Gói của tôi › Free: câu gói đang dùng, bảng 12 hàng đúng thứ tự và đúng chữ, chưa bán thì "sắp mở bán"
 dat	vitest	-	resources/js/app/screens/Goi.test.tsx	Màn Gói của tôi › Premium có hạn: tên gói và ngày hết hạn; có gói đang bán: giá có dấu chấm và chu kỳ, không có nút mua
 dat	vitest	-	resources/js/app/screens/Goi.test.tsx	Màn Gói của tôi › cổng mở bán: có ngày tắt thì câu beta có ngày cuối còn miễn phí (trước ngày tắt một ngày)
@@ -951,7 +962,7 @@ dat	vitest	-	resources/js/app/screens/ThuVienL.test.tsx	thư viện ở giao di�
 dat	vitest	-	resources/js/app/screens/ThuVienL.test.tsx	thư viện ở giao diện L › Nghe: dòng thư viện, link phụ giữ đường dẫn; form thêm đường dẫn sau nút
 dat	vitest	-	resources/js/app/screens/ThuVienL.test.tsx	thư viện ở giao diện L › đợt 12 Nghe: Lời thoại và Hiểu là nút biểu tượng cuối dòng (có title), mã bài thành nhãn nhỏ; bài khoá không có Lời thoại
 dat	vitest	-	resources/js/app/screens/ThuVienL.test.tsx	thư viện ở giao diện L › Nghe: hết lượt thì có câu báo, không có nút thêm
-dat	vitest	-	resources/js/app/screens/TienDoL.test.tsx	Tiến độ › giao diện L: /thanh-tich mở Hôm nay; khối Tiến độ có 14 ngày, sáu mức thẻ, đến hạn theo chủ đề, dòng câu sai, và phần chuỗi cũ
+hong	vitest	-	resources/js/app/screens/TienDoL.test.tsx	Tiến độ › giao diện L: /thanh-tich mở Hôm nay; khối Tiến độ có 14 ngày, sáu mức thẻ, đến hạn theo chủ đề, dòng câu sai, và phần chuỗi cũ
 dat	vitest	-	resources/js/app/screens/TienDoL.test.tsx	Tiến độ › giao diện cũ: vẫn là Thành tích, không có 14 ngày
 dat	vitest	-	resources/js/app/screens/TraTu.test.tsx	Tra từ › ô trống thì hiện tra gần đây: mở lại thẻ đã xem, bấm chữ cũ để tra lại
 dat	vitest	-	resources/js/app/screens/TraTu.test.tsx	Tra từ › gõ rồi ngừng thì tra; từ khớp đúng đứng đầu; đếm kết quả; chữ tra nằm trên đường dẫn
@@ -1022,6 +1033,12 @@ dat	vitest	-	resources/js/app/screens/Tuan9.test.tsx	Cài đặt → Học khi m
 dat	vitest	-	resources/js/app/screens/Tuan9.test.tsx	Cài đặt → Học khi mất mạng (mục 14) › dòng chờ gửi chỉ hiện khi có việc chờ; Gửi ngay gửi cả kết quả bài tập và thay đổi
 dat	vitest	-	resources/js/app/screens/Tuan9.test.tsx	Cài đặt → Học khi mất mạng (mục 14) › không có việc chờ thì không có dòng chờ gửi
 dat	vitest	-	resources/js/app/screens/Tuan9.test.tsx	Cài đặt → Học khi mất mạng (mục 14) › khách xem thử không có phần này
+dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › bấm nghe đọc đủ các dòng, mỗi người một giọng; nút thành Dừng; đọc xong về như cũ
+dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › bấm Dừng thì ngắt giọng
+dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › máy không có giọng tiếng Đức: báo
+dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › YouTube: trước khi bấm tải không có iframe, chỉ có câu báo; bấm tải thì có iframe youtube-nocookie, không referrerpolicy
+dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › file có mốc: audio ẩn, không điều khiển; không có mốc: hiện điều khiển; gỡ thì báo null
+dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › đợt 7b: bài giọng máy có mốc: không có audio, có dòng giọng máy, đưa máy phát; không mốc (nghe hiểu): có nút nghe lời thoại
 dat	vitest	-	resources/js/app/components/ai/AiTrongApp.test.tsx	Tra từ AI › từ điển không có từ: khối "chưa có" và nút hỏi AI; kết quả có mạo từ, dạng, nghĩa
 dat	vitest	-	resources/js/app/components/ai/AiTrongApp.test.tsx	Tra từ AI › có kết quả thì không có khối AI; AI chưa mở thì cũng không có
 dat	vitest	-	resources/js/app/components/ai/AiTrongApp.test.tsx	Tra từ AI › AI chưa mở: từ không có chỉ báo không có kết quả
@@ -1067,12 +1084,6 @@ dat	vitest	-	resources/js/app/components/ai/OHoiAi.test.tsx	Ô hỏi AI › bộ
 dat	vitest	-	resources/js/app/components/ai/OHoiAi.test.tsx	Ô hỏi AI › dán quá dài: báo, nút gửi tắt, không gửi; không chặn dán
 dat	vitest	-	resources/js/app/components/ai/OHoiAi.test.tsx	Ô hỏi AI › ô trống, toàn số và ký hiệu: báo ngay, không gửi; gõ lại thì hết báo
 dat	vitest	-	resources/js/app/components/ai/OHoiAi.test.tsx	Ô hỏi AI › Ctrl+Enter gửi ở ô nhiều dòng; đúng giới hạn thì gửi được
-dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › bấm nghe đọc đủ các dòng, mỗi người một giọng; nút thành Dừng; đọc xong về như cũ
-dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › bấm Dừng thì ngắt giọng
-dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › máy không có giọng tiếng Đức: báo
-dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › YouTube: trước khi bấm tải không có iframe, chỉ có câu báo; bấm tải thì có iframe youtube-nocookie, không referrerpolicy
-dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › file có mốc: audio ẩn, không điều khiển; không có mốc: hiện điều khiển; gỡ thì báo null
-dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › đợt 7b: bài giọng máy có mốc: không có audio, có dòng giọng máy, đưa máy phát; không mốc (nghe hiểu): có nút nghe lời thoại
 dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › tách từ theo dấu phẩy hay xuống dòng, bỏ ô trống
 dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › danh sách bài kèm điểm; nút gợi ý điền chủ đề; soạn bài gửi đúng thân rồi mở bài
 dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › quá 10 từ, từ có ký hiệu, chủ đề trống: báo ngay, không gọi API
@@ -1593,8 +1604,8 @@ dat	playwright	may-tinh	tests/e2e/g4-tuan2.spec.ts	thật, công tắc bật: C�
 dat	playwright	dien-thoai	tests/e2e/g4-tuan2.spec.ts	thật, công tắc bật: Cài đặt có phần Gói ghi beta → màn Gói có câu beta và bảng 12 hàng; danh sách Đọc không có dấu khoá
 dat	playwright	may-tinh	tests/e2e/g4-tuan2.spec.ts	thay câu trả lời, gói Free: dấu khoá ở Đọc → khối "thuộc gói Premium" → màn Gói có dòng đầu; Chủ đề: Listening khoá, không có nút tải
 dat	playwright	dien-thoai	tests/e2e/g4-tuan2.spec.ts	thay câu trả lời, gói Free: dấu khoá ở Đọc → khối "thuộc gói Premium" → màn Gói có dòng đầu; Chủ đề: Listening khoá, không có nút tải
-dat	playwright	may-tinh	tests/e2e/g4-tuan3.spec.ts	Gói → Mua gói 1 tháng → màn Đơn có QR → webhook SePay → tự đổi sang Đã thanh toán; gửi lại không đổi gì
-dat	playwright	dien-thoai	tests/e2e/g4-tuan3.spec.ts	Gói → Mua gói 1 tháng → màn Đơn có QR → webhook SePay → tự đổi sang Đã thanh toán; gửi lại không đổi gì
+hong	playwright	may-tinh	tests/e2e/g4-tuan3.spec.ts	Gói → Mua gói 1 tháng → màn Đơn có QR → webhook SePay → tự đổi sang Đã thanh toán; gửi lại không đổi gì
+hong	playwright	dien-thoai	tests/e2e/g4-tuan3.spec.ts	Gói → Mua gói 1 tháng → màn Đơn có QR → webhook SePay → tự đổi sang Đã thanh toán; gửi lại không đổi gì
 dat	playwright	may-tinh	tests/e2e/g4-tuan4.spec.ts	Gói → mã sai báo lỗi → nhập thu10 → Mua → Đơn có giảm 89.100 đ → webhook → Đã thanh toán → Đơn của tôi
 dat	playwright	dien-thoai	tests/e2e/g4-tuan4.spec.ts	Gói → mã sai báo lỗi → nhập thu10 → Mua → Đơn có giảm 89.100 đ → webhook → Đã thanh toán → Đơn của tôi
 dat	playwright	may-tinh	tests/e2e/g5-tuan1.spec.ts	tạo bộ, thêm "das Brot", viết thẻ; tải bộ rồi mất mạng vẫn học được; có mạng học bộ, về trang bộ
