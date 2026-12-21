@@ -206,3 +206,4 @@ Một file `resources/js/trang-chu.ts` (khoảng 90 dòng, chép từ bản mẫ
 - Dải chương cuộn ngang có `tabindex="0"` (axe `scrollable-region-focusable` ở 320px: dải không có phần tử nào nhận tiêu điểm).
 - Nút "Xem tiếp" (mũi tên xuống) chỉ hiện từ `md`: ở điện thoại nó đè lên nút "Đăng nhập" khi hàng có hai nút (ảnh chụp CI 21/12).
 - 21/12, lần deploy đầu (`1a33713`) tự quay lại: trang chủ trả 500 vì máy chủ còn nhớ đệm `trang-chu.so-lieu` dạng cũ (chỉ `the`, `bai`, `cau`, giữ một giờ) nên thiếu khoá `nghe`… Sửa: khoá mới `trang-chu.so-lieu.v2`, và `soLieu()` luôn ghép với `TrangChu::MAC_DINH` (thiếu khoá thì 0). Bài học: đổi dạng dữ liệu trong nhớ đệm thì đổi khoá.
+- Phần tử `data-hien` trong dải vuốt ngang (thẻ từ, chương) hiện cả dải khi một ô vào màn hình: ở điện thoại, ô nằm ngoài màn hình theo chiều ngang không bao giờ giao với khung nhìn nên bị kẹt mờ (e2e điện thoại trên `main` bắt được, hôm đó ảnh của ngày có nhiều từ).

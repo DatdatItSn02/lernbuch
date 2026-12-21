@@ -156,6 +156,19 @@ describe('chayTrangChu', () => {
         expect(document.querySelector('[data-hien]')).toBeNull();
     });
 
+    it('một ô của dải vuốt ngang vào màn hình thì cả dải hiện (ô ngoài màn hình theo chiều ngang không bị kẹt mờ)', () => {
+        const dai = document.querySelector('.lb-tc-dai')!;
+        dai.innerHTML = '<li data-hien style="--i:0"></li><li data-hien style="--i:1"></li><li data-hien style="--i:2"></li>';
+        chayTrangChu(document.body);
+        const o = dai.querySelectorAll('li');
+        goi!([{ isIntersecting: true, target: o[0] }]);
+        expect([...o].every((x) => x.classList.contains('lb-tc-da-hien'))).toBe(true);
+        vi.advanceTimersByTime(1300);
+        expect(dai.querySelectorAll('[data-hien]')).toHaveLength(0);
+        // Ô ngoài dải vẫn hiện riêng
+        expect(document.querySelector('section [data-hien]')!.classList.contains('lb-tc-da-hien')).toBe(false);
+    });
+
     it('nút Chương sau cuộn dải 80% bề ngang', () => {
         chayTrangChu(document.body);
         const dai = document.querySelector<HTMLElement>('.lb-tc-dai')!;

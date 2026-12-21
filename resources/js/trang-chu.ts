@@ -105,12 +105,16 @@ function hienDan(goc: HTMLElement, giam: boolean) {
         (ds) =>
             ds.forEach((d) => {
                 if (!d.isIntersecting) return;
-                const el = d.target as HTMLElement;
-                xem.unobserve(el);
-                el.classList.add('lb-tc-da-hien');
-                const i = Number(el.style.getPropertyValue('--i')) || 0;
-                if (!giam) el.querySelectorAll<HTMLElement>('[data-dem]').forEach((x) => setTimeout(() => dem(x), i * 80));
-                setTimeout(() => el.removeAttribute('data-hien'), giam ? 0 : 1000 + i * 80);
+                // Phần tử trong dải vuốt ngang (thẻ từ, chương): hiện cả dải một lượt, kể cả ô còn nằm ngoài màn hình theo chiều ngang
+                const dai = (d.target as HTMLElement).closest('.lb-tc-day-the, .lb-tc-dai');
+                const cung = dai ? [...dai.querySelectorAll<HTMLElement>('[data-hien]')] : [d.target as HTMLElement];
+                cung.forEach((el) => {
+                    xem.unobserve(el);
+                    el.classList.add('lb-tc-da-hien');
+                    const i = Number(el.style.getPropertyValue('--i')) || 0;
+                    if (!giam) el.querySelectorAll<HTMLElement>('[data-dem]').forEach((x) => setTimeout(() => dem(x), i * 80));
+                    setTimeout(() => el.removeAttribute('data-hien'), giam ? 0 : 1000 + i * 80);
+                });
             }),
         { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
     );
