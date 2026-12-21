@@ -48,7 +48,8 @@ describe('Đường lên đỉnh', () => {
         expect(chu).toContain('1.700 m');
         expect(chu).toContain('3 đến hạn');
         await waitFor(() => expect(chang('Đồng cỏ').textContent).toContain('5từ'));
-        expect(screen.getByText('Hôm nay 3 từ đã lên chặng cao hơn.')).toBeTruthy();
+        // Câu "Hôm nay…" cần GET hom-nay, có thể về sau dữ liệu chặng
+        expect(await screen.findByText('Hôm nay 3 từ đã lên chặng cao hơn.')).toBeTruthy();
         expect(screen.getByText('Còn 8 từ nữa là đủ 10 từ lên đỉnh.')).toBeTruthy();
     });
 
