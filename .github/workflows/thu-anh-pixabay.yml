@@ -1,0 +1,38 @@
+name: thu-anh-pixabay
+
+# Ảnh chụp Pixabay cho thẻ từ còn thiếu ảnh (docs/ke-hoach-anh-tu-vung.md mục 6). Cần secret PIXABAY_KEY do người dùng tự lưu;
+# chưa có thì bước tìm in "CHƯA CÓ KHOÁ" và dừng. Chỉ đọc Pixabay, không đụng web thật. Chạy khi đổi tools/anh-tu/chay-pixabay.txt.
+# Kết quả ghi vào nhánh ci-results, thư mục anh-tu-pixabay-<việc>/.
+on:
+  push:
+    branches: ['thu/anh-tu-vung']
+    paths: ['tools/anh-tu/chay-pixabay.txt']
+  workflow_dispatch:
+
+permissions:
+  contents: write   # chỉ để ghi kết quả vào nhánh ci-results
+
+jobs:
+  pixabay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Đọc việc cần chạy
+        run: echo "VIEC=$(grep -v '^#' tools/anh-tu/chay-pixabay.txt | head -1)" >> "$GITHUB_ENV"
+      - name: Pixabay
+        env:
+          PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+        run: |
+          set -o pipefail
+          python3 -m pip install -q pillow
+          set -- $VIEC
+          echo "VIEC_TEN=$1" >> "$GITHUB_ENV"
+          python3 tools/anh-tu/tim_pixabay.py "$1" /tmp/ra "$2" 2>&1 | tee /tmp/thu-anh-pixabay.log
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_FILES: /tmp/ra
+          REPORT_FILES_TO: anh-tu-pixabay-${{ env.VIEC_TEN }}
+        run: bash .github/scripts/report.sh pixabay "${{ job.status }}" /tmp/thu-anh-pixabay.log

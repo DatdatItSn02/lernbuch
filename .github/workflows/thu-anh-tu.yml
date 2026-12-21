@@ -6,7 +6,7 @@ name: thu-anh-tu
 on:
   push:
     branches: ['thu/anh-tu-vung']
-    paths: ['tools/anh-tu/**', '.github/workflows/thu-anh-tu.yml']
+    paths: ['tools/anh-tu/**', '!tools/anh-tu/tim_pixabay.py', '!tools/anh-tu/a1-pixabay.json', '!tools/anh-tu/chay-pixabay.txt', '!tools/anh-tu/chon-pixabay*.json', '.github/workflows/thu-anh-tu.yml']
   workflow_dispatch:
 
 permissions:
