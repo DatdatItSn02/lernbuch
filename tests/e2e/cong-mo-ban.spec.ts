@@ -54,14 +54,17 @@ test('bảng giá công khai hai tiếng: bảng 12 hàng, giá 99.000 đ, link 
     const loi = ghiLoi(page);
     await page.goto('/vi/preise');
     await expect(page.getByRole('heading', { level: 1, name: 'Bảng giá Lernbuch' })).toBeVisible();
+    // Đợt 17a: bảng so sánh gập; nút theo trạng thái như trang chủ (khách: Tạo tài khoản, Đăng nhập)
+    await page.getByText('Xem bảng so sánh đầy đủ').click();
     await expect(page.getByRole('table').getByRole('rowheader')).toHaveCount(12);
     await expect(page.getByText('99.000 đ / 1 tháng')).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Vào app để mua' })).toHaveAttribute('href', /\/app\/goi$/);
+    await expect(page.getByRole('link', { name: /^(Vào app để mua|Tạo tài khoản|Đăng nhập)$/ }).first()).toBeVisible();
     await expect(page.getByRole('link', { name: 'Xem Điều khoản' })).toBeVisible();
     await kiem(page, info, 'gia-vi', false);
 
     await page.goto('/en/preise');
     await expect(page.getByRole('heading', { level: 1, name: 'Lernbuch pricing' })).toBeVisible();
+    await page.getByText('See the full comparison').click();
     await expect(page.getByRole('table').getByRole('rowheader')).toHaveCount(12);
     await expect(page.getByText('99.000 VND / 1 month')).toBeVisible();
     await kiem(page, info, 'gia-en', false);

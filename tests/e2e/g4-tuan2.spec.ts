@@ -82,8 +82,10 @@ test('thật, công tắc bật: Cài đặt có phần Gói ghi beta → màn G
     await expect(phan.getByText('Miễn phí trong thời gian beta')).toBeVisible();
     await phan.getByRole('link', { name: 'Xem quyền lợi của gói' }).click();
     await expect(page).toHaveURL(/\/app\/goi$/);
-    await expect(page.getByRole('heading', { level: 1, name: 'Gói của tôi' })).toBeVisible();
+    // Đợt 17a: h1 là câu ở ảnh đầu trang; bảng so sánh gập
+    await expect(page.getByRole('heading', { level: 1, name: /^Đi hết lộ trình, tới / })).toBeVisible();
     await expect(page.getByText(/đang miễn phí trong thời gian beta/)).toBeVisible();
+    await page.getByText('Xem bảng so sánh đầy đủ').click();
     await expect(page.getByRole('table').getByRole('rowheader')).toHaveCount(12);
     await kiem(page, info, 'goi-beta');
 
@@ -124,7 +126,7 @@ test('thay câu trả lời, gói Free: dấu khoá ở Đọc → khối "thu�
     await page.getByRole('link', { name: 'Xem gói Premium' }).click();
     await expect(page).toHaveURL(/\/app\/goi\?vi=read$/);
     await expect(page.getByText('Bài đọc này thuộc gói Premium.')).toBeVisible();
-    await expect(page.getByText('Bạn đang dùng gói Free.')).toBeVisible();
+    await expect(page.getByText('Bạn đang dùng gói Free', { exact: true })).toBeVisible();
     await kiem(page, info, 'goi-free');
 
     await page.goto('/app/chu-de/banh-mi-tu-vung');
