@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernbuch: các màn luyện tập (bản xem thử, đợt 18)</title>
+<!-- Bản mẫu cho docs/viec-giao-dien-l-dot-18.md. Bốn màn cỡ điện thoại và một màn cỡ máy tính bảng; nội dung bài là dữ liệu thử.
+     Bàn phím trong khung là hình vẽ; giọng đọc và micro được giả lập bằng đồng hồ. -->
+<style>
+/*FONT*/
+@font-face{font-family:'Wix Madefor Text';font-weight:400;font-display:swap;src:url(../../node_modules/@fontsource/wix-madefor-text/files/wix-madefor-text-vietnamese-400-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Wix Madefor Text';font-weight:400;font-display:swap;src:url(../../node_modules/@fontsource/wix-madefor-text/files/wix-madefor-text-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Wix Madefor Text';font-weight:600;font-display:swap;src:url(../../node_modules/@fontsource/wix-madefor-text/files/wix-madefor-text-vietnamese-600-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Wix Madefor Text';font-weight:600;font-display:swap;src:url(../../node_modules/@fontsource/wix-madefor-text/files/wix-madefor-text-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Wix Madefor Display';font-weight:700;font-display:swap;src:url(../../node_modules/@fontsource/wix-madefor-display/files/wix-madefor-display-vietnamese-700-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Wix Madefor Display';font-weight:700;font-display:swap;src:url(../../node_modules/@fontsource/wix-madefor-display/files/wix-madefor-display-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Wix Madefor Display';font-weight:800;font-display:swap;src:url(../../node_modules/@fontsource/wix-madefor-display/files/wix-madefor-display-vietnamese-800-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Wix Madefor Display';font-weight:800;font-display:swap;src:url(../../node_modules/@fontsource/wix-madefor-display/files/wix-madefor-display-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/*/FONT*/
+:root{--paper:oklch(97.5% 0.008 75);--sheet:oklch(99.5% 0.003 75);--sunken:oklch(94.5% 0.012 75);--line:oklch(89% 0.012 75);--line-strong:oklch(60% 0.02 265);
+--ink:oklch(22% 0.022 268);--ink-2:oklch(42% 0.02 265);--tim:oklch(27% 0.045 268);--tim-strong:oklch(19% 0.035 268);--tim-tint:oklch(93% 0.05 70);--on-tim:oklch(97.5% 0.008 75);
+--nhan:oklch(80% 0.12 62);--nhan-strong:oklch(75% 0.13 60);--pen:oklch(50% 0.13 45);--ok:oklch(46% 0.1 165);--ok-tint:oklch(94% 0.04 165);--sai-tint:oklch(94% 0.035 35);--focus:oklch(52% 0.16 255);
+--r-sm:6px;--r-md:12px;--r-lg:20px;--ease:cubic-bezier(.16,1,.3,1);
+--shadow-raised:0 2px 6px oklch(22% 0.022 268 / .10),0 18px 40px -16px oklch(22% 0.022 268 / .40);
+--text:'Wix Madefor Text','Be Vietnam Pro',system-ui,sans-serif;--display:'Wix Madefor Display','Be Vietnam Pro',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{font:400 1rem/1.5 var(--text);color:var(--ink);background:oklch(91% 0.012 75);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+svg{width:20px;height:20px;flex:none}
+.ban{display:flex;gap:28px;padding:28px;overflow-x:auto;align-items:flex-start}
+.man{flex:0 0 min(390px,calc(100vw - 32px))}.man.rong{flex-basis:900px}
+.man>p{margin-bottom:10px;font-size:.875rem;font-weight:600;color:var(--ink-2)}
+.may{position:relative;display:flex;flex-direction:column;height:800px;border-radius:28px;overflow:hidden;background:var(--paper);box-shadow:var(--shadow-raised)}
+.rong .may{height:640px;border-radius:18px}
+.cuon{flex:1;min-height:0;overflow-y:auto;scroll-behavior:smooth}
+.le{padding-inline:20px}
+.nho{font-size:.875rem;color:var(--ink-2)}
+.dau{display:flex;align-items:center;gap:12px;padding:14px 20px 10px}
+.dau .dong{display:grid;place-items:center;width:44px;height:44px;margin-left:-12px;border-radius:var(--r-md)}
+.vach{display:flex;gap:4px;flex:1}.vach i{flex:1;height:6px;border-radius:3px;background:var(--line)}.vach i.x{background:var(--tim)}.vach i.d{background:var(--nhan)}
+.nut{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding-inline:20px;border-radius:var(--r-md);font-weight:700;white-space:nowrap;transition:background-color .2s,translate .2s var(--ease)}
+.nut-chinh{background:var(--nhan);color:var(--ink)}.nut-muc{background:var(--tim);color:var(--on-tim)}
+.nut-vien{min-height:44px;border:1px solid var(--line-strong);background:var(--sheet);font-weight:600}
+.nut:active{translate:0 1px}.nut[disabled]{background:var(--sunken);color:var(--ink-2);cursor:default}
+@media (hover:hover){.nut-chinh:not([disabled]):hover{background:var(--nhan-strong)}.nut-muc:hover{background:var(--tim-strong)}.nut-vien:hover{background:var(--sunken)}}
+
+/* 1. Điền chỗ trống: thanh nhập nằm ngay trên bàn phím */
+.de{font:700 .8125rem var(--text);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+.so-lon{font:800 2.25rem/1.1 var(--display);letter-spacing:-.02em;margin:14px 0 16px}
+.o{width:100%;min-height:52px;padding:0 14px;border:1.5px solid var(--line-strong);border-radius:var(--r-md);background:var(--sheet);font:inherit;font-size:1.0625rem;color:var(--ink)}
+.o.dung{border-color:var(--ok);background:var(--ok-tint)}.o.sai{border-color:var(--pen);background:var(--sai-tint)}
+.nhac{display:none;margin-top:10px;padding:10px 12px;border-radius:var(--r-md);background:var(--tim-tint);font-size:.9375rem}.nhac.hien{display:block}
+.thanh{display:flex;align-items:center;gap:6px;padding:8px 10px;border-top:1px solid var(--line);background:var(--sheet)}
+.thanh .kt{display:flex;gap:6px;flex:1;min-width:0}
+.phim{display:grid;place-items:center;min-width:44px;height:44px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper);font-weight:600;font-size:1.0625rem}
+.phim[aria-pressed=true]{background:var(--tim);color:var(--on-tim);border-color:var(--tim)}
+.thanh .nut{min-height:44px;padding-inline:16px}
+.kq{display:none;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
+.kq.dung{display:flex;background:var(--ok-tint)}.kq.sai{display:flex;background:var(--sai-tint)}
+.kq b{display:block}.kq div{flex:1;min-width:0;font-size:.9375rem}
+.bp{flex:none;padding:8px 5px 18px;background:oklch(88% 0.01 265);user-select:none}
+.bp div{display:flex;justify-content:center;gap:5px;margin-top:7px}
+.bp span{flex:1;max-width:34px;height:40px;display:grid;place-items:center;border-radius:6px;background:var(--sheet);font-size:1.0625rem;color:var(--ink-2)}
+.bp .dai{max-width:none;flex:5}.bp .vua{max-width:48px;flex:1.5;font-size:.8125rem}
+
+/* 2. Nghe: dòng đang đọc sáng lên, chữ đã đọc đậm dần, máy phát dính đáy */
+.thoai{display:grid;gap:12px;padding:8px 20px 24px}
+.luot{max-width:88%;padding:12px 14px;border:1.5px solid var(--line);border-radius:var(--r-lg);background:var(--sheet);text-align:left;transition:opacity .3s,border-color .3s,background-color .3s,translate .4s var(--ease)}
+.luot.p{justify-self:end;background:var(--tim-tint)}
+.luot small{display:block;font-weight:700;font-size:.8125rem}
+.luot .de-c{font-size:1.0625rem}.luot .dich{display:block;margin-top:2px;font-style:italic;color:var(--ink-2);font-size:.9375rem}
+.dang-nghe .luot{opacity:.5}.dang-nghe .luot.qua{opacity:.8}
+.dang-nghe .luot.nay{opacity:1;border-color:var(--ink);translate:0 -2px;box-shadow:0 10px 24px -16px oklch(22% 0.022 268 / .6)}
+.luot.nay .de-c span{color:var(--ink-2);transition:color .15s}.luot.nay .de-c span.r{color:var(--ink);font-weight:600}
+.luot.nay small::after{content:'';display:inline-block;width:8px;height:8px;margin-left:8px;border-radius:2px;background:var(--pen);animation:nhay 1s steps(2) infinite}
+@keyframes nhay{50%{opacity:.25}}
+.phat{flex:none;padding:10px 16px 14px;border-top:1px solid var(--line);background:var(--sheet)}
+.phat .moc{display:flex;gap:3px;margin-bottom:10px}.phat .moc i{flex:1;height:5px;border-radius:3px;background:var(--line);overflow:hidden}.phat .moc i b{display:block;height:100%;width:0;background:var(--tim)}
+.phat .hang{display:flex;align-items:center;gap:8px}
+.tron{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line-strong);border-radius:var(--r-md);background:var(--sheet)}
+.tron.to{width:56px;height:56px;border:0;border-radius:50%;background:var(--tim);color:var(--on-tim)}.tron.to svg{width:24px;height:24px}
+.phat .vt{flex:1;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.toc{min-width:64px;height:44px;border:1px solid var(--line-strong);border-radius:var(--r-md);font-weight:600;font-variant-numeric:tabular-nums}
+
+/* 3. Đọc: bấm chữ để tra, câu hỏi trả lời từng câu trong ngăn kéo đáy */
+.bai{padding:4px 20px 28px;font-size:1.0625rem;line-height:1.75}
+.bai p+p{margin-top:14px}
+.bai u{text-decoration:none;border-radius:4px;cursor:pointer;padding:1px 0}
+@media (hover:hover){.bai u:hover{background:var(--sunken)}}
+.bai u.chon{background:var(--tim-tint);box-shadow:0 0 0 2px var(--tim-tint)}
+.bai mark{background:oklch(92% 0.09 95);color:inherit;border-radius:3px;box-shadow:0 0 0 2px oklch(92% 0.09 95)}
+.tra{display:none;position:absolute;left:10px;right:10px;z-index:3;padding:14px 16px;border-radius:var(--r-lg);background:var(--tim);color:var(--on-tim);box-shadow:var(--shadow-raised);animation:len .28s var(--ease)}
+.tra.hien{display:block}
+@keyframes len{from{opacity:0;translate:0 12px}}
+.tra .tu{font:700 1.1875rem var(--display)}.tra .tu i{font-style:normal;color:var(--nhan)}
+.tra .dang{font-size:.875rem;opacity:.8}.tra .nghia{margin-top:4px}
+.tra .hang{display:flex;gap:8px;margin-top:10px}.tra .hang button{min-height:40px;padding-inline:12px;border:1px solid oklch(97% 0.008 75 / .35);border-radius:var(--r-md);font-weight:600;font-size:.9375rem;display:inline-flex;align-items:center;gap:6px}
+.tra .dong{position:absolute;top:4px;right:4px;width:44px;height:44px;display:grid;place-items:center}
+.ngan{flex:none;border-top:1px solid var(--line);border-radius:var(--r-lg) var(--r-lg) 0 0;background:var(--sheet);box-shadow:0 -12px 28px -20px oklch(22% 0.022 268 / .5)}
+.ngan .tay{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:0 20px;font-weight:700;text-align:left}
+.ngan .tay .cham{display:flex;gap:5px;margin-left:auto}.cham i{width:9px;height:9px;border-radius:3px;background:var(--line)}.cham i.d{background:var(--ok)}.cham i.s{background:var(--pen)}.cham i.n{background:var(--ink)}
+.ngan .tay svg{transition:rotate .3s var(--ease)}.ngan.mo .tay svg{rotate:180deg}
+.ngan .than{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--ease)}.ngan.mo .than{grid-template-rows:1fr}
+.ngan .than>div{overflow:hidden}.ngan .trong{padding:0 20px 16px}
+.cauhoi{font-weight:700;margin-bottom:10px}
+.lc{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;margin-top:8px;padding:0 14px;border:1.5px solid var(--line);border-radius:var(--r-md);background:var(--paper);text-align:left}
+.lc::before{content:'';width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:50%;flex:none}
+.lc[aria-checked=true]{border-color:var(--ink);background:var(--tim-tint)}.lc[aria-checked=true]::before{border:5px solid var(--ink)}
+.lc.dung{border-color:var(--ok);background:var(--ok-tint)}.lc.sai{border-color:var(--pen);background:var(--sai-tint)}
+.loi{margin-top:10px;font-size:.9375rem}.loi b.d{color:var(--ok)}.loi b.s{color:var(--pen)}
+.loi button{font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.hang-nut{display:flex;gap:8px;margin-top:12px}.hang-nut .nut{flex:1}
+
+/* 4. Nói: micro, nghe lại, so với bài mẫu */
+.the-goi{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.the-goi span{padding:8px 14px;border-radius:var(--r-md);background:var(--sunken);font-weight:600}
+.buoc{display:flex;gap:6px;margin:18px 0 4px;font-size:.8125rem;font-weight:600;color:var(--ink-2)}.buoc span{flex:1;padding-top:8px;border-top:3px solid var(--line)}.buoc span.x{border-color:var(--tim);color:var(--ink)}
+.san{display:grid;justify-items:center;gap:10px;padding:26px 0 18px;text-align:center}
+.mic{position:relative;display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--nhan);color:var(--ink);transition:background-color .2s,scale .2s var(--ease)}
+.mic svg{width:34px;height:34px}.mic:active{scale:.96}
+.mic.ghi{background:var(--pen);color:var(--on-tim)}
+.mic.ghi::before,.mic.ghi::after{content:'';position:absolute;inset:-6px;border:2px solid var(--pen);border-radius:50%;opacity:0;animation:lan 1.6s var(--ease) infinite}.mic.ghi::after{animation-delay:.8s}
+@keyframes lan{from{opacity:.7;scale:.85}to{opacity:0;scale:1.35}}
+.gio{font:800 1.75rem var(--display);font-variant-numeric:tabular-nums}
+.song{display:flex;align-items:center;gap:3px;height:36px}.song i{width:4px;border-radius:2px;background:var(--ink);height:6px;transition:height .12s}
+.nghe-lai{display:none}.nghe-lai.hien{display:block}
+.dong-nghe{display:flex;align-items:center;gap:12px;padding:10px 12px;margin-top:8px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--sheet)}
+.dong-nghe div{flex:1;min-width:0}.dong-nghe b{display:block}.dong-nghe .tr{height:4px;margin-top:6px;border-radius:2px;background:var(--line);overflow:hidden}.dong-nghe .tr i{display:block;height:100%;width:0;background:var(--tim)}
+.tu-cham{display:flex;gap:8px;margin-top:10px}.tu-cham button{flex:1;min-height:44px;border:1.5px solid var(--line);border-radius:var(--r-md);font-weight:600}.tu-cham button[aria-pressed=true]{border-color:var(--ink);background:var(--tim-tint)}
+
+/* 5. Máy tính bảng, máy tính: bài bên trái, câu hỏi bên phải */
+.hai{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);flex:1;min-height:0}
+.hai .trai{overflow-y:auto;border-right:1px solid var(--line)}
+.hai .phai{overflow-y:auto;padding:24px;background:var(--sheet)}
+.hai .bai{max-width:62ch}
+.kytu{display:flex;gap:6px;margin-top:8px}
+kbd{padding:1px 6px;border:1px solid var(--line-strong);border-radius:4px;font:600 .75rem var(--text);margin-left:6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ban">
+
+<section class="man"><p>1. Ô điền: nút Kiểm tra và phím ä ö ü ß nằm ngay trên bàn phím</p>
+<div class="may" id="m1">
+  <div class="dau"><button class="dong" aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="vach"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="d"></i></div><span class="nho">5/5</span></div>
+  <div class="cuon le">
+    <p class="de">Điền vào chỗ trống</p>
+    <p style="margin-top:6px" lang="de">Schreiben Sie die Nummer in Worten.</p>
+    <p class="nho" lang="en">Write the phone number in words.</p>
+    <p class="so-lon">0151 4455</p>
+    <label class="nho" for="o1" style="display:block;margin-bottom:6px">Câu trả lời của bạn</label>
+    <input class="o" id="o1" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="null eins …">
+    <p class="nhac" id="nhac1">Câu trả lời đang có dấu tiếng Việt. Hãy đổi bàn phím sang Deutsch hoặc English (giữ phím quả địa cầu) rồi gõ lại.</p>
+  </div>
+  <div class="thanh" id="thanh1">
+    <div class="kt" role="group" aria-label="Ký tự tiếng Đức">
+      <button class="phim" data-c="ä">ä</button><button class="phim" data-c="ö">ö</button><button class="phim" data-c="ü">ü</button><button class="phim" data-c="ß">ß</button>
+      <button class="phim" id="hoa1" aria-pressed="false" aria-label="Chữ hoa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l8 9h-5v7H9v-7H4z"/></svg></button>
+    </div>
+    <button class="nut nut-chinh" id="kt1" disabled>Kiểm tra</button>
+  </div>
+  <div class="kq" id="kq1" aria-live="polite"><div><b></b><span></span></div><button class="nut nut-muc" id="tiep1">Tiếp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  <div class="bp" aria-hidden="true">
+    <div><span>q</span><span>w</span><span>e</span><span>r</span><span>t</span><span>z</span><span>u</span><span>i</span><span>o</span><span>p</span></div>
+    <div><span>a</span><span>s</span><span>d</span><span>f</span><span>g</span><span>h</span><span>j</span><span>k</span><span>l</span></div>
+    <div><span class="vua">⇧</span><span>y</span><span>x</span><span>c</span><span>v</span><span>b</span><span>n</span><span>m</span><span class="vua">⌫</span></div>
+    <div><span class="vua">?123</span><span class="dai"></span><span class="vua">Xong</span></div>
+  </div>
+</div></section>
+
+<section class="man"><p>2. Nghe: dòng đang đọc nổi lên, chữ sáng dần theo giọng đọc</p>
+<div class="may" id="m2">
+  <div class="dau"><button class="dong" aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="vach"><i class="x"></i><i class="x"></i><i class="d"></i><i></i><i></i></div><span class="nho">3/5</span></div>
+  <div class="le" style="padding-bottom:8px"><p class="nho">K01C · Hội thoại</p><h1 style="font-size:1.5rem">An der Rezeption</h1></div>
+  <div class="cuon"><div class="thoai" id="thoai"></div></div>
+  <div class="phat">
+    <div class="moc" id="moc" aria-hidden="true"></div>
+    <div class="hang">
+      <button class="tron" id="lui" aria-label="Câu trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="tron to" id="choi" aria-label="Nghe cả hội thoại"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg></button>
+      <button class="tron" id="toi" aria-label="Câu sau"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <span class="vt" id="vt" aria-live="off">Câu 1/6</span>
+      <button class="toc" id="toc" aria-label="Tốc độ đọc">1×</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="man"><p>3. Đọc: tra chữ gọn một kết quả, trả lời từng câu, xem được dẫn chứng</p>
+<div class="may" id="m3">
+  <div class="le" style="padding-top:18px"><p class="nho">A1 · Truyện · 309 từ</p><h1 style="font-size:1.5rem;margin-bottom:8px" lang="de">Was ist typisch deutsch?</h1></div>
+  <div class="cuon" id="cuon3"><div class="bai" lang="de" id="bai3"></div></div>
+  <div class="tra" id="tra3" role="dialog" aria-label="Nghĩa của từ"></div>
+  <div class="ngan mo" id="ngan3">
+    <button class="tay" id="tay3" aria-expanded="true"><span id="tencau3">Câu 1/4</span><span class="cham" id="cham3" aria-hidden="true"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+    <div class="than"><div><div class="trong" id="trong3"></div></div></div>
+  </div>
+</div></section>
+
+<section class="man"><p>4. Nói: bấm micro để nói, nghe lại bài của mình, so với bài mẫu</p>
+<div class="may" id="m4">
+  <div class="cuon le" style="padding-top:18px;padding-bottom:24px">
+    <p class="nho">B1 · Goethe-Zertifikat · Teil 1</p>
+    <h1 style="font-size:1.5rem" lang="de">Gemeinsam planen</h1>
+    <p style="margin-top:6px" lang="de">Planen Sie eine Feier.</p>
+    <div class="the-goi" lang="de"><span>Wann?</span><span>Wo?</span><span>Essen?</span><span>Wer?</span></div>
+    <div class="buoc"><span class="x" id="b1">1 · Nói</span><span id="b2">2 · Nghe lại</span><span id="b3">3 · Tự chấm</span></div>
+    <div class="san">
+      <button class="mic" id="mic" aria-label="Bắt đầu nói"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <p class="gio" id="gio">0:00</p>
+      <div class="song" id="song" aria-hidden="true"></div>
+      <p class="nho" id="loimic">Bấm micro rồi nói. Tối đa 1:30. Bản ghi chỉ nằm trên máy bạn.</p>
+    </div>
+    <div class="nghe-lai" id="nghelai">
+      <div class="dong-nghe"><button class="tron" data-nghe aria-label="Nghe bài của bạn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg></button><div><b>Bài của bạn</b><span class="nho so" id="dai4">0:00</span><div class="tr"><i></i></div></div></div>
+      <div class="dong-nghe"><button class="tron" data-nghe aria-label="Nghe bài mẫu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg></button><div><b>Bài mẫu</b><span class="nho">0:24 · giọng đọc của máy</span><div class="tr"><i></i></div></div></div>
+      <p style="margin-top:16px;font-weight:700">Bạn thấy bài của mình thế nào?</p>
+      <div class="tu-cham" role="group" aria-label="Tự chấm"><button aria-pressed="false">Chưa đạt</button><button aria-pressed="false">Tạm được</button><button aria-pressed="false">Tốt</button></div>
+      <div class="hang-nut"><button class="nut nut-vien" id="noilai">Nói lại</button><button class="nut nut-muc">Phần tiếp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="man rong"><p>5. Máy tính bảng và máy tính: bài đọc bên trái, câu hỏi bên phải; phím ký tự nằm dưới ô, Enter để kiểm tra</p>
+<div class="may" id="m5">
+  <div class="hai">
+    <div class="trai"><div class="le" style="padding:24px 24px 0"><p class="nho">A1 · Truyện · 309 từ</p><h1 style="font-size:1.75rem;margin-bottom:8px" lang="de">Was ist typisch deutsch?</h1></div><div class="bai" style="padding-inline:24px" lang="de" id="bai5"></div></div>
+    <div class="phai">
+      <p class="nho" style="font-weight:600">Câu 3/4</p>
+      <div class="cham" style="display:flex;gap:5px;margin:8px 0 16px" aria-hidden="true"><i class="d"></i><i class="s"></i><i class="n"></i><i></i></div>
+      <p class="cauhoi" lang="de">In Berlin ist das Wetter schlecht, es ______ oft.</p>
+      <input class="o" id="o5" lang="de" value="regnet" aria-label="Chữ còn thiếu" autocomplete="off">
+      <div class="kytu" role="group" aria-label="Ký tự tiếng Đức"><button class="phim">ä</button><button class="phim">ö</button><button class="phim">ü</button><button class="phim">ß</button><button class="phim" aria-label="Chữ hoa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l8 9h-5v7H9v-7H4z"/></svg></button></div>
+      <div class="hang-nut"><button class="nut nut-chinh">Kiểm tra<kbd>Enter</kbd></button></div>
+      <p class="nho" style="margin-top:20px">Trả lời xong một câu là biết đúng sai ngay và xem được câu dẫn chứng trong bài. Điểm cả bài được lưu khi xong câu cuối.</p>
+    </div>
+  </div>
+</div></section>
+</div>
+
+<script>
+const $ = (s, g = document) => g.querySelector(s), $$ = (s, g = document) => [...g.querySelectorAll(s)];
+const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6 6 18\"/></svg>", "play": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 5v14l12-7z\"/></svg>", "pause": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 5v14M16 5v14\"/></svg>", "prev": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 6l-6 6 6 6\"/></svg>", "next": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\"/></svg>", "mic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"/></svg>", "stop": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"2\"/></svg>", "star": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.500-.8z\"/></svg>", "shift": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4l8 9h-5v7H9v-7H4z\"/></svg>", "arrow": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg>", "check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.500 10 17.500 19 7\"/></svg>", "up": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 15l6-6 6 6\"/></svg>", "vol": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 10v4h3l5 4V6l-5 4zM16 9a4 4 0 0 1 0 6\"/></svg>"};
+
+// 1. Ô điền
+(() => {
+  const o = $('#o1'), kt = $('#kt1'), hoa = $('#hoa1'), kq = $('#kq1'), thanh = $('#thanh1');
+  const DAP = 'null eins fünf eins vier vier fünf fünf';
+  const HOA = { 'ä': 'Ä', 'ö': 'Ö', 'ü': 'Ü', 'ß': 'ẞ' };
+  const doi = () => { kt.disabled = o.value.trim() === ''; $('#nhac1').classList.toggle('hien', /[ăâêôơưđ\u0300-\u0309\u031B\u0323]/i.test(o.value.normalize('NFD').replace(/[aou]\u0308/gi, ''))); };
+  o.addEventListener('input', doi);
+  $$('.phim[data-c]', thanh).forEach((p) => p.addEventListener('click', () => {
+    const c = p.textContent, a = o.selectionStart ?? o.value.length, b = o.selectionEnd ?? a;
+    o.value = o.value.slice(0, a) + c + o.value.slice(b); o.focus(); o.setSelectionRange(a + 1, a + 1);
+    if (hoa.getAttribute('aria-pressed') === 'true') hoa.click();
+    doi();
+  }));
+  hoa.addEventListener('click', () => { const bat = hoa.getAttribute('aria-pressed') !== 'true'; hoa.setAttribute('aria-pressed', bat); $$('.phim[data-c]', thanh).forEach((p) => p.textContent = bat ? HOA[p.dataset.c] : p.dataset.c); });
+  const cham = () => {
+    if (kt.disabled) return;
+    const dung = o.value.trim().toLowerCase().replace(/\s+/g, ' ') === DAP;
+    o.readOnly = true; o.className = 'o ' + (dung ? 'dung' : 'sai'); thanh.style.display = 'none'; kq.className = 'kq ' + (dung ? 'dung' : 'sai');
+    $('b', kq).textContent = dung ? 'Đúng rồi' : 'Chưa đúng'; $('span', kq).textContent = dung ? 'null eins fünf eins, vier vier fünf fünf' : 'Đáp án: ' + DAP;
+    $('#tiep1').focus();
+  };
+  kt.addEventListener('click', cham); o.addEventListener('keydown', (e) => { if (e.key === 'Enter') cham(); });
+  $('#tiep1').addEventListener('click', () => { o.readOnly = false; o.value = ''; o.className = 'o'; kq.className = 'kq'; thanh.style.display = ''; doi(); o.focus(); });
+})();
+
+// 2. Nghe: giả lập giọng đọc bằng đồng hồ, mỗi chữ khoảng 320 ms
+(() => {
+  const L = [['Rezeption', 'Guten Tag! Wie heißen Sie?', 'Hello! What is your name?'], ['Kofi', 'Ich heiße Kofi Mensah.', 'My name is Kofi Mensah.'], ['Rezeption', 'Wie ist Ihre Handynummer?', 'What is your mobile number?'],
+    ['Kofi', 'Null eins sieben sechs, eins zwei drei vier fünf sechs sieben.', 'Zero one seven six, one two three four five six seven.'], ['Rezeption', 'Danke. Sprechen Sie Deutsch?', 'Thank you. Do you speak German?'], ['Kofi', 'Ein bisschen. Ich spreche Englisch und Twi.', 'A little. I speak English and Twi.']];
+  const thoai = $('#thoai'), moc = $('#moc'), choi = $('#choi'), vt = $('#vt'), toc = $('#toc');
+  thoai.innerHTML = L.map(([ai, de, en], i) => `<button class="luot${ai === 'Kofi' ? ' p' : ''}" data-i="${i}"><small>${ai}</small><span class="de-c" lang="de">${de.split(' ').map((w) => `<span>${w}</span>`).join(' ')}</span><span class="dich" lang="en">${en}</span></button>`).join('');
+  moc.innerHTML = L.map(() => '<i><b></b></i>').join('');
+  const luot = $$('.luot', thoai), vach = $$('b', moc);
+  let cau = 0, chu = 0, hen = null, nhanh = 1;
+  const ve = () => {
+    luot.forEach((l, i) => { l.classList.toggle('nay', i === cau && hen !== null); l.classList.toggle('qua', i < cau); $$('.de-c span', l).forEach((s, j) => s.classList.toggle('r', i === cau && j < chu)); });
+    vach.forEach((v, i) => v.style.width = i < cau ? '100%' : i === cau ? Math.round(100 * chu / L[cau][1].split(' ').length) + '%' : '0');
+    vt.textContent = `Câu ${cau + 1}/${L.length}`; thoai.classList.toggle('dang-nghe', hen !== null);
+    choi.innerHTML = hen !== null ? IC.pause : IC.play; choi.setAttribute('aria-label', hen !== null ? 'Tạm dừng' : 'Nghe cả hội thoại');
+  };
+  const dung = () => { clearInterval(hen); hen = null; ve(); };
+  const chay = () => {
+    clearInterval(hen);
+    hen = setInterval(() => {
+      const n = L[cau][1].split(' ').length;
+      if (chu < n + 1) chu++; else if (cau < L.length - 1) { cau++; chu = 0; luot[cau].scrollIntoView({ block: 'center' }); } else { cau = 0; chu = 0; return dung(); }
+      ve();
+    }, 320 / nhanh);
+    luot[cau].scrollIntoView({ block: 'center' }); ve();
+  };
+  const toiCau = (i) => { cau = Math.max(0, Math.min(L.length - 1, i)); chu = 0; chay(); };
+  choi.addEventListener('click', () => hen !== null ? dung() : chay());
+  $('#lui').addEventListener('click', () => toiCau(cau - 1)); $('#toi').addEventListener('click', () => toiCau(cau + 1));
+  luot.forEach((l) => l.addEventListener('click', () => toiCau(+l.dataset.i)));
+  toc.addEventListener('click', () => { nhanh = nhanh === 1 ? 0.75 : 1; toc.textContent = nhanh === 1 ? '1×' : '0,75×'; if (hen !== null) chay(); });
+  window.mau2 = (c, k) => { clearInterval(hen); cau = c; chu = k; hen = -1; ve(); luot[cau].scrollIntoView({ block: 'center' }); };
+  ve();
+})();
+
+// 3 và 5. Đọc
+const DOAN = ['Mein Vater sagt, die Deutschen spielen gut Fußball. Aber mein Vater spielt nicht Fußball. Er schaut Sport nur im Fernsehen.',
+  'Ich bin Jack. Ich komme aus Sizilien. Seit einem Monat wohne ich in Berlin. Das Wetter ist schlecht hier. Es regnet oft und es ist kalt.',
+  'Ich wohne in Kreuzberg. Das ist ein Stadtteil in Berlin. Ich wohne in einer WG, kurz für: Wohngemeinschaft. Wir sprechen meistens Englisch.'];
+const TU = { 'fußball': ['<i>der</i> Fußball', 'số nhiều: die Fußbälle', 'football, soccer'], 'bin': ['sein', 'ich <b>bin</b> · du bist · er ist', 'to be'], 'regnet': ['regnen', 'es <b>regnet</b>', 'to rain'],
+  'kreuzberg': ['Kreuzberg', 'tên riêng', 'Tên riêng (người, nơi chốn) không có trong từ điển.'], 'im': ['in + dem', 'dạng gộp', 'in the'], 'wg': ['<i>die</i> WG', 'viết tắt của Wohngemeinschaft', 'shared flat'] };
+const veBai = (g) => { g.innerHTML = DOAN.map((d, i) => `<p data-d="${i}">${d.replace(/[A-Za-zÄÖÜäöüß]+/g, (w) => `<u tabindex="-1">${w}</u>`)}</p>`).join(''); };
+veBai($('#bai3')); veBai($('#bai5'));
+(() => {
+  const tra = $('#tra3'), bai = $('#bai3'), ngan = $('#ngan3'), may = $('#m3');
+  const dong = () => { tra.classList.remove('hien'); $$('u.chon', bai).forEach((u) => u.classList.remove('chon')); };
+  bai.addEventListener('click', (e) => {
+    const u = e.target.closest('u'); if (!u) return dong();
+    dong(); u.classList.add('chon');
+    const m = TU[u.textContent.toLowerCase()] ?? [u.textContent, '', 'Bản mẫu chỉ có nghĩa cho vài chữ: Fußball, bin, regnet, im, WG, Kreuzberg.'];
+    tra.innerHTML = `<button class="dong" aria-label="Đóng">${IC.x}</button><p class="tu">${m[0]}</p><p class="dang">${m[1]}</p><p class="nghia" lang="en">${m[2]}</p>` + (m[1] === 'tên riêng' || !TU[u.textContent.toLowerCase()] ? '' : `<div class="hang"><button>${IC.star} Lưu vào sổ tay</button><button>${IC.vol} Nghe</button></div>`);
+    tra.classList.add('hien');
+    const r = u.getBoundingClientRect(), k = may.getBoundingClientRect();
+    tra.style.top = Math.min(r.bottom - k.top + 8, k.height - ngan.offsetHeight - tra.offsetHeight - 8) + 'px';
+    $('.dong', tra).addEventListener('click', dong);
+  });
+  $('#cuon3').addEventListener('scroll', dong);
+
+  const Q = [{ h: 'Jack kommt aus …', lc: ['Potsdam', 'Sizilien', 'Berlin'], d: 1, doan: 1, cau: 'Ich komme aus Sizilien.' }, { h: 'Der Vater von Jack spielt gut Fußball.', lc: ['Đúng', 'Sai', 'Không có trong bài'], d: 1, doan: 0, cau: 'Aber mein Vater spielt nicht Fußball.' },
+    { h: 'In Berlin regnet es …', lc: ['nie', 'selten', 'oft'], d: 2, doan: 1, cau: 'Es regnet oft und es ist kalt.' }, { h: 'In der WG spricht Jack meistens …', lc: ['Deutsch', 'Englisch', 'Italienisch'], d: 1, doan: 2, cau: 'Wir sprechen meistens Englisch.' }];
+  const kq = [], trong = $('#trong3'), cham = $('#cham3'); let i = 0, chon = null;
+  const boDan = () => $$('mark', bai).forEach((m) => m.replaceWith(...m.childNodes));
+  const ve = () => {
+    const q = Q[i], xong = kq[i] !== undefined;
+    $('#tencau3').textContent = i < Q.length ? `Câu ${i + 1}/${Q.length}` : 'Xong bài';
+    cham.innerHTML = Q.map((_, j) => `<i class="${kq[j] === true ? 'd' : kq[j] === false ? 's' : j === i ? 'n' : ''}"></i>`).join('');
+    if (i >= Q.length) { const n = kq.filter(Boolean).length; trong.innerHTML = `<p class="cauhoi">Bạn đúng ${n}/${Q.length} câu.</p><p class="nho">Kết quả đã lưu. Câu sai được đưa vào phần ôn lại.</p><div class="hang-nut"><button class="nut nut-vien" id="lai3">Làm lại</button><button class="nut nut-muc">Bài tiếp ${IC.arrow}</button></div>`; $('#lai3').onclick = () => { kq.length = 0; i = 0; chon = null; boDan(); ve(); }; return; }
+    trong.innerHTML = `<p class="cauhoi" lang="de">${q.h}</p><div role="radiogroup" aria-label="Lựa chọn">` + q.lc.map((c, j) => `<button class="lc${xong && j === q.d ? ' dung' : xong && j === chon && j !== q.d ? ' sai' : ''}" role="radio" aria-checked="${j === chon}" data-j="${j}"${xong ? ' disabled' : ''}>${c}</button>`).join('') + '</div>'
+      + (xong ? `<p class="loi" aria-live="polite"><b class="${kq[i] ? 'd' : 's'}">${kq[i] ? 'Đúng rồi.' : 'Chưa đúng.'}</b> <button id="dan3">Xem câu dẫn chứng trong bài</button></p><div class="hang-nut"><button class="nut nut-muc" id="sau3">${i === Q.length - 1 ? 'Xem kết quả' : 'Câu tiếp'} ${IC.arrow}</button></div>` : `<div class="hang-nut"><button class="nut nut-chinh" id="kt3"${chon === null ? ' disabled' : ''}>Kiểm tra</button></div>`);
+    $$('.lc', trong).forEach((b) => b.onclick = () => { chon = +b.dataset.j; ve(); });
+    if ($('#kt3')) $('#kt3').onclick = () => { kq[i] = chon === q.d; ve(); };
+    if ($('#sau3')) $('#sau3').onclick = () => { i++; chon = null; boDan(); ve(); };
+    if ($('#dan3')) $('#dan3').onclick = () => { boDan(); dong(); const p = $(`p[data-d="${q.doan}"]`, bai); p.innerHTML = p.innerHTML; const t = p.textContent, a = t.indexOf(q.cau); if (a < 0) return; const r = document.createRange(); let dem = 0, dau, cuoi; const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); for (let n; (n = w.nextNode());) { const l = n.length; if (!dau && a < dem + l) dau = [n, a - dem]; if (a + q.cau.length <= dem + l) { cuoi = [n, a + q.cau.length - dem]; break; } dem += l; } r.setStart(...dau); r.setEnd(...cuoi); const m = document.createElement('mark'); m.append(r.extractContents()); r.insertNode(m); m.scrollIntoView({ block: 'center' }); };
+  };
+  $('#tay3').addEventListener('click', () => { const mo = ngan.classList.toggle('mo'); $('#tay3').setAttribute('aria-expanded', mo); dong(); });
+  window.mau3 = (buoc) => { if (buoc === 'tra') $$('u', bai).find((u) => u.textContent === 'Fußball').click(); if (buoc === 'sai') { chon = 0; kq[0] = false; ve(); $('#dan3').click(); } };
+  ve();
+})();
+
+// 4. Nói: giả lập micro
+(() => {
+  const mic = $('#mic'), gio = $('#gio'), song = $('#song'), loi = $('#loimic'), lai = $('#nghelai');
+  song.innerHTML = '<i></i>'.repeat(24); const cot = $$('i', song);
+  let hen = null, giay = 0;
+  const chu = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  const dung = () => { clearInterval(hen); hen = null; mic.classList.remove('ghi'); mic.innerHTML = IC.mic; mic.setAttribute('aria-label', 'Nói lại'); cot.forEach((c) => c.style.height = '6px'); if (giay < 1) return; lai.classList.add('hien'); $('#dai4').textContent = chu(giay); $('#b2').classList.add('x'); $('#b3').classList.add('x'); loi.textContent = 'Đã ghi xong. Nghe lại rồi so với bài mẫu.'; };
+  const ghi = () => { giay = 0; lai.classList.remove('hien'); mic.classList.add('ghi'); mic.innerHTML = IC.stop; mic.setAttribute('aria-label', 'Dừng'); loi.textContent = 'Đang ghi. Bấm lần nữa để dừng.'; let n = 0; hen = setInterval(() => { n++; cot.forEach((c, j) => c.style.height = 6 + Math.round(Math.abs(Math.sin(n * .9 + j * 1.3)) * 26) + 'px'); if (n % 8 === 0) { giay++; gio.textContent = chu(giay); if (giay >= 90) dung(); } }, 125); };
+  mic.addEventListener('click', () => hen ? dung() : ghi());
+  $('#noilai').addEventListener('click', () => { gio.textContent = '0:00'; ghi(); });
+  $$('[data-nghe]').forEach((b) => b.addEventListener('click', () => { const v = $('.tr i', b.parentElement); let p = 0; b.innerHTML = IC.pause; const h = setInterval(() => { p += 4; v.style.width = p + '%'; if (p >= 100) { clearInterval(h); b.innerHTML = IC.play; v.style.width = '0'; } }, 120); }));
+  $$('.tu-cham button').forEach((b) => b.addEventListener('click', () => $$('.tu-cham button').forEach((x) => x.setAttribute('aria-pressed', x === b))));
+  window.mau4 = (s) => { giay = s; gio.textContent = chu(s); dung(); };
+})();
+</script>
+</body>
+</html>
