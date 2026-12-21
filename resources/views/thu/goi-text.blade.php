@@ -4,7 +4,7 @@
 {!! $cau !!}
 @endforeach
 
-{!! $tg['nut'] }}: {{ $tg['url'] !!}
+{!! $tg['nut'] !!}: {!! $tg['url'] !!}
 
 @foreach ($tg['chan'] as $doan)
 {!! $doan !!}
