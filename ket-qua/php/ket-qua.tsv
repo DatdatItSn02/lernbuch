@@ -623,6 +623,14 @@ dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	sửa: đổi thứ tự và to�
 dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	danh sách: hàng loạt "Bật" bỏ qua ảnh thiếu điều kiện; "Tắt"
 dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	lịch: 15 dòng; Đổi ảnh ghim đúng ngày; Bỏ ghim; Bốc lại
 dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	xoá ảnh: file mất, lịch từ hôm nay bỏ
+dat	pest	-	tests/Feature/AnhTuNapTest.php	gắn ảnh: thẻ có image p-…, image_quality 2, file trong kho, sổ media_assets có nguồn và ghi chú
+dat	pest	-	tests/Feature/AnhTuNapTest.php	chạy lại: thẻ đã có ảnh thì bỏ qua, không tải; --tai-lai thì thay ảnh và dọn file cũ không còn ai dùng
+dat	pest	-	tests/Feature/AnhTuNapTest.php	hai thẻ cùng một ảnh: một file, một dòng sổ
+dat	pest	-	tests/Feature/AnhTuNapTest.php	mục hỏng bị bỏ qua, mục khác vẫn vào, mã thoát 0: giấy phép buộc ghi tên, thẻ không có, 404, không phải ảnh, thẻ của người dùng, thẻ đã xoá
+dat	pest	-	tests/Feature/AnhTuNapTest.php	--thu: chỉ kiểm, không tải, không ghi gì
+dat	pest	-	tests/Feature/AnhTuNapTest.php	vượt trần kho thì bỏ qua mục đó, không để lại file
+dat	pest	-	tests/Feature/AnhTuNapTest.php	file không đọc được thì mã thoát 1
+dat	pest	-	tests/Feature/AnhTuNapTest.php	url ảnh của thẻ: p-… ra /anh-tu/<mã>.jpg, mã OpenMoji thì null
 dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	chưa đăng nhập: 401 có mã chua_dang_nhap, lời nhắn tiếng Việt, không lộ dữ liệu
 dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	chưa xác minh email: 403 có mã chua_xac_minh
 dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	GET /toi: mã ULID thay cho id số, cài đặt mặc định, khoá học từ dữ liệu khởi tạo
