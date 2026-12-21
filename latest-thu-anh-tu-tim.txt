@@ -1,129 +1,127 @@
 workflow: thu-anh-tu  job: tim  status: success
-commit: 8ab1565f50bfe9d1bcd8e1b426dfd255912a34ff  ref: thu/anh-tu-vung  run: 50724004087
+commit: 48eb4338b5b6ba8e4cd7dbca06b6fb553b430c5a  ref: thu/anh-tu-vung  run: 50726832491
 
-KẾT QUẢ {"so_tu": 120, "W": 54, "W_tu_do": 22, "C": 51, "O": 9, "it_nhat_mot_tu_do": 68, "openverse_bi_chan": true}
+KẾT QUẢ {"so_tu": 120, "W": 22, "W_tu_do": 22, "C": 96, "O": 0, "it_nhat_mot_tu_do": 99, "openverse_bi_chan": false}
 
 ----- cuối log -----
-  1. der Lehrer: W1 C2 O2
-  2. die Firma: W1 C0 O2
-  3. der Schnee: W1 C0 O2
-  4. das Computerspiel: W1 C2 O2
-  5. der Friseur: W1 C2 O2
-  6. der Monat: W0 C0 O2
-  7. der Kalender: W1 C0 O2
-  8. das Gemüse: W1 C2 O2
-  9. die Ärztin: W1 C0 O2
-  lỗi api.openverse.org: HTTP Error 429: Too Many Requests
-  api.openverse.org giới hạn yêu cầu ẩn danh: bỏ nguồn này
- 10. der Nachtisch: W0 C0 O0
- 11. der Fußball: W1 C0 O0
- 12. der Bäcker: W1 C0 O0
- 13. der Kindergarten: W1 C0 O0
- 14. der Freitag: W0 C2 O0
- 15. die Tastatur: W1 C0 O0
- 16. das Hähnchen: W1 C1 O0
- 17. die Lektion: W1 C2 O0
- 18. der Krankenwagen: W1 C0 O0
- 19. die Straße: W1 C0 O0
+  1. der Lehrer: W1 C2 O0
+  2. die Firma: W0 C3 O0
+  3. der Schnee: W1 C4 O0
+  4. das Computerspiel: W0 C2 O0
+  5. der Friseur: W0 C1 O0
+  6. der Monat: W0 C2 O0
+  7. der Kalender: W1 C0 O0
+  8. das Gemüse: W0 C1 O0
+  9. die Ärztin: W1 C2 O0
+ 10. der Nachtisch: W0 C3 O0
+ 11. der Fußball: W0 C1 O0
+ 12. der Bäcker: W1 C1 O0
+ 13. der Kindergarten: W0 C0 O0
+ 14. der Freitag: W0 C1 O0
+ 15. die Tastatur: W0 C0 O0
+ 16. das Hähnchen: W0 C1 O0
+ 17. die Lektion: W0 C1 O0
+ 18. der Krankenwagen: W0 C2 O0
+ 19. die Straße: W0 C2 O0
  20. der Preis: W1 C0 O0
- 21. das Bürgeramt: W1 C1 O0
+ 21. das Bürgeramt: W0 C1 O0
  22. die Sommerferien: W0 C2 O0
  23. die Gewerkschaft: W1 C2 O0
- 24. das WLAN: W1 C2 O0
- 25. das Gehalt: W1 C0 O0
- 26. das Navi: W0 C2 O0
+ 24. das WLAN: W0 C1 O0
+ 25. das Gehalt: W0 C1 O0
+ 26. das Navi: W0 C1 O0
  27. die Pflicht: W0 C2 O0
- 28. die Zahl: W1 C0 O0
- 29. die Versandkosten: W0 C2 O0
- 30. die Übersetzung: W1 C2 O0
- 31. der Bewerber: W0 C0 O0
- 32. das Geschlecht: W0 C0 O0
+ 28. die Zahl: W0 C3 O0
+ 29. die Versandkosten: W0 C1 O0
+ 30. die Übersetzung: W0 C1 O0
+ 31. der Bewerber: W0 C1 O0
+ 32. das Geschlecht: W0 C1 O0
  33. der Verband: W0 C0 O0
  34. das Heimatland: W0 C2 O0
- 35. die Halsschmerzen: W1 C0 O0
- 36. der Umzug: W0 C0 O0
- 37. der Anruf: W0 C0 O0
- 38. das Schild: W1 C0 O0
- 39. das Paar: W1 C2 O0
+ 35. die Halsschmerzen: W1 C1 O0
+ 36. der Umzug: W0 C1 O0
+ 37. der Anruf: W0 C2 O0
+ 38. das Schild: W1 C3 O0
+ 39. das Paar: W0 C2 O0
  40. der Chef: W0 C0 O0
- 41. die Tiefgarage: W1 C1 O0
+ 41. die Tiefgarage: W0 C2 O0
  42. die Hauptaussage: W0 C2 O0
- 43. die Einwegflasche: W0 C0 O0
+ 43. die Einwegflasche: W0 C1 O0
  44. der Ablauf: W0 C2 O0
- 45. das Pech: W0 C0 O0
- 46. das Kindergeld: W0 C2 O0
- 47. die Buchhandlung: W1 C0 O0
- 48. die Demokratie: W1 C0 O0
- 49. der Satz: W0 C0 O0
- 50. die Kleiderspende: W0 C0 O0
- 51. die Tätigkeit: W1 C0 O0
- 52. die Journalistin: W1 C0 O0
+ 45. das Pech: W0 C1 O0
+ 46. das Kindergeld: W0 C0 O0
+ 47. die Buchhandlung: W0 C1 O0
+ 48. die Demokratie: W0 C1 O0
+ 49. der Satz: W0 C3 O0
+ 50. die Kleiderspende: W0 C2 O0
+ 51. die Tätigkeit: W1 C1 O0
+ 52. die Journalistin: W0 C1 O0
  53. der Respekt: W1 C2 O0
  54. der Ladenschluss: W0 C0 O0
- 55. die Reiseroute: W0 C0 O0
- 56. das Werk: W0 C2 O0
- 57. der Komfort: W0 C0 O0
+ 55. die Reiseroute: W0 C3 O0
+ 56. das Werk: W0 C1 O0
+ 57. der Komfort: W0 C2 O0
  58. der Gesundheitstag: W0 C1 O0
- 59. das Schach: W1 C0 O0
- 60. das Diagramm: W1 C2 O0
- 61. die Bücherei: W1 C0 O0
- 62. die Patenschaft: W0 C2 O0
- 63. der Wahlkreis: W0 C2 O0
+ 59. das Schach: W0 C3 O0
+ 60. das Diagramm: W1 C1 O0
+ 61. die Bücherei: W0 C1 O0
+ 62. die Patenschaft: W0 C1 O0
+ 63. der Wahlkreis: W0 C1 O0
  64. die Partnerschaft: W0 C2 O0
  65. das Feedback: W1 C0 O0
- 66. der Rand: W0 C0 O0
- 67. die Begegnung: W0 C2 O0
- 68. der Lesestil: W0 C0 O0
- 69. der Balken: W0 C2 O0
- 70. die Nutzungsbedingungen: W0 C0 O0
- 71. die Einigung: W0 C0 O0
- 72. die Desinformation: W1 C1 O0
- 73. die Mimik: W1 C0 O0
+ 66. der Rand: W0 C2 O0
+ 67. die Begegnung: W0 C3 O0
+ 68. der Lesestil: W0 C1 O0
+ 69. der Balken: W0 C3 O0
+ 70. die Nutzungsbedingungen: W0 C2 O0
+ 71. die Einigung: W0 C1 O0
+ 72. die Desinformation: W0 C1 O0
+ 73. die Mimik: W0 C0 O0
  74. die Kurzgeschichte: W0 C2 O0
- 75. die Nachrichtenagentur: W1 C0 O0
- 76. der Widerspruch: W0 C0 O0
+ 75. die Nachrichtenagentur: W0 C1 O0
+ 76. der Widerspruch: W0 C2 O0
  77. das Handout: W0 C2 O0
- 78. die Ladesäule: W1 C0 O0
- 79. die Einschränkung: W0 C2 O0
- 80. der Dünger: W1 C0 O0
- 81. die Tilgung: W0 C0 O0
- 82. der Ekel: W1 C0 O0
- 83. der Untersuchungsgegenstand: W0 C0 O0
- 84. der Anwalt: W1 C2 O0
- 85. das Assistenzsystem: W0 C2 O0
+ 78. die Ladesäule: W0 C1 O0
+ 79. die Einschränkung: W0 C0 O0
+ 80. der Dünger: W0 C1 O0
+ 81. die Tilgung: W0 C1 O0
+ 82. der Ekel: W1 C3 O0
+ 83. der Untersuchungsgegenstand: W0 C1 O0
+ 84. der Anwalt: W0 C1 O0
+ 85. das Assistenzsystem: W0 C0 O0
  86. die Beratungsstelle: W0 C0 O0
- 87. die Kenntnisprüfung: W0 C1 O0
- 88. der Fachbegriff: W0 C2 O0
+ 87. die Kenntnisprüfung: W0 C2 O0
+ 88. der Fachbegriff: W0 C0 O0
  89. die Verkürzung: W0 C2 O0
- 90. die Komposition: W1 C0 O0
+ 90. die Komposition: W1 C1 O0
  91. die Erwerbsbevölkerung: W0 C0 O0
  92. der Gegenvorschlag: W0 C0 O0
- 93. der Puls: W1 C0 O0
+ 93. der Puls: W0 C2 O0
  94. der Energiepreis: W0 C0 O0
  95. die Zeitverschwendung: W0 C2 O0
  96. der Engpass: W0 C2 O0
- 97. die Zielvereinbarung: W0 C0 O0
+ 97. die Zielvereinbarung: W0 C1 O0
  98. der Fachtext: W0 C0 O0
- 99. der Handlungsspielraum: W0 C0 O0
-100. das Wertpapier: W1 C0 O0
-101. der Schulträger: W0 C2 O0
-102. der Kunstraub: W0 C0 O0
+ 99. der Handlungsspielraum: W0 C1 O0
+100. das Wertpapier: W1 C3 O0
+101. der Schulträger: W0 C0 O0
+102. der Kunstraub: W0 C1 O0
 103. der Reisemangel: W0 C0 O0
-104. die Konversion: W1 C2 O0
+104. die Konversion: W1 C1 O0
 105. die Entwicklungskosten: W0 C0 O0
 106. der Dauerstress: W0 C0 O0
 107. der Übernachtungsgast: W0 C0 O0
-108. die Korruption: W1 C0 O0
-109. die Saison: W1 C2 O0
-110. die Reproduzierbarkeit: W0 C0 O0
+108. die Korruption: W1 C1 O0
+109. die Saison: W0 C2 O0
+110. die Reproduzierbarkeit: W0 C3 O0
 111. die Dürreperiode: W0 C2 O0
-112. das Auktionshaus: W1 C2 O0
-113. der Lebensstandard: W1 C0 O0
+112. das Auktionshaus: W0 C1 O0
+113. der Lebensstandard: W1 C2 O0
 114. das Gefängnis: W1 C2 O0
-115. die Differenzierung: W0 C2 O0
+115. die Differenzierung: W0 C1 O0
 116. das Lohndumping: W0 C0 O0
-117. die Schifffahrt: W1 C1 O0
-118. der Wasserhaushalt: W0 C2 O0
-119. der Pionier: W1 C0 O0
-120. das Korpus: W0 C2 O0
-KẾT QUẢ {"so_tu": 120, "W": 54, "W_tu_do": 22, "C": 51, "O": 9, "it_nhat_mot_tu_do": 68, "openverse_bi_chan": true}
+117. die Schifffahrt: W1 C2 O0
+118. der Wasserhaushalt: W0 C1 O0
+119. der Pionier: W1 C2 O0
+120. das Korpus: W0 C1 O0
+KẾT QUẢ {"so_tu": 120, "W": 22, "W_tu_do": 22, "C": 96, "O": 0, "it_nhat_mot_tu_do": 99, "openverse_bi_chan": false}
