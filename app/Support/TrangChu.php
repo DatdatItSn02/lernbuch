@@ -9,7 +9,10 @@ use Illuminate\Support\Facades\DB;
 /** Số liệu của trang chủ: nội dung đang xuất bản, đếm từ database, nhớ đệm một giờ (không viết cứng số). */
 final class TrangChu
 {
-    public const KHOA_NHO = 'trang-chu.so-lieu';
+    /** Đợt 15 đổi khoá (thêm .v2): nhớ đệm dạng cũ chỉ có the, bai, cau còn trên máy chủ tới một giờ sau deploy. */
+    public const KHOA_NHO = 'trang-chu.so-lieu.v2';
+
+    public const MAC_DINH = ['the' => 0, 'bai' => 0, 'cau' => 0, 'nghe' => 0, 'doc' => 0, 'viet' => 0, 'noi' => 0, 'chuong' => 0, 'capCao' => 0, 'caps' => [], 'chuongDau' => []];
 
     /** Tên cấp theo course_chapters.level (1–6). */
     public const CAP = [1 => 'A1', 2 => 'A2', 3 => 'B1', 4 => 'B2', 5 => 'C1', 6 => 'C2'];
@@ -26,8 +29,7 @@ final class TrangChu
      */
     public static function soLieu(): array
     {
-        /** @var array{the: int, bai: int, cau: int, nghe: int, doc: int, viet: int, noi: int, chuong: int, capCao: int, caps: list<int>, chuongDau: list<array{code: string, title: string, anh: bool}>} */
-        return Cache::remember(self::KHOA_NHO, 3600, function (): array {
+        $so = Cache::remember(self::KHOA_NHO, 3600, function (): array {
             $dem = fn (string $bang): Builder => DB::table($bang)->whereNull('deleted_at')->where('status', 'published');
 
             $caps = array_values(array_map('intval', $dem('course_chapters')->distinct()->orderBy('level')->pluck('level')->all()));
@@ -57,6 +59,10 @@ final class TrangChu
                 'chuongDau' => $chuongDau,
             ];
         });
+
+        // Nhớ đệm thiếu khoá (dạng cũ, hay bị sửa tay) thì lấy số 0 thay vì làm trang chủ lỗi
+        /** @var array{the: int, bai: int, cau: int, nghe: int, doc: int, viet: int, noi: int, chuong: int, capCao: int, caps: list<int>, chuongDau: list<array{code: string, title: string, anh: bool}>} */
+        return array_replace(self::MAC_DINH, is_array($so) ? array_intersect_key($so, self::MAC_DINH) : []);
     }
 
     /** @var array<string, array{focus: array{int, int}, mau: string, rong: int, cao: int}>|null */

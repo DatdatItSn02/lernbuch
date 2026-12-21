@@ -257,3 +257,15 @@ it('kỹ năng: chỉ ô có số lớn hơn 0, số viết theo tiếng; dướ
         ->toContain('--cot: 2')
         ->not->toContain('data-chan');
 });
+
+it('nhớ đệm số liệu dạng cũ (chỉ the, bai, cau) không làm trang chủ lỗi: khoá mới, thiếu khoá thì lấy 0', function () {
+    Cache::put('trang-chu.so-lieu', ['the' => 5, 'bai' => 1, 'cau' => 2], 3600);
+    Cache::put(TrangChu::KHOA_NHO, ['the' => 5, 'bai' => 1, 'cau' => 2], 3600);
+
+    expect(TrangChu::soLieu())->toMatchArray(['the' => 5, 'nghe' => 0, 'chuong' => 0, 'caps' => [], 'chuongDau' => []])
+        ->and(TrangChu::KHOA_NHO)->not->toBe('trang-chu.so-lieu');
+    expect(h1Cua(moTrangL($this, '/')))->toBe(H1_L_VI);
+
+    Cache::put(TrangChu::KHOA_NHO, 'hỏng', 3600);
+    expect(TrangChu::soLieu()['the'])->toBe(0);
+});

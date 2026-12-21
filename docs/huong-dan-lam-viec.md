@@ -579,6 +579,8 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 
 ## 5. Bẫy đã gặp
 
+- **Đổi dạng dữ liệu nằm trong nhớ đệm (`Cache::remember`) thì đổi khoá.** Deploy không xoá nhớ đệm: bản mới đọc phải dạng cũ tới khi hết hạn. Đợt 15 giao diện L: trang chủ trả 500 sau deploy vì `TrangChu::soLieu()` dạng cũ thiếu khoá; deploy tự quay lại. Test được vì nhớ đệm trong test luôn mới, nên viết thêm test đặt sẵn dạng cũ.
+
 **PHP, Pint, Larastan**
 
 - `GET doc/{id}` không bao giờ có `answer`, `evidence`, `distractors`; thứ tự lựa chọn tính từ mã câu (`BaiDoc::luaChon`, md5), nên giữ nguyên qua các lần gọi. Test so lựa chọn theo tên, đừng theo vị trí.
