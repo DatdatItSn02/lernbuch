@@ -4,6 +4,8 @@ Viết 21/12/2026 (Fable), `main` ở `becf47e`, nhánh `work/giao-dien-l` (đ�
 
 **Người dùng 21/12 (13:29):** "lên kế hoạch thiết kế lại toàn bộ trang liên quan tới xem gói, thanh toán, QR, mail biên lai, v.v cải thiện UXUI và thiết kế trang bắt mắt. biên lai không bao gồm tên người bán, số điện thoại và địa chỉ, hãy tham khảo các biên lai của các website nổi tiếng khác".
 
+**Người dùng 21/12 (15:17), sau khi xem bản mẫu:** "Phần đơn giữ tới hay chỉnh thành thời gian đếm ngược và phần thanh toán có thêm logo ngân hàng trên qr". Bản mẫu và mục 4 đã sửa theo.
+
 **Bản mẫu:** `design/mau/goi-thanh-toan.html` (bốn màn cỡ điện thoại: Gói, Thanh toán, Đã thanh toán, thư biên lai). Bản mẫu là chuẩn về bố cục, thứ tự, cỡ chữ, màu. Số tiền, kỳ hạn, mã đơn trong bản mẫu là dữ liệu thử.
 
 **Chưa làm:** đây là kế hoạch. Chỉ làm khi người dùng giao "Làm đợt 17a" (rồi 17b, 17c); mỗi đợt lên `main` khi họ đồng ý.
@@ -67,10 +69,15 @@ File: `screens/Don.tsx`, `lib/don.ts`, i18n nhóm `don`, test, e2e.
 
 1. **Ba bước** (`ol`, `aria-current="step"`): Chọn gói (xong, dấu tích), Chuyển khoản (đang làm, ô `nhan`), Xong.
 2. **Số tiền** ở giữa, cỡ 2,75rem đậm 800; dòng nhỏ phía trên "tên gói · đơn LB…". Có giảm giá thì thêm dòng "Đã trừ n đ (mã …)".
-3. **Thẻ mã QR** nền trắng cố định (kể cả bản tối), bo `rounded-lg`, mã 216px ở giữa; câu "Mở app ngân hàng, chọn quét mã QR."; nút viền "Lưu ảnh mã QR" (tải ảnh `pay.qr` về máy bằng `a[download]`; không tải được thì mở ảnh ở tab mới): người trả ngay trên điện thoại cần ảnh để app ngân hàng đọc.
+   **Đếm ngược** ngay dưới số tiền (người dùng 21/12), thay câu "Đơn giữ tới …": nhãn nền `sunken` có biểu tượng đồng hồ, "Còn 23:41:08", chạy từng giây theo `expires_at`; còn dưới một giờ thì chỉ `MM:SS`; còn dưới 10 phút nhãn chuyển nền `tim-tint`, số màu `pen`. Số dùng `tabular-nums`, có bề rộng tối thiểu để không giật. Về 0: gọi hỏi lại ngay, máy chủ trả `expired` thì sang màn Hết hạn. `role="timer"`, số chạy `aria-hidden`; kèm câu `sr-only` "Còn n giờ m phút để thanh toán" chỉ đổi mỗi phút; giờ hết hạn đầy đủ nằm ở `title`. Đồng hồ máy khách lệch không sao: trạng thái thật do máy chủ quyết. Đơn không có `expires_at` thì không có nhãn.
+3. **Thẻ mã QR** nền trắng cố định (kể cả bản tối), bo `rounded-lg`; dòng đầu thẻ "tên ngân hàng · chủ tài khoản"; mã 216px ở giữa, **logo ngân hàng nằm giữa mã** (người dùng 21/12): ô trắng bo 8px rộng 22% bề ngang mã, viền trắng 4px.
+   - Máy chủ: `VietQr::svg()` tạo mã ở mức sửa lỗi H (`ErrorCorrectionLevel::H()`, hiện là mức mặc định L) để ô logo che giữa mã vẫn quét được; test giải mã lại ảnh có ô che (hoặc ít nhất khẳng định mức H trong SVG) và giữ test nội dung VietQR hiện có.
+   - Logo là file chính thức của ngân hàng do người dùng đưa vào `public/anh/ngan-hang/<mã BIN>.svg` (hoặc `.png`), không tự vẽ lại. `GET /don/{id}` trả thêm `pay.bank_logo` (đường dẫn khi có file, `null` khi không). Không có file: không có ô giữa mã, chỉ có tên ngân hàng ở dòng đầu thẻ.
+   - Ảnh tải về từ nút "Lưu ảnh mã QR" là mã không có logo (ảnh SVG của máy chủ), vẫn quét được.
+   Dưới mã: câu "Mở app ngân hàng, chọn quét mã QR."; nút viền "Lưu ảnh mã QR" (tải ảnh `pay.qr` về máy bằng `a[download]`; không tải được thì mở ảnh ở tab mới): người trả ngay trên điện thoại cần ảnh để app ngân hàng đọc.
 4. **Dải trạng thái** nền `tim-tint`, `role="status"`: ô vuông nhỏ màu `pen` có vòng lan (1,6 giây, tắt khi giảm chuyển động), "Đang chờ tiền về. Trang này tự cập nhật, bạn không cần tải lại."
 5. **"Hoặc chuyển khoản thủ công"**: năm dòng (ngân hàng, số tài khoản, chủ tài khoản, số tiền, nội dung); nút Chép 44px chỉ có biểu tượng (`aria-label` "Chép số tài khoản"…), bấm xong đổi thành dấu tích 1,5 giây và đọc "Đã chép" qua `role="status"`. Dòng **nội dung chuyển khoản** nền `tim-tint` kèm câu "Ghi đúng nội dung này thì gói mới tự mở."
-6. Chân: "Đơn giữ tới … Đã chuyển mà chưa thấy gì? Kiểm tra lại hoặc nhắn cho Lernbuch." (nút kiểm lại và link Liên hệ như cũ, luôn hiện thay vì chờ 60 giây).
+6. Chân: "Đã chuyển mà chưa thấy gì? Kiểm tra lại hoặc nhắn cho Lernbuch." (nút kiểm lại và link Liên hệ như cũ, luôn hiện thay vì chờ 60 giây).
 
 **Tiền về** (lần hỏi lại thấy `paid`): chuyển thẳng sang màn Đã thanh toán, có ăn mừng; rung nhẹ như đợt 12.
 
@@ -103,13 +110,13 @@ File: `app/Notifications/{DonDaThanhToan,GoiSapHetHan,GoiDaHetHan,SapMoBan}.php`
 ## 6. Test (mỗi đợt viết cùng lúc, có ca lỗi)
 
 - 17a: một, hai, ba gói đang bán (ô chọn, mặc định, "Tiết kiệm n%" đúng và không hiện dưới 5%); đang Premium; đang beta; khách; có đơn chờ; mã giảm giá sai và đúng; bảng so sánh mở ra đủ 12 hàng; thanh mua đổi theo ô chọn; `CanGoi` ba nhánh; trang giá công khai hai tiếng vẫn có người bán.
-- 17b: chờ (ba bước, số tiền, mã QR có `alt`, Chép đổi dấu tích và đọc "Đã chép", clipboard lỗi thì báo), chuyển sang xong khi lần hỏi lại trả `paid` (có `data-mung`), biên nhận **không có chữ "Người bán"** dù API trả `seller`, có giảm giá thì đủ ba dòng tiền, hết hạn, đã hoàn; e2e: hai cỡ màn hình, 320px, axe, bản in (`page.emulateMedia({ media: 'print' })`: không thấy nút và ảnh).
+- 17b: đếm ngược (đồng hồ giả: giảm từng giây, đổi dạng dưới một giờ, đổi màu dưới 10 phút, về 0 thì hỏi lại và sang Hết hạn, không có `expires_at` thì không hiện, câu `sr-only` chỉ đổi mỗi phút); logo ngân hàng (có `bank_logo` thì có ô giữa mã, không có thì không); PHP: mã QR ở mức H, `bank_logo` đúng theo file có hay không; chờ (ba bước, số tiền, mã QR có `alt`, Chép đổi dấu tích và đọc "Đã chép", clipboard lỗi thì báo), chuyển sang xong khi lần hỏi lại trả `paid` (có `data-mung`), biên nhận **không có chữ "Người bán"** dù API trả `seller`, có giảm giá thì đủ ba dòng tiền, hết hạn, đã hoàn; e2e: hai cỡ màn hình, 320px, axe, bản in (`page.emulateMedia({ media: 'print' })`: không thấy nút và ảnh).
 - 17c: thư biên lai tiếng Việt và tiếng Anh: có mã, ngày theo múi giờ người nhận, tổng, hạn dùng, trọn đời, có và không có giảm giá; **không chứa tên, địa chỉ, mã số thuế người bán kể cả khi quản trị đã điền**; link đúng đơn; ba thư về gói đúng tiêu đề và nút.
 
 ## 7. Thứ tự
 
 - [ ] 17a: Gói, `CanGoi`, trang giá công khai. CI xanh, hỏi lên `main`.
-- [ ] 17b: Đơn ba trạng thái, bản in. CI xanh, hỏi lên `main`.
+- [ ] 17b: Đơn ba trạng thái (đếm ngược, logo ngân hàng giữa mã), bản in. Việc của người dùng trước khi lên `main`: đưa file logo chính thức của ngân hàng đang nhận tiền; sau deploy quét thử mã có logo bằng app ngân hàng. CI xanh, hỏi lên `main`.
 - [ ] 17c: bốn thư. CI xanh, hỏi lên `main`. Sau deploy: nhờ người dùng tạo một đơn thử (Test mode SePay) và xem thư trên Gmail điện thoại.
 - [ ] Tài liệu: `DESIGN.md` (mục Giao diện L: gói và thanh toán), `docs/viec-giao-dien-l.md`, `docs/phoi-hop.md`, `docs/huong-dan-lam-viec.md`; sửa việc 47 của `docs/viec-cua-nguoi-dung.md` (nhóm "Người bán" chỉ còn hiện ở trang giá và Điều khoản).
 
