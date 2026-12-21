@@ -241,7 +241,7 @@
                         <button type="button" aria-label="{{ __('Chương sau') }}" data-cuon-dai="1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
                     </div>
                 </div>
-                <ul class="lb-tc-dai" data-chuong aria-label="{{ __('Các chương của chặng :cap', ['cap' => TrangChu::tenCap($so['caps'][0] ?? 1)]) }}">
+                <ul class="lb-tc-dai" data-chuong tabindex="0" aria-label="{{ __('Các chương của chặng :cap', ['cap' => TrangChu::tenCap($so['caps'][0] ?? 1)]) }}">
                     @foreach ($so['chuongDau'] as $i => $c)
                         @php($b = TrangChu::bia(strtolower($c['code'])))
                         <li data-hien style="--i:{{ min($i, 5) }}@if ($b); background-color: {{ $b['mau'] }}@endif">

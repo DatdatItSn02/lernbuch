@@ -190,13 +190,17 @@ Một file `resources/js/trang-chu.ts` (khoảng 90 dòng, chép từ bản mẫ
 
 ## 7. Thứ tự làm
 
-- [ ] Đầu lượt: `git fetch`, cập nhật theo `main`, đọc `docs/phoi-hop.md`, ghi file đang giữ: `resources/views/trang-chu-l.blade.php`, `app/Support/TrangChu.php`, `resources/css/app.css` (khối `lb-tc-`), `resources/js/trang-chu.ts` (mới), `vite.config.*` (một dòng), `tests/Feature/TrangChuLTest.php`, `tests/e2e/trang-chu.spec.ts`, `lang/en.json` (chỉ thêm).
-- [ ] `TrangChu::soLieu()` và test số liệu.
-- [ ] Blade và CSS theo mục 3 (kể cả 3.7), câu chữ mục 4, script mục 5.
+- [x] Đầu lượt: `git fetch`, cập nhật theo `main`, đọc `docs/phoi-hop.md`, ghi file đang giữ: `resources/views/trang-chu-l.blade.php`, `app/Support/TrangChu.php`, `resources/css/app.css` (khối `lb-tc-`), `resources/js/trang-chu.ts` (mới), `vite.config.*` (một dòng), `tests/Feature/TrangChuLTest.php`, `tests/e2e/trang-chu.spec.ts`, `lang/en.json` (chỉ thêm).
+- [x] `TrangChu::soLieu()` và test số liệu.
+- [x] Blade và CSS theo mục 3 (kể cả 3.7), câu chữ mục 4, script mục 5.
 - [ ] Test mục 6; đẩy nhánh; CI xanh.
 - [ ] Người dùng đồng ý thì đưa lên `main`, chờ deploy, mở web thật xem ở điện thoại và máy tính.
 - [ ] Tài liệu: dòng "Trang chủ" trong `DESIGN.md` (mục Giao diện L), `docs/viec-giao-dien-l.md` dòng 15, `docs/phoi-hop.md` (nhả file), `docs/huong-dan-lam-viec.md` ("Có thêm từ đợt 15").
 
 ## 8. Ghi chú khi làm
 
-- (để trống cho lượt làm)
+- 21/12 (Opus): CSS của trang để ở file riêng `resources/css/trang-chu.css` (nạp bằng `import` trong `resources/js/trang-chu.ts`, Vite gắn thẻ `link` kèm `nonce`) thay vì khối `lb-tc-` trong `app.css`, để gói app học không mang thêm 17 kB. Script là điểm vào Vite `resources/js/trang-chu.ts` (đã thử build riêng: CSS 17 kB, JS 3 kB).
+- Cột `x`, `y` của `daily_photo_words` mặc định 50 (không null), nên góc cận của thẻ luôn theo vị trí của từ; nhánh dùng điểm giữ của ảnh chỉ để phòng.
+- Ô kỹ năng Đọc ghi ":n bài đọc" (không phải ":n bài") để khác ô Ngữ pháp.
+- Số đếm lên lấy mốc thời gian từ khung hình (`requestAnimationFrame`), không từ `performance.now()`, để test Vitest dùng đồng hồ giả được.
+- Dải chương cuộn ngang có `tabindex="0"` (axe `scrollable-region-focusable` ở 320px: dải không có phần tử nào nhận tiêu điểm).

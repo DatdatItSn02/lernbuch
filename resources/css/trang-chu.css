@@ -110,6 +110,7 @@
 .lb-tc-mui svg { width: 20px; height: 20px; }
 .lb-tc-dai { display: flex; gap: 12px; margin-top: 32px; padding: 0 var(--tc-le) 4px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--tc-le); scrollbar-width: none; list-style: none; }
 .lb-tc-dai::-webkit-scrollbar { display: none; }
+.lb-tc-dai:focus-visible { outline: 2px solid var(--color-on-box); outline-offset: 4px; border-radius: var(--radius-sm); }
 .lb-tc-dai li { position: relative; flex: 0 0 clamp(150px, 42vw, 212px); aspect-ratio: 3 / 4; border-radius: var(--radius-lg); overflow: hidden; scroll-snap-align: start; background: var(--tc-box-line); transition: opacity 0.35s; }
 .lb-tc-dai img, .lb-tc-luoi img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--tc-ease); }
 .lb-tc-dai li::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(to top, var(--tc-phu-anh), transparent); }

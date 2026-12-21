@@ -203,6 +203,8 @@ it('lộ trình: có chương thì có dải ảnh theo thứ tự, số chươn
         ->not->toContain('anh/bia/k99-600.jpg')
         ->toContain('<span class="lb-tc-ten"><small>K99</small><b lang="de">Ohne Bild</b></span>')
         ->toContain('Bắt đầu ở đây')
+        // Dải cuộn ngang nhận tiêu điểm bàn phím (axe scrollable-region-focusable)
+        ->toContain('data-chuong tabindex="0"')
         ->toContain('--so-chang: 3')
         ->toContain('<b>A1</b><span>chào hỏi, gọi món</span>')
         ->toContain('<b>B2</b><span>tranh luận, viết thư dài</span>')
