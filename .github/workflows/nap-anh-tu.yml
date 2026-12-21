@@ -1,0 +1,56 @@
+name: nap-anh-tu
+
+# Gắn ảnh chụp thật vào thẻ từ của web thật (docs/ke-hoach-anh-tu-vung.md) bằng php artisan app:nap-anh-tu trên alwaysdata.
+# Bấm chạy ở Actions → nap-anh-tu → Run workflow. chay-thu (mặc định): chỉ in sẽ gắn bao nhiêu ảnh. ghi: cắt ảnh về 640 × 480
+# và 96 × 96, lưu vào shared/anh-tu, gắn vào thẻ (chạy lại không làm lại thẻ đã có ảnh). Báo cáo ở nhánh ci-results (latest-nap-anh-tu-nap-anh-tu.txt).
+on:
+  workflow_dispatch:
+    inputs:
+      che_do:
+        description: 'chay-thu: chỉ in sẽ làm gì; ghi: gắn ảnh vào thẻ trên web thật'
+        type: choice
+        options: [chay-thu, ghi]
+        default: chay-thu
+
+permissions:
+  contents: write   # chỉ để ghi kết quả vào nhánh ci-results
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  nap-anh-tu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SSH_HOST: ssh-lernbuch.alwaysdata.net
+      SSH_USER: lernbuch
+      SITE_URL: https://lernbuch.alwaysdata.net
+      CHE_DO: ${{ inputs.che_do }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Nạp khoá SSH
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.ALWAYSDATA_SSH_KEY }}" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+      - name: Chạy app:nap-anh-tu trên máy chủ
+        run: |
+          set -o pipefail
+          co="--thu"; [ "$CHE_DO" = ghi ] && co=""
+          echo "== app:nap-anh-tu ($CHE_DO), bản $(ssh "$SSH_USER@$SSH_HOST" 'basename "$(readlink -f ~/lernbuch/current)"')" | tee /tmp/nap-anh-tu.log
+          ssh "$SSH_USER@$SSH_HOST" "php -r 'echo extension_loaded(\"gd\") ? \"GD: co\" : \"GD: khong\";'; echo" 2>&1 | tee -a /tmp/nap-anh-tu.log
+          ssh "$SSH_USER@$SSH_HOST" "cd ~/lernbuch/current && php artisan app:nap-anh-tu $co -n" 2>&1 | tee -a /tmp/nap-anh-tu.log
+      - name: Kiểm một ảnh thẻ mở được
+        if: inputs.che_do == 'ghi'
+        run: |
+          f=$(ssh "$SSH_USER@$SSH_HOST" 'ls ~/lernbuch/shared/anh-tu | grep -v -- "-v.jpg" | head -1')
+          ma=$([ -n "$f" ] && curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "$SITE_URL/anh-tu/$f" || echo "-")
+          echo "số file: $(ssh "$SSH_USER@$SSH_HOST" 'ls ~/lernbuch/shared/anh-tu | wc -l'); /anh-tu/$f trả $ma" | tee -a /tmp/nap-anh-tu.log
+          [ "$ma" = 200 ]
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/report.sh nap-anh-tu "${{ job.status }}" /tmp/nap-anh-tu.log
