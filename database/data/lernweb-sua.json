@@ -1,0 +1,796 @@
+{
+  "ghi_chu": "Sửa nội dung khoá học A1, A2 (người dùng duyệt 22/12/2026, docs/bao-cao-a1-a2.md phần 2). Đọc bởi App\\Support\\NhapLernweb\\SuaKhoaHoc; chỉ áp dụng cho chương có đúng mã và tên ở mục chuong.",
+  "chuong": {
+    "K01": "Hallo!",
+    "K02": "Ich und meine Familie",
+    "K03": "Dinge um uns",
+    "K04": "Essen und Trinken",
+    "K05": "Zeit und Tagesablauf",
+    "K06": "Freizeit und Verabredungen",
+    "K07": "Wohnen",
+    "K08": "In der Stadt unterwegs",
+    "K09": "Kleidung und Einkaufen",
+    "K10": "Gesundheit und Körper",
+    "K11": "Wetter, Urlaub und Erlebnisse",
+    "K12": "Arbeit, Lernen und wie es weitergeht",
+    "K13": "Neu in der Nachbarschaft",
+    "K14": "Mein Zuhause",
+    "K15": "Essen, Gäste, Feste",
+    "K16": "Arbeit und Rechte",
+    "K17": "Gesundheit und Bewegung",
+    "K18": "Schule, Ausbildung, Kindheit",
+    "K19": "Schenken und Feiern",
+    "K20": "Wünsche und Wochenende",
+    "K21": "Meine Sachen",
+    "K22": "Unterwegs und auf Reisen",
+    "K23": "Bank, Post, Ämter",
+    "K24": "Lebenswege"
+  },
+  "bo": [
+    "K03.S03.B04.Ü15.02",
+    "K24.S03.B04.Ü31.01",
+    "K24.S03.B04.Ü31.02",
+    "K24.S03.B04.Ü31.03",
+    "K24.S03.B04.Ü31.04"
+  ],
+  "nhom": {
+    "K01.S04.B00.Ü16": {
+      "loi_dan": "Wie spricht man das? — How do you pronounce it?"
+    },
+    "K02.S01.B04.Ü2": {
+      "loi_dan": "Welche Zahl ist das? — Which number is it?"
+    },
+    "K02.S03.B04.Ü12": {
+      "loi_dan": "Ergänzen Sie *als, bei, in* oder *im*. — Complete with *als*, *bei*, *in* or *im*."
+    },
+    "K04.S03.B04.Ü13": {
+      "lua_chon": {
+        "a": "Danke, hier sind 3,50 Euro."
+      }
+    },
+    "K08.S02.B04.Ü11": {
+      "loi_dan": "Ordnen Sie die Wegbeschreibung (1–4). — Put the directions in order."
+    },
+    "K08.S02.B04.Ü9": {
+      "loi_dan": "Ergänzen Sie *zum, zur, nach, ins, aus* oder *mit*. — Complete with the right preposition."
+    },
+    "K10.S02.B04.Ü10": {
+      "loi_dan": "*seit* + Dativ: Ergänzen Sie die Endung. — Complete with the dative ending."
+    },
+    "K13.S01.B04.Ü6": {
+      "loi_dan": "*von* + Dativ: Ergänzen Sie die Endung. — Complete with the dative ending."
+    },
+    "K13.S03.B04.Ü15": {
+      "loi_dan": "Welche Reaktion passt? Benutzen Sie jede Reaktion nur einmal. — Which reaction fits? Use each one only once."
+    },
+    "K14.S03.B04.Ü19": {
+      "loi_dan": "*mir, dir, ihm, ihr* oder *uns*? — Complete."
+    },
+    "K16.S03.B04.Ü16": {
+      "loi_dan": "*sollten*, *könnten*, *würde* oder *sollen*? Achten Sie auf die Form. — Complete with the right form."
+    },
+    "K19.S02.B04.Ü10": {
+      "loi_dan": "*zu (zum, zur)* oder *für*? — Complete."
+    },
+    "K24.S03.B04.Ü32": {
+      "loi_dan": "Làm thêm (B1), có thể bỏ qua · Extra (B1), optional. Genitiv: *des* oder *der*? — Genitive: *des* or *der*?"
+    },
+    "K24.S03.B04.Ü33": {
+      "loi_dan": "Làm thêm (B1), có thể bỏ qua · Extra (B1), optional. Verbinden Sie mit *während*, *bevor* oder *nachdem*. — Join with *während*, *bevor* or *nachdem*."
+    },
+    "K24.S03.B04.Ü34": {
+      "loi_dan": "Làm thêm (B1), có thể bỏ qua · Extra (B1), optional. *damit* oder *um*? — *damit* or *um*?"
+    },
+    "K24.S03.B04.Ü35": {
+      "loi_dan": "Làm thêm (B1), có thể bỏ qua · Extra (B1), optional. Schreiben Sie mit *um … zu*. — Write with *um … zu*."
+    }
+  },
+  "cau": {
+    "K01.S01.B04.Ü1.06": {
+      "q": "Sie gehen nach Hause. Ihr Freund bleibt da (informal). Sie sagen:"
+    },
+    "K01.S01.B04.Ü5.02": {
+      "a": "Ich heiße Ana Costa."
+    },
+    "K01.S03.B04.Ü12.04": {
+      "a": "kah – öh – ell – enn",
+      "them": [
+        "kah – oh-Umlaut – ell – enn"
+      ]
+    },
+    "K01.S03.B04.Ü14.02": {
+      "a": "Ana"
+    },
+    "K01.S03.B04.Ü14.05": {
+      "a": "ana.costa@example.org"
+    },
+    "K01.S06.B04.S4.01": {
+      "a": "Ich heiße Ana Costa."
+    },
+    "K01.S07.B00.T1.06": {
+      "q": "Sofia ___ Italienisch. (sprechen)"
+    },
+    "K01.S07.B00.T3.02": {
+      "them": [
+        "In Leipzig wohne ich."
+      ]
+    },
+    "K02.S03.B04.Ü12.02": {
+      "them": [
+        "in"
+      ]
+    },
+    "K02.S03.B04.Ü12.05": {
+      "them": [
+        "an"
+      ]
+    },
+    "K02.S06.B04.S5.01": {
+      "a": "Ich heiße Ana Costa und bin 24 Jahre alt. Ich komme aus Portugal und wohne jetzt in Bonn."
+    },
+    "K02.S06.B04.S5.03": {
+      "a": "Ich bin ledig und habe einen Bruder."
+    },
+    "K02.S07.B00.T3.02": {
+      "them": [
+        "In Bologna wohnen meine Eltern."
+      ]
+    },
+    "K03.S07.B00.T1.06": {
+      "q": "Der Rucksack kostet ___. (24,50 €, in Worten)"
+    },
+    "K03.S07.B00.T4.01": {
+      "q": "*Handtasche* hat den Artikel *der*."
+    },
+    "K04.S01.B04.Ü4.01": {
+      "q": "___ Wasser (0,5 l)"
+    },
+    "K04.S01.B04.Ü4.04": {
+      "q": "___ Milch (1,0 l)"
+    },
+    "K04.S01.B04.Ü4.05": {
+      "q": "___ Tomaten (2 × 400 g)"
+    },
+    "K04.S01.B04.Ü5.01": {
+      "them": [
+        "einhundertfünfundzwanzig"
+      ]
+    },
+    "K04.S01.B04.Ü5.03": {
+      "them": [
+        "eintausend"
+      ]
+    },
+    "K04.S02.B04.Ü12.01": {
+      "lua_chon": {
+        "c": "Ich esse gern Kuchen."
+      }
+    },
+    "K04.S02.B04.Ü8.05": {
+      "q": "Sofia ___ viel Obst. (essen)"
+    },
+    "K04.S04.B00.Ü17.05": {
+      "them": [
+        "ä"
+      ]
+    },
+    "K05.S02.B04.Ü8.05": {
+      "q": "Yuki ___ abends fern. (fernsehen)"
+    },
+    "K05.S06.B03.S3.01": {
+      "a": "Ich stehe um sechs Uhr auf und frühstücke. Um acht Uhr beginnt meine Arbeit. Um zwölf Uhr esse ich zu Mittag. Am Nachmittag lerne ich Deutsch. Abends koche ich oft. Um elf Uhr gehe ich ins Bett."
+    },
+    "K05.S07.B00.T2.01": {
+      "a": "a"
+    },
+    "K06.S01.B04.Ü4.03": {
+      "q": "Linh ___ Sport im Park."
+    },
+    "K06.S01.B04.Ü5.05": {
+      "them": [
+        "Wir können nicht am Samstag kommen."
+      ]
+    },
+    "K06.S02.B04.Ü10.03": {
+      "them": [
+        "Wir gehen ins Kino oder in den Park."
+      ]
+    },
+    "K06.S03.B04.Ü16.02": {
+      "them": [
+        "Kann ich hier sitzen?"
+      ]
+    },
+    "K06.S03.B04.Ü16.04": {
+      "them": [
+        "Kann ich Fotos machen?"
+      ]
+    },
+    "K06.S07.B00.T3.03": {
+      "them": [
+        "Kann ich hier sitzen?"
+      ]
+    },
+    "K07.S01.B04.Ü2.01": {
+      "them": [
+        "keinen"
+      ]
+    },
+    "K07.S01.B04.Ü2.02": {
+      "them": [
+        "keine"
+      ]
+    },
+    "K07.S01.B04.Ü2.05": {
+      "them": [
+        "kein"
+      ]
+    },
+    "K07.S01.B04.Ü2.06": {
+      "them": [
+        "keine"
+      ]
+    },
+    "K07.S01.B04.Ü4.01": {
+      "q": "Die Wohnung kostet 1.500 Euro. Das kann ich nicht bezahlen. Sie ist ___ teuer."
+    },
+    "K07.S01.B04.Ü4.05": {
+      "them": [
+        "sehr"
+      ]
+    },
+    "K07.S01.B04.Ü5.02": {
+      "q": "im 2. Stock"
+    },
+    "K07.S01.B04.Ü5.03": {
+      "q": "im 3. Stock"
+    },
+    "K07.S01.B04.Ü5.04": {
+      "q": "im 1. Stock"
+    },
+    "K07.S07.B00.T1.01": {
+      "them": [
+        "keinen"
+      ]
+    },
+    "K08.S01.B04.Ü5.01": {
+      "them": [
+        "Die Bank ist dem Bahnhof gegenüber."
+      ]
+    },
+    "K08.S01.B04.Ü5.02": {
+      "them": [
+        "Es gibt hier eine Apotheke in der Nähe."
+      ]
+    },
+    "K08.S07.B00.T1.06": {
+      "them": [
+        "gegenüber vom"
+      ]
+    },
+    "K08.S07.B00.T2.04": {
+      "q": "Sie möchten wissen: 20 Minuten oder zwei Stunden? Was fragen Sie?"
+    },
+    "K09.S02.B04.Ü13.01": {
+      "a": "Die Jacke ist billiger als der Mantel. Der Mantel ist teurer als die Jacke. Die Jacke ist nicht so teuer wie der Mantel."
+    },
+    "K09.S03.B04.Ü14.05": {
+      "q": "Er kommt ___ 12 Uhr. (around 12)"
+    },
+    "K09.S07.B00.T3.03": {
+      "them": [
+        "Der Bruder ist älter als die Schwester."
+      ]
+    },
+    "K10.S01.B04.Ü3.03": {
+      "them": [
+        "Die Zähne tun mir weh."
+      ]
+    },
+    "K10.S02.B04.Ü10.01": {
+      "q": "Ich habe seit drei Tag___ Fieber.",
+      "a": "en"
+    },
+    "K10.S02.B04.Ü10.02": {
+      "q": "Er ist seit ein___ Woche krank.",
+      "a": "er"
+    },
+    "K10.S02.B04.Ü10.03": {
+      "q": "Sie hat seit ein___ Monat Husten.",
+      "a": "em"
+    },
+    "K10.S02.B04.Ü10.04": {
+      "q": "Wir wohnen seit ein___ Jahr hier.",
+      "a": "em"
+    },
+    "K10.S02.B04.Ü7.01": {
+      "them": [
+        "soll"
+      ]
+    },
+    "K10.S03.B04.Ü13.04": {
+      "q": "Das Medikament bekommen Sie nicht ___ Rezept."
+    },
+    "K10.S07.B00.T1.02": {
+      "them": [
+        "soll"
+      ]
+    },
+    "K10.S07.B00.T2.03": {
+      "lua_chon": {
+        "a": "am Geburtstag",
+        "b": "bei einer Krankheit",
+        "c": "zum Abschied"
+      }
+    },
+    "K11.S01.B04.Ü2.05": {
+      "them": [
+        "kühl"
+      ]
+    },
+    "K11.S02.B04.Ü10.04": {
+      "them": [
+        "haben"
+      ]
+    },
+    "K12.S01.B04.Ü2.02": {
+      "them": [
+        "in"
+      ]
+    },
+    "K12.S03.B04.Ü20.04": {
+      "them": [
+        "mit"
+      ]
+    },
+    "K12.S03.B04.Ü23.01": {
+      "a": "Ich heiße Omar Haddad."
+    },
+    "K12.S06.B03.S3.06": {
+      "a": "Informatiker"
+    },
+    "K13.S01.B04.Ü2.08": {
+      "q": "Was ist ___? (passieren)",
+      "a": "passiert"
+    },
+    "K13.S01.B04.Ü3.07": {
+      "them": [
+        "sind"
+      ]
+    },
+    "K13.S01.B04.Ü6.01": {
+      "q": "Das ist das Zimmer von mein___ Schwester.",
+      "a": "er"
+    },
+    "K13.S01.B04.Ü6.02": {
+      "q": "Wo ist der Schlüssel von d___ Wohnung?",
+      "a": "er"
+    },
+    "K13.S01.B04.Ü6.03": {
+      "q": "Die Wohnung von mein___ Bruder ist sehr schön.",
+      "a": "em"
+    },
+    "K13.S01.B04.Ü6.04": {
+      "q": "Das sind die Kinder von d___ Nachbarn. (Plural)",
+      "a": "en"
+    },
+    "K13.S01.B04.Ü6.05": {
+      "q": "Ist das das Fahrrad von unser___ Lehrerin?",
+      "a": "er"
+    },
+    "K14.S02.B04.Ü13.02": {
+      "them": [
+        "Stell bitte den Karton hierhin."
+      ]
+    },
+    "K14.S02.B04.Ü9.03": {
+      "them": [
+        "dort"
+      ]
+    },
+    "K14.S02.B04.Ü9.04": {
+      "them": [
+        "dorthin"
+      ]
+    },
+    "K14.S02.B04.Ü9.06": {
+      "them": [
+        "dahin"
+      ]
+    },
+    "K14.S03.B04.Ü18.02": {
+      "them": [
+        "Könnten Sie bitte die Musik leiser machen?"
+      ]
+    },
+    "K14.S03.B04.Ü18.03": {
+      "them": [
+        "Könntest du mir bitte helfen?"
+      ]
+    },
+    "K14.S03.B04.Ü18.05": {
+      "them": [
+        "Könnten Sie mich bitte anrufen?"
+      ]
+    },
+    "K14.S07.B00.T1.03": {
+      "them": [
+        "dorthin"
+      ]
+    },
+    "K15.S01.B04.Ü2.01": {
+      "q": "Ich möchte zwei ___ Wasser. (Flasche)",
+      "a": "Flaschen"
+    },
+    "K15.S01.B04.Ü2.06": {
+      "q": "Kaufst du zwei ___ Nudeln? (Packung)",
+      "a": "Packungen"
+    },
+    "K15.S02.B04.Ü14.02": {
+      "them": [
+        "Man sagt „Guten Appetit\" vor dem Essen.",
+        "Vor dem Essen sagt man „Guten Appetit\"."
+      ]
+    },
+    "K15.S03.B04.Ü21.03": {
+      "them": [
+        "Misch den Teig."
+      ]
+    },
+    "K15.S07.B00.T1.01": {
+      "q": "Ich hätte gern zwei ___ Tee. (Tasse)",
+      "a": "Tassen"
+    },
+    "K15.S07.B00.T2.02": {
+      "q": "Wie ___ Zucker nimmst du?"
+    },
+    "K15.S07.B00.T3.02": {
+      "them": [
+        "Koche die Nudeln."
+      ]
+    },
+    "K15.S07.B00.T3.04": {
+      "q": "Es ist kein Brötchen mehr da. (mit *keins*)",
+      "a": "Es ist keins mehr da."
+    },
+    "K16.S03.B04.Ü16.04": {
+      "them": [
+        "Wollen"
+      ]
+    },
+    "K16.S07.B00.T1.05": {
+      "them": [
+        "Wollen"
+      ]
+    },
+    "K16.S07.B00.T4.02": {
+      "q": "Bei „Wenn …, …\" steht das Verb im Hauptsatz direkt nach dem Komma."
+    },
+    "K17.S02.B04.Ü12.05": {
+      "q": "Omar darf morgen wieder arbeiten."
+    },
+    "K17.S02.B04.Ü13.04": {
+      "a": "Mir geht es schlecht.",
+      "them": [
+        "Es geht mir schlecht."
+      ]
+    },
+    "K18.S02.B04.Ü10.03": {
+      "lua_chon": {
+        "c": "obwohl"
+      }
+    },
+    "K18.S03.B04.Ü21.04": {
+      "q": "Jana möchte einen Plan machen."
+    },
+    "K18.S06.B01.S2.03": {
+      "q": "Was macht Yuki?"
+    },
+    "K18.S07.B00.T2.03": {
+      "q": "Im *dass*-Satz steht das Verb …",
+      "lua_chon": {
+        "a": "am Ende",
+        "b": "am Anfang",
+        "c": "auf Position 2"
+      }
+    },
+    "K19.S01.B04.Ü5.02": {
+      "lua_chon": {
+        "a": "Er zeigt dem Kind dem Buch."
+      }
+    },
+    "K19.S01.B04.Ü7.05": {
+      "q": "Omar backt den Kuchen für Jana."
+    },
+    "K19.S03.B04.Ü17.04": {
+      "q": "Froh___ Ostern!",
+      "a": "e"
+    },
+    "K19.S06.B00.S1.03": {
+      "lua_chon": {
+        "a": "im Krankenhaus"
+      }
+    },
+    "K19.S07.B00.T1.02": {
+      "q": "Gibst du Jana den Schal? — Ja, ich gebe ___ ihr.",
+      "a": "ihn"
+    },
+    "K20.S02.B04.Ü9.02": {
+      "them": [
+        "Könnten Sie das wiederholen?"
+      ]
+    },
+    "K20.S02.B04.Ü9.03": {
+      "them": [
+        "Könntest du bitte die Tür zumachen?"
+      ]
+    },
+    "K20.S03.B04.Ü17.01": {
+      "them": [
+        "Es regnet, trotzdem gehen wir spazieren."
+      ]
+    },
+    "K20.S03.B04.Ü17.02": {
+      "them": [
+        "Ich bin müde, trotzdem arbeite ich noch."
+      ]
+    },
+    "K20.S03.B04.Ü17.03": {
+      "them": [
+        "Das Essen ist teuer, trotzdem bestellen wir es."
+      ]
+    },
+    "K20.S03.B04.Ü17.04": {
+      "them": [
+        "Er hat keine Zeit, trotzdem kommt er."
+      ]
+    },
+    "K20.S03.B04.Ü18.01": {
+      "them": [
+        "Obwohl ich krank bin, gehe ich zur Arbeit."
+      ]
+    },
+    "K20.S03.B04.Ü18.02": {
+      "them": [
+        "Wir gehen spazieren, obwohl es regnet."
+      ]
+    },
+    "K20.S03.B04.Ü18.03": {
+      "them": [
+        "Obwohl er viel gelernt hat, hat er die Prüfung nicht bestanden."
+      ]
+    },
+    "K20.S03.B04.Ü18.04": {
+      "them": [
+        "Obwohl das Hotel teuer ist, bleiben wir dort."
+      ]
+    },
+    "K20.S03.B04.Ü19.04": {
+      "q": "Ich bin müde, … ich viel gearbeitet habe."
+    },
+    "K20.S06.B00.S1.05": {
+      "q": "Wer muss sich für die Fahrradtour anmelden?",
+      "lua_chon": {
+        "a": "Kinder",
+        "b": "Erwachsene",
+        "c": "niemand"
+      }
+    },
+    "K20.S07.B00.T3.03": {
+      "them": [
+        "Obwohl er krank ist, geht er zur Arbeit."
+      ]
+    },
+    "K21.S02.B04.Ü13.01": {
+      "them": [
+        "neuste"
+      ]
+    },
+    "K21.S02.B04.Ü15.01": {
+      "them": [
+        "Das ist das neuste Modell."
+      ]
+    },
+    "K21.S03.B04.Ü26.01": {
+      "q": "Das Hemd gefällt Ihnen zu Hause nicht mehr. Was sagen Sie im Geschäft?"
+    },
+    "K21.S03.B04.Ü28.03": {
+      "them": [
+        "Ich lese Nachrichten in der Zeitung."
+      ]
+    },
+    "K21.S03.B04.Ü28.04": {
+      "them": [
+        "Ich schaue im Internet Videos an."
+      ]
+    },
+    "K21.S03.B04.Ü29.01": {
+      "q": "Er hat auf den Link ___. (klicken)",
+      "a": "geklickt"
+    },
+    "K21.S03.B04.Ü29.02": {
+      "q": "Ich habe die App ___. (herunterladen)",
+      "a": "heruntergeladen"
+    },
+    "K21.S07.B00.T2.05": {
+      "lua_chon": {
+        "c": "Ich möchte das zurückgeben."
+      }
+    },
+    "K22.S07.B00.T1.03": {
+      "them": [
+        "Darum"
+      ]
+    },
+    "K23.S01.B04.Ü9.01": {
+      "them": [
+        "Eintausendzweihundertfünfzig Euro fünfzig."
+      ]
+    },
+    "K23.S02.B04.Ü14.03": {
+      "them": [
+        "Pakete werden hier angenommen."
+      ]
+    },
+    "K23.S07.B00.T3.04": {
+      "them": [
+        "Eintausendzweihundertfünfzig Euro fünfzig."
+      ]
+    },
+    "K24.S02.B04.Ü19.04": {
+      "q": "In zehn Jahren wird Kofi 41."
+    },
+    "K24.S03.B04.Ü23.08": {
+      "them": [
+        "Darum"
+      ]
+    },
+    "K24.S03.B04.Ü27.04": {
+      "them": [
+        "gingen"
+      ]
+    },
+    "K24.S03.B04.Ü27.06": {
+      "them": [
+        "lernten"
+      ]
+    }
+  },
+  "doan": [
+    {
+      "ma": "K10.S00",
+      "cu": "the fourth modal verb you still need",
+      "moi": "the modal verb you still need"
+    },
+    {
+      "ma": "K10.S02.B03",
+      "cu": "The fourth modal verb",
+      "moi": "The fifth modal verb"
+    },
+    {
+      "ma": "K11.S06.B03.S4.01",
+      "cu": "in einem kleinen Hotel",
+      "moi": "in einem Hotel"
+    },
+    {
+      "ma": "K12.S01.B03",
+      "cu": "with an infinitive",
+      "moi": "with a job name"
+    },
+    {
+      "ma": "K12.S03.B04.Ü22.01",
+      "cu": "28 Jahre alt",
+      "moi": "24 Jahre alt"
+    },
+    {
+      "ma": "K12.S03.B04.Ü22.01",
+      "cu": "Ich bin Krankenschwester von Beruf.",
+      "moi": "Ich bin Studentin."
+    },
+    {
+      "ma": "K12.S06.B03",
+      "cu": "Ich bin Mechaniker.",
+      "moi": "Ich bin Informatiker."
+    },
+    {
+      "ma": "K14.S01.B03",
+      "cu": "in den Zimmern",
+      "moi": "in den Betten"
+    },
+    {
+      "ma": "K15.S02.B02",
+      "cu": "Ich stelle sie gleich",
+      "moi": "Ich stelle ihn gleich"
+    },
+    {
+      "ma": "K15.S02.B02",
+      "cu": "I'll put them in a vase",
+      "moi": "I'll put it in a vase"
+    },
+    {
+      "ma": "K15.S06.B04.S5.04",
+      "cu": "Löffel und Gabel",
+      "moi": "Stäbchen"
+    },
+    {
+      "ma": "K16.S01.B03",
+      "cu": "450-€-Basis · 12 €/Std.",
+      "moi": "Minijob · 16 €/Std."
+    },
+    {
+      "ma": "K16.S01.B03",
+      "cu": "(position 1)",
+      "moi": "(position 2: the whole *wenn*-clause is position 1)"
+    },
+    {
+      "ma": "K16.S02.B03",
+      "cu": "(position 1 again)",
+      "moi": "(right after the comma again)"
+    },
+    {
+      "ma": "K16.S04",
+      "cu": "| **BEwerbungsgespräch** |",
+      "moi": "| Be**WER**bungsgespräch |"
+    },
+    {
+      "ma": "K16.S06.B00",
+      "cu": "19-jährige",
+      "moi": "31-jährige"
+    },
+    {
+      "ma": "K16.S06.B00",
+      "cu": "(*19-jährig* = 19 years old)",
+      "moi": "(*31-jährig* = 31 years old)"
+    },
+    {
+      "ma": "K17.S04",
+      "cu": "| *Hast du **er**lebt?* | *Er hat **|**er**|**lebt.* | — |",
+      "moi": ""
+    },
+    {
+      "ma": "K18.S06.B02",
+      "cu": "| Jana | Toll! Ich studiere Biologie.",
+      "moi": "| Yuki | Toll! Ich studiere Biologie."
+    },
+    {
+      "ma": "K19.S04",
+      "cu": "*GEschenk, FEste*",
+      "moi": "*ARbeit, FESte*"
+    },
+    {
+      "ma": "K19.S06.B00",
+      "cu": "in der Uni getragen",
+      "moi": "im Krankenhaus getragen"
+    },
+    {
+      "ma": "K20.S03.B03",
+      "cu": "verb of the main clause **in position 1**",
+      "moi": "verb of the main clause **in position 2**"
+    },
+    {
+      "ma": "K20.S04",
+      "cu": "| ***OB**wohl* es regnet … | **OB**wohl |",
+      "moi": "| Ob**WOHL** es regnet … | ob**WOHL** |"
+    },
+    {
+      "ma": "K24.S02.B02",
+      "cu": "werde ich schon 29!",
+      "moi": "werde ich schon 41!"
+    },
+    {
+      "ma": "K24.S02.B02",
+      "cu": "I'll be 29 already",
+      "moi": "I'll be 41 already"
+    },
+    {
+      "ma": "K24.S02.B03",
+      "cu": "**werde** ich 29.",
+      "moi": "**werde** ich 41."
+    },
+    {
+      "ma": "K24.S06.B02",
+      "cu": "weil mein Mitbewohner auszieht",
+      "moi": "weil ich näher an der Arbeit wohnen möchte"
+    }
+  ]
+}

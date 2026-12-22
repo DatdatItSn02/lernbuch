@@ -46,3 +46,12 @@ it('sắp xếp có mảnh không khớp đáp án: đổi thành điền có t�
         ->and($kq['cau'][0])->toMatchArray(['sig' => 'lw:K01.S01.B04.Ü4.01', 'kind' => 'fill', 'prompt' => 'bin / ich', 'answers' => ['Ich heiße Ana.']])
         ->and($kq['cau'][0]['extra'])->toBe(['instr' => 'Ordnen Sie.', 'grp' => 'Ü4', 'case_sensitive' => true, 'self' => true]);
 });
+
+it('câu viết có đề giữ chỗ "Model answer.": đề để trống, giữ lời dặn và bài mẫu', function () {
+    $kq = ChuyenBaiTap::nhom(['id' => 'Ü1', 'group_id' => 'K01.S01.B04.Ü1', 'type' => 'write', 'prompt' => 'Schreiben Sie. — Write.', 'items' => [
+        ['item_id' => 'K01.S01.B04.Ü1.01', 'q' => 'Model answer.', 'answer_spec' => ['mode' => 'open_response', 'model_answer' => 'Ich heiße Mia.']],
+    ]]);
+
+    expect($kq['loi'])->toBe([])->and($kq['cau'][0])->toMatchArray(['kind' => 'open', 'prompt' => '', 'answers' => ['Ich heiße Mia.']])
+        ->and($kq['cau'][0]['extra']['instr'])->toBe('Schreiben Sie. — Write.');
+});

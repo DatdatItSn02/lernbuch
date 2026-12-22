@@ -7,6 +7,9 @@
 return [
     'goc' => env('LERNWEB_GOC'),
 
+    // Sửa nội dung khoá học đã duyệt (docs/viec-hoan-thien-a1-a2.md chặng 2), đè lên dữ liệu gốc lúc nhập gói khoa-hoc
+    'sua' => database_path('data/lernweb-sua.json'),
+
     // Lộ trình học đợt 3: phần trăm câu đúng (lần trả lời gần nhất của từng câu) để bài tự kiểm cuối chương đạt
     'diem_dat' => 70,
 
@@ -21,7 +24,9 @@ return [
         'cum-tu' => ['cau' => 856, 'chu_de_cau' => 41, 'dong_tu' => 935, 'dong_tu_noi_the' => 613, 'mau' => 225, 'the_nhan_mau' => 121, 'mau_khong_noi_the' => 109],
         'khoa-hoc' => [
             'chuong' => 72, 'phan' => 577, 'bai_ngu_phap' => 216, 'bo' => 720, 'bo_co_ngu_canh' => 152, 'bo_co_loi_thoai' => 72,
-            'cau_tu_cham' => 2201, 'tong:cau ' => 13479,
+            'cau_tu_cham' => 2200, 'tong:cau ' => 13474,
+            // Hoàn thiện A1, A2 chặng 2
+            'sua_cau' => 130, 'sua_bo_bai' => 16, 'sua_doan' => 27, 'cau_an' => 5,
         ],
         'doc' => ['bai' => 100, 'muc_tu' => 4729, 'muc_tu_co_dinh_nghia' => 591, 'tong:cau ' => 2454],
         'viet' => [

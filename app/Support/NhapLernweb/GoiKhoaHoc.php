@@ -38,6 +38,11 @@ final class GoiKhoaHoc
 
     private int $bay;
 
+    private SuaKhoaHoc $sua;
+
+    /** @var list<string> sig các câu ẩn theo file sửa */
+    private array $cauAn = [];
+
     /** @var array<string, list<array{id: string, theme: string}>> mã chương → tuyến chủ đề */
     private array $tuyen = [];
 
@@ -53,6 +58,7 @@ final class GoiKhoaHoc
         $this->bc = new BaoCao('khoa-hoc', $this->raw);
         $this->bay = time();
         $ghi = $this->tuyChon['ghi'];
+        $this->sua = SuaKhoaHoc::doc(config('lernweb.sua'));
 
         $maNguon = $this->tuyChon['nguon_ma'] ?? self::NGUON;
         $nguon = NguonMacDinh::bao($maNguon, false) ?? throw new RuntimeException("Không có nguồn mã \"{$maNguon}\" (Quản trị → Nguồn).");
@@ -181,10 +187,12 @@ final class GoiKhoaHoc
             throw new RuntimeException('File '.basename($tep).' không phải JSON hợp lệ.');
         }
 
+        $d = $this->sua->apDung($d);
+        array_push($this->bc->loi, ...$this->sua->loi);
         $meta = is_array($d['meta'] ?? null) ? $d['meta'] : [];
         $ma = is_string($meta['id'] ?? null) ? $meta['id'] : '';
         $cap = self::CAP[substr((string) ($meta['level'] ?? ''), 0, 2)] ?? null;
-        $loi = count($this->bc->loi);
+        $loi = count($this->bc->loi) - count($this->sua->loi);
 
         if (preg_match('/^K\d\d$/', $ma) !== 1) {
             $this->bc->loi[] = basename($tep).': meta.id thiếu hoặc lạ.';
@@ -213,7 +221,7 @@ final class GoiKhoaHoc
                 'goethe' => self::dsChuoi($meta['goethe'] ?? null), 'grammar' => self::dsChuoi($meta['grammar'] ?? null),
                 'topics' => self::dsChuoi($meta['topics'] ?? null), 'theme' => $theme, 'routes' => $this->tuyen[$ma] ?? [],
             ],
-            'phan' => [], 'bai' => [],
+            'phan' => [], 'bai' => [], 'sua' => $this->sua->so, 'an' => $this->sua->so['cau_an'] > 0 ? $this->sua->sigAn($ma) : [],
         ];
 
         foreach (is_array($d['sections'] ?? null) ? array_values($d['sections']) : [] as $si => $s) {
@@ -372,6 +380,10 @@ final class GoiKhoaHoc
             }
         }
 
+        if ($k['cau'] === [] && $this->sua->so['cau_an'] > 0) {
+            $this->bc->loi[] = "{$ma}: file sửa ẩn hết câu của khối.";
+        }
+
         if ($kieu === 'listening') {
             $k['meta'] = $nguonNghe !== null ? ['script' => $nguonNghe] : null;
         }
@@ -400,6 +412,10 @@ final class GoiKhoaHoc
         $this->bc->dem('chuong');
         $this->bc->dem('cap '.array_search($ch['level'], self::CAP, true));
         $this->bc->dem('bai_ngu_phap', count($ch['bai']));
+
+        foreach (array_filter($ch['sua']) as $muc => $n) {
+            $this->bc->dem($muc, $n);
+        }
 
         foreach ($ch['phan'] as $p) {
             $this->bc->dem('phan');
@@ -559,6 +575,13 @@ final class GoiKhoaHoc
             $this->ghiBang('exercises', ['sig'], $lo, ['answers', 'choices', 'extra'], 'cau', $xuatBan, trangThai: true);
         }
 
+        // Câu người dùng duyệt ẩn: về nháp, giữ dòng và tiến độ của người học
+        if ($ch['an'] !== []) {
+            array_push($this->cauAn, ...$ch['an']);
+            $n = DB::table('exercises')->whereIn('sig', $ch['an'])->where('status', '!=', 'draft')->update(['status' => 'draft', 'updated_at' => $this->bay]);
+            $this->bc->ghiNhan('cau_an', 0, $n, count($ch['an']) - $n);
+        }
+
         $khoi = [];
 
         foreach ($ch['phan'] as $p) {
@@ -627,8 +650,10 @@ final class GoiKhoaHoc
     {
         $sigCo = array_flip($sig);
         // Câu dịch lw:TR-… thuộc gói viet (gói đó tự đếm), không phải câu của khoá học
+        // Câu đã ẩn theo file sửa cũng không tính là thừa
+        $an = array_flip($this->cauAn);
         $cauThua = DB::table('exercises')->where('sig', 'like', 'lw:%')->where('sig', 'not like', 'lw:TR-%')->whereNull('deleted_at')->pluck('sig')
-            ->filter(fn ($s) => ! isset($sigCo[$s]))->count();
+            ->filter(fn ($s) => ! isset($sigCo[$s]) && ! isset($an[$s]))->count();
         $slugCo = array_flip(array_map(fn (string $m) => 'lw-'.strtolower(str_replace('.', '-', $m)), $maKhoi));
         $boThua = DB::table('exercise_sets')->where('section', 'course')->where('slug', 'like', 'lw-%')->whereNull('deleted_at')->pluck('slug')
             ->filter(fn ($s) => ! isset($slugCo[$s]))->count();

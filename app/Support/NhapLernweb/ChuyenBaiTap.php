@@ -141,7 +141,8 @@ final class ChuyenBaiTap
             return 'câu không có đề.';
         }
 
-        $de = ChuyenVanBan::chuCau($q);
+        // "Model answer." chỉ là chữ giữ chỗ: để trống, màn làm bài hiện lời dặn
+        $de = $mode === 'open_response' && ChuyenVanBan::tron($q) === 'Model answer.' ? '' : ChuyenVanBan::chuCau($q);
 
         if ($mode === 'boolean_label') {
             $nhan = (string) ($sp['correct_label'] ?? '');
