@@ -1,0 +1,81 @@
+# Hoàn thiện lộ trình A1, A2: soát nội dung, bài tập, bản dịch, ảnh
+
+Viết 22/12/2026 (Fable) cho Opus. Nhánh `work/a1-a2` (từ `main` `e60b5c5`). Người dùng 22/12: web cho người mới bắt đầu; soát toàn bộ nội dung và bài tập A1, A2; cái nào không hợp lý thì **báo để người dùng duyệt rồi mới xoá**; cái hợp lý thì bổ sung bản dịch Việt/Anh và ảnh còn thiếu; lộ trình A1, A2 phải hoàn thiện.
+
+Làm theo **bốn chặng, mỗi chặng một lượt chat**, cuối chặng dừng và báo. Người dùng nói "làm chặng N của docs/viec-hoan-thien-a1-a2.md".
+
+## Số liệu đã có (đếm 22/12 trên dữ liệu gốc, không đếm lại)
+
+| | A1 (K01–K12) | A2 (K13–K24) |
+| --- | --- | --- |
+| Chương, phần, khối | 12, 96, 276 | 12, 97, 276 |
+| Bộ bài tập, câu | 347 bộ, 1.524 câu | 458 bộ, 1.923 câu |
+| Dạng bộ | gap 89, mc 79, write 52, transform 44, tf 28, order 23, say 23, match 9 | mc 81, gap 80, transform 68, tf 62, write 56, say 46, match 33, order 32 |
+| Từ của khoá học | 1.208 | 1.144 |
+| Chữ cần đọc khi soát (đã bỏ phần máy) | khoảng 290.000 ký tự | khoảng 383.000 ký tự |
+
+- Dữ liệu gốc ghi `review_status: linguistic_review_pending` ở chương và `pending_independent_review` ở đáp án: **chưa ai soát ngôn ngữ**, nên phải soát thật, không coi là đã đúng.
+- Bản dịch: thẻ từ Lernweb chỉ có nghĩa **tiếng Anh** (`card_translations` lang `en`), câu ví dụ chỉ có `translations.en`; **không có tiếng Việt**. Khối của khoá học (`course_blocks.body`, đề bài, lời dặn) là Đức kèm Anh trong cùng một chuỗi, bảng không có cột tiếng Việt (chỉ `course_chapters.title_vi`, đang null).
+- Ảnh: phiên Ảnh thẻ từ đã nạp lô A1 260 ảnh (`database/data/anh-tu.json`, `cards.image = p-…`), phần hiện ảnh (đợt 14 giao diện L) đã lên `main`. A2 chưa có lô nào.
+- Dữ liệu gốc: `raw_v7.tar.gz` ở nhánh `work/raw-lernweb` (`chapters/K01.json` … `K24.json`, `wortschatz/forms.jsonl`, `senses.jsonl`).
+
+## Luật chung
+
+- Đầu lượt: rebase theo `origin/main`, đọc `docs/phoi-hop.md`. Không đụng file phiên khác giữ; ảnh là việc của phiên Ảnh thẻ từ.
+- **Không xoá, không ẩn gì khi chưa có lời duyệt của người dùng trong chat.** Sửa lỗi chính tả, đáp án sai rõ ràng thì ghi vào danh sách sửa và cũng chờ duyệt.
+- Không sửa thẳng database: mọi thay đổi nội dung đi qua **file trong repo** mà bộ nhập đọc (mục Chặng 2), để nhập lại không làm mất.
+- Kho công khai: báo cáo ghi mã (`K03.S02.B04.Ü2.03`) và lý do, không chép nguyên bài dài.
+- Lên `main`, chạy `ghi` trên web thật: hỏi người dùng.
+
+## Chặng 1: soát bằng máy (không tốn token đọc)
+
+Viết `tools/lernweb/soat_a1_a2.py <thư mục raw_v7> <thư mục ra>` (chạy `python3 -I`), in **số đếm và mã**, ghi `docs/bao-cao-a1-a2.md` phần 1 và `tools/lernweb/soat/may.json`:
+
+1. **Cấu trúc lộ trình** từng chương: số phần, khối, bộ, câu; phần không có khối; khối không có `lines` lẫn bài tập; phần không có bài tập nào; chương không có bài tự kiểm; phần không có từ vựng (đối chiếu `forms.jsonl` theo `lesson_id`).
+2. **Bài tập hỏng về máy**: câu không có đề hoặc không có đáp án; `mc` dưới 2 lựa chọn, đáp án không nằm trong lựa chọn, lựa chọn trùng nhau; `gap` không có chỗ trống `___`; `order` mà các mảnh không ghép ra đáp án; `match` lệch số cặp; `tf` đáp án không phải đúng/sai; câu trùng nhau trong cùng chương (cùng đề và đáp án); bộ chỉ 1 câu; bộ trên 20 câu; đề thiếu phần tiếng Anh sau dấu "—".
+3. **Độ khó so với cấp** (gợi ý, không kết luận): từ trong đề và đáp án không thuộc vốn từ A1 (với chương A1) hoặc A1+A2 (với chương A2) theo `forms.jsonl` cộng dồn tới chương đó; câu dài trên 18 từ ở A1; tỉ lệ bộ tự chấm (`write`, `say`) của từng chương.
+4. **Từ vựng**: thẻ thiếu nghĩa Anh, thiếu ví dụ, thiếu IPA, thiếu mạo từ ở danh từ, trùng mặt chữ trong cùng cấp.
+5. **Trên web thật** (chỉ đọc): thêm lệnh `app:soat-cap {cap*}` in số đếm theo cấp từ database (thẻ, thẻ có `vi`, có `en`, có ví dụ, ví dụ có `vi`, có `image`, có audio; khối, bộ, câu đang xuất bản, bộ rỗng, chương `free_access`); chạy qua workflow `dien-tap` (bản sao) để so với số của file gốc. Có test Pest cho lệnh.
+
+Cuối chặng: báo người dùng bảng tóm tắt và số mục nghi vấn theo loại. Không cần duyệt gì ở chặng này.
+
+## Chặng 2: soát bằng đọc (Opus đọc, mỗi chương một lần)
+
+1. Script `tools/lernweb/xuat_gon.py` xuất mỗi chương ra một file chữ gọn trong `/tmp` (không commit): tựa, từng khối (`lines`), từng bộ (dạng, lời dặn, từng câu: mã ngắn, đề, đáp án, lựa chọn). Mỗi chương khoảng 25.000 đến 35.000 ký tự. **Đọc lần lượt K01 → K24, mỗi chương đọc một lần**, đọc xong ghi ngay nhận xét rồi mới sang chương kế (không giữ nhiều chương trong đầu).
+2. Tiêu chí "không hợp lý" (người học là người Việt mới bắt đầu):
+   - sai tiếng Đức (chính tả, ngữ pháp, mạo từ), đáp án sai, hoặc có đáp án đúng khác mà máy sẽ chấm sai;
+   - đề không rõ, không làm được nếu không có tranh, âm thanh hay bảng mà dữ liệu không có;
+   - vượt cấp rõ ràng (ngữ pháp, từ chưa học tới chương đó), hay lệch chủ đề của chương;
+   - trùng lặp vô ích; nội dung không hợp người học (nhạy cảm, lỗi thời);
+   - khối giải thích sai hoặc bản tiếng Anh dịch sai nghĩa;
+   - thứ tự học không hợp lý (bài tập dùng kiến thức của phần sau).
+3. Ghi vào `docs/bao-cao-a1-a2.md` phần 2, mỗi chương một bảng: mã, loại (**xoá** / **sửa** / **chuyển chỗ** / giữ nhưng lưu ý), lý do một dòng, với mục sửa thì ghi bản sửa đề xuất. Mục máy đã bắt ở chặng 1 thì xác nhận hay bác. Cuối file: tổng số theo loại và theo chương, năm lỗi hay gặp nhất, nhận xét về độ đủ của từng chương (thiếu kỹ năng nào).
+4. **Dừng, báo người dùng** tóm tắt và đường dẫn báo cáo; hỏi duyệt (cả loạt, theo chương, hay từng mục).
+
+Sau khi được duyệt (cùng lượt hoặc lượt sau):
+
+5. `database/data/lernweb-sua.json`: `{"bo": ["K03.S02.B04.Ü2.03", "K05.S01.B02", …], "sua": {"<mã câu>": {"q": …, "a": …, "candidates": […]}, …}}`. `GoiKhoaHoc` đọc file này: mã trong `bo` (câu, bộ hay khối) không nhập, nếu đang có thì **ẩn** (`status = draft`, không xoá hẳn, tiến độ của người học giữ nguyên); mục trong `sua` đè lên dữ liệu gốc. Báo cáo nhập đếm `bo`, `sua`; mã trong file mà không có trong dữ liệu gốc: lỗi. Sửa `config/lernweb.php` `mong_doi` nếu số bộ, số câu đổi. Test Pest: bỏ câu, bỏ bộ (bộ rỗng thì ẩn, bước của trình học không còn), bỏ khối, sửa câu, mã lạ, chạy lại 0 sửa, người học đã làm bộ bị bỏ không lỗi ở trang chương và màn Xong bài.
+6. Diễn tập trên bản sao (`dien-tap`), báo số, hỏi lên `main` và ghi web thật.
+
+## Chặng 3: bản dịch và ảnh của từ vựng A1, A2
+
+1. **Tiếng Việt cho 2.352 từ** và câu ví dụ đầu của mỗi từ: Opus dịch từ nghĩa Anh + câu Đức, theo lô 100 từ theo thứ tự chương, ghi `database/data/lernweb-vi/tu-a1.jsonl`, `tu-a2.jsonl` (mỗi dòng `{"k": "<card_key>", "vi": "…", "vd": ["…"]}`). Luật dịch: nghĩa ngắn như từ điển (1 đến 3 nghĩa, cách nhau dấu ";"), đúng nghĩa đang dùng trong câu ví dụ, không thêm giải thích; câu ví dụ dịch tự nhiên. Mỗi lô tự soát lại 10 dòng ngẫu nhiên trước khi ghi.
+2. Bộ nhập: gói mới `tu-vi` (hoặc bước thêm của `tu-vung`) đọc các file này, ghi `card_translations` lang `vi` (`is_verified = 0`, nguồn mới `lernweb-vi-ai`, "dịch máy, chờ soát") và `card_examples.translations.vi`; không đụng bản dịch người quản trị đã sửa tay (`is_verified = 1`). `card_key` lạ: cảnh báo. Chạy lại 0 sửa. Test.
+3. Tên chương tiếng Việt (`course_chapters.title_vi`) cho K01–K24: cùng file, cùng gói.
+4. Thiếu tiếng Anh (nếu chặng 1 tìm ra): bổ sung theo cùng cách vào `lernweb-sua.json`.
+5. **Ảnh**: từ kết quả chặng 1 lập danh sách danh từ cụ thể A1, A2 chưa có ảnh (bỏ từ trừu tượng), ghi `tools/anh-tu/can-anh-a1-a2.txt` và một dòng yêu cầu trong `docs/phoi-hop.md` cho phiên Ảnh thẻ từ (lô A1 còn lại, lô A2). Không tự tìm ảnh ở phiên này.
+6. Diễn tập, báo số, hỏi lên `main` và ghi.
+
+## Chặng 4: phần còn thiếu của lộ trình (viết file việc riêng sau chặng 2)
+
+Tuỳ kết quả soát và quyết định của người dùng (mục dưới), viết `docs/viec-a1-a2-chang-4.md`: bù bài tập cho phần quá ít bài sau khi xoá; lời dặn và giải thích tiếng Việt cho khối của khoá học (cần cột mới và sửa màn hình: quyết định 2); chương mở cho gói Free; thử cả lộ trình A1 bằng tài khoản thử từ chọn trình độ tới bài tự kiểm cuối A1 (e2e).
+
+## Quyết định chờ người dùng
+
+1. Tiếng Việt do AI dịch (chặng 3) hiện ngay cho người học, hay để nháp tới khi người dùng xem qua một mẫu? Mặc định của file này: dịch xong gửi người dùng **mẫu 50 từ** để duyệt giọng dịch, rồi mới làm hết và xuất bản.
+2. Có dịch sang tiếng Việt **lời dặn bài tập và phần giải thích** trong khoá học không (hiện là Đức kèm Anh)? Việc lớn: thêm cột, sửa màn hình, dịch khoảng 550 khối và 800 lời dặn. Mặc định: chưa làm, bàn ở chặng 4.
+3. Mục "không hợp lý": mặc định là **ẩn** (khôi phục được), không xoá hẳn.
+
+## Ghi chú khi làm
+
+(mỗi chặng ghi ngày, kết quả, chỗ làm khác)
