@@ -12,6 +12,8 @@ test.describe.configure({ timeout: 120_000 });
 const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 async function kiem(page: Page, info: TestInfo, ten: string, haiNen = true) {
+    // Tới bằng link hay gửi form thì tiêu đề có trước khi CSS nạp xong: chờ nạp hết, không thì axe báo nút nhỏ hơn 24px (hỏng tuỳ lúc)
+    await page.waitForLoadState('load');
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; }' });
     for (const theme of haiNen ? (['light', 'dark'] as const) : (['light'] as const)) {
