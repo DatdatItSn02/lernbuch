@@ -174,11 +174,11 @@ dat	vitest	-	resources/js/app/components/RanhGioiLoi.test.tsx	RanhGioiLoi › co
 dat	vitest	-	resources/js/app/components/RanhGioiLoi.test.tsx	RanhGioiLoi › nút Tải lại trang tải lại
 dat	vitest	-	resources/js/app/components/RanhGioiLoi.test.tsx	RanhGioiLoi › lỗi tải chunk: tự tải lại một lần (không gửi), lần hai trong lúc ngắn thì hiện màn lỗi
 dat	vitest	-	resources/js/app/components/ShellL.test.tsx	khung giao diện L › mỗi thanh điều hướng có đúng 5 mục theo thứ tự (lộ trình học đợt 1: thêm Lộ trình); không còn Ngữ pháp, Bài tập, Sổ tay, Cài đặt trên thanh
-dat	vitest	-	resources/js/app/components/ShellL.test.tsx	khung giao diện L › /bai-tap: mục Luyện tập sáng ở cả hai thanh
-dat	vitest	-	resources/js/app/components/ShellL.test.tsx	khung giao diện L › /ngu-phap/akkusativ: mục Luyện tập sáng ở cả hai thanh
-dat	vitest	-	resources/js/app/components/ShellL.test.tsx	khung giao diện L › /dong-tu: mục Luyện tập sáng ở cả hai thanh
-dat	vitest	-	resources/js/app/components/ShellL.test.tsx	khung giao diện L › /nghe/3: mục Luyện tập sáng ở cả hai thanh
-dat	vitest	-	resources/js/app/components/ShellL.test.tsx	khung giao diện L › /de-luyen: mục Luyện tập sáng ở cả hai thanh
+dat	vitest	-	resources/js/app/components/ShellL.test.tsx	khung giao diện L › /bai-tap: mục Kỹ năng sáng ở cả hai thanh
+dat	vitest	-	resources/js/app/components/ShellL.test.tsx	khung giao diện L › /ngu-phap/akkusativ: mục Kỹ năng sáng ở cả hai thanh
+dat	vitest	-	resources/js/app/components/ShellL.test.tsx	khung giao diện L › /dong-tu: mục Kỹ năng sáng ở cả hai thanh
+dat	vitest	-	resources/js/app/components/ShellL.test.tsx	khung giao diện L › /nghe/3: mục Kỹ năng sáng ở cả hai thanh
+dat	vitest	-	resources/js/app/components/ShellL.test.tsx	khung giao diện L › /de-luyen: mục Kỹ năng sáng ở cả hai thanh
 dat	vitest	-	resources/js/app/components/ShellL.test.tsx	khung giao diện L › /tu/abc: mục Chủ đề sáng ở cả hai thanh
 dat	vitest	-	resources/js/app/components/ShellL.test.tsx	khung giao diện L › /lo-trinh/2: mục Hôm nay sáng ở cả hai thanh
 dat	vitest	-	resources/js/app/components/ShellL.test.tsx	khung giao diện L › /khoa-hoc/K01/S01: mục Lộ trình sáng ở cả hai thanh
@@ -203,7 +203,7 @@ dat	vitest	-	resources/js/app/components/TaiVeMay.test.tsx	Tải về máy theo 
 dat	vitest	-	resources/js/app/components/TaiVeMay.test.tsx	Tải về máy, cách vẽ gọn › chỉ có biểu tượng, câu mô tả là tên cho trình đọc; dòng chữ chỉ có khi đang tải; xong thì nút đã tải mở Tải lại, Xoá
 dat	vitest	-	resources/js/app/components/TaiVeMay.test.tsx	Tải về máy, cách vẽ gọn › lỗi thì báo ở dòng chữ, bấm lại được
 dat	vitest	-	resources/js/app/components/TaiVeMay.test.tsx	Tải về máy, cách vẽ gọn › Free: biểu tượng khoá là link tới màn Gói, không có nút tải
-dat	vitest	-	resources/js/app/components/ThanhNhap.test.tsx	thanh nhập › máy chạm: chọn ô tiếng Đức thì hiện, ô khác thì không; chèn đúng chỗ con trỏ, không mất ô đang gõ
+hong	vitest	-	resources/js/app/components/ThanhNhap.test.tsx	thanh nhập › máy chạm: chọn ô tiếng Đức thì hiện, ô khác thì không; chèn đúng chỗ con trỏ, không mất ô đang gõ
 dat	vitest	-	resources/js/app/components/ThanhNhap.test.tsx	thanh nhập › phím chữ hoa gõ một chữ rồi tự tắt
 dat	vitest	-	resources/js/app/components/ThanhNhap.test.tsx	thanh nhập › nút chính: màn khai thì dùng của màn; không khai thì "Ô tiếp", ô cuối là "Xong"
 dat	vitest	-	resources/js/app/components/ThanhNhap.test.tsx	thanh nhập › ô bị khoá mà màn không khai nút, hay ô bị gỡ khỏi trang: thanh tự ẩn
@@ -1133,12 +1133,6 @@ dat	vitest	-	resources/js/app/components/ai/OHoiAi.test.tsx	Ô hỏi AI › bộ
 dat	vitest	-	resources/js/app/components/ai/OHoiAi.test.tsx	Ô hỏi AI › dán quá dài: báo, nút gửi tắt, không gửi; không chặn dán
 dat	vitest	-	resources/js/app/components/ai/OHoiAi.test.tsx	Ô hỏi AI › ô trống, toàn số và ký hiệu: báo ngay, không gửi; gõ lại thì hết báo
 dat	vitest	-	resources/js/app/components/ai/OHoiAi.test.tsx	Ô hỏi AI › Ctrl+Enter gửi ở ô nhiều dòng; đúng giới hạn thì gửi được
-dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › bấm nghe đọc đủ các dòng, mỗi người một giọng; nút thành Dừng; đọc xong về như cũ
-dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › bấm Dừng thì ngắt giọng
-dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › máy không có giọng tiếng Đức: báo
-dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › YouTube: trước khi bấm tải không có iframe, chỉ có câu báo; bấm tải thì có iframe youtube-nocookie, không referrerpolicy
-dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › file có mốc: audio ẩn, không điều khiển; không có mốc: hiện điều khiển; gỡ thì báo null
-dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › đợt 7b: bài giọng máy có mốc: không có audio, có dòng giọng máy, đưa máy phát; không mốc (nghe hiểu): có nút nghe lời thoại
 dat	vitest	-	resources/js/app/components/noi/GhiNgheLai.test.tsx	GhiNgheLai › ghi, đồng hồ và dải sóng chạy, dừng thì nghe lại được; báo đã ghi xong; Nói lại thu hồi bản cũ
 dat	vitest	-	resources/js/app/components/noi/GhiNgheLai.test.tsx	GhiNgheLai › hết giờ thì tự dừng
 dat	vitest	-	resources/js/app/components/noi/GhiNgheLai.test.tsx	GhiNgheLai › bài mẫu: giọng của máy đọc từng câu; bấm ghi thì bài mẫu dừng
@@ -1146,6 +1140,12 @@ dat	vitest	-	resources/js/app/components/noi/GhiNgheLai.test.tsx	GhiNgheLai › 
 dat	vitest	-	resources/js/app/components/noi/GhiNgheLai.test.tsx	GhiNgheLai › trình duyệt không ghi được: câu giải thích, không có nút
 dat	vitest	-	resources/js/app/components/noi/GhiNgheLai.test.tsx	GhiNgheLai › gỡ màn: đang ghi thì tắt micro, đang chờ quyền mà gỡ thì tắt ngay khi được cấp; có bản ghi thì thu hồi
 dat	vitest	-	resources/js/app/components/noi/GhiNgheLai.test.tsx	gomSong gom về đúng số cột; tachCau chia câu và dòng
+dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › bấm nghe đọc đủ các dòng, mỗi người một giọng; nút thành Dừng; đọc xong về như cũ
+dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › bấm Dừng thì ngắt giọng
+dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › máy không có giọng tiếng Đức: báo
+dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › YouTube: trước khi bấm tải không có iframe, chỉ có câu báo; bấm tải thì có iframe youtube-nocookie, không referrerpolicy
+dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › file có mốc: audio ẩn, không điều khiển; không có mốc: hiện điều khiển; gỡ thì báo null
+dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › đợt 7b: bài giọng máy có mốc: không có audio, có dòng giọng máy, đưa máy phát; không mốc (nghe hiểu): có nút nghe lời thoại
 dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › tách từ theo dấu phẩy hay xuống dòng, bỏ ô trống
 dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › danh sách bài kèm điểm; nút gợi ý điền chủ đề; soạn bài gửi đúng thân rồi mở bài
 dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › quá 10 từ, từ có ký hiệu, chủ đề trống: báo ngay, không gọi API
@@ -1340,12 +1340,14 @@ dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Ngữ pháp ›
 dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Ngữ pháp › không tải được thì báo và thử lại được
 dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Ngữ pháp › trang bài: tiêu đề tiếng Đức, mục lục khi có hơn 2 phần, luyện tập bài này, các khối nội dung, bài sau
 dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Ngữ pháp › bài không có thì báo; bài không có bộ bài tập thì không có phần luyện tập
-dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Bài tập › Luyện tập (đợt 11): lưới ô ảnh chỉ có tên, rồi Luyện nhanh; Câu sai khi có câu sai; không mô tả, không xu
+dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Bài tập › Kỹ năng (đợt 19): ô kỹ năng, thi thử, Luyện nhanh; Ngữ pháp và Bài tập theo chương chỉ là liên kết cuối trang; không xu
+dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Bài tập › Kỹ năng: có AI thì đủ bốn ô và Viết câu; skill_tip của Hôm nay gắn nhãn Nên luyện đúng một ô
+dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Bài tập › Kỹ năng: ảnh hỏng thì ô vẫn còn tên và vẫn bấm được
 dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Bài tập › /bai-tap có tab hay cap thì chuyển sang /bai-tap/bo giữ tham số
-dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Bài tập › Bài tập (/bai-tap/bo): banner về Luyện tập; tab cấp; bài theo cấp › chương › bài ngữ pháp › bộ
+dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Bài tập › Bài tập (/bai-tap/bo): banner về Kỹ năng; tab cấp; bài theo cấp › chương › bài ngữ pháp › bộ
 dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Bài tập › tab Ôn tập: Từ vựng và Ngữ pháp theo chương (bài ôn sau bài cuối nó ôn), trộn cả chương, chọn cách chấm nhớ trên máy
-dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Bài tập › chưa có bộ nào: Luyện tập không có ô Bài tập, Trộn câu, Số nhiều, Câu sai, không báo gì; trang Bài tập báo chưa có
-dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Bài tập › máy chủ lỗi: Luyện tập vẫn có các ô không cần bộ bài, không báo lỗi
+dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Bài tập › chưa có bộ nào: Kỹ năng không có Bài tập theo chương, Trộn câu, Số nhiều, Câu sai, không báo gì; trang Bài tập báo chưa có
+dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Bài tập › máy chủ lỗi: Kỹ năng vẫn có các ô không cần bộ bài, không báo lỗi
 dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Bài tập › Số nhiều: mỗi quy tắc một ô, kèm tiến độ; ôn trộn tất cả; bài lý thuyết
 dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Bảng động từ › đợt 12: dòng mở rộng có câu ví dụ, ghi chú, mẫu giới từ khi API có; không có thì không hiện; chỉ có phần thêm vẫn mở được
 dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Bảng động từ › danh sách; mở bảng chia; tìm, lọc động từ tách; hiện thêm trang sau
