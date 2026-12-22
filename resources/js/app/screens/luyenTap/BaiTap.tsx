@@ -290,10 +290,10 @@ export function BaiTap() {
             <h1 className="font-display text-headline font-extrabold">{t('khung.luyenTap')}</h1>
             <p className="mt-1 text-ink-2">{t('luyenTapL.phu')}</p>
             <nav aria-label={t('baiTap.cachLuyen')}>
-                <ul className="mt-5 grid grid-cols-2 gap-x-3 gap-y-4 md:grid-cols-4 md:gap-4">
+                <ul className={`mt-5 grid grid-cols-2 gap-x-3 gap-y-4 md:gap-4 ${o.length > 2 ? 'md:grid-cols-4' : ''}`}>
                     {o.map((x, i) => (
                         <li key={x.to}>
-                            <OKyNang to={x.to} anh={x.anh} duc={x.duc} ten={t(x.khoa)} nenLuyen={x.skill === nen} goc={i % 2 === 0 ? -1.2 : 1.2} />
+                            <OKyNang to={x.to} anh={x.anh} duc={x.duc} ten={t(x.khoa)} nenLuyen={x.skill === nen} goc={(i % 2 === 0 ? -1.2 : 1.2) / (o.length > 2 ? 1 : 2)} rong={o.length <= 2} />
                         </li>
                     ))}
                 </ul>

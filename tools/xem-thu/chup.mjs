@@ -25,6 +25,7 @@ const CANH = [
     { ten: '9-toi-nghe', co: 'dien-thoai', d: '/nghe/5/loi-thoai', toi: true, buoc: async (p) => { await p.getByRole('button', { name: 'Nghe từ câu 2' }).click(); await p.waitForTimeout(800); } },
     // Đợt 19: màn Kỹ năng
     ...[['hep'], ['dien-thoai'], ['may-tinh-bang'], ['may-tinh'], ['dien-thoai', true]].map(([co, toi], i) => ({ ten: `k${i + 1}-ky-nang-${co}`, co, toi, ai: true, d: '/bai-tap', caTrang: true })),
+    { ten: 'k6-khong-ai', co: 'may-tinh', d: '/bai-tap', caTrang: true },
 ];
 
 const RA = '/tmp/xem-thu';

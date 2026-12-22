@@ -22,7 +22,7 @@ function KhungAnh({ anh, sizes, uuTien, className }: { anh: string; sizes: strin
 }
 
 /** Đợt 19: ô một kỹ năng của màn Kỹ năng: ảnh ở trên, tên Đức và tên theo ngôn ngữ giao diện ở dưới; nghiêng nhẹ, rê chuột thì thẳng lại. */
-export function OKyNang({ to, anh, duc, ten, nenLuyen, goc }: { to: string; anh: string; duc: string; ten: string; nenLuyen: boolean; goc: number }) {
+export function OKyNang({ to, anh, duc, ten, nenLuyen, goc, rong = false }: { to: string; anh: string; duc: string; ten: string; nenLuyen: boolean; goc: number; rong?: boolean }) {
     return (
         <Link
             to={to}
@@ -30,7 +30,7 @@ export function OKyNang({ to, anh, duc, ten, nenLuyen, goc }: { to: string; anh:
             style={{ '--goc': `${goc}deg` } as React.CSSProperties}
             className={`flex h-full flex-col overflow-hidden rounded-md border border-line bg-paper shadow-sheet [rotate:var(--goc)] hover:-translate-y-1 hover:shadow-raised hover:[rotate:0deg] focus-visible:[rotate:0deg] ${NHAC} ${VIEN_FOCUS}`}
         >
-            <KhungAnh anh={anh} sizes="(min-width: 768px) 25vw, 50vw" uuTien className="aspect-[4/3]" />
+            <KhungAnh anh={anh} sizes={rong ? '50vw' : '(min-width: 768px) 25vw, 50vw'} uuTien className={`aspect-[4/3] ${rong ? 'md:aspect-[5/2]' : ''}`} />
             <span className="flex flex-1 items-start justify-between gap-1.5 px-3 pt-2.5 pb-3">
                 <span className="min-w-0">
                     <span lang="de" className="block font-display text-[1.25rem] leading-tight font-extrabold break-words">
