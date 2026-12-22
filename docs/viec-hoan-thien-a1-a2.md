@@ -81,7 +81,8 @@ Phạm vi: mọi chỗ của khoá học A1, A2 đang có phần tiếng Anh, sa
 ## Quyết định
 
 - **Đã chốt (người dùng 22/12 07:25):** dịch sang tiếng Việt mọi phần đang có tiếng Anh (chặng 3 và 4); mục không hợp lý thì **ẩn** (`status = draft`), không xoá hẳn. Vẫn phải báo danh sách và chờ duyệt trước khi ẩn.
-- **Mặc định, chưa hỏi lại:** ở chặng 3 gửi người dùng mẫu 50 từ để duyệt giọng dịch rồi mới dịch hết; bản dịch xuất bản ngay sau khi nhập, đánh dấu chưa soát (`is_verified = 0`).
+- **Đã chốt (người dùng 22/12 07:28): không cần mẫu 50 từ**, chặng 3 dịch hết luôn.
+- **Mặc định, chưa hỏi lại:** bản dịch xuất bản ngay sau khi nhập, đánh dấu chưa soát (`is_verified = 0`).
 
 ## Ghi chú khi làm
 
