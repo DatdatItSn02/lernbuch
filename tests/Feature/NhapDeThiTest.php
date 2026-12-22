@@ -37,16 +37,16 @@ it('mọi file đề trong kho đều đạt phép kiểm; A1 đủ 15 câu nghe
         ->and($phan->sum('diem'))->toBe(60);
 });
 
-it('năm đề A1: cùng cấu trúc, mã khác nhau, câu đúng sai không dồn một phía, không câu nào lặp giữa các đề', function () {
-    $de = collect(glob(database_path('data/de-thi/goethe-a1-*.json')))->map(fn (string $f) => [...json_decode((string) file_get_contents($f), true), 'tep' => basename($f, '.json')]);
+it('mỗi cấp năm đề: cùng cấu trúc, mã khác nhau, câu đúng sai không dồn một phía, không câu nào lặp giữa các đề', function (string $cap, array $dungSai, int $soCau) {
+    $de = collect(glob(database_path("data/de-thi/goethe-{$cap}-*.json")))->map(fn (string $f) => [...json_decode((string) file_get_contents($f), true), 'tep' => basename($f, '.json')]);
     $khung = fn (array $d) => array_map(fn (array $p) => [$p['ma'], $p['ky_nang'], $p['diem'], count($p['cau'] ?? $p['o'] ?? $p['y'])], $d['phan']);
     $cau = [];
 
     foreach ($de as $d) {
         expect($d['ma'])->toBe($d['tep'])->and($khung($d))->toBe($khung($de[0]))->and($d['thang'])->toBe($de[0]['thang']);
 
-        foreach (['h2', 'l1', 'l3'] as $ma) {
-            $dung = collect(collect($d['phan'])->firstWhere('ma', $ma)['cau'])->where('a', 'Richtig')->count();
+        foreach ($dungSai as $ma) {
+            $dung = collect(collect($d['phan'])->firstWhere('ma', $ma)['cau'])->whereIn('a', ['Richtig', 'Ja'])->count();
             expect($dung)->toBeGreaterThanOrEqual(2)->toBeLessThanOrEqual(3);
         }
 
@@ -57,7 +57,23 @@ it('năm đề A1: cùng cấu trúc, mã khác nhau, câu đúng sai không d�
         }
     }
 
-    expect($de)->toHaveCount(5)->and($de->pluck('ten')->unique())->toHaveCount(5)->and(array_unique($cau))->toHaveCount(150);
+    expect($de)->toHaveCount(5)->and($de->pluck('ten')->unique())->toHaveCount(5)->and(array_unique($cau))->toHaveCount($soCau);
+})->with([['a1', ['h2', 'l1', 'l3'], 150], ['a2', ['h4'], 200]]);
+
+it('A2: 13 phần, 80 điểm quy đổi 100; chọn quảng cáo xếp A đến F rồi Keine, câu không khớp quảng cáo nào không có câu chứng minh', function () {
+    $this->seed();
+    batAi();
+    $this->actingAs(nguoiHocAi());
+    $this->artisan('app:nhap-de-thi', ['ma' => 'goethe-a2-01', '--ghi' => true, '--xuat-ban' => true])->assertExitCode(0);
+    $id = (int) DB::table('exam_sets')->where('code', 'dt-goethe-a2-01')->value('id');
+    $d = $this->getJson("/api/v1/de-luyen/{$id}")->assertOk()->json('data');
+    expect($d['parts'])->toHaveCount(13)->and($d['max'])->toBe(80)->and($d['minutes'])->toBe(105)->and($d['scoring'])->toBe(['raw_max' => 80, 'scaled_max' => 100, 'pass_points' => 60]);
+
+    $bai = (int) DB::table('reading_texts')->where('code', 'dt-goethe-a2-01-l4')->value('id');
+    $cau = $this->getJson("/api/v1/doc/{$bai}")->assertOk()->json('data.questions');
+    expect($cau[2]['options'])->toBe([...array_map(fn (string $c) => "Anzeige {$c}", range('A', 'F')), 'Keine Anzeige passt.']);
+    $kq = $this->postJson("/api/v1/doc/{$bai}/tra-loi", ['answers' => array_map(fn (array $q) => ['question_id' => $q['id'], 'choice' => 'Keine Anzeige passt.'], $cau)])->assertOk()->json('data');
+    expect($kq['correct'])->toBe(1)->and($kq['results'][2]['correct'])->toBeTrue()->and($kq['results'][2]['evidence'])->toBeNull();
 });
 
 it('kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ', function (Closure $doi, string $chu) {
@@ -68,6 +84,12 @@ it('kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng �
     'chứng minh' => [function (array &$d) {
         $d['phan'][0]['cau'][0]['ev'] = 'Das steht nicht im Text.';
     }, 'phan/h1/cau/1: câu chứng minh'],
+    'thiếu chứng minh' => [function (array &$d) {
+        unset($d['phan'][0]['cau'][0]['ev']);
+    }, 'phan/h1/cau/1: câu chứng minh'],
+    'quá nhiều lựa chọn' => [function (array &$d) {
+        $d['phan'][0]['cau'][0]['sai'] = array_map('strval', range(1, 9));
+    }, 'phan/h1/cau/1: cần 2 đến 9 lựa chọn'],
     'trùng' => [function (array &$d) {
         $d['phan'][3]['cau'][1]['sai'] = [$d['phan'][3]['cau'][1]['a']];
     }, 'phan/l1/cau/2: lựa chọn trùng'],

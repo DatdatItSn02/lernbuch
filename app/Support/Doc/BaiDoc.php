@@ -71,7 +71,8 @@ final class BaiDoc
     {
         $sai = is_array($q->distractors ?? null) ? $q->distractors : (json_decode((string) ($q->distractors ?? '[]'), true) ?: []);
         $cac = array_values(array_unique([(string) $q->answer, ...array_map('strval', $sai)]));
-        usort($cac, fn (string $a, string $b) => strcmp(md5($q->id.'|'.$a), md5($q->id.'|'.$b)));
+        // Danh sách dài (chọn quảng cáo A đến F, chọn việc trong tuần ở đề A2) thì xếp theo chữ cho dễ tìm
+        usort($cac, count($cac) > 4 ? strnatcasecmp(...) : fn (string $a, string $b) => strcmp(md5($q->id.'|'.$a), md5($q->id.'|'.$b)));
 
         return $cac;
     }

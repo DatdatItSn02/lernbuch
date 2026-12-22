@@ -24,6 +24,9 @@ final class DeThi
 
     public const NGUON = 'lernbuch-de-thi';
 
+    /** Chọn đáp án thường 3 lựa chọn; chọn quảng cáo hay việc trong tuần (A2) nhiều hơn. */
+    public const LUA_CHON_TOI_DA = 9;
+
     private BaoCao $bc;
 
     private int $bay;
@@ -94,10 +97,12 @@ final class DeThi
                     $oc = "{$o}/cau/".($j + 1);
                     $lua = [$c['a'] ?? null, ...(is_array($c['sai'] ?? null) ? $c['sai'] : [])];
                     $sai(! $chu($c['q'] ?? null, 300), "{$oc}: câu hỏi trống hoặc quá dài.");
-                    $sai(count($lua) < 2 || count($lua) > 4 || array_filter($lua, fn ($x) => ! $chu($x, 200)) !== [], "{$oc}: cần 2 đến 4 lựa chọn, không trống.");
+                    $sai(count($lua) < 2 || count($lua) > self::LUA_CHON_TOI_DA || array_filter($lua, fn ($x) => ! $chu($x, 200)) !== [], "{$oc}: cần 2 đến ".self::LUA_CHON_TOI_DA." lựa chọn, không trống.");
                     $sai(count(array_unique(array_filter($lua, 'is_string'))) !== count($lua), "{$oc}: lựa chọn trùng nhau.");
+                    // Câu mà không đoạn nào khớp ("Keine Anzeige passt.") ghi rõ ev: null
                     $ev = $c['ev'] ?? null;
-                    $sai(! $chu($ev, 300) || array_filter($doan, fn (string $x) => is_string($ev) && str_contains($x, $ev)) === [], "{$oc}: câu chứng minh không có trong bài.");
+                    $khongCo = array_key_exists('ev', $c) && $c['ev'] === null;
+                    $sai(! $khongCo && (! $chu($ev, 300) || array_filter($doan, fn (string $x) => is_string($ev) && str_contains($x, $ev)) === []), "{$oc}: câu chứng minh không có trong bài.");
                 }
 
                 continue;

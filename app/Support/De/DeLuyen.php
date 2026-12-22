@@ -26,7 +26,7 @@ final class DeLuyen
 
     public const PHUT_MAX = 240;
 
-    public const PHAN_TOI_DA = 12;
+    public const PHAN_TOI_DA = 16;
 
     public const DIEM_MIN = 1;
 

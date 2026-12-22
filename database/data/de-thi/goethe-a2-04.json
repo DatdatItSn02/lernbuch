@@ -1,0 +1,852 @@
+{
+ "ma": "goethe-a2-04",
+ "ten": "Goethe-Format A2 · Übungstest 4",
+ "cap": 2,
+ "phut": 105,
+ "chung_chi": "Format Goethe-Zertifikat A2",
+ "gioi_thieu": "Übungstest von Lernbuch mit eigenen Texten im Format der Prüfung Goethe-Zertifikat A2. Das ist keine offizielle Prüfung.",
+ "thang": {
+  "raw_max": 80,
+  "scaled_max": 100,
+  "factor": 1.25,
+  "pass_points": 60
+ },
+ "phan": [
+  {
+   "ma": "l1",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 1: Ein Zeitungsartikel",
+   "diem": 5,
+   "doan": [
+    "## Vier Wochen ohne Fernseher",
+    "Familie Hartmann aus Bonn hat etwas Neues probiert: Vier Wochen lang hat sie nicht ferngesehen. Die Idee kam von der Mutter, Silke Hartmann. „Jeden Abend haben wir auf dem Sofa gesessen und haben kaum gesprochen“, erzählt sie. „Das wollte ich ändern.“",
+    "Vater Uwe hat den Fernseher in den Keller gebracht. Die ersten Tage waren schwer. „Unsere Söhne waren sehr sauer“, sagt er. „Und ich wollte eigentlich auch Fußball sehen!“ Zum Glück hat ihn ein Nachbar zu den Spielen eingeladen.",
+    "Aber nach einer Woche war es schon besser. Die Familie hat alte Spiele aus dem Schrank geholt, zusammen gekocht und ist abends mit dem Hund gegangen. Der zehnjährige Moritz hat sogar ein dickes Buch gelesen, zum ersten Mal in seinem Leben.",
+    "Heute steht der Fernseher wieder im Wohnzimmer. Doch die Hartmanns schalten ihn nur noch am Wochenende ein. „Von Montag bis Freitag brauchen wir ihn nicht“, sagt Silke Hartmann. Nächstes Jahr möchte die Familie vier Wochen ohne Auto leben."
+   ],
+   "cau": [
+    {
+     "q": "1. Warum wollte Silke Hartmann nicht mehr fernsehen?",
+     "a": "Die Familie hat zu wenig miteinander gesprochen.",
+     "sai": [
+      "Das Programm war langweilig.",
+      "Der Fernseher war kaputt."
+     ],
+     "ev": "„Jeden Abend haben wir auf dem Sofa gesessen und haben kaum gesprochen“"
+    },
+    {
+     "q": "2. Wo hat Uwe Hartmann Fußball gesehen?",
+     "a": "Bei einem Nachbarn.",
+     "sai": [
+      "Im Keller.",
+      "Im Stadion."
+     ],
+     "ev": "Zum Glück hat ihn ein Nachbar zu den Spielen eingeladen."
+    },
+    {
+     "q": "3. Was war für Moritz neu?",
+     "a": "Er hat ein ganzes Buch gelesen.",
+     "sai": [
+      "Er hat allein gekocht.",
+      "Er hat einen Hund bekommen."
+     ],
+     "ev": "Der zehnjährige Moritz hat sogar ein dickes Buch gelesen, zum ersten Mal in seinem Leben."
+    },
+    {
+     "q": "4. Heute sieht die Familie …",
+     "a": "nur am Wochenende fern.",
+     "sai": [
+      "nie mehr fern.",
+      "jeden Abend fern."
+     ],
+     "ev": "Doch die Hartmanns schalten ihn nur noch am Wochenende ein."
+    },
+    {
+     "q": "5. Was plant die Familie für nächstes Jahr?",
+     "a": "Einen Monat ohne Auto.",
+     "sai": [
+      "Eine Reise mit dem Auto.",
+      "Einen neuen Fernseher."
+     ],
+     "ev": "Nächstes Jahr möchte die Familie vier Wochen ohne Auto leben."
+    }
+   ]
+  },
+  {
+   "ma": "l2",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 2: Eine Tafel",
+   "diem": 5,
+   "doan": [
+    "## Im Sportzentrum",
+    "Sie sind im Sportzentrum. In welches Stockwerk gehen Sie?",
+    "4. Stock: Dachterrasse, Yoga und Tanz, Ruheraum",
+    "3. Stock: Tischtennis, Klettern, Boxen",
+    "2. Stock: Fitnessgeräte, Trainerbüro, Massage",
+    "1. Stock: Halle für Fußball, Volleyball und Basketball",
+    "Erdgeschoss: Anmeldung, Sportgeschäft, Saftbar, Kinderbetreuung",
+    "Untergeschoss: Schwimmbad, Sauna, Duschen, Fahrradkeller"
+   ],
+   "cau": [
+    {
+     "q": "6. Sie möchten neue Sportschuhe kaufen.",
+     "a": "Erdgeschoss",
+     "sai": [
+      "1. Stock",
+      "anderer Stock"
+     ],
+     "ev": "Erdgeschoss: Anmeldung, Sportgeschäft, Saftbar, Kinderbetreuung"
+    },
+    {
+     "q": "7. Ihr Rücken tut weh. Sie haben einen Termin für eine Massage.",
+     "a": "2. Stock",
+     "sai": [
+      "4. Stock",
+      "anderer Stock"
+     ],
+     "ev": "2. Stock: Fitnessgeräte, Trainerbüro, Massage"
+    },
+    {
+     "q": "8. Sie möchten Ihr Fahrrad sicher abstellen.",
+     "a": "anderer Stock",
+     "sai": [
+      "Erdgeschoss",
+      "2. Stock"
+     ],
+     "ev": "Untergeschoss: Schwimmbad, Sauna, Duschen, Fahrradkeller"
+    },
+    {
+     "q": "9. Ihre Mannschaft spielt heute Basketball.",
+     "a": "1. Stock",
+     "sai": [
+      "3. Stock",
+      "anderer Stock"
+     ],
+     "ev": "1. Stock: Halle für Fußball, Volleyball und Basketball"
+    },
+    {
+     "q": "10. Sie lernen Salsa.",
+     "a": "4. Stock",
+     "sai": [
+      "3. Stock",
+      "anderer Stock"
+     ],
+     "ev": "4. Stock: Dachterrasse, Yoga und Tanz, Ruheraum"
+    }
+   ]
+  },
+  {
+   "ma": "l3",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 3: Eine E-Mail",
+   "diem": 5,
+   "doan": [
+    "Liebe Tante Gisela,",
+    "vielen Dank für dein schönes Geschenk! Die Teller sind wunderbar, wir essen jeden Tag davon. Wie schade, dass du nicht zu unserer Hochzeit kommen konntest. Geht es deinem Bein jetzt besser?",
+    "Ich muss dir unbedingt von dem Tag erzählen. Am Morgen hat es stark geregnet, und ich war sehr nervös. Aber als wir um elf Uhr aus dem Rathaus gekommen sind, war der Himmel blau.",
+    "Danach haben wir in einem Garten am Fluss gefeiert. Es waren sechzig Gäste da. Andreis Familie ist mit dem Bus aus Bulgarien gekommen, 22 Stunden! Seine Großmutter hat die ganze Nacht getanzt, sie ist 84.",
+    "Nur eine Sache hat nicht geklappt: Der Kuchen ist nicht gekommen, weil die Bäckerei den falschen Tag aufgeschrieben hat. Mein Bruder ist schnell zum Supermarkt gefahren und hat dreißig Packungen Eis gekauft. Das war sogar besser als Kuchen!",
+    "Im September machen wir unsere Hochzeitsreise. Vorher möchten wir dich besuchen und dir die Fotos zeigen. Passt es dir am 20. August?",
+    "Deine Franziska"
+   ],
+   "cau": [
+    {
+     "q": "11. Warum war Tante Gisela nicht auf der Hochzeit?",
+     "a": "Sie hatte Probleme mit dem Bein.",
+     "sai": [
+      "Sie war im Urlaub.",
+      "Sie hat keine Einladung bekommen."
+     ],
+     "ev": "Geht es deinem Bein jetzt besser?"
+    },
+    {
+     "q": "12. Wie war das Wetter nach dem Rathaus?",
+     "a": "Schön.",
+     "sai": [
+      "Es hat geregnet.",
+      "Es war windig."
+     ],
+     "ev": "Aber als wir um elf Uhr aus dem Rathaus gekommen sind, war der Himmel blau."
+    },
+    {
+     "q": "13. Andreis Familie …",
+     "a": "hatte eine lange Reise.",
+     "sai": [
+      "ist nicht gekommen.",
+      "wohnt am Fluss."
+     ],
+     "ev": "Andreis Familie ist mit dem Bus aus Bulgarien gekommen, 22 Stunden!"
+    },
+    {
+     "q": "14. Was haben die Gäste gegessen?",
+     "a": "Eis.",
+     "sai": [
+      "Kuchen aus der Bäckerei.",
+      "Kuchen von der Großmutter."
+     ],
+     "ev": "Mein Bruder ist schnell zum Supermarkt gefahren und hat dreißig Packungen Eis gekauft."
+    },
+    {
+     "q": "15. Was möchte Franziska im August machen?",
+     "a": "Ihre Tante besuchen.",
+     "sai": [
+      "Eine Hochzeitsreise machen.",
+      "Neue Teller kaufen."
+     ],
+     "ev": "Vorher möchten wir dich besuchen und dir die Fotos zeigen."
+    }
+   ]
+  },
+  {
+   "ma": "l4",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 4: Anzeigen",
+   "diem": 5,
+   "doan": [
+    "## Anzeige A: Gasthaus Zum Löwen",
+    "Deutsche Küche, großer Garten mit Spielplatz. Für Kinder gibt es kleine Portionen.",
+    "## Anzeige B: Grüne Gabel",
+    "Alles ohne Fleisch und Fisch! Jeden Mittag drei verschiedene Gerichte ab 8 Euro.",
+    "## Anzeige C: Pizza-Taxi Napoli",
+    "Wir bringen Pizza und Nudeln in 30 Minuten zu Ihnen, jeden Tag bis Mitternacht.",
+    "## Anzeige D: Restaurant Panorama",
+    "Essen über den Dächern der Stadt, mit Klaviermusik. Ideal für Hochzeitstage und Geburtstage.",
+    "## Anzeige E: Früh-Café",
+    "Kaffee und belegte Brötchen zum Mitnehmen. Montag bis Freitag schon ab 5 Uhr.",
+    "## Anzeige F: Kochbox",
+    "Wir schicken Ihnen Rezepte und alle Lebensmittel. Sie kochen zu Hause selbst."
+   ],
+   "cau": [
+    {
+     "q": "16. Maria isst kein Fleisch und möchte mittags günstig essen.",
+     "a": "Anzeige B",
+     "sai": [
+      "Anzeige A",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Keine Anzeige passt."
+     ],
+     "ev": "Alles ohne Fleisch und Fisch! Jeden Mittag drei verschiedene Gerichte ab 8 Euro."
+    },
+    {
+     "q": "17. Es ist 22 Uhr. Ben hat Hunger, möchte aber nicht aus dem Haus gehen.",
+     "a": "Anzeige C",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Keine Anzeige passt."
+     ],
+     "ev": "Wir bringen Pizza und Nudeln in 30 Minuten zu Ihnen, jeden Tag bis Mitternacht."
+    },
+    {
+     "q": "18. Familie Roth möchte mit drei kleinen Kindern draußen essen.",
+     "a": "Anzeige A",
+     "sai": [
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Keine Anzeige passt."
+     ],
+     "ev": "Deutsche Küche, großer Garten mit Spielplatz. Für Kinder gibt es kleine Portionen."
+    },
+    {
+     "q": "19. Herr Sommer fährt um sechs Uhr zur Arbeit und möchte vorher frühstücken.",
+     "a": "Anzeige E",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige F",
+      "Keine Anzeige passt."
+     ],
+     "ev": "Kaffee und belegte Brötchen zum Mitnehmen. Montag bis Freitag schon ab 5 Uhr."
+    },
+    {
+     "q": "20. Lisa möchte in einem Restaurant als Kellnerin arbeiten.",
+     "a": "Keine Anzeige passt.",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F"
+     ],
+     "ev": null
+    }
+   ]
+  },
+  {
+   "ma": "h1",
+   "ky_nang": "listen",
+   "ten": "Hören, Teil 1: Radio, Durchsagen, Telefon",
+   "diem": 5,
+   "loi_thoai": [
+    [
+     "Ansage",
+     "Nummer 1."
+    ],
+    [
+     "Durchsage",
+     "Achtung, eine Durchsage: Die kleine Lina sucht ihre Eltern. Lina ist vier Jahre alt und trägt ein gelbes Kleid. Bitte kommen Sie zur Information im Erdgeschoss. Lina wartet dort auf Sie."
+    ],
+    [
+     "Ansage",
+     "Nummer 2."
+    ],
+    [
+     "Schneiderei",
+     "Guten Tag, Frau Berg, hier ist die Schneiderei Karimi. Sie wollten heute Ihr Kleid abholen. Leider ist Ihr Kleid erst am Freitag fertig. Das macht dann 25 Euro. Auf Wiederhören."
+    ],
+    [
+     "Ansage",
+     "Nummer 3."
+    ],
+    [
+     "Radio",
+     "Das Wetter: Heute und morgen bleibt es warm und sonnig. Am Wochenende kommt dann starker Wind, und es wird kälter. In den Bergen kann es nächste Woche schneien."
+    ],
+    [
+     "Ansage",
+     "Nummer 4."
+    ],
+    [
+     "Nachbarin",
+     "Hallo Philipp, hier ist Frau Krause von nebenan. Ich bin noch bei meiner Schwester und komme erst morgen zurück. Die Blumen haben genug Wasser. Aber kannst du bitte dem Hund etwas zu essen geben? Den Schlüssel hast du ja."
+    ],
+    [
+     "Ansage",
+     "Nummer 5."
+    ],
+    [
+     "Radio",
+     "Am Samstag ist im Stadttheater Tag der offenen Tür. Kinder können hinter die Bühne gehen und alles ansehen. Der Eintritt ist frei. Beginn ist um 11 Uhr."
+    ]
+   ],
+   "cau": [
+    {
+     "q": "1. Wo ist das Kind?",
+     "a": "An der Information.",
+     "sai": [
+      "Im Restaurant.",
+      "An der Kasse."
+     ],
+     "ev": "Bitte kommen Sie zur Information im Erdgeschoss."
+    },
+    {
+     "q": "2. Was ist mit dem Kleid von Frau Berg?",
+     "a": "Es ist noch nicht fertig.",
+     "sai": [
+      "Es ist zu teuer.",
+      "Es ist zu klein."
+     ],
+     "ev": "Leider ist Ihr Kleid erst am Freitag fertig."
+    },
+    {
+     "q": "3. Wie wird das Wetter am Wochenende?",
+     "a": "Windig und kalt.",
+     "sai": [
+      "Warm und sonnig.",
+      "Es schneit viel."
+     ],
+     "ev": "Am Wochenende kommt dann starker Wind, und es wird kälter."
+    },
+    {
+     "q": "4. Was soll Philipp machen?",
+     "a": "Den Hund füttern.",
+     "sai": [
+      "Die Blumen gießen.",
+      "Die Post holen."
+     ],
+     "ev": "Aber kannst du bitte dem Hund etwas zu essen geben?"
+    },
+    {
+     "q": "5. Was können Kinder am Samstag im Theater machen?",
+     "a": "Hinter die Bühne gehen.",
+     "sai": [
+      "Selbst Theater spielen.",
+      "Ein Kostüm kaufen."
+     ],
+     "ev": "Kinder können hinter die Bühne gehen und alles ansehen."
+    }
+   ]
+  },
+  {
+   "ma": "h2",
+   "ky_nang": "listen",
+   "ten": "Hören, Teil 2: Omas Woche",
+   "diem": 5,
+   "loi_thoai": [
+    [
+     "Enkel",
+     "Hallo Oma! Kann ich dich diese Woche besuchen?"
+    ],
+    [
+     "Oma",
+     "Natürlich, mein Junge, aber ich habe viel vor! Am Montag gehe ich immer mit Frau Seidel tanzen."
+    ],
+    [
+     "Enkel",
+     "Tanzen! Toll. Und am Dienstag?"
+    ],
+    [
+     "Oma",
+     "Da wollte ich im Garten arbeiten. Aber dein Vater hat mir einen Computer geschenkt, und am Dienstag habe ich meinen ersten Computerkurs."
+    ],
+    [
+     "Enkel",
+     "Dann schreibst du mir bald E-Mails! Hast du am Mittwoch Zeit?"
+    ],
+    [
+     "Oma",
+     "Am Mittwoch muss ich zur Ärztin, das ist aber nichts Schlimmes. Nur eine Kontrolle."
+    ],
+    [
+     "Enkel",
+     "Gut. Und am Donnerstag? Da habe ich schon um eins Schule aus."
+    ],
+    [
+     "Oma",
+     "Am Donnerstag fahre ich mit dem Seniorenclub nach Heidelberg. Wir sehen das Schloss an."
+    ],
+    [
+     "Enkel",
+     "Oma, du bist ja nie zu Hause!"
+    ],
+    [
+     "Oma",
+     "Doch, am Freitag. Da spiele ich nachmittags Karten mit den Nachbarn. Komm und spiel mit uns!"
+    ]
+   ],
+   "cau": [
+    {
+     "q": "6. Was macht die Großmutter am Montag?",
+     "a": "tanzen",
+     "sai": [
+      "einen Computerkurs machen",
+      "zur Ärztin gehen",
+      "einen Ausflug machen",
+      "Karten spielen",
+      "im Garten arbeiten",
+      "E-Mails schreiben",
+      "einkaufen gehen"
+     ],
+     "ev": "Am Montag gehe ich immer mit Frau Seidel tanzen."
+    },
+    {
+     "q": "7. Was macht die Großmutter am Dienstag?",
+     "a": "einen Computerkurs machen",
+     "sai": [
+      "tanzen",
+      "zur Ärztin gehen",
+      "einen Ausflug machen",
+      "Karten spielen",
+      "im Garten arbeiten",
+      "E-Mails schreiben",
+      "einkaufen gehen"
+     ],
+     "ev": "am Dienstag habe ich meinen ersten Computerkurs."
+    },
+    {
+     "q": "8. Was macht die Großmutter am Mittwoch?",
+     "a": "zur Ärztin gehen",
+     "sai": [
+      "tanzen",
+      "einen Computerkurs machen",
+      "einen Ausflug machen",
+      "Karten spielen",
+      "im Garten arbeiten",
+      "E-Mails schreiben",
+      "einkaufen gehen"
+     ],
+     "ev": "Am Mittwoch muss ich zur Ärztin"
+    },
+    {
+     "q": "9. Was macht die Großmutter am Donnerstag?",
+     "a": "einen Ausflug machen",
+     "sai": [
+      "tanzen",
+      "einen Computerkurs machen",
+      "zur Ärztin gehen",
+      "Karten spielen",
+      "im Garten arbeiten",
+      "E-Mails schreiben",
+      "einkaufen gehen"
+     ],
+     "ev": "Am Donnerstag fahre ich mit dem Seniorenclub nach Heidelberg."
+    },
+    {
+     "q": "10. Was macht die Großmutter am Freitag?",
+     "a": "Karten spielen",
+     "sai": [
+      "tanzen",
+      "einen Computerkurs machen",
+      "zur Ärztin gehen",
+      "einen Ausflug machen",
+      "im Garten arbeiten",
+      "E-Mails schreiben",
+      "einkaufen gehen"
+     ],
+     "ev": "Da spiele ich nachmittags Karten mit den Nachbarn."
+    }
+   ]
+  },
+  {
+   "ma": "h3",
+   "ky_nang": "listen",
+   "ten": "Hören, Teil 3: Kurze Gespräche",
+   "diem": 5,
+   "loi_thoai": [
+    [
+     "Ansage",
+     "Nummer 11."
+    ],
+    [
+     "Frau",
+     "Hast du Markus gesehen? Er sieht ganz anders aus!"
+    ],
+    [
+     "Mann",
+     "Ja, sein Bart ist weg."
+    ],
+    [
+     "Frau",
+     "Und seine langen Haare sind auch weg, sie sind jetzt ganz kurz."
+    ],
+    [
+     "Mann",
+     "Mir gefällt es so."
+    ],
+    [
+     "Ansage",
+     "Nummer 12."
+    ],
+    [
+     "Mann",
+     "Was machen wir heute Abend? Im Fernsehen kommt nichts."
+    ],
+    [
+     "Frau",
+     "Und Petra und Klaus sind im Urlaub, die können wir auch nicht besuchen."
+    ],
+    [
+     "Mann",
+     "Das Wetter ist doch so schön."
+    ],
+    [
+     "Frau",
+     "Gut, dann gehen wir nach dem Essen spazieren."
+    ],
+    [
+     "Ansage",
+     "Nummer 13."
+    ],
+    [
+     "Frau",
+     "Wie viele Personen sind wir morgen beim Essen? Vier?"
+    ],
+    [
+     "Mann",
+     "Nein, meine Eltern kommen auch."
+    ],
+    [
+     "Frau",
+     "Dann sind wir also sechs."
+    ],
+    [
+     "Mann",
+     "Ja, genau. Wir haben aber nur fünf Stühle!"
+    ],
+    [
+     "Ansage",
+     "Nummer 14."
+    ],
+    [
+     "Frau",
+     "Und, wie war euer Hotel?"
+    ],
+    [
+     "Mann",
+     "Das Zimmer war groß und sauber, und alle waren sehr freundlich. Aber das Essen war jeden Tag gleich und immer kalt."
+    ],
+    [
+     "Frau",
+     "Oh, das ist ja schade."
+    ],
+    [
+     "Ansage",
+     "Nummer 15."
+    ],
+    [
+     "Mann",
+     "Hast du nicht im Februar Geburtstag?"
+    ],
+    [
+     "Frau",
+     "Nein, der ist erst im März. Im Februar hat mein Bruder Geburtstag."
+    ],
+    [
+     "Mann",
+     "Und ich im Mai. Dann machen wir im Frühling ein großes Fest!"
+    ]
+   ],
+   "cau": [
+    {
+     "q": "11. Wie sieht Markus jetzt aus?",
+     "a": "Er hat kurze Haare.",
+     "sai": [
+      "Er hat einen Bart.",
+      "Er hat lange Haare."
+     ],
+     "ev": "Und seine langen Haare sind auch weg, sie sind jetzt ganz kurz."
+    },
+    {
+     "q": "12. Was macht das Paar heute Abend?",
+     "a": "Es geht spazieren.",
+     "sai": [
+      "Es sieht fern.",
+      "Es besucht Freunde."
+     ],
+     "ev": "Gut, dann gehen wir nach dem Essen spazieren."
+    },
+    {
+     "q": "13. Wie viele Personen kommen zum Essen?",
+     "a": "Sechs.",
+     "sai": [
+      "Vier.",
+      "Fünf."
+     ],
+     "ev": "Dann sind wir also sechs."
+    },
+    {
+     "q": "14. Was hat dem Mann im Hotel nicht gefallen?",
+     "a": "Das Essen.",
+     "sai": [
+      "Das Zimmer.",
+      "Das Personal."
+     ],
+     "ev": "Aber das Essen war jeden Tag gleich und immer kalt."
+    },
+    {
+     "q": "15. Wann hat die Frau Geburtstag?",
+     "a": "Im März.",
+     "sai": [
+      "Im Februar.",
+      "Im Mai."
+     ],
+     "ev": "Nein, der ist erst im März."
+    }
+   ]
+  },
+  {
+   "ma": "h4",
+   "ky_nang": "listen",
+   "ten": "Hören, Teil 4: Interview mit einem Straßenmusiker",
+   "diem": 5,
+   "loi_thoai": [
+    [
+     "Moderatorin",
+     "Viele kennen ihn aus der Fußgängerzone: Rafael Ortega spielt dort Geige. Herr Ortega, warum spielen Sie auf der Straße?"
+    ],
+    [
+     "Herr Ortega",
+     "Weil die Menschen dort ehrlich sind. Wenn ihnen die Musik gefällt, bleiben sie stehen. Wenn nicht, gehen sie weiter."
+    ],
+    [
+     "Moderatorin",
+     "Haben Sie Musik studiert?"
+    ],
+    [
+     "Herr Ortega",
+     "Ja, fünf Jahre in Madrid. Danach habe ich in einem Orchester gespielt. Aber ich wollte mehr reisen."
+    ],
+    [
+     "Moderatorin",
+     "Kann man vom Spielen auf der Straße leben?"
+    ],
+    [
+     "Herr Ortega",
+     "Nicht ganz. Im Sommer geht es gut, aber im Winter gebe ich Geigenunterricht. Sonst kann ich die Miete nicht bezahlen."
+    ],
+    [
+     "Moderatorin",
+     "Was war Ihr schönster Tag?"
+    ],
+    [
+     "Herr Ortega",
+     "Einmal hat ein kleines Mädchen zu meiner Musik getanzt, und plötzlich haben fünfzig Leute mitgetanzt. Das vergesse ich nie."
+    ],
+    [
+     "Moderatorin",
+     "Und gibt es auch Probleme mit den Geschäften?"
+    ],
+    [
+     "Herr Ortega",
+     "Nein, eigentlich nicht. Ich frage immer zuerst, und ich bleibe nie länger als eine Stunde an einem Platz."
+    ],
+    [
+     "Moderatorin",
+     "Bleiben Sie jetzt in unserer Stadt?"
+    ],
+    [
+     "Herr Ortega",
+     "Bis zum Herbst. Dann fahre ich weiter nach Italien."
+    ]
+   ],
+   "cau": [
+    {
+     "q": "16. Herr Ortega hat Musik an der Universität gelernt.",
+     "a": "Ja",
+     "sai": [
+      "Nein"
+     ],
+     "ev": "Ja, fünf Jahre in Madrid."
+    },
+    {
+     "q": "17. Er spielt noch in einem Orchester.",
+     "a": "Nein",
+     "sai": [
+      "Ja"
+     ],
+     "ev": "Danach habe ich in einem Orchester gespielt. Aber ich wollte mehr reisen."
+    },
+    {
+     "q": "18. Im Winter verdient er auch Geld als Lehrer.",
+     "a": "Ja",
+     "sai": [
+      "Nein"
+     ],
+     "ev": "Im Sommer geht es gut, aber im Winter gebe ich Geigenunterricht."
+    },
+    {
+     "q": "19. Die Geschäfte haben oft Probleme mit ihm.",
+     "a": "Nein",
+     "sai": [
+      "Ja"
+     ],
+     "ev": "Nein, eigentlich nicht."
+    },
+    {
+     "q": "20. Im Herbst möchte er in ein anderes Land gehen.",
+     "a": "Ja",
+     "sai": [
+      "Nein"
+     ],
+     "ev": "Dann fahre ich weiter nach Italien."
+    }
+   ]
+  },
+  {
+   "ma": "s1",
+   "ky_nang": "write",
+   "ten": "Schreiben, Teil 1: Eine SMS",
+   "diem": 10,
+   "kieu": "free",
+   "bang": "G-A2-P1",
+   "so_tu": 20,
+   "de": "Sie fahren mit dem Zug zu Ihrer Freundin Carla, aber der Zug hat Verspätung. Schreiben Sie Carla eine SMS.\n\nSchreiben Sie 20 bis 30 Wörter und etwas zu jedem der drei Punkte.",
+   "y": [
+    "Schreiben Sie, was das Problem ist.",
+    "Schreiben Sie, wann Sie ankommen.",
+    "Fragen Sie, ob Carla Sie abholen kann."
+   ],
+   "tieu_chi": [
+    {
+     "code": "task",
+     "name": "Aufgabenerfüllung",
+     "max": 5,
+     "desc": "Alle drei Punkte sind bearbeitet, die Anrede passt."
+    },
+    {
+     "code": "language",
+     "name": "Sprache",
+     "max": 5,
+     "desc": "Wörter und Sätze passen zum Niveau A2 und sind verständlich."
+    }
+   ],
+   "mau": "Liebe Carla, mein Zug hat leider vierzig Minuten Verspätung. Ich komme erst um 19.10 Uhr in Ulm an. Kannst du mich bitte vom Bahnhof abholen? Mein Koffer ist sehr schwer. Bis später, Rafael"
+  },
+  {
+   "ma": "s2",
+   "ky_nang": "write",
+   "ten": "Schreiben, Teil 2: Eine E-Mail",
+   "diem": 10,
+   "kieu": "free",
+   "bang": "G-A2-P2",
+   "so_tu": 30,
+   "de": "Ihre Nachbarin, Frau Seidel, hat zwei Wochen lang Ihre Blumen gegossen. Schreiben Sie Frau Seidel eine E-Mail.\n\nSchreiben Sie 30 bis 40 Wörter und etwas zu jedem der drei Punkte.",
+   "y": [
+    "Bedanken Sie sich für die Hilfe.",
+    "Erzählen Sie kurz von Ihrem Urlaub.",
+    "Laden Sie Frau Seidel zum Kaffee ein."
+   ],
+   "tieu_chi": [
+    {
+     "code": "task",
+     "name": "Aufgabenerfüllung",
+     "max": 5,
+     "desc": "Alle drei Punkte sind bearbeitet, die Anrede passt."
+    },
+    {
+     "code": "language",
+     "name": "Sprache",
+     "max": 5,
+     "desc": "Wörter und Sätze passen zum Niveau A2 und sind verständlich."
+    }
+   ],
+   "mau": "Liebe Frau Seidel,\n\nvielen Dank für Ihre Hilfe! Meine Blumen sehen wunderbar aus. Unser Urlaub in Portugal war sehr schön, wir waren fast jeden Tag am Strand. Möchten Sie am Sonntag um 15 Uhr zu uns kommen? Es gibt Kaffee und Kuchen aus Portugal.\n\nHerzliche Grüße\nFranziska Ilieva"
+  },
+  {
+   "ma": "p1",
+   "ky_nang": "speak",
+   "ten": "Sprechen, Teil 1: Fragen zur Person",
+   "diem": 4,
+   "giay": 30,
+   "de": "Stellen Sie zu jedem Wort eine Frage und antworten Sie selbst. In der Prüfung sprechen Sie mit einer anderen Person.",
+   "y": [
+    "Geburtsort?",
+    "Geschwister?",
+    "Bücher?",
+    "Wochenende?"
+   ],
+   "mau": "Wo sind Sie geboren? Ich bin in Sofia geboren. Haben Sie Geschwister? Ja, ich habe eine Schwester. Lesen Sie gern Bücher? Ja, am liebsten Krimis. Was machen Sie am Wochenende? Am Samstag kaufe ich ein, und am Sonntag schlafe ich lange."
+  },
+  {
+   "ma": "p2",
+   "ky_nang": "speak",
+   "ten": "Sprechen, Teil 2: Von sich erzählen",
+   "diem": 8,
+   "giay": 30,
+   "de": "Was essen und trinken Sie gern? Erzählen Sie etwas über sich. Die Wörter helfen Ihnen.",
+   "y": [
+    "Frühstück?",
+    "Kochen: wer und wann?",
+    "Restaurant?",
+    "Essen aus Ihrer Heimat?"
+   ],
+   "mau": "Zum Frühstück trinke ich nur Kaffee. Mittags esse ich in der Kantine. Abends kochen mein Mann und ich zusammen, meistens Gemüse und Reis. Ins Restaurant gehen wir nur einmal im Monat. In meiner Heimat gibt es eine kalte Suppe mit Joghurt und Gurken. Die esse ich im Sommer sehr gern."
+  },
+  {
+   "ma": "p3",
+   "ky_nang": "speak",
+   "ten": "Sprechen, Teil 3: Zusammen planen",
+   "diem": 8,
+   "giay": 30,
+   "de": "Sie möchten am Donnerstag mit einer Kollegin ein Fest für Ihre Firma planen. Ihr Donnerstag: 9 bis 11 Uhr Besprechung, 12 bis 13 Uhr Mittagspause, ab 16 Uhr Kinder abholen.\n\nSprechen Sie: Machen Sie Vorschläge und finden Sie einen Termin.",
+   "y": [
+    "Wann haben Sie keine Zeit?",
+    "Welche Uhrzeit schlagen Sie vor?",
+    "Was müssen Sie planen?"
+   ],
+   "mau": "Hast du am Donnerstag Zeit für unser Fest? Am Vormittag habe ich eine Besprechung, die dauert bis elf. Nach der Mittagspause passt es gut. Können wir uns um halb zwei treffen? Um vier muss ich meine Kinder abholen. Wir müssen über das Essen, die Musik und die Einladungen sprechen."
+  }
+ ]
+}

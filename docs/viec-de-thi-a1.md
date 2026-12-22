@@ -33,4 +33,5 @@ Opus làm 22/12. Nhánh `work/giao-dien-l`. Người dùng 22/12: chọn hướn
 
 1. ✅ Lên `main` và web thật 22/12 (bản `db9de0d`), đề đã xuất bản bằng workflow `nhap-de-thi` (`xuat-ban`; chạy lại 0 mới, 0 sửa). Nên có người giỏi tiếng Đức đọc lại.
 2. ✅ 22/12 lên `main` và web thật (bản `0d41938`), đã xuất bản: thêm bốn đề A1 (`goethe-a1-02` đến `05`, cùng khung với đề 1), đã so với ba đề Goethe A1 và đề telc A1. Người dùng 22/12 (19:10): soạn đủ đề rồi mới lên `main`, không cần hỏi lại từng lần.
-3. Đề kế tiếp: A2 (Goethe), B1, rồi telc.
+3. A2 (22/12): năm đề `goethe-a2-01` đến `05`, mỗi đề 13 phần, 105 phút, 80 điểm thô × 1,25 = 100: Đọc 4 phần × 5 câu, Nghe 4 phần × 5 câu, Viết 2 (SMS, e-mail; bảng `G-A2-P1`, `G-A2-P2`), Nói 3. Đã so với hai đề Goethe A2 và đề telc A2. Khác đề thật: Nghe phần 2, 3 chọn bằng chữ thay cho hình; phần Nói một mình; web chỉ xét tổng 60/100, đề thật còn đòi riêng phần viết 45/75 và phần Nói 15/25. Câu hỏi có hơn 4 lựa chọn thì xếp theo chữ (`BaiDoc::luaChon`), câu không khớp gì ghi `"ev": null`, đề tối đa 16 phần.
+4. Đề kế tiếp: B1 (Goethe), rồi telc.

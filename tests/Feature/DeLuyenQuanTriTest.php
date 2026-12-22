@@ -86,22 +86,22 @@ it('bảng con: thêm phần đủ bốn kỹ năng; sai kỹ năng, trùng nộ
     expect([$p->refresh()->points, $p->title])->toBe([30, 'Teil 3']);
 });
 
-it('bảng con: điểm 0 và 101 báo lỗi; phần thứ 13 bị từ chối; xoá phần', function () {
+it('bảng con: điểm 0 và 101 báo lỗi; phần thứ 17 bị từ chối; xoá phần', function () {
     $doc = taoBaiDoc();
     $de = taoDeLuyen([['read', $doc]], ['status' => 'draft']);
     bangPhan($de)->callTableAction('create', data: ['skill' => 'read', 'content_id' => taoBaiDoc(['title' => 'X']), 'points' => 0, 'sort' => 1])->assertHasTableActionErrors(['points']);
     bangPhan($de)->callTableAction('create', data: ['skill' => 'read', 'content_id' => taoBaiDoc(['title' => 'Y']), 'points' => 101, 'sort' => 1])->assertHasTableActionErrors(['points']);
 
-    foreach (range(2, 12) as $i) {
+    foreach (range(2, 16) as $i) {
         DB::table('exam_parts')->insert(['set_id' => $de, 'sort' => $i, 'skill' => 'read', 'content_id' => taoBaiDoc(['title' => "T{$i}"]), 'points' => 5]);
     }
 
-    bangPhan($de)->callTableAction('create', data: ['skill' => 'read', 'content_id' => taoBaiDoc(['title' => 'Z']), 'points' => 5, 'sort' => 13])
-        ->assertNotified('Mỗi đề tối đa 12 phần.');
-    expect(ExamPart::query()->where('set_id', $de)->count())->toBe(12);
+    bangPhan($de)->callTableAction('create', data: ['skill' => 'read', 'content_id' => taoBaiDoc(['title' => 'Z']), 'points' => 5, 'sort' => 17])
+        ->assertNotified('Mỗi đề tối đa 16 phần.');
+    expect(ExamPart::query()->where('set_id', $de)->count())->toBe(16);
 
     bangPhan($de)->callTableAction('delete', ExamPart::query()->where('set_id', $de)->orderBy('id')->first());
-    expect(ExamPart::query()->where('set_id', $de)->count())->toBe(11);
+    expect(ExamPart::query()->where('set_id', $de)->count())->toBe(15);
 });
 
 it('bảng con: nội dung bị ẩn hiện chữ "không còn dùng được"', function () {
