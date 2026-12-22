@@ -1156,10 +1156,12 @@
   @supports (color:color-mix(in lab, red, red)) {
   .\[\&_\*\]\:text-on-box\/80\! * { color: color-mix(in oklab, var(--color-on-box) 80%, transparent) !important; }
 }
-  .\[\&_\[data-o\]\:hover\]\:bg-on-box\/15\! [data-o]:hover { background-color: rgba(245, 241, 236, 0.15) !important; }
+  .\[\&_\[data-o\]\]\:pointer-events-auto [data-o] { pointer-events: auto; }
+  .\[\&_\[data-o\]\[aria-expanded\=false\]\:hover\]\:bg-on-box\/15\! [data-o][aria-expanded="false"]:hover { background-color: rgba(245, 241, 236, 0.15) !important; }
   @supports (color:color-mix(in lab, red, red)) {
-  .\[\&_\[data-o\]\:hover\]\:bg-on-box\/15\! [data-o]:hover { background-color: color-mix(in oklab, var(--color-on-box) 15%, transparent) !important; }
+  .\[\&_\[data-o\]\[aria-expanded\=false\]\:hover\]\:bg-on-box\/15\! [data-o][aria-expanded="false"]:hover { background-color: color-mix(in oklab, var(--color-on-box) 15%, transparent) !important; }
 }
+  .\[\&_\[role\=region\]\]\:pointer-events-auto [role="region"] { pointer-events: auto; }
   .\[\&_blockquote\]\:border-l-\[3px\] blockquote { border-left-style: var(--tw-border-style); border-left-width: 3px; }
   .\[\&_blockquote\]\:border-line-strong blockquote { border-color: var(--color-line-strong); }
   .\[\&_blockquote\]\:pl-3 blockquote { padding-left: calc(var(--spacing) * 3); }
@@ -1444,7 +1446,5 @@ html[data-dang-go] [data-an-khi-go] { display: none; }
 @keyframes pulse { 
   50% { opacity: 0.5; }
 }
-*, ::before, ::after { transition: none !important; animation: auto ease 0s 1 normal none running none !important; }
-*, ::before, ::after { transition: none !important; animation: auto ease 0s 1 normal none running none !important; }
 *, ::before, ::after { transition: none !important; animation: auto ease 0s 1 normal none running none !important; }
 *, ::before, ::after { transition: none !important; animation: auto ease 0s 1 normal none running none !important; }
