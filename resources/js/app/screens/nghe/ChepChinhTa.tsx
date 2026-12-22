@@ -13,6 +13,7 @@ import { LoiApi } from '../../lib/api';
 import { cham, demLoi, type KetQuaCham } from '../../lib/chepChinhTa';
 import { apiNghe, cauCanLam, GIOI_HAN_NGHE, type BaiNgheChiTiet, type CauNghe, type KetQuaCau } from '../../lib/nghe';
 import { O_GO_DUC, useNutNhap } from '../../lib/banPhim';
+import { useDoc } from '../../lib/docDong';
 import { useCoMang } from '../../lib/mang';
 import { usePhimCtrl } from '../../lib/phim';
 import { useApi } from '../../lib/useApi';
@@ -90,6 +91,8 @@ function LamBai({ bai, sauKhiSua }: { bai: BaiNgheChiTiet; sauKhiSua: (b: BaiNgh
     const cau = luot.cau[viTri] as CauNghe | undefined;
     const het = luot.cau.length > 0 && viTri >= luot.cau.length;
     const phatDuoc = coMay && trangThai !== 'loi' && trangThai !== 'dang-tai';
+    const [dangCham, setDangCham] = useState(false);
+    const { nay, onDoc } = useDoc({ cau: bai.segments, may, dangPhat: trangThai === 'dang-phat', cham: dangCham });
 
     useEffect(() => {
         if (!het) oGo.current?.focus();
@@ -97,6 +100,7 @@ function LamBai({ bai, sauKhiSua }: { bai: BaiNgheChiTiet; sauKhiSua: (b: BaiNgh
 
     const nghe = (cham = false) => {
         if (!cau || !phatDuoc || cau.start_ms === null) return;
+        setDangCham(cham);
         may.current?.datTocDo(cham ? 0.75 : 1);
         may.current?.phat(cau.start_ms, cau.end_ms);
     };
@@ -225,6 +229,7 @@ function LamBai({ bai, sauKhiSua }: { bai: BaiNgheChiTiet; sauKhiSua: (b: BaiNgh
                             setCoMay(m !== null);
                         }}
                         onTrangThai={setTrangThai}
+                        onDoc={onDoc}
                     />
                     {trangThai === 'loi' && (
                         <p role="alert" className="text-danger-ink">
@@ -284,6 +289,12 @@ function LamBai({ bai, sauKhiSua }: { bai: BaiNgheChiTiet; sauKhiSua: (b: BaiNgh
                                             {t('nghe.ngheCham')}
                                         </button>
                                     </p>
+                                )}
+                                {/* Đợt 18b: đang chép nên không hiện chữ, chỉ cho biết câu đang đọc tới đâu */}
+                                {trangThai === 'dang-phat' && (
+                                    <div aria-hidden="true" data-tien-cau className="h-1.5 overflow-hidden rounded-sm bg-sunken">
+                                        <div className="h-full bg-nhan" style={{ width: `${Math.round((100 * nay.kyTu) / Math.max(1, bai.segments[nay.i]?.text.length ?? 1))}%` }} />
+                                    </div>
                                 )}
                                 <div>
                                     <label htmlFor={`${oId}-go`} className="block text-label font-semibold">

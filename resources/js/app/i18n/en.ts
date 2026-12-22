@@ -316,6 +316,8 @@ export const en: TuDien = {
         mucTieu: 'Goal:',
     },
     nghe: {
+        tocDoThuong: '1×',
+        tocDoCham: '0.75×',
         hieu: 'Comprehension ({n} question)||Comprehension ({n} questions)',
         hieuTieuDe: 'Comprehension: {ten}',
         hieuMoTa: 'Listen, then answer the questions. Replay as often as you like.',
@@ -2171,7 +2173,6 @@ export const en: TuDien = {
         xemBang: 'See the word list',
         hoiThoai: 'Dialogue',
         ngheCa: 'Listen to the dialogue',
-        hienDich: 'Show translation',
         xongBai: 'Lesson done',
         oBuoc: 'steps',
         oTu: 'new words',

@@ -21,6 +21,8 @@ const TOC_DO = { 1: 0.95, 0.75: 0.7 } as const;
 export function mayGiongMay(
     cau: CauDoc[],
     bao: (s: TrangThaiPhat) => void,
+    /** Đợt 18b: bắt đầu câu i (null), tới ký tự k của câu i khi trình duyệt báo từng chữ. */
+    onDoc?: (i: number, kyTu: number | null) => void,
 ): MayPhat {
     const cuoi = cau.length - 1;
     const batDau = (i: number) => cau[i]?.start_ms ?? i * MOC_AO;
@@ -64,7 +66,14 @@ export function mayGiongMay(
                 bao("loi");
                 return;
             }
-            const kq = await speakWith(cau[i].text, { voice: v, rate: tocDo });
+            onDoc?.(i, null);
+            const kq = await speakWith(cau[i].text, {
+                voice: v,
+                rate: tocDo,
+                onChu: (k) => {
+                    if (ma === luot && !daHuy) onDoc?.(i, k);
+                },
+            });
             // Bị huỷ vì người học bấm câu khác, dừng, hay rời màn: lượt mới tự lo trạng thái
             if (ma !== luot || daHuy || kq === "interrupted") return;
             if (kq !== "ok") {

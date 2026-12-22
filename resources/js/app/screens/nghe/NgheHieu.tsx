@@ -4,10 +4,12 @@ import { Link, useParams } from 'react-router';
 import { CanhBai, NUT_TREN_CANH } from '../../components/CanhBai';
 import { CauHoiTungCau } from '../../components/CauHoiTungCau';
 import { DaiDeLuyen } from '../../components/DaiDeLuyen';
+import { MayPhatDay } from '../../components/nghe/MayPhatDay';
 import { TrinhPhat } from '../../components/nghe/TrinhPhat';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { thanDe, useThamSoDe } from '../../lib/deLuyen';
+import { useGiongMay } from '../../lib/docDong';
 import { apiNghe, type BaiNgheChiTiet } from '../../lib/nghe';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
@@ -77,7 +79,11 @@ function Hieu({ bai }: { bai: BaiNgheChiTiet }) {
                     </p>
                 ) : (
                     <div className={`flex flex-col gap-4 ${LE} py-5`}>
-                        <TrinhPhat bai={{ ...bai, timed: false }} onMay={() => {}} onTrangThai={setTrangThai} />
+                        {bai.kind === 'tts' ? (
+                            <MayNgheHieu lines={bai.segments} />
+                        ) : (
+                            <TrinhPhat bai={{ ...bai, timed: false }} onMay={() => {}} onTrangThai={setTrangThai} />
+                        )}
                         {trangThai === 'loi' && (
                             <p role="alert" className="text-danger-ink">
                                 {t('nghe.videoLoi')}
@@ -99,6 +105,31 @@ function Hieu({ bai }: { bai: BaiNgheChiTiet }) {
                     }}
                 />
             )}
+        </div>
+    );
+}
+
+/** Bài giọng máy: máy phát có vạch từng câu để biết đang nghe tới đâu; không hiện lời thoại (đang làm câu hỏi). */
+function MayNgheHieu({ lines }: { lines: BaiNgheChiTiet['segments'] }) {
+    const may = useGiongMay(lines);
+    return (
+        <div>
+            <div className="overflow-hidden rounded-[20px]">
+                <MayPhatDay
+                    so={may.so}
+                    nay={may.nay.i}
+                    phan={may.nay.kyTu / Math.max(1, may.cau[may.nay.i]?.text.length ?? 1)}
+                    dang={may.dangPhat}
+                    cham={may.cham}
+                    onChon={may.phatTu}
+                    onPhatDung={may.phatDung}
+                    onCham={may.doiCham}
+                    dinh={false}
+                />
+            </div>
+            <p role={may.trangThai === 'loi' ? 'alert' : undefined} className="mt-2 text-label text-ink-2">
+                {t(may.trangThai === 'loi' ? 'nghe.khongCoGiong' : 'nghe.giongMay')}
+            </p>
         </div>
     );
 }

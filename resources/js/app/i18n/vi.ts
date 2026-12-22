@@ -313,6 +313,8 @@ export const vi = {
         mucTieu: 'Mục tiêu:',
     },
     nghe: {
+        tocDoThuong: '1×',
+        tocDoCham: '0,75×',
         hieu: 'Nghe hiểu ({n} câu hỏi)',
         hieuTieuDe: 'Nghe hiểu: {ten}',
         hieuMoTa: 'Nghe rồi trả lời câu hỏi. Nghe lại bao nhiêu lần cũng được.',
@@ -2170,7 +2172,6 @@ export const vi = {
         xemBang: 'Xem cả bảng từ',
         hoiThoai: 'Hội thoại',
         ngheCa: 'Nghe cả hội thoại',
-        hienDich: 'Hiện bản dịch',
         xongBai: 'Xong bài',
         oBuoc: 'bước',
         oTu: 'từ mới',

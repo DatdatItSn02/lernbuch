@@ -35,6 +35,17 @@ export function coDauTiengViet(chu: string): boolean {
 /** Máy chạm: con trỏ chính là ngón tay (điện thoại, iPad). */
 export const mayCham = () => typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
 
+/** Màn có thanh riêng ở đáy (ngăn kéo câu hỏi, máy phát): thanh điều hướng của điện thoại nhường chỗ (resources/css/app.css). */
+export function useAnDieuHuong(kieu: 'thu' | 'mo'): void {
+    useLayoutEffect(() => {
+        const goc = document.documentElement;
+        goc.dataset.lamBai = kieu;
+        return () => {
+            delete goc.dataset.lamBai;
+        };
+    }, [kieu]);
+}
+
 export type OGo = HTMLInputElement | HTMLTextAreaElement;
 
 /** Thuộc tính của mọi ô gõ tiếng Đức; data-go-duc là dấu để thanh nhập (components/ThanhNhap.tsx) nhận ra ô. */

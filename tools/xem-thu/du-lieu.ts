@@ -49,6 +49,15 @@ export const API: Record<string, Muc> = {
     '/api/v1/doc/7/tra-loi': {
         data: { correct: 3, total: 4, saved: true, results: [{ question_id: 21, correct: false, answer: 'nicht', evidence: null, type: 'tfn', note: 'No sister is mentioned.' }] },
     },
+    '/api/v1/nghe/5': {
+        data: {
+            id: 5, title: 'Im Café', level: 'A1', kind: 'tts', timed: true, passed: 0, own: false, audio_url: null, video_id: null, segment_count: 6, progress: {}, transcript: null,
+            segments: ['Guten Morgen! Was möchten Sie?', 'Ich hätte gern einen Kaffee und ein Stück Kuchen, bitte.', 'Mit Milch und Zucker?', 'Nur mit Milch. Was kostet das zusammen?', 'Das macht sechs Euro fünfzig.', 'Hier, bitte. Stimmt so!'].map((text, i) => ({
+                id: i + 1, start_ms: i * 10000, end_ms: i * 10000 + 9999, text, speaker: i % 2 ? 'Tom' : 'Frau Weber', translation: ['Good morning! What would you like?', 'I would like a coffee and a piece of cake, please.', 'With milk and sugar?', 'Just milk. How much is that together?', "That's six euros fifty.", 'Here you are. Keep the change!'][i],
+            })),
+            questions: [{ id: 31, kind: 'detail', question: 'Was möchte Tom?', options: ['einen Tee', 'einen Kaffee', 'ein Wasser'] }],
+        },
+    },
     '/api/v1/tra-chu': (url: URL) => {
         const chu = url.searchParams.get('chu');
         const the = (id: number, front: string, d: object) => ({ id, collection: 'vocab', front, article: null, word: front, gender: null, pos: null, forms: null, level: null, image: null, audio: null, starred: false, ...d });

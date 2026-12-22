@@ -1,0 +1,120 @@
+// Giao diện L, đợt 18b (docs/viec-giao-dien-l-dot-18.md mục 4, 12.5): biết đang đọc tới câu nào, chữ nào của lời thoại.
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
+import { mayGiongMay, MOC_AO, type CauDoc } from './mayGiongMay';
+import { cauDangPhat } from './nghe';
+import type { MayPhat, TrangThaiPhat } from './youtube';
+
+/** Câu có mốc thời gian (file, YouTube) hoặc mốc ảo (giọng máy). */
+export type CauCoMoc = { start_ms: number | null; end_ms?: number | null; text: string };
+/** Đang ở câu i, đã đọc kyTu ký tự của câu. */
+export type ViTriDoc = { i: number; kyTu: number };
+
+/** Ước tính khi trình duyệt không báo từng chữ: mỗi ký tự 65 ms ở tốc độ thường. */
+export const MS_MOI_KY_TU = 65;
+const NHIP_MS = 100;
+
+/**
+ * Vị trí đang đọc. Giọng máy: gọi onDoc(i, null) lúc bắt đầu câu, onDoc(i, k) khi trình duyệt báo tới ký tự k (Chrome máy tính,
+ * Safari); không báo thì ước tính theo độ dài. File, YouTube: chia đều khoảng thời gian của câu.
+ */
+export function useDoc({ cau, may, dangPhat, cham }: { cau: readonly CauCoMoc[]; may: RefObject<MayPhat | null>; dangPhat: boolean; cham: boolean }) {
+    const [nay, setNay] = useState<ViTriDoc>({ i: 0, kyTu: 0 });
+    const moc = useRef<{ i: number; luc: number; coChu: boolean } | null>(null);
+
+    const onDoc = useCallback((i: number, kyTu: number | null) => {
+        if (kyTu === null) moc.current = { i, luc: Date.now(), coChu: false };
+        else if (moc.current) moc.current.coChu = true;
+        setNay({ i, kyTu: kyTu ?? 0 });
+    }, []);
+
+    useEffect(() => {
+        if (!dangPhat) return;
+        const nhip = cham ? 0.75 : 1;
+        const h = setInterval(() => {
+            const m = moc.current;
+            if (m) {
+                if (!m.coChu) setNay({ i: m.i, kyTu: Math.min(cau[m.i]?.text.length ?? 0, Math.floor(((Date.now() - m.luc) * nhip) / MS_MOI_KY_TU)) });
+                return;
+            }
+            const ms = may.current?.viTriMs();
+            if (ms === null || ms === undefined) return;
+            const i = cauDangPhat(cau, ms);
+            const c = cau[i];
+            if (!c || c.start_ms === null) return;
+            const het = c.end_ms ?? cau[i + 1]?.start_ms ?? c.start_ms + c.text.length * MS_MOI_KY_TU;
+            setNay({ i, kyTu: Math.floor(Math.max(0, Math.min(1, (ms - c.start_ms) / Math.max(1, het - c.start_ms))) * c.text.length) });
+        }, NHIP_MS);
+        return () => clearInterval(h);
+    }, [dangPhat, cham, cau, may]);
+
+    return { nay, onDoc };
+}
+
+/** Máy đọc lời thoại bằng giọng có sẵn của máy, điều khiển theo câu: hội thoại khoá học, nghe hiểu của bài giọng máy. */
+export function useGiongMay(lines: readonly CauDoc[]) {
+    const may = useRef<MayPhat | null>(null);
+    const [trangThai, setTrangThai] = useState<TrangThaiPhat>('san-sang');
+    const [cham, setCham] = useState(false);
+    const [daPhat, setDaPhat] = useState(false);
+    // Dựng lại máy chỉ khi lời thoại đổi thật (mảng mới cùng nội dung sau mỗi lần cha vẽ lại thì giữ máy, không ngắt giọng)
+    const khoa = JSON.stringify(lines.map((c) => [c.speaker ?? '', c.text]));
+    const [cau, setCau] = useState(() => coMocAo(khoa));
+    const khoaCu = useRef(khoa);
+    const dangPhat = trangThai === 'dang-phat';
+    const { nay, onDoc } = useDoc({ cau, may, dangPhat, cham });
+
+    useEffect(() => {
+        const ds = coMocAo(khoa);
+        if (khoaCu.current !== khoa) {
+            khoaCu.current = khoa;
+            setCau(ds);
+        }
+        const m = mayGiongMay(ds, setTrangThai, onDoc);
+        may.current = m;
+        return () => {
+            m.huy();
+            may.current = null;
+        };
+    }, [khoa, onDoc]);
+
+    const phatTu = (i: number) => {
+        if (!cau[i]) return;
+        setDaPhat(true);
+        may.current?.datTocDo(cham ? 0.75 : 1);
+        may.current?.phat(i * MOC_AO, null);
+    };
+    return {
+        so: cau.length,
+        cau,
+        trangThai,
+        dangPhat,
+        cham,
+        nay,
+        phatTu,
+        phatDung: () => {
+            if (dangPhat) may.current?.dung();
+            else if (daPhat && trangThai !== 'loi') may.current?.tiepTuc();
+            else phatTu(0);
+        },
+        doiCham: () => {
+            setCham(!cham);
+            may.current?.datTocDo(cham ? 1 : 0.75);
+        },
+    };
+}
+
+const coMocAo = (khoa: string) => (JSON.parse(khoa) as [string, string][]).map(([speaker, text], i) => ({ speaker, text, start_ms: i * MOC_AO, end_ms: i * MOC_AO + MOC_AO - 1 }));
+
+/** Chia câu thành chữ và khoảng trắng; mỗi chữ: đã đọc, đang đọc, chưa tới (theo số ký tự đã đọc). */
+export function chuTheoViTri(text: string, kyTu: number): { chu: string; o: 'da' | 'nay' | 'chua' | 'trang' }[] {
+    let vt = 0;
+    return text
+        .split(/(\s+)/)
+        .filter((x) => x !== '')
+        .map((chu) => {
+            const dau = vt;
+            vt += chu.length;
+            if (/^\s+$/.test(chu)) return { chu, o: 'trang' as const };
+            return { chu, o: kyTu >= vt ? ('da' as const) : kyTu >= dau ? ('nay' as const) : ('chua' as const) };
+        });
+}

@@ -35,7 +35,7 @@ export function germanVoice(): SpeechSynthesisVoice | undefined {
 }
 
 /** Đọc một câu bằng giọng đã chọn (máy phát bài nghe giọng máy, Đức–Anh đợt 7b). Huỷ câu đang đọc trước đó. */
-export function speakWith(text: string, { voice, rate }: { voice: SpeechSynthesisVoice; rate: number }): Promise<SpeakResult> {
+export function speakWith(text: string, { voice, rate, onChu }: { voice: SpeechSynthesisVoice; rate: number; onChu?: (kyTu: number) => void }): Promise<SpeakResult> {
     if (!canSpeak()) return Promise.resolve('unsupported');
     const synth = window.speechSynthesis;
     return new Promise((resolve) => {
@@ -44,6 +44,11 @@ export function speakWith(text: string, { voice, rate }: { voice: SpeechSynthesi
         u.lang = voice.lang || 'de-DE';
         u.voice = voice;
         u.rate = rate;
+        if (onChu) {
+            u.onboundary = (e) => {
+                if (e.name === 'word') onChu(e.charIndex);
+            };
+        }
         u.onend = () => resolve('ok');
         u.onerror = (e) => resolve(e.error === 'interrupted' || e.error === 'canceled' ? 'interrupted' : 'error');
         synth.speak(u);

@@ -380,3 +380,22 @@ html[data-dang-go] [data-an-khi-go] {
         max-height: calc(100dvh - var(--day-ban-phim, 0px) - 8rem);
     }
 }
+
+/* Giao diện L, đợt 18b: nhịp nhảy cạnh nút phát */
+@keyframes lb-nhip {
+    from { transform: scaleY(0.25); }
+}
+
+.lb-nhip {
+    animation: lb-nhip 620ms ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lb-nhip {
+        animation: none;
+    }
+}
+
+[data-motion="reduce"] .lb-nhip {
+    animation: none;
+}

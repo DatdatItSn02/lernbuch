@@ -7,6 +7,7 @@ export class FakeUtterance {
     voice: unknown = null;
     rate = 1;
     onend: (() => void) | null = null;
+    onboundary: ((e: { name: string; charIndex: number }) => void) | null = null;
     onerror: ((e: { error: string }) => void) | null = null;
     constructor(text: string) {
         this.text = text;
@@ -37,6 +38,8 @@ export function fakeSpeech(dsGiong: { lang: string; name: string; localService?:
         cancel: () => end((u) => u.onerror?.({ error: 'interrupted' })),
         /** Câu đang đọc đọc xong. */
         finish: () => end((u) => u.onend?.()),
+        /** Trình duyệt báo đọc tới chữ bắt đầu ở ký tự k. */
+        boundary: (k: number) => current?.onboundary?.({ name: 'word', charIndex: k }),
         /** Câu đang đọc gặp lỗi thật của trình duyệt. */
         fail: (error: string) => end((u) => u.onerror?.({ error })),
     };

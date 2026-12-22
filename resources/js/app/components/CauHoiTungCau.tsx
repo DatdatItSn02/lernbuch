@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUp, Check, ChevronUp, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { DaiKetQua } from '../screens/hoc/chung';
 import { LoiApi } from '../lib/api';
-import { O_GO_DUC, useNutNhap } from '../lib/banPhim';
+import { O_GO_DUC, useAnDieuHuong, useNutNhap } from '../lib/banPhim';
 import type { CauHoiDoc, DiemDoc, KetQuaCauDoc, TraLoiDoc } from '../lib/doc';
 import type { Khoa } from '../i18n';
 import { so, t } from '../i18n';
@@ -70,14 +70,8 @@ export function CauHoiTungCau({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiX
     const cap = (q.left ?? []).map((_, i) => ghep[i] ?? '');
     const du = q.type === 'order' ? true : q.type === 'match' ? cap.every((v) => v !== '') : chon.trim() !== '';
 
-    // Điện thoại: ngăn kéo nằm chỗ thanh điều hướng, nên thanh ấy nhường chỗ trong lúc làm bài (resources/css/app.css)
-    useEffect(() => {
-        const goc = document.documentElement;
-        goc.dataset.lamBai = mo ? 'mo' : 'thu';
-        return () => {
-            delete goc.dataset.lamBai;
-        };
-    }, [mo]);
+    // Điện thoại: ngăn kéo nằm chỗ thanh điều hướng
+    useAnDieuHuong(mo ? 'mo' : 'thu');
     useEffect(() => {
         if (kq && !ketQua) nutTiep.current?.focus();
     }, [kq, ketQua]);

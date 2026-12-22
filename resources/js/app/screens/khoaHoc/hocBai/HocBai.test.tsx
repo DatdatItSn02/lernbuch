@@ -296,29 +296,30 @@ describe("Trình học: từ vựng", () => {
 });
 
 describe("Trình học: hội thoại", () => {
-    it("bong bóng đúng thứ tự và bên, tắt bản dịch, nghe cả hội thoại, chép chính tả", async () => {
+    it("đợt 18b: các câu đúng thứ tự, bấm câu 2 thì đọc từ câu 2, dịch mở dưới câu đang đọc, chép chính tả", async () => {
         const synth = fakeSpeech();
         mo(phan());
         renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=3");
         await h1();
-        const luot = within(screen.getByRole("list")).getAllByRole("listitem");
+        const luot = within(
+            screen.getByRole("list", { name: "Các câu của bài" }),
+        ).getAllByRole("listitem");
         expect(
             luot.map((l) => l.querySelector('[lang="de"]')?.textContent),
         ).toEqual(["Hallo!", "Guten Tag.", "Wie geht’s?"]);
-        expect(
-            luot.map((l) => l.className.includes("flex-row-reverse")),
-        ).toEqual([false, true, false]);
-        expect(screen.getByText("Good day.")).toBeTruthy();
-        fireEvent.click(
-            screen.getByRole("checkbox", { name: "Hiện bản dịch" }),
-        );
         expect(screen.queryByText("Good day.")).toBeNull();
         await act(async () =>
             fireEvent.click(
-                screen.getByRole("button", { name: "Nghe cả hội thoại" }),
+                screen.getByRole("button", { name: "Nghe từ câu 2" }),
             ),
         );
-        await waitFor(() => expect(synth.spoken.length).toBeGreaterThan(0));
+        expect(synth.spoken.map((u) => u.text)).toEqual(["Guten Tag."]);
+        expect(luot[1].getAttribute("aria-current")).toBe("true");
+        expect(screen.getByText("Good day.")).toBeTruthy();
+        await act(async () => synth.finish());
+        expect(luot[2].getAttribute("aria-current")).toBe("true");
+        fireEvent.click(screen.getByRole("button", { name: "Dừng" }));
+        expect(screen.getByRole("button", { name: "Phát" })).toBeTruthy();
         expect(
             screen
                 .getByRole("link", { name: "Luyện chép chính tả bài này" })

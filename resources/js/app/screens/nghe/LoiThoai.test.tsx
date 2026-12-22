@@ -58,6 +58,7 @@ describe('Lời thoại', () => {
     it('đủ câu, câu 1 đang chọn, chưa tự phát; bấm câu 2 thì phát từ mốc câu 2 tới hết, câu 2 được chọn; link sang chép chính tả', async () => {
         const { audio } = await mo();
         expect(ds().getAllByRole('listitem').map((li) => li.textContent)).toEqual(CAU.map((c) => c.text));
+        expect(document.querySelectorAll('[data-chu]')).toHaveLength(0);
         expect(dangChon()).toBe(0);
         expect(screen.getByText('1 / 3')).toBeTruthy();
         expect(play).not.toHaveBeenCalled();
@@ -111,7 +112,7 @@ describe('Lời thoại', () => {
         const { audio } = await mo();
         await waitFor(() => expect((screen.getByRole('button', { name: 'Phát' }) as HTMLButtonElement).disabled).toBe(false));
         phim('r');
-        expect((screen.getByRole('checkbox', { name: 'Lặp lại câu này' }) as HTMLInputElement).checked).toBe(true);
+        expect(screen.getByRole('button', { name: 'Lặp lại câu này' }).getAttribute('aria-pressed')).toBe('true');
         phim('ArrowRight');
         bao(audio, 'play');
         audio.currentTime = 7.1;
@@ -139,7 +140,7 @@ describe('Lời thoại', () => {
         await waitFor(() => expect((screen.getByRole('button', { name: 'Phát' }) as HTMLButtonElement).disabled).toBe(false));
         phim('s');
         expect(audio.playbackRate).toBe(0.75);
-        expect((screen.getByRole('checkbox', { name: 'Chậm (0,75×)' }) as HTMLInputElement).checked).toBe(true);
+        expect(screen.getByRole('button', { name: 'Chậm (0,75×)' }).getAttribute('aria-pressed')).toBe('true');
         phim('S');
         expect(audio.playbackRate).toBe(1);
 
@@ -187,7 +188,7 @@ describe('Lời thoại', () => {
             segment_count: 2,
         });
         const dong = ds().getAllByRole('listitem');
-        expect(within(dong[0]).getByText('Frau Weber:').tagName).toBe('STRONG');
+        expect(within(dong[0]).getByText('Frau Weber').tagName).toBe('STRONG');
         expect(within(dong[0]).getByText('Good morning.').getAttribute('lang')).toBe('en');
         expect(dong[1].querySelector('strong')).toBeNull();
         expect(dong[1].querySelector('[lang="en"]')).toBeNull();
@@ -207,6 +208,28 @@ describe('Lời thoại', () => {
         await act(() => new Promise((r) => setTimeout(r, 0)));
         expect(s.spoken.map((u) => u.text)).toEqual(['Ich hätte gern einen Kaffee.']);
         expect(dangChon()).toBe(1);
+
+        // Đợt 18b: trình duyệt báo từng chữ thì tô đúng chữ đó
+        const chu = (o: string) => [...document.querySelectorAll(`[data-chu="${o}"]`)].map((x) => x.textContent);
+        act(() => void s.boundary(10));
+        expect(chu('da')).toEqual(['Ich', 'hätte']);
+        expect(chu('nay')).toEqual(['gern']);
+        expect(chu('chua')).toEqual(['einen', 'Kaffee.']);
+        expect(ds().getAllByRole('listitem').map((li) => li.dataset.dong)).toEqual(['da', 'nay', 'chua']);
+        // Đọc xong câu 2 thì câu 3 sáng ngay
+        await act(async () => s.finish());
+        expect(dangChon()).toBe(2);
+        vi.unstubAllGlobals();
+    });
+
+    it('đợt 18b: máy không có giọng Đức: báo cách thêm giọng, không tô câu nào', async () => {
+        fakeSpeech([]);
+        await mo({ kind: 'tts', audio_url: null, segments: CAU.map((c, i) => ({ ...c, start_ms: i * 10000, end_ms: i * 10000 + 9999 })) });
+        await waitFor(() => expect((screen.getByRole('button', { name: 'Phát' }) as HTMLButtonElement).disabled).toBe(false));
+        fireEvent.click(screen.getByRole('button', { name: 'Phát' }));
+        expect((await screen.findByRole('alert')).textContent).toBeTruthy();
+        expect(dangChon()).toBe(-1);
+        expect(document.querySelectorAll('[data-chu]')).toHaveLength(0);
         vi.unstubAllGlobals();
     });
 });

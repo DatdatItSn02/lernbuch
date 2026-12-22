@@ -154,7 +154,7 @@ Bản mẫu màn 4.
 - [x] 18a (22/12, trên nhánh): thanh nhập, phím ký tự, nhắc bàn phím tiếng Việt.
 - [x] 18d (22/12, trên nhánh): tra chữ (gộp, bất quy tắc, tên riêng, đo).
 - [x] 18c (22/12, trên nhánh): trả lời từng câu, hai cột.
-- [ ] 18b: dòng đang đọc, máy phát dính đáy.
+- [x] 18b (22/12, trên nhánh): dòng đang đọc, máy phát dính đáy.
 - [ ] 18e: micro ở mọi màn Nói.
 - [ ] 18f: ba cỡ màn.
 
@@ -180,6 +180,11 @@ Bản mẫu màn 4.
   - Bài trái không cuộn riêng: cả trang cuộn, thẻ câu hỏi bên phải dính (cùng kết quả, không có hai thanh cuộn).
   - "Bài tiếp" thành "Bài khác" (về danh sách): API bài đọc không cho biết bài kế.
   - `CauBamDuoc` giữ dấu câu liền chữ trước (trước đây dấu chấm có thể rớt xuống đầu dòng).
+- **18b (22/12):**
+  - `lib/docDong.ts`: `useDoc` (vị trí câu, ký tự; có `onboundary` thì theo trình duyệt, không thì ước tính) và `useGiongMay` (máy đọc điều khiển theo câu). `LoiBaiHat` + `MayPhatDay` dùng ở Lời thoại và bước Hội thoại; nghe hiểu của bài giọng máy chỉ có `MayPhatDay` (không lộ lời thoại); Chép chính tả thêm vạch của câu đang đọc.
+  - Câu chưa tới mờ 45% (bản mẫu 38%) để chữ 1,25rem đậm vẫn đạt tương phản 3:1. Dừng thì mọi câu sáng lại và câu đang chọn bấm chữ để tra được.
+  - Máy phát là khối dính (`sticky`) trong khối nghe, không `fixed`: hết khối thì nhả. "Lặp lại", "Chậm" thành nút bật tắt, phím R, S giữ nguyên.
+  - Hội thoại của khoá học có file âm thanh thì chưa tô câu (dữ liệu khối không có mốc); hiện mọi bài là giọng máy nên chưa gặp.
 
 ## 12. Bàn giao sau 18a (Fable viết 22/12, 08:50): làm sao cho ít tốn
 

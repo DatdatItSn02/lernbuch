@@ -97,7 +97,7 @@ test("khối Dialog có nút nghe lời thoại (giọng máy), chép chính t�
         .getByRole("list", { name: "Các câu của bài" })
         .getByRole("listitem");
     await expect(cau).toHaveCount(1);
-    await expect(cau.first().locator("strong")).toHaveText("Ana:");
+    await expect(cau.first().locator("strong")).toHaveText("Ana");
     await expect(cau.first().locator('[lang="en"]')).toHaveText("Hi!");
     await kiem(page, info, "loi-thoai");
 

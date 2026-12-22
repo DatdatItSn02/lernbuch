@@ -1,13 +1,16 @@
-import { useId, useState } from "react";
-import { AudioButton } from "../../../components/AudioButton";
-import { DocLoiThoai } from "../../../components/nghe/DocLoiThoai";
+import { LoiBaiHat } from "../../../components/nghe/LoiBaiHat";
+import { MayPhatDay } from "../../../components/nghe/MayPhatDay";
 import { ChuMd, VanBanMd } from "../../../components/VanBanMd";
+import { useGiongMay } from "../../../lib/docDong";
 import { chuDoc, type LuotLoi } from "../../../lib/hocBai";
 import type { KhoiKhoaHoc } from "../../../lib/khoaHoc";
 import { t } from "../../../i18n";
 import { NutLink } from "../../luyenTap/chung";
 
-/** Bước hội thoại: mỗi lượt lời một bong bóng (người nói thứ hai bên phải), nghe cả bài, bật tắt bản dịch. */
+/**
+ * Bước hội thoại (giao diện L đợt 18b): lời thoại kiểu lời bài hát trên nền tối, câu đang đọc sáng lên, bản dịch mở dưới câu đó.
+ * Bài có file âm thanh thì nghe bằng trình phát của trình duyệt (chưa có mốc từng câu nên không tô câu).
+ */
 export function BuocHoiThoai({
     hoi,
     clip,
@@ -15,11 +18,12 @@ export function BuocHoiThoai({
     hoi: { canh: string; luot: LuotLoi[]; sau: string };
     clip?: KhoiKhoaHoc["clip"];
 }) {
-    const [dich, datDich] = useState(true);
-    const idDich = useId();
-    const nguoi: string[] = [];
-    for (const l of hoi.luot) if (!nguoi.includes(l.ai)) nguoi.push(l.ai);
-    const coDich = hoi.luot.some((l) => l.dich !== "");
+    const may = useGiongMay(
+        hoi.luot.map((l) => ({ speaker: l.ai, text: chuDoc(l.de) })),
+    );
+    const coFile = !!clip?.audio_url;
+    const loi = may.trangThai === "loi";
+    const nay = coFile || loi ? null : may.nay.i;
 
     return (
         <div>
@@ -28,83 +32,56 @@ export function BuocHoiThoai({
                     <ChuMd chu={hoi.canh} />
                 </p>
             )}
-            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-                {clip?.audio_url ? (
-                    <audio
-                        controls
-                        preload="none"
-                        src={clip.audio_url}
-                        aria-label={t("hocBai.ngheCa")}
-                        className="w-full"
-                    />
-                ) : (
-                    <DocLoiThoai
-                        lines={
-                            clip?.lines ??
-                            hoi.luot.map((l) => ({
-                                speaker: l.ai,
-                                text: chuDoc(l.de),
-                            }))
-                        }
-                        label={t("hocBai.ngheCa")}
-                    />
-                )}
-                {coDich && (
-                    <label
-                        htmlFor={idDich}
-                        className="inline-flex min-h-11 cursor-pointer items-center gap-2 font-semibold"
-                    >
-                        <input
-                            id={idDich}
-                            type="checkbox"
-                            checked={dich}
-                            onChange={(e) => datDich(e.target.checked)}
-                            className="size-5 accent-tim"
+            <div className="-mx-5 mt-4 bg-box text-on-box sm:mx-0 sm:rounded-lg">
+                <div className="px-5 py-4">
+                    {coFile ? (
+                        <audio
+                            controls
+                            preload="none"
+                            src={clip?.audio_url ?? undefined}
+                            aria-label={t("hocBai.ngheCa")}
+                            className="mb-3 w-full"
                         />
-                        {t("hocBai.hienDich")}
-                    </label>
+                    ) : (
+                        <p
+                            role={loi ? "alert" : undefined}
+                            className="mb-2 text-label text-on-box-2"
+                        >
+                            {t(loi ? "nghe.khongCoGiong" : "nghe.giongMay")}
+                        </p>
+                    )}
+                    <LoiBaiHat
+                        ds={hoi.luot.map((l, i) => ({
+                            id: i,
+                            ai: l.ai,
+                            chu: chuDoc(l.de),
+                            dich: l.dich.replace(/\*/g, ""),
+                            hien: <ChuMd chu={l.de} />,
+                        }))}
+                        nay={nay}
+                        kyTu={may.nay.kyTu}
+                        dang={may.dangPhat}
+                        khoa={coFile}
+                        onBam={may.phatTu}
+                    />
+                </div>
+                {!coFile && (
+                    <MayPhatDay
+                        so={may.so}
+                        nay={may.nay.i}
+                        phan={
+                            may.nay.kyTu /
+                            Math.max(1, may.cau[may.nay.i]?.text.length ?? 1)
+                        }
+                        dang={may.dangPhat}
+                        cham={may.cham}
+                        onChon={may.phatTu}
+                        onPhatDung={may.phatDung}
+                        onCham={may.doiCham}
+                        day="5rem"
+                    />
                 )}
             </div>
-            <ol className="mt-4 space-y-3">
-                {hoi.luot.map((l, i) => {
-                    const phai = nguoi.indexOf(l.ai) === 1;
-                    return (
-                        <li
-                            key={i}
-                            className={`flex items-end gap-2 ${phai ? "flex-row-reverse" : ""}`}
-                        >
-                            <span
-                                aria-hidden="true"
-                                className="flex size-9 shrink-0 items-center justify-center rounded-pill border border-line bg-sunken text-label font-bold"
-                            >
-                                {l.ai.slice(0, 1).toUpperCase()}
-                            </span>
-                            <div
-                                className={`max-w-[85%] min-w-0 rounded-lg border border-line p-3 ${phai ? "bg-tim-tint" : "bg-sheet"}`}
-                            >
-                                <p className="text-label font-bold">{l.ai}</p>
-                                <div className="flex items-start gap-1">
-                                    <p
-                                        lang="de"
-                                        className="min-w-0 flex-1 break-words"
-                                    >
-                                        <ChuMd chu={l.de} />
-                                    </p>
-                                    <AudioButton text={chuDoc(l.de)} iconOnly />
-                                </div>
-                                {dich && l.dich && (
-                                    <p
-                                        lang="en"
-                                        className="mt-1 text-ink-2 italic"
-                                    >
-                                        <ChuMd chu={l.dich} />
-                                    </p>
-                                )}
-                            </div>
-                        </li>
-                    );
-                })}
-            </ol>
             {clip && (
                 <NutLink to={`/nghe/${clip.id}`} className="mt-4">
                     {t("khoaHoc.chepChinhTa")}

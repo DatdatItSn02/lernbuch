@@ -1,24 +1,26 @@
-import { ChevronLeft, ChevronRight, Pause, Pencil, Play } from 'lucide-react';
+import { ChevronLeft, Pencil } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
+import { CanhBai, NUT_TREN_CANH } from '../../components/CanhBai';
 import { CauBamDuoc } from '../../components/CauBamDuoc';
 import { BangPhimTat } from '../../components/nghe/BangPhimTat';
+import { LoiBaiHat } from '../../components/nghe/LoiBaiHat';
+import { MayPhatDay } from '../../components/nghe/MayPhatDay';
 import { TrinhPhat } from '../../components/nghe/TrinhPhat';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
-import { cauDangPhat, type BaiNgheChiTiet, type CauNghe } from '../../lib/nghe';
+import { useAnDieuHuong } from '../../lib/banPhim';
+import { useDoc } from '../../lib/docDong';
+import { cauDangPhat, type BaiNgheChiTiet } from '../../lib/nghe';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
 import { NGHE_MOI_MS, type MayPhat, type TrangThaiPhat } from '../../lib/youtube';
-import { so, t } from '../../i18n';
+import { t } from '../../i18n';
 import { tGhep } from '../../i18n/ghep';
 import { KhongThay } from '../KhongThay';
 import { laGo } from '../hoc/chung';
 
 const LE = 'px-5 md:px-8';
-const NUT_VIEN =
-    'inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong px-4 font-semibold transition-colors duration-200 hover:bg-sunken disabled:opacity-60';
-const NUT_TRON = 'inline-flex size-11 items-center justify-center rounded-md border border-line-strong transition-colors duration-200 hover:bg-sunken disabled:opacity-60';
 
 /** Lặp câu: chờ một chút sau khi tới cuối câu rồi phát lại. */
 export const CHO_LAP_MS = 400;
@@ -70,10 +72,12 @@ function Xem({ bai }: { bai: BaiNgheChiTiet }) {
     const nguoiDung = useRef(false);
     const daPhat = useRef(false);
     const truoc = useRef<TrangThaiPhat>(trangThai);
-    const dong = useRef<(HTMLLIElement | null)[]>([]);
 
     const phatDuoc = coMay && trangThai !== 'loi' && trangThai !== 'dang-tai';
     const dangPhat = trangThai === 'dang-phat';
+
+    const { nay, onDoc } = useDoc({ cau, may, dangPhat, cham });
+    useAnDieuHuong('thu');
 
     const phatCau = (i: number, lapCau = lap) => {
         const c = cau[i];
@@ -132,11 +136,6 @@ function Xem({ bai }: { bai: BaiNgheChiTiet }) {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [trangThai]);
 
-    // Câu đang chọn luôn trong tầm nhìn
-    useEffect(() => {
-        dong.current[chon]?.scrollIntoView?.({ block: 'nearest' });
-    }, [chon]);
-
     // Phím: Space phát/dừng, ← → đổi câu, R lặp, S chậm
     useEffect(() => {
         if (!coMoc) return;
@@ -163,25 +162,28 @@ function Xem({ bai }: { bai: BaiNgheChiTiet }) {
         return () => window.removeEventListener('keydown', onKey);
     });
 
-    const dangChon = cau[chon];
+    const kyTu = nay.i === chon ? nay.kyTu : 0;
+    const dong = cau.map((c) => ({ id: c.id, ai: c.speaker, chu: c.text, dich: c.translation }));
 
     return (
-        <Sheet>
-            <div className={`${LE} pt-6 pb-4`}>
-                <Link to="/nghe" className="inline-flex min-h-11 items-center gap-1 text-label font-semibold text-ink-2 hover:text-ink">
-                    <ChevronLeft size={18} aria-hidden="true" />
-                    {t('nghe.veNghe')}
-                </Link>
-                <h1 className="text-headline font-bold break-words">{tGhep('nghe.loiThoaiTieuDe', { ten: <span lang="de">{bai.title}</span> })}</h1>
-                <p className="mt-2">
-                    <Link to={`/nghe/${bai.id}`} className={NUT_VIEN}>
-                        <Pencil size={18} aria-hidden="true" />
-                        {t('nghe.sangChepChinhTa')}
+        <div className="bg-box text-on-box md:rounded-lg">
+            <CanhBai
+                ten="lt-nghe"
+                rong
+                dau={
+                    <Link to="/nghe" aria-label={t('nghe.veNghe')} className={NUT_TREN_CANH}>
+                        <ChevronLeft size={24} aria-hidden="true" />
                     </Link>
-                </p>
-            </div>
+                }
+            >
+                <h1 className="text-headline font-bold break-words">{tGhep('nghe.loiThoaiTieuDe', { ten: <span lang="de">{bai.title}</span> })}</h1>
+                <Link to={`/nghe/${bai.id}`} className="mt-1 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4">
+                    <Pencil size={18} aria-hidden="true" />
+                    {t('nghe.sangChepChinhTa')}
+                </Link>
+            </CanhBai>
 
-            <div className={`flex flex-col gap-4 border-t border-line ${LE} py-5`}>
+            <div className={bai.kind === 'youtube' ? `bg-sheet text-ink ${LE} py-5` : `mx-auto max-w-[46rem] ${LE} [&_p]:text-on-box-2!`}>
                 <TrinhPhat
                     bai={bai}
                     onMay={(m) => {
@@ -189,103 +191,75 @@ function Xem({ bai }: { bai: BaiNgheChiTiet }) {
                         setCoMay(m !== null);
                     }}
                     onTrangThai={setTrangThai}
+                    onDoc={(i, k) => {
+                        onDoc(i, k);
+                        if (k === null) setChon(i);
+                    }}
                 />
-                {trangThai === 'loi' && (
-                    <p role="alert" className="text-danger-ink">
-                        {t('nghe.videoLoi')}
-                    </p>
-                )}
+            </div>
+            {trangThai === 'loi' && (
+                <p role="alert" className={`${LE} pt-4 font-semibold`}>
+                    {t(bai.kind === 'tts' ? 'nghe.khongCoGiong' : 'nghe.videoLoi')}
+                </p>
+            )}
 
+            <div className={`mx-auto max-w-[46rem] ${LE} py-5`}>
                 {!coMoc ? (
                     <>
-                        <p className="text-ink-2">{t('nghe.khongMoc')}</p>
-                        <ol aria-label={t('nghe.dsCau')} lang="de" className="space-y-2">
+                        <p className="text-on-box-2">{t('nghe.khongMoc')}</p>
+                        <ol aria-label={t('nghe.dsCau')} lang="de" className="mt-4 space-y-3 font-display text-[1.25rem] font-bold">
                             {cau.map((c) => (
                                 <li key={c.id}>
-                                    <ChuCau c={c} />
+                                    {c.speaker && <strong className="text-label text-on-box-2">{c.speaker}: </strong>}
+                                    {c.text}
+                                    {c.translation && (
+                                        <span lang="en" className="block font-sans text-body font-normal text-on-box-2 italic">
+                                            {c.translation}
+                                        </span>
+                                    )}
                                 </li>
                             ))}
                         </ol>
                     </>
                 ) : (
                     <>
-                        {dangChon && (
-                            <div aria-live="polite" className="rounded-md border border-line px-4 py-5 text-center text-title font-semibold break-words">
-                                <CauBamDuoc key={dangChon.id} cau={dangChon.text} />
-                            </div>
-                        )}
-                        <div className="flex flex-wrap items-center gap-2">
-                            <button type="button" className={NUT_TRON} disabled={!phatDuoc || chon === 0} onClick={() => phatCau(chon - 1)} aria-label={t('nghe.cauTruoc')} aria-keyshortcuts="ArrowLeft">
-                                <ChevronLeft size={20} aria-hidden="true" />
-                            </button>
-                            <span className="min-w-16 text-center tabular-nums">{t('nghe.cauSo', { n: so(chon + 1), tong: so(cau.length) })}</span>
-                            <button type="button" className={NUT_TRON} disabled={!phatDuoc || chon >= cau.length - 1} onClick={() => phatCau(chon + 1)} aria-label={t('nghe.cauSau')} aria-keyshortcuts="ArrowRight">
-                                <ChevronRight size={20} aria-hidden="true" />
-                            </button>
-                            <button type="button" className={NUT_VIEN} disabled={!phatDuoc} onClick={phatDung} aria-keyshortcuts="Space">
-                                {dangPhat ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
-                                {dangPhat ? t('nghe.dung') : t('nghe.phat')}
-                            </button>
-                            <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 px-1">
-                                <input type="checkbox" checked={lap} onChange={doiLap} className="size-5 accent-tim" aria-keyshortcuts="R" />
-                                {t('nghe.lapCau')}
-                            </label>
-                            <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 px-1">
-                                <input type="checkbox" checked={cham} onChange={doiCham} className="size-5 accent-tim" aria-keyshortcuts="S" />
-                                {t('nghe.cheDoCham')}
-                            </label>
-                        </div>
-                        <ol aria-label={t('nghe.dsCau')} className="max-h-[50vh] divide-y divide-line overflow-y-auto border-y border-line">
-                            {cau.map((c, i) => (
-                                <li
-                                    key={c.id}
-                                    ref={(el) => {
-                                        dong.current[i] = el;
-                                    }}
-                                    aria-current={i === chon ? 'true' : undefined}
-                                    className={`flex items-start gap-3 px-3 py-2 ${i === chon ? 'bg-tim-tint' : ''}`}
-                                >
-                                    <button
-                                        type="button"
-                                        className={NUT_TRON}
-                                        disabled={!phatDuoc || c.start_ms === null}
-                                        onClick={() => phatCau(i)}
-                                        aria-label={t('nghe.ngheTuCau', { n: so(i + 1) })}
-                                    >
-                                        {i === chon && dangPhat ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
-                                    </button>
-                                    <span lang="de" className="min-w-0 flex-1 pt-2 break-words">
-                                        <ChuCau c={c} />
-                                    </span>
-                                </li>
-                            ))}
-                        </ol>
-                        <BangPhimTat
-                            ds={[
-                                [t('phim.space'), t('nghe.phimPhatDung')],
-                                [t('phim.muiTen'), t('nghe.phimCau')],
-                                ['R', t('nghe.phimLap')],
-                                ['S', t('nghe.phimCham')],
-                            ]}
+                        <LoiBaiHat
+                            ds={dong}
+                            nay={trangThai === 'loi' ? null : chon}
+                            kyTu={kyTu}
+                            dang={dangPhat}
+                            khoa={!phatDuoc}
+                            onBam={phatCau}
+                            cauNay={(d) => <CauBamDuoc key={d.id} cau={d.chu} />}
                         />
+                        <div className="mt-4 [&_summary]:text-on-box-2 [&_dl]:text-on-box-2">
+                            <BangPhimTat
+                                ds={[
+                                    [t('phim.space'), t('nghe.phimPhatDung')],
+                                    [t('phim.muiTen'), t('nghe.phimCau')],
+                                    ['R', t('nghe.phimLap')],
+                                    ['S', t('nghe.phimCham')],
+                                ]}
+                            />
+                        </div>
                     </>
                 )}
             </div>
-        </Sheet>
-    );
-}
-
-/** Một câu của lời thoại: người nói (đậm) và bản dịch tiếng Anh khi có (bài nhập từ khoá học, Đức–Anh đợt 7a). */
-function ChuCau({ c }: { c: CauNghe }) {
-    return (
-        <>
-            {c.speaker && <strong>{c.speaker}: </strong>}
-            {c.text}
-            {c.translation && (
-                <span lang="en" className="block text-label text-ink-2">
-                    {c.translation}
-                </span>
+            {coMoc && (
+                <MayPhatDay
+                    so={cau.length}
+                    nay={chon}
+                    phan={kyTu / Math.max(1, cau[chon]?.text.length ?? 1)}
+                    dang={dangPhat}
+                    khoa={!phatDuoc}
+                    cham={cham}
+                    lap={lap}
+                    onChon={phatCau}
+                    onPhatDung={phatDung}
+                    onCham={doiCham}
+                    onLap={doiLap}
+                />
             )}
-        </>
+        </div>
     );
 }

@@ -71,9 +71,10 @@ test('Học tiếp vào trình học, đi từng bước tới Xong bài; bướ
     await kiem(page, info, 'tu-vung');
     await page.getByRole('button', { name: 'Tiếp: Hội thoại' }).click();
 
-    // Hội thoại: tắt bản dịch
+    // Hội thoại: lời thoại trên nền tối, máy phát dính trên nút Tiếp (Chromium ở CI không có giọng Đức nên không bấm phát)
     await expect(h1(page)).toHaveText('Hội thoại');
-    await page.getByRole('checkbox', { name: 'Hiện bản dịch' }).uncheck();
+    await expect(page.getByRole('list', { name: 'Các câu của bài' }).getByRole('listitem').first()).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Phát', exact: true })).toBeVisible();
     await kiem(page, info, 'hoi-thoai');
     await page.getByRole('button', { name: 'Tiếp: Ngữ pháp' }).click();
 
