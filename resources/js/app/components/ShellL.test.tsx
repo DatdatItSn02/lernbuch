@@ -59,18 +59,18 @@ describe('khung giao diện L', () => {
         expect(ds).toHaveLength(2);
         for (const nav of ds) {
             const links = within(nav).getAllByRole('link');
-            expect(links.map((a) => a.textContent)).toEqual(['Hôm nay', 'Lộ trình', 'Chủ đề', 'Luyện tập', 'Tra từ']);
+            expect(links.map((a) => a.textContent)).toEqual(['Hôm nay', 'Lộ trình', 'Chủ đề', 'Kỹ năng', 'Tra từ']);
             expect(links.map((a) => a.getAttribute('href'))).toEqual(['/hom-nay', '/khoa-hoc', '/chu-de', '/bai-tap', '/tra-tu']);
         }
         for (const ten of ['Ngữ pháp', 'Bài tập', 'Sổ tay', 'Cài đặt']) expect(screen.queryByRole('link', { name: ten })).toBeNull();
     });
 
     it.each([
-        ['/bai-tap', 'Luyện tập'],
-        ['/ngu-phap/akkusativ', 'Luyện tập'],
-        ['/dong-tu', 'Luyện tập'],
-        ['/nghe/3', 'Luyện tập'],
-        ['/de-luyen', 'Luyện tập'],
+        ['/bai-tap', 'Kỹ năng'],
+        ['/ngu-phap/akkusativ', 'Kỹ năng'],
+        ['/dong-tu', 'Kỹ năng'],
+        ['/nghe/3', 'Kỹ năng'],
+        ['/de-luyen', 'Kỹ năng'],
         ['/tu/abc', 'Chủ đề'],
         ['/lo-trinh/2', 'Hôm nay'],
         ['/khoa-hoc/K01/S01', 'Lộ trình'],

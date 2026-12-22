@@ -34,7 +34,7 @@ describe('Đề luyện: danh sách', () => {
         renderApp('/de-luyen');
         expect(await screen.findByRole('heading', { level: 1, name: 'Đề luyện' })).toBeTruthy();
         const ds = screen.getByRole('region', { name: 'Đề luyện' });
-        expect(screen.getByRole('link', { name: 'Về Luyện tập' }).getAttribute('href')).toBe('/bai-tap');
+        expect(screen.getByRole('link', { name: 'Về Kỹ năng' }).getAttribute('href')).toBe('/bai-tap');
         // Đợt 11: dòng chỉ có tên và kết quả; cấp, số phút, số phần thành title
         const dong = (ten: string) => [...ds.querySelectorAll('a')].find((a) => a.querySelector('span > span > span')?.textContent === ten) as HTMLAnchorElement;
         expect(dong('Übungstest A1').getAttribute('href')).toBe('/de-luyen/1');
@@ -56,7 +56,7 @@ describe('Đề luyện: danh sách', () => {
     it('trang Bài tập có ô Đề luyện', async () => {
         giaNoiDung();
         renderApp('/bai-tap');
-        const o = await screen.findByRole('link', { name: 'Đề luyện' });
+        const o = await screen.findByRole('link', { name: /^Prüfung/ });
         expect(o.getAttribute('href')).toBe('/de-luyen');
     });
 });

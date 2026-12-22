@@ -1,4 +1,4 @@
-import { ChartNoAxesColumn, CircleUserRound, CloudOff, Library, MessageCircleQuestion, MessageSquareText, PencilLine, Route, Search, Settings, Star, Sunrise } from 'lucide-react';
+import { ChartNoAxesColumn, CircleUserRound, CloudOff, Dumbbell, Library, MessageCircleQuestion, MessageSquareText, Route, Search, Settings, Star, Sunrise } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { ChoGui } from './ChoGui';
@@ -17,7 +17,7 @@ const NAV_L: Muc[] = [
     // Lộ trình học đợt 1: lộ trình là chức năng chủ đạo
     { to: '/khoa-hoc', khoa: 'khung.loTrinh', icon: Route },
     { to: '/chu-de', khoa: 'khung.chuDe', icon: Library, cung: ['/giao-tiep', '/tu/'] },
-    { to: '/bai-tap', khoa: 'khung.luyenTap', icon: PencilLine, cung: ['/ngu-phap', '/dong-tu', '/so-nhieu', '/nghe', '/doc', '/viet', '/noi', '/de-luyen'] },
+    { to: '/bai-tap', khoa: 'khung.luyenTap', icon: Dumbbell, cung: ['/ngu-phap', '/dong-tu', '/so-nhieu', '/nghe', '/doc', '/viet', '/noi', '/de-luyen'] },
     { to: '/tra-tu', khoa: 'khung.traTu', icon: Search },
 ];
 

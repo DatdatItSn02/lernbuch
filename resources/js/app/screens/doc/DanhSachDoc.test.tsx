@@ -18,7 +18,7 @@ describe('Bài đọc: danh sách', () => {
         });
         renderApp('/doc');
         expect(await screen.findByRole('heading', { level: 1, name: 'Bài đọc' })).toBeTruthy();
-        expect(screen.getByRole('link', { name: 'Về Luyện tập' }).getAttribute('href')).toBe('/bai-tap');
+        expect(screen.getByRole('link', { name: 'Về Kỹ năng' }).getAttribute('href')).toBe('/bai-tap');
         expect(screen.queryByText('Truyện ngắn và tin ngắn có câu hỏi', { exact: false })).toBeNull();
         const link = screen.getByRole('link', { name: /^Im Supermarkt/ });
         expect(link.getAttribute('href')).toBe('/doc/1');
@@ -71,7 +71,7 @@ describe('Bài đọc: danh sách', () => {
     it('Bài tập có ô Bài đọc dẫn tới /doc', async () => {
         giaNoiDung({ 'GET /api/v1/doc': ds([]) });
         renderApp('/bai-tap');
-        const o = await screen.findByRole('link', { name: 'Đọc' });
+        const o = await screen.findByRole('link', { name: 'Lesen Đọc' });
         expect(o.getAttribute('href')).toBe('/doc');
     });
 });

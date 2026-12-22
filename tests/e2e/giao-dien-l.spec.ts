@@ -206,11 +206,11 @@ for (const theme of ['light', 'dark'] as const) {
         if (info.project.name === 'dien-thoai') {
             const duoiNav = page.locator('nav.fixed[aria-label="Điều hướng chính"]');
             const muc = duoiNav.getByRole('link');
-            await expect(muc).toHaveText(['Hôm nay', 'Lộ trình', 'Chủ đề', 'Luyện tập', 'Tra từ']);
+            await expect(muc).toHaveText(['Hôm nay', 'Lộ trình', 'Chủ đề', 'Kỹ năng', 'Tra từ']);
             for (const cao of await muc.evaluateAll((ds) => ds.map((a) => a.getBoundingClientRect().height))) expect(cao).toBeGreaterThanOrEqual(44);
-            await muc.filter({ hasText: 'Luyện tập' }).click();
+            await muc.filter({ hasText: 'Kỹ năng' }).click();
             await expect(page).toHaveURL(/\/app\/bai-tap$/);
-            await expect(page.getByRole('heading', { level: 1, name: 'Luyện tập' })).toBeVisible();
+            await expect(page.getByRole('heading', { level: 1, name: 'Kỹ năng' })).toBeVisible();
             // Đợt 11: lưới ô ảnh, ô đầu là Nghe; không còn chữ xu
             await expect(page.getByRole('navigation', { name: 'Cách luyện' }).getByRole('link').first()).toHaveAttribute('href', '/app/nghe');
             await choAnhDau(page);
@@ -221,7 +221,7 @@ for (const theme of ['light', 'dark'] as const) {
         }
 
         const tren = page.locator('header nav[aria-label="Điều hướng chính"]');
-        await expect(tren.getByRole('link')).toHaveText(['Hôm nay', 'Lộ trình', 'Chủ đề', 'Luyện tập', 'Tra từ']);
+        await expect(tren.getByRole('link')).toHaveText(['Hôm nay', 'Lộ trình', 'Chủ đề', 'Kỹ năng', 'Tra từ']);
         const nut = page.getByRole('button', { name: 'Tài khoản', exact: true });
         await nut.focus();
         await page.keyboard.press('Enter');
@@ -461,6 +461,7 @@ test('Luyện tập L: lưới ô ảnh; thư viện Đọc, Viết, Nói, Đề
     await batL(page);
     await page.goto('/app/bai-tap');
     const nav = page.getByRole('navigation', { name: 'Cách luyện' });
+    await expect(nav.getByRole('link', { name: /^Prüfung/ })).toHaveAttribute('href', '/app/de-luyen');
     await expect(nav.getByRole('link', { name: 'Ngữ pháp', exact: true })).toHaveAttribute('href', '/app/ngu-phap');
     await expect(nav.getByRole('heading', { level: 2 })).toHaveText(['Luyện nhanh']);
     await choAnhDau(page);
@@ -481,7 +482,7 @@ test('Luyện tập L: lưới ô ảnh; thư viện Đọc, Viết, Nói, Đề
     for (const duong of ['/app/doc', '/app/viet', '/app/noi', '/app/de-luyen']) {
         await page.goto(duong);
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-        await expect(page.getByRole('link', { name: 'Về Luyện tập' })).toHaveAttribute('href', '/app/bai-tap');
+        await expect(page.getByRole('link', { name: 'Về Kỹ năng' })).toHaveAttribute('href', '/app/bai-tap');
         await expect(page.locator('main li a').first()).toBeVisible();
         await kiemMan(page, `${duong.slice(5)}-l-320`);
     }

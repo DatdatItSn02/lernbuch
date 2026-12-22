@@ -47,7 +47,7 @@ test('vào Bài nói từ Bài tập; nói 2 giây rồi nộp bằng bàn phím
 
     // Bài tập → Bài nói
     await page.goto('/app/bai-tap');
-    await page.getByRole('navigation', { name: 'Cách luyện' }).getByRole('link', { name: 'Nói', exact: true }).click();
+    await page.getByRole('navigation', { name: 'Cách luyện' }).getByRole('link', { name: /^Sprechen Nói/ }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Bài nói' })).toBeVisible();
     const deA1 = page.getByRole('link', { name: /^Sich vorstellen/ });
     await expect(deA1).toHaveAttribute('title', 'A1 · Tối đa 30 giây');

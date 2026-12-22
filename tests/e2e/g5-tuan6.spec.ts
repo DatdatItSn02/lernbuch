@@ -50,7 +50,7 @@ test('vào Bài viết từ Bài tập; lọc A2; nộp bằng Ctrl+Enter, sửa
 
     // Bài tập → Bài viết
     await page.goto('/app/bai-tap');
-    await page.getByRole('navigation', { name: 'Cách luyện' }).getByRole('link', { name: 'Viết', exact: true }).click();
+    await page.getByRole('navigation', { name: 'Cách luyện' }).getByRole('link', { name: /^Schreiben Viết/ }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Bài viết' })).toBeVisible();
     const deA1 = page.getByRole('link', { name: /^E-Mail: Einladung zum Geburtstag/ });
     await expect(deA1).toHaveAttribute('title', 'A1 · Khoảng 30 từ');

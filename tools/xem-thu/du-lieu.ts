@@ -8,6 +8,15 @@ const cau = (id: number, d: object) => ({
 });
 
 export const API: Record<string, Muc> = {
+    '/api/v1/bai-tap': { data: { chapters: [], lessons: [], sets: [{ slug: 'pl-e', title: 'Thêm -e', section: 'plural', count: 5, done: 1, weak: 7 }] } },
+    '/api/v1/toi': {
+        data: {
+            id: '01JDTEST0000000000000000AA', name: 'Lan', email: 'lan@example.com', ui_locale: 'vi', timezone: 'Asia/Ho_Chi_Minh', created_at: 1764201600,
+            course: { slug: 'tieng-duc', level_min: 1, level_max: 4, goal: null, level: null },
+            settings: { new_per_session: 10, daily_goal: 20, font_size: 'md', season: 'auto', meaning_langs: ['vi', 'en', 'zh'] }, ai: { state: 'ready' },
+        },
+    },
+    '/api/v1/hom-nay': { data: { skill_tip: { skill: 'listen', reason: 'none', score: null, to: '/nghe' } } },
     '/api/v1/bai-tap/phien': {
         data: [
             cau(1, { prompt: '0151 4455', answers: ['null eins fünf eins vier vier fünf fünf'], instr: 'Schreiben Sie die Nummern in Wörtern.' }),

@@ -55,9 +55,9 @@ describe('OAnh', () => {
 
 describe('BannerTrang', () => {
     it('h1 trên ảnh, nút quay lại có tên; không có ảnh thì nền box', () => {
-        const { unmount } = ve(<BannerTrang bia={bia('lt-nghe')} ten="Nghe" ve="/bai-tap" tenVe="Luyện tập" />);
+        const { unmount } = ve(<BannerTrang bia={bia('lt-nghe')} ten="Nghe" ve="/bai-tap" tenVe="Kỹ năng" />);
         expect(screen.getByRole('heading', { level: 1, name: 'Nghe' })).toBeTruthy();
-        expect(screen.getByRole('link', { name: 'Về Luyện tập' }).getAttribute('href')).toBe('/bai-tap');
+        expect(screen.getByRole('link', { name: 'Về Kỹ năng' }).getAttribute('href')).toBe('/bai-tap');
         expect(document.querySelector('[data-banner]')?.getAttribute('data-banner')).toBe('anh');
         expect(document.querySelector('[data-banner] img')?.getAttribute('loading')).toBe('eager');
         unmount();

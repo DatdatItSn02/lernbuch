@@ -23,12 +23,16 @@ const CANH = [
     { ten: '7-bang-nghe', co: 'may-tinh-bang', d: '/nghe/5/loi-thoai', buoc: async (p) => { await p.getByRole('button', { name: 'Nghe từ câu 2' }).click(); await p.waitForTimeout(800); } },
     { ten: '8-bang-chep', co: 'may-tinh-bang', d: '/nghe/5' },
     { ten: '9-toi-nghe', co: 'dien-thoai', d: '/nghe/5/loi-thoai', toi: true, buoc: async (p) => { await p.getByRole('button', { name: 'Nghe từ câu 2' }).click(); await p.waitForTimeout(800); } },
+    // Đợt 19: màn Kỹ năng
+    ...[['hep'], ['dien-thoai'], ['may-tinh-bang'], ['may-tinh'], ['dien-thoai', true]].map(([co, toi], i) => ({ ten: `k${i + 1}-ky-nang-${co}`, co, toi, ai: true, d: '/bai-tap', caTrang: true })),
 ];
 
 const RA = '/tmp/xem-thu';
 mkdirSync(RA, { recursive: true });
 const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome', args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'] });
-for (const c of CANH) {
+const LOC = process.argv[2] ?? '';
+const CHON = CANH.filter((c) => c.ten.startsWith(LOC));
+for (const c of CHON) {
     const p = await (await b.newContext(CO[c.co])).newPage();
     // Chromium ở đây không có giọng Đức: giả một giọng, mỗi câu đọc 4 giây
     await p.addInitScript(() => {
@@ -38,7 +42,7 @@ for (const c of CANH) {
         window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
     });
     p.on('pageerror', (e) => console.log(`LỖI ${c.ten}: ${e.message}`));
-    await p.goto(`http://127.0.0.1:5199/tools/xem-thu/index.html?d=${encodeURIComponent(c.d)}${c.toi ? '&toi=1' : ''}`);
+    await p.goto(`http://127.0.0.1:5199/tools/xem-thu/index.html?d=${encodeURIComponent(c.d)}${c.toi ? '&toi=1' : ''}${c.ai ? '&ai=1' : ''}`);
     await p.locator('#root > *').first().waitFor({ timeout: 60000 });
     await p.waitForTimeout(1200);
     await c.buoc?.(p);
@@ -55,10 +59,10 @@ await b.close();
 execFileSync('python3', ['-c', `
 from PIL import Image
 import glob
-im=[Image.open(f).convert('RGB') for f in sorted(glob.glob('${RA}/[0-9]*.png'))]
+im=[Image.open(f).convert('RGB') for f in sorted(glob.glob('${RA}/*[0-9]-*.png'))]
 im=[x.resize((max(1,int(x.width*840/x.height)),840)) for x in im]
 c=Image.new('RGB',(sum(x.width+10 for x in im),840),'red');p=0
 for x in im:
     c.paste(x,(p,0));p+=x.width+10
 c.save('${RA}/tat.png')`]);
-console.log(`${CANH.length} ảnh ở ${RA}, ghép: ${RA}/tat.png`);
+console.log(`${CHON.length} ảnh ở ${RA}, ghép: ${RA}/tat.png`);

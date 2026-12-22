@@ -63,7 +63,7 @@ test('vào Nghe từ Bài tập; chép "Im Café" bằng bàn phím, luyện l�
 
     // Bài tập → Nghe
     await page.goto('/app/bai-tap');
-    await page.getByRole('navigation', { name: 'Cách luyện' }).getByRole('link', { name: 'Nghe', exact: true }).click();
+    await page.getByRole('navigation', { name: 'Cách luyện' }).getByRole('link', { name: /^Hören Nghe/ }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Nghe chép chính tả' })).toBeVisible();
     await expect(page.getByRole('link', { name: /^Im Café/ })).toBeVisible();
     await kiem(page, info, 'danh-sach');

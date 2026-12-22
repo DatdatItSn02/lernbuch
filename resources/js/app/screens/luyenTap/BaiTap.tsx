@@ -3,7 +3,7 @@
 import { ArrowRight, MessageSquareText, PencilLine, RefreshCcw, Shuffle, Table2, Tally5, type LucideIcon } from 'lucide-react';
 import { useId, useMemo, useState, type ReactNode } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router';
-import { BannerTrang, OAnh } from '../../components/OAnh';
+import { BannerTrang } from '../../components/OAnh';
 import { bia } from '../../lib/bia';
 import { DauKhoa } from '../../components/Goi';
 import { Choice } from '../../components/Choice';
@@ -11,6 +11,8 @@ import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { coTabAi } from '../../lib/ai';
 import { docCachCham, ghiCachCham, type BoBai, type CachCham, type Chuong, type DanhSachBaiTap } from '../../lib/baiTap';
+import type { KyNang } from '../../lib/deLuyen';
+import type { HomNayData } from '../../lib/hoc';
 import { tenBai } from '../../lib/nguPhap';
 import { docCap, tenCap, truyVan } from '../../lib/noiDung';
 import { useApi } from '../../lib/useApi';
@@ -18,6 +20,7 @@ import { useTitle } from '../../lib/useTitle';
 import { useTaiKhoan } from '../../state/taiKhoan';
 import { so, t, type Khoa } from '../../i18n';
 import { CAC_CAP, LOP_CHIP, LOP_HANG_TAB, LOP_TAB, NutLink, ThanhNho } from './chung';
+import { OKyNang, OThiThu } from './OKyNang';
 
 const tenChuong = (c: Chuong) => (c.no === 9 || c.no === 0 ? c.name : t('nguPhap.chuong', { so: c.no, ten: c.name }));
 
@@ -240,11 +243,11 @@ function TheoCap({ d, capChon, cham }: { d: DanhSachBaiTap; capChon: number[]; c
     );
 }
 
-type OCachLuyen = { to: string; anh: string; khoa: Khoa };
+type OCuaKyNang = { skill: KyNang; to: string; anh: string; duc: string; khoa: Khoa };
 
 /**
- * Luyện tập (giao diện L, đợt 11): lưới ô ảnh (mỗi ô một tên) và hàng Luyện nhanh. Danh sách bộ bài tập ở /bai-tap/bo.
- * Đường dẫn cũ có tab hay cap thì chuyển sang /bai-tap/bo giữ nguyên tham số.
+ * Kỹ năng (giao diện L, đợt 19; trước là Luyện tập): bốn ô kỹ năng, ô thi thử, hàng Luyện nhanh, hai liên kết tra lại.
+ * Danh sách bộ bài tập ở /bai-tap/bo. Đường dẫn cũ có tab hay cap thì chuyển sang /bai-tap/bo giữ nguyên tham số.
  */
 export function BaiTap() {
     const coAi = coTabAi(useTaiKhoan().toi?.ai);
@@ -252,25 +255,25 @@ export function BaiTap() {
     useTitle(t('khung.luyenTap'));
     const [params] = useSearchParams();
     const { duLieu } = useApi<{ data: DanhSachBaiTap }>('/bai-tap');
+    // Gợi ý kỹ năng nên luyện đã có sẵn ở Hôm nay; lỗi hay không có thì thôi, không báo
+    const { duLieu: homNay } = useApi<{ data: HomNayData }>('/hom-nay');
     if (params.has('tab') || params.has('cap')) return <Navigate to={`/bai-tap/bo?${params.toString()}`} replace />;
 
     const d = duLieu?.data;
     const coBo = (d?.sets.length ?? 0) > 0;
     const coSoNhieu = d?.sets.some((s) => s.section === 'plural') ?? false;
     const sai = d ? d.sets.reduce((a, s) => a + s.weak, 0) : 0;
+    const nen = homNay?.data?.skill_tip?.skill;
 
-    const o: OCachLuyen[] = [
-        { to: '/nghe', anh: 'lt-nghe', khoa: 'luyenTapL.nghe' },
-        { to: '/doc', anh: 'lt-doc', khoa: 'luyenTapL.doc' },
+    const o: OCuaKyNang[] = [
+        { skill: 'listen', to: '/nghe', anh: 'lt-nghe', duc: 'Hören', khoa: 'luyenTapL.nghe' },
+        { skill: 'read', to: '/doc', anh: 'lt-doc', duc: 'Lesen', khoa: 'luyenTapL.doc' },
         ...(coAi
-            ? [
-                  { to: '/viet', anh: 'lt-viet', khoa: 'luyenTapL.viet' as Khoa },
-                  { to: '/noi', anh: 'lt-noi', khoa: 'luyenTapL.noi' as Khoa },
-              ]
+            ? ([
+                  { skill: 'write', to: '/viet', anh: 'lt-viet', duc: 'Schreiben', khoa: 'luyenTapL.viet' },
+                  { skill: 'speak', to: '/noi', anh: 'lt-noi', duc: 'Sprechen', khoa: 'luyenTapL.noi' },
+              ] satisfies OCuaKyNang[])
             : []),
-        { to: '/de-luyen', anh: 'lt-de', khoa: 'luyenTapL.deLuyen' },
-        { to: '/ngu-phap', anh: 'lt-ngu-phap', khoa: 'luyenTapL.nguPhap' },
-        ...(coBo ? [{ to: '/bai-tap/bo', anh: 'lt-bai-tap', khoa: 'luyenTapL.baiTap' as Khoa }] : []),
     ];
     const nhanh: { to: string; Icon: LucideIcon; ten: string; nhan?: string }[] = [
         ...(coBo ? [{ to: `/bai-tap/lam${truyVan({ n: 15 })}`, Icon: Shuffle, ten: t('luyenTapL.tronCau') }] : []),
@@ -278,37 +281,57 @@ export function BaiTap() {
         { to: '/bai-tap/chia-dong-tu', Icon: Table2, ten: t('luyenTapL.dongTu') },
         ...(coSoNhieu ? [{ to: '/so-nhieu', Icon: Tally5, ten: t('luyenTapL.soNhieu') }] : []),
         ...(coAi ? [{ to: '/bai-tap/viet-cau', Icon: MessageSquareText, ten: t('luyenTapL.vietCau') }] : []),
-        ...(sai > 0 ? [{ to: `/bai-tap/lam${truyVan({ on: 1, n: 15 })}`, Icon: RefreshCcw, ten: t('luyenTapL.cauSai'), nhan: t('luyenTapL.cauSaiNhan', { n: so(sai) }) }] : []),
+        ...(sai > 0 ? [{ to: `/bai-tap/lam${truyVan({ on: 1, n: 15 })}`, Icon: RefreshCcw, ten: `${t('luyenTapL.cauSai')} · ${so(sai)}`, nhan: t('luyenTapL.cauSaiNhan', { n: so(sai) }) }] : []),
     ];
+    const lopTra = 'inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-4 hover:decoration-2';
 
     return (
         <Sheet className="px-5 py-5 md:px-8 md:py-7">
-            <h1 className="sr-only">{t('khung.luyenTap')}</h1>
+            <h1 className="font-display text-headline font-extrabold">{t('khung.luyenTap')}</h1>
+            <p className="mt-1 text-ink-2">{t('luyenTapL.phu')}</p>
             <nav aria-label={t('baiTap.cachLuyen')}>
-                <ul className="grid grid-cols-2 gap-2.5 md:grid-cols-4 md:gap-3.5">
+                <ul className="mt-5 grid grid-cols-2 gap-x-3 gap-y-4 md:grid-cols-4 md:gap-4">
                     {o.map((x, i) => (
-                        <li key={x.to} className={o.length % 2 === 1 && i === 0 ? 'col-span-2 md:col-span-1' : undefined}>
-                            <OAnh to={x.to} ten={t(x.khoa)} bia={bia(x.anh)} rong={o.length % 2 === 1 && i === 0} uuTien />
-                        </li>
-                    ))}
-                </ul>
-                <h2 id={idNhanh} className="mt-6 mb-2 text-label font-semibold text-ink-2">
-                    {t('luyenTapL.luyenNhanh')}
-                </h2>
-                <ul aria-labelledby={idNhanh} className="grid grid-cols-4 gap-2 md:grid-cols-[repeat(auto-fill,150px)]">
-                    {nhanh.map((x) => (
                         <li key={x.to}>
-                            <Link
-                                to={x.to}
-                                aria-label={x.nhan}
-                                className="flex min-h-[76px] flex-col items-center justify-center gap-1.5 rounded-md bg-sunken p-1.5 text-center text-label leading-tight font-semibold transition-colors duration-200 hover:bg-tim-tint"
-                            >
-                                <x.Icon size={22} aria-hidden="true" className="text-ink-2" />
-                                {x.ten}
-                            </Link>
+                            <OKyNang to={x.to} anh={x.anh} duc={x.duc} ten={t(x.khoa)} nenLuyen={x.skill === nen} goc={i % 2 === 0 ? -1.2 : 1.2} />
                         </li>
                     ))}
                 </ul>
+                <div className="mt-7 grid items-start gap-6 lg:grid-cols-[1.1fr_1fr]">
+                    <OThiThu />
+                    <div>
+                        <h2 id={idNhanh} className="mb-2 text-label font-semibold text-ink-2">
+                            {t('luyenTapL.luyenNhanh')}
+                        </h2>
+                        <ul aria-labelledby={idNhanh} className="grid grid-cols-3 gap-2">
+                            {nhanh.map((x) => (
+                                <li key={x.to}>
+                                    <Link
+                                        to={x.to}
+                                        aria-label={x.nhan}
+                                        className={`flex min-h-[76px] flex-col items-center justify-center gap-1.5 rounded-md p-1.5 text-center text-label leading-tight font-semibold transition-colors duration-200 hover:bg-tim-tint ${
+                                            x.nhan ? 'bg-danger-tint' : 'bg-sunken'
+                                        }`}
+                                    >
+                                        <x.Icon size={22} aria-hidden="true" className={x.nhan ? 'text-pen' : 'text-ink-2'} />
+                                        {x.ten}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
+                <p data-tra-lai className="mt-5 flex flex-wrap items-center gap-x-4 text-label text-ink-2">
+                    {t('luyenTapL.traLai')}
+                    <Link to="/ngu-phap" className={lopTra}>
+                        {t('luyenTapL.nguPhap')}
+                    </Link>
+                    {coBo && (
+                        <Link to="/bai-tap/bo" className={lopTra}>
+                            {t('luyenTapL.baiTapChuong')}
+                        </Link>
+                    )}
+                </p>
             </nav>
         </Sheet>
     );

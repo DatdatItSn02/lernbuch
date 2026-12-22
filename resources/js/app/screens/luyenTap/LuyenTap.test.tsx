@@ -1,9 +1,9 @@
 import 'fake-indexeddb/auto';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { giaApi, type LanGoi } from '../../../test/fakeApi';
+import { giaApi, toiMau, type LanGoi } from '../../../test/fakeApi';
 import { BAI_GIONG, CAU_DONG_TU, CAU_LB3, CAU_PHIEU, DONG_TU, DS_BAI_TAP, DS_NGU_PHAP, THE_DIEN_CAU, nhanKetQua } from '../../../test/luyenTapGia';
-import { renderApp } from '../../../test/render';
+import { renderApp, renderAppCoTaiKhoan } from '../../../test/render';
 import { CHO_KET_QUA, type KetQuaGui } from '../../lib/baiTap';
 import { datLaiChoTest, type LuotCham } from '../../lib/hangCho';
 
@@ -168,35 +168,61 @@ describe('Ngữ pháp', () => {
 });
 
 describe('Bài tập', () => {
-    it('Luyện tập (đợt 11): lưới ô ảnh chỉ có tên, rồi Luyện nhanh; Câu sai khi có câu sai; không mô tả, không xu', async () => {
+    const oKyNang = () => [...document.querySelectorAll<HTMLElement>('[data-o-ky-nang]')];
+
+    it('Kỹ năng (đợt 19): ô kỹ năng, thi thử, Luyện nhanh; Ngữ pháp và Bài tập theo chương chỉ là liên kết cuối trang; không xu', async () => {
         giaApi({ 'GET /api/v1/bai-tap': () => ({ json: { data: DS_BAI_TAP } }) });
         renderApp('/bai-tap');
 
         const o = screen.getByRole('navigation', { name: 'Cách luyện' });
-        expect(await within(o).findByRole('link', { name: 'Bài tập' })).toBeTruthy();
-        expect(screen.getByRole('heading', { level: 1, name: 'Luyện tập' }).className).toContain('sr-only');
-        const [anh, nhanh] = within(o).getAllByRole('list');
-        expect(within(anh).getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
-            ['Nghe', '/nghe'],
-            ['Đọc', '/doc'],
-            ['Đề luyện', '/de-luyen'],
-            ['Ngữ pháp', '/ngu-phap'],
-            ['Bài tập', '/bai-tap/bo'],
+        expect(await within(o).findByRole('link', { name: 'Bài tập theo chương' })).toBeTruthy();
+        expect(screen.getByRole('heading', { level: 1, name: 'Kỹ năng' }).className).not.toContain('sr-only');
+        const [kyNang, nhanh] = within(o).getAllByRole('list');
+        expect(within(kyNang).getAllByRole('link').map((a) => [a.textContent?.trim(), a.getAttribute('href')])).toEqual([
+            ['Hören Nghe', '/nghe'],
+            ['Lesen Đọc', '/doc'],
         ]);
-        // Số ô lẻ: ô đầu rộng gấp đôi trên điện thoại
-        expect(within(anh).getAllByRole('listitem')[0].className).toContain('col-span-2');
-        expect(within(anh).getAllByRole('link')[0].querySelector('img')?.getAttribute('srcset')).toBe('/anh/bia/lt-nghe-600.jpg 600w, /anh/bia/lt-nghe-1200.jpg 1200w');
+        expect(within(kyNang).getByText('Hören').getAttribute('lang')).toBe('de');
+        expect(oKyNang()[0].querySelector('img')?.getAttribute('srcset')).toBe('/anh/bia/lt-nghe-600.jpg 600w, /anh/bia/lt-nghe-1200.jpg 1200w');
+        expect(within(o).getByRole('link', { name: /^Prüfung/ }).getAttribute('href')).toBe('/de-luyen');
         expect(within(nhanh).getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
             ['Trộn câu', '/bai-tap/lam?n=15'],
             ['Điền câu', '/bai-tap/dien-cau'],
             ['Động từ', '/bai-tap/chia-dong-tu'],
             ['Số nhiều', '/so-nhieu'],
-            ['Câu sai', '/bai-tap/lam?on=1&n=15'],
+            ['Câu sai · 2', '/bai-tap/lam?on=1&n=15'],
         ]);
         expect(within(nhanh).getByRole('link', { name: 'Câu sai, 2 câu' })).toBeTruthy();
+        const tra = document.querySelector<HTMLElement>('[data-tra-lai]')!;
+        expect(within(tra).getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
+            ['Ngữ pháp', '/ngu-phap'],
+            ['Bài tập theo chương', '/bai-tap/bo'],
+        ]);
         expect(screen.queryByText(/xu/)).toBeNull();
-        expect(screen.queryByText('Nghe từng câu rồi gõ lại')).toBeNull();
-        expect(screen.queryByRole('group', { name: 'Lọc theo cấp' })).toBeNull();
+        // /hom-nay không trả được: không nhãn, không báo lỗi
+        expect(screen.queryByText('Nên luyện')).toBeNull();
+        expect(screen.queryByText('Không tải được nội dung.')).toBeNull();
+    });
+
+    it('Kỹ năng: có AI thì đủ bốn ô và Viết câu; skill_tip của Hôm nay gắn nhãn Nên luyện đúng một ô', async () => {
+        giaApi({
+            'GET /api/v1/bai-tap': () => ({ json: { data: DS_BAI_TAP } }),
+            'GET /api/v1/toi': () => ({ json: { data: toiMau({ ai: { state: 'ready' } as never }) } }),
+            'GET /api/v1/hom-nay': () => ({ json: { data: { skill_tip: { skill: 'write', reason: 'none', score: null, to: '/viet' } } } }),
+        });
+        renderAppCoTaiKhoan('/bai-tap');
+        const nhan = await screen.findByText('Nên luyện');
+        expect(nhan.closest('a')?.getAttribute('href')).toBe('/viet');
+        expect(oKyNang().map((a) => a.getAttribute('href'))).toEqual(['/nghe', '/doc', '/viet', '/noi']);
+        expect(await screen.findByRole('link', { name: 'Viết câu' })).toBeTruthy();
+    });
+
+    it('Kỹ năng: ảnh hỏng thì ô vẫn còn tên và vẫn bấm được', async () => {
+        giaApi({ 'GET /api/v1/bai-tap': () => ({ json: { data: DS_BAI_TAP } }) });
+        renderApp('/bai-tap');
+        fireEvent.error(oKyNang()[0].querySelector('img')!);
+        expect(oKyNang()[0].querySelector('img')).toBeNull();
+        expect(lienKet('Hören Nghe')).toBe('/nghe');
     });
 
     it('/bai-tap có tab hay cap thì chuyển sang /bai-tap/bo giữ tham số', async () => {
@@ -206,12 +232,12 @@ describe('Bài tập', () => {
         expect(await screen.findByRole('heading', { level: 1, name: 'Bài tập' })).toBeTruthy();
     });
 
-    it('Bài tập (/bai-tap/bo): banner về Luyện tập; tab cấp; bài theo cấp › chương › bài ngữ pháp › bộ', async () => {
+    it('Bài tập (/bai-tap/bo): banner về Kỹ năng; tab cấp; bài theo cấp › chương › bài ngữ pháp › bộ', async () => {
         giaApi({ 'GET /api/v1/bai-tap': () => ({ json: { data: DS_BAI_TAP } }) });
         renderApp('/bai-tap/bo');
 
         expect(await screen.findByText('2 / 34 câu đã thuộc')).toBeTruthy();
-        expect(screen.getByRole('link', { name: 'Về Luyện tập' }).getAttribute('href')).toBe('/bai-tap');
+        expect(screen.getByRole('link', { name: 'Về Kỹ năng' }).getAttribute('href')).toBe('/bai-tap');
         fireEvent.click(screen.getByRole('button', { name: 'A1' }));
         expect(where()).toBe('/bai-tap/bo?cap=1');
 
@@ -259,25 +285,25 @@ describe('Bài tập', () => {
         expect(within(nguPhap).getByRole('link', { name: /1A · Điền der/ }).getAttribute('href')).toBe('/bai-tap/lam?bo=dx-g1-1A&n=3&thu-tu=1&cham=phieu&ve=%2Fbai-tap%2Fbo%3Ftab%3Don-tap');
     });
 
-    it('chưa có bộ nào: Luyện tập không có ô Bài tập, Trộn câu, Số nhiều, Câu sai, không báo gì; trang Bài tập báo chưa có', async () => {
+    it('chưa có bộ nào: Kỹ năng không có Bài tập theo chương, Trộn câu, Số nhiều, Câu sai, không báo gì; trang Bài tập báo chưa có', async () => {
         giaApi({ 'GET /api/v1/bai-tap': () => ({ json: { data: { sets: [], lessons: [], chapters: [] } } }) });
         const { unmount } = renderApp('/bai-tap');
         const o = screen.getByRole('navigation', { name: 'Cách luyện' });
         await waitFor(() => expect(within(o).getAllByRole('link').length).toBe(6));
-        expect(within(o).getAllByRole('link').map((a) => a.textContent)).toEqual(['Nghe', 'Đọc', 'Đề luyện', 'Ngữ pháp', 'Điền câu', 'Động từ']);
+        expect(within(o).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/nghe', '/doc', '/de-luyen', '/bai-tap/dien-cau', '/bai-tap/chia-dong-tu', '/ngu-phap']);
         expect(screen.queryByText('Chưa có bài tập nào. Nội dung có sau khi nhập dữ liệu Lernbuch.')).toBeNull();
         unmount();
         renderApp('/bai-tap/bo');
         expect(await screen.findByText('Chưa có bài tập nào. Nội dung có sau khi nhập dữ liệu Lernbuch.')).toBeTruthy();
     });
 
-    it('máy chủ lỗi: Luyện tập vẫn có các ô không cần bộ bài, không báo lỗi', async () => {
+    it('máy chủ lỗi: Kỹ năng vẫn có các ô không cần bộ bài, không báo lỗi', async () => {
         giaApi({ 'GET /api/v1/bai-tap': () => ({ status: 500, json: null }) });
         renderApp('/bai-tap');
         const o = screen.getByRole('navigation', { name: 'Cách luyện' });
-        expect(within(o).getByRole('link', { name: 'Nghe' })).toBeTruthy();
+        expect(within(o).getByRole('link', { name: 'Hören Nghe' })).toBeTruthy();
         await new Promise((r) => setTimeout(r, 50));
-        expect(within(o).queryByRole('link', { name: 'Bài tập' })).toBeNull();
+        expect(within(o).queryByRole('link', { name: 'Bài tập theo chương' })).toBeNull();
         expect(screen.queryByText('Không tải được nội dung.')).toBeNull();
     });
 

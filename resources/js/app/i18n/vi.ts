@@ -464,7 +464,7 @@ export const vi = {
         soTay: 'Sổ tay',
         hoiAi: 'Hỏi AI',
         matMang: 'Không có mạng: vẫn học được chủ đề đã tải về máy; lượt chấm sẽ tự gửi khi có mạng.',
-        luyenTap: 'Luyện tập',
+        luyenTap: 'Kỹ năng',
         taiKhoan: 'Tài khoản',
         // Giao diện L, đợt 4: Thành tích thành màn Tiến độ
         tienDo: 'Tiến độ',
@@ -619,6 +619,12 @@ export const vi = {
         cauSai: 'Câu sai',
         cauSaiNhan: 'Câu sai, {n} câu',
         ve: 'Về {ten}',
+        phu: 'Luyện riêng từng kỹ năng, không cần theo chương.',
+        nenLuyen: 'Nên luyện',
+        thiThuPhu: 'Làm đề có giờ, xem điểm từng phần.',
+        vaoThiThu: 'Vào thi thử',
+        traLai: 'Cần tra lại?',
+        baiTapChuong: 'Bài tập theo chương',
     },
     chuDeL: {
         nhom: 'Nhóm',

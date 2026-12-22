@@ -467,7 +467,7 @@ export const en: TuDien = {
         soTay: 'Notebook',
         hoiAi: 'Ask AI',
         matMang: 'Offline: you can still learn downloaded topics; your answers are sent when you are back online.',
-        luyenTap: 'Practice',
+        luyenTap: 'Skills',
         taiKhoan: 'Account',
         // Giao diện L, đợt 4: Thành tích thành màn Tiến độ
         tienDo: 'Progress',
@@ -621,6 +621,12 @@ export const en: TuDien = {
         cauSai: 'Mistakes',
         cauSaiNhan: 'Mistakes, {n} questions',
         ve: 'Back to {ten}',
+        phu: 'Practise one skill at a time, in any order.',
+        nenLuyen: 'Do this next',
+        thiThuPhu: 'Timed tests with a score for each part.',
+        vaoThiThu: 'Take a test',
+        traLai: 'Need to look something up?',
+        baiTapChuong: 'Exercises by chapter',
     },
     chuDeL: {
         nhom: 'Group',

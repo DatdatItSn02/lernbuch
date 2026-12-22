@@ -51,7 +51,7 @@ describe('thư viện ở giao diện L', () => {
         expect(ketQua(within(vung).getByRole('link', { name: /^Neue Fahrradwege/ }))).toBeNull();
         expect(ketQua(within(vung).getByRole('link', { name: /^Ein Tag im Park/ }))?.textContent).toBe('Đã đọc');
         expect(screen.queryByRole('combobox')).toBeNull();
-        expect(screen.getByRole('link', { name: 'Về Luyện tập' }).getAttribute('href')).toBe('/bai-tap');
+        expect(screen.getByRole('link', { name: 'Về Kỹ năng' }).getAttribute('href')).toBe('/bai-tap');
 
         const ten = () => within(vung).queryAllByRole('link').map((x) => x.querySelector('[lang="de"]')?.textContent);
         const kieu = within(vung).getByRole('group', { name: 'Lọc theo kiểu' });
@@ -134,7 +134,7 @@ describe('thư viện ở giao diện L', () => {
         expect(within(tv).getByRole('link', { name: 'Nghe hiểu (2 câu hỏi)' }).getAttribute('href')).toBe('/nghe/1/cau-hoi');
         expect(within(tv).getByRole('link', { name: 'Lời thoại: Im Café' }).getAttribute('href')).toBe('/nghe/1/loi-thoai');
         expect(within(tv).getByRole('group', { name: 'Lọc theo cấp' })).toBeTruthy();
-        expect(screen.getByRole('link', { name: 'Về Luyện tập' }).getAttribute('href')).toBe('/bai-tap');
+        expect(screen.getByRole('link', { name: 'Về Kỹ năng' }).getAttribute('href')).toBe('/bai-tap');
 
         const toi = screen.getByRole('region', { name: 'Đường dẫn của tôi' });
         const nut = within(toi).getByRole('button', { name: 'Thêm đường dẫn' });

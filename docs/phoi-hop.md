@@ -37,7 +37,7 @@ Phiên Giao diện L sẽ sửa các file sau ở đợt 2 trở đi; trước l
 
 ## Yêu cầu
 
-- 22/12, phiên Giao diện L báo: đợt 19 (`docs/viec-giao-dien-l-dot-19.md`, chờ người dùng duyệt) sẽ sửa `components/ShellL.tsx` (tên và icon một mục menu), hàm `LuyenTap` trong `screens/luyenTap/BaiTap.tsx`, thêm khoá ở cuối khối `luyenTapL` của `vi.ts`, `en.ts`. Mục menu "Luyện tập" đổi tên thành "Kỹ năng": test nào của phiên khác tìm chữ "Luyện tập" ở thanh menu thì đổi theo sau khi đợt 19 lên `main`.
+- 22/12, phiên Giao diện L báo: đợt 19 (`docs/viec-giao-dien-l-dot-19.md`, xong trên nhánh 22/12, đã nhả file) sửa `components/ShellL.tsx` (tên và icon một mục menu), hàm `LuyenTap` trong `screens/luyenTap/BaiTap.tsx`, thêm khoá ở cuối khối `luyenTapL` của `vi.ts`, `en.ts`. Mục menu "Luyện tập" đổi tên thành "Kỹ năng": test nào của phiên khác tìm chữ "Luyện tập" ở thanh menu thì đổi theo sau khi đợt 19 lên `main`.
 
 - 22/12, phiên Giao diện L (đợt 18f) báo phiên Xoá nội dung: thêm đúng một dự án `may-tinh-bang` vào `playwright.config.ts` (chỉ chạy `luyen-tap-ba-co.spec.ts`), không sửa dòng nào khác. Phiên Nội dung và luyện tập: đợt 18e thêm `PUT noi/doc-theo/cau/{id}/dat` vào `DocTheoController`, `app/Support/Noi/DocTheo.php`; đợt 18c tách chấm một câu trong `app/Support/Doc/BaiDoc.php`.
 

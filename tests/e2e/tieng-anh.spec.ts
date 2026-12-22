@@ -79,7 +79,7 @@ test('tài khoản tiếng Anh: Hôm nay, Chủ đề, bài ngữ pháp, Bài t�
     await expect(page.locator('article')).not.toHaveAttribute('lang', 'vi');
 
     await page.goto('/app/bai-tap');
-    await expect(page.getByRole('heading', { level: 1, name: 'Practice' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Skills' })).toBeVisible();
     await kiem(page, info, 'bai-tap');
 
     await page.goto('/app/cai-dat');

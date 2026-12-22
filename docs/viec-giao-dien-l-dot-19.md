@@ -9,7 +9,7 @@ Người dùng 22/12 (13:15): menu Luyện tập khá giống nội dung trong L
 - Trùng với Lộ trình: bài tập theo chương (làm ngay trong trình học), bài ngữ pháp (trình học dẫn tới từng bài), 288 bài nghe (lấy từ hội thoại của khoá học).
 - Chỉ vào được từ Luyện tập: 100 bài đọc, 90 đề viết, Nói (60 bộ đề, đọc theo, nói dài), Đề luyện, bảng động từ, các bài luyện nhanh.
 
-Người dùng chọn **cách 1** (13:18): giữ mục menu, đổi thành "Kỹ năng", chỉ còn Nghe, Đọc, Viết, Nói và thi thử. Bản mẫu: `design/mau/ky-nang.html` (mở bằng trình duyệt; chưa được người dùng duyệt, xem mục 6).
+Người dùng chọn **cách 1** (13:18): giữ mục menu, đổi thành "Kỹ năng", chỉ còn Nghe, Đọc, Viết, Nói và thi thử. Bản mẫu: `design/mau/ky-nang.html` (người dùng duyệt 22/12, 14:08).
 
 ## 2. Đọc gì trước
 
@@ -46,7 +46,13 @@ Bẫy Tailwind: không có `bg-white`, `text-xl`, `border-black`, `rounded-full`
 - `docs/huong-dan-lam-viec.md`: một đoạn "Có thêm từ đợt 19 của giao diện L". `docs/viec-giao-dien-l.md` dòng 19. `docs/phoi-hop.md`: ghi file đang giữ lúc bắt đầu, nhả lúc xong.
 - Xong trên nhánh, CI xanh thì báo người dùng. **Không đẩy `main` khi chưa được người dùng đồng ý.**
 
-## 6. Chờ người dùng
+## 6. Người dùng đã quyết (22/12, 14:08)
 
-1. Duyệt bản mẫu (Fable gửi ảnh 22/12, 13:40). Chưa duyệt thì chưa làm.
-2. **Đề thi trong thư mục "Luyện thi"** (người dùng mở thư mục 22/12 và bảo thêm vào web): chưa nhập. Thư mục có đề mẫu và đề luyện của Goethe (A1 đến C1) và telc (A1 đến B2) kèm âm thanh, cùng hai cuốn luyện nghe B1 của nhà xuất bản. Các file đều ghi rõ giữ bản quyền (telc: "Alle Prüfungsmaterialien, auch einzelne Teile, sind urheberrechtlich geschützt"; Goethe: © Goethe-Institut; hai cuốn B1 có ISBN). Cổng xuất bản của Lernbuch cũng đòi nguồn `allowed` có giấy phép. Ba hướng đã nêu với người dùng: (a) xin phép bằng văn bản rồi mới nhập; (b) soạn đề mới theo đúng định dạng từng kỳ thi (số phần, số câu, thời gian, thang điểm), nội dung tự viết, phần nghe đọc bằng giọng máy (`tts`); (c) trang "Đề chính thức" chỉ dẫn link tới trang tải của Goethe và telc, kèm đồng hồ và phiếu trả lời trống. Chờ người dùng chọn; file việc riêng, không thuộc đợt 19.
+1. Duyệt bản mẫu, làm đợt 19.
+2. **Đề thi trong thư mục "Luyện thi"** (người dùng mở thư mục 22/12 và bảo thêm vào web): chưa nhập. Thư mục có đề mẫu và đề luyện của Goethe (A1 đến C1) và telc (A1 đến B2) kèm âm thanh, cùng hai cuốn luyện nghe B1 của nhà xuất bản. Các file đều ghi rõ giữ bản quyền (telc: "Alle Prüfungsmaterialien, auch einzelne Teile, sind urheberrechtlich geschützt"; Goethe: © Goethe-Institut; hai cuốn B1 có ISBN). Cổng xuất bản của Lernbuch cũng đòi nguồn `allowed` có giấy phép. Ba hướng đã nêu với người dùng: (a) xin phép bằng văn bản rồi mới nhập; (b) soạn đề mới theo đúng định dạng từng kỳ thi (số phần, số câu, thời gian, thang điểm), nội dung tự viết, phần nghe đọc bằng giọng máy (`tts`); (c) trang "Đề chính thức" chỉ dẫn link tới trang tải của Goethe và telc, kèm đồng hồ và phiếu trả lời trống. **Người dùng chọn (b)**: soạn đề mới. File việc riêng, chưa viết; không chép câu, bài đọc, lời thoại hay hình từ các file trong thư mục "Luyện thi".
+
+## 7. Khác với kế hoạch
+
+- Tên truy cập của ô kỹ năng là "Hören Nghe" (chữ thấy được phải nằm trong tên, WCAG 2.5.3), không chỉ "Nghe".
+- Dòng phụ của ô thi thử là "Làm đề có giờ, xem điểm từng phần.": không phải đề nào cũng quy đổi theo thang của kỳ thi nên không ghi như bản mẫu.
+- Màn hẹp hơn 360px thì ẩn mũi tên để "Schreiben", "Sprechen" không bị ngắt.

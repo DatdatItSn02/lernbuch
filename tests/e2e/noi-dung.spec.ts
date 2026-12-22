@@ -163,7 +163,7 @@ test('điều hướng (giao diện L): Chủ đề sáng cả khi đang ở Gia
     // Máy tính có thanh trên, điện thoại có thanh dưới: lấy thanh đang hiện
     const nav = page.locator('nav[aria-label="Điều hướng chính"]:visible');
     await expect(nav.getByRole('link', { name: 'Chủ đề' })).toHaveAttribute('aria-current', 'page');
-    await expect(nav.getByRole('link', { name: 'Luyện tập' })).toBeVisible();
+    await expect(nav.getByRole('link', { name: 'Kỹ năng' })).toBeVisible();
     await expect(nav.getByRole('link', { name: 'Tra từ' })).toBeVisible();
     const nut = page.getByRole('button', { name: 'Tài khoản', exact: true });
     await nut.click();
