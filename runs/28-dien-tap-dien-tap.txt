@@ -1,0 +1,439 @@
+workflow: dien-tap  job: dien-tap  status: success
+commit: 9aa7903964c788be0289060d1a0ad5cb6c464021  ref: work/a1-a2  run: 50951765451
+
+✔ Bản thử nối lernbuch_staging, web thật nối database khác
+✔ Migration xong trong 1 giây
+✔ Đạt với các gói đã chạy
+✔ app:nhap-lernweb-tat-ca --ghi --kiem --chi=khoa-hoc (3 giây)
+✔ Đạt với các gói đã chạy
+✔ app:nhap-lernweb-tat-ca --ghi --kiem --chi=nghe (2 giây)
+✔ Đạt với các gói đã chạy
+✔ app:nhap-lernweb-tat-ca --ghi --kiem --khong-doi --chi=khoa-hoc (2 giây)
+✔ Đạt với các gói đã chạy
+✔ app:nhap-lernweb-tat-ca --ghi --kiem --khong-doi --chi=nghe (2 giây)
+✔ app:soat-cap --cap=A1 --cap=A2 (1 giây)
+✔ /up: 200 (82 ms)
+✔ /: 200 (194 ms)
+✔ /app: 200 (29 ms)
+✔ /api/v1/chu-de: 200 (131 ms)
+✔ /api/v1/ngu-phap: 200 (43 ms)
+✔ /api/v1/bai-tap: 200 (71 ms)
+✔ Diễn tập đạt: 20261222021317-9aa7903-thu
+
+----- cuối log -----
+me (v1.44.1): Extracting archive
+  - Installing symfony/string (v8.2.2): Extracting archive
+  - Installing symfony/console (v8.2.2): Extracting archive
+  - Installing ramsey/collection (2.1.1): Extracting archive
+  - Installing brick/math (1.0.0): Extracting archive
+  - Installing ramsey/uuid (4.10.0): Extracting archive
+  - Installing psr/simple-cache (3.0.0): Extracting archive
+  - Installing psr/http-message (2.0): Extracting archive
+  - Installing nunomaduro/termwind (v2.4.1): Extracting archive
+  - Installing symfony/translation-contracts (v3.8.1): Extracting archive
+  - Installing symfony/translation (v8.2.2): Extracting archive
+  - Installing symfony/polyfill-time (v1.42.0): Extracting archive
+  - Installing psr/clock (1.0.0): Extracting archive
+  - Installing symfony/clock (v8.2.0): Extracting archive
+  - Installing carbonphp/carbon-doctrine-types (3.2.1): Extracting archive
+  - Installing nesbot/carbon (3.15.2): Extracting archive
+  - Installing monolog/monolog (3.13.0): Extracting archive
+  - Installing psr/http-factory (1.1.0): Extracting archive
+  - Installing league/uri-interfaces (7.10.1): Extracting archive
+  - Installing league/uri (7.10.1): Extracting archive
+  - Installing league/mime-type-detection (1.17.0): Extracting archive
+  - Installing league/flysystem-local (3.35.3): Extracting archive
+  - Installing league/flysystem (3.36.0): Extracting archive
+  - Installing nette/utils (v4.1.6): Extracting archive
+  - Installing nette/schema (v1.4.0): Extracting archive
+  - Installing dflydev/dot-access-data (v3.0.3): Extracting archive
+  - Installing league/config (v1.2.0): Extracting archive
+  - Installing league/commonmark (2.11.1): Extracting archive
+  - Installing laravel/serializable-closure (v2.2.0): Extracting archive
+  - Installing laravel/prompts (v0.3.29): Extracting archive
+  - Installing guzzlehttp/uri-template (v2.0.1): Extracting archive
+  - Installing symfony/polyfill-php82 (v1.43.0): Extracting archive
+  - Installing guzzlehttp/psr7 (3.7.0): Extracting archive
+  - Installing guzzlehttp/promises (3.2.0): Extracting archive
+  - Installing psr/http-client (1.0.3): Extracting archive
+  - Installing guzzlehttp/guzzle (8.8.1): Extracting archive
+  - Installing fruitcake/php-cors (v1.4.0): Extracting archive
+  - Installing dragonmantank/cron-expression (v3.6.1): Extracting archive
+  - Installing doctrine/inflector (2.1.1): Extracting archive
+  - Installing laravel/framework (v13.46.0): Extracting archive
+  - Installing anourvalar/eloquent-serialize (1.3.12): Extracting archive
+  - Installing blade-ui-kit/blade-icons (1.11.0): Extracting archive
+  - Installing blade-ui-kit/blade-heroicons (2.7.0): Extracting archive
+  - Installing chillerlan/php-settings-container (3.3.0): Extracting archive
+  - Installing composer/pcre (3.4.0): Extracting archive
+  - Installing composer/class-map-generator (1.9.0): Extracting archive
+  - Installing danharrin/date-format-converter (v0.3.1): Extracting archive
+  - Installing danharrin/livewire-rate-limiting (v2.3.0): Extracting archive
+  - Installing dasprid/enum (1.0.7): Extracting archive
+  - Installing paragonie/constant_time_encoding (v3.1.5): Extracting archive
+  - Installing pragmarx/google2fa (v9.1.0): Extracting archive
+  - Installing pragmarx/google2fa-qrcode (v4.0.0): Extracting archive
+  - Installing symfony/html-sanitizer (v8.2.2): Extracting archive
+  - Installing spatie/laravel-package-tools (1.93.3): Extracting archive
+  - Installing spatie/invade (2.2.0): Extracting archive
+  - Installing ryangjchandler/blade-capture-directive (v1.1.1): Extracting archive
+  - Installing nette/php-generator (v4.2.5): Extracting archive
+  - Installing livewire/livewire (v4.4.11): Extracting archive
+  - Installing league/uri-components (7.10.1): Extracting archive
+  - Installing kirschbaum-development/eloquent-power-joins (4.3.6): Extracting archive
+  - Installing filament/support (v5.12.4): Extracting archive
+  - Installing openspout/openspout (v4.33.0): Extracting archive
+  - Installing league/csv (9.30.1): Extracting archive
+  - Installing filament/actions (v5.12.4): Extracting archive
+  - Installing filament/notifications (v5.12.4): Extracting archive
+  - Installing filament/schemas (v5.12.4): Extracting archive
+  - Installing filament/infolists (v5.12.4): Extracting archive
+  - Installing spatie/shiki-php (2.4.0): Extracting archive
+  - Installing scrivo/highlight.php (v9.18.1.10): Extracting archive
+  - Installing ueberdosis/tiptap-php (2.2.1): Extracting archive
+  - Installing filament/forms (v5.12.4): Extracting archive
+  - Installing filament/widgets (v5.12.4): Extracting archive
+  - Installing filament/query-builder (v5.12.4): Extracting archive
+  - Installing filament/tables (v5.12.4): Extracting archive
+  - Installing chillerlan/php-qrcode (5.0.5): Extracting archive
+  - Installing filament/filament (v5.12.4): Extracting archive
+  - Installing spomky-labs/pki-framework (1.6.4): Extracting archive
+  - Installing spomky-labs/aes-key-wrap (v7.0.1): Extracting archive
+  - Installing web-auth/cose-lib (4.9.0): Extracting archive
+  - Installing symfony/serializer (v8.2.2): Extracting archive
+  - Installing symfony/type-info (v8.2.1): Extracting archive
+  - Installing symfony/property-info (v8.2.2): Extracting archive
+  - Installing symfony/property-access (v8.2.2): Extracting archive
+  - Installing symfony/polyfill-php81 (v1.38.1): Extracting archive
+  - Installing spomky-labs/cbor-php (3.5.0): Extracting archive
+  - Installing webmozart/assert (2.6.0): Extracting archive
+  - Installing phpstan/phpdoc-parser (2.6.1): Extracting archive
+  - Installing phpdocumentor/reflection-common (2.2.1): Extracting archive
+  - Installing doctrine/deprecations (1.2.0): Extracting archive
+  - Installing phpdocumentor/type-resolver (2.1.0): Extracting archive
+  - Installing phpdocumentor/reflection-docblock (6.0.3): Extracting archive
+  - Installing web-auth/webauthn-lib (5.3.18): Extracting archive
+  - Installing laravel/passkeys (v0.3.0): Extracting archive
+  - Installing bacon/bacon-qr-code (v3.1.1): Extracting archive
+  - Installing laravel/fortify (v1.45.0): Extracting archive
+  - Installing laravel/pennant (v1.28.0): Extracting archive
+  - Installing laravel/sanctum (v4.5.0): Extracting archive
+  - Installing nikic/php-parser (v5.9.0): Extracting archive
+  - Installing psy/psysh (v0.12.24): Extracting archive
+  - Installing laravel/tinker (v3.2.0): Extracting archive
+  - Installing spatie/laravel-permission (8.5.0): Extracting archive
+Generating optimized autoload files
+> Illuminate\Foundation\ComposerScripts::postAutoloadDump
+> @php artisan package:discover --ansi
+
+  [37;44m INFO [39;49m Discovering packages.  
+
+  anourvalar/eloquent-serialize [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+  blade-ui-kit/blade-heroicons [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+  blade-ui-kit/blade-icons [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+  filament/actions [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+  filament/filament [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+  filament/forms [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+  filament/infolists [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+  filament/notifications [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+  filament/query-builder [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+  filament/schemas [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+  filament/support [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+  filament/tables [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+  filament/widgets [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+  kirschbaum-development/eloquent-power-joins [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+  laravel/fortify [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+  laravel/passkeys [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+  laravel/pennant [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+  laravel/sanctum [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+  laravel/tinker [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+  livewire/livewire [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+  nesbot/carbon [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+  nunomaduro/termwind [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+  ryangjchandler/blade-capture-directive [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+  spatie/laravel-permission [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+
+> @php artisan filament:upgrade
+  ⇂ public/js/filament/forms/components/builder.js  
+  ⇂ public/js/filament/forms/components/checkbox-list.js  
+  ⇂ public/js/filament/forms/components/code-editor.js  
+  ⇂ public/js/filament/forms/components/color-picker.js  
+  ⇂ public/js/filament/forms/components/date-time-picker.js  
+  ⇂ public/js/filament/forms/components/file-upload.js  
+  ⇂ public/js/filament/forms/components/js-field.js  
+  ⇂ public/js/filament/forms/components/key-value.js  
+  ⇂ public/js/filament/forms/components/markdown-editor.js  
+  ⇂ public/js/filament/forms/components/repeater.js  
+  ⇂ public/js/filament/forms/components/rich-editor.js  
+  ⇂ public/js/filament/forms/components/select.js  
+  ⇂ public/js/filament/forms/components/slider.js  
+  ⇂ public/js/filament/forms/components/tags-input.js  
+  ⇂ public/js/filament/forms/components/textarea.js  
+  ⇂ public/js/filament/forms/components/text-input/password-reveal.js  
+  ⇂ public/js/filament/forms/components/toggle-buttons.js  
+  ⇂ public/js/filament/schemas/components/actions.js  
+  ⇂ public/js/filament/schemas/components/js-component.js  
+  ⇂ public/js/filament/schemas/components/tabs.js  
+  ⇂ public/js/filament/schemas/components/wizard.js  
+  ⇂ public/js/filament/tables/components/columns/checkbox.js  
+  ⇂ public/js/filament/tables/components/columns/select.js  
+  ⇂ public/js/filament/tables/components/columns/text-input.js  
+  ⇂ public/js/filament/tables/components/columns/toggle.js  
+  ⇂ public/js/filament/widgets/components/chart.js  
+  ⇂ public/js/filament/widgets/components/js-widget.js  
+  ⇂ public/js/filament/widgets/components/stats-overview/stat/chart.js  
+  ⇂ public/fonts/filament/filament/inter/index.css  
+  ⇂ public/fonts/filament/filament/inter/inter-cyrillic-ext-wght-normal-SP7Z6XGK.woff2  
+  ⇂ public/fonts/filament/filament/inter/inter-cyrillic-wght-normal-DR6K5BQD.woff2  
+  ⇂ public/fonts/filament/filament/inter/inter-greek-ext-wght-normal-A2J6H3EX.woff2  
+  ⇂ public/fonts/filament/filament/inter/inter-greek-wght-normal-ZABHMKQG.woff2  
+  ⇂ public/fonts/filament/filament/inter/inter-latin-ext-wght-normal-ZIT2UBIY.woff2  
+  ⇂ public/fonts/filament/filament/inter/inter-latin-wght-normal-DIHYUR35.woff2  
+  ⇂ public/fonts/filament/filament/inter/inter-vietnamese-wght-normal-VWEHJHBA.woff2  
+  ⇂ public/js/filament/actions/actions.js  
+  ⇂ public/js/filament/filament/app.js  
+  ⇂ public/js/filament/filament/echo.js  
+  ⇂ public/js/filament/notifications/notifications.js  
+  ⇂ public/js/filament/schemas/schemas.js  
+  ⇂ public/js/filament/support/support.js  
+  ⇂ public/js/filament/tables/tables.js  
+  ⇂ public/css/filament/filament/app.css  
+
+   INFO  Successfully published assets!  
+
+   INFO  Configuration cache cleared successfully.  
+
+   INFO  Route cache cleared successfully.  
+
+   INFO  Compiled views cleared successfully.  
+
+   INFO  Successfully upgraded!  
+
+85 packages you are using are looking for funding.
+Use the `composer fund` command to find out more!
+
+added 305 packages in 7s
+
+> build
+> vite build
+
+[36mvite v8.3.8 [32mbuilding client environment for production...[36m[39m
+transforming...
+
+/logo/dau.svg referenced in /logo/dau.svg didn't resolve at build time, it will remain unchanged to be resolved at runtime
+✓ 2432 modules transformed.
+rendering chunks...
+computing gzip size...
+public/build/assets/wix-madefor-text-vietnamese-400-italic-_YBtF83J.woff2       4.02 kB
+public/build/assets/wix-madefor-display-vietnamese-800-normal-BUi0DAu1.woff2    4.45 kB
+public/build/assets/wix-madefor-text-vietnamese-600-normal-ClIcaQzF.woff2       4.47 kB
+public/build/assets/wix-madefor-display-vietnamese-600-normal-C6cPECHK.woff2    4.55 kB
+public/build/assets/wix-madefor-display-vietnamese-700-normal-DhELnwGF.woff2    4.56 kB
+public/build/assets/wix-madefor-text-latin-ext-600-normal-BQreaJbW.woff2        7.62 kB
+public/build/assets/wix-madefor-text-vietnamese-400-normal-Dnw10AEG.woff2       7.62 kB
+public/build/assets/wix-madefor-text-vietnamese-800-normal-DAjsty8o.woff2       7.69 kB
+public/build/assets/wix-madefor-display-latin-ext-800-normal-CFmfkecq.woff2     7.70 kB
+public/build/assets/wix-madefor-text-vietnamese-700-normal-bQVaHRWa.woff2       7.76 kB
+public/build/assets/wix-madefor-display-latin-ext-600-normal-LLU3vgXt.woff2     7.83 kB
+public/build/assets/wix-madefor-display-latin-ext-700-normal-DUyvg_Cm.woff2     7.85 kB
+public/build/assets/wix-madefor-text-latin-ext-400-italic-C8oxr-b6.woff2       10.76 kB
+public/build/assets/wix-madefor-text-latin-ext-400-normal-YUx8kuiw.woff2       11.36 kB
+public/build/assets/be-vietnam-pro-vietnamese-400-normal-CRcqvyg1.woff2        11.53 kB
+public/build/assets/patrick-hand-vietnamese-400-normal-65jA92mZ.woff2          11.57 kB
+public/build/assets/be-vietnam-pro-vietnamese-400-italic-CIY6FnMe.woff2        11.84 kB
+public/build/assets/wix-madefor-text-latin-ext-700-normal-CxEaBIWi.woff2       11.85 kB
+public/build/assets/wix-madefor-text-latin-600-normal-VRkU6i7S.woff2           11.99 kB
+public/build/assets/wix-madefor-display-latin-800-normal-CYhkuhL2.woff2        12.04 kB
+public/build/assets/be-vietnam-pro-vietnamese-500-normal-DREgrEoJ.woff2        12.17 kB
+public/build/assets/be-vietnam-pro-vietnamese-600-normal-nyU-ZL2p.woff2        12.17 kB
+public/build/assets/wix-madefor-text-latin-ext-800-normal-CsjgWjQM.woff2       12.27 kB
+public/build/assets/wix-madefor-display-latin-600-normal-D9gqXEXw.woff2        12.32 kB
+public/build/assets/wix-madefor-display-latin-700-normal-BNZ7w_tB.woff2        12.40 kB
+public/build/assets/be-vietnam-pro-vietnamese-800-normal-D4LFh2W4.woff2        12.40 kB
+public/build/assets/be-vietnam-pro-vietnamese-700-normal-Csr0PCuG.woff2        12.46 kB
+public/build/assets/be-vietnam-pro-latin-ext-400-normal-CiZNW1ec.woff2         13.05 kB
+public/build/assets/be-vietnam-pro-latin-ext-400-italic-Crz7h8Mn.woff2         13.12 kB
+public/build/assets/be-vietnam-pro-latin-ext-500-normal-h0Fp6aX0.woff2         13.54 kB
+public/build/assets/be-vietnam-pro-latin-ext-600-normal-BNd8euf0.woff2         13.60 kB
+public/build/assets/be-vietnam-pro-latin-ext-800-normal-GEpNgheG.woff2         13.75 kB
+public/build/assets/be-vietnam-pro-latin-ext-700-normal-C8_gqRu2.woff2         13.85 kB
+public/build/assets/wix-madefor-text-latin-400-normal-BDX3cb1I.woff2           16.46 kB
+public/build/assets/wix-madefor-text-latin-400-italic-6KKVZEXB.woff2           16.93 kB
+public/build/assets/wix-madefor-text-latin-700-normal-WuY3kuJ_.woff2           16.98 kB
+public/build/assets/wix-madefor-text-latin-800-normal-BSRZudiD.woff2           17.70 kB
+public/build/assets/patrick-hand-latin-ext-400-normal-Dno5CMlI.woff2           20.11 kB
+public/build/assets/be-vietnam-pro-latin-400-normal-PpnXBOrz.woff2             21.16 kB
+public/build/assets/be-vietnam-pro-latin-400-italic-Czf7pqeE.woff2             21.43 kB
+public/build/assets/be-vietnam-pro-latin-500-normal-B6LVzGNe.woff2             21.89 kB
+public/build/assets/be-vietnam-pro-latin-600-normal-BZDkUTrt.woff2             22.03 kB
+public/build/assets/be-vietnam-pro-latin-700-normal-DlW1Zbsh.woff2             22.15 kB
+public/build/assets/be-vietnam-pro-latin-800-normal-BpHZASpI.woff2             22.32 kB
+public/build/assets/patrick-hand-latin-400-normal-B7HHA2Vw.woff2               23.94 kB
+public/build/manifest.json                                                     26.06 kB │ gzip:   2.26 kB
+public/build/assets/trang-chu-CY8OkV5F.css                                     17.55 kB │ gzip:   4.29 kB
+public/build/assets/app-BsatgjYh.css                                           89.98 kB │ gzip:  16.19 kB
+public/build/assets/theme-CQgohZUd.css                                        726.74 kB │ gzip:  73.76 kB
+public/build/assets/app-BvRk9kiK.js                                             0.00 kB │ gzip:   0.02 kB
+public/build/assets/BangDiemL-7tThGXaV.js                                       1.08 kB │ gzip:   0.48 kB
+public/build/assets/TroGiup-yjqOlDPj.js                                         1.20 kB │ gzip:   0.59 kB
+public/build/assets/chung-DhfvIVn-.js                                           1.22 kB │ gzip:   0.69 kB
+public/build/assets/TabHoiAi-CyFlhNwP.js                                        1.38 kB │ gzip:   0.65 kB
+public/build/assets/speech-CR_D-a8i.js                                          1.95 kB │ gzip:   0.92 kB
+public/build/assets/NgheHieu-CeO0npov.js                                        1.98 kB │ gzip:   0.98 kB
+public/build/assets/BoDeNoi-D_IgantY.js                                         2.07 kB │ gzip:   1.00 kB
+public/build/assets/DocTheo-CPQwfV58.js                                         2.20 kB │ gzip:   1.02 kB
+public/build/assets/YeuCau-B4Jhi9g6.js                                          2.85 kB │ gzip:   1.33 kB
+public/build/assets/trang-chu-EHEuifH6.js                                       3.24 kB │ gzip:   1.42 kB
+public/build/assets/NhomDocTheo-BSeBWEHr.js                                     3.26 kB │ gzip:   1.37 kB
+public/build/assets/LienHe-D7wJDPZE.js                                          3.56 kB │ gzip:   1.49 kB
+public/build/assets/XemBaiHocAi-Cfe2A1tR.js                                     4.49 kB │ gzip:   1.67 kB
+public/build/assets/CuocTroChuyen-CVwlQIYf.js                                   4.55 kB │ gzip:   1.69 kB
+public/build/assets/TuVungBaiNghe-2aV4OND8.js                                   6.01 kB │ gzip:   2.14 kB
+public/build/assets/LoiThoai-VEV5t4yc.js                                        6.64 kB │ gzip:   2.46 kB
+public/build/assets/BoDeNoiChiTiet-BNFHLmem.js                                  8.80 kB │ gzip:   2.76 kB
+public/build/assets/HoiAi-B4_LsNn5.js                                           9.77 kB │ gzip:   3.21 kB
+public/build/assets/BaiViet-DfttujGc.js                                        21.14 kB │ gzip:   5.61 kB
+public/build/assets/BaiNoi-Bda2Kfqg.js                                         21.68 kB │ gzip:   5.53 kB
+public/build/assets/en-PV8io7UL.js                                             72.93 kB │ gzip:  26.07 kB
+public/build/assets/Goi-Dqn9SpV1.js                                           149.33 kB │ gzip:  52.92 kB
+public/build/assets/main-CET9Q_wo.js                                          783.26 kB │ gzip: 213.76 kB
+
+[33m[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 1.74s[39m
+-rw-r--r-- 1 runner runner 34M Dec 22 02:13 /tmp/20261222021317-9aa7903-thu.tgz
+== Diễn tập 20261222021317-9aa7903-thu (nhánh work/a1-a2); web thật đang chạy 20261221211551-e60b5c5
+== 1. Giải nén 20261222021317-9aa7903-thu vào bản diễn tập
+== 2. Chốt: bản thử phải nối lernbuch_staging, khác database của web thật
+✔ Bản thử nối lernbuch_staging, web thật nối database khác
+== 3. Sao lưu database thật (bản đang chạy chỉ đọc, không ghi gì vào nó)
+Đã sao lưu ra goc.sql.gz (6.2 MB)
+== 4. Nạp bản sao vào lernbuch_staging
+
+   INFO  Dropped all tables successfully.  
+
+Đã nạp goc.sql.gz (6.2 MB nén) trong 4.6 giây
+== 5. Migration
+
+   INFO  No pending migrations.  
+
+
+   INFO  Nothing to migrate.  
+
+✔ Migration xong trong 1 giây
+== 6. Lệnh
+Thư mục gốc: /home/lernbuch/lernbuch/shared/lernweb
+
+== khoa-hoc ==
+Gói khoa-hoc: /home/lernbuch/lernbuch/shared/lernweb/lo-trinh/raw_v7
+Đọc được: chuong 72 · cap A1 12 · bai_ngu_phap 216 · sua_cau 130 · sua_bo_bai 16 · phan 577 · khoi goals 216 · khoi vocab 216 · khoi dialog 216 · khoi grammar 216 · khoi exercises 432 · bo 720 · bo_co_ngu_canh 152 · bo_co_loi_thoai 72 · cau mc 6.419 · cau_tu_cham 2.200 · cau fill 4.994 · cau order 574 · cau open 1.487 · khoi reading 72 · khoi listening 72 · khoi script 72 · khoi writing 72 · khoi speaking 72 · cau_an 5 · sua_doan 27 · cap A2 12 · cap B1 12 · khoi text 135 · cap B2 12 · cap C1 12 · cap C2 12 · cau_khong_con_trong_file 0
+Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
+Đã ghi vào database:
+  Khoá học: mới 0, sửa 0, giữ nguyên 1
+  Chương ngữ pháp: mới 0, sửa 0, giữ nguyên 72
+  Chương khoá học: mới 0, sửa 0, giữ nguyên 72
+  Bài ngữ pháp: mới 0, sửa 7, giữ nguyên 209
+  Phần: mới 0, sửa 5, giữ nguyên 572
+  Bộ bài: mới 0, sửa 6, giữ nguyên 714
+  Câu bài tập: mới 0, sửa 595, giữ nguyên 12.879
+  Khối: mới 0, sửa 13, giữ nguyên 1.778
+  cau_an: mới 0, sửa 5, giữ nguyên 0
+
+== Tóm tắt ==
++----------+---------+-----+----------+-----+-----+-------+------+
+| Gói      | Kết quả | Lỗi | Cảnh báo | Tạo | Sửa | Giữ   | Nháp |
++----------+---------+-----+----------+-----+-----+-------+------+
+| khoa-hoc | xong    | 0   | 0        | 0   | 631 | 16297 |      |
++----------+---------+-----+----------+-----+-----+-------+------+
+✔ Đạt với các gói đã chạy
+✔ app:nhap-lernweb-tat-ca --ghi --kiem --chi=khoa-hoc (3 giây)
+Thư mục gốc: /home/lernbuch/lernbuch/shared/lernweb
+
+== nghe ==
+Gói nghe: /home/lernbuch/lernbuch/shared/lernweb (không đọc: gói nghe đọc khối khoá học trong database)
+Đọc được: bai_nghe 288 · bai_nghe dialog 216 · bai_nghe A1 48 · luot_loi 3.317 · luot_tach 12 · cau_nghe 3.329 · bai_nghe script 72 · bai_nghe A2 48 · bai_nghe B1 48 · bai_nghe B2 48 · bai_nghe C1 48 · bai_nghe C2 48 · nguoi_noi 161 · bo_noi_bai_nghe 72 · khoi_noi_bai_nghe 288
+Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
+Cảnh báo: Bài nghe đọc bằng giọng có sẵn của máy người học cho tới khi có file âm thanh.
+Đã ghi vào database:
+  Bài nghe (nháp tới khi có âm thanh): mới 0, sửa 0, giữ nguyên 288
+  Câu bài nghe: mới 0, sửa 4, giữ nguyên 3.325
+  Khối nối bài nghe: mới 0, sửa 0, giữ nguyên 288
+  Bộ câu hỏi nối bài nghe: mới 0, sửa 0, giữ nguyên 72
+
+== Tóm tắt ==
++------+---------+-----+----------+-----+-----+------+------+
+| Gói  | Kết quả | Lỗi | Cảnh báo | Tạo | Sửa | Giữ  | Nháp |
++------+---------+-----+----------+-----+-----+------+------+
+| nghe | xong    | 0   | 1        | 0   | 4   | 3973 |      |
++------+---------+-----+----------+-----+-----+------+------+
+✔ Đạt với các gói đã chạy
+✔ app:nhap-lernweb-tat-ca --ghi --kiem --chi=nghe (2 giây)
+Thư mục gốc: /home/lernbuch/lernbuch/shared/lernweb
+
+== khoa-hoc ==
+Gói khoa-hoc: /home/lernbuch/lernbuch/shared/lernweb/lo-trinh/raw_v7
+Đọc được: chuong 72 · cap A1 12 · bai_ngu_phap 216 · sua_cau 130 · sua_bo_bai 16 · phan 577 · khoi goals 216 · khoi vocab 216 · khoi dialog 216 · khoi grammar 216 · khoi exercises 432 · bo 720 · bo_co_ngu_canh 152 · bo_co_loi_thoai 72 · cau mc 6.419 · cau_tu_cham 2.200 · cau fill 4.994 · cau order 574 · cau open 1.487 · khoi reading 72 · khoi listening 72 · khoi script 72 · khoi writing 72 · khoi speaking 72 · cau_an 5 · sua_doan 27 · cap A2 12 · cap B1 12 · khoi text 135 · cap B2 12 · cap C1 12 · cap C2 12 · cau_khong_con_trong_file 0
+Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
+Đã ghi vào database:
+  Khoá học: mới 0, sửa 0, giữ nguyên 1
+  Chương ngữ pháp: mới 0, sửa 0, giữ nguyên 72
+  Chương khoá học: mới 0, sửa 0, giữ nguyên 72
+  Bài ngữ pháp: mới 0, sửa 0, giữ nguyên 216
+  Phần: mới 0, sửa 0, giữ nguyên 577
+  Bộ bài: mới 0, sửa 0, giữ nguyên 720
+  Câu bài tập: mới 0, sửa 0, giữ nguyên 13.474
+  Khối: mới 0, sửa 0, giữ nguyên 1.791
+  cau_an: mới 0, sửa 0, giữ nguyên 5
+
+== Tóm tắt ==
++----------+---------+-----+----------+-----+-----+-------+------+
+| Gói      | Kết quả | Lỗi | Cảnh báo | Tạo | Sửa | Giữ   | Nháp |
++----------+---------+-----+----------+-----+-----+-------+------+
+| khoa-hoc | xong    | 0   | 0        | 0   | 0   | 16928 |      |
++----------+---------+-----+----------+-----+-----+-------+------+
+✔ Đạt với các gói đã chạy
+✔ app:nhap-lernweb-tat-ca --ghi --kiem --khong-doi --chi=khoa-hoc (2 giây)
+Thư mục gốc: /home/lernbuch/lernbuch/shared/lernweb
+
+== nghe ==
+Gói nghe: /home/lernbuch/lernbuch/shared/lernweb (không đọc: gói nghe đọc khối khoá học trong database)
+Đọc được: bai_nghe 288 · bai_nghe dialog 216 · bai_nghe A1 48 · luot_loi 3.317 · luot_tach 12 · cau_nghe 3.329 · bai_nghe script 72 · bai_nghe A2 48 · bai_nghe B1 48 · bai_nghe B2 48 · bai_nghe C1 48 · bai_nghe C2 48 · nguoi_noi 161 · bo_noi_bai_nghe 72 · khoi_noi_bai_nghe 288
+Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
+Cảnh báo: Bài nghe đọc bằng giọng có sẵn của máy người học cho tới khi có file âm thanh.
+Đã ghi vào database:
+  Bài nghe (nháp tới khi có âm thanh): mới 0, sửa 0, giữ nguyên 288
+  Câu bài nghe: mới 0, sửa 0, giữ nguyên 3.329
+  Khối nối bài nghe: mới 0, sửa 0, giữ nguyên 288
+  Bộ câu hỏi nối bài nghe: mới 0, sửa 0, giữ nguyên 72
+
+== Tóm tắt ==
++------+---------+-----+----------+-----+-----+------+------+
+| Gói  | Kết quả | Lỗi | Cảnh báo | Tạo | Sửa | Giữ  | Nháp |
++------+---------+-----+----------+-----+-----+------+------+
+| nghe | xong    | 0   | 1        | 0   | 0   | 3977 |      |
++------+---------+-----+----------+-----+-----+------+------+
+✔ Đạt với các gói đã chạy
+✔ app:nhap-lernweb-tat-ca --ghi --kiem --khong-doi --chi=nghe (2 giây)
+== A1
+  Thẻ từ: tong 1.217 · nghia_vi 0 · nghia_en 1.217 · co_vi_du 1.217 · vi_du_vi 0 · vi_du_en 1.217 · danh_tu 619 · co_anh 260 · danh_tu_chua_anh 359
+  Khoá học: chuong 12 · chuong_ten_vi 0 · phan 96 · khoi 276 · bo 120 · cau 1.523 · khoi_bo_trong không · khoi_khong_noi_dung không · mo_cho_free không
+== A2
+  Thẻ từ: tong 1.168 · nghia_vi 0 · nghia_en 1.168 · co_vi_du 1.168 · vi_du_vi 0 · vi_du_en 1.168 · danh_tu 604 · co_anh 0 · danh_tu_chua_anh 604
+  Khoá học: chuong 12 · chuong_ten_vi 0 · phan 97 · khoi 276 · bo 120 · cau 1.919 · khoi_bo_trong không · khoi_khong_noi_dung không · mo_cho_free không
+✔ app:soat-cap --cap=A1 --cap=A2 (1 giây)
+== 7. Đếm bảng sau, gọi thử trang
+Bảng đổi số dòng (trước → sau):
+  audit_logs: 67 → 71
+✔ /up: 200 (82 ms)
+✔ /: 200 (194 ms)
+✔ /app: 200 (29 ms)
+✔ /api/v1/chu-de: 200 (131 ms)
+✔ /api/v1/ngu-phap: 200 (43 ms)
+✔ /api/v1/bai-tap: 200 (71 ms)
+== 8. Dung lượng database thử
+Database: 62.1M (125 bảng)
+✔ Diễn tập đạt: 20261222021317-9aa7903-thu
+Sau diễn tập: /up của web thật trả 200
