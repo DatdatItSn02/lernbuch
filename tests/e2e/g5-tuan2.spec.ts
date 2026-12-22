@@ -23,6 +23,8 @@ async function ghiLoi(page: Page) {
 }
 
 async function kiem(page: Page, info: TestInfo, ten: string) {
+    // Vừa bấm link sang trang: chờ nạp xong CSS, không thì axe đo trang chưa có kiểu
+    await page.waitForLoadState('load');
     await page.evaluate(() => window.scrollTo(0, 0));
     // Tắt chuyển màu: axe đo giữa lúc nút đang đổi màu thì báo tương phản sai
     await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; }' });
