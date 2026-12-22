@@ -92,7 +92,7 @@ test('vào Nghe từ Bài tập; chép "Im Café" bằng bàn phím, luyện l�
     await expect(page.getByText('Câu 3/3')).toBeVisible();
     await page.getByRole('button', { name: 'Bỏ qua câu này' }).press('Enter');
     await expect(page.getByText('Bạn đã bỏ qua câu này.')).toBeVisible();
-    await page.getByRole('button', { name: 'Câu tiếp' }).press('Enter');
+    await page.getByRole('main').getByRole('button', { name: 'Câu tiếp' }).press('Enter');
     await expect(page.getByText('Bạn đạt 1/3 câu.')).toBeVisible();
     await expect(page.getByText('Câu chưa đạt: 2, 3')).toBeVisible();
 

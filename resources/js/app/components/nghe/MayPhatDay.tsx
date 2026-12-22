@@ -87,11 +87,11 @@ export function MayPhatDay({
                         type="button"
                         aria-pressed={cham}
                         onClick={onCham}
-                        aria-label={t('nghe.cheDoCham')}
                         aria-keyshortcuts="S"
                         className={`min-h-11 min-w-12 rounded-md border border-on-box/30 px-2 text-label font-bold tabular-nums transition-colors duration-200 ${cham ? 'bg-nhan text-on-nhan' : 'hover:bg-on-box/12'}`}
                     >
-                        {t('nghe.tocDoCham')}
+                        <span className="sr-only">{t('nghe.cheDoCham')}</span>
+                        <span aria-hidden="true">{t('nghe.tocDoCham')}</span>
                     </button>
                 </span>
             </div>

@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { chromium, devices } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
@@ -21,6 +22,7 @@ const CANH = [
     { ten: '6-bang-doc', co: 'may-tinh-bang', d: '/doc/7', buoc: tra },
     { ten: '7-bang-nghe', co: 'may-tinh-bang', d: '/nghe/5/loi-thoai', buoc: async (p) => { await p.getByRole('button', { name: 'Nghe từ câu 2' }).click(); await p.waitForTimeout(800); } },
     { ten: '8-bang-chep', co: 'may-tinh-bang', d: '/nghe/5' },
+    { ten: '9-toi-nghe', co: 'dien-thoai', d: '/nghe/5/loi-thoai', toi: true, buoc: async (p) => { await p.getByRole('button', { name: 'Nghe từ câu 2' }).click(); await p.waitForTimeout(800); } },
 ];
 
 const RA = '/tmp/xem-thu';
@@ -41,6 +43,9 @@ for (const c of CANH) {
     await p.waitForTimeout(1200);
     await c.buoc?.(p);
     await p.waitForTimeout(700);
+    // Như test e2e: axe WCAG 2.2 AA ở nền đang xem
+    const { violations } = await new AxeBuilder({ page: p }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+    for (const v of violations) console.log(`AXE ${c.ten}: ${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`);
     const tran = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     if (tran > 0) console.log(`TRÀN NGANG ${c.ten}: ${tran}px`);
     await p.screenshot({ path: `${RA}/${c.ten}.png`, fullPage: !!c.caTrang });
