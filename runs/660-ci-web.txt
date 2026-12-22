@@ -1,0 +1,73 @@
+workflow: ci  job: web  status: cancelled
+commit: 8ab973d096e079cd942216a6eb6340e30b46fa76  ref: work/giao-dien-l  run: 51034359288
+
+✔ Kiểm kiểu TypeScript
+✔ ESLint
+✔ npm audit (lỗ hổng mức cao của gói chạy trên trình duyệt)
+
+----- cuối log -----
+::group::Kiểm kiểu TypeScript
+✔ Kiểm kiểu TypeScript
+::endgroup::
+::group::ESLint
+✔ ESLint
+::endgroup::
+::group::npm audit (lỗ hổng mức cao của gói chạy trên trình duyệt)
+found 0 vulnerabilities
+✔ npm audit (lỗ hổng mức cao của gói chạy trên trình duyệt)
+::endgroup::
+::group::Vitest
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.1 [39m[90m/home/runner/work/lernbuch/lernbuch[39m
+
+ [32m✓[39m resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx [2m([22m[2m32 tests[22m[2m)[22m[33m 1595[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/khoaHoc/KhoaHoc.test.tsx [2m([22m[2m29 tests[22m[2m)[22m[33m 1719[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/luyenTap/LuyenTap.test.tsx [2m([22m[2m24 tests[22m[2m)[22m[33m 2366[2mms[22m[39m
+   [32m✓[39m Bảng động từ [2m(2)[22m
+     [33m[2m✓[22m[39m danh sách; mở bảng chia; tìm, lọc động từ tách; hiện thêm trang sau[33m 353[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ChuDeIndex.test.tsx [2m([22m[2m21 tests[22m[2m)[22m[33m 1068[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/Hoc.test.tsx [2m([22m[2m33 tests[22m[2m)[22m[33m 2026[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/offline.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 61[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/doc/BaiDoc.test.tsx [2m([22m[2m15 tests[22m[2m)[22m[33m 912[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/CaiDat.test.tsx [2m([22m[2m27 tests[22m[2m)[22m[33m 5621[2mms[22m[39m
+   [32m✓[39m Cài đặt: phần Gói (G4 tuần 2) [2m(3)[22m
+     [33m[2m✓[22m[39m lỗi: bản lưu cũ thiếu plan thì không có phần Gói[33m 3057[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/nghe/Nghe.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 1456[2mms[22m[39m
+   [32m✓[39m Nghe chép chính tả: danh sách [2m(12)[22m
+     [33m[2m✓[22m[39m G5 tuần 4 phần C: không có ai_transcribe thì không có nút; hỏi hết 36 lần thì báo chép lâu và dừng hỏi[33m 850[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/hoc/PhienLuyen.test.tsx [2m([22m[2m18 tests[22m[2m)[22m[33m 3776[2mms[22m[39m
+   [32m✓[39m Đặt câu [2m(3)[22m
+     [33m[2m✓[22m[39m chưa đủ chữ thì chưa kiểm được; Xem đáp án là Quên[33m 1526[2mms[22m[39m
+   [32m✓[39m Ghép cặp và Hỗn hợp [2m(3)[22m
+     [33m[2m✓[22m[39m Ghép cặp: nối đúng thì khoá cặp; thẻ từng nối sai là Khó; xong vòng thì tổng kết[33m 1359[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/Goi.test.tsx [2m([22m[2m26 tests[22m[2m)[22m[33m 1020[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/ai/ChamPhatAm.test.tsx [2m([22m[2m20 tests[22m[2m)[22m[33m 513[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/nghe/ChepChinhTa.test.tsx [2m([22m[2m14 tests[22m[2m)[22m[33m 1053[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ChuDe.test.tsx [2m([22m[2m17 tests[22m[2m)[22m[33m 2391[2mms[22m[39m
+   [32m✓[39m Trang chủ đề (API): sổ từ hai cột [2m(16)[22m
+     [33m[2m✓[22m[39m đầu trang: link về chủ đề vừa, tên hai thứ tiếng, một thanh tiến độ, nút Bắt đầu học và nút đổi chế độ[33m 305[2mms[22m[39m
+     [33m[2m✓[22m[39m phím / mở khối Lọc và vào ô tìm; ngừng gõ thì máy chủ lọc (không dấu vẫn ra); Esc xoá chữ[33m 784[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/Don.test.tsx [2m([22m[2m21 tests[22m[2m)[22m[33m 1570[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/TheTu.test.tsx [2m([22m[2m19 tests[22m[2m)[22m[33m 2655[2mms[22m[39m
+   [32m✓[39m Thẻ từ (API) [2m(19)[22m
+     [33m[2m✓[22m[39m ghi chú: ngừng gõ thì tự lưu; đếm chữ, tối đa 500; đổi tab rồi quay lại vẫn còn[33m 664[2mms[22m[39m
+     [33m[2m✓[22m[39m ghi chú lưu lỗi thì báo và có nút Lưu lại[33m 653[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/HomNay.test.tsx [2m([22m[2m22 tests[22m[2m)[22m[33m 1218[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/Tuan9.test.tsx [2m([22m[2m14 tests[22m[2m)[22m[33m 2689[2mms[22m[39m
+   [32m✓[39m Làm bài khi mất mạng (mục 12) [2m(3)[22m
+     [33m[2m✓[22m[39m bộ đã tải: làm được, có dòng báo bản tải; kết quả vào hàng chờ[33m 411[2mms[22m[39m
+   [32m✓[39m Ghi sau khi mất mạng (mục 13) [2m(4)[22m
+     [33m[2m✓[22m[39m ghi chú lúc mất mạng: hiện "Sẽ lưu khi có mạng.", không có nút Lưu lại[33m 669[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/noi/BaiNoi.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 1413[2mms[22m[39m
+   [32m✓[39m Bài nói: một đề [2m(10)[22m
+     [33m[2m✓[22m[39m ghi âm: Bắt đầu → Đang ghi → Dừng và nộp gửi audio; kết quả đủ phần, tiêu điểm tới tiêu đề kết quả[33m 669[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/luyenTap/G3.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 567[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/viet/BaiVietLernweb.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 805[2mms[22m[39m
+   [32m✓[39m Đề theo bảng tiêu chí [2m(4)[22m
+     [33m[2m✓[22m[39m khoảng số từ, chứng chỉ; kết quả có mức, điểm lẻ, dòng ước lượng; luật 0 điểm hiện dòng riêng[33m 444[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/GoiL.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[33m 3987[2mms[22m[39m
+   [32m✓[39m Gói của tôi ở giao diện L [2m(13)[22m
+     [33m[2m✓[22m[39m hai kỳ: kỳ dài chọn sẵn, có "Tiết kiệm 17%" và giá mỗi tháng; giá cũ có chữ cho trình đọc màn hình; Mua gọi POST kỳ đang chọn[33m 3076[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/Tuan5.test.tsx [2m([22m[2m14 tests[22m[2m)[22m[33m 1386[2mms[22m[39m
+   [32m✓[39m Trợ năng và lịch học (Cài đặt) [2m(3)[22m
+     [33m[2m✓[22m[39m Cài đặt: hai ô trợ năng; lịch học chọn ngày (không bỏ được ngày cuối) và giới hạn ôn, gửi lên tài khoản[33m 686[2mms[22m[39m
