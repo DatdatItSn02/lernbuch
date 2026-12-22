@@ -32,5 +32,5 @@ Opus làm 22/12. Nhánh `work/giao-dien-l`. Người dùng 22/12: chọn hướn
 ## Còn lại
 
 1. ✅ Lên `main` và web thật 22/12 (bản `db9de0d`), đề đã xuất bản bằng workflow `nhap-de-thi` (`xuat-ban`; chạy lại 0 mới, 0 sửa). Nên có người giỏi tiếng Đức đọc lại.
-2. ✅ 22/12: thêm bốn đề A1 (`goethe-a1-02` đến `05`, cùng khung với đề 1), đã so với ba đề Goethe A1 và đề telc A1. Người dùng 22/12 (19:10): soạn đủ đề rồi mới lên `main`, không cần hỏi lại từng lần.
+2. ✅ 22/12 lên `main` và web thật (bản `0d41938`), đã xuất bản: thêm bốn đề A1 (`goethe-a1-02` đến `05`, cùng khung với đề 1), đã so với ba đề Goethe A1 và đề telc A1. Người dùng 22/12 (19:10): soạn đủ đề rồi mới lên `main`, không cần hỏi lại từng lần.
 3. Đề kế tiếp: A2 (Goethe), B1, rồi telc.
