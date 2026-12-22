@@ -1,0 +1,9 @@
+workflow: nhap-de-thi  job: nhap-de-thi  status: success
+commit: db9de0dfbfcaa6f2bd9a1e56d03a8de52becf77a  ref: main  run: 51052983936
+
+
+----- cuối log -----
+== app:nhap-de-thi (chay-thu), bản 20261222120257-db9de0d
+Đề: goethe-a1-01.json
+Đọc được: de 1 · phan 11 · cau 30
+Kiểm xong, chưa ghi gì. Thêm --ghi để ghi nháp, --ghi --xuat-ban để xuất bản.
