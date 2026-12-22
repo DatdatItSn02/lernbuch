@@ -91,7 +91,7 @@ export function MayPhatDay({
                         aria-keyshortcuts="S"
                         className={`min-h-11 min-w-12 rounded-md border border-on-box/30 px-2 text-label font-bold tabular-nums transition-colors duration-200 ${cham ? 'bg-nhan text-on-nhan' : 'hover:bg-on-box/12'}`}
                     >
-                        {t(cham ? 'nghe.tocDoCham' : 'nghe.tocDoThuong')}
+                        {t('nghe.tocDoCham')}
                     </button>
                 </span>
             </div>

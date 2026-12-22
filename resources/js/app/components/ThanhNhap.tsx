@@ -92,7 +92,8 @@ export function ThanhNhap() {
         let hen: ReturnType<typeof setTimeout> | undefined;
         const vao = (e: FocusEvent) => {
             clearTimeout(hen);
-            setO(laOGo(e.target) ? { o: e.target, ke: oKe(e.target) } : null);
+            if (laOGo(e.target)) setO({ o: e.target, ke: oKe(e.target) });
+            else hen = setTimeout(() => setO(null), CHO_AN_MS);
         };
         // Chờ một nhịp rồi mới ẩn: bấm nút khác trên màn làm ô mất tiêu điểm trước khi nút nhận cú bấm, ẩn ngay thì màn xê dịch
         // và cú bấm rơi ra ngoài nút

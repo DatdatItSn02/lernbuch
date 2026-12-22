@@ -316,7 +316,6 @@ export const en: TuDien = {
         mucTieu: 'Goal:',
     },
     nghe: {
-        tocDoThuong: '1×',
         tocDoCham: '0.75×',
         hieu: 'Comprehension ({n} question)||Comprehension ({n} questions)',
         hieuTieuDe: 'Comprehension: {ten}',

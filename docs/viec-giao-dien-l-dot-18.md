@@ -192,7 +192,7 @@ Bản mẫu màn 4.
 - **18f (22/12):**
   - Dự án Playwright `may-tinh-bang` và `tests/e2e/luyen-tap-ba-co.spec.ts` (năm màn, ba cỡ, thêm 320px).
   - Sửa khi rà: thanh nhập và máy phát ở 320px không còn chồng nút; Chép chính tả dùng cảnh ảnh như các màn khác; bộ đề nói hai cột từ 768px.
-  - Lỗi thật do e2e tìm ra: đang gõ mà bấm nút khác thì thanh nhập ẩn ngay, màn xê dịch và cú bấm trượt; nay thanh ẩn sau 0,2 giây.
+  - Lỗi thật do e2e tìm ra: đang gõ mà bấm nút khác thì thanh nhập ẩn ngay, màn xê dịch và cú bấm trượt; nay thanh ẩn sau 0,2 giây (cả khi tiêu điểm sang nút khác). Nút tốc độ luôn ghi "0,75×" và sáng lên khi đang bật.
 
 ## 12. Bàn giao sau 18a (Fable viết 22/12, 08:50): làm sao cho ít tốn
 

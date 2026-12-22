@@ -1,7 +1,7 @@
 // Giao diện L, đợt 18c (docs/viec-giao-dien-l-dot-18.md mục 5, 12.4): câu hỏi bài đọc, nghe hiểu trả lời từng câu. Mỗi câu chấm
 // ngay ở máy chủ (kiem-cau, không ghi gì), hết câu thì gửi đủ một lần (tra-loi) để lưu điểm.
 import { ArrowDown, ArrowUp, Check, ChevronUp, X } from 'lucide-react';
-import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { DaiKetQua } from '../screens/hoc/chung';
 import { LoiApi } from '../lib/api';
 import { O_GO_DUC, useAnDieuHuong, useNutNhap } from '../lib/banPhim';
@@ -60,6 +60,8 @@ export function CauHoiTungCau({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiX
     const [ketQua, setKetQua] = useState<KetQuaTracNghiem | null>(null);
     const [dang, setDang] = useState(false);
     const [loi, setLoi] = useState<string | null>(null);
+    // Sang câu mới, ra kết quả, làm lại: đưa tiêu điểm về câu hỏi (người dùng bàn phím, trình đọc màn hình)
+    const [lanSang, setLanSang] = useState(0);
     const nutTiep = useRef<HTMLButtonElement>(null);
     const dau = useRef<HTMLHeadingElement>(null);
 
@@ -75,6 +77,10 @@ export function CauHoiTungCau({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiX
     useEffect(() => {
         if (kq && !ketQua) nutTiep.current?.focus();
     }, [kq, ketQua]);
+
+    useLayoutEffect(() => {
+        if (lanSang > 0) dau.current?.focus({ preventScroll: true });
+    }, [lanSang]);
 
     const chay = async (viec: () => Promise<void>) => {
         if (dang) return;
@@ -106,15 +112,14 @@ export function CauHoiTungCau({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiX
             setThuTu(null);
             setGhep({});
             setVt(vt + 1);
-            // Câu mới: đọc câu hỏi trước (người dùng bàn phím, trình đọc màn hình)
-            requestAnimationFrame(() => dau.current?.focus());
+            setLanSang((n) => n + 1);
             return;
         }
         void chay(async () => {
             const r = await nop(traLoi);
             setKetQua(r);
             khiNop(r);
-            requestAnimationFrame(() => dau.current?.focus());
+            setLanSang((n) => n + 1);
         });
     };
     const lamLai = () => {
@@ -127,7 +132,7 @@ export function CauHoiTungCau({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiX
         setKetQua(null);
         setLoi(null);
         khiLamLai?.();
-        requestAnimationFrame(() => dau.current?.focus());
+        setLanSang((n) => n + 1);
     };
     const nopForm = (e: FormEvent) => {
         e.preventDefault();

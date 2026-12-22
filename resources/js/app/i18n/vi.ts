@@ -313,7 +313,6 @@ export const vi = {
         mucTieu: 'Mục tiêu:',
     },
     nghe: {
-        tocDoThuong: '1×',
         tocDoCham: '0,75×',
         hieu: 'Nghe hiểu ({n} câu hỏi)',
         hieuTieuDe: 'Nghe hiểu: {ten}',

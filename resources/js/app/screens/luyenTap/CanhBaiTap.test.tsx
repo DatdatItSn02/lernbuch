@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto';
-import { act, fireEvent, screen, within } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { giaApi } from '../../../test/fakeApi';
 import { nhanKetQua } from '../../../test/luyenTapGia';
@@ -69,7 +69,7 @@ describe('cảnh bài tập', () => {
         fireEvent.click(within(thanh()).getByRole('button', { name: 'Gõ ß' }));
         fireEvent.click(within(thanh()).getByRole('button', { name: 'Kiểm tra' }));
         expect(document.querySelector('[data-dai-ket-qua="2"]')?.textContent).toContain('Đúng');
-        expect(thanh()).toBeNull();
+        await waitFor(() => expect(thanh()).toBeNull());
     });
 });
 

@@ -31,7 +31,7 @@ function Man({ nut, haiO = false }: { nut?: () => void; haiO?: boolean }) {
 const o = () => screen.getByRole<HTMLInputElement>('textbox', { name: 'ô' });
 
 describe('thanh nhập', () => {
-    it('máy chạm: chọn ô tiếng Đức thì hiện, ô khác thì không; chèn đúng chỗ con trỏ, không mất ô đang gõ', () => {
+    it('máy chạm: chọn ô tiếng Đức thì hiện, ô khác thì không; chèn đúng chỗ con trỏ, không mất ô đang gõ', async () => {
         cham(true);
         render(<Man />);
         expect(thanh()).toBeNull();
@@ -46,8 +46,10 @@ describe('thanh nhập', () => {
         expect(o().value).toBe('Straße');
         expect(document.activeElement).toBe(o());
 
+        // Sang phần tử khác: thanh còn đứng yên một nhịp để cú bấm vào phần tử đó không trượt, rồi mới ẩn
         act(() => screen.getByRole('textbox', { name: 'tìm' }).focus());
-        expect(thanh()).toBeNull();
+        expect(thanh()).not.toBeNull();
+        await waitFor(() => expect(thanh()).toBeNull());
         expect(document.documentElement.dataset.dangGo).toBeUndefined();
     });
 
