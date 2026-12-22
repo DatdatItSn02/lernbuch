@@ -1103,7 +1103,7 @@ dat	pest	-	tests/Feature/DeLuyenQuanTriTest.php	phút, mức đạt sai báo đ�
 dat	pest	-	tests/Feature/DeLuyenQuanTriTest.php	phút, mức đạt sai báo đúng ô, không lưu with data set "dataset "mức đạt 101""
 dat	pest	-	tests/Feature/DeLuyenQuanTriTest.php	phút, mức đạt sai báo đúng ô, không lưu with data set "dataset "tên trống""
 dat	pest	-	tests/Feature/DeLuyenQuanTriTest.php	bảng con: thêm phần đủ bốn kỹ năng; sai kỹ năng, trùng nội dung, nội dung nháp, bài nghe không có câu hỏi báo lỗi
-dat	pest	-	tests/Feature/DeLuyenQuanTriTest.php	bảng con: điểm 0 và 101 báo lỗi; phần thứ 13 bị từ chối; xoá phần
+hong	pest	-	tests/Feature/DeLuyenQuanTriTest.php	bảng con: điểm 0 và 101 báo lỗi; phần thứ 17 bị từ chối; xoá phần
 dat	pest	-	tests/Feature/DeLuyenQuanTriTest.php	bảng con: nội dung bị ẩn hiện chữ "không còn dùng được"
 dat	pest	-	tests/Feature/DeLuyenQuanTriTest.php	người không có quyền xuất bản không đổi được trạng thái; vai trò không có quyền nội dung 403
 dat	pest	-	tests/Feature/DeLuyenQuanTriTest.php	xoá đề: xoá mềm, lượt làm của người học giữ nguyên; bảng hiện số lượt
@@ -1759,8 +1759,12 @@ dat	pest	-	tests/Feature/NhapChayThuTest.php	ánh xạ thẻ: mạo từ, giốn
 dat	pest	-	tests/Feature/NhapChayThuTest.php	ánh xạ bài, câu, động từ: khối, chỗ trống ____, sắp xếp có mảnh câu, câu dịch thành điền từ, bảng chia Präsens
 dat	pest	-	tests/Feature/NhapChayThuTest.php	bài tập trỏ bài ngữ pháp có sẵn (@slug): không có thì missing_ref; mọi câu cùng một bài thì bộ gắn với bài đó
 dat	pest	-	tests/Feature/NhapDeThiTest.php	mọi file đề trong kho đều đạt phép kiểm; A1 đủ 15 câu nghe, 15 câu đọc, 60 điểm
-dat	pest	-	tests/Feature/NhapDeThiTest.php	năm đề A1: cùng cấu trúc, mã khác nhau, câu đúng sai không dồn một phía, không câu nào lặp giữa các đề
+dat	pest	-	tests/Feature/NhapDeThiTest.php	mỗi cấp năm đề: cùng cấu trúc, mã khác nhau, câu đúng sai không dồn một phía, không câu nào lặp giữa các đề with data set "('a1', ['h2', 'l1', 'l3'], 150)"
+dat	pest	-	tests/Feature/NhapDeThiTest.php	mỗi cấp năm đề: cùng cấu trúc, mã khác nhau, câu đúng sai không dồn một phía, không câu nào lặp giữa các đề with data set "('a2', ['h4'], 200)"
+dat	pest	-	tests/Feature/NhapDeThiTest.php	A2: 13 phần, 80 điểm quy đổi 100; chọn quảng cáo xếp A đến F rồi Keine, câu không khớp quảng cáo nào không có câu chứng minh
 dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "chứng minh""
+dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "thiếu chứng minh""
+dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "quá nhiều lựa chọn""
 dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "trùng""
 dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "điểm""
 dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "người nói""
