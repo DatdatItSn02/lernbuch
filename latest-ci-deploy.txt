@@ -1,11 +1,11 @@
 workflow: ci  job: deploy  status: success
-commit: db9de0dfbfcaa6f2bd9a1e56d03a8de52becf77a  ref: main  run: 51047992235
+commit: 0d419381ba05ec6011003955712c506688e874b3  ref: main  run: 51062831835
 
-✔ Web đã chạy bản 20261222120257-db9de0d sau khoảng 0 giây
-✔ /up trả 200 (20261222120257-db9de0d)
+✔ Web đã chạy bản 20261222131831-0d41938 sau khoảng 0 giây
+✔ /up trả 200 (20261222131831-0d41938)
 
 ----- cuối log -----
-nloading league/flysystem (3.36.0)
+oading league/flysystem (3.36.0)
   - Downloading nette/utils (v4.1.6)
   - Downloading nette/schema (v1.4.0)
   - Downloading dflydev/dot-access-data (v3.0.3)
@@ -403,16 +403,16 @@ public/build/assets/main-4piMyQxp.js                                          80
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 1.13s[39m
--rw-r--r-- 1 runner runner 34M Dec 22 12:02 /tmp/20261222120257-db9de0d.tgz
+[32m✓ built in 1.05s[39m
+-rw-r--r-- 1 runner runner 34M Dec 22 13:18 /tmp/20261222131831-0d41938.tgz
 Trước deploy: /up trả 200
-Bản đang chạy: 20261222093455-5efae00
-Dung lượng: 146M	releases/20261222052356-e3ffa96
+Bản đang chạy: 20261222120257-db9de0d
 Dung lượng: 146M	releases/20261222093455-5efae00
+Dung lượng: 146M	releases/20261222120257-db9de0d
 Dung lượng: 302M	shared
 Dung lượng: 30M	.
-Nhịp trong 10 phút qua: 8/10 (cần ít nhất 9).
-== Giải nén 20261222120257-db9de0d
+Nhịp trong 10 phút qua: 10/10 (cần ít nhất 9).
+== Giải nén 20261222131831-0d41938
 == Cập nhật .env (giữ APP_KEY cũ)
 == Sao lưu database (khi có migration mới, giữ 7 bản)
 Không có migration mới, không sao lưu
@@ -428,14 +428,14 @@ Không có migration mới, không sao lưu
 
    INFO  Caching framework bootstrap, configuration, and metadata.  
 
-  config ........................................................ 78.16ms DONE
-  events ......................................................... 4.95ms DONE
-  routes ........................................................ 95.49ms DONE
-  views ........................................................ 849.34ms DONE
-  blade-icons .................................................... 4.36ms DONE
-  filament ....................................................... 8.52ms DONE
+  config ....................................................... 108.46ms DONE
+  events ......................................................... 5.26ms DONE
+  routes ....................................................... 111.88ms DONE
+  views .......................................................... 1 giây DONE
+  blade-icons .................................................... 5.28ms DONE
+  filament ...................................................... 10.34ms DONE
 
-== Đổi current sang 20261222120257-db9de0d
+== Đổi current sang 20261222131831-0d41938
 
    INFO  Broadcasting queue restart signal.  
 
@@ -446,6 +446,6 @@ Cả thư mục nhà: 644M
 Database: 64.1M (125 bảng)
 Nội dung: 16064 thẻ, 510 chủ đề nhỏ, 216 bài ngữ pháp, 16479 câu bài tập, 935 động từ, 8466 file audio
 Sao lưu: 7 bản, 29.4 MB
-Xong: 20261222120257-db9de0d
-✔ Web đã chạy bản 20261222120257-db9de0d sau khoảng 0 giây
-✔ /up trả 200 (20261222120257-db9de0d)
+Xong: 20261222131831-0d41938
+✔ Web đã chạy bản 20261222131831-0d41938 sau khoảng 0 giây
+✔ /up trả 200 (20261222131831-0d41938)
