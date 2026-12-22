@@ -50,7 +50,8 @@ describe('thanh nhập', () => {
         act(() => screen.getByRole('textbox', { name: 'tìm' }).focus());
         expect(thanh()).not.toBeNull();
         await waitFor(() => expect(thanh()).toBeNull());
-        expect(document.documentElement.dataset.dangGo).toBeUndefined();
+        // Dấu trên <html> gỡ trong effect, có thể chậm hơn thanh một nhịp
+        await waitFor(() => expect(document.documentElement.dataset.dangGo).toBeUndefined());
     });
 
     it('phím chữ hoa gõ một chữ rồi tự tắt', () => {
