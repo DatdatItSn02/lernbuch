@@ -27,7 +27,7 @@ Làm theo **bốn chặng, mỗi chặng một lượt chat**, cuối chặng d�
 - Kho công khai: báo cáo ghi mã (`K03.S02.B04.Ü2.03`) và lý do, không chép nguyên bài dài.
 - Lên `main`, chạy `ghi` trên web thật: hỏi người dùng.
 
-## Chặng 1: soát bằng máy (không tốn token đọc)
+## ✅ Chặng 1: soát bằng máy (xong 22/12)
 
 Viết `tools/lernweb/soat_a1_a2.py <thư mục raw_v7> <thư mục ra>` (chạy `python3 -I`), in **số đếm và mã**, ghi `docs/bao-cao-a1-a2.md` phần 1 và `tools/lernweb/soat/may.json`:
 
@@ -86,4 +86,5 @@ Phạm vi: mọi chỗ của khoá học A1, A2 đang có phần tiếng Anh, sa
 
 ## Ghi chú khi làm
 
-(mỗi chặng ghi ngày, kết quả, chỗ làm khác)
+- **Chặng 1, 22/12 (Opus):** kết quả ở `docs/bao-cao-a1-a2.md` phần 1. CI php xanh; đếm trên bản sao database thật (run 50937387381). Làm khác: `app:soat-cap` nhận cấp bằng `--cap=A1 --cap=A2` (workflow `dien-tap` chỉ nhận tham số dạng `--`); không đếm audio (đang dùng giọng trình duyệt); thêm loại `cau_co_tieng_anh` cho chặng 4, `tu_kiem_lap_bai_tap`; script có test riêng `tools/lernweb/test_soat_a1_a2.py`. Lệnh `app:soat-cap` chưa lên `main` (đi cùng chặng 2).
+- Cho chặng 3: dịch cả 33 thẻ mẫu giới từ `lw-g-…` cấp A1, A2 (tổng 2.385 thẻ).
