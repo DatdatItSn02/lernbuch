@@ -1,30 +1,183 @@
 workflow: dien-tap  job: dien-tap  status: success
-commit: 351bea7acf885bda95f5110e210251b4a2e76208  ref: work/wortschatz-phrase  run: 50644305853
+commit: f0b1fa1e95f0021550dbcf35cd2843051f63c266  ref: work/a1-a2  run: 50937387381
 
 ✔ Bản thử nối lernbuch_staging, web thật nối database khác
 ✔ Migration xong trong 1 giây
-✔ Đạt với các gói đã chạy
-✔ app:nhap-lernweb-tat-ca --ghi --kiem --chi=tu-vung (5 giây)
-✔ Đạt với các gói đã chạy
-✔ app:nhap-lernweb-tat-ca --ghi --kiem --chi=tu-chu-de (3 giây)
-✔ Đạt với các gói đã chạy
-✔ app:nhap-lernweb-tat-ca --ghi --kiem --chi=cum-tu (3 giây)
-✔ Đạt với các gói đã chạy
-✔ app:nhap-lernweb-tat-ca --ghi --kiem --khong-doi --chi=cum-tu (4 giây)
-✔ Đạt với các gói đã chạy
-✔ app:nhap-lernweb-tat-ca --ghi --kiem --khong-doi --chi=tu-vung (3 giây)
-✔ Đạt với các gói đã chạy
-✔ app:nhap-lernweb-tat-ca --ghi --kiem --khong-doi --chi=tu-chu-de (2 giây)
-✔ /up: 200 (78 ms)
-✔ /: 200 (184 ms)
-✔ /app: 200 (35 ms)
-✔ /api/v1/chu-de: 200 (145 ms)
-✔ /api/v1/ngu-phap: 200 (33 ms)
-✔ /api/v1/bai-tap: 200 (43 ms)
-✔ Diễn tập đạt: 20261220153219-351bea7-thu
+✔ app:soat-cap --cap=A1 --cap=A2 (1 giây)
+✔ /up: 200 (84 ms)
+✔ /: 200 (191 ms)
+✔ /app: 200 (30 ms)
+✔ /api/v1/chu-de: 200 (133 ms)
+✔ /api/v1/ngu-phap: 200 (35 ms)
+✔ /api/v1/bai-tap: 200 (65 ms)
+✔ Diễn tập đạt: 20261222004150-f0b1fa1-thu
 
 ----- cuối log -----
-s (2.7.0): Extracting archive
+symfony/clock (v8.2.0)
+  - Downloading carbonphp/carbon-doctrine-types (3.2.1)
+  - Downloading nesbot/carbon (3.15.2)
+  - Downloading monolog/monolog (3.13.0)
+  - Downloading psr/http-factory (1.1.0)
+  - Downloading league/uri-interfaces (7.10.1)
+  - Downloading league/uri (7.10.1)
+  - Downloading league/mime-type-detection (1.17.0)
+  - Downloading league/flysystem-local (3.35.3)
+  - Downloading league/flysystem (3.36.0)
+  - Downloading nette/utils (v4.1.6)
+  - Downloading nette/schema (v1.4.0)
+  - Downloading dflydev/dot-access-data (v3.0.3)
+  - Downloading league/config (v1.2.0)
+  - Downloading league/commonmark (2.10.12)
+  - Downloading laravel/serializable-closure (v2.2.0)
+  - Downloading laravel/prompts (v0.3.29)
+  - Downloading guzzlehttp/uri-template (v2.0.1)
+  - Downloading symfony/polyfill-php82 (v1.43.0)
+  - Downloading guzzlehttp/psr7 (3.7.0)
+  - Downloading guzzlehttp/promises (3.2.0)
+  - Downloading psr/http-client (1.0.3)
+  - Downloading guzzlehttp/guzzle (8.8.1)
+  - Downloading fruitcake/php-cors (v1.4.0)
+  - Downloading dragonmantank/cron-expression (v3.6.1)
+  - Downloading doctrine/inflector (2.1.1)
+  - Downloading laravel/framework (v13.46.0)
+  - Downloading anourvalar/eloquent-serialize (1.3.12)
+  - Downloading blade-ui-kit/blade-icons (1.11.0)
+  - Downloading blade-ui-kit/blade-heroicons (2.7.0)
+  - Downloading chillerlan/php-settings-container (3.3.0)
+  - Downloading composer/pcre (3.4.0)
+  - Downloading composer/class-map-generator (1.9.0)
+  - Downloading danharrin/date-format-converter (v0.3.1)
+  - Downloading danharrin/livewire-rate-limiting (v2.3.0)
+  - Downloading dasprid/enum (1.0.7)
+  - Downloading paragonie/constant_time_encoding (v3.1.5)
+  - Downloading pragmarx/google2fa (v9.1.0)
+  - Downloading pragmarx/google2fa-qrcode (v4.0.0)
+  - Downloading symfony/html-sanitizer (v8.2.2)
+  - Downloading spatie/laravel-package-tools (1.93.3)
+  - Downloading spatie/invade (2.2.0)
+  - Downloading ryangjchandler/blade-capture-directive (v1.1.1)
+  - Downloading nette/php-generator (v4.2.5)
+  - Downloading livewire/livewire (v4.4.11)
+  - Downloading league/uri-components (7.10.1)
+  - Downloading kirschbaum-development/eloquent-power-joins (4.3.6)
+  - Downloading filament/support (v5.12.4)
+  - Downloading openspout/openspout (v4.33.0)
+  - Downloading league/csv (9.30.1)
+  - Downloading filament/actions (v5.12.4)
+  - Downloading filament/notifications (v5.12.4)
+  - Downloading filament/schemas (v5.12.4)
+  - Downloading filament/infolists (v5.12.4)
+  - Downloading spatie/shiki-php (2.4.0)
+  - Downloading scrivo/highlight.php (v9.18.1.10)
+  - Downloading ueberdosis/tiptap-php (2.2.1)
+  - Downloading filament/forms (v5.12.4)
+  - Downloading filament/widgets (v5.12.4)
+  - Downloading filament/query-builder (v5.12.4)
+  - Downloading filament/tables (v5.12.4)
+  - Downloading chillerlan/php-qrcode (5.0.5)
+  - Downloading filament/filament (v5.12.4)
+  - Downloading spomky-labs/pki-framework (1.6.4)
+  - Downloading spomky-labs/aes-key-wrap (v7.0.1)
+  - Downloading web-auth/cose-lib (4.9.0)
+  - Downloading symfony/serializer (v8.2.2)
+  - Downloading symfony/type-info (v8.2.1)
+  - Downloading symfony/property-info (v8.2.2)
+  - Downloading symfony/property-access (v8.2.2)
+  - Downloading symfony/polyfill-php81 (v1.38.1)
+  - Downloading spomky-labs/cbor-php (3.5.0)
+  - Downloading webmozart/assert (2.6.0)
+  - Downloading phpstan/phpdoc-parser (2.6.1)
+  - Downloading phpdocumentor/reflection-common (2.2.1)
+  - Downloading doctrine/deprecations (1.2.0)
+  - Downloading phpdocumentor/type-resolver (2.1.0)
+  - Downloading phpdocumentor/reflection-docblock (6.0.3)
+  - Downloading web-auth/webauthn-lib (5.3.18)
+  - Downloading laravel/passkeys (v0.3.0)
+  - Downloading bacon/bacon-qr-code (v3.1.1)
+  - Downloading laravel/fortify (v1.45.0)
+  - Downloading laravel/pennant (v1.28.0)
+  - Downloading laravel/sanctum (v4.5.0)
+  - Downloading nikic/php-parser (v5.9.0)
+  - Downloading psy/psysh (v0.12.24)
+  - Downloading laravel/tinker (v3.2.0)
+  - Downloading spatie/laravel-permission (8.5.0)
+  - Installing voku/portable-ascii (2.1.1): Extracting archive
+  - Installing symfony/polyfill-php80 (v1.43.0): Extracting archive
+  - Installing symfony/polyfill-mbstring (v1.44.1): Extracting archive
+  - Installing symfony/polyfill-ctype (v1.37.0): Extracting archive
+  - Installing phpoption/phpoption (1.10.0): Extracting archive
+  - Installing graham-campbell/result-type (v1.2.0): Extracting archive
+  - Installing vlucas/phpdotenv (v5.8.1): Extracting archive
+  - Installing symfony/css-selector (v8.2.1): Extracting archive
+  - Installing tijsverkoyen/css-to-inline-styles (v2.4.0): Extracting archive
+  - Installing symfony/var-dumper (v8.2.1): Extracting archive
+  - Installing symfony/uid (v8.2.1): Extracting archive
+  - Installing symfony/deprecation-contracts (v3.8.1): Extracting archive
+  - Installing symfony/routing (v8.2.2): Extracting archive
+  - Installing symfony/process (v8.2.2): Extracting archive
+  - Installing symfony/polyfill-php86 (v1.44.1): Extracting archive
+  - Installing symfony/polyfill-php85 (v1.44.0): Extracting archive
+  - Installing symfony/polyfill-php84 (v1.43.0): Extracting archive
+  - Installing symfony/polyfill-intl-normalizer (v1.43.0): Extracting archive
+  - Installing symfony/polyfill-intl-idn (v1.43.0): Extracting archive
+  - Installing symfony/mime (v8.2.2): Extracting archive
+  - Installing psr/container (2.0.2): Extracting archive
+  - Installing symfony/service-contracts (v3.8.1): Extracting archive
+  - Installing psr/event-dispatcher (1.0.0): Extracting archive
+  - Installing symfony/event-dispatcher-contracts (v3.8.1): Extracting archive
+  - Installing symfony/event-dispatcher (v8.2.1): Extracting archive
+  - Installing psr/log (3.0.2): Extracting archive
+  - Installing doctrine/lexer (3.0.3): Extracting archive
+  - Installing egulias/email-validator (4.0.5): Extracting archive
+  - Installing symfony/mailer (v8.2.2): Extracting archive
+  - Installing symfony/polyfill-deepclone (v1.44.1): Extracting archive
+  - Installing symfony/http-foundation (v8.2.2): Extracting archive
+  - Installing symfony/error-handler (v8.2.2): Extracting archive
+  - Installing symfony/http-kernel (v8.2.2): Extracting archive
+  - Installing symfony/finder (v8.2.2): Extracting archive
+  - Installing symfony/polyfill-intl-grapheme (v1.44.1): Extracting archive
+  - Installing symfony/string (v8.2.2): Extracting archive
+  - Installing symfony/console (v8.2.2): Extracting archive
+  - Installing ramsey/collection (2.1.1): Extracting archive
+  - Installing brick/math (1.0.0): Extracting archive
+  - Installing ramsey/uuid (4.10.0): Extracting archive
+  - Installing psr/simple-cache (3.0.0): Extracting archive
+  - Installing psr/http-message (2.0): Extracting archive
+  - Installing nunomaduro/termwind (v2.4.1): Extracting archive
+  - Installing symfony/translation-contracts (v3.8.1): Extracting archive
+  - Installing symfony/translation (v8.2.2): Extracting archive
+  - Installing symfony/polyfill-time (v1.42.0): Extracting archive
+  - Installing psr/clock (1.0.0): Extracting archive
+  - Installing symfony/clock (v8.2.0): Extracting archive
+  - Installing carbonphp/carbon-doctrine-types (3.2.1): Extracting archive
+  - Installing nesbot/carbon (3.15.2): Extracting archive
+  - Installing monolog/monolog (3.13.0): Extracting archive
+  - Installing psr/http-factory (1.1.0): Extracting archive
+  - Installing league/uri-interfaces (7.10.1): Extracting archive
+  - Installing league/uri (7.10.1): Extracting archive
+  - Installing league/mime-type-detection (1.17.0): Extracting archive
+  - Installing league/flysystem-local (3.35.3): Extracting archive
+  - Installing league/flysystem (3.36.0): Extracting archive
+  - Installing nette/utils (v4.1.6): Extracting archive
+  - Installing nette/schema (v1.4.0): Extracting archive
+  - Installing dflydev/dot-access-data (v3.0.3): Extracting archive
+  - Installing league/config (v1.2.0): Extracting archive
+  - Installing league/commonmark (2.10.12): Extracting archive
+  - Installing laravel/serializable-closure (v2.2.0): Extracting archive
+  - Installing laravel/prompts (v0.3.29): Extracting archive
+  - Installing guzzlehttp/uri-template (v2.0.1): Extracting archive
+  - Installing symfony/polyfill-php82 (v1.43.0): Extracting archive
+  - Installing guzzlehttp/psr7 (3.7.0): Extracting archive
+  - Installing guzzlehttp/promises (3.2.0): Extracting archive
+  - Installing psr/http-client (1.0.3): Extracting archive
+  - Installing guzzlehttp/guzzle (8.8.1): Extracting archive
+  - Installing fruitcake/php-cors (v1.4.0): Extracting archive
+  - Installing dragonmantank/cron-expression (v3.6.1): Extracting archive
+  - Installing doctrine/inflector (2.1.1): Extracting archive
+  - Installing laravel/framework (v13.46.0): Extracting archive
+  - Installing anourvalar/eloquent-serialize (1.3.12): Extracting archive
+  - Installing blade-ui-kit/blade-icons (1.11.0): Extracting archive
+  - Installing blade-ui-kit/blade-heroicons (2.7.0): Extracting archive
   - Installing chillerlan/php-settings-container (3.3.0): Extracting archive
   - Installing composer/pcre (3.4.0): Extracting archive
   - Installing composer/class-map-generator (1.9.0): Extracting archive
@@ -76,7 +229,7 @@ s (2.7.0): Extracting archive
   - Installing web-auth/webauthn-lib (5.3.18): Extracting archive
   - Installing laravel/passkeys (v0.3.0): Extracting archive
   - Installing bacon/bacon-qr-code (v3.1.1): Extracting archive
-  - Installing laravel/fortify (v1.44.0): Extracting archive
+  - Installing laravel/fortify (v1.45.0): Extracting archive
   - Installing laravel/pennant (v1.28.0): Extracting archive
   - Installing laravel/sanctum (v4.5.0): Extracting archive
   - Installing nikic/php-parser (v5.9.0): Extracting archive
@@ -173,7 +326,7 @@ Generating optimized autoload files
 85 packages you are using are looking for funding.
 Use the `composer fund` command to find out more!
 
-added 305 packages in 7s
+added 305 packages in 4s
 
 > build
 > vite build
@@ -182,7 +335,7 @@ added 305 packages in 7s
 transforming...
 
 /logo/dau.svg referenced in /logo/dau.svg didn't resolve at build time, it will remain unchanged to be resolved at runtime
-✓ 2421 modules transformed.
+✓ 2432 modules transformed.
 rendering chunks...
 computing gzip size...
 public/build/assets/wix-madefor-text-vietnamese-400-italic-_YBtF83J.woff2       4.02 kB
@@ -230,227 +383,78 @@ public/build/assets/be-vietnam-pro-latin-600-normal-BZDkUTrt.woff2             2
 public/build/assets/be-vietnam-pro-latin-700-normal-DlW1Zbsh.woff2             22.15 kB
 public/build/assets/be-vietnam-pro-latin-800-normal-BpHZASpI.woff2             22.32 kB
 public/build/assets/patrick-hand-latin-400-normal-B7HHA2Vw.woff2               23.94 kB
-public/build/manifest.json                                                     25.84 kB │ gzip:   2.21 kB
-public/build/assets/app-DYdydPNt.css                                           82.36 kB │ gzip:  14.77 kB
+public/build/manifest.json                                                     26.06 kB │ gzip:   2.26 kB
+public/build/assets/trang-chu-CY8OkV5F.css                                     17.55 kB │ gzip:   4.29 kB
+public/build/assets/app-BsatgjYh.css                                           89.98 kB │ gzip:  16.19 kB
 public/build/assets/theme-CQgohZUd.css                                        726.74 kB │ gzip:  73.76 kB
 public/build/assets/app-BvRk9kiK.js                                             0.00 kB │ gzip:   0.02 kB
-public/build/assets/BangDiemL-BBJ5p1gn.js                                       1.08 kB │ gzip:   0.48 kB
-public/build/assets/TroGiup-D7VOCQgA.js                                         1.20 kB │ gzip:   0.59 kB
-public/build/assets/chung-DNw_gKjl.js                                           1.22 kB │ gzip:   0.69 kB
-public/build/assets/TabHoiAi-D8LLa3sb.js                                        1.38 kB │ gzip:   0.65 kB
-public/build/assets/speech-CVZZ4lHA.js                                          1.95 kB │ gzip:   0.92 kB
-public/build/assets/NgheHieu-BH896e1n.js                                        1.98 kB │ gzip:   0.98 kB
-public/build/assets/BoDeNoi-BwXEI5kY.js                                         2.07 kB │ gzip:   1.00 kB
-public/build/assets/DocTheo-CeqiwJN6.js                                         2.20 kB │ gzip:   1.02 kB
-public/build/assets/YeuCau-CS58nVXE.js                                          2.85 kB │ gzip:   1.33 kB
-public/build/assets/NhomDocTheo-D2nqJlqN.js                                     3.25 kB │ gzip:   1.37 kB
-public/build/assets/LienHe-BoQOGvlC.js                                          3.56 kB │ gzip:   1.49 kB
-public/build/assets/XemBaiHocAi-kDRzEsyQ.js                                     4.49 kB │ gzip:   1.68 kB
-public/build/assets/CuocTroChuyen-DqjOzAl-.js                                   4.55 kB │ gzip:   1.69 kB
-public/build/assets/TuVungBaiNghe-trodr8wE.js                                   6.01 kB │ gzip:   2.14 kB
-public/build/assets/LoiThoai-BfthlnbQ.js                                        6.64 kB │ gzip:   2.46 kB
-public/build/assets/BoDeNoiChiTiet-C1R4Q4Pk.js                                  8.80 kB │ gzip:   2.76 kB
-public/build/assets/HoiAi-BDSO4bS7.js                                           9.77 kB │ gzip:   3.24 kB
-public/build/assets/BaiViet-C7NHIY8L.js                                        21.14 kB │ gzip:   5.62 kB
-public/build/assets/BaiNoi-CFjKQSI3.js                                         21.67 kB │ gzip:   5.53 kB
-public/build/assets/en-ZhP_v0Xv.js                                             70.50 kB │ gzip:  25.27 kB
-public/build/assets/Goi-DH6cGshX.js                                           142.57 kB │ gzip:  50.52 kB
-public/build/assets/main-BtSQ8X1I.js                                          752.85 kB │ gzip: 206.51 kB
+public/build/assets/BangDiemL-7tThGXaV.js                                       1.08 kB │ gzip:   0.48 kB
+public/build/assets/TroGiup-yjqOlDPj.js                                         1.20 kB │ gzip:   0.59 kB
+public/build/assets/chung-DhfvIVn-.js                                           1.22 kB │ gzip:   0.69 kB
+public/build/assets/TabHoiAi-CyFlhNwP.js                                        1.38 kB │ gzip:   0.65 kB
+public/build/assets/speech-CR_D-a8i.js                                          1.95 kB │ gzip:   0.92 kB
+public/build/assets/NgheHieu-CeO0npov.js                                        1.98 kB │ gzip:   0.98 kB
+public/build/assets/BoDeNoi-D_IgantY.js                                         2.07 kB │ gzip:   1.00 kB
+public/build/assets/DocTheo-CPQwfV58.js                                         2.20 kB │ gzip:   1.02 kB
+public/build/assets/YeuCau-B4Jhi9g6.js                                          2.85 kB │ gzip:   1.33 kB
+public/build/assets/trang-chu-EHEuifH6.js                                       3.24 kB │ gzip:   1.42 kB
+public/build/assets/NhomDocTheo-BSeBWEHr.js                                     3.26 kB │ gzip:   1.37 kB
+public/build/assets/LienHe-D7wJDPZE.js                                          3.56 kB │ gzip:   1.49 kB
+public/build/assets/XemBaiHocAi-Cfe2A1tR.js                                     4.49 kB │ gzip:   1.67 kB
+public/build/assets/CuocTroChuyen-CVwlQIYf.js                                   4.55 kB │ gzip:   1.69 kB
+public/build/assets/TuVungBaiNghe-2aV4OND8.js                                   6.01 kB │ gzip:   2.14 kB
+public/build/assets/LoiThoai-VEV5t4yc.js                                        6.64 kB │ gzip:   2.46 kB
+public/build/assets/BoDeNoiChiTiet-BNFHLmem.js                                  8.80 kB │ gzip:   2.76 kB
+public/build/assets/HoiAi-B4_LsNn5.js                                           9.77 kB │ gzip:   3.21 kB
+public/build/assets/BaiViet-DfttujGc.js                                        21.14 kB │ gzip:   5.61 kB
+public/build/assets/BaiNoi-Bda2Kfqg.js                                         21.68 kB │ gzip:   5.53 kB
+public/build/assets/en-PV8io7UL.js                                             72.93 kB │ gzip:  26.07 kB
+public/build/assets/Goi-Dqn9SpV1.js                                           149.33 kB │ gzip:  52.92 kB
+public/build/assets/main-CET9Q_wo.js                                          783.26 kB │ gzip: 213.76 kB
 
 [33m[plugin builtin:vite-reporter] 
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 1.45s[39m
--rw-r--r-- 1 runner runner 24M Dec 20 15:32 /tmp/20261220153219-351bea7-thu.tgz
-== Diễn tập 20261220153219-351bea7-thu (nhánh work/wortschatz-phrase); web thật đang chạy 20261219235710-c525423
-== 1. Giải nén 20261220153219-351bea7-thu vào bản diễn tập
+[32m✓ built in 1.02s[39m
+-rw-r--r-- 1 runner runner 34M Dec 22 00:41 /tmp/20261222004150-f0b1fa1-thu.tgz
+== Diễn tập 20261222004150-f0b1fa1-thu (nhánh work/a1-a2); web thật đang chạy 20261221211551-e60b5c5
+== 1. Giải nén 20261222004150-f0b1fa1-thu vào bản diễn tập
 == 2. Chốt: bản thử phải nối lernbuch_staging, khác database của web thật
 ✔ Bản thử nối lernbuch_staging, web thật nối database khác
 == 3. Sao lưu database thật (bản đang chạy chỉ đọc, không ghi gì vào nó)
-Đã sao lưu ra goc.sql.gz (4.1 MB)
+Đã sao lưu ra goc.sql.gz (6.2 MB)
 == 4. Nạp bản sao vào lernbuch_staging
 
    INFO  Dropped all tables successfully.  
 
-Đã nạp goc.sql.gz (4.1 MB nén) trong 3.5 giây
+Đã nạp goc.sql.gz (6.2 MB nén) trong 4.9 giây
 == 5. Migration
 
-  Migration name .............................................. Batch / Status  
-  2027_06_29_000001_dong_tu_vi_du .................................... Pending  
+   INFO  No pending migrations.  
 
 
-   INFO  Running migrations.  
-
-  2027_06_29_000001_dong_tu_vi_du ............................... 14.19ms DONE
+   INFO  Nothing to migrate.  
 
 ✔ Migration xong trong 1 giây
 == 6. Lệnh
-Thư mục gốc: /home/lernbuch/lernbuch/shared/lernweb
-
-== tu-vung ==
-Gói tu-vung: /home/lernbuch/lernbuch/shared/lernweb/lo-trinh/raw_v7
-Bản ghi đọc được: 8.495, chủ đề nhỏ: 264
-  theo cấp: A1 1.208 · A2 1.144 · B1 1.294 · B2 1.531 · C1 1.679 · C2 1.639
-  khác: vi_du 9.037 · co_ipa 4.829 · co_ghi_chu 2.380 · so_nhieu full_form 3.967 · so_nhieu normally_singular 1.283 · so_nhieu plural_entry 103
-Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
-Nguồn: wiktionary-de (đã có, quyền dùng allowed)
-Nguồn: Dữ liệu: wortschatz V6 6.3.1
-Đã ghi vào database:
-  Chủ đề: cấp: mới 0, sửa 0, giữ nguyên 6
-  Chủ đề: chương, gói từ thêm: mới 0, sửa 0, giữ nguyên 78
-  Chủ đề: bài: mới 0, sửa 0, giữ nguyên 264
-  Thẻ: mới 0, sửa 8.495, giữ nguyên 0
-
-== Tóm tắt ==
-+---------+---------+-----+----------+-----+------+-----+------+
-| Gói     | Kết quả | Lỗi | Cảnh báo | Tạo | Sửa  | Giữ | Nháp |
-+---------+---------+-----+----------+-----+------+-----+------+
-| tu-vung | xong    | 0   | 0        | 0   | 8495 | 348 |      |
-+---------+---------+-----+----------+-----+------+-----+------+
-✔ Đạt với các gói đã chạy
-✔ app:nhap-lernweb-tat-ca --ghi --kiem --chi=tu-vung (5 giây)
-Thư mục gốc: /home/lernbuch/lernbuch/shared/lernweb
-
-== tu-chu-de ==
-Gói tu-chu-de: /home/lernbuch/lernbuch/shared/lernweb/lo-trinh/raw_v7/wortschatz
-Đọc được: doc 6.509 · loai expression 303 · vi_du 6.828 · co_ipa 2.219 · co_domain 3.224 · loai formula 5 · loai noun_or_nominal_phrase 5.210 · bo_trung 21 · loai adjective 151 · loai adverb 7 · loai noun 63 · loai numeral 47 · loai verb 240 · loai verb_phrase 264 · loai combining_form 3 · loai proper_noun 191 · loai nominalized_adjective 2 · loai determiner_or_pronoun 2 · the 6.488 · chu_de_vua 24 · chu_de_nho 195
-Nguồn: lernweb-wortschatz (vừa tạo, quyền dùng allowed)
-Nguồn: wiktionary-de (đã có, quyền dùng allowed)
-Nguồn: Dữ liệu: wortschatz V6 6.3.1
-Đã ghi vào database:
-  Chủ đề: cấp: mới 1, sửa 0, giữ nguyên 0
-  Chủ đề: chương, gói từ thêm: mới 24, sửa 0, giữ nguyên 0
-  Chủ đề: bài: mới 195, sửa 0, giữ nguyên 0
-  Thẻ: mới 6.488, sửa 0, giữ nguyên 0
-
-== Tóm tắt ==
-+-----------+---------+-----+----------+------+-----+-----+------+
-| Gói       | Kết quả | Lỗi | Cảnh báo | Tạo  | Sửa | Giữ | Nháp |
-+-----------+---------+-----+----------+------+-----+-----+------+
-| tu-chu-de | xong    | 0   | 0        | 6708 | 0   | 0   |      |
-+-----------+---------+-----+----------+------+-----+-----+------+
-✔ Đạt với các gói đã chạy
-✔ app:nhap-lernweb-tat-ca --ghi --kiem --chi=tu-chu-de (3 giây)
-Thư mục gốc: /home/lernbuch/lernbuch/shared/lernweb
-
-== cum-tu ==
-Gói cum-tu: /home/lernbuch/lernbuch/shared/lernweb/lo-trinh/raw_v7/phrase/lernweb_de_en.json
-Đọc được: cau 856 · kind phrase 774 · kind qa 52 · kind pattern 30 · chu_de_cau 41 · mau 225 · mau verb 181 · mau adjective 33 · mau noun 11 · chu_de_mau 10 · dong_tu 935 · dong_tu cap A1 276 · dong_tu_tach 289 · dong_tu_bat_quy_tac 341 · dong_tu_sein 118 · dong_tu_co_ghi_chu 557 · dong_tu_noi_the 613 · dong_tu_chua_noi_the 322 · dong_tu cap A2 353 · dong_tu cap B1 181 · dong_tu cap B2 121 · dong_tu cap C1 4 · the_nhan_mau 121 · mau_khong_noi_the 109 · dong_tu_bo_sung 0 · dong_tu_da_xoa 0
-Nguồn: lernweb-phrasen (vừa tạo, quyền dùng allowed)
-Nguồn: Dữ liệu: phrase 2.2.1
-Đã ghi vào database:
-  Chủ đề câu: nhóm: mới 1, sửa 0, giữ nguyên 0
-  Chủ đề câu: vừa: mới 3, sửa 0, giữ nguyên 0
-  Chủ đề câu: nhỏ: mới 41, sửa 0, giữ nguyên 0
-  Thẻ câu giao tiếp: mới 856, sửa 0, giữ nguyên 0
-  Chủ đề mẫu: nhóm: mới 1, sửa 0, giữ nguyên 0
-  Chủ đề mẫu: loại từ: mới 3, sửa 0, giữ nguyên 0
-  Chủ đề mẫu: cấp: mới 10, sửa 0, giữ nguyên 0
-  Thẻ mẫu giới từ: mới 225, sửa 0, giữ nguyên 0
-  Động từ: mới 935, sửa 0, giữ nguyên 0
-  Thẻ từ nhận mẫu giới từ: mới 0, sửa 35, giữ nguyên 86
-
-== Tóm tắt ==
-+--------+---------+-----+----------+------+-----+-----+------+
-| Gói    | Kết quả | Lỗi | Cảnh báo | Tạo  | Sửa | Giữ | Nháp |
-+--------+---------+-----+----------+------+-----+-----+------+
-| cum-tu | xong    | 0   | 0        | 2075 | 35  | 86  |      |
-+--------+---------+-----+----------+------+-----+-----+------+
-✔ Đạt với các gói đã chạy
-✔ app:nhap-lernweb-tat-ca --ghi --kiem --chi=cum-tu (3 giây)
-Thư mục gốc: /home/lernbuch/lernbuch/shared/lernweb
-
-== cum-tu ==
-Gói cum-tu: /home/lernbuch/lernbuch/shared/lernweb/lo-trinh/raw_v7/phrase/lernweb_de_en.json
-Đọc được: cau 856 · kind phrase 774 · kind qa 52 · kind pattern 30 · chu_de_cau 41 · mau 225 · mau verb 181 · mau adjective 33 · mau noun 11 · chu_de_mau 10 · dong_tu 935 · dong_tu cap A1 276 · dong_tu_tach 289 · dong_tu_bat_quy_tac 341 · dong_tu_sein 118 · dong_tu_co_ghi_chu 557 · dong_tu_noi_the 613 · dong_tu_chua_noi_the 322 · dong_tu cap A2 353 · dong_tu cap B1 181 · dong_tu cap B2 121 · dong_tu cap C1 4 · the_nhan_mau 121 · mau_khong_noi_the 109 · dong_tu_bo_sung 0 · dong_tu_da_xoa 0
-Nguồn: lernweb-phrasen (đã có, quyền dùng allowed)
-Nguồn: Dữ liệu: phrase 2.2.1
-Đã ghi vào database:
-  Chủ đề câu: nhóm: mới 0, sửa 0, giữ nguyên 1
-  Chủ đề câu: vừa: mới 0, sửa 0, giữ nguyên 3
-  Chủ đề câu: nhỏ: mới 0, sửa 0, giữ nguyên 41
-  Thẻ câu giao tiếp: mới 0, sửa 0, giữ nguyên 856
-  Chủ đề mẫu: nhóm: mới 0, sửa 0, giữ nguyên 1
-  Chủ đề mẫu: loại từ: mới 0, sửa 0, giữ nguyên 3
-  Chủ đề mẫu: cấp: mới 0, sửa 0, giữ nguyên 10
-  Thẻ mẫu giới từ: mới 0, sửa 0, giữ nguyên 225
-  Động từ: mới 0, sửa 0, giữ nguyên 935
-  Thẻ từ nhận mẫu giới từ: mới 0, sửa 0, giữ nguyên 121
-
-== Tóm tắt ==
-+--------+---------+-----+----------+-----+-----+------+------+
-| Gói    | Kết quả | Lỗi | Cảnh báo | Tạo | Sửa | Giữ  | Nháp |
-+--------+---------+-----+----------+-----+-----+------+------+
-| cum-tu | xong    | 0   | 0        | 0   | 0   | 2196 |      |
-+--------+---------+-----+----------+-----+-----+------+------+
-✔ Đạt với các gói đã chạy
-✔ app:nhap-lernweb-tat-ca --ghi --kiem --khong-doi --chi=cum-tu (4 giây)
-Thư mục gốc: /home/lernbuch/lernbuch/shared/lernweb
-
-== tu-vung ==
-Gói tu-vung: /home/lernbuch/lernbuch/shared/lernweb/lo-trinh/raw_v7
-Bản ghi đọc được: 8.495, chủ đề nhỏ: 264
-  theo cấp: A1 1.208 · A2 1.144 · B1 1.294 · B2 1.531 · C1 1.679 · C2 1.639
-  khác: vi_du 9.037 · co_ipa 4.829 · co_ghi_chu 2.380 · so_nhieu full_form 3.967 · so_nhieu normally_singular 1.283 · so_nhieu plural_entry 103
-Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
-Nguồn: wiktionary-de (đã có, quyền dùng allowed)
-Nguồn: Dữ liệu: wortschatz V6 6.3.1
-Đã ghi vào database:
-  Chủ đề: cấp: mới 0, sửa 0, giữ nguyên 6
-  Chủ đề: chương, gói từ thêm: mới 0, sửa 0, giữ nguyên 78
-  Chủ đề: bài: mới 0, sửa 0, giữ nguyên 264
-  Thẻ: mới 0, sửa 0, giữ nguyên 8.495
-
-== Tóm tắt ==
-+---------+---------+-----+----------+-----+-----+------+------+
-| Gói     | Kết quả | Lỗi | Cảnh báo | Tạo | Sửa | Giữ  | Nháp |
-+---------+---------+-----+----------+-----+-----+------+------+
-| tu-vung | xong    | 0   | 0        | 0   | 0   | 8843 |      |
-+---------+---------+-----+----------+-----+-----+------+------+
-✔ Đạt với các gói đã chạy
-✔ app:nhap-lernweb-tat-ca --ghi --kiem --khong-doi --chi=tu-vung (3 giây)
-Thư mục gốc: /home/lernbuch/lernbuch/shared/lernweb
-
-== tu-chu-de ==
-Gói tu-chu-de: /home/lernbuch/lernbuch/shared/lernweb/lo-trinh/raw_v7/wortschatz
-Đọc được: doc 6.509 · loai expression 303 · vi_du 6.828 · co_ipa 2.219 · co_domain 3.224 · loai formula 5 · loai noun_or_nominal_phrase 5.210 · bo_trung 21 · loai adjective 151 · loai adverb 7 · loai noun 63 · loai numeral 47 · loai verb 240 · loai verb_phrase 264 · loai combining_form 3 · loai proper_noun 191 · loai nominalized_adjective 2 · loai determiner_or_pronoun 2 · the 6.488 · chu_de_vua 24 · chu_de_nho 195
-Nguồn: lernweb-wortschatz (đã có, quyền dùng allowed)
-Nguồn: wiktionary-de (đã có, quyền dùng allowed)
-Nguồn: Dữ liệu: wortschatz V6 6.3.1
-Đã ghi vào database:
-  Chủ đề: cấp: mới 0, sửa 0, giữ nguyên 1
-  Chủ đề: chương, gói từ thêm: mới 0, sửa 0, giữ nguyên 24
-  Chủ đề: bài: mới 0, sửa 0, giữ nguyên 195
-  Thẻ: mới 0, sửa 0, giữ nguyên 6.488
-
-== Tóm tắt ==
-+-----------+---------+-----+----------+-----+-----+------+------+
-| Gói       | Kết quả | Lỗi | Cảnh báo | Tạo | Sửa | Giữ  | Nháp |
-+-----------+---------+-----+----------+-----+-----+------+------+
-| tu-chu-de | xong    | 0   | 0        | 0   | 0   | 6708 |      |
-+-----------+---------+-----+----------+-----+-----+------+------+
-✔ Đạt với các gói đã chạy
-✔ app:nhap-lernweb-tat-ca --ghi --kiem --khong-doi --chi=tu-chu-de (2 giây)
+== A1
+  Thẻ từ: tong 1.217 · nghia_vi 0 · nghia_en 1.217 · co_vi_du 1.217 · vi_du_vi 0 · vi_du_en 1.217 · danh_tu 619 · co_anh 260 · danh_tu_chua_anh 359
+  Khoá học: chuong 12 · chuong_ten_vi 0 · phan 96 · khoi 276 · bo 120 · cau 1.524 · khoi_bo_trong không · khoi_khong_noi_dung không · mo_cho_free không
+== A2
+  Thẻ từ: tong 1.168 · nghia_vi 0 · nghia_en 1.168 · co_vi_du 1.168 · vi_du_vi 0 · vi_du_en 1.168 · danh_tu 604 · co_anh 0 · danh_tu_chua_anh 604
+  Khoá học: chuong 12 · chuong_ten_vi 0 · phan 97 · khoi 276 · bo 120 · cau 1.923 · khoi_bo_trong không · khoi_khong_noi_dung không · mo_cho_free không
+✔ app:soat-cap --cap=A1 --cap=A2 (1 giây)
 == 7. Đếm bảng sau, gọi thử trang
-Bảng đổi số dòng (trước → sau):
-  audit_logs: 44 → 50
-  card_examples: 8495 → 17171
-  card_translations: 8495 → 16064
-  cards: 8495 → 16064
-  content_sources: 15 → 17
-  migrations: 49 → 50
-  topics: 348 → 627
-  verbs: 0 → 935
-  word_forms: 8495 → 16064
-✔ /up: 200 (78 ms)
-✔ /: 200 (184 ms)
-✔ /app: 200 (35 ms)
-✔ /api/v1/chu-de: 200 (145 ms)
-✔ /api/v1/ngu-phap: 200 (33 ms)
-✔ /api/v1/bai-tap: 200 (43 ms)
+Không bảng nào đổi số dòng (125 bảng)
+✔ /up: 200 (84 ms)
+✔ /: 200 (191 ms)
+✔ /app: 200 (30 ms)
+✔ /api/v1/chu-de: 200 (133 ms)
+✔ /api/v1/ngu-phap: 200 (35 ms)
+✔ /api/v1/bai-tap: 200 (65 ms)
 == 8. Dung lượng database thử
-Database: 51.2M (125 bảng)
-✔ Diễn tập đạt: 20261220153219-351bea7-thu
+Database: 62.1M (125 bảng)
+✔ Diễn tập đạt: 20261222004150-f0b1fa1-thu
 Sau diễn tập: /up của web thật trả 200
