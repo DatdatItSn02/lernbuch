@@ -32,6 +32,9 @@ export function coDauTiengViet(chu: string): boolean {
     return /đ|[\u0300-\u0304\u0306\u0309\u031B\u0323]/i.test(conLai);
 }
 
+/** Máy chạm: con trỏ chính là ngón tay (điện thoại, iPad). */
+export const mayCham = () => typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+
 export type OGo = HTMLInputElement | HTMLTextAreaElement;
 
 /** Thuộc tính của mọi ô gõ tiếng Đức; data-go-duc là dấu để thanh nhập (components/ThanhNhap.tsx) nhận ra ô. */

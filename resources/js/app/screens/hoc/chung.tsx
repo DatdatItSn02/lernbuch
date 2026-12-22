@@ -462,7 +462,10 @@ export function useLucHien() {
 export function useTieuDiemTiep(daTraLoi: boolean) {
     const nut = useRef<HTMLButtonElement>(null);
     useEffect(() => {
-        if (daTraLoi) nut.current?.focus();
+        if (!daTraLoi) return;
+        // Đợt 18a: nút đáy đang ẩn vì thanh nhập còn hiện thì không nhận được tiêu điểm; mở lại trước
+        delete document.documentElement.dataset.dangGo;
+        nut.current?.focus();
     }, [daTraLoi]);
     return nut;
 }

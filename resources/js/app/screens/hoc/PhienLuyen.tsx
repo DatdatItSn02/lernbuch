@@ -442,7 +442,7 @@ function CauGo({ muc, langs, onCham, onTiep }: CauProps<Extract<MucMot, { kieu: 
         oGo.current?.focus();
     }, []);
 
-    useNutNhap(kq ? { nhan: t('luyen.tiep'), onClick: () => onTiep(kq.diem) } : { nhan: t('luyen.kiemTra'), onClick: () => kiem(false) });
+    useNutNhap(kq ? null : { nhan: t('luyen.kiemTra'), onClick: () => kiem(false) });
 
     return (
         <>

@@ -22,7 +22,7 @@ import { createPortal } from 'react-dom';
 import { CanhBai, NUT_TREN_CANH } from '../../components/CanhBai';
 import { MotManh } from '../../components/SuaTungChu';
 import { DuoiO } from '../../components/ThanhNhap';
-import { O_GO_DUC, useNutNhap } from '../../lib/banPhim';
+import { mayCham, O_GO_DUC, useNutNhap } from '../../lib/banPhim';
 import { cham as soTungChu, type Manh } from '../../lib/chepChinhTa';
 import { NutBaoLoi } from '../../components/NutBaoLoi';
 import type { LoaiMuc } from '../../lib/hoTro';
@@ -1042,7 +1042,8 @@ export function PhieuBai({
     }, [cham, diem]);
 
     useEffect(() => {
-        oNhap.current.find(Boolean)?.focus();
+        // Máy chạm: tiêu điểm đặt sẵn không mở bàn phím mà chỉ che nút Chấm; để người dùng tự chạm vào ô
+        if (!mayCham()) oNhap.current.find(Boolean)?.focus();
     }, []);
 
     const dung = diem ? cau.filter((c) => diem[c.khoa] === 2) : [];

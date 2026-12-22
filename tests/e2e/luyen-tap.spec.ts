@@ -227,7 +227,7 @@ test('Chia động từ và Điền câu: xem đáp án, câu quay lại, tổng
         }
         for (let i = 0; i < so; i++) {
             await expect(page.getByText('Ôn lại')).toBeVisible();
-            const de = (await page.locator('main p[lang="de"]').first().textContent()) ?? '';
+            const de = (await page.locator('[data-canh-chu] p[lang="de"]').first().textContent()) ?? '';
             // Câu quay lại theo đúng thứ tự đã sai
             await o.fill(dapAn[i]);
             await o.press('Enter');

@@ -163,7 +163,7 @@ Bản mẫu màn 4.
 - **18a (22/12):**
   - Thanh nhập là **một thanh cho cả app** (`ThanhNhap` gắn ở `AppRoutes`), nhận mọi ô có `data-go-duc` (rải `{...O_GO_DUC}` của `lib/banPhim.ts` vào ô, không làm `OGoDuc.tsx` riêng). Màn khai nút chính bằng `useNutNhap({ nhan, onClick, disabled })`; không khai thì thanh tự là "Ô tiếp" hoặc "Xong". Ô mới ở đợt sau: rải `O_GO_DUC`, đặt `<DuoiO>` dưới ô (ngoài `<label>`).
   - Nút đáy của màn và thanh điều hướng gắn `data-an-khi-go`: ẩn trong lúc thanh hiện.
-  - Sau khi chấm bài tập: tiêu điểm sang nút "Tiếp" nên bàn phím đóng, dải kết quả nằm ở đáy màn (không nằm trên bàn phím như mục 3.1). Chép chính tả và chế độ Gõ giữ bàn phím, thanh đổi nút thành "Câu tiếp" / "Tiếp".
+  - Sau khi chấm ở bài tập và chế độ Gõ: tiêu điểm sang nút "Tiếp" nên bàn phím đóng, dải kết quả nằm ở đáy màn (không nằm trên bàn phím như mục 3.1). Chép chính tả giữ bàn phím, thanh đổi nút thành "Câu tiếp".
   - `coDauTiengViet` bỏ qua `é` (Café là từ tiếng Đức A1), nên chữ chỉ có `é` không bị nhắc.
   - `CanhBai` (ảnh trên, chữ dưới ảnh) dùng ở `ChayBai` và bước Bài tập của trình học; đề bài vẽ vào cảnh bằng portal nên ảnh không dựng lại khi sang câu. Các màn khác lấy cảnh ở đợt của chúng.
   - Ô số chỉ hiện khi đề toàn chữ số (3 đến 12) và đáp án có đúng bằng ấy từ (đọc từng số); không thì đề hiện như thường.

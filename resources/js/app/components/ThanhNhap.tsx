@@ -2,7 +2,7 @@
 // trên bàn phím của máy chạm: phím ä ö ü ß, phím chữ hoa và nút chính của bước. Một thanh cho cả app, nhận mọi ô có data-go-duc.
 import { ArrowBigUp } from 'lucide-react';
 import { useEffect, useState, useSyncExternalStore, type RefObject, type SyntheticEvent } from 'react';
-import { chenVaoO, coDauTiengViet, khoNut, useBanPhim, type NutNhap, type OGo } from '../lib/banPhim';
+import { chenVaoO, coDauTiengViet, khoNut, mayCham, useBanPhim, type NutNhap, type OGo } from '../lib/banPhim';
 import { t } from '../i18n';
 
 const KY_TU = ['ä', 'ö', 'ü', 'ß'] as const;
@@ -74,7 +74,6 @@ export function DuoiO({ oRef, oId, giaTri, khoa = false }: { oRef?: RefObject<OG
 }
 
 const laOGo = (x: EventTarget | null): x is OGo => (x instanceof HTMLInputElement || x instanceof HTMLTextAreaElement) && x.dataset.goDuc !== undefined;
-const mayCham = () => typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
 
 /** Ô gõ kế tiếp trên màn (phiếu bài, câu hỏi bài đọc, biểu mẫu). */
 function oKe(o: OGo): OGo | null {
