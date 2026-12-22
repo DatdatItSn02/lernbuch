@@ -2071,7 +2071,7 @@ dat	pest	-	tests/Feature/PhuDeSupadataTest.php	mã trạng thái thành trạng 
 dat	pest	-	tests/Feature/PhuDeSupadataTest.php	thân quá 2 MB là lỗi
 dat	pest	-	tests/Feature/PhuDeSupadataTest.php	khoá không vào log; log chỉ có mã trạng thái và mã video
 dat	pest	-	tests/Feature/PhuDeSupadataTest.php	chọn nguồn: giả khi SUB_DRIVER=fake; không có khoá thì không có nguồn; có khoá thì Supadata; production không dùng bộ giả
-hong	pest	-	tests/Feature/PushTest.php	khoá: lần đầu sinh, lần sau trả đúng khoá đó; lưu mã hoá; dòng hỏng thì sinh lại
+dat	pest	-	tests/Feature/PushTest.php	khoá: lần đầu sinh, lần sau trả đúng khoá đó; lưu mã hoá; dòng hỏng thì sinh lại
 dat	pest	-	tests/Feature/PushTest.php	gửi: POST thân rỗng, TTL, Urgency, Authorization vapid có JWT xác minh được với aud đúng gốc; 201 là ok
 dat	pest	-	tests/Feature/PushTest.php	JWT dùng lại trong một giờ cho cùng dịch vụ
 dat	pest	-	tests/Feature/PushTest.php	404, 410, 403: xoá đăng ký, trả het; 500, 429: trả loi, giữ đăng ký with data set "(404, 'het', false)"
