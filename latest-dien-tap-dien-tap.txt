@@ -1,47 +1,21 @@
-workflow: dien-tap  job: dien-tap  status: success
-commit: f0b1fa1e95f0021550dbcf35cd2843051f63c266  ref: work/a1-a2  run: 50937387381
+workflow: dien-tap  job: dien-tap  status: failure
+commit: aa7eabc61f0db90188634fd73ac75386365d81b9  ref: work/a1-a2  run: 50951220538
 
 ✔ Bản thử nối lernbuch_staging, web thật nối database khác
-✔ Migration xong trong 1 giây
-✔ app:soat-cap --cap=A1 --cap=A2 (1 giây)
-✔ /up: 200 (84 ms)
-✔ /: 200 (191 ms)
-✔ /app: 200 (30 ms)
-✔ /api/v1/chu-de: 200 (133 ms)
-✔ /api/v1/ngu-phap: 200 (35 ms)
-✔ /api/v1/bai-tap: 200 (65 ms)
-✔ Diễn tập đạt: 20261222004150-f0b1fa1-thu
+✔ Migration xong trong 2 giây
+✔ Đạt với các gói đã chạy
+✔ app:nhap-lernweb-tat-ca --ghi --kiem --chi=khoa-hoc (4 giây)
+✘ app:nhap-lernweb-tat-ca --ghi --kiem --chi=nghe hỏng; bỏ các lệnh sau
+✔ /up: 200 (144 ms)
+✔ /: 200 (309 ms)
+✔ /app: 200 (64 ms)
+✔ /api/v1/chu-de: 200 (173 ms)
+✔ /api/v1/ngu-phap: 200 (34 ms)
+✔ /api/v1/bai-tap: 200 (47 ms)
+✘ Diễn tập không đạt: 20261222020948-aa7eabc-thu
 
 ----- cuối log -----
-symfony/clock (v8.2.0)
-  - Downloading carbonphp/carbon-doctrine-types (3.2.1)
-  - Downloading nesbot/carbon (3.15.2)
-  - Downloading monolog/monolog (3.13.0)
-  - Downloading psr/http-factory (1.1.0)
-  - Downloading league/uri-interfaces (7.10.1)
-  - Downloading league/uri (7.10.1)
-  - Downloading league/mime-type-detection (1.17.0)
-  - Downloading league/flysystem-local (3.35.3)
-  - Downloading league/flysystem (3.36.0)
-  - Downloading nette/utils (v4.1.6)
-  - Downloading nette/schema (v1.4.0)
-  - Downloading dflydev/dot-access-data (v3.0.3)
-  - Downloading league/config (v1.2.0)
-  - Downloading league/commonmark (2.10.12)
-  - Downloading laravel/serializable-closure (v2.2.0)
-  - Downloading laravel/prompts (v0.3.29)
-  - Downloading guzzlehttp/uri-template (v2.0.1)
-  - Downloading symfony/polyfill-php82 (v1.43.0)
-  - Downloading guzzlehttp/psr7 (3.7.0)
-  - Downloading guzzlehttp/promises (3.2.0)
-  - Downloading psr/http-client (1.0.3)
-  - Downloading guzzlehttp/guzzle (8.8.1)
-  - Downloading fruitcake/php-cors (v1.4.0)
-  - Downloading dragonmantank/cron-expression (v3.6.1)
-  - Downloading doctrine/inflector (2.1.1)
-  - Downloading laravel/framework (v13.46.0)
-  - Downloading anourvalar/eloquent-serialize (1.3.12)
-  - Downloading blade-ui-kit/blade-icons (1.11.0)
+ing blade-ui-kit/blade-icons (1.11.0)
   - Downloading blade-ui-kit/blade-heroicons (2.7.0)
   - Downloading chillerlan/php-settings-container (3.3.0)
   - Downloading composer/pcre (3.4.0)
@@ -326,7 +300,7 @@ Generating optimized autoload files
 85 packages you are using are looking for funding.
 Use the `composer fund` command to find out more!
 
-added 305 packages in 4s
+added 305 packages in 6s
 
 > build
 > vite build
@@ -417,10 +391,10 @@ public/build/assets/main-CET9Q_wo.js                                          78
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 1.02s[39m
--rw-r--r-- 1 runner runner 34M Dec 22 00:41 /tmp/20261222004150-f0b1fa1-thu.tgz
-== Diễn tập 20261222004150-f0b1fa1-thu (nhánh work/a1-a2); web thật đang chạy 20261221211551-e60b5c5
-== 1. Giải nén 20261222004150-f0b1fa1-thu vào bản diễn tập
+[32m✓ built in 1.71s[39m
+-rw-r--r-- 1 runner runner 34M Dec 22 02:09 /tmp/20261222020948-aa7eabc-thu.tgz
+== Diễn tập 20261222020948-aa7eabc-thu (nhánh work/a1-a2); web thật đang chạy 20261221211551-e60b5c5
+== 1. Giải nén 20261222020948-aa7eabc-thu vào bản diễn tập
 == 2. Chốt: bản thử phải nối lernbuch_staging, khác database của web thật
 ✔ Bản thử nối lernbuch_staging, web thật nối database khác
 == 3. Sao lưu database thật (bản đang chạy chỉ đọc, không ghi gì vào nó)
@@ -429,7 +403,7 @@ public/build/assets/main-CET9Q_wo.js                                          78
 
    INFO  Dropped all tables successfully.  
 
-Đã nạp goc.sql.gz (6.2 MB nén) trong 4.9 giây
+Đã nạp goc.sql.gz (6.2 MB nén) trong 4.2 giây
 == 5. Migration
 
    INFO  No pending migrations.  
@@ -437,24 +411,45 @@ public/build/assets/main-CET9Q_wo.js                                          78
 
    INFO  Nothing to migrate.  
 
-✔ Migration xong trong 1 giây
+✔ Migration xong trong 2 giây
 == 6. Lệnh
-== A1
-  Thẻ từ: tong 1.217 · nghia_vi 0 · nghia_en 1.217 · co_vi_du 1.217 · vi_du_vi 0 · vi_du_en 1.217 · danh_tu 619 · co_anh 260 · danh_tu_chua_anh 359
-  Khoá học: chuong 12 · chuong_ten_vi 0 · phan 96 · khoi 276 · bo 120 · cau 1.524 · khoi_bo_trong không · khoi_khong_noi_dung không · mo_cho_free không
-== A2
-  Thẻ từ: tong 1.168 · nghia_vi 0 · nghia_en 1.168 · co_vi_du 1.168 · vi_du_vi 0 · vi_du_en 1.168 · danh_tu 604 · co_anh 0 · danh_tu_chua_anh 604
-  Khoá học: chuong 12 · chuong_ten_vi 0 · phan 97 · khoi 276 · bo 120 · cau 1.923 · khoi_bo_trong không · khoi_khong_noi_dung không · mo_cho_free không
-✔ app:soat-cap --cap=A1 --cap=A2 (1 giây)
+Thư mục gốc: /home/lernbuch/lernbuch/shared/lernweb
+
+== khoa-hoc ==
+Gói khoa-hoc: /home/lernbuch/lernbuch/shared/lernweb/lo-trinh/raw_v7
+Đọc được: chuong 72 · cap A1 12 · bai_ngu_phap 216 · sua_cau 130 · sua_bo_bai 16 · phan 577 · khoi goals 216 · khoi vocab 216 · khoi dialog 216 · khoi grammar 216 · khoi exercises 432 · bo 720 · bo_co_ngu_canh 152 · bo_co_loi_thoai 72 · cau mc 6.419 · cau_tu_cham 2.200 · cau fill 4.994 · cau order 574 · cau open 1.487 · khoi reading 72 · khoi listening 72 · khoi script 72 · khoi writing 72 · khoi speaking 72 · cau_an 5 · sua_doan 27 · cap A2 12 · cap B1 12 · khoi text 135 · cap B2 12 · cap C1 12 · cap C2 12 · cau_khong_con_trong_file 0
+Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
+Đã ghi vào database:
+  Khoá học: mới 0, sửa 0, giữ nguyên 1
+  Chương ngữ pháp: mới 0, sửa 0, giữ nguyên 72
+  Chương khoá học: mới 0, sửa 0, giữ nguyên 72
+  Bài ngữ pháp: mới 0, sửa 7, giữ nguyên 209
+  Phần: mới 0, sửa 5, giữ nguyên 572
+  Bộ bài: mới 0, sửa 6, giữ nguyên 714
+  Câu bài tập: mới 0, sửa 595, giữ nguyên 12.879
+  Khối: mới 0, sửa 13, giữ nguyên 1.778
+  cau_an: mới 0, sửa 5, giữ nguyên 0
+
+== Tóm tắt ==
++----------+---------+-----+----------+-----+-----+-------+------+
+| Gói      | Kết quả | Lỗi | Cảnh báo | Tạo | Sửa | Giữ   | Nháp |
++----------+---------+-----+----------+-----+-----+-------+------+
+| khoa-hoc | xong    | 0   | 0        | 0   | 631 | 16297 |      |
++----------+---------+-----+----------+-----+-----+-------+------+
+✔ Đạt với các gói đã chạy
+✔ app:nhap-lernweb-tat-ca --ghi --kiem --chi=khoa-hoc (4 giây)
+Không có gói "nghe". Các gói: tu-vung, tu-chu-de, cum-tu, khoa-hoc, doc, viet, noi, nghe.
+✘ app:nhap-lernweb-tat-ca --ghi --kiem --chi=nghe hỏng; bỏ các lệnh sau
 == 7. Đếm bảng sau, gọi thử trang
-Không bảng nào đổi số dòng (125 bảng)
-✔ /up: 200 (84 ms)
-✔ /: 200 (191 ms)
-✔ /app: 200 (30 ms)
-✔ /api/v1/chu-de: 200 (133 ms)
-✔ /api/v1/ngu-phap: 200 (35 ms)
-✔ /api/v1/bai-tap: 200 (65 ms)
+Bảng đổi số dòng (trước → sau):
+  audit_logs: 67 → 68
+✔ /up: 200 (144 ms)
+✔ /: 200 (309 ms)
+✔ /app: 200 (64 ms)
+✔ /api/v1/chu-de: 200 (173 ms)
+✔ /api/v1/ngu-phap: 200 (34 ms)
+✔ /api/v1/bai-tap: 200 (47 ms)
 == 8. Dung lượng database thử
 Database: 62.1M (125 bảng)
-✔ Diễn tập đạt: 20261222004150-f0b1fa1-thu
+✘ Diễn tập không đạt: 20261222020948-aa7eabc-thu
 Sau diễn tập: /up của web thật trả 200
