@@ -81,9 +81,9 @@ Viết và Nói (`write`, `say`) chiếm 17 đến 26% số bộ mỗi chương;
 
 Khớp dữ liệu gốc; không có nội dung nào rơi khi nhập. Số thẻ hơn số từ ở 1.5 là 9 (A1) và 24 (A2) mẫu đi với giới từ của gói `cum-tu`: chặng 3 dịch cả các thẻ này.
 
-## Phần 2. Soát bằng đọc (22/12/2026, chờ duyệt)
+## Phần 2. Soát bằng đọc (22/12/2026, người dùng đã duyệt cả loạt)
 
-Đã đọc đủ 24 chương K01 đến K24: hội thoại, bài giảng, bài tập, đáp án, bài đọc, lời thoại nghe, bài mẫu. **Chưa ẩn, chưa sửa gì.** Ghi chú gốc ở `tools/lernweb/soat/doc.txt`; bảng dưới dựng bằng `python3 -I tools/lernweb/soat/bao_cao.py <raw_v7> docs/bao-cao-a1-a2.md` (script kiểm mã và đoạn cũ có thật).
+Đã đọc đủ 24 chương K01 đến K24: hội thoại, bài giảng, bài tập, đáp án, bài đọc, lời thoại nghe, bài mẫu. Bản sửa nằm ở `database/data/lernweb-sua.json`. Ghi chú gốc ở `tools/lernweb/soat/doc.txt`; bảng dưới dựng bằng `python3 -I tools/lernweb/soat/bao_cao.py <raw_v7> docs/bao-cao-a1-a2.md` (script kiểm mã và đoạn cũ có thật).
 
 ### 2.1 Kết luận
 
