@@ -66,15 +66,22 @@ Sau khi được duyệt (cùng lượt hoặc lượt sau):
 5. **Ảnh**: từ kết quả chặng 1 lập danh sách danh từ cụ thể A1, A2 chưa có ảnh (bỏ từ trừu tượng), ghi `tools/anh-tu/can-anh-a1-a2.txt` và một dòng yêu cầu trong `docs/phoi-hop.md` cho phiên Ảnh thẻ từ (lô A1 còn lại, lô A2). Không tự tìm ảnh ở phiên này.
 6. Diễn tập, báo số, hỏi lên `main` và ghi.
 
-## Chặng 4: phần còn thiếu của lộ trình (viết file việc riêng sau chặng 2)
+## Chặng 4: tiếng Việt cho bài học và bài tập (người dùng chốt 22/12: "phần nào có dịch sang tiếng Anh thì dịch sang tiếng Việt hết")
 
-Tuỳ kết quả soát và quyết định của người dùng (mục dưới), viết `docs/viec-a1-a2-chang-4.md`: bù bài tập cho phần quá ít bài sau khi xoá; lời dặn và giải thích tiếng Việt cho khối của khoá học (cần cột mới và sửa màn hình: quyết định 2); chương mở cho gói Free; thử cả lộ trình A1 bằng tài khoản thử từ chọn trình độ tới bài tự kiểm cuối A1 (e2e).
+Phạm vi: mọi chỗ của khoá học A1, A2 đang có phần tiếng Anh, sau khi đã ẩn mục không hợp lý ở chặng 2 (không dịch mục đã ẩn): tên phần, tên khối, phần giải thích trong khối (`body`), lời dặn và đề có phần sau dấu "—", gợi ý và giải thích đáp án, tên bộ bài. Khoảng 550 khối và 800 lời dặn. Câu tiếng Đức của bài tập không dịch (đó là bài làm).
 
-## Quyết định chờ người dùng
+1. **Đọc trước rồi mới thiết kế** (ghi kết quả vào cuối file này): chuỗi Đức kèm Anh đang lưu thế nào ở `course_sections`, `course_blocks` (`title_en`, `body`), `exercise_sets`, `exercises` (đề, lời dặn, gợi ý, giải thích), và app tách phần Đức, phần Anh ra sao (`GoiKhoaHoc.php`, màn `screens/khoaHoc/**`, `ChayBai.tsx`). Bảng `exercises`, `exercise_sets`, bài ngữ pháp đã có cột hay khoá tiếng Việt cho nội dung Lernbuch cũ (xem `app/Support/DichMay/NguonDich.php`): **dùng lại chỗ có sẵn**, chỉ thêm cột khi không có chỗ (`course_sections.title_vi`, `course_blocks.title_vi`, `body_vi`: một migration, sửa `schema.sql`).
+2. Bản dịch nằm trong repo: `database/data/lernweb-vi/khoa-k01.json` … `khoa-k24.json`, khoá là mã gốc (`K01.S01`, `K01.S01.B04`, `K01.S01.B04.Ü2`, mã câu) → chuỗi tiếng Việt. Opus dịch **mỗi chương một lần** từ file gọn của chặng 2 (đọc Đức và Anh, viết Việt), thuật ngữ ngữ pháp theo một bảng thống nhất `database/data/lernweb-vi/thuat-ngu.json` lập trước khi dịch (vd Nominativ: cách 1 (Nominativ), giữ tên Đức trong ngoặc). Ví dụ tiếng Đức trong lời giải thích giữ nguyên.
+3. Bộ nhập `khoa-hoc` đọc các file này và ghi vào chỗ đã chọn ở bước 1; mã lạ: cảnh báo; chạy lại 0 sửa; nguồn "dịch máy, chờ soát".
+4. Màn hình: người học đặt ngôn ngữ giao diện tiếng Việt thì thấy bản Việt ở chỗ đang hiện bản Anh; chưa có bản Việt thì hiện bản Anh như cũ. File màn hình nào phiên Giao diện L đang giữ thì ghi yêu cầu vào `docs/phoi-hop.md`, không tự sửa.
+5. Test Pest (nhập, chạy lại, mã lạ, API trả bản Việt và dự phòng bản Anh), Vitest cho từng màn, e2e một phần của K01 bằng tài khoản tiếng Việt.
+6. Việc còn lại của lộ trình, viết file riêng nếu cần: bù bài tập cho phần quá ít bài sau khi ẩn; chương mở cho gói Free; e2e đi hết A1 từ chọn trình độ tới bài tự kiểm cuối.
+7. Diễn tập, báo số, hỏi lên `main` và ghi web thật.
 
-1. Tiếng Việt do AI dịch (chặng 3) hiện ngay cho người học, hay để nháp tới khi người dùng xem qua một mẫu? Mặc định của file này: dịch xong gửi người dùng **mẫu 50 từ** để duyệt giọng dịch, rồi mới làm hết và xuất bản.
-2. Có dịch sang tiếng Việt **lời dặn bài tập và phần giải thích** trong khoá học không (hiện là Đức kèm Anh)? Việc lớn: thêm cột, sửa màn hình, dịch khoảng 550 khối và 800 lời dặn. Mặc định: chưa làm, bàn ở chặng 4.
-3. Mục "không hợp lý": mặc định là **ẩn** (khôi phục được), không xoá hẳn.
+## Quyết định
+
+- **Đã chốt (người dùng 22/12 07:25):** dịch sang tiếng Việt mọi phần đang có tiếng Anh (chặng 3 và 4); mục không hợp lý thì **ẩn** (`status = draft`), không xoá hẳn. Vẫn phải báo danh sách và chờ duyệt trước khi ẩn.
+- **Mặc định, chưa hỏi lại:** ở chặng 3 gửi người dùng mẫu 50 từ để duyệt giọng dịch rồi mới dịch hết; bản dịch xuất bản ngay sau khi nhập, đánh dấu chưa soát (`is_verified = 0`).
 
 ## Ghi chú khi làm
 
