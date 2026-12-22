@@ -191,7 +191,7 @@ final class DeThi
         $phan = [];
 
         foreach (array_values($d['phan']) as $i => $p) {
-            $chung = ['code' => "{$maDe}-{$p['ma']}", 'lang' => NoiDung::LANG, 'title' => mb_substr("{$d['ten']} · {$p['ten']}", 0, $p['ky_nang'] === 'listen' ? 120 : 160),
+            $chung = ['code' => "{$maDe}-{$p['ma']}", 'lang' => NoiDung::LANG, 'title' => $p['ten'],
                 'level' => $d['cap'], 'access_tier' => 2, 'sort' => 900000 + $i, 'source_id' => $nguonId, 'status' => 'draft'];
             $id = match ($p['ky_nang']) {
                 'read' => $this->ghiDoc($p, $chung, $xuatBan),

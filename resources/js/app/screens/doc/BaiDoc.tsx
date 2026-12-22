@@ -110,7 +110,7 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
             }
         >
             <p className="text-label text-on-box/80 tabular-nums">
-                {[dongPhu(bai), bai.minutes ? t('doc.soPhut', { n: so(bai.minutes) }) : null].filter(Boolean).join(' · ')}
+                {[de === null ? dongPhu(bai) : bai.level, bai.minutes ? t('doc.soPhut', { n: so(bai.minutes) }) : null].filter(Boolean).join(' · ')}
             </p>
             <h1 lang="de" className="mt-1 text-headline font-bold break-words">
                 {bai.title}

@@ -104,7 +104,7 @@ it('nội dung của đề không hiện ở thư viện Đọc, Nghe, Viết, N
     $this->artisan('app:nhap-de-thi', ['--ghi' => true, '--xuat-ban' => true])->assertExitCode(0);
 
     foreach (['doc', 'nghe', 'viet', 'noi'] as $duong) {
-        expect($this->getJson("/api/v1/{$duong}")->assertOk()->getContent())->not->toContain('Goethe-Format');
+        expect($this->getJson("/api/v1/{$duong}")->assertOk()->getContent())->not->toContain(', Teil 1: ');
     }
 
     $bai = (int) DB::table('reading_texts')->where('code', MA_DE.'-l1')->value('id');
