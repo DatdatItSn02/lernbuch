@@ -155,8 +155,8 @@ Bản mẫu màn 4.
 - [x] 18d (22/12, trên nhánh): tra chữ (gộp, bất quy tắc, tên riêng, đo).
 - [x] 18c (22/12, trên nhánh): trả lời từng câu, hai cột.
 - [x] 18b (22/12, trên nhánh): dòng đang đọc, máy phát dính đáy.
-- [ ] 18e: micro ở mọi màn Nói.
-- [ ] 18f: ba cỡ màn.
+- [x] 18e (22/12, trên nhánh): micro ở mọi màn Nói.
+- [x] 18f (22/12, trên nhánh): ba cỡ màn.
 
 ## 11. Ghi chú khi làm
 
@@ -185,6 +185,14 @@ Bản mẫu màn 4.
   - Câu chưa tới mờ 45% (bản mẫu 38%) để chữ 1,25rem đậm vẫn đạt tương phản 3:1. Dừng thì mọi câu sáng lại và câu đang chọn bấm chữ để tra được.
   - Máy phát là khối dính (`sticky`) trong khối nghe, không `fixed`: hết khối thì nhả. "Lặp lại", "Chậm" thành nút bật tắt, phím R, S giữ nguyên.
   - Hội thoại của khoá học có file âm thanh thì chưa tô câu (dữ liệu khối không có mốc); hiện mọi bài là giọng máy nên chưa gặp.
+- **18e (22/12):**
+  - `components/noi/GhiNgheLai.tsx`; `lib/ghiAm.ts` thêm `onMuc` (mức âm). Bài mẫu đọc bằng giọng của máy, từng câu một, nên hiện vạch từng câu thay hình sóng (không có bản ghi để vẽ sóng thật).
+  - Dùng ở: bộ đề nói (ghi xong hoặc bấm "Bỏ qua" mới mở bài mẫu), nói dài (thay đồng hồ bấm tay khi không có máy chép; có máy chép thì ở mục "Chỉ ghi và nghe lại"), bài nói và đọc theo khi máy không chấm được, thẻ từ (nút mở). Chấm bằng Azure có thêm "Nghe lại bài vừa ghi".
+  - Đọc theo có ô "Tôi đọc được câu này": API mới `PUT /noi/doc-theo/cau/{id}/dat`, ghi `done_at`, không đổi phần trăm máy chấm, không migration.
+- **18f (22/12):**
+  - Dự án Playwright `may-tinh-bang` và `tests/e2e/luyen-tap-ba-co.spec.ts` (năm màn, ba cỡ, thêm 320px).
+  - Sửa khi rà: thanh nhập và máy phát ở 320px không còn chồng nút; Chép chính tả dùng cảnh ảnh như các màn khác; bộ đề nói hai cột từ 768px.
+  - Lỗi thật do e2e tìm ra: đang gõ mà bấm nút khác thì thanh nhập ẩn ngay, màn xê dịch và cú bấm trượt; nay thanh ẩn sau 0,2 giây.
 
 ## 12. Bàn giao sau 18a (Fable viết 22/12, 08:50): làm sao cho ít tốn
 

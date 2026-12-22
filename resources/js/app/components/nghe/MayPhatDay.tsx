@@ -2,7 +2,7 @@
 import { Pause, Play, Repeat, SkipBack, SkipForward } from 'lucide-react';
 import { so, t } from '../../i18n';
 
-const NUT = 'grid size-11 shrink-0 place-items-center rounded-md text-on-box transition-colors duration-200 hover:bg-on-box/12 disabled:opacity-40 disabled:hover:bg-transparent';
+const NUT = 'grid h-11 w-11 min-w-9 place-items-center rounded-md text-on-box transition-colors duration-200 hover:bg-on-box/12 disabled:opacity-40 disabled:hover:bg-transparent';
 
 export function MayPhatDay({
     so: tong,
@@ -51,7 +51,7 @@ export function MayPhatDay({
                 ))}
             </div>
             <div className="mt-3 flex items-center justify-between gap-1 sm:gap-2">
-                <span className="flex min-w-12 flex-1 items-center gap-2 text-label tabular-nums">
+                <span className="flex min-w-10 flex-1 items-center gap-2 text-label whitespace-nowrap tabular-nums">
                     {t('nghe.cauSo', { n: so(nay + 1), tong: so(tong) })}
                     {dang && (
                         <span aria-hidden="true" data-nhip className="hidden h-5 items-center gap-0.5 sm:flex">

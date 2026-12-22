@@ -103,6 +103,15 @@ test('đọc theo, nói dài, bộ đề nói', async ({ page }, info) => {
     await page.goto('/app/noi/bo-de');
     await page.getByRole('link', { name: /^Arbeit/ }).click();
     const p2 = page.getByRole('region', { name: /^Teil 2/ });
+    // Đợt 18e: ghi bằng micro giả, dừng, nghe lại được; nói xong thì bài mẫu mới mở
+    await expect(p2.getByText('Xem bài mẫu (nên nói xong rồi mới xem)')).toHaveCount(0);
+    await p2.getByRole('button', { name: 'Bấm để nói' }).click();
+    await expect(p2.getByText('0:02')).toBeVisible({ timeout: 6000 });
+    await p2.getByRole('button', { name: 'Dừng', exact: true }).click();
+    await expect(p2.getByText('Bài của bạn')).toBeVisible();
+    await p2.getByRole('button', { name: 'Nghe bài của bạn' }).click();
+    await expect(p2.getByRole('button', { name: 'Dừng nghe' })).toBeVisible();
+    await expect(p2.getByRole('button', { name: 'Nghe bài của bạn' })).toBeVisible({ timeout: 8000 });
     await p2.getByText('Xem bài mẫu (nên nói xong rồi mới xem)').click();
     await expect(p2.getByText('Ich reise gern ans Meer.')).toBeVisible();
     await expect(p2.getByText('Ich spiele Fußball.')).toBeVisible();

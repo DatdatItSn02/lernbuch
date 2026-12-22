@@ -96,6 +96,9 @@ export function useGiongMay(lines: readonly CauDoc[]) {
             else if (daPhat && trangThai !== 'loi') may.current?.tiepTuc();
             else phatTu(0);
         },
+        dung: () => {
+            if (dangPhat) may.current?.dung();
+        },
         doiCham: () => {
             setCham(!cham);
             may.current?.datTocDo(cham ? 1 : 0.75);

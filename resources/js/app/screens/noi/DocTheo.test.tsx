@@ -247,4 +247,34 @@ describe("Đọc theo", () => {
         await waitFor(() => expect(s.spoken.map((u) => u.text)).toEqual(["Wir trinken heute Tee."]));
         vi.unstubAllGlobals();
     });
+
+    it("đợt 18e: máy không chấm được thì tự đánh dấu đạt, đếm tăng; lỗi thì trả ô về và báo", async () => {
+        let loi = false;
+        const goi = mo(
+            "/noi/doc-theo/a1-food",
+            {
+                "PUT /api/v1/noi/doc-theo/cau/12/dat": (b) =>
+                    loi
+                        ? { status: 500, json: {} }
+                        : { json: { data: b as { passed: boolean } } },
+            },
+            { state: "hidden" },
+        );
+        const o = (await screen.findByRole("checkbox", {
+            name: "Tôi đọc được câu này",
+        })) as HTMLInputElement;
+        expect(o.checked).toBe(false);
+        fireEvent.click(o);
+        await screen.findByText(/đã đạt 2\/2/i);
+        expect(goi.at(-1)).toMatchObject({
+            url: "/api/v1/noi/doc-theo/cau/12/dat",
+            body: { passed: true },
+        });
+        loi = true;
+        fireEvent.click(o);
+        expect((await screen.findByRole("alert")).textContent).toBe(
+            "Chưa lưu được, thử lại.",
+        );
+        expect(o.checked).toBe(true);
+    });
 });

@@ -11,8 +11,11 @@ import {
     TrangThaiHoi,
     useHoiAi,
 } from "../../components/ai/KetQuaAi";
+import { CanhBai, NUT_TREN_CANH } from "../../components/CanhBai";
+import { GhiNgheLai } from "../../components/noi/GhiNgheLai";
 import { Sheet } from "../../components/Shell";
 import { coTabAi } from "../../lib/ai";
+import { coMicro } from "../../lib/ghiAm";
 import { thanDe, useThamSoDe } from "../../lib/deLuyen";
 import { demTu } from "../../lib/viet";
 import { coNhanGiong, nhanGiongDai } from "../../lib/nhanGiong";
@@ -114,22 +117,29 @@ export function NoiDai({ de }: { de: DeNoiChiTiet }) {
     };
 
     const soTu = tt.o === "xong" ? demTu(tt.chu) : 0;
+    const ghiNghe = (
+        <GhiNgheLai
+            toiDaGiay={maxS + 30}
+            mau={de.sample ? { chu: de.sample } : null}
+        />
+    );
 
     return (
         <Sheet>
             <DaiDeLuyen d={thamDe} ghi={ghi} />
-            <div className={`${LE} pt-6 pb-4`}>
-                <Link
-                    to="/noi"
-                    className="inline-flex min-h-11 items-center gap-1 text-label font-semibold text-ink-2 hover:text-ink"
-                >
-                    <ChevronLeft size={18} aria-hidden="true" />
-                    {t("baiNoi.veDanhSach")}
-                </Link>
+            <CanhBai
+                ten="lt-noi"
+                rong
+                dau={
+                    <Link to="/noi" aria-label={t('baiNoi.veDanhSach')} className={NUT_TREN_CANH}>
+                        <ChevronLeft size={24} aria-hidden="true" />
+                    </Link>
+                }
+            >
                 <h1 lang="de" className="text-headline font-bold break-words">
                     {de.title}
                 </h1>
-                <p className="mt-1 text-label text-ink-2 tabular-nums">
+                <p className="mt-1 text-label text-on-box/80 tabular-nums">
                     {[
                         de.level,
                         t("baiNoi.noiDai"),
@@ -141,7 +151,7 @@ export function NoiDai({ de }: { de: DeNoiChiTiet }) {
                         .filter(Boolean)
                         .join(" · ")}
                 </p>
-            </div>
+            </CanhBai>
 
             <section
                 aria-labelledby={`${id}-de`}
@@ -231,7 +241,11 @@ export function NoiDai({ de }: { de: DeNoiChiTiet }) {
                                     : "baiNoi.khongAiDai",
                             )}
                         </p>
-                        <DongHoTay />
+                        {coMicro() ? (
+                            <div className="mt-3">{ghiNghe}</div>
+                        ) : (
+                            <DongHoTay />
+                        )}
                         {!coAi && <CongAi>{null}</CongAi>}
                     </>
                 ) : (
@@ -331,6 +345,15 @@ export function NoiDai({ de }: { de: DeNoiChiTiet }) {
                                     onThuLai={() => void thuLai()}
                                 />
                             </div>
+                        )}
+                        {/* Chép và ghi không chạy cùng lúc được (hai nơi cùng giành micro): ghi để ở riêng */}
+                        {coMicro() && tt.o !== "nghe" && (
+                            <details className="mt-4">
+                                <summary className="lb-gap inline-flex min-h-11 cursor-pointer items-center font-semibold">
+                                    {t("ghiNghe.chiGhi")}
+                                </summary>
+                                <div className="mt-2">{ghiNghe}</div>
+                            </details>
                         )}
                     </>
                 )}

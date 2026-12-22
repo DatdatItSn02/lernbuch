@@ -11,6 +11,7 @@ import { chamDuPhong, chamPhatAm, type KetQuaDat, type KetQuaDuPhong, type KetQu
 import { sangBase64 } from '../../lib/wav';
 import { useTaiKhoan } from '../../state/taiKhoan';
 import { AudioButton } from '../AudioButton';
+import { GhiNgheLai, NutNgheLai } from '../noi/GhiNgheLai';
 import { chuLoi } from './CongAi';
 import { gioMoi, NUT_PHU_AI } from './KetQuaAi';
 
@@ -23,19 +24,21 @@ type Props = {
     chu: string;
     url?: string | null;
     nhan?: string;
+    /** Đợt 18e: máy không chấm được (đang tắt, trình duyệt không nhận giọng) thì vẫn có nút ghi âm rồi nghe lại. */
+    tuGhi?: boolean;
 };
 
 type TrangThai =
     | { o: 'san' }
     | { o: 'ghi'; giay: number }
     | { o: 'cham' }
-    | { o: 'azure'; kq: KetQuaPhatAm; conLai: number }
+    | { o: 'azure'; kq: KetQuaPhatAm; conLai: number; blob: Blob }
     | { o: 'duPhong'; kq: KetQuaDuPhong; nghe: string }
     | { o: 'loi'; chu: string; them?: string; api?: LoiApi };
 
 const CHU_MICRO: Record<LoiMicro, Khoa> = { 'tu-choi': 'phatAm.tuChoiMicro', 'khong-co': 'phatAm.khongCoMicro', loi: 'phatAm.loiGhi' };
 
-export function NutPhatAm({ cardId, exampleId, sentenceId, onKetQua, chu, url = null, nhan }: Props) {
+export function NutPhatAm({ cardId, exampleId, sentenceId, onKetQua, chu, url = null, nhan, tuGhi = false }: Props) {
     const { toi, taiLaiToi } = useTaiKhoan();
     const ai = toi?.ai;
     const pron = ai?.state === 'ready' ? ai.pron : undefined;
@@ -87,7 +90,7 @@ export function NutPhatAm({ cardId, exampleId, sentenceId, onKetQua, chu, url = 
             const blob = await p.dung();
             const wav = await sangWav16k(blob);
             const r = await chamPhatAm(muc, sangBase64(wav));
-            datTt({ o: 'azure', kq: r.data, conLai: r.meta.remaining });
+            datTt({ o: 'azure', kq: r.data, conLai: r.meta.remaining, blob });
             if (r.data.pass && conSong.current) onKetQua?.(r.data.pass);
         } catch (e) {
             if (e instanceof LoiGhiAm) datTt({ o: 'loi', chu: t(CHU_MICRO[e.loai]) });
@@ -142,7 +145,7 @@ export function NutPhatAm({ cardId, exampleId, sentenceId, onKetQua, chu, url = 
         }
     };
 
-    if (!muc || !pron || pron.mode === 'off') return null;
+    if (!muc || !pron || pron.mode === 'off') return tuGhi && coMicro() ? <TuGhi chu={chu} url={url} toiDa={toiDa} /> : null;
 
     const trinhDuyet = pron.mode === 'browser';
     if (trinhDuyet && !coNhanGiong()) {
@@ -152,6 +155,7 @@ export function NutPhatAm({ cardId, exampleId, sentenceId, onKetQua, chu, url = 
                 <div className="mt-2">
                     <AudioButton text={chu} url={url} />
                 </div>
+                {coMicro() && <TuGhi chu={chu} url={url} toiDa={toiDa} />}
             </div>
         );
     }
@@ -210,12 +214,37 @@ export function NutPhatAm({ cardId, exampleId, sentenceId, onKetQua, chu, url = 
                             <Mic size={18} aria-hidden="true" />
                             {t('phatAm.docLai')}
                         </button>
+                        {tt.o === 'azure' && <NutNgheLai blob={tt.blob} />}
                     </div>
                     {tt.o === 'azure' && tt.conLai >= 0 && <p className="mt-2 text-label text-ink-2">{t('phatAm.conLuot', { n: tt.conLai })}</p>}
                 </>
             )}
         </div>
     );
+}
+
+/** Nút mở khối ghi âm và nghe lại (thẻ từ: đóng sẵn cho gọn). */
+function TuGhi({ chu, url, toiDa }: { chu: string; url: string | null; toiDa: number }) {
+    const [mo, setMo] = useState(false);
+    return (
+        <div className="mt-2">
+            {mo ? (
+                <GhiNgheLai toiDaGiay={toiDa} mau={{ chu, url }} />
+            ) : (
+                <button type="button" onClick={() => setMo(true)} className={NUT_PHU_AI}>
+                    <Mic size={18} aria-hidden="true" />
+                    {t('ghiNghe.khoi')}
+                </button>
+            )}
+        </div>
+    );
+}
+
+/** Có máy chấm phát âm dùng được ở trình duyệt này không (Azure cần micro, bản dự phòng cần nhận giọng). */
+export function useCoMayCham(): boolean {
+    const ai = useTaiKhoan().toi?.ai;
+    const pron = ai?.state === 'ready' ? ai.pron : undefined;
+    return !!pron && (pron.mode === 'azure' ? coMicro() : pron.mode === 'browser' && coNhanGiong());
 }
 
 /** Dòng đạt hay chưa đạt của câu đọc theo (Đức–Anh đợt 6). */

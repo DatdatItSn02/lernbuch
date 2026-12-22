@@ -8,7 +8,7 @@ import { t } from '../i18n';
 const KY_TU = ['ä', 'ö', 'ü', 'ß'] as const;
 const HOA: Record<string, string> = { ä: 'Ä', ö: 'Ö', ü: 'Ü', ß: 'ẞ' };
 const PHIM =
-    'grid size-11 shrink-0 place-items-center rounded-md border border-b-[3px] border-line bg-paper text-title font-bold transition-[translate] duration-100 hover:bg-sunken active:translate-y-0.5 active:border-b';
+    'grid h-11 w-11 min-w-9 place-items-center rounded-md border border-b-[3px] border-line bg-paper text-title font-bold transition-[translate] duration-100 hover:bg-sunken active:translate-y-0.5 active:border-b';
 
 /** Bấm phím không được làm ô gõ mất con trỏ (bàn phím sẽ đóng). */
 const giuO = { onPointerDown: (e: SyntheticEvent) => e.preventDefault(), onMouseDown: (e: SyntheticEvent) => e.preventDefault() };
@@ -73,6 +73,7 @@ export function DuoiO({ oRef, oId, giaTri, khoa = false }: { oRef?: RefObject<OG
     );
 }
 
+const CHO_AN_MS = 200;
 const laOGo = (x: EventTarget | null): x is OGo => (x instanceof HTMLInputElement || x instanceof HTMLTextAreaElement) && x.dataset.goDuc !== undefined;
 
 /** Ô gõ kế tiếp trên màn (phiếu bài, câu hỏi bài đọc, biểu mẫu). */
@@ -88,13 +89,22 @@ export function ThanhNhap() {
     const hien = o !== null && (cao > 0 || mayCham());
 
     useEffect(() => {
-        const vao = (e: FocusEvent) => setO(laOGo(e.target) ? { o: e.target, ke: oKe(e.target) } : null);
+        let hen: ReturnType<typeof setTimeout> | undefined;
+        const vao = (e: FocusEvent) => {
+            clearTimeout(hen);
+            setO(laOGo(e.target) ? { o: e.target, ke: oKe(e.target) } : null);
+        };
+        // Chờ một nhịp rồi mới ẩn: bấm nút khác trên màn làm ô mất tiêu điểm trước khi nút nhận cú bấm, ẩn ngay thì màn xê dịch
+        // và cú bấm rơi ra ngoài nút
         const ra = (e: FocusEvent) => {
-            if (laOGo(e.target) && !laOGo(e.relatedTarget)) setO(null);
+            if (!laOGo(e.target) || laOGo(e.relatedTarget)) return;
+            clearTimeout(hen);
+            hen = setTimeout(() => setO(null), CHO_AN_MS);
         };
         document.addEventListener('focusin', vao);
         document.addEventListener('focusout', ra);
         return () => {
+            clearTimeout(hen);
             document.removeEventListener('focusin', vao);
             document.removeEventListener('focusout', ra);
         };
@@ -136,7 +146,7 @@ export function ThanhNhap() {
                     {...giuO}
                     onClick={n.onClick}
                     disabled={n.disabled}
-                    className="min-h-11 min-w-0 rounded-md bg-nhan px-4 font-bold text-on-nhan transition-colors duration-200 hover:bg-nhan-strong disabled:bg-sunken disabled:text-ink-2"
+                    className="min-h-11 shrink-0 rounded-md bg-nhan px-3 font-bold whitespace-nowrap min-[360px]:px-4 text-on-nhan transition-colors duration-200 hover:bg-nhan-strong disabled:bg-sunken disabled:text-ink-2"
                 >
                     {n.nhan}
                 </button>

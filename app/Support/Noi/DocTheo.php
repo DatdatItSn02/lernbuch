@@ -132,6 +132,26 @@ final class DocTheo
         return ['matched' => $kq['matched'], 'total' => $kq['total'], 'passed' => $kq['passed'], 'first' => $dau];
     }
 
+    /**
+     * Tự đánh dấu một câu là đạt hay bỏ dấu (giao diện L đợt 18e: máy không chấm được thì người học ghi, nghe lại rồi tự so).
+     * Không đổi phần trăm máy chấm; bỏ dấu thì câu trở lại chưa đạt. Khách không ghi.
+     */
+    public static function tuDanhDau(User $user, int $id, bool $dat): bool
+    {
+        self::cau($user, $id);
+
+        if (KhachXemThu::la($user)) {
+            return $dat;
+        }
+
+        $bay = now()->getTimestamp();
+        DB::table('user_speaking_progress')->insertOrIgnore(['user_id' => $user->id, 'kind' => self::LOAI, 'item_id' => $id, 'attempts' => 0, 'updated_at' => $bay]);
+        DB::table('user_speaking_progress')->where('user_id', $user->id)->where('kind', self::LOAI)->where('item_id', $id)
+            ->update(['done_at' => $dat ? DB::raw('COALESCE(done_at, '.$bay.')') : null, 'updated_at' => $bay]);
+
+        return $dat;
+    }
+
     private static function chan(User $user, int $bac, int $cap): void
     {
         if (KhoaHocChuong::khoa(Goi::khiKhoa($user), (object) ['access_tier' => $bac, 'level' => $cap])) {

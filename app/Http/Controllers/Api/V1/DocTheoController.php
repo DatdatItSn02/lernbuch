@@ -19,4 +19,12 @@ class DocTheoController extends Controller
     {
         return response()->json(['data' => DocTheo::nhom($this->nguoiDung($request), $nhom)]);
     }
+
+    /** Người học tự đánh dấu câu đã đạt (đợt 18e, khi máy không chấm được). */
+    public function dat(Request $request, string $id): JsonResponse
+    {
+        $dat = (bool) $request->validate(['passed' => ['required', 'boolean']])['passed'];
+
+        return response()->json(['data' => ['passed' => DocTheo::tuDanhDau($this->nguoiDung($request), (int) $id, $dat)]]);
+    }
 }

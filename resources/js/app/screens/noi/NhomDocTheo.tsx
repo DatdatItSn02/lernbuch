@@ -3,14 +3,18 @@ import { useId, useState } from "react";
 import { Link, useParams } from "react-router";
 import { AudioButton } from "../../components/AudioButton";
 import { CongAi } from "../../components/ai/CongAi";
-import { NutPhatAm } from "../../components/ai/ChamPhatAm";
+import { NutPhatAm, useCoMayCham } from "../../components/ai/ChamPhatAm";
+import { CanhBai, NUT_TREN_CANH } from "../../components/CanhBai";
+import { GhiNgheLai } from "../../components/noi/GhiNgheLai";
 import { Sheet } from "../../components/Shell";
 import { DangTai, LoiTai } from "../../components/TaiNoiDung";
 import {
     cauBatDau,
+    tuDanhDau,
     type CauDocTheo,
     type ChiTietNhomDocTheo,
 } from "../../lib/docTheo";
+import { coMicro } from "../../lib/ghiAm";
 import type { KetQuaDat } from "../../lib/phatAm";
 import { useApi } from "../../lib/useApi";
 import { useTitle } from "../../lib/useTitle";
@@ -48,6 +52,8 @@ function Nhom({ d }: { d: ChiTietNhomDocTheo }) {
     const id = useId();
     const [cau, setCau] = useState<CauDocTheo[]>(d.sentences);
     const [chiChua, setChiChua] = useState(false);
+    const [loiDat, setLoiDat] = useState(false);
+    const mayCham = useCoMayCham();
     const [vt, setVt] = useState(() => cauBatDau(d.sentences));
     const ds = chiChua
         ? cau.filter((c) => !c.passed || c.id === cau[vt]?.id)
@@ -62,6 +68,18 @@ function Nhom({ d }: { d: ChiTietNhomDocTheo }) {
     const den = (buoc: number) => {
         const sau = ds[hien + buoc];
         if (sau) setVt(cau.findIndex((x) => x.id === sau.id));
+    };
+    const datCau = (ma: number, passed: boolean) =>
+        setCau((cu) => cu.map((x) => (x.id === ma ? { ...x, passed } : x)));
+    const danhDau = async (ma: number, dat: boolean) => {
+        setLoiDat(false);
+        datCau(ma, dat);
+        try {
+            datCau(ma, await tuDanhDau(ma, dat));
+        } catch {
+            datCau(ma, !dat);
+            setLoiDat(true);
+        }
     };
     const khiCham = (kq: KetQuaDat) => {
         if (!c) return;
@@ -82,18 +100,19 @@ function Nhom({ d }: { d: ChiTietNhomDocTheo }) {
 
     return (
         <Sheet>
-            <div className={`${LE} pt-6 pb-4`}>
-                <Link
-                    to="/noi/doc-theo"
-                    className="inline-flex min-h-11 items-center gap-1 text-label font-semibold text-ink-2 hover:text-ink"
-                >
-                    <ChevronLeft size={18} aria-hidden="true" />
-                    {t("docTheo.tieuDe")}
-                </Link>
+            <CanhBai
+                ten="lt-noi"
+                rong
+                dau={
+                    <Link to="/noi/doc-theo" aria-label={t('docTheo.tieuDe')} className={NUT_TREN_CANH}>
+                        <ChevronLeft size={24} aria-hidden="true" />
+                    </Link>
+                }
+            >
                 <h1 lang="en" className="text-headline font-bold">
                     {d.topic}
                 </h1>
-                <p className="mt-1 text-label text-ink-2 tabular-nums">
+                <p className="mt-1 text-label text-on-box/80 tabular-nums">
                     {[
                         d.level,
                         t("docTheo.viTri", {
@@ -114,7 +133,7 @@ function Nhom({ d }: { d: ChiTietNhomDocTheo }) {
                     />
                     {t("docTheo.chiChuaDat")}
                 </label>
-            </div>
+            </CanhBai>
             {!c ? (
                 <p className={`border-t border-line ${LE} py-5`}>
                     {t("docTheo.hetCau")}
@@ -151,16 +170,48 @@ function Nhom({ d }: { d: ChiTietNhomDocTheo }) {
                     <div className="mt-4">
                         <AudioButton text={c.text} url={c.audio_url} />
                     </div>
-                    <CongAi>
-                        <NutPhatAm
-                            key={c.id}
-                            sentenceId={c.id}
-                            chu={c.text}
-                            url={c.audio_url}
-                            nhan={t("docTheo.doc")}
-                            onKetQua={khiCham}
-                        />
-                    </CongAi>
+                    {mayCham ? (
+                        <CongAi>
+                            <NutPhatAm
+                                key={c.id}
+                                sentenceId={c.id}
+                                chu={c.text}
+                                url={c.audio_url}
+                                nhan={t("docTheo.doc")}
+                                onKetQua={khiCham}
+                            />
+                        </CongAi>
+                    ) : (
+                        <>
+                            {/* Máy không chấm được: ghi, nghe lại, tự đánh dấu. Khai tuổi, đồng ý AI (nếu còn thiếu) vẫn hiện. */}
+                            <CongAi>{null}</CongAi>
+                            {coMicro() && (
+                                <div className="mt-4">
+                                    <GhiNgheLai
+                                        key={c.id}
+                                        toiDaGiay={30}
+                                        mau={{ chu: c.text, url: c.audio_url }}
+                                    />
+                                </div>
+                            )}
+                            <label className="mt-3 flex min-h-11 items-center gap-2 font-semibold">
+                                <input
+                                    type="checkbox"
+                                    className="size-5 accent-tim"
+                                    checked={c.passed}
+                                    onChange={(e) =>
+                                        void danhDau(c.id, e.target.checked)
+                                    }
+                                />
+                                {t("ghiNghe.tuDat")}
+                            </label>
+                            {loiDat && (
+                                <p role="alert" className="text-danger-ink">
+                                    {t("ghiNghe.tuDatLoi")}
+                                </p>
+                            )}
+                        </>
+                    )}
                     <div className="mt-6 flex flex-wrap gap-2">
                         <button
                             type="button"

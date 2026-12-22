@@ -38,6 +38,13 @@ export default defineConfig({
             dependencies: ['dang-nhap'],
         },
         { name: 'dien-thoai', use: { ...devices['Pixel 7'], storageState: PHIEN_NGUOI_HOC, ...MICRO_GIA }, dependencies: ['dang-nhap'] },
+        // Giao diện L, đợt 18f: máy tính bảng chỉ chạy bộ rà ba cỡ màn của các màn luyện tập
+        {
+            name: 'may-tinh-bang',
+            testMatch: /luyen-tap-ba-co\.spec\.ts/,
+            use: { ...devices['Desktop Chrome'], viewport: { width: 820, height: 1180 }, hasTouch: true, storageState: PHIEN_NGUOI_HOC, ...MICRO_GIA },
+            dependencies: ['dang-nhap'],
+        },
     ],
     webServer: {
         command: `php artisan serve --host=127.0.0.1 --port=${port} --no-ansi`,

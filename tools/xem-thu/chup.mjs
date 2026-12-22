@@ -3,24 +3,29 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 
 const CO = {
+    hep: { viewport: { width: 320, height: 640 }, hasTouch: true, isMobile: true },
     'dien-thoai': devices['Pixel 7'],
     'may-tinh-bang': { viewport: { width: 820, height: 1180 }, hasTouch: true },
     'may-tinh': { viewport: { width: 1280, height: 800 } },
 };
 
 // Mỗi cảnh: tên ảnh, cỡ máy, đường dẫn trong app (d), các bước làm trước khi chụp.
+const NOI = '/noi/bo-de/lw-sp-goe-b1-01';
+const tra = async (p) => { const mo = p.getByRole('button', { name: /Mở câu hỏi/ }); if (await mo.isVisible()) await mo.click(); await p.getByText('Đúng', { exact: true }).click(); await p.getByRole('button', { name: 'Kiểm tra' }).click(); await p.getByRole('button', { name: 'Câu tiếp' }).click(); const thu = p.getByRole('button', { name: /Thu câu hỏi/ }); if (await thu.isVisible()) await thu.click(); await p.getByRole('button', { name: 'Tom', exact: true }).last().click(); };
 const CANH = [
-    { ten: '1-loi', co: 'dien-thoai', d: '/nghe/5/loi-thoai' },
-    { ten: '2-dang', co: 'dien-thoai', d: '/nghe/5/loi-thoai', buoc: async (p) => { await p.getByRole('button', { name: 'Nghe từ câu 2' }).tap(); await p.waitForTimeout(1300); } },
-    { ten: '3-hieu', co: 'dien-thoai', d: '/nghe/5/cau-hoi', buoc: async (p) => { await p.getByRole('button', { name: 'Phát' }).tap(); } },
-    { ten: '4-chep', co: 'dien-thoai', d: '/nghe/5', buoc: async (p) => { await p.getByRole('button', { name: /^Nghe/ }).first().tap(); await p.waitForTimeout(600); } },
-    { ten: '5-bang', co: 'may-tinh-bang', d: '/nghe/5/cau-hoi' },
-    { ten: '6-may-tinh', co: 'may-tinh', d: '/nghe/5/loi-thoai', buoc: async (p) => { await p.getByRole('button', { name: 'Nghe từ câu 3' }).click(); await p.waitForTimeout(900); } },
+    { ten: '1-hep-bai-tap', co: 'hep', d: '/bai-tap/lam?bo=x&thu-tu=1&n=20', buoc: async (p) => { await p.getByRole('textbox').tap(); await p.getByRole('textbox').fill('null eins'); } },
+    { ten: '2-hep-doc', co: 'hep', d: '/doc/7', buoc: async (p) => { await p.getByRole('button', { name: /Mở câu hỏi/ }).click(); } },
+    { ten: '3-hep-nghe', co: 'hep', d: '/nghe/5/loi-thoai', buoc: async (p) => { await p.getByRole('button', { name: 'Nghe từ câu 2' }).click(); await p.waitForTimeout(800); } },
+    { ten: '4-hep-noi', co: 'hep', d: NOI, caTrang: true },
+    { ten: '5-bang-bai-tap', co: 'may-tinh-bang', d: '/bai-tap/lam?bo=x&thu-tu=1&n=20', buoc: async (p) => { await p.getByRole('textbox').click(); await p.getByRole('textbox').fill('null eins'); } },
+    { ten: '6-bang-doc', co: 'may-tinh-bang', d: '/doc/7', buoc: tra },
+    { ten: '7-bang-nghe', co: 'may-tinh-bang', d: '/nghe/5/loi-thoai', buoc: async (p) => { await p.getByRole('button', { name: 'Nghe từ câu 2' }).click(); await p.waitForTimeout(800); } },
+    { ten: '8-bang-chep', co: 'may-tinh-bang', d: '/nghe/5' },
 ];
 
 const RA = '/tmp/xem-thu';
 mkdirSync(RA, { recursive: true });
-const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome' });
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome', args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'] });
 for (const c of CANH) {
     const p = await (await b.newContext(CO[c.co])).newPage();
     // Chromium ở đây không có giọng Đức: giả một giọng, mỗi câu đọc 4 giây
@@ -36,6 +41,8 @@ for (const c of CANH) {
     await p.waitForTimeout(1200);
     await c.buoc?.(p);
     await p.waitForTimeout(700);
+    const tran = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    if (tran > 0) console.log(`TRÀN NGANG ${c.ten}: ${tran}px`);
     await p.screenshot({ path: `${RA}/${c.ten}.png`, fullPage: !!c.caTrang });
 }
 await b.close();

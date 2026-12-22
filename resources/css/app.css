@@ -399,3 +399,15 @@ html[data-dang-go] [data-an-khi-go] {
 [data-motion="reduce"] .lb-nhip {
     animation: none;
 }
+
+/* Giao diện L, đợt 18e: rê chuột thì thẻ gợi ý thẳng lại và nhấc lên (góc nghiêng đặt ở style) */
+.lb-the-goi {
+    transition: rotate 300ms var(--ease-out), translate 300ms var(--ease-out);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .lb-the-goi:hover {
+        rotate: 0deg !important;
+        translate: 0 -4px;
+    }
+}

@@ -74,9 +74,9 @@ test('lời thoại "Im Café": ba câu; → đổi câu đang chọn; Space ph�
     await expect(page.getByRole('button', { name: 'Phát', exact: true })).toBeVisible();
 
     await page.keyboard.press('r');
-    await expect(page.getByRole('checkbox', { name: 'Lặp lại câu này' })).toBeChecked();
+    await expect(page.getByRole('button', { name: 'Lặp lại câu này' })).toHaveAttribute('aria-pressed', 'true');
     await page.keyboard.press('s');
-    await expect(page.getByRole('checkbox', { name: 'Chậm (0,75×)' })).toBeChecked();
+    await expect(page.getByRole('button', { name: 'Chậm (0,75×)' })).toHaveAttribute('aria-pressed', 'true');
 
     // Bấm nút của câu 3: câu 3 thành câu đang chọn
     await page.getByRole('button', { name: 'Nghe từ câu 3' }).click();

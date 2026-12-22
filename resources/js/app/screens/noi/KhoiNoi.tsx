@@ -32,6 +32,9 @@ function Nhan({ l, title }: { l: string; title?: string }) {
     );
 }
 
+/** Thẻ gợi ý là những tờ giấy đặt lệch nhau một chút (giao diện L đợt 18e). */
+const GOC = [-3, 2, -1.5, 3, -4, 1];
+
 /** Vẽ dãy khối của một phần bộ đề nói (đề hoặc bài mẫu), đệ quy với nhóm. Nội dung tiếng Đức có lang="de". */
 export function KhoiNoi({ ds }: { ds: Khoi[] }) {
     return (
@@ -49,7 +52,26 @@ export function KhoiNoi({ ds }: { ds: Khoi[] }) {
                             </p>
                         </>
                     )}
-                    {k.k === "list" && (
+                    {k.k === "list" && k.l === "cards" && (
+                        <>
+                            <Nhan l={k.l} />
+                            <ul
+                                lang="de"
+                                className="mt-3 mb-2 grid max-w-[34rem] grid-cols-[repeat(auto-fit,minmax(7.25rem,1fr))] gap-3 px-1"
+                            >
+                                {k.i.map((x, j) => (
+                                    <li
+                                        key={j}
+                                        style={{ rotate: `${GOC[j % GOC.length]}deg` }}
+                                        className="lb-the-goi grid min-h-20 place-items-center rounded-sm border-t-4 border-nhan bg-paper px-3 py-3 text-center font-display font-bold break-words shadow-sheet"
+                                    >
+                                        {x}
+                                    </li>
+                                ))}
+                            </ul>
+                        </>
+                    )}
+                    {k.k === "list" && k.l !== "cards" && (
                         <>
                             <Nhan l={k.l} />
                             <ul

@@ -24,8 +24,48 @@ function loaiLoi(e: unknown): LoiMicro {
     return 'loi';
 }
 
+/** Đo mức âm của luồng micro; trình duyệt không có AudioContext thì thôi (chỉ mất dải sóng). Trả hàm dừng đo. */
+function doMuc(luong: MediaStream, bao: (muc: number) => void): () => void {
+    const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!Ctx) return () => undefined;
+    try {
+        const ctx = new Ctx();
+        const nghe = ctx.createAnalyser();
+        // Gần trọn một nhịp đo (100 ms), để không lọt tiếng ngắn
+        nghe.fftSize = 4096;
+        ctx.createMediaStreamSource(luong).connect(nghe);
+        // Safari có thể tạo ra ở trạng thái tạm dừng
+        void ctx.resume?.();
+        const dem = new Uint8Array(nghe.fftSize);
+        const h = setInterval(() => {
+            nghe.getByteTimeDomainData(dem);
+            let tong = 0;
+            for (const x of dem) tong += ((x - 128) / 128) ** 2;
+            // Giọng nói thường có RMS dưới 0,3: kéo lên cho dễ thấy
+            bao(Math.min(1, Math.sqrt(tong / dem.length) * 3.5));
+        }, 100);
+        return () => {
+            clearInterval(h);
+            void ctx.close?.();
+        };
+    } catch {
+        return () => undefined;
+    }
+}
+
 /** Bắt đầu ghi; tự dừng sau toiDaGiay giây (onGiay báo số giây đã ghi, onTuDung khi tự dừng). Lỗi micro ném LoiGhiAm. */
-export async function batDauGhi({ toiDaGiay, onGiay, onTuDung }: { toiDaGiay: number; onGiay?: (giay: number) => void; onTuDung?: () => void }): Promise<PhienGhi> {
+export async function batDauGhi({
+    toiDaGiay,
+    onGiay,
+    onTuDung,
+    onMuc,
+}: {
+    toiDaGiay: number;
+    onGiay?: (giay: number) => void;
+    onTuDung?: () => void;
+    /** Mức âm 0 đến 1, mười lần mỗi giây (đợt 18e: dải sóng). */
+    onMuc?: (muc: number) => void;
+}): Promise<PhienGhi> {
     if (!coMicro()) throw new LoiGhiAm('khong-co');
 
     let luong: MediaStream;
@@ -35,7 +75,11 @@ export async function batDauGhi({ toiDaGiay, onGiay, onTuDung }: { toiDaGiay: nu
         throw new LoiGhiAm(loaiLoi(e));
     }
 
-    const tat = () => luong.getTracks().forEach((t) => t.stop());
+    const thoiDo = onMuc ? doMuc(luong, onMuc) : () => undefined;
+    const tat = () => {
+        thoiDo();
+        luong.getTracks().forEach((t) => t.stop());
+    };
     let may: MediaRecorder;
     try {
         may = new MediaRecorder(luong);

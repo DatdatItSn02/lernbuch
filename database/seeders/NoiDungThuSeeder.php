@@ -737,7 +737,7 @@ class NoiDungThuSeeder extends Seeder
     ): int {
         $bay = time();
         $id = (int) DB::table('cards')->insertGetId([
-            'lang' => 'de', 'collection' => $bo, 'card_key' => 'k-'.(++$this->soThe), 'owner_user_id' => $chu, 'topic_id' => $this->chuDe[$chuDe],
+            'lang' => 'de', 'collection' => $bo, 'card_key' => 'k-'.($this->soThe = max($this->soThe, count($this->the)) + 1), 'owner_user_id' => $chu, 'topic_id' => $this->chuDe[$chuDe],
             'front' => $front, 'article' => $article, 'gender' => ['der' => 'm', 'die' => 'f', 'das' => 'n'][$article] ?? null, 'pos' => $pos,
             'forms' => $forms, 'level' => $cap, 'level_min' => $capThap, 'level_max' => $capCao, 'image' => $image, 'tip' => $tip,
             'extra' => $extra !== null ? json_encode($extra, JSON_UNESCAPED_UNICODE) : null,

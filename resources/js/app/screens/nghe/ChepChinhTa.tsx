@@ -1,6 +1,7 @@
 import { ChevronLeft, FileText, Pencil, Sparkles, Volume2 } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
+import { CanhBai, NUT_TREN_CANH } from '../../components/CanhBai';
 import { CauBamDuoc } from '../../components/CauBamDuoc';
 import { BangPhimTat } from '../../components/nghe/BangPhimTat';
 import { TrinhPhat } from '../../components/nghe/TrinhPhat';
@@ -23,6 +24,8 @@ import { so, t } from '../../i18n';
 import { useTaiKhoan } from '../../state/taiKhoan';
 import { KhongThay } from '../KhongThay';
 
+/** Link và nút phụ trong cảnh (nền box). */
+const LK_CANH = 'mt-1 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4';
 const NUT_VIEN =
     'inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong px-4 font-semibold transition-colors duration-200 hover:bg-sunken disabled:opacity-60';
 const NUT_CHINH =
@@ -179,37 +182,41 @@ function LamBai({ bai, sauKhiSua }: { bai: BaiNgheChiTiet; sauKhiSua: (b: BaiNgh
 
     return (
         <Sheet>
-            <div className="px-5 pt-6 pb-4 md:px-8">
-                <Link to="/nghe" className="inline-flex min-h-11 items-center gap-1 text-label font-semibold text-ink-2 hover:text-ink">
-                    <ChevronLeft size={18} aria-hidden="true" />
-                    {t('nghe.veNghe')}
-                </Link>
+            <CanhBai
+                ten="lt-nghe"
+                rong
+                dau={
+                    <Link to="/nghe" aria-label={t('nghe.veNghe')} className={NUT_TREN_CANH}>
+                        <ChevronLeft size={24} aria-hidden="true" />
+                    </Link>
+                }
+            >
                 <h1 className="text-headline font-bold break-words" lang="de">
                     {bai.title}
                 </h1>
                 {bai.own && !sua && (
-                    <button type="button" onClick={() => setSua(true)} className={`mt-2 ${NUT_VIEN}`}>
+                    <button type="button" onClick={() => setSua(true)} className={LK_CANH}>
                         <Pencil size={18} aria-hidden="true" />
                         {t('nghe.suaLoiThoai')}
                     </button>
                 )}
                 {!sua && (
-                    <p className="mt-2">
-                        <Link to={`/nghe/${bai.id}/loi-thoai`} className={NUT_VIEN}>
+                    <p>
+                        <Link to={`/nghe/${bai.id}/loi-thoai`} className={LK_CANH}>
                             <FileText size={18} aria-hidden="true" />
                             {t('nghe.xemLoiThoai')}
                         </Link>
                     </p>
                 )}
                 {!sua && !khach && coTabAi(toi?.ai) && bai.segments.length >= 3 && (
-                    <p className="mt-2">
-                        <Link to={`/nghe/${bai.id}/tu-vung`} className={NUT_VIEN}>
+                    <p>
+                        <Link to={`/nghe/${bai.id}/tu-vung`} className={LK_CANH}>
                             <Sparkles size={18} aria-hidden="true" />
                             {t('nghe.rutTu')}
                         </Link>
                     </p>
                 )}
-            </div>
+            </CanhBai>
 
             {sua ? (
                 <FormSua

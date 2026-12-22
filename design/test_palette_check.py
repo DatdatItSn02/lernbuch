@@ -16,7 +16,7 @@ TOKENS = (HERE / "tokens.css").read_text(encoding="utf-8")
 class PaletteCheckTest(unittest.TestCase):
     def test_doc_du_mau_sang_toi_va_mua(self):
         light, dark, seasons = palette_check.parse_tokens(TOKENS)
-        self.assertEqual(len(light), 42)
+        self.assertEqual(len(light), 45)
         self.assertEqual(set(light), set(dark), "bản tối phải ghi đè đủ mọi màu của bản sáng")
         self.assertEqual(sorted(seasons), ["autumn", "spring", "summer", "winter"])
         self.assertEqual(light["paper"], (97.5 / 100, 0.008, 75.0))

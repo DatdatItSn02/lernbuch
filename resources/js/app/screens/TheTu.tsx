@@ -219,7 +219,7 @@ function WordSheet({ id }: { id: string }) {
                         <DangTungDong the={word} />
                         {loiSaoBao}
                         {dongLoai}
-                        <NutPhatAm cardId={word.id} chu={word.front} url={word.audio} />
+                        <NutPhatAm cardId={word.id} chu={word.front} url={word.audio} tuGhi />
                         {theRieng}
                         <div className="mt-4 flex flex-wrap items-start gap-x-2 border-t border-line pt-1">
                             <NutTamNgung theId={word.id} dangNgung={word.suspended === true} />
@@ -247,7 +247,7 @@ function WordSheet({ id }: { id: string }) {
                         <AudioButton text={word.front} url={word.audio} />
                         <AudioButton text={word.front} url={word.audio} slow />
                     </div>
-                    <NutPhatAm cardId={word.id} chu={word.front} url={word.audio} />
+                    <NutPhatAm cardId={word.id} chu={word.front} url={word.audio} tuGhi />
                     {!word.own && <NutBaoLoi loai="card" ma={word.id} />}
                 </header>
                 )}

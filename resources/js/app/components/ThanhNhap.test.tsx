@@ -62,7 +62,7 @@ describe('thanh nhập', () => {
         expect(o().value).toBe('Ää');
     });
 
-    it('nút chính: màn khai thì dùng của màn; không khai thì "Ô tiếp", ô cuối là "Xong"', () => {
+    it('nút chính: màn khai thì dùng của màn; không khai thì "Ô tiếp", ô cuối là "Xong"', async () => {
         cham(true);
         const nut = vi.fn();
         const { unmount } = render(<Man nut={nut} />);
@@ -76,7 +76,9 @@ describe('thanh nhập', () => {
         fireEvent.click(nutThanh('Ô tiếp'));
         expect(document.activeElement).toBe(screen.getByRole('textbox', { name: 'ô hai' }));
         fireEvent.click(nutThanh('Xong'));
-        expect(thanh()).toBeNull();
+        // Ẩn sau một nhịp để cú bấm vào nút khác không bị màn xê dịch làm trượt
+        expect(thanh()).not.toBeNull();
+        await waitFor(() => expect(thanh()).toBeNull());
     });
 
     it('ô bị khoá mà màn không khai nút, hay ô bị gỡ khỏi trang: thanh tự ẩn', async () => {

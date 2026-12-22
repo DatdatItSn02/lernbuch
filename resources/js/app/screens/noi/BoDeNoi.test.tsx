@@ -1,7 +1,7 @@
 // Đức–Anh đợt 6 (docs/viec-de-en-dot-6.md mục 5.4): bộ đề nói tự luyện: danh sách, khối đề và mẫu lồng nhau, đánh dấu đã
 // luyện, lỗi mạng trả ô về như cũ.
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { giaApi, toiMau, type Tuyen } from "../../../test/fakeApi";
 import { renderAppCoTaiKhoan } from "../../../test/render";
 
@@ -175,5 +175,36 @@ describe("Bộ đề nói", () => {
         fireEvent.click(o2);
         expect(await within(p2).findByRole("alert")).toBeTruthy();
         expect(o2.checked).toBe(true);
+    });
+
+    it("đợt 18e: máy ghi được thì bài mẫu ẩn tới khi nói xong hoặc bấm bỏ qua; thẻ gợi ý; ba bước", async () => {
+        vi.stubGlobal("MediaRecorder", class {});
+        Object.defineProperty(navigator, "mediaDevices", {
+            value: { getUserMedia: () => Promise.reject(new Error("x")) },
+            configurable: true,
+        });
+        mo(`/noi/bo-de/${BO.code}`);
+        const p1 = await screen.findByRole("region", {
+            name: "Teil 1 · Gemeinsam planen",
+        });
+        expect(within(p1).queryByText("Wann feiern wir?")).toBeNull();
+        expect(within(p1).queryByText("Bài mẫu")).toBeNull();
+        expect(
+            within(within(p1).getByRole("list", { name: "Các bước" }))
+                .getAllByRole("listitem")
+                .map((x) => x.getAttribute("aria-current")),
+        ).toEqual(["step", null]);
+        expect(within(p1).getByText("Wann?").className).toContain("lb-the-goi");
+        fireEvent.click(
+            within(p1).getByRole("button", { name: "Bỏ qua, xem bài mẫu" }),
+        );
+        expect(within(p1).getByText("Wann feiern wir?")).toBeTruthy();
+        expect(
+            within(p1).getByRole("button", { name: "Nghe bài mẫu" }),
+        ).toBeTruthy();
+        // Phần kia vẫn ẩn
+        expect(screen.queryByText("Ich reise gern.")).toBeNull();
+        Reflect.deleteProperty(navigator, "mediaDevices");
+        vi.unstubAllGlobals();
     });
 });

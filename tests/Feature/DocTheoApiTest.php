@@ -95,6 +95,32 @@ it('lỗi: câu nháp 404, hai mục cùng lúc 422, sai chế độ 409, thẻ 
     expect(chamGia()->daNhan)->toBe([])->and(BoChamGia::CHU_NGAN)->not->toBe('');
 });
 
+it('tự đánh dấu câu đã đạt: ghi, bỏ dấu, không đổi phần trăm máy chấm; sai dạng 422, câu nháp 404, nhóm khoá 403, khách không ghi', function () {
+    $duong = "/api/v1/noi/doc-theo/cau/{$this->c1}/dat";
+    $this->putJson($duong, ['passed' => true])->assertOk()->assertExactJson(['data' => ['passed' => true]]);
+    $luc = DB::table('user_speaking_progress')->value('done_at');
+    $this->travel(5)->minutes();
+    $this->putJson($duong, ['passed' => true])->assertOk();
+    expect(DB::table('user_speaking_progress')->first(['attempts', 'best', 'done_at']))->toEqual((object) ['attempts' => 0, 'best' => null, 'done_at' => $luc]);
+    $this->getJson('/api/v1/noi/doc-theo/a1-food')->assertJsonPath('data.sentences.0.passed', true);
+    $this->putJson($duong, ['passed' => false])->assertOk();
+    $this->getJson('/api/v1/noi/doc-theo')->assertJsonPath('data.passed', 0);
+
+    $this->putJson($duong, [])->assertUnprocessable()->assertJsonValidationErrors('passed');
+    $nhap = DB::table('speaking_sentences')->where('status', 'draft')->value('id');
+    $this->putJson("/api/v1/noi/doc-theo/cau/{$nhap}/dat", ['passed' => true])->assertNotFound();
+
+    datGoiMo(false);
+    $this->actingAs(nguoiHocAi());
+    $b1 = DB::table('speaking_sentences')->where('group_key', 'b1-work')->value('id');
+    $this->putJson("/api/v1/noi/doc-theo/cau/{$b1}/dat", ['passed' => true])->assertForbidden()->assertJsonPath('code', 'can_goi');
+
+    $truoc = DB::table('user_speaking_progress')->count();
+    $this->actingAs(KhachXemThu::khach());
+    $this->putJson($duong, ['passed' => true])->assertOk();
+    expect(DB::table('user_speaking_progress')->count())->toBe($truoc);
+});
+
 it('gói Free: nhóm cấp B1 khoá (locked, 403 khi mở và khi chấm), A1 mở; khách xem được nhưng không ghi tiến độ', function () {
     datGoiMo(false);
     $free = nguoiHocAi();

@@ -58,6 +58,16 @@ export const API: Record<string, Muc> = {
             questions: [{ id: 31, kind: 'detail', question: 'Was möchte Tom?', options: ['einen Tee', 'einen Kaffee', 'ein Wasser'] }],
         },
     },
+    '/api/v1/noi/bo-de/lw-sp-goe-b1-01': {
+        data: {
+            code: 'lw-sp-goe-b1-01', title: 'Arbeit und Freizeit', certificate: 'Goethe-Zertifikat B1', level: 'B1', time: { prep: 15, exam: 15, mode: 'pair' }, tasks: [],
+            parts: [{
+                part: 1, type: 'joint_planning', title: 'Gemeinsam etwas planen', instructions: 'Ein Kollege hat Geburtstag. Planen Sie zusammen eine kleine Feier im Büro.', target_minutes: null, done: false,
+                blocks: [{ k: 'list', l: 'cards', i: ['Wann?', 'Wo?', 'Geschenk', 'Essen'] }],
+                sample: [{ k: 'dialogue', l: 'dialogue', turns: [{ s: 'A', t: 'Wann feiern wir?' }, { s: 'B', t: 'Am Freitag nach der Arbeit. Passt dir das?' }] }],
+            }],
+        },
+    },
     '/api/v1/tra-chu': (url: URL) => {
         const chu = url.searchParams.get('chu');
         const the = (id: number, front: string, d: object) => ({ id, collection: 'vocab', front, article: null, word: front, gender: null, pos: null, forms: null, level: null, image: null, audio: null, starred: false, ...d });
