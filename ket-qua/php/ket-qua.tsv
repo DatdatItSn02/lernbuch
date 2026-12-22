@@ -1103,7 +1103,7 @@ dat	pest	-	tests/Feature/DeLuyenQuanTriTest.php	phút, mức đạt sai báo đ�
 dat	pest	-	tests/Feature/DeLuyenQuanTriTest.php	phút, mức đạt sai báo đúng ô, không lưu with data set "dataset "mức đạt 101""
 dat	pest	-	tests/Feature/DeLuyenQuanTriTest.php	phút, mức đạt sai báo đúng ô, không lưu with data set "dataset "tên trống""
 dat	pest	-	tests/Feature/DeLuyenQuanTriTest.php	bảng con: thêm phần đủ bốn kỹ năng; sai kỹ năng, trùng nội dung, nội dung nháp, bài nghe không có câu hỏi báo lỗi
-hong	pest	-	tests/Feature/DeLuyenQuanTriTest.php	bảng con: điểm 0 và 101 báo lỗi; phần thứ 17 bị từ chối; xoá phần
+dat	pest	-	tests/Feature/DeLuyenQuanTriTest.php	bảng con: điểm 0 và 101 báo lỗi; phần thứ 17 bị từ chối; xoá phần
 dat	pest	-	tests/Feature/DeLuyenQuanTriTest.php	bảng con: nội dung bị ẩn hiện chữ "không còn dùng được"
 dat	pest	-	tests/Feature/DeLuyenQuanTriTest.php	người không có quyền xuất bản không đổi được trạng thái; vai trò không có quyền nội dung 403
 dat	pest	-	tests/Feature/DeLuyenQuanTriTest.php	xoá đề: xoá mềm, lượt làm của người học giữ nguyên; bảng hiện số lượt
