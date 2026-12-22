@@ -8,7 +8,7 @@ Fable viết 22/12 (23:30). Người làm: Opus. Nhánh `work/giao-dien-l`. Làm
 
 ## 2. Đọc gì trước
 
-Chỉ đọc: file này; mục 3, 4, 5 của `docs/lo-trinh-de-thi.md`; `app/Support/De/DeThi.php`; `tools/de-thi/mau/tao_a2.py` và 40 dòng đầu của `tools/de-thi/mau/noi_dung_a2_vi_du.py`; bảng "Ai đang giữ gì" của `docs/phoi-hop.md` trên `origin/main`. Không đọc các file đề A1, A2.
+Chỉ đọc: file này; mục 3, 4, 5 của `docs/lo-trinh-de-thi.md`; `app/Support/De/DeThi.php`; khung nội dung `tools/de-thi/mau/noi_dung_b1_khung.py` (bộ dựng `tools/de-thi/mau/tao_b1.py` đã viết và có test, không cần đọc code của nó); bảng "Ai đang giữ gì" của `docs/phoi-hop.md` trên `origin/main`. Không đọc các file đề A1, A2.
 
 ## 3. Khung file (mỗi mô-đun một file `database/data/de-thi/goethe-b1-0N-<m>.json`)
 
@@ -39,7 +39,7 @@ Thang điểm như thi thật, mỗi mô-đun 100 điểm, đạt từ 60:
 
 - `-p` để 30 phút: 15 phút chuẩn bị như thi thật cộng 15 phút nói; ghi điều này trong `gioi_thieu`.
 - Đề viết kèm `tieu_chi` dự phòng khi thiếu bảng: bốn tiêu chí `task` Erfüllung, `coherence` Kohärenz, `vocab` Wortschatz, `grammar` Strukturen, mỗi cái 10 điểm (đề `s3`: mỗi cái 5).
-- Giới hạn của bộ nhập: đoạn bài đọc tối đa 2.000 ký tự (bài dài thì chia nhiều đoạn), lượt lời 400 (lời dài thì cùng người nói nhiều lượt liền nhau), tên người nói 60, câu hỏi 300, lựa chọn 200, mỗi bài đọc tối đa 20 câu, đề nói 1.000, đề viết 2.000, bài mẫu 4.000, 1 đến 6 ý.
+- Giới hạn của bộ nhập: đoạn bài đọc tối đa 2.000 ký tự (bài dài thì chia nhiều đoạn), lượt lời 400 (lời dài thì cùng người nói nhiều lượt liền nhau), tên người nói 60, câu hỏi 300, lựa chọn 200, câu chứng minh (`ev`) 300, mỗi bài đọc tối đa 20 câu, đề viết và đề nói 1.000 (tính cả câu dặn bộ dựng thêm vào), bài mẫu 4.000, 1 đến 6 ý. Bộ dựng kiểm hết các giới hạn này.
 - Câu hỏi không được trùng chữ với câu khác cùng cấp (test đã kiểm): câu "Wer sagt das?" phải kèm ý diễn đạt lại, câu "Ist … für …?" khác nhau ở tên người.
 
 ## 4. Sửa bộ nhập trước khi soạn (`app/Support/De/DeThi.php`)
@@ -54,7 +54,8 @@ Kiểm bằng CI (đẩy riêng bước này trước khi viết nội dung).
 
 Theo mục 4 và 5 của lộ trình. Riêng đợt này:
 
-- Một bộ đề (bốn mô-đun) khoảng 3.000 từ tiếng Đức: mỗi lượt viết **một** file nội dung `/tmp/b1/dN.py`, chạy bộ dựng, sửa lỗi bộ dựng báo, rồi mới viết bộ kế. Năm bộ, năm lượt.
+- Bộ dựng có sẵn: `python3 tools/de-thi/mau/tao_b1.py tools/de-thi/noi-dung/b1 database/data/de-thi` đọc `d1.py` … `d5.py` (mỗi file một biến `DE` theo `noi_dung_b1_khung.py`), tự đánh số câu, ghép lựa chọn, thêm câu dặn, kiểm số câu, câu chứng minh, độ dài, câu trùng, tỉ lệ đúng/sai, rồi ghi bốn file cho mỗi bộ; có lỗi thì không ghi file nào, số từ lệch khung thì chỉ cảnh báo. Câu dặn và tên phần nằm trong bộ dựng: muốn đổi thì sửa ở đó. Test của bộ dựng: `python3 tools/de-thi/mau/test_tao_b1.py`.
+- Một bộ đề (bốn mô-đun) khoảng 3.000 từ tiếng Đức: mỗi lượt viết **một** file `tools/de-thi/noi-dung/b1/dN.py`, chạy bộ dựng, sửa lỗi nó báo, commit `[skip ci]` (mất phiên không mất bài), rồi mới viết bộ kế. Năm bộ, năm lượt. File nội dung B1 được commit (khác A1, A2): sau này người duyệt tiếng Đức góp ý thì sửa ở đây rồi dựng lại.
 - Chủ đề mỗi bộ khác nhau và không lặp chủ đề của bài cùng loại ở bộ khác (blog, bài báo, thảo luận, trình bày). Gợi ý: (1) chuyển nhà và hàng xóm, (2) học nghề và việc làm thêm, (3) sức khoẻ và thể thao, (4) du lịch và giao thông, (5) phương tiện số và thời gian rảnh.
 - So trùng với `B1/B1 Goethe/*.pdf` và `B1/B1 Telc/*.pdf` (lấy về bằng `device_stage_files`); hai cuốn sách nghe lớn thì thử, không đọc được chữ thì ghi lại.
 - Bản duyệt hai file: Lesen và Hören (`goethe-b1-*-[lh].json`), Schreiben và Sprechen (`goethe-b1-*-[sp].json`).

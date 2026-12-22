@@ -61,7 +61,7 @@ File gốc để đọc khung và để so trùng (thư mục người dùng đ�
 7. Đẩy nhánh, CI xanh, đẩy `main` (theo mục 1), chờ deploy, rồi workflow `nhap-de-thi`: `chay-thu` → `xuat-ban` → `xuat-ban` lần nữa (phải 0 mới, 0 sửa).
 8. Ghi kết quả vào file việc của đợt, bảng mục 2 ở trên, `docs/phoi-hop.md`.
 
-Không commit nội dung viết gọn và bộ dựng của từng cấp (file JSON là bản gốc); không commit bản duyệt.
+A1, A2: nội dung viết gọn không commit (file JSON là bản gốc). Từ B1: bộ dựng nằm ở `tools/de-thi/mau/tao_<cấp>.py` (B1 đã có `tao_b1.py`, khung `noi_dung_b1_khung.py`, test `test_tao_b1.py`; cấp sau chép rồi sửa), nội dung viết gọn commit ở `tools/de-thi/noi-dung/<cấp>/`. Không commit bản duyệt.
 
 ## 5. Luật viết đề
 
