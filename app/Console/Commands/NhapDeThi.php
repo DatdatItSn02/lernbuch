@@ -31,7 +31,7 @@ class NhapDeThi extends Command
         $tep = $ma !== '' ? array_filter(["{$thuMuc}/{$ma}.json"], 'is_file') : (glob("{$thuMuc}/*.json") ?: []);
 
         try {
-            $bc = (new DeThi)->chay(array_values($tep), (bool) $this->option('ghi'), (bool) $this->option('xuat-ban'));
+            $bc = (new DeThi)->chay($tep, (bool) $this->option('ghi'), (bool) $this->option('xuat-ban'));
         } catch (RuntimeException $e) {
             $this->error($e->getMessage());
 

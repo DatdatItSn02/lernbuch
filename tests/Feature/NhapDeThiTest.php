@@ -42,13 +42,27 @@ it('kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng �
     $doi($d);
     expect(implode("\n", DeThi::kiem($d)))->toContain($chu);
 })->with([
-    'chứng minh' => [function (array &$d) { $d['phan'][0]['cau'][0]['ev'] = 'Das steht nicht im Text.'; }, 'phan/h1/cau/1: câu chứng minh'],
-    'trùng' => [function (array &$d) { $d['phan'][3]['cau'][1]['sai'] = [$d['phan'][3]['cau'][1]['a']]; }, 'phan/l1/cau/2: lựa chọn trùng'],
-    'điểm' => [function (array &$d) { $d['phan'][0]['diem'] = 7; }, 'tổng điểm các phần (61)'],
-    'người nói' => [function (array &$d) { $d['phan'][1]['loi_thoai'][0][0] = ''; }, 'phan/h2: câu 1 thiếu người nói'],
-    'biểu mẫu' => [function (array &$d) { array_pop($d['phan'][6]['o']); }, 'phan/s1: biểu mẫu'],
-    'kỹ năng' => [function (array &$d) { $d['phan'][0]['ky_nang'] = 'sing'; }, 'phan/h1: ky_nang lạ'],
-    'rỗng' => [function (array &$d) { $d = []; }, 'phan: cần 1 đến'],
+    'chứng minh' => [function (array &$d) {
+        $d['phan'][0]['cau'][0]['ev'] = 'Das steht nicht im Text.';
+    }, 'phan/h1/cau/1: câu chứng minh'],
+    'trùng' => [function (array &$d) {
+        $d['phan'][3]['cau'][1]['sai'] = [$d['phan'][3]['cau'][1]['a']];
+    }, 'phan/l1/cau/2: lựa chọn trùng'],
+    'điểm' => [function (array &$d) {
+        $d['phan'][0]['diem'] = 7;
+    }, 'tổng điểm các phần (61)'],
+    'người nói' => [function (array &$d) {
+        $d['phan'][1]['loi_thoai'][0][0] = '';
+    }, 'phan/h2: câu 1 thiếu người nói'],
+    'biểu mẫu' => [function (array &$d) {
+        array_pop($d['phan'][6]['o']);
+    }, 'phan/s1: biểu mẫu'],
+    'kỹ năng' => [function (array &$d) {
+        $d['phan'][0]['ky_nang'] = 'sing';
+    }, 'phan/h1: ky_nang lạ'],
+    'rỗng' => [function (array &$d) {
+        $d = [];
+    }, 'phan: cần 1 đến'],
 ]);
 
 it('chạy thử không ghi gì; file hỏng hay mã lạ thì báo lỗi, không ghi', function () {
