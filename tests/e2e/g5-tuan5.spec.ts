@@ -77,8 +77,8 @@ test('vào Bài đọc từ Bài tập; lọc Tin; đọc "Im Supermarkt", tra c
     await page.getByRole('button', { name: 'Brot', exact: true }).first().click();
     const bang = page.getByRole('region', { name: 'Nghĩa của “Brot”' });
     await expect(bang.getByRole('link', { name: /das Brot/ })).toBeVisible();
-    await bang.getByRole('button', { name: /^Đánh sao/ }).click();
-    await expect(bang.getByRole('button', { name: /^Bỏ sao/ })).toHaveAttribute('aria-pressed', 'true');
+    await bang.getByRole('button', { name: /^Lưu vào sổ tay/ }).click();
+    await expect(bang.getByRole('button', { name: /^Đã lưu vào sổ tay/ })).toHaveAttribute('aria-pressed', 'true');
 
     // Ba câu đã xuất bản, không có câu nháp thứ tư; hai đúng một sai
     await expect(page.getByRole('group', { name: /Wie viele Äpfel/ })).toHaveCount(0);

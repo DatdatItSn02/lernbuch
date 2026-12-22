@@ -16,4 +16,31 @@ export const API: Record<string, Muc> = {
             cau(4, { kind: 'open', mode: 'write', prompt: 'Schreiben Sie über sich.', answers: ['Ich heiße Sofia.'] }),
         ],
     },
+    '/api/v1/doc/7': {
+        data: {
+            id: 7, title: 'Ein Tag am See', kind: 'story', level: 'A1', words: 140, intro: null, objective: 'Understand a day at the lake.', minutes: 10,
+            glossary: [{ de: 'der See', en: 'lake', focus: true }, { de: 'treffen', en: 'to meet', def: 'jemanden sehen' }],
+            paragraphs: [
+                'Mia wohnt in einer Stadt. Sie ist Studentin und lernt jeden Tag viel. Am Samstag hat sie aber frei.',
+                '## Am See',
+                'Am Samstag fährt sie mit dem Fahrrad an den See. Dort trifft sie Tom. Tom hat einen roten Ball dabei. Sie spielen und schwimmen zusammen.',
+                'Am Abend essen sie im Restaurant. Das Essen ist gut und nicht teuer. Dann fährt Mia wieder nach Hause.',
+            ],
+            source: null, source_url: null, read: false, quiz: null, quota: null,
+            questions: [
+                { id: 21, kind: 'detail', type: 'tfn', question: 'Mia hat eine Schwester.', options: ['richtig', 'falsch', 'nicht'] },
+                { id: 25, kind: 'main', question: 'Was hat Tom dabei?', options: ['einen Ball', 'ein Fahrrad', 'ein Buch'] },
+                { id: 26, kind: 'detail', type: 'gap', question: 'Mia fährt mit dem ____ an den See.', options: [] },
+                { id: 22, kind: 'detail', type: 'match', question: 'Was passt?', left: ['Mia', 'Tom'], options: ['hat einen Ball', 'wohnt in der Stadt'] },
+                { id: 24, kind: 'detail', type: 'open', question: 'Was machen Sie am Samstag?', options: [], sample: { de: 'Ich fahre Rad.', en: 'I cycle.' }, criteria: ['Aktivität'] },
+            ],
+        },
+    },
+    '/api/v1/tra-chu': (url: URL) => {
+        const chu = url.searchParams.get('chu');
+        const the = (id: number, front: string, d: object) => ({ id, collection: 'vocab', front, article: null, word: front, gender: null, pos: null, forms: null, level: null, image: null, audio: null, starred: false, ...d });
+        if (chu === 'See') return { data: [the(1, 'der See', { article: 'der', word: 'See', pos: 'noun', forms: 'die Seen', meanings: { vi: 'hồ', en: 'lake' } }), the(2, 'die See', { article: 'die', word: 'See', pos: 'noun', meanings: { vi: 'biển', en: 'sea' } })], meta: { kind: 'ok', lemma: null, note: null } };
+        if (chu === 'hat') return { data: [the(3, 'haben', { pos: 'verb', meanings: { vi: 'có', en: 'to have' } })], meta: { kind: 'ok', lemma: 'haben', note: null } };
+        return { data: [], meta: { kind: 'name', lemma: null, note: null } };
+    },
 };

@@ -10,8 +10,10 @@ const CO = {
 
 // Mỗi cảnh: tên ảnh, cỡ máy, đường dẫn trong app (d), các bước làm trước khi chụp.
 const CANH = [
-    { ten: '1-o-dien', co: 'dien-thoai', d: '/bai-tap/lam?bo=x&thu-tu=1&n=20', buoc: async (p) => { const o = p.getByRole('textbox'); await o.tap(); await o.fill('null eins'); } },
-    { ten: '2-o-dien-may-tinh', co: 'may-tinh', d: '/bai-tap/lam?bo=x&thu-tu=1&n=20', buoc: async (p) => { await p.getByRole('textbox').fill('null eins'); } },
+    { ten: '1-tra-hat', co: 'dien-thoai', d: '/doc/7', buoc: async (p) => { await p.getByRole('button', { name: 'hat', exact: true }).last().tap(); } },
+    { ten: '2-tra-see', co: 'dien-thoai', d: '/doc/7', buoc: async (p) => { await p.getByRole('button', { name: 'See', exact: true }).last().tap(); } },
+    { ten: '3-tra-ten', co: 'dien-thoai', d: '/doc/7', toi: true, buoc: async (p) => { await p.getByRole('button', { name: 'Tom', exact: true }).last().tap(); } },
+    { ten: '4-tra-may-tinh', co: 'may-tinh', d: '/doc/7', buoc: async (p) => { await p.getByRole('button', { name: 'See', exact: true }).last().click(); } },
 ];
 
 const RA = '/tmp/xem-thu';

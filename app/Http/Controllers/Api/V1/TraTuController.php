@@ -37,9 +37,11 @@ class TraTuController extends Controller
     public function traChu(Request $request): JsonResponse
     {
         $user = $this->nguoiDung($request);
-        $hopLe = $request->validate(['chu' => ['required', 'string', 'max:120']]);
+        $hopLe = $request->validate(['chu' => ['required', 'string', 'max:120'], 'dau_cau' => ['sometimes', 'boolean']]);
+        $kq = TraTu::traChu($user, (string) $hopLe['chu'], (bool) ($hopLe['dau_cau'] ?? false));
 
-        return response()->json(['data' => TraTu::traChu($user, (string) $hopLe['chu'])]);
+        // meta (đợt 18d): kind ok | name (có thể là tên riêng) | none; lemma "sein" khi bấm "bin"; note "in + dem" khi bấm "im"
+        return response()->json(['data' => $kq['items'], 'meta' => ['kind' => $kq['kind'], 'lemma' => $kq['lemma'], 'note' => $kq['note']]]);
     }
 
     /** 20 lần tra gần nhất, kèm thẻ đã mở (nếu thẻ còn xem được). */

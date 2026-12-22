@@ -152,7 +152,7 @@ Bản mẫu màn 4.
 ## 10. Thứ tự làm
 
 - [x] 18a (22/12, trên nhánh): thanh nhập, phím ký tự, nhắc bàn phím tiếng Việt.
-- [ ] 18d: tra chữ (gộp, bất quy tắc, tên riêng, đo).
+- [x] 18d (22/12, trên nhánh): tra chữ (gộp, bất quy tắc, tên riêng, đo).
 - [ ] 18c: trả lời từng câu, hai cột.
 - [ ] 18b: dòng đang đọc, máy phát dính đáy.
 - [ ] 18e: micro ở mọi màn Nói.
@@ -168,6 +168,12 @@ Bản mẫu màn 4.
   - `CanhBai` (ảnh trên, chữ dưới ảnh) dùng ở `ChayBai` và bước Bài tập của trình học; đề bài vẽ vào cảnh bằng portal nên ảnh không dựng lại khi sang câu. Các màn khác lấy cảnh ở đợt của chúng.
   - Ô số chỉ hiện khi đề toàn chữ số (3 đến 12) và đáp án có đúng bằng ấy từ (đọc từng số); không thì đề hiện như thường.
   - `NoiDai.tsx`, `XepTrinhDo.tsx` không có ô gõ tiếng Đức nên không đổi.
+- **18d (22/12):**
+  - Máy chủ: các bước tìm nằm ở `TraTu::timKhop` (lệnh đo dùng chung), bước sau chỉ chạy khi bước trước không có thẻ **xem được**. Động từ bất quy tắc luôn cộng vào bước 1 ("weiß": trắng và wissen). Thêm so quá khứ đã chia ("lasen" → "las").
+  - Đuôi tính từ không áp cho chữ viết hoa giữa câu và không nhận danh từ ("Müller" không ra "der Müll").
+  - Có từ gốc mà chưa có thẻ ("vom") thì vẫn hiện "vom = von + dem" cùng câu chưa có.
+  - Nút sao trong thẻ tra đổi chữ thành "Lưu vào sổ tay" / "Đã lưu vào sổ tay". Màn Tra từ chưa gộp (lệch số `meta.total`).
+  - `app:do-tra-chu` và workflow `do-tra-chu` chạy trên web thật sau khi đợt 18 lên `main`.
 
 ## 12. Bàn giao sau 18a (Fable viết 22/12, 08:50): làm sao cho ít tốn
 

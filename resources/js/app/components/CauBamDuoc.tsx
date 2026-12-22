@@ -1,14 +1,14 @@
 import { Star, X } from 'lucide-react';
-import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from 'react';
 import { Link } from 'react-router';
-import { DongDang, TuDuc } from './Article';
+import { DongDang } from './Article';
+import { AudioButton } from './AudioButton';
 import { api } from '../lib/api';
 import type { SoTay, TheTomTat } from '../lib/noiDung';
 import { quenDaTai, useApi } from '../lib/useApi';
 import { useStore } from '../state/store';
 import { useTaiKhoan } from '../state/taiKhoan';
 import { t } from '../i18n';
-import { laGiaoDienL } from '../lib/giaoDien';
 
 /** Tách câu thành chữ (bấm được) và phần xen giữa (khoảng trắng, dấu câu). Chữ gồm cả dấu nối và lược: "geht's", "E-Mail". */
 export function tachChu(cau: string): { chu: string; laTu: boolean }[] {
@@ -23,9 +23,22 @@ export function tachChu(cau: string): { chu: string; laTu: boolean }[] {
     return ra;
 }
 
+/** Chữ thứ i của câu đứng đầu câu: đầu đoạn, hoặc sau . ! ? : (viết hoa ở đó không nói lên là tên riêng). */
+const oDauCau = (phan: { chu: string }[], i: number) => /(^|[.!?:]["“”„»«\s–-]*)$/u.test(
+    phan
+        .slice(0, i)
+        .map((p) => p.chu)
+        .join(''),
+);
+
+/** Bề rộng thẻ tra (px) khi khung đủ chỗ. */
+const RONG_THE = 352;
+type DangTra = { i: number; tren: number; trai: number };
+
 /**
  * Câu tiếng Đức bấm từng chữ để tra (GET /tra-chu). Cả câu là một điểm dừng Tab; mũi tên trái/phải đi giữa các chữ,
- * Enter hay Space để tra. sauCau (vd bản dịch) nằm ngay dưới câu; bảng tra hiện sau đó, không chen giữa câu và bản dịch.
+ * Enter hay Space để tra. Giao diện L đợt 18d: thẻ nghĩa nổi ngay dưới chữ; đóng khi bấm ra ngoài, Esc, cuộn đi xa.
+ * sauCau (vd bản dịch) nằm ngay dưới câu.
  */
 export function CauBamDuoc({ cau, className = '', sauCau, sang }: { cau: string; className?: string; sauCau?: ReactNode; sang?: [number, number] }) {
     const phan = tachChu(cau);
@@ -34,7 +47,7 @@ export function CauBamDuoc({ cau, className = '', sauCau, sang }: { cau: string;
     phan.reduce((n, p) => (dau.push(n), n + p.chu.length), 0);
     const trongSang = (i: number) => sang !== undefined && dau[i] < sang[1] && dau[i] + phan[i].chu.length > sang[0];
     const tu = phan.flatMap((p, i) => (p.laTu ? [i] : []));
-    const [chon, setChon] = useState<number | null>(null);
+    const [chon, setChon] = useState<DangTra | null>(null);
     const [dungO, setDungO] = useState(tu[0] ?? 0);
     const nhom = useRef<HTMLSpanElement>(null);
     const panelId = useId();
@@ -48,48 +61,113 @@ export function CauBamDuoc({ cau, className = '', sauCau, sang }: { cau: string;
         nhom.current?.querySelector<HTMLButtonElement>(`[data-o="${toi}"]`)?.focus();
     };
 
+    const bam = (i: number, nut: HTMLButtonElement) => {
+        if (chon?.i === i) return setChon(null);
+        const khung = nut.offsetParent instanceof HTMLElement ? nut.offsetParent.clientWidth : 0;
+        setChon({ i, tren: nut.offsetTop + nut.offsetHeight + 6, trai: Math.max(0, Math.min(nut.offsetLeft, khung - Math.min(khung, RONG_THE))) });
+    };
+    const dong = useCallback((veChu: boolean) => {
+        setChon((c) => {
+            if (c && veChu) nhom.current?.querySelector<HTMLButtonElement>(`[data-o="${c.i}"]`)?.focus();
+            return null;
+        });
+    }, []);
+
     return (
         <>
-            <p className={className}>
-                <span ref={nhom} role="group" aria-label={t('theTu.bamChu')} onKeyDown={diChuyen} lang="de">
-                    {phan.map((p, i) =>
-                        p.laTu ? (
-                            <button
-                                key={i}
-                                type="button"
-                                data-o={i}
-                                tabIndex={i === dungO ? 0 : -1}
-                                aria-expanded={chon === i}
-                                aria-controls={chon === i ? panelId : undefined}
-                                onFocus={() => setDungO(i)}
-                                onClick={() => setChon(chon === i ? null : i)}
-                                data-sang={trongSang(i) || undefined}
-                                className={`rounded-sm underline decoration-ink-3 decoration-dotted underline-offset-4 transition-colors duration-200 hover:bg-tim-tint ${
-                                    chon === i || trongSang(i) ? 'bg-tim-tint decoration-tim' : ''
-                                }`}
-                            >
-                                {p.chu}
-                            </button>
-                        ) : (
-                            <span key={i} data-sang={trongSang(i) || undefined} className={trongSang(i) ? 'bg-tim-tint' : undefined}>
-                                {p.chu}
-                            </span>
-                        ),
-                    )}
-                </span>
-            </p>
+            <div className="relative">
+                <p className={className}>
+                    <span ref={nhom} role="group" aria-label={t('theTu.bamChu')} onKeyDown={diChuyen} lang="de">
+                        {phan.map((p, i) =>
+                            p.laTu ? (
+                                <button
+                                    key={i}
+                                    type="button"
+                                    data-o={i}
+                                    tabIndex={i === dungO ? 0 : -1}
+                                    aria-expanded={chon?.i === i}
+                                    aria-controls={chon?.i === i ? panelId : undefined}
+                                    onFocus={() => setDungO(i)}
+                                    onClick={(e) => bam(i, e.currentTarget)}
+                                    data-sang={trongSang(i) || undefined}
+                                    className={`rounded-sm transition-colors duration-200 ${
+                                        chon?.i === i ? 'bg-nhan text-on-nhan' : `hover:bg-tim-tint ${trongSang(i) ? 'bg-tim-tint' : ''}`
+                                    }`}
+                                >
+                                    {p.chu}
+                                </button>
+                            ) : (
+                                <span key={i} data-sang={trongSang(i) || undefined} className={trongSang(i) ? 'bg-tim-tint' : undefined}>
+                                    {p.chu}
+                                </span>
+                            ),
+                        )}
+                    </span>
+                </p>
+                {chon && <TheTraChu key={chon.i} id={panelId} chu={phan[chon.i].chu} dauCau={oDauCau(phan, chon.i)} cho={chon} nhom={nhom} onDong={dong} />}
+            </div>
             {sauCau}
-            {chon !== null && <BangTraChu key={chon} id={panelId} chu={phan[chon].chu} onDong={() => setChon(null)} />}
         </>
     );
 }
 
-/** Bảng nghĩa của một chữ vừa bấm: tối đa 3 thẻ khớp, kèm link mở thẻ. */
-function BangTraChu({ id, chu, onDong }: { id: string; chu: string; onDong: () => void }) {
+type MucTra = TheTomTat & { card_ids?: number[] };
+type KetQuaTraChu = { data: MucTra[]; meta?: { kind: 'ok' | 'name' | 'none'; lemma: string | null; note: string | null } };
+
+/** Thẻ nghĩa của chữ vừa bấm: tối đa 3 mục (máy chủ đã gộp thẻ trùng), kèm sao, nghe, link mở thẻ. */
+function TheTraChu({
+    id,
+    chu,
+    dauCau,
+    cho,
+    nhom,
+    onDong,
+}: {
+    id: string;
+    chu: string;
+    dauCau: boolean;
+    cho: DangTra;
+    nhom: RefObject<HTMLSpanElement | null>;
+    onDong: (veChu: boolean) => void;
+}) {
     const { settings } = useStore();
-    const { duLieu, loi, sua } = useApi<{ data: TheTomTat[] }>(`/tra-chu?chu=${encodeURIComponent(chu)}`);
+    const { duLieu, loi, sua } = useApi<KetQuaTraChu>(`/tra-chu?chu=${encodeURIComponent(chu)}${dauCau ? '&dau_cau=1' : ''}`);
     const khach = useTaiKhoan().toi?.guest === true;
+    const the = useRef<HTMLDivElement>(null);
     const ds = duLieu?.data;
+    const { kind, lemma, note } = duLieu?.meta ?? { kind: 'ok', lemma: null, note: null };
+
+    useEffect(() => {
+        const ngoai = (e: PointerEvent) => {
+            const o = e.target as Node;
+            if (!the.current?.contains(o) && !nhom.current?.contains(o)) onDong(false);
+        };
+        // Bắt trước các phím tắt của màn (Esc của Chép chính tả là gõ lại)
+        const phim = (e: globalThis.KeyboardEvent) => {
+            if (e.key !== 'Escape') return;
+            e.stopPropagation();
+            onDong(true);
+        };
+        const doiCo = () => onDong(false);
+        document.addEventListener('pointerdown', ngoai);
+        document.addEventListener('keydown', phim, true);
+        window.addEventListener('resize', doiCo);
+        return () => {
+            document.removeEventListener('pointerdown', ngoai);
+            document.removeEventListener('keydown', phim, true);
+            window.removeEventListener('resize', doiCo);
+        };
+    }, [nhom, onDong]);
+
+    // Thẻ nằm thấp quá mép màn thì cuộn vừa đủ thấy; sau đó người học cuộn quá 80px thì đóng
+    useEffect(() => {
+        the.current?.scrollIntoView?.({ block: 'nearest' });
+        const luc = window.scrollY;
+        const cuon = () => Math.abs(window.scrollY - luc) > 80 && onDong(false);
+        window.addEventListener('scroll', cuon, { passive: true });
+        return () => window.removeEventListener('scroll', cuon);
+    }, [ds, onDong]);
+
     // G5 tuần 5: đánh sao ngay trong bảng tra (như batSao ở màn Tra từ); lỗi thì trả lại như cũ
     const batSao = async (the: TheTomTat) => {
         const sao = !the.starred;
@@ -104,47 +182,73 @@ function BangTraChu({ id, chu, onDong }: { id: string; chu: string; onDong: () =
         }
     };
     const langs = (['vi', 'en', 'zh'] as const).filter((l) => settings.langs[l]);
+    const bao = loi ? t('theTu.traChuLoi', { chu }) : !ds ? t('theTu.traChuDangTra', { chu }) : ds.length > 0 ? null : t(kind === 'name' ? 'theTu.traChuTenRieng' : 'theTu.traChuKhongCo', { chu });
 
     return (
-        <div id={id} role="region" aria-label={t('theTu.traChuCua', { chu })} className="mt-2 rounded-md bg-sunken px-4 py-3">
-            <div className="flex items-start justify-between gap-3">
-                <p aria-live="polite" className="min-w-0 pt-2.5 text-label text-ink-2">
-                    {loi ? t('theTu.traChuLoi', { chu }) : !ds ? t('theTu.traChuDangTra', { chu }) : ds.length === 0 ? t('theTu.traChuKhongCo', { chu }) : t('theTu.traChuCua', { chu })}
+        <div
+            ref={the}
+            id={id}
+            role="region"
+            aria-label={t('theTu.traChuCua', { chu })}
+            style={{ top: cho.tren, left: cho.trai, width: `min(100%, ${RONG_THE}px)` }}
+            className="absolute z-10 scroll-mt-20 scroll-mb-24 rounded-lg bg-box px-4 pt-3 pb-4 font-sans text-body font-normal text-on-box shadow-raised"
+        >
+            <button
+                type="button"
+                onClick={() => onDong(true)}
+                aria-label={t('theTu.traChuDong')}
+                className="float-right -mt-1 -mr-2 flex size-11 items-center justify-center rounded-md text-on-box/80 hover:bg-on-box/10 hover:text-on-box"
+            >
+                <X size={18} aria-hidden="true" />
+            </button>
+            <p aria-live="polite" className={bao ? 'py-1.5' : 'sr-only'}>
+                {bao ?? t('theTu.traChuCua', { chu })}
+            </p>
+            {lemma && (
+                <p lang="de" className="text-label text-on-box/80">
+                    {chu} {note ? `= ${note}` : `→ ${lemma}`}
                 </p>
-                <button type="button" onClick={onDong} aria-label={t('theTu.traChuDong')} className="-mr-2 flex size-11 shrink-0 items-center justify-center rounded-md text-ink-2 hover:bg-sunken hover:text-ink">
-                    <X size={18} aria-hidden="true" />
-                </button>
-            </div>
+            )}
             {ds && ds.length > 0 && (
-                <ul className="mt-1 divide-y divide-line">
-                    {ds.map((the) => (
-                        <li key={the.id} className="flex items-start gap-3 py-2">
-                            <div className="min-w-0 flex-1">
-                                <Link to={`/tu/${the.id}`} className="font-semibold underline-offset-2 hover:underline">
-                                    <TuDuc the={the} />
-                                </Link>
-                                <span className="ml-2 text-label text-ink-2">
-                                    <DongDang the={the} />
-                                </span>
+                <ul className="divide-y divide-on-box/25">
+                    {ds.map((x) => (
+                        <li key={x.id} className="py-3 first:pt-0 last:pb-0">
+                            <Link to={`/tu/${x.id}`} lang="de" className="font-display text-[1.5rem] leading-tight font-bold break-words underline-offset-4 hover:underline">
+                                {x.article ? (
+                                    <>
+                                        <span className="text-nhan">{x.article}</span> {x.word}
+                                    </>
+                                ) : (
+                                    x.front
+                                )}
+                            </Link>
+                            <p className="text-label text-on-box/80 [&_*]:text-on-box/80!">
+                                <DongDang the={x} />
+                            </p>
+                            <div className="clear-both mt-2 border-t border-on-box/25 pt-2">
                                 {langs.map((l) =>
-                                    the.meanings[l] ? (
-                                        <span key={l} lang={l} className={`block ${l === 'vi' ? '' : 'text-label text-ink-2'} ${l === 'zh' ? 'font-zh' : ''}`}>
-                                            {the.meanings[l]}
+                                    x.meanings[l] ? (
+                                        <span key={l} lang={l} className={`block ${l === 'vi' ? '' : 'text-label text-on-box/80'} ${l === 'zh' ? 'font-zh' : ''}`}>
+                                            {x.meanings[l]}
                                         </span>
                                     ) : null,
                                 )}
                             </div>
-                            {!khach && (
-                                <button
-                                    type="button"
-                                    aria-pressed={the.starred}
-                                    aria-label={t(the.starred ? 'soTay.boSao' : 'soTay.danhSao', { tu: the.front })}
-                                    onClick={() => void batSao(the)}
-                                    className={`flex size-11 shrink-0 items-center justify-center ${laGiaoDienL() ? 'rounded-pill' : 'rounded-md'} border border-line transition-colors duration-200 hover:bg-sunken ${the.starred ? 'text-warning-ink' : 'text-ink-2'}`}
-                                >
-                                    <Star size={20} aria-hidden="true" fill={the.starred ? 'currentColor' : 'none'} />
-                                </button>
-                            )}
+                            <div className="mt-3 flex flex-wrap items-center gap-2">
+                                {!khach && (
+                                    <button
+                                        type="button"
+                                        aria-pressed={x.starred}
+                                        onClick={() => void batSao(x)}
+                                        className="inline-flex min-h-11 items-center gap-2 rounded-md bg-nhan px-3 text-label font-bold text-on-nhan transition-colors duration-200 hover:bg-nhan-strong"
+                                    >
+                                        <Star size={18} aria-hidden="true" fill={x.starred ? 'currentColor' : 'none'} />
+                                        {t(x.starred ? 'theTu.daLuuSoTay' : 'theTu.luuSoTay')}
+                                        <span className="sr-only">: {x.front}</span>
+                                    </button>
+                                )}
+                                <AudioButton text={x.front} url={x.audio} iconOnly label={t('nghe.nghe')} />
+                            </div>
                         </li>
                     ))}
                 </ul>

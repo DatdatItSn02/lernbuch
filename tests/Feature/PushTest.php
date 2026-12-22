@@ -30,10 +30,14 @@ it('khoá: lần đầu sinh, lần sau trả đúng khoá đó; lưu mã hoá; 
     KhoaPush::quen();
     $dong = DB::table('settings')->where('name', KhoaPush::TEN)->first();
 
+    // 40 ký tự đầu của phần thân khoá; không soi 'MII' vì ba chữ đó có thể nằm sẵn trong khoá công khai ngẫu nhiên
+    $thanKhoa = substr((string) preg_replace('/-----[^-]+-----|\s+/', '', $k['pem']), 0, 40);
+    expect(strlen($thanKhoa))->toBe(40);
+
     expect(KhoaPush::lay())->toBe($k)
         ->and($k['public'])->toBe(Vapid::congKhai($k['pem']))
         ->and((int) $dong->is_secret)->toBe(1)
-        ->and((string) $dong->value)->not->toContain('PRIVATE KEY')->not->toContain('MII');
+        ->and((string) $dong->value)->not->toContain('PRIVATE KEY')->not->toContain($thanKhoa);
 
     DB::table('settings')->where('name', KhoaPush::TEN)->update(['value' => json_encode(['public' => $k['public'], 'private' => 'hỏng'])]);
     KhoaPush::quen();

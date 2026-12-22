@@ -4,6 +4,7 @@ namespace App\Support;
 
 use App\Models\User;
 use App\Support\Hoc\TienDoThe;
+use App\Support\TraTu\DangBatQuyTac;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -26,6 +27,8 @@ final class TraTu
 
     /** Kiểu đuôi động từ thường gặp → đuôi nguyên mẫu, để bấm "wohnst" trong câu ra "wohnen" (như Lernbuch). */
     private const DUOI_DONG_TU = [['en', ''], ['e', 'en'], ['st', 'en'], ['t', 'en'], ['te', 'en'], ['n', ''], ['ten', 'en'], ['test', 'en']];
+
+    private const KHONG_KHOP = ['khop' => [], 'buoc' => null, 'lemma' => null, 'note' => null];
 
     /**
      * $tienDo: lọc theo tiến độ (TienDoThe::LOC). Không có kết quả và không lọc thì kèm gợi ý cho chữ gõ sai.
@@ -73,45 +76,207 @@ final class TraTu
     }
 
     /**
-     * Bấm một chữ trong câu: tìm đúng dạng từ (số nhiều, dạng chia); không có thì thử đưa động từ về nguyên mẫu.
+     * Bấm một chữ trong câu (giao diện L đợt 18d): tìm thẻ của chữ qua timKhop, gộp thẻ trùng từ thành một mục.
      *
-     * @return list<array<string, mixed>> tối đa 3 thẻ
+     * @param  bool  $dauCau  chữ đứng đầu câu (viết hoa không nói lên gì)
+     * @return array{items: list<array<string, mixed>>, kind: 'ok'|'name'|'none', lemma: ?string, note: ?string} items tối đa 3 mục
      */
-    public static function traChu(User $user, string $chu): array
+    public static function traChu(User $user, string $chu, bool $dauCau = false): array
     {
-        $tu = mb_strtolower((string) preg_replace('/[^\p{L}\p{M}\-]/u', '', $chu));
+        $goc = self::chuTrongCau($chu);
+        $kq = $goc === '' || mb_strlen($goc) > 120 ? self::KHONG_KHOP : self::timKhop($user, $goc, $dauCau);
 
-        if ($tu === '' || mb_strlen($tu) > 120) {
-            return [];
+        if ($kq['khop'] === []) {
+            $ten = $goc !== '' && $kq['lemma'] === null && ! $dauCau && preg_match('/^\p{Lu}/u', $goc) === 1;
+
+            return ['items' => [], 'kind' => $ten ? 'name' : 'none', 'lemma' => $kq['lemma'], 'note' => $kq['note']];
         }
 
-        $khop = self::dangTu([$tu]);
-
-        if ($khop === []) {
-            foreach (self::DUOI_DONG_TU as [$cat, $them]) {
-                if (str_ends_with($tu, $cat) && mb_strlen($tu) - mb_strlen($cat) >= 3) {
-                    $goc = mb_substr($tu, 0, mb_strlen($tu) - mb_strlen($cat)).$them;
-                    $khop = array_filter(self::dangTu([$goc]), fn ($kieu) => $kieu === 'lemma');
-
-                    if ($khop !== []) {
-                        break;
-                    }
-                }
-            }
-        }
-
-        if ($khop === []) {
-            return [];
-        }
-
+        $khop = $kq['khop'];
         $dong = NoiDung::cacThe($user)->whereIn('cards.id', array_keys($khop))->get(NoiDung::cotTomTat())
             ->sortBy([
                 fn ($a, $b) => ($khop[(int) $a->id] === 'lemma' ? 0 : 1) <=> ($khop[(int) $b->id] === 'lemma' ? 0 : 1),
                 fn ($a, $b) => ($a->collection === 'vocab' ? 0 : 1) <=> ($b->collection === 'vocab' ? 0 : 1),
                 fn ($a, $b) => (int) $a->id <=> (int) $b->id,
-            ])->take(3)->values();
+            ])->values();
 
-        return NoiDung::tomTat($dong, $user);
+        return ['items' => self::gopThe($user, NoiDung::tomTat($dong, $user)), 'kind' => 'ok', 'lemma' => $kq['lemma'], 'note' => $kq['note']];
+    }
+
+    /** Chữ bấm trong câu, bỏ dấu câu và số, giữ hoa thường. */
+    private static function chuTrongCau(string $chu): string
+    {
+        return (string) preg_replace('/[^\p{L}\p{M}\-]/u', '', $chu);
+    }
+
+    /**
+     * Các bước tìm thẻ cho một chữ, dừng ở bước đầu có thẻ xem được: 1 đúng dạng từ; 2 bảng dạng bất quy tắc; 3 bảng động từ;
+     * 4 cắt đuôi động từ; 5 cắt đuôi tính từ. Riêng động từ bất quy tắc luôn được cộng vào bước 1 ("weiß" vừa là trắng vừa là wissen).
+     *
+     * @return array{khop: array<int, string>, buoc: ?int, lemma: ?string, note: ?string} khop: id thẻ → kiểu dạng
+     */
+    public static function timKhop(User $user, string $chu, bool $dauCau = false): array
+    {
+        $goc = self::chuTrongCau($chu);
+        $tu = mb_strtolower($goc);
+
+        if ($tu === '') {
+            return self::KHONG_KHOP;
+        }
+
+        $khop = self::xemDuoc($user, self::dangTu([$tu]));
+
+        if ($khop !== []) {
+            $dongTu = DangBatQuyTac::dongTu($tu);
+
+            return ['khop' => $khop + ($dongTu !== null ? self::theGoc($user, $dongTu) : []), 'buoc' => 1, 'lemma' => null, 'note' => null];
+        }
+
+        $bang = DangBatQuyTac::tra($tu);
+
+        if ($bang !== null) {
+            return ['khop' => self::theGoc($user, $bang['lemma']), 'buoc' => 2, ...$bang];
+        }
+
+        foreach (self::nguyenMauTheoBang($tu) as $nguyenMau => $theId) {
+            $khop = self::theGoc($user, (string) $nguyenMau) + ($theId !== null ? self::xemDuoc($user, [$theId => 'lemma']) : []);
+
+            if ($khop !== []) {
+                return ['khop' => $khop, 'buoc' => 3, 'lemma' => (string) $nguyenMau, 'note' => null];
+            }
+        }
+
+        foreach (self::DUOI_DONG_TU as [$cat, $them]) {
+            if (str_ends_with($tu, $cat) && mb_strlen($tu) - mb_strlen($cat) >= 3) {
+                $nguyenMau = mb_substr($tu, 0, mb_strlen($tu) - mb_strlen($cat)).$them;
+
+                if (($khop = self::theGoc($user, $nguyenMau)) !== []) {
+                    return ['khop' => $khop, 'buoc' => 4, 'lemma' => $nguyenMau, 'note' => null];
+                }
+            }
+        }
+
+        // Tính từ biến cách không bao giờ viết hoa giữa câu: "Müller" không phải "der Müll"
+        if ($dauCau || preg_match('/^\p{Lu}/u', $goc) !== 1) {
+            foreach (['en', 'er', 'es', 'em', 'e'] as $cat) {
+                $than = mb_substr($tu, 0, -mb_strlen($cat));
+
+                if (str_ends_with($tu, $cat) && mb_strlen($than) >= 3 && ($khop = self::theGoc($user, $than, boDanhTu: true)) !== []) {
+                    return ['khop' => $khop, 'buoc' => 5, 'lemma' => $than, 'note' => null];
+                }
+            }
+        }
+
+        return self::KHONG_KHOP;
+    }
+
+    /** @return array<int, string> thẻ người học xem được có nguyên mẫu đúng bằng chữ này */
+    private static function theGoc(User $user, string $tu, bool $boDanhTu = false): array
+    {
+        return self::xemDuoc($user, array_filter(self::dangTu([$tu]), fn ($kieu) => $kieu === 'lemma'), $boDanhTu);
+    }
+
+    /**
+     * @param  array<int, string>  $khop
+     * @return array<int, string>
+     */
+    private static function xemDuoc(User $user, array $khop, bool $boDanhTu = false): array
+    {
+        if ($khop === []) {
+            return [];
+        }
+
+        $id = NoiDung::cacThe($user)->whereIn('cards.id', array_keys($khop))
+            ->when($boDanhTu, fn (Builder $q) => $q->where(fn (Builder $q) => $q->whereNull('cards.pos')->orWhere('cards.pos', '!=', 'noun')))->pluck('cards.id')->all();
+
+        return array_intersect_key($khop, array_flip(array_map(intval(...), $id)));
+    }
+
+    /**
+     * Nguyên mẫu theo bảng Động từ: dạng du, er, quá khứ (cả khi chia: kamen, kamst → kam), phân từ hai.
+     *
+     * @return array<string, ?int> nguyên mẫu → id thẻ gắn với động từ
+     */
+    private static function nguyenMauTheoBang(string $tu): array
+    {
+        $quaKhu = [$tu];
+        foreach (['en', 'st', 't', 'n'] as $cat) {
+            if (str_ends_with($tu, $cat) && mb_strlen($tu) - mb_strlen($cat) >= 3) {
+                $quaKhu[] = mb_substr($tu, 0, -mb_strlen($cat));
+            }
+        }
+
+        $ra = [];
+        $dong = DB::table('verbs')->where('lang', NoiDung::LANG)->where('status', 'published')->whereNull('deleted_at')
+            ->where(fn (Builder $q) => $q->where('form_du', $tu)->orWhere('form_er', $tu)->orWhereIn('preterite', $quaKhu)->orWhere('perfect', 'like', '% '.NoiDung::choLike($tu)))
+            ->orderBy('id')->get(['infinitive', 'card_id', 'form_du', 'form_er', 'preterite', 'perfect']);
+
+        foreach ($dong as $d) {
+            // Cột không phân biệt dấu ("zahlt" bằng "zählt"): so lại đúng từng chữ
+            $dang = array_map(fn ($x) => mb_strtolower((string) $x), [$d->form_du, $d->form_er, last(explode(' ', (string) $d->perfect))]);
+
+            if (in_array($tu, $dang, true) || in_array(mb_strtolower((string) $d->preterite), $quaKhu, true)) {
+                $ra[(string) $d->infinitive] ??= $d->card_id !== null ? (int) $d->card_id : null;
+            }
+        }
+
+        return $ra;
+    }
+
+    /**
+     * Gộp các thẻ cùng mạo từ và từ (gói khoá học và gói chủ đề có thể cùng một từ) thành một mục: thẻ đại diện là thẻ người học
+     * đã có tiến độ, không thì thẻ đứng trước; nghĩa là hợp các nghĩa, bỏ trùng.
+     *
+     * @param  list<array<string, mixed>>  $the
+     * @return list<array<string, mixed>>
+     */
+    private static function gopThe(User $user, array $the): array
+    {
+        $nhom = [];
+        foreach ($the as $t) {
+            $nhom[mb_strtolower($t['article'].' '.$t['word'])][] = $t;
+        }
+
+        $nhom = array_slice(array_values($nhom), 0, 3);
+        $muc = TienDoThe::muc($user, array_column(array_merge(...$nhom), 'id'));
+
+        return array_map(function (array $ds) use ($muc): array {
+            $daiDien = collect($ds)->first(fn (array $t) => isset($muc[$t['id']])) ?? $ds[0];
+
+            if (count($ds) > 1) {
+                $nghia = [];
+                foreach ($ds as $t) {
+                    foreach ((array) $t['meanings'] as $lang => $chu) {
+                        $nghia[$lang][] = (string) $chu;
+                    }
+                }
+                $daiDien['meanings'] = (object) array_map(self::gopNghia(...), $nghia);
+                $daiDien['forms'] ??= collect($ds)->pluck('forms')->filter()->first();
+            }
+
+            return [...$daiDien, 'card_ids' => array_column($ds, 'id')];
+        }, $nhom);
+    }
+
+    /**
+     * "football, soccer" + "football" + "football / soccer" thành "football, soccer"; dấu phẩy trong ngoặc không tách.
+     *
+     * @param  list<string>  $cacNghia
+     */
+    private static function gopNghia(array $cacNghia): string
+    {
+        $ra = [];
+        foreach ($cacNghia as $chu) {
+            foreach (preg_split('/\s*[,;\/，；、]\s*(?![^(（]*[)）])/u', $chu) ?: [] as $n) {
+                $n = trim($n);
+
+                if ($n !== '') {
+                    $ra[mb_strtolower($n)] ??= $n;
+                }
+            }
+        }
+
+        return implode(', ', array_slice(array_values($ra), 0, 6));
     }
 
     /**

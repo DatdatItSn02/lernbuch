@@ -90,16 +90,16 @@ describe('Thẻ từ (API)', () => {
         const cau = screen.getAllByRole('group', { name: 'Bấm một chữ trong câu để tra nghĩa.' })[0];
         fireEvent.click(within(cau).getByRole('button', { name: 'Brötchen' }));
         const bang = await screen.findByRole('region', { name: 'Nghĩa của “Brötchen”' });
-        const sao = await within(bang).findByRole('button', { name: /^Đánh sao/ });
+        const sao = await within(bang).findByRole('button', { name: /^Lưu vào sổ tay/ });
         expect(sao.getAttribute('aria-pressed')).toBe('false');
         fireEvent.click(sao);
-        await waitFor(() => expect(within(bang).getByRole('button', { name: /^Bỏ sao/ }).getAttribute('aria-pressed')).toBe('true'));
+        await waitFor(() => expect(within(bang).getByRole('button', { name: /^Đã lưu vào sổ tay/ }).getAttribute('aria-pressed')).toBe('true'));
         expect(goi.find((g) => g.method === 'PUT')).toMatchObject({ url: '/api/v1/the/1/so-tay', body: { starred: true } });
 
         loi = true;
-        fireEvent.click(within(bang).getByRole('button', { name: /^Bỏ sao/ }));
+        fireEvent.click(within(bang).getByRole('button', { name: /^Đã lưu vào sổ tay/ }));
         await waitFor(() => expect(goi.filter((g) => g.method === 'PUT')).toHaveLength(2));
-        await waitFor(() => expect(within(bang).getByRole('button', { name: /^Bỏ sao/ }).getAttribute('aria-pressed')).toBe('true'));
+        await waitFor(() => expect(within(bang).getByRole('button', { name: /^Đã lưu vào sổ tay/ }).getAttribute('aria-pressed')).toBe('true'));
     });
 
     it('câu ví dụ là một điểm dừng Tab; mũi tên trái/phải, Home, End đi giữa các chữ', async () => {

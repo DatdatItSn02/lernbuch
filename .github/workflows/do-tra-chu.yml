@@ -1,0 +1,47 @@
+name: do-tra-chu
+
+# Đo tỉ lệ chữ trong bài đọc và lời thoại bấm vào có nghĩa (giao diện L đợt 18d): php artisan app:do-tra-chu trên alwaysdata, chỉ đọc.
+# Bấm chạy ở Actions → do-tra-chu. Báo cáo ghi vào nhánh ci-results (latest-do-tra-chu-do-tra-chu.txt).
+on:
+  workflow_dispatch:
+    inputs:
+      thieu:
+        description: 'Số chữ thiếu nhiều nhất cần in (0 đến 2000)'
+        required: false
+        default: '200'
+
+permissions:
+  contents: write   # chỉ để ghi kết quả vào nhánh ci-results
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  do-tra-chu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SSH_HOST: ssh-lernbuch.alwaysdata.net
+      SSH_USER: lernbuch
+      THIEU: ${{ inputs.thieu }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kiểm ô nhập
+        run: |
+          if ! printf '%s' "$THIEU" | grep -Eq '^([0-9]{1,3}|1[0-9]{3}|2000)$'; then echo "✘ thieu phải là số từ 0 đến 2000" | tee /tmp/do-tra-chu.log; exit 1; fi
+      - name: Nạp khoá SSH
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.ALWAYSDATA_SSH_KEY }}" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+      - name: Chạy app:do-tra-chu trên máy chủ
+        run: |
+          set -o pipefail
+          echo "== app:do-tra-chu, bản $(ssh "$SSH_USER@$SSH_HOST" 'basename "$(readlink -f ~/lernbuch/current)"')" | tee /tmp/do-tra-chu.log
+          ssh "$SSH_USER@$SSH_HOST" "php ~/lernbuch/current/artisan app:do-tra-chu --thieu=$THIEU -n" 2>&1 | tee -a /tmp/do-tra-chu.log
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/report.sh do-tra-chu "${{ job.status }}" /tmp/do-tra-chu.log

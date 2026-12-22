@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\V1\TraTuController;
 use App\Models\User;
 use Database\Seeders\NoiDungThuSeeder;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 
 // Tra từ (mục tự kiểm 16): gõ không dấu ở 4 thứ tiếng; "zahlen" và "zählen" ra đúng thẻ, từ khớp đúng chữ đứng đầu.
@@ -100,6 +101,91 @@ it('bấm một chữ trong câu: đúng dạng (số nhiều, dạng chia), vi�
         ->and($tra('Hund'))->toBe([])
         ->and($tra('...'))->toBe([]);
     $this->getJson('/api/v1/tra-chu')->assertStatus(422)->assertJsonValidationErrors('chu');
+});
+
+it('tra chữ gộp thẻ trùng: một mục cho mỗi từ, nghĩa hợp lại, thẻ đang học làm đại diện; khác mạo từ thì tách', function () {
+    $m = (new NoiDungThuSeeder)->tao();
+    $this->actingAs($user = User::factory()->create());
+    $id = [];
+    foreach ([['football, soccer', 'bóng đá'], ['Football', 'bóng đá'], ['football / soccer (a game, outdoors)', 'môn bóng đá']] as [$en, $vi]) {
+        $id[] = $m->themThe('t-so.v', 'der Fußball', 'noun', null, 1, 1, 1, ['vi' => $vi, 'en' => $en], ['lemma' => ['fußball']], 'der');
+    }
+    $m->themThe('t-so.v', 'der See', 'noun', null, 1, 1, 1, ['vi' => 'hồ'], ['lemma' => ['see']], 'der');
+    $m->themThe('t-so.v', 'die See', 'noun', null, 1, 1, 1, ['vi' => 'biển'], ['lemma' => ['see']], 'die');
+
+    $r = $this->getJson('/api/v1/tra-chu?chu='.rawurlencode('Fußball'))->assertOk()->assertJsonCount(1, 'data');
+    expect($r->json('data.0.id'))->toBe($id[0])
+        ->and($r->json('data.0.card_ids'))->toBe($id)
+        ->and($r->json('data.0.meanings.vi'))->toBe('bóng đá, môn bóng đá')
+        ->and($r->json('data.0.meanings.en'))->toBe('football, soccer, soccer (a game, outdoors)')
+        ->and($r->json('meta'))->toBe(['kind' => 'ok', 'lemma' => null, 'note' => null])
+        ->and(array_column($this->getJson('/api/v1/tra-chu?chu=See')->json('data'), 'front'))->toBe(['der See', 'die See']);
+
+    // Thẻ thứ ba đã có tiến độ: đánh sao và mở thẻ đi vào thẻ đó
+    DB::table('card_progress')->insert(['user_id' => $user->id, 'card_id' => $id[2], 'box' => 2]);
+    $this->getJson('/api/v1/tra-chu?chu='.rawurlencode('Fußball'))->assertJsonPath('data.0.id', $id[2])->assertJsonPath('data.0.card_ids', $id);
+});
+
+it('tra chữ ra từ gốc: bất quy tắc, giới từ gộp, biến cách, bảng động từ, đuôi tính từ', function () {
+    $m = (new NoiDungThuSeeder)->tao();
+    $m->taoLuyenTap();
+    $this->actingAs(User::factory()->create());
+    foreach (['sein' => 'verb', 'haben' => 'verb', 'mögen' => 'verb', 'weiß' => 'adj', 'wissen' => 'verb', 'in' => 'other', 'zu' => 'other', 'ein' => 'other', 'groß' => 'adj', 'lesen' => 'verb'] as $tu => $loai) {
+        $m->themThe('t-so.v', $tu, $loai, null, 1, 1, 1, ['vi' => "nghĩa {$tu}"], ['lemma' => [$tu]]);
+    }
+    $m->themThe('t-so.v', 'der Müll', 'noun', null, 1, 1, 1, ['vi' => 'rác'], ['lemma' => ['müll']], 'der');
+    $tra = function (string $chu, int $dauCau = 0): array {
+        $r = $this->getJson('/api/v1/tra-chu?chu='.rawurlencode($chu)."&dau_cau={$dauCau}")->assertOk();
+
+        return [array_column($r->json('data'), 'front'), $r->json('meta.lemma'), $r->json('meta.note')];
+    };
+
+    foreach (['bin', 'ist', 'war', 'Ist'] as $chu) {
+        expect($tra($chu))->toBe([['sein'], 'sein', null], $chu);
+    }
+    expect($tra('hat'))->toBe([['haben'], 'haben', null])
+        ->and($tra('möchte'))->toBe([['mögen'], 'mögen', null])
+        ->and($tra('im'))->toBe([['in'], 'in', 'in + dem'])
+        ->and($tra('zur'))->toBe([['zu'], 'zu', 'zu + der'])
+        ->and($tra('einem'))->toBe([['ein'], 'ein', null])
+        ->and($tra('weiß'))->toBe([['weiß', 'wissen'], null, null])
+        ->and($tra('las'))->toBe([['lesen'], 'lesen', null])
+        ->and($tra('lasen'))->toBe([['lesen'], 'lesen', null])
+        ->and($tra('gelesen'))->toBe([['lesen'], 'lesen', null])
+        ->and($tra('große'))->toBe([['groß'], 'groß', null])
+        ->and($tra('Große', 1))->toBe([['groß'], 'groß', null])
+        // Không có thẻ gốc vẫn cho biết dạng gộp
+        ->and($tra('vom'))->toBe([[], 'von', 'von + dem'])
+        // Họ người không phải tính từ biến cách của "Müll"; danh từ không nhận đuôi tính từ
+        ->and($tra('Müller'))->toBe([[], null, null])
+        ->and($tra('müller', 1))->toBe([[], null, null]);
+});
+
+it('tra chữ không có: viết hoa giữa câu có thể là tên riêng; đầu câu, viết thường, đã biết từ gốc thì không', function () {
+    (new NoiDungThuSeeder)->tao();
+    $this->actingAs(User::factory()->create());
+    $kind = fn (string $q) => $this->getJson('/api/v1/tra-chu?chu='.$q)->assertOk()->json('meta.kind');
+
+    expect($kind('Kreuzberg'))->toBe('name')
+        ->and($kind('Kreuzberg&dau_cau=1'))->toBe('none')
+        ->and($kind('kreuzberg'))->toBe('none')
+        ->and($kind('Vom'))->toBe('none')
+        ->and($kind('...'))->toBe('none')
+        ->and($kind('Brot'))->toBe('ok');
+    $this->getJson('/api/v1/tra-chu?chu=Brot&dau_cau=co')->assertStatus(422)->assertJsonValidationErrors('dau_cau');
+});
+
+it('app:do-tra-chu: đếm chữ của bài đã xuất bản theo cấp, in chữ thiếu; chưa có bài thì báo', function () {
+    $this->artisan('app:do-tra-chu')->expectsOutputToContain('Chưa có bài đọc')->assertSuccessful();
+
+    (new NoiDungThuSeeder)->tao();
+    $bay = time();
+    foreach ([['published', 'Das Brot ist gut. Kreuzberg ist xyzabc, xyzabc und Kreuzberg 12.'], ['draft', 'nhapnhap']] as $i => [$trangThai, $than]) {
+        DB::table('reading_texts')->insert(['lang' => 'de', 'title' => "Bài {$i}", 'kind' => 'story', 'body' => $than, 'level' => 1, 'status' => $trangThai, 'created_at' => $bay, 'updated_at' => $bay]);
+    }
+    Artisan::call('app:do-tra-chu');
+    $ra = Artisan::output();
+    expect($ra)->toContain('A1')->toContain('xyzabc 2')->toContain('kreuzberg 1')->not->toContain('nhapnhap')->not->toContain('brot 1');
 });
 
 it('lịch sử tra: ghi khi mở thẻ, mới nhất trước, gộp lần tra lặp lại, chỉ giữ 100 mục', function () {
