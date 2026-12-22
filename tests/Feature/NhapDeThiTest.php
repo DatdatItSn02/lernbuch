@@ -37,6 +37,29 @@ it('mọi file đề trong kho đều đạt phép kiểm; A1 đủ 15 câu nghe
         ->and($phan->sum('diem'))->toBe(60);
 });
 
+it('năm đề A1: cùng cấu trúc, mã khác nhau, câu đúng sai không dồn một phía, không câu nào lặp giữa các đề', function () {
+    $de = collect(glob(database_path('data/de-thi/goethe-a1-*.json')))->map(fn (string $f) => [...json_decode((string) file_get_contents($f), true), 'tep' => basename($f, '.json')]);
+    $khung = fn (array $d) => array_map(fn (array $p) => [$p['ma'], $p['ky_nang'], $p['diem'], count($p['cau'] ?? $p['o'] ?? $p['y'])], $d['phan']);
+    $cau = [];
+
+    foreach ($de as $d) {
+        expect($d['ma'])->toBe($d['tep'])->and($khung($d))->toBe($khung($de[0]))->and($d['thang'])->toBe($de[0]['thang']);
+
+        foreach (['h2', 'l1', 'l3'] as $ma) {
+            $dung = collect(collect($d['phan'])->firstWhere('ma', $ma)['cau'])->where('a', 'Richtig')->count();
+            expect($dung)->toBeGreaterThanOrEqual(2)->toBeLessThanOrEqual(3);
+        }
+
+        foreach ($d['phan'] as $p) {
+            foreach ($p['cau'] ?? [] as $c) {
+                $cau[] = preg_replace('/^\d+\. /', '', $c['q']);
+            }
+        }
+    }
+
+    expect($de)->toHaveCount(5)->and($de->pluck('ten')->unique())->toHaveCount(5)->and(array_unique($cau))->toHaveCount(150);
+});
+
 it('kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ', function (Closure $doi, string $chu) {
     $d = deThiMau();
     $doi($d);

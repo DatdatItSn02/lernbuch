@@ -1,0 +1,681 @@
+{
+ "ma": "goethe-a1-02",
+ "ten": "Goethe-Format A1 · Übungstest 2",
+ "cap": 1,
+ "phut": 80,
+ "chung_chi": "Format Goethe-Zertifikat A1",
+ "gioi_thieu": "Übungstest von Lernbuch mit eigenen Texten im Format der Prüfung Start Deutsch 1. Das ist keine offizielle Prüfung.",
+ "thang": {
+  "raw_max": 60,
+  "scaled_max": 100,
+  "factor": 1.66,
+  "pass_points": 60
+ },
+ "phan": [
+  {
+   "ma": "h1",
+   "ky_nang": "listen",
+   "ten": "Hören, Teil 1: Kurze Gespräche",
+   "diem": 6,
+   "loi_thoai": [
+    [
+     "Ansage",
+     "Nummer 1."
+    ],
+    [
+     "Kellner",
+     "Guten Tag, was möchten Sie trinken?"
+    ],
+    [
+     "Frau",
+     "Einen Kaffee, bitte."
+    ],
+    [
+     "Kellner",
+     "Tut mir leid, die Kaffeemaschine ist kaputt. Möchten Sie einen Tee?"
+    ],
+    [
+     "Frau",
+     "Nein, dann nehme ich ein Mineralwasser."
+    ],
+    [
+     "Ansage",
+     "Nummer 2."
+    ],
+    [
+     "Mann",
+     "Beginnt der Computerkurs heute Abend um sechs Uhr?"
+    ],
+    [
+     "Frau",
+     "Nein, um sechs Uhr öffnen wir die Tür. Der Kurs beginnt um halb sieben."
+    ],
+    [
+     "Mann",
+     "Und wann ist er zu Ende?"
+    ],
+    [
+     "Frau",
+     "Um acht Uhr."
+    ],
+    [
+     "Ansage",
+     "Nummer 3."
+    ],
+    [
+     "Mann",
+     "Wo ist denn mein Schlüssel?"
+    ],
+    [
+     "Frau",
+     "Ist er nicht in deiner Tasche?"
+    ],
+    [
+     "Mann",
+     "Nein, und auf dem Tisch ist er auch nicht."
+    ],
+    [
+     "Frau",
+     "Schau mal, er ist in deiner Jacke!"
+    ],
+    [
+     "Ansage",
+     "Nummer 4."
+    ],
+    [
+     "Frau",
+     "Herr Bauer, arbeiten Sie auch hier im Krankenhaus?"
+    ],
+    [
+     "Herr Bauer",
+     "Ja, aber ich bin kein Arzt. Ich bin Koch und arbeite in der Küche."
+    ],
+    [
+     "Frau",
+     "Ach so! Mein Bruder arbeitet auch hier. Er ist Krankenpfleger."
+    ],
+    [
+     "Ansage",
+     "Nummer 5."
+    ],
+    [
+     "Frau Lopez",
+     "Guten Abend, mein Name ist Lopez. Ich habe ein Zimmer reserviert."
+    ],
+    [
+     "Rezeption",
+     "Guten Abend, Frau Lopez. Sie haben Zimmer 312."
+    ],
+    [
+     "Frau Lopez",
+     "302?"
+    ],
+    [
+     "Rezeption",
+     "Nein, 312, im dritten Stock."
+    ],
+    [
+     "Ansage",
+     "Nummer 6."
+    ],
+    [
+     "Tim",
+     "Gehen wir heute Abend ins Kino?"
+    ],
+    [
+     "Eva",
+     "Ach nein, ich bin müde."
+    ],
+    [
+     "Tim",
+     "Kochen wir dann zu Hause?"
+    ],
+    [
+     "Eva",
+     "Ja, das machen wir. Ins Restaurant können wir am Samstag gehen."
+    ]
+   ],
+   "cau": [
+    {
+     "q": "1. Was trinkt die Frau?",
+     "a": "Wasser.",
+     "sai": [
+      "Kaffee.",
+      "Tee."
+     ],
+     "ev": "Nein, dann nehme ich ein Mineralwasser."
+    },
+    {
+     "q": "2. Wann beginnt der Computerkurs?",
+     "a": "Um 18.30 Uhr.",
+     "sai": [
+      "Um 18.00 Uhr.",
+      "Um 20.00 Uhr."
+     ],
+     "ev": "Der Kurs beginnt um halb sieben."
+    },
+    {
+     "q": "3. Wo ist der Schlüssel?",
+     "a": "In der Jacke.",
+     "sai": [
+      "In der Tasche.",
+      "Auf dem Tisch."
+     ],
+     "ev": "Schau mal, er ist in deiner Jacke!"
+    },
+    {
+     "q": "4. Was ist Herr Bauer von Beruf?",
+     "a": "Koch.",
+     "sai": [
+      "Arzt.",
+      "Krankenpfleger."
+     ],
+     "ev": "Ich bin Koch und arbeite in der Küche."
+    },
+    {
+     "q": "5. Welches Zimmer hat Frau Lopez?",
+     "a": "Zimmer 312.",
+     "sai": [
+      "Zimmer 302.",
+      "Zimmer 213."
+     ],
+     "ev": "Nein, 312, im dritten Stock."
+    },
+    {
+     "q": "6. Was machen Tim und Eva heute Abend?",
+     "a": "Sie kochen zu Hause.",
+     "sai": [
+      "Sie gehen ins Kino.",
+      "Sie gehen ins Restaurant."
+     ],
+     "ev": "Ja, das machen wir."
+    }
+   ]
+  },
+  {
+   "ma": "h2",
+   "ky_nang": "listen",
+   "ten": "Hören, Teil 2: Durchsagen",
+   "diem": 4,
+   "loi_thoai": [
+    [
+     "Ansage",
+     "Nummer 7."
+    ],
+    [
+     "Durchsage",
+     "Liebe Fahrgäste, dieser Bus fährt heute nur bis zum Marktplatz. Bitte steigen Sie dort aus und nehmen Sie die Straßenbahn."
+    ],
+    [
+     "Ansage",
+     "Nummer 8."
+    ],
+    [
+     "Durchsage",
+     "Liebe Gäste, unser Schwimmbad schließt heute schon um 18 Uhr. Morgen ist es wieder bis 21 Uhr geöffnet."
+    ],
+    [
+     "Ansage",
+     "Nummer 9."
+    ],
+    [
+     "Durchsage",
+     "Achtung, bitte! Ein kleiner Junge sucht seine Mutter. Er heißt Ben und trägt eine rote Jacke. Er wartet an Kasse drei."
+    ],
+    [
+     "Ansage",
+     "Nummer 10."
+    ],
+    [
+     "Durchsage",
+     "Meine Damen und Herren! Heute kostet ein Kilo Tomaten nur einen Euro. Sie finden die Tomaten neben der Tür."
+    ]
+   ],
+   "cau": [
+    {
+     "q": "7. Am Marktplatz müssen alle aussteigen.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Bitte steigen Sie dort aus und nehmen Sie die Straßenbahn."
+    },
+    {
+     "q": "8. Heute kann man bis 21 Uhr schwimmen.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Liebe Gäste, unser Schwimmbad schließt heute schon um 18 Uhr."
+    },
+    {
+     "q": "9. Ben wartet an Kasse drei.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Er wartet an Kasse drei."
+    },
+    {
+     "q": "10. Ein Kilo Tomaten kostet heute zwei Euro.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Heute kostet ein Kilo Tomaten nur einen Euro."
+    }
+   ]
+  },
+  {
+   "ma": "h3",
+   "ky_nang": "listen",
+   "ten": "Hören, Teil 3: Nachrichten am Telefon",
+   "diem": 5,
+   "loi_thoai": [
+    [
+     "Ansage",
+     "Nummer 11."
+    ],
+    [
+     "Felix",
+     "Hallo Omar, hier ist Felix. Morgen können wir nicht Fußball spielen, denn es regnet den ganzen Tag."
+    ],
+    [
+     "Felix",
+     "Spielen wir am Sonntag? Ruf mich bitte an!"
+    ],
+    [
+     "Ansage",
+     "Nummer 12."
+    ],
+    [
+     "Werkstatt",
+     "Guten Tag, Frau Klein, hier ist die Autowerkstatt Braun. Ihr Auto ist fertig."
+    ],
+    [
+     "Werkstatt",
+     "Sie können es heute bis 17 Uhr abholen. Auf Wiederhören."
+    ],
+    [
+     "Ansage",
+     "Nummer 13."
+    ],
+    [
+     "Frau",
+     "Hallo, ich bin's. Ich bin im Supermarkt. Brot und Käse habe ich schon."
+    ],
+    [
+     "Frau",
+     "Aber haben wir noch Eier? Ruf mich bitte schnell an!"
+    ],
+    [
+     "Ansage",
+     "Nummer 14."
+    ],
+    [
+     "Sprachschule",
+     "Guten Tag, hier ist die Sprachschule am Markt. Ihr Deutschkurs beginnt am Montag um neun Uhr."
+    ],
+    [
+     "Sprachschule",
+     "Der Unterricht ist jetzt in Raum 8, nicht in Raum 5."
+    ],
+    [
+     "Ansage",
+     "Nummer 15."
+    ],
+    [
+     "Clara",
+     "Hallo Mama, hier ist Clara. Ich bin jetzt in Wien. Das Hotel ist schön."
+    ],
+    [
+     "Clara",
+     "Aber es ist sehr kalt, und ich habe keine warme Jacke. Morgen kaufe ich eine. Tschüs!"
+    ]
+   ],
+   "cau": [
+    {
+     "q": "11. Wann möchte Felix Fußball spielen?",
+     "a": "Am Sonntag.",
+     "sai": [
+      "Heute.",
+      "Morgen."
+     ],
+     "ev": "Spielen wir am Sonntag?"
+    },
+    {
+     "q": "12. Was soll Frau Klein machen?",
+     "a": "Das Auto abholen.",
+     "sai": [
+      "Das Auto bringen.",
+      "Ein Auto kaufen."
+     ],
+     "ev": "Sie können es heute bis 17 Uhr abholen."
+    },
+    {
+     "q": "13. Was hat die Frau noch nicht gekauft?",
+     "a": "Eier.",
+     "sai": [
+      "Brot.",
+      "Käse."
+     ],
+     "ev": "Aber haben wir noch Eier?"
+    },
+    {
+     "q": "14. Wo ist der Deutschkurs?",
+     "a": "In Raum 8.",
+     "sai": [
+      "In Raum 5.",
+      "In Raum 9."
+     ],
+     "ev": "Der Unterricht ist jetzt in Raum 8, nicht in Raum 5."
+    },
+    {
+     "q": "15. Was möchte Clara morgen kaufen?",
+     "a": "Eine Jacke.",
+     "sai": [
+      "Eine Fahrkarte.",
+      "Ein Handy."
+     ],
+     "ev": "Morgen kaufe ich eine."
+    }
+   ]
+  },
+  {
+   "ma": "l1",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 1: Zwei E-Mails",
+   "diem": 5,
+   "doan": [
+    "## Text 1",
+    "Lieber Herr Costa,",
+    "vielen Dank für Ihre E-Mail. Das Zimmer ist noch frei. Es kostet 380 Euro im Monat, das Internet kostet nichts extra. Das Zimmer hat ein großes Fenster. Die Küche und das Bad sind für alle drei Mieter.",
+    "Sie können das Zimmer am Donnerstag ab 17 Uhr sehen. Haben Sie da Zeit? Bitte rufen Sie mich an.",
+    "Freundliche Grüße\nInge Vogel",
+    "## Text 2",
+    "Hallo Leute,",
+    "morgen machen wir einen Ausflug an den See. Wir treffen uns um 9 Uhr am Bahnhof. Der Zug fährt um 9.20 Uhr. Bringt bitte etwas zu essen mit. Getränke kaufe ich.",
+    "Um 19 Uhr sind wir wieder zu Hause. Bis morgen!",
+    "Tarek"
+   ],
+   "cau": [
+    {
+     "q": "1. Man kann das Zimmer noch mieten.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Das Zimmer ist noch frei."
+    },
+    {
+     "q": "2. Für das Internet muss man extra bezahlen.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Es kostet 380 Euro im Monat, das Internet kostet nichts extra."
+    },
+    {
+     "q": "3. Das Zimmer hat eine eigene Küche.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Die Küche und das Bad sind für alle drei Mieter."
+    },
+    {
+     "q": "4. Die Gruppe fährt mit dem Zug.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Der Zug fährt um 9.20 Uhr."
+    },
+    {
+     "q": "5. Tarek bringt das Essen für alle mit.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Bringt bitte etwas zu essen mit."
+    }
+   ]
+  },
+  {
+   "ma": "l2",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 2: Anzeigen",
+   "diem": 5,
+   "doan": [
+    "## Anzeigen zu Aufgabe 6",
+    "Radladen Peters: Neue Fahrräder für Kinder und Erwachsene. Heute 10 Prozent billiger!",
+    "Zweirad-Markt: Wir kaufen Ihr gebrauchtes Fahrrad. Sie bekommen das Geld sofort.",
+    "## Anzeigen zu Aufgabe 7",
+    "Zahnarzt-Notdienst: Auch am Samstag und Sonntag von 9 bis 18 Uhr für Sie da.",
+    "Zahnarztpraxis Dr. Lang: Montag bis Freitag von 8 bis 16 Uhr. Termine nur am Telefon.",
+    "## Anzeigen zu Aufgabe 8",
+    "Hotel Seeblick: Kleine Zimmer direkt am Strand, 65 Euro pro Nacht mit Frühstück.",
+    "Hotel Central: Modernes Hotel in der Stadtmitte, direkt am Hauptbahnhof.",
+    "## Anzeigen zu Aufgabe 9",
+    "Restaurant Olivia: Italienische Küche. Am Samstag und Sonntag ab 12 Uhr geöffnet.",
+    "Kochschule Paprika: Kochkurse in kleinen Gruppen, immer am Samstag von 10 bis 14 Uhr.",
+    "## Anzeigen zu Aufgabe 10",
+    "Bäckerei Huber: Wir suchen einen Verkäufer oder eine Verkäuferin, Montag bis Freitag von 7 bis 12 Uhr.",
+    "Pizzeria Roma: Wir suchen einen Kellner oder eine Kellnerin, jeden Abend ab 18 Uhr."
+   ],
+   "cau": [
+    {
+     "q": "6. Sie möchten Ihr altes Fahrrad verkaufen. Welche Anzeige passt?",
+     "a": "Zweirad-Markt",
+     "sai": [
+      "Radladen Peters"
+     ],
+     "ev": "Wir kaufen Ihr gebrauchtes Fahrrad."
+    },
+    {
+     "q": "7. Es ist Samstag, und Sie haben Zahnschmerzen. Welche Anzeige passt?",
+     "a": "Zahnarzt-Notdienst",
+     "sai": [
+      "Zahnarztpraxis Dr. Lang"
+     ],
+     "ev": "Auch am Samstag und Sonntag von 9 bis 18 Uhr für Sie da."
+    },
+    {
+     "q": "8. Sie möchten Urlaub am Meer machen. Welche Anzeige passt?",
+     "a": "Hotel Seeblick",
+     "sai": [
+      "Hotel Central"
+     ],
+     "ev": "Kleine Zimmer direkt am Strand, 65 Euro pro Nacht mit Frühstück."
+    },
+    {
+     "q": "9. Sie möchten kochen lernen und haben nur am Samstag Zeit. Welche Anzeige passt?",
+     "a": "Kochschule Paprika",
+     "sai": [
+      "Restaurant Olivia"
+     ],
+     "ev": "Kochkurse in kleinen Gruppen, immer am Samstag von 10 bis 14 Uhr."
+    },
+    {
+     "q": "10. Sie suchen Arbeit, aber nur am Vormittag. Welche Anzeige passt?",
+     "a": "Bäckerei Huber",
+     "sai": [
+      "Pizzeria Roma"
+     ],
+     "ev": "Wir suchen einen Verkäufer oder eine Verkäuferin, Montag bis Freitag von 7 bis 12 Uhr."
+    }
+   ]
+  },
+  {
+   "ma": "l3",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 3: Schilder und Zettel",
+   "diem": 5,
+   "doan": [
+    "## 11: Im Zug",
+    "Rauchen verboten! Rauchen Sie bitte nur am Bahnhof, im gelben Bereich.",
+    "## 12: Am Museum",
+    "Heute ist der Eintritt für alle Besucher frei. Geöffnet bis 18 Uhr.",
+    "## 13: Im Hotel",
+    "Der Aufzug ist kaputt. Bitte nehmen Sie die Treppe.",
+    "## 14: An der Bürotür",
+    "Ich bin bis 13 Uhr nicht da. Haben Sie Fragen? Frau Arslan in Zimmer 6 hilft Ihnen gern.",
+    "## 15: Im Kindergarten",
+    "Am Donnerstag gehen wir in den Zoo. Ihr Kind braucht etwas zu essen und eine Jacke."
+   ],
+   "cau": [
+    {
+     "q": "11. Im Zug darf man rauchen.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Rauchen verboten!"
+    },
+    {
+     "q": "12. Heute muss man für das Museum nichts bezahlen.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Heute ist der Eintritt für alle Besucher frei."
+    },
+    {
+     "q": "13. Die Gäste können mit dem Aufzug fahren.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Der Aufzug ist kaputt."
+    },
+    {
+     "q": "14. Um 12 Uhr kann man Frau Arslan fragen.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Frau Arslan in Zimmer 6 hilft Ihnen gern."
+    },
+    {
+     "q": "15. Die Kinder sollen etwas zu essen mitbringen.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Ihr Kind braucht etwas zu essen und eine Jacke."
+    }
+   ]
+  },
+  {
+   "ma": "s1",
+   "ky_nang": "write",
+   "kieu": "form",
+   "bang": "G-A1-P1",
+   "ten": "Schreiben, Teil 1: Ein Formular",
+   "diem": 5,
+   "de": "Ihr Nachbar Pawel Nowak möchte einen Ausweis für die Bibliothek. Er ist am 12. Mai 1991 geboren und arbeitet als Elektriker. Er wohnt in 04109 Leipzig, im Rosenweg 21.\n\nHelfen Sie Herrn Nowak. Schreiben Sie die fünf Informationen in das Formular.",
+   "o": [
+    {
+     "id": "1",
+     "label": "Familienname",
+     "key": "Nowak"
+    },
+    {
+     "id": "2",
+     "label": "Geburtsdatum",
+     "key": "12.05.1991"
+    },
+    {
+     "id": "3",
+     "label": "Straße, Hausnummer",
+     "key": "Rosenweg 21"
+    },
+    {
+     "id": "4",
+     "label": "Postleitzahl",
+     "key": "04109"
+    },
+    {
+     "id": "5",
+     "label": "Beruf",
+     "key": "Elektriker"
+    }
+   ]
+  },
+  {
+   "ma": "s2",
+   "ky_nang": "write",
+   "kieu": "free",
+   "bang": "G-A1-P2",
+   "ten": "Schreiben, Teil 2: Eine E-Mail",
+   "diem": 10,
+   "so_tu": 30,
+   "de": "Ihre Kollegin Sabine hat Sie zu ihrer Geburtstagsparty eingeladen. Sie können leider nicht kommen. Schreiben Sie Sabine eine E-Mail (circa 30 Wörter). Schreiben Sie etwas zu allen drei Punkten. Denken Sie auch an Anrede und Gruß.",
+   "y": [
+    "Danken Sie für die Einladung.",
+    "Warum können Sie nicht kommen?",
+    "Wann können Sie Sabine treffen?"
+   ],
+   "tieu_chi": [
+    {
+     "code": "task",
+     "name": "Aufgabe",
+     "max": 9,
+     "desc": "Alle drei Punkte sind bearbeitet und verständlich."
+    },
+    {
+     "code": "form",
+     "name": "Kommunikative Gestaltung",
+     "max": 1,
+     "desc": "Anrede und Gruß passen."
+    }
+   ],
+   "mau": "Liebe Sabine,\n\nvielen Dank für die Einladung zu deiner Party. Leider kann ich nicht kommen, denn ich muss am Samstag arbeiten. Hast du am Sonntag Zeit? Wir können zusammen Kaffee trinken.\n\nViele Grüße\nMinh"
+  },
+  {
+   "ma": "p1",
+   "ky_nang": "speak",
+   "ten": "Sprechen, Teil 1: Sich vorstellen",
+   "diem": 3,
+   "giay": 30,
+   "de": "Stellen Sie sich vor. Sagen Sie zu jedem Punkt einen Satz.",
+   "y": [
+    "Name",
+    "Alter",
+    "Land",
+    "Wohnort",
+    "Sprachen",
+    "Beruf und Hobby"
+   ],
+   "mau": "Hallo, mein Name ist Pawel Nowak. Ich bin 35 Jahre alt. Ich komme aus Polen und wohne in Leipzig. Ich spreche Polnisch, Russisch und Deutsch. Ich bin Elektriker. Am Wochenende spiele ich gern Fußball."
+  },
+  {
+   "ma": "p2",
+   "ky_nang": "speak",
+   "ten": "Sprechen, Teil 2: Fragen und antworten",
+   "diem": 6,
+   "giay": 30,
+   "de": "Thema: Familie. Stellen Sie zu jedem Wort eine Frage und antworten Sie selbst. In der Prüfung antwortet eine andere Person.",
+   "y": [
+    "Geschwister",
+    "Kinder",
+    "Wochenende"
+   ],
+   "mau": "Haben Sie Geschwister? Ja, ich habe einen Bruder und zwei Schwestern. Haben Sie Kinder? Ja, meine Tochter ist drei Jahre alt. Was machen Sie am Wochenende mit der Familie? Wir gehen oft in den Park."
+  },
+  {
+   "ma": "p3",
+   "ky_nang": "speak",
+   "ten": "Sprechen, Teil 3: Bitten",
+   "diem": 6,
+   "giay": 30,
+   "de": "Formulieren Sie zu jedem Wort eine höfliche Bitte und antworten Sie auf die Bitte. In der Prüfung antwortet eine andere Person.",
+   "y": [
+    "Zucker",
+    "Tür",
+    "Wörterbuch"
+   ],
+   "mau": "Können Sie mir bitte den Zucker geben? Ja, hier bitte. Machen Sie bitte die Tür zu. Ja, natürlich. Kann ich bitte Ihr Wörterbuch haben? Tut mir leid, ich brauche es gerade."
+  }
+ ]
+}
