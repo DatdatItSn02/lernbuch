@@ -2071,7 +2071,7 @@ dat	pest	-	tests/Feature/PhuDeSupadataTest.php	mã trạng thái thành trạng 
 dat	pest	-	tests/Feature/PhuDeSupadataTest.php	thân quá 2 MB là lỗi
 dat	pest	-	tests/Feature/PhuDeSupadataTest.php	khoá không vào log; log chỉ có mã trạng thái và mã video
 dat	pest	-	tests/Feature/PhuDeSupadataTest.php	chọn nguồn: giả khi SUB_DRIVER=fake; không có khoá thì không có nguồn; có khoá thì Supadata; production không dùng bộ giả
-dat	pest	-	tests/Feature/PushTest.php	khoá: lần đầu sinh, lần sau trả đúng khoá đó; lưu mã hoá; dòng hỏng thì sinh lại
+hong	pest	-	tests/Feature/PushTest.php	khoá: lần đầu sinh, lần sau trả đúng khoá đó; lưu mã hoá; dòng hỏng thì sinh lại
 dat	pest	-	tests/Feature/PushTest.php	gửi: POST thân rỗng, TTL, Urgency, Authorization vapid có JWT xác minh được với aud đúng gốc; 201 là ok
 dat	pest	-	tests/Feature/PushTest.php	JWT dùng lại trong một giờ cho cùng dịch vụ
 dat	pest	-	tests/Feature/PushTest.php	404, 410, 403: xoá đăng ký, trả het; 500, 429: trả loi, giữ đăng ký with data set "(404, 'het', false)"
@@ -2468,7 +2468,7 @@ dat	pest	-	tests/Feature/YouTubeMaTest.php	link trang khác, javascript:, mã 10
 dat	pest	-	tests/Feature/YouTubeMaTest.php	link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả, chuỗi rỗng đều null with data set "('www.youtube.com/watch?v=dQw4w9WgXcQ')"
 dat	pest	-	tests/Feature/YouTubeMaTest.php	link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả, chuỗi rỗng đều null with data set "('https://www.youtube.com/chann…9WgXcQ')"
 dat	pest	-	tests/Feature/YouTubeMaTest.php	link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả, chuỗi rỗng đều null with data set "('https://www.youtube.com/watch…9WgXcQ')"
-hong	pest	-	tests/Feature/HieuNangAiTest.php	nhật ký AI 100.000 dòng: chặng 1 đến 5 p95 dưới 50 ms, trả từ cache p95 dưới 200 ms
+dat	pest	-	tests/Feature/HieuNangAiTest.php	nhật ký AI 100.000 dòng: chặng 1 đến 5 p95 dưới 50 ms, trả từ cache p95 dưới 200 ms
 dat	pest	-	tests/Feature/HieuNangAiTest.php	10.000 lượt AI và 3.000 mục cache: database tăng dưới 30 MB
 dat	pest	-	tests/Feature/HieuNangG4Test.php	cổng mở bán: 10.000 đơn: GET goi, POST don, webhook khớp đơn, doanh thu tháng p95 dưới 200 ms; số truy vấn không tăng theo số đơn
 dat	pest	-	tests/Feature/HieuNangG5Test.php	cổng G5: dữ liệu cỡ thật: lộ trình, Hôm nay, Nghe, Đọc, Đề luyện p95 dưới 200 ms
