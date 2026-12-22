@@ -2195,9 +2195,6 @@ dat	pest	-	tests/Feature/SoanCauHoiTest.php	chuỗi </text> trong bài bị bỏ
 dat	pest	-	tests/Feature/SoanCauHoiTest.php	bài 199 ký tự, bài đủ 20 câu, chạm trần: từ chối, không gọi AI, không ghi
 dat	pest	-	tests/Feature/SoanCauHoiTest.php	bộ nối lỗi, JSON hỏng, không câu nào dùng được: báo lỗi, ai_requests ghi error, không thêm câu
 dat	pest	-	tests/Feature/SoanCauHoiTest.php	nút ở trang sửa chạy được; lời hỏi có câu về bậc miễn phí khi paid_tier tắt; người không có content.edit không vào được
-dat	pest	-	tests/Feature/SoatCapTest.php	đếm thẻ từ theo cấp: nghĩa, ví dụ, bản dịch, ảnh; thẻ nháp, thẻ riêng không tính
-dat	pest	-	tests/Feature/SoatCapTest.php	đếm khoá học: chương, khối, bộ, câu; bộ ẩn hay hết câu thì báo mã khối
-dat	pest	-	tests/Feature/SoatCapTest.php	lệnh in số, ghi JSON; cấp lạ thì hỏng
 dat	pest	-	tests/Feature/TachCauTest.php	ra y hệt bản Python trên mọi trường hợp của bộ mẫu
 dat	pest	-	tests/Feature/TachCauTest.php	bất biến: không mất chữ, mốc không lùi, câu không chồng lên câu sau
 dat	pest	-	tests/Feature/TachCauTest.php	câu hết giữa mảnh được tách, câu sau bắt đầu giữa mảnh
@@ -2471,7 +2468,7 @@ dat	pest	-	tests/Feature/YouTubeMaTest.php	link trang khác, javascript:, mã 10
 dat	pest	-	tests/Feature/YouTubeMaTest.php	link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả, chuỗi rỗng đều null with data set "('www.youtube.com/watch?v=dQw4w9WgXcQ')"
 dat	pest	-	tests/Feature/YouTubeMaTest.php	link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả, chuỗi rỗng đều null with data set "('https://www.youtube.com/chann…9WgXcQ')"
 dat	pest	-	tests/Feature/YouTubeMaTest.php	link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả, chuỗi rỗng đều null with data set "('https://www.youtube.com/watch…9WgXcQ')"
-dat	pest	-	tests/Feature/HieuNangAiTest.php	nhật ký AI 100.000 dòng: chặng 1 đến 5 p95 dưới 50 ms, trả từ cache p95 dưới 200 ms
+hong	pest	-	tests/Feature/HieuNangAiTest.php	nhật ký AI 100.000 dòng: chặng 1 đến 5 p95 dưới 50 ms, trả từ cache p95 dưới 200 ms
 dat	pest	-	tests/Feature/HieuNangAiTest.php	10.000 lượt AI và 3.000 mục cache: database tăng dưới 30 MB
 dat	pest	-	tests/Feature/HieuNangG4Test.php	cổng mở bán: 10.000 đơn: GET goi, POST don, webhook khớp đơn, doanh thu tháng p95 dưới 200 ms; số truy vấn không tăng theo số đơn
 dat	pest	-	tests/Feature/HieuNangG5Test.php	cổng G5: dữ liệu cỡ thật: lộ trình, Hôm nay, Nghe, Đọc, Đề luyện p95 dưới 200 ms
