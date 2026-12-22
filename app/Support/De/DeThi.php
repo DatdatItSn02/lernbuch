@@ -97,7 +97,7 @@ final class DeThi
                     $oc = "{$o}/cau/".($j + 1);
                     $lua = [$c['a'] ?? null, ...(is_array($c['sai'] ?? null) ? $c['sai'] : [])];
                     $sai(! $chu($c['q'] ?? null, 300), "{$oc}: câu hỏi trống hoặc quá dài.");
-                    $sai(count($lua) < 2 || count($lua) > self::LUA_CHON_TOI_DA || array_filter($lua, fn ($x) => ! $chu($x, 200)) !== [], "{$oc}: cần 2 đến ".self::LUA_CHON_TOI_DA." lựa chọn, không trống.");
+                    $sai(count($lua) < 2 || count($lua) > self::LUA_CHON_TOI_DA || array_filter($lua, fn ($x) => ! $chu($x, 200)) !== [], "{$oc}: cần 2 đến ".self::LUA_CHON_TOI_DA.' lựa chọn, không trống.');
                     $sai(count(array_unique(array_filter($lua, 'is_string'))) !== count($lua), "{$oc}: lựa chọn trùng nhau.");
                     // Câu mà không đoạn nào khớp ("Keine Anzeige passt.") ghi rõ ev: null
                     $ev = $c['ev'] ?? null;

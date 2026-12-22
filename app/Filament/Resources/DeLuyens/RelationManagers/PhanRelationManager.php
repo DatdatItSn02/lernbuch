@@ -21,7 +21,7 @@ use Filament\Tables\Table;
 
 /**
  * Các phần của một đề luyện (G5 tuần 8): mỗi phần là một nội dung đã xuất bản của thư viện theo kỹ năng, kèm điểm tối đa.
- * Một nội dung chỉ có một lần trong đề; mỗi đề tối đa 12 phần.
+ * Một nội dung chỉ có một lần trong đề; mỗi đề tối đa 16 phần.
  */
 class PhanRelationManager extends RelationManager
 {
@@ -86,7 +86,7 @@ class PhanRelationManager extends RelationManager
                         $de = $this->getOwnerRecord();
 
                         if ($de->phan()->count() >= DeLuyen::PHAN_TOI_DA) {
-                            Notification::make()->title('Mỗi đề tối đa 12 phần.')->danger()->send();
+                            Notification::make()->title('Mỗi đề tối đa '.DeLuyen::PHAN_TOI_DA.' phần.')->danger()->send();
                             $action->halt();
                         }
                     }),
