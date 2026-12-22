@@ -28,7 +28,7 @@ Chưa kiểm được (ghi rõ để người làm không coi là đã kiểm): 
 - Giữ token và thành phần của giao diện L (`DESIGN.md`): nút chính nền `nhan`, nút tiếp nền `tim`, đúng `ok`, sai `pen`, không màu mới ngoài `--ok-tint`, `--sai-tint` (thêm vào `design/tokens.css` nếu chưa có, kiểm tương phản cả bản tối).
 - Không đổi luật chấm, không đổi điểm đã lưu, không xoá dữ liệu (thẻ trùng chỉ gộp lúc hiện).
 - Chữ trong code qua i18n (`vi.ts`, `en.ts`); vùng bấm tối thiểu 44px; mọi hiệu ứng tắt khi `prefers-reduced-motion`.
-- Mỗi đợt con tự lên `main` được, theo thứ tự 18a, 18d, 18c, 18b, 18e, 18f (18c cần 18a).
+- Thứ tự 18a, 18d, 18c, 18b, 18e, 18f (18c cần 18a). **Người dùng 22/12 (08:42): không đưa từng đợt lên `main`; làm xong tới đợt cuối (18f) rồi mới đưa cả đợt 18 lên một lần.** Không hỏi lên `main` sau từng đợt con. Cách làm từng đợt cho gọn: mục 12.
 - File của phiên Nội dung và luyện tập (`screens/luyenTap/ChayBai.tsx`, `screens/khoaHoc/hocBai/*`): xem mục 9 trước khi sửa.
 
 ## 2b. Hình ảnh và chuyển động (lượt 2)
@@ -141,7 +141,7 @@ Bản mẫu màn 4.
 
 - `playwright.config.ts` (đang do phiên Xoá nội dung giữ, xin trước): thêm cỡ `may-tinh-bang` 820 × 1180, chỉ chạy `tests/e2e/luyen-tap-ba-co.spec.ts`.
 - Spec mới chụp (`[anh]`) và chạy axe trên ba cỡ: ô điền đang chọn, hội thoại đang phát ở dòng 2, bài đọc ở câu 2 có bảng tra mở, bộ đề nói sau khi ghi, chép chính tả. Kiểm không tràn ngang ở 320px, hai cột từ 768px, vùng bấm từ 44px.
-- Fable xem từng ảnh, ghi lệch so với bản mẫu vào file này trước khi báo người dùng.
+- Người làm tự xem từng ảnh, so với bản mẫu `design/mau/luyen-tap.html`, sửa chỗ lệch, ghi phần còn lệch vào mục 11 trước khi báo người dùng.
 
 ## 9. Phối hợp
 
@@ -168,3 +168,85 @@ Bản mẫu màn 4.
   - `CanhBai` (ảnh trên, chữ dưới ảnh) dùng ở `ChayBai` và bước Bài tập của trình học; đề bài vẽ vào cảnh bằng portal nên ảnh không dựng lại khi sang câu. Các màn khác lấy cảnh ở đợt của chúng.
   - Ô số chỉ hiện khi đề toàn chữ số (3 đến 12) và đáp án có đúng bằng ấy từ (đọc từng số); không thì đề hiện như thường.
   - `NoiDai.tsx`, `XepTrinhDo.tsx` không có ô gõ tiếng Đức nên không đổi.
+
+## 12. Bàn giao sau 18a (Fable viết 22/12, 08:50): làm sao cho ít tốn
+
+Đọc mục này, mục 2b và mục của đợt đang làm là đủ. Không cần đọc lại mục 1, mục 3, `docs/huong-dan-lam-viec.md` hay các file việc cũ.
+
+### 12.1. Quy trình mỗi đợt con
+
+1. Đầu lượt: `git fetch -q origin`, xem dòng của các phiên khác trong `docs/phoi-hop.md` trên `origin/main` (22/12: không phiên nào giữ file màn hình; phiên `work/a1-a2` chỉ soát nội dung; `playwright.config.ts` vẫn do phiên Xoá nội dung giữ).
+2. Chỉ mở các file ghi ở "Bản đồ" của đợt (12.3 trở đi). Chỗ nào mục 4 đến 8 khác mục 2b thì **theo 2b** (đã liệt kê sẵn ở từng đợt).
+3. Nhìn giao diện **tại máy** bằng `tools/xem-thu/` (README ở đó): sửa `du-lieu.ts` và mảng `CANH` trong `chup.mjs`, xem một tấm ghép `/tmp/xem-thu/tat.png`. Không đẩy CI chỉ để xem ảnh.
+4. Trước khi đẩy: `npx tsc --noEmit -p . && npx eslint resources/js tests/e2e && npx vitest run 2>&1 | grep -E "FAIL|Tests "`; PHP chỉ `php -l` được, test PHP chạy ở CI.
+5. Mỗi đợt con **một** commit code (thêm `[anh]`), đẩy `git push origin HEAD:work/giao-dien-l`, chờ bằng `gh run watch <id> -R DatdatItSn02/lernbuch -i 30` (mỗi lệnh tối đa 570 giây, CI khoảng 25 phút). Trong lúc chờ không đọc thêm file.
+6. CI đỏ: `gh run view <id> -R … --log-failed | cut -f1,3 | grep -E "FAILED|✘|Error:"`. Ca hỏng tuỳ lúc đã biết (chạy lại bằng `gh run rerun <id> -R … --failed`, không sửa): `HieuNangAiTest` (p95 sát ngưỡng 50 ms), `HocBai.test.tsx`, `LoiThoai.test.tsx`, `ChepChinhTa.test.tsx`, `DeLuyen.test.tsx`, `tuan8.spec.ts:74`, axe `target-size` ở chân trang công khai.
+7. Xong: đánh dấu mục 10, ghi ba đến sáu dòng vào mục 11 (chỗ làm khác kế hoạch và vì sao), sửa dòng của phiên trong `docs/phoi-hop.md`, commit tài liệu `[skip ci]`. Báo người dùng tối đa mười dòng. **Không hỏi lên `main`**; người dùng đã giao cả chuỗi thì làm tiếp đợt kế.
+8. Sau 18f (đợt cuối), CI xanh: người dùng đã dặn 22/12 (08:42) "khi nào làm xong tới đợt cuối thì đẩy lên main sau", tức đưa cả đợt 18 lên `main` lúc đó: `git fetch; git rebase origin/main` nếu `main` đã đi trước; commit đầu nhánh không có `[skip ci]`; `git push origin HEAD:main`; chờ php, web, deploy; log phải có "✔ Web đã chạy bản …" và "/up trả 200". Rồi nhắc người dùng việc 67 (thử bàn phím trên máy thật) và việc đo tra chữ (12.3 bước 6).
+
+### 12.2. Đồ có sẵn từ 18a (dùng lại, đừng viết lại)
+
+| Cần | Dùng |
+| --- | --- |
+| Ô gõ tiếng Đức | rải `{...O_GO_DUC}` (`lib/banPhim.ts`) vào `<input>` hay `<textarea>`; đặt `<DuoiO oRef={…} hoặc oId="…" giaTri={…} khoa={…} />` (`components/ThanhNhap.tsx`) **ngoài** `<label>` |
+| Nút chính trên bàn phím của máy chạm | `useNutNhap({ nhan, onClick, disabled })` hoặc `null`; không khai thì thanh tự là "Ô tiếp" / "Xong" |
+| Ẩn phần tử dính đáy khi đang gõ | thuộc tính `data-an-khi-go` |
+| Máy chạm hay không | `mayCham()` (`lib/banPhim.ts`); bàn phím cao bao nhiêu: biến CSS `--day-ban-phim` |
+| Cảnh đầu màn (ảnh trên, chữ dưới ảnh) | `<CanhBai ten="lt-doc" dau={nút đóng, tiến độ}>{chữ}</CanhBai>`, `NUT_TREN_CANH` (`components/CanhBai.tsx`); ảnh có sẵn: `lt-nghe`, `lt-doc`, `lt-viet`, `lt-noi`, `lt-de`, `lt-ngu-phap`, `lt-bai-tap`, `biaChuong(ma)` |
+| Dải kết quả dính đáy (đúng xanh, sai nền mực, nút Tiếp) | `DaiKetQua` (`screens/hoc/chung.tsx`) |
+| Sửa từng chữ | `MotManh` (`components/SuaTungChu.tsx`) với `cham(dapAn, go).manh` (`lib/chepChinhTa.ts`) |
+| Giấy rơi | `Giay` (`components/MungXong.tsx`) trong khối `relative isolate`, bọc `absolute inset-0 -z-10` |
+| Ô lật, ô rung | lớp `lb-lat`, `lb-lac` (`resources/css/app.css`, đã tắt khi giảm chuyển động) |
+| Màu `box-2`, `on-box-2` của bản mẫu | chưa có trong `design/tokens.css`: thêm `--color-box-2: oklch(28% 0.026 268)` và `--color-on-box-2: oklch(80% 0.018 268)` vào cả bốn khối của giao diện L (cùng giá trị, vì khối `box` tối ở mọi bản), rồi chạy `python3 design/palette_check.py` |
+| Màu đúng, sai trên nền tối | đúng `bg-[oklch(43%_0.09_165)]`, sai `bg-[oklch(50%_0.13_45)]`, chữ `text-[oklch(97.5%_0.008_75)]` (như `DaySo` trong `ChayBai.tsx`) |
+| Test một ô gõ | `kiemOGoDuc(o)` (`resources/js/test/goDuc.ts`) |
+
+Bẫy đã gặp ở 18a: test e2e cũ tìm đề bằng `main p[lang="de"]` (đề nay nằm trong `[data-canh-chu]`); nút bị `data-an-khi-go` ẩn thì không nhận được tiêu điểm; máy chạm đừng tự `focus()` ô lúc mở màn (thanh nhập hiện mà bàn phím không mở); hàng phím trong `<label>` làm đổi tên của ô; test phụ thuộc thứ tự tải phải `waitFor`.
+
+### 12.3. Đợt 18d (tra chữ): cách làm cụ thể
+
+**Bản đồ.** `app/Support/TraTu.php` (`traChu` dòng 80 đến 115, `dangTu` 204, `DUOI_DONG_TU` 28); `TraTuController::traChu` (dòng 38); `tests/Feature/TraTuApiTest.php` dòng 88 (ca hiện có, giữ đạt); `NoiDung::tomTat`, `cotTomTat` (`app/Support/NoiDung.php` 222, 370); bảng `verbs` (`card_id`, `infinitive`, `form_du`, `form_er`, `preterite`, `perfect`); `resources/js/app/components/CauBamDuoc.tsx` (154 dòng, có cả `BangTraChu`); nơi dùng: `BaiDoc`, `LoiThoai`, `ChepChinhTa`, `TheTu`, `CauHoiTracNghiem`.
+
+1. **Máy chủ, `traChu(User, string $chu, bool $dauCau = false)`** trả `['items' => […], 'kind' => 'ok'|'name'|'none', 'lemma' => ?string, 'note' => ?string]`; controller nhận thêm `dau_cau` (boolean, không bắt buộc) và trả `data` = `items` (vẫn là danh sách như cũ, app cũ còn chạy), `meta` = ba khoá còn lại. Thứ tự tìm, dừng ở bước đầu tiên có kết quả:
+   1. `word_forms` đúng chữ (như cũ).
+   2. Bảng `App\Support\TraTu\DangBatQuyTac::tra($tu)` → `['lemma' => 'sein', 'note' => null]` hoặc `['lemma' => 'in', 'note' => 'in + dem']`; rồi `dangTu([lemma])` lấy kiểu `lemma`.
+   3. Bảng `verbs`: `form_du`, `form_er`, `preterite` bằng chữ, hoặc `perfect` kết thúc bằng `' '.chữ` (hat gemacht); lấy `card_id` khác null; `lemma` = `infinitive`.
+   4. Cắt đuôi động từ (như cũ), rồi cắt đuôi tính từ `e, en, er, es, em` (gốc từ 3 chữ, chỉ nhận kiểu `lemma`); `lemma` = từ gốc.
+   5. Không có gì: chữ gốc viết hoa và không `dauCau` thì `kind = 'name'`, còn lại `'none'`.
+2. **Gộp** (sau khi có danh sách thẻ, trước `take(3)`): khoá `mb_strtolower(article.' '.word)`; mỗi nhóm một mục lấy tóm tắt của thẻ đại diện (thẻ người học có tiến độ theo `TienDoThe::muc`, rồi `collection = vocab`, rồi id nhỏ nhất), `meanings` từng tiếng là hợp các nghĩa tách theo `, ; /`, bỏ trùng không kể hoa thường, giữ thứ tự gặp, tối đa 6 nghĩa; thêm `card_ids`. Khác mạo từ (der See, die See) là hai mục. Không sửa, không xoá thẻ nào.
+3. **`DangBatQuyTac`**: mảng hằng viết tay như mục 6.2 (10 động từ, hiện tại và quá khứ đủ sáu ngôi, thêm `möchte…`; 10 dạng gộp; biến cách của `der, ein, kein, mein, dein, sein, ihr, unser, euer`). Chữ trùng với thẻ có sẵn (bước 1 đã ra) thì không tới bảng này, nên không cần lo trùng.
+4. **Câu báo `kind = 'name'`** (sửa so với mục 6.3 vì danh từ tiếng Đức cũng viết hoa): "Chưa có „…“ trong từ điển. Có thể là tên riêng (người, nơi chốn)." `kind = 'none'`: giữ câu cũ.
+5. **App, `CauBamDuoc.tsx`** (theo 2b.4, khác mục 6.5 ở màu): bỏ gạch chấm dưới chữ; rê chuột nền `tim-tint`; chữ đang tra nền `nhan` chữ `on-nhan`; gửi `dau_cau=1` khi chữ là chữ đầu của `cau` hoặc đứng sau `. ! ? :`. Thẻ tra **nổi dưới chữ**: bọc `<p>` trong `div.relative`, thẻ `absolute z-10`, `top` = `offsetTop + offsetHeight + 6` của nút chữ, rộng `min(100%, 22rem)`, `left` = `min(offsetLeft, rộng khung − rộng thẻ)`; nền `box` chữ `on-box`, bo `lg`, đổ bóng `shadow-sheet`; từ 1,5rem kèm mạo từ màu `nhan` (mạo từ của `TuDuc` đang có màu riêng: truyền lớp màu, đừng sửa `TuDuc` cho nơi khác), dòng `lemma → từ gốc` hoặc `note` nếu có, vạch kẻ, nghĩa theo `settings.langs`, hàng nút: sao "Lưu vào sổ tay" (hàm `batSao` đang có, áp vào thẻ đại diện), nghe (`AudioButton`), mở thẻ (`/tu/{id}`). Đóng: bấm lại chữ, bấm ra ngoài, Esc, cuộn trang quá 80px. `sauCau` (bản dịch) vẫn nằm dưới câu như cũ. Giữ `role="region"`, `aria-label` và `aria-expanded` đang có (test cũ dựa vào đó).
+6. **Lệnh đo `app:do-tra-chu`** (`app/Console/Commands/DoTraChu.php`): chạy `traChu` trên mọi chữ của bài đọc và lời thoại đã xuất bản (tách chữ bằng cùng biểu thức với `tachChu`), in theo cấp: tổng chữ, tỉ lệ ra ở từng bước 1 đến 4, tên riêng, thiếu; và 200 chữ thiếu nhiều nhất. Bước 1 cộng phần cắt đuôi động từ là mức trước đợt này, nên một lần chạy cho cả "trước" và "sau". Workflow `do-tra-chu.yml` chép khung của `do-loi-thoai.yml` (chạy lệnh trên alwaysdata, ghi `ci-results`). **Chạy trên web thật để sau khi đợt 18 lên `main`**; lúc đó ghi `docs/do-tra-chu.md` và báo người dùng các chữ còn thiếu (việc dữ liệu, không tự thêm thẻ).
+7. **Màn Tra từ** (`TraTu::tim`): không gộp ở đợt này (màn hiện tổng số thẻ `meta.total`, gộp làm lệch số); ghi vào mục 11.
+8. **Việc nhỏ kèm theo:** `tests/Feature/PushTest.php` dòng 36 hỏng tuỳ lúc vì `->not->toContain('MII')` soi cả khoá công khai ngẫu nhiên. Thay bằng: lấy phần thân base64 của `$k['pem']` (bỏ các dòng `-----`), 40 ký tự đầu không được nằm trong `$dong->value`. Giữ `->not->toContain('PRIVATE KEY')`.
+9. **Test** như mục 6.6, thêm: `große` ra `groß`; `gemacht` ra `machen` (nếu dữ liệu thử có); `dau_cau=1` với chữ lạ viết hoa là `none`; `meta.lemma` của `bin` là `sein`; app: thẻ tra mở dưới chữ, Esc đóng, bấm sao gọi đúng id đại diện, câu báo tên riêng. e2e: sửa các ca đang bấm chữ nếu vỡ (tìm `Tra chữ` trong `tests/e2e`).
+
+### 12.4. Đợt 18c (trả lời từng câu, hai cột)
+
+**Bản đồ.** `app/Support/Doc/BaiDoc.php`: `cham` 304, `chamCauHoi` 333 (vòng lặp từng câu: tách thân vòng lặp thành `chamMotCau(object $q, array $t): array`), `docTraLoi` 402; `BaiNghe::chamNgheHieu` (`app/Support/Nghe/BaiNghe.php` 262) gọi lại `chamCauHoi`; controller `BaiDocController::traLoi` 40, `NgheController::traLoi` 58; `routes/api.php` dòng 92 và 100 (thêm hai dòng `kiem-cau` ngay dưới, `throttle:60,1,doc-kiem` và `nghe-kiem`, cùng middleware `goi:`); test mẫu `tests/Feature/BaiDocTraLoiTest.php`. App: `components/CauHoiTracNghiem.tsx` (312 dòng, đọc để lấy cách vẽ từng dạng câu), `screens/doc/BaiDoc.tsx` (240; `sang`, `setSang` dòng 74 đến 84 là tô câu dẫn chứng; bài ở 145; nút đã đọc 152; câu hỏi 159), `screens/nghe/NgheHieu.tsx` (96; câu hỏi 83), `screens/doc/CauHoiMo.tsx`, `lib/doc.ts`, `lib/nghe.ts`.
+
+Theo 2b.4 (khác mục 5): "Câu i/n" kèm vạch đoạn thay hàng chấm; lựa chọn có nhãn vuông A, B, C; câu dẫn chứng tô kiểu bút dạ quang chạy 0,7 giây (lớp CSS mới trên `data-sang`); kết quả cuối là số lớn; đầu màn là `CanhBai ten="lt-doc"` (Nghe hiểu: `lt-nghe`), chữ đầu bài lớn. Sau khi chấm một câu dùng `DaiKetQua` **trong** ngăn kéo (không `fixed` lần hai): cho `DaiKetQua` thêm prop `tinh` bỏ `fixed inset-x-0 bottom-0`.
+
+Ngăn kéo dưới `md`: `fixed inset-x-0 bottom-[var(--day-ban-phim,0px)] z-20`, `max-h-[60dvh] overflow-y-auto`, tay nắm là `<button aria-expanded>`; bài đọc thêm `pb` bằng chiều cao ngăn kéo lúc thu (khoảng 5rem). Từ `md`: `grid grid-cols-[minmax(0,62ch)_minmax(20rem,26rem)] gap-8`, cột phải `sticky top-6 self-start max-h-[calc(100dvh-3rem)] overflow-y-auto`. Bề rộng: `<main>` của `ShellL.tsx` (dòng 171) giới hạn `max-w-[var(--sheet-max)]`; nếu hai cột không đủ chỗ thì cho riêng màn này nới bằng một lớp trên gốc màn (ví dụ `md:-mx-…` hoặc biến `--sheet-max` đặt lại trong màn), đừng đổi mặc định của mọi màn.
+
+Dữ liệu câu trả lời giữ trong state của `CauHoiTungCau` tới khi gửi `tra-loi`; đổi dạng dữ liệu đang lưu đệm thì đổi khoá đệm. Ô `gap` dùng 12.2; khai `useNutNhap({ nhan: 'Kiểm tra' … })`.
+
+### 12.5. Đợt 18b (dòng đang đọc)
+
+**Bản đồ.** `lib/mayGiongMay.ts` (111 dòng; `mayGiongMay(…)` dòng 21, `CauDoc` dòng 7, `MOC_AO`), `lib/speech.ts` (`speakWith` 38: nơi tạo `SpeechSynthesisUtterance`, thêm `onboundary` ở đây qua tham số tuỳ chọn), `components/nghe/DocLoiThoai.tsx` (67; nơi dùng: `BuocHoiThoai` 41, `BuocNoiDung` 44, `PhanKhoaHoc` 173), `components/nghe/TrinhPhat.tsx` (119), `screens/khoaHoc/hocBai/BuocHoiThoai.tsx` (116; bong bóng ở dòng 83), `screens/nghe/LoiThoai.tsx` (291; danh sách câu 238, dòng đang chọn 246), `screens/nghe/NgheHieu.tsx`, `screens/nghe/ChepChinhTa.tsx`.
+
+Theo 2b.3 (khác mục 4): màn nghe **luôn nền `box`** kiểu lời bài hát, không bong bóng; câu đang đọc 1,75rem, chữ đang đọc nền `nhan` chữ `ink`; bản dịch mở dưới câu đang đọc (bỏ công tắc); người nói là ô vuông chữ cái 22px; máy phát nền `box-2` bo trên 20px, nút phát **vuông** 60px bo 20px nền `nhan` (không tròn, không nền `tim`), chín cột nhịp, vạch từng câu màu `nhan`.
+
+Làm một thành phần `components/nghe/LoiBaiHat.tsx` (danh sách câu + trạng thái `{cau, chu}`) và `MayPhatDay.tsx`, cả ba nơi dùng chung; `DocLoiThoai` giữ cho `BuocNoiDung` và `PhanKhoaHoc` (không đổi hai nơi đó). Tự cuộn: nhớ `Date.now()` của lần `wheel`/`touchmove` cuối trong `ref`, cách dưới 3 giây thì không cuộn. Chữ đang đọc khi không có `onboundary`: `setInterval` 100 ms tính theo thời lượng ước tính; dọn khi gỡ màn. `MayPhatDay` dính đáy cần `data-an-khi-go` và chừa `pb` cho nội dung.
+
+### 12.6. Đợt 18e (micro)
+
+**Bản đồ.** `lib/ghiAm.ts` (`batDauGhi` 28, `coMicro` 16, `LoiGhiAm` 7, `PhienGhi`; muốn có mức âm thì thêm `onMuc?: (0..1) => void` đọc từ `AnalyserNode` trên luồng đang ghi), `screens/noi/BoDeNoiChiTiet.tsx` (259; `TuChamNhom` 195, 241), `NoiDai.tsx` (460), `BaiNoi.tsx` (497; dòng 239 `tamTat`), `NhomDocTheo.tsx` (186), `components/ai/ChamPhatAm.tsx` (312; dòng 145 trả `null` khi tắt), `screens/noi/TuChamNoi.tsx`.
+
+Theo 2b.5 (khác mục 7.1): **không micro tròn, không vòng lan, không nền `pen`**. Khối thu âm nền `box` bo 20px: đồng hồ Display 2,25rem "0:08 / 1:30", 44 cột sóng màu `nhan` theo mức âm thật, nút ngang hết khối "Bấm để nói" nền `nhan`, đang ghi thành "Dừng" nền `on-box` kèm chấm vuông nhấp nháy; xong có hai dòng "Bài của bạn", "Bài mẫu" với nút phát vuông nền `tim` và hình sóng (lưu 44 mức âm lúc ghi làm hình sóng, không cần giải mã lại). Thẻ gợi ý nghiêng ở `BoDeNoiChiTiet`. Đầu màn `CanhBai ten="lt-noi"`. jsdom không có `MediaRecorder`, `AudioContext`: test đơn vị giả `lib/ghiAm`; ghi thật kiểm ở e2e (`MICRO_GIA` đã bật sẵn cho cả hai cỡ).
+
+### 12.7. Đợt 18f (ba cỡ màn, đợt cuối)
+
+`playwright.config.ts` do phiên Xoá nội dung giữ: ghi một dòng ở mục Yêu cầu của `docs/phoi-hop.md` rồi **thêm đúng một dự án** `may-tinh-bang` (`viewport 820 × 1180`, `hasTouch: true`, `storageState`, `MICRO_GIA`, `testMatch: /luyen-tap-ba-co\.spec\.ts/`), không sửa dòng nào khác; hai dự án cũ thêm spec mới vào luồng chạy bình thường. Trước khi viết spec, chụp đủ ba cỡ bằng `tools/xem-thu` (đã có cỡ `may-tinh-bang`) và sửa lệch tại máy; spec chỉ để giữ kết quả. Xong thì làm bước 8 của 12.1.
+
