@@ -43,6 +43,8 @@ Chưa kiểm được (ghi rõ để người làm không coi là đã kiểm): 
 6. **Máy tính bảng, máy tính:** cảnh ảnh nằm đầu cột bài; cột câu hỏi nền `sheet`, câu hỏi 1,375rem.
 7. **Chuyển động chung:** nội dung dưới cảnh hiện dần lần lượt (trượt lên 14px, lệch nhau 60 ms, chỉ lúc mở màn); nút chính nhấc 2px khi rê chuột; mọi thứ tắt khi `prefers-reduced-motion` (chỉ còn đổi màu). Không dùng `pen` ngoài việc chấm (ô sai, vạch câu sai, chữ bị gạch); không ghép `tim` với `nhan` trên cùng một nút.
 
+**Người dùng 22/12 (07:14), sau khi xem bản mẫu lượt 3: "duyệt".** Bản mẫu `design/mau/luyen-tap.html` ở commit `767bd4ab` là bản đã duyệt; làm theo bản đó và mục 2b.
+
 ## 3. Đợt 18a: thanh nhập trên bàn phím, phím ký tự Đức ở mọi ô
 
 Bản mẫu màn 1 (điện thoại) và màn 5 (máy tính).
