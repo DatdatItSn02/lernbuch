@@ -33,7 +33,7 @@ class NhapLernwebTatCa extends Command
         $ds = array_keys(self::GOI);
 
         if (is_string($chi = $this->option('chi')) && $chi !== '') {
-            if (! isset(self::GOI[$chi])) {
+            if (! array_key_exists($chi, self::GOI)) {
                 $this->error("Không có gói \"{$chi}\". Các gói: ".implode(', ', $ds).'.');
 
                 return 2;
