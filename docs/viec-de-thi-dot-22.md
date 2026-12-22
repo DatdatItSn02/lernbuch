@@ -12,19 +12,24 @@ Chỉ đọc: file này; mục 3, 4, 5 của `docs/lo-trinh-de-thi.md`; `app/Sup
 
 ## 3. Khung file (mỗi mô-đun một file `database/data/de-thi/goethe-b1-0N-<m>.json`)
 
-`m` là `l`, `h`, `s`, `p` (đợt 21c gom thẻ theo đuôi này). Chung: `cap: 3`, `thang: {"raw_max": 100, "scaled_max": 100, "factor": 1, "pass_points": 60}`, `gioi_thieu` có câu "Das ist keine offizielle Prüfung.", `chung_chi: "Format Goethe-Zertifikat B1 · <Modul>"`, `ten: "Goethe-Format B1 · Übungstest N · <Modul>"`.
+`m` là `l`, `h`, `s`, `p` (đợt 21c gom thẻ theo đuôi này; `ma` dài nhất 18 ký tự, `goethe-b1-01-l` là 14). Chung: `cap: 3`, `gioi_thieu` có câu "Das ist keine offizielle Prüfung.", `chung_chi: "Format Goethe-Zertifikat B1 · <Modul>"`, `ten: "Goethe-Format B1 · Übungstest N · <Modul>"`.
+
+Thang điểm như thi thật, mỗi mô-đun 100 điểm, đạt từ 60:
+
+- Lesen, Hören: mỗi câu 1 điểm, `diem` của phần bằng số câu, `thang: {"raw_max": 30, "scaled_max": 100, "factor": 3.33, "pass_points": 60}` (18 câu đúng ra 60).
+- Schreiben, Sprechen: `thang: {"raw_max": 100, "scaled_max": 100, "factor": 1, "pass_points": 60}`.
 
 | File | `phut` | Phần (`ma`, `ten`, điểm) | Nội dung mỗi phần |
 | --- | --- | --- | --- |
-| `-l` Lesen | 65 | `l1` Lesen, Teil 1: Ein Blog (20) | blog hay e-mail riêng 280 đến 320 từ; câu 1 đến 6 Richtig/Falsch |
-| | | `l2` Lesen, Teil 2: Zwei Zeitungstexte (20) | hai bài báo, mỗi bài 170 đến 200 từ, mở bằng `## Text 1: …`, `## Text 2: …`; câu 7 đến 9 và 10 đến 12 dạng a/b/c (mỗi bài một câu ý chính, hai câu chi tiết) |
-| | | `l3` Lesen, Teil 3: Anzeigen (23) | mười quảng cáo `## Anzeige A: …` tới `J`, mỗi cái 30 đến 45 từ; câu 13 đến 19: bảy tình huống, đáp án `Anzeige X` hoặc `Keine Anzeige passt.` (đúng một câu, `"ev": null`); mỗi quảng cáo dùng nhiều nhất một lần; lựa chọn sai là mười cái còn lại |
-| | | `l4` Lesen, Teil 4: Meinungen (23) | một câu hỏi tranh luận và bảy ý kiến độc giả `## <Tên>`, mỗi ý 40 đến 60 từ; câu 20 đến 26 "Ist <Tên> für …?" Ja/Nein |
-| | | `l5` Lesen, Teil 5: Regeln (14) | nội quy hay hướng dẫn 180 đến 220 từ, chia mục; câu 27 đến 30 dạng a/b/c |
-| `-h` Hören | 40 | `h1` Hören, Teil 1: Kurze Texte (33) | năm đoạn (tin nhắn thoại, thông báo, radio), mỗi đoạn 50 đến 70 từ, mở bằng lượt `Ansage: Nummer k.`; mỗi đoạn hai câu: một Richtig/Falsch, một a/b/c (câu 1 đến 10) |
-| | | `h2` Hören, Teil 2: Eine Führung (17) | một người nói (hướng dẫn tham quan, giới thiệu) 250 đến 300 từ; câu 11 đến 15 dạng a/b/c |
-| | | `h3` Hören, Teil 3: Ein Gespräch (23) | hai người quen nói chuyện, khoảng 300 từ; câu 16 đến 22 Richtig/Falsch |
-| | | `h4` Hören, Teil 4: Eine Diskussion (27) | người dẫn và hai khách, khoảng 400 từ; câu 23 đến 30 "Wer sagt das?" kèm một ý diễn đạt lại; ba lựa chọn là đúng ba tên người nói |
+| `-l` Lesen | 65 | `l1` Lesen, Teil 1: Ein Blog (6) | blog hay e-mail riêng 280 đến 320 từ; câu 1 đến 6 Richtig/Falsch |
+| | | `l2` Lesen, Teil 2: Zwei Zeitungstexte (6) | hai bài báo, mỗi bài 170 đến 200 từ, mở bằng `## Text 1: …`, `## Text 2: …`; câu 7 đến 9 và 10 đến 12 dạng a/b/c (mỗi bài một câu ý chính, hai câu chi tiết) |
+| | | `l3` Lesen, Teil 3: Anzeigen (7) | mười quảng cáo `## Anzeige A: …` tới `J`, mỗi cái 30 đến 45 từ; câu 13 đến 19: bảy tình huống, đáp án `Anzeige X` hoặc `Keine Anzeige passt.` (đúng một câu, `"ev": null`); mỗi quảng cáo dùng nhiều nhất một lần; lựa chọn sai là mười cái còn lại |
+| | | `l4` Lesen, Teil 4: Meinungen (7) | một câu hỏi tranh luận và bảy ý kiến độc giả `## <Tên>`, mỗi ý 40 đến 60 từ; câu 20 đến 26 "Ist <Tên> für …?" Ja/Nein |
+| | | `l5` Lesen, Teil 5: Regeln (4) | nội quy hay hướng dẫn 180 đến 220 từ, chia mục; câu 27 đến 30 dạng a/b/c |
+| `-h` Hören | 40 | `h1` Hören, Teil 1: Kurze Texte (10) | năm đoạn (tin nhắn thoại, thông báo, radio), mỗi đoạn 50 đến 70 từ, mở bằng lượt `Ansage: Nummer k.`; mỗi đoạn hai câu: một Richtig/Falsch, một a/b/c (câu 1 đến 10) |
+| | | `h2` Hören, Teil 2: Eine Führung (5) | một người nói (hướng dẫn tham quan, giới thiệu) 250 đến 300 từ; câu 11 đến 15 dạng a/b/c |
+| | | `h3` Hören, Teil 3: Ein Gespräch (7) | hai người quen nói chuyện, khoảng 300 từ; câu 16 đến 22 Richtig/Falsch |
+| | | `h4` Hören, Teil 4: Eine Diskussion (8) | người dẫn và hai khách, khoảng 400 từ; câu 23 đến 30 "Wer sagt das?" kèm một ý diễn đạt lại; ba lựa chọn là đúng ba tên người nói |
 | `-s` Schreiben | 60 | `s1` Schreiben, Aufgabe 1: E-Mail (40) | e-mail riêng, `so_tu` 80, ba ý, `bang` `G-B1-P1` |
 | | | `s2` Schreiben, Aufgabe 2: Meinung (40) | đề có một ý kiến ngắn của người khác trên diễn đàn (30 đến 40 từ); viết ý kiến của mình, `so_tu` 80, `bang` `G-B1-P2`, ý: "Ihre Meinung", "Begründung oder Beispiel" |
 | | | `s3` Schreiben, Aufgabe 3: Formelle E-Mail (20) | e-mail trang trọng (xin lỗi, xin đổi lịch), `so_tu` 40, `bang` `G-B1-P3` |
@@ -34,8 +39,8 @@ Chỉ đọc: file này; mục 3, 4, 5 của `docs/lo-trinh-de-thi.md`; `app/Sup
 
 - `-p` để 30 phút: 15 phút chuẩn bị như thi thật cộng 15 phút nói; ghi điều này trong `gioi_thieu`.
 - Đề viết kèm `tieu_chi` dự phòng khi thiếu bảng: bốn tiêu chí `task` Erfüllung, `coherence` Kohärenz, `vocab` Wortschatz, `grammar` Strukturen, mỗi cái 10 điểm (đề `s3`: mỗi cái 5).
-- Điểm phần của Lesen, Hören là số câu × 3,33 làm tròn sao cho đủ 100 (đã tính ở bảng).
-- Giới hạn của bộ nhập: đoạn bài đọc tối đa 2.000 ký tự, lượt lời 400, câu hỏi 300, lựa chọn 200, đề viết và đề nói 1.000, bài mẫu 4.000, tối đa 6 ý.
+- Giới hạn của bộ nhập: đoạn bài đọc tối đa 2.000 ký tự (bài dài thì chia nhiều đoạn), lượt lời 400 (lời dài thì cùng người nói nhiều lượt liền nhau), tên người nói 60, câu hỏi 300, lựa chọn 200, mỗi bài đọc tối đa 20 câu, đề nói 1.000, đề viết 2.000, bài mẫu 4.000, 1 đến 6 ý.
+- Câu hỏi không được trùng chữ với câu khác cùng cấp (test đã kiểm): câu "Wer sagt das?" phải kèm ý diễn đạt lại, câu "Ist … für …?" khác nhau ở tên người.
 
 ## 4. Sửa bộ nhập trước khi soạn (`app/Support/De/DeThi.php`)
 
