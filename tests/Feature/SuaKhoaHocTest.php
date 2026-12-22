@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 // Hoàn thiện A1, A2 chặng 2 (docs/viec-hoan-thien-a1-a2.md): file sửa nội dung đã duyệt đè lên dữ liệu gốc lúc nhập gói khoa-hoc.
-// Mẫu tests/fixtures/lernweb, chương K01 "Hallo!".
+// Mẫu tests/fixtures/lernweb, chương K01 (24 câu).
 
 beforeEach(fn () => $this->seed());
 
@@ -14,7 +14,7 @@ beforeEach(fn () => $this->seed());
 function datFileSua(array $d): void
 {
     $tep = tempnam(sys_get_temp_dir(), 'sua');
-    file_put_contents($tep, json_encode(['chuong' => ['K01' => 'Hallo!'], ...$d], JSON_UNESCAPED_UNICODE));
+    file_put_contents($tep, json_encode(['chuong' => ['K01' => 24], ...$d], JSON_UNESCAPED_UNICODE));
     config(['lernweb.sua' => $tep]);
 }
 
@@ -114,8 +114,8 @@ it('mã lạ, đoạn không thấy, lựa chọn lạ, ẩn hết câu của kh
     'ẩn hết' => [['bo' => ['K01.S03.B00.Ü11.01']], 'ẩn hết câu của khối'],
 ]);
 
-it('chương trùng mã khác tên thì không đụng; file hỏng thì dừng, mã 2', function () {
-    datFileSua(['chuong' => ['K01' => 'Kennenlernen'], 'bo' => ['K01.S01.B04.Ü2.01'], 'cau' => ['K01.S99.B00.Ü1.01' => ['q' => 'x']]]);
+it('chương trùng mã khác số câu thì không đụng; file hỏng thì dừng, mã 2', function () {
+    datFileSua(['chuong' => ['K01' => 140], 'bo' => ['K01.S01.B04.Ü2.01'], 'cau' => ['K01.S99.B00.Ü1.01' => ['q' => 'x']]]);
     $bc = nhapCoSua();
     expect($bc['so'])->not->toHaveKey('cau_an')->and(cauSua('S01.B04.Ü2.01')->status)->toBe('published');
 

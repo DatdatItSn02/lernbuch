@@ -7,8 +7,8 @@ use RuntimeException;
 /**
  * Sửa nội dung khoá học đã được người dùng duyệt (docs/viec-hoan-thien-a1-a2.md chặng 2): database/data/lernweb-sua.json đè lên
  * file chương lúc đọc, dữ liệu gốc giữ nguyên. bo: mã câu ẩn đi; cau: đề, đáp án, đáp án thêm, lựa chọn; nhom: lời dặn, lựa chọn
- * chung của một bộ; doan: thay một đoạn chữ trong phần, khối hay câu. Chỉ áp dụng cho chương có đúng mã và tên ở mục chuong (mẫu
- * thử dùng lại mã K01 thì không bị đụng). Mã hay đoạn cũ không có trong chương: báo lỗi.
+ * chung của một bộ; doan: thay một đoạn chữ trong phần, khối hay câu. Chỉ áp dụng cho chương có đúng mã và số câu ở mục chuong (mẫu
+ * thử dùng lại mã K01 thì không bị đụng; dữ liệu gốc đổi thì số mong đợi trong config lệch và lệnh tat-ca báo). Mã hay đoạn cũ không có trong chương: báo lỗi.
  */
 final class SuaKhoaHoc
 {
@@ -24,7 +24,7 @@ final class SuaKhoaHoc
     private array $gap = [];
 
     /**
-     * @param  array<string, string>  $chuong
+     * @param  array<string, int>  $chuong  mã chương → số câu bài tập của dữ liệu gốc
      * @param  list<string>  $bo
      * @param  array<string, array{loi_dan?: string, lua_chon?: array<string, string>}>  $nhom
      * @param  array<string, array{q?: string, a?: string, them?: list<string>, lua_chon?: array<string, string>}>  $cau
@@ -61,7 +61,7 @@ final class SuaKhoaHoc
         $this->gap = [];
         $ma = is_array($d['meta'] ?? null) ? (string) ($d['meta']['id'] ?? '') : '';
 
-        if (! isset($this->chuong[$ma]) || trim((string) ($d['meta']['title_de'] ?? '')) !== $this->chuong[$ma] || ! is_array($d['sections'] ?? null)) {
+        if (! isset($this->chuong[$ma]) || ! is_array($d['sections'] ?? null) || self::soCau($d['sections']) !== $this->chuong[$ma]) {
             return $d;
         }
 
@@ -94,6 +94,22 @@ final class SuaKhoaHoc
         $this->loi = array_values(array_unique($this->loi));
 
         return $d;
+    }
+
+    /** @param  array<int, mixed>  $phan */
+    private static function soCau(array $phan): int
+    {
+        $n = 0;
+
+        foreach ($phan as $s) {
+            foreach (is_array($s) && is_array($s['blocks'] ?? null) ? $s['blocks'] : [] as $b) {
+                foreach (is_array($b) && is_array($b['exercises'] ?? null) ? $b['exercises'] : [] as $g) {
+                    $n += is_array($g) && is_array($g['items'] ?? null) ? count($g['items']) : 0;
+                }
+            }
+        }
+
+        return $n;
     }
 
     /** @return list<string> sig của câu cần ẩn trong các chương có mã đã cho */
