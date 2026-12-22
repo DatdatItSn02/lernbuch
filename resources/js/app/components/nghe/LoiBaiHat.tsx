@@ -27,7 +27,7 @@ export function LoiBaiHat({
     /** Chưa phát được (video chưa tải, máy phát lỗi). */
     khoa?: boolean;
     onBam: (i: number) => void;
-    /** Nội dung câu đang chọn lúc dừng (câu bấm chữ để tra). */
+    /** Nội dung câu đang chọn lúc dừng: bấm chữ thì tra, bấm chỗ trống cạnh chữ vẫn là nghe câu đó. */
     cauNay?: (d: DongLoi, i: number) => ReactNode;
 }) {
     const dong = useRef<(HTMLLIElement | null)[]>([]);
@@ -96,7 +96,7 @@ export function LoiBaiHat({
                                 la ? 'text-[1.75rem]' : 'pointer-events-none text-[1.25rem]'
                             } ${o === 'da' ? 'opacity-62' : o === 'chua' ? 'opacity-45' : ''} ${d.ai ? 'mt-1' : ''}`}
                         >
-                            {la && dang ? <ChuDangDoc chu={d.chu} kyTu={kyTu} /> : la && cauNay ? <div className="relative [&_[data-o]:hover]:bg-on-box/15!">{cauNay(d, i)}</div> : (d.hien ?? d.chu)}
+                            {la && dang ? <ChuDangDoc chu={d.chu} kyTu={kyTu} /> : la && cauNay ? <div className="pointer-events-none relative [&_[data-o]]:pointer-events-auto [&_[data-o][aria-expanded=false]:hover]:bg-on-box/15! [&_[role=region]]:pointer-events-auto">{cauNay(d, i)}</div> : (d.hien ?? d.chu)}
                         </div>
                         {la && d.dich && (
                             <p lang="en" className="pointer-events-none mt-1 text-on-box-2 italic">

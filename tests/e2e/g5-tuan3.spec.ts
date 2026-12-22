@@ -111,7 +111,7 @@ test('vào Nghe từ Bài tập; chép "Im Café" bằng bàn phím, luyện l�
     await expect(page.locator('iframe[title="Trình phát của \\"Am Bahnhof\\""]')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Nghe câu này' })).toBeEnabled();
     await page.getByRole('button', { name: 'Bỏ qua câu này' }).click();
-    await page.getByRole('button', { name: 'Câu tiếp' }).click();
+    await page.getByRole('main').getByRole('button', { name: 'Câu tiếp' }).click();
     await expect(page.getByText('Câu 2/2')).toBeVisible();
     await page.getByRole('button', { name: 'Nghe câu này' }).click();
     const khung = page.frames().find((f) => f.url().startsWith('https://www.youtube-nocookie.com/embed/aaaaaaaaaaa'))!;
