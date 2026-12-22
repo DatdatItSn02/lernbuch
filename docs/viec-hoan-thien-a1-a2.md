@@ -88,3 +88,4 @@ Phạm vi: mọi chỗ của khoá học A1, A2 đang có phần tiếng Anh, sa
 
 - **Chặng 1, 22/12 (Opus):** kết quả ở `docs/bao-cao-a1-a2.md` phần 1. CI php xanh; đếm trên bản sao database thật (run 50937387381). Làm khác: `app:soat-cap` nhận cấp bằng `--cap=A1 --cap=A2` (workflow `dien-tap` chỉ nhận tham số dạng `--`); không đếm audio (đang dùng giọng trình duyệt); thêm loại `cau_co_tieng_anh` cho chặng 4, `tu_kiem_lap_bai_tap`; script có test riêng `tools/lernweb/test_soat_a1_a2.py`. Lệnh `app:soat-cap` chưa lên `main` (đi cùng chặng 2).
 - Cho chặng 3: dịch cả 33 thẻ mẫu giới từ `lw-g-…` cấp A1, A2 (tổng 2.385 thẻ).
+- **Chặng 2, 22/12 (Opus), phần đọc xong, chờ người dùng duyệt:** đọc đủ K01 đến K24, 150 mục (sửa 145, ẩn 2, lưu ý 3), kết quả ở `docs/bao-cao-a1-a2.md` phần 2. Ghi chú gốc `tools/lernweb/soat/doc.txt`, dựng bảng bằng `tools/lernweb/soat/bao_cao.py`, xuất chương ra chữ gọn bằng `tools/lernweb/xuat_gon.py`. Chưa ẩn, chưa sửa gì; bước 5 và 6 làm sau khi duyệt.
