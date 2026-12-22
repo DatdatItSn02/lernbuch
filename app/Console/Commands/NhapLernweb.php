@@ -25,7 +25,7 @@ class NhapLernweb extends Command
         'the' => 'Thẻ', 'chu_de_tang_1' => 'Chủ đề: cấp', 'chu_de_tang_2' => 'Chủ đề: chương, gói từ thêm', 'chu_de_tang_3' => 'Chủ đề: bài',
         // Gói khoa-hoc (Đức–Anh đợt 2)
         'khoa_hoc' => 'Khoá học', 'chuong_ngu_phap' => 'Chương ngữ pháp', 'chuong' => 'Chương khoá học', 'bai_ngu_phap' => 'Bài ngữ pháp',
-        'phan' => 'Phần', 'bo' => 'Bộ bài', 'cau' => 'Câu bài tập', 'khoi' => 'Khối',
+        'phan' => 'Phần', 'bo' => 'Bộ bài', 'cau' => 'Câu bài tập', 'cau_an' => 'Câu ẩn theo file sửa', 'khoi' => 'Khối',
         // Gói doc (Đức–Anh đợt 4)
         'bai_doc' => 'Bài đọc', 'cau_hoi_doc' => 'Câu hỏi đọc',
         // Gói viet (Đức–Anh đợt 5)
