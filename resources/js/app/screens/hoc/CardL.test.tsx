@@ -137,7 +137,11 @@ describe('CardL: ảnh thẻ', () => {
     it('thẻ có image_url: khung ảnh đứng trước từ; lỗi: thẻ không ảnh thì không có khung', async () => {
         mo(phienMau([{ ...theHoc(10, 2), image_url: '/anh-tu/abc.jpg', image_thumb: '/anh-tu/abc-v.jpg' }, theHoc(8)]));
         await screen.findByRole('heading', { level: 1 });
-        const khung = document.querySelector('[data-anh-the]') as HTMLElement;
+        const khung = await waitFor(() => {
+            const k = document.querySelector<HTMLElement>('[data-anh-the]');
+            expect(k).not.toBeNull();
+            return k!;
+        });
         expect(khung.querySelector('img')?.getAttribute('src')).toBe('/anh-tu/abc.jpg');
         expect(khung.compareDocumentPosition(screen.getByRole('heading', { level: 1 })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         cham();

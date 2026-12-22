@@ -304,3 +304,38 @@ details[open] > summary.lb-gap::before {
 .lb-vo {
     padding-left: 1.5rem;
 }
+
+/* Giao diện L, đợt 18a: đang gõ trên máy chạm (thanh nhập hiện) thì ẩn thanh điều hướng và nút đáy của màn */
+html[data-dang-go] [data-an-khi-go] {
+    display: none;
+}
+
+/* Đợt 18a: ô số của đề lật khi gõ tới, rung nhẹ khi sai */
+@keyframes lb-lat {
+    from { transform: rotateX(-90deg); }
+}
+
+@keyframes lb-lac {
+    25% { transform: translateX(-3px); }
+    75% { transform: translateX(3px); }
+}
+
+.lb-lat {
+    animation: lb-lat 450ms var(--ease-out);
+}
+
+.lb-lac {
+    animation: lb-lac 400ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lb-lat,
+    .lb-lac {
+        animation: none;
+    }
+}
+
+[data-motion="reduce"] .lb-lat,
+[data-motion="reduce"] .lb-lac {
+    animation: none;
+}

@@ -1,6 +1,8 @@
 import { Check, X } from "lucide-react";
 import { useId, useRef, useState, type FormEvent } from "react";
 import { LoiApi } from "../../lib/api";
+import { DuoiO } from "../../components/ThanhNhap";
+import { O_GO_DUC } from "../../lib/banPhim";
 import { thanDe, useThamSoDe } from "../../lib/deLuyen";
 import {
     apiViet,
@@ -141,8 +143,7 @@ export function BieuMau({ de }: { de: DeVietChiTiet }) {
                                 </label>
                                 <input
                                     id={`${id}-${o.id}`}
-                                    lang="de"
-                                    autoComplete="off"
+                                    {...O_GO_DUC}
                                     maxLength={200}
                                     value={giaTri[o.id] ?? ""}
                                     onChange={(e) =>
@@ -153,6 +154,7 @@ export function BieuMau({ de }: { de: DeVietChiTiet }) {
                                     }
                                     className="mt-1 block min-h-11 w-full rounded-md border border-line-strong bg-paper px-3"
                                 />
+                                <DuoiO oId={`${id}-${o.id}`} giaTri={giaTri[o.id] ?? ""} />
                             </div>
                         ))}
                     </div>

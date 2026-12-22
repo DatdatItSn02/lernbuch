@@ -422,6 +422,15 @@ Từ đợt 17b, mã QR ở màn thanh toán có biểu tượng tròn của ng�
 3. Bấm "Lưu ảnh mã QR" rồi thử quét ảnh vừa lưu (ảnh này không có biểu tượng).
 4. Quét không được thì nhắn Claude: sẽ bỏ biểu tượng giữa mã, chỉ giữ logo ở đầu thẻ.
 
+## 67. Thử thanh nhập trên máy thật (sau khi đợt 18a lên web, 5 phút)
+
+Máy của Claude chỉ giả được điện thoại, không có bàn phím ảo thật.
+
+1. Mở một bài tập điền trên Chrome Android, Safari iPhone và Safari iPad (có máy nào thử máy đó), chạm vào ô.
+2. Hàng `ä ö ü ß` và nút "Kiểm tra" phải nằm sát trên bàn phím; bấm `ß` thì chữ vào đúng chỗ con trỏ và bàn phím không đóng.
+3. Trên iPad thử thêm bàn phím nổi và bàn phím tách.
+4. Sai chỗ nào thì chụp màn hình gửi Claude.
+
 ## Nhắc thêm
 
 - Giao diện đăng nhập trên web thật vẫn đang tắt tạm theo yêu cầu của bạn (khách vào thẳng bằng tài khoản xem thử); bật lại theo mục 10.

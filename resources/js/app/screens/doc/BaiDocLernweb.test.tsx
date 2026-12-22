@@ -1,5 +1,6 @@
 // Đức–Anh đợt 4: bài đọc nhập (mục tiêu, tiêu đề phụ, bảng từ), câu ghép, câu từ vựng, câu mở, "Xem trong bài". Dữ liệu tự viết.
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { kiemOGoDuc } from '../../../test/goDuc';
 import { describe, expect, it } from 'vitest';
 import type { Tuyen } from '../../../test/fakeApi';
 import { giaNoiDung } from '../../../test/noiDungGia';
@@ -126,6 +127,7 @@ describe('Bài đọc nhập (Đức–Anh đợt 4)', () => {
         await mo();
         const mo2 = screen.getByRole('region', { name: 'Câu hỏi mở' });
         expect(within(mo2).queryByText('Ich fahre Rad.')).toBeNull();
+        kiemOGoDuc(within(mo2).getByRole('textbox', { name: 'Câu trả lời của bạn' }));
         fireEvent.change(within(mo2).getByRole('textbox', { name: 'Câu trả lời của bạn' }), { target: { value: 'Ich lese.' } });
         fireEvent.click(within(mo2).getByRole('button', { name: 'Xem bài mẫu' }));
         expect(within(mo2).getByText('Ich fahre Rad.')).toBeTruthy();

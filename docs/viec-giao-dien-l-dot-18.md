@@ -151,7 +151,7 @@ Bản mẫu màn 4.
 
 ## 10. Thứ tự làm
 
-- [ ] 18a: thanh nhập, phím ký tự, nhắc bàn phím tiếng Việt.
+- [x] 18a (22/12, trên nhánh): thanh nhập, phím ký tự, nhắc bàn phím tiếng Việt.
 - [ ] 18d: tra chữ (gộp, bất quy tắc, tên riêng, đo).
 - [ ] 18c: trả lời từng câu, hai cột.
 - [ ] 18b: dòng đang đọc, máy phát dính đáy.
@@ -160,4 +160,11 @@ Bản mẫu màn 4.
 
 ## 11. Ghi chú khi làm
 
-- (để trống cho lượt làm)
+- **18a (22/12):**
+  - Thanh nhập là **một thanh cho cả app** (`ThanhNhap` gắn ở `AppRoutes`), nhận mọi ô có `data-go-duc` (rải `{...O_GO_DUC}` của `lib/banPhim.ts` vào ô, không làm `OGoDuc.tsx` riêng). Màn khai nút chính bằng `useNutNhap({ nhan, onClick, disabled })`; không khai thì thanh tự là "Ô tiếp" hoặc "Xong". Ô mới ở đợt sau: rải `O_GO_DUC`, đặt `<DuoiO>` dưới ô (ngoài `<label>`).
+  - Nút đáy của màn và thanh điều hướng gắn `data-an-khi-go`: ẩn trong lúc thanh hiện.
+  - Sau khi chấm bài tập: tiêu điểm sang nút "Tiếp" nên bàn phím đóng, dải kết quả nằm ở đáy màn (không nằm trên bàn phím như mục 3.1). Chép chính tả và chế độ Gõ giữ bàn phím, thanh đổi nút thành "Câu tiếp" / "Tiếp".
+  - `coDauTiengViet` bỏ qua `é` (Café là từ tiếng Đức A1), nên chữ chỉ có `é` không bị nhắc.
+  - `CanhBai` (ảnh trên, chữ dưới ảnh) dùng ở `ChayBai` và bước Bài tập của trình học; đề bài vẽ vào cảnh bằng portal nên ảnh không dựng lại khi sang câu. Các màn khác lấy cảnh ở đợt của chúng.
+  - Ô số chỉ hiện khi đề toàn chữ số (3 đến 12) và đáp án có đúng bằng ấy từ (đọc từng số); không thì đề hiện như thường.
+  - `NoiDai.tsx`, `XepTrinhDo.tsx` không có ô gõ tiếng Đức nên không đổi.

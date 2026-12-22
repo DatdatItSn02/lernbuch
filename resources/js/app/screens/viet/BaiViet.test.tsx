@@ -1,5 +1,6 @@
 // G5 tuần 6, mục tự kiểm 10: màn viết theo đề, nộp cho AI chấm, so với lần trước, các lần nộp.
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { kiemOGoDuc } from '../../../test/goDuc';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { TrangThaiAi } from '../../lib/ai';
 import { META, SAN_SANG } from '../../../test/aiGia';
@@ -69,6 +70,7 @@ describe('Bài viết: một đề', () => {
         expect(screen.getByText('Warum?').closest('ul')?.getAttribute('lang')).toBe('de');
         expect(screen.getByText('Tiêu chí chấm').closest('details')).toBeTruthy();
         expect(screen.getByText('Xem bài mẫu (nên viết xong rồi mới xem)').closest('details')).toBeTruthy();
+        kiemOGoDuc(await o());
         const ta = await o();
         const nut = (await screen.findByRole('button', { name: 'Nộp cho AI chấm' })) as HTMLButtonElement;
         expect(nut.disabled).toBe(true);

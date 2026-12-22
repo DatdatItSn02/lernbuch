@@ -7,7 +7,9 @@ import { DaiDeLuyen } from '../../components/DaiDeLuyen';
 import { ConLuotAi, DsLoi, NUT_AI, TrangThaiHoi, useHoiAi } from '../../components/ai/KetQuaAi';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
+import { DuoiO } from '../../components/ThanhNhap';
 import { coTabAi } from '../../lib/ai';
+import { O_GO_DUC } from '../../lib/banPhim';
 import { thanDe, useThamSoDe } from '../../lib/deLuyen';
 import { laGiaoDienL } from '../../lib/giaoDien';
 import { LoiApi } from '../../lib/api';
@@ -63,6 +65,7 @@ const la404 = (x: unknown) => x instanceof LoiApi && x.trangThai === 404;
 function VietDe({ de }: { de: DeVietChiTiet }) {
     const id = useId();
     const { toi } = useTaiKhoan();
+    const oViet = useRef<HTMLTextAreaElement>(null);
     const [lan, setLan] = useState<LanNop[]>(de.submissions);
     const [quota, setQuota] = useState(de.quota);
     const [moiNhat, setMoiNhat] = useState<BaiNop | null>(de.latest);
@@ -198,7 +201,8 @@ function VietDe({ de }: { de: DeVietChiTiet }) {
                         </label>
                         <textarea
                             id={`${id}-chu`}
-                            lang="de"
+                            ref={oViet}
+                            {...O_GO_DUC}
                             rows={10}
                             value={chu}
                             onChange={(e) => setChu(e.target.value)}
@@ -207,6 +211,7 @@ function VietDe({ de }: { de: DeVietChiTiet }) {
                             aria-describedby={`${id}-dem${quaDai || loiO ? ` ${id}-loi` : ''}`}
                             className="mt-2 block w-full rounded-md border border-line-strong bg-paper px-3 py-2"
                         />
+                        <DuoiO oRef={oViet} giaTri={chu} />
                         <p id={`${id}-dem`} className="mt-1 text-label text-ink-2 tabular-nums">
                             {t('baiViet.demTu', { n: demTu(chu) })} · {t('baiViet.nhapDaLuu')}
                         </p>

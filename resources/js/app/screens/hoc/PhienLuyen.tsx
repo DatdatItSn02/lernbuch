@@ -33,7 +33,8 @@ import { levelName, stageName, type Grade } from '../../lib/srs';
 import { useStore } from '../../state/store';
 import { t, type Khoa } from '../../i18n';
 import { BaoKetQua, Empty, Header, NutDay, Summary, ketQua, laGo, laNut, phimNghe, useGhiLuot, useLucHien, useMuiGio, useTieuDiemTiep, type Done } from './chung';
-import { flushSync } from 'react-dom';
+import { DuoiO } from '../../components/ThanhNhap';
+import { O_GO_DUC, useNutNhap } from '../../lib/banPhim';
 import { KhungTheL } from './KhungTheL';
 import { PhienAm } from '../../components/MoRongThe';
 
@@ -41,7 +42,6 @@ import { PhienAm } from '../../components/MoRongThe';
 const MAX_ON_LAI = 2;
 /** Listening: số giây cho mỗi từ (Lernbuch: 30). */
 export const GIAY_NGHE = 30;
-const CHU_DAC_BIET = ['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'];
 const DIEM_SANG_CHAM: Record<Diem, Grade> = { 0: 'quen', 1: 'kho', 2: 'tot' };
 
 type Langs = Record<NgonNguNghia, boolean>;
@@ -442,17 +442,7 @@ function CauGo({ muc, langs, onCham, onTiep }: CauProps<Extract<MucMot, { kieu: 
         oGo.current?.focus();
     }, []);
 
-    const chen = (ch: string) => {
-        const o = oGo.current;
-        if (!o || kq) return;
-        const a = o.selectionStart ?? o.value.length;
-        const b = o.selectionEnd ?? a;
-        const moi = o.value.slice(0, a) + ch + o.value.slice(b);
-        // Vẽ lại ngay rồi đặt con trỏ, để phím gõ tiếp theo không chen trước lúc đặt con trỏ
-        flushSync(() => setGo(moi));
-        o.focus();
-        o.setSelectionRange(a + ch.length, a + ch.length);
-    };
+    useNutNhap(kq ? { nhan: t('luyen.tiep'), onClick: () => onTiep(kq.diem) } : { nhan: t('luyen.kiemTra'), onClick: () => kiem(false) });
 
     return (
         <>
@@ -479,31 +469,17 @@ function CauGo({ muc, langs, onCham, onTiep }: CauProps<Extract<MucMot, { kieu: 
                 <input
                     ref={oGo}
                     type="text"
-                    lang="de"
+                    {...O_GO_DUC}
+                    enterKeyHint="done"
                     value={go}
                     onChange={(e) => setGo(e.target.value)}
                     readOnly={kq !== null}
-                    autoComplete="off"
-                    autoCapitalize="off"
-                    spellCheck={false}
                     aria-label={t('luyen.traLoi')}
                     className="min-h-12 w-full rounded-md border-[1.5px] border-line-strong bg-paper px-3 text-title outline-offset-2 read-only:bg-sunken"
                 />
+                <DuoiO oRef={oGo} giaTri={go} khoa={kq !== null} />
                 {!kq && (
                     <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                        {CHU_DAC_BIET.map((ch) => (
-                            <button
-                                key={ch}
-                                type="button"
-                                tabIndex={-1}
-                                onMouseDown={(e) => e.preventDefault()}
-                                onClick={() => chen(ch)}
-                                aria-label={t('luyen.goChu', { chu: ch })}
-                                className="min-h-11 min-w-11 rounded-md border border-line bg-sheet font-semibold hover:bg-sunken"
-                            >
-                                {ch}
-                            </button>
-                        ))}
                         <button
                             type="button"
                             onClick={() => {

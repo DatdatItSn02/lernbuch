@@ -1776,6 +1776,16 @@ export const en: TuDien = {
         tuMoiThang: 'From {gia} VND per month',
         tuaKhoa: 'This lesson is part of Premium',
     },
+    oGo: {
+        kyTu: 'German characters',
+        chuHoa: 'Capital letter',
+        xong: 'Done',
+        oTiep: 'Next field',
+        nhacBanPhim: 'Your answer contains Vietnamese accents. Switch your keyboard to Deutsch or English and type it again.',
+        soSo: '{n}/{tong} digits',
+        dungSo: '{n}/{tong} digits correct.',
+        suaTungChu: 'Word-by-word correction',
+    },
     don: {
         tieuDeCho: 'Pay for order {ma}',
         tieuDeXong: 'Payment received',

@@ -5,11 +5,14 @@ import { CauBamDuoc } from '../../components/CauBamDuoc';
 import { BangPhimTat } from '../../components/nghe/BangPhimTat';
 import { TrinhPhat } from '../../components/nghe/TrinhPhat';
 import { Sheet } from '../../components/Shell';
+import { MotManh } from '../../components/SuaTungChu';
+import { DuoiO } from '../../components/ThanhNhap';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { coTabAi } from '../../lib/ai';
 import { LoiApi } from '../../lib/api';
-import { cham, demLoi, type KetQuaCham, type Manh } from '../../lib/chepChinhTa';
+import { cham, demLoi, type KetQuaCham } from '../../lib/chepChinhTa';
 import { apiNghe, cauCanLam, GIOI_HAN_NGHE, type BaiNgheChiTiet, type CauNghe, type KetQuaCau } from '../../lib/nghe';
+import { O_GO_DUC, useNutNhap } from '../../lib/banPhim';
 import { useCoMang } from '../../lib/mang';
 import { usePhimCtrl } from '../../lib/phim';
 import { useApi } from '../../lib/useApi';
@@ -140,6 +143,8 @@ function LamBai({ bai, sauKhiSua }: { bai: BaiNgheChiTiet; sauKhiSua: (b: BaiNgh
         setGo('');
         setViTri((v) => v + 1);
     };
+    // Đợt 18a: nút chính trên thanh nhập của máy chạm
+    useNutNhap(daKiem ? { nhan: t('nghe.cauTiep'), onClick: cauTiep } : { nhan: t('nghe.kiemTra'), onClick: kiemTra, disabled: go.trim() === '' });
     const batDauLuot = (chiChuaDat: boolean, ds?: CauNghe[]) => {
         setLuot({ cau: ds ?? cauCanLam({ segments: bai.segments, progress: tienDo }, chiChuaDat), chiChuaDat });
         setViTri(0);
@@ -291,14 +296,12 @@ function LamBai({ bai, sauKhiSua }: { bai: BaiNgheChiTiet; sauKhiSua: (b: BaiNgh
                                         onChange={(e) => setGo(e.target.value)}
                                         onKeyDown={phim}
                                         readOnly={daKiem !== null}
-                                        lang="de"
-                                        autoCapitalize="off"
-                                        autoCorrect="off"
-                                        autoComplete="off"
-                                        spellCheck={false}
+                                        {...O_GO_DUC}
+                                        enterKeyHint={daKiem ? 'next' : 'done'}
                                         maxLength={600}
                                         className="mt-1 min-h-11 w-full rounded-md border border-line-strong bg-paper px-3 read-only:bg-sunken"
                                     />
+                                    <DuoiO oRef={oGo} giaTri={go} khoa={daKiem !== null} />
                                 </div>
                                 {daKiem ? (
                                     <KetQua daKiem={daKiem} cau={cau.text} goLai={goLai} cauTiep={cauTiep} />
@@ -339,40 +342,6 @@ function LamBai({ bai, sauKhiSua }: { bai: BaiNgheChiTiet; sauKhiSua: (b: BaiNgh
                 </div>
             )}
         </Sheet>
-    );
-}
-
-const NHAN: Record<Manh['loai'], Parameters<typeof t>[0] | null> = {
-    dung: null,
-    chinhTa: 'nghe.nhanChinhTa',
-    saiGo: 'nghe.nhanSai',
-    sai: 'nghe.nhanSai',
-    thieu: 'nghe.nhanThieu',
-    thua: 'nghe.nhanThua',
-};
-
-/** Một mảnh sau khi chấm: mỗi loại có nhãn chữ riêng, không chỉ khác màu. */
-function MotManh({ m }: { m: Manh }) {
-    const nhan = NHAN[m.loai];
-    return (
-        <li data-loai={m.loai} className="inline-flex items-baseline gap-1">
-            {m.loai === 'dung' && <span>{m.dapAn}</span>}
-            {m.loai === 'chinhTa' && (
-                <>
-                    <del className="text-ink-2">{m.go}</del>
-                    <ins className="font-semibold no-underline">{m.dapAn}</ins>
-                </>
-            )}
-            {(m.loai === 'sai' || m.loai === 'saiGo') && (
-                <>
-                    <del className="text-danger-ink">{m.go}</del>
-                    <ins className="font-semibold no-underline">{m.dapAn}</ins>
-                </>
-            )}
-            {m.loai === 'thieu' && <ins className="rounded-sm border border-dashed border-line-strong px-1 font-semibold no-underline">{m.dapAn}</ins>}
-            {m.loai === 'thua' && <del className="text-danger-ink">{m.go}</del>}
-            {nhan && <span className="text-label text-ink-2">({t(nhan)})</span>}
-        </li>
     );
 }
 

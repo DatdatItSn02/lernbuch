@@ -1,5 +1,6 @@
 // Đức–Anh đợt 5: đề viết theo bảng tiêu chí (mức, điểm lẻ, luật 0 điểm), đề biểu mẫu, đề viết lại câu; dữ liệu tự viết.
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { kiemOGoDuc } from "../../../test/goDuc";
 import { describe, expect, it } from "vitest";
 import { META, SAN_SANG } from "../../../test/aiGia";
 import { giaApi, toiMau, type Tuyen } from "../../../test/fakeApi";
@@ -206,6 +207,7 @@ describe("Đề biểu mẫu", () => {
         expect(await screen.findByText("B1 · Điền biểu mẫu")).toBeTruthy();
         expect(screen.getByText(/không dùng lượt AI/)).toBeTruthy();
         expect(screen.queryByLabelText("Bài viết của bạn")).toBeNull();
+        kiemOGoDuc(screen.getByLabelText("Vorname"));
         fireEvent.change(screen.getByLabelText("Vorname"), {
             target: { value: "Peter" },
         });
@@ -318,6 +320,7 @@ describe("Đề viết lại câu", () => {
         });
         expect(await screen.findByText("B1 · Viết lại câu")).toBeTruthy();
         expect(screen.getByText("Verspätung").getAttribute("lang")).toBe("de");
+        kiemOGoDuc(screen.getByLabelText("Câu viết lại 1"));
         fireEvent.change(screen.getByLabelText("Câu viết lại 1"), {
             target: { value: "Der Zug hatte Verspätung." },
         });

@@ -1,6 +1,7 @@
 // G5 tuần 3, mục tự kiểm 12 (phần chép): lời thoại ẩn tới khi kiểm, nhãn từng loại mảnh, phím, bỏ qua, hết bài,
 // ?on=1, gửi kết quả (hỏng thì gửi lại), khách không gửi, mất mạng, trình phát lỗi, sửa lời thoại.
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { kiemOGoDuc } from '../../../test/goDuc';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { giaApi, toiMau, type Tuyen } from '../../../test/fakeApi';
 import { giaNoiDung } from '../../../test/noiDungGia';
@@ -54,6 +55,7 @@ describe('Chép chính tả', () => {
         expect((screen.getByRole('button', { name: 'Kiểm tra' }) as HTMLButtonElement).disabled).toBe(true);
         expect(oGo().getAttribute('lang')).toBe('de');
         expect(oGo().getAttribute('spellcheck')).toBe('false');
+        kiemOGoDuc(oGo());
         go('guten morgn');
         enter();
         const ds = await screen.findByRole('list', { name: 'Chấm từng từ' });

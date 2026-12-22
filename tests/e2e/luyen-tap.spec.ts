@@ -101,8 +101,22 @@ test('làm bài chấm ngay bằng bàn phím: chọn, gõ, câu sai quay lại;
     if (dienThoai) {
         for (const [i, dapAn] of ['Tische', 'hunde', 'Brote'].entries()) {
             await expect(page.getByText(`${i}/3`)).toBeVisible();
-            await o.fill(dapAn);
-            await o.press('Enter');
+            if (i === 0) {
+                // Đợt 18a: chọn ô thì thanh nhập hiện trên bàn phím, phím ß chèn vào ô, nút Kiểm tra ngay trên thanh
+                const thanh = page.locator('[data-thanh-nhap]');
+                await o.tap();
+                await expect(thanh).toBeVisible();
+                await thanh.getByRole('button', { name: 'Gõ ß' }).tap();
+                await expect(o).toHaveValue('ß');
+                await expect(o).toBeFocused();
+                await kiem(page, 'đang gõ, có thanh nhập', 'app-thanh-nhap-dien-thoai');
+                await o.fill(dapAn);
+                await thanh.getByRole('button', { name: 'Kiểm tra' }).tap();
+                await expect(thanh).toHaveCount(0);
+            } else {
+                await o.fill(dapAn);
+                await o.press('Enter');
+            }
             await expect(bao).toContainText(i === 1 ? 'Đúng chữ' : 'Đúng');
             if (i === 0) await kiem(page, 'câu đã trả lời', 'app-lam-bai-dien-thoai');
             await page.keyboard.press('Enter');

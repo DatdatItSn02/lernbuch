@@ -1,5 +1,7 @@
 import { useId, useRef, useState } from "react";
 import { LoiApi } from "../../lib/api";
+import { DuoiO } from "../../components/ThanhNhap";
+import { O_GO_DUC } from "../../lib/banPhim";
 import { thanDe, useThamSoDe } from "../../lib/deLuyen";
 import {
     apiViet,
@@ -171,7 +173,7 @@ export function VietLai({ de }: { de: DeVietChiTiet }) {
                             </label>
                             <textarea
                                 id={`${id}-${c.id}`}
-                                lang="de"
+                                {...O_GO_DUC}
                                 rows={2}
                                 maxLength={400}
                                 readOnly={moMau}
@@ -184,6 +186,7 @@ export function VietLai({ de }: { de: DeVietChiTiet }) {
                                 }
                                 className="mt-1 block w-full rounded-md border border-line-strong bg-paper px-3 py-2 read-only:bg-sunken"
                             />
+                            <DuoiO oId={`${id}-${c.id}`} giaTri={tl[c.id] ?? ""} khoa={moMau} />
                             {moMau && (
                                 <div className="mt-2">
                                     <p className="text-label text-ink-2">

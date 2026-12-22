@@ -25,6 +25,7 @@ import { so, t } from "../../../i18n";
 import { LOP_NUT_CHINH, LOP_NUT_PHU, NutLink } from "../../luyenTap/chung";
 import { KhongThay } from "../../KhongThay";
 import { MA_CHUONG } from "../ChuongKhoaHoc";
+import { NUT_TREN_CANH } from "../../../components/CanhBai";
 import { ThanhDoan } from "../DuongDi";
 import { BuocBaiTap, type KetQuaNhung } from "./BuocBaiTap";
 import { BuocHoiThoai } from "./BuocHoiThoai";
@@ -233,7 +234,7 @@ function TrinhHoc({
     return (
         <div className="flex min-h-dvh flex-col bg-paper">
             {/* Lộ trình học đợt 5: màn Xong bài không có đầu trang (MungXong có nút đóng về trang chương) */}
-            {b && (
+            {b && !dangLam && (
             <header className={`${KHUNG} pt-3`}>
                 <div className="flex items-center gap-3">
                     <Link
@@ -294,6 +295,35 @@ function TrinhHoc({
                     items={khoi.set.items}
                     ve={toiBuoc(vi)}
                     onXong={xongLam}
+                    dau={
+                        <>
+                            <Link to={`/khoa-hoc/${chuong}`} aria-label={t("hocBai.thoat")} className={NUT_TREN_CANH}>
+                                <X size={22} aria-hidden="true" />
+                            </Link>
+                            <div className="min-w-0 flex-1">
+                                {soNhom > 0 && (
+                                    <ThanhDoan
+                                        cac={cacDoan.map((x) => (x === "bg-tim" ? "bg-on-box" : x === "bg-nhan" ? x : "bg-on-box/45"))}
+                                        nhan={nhanThanh}
+                                        cao="h-2"
+                                    />
+                                )}
+                            </div>
+                            {soNhom > 0 && (
+                                <span aria-hidden="true" className="shrink-0 rounded-sm bg-box px-2 py-0.5 text-label font-semibold tabular-nums">
+                                    {so(b.nhom)}/{so(soNhom)}
+                                </span>
+                            )}
+                        </>
+                    }
+                    phu={
+                        <div className="flex flex-wrap items-center justify-between gap-x-3">
+                            <p className="text-label text-on-box/80">{ngucanh}</p>
+                            <Link to={day} className="inline-flex min-h-11 items-center text-label font-semibold underline underline-offset-2">
+                                {t("hocBai.xemCaBai")}
+                            </Link>
+                        </div>
+                    }
                 />
             ) : (
             <main className={`${KHUNG} flex-1 pt-3 pb-8`}>

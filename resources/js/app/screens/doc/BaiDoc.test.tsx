@@ -1,5 +1,6 @@
 // G5 tuần 5, mục tự kiểm 10: màn đọc một bài, đã đọc, câu hỏi đọc hiểu.
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { kiemOGoDuc } from '../../../test/goDuc';
 import { describe, expect, it } from 'vitest';
 import { toiMau, type Tuyen } from '../../../test/fakeApi';
 import { giaNoiDung } from '../../../test/noiDungGia';
@@ -249,6 +250,7 @@ describe('Bài đọc: một bài', () => {
             fireEvent.click(xuong('Sie bezahlt.'));
             // gap
             const o = screen.getByLabelText('Từ cần điền') as HTMLInputElement;
+            kiemOGoDuc(o);
             expect(o.getAttribute('lang')).toBe('de');
 
             fireEvent.click(screen.getByRole('radio', { name: 'Brot' }));

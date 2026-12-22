@@ -19,7 +19,7 @@ function rnd(hat: number) {
     return () => (s = (s * 16807) % 2147483647) / 2147483647;
 }
 
-function Giay({ n }: { n: number }) {
+export function Giay({ n }: { n: number }) {
     const ds = useMemo(() => {
         const r = rnd(7 + n);
         return Array.from({ length: n }, (_, i) => ({

@@ -1,10 +1,12 @@
 import { ArrowDown, ArrowUp } from 'lucide-react';
 import { useId, useState, type FormEvent } from 'react';
 import { LoiApi } from '../lib/api';
+import { O_GO_DUC } from '../lib/banPhim';
 import type { CauHoiDoc, DiemDoc, KetQuaCauDoc, TraLoiDoc } from '../lib/doc';
 import type { Khoa } from '../i18n';
 import { so, t } from '../i18n';
 import { CauBamDuoc } from './CauBamDuoc';
+import { DuoiO } from './ThanhNhap';
 
 const LE = 'px-5 md:px-8';
 const NUT_VIEN =
@@ -145,11 +147,7 @@ export function CauHoiTracNghiem({
                                             value={chon[q.id] ?? ''}
                                             onChange={(e) => setChon((cu) => ({ ...cu, [q.id]: e.target.value }))}
                                             readOnly={ketQua !== null}
-                                            lang="de"
-                                            autoCapitalize="off"
-                                            autoCorrect="off"
-                                            autoComplete="off"
-                                            spellCheck={false}
+                                            {...O_GO_DUC}
                                             maxLength={200}
                                             className="mx-1 inline-block min-h-11 w-40 max-w-full rounded-md border border-line-strong bg-paper px-2 font-normal read-only:bg-sunken"
                                         />
@@ -158,6 +156,7 @@ export function CauHoiTracNghiem({
                                 )}
                             </legend>
                             <div className="clear-left mt-1 space-y-1">
+                                {q.type === 'gap' && <DuoiO oId={`${id}-g${q.id}`} giaTri={chon[q.id] ?? ''} khoa={ketQua !== null} />}
                                 {q.type === 'order' ? (
                                     <ol className="space-y-1">
                                         {thuTuCua(q).map((cau, vi, ds) => (

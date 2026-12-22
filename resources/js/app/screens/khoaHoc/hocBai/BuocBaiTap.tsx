@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef, type ReactNode } from "react";
+import { CanhBai } from "../../../components/CanhBai";
 import { DangTai, LoiTai } from "../../../components/TaiNoiDung";
 import type { CauBaiTap } from "../../../lib/baiTap";
 import { CAU_MOT_LUOT } from "../../../lib/khoaHoc";
@@ -19,11 +20,16 @@ export function BuocBaiTap({
     items,
     ve,
     onXong,
+    dau,
+    phu,
 }: {
     slug: string;
     items: number;
     ve: string;
     onXong: (kq: KetQuaNhung) => void;
+    /** Đợt 18a: nút đóng, tiến độ (trên dải ảnh) và dòng ngữ cảnh của trình học. */
+    dau?: ReactNode;
+    phu?: ReactNode;
 }) {
     const n = Math.max(1, Math.min(CAU_MOT_LUOT, items));
     const { duLieu, loi, taiLai } = useApi<{ data: CauBaiTap[] }>(
@@ -49,20 +55,30 @@ export function BuocBaiTap({
             }),
         [slug],
     );
-    const nhung = useMemo(() => ({ onXong }), [onXong]);
+    const canh = (
+        <CanhBai ten="lt-bai-tap" dau={dau}>
+            {phu}
+        </CanhBai>
+    );
 
     if (!cau) {
         return (
-            <div className="mx-auto w-full max-w-xl px-5 py-6">
-                {loi ? <LoiTai loi={loi} taiLai={taiLai} /> : <DangTai />}
-            </div>
+            <>
+                {canh}
+                <div className="mx-auto w-full max-w-xl px-5 py-6">
+                    {loi ? <LoiTai loi={loi} taiLai={taiLai} /> : <DangTai />}
+                </div>
+            </>
         );
     }
     if (cau.length === 0) {
         return (
-            <p className="mx-auto w-full max-w-xl px-5 py-6">
-                {t("lamBai.khongCoCau")}
-            </p>
+            <>
+                {canh}
+                <p className="mx-auto w-full max-w-xl px-5 py-6">
+                    {t("lamBai.khongCoCau")}
+                </p>
+            </>
         );
     }
     return (
@@ -71,7 +87,7 @@ export function BuocBaiTap({
             ve={ve}
             onXong={guiKq}
             onLamLai={() => {}}
-            nhung={nhung}
+            nhung={{ onXong, dau, phu }}
         />
     );
 }

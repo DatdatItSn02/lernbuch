@@ -2,6 +2,7 @@ import { lazy, Suspense, type ReactNode } from 'react';
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router';
 import { RanhGioiLoi } from './components/RanhGioiLoi';
 import { Sheet, Shell } from './components/Shell';
+import { ThanhNhap } from './components/ThanhNhap';
 import { DangTai } from './components/TaiNoiDung';
 import { CaiDat } from './screens/CaiDat';
 import { Don } from './screens/Don';
@@ -100,6 +101,7 @@ function KhoaTheoDuong({ children }: { children: (key: string) => ReactNode }) {
 /** Các màn hình của app học; phiên học (/hoc) và lượt làm bài chiếm cả màn hình, không có thanh điều hướng. */
 export function AppRoutes() {
     return (
+        <>
         <Routes>
             <Route path="hoc" element={<HocRoute />} />
             <Route path="bai-tap/lam" element={<KhoaTheoDuong>{(k) => <LamBai key={k} />}</KhoaTheoDuong>} />
@@ -162,6 +164,8 @@ export function AppRoutes() {
                 <Route path="*" element={<KhongThay />} />
             </Route>
         </Routes>
+        <ThanhNhap />
+        </>
     );
 }
 

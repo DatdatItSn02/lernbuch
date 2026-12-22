@@ -1,5 +1,6 @@
 import 'fake-indexeddb/auto';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { kiemOGoDuc } from '../../../test/goDuc';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { giaApi, type LanGoi, type Tuyen } from '../../../test/fakeApi';
 import { fakeSpeech } from '../../../test/fakeSpeech';
@@ -116,6 +117,7 @@ describe('Quiz', () => {
     it('Typing: phần đáp án có dòng giải thích khi thẻ có', async () => {
         moPhien('/hoc?che-do=typing', phienMau([{ ...theHoc(10), explain: 'Danh từ giống cái.' }], { mode: 'typing' }));
         const o = await screen.findByRole('textbox', { name: 'Câu trả lời' });
+        kiemOGoDuc(o);
         expect(screen.queryByText('Danh từ giống cái.')).toBeNull();
         fireEvent.change(o, { target: { value: 'die Zahl' } });
         fireEvent.keyDown(o, { key: 'Enter' });

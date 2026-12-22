@@ -1,4 +1,6 @@
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
+import { DuoiO } from '../../components/ThanhNhap';
+import { O_GO_DUC } from '../../lib/banPhim';
 import type { CauHoiDoc } from '../../lib/doc';
 import { t } from '../../i18n';
 
@@ -29,6 +31,7 @@ export function CauHoiMo({ cauHoi }: { cauHoi: CauHoiDoc[] }) {
 function MotCau({ q }: { q: CauHoiDoc }) {
     const id = useId();
     const [viet, setViet] = useState('');
+    const oViet = useRef<HTMLTextAreaElement>(null);
     const [moMau, setMoMau] = useState(false);
     return (
         <div className="mt-4 border-t border-line pt-4">
@@ -43,10 +46,12 @@ function MotCau({ q }: { q: CauHoiDoc }) {
                 value={viet}
                 onChange={(e) => setViet(e.target.value)}
                 rows={3}
-                lang="de"
+                ref={oViet}
+                {...O_GO_DUC}
                 maxLength={2000}
                 className="mt-1 block w-full rounded-md border border-line-strong bg-paper px-3 py-2"
             />
+            <DuoiO oRef={oViet} giaTri={viet} />
             {!moMau ? (
                 <button type="button" onClick={() => setMoMau(true)} className={`${NUT_VIEN} mt-3`}>
                     {t('doc.xemBaiMau')}

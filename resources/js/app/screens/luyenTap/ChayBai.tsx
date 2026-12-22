@@ -5,7 +5,7 @@ import { nenTuGiaiThich } from '../../components/ai/NutGiaiThichTu';
 import { useTaiKhoan } from '../../state/taiKhoan';
 import { Check, Coins, X } from 'lucide-react';
 import { HIEN_XU } from '../../lib/xu';
-import { MungXong, OSoLieu } from '../../components/MungXong';
+import { Giay, MungXong, OSoLieu } from '../../components/MungXong';
 import { bia } from '../../lib/bia';
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { Link, useNavigate } from 'react-router';
@@ -16,9 +16,14 @@ import { chamCau, deTron, laTracNghiem, tachDe, type Diem, type LoaiCau } from '
 import { tron } from '../../lib/luyen';
 import { GiaiThichViet } from '../../components/ChiCoTiengViet';
 import { so, t } from '../../i18n';
-import { BaoKetQua, NutDay, laGo, laNut, phimNghe, useTieuDiemTiep } from '../hoc/chung';
+import { DaiKetQua, NutDay, laGo, laNut, phimNghe, useTieuDiemTiep } from '../hoc/chung';
 import { LOP_NUT_CHINH, LOP_NUT_PHU } from './chung';
-import { flushSync } from 'react-dom';
+import { createPortal } from 'react-dom';
+import { CanhBai, NUT_TREN_CANH } from '../../components/CanhBai';
+import { MotManh } from '../../components/SuaTungChu';
+import { DuoiO } from '../../components/ThanhNhap';
+import { O_GO_DUC, useNutNhap } from '../../lib/banPhim';
+import { cham as soTungChu, type Manh } from '../../lib/chepChinhTa';
 import { NutBaoLoi } from '../../components/NutBaoLoi';
 import type { LoaiMuc } from '../../lib/hoTro';
 import { VanBanMd } from '../../components/VanBanMd';
@@ -73,7 +78,6 @@ export type KetQuaCau = { khoa: string; diem: Diem; traLoi: string; tuCham?: boo
 /** Kết quả gửi lên máy chủ: xu (null là chưa biết), làm quá nhanh, chưa gửi được (mất mạng), máy chủ từ chối. */
 export type DaGui = { xu: number | null; quaNhanh: boolean; chuaGui: boolean; loi: boolean };
 
-const CHU_DAC_BIET = ['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'];
 
 const nhanCua = (c: CauChay) =>
     (c.vi?.includes('label') ? null : c.label) ?? (c.kind === 'open' ? t(c.mo?.cach === 'say' ? 'lamBai.cauNoi' : 'lamBai.cauViet') : laTracNghiem(c) ? t('lamBai.chonDapAn') : c.kind === 'order' ? t('lamBai.sapXep') : c.kind === 'fix' ? t('lamBai.suaLoi') : t('lamBai.dienChoTrong'));
@@ -105,12 +109,70 @@ function chuBao(diem: Diem, traLoi: string, phieu = false) {
     return diem === 2 ? t('lamBai.dung') : diem === 1 ? t('lamBai.dungChu') : phieu && !traLoi ? t('lamBai.chuaLam') : t('lamBai.chuaDung');
 }
 
-/** Sau khi trả lời: báo đúng sai, đáp án (khi sai hoặc có lời giải), lời giải, phần thêm. */
+/** Đáp án mẫu ít lỗi nhất so với chữ đã gõ (câu có nhiều đáp án). */
+function dapAnGan(c: CauChay, traLoi: string): string {
+    const loi = (a: string) => soTungChu(a, traLoi).manh.filter((m) => m.loai !== 'dung').length;
+    return c.answers.reduce((x, y) => (loi(y) < loi(x) ? y : x), c.answers[0] ?? '');
+}
+
+/** Đề là một dãy số đọc từng số (0151 4455 → "null eins fünf eins …"): mỗi số một ô; không phải thì null. */
+export function daySo(c: Pick<CauChay, 'kind' | 'prompt' | 'answers'>): string[] | null {
+    if (!/^\d[\d ]+$/.test(c.prompt.trim())) return null;
+    const ds = c.prompt.replace(/ /g, '').split('');
+    return ds.length >= 3 && ds.length <= 12 && soTu(c.answers[0] ?? '') === ds.length ? ds : null;
+}
+const soTu = (chu: string) => chu.trim().split(/[\s,]+/).filter(Boolean).length;
+
+/** Dãy ô số của đề: gõ tới chữ thứ mấy ô thứ ấy lật sang nền mơ; chấm xong ô đúng xanh, ô sai cam và rung nhẹ. */
+function DaySo({ c, ds, daGo, manh }: { c: CauChay; ds: string[]; daGo: number; manh: Manh[] | null }) {
+    const kq = manh?.filter((m) => m.dapAn !== null).map((m) => m.loai === 'dung' || m.loai === 'chinhTa');
+    // Khoảng trống trong đề thành khe giữa hai cụm số
+    const khe = new Set<number>();
+    let n = 0;
+    for (const k of c.prompt.trim()) {
+        if (k === ' ') khe.add(n - 1);
+        else n++;
+    }
+    return (
+        <p role="img" aria-label={c.prompt} data-day-so className="mt-3 flex max-w-md gap-1.5 [perspective:600px]">
+            {ds.map((x, i) => {
+                const o = kq ? (kq[i] ? 'dung' : 'sai') : i < daGo ? 'go' : 'trong';
+                return (
+                    <span
+                        key={`${i}-${o}`}
+                        aria-hidden="true"
+                        data-o={o}
+                        className={`grid h-13 min-w-0 flex-1 place-items-center rounded-md font-display text-headline font-extrabold ${khe.has(i) ? 'mr-2.5' : ''} ${
+                            o === 'dung'
+                                ? 'bg-[oklch(43%_0.09_165)] text-[oklch(97.5%_0.008_75)]'
+                                : o === 'sai'
+                                  ? 'lb-lac bg-[oklch(50%_0.13_45)] text-[oklch(97.5%_0.008_75)]'
+                                  : o === 'go'
+                                    ? 'lb-lat bg-nhan text-on-nhan'
+                                    : 'bg-on-box/12 text-on-box inset-ring inset-ring-on-box/25'
+                        }`}
+                    >
+                        {x}
+                    </span>
+                );
+            })}
+        </p>
+    );
+}
+
+/** Sau khi trả lời: đáp án (khi sai hoặc có lời giải), lời giải, phần thêm. */
 function SauTraLoi({ c, diem, traLoi }: { c: CauChay; diem: Diem; traLoi: string }) {
     const { toi } = useTaiKhoan();
     return (
         <>
-            <BaoKetQua diem={diem} chu={chuBao(diem, traLoi)} phu={traLoi && diem < 2 ? <s>{traLoi}</s> : undefined} />
+            {/* Đợt 18a: đúng sai nằm ở dải kết quả dưới đáy; ở đây sửa từng chữ (câu chọn đáp án đã tô ngay ở lựa chọn) */}
+            {traLoi && diem < 2 && !laTracNghiem(c) && (
+                <ul lang="de" aria-label={t('oGo.suaTungChu')} data-sua-tung-chu className="mt-3 mb-3 flex flex-wrap gap-x-3 gap-y-1">
+                    {soTungChu(dapAnGan(c, traLoi), traLoi).manh.map((m, i) => (
+                        <MotManh key={i} m={m} />
+                    ))}
+                </ul>
+            )}
             {(diem < 2 || c.explanation) && (
                 <p className="mt-2">
                     <span className="font-semibold">{`${t('lamBai.dapAn')} `}</span>
@@ -209,22 +271,13 @@ function SapXep({ c, khoa, coPhim, onDoi }: { c: CauChay; khoa: boolean; coPhim:
     );
 }
 
-/** Ô gõ: chữ đặc biệt của tiếng Đức và từ cho sẵn bấm để chèn. */
+/** Ô gõ: từ cho sẵn bấm để chèn; phím ä ö ü ß ở dưới ô (máy có chuột) hay trên thanh nhập (máy chạm). */
 function OGo({ c, giaTri, onDoi, khoa, oRef, nhan }: { c: CauChay; giaTri: string; onDoi: (v: string) => void; khoa: boolean; oRef: RefObject<HTMLInputElement | null>; nhan: string }) {
-    const chen = (chu: string, ca = false) => {
+    const chen = (chu: string) => {
         const o = oRef.current;
         if (!o || khoa) return;
-        if (ca) {
-            onDoi(giaTri ? `${giaTri.replace(/\s*$/, ' ')}${chu}` : chu);
-            requestAnimationFrame(() => o.focus());
-            return;
-        }
-        const a = o.selectionStart ?? giaTri.length;
-        const b = o.selectionEnd ?? a;
-        // Vẽ lại ngay rồi đặt con trỏ, để phím gõ tiếp theo không chen trước lúc đặt con trỏ
-        flushSync(() => onDoi(giaTri.slice(0, a) + chu + giaTri.slice(b)));
-        o.focus();
-        o.setSelectionRange(a + chu.length, a + chu.length);
+        onDoi(giaTri ? `${giaTri.replace(/\s*$/, ' ')}${chu}` : chu);
+        requestAnimationFrame(() => o.focus());
     };
     return (
         <>
@@ -238,7 +291,7 @@ function OGo({ c, giaTri, onDoi, khoa, oRef, nhan }: { c: CauChay; giaTri: strin
                             tabIndex={-1}
                             disabled={khoa}
                             onMouseDown={(e) => e.preventDefault()}
-                            onClick={() => chen(w, true)}
+                            onClick={() => chen(w)}
                             className="min-h-11 rounded-md border border-line bg-sheet px-3 font-semibold hover:bg-sunken disabled:opacity-60"
                         >
                             {w}
@@ -249,33 +302,15 @@ function OGo({ c, giaTri, onDoi, khoa, oRef, nhan }: { c: CauChay; giaTri: strin
             <input
                 ref={oRef}
                 type="text"
-                lang="de"
+                {...O_GO_DUC}
+                enterKeyHint="done"
                 value={giaTri}
                 onChange={(e) => onDoi(e.target.value)}
                 readOnly={khoa}
-                autoComplete="off"
-                autoCapitalize="off"
-                spellCheck={false}
                 aria-label={nhan}
                 className="mt-3 min-h-12 w-full rounded-md border-[1.5px] border-line-strong bg-paper px-3 text-title outline-offset-2 read-only:bg-sunken"
             />
-            {!khoa && (
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                    {CHU_DAC_BIET.map((ch) => (
-                        <button
-                            key={ch}
-                            type="button"
-                            tabIndex={-1}
-                            onMouseDown={(e) => e.preventDefault()}
-                            onClick={() => chen(ch)}
-                            aria-label={t('luyen.goChu', { chu: ch })}
-                            className="min-h-11 min-w-11 rounded-md border border-line bg-sheet font-semibold hover:bg-sunken"
-                        >
-                            {ch}
-                        </button>
-                    ))}
-                </div>
-            )}
+            <DuoiO oRef={oRef} giaTri={giaTri} khoa={khoa} />
         </>
     );
 }
@@ -286,9 +321,12 @@ function MotCau({
     onLai,
     onTraLoi,
     onTiep,
+    khungDe,
 }: {
     c: CauChay;
     onLai: boolean;
+    /** Đợt 18a: khối chữ của cảnh ảnh trên đầu màn; đề bài vẽ vào đó (ảnh không dựng lại khi sang câu). */
+    khungDe: HTMLElement | null;
     onTraLoi: (diem: Diem, traLoi: string, tuCham?: boolean) => void;
     onTiep: (diem: Diem) => void;
 }) {
@@ -300,6 +338,7 @@ function MotCau({
     // cho: câu tự chấm trả lời chưa khớp mẫu, đang chờ người học bấm đúng hay sai
     const [kq, setKq] = useState<{ diem: Diem; traLoi: string; chon?: number; cho?: boolean } | null>(null);
     const oGo = useRef<HTMLInputElement>(null);
+    const oViet = useRef<HTMLTextAreaElement>(null);
     const nutTiep = useTieuDiemTiep(kq !== null);
 
     const tra = useCallback(
@@ -375,8 +414,57 @@ function MotCau({
         return () => window.removeEventListener('keydown', onKey);
     }, [kq, tn, c, kiem, tra, onTiep]);
 
+    const goChu = !tn && !mo && c.kind !== 'order';
+    useNutNhap(
+        kq
+            ? null
+            : goChu
+              ? { nhan: t('luyen.kiemTra'), onClick: kiem, disabled: go.trim() === '' }
+              : mo && c.mo?.cach !== 'say'
+                ? { nhan: t('lamBai.xemBaiMau'), onClick: kiem }
+                : null,
+    );
+    const day = goChu ? daySo(c) : null;
+    const manh = day && kq ? soTungChu(dapAnGan(c, kq.traLoi), kq.traLoi).manh : null;
+    const soDung = manh?.filter((m) => m.dapAn !== null && (m.loai === 'dung' || m.loai === 'chinhTa')).length ?? 0;
+
+    const deBai = (
+        <>
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-label text-on-box/80">
+                <span>{c.nhom}</span>
+                {onLai && <span className="rounded-sm bg-nhan px-2 py-0.5 font-bold text-on-nhan">{t('hoc.onLai')}</span>}
+            </p>
+            <h1 className="mt-2 text-label font-semibold tracking-wide text-on-box/80 uppercase">{nhanCua(c)}</h1>
+            {c.loiDan && (
+                <p lang="de" className="mt-1 break-words" data-loi-dan>
+                    {c.loiDan}
+                </p>
+            )}
+            {day ? (
+                <DaySo c={c} ds={day} daGo={soTu(go)} manh={manh} />
+            ) : (
+                c.prompt && (
+                    <p lang="de" className="mt-2 font-display text-headline font-bold break-words [&_span]:border-on-box">
+                        <De chu={c.prompt} />
+                    </p>
+                )
+            )}
+            {c.hint && (
+                <p lang={c.vi?.includes('hint') ? 'vi' : undefined} className="mt-2 text-on-box/80">
+                    {c.hint}
+                </p>
+            )}
+            {goChu && kq?.diem === 2 && !kq.cho && !onLai && (
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+                    <Giay n={24} />
+                </div>
+            )}
+        </>
+    );
+
     return (
-        <main className="mx-auto flex w-full max-w-[640px] flex-1 flex-col px-4 pt-4 pb-48">
+        <main className="mx-auto flex w-full max-w-[640px] flex-1 flex-col px-5 pt-4 pb-48 md:px-1">
+            {khungDe && createPortal(deBai, khungDe)}
             {c.ngCanhBo && (
                 <section aria-label={t('lamBai.docTruoc')} className="mb-4 rounded-md border border-line bg-sheet px-5 py-4" data-ngu-canh-bo>
                     <VanBanMd chu={c.ngCanhBo} lang="de" />
@@ -389,33 +477,12 @@ function MotCau({
                     <VanBanMd chu={c.loiThoai} lang="de" className="mt-3" />
                 </details>
             )}
-            <article className="relative rounded-md border border-line bg-sheet shadow-sheet">
-                <div className="relative py-6 pr-5 pl-14 md:pl-16">
-                    <span aria-hidden="true" className="absolute inset-y-0 left-10 w-[1.5px] bg-pen opacity-45 md:left-12" />
-                    <p className="mb-3 flex flex-wrap gap-x-3 text-label text-ink-2">
-                        <span>{c.nhom}</span>
-                        {onLai && <span className="font-semibold text-danger">{t('hoc.onLai')}</span>}
-                    </p>
-                    <h1 className="mb-2 text-label font-semibold tracking-wide text-ink-2 uppercase">{nhanCua(c)}</h1>
-                    {c.loiDan && (
-                        <p lang="de" className="mb-2 text-ink-2 break-words" data-loi-dan>
-                            {c.loiDan}
-                        </p>
-                    )}
+            <article>
+                <div>
                     {c.ctx && <VanBanMd chu={c.ctx} lang="de" className="mb-3 rounded-md bg-sunken px-3 py-2" />}
-                    {c.prompt && (
-                        <p lang="de" className="text-title font-semibold break-words">
-                            <De chu={c.prompt} />
-                        </p>
-                    )}
                     {c.truoc}
-                    {c.hint && (
-                        <p lang={c.vi?.includes('hint') ? 'vi' : undefined} className="mt-2 text-ink-2">
-                            {c.hint}
-                        </p>
-                    )}
 
-                    <div className="mt-4">
+                    <div className={c.truoc ? 'mt-3' : ''}>
                         {tn ? (
                             <div role="group" aria-label={t('lamBai.cacDapAn')} className="grid gap-2">
                                 {(c.options ?? []).map((chu, i) => {
@@ -447,7 +514,8 @@ function MotCau({
                                 <label className="block">
                                     <span className="mb-1 block text-label font-semibold text-ink-2">{t('lamBai.vietO')}</span>
                                     <textarea
-                                        lang="de"
+                                        ref={oViet}
+                                        {...O_GO_DUC}
                                         rows={4}
                                         maxLength={500}
                                         value={viet}
@@ -462,6 +530,8 @@ function MotCau({
                         ) : (
                             <OGo c={c} giaTri={go} onDoi={setGo} khoa={kq !== null} oRef={oGo} nhan={t('luyen.traLoi')} />
                         )}
+                        {mo && c.mo?.cach !== 'say' && <DuoiO oRef={oViet} giaTri={viet} khoa={kq !== null} />}
+                        {day && !kq && <p className="mt-2 text-label text-ink-2 tabular-nums">{t('oGo.soSo', { n: Math.min(soTu(go), day.length), tong: day.length })}</p>}
                         {!kq && !tn && !mo && (
                             <button
                                 type="button"
@@ -505,7 +575,17 @@ function MotCau({
                     {c.mt && <p className="mt-4 text-label text-ink-2">{t('chung.dichMay')}</p>}
                 </div>
             </article>
-            {kq?.cho ? null : kq ? (
+            {kq?.cho ? null : kq && !mo ? (
+                <DaiKetQua
+                    diem={kq.diem}
+                    chu={chuBao(kq.diem, kq.traLoi)}
+                    phu={manh && kq.diem < 2 ? t('oGo.dungSo', { n: soDung, tong: manh.filter((m) => m.dapAn !== null).length }) : undefined}
+                    nutRef={nutTiep}
+                    onTiep={() => onTiep(kq.diem)}
+                >
+                    {t('luyen.tiep')} <Kbd>{t('phim.enter')}</Kbd>
+                </DaiKetQua>
+            ) : kq ? (
                 <NutDay nutRef={nutTiep} onClick={() => onTiep(kq.diem)}>
                     {t('luyen.tiep')} <Kbd>{t('phim.enter')}</Kbd>
                 </NutDay>
@@ -594,7 +674,12 @@ export function ChayBai({
     onLuyenTiep?: () => void;
     ghiChu?: string;
     /** Đợt 12: nhúng vào trình học từng bước: không thanh trên, hết câu gửi kết quả rồi gọi onXong thay màn tổng kết. */
-    nhung?: { onXong: (kq: { dung: number; tong: number; sai: number }) => void };
+    nhung?: {
+        onXong: (kq: { dung: number; tong: number; sai: number }) => void;
+        /** Đợt 18a: nút đóng và tiến độ của trình học, đặt trên dải ảnh; phu: dòng dưới ảnh. */
+        dau?: ReactNode;
+        phu?: ReactNode;
+    };
 }) {
     const navigate = useNavigate();
     const [hang, setHang] = useState(() => cau.map((c) => ({ c, onLai: false })));
@@ -603,6 +688,7 @@ export function ChayBai({
     const [kq, setKq] = useState<Record<string, KetQuaCau>>({});
     const [daGui, setDaGui] = useState<DaGui | null>(null);
     const daGoiXong = useRef(false);
+    const [khungDe, setKhungDe] = useState<HTMLDivElement | null>(null);
     const het = vt >= hang.length;
     const muc = het ? null : hang[vt];
 
@@ -652,23 +738,35 @@ export function ChayBai({
     return (
         // Lộ trình học đợt 5: nhúng thì nằm trong khung của trình học (không chiếm cả màn, không nền riêng)
         <div className={nhung ? 'flex flex-1 flex-col text-ink' : 'flex min-h-dvh flex-col bg-paper text-ink'}>
-            {!het && !nhung && (
-            <header className="mx-auto flex w-full max-w-[640px] items-center gap-4 px-4 pt-3 pb-2">
-                <Link to={ve} aria-label={t('lamBai.thoat')} className="flex size-11 items-center justify-center rounded-md text-ink-2 hover:bg-sunken hover:text-ink">
-                    <X size={24} aria-hidden="true" />
-                </Link>
-                <div
-                    role="progressbar"
-                    aria-label={t('lamBai.tienDo')}
-                    aria-valuemin={0}
-                    aria-valuemax={cau.length}
-                    aria-valuenow={het ? cau.length : xong}
-                    className="h-2 flex-1 overflow-hidden rounded-sm bg-sunken"
+            {!het && (
+                <CanhBai
+                    ten="lt-bai-tap"
+                    dau={
+                        nhung ? (
+                            nhung.dau
+                        ) : (
+                            <>
+                                <Link to={ve} aria-label={t('lamBai.thoat')} className={NUT_TREN_CANH}>
+                                    <X size={24} aria-hidden="true" />
+                                </Link>
+                                <div
+                                    role="progressbar"
+                                    aria-label={t('lamBai.tienDo')}
+                                    aria-valuemin={0}
+                                    aria-valuemax={cau.length}
+                                    aria-valuenow={xong}
+                                    className="h-2 flex-1 overflow-hidden rounded-sm bg-[color-mix(in_oklch,var(--color-box)_70%,transparent)]"
+                                >
+                                    <div className="h-full bg-nhan transition-[width] duration-300" style={{ width: `${pct}%` }} />
+                                </div>
+                                <span className="rounded-sm bg-box px-2 py-0.5 text-label font-semibold text-on-box tabular-nums">{`${xong}/${cau.length}`}</span>
+                            </>
+                        )
+                    }
                 >
-                    <div className="h-full bg-tim transition-[width] duration-300" style={{ width: `${pct}%` }} />
-                </div>
-                <span className="min-w-12 text-right text-label font-semibold tabular-nums text-ink-2">{`${het ? cau.length : xong}/${cau.length}`}</span>
-            </header>
+                    {nhung?.phu}
+                    <div ref={setKhungDe} className="relative isolate" />
+                </CanhBai>
             )}
             {muc?.c.amThanh ? (
                 <div className="mx-auto w-full max-w-[640px] px-4 pt-4" data-am-thanh-bo>
@@ -682,7 +780,7 @@ export function ChayBai({
                 )
             )}
             {muc ? (
-                <MotCau key={vt} c={muc.c} onLai={muc.onLai} onTraLoi={(d, chu, tc) => traLoi(muc.c, d, chu, tc)} onTiep={tiep} />
+                <MotCau key={vt} khungDe={khungDe} c={muc.c} onLai={muc.onLai} onTraLoi={(d, chu, tc) => traLoi(muc.c, d, chu, tc)} onTiep={tiep} />
             ) : nhung ? (
                 <main className="mx-auto w-full max-w-[640px] flex-1 px-5 py-6">
                     <DongXu daGui={daGui} />
@@ -770,7 +868,7 @@ function DongPhieu({
                 oRef(o);
             }}
             type="text"
-            lang="de"
+            {...O_GO_DUC}
             value={giaTri}
             onChange={(e) => onDoi(e.target.value, e.target.value.trim() !== '' && (c.kind !== 'fix' || e.target.value.trim() !== deTron(c.prompt)))}
             onKeyDown={(e) => {
@@ -780,9 +878,6 @@ function DongPhieu({
                 }
             }}
             readOnly={khoa}
-            autoComplete="off"
-            autoCapitalize="off"
-            spellCheck={false}
             aria-label={nhan}
             className={`min-h-11 rounded-md border-[1.5px] border-line-strong bg-paper px-2 read-only:bg-sunken ${rong ? 'w-full' : 'mx-1 w-36 align-baseline'}`}
         />
@@ -831,6 +926,7 @@ function DongPhieu({
                 ) : (
                     <>
                         {!motCho && <div className="mt-1">{oNhap(true)}</div>}
+                        <DuoiO oRef={oNho} giaTri={giaTri} khoa={khoa} />
                         {c.bank && c.bank.length > 0 && (
                             <div role="group" aria-label={t('lamBai.tuChoSan')} className="mt-2 flex flex-wrap gap-1.5">
                                 {c.bank.map((w) => (
@@ -1007,7 +1103,7 @@ export function PhieuBai({
                 </ol>
             </main>
 
-            <footer className="fixed inset-x-0 bottom-0 border-t border-line bg-sheet pb-[env(safe-area-inset-bottom)]">
+            <footer data-an-khi-go className="fixed inset-x-0 bottom-0 border-t border-line bg-sheet pb-[env(safe-area-inset-bottom)]">
                 <div className="mx-auto flex max-w-[760px] flex-wrap items-center gap-3 px-5 py-3">
                     {!diem ? (
                         hoi ? (

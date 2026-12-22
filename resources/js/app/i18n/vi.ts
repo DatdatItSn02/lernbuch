@@ -1774,6 +1774,16 @@ export const vi = {
         tuMoiThang: 'Từ {gia} đ mỗi tháng',
         tuaKhoa: 'Bài này thuộc Premium',
     },
+    oGo: {
+        kyTu: 'Ký tự tiếng Đức',
+        chuHoa: 'Chữ hoa',
+        xong: 'Xong',
+        oTiep: 'Ô tiếp',
+        nhacBanPhim: 'Câu trả lời đang có dấu tiếng Việt. Hãy đổi bàn phím sang Deutsch hoặc English rồi gõ lại.',
+        soSo: '{n}/{tong} số',
+        dungSo: 'Đúng {n}/{tong} số.',
+        suaTungChu: 'Sửa từng chữ',
+    },
     don: {
         tieuDeCho: 'Thanh toán đơn {ma}',
         tieuDeXong: 'Đã thanh toán',
