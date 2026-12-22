@@ -96,10 +96,57 @@ K15.S07.B00.T1.01 | sua | đáp án chép y từ trong ngoặc | q=Ich hätte ge
 K15.S07.B00.T2.02 | sua | CÂU HỎI HỎNG: "Wie viel ... du Zucker?" không thành câu | q=Wie ___ Zucker nimmst du?
 K15.S07.B00.T3.02 | sua | thiếu dạng đúng khác | a+=Koche die Nudeln.
 K15.S07.B00.T3.04 | sua | ĐÁP ÁN SAI: Brötchen giống trung nên phải là "keins", bài ghi "keiner" | q=Es ist kein Brötchen mehr da. (mit *keins*) ; a=Es ist keins mehr da.
-K16.S01.B03 | sua | "450-€-Basis" và "12 €/Std." đã lỗi thời | 450-€-Basis => Minijob ; 12 €/Std. => 16 €/Std.
-K16.S01.B03 | sua | giải thích sai: sau câu wenn, động từ chính đứng vị trí 2 (cả câu wenn là vị trí 1), không phải vị trí 1; S02.B03 lặp lại | (position 1) => (position 2: the wenn-clause is position 1)
+K16.S01.B03 | sua | "450-€-Basis", "12 €/Std." đã lỗi thời; giải thích sai: sau câu wenn, động từ chính đứng vị trí 2 (cả câu wenn là vị trí 1), không phải vị trí 1; S02.B03 lặp lại | 450-€-Basis => Minijob ; 12 €/Std. => 16 €/Std. ; (position 1) => (position 2)
 K16.S03.B04.Ü16 | sua | lời dặn chỉ cho solltest, könntest, würde mà đáp án câu 4, 5 là Sollen, solltet; câu 4 "Wollen" cũng đúng | thêm *sollen* vào lời dặn; .04 a+=Wollen
 K16.S04 | sua | PHÁT ÂM SAI: ghi trọng âm "BEwerbungsgespräch"; đúng là BeWERbungsgespräch (Ü22.02 cùng trang cũng ghi vậy) | BEwerbungsgespräch => beWERbungsgespräch
 K16.S06.B00 | sua | bài đọc ghi Kofi 19 tuổi; các chương khác Kofi 31 tuổi, có vợ con | 19-jährige => 31-jährige (cả ô từ mới)
 K16.S07.B00.T1.05 | sua | "Wollen" cũng đúng | a+=Wollen
 K16.S07.B00.T4.02 | sua | ĐÁP ÁN SAI theo ngữ pháp: động từ ở vị trí 2 | q=Bei „Wenn …, …" steht das Verb im Hauptsatz direkt nach dem Komma.
+K17.S02.B04.Ü12.05 | sua | ĐÁP ÁN SAI: bác sĩ cho nghỉ đến thứ Sáu nên tuần sau Omar đi làm được, bài lại ghi "falsch" | q=Omar darf morgen wieder arbeiten.
+K17.S02.B04.Ü13.04 | sua | "Mir ist schlecht" nghĩa là buồn nôn, không cùng nghĩa với đề | a=Mir geht es schlecht. ; a+=Es geht mir schlecht.
+K17.S04 | sua | dòng đầu của bảng hỏng: hai ô không cùng một câu, còn sót ký hiệu | bỏ dòng "Hast du erlebt? / Er hat erlebt"
+K18.S02.B04.Ü10.03 | sua | lựa chọn "weil" cũng đúng | o.c=obwohl
+K18.S03.B04.Ü21.04 | sua | hội thoại không nói mỗi người làm một kế hoạch | q=Jana möchte einen Plan machen.
+K18.S06.B02 | sua | Jana là y tá (K13) mà ở đây học đại học Sinh học; người là sinh viên là Yuki | câu "Ich studiere Biologie" chuyển cho Yuki nói; S2.03 q=Was macht Yuki?
+K18.S07.B00.T2.03 | sua | câu và lựa chọn tối nghĩa ("Dass" steht als Wort mit Verb am Ende) | q=Im *dass*-Satz steht das Verb … ; o.a=am Ende ; o.b=am Anfang ; o.c=auf Position 2
+K19.S01.B04.Ü5.02 | sua | lựa chọn a "Er zeigt das Buch dem Kind" vẫn là câu đúng ngữ pháp | o.a=Er zeigt das Kind dem Buch.
+K19.S01.B04.Ü7.05 | sua | hội thoại không nói rõ ngày nướng bánh | q=Omar backt den Kuchen für Jana.
+K19.S02.B04.Ü10 | sua | lời dặn cho "zu, für" mà đáp án là zum, zur | thêm *zum, zur* vào lời dặn
+K19.S03.B04.Ü17.04 | sua | lời dặn hỏi đuôi tính từ mà chỗ trống lại ở danh từ "Oster___" | q=Froh___ Ostern! ; a=e
+K19.S04 | sua | PHÁT ÂM SAI: ghi trọng âm "GEschenk"; đúng là GeSCHENK (Ü23.05 cùng trang cũng ghi vậy) | GEschenk => ARbeit
+K19.S06.B00.S1.03 | sua | Jana là y tá, không ở đại học | bài đọc: in der Uni => im Krankenhaus ; o.a=im Krankenhaus
+K19.S07.B00.T1.02 | sua | đề viết sẵn cả hai đáp án trong ngoặc | q=Gibst du Jana den Schal? — Ja, ich gebe ___ ihr. ; a=ihn
+K20.S02.B04.Ü9.02 | sua | đề không có "bitte" | a+=Könnten Sie das wiederholen?
+K20.S02.B04.Ü9.03 | sua | thiếu đáp án đúng khác | a+=Könntest du bitte die Tür zumachen?
+K20.S03.B03 | sua | giải thích sai như K16: sau câu obwohl, động từ chính ở vị trí 2 | in position 1 => in position 2
+K20.S03.B04.Ü17 | sua | nối bằng dấu phẩy cũng đúng (bài giảng có dạy) | thêm bản "Es regnet, trotzdem gehen wir spazieren." cho cả bốn câu
+K20.S03.B04.Ü18 | sua | đề không nói mệnh đề nào đứng trước, cả hai trật tự đều đúng | thêm trật tự còn lại cho cả bốn câu
+K20.S03.B04.Ü19.04 | sua | ĐÁP ÁN SAI: "weil" không đi với trật tự "ich habe viel gearbeitet" | q=Ich bin müde, … ich viel gearbeitet habe.
+K20.S04 | sua | PHÁT ÂM SAI: ghi trọng âm "OBwohl"; đúng là obWOHL | OBwohl => obWOHL
+K20.S06.B00.S1.05 | sua | "Wer braucht sich … nicht anzumelden?" (brauchen + zu) vượt cấp | q=Wer muss sich für die Fahrradtour anmelden? ; o.a=Kinder ; o.b=Erwachsene ; o.c=niemand
+K20.S07.B00.T3.03 | sua | cả hai trật tự đều đúng | a+=Obwohl er krank ist, geht er zur Arbeit.
+K21.S02.B04.Ü13.01 | sua | "neuste" cũng đúng | a+=neuste
+K21.S02.B04.Ü15.01 | sua | "neuste" cũng đúng | a+=Das ist das neuste Modell.
+K21.S03.B04.Ü26.01 | sua | đề nói sẵn đáp án ("zurückgeben") | q=Das Hemd gefällt Ihnen zu Hause nicht mehr. Was sagen Sie im Geschäft?
+K21.S03.B04.Ü28.03 | sua | đề không có "die" | a+=Ich lese Nachrichten in der Zeitung.
+K21.S03.B04.Ü28.04 | sua | trật tự khác cũng đúng | a+=Ich schaue im Internet Videos an.
+K21.S07.B00.T2.05 | sua | hỏi trả hàng mà đáp án lại là đổi hàng (umtauschen) | o.c=Ich möchte das zurückgeben.
+K22.S07.B00.T1.03 | sua | "Darum" cũng đúng (bài giảng có dạy) | a+=Darum
+K23.S01.B04.Ü9.01 | sua | thiếu cách đọc đúng khác | a+=Eintausendzweihundertfünfzig Euro fünfzig.
+K23.S02.B04.Ü14.03 | sua | trật tự khác cũng đúng | a+=Pakete werden hier angenommen.
+K23.S07.B00.T3.04 | sua | thiếu cách đọc đúng khác | a+=Eintausendzweihundertfünfzig Euro fünfzig.
+K24.S02.B02 | sua | Kofi nói "mười năm nữa tôi 29 tuổi"; theo A1 Kofi 31 tuổi | 29 => 41 (hội thoại, bài giảng S02.B03, câu Ü19.04)
+K24.S03.B04.Ü23.08 | sua | "Darum" cũng đúng | a+=Darum
+K24.S03.B04.Ü27.04 | sua | "Sie" có thể là số nhiều | a+=gingen
+K24.S03.B04.Ü27.06 | sua | "Sie" có thể là số nhiều | a+=lernten
+K24.S03.B04.Ü31 | an | hỏi tên thì của B1 (Futur, Plusquamperfekt) mà A2 không dạy; câu .04 trùng Ü39.04 | 
+K24.S03.B04.Ü32 | sua | ngữ pháp B1 (Genitiv), sách ghi là phần mở rộng nhưng web không báo | thêm vào lời dặn: "Làm thêm (B1), có thể bỏ qua"
+K24.S03.B04.Ü33 | sua | ngữ pháp B1 (während, bevor, nachdem) | như Ü32
+K24.S03.B04.Ü34 | sua | ngữ pháp B1 (um … zu) | như Ü32
+K24.S03.B04.Ü35 | sua | ngữ pháp B1 (um … zu) | như Ü32
+K24.S06.B02 | sua | Jana ở chung với Linh (K13) mà lại nói bạn cùng nhà là nam và sắp dọn đi | weil mein Mitbewohner auszieht => weil ich näher an der Arbeit wohnen möchte
+K14.S03.B04.Ü19 | sua | lời dặn chỉ cho mir, dir, ihm, ihr mà câu 5 cần "Uns" | thêm *uns* vào lời dặn
+K15.S01.B04.Ü2.06 | sua | đáp án chép y từ trong ngoặc | q=Kaufst du zwei ___ Nudeln? (Packung) ; a=Packungen
+K21.S01.B04.Ü3 | luuy | sáu câu cùng đáp án "en"; đúng quy tắc của tặng cách nên giữ | 
+K21.S03.B04.Ü29.01 | sua | đáp án chép y từ trong ngoặc | q=Er hat auf den Link ___. (klicken) ; a=geklickt
+K21.S03.B04.Ü29.02 | sua | đáp án chép y từ trong ngoặc | q=Ich habe die App ___. (herunterladen) ; a=heruntergeladen
