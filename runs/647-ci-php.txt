@@ -1,0 +1,314 @@
+workflow: ci  job: php  status: cancelled
+commit: 282c51862dbdeed838f49f0b6b1605eb48f1dcbf  ref: work/giao-dien-l  run: 50953679427
+
+✔ Pint (định dạng code)
+✘ composer audit (lỗ hổng đã biết của gói PHP)
+✔ Larastan (phân tích tĩnh)
+✔ Dựng database tham chiếu từ schema.sql
+✔ Migrate lên
+✔ Khớp với schema.sql (0 khác biệt)
+✔ Quy ước LoWo (không khoá ngoại, thời gian số nguyên)
+✔ Migrate xuống hết
+✔ Sau khi xuống chỉ còn bảng migrations
+✔ Migrate lên lại
+✔ Seeder chạy hai lần không nhân đôi
+✔ test_schema.py (cấu trúc và tình huống)
+✔ Test công cụ so khớp và quy ước
+✔ Test trình kiểm file nhập
+✔ Test công cụ audio (giọng được dùng để bán, tên file theo hash)
+✔ Test công cụ tự kiểm G0, G1 (cả trường hợp lỗi)
+✔ Test script deploy trên máy chủ (quay lại, giữ bản, migration hỏng)
+✔ Test tạo .env cho alwaysdata (mật khẩu có ký tự đặc biệt)
+✔ Test công cụ cổng beta (kiểm từ ngoài, chấm ZAP)
+
+----- cuối log -----
+cổng G5: --loai chạy đúng các câu đó, ghi chi phí từng lượt và b[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit cổng G5: chấm G5 chưa đạt khi sai khuôn, khi bài có lỗi mà AI kh[39m[90m…[39m [90m0.03s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AiTranTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit quá lượt mỗi phút: chặn, không gọi AI, không trừ lượt, nhật ký b[39m[90m…[39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lượt bị chặn, hết lượt, lấy từ cache và chấm phát âm không tính[39m[90m… [39m [90m0.08s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit quá lượt mỗi ngày: chặn tới nửa đêm giờ Thái Bình Dương[39m[90m          [39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chi phí quy đổi trong ngày chạm trần: chặn[39m[90m                       [39m [90m0.08s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đủ số lượt gọi cùng lúc: chặn; nhả một chỗ thì gọi được[39m[90m          [39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bộ nối ném lỗi thì chỗ gọi vẫn được nhả[39m[90m                          [39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lượt trúng cache không bị trần chặn[39m[90m                              [39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 việc lẻ 0: chi phí từ đầu tháng (giờ Thái Bình Dương) chạm tr[39m[90m…[39m [90m0.11s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 việc lẻ 0: tranDangCham theo thứ tự chi phí tháng, phút, ngày[39m[90m…[39m [90m0.09s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AiTroChuyenTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit mở cuộc theo tình huống, gửi tin: lưu hai tin đúng vai, đúng req[39m[90m…[39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit gửi hai tin liền nhau trong cùng cuộc: lượt hai nhận lượt một tr[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit cuộc dài 40 tin: AI chỉ nhận tin 31 đến 40, cũ trước, không có t[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lịch sử không có tin của cuộc khác, kể cả cuộc khác của chính mì[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit cuộc của người khác, mã không có, mã sai dạng: 404 ở đọc, gửi, x[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit AI lỗi hay trả sai khuôn thì không lưu tin nào[39m[90m                   [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit cuộc thứ 51 bị từ chối; cuộc đã đủ 200 tin không gửi thêm được[39m[90m   [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit tình huống lạ hay thiếu thì 422; danh sách chỉ có cuộc của mình,[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit xoá cuộc: hết dòng ở hai bảng, đoạn trích các lượt đó thành rỗng[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit người đã rút đồng ý vẫn đọc, xoá được cuộc của mình; mở cuộc mới[39m[90m…[39m [90m0.05s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AiTuoiDongYTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit chưa khai ngày sinh: ai_can_ngay_sinh; khai hợp lệ thì lưu 00:00[39m[90m…[39m [90m0.14s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ngày sinh trước 1970 lưu số âm[39m[90m                                   [39m [90m0.08s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ngày sinh sai: 422, không lưu with dataset "ngày mai"[39m[90m            [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ngày sinh sai: 422, không lưu with dataset "trước 1900"[39m[90m          [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ngày sinh sai: 422, không lưu with dataset "sai dạng"[39m[90m            [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ngày sinh sai: 422, không lưu with dataset "ngày không có thật"[39m[90m  [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ngày sinh sai: 422, không lưu with dataset "trống"[39m[90m               [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ngày sinh sai: 422, không lưu with dataset "không phải chữ"[39m[90m      [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit thiếu một ngày mới đủ 18: underage; đúng sinh nhật 18: dùng được[39m[90m [39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit sinh 29/2/2008: ngày 28/2/2026 chưa đủ 18, ngày 1/3/2026 đủ[39m[90m      [39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đủ tuổi tính theo ngày ở múi giờ người học (Việt Nam đã sang ngà[39m[90m…[39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chưa đồng ý: ai_can_dong_y; đồng ý ghi một dòng consents đủ cột;[39m[90m…[39m [90m0.15s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đồng ý bản lời đồng ý cũ coi như chưa đồng ý; gửi sai phiên bản[39m[90m… [39m [90m0.08s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ô Tuổi tối thiểu đặt 16 trong database: vẫn dùng 18[39m[90m              [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit trang người học: có users.manage thì sửa được ngày sinh, có nhật[39m[90m…[39m [90m0.51s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 việc lẻ 0: người đã đồng ý bản 2026-11 được hỏi lại; bật bậc[39m[90m… [39m [90m0.16s[39m  
+
+  [39;41;1m FAIL [39;49;22m[39m Tests\Feature\AiVietCauTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit chấm câu: gửi từ bắt buộc và nghĩa; lưu writing_submissions đủ c[39m[90m…[39m [90m0.08s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lượt lấy từ cache cũng được lưu, kèm mã dòng nhật ký của lượt đó[39m[90m [39m [90m0.09s[39m  
+  [31;1m⨯[39;22m[90m [39m[90mit thẻ không xem được (nháp, của người khác, không có) thì 404, khô[39m[90m…[39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit GET bai-tap/viet-cau: mặc định 5 thẻ từ vựng; n ngoài khoảng bị[39m[90m… [39m [90m0.09s[39m  
+
+  [39;41;1m FAIL [39;49;22m[39m Tests\Feature\AmThanhTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit tên file khớp công cụ Python: chuẩn hoá NFC và khoảng trắng, sha[39m[90m…[39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chữ đem đi đọc: bỏ phần trong ngoặc, "/" đọc thành dấu phẩy, gộp[39m[90m…[39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chữ đem đi đọc: bỏ phần trong ngoặc, "/" đọc thành dấu phẩy, gộp[39m[90m…[39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chữ đem đi đọc: bỏ phần trong ngoặc, "/" đọc thành dấu phẩy, gộp[39m[90m…[39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chữ đem đi đọc: bỏ phần trong ngoặc, "/" đọc thành dấu phẩy, gộp[39m[90m…[39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chữ đem đi đọc: bỏ phần trong ngoặc, "/" đọc thành dấu phẩy, gộp[39m[90m…[39m [90m0.06s[39m  
+  [31;1m⨯[39;22m[90m [39m[90mit danh sách cần tạo: mọi thẻ hệ thống đang hiện, mỗi chữ một lần;[39m[90m… [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ghi file vào media_assets: chạy lại không nhân đôi; dòng sai thì[39m[90m…[39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit API: thẻ có file thì kèm địa chỉ audio, chưa có thì null; đổi AU[39m[90m…[39m [90m0.11s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AnhNgayApiTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit chưa đăng nhập: 401; kho rỗng: data null[39m[90m                         [39m [90m0.11s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit có ảnh: đủ khoá, mỗi từ có card (thẻ trùng chữ) hoặc null[39m[90m        [39m [90m0.08s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit hai múi giờ cách nhau 25 giờ nhận hai ngày khác nhau (một hoặc h[39m[90m…[39m [90m0.08s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit thẻ nháp trùng chữ không được nối; giao diện tiếng Anh nhận nghĩ[39m[90m…[39m [90m0.09s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AnhNgayKhoTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit JPEG 2400 rộng: ba file đúng bề rộng, has_sizes, bytes bằng tổng[39m[90m [39m [90m0.32s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ảnh 1200 rộng: cỡ 1920 giữ 1200, không phóng to[39m[90m                  [39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit không có GD: một file nguyên bản, url ba cỡ trả cùng một đường[39m[90m   [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit file chữ: ném lỗi, không ghi file, bản ghi không đổi[39m[90m             [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit quá cỡ file và vượt trần kho: ném lỗi, không ghi gì[39m[90m              [39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit nhận lần hai thì xoá file cũ[39m[90m                                     [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit xoá ảnh: file mất, tắt ảnh, bỏ lịch từ hôm nay, giữ lịch hôm qua[39m[90m [39m [90m0.02s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AnhNgayLichTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit ngayCua: cùng một lúc, hai múi giờ ra hai ngày khác nhau quanh n[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit kho rỗng: cuaNgay null, không ghi dòng; ảnh nháp hay tắt không t[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit một ảnh: ngày nào cũng ảnh đó; gọi hai lần cùng ngày ra cùng ảnh[39m[90m [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit 5 ảnh, 10 ngày liên tiếp: không ảnh nào lặp trong 4 ngày kề nhau[39m[90m [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ảnh của ngày bị tắt hoặc xoá: bốc ảnh khác và thay dòng[39m[90m          [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ghim: cuaNgay trả ảnh ghim, xepTruoc không đè; ghim ảnh nháp ném[39m[90m…[39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit xepTruoc: chạy lần hai trả 0; xếp đủ từ hôm qua tới 15 ngày sau[39m[90m… [39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit homNay nhớ đệm, sửa tiêu đề hay từ thì lấy dữ liệu mới[39m[90m           [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit goi: đủ khoá; tiếng en thiếu cột _en thì lấy _vi; không từ chính[39m[90m…[39m [90m0.02s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AnhNgayNapTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit nạp file mẫu: 2 ảnh nháp, đúng số từ, điểm giữ, từ chính[39m[90m         [39m [90m0.38s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit --bat: ảnh đủ điều kiện được bật[39m[90m                                 [39m [90m0.37s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chạy lại: không tạo thêm, không tải lại ảnh, cập nhật chữ, giữ t[39m[90m…[39m [90m0.20s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ảnh lỗi (404, không phải ảnh, thiếu trường, quá 3 từ) bị bỏ qua,[39m[90m…[39m [90m0.61s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit --bat: ảnh hẹp, ảnh không có từ, ảnh thiếu mô tả vẫn là nháp[39m[90m     [39m [90m0.25s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit file không có hay không phải mảng: mã thoát 1; --thu không ghi g[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit file mặc định database/data/anh-ngay.json: 100 ảnh, mã không trù[39m[90m…[39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit tải ảnh qua mạng có ghi tên trình gửi (Wikimedia từ chối yêu cầu[39m[90m…[39m [90m0.10s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AnhNgayQuanTriTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit quyền: người sửa nội dung mở được ba trang; vai trò khác 403[39m[90m     [39m [90m0.23s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit tạo ảnh đang bật: lưu file, 2 từ đúng thứ tự, từ chính, file tạm[39m[90m…[39m [90m0.40s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật khi thiếu mô tả, thiếu từ, hay ảnh hẹp: lỗi ở ô trạng thái,[39m[90m… [39m [90m0.43s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit tải file không phải ảnh: lỗi, không tạo bản ghi[39m[90m                  [39m [90m0.11s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit sửa: đổi thứ tự và toạ độ từ được lưu; hai từ chính thì giữ dòng[39m[90m…[39m [90m0.25s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit danh sách: hàng loạt "Bật" bỏ qua ảnh thiếu điều kiện; "Tắt"[39m[90m     [39m [90m0.14s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lịch: 15 dòng; Đổi ảnh ghim đúng ngày; Bỏ ghim; Bốc lại[39m[90m          [39m [90m0.20s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit xoá ảnh: file mất, lịch từ hôm nay bỏ[39m[90m                            [39m [90m0.24s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AnhTheApiTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit ảnh p-…: image_url và image_thumb trỏ vào kho anh-tu; lỗi: mã Op[39m[90m…[39m [90m0.03s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AnhTuNapTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit gắn ảnh: thẻ có image p-…, image_quality 2, file trong kho, sổ m[39m[90m…[39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ảnh Pixabay (file trong kho mã nguồn): nguồn pixabay, giấy phép[39m[90m… [39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit không có GD: giữ nguyên file gốc cho cả ảnh thẻ và ảnh nhỏ[39m[90m       [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chạy lại: thẻ đã có ảnh thì bỏ qua, không tải; --tai-lai thì tha[39m[90m…[39m [90m0.21s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit hai thẻ cùng một ảnh: một file, một dòng sổ[39m[90m                      [39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mục hỏng bị bỏ qua, mục khác vẫn vào, mã thoát 0: giấy phép buộc[39m[90m…[39m [90m0.60s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit --thu: chỉ kiểm, không tải, không ghi gì[39m[90m                         [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit vượt trần kho thì bỏ qua mục đó, không để lại file[39m[90m               [39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit file không đọc được thì mã thoát 1[39m[90m                               [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit url ảnh của thẻ: p-… ra /anh-tu/[39m[90m<mã>[39m[90m.jpg, mã OpenMoji thì null[39m[90m   [39m [90m0.02s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\ApiTaiKhoanTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit chưa đăng nhập: 401 có mã chua_dang_nhap, lời nhắn tiếng Việt, k[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chưa xác minh email: 403 có mã chua_xac_minh[39m[90m                     [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit GET /toi: mã ULID thay cho id số, cài đặt mặc định, khoá học từ[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit hồ sơ: đổi tên, múi giờ; chọn mục tiêu rồi trình độ thì ghi danh[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit hồ sơ sai thì báo đúng ô, không ghi gì[39m[90m                           [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chưa có khoá học thì không chọn được mục tiêu, báo rõ lý do[39m[90m      [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit cài đặt: đổi phần nào giữ phần kia; 0 từ mới = tất cả; mỗi người[39m[90m…[39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit cài đặt sai thì 422 đúng ô, giá trị cũ giữ nguyên[39m[90m                [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit danh sách máy: chỉ phiên của mình, đọc được trình duyệt, ghi rõ[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đăng xuất các máy khác: sai mật khẩu thì không làm gì; đúng thì[39m[90m… [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đăng xuất các máy khác bị giới hạn 6 lần mỗi phút để chặn đoán m[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit giới hạn chung của API: 120 lần mỗi phút cho mỗi người[39m[90m           [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đoán trình duyệt và loại máy từ User-Agent with dataset "Chrome[39m[90m… [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đoán trình duyệt và loại máy từ User-Agent with dataset "Safari[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đoán trình duyệt và loại máy từ User-Agent with dataset "Edge"[39m[90m   [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đoán trình duyệt và loại máy từ User-Agent with dataset "Samsung[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đoán trình duyệt và loại máy từ User-Agent with dataset "Firefox[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đoán trình duyệt và loại máy từ User-Agent with dataset "Chrome[39m[90m… [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đoán trình duyệt và loại máy từ User-Agent with dataset "Android[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đoán trình duyệt và loại máy từ User-Agent with dataset "trống"[39m[90m  [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit tuỳ chọn AI tự giải thích khi sai: mặc định tắt, lưu được, giá t[39m[90m…[39m [90m0.05s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\BaiDocApiTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit danh sách: chỉ bài đã xuất bản; xếp theo cấp (chưa xếp cấp cuối)[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bài nháp, đã ẩn, đã xoá: không có trong danh sách và 404 ở cả ba[39m[90m…[39m [90m0.08s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chi tiết: đoạn tách đúng, nguồn và link bài gốc, câu hỏi đã xuất[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit không lộ đáp án: không có answer, evidence, distractors, câu nhá[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bài mẫu của máy thử: chạy lại không nhân đôi; truyện có 3 câu đã[39m[90m…[39m [90m0.05s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\BaiDocDangCauHoiTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with dataset "cho[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with dataset "cho[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with dataset "tfn[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with dataset "tfn[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with dataset "ord[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with dataset "ord[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with dataset "ord[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with dataset "ord[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with dataset "ord[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with dataset "gap[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with dataset "gap[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with dataset "gap[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with dataset "gap[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with dataset "gap[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with dataset "gap[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with dataset "mat[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with dataset "mat[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with dataset "mat[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with dataset "mat[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with dataset "ope[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with dataset "ope[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with dataset "loạ[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit loiDang: hợp lệ từng loại; từng lỗi báo đúng ô with dataset "câu[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit GET: không lộ đáp án; câu choice không có khoá type; tfn ba mã;[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit order: md5 ra đúng thứ tự gốc thì vẫn đưa câu đầu xuống cuối[39m[90m     [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chấm đúng hết; gap nhận hoa thường, khoảng trắng thừa, đáp án kh[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chấm sai từng loại; gap không nhận ss thay ß[39m[90m                     [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit câu trả lời sai dạng thì 422, không ghi with dataset "order thiế[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit câu trả lời sai dạng thì 422, không ghi with dataset "order thừa[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit câu trả lời sai dạng thì 422, không ghi with dataset "order câu[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit câu trả lời sai dạng thì 422, không ghi with dataset "order gửi[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit câu trả lời sai dạng thì 422, không ghi with dataset "choice gửi[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit câu trả lời sai dạng thì 422, không ghi with dataset "tfn mã lạ"[39m[90m [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit câu trả lời sai dạng thì 422, không ghi with dataset "gap rỗng"[39m[90m  [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit câu trả lời sai dạng thì 422, không ghi with dataset "gap quá dà[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit câu trả lời sai dạng thì 422, không ghi with dataset "thiếu một[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit khách xem thử được chấm, không ghi[39m[90m                               [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit model: lưu câu tfn, order, gap thì dọn ô không dùng; câu cũ là c[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bài mẫu bốn loại của máy thử: chạy lại không nhân đôi, chấm đủ 4[39m[90m…[39m [90m0.04s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\BaiDocLernwebTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit GET: mục tiêu, thời lượng, bảng từ; match có left và options là[39m[90m… [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bài cũ không có objective, minutes, glossary; danh sách không đế[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chấm: đúng hết 4/4 (câu mở không gửi, không tính); kết quả có no[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chấm match sai một cặp; điền từ nhận đáp án khác thứ năm, ngoặc[39m[90m… [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi: match thiếu vế, vế lạ, gửi choice cho match, gửi trả lời ch[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi: match thiếu vế, vế lạ, gửi choice cho match, gửi trả lời ch[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi: match thiếu vế, vế lạ, gửi choice cho match, gửi trả lời ch[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi: match thiếu vế, vế lạ, gửi choice cho match, gửi trả lời ch[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi: match thiếu vế, vế lạ, gửi choice cho match, gửi trả lời ch[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi: match thiếu vế, vế lạ, gửi choice cho match, gửi trả lời ch[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi: match thiếu vế, vế lạ, gửi choice cho match, gửi trả lời ch[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bài chỉ có câu mở: như bài không có câu hỏi (422)[39m[90m                [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit nộp tới 40 câu một lần: 33 câu được, 41 câu thì 422[39m[90m              [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit câu sắp xếp 8 mục chấm được[39m[90m                                      [39m [90m0.03s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\BaiDocQuanTriTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit tạo, sửa: nội dung chuẩn hoá, đếm từ; xuất bản đặt published_at;[39m[90m…[39m [90m0.19s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit xuất bản thiếu điều kiện báo đúng ô, không lưu with dataset "thi[39m[90m…[39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit xuất bản thiếu điều kiện báo đúng ô, không lưu with dataset "ngu[39m[90m…[39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit xuất bản thiếu điều kiện báo đúng ô, không lưu with dataset "ngu[39m[90m…[39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit xuất bản thiếu điều kiện báo đúng ô, không lưu with dataset "ngu[39m[90m…[39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit xuất bản thiếu điều kiện báo đúng ô, không lưu with dataset "tin[39m[90m…[39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit xuất bản thiếu điều kiện báo đúng ô, không lưu with dataset "tin[39m[90m…[39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit xuất bản thiếu điều kiện báo đúng ô, không lưu with dataset "nội[39m[90m…[39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit xuất bản đủ điều kiện: tin có link https; nháp thì không cần ngu[39m[90m…[39m [90m0.13s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit người không có quyền xuất bản không đổi được trạng thái; vai trò[39m[90m…[39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit xoá bài: xoá mềm, tiến độ của bài mất, bài khác giữ[39m[90m              [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit câu hỏi: tạo, sửa, xoá trong bảng con; xuất bản thì có người duy[39m[90m…[39m [90m0.34s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit câu hỏi: lựa chọn sai trùng nhau, trùng đáp án, 0 cái, 4 cái đều[39m[90m…[39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit câu hỏi: lựa chọn sai trùng nhau, trùng đáp án, 0 cái, 4 cái đều[39m[90m…[39m [90m0.11s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit câu hỏi: lựa chọn sai trùng nhau, trùng đáp án, 0 cái, 4 cái đều[39m[90m…[39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit câu hỏi: lựa chọn sai trùng nhau, trùng đáp án, 0 cái, 4 cái đều[39m[90m…[39m [90m0.11s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit câu hỏi thứ 21 bị từ chối (câu đã xoá không tính); câu AI chưa d[39m[90m…[39m [90m0.23s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit câu hỏi: tạo tfn, order, gap qua form; sửa order hiện lại các câ[39m[90m…[39m [90m0.39s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit câu hỏi: lỗi theo loại báo đúng ô, không lưu with dataset "order[39m[90m…[39m [90m0.12s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit câu hỏi: lỗi theo loại báo đúng ô, không lưu with dataset "order[39m[90m…[39m [90m0.13s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit câu hỏi: lỗi theo loại báo đúng ô, không lưu with dataset "gap k[39m[90m…[39m [90m0.14s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit câu hỏi: lỗi theo loại báo đúng ô, không lưu with dataset "gap 6[39m[90m…[39m [90m0.12s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit câu hỏi: lỗi theo loại báo đúng ô, không lưu with dataset "tạo c[39m[90m…[39m [90m0.13s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit câu hỏi: lỗi theo loại báo đúng ô, không lưu with dataset "tfn c[39m[90m…[39m [90m0.14s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Đức–Anh đợt 4: sửa trạng thái câu ghép thì extra còn nguyên, ô L[39m[90m…[39m [90m0.26s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\BaiDocTraLoiTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit chấm: đúng hết, sai một câu; lần sau đè lần trước; nộp xong thì[39m[90m… [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit nộp sai dạng đều 422 ở answers và không ghi gì with dataset "thi[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit nộp sai dạng đều 422 ở answers và không ghi gì with dataset "thừ[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit nộp sai dạng đều 422 ở answers và không ghi gì with dataset "lặp[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit nộp sai dạng đều 422 ở answers và không ghi gì with dataset "mã[39m[90m… [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit nộp sai dạng đều 422 ở answers và không ghi gì with dataset "cho[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit nộp sai dạng đều 422 ở answers và không ghi gì with dataset "cho[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit nộp sai dạng đều 422 ở answers và không ghi gì with dataset "mã[39m[90m… [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit nộp sai dạng đều 422 ở answers và không ghi gì with dataset "khô[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit nộp sai dạng đều 422 ở answers và không ghi gì with dataset "trố[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit kiem-cau: chấm từng dạng câu, đáp án và câu chứng minh, không gh[39m[90m…[39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit kiem-cau sai dạng 422, bài ẩn 404, quá 60 lần một phút 429[39m[90m       [39m [90m0.37s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bài không có câu hỏi (kể cả chỉ có câu nháp) 422[39m[90m                 [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit khách xem thử được chấm, saved false, không ghi; đánh dấu đã đọc[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bài bị ẩn giữa chừng: lần nộp kế tiếp 404[39m[90m                        [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đã đọc: đặt, đặt lại không đổi read_at, bỏ thì giữ điểm; thiếu r[39m[90m…[39m [90m0.07s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\BaiNgheQuanTriTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit tạo bài kiểu file: lưu file vào ổ nghe, số byte, các câu, nhật k[39m[90m…[39m [90m0.15s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit tạo bài kiểu YouTube: lưu mã video; link không phải YouTube báo[39m[90m… [39m [90m0.17s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit file .wav, file 6 MB bị từ chối; vượt trần tổng dung lượng bị từ[39m[90m…[39m [90m0.29s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit xuất bản thiếu nguồn, thiếu file, thiếu link, lời thoại không có[39m[90m…[39m [90m0.41s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit sửa: lời thoại điền sẵn; đổi lời thoại thay câu và xoá tiến độ;[39m[90m… [39m [90m0.39s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit xoá bài: xoá mềm, câu và tiến độ mất, file mất[39m[90m                   [39m [90m0.17s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit quyền: vai trò không có quyền nội dung 403; bài riêng của người[39m[90m… [39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 4: nút Tải subtitle điền ô lời thoại và báo số câu; quản[39m[90m…[39m [90m0.37s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 4: Tải subtitle — link lạ và video không có phụ đề báo đ[39m[90m…[39m [90m0.24s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Đức–Anh đợt 7a: bài nhập từ khoá học: mã, giọng chỉ xem; sửa tên[39m[90m…[39m [90m0.15s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Đức–Anh đợt 7b: bài giọng máy: tạo và xuất bản không cần file; k[39m[90m…[39m [90m0.28s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\BaiNoiApiTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit danh sách: chỉ đề đã xuất bản; xếp theo cấp, thứ tự, mã; attempt[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đề nháp, đã ẩn, đã xoá: không có trong danh sách và 404 ở cả bốn[39m[90m…[39m [90m0.11s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chi tiết: đủ khoá, các lượt mới nhất trước, latest đầy đủ, quota[39m[90m…[39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit khách xem thử xem được đề, không có lượt[39m[90m                         [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lượt nói của người khác, của đề khác, lượt đã xoá nội dung: 404[39m[90m  [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đề mẫu của máy thử: chạy lại không nhân đôi[39m[90m                      [39m [90m0.13s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\BaiNoiNopTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit nộp có ghi âm: 201, lời chép, năm điểm, Azure nhận file hai lần[39m[90m… [39m [90m1.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chấm phát âm lỗi: vẫn 201, hai điểm Azure null, tổng tính trên h[39m[90m…[39m [90m0.08s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit file im lặng: 422, không gọi Azure, không ghi dòng[39m[90m               [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Azure không nghe ra hoặc lời chép 2 từ: 422, dòng empty có azure[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Azure không nghe ra hoặc lời chép 2 từ: 422, dòng empty có azure[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Azure lỗi: 503, dòng error[39m[90m                                       [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Gemini hỏng: 502, dòng error có azure_ms, không trừ speaking_dai[39m[90m…[39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit hết speaking_daily và hết ai_daily: 429, không gọi Azure[39m[90m         [39m [90m0.11s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chế độ trình duyệt gọi route ghi âm 409; tắt 503; file dài hơn s[39m[90m…[39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit năm ca cổng AI: đúng mã, không gọi Azure, không gọi AI[39m[90m           [39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bản dự phòng: 201, provider browser, hai điểm Azure null, không[39m[90m… [39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lượt thứ 11 làm lượt cũ nhất thành old: mất lời chép và kết quả,[39m[90m…[39m [90m0.39s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lời nhắc speak của seed.sql giống hệt migration; đang dùng, 3500[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit AI giả không được, bộ nối lỗi cấu hình: 503, dòng error[39m[90m          [39m [90m0.08s[39m  
