@@ -1,10 +1,10 @@
 workflow: ci  job: web  status: failure
-commit: 41045b60b0858ce8bdf9f0cd0fd0f926a530be7a  ref: work/giao-dien-l  run: 50959304384
+commit: f1f01fda66cbca1f2ada41046e520b4cd00f8d8c  ref: work/giao-dien-l  run: 50963266287
 
 ✔ Kiểm kiểu TypeScript
 ✔ ESLint
 ✔ npm audit (lỗ hổng mức cao của gói chạy trên trình duyệt)
-✘ Vitest
+✔ Vitest
 ✔ Build Vite (app học, trang chào, theme quản trị)
 ✔ Mã Hỏi AI nằm trong gói tải riêng (manifest của Vite)
 ✔ Tương phản màu WCAG AA (palette_check.py trên tokens.css)
@@ -12,126 +12,102 @@ commit: 41045b60b0858ce8bdf9f0cd0fd0f926a530be7a  ref: work/giao-dien-l  run: 50
 ✔ Test sinh icon app (cả trường hợp lỗi)
 ✔ Database cho test trình duyệt (migrate, dữ liệu khởi tạo, tài khoản người học thử, nội dung mẫu, bật lịch FSRS, hai ảnh mỗi ngày mẫu, khoá học, bài đọc, đề viết, đề nói và bài nghe Đức–Anh mẫu (giọng máy, không file))
 ✘ Playwright: font, bố cục, đăng nhập, app học (bàn phím, axe WCAG 2.2 AA, sáng/tối) trên máy tính, điện thoại
-KẾT QUẢ: 9/11 bước đạt
-✘ lỗi: Vitest
+KẾT QUẢ: 10/11 bước đạt
 ✘ lỗi: Playwright: font, bố cục, đăng nhập, app học (bàn phím, axe WCAG 2.2 AA, sáng/tối) trên máy tính, điện thoại
 
 ----- cuối log -----
-chủ L, đợt 15 › không giảm chuyển động: câu trả lời tiếng Đức đổi sau vài giây; nút Chương sau cuộn dải chương (3.2s)
-  ✓  326 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:795:9 › trang chủ L, đợt 15 › ảnh chụp và WCAG ở 390px (giảm chuyển động) (1.7s)
-  ✓  327 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:795:9 › trang chủ L, đợt 15 › ảnh chụp và WCAG ở 320px (giảm chuyển động) (1.7s)
-  ✓  325 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:795:9 › trang chủ L, đợt 15 › ảnh chụp và WCAG ở 1440px (giảm chuyển động) (4.6s)
-  ✓  328 [dien-thoai] › tests/e2e/ho-tro.spec.ts:43:1 › báo lỗi một thẻ, nhân viên Nhận rồi Đã sửa (5.1s)
-  ✓  329 [dien-thoai] › tests/e2e/ho-tro.spec.ts:68:1 › gửi yêu cầu Liên hệ, nhân viên trả lời, người học thấy câu trả lời (7.3s)
-  ✓  330 [dien-thoai] › tests/e2e/ho-tro.spec.ts:100:1 › Trợ giúp mở từng câu; đánh dấu bài ngữ pháp đã đọc rồi thấy dấu tích ở danh sách (3.5s)
-  ✓  332 [dien-thoai] › tests/e2e/hoc-bai.spec.ts:125:1 › bài tự kiểm: trả lời sai thì chưa đạt, ôn câu sai đúng thì đạt; trang chương hiện Đạt 1/1 (2.9s)
-  ✘  331 [dien-thoai] › tests/e2e/hoc-bai.spec.ts:49:1 › Học tiếp vào trình học, đi từng bước tới Xong bài; bước bài tập làm xong thì quay về đúng bước (3.4s)
-  ✓  333 [dien-thoai] › tests/e2e/hoc.spec.ts:29:1 › phiên học bằng bàn phím: Space lật, 1–4 chấm, ← xem lại, Esc thoát (1.9s)
-  ✓  335 [dien-thoai] › tests/e2e/hoc.spec.ts:76:1 › mục 5: mất mạng sau thẻ 3, chấm tiếp 5 thẻ, tải lại trang, có mạng lại: đủ 8 lượt tới máy chủ, mỗi lượt một lần (3.0s)
-  ✓  334 [dien-thoai] › tests/e2e/hoc.spec.ts:56:1 › đi hết một phiên, xem tổng kết, Học tiếp mở phiên mới với từ mới kế tiếp (5.8s)
-  ✓  336 [dien-thoai] › tests/e2e/hoi-ai.spec.ts:35:1 › trang Hỏi AI: Dịch, Sửa ngữ pháp, Trò chuyện, Bài học AI (8.4s)
-  ✓  337 [dien-thoai] › tests/e2e/hoi-ai.spec.ts:103:1 › AI ở các màn đang có: Tra từ, bài ngữ pháp, Kiểm đáp án, Viết câu, Giải thích từ trong phiên học (8.7s)
-  ✓  338 [dien-thoai] › tests/e2e/khoa-hoc.spec.ts:39:1 › danh sách, lọc tuyến, đánh dấu khối, làm bộ thì khối xong, Học tiếp ở Hôm nay (6.2s)
-  ✓  339 [dien-thoai] › tests/e2e/lo-trinh-hoc.spec.ts:61:1 › chọn trình độ, bản đồ, Học tiếp, đổi trình độ (5.5s)
-  ✓  340 [dien-thoai] › tests/e2e/luyen-tap-ba-co.spec.ts:44:1 › ô điền đang gõ: máy chạm có thanh nhập đủ phím và nút, máy có chuột có hàng phím dưới ô (1.6s)
-  ✘  341 [dien-thoai] › tests/e2e/luyen-tap-ba-co.spec.ts:60:1 › lời thoại đang phát ở câu 2: máy phát dính đáy, câu 2 đang sáng (2.0s)
-  ✓  342 [dien-thoai] › tests/e2e/luyen-tap-ba-co.spec.ts:72:1 › bài đọc ở câu 2, thẻ tra chữ đang mở: hai cột từ 768px, ngăn kéo ở điện thoại (2.5s)
-  ✓  344 [dien-thoai] › tests/e2e/luyen-tap-ba-co.spec.ts:104:1 › chép chính tả: đang gõ câu 1 (2.3s)
-  ✓  343 [dien-thoai] › tests/e2e/luyen-tap-ba-co.spec.ts:92:1 › bộ đề nói sau khi ghi: có bản ghi và bài mẫu (5.5s)
-  ✓  345 [dien-thoai] › tests/e2e/luyen-tap.spec.ts:46:5 › đọc ngữ pháp, xem bài tập, bảng động từ (sáng): không tràn, không lỗi, WCAG 2.2 AA (7.3s)
-  ✓  346 [dien-thoai] › tests/e2e/luyen-tap.spec.ts:46:5 › đọc ngữ pháp, xem bài tập, bảng động từ (tối): không tràn, không lỗi, WCAG 2.2 AA (7.4s)
-  ✓  348 [dien-thoai] › tests/e2e/luyen-tap.spec.ts:176:1 › làm cả phiếu rồi chấm: Enter sang câu sau, Ctrl+Enter chấm, ghi nhớ (1.3s)
-  ✓  349 [dien-thoai] › tests/e2e/luyen-tap.spec.ts:211:1 › Chia động từ và Điền câu: xem đáp án, câu quay lại, tổng kết (2.2s)
-  ✓  347 [dien-thoai] › tests/e2e/luyen-tap.spec.ts:93:1 › làm bài chấm ngay bằng bàn phím: chọn, gõ, câu sai quay lại; tổng kết; kết quả lên máy chủ (7.1s)
+e2e/giao-dien-l.spec.ts:404:1 › trang chủ đề, Tra từ, Sổ tay ở giao diện L: đạt WCAG, không tràn ở 320px (5.2s)
+  ✓  312 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:433:1 › Tiến độ L: đường lên đỉnh, phiếu chặng có ảnh; đạt WCAG, không tràn ở 320px (6.0s)
+  ✓  313 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:460:1 › Luyện tập L: lưới ô ảnh; thư viện Đọc, Viết, Nói, Đề luyện, Nghe đạt WCAG, không tràn ở 320px (10.2s)
+  ✓  314 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:504:1 › Gói, Lộ trình L ở 320px; khối gập có mũi tên; đạt WCAG, không tràn (5.4s)
+  ✓  316 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:572:5 › trang công khai ở giao diện L › trang công khai ở giao diện L: bảng giá, mục lục ngữ pháp, một trang từ; sáng và tối; đạt WCAG, không tràn ở 320px (7.0s)
+  ✓  315 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:540:5 › bảng điểm L, tài khoản có AI › Viết, Nói: bảng điểm xếp lại ở 320px; đạt WCAG, không tràn (8.2s)
+  ✓  317 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:606:5 › trang công khai ở giao diện L › trang lỗi 404 ở giao diện L: sáng và tối, đạt WCAG, không tràn ở 320px (1.5s)
+  ✓  318 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:651:5 › Xong phiên L (sang): ảnh ăn mừng, ba ô số, không thanh tiến độ; đạt WCAG, không tràn ở 320px (2.4s)
+  ✓  319 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:651:5 › Xong phiên L (toi): ảnh ăn mừng, ba ô số, không thanh tiến độ; đạt WCAG, không tràn ở 320px (2.3s)
+  ✓  321 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:694:1 › đợt 12: Ngữ pháp, Nghe, Chủ đề ở 320px: đạt WCAG, không tràn ngang (2.7s)
+  ✓  320 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:675:1 › Xong phiên L: giấy màu rơi khi không giảm chuyển động rồi tự biến mất (4.5s)
+  ✓  322 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:712:5 › trang chủ L, đợt 15 › menu nằm trên ảnh rồi nổi lên khi cuộn; phần tử hiện dần khi cuộn tới; số đếm lên đúng số thật (3.2s)
+  ✓  323 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:748:5 › trang chủ L, đợt 15 › giảm chuyển động: nội dung hiện sẵn, chữ không chạy, ảnh không trôi; thẻ lật bằng bàn phím, dải nhịp đổi màu (4.9s)
+  ✓  324 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:771:5 › trang chủ L, đợt 15 › không giảm chuyển động: câu trả lời tiếng Đức đổi sau vài giây; nút Chương sau cuộn dải chương (3.3s)
+  ✓  326 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:795:9 › trang chủ L, đợt 15 › ảnh chụp và WCAG ở 390px (giảm chuyển động) (2.7s)
+  ✓  325 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:795:9 › trang chủ L, đợt 15 › ảnh chụp và WCAG ở 1440px (giảm chuyển động) (5.3s)
+  ✓  327 [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:795:9 › trang chủ L, đợt 15 › ảnh chụp và WCAG ở 320px (giảm chuyển động) (2.1s)
+  ✓  328 [dien-thoai] › tests/e2e/ho-tro.spec.ts:43:1 › báo lỗi một thẻ, nhân viên Nhận rồi Đã sửa (6.5s)
+  ✓  329 [dien-thoai] › tests/e2e/ho-tro.spec.ts:68:1 › gửi yêu cầu Liên hệ, nhân viên trả lời, người học thấy câu trả lời (8.2s)
+  ✓  330 [dien-thoai] › tests/e2e/ho-tro.spec.ts:100:1 › Trợ giúp mở từng câu; đánh dấu bài ngữ pháp đã đọc rồi thấy dấu tích ở danh sách (4.3s)
+  ✘  331 [dien-thoai] › tests/e2e/hoc-bai.spec.ts:49:1 › Học tiếp vào trình học, đi từng bước tới Xong bài; bước bài tập làm xong thì quay về đúng bước (3.9s)
+  ✓  332 [dien-thoai] › tests/e2e/hoc-bai.spec.ts:125:1 › bài tự kiểm: trả lời sai thì chưa đạt, ôn câu sai đúng thì đạt; trang chương hiện Đạt 1/1 (3.9s)
+  ✓  333 [dien-thoai] › tests/e2e/hoc.spec.ts:29:1 › phiên học bằng bàn phím: Space lật, 1–4 chấm, ← xem lại, Esc thoát (2.8s)
+  ✓  335 [dien-thoai] › tests/e2e/hoc.spec.ts:76:1 › mục 5: mất mạng sau thẻ 3, chấm tiếp 5 thẻ, tải lại trang, có mạng lại: đủ 8 lượt tới máy chủ, mỗi lượt một lần (3.3s)
+  ✓  334 [dien-thoai] › tests/e2e/hoc.spec.ts:56:1 › đi hết một phiên, xem tổng kết, Học tiếp mở phiên mới với từ mới kế tiếp (6.4s)
+  ✓  336 [dien-thoai] › tests/e2e/hoi-ai.spec.ts:35:1 › trang Hỏi AI: Dịch, Sửa ngữ pháp, Trò chuyện, Bài học AI (10.0s)
+  ✓  337 [dien-thoai] › tests/e2e/hoi-ai.spec.ts:103:1 › AI ở các màn đang có: Tra từ, bài ngữ pháp, Kiểm đáp án, Viết câu, Giải thích từ trong phiên học (10.2s)
+  ✓  338 [dien-thoai] › tests/e2e/khoa-hoc.spec.ts:39:1 › danh sách, lọc tuyến, đánh dấu khối, làm bộ thì khối xong, Học tiếp ở Hôm nay (7.5s)
+  ✓  339 [dien-thoai] › tests/e2e/lo-trinh-hoc.spec.ts:61:1 › chọn trình độ, bản đồ, Học tiếp, đổi trình độ (7.1s)
+  ✓  340 [dien-thoai] › tests/e2e/luyen-tap-ba-co.spec.ts:44:1 › ô điền đang gõ: máy chạm có thanh nhập đủ phím và nút, máy có chuột có hàng phím dưới ô (2.1s)
+  ✘  341 [dien-thoai] › tests/e2e/luyen-tap-ba-co.spec.ts:60:1 › lời thoại đang phát ở câu 2: máy phát dính đáy, câu 2 đang sáng (2.5s)
+  ✓  342 [dien-thoai] › tests/e2e/luyen-tap-ba-co.spec.ts:72:1 › bài đọc ở câu 2, thẻ tra chữ đang mở: hai cột từ 768px, ngăn kéo ở điện thoại (3.3s)
+  ✓  344 [dien-thoai] › tests/e2e/luyen-tap-ba-co.spec.ts:104:1 › chép chính tả: đang gõ câu 1 (2.8s)
+  ✓  343 [dien-thoai] › tests/e2e/luyen-tap-ba-co.spec.ts:92:1 › bộ đề nói sau khi ghi: có bản ghi và bài mẫu (6.1s)
+  ✓  345 [dien-thoai] › tests/e2e/luyen-tap.spec.ts:46:5 › đọc ngữ pháp, xem bài tập, bảng động từ (sáng): không tràn, không lỗi, WCAG 2.2 AA (9.1s)
+  ✓  346 [dien-thoai] › tests/e2e/luyen-tap.spec.ts:46:5 › đọc ngữ pháp, xem bài tập, bảng động từ (tối): không tràn, không lỗi, WCAG 2.2 AA (9.2s)
+  ✓  348 [dien-thoai] › tests/e2e/luyen-tap.spec.ts:176:1 › làm cả phiếu rồi chấm: Enter sang câu sau, Ctrl+Enter chấm, ghi nhớ (1.6s)
+  ✓  349 [dien-thoai] › tests/e2e/luyen-tap.spec.ts:211:1 › Chia động từ và Điền câu: xem đáp án, câu quay lại, tổng kết (2.7s)
+  ✓  347 [dien-thoai] › tests/e2e/luyen-tap.spec.ts:93:1 › làm bài chấm ngay bằng bàn phím: chọn, gõ, câu sai quay lại; tổng kết; kết quả lên máy chủ (7.7s)
   -  351 [dien-thoai] › tests/e2e/nhap.spec.ts:30:1 › nhập file mẫu: chạy thử, duyệt, nhập nháp, audio, hoàn tác; trang xem đạt WCAG ở sáng và tối
-  ✘  350 [dien-thoai] › tests/e2e/nghe-khoa-hoc.spec.ts:63:1 › khối Dialog có nút nghe lời thoại (giọng máy), chép chính tả, lời thoại có người nói; bộ câu hỏi Hören có nút nghe (3.7s)
-  ✓  352 [dien-thoai] › tests/e2e/noi-dung.spec.ts:37:5 › thẻ từ danh từ và động từ (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA ở mọi tab (4.2s)
-  ✓  354 [dien-thoai] › tests/e2e/noi-dung.spec.ts:52:1 › thẻ từ: Tab tới dải tab, mũi tên đổi tab; bảng chia động từ (445ms)
-  ✓  355 [dien-thoai] › tests/e2e/noi-dung.spec.ts:61:1 › bấm một chữ trong câu ví dụ thì hiện nghĩa, có link mở thẻ; đạt WCAG khi bảng tra đang mở (1.4s)
-  ✓  353 [dien-thoai] › tests/e2e/noi-dung.spec.ts:37:5 › thẻ từ danh từ và động từ (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA ở mọi tab (4.3s)
-  ✓  356 [dien-thoai] › tests/e2e/noi-dung.spec.ts:78:1 › sao và ghi chú lưu theo tài khoản: tải lại trang vẫn còn, Sổ tay có thẻ; bỏ sao, xoá ghi chú thì hết (3.6s)
-  ✓  357 [dien-thoai] › tests/e2e/noi-dung.spec.ts:116:1 › tra từ: "zahlen" và "zählen" ra đúng thẻ đứng đầu; gõ không dấu tiếng Việt, tiếng Đức (mục tự kiểm 16) (2.2s)
-  ✓  358 [dien-thoai] › tests/e2e/noi-dung.spec.ts:139:1 › Chủ đề (đợt 10, 11): /cap-do về /chu-de; chọn nhóm, mở ô chủ đề vừa rồi chủ đề nhỏ; lọc cấp trong chủ đề nằm sau nút Lọc (831ms)
-  ✓  359 [dien-thoai] › tests/e2e/noi-dung.spec.ts:160:1 › điều hướng (giao diện L): Chủ đề sáng cả khi đang ở Giao tiếp; có Luyện tập, Tra từ; Sổ tay và Cài đặt ở ô Tài khoản (555ms)
-  ✓  361 [dien-thoai] › tests/e2e/phat-am.spec.ts:25:1 › thẻ từ: ghi 2 giây rồi Dừng thì thấy điểm và từng từ; đọc câu ví dụ; Đọc lại (12.0s)
-  ✓  362 [dien-thoai] › tests/e2e/pwa.spec.ts:60:5 › cài app và học khi mất mạng › đủ điều kiện cài; mất mạng vẫn mở app và học tiếp chủ đề đã tải; có mạng lại thì gửi lượt chấm (3.6s)
-  ✓  363 [dien-thoai] › tests/e2e/pwa.spec.ts:128:5 › màn mới của PWA ở giao diện tối › ô tải chủ đề, dòng báo mất mạng, phiên học từ chủ đề đã tải, phần cài app: đạt WCAG 2.2 AA (3.3s)
-  ✓  360 [dien-thoai] › tests/e2e/noi-lernweb.spec.ts:64:1 › đọc theo, nói dài, bộ đề nói (20.3s)
-  ✓  364 [dien-thoai] › tests/e2e/quan-tri.spec.ts:106:5 › trang quản trị (sáng): không lỗi, không tràn ngang, đạt WCAG 2.2 AA (1.4m)
-  ✓  365 [dien-thoai] › tests/e2e/quan-tri.spec.ts:106:5 › trang quản trị (tối): không lỗi, không tràn ngang, đạt WCAG 2.2 AA (1.4m)
-  ✓  367 [dien-thoai] › tests/e2e/tai-khoan-app.spec.ts:8:1 › Cài đặt có phần tài khoản từ API: email, máy này; chọn mục tiêu thì gửi lên tài khoản (1.9s)
-  ✓  368 [dien-thoai] › tests/e2e/tai-khoan-app.spec.ts:35:1 › API trả 401 khi không có phiên đăng nhập, không lộ dữ liệu (32ms)
-  ✓  369 [dien-thoai] › tests/e2e/tai-khoan.spec.ts:17:5 › trang Đăng nhập: đạt WCAG 2.2 AA, không tràn ngang (720ms)
-  ✓  370 [dien-thoai] › tests/e2e/tai-khoan.spec.ts:17:5 › trang Tạo tài khoản: đạt WCAG 2.2 AA, không tràn ngang (715ms)
-  ✓  366 [dien-thoai] › tests/e2e/quan-tri.spec.ts:140:1 › Bài đọc: nút Hướng dẫn cho AI tải file .md; Nhập JSON chỉ kiểm báo số mục sẽ tạo (4.9s)
-  ✓  371 [dien-thoai] › tests/e2e/tai-khoan.spec.ts:17:5 › trang Quên mật khẩu: đạt WCAG 2.2 AA, không tràn ngang (766ms)
-  ✓  373 [dien-thoai] › tests/e2e/tai-khoan.spec.ts:43:1 › chưa đăng nhập mà mở app học thì về trang đăng nhập (433ms)
-  ✓  372 [dien-thoai] › tests/e2e/tai-khoan.spec.ts:28:1 › đăng ký xong thì tới trang Xác minh email: đạt WCAG 2.2 AA, không tràn ngang (1.2s)
-  ✓  374 [dien-thoai] › tests/e2e/tai-khoan.spec.ts:48:1 › sai mật khẩu thì báo lỗi ngay dưới ô email, giữ email đã gõ (574ms)
-  ✓  376 [dien-thoai] › tests/e2e/tieng-anh.spec.ts:94:1 › trang đăng nhập: cookie ngon_ngu=en thì tiếng Anh; bấm "Tiếng Việt" thì đổi sang tiếng Việt và ghi cookie (374ms)
-  ✓  377 [dien-thoai] › tests/e2e/trang-chu.spec.ts:17:5 › trang chủ (vi) (2.6s)
-  ✓  378 [dien-thoai] › tests/e2e/trang-chu.spec.ts:17:5 › trang chủ (en) (2.4s)
-  ✘  379 [dien-thoai] › tests/e2e/tu-nghe-doc.spec.ts:51:1 › lời thoại "Im Café": ba câu; → đổi câu đang chọn; Space phát rồi dừng; R bật lặp, S bật chậm (2.6s)
-  ✓  375 [dien-thoai] › tests/e2e/tieng-anh.spec.ts:49:1 › tài khoản tiếng Anh: Hôm nay, Chủ đề, bài ngữ pháp, Bài tập, Cài đặt bằng tiếng Anh (9.4s)
-  ✓  380 [dien-thoai] › tests/e2e/tu-nghe-doc.spec.ts:87:1 › Chép chính tả "Im Café": có danh sách phím tắt và link lời thoại; gõ sai, Enter, Esc thì ô trống để gõ lại (3.0s)
-  ✓  382 [dien-thoai] › tests/e2e/tu-nghe-doc.spec.ts:155:1 › Quiz chủ đề số đếm: trả lời thẻ có lời giải thích thì khung đáp án mở sẵn và hiện lời giải thích (2.1s)
-  ✓  381 [dien-thoai] › tests/e2e/tu-nghe-doc.spec.ts:125:1 › bài đọc "Ein Tag im Park": trả lời bốn loại (đổi thứ tự bằng nút, điền từ), nộp, đúng 4/4 (5.4s)
-  ✓  384 [dien-thoai] › tests/e2e/tuan6.spec.ts:27:1 › tra từ và thẻ từ mở rộng: gợi ý, dạng động từ, sắc thái, lọc theo tiến độ (5.8s)
-  ✓  383 [dien-thoai] › tests/e2e/tuan5.spec.ts:30:1 › trợ năng, lịch học, tạm ngưng, sổ tay câu sai (14.8s)
-  ✓  386 [dien-thoai] › tests/e2e/tuan8.spec.ts:27:1 › chưa đồng ý điều khoản: Hôm nay có dải mời, đồng ý xong thì mất, tải lại không hiện lại (3.1s)
-  ✓  385 [dien-thoai] › tests/e2e/tuan7.spec.ts:27:1 › mục tiêu ngày, nhắc học, thành tích, chuỗi và huy hiệu (14.5s)
-  ✓  387 [dien-thoai] › tests/e2e/tuan8.spec.ts:41:1 › tải dữ liệu của tôi rồi xin xoá tài khoản; đăng nhập lại thì báo đang chờ xoá (6.2s)
-  ✓  388 [dien-thoai] › tests/e2e/tuan8.spec.ts:74:1 › đăng ký thiếu ô đồng ý thì bị chặn; hai trang pháp lý mở được và đạt WCAG; chưa có mã Google thì không có nút (3.0s)
-  ✓  389 [dien-thoai] › tests/e2e/tuan9.spec.ts:64:1 › tải chương "Danh từ & mạo từ" rồi mất mạng: đọc được bài, làm được bộ bài từ bản đã tải (2.6s)
-  ✓  391 [dien-thoai] › tests/e2e/tuan9.spec.ts:108:1 › đánh sao lúc mất mạng: giữ sao, không báo lỗi; có mạng lại thì máy chủ có sao (1.9s)
-  ✓  390 [dien-thoai] › tests/e2e/tuan9.spec.ts:86:1 › học một phiên lúc có mạng: chủ đề tự tải; mất mạng vẫn lập được phiên (chưa bấm Tải); Cài đặt đạt WCAG (5.7s)
-  ✓  392 [dien-thoai] › tests/e2e/tuan9.spec.ts:137:1 › lỗi trong trang hiện ở Sổ lỗi của nhân viên thử (1.6s)
-  ✓  394 [dien-thoai] › tests/e2e/xep-trinh-do.spec.ts:68:1 › từ màn chọn trình độ làm bài kiểm tra, được gợi ý A1, bắt đầu ở A1 thì lưu trình độ và về bản đồ (3.2s)
-  ✓  395 [may-tinh-bang] › tests/e2e/luyen-tap-ba-co.spec.ts:44:1 › ô điền đang gõ: máy chạm có thanh nhập đủ phím và nút, máy có chuột có hàng phím dưới ô (1.6s)
-  ✘  396 [may-tinh-bang] › tests/e2e/luyen-tap-ba-co.spec.ts:60:1 › lời thoại đang phát ở câu 2: máy phát dính đáy, câu 2 đang sáng (2.1s)
-  ✓  393 [dien-thoai] › tests/e2e/viet-lernweb.spec.ts:38:1 › đề viết nhập: danh sách, biểu mẫu chấm ngay, viết lại câu tự kiểm (8.9s)
-  ✓  397 [may-tinh-bang] › tests/e2e/luyen-tap-ba-co.spec.ts:72:1 › bài đọc ở câu 2, thẻ tra chữ đang mở: hai cột từ 768px, ngăn kéo ở điện thoại (2.7s)
-  ✓  399 [may-tinh-bang] › tests/e2e/luyen-tap-ba-co.spec.ts:104:1 › chép chính tả: đang gõ câu 1 (2.4s)
-  ✓  398 [may-tinh-bang] › tests/e2e/luyen-tap-ba-co.spec.ts:92:1 › bộ đề nói sau khi ghi: có bản ghi và bài mẫu (5.3s)
+  ✘  350 [dien-thoai] › tests/e2e/nghe-khoa-hoc.spec.ts:63:1 › khối Dialog có nút nghe lời thoại (giọng máy), chép chính tả, lời thoại có người nói; bộ câu hỏi Hören có nút nghe (4.1s)
+  ✓  352 [dien-thoai] › tests/e2e/noi-dung.spec.ts:37:5 › thẻ từ danh từ và động từ (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA ở mọi tab (5.1s)
+  ✓  354 [dien-thoai] › tests/e2e/noi-dung.spec.ts:52:1 › thẻ từ: Tab tới dải tab, mũi tên đổi tab; bảng chia động từ (650ms)
+  ✓  355 [dien-thoai] › tests/e2e/noi-dung.spec.ts:61:1 › bấm một chữ trong câu ví dụ thì hiện nghĩa, có link mở thẻ; đạt WCAG khi bảng tra đang mở (1.6s)
+  ✓  353 [dien-thoai] › tests/e2e/noi-dung.spec.ts:37:5 › thẻ từ danh từ và động từ (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA ở mọi tab (5.2s)
+  ✓  356 [dien-thoai] › tests/e2e/noi-dung.spec.ts:78:1 › sao và ghi chú lưu theo tài khoản: tải lại trang vẫn còn, Sổ tay có thẻ; bỏ sao, xoá ghi chú thì hết (4.2s)
+  ✓  358 [dien-thoai] › tests/e2e/noi-dung.spec.ts:139:1 › Chủ đề (đợt 10, 11): /cap-do về /chu-de; chọn nhóm, mở ô chủ đề vừa rồi chủ đề nhỏ; lọc cấp trong chủ đề nằm sau nút Lọc (819ms)
+  ✓  359 [dien-thoai] › tests/e2e/noi-dung.spec.ts:160:1 › điều hướng (giao diện L): Chủ đề sáng cả khi đang ở Giao tiếp; có Luyện tập, Tra từ; Sổ tay và Cài đặt ở ô Tài khoản (515ms)
+  ✓  357 [dien-thoai] › tests/e2e/noi-dung.spec.ts:116:1 › tra từ: "zahlen" và "zählen" ra đúng thẻ đứng đầu; gõ không dấu tiếng Việt, tiếng Đức (mục tự kiểm 16) (4.5s)
+  ✓  361 [dien-thoai] › tests/e2e/phat-am.spec.ts:25:1 › thẻ từ: ghi 2 giây rồi Dừng thì thấy điểm và từng từ; đọc câu ví dụ; Đọc lại (12.4s)
+  ✓  362 [dien-thoai] › tests/e2e/pwa.spec.ts:60:5 › cài app và học khi mất mạng › đủ điều kiện cài; mất mạng vẫn mở app và học tiếp chủ đề đã tải; có mạng lại thì gửi lượt chấm (4.2s)
+  ✓  360 [dien-thoai] › tests/e2e/noi-lernweb.spec.ts:64:1 › đọc theo, nói dài, bộ đề nói (21.0s)
+  ✓  363 [dien-thoai] › tests/e2e/pwa.spec.ts:128:5 › màn mới của PWA ở giao diện tối › ô tải chủ đề, dòng báo mất mạng, phiên học từ chủ đề đã tải, phần cài app: đạt WCAG 2.2 AA (4.4s)
+  ✓  364 [dien-thoai] › tests/e2e/quan-tri.spec.ts:106:5 › trang quản trị (sáng): không lỗi, không tràn ngang, đạt WCAG 2.2 AA (1.6m)
+  ✓  365 [dien-thoai] › tests/e2e/quan-tri.spec.ts:106:5 › trang quản trị (tối): không lỗi, không tràn ngang, đạt WCAG 2.2 AA (1.6m)
+  ✓  367 [dien-thoai] › tests/e2e/tai-khoan-app.spec.ts:8:1 › Cài đặt có phần tài khoản từ API: email, máy này; chọn mục tiêu thì gửi lên tài khoản (2.3s)
+  ✓  368 [dien-thoai] › tests/e2e/tai-khoan-app.spec.ts:35:1 › API trả 401 khi không có phiên đăng nhập, không lộ dữ liệu (67ms)
+  ✓  369 [dien-thoai] › tests/e2e/tai-khoan.spec.ts:17:5 › trang Đăng nhập: đạt WCAG 2.2 AA, không tràn ngang (973ms)
+  ✓  370 [dien-thoai] › tests/e2e/tai-khoan.spec.ts:17:5 › trang Tạo tài khoản: đạt WCAG 2.2 AA, không tràn ngang (830ms)
+  ✓  366 [dien-thoai] › tests/e2e/quan-tri.spec.ts:140:1 › Bài đọc: nút Hướng dẫn cho AI tải file .md; Nhập JSON chỉ kiểm báo số mục sẽ tạo (5.7s)
+  ✓  371 [dien-thoai] › tests/e2e/tai-khoan.spec.ts:17:5 › trang Quên mật khẩu: đạt WCAG 2.2 AA, không tràn ngang (858ms)
+  ✓  373 [dien-thoai] › tests/e2e/tai-khoan.spec.ts:43:1 › chưa đăng nhập mà mở app học thì về trang đăng nhập (302ms)
+  ✓  374 [dien-thoai] › tests/e2e/tai-khoan.spec.ts:48:1 › sai mật khẩu thì báo lỗi ngay dưới ô email, giữ email đã gõ (932ms)
+  ✓  372 [dien-thoai] › tests/e2e/tai-khoan.spec.ts:28:1 › đăng ký xong thì tới trang Xác minh email: đạt WCAG 2.2 AA, không tràn ngang (1.5s)
+  ✓  376 [dien-thoai] › tests/e2e/tieng-anh.spec.ts:94:1 › trang đăng nhập: cookie ngon_ngu=en thì tiếng Anh; bấm "Tiếng Việt" thì đổi sang tiếng Việt và ghi cookie (794ms)
+  ✓  377 [dien-thoai] › tests/e2e/trang-chu.spec.ts:17:5 › trang chủ (vi) (2.8s)
+  ✓  378 [dien-thoai] › tests/e2e/trang-chu.spec.ts:17:5 › trang chủ (en) (2.8s)
+  ✘  379 [dien-thoai] › tests/e2e/tu-nghe-doc.spec.ts:51:1 › lời thoại "Im Café": ba câu; → đổi câu đang chọn; Space phát rồi dừng; R bật lặp, S bật chậm (2.7s)
+  ✓  375 [dien-thoai] › tests/e2e/tieng-anh.spec.ts:49:1 › tài khoản tiếng Anh: Hôm nay, Chủ đề, bài ngữ pháp, Bài tập, Cài đặt bằng tiếng Anh (10.7s)
+  ✓  380 [dien-thoai] › tests/e2e/tu-nghe-doc.spec.ts:87:1 › Chép chính tả "Im Café": có danh sách phím tắt và link lời thoại; gõ sai, Enter, Esc thì ô trống để gõ lại (3.7s)
+  ✓  382 [dien-thoai] › tests/e2e/tu-nghe-doc.spec.ts:155:1 › Quiz chủ đề số đếm: trả lời thẻ có lời giải thích thì khung đáp án mở sẵn và hiện lời giải thích (2.5s)
+  ✓  381 [dien-thoai] › tests/e2e/tu-nghe-doc.spec.ts:125:1 › bài đọc "Ein Tag im Park": trả lời bốn loại (đổi thứ tự bằng nút, điền từ), nộp, đúng 4/4 (6.9s)
+  ✓  384 [dien-thoai] › tests/e2e/tuan6.spec.ts:27:1 › tra từ và thẻ từ mở rộng: gợi ý, dạng động từ, sắc thái, lọc theo tiến độ (6.5s)
+  ✓  383 [dien-thoai] › tests/e2e/tuan5.spec.ts:30:1 › trợ năng, lịch học, tạm ngưng, sổ tay câu sai (17.3s)
+  ✓  386 [dien-thoai] › tests/e2e/tuan8.spec.ts:27:1 › chưa đồng ý điều khoản: Hôm nay có dải mời, đồng ý xong thì mất, tải lại không hiện lại (4.0s)
+  ✓  385 [dien-thoai] › tests/e2e/tuan7.spec.ts:27:1 › mục tiêu ngày, nhắc học, thành tích, chuỗi và huy hiệu (17.0s)
+  ✓  388 [dien-thoai] › tests/e2e/tuan8.spec.ts:74:1 › đăng ký thiếu ô đồng ý thì bị chặn; hai trang pháp lý mở được và đạt WCAG; chưa có mã Google thì không có nút (3.3s)
+  ✓  387 [dien-thoai] › tests/e2e/tuan8.spec.ts:41:1 › tải dữ liệu của tôi rồi xin xoá tài khoản; đăng nhập lại thì báo đang chờ xoá (7.5s)
+  ✓  389 [dien-thoai] › tests/e2e/tuan9.spec.ts:64:1 › tải chương "Danh từ & mạo từ" rồi mất mạng: đọc được bài, làm được bộ bài từ bản đã tải (3.8s)
+  ✓  391 [dien-thoai] › tests/e2e/tuan9.spec.ts:108:1 › đánh sao lúc mất mạng: giữ sao, không báo lỗi; có mạng lại thì máy chủ có sao (2.9s)
+  ✓  390 [dien-thoai] › tests/e2e/tuan9.spec.ts:86:1 › học một phiên lúc có mạng: chủ đề tự tải; mất mạng vẫn lập được phiên (chưa bấm Tải); Cài đặt đạt WCAG (6.4s)
+  ✓  392 [dien-thoai] › tests/e2e/tuan9.spec.ts:137:1 › lỗi trong trang hiện ở Sổ lỗi của nhân viên thử (2.3s)
+  ✓  394 [dien-thoai] › tests/e2e/xep-trinh-do.spec.ts:68:1 › từ màn chọn trình độ làm bài kiểm tra, được gợi ý A1, bắt đầu ở A1 thì lưu trình độ và về bản đồ (3.6s)
+  ✓  395 [may-tinh-bang] › tests/e2e/luyen-tap-ba-co.spec.ts:44:1 › ô điền đang gõ: máy chạm có thanh nhập đủ phím và nút, máy có chuột có hàng phím dưới ô (1.8s)
+  ✘  396 [may-tinh-bang] › tests/e2e/luyen-tap-ba-co.spec.ts:60:1 › lời thoại đang phát ở câu 2: máy phát dính đáy, câu 2 đang sáng (2.4s)
+  ✓  393 [dien-thoai] › tests/e2e/viet-lernweb.spec.ts:38:1 › đề viết nhập: danh sách, biểu mẫu chấm ngay, viết lại câu tự kiểm (10.6s)
+  ✓  397 [may-tinh-bang] › tests/e2e/luyen-tap-ba-co.spec.ts:72:1 › bài đọc ở câu 2, thẻ tra chữ đang mở: hai cột từ 768px, ngăn kéo ở điện thoại (3.4s)
+  ✓  398 [may-tinh-bang] › tests/e2e/luyen-tap-ba-co.spec.ts:92:1 › bộ đề nói sau khi ghi: có bản ghi và bài mẫu (6.3s)
+  ✓  399 [may-tinh-bang] › tests/e2e/luyen-tap-ba-co.spec.ts:104:1 › chép chính tả: đang gõ câu 1 (3.2s)
 
 
-  1) [may-tinh] › tests/e2e/g5-tuan5.spec.ts:57:1 › vào Bài đọc từ Bài tập; lọc Tin; đọc "Im Supermarkt", tra chữ và đánh sao, trả lời bằng bàn phím, đã đọc; tin có link bài gốc 
-
-    Error: expect(locator).toBeChecked() failed
-
-    Locator:  getByRole('radiogroup', { name: 'Was findet Anna nicht?' }).getByRole('radio', { name: 'die Milch' })
-    Expected: checked
-    Received: unchecked
-    Timeout:  5000ms
-
-    Call log:
-      - Expect "toBeChecked" getByRole('radiogroup', { name: 'Was findet Anna nicht?' }).getByRole('radio', { name: 'die Milch' }) with timeout 5000ms
-      - waiting for getByRole('radiogroup', { name: 'Was findet Anna nicht?' }).getByRole('radio', { name: 'die Milch' })
-        14 × locator resolved to <input type="radio" name="_r_4_-2" class="sr-only" value="die Milch"/>
-           - unexpected value "unchecked"
-
-
-      48 |     const ten = await radio.evaluateAll((ds) => ds.map((r) => (r as HTMLInputElement).value));
-      49 |     for (let i = 0; i < ten.indexOf(luaChon); i++) await page.keyboard.press('ArrowDown');
-    > 50 |     await expect(nhom.getByRole('radio', { name: luaChon })).toBeChecked();
-         |                                                              ^
-      51 |     // Enter chấm câu; tiêu điểm sang nút tiếp, Enter lần nữa sang câu sau
-      52 |     await page.keyboard.press('Enter');
-      53 |     await expect(page.getByRole('button', { name: /^(Câu tiếp|Xem kết quả)$/ })).toBeFocused();
-        at chonBangPhim (/home/runner/work/lernbuch/lernbuch/tests/e2e/g5-tuan5.spec.ts:50:62)
-        at /home/runner/work/lernbuch/lernbuch/tests/e2e/g5-tuan5.spec.ts:92:5
-
-    Error Context: test-results/g5-tuan5-vào-Bài-đọc-từ-Bà-8a20e--đã-đọc-tin-có-link-bài-gốc-may-tinh/error-context.md
-
-    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
-    test-results/g5-tuan5-vào-Bài-đọc-từ-Bà-8a20e--đã-đọc-tin-có-link-bài-gốc-may-tinh/trace.zip
-    Usage:
-
-        npx playwright show-trace test-results/g5-tuan5-vào-Bài-đọc-từ-Bà-8a20e--đã-đọc-tin-có-link-bài-gốc-may-tinh/trace.zip
-
-    ────────────────────────────────────────────────────────────────────────────────────────────────
-
-  2) [may-tinh] › tests/e2e/hoc-bai.spec.ts:49:1 › Học tiếp vào trình học, đi từng bước tới Xong bài; bước bài tập làm xong thì quay về đúng bước 
+  1) [may-tinh] › tests/e2e/hoc-bai.spec.ts:49:1 › Học tiếp vào trình học, đi từng bước tới Xong bài; bước bài tập làm xong thì quay về đúng bước 
 
     Error: hoi-thoai (light)
 
@@ -165,7 +141,7 @@ chủ L, đợt 15 › không giảm chuyển động: câu trả lời tiếng 
 
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
-  3) [may-tinh] › tests/e2e/luyen-tap-ba-co.spec.ts:60:1 › lời thoại đang phát ở câu 2: máy phát dính đáy, câu 2 đang sáng 
+  2) [may-tinh] › tests/e2e/luyen-tap-ba-co.spec.ts:60:1 › lời thoại đang phát ở câu 2: máy phát dính đáy, câu 2 đang sáng 
 
     Error: loi-thoai (light)
 
@@ -199,7 +175,7 @@ chủ L, đợt 15 › không giảm chuyển động: câu trả lời tiếng 
 
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
-  4) [may-tinh] › tests/e2e/nghe-khoa-hoc.spec.ts:63:1 › khối Dialog có nút nghe lời thoại (giọng máy), chép chính tả, lời thoại có người nói; bộ câu hỏi Hören có nút nghe 
+  3) [may-tinh] › tests/e2e/nghe-khoa-hoc.spec.ts:63:1 › khối Dialog có nút nghe lời thoại (giọng máy), chép chính tả, lời thoại có người nói; bộ câu hỏi Hören có nút nghe 
 
     Error: loi-thoai (light)
 
@@ -233,7 +209,7 @@ chủ L, đợt 15 › không giảm chuyển động: câu trả lời tiếng 
 
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
-  5) [may-tinh] › tests/e2e/tu-nghe-doc.spec.ts:51:1 › lời thoại "Im Café": ba câu; → đổi câu đang chọn; Space phát rồi dừng; R bật lặp, S bật chậm 
+  4) [may-tinh] › tests/e2e/tu-nghe-doc.spec.ts:51:1 › lời thoại "Im Café": ba câu; → đổi câu đang chọn; Space phát rồi dừng; R bật lặp, S bật chậm 
 
     Error: loi-thoai (light)
 
@@ -267,76 +243,70 @@ chủ L, đợt 15 › không giảm chuyển động: câu trả lời tiếng 
 
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
-  6) [dien-thoai] › tests/e2e/doc-lernweb.spec.ts:39:1 › bài đọc nhập: mục tiêu, bảng từ, sáu dạng câu, nộp, xem trong bài, câu mở 
+  5) [may-tinh] › tests/e2e/tuan8.spec.ts:74:1 › đăng ký thiếu ô đồng ý thì bị chặn; hai trang pháp lý mở được và đạt WCAG; chưa có mã Google thì không có nút 
 
-    Error: expect(locator).toBeVisible() failed
+    Error: dang-ky-dong-y (light)
 
-    Locator: getByRole('region', { name: 'Câu hỏi mở' }).getByText('Am Samstag fahre ich gern Rad.')
-    Expected: visible
-    Timeout: 5000ms
-    Error: element(s) not found
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "target-size: button[value=\"en\"] | button[value=\"vi\"] | .hover\\:text-tim.hover\\:underline.inline-flex:nth-child(1) | .mt-2 > .hover\\:text-tim.hover\\:underline.inline-flex:nth-child(2)",
+    + ]
+
+      18 |         if (haiNen) await page.evaluate((t) => (document.documentElement.dataset.theme = t), theme);
+      19 |         const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
+    > 20 |         expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`), `${ten} (${theme})`).toEqual([]);
+         |                                                                                                                              ^
+      21 |         expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), `tràn ngang ở ${ten} (${theme})`).toBeLessThanOrEqual(0);
+      22 |     }
+      23 |     if (haiNen) await page.evaluate(() => (document.documentElement.dataset.theme = 'light'));
+        at kiem (/home/runner/work/lernbuch/lernbuch/tests/e2e/tuan8.spec.ts:20:126)
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/tuan8.spec.ts:84:5
+
+    Error Context: test-results/tuan8-đăng-ký-thiếu-ô-đồng-ae828--mã-Google-thì-không-có-nút-may-tinh/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tuan8-đăng-ký-thiếu-ô-đồng-ae828--mã-Google-thì-không-có-nút-may-tinh/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tuan8-đăng-ký-thiếu-ô-đồng-ae828--mã-Google-thì-không-có-nút-may-tinh/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [dien-thoai] › tests/e2e/g5-tuan3.spec.ts:55:1 › vào Nghe từ Bài tập; chép "Im Café" bằng bàn phím, luyện lại; YouTube giả nhận seekTo; thêm rồi xoá đường dẫn riêng 
+
+    Error: locator.press: Error: strict mode violation: getByRole('button', { name: 'Câu tiếp' }) resolved to 2 elements:
+        1) <button type="button" class="inline-flex min-h-11 items-center rounded-md bg-tim px-4 font-semibold text-on-tim transition-colors duration-200 hover:bg-tim-strong disabled:opacity-60">Câu tiếp</button> aka locator('#noi-dung').getByRole('button', { name: 'Câu tiếp' })
+        2) <button type="button" tabindex="-1" class="min-h-11 shrink-0 rounded-md bg-nhan px-3 font-bold whitespace-nowrap min-[360px]:px-4 text-on-nhan transition-colors duration-200 hover:bg-nhan-strong disabled:bg-sunken disabled:text-ink-2">Câu tiếp</button> aka getByRole('button', { name: 'Câu tiếp' }).nth(1)
 
     Call log:
-      - Expect "toBeVisible" getByRole('region', { name: 'Câu hỏi mở' }).getByText('Am Samstag fahre ich gern Rad.') with timeout 5000ms
-      - waiting for getByRole('region', { name: 'Câu hỏi mở' }).getByText('Am Samstag fahre ich gern Rad.')
+      - waiting for getByRole('button', { name: 'Câu tiếp' })
 
 
-      94 |     await mo.getByRole('textbox', { name: 'Câu trả lời của bạn' }).fill('Am Samstag lese ich.');
-      95 |     await mo.getByRole('button', { name: 'Xem bài mẫu' }).click();
-    > 96 |     await expect(mo.getByText('Am Samstag fahre ich gern Rad.')).toBeVisible();
-         |                                                                  ^
-      97 |     await kiem(page, info, 'ket-qua');
+      93 |     await page.getByRole('button', { name: 'Bỏ qua câu này' }).press('Enter');
+      94 |     await expect(page.getByText('Bạn đã bỏ qua câu này.')).toBeVisible();
+    > 95 |     await page.getByRole('button', { name: 'Câu tiếp' }).press('Enter');
+         |                                                          ^
+      96 |     await expect(page.getByText('Bạn đạt 1/3 câu.')).toBeVisible();
+      97 |     await expect(page.getByText('Câu chưa đạt: 2, 3')).toBeVisible();
       98 |
-      99 |     expect(loi).toEqual([]);
-        at /home/runner/work/lernbuch/lernbuch/tests/e2e/doc-lernweb.spec.ts:96:66
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/g5-tuan3.spec.ts:95:58
 
-    Error Context: test-results/doc-lernweb-bài-đọc-nhập-m-4b0d3-âu-nộp-xem-trong-bài-câu-mở-dien-thoai/error-context.md
+    Error Context: test-results/g5-tuan3-vào-Nghe-từ-Bài-t-ca087-hêm-rồi-xoá-đường-dẫn-riêng-dien-thoai/error-context.md
 
     attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
-    test-results/doc-lernweb-bài-đọc-nhập-m-4b0d3-âu-nộp-xem-trong-bài-câu-mở-dien-thoai/trace.zip
+    test-results/g5-tuan3-vào-Nghe-từ-Bài-t-ca087-hêm-rồi-xoá-đường-dẫn-riêng-dien-thoai/trace.zip
     Usage:
 
-        npx playwright show-trace test-results/doc-lernweb-bài-đọc-nhập-m-4b0d3-âu-nộp-xem-trong-bài-câu-mở-dien-thoai/trace.zip
+        npx playwright show-trace test-results/g5-tuan3-vào-Nghe-từ-Bài-t-ca087-hêm-rồi-xoá-đường-dẫn-riêng-dien-thoai/trace.zip
 
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
-  7) [dien-thoai] › tests/e2e/g5-tuan5.spec.ts:57:1 › vào Bài đọc từ Bài tập; lọc Tin; đọc "Im Supermarkt", tra chữ và đánh sao, trả lời bằng bàn phím, đã đọc; tin có link bài gốc 
-
-    Error: expect(locator).toBeChecked() failed
-
-    Locator:  getByRole('radiogroup', { name: 'Was findet Anna nicht?' }).getByRole('radio', { name: 'die Milch' })
-    Expected: checked
-    Received: unchecked
-    Timeout:  5000ms
-
-    Call log:
-      - Expect "toBeChecked" getByRole('radiogroup', { name: 'Was findet Anna nicht?' }).getByRole('radio', { name: 'die Milch' }) with timeout 5000ms
-      - waiting for getByRole('radiogroup', { name: 'Was findet Anna nicht?' }).getByRole('radio', { name: 'die Milch' })
-        14 × locator resolved to <input type="radio" name="_r_4_-2" class="sr-only" value="die Milch"/>
-           - unexpected value "unchecked"
-
-
-      48 |     const ten = await radio.evaluateAll((ds) => ds.map((r) => (r as HTMLInputElement).value));
-      49 |     for (let i = 0; i < ten.indexOf(luaChon); i++) await page.keyboard.press('ArrowDown');
-    > 50 |     await expect(nhom.getByRole('radio', { name: luaChon })).toBeChecked();
-         |                                                              ^
-      51 |     // Enter chấm câu; tiêu điểm sang nút tiếp, Enter lần nữa sang câu sau
-      52 |     await page.keyboard.press('Enter');
-      53 |     await expect(page.getByRole('button', { name: /^(Câu tiếp|Xem kết quả)$/ })).toBeFocused();
-        at chonBangPhim (/home/runner/work/lernbuch/lernbuch/tests/e2e/g5-tuan5.spec.ts:50:62)
-        at /home/runner/work/lernbuch/lernbuch/tests/e2e/g5-tuan5.spec.ts:92:5
-
-    Error Context: test-results/g5-tuan5-vào-Bài-đọc-từ-Bà-8a20e--đã-đọc-tin-có-link-bài-gốc-dien-thoai/error-context.md
-
-    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
-    test-results/g5-tuan5-vào-Bài-đọc-từ-Bà-8a20e--đã-đọc-tin-có-link-bài-gốc-dien-thoai/trace.zip
-    Usage:
-
-        npx playwright show-trace test-results/g5-tuan5-vào-Bài-đọc-từ-Bà-8a20e--đã-đọc-tin-có-link-bài-gốc-dien-thoai/trace.zip
-
-    ────────────────────────────────────────────────────────────────────────────────────────────────
-
-  8) [dien-thoai] › tests/e2e/hoc-bai.spec.ts:49:1 › Học tiếp vào trình học, đi từng bước tới Xong bài; bước bài tập làm xong thì quay về đúng bước 
+  7) [dien-thoai] › tests/e2e/hoc-bai.spec.ts:49:1 › Học tiếp vào trình học, đi từng bước tới Xong bài; bước bài tập làm xong thì quay về đúng bước 
 
     Error: hoi-thoai (light)
 
@@ -370,7 +340,7 @@ chủ L, đợt 15 › không giảm chuyển động: câu trả lời tiếng 
 
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
-  9) [dien-thoai] › tests/e2e/luyen-tap-ba-co.spec.ts:60:1 › lời thoại đang phát ở câu 2: máy phát dính đáy, câu 2 đang sáng 
+  8) [dien-thoai] › tests/e2e/luyen-tap-ba-co.spec.ts:60:1 › lời thoại đang phát ở câu 2: máy phát dính đáy, câu 2 đang sáng 
 
     Error: loi-thoai (light)
 
@@ -404,7 +374,7 @@ chủ L, đợt 15 › không giảm chuyển động: câu trả lời tiếng 
 
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
-  10) [dien-thoai] › tests/e2e/nghe-khoa-hoc.spec.ts:63:1 › khối Dialog có nút nghe lời thoại (giọng máy), chép chính tả, lời thoại có người nói; bộ câu hỏi Hören có nút nghe 
+  9) [dien-thoai] › tests/e2e/nghe-khoa-hoc.spec.ts:63:1 › khối Dialog có nút nghe lời thoại (giọng máy), chép chính tả, lời thoại có người nói; bộ câu hỏi Hören có nút nghe 
 
     Error: loi-thoai (light)
 
@@ -438,7 +408,7 @@ chủ L, đợt 15 › không giảm chuyển động: câu trả lời tiếng 
 
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
-  11) [dien-thoai] › tests/e2e/tu-nghe-doc.spec.ts:51:1 › lời thoại "Im Café": ba câu; → đổi câu đang chọn; Space phát rồi dừng; R bật lặp, S bật chậm 
+  10) [dien-thoai] › tests/e2e/tu-nghe-doc.spec.ts:51:1 › lời thoại "Im Café": ba câu; → đổi câu đang chọn; Space phát rồi dừng; R bật lặp, S bật chậm 
 
     Error: loi-thoai (light)
 
@@ -472,7 +442,7 @@ chủ L, đợt 15 › không giảm chuyển động: câu trả lời tiếng 
 
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
-  12) [may-tinh-bang] › tests/e2e/luyen-tap-ba-co.spec.ts:60:1 › lời thoại đang phát ở câu 2: máy phát dính đáy, câu 2 đang sáng 
+  11) [may-tinh-bang] › tests/e2e/luyen-tap-ba-co.spec.ts:60:1 › lời thoại đang phát ở câu 2: máy phát dính đáy, câu 2 đang sáng 
 
     Error: loi-thoai (light)
 
@@ -506,24 +476,22 @@ chủ L, đợt 15 › không giảm chuyển động: câu trả lời tiếng 
 
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
-  12 failed
-    [may-tinh] › tests/e2e/g5-tuan5.spec.ts:57:1 › vào Bài đọc từ Bài tập; lọc Tin; đọc "Im Supermarkt", tra chữ và đánh sao, trả lời bằng bàn phím, đã đọc; tin có link bài gốc 
+  11 failed
     [may-tinh] › tests/e2e/hoc-bai.spec.ts:49:1 › Học tiếp vào trình học, đi từng bước tới Xong bài; bước bài tập làm xong thì quay về đúng bước 
     [may-tinh] › tests/e2e/luyen-tap-ba-co.spec.ts:60:1 › lời thoại đang phát ở câu 2: máy phát dính đáy, câu 2 đang sáng 
     [may-tinh] › tests/e2e/nghe-khoa-hoc.spec.ts:63:1 › khối Dialog có nút nghe lời thoại (giọng máy), chép chính tả, lời thoại có người nói; bộ câu hỏi Hören có nút nghe 
     [may-tinh] › tests/e2e/tu-nghe-doc.spec.ts:51:1 › lời thoại "Im Café": ba câu; → đổi câu đang chọn; Space phát rồi dừng; R bật lặp, S bật chậm 
-    [dien-thoai] › tests/e2e/doc-lernweb.spec.ts:39:1 › bài đọc nhập: mục tiêu, bảng từ, sáu dạng câu, nộp, xem trong bài, câu mở 
-    [dien-thoai] › tests/e2e/g5-tuan5.spec.ts:57:1 › vào Bài đọc từ Bài tập; lọc Tin; đọc "Im Supermarkt", tra chữ và đánh sao, trả lời bằng bàn phím, đã đọc; tin có link bài gốc 
+    [may-tinh] › tests/e2e/tuan8.spec.ts:74:1 › đăng ký thiếu ô đồng ý thì bị chặn; hai trang pháp lý mở được và đạt WCAG; chưa có mã Google thì không có nút 
+    [dien-thoai] › tests/e2e/g5-tuan3.spec.ts:55:1 › vào Nghe từ Bài tập; chép "Im Café" bằng bàn phím, luyện lại; YouTube giả nhận seekTo; thêm rồi xoá đường dẫn riêng 
     [dien-thoai] › tests/e2e/hoc-bai.spec.ts:49:1 › Học tiếp vào trình học, đi từng bước tới Xong bài; bước bài tập làm xong thì quay về đúng bước 
     [dien-thoai] › tests/e2e/luyen-tap-ba-co.spec.ts:60:1 › lời thoại đang phát ở câu 2: máy phát dính đáy, câu 2 đang sáng 
     [dien-thoai] › tests/e2e/nghe-khoa-hoc.spec.ts:63:1 › khối Dialog có nút nghe lời thoại (giọng máy), chép chính tả, lời thoại có người nói; bộ câu hỏi Hören có nút nghe 
     [dien-thoai] › tests/e2e/tu-nghe-doc.spec.ts:51:1 › lời thoại "Im Café": ba câu; → đổi câu đang chọn; Space phát rồi dừng; R bật lặp, S bật chậm 
     [may-tinh-bang] › tests/e2e/luyen-tap-ba-co.spec.ts:60:1 › lời thoại đang phát ở câu 2: máy phát dính đáy, câu 2 đang sáng 
   1 skipped
-  386 passed (13.8m)
+  387 passed (16.2m)
 ✘ Playwright: font, bố cục, đăng nhập, app học (bàn phím, axe WCAG 2.2 AA, sáng/tối) trên máy tính, điện thoại
 ::endgroup::
 
-KẾT QUẢ: 9/11 bước đạt
-✘ lỗi: Vitest
+KẾT QUẢ: 10/11 bước đạt
 ✘ lỗi: Playwright: font, bố cục, đăng nhập, app học (bàn phím, axe WCAG 2.2 AA, sáng/tối) trên máy tính, điện thoại
