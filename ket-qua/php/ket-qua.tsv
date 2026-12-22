@@ -461,7 +461,7 @@ dat	pest	-	tests/Feature/AiKhuonTest.php	loại có trong danh sách không gử
 dat	pest	-	tests/Feature/AiKiemDapAnTest.php	câu điền từ: gửi đáp án mẫu, đề đã bỏ dấu tô đậm, câu trả lời; nhật ký ngữ cảnh exercise
 dat	pest	-	tests/Feature/AiKiemDapAnTest.php	câu sửa lỗi cũng dùng được; theo thẻ: đáp án mẫu là mặt trước, câu hỏi là nghĩa
 dat	pest	-	tests/Feature/AiKiemDapAnTest.php	trả lời đã khớp mẫu thì báo ai_dap_an_khop_mau, không gọi AI, không ghi nhật ký
-hong	pest	-	tests/Feature/AiKiemDapAnTest.php	dạng sắp xếp thì ai_khong_ap_dung; câu nháp, câu không có, thẻ riêng của người khác thì 404
+dat	pest	-	tests/Feature/AiKiemDapAnTest.php	dạng sắp xếp thì ai_khong_ap_dung; câu nháp, câu không có, thẻ riêng của người khác thì 404
 dat	pest	-	tests/Feature/AiKiemDapAnTest.php	thiếu cả hai mã, có cả hai mã, mã là chữ thì 422 with data set "dataset "thiếu""
 dat	pest	-	tests/Feature/AiKiemDapAnTest.php	thiếu cả hai mã, có cả hai mã, mã là chữ thì 422 with data set "dataset "cả hai""
 dat	pest	-	tests/Feature/AiKiemDapAnTest.php	thiếu cả hai mã, có cả hai mã, mã là chữ thì 422 with data set "dataset "chữ""
@@ -579,7 +579,7 @@ dat	pest	-	tests/Feature/AiTuoiDongYTest.php	trang người học: có users.man
 dat	pest	-	tests/Feature/AiTuoiDongYTest.php	G5 việc lẻ 0: người đã đồng ý bản 2026-11 được hỏi lại; bật bậc trả tiền thì mọi người hỏi lại với bản paid, tắt lại cũng hỏi lại; gửi sai bậc 422
 dat	pest	-	tests/Feature/AiVietCauTest.php	chấm câu: gửi từ bắt buộc và nghĩa; lưu writing_submissions đủ cột; trả saved
 dat	pest	-	tests/Feature/AiVietCauTest.php	lượt lấy từ cache cũng được lưu, kèm mã dòng nhật ký của lượt đó
-hong	pest	-	tests/Feature/AiVietCauTest.php	thẻ không xem được (nháp, của người khác, không có) thì 404, không gọi AI, không lưu
+dat	pest	-	tests/Feature/AiVietCauTest.php	thẻ không xem được (nháp, của người khác, không có) thì 404, không gọi AI, không lưu
 dat	pest	-	tests/Feature/AiVietCauTest.php	GET bai-tap/viet-cau: mặc định 5 thẻ từ vựng; n ngoài khoảng bị kéo về 3 đến 10; ưu tiên thẻ đã học
 dat	pest	-	tests/Feature/AmThanhTest.php	tên file khớp công cụ Python: chuẩn hoá NFC và khoảng trắng, sha1(giọng|normal|chữ), thư mục theo 2 ký tự đầu
 dat	pest	-	tests/Feature/AmThanhTest.php	chữ đem đi đọc: bỏ phần trong ngoặc, "/" đọc thành dấu phẩy, gộp khoảng trắng with data set "dataset "danh từ""
@@ -587,7 +587,7 @@ dat	pest	-	tests/Feature/AmThanhTest.php	chữ đem đi đọc: bỏ phần tron
 dat	pest	-	tests/Feature/AmThanhTest.php	chữ đem đi đọc: bỏ phần trong ngoặc, "/" đọc thành dấu phẩy, gộp khoảng trắng with data set "dataset "hai mạo từ""
 dat	pest	-	tests/Feature/AmThanhTest.php	chữ đem đi đọc: bỏ phần trong ngoặc, "/" đọc thành dấu phẩy, gộp khoảng trắng with data set "dataset "hai cách viết""
 dat	pest	-	tests/Feature/AmThanhTest.php	chữ đem đi đọc: bỏ phần trong ngoặc, "/" đọc thành dấu phẩy, gộp khoảng trắng with data set "dataset "khoảng trắng thừa""
-hong	pest	-	tests/Feature/AmThanhTest.php	danh sách cần tạo: mọi thẻ hệ thống đang hiện, mỗi chữ một lần; bỏ thẻ nháp, thẻ riêng, chữ đã có file
+dat	pest	-	tests/Feature/AmThanhTest.php	danh sách cần tạo: mọi thẻ hệ thống đang hiện, mỗi chữ một lần; bỏ thẻ nháp, thẻ riêng, chữ đã có file
 dat	pest	-	tests/Feature/AmThanhTest.php	ghi file vào media_assets: chạy lại không nhân đôi; dòng sai thì bỏ, báo lỗi, dòng đúng vẫn ghi
 dat	pest	-	tests/Feature/AmThanhTest.php	API: thẻ có file thì kèm địa chỉ audio, chưa có thì null; đổi AUDIO_URL thì đổi địa chỉ
 dat	pest	-	tests/Feature/AnhNgayApiTest.php	chưa đăng nhập: 401; kho rỗng: data null
@@ -873,7 +873,7 @@ dat	pest	-	tests/Feature/BaoLoiQuanTriTest.php	mục đã bị xoá vẫn mở �
 dat	pest	-	tests/Feature/BaoLoiQuanTriTest.php	nút mở mục dẫn tới trang sửa đúng chỗ: câu ví dụ mở thẻ của nó, câu bài tập mở bộ bài của nó
 dat	pest	-	tests/Feature/BaoLoiTest.php	gửi được ở cả 5 loại, gắn đúng mục, trạng thái đang mở
 dat	pest	-	tests/Feature/BaoLoiTest.php	lý do Khác cần mô tả; lý do khác thì mô tả không bắt buộc
-hong	pest	-	tests/Feature/BaoLoiTest.php	mục không có, thẻ riêng của người khác, câu bài tập nháp, bài nháp: 404
+dat	pest	-	tests/Feature/BaoLoiTest.php	mục không có, thẻ riêng của người khác, câu bài tập nháp, bài nháp: 404
 dat	pest	-	tests/Feature/BaoLoiTest.php	loại lạ, lý do lạ, mô tả 1.001 ký tự, mã không phải số: 422 with data set "dataset "loại lạ""
 dat	pest	-	tests/Feature/BaoLoiTest.php	loại lạ, lý do lạ, mô tả 1.001 ký tự, mã không phải số: 422 with data set "dataset "lý do lạ""
 dat	pest	-	tests/Feature/BaoLoiTest.php	loại lạ, lý do lạ, mô tả 1.001 ký tự, mã không phải số: 422 with data set "dataset "dài quá""
@@ -948,7 +948,7 @@ dat	pest	-	tests/Feature/CauSaiTest.php	trả lời đúng hai lần liền thì
 dat	pest	-	tests/Feature/CauSaiTest.php	phân trang 20 câu, trang quá số trang thì về trang cuối
 dat	pest	-	tests/Feature/CauSaiTest.php	giao diện tiếng Anh: giải thích có bản dịch máy thì có cờ mt; chưa dịch thì vi
 dat	pest	-	tests/Feature/CauSaiTest.php	lỗi: câu chưa làm 404, thiếu dismissed 422, khách xem thử 403
-hong	pest	-	tests/Feature/CheDoHocTest.php	Quiz: mỗi thẻ có 6 đáp án nhiễu; cùng loại từ, cùng chủ đề đứng trước; không trùng thẻ, mặt trước hay nghĩa
+dat	pest	-	tests/Feature/CheDoHocTest.php	Quiz: mỗi thẻ có 6 đáp án nhiễu; cùng loại từ, cùng chủ đề đứng trước; không trùng thẻ, mặt trước hay nghĩa
 dat	pest	-	tests/Feature/CheDoHocTest.php	chỉ Quiz, Ghép cặp, Hỗn hợp kèm đáp án nhiễu with data set "dataset "Flashcard""
 dat	pest	-	tests/Feature/CheDoHocTest.php	chỉ Quiz, Ghép cặp, Hỗn hợp kèm đáp án nhiễu with data set "dataset "Quiz""
 dat	pest	-	tests/Feature/CheDoHocTest.php	chỉ Quiz, Ghép cặp, Hỗn hợp kèm đáp án nhiễu with data set "dataset "Listening""
@@ -1233,6 +1233,7 @@ dat	pest	-	tests/Feature/DocTheoApiTest.php	Azure giả: mọi từ đúng thì 
 dat	pest	-	tests/Feature/DocTheoApiTest.php	Azure: đúng một nửa chưa đạt; im lặng không tính lượt tiến độ
 dat	pest	-	tests/Feature/DocTheoApiTest.php	trình duyệt: so theo thứ tự, hơn một nửa mới đạt; rỗng không tính
 dat	pest	-	tests/Feature/DocTheoApiTest.php	lỗi: câu nháp 404, hai mục cùng lúc 422, sai chế độ 409, thẻ không có pass
+dat	pest	-	tests/Feature/DocTheoApiTest.php	tự đánh dấu câu đã đạt: ghi, bỏ dấu, không đổi phần trăm máy chấm; sai dạng 422, câu nháp 404, nhóm khoá 403, khách không ghi
 dat	pest	-	tests/Feature/DocTheoApiTest.php	gói Free: nhóm cấp B1 khoá (locked, 403 khi mở và khi chấm), A1 mở; khách xem được nhưng không ghi tiến độ
 dat	pest	-	tests/Feature/DoiSoatTest.php	off: không gọi mạng, báo đang tắt; không có token: không gọi mạng, báo thiếu token
 dat	pest	-	tests/Feature/DoiSoatTest.php	report: thêm dòng thieu_webhook có mã đơn, không đụng đơn; chạy lại không thêm lần hai; gửi đúng token và khoảng giờ
@@ -1350,7 +1351,7 @@ dat	pest	-	tests/Feature/HocApiTest.php	chấm một lô: tiến độ theo lu�
 dat	pest	-	tests/Feature/HocApiTest.php	mục 4: gửi một lô hai lần (và trùng ngay trong lô) thì ghi một lần, xu cộng một lần
 dat	pest	-	tests/Feature/HocApiTest.php	mục 6: hai máy chấm cùng thẻ, lô tới lệch thứ tự: kết quả theo giờ chấm, như nhau dù lô nào tới trước
 dat	pest	-	tests/Feature/HocApiTest.php	mục 7: chấm 20 thẻ trong 2 giây thì tiến độ vẫn ghi, xu không cộng, nhật ký ghi lý do; chấm thong thả thì có xu
-hong	pest	-	tests/Feature/HocApiTest.php	mục 8: phiên của người khác thì 404 và không ghi gì; thẻ riêng của người khác thì bỏ lượt; số liệu tách theo người
+dat	pest	-	tests/Feature/HocApiTest.php	mục 8: phiên của người khác thì 404 và không ghi gì; thẻ riêng của người khác thì bỏ lượt; số liệu tách theo người
 dat	pest	-	tests/Feature/HocApiTest.php	dữ liệu sai thì 422 đúng ô, không ghi gì with data set "dataset "mã lượt viết thường""
 dat	pest	-	tests/Feature/HocApiTest.php	dữ liệu sai thì 422 đúng ô, không ghi gì with data set "dataset "mã lượt có chữ I""
 dat	pest	-	tests/Feature/HocApiTest.php	dữ liệu sai thì 422 đúng ô, không ghi gì with data set "dataset "chấm 4""
@@ -1383,7 +1384,7 @@ dat	pest	-	tests/Feature/HocBaiTheTuTest.php	thẻ riêng của người khác c
 dat	pest	-	tests/Feature/HocBaiTheTuTest.php	phần không có chủ đề, chưa nhập từ vựng: rỗng; phần lạ 404; chưa đăng nhập 401
 dat	pest	-	tests/Feature/HocBaiTheTuTest.php	chương khoá với gói Free: 403
 dat	pest	-	tests/Feature/HocCacTuTest.php	hai thẻ, một đã học (chưa tới hạn) một chưa: 1 ôn 1 mới, giữ thứ tự, phiên không có chủ đề, chủ đề đang học không đổi
-hong	pest	-	tests/Feature/HocCacTuTest.php	thẻ nháp, thẻ riêng của người khác, mã không có: bị bỏ, không lỗi
+dat	pest	-	tests/Feature/HocCacTuTest.php	thẻ nháp, thẻ riêng của người khác, mã không có: bị bỏ, không lỗi
 dat	pest	-	tests/Feature/HocCacTuTest.php	13 mã, mã trùng, đi cùng chủ đề hay chỉ ôn: 422; 12 mã được (đợt 5c)
 dat	pest	-	tests/Feature/HocCacTuTest.php	theo gói: chế độ ngoài gói 403 can_goi; thẻ ở chủ đề khoá bị bỏ
 dat	pest	-	tests/Feature/HocOfflineTest.php	service worker ở /sw.js: không cần đăng nhập, không lưu đệm, phiên bản theo bản build
@@ -1988,7 +1989,7 @@ dat	pest	-	tests/Feature/PhatAmApiTest.php	quá 15 giây, không phải WAV, qu�
 dat	pest	-	tests/Feature/PhatAmApiTest.php	số giây tối đa đổi trong cài đặt thì đổi theo
 dat	pest	-	tests/Feature/PhatAmApiTest.php	bộ chấm lỗi: 503, không trừ lượt, lưu dòng error
 dat	pest	-	tests/Feature/PhatAmApiTest.php	hết lượt: 429 kèm reset_at, bộ chấm không bị gọi, nhật ký quota
-hong	pest	-	tests/Feature/PhatAmApiTest.php	thẻ riêng của người khác, câu ví dụ không có: 404, không gọi bộ chấm
+dat	pest	-	tests/Feature/PhatAmApiTest.php	thẻ riêng của người khác, câu ví dụ không có: 404, không gọi bộ chấm
 dat	pest	-	tests/Feature/PhatAmApiTest.php	có cả hai mã, thiếu cả hai, thiếu audio: 422 with data set "dataset "cả hai""
 dat	pest	-	tests/Feature/PhatAmApiTest.php	có cả hai mã, thiếu cả hai, thiếu audio: 422 with data set "dataset "thiếu cả hai""
 dat	pest	-	tests/Feature/PhatAmApiTest.php	có cả hai mã, thiếu cả hai, thiếu audio: 422 with data set "dataset "thiếu audio""
