@@ -1759,6 +1759,7 @@ dat	pest	-	tests/Feature/NhapChayThuTest.php	ánh xạ thẻ: mạo từ, giốn
 dat	pest	-	tests/Feature/NhapChayThuTest.php	ánh xạ bài, câu, động từ: khối, chỗ trống ____, sắp xếp có mảnh câu, câu dịch thành điền từ, bảng chia Präsens
 dat	pest	-	tests/Feature/NhapChayThuTest.php	bài tập trỏ bài ngữ pháp có sẵn (@slug): không có thì missing_ref; mọi câu cùng một bài thì bộ gắn với bài đó
 dat	pest	-	tests/Feature/NhapDeThiTest.php	mọi file đề trong kho đều đạt phép kiểm; A1 đủ 15 câu nghe, 15 câu đọc, 60 điểm
+dat	pest	-	tests/Feature/NhapDeThiTest.php	năm đề A1: cùng cấu trúc, mã khác nhau, câu đúng sai không dồn một phía, không câu nào lặp giữa các đề
 dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "chứng minh""
 dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "trùng""
 dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "điểm""
