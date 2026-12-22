@@ -111,3 +111,10 @@ it('--chi chỉ chạy một gói; gói lạ mã 2; --ban-nhap ghi bài đọc �
         ->and(DB::table('reading_texts')->whereNotNull('code')->where('status', '!=', 'draft')->count())->toBe(0)
         ->and(DB::table('course_chapters')->count())->toBe(0);
 });
+
+it('--chi=nghe chạy được sau khi đã có khoá học (gói không có thư mục con)', function () {
+    test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => gocLw(), '--chi' => 'khoa-hoc', '--ghi' => true])->assertExitCode(0);
+    test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => gocLw(), '--chi' => 'nghe', '--ghi' => true])->assertExitCode(0);
+
+    expect(DB::table('listening_clips')->whereNotNull('code')->count())->toBeGreaterThan(0);
+});
