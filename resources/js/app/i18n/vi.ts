@@ -1195,6 +1195,7 @@ export const vi = {
         luotKhongKq: 'Lượt {n} · {x}% · {ngay}',
         chungChi: 'Chứng chỉ',
         nopPhan: 'Nộp phần này',
+        cachLam: 'Bấm là đồng hồ {n} phút bắt đầu chạy. Sau đó mở từng phần để làm, phần nào trước cũng được.',
         canAi: 'Phần viết tự do và phần Nói do AI chấm. Tài khoản của bạn chưa bật AI nên các phần đó sẽ được 0 điểm.',
     },
     loTrinh: {

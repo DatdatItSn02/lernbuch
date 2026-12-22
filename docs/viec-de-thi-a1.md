@@ -29,6 +29,8 @@ Opus làm 22/12. Nhánh `work/giao-dien-l`. Người dùng 22/12: chọn hướn
 - Đọc và Nghe hiểu khi mở từ đề: không chấm từng câu, không lộ đáp án; nút là "Câu tiếp", câu cuối "Nộp phần này", nộp xong mới thấy câu sai và câu chứng minh. Ngoài đề vẫn chấm từng câu như đợt 18c.
 - Bài mẫu của đề viết ẩn tới khi nộp. Đề có phần Nói mà tài khoản chưa bật AI thì báo trước các phần AI chấm được 0 điểm.
 
+- Người dùng 22/12 (22:04, ảnh chụp điện thoại): mở đề chỉ thấy danh sách phần, không thấy chỗ vào làm (nút Bắt đầu nằm sau 11 phần). Sửa: nút Bắt đầu làm (nền `nhan`, rộng hết màn trên điện thoại) và một dòng dặn cách làm nằm ngay dưới phần giới thiệu, trên danh sách phần; có kết quả rồi thì nút Làm lại đề vẫn ở sau kết quả.
+
 ## Còn lại
 
 1. ✅ Lên `main` và web thật 22/12 (bản `db9de0d`), đề đã xuất bản bằng workflow `nhap-de-thi` (`xuat-ban`; chạy lại 0 mới, 0 sửa). Nên có người giỏi tiếng Đức đọc lại.

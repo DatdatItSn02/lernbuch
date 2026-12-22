@@ -79,6 +79,10 @@ describe('Đề luyện: một đề', () => {
         expect(within(ds).getByText('Nghe')).toBeTruthy();
         expect(within(ds).getAllByText('25 điểm')).toHaveLength(4);
         expect(screen.queryByRole('timer')).toBeNull();
+        // Nút bắt đầu nằm trên danh sách phần, kèm lời dặn cách làm
+        const nut = screen.getByRole('button', { name: 'Bắt đầu làm' });
+        expect(nut.compareDocumentPosition(ds) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(screen.getByText(/đồng hồ 20 phút bắt đầu chạy/)).toBeTruthy();
 
         fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu làm' }));
         expect((await screen.findByRole('alert')).textContent).toBe('Gói của bạn làm được 1 đề luyện và bạn đã dùng hết.');
@@ -135,6 +139,9 @@ describe('Đề luyện: một đề', () => {
         fireEvent.click(within(screen.getByRole('group')).getByRole('button', { name: 'Nộp đề' }));
         const h = await screen.findByRole('heading', { name: 'Kết quả lượt 1' });
         await waitFor(() => expect(document.activeElement).toBe(h));
+        // Có kết quả rồi thì nút làm lại nằm sau kết quả, không có lời dặn bắt đầu
+        expect(h.compareDocumentPosition(screen.getByRole('button', { name: 'Làm lại đề' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(screen.queryByText(/đồng hồ .* bắt đầu chạy/)).toBeNull();
         expect(screen.getByText('Tổng: 57% (57/100)')).toBeTruthy();
         expect(screen.getByText('Chưa đạt')).toBeTruthy();
         expect(screen.getByText('Thời gian làm: 15 phút')).toBeTruthy();

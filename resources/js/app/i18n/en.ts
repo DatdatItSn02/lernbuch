@@ -1197,6 +1197,7 @@ export const en: TuDien = {
         luotKhongKq: 'Attempt {n} · {x}% · {ngay}',
         chungChi: 'Certificate',
         nopPhan: 'Submit this part',
+        cachLam: 'This starts the {n}-minute timer. Then open each part, in any order.',
         canAi: 'Free writing and speaking are marked by AI. AI is not on for your account, so those parts will score 0.',
     },
     loTrinh: {

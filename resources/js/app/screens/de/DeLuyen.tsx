@@ -17,6 +17,8 @@ const NUT_VIEN =
     'inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong px-4 font-semibold transition-colors duration-200 hover:bg-sunken disabled:opacity-60';
 const NUT_CHINH =
     'inline-flex min-h-11 items-center rounded-md bg-tim px-4 font-semibold text-on-tim transition-colors duration-200 hover:bg-tim-strong disabled:opacity-60';
+const NUT_BAT_DAU =
+    'inline-flex min-h-12 w-full items-center justify-center rounded-md bg-nhan px-6 font-bold text-on-nhan transition-colors duration-200 hover:bg-nhan-strong disabled:opacity-60 md:w-auto';
 
 /** Một đề luyện (G5 tuần 8): xem đề rồi bắt đầu; đang làm (đồng hồ, các phần, nộp đề); kết quả một lượt. */
 export function DeLuyen() {
@@ -118,6 +120,15 @@ function ManDe({ de }: { de: DeChiTiet }) {
         setLanDua((n) => n + 1);
     });
 
+    const nutBatDau = !dang && !khach && (
+        <div data-bat-dau className={`border-t border-line ${LE} py-5`}>
+            <button type="button" onClick={() => void batDau()} disabled={dangGui} className={xem ? NUT_CHINH : NUT_BAT_DAU}>
+                {xem ? t('deLuyen.lamLai') : t('deLuyen.batDau')}
+            </button>
+            {!xem && <p className="mt-2 text-label text-ink-2">{t('deLuyen.cachLam', { n: so(de.minutes) })}</p>}
+        </div>
+    );
+
     return (
         <Sheet>
             <div className={`${LE} pt-6 pb-4`}>
@@ -150,6 +161,8 @@ function ManDe({ de }: { de: DeChiTiet }) {
                 </p>
             )}
             {loi && <MoiNangCap loi={loiApi} />}
+            {/* Chưa làm: nút bắt đầu nằm ngay đầu trang, trên danh sách phần (đề A1 có 11 phần, A2 có 13: để cuối thì không ai thấy) */}
+            {!xem && nutBatDau}
             {dang ? (
                 <DangLam de={de} luot={dang} dangGui={dangGui} nop={() => void nop(dang.id)} khiHet={() => void khiHetGio(dang.id)} />
             ) : xem ? (
@@ -157,13 +170,7 @@ function ManDe({ de }: { de: DeChiTiet }) {
             ) : (
                 <ChuaLam de={de} />
             )}
-            {!dang && !khach && (
-                <div className={`border-t border-line ${LE} py-5`}>
-                    <button type="button" onClick={() => void batDau()} disabled={dangGui} className={NUT_CHINH}>
-                        {xem ? t('deLuyen.lamLai') : t('deLuyen.batDau')}
-                    </button>
-                </div>
-            )}
+            {xem && nutBatDau}
             {!dang && cacLuot.length > 0 && <CacLuot ds={cacLuot} xem={xem?.id ?? null} chon={(id) => void xemLuot(id)} />}
         </Sheet>
     );
