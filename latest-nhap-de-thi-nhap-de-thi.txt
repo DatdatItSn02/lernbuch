@@ -1,5 +1,5 @@
 workflow: nhap-de-thi  job: nhap-de-thi  status: success
-commit: 0d419381ba05ec6011003955712c506688e874b3  ref: main  run: 51068254411
+commit: 0d419381ba05ec6011003955712c506688e874b3  ref: main  run: 51068421522
 
 
 ----- cuối log -----
@@ -7,12 +7,12 @@ commit: 0d419381ba05ec6011003955712c506688e874b3  ref: main  run: 51068254411
 Đề: goethe-a1-01.json, goethe-a1-02.json, goethe-a1-03.json, goethe-a1-04.json, goethe-a1-05.json
 Đọc được: de 5 · phan 55 · cau 150
 Đã ghi và xuất bản:
-  bai_nghe: mới 12, sửa 0, giữ nguyên 3
-  cau_nghe: mới 207, sửa 0, giữ nguyên 56
-  cau_hoi_nghe: mới 60, sửa 0, giữ nguyên 15
-  bai_doc: mới 12, sửa 0, giữ nguyên 3
-  cau_hoi_doc: mới 60, sửa 0, giữ nguyên 15
-  de_viet: mới 8, sửa 0, giữ nguyên 2
-  de_noi: mới 12, sửa 0, giữ nguyên 3
-  de_luyen: mới 4, sửa 0, giữ nguyên 1
-  phan_de_luyen: mới 44, sửa 0, giữ nguyên 11
+  bai_nghe: mới 0, sửa 0, giữ nguyên 15
+  cau_nghe: mới 0, sửa 0, giữ nguyên 263
+  cau_hoi_nghe: mới 0, sửa 0, giữ nguyên 75
+  bai_doc: mới 0, sửa 0, giữ nguyên 15
+  cau_hoi_doc: mới 0, sửa 0, giữ nguyên 75
+  de_viet: mới 0, sửa 0, giữ nguyên 10
+  de_noi: mới 0, sửa 0, giữ nguyên 15
+  de_luyen: mới 0, sửa 0, giữ nguyên 5
+  phan_de_luyen: mới 0, sửa 0, giữ nguyên 55
