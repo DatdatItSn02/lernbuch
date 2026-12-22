@@ -1758,6 +1758,19 @@ dat	pest	-	tests/Feature/NhapChayThuTest.php	lỗi của chạy thử: ba tầng
 dat	pest	-	tests/Feature/NhapChayThuTest.php	ánh xạ thẻ: mạo từ, giống (pl → p), số nhiều, dạng chia, nghĩa, câu ví dụ, dạng để tra, phần thêm
 dat	pest	-	tests/Feature/NhapChayThuTest.php	ánh xạ bài, câu, động từ: khối, chỗ trống ____, sắp xếp có mảnh câu, câu dịch thành điền từ, bảng chia Präsens
 dat	pest	-	tests/Feature/NhapChayThuTest.php	bài tập trỏ bài ngữ pháp có sẵn (@slug): không có thì missing_ref; mọi câu cùng một bài thì bộ gắn với bài đó
+dat	pest	-	tests/Feature/NhapDeThiTest.php	mọi file đề trong kho đều đạt phép kiểm; A1 đủ 15 câu nghe, 15 câu đọc, 60 điểm
+dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "chứng minh""
+dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "trùng""
+dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "điểm""
+dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "người nói""
+dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "biểu mẫu""
+dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "kỹ năng""
+dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "rỗng""
+dat	pest	-	tests/Feature/NhapDeThiTest.php	chạy thử không ghi gì; file hỏng hay mã lạ thì báo lỗi, không ghi
+dat	pest	-	tests/Feature/NhapDeThiTest.php	ghi nháp thì người học chưa thấy; xuất bản thì thấy đề, đủ 11 phần; chạy lại không đổi gì
+dat	pest	-	tests/Feature/NhapDeThiTest.php	nội dung của đề không hiện ở thư viện Đọc, Nghe, Viết, Nói
+dat	pest	-	tests/Feature/NhapDeThiTest.php	làm đề: đúng hết Nghe, Đọc, biểu mẫu được 35 điểm thô, quy đổi 58, chưa đạt
+dat	pest	-	tests/Feature/NhapDeThiTest.php	sửa file rồi nhập lại: cập nhật tại chỗ, câu bớt đi được cất, mã phần của đề giữ nguyên
 dat	pest	-	tests/Feature/NhapDuyetCongTest.php	thiếu một trong ba mục kiểm: lỗi, trạng thái không đổi with data set "('ngon_ngu')"
 dat	pest	-	tests/Feature/NhapDuyetCongTest.php	thiếu một trong ba mục kiểm: lỗi, trạng thái không đổi with data set "('su_pham')"
 dat	pest	-	tests/Feature/NhapDuyetCongTest.php	thiếu một trong ba mục kiểm: lỗi, trạng thái không đổi with data set "('giay_phep')"
