@@ -1,0 +1,105 @@
+# Nhận xét khi đọc từng chương (chặng 2). Mỗi dòng: mã | an, sua, chuyen, luuy | lý do | đề xuất
+# Đề xuất: q=đề mới; a=đáp án mới; a+=đáp án đúng thêm; prompt=lời dặn mới; body=sửa trong khối (cũ => mới)
+K01.S01.B04.Ü1.06 | sua | "einen Freund verlassen" nghĩa là bỏ, chia tay người yêu; ở đây muốn nói tạm biệt bạn | q=Sie gehen nach Hause. Ihr Freund bleibt da (informal). Sie sagen:
+K01.S01.B04.Ü5.02 | sua | bài mẫu ghi Sofia Costa, trùng tên nhân vật Sofia (Ý) nhưng quê khác (Bồ Đào Nha): gây lẫn | a=Ich heiße Ana Costa.
+K01.S03.B04.Ü14.02 | sua | như trên | a=Ana
+K01.S03.B04.Ü14.05 | sua | như trên | a=ana.costa@example.org
+K01.S06.B04.S4.01 | sua | như trên | a=Ich heiße Ana Costa.
+K01.S03.B04.Ü12.04 | sua | đáp án có chữ trong ngoặc, gõ đúng vẫn bị coi là lệch | a=kah – öh – ell – enn; a+=kah – oh-Umlaut – ell – enn
+K01.S04.B00.Ü16 | sua | lời dặn hỏi cách đọc "ch" nhưng câu 3 hỏi tsch, câu 4 hỏi sp | prompt=Wie spricht man das? — How do you pronounce it?
+K01.S07.B00.T1.06 | sua | "Sie ___ Italienisch" có thể là cô ấy, họ hay Ngài: sprechen cũng đúng mà bị chấm sai | q=Sofia ___ Italienisch. (sprechen)
+K01.S07.B00.T3.02 | sua | "In Leipzig wohne ich" cũng đúng | a+=In Leipzig wohne ich.
+K02.S01.B04.Ü2 | sua | lời dặn "Welche Zahl hören Sie?" nhưng không có âm thanh | prompt=Welche Zahl ist das? — Which number is it?
+K02.S03.B04.Ü12 | sua | đáp án câu 3 là "im" mà lời dặn chỉ cho als, bei, in | prompt=Ergänzen Sie *als, bei, in* oder *im*. — Complete with *als*, *bei*, *in* or *im*.
+K02.S03.B04.Ü12.02 | sua | "in einer Firma" cũng đúng | a+=in
+K02.S03.B04.Ü12.05 | sua | "an einer Schule" cũng đúng | a+=an
+K02.S06.B04.S5.01 | sua | Sofia Costa trùng tên nhân vật | a=Ich heiße Ana Costa und bin 24 Jahre alt. Ich komme aus Portugal und wohne jetzt in Bonn.
+K02.S06.B04.S5.03 | sua | "einen älteren Bruder" vượt cấp (đuôi tính từ học ở A2) | a=Ich bin ledig und habe einen Bruder.
+K02.S07.B00.T3.02 | sua | "In Bologna wohnen meine Eltern" cũng đúng | a+=In Bologna wohnen meine Eltern.
+K03.S03.B04.Ü15.02 | an | không phải câu hỏi: chỉ là dòng gợi ý cho câu trước | 
+K03.S07.B00.T1.06 | sua | không nói phải viết bằng chữ | q=Der Rucksack kostet ___. (24,50 €, in Worten)
+K03.S07.B00.T4.01 | sua | đề tự lộ đáp án ("Der Artikel von die Handtasche ist der") | q=*Handtasche* hat den Artikel *der*.
+K04.S01.B04.Ü4.01 | sua | "ein Liter Wasser" cũng đúng | q=___ Wasser (0,5 l)
+K04.S01.B04.Ü4.04 | sua | "eine Flasche Milch" cũng đúng | q=___ Milch (1,0 l)
+K04.S01.B04.Ü4.05 | sua | "ein Kilo Tomaten" cũng đúng | q=___ Tomaten (2 × 400 g)
+K04.S01.B04.Ü5.01 | sua | thiếu cách viết đúng khác | a+=einhundertfünfundzwanzig
+K04.S01.B04.Ü5.03 | sua | thiếu cách viết đúng khác | a+=eintausend
+K04.S02.B04.Ü8.05 | sua | "Sie" có thể là số nhiều: essen cũng đúng | q=Sofia ___ viel Obst. (essen)
+K04.S02.B04.Ü12.01 | sua | câu đúng nghe không tự nhiên ("gern den Kuchen") | o.c=Ich esse gern Kuchen.
+K04.S03.B04.Ü13 | sua | giá 3,50 € mà khách đưa 12 €, lại nói "hier sind" như trả đủ | o.a=Danke, hier sind 3,50 Euro.
+K04.S04.B00.Ü17.05 | sua | gõ ä thường bị chấm sai | a+=ä
+K05.S07.B00.T2.01 | sua | ĐÁP ÁN SAI: 7:30 là "halb acht", bài ghi đáp án là "halb sieben" | a=a
+K05.S02.B04.Ü8.05 | sua | "Sie" có thể là số nhiều: sehen cũng đúng | q=Yuki ___ abends fern. (fernsehen)
+K05.S06.B03.S3.01 | sua | bài mẫu dùng "fange ich an zu arbeiten" (zu + nguyên mẫu, chưa học) | a=Ich stehe um sechs Uhr auf und frühstücke. Um acht Uhr beginnt meine Arbeit. Um zwölf Uhr esse ich zu Mittag. Am Nachmittag lerne ich Deutsch. Abends koche ich oft. Um elf Uhr gehe ich ins Bett.
+K06.S01.B04.Ü4.03 | sua | "Sie" có thể là số nhiều: machen cũng đúng | q=Linh ___ Sport im Park.
+K06.S01.B04.Ü5.05 | sua | thiếu đáp án đúng khác | a+=Wir können nicht am Samstag kommen.
+K06.S02.B04.Ü10.03 | sua | thiếu cách nói gọn, tự nhiên hơn | a+=Wir gehen ins Kino oder in den Park.
+K06.S03.B04.Ü16.02 | sua | thiếu đáp án đúng khác | a+=Kann ich hier sitzen?
+K06.S03.B04.Ü16.04 | sua | thiếu đáp án đúng khác | a+=Kann ich Fotos machen?
+K06.S07.B00.T3.03 | sua | thiếu đáp án đúng khác | a+=Kann ich hier sitzen?
+K07.S01.B04.Ü2.01 | sua | lời dặn cho cả keinen, nên keinen cũng đúng | a+=keinen
+K07.S01.B04.Ü2.02 | sua | như trên | a+=keine
+K07.S01.B04.Ü2.05 | sua | như trên | a+=kein
+K07.S01.B04.Ü2.06 | sua | như trên | a+=keine
+K07.S07.B00.T1.01 | sua | như trên | a+=keinen
+K07.S01.B04.Ü4.01 | sua | "sehr teuer" cũng hợp lý | q=Die Wohnung kostet 1.500 Euro. Das kann ich nicht bezahlen. Sie ist ___ teuer.
+K07.S01.B04.Ü4.05 | sua | "sehr laut" cũng đúng | a+=sehr
+K07.S01.B04.Ü5.02 | sua | đề "2. Stock" không cho biết phải viết cả "im" | q=im 2. Stock
+K07.S01.B04.Ü5.03 | sua | như trên | q=im 3. Stock
+K07.S01.B04.Ü5.04 | sua | như trên | q=im 1. Stock
+K08.S01.B04.Ü5.01 | sua | trật tự khác cũng đúng | a+=Die Bank ist dem Bahnhof gegenüber.
+K08.S01.B04.Ü5.02 | sua | trật tự khác cũng đúng | a+=Es gibt hier eine Apotheke in der Nähe.
+K08.S02.B04.Ü9 | sua | đáp án câu 6 là "ins" mà lời dặn chỉ cho "in" | prompt=Ergänzen Sie *zum, zur, nach, ins, aus* oder *mit*. — Complete with the right preposition.
+K08.S02.B04.Ü11 | sua | lời dặn ghi 1–5 nhưng chỉ có bốn bước | prompt: đổi (1–5) thành (1–4), đánh lại chữ a, b, c, d (đang nhảy qua c)
+K08.S07.B00.T2.04 | sua | câu hỏi vô nghĩa: hỏi câu tiếng Đức "bằng tiếng Đức là gì", đáp án chép lại đề | q=Sie möchten wissen: 20 Minuten oder zwei Stunden? Was fragen Sie?
+K08.S07.B00.T1.06 | sua | thiếu đáp án đúng khác | a+=gegenüber vom
+K09.S02.B04.Ü13.01 | sua | bài mẫu dùng "am billigsten" khi chỉ có hai món | a=Die Jacke ist billiger als der Mantel. Der Mantel ist teurer als die Jacke. Die Jacke ist nicht so teuer wie der Mantel.
+K09.S03.B04.Ü14.05 | sua | câu gượng ("Er schläft nicht gegen 12 Uhr") | q=Er kommt ___ 12 Uhr. (around 12)
+K09.S07.B00.T3.03 | sua | đề không nói phải dùng "mein" | a+=Der Bruder ist älter als die Schwester.
+K10.S01.B04.Ü3.03 | sua | thiếu đáp án đúng khác | a+=Die Zähne tun mir weh.
+K10.S02.B03 | sua | ghi sollen là động từ khuyết thiếu "thứ tư", thật ra là thứ năm (sau können, wollen, müssen, dürfen); lặp lại ở S00 | fourth => fifth
+K10.S02.B04.Ü7.01 | sua | "Sie" có thể là "cô ấy": soll cũng đúng | a+=soll
+K10.S02.B04.Ü10 | sua | bốn câu cùng một đáp án "seit", lời dặn lại đòi điền đuôi | để sẵn "seit", bỏ trống đuôi: drei Tag___ (en) · ein___ Woche (er) · ein___ Monat (em) · ein___ Jahr (em)
+K10.S03.B04.Ü13.04 | sua | câu gượng ("nicht ohne Rezept kommen") | q=Das Medikament bekommen Sie nicht ___ Rezept.
+K10.S06.B02 | luuy | cùng một phòng khám mà bài đọc và bài nghe ghi giờ chiều thứ Hai khác nhau | 
+K10.S07.B00.T1.02 | sua | "Sie" có thể là "cô ấy" | a+=soll
+K10.S07.B00.T2.03 | sua | lựa chọn dùng mệnh đề quan hệ (học ở A2) | o.a=am Geburtstag; o.b=bei einer Krankheit; o.c=zum Abschied
+K11.S01.B04.Ü2.05 | sua | gợi ý "cool" nên "kühl" cũng đúng | a+=kühl
+K11.S02.B04.Ü10.04 | sua | "Sie" có thể là số nhiều | a+=haben
+K11.S06.B03.S4.01 | sua | "in einem kleinen Hotel": đuôi tính từ tặng cách chưa học | bỏ "kleinen"
+K12.S01.B03 | sua | tiêu đề "werden with an infinitive" sai: ví dụ là danh từ nghề + werden | with an infinitive => with a job name
+K12.S01.B04.Ü2.02 | sua | "in einer Firma" cũng đúng | a+=in
+K12.S03.B04.Ü20.04 | sua | "mit meinen Eltern" cũng đúng | a+=mit
+K12.S03.B04.Ü22.01 | sua | bài mẫu ghi Linh 28 tuổi, làm y tá; các chương khác Linh 24 tuổi, đi học | đổi thành 24 Jahre alt và Studentin (hoặc dùng tên khác)
+K12.S03.B04.Ü23.01 | sua | "Amir Haddad" trùng hồ sơ của Omar Haddad | a=Ich heiße Omar Haddad.
+K12.S06.B03.S3 | sua | Mateus là Informatiker ở mọi chương khác, ở đây lại là Mechaniker; câu .06 đổi theo | Mechaniker => Informatiker
+K13.S01.B04.Ü2.08 | sua | lời dặn hỏi Partizip II mà đáp án là "ist passiert" | q=Was ist ___? (passieren) ; a=passiert
+K13.S01.B04.Ü3.07 | sua | "Sie" có thể là số nhiều: sind cũng đúng | a+=sind
+K13.S01.B04.Ü6 | sua | năm câu cùng một đáp án "von" | để sẵn "von", bỏ trống đuôi tặng cách: von mein___ Bruder (em) · von d___ Wohnung (er) · von mein___ Schwester (er) · von d___ Nachbarn (en) · von unser___ Lehrerin (er)
+K13.S03.B04.Ü15 | sua | trúng số hợp cả "Wirklich?" lẫn "Das ist ja toll!" | thêm vào lời dặn: mỗi phản ứng dùng một lần
+K14.S01.B03 | sua | ví dụ sai: "in den Zimmern" có thêm -n, lại nêu là không thêm | in den Zimmern => in den Betten
+K14.S02.B04.Ü9.03 | sua | "dort" cũng đúng | a+=dort
+K14.S02.B04.Ü9.04 | sua | "dorthin" cũng đúng | a+=dorthin
+K14.S02.B04.Ü9.06 | sua | "dahin" cũng đúng | a+=dahin
+K14.S02.B04.Ü13.02 | sua | trật tự khác cũng đúng | a+=Stell bitte den Karton hierhin.
+K14.S03.B04.Ü18.02 | sua | thiếu đáp án đúng khác | a+=Könnten Sie bitte die Musik leiser machen?
+K14.S03.B04.Ü18.03 | sua | thiếu đáp án đúng khác | a+=Könntest du mir bitte helfen?
+K14.S03.B04.Ü18.05 | sua | thiếu đáp án đúng khác | a+=Könnten Sie mich bitte anrufen?
+K14.S07.B00.T1.03 | sua | "dorthin" cũng đúng | a+=dorthin
+K12.S06.B00 | luuy | lương 14 €/giờ sẽ thấp hơn mức tối thiểu từ 2027 | 14 Euro => 16 Euro (sửa cả S1.03)
+K15.S01.B04.Ü2.01 | sua | đáp án chép y từ trong ngoặc | q=Ich möchte zwei ___ Wasser. (Flasche) ; a=Flaschen
+K15.S02.B02 | sua | "sie" thay cho der Blumenstrauß phải là "ihn" | Ich stelle sie => Ich stelle ihn
+K15.S02.B04.Ü14.02 | sua | trật tự khác cũng đúng | a+=Man sagt „Guten Appetit" vor dem Essen. ; a+=Vor dem Essen sagt man „Guten Appetit".
+K15.S03.B04.Ü21.03 | sua | thiếu dạng đúng khác | a+=Misch den Teig.
+K15.S06.B04.S5.04 | sua | bài mẫu của Linh nói người Việt ăn bằng thìa và nĩa | Löffel und Gabel => Stäbchen
+K15.S07.B00.T1.01 | sua | đáp án chép y từ trong ngoặc | q=Ich hätte gern zwei ___ Tee. (Tasse) ; a=Tassen
+K15.S07.B00.T2.02 | sua | CÂU HỎI HỎNG: "Wie viel ... du Zucker?" không thành câu | q=Wie ___ Zucker nimmst du?
+K15.S07.B00.T3.02 | sua | thiếu dạng đúng khác | a+=Koche die Nudeln.
+K15.S07.B00.T3.04 | sua | ĐÁP ÁN SAI: Brötchen giống trung nên phải là "keins", bài ghi "keiner" | q=Es ist kein Brötchen mehr da. (mit *keins*) ; a=Es ist keins mehr da.
+K16.S01.B03 | sua | "450-€-Basis" và "12 €/Std." đã lỗi thời | 450-€-Basis => Minijob ; 12 €/Std. => 16 €/Std.
+K16.S01.B03 | sua | giải thích sai: sau câu wenn, động từ chính đứng vị trí 2 (cả câu wenn là vị trí 1), không phải vị trí 1; S02.B03 lặp lại | (position 1) => (position 2: the wenn-clause is position 1)
+K16.S03.B04.Ü16 | sua | lời dặn chỉ cho solltest, könntest, würde mà đáp án câu 4, 5 là Sollen, solltet; câu 4 "Wollen" cũng đúng | thêm *sollen* vào lời dặn; .04 a+=Wollen
+K16.S04 | sua | PHÁT ÂM SAI: ghi trọng âm "BEwerbungsgespräch"; đúng là BeWERbungsgespräch (Ü22.02 cùng trang cũng ghi vậy) | BEwerbungsgespräch => beWERbungsgespräch
+K16.S06.B00 | sua | bài đọc ghi Kofi 19 tuổi; các chương khác Kofi 31 tuổi, có vợ con | 19-jährige => 31-jährige (cả ô từ mới)
+K16.S07.B00.T1.05 | sua | "Wollen" cũng đúng | a+=Wollen
+K16.S07.B00.T4.02 | sua | ĐÁP ÁN SAI theo ngữ pháp: động từ ở vị trí 2 | q=Bei „Wenn …, …" steht das Verb im Hauptsatz direkt nach dem Komma.
