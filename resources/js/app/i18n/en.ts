@@ -1196,6 +1196,8 @@ export const en: TuDien = {
         luyenTapThoi: 'Practice result, not an official exam score.',
         luotKhongKq: 'Attempt {n} · {x}% · {ngay}',
         chungChi: 'Certificate',
+        nopPhan: 'Submit this part',
+        canAi: 'Free writing and speaking are marked by AI. AI is not on for your account, so those parts will score 0.',
     },
     loTrinh: {
         tieuDe: 'Learning path',

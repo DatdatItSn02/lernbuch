@@ -182,6 +182,8 @@ describe('Bài viết: một đề', () => {
         renderAppCoTaiKhoan('/viet/5?de=3&luot=40&phan=9');
         const ta = await o();
         expect(screen.getByText(/Bạn đang làm một đề luyện/)).toBeTruthy();
+        // Đợt 20: đang thi thì chưa có bài mẫu
+        expect(screen.queryByText(/bài mẫu/i)).toBeNull();
         fireEvent.change(ta, { target: { value: 'Liebe Lena ich habe gegangen.' } });
         fireEvent.keyDown(ta, { key: 'Enter', ctrlKey: true });
         expect(await screen.findByText('Đã ghi kết quả phần này vào đề.')).toBeTruthy();

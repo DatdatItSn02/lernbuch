@@ -1194,6 +1194,8 @@ export const vi = {
         luyenTapThoi: 'Kết quả luyện tập, không phải điểm thi chính thức.',
         luotKhongKq: 'Lượt {n} · {x}% · {ngay}',
         chungChi: 'Chứng chỉ',
+        nopPhan: 'Nộp phần này',
+        canAi: 'Phần viết tự do và phần Nói do AI chấm. Tài khoản của bạn chưa bật AI nên các phần đó sẽ được 0 điểm.',
     },
     loTrinh: {
         tieuDe: 'Lộ trình học',

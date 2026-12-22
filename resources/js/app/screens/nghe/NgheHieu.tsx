@@ -97,6 +97,7 @@ function Hieu({ bai }: { bai: BaiNgheChiTiet }) {
                     cauHoi={cauHoi}
                     lanTruoc={null}
                     moSan
+                    thi={de !== null}
                     kiem={(tl) => apiNghe.kiemCau(bai.id, tl)}
                     nop={async (answers) => (await apiNghe.traLoi(bai.id, answers, thanDe(de))).data}
                     khiGo={() => setDaGo(true)}

@@ -177,6 +177,7 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
                     khiXemDanChung={xemDanChung}
                     khiLamLai={() => setSang(null)}
                     lanTruoc={bai.quiz}
+                    thi={de !== null}
                     kiem={(tl) => apiDoc.kiemCau(bai.id, tl)}
                     nop={async (answers) => (await apiDoc.traLoi(bai.id, answers, thanDe(de))).data}
                     khiGo={() => setDaGo(true)}

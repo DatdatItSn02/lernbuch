@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import { chupDu, dangNhap, emailHoc } from './phien';
-import { cham, chonDap, moCauHoi, sangCau } from './tungCau';
+import { chonDap, moCauHoi } from './tungCau';
 
 // G5 tuần 8, mục tự kiểm 13 trên trình duyệt thật, hai cỡ màn hình, tài khoản 32 (AI dùng được ngay, gói Premium; NguoiHocThuSeeder
 // xoá lượt làm đề, bài viết, lượt nói, tiến độ đọc mỗi lần chạy; đề mẫu "Übungstest A1" ở NoiDungThuSeeder::deLuyenMau). Micro giả
@@ -39,11 +39,11 @@ async function kiem(page: Page, info: TestInfo, ten: string) {
     await chupDu(page, info, `g5-tuan8-${ten}`);
 }
 
-async function chon(page: Page, cau: string, dap: string, dung = true) {
+/** Đợt 20: trong đề không chấm từng câu; câu cuối là nút Nộp phần này. */
+async function chon(page: Page, cau: string, dap: string) {
     await expect(page.getByRole('heading', { name: cau })).toBeVisible();
     await chonDap(page, dap);
-    await cham(page, dung);
-    await sangCau(page);
+    await page.getByRole('button', { name: /^(Câu tiếp|Nộp phần này)$/ }).click();
 }
 
 async function veDe(page: Page, diem: string, soPhanDaNop: number) {
@@ -81,7 +81,7 @@ test('Bài tập → Đề luyện → làm bốn phần ở các màn đã có 
     await moCauHoi(page);
     await chon(page, 'Worum geht es im Text?', 'Anna kauft im Supermarkt ein.');
     await chon(page, 'Was findet Anna nicht?', 'die Milch');
-    await chon(page, 'Wie bezahlt Anna?', 'bar', false);
+    await chon(page, 'Wie bezahlt Anna?', 'bar');
     await veDe(page, '17/25', 1);
 
     // Nghe hiểu: hai câu đúng

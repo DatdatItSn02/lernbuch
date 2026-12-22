@@ -185,7 +185,7 @@ function VietDe({ de }: { de: DeVietChiTiet }) {
                                 ))}
                             </ul>
                         </details>
-                        {de.sample && (
+                        {de.sample && (thamDe === null || ghi !== null) && (
                             <details className="mt-1">
                                 <summary className="lb-gap inline-flex min-h-11 cursor-pointer items-center font-semibold">{t('baiViet.baiMau')}</summary>
                                 <p lang="de" className="mt-1 max-w-prose whitespace-pre-line">

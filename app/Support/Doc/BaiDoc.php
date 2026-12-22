@@ -6,6 +6,7 @@ use App\Http\Middleware\KhachXemThu;
 use App\Models\ContentSource;
 use App\Models\ReadingQuestion;
 use App\Models\User;
+use App\Support\De\DeThi;
 use App\Support\NoiDung;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Collection;
@@ -220,7 +221,7 @@ final class BaiDoc
     /** @return list<array<string, mixed>> */
     public static function danhSach(User $user): array
     {
-        $bai = self::thuVien()->orderByRaw('level IS NULL')->orderBy('level')->orderBy('sort')->orderBy('id')
+        $bai = DeThi::boKhoiThuVien(self::thuVien())->orderByRaw('level IS NULL')->orderBy('level')->orderBy('sort')->orderBy('id')
             ->limit(self::DANH_SACH_TOI_DA)->get(['id', 'title', 'kind', 'level', 'word_count']);
         $ids = $bai->pluck('id')->all();
         $soCau = $ids === [] ? collect() : DB::table('reading_questions')->whereIn('text_id', $ids)->where('status', 'published')

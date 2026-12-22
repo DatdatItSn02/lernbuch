@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { toiMau, type Tuyen } from '../../../test/fakeApi';
 import { giaNoiDung } from '../../../test/noiDungGia';
 import { renderApp, renderAppCoTaiKhoan } from '../../../test/render';
-import { chonO, kiemTheo, lamCau, nutKiem } from '../../../test/tungCau';
+import { chonO, kiemTheo, lamCau, lamCauThi, nutKiem } from '../../../test/tungCau';
 
 const CAU = [
     { id: 11, kind: 'main', question: 'Was kauft Anna?', options: ['Brot', 'Milch', 'Äpfel'] },
@@ -52,6 +52,11 @@ const nopDuoc = (goi: { method: string; url: string; body: unknown }[]) => goi.f
 const lamHet = async () => {
     await lamCau(chonO('Brot'));
     await lamCau(chonO('das Brot'));
+};
+const lamHetThi = async () => {
+    await lamCauThi(chonO('Brot'));
+    await screen.findByRole('heading', { name: 'Was findet Anna nicht?' });
+    await lamCauThi(chonO('das Brot'));
 };
 
 describe('Bài đọc: một bài', () => {
@@ -217,8 +222,10 @@ describe('Bài đọc: một bài', () => {
         expect(await screen.findByRole('heading', { level: 1 })).toBeTruthy();
     });
 
-    it('G5 tuần 8: mở từ đề luyện thì có dải đề, lượt nộp mang tham số đề; recorded true, false đổi câu', async () => {
-        let ghi = true;
+    it.each([
+        [true, 'Đã ghi kết quả phần này vào đề.'],
+        [false, /Kết quả này không được ghi vào đề/],
+    ])('G5 tuần 8: mở từ đề luyện thì có dải đề, lượt nộp mang tham số đề; recorded %s', async (ghi, chu) => {
         const goi = giaNoiDung({
             ...KIEM,
             'GET /api/v1/doc/5': tuyenBai(),
@@ -228,14 +235,10 @@ describe('Bài đọc: một bài', () => {
         await screen.findByRole('heading', { level: 1, name: 'Im Supermarkt' });
         expect(screen.getByText(/Bạn đang làm một đề luyện/)).toBeTruthy();
         expect(screen.getByRole('link', { name: 'Quay lại đề' }).getAttribute('href')).toBe('/de-luyen/3');
-        await lamHet();
-        expect(await screen.findByText('Đã ghi kết quả phần này vào đề.')).toBeTruthy();
+        await lamHetThi();
+        expect(await screen.findByText(chu)).toBeTruthy();
         expect(nopDuoc(goi)[0]).toMatchObject({ exam_attempt: 40, exam_part: 7 });
-
-        ghi = false;
-        fireEvent.click(screen.getByRole('button', { name: 'Làm lại' }));
-        await lamHet();
-        expect((await screen.findByText(/Kết quả này không được ghi vào đề/)).getAttribute('role')).toBe('status');
+        expect(goi.some((g) => g.url.endsWith('/kiem-cau'))).toBe(false);
     });
 
     it('G5 tuần 8: không có tham số đề (hay tham số sai) thì không có dải, thân gửi đi như cũ', async () => {

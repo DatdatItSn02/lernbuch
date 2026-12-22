@@ -1,0 +1,163 @@
+<?php
+
+use App\Support\De\DeThi;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
+
+// Đợt 20 (docs/viec-de-thi-a1.md): đề thi thử tự soạn, app:nhap-de-thi.
+
+const MA_DE = 'dt-goethe-a1-01';
+
+function deThiMau(): array
+{
+    return json_decode((string) file_get_contents(database_path('data/de-thi/goethe-a1-01.json')), true);
+}
+
+/** Ghi các đề ra một thư mục tạm, trả đường dẫn. */
+function thuMucDe(array ...$de): string
+{
+    $t = sys_get_temp_dir().'/de-thi-'.uniqid();
+    mkdir($t);
+
+    foreach ($de as $i => $d) {
+        file_put_contents("{$t}/de-{$i}.json", json_encode($d, JSON_UNESCAPED_UNICODE));
+    }
+
+    return $t;
+}
+
+it('mọi file đề trong kho đều đạt phép kiểm; A1 đủ 15 câu nghe, 15 câu đọc, 60 điểm', function () {
+    foreach (glob(database_path('data/de-thi/*.json')) as $f) {
+        expect(DeThi::kiem(json_decode((string) file_get_contents($f), true)))->toBe([], basename($f));
+    }
+
+    $phan = collect(deThiMau()['phan']);
+    expect($phan->where('ky_nang', 'listen')->sum(fn ($p) => count($p['cau'])))->toBe(15)
+        ->and($phan->where('ky_nang', 'read')->sum(fn ($p) => count($p['cau'])))->toBe(15)
+        ->and($phan->sum('diem'))->toBe(60);
+});
+
+it('kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ', function (Closure $doi, string $chu) {
+    $d = deThiMau();
+    $doi($d);
+    expect(implode("\n", DeThi::kiem($d)))->toContain($chu);
+})->with([
+    'chứng minh' => [function (array &$d) { $d['phan'][0]['cau'][0]['ev'] = 'Das steht nicht im Text.'; }, 'phan/h1/cau/1: câu chứng minh'],
+    'trùng' => [function (array &$d) { $d['phan'][3]['cau'][1]['sai'] = [$d['phan'][3]['cau'][1]['a']]; }, 'phan/l1/cau/2: lựa chọn trùng'],
+    'điểm' => [function (array &$d) { $d['phan'][0]['diem'] = 7; }, 'tổng điểm các phần (61)'],
+    'người nói' => [function (array &$d) { $d['phan'][1]['loi_thoai'][0][0] = ''; }, 'phan/h2: câu 1 thiếu người nói'],
+    'biểu mẫu' => [function (array &$d) { array_pop($d['phan'][6]['o']); }, 'phan/s1: biểu mẫu'],
+    'kỹ năng' => [function (array &$d) { $d['phan'][0]['ky_nang'] = 'sing'; }, 'phan/h1: ky_nang lạ'],
+    'rỗng' => [function (array &$d) { $d = []; }, 'phan: cần 1 đến'],
+]);
+
+it('chạy thử không ghi gì; file hỏng hay mã lạ thì báo lỗi, không ghi', function () {
+    $truoc = DB::table('reading_texts')->count();
+    $this->artisan('app:nhap-de-thi')->expectsOutputToContain('chưa ghi gì')->assertExitCode(0);
+    $this->artisan('app:nhap-de-thi', ['ma' => 'khong-co', '--ghi' => true])->assertExitCode(2);
+    $this->artisan('app:nhap-de-thi', ['ma' => '../x', '--ghi' => true])->assertExitCode(2);
+
+    // Một đề hỏng thì cả lượt không ghi
+    $hong = deThiMau();
+    $hong['ma'] = 'hong-01';
+    $hong['phan'][0]['cau'] = [];
+    $this->artisan('app:nhap-de-thi', ['--thu-muc' => thuMucDe(deThiMau(), $hong), '--ghi' => true])
+        ->expectsOutputToContain('phan/h1: chưa có câu hỏi')->assertExitCode(1);
+
+    $t = thuMucDe();
+    file_put_contents("{$t}/x.json", '{hỏng');
+    $this->artisan('app:nhap-de-thi', ['--thu-muc' => $t, '--ghi' => true])->assertExitCode(1);
+
+    expect(DB::table('reading_texts')->count())->toBe($truoc)->and(DB::table('exam_sets')->where('code', MA_DE)->exists())->toBeFalse()
+        ->and(DB::table('content_sources')->where('code', DeThi::NGUON)->exists())->toBeFalse();
+});
+
+it('ghi nháp thì người học chưa thấy; xuất bản thì thấy đề, đủ 11 phần; chạy lại không đổi gì', function () {
+    $this->seed();
+    batAi();
+    $this->actingAs(nguoiHocAi());
+
+    $this->artisan('app:nhap-de-thi', ['ma' => 'goethe-a1-01', '--ghi' => true])->assertExitCode(0);
+    $id = (int) DB::table('exam_sets')->where('code', MA_DE)->value('id');
+    expect(DB::table('exam_sets')->where('id', $id)->value('status'))->toBe('draft')
+        ->and(DB::table('listening_questions')->where('status', 'published')->whereIn('clip_id', DB::table('listening_clips')->where('code', 'like', MA_DE.'%')->pluck('id'))->count())->toBe(0);
+    $this->getJson("/api/v1/de-luyen/{$id}")->assertNotFound();
+
+    $this->artisan('app:nhap-de-thi', ['--ghi' => true, '--xuat-ban' => true])->assertExitCode(0);
+    $d = $this->getJson("/api/v1/de-luyen/{$id}")->assertOk()->json('data');
+    expect(array_column($d['parts'], 'skill'))->toBe([...array_fill(0, 3, 'listen'), ...array_fill(0, 3, 'read'), 'write', 'write', 'speak', 'speak', 'speak'])
+        ->and($d['max'])->toBe(60)->and($d['minutes'])->toBe(80)->and($d['parts'][0]['title'])->toBe('Hören, Teil 1: Kurze Gespräche');
+
+    Artisan::call('app:nhap-de-thi', ['--ghi' => true, '--xuat-ban' => true]);
+    preg_match_all('/mới (\d+), sửa (\d+), giữ nguyên (\d+)/', Artisan::output(), $m);
+    expect(array_sum($m[1]))->toBe(0)->and(array_sum($m[2]))->toBe(0)->and(array_sum($m[3]))->toBeGreaterThan(50);
+
+    // Ghi nháp sau khi đã xuất bản không gỡ đề xuống
+    $this->artisan('app:nhap-de-thi', ['--ghi' => true])->assertExitCode(0);
+    $this->getJson("/api/v1/de-luyen/{$id}")->assertOk();
+});
+
+it('nội dung của đề không hiện ở thư viện Đọc, Nghe, Viết, Nói', function () {
+    $this->seed();
+    batAi();
+    $this->actingAs(nguoiHocAi());
+    $this->artisan('app:nhap-de-thi', ['--ghi' => true, '--xuat-ban' => true])->assertExitCode(0);
+
+    foreach (['doc', 'nghe', 'viet', 'noi'] as $duong) {
+        expect($this->getJson("/api/v1/{$duong}")->assertOk()->getContent())->not->toContain('Goethe-Format');
+    }
+
+    $bai = (int) DB::table('reading_texts')->where('code', MA_DE.'-l1')->value('id');
+    $this->getJson("/api/v1/doc/{$bai}")->assertOk();
+});
+
+it('làm đề: đúng hết Nghe, Đọc, biểu mẫu được 35 điểm thô, quy đổi 58, chưa đạt', function () {
+    $this->seed();
+    batAi();
+    $this->actingAs(nguoiHocAi());
+    $this->artisan('app:nhap-de-thi', ['--ghi' => true, '--xuat-ban' => true])->assertExitCode(0);
+    $id = (int) DB::table('exam_sets')->where('code', MA_DE)->value('id');
+    $luot = $this->postJson("/api/v1/de-luyen/{$id}/bat-dau")->assertSuccessful()->json('data');
+    $mau = collect(deThiMau()['phan'])->values();
+
+    foreach ($luot['parts'] as $i => $p) {
+        $thi = ['exam_attempt' => $luot['id'], 'exam_part' => $p['id']];
+
+        if (in_array($p['skill'], ['read', 'listen'], true)) {
+            $duong = $p['skill'] === 'read' ? 'doc' : 'nghe';
+            $cau = $this->getJson("/api/v1/{$duong}/{$p['content_id']}")->assertOk()->json('data.questions');
+            expect(array_column($cau, 'question'))->toBe(array_column($mau[$i]['cau'], 'q'));
+            $tl = array_map(fn (array $q, array $c) => ['question_id' => $q['id'], 'choice' => $c['a']], $cau, $mau[$i]['cau']);
+            $this->postJson("/api/v1/{$duong}/{$p['content_id']}/tra-loi", ['answers' => $tl, ...$thi])->assertOk()
+                ->assertJsonPath('data.exam.recorded', true)->assertJsonPath('data.correct', count($tl));
+        }
+    }
+
+    $form = $luot['parts'][6];
+    $this->postJson("/api/v1/viet/{$form['content_id']}/nop", ['fields' => ['1' => 'Rossi', '2' => 'Gartenstr. 8', '3' => 'Freiburg', '4' => 'Köchin', '5' => 'abends'],
+        'exam_attempt' => $luot['id'], 'exam_part' => $form['id']])->assertSuccessful()->assertJsonPath('exam.recorded', true);
+
+    $kq = $this->postJson("/api/v1/de-luyen/luot/{$luot['id']}/nop")->assertOk()->json('data');
+    expect($kq['score'])->toBe(35)->and($kq['scaled'])->toBe(['score' => 58, 'max' => 100, 'pass_points' => 60])->and($kq['passed'])->toBeFalse();
+});
+
+it('sửa file rồi nhập lại: cập nhật tại chỗ, câu bớt đi được cất, mã phần của đề giữ nguyên', function () {
+    $this->seed();
+    $this->artisan('app:nhap-de-thi', ['--ghi' => true, '--xuat-ban' => true])->assertExitCode(0);
+    $phan = DB::table('exam_parts')->where('set_id', DB::table('exam_sets')->where('code', MA_DE)->value('id'))->orderBy('sort')->pluck('id')->all();
+    $d = deThiMau();
+    $d['phan'][0]['cau'][0]['q'] = '1. Wo arbeitet Frau Keller?';
+    array_pop($d['phan'][0]['cau']);
+    array_pop($d['phan'][3]['cau']);
+    $d['phan'][1]['loi_thoai'][] = ['Ansage', 'Ende.'];
+    $this->artisan('app:nhap-de-thi', ['--thu-muc' => thuMucDe($d), '--ghi' => true])->assertExitCode(0);
+
+    $h1 = DB::table('listening_clips')->where('code', MA_DE.'-h1')->value('id');
+    $h2 = DB::table('listening_clips')->where('code', MA_DE.'-h2')->first();
+    $l1 = DB::table('reading_texts')->where('code', MA_DE.'-l1')->value('id');
+    expect(DB::table('listening_questions')->where('clip_id', $h1)->where('status', 'published')->count())->toBe(5)
+        ->and(DB::table('listening_questions')->where('clip_id', $h1)->where('sort', 1)->value('question'))->toBe('1. Wo arbeitet Frau Keller?')
+        ->and(DB::table('reading_questions')->where('text_id', $l1)->where('status', 'published')->count())->toBe(4)
+        ->and((int) $h2->segment_count)->toBe(DB::table('listening_segments')->where('clip_id', $h2->id)->count())
+        ->and(DB::table('exam_parts')->where('set_id', DB::table('exam_sets')->where('code', MA_DE)->value('id'))->orderBy('sort')->pluck('id')->all())->toBe($phan);
+});

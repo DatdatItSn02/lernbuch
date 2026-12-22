@@ -85,6 +85,19 @@ describe('Đề luyện: một đề', () => {
         expect(goi.filter((g) => g.method === 'POST')).toHaveLength(1);
     });
 
+    it('đợt 20: đề có phần Nói mà AI chưa bật thì báo phần AI chấm được 0 điểm; AI sẵn sàng thì không báo', async () => {
+        const mo = (state: string) => {
+            giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau({ ai: { state } as never }) } }), 'GET /api/v1/de-luyen/3': tuyenDe() });
+            return renderAppCoTaiKhoan('/de-luyen/3');
+        };
+        const { unmount } = mo('hidden');
+        expect(await screen.findByText(/chưa bật AI/)).toBeTruthy();
+        unmount();
+        mo('ready');
+        await screen.findByRole('heading', { level: 1, name: 'Übungstest A1' });
+        await waitFor(() => expect(screen.queryByText(/chưa bật AI/)).toBeNull());
+    });
+
     it('khách xem thử: không có nút Bắt đầu', async () => {
         giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau({ guest: true }) } }), 'GET /api/v1/de-luyen/3': tuyenDe({ quota: null }) });
         renderAppCoTaiKhoan('/de-luyen/3');

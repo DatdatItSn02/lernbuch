@@ -5,6 +5,7 @@ namespace App\Support\Nghe;
 use App\Http\Middleware\KhachXemThu;
 use App\Models\User;
 use App\Support\Ai\TuChoiAi;
+use App\Support\De\DeThi;
 use App\Support\Doc\BaiDoc;
 use App\Support\NoiDung;
 use App\Support\QuyenLoi;
@@ -277,7 +278,7 @@ final class BaiNghe
     public static function danhSach(User $user): array
     {
         $cot = ['id', 'title', 'level', 'kind', 'timed', 'segment_count', 'owner_user_id'];
-        $thuVien = self::thuVien()->orderByRaw('level IS NULL')->orderBy('level')->orderBy('sort')->orderBy('id')->limit(self::THU_VIEN_TOI_DA)->get($cot);
+        $thuVien = DeThi::boKhoiThuVien(self::thuVien())->orderByRaw('level IS NULL')->orderBy('level')->orderBy('sort')->orderBy('id')->limit(self::THU_VIEN_TOI_DA)->get($cot);
         $rieng = KhachXemThu::la($user) ? collect() : self::cua($user)->orderByDesc('id')->get($cot);
         $dat = self::soDat($user, [...$thuVien->pluck('id')->all(), ...$rieng->pluck('id')->all()]);
         $soCau = self::soCauHoi($thuVien->pluck('id')->map(fn ($i) => (int) $i)->all());

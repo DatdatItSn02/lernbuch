@@ -5,6 +5,7 @@ namespace App\Support\Viet;
 use App\Http\Middleware\KhachXemThu;
 use App\Models\ContentSource;
 use App\Models\User;
+use App\Support\De\DeThi;
 use App\Support\Doc\BaiDoc;
 use App\Support\NoiDung;
 use Illuminate\Database\Query\Builder;
@@ -233,7 +234,7 @@ final class DeViet
     /** @return list<array<string, mixed>> */
     public static function danhSach(User $user): array
     {
-        $de = self::thuVien()->orderByRaw('level IS NULL')->orderBy('level')->orderBy('sort')->orderBy('id')
+        $de = DeThi::boKhoiThuVien(self::thuVien())->orderByRaw('level IS NULL')->orderBy('level')->orderBy('sort')->orderBy('id')
             ->limit(self::DANH_SACH_TOI_DA)->get(['id', 'title', 'level', 'min_words', 'max_words', 'kind']);
         $ids = $de->pluck('id')->all();
         $bai = $ids === [] ? collect() : DB::table('writing_submissions')->where('user_id', $user->id)->where('kind', 'exam_writing')

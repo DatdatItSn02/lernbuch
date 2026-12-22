@@ -35,6 +35,10 @@ final class NguonMacDinh
         'lernweb-phrasen' => [
             'name' => 'Lernweb Phrasen, Verben, Präpositionen', 'license' => 'tự soạn', 'commercial_use' => 'allowed', 'attribution' => null, 'url' => null,
         ],
+        // Đợt 20 (docs/viec-de-thi-a1.md): đề thi thử tự soạn, nhập bằng app:nhap-de-thi
+        'lernbuch-de-thi' => [
+            'name' => 'Lernbuch Übungstests', 'license' => 'tự soạn (AI soạn, người duyệt)', 'commercial_use' => 'allowed', 'attribution' => null, 'url' => null,
+        ],
         'wiktionary-de' => [
             'name' => 'German Wiktionary (Kaikki, Wiktextract), ipa-dict', 'license' => 'CC BY-SA 4.0', 'commercial_use' => 'allowed',
             'attribution' => 'Pronunciations (IPA) and word data: German Wiktionary contributors, CC BY-SA 4.0, via Kaikki.org (Wiktextract). Additional pronunciations: ipa-dict (MIT).',

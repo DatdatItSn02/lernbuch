@@ -44,11 +44,13 @@ type Props = {
     khiLamLai?: () => void;
     /** Điện thoại: ngăn kéo mở sẵn (nghe hiểu); bài đọc thì thu gọn để đọc trước. */
     moSan?: boolean;
+    /** Đang làm đề luyện: không chấm từng câu, không lộ đáp án tới khi nộp cả phần. */
+    thi?: boolean;
     /** Phần sau kết quả: câu hỏi mở, link sang bài khác. */
     sauKetQua?: ReactNode;
 };
 
-export function CauHoiTungCau({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiXemDanChung, khiLamLai, moSan = false, sauKetQua }: Props) {
+export function CauHoiTungCau({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiXemDanChung, khiLamLai, moSan = false, thi = false, sauKetQua }: Props) {
     const id = useId();
     const [mo, setMo] = useState(moSan);
     const [vt, setVt] = useState(0);
@@ -99,6 +101,12 @@ export function CauHoiTungCau({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiX
     const kiemTra = () => {
         if (!du || kq) return;
         const tl: TraLoiDoc = q.type === 'order' ? { question_id: q.id, order: thu } : q.type === 'match' ? { question_id: q.id, pairs: cap } : { question_id: q.id, choice: chon };
+        if (thi) {
+            const du = [...traLoi.slice(0, vt), tl];
+            setTraLoi(du);
+            tiep(du);
+            return;
+        }
         void chay(async () => {
             const r = await kiem(tl);
             delete document.documentElement.dataset.dangGo;
@@ -106,7 +114,7 @@ export function CauHoiTungCau({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiX
             setDaCham((cu) => [...cu, r]);
         });
     };
-    const tiep = () => {
+    const tiep = (ds = traLoi) => {
         if (!cuoi) {
             setChon('');
             setThuTu(null);
@@ -116,8 +124,9 @@ export function CauHoiTungCau({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiX
             return;
         }
         void chay(async () => {
-            const r = await nop(traLoi);
+            const r = await nop(ds);
             setKetQua(r);
+            if (thi) setDaCham(cauHoi.map((c) => r.results.find((x) => x.question_id === c.id) as KetQuaCauDoc));
             khiNop(r);
             setLanSang((n) => n + 1);
         });
@@ -138,7 +147,8 @@ export function CauHoiTungCau({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiX
         e.preventDefault();
         kiemTra();
     };
-    useNutNhap(q.type === 'gap' && !kq ? { nhan: t('luyen.kiemTra'), onClick: kiemTra, disabled: !du || dang } : null);
+    const nhanNut = t(!thi ? 'luyen.kiemTra' : loi ? 'doc.guiLai' : cuoi ? 'deLuyen.nopPhan' : 'nghe.cauTiep');
+    useNutNhap(q.type === 'gap' && !kq ? { nhan: nhanNut, onClick: kiemTra, disabled: !du || dang } : null);
 
     const xem = khiXemDanChung;
     const nhanTren = ketQua ? t('doc.ketQuaNgan') : t('doc.cauThu', { i: so(vt + 1), n: so(cauHoi.length) });
@@ -157,13 +167,13 @@ export function CauHoiTungCau({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiX
                 className="flex min-h-14 w-full shrink-0 items-center gap-3 px-5 text-left md:hidden"
             >
                 <span className="font-display font-extrabold whitespace-nowrap tabular-nums">{nhanTren}</span>
-                <VachDoan cau={cauHoi} daCham={daCham} vt={ketQua ? -1 : vt} />
+                <VachDoan cau={cauHoi} daCham={daCham} vt={ketQua ? -1 : vt} thi={thi && !ketQua} />
                 <ChevronUp size={22} aria-hidden="true" className={`shrink-0 transition-transform duration-300 ${mo ? 'rotate-180' : ''}`} />
                 <span className="sr-only">{t(mo ? 'doc.thuCauHoi' : 'doc.moCauHoi')}</span>
             </button>
             <div className="hidden items-center gap-3 px-6 pt-5 md:flex" aria-hidden="true">
                 <span className="font-display font-extrabold whitespace-nowrap tabular-nums">{nhanTren}</span>
-                <VachDoan cau={cauHoi} daCham={daCham} vt={ketQua ? -1 : vt} />
+                <VachDoan cau={cauHoi} daCham={daCham} vt={ketQua ? -1 : vt} thi={thi && !ketQua} />
             </div>
             <div id={`${id}-than`} className={`min-h-0 flex-1 flex-col ${mo ? 'flex' : 'hidden'} md:flex`}>
                 {ketQua ? (
@@ -175,9 +185,11 @@ export function CauHoiTungCau({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiX
                             <span className="mt-1 block text-title">{t('doc.cauDung')}</span>
                         </h2>
                         <CauSai cauHoi={cauHoi} ketQua={ketQua.results} xem={xem} />
-                        <button type="button" onClick={lamLai} className={`${NUT_VIEN} mt-5`}>
-                            {t('doc.lamLai')}
-                        </button>
+                        {!thi && (
+                            <button type="button" onClick={lamLai} className={`${NUT_VIEN} mt-5`}>
+                                {t('doc.lamLai')}
+                            </button>
+                        )}
                         {sauKetQua}
                     </div>
                 ) : (
@@ -267,13 +279,13 @@ export function CauHoiTungCau({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiX
                             </p>
                         )}
                         {kq ? (
-                            <DaiKetQua tinh diem={kq.correct ? 2 : 0} chu={t(kq.correct ? 'doc.dung' : 'doc.chuaDung')} nutRef={nutTiep} onTiep={tiep}>
+                            <DaiKetQua tinh diem={kq.correct ? 2 : 0} chu={t(kq.correct ? 'doc.dung' : 'doc.chuaDung')} nutRef={nutTiep} onTiep={() => tiep()}>
                                 {t(loi ? 'doc.guiLai' : cuoi ? 'doc.xemKetQua' : 'nghe.cauTiep')}
                             </DaiKetQua>
                         ) : (
                             <div data-an-khi-go className="shrink-0 px-5 pt-1 pb-[max(1rem,env(safe-area-inset-bottom))] md:px-6 md:pb-6">
                                 <button type="submit" form={`${id}-f`} disabled={!du || dang} className={NUT_CHINH}>
-                                    {t('luyen.kiemTra')}
+                                    {nhanNut}
                                 </button>
                             </div>
                         )}
@@ -285,12 +297,12 @@ export function CauHoiTungCau({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiX
 }
 
 /** Mỗi câu một đoạn: đúng, sai, đang làm, chưa làm. */
-function VachDoan({ cau, daCham, vt }: { cau: CauHoiDoc[]; daCham: KetQuaCauDoc[]; vt: number }) {
+function VachDoan({ cau, daCham, vt, thi }: { cau: CauHoiDoc[]; daCham: KetQuaCauDoc[]; vt: number; thi: boolean }) {
     return (
         <span aria-hidden="true" data-vach className="flex min-w-0 flex-1 gap-1">
             {cau.map((q, i) => {
-                const o = daCham[i] ? (daCham[i].correct ? 'dung' : 'sai') : i === vt ? 'nay' : 'chua';
-                return <span key={q.id} data-o={o} className={`h-1.5 min-w-0 flex-1 rounded-sm ${{ dung: 'bg-success-ink', sai: 'bg-pen', nay: 'bg-ink', chua: 'bg-line-strong/50' }[o]}`} />;
+                const o = daCham[i] ? (daCham[i].correct ? 'dung' : 'sai') : i === vt ? 'nay' : thi && i < vt ? 'roi' : 'chua';
+                return <span key={q.id} data-o={o} className={`h-1.5 min-w-0 flex-1 rounded-sm ${{ dung: 'bg-success-ink', sai: 'bg-pen', nay: 'bg-ink', roi: 'bg-ink-2', chua: 'bg-line-strong/50' }[o]}`} />;
             })}
         </span>
     );

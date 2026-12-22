@@ -1,0 +1,35 @@
+# Đề thi thử tự soạn, đợt 20: Goethe-Format A1, đề 1
+
+Opus làm 22/12. Nhánh `work/giao-dien-l`. Người dùng 22/12: chọn hướng (b) (soạn đề mới, không nhập đề trong thư mục "Luyện thi", xem `docs/viec-giao-dien-l-dot-19.md` mục 6), "bắt đầu từ A1".
+
+## Đề
+
+`database/data/de-thi/goethe-a1-01.json`: 11 phần, 80 phút, 60 điểm thô × 1,66 = 100, đạt từ 60.
+
+| Kỹ năng | Phần | Điểm |
+| --- | --- | --- |
+| Nghe | h1: 6 hội thoại ngắn (a, b, c); h2: 4 thông báo (đúng, sai); h3: 5 tin nhắn điện thoại (a, b, c) | 6 + 4 + 5 |
+| Đọc | l1: hai e-mail (đúng, sai); l2: chọn một trong hai quảng cáo; l3: biển báo, giấy dán (đúng, sai) | 5 + 5 + 5 |
+| Viết | s1: điền 5 ô biểu mẫu (máy chấm); s2: e-mail khoảng 30 từ, 3 ý (AI chấm) | 5 + 10 |
+| Nói | p1: tự giới thiệu; p2: hỏi và trả lời; p3: nhờ vả (mỗi phần tối đa 30 giây, AI chấm) | 3 + 6 + 6 |
+
+- Mọi chữ tự viết. Đã so từng cụm 6 từ với đề mẫu Goethe A1 và đề luyện telc A1: không trùng.
+- Khác đề thật: phần Nghe không có hình (câu 1 đến 6 lựa chọn bằng chữ), nghe lại bao nhiêu lần cũng được; phần Nói một mình (đề thật thi theo nhóm).
+
+## Nhập
+
+`php artisan app:nhap-de-thi [mã] [--ghi] [--xuat-ban]` (`App\Support\De\DeThi`). Không cờ: chỉ kiểm. `--ghi`: nháp. `--ghi --xuat-ban`: người học thấy. Trên web thật: workflow **nhap-de-thi** (`chay-thu`, `ghi-nhap`, `xuat-ban`), đọc file đi theo bản đang chạy.
+
+- Mã nội dung `dt-<mã đề>-<mã phần>`; nguồn `lernbuch-de-thi`. Nội dung `dt-` không hiện ở thư viện Đọc, Nghe, Viết, Nói (`DeThi::boKhoiThuVien`), chỉ mở từ đề. Không có migration.
+- Thêm đề mới: thêm một file JSON cùng khuôn; `DeThi::kiem` bắt lỗi (câu chứng minh phải có nguyên văn trong bài, tổng điểm bằng `thang.raw_max`).
+- Phần Viết 2 dùng bảng tiêu chí `G-A1-P2` của gói `viet`; chưa có thì dùng tiêu chí trong file và báo.
+
+## Màn làm đề (áp dụng cho mọi đề luyện)
+
+- Đọc và Nghe hiểu khi mở từ đề: không chấm từng câu, không lộ đáp án; nút là "Câu tiếp", câu cuối "Nộp phần này", nộp xong mới thấy câu sai và câu chứng minh. Ngoài đề vẫn chấm từng câu như đợt 18c.
+- Bài mẫu của đề viết ẩn tới khi nộp. Đề có phần Nói mà tài khoản chưa bật AI thì báo trước các phần AI chấm được 0 điểm.
+
+## Còn lại
+
+1. Người dùng duyệt nội dung đề, rồi cho lên `main` và chạy workflow `nhap-de-thi`.
+2. Đề kế tiếp: A2, B1 (Goethe), rồi telc.

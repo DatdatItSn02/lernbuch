@@ -1,0 +1,47 @@
+name: nhap-de-thi
+
+# Nhập đề thi thử tự soạn (database/data/de-thi/*.json, đi theo bản đang chạy) vào web thật bằng php artisan app:nhap-de-thi
+# (docs/viec-de-thi-a1.md). chay-thu (mặc định): chỉ kiểm. ghi-nhap: ghi nháp, người học chưa thấy. xuat-ban: ghi và xuất bản.
+# Báo cáo ở nhánh ci-results (latest-nhap-de-thi-nhap-de-thi.txt).
+on:
+  workflow_dispatch:
+    inputs:
+      che_do:
+        description: 'chay-thu: chỉ kiểm; ghi-nhap: người học chưa thấy; xuat-ban: người học thấy ngay'
+        type: choice
+        options: [chay-thu, ghi-nhap, xuat-ban]
+        default: chay-thu
+
+permissions:
+  contents: write   # chỉ để ghi kết quả vào nhánh ci-results
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  nhap-de-thi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SSH_HOST: ssh-lernbuch.alwaysdata.net
+      SSH_USER: lernbuch
+      CHE_DO: ${{ inputs.che_do }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Nạp khoá SSH
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.ALWAYSDATA_SSH_KEY }}" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+      - name: Chạy app:nhap-de-thi trên máy chủ
+        run: |
+          set -o pipefail
+          co=""; [ "$CHE_DO" = ghi-nhap ] && co="--ghi"; [ "$CHE_DO" = xuat-ban ] && co="--ghi --xuat-ban"
+          echo "== app:nhap-de-thi ($CHE_DO), bản $(ssh "$SSH_USER@$SSH_HOST" 'basename "$(readlink -f ~/lernbuch/current)"')" | tee /tmp/nhap-de-thi.log
+          ssh "$SSH_USER@$SSH_HOST" "php ~/lernbuch/current/artisan app:nhap-de-thi $co -n" 2>&1 | tee -a /tmp/nhap-de-thi.log
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/report.sh nhap-de-thi "${{ job.status }}" /tmp/nhap-de-thi.log

@@ -4,6 +4,7 @@ namespace App\Support\Noi;
 
 use App\Http\Middleware\KhachXemThu;
 use App\Models\User;
+use App\Support\De\DeThi;
 use App\Support\Doc\BaiDoc;
 use App\Support\NoiDung;
 use App\Support\PhatAm\CaiDatPhatAm;
@@ -65,7 +66,7 @@ final class DeNoi
     /** @return list<array<string, mixed>> */
     public static function danhSach(User $user): array
     {
-        $de = self::thuVien()->orderByRaw('level IS NULL')->orderBy('level')->orderBy('sort')->orderBy('id')
+        $de = DeThi::boKhoiThuVien(self::thuVien())->orderByRaw('level IS NULL')->orderBy('level')->orderBy('sort')->orderBy('id')
             ->limit(self::DANH_SACH_TOI_DA)->get(['id', 'title', 'level', 'max_seconds', 'kind', 'min_seconds', 'long_seconds']);
         $ids = $de->pluck('id')->all();
         $luot = $ids === [] ? collect() : DB::table('speaking_attempts')->where('user_id', $user->id)->where('status', 'ok')
