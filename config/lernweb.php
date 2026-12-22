@@ -8,7 +8,7 @@ return [
     'goc' => env('LERNWEB_GOC'),
 
     // Sửa nội dung khoá học đã duyệt (docs/viec-hoan-thien-a1-a2.md chặng 2), đè lên dữ liệu gốc lúc nhập gói khoa-hoc
-    'sua' => database_path('data/lernweb-sua.json'),
+    'sua' => dirname(__DIR__).'/database/data/lernweb-sua.json',
 
     // Lộ trình học đợt 3: phần trăm câu đúng (lần trả lời gần nhất của từng câu) để bài tự kiểm cuối chương đạt
     'diem_dat' => 70,
