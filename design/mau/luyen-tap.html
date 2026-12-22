@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lernbuch: các màn luyện tập (bản xem thử, đợt 18, lượt 2)</title>
 <!-- Bản mẫu cho docs/viec-giao-dien-l-dot-18.md, lượt 2 (người dùng 22/12: chức năng đúng, giao diện còn nhàm chán).
-     Mỗi màn mở bằng một cảnh ảnh; bài nghe là màn tối kiểu lời bài hát; không hình tròn. Bàn phím là hình vẽ; giọng đọc và micro giả lập bằng đồng hồ. -->
+     Lượt 3 (người dùng 07:09: ảnh nền làm khó đọc chữ): ảnh chỉ là dải trên cùng, mọi chữ nằm trên nền trơn. Bài nghe là màn tối kiểu lời bài hát; không hình tròn. Bàn phím là hình vẽ; giọng đọc và micro giả lập bằng đồng hồ. -->
 <style>
 /*FONT*/
 @font-face{font-family:'Wix Madefor Text';font-weight:400;font-display:swap;src:url(../../node_modules/@fontsource/wix-madefor-text/files/wix-madefor-text-vietnamese-400-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
@@ -40,14 +40,16 @@ svg{width:20px;height:20px;flex:none}
 .vao>*{animation:vao .7s var(--ease) both}.vao>:nth-child(2){animation-delay:.06s}.vao>:nth-child(3){animation-delay:.12s}.vao>:nth-child(4){animation-delay:.18s}.vao>:nth-child(5){animation-delay:.24s}.vao>:nth-child(n+6){animation-delay:.3s}
 @keyframes vao{from{opacity:0;translate:0 14px}}
 /* Cảnh ảnh mở đầu mỗi màn */
-.canh{position:relative;isolation:isolate;flex:none;display:flex;flex-direction:column;padding:14px 20px 18px;color:var(--on-box);background:var(--box);overflow:hidden}
-.canh>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;animation:anh 1.4s var(--ease) both}
+.canh{--anh:120px;position:relative;isolation:isolate;flex:none;padding:14px 20px 18px;color:var(--on-box);background:var(--box);overflow:hidden}
+.canh>img{position:absolute;inset:0 0 auto 0;z-index:-2;width:100%;height:var(--anh);object-fit:cover;animation:anh 1.4s var(--ease) both}
 @keyframes anh{from{scale:1.12;opacity:0}}
-.canh::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--box) 4%,color-mix(in oklch,var(--box) 70%,transparent) 55%,color-mix(in oklch,var(--box) 35%,transparent))}
+/* Ảnh chỉ là dải trang trí: tối dần ở mép trên (cho nút và vạch tiến độ) và tan hẳn vào nền box ở mép dưới; mọi chữ nằm dưới dải ảnh, trên nền trơn */
+.canh::after{content:'';position:absolute;inset:0 0 auto 0;height:var(--anh);z-index:-1;background:linear-gradient(to bottom,color-mix(in oklch,var(--box) 62%,transparent),color-mix(in oklch,var(--box) 8%,transparent) 48%,var(--box) 100%)}
+.canh .chu{margin-top:calc(var(--anh) - 58px)}
 .tren{display:flex;align-items:center;gap:12px}
-.o-vuong{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--r-md);background:oklch(97% 0.008 75 / .14);backdrop-filter:blur(6px)}
-.vach{display:flex;gap:4px;flex:1}.vach i{flex:1;height:5px;border-radius:3px;background:oklch(97% 0.008 75 / .28)}.vach i.x{background:var(--on-box)}.vach i.d{background:var(--nhan)}
-.nhan-nho{align-self:flex-start;padding:4px 10px;border-radius:var(--r-sm);background:var(--nhan);color:var(--ink);font-size:.8125rem;font-weight:700}
+.o-vuong{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--r-md);background:color-mix(in oklch,var(--box) 78%,transparent);backdrop-filter:blur(6px)}
+.vach{display:flex;gap:4px;flex:1}.vach i{flex:1;height:5px;border-radius:3px;background:oklch(97% 0.008 75 / .4);box-shadow:0 0 0 1px color-mix(in oklch,var(--box) 35%,transparent)}.vach i.x{background:var(--on-box)}.vach i.d{background:var(--nhan)}
+.nhan-nho{display:inline-block;padding:4px 10px;border-radius:var(--r-sm);background:var(--nhan);color:var(--ink);font-size:.8125rem;font-weight:700}
 .nut{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding-inline:20px;border-radius:var(--r-md);font-weight:700;white-space:nowrap;transition:background-color .2s,translate .25s var(--ease),box-shadow .25s var(--ease)}
 .nut-chinh{background:var(--nhan);color:var(--ink)}.nut-muc{background:var(--tim);color:var(--on-tim)}
 .nut-vien{min-height:44px;border:1px solid var(--line-strong);background:var(--sheet);font-weight:600}
@@ -56,15 +58,15 @@ svg{width:20px;height:20px;flex:none}
 @media (hover:hover){.nut-chinh:not([disabled]):hover{background:var(--nhan-strong);translate:0 -2px;box-shadow:0 12px 24px -12px oklch(62% 0.14 58 / .9)}.nut:hover svg{translate:3px 0}.nut-muc:hover{background:var(--tim-strong)}.nut-vien:hover{background:var(--sunken)}}
 
 /* 1. Ô điền: đề bài viết trên bảng, mỗi số một ô, gõ tới đâu ô sáng tới đó */
-.de{font:700 .75rem var(--text);letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin-top:26px}
+.de{font:700 .75rem var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--on-box-2)}
 .day-so{display:flex;gap:6px;margin-top:16px;perspective:600px}
 .day-so b{flex:1;max-width:40px;height:54px;display:grid;place-items:center;border-radius:var(--r-md);background:oklch(97% 0.008 75 / .12);box-shadow:inset 0 0 0 1px oklch(97% 0.008 75 / .22);font:800 1.625rem var(--display);transition:background-color .25s,color .25s}
 .day-so b:nth-child(4){margin-right:12px}
 .day-so b.co{background:var(--nhan);color:var(--ink);box-shadow:none;animation:lat .45s var(--ease)}
 .day-so b.d{background:var(--ok);color:var(--on-box);box-shadow:none}.day-so b.s{background:var(--pen);color:var(--on-box);box-shadow:none;animation:lac .4s}
 @keyframes lat{from{rotate:x -90deg}}@keyframes lac{25%{translate:-3px 0}75%{translate:3px 0}}
-.giay{position:absolute;top:-10px;width:8px;height:8px;border-radius:2px;animation:roi 1.5s cubic-bezier(.3,.6,.6,1) forwards}
-@keyframes roi{to{translate:var(--x) 330px;rotate:var(--r);opacity:0}}
+.giay{position:absolute;top:-10px;z-index:-1;width:8px;height:8px;border-radius:2px;animation:roi 1.5s cubic-bezier(.3,.6,.6,1) forwards}
+@keyframes roi{to{translate:var(--x) 300px;rotate:var(--r);opacity:0}}
 .o{width:100%;min-height:54px;padding:0 14px;border:1.5px solid var(--line-strong);border-radius:var(--r-md);background:var(--sheet);font:inherit;font-size:1.0625rem;color:var(--ink)}
 .dem{display:flex;justify-content:space-between;margin-top:8px}
 .sua{display:none;flex-wrap:wrap;gap:6px;margin-top:12px}.sua.hien{display:flex}
@@ -177,11 +179,11 @@ kbd{padding:1px 6px;border:1px solid var(--ink);border-radius:4px;font:700 .75re
 
 <section class="man"><p>1. Ô điền: đề viết trên bảng, gõ tới đâu ô số sáng tới đó; nút và phím ä ö ü ß nằm trên bàn phím</p>
 <div class="may" id="m1">
-  <div class="canh" id="canh1"><img src="../../public/anh/bia/lt-bai-tap-600.jpg" alt="" style="object-position:70% 45%">
+  <div class="canh" id="canh1" style="--anh:104px"><img src="../../public/anh/bia/lt-bai-tap-600.jpg" alt="" style="object-position:70% 45%">
     <div class="tren"><button class="o-vuong" aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="vach"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="d"></i></div><span style="font-weight:700;font-size:.875rem">5/5</span></div>
-    <p class="de">Viết số bằng chữ</p>
-    <p style="font:700 1.25rem/1.3 var(--display);margin-top:4px" lang="de">Wie ist die Nummer?</p>
-    <div class="day-so" id="so1" aria-label="0151 4455"><b>0</b><b>1</b><b>5</b><b>1</b><b>4</b><b>4</b><b>5</b><b>5</b></div>
+    <div class="chu"><p class="de">Viết số bằng chữ</p>
+    <p style="font:700 1.375rem/1.3 var(--display);margin-top:4px" lang="de">Wie ist die Nummer?</p>
+    <div class="day-so" id="so1" aria-label="0151 4455"><b>0</b><b>1</b><b>5</b><b>1</b><b>4</b><b>4</b><b>5</b><b>5</b></div></div>
   </div>
   <div class="cuon le vao" style="padding-top:16px">
     <input class="o" id="o1" lang="de" aria-label="Câu trả lời của bạn" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="null eins …">
@@ -207,10 +209,10 @@ kbd{padding:1px 6px;border:1px solid var(--ink);border-radius:4px;font:700 .75re
 
 <section class="man"><p>2. Nghe: màn tối như lời bài hát, câu đang đọc to lên, chữ đang đọc có nền màu mơ</p>
 <div class="may toi" id="m2">
-  <div class="canh" style="min-height:190px"><img src="../../public/anh/bia/k01-600.jpg" alt="" style="object-position:50% 30%">
+  <div class="canh" style="--anh:150px"><img src="../../public/anh/bia/k01-600.jpg" alt="" style="object-position:50% 30%">
     <div class="tren"><button class="o-vuong" aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="vach"><i class="x"></i><i class="x"></i><i class="d"></i><i></i><i></i></div><span style="font-weight:700;font-size:.875rem">3/5</span></div>
-    <span class="nhan-nho" style="margin-top:auto">K01C · Hội thoại</span>
-    <h1 style="font-size:1.75rem;margin-top:8px" lang="de">An der Rezeption</h1>
+    <div class="chu"><span class="nhan-nho">K01C · Hội thoại</span>
+    <h1 style="font-size:1.75rem;margin-top:8px" lang="de">An der Rezeption</h1></div>
   </div>
   <div class="cuon"><div class="loi" id="loi2"></div></div>
   <div class="phat" id="phat2">
@@ -227,10 +229,10 @@ kbd{padding:1px 6px;border:1px solid var(--ink);border-radius:4px;font:700 .75re
 
 <section class="man"><p>3. Đọc: tra chữ ra một thẻ gọn, câu hỏi trả lời từng câu trong ngăn kéo, bút dạ tô câu dẫn chứng</p>
 <div class="may" id="m3">
-  <div class="canh" style="min-height:150px"><img src="../../public/anh/bia/lt-doc-600.jpg" alt="" style="object-position:50% 60%">
+  <div class="canh" style="--anh:112px"><img src="../../public/anh/bia/lt-doc-600.jpg" alt="" style="object-position:50% 60%">
     <div class="tren"><button class="o-vuong" aria-label="Về danh sách bài đọc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div>
-    <span class="nhan-nho" style="margin-top:auto">A1 · Truyện · 309 từ</span>
-    <h1 style="font-size:1.5rem;margin-top:8px" lang="de">Was ist typisch deutsch?</h1>
+    <div class="chu"><span class="nhan-nho">A1 · Truyện · 309 từ</span>
+    <h1 style="font-size:1.5rem;margin-top:8px" lang="de">Was ist typisch deutsch?</h1></div>
   </div>
   <div class="cuon" id="cuon3"><div class="bai" lang="de" id="bai3"></div></div>
   <div class="tra" id="tra3" role="dialog" aria-label="Nghĩa của từ"></div>
@@ -242,10 +244,10 @@ kbd{padding:1px 6px;border:1px solid var(--ink);border-radius:4px;font:700 .75re
 
 <section class="man"><p>4. Nói: thẻ gợi ý như thẻ đề thi, bấm để nói, sóng âm chạy theo giọng, nghe lại và so với bài mẫu</p>
 <div class="may" id="m4">
-  <div class="canh" style="min-height:170px"><img src="../../public/anh/bia/lt-noi-600.jpg" alt="" style="object-position:50% 40%">
+  <div class="canh" style="--anh:128px"><img src="../../public/anh/bia/lt-noi-600.jpg" alt="" style="object-position:50% 40%">
     <div class="tren"><button class="o-vuong" aria-label="Về bộ đề nói"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div>
-    <span class="nhan-nho" style="margin-top:auto">Goethe B1 · Teil 1</span>
-    <h1 style="font-size:1.5rem;margin-top:8px" lang="de">Gemeinsam planen</h1>
+    <div class="chu"><span class="nhan-nho">Goethe B1 · Teil 1</span>
+    <h1 style="font-size:1.5rem;margin-top:8px" lang="de">Gemeinsam planen</h1></div>
   </div>
   <div class="cuon le vao" style="padding-top:16px;padding-bottom:24px">
     <p lang="de" style="font-weight:600">Planen Sie eine Feier.</p>
@@ -270,9 +272,9 @@ kbd{padding:1px 6px;border:1px solid var(--ink);border-radius:4px;font:700 .75re
 <div class="may" id="m5">
   <div class="hai">
     <div class="trai">
-      <div class="canh" style="min-height:170px;padding-inline:28px"><img src="../../public/anh/bia/lt-doc-1200.jpg" alt="" style="object-position:50% 62%">
+      <div class="canh" style="--anh:136px;padding-inline:28px"><img src="../../public/anh/bia/lt-doc-1200.jpg" alt="" style="object-position:50% 62%">
         <div class="tren"><button class="o-vuong" aria-label="Về danh sách bài đọc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div>
-        <span class="nhan-nho" style="margin-top:auto">A1 · Truyện · 309 từ</span><h1 style="font-size:1.875rem;margin-top:8px" lang="de">Was ist typisch deutsch?</h1></div>
+        <div class="chu"><span class="nhan-nho">A1 · Truyện · 309 từ</span><h1 style="font-size:1.875rem;margin-top:8px" lang="de">Was ist typisch deutsch?</h1></div></div>
       <div class="bai" lang="de" id="bai5"></div>
     </div>
     <div class="phai">
