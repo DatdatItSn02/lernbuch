@@ -151,12 +151,12 @@ Bản mẫu màn 4.
 
 ## 10. Thứ tự làm
 
-- [x] 18a (22/12, trên nhánh): thanh nhập, phím ký tự, nhắc bàn phím tiếng Việt.
-- [x] 18d (22/12, trên nhánh): tra chữ (gộp, bất quy tắc, tên riêng, đo).
-- [x] 18c (22/12, trên nhánh): trả lời từng câu, hai cột.
-- [x] 18b (22/12, trên nhánh): dòng đang đọc, máy phát dính đáy.
-- [x] 18e (22/12, trên nhánh): micro ở mọi màn Nói.
-- [x] 18f (22/12, trên nhánh): ba cỡ màn.
+- [x] 18a (22/12, lên `main` 22/12): thanh nhập, phím ký tự, nhắc bàn phím tiếng Việt.
+- [x] 18d (22/12, lên `main` 22/12): tra chữ (gộp, bất quy tắc, tên riêng, đo).
+- [x] 18c (22/12, lên `main` 22/12): trả lời từng câu, hai cột.
+- [x] 18b (22/12, lên `main` 22/12): dòng đang đọc, máy phát dính đáy.
+- [x] 18e (22/12, lên `main` 22/12): micro ở mọi màn Nói.
+- [x] 18f (22/12, lên `main` 22/12): ba cỡ màn.
 
 ## 11. Ghi chú khi làm
 
