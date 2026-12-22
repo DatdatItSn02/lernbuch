@@ -37,7 +37,7 @@ Phiên Giao diện L sẽ sửa các file sau ở đợt 2 trở đi; trước l
 
 ## Yêu cầu
 
-- 22/12, phiên Giao diện L báo: đợt 20 (`docs/viec-de-thi-a1.md`, đề thi thử tự soạn) thêm `app/Support/De/DeThi.php`, `app:nhap-de-thi`; sửa một dòng ở `danhSach` của `BaiDoc`, `BaiNghe`, `DeViet`, `DeNoi` (bỏ nội dung mã `dt-` khỏi thư viện), một nguồn ở `NguonMacDinh`, và `CauHoiTungCau`, `NgheHieu`, `BaiDoc.tsx`, `BaiViet.tsx`, `DeLuyen.tsx`.
+- 22/12, phiên Giao diện L báo: đợt 20 (`docs/viec-de-thi-a1.md`, đề thi thử tự soạn; lên `main` 22/12, đã nhả file) thêm `app/Support/De/DeThi.php`, `app:nhap-de-thi`; sửa một dòng ở `danhSach` của `BaiDoc`, `BaiNghe`, `DeViet`, `DeNoi` (bỏ nội dung mã `dt-` khỏi thư viện), một nguồn ở `NguonMacDinh`, và `CauHoiTungCau`, `NgheHieu`, `BaiDoc.tsx`, `BaiViet.tsx`, `DeLuyen.tsx`.
 
 - 22/12, phiên Giao diện L báo: đợt 19 (`docs/viec-giao-dien-l-dot-19.md`, lên `main` 22/12, bản `5efae00`, đã nhả file) sửa `components/ShellL.tsx` (tên và icon một mục menu), hàm `LuyenTap` trong `screens/luyenTap/BaiTap.tsx`, thêm khoá ở cuối khối `luyenTapL` của `vi.ts`, `en.ts`. Mục menu "Luyện tập" đổi tên thành "Kỹ năng": test nào của phiên khác tìm chữ "Luyện tập" ở thanh menu thì đổi theo sau khi đợt 19 lên `main`.
 

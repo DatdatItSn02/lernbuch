@@ -31,5 +31,5 @@ Opus làm 22/12. Nhánh `work/giao-dien-l`. Người dùng 22/12: chọn hướn
 
 ## Còn lại
 
-1. Người dùng duyệt nội dung đề, rồi cho lên `main` và chạy workflow `nhap-de-thi`.
+1. ✅ Lên `main` và web thật 22/12 (bản `db9de0d`), đề đã xuất bản bằng workflow `nhap-de-thi` (`xuat-ban`; chạy lại 0 mới, 0 sửa). Nên có người giỏi tiếng Đức đọc lại.
 2. Đề kế tiếp: A2, B1 (Goethe), rồi telc.
