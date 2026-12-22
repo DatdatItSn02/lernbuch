@@ -118,7 +118,7 @@ describe('Bài đọc: một bài', () => {
         await lamCau(chonO('Brot'), false);
         expect(goi.at(-1)).toMatchObject({ url: '/api/v1/doc/5/kiem-cau', body: { question_id: 11, choice: 'Brot' } });
         expect(within(screen.getByRole('region', { name: 'Câu hỏi' })).getByRole('status').textContent).toBe('Đúng');
-        expect(document.activeElement?.textContent).toBe('Câu tiếp');
+        await waitFor(() => expect(document.activeElement?.textContent).toBe('Câu tiếp'));
         expect(screen.getAllByRole('radio').every((r) => (r as HTMLInputElement).disabled)).toBe(true);
         fireEvent.click(screen.getByRole('button', { name: 'Câu tiếp' }));
 
