@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page, type TestInfo } from '@playwright/test';
+import { expect, test, type Page, type TestInfo, type Locator } from '@playwright/test';
 import { chupDu, dangNhap, emailHoc } from './phien';
+import { chonDap, moCauHoi, sangCau } from './tungCau';
 
 // Việc từ, nghe, đọc (docs/viec-tu-nghe-doc.md mục 5) trên trình duyệt thật, hai cỡ màn hình, tài khoản 38 (NguoiHocThuSeeder:
 // Premium, xoá tiến độ đọc và nghe mỗi lần chạy): màn lời thoại "Im Café" bằng phím, phím tắt ở Chép chính tả, bài đọc
@@ -107,19 +108,9 @@ test('Chép chính tả "Im Café": có danh sách phím tắt và link lời th
     expect(loi).toEqual([]);
 });
 
-test('bài đọc "Ein Tag im Park": trả lời bốn loại (đổi thứ tự bằng nút, điền từ), nộp, đúng 4/4', async ({ page }, info) => {
-    const loi = ghiLoi(page);
-    await dangNhap(page, emailHoc(info.project.name, 38));
-    await page.goto('/app/doc');
-    await page.getByRole('link', { name: 'Ein Tag im Park' }).click();
-    await expect(page.getByRole('heading', { level: 1, name: 'Ein Tag im Park' })).toBeVisible();
-
-    await page.getByRole('group', { name: /Wohin gehen Lena und Tim/ }).getByRole('radio', { name: 'in den Park' }).check();
-    await page.getByRole('group', { name: /Tim schießt drei Tore/ }).getByRole('radio', { name: 'Sai' }).check();
-
-    // Sắp xếp: đưa từng câu lên đúng chỗ bằng nút "Đưa lên"
+/** Sắp xếp: đưa từng câu lên đúng chỗ bằng nút "Đưa lên". */
+async function xepDung(nhom: Locator) {
     const dung = ['Sie füttern die Enten.', 'Sie spielen Fußball.', 'Sie essen ein Eis.'];
-    const nhom = page.getByRole('group', { name: /Bringen Sie die Sätze/ });
     for (const [i, cau] of dung.entries()) {
         for (let lan = 0; lan < 3; lan++) {
             const thuTu = (await nhom.getByRole('button', { name: /^Đưa lên: / }).evaluateAll((ds) => ds.map((d) => d.getAttribute('aria-label') ?? ''))).map((s) =>
@@ -129,12 +120,34 @@ test('bài đọc "Ein Tag im Park": trả lời bốn loại (đổi thứ tự
             await nhom.getByRole('button', { name: `Đưa lên: ${cau}` }).click();
         }
     }
+}
 
-    await page.getByLabel('Từ cần điền').fill('schokolade');
-    await kiem(page, info, 'doc-bon-loai');
-    await page.getByRole('button', { name: 'Nộp bài' }).click();
-    await expect(page.getByRole('status').filter({ hasText: 'Bạn đúng 4/4 câu.' })).toBeVisible();
-    await expect(page.getByText('Thứ tự đúng:')).toBeVisible();
+test('bài đọc "Ein Tag im Park": trả lời bốn loại (đổi thứ tự bằng nút, điền từ), nộp, đúng 4/4', async ({ page }, info) => {
+    const loi = ghiLoi(page);
+    await dangNhap(page, emailHoc(info.project.name, 38));
+    await page.goto('/app/doc');
+    await page.getByRole('link', { name: 'Ein Tag im Park' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Ein Tag im Park' })).toBeVisible();
+
+    await moCauHoi(page);
+    const khung = page.getByRole('region', { name: 'Câu hỏi', exact: true });
+    const trac = { 'Wohin gehen Lena und Tim': 'in den Park', 'Tim schießt drei Tore': 'Sai' };
+    for (let n = 1; n <= 4; n++) {
+        await expect(khung.getByText(`Câu ${n}/4`).filter({ visible: true })).toBeVisible();
+        const hoi = (await khung.getByRole('heading').first().textContent()) ?? '';
+        const dap = Object.entries(trac).find(([q]) => hoi.includes(q))?.[1];
+        if (dap) await chonDap(page, dap);
+        else if (await khung.getByRole('textbox').count()) await khung.getByRole('textbox', { name: 'Từ cần điền' }).fill('schokolade');
+        else await xepDung(khung);
+        if (n === 4) await kiem(page, info, 'doc-bon-loai');
+        // Ô đang gõ trên điện thoại: nút Kiểm tra nằm ở thanh nhập
+        if (await khung.getByRole('textbox').count()) await khung.getByRole('textbox').press('Enter');
+        else await khung.getByRole('button', { name: 'Kiểm tra' }).click();
+        await expect(khung.getByRole('status')).toHaveText('Đúng');
+        if (!dap && !(await khung.getByRole('textbox').count())) await expect(khung.getByText('Thứ tự đúng:')).toBeVisible();
+        await sangCau(page);
+    }
+    await expect(page.getByRole('heading', { name: '4/4 câu đúng' })).toBeVisible();
     await kiem(page, info, 'doc-ket-qua');
     expect(loi).toEqual([]);
 });

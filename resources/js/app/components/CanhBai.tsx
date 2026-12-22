@@ -7,15 +7,16 @@ import { AnhPhu } from './OAnh';
 /** Nút vuông 44px đặt trên ảnh (đóng, quay lại). */
 export const NUT_TREN_CANH = 'flex size-11 shrink-0 items-center justify-center rounded-md bg-[color-mix(in_oklch,var(--color-box)_80%,transparent)] text-on-box transition-colors duration-200 hover:bg-box';
 
-export function CanhBai({ ten, dau, children, khungRef }: { ten: string; dau?: ReactNode; children?: ReactNode; khungRef?: Ref<HTMLDivElement> }) {
+/** rong: cảnh rộng hết khối chứa nó (bài đọc, nghe hiểu nằm trong khung app), ảnh cao 150px. */
+export function CanhBai({ ten, dau, children, khungRef, rong = false }: { ten: string; dau?: ReactNode; children?: ReactNode; khungRef?: Ref<HTMLDivElement>; rong?: boolean }) {
     const b = layBia(ten);
     const [loi, setLoi] = useState(false);
     return (
-        <header data-canh className="mx-auto w-full max-w-[640px] overflow-hidden bg-box text-on-box md:mt-6 md:rounded-lg">
-            <div data-canh-anh className="relative h-[104px] overflow-hidden">
+        <header data-canh className={`w-full overflow-hidden bg-box text-on-box md:rounded-lg ${rong ? '' : 'mx-auto max-w-[640px] md:mt-6'}`}>
+            <div data-canh-anh className={`relative overflow-hidden ${rong ? 'h-[120px] md:h-[150px]' : 'h-[104px]'}`}>
                 {b && !loi && (
                     <span aria-hidden="true" className="lb-anh absolute inset-0">
-                        <AnhPhu b={b} sizes="(min-width: 640px) 640px, 100vw" uuTien onLoi={() => setLoi(true)} />
+                        <AnhPhu b={b} sizes={rong ? '(min-width: 768px) 720px, 100vw' : '(min-width: 640px) 640px, 100vw'} uuTien onLoi={() => setLoi(true)} />
                     </span>
                 )}
                 <span

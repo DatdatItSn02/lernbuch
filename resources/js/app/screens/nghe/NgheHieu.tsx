@@ -1,7 +1,8 @@
 import { ChevronLeft } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { CauHoiTracNghiem } from '../../components/CauHoiTracNghiem';
+import { CanhBai, NUT_TREN_CANH } from '../../components/CanhBai';
+import { CauHoiTungCau } from '../../components/CauHoiTungCau';
 import { DaiDeLuyen } from '../../components/DaiDeLuyen';
 import { TrinhPhat } from '../../components/nghe/TrinhPhat';
 import { Sheet } from '../../components/Shell';
@@ -53,26 +54,29 @@ function Hieu({ bai }: { bai: BaiNgheChiTiet }) {
     const [daGo, setDaGo] = useState(false);
     const cauHoi = bai.questions ?? [];
 
+    const coHoi = !daGo && cauHoi.length > 0;
     return (
-        <Sheet>
-            <DaiDeLuyen d={de} ghi={ghi} />
-            <div className={`${LE} pt-6 pb-4`}>
-                <Link to="/nghe" className="inline-flex min-h-11 items-center gap-1 text-label font-semibold text-ink-2 hover:text-ink">
-                    <ChevronLeft size={18} aria-hidden="true" />
-                    {t('nghe.veNghe')}
-                </Link>
-                <h1 className="text-headline font-bold break-words">
-                    {tGhep('nghe.hieuTieuDe', { ten: <span lang="de">{bai.title}</span> })}
-                </h1>
-                <p className="mt-1 text-ink-2">{t('nghe.hieuMoTa')}</p>
-            </div>
-            {daGo || cauHoi.length === 0 ? (
-                <p role={daGo ? 'alert' : undefined} className={`border-t border-line ${LE} py-5`}>
-                    {t('nghe.hieuKhongCo')}
-                </p>
-            ) : (
-                <>
-                    <div className={`flex flex-col gap-4 border-t border-line ${LE} py-5`}>
+        <div className={coHoi ? 'md:grid md:grid-cols-[minmax(0,1fr)_minmax(18rem,26rem)] md:gap-6 lg:gap-8' : ''}>
+            <div className={`min-w-0 self-start bg-sheet md:rounded-lg md:border md:border-line ${coHoi ? 'lb-chua-ngan' : ''}`}>
+                <DaiDeLuyen d={de} ghi={ghi} />
+                <CanhBai
+                    ten="lt-nghe"
+                    rong
+                    dau={
+                        <Link to="/nghe" aria-label={t('nghe.veNghe')} className={NUT_TREN_CANH}>
+                            <ChevronLeft size={24} aria-hidden="true" />
+                        </Link>
+                    }
+                >
+                    <h1 className="text-headline font-bold break-words">{tGhep('nghe.hieuTieuDe', { ten: <span lang="de">{bai.title}</span> })}</h1>
+                    <p className="mt-1 text-on-box/80">{t('nghe.hieuMoTa')}</p>
+                </CanhBai>
+                {!coHoi ? (
+                    <p role={daGo ? 'alert' : undefined} className={`${LE} py-5`}>
+                        {t('nghe.hieuKhongCo')}
+                    </p>
+                ) : (
+                    <div className={`flex flex-col gap-4 ${LE} py-5`}>
                         <TrinhPhat bai={{ ...bai, timed: false }} onMay={() => {}} onTrangThai={setTrangThai} />
                         {trangThai === 'loi' && (
                             <p role="alert" className="text-danger-ink">
@@ -80,17 +84,21 @@ function Hieu({ bai }: { bai: BaiNgheChiTiet }) {
                             </p>
                         )}
                     </div>
-                    <CauHoiTracNghiem
-                        cauHoi={cauHoi}
-                        lanTruoc={null}
-                        nop={async (answers) => (await apiNghe.traLoi(bai.id, answers, thanDe(de))).data}
-                        khiGo={() => setDaGo(true)}
-                        khiNop={(kq) => {
-                            if (kq.exam) setGhi(kq.exam.recorded);
-                        }}
-                    />
-                </>
+                )}
+            </div>
+            {coHoi && (
+                <CauHoiTungCau
+                    cauHoi={cauHoi}
+                    lanTruoc={null}
+                    moSan
+                    kiem={(tl) => apiNghe.kiemCau(bai.id, tl)}
+                    nop={async (answers) => (await apiNghe.traLoi(bai.id, answers, thanDe(de))).data}
+                    khiGo={() => setDaGo(true)}
+                    khiNop={(kq) => {
+                        if (kq.exam) setGhi(kq.exam.recorded);
+                    }}
+                />
             )}
-        </Sheet>
+        </div>
     );
 }

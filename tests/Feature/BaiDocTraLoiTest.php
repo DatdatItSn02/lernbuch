@@ -55,6 +55,41 @@ it('nộp sai dạng đều 422 ở answers và không ghi gì', function (Closu
     'trống' => fn ($a, $b) => ['answers' => []],
 ]);
 
+it('kiem-cau: chấm từng dạng câu, đáp án và câu chứng minh, không ghi gì', function () {
+    $sapXep = taoCauHoiDoc($this->bai, ['sort' => 3, 'type' => 'order', 'question' => 'Ordnen Sie.', 'answer' => '', 'distractors' => '[]', 'items' => json_encode(['Eins.', 'Zwei.', 'Drei.']), 'evidence' => null]);
+    $dien = taoCauHoiDoc($this->bai, ['sort' => 4, 'type' => 'gap', 'question' => 'Anna geht in den ___ .', 'answer' => 'Supermarkt', 'distractors' => '[]', 'evidence' => null]);
+    $ghep = taoCauHoiDoc($this->bai, ['sort' => 5, 'type' => 'match', 'question' => 'Was passt?', 'answer' => '', 'distractors' => '[]', 'evidence' => null,
+        'extra' => json_encode(['pairs' => [['Mia', 'wohnt hier'], ['Tom', 'hat einen Ball']]], JSON_UNESCAPED_UNICODE)]);
+    $kiem = fn (array $t) => $this->postJson("/api/v1/doc/{$this->bai}/kiem-cau", $t)->assertOk()->json('data');
+
+    expect($kiem(['question_id' => $this->q1, 'choice' => 'die Milch']))->toBe(['question_id' => $this->q1, 'correct' => true, 'answer' => 'die Milch', 'evidence' => 'Die Milch findet Anna nicht.'])
+        ->and($kiem(['question_id' => $this->q1, 'choice' => 'das Brot']))->toMatchArray(['correct' => false, 'answer' => 'die Milch'])
+        ->and($kiem(['question_id' => $sapXep, 'order' => ['Eins.', 'Zwei.', 'Drei.']]))->toMatchArray(['correct' => true, 'type' => 'order', 'items' => ['Eins.', 'Zwei.', 'Drei.']])
+        ->and($kiem(['question_id' => $sapXep, 'order' => ['Zwei.', 'Eins.', 'Drei.']]))->toMatchArray(['correct' => false])
+        ->and($kiem(['question_id' => $dien, 'choice' => ' supermarkt.']))->toMatchArray(['correct' => true, 'type' => 'gap', 'answer' => 'Supermarkt'])
+        ->and($kiem(['question_id' => $ghep, 'pairs' => ['wohnt hier', 'hat einen Ball']]))->toMatchArray(['correct' => true, 'type' => 'match', 'pairs' => [['Mia', 'wohnt hier'], ['Tom', 'hat einen Ball']]])
+        ->and($kiem(['question_id' => $ghep, 'pairs' => ['hat einen Ball', 'wohnt hier']]))->toMatchArray(['correct' => false]);
+    expect(DB::table('reading_progress')->count())->toBe(0);
+});
+
+it('kiem-cau sai dạng 422, bài ẩn 404, quá 60 lần một phút 429', function () {
+    $duong = "/api/v1/doc/{$this->bai}/kiem-cau";
+    foreach ([
+        ['question_id' => taoCauHoiDoc(taoBaiDoc()), 'choice' => 'die Milch'], ['question_id' => $this->q1, 'choice' => 'x'], ['question_id' => $this->q1, 'order' => ['die Milch']],
+        ['question_id' => (string) $this->q1, 'choice' => 'die Milch'], ['choice' => 'die Milch'], [],
+    ] as $than) {
+        $this->postJson($duong, $than)->assertUnprocessable()->assertJsonValidationErrors(['question_id']);
+    }
+    for ($i = 6; $i < 60; $i++) {
+        $this->postJson($duong, ['question_id' => $this->q1, 'choice' => 'die Milch'])->assertOk();
+    }
+    $this->postJson($duong, ['question_id' => $this->q1, 'choice' => 'die Milch'])->assertTooManyRequests();
+
+    DB::table('reading_texts')->where('id', $this->bai)->update(['status' => 'draft']);
+    $this->travel(2)->minutes();
+    $this->postJson($duong, ['question_id' => $this->q1, 'choice' => 'die Milch'])->assertNotFound();
+});
+
 it('bài không có câu hỏi (kể cả chỉ có câu nháp) 422', function () {
     $khong = taoBaiDoc();
     $nhap = taoCauHoiDoc($khong, ['status' => 'draft']);

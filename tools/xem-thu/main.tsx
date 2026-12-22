@@ -14,7 +14,7 @@ window.fetch = (async (u: string, init: RequestInit = {}) => {
 
 const q = new URLSearchParams(location.search);
 if (q.get('toi')) document.documentElement.dataset.theme = 'dark';
-localStorage.setItem('lernbuch.caidat.v1', JSON.stringify({ theme: q.get('toi') ? 'dark' : 'light' }));
+for (const k of ['v1', 'cho']) localStorage.setItem(`lernbuch.caidat.${k}`, JSON.stringify({ theme: q.get('toi') ? 'dark' : 'light' }));
 createRoot(document.getElementById('root')!).render(
     <StoreProvider initial={initialState()}>
         <MemoryRouter initialEntries={[q.get('d') ?? '/bai-tap/lam?bo=x&thu-tu=1&n=20']}>

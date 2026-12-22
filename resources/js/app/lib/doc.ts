@@ -89,6 +89,8 @@ async function sauKhiGhi<T>(p: Promise<T>): Promise<T> {
 }
 
 export const apiDoc = {
+    // Đợt 18c: chấm một câu, không ghi gì
+    kiemCau: async (id: number, tl: TraLoiDoc) => (await api.gui<{ data: KetQuaCauDoc }>(`/doc/${id}/kiem-cau`, tl)).data,
     // Đã đọc và điểm đổi dòng ở danh sách: quên bản đã tải để lần mở sau lấy bản mới
     daDoc: (id: number, read: boolean) => sauKhiGhi(api.sua<{ data: { read: boolean } }>(`/doc/${id}/da-doc`, { read })),
     traLoi: (id: number, answers: TraLoiDoc[], de: ThanDe = {}) =>

@@ -37,6 +37,14 @@ class BaiDocController extends Controller
         return response()->json(['data' => ['read' => BaiDoc::datDaDoc($user, (int) $bai->id, $doc)]]);
     }
 
+    /** Chấm một câu lúc làm từng câu (giao diện L đợt 18c); không ghi gì, điểm lưu ở traLoi. */
+    public function kiemCau(Request $request, string $id): JsonResponse
+    {
+        $bai = BaiDoc::lay((int) $id);
+
+        return response()->json(['data' => BaiDoc::kiemCau(BaiDoc::cauDeCham((int) $bai->id), $request->all())]);
+    }
+
     public function traLoi(Request $request, string $id): JsonResponse
     {
         $user = $this->nguoiDung($request);

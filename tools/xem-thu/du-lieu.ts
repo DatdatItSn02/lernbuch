@@ -36,6 +36,19 @@ export const API: Record<string, Muc> = {
             ],
         },
     },
+    '/api/v1/doc/7/kiem-cau': (_: URL, b: unknown) => {
+        const { question_id: id, choice } = b as { question_id: number; choice?: string };
+        const dap: Record<number, object> = {
+            21: { type: 'tfn', answer: 'nicht', evidence: null, note: 'No sister is mentioned.' },
+            25: { answer: 'einen Ball', evidence: 'Tom hat einen roten Ball dabei.' },
+            26: { type: 'gap', answer: 'Fahrrad', evidence: 'Am Samstag fährt sie mit dem Fahrrad an den See.' },
+            22: { type: 'match', answer: '', evidence: null, pairs: [['Mia', 'wohnt in der Stadt'], ['Tom', 'hat einen Ball']] },
+        };
+        return { data: { question_id: id, correct: choice === (dap[id] as { answer: string }).answer, ...dap[id] } };
+    },
+    '/api/v1/doc/7/tra-loi': {
+        data: { correct: 3, total: 4, saved: true, results: [{ question_id: 21, correct: false, answer: 'nicht', evidence: null, type: 'tfn', note: 'No sister is mentioned.' }] },
+    },
     '/api/v1/tra-chu': (url: URL) => {
         const chu = url.searchParams.get('chu');
         const the = (id: number, front: string, d: object) => ({ id, collection: 'vocab', front, article: null, word: front, gender: null, pos: null, forms: null, level: null, image: null, audio: null, starred: false, ...d });

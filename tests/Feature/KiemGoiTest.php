@@ -25,8 +25,8 @@ beforeEach(function () {
 function duongGoi(array $id): array
 {
     return [
-        ['GET', "doc/{$id['read']}", 'read'], ['PUT', "doc/{$id['read']}/da-doc", 'read'], ['POST', "doc/{$id['read']}/tra-loi", 'read'],
-        ['GET', "nghe/{$id['listen']}", 'listen'], ['POST', "nghe/{$id['listen']}/ket-qua", 'listen'], ['POST', "nghe/{$id['listen']}/tra-loi", 'listen'],
+        ['GET', "doc/{$id['read']}", 'read'], ['PUT', "doc/{$id['read']}/da-doc", 'read'], ['POST', "doc/{$id['read']}/kiem-cau", 'read'], ['POST', "doc/{$id['read']}/tra-loi", 'read'],
+        ['GET', "nghe/{$id['listen']}", 'listen'], ['POST', "nghe/{$id['listen']}/ket-qua", 'listen'], ['POST', "nghe/{$id['listen']}/kiem-cau", 'listen'], ['POST', "nghe/{$id['listen']}/tra-loi", 'listen'],
         ['POST', "nghe/{$id['listen']}/tu-vung", 'listen'], ['POST', "nghe/{$id['listen']}/tu-vung/luu", 'listen'],
         ['GET', "viet/{$id['write']}", 'write'], ['GET', "viet/{$id['write']}/bai/1", 'write'], ['POST', "viet/{$id['write']}/nop", 'write'],
         ['GET', "noi/{$id['speak']}", 'speak'], ['GET', "noi/{$id['speak']}/luot/1", 'speak'], ['POST', "noi/{$id['speak']}/nop", 'speak'],

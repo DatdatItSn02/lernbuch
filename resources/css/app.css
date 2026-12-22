@@ -339,3 +339,44 @@ html[data-dang-go] [data-an-khi-go] {
 [data-motion="reduce"] .lb-lac {
     animation: none;
 }
+
+/* Giao diện L, đợt 18c: câu chứng minh tô bằng bút dạ quang, chữ nọ nối chữ kia */
+@keyframes lb-da-quang {
+    from { background-size: 0 100%; }
+}
+
+.lb-da-quang {
+    background: linear-gradient(color-mix(in oklch, var(--color-nhan) 38%, transparent), color-mix(in oklch, var(--color-nhan) 38%, transparent)) no-repeat 0 0 / 100% 100%;
+    animation: lb-da-quang 150ms linear both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lb-da-quang {
+        animation: none;
+    }
+}
+
+[data-motion="reduce"] .lb-da-quang {
+    animation: none;
+}
+
+/* Đợt 18c: điện thoại đang có ngăn kéo câu hỏi thì thanh điều hướng nhường chỗ; đang gõ thì ngăn kéo đứng trên thanh nhập */
+@media (max-width: 47.99rem) {
+    html[data-lam-bai] nav[data-an-khi-go] {
+        display: none;
+    }
+
+    /* Cuối bài vẫn cuộn lên được trên ngăn kéo đang thu hay đang mở */
+    .lb-chua-ngan {
+        padding-bottom: 4rem;
+    }
+
+    html[data-lam-bai="mo"] .lb-chua-ngan {
+        padding-bottom: 64dvh;
+    }
+
+    html[data-dang-go] [data-ngan-keo] {
+        bottom: calc(var(--day-ban-phim, 0px) + 3.4rem);
+        max-height: calc(100dvh - var(--day-ban-phim, 0px) - 8rem);
+    }
+}

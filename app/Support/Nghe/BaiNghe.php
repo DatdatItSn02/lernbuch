@@ -9,6 +9,7 @@ use App\Support\Doc\BaiDoc;
 use App\Support\NoiDung;
 use App\Support\QuyenLoi;
 use Illuminate\Database\Query\Builder;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use stdClass;
@@ -261,11 +262,15 @@ final class BaiNghe
      */
     public static function chamNgheHieu(stdClass $b, mixed $traLoi): array
     {
-        $cau = $b->owner_user_id === null
+        return BaiDoc::chamCauHoi(self::cauDeCham($b), $traLoi);
+    }
+
+    /** Câu nghe hiểu của bài thư viện, đủ cột để chấm; bài riêng thì rỗng. */
+    public static function cauDeCham(stdClass $b): Collection
+    {
+        return $b->owner_user_id === null
             ? self::cauHoi((int) $b->id)->get(['id', 'answer', 'distractors', 'evidence'])->keyBy('id')
             : collect();
-
-        return BaiDoc::chamCauHoi($cau, $traLoi);
     }
 
     /** @return array{library: list<array<string, mixed>>, mine: list<array<string, mixed>>, failed: list<array{id: int, title: string, count: int}>} */

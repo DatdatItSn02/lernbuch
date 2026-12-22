@@ -1,9 +1,10 @@
 // G5 tuần 8, mục tự kiểm 9, 12: màn Nghe hiểu (trình phát, câu hỏi chấm ở máy chủ, dải đề luyện); link ở danh sách bài nghe.
-import { fireEvent, screen, within } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Tuyen } from '../../../test/fakeApi';
 import { giaNoiDung } from '../../../test/noiDungGia';
 import { renderApp } from '../../../test/render';
+import { chonO, kiemTheo, lamCau } from '../../../test/tungCau';
 
 const CAU = [
     { id: 31, kind: 'detail', question: 'Was möchte die Person?', options: ['einen Tee', 'einen Kaffee', 'ein Wasser'] },
@@ -40,9 +41,10 @@ const ketQua = (them = {}): Tuyen => () => ({
         },
     },
 });
-const chonDu = () => {
-    fireEvent.click(screen.getByRole('radio', { name: 'einen Kaffee' }));
-    fireEvent.click(screen.getByRole('radio', { name: 'Abend' }));
+const KIEM = { 'POST /api/v1/nghe/5/kiem-cau': kiemTheo(ketQua()) };
+const lamHet = async () => {
+    await lamCau(chonO('einen Kaffee'));
+    await lamCau(chonO('Abend'));
 };
 
 describe('Nghe hiểu', () => {
@@ -53,7 +55,7 @@ describe('Nghe hiểu', () => {
     afterEach(() => vi.restoreAllMocks());
 
     it('tiêu đề, trình phát có điều khiển, không lộ lời thoại; nộp, kết quả từng câu', async () => {
-        const goi = giaNoiDung({ 'GET /api/v1/nghe/5': tuyenBai(), 'POST /api/v1/nghe/5/tra-loi': ketQua() });
+        const goi = giaNoiDung({ ...KIEM, 'GET /api/v1/nghe/5': tuyenBai(), 'POST /api/v1/nghe/5/tra-loi': ketQua() });
         const { container } = renderApp('/nghe/5/cau-hoi');
         const h1 = await screen.findByRole('heading', { level: 1 });
         expect(h1.textContent).toBe('Nghe hiểu: Im Café');
@@ -62,16 +64,16 @@ describe('Nghe hiểu', () => {
         expect(container.textContent).not.toContain('Guten Morgen.');
         expect(screen.queryByText(/Bạn đang làm một đề luyện/)).toBeNull();
 
-        chonDu();
-        fireEvent.click(screen.getByRole('button', { name: 'Nộp bài' }));
-        expect((await screen.findByText('Bạn đúng 1/2 câu.')).getAttribute('role')).toBe('status');
-        expect(goi.find((g) => g.method === 'POST')?.body).toEqual({
+        await lamHet();
+        expect(await screen.findByRole('heading', { name: '1/2 câu đúng' })).toBeTruthy();
+        expect(goi.find((g) => g.url.endsWith('/tra-loi'))?.body).toEqual({
             answers: [
                 { question_id: 31, choice: 'einen Kaffee' },
                 { question_id: 32, choice: 'Abend' },
             ],
         });
-        expect(screen.getByText('Chưa đúng')).toBeTruthy();
+        expect(screen.getByText('Welche Tageszeit ist es?')).toBeTruthy();
+        expect(screen.queryByRole('button', { name: 'Xem trong bài' })).toBeNull();
     });
 
     it('bài không có câu hỏi: câu báo, không có trình phát', async () => {
@@ -82,14 +84,13 @@ describe('Nghe hiểu', () => {
     });
 
     it('trong đề luyện: dải đề, thân có tham số đề, recorded true đổi câu', async () => {
-        const goi = giaNoiDung({ 'GET /api/v1/nghe/5': tuyenBai(), 'POST /api/v1/nghe/5/tra-loi': ketQua({ exam: { recorded: true } }) });
+        const goi = giaNoiDung({ ...KIEM, 'GET /api/v1/nghe/5': tuyenBai(), 'POST /api/v1/nghe/5/tra-loi': ketQua({ exam: { recorded: true } }) });
         renderApp('/nghe/5/cau-hoi?de=3&luot=40&phan=8');
         await screen.findByRole('heading', { level: 1 });
         expect(screen.getByText(/Bạn đang làm một đề luyện/)).toBeTruthy();
-        chonDu();
-        fireEvent.click(screen.getByRole('button', { name: 'Nộp bài' }));
+        await lamHet();
         expect(await screen.findByText('Đã ghi kết quả phần này vào đề.')).toBeTruthy();
-        expect(goi.find((g) => g.method === 'POST')?.body).toMatchObject({ exam_attempt: 40, exam_part: 8 });
+        expect(goi.find((g) => g.url.endsWith('/tra-loi'))?.body).toMatchObject({ exam_attempt: 40, exam_part: 8 });
     });
 
     it('danh sách bài nghe: link "Nghe hiểu (2 câu hỏi)" chỉ ở bài có câu hỏi', async () => {

@@ -153,7 +153,7 @@ Bản mẫu màn 4.
 
 - [x] 18a (22/12, trên nhánh): thanh nhập, phím ký tự, nhắc bàn phím tiếng Việt.
 - [x] 18d (22/12, trên nhánh): tra chữ (gộp, bất quy tắc, tên riêng, đo).
-- [ ] 18c: trả lời từng câu, hai cột.
+- [x] 18c (22/12, trên nhánh): trả lời từng câu, hai cột.
 - [ ] 18b: dòng đang đọc, máy phát dính đáy.
 - [ ] 18e: micro ở mọi màn Nói.
 - [ ] 18f: ba cỡ màn.
@@ -174,6 +174,12 @@ Bản mẫu màn 4.
   - Có từ gốc mà chưa có thẻ ("vom") thì vẫn hiện "vom = von + dem" cùng câu chưa có.
   - Nút sao trong thẻ tra đổi chữ thành "Lưu vào sổ tay" / "Đã lưu vào sổ tay". Màn Tra từ chưa gộp (lệch số `meta.total`).
   - `app:do-tra-chu` và workflow `do-tra-chu` chạy trên web thật sau khi đợt 18 lên `main`.
+- **18c (22/12):**
+  - `components/CauHoiTungCau.tsx` thay hẳn `CauHoiTracNghiem.tsx` (đã xoá). Lỗi mạng: chấm một câu thì bấm lại "Kiểm tra"; gửi cả bài thì nút thành "Gửi lại".
+  - Điện thoại: ngăn kéo nằm chỗ thanh điều hướng (`html[data-lam-bai]` ẩn thanh ấy); bài đọc thu sẵn để đọc trước, nghe hiểu mở sẵn. Lỗi `text-success-ink`, `text-danger-ink` chưa từng có màu (token thiếu) nay đã có trong `design/tokens.css`, nên câu báo lỗi khắp app hiện màu đỏ đúng ý ban đầu.
+  - Bài trái không cuộn riêng: cả trang cuộn, thẻ câu hỏi bên phải dính (cùng kết quả, không có hai thanh cuộn).
+  - "Bài tiếp" thành "Bài khác" (về danh sách): API bài đọc không cho biết bài kế.
+  - `CauBamDuoc` giữ dấu câu liền chữ trước (trước đây dấu chấm có thể rớt xuống đầu dòng).
 
 ## 12. Bàn giao sau 18a (Fable viết 22/12, 08:50): làm sao cho ít tốn
 
@@ -255,4 +261,3 @@ Theo 2b.5 (khác mục 7.1): **không micro tròn, không vòng lan, không nề
 ### 12.7. Đợt 18f (ba cỡ màn, đợt cuối)
 
 `playwright.config.ts` do phiên Xoá nội dung giữ: ghi một dòng ở mục Yêu cầu của `docs/phoi-hop.md` rồi **thêm đúng một dự án** `may-tinh-bang` (`viewport 820 × 1180`, `hasTouch: true`, `storageState`, `MICRO_GIA`, `testMatch: /luyen-tap-ba-co\.spec\.ts/`), không sửa dòng nào khác; hai dự án cũ thêm spec mới vào luồng chạy bình thường. Trước khi viết spec, chụp đủ ba cỡ bằng `tools/xem-thu` (đã có cỡ `may-tinh-bang`) và sửa lệch tại máy; spec chỉ để giữ kết quả. Xong thì làm bước 8 của 12.1.
-

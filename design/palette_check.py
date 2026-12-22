@@ -36,6 +36,9 @@ PAIRS = [
     ("tim", "sunken", 3.0), ("ink-3", "paper", 3.0),
     # Nút chính màu nhấn (giao diện L: màu mơ)
     ("on-nhan", "nhan", 4.5), ("on-nhan", "nhan-strong", 4.5),
+    # Đợt 18: màu đúng (chữ và nền nhãn), khối nổi trên nền box
+    ("success-ink", "sheet", 4.5), ("success-ink", "paper", 4.5), ("paper", "success-ink", 4.5), ("paper", "pen", 4.5),
+    ("on-box", "box-2", 4.5), ("on-box-2", "box-2", 4.5), ("on-box-2", "box", 4.5),
 ]
 
 OKLCH = re.compile(r"--color-([\w-]+)\s*:\s*oklch\(\s*([\d.]+)%\s+([\d.]+)\s+([\d.]+)\s*\)")

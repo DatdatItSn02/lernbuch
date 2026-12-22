@@ -54,6 +54,14 @@ class NgheController extends Controller
         return response()->json(['data' => BaiNghe::chiTiet($user, BaiNghe::lay($user, (int) $id))]);
     }
 
+    /** Chấm một câu nghe hiểu lúc làm từng câu (giao diện L đợt 18c); không ghi gì. */
+    public function kiemCau(Request $request, string $id): JsonResponse
+    {
+        $bai = BaiNghe::lay($this->nguoiDung($request), (int) $id);
+
+        return response()->json(['data' => BaiDoc::kiemCau(BaiNghe::cauDeCham($bai), $request->all())]);
+    }
+
     /** Nghe hiểu (G5 tuần 8): chấm trắc nghiệm, không lưu; trong đề luyện thì ghi kết quả phần. */
     public function traLoi(Request $request, string $id): JsonResponse
     {

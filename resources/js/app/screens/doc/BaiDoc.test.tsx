@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { toiMau, type Tuyen } from '../../../test/fakeApi';
 import { giaNoiDung } from '../../../test/noiDungGia';
 import { renderApp, renderAppCoTaiKhoan } from '../../../test/render';
+import { chonO, kiemTheo, lamCau, nutKiem } from '../../../test/tungCau';
 
 const CAU = [
     { id: 11, kind: 'main', question: 'Was kauft Anna?', options: ['Brot', 'Milch', 'Äpfel'] },
@@ -46,9 +47,11 @@ async function mo(doi: Record<string, Tuyen> = {}, bai = {}) {
     await screen.findByRole('heading', { level: 1, name: 'Im Supermarkt' });
     return goi;
 }
-const chonDu = () => {
-    fireEvent.click(screen.getByRole('radio', { name: 'Brot' }));
-    fireEvent.click(screen.getByRole('radio', { name: 'das Brot' }));
+const KIEM = { 'POST /api/v1/doc/5/kiem-cau': kiemTheo(ketQua) };
+const nopDuoc = (goi: { method: string; url: string; body: unknown }[]) => goi.filter((g) => g.url.endsWith('/tra-loi')).map((g) => g.body);
+const lamHet = async () => {
+    await lamCau(chonO('Brot'));
+    await lamCau(chonO('das Brot'));
 };
 
 describe('Bài đọc: một bài', () => {
@@ -103,51 +106,86 @@ describe('Bài đọc: một bài', () => {
         expect(within(bang).queryByRole('button', { name: /sao/ })).toBeNull();
     });
 
-    it('Nộp tắt tới khi chọn đủ; nộp xong hiện Đúng/Chưa đúng bằng chữ, đáp án, câu trong bài, dòng tổng, radio khoá; Làm lại', async () => {
-        const goi = await mo({ 'POST /api/v1/doc/5/tra-loi': ketQua });
-        const nop = screen.getByRole('button', { name: 'Nộp bài' }) as HTMLButtonElement;
-        expect(nop.disabled).toBe(true);
-        fireEvent.click(screen.getByRole('radio', { name: 'Brot' }));
-        expect(nop.disabled).toBe(true);
-        fireEvent.click(screen.getByRole('radio', { name: 'das Brot' }));
-        expect(nop.disabled).toBe(false);
-        fireEvent.click(nop);
-
-        expect((await screen.findByText('Bạn đúng 1/2 câu.')).getAttribute('role')).toBe('status');
-        expect(goi.find((g) => g.method === 'POST')?.body).toEqual({
-            answers: [
-                { question_id: 11, choice: 'Brot' },
-                { question_id: 12, choice: 'das Brot' },
-            ],
-        });
-        const [q1, q2] = screen.getAllByRole('group').filter((g) => g.tagName === 'FIELDSET');
-        expect(within(q1).getByText('Đúng')).toBeTruthy();
-        expect(within(q2).getByText('Chưa đúng')).toBeTruthy();
-        expect(within(q2).getByText(/^Đáp án:/).textContent).toBe('Đáp án: die Milch');
-        expect(within(q2).getByText('Trong bài:')).toBeTruthy();
-        expect(within(q2).getByRole('group', { name: 'Bấm một chữ trong câu để tra nghĩa.' })).toBeTruthy();
+    it('từng câu: chưa chọn thì nút tắt; chấm xong tô đúng sai, khoá lựa chọn; hết câu mới gửi đủ một lần; kết quả, câu sai, Làm lại', async () => {
+        const goi = await mo({ ...KIEM, 'POST /api/v1/doc/5/tra-loi': ketQua });
+        expect(nutKiem().disabled).toBe(true);
+        expect(screen.queryByText('Was findet Anna nicht?')).toBeNull();
+        await lamCau(chonO('Brot'), false);
+        expect(goi.at(-1)).toMatchObject({ url: '/api/v1/doc/5/kiem-cau', body: { question_id: 11, choice: 'Brot' } });
+        expect(within(screen.getByRole('region', { name: 'Câu hỏi' })).getByRole('status').textContent).toBe('Đúng');
+        expect(document.activeElement?.textContent).toBe('Câu tiếp');
         expect(screen.getAllByRole('radio').every((r) => (r as HTMLInputElement).disabled)).toBe(true);
+        fireEvent.click(screen.getByRole('button', { name: 'Câu tiếp' }));
+
+        expect(screen.getByRole('heading', { name: 'Was findet Anna nicht?' })).toBeTruthy();
+        expect([...document.querySelectorAll('[data-vach]')[0].children].map((x) => (x as HTMLElement).dataset.o)).toEqual(['dung', 'nay']);
+        await lamCau(chonO('das Brot'), false);
+        expect(within(screen.getByRole('region', { name: 'Câu hỏi' })).getByRole('status').textContent).toBe('Chưa đúng');
+        expect([...document.querySelectorAll<HTMLElement>('[data-lc]')].map((x) => x.dataset.lc)).toEqual(['sai', 'dung']);
+        expect(within(screen.getByRole('region', { name: 'Câu hỏi' })).getByRole('group', { name: 'Bấm một chữ trong câu để tra nghĩa.' })).toBeTruthy();
+        expect(nopDuoc(goi)).toEqual([]);
+        fireEvent.click(screen.getByRole('button', { name: 'Xem kết quả' }));
+
+        expect(await screen.findByRole('heading', { name: '1/2 câu đúng' })).toBeTruthy();
+        expect(nopDuoc(goi)).toEqual([
+            {
+                answers: [
+                    { question_id: 11, choice: 'Brot' },
+                    { question_id: 12, choice: 'das Brot' },
+                ],
+            },
+        ]);
+        expect(screen.getByText(/^Đáp án:/).textContent).toBe('Đáp án: die Milch');
+        expect(screen.queryByText('Was kauft Anna?')).toBeNull();
         expect(screen.getByRole('button', { name: 'Đã đọc (bấm để bỏ)' })).toBeTruthy();
 
         fireEvent.click(screen.getByRole('button', { name: 'Làm lại' }));
+        expect(screen.getByRole('heading', { name: 'Was kauft Anna?' })).toBeTruthy();
         expect(screen.getAllByRole('radio').some((r) => (r as HTMLInputElement).checked)).toBe(false);
-        expect(screen.queryByText('Đúng')).toBeNull();
-        expect((screen.getByRole('button', { name: 'Nộp bài' }) as HTMLButtonElement).disabled).toBe(true);
+        expect(nutKiem().disabled).toBe(true);
     });
 
-    it('nộp lỗi 422: báo và giữ lựa chọn', async () => {
-        await mo({ 'POST /api/v1/doc/5/tra-loi': () => ({ status: 422, json: { message: 'x', errors: { answers: ['x'] } } }) });
-        chonDu();
-        fireEvent.click(screen.getByRole('button', { name: 'Nộp bài' }));
+    it('điện thoại: ngăn kéo câu hỏi thu sẵn, bấm tay nắm để mở; rời màn thì trả lại thanh điều hướng', async () => {
+        giaNoiDung({ 'GET /api/v1/doc/5': tuyenBai() });
+        const { unmount } = renderApp('/doc/5');
+        const nut = await screen.findByRole('button', { name: /Mở câu hỏi/ });
+        expect(nut.getAttribute('aria-expanded')).toBe('false');
+        expect(document.documentElement.dataset.lamBai).toBe('thu');
+        fireEvent.click(nut);
+        expect(screen.getByRole('button', { name: /Thu câu hỏi lại/ }).getAttribute('aria-expanded')).toBe('true');
+        expect(document.documentElement.dataset.lamBai).toBe('mo');
+        unmount();
+        expect(document.documentElement.dataset.lamBai).toBeUndefined();
+    });
+
+    it('chấm một câu lỗi: báo, giữ lựa chọn, bấm lại được', async () => {
+        let loi = true;
+        await mo({ 'POST /api/v1/doc/5/kiem-cau': (b, u) => (loi ? { status: 500, json: {} } : kiemTheo(ketQua)(b, u)) });
+        chonO('Brot')();
+        fireEvent.click(nutKiem());
         expect((await screen.findByRole('alert')).textContent).toBe('Chưa nộp được, thử lại.');
         expect((screen.getByRole('radio', { name: 'Brot' }) as HTMLInputElement).checked).toBe(true);
-        expect((screen.getByRole('radio', { name: 'Brot' }) as HTMLInputElement).disabled).toBe(false);
+        loi = false;
+        fireEvent.click(nutKiem());
+        expect(await screen.findByRole('button', { name: 'Câu tiếp' })).toBeTruthy();
+        expect(screen.queryByRole('alert')).toBeNull();
     });
 
-    it('nộp nhận 404 (bài vừa bị gỡ): thay thân bằng câu báo và link về danh sách', async () => {
-        await mo({ 'POST /api/v1/doc/5/tra-loi': () => ({ status: 404, json: { code: 'khong_thay' } }) });
-        chonDu();
-        fireEvent.click(screen.getByRole('button', { name: 'Nộp bài' }));
+    it('gửi kết quả lỗi: giữ câu trả lời, có nút Gửi lại', async () => {
+        let loi = true;
+        const goi = await mo({ ...KIEM, 'POST /api/v1/doc/5/tra-loi': (b, u) => (loi ? { status: 422, json: { message: 'x', errors: { answers: ['x'] } } } : ketQua(b, u)) });
+        await lamHet();
+        expect((await screen.findByRole('alert')).textContent).toBe('Chưa nộp được, thử lại.');
+        loi = false;
+        fireEvent.click(screen.getByRole('button', { name: 'Gửi lại' }));
+        expect(await screen.findByRole('heading', { name: '1/2 câu đúng' })).toBeTruthy();
+        expect(nopDuoc(goi)[1]).toEqual(nopDuoc(goi)[0]);
+    });
+
+    it('chấm nhận 404 (bài vừa bị gỡ): thay thân bằng câu báo và link về danh sách', async () => {
+        await mo({ 'POST /api/v1/doc/5/kiem-cau': () => ({ status: 404, json: { code: 'khong_thay' } }) });
+        chonO('Brot')();
+        fireEvent.click(nutKiem());
         expect((await screen.findByRole('alert')).textContent).toContain('Bài này vừa được gỡ khỏi thư viện.');
         expect(screen.queryByRole('radio')).toBeNull();
         expect(screen.queryByText('Anna geht in den Supermarkt.')).toBeNull();
@@ -165,8 +203,8 @@ describe('Bài đọc: một bài', () => {
         unmount();
 
         await mo({}, { questions: [] });
-        expect(screen.queryByRole('heading', { name: 'Câu hỏi' })).toBeNull();
-        expect(screen.queryByRole('button', { name: 'Nộp bài' })).toBeNull();
+        expect(screen.queryByRole('region', { name: 'Câu hỏi' })).toBeNull();
+        expect(screen.queryByRole('button', { name: 'Kiểm tra' })).toBeNull();
     });
 
     it('bài không có (404) hay mã sai: trang không thấy', async () => {
@@ -182,6 +220,7 @@ describe('Bài đọc: một bài', () => {
     it('G5 tuần 8: mở từ đề luyện thì có dải đề, lượt nộp mang tham số đề; recorded true, false đổi câu', async () => {
         let ghi = true;
         const goi = giaNoiDung({
+            ...KIEM,
             'GET /api/v1/doc/5': tuyenBai(),
             'POST /api/v1/doc/5/tra-loi': () => ({ json: { data: { ...(ketQua(null, new URL('http://x')).json as { data: object }).data, exam: { recorded: ghi } } } }),
         });
@@ -189,27 +228,24 @@ describe('Bài đọc: một bài', () => {
         await screen.findByRole('heading', { level: 1, name: 'Im Supermarkt' });
         expect(screen.getByText(/Bạn đang làm một đề luyện/)).toBeTruthy();
         expect(screen.getByRole('link', { name: 'Quay lại đề' }).getAttribute('href')).toBe('/de-luyen/3');
-        chonDu();
-        fireEvent.click(screen.getByRole('button', { name: 'Nộp bài' }));
+        await lamHet();
         expect(await screen.findByText('Đã ghi kết quả phần này vào đề.')).toBeTruthy();
-        expect(goi.find((g) => g.method === 'POST')?.body).toMatchObject({ exam_attempt: 40, exam_part: 7 });
+        expect(nopDuoc(goi)[0]).toMatchObject({ exam_attempt: 40, exam_part: 7 });
 
         ghi = false;
         fireEvent.click(screen.getByRole('button', { name: 'Làm lại' }));
-        chonDu();
-        fireEvent.click(screen.getByRole('button', { name: 'Nộp bài' }));
+        await lamHet();
         expect((await screen.findByText(/Kết quả này không được ghi vào đề/)).getAttribute('role')).toBe('status');
     });
 
     it('G5 tuần 8: không có tham số đề (hay tham số sai) thì không có dải, thân gửi đi như cũ', async () => {
-        const goi = giaNoiDung({ 'GET /api/v1/doc/5': tuyenBai(), 'POST /api/v1/doc/5/tra-loi': ketQua });
+        const goi = giaNoiDung({ ...KIEM, 'GET /api/v1/doc/5': tuyenBai(), 'POST /api/v1/doc/5/tra-loi': ketQua });
         renderApp('/doc/5?de=3&luot=abc&phan=7');
         await screen.findByRole('heading', { level: 1, name: 'Im Supermarkt' });
         expect(screen.queryByText(/Bạn đang làm một đề luyện/)).toBeNull();
-        chonDu();
-        fireEvent.click(screen.getByRole('button', { name: 'Nộp bài' }));
-        await screen.findByText('Bạn đúng 1/2 câu.');
-        expect(Object.keys(goi.find((g) => g.method === 'POST')?.body as object)).toEqual(['answers']);
+        await lamHet();
+        await screen.findByRole('heading', { name: '1/2 câu đúng' });
+        expect(Object.keys(nopDuoc(goi)[0] as object)).toEqual(['answers']);
     });
 
     // Việc từ, nghe, đọc B6: ba loại câu hỏi mới
@@ -236,49 +272,49 @@ describe('Bài đọc: một bài', () => {
             },
         });
 
-        it('vẽ đúng từng loại; nút lên xuống đổi thứ tự, đầu cuối khoá; chưa điền từ thì Nộp khoá; nộp gửi đúng thân; kết quả; Làm lại', async () => {
-            const goi = await mo({ 'POST /api/v1/doc/5/tra-loi': ketQuaBon }, { questions: BON });
+        it('vẽ đúng từng loại; nút lên xuống đổi thứ tự, đầu cuối khoá; chưa điền từ thì nút khoá; gửi đúng thân; kết quả', async () => {
+            const goi = await mo({ 'POST /api/v1/doc/5/kiem-cau': kiemTheo(ketQuaBon), 'POST /api/v1/doc/5/tra-loi': ketQuaBon }, { questions: BON });
+            await lamCau(chonO('Brot'));
             // tfn: nhãn tiếng Việt, gửi mã
             expect(screen.getByRole('radio', { name: 'Đúng' })).toBeTruthy();
             expect(screen.getByRole('radio', { name: 'Không có trong bài' })).toBeTruthy();
+            await lamCau(chonO('Sai'));
             // order
             const len = (cau: string) => screen.getByRole('button', { name: `Đưa lên: ${cau}` }) as HTMLButtonElement;
             const xuong = (cau: string) => screen.getByRole('button', { name: `Đưa xuống: ${cau}` }) as HTMLButtonElement;
             expect(len('Sie bezahlt.').disabled).toBe(true);
             expect(xuong('Sie kauft Brot.').disabled).toBe(true);
-            fireEvent.click(xuong('Sie bezahlt.'));
-            fireEvent.click(xuong('Sie bezahlt.'));
-            // gap
-            const o = screen.getByLabelText('Từ cần điền') as HTMLInputElement;
-            kiemOGoDuc(o);
-            expect(o.getAttribute('lang')).toBe('de');
-
-            fireEvent.click(screen.getByRole('radio', { name: 'Brot' }));
-            fireEvent.click(screen.getByRole('radio', { name: 'Sai' }));
-            const nop = screen.getByRole('button', { name: 'Nộp bài' }) as HTMLButtonElement;
-            expect(nop.disabled).toBe(true);
-            fireEvent.change(o, { target: { value: '   ' } });
-            expect(nop.disabled).toBe(true);
-            fireEvent.change(o, { target: { value: 'supermarkt' } });
-            fireEvent.click(nop);
-            expect(await screen.findByText('Bạn đúng 3/4 câu.')).toBeTruthy();
-            expect(goi.find((g) => g.method === 'POST')?.body).toEqual({
-                answers: [
-                    { question_id: 21, choice: 'Brot' },
-                    { question_id: 22, choice: 'falsch' },
-                    { question_id: 23, order: ['Anna geht los.', 'Sie kauft Brot.', 'Sie bezahlt.'] },
-                    { question_id: 24, choice: 'supermarkt' },
-                ],
-            });
+            await lamCau(() => {
+                fireEvent.click(xuong('Sie bezahlt.'));
+                fireEvent.click(xuong('Sie bezahlt.'));
+            }, false);
             expect(screen.getByText('Thứ tự đúng:')).toBeTruthy();
-            expect(o.readOnly).toBe(true);
             expect(len('Sie kauft Brot.').disabled).toBe(true);
+            fireEvent.click(screen.getByRole('button', { name: 'Câu tiếp' }));
+            // gap
+            const o = screen.getByRole<HTMLInputElement>('textbox', { name: 'Từ cần điền' });
+            kiemOGoDuc(o);
+            expect(nutKiem().disabled).toBe(true);
+            fireEvent.change(o, { target: { value: '   ' } });
+            expect(nutKiem().disabled).toBe(true);
+            await lamCau(() => fireEvent.change(o, { target: { value: 'supermarkt' } }), false);
+            expect(o.readOnly).toBe(true);
+            expect(screen.getByText(/^Đáp án:/).textContent).toBe('Đáp án: Supermarkt');
+            fireEvent.click(screen.getByRole('button', { name: 'Xem kết quả' }));
+
+            expect(await screen.findByRole('heading', { name: '3/4 câu đúng' })).toBeTruthy();
+            expect(nopDuoc(goi)).toEqual([
+                {
+                    answers: [
+                        { question_id: 21, choice: 'Brot' },
+                        { question_id: 22, choice: 'falsch' },
+                        { question_id: 23, order: ['Anna geht los.', 'Sie kauft Brot.', 'Sie bezahlt.'] },
+                        { question_id: 24, choice: 'supermarkt' },
+                    ],
+                },
+            ]);
             // Đáp án tfn hiện nhãn, không hiện mã
             expect(screen.queryByText('falsch')).toBeNull();
-
-            fireEvent.click(screen.getByRole('button', { name: 'Làm lại' }));
-            expect((screen.getByLabelText('Từ cần điền') as HTMLInputElement).value).toBe('');
-            expect(len('Sie bezahlt.').disabled).toBe(true);
         });
     });
 });

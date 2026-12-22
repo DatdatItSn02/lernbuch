@@ -421,12 +421,12 @@ export function NutDay({ onClick, children, nutRef, disabled = false }: { onClic
 }
 
 /** Giao diện L, đợt 18a: dải kết quả dính đáy sau khi chấm: đúng nền xanh, sai nền mực, cạnh đó là nút Tiếp. */
-export function DaiKetQua({ diem, chu, phu, onTiep, nutRef, children }: { diem: 0 | 1 | 2; chu: string; phu?: ReactNode; onTiep: () => void; nutRef?: Ref<HTMLButtonElement>; children: ReactNode }) {
+export function DaiKetQua({ tinh = false, diem, chu, phu, onTiep, nutRef, children }: { /** Nằm trong khối chứa nó (ngăn kéo câu hỏi), không dính đáy màn. */ tinh?: boolean; diem: 0 | 1 | 2; chu: string; phu?: ReactNode; onTiep: () => void; nutRef?: Ref<HTMLButtonElement>; children: ReactNode }) {
     const Icon = diem === 0 ? X : Check;
     return (
         <footer
             data-dai-ket-qua={diem}
-            className={`fixed inset-x-0 bottom-0 z-10 pb-[env(safe-area-inset-bottom)] ${diem === 2 ? 'bg-[oklch(43%_0.09_165)] text-[oklch(97.5%_0.008_75)]' : 'bg-box text-on-box'}`}
+            className={`${tinh ? 'shrink-0 md:rounded-b-lg' : 'fixed inset-x-0 bottom-0 z-10'} pb-[env(safe-area-inset-bottom)] ${diem === 2 ? 'bg-[oklch(43%_0.09_165)] text-[oklch(97.5%_0.008_75)]' : 'bg-box text-on-box'}`}
         >
             <div className="mx-auto flex max-w-[640px] items-center gap-3 px-4 py-3">
                 <div role="status" className="lb-len min-w-0 flex-1">

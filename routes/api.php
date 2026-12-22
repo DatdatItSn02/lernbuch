@@ -90,6 +90,7 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     Route::delete('nghe/{id}', [NgheController::class, 'destroy'])->whereNumber('id')->middleware('throttle:60,1,nghe');
     Route::post('nghe/{id}/ket-qua', [NgheController::class, 'ketQua'])->whereNumber('id')->middleware(['throttle:120,1,nghe-kq', 'goi:listen']);
     Route::post('nghe/{id}/tra-loi', [NgheController::class, 'traLoi'])->whereNumber('id')->middleware(['throttle:60,1,nghe-hoi', 'goi:listen']);
+    Route::post('nghe/{id}/kiem-cau', [NgheController::class, 'kiemCau'])->whereNumber('id')->middleware(['throttle:60,1,nghe-kiem', 'goi:listen']);
     Route::post('nghe/{id}/tu-vung', [NgheController::class, 'tuVung'])->whereNumber('id')->middleware(['throttle:10,1,rut-tu', 'goi:listen']);
     Route::post('nghe/{id}/tu-vung/luu', [NgheController::class, 'luuTuVung'])->whereNumber('id')->middleware(['throttle:10,1,rut-tu', 'goi:listen']);
 
@@ -97,6 +98,7 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     Route::get('doc', [BaiDocController::class, 'index']);
     Route::get('doc/{id}', [BaiDocController::class, 'show'])->whereNumber('id')->middleware('goi:read');
     Route::put('doc/{id}/da-doc', [BaiDocController::class, 'daDoc'])->whereNumber('id')->middleware(['throttle:60,1,doc', 'goi:read']);
+    Route::post('doc/{id}/kiem-cau', [BaiDocController::class, 'kiemCau'])->whereNumber('id')->middleware(['throttle:60,1,doc-kiem', 'goi:read']);
     Route::post('doc/{id}/tra-loi', [BaiDocController::class, 'traLoi'])->whereNumber('id')->middleware(['throttle:60,1,doc', 'goi:read']);
     // G5 tuần 6: bài viết theo đề, AI chấm
     Route::get('viet', [BaiVietController::class, 'index']);

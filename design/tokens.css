@@ -43,6 +43,11 @@
 
     /* Trạng thái */
     --color-danger: oklch(50% 0.19 25);
+    /* Đợt 18c: chữ báo lỗi (danger-ink) và màu đúng; box-2 là khối nổi trên nền box (máy phát, thu âm) */
+    --color-danger-ink: var(--color-danger);
+    --color-success-ink: oklch(43% 0.09 165);
+    --color-box-2: oklch(28% 0.026 268);
+    --color-on-box-2: oklch(80% 0.018 268);
     --color-danger-tint: oklch(95.5% 0.02 25);
     --color-warning: oklch(78% 0.14 80);
     --color-warning-ink: oklch(45% 0.09 70);
@@ -152,6 +157,9 @@
     --color-on-box: oklch(93% 0.008 75);
     --color-box-pen: oklch(50% 0.13 45);
     --color-danger: oklch(72% 0.15 25);
+    --color-success-ink: oklch(76% 0.11 165);
+    --color-box-2: oklch(28% 0.026 268);
+    --color-on-box-2: oklch(80% 0.018 268);
     --color-danger-tint: oklch(30% 0.07 25);
     --color-warning: oklch(80% 0.13 80);
     --color-warning-ink: oklch(85% 0.11 85);
@@ -247,6 +255,7 @@
     --color-on-box: oklch(97% 0.006 75);
     --color-box-pen: oklch(38% 0.095 45);
     --color-danger: oklch(83% 0.09 25);
+    --color-success-ink: oklch(86% 0.09 165);
     --color-danger-tint: oklch(24% 0.05 25);
     --color-warning-ink: oklch(90% 0.09 85);
     --color-info: oklch(85% 0.075 250);

@@ -64,6 +64,21 @@ it('chấm đúng, sai; không ghi bảng nào', function () {
     expect(demBangNgheHieu())->toBe([0, 0, 0, 0]);
 });
 
+it('kiem-cau: chấm một câu nghe hiểu, không ghi; sai dạng, bài riêng 422, bài nháp hay của người khác 404', function () {
+    $truoc = demBangNgheHieu();
+    $duong = "/api/v1/nghe/{$this->bai}/kiem-cau";
+    $this->postJson($duong, ['question_id' => $this->q1, 'choice' => 'einen Tee'])->assertOk()
+        ->assertExactJson(['data' => ['question_id' => $this->q1, 'correct' => false, 'answer' => 'einen Kaffee', 'evidence' => 'Ich hätte gern einen Kaffee.']]);
+    $this->postJson($duong, ['question_id' => $this->q1, 'choice' => 'Mittag'])->assertUnprocessable()->assertJsonValidationErrors(['question_id']);
+    $rieng = taoBaiNghe(['owner_user_id' => $this->u->id]);
+    $this->postJson("/api/v1/nghe/{$rieng}/kiem-cau", ['question_id' => taoCauHoiNghe($rieng), 'choice' => 'einen Kaffee'])->assertUnprocessable();
+    $khac = taoBaiNghe(['owner_user_id' => User::factory()->create()->id]);
+    $this->postJson("/api/v1/nghe/{$khac}/kiem-cau", ['question_id' => $this->q1, 'choice' => 'einen Kaffee'])->assertNotFound();
+    $nhap = taoBaiNghe(['status' => 'draft']);
+    $this->postJson("/api/v1/nghe/{$nhap}/kiem-cau", ['question_id' => $this->q1, 'choice' => 'einen Kaffee'])->assertNotFound();
+    expect(demBangNgheHieu())->toBe($truoc);
+});
+
 it('nộp sai dạng đều 422 ở answers', function (Closure $than) {
     $this->postJson("/api/v1/nghe/{$this->bai}/tra-loi", $than($this->q1, $this->q2))->assertUnprocessable()->assertJsonValidationErrors(['answers']);
 })->with([

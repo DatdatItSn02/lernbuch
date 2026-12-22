@@ -1,8 +1,9 @@
 import { ChevronLeft } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { CauBamDuoc } from '../../components/CauBamDuoc';
-import { CauHoiTracNghiem } from '../../components/CauHoiTracNghiem';
+import { CanhBai, NUT_TREN_CANH } from '../../components/CanhBai';
+import { CauHoiTungCau } from '../../components/CauHoiTungCau';
 import { DaiDeLuyen } from '../../components/DaiDeLuyen';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
@@ -12,6 +13,7 @@ import { apiDoc, type BaiDocChiTiet, type MucTuDoc } from '../../lib/doc';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
 import { so, t } from '../../i18n';
+import { giamChuyenDong } from '../../state/store';
 import { useTaiKhoan } from '../../state/taiKhoan';
 import { KhongThay } from '../KhongThay';
 import { CauHoiMo } from './CauHoiMo';
@@ -52,15 +54,6 @@ function TaiBai({ id }: { id: number }) {
     return <DocBai bai={bai} />;
 }
 
-function VeDanhSach() {
-    return (
-        <Link to="/doc" className="inline-flex min-h-11 items-center gap-1 text-label font-semibold text-ink-2 hover:text-ink">
-            <ChevronLeft size={18} aria-hidden="true" />
-            {t('doc.veDanhSach')}
-        </Link>
-    );
-}
-
 function DocBai({ bai }: { bai: BaiDocChiTiet }) {
     const khach = useTaiKhoan().toi?.guest === true;
     const [daDoc, setDaDoc] = useState(bai.read);
@@ -82,11 +75,14 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
             const vt = goc.indexOf(cau);
             if (vt < 0) continue;
             setSang({ doan: i, tu: vt, den: vt + cau.length });
-            const giam = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-            than.current?.querySelector(`[data-doan="${i}"]`)?.scrollIntoView?.({ block: 'center', behavior: giam ? 'auto' : 'smooth' });
             return;
         }
     };
+
+    // Đưa câu chứng minh lên nửa trên của màn: nửa dưới là ngăn kéo câu hỏi (điện thoại)
+    useEffect(() => {
+        if (sang) than.current?.querySelector('[data-sang]')?.scrollIntoView?.({ block: 'start', behavior: giamChuyenDong() ? 'auto' : 'smooth' });
+    }, [sang]);
 
     const doiDaDoc = async () => {
         const moi = !daDoc;
@@ -103,76 +99,106 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
         }
     };
 
-    return (
-        <Sheet>
-            <DaiDeLuyen d={de} ghi={ghi} />
-            <div className={`${LE} pt-6 pb-4`}>
-                <VeDanhSach />
-                <h1 lang="de" className="text-headline font-bold break-words">
-                    {bai.title}
-                </h1>
-                <p className="mt-1 text-label text-ink-2 tabular-nums">
-                    {[dongPhu(bai), bai.minutes ? t('doc.soPhut', { n: so(bai.minutes) }) : null].filter(Boolean).join(' · ')}
+    const canh = (
+        <CanhBai
+            ten="lt-doc"
+            rong
+            dau={
+                <Link to="/doc" aria-label={t('doc.veDanhSach')} className={NUT_TREN_CANH}>
+                    <ChevronLeft size={24} aria-hidden="true" />
+                </Link>
+            }
+        >
+            <p className="text-label text-on-box/80 tabular-nums">
+                {[dongPhu(bai), bai.minutes ? t('doc.soPhut', { n: so(bai.minutes) }) : null].filter(Boolean).join(' · ')}
+            </p>
+            <h1 lang="de" className="mt-1 text-headline font-bold break-words">
+                {bai.title}
+            </h1>
+            {bai.objective && (
+                <p className="mt-2 text-on-box/80">
+                    {t('doc.mucTieu')} <span lang="en">{bai.objective}</span>
                 </p>
-                {bai.objective && (
-                    <p className="mt-2 text-ink-2">
-                        {t('doc.mucTieu')} <span lang="en">{bai.objective}</span>
-                    </p>
-                )}
-                {bai.intro && !daGo && <p className="mt-2 text-ink-2">{bai.intro}</p>}
-            </div>
-            {daGo ? (
-                <div role="alert" className={`border-t border-line ${LE} py-5`}>
+            )}
+            {bai.intro && !daGo && <p className="mt-2 text-on-box/80">{bai.intro}</p>}
+        </CanhBai>
+    );
+
+    if (daGo) {
+        return (
+            <Sheet>
+                {canh}
+                <div role="alert" className={`${LE} py-5`}>
                     <p>{t('doc.daGo')}</p>
                     <Link to="/doc" className={`${NUT_VIEN} mt-3`}>
                         {t('doc.veDanhSach')}
                     </Link>
                 </div>
-            ) : (
-                <>
-                    <article lang="de" className={`border-t border-line ${LE} py-5`}>
-                        <p lang="vi" className="mb-3 text-label text-ink-2">
-                            {t('doc.bamDeTra')}
-                        </p>
-                        <div ref={than} className="max-w-prose space-y-4 leading-relaxed">
-                            {bai.paragraphs.map((d, i) =>
-                                laTieuDePhu(d) ? (
-                                    <h2 key={i} data-doan={i} className="pt-2 text-title font-bold">
-                                        {d.slice(3)}
-                                    </h2>
-                                ) : (
-                                    <div key={i} data-doan={i}>
-                                        <CauBamDuoc cau={d} className="block" sang={sang?.doan === i ? [sang.tu, sang.den] : undefined} />
-                                    </div>
-                                ),
-                            )}
-                        </div>
-                        {bai.glossary && bai.glossary.length > 0 && <BangTu ds={bai.glossary} />}
-                        {!khach && (
-                            <button type="button" aria-pressed={daDoc} disabled={dangGhi} onClick={() => void doiDaDoc()} className={`${NUT_VIEN} mt-5`} lang="vi">
-                                {daDoc ? t('doc.boDanhDau') : t('doc.danhDau')}
-                            </button>
+            </Sheet>
+        );
+    }
+
+    return (
+        <div className={cauDong.length > 0 ? 'md:grid md:grid-cols-[minmax(0,1fr)_minmax(18rem,26rem)] md:gap-6 lg:gap-8' : ''}>
+            {/* Điện thoại: chừa chỗ cho ngăn kéo câu hỏi đang thu gọn */}
+            <div className={`min-w-0 bg-sheet md:rounded-lg md:border md:border-line ${cauDong.length > 0 ? 'lb-chua-ngan' : ''}`}>
+                <DaiDeLuyen d={de} ghi={ghi} />
+                {canh}
+                <article lang="de" className={`${LE} py-5`}>
+                    <p lang="vi" className="mb-3 text-label text-ink-2">
+                        {t('doc.bamDeTra')}
+                    </p>
+                    <div ref={than} className="max-w-[62ch] space-y-4 leading-relaxed">
+                        {bai.paragraphs.map((d, i) =>
+                            laTieuDePhu(d) ? (
+                                <h2 key={i} data-doan={i} className="pt-2 text-title font-bold">
+                                    {d.slice(3)}
+                                </h2>
+                            ) : (
+                                <div key={i} data-doan={i}>
+                                    <CauBamDuoc cau={d} className="block" chuDauLon={i === 0} sang={sang?.doan === i ? [sang.tu, sang.den] : undefined} />
+                                </div>
+                            ),
                         )}
-                        <Nguon bai={bai} />
-                    </article>
-                    {cauDong.length > 0 && (
-                        <CauHoiTracNghiem
-                            cauHoi={cauDong}
-                            khiXemDanChung={xemDanChung}
-                            khiLamLai={() => setSang(null)}
-                            lanTruoc={bai.quiz}
-                            nop={async (answers) => (await apiDoc.traLoi(bai.id, answers, thanDe(de))).data}
-                            khiGo={() => setDaGo(true)}
-                            khiNop={(kq) => {
-                                setDaDoc(true);
-                                if (kq.exam) setGhi(kq.exam.recorded);
-                            }}
-                        />
+                    </div>
+                    {bai.glossary && bai.glossary.length > 0 && <BangTu ds={bai.glossary} />}
+                    {!khach && (
+                        <button type="button" aria-pressed={daDoc} disabled={dangGhi} onClick={() => void doiDaDoc()} className={`${NUT_VIEN} mt-5`} lang="vi">
+                            {daDoc ? t('doc.boDanhDau') : t('doc.danhDau')}
+                        </button>
                     )}
-                    <CauHoiMo cauHoi={cauMo} />
-                </>
+                    <Nguon bai={bai} />
+                </article>
+                {cauDong.length === 0 && <CauHoiMo cauHoi={cauMo} />}
+            </div>
+            {cauDong.length > 0 && (
+                <CauHoiTungCau
+                    cauHoi={cauDong}
+                    khiXemDanChung={xemDanChung}
+                    khiLamLai={() => setSang(null)}
+                    lanTruoc={bai.quiz}
+                    kiem={(tl) => apiDoc.kiemCau(bai.id, tl)}
+                    nop={async (answers) => (await apiDoc.traLoi(bai.id, answers, thanDe(de))).data}
+                    khiGo={() => setDaGo(true)}
+                    khiNop={(kq) => {
+                        setDaDoc(true);
+                        if (kq.exam) setGhi(kq.exam.recorded);
+                    }}
+                    sauKetQua={
+                        <>
+                            <Link to="/doc" className={`${NUT_VIEN} mt-5 ml-2`}>
+                                {t('doc.baiKhac')}
+                            </Link>
+                            {cauMo.length > 0 && (
+                                <div className="-mx-5 mt-5 md:-mx-6">
+                                    <CauHoiMo cauHoi={cauMo} />
+                                </div>
+                            )}
+                        </>
+                    }
+                />
             )}
-        </Sheet>
+        </div>
     );
 }
 

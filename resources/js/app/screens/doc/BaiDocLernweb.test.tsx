@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import type { Tuyen } from '../../../test/fakeApi';
 import { giaNoiDung } from '../../../test/noiDungGia';
 import { renderApp } from '../../../test/render';
+import { chonO, kiemTheo, lamCau, nutKiem } from '../../../test/tungCau';
 
 const CAU = [
     { id: 21, kind: 'detail', type: 'tfn', question: 'Mia hat eine Schwester.', options: ['richtig', 'falsch', 'nicht'] },
@@ -77,43 +78,51 @@ describe('Bài đọc nhập (Đức–Anh đợt 4)', () => {
         expect(within(bang as HTMLElement).getByText('jemanden sehen')).toBeTruthy();
     });
 
-    it('câu ghép: chọn trùng thì nhắc và chưa nộp được; đủ thì gửi pairs theo thứ tự vế trái; câu mở không gửi', async () => {
-        const goi = await mo({ 'POST /api/v1/doc/7/tra-loi': ketQua });
-        const nop = screen.getByRole('button', { name: 'Nộp bài' });
-        expect(screen.getByText('Còn 3 câu chưa trả lời')).toBeTruthy();
-        expect(screen.getByRole('heading', { level: 3, name: 'Từ của bài' })).toBeTruthy();
-        expect(screen.getByRole('radio', { name: 'lake' }).closest('label')?.querySelector('[lang="en"]')).toBeTruthy();
+    const ghep = (ten: RegExp, value: string) => fireEvent.change(screen.getByRole('combobox', { name: ten }), { target: { value } });
+    const lam = { 'POST /api/v1/doc/7/kiem-cau': kiemTheo(ketQua), 'POST /api/v1/doc/7/tra-loi': ketQua };
 
-        fireEvent.click(screen.getByRole('radio', { name: 'Không có trong bài' }));
-        fireEvent.click(screen.getByRole('radio', { name: 'lake' }));
-        fireEvent.change(screen.getByRole('combobox', { name: /Mia/ }), { target: { value: 'hat einen Ball' } });
-        fireEvent.change(screen.getByRole('combobox', { name: /Tom/ }), { target: { value: 'hat einen Ball' } });
-        expect(screen.getByText('Mỗi lựa chọn chỉ dùng một lần.')).toBeTruthy();
-        expect((nop as HTMLButtonElement).disabled).toBe(true);
+    it('câu ghép: lựa chọn đã dùng thì khoá ở dòng khác; đủ thì gửi pairs theo thứ tự vế trái; câu mở không gửi', async () => {
+        const goi = await mo(lam);
+        await lamCau(chonO('Không có trong bài'), false);
+        expect(screen.getByText('No sister is mentioned.')).toBeTruthy();
+        fireEvent.click(screen.getByRole('button', { name: 'Câu tiếp' }));
 
-        fireEvent.change(screen.getByRole('combobox', { name: /Mia/ }), { target: { value: 'wohnt in der Stadt' } });
-        expect((nop as HTMLButtonElement).disabled).toBe(false);
-        fireEvent.click(nop);
-
-        expect(await screen.findByText('No sister is mentioned.')).toBeTruthy();
-        const gui = goi.find((g) => g.method === 'POST')?.body as { answers: unknown[] };
-        expect(gui.answers).toEqual([
-            { question_id: 21, choice: 'nicht' },
-            { question_id: 22, pairs: ['wohnt in der Stadt', 'hat einen Ball'] },
-            { question_id: 23, choice: 'lake' },
-        ]);
+        ghep(/Mia/, 'hat einen Ball');
+        expect(nutKiem().disabled).toBe(true);
+        const trongTom = () => within(screen.getByRole('combobox', { name: /Tom/ })).getByRole<HTMLOptionElement>('option', { name: 'hat einen Ball' });
+        expect(trongTom().disabled).toBe(true);
+        ghep(/Mia/, 'wohnt in der Stadt');
+        expect(trongTom().disabled).toBe(false);
+        await lamCau(() => ghep(/Tom/, 'hat einen Ball'), false);
         expect(screen.getByText('Mia → wohnt in der Stadt')).toBeTruthy();
+        fireEvent.click(screen.getByRole('button', { name: 'Câu tiếp' }));
+
+        expect(screen.getByText('Chọn nghĩa hay định nghĩa đúng của từ.')).toBeTruthy();
+        expect(screen.getByRole('radio', { name: 'lake' }).closest('label')?.querySelector('[lang="en"]')).toBeTruthy();
+        await lamCau(chonO('lake'));
+        await screen.findByRole('heading', { name: '2/3 câu đúng' });
+        expect(goi.find((g) => g.url.endsWith('/tra-loi'))?.body).toEqual({
+            answers: [
+                { question_id: 21, choice: 'nicht' },
+                { question_id: 22, pairs: ['wohnt in der Stadt', 'hat einen Ball'] },
+                { question_id: 23, choice: 'lake' },
+            ],
+        });
     });
 
-    it('Xem trong bài tô sáng đúng các chữ của câu chứng minh; Làm lại thì bỏ', async () => {
-        await mo({ 'POST /api/v1/doc/7/tra-loi': ketQua });
-        fireEvent.click(screen.getByRole('radio', { name: 'Không có trong bài' }));
-        fireEvent.click(screen.getByRole('radio', { name: 'lake' }));
-        fireEvent.change(screen.getByRole('combobox', { name: /Mia/ }), { target: { value: 'wohnt in der Stadt' } });
-        fireEvent.change(screen.getByRole('combobox', { name: /Tom/ }), { target: { value: 'hat einen Ball' } });
-        fireEvent.click(screen.getByRole('button', { name: 'Nộp bài' }));
-        await screen.findByText('No sister is mentioned.');
+    const lamHet = async () => {
+        await lamCau(chonO('Không có trong bài'));
+        await lamCau(() => {
+            ghep(/Mia/, 'wohnt in der Stadt');
+            ghep(/Tom/, 'hat einen Ball');
+        });
+        await lamCau(chonO('lake'));
+        await screen.findByRole('heading', { name: '2/3 câu đúng' });
+    };
 
+    it('Xem trong bài tô sáng đúng các chữ của câu chứng minh; Làm lại thì bỏ', async () => {
+        await mo(lam);
+        await lamHet();
         fireEvent.click(screen.getAllByRole('button', { name: 'Xem trong bài' })[1]);
         await waitFor(() => expect(document.querySelectorAll('[data-sang]').length).toBeGreaterThan(0));
         const chu = [...document.querySelectorAll('button[data-sang]')].map((b) => b.textContent);
@@ -123,8 +132,10 @@ describe('Bài đọc nhập (Đức–Anh đợt 4)', () => {
         expect(document.querySelectorAll('[data-sang]').length).toBe(0);
     });
 
-    it('câu mở: bài mẫu chỉ hiện sau khi bấm, có tiêu chí tự kiểm', async () => {
-        await mo();
+    it('câu mở: bài mẫu chỉ hiện sau khi bấm, có tiêu chí tự kiểm; nằm sau kết quả', async () => {
+        await mo(lam);
+        expect(screen.queryByRole('region', { name: 'Câu hỏi mở' })).toBeNull();
+        await lamHet();
         const mo2 = screen.getByRole('region', { name: 'Câu hỏi mở' });
         expect(within(mo2).queryByText('Ich fahre Rad.')).toBeNull();
         kiemOGoDuc(within(mo2).getByRole('textbox', { name: 'Câu trả lời của bạn' }));

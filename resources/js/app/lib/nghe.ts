@@ -1,9 +1,9 @@
 // Nghe chép chính tả (G5 tuần 3): kiểu dữ liệu và lời gọi API /nghe.
 import type { MetaAi } from './ai';
 import { api } from './api';
-import type { KetQuaTracNghiem } from '../components/CauHoiTracNghiem';
+import type { KetQuaTracNghiem } from '../components/CauHoiTungCau';
 import type { ThanDe } from './deLuyen';
-import type { CauHoiDoc, TraLoiDoc } from './doc';
+import type { CauHoiDoc, KetQuaCauDoc, TraLoiDoc } from './doc';
 import { quenDaTai } from './useApi';
 
 /** tts (Đức–Anh đợt 7b): đọc lời thoại bằng giọng có sẵn của máy người học. */
@@ -83,6 +83,7 @@ export const apiNghe = {
     aiChepXem: (ma: string) => api.lay<{ data: AiChep }>(`/nghe/phu-de/ai/${encodeURIComponent(ma)}`),
     // Kết quả đổi số câu đạt ở danh sách và tiến độ của bài: quên bản đã tải để lần mở sau lấy bản mới
     // Nghe hiểu (G5 tuần 8): chấm không lưu; trong đề luyện thì máy chủ ghi kết quả phần
+    kiemCau: async (id: number, tl: TraLoiDoc) => (await api.gui<{ data: KetQuaCauDoc }>(`/nghe/${id}/kiem-cau`, tl)).data,
     traLoi: (id: number, answers: TraLoiDoc[], de: ThanDe = {}) =>
         sauKhiGhi(api.gui<{ data: KetQuaTracNghiem }>(`/nghe/${id}/tra-loi`, { answers, ...de })),
     ketQua: (id: number, results: KetQuaCau[]) => sauKhiGhi(api.gui<{ data: { saved: number } }>(`/nghe/${id}/ket-qua`, { results })),

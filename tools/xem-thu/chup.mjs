@@ -9,11 +9,14 @@ const CO = {
 };
 
 // Mỗi cảnh: tên ảnh, cỡ máy, đường dẫn trong app (d), các bước làm trước khi chụp.
+const mo = (p) => p.getByRole('button', { name: /Mở câu hỏi/ }).tap();
 const CANH = [
-    { ten: '1-tra-hat', co: 'dien-thoai', d: '/doc/7', buoc: async (p) => { await p.getByRole('button', { name: 'hat', exact: true }).last().tap(); } },
-    { ten: '2-tra-see', co: 'dien-thoai', d: '/doc/7', buoc: async (p) => { await p.getByRole('button', { name: 'See', exact: true }).last().tap(); } },
-    { ten: '3-tra-ten', co: 'dien-thoai', d: '/doc/7', toi: true, buoc: async (p) => { await p.getByRole('button', { name: 'Tom', exact: true }).last().tap(); } },
-    { ten: '4-tra-may-tinh', co: 'may-tinh', d: '/doc/7', buoc: async (p) => { await p.getByRole('button', { name: 'See', exact: true }).last().click(); } },
+    { ten: '1-doc', co: 'dien-thoai', d: '/doc/7' },
+    { ten: '2-mo', co: 'dien-thoai', d: '/doc/7', buoc: async (p) => { await mo(p); await p.getByText('Đúng', { exact: true }).tap(); } },
+    { ten: '3-dan-chung', co: 'dien-thoai', d: '/doc/7', buoc: async (p) => { await mo(p); await p.getByText('Đúng', { exact: true }).tap(); await p.getByRole('button', { name: 'Kiểm tra' }).tap(); await p.getByRole('button', { name: 'Câu tiếp' }).tap(); await p.getByText('ein Buch').tap(); await p.getByRole('button', { name: 'Kiểm tra' }).tap(); await p.getByRole('button', { name: 'Xem trong bài' }).tap(); await p.waitForTimeout(1200); } },
+    { ten: '4-gap', co: 'dien-thoai', d: '/doc/7', toi: true, buoc: async (p) => { await mo(p); for (const x of ['Sai', 'einen Ball']) { await p.getByText(x, { exact: true }).tap(); await p.getByRole('button', { name: 'Kiểm tra' }).tap(); await p.getByRole('button', { name: 'Câu tiếp' }).tap(); } await p.getByRole('textbox').tap(); await p.getByRole('textbox').fill('Fahr'); } },
+    { ten: '5-bang', co: 'may-tinh-bang', d: '/doc/7', buoc: async (p) => { await p.getByText('Đúng', { exact: true }).click(); await p.getByRole('button', { name: 'Kiểm tra' }).click(); } },
+    { ten: '6-may-tinh', co: 'may-tinh', d: '/doc/7', buoc: async (p) => { for (const x of ['Sai', 'einen Ball']) { await p.getByText(x, { exact: true }).click(); await p.getByRole('button', { name: 'Kiểm tra' }).click(); await p.getByRole('button', { name: 'Câu tiếp' }).click(); } await p.getByRole('textbox').fill('Rad'); await p.keyboard.press('Enter'); await p.getByRole('button', { name: 'Câu tiếp' }).click(); await p.getByRole('combobox').first().selectOption('hat einen Ball'); await p.getByRole('combobox').last().selectOption('wohnt in der Stadt'); await p.getByRole('button', { name: 'Kiểm tra' }).click(); await p.getByRole('button', { name: 'Xem kết quả' }).click(); } },
 ];
 
 const RA = '/tmp/xem-thu';

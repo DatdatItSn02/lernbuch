@@ -22,6 +22,9 @@
    "on-box": "#f5f1ec",
    "box-pen": "#9d4616",
    "danger": "#b71824",
+   "success-ink": "#015f43",
+   "box-2": "#232936",
+   "on-box-2": "#b9beca",
    "danger-tint": "#feebe9",
    "warning": "#e6ac3d",
    "warning-ink": "#754b10",
@@ -70,6 +73,9 @@
    "on-box": "oklch(96% 0.008 75)",
    "box-pen": "oklch(50% 0.13 45)",
    "danger": "oklch(50% 0.19 25)",
+   "success-ink": "oklch(43% 0.09 165)",
+   "box-2": "oklch(28% 0.026 268)",
+   "on-box-2": "oklch(80% 0.018 268)",
    "danger-tint": "oklch(95.5% 0.02 25)",
    "warning": "oklch(78% 0.14 80)",
    "warning-ink": "oklch(45% 0.09 70)",
@@ -440,6 +446,55 @@
     "ratio": 7.55,
     "need": 4.5,
     "ok": true
+   },
+   {
+    "fg": "success-ink",
+    "bg": "sheet",
+    "ratio": 7.62,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "success-ink",
+    "bg": "paper",
+    "ratio": 7.19,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "paper",
+    "bg": "success-ink",
+    "ratio": 7.19,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "paper",
+    "bg": "pen",
+    "ratio": 5.89,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "on-box",
+    "bg": "box-2",
+    "ratio": 13.01,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "on-box-2",
+    "bg": "box-2",
+    "ratio": 7.82,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "on-box-2",
+    "bg": "box",
+    "ratio": 9.27,
+    "need": 4.5,
+    "ok": true
    }
   ]
  },
@@ -466,6 +521,9 @@
    "on-box": "#ebe7e2",
    "box-pen": "#9d4616",
    "danger": "#f47b74",
+   "success-ink": "#66c7a0",
+   "box-2": "#232936",
+   "on-box-2": "#b9beca",
    "danger-tint": "#4b1d1b",
    "warning": "#e9b452",
    "warning-ink": "#efc876",
@@ -510,6 +568,9 @@
    "on-box": "oklch(93% 0.008 75)",
    "box-pen": "oklch(50% 0.13 45)",
    "danger": "oklch(72% 0.15 25)",
+   "success-ink": "oklch(76% 0.11 165)",
+   "box-2": "oklch(28% 0.026 268)",
+   "on-box-2": "oklch(80% 0.018 268)",
    "danger-tint": "oklch(30% 0.07 25)",
    "warning": "oklch(80% 0.13 80)",
    "warning-ink": "oklch(85% 0.11 85)",
@@ -876,6 +937,55 @@
     "ratio": 12.21,
     "need": 4.5,
     "ok": true
+   },
+   {
+    "fg": "success-ink",
+    "bg": "sheet",
+    "ratio": 8.56,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "success-ink",
+    "bg": "paper",
+    "ratio": 9.27,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "paper",
+    "bg": "success-ink",
+    "ratio": 9.27,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "paper",
+    "bg": "pen",
+    "ratio": 8.5,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "on-box",
+    "bg": "box-2",
+    "ratio": 11.89,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "on-box-2",
+    "bg": "box-2",
+    "ratio": 7.82,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "on-box-2",
+    "bg": "box",
+    "ratio": 10.86,
+    "need": 4.5,
+    "ok": true
    }
   ]
  },
@@ -902,6 +1012,9 @@
    "on-box": "#fdfbf9",
    "box-pen": "#6a2f0f",
    "danger": "#8a0314",
+   "success-ink": "#015f43",
+   "box-2": "#232936",
+   "on-box-2": "#b9beca",
    "danger-tint": "#feebe9",
    "warning": "#e6ac3d",
    "warning-ink": "#573400",
@@ -950,6 +1063,9 @@
    "on-box": "oklch(99% 0.004 75)",
    "box-pen": "oklch(38% 0.095 45)",
    "danger": "oklch(40% 0.16 25)",
+   "success-ink": "oklch(43% 0.09 165)",
+   "box-2": "oklch(28% 0.026 268)",
+   "on-box-2": "oklch(80% 0.018 268)",
    "danger-tint": "oklch(95.5% 0.02 25)",
    "warning": "oklch(78% 0.14 80)",
    "warning-ink": "oklch(36% 0.08 70)",
@@ -1320,6 +1436,55 @@
     "ratio": 8.67,
     "need": 7.0,
     "ok": true
+   },
+   {
+    "fg": "success-ink",
+    "bg": "sheet",
+    "ratio": 7.73,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "success-ink",
+    "bg": "paper",
+    "ratio": 7.73,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "paper",
+    "bg": "success-ink",
+    "ratio": 7.73,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "paper",
+    "bg": "pen",
+    "ratio": 10.4,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "on-box",
+    "bg": "box-2",
+    "ratio": 14.2,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "on-box-2",
+    "bg": "box-2",
+    "ratio": 7.82,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "on-box-2",
+    "bg": "box",
+    "ratio": 10.39,
+    "need": 7.0,
+    "ok": true
    }
   ]
  },
@@ -1346,6 +1511,9 @@
    "on-box": "#f7f5f1",
    "box-pen": "#6a2f0f",
    "danger": "#fdb1aa",
+   "success-ink": "#97e4c2",
+   "box-2": "#232936",
+   "on-box-2": "#b9beca",
    "danger-tint": "#331513",
    "warning": "#e9b452",
    "warning-ink": "#fada99",
@@ -1390,6 +1558,9 @@
    "on-box": "oklch(97% 0.006 75)",
    "box-pen": "oklch(38% 0.095 45)",
    "danger": "oklch(83% 0.09 25)",
+   "success-ink": "oklch(86% 0.09 165)",
+   "box-2": "oklch(28% 0.026 268)",
+   "on-box-2": "oklch(80% 0.018 268)",
    "danger-tint": "oklch(24% 0.05 25)",
    "warning": "oklch(80% 0.13 80)",
    "warning-ink": "oklch(90% 0.09 85)",
@@ -1754,6 +1925,55 @@
     "fg": "on-nhan",
     "bg": "nhan-strong",
     "ratio": 16.8,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "success-ink",
+    "bg": "sheet",
+    "ratio": 13.33,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "success-ink",
+    "bg": "paper",
+    "ratio": 13.86,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "paper",
+    "bg": "success-ink",
+    "ratio": 13.86,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "paper",
+    "bg": "pen",
+    "ratio": 12.67,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "on-box",
+    "bg": "box-2",
+    "ratio": 13.4,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "on-box-2",
+    "bg": "box-2",
+    "ratio": 7.82,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "on-box-2",
+    "bg": "box",
+    "ratio": 11.16,
     "need": 7.0,
     "ok": true
    }

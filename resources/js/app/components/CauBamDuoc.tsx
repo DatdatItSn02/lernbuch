@@ -31,6 +31,9 @@ const oDauCau = (phan: { chu: string }[], i: number) => /(^|[.!?:]["“”„»�
         .join(''),
 );
 
+/** Phần dấu câu dính liền sau một chữ: ". " → ".". */
+const dinhSau = (chu: string) => /^\S*/.exec(chu)![0];
+
 /** Bề rộng thẻ tra (px) khi khung đủ chỗ. */
 const RONG_THE = 352;
 type DangTra = { i: number; tren: number; trai: number };
@@ -40,17 +43,25 @@ type DangTra = { i: number; tren: number; trai: number };
  * Enter hay Space để tra. Giao diện L đợt 18d: thẻ nghĩa nổi ngay dưới chữ; đóng khi bấm ra ngoài, Esc, cuộn đi xa.
  * sauCau (vd bản dịch) nằm ngay dưới câu.
  */
-export function CauBamDuoc({ cau, className = '', sauCau, sang }: { cau: string; className?: string; sauCau?: ReactNode; sang?: [number, number] }) {
+export function CauBamDuoc({ cau, className = '', sauCau, sang, chuDauLon = false }: { cau: string; className?: string; sauCau?: ReactNode; sang?: [number, number]; /** Đợt 18c: chữ cái đầu cao hai dòng (đoạn mở bài đọc). */ chuDauLon?: boolean }) {
     const phan = tachChu(cau);
     // Đức–Anh đợt 4: mảnh nằm trong [đầu, cuối) của sang thì tô sáng (câu chứng minh của bài đọc)
     const dau: number[] = [];
     phan.reduce((n, p) => (dau.push(n), n + p.chu.length), 0);
     const trongSang = (i: number) => sang !== undefined && dau[i] < sang[1] && dau[i] + phan[i].chu.length > sang[0];
+    // Tô như bút dạ quang chạy từ trái sang phải trong 0,7 giây: chữ sau bắt đầu muộn hơn
+    const tre = (i: number) => ({ animationDelay: `${Math.round((550 * Math.max(0, dau[i] - sang![0])) / (sang![1] - sang![0]))}ms` });
     const tu = phan.flatMap((p, i) => (p.laTu ? [i] : []));
     const [chon, setChon] = useState<DangTra | null>(null);
     const [dungO, setDungO] = useState(tu[0] ?? 0);
     const nhom = useRef<HTMLSpanElement>(null);
     const panelId = useId();
+
+    const manh = (i: number, chu: string) => (
+        <span key={`m${i}`} data-sang={trongSang(i) || undefined} style={trongSang(i) ? tre(i) : undefined} className={trongSang(i) ? 'lb-da-quang' : undefined}>
+            {chu}
+        </span>
+    );
 
     const diChuyen = (e: KeyboardEvent<HTMLSpanElement>) => {
         const i = tu.indexOf(dungO);
@@ -77,9 +88,20 @@ export function CauBamDuoc({ cau, className = '', sauCau, sang }: { cau: string;
         <>
             <div className="relative">
                 <p className={className}>
+                    {chuDauLon && phan[0]?.laTu && (
+                        <span aria-hidden="true" lang="de" className="float-left mt-1 mr-2.5 font-display text-[3.4rem] leading-[0.82] font-extrabold">
+                            {phan[0].chu.charAt(0)}
+                        </span>
+                    )}
                     <span ref={nhom} role="group" aria-label={t('theTu.bamChu')} onKeyDown={diChuyen} lang="de">
-                        {phan.map((p, i) =>
-                            p.laTu ? (
+                        {phan.map((p, i) => {
+                            if (!p.laTu) {
+                                // Dấu câu dính liền chữ trước đã vẽ cùng chữ đó
+                                const con = i > 0 ? p.chu.slice(dinhSau(p.chu).length) : p.chu;
+                                return con && manh(i, con);
+                            }
+                            const dinh = phan[i + 1] ? dinhSau(phan[i + 1].chu) : '';
+                            const nut = (
                                 <button
                                     key={i}
                                     type="button"
@@ -90,18 +112,31 @@ export function CauBamDuoc({ cau, className = '', sauCau, sang }: { cau: string;
                                     onFocus={() => setDungO(i)}
                                     onClick={(e) => bam(i, e.currentTarget)}
                                     data-sang={trongSang(i) || undefined}
+                                    style={trongSang(i) ? tre(i) : undefined}
                                     className={`rounded-sm transition-colors duration-200 ${
-                                        chon?.i === i ? 'bg-nhan text-on-nhan' : `hover:bg-tim-tint ${trongSang(i) ? 'bg-tim-tint' : ''}`
+                                        chon?.i === i ? 'bg-nhan text-on-nhan' : `hover:bg-tim-tint ${trongSang(i) ? 'lb-da-quang scroll-mt-24' : ''}`
                                     }`}
                                 >
-                                    {p.chu}
+                                    {chuDauLon && i === 0 ? (
+                                        <>
+                                            <span className="sr-only">{p.chu.charAt(0)}</span>
+                                            {p.chu.slice(1)}
+                                        </>
+                                    ) : (
+                                        p.chu
+                                    )}
                                 </button>
-                            ) : (
-                                <span key={i} data-sang={trongSang(i) || undefined} className={trongSang(i) ? 'bg-tim-tint' : undefined}>
-                                    {p.chu}
+                            );
+                            // Nút là khối riêng nên trình duyệt có thể xuống dòng ngay trước dấu câu: giữ hai thứ liền nhau
+                            return dinh ? (
+                                <span key={i} className="whitespace-nowrap">
+                                    {nut}
+                                    {manh(i + 1, dinh)}
                                 </span>
-                            ),
-                        )}
+                            ) : (
+                                nut
+                            );
+                        })}
                     </span>
                 </p>
                 {chon && <TheTraChu key={chon.i} id={panelId} chu={phan[chon.i].chu} dauCau={oDauCau(phan, chon.i)} cho={chon} nhom={nhom} onDong={dong} />}

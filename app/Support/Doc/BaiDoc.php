@@ -303,7 +303,7 @@ final class BaiDoc
      */
     public static function cham(User $user, int $baiId, mixed $traLoi): array
     {
-        $kqCham = self::chamCauHoi(self::cauDong($baiId)->get(['id', 'type', 'answer', 'distractors', 'items', 'evidence', 'extra'])->keyBy('id'), $traLoi);
+        $kqCham = self::chamCauHoi(self::cauDeCham($baiId), $traLoi);
         $dung = $kqCham['correct'];
         $kq = $kqCham['results'];
 
@@ -368,29 +368,67 @@ final class BaiDoc
         $dung = 0;
 
         foreach ($cau as $ma => $q) {
-            $loai = self::dang($q);
-            $e = self::extra($q);
-            $ok = match ($loai) {
-                'order' => $chon[$ma] === self::muc($q),
-                'match' => $chon[$ma] === array_column(self::capGhep($q), 1),
-                'gap' => in_array(self::chuanGap((string) $chon[$ma]), array_map(fn (string $v) => self::chuanGap($v), [(string) $q->answer, ...self::muc($q)]), true),
-                default => $chon[$ma] === (string) $q->answer,
-            };
-            $dung += $ok ? 1 : 0;
-            $kq[] = [
-                'question_id' => (int) $ma, 'correct' => $ok, 'answer' => (string) $q->answer,
-                'evidence' => $q->evidence !== null ? (string) $q->evidence : null,
-                ...($loai !== 'choice' ? ['type' => $loai] : []),
-                ...($loai === 'order' ? ['items' => self::muc($q)] : []),
-                // Đức–Anh đợt 4: lời giải thích câu "nicht", câu chứng minh từng mục, các cặp đúng
-                ...(is_string($e['note'] ?? null) ? ['note' => $e['note']] : []),
-                ...(in_array($loai, ['order', 'match'], true) && is_array($e['ev'] ?? null)
-                    ? ['evidences' => array_map(fn ($v) => is_string($v) ? $v : null, array_values($e['ev']))] : []),
-                ...($loai === 'match' ? ['pairs' => self::capGhep($q)] : []),
-            ];
+            $r = self::chamMotCau($q, $chon[$ma]);
+            $dung += $r['correct'] ? 1 : 0;
+            $kq[] = $r;
         }
 
         return ['correct' => $dung, 'total' => count($kq), 'results' => $kq];
+    }
+
+    /**
+     * Chấm thử một câu (giao diện L đợt 18c: app trả lời từng câu), không ghi gì. Câu không thuộc bài hay sai dạng: 422.
+     *
+     * @param  Collection<int|string, stdClass>  $cau
+     * @param  array<mixed>  $t  {question_id, choice | order | pairs}
+     * @return array{question_id: int, correct: bool, answer: string, evidence: string|null, type?: string, items?: list<string>}
+     */
+    public static function kiemCau(Collection $cau, array $t): array
+    {
+        $ma = is_int($t['question_id'] ?? null) ? $t['question_id'] : null;
+        $q = $ma !== null ? $cau->get($ma) : null;
+        $tl = $q !== null ? self::docTraLoi($q, $t) : null;
+
+        if ($q === null || $tl === null) {
+            throw ValidationException::withMessages(['question_id' => 'Câu trả lời không khớp câu hỏi của bài.']);
+        }
+
+        return self::chamMotCau($q, $tl);
+    }
+
+    /** Câu chấm được của bài, đủ cột để chấm. */
+    public static function cauDeCham(int $baiId): Collection
+    {
+        return self::cauDong($baiId)->get(['id', 'type', 'answer', 'distractors', 'items', 'evidence', 'extra'])->keyBy('id');
+    }
+
+    /**
+     * @param  string|list<string>  $tl  câu trả lời đã qua docTraLoi
+     * @return array{question_id: int, correct: bool, answer: string, evidence: string|null, type?: string, items?: list<string>}
+     */
+    private static function chamMotCau(object $q, string|array $tl): array
+    {
+        $loai = self::dang($q);
+        $e = self::extra($q);
+
+        return [
+            'question_id' => (int) $q->id,
+            'correct' => match ($loai) {
+                'order' => $tl === self::muc($q),
+                'match' => $tl === array_column(self::capGhep($q), 1),
+                'gap' => in_array(self::chuanGap((string) $tl), array_map(fn (string $v) => self::chuanGap($v), [(string) $q->answer, ...self::muc($q)]), true),
+                default => $tl === (string) $q->answer,
+            },
+            'answer' => (string) $q->answer,
+            'evidence' => $q->evidence !== null ? (string) $q->evidence : null,
+            ...($loai !== 'choice' ? ['type' => $loai] : []),
+            ...($loai === 'order' ? ['items' => self::muc($q)] : []),
+            // Đức–Anh đợt 4: lời giải thích câu "nicht", câu chứng minh từng mục, các cặp đúng
+            ...(is_string($e['note'] ?? null) ? ['note' => $e['note']] : []),
+            ...(in_array($loai, ['order', 'match'], true) && is_array($e['ev'] ?? null)
+                ? ['evidences' => array_map(fn ($v) => is_string($v) ? $v : null, array_values($e['ev']))] : []),
+            ...($loai === 'match' ? ['pairs' => self::capGhep($q)] : []),
+        ];
     }
 
     /**

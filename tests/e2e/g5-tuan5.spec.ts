@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import { chupDu, dangNhap, emailHoc } from './phien';
+import { moCauHoi, thuCauHoi } from './tungCau';
 
 // G5 tuần 5, mục tự kiểm 11 trên trình duyệt thật, hai cỡ màn hình, tài khoản 29 (NguoiHocThuSeeder xoá tiến độ bài đọc và
 // sổ tay mỗi lần chạy; bài mẫu ở NoiDungThuSeeder::baiDocMau): từ Bài tập vào Bài đọc; lọc Tin; mở "Im Supermarkt", bấm chữ
@@ -40,13 +41,17 @@ async function kiem(page: Page, info: TestInfo, ten: string) {
 
 /** Chọn một lựa chọn của câu hỏi bằng bàn phím: Tab tới nhóm radio, mũi tên tới đúng lựa chọn (Space chọn cái đầu). */
 async function chonBangPhim(page: Page, cau: string, luaChon: string) {
-    const nhom = page.getByRole('group', { name: new RegExp(cau.replace(/[?.]/g, '\\$&')) });
+    const nhom = page.getByRole('radiogroup', { name: cau });
     const radio = nhom.getByRole('radio');
     await radio.first().focus();
     await page.keyboard.press('Space');
     const ten = await radio.evaluateAll((ds) => ds.map((r) => (r as HTMLInputElement).value));
     for (let i = 0; i < ten.indexOf(luaChon); i++) await page.keyboard.press('ArrowDown');
     await expect(nhom.getByRole('radio', { name: luaChon })).toBeChecked();
+    // Enter chấm câu; tiêu điểm sang nút tiếp, Enter lần nữa sang câu sau
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('button', { name: /^(Câu tiếp|Xem kết quả)$/ })).toBeFocused();
+    await page.keyboard.press('Enter');
 }
 
 test('vào Bài đọc từ Bài tập; lọc Tin; đọc "Im Supermarkt", tra chữ và đánh sao, trả lời bằng bàn phím, đã đọc; tin có link bài gốc', async ({ page }, info) => {
@@ -81,15 +86,15 @@ test('vào Bài đọc từ Bài tập; lọc Tin; đọc "Im Supermarkt", tra c
     await expect(bang.getByRole('button', { name: /^Đã lưu vào sổ tay/ })).toHaveAttribute('aria-pressed', 'true');
 
     // Ba câu đã xuất bản, không có câu nháp thứ tư; hai đúng một sai
-    await expect(page.getByRole('group', { name: /Wie viele Äpfel/ })).toHaveCount(0);
+    await moCauHoi(page);
+    await expect(page.getByText('Câu 1/3').filter({ visible: true })).toBeVisible();
     await chonBangPhim(page, 'Worum geht es im Text?', 'Anna kauft im Supermarkt ein.');
     await chonBangPhim(page, 'Was findet Anna nicht?', 'die Milch');
     await chonBangPhim(page, 'Wie bezahlt Anna?', 'bar');
-    await page.getByRole('button', { name: 'Nộp bài' }).press('Enter');
-    await expect(page.getByRole('status').filter({ hasText: 'Bạn đúng 2/3 câu.' })).toBeVisible();
-    await expect(page.getByText('Chưa đúng', { exact: true })).toHaveCount(1);
-    await expect(page.getByText('Đúng', { exact: true })).toHaveCount(2);
+    await expect(page.getByRole('heading', { name: '2/3 câu đúng' })).toBeVisible();
+    await expect(page.getByText('Wie bezahlt Anna?')).toBeVisible();
     await kiem(page, info, 'bai');
+    await thuCauHoi(page);
 
     // Nộp xong đã là đã đọc; bỏ rồi đánh dấu lại
     const nut = page.getByRole('button', { name: 'Đã đọc (bấm để bỏ)' });
@@ -109,7 +114,7 @@ test('vào Bài đọc từ Bài tập; lọc Tin; đọc "Im Supermarkt", tra c
     const goc = page.getByRole('link', { name: 'Viết lại từ bài gốc (mở trang khác)' });
     await expect(goc).toHaveAttribute('href', 'https://example.org/fahrradwege');
     await expect(goc).toHaveAttribute('target', '_blank');
-    await expect(page.getByRole('heading', { name: 'Câu hỏi' })).toHaveCount(0);
+    await expect(page.getByRole('region', { name: 'Câu hỏi', exact: true })).toHaveCount(0);
 
     // Sổ tay có thẻ vừa đánh sao
     await page.goto('/app/so-tay');
