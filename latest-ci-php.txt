@@ -1,5 +1,5 @@
-workflow: ci  job: php  status: cancelled
-commit: db04119fa847a17e2d50ff92d057a417b58f544c  ref: work/a1-a2  run: 50948185823
+workflow: ci  job: php  status: failure
+commit: a01c525cc429e126db7b5e38c8c962c43679554e  ref: work/a1-a2  run: 50948507910
 
 ✔ Pint (định dạng code)
 ✔ composer audit (lỗ hổng đã biết của gói PHP)
@@ -20,306 +20,633 @@ commit: db04119fa847a17e2d50ff92d057a417b58f544c  ref: work/a1-a2  run: 50948185
 ✔ Test script deploy trên máy chủ (quay lại, giữ bản, migration hỏng)
 ✔ Test tạo .env cho alwaysdata (mật khẩu có ký tự đặc biệt)
 ✔ Test công cụ cổng beta (kiểm từ ngoài, chấm ZAP)
+✘ Chưa đạt: gói lỗi khoa-hoc
+✘ Pest (database lernbuch_test)
+✔ Hiệu năng với dữ liệu cỡ thật (tạo phiên p95 < 150 ms, API khác < 200 ms)
+KẾT QUẢ: 20/21 bước đạt
+✘ lỗi: Pest (database lernbuch_test)
 
 ----- cuối log -----
-�t[39m
-  [32;1m✓[39;22m[90m [39m[90mit lỗi: câu chứng minh không khớp hay khớp hai chỗ, dạng lạ, đáp án ngoài khoảng, cấp lạ, id sai mẫu with dataset "ev không khớp"[39m
-  [32;1m✓[39;22m[90m [39m[90mit lỗi: câu chứng minh không khớp hay khớp hai chỗ, dạng lạ, đáp án ngoài khoảng, cấp lạ, id sai mẫu with dataset "ev khớp hai chỗ"[39m
-  [32;1m✓[39;22m[90m [39m[90mit lỗi: câu chứng minh không khớp hay khớp hai chỗ, dạng lạ, đáp án ngoài khoảng, cấp lạ, id sai mẫu with dataset "dạng lạ"[39m
-  [32;1m✓[39;22m[90m [39m[90mit lỗi: câu chứng minh không khớp hay khớp hai chỗ, dạng lạ, đáp án ngoài khoảng, cấp lạ, id sai mẫu with dataset "mc ngoài khoảng"[39m
-  [32;1m✓[39;22m[90m [39m[90mit lỗi: câu chứng minh không khớp hay khớp hai chỗ, dạng lạ, đáp án ngoài khoảng, cấp lạ, id sai mẫu with dataset "vocab ngoài khoảng"[39m
-  [32;1m✓[39;22m[90m [39m[90mit lỗi: câu chứng minh không khớp hay khớp hai chỗ, dạng lạ, đáp án ngoài khoảng, cấp lạ, id sai mẫu with dataset "cấp lạ"[39m
-  [32;1m✓[39;22m[90m [39m[90mit lỗi: câu chứng minh không khớp hay khớp hai chỗ, dạng lạ, đáp án ngoài khoảng, cấp lạ, id sai mẫu with dataset "mã câu trùng"[39m
-  [32;1m✓[39;22m[90m [39m[90mit lỗi: câu chứng minh không khớp hay khớp hai chỗ, dạng lạ, đáp án ngoài khoảng, cấp lạ, id sai mẫu with dataset "thân ngắn"[39m
-  [32;1m✓[39;22m[90m [39m[90mit id sai mẫu thì không chuyển[39m
+('app:nhap-lernweb', ['goi' => $goi, 'nguon' => $nguon ?? base_path('tests/fixtures/lernweb'), '--json' => $json, ...$them])
+  ➜  22▕         ->assertExitCode($maThoat)->run();
+     23▕ 
+     24▕     return json_decode((string) file_get_contents($json), true) ?? [];
+     25▕ }
+     26▕
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Unit\ChuyenBaiTapLernwebTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit chữ của câu: đậm nghiêng thành đậm, bỏ nghiêng, gạch dưới thành ____; chữ trơn bỏ mọi dấu *[39m
-  [32;1m✓[39;22m[90m [39m[90mit khối Grammatik không có điểm đánh số thành một khối md; tên bài quá 200 ký tự thì bỏ bớt điểm và thêm …[39m
-  [32;1m✓[39;22m[90m [39m[90mit nhóm: lỗi khi mode không hợp dạng, trắc nghiệm thiếu đáp án, match không có lựa chọn chung, câu mở không có mẫu[39m
-  [32;1m✓[39;22m[90m [39m[90mit sắp xếp có mảnh không khớp đáp án: đổi thành điền có tự chấm và cảnh báo[39m
-  [32;1m✓[39;22m[90m [39m[90mit câu viết có đề giữ chỗ "Model answer.": đề để trống, giữ lời dặn và bài mẫu[39m
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebKhoaHocTest.php[39;22m:[39;1m124[39;22m
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Unit\ChuyenBangThiNoiLernwebTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng: mã tiêu chí theo phần, lưới đều cho dòng không có lưới, tổng thô, luật[39m
-  [32;1m✓[39;22m[90m [39m[90mit A1 không có dòng: dựng ba phần từ hằng, ba mức, guide lấy luật A1; cấp khác không có dòng thì cảnh báo[39m
-  [32;1m✓[39;22m[90m [39m[90mit lỗi: phần sai, lưới không giảm, số cuối khác 0, không lưới không max, tổng nhân hệ số lệch with dataset "phần sai"[39m
-  [32;1m✓[39;22m[90m [39m[90mit lỗi: phần sai, lưới không giảm, số cuối khác 0, không lưới không max, tổng nhân hệ số lệch with dataset "không giảm"[39m
-  [32;1m✓[39;22m[90m [39m[90mit lỗi: phần sai, lưới không giảm, số cuối khác 0, không lưới không max, tổng nhân hệ số lệch with dataset "cuối khác 0"[39m
-  [32;1m✓[39;22m[90m [39m[90mit lỗi: phần sai, lưới không giảm, số cuối khác 0, không lưới không max, tổng nhân hệ số lệch with dataset "không max"[39m
-  [32;1m✓[39;22m[90m [39m[90mit lỗi: phần sai, lưới không giảm, số cuối khác 0, không lưới không max, tổng nhân hệ số lệch with dataset "lệch"[39m
-  [32;1m✓[39;22m[90m [39m[90mit bộ đề nói mang rubric_code[39m
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebKhoaHocTest[22m [90m>[39m it đã nhập từ vựng trước:…    
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Unit\ChuyenBoDeVietLernwebTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng, phần theo thứ tự, scoring A1; B1 lấy thang và ngưỡng của reporting_score[39m
-  [32;1m✓[39;22m[90m [39m[90mit lỗi: mã, cấp, certificate, đề lạ, phút, tổng điểm with dataset "mã"[39m
-  [32;1m✓[39;22m[90m [39m[90mit lỗi: mã, cấp, certificate, đề lạ, phút, tổng điểm with dataset "cấp"[39m
-  [32;1m✓[39;22m[90m [39m[90mit lỗi: mã, cấp, certificate, đề lạ, phút, tổng điểm with dataset "certificate"[39m
-  [32;1m✓[39;22m[90m [39m[90mit lỗi: mã, cấp, certificate, đề lạ, phút, tổng điểm with dataset "đề lạ"[39m
-  [32;1m✓[39;22m[90m [39m[90mit lỗi: mã, cấp, certificate, đề lạ, phút, tổng điểm with dataset "không đề"[39m
-  [32;1m✓[39;22m[90m [39m[90mit lỗi: mã, cấp, certificate, đề lạ, phút, tổng điểm with dataset "phút"[39m
-  [32;1m✓[39;22m[90m [39m[90mit lỗi: mã, cấp, certificate, đề lạ, phút, tổng điểm with dataset "tổng"[39m
+  at [32mtests/Feature/NhapLernwebKhoaHocTest.php[39m:[32m22[39m
+     18▕ function nhapGoiLw(array $them = [], int $maThoat = 0, ?string $nguon = null, string $goi = 'khoa-hoc'): array
+     19▕ {
+     20▕     $json = tempnam(sys_get_temp_dir(), 'lwk');
+     21▕     test()->artisan('app:nhap-lernweb', ['goi' => $goi, 'nguon' => $nguon ?? base_path('tests/fixtures/lernweb'), '--json' => $json, ...$them])
+  ➜  22▕         ->assertExitCode($maThoat)->run();
+     23▕ 
+     24▕     return json_decode((string) file_get_contents($json), true) ?? [];
+     25▕ }
+     26▕
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Unit\ChuyenDeVietLernwebTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit bảng tiêu chí: mức xếp từ cao xuống, per_point, luật, min_words[39m
-  [32;1m✓[39;22m[90m [39m[90mit đề: ba kiểu, số từ, ý, tiêu chí, items, mẫu[39m
-  [32;1m✓[39;22m[90m [39m[90mit đề lỗi: kiểu lạ, cấp lạ, không thấy bảng, form không có items with dataset "kiểu lạ"[39m
-  [32;1m✓[39;22m[90m [39m[90mit đề lỗi: kiểu lạ, cấp lạ, không thấy bảng, form không có items with dataset "cấp lạ"[39m
-  [32;1m✓[39;22m[90m [39m[90mit đề lỗi: kiểu lạ, cấp lạ, không thấy bảng, form không có items with dataset "bảng lạ"[39m
-  [32;1m✓[39;22m[90m [39m[90mit đề lỗi: kiểu lạ, cấp lạ, không thấy bảng, form không có items with dataset "không items"[39m
-  [32;1m✓[39;22m[90m [39m[90mit câu dịch: bộ theo cấp và chủ đề, slug, số câu, đáp án; câu thiếu đáp án là lỗi[39m
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebKhoaHocTest.php[39;22m:[39;1m157[39;22m
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Unit\ChuyenDuLieuNoiLernwebTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit câu: dòng, mã nhóm; lỗi cấp lạ, thiếu nghĩa, quá dài, mã sai[39m
-  [32;1m✓[39;22m[90m [39m[90mit bảng tiêu chí nói: skill speak, tiêu chí không có mức; tổng lệch max_score là lỗi[39m
-  [32;1m✓[39;22m[90m [39m[90mit đề nói dài: dòng; lỗi thiếu bảng, thiếu bài mẫu, thời lượng sai[39m
-  [32;1m✓[39;22m[90m [39m[90mit khối đề: đủ trường, đúng thứ tự, nhóm lồng; khối mẫu: hội thoại, hỏi đáp, feedback object, ghi chú chỉ ở cấp phần[39m
-  [32;1m✓[39;22m[90m [39m[90mit bộ đề: dòng, phần, meta; lỗi kiểu lạ, lệch bài mẫu, thiếu bài mẫu, phần không có khối đề[39m
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebKhoaHocTest[22m [90m>[39m it chạy lại: không tạo, kh…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Unit\ChuyenLoiThoaiLernwebTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit hội thoại ba cột có dòng bối cảnh: bỏ bối cảnh, tiêu đề, dòng kẻ; người nói, tiếng Đức, tiếng Anh[39m
-  [32;1m✓[39;22m[90m [39m[90mit lời thoại hai cột Wer hoặc Text; hai bảng có dòng đậm xen giữa; người nói có dấu đậm và chấm giữa[39m
-  [32;1m✓[39;22m[90m [39m[90mit bỏ lời dẫn sân khấu và dấu sao; lượt chỉ có lời dẫn bị bỏ[39m
-  [32;1m✓[39;22m[90m [39m[90mit lượt dài nhiều câu: mảnh không quá 400, nối lại ra chữ gốc, bản dịch ở mảnh đầu[39m
-  [32;1m✓[39;22m[90m [39m[90mit một câu 500 ký tự không có dấu chấm: cắt ở khoảng trắng, không mảnh nào quá 400[39m
-  [32;1m✓[39;22m[90m [39m[90mit lỗi: thân rỗng, không có bảng, dòng bảng một ô[39m
+  at [32mtests/Feature/NhapLernwebKhoaHocTest.php[39m:[32m22[39m
+     18▕ function nhapGoiLw(array $them = [], int $maThoat = 0, ?string $nguon = null, string $goi = 'khoa-hoc'): array
+     19▕ {
+     20▕     $json = tempnam(sys_get_temp_dir(), 'lwk');
+     21▕     test()->artisan('app:nhap-lernweb', ['goi' => $goi, 'nguon' => $nguon ?? base_path('tests/fixtures/lernweb'), '--json' => $json, ...$them])
+  ➜  22▕         ->assertExitCode($maThoat)->run();
+     23▕ 
+     24▕     return json_decode((string) file_get_contents($json), true) ?? [];
+     25▕ }
+     26▕
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Unit\DiemNoiDaiTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit quy điểm: 9 cho mọi tiêu chí ra 92, 10 ra 100; điểm AI ngoài 0–10 bị kẹp[39m
-  [32;1m✓[39;22m[90m [39m[90mit thiếu tiêu chí thì lỗi[39m
-  [32;1m✓[39;22m[90m [39m[90mit cắt bản chép ở 3.000 ký tự tại khoảng trắng[39m
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebKhoaHocTest.php[39;22m:[39;1m171[39;22m
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Unit\FsrsTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit hằng số, S và D của thẻ mới khớp bảng[39m
-  [32;1m✓[39;22m[90m [39m[90mit xác suất nhớ, khoảng ôn, mức, chuyển từ mức[39m
-  [32;1m✓[39;22m[90m [39m[90mit mọi bước công thức của bảng[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "thẻ mới, chấm Quên"[39m[90m   [39m [90m0.01s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "thẻ mới, chấm Khó"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "thẻ mới, chấm Tốt"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "thẻ mới, chấm Dễ"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "thẻ mới, Tốt đúng hạn 7 lần liền"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "thẻ mới, Dễ đúng hạn tới khi chạm trần 365 ngày"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "thẻ mới: Quên, 10 phút sau Tốt (cùng ngày), hôm sau Tốt, rồi Khó, Dễ đúng hạn"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "cùng ngày chấm bốn lần: Tốt, Quên, Khó, Dễ"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "Quên lúc 23:55, ôn lại 00:10 hôm sau (đã qua 1 ngày lịch)"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "chấm buổi tối: hạn vẫn là đúng ngày chấm + số ngày (không còn luật quá trưa)"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "trễ hạn 20 ngày rồi Tốt, trễ 60 ngày rồi Quên, rồi Tốt đúng hạn"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "ôn sớm 1 ngày sau khi vừa lên khoảng dài"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "chuyển từ mức 1, chấm Quên đúng hạn"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "chuyển từ mức 1, chấm Khó đúng hạn"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "chuyển từ mức 1, chấm Tốt đúng hạn"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "chuyển từ mức 1, chấm Dễ đúng hạn"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "chuyển từ mức 2, chấm Quên đúng hạn"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "chuyển từ mức 2, chấm Khó đúng hạn"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "chuyển từ mức 2, chấm Tốt đúng hạn"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "chuyển từ mức 2, chấm Dễ đúng hạn"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "chuyển từ mức 3, chấm Quên đúng hạn"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "chuyển từ mức 3, chấm Khó đúng hạn"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "chuyển từ mức 3, chấm Tốt đúng hạn"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "chuyển từ mức 3, chấm Dễ đúng hạn"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "chuyển từ mức 4, chấm Quên đúng hạn"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "chuyển từ mức 4, chấm Khó đúng hạn"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "chuyển từ mức 4, chấm Tốt đúng hạn"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "chuyển từ mức 4, chấm Dễ đúng hạn"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "chuyển từ mức 5, chấm Quên đúng hạn"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "chuyển từ mức 5, chấm Khó đúng hạn"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "chuyển từ mức 5, chấm Tốt đúng hạn"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "chuyển từ mức 5, chấm Dễ đúng hạn"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "chuyển từ mức 3 đã quên 1 lần, Tốt rồi Tốt"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "chuyển từ mức 2 đã quên 3 lần, Khó"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "chuyển từ mức 5 đã quên 12 lần (chỉ tính 8), Quên rồi Tốt cùng ngày"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "chuyển từ mức 4, ôn ngay trong ngày vừa học (0 ngày đã qua)"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "thẻ đã có S, D: giữ nguyên, không chuyển lại từ mức"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "thẻ mức 1 không có giờ ôn cuối (dữ liệu thiếu): coi như 0 ngày đã qua"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "Berlin, đêm trước khi sang giờ mùa hè"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "Berlin, 01:30 ngày sang giờ mùa hè"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "Berlin, khoảng ôn qua ngày về giờ mùa đông"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "Berlin, ngày 25 giờ: sáng và tối cùng ngày là 0 ngày đã qua"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "New York, qua ngày sa[39m[90m…[39m [90m0.01s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "New York, qua ngày về giờ mùa đông"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "múi giờ: 22:00 và 02:00 UTC ở Asia/Ho_Chi_Minh"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "múi giờ: 22:00 và 02:00 UTC ở Europe/Berlin"[39m
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "múi giờ: 22:00 và 02:[39m[90m…[39m [90m0.01s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit dòng thời gian theo ngày giờ with dataset "múi giờ: 22:00 và 02:[39m[90m…[39m [90m0.01s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit doc: một cột null thì cả hai null; giá trị đọc ra được làm tròn và kẹp[39m
-  [32;1m✓[39;22m[90m [39m[90mit mức hay cách chấm ngoài khoảng thì báo lỗi[39m
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebKhoaHocTest[22m [90m>[39m it câu dịch lw:TR-… của gó…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Unit\GiaGoiTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit giá mỗi tháng làm tròn tới nghìn; trọn đời null[39m[90m                  [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit tiết kiệm so với kỳ ngắn nhất; lỗi: dưới 5%, kỳ ngắn nhất, một kỳ thì null[39m
-  [32;1m✓[39;22m[90m [39m[90mit năm điều; hai gói bằng nhau thì không có điều nào[39m
+  at [32mtests/Feature/NhapLernwebKhoaHocTest.php[39m:[32m22[39m
+     18▕ function nhapGoiLw(array $them = [], int $maThoat = 0, ?string $nguon = null, string $goi = 'khoa-hoc'): array
+     19▕ {
+     20▕     $json = tempnam(sys_get_temp_dir(), 'lwk');
+     21▕     test()->artisan('app:nhap-lernweb', ['goi' => $goi, 'nguon' => $nguon ?? base_path('tests/fixtures/lernweb'), '--json' => $json, ...$them])
+  ➜  22▕         ->assertExitCode($maThoat)->run();
+     23▕ 
+     24▕     return json_decode((string) file_get_contents($json), true) ?? [];
+     25▕ }
+     26▕
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Unit\LapLichTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "mức 0, chấm Quên"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "mức 0, chấm Khó"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "mức 0, chấm Tốt"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "mức 0, chấm Dễ"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "mức 1, chấm Quên"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "mức 1, chấm Khó"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "mức 1, chấm Tốt"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "mức 1, chấm Dễ"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "mức 2, chấm Quên"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "mức 2, chấm Khó"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "mức 2, chấm Tốt"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "mức 2, chấm Dễ"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "mức 3, chấm Quên"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "mức 3, chấm Khó"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "mức 3, chấm Tốt"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "mức 3, chấm Dễ"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "mức 4, chấm Quên"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "mức 4, chấm Khó"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "mức 4, chấm Tốt"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "mức 4, chấm Dễ"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "mức 5, chấm Quên"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "mức 5, chấm Khó"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "mức 5, chấm Tốt"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "mức 5, chấm Dễ"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "làm tròn: 11:59:59 vẫn về ngày của hạn"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "làm tròn: 12:00:00 sang ngày kế"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "làm tròn: chấm buổi tối"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "làm tròn: chấm lúc nửa đêm"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "Quên lúc 23:55: ôn lại sau 10 phút, sang ngày mới"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "Berlin, đêm trước khi sang giờ mùa hè"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "Berlin, 14 ngày qua ngày sang giờ mùa hè"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "Berlin, 1 giờ sáng ngày sang giờ mùa hè"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "Berlin, đêm trước khi về giờ mùa đông"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "Berlin, 7 ngày qua ngày về giờ mùa đông"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "Berlin, 30 ngày qua ngày về giờ mùa đông"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "New York, 3 ngày qua ngày sang giờ mùa hè"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "New York, 1 ngày qua ngày về giờ mùa đông"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "đổi múi giờ: cùng lúc 02:00 UTC ở Asia/Ho_Chi_Minh"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "đổi múi giờ: cùng lúc 02:00 UTC ở Europe/Berlin"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "đổi múi giờ: cùng lúc 02:00 UTC ở America/Los_Angeles"[39m
-  [32;1m✓[39;22m[90m [39m[90mit tính đúng như bảng ca thử chung with dataset "đổi múi giờ: cùng lúc 02:00 UTC ở Pacific/Auckland"[39m
-  [32;1m✓[39;22m[90m [39m[90mit mức hoặc cách chấm ngoài khoảng thì báo lỗi with dataset "mức 6 không có"[39m
-  [32;1m✓[39;22m[90m [39m[90mit mức hoặc cách chấm ngoài khoảng thì báo lỗi with dataset "mức âm"[39m
-  [32;1m✓[39;22m[90m [39m[90mit mức hoặc cách chấm ngoài khoảng thì báo lỗi with dataset "chấm 4 không có"[39m
-  [32;1m✓[39;22m[90m [39m[90mit mức hoặc cách chấm ngoài khoảng thì báo lỗi with dataset "chấm âm"[39m
-  [32;1m✓[39;22m[90m [39m[90mit bảng ca thử phủ đủ 6 mức × 4 cách chấm và có ca đổi giờ, đổi múi giờ[39m
-  [32;1m✓[39;22m[90m [39m[90mit đầu ngày mai và đầu ngày trước đúng cả ngày 23 giờ và 25 giờ[39m
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebKhoaHocTest.php[39;22m:[39;1m195[39;22m
 
-  [39;41;1m FAIL [39;49;22m[39m Tests\Unit\LernwebSoMongDoiTest[39m
-  [31;1m⨯[39;22m[90m [39m[90mit config lernweb có đủ các gói, mọi số là số nguyên dương[39m[90m          [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit so khớp: không có dòng lệch; tong: cộng đúng tiền tố có dấu cách[39m
-  [32;1m✓[39;22m[90m [39m[90mit so lệch: báo số sai, mục không có và tổng sai[39m
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebKhoaHocTest[22m [90m>[39m it --ban-nhap ghi nháp; ch…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Unit\QuyDoiDiemTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit A1: hệ số 1,66, không vượt thang, không có ngưỡng thì passed null[39m
-  [32;1m✓[39;22m[90m [39m[90mit A2 hệ số 1,25; B1 đạt ở 60, chưa đạt ở 59; thang tự tính khi thiếu scaled_max; thiếu raw_max thì null[39m
+  at [32mtests/Feature/NhapLernwebKhoaHocTest.php[39m:[32m22[39m
+     18▕ function nhapGoiLw(array $them = [], int $maThoat = 0, ?string $nguon = null, string $goi = 'khoa-hoc'): array
+     19▕ {
+     20▕     $json = tempnam(sys_get_temp_dir(), 'lwk');
+     21▕     test()->artisan('app:nhap-lernweb', ['goi' => $goi, 'nguon' => $nguon ?? base_path('tests/fixtures/lernweb'), '--json' => $json, ...$them])
+  ➜  22▕         ->assertExitCode($maThoat)->run();
+     23▕ 
+     24▕     return json_decode((string) file_get_contents($json), true) ?? [];
+     25▕ }
+     26▕
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Unit\SoChuThuTuTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit so theo thứ tự: từ lặp không nhảy cóc, đảo thứ tự, nói thừa, rỗng, ß thành ss[39m
-  [32;1m✓[39;22m[90m [39m[90mit chỉ xét 200 từ đầu của lời nghe được[39m
-  [32;1m✓[39;22m[90m [39m[90mit luật đạt: hơn một nửa; đúng một nửa chưa đạt; Azure bỏ từ nói thừa[39m
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebKhoaHocTest.php[39;22m:[39;1m205[39;22m
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Unit\TuChamNoiTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit nhóm theo phần tăng dần, cả bài cuối[39m
-  [32;1m✓[39;22m[90m [39m[90mit điểm nhóm, tổng, quy đổi 75/100 khi đủ nhóm; chưa đủ thì complete false[39m
-  [32;1m✓[39;22m[90m [39m[90mit lỗi: nhóm rỗng, thiếu mã, thừa mã, bậc ngoài khoảng, bậc không phải số nguyên with dataset "nhóm rỗng"[39m
-  [32;1m✓[39;22m[90m [39m[90mit lỗi: nhóm rỗng, thiếu mã, thừa mã, bậc ngoài khoảng, bậc không phải số nguyên with dataset "thiếu mã"[39m
-  [32;1m✓[39;22m[90m [39m[90mit lỗi: nhóm rỗng, thiếu mã, thừa mã, bậc ngoài khoảng, bậc không phải số nguyên with dataset "thừa mã"[39m
-  [32;1m✓[39;22m[90m [39m[90mit lỗi: nhóm rỗng, thiếu mã, thừa mã, bậc ngoài khoảng, bậc không phải số nguyên with dataset "bậc 5"[39m
-  [32;1m✓[39;22m[90m [39m[90mit lỗi: nhóm rỗng, thiếu mã, thừa mã, bậc ngoài khoảng, bậc không phải số nguyên with dataset "bậc chuỗi"[39m
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebKhoaHocTest[22m [90m>[39m it file chương hỏng: mã 2;…   
+[39;1m  Failed asserting that actual size 15 matches expected size 3.[39;22m
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AdminAccessTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit chưa đăng nhập vào /admin thì về trang đăng nhập[39m[90m                 [39m [90m2.21s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit trang đăng nhập quản trị mở được[39m[90m                                 [39m [90m0.06s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit người học thường không vào được trang quản trị[39m[90m                   [39m [90m0.18s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit nhân viên đang hoạt động vào được trang quản trị[39m[90m                 [39m [90m0.12s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit nhân viên bị khoá không vào được trang quản trị[39m[90m                  [39m [90m0.03s[39m  
+  at [32mtests/Feature/NhapLernwebKhoaHocTest.php[39m:[32m228[39m
+    224▕         return $k;
+    225▕     });
+    226▕     $bc = nhapGoiLw(['--ghi' => true], 1, $thu);
+    227▕ 
+  ➜ 228▕     expect($bc['loi'])->toHaveCount(3)
+    229▕         ->and(implode("\n", $bc['loi']))->toContain('K01.S01.B04.Ü1.01')->toContain('"essay" lạ')->toContain('K01.S02.B01.Ü9.01')
+    230▕         ->and(DB::table('course_chapters')->count())->toBe(0)->and(DB::table('exercises')->where('sig', 'like', 'lw:%')->count())->toBe(0);
+    231▕ });
+    232▕
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AiBaiHocTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit soạn bài: chủ đề và từ nằm trong thẻ input; lưu một dòng của ngư[39m[90m…[39m [90m0.06s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit không có từ thì để AI tự chọn; cùng đầu vào lần hai lấy từ cache[39m[90m…[39m [90m0.06s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit hai người cùng đầu vào dùng chung cache nhưng mỗi người một dòng[39m[90m [39m [90m0.06s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit 11 từ, từ có ký hiệu, từ trùng, trình độ lạ, chủ đề toàn ký hiệu[39m[90m…[39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit 11 từ, từ có ký hiệu, từ trùng, trình độ lạ, chủ đề toàn ký hiệu[39m[90m…[39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit 11 từ, từ có ký hiệu, từ trùng, trình độ lạ, chủ đề toàn ký hiệu[39m[90m…[39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit 11 từ, từ có ký hiệu, từ trùng, trình độ lạ, chủ đề toàn ký hiệu[39m[90m…[39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit 11 từ, từ có ký hiệu, từ trùng, trình độ lạ, chủ đề toàn ký hiệu[39m[90m…[39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit 11 từ, từ có ký hiệu, từ trùng, trình độ lạ, chủ đề toàn ký hiệu[39m[90m…[39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit xem lại, ghi điểm; danh sách chỉ có bài của mình, mới trước[39m[90m      [39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit điểm ngoài 0 đến 100 thì 422; bài của người khác 404 ở đọc, ghi[39m[90m… [39m [90m0.07s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit sau 91 ngày và sau app:ai-don bài vẫn đọc được; xoá bài không xo[39m[90m…[39m [90m0.06s[39m  
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebKhoaHocTest.php[39;22m:[39;1m228[39;22m
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AiBoNoiTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: đúng địa chỉ, khoá ở đầu x-goog-api-key (không ở URL), t[39m[90m…[39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: ghép chữ, bỏ phần suy nghĩ, đọc đúng ba số token[39m[90m         [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: thiếu số token thì coi là 0; khuôn null thì không gửi sc[39m[90m…[39m [90m0.03s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: lỗi HTTP được phân loại; thông điệp không chứa khoá hay[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: lỗi HTTP được phân loại; thông điệp không chứa khoá hay[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: lỗi HTTP được phân loại; thông điệp không chứa khoá hay[39m[90m… [39m [90m0.03s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: lỗi HTTP được phân loại; thông điệp không chứa khoá hay[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: lỗi HTTP được phân loại; thông điệp không chứa khoá hay[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: lỗi HTTP được phân loại; thông điệp không chứa khoá hay[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: lỗi HTTP được phân loại; thông điệp không chứa khoá hay[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: lỗi HTTP được phân loại; thông điệp không chứa khoá hay[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: lỗi HTTP được phân loại; thông điệp không chứa khoá hay[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: đứt mạng hay hết giờ là lỗi tạm thời[39m[90m                     [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: thiếu khoá là lỗi cấu hình và không gọi HTTP[39m[90m             [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: câu hỏi hay câu trả lời bị chặn vì an toàn with dataset[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: câu hỏi hay câu trả lời bị chặn vì an toàn with dataset[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: câu hỏi hay câu trả lời bị chặn vì an toàn with dataset[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: câu hỏi hay câu trả lời bị chặn vì an toàn with dataset[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini: câu hỏi hay câu trả lời bị chặn vì an toàn with dataset[39m[90m… [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit OpenAI tương thích: đúng đường, đầu Bearer, đọc đúng chữ và toke[39m[90m…[39m [90m0.03s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit AI giả: theo kịch bản, hết kịch bản thì trả mẫu đúng khuôn có ch[39m[90m…[39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit AI giả không chạy ở production[39m[90m                                   [39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit chọn bộ nối: AI_DRIVER thắng ô Nhà cung cấp; thiếu khoá ngoài pr[39m[90m…[39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit lỗi tạm thời rồi thành công: trả kết quả, gọi đúng 2 lần, trừ 1[39m[90m… [39m [90m0.14s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit lỗi tạm thời hai lần: báo lỗi tạm thời, gọi đúng 2 lần, không tr[39m[90m…[39m [90m0.14s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit lần một mất 19 giây: không còn đủ 3 giây nên không thử lại[39m[90m       [39m [90m0.12s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit lỗi cấu hình gọi 1 lần (503); bị chặn vì an toàn: 422; cả hai kh[39m[90m…[39m [90m0.15s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit Gemini thật lỗi 500 hai lần: thân trả về và nhật ký không chứa k[39m[90m…[39m [90m0.12s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit G5 việc lẻ 0: có link video thì phần video đứng trước phần chữ,[39m[90m… [39m [90m0.03s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit G5 việc lẻ 0: token âm thanh đọc từ promptTokensDetails (modalit[39m[90m…[39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit G5 việc lẻ 0: OpenAI tương thích từ chối link video mà không gọi[39m[90m…[39m [90m0.02s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 4: ketThucGiay thành videoMetadata.endOffset cùng fps; n[39m[90m…[39m [90m0.02s[39m  
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebKhoaHocTest[22m [90m>[39m it người học: trang bài ng…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AiCacheTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit hỏi lại cùng thẻ: chỉ gọi AI một lần, lần hai lấy từ cache, khôn[39m[90m…[39m [90m0.14s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit người thứ hai cùng trình độ lấy từ cache; khác trình độ thì gọi[39m[90m… [39m [90m0.17s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit khoá cache: giống nhau khi chỉ khác khoảng trắng hay dạng Unicod[39m[90m…[39m [90m0.10s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit prompt lên phiên bản 2 hay đổi model thì không dùng kết quả cũ[39m[90m   [39m [90m0.15s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit sau 91 ngày mục cache hết hạn: gọi lại và ghi đè[39m[90m                 [39m [90m0.31s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit kết quả hỏng không được lưu; bốn loại chứa chữ riêng của người h[39m[90m…[39m [90m0.12s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit qua API: Dịch, Sửa ngữ pháp, Trò chuyện, câu hỏi tự do gọi hai l[39m[90m…[39m [90m0.14s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit qua API: Dịch, Sửa ngữ pháp, Trò chuyện, câu hỏi tự do gọi hai l[39m[90m…[39m [90m0.17s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit qua API: Dịch, Sửa ngữ pháp, Trò chuyện, câu hỏi tự do gọi hai l[39m[90m…[39m [90m0.14s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit qua API: Dịch, Sửa ngữ pháp, Trò chuyện, câu hỏi tự do gọi hai l[39m[90m…[39m [90m0.14s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit qua API: Dịch, Sửa ngữ pháp, Trò chuyện, câu hỏi tự do gọi hai l[39m[90m…[39m [90m0.14s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit qua API: Dịch, Sửa ngữ pháp, Trò chuyện, câu hỏi tự do gọi hai l[39m[90m…[39m [90m0.14s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit qua API: Dịch, Sửa ngữ pháp, Trò chuyện, câu hỏi tự do gọi hai l[39m[90m…[39m [90m0.14s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit qua API: Dịch, Sửa ngữ pháp, Trò chuyện, câu hỏi tự do gọi hai l[39m[90m…[39m [90m0.14s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit qua API: Dịch, Sửa ngữ pháp, Trò chuyện, câu hỏi tự do gọi hai l[39m[90m…[39m [90m0.14s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit qua API: Dịch, Sửa ngữ pháp, Trò chuyện, câu hỏi tự do gọi hai l[39m[90m…[39m [90m0.14s[39m  
+  at [32mtests/Feature/NhapLernwebKhoaHocTest.php[39m:[32m22[39m
+     18▕ function nhapGoiLw(array $them = [], int $maThoat = 0, ?string $nguon = null, string $goi = 'khoa-hoc'): array
+     19▕ {
+     20▕     $json = tempnam(sys_get_temp_dir(), 'lwk');
+     21▕     test()->artisan('app:nhap-lernweb', ['goi' => $goi, 'nguon' => $nguon ?? base_path('tests/fixtures/lernweb'), '--json' => $json, ...$them])
+  ➜  22▕         ->assertExitCode($maThoat)->run();
+     23▕ 
+     24▕     return json_decode((string) file_get_contents($json), true) ?? [];
+     25▕ }
+     26▕
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AiCaiDatTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit chưa có gì trong database thì dùng mặc định: AI tắt, chỉ danh sá[39m[90m…[39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit chỉ người có quyền ai.manage vào được trang[39m[90m                      [39m [90m0.17s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit lưu: có hiệu lực ngay, ghi nhật ký những ô đã đổi; lưu y như cũ[39m[90m… [39m [90m0.18s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit chi phí số nguyên lưu lại y như cũ không bị coi là đổi[39m[90m           [39m [90m0.12s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit giá trị sai báo lỗi đúng ô, không lưu gì with dataset "lượt mỗi[39m[90m… [39m [90m0.12s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit giá trị sai báo lỗi đúng ô, không lưu gì with dataset "lượt mỗi[39m[90m… [39m [90m0.11s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit giá trị sai báo lỗi đúng ô, không lưu gì with dataset "lượt cùng[39m[90m…[39m [90m0.12s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit giá trị sai báo lỗi đúng ô, không lưu gì with dataset "model rỗn[39m[90m…[39m [90m0.14s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit giá trị sai báo lỗi đúng ô, không lưu gì with dataset "model có[39m[90m… [39m [90m0.14s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit giá trị sai báo lỗi đúng ô, không lưu gì with dataset "nhà cung[39m[90m… [39m [90m0.14s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit giá trị sai báo lỗi đúng ô, không lưu gì with dataset "ai được d[39m[90m…[39m [90m0.14s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit giá trị sai báo lỗi đúng ô, không lưu gì with dataset "chi phí q[39m[90m…[39m [90m0.15s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit giá trị sai báo lỗi đúng ô, không lưu gì with dataset "hạn mức t[39m[90m…[39m [90m0.14s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit giá trị sai báo lỗi đúng ô, không lưu gì with dataset "giá âm"[39m[90m   [39m [90m0.15s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit giá trị hỏng trong bảng settings thì bỏ, dùng mặc định cho ô đó[39m[90m  [39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit CaiDatAi::luu bỏ qua ô lạ, giá trị sai và tuổi tối thiểu[39m[90m         [39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit trang không bao giờ chứa khoá AI, chỉ báo đã có hay chưa có[39m[90m      [39m [90m0.20s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit G5 việc lẻ 0: lưu trần tháng, bậc trả tiền, model và giá theo ch[39m[90m…[39m [90m0.21s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit G5 việc lẻ 0: ô model, ô giá sai thì báo ở đúng ô kèm số dòng, k[39m[90m…[39m [90m0.16s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit G5 việc lẻ 0: ô model, ô giá sai thì báo ở đúng ô kèm số dòng, k[39m[90m…[39m [90m0.15s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit G5 việc lẻ 0: trần tháng ngoài khoảng báo lỗi ở ô[39m[90m                [39m [90m0.31s[39m  
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebKhoaHocTest.php[39;22m:[39;1m234[39;22m
 
-  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AiChenLenhTest[39m
-  [32;1m✓[39;22m[90m [39m[90mit có 20 mẫu chèn lệnh: 5 kiểu ở 3 thứ tiếng và 5 biến thể đóng thẻ[39m[90m [39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit mỗi mẫu ghép vào 10 loại prompt có chữ người học: đúng một cặp t[39m[90m…[39m [90m0.06s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit tham số không thuộc loại thì bị bỏ qua; chữ có {meaning} không b[39m[90m…[39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit thiếu trình độ thì dùng A1; thiếu tham số thì để trống[39m[90m           [39m [90m0.04s[39m  
-  [32;1m✓[39;22m[90m [39m[90mit giữ tab và xuống dòng; vô hiệu thẻ viết hoa, có dấu cách, có thu[39m[90m…[39m [90m0.04s[39m  
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebNgheTest[22m [90m>[39m it chạy thử: đếm bài, lượt, c…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/NhapLernwebKhoaHocTest.php[39m:[32m22[39m
+     18▕ function nhapGoiLw(array $them = [], int $maThoat = 0, ?string $nguon = null, string $goi = 'khoa-hoc'): array
+     19▕ {
+     20▕     $json = tempnam(sys_get_temp_dir(), 'lwk');
+     21▕     test()->artisan('app:nhap-lernweb', ['goi' => $goi, 'nguon' => $nguon ?? base_path('tests/fixtures/lernweb'), '--json' => $json, ...$them])
+  ➜  22▕         ->assertExitCode($maThoat)->run();
+     23▕ 
+     24▕     return json_decode((string) file_get_contents($json), true) ?? [];
+     25▕ }
+     26▕
+
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebNgheTest.php[39;22m:[39;1m31[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebNgheTest[22m [90m>[39m it ghi: hai bài giọng máy (tt…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/NhapLernwebKhoaHocTest.php[39m:[32m22[39m
+     18▕ function nhapGoiLw(array $them = [], int $maThoat = 0, ?string $nguon = null, string $goi = 'khoa-hoc'): array
+     19▕ {
+     20▕     $json = tempnam(sys_get_temp_dir(), 'lwk');
+     21▕     test()->artisan('app:nhap-lernweb', ['goi' => $goi, 'nguon' => $nguon ?? base_path('tests/fixtures/lernweb'), '--json' => $json, ...$them])
+  ➜  22▕         ->assertExitCode($maThoat)->run();
+     23▕ 
+     24▕     return json_decode((string) file_get_contents($json), true) ?? [];
+     25▕ }
+     26▕
+
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebNgheTest.php[39;22m:[39;1m41[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebNgheTest[22m [90m>[39m it thân đổi: đồng bộ câu (thê…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/NhapLernwebKhoaHocTest.php[39m:[32m22[39m
+     18▕ function nhapGoiLw(array $them = [], int $maThoat = 0, ?string $nguon = null, string $goi = 'khoa-hoc'): array
+     19▕ {
+     20▕     $json = tempnam(sys_get_temp_dir(), 'lwk');
+     21▕     test()->artisan('app:nhap-lernweb', ['goi' => $goi, 'nguon' => $nguon ?? base_path('tests/fixtures/lernweb'), '--json' => $json, ...$them])
+  ➜  22▕         ->assertExitCode($maThoat)->run();
+     23▕ 
+     24▕     return json_decode((string) file_get_contents($json), true) ?? [];
+     25▕ }
+     26▕
+
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebNgheTest.php[39;22m:[39;1m75[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebNgheTest[22m [90m>[39m it bài đã có file mà thân đổi…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/NhapLernwebKhoaHocTest.php[39m:[32m22[39m
+     18▕ function nhapGoiLw(array $them = [], int $maThoat = 0, ?string $nguon = null, string $goi = 'khoa-hoc'): array
+     19▕ {
+     20▕     $json = tempnam(sys_get_temp_dir(), 'lwk');
+     21▕     test()->artisan('app:nhap-lernweb', ['goi' => $goi, 'nguon' => $nguon ?? base_path('tests/fixtures/lernweb'), '--json' => $json, ...$them])
+  ➜  22▕         ->assertExitCode($maThoat)->run();
+     23▕ 
+     24▕     return json_decode((string) file_get_contents($json), true) ?? [];
+     25▕ }
+     26▕
+
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebNgheTest.php[39;22m:[39;1m102[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebNgheTest[22m [90m>[39m it Đức–Anh đợt 7b: --ban-nhap…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/NhapLernwebKhoaHocTest.php[39m:[32m22[39m
+     18▕ function nhapGoiLw(array $them = [], int $maThoat = 0, ?string $nguon = null, string $goi = 'khoa-hoc'): array
+     19▕ {
+     20▕     $json = tempnam(sys_get_temp_dir(), 'lwk');
+     21▕     test()->artisan('app:nhap-lernweb', ['goi' => $goi, 'nguon' => $nguon ?? base_path('tests/fixtures/lernweb'), '--json' => $json, ...$them])
+  ➜  22▕         ->assertExitCode($maThoat)->run();
+     23▕ 
+     24▕     return json_decode((string) file_get_contents($json), true) ?? [];
+     25▕ }
+     26▕
+
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebNgheTest.php[39;22m:[39;1m117[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebNgheTest[22m [90m>[39m it khối thân hỏng: lỗi, mã 1,…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/NhapLernwebKhoaHocTest.php[39m:[32m22[39m
+     18▕ function nhapGoiLw(array $them = [], int $maThoat = 0, ?string $nguon = null, string $goi = 'khoa-hoc'): array
+     19▕ {
+     20▕     $json = tempnam(sys_get_temp_dir(), 'lwk');
+     21▕     test()->artisan('app:nhap-lernweb', ['goi' => $goi, 'nguon' => $nguon ?? base_path('tests/fixtures/lernweb'), '--json' => $json, ...$them])
+  ➜  22▕         ->assertExitCode($maThoat)->run();
+     23▕ 
+     24▕     return json_decode((string) file_get_contents($json), true) ?? [];
+     25▕ }
+     26▕
+
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebNgheTest.php[39;22m:[39;1m129[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebTatCaTest[22m [90m>[39m it chạy thử: đủ các gói, ngh…   
+[39;1m  Thư mục gốc: /tmp/lwg-6b29d8ecc9f8d
+
+== tu-vung ==
+Gói tu-vung: /tmp/lwg-6b29d8ecc9f8d/raw_v7
+Bản ghi đọc được: 14, chủ đề nhỏ: 6
+  theo cấp: A1 13 · A2 1
+  khác: vi_du 16 · co_ipa 11 · co_ghi_chu 2 · so_nhieu full_form 6 · so_nhieu plural_entry 1 · so_nhieu normally_singular 1
+Nguồn: lernweb-kurs (sẽ tạo, quyền dùng allowed)
+Nguồn: wiktionary-de (sẽ tạo, quyền dùng allowed)
+Nguồn: Dữ liệu: wortschatz V6 6.3.1-test
+Cảnh báo: vocab.00011.1: loại từ lạ "onomatopoeia_test", ghi là other.
+Chạy thử xong, chưa ghi gì. Thêm --ghi để ghi vào database.
+
+== tu-chu-de ==
+Gói tu-chu-de: /tmp/lwg-6b29d8ecc9f8d/raw_v7/wortschatz
+Đọc được: doc 10 · loai noun_or_nominal_phrase 3 · vi_du 9 · co_ipa 3 · co_domain 3 · loai noun 2 · bo_trung 2 · loai expression 1 · loai verb 1 · loai combining_form 1 · the 8 · chu_de_vua 2 · chu_de_nho 3
+Nguồn: lernweb-wortschatz (sẽ tạo, quyền dùng allowed)
+Nguồn: wiktionary-de (sẽ tạo, quyền dùng allowed)
+Nguồn: Dữ liệu: wortschatz V6 6.3.1-test
+Chạy thử xong, chưa ghi gì. Thêm --ghi để ghi vào database.
+
+== cum-tu ==
+Gói cum-tu: /tmp/lwg-6b29d8ecc9f8d/raw_v7/phrase/lernweb_de_en.json
+Đọc được: cau 8 · kind phrase 6 · kind qa 1 · kind pattern 1 · chu_de_cau 4 · mau 4 · mau verb 2 · mau adjective 1 · mau noun 1 · chu_de_mau 4 · dong_tu 6 · dong_tu cap A1 5 · dong_tu_tach 1 · dong_tu_bat_quy_tac 4 · dong_tu_sein 1 · dong_tu_co_ghi_chu 2 · dong_tu_chua_noi_the 6 · dong_tu cap A2 1 · dong_tu_noi_the 0 · the_nhan_mau 0 · mau_khong_noi_the 4
+Nguồn: lernweb-phrasen (sẽ tạo, quyền dùng allowed)
+Nguồn: Dữ liệu: phrase 2.2.1-test
+Cảnh báo: Chủ đề câu lạ "Space Travel": vào nhóm Weitere.
+Cảnh báo: V-0004: mẫu G-0009 không có trong file.
+Chạy thử xong, chưa ghi gì. Thêm --ghi để ghi vào database.
+
+== khoa-hoc ==
+Gói khoa-hoc: /tmp/lwg-6b29d8ecc9f8d/raw_v7
+Đọc được: 
+Nguồn: lernweb-kurs (sẽ tạo, quyền dùng allowed)
+Lỗi dữ liệu: 12. Không ghi gì vào database.
+  - K01.S04.B00.Ü16: file sửa có mã này mà chương không có.
+  - K01.S01.B04.Ü1.06: file sửa có mã này mà chương không có.
+  - K01.S01.B04.Ü5.02: file sửa có mã này mà chương không có.
+  - K01.S03.B04.Ü12.04: file sửa có mã này mà chương không có.
+  - K01.S03.B04.Ü14.02: file sửa có mã này mà chương không có.
+  - K01.S03.B04.Ü14.05: file sửa có mã này mà chương không có.
+  - K01.S06.B04.S4.01: file sửa có mã này mà chương không có.
+  - K01.S07.B00.T1.06: file sửa có mã này mà chương không có.
+  - K01.S07.B00.T3.02: file sửa có mã này mà chương không có.
+  - K03.S03.B04.Ü15.02: file sửa có mã này mà chương không có.
+  - K03.S07.B00.T1.06: file sửa có mã này mà chương không có.
+  - K03.S07.B00.T4.01: file sửa có mã này mà chương không có.
+
+== doc ==
+Gói doc: /tmp/lwg-6b29d8ecc9f8d/lesen/lesen.json
+Đọc được: bai 2 · cap A1 1 · muc_tu 7 · muc_tu_co_dinh_nghia 1 · cau tfn 4 · cau_tu_vung 2 · cau choice 3 · cau order 2 · cau match 1 · cau gap 2 · cau open 2 · cap B1 1
+Nguồn: lernweb-lesen (sẽ tạo, quyền dùng allowed)
+Chạy thử xong, chưa ghi gì. Thêm --ghi để ghi vào database.
+
+== viet ==
+Gói viet: /tmp/lwg-6b29d8ecc9f8d/schreiben/Lernweb_Schreiben_A1-C2_v4.json
+Đọc được: bang_tieu_chi 4 · de 4 · de free 2 · cap A1 3 · cap B1 1 · de form 1 · de rewrite 1 · bo_dich 2 · cau_dich 6 · dap_an_dich 12 · de_luyen 2 · de_luyen A1 1 · phan_de_luyen 3 · de_luyen B1 1
+Nguồn: lernweb-schreiben (sẽ tạo, quyền dùng allowed)
+Chạy thử xong, chưa ghi gì. Thêm --ghi để ghi vào database.
+
+== noi ==
+Gói noi: /tmp/lwg-6b29d8ecc9f8d/sprechen
+Đọc được: cau 8 · cau A1 5 · cau B1 3 · nhom_cau 3 · bang_tieu_chi 2 · de_dai 2 · de_dai A1 1 · de_dai B1 1 · bo_de 2 · phan 6 · khoi_de 14 · muc_de 23 · khoi_mau 25 · luot_thoai 14 · cap_hoi_dap 9 · bang_thi_noi 2 · dong_diem_thi_noi 8 · bo_de_co_bang 2
+Nguồn: lernweb-sprechen (sẽ tạo, quyền dùng allowed)
+Chạy thử xong, chưa ghi gì. Thêm --ghi để ghi vào database.
+
+== nghe ==
+Chưa có khối hội thoại nào: chạy gói khoa-hoc trước.
+
+== Tóm tắt ==
++-----------+--------------+-----+----------+-----+-----+-----+------+
+| Gói       | Kết quả      | Lỗi | Cảnh báo | Tạo | Sửa | Giữ | Nháp |
++-----------+--------------+-----+----------+-----+-----+-----+------+
+| tu-vung   | xong         | 0   | 1        | 0   | 0   | 0   |      |
+| tu-chu-de | xong         | 0   | 0        | 0   | 0   | 0   |      |
+| cum-tu    | xong         | 0   | 2        | 0   | 0   | 0   |      |
+| khoa-hoc  | lỗi          | 12  | 0        | 0   | 0   | 0   |      |
+| doc       | xong         | 0   | 0        | 0   | 0   | 0   |      |
+| viet      | xong         | 0   | 0        | 0   | 0   | 0   |      |
+| noi       | xong         | 0   | 0        | 0   | 0   | 0   |      |
+| nghe      | chờ khoa-hoc | 0   | 0        | 0   | 0   | 0   |      |
++-----------+--------------+-----+----------+-----+-----+-----+------+
+✘ Chưa đạt: gói lỗi khoa-hoc
+
+Failed asserting that 1 is identical to 0.[39;22m
+
+  at [32mtests/Feature/NhapLernwebTatCaTest.php[39m:[32m48[39m
+     44▕ it('chạy thử: đủ các gói, nghe chờ khoa-hoc, mã 0, không ghi dòng nào', function () {
+     45▕     $ma = Artisan::call('app:nhap-lernweb-tat-ca', ['--goc' => gocLw()]);
+     46▕     $ra = Artisan::output();
+     47▕ 
+  ➜  48▕     expect($ma)->toBe(0, $ra)->and($ra)->toContain('chờ khoa-hoc')->toContain('✔ Đủ các gói');
+     49▕ 
+     50▕     expect(DB::table('reading_texts')->whereNotNull('code')->count())->toBe(0)
+     51▕         ->and(DB::table('listening_clips')->whereNotNull('code')->count())->toBe(0)
+     52▕         ->and(DB::table('course_chapters')->count())->toBe(0);
+
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebTatCaTest.php[39;22m:[39;1m48[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebTatCaTest[22m [90m>[39m it ghi: đủ nội dung của các…    
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/NhapLernwebTatCaTest.php[39m:[32m56[39m
+     52▕         ->and(DB::table('course_chapters')->count())->toBe(0);
+     53▕ });
+     54▕ 
+     55▕ it('ghi: đủ nội dung của các gói; lần hai --kiem --khong-doi khớp số và 0 tạo, 0 sửa', function () {
+  ➜  56▕     test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => gocLw(), '--ghi' => true])->assertExitCode(0);
+     57▕ 
+     58▕     expect(DB::table('course_chapters')->count())->toBeGreaterThan(0)
+     59▕         ->and(DB::table('reading_texts')->whereNotNull('code')->count())->toBeGreaterThan(0)
+     60▕         ->and(DB::table('writing_tasks')->whereNotNull('code')->count())->toBeGreaterThan(0)
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebTatCaTest[22m [90m>[39m it ghi lại sau khi câu bài n…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/NhapLernwebTatCaTest.php[39m:[32m75[39m
+     71▕         ->expectsOutputToContain('✔ Đủ các gói, số lượng khớp')->assertExitCode(0);
+     72▕ });
+     73▕ 
+     74▕ it('ghi lại sau khi câu bài nghe bị sửa tay: --khong-doi báo lệch, mã 1', function () {
+  ➜  75▕     test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => gocLw(), '--ghi' => true])->assertExitCode(0);
+     76▕     $clip = DB::table('listening_clips')->whereNotNull('code')->value('id');
+     77▕     DB::table('listening_segments')->where('clip_id', $clip)->update(['text' => 'Sửa tay']);
+     78▕ 
+     79▕     test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => gocLw(), '--ghi' => true, '--khong-doi' => true])
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebTatCaTest[22m [90m>[39m it gốc chỉ có raw_v7: doc, v…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/NhapLernwebTatCaTest.php[39m:[32m100[39m
+     96▕     test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => $goc])
+     97▕         ->expectsOutputToContain('Gói thiếu file hoặc chưa đủ điều kiện: doc, viet, noi')->assertExitCode(1);
+     98▕ 
+     99▕     test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => $goc, '--bo-qua-thieu' => true])
+  ➜ 100▕         ->expectsOutputToContain('Gói thiếu file hoặc chưa đủ điều kiện: doc, viet, noi')->assertExitCode(0);
+    101▕ });
+    102▕ 
+    103▕ it('--chi chỉ chạy một gói; gói lạ mã 2; --ban-nhap ghi bài đọc ở dạng nháp', function () {
+    104▕     test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => gocLw(), '--chi' => 'khac'])
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\SoatCapTest[22m [90m>[39m it đếm thẻ từ theo cấp: nghĩa, ví dụ,…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/SoatCapTest.php[39m:[32m13[39m
+      9▕     $this->seed();
+     10▕     $this->truoc = [1 => SoatCap::the(1), 2 => SoatCap::the(2)];
+     11▕ 
+     12▕     foreach (['tu-vung', 'khoa-hoc'] as $goi) {
+  ➜  13▕         $this->artisan('app:nhap-lernweb', ['goi' => $goi, 'nguon' => base_path('tests/fixtures/lernweb-v6'), '--ghi' => true])->assertExitCode(0)->run();
+     14▕     }
+     15▕ });
+     16▕ 
+     17▕ /**
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\SoatCapTest[22m [90m>[39m it đếm khoá học: chương, khối, bộ, câ…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/SoatCapTest.php[39m:[32m13[39m
+      9▕     $this->seed();
+     10▕     $this->truoc = [1 => SoatCap::the(1), 2 => SoatCap::the(2)];
+     11▕ 
+     12▕     foreach (['tu-vung', 'khoa-hoc'] as $goi) {
+  ➜  13▕         $this->artisan('app:nhap-lernweb', ['goi' => $goi, 'nguon' => base_path('tests/fixtures/lernweb-v6'), '--ghi' => true])->assertExitCode(0)->run();
+     14▕     }
+     15▕ });
+     16▕ 
+     17▕ /**
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\SoatCapTest[22m [90m>[39m it lệnh in số, ghi JSON; cấp lạ thì h…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/SoatCapTest.php[39m:[32m13[39m
+      9▕     $this->seed();
+     10▕     $this->truoc = [1 => SoatCap::the(1), 2 => SoatCap::the(2)];
+     11▕ 
+     12▕     foreach (['tu-vung', 'khoa-hoc'] as $goi) {
+  ➜  13▕         $this->artisan('app:nhap-lernweb', ['goi' => $goi, 'nguon' => base_path('tests/fixtures/lernweb-v6'), '--ghi' => true])->assertExitCode(0)->run();
+     14▕     }
+     15▕ });
+     16▕ 
+     17▕ /**
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\XepTrinhDoApiTest[22m [90m>[39m it chưa đăng nhập 401; thiếu ca…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/XepTrinhDoApiTest.php[39m:[32m14[39m
+     10▕ // bộ bài thường lw-k01-s01-b04; K01 và K03 cùng cấp 1.
+     11▕ 
+     12▕ beforeEach(function () {
+     13▕     $this->seed();
+  ➜  14▕     $this->artisan('app:nhap-lernweb', ['goi' => 'khoa-hoc', 'nguon' => base_path('tests/fixtures/lernweb'), '--ghi' => true])->assertExitCode(0)->run();
+     15▕     $this->user = User::factory()->create();
+     16▕     $this->actingAs($this->user);
+     17▕ });
+     18▕
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\XepTrinhDoApiTest[22m [90m>[39m it 10 câu ở bộ tự kiểm: trả 8 c…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/XepTrinhDoApiTest.php[39m:[32m14[39m
+     10▕ // bộ bài thường lw-k01-s01-b04; K01 và K03 cùng cấp 1.
+     11▕ 
+     12▕ beforeEach(function () {
+     13▕     $this->seed();
+  ➜  14▕     $this->artisan('app:nhap-lernweb', ['goi' => 'khoa-hoc', 'nguon' => base_path('tests/fixtures/lernweb'), '--ghi' => true])->assertExitCode(0)->run();
+     15▕     $this->user = User::factory()->create();
+     16▕     $this->actingAs($this->user);
+     17▕ });
+     18▕
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\XepTrinhDoApiTest[22m [90m>[39m it không lấy câu 2 lựa chọn, câ…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/XepTrinhDoApiTest.php[39m:[32m14[39m
+     10▕ // bộ bài thường lw-k01-s01-b04; K01 và K03 cùng cấp 1.
+     11▕ 
+     12▕ beforeEach(function () {
+     13▕     $this->seed();
+  ➜  14▕     $this->artisan('app:nhap-lernweb', ['goi' => 'khoa-hoc', 'nguon' => base_path('tests/fixtures/lernweb'), '--ghi' => true])->assertExitCode(0)->run();
+     15▕     $this->user = User::factory()->create();
+     16▕     $this->actingAs($this->user);
+     17▕ });
+     18▕
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\XepTrinhDoApiTest[22m [90m>[39m it bộ có ngữ cảnh chung hay bài…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/XepTrinhDoApiTest.php[39m:[32m14[39m
+     10▕ // bộ bài thường lw-k01-s01-b04; K01 và K03 cùng cấp 1.
+     11▕ 
+     12▕ beforeEach(function () {
+     13▕     $this->seed();
+  ➜  14▕     $this->artisan('app:nhap-lernweb', ['goi' => 'khoa-hoc', 'nguon' => base_path('tests/fixtures/lernweb'), '--ghi' => true])->assertExitCode(0)->run();
+     15▕     $this->user = User::factory()->create();
+     16▕     $this->actingAs($this->user);
+     17▕ });
+     18▕
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\XepTrinhDoApiTest[22m [90m>[39m it cấu hình số câu và mức vững     
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/XepTrinhDoApiTest.php[39m:[32m14[39m
+     10▕ // bộ bài thường lw-k01-s01-b04; K01 và K03 cùng cấp 1.
+     11▕ 
+     12▕ beforeEach(function () {
+     13▕     $this->seed();
+  ➜  14▕     $this->artisan('app:nhap-lernweb', ['goi' => 'khoa-hoc', 'nguon' => base_path('tests/fixtures/lernweb'), '--ghi' => true])->assertExitCode(0)->run();
+     15▕     $this->user = User::factory()->create();
+     16▕     $this->actingAs($this->user);
+     17▕ });
+     18▕
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\XepTrinhDoApiTest[22m [90m>[39m it chương nháp không tính          
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/XepTrinhDoApiTest.php[39m:[32m14[39m
+     10▕ // bộ bài thường lw-k01-s01-b04; K01 và K03 cùng cấp 1.
+     11▕ 
+     12▕ beforeEach(function () {
+     13▕     $this->seed();
+  ➜  14▕     $this->artisan('app:nhap-lernweb', ['goi' => 'khoa-hoc', 'nguon' => base_path('tests/fixtures/lernweb'), '--ghi' => true])->assertExitCode(0)->run();
+     15▕     $this->user = User::factory()->create();
+     16▕     $this->actingAs($this->user);
+     17▕ });
+     18▕
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\XepTrinhDoApiTest[22m [90m>[39m it người Free nhận câu của cấp…    
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/XepTrinhDoApiTest.php[39m:[32m14[39m
+     10▕ // bộ bài thường lw-k01-s01-b04; K01 và K03 cùng cấp 1.
+     11▕ 
+     12▕ beforeEach(function () {
+     13▕     $this->seed();
+  ➜  14▕     $this->artisan('app:nhap-lernweb', ['goi' => 'khoa-hoc', 'nguon' => base_path('tests/fixtures/lernweb'), '--ghi' => true])->assertExitCode(0)->run();
+     15▕     $this->user = User::factory()->create();
+     16▕     $this->actingAs($this->user);
+     17▕ });
+     18▕
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\XepTrinhDoApiTest[22m [90m>[39m it không ghi gì; khách xem thử…    
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/XepTrinhDoApiTest.php[39m:[32m14[39m
+     10▕ // bộ bài thường lw-k01-s01-b04; K01 và K03 cùng cấp 1.
+     11▕ 
+     12▕ beforeEach(function () {
+     13▕     $this->seed();
+  ➜  14▕     $this->artisan('app:nhap-lernweb', ['goi' => 'khoa-hoc', 'nguon' => base_path('tests/fixtures/lernweb'), '--ghi' => true])->assertExitCode(0)->run();
+     15▕     $this->user = User::factory()->create();
+     16▕     $this->actingAs($this->user);
+     17▕ });
+     18▕
+
+
+  [90mTests:[39m    [31;1m101 failed[39;22m[90m,[39m[39m [39m[33;1m1 skipped[39;22m[90m,[39m[39m [39m[32;1m2382 passed[39;22m[90m (22697 assertions)[39m
+  [90mDuration:[39m [39m196.50s[39m
+
+✘ Pest (database lernbuch_test)
+::endgroup::
+::group::Hiệu năng với dữ liệu cỡ thật (tạo phiên p95 < 150 ms, API khác < 200 ms)
+
+Hiệu năng AI (100000 dòng nhật ký):
+  AI chặng 1–5                   p50   24.8 ms   p95   26.6 ms   max   27.0 ms
+  AI trả từ cache (POST ai/giai-thich-tu) p50    7.5 ms   p95    7.7 ms   max    7.8 ms
+
+Dung lượng AI (10000 lượt, 3000 mục cache): ai_requests 4.2 MB, ai_cache 14.2 MB, tổng 18.4 MB
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\HieuNangAiTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit nhật ký AI 100.000 dòng: chặng 1 đến 5 p95 dưới 50 ms, trả từ ca[39m[90m…[39m [90m4.44s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit 10.000 lượt AI và 3.000 mục cache: database tăng dưới 30 MB[39m[90m      [39m [90m0.32s[39m  
+
+Hiệu năng G4 (10000 đơn, 10000 giao dịch):
+  GET goi                        p50    6.3 ms   p95    8.6 ms   max    9.2 ms
+  POST don (đơn chờ có sẵn)      p50    3.8 ms   p95    5.6 ms   max    5.7 ms
+  webhook khớp đơn               p50    7.9 ms   p95    8.0 ms   max    8.0 ms
+  DoanhThu::thang                p50   32.8 ms   p95   33.8 ms   max   34.3 ms
+Số truy vấn ít đơn / nhiều đơn: [{"GET goi":26,"POST don":13,"webhook":15,"DoanhThu::thang":6},{"GET goi":27,"POST don":11,"webhook":15,"DoanhThu::thang":6}]
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\HieuNangG4Test[39m
+  [32;1m✓[39;22m[90m [39m[90mit cổng mở bán: 10.000 đơn: GET goi, POST don, webhook khớp đơn, do[39m[90m…[39m [90m2.27s[39m  
+
+Hiệu năng G5 (54 module, 200 bài nghe, 100 bài đọc, 30 đề, 2000 thẻ đã học):
+  GET lo-trinh                   p50   44.8 ms   p95   51.4 ms   max   54.3 ms
+  GET lo-trinh/{id}              p50   44.9 ms   p95   49.6 ms   max   51.5 ms
+  GET hom-nay                    p50   57.0 ms   p95   61.7 ms   max   66.5 ms
+  GET nghe                       p50    7.6 ms   p95   10.3 ms   max   10.4 ms
+  GET doc                        p50    3.8 ms   p95    3.9 ms   max    4.0 ms
+  GET de-luyen                   p50    4.1 ms   p95    4.1 ms   max    5.0 ms
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\HieuNangG5Test[39m
+  [32;1m✓[39;22m[90m [39m[90mit cổng G5: dữ liệu cỡ thật: lộ trình, Hôm nay, Nghe, Đọc, Đề luyện[39m[90m…[39m [90m4.39s[39m  
+
+Hiệu năng (11882 thẻ, 620 chủ đề nhỏ, 5000 dòng tiến độ):
+  POST hoc/phien                 p50   10.4 ms   p95   13.0 ms   max   14.1 ms
+  POST hoc/phien (Quiz)          p50   60.3 ms   p95   61.0 ms   max   61.1 ms
+  GET hoc/con-lai                p50    6.4 ms   p95    7.5 ms   max    7.5 ms
+  GET hom-nay                    p50   37.5 ms   p95   42.7 ms   max   43.2 ms
+  GET chu-de/{slug}              p50    7.6 ms   p95    8.0 ms   max   10.5 ms
+  GET chu-de (cây)               p50   43.6 ms   p95   45.3 ms   max   49.2 ms
+  GET tra-tu                     p50   40.0 ms   p95   40.7 ms   max   41.0 ms
+  POST hoc/luot-cham (20 lượt)   p50   14.0 ms   p95   15.7 ms   max   15.8 ms
+  GET ngu-phap                   p50    9.7 ms   p95   10.8 ms   max   11.9 ms
+  GET ngu-phap/{slug}            p50    4.3 ms   p95    6.0 ms   max    6.0 ms
+  GET bai-tap                    p50   19.0 ms   p95   20.8 ms   max   20.9 ms
+  GET bai-tap/phien (Luyện nhanh) p50    9.7 ms   p95    9.8 ms   max   10.1 ms
+  GET bai-tap/phien (Ôn câu sai) p50   15.4 ms   p95   16.1 ms   max   16.7 ms
+  POST bai-tap/ket-qua (15 câu)  p50    7.5 ms   p95    8.4 ms   max    8.5 ms
+  GET dong-tu                    p50    8.7 ms   p95    9.0 ms   max    9.2 ms
+  GET dong-tu?q=                 p50    6.2 ms   p95    7.1 ms   max    7.3 ms
+  GET dong-tu/luyen              p50    4.3 ms   p95    4.3 ms   max    4.9 ms
+  GET bai-tap/dien-cau           p50   23.2 ms   p95   23.5 ms   max   23.9 ms
+  GET /vi/wort/{khoa}            p50    3.9 ms   p95    3.9 ms   max    4.1 ms
+  GET /vi/grammatik/{slug}       p50    4.5 ms   p95    4.6 ms   max    5.2 ms
+  GET /vi/grammatik              p50   10.9 ms   p95   11.8 ms   max   11.9 ms
+  GET /sitemap-wort-vi-1.xml (2.000) p50   13.7 ms   p95   14.6 ms   max   20.5 ms
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\HieuNangHocTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit dữ liệu cỡ thật: tạo phiên p95 dưới 150 ms, các API học và nội d[39m[90m…[39m [90m9.95s[39m  
+
+  [90mTests:[39m    [32;1m5 passed[39;22m[90m (1423 assertions)[39m
+  [90mDuration:[39m [39m21.73s[39m
+
+✔ Hiệu năng với dữ liệu cỡ thật (tạo phiên p95 < 150 ms, API khác < 200 ms)
+::endgroup::
+
+KẾT QUẢ: 20/21 bước đạt
+✘ lỗi: Pest (database lernbuch_test)

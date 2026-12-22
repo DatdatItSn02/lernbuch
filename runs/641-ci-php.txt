@@ -1,0 +1,652 @@
+workflow: ci  job: php  status: failure
+commit: a01c525cc429e126db7b5e38c8c962c43679554e  ref: work/a1-a2  run: 50948507910
+
+✔ Pint (định dạng code)
+✔ composer audit (lỗ hổng đã biết của gói PHP)
+✔ Larastan (phân tích tĩnh)
+✔ Dựng database tham chiếu từ schema.sql
+✔ Migrate lên
+✔ Khớp với schema.sql (0 khác biệt)
+✔ Quy ước LoWo (không khoá ngoại, thời gian số nguyên)
+✔ Migrate xuống hết
+✔ Sau khi xuống chỉ còn bảng migrations
+✔ Migrate lên lại
+✔ Seeder chạy hai lần không nhân đôi
+✔ test_schema.py (cấu trúc và tình huống)
+✔ Test công cụ so khớp và quy ước
+✔ Test trình kiểm file nhập
+✔ Test công cụ audio (giọng được dùng để bán, tên file theo hash)
+✔ Test công cụ tự kiểm G0, G1 (cả trường hợp lỗi)
+✔ Test script deploy trên máy chủ (quay lại, giữ bản, migration hỏng)
+✔ Test tạo .env cho alwaysdata (mật khẩu có ký tự đặc biệt)
+✔ Test công cụ cổng beta (kiểm từ ngoài, chấm ZAP)
+✘ Chưa đạt: gói lỗi khoa-hoc
+✘ Pest (database lernbuch_test)
+✔ Hiệu năng với dữ liệu cỡ thật (tạo phiên p95 < 150 ms, API khác < 200 ms)
+KẾT QUẢ: 20/21 bước đạt
+✘ lỗi: Pest (database lernbuch_test)
+
+----- cuối log -----
+('app:nhap-lernweb', ['goi' => $goi, 'nguon' => $nguon ?? base_path('tests/fixtures/lernweb'), '--json' => $json, ...$them])
+  ➜  22▕         ->assertExitCode($maThoat)->run();
+     23▕ 
+     24▕     return json_decode((string) file_get_contents($json), true) ?? [];
+     25▕ }
+     26▕
+
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebKhoaHocTest.php[39;22m:[39;1m124[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebKhoaHocTest[22m [90m>[39m it đã nhập từ vựng trước:…    
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/NhapLernwebKhoaHocTest.php[39m:[32m22[39m
+     18▕ function nhapGoiLw(array $them = [], int $maThoat = 0, ?string $nguon = null, string $goi = 'khoa-hoc'): array
+     19▕ {
+     20▕     $json = tempnam(sys_get_temp_dir(), 'lwk');
+     21▕     test()->artisan('app:nhap-lernweb', ['goi' => $goi, 'nguon' => $nguon ?? base_path('tests/fixtures/lernweb'), '--json' => $json, ...$them])
+  ➜  22▕         ->assertExitCode($maThoat)->run();
+     23▕ 
+     24▕     return json_decode((string) file_get_contents($json), true) ?? [];
+     25▕ }
+     26▕
+
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebKhoaHocTest.php[39;22m:[39;1m157[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebKhoaHocTest[22m [90m>[39m it chạy lại: không tạo, kh…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/NhapLernwebKhoaHocTest.php[39m:[32m22[39m
+     18▕ function nhapGoiLw(array $them = [], int $maThoat = 0, ?string $nguon = null, string $goi = 'khoa-hoc'): array
+     19▕ {
+     20▕     $json = tempnam(sys_get_temp_dir(), 'lwk');
+     21▕     test()->artisan('app:nhap-lernweb', ['goi' => $goi, 'nguon' => $nguon ?? base_path('tests/fixtures/lernweb'), '--json' => $json, ...$them])
+  ➜  22▕         ->assertExitCode($maThoat)->run();
+     23▕ 
+     24▕     return json_decode((string) file_get_contents($json), true) ?? [];
+     25▕ }
+     26▕
+
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebKhoaHocTest.php[39;22m:[39;1m171[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebKhoaHocTest[22m [90m>[39m it câu dịch lw:TR-… của gó…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/NhapLernwebKhoaHocTest.php[39m:[32m22[39m
+     18▕ function nhapGoiLw(array $them = [], int $maThoat = 0, ?string $nguon = null, string $goi = 'khoa-hoc'): array
+     19▕ {
+     20▕     $json = tempnam(sys_get_temp_dir(), 'lwk');
+     21▕     test()->artisan('app:nhap-lernweb', ['goi' => $goi, 'nguon' => $nguon ?? base_path('tests/fixtures/lernweb'), '--json' => $json, ...$them])
+  ➜  22▕         ->assertExitCode($maThoat)->run();
+     23▕ 
+     24▕     return json_decode((string) file_get_contents($json), true) ?? [];
+     25▕ }
+     26▕
+
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebKhoaHocTest.php[39;22m:[39;1m195[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebKhoaHocTest[22m [90m>[39m it --ban-nhap ghi nháp; ch…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/NhapLernwebKhoaHocTest.php[39m:[32m22[39m
+     18▕ function nhapGoiLw(array $them = [], int $maThoat = 0, ?string $nguon = null, string $goi = 'khoa-hoc'): array
+     19▕ {
+     20▕     $json = tempnam(sys_get_temp_dir(), 'lwk');
+     21▕     test()->artisan('app:nhap-lernweb', ['goi' => $goi, 'nguon' => $nguon ?? base_path('tests/fixtures/lernweb'), '--json' => $json, ...$them])
+  ➜  22▕         ->assertExitCode($maThoat)->run();
+     23▕ 
+     24▕     return json_decode((string) file_get_contents($json), true) ?? [];
+     25▕ }
+     26▕
+
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebKhoaHocTest.php[39;22m:[39;1m205[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebKhoaHocTest[22m [90m>[39m it file chương hỏng: mã 2;…   
+[39;1m  Failed asserting that actual size 15 matches expected size 3.[39;22m
+
+  at [32mtests/Feature/NhapLernwebKhoaHocTest.php[39m:[32m228[39m
+    224▕         return $k;
+    225▕     });
+    226▕     $bc = nhapGoiLw(['--ghi' => true], 1, $thu);
+    227▕ 
+  ➜ 228▕     expect($bc['loi'])->toHaveCount(3)
+    229▕         ->and(implode("\n", $bc['loi']))->toContain('K01.S01.B04.Ü1.01')->toContain('"essay" lạ')->toContain('K01.S02.B01.Ü9.01')
+    230▕         ->and(DB::table('course_chapters')->count())->toBe(0)->and(DB::table('exercises')->where('sig', 'like', 'lw:%')->count())->toBe(0);
+    231▕ });
+    232▕
+
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebKhoaHocTest.php[39;22m:[39;1m228[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebKhoaHocTest[22m [90m>[39m it người học: trang bài ng…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/NhapLernwebKhoaHocTest.php[39m:[32m22[39m
+     18▕ function nhapGoiLw(array $them = [], int $maThoat = 0, ?string $nguon = null, string $goi = 'khoa-hoc'): array
+     19▕ {
+     20▕     $json = tempnam(sys_get_temp_dir(), 'lwk');
+     21▕     test()->artisan('app:nhap-lernweb', ['goi' => $goi, 'nguon' => $nguon ?? base_path('tests/fixtures/lernweb'), '--json' => $json, ...$them])
+  ➜  22▕         ->assertExitCode($maThoat)->run();
+     23▕ 
+     24▕     return json_decode((string) file_get_contents($json), true) ?? [];
+     25▕ }
+     26▕
+
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebKhoaHocTest.php[39;22m:[39;1m234[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebNgheTest[22m [90m>[39m it chạy thử: đếm bài, lượt, c…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/NhapLernwebKhoaHocTest.php[39m:[32m22[39m
+     18▕ function nhapGoiLw(array $them = [], int $maThoat = 0, ?string $nguon = null, string $goi = 'khoa-hoc'): array
+     19▕ {
+     20▕     $json = tempnam(sys_get_temp_dir(), 'lwk');
+     21▕     test()->artisan('app:nhap-lernweb', ['goi' => $goi, 'nguon' => $nguon ?? base_path('tests/fixtures/lernweb'), '--json' => $json, ...$them])
+  ➜  22▕         ->assertExitCode($maThoat)->run();
+     23▕ 
+     24▕     return json_decode((string) file_get_contents($json), true) ?? [];
+     25▕ }
+     26▕
+
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebNgheTest.php[39;22m:[39;1m31[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebNgheTest[22m [90m>[39m it ghi: hai bài giọng máy (tt…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/NhapLernwebKhoaHocTest.php[39m:[32m22[39m
+     18▕ function nhapGoiLw(array $them = [], int $maThoat = 0, ?string $nguon = null, string $goi = 'khoa-hoc'): array
+     19▕ {
+     20▕     $json = tempnam(sys_get_temp_dir(), 'lwk');
+     21▕     test()->artisan('app:nhap-lernweb', ['goi' => $goi, 'nguon' => $nguon ?? base_path('tests/fixtures/lernweb'), '--json' => $json, ...$them])
+  ➜  22▕         ->assertExitCode($maThoat)->run();
+     23▕ 
+     24▕     return json_decode((string) file_get_contents($json), true) ?? [];
+     25▕ }
+     26▕
+
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebNgheTest.php[39;22m:[39;1m41[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebNgheTest[22m [90m>[39m it thân đổi: đồng bộ câu (thê…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/NhapLernwebKhoaHocTest.php[39m:[32m22[39m
+     18▕ function nhapGoiLw(array $them = [], int $maThoat = 0, ?string $nguon = null, string $goi = 'khoa-hoc'): array
+     19▕ {
+     20▕     $json = tempnam(sys_get_temp_dir(), 'lwk');
+     21▕     test()->artisan('app:nhap-lernweb', ['goi' => $goi, 'nguon' => $nguon ?? base_path('tests/fixtures/lernweb'), '--json' => $json, ...$them])
+  ➜  22▕         ->assertExitCode($maThoat)->run();
+     23▕ 
+     24▕     return json_decode((string) file_get_contents($json), true) ?? [];
+     25▕ }
+     26▕
+
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebNgheTest.php[39;22m:[39;1m75[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebNgheTest[22m [90m>[39m it bài đã có file mà thân đổi…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/NhapLernwebKhoaHocTest.php[39m:[32m22[39m
+     18▕ function nhapGoiLw(array $them = [], int $maThoat = 0, ?string $nguon = null, string $goi = 'khoa-hoc'): array
+     19▕ {
+     20▕     $json = tempnam(sys_get_temp_dir(), 'lwk');
+     21▕     test()->artisan('app:nhap-lernweb', ['goi' => $goi, 'nguon' => $nguon ?? base_path('tests/fixtures/lernweb'), '--json' => $json, ...$them])
+  ➜  22▕         ->assertExitCode($maThoat)->run();
+     23▕ 
+     24▕     return json_decode((string) file_get_contents($json), true) ?? [];
+     25▕ }
+     26▕
+
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebNgheTest.php[39;22m:[39;1m102[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebNgheTest[22m [90m>[39m it Đức–Anh đợt 7b: --ban-nhap…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/NhapLernwebKhoaHocTest.php[39m:[32m22[39m
+     18▕ function nhapGoiLw(array $them = [], int $maThoat = 0, ?string $nguon = null, string $goi = 'khoa-hoc'): array
+     19▕ {
+     20▕     $json = tempnam(sys_get_temp_dir(), 'lwk');
+     21▕     test()->artisan('app:nhap-lernweb', ['goi' => $goi, 'nguon' => $nguon ?? base_path('tests/fixtures/lernweb'), '--json' => $json, ...$them])
+  ➜  22▕         ->assertExitCode($maThoat)->run();
+     23▕ 
+     24▕     return json_decode((string) file_get_contents($json), true) ?? [];
+     25▕ }
+     26▕
+
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebNgheTest.php[39;22m:[39;1m117[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebNgheTest[22m [90m>[39m it khối thân hỏng: lỗi, mã 1,…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/NhapLernwebKhoaHocTest.php[39m:[32m22[39m
+     18▕ function nhapGoiLw(array $them = [], int $maThoat = 0, ?string $nguon = null, string $goi = 'khoa-hoc'): array
+     19▕ {
+     20▕     $json = tempnam(sys_get_temp_dir(), 'lwk');
+     21▕     test()->artisan('app:nhap-lernweb', ['goi' => $goi, 'nguon' => $nguon ?? base_path('tests/fixtures/lernweb'), '--json' => $json, ...$them])
+  ➜  22▕         ->assertExitCode($maThoat)->run();
+     23▕ 
+     24▕     return json_decode((string) file_get_contents($json), true) ?? [];
+     25▕ }
+     26▕
+
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebNgheTest.php[39;22m:[39;1m129[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebTatCaTest[22m [90m>[39m it chạy thử: đủ các gói, ngh…   
+[39;1m  Thư mục gốc: /tmp/lwg-6b29d8ecc9f8d
+
+== tu-vung ==
+Gói tu-vung: /tmp/lwg-6b29d8ecc9f8d/raw_v7
+Bản ghi đọc được: 14, chủ đề nhỏ: 6
+  theo cấp: A1 13 · A2 1
+  khác: vi_du 16 · co_ipa 11 · co_ghi_chu 2 · so_nhieu full_form 6 · so_nhieu plural_entry 1 · so_nhieu normally_singular 1
+Nguồn: lernweb-kurs (sẽ tạo, quyền dùng allowed)
+Nguồn: wiktionary-de (sẽ tạo, quyền dùng allowed)
+Nguồn: Dữ liệu: wortschatz V6 6.3.1-test
+Cảnh báo: vocab.00011.1: loại từ lạ "onomatopoeia_test", ghi là other.
+Chạy thử xong, chưa ghi gì. Thêm --ghi để ghi vào database.
+
+== tu-chu-de ==
+Gói tu-chu-de: /tmp/lwg-6b29d8ecc9f8d/raw_v7/wortschatz
+Đọc được: doc 10 · loai noun_or_nominal_phrase 3 · vi_du 9 · co_ipa 3 · co_domain 3 · loai noun 2 · bo_trung 2 · loai expression 1 · loai verb 1 · loai combining_form 1 · the 8 · chu_de_vua 2 · chu_de_nho 3
+Nguồn: lernweb-wortschatz (sẽ tạo, quyền dùng allowed)
+Nguồn: wiktionary-de (sẽ tạo, quyền dùng allowed)
+Nguồn: Dữ liệu: wortschatz V6 6.3.1-test
+Chạy thử xong, chưa ghi gì. Thêm --ghi để ghi vào database.
+
+== cum-tu ==
+Gói cum-tu: /tmp/lwg-6b29d8ecc9f8d/raw_v7/phrase/lernweb_de_en.json
+Đọc được: cau 8 · kind phrase 6 · kind qa 1 · kind pattern 1 · chu_de_cau 4 · mau 4 · mau verb 2 · mau adjective 1 · mau noun 1 · chu_de_mau 4 · dong_tu 6 · dong_tu cap A1 5 · dong_tu_tach 1 · dong_tu_bat_quy_tac 4 · dong_tu_sein 1 · dong_tu_co_ghi_chu 2 · dong_tu_chua_noi_the 6 · dong_tu cap A2 1 · dong_tu_noi_the 0 · the_nhan_mau 0 · mau_khong_noi_the 4
+Nguồn: lernweb-phrasen (sẽ tạo, quyền dùng allowed)
+Nguồn: Dữ liệu: phrase 2.2.1-test
+Cảnh báo: Chủ đề câu lạ "Space Travel": vào nhóm Weitere.
+Cảnh báo: V-0004: mẫu G-0009 không có trong file.
+Chạy thử xong, chưa ghi gì. Thêm --ghi để ghi vào database.
+
+== khoa-hoc ==
+Gói khoa-hoc: /tmp/lwg-6b29d8ecc9f8d/raw_v7
+Đọc được: 
+Nguồn: lernweb-kurs (sẽ tạo, quyền dùng allowed)
+Lỗi dữ liệu: 12. Không ghi gì vào database.
+  - K01.S04.B00.Ü16: file sửa có mã này mà chương không có.
+  - K01.S01.B04.Ü1.06: file sửa có mã này mà chương không có.
+  - K01.S01.B04.Ü5.02: file sửa có mã này mà chương không có.
+  - K01.S03.B04.Ü12.04: file sửa có mã này mà chương không có.
+  - K01.S03.B04.Ü14.02: file sửa có mã này mà chương không có.
+  - K01.S03.B04.Ü14.05: file sửa có mã này mà chương không có.
+  - K01.S06.B04.S4.01: file sửa có mã này mà chương không có.
+  - K01.S07.B00.T1.06: file sửa có mã này mà chương không có.
+  - K01.S07.B00.T3.02: file sửa có mã này mà chương không có.
+  - K03.S03.B04.Ü15.02: file sửa có mã này mà chương không có.
+  - K03.S07.B00.T1.06: file sửa có mã này mà chương không có.
+  - K03.S07.B00.T4.01: file sửa có mã này mà chương không có.
+
+== doc ==
+Gói doc: /tmp/lwg-6b29d8ecc9f8d/lesen/lesen.json
+Đọc được: bai 2 · cap A1 1 · muc_tu 7 · muc_tu_co_dinh_nghia 1 · cau tfn 4 · cau_tu_vung 2 · cau choice 3 · cau order 2 · cau match 1 · cau gap 2 · cau open 2 · cap B1 1
+Nguồn: lernweb-lesen (sẽ tạo, quyền dùng allowed)
+Chạy thử xong, chưa ghi gì. Thêm --ghi để ghi vào database.
+
+== viet ==
+Gói viet: /tmp/lwg-6b29d8ecc9f8d/schreiben/Lernweb_Schreiben_A1-C2_v4.json
+Đọc được: bang_tieu_chi 4 · de 4 · de free 2 · cap A1 3 · cap B1 1 · de form 1 · de rewrite 1 · bo_dich 2 · cau_dich 6 · dap_an_dich 12 · de_luyen 2 · de_luyen A1 1 · phan_de_luyen 3 · de_luyen B1 1
+Nguồn: lernweb-schreiben (sẽ tạo, quyền dùng allowed)
+Chạy thử xong, chưa ghi gì. Thêm --ghi để ghi vào database.
+
+== noi ==
+Gói noi: /tmp/lwg-6b29d8ecc9f8d/sprechen
+Đọc được: cau 8 · cau A1 5 · cau B1 3 · nhom_cau 3 · bang_tieu_chi 2 · de_dai 2 · de_dai A1 1 · de_dai B1 1 · bo_de 2 · phan 6 · khoi_de 14 · muc_de 23 · khoi_mau 25 · luot_thoai 14 · cap_hoi_dap 9 · bang_thi_noi 2 · dong_diem_thi_noi 8 · bo_de_co_bang 2
+Nguồn: lernweb-sprechen (sẽ tạo, quyền dùng allowed)
+Chạy thử xong, chưa ghi gì. Thêm --ghi để ghi vào database.
+
+== nghe ==
+Chưa có khối hội thoại nào: chạy gói khoa-hoc trước.
+
+== Tóm tắt ==
++-----------+--------------+-----+----------+-----+-----+-----+------+
+| Gói       | Kết quả      | Lỗi | Cảnh báo | Tạo | Sửa | Giữ | Nháp |
++-----------+--------------+-----+----------+-----+-----+-----+------+
+| tu-vung   | xong         | 0   | 1        | 0   | 0   | 0   |      |
+| tu-chu-de | xong         | 0   | 0        | 0   | 0   | 0   |      |
+| cum-tu    | xong         | 0   | 2        | 0   | 0   | 0   |      |
+| khoa-hoc  | lỗi          | 12  | 0        | 0   | 0   | 0   |      |
+| doc       | xong         | 0   | 0        | 0   | 0   | 0   |      |
+| viet      | xong         | 0   | 0        | 0   | 0   | 0   |      |
+| noi       | xong         | 0   | 0        | 0   | 0   | 0   |      |
+| nghe      | chờ khoa-hoc | 0   | 0        | 0   | 0   | 0   |      |
++-----------+--------------+-----+----------+-----+-----+-----+------+
+✘ Chưa đạt: gói lỗi khoa-hoc
+
+Failed asserting that 1 is identical to 0.[39;22m
+
+  at [32mtests/Feature/NhapLernwebTatCaTest.php[39m:[32m48[39m
+     44▕ it('chạy thử: đủ các gói, nghe chờ khoa-hoc, mã 0, không ghi dòng nào', function () {
+     45▕     $ma = Artisan::call('app:nhap-lernweb-tat-ca', ['--goc' => gocLw()]);
+     46▕     $ra = Artisan::output();
+     47▕ 
+  ➜  48▕     expect($ma)->toBe(0, $ra)->and($ra)->toContain('chờ khoa-hoc')->toContain('✔ Đủ các gói');
+     49▕ 
+     50▕     expect(DB::table('reading_texts')->whereNotNull('code')->count())->toBe(0)
+     51▕         ->and(DB::table('listening_clips')->whereNotNull('code')->count())->toBe(0)
+     52▕         ->and(DB::table('course_chapters')->count())->toBe(0);
+
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebTatCaTest.php[39;22m:[39;1m48[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebTatCaTest[22m [90m>[39m it ghi: đủ nội dung của các…    
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/NhapLernwebTatCaTest.php[39m:[32m56[39m
+     52▕         ->and(DB::table('course_chapters')->count())->toBe(0);
+     53▕ });
+     54▕ 
+     55▕ it('ghi: đủ nội dung của các gói; lần hai --kiem --khong-doi khớp số và 0 tạo, 0 sửa', function () {
+  ➜  56▕     test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => gocLw(), '--ghi' => true])->assertExitCode(0);
+     57▕ 
+     58▕     expect(DB::table('course_chapters')->count())->toBeGreaterThan(0)
+     59▕         ->and(DB::table('reading_texts')->whereNotNull('code')->count())->toBeGreaterThan(0)
+     60▕         ->and(DB::table('writing_tasks')->whereNotNull('code')->count())->toBeGreaterThan(0)
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebTatCaTest[22m [90m>[39m it ghi lại sau khi câu bài n…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/NhapLernwebTatCaTest.php[39m:[32m75[39m
+     71▕         ->expectsOutputToContain('✔ Đủ các gói, số lượng khớp')->assertExitCode(0);
+     72▕ });
+     73▕ 
+     74▕ it('ghi lại sau khi câu bài nghe bị sửa tay: --khong-doi báo lệch, mã 1', function () {
+  ➜  75▕     test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => gocLw(), '--ghi' => true])->assertExitCode(0);
+     76▕     $clip = DB::table('listening_clips')->whereNotNull('code')->value('id');
+     77▕     DB::table('listening_segments')->where('clip_id', $clip)->update(['text' => 'Sửa tay']);
+     78▕ 
+     79▕     test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => gocLw(), '--ghi' => true, '--khong-doi' => true])
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebTatCaTest[22m [90m>[39m it gốc chỉ có raw_v7: doc, v…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/NhapLernwebTatCaTest.php[39m:[32m100[39m
+     96▕     test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => $goc])
+     97▕         ->expectsOutputToContain('Gói thiếu file hoặc chưa đủ điều kiện: doc, viet, noi')->assertExitCode(1);
+     98▕ 
+     99▕     test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => $goc, '--bo-qua-thieu' => true])
+  ➜ 100▕         ->expectsOutputToContain('Gói thiếu file hoặc chưa đủ điều kiện: doc, viet, noi')->assertExitCode(0);
+    101▕ });
+    102▕ 
+    103▕ it('--chi chỉ chạy một gói; gói lạ mã 2; --ban-nhap ghi bài đọc ở dạng nháp', function () {
+    104▕     test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => gocLw(), '--chi' => 'khac'])
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\SoatCapTest[22m [90m>[39m it đếm thẻ từ theo cấp: nghĩa, ví dụ,…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/SoatCapTest.php[39m:[32m13[39m
+      9▕     $this->seed();
+     10▕     $this->truoc = [1 => SoatCap::the(1), 2 => SoatCap::the(2)];
+     11▕ 
+     12▕     foreach (['tu-vung', 'khoa-hoc'] as $goi) {
+  ➜  13▕         $this->artisan('app:nhap-lernweb', ['goi' => $goi, 'nguon' => base_path('tests/fixtures/lernweb-v6'), '--ghi' => true])->assertExitCode(0)->run();
+     14▕     }
+     15▕ });
+     16▕ 
+     17▕ /**
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\SoatCapTest[22m [90m>[39m it đếm khoá học: chương, khối, bộ, câ…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/SoatCapTest.php[39m:[32m13[39m
+      9▕     $this->seed();
+     10▕     $this->truoc = [1 => SoatCap::the(1), 2 => SoatCap::the(2)];
+     11▕ 
+     12▕     foreach (['tu-vung', 'khoa-hoc'] as $goi) {
+  ➜  13▕         $this->artisan('app:nhap-lernweb', ['goi' => $goi, 'nguon' => base_path('tests/fixtures/lernweb-v6'), '--ghi' => true])->assertExitCode(0)->run();
+     14▕     }
+     15▕ });
+     16▕ 
+     17▕ /**
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\SoatCapTest[22m [90m>[39m it lệnh in số, ghi JSON; cấp lạ thì h…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/SoatCapTest.php[39m:[32m13[39m
+      9▕     $this->seed();
+     10▕     $this->truoc = [1 => SoatCap::the(1), 2 => SoatCap::the(2)];
+     11▕ 
+     12▕     foreach (['tu-vung', 'khoa-hoc'] as $goi) {
+  ➜  13▕         $this->artisan('app:nhap-lernweb', ['goi' => $goi, 'nguon' => base_path('tests/fixtures/lernweb-v6'), '--ghi' => true])->assertExitCode(0)->run();
+     14▕     }
+     15▕ });
+     16▕ 
+     17▕ /**
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\XepTrinhDoApiTest[22m [90m>[39m it chưa đăng nhập 401; thiếu ca…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/XepTrinhDoApiTest.php[39m:[32m14[39m
+     10▕ // bộ bài thường lw-k01-s01-b04; K01 và K03 cùng cấp 1.
+     11▕ 
+     12▕ beforeEach(function () {
+     13▕     $this->seed();
+  ➜  14▕     $this->artisan('app:nhap-lernweb', ['goi' => 'khoa-hoc', 'nguon' => base_path('tests/fixtures/lernweb'), '--ghi' => true])->assertExitCode(0)->run();
+     15▕     $this->user = User::factory()->create();
+     16▕     $this->actingAs($this->user);
+     17▕ });
+     18▕
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\XepTrinhDoApiTest[22m [90m>[39m it 10 câu ở bộ tự kiểm: trả 8 c…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/XepTrinhDoApiTest.php[39m:[32m14[39m
+     10▕ // bộ bài thường lw-k01-s01-b04; K01 và K03 cùng cấp 1.
+     11▕ 
+     12▕ beforeEach(function () {
+     13▕     $this->seed();
+  ➜  14▕     $this->artisan('app:nhap-lernweb', ['goi' => 'khoa-hoc', 'nguon' => base_path('tests/fixtures/lernweb'), '--ghi' => true])->assertExitCode(0)->run();
+     15▕     $this->user = User::factory()->create();
+     16▕     $this->actingAs($this->user);
+     17▕ });
+     18▕
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\XepTrinhDoApiTest[22m [90m>[39m it không lấy câu 2 lựa chọn, câ…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/XepTrinhDoApiTest.php[39m:[32m14[39m
+     10▕ // bộ bài thường lw-k01-s01-b04; K01 và K03 cùng cấp 1.
+     11▕ 
+     12▕ beforeEach(function () {
+     13▕     $this->seed();
+  ➜  14▕     $this->artisan('app:nhap-lernweb', ['goi' => 'khoa-hoc', 'nguon' => base_path('tests/fixtures/lernweb'), '--ghi' => true])->assertExitCode(0)->run();
+     15▕     $this->user = User::factory()->create();
+     16▕     $this->actingAs($this->user);
+     17▕ });
+     18▕
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\XepTrinhDoApiTest[22m [90m>[39m it bộ có ngữ cảnh chung hay bài…   
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/XepTrinhDoApiTest.php[39m:[32m14[39m
+     10▕ // bộ bài thường lw-k01-s01-b04; K01 và K03 cùng cấp 1.
+     11▕ 
+     12▕ beforeEach(function () {
+     13▕     $this->seed();
+  ➜  14▕     $this->artisan('app:nhap-lernweb', ['goi' => 'khoa-hoc', 'nguon' => base_path('tests/fixtures/lernweb'), '--ghi' => true])->assertExitCode(0)->run();
+     15▕     $this->user = User::factory()->create();
+     16▕     $this->actingAs($this->user);
+     17▕ });
+     18▕
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\XepTrinhDoApiTest[22m [90m>[39m it cấu hình số câu và mức vững     
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/XepTrinhDoApiTest.php[39m:[32m14[39m
+     10▕ // bộ bài thường lw-k01-s01-b04; K01 và K03 cùng cấp 1.
+     11▕ 
+     12▕ beforeEach(function () {
+     13▕     $this->seed();
+  ➜  14▕     $this->artisan('app:nhap-lernweb', ['goi' => 'khoa-hoc', 'nguon' => base_path('tests/fixtures/lernweb'), '--ghi' => true])->assertExitCode(0)->run();
+     15▕     $this->user = User::factory()->create();
+     16▕     $this->actingAs($this->user);
+     17▕ });
+     18▕
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\XepTrinhDoApiTest[22m [90m>[39m it chương nháp không tính          
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/XepTrinhDoApiTest.php[39m:[32m14[39m
+     10▕ // bộ bài thường lw-k01-s01-b04; K01 và K03 cùng cấp 1.
+     11▕ 
+     12▕ beforeEach(function () {
+     13▕     $this->seed();
+  ➜  14▕     $this->artisan('app:nhap-lernweb', ['goi' => 'khoa-hoc', 'nguon' => base_path('tests/fixtures/lernweb'), '--ghi' => true])->assertExitCode(0)->run();
+     15▕     $this->user = User::factory()->create();
+     16▕     $this->actingAs($this->user);
+     17▕ });
+     18▕
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\XepTrinhDoApiTest[22m [90m>[39m it người Free nhận câu của cấp…    
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/XepTrinhDoApiTest.php[39m:[32m14[39m
+     10▕ // bộ bài thường lw-k01-s01-b04; K01 và K03 cùng cấp 1.
+     11▕ 
+     12▕ beforeEach(function () {
+     13▕     $this->seed();
+  ➜  14▕     $this->artisan('app:nhap-lernweb', ['goi' => 'khoa-hoc', 'nguon' => base_path('tests/fixtures/lernweb'), '--ghi' => true])->assertExitCode(0)->run();
+     15▕     $this->user = User::factory()->create();
+     16▕     $this->actingAs($this->user);
+     17▕ });
+     18▕
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\XepTrinhDoApiTest[22m [90m>[39m it không ghi gì; khách xem thử…    
+[39;1m  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.[39;22m
+
+  at [32mtests/Feature/XepTrinhDoApiTest.php[39m:[32m14[39m
+     10▕ // bộ bài thường lw-k01-s01-b04; K01 và K03 cùng cấp 1.
+     11▕ 
+     12▕ beforeEach(function () {
+     13▕     $this->seed();
+  ➜  14▕     $this->artisan('app:nhap-lernweb', ['goi' => 'khoa-hoc', 'nguon' => base_path('tests/fixtures/lernweb'), '--ghi' => true])->assertExitCode(0)->run();
+     15▕     $this->user = User::factory()->create();
+     16▕     $this->actingAs($this->user);
+     17▕ });
+     18▕
+
+
+  [90mTests:[39m    [31;1m101 failed[39;22m[90m,[39m[39m [39m[33;1m1 skipped[39;22m[90m,[39m[39m [39m[32;1m2382 passed[39;22m[90m (22697 assertions)[39m
+  [90mDuration:[39m [39m196.50s[39m
+
+✘ Pest (database lernbuch_test)
+::endgroup::
+::group::Hiệu năng với dữ liệu cỡ thật (tạo phiên p95 < 150 ms, API khác < 200 ms)
+
+Hiệu năng AI (100000 dòng nhật ký):
+  AI chặng 1–5                   p50   24.8 ms   p95   26.6 ms   max   27.0 ms
+  AI trả từ cache (POST ai/giai-thich-tu) p50    7.5 ms   p95    7.7 ms   max    7.8 ms
+
+Dung lượng AI (10000 lượt, 3000 mục cache): ai_requests 4.2 MB, ai_cache 14.2 MB, tổng 18.4 MB
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\HieuNangAiTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit nhật ký AI 100.000 dòng: chặng 1 đến 5 p95 dưới 50 ms, trả từ ca[39m[90m…[39m [90m4.44s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit 10.000 lượt AI và 3.000 mục cache: database tăng dưới 30 MB[39m[90m      [39m [90m0.32s[39m  
+
+Hiệu năng G4 (10000 đơn, 10000 giao dịch):
+  GET goi                        p50    6.3 ms   p95    8.6 ms   max    9.2 ms
+  POST don (đơn chờ có sẵn)      p50    3.8 ms   p95    5.6 ms   max    5.7 ms
+  webhook khớp đơn               p50    7.9 ms   p95    8.0 ms   max    8.0 ms
+  DoanhThu::thang                p50   32.8 ms   p95   33.8 ms   max   34.3 ms
+Số truy vấn ít đơn / nhiều đơn: [{"GET goi":26,"POST don":13,"webhook":15,"DoanhThu::thang":6},{"GET goi":27,"POST don":11,"webhook":15,"DoanhThu::thang":6}]
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\HieuNangG4Test[39m
+  [32;1m✓[39;22m[90m [39m[90mit cổng mở bán: 10.000 đơn: GET goi, POST don, webhook khớp đơn, do[39m[90m…[39m [90m2.27s[39m  
+
+Hiệu năng G5 (54 module, 200 bài nghe, 100 bài đọc, 30 đề, 2000 thẻ đã học):
+  GET lo-trinh                   p50   44.8 ms   p95   51.4 ms   max   54.3 ms
+  GET lo-trinh/{id}              p50   44.9 ms   p95   49.6 ms   max   51.5 ms
+  GET hom-nay                    p50   57.0 ms   p95   61.7 ms   max   66.5 ms
+  GET nghe                       p50    7.6 ms   p95   10.3 ms   max   10.4 ms
+  GET doc                        p50    3.8 ms   p95    3.9 ms   max    4.0 ms
+  GET de-luyen                   p50    4.1 ms   p95    4.1 ms   max    5.0 ms
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\HieuNangG5Test[39m
+  [32;1m✓[39;22m[90m [39m[90mit cổng G5: dữ liệu cỡ thật: lộ trình, Hôm nay, Nghe, Đọc, Đề luyện[39m[90m…[39m [90m4.39s[39m  
+
+Hiệu năng (11882 thẻ, 620 chủ đề nhỏ, 5000 dòng tiến độ):
+  POST hoc/phien                 p50   10.4 ms   p95   13.0 ms   max   14.1 ms
+  POST hoc/phien (Quiz)          p50   60.3 ms   p95   61.0 ms   max   61.1 ms
+  GET hoc/con-lai                p50    6.4 ms   p95    7.5 ms   max    7.5 ms
+  GET hom-nay                    p50   37.5 ms   p95   42.7 ms   max   43.2 ms
+  GET chu-de/{slug}              p50    7.6 ms   p95    8.0 ms   max   10.5 ms
+  GET chu-de (cây)               p50   43.6 ms   p95   45.3 ms   max   49.2 ms
+  GET tra-tu                     p50   40.0 ms   p95   40.7 ms   max   41.0 ms
+  POST hoc/luot-cham (20 lượt)   p50   14.0 ms   p95   15.7 ms   max   15.8 ms
+  GET ngu-phap                   p50    9.7 ms   p95   10.8 ms   max   11.9 ms
+  GET ngu-phap/{slug}            p50    4.3 ms   p95    6.0 ms   max    6.0 ms
+  GET bai-tap                    p50   19.0 ms   p95   20.8 ms   max   20.9 ms
+  GET bai-tap/phien (Luyện nhanh) p50    9.7 ms   p95    9.8 ms   max   10.1 ms
+  GET bai-tap/phien (Ôn câu sai) p50   15.4 ms   p95   16.1 ms   max   16.7 ms
+  POST bai-tap/ket-qua (15 câu)  p50    7.5 ms   p95    8.4 ms   max    8.5 ms
+  GET dong-tu                    p50    8.7 ms   p95    9.0 ms   max    9.2 ms
+  GET dong-tu?q=                 p50    6.2 ms   p95    7.1 ms   max    7.3 ms
+  GET dong-tu/luyen              p50    4.3 ms   p95    4.3 ms   max    4.9 ms
+  GET bai-tap/dien-cau           p50   23.2 ms   p95   23.5 ms   max   23.9 ms
+  GET /vi/wort/{khoa}            p50    3.9 ms   p95    3.9 ms   max    4.1 ms
+  GET /vi/grammatik/{slug}       p50    4.5 ms   p95    4.6 ms   max    5.2 ms
+  GET /vi/grammatik              p50   10.9 ms   p95   11.8 ms   max   11.9 ms
+  GET /sitemap-wort-vi-1.xml (2.000) p50   13.7 ms   p95   14.6 ms   max   20.5 ms
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\HieuNangHocTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit dữ liệu cỡ thật: tạo phiên p95 dưới 150 ms, các API học và nội d[39m[90m…[39m [90m9.95s[39m  
+
+  [90mTests:[39m    [32;1m5 passed[39;22m[90m (1423 assertions)[39m
+  [90mDuration:[39m [39m21.73s[39m
+
+✔ Hiệu năng với dữ liệu cỡ thật (tạo phiên p95 < 150 ms, API khác < 200 ms)
+::endgroup::
+
+KẾT QUẢ: 20/21 bước đạt
+✘ lỗi: Pest (database lernbuch_test)
