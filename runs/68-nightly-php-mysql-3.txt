@@ -1,0 +1,477 @@
+workflow: nightly  job: php-mysql-3  status: failure
+commit: a7132c27df229ec19db2c165517f75cd16c5dc69  ref: main  run: 51466173420
+
+✔ Pint (định dạng code)
+✘ composer audit (lỗ hổng đã biết của gói PHP)
+✔ Larastan (phân tích tĩnh)
+✔ Dựng database tham chiếu từ schema.sql
+✔ Migrate lên
+✔ Khớp với schema.sql (0 khác biệt)
+✔ Quy ước LoWo (không khoá ngoại, thời gian số nguyên)
+✔ Migrate xuống hết
+✔ Sau khi xuống chỉ còn bảng migrations
+✔ Migrate lên lại
+✔ Seeder chạy hai lần không nhân đôi
+✔ test_schema.py (cấu trúc và tình huống)
+✔ Test công cụ so khớp và quy ước
+✔ Test trình kiểm file nhập
+✔ Test công cụ audio (giọng được dùng để bán, tên file theo hash)
+✔ Test công cụ tự kiểm G0, G1 (cả trường hợp lỗi)
+✔ Test script deploy trên máy chủ (quay lại, giữ bản, migration hỏng)
+✔ Test tạo .env cho alwaysdata (mật khẩu có ký tự đặc biệt)
+✔ Test công cụ cổng beta (kiểm từ ngoài, chấm ZAP)
+✔ Test công cụ danh sách ảnh hôm nay đã có (cả trường hợp lỗi)
+✘ Pest (database lernbuch_test)
+✔ Hiệu năng với dữ liệu cỡ thật (tạo phiên p95 < 150 ms, API khác < 200 ms)
+KẾT QUẢ: 20/22 bước đạt
+✘ lỗi: composer audit (lỗ hổng đã biết của gói PHP)
+✘ lỗi: Pest (database lernbuch_test)
+
+----- cuối log -----
+� chấm thành đã l[39m[90m…[39m [90m0.14s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit A1: ba phần mức cao nhất ra 15/15, quy đổi 25; không có nhóm cả[39m[90m… [39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi: thiếu mã, mã lạ, bậc 5, bậc 3 ở tiêu chí ba mức 422; phần l[39m[90m…[39m [90m0.13s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit khách 403; gói Free với bộ B1 403[39m[90m                                [39m [90m0.08s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\TuHayTraTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit gộp theo từ gốc: số lần là tổng; Essen và essen là hai dòng; bản[39m[90m…[39m [90m0.14s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit Tạo thẻ nháp: đúng mạo từ, nghĩa, câu ví dụ, nguồn AI soạn người[39m[90m…[39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit trang: thiếu content.edit thì 403; bấm Tạo thẻ nháp chuyển tới t[39m[90m…[39m [90m0.24s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chưa có lượt Tra từ AI nào: trang báo chưa có, không lỗi[39m[90m         [39m [90m0.09s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\Utf8DatabaseTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit ghi rồi đọc chữ có dấu qua database giữ nguyên with ('Brötchen')[39m[90m [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ghi rồi đọc chữ có dấu qua database giữ nguyên with ('Straße')[39m[90m   [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ghi rồi đọc chữ có dấu qua database giữ nguyên with ('tiếng Việt[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit ghi rồi đọc chữ có dấu qua database giữ nguyên with ('ẞ ắ ặ ộ ữ[39m[90m… [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit kết nối sai bảng mã thì chữ có dấu đọc ra bị hỏng, nên test bắt[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit kết nối database dùng utf8mb4[39m[90m                                    [39m [90m0.03s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\VaiTroCaoNhatTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit chưa ai là quản trị cao nhất: nhân viên đang hoạt động chưa có v[39m[90m…[39m [90m0.19s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi trên web thật: nhân viên chưa có vai trò vào được /admin như[39m[90m…[39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit không gán cho người học, nhân viên bị khoá, nhân viên đã có vai[39m[90m… [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đã có người giữ vai trò Quản trị cao nhất thì nhân viên chưa có[39m[90m… [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit database chưa nạp vai trò: tạo vai trò rồi gán; không có nhân vi[39m[90m…[39m [90m0.05s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\VapidTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit khoá công khai là điểm P-256 chưa nén 65 byte, base64url không đ[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit JWT: đầu ES256, aud là gốc endpoint, hết hạn sau 12 giờ, chữ ký[39m[90m… [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit gốc của endpoint và tiêu đề Authorization[39m[90m                        [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit khoá không phải EC P-256, chữ ký DER hỏng thì báo lỗi rõ[39m[90m         [39m [90m0.05s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\VietQrTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit CRC-16/CCITT-FALSE đúng hai mẫu[39m[90m                                  [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chuỗi VietQR đúng từng ký tự ở hai mẫu[39m[90m                           [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit svg trả ảnh SVG[39m[90m                                                  [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi: ghi chú có dấu, số tiền 0, BIN lạ, số tài khoản rỗng with d[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi: ghi chú có dấu, số tiền 0, BIN lạ, số tài khoản rỗng with d[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi: ghi chú có dấu, số tiền 0, BIN lạ, số tài khoản rỗng with d[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi: ghi chú có dấu, số tiền 0, BIN lạ, số tài khoản rỗng with d[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit svg dùng mức sửa lỗi H, khác mức mặc định L[39m[90m                      [39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit logo: BIN có file trả hai đường dẫn tới file có thật[39m[90m             [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi: logo của BIN không có file, sai khuôn hay có đường dẫn là n[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi: logo của BIN không có file, sai khuôn hay có đường dẫn là n[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi: logo của BIN không có file, sai khuôn hay có đường dẫn là n[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi: logo của BIN không có file, sai khuôn hay có đường dẫn là n[39m[90m…[39m [90m0.04s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\XemThuTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit tắt (mặc định): app học về trang đăng nhập, API trả 401, trang đ[39m[90m…[39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: mở app học không cần đăng nhập; chỉ có một tài khoản khách,[39m[90m…[39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: API của app học chạy với tài khoản khách và báo guest[39m[90m       [39m [90m0.12s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: các trang đăng nhập, đăng ký, quên và đặt lại mật khẩu đưa[39m[90m… [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: các trang đăng nhập, đăng ký, quên và đặt lại mật khẩu đưa[39m[90m… [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: các trang đăng nhập, đăng ký, quên và đặt lại mật khẩu đưa[39m[90m… [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: các trang đăng nhập, đăng ký, quên và đặt lại mật khẩu đưa[39m[90m… [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: trang quản trị vẫn cần đăng nhập; khách không vào được[39m[90m      [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: người đã đăng nhập vẫn là chính họ, không bị đổi thành khác[39m[90m…[39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: khách không đổi được tên, múi giờ của tài khoản chung; cài[39m[90m… [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: giới hạn số lần gọi API của khách tính theo IP, người này k[39m[90m…[39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: tài khoản khách bị khoá thì app học đóng lại, không chuyển[39m[90m… [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật rồi tắt: người chưa đăng nhập lại phải đăng nhập, tài khoản[39m[90m… [39m [90m0.26s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bật: tài khoản khách chung không bao giờ dùng AI, không khai ngà[39m[90m…[39m [90m0.08s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\XepTrinhDoApiTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit chưa đăng nhập 401; thiếu cap, cap lạ 422[39m[90m                        [39m [90m0.10s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit 10 câu ở bộ tự kiểm: trả 8 câu trắc nghiệm 3 lựa chọn, bỏ gợi ý[39m[90m… [39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit không lấy câu 2 lựa chọn, câu có ngữ cảnh, câu của bộ bài thường[39m[90m…[39m [90m0.12s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit bộ có ngữ cảnh chung hay bài nghe: không lấy[39m[90m                     [39m [90m0.11s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit cấu hình số câu và mức vững[39m[90m                                      [39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chương nháp không tính[39m[90m                                           [39m [90m0.09s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit người Free nhận câu của cấp chưa mở, locked đúng; Premium locked[39m[90m…[39m [90m0.13s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit không ghi gì; khách xem thử gọi được[39m[90m                             [39m [90m0.10s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\XoaNoiDungLenhTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit không --ghi: chỉ đếm, in số người và audio, không xoá gì[39m[90m         [39m [90m0.20s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit --ghi thiếu hay sai xác nhận: mã 1, không xoá gì with dataset "t[39m[90m…[39m [90m0.20s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit --ghi thiếu hay sai xác nhận: mã 1, không xoá gì with dataset "s[39m[90m…[39m [90m0.18s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit --ghi: sao lưu, nén audio bài nghe, xoá hết bảng và audio; giữ t[39m[90m…[39m [90m0.23s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit sao lưu hỏng: mã 1, không xoá dòng nào, audio còn nguyên[39m[90m         [39m [90m0.20s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\XoaTaiKhoanTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit sai email, thiếu hay sai mật khẩu: 422 đúng ô, không đổi gì with[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit sai email, thiếu hay sai mật khẩu: 422 đúng ô, không đổi gì with[39m[90m…[39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit sai email, thiếu hay sai mật khẩu: 422 đúng ô, không đổi gì with[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit sai email, thiếu hay sai mật khẩu: 422 đúng ô, không đổi gì with[39m[90m…[39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đạt: 202, chờ xoá, yêu cầu có hạn 7 ngày, push bị xoá, thư đúng[39m[90m… [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit tài khoản chỉ có Google: không cần mật khẩu[39m[90m                      [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit khách xem thử 403, nhân viên 422[39m[90m                                 [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit khách xem thử không xin xoá được[39m[90m                                 [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đang chờ xoá: đăng nhập bằng mật khẩu báo cho_xoa; phiên còn lại[39m[90m…[39m [90m0.26s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit giữ tài khoản: GET hiện nút, POST trả về active, yêu cầu cancele[39m[90m…[39m [90m0.08s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit chữ ký sai, sửa mã người dùng, hết hạn: 403[39m[90m                      [39m [90m0.08s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit xoá hẳn khi tới hạn: dữ liệu học của người này hết, người khác c[39m[90m…[39m [90m0.16s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit người đã giữ tài khoản không bị xoá khi tới hạn[39m[90m                  [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lỗi giữa chừng: lùi lại cả người đó, yêu cầu về pending, lần sau[39m[90m…[39m [90m0.17s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit lịch có xoa-tai-khoan mỗi ngày[39m[90m                                   [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 1: xoá hẳn xoá thẻ tự viết cùng nghĩa, câu ví dụ của chú[39m[90m…[39m [90m0.22s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 3: xoá hẳn xoá đường dẫn nghe riêng, câu và kết quả chép[39m[90m…[39m [90m0.16s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 4: xoá hẳn giữ dòng phụ đề video dùng chung, chỉ bỏ ngườ[39m[90m…[39m [90m0.11s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 5: xoá hẳn xoá reading_progress của người đó, không đụng[39m[90m…[39m [90m0.11s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 6: xoá hẳn xoá bài viết theo đề của người đó, không đụng[39m[90m…[39m [90m0.12s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 7: xoá hẳn xoá lượt nói của người đó, không đụng người k[39m[90m…[39m [90m0.10s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\XuatDuLieuTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit đủ khoá, đúng dạng, không lộ mật khẩu, mã 2FA, IP, endpoint push[39m[90m…[39m [90m0.13s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit không lộ dữ liệu của người khác[39m[90m                                  [39m [90m0.15s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit người chưa có dữ liệu gì vẫn ra JSON hợp lệ, các bảng là mảng rỗ[39m[90m…[39m [90m0.12s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit đọc theo lô: nhiều hơn một lô vẫn đủ dòng, không trùng[39m[90m           [39m [90m0.16s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit khách xem thử 403; lần thứ 4 trong một giờ 429[39m[90m                   [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 1: có own_cards (thẻ tự viết chưa xoá, kèm nghĩa và câu[39m[90m… [39m [90m0.24s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 1: hạn mức tải dữ liệu (3 lần/giờ) đếm riêng, không bị c[39m[90m…[39m [90m0.08s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 3: có listening_links (đường dẫn riêng chưa xoá, kèm lời[39m[90m…[39m [90m0.16s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 5: có reading_progress (tên bài khi bài còn xem được)[39m[90m    [39m [90m0.12s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 6: writing_submissions có task_id, attempt, score, conte[39m[90m…[39m [90m0.13s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit G5 tuần 7: có speaking_attempts (lời chép, điểm), không có user_[39m[90m…[39m [90m0.11s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\YouTubeMaTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://www.youtube.com/wa[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://youtube.com/watch?[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('http://m.youtube.com/watch[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://youtu.be/dQw4w9WgX[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://www.youtube.com/sh[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://www.youtube.com/em[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://www.youtube-nocook[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://www.youtube.com/li[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with ('https://music.youtube.com/[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit mười dạng link đúng ra đúng mã with (' HTTPS://WWW.YOUTUBE.COM/w[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit link trang khác, javascript:, mã 10 hay 12 ký tự, tên miền giả,[39m[90m… [39m [90m0.02s[39m  
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\BaiDocQuanTriTest[22m [90m>[39m it Đức–Anh đợt 4: sửa trạng thá…   
+[39;1m  Failed asserting that two arrays are identical.
+  [39;22m[32m Array &0 [[39m[39;1m
+  [39;22m[31m-    'pairs' => Array &1 [[39m[39;1m
+  [39;22m[31m-        0 => Array &2 [[39m[39;1m
+  [39;22m[32m+    'ev' => Array &1 [[39m[39;1m
+  [39;22m[32m+        0 => null,[39m[39;1m
+  [39;22m[32m+        1 => null,[39m[39;1m
+  [39;22m[32m+    ],[39m[39;1m
+  [39;22m[32m+    'pairs' => Array &2 [[39m[39;1m
+  [39;22m[32m+        0 => Array &3 [[39m[39;1m
+  [39;22m[32m             0 => 'Anna',[39m[39;1m
+  [39;22m[32m             1 => 'kauft Brot',[39m[39;1m
+  [39;22m[32m         ],[39m[39;1m
+  [39;22m[31m-        1 => Array &3 [[39m[39;1m
+  [39;22m[32m+        1 => Array &4 [[39m[39;1m
+  [39;22m[32m             0 => 'Ben',[39m[39;1m
+  [39;22m[32m             1 => 'kocht',[39m[39;1m
+  [39;22m[32m         ],[39m[39;1m
+  [39;22m[31m-    ],[39m[39;1m
+  [39;22m[31m-    'ev' => Array &4 [[39m[39;1m
+  [39;22m[31m-        0 => null,[39m[39;1m
+  [39;22m[31m-        1 => null,[39m[39;1m
+  [39;22m[32m     ],[39m[39;1m
+  [39;22m[32m ][39m[39;1m
+  [39;22m
+
+  at [32mtests/Feature/BaiDocQuanTriTest.php[39m:[32m191[39m
+    187▕ 
+    188▕     bangCauHoi($bai)->mountTableAction('edit', $q)->assertTableActionDataSet(['type' => 'match']);
+    189▕     bangCauHoi($bai)->callTableAction('edit', $q, data: ['status' => 'published'])->assertHasNoTableActionErrors();
+    190▕ 
+  ➜ 191▕     expect($q->refresh()->status)->toBe('published')->and($q->extra)->toBe($cap)->and($q->type)->toBe('match');
+    192▕ 
+    193▕     Livewire::test(EditBaiDoc::class, ['record' => $bai])->assertSee('1 mục')
+    194▕         ->fillForm(['objective' => 'Understand a shopping trip.', 'minutes' => 25])->call('save')->assertHasNoFormErrors();
+    195▕     expect(ReadingText::query()->findOrFail($bai)->only(['objective', 'minutes']))->toBe(['objective' => 'Understand a shopping trip.', 'minutes' => 25]);
+
+  [33m1   [39m[39;1mtests/Feature/BaiDocQuanTriTest.php[39;22m:[39;1m191[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\BoDeNoiApiTest[22m [90m>[39m it một bộ: thời gian, phần theo th…   
+[39;1m  Failed asserting that two arrays are identical.
+  [39;22m[32m Array &0 [[39m[39;1m
+  [39;22m[32m     0 => Array &1 [[39m[39;1m
+  [39;22m[31m-        'k' => 'list',[39m[39;1m
+  [39;22m[31m-        'l' => 'cards',[39m[39;1m
+  [39;22m[32m         'i' => Array &2 [[39m[39;1m
+  [39;22m[32m             0 => 'Name',[39m[39;1m
+  [39;22m[32m             1 => 'Alter',[39m[39;1m
+  [39;22m[32m             2 => 'Land',[39m[39;1m
+  [39;22m[32m         ],[39m[39;1m
+  [39;22m[32m+        'k' => 'list',[39m[39;1m
+  [39;22m[32m+        'l' => 'cards',[39m[39;1m
+  [39;22m[32m     ],[39m[39;1m
+  [39;22m[32m     1 => Array &3 [[39m[39;1m
+  [39;22m[31m-        'k' => 'list',[39m[39;1m
+  [39;22m[31m-        'l' => 'follow_up',[39m[39;1m
+  [39;22m[32m         'i' => Array &4 [[39m[39;1m
+  [39;22m[32m             0 => 'Wie ist Ihre Telefonnummer?',[39m[39;1m
+  [39;22m[32m             1 => 'Was ist Ihr Hobby?',[39m[39;1m
+  [39;22m[32m         ],[39m[39;1m
+  [39;22m[32m+        'k' => 'list',[39m[39;1m
+  [39;22m[32m+        'l' => 'follow_up',[39m[39;1m
+  [39;22m[32m     ],[39m[39;1m
+  [39;22m[32m ][39m[39;1m
+  [39;22m
+
+  at [32mtests/Feature/BoDeNoiApiTest.php[39m:[32m28[39m
+     24▕ it('một bộ: thời gian, phần theo thứ tự, khối đề và mẫu, đề nói dài cùng bộ; mã lạ 404', function () {
+     25▕     $r = $this->getJson('/api/v1/noi/bo-de/lw-sp-goe-a1-01')->assertOk();
+     26▕     expect($r->json('data.time'))->toBe(['prep' => 0, 'exam' => 15, 'mode' => 'group'])
+     27▕         ->and(array_column($r->json('data.parts'), 'type'))->toBe(['self_introduction', 'information_exchange', 'request_response'])
+  ➜  28▕         ->and($r->json('data.parts.0.blocks'))->toBe([['k' => 'list', 'l' => 'cards', 'i' => ['Name', 'Alter', 'Land']],
+     29▕             ['k' => 'list', 'l' => 'follow_up', 'i' => ['Wie ist Ihre Telefonnummer?', 'Was ist Ihr Hobby?']]])
+     30▕         ->and(array_column($r->json('data.parts.1.sample'), 'l'))->toBe(['dialogue', 'dialogue', 'extra', 'note'])
+     31▕         ->and($r->json('data.parts.1.sample.0.turns.1'))->toBe(['s' => 'B', 't' => 'Ja, sehr gern.'])
+     32▕         ->and($r->json('data.tasks'))->toHaveCount(1)->and($r->json('data.tasks.0.title'))->toBe('Mein Morgen');
+
+  [33m1   [39m[39;1mtests/Feature/BoDeNoiApiTest.php[39;22m:[39;1m28[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebCumTuTest[22m [90m>[39m it dòng động từ của nguồn kh…   
+[39;1m  Failed asserting that two arrays are identical.
+  [39;22m[32m Array &0 [[39m[39;1m
+  [39;22m[31m-    'vi' => 'đọc',[39m[39;1m
+  [39;22m[32m     'en' => 'to read',[39m[39;1m
+  [39;22m[32m+    'vi' => 'đọc',[39m[39;1m
+  [39;22m[32m ][39m[39;1m
+  [39;22m
+
+  at [32mtests/Feature/NhapLernwebCumTuTest.php[39m:[32m149[39m
+    145▕ 
+    146▕     expect($bc['ghi']['dong_tu'])->toBe(['tao' => 4, 'sua' => 1, 'giu' => 0])
+    147▕         ->and($bc['so'])->toMatchArray(['dong_tu_bo_sung' => 1, 'dong_tu_da_xoa' => 1])
+    148▕         ->and($lesen->form_du)->toBe('liest-tay')->and($lesen->form_er)->toBe('liest')->and((int) $lesen->level)->toBe(1)
+  ➜ 149▕         ->and(json_decode($lesen->meanings, true))->toBe(['vi' => 'đọc', 'en' => 'to read'])->and($lesen->source_id)->toBeNull()
+    150▕         ->and(json_decode($lesen->extra, true)['example']['de'])->toBe('Sie liest ein Buch.')
+    151▕         ->and($fahren->form_du)->toBe('cu')->and($fahren->perfect)->toBeNull()
+    152▕         ->and(collect($bc['canh_bao'])->contains(fn ($c) => str_contains($c, 'fahren đã xoá mềm')))->toBeTrue();
+    153▕
+
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebCumTuTest.php[39;22m:[39;1m149[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebCumTuTest[22m [90m>[39m it mẫu giới từ: gắn vào thẻ…    
+[39;1m  Failed asserting that two arrays are identical.
+  [39;22m[32m Array &0 [[39m[39;1m
+  [39;22m[32m     0 => Array &1 [[39m[39;1m
+  [39;22m[32m+        'example' => 'Ich spreche mit Anna.',[39m[39;1m
+  [39;22m[32m+        'meaning' => 'to talk with',[39m[39;1m
+  [39;22m[32m         'pattern' => 'sprechen mit + Dat.',[39m[39;1m
+  [39;22m[32m         'question' => 'Mit wem?',[39m[39;1m
+  [39;22m[31m-        'meaning' => 'to talk with',[39m[39;1m
+  [39;22m[31m-        'example' => 'Ich spreche mit Anna.',[39m[39;1m
+  [39;22m[32m     ],[39m[39;1m
+  [39;22m[32m ][39m[39;1m
+  [39;22m
+
+  at [32mtests/Feature/NhapLernwebCumTuTest.php[39m:[32m173[39m
+    169▕         ->and($bc['ghi']['the_mau'])->toBe(['tao' => 4, 'sua' => 0, 'giu' => 0]);
+    170▕ 
+    171▕     $sp = theCt('lw-v-00004-1');
+    172▕     $x = json_decode($sp->extra, true);
+  ➜ 173▕     expect($x['patterns'])->toBe([['pattern' => 'sprechen mit + Dat.', 'question' => 'Mit wem?', 'meaning' => 'to talk with', 'example' => 'Ich spreche mit Anna.']])
+    174▕         ->and($x['ipa'])->toBe('ˈʃpʁɛçn̩')->and($x['collocations'])->toBe(['eine Sprache sprechen'])->and((int) $sp->version)->toBe(2)
+    175▕         ->and(json_decode(theCt('lw-s-'.sprintf('%020x', 109))->extra, true)['patterns'][0]['pattern'])->toBe('die Angst vor + Dat.')
+    176▕         ->and(json_decode(theCt('lw-v-00003-1')->extra, true)['patterns'])->toBe([['pattern' => 'cũ']]);
+    177▕
+
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebCumTuTest.php[39;22m:[39;1m173[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebKhoaHocTest[22m [90m>[39m it ghi: mỗi dạng câu chuyể…   
+[39;1m  Failed asserting that two arrays are identical.
+  [39;22m[32m Array &0 [[39m[39;1m
+  [39;22m[31m-    'instr' => 'Was passt? — What fits?',[39m[39;1m
+  [39;22m[32m     'grp' => 'Ü1',[39m[39;1m
+  [39;22m[32m     'fixed' => true,[39m[39;1m
+  [39;22m[32m+    'instr' => 'Was passt? — What fits?',[39m[39;1m
+  [39;22m[32m ][39m[39;1m
+  [39;22m
+
+  at [32mtests/Feature/NhapLernwebKhoaHocTest.php[39m:[32m130[39m
+    126▕ 
+    127▕     expect(cauLw('K01.S01.B04.Ü1.01'))->toMatchObject(['kind' => 'mc', 'prompt' => 'Es ist früh. Sie sagen:', 'status' => 'published'])
+    128▕         ->and($j('K01.S01.B04.Ü1.01', 'answers'))->toBe(['Guten Morgen!'])
+    129▕         ->and($j('K01.S01.B04.Ü1.01', 'choices'))->toBe(['Guten Morgen!', 'Gute Nacht!'])
+  ➜ 130▕         ->and(extraLw('K01.S01.B04.Ü1.01'))->toBe(['instr' => 'Was passt? — What fits?', 'grp' => 'Ü1', 'fixed' => true])
+    131▕         ->and(cauLw('K01.S01.B04.Ü1.02')->explanation)->toBe('Auf der Karte steht 4 €.')
+    132▕         ->and(extraLw('K01.S01.B04.Ü2.01'))->toBe(['instr' => 'Ergänzen Sie sein. — Complete.', 'grp' => 'Ü2', 'case_sensitive' => true])
+    133▕         ->and(cauLw('K01.S01.B04.Ü2.01')->prompt)->toBe('Ich ____ Ana.')
+    134▕         ->and($j('K01.S01.B04.Ü2.02', 'answers'))->toBe(['rot', 'blau'])->and(extraLw('K01.S01.B04.Ü2.02')['self'])->toBeTrue()
+
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebKhoaHocTest.php[39;22m:[39;1m130[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebNoiTest[22m [90m>[39m it ghi: câu, bảng skill speak,…   
+[39;1m  Failed asserting that two arrays are identical.
+  [39;22m[32m Array &0 [[39m[39;1m
+  [39;22m[31m-    'prep_minutes' => 15,[39m[39;1m
+  [39;22m[31m-    'exam_minutes' => 15,[39m[39;1m
+  [39;22m[32m     'mode' => 'pair',[39m[39;1m
+  [39;22m[32m     'format' => 'adult',[39m[39;1m
+  [39;22m[32m+    'exam_minutes' => 15,[39m[39;1m
+  [39;22m[32m+    'prep_minutes' => 15,[39m[39;1m
+  [39;22m[32m ][39m[39;1m
+  [39;22m
+
+  at [32mtests/Feature/NhapLernwebNoiTest.php[39m:[32m69[39m
+     65▕     $bo = DB::table('speaking_sets')->where('code', 'lw-sp-goe-b1-01')->first();
+     66▕     expect($de)->toMatchObject(['kind' => 'long', 'level' => 3, 'min_seconds' => 120, 'long_seconds' => 180, 'min_words' => 40, 'status' => 'published'])
+     67▕         ->and((int) $de->rubric_id)->toBe((int) DB::table('rubrics')->where('code', 'LW-LONG-TEXT-B1')->value('id'))
+     68▕         ->and((int) $de->set_id)->toBe((int) $bo->id)
+  ➜  69▕         ->and(json_decode((string) $bo->meta, true))->toBe(['prep_minutes' => 15, 'exam_minutes' => 15, 'mode' => 'pair', 'format' => 'adult']);
+     70▕ 
+     71▕     $phan2 = DB::table('speaking_parts')->where('set_id', $bo->id)->where('part', 2)->first();
+     72▕     expect($phan2->type)->toBe('presentation')
+     73▕         ->and(array_column(json_decode((string) $phan2->content, true), 'l'))->toBe(['option', 'option'])
+
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebNoiTest.php[39;22m:[39;1m69[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapLernwebVietTest[22m [90m>[39m it Đức–Anh đợt 8: bộ đề viết…    
+[39;1m  Failed asserting that two arrays are identical.
+  [39;22m[32m Array &0 [[39m[39;1m
+  [39;22m[32m+    'factor' => 1.66,[39m[39;1m
+  [39;22m[32m     'raw_max' => 15,[39m[39;1m
+  [39;22m[32m     'scaled_max' => 25,[39m[39;1m
+  [39;22m[31m-    'factor' => 1.66,[39m[39;1m
+  [39;22m[32m     'pass_points' => null,[39m[39;1m
+  [39;22m[32m ][39m[39;1m
+  [39;22m
+
+  at [32mtests/Feature/NhapLernwebVietTest.php[39m:[32m116[39m
+    112▕     $bc = nhapVietLw(['--ghi' => true]);
+    113▕     expect($bc['ghi']['de_luyen']['tao'])->toBe(2)->and($bc['ghi']['phan_de_luyen']['tao'])->toBe(3);
+    114▕     $a1 = DB::table('exam_sets')->where('code', 'schreiben-goethe-a1-mock-01')->first();
+    115▕     expect($a1)->toMatchObject(['title' => 'Goethe-Zertifikat A1 · Schreiben 01', 'level' => 1, 'minutes' => 20, 'status' => 'published', 'certificate' => 'Goethe-Zertifikat A1'])
+  ➜ 116▕         ->and(json_decode((string) $a1->scoring, true))->toBe(['raw_max' => 15, 'scaled_max' => 25, 'factor' => 1.66, 'pass_points' => null])
+    117▕         ->and(DB::table('exam_parts')->where('set_id', $a1->id)->orderBy('sort')->get(['content_id', 'points'])->map(fn ($p) => [(int) $p->content_id, (int) $p->points])->all())
+    118▕         ->toBe([[(int) DB::table('writing_tasks')->where('code', 'schreiben-goethe-a1-new-02')->value('id'), 5],
+    119▕             [(int) DB::table('writing_tasks')->where('code', 'schreiben-goethe-a1-new-01')->value('id'), 10]]);
+    120▕
+
+  [33m1   [39m[39;1mtests/Feature/NhapLernwebVietTest.php[39;22m:[39;1m116[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\NhapTiengAnhTest[22m [90m>[39m it file mẫu tiếng Anh: chạy thử…    
+[39;1m  Failed asserting that two arrays are identical.
+  [39;22m[32m Array &0 [[39m[39;1m
+  [39;22m[31m-    't' => 'ex',[39m[39;1m
+  [39;22m[31m-    'x' => 'Ich möchte einen Kaffee.',[39m[39;1m
+  [39;22m[32m     'L' => Array &1 [[39m[39;1m
+  [39;22m[32m         'en' => 'I would like a coffee.',[39m[39;1m
+  [39;22m[32m     ],[39m[39;1m
+  [39;22m[32m+    't' => 'ex',[39m[39;1m
+  [39;22m[32m+    'x' => 'Ich möchte einen Kaffee.',[39m[39;1m
+  [39;22m[32m ][39m[39;1m
+  [39;22m
+
+  at [32mtests/Feature/NhapTiengAnhTest.php[39m:[32m39[39m
+     35▕     expect($chuDe)->toMatchObject(['name_vi' => 'Drinks', 'name_en' => 'Drinks', 'status' => 'published']);
+     36▕ 
+     37▕     $bai = DB::table('grammar_lessons')->where('slug', 'a1-akkusativ-en')->first();
+     38▕     expect($bai)->toMatchObject(['base_lang' => 'en', 'title' => 'The accusative after möchten and trinken', 'status' => 'published'])
+  ➜  39▕         ->and(collect(json_decode((string) $bai->blocks, true))->firstWhere('t', 'ex'))->toBe(['t' => 'ex', 'x' => 'Ich möchte einen Kaffee.', 'L' => ['en' => 'I would like a coffee.']])
+     40▕         ->and(DB::table('grammar_chapters')->where('id', $bai->chapter_id)->first())->toMatchObject(['name_vi' => 'Cases', 'name_en' => 'Cases']);
+     41▕ 
+     42▕     $bo = DB::table('exercise_sets')->where('slug', 'a1-trinken-en')->first();
+     43▕     expect($bo->base_lang)->toBe('en')
+
+  [33m1   [39m[39;1mtests/Feature/NhapTiengAnhTest.php[39;22m:[39;1m39[39;22m
+
+
+  [90mTests:[39m    [31;1m8 failed[39;22m[90m,[39m[39m [39m[33;1m1 skipped[39;22m[90m,[39m[39m [39m[32;1m2535 passed[39;22m[90m (24400 assertions)[39m
+  [90mDuration:[39m [39m337.66s[39m
+
+✘ Pest (database lernbuch_test)
+::endgroup::
+::group::Hiệu năng với dữ liệu cỡ thật (tạo phiên p95 < 150 ms, API khác < 200 ms)
+
+Hiệu năng AI (100000 dòng nhật ký):
+  AI chặng 1–5                   p50   40.3 ms   p95   41.3 ms   max   43.5 ms
+  AI trả từ cache (POST ai/giai-thich-tu) p50   11.2 ms   p95   11.5 ms   max   11.6 ms
+
+Dung lượng AI (10000 lượt, 3000 mục cache): ai_requests 4.2 MB, ai_cache 14.2 MB, tổng 18.4 MB
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\HieuNangAiTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit nhật ký AI 100.000 dòng: chặng 1 đến 5 p95 dưới 50 ms, trả từ c[39m[90m…[39m [90m10.74s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit 10.000 lượt AI và 3.000 mục cache: database tăng dưới 30 MB[39m[90m      [39m [90m0.70s[39m  
+
+Hiệu năng G4 (10000 đơn, 10000 giao dịch):
+  GET goi                        p50   13.6 ms   p95   14.0 ms   max   14.5 ms
+  POST don (đơn chờ có sẵn)      p50    7.1 ms   p95    7.2 ms   max    7.3 ms
+  webhook khớp đơn               p50   10.9 ms   p95   11.1 ms   max   11.1 ms
+  DoanhThu::thang                p50   53.4 ms   p95   54.3 ms   max   55.6 ms
+Số truy vấn ít đơn / nhiều đơn: [{"GET goi":26,"POST don":13,"webhook":15,"DoanhThu::thang":6},{"GET goi":27,"POST don":11,"webhook":15,"DoanhThu::thang":6}]
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\HieuNangG4Test[39m
+  [32;1m✓[39;22m[90m [39m[90mit cổng mở bán: 10.000 đơn: GET goi, POST don, webhook khớp đơn, do[39m[90m…[39m [90m4.02s[39m  
+
+Hiệu năng G5 (54 module, 200 bài nghe, 100 bài đọc, 30 đề, 2000 thẻ đã học):
+  GET lo-trinh                   p50   92.2 ms   p95   93.3 ms   max   93.9 ms
+  GET lo-trinh/{id}              p50   93.0 ms   p95   96.7 ms   max  104.1 ms
+  GET hom-nay                    p50  120.6 ms   p95  122.2 ms   max  124.7 ms
+  GET nghe                       p50   19.3 ms   p95   19.8 ms   max   19.9 ms
+  GET doc                        p50   11.6 ms   p95   11.8 ms   max   11.8 ms
+  GET de-luyen                   p50   12.2 ms   p95   12.5 ms   max   12.6 ms
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\HieuNangG5Test[39m
+  [32;1m✓[39;22m[90m [39m[90mit cổng G5: dữ liệu cỡ thật: lộ trình, Hôm nay, Nghe, Đọc, Đề luyện[39m[90m…[39m [90m9.54s[39m  
+
+Hiệu năng (11882 thẻ, 620 chủ đề nhỏ, 5000 dòng tiến độ):
+  POST hoc/phien                 p50   22.3 ms   p95   22.8 ms   max   22.8 ms
+  POST hoc/phien (Quiz)          p50   98.3 ms   p95  102.0 ms   max  105.5 ms
+  GET hoc/con-lai                p50   10.8 ms   p95   11.1 ms   max   11.2 ms
+  GET hom-nay                    p50  102.4 ms   p95  105.3 ms   max  113.6 ms
+  GET chu-de/{slug}              p50   14.9 ms   p95   15.3 ms   max   15.4 ms
+  GET chu-de (cây)               p50   85.4 ms   p95   88.4 ms   max   88.8 ms
+  GET tra-tu                     p50   64.8 ms   p95   66.8 ms   max   80.2 ms
+  POST hoc/luot-cham (20 lượt)   p50   25.3 ms   p95   26.5 ms   max   27.6 ms
+  GET ngu-phap                   p50   20.5 ms   p95   21.5 ms   max   21.5 ms
+  GET ngu-phap/{slug}            p50    9.1 ms   p95   10.2 ms   max   11.0 ms
+  GET bai-tap                    p50   37.7 ms   p95   39.4 ms   max   39.5 ms
+  GET bai-tap/phien (Luyện nhanh) p50   16.2 ms   p95   16.4 ms   max   16.6 ms
+  GET bai-tap/phien (Ôn câu sai) p50   25.4 ms   p95   25.7 ms   max   25.7 ms
+  POST bai-tap/ket-qua (15 câu)  p50   14.9 ms   p95   15.1 ms   max   16.9 ms
+  GET dong-tu                    p50   19.1 ms   p95   19.7 ms   max   19.8 ms
+  GET dong-tu?q=                 p50   15.8 ms   p95   18.8 ms   max   23.6 ms
+  GET dong-tu/luyen              p50    4.6 ms   p95    4.8 ms   max    4.8 ms
+  GET bai-tap/dien-cau           p50   35.1 ms   p95   35.7 ms   max   36.6 ms
+  GET /vi/wort/{khoa}            p50    6.5 ms   p95    6.7 ms   max    6.7 ms
+  GET /vi/grammatik/{slug}       p50    8.0 ms   p95    8.2 ms   max    8.2 ms
+  GET /vi/grammatik              p50   14.8 ms   p95   15.2 ms   max   15.4 ms
+  GET /sitemap-wort-vi-1.xml (2.000) p50   22.0 ms   p95   22.5 ms   max   23.0 ms
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\HieuNangHocTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit dữ liệu cỡ thật: tạo phiên p95 dưới 150 ms, các API học và nội[39m[90m… [39m [90m19.27s[39m  
+
+  [90mTests:[39m    [32;1m5 passed[39;22m[90m (1423 assertions)[39m
+  [90mDuration:[39m [39m44.80s[39m
+
+✔ Hiệu năng với dữ liệu cỡ thật (tạo phiên p95 < 150 ms, API khác < 200 ms)
+::endgroup::
+
+KẾT QUẢ: 20/22 bước đạt
+✘ lỗi: composer audit (lỗ hổng đã biết của gói PHP)
+✘ lỗi: Pest (database lernbuch_test)
