@@ -1,13 +1,13 @@
 workflow: windows  job: setup  status: failure
-commit: dcae9f438f9b7dada0ba66462470bf540a56866f  ref: main  run: 51222872364
+commit: a7132c27df229ec19db2c165517f75cd16c5dc69  ref: work/giao-dien-l  run: 51378473603
 
-✔ Định dạng PHP (Pint) (65.9 giây)
-✘ Phân tích tĩnh PHP (Larastan) (mã 1, 32.6 giây)
-✘ Test PHP (Pest, MySQL lernbuch_test) (mã 2, 548.8 giây)
-✔ Kiểu TypeScript (tsc) (14.4 giây)
-✔ ESLint (22.4 giây)
-✔ Test giao diện (Vitest) (112.6 giây)
-✔ Build giao diện (Vite) (2.3 giây)
+✔ Định dạng PHP (Pint) (36.4 giây)
+✘ Phân tích tĩnh PHP (Larastan) (mã 1, 18.8 giây)
+✘ Test PHP (Pest, MySQL lernbuch_test) (mã 2, 321.1 giây)
+✔ Kiểu TypeScript (tsc) (9.4 giây)
+✔ ESLint (15.6 giây)
+✔ Test giao diện (Vitest) (85.2 giây)
+✔ Build giao diện (Vite) (1.5 giây)
 KẾT QUẢ: 5/7 bước đạt
 ✔ test-cai-dat.ps1
 ✔ test-cap-nhat.ps1
@@ -17,164 +17,161 @@ KẾT QUẢ: 5/7 bước đạt
 KẾT QUẢ: 5/5 file test đạt
 
 ----- cuối log -----
- lời rồi bốn phần; gửi đúng mã thẻ; số lượt còn lại từ máy chủ[33m 639[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/nghe/NgheHieu.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 1033[2mms[22m[39m
-   [32m✓[39m Nghe hiểu [2m(5)[22m
-     [33m[2m✓[22m[39m tiêu đề, trình phát có điều khiển, không lộ lời thoại; nộp, kết quả từng câu[33m 684[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/hangCho.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 303[2mms[22m[39m
- [32m✓[39m resources/js/app/components/OAnh.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[32m 152[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/noiDung.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 497[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/ai/TroChuyen.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 1111[2mms[22m[39m
+✓[39m resources/js/app/components/MoRongThe.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 460[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/doc/BaiDocLernweb.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 720[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/loTrinh/LoTrinh.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 438[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/hangCho.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 246[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ai/TabHoiAi.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 1004[2mms[22m[39m
+   [32m✓[39m Tab Hỏi AI [2m(7)[22m
+     [33m[2m✓[22m[39m bấm giải thích: đang trả lời rồi bốn phần; gửi đúng mã thẻ; số lượt còn lại từ máy chủ[33m 587[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ai/TroChuyen.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 926[2mms[22m[39m
    [32m✓[39m Trò chuyện [2m(6)[22m
-     [33m[2m✓[22m[39m danh sách cuộc cũ; chọn tình huống rồi bắt đầu: tạo cuộc và mở cuộc đó[33m 432[2mms[22m[39m
-     [33m[2m✓[22m[39m gửi tin: thêm hai tin, phần sửa câu dưới tin của bạn, nghĩa tiếng Việt bấm mới hiện, ô nhập trống lại[33m 384[2mms[22m[39m
- [32m✓[39m resources/js/app/components/Goi.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 313[2mms[22m[39m
- [32m✓[39m resources/js/app/components/noi/GhiNgheLai.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 397[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/de/DanhSachDe.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 465[2mms[22m[39m
- [32m✓[39m resources/js/app/components/AnhNgay.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 356[2mms[22m[39m
- [32m✓[39m resources/js/app/i18n/i18n.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 455[2mms[22m[39m
- [32m✓[39m resources/js/app/components/ThuVienL.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[32m 206[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/taiVe.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 29[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/srs.test.ts [2m([22m[2m101 tests[22m[2m)[22m[32m 109[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/nghe/TuVungBaiNghe.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 828[2mms[22m[39m
+     [33m[2m✓[22m[39m danh sách cuộc cũ; chọn tình huống rồi bắt đầu: tạo cuộc và mở cuộc đó[33m 405[2mms[22m[39m
+     [33m[2m✓[22m[39m gửi tin: thêm hai tin, phần sửa câu dưới tin của bạn, nghĩa tiếng Việt bấm mới hiện, ô nhập trống lại[33m 360[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/noiDung.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 481[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/BoThe.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 449[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/Goi.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[32m 250[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/noi/GhiNgheLai.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[32m 216[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/Phieu.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 180[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/theoChuong.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/MungXong.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[32m 253[2mms[22m[39m
+ [32m✓[39m resources/js/app/i18n/i18n.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 244[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/taiVe.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/srs.test.ts [2m([22m[2m101 tests[22m[2m)[22m[32m 56[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/ThemVaoBo.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 521[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/nghe/TuVungBaiNghe.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 603[2mms[22m[39m
    [32m✓[39m Từ vựng của bài nghe (AI rút từ) [2m(3)[22m
-     [33m[2m✓[22m[39m rút: danh sách có checkbox và nhãn, mục đã có không chọn sẵn, loại bằng chữ, câu báo cắt bớt; lưu vào bộ mới với tên mặc định[33m 621[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/ai/HoiAi.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 794[2mms[22m[39m
+     [33m[2m✓[22m[39m rút: danh sách có checkbox và nhãn, mục đã có không chọn sẵn, loại bằng chữ, câu báo cắt bớt; lưu vào bộ mới với tên mặc định[33m 472[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ai/HoiAi.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 579[2mms[22m[39m
    [32m✓[39m Trang Hỏi AI [2m(5)[22m
-     [33m[2m✓[22m[39m AI chưa mở cho tài khoản: không có mục Hỏi AI, mở thẳng đường dẫn thì Không tìm thấy[33m 427[2mms[22m[39m
- [32m✓[39m resources/js/app/components/MungXong.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 302[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/TraTu.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 1727[2mms[22m[39m
+     [33m[2m✓[22m[39m AI chưa mở cho tài khoản: không có mục Hỏi AI, mở thẳng đường dẫn thì Không tìm thấy[33m 395[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/ThanhNhap.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 592[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/TraTu.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 1502[2mms[22m[39m
    [32m✓[39m Tra từ [2m(8)[22m
-     [33m[2m✓[22m[39m ô trống thì hiện tra gần đây: mở lại thẻ đã xem, bấm chữ cũ để tra lại[33m 515[2mms[22m[39m
-     [33m[2m✓[22m[39m gõ rồi ngừng thì tra; từ khớp đúng đứng đầu; đếm kết quả; chữ tra nằm trên đường dẫn[33m 369[2mms[22m[39m
-     [33m[2m✓[22m[39m mở đường dẫn có ?q= thì tra ngay; một chữ cái thì nhắc gõ thêm, không hỏi máy chủ[33m 354[2mms[22m[39m
-     [33m[2m✓[22m[39m phím / đưa tiêu điểm vào ô tra; Esc xoá chữ[32m 300[2mms[22m[39m
- [32m✓[39m resources/js/app/components/ThanhNhap.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 692[2mms[22m[39m
-   [32m✓[39m thanh nhập [2m(6)[22m
-     [33m[2m✓[22m[39m máy chạm: chọn ô tiếng Đức thì hiện, ô khác thì không; chèn đúng chỗ con trỏ, không mất ô đang gõ[33m 343[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/de/DeLuyenChungChi.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 484[2mms[22m[39m
-   [32m✓[39m Đề luyện theo chứng chỉ [2m(4)[22m
-     [33m[2m✓[22m[39m A1: thang và không ngưỡng ở đầu đề; kết quả thô, quy đổi, dòng luyện tập, không có Đạt hay Chưa đạt; lượt không kết luận[33m 323[2mms[22m[39m
- [32m✓[39m resources/js/app/components/ThemVaoBo.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 759[2mms[22m[39m
-   [32m✓[39m Thêm vào bộ [2m(4)[22m
-     [33m[2m✓[22m[39m tích thì thêm, bỏ tích thì bỏ; có câu báo[33m 396[2mms[22m[39m
- [32m✓[39m resources/js/app/components/Article.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 52[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/BoThe.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 581[2mms[22m[39m
- [32m✓[39m resources/js/app/components/DuongLenNui.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 975[2mms[22m[39m
-   [32m✓[39m Đường lên đỉnh [2m(4)[22m
-     [33m[2m✓[22m[39m sáu chặng từ đỉnh xuống thung lũng, tên đọc ra là chữ nhìn thấy: độ cao, số từ, đến hạn[33m 413[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/ai/BaiHocAi.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 779[2mms[22m[39m
+     [33m[2m✓[22m[39m ô trống thì hiện tra gần đây: mở lại thẻ đã xem, bấm chữ cũ để tra lại[33m 419[2mms[22m[39m
+     [33m[2m✓[22m[39m gõ rồi ngừng thì tra; từ khớp đúng đứng đầu; đếm kết quả; chữ tra nằm trên đường dẫn[33m 320[2mms[22m[39m
+     [33m[2m✓[22m[39m mở đường dẫn có ?q= thì tra ngay; một chữ cái thì nhắc gõ thêm, không hỏi máy chủ[33m 306[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/vuot.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[32m 102[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/de/DeLuyenChungChi.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 308[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/Article.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/SoTay.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 731[2mms[22m[39m
+   [32m✓[39m Sổ tay [2m(5)[22m
+     [33m[2m✓[22m[39m tìm trong sổ tay: ngừng gõ thì hỏi máy chủ; không khớp thì báo[33m 364[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/DuongLenNui.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 603[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/CauBamDuoc.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 241[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ai/BaiHocAi.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 625[2mms[22m[39m
    [32m✓[39m Bài học AI [2m(5)[22m
-     [33m[2m✓[22m[39m danh sách bài kèm điểm; nút gợi ý điền chủ đề; soạn bài gửi đúng thân rồi mở bài[33m 533[2mms[22m[39m
- [32m✓[39m resources/js/app/components/CauBamDuoc.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 357[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/luyenTap/CanhBaiTap.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 389[2mms[22m[39m
- [32m✓[39m resources/js/app/components/DaiDeLuyen.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 276[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/baiTap.test.ts [2m([22m[2m39 tests[22m[2m)[22m[32m 34[2mms[22m[39m
- [32m✓[39m tests/js/swTai.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 55[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/doc/DanhSachDoc.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 504[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/SoTay.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 909[2mms[22m[39m
-   [32m✓[39m Sổ tay [2m(4)[22m
-     [33m[2m✓[22m[39m danh sách thẻ có sao và ghi chú riêng; lọc theo loại kèm số đếm[33m 304[2mms[22m[39m
-     [33m[2m✓[22m[39m tìm trong sổ tay: ngừng gõ thì hỏi máy chủ; không khớp thì báo[33m 425[2mms[22m[39m
+     [33m[2m✓[22m[39m danh sách bài kèm điểm; nút gợi ý điền chủ đề; soạn bài gửi đúng thân rồi mở bài[33m 451[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/luyenTap/CanhBaiTap.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 222[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/ThuVienL.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[32m 90[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/mayGiongMay.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 317[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/rung.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/docDong.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/DaiDeLuyen.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 186[2mms[22m[39m
+ [32m✓[39m tests/js/swTai.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 36[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/baiTap.test.ts [2m([22m[2m39 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/hoc/PhienLuyenL.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 220[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/cayChuDe.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/nguPhap.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m tests/js/lighthouse.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 7[2mms[22m[39m
 Not implemented: navigation to another Document
- [32m✓[39m resources/js/app/lib/ghiSau.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 50[2mms[22m[39m
- [32m✓[39m tests/js/lighthouse.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 13[2mms[22m[39m
- [32m✓[39m tests/js/swPush.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 54[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/speech.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 15[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/nguPhap.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 13[2mms[22m[39m
- [32m✓[39m resources/js/app/state/store.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 33[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/khoaHoc/ChonTrinhDo.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 227[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/docDong.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 40[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/loTrinh/ModuleLoTrinh.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 350[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/api.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 37[2mms[22m[39m
- [32m✓[39m resources/js/app/App.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 539[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/baoLoiMay.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 37[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/nhacHoc.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 29[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/mayGiongMay.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 150[2mms[22m[39m
- [32m✓[39m resources/js/app/components/nghe/TrinhPhat.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 141[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/viet/DanhSachViet.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 413[2mms[22m[39m
- [32m✓[39m resources/js/app/components/AudioButton.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 136[2mms[22m[39m
- [32m✓[39m resources/js/app/components/RanhGioiLoi.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 159[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/chepChinhTa.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 26[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/khoaHoc.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 11[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/hoc/PhienLuyenL.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 346[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/noi/BaiNoiL.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 558[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/ghiSau.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/speech.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m tests/js/swPush.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+ [32m✓[39m resources/js/app/state/store.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+Not implemented: navigation to another Document
+ [32m✓[39m resources/js/app/components/PhieuTrinhDo.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 131[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/NutVe.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 138[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/loTrinh/ModuleLoTrinh.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 278[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/theTu/GhiGon.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 170[2mms[22m[39m
+ [32m✓[39m resources/js/app/App.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 336[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/api.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/baoLoiMay.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/nghe/DocLoiThoai.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 168[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/nhacHoc.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/md.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/DayChon.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 123[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/AudioButton.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 85[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/khoaHoc.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/RanhGioiLoi.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 108[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/nghe/TrinhPhat.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 109[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/chepChinhTa.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/viet/DanhSachViet.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 301[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/anhNgay.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/huongMan.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/banPhim.test.ts [2m([22m[2m24 tests[22m[2m)[22m[32m 52[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/noi/BaiNoiL.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 444[2mms[22m[39m
    [32m✓[39m Bài nói: bảng điểm ở L [2m(3)[22m
-     [33m[2m✓[22m[39m bốn phần đúng thứ tự, nhận xét từ vựng; điểm có số thì không data-mo[33m 491[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/banPhim.test.ts [2m([22m[2m24 tests[22m[2m)[22m[32m 86[2mms[22m[39m
- [32m✓[39m resources/js/app/components/MucLucTrang.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 546[2mms[22m[39m
-   [32m✓[39m Cài đặt có mục lục [2m(2)[22m
-     [33m[2m✓[22m[39m giao diện L: có Đến mục chứa link Lịch học[33m 320[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/luyenTap/ChayBaiNhung.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 479[2mms[22m[39m
-   [32m✓[39m ChayBai, đợt 12 [2m(2)[22m
-     [33m[2m✓[22m[39m đúng hết: tổng kết bản lớn (64 mẩu giấy), ba ô, nút Đóng tới trang về, không thanh trên[33m 351[2mms[22m[39m
- [32m✓[39m resources/js/app/components/de/TuChamPhan.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 352[2mms[22m[39m
-   [32m✓[39m TuChamPhan [2m(2)[22m
-     [33m[2m✓[22m[39m mỗi ý một ô; chưa chọn mức thì nút tắt; dòng điểm đổi theo lựa chọn; lỗi thì gửi lại được[33m 317[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/nhanGiongDai.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 12[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/HocCacThe.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 287[2mms[22m[39m
- [32m✓[39m resources/js/app/components/ai/OHoiAi.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 135[2mms[22m[39m
- [32m✓[39m resources/js/app/components/nghe/DocLoiThoai.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 191[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/BoTheChiTietL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 318[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/ai/VeLaiL.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 841[2mms[22m[39m
+     [33m[2m✓[22m[39m bốn phần đúng thứ tự, nhận xét từ vựng; điểm có số thì không data-mo[33m 406[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/AnhHomNay.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 235[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/de/TuChamPhan.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 271[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/luyenTap/ChayBaiNhung.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 340[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/nhanGiongDai.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/ai/OHoiAi.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 81[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/HocCacThe.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 185[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/bia.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/khoaHoc/ChonTrinhDo.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 123[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/boThe.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ai/VeLaiL.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 790[2mms[22m[39m
    [32m✓[39m Đường quay lại ở Hỏi AI [2m(3)[22m
-     [33m[2m✓[22m[39m L, cuộc trò chuyện: link có biểu tượng, tên không có mũi tên chữ[33m 421[2mms[22m[39m
-     [33m[2m✓[22m[39m L, bài học AI: link tới danh sách bài, có biểu tượng[33m 360[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/boThe.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 9[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/viet/BaiVietL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 596[2mms[22m[39m
+     [33m[2m✓[22m[39m L, cuộc trò chuyện: link có biểu tượng, tên không có mũi tên chữ[33m 386[2mms[22m[39m
+     [33m[2m✓[22m[39m L, bài học AI: link tới danh sách bài, có biểu tượng[33m 365[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/viet/BaiVietL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 434[2mms[22m[39m
    [32m✓[39m Bài viết: bảng điểm [2m(2)[22m
-     [33m[2m✓[22m[39m L: bảng lưới có tên tiêu chí, điểm x/y và nhận xét; không có caption[33m 482[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/TheTuL.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 461[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/ai/DocLen.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 698[2mms[22m[39m
-   [32m✓[39m Hỏi AI đọc lên cho trình đọc màn hình [2m(3)[22m
-     [33m[2m✓[22m[39m lúc chờ: dòng "AI đang trả lời…" có role="status"[33m 508[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/AnhHomNay.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 353[2mms[22m[39m
- [32m✓[39m tests/js/chuVietThang.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1279[2mms[22m[39m
+     [33m[2m✓[22m[39m L: bảng lưới có tên tiêu chí, điểm x/y và nhận xét; không có caption[33m 388[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/ThanhDoan.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 60[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/AnXu.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 196[2mms[22m[39m
+ [32m✓[39m tests/js/chuVietThang.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 747[2mms[22m[39m
    [32m✓[39m app học không còn chữ viết thẳng [2m(1)[22m
-     [33m[2m✓[22m[39m mọi file trong resources/js/app[33m 1261[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/TienDoL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 421[2mms[22m[39m
-   [32m✓[39m Tiến độ [2m(2)[22m
-     [33m[2m✓[22m[39m giao diện L: /thanh-tich mở Hôm nay; khối Tiến độ có 14 ngày, sáu mức thẻ, đến hạn theo chủ đề, dòng câu sai, và phần chuỗi cũ[33m 375[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/AnXu.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 271[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/noi/DanhSachNoi.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 384[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/giaGoi.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 10[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/md.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 11[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/phim.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 27[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/wav.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 15[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/fsrs.test.ts [2m([22m[2m62 tests[22m[2m)[22m[32m 23[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/bia.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 12[2mms[22m[39m
- [32m✓[39m tests/js/vungDocAi.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 10[2mms[22m[39m
- [32m✓[39m resources/js/app/screens/CaiDatL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 547[2mms[22m[39m
-   [32m✓[39m Cài đặt: số từ mới mỗi lượt [2m(2)[22m
-     [33m[2m✓[22m[39m giao diện L: đúng một ô Từ mới mỗi lượt học, có dòng giải thích (đợt 5b bỏ ô trùng của đợt 4)[33m 402[2mms[22m[39m
- [32m✓[39m resources/js/app/components/BangDiemL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 92[2mms[22m[39m
- [32m✓[39m tests/js/logoL.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
- [32m✓[39m resources/js/app/components/AnhTu.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 36[2mms[22m[39m
- [32m✓[39m resources/js/app/components/MuoiBonNgayL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 149[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/demLen.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 38[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/cheDoGanNhat.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 10[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/demNguoc.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 31[2mms[22m[39m
- [32m✓[39m resources/js/app/components/CacTieng.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 36[2mms[22m[39m
- [32m✓[39m resources/js/app/components/ChoiceL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 102[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/soSanh.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 10[2mms[22m[39m
- [32m✓[39m resources/js/app/components/VanBanMd.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 45[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/xepTrinhDo.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 8[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/chang.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 11[2mms[22m[39m
- [32m✓[39m tests/js/khoiGap.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 7[2mms[22m[39m
- [32m✓[39m tests/js/swTrangChoMang.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 8[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/deLuyen.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 11[2mms[22m[39m
- [32m✓[39m resources/js/app/components/LevelIconL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 86[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/nguPhap.chung.test.ts [2m([22m[2m28 tests[22m[2m)[22m[32m 16[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/muiGio.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/taiKhoanDuLieu.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
- [32m✓[39m resources/js/app/lib/nghe.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+     [33m[2m✓[22m[39m mọi file trong resources/js/app[33m 735[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ai/DocLen.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 507[2mms[22m[39m
+   [32m✓[39m Hỏi AI đọc lên cho trình đọc màn hình [2m(3)[22m
+     [33m[2m✓[22m[39m lúc chờ: dòng "AI đang trả lời…" có role="status"[33m 416[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/nghe/ChonTocDo.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 121[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/giaGoi.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/noi/DanhSachNoi.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 289[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/TienDoL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 293[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/NutDinh.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 58[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/OAnh.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/phim.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/wav.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/LinkThe.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 288[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/tocDo.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/fsrs.test.ts [2m([22m[2m62 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/BangDiemL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 56[2mms[22m[39m
+ [32m✓[39m tests/js/vungDocAi.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/chuoiNgay.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/duongVe.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m tests/js/logoL.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/AnhTu.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/MuoiBonNgayL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 92[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/demLen.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/cheDoGanNhat.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/demNguoc.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/gioHoc.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/soSanh.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/CacTieng.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/xepTrinhDo.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/dongTu.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/chang.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m tests/js/swTrangChoMang.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m tests/js/khoiGap.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/capXem.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/deLuyen.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/ChoiceL.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 74[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/LevelIconL.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 57[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/nguPhap.chung.test.ts [2m([22m[2m28 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/HinhSao.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/muiGio.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/taiKhoanDuLieu.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/nghe.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
 
-[2m Test Files [22m [1m[32m160 passed[39m[22m[90m (160)[39m
-[2m      Tests [22m [1m[32m1534 passed[39m[22m[90m (1534)[39m
-[2m   Start at [22m 02:09:46
-[2m   Duration [22m 111.91s[2m (tests 38%, environment 37%, import 14%, setup 8%, transform 3%)[22m
+[2m Test Files [22m [1m[32m183 passed[39m[22m[90m (183)[39m
+[2m      Tests [22m [1m[32m1753 passed[39m[22m[90m (1753)[39m
+[2m   Start at [22m 16:21:34
+[2m   Duration [22m 84.77s[2m (tests 40%, environment 34%, import 14%, setup 7%, transform 4%)[22m
 
-[2mEnvironment [22m [33mjsdom was created 160 times[39m[2m · 114.24s total, 37% of tracked time[22m
+[2mEnvironment [22m [33mjsdom was created 183 times[39m[2m · 80.31s total, 34% of tracked time[22m
 [2m            [22m [2mcreate it once per worker with [22m[33mpool: 'vmThreads'[39m[2m (keeps per-file isolation) or [22m[33misolate: false[39m[2m (shares it across files)[22m
 [2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#test-environments[22m
 
@@ -188,7 +185,7 @@ Not implemented: navigation to another Document
 transforming...
 
 /logo/dau.svg referenced in /logo/dau.svg didn't resolve at build time, it will remain unchanged to be resolved at runtime
-✓ 2443 modules transformed.
+✓ 2519 modules transformed.
 rendering chunks...
 computing gzip size...
 public/build/assets/wix-madefor-text-vietnamese-400-italic-_YBtF83J.woff2       4.02 kB
@@ -236,62 +233,65 @@ public/build/assets/be-vietnam-pro-latin-600-normal-BZDkUTrt.woff2             2
 public/build/assets/be-vietnam-pro-latin-700-normal-DlW1Zbsh.woff2             22.15 kB
 public/build/assets/be-vietnam-pro-latin-800-normal-BpHZASpI.woff2             22.32 kB
 public/build/assets/patrick-hand-latin-400-normal-B7HHA2Vw.woff2               23.94 kB
-public/build/manifest.json                                                     27.40 kB │ gzip:   2.41 kB
-public/build/assets/trang-chu-CY8OkV5F.css                                     17.55 kB │ gzip:   4.29 kB
-public/build/assets/app-BsqLHLwY.css                                          108.23 kB │ gzip:  19.32 kB
+public/build/manifest.json                                                     28.14 kB │ gzip:   2.51 kB
+public/build/assets/trang-chu-DDn3jPGS.css                                     17.72 kB │ gzip:   4.33 kB
+public/build/assets/app-Dtoag9Gl.css                                          142.25 kB │ gzip:  25.33 kB
 public/build/assets/theme-CQgohZUd.css                                        726.74 kB │ gzip:  73.76 kB
 public/build/assets/app-BvRk9kiK.js                                             0.00 kB │ gzip:   0.02 kB
-public/build/assets/check-uemx__RA.js                                           0.15 kB │ gzip:   0.15 kB
-public/build/assets/chevron-left-DpJ7SdHK.js                                    0.15 kB │ gzip:   0.16 kB
-public/build/assets/nghe-ktvSnt3d.js                                            0.95 kB │ gzip:   0.52 kB
-public/build/assets/TroGiup-e3PnL7tu.js                                         1.20 kB │ gzip:   0.59 kB
-public/build/assets/chung-ooO5o7qQ.js                                           1.22 kB │ gzip:   0.69 kB
-public/build/assets/TabHoiAi-WI0AYg7n.js                                        1.38 kB │ gzip:   0.65 kB
-public/build/assets/BoDeNoi-XAJppMNX.js                                         2.11 kB │ gzip:   1.02 kB
-public/build/assets/DocTheo-CpcN56yo.js                                         2.24 kB │ gzip:   1.04 kB
-public/build/assets/YeuCau-CgaF-B9-.js                                          2.85 kB │ gzip:   1.33 kB
-public/build/assets/NgheHieu-BThuM-jl.js                                        2.95 kB │ gzip:   1.44 kB
-public/build/assets/trang-chu-EHEuifH6.js                                       3.24 kB │ gzip:   1.42 kB
-public/build/assets/LienHe-Basgu1Aa.js                                          3.56 kB │ gzip:   1.49 kB
-public/build/assets/NhomDocTheo-U0I2tHr9.js                                     4.07 kB │ gzip:   1.69 kB
-public/build/assets/XemBaiHocAi-DJ09ZBS-.js                                     4.53 kB │ gzip:   1.69 kB
-public/build/assets/CuocTroChuyen-CNJviwed.js                                   4.59 kB │ gzip:   1.71 kB
-public/build/assets/LoiThoai-SfAolneq.js                                        4.91 kB │ gzip:   2.20 kB
-public/build/assets/TuChamPhan-ItEItR6z.js                                      5.47 kB │ gzip:   2.07 kB
-public/build/assets/TuVungBaiNghe-CphC3Rtd.js                                   6.09 kB │ gzip:   2.17 kB
-public/build/assets/HoiAi-BYIck4Sz.js                                           9.78 kB │ gzip:   3.21 kB
-public/build/assets/BoDeNoiChiTiet-fdnxZIvH.js                                 10.82 kB │ gzip:   3.49 kB
-public/build/assets/docDong-B2DKzzFJ.js                                        10.92 kB │ gzip:   4.65 kB
-public/build/assets/BaiViet-CQNGXSty.js                                        21.83 kB │ gzip:   5.83 kB
-public/build/assets/BaiNoi-C2l76QC9.js                                         23.16 kB │ gzip:   6.06 kB
-public/build/assets/en-DYmNYBLq.js                                             76.62 kB │ gzip:  27.47 kB
-public/build/assets/Goi-DxWWuOst.js                                           153.31 kB │ gzip:  54.20 kB
-public/build/assets/main-CDsfXYGu.js                                          819.86 kB │ gzip: 225.14 kB
+public/build/assets/chevron-left-BJx04-yw.js                                    0.15 kB │ gzip:   0.16 kB
+public/build/assets/book-open-Cq5XJAlN.js                                       0.31 kB │ gzip:   0.24 kB
+public/build/assets/duongVe-bKpef4ds.js                                         0.65 kB │ gzip:   0.43 kB
+public/build/assets/BoDeNoi-CZ562VFh.js                                         0.91 kB │ gzip:   0.50 kB
+public/build/assets/nghe-FAx4hLwf.js                                            0.95 kB │ gzip:   0.52 kB
+public/build/assets/TroGiup-CrsOZ34F.js                                         1.23 kB │ gzip:   0.61 kB
+public/build/assets/chung-yzazJ75e.js                                           1.24 kB │ gzip:   0.70 kB
+public/build/assets/ai-B-GRjeeT.js                                              1.42 kB │ gzip:   0.73 kB
+public/build/assets/TabHoiAi-BOO2v0tG.js                                        1.58 kB │ gzip:   0.75 kB
+public/build/assets/NgheHieu-yGEWRJ8w.js                                        2.60 kB │ gzip:   1.30 kB
+public/build/assets/YeuCau-1smNX4_O.js                                          2.88 kB │ gzip:   1.34 kB
+public/build/assets/trang-chu-YrsLRoi5.js                                       3.24 kB │ gzip:   1.42 kB
+public/build/assets/LienHe-C2h4BPyA.js                                          3.59 kB │ gzip:   1.50 kB
+public/build/assets/NhomDocTheo-DTjMnMd7.js                                     3.95 kB │ gzip:   1.64 kB
+public/build/assets/DocTheo-Cmid9yBK.js                                         4.00 kB │ gzip:   1.90 kB
+public/build/assets/LoiThoai-BYYIwgv0.js                                        4.39 kB │ gzip:   2.02 kB
+public/build/assets/XemBaiHocAi-DmSalyaI.js                                     4.59 kB │ gzip:   1.72 kB
+public/build/assets/CuocTroChuyen-D8gfOmnX.js                                   4.65 kB │ gzip:   1.74 kB
+public/build/assets/TuChamPhan-Dy_oE_ou.js                                      5.49 kB │ gzip:   2.08 kB
+public/build/assets/TuVungBaiNghe-2y-ka9yK.js                                   6.20 kB │ gzip:   2.23 kB
+public/build/assets/docDong-BHC-lbJy.js                                         6.23 kB │ gzip:   2.88 kB
+public/build/assets/HoiAi-r1XgTHZl.js                                           9.86 kB │ gzip:   3.26 kB
+public/build/assets/BoDeNoiChiTiet-CtCUQ3mY.js                                 10.72 kB │ gzip:   3.46 kB
+public/build/assets/useTitle-CSmuP_FE.js                                       12.76 kB │ gzip:   5.23 kB
+public/build/assets/BaiViet-BKussxXO.js                                        21.52 kB │ gzip:   5.82 kB
+public/build/assets/BaiNoi-CQV6dxoK.js                                         22.69 kB │ gzip:   5.95 kB
+public/build/assets/en-CjPoYaW4.js                                             82.50 kB │ gzip:  29.36 kB
+public/build/assets/Goi-C7oRgo6m.js                                           163.29 kB │ gzip:  57.32 kB
+public/build/assets/main-ZGuQk2cn.js                                          915.08 kB │ gzip: 261.17 kB
 
 [33m[plugin builtin:vite-reporter]
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 1.71s[39m
+[32m✓ built in 1.14s[39m
 
 ==> TỔNG KẾT
-✔ Định dạng PHP (Pint) (65.9 giây)
-✘ Phân tích tĩnh PHP (Larastan) (mã 1, 32.6 giây)
-✘ Test PHP (Pest, MySQL lernbuch_test) (mã 2, 548.8 giây)
-✔ Kiểu TypeScript (tsc) (14.4 giây)
-✔ ESLint (22.4 giây)
-✔ Test giao diện (Vitest) (112.6 giây)
-✔ Build giao diện (Vite) (2.3 giây)
+✔ Định dạng PHP (Pint) (36.4 giây)
+✘ Phân tích tĩnh PHP (Larastan) (mã 1, 18.8 giây)
+✘ Test PHP (Pest, MySQL lernbuch_test) (mã 2, 321.1 giây)
+✔ Kiểu TypeScript (tsc) (9.4 giây)
+✔ ESLint (15.6 giây)
+✔ Test giao diện (Vitest) (85.2 giây)
+✔ Build giao diện (Vite) (1.5 giây)
 KẾT QUẢ: 5/7 bước đạt
 CÓ BƯỚC CHƯA QUA - báo Claude đọc setup\ket-qua-test.txt
 **********************
 Windows PowerShell transcript end
-End time: 20261223021141
+End time: 20261223162301
 **********************
 
 ===== setup/ket-qua-kiem-tra.txt
-=== Kiem tra moi truong Lernbuch Wed 12/23/2026  2:11:41.35
+=== Kiem tra moi truong Lernbuch Wed 12/23/2026 16:23:01.16
 --- PHP
 PHP 8.5.14 (cli) (built: Dec 15 2026 22:46:17) (NTS Visual C++ 2022 x64)
 Copyright (c) The PHP Group
@@ -365,7 +365,7 @@ performance_schema
 sys
 --- Git
 git version 2.56.1.windows.2
-dcae9f4 2026-12-23 07:50:51 +0700 Đề thi thử đợt 21, giao diện: tự chấm Viết và Nói, đi liền các phần có đồng hồ, danh sách theo họ đề [anh]
+a7132c2 2026-12-23 23:12:20 +0700 composer audit: ngoại lệ có lý do cho cảnh báo openspout (người dùng đồng ý 23/12), test canh app không đọc file ODS, XLSX; đợt 27 lên main, nhả file
 --- Lernbuch
 Laravel Framework 13.46.0
 .env: co
@@ -475,7 +475,7 @@ PASS  file lạ: giữ nguyên nội dung
 PASS  bỏ file lạ thì cập nhật được
 PASS  không ở nhánh main: dừng và nêu tên nhánh
 PASS  máy có commit riêng: dừng
-fatal: 'C:\Users\runneradmin\AppData\Local\Temp\lernbuch-git-f54114f0\khong-co.git' does not appear to be a git repository
+fatal: 'C:\Users\runneradmin\AppData\Local\Temp\lernbuch-git-47e5e373\khong-co.git' does not appear to be a git repository
 fatal: Could not read from remote repository.
 
 Please make sure you have the correct access rights
