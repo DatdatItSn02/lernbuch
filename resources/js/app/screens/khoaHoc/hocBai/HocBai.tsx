@@ -20,6 +20,7 @@ import {
     type KetQuaBo,
     type PhanChiTiet,
 } from "../../../lib/khoaHoc";
+import { kemVe } from "../../../lib/duongVe";
 import { useApi } from "../../../lib/useApi";
 import { tachDiem, tiengCua } from "../../../lib/soanMd";
 import { useTitle } from "../../../lib/useTitle";
@@ -99,11 +100,15 @@ function TrinhHoc({
     const doc = docBuoc(tim.get("b"), buoc.length);
     const vi: number | "xong" =
         buoc.length === 0 ? "xong" : (doc ?? buocMacDinh(buoc, xong));
-    const [trangO, datTrangO] = useState<{
-        vi: number | "xong";
-        trang: number;
-    }>({ vi, trang: 0 });
-    const trang = trangO.vi === vi ? trangO.trang : 0;
+    const b: BuocHoc | null = vi === "xong" ? null : buoc[vi];
+    const khoi = b?.khoi;
+    const trangNP =
+        khoi?.kind === "grammar" && khoi.body && !khoi.set
+            ? tachTrang(khoi.body)
+            : null;
+    // Trang đang xem của bước Ngữ pháp nằm trên địa chỉ (?t=), để đi xem bài khác rồi về thì vẫn đúng trang này
+    const doT = docBuoc(tim.get("t"), trangNP?.length ?? 0);
+    const trang = typeof doT === "number" ? doT : 0;
     const [dangGui, datDangGui] = useState(false);
     const [loiGhi, datLoiGhi] = useState(false);
     const h1 = useRef<HTMLHeadingElement>(null);
@@ -114,22 +119,24 @@ function TrinhHoc({
     const choDang = `${vi}:${trang}`;
     const truoc = useRef(choDang);
 
-    // Đổi bước (hay trang) thì đưa focus vào tiêu đề của bước
+    // Đổi bước (hay trang) thì lên đầu màn, đưa focus vào tiêu đề của bước
     useEffect(() => {
         if (truoc.current === choDang) return;
         truoc.current = choDang;
-        h1.current?.focus();
+        window.scrollTo(0, 0);
+        h1.current?.focus({ preventScroll: true });
     }, [choDang]);
 
     const day = `/khoa-hoc/${chuong}/${phan}`;
-    const toiBuoc = (i: number | "xong") =>
-        `${day}/hoc?b=${i === "xong" ? "xong" : i + 1}`;
+    const toiBuoc = (i: number | "xong", t = 0) =>
+        `${day}/hoc?b=${i === "xong" ? "xong" : i + 1}${t > 0 ? `&t=${t + 1}` : ""}`;
+    // Chỗ đang học: mọi link rời trình học mang theo để quay về đúng đây
+    const noiNay = toiBuoc(vi, trang);
     const soNhom = buoc[0]?.soNhom ?? 0;
     const nhomXong = (g: number) =>
         buoc
             .filter((b) => b.nhom === g)
             .every((b) => b.khoi && xong.has(b.khoi.code));
-    const b: BuocHoc | null = vi === "xong" ? null : buoc[vi];
     const nhomDang = b ? b.nhom : soNhom + 1;
     const doanXong = Array.from({ length: soNhom }, (_, i) => vi === "xong" || nhomXong(i + 1));
 
@@ -158,7 +165,6 @@ function TrinhHoc({
     };
 
     const ma = p.lesson_code ?? phan;
-    const khoi = b?.khoi;
     const kq = khoi ? sets?.[khoi.code] : undefined;
     // Lộ trình học đợt 5: ?lam=1 ở bước có bộ bài tập thì làm bài ngay trong trình học
     const dangLam = tim.get("lam") === "1" && !!khoi?.set;
@@ -170,10 +176,6 @@ function TrinhHoc({
     };
     const tuVung = khoi?.kind === "vocab" ? tachTuVung(khoi.body) : null;
     const hoiThoai = khoi?.kind === "dialog" ? tachHoiThoai(khoi.body) : null;
-    const trangNP =
-        khoi?.kind === "grammar" && khoi.body && !khoi.set
-            ? tachTrang(khoi.body)
-            : null;
     const nhieuTrang = trangNP !== null && trangNP.length > 1;
     const conTrang = nhieuTrang && trang < trangNP.length - 1;
     // Giao diện L đợt 27: trang ngữ pháp lấy tên của điểm ngữ pháp ("1 Sie or du?") làm tiêu đề, thân bài không lặp lại tên đó
@@ -205,8 +207,9 @@ function TrinhHoc({
         tieuDe = <span lang={ten.duc ? "de" : undefined}>{coDem(ten.chu)}</span>;
     } else tieuDe = <span lang="de">{p.title_de}</span>;
 
+    const sangTrang = (t: number) => navigate(toiBuoc(vi, t), { replace: true });
     const lui = () => {
-        if (nhieuTrang && trang > 0) datTrangO({ vi, trang: trang - 1 });
+        if (nhieuTrang && trang > 0) sangTrang(trang - 1);
         else if (vi === "xong") sang(buoc.length - 1);
         else if (vi > 0) sang(vi - 1);
     };
@@ -259,7 +262,8 @@ function TrinhHoc({
                         </span>
                     )}
                     <Link
-                        to={day}
+                        to={kemVe(day, noiNay)}
+                        state={{ tu: noiNay }}
                         aria-label={t("hocBai.xemCaBaiTrang")}
                         title={t("hocBai.xemCaBaiTrang")}
                         className="-mr-2 inline-flex size-11 shrink-0 items-center justify-center rounded-md text-ink-2 hover:bg-sunken hover:text-ink"
@@ -310,7 +314,7 @@ function TrinhHoc({
                                     {so(b.nhom)}/{so(soNhom)}
                                 </span>
                             )}
-                            <Link to={day} aria-label={t("hocBai.xemCaBaiTrang")} title={t("hocBai.xemCaBaiTrang")} className={NUT_TREN_CANH}>
+                            <Link to={kemVe(day, noiNay)} state={{ tu: noiNay }} aria-label={t("hocBai.xemCaBaiTrang")} title={t("hocBai.xemCaBaiTrang")} className={NUT_TREN_CANH}>
                                 <LayoutList size={21} aria-hidden="true" />
                             </Link>
                         </>
@@ -344,16 +348,17 @@ function TrinhHoc({
                             phan={phan}
                             daCham={daCham}
                             onCham={(id) => datDaCham((s) => new Set(s).add(id))}
+                            ve={noiNay}
                         />
                     ) : hoiThoai && khoi ? (
-                        <BuocHoiThoai hoi={hoiThoai} clip={khoi.clip} />
+                        <BuocHoiThoai hoi={hoiThoai} clip={khoi.clip} ve={noiNay} />
                     ) : (
                         <BuocNoiDung
                             khoi={khoi}
                             intro={b.loai === "mo-dau" ? p.intro : null}
                             trang={trangNP ? { ds: trangNP, i: trang } : null}
                             xong={khoi ? xong.has(khoi.code) : false}
-                            ve={toiBuoc(vi)}
+                            ve={noiNay}
                             kq={kq}
                         />
                     )}
@@ -438,11 +443,7 @@ function TrinhHoc({
                                         disabled={dangGui}
                                         onClick={
                                             conTrang
-                                                ? () =>
-                                                      datTrangO({
-                                                          vi,
-                                                          trang: trang + 1,
-                                                      })
+                                                ? () => sangTrang(trang + 1)
                                                 : () => void tiep()
                                         }
                                         className={`${LOP_NUT_CHINH} min-h-12 min-w-0 flex-1`}

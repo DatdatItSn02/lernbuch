@@ -1,10 +1,11 @@
 import { ChevronLeft, ChevronRight, Search, Settings2, SlidersHorizontal } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type KeyboardEvent as PhimReact } from 'react';
-import { Link, useParams, useSearchParams } from 'react-router';
+import { Link, useLocation, useParams, useSearchParams } from 'react-router';
 import { TuDuc } from '../components/Article';
 import { LevelIcon } from '../components/LevelIcon';
 import { Choice } from '../components/Choice';
 import { Kbd } from '../components/Kbd';
+import { NutVe } from '../components/NutVe';
 import { Sheet } from '../components/Shell';
 import { NUT_ICON, TaiVeMay } from '../components/TaiVeMay';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
@@ -26,6 +27,7 @@ import {
 import type { TienDoChuDe } from '../lib/hoc';
 import { ChonCheDo } from '../components/ChonCheDo';
 import { cheDoBatDau, duongHocChuDe } from '../lib/cheDoGanNhat';
+import { useDuongNay, useVe } from '../lib/duongVe';
 import { nghiaChinh } from '../lib/luyen';
 import { useApi } from '../lib/useApi';
 import { useTitle } from '../lib/useTitle';
@@ -60,6 +62,10 @@ function TopicPage({ slug }: { slug: string }) {
     const tienDo = docTienDo(params.get('tien_do'));
     const trangHoi = Number(params.get('trang') ?? '1');
     const trangXin = Number.isInteger(trangHoi) && trangHoi >= 1 ? trangHoi : 1;
+    // Mở từ một bài đang học (đợt 27e): đường về đi theo khi lọc, sang trang, mở thẻ rồi quay lại
+    const ve = useVe();
+    const duongNay = useDuongNay();
+    const { state } = useLocation();
 
     const [query, setQuery] = useState(timTrenDuong);
     const [cover, setCover] = useState<Cover>('none');
@@ -82,9 +88,9 @@ function TopicPage({ slug }: { slug: string }) {
     const datLoc = (moi: { cap?: number[]; loai?: string; tim?: string; tienDo?: TienDo | '' }) =>
         setParams(
             new URLSearchParams(
-                truyVan({ cap: (moi.cap ?? cap).join(','), loai: moi.loai ?? loai, tim: (moi.tim ?? timTrenDuong).trim(), tien_do: moi.tienDo ?? tienDo }).slice(1),
+                truyVan({ cap: (moi.cap ?? cap).join(','), loai: moi.loai ?? loai, tim: (moi.tim ?? timTrenDuong).trim(), tien_do: moi.tienDo ?? tienDo, ve }).slice(1),
             ),
-            { replace: true },
+            { replace: true, state },
         );
 
     // Ngừng gõ một chút thì mới đổi đường dẫn (và hỏi máy chủ)
@@ -132,13 +138,13 @@ function TopicPage({ slug }: { slug: string }) {
     const hiddenCount = cover === 'none' ? 0 : rows.filter((w) => !shown[w.id]).length;
     const clearFilters = () => {
         setQuery('');
-        setParams({}, { replace: true });
+        setParams(ve ? { ve } : {}, { replace: true, state });
     };
     const soLoc = [cap.length > 0, loai !== '', timTrenDuong.trim() !== '', tienDo !== '', cover !== 'none'].filter(Boolean).length;
     const [ten, nghiaTen] = tachTen(dl.topic.name, '—');
     const phu = nghiaTen ?? (dl.topic.name_en && dl.topic.name_en !== dl.topic.name ? dl.topic.name_en : null);
     const batCap = (c: number) => datLoc({ cap: cap.includes(c) ? cap.filter((x) => x !== c) : [...cap, c].sort((a, b) => (a || 9) - (b || 9)) });
-    const pageLink = (n: number) => ({ search: truyVan({ cap: cap.join(','), loai, tim: timTrenDuong.trim(), tien_do: tienDo, trang: n > 1 ? n : null }) });
+    const pageLink = (n: number) => ({ search: truyVan({ cap: cap.join(','), loai, tim: timTrenDuong.trim(), tien_do: tienDo, trang: n > 1 ? n : null, ve }) });
     // Số của từng mục lọc lấy từ tiến độ cả chủ đề (không hỏi thêm máy chủ)
     const lv = dl.progress.levels;
     const demTienDo: Record<TienDo | '', number> = {
@@ -154,19 +160,16 @@ function TopicPage({ slug }: { slug: string }) {
             <header className="px-5 pt-2 pb-5 md:px-8 md:pt-5">
                 <nav aria-label={t('chung.viTri')}>
                     {/* Đợt 11: về màn của chủ đề vừa (?muc=) khi biết nhóm và mục */}
-                    <Link
-                        to={
+                    <NutVe
+                        macDinh={
                             dl.group && dl.parent
                                 ? `${danhSach.to}?nhom=${encodeURIComponent(dl.group.slug)}&muc=${encodeURIComponent(dl.parent.slug)}`
                                 : dl.group
                                   ? `${danhSach.to}?nhom=${encodeURIComponent(dl.group.slug)}`
                                   : danhSach.to
                         }
-                        className="-ml-1 inline-flex min-h-11 items-center gap-0.5 text-label font-semibold text-ink-2 hover:text-ink"
-                    >
-                        <ChevronLeft size={18} aria-hidden="true" />
-                        {dl.parent ? tachTen(dl.parent.name, '·')[0] : (dl.group?.name ?? t(danhSach.khoa))}
-                    </Link>
+                        nhan={dl.parent ? tachTen(dl.parent.name, '·')[0] : (dl.group?.name ?? t(danhSach.khoa))}
+                    />
                 </nav>
                 <h1 lang={nghiaTen ? 'de' : undefined} className="text-headline font-bold break-words">
                     {ten}
@@ -370,7 +373,7 @@ function TopicPage({ slug }: { slug: string }) {
                             const tb = tenBai(g);
                             return (
                                 <li key={g.slug}>
-                                    <Link to={`/ngu-phap/${g.slug}`} className="inline-flex min-h-11 items-center gap-1.5 underline underline-offset-2 hover:text-tim">
+                                    <Link to={`/ngu-phap/${g.slug}`} state={{ tu: duongNay }} className="inline-flex min-h-11 items-center gap-1.5 underline underline-offset-2 hover:text-tim">
                                         <span lang={tb.duc ? 'de' : undefined}>{tb.chinh}</span>
                                         {tb.phu && <span className="text-ink-2">{tb.phu}</span>}
                                     </Link>
@@ -387,6 +390,7 @@ function TopicPage({ slug }: { slug: string }) {
 /** Một dòng của bảng: tiếng Đức (link sang thẻ từ, biểu tượng mức đứng sau) và nghĩa chính; ô bị che thì chạm để xem. Đợt 10: bỏ dòng phụ. */
 function Dong({ the, cover, open, reveal }: { the: TheTomTat; cover: Cover; open: boolean; reveal: () => void }) {
     const { settings } = useStore();
+    const duongNay = useDuongNay();
     const nghia = nghiaChinh(the, settings.langs);
     return (
         <tr className="h-14">
@@ -395,7 +399,7 @@ function Dong({ the, cover, open, reveal }: { the: TheTomTat; cover: Cover; open
                     <Covered label={t('chuDe.xemTiengDuc', { nghia })} onClick={reveal} />
                 ) : (
                     <>
-                        <Link to={`/tu/${the.id}`} className="font-semibold break-words underline-offset-2 hover:underline">
+                        <Link to={`/tu/${the.id}`} state={{ tu: duongNay }} className="font-semibold break-words underline-offset-2 hover:underline">
                             <TuDuc the={the} />
                         </Link>
                         {the.box ? <LevelIcon level={the.box} size={16} className="ml-1.5 inline-block align-[-2px] text-tim" /> : null}
@@ -440,6 +444,7 @@ export function HocChuDe({ slug, tienDo, bo = false }: { slug: string; tienDo: T
     const moi = settings.newPerSession === 'all' ? tienDo.new : Math.min(settings.newPerSession, tienDo.new);
     const on = Math.min(tienDo.due, ON_MOI_PHIEN);
     const { toi } = useTaiKhoan();
+    const duongNay = useDuongNay();
     const [mo, setMo] = useState(false);
     const nut = useRef<HTMLButtonElement>(null);
     const vung = useId();
@@ -467,6 +472,7 @@ export function HocChuDe({ slug, tienDo, bo = false }: { slug: string; tienDo: T
                     <div className="mt-3 flex gap-2">
                         <Link
                             to={duongHocChuDe(toi, slug)}
+                            state={{ tu: duongNay }}
                             aria-label={`${nhan}: ${t('chuDe.onVaMoi', { on, moi })}`}
                             className="flex min-h-12 flex-1 items-center justify-center rounded-md bg-tim px-5 font-bold text-on-tim transition-colors duration-200 hover:bg-tim-strong"
                         >

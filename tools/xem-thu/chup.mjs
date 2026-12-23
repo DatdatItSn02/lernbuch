@@ -51,6 +51,18 @@ const CANH = [
     { ten: 'u0-hoc', co: 'dien-thoai', ai: true, d: '/khoa-hoc/K05/S02/hoc?b=4', caTrang: true },
     { ten: 'u1-hoc', co: 'may-tinh', ai: true, d: '/khoa-hoc/K05/S02/hoc?b=4', caTrang: true },
     ...[1, 2, 3, 5].map((b) => ({ ten: `uu-buoc-${b}`, co: 'dien-thoai', ai: true, d: `/khoa-hoc/K05/S02/hoc?b=${b}` })),
+    // n = nghe: lời thoại, chép chính tả, nghe hiểu, bước Hội thoại của trình học (đợt 27e)
+    ...[['hep'], ['dien-thoai'], ['may-tinh-bang'], ['may-tinh'], ['dien-thoai', true], ['may-tinh', true]].flatMap(([co, toi], i) => {
+        const cau2 = async (p) => { await p.getByRole('button', { name: 'Nghe từ câu 2' }).click(); await p.waitForTimeout(800); };
+        const ve = encodeURIComponent('/khoa-hoc/K05/S02/hoc?b=3');
+        return [
+            { ten: `n${i}a-loi-thoai-${co}`, co, toi, ai: true, d: `/nghe/5/loi-thoai?ve=${ve}`, buoc: cau2 },
+            { ten: `n${i}b-chep-${co}`, co, toi, ai: true, d: `/nghe/5?ve=${ve}`, caTrang: true },
+            { ten: `n${i}c-hieu-${co}`, co, toi, ai: true, d: `/nghe/5/cau-hoi?ve=${ve}` },
+            { ten: `n${i}e-hieu-de-${co}`, co, toi, ai: true, d: '/nghe/5/cau-hoi?de=3&luot=40&phan=1' },
+            { ten: `n${i}d-hoi-thoai-${co}`, co, toi, ai: true, d: '/khoa-hoc/K05/S02/hoc?b=3', buoc: cau2 },
+        ];
+    }),
     { ten: 'v0-ca-bai', co: 'dien-thoai', ai: true, d: '/khoa-hoc/K01/S01', caTrang: true },
     { ten: 'v1-ca-bai', co: 'may-tinh', ai: true, d: '/khoa-hoc/K01/S01', caTrang: true },
     { ten: 'l6-phieu', co: 'dien-thoai', ai: true, d: '/khoa-hoc', buoc: async (p) => { await p.getByRole('button', { name: 'Đổi chặng đang xem' }).click(); await p.waitForTimeout(500); } },

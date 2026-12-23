@@ -1,6 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { chuTheoViTri, MS_MOI_KY_TU, useDoc, useGiongMay } from './docDong';
+import type { TocDo } from './tocDo';
 import type { MayPhat } from './youtube';
 import { fakeSpeech } from '../../test/fakeSpeech';
 
@@ -23,7 +24,7 @@ describe('useDoc', () => {
     it('có mốc thời gian: chia đều khoảng của câu; câu không có mốc cuối thì theo độ dài', () => {
         let ms: number | null = null;
         const may = mayGia(() => ms);
-        const { result } = renderHook(() => useDoc({ cau: CAU, may, dangPhat: true, cham: false }));
+        const { result } = renderHook(() => useDoc({ cau: CAU, may, dangPhat: true, tocDo: 1 }));
         chay(200);
         expect(result.current.nay).toEqual({ i: 0, kyTu: 0 });
         ms = 1000;
@@ -34,24 +35,29 @@ describe('useDoc', () => {
         expect(result.current.nay).toEqual({ i: 1, kyTu: 4 });
     });
 
-    it('không có onboundary: ước tính theo đồng hồ, chậm hơn khi nghe chậm, không quá độ dài câu', () => {
+    it('không có onboundary: ước tính theo đồng hồ và mốc tốc độ, không quá độ dài câu', () => {
         const may = mayGia(() => null);
-        const { result, rerender } = renderHook(({ cham }) => useDoc({ cau: CAU, may, dangPhat: true, cham }), { initialProps: { cham: false } });
+        const { result, rerender } = renderHook(({ tocDo }) => useDoc({ cau: CAU, may, dangPhat: true, tocDo }), { initialProps: { tocDo: 1 as TocDo } });
         act(() => result.current.onDoc(1, null));
         chay(650);
         const thuong = result.current.nay.kyTu;
         expect(thuong).toBeGreaterThan(7);
         chay(5000);
         expect(result.current.nay).toEqual({ i: 1, kyTu: CAU[1].text.length });
-        rerender({ cham: true });
-        act(() => result.current.onDoc(1, null));
-        chay(650);
-        expect(result.current.nay.kyTu).toBeLessThan(thuong);
+        const o = (tocDo: TocDo) => {
+            rerender({ tocDo });
+            act(() => result.current.onDoc(1, null));
+            chay(650);
+            return result.current.nay.kyTu;
+        };
+        expect(o(0.75)).toBeLessThan(thuong);
+        expect(o(0.5)).toBeLessThan(o(0.75));
+        expect(o(1.5)).toBeGreaterThan(thuong);
     });
 
     it('có onboundary: theo trình duyệt, đồng hồ không ghi đè', () => {
         const may = mayGia(() => null);
-        const { result } = renderHook(() => useDoc({ cau: CAU, may, dangPhat: true, cham: false }));
+        const { result } = renderHook(() => useDoc({ cau: CAU, may, dangPhat: true, tocDo: 1 }));
         act(() => result.current.onDoc(1, null));
         act(() => result.current.onDoc(1, 4));
         chay(3000);
@@ -63,18 +69,26 @@ describe('useGiongMay', () => {
     it('phát từ câu bất kỳ, dừng, phát tiếp đúng câu, đổi tốc độ', async () => {
         const s = fakeSpeech();
         const lines = [{ speaker: 'A', text: 'Eins.' }, { speaker: 'B', text: 'Zwei.' }, { speaker: 'A', text: 'Drei.' }];
-        const { result } = renderHook(() => useGiongMay(lines));
+        const { result, rerender } = renderHook(({ tocDo }) => useGiongMay(lines, tocDo), { initialProps: { tocDo: 1 as TocDo } });
         await act(async () => result.current.phatTu(1));
         expect(result.current.dangPhat).toBe(true);
         expect(result.current.nay.i).toBe(1);
         await act(async () => result.current.phatDung());
         expect(result.current.dangPhat).toBe(false);
-        act(() => result.current.doiCham());
+        rerender({ tocDo: 0.75 });
         await act(async () => result.current.phatDung());
         expect(s.spoken.map((u) => u.text)).toEqual(['Zwei.', 'Zwei.']);
         expect(s.spoken[1].rate).toBeLessThan(s.spoken[0].rate);
         await act(async () => result.current.phatTu(9));
         expect(s.spoken).toHaveLength(2);
+
+        // Đợt 27e: đổi mốc giữa câu thì đọc lại câu đó ở mốc mới, rồi đọc tiếp các câu sau
+        await act(async () => rerender({ tocDo: 1.5 }));
+        expect(s.spoken.map((u) => u.text)).toEqual(['Zwei.', 'Zwei.', 'Zwei.']);
+        expect(s.spoken[2].rate).toBeGreaterThan(s.spoken[0].rate);
+        await act(async () => s.finish());
+        expect(s.spoken.at(-1)?.text).toBe('Drei.');
+        expect(s.spoken.at(-1)?.rate).toBe(s.spoken[2].rate);
     });
 });
 

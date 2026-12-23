@@ -2,6 +2,8 @@
 // enablejsapi=1 và nói chuyện qua postMessage (giao thức của trình phát nhúng). Chỉ nhận tin từ đúng tên miền đó
 // và đúng cửa sổ của iframe; tin không phải JSON thì bỏ qua.
 
+import type { TocDo } from './tocDo';
+
 export const GOC_YT = 'https://www.youtube-nocookie.com';
 
 /** Trạng thái chung của trình phát (file hay YouTube). */
@@ -11,7 +13,8 @@ export type TrangThaiPhat = 'dang-tai' | 'san-sang' | 'dang-phat' | 'dung' | 'lo
 export interface MayPhat {
     phat(tuMs: number, denMs: number | null): void;
     dung(): void;
-    datTocDo(tocDo: 1 | 0.75): void;
+    /** Đổi tốc độ (đợt 27e: năm mốc); đang phát thì ăn ngay. */
+    datTocDo(tocDo: TocDo): void;
     /** Vị trí đang phát (ms); chưa biết thì null (YouTube: chưa nhận tin nào có currentTime). */
     viTriMs(): number | null;
     /** Phát tiếp từ chỗ đang dừng, giữ mốc dừng cũ. */
@@ -148,6 +151,8 @@ export function mayFile(audio: HTMLAudioElement, bao: (s: TrangThaiPhat) => void
             audio.pause();
         },
         datTocDo(tocDo) {
+            // defaultPlaybackRate: trình duyệt đưa tốc độ về mức này khi nạp file
+            audio.defaultPlaybackRate = tocDo;
             audio.playbackRate = tocDo;
         },
         viTriMs() {

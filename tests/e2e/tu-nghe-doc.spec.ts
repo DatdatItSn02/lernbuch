@@ -76,7 +76,13 @@ test('lời thoại "Im Café": ba câu; → đổi câu đang chọn; Space ph�
     await page.keyboard.press('r');
     await expect(page.getByRole('button', { name: 'Lặp lại câu này' })).toHaveAttribute('aria-pressed', 'true');
     await page.keyboard.press('s');
-    await expect(page.getByRole('button', { name: 'Chậm (0,75×)' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('radio', { name: '0,75×' })).toHaveAttribute('aria-checked', 'true');
+    // Đợt 27e: mốc tốc độ vào thẳng trình phát, nhớ khi mở lại
+    await page.getByRole('radio', { name: '1,25×' }).click();
+    await expect.poll(() => page.evaluate(() => document.querySelector('audio')?.playbackRate)).toBe(1.25);
+    await page.reload();
+    await expect(page.getByRole('radio', { name: '1,25×' })).toHaveAttribute('aria-checked', 'true');
+    await page.getByRole('radio', { name: '1×' }).click();
 
     // Bấm nút của câu 3: câu 3 thành câu đang chọn
     await page.getByRole('button', { name: 'Nghe từ câu 3' }).click();

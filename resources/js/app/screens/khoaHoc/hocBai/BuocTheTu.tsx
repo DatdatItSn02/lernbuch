@@ -19,12 +19,14 @@ export function BuocTheTu({
     onCham,
     body,
     topic,
+    ve,
 }: {
     cards: TheHoc[];
     daCham: ReadonlySet<number>;
     onCham: (id: number) => void;
     body: string;
     topic?: { slug: string; name: string };
+    ve: string;
 }) {
     const { settings } = useStore();
     const { toi } = useTaiKhoan();
@@ -73,6 +75,7 @@ export function BuocTheTu({
             hetThem={soDaCham > 0 ? <p className="mt-2">{t('hocBai.daVaoHangOn', { k: so(soDaCham) })}</p> : undefined}
             body={body}
             topic={topic}
+            ve={ve}
         />
     );
 }

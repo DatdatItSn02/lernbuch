@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
+import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router';
 import { giaApi, toiMau } from '../../test/fakeApi';
 import { StoreProvider, initialState } from '../state/store';
 import { TaiKhoanProvider } from '../state/taiKhoan';
@@ -187,6 +187,48 @@ describe('khung giao diện L', () => {
         expect(screen.getAllByRole('link', { name: 'Ngữ pháp' }).length).toBeGreaterThan(0);
         expect(screen.getAllByRole('link', { name: 'Bài tập' }).length).toBeGreaterThan(0);
         expect(screen.queryByRole('button', { name: 'Tài khoản' })).toBeNull();
+    });
+
+    it('đợt 27e: sang màn mới thì lên đầu trang; lùi lại thì không, để trình duyệt trả lại chỗ đang xem; vào từ màn toàn màn hình cũng lên đầu trang', () => {
+        const cuon = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+        function Nut() {
+            const di = useNavigate();
+            return (
+                <>
+                    <button onClick={() => void di('/tra-tu')}>Sang</button>
+                    <button onClick={() => void di('/tra-tu?q=a')}>Cùng màn</button>
+                    <button onClick={() => void di(-1)}>Lùi</button>
+                </>
+            );
+        }
+        const bam = (ten: string) => fireEvent.click(screen.getByRole('button', { name: ten }));
+        render(
+            <StoreProvider initial={initialState()}>
+                <MemoryRouter initialEntries={['/hoc']}>
+                    <Routes>
+                        <Route path="/hoc" element={<Nut />} />
+                        <Route
+                            path="*"
+                            element={
+                                <Shell>
+                                    <Nut />
+                                    <Where />
+                                </Shell>
+                            }
+                        />
+                    </Routes>
+                </MemoryRouter>
+            </StoreProvider>,
+        );
+        bam('Sang');
+        expect(cuon).toHaveBeenCalledTimes(1);
+        bam('Cùng màn');
+        expect(cuon).toHaveBeenCalledTimes(1);
+        fireEvent.click(within(thanh()[1]).getByRole('link', { name: 'Hôm nay' }));
+        expect(cuon).toHaveBeenCalledTimes(2);
+        bam('Lùi');
+        expect(screen.getByTestId('duong-dan').textContent).toBe('/tra-tu');
+        expect(cuon).toHaveBeenCalledTimes(2);
     });
 
     it('trong khung L, đổi màn bằng thanh dưới thì tiêu điểm vào nội dung', () => {

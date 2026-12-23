@@ -18,7 +18,6 @@ import { NutLink } from '../luyenTap/chung';
 import { ChonTrinhDo } from './ChonTrinhDo';
 
 export const LE = 'px-5 md:px-8';
-export const LINK_VE = 'inline-flex min-h-11 items-center gap-1 text-label font-semibold text-ink-2 hover:text-ink';
 
 const tenCap = (l: number) => TEN_CAP[l] ?? String(l);
 const lenDau = () => window.scrollTo({ top: 0 });

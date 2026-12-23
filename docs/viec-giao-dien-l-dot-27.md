@@ -298,7 +298,14 @@ Làm ngay sau 27a vì các bước sau dùng lại. Chuẩn về số liệu là
   - Không gắn `NutDinh` vào trang bài: nút luyện nằm cuối bài, đọc tới cuối là thấy.
   - Làm luôn việc 1 và 2 của 27i (đầu trình học): bỏ dòng "K01A · Bước 2 · Từ vựng" (vào tên đọc của thanh), nút hình "Xem cả bài trên một trang", tiêu đề bước theo tiếng giao diện trùng chữ trên nút "Tiếp: …", trang ngữ pháp lấy tên điểm làm tiêu đề. Còn lại của việc 1: các dòng nhỏ trên câu hỏi ở bước bài tập.
   - `tools/xem-thu/lay_that.py`: nạp nội dung thật của khoá học vào trang xem thử (không commit dữ liệu).
-- [ ] 27e
+- [x] **27e** (23/12): năm mốc tốc độ và đường về bài đang học.
+  - Tốc độ: `lib/tocDo.ts` (một mốc chung, nhớ trên máy), `components/nghe/ChonTocDo.tsx` (dãy mốc, ô nền trượt, phím mũi tên), `NgheFile.tsx` (file âm thanh của khoá học, bài tập kèm dãy mốc). Có ở: Lời thoại, Chép chính tả, Nghe hiểu, bước Hội thoại, nút "Nghe lời thoại" ở trang cả bài và ở bộ câu hỏi nghe. Bài mẫu của Nói (`GhiNgheLai`) không theo mốc này vì màn đó không có dãy mốc.
+  - Giọng máy không đổi tốc độ giữa câu được, nên bấm mốc mới thì đọc lại câu đang đọc ở mốc đó. Ở Chép chính tả, bấm một mốc là nghe ngay câu này ở mốc đó và ô đang gõ vẫn giữ bàn phím; Ctrl+Enter nghe chậm hơn mốc đang chọn một lần, không đổi mốc.
+  - Bỏ câu nhỏ "Đọc bằng giọng có sẵn của máy bạn." ở các màn nghe; máy không có giọng Đức thì vẫn báo.
+  - Nghe hiểu trên điện thoại: bỏ dải ảnh và câu hướng dẫn, tên bài và máy phát thành một khối nằm trọn trên khay câu hỏi (trước đây khay che mất nút phát ở máy thấp).
+  - Đường về: `lib/duongVe.ts`, `components/NutVe.tsx`. Từ trình học và trang cả bài thì màn kế mang `?ve=`; giữa các màn khác thì mang trong trạng thái của lịch sử (`state.tu`, không hiện trên địa chỉ). Màn trước đứng ngay trước trong lịch sử thì nút quay lại lùi một bước, nên nút lùi của điện thoại không đưa ngược lại màn vừa rời.
+  - Làm thêm so với mục 5.2: trang của bước Ngữ pháp nằm trên địa chỉ (`&t=2`) nên về đúng trang; phiên học mở từ chủ đề của bài thì xong phiên nút chính là "Về bài đang học"; trang cả bài mở từ một bước thì về đúng bước; `ShellL` không lên đầu trang khi lùi (trình duyệt trả lại chỗ đang cuộn), và luôn lên đầu trang khi vào từ trình học hay phiên học.
+  - Để dành cho 27i: ba cách luyện của một bài nghe (Lời thoại, Chép chính tả, Câu hỏi) đang nối với nhau bằng link chữ ở đầu mỗi màn; nên thành một hàng tab chung.
 - [ ] 27f
 - [ ] 27g
 - [ ] 27h

@@ -6,9 +6,11 @@ import { AudioButton } from '../components/AudioButton';
 import { GiaiThich } from '../components/GiaiThich';
 import { NutPhatAm } from '../components/ai/ChamPhatAm';
 import { CauBamDuoc } from '../components/CauBamDuoc';
+import { NutVe } from '../components/NutVe';
 import { Sheet } from '../components/Shell';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
 import { api } from '../lib/api';
+import { useTuDau } from '../lib/duongVe';
 import { nghiaChinh } from '../lib/luyen';
 import { docMoRong, KhoiMoRong, NguonPhienAm, PhienAm } from '../components/MoRongThe';
 import { coTabAi } from '../lib/ai';
@@ -70,6 +72,9 @@ function WordSheet({ id }: { id: string }) {
     // Thẻ tự viết (G5 tuần 1) chưa dùng AI
     const tabs = (coTabAi(toi?.ai) || tab === 'ai') && word?.own !== true ? [...TABS, TAB_AI] : TABS;
     const [dangSua, setDangSua] = useState(false);
+    // Sang từ trước, từ sau thì nút quay lại vẫn về màn đã mở thẻ (danh sách đang lọc, bài đang học)
+    const { duong: tuDau } = useTuDau();
+    const tiepVe = tuDau ? { tu: tuDau, qua: true } : undefined;
 
     if (loi?.trangThai === 404) {
         return <KhongThay title={t('theTu.khongCo')} message={t('theTu.khongCoMoTa')} back={{ to: '/chu-de', label: t('chung.veDanhSachChuDe') }} />;
@@ -187,17 +192,7 @@ function WordSheet({ id }: { id: string }) {
     return (
         <div className="mx-auto max-w-[720px]">
             <nav aria-label={t('chung.viTri')} className="px-5 pt-4 pb-2 md:px-0 md:pt-0">
-                {word.topic ? (
-                    <Link to={`/chu-de/${word.topic.slug}`} className="inline-flex min-h-11 items-center gap-1 text-label font-semibold text-ink-2 hover:text-ink">
-                        <ChevronLeft size={18} aria-hidden="true" />
-                        {word.topic.name}
-                    </Link>
-                ) : (
-                    <Link to="/tra-tu" className="inline-flex min-h-11 items-center gap-1 text-label font-semibold text-ink-2 hover:text-ink">
-                        <ChevronLeft size={18} aria-hidden="true" />
-                        {t('khung.traTu')}
-                    </Link>
-                )}
+                {word.topic ? <NutVe macDinh={`/chu-de/${word.topic.slug}`} nhan={word.topic.name} /> : <NutVe macDinh="/tra-tu" nhan={t('khung.traTu')} />}
             </nav>
 
             <Sheet>
@@ -287,7 +282,7 @@ function WordSheet({ id }: { id: string }) {
             {nav && (
                 <nav aria-label={t('theTu.tuKhac')} className="flex items-center justify-between gap-3 px-5 py-4 md:px-0">
                     {nav.prev ? (
-                        <Link to={`/tu/${nav.prev.id}`} aria-label={t('theTu.tuTruoc', { tu: nav.prev.front })} className="inline-flex min-h-11 min-w-0 items-center gap-1 font-semibold hover:underline">
+                        <Link to={`/tu/${nav.prev.id}`} state={tiepVe} aria-label={t('theTu.tuTruoc', { tu: nav.prev.front })} className="inline-flex min-h-11 min-w-0 items-center gap-1 font-semibold hover:underline">
                             <ChevronLeft size={18} aria-hidden="true" className="shrink-0" />
                             <span lang="de" className="truncate">
                                 {nav.prev.front}
@@ -298,7 +293,7 @@ function WordSheet({ id }: { id: string }) {
                     )}
                     <span className="shrink-0 text-label text-ink-2 tabular-nums">{t('chuDe.trangTrenTong', { trang: nav.index, tong: nav.total })}</span>
                     {nav.next ? (
-                        <Link to={`/tu/${nav.next.id}`} aria-label={t('theTu.tuSau', { tu: nav.next.front })} className="inline-flex min-h-11 min-w-0 items-center gap-1 font-semibold hover:underline">
+                        <Link to={`/tu/${nav.next.id}`} state={tiepVe} aria-label={t('theTu.tuSau', { tu: nav.next.front })} className="inline-flex min-h-11 min-w-0 items-center gap-1 font-semibold hover:underline">
                             <span lang="de" className="truncate">
                                 {nav.next.front}
                             </span>

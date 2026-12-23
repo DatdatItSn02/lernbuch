@@ -15,14 +15,14 @@ type Langs = Record<NgonNguNghia, boolean>;
 const THU: NgonNguNghia[] = ['vi', 'en', 'zh'];
 
 /** Phần lớn (tiêu đề h2) của bài, để làm mục lục. */
-export type Phan = { id: string; chu: string };
+export type Phan = { id: string; chu: string; /** Tiêu đề chưa dịch, còn tiếng Việt trong giao diện tiếng khác. */ lang?: 'vi' };
 
 export function cacPhan(khoi: Khoi[]): Phan[] {
     const ds: Phan[] = [];
     for (const k of khoi) {
         if (k.t === 'h2') {
             const chu = tieuDePhan(k.x);
-            ds.push({ id: maPhan(chu, ds.length), chu });
+            ds.push({ id: maPhan(chu, ds.length), chu, ...(k.vi ? { lang: 'vi' as const } : {}) });
         }
     }
     return ds;

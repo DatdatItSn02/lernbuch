@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { mayGiongMay, MOC_AO, type CauDoc } from './mayGiongMay';
 import { cauDangPhat } from './nghe';
+import type { TocDo } from './tocDo';
 import type { MayPhat, TrangThaiPhat } from './youtube';
 
 /** Câu có mốc thời gian (file, YouTube) hoặc mốc ảo (giọng máy). */
@@ -17,7 +18,7 @@ const NHIP_MS = 100;
  * Vị trí đang đọc. Giọng máy: gọi onDoc(i, null) lúc bắt đầu câu, onDoc(i, k) khi trình duyệt báo tới ký tự k (Chrome máy tính,
  * Safari); không báo thì ước tính theo độ dài. File, YouTube: chia đều khoảng thời gian của câu.
  */
-export function useDoc({ cau, may, dangPhat, cham }: { cau: readonly CauCoMoc[]; may: RefObject<MayPhat | null>; dangPhat: boolean; cham: boolean }) {
+export function useDoc({ cau, may, dangPhat, tocDo }: { cau: readonly CauCoMoc[]; may: RefObject<MayPhat | null>; dangPhat: boolean; tocDo: TocDo }) {
     const [nay, setNay] = useState<ViTriDoc>({ i: 0, kyTu: 0 });
     const moc = useRef<{ i: number; luc: number; coChu: boolean } | null>(null);
 
@@ -29,11 +30,10 @@ export function useDoc({ cau, may, dangPhat, cham }: { cau: readonly CauCoMoc[];
 
     useEffect(() => {
         if (!dangPhat) return;
-        const nhip = cham ? 0.75 : 1;
         const h = setInterval(() => {
             const m = moc.current;
             if (m) {
-                if (!m.coChu) setNay({ i: m.i, kyTu: Math.min(cau[m.i]?.text.length ?? 0, Math.floor(((Date.now() - m.luc) * nhip) / MS_MOI_KY_TU)) });
+                if (!m.coChu) setNay({ i: m.i, kyTu: Math.min(cau[m.i]?.text.length ?? 0, Math.floor(((Date.now() - m.luc) * tocDo) / MS_MOI_KY_TU)) });
                 return;
             }
             const ms = may.current?.viTriMs();
@@ -45,23 +45,29 @@ export function useDoc({ cau, may, dangPhat, cham }: { cau: readonly CauCoMoc[];
             setNay({ i, kyTu: Math.floor(Math.max(0, Math.min(1, (ms - c.start_ms) / Math.max(1, het - c.start_ms))) * c.text.length) });
         }, NHIP_MS);
         return () => clearInterval(h);
-    }, [dangPhat, cham, cau, may]);
+    }, [dangPhat, tocDo, cau, may]);
 
     return { nay, onDoc };
 }
 
+/** Đưa mốc đang chọn vào máy phát: lúc đổi mốc, lúc máy sẵn sàng, và mỗi lần bắt đầu phát (YouTube phát bằng nút của nó). */
+export function useMocVaoMay(may: RefObject<MayPhat | null>, trangThai: TrangThaiPhat | null, tocDo: TocDo) {
+    useEffect(() => {
+        if (trangThai !== 'dang-tai' && trangThai !== 'loi') may.current?.datTocDo(tocDo);
+    }, [may, trangThai, tocDo]);
+}
+
 /** Máy đọc lời thoại bằng giọng có sẵn của máy, điều khiển theo câu: hội thoại khoá học, nghe hiểu của bài giọng máy. */
-export function useGiongMay(lines: readonly CauDoc[]) {
+export function useGiongMay(lines: readonly CauDoc[], tocDo: TocDo = 1) {
     const may = useRef<MayPhat | null>(null);
     const [trangThai, setTrangThai] = useState<TrangThaiPhat>('san-sang');
-    const [cham, setCham] = useState(false);
     const [daPhat, setDaPhat] = useState(false);
     // Dựng lại máy chỉ khi lời thoại đổi thật (mảng mới cùng nội dung sau mỗi lần cha vẽ lại thì giữ máy, không ngắt giọng)
     const khoa = JSON.stringify(lines.map((c) => [c.speaker ?? '', c.text]));
     const [cau, setCau] = useState(() => coMocAo(khoa));
     const khoaCu = useRef(khoa);
     const dangPhat = trangThai === 'dang-phat';
-    const { nay, onDoc } = useDoc({ cau, may, dangPhat, cham });
+    const { nay, onDoc } = useDoc({ cau, may, dangPhat, tocDo });
 
     useEffect(() => {
         const ds = coMocAo(khoa);
@@ -77,10 +83,12 @@ export function useGiongMay(lines: readonly CauDoc[]) {
         };
     }, [khoa, onDoc]);
 
+    // Sau hiệu ứng dựng máy ở trên: máy mới cũng nhận mốc đang chọn
+    useEffect(() => may.current?.datTocDo(tocDo), [tocDo, khoa]);
+
     const phatTu = (i: number) => {
         if (!cau[i]) return;
         setDaPhat(true);
-        may.current?.datTocDo(cham ? 0.75 : 1);
         may.current?.phat(i * MOC_AO, null);
     };
     return {
@@ -88,7 +96,6 @@ export function useGiongMay(lines: readonly CauDoc[]) {
         cau,
         trangThai,
         dangPhat,
-        cham,
         nay,
         phatTu,
         phatDung: () => {
@@ -98,10 +105,6 @@ export function useGiongMay(lines: readonly CauDoc[]) {
         },
         dung: () => {
             if (dangPhat) may.current?.dung();
-        },
-        doiCham: () => {
-            setCham(!cham);
-            may.current?.datTocDo(cham ? 1 : 0.75);
         },
     };
 }

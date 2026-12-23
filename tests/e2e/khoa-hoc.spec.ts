@@ -102,5 +102,15 @@ test('bài ngữ pháp của khoá học: tên bài, mục lục có số, bản
     await expect(page.locator('[data-ghi-chu="meo"]')).toContainText('Laut lesen.');
     await expect(page.getByRole('region', { name: /^Luyện bài này · \d+ câu$/ }).getByRole('link', { name: 'Làm bài tập' })).toBeVisible();
     await kiem(page, info, 'bai-ngu-phap');
+
+    // Đợt 27e: mở bài này từ trang 2 của bước Ngữ pháp, nút quay lại về đúng trang đó
+    const h1 = page.getByRole('heading', { level: 1 });
+    await page.goto('/app/khoa-hoc/K01/S01/hoc?b=4&t=2');
+    await expect(h1).toContainText('Das Verb');
+    await page.getByRole('link', { name: 'Mở bài ngữ pháp' }).click();
+    await expect(h1).toHaveText('Guten Tag!');
+    await page.getByRole('link', { name: 'Về bài đang học' }).click();
+    await expect(page).toHaveURL(/\/app\/khoa-hoc\/K01\/S01\/hoc\?b=4&t=2$/);
+    await expect(h1).toContainText('Das Verb');
     expect(loi).toEqual([]);
 });

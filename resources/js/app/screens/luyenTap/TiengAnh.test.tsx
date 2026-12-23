@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto';
-import { fireEvent, screen } from '@testing-library/react';
+import { fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { giaApi } from '../../../test/fakeApi';
 import { BAI_GIONG, CAU_LB3, DS_BAI_TAP, nhanKetQua } from '../../../test/luyenTapGia';
@@ -47,6 +47,14 @@ describe('bài ngữ pháp: bản dịch máy và phần còn tiếng Việt (G3
         expect(screen.getByRole('heading', { level: 2, name: 'Examples' }).hasAttribute('lang')).toBe(false);
         expect(document.querySelector('article')?.hasAttribute('lang')).toBe(false);
         expect(document.querySelectorAll('article [lang="vi"]').length).toBeGreaterThan(0);
+    });
+
+    it('đợt 27e: mục của mục lục có tiêu đề chưa dịch thì gắn lang="vi", mục đã dịch thì không', async () => {
+        tiengAnh();
+        mo({ ...banDich(), blocks: banDich().blocks.map((k) => (k.t === 'h2' && k.x !== 'Examples' ? { ...k, vi: true } : k)) });
+        const muc = within(await screen.findByRole('navigation', { name: 'Contents' })).getAllByRole('link');
+        expect(muc.length).toBeGreaterThan(1);
+        for (const a of muc) expect(a.getAttribute('lang')).toBe(/Examples/.test(a.textContent ?? '') ? null : 'vi');
     });
 
     it('bấm xem bản gốc: tải ?goc=1, thân bài lang="vi", dòng đổi thành "đang xem bản gốc"; bấm xem bản dịch thì về', async () => {

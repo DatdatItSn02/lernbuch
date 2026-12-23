@@ -11,6 +11,7 @@ import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, use
 import { Link, useNavigate } from 'react-router';
 import { AudioButton } from '../../components/AudioButton';
 import { DocLoiThoai } from '../../components/nghe/DocLoiThoai';
+import { NgheFile } from '../../components/nghe/NgheFile';
 import { Kbd } from '../../components/Kbd';
 import { chamCau, deTron, laTracNghiem, tachDe, type Diem, type LoaiCau } from '../../lib/baiTap';
 import { tron } from '../../lib/luyen';
@@ -770,7 +771,7 @@ export function ChayBai({
             )}
             {muc?.c.amThanh ? (
                 <div className="mx-auto w-full max-w-[640px] px-4 pt-4" data-am-thanh-bo>
-                    <audio controls preload="none" src={muc.c.amThanh} aria-label={t('lamBai.ngheBaiNghe')} className="w-full" />
+                    <NgheFile src={muc.c.amThanh} nhan={t('lamBai.ngheBaiNghe')} />
                 </div>
             ) : (
                 muc?.c.docLoiThoai && (

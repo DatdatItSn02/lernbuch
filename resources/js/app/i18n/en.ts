@@ -452,6 +452,9 @@ export const en: TuDien = {
         ngheLoiThoai: 'Play the dialogue',
         dungDoc: 'Stop',
         khongCoGiong: 'This device has no German voice. Try Edge or Safari, or add a German voice in your device settings.',
+        // Giao diện L, đợt 27e: năm mốc tốc độ
+        tocDo: 'Speed',
+        phimTocDo: 'Slow down to 0.75×, press again to go back',
     },
     khung: {
         beta: 'Beta',
@@ -486,6 +489,8 @@ export const en: TuDien = {
         dichMay: 'Machine translation, not yet reviewed.',
         // Đợt 27
         dong: 'Close',
+        // Giao diện L, đợt 27e
+        veBaiDangHoc: 'Back to my lesson',
     },
     noiDung: {
         chuDe: 'Topics',

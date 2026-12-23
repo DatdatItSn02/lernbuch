@@ -53,6 +53,7 @@ describe('Lời thoại', () => {
     const ds = () => within(screen.getByRole('list', { name: 'Các câu của bài' }));
     const dangChon = () => ds().getAllByRole('listitem').findIndex((li) => li.getAttribute('aria-current') === 'true');
     const phim = (key: string, target: Element = document.body) => fireEvent.keyDown(target, { key });
+    const moc = () => screen.getAllByRole('radio').find((x) => x.getAttribute('aria-checked') === 'true')?.textContent;
     const bao = (audio: HTMLAudioElement, su: string) => act(() => void audio.dispatchEvent(new Event(su)));
 
     it('đủ câu, câu 1 đang chọn, chưa tự phát; bấm câu 2 thì phát từ mốc câu 2 tới hết, câu 2 được chọn; link sang chép chính tả', async () => {
@@ -140,7 +141,7 @@ describe('Lời thoại', () => {
         await waitFor(() => expect((screen.getByRole('button', { name: 'Phát' }) as HTMLButtonElement).disabled).toBe(false));
         phim('s');
         expect(audio.playbackRate).toBe(0.75);
-        expect(screen.getByRole('button', { name: 'Chậm (0,75×)' }).getAttribute('aria-pressed')).toBe('true');
+        expect(moc()).toBe('0,75×');
         phim('S');
         expect(audio.playbackRate).toBe(1);
 
@@ -155,6 +156,44 @@ describe('Lời thoại', () => {
         expect(play).not.toHaveBeenCalled();
         o.remove();
         expect(screen.getByText('Phím tắt')).toBeTruthy();
+    });
+
+    it('đợt 27e: năm mốc tốc độ, bấm mốc nào file chạy mốc đó; phím S qua lại giữa 0,75 và mốc đang chọn; ← → trong dãy chỉ đổi mốc', async () => {
+        const { audio, unmount } = await mo();
+        await waitFor(() => expect((screen.getByRole('button', { name: 'Phát' }) as HTMLButtonElement).disabled).toBe(false));
+        const day = screen.getByRole('radiogroup', { name: 'Tốc độ' });
+        expect(within(day).getAllByRole('radio').map((x) => x.textContent)).toEqual(['0,5×', '0,75×', '1×', '1,25×', '1,5×']);
+        expect(moc()).toBe('1×');
+        fireEvent.click(screen.getByRole('radio', { name: '1,25×' }));
+        expect(audio.playbackRate).toBe(1.25);
+        expect(audio.defaultPlaybackRate).toBe(1.25);
+        phim('s');
+        expect(audio.playbackRate).toBe(0.75);
+        phim('s');
+        expect(audio.playbackRate).toBe(1.25);
+
+        phim('ArrowRight', screen.getByRole('radio', { name: '1,25×' }));
+        expect(audio.playbackRate).toBe(1.5);
+        expect(document.activeElement).toBe(screen.getByRole('radio', { name: '1,5×' }));
+        expect(dangChon()).toBe(0);
+        expect(play).not.toHaveBeenCalled();
+        unmount();
+
+        // Mở bài khác: mốc vẫn như vừa chọn, máy phát nhận ngay
+        const lai = await mo();
+        expect(moc()).toBe('1,5×');
+        await waitFor(() => expect(lai.audio.playbackRate).toBe(1.5));
+    });
+
+    it('đợt 27e: mở từ một bài của lộ trình thì nút trên ảnh ghi Về bài đang học, sang chép chính tả vẫn giữ đường về', async () => {
+        giaNoiDung({ 'GET /api/v1/nghe/5': tuyenBai() });
+        const ve = encodeURIComponent('/khoa-hoc/K05/S02/hoc?b=3');
+        const r = renderApp(`/nghe/5/loi-thoai?ve=${ve}`);
+        expect((await screen.findByRole('link', { name: 'Về bài đang học' })).getAttribute('href')).toBe('/khoa-hoc/K05/S02/hoc?b=3');
+        expect(screen.getByRole('link', { name: 'Chép chính tả bài này' }).getAttribute('href')).toBe(`/nghe/5?ve=${ve}`);
+        r.unmount();
+        renderApp('/nghe/5/loi-thoai?ve=https://evil.example');
+        expect((await screen.findByRole('link', { name: 'Về danh sách bài nghe' })).getAttribute('href')).toBe('/nghe');
     });
 
     it('bài không mốc: chỉ có chữ, câu báo, không nút, phím không ăn', async () => {
@@ -202,7 +241,6 @@ describe('Lời thoại', () => {
             segments: CAU.map((c, i) => ({ ...c, start_ms: i * 10000, end_ms: i * 10000 + 9999 })),
         });
         expect(audio).toBeNull();
-        expect(screen.getByText('Đọc bằng giọng có sẵn của máy bạn.')).toBeTruthy();
         await waitFor(() => expect((screen.getByRole('button', { name: 'Nghe từ câu 2' }) as HTMLButtonElement).disabled).toBe(false));
         fireEvent.click(screen.getByRole('button', { name: 'Nghe từ câu 2' }));
         await act(() => new Promise((r) => setTimeout(r, 0)));

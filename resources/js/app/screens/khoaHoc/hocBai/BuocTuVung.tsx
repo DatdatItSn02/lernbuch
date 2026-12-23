@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { AudioButton } from '../../../components/AudioButton';
 import { DangTai } from '../../../components/TaiNoiDung';
 import { ChuMd, VanBanMd } from '../../../components/VanBanMd';
+import { kemVe } from '../../../lib/duongVe';
 import { chuDoc, maoTu, type TuCuaBai } from '../../../lib/hocBai';
 import type { TheCuaBai } from '../../../lib/khoaHoc';
 import { useApi } from '../../../lib/useApi';
@@ -12,7 +13,12 @@ import { BuocTheTu } from './BuocTheTu';
 
 const MAU_MAO = { der: 'text-der', die: 'text-die', das: 'text-das' } as const;
 
-type Chung = { body: string; topic?: { slug: string; name: string } };
+type Chung = {
+    body: string;
+    topic?: { slug: string; name: string };
+    /** Đường của bước này, để nút quay lại của trang chủ đề về đúng đây. */
+    ve: string;
+};
 
 /**
  * Bước từ vựng. Lộ trình học đợt 3b: khối có chủ đề thì dùng thẻ thật của bài (chấm thẻ chưa học vào hàng ôn);
@@ -26,6 +32,7 @@ export function BuocTuVung({
     phan,
     daCham,
     onCham,
+    ve,
 }: Chung & {
     tuVung: { tu: TuCuaBai[] };
     chuong: string;
@@ -33,8 +40,8 @@ export function BuocTuVung({
     daCham: ReadonlySet<number>;
     onCham: (id: number) => void;
 }) {
-    if (!topic) return <TheTuBang tu={tuVung.tu} body={body} />;
-    return <TheTheoChuDe tu={tuVung.tu} body={body} topic={topic} chuong={chuong} phan={phan} daCham={daCham} onCham={onCham} />;
+    if (!topic) return <TheTuBang tu={tuVung.tu} body={body} ve={ve} />;
+    return <TheTheoChuDe tu={tuVung.tu} body={body} topic={topic} chuong={chuong} phan={phan} daCham={daCham} onCham={onCham} ve={ve} />;
 }
 
 function TheTheoChuDe({
@@ -53,7 +60,7 @@ function TheTheoChuDe({
 }
 
 /** Chế độ bảng (đợt 2): thẻ lật từng từ của bảng, "Chưa nhớ" đưa thẻ về cuối hàng, "Nhớ rồi" tăng đếm (chỉ trên màn). */
-function TheTuBang({ tu, body, topic }: Chung & { tu: TuCuaBai[] }) {
+function TheTuBang({ tu, body, topic, ve }: Chung & { tu: TuCuaBai[] }) {
     return (
         <HangThe
             ds={tu}
@@ -74,6 +81,7 @@ function TheTuBang({ tu, body, topic }: Chung & { tu: TuCuaBai[] }) {
             nghe={(x) => <AudioButton text={chuDoc(x.de)} />}
             body={body}
             topic={topic}
+            ve={ve}
         />
     );
 }
@@ -93,6 +101,7 @@ export function HangThe<T>({
     hetThem,
     body,
     topic,
+    ve,
 }: Chung & {
     ds: T[];
     khoa: (x: T, i: number) => number;
@@ -181,7 +190,8 @@ export function HangThe<T>({
             </details>
             {topic && (
                 <Link
-                    to={`/chu-de/${encodeURIComponent(topic.slug)}`}
+                    to={kemVe(`/chu-de/${encodeURIComponent(topic.slug)}`, ve)}
+                    state={{ tu: ve }}
                     className="inline-flex min-h-11 items-center font-semibold underline underline-offset-2"
                 >
                     {t('khoaHoc.hocTuCuaBai')}

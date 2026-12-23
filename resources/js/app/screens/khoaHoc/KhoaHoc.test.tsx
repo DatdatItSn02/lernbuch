@@ -438,8 +438,17 @@ describe('Một phần', () => {
         expect(u.pathname).toBe('/bai-tap/lam');
         expect(Object.fromEntries(u.searchParams)).toEqual({ bo: 'lw-k01-s01-b02', 'thu-tu': '1', n: '60', ve: '/khoa-hoc/K01/S01' });
         expect(new URL(screen.getByRole('link', { name: 'Câu 61–73' }).getAttribute('href') ?? '', 'http://x').searchParams.get('tu')).toBe('60');
-        expect(screen.getByRole('link', { name: 'Mở bài ngữ pháp' }).getAttribute('href')).toBe('/ngu-phap/lw-k01a-grammatik');
+        expect(screen.getByRole('link', { name: 'Mở bài ngữ pháp' }).getAttribute('href')).toBe('/ngu-phap/lw-k01a-grammatik?ve=%2Fkhoa-hoc%2FK01%2FS01');
+        expect(screen.getByRole('link', { name: 'Về chương K01' }).getAttribute('href')).toBe('/khoa-hoc/K01');
         expect(screen.getByRole('link', { name: 'Phần sau' }).getAttribute('href')).toBe('/khoa-hoc/K01/S02');
+    });
+
+    it('đợt 27e: mở từ một bước của trình học: nút quay lại và nút Học từng bước về đúng bước đó', async () => {
+        mo({ 'GET /api/v1/khoa-hoc/K01/S01': () => ({ json: phan() }) });
+        const buoc = '/khoa-hoc/K01/S01/hoc?b=4&t=2';
+        renderAppCoTaiKhoan(`/khoa-hoc/K01/S01?ve=${encodeURIComponent(buoc)}`);
+        expect((await screen.findByRole('link', { name: 'Về bài đang học' })).getAttribute('href')).toBe(buoc);
+        expect(screen.getByRole('link', { name: 'Học từng bước' }).getAttribute('href')).toBe(buoc);
     });
 
     it('bấm Xong gửi PUT đúng thân và đổi trạng thái; lỗi thì giữ nguyên', async () => {
@@ -483,7 +492,7 @@ describe('Một phần', () => {
         expect(await screen.findByRole('heading', { level: 1 })).toBeTruthy();
         expect(screen.getByLabelText('Nghe đoạn này').getAttribute('src')).toBe('/audio/nghe/lernweb/K01.S01.B04.wav');
         expect(screen.getAllByLabelText('Nghe đoạn này')).toHaveLength(1);
-        expect(screen.getByRole('link', { name: 'Luyện chép chính tả bài này' }).getAttribute('href')).toBe('/nghe/31');
+        expect(screen.getByRole('link', { name: 'Luyện chép chính tả bài này' }).getAttribute('href')).toBe('/nghe/31?ve=%2Fkhoa-hoc%2FK01%2FS01');
     });
 
     it('đợt 7b: khối có bài nghe giọng máy: nút nghe lời thoại, không có audio, vẫn có link chép chính tả', async () => {
@@ -496,7 +505,7 @@ describe('Một phần', () => {
         expect(await screen.findByRole('heading', { level: 1 })).toBeTruthy();
         expect(screen.getByRole('button', { name: 'Nghe lời thoại' })).toBeTruthy();
         expect(screen.queryByLabelText('Nghe đoạn này')).toBeNull();
-        expect(screen.getByRole('link', { name: 'Luyện chép chính tả bài này' }).getAttribute('href')).toBe('/nghe/31');
+        expect(screen.getByRole('link', { name: 'Luyện chép chính tả bài này' }).getAttribute('href')).toBe('/nghe/31?ve=%2Fkhoa-hoc%2FK01%2FS01');
     });
 });
 

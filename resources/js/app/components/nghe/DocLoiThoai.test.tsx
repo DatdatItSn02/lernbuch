@@ -19,9 +19,6 @@ describe("DocLoiThoai", () => {
             { lang: "de-DE", name: "Markus" },
         ]);
         render(<DocLoiThoai lines={DONG} />);
-        expect(
-            screen.getByText("Đọc bằng giọng có sẵn của máy bạn."),
-        ).toBeTruthy();
         fireEvent.click(screen.getByRole("button", { name: "Nghe lời thoại" }));
         await nghi();
         expect(
@@ -44,6 +41,32 @@ describe("DocLoiThoai", () => {
                 .getByRole("button", { name: "Nghe lời thoại" })
                 .getAttribute("aria-pressed"),
         ).toBe("false");
+    });
+
+    it("đợt 27e: đang nghe mà đổi mốc thì đọc lại câu đó ở tốc độ mới; nút nghe khác trên màn dùng cùng mốc", async () => {
+        const s = fakeSpeech();
+        render(
+            <>
+                <DocLoiThoai lines={DONG} />
+                <DocLoiThoai lines={DONG} label="Nghe đoạn 2" />
+            </>,
+        );
+        fireEvent.click(screen.getByRole("button", { name: "Nghe lời thoại" }));
+        await nghi();
+        await act(async () =>
+            fireEvent.click(screen.getAllByRole("radio", { name: "0,75×" })[0]),
+        );
+        await nghi();
+        expect(s.spoken.map((u) => u.text)).toEqual(["Hallo!", "Hallo!"]);
+        expect(s.spoken[1].rate).toBeLessThan(s.spoken[0].rate);
+        expect(
+            screen
+                .getAllByRole("radio", { name: "0,75×" })
+                .map((x) => x.getAttribute("aria-checked")),
+        ).toEqual(["true", "true"]);
+        fireEvent.click(screen.getByRole("button", { name: "Nghe đoạn 2" }));
+        await nghi();
+        expect(s.spoken.at(-1)?.rate).toBe(s.spoken[1].rate);
     });
 
     it("bấm Dừng thì ngắt giọng", async () => {

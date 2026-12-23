@@ -140,7 +140,7 @@ describe("Trình học: khung", () => {
             screen
                 .getByRole("link", { name: "Xem cả bài trên một trang" })
                 .getAttribute("href"),
-        ).toBe("/khoa-hoc/K01/S01");
+        ).toBe("/khoa-hoc/K01/S01?ve=%2Fkhoa-hoc%2FK01%2FS01%2Fhoc%3Fb%3D3");
         expect(
             screen
                 .getByRole("link", { name: "Thoát bài, về trang chương" })
@@ -283,7 +283,7 @@ describe("Trình học: từ vựng", () => {
             screen
                 .getByRole("link", { name: "Học từ của bài" })
                 .getAttribute("href"),
-        ).toBe("/chu-de/k01-wortschatz");
+        ).toBe("/chu-de/k01-wortschatz?ve=%2Fkhoa-hoc%2FK01%2FS01%2Fhoc%3Fb%3D2");
     });
 
     it("khối từ vựng không có bảng: hiện markdown như bước thường", async () => {
@@ -325,7 +325,7 @@ describe("Trình học: hội thoại", () => {
             screen
                 .getByRole("link", { name: "Luyện chép chính tả bài này" })
                 .getAttribute("href"),
-        ).toBe("/nghe/7");
+        ).toBe("/nghe/7?ve=%2Fkhoa-hoc%2FK01%2FS01%2Fhoc%3Fb%3D3");
     });
 });
 
@@ -353,7 +353,21 @@ describe("Trình học: ngữ pháp", () => {
         expect(
             screen.getByRole("button", { name: "Tiếp: Bài tập" }),
         ).toBeTruthy();
-        expect(duong()).toBe("/khoa-hoc/K01/S01/hoc?b=4");
+        // Đợt 27e: trang đang xem nằm trên địa chỉ, đi xem bài khác rồi về vẫn đúng trang này
+        expect(duong()).toBe("/khoa-hoc/K01/S01/hoc?b=4&t=3");
+    });
+
+    it("đợt 27e: mở thẳng một trang bằng ?t=; số trang sai thì về trang đầu", async () => {
+        mo(phan());
+        const { unmount } = renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=4&t=2");
+        expect((await h1()).textContent).toBe("2du");
+        expect(screen.getByText("Trang 2 trên 3")).toBeTruthy();
+        unmount();
+        for (const t of ["4", "0", "xong", "-1"]) {
+            const r = renderAppCoTaiKhoan(`/khoa-hoc/K01/S01/hoc?b=4&t=${t}`);
+            expect(await screen.findByText("Trang 1 trên 3")).toBeTruthy();
+            r.unmount();
+        }
     });
 });
 

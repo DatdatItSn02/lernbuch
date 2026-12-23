@@ -4,7 +4,9 @@ import { useEffect, useMemo, useRef, useState, type ReactNode, type Ref, type Re
 import { Link } from 'react-router';
 import { TuDuc } from '../../components/Article';
 import { ChoGui } from '../../components/ChoGui';
+import { useNoiVe } from '../../components/NutVe';
 import { duongVe, idBo } from '../../lib/boThe';
+import { baiDangHoc, useTuDau } from '../../lib/duongVe';
 import { LevelIcon } from '../../components/LevelIcon';
 import { nghe as ngheChu } from '../../lib/amThanh';
 import { api } from '../../lib/api';
@@ -260,7 +262,10 @@ export function Summary(props: {
     const newLimit = settings.newPerSession === 'all' ? Infinity : settings.newPerSession;
     const more = conLai !== null && conLai.review + conLai.new > 0;
     const xong = conLai !== null && !more;
-    const back = chuDe ? { to: duongVe(chuDe), label: t(idBo(chuDe) !== null ? 'boThe.veBo' : 'chuDe.veChuDe') } : { to: '/hom-nay', label: t('chung.veHomNay') };
+    const noiVe = useNoiVe(duongVe(chuDe), t(chuDe === null ? 'chung.veHomNay' : idBo(chuDe) !== null ? 'boThe.veBo' : 'chuDe.veChuDe'));
+    // Đợt 27e: phiên mở từ một bài của lộ trình (thẳng, hay qua trang chủ đề) thì việc chính là về học tiếp bài đó
+    const { duong: tuDau } = useTuDau();
+    const bai = baiDangHoc(tuDau);
     const [tenNgan, phuTen] = tenChuDe ? tachTen(tenChuDe, '—') : ['', null];
     const langTen = phuTen ? 'de' : undefined;
     const huyHieu = HIEN_HUY_HIEU ? (homNay?.badges_today ?? []) : [];
@@ -300,7 +305,12 @@ export function Summary(props: {
 
                 {xong && !ke && <p className="mt-6 font-semibold">{t('hoc.hetChoNay')}</p>}
                 <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-                    {ke ? (
+                    {bai && (
+                        <Link to={bai} onClick={noiVe.tuBai ? noiVe.bam : undefined} className={lopChinh}>
+                            {t('chung.veBaiDangHoc')}
+                        </Link>
+                    )}
+                    {ke && !bai ? (
                         <Link to={`/chu-de/${ke.slug}`} className={lopChinh}>
                             {t('xongL.chuDeKe')}
                             <span lang="de" className="text-label font-semibold opacity-80">
@@ -309,15 +319,17 @@ export function Summary(props: {
                         </Link>
                     ) : (
                         more && (
-                            <Link to={duongHoc(chuDe, chiOn, cheDo)} className={lopChinh}>
+                            <Link to={duongHoc(chuDe, chiOn, cheDo)} state={tuDau ? { tu: tuDau, qua: true } : undefined} className={bai ? lopPhu : lopChinh}>
                                 {conLai.new > 0 ? t('chuDe.hocTiep') : t('hoc.onTiep')}
                                 <span className="text-label font-semibold tabular-nums opacity-80">{t('chuDe.onVaMoi', { on: conLai.review, moi: Math.min(conLai.new, newLimit) })}</span>
                             </Link>
                         )
                     )}
-                    <Link to={back.to} className={more || ke ? lopPhu : lopChinh}>
-                        {back.label}
-                    </Link>
+                    {!noiVe.tuBai && (
+                        <Link to={noiVe.to} onClick={noiVe.bam} className={more || ke || bai ? lopPhu : lopChinh}>
+                            {noiVe.nhan}
+                        </Link>
+                    )}
                 </div>
 
                 {stats.grown.length > 0 && (

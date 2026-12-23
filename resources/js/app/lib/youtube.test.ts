@@ -44,7 +44,7 @@ describe('trình phát YouTube qua postMessage', () => {
         may.huy();
     });
 
-    it('phat: seekTo đúng giây rồi playVideo; currentTime qua mốc cuối thì pauseVideo một lần; tốc độ 0,75; trạng thái theo playerState', () => {
+    it('phat: seekTo đúng giây rồi playVideo; currentTime qua mốc cuối thì pauseVideo một lần; đổi mốc tốc độ; trạng thái theo playerState', () => {
         const may = mayYouTube(iframe, (s) => trangThai.push(s));
         may.batDau();
         tinVe(JSON.stringify({ event: 'onReady' }));
@@ -52,10 +52,12 @@ describe('trình phát YouTube qua postMessage', () => {
 
         may.phat(3000, 7000);
         may.datTocDo(0.75);
+        may.datTocDo(1.5);
         expect(daGui().map((t) => [t.func, t.args])).toEqual([
             ['seekTo', [3, true]],
             ['playVideo', []],
             ['setPlaybackRate', [0.75]],
+            ['setPlaybackRate', [1.5]],
         ]);
 
         gui.mockClear();

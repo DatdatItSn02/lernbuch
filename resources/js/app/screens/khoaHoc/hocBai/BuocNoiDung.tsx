@@ -1,4 +1,5 @@
 import { DocLoiThoai } from "../../../components/nghe/DocLoiThoai";
+import { NgheFile } from "../../../components/nghe/NgheFile";
 import { VanBanMd } from "../../../components/VanBanMd";
 import {
     CAU_MOT_LUOT,
@@ -33,17 +34,14 @@ export function BuocNoiDung({
             {khoi.clip && (
                 <div className="space-y-2">
                     {khoi.clip.audio_url ? (
-                        <audio
-                            controls
-                            preload="none"
+                        <NgheFile
                             src={khoi.clip.audio_url}
-                            aria-label={t("khoaHoc.ngheKhoi")}
-                            className="w-full"
+                            nhan={t("khoaHoc.ngheKhoi")}
                         />
                     ) : (
                         <DocLoiThoai lines={khoi.clip.lines ?? []} />
                     )}
-                    <NutLink to={`/nghe/${khoi.clip.id}`}>
+                    <NutLink to={`/nghe/${khoi.clip.id}`} ve={ve}>
                         {t("khoaHoc.chepChinhTa")}
                     </NutLink>
                 </div>
@@ -123,6 +121,7 @@ export function BuocNoiDung({
                     {khoi.lesson && (
                         <NutLink
                             to={`/ngu-phap/${encodeURIComponent(khoi.lesson.slug)}`}
+                            ve={ve}
                         >
                             {t("khoaHoc.moBaiNguPhap")}
                         </NutLink>
@@ -130,6 +129,7 @@ export function BuocNoiDung({
                     {khoi.topic && (
                         <NutLink
                             to={`/chu-de/${encodeURIComponent(khoi.topic.slug)}`}
+                            ve={ve}
                         >
                             {t("khoaHoc.hocTuCuaBai")}
                         </NutLink>

@@ -449,6 +449,9 @@ export const vi = {
         ngheLoiThoai: 'Nghe lời thoại',
         dungDoc: 'Dừng',
         khongCoGiong: 'Máy này chưa có giọng tiếng Đức. Thử Edge, Safari hoặc cài giọng tiếng Đức trong cài đặt của máy.',
+        // Giao diện L, đợt 27e: năm mốc tốc độ
+        tocDo: 'Tốc độ',
+        phimTocDo: 'Chậm 0,75×, bấm lại để về mốc cũ',
     },
     khung: {
         beta: 'Beta',
@@ -483,6 +486,8 @@ export const vi = {
         dichMay: 'Bản dịch máy, chưa duyệt.',
         // Đợt 27
         dong: 'Đóng',
+        // Giao diện L, đợt 27e
+        veBaiDangHoc: 'Về bài đang học',
     },
     noiDung: {
         chuDe: 'Chủ đề',

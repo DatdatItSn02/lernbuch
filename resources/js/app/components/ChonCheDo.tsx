@@ -2,6 +2,7 @@ import { ArrowDownUp, Check, Headphones, Keyboard, Layers, Link2, ListChecks, Sh
 import { Link } from 'react-router';
 import { DauKhoa } from './Goi';
 import { cheDoBatDau } from '../lib/cheDoGanNhat';
+import { useDuongNay } from '../lib/duongVe';
 import { CAC_CHE_DO, XU, type CheDo } from '../lib/hoc';
 import { HIEN_XU } from '../lib/xu';
 import { truyVan } from '../lib/noiDung';
@@ -26,6 +27,7 @@ const HINH: Record<CheDo, LucideIcon> = {
  */
 export function ChonCheDo({ chuDe, nhan, hang = false }: { chuDe?: string; nhan: string; hang?: boolean }) {
     const { toi } = useTaiKhoan();
+    const duongNay = useDuongNay();
     const duong = (m: CheDo) => `/hoc${truyVan({ 'chu-de': chuDe, 'che-do': m === 'flashcard' ? null : m })}`;
     if (hang) {
         const dang = cheDoBatDau(toi);
@@ -36,7 +38,7 @@ export function ChonCheDo({ chuDe, nhan, hang = false }: { chuDe?: string; nhan:
                         const Hinh = HINH[m];
                         return (
                             <li key={m}>
-                                <Link to={duong(m)} aria-current={m === dang ? 'true' : undefined} className={`lb-hang flex min-h-14 items-center gap-3 rounded-md px-2 py-2 ${m === dang ? 'bg-tim-tint' : 'hover:bg-sunken'}`}>
+                                <Link to={duong(m)} state={{ tu: duongNay }} aria-current={m === dang ? 'true' : undefined} className={`lb-hang flex min-h-14 items-center gap-3 rounded-md px-2 py-2 ${m === dang ? 'bg-tim-tint' : 'hover:bg-sunken'}`}>
                                     <span aria-hidden="true" className={`grid size-10 shrink-0 place-items-center rounded-md ${m === dang ? 'bg-tim text-on-tim' : 'bg-sunken'}`}>
                                         <Hinh size={20} />
                                     </span>
@@ -64,6 +66,7 @@ export function ChonCheDo({ chuDe, nhan, hang = false }: { chuDe?: string; nhan:
                     <li key={m}>
                         <Link
                             to={duong(m)}
+                            state={{ tu: duongNay }}
                             className="flex h-full min-h-20 flex-col gap-0.5 rounded-md border border-line bg-sheet px-3 py-2.5 transition-colors duration-200 hover:border-tim hover:bg-tim-tint"
                         >
                             <span className="font-bold">

@@ -1,6 +1,6 @@
 import { ChartNoAxesColumn, CircleUserRound, CloudOff, Dumbbell, Library, MessageCircleQuestion, MessageSquareText, Route, Search, Settings, Star, Sunrise } from 'lucide-react';
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { Link, NavLink, useLocation } from 'react-router';
+import { Link, NavLink, useLocation, useNavigationType } from 'react-router';
 import { ChoGui } from './ChoGui';
 import { LuaChuoi } from './LuaChuoi';
 import { coTabAi } from '../lib/ai';
@@ -114,18 +114,23 @@ function OTaiKhoan({ coAi }: { coAi: boolean }) {
 export function ShellL({ children }: { children: ReactNode }) {
     const { pathname } = useLocation();
     const mainRef = useRef<HTMLElement>(null);
-    const firstPath = useRef(pathname);
+    const kieu = useNavigationType();
+    const duongCu = useRef<string | null>(null);
     const coMang = useCoMang();
     const coAi = coTabAi(useTaiKhoan().toi?.ai);
     const iMuc = viTriMuc(pathname);
 
-    // Chuyển màn hình: lên đầu trang và đặt tiêu điểm vào nội dung mới (lần mở trang đầu thì để nguyên).
+    // Chuyển màn hình: lên đầu trang và đặt tiêu điểm vào nội dung mới (lần mở trang đầu thì để nguyên). Đợt 27e: lùi lại màn
+    // trước thì không lên đầu trang, trình duyệt trả lại đúng chỗ đang xem; từ màn toàn màn hình (trình học, phiên học) sang
+    // thì khung này vừa dựng, vẫn phải lên đầu trang.
     useEffect(() => {
-        if (pathname === firstPath.current) return;
-        firstPath.current = '';
-        window.scrollTo(0, 0);
+        const vuaDung = duongCu.current === null;
+        if (duongCu.current === pathname) return;
+        duongCu.current = pathname;
+        if (vuaDung && kieu !== 'PUSH') return;
+        if (kieu !== 'POP') window.scrollTo(0, 0);
         mainRef.current?.focus({ preventScroll: true });
-    }, [pathname]);
+    }, [pathname, kieu]);
 
     return (
         // overflow-x-clip (không phải hidden: thanh trên đang sticky): màn mới trượt vào và ảnh phủ ngang không làm trang rộng ra

@@ -69,7 +69,7 @@ export function TrinhPhat({ bai, onMay, onTrangThai, onDoc }: Props) {
 
     if (bai.kind === 'tts') {
         // Màn không điều khiển theo câu (nghe hiểu) thì có nút nghe cả bài
-        return bai.timed ? <p className="text-label text-ink-2">{t('nghe.giongMay')}</p> : <DocLoiThoai lines={bai.segments ?? []} />;
+        return bai.timed ? null : <DocLoiThoai lines={bai.segments ?? []} />;
     }
 
     if (bai.kind === 'file') {

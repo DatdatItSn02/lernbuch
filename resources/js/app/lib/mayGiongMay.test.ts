@@ -67,6 +67,38 @@ describe("mayGiongMay", () => {
         expect(s.spoken[1].rate).toBe(0.95);
     });
 
+    it("đợt 27e: năm mốc tốc độ tăng dần; đổi mốc giữa câu thì đọc lại câu đó, vẫn dừng đúng mốc cuối; cùng mốc thì không ngắt", async () => {
+        const { s, may, xong, doc, trangThai } = moi();
+        for (const t of [0.5, 0.75, 1, 1.25, 1.5] as const) {
+            may.datTocDo(t);
+            may.phat(0, 0);
+            await nghi();
+            await xong();
+        }
+        const toc = s.spoken.map((u) => u.rate);
+        expect(toc).toEqual([...toc].sort((a, b) => a - b));
+        expect(new Set(toc).size).toBe(5);
+
+        s.spoken.length = 0;
+        may.datTocDo(1);
+        may.phat(MOC_AO, 3 * MOC_AO - 1);
+        await nghi();
+        may.datTocDo(1);
+        await nghi();
+        expect(s.spoken).toHaveLength(1);
+        may.datTocDo(0.5);
+        await nghi();
+        expect(s.spoken.map((u) => u.rate)).toEqual([0.95, 0.5]);
+        await xong();
+        await xong();
+        expect(doc().map((d) => d[0])).toEqual(["Hi Ana.", "Hi Ana.", "Guten Tag."]);
+        expect(trangThai.at(-1)).toBe("dung");
+        // Đang dừng thì đổi mốc không tự đọc
+        may.datTocDo(1.5);
+        await nghi();
+        expect(s.spoken).toHaveLength(3);
+    });
+
     it("dừng rồi đọc tiếp đúng câu đang dừng; bấm câu khác khi đang đọc thì huỷ lượt cũ", async () => {
         const { s, may, trangThai, xong, doc } = moi();
         may.phat(0, null);

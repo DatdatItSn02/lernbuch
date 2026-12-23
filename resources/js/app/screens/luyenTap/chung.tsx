@@ -1,6 +1,7 @@
 // Phần dùng chung của Ngữ pháp, Bài tập, Động từ: nút dạng liên kết, thanh tiến độ nhỏ, nút lọc cấp, đường quay lại.
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
+import { kemVe } from '../../lib/duongVe';
 import { tenCap } from '../../lib/noiDung';
 import { t } from '../../i18n';
 
@@ -23,9 +24,20 @@ export const LOP_TAB = (on: boolean) =>
 /** Đợt 12: ẩn thanh cuộn, vẫn cuộn ngang được. */
 export const LOP_HANG_TAB = 'flex overflow-x-auto overflow-y-hidden border-b border-line [scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
 
-export function NutLink({ to, chinh = false, children, className = '' }: { to: string; chinh?: boolean; children: ReactNode; className?: string }) {
+type PropsNutLink = {
+    to: string;
+    chinh?: boolean;
+    children: ReactNode;
+    className?: string;
+    /** Đợt 27e: đường của bài đang học, đi theo địa chỉ của màn kế (?ve=) để nút quay lại ở đó về đúng bước này. */
+    ve?: string;
+    /** Đường của màn đang mở, chỉ nằm trong lịch sử (không hiện trên địa chỉ). */
+    tu?: string;
+};
+
+export function NutLink({ to, chinh = false, children, className = '', ve, tu = ve }: PropsNutLink) {
     return (
-        <Link to={to} className={`${chinh ? LOP_NUT_CHINH : LOP_NUT_PHU} ${className}`}>
+        <Link to={kemVe(to, ve)} state={tu ? { tu } : undefined} className={`${chinh ? LOP_NUT_CHINH : LOP_NUT_PHU} ${className}`}>
             {children}
         </Link>
     );
@@ -58,7 +70,4 @@ export function LocCap({ cap, onDoi, them }: { cap: number[]; onDoi: (cap: numbe
     );
 }
 
-/** Đường quay lại lấy từ ?ve=: chỉ nhận đường dẫn trong app ("/…", không phải "//…"). */
-export function duongVe(ve: string | null, macDinh: string): string {
-    return ve && ve.startsWith('/') && !ve.startsWith('//') ? ve : macDinh;
-}
+export { duongVe } from '../../lib/duongVe';

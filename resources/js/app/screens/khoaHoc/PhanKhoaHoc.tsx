@@ -1,11 +1,12 @@
-import { ChevronLeft } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
+import { NutVe } from '../../components/NutVe';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { VanBanMd } from '../../components/VanBanMd';
 import { PenTick } from '../../components/Vo';
 import { CAU_MOT_LUOT, danhDauKhoi, duongLamBo, maCuoi, soChuong, type KetQuaBo, type KhoiKhoaHoc, type PhanChiTiet } from '../../lib/khoaHoc';
+import { useDuongNay, useVe } from '../../lib/duongVe';
 import { tenKhoi, trangThaiTuKiem } from '../../lib/hocBai';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
@@ -13,8 +14,9 @@ import { so, t } from '../../i18n';
 import { LOP_NUT_CHINH, LOP_NUT_PHU, NutLink } from '../luyenTap/chung';
 import { KhongThay } from '../KhongThay';
 import { MA_CHUONG } from './ChuongKhoaHoc';
-import { LE, LINK_VE } from './KhoaHoc';
+import { LE } from './KhoaHoc';
 import { DocLoiThoai } from '../../components/nghe/DocLoiThoai';
+import { NgheFile } from '../../components/nghe/NgheFile';
 
 const LINK = 'inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-2';
 
@@ -32,6 +34,9 @@ function TaiPhan({ chuong, phan }: { chuong: string; phan: string }) {
     const [dangGui, datDangGui] = useState(false);
     const [loiGhi, datLoiGhi] = useState(false);
     const p = duLieu?.data;
+    // Mở từ một bước của trình học (?ve=): nút quay lại và nút Học từng bước về đúng bước đó
+    const ve = useVe();
+    const duongNay = useDuongNay();
     useTitle(p ? p.title_de : t('khoaHoc.tieuDe'));
 
     if (!p || !duLieu) {
@@ -62,10 +67,7 @@ function TaiPhan({ chuong, phan }: { chuong: string; phan: string }) {
     return (
         <Sheet>
             <div className={`${LE} pt-6 pb-4`}>
-                <Link to={`/khoa-hoc/${chuong}`} className={LINK_VE}>
-                    <ChevronLeft size={18} aria-hidden="true" />
-                    {t('khoaHoc.veChuong', { ma: chuong })}
-                </Link>
+                <NutVe macDinh={`/khoa-hoc/${chuong}`} nhan={t('khoaHoc.veChuong', { ma: chuong })} />
                 <h1 lang="de" className="mt-1 text-headline leading-tight font-bold break-words">
                     {p.title_de}
                 </h1>
@@ -78,13 +80,13 @@ function TaiPhan({ chuong, phan }: { chuong: string; phan: string }) {
                 </ul>
                 {p.intro && <VanBanMd chu={p.intro} lang="de" className="mt-4" />}
                 {p.blocks.length > 0 && (
-                    <NutLink chinh to={`${day}/hoc`} className="mt-4">
+                    <NutLink chinh to={ve?.startsWith(`${day}/hoc`) ? ve : `${day}/hoc`} className="mt-4">
                         {t('hocBai.hocTungBuoc')}
                     </NutLink>
                 )}
             </div>
             {p.blocks.map((k) => (
-                <Khoi key={k.code} k={k} xong={xong.has(k.code)} ve={day} khoa={dangGui} kq={duLieu.meta.sets?.[k.code]} onDoi={(d) => void gui(d, maCuoi(k.code))} />
+                <Khoi key={k.code} k={k} xong={xong.has(k.code)} ve={duongNay} khoa={dangGui} kq={duLieu.meta.sets?.[k.code]} onDoi={(d) => void gui(d, maCuoi(k.code))} />
             ))}
             <div className={`border-t border-line ${LE} py-5`}>
                 {loiGhi && (
@@ -174,11 +176,11 @@ function Khoi({
             {k.clip && (
                 <div className="mt-3 space-y-2">
                     {k.clip.audio_url ? (
-                        <audio controls preload="none" src={k.clip.audio_url} aria-label={t('khoaHoc.ngheKhoi')} className="w-full" />
+                        <NgheFile src={k.clip.audio_url} nhan={t('khoaHoc.ngheKhoi')} />
                     ) : (
                         <DocLoiThoai lines={k.clip.lines ?? []} />
                     )}
-                    <NutLink to={`/nghe/${k.clip.id}`}>{t('khoaHoc.chepChinhTa')}</NutLink>
+                    <NutLink to={`/nghe/${k.clip.id}`} ve={ve}>{t('khoaHoc.chepChinhTa')}</NutLink>
                 </div>
             )}
             {k.body &&
@@ -204,8 +206,8 @@ function Khoi({
                             {t('khoaHoc.cauTu', { a: so(CAU_MOT_LUOT + 1), b: so(k.set.items) })}
                         </NutLink>
                     )}
-                    {k.lesson && <NutLink to={`/ngu-phap/${encodeURIComponent(k.lesson.slug)}`}>{t('khoaHoc.moBaiNguPhap')}</NutLink>}
-                    {k.topic && <NutLink to={`/chu-de/${encodeURIComponent(k.topic.slug)}`}>{t('khoaHoc.hocTuCuaBai')}</NutLink>}
+                    {k.lesson && <NutLink to={`/ngu-phap/${encodeURIComponent(k.lesson.slug)}`} ve={ve}>{t('khoaHoc.moBaiNguPhap')}</NutLink>}
+                    {k.topic && <NutLink to={`/chu-de/${encodeURIComponent(k.topic.slug)}`} ve={ve}>{t('khoaHoc.hocTuCuaBai')}</NutLink>}
                 </div>
             )}
         </section>

@@ -12,6 +12,7 @@ import { DangTai, LoiTai } from '../components/TaiNoiDung';
 import { PenTick } from '../components/Vo';
 import { api, LoiApi } from '../lib/api';
 import { duongVe, idBo } from '../lib/boThe';
+import { useTuDau } from '../lib/duongVe';
 import { guiDi } from '../lib/hangCho';
 import { laCheDo, type CheDo, type PhienHoc } from '../lib/hoc';
 import { nghe } from '../lib/amThanh';
@@ -121,10 +122,12 @@ export function Hoc() {
         );
     }, [chuDe, chiOn, cheDo, cacThe, lan, tuTaiNeuDuoc]);
 
+    // Đợt 27e: thoát phiên thì về màn đã mở nó (giữ bộ lọc, đường về bài đang học); không biết thì về chủ đề hay Hôm nay
+    const { duong: tuDau, truoc } = useTuDau();
     const exit = useCallback(() => {
         void guiDi();
-        navigate(duongVe(chuDe));
-    }, [navigate, chuDe]);
+        void (truoc ? navigate(-1) : navigate(tuDau ?? duongVe(chuDe)));
+    }, [navigate, chuDe, tuDau, truoc]);
 
     const thuLai = () => {
         setTai({ trangThai: 'dang-tai' });

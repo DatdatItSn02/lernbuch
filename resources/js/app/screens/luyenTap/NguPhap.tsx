@@ -1,6 +1,6 @@
 // Ngữ pháp theo Lernbuch (viewGrammar, viewDoc): danh sách theo cấp và chương, tìm bài; trang bài có mục lục,
 // nội dung theo khối, nút luyện tập bài này, bài trước và bài sau.
-import { ArrowLeft, ArrowRight, Check, ChevronLeft, PencilLine, Search, Table2, Tally5 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, PencilLine, Search, Table2, Tally5 } from 'lucide-react';
 import { useDeferredValue, useMemo, useState, type MouseEvent, type ReactNode } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { DauKhoa } from '../../components/Goi';
@@ -15,9 +15,11 @@ import { KhoiNguPhap, cacPhan, mauCuaBai } from '../../components/KhoiNguPhap';
 import { KhungXuong, Xuong } from '../../components/KhungXuong';
 import { ChuGiaiMau } from '../../components/nguPhap/ChuGiaiMau';
 import { OSo } from '../../components/nguPhap/TieuDeSo';
+import { NutVe } from '../../components/NutVe';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import type { BaiNguPhap as BaiApi, BaiNguPhapTomTat, Chuong, DanhSachNguPhap } from '../../lib/baiTap';
+import { kemVe, useDuongNay, useVe } from '../../lib/duongVe';
 import { soChuong } from '../../lib/khoaHoc';
 import { fold } from '../../lib/luyen';
 import { chuMucLuc, chuTimBai, danhDauDaDoc, tenBai } from '../../lib/nguPhap';
@@ -327,14 +329,13 @@ export function BaiNguPhap() {
     const phan = useMemo(() => (bai ? cacPhan(bai.blocks) : []), [bai]);
     const mau = useMemo(() => (bai ? mauCuaBai(bai.blocks) : []), [bai]);
     const dau = bai ? dauBai(bai) : null;
+    const ve = useVe();
+    const duongNay = useDuongNay();
 
     return (
         <Sheet className="px-5 py-5 md:px-8 md:py-6">
             <div className="mx-auto max-w-[760px]">
-                <Link to="/ngu-phap" className="-ml-2 inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-label font-semibold text-ink-2 hover:text-ink">
-                    <ChevronLeft size={20} aria-hidden="true" />
-                    {t('nguPhap.veDanhSach')}
-                </Link>
+                <NutVe macDinh="/ngu-phap" nhan={t('nguPhap.veDanhSach')} />
                 {!bai || !dau ? (
                     loi ? (
                         loi.trangThai === 404 ? (
@@ -364,11 +365,12 @@ export function BaiNguPhap() {
 
                         {phan.length > 1 && (
                             <nav aria-label={t('nguPhap.mucLuc')} className="-mx-5 mt-4 overflow-x-auto overflow-y-hidden [scrollbar-width:none] md:mx-0 [&::-webkit-scrollbar]:hidden">
-                                <ul className="flex w-max gap-1.5 px-5 md:w-auto md:flex-wrap md:px-0">
+                                <ul lang={xemGoc ? 'vi' : undefined} className="flex w-max gap-1.5 px-5 md:w-auto md:flex-wrap md:px-0">
                                     {phan.map((p, i) => (
                                         <li key={p.id}>
                                             <a
                                                 href={`#${p.id}`}
+                                                lang={p.lang}
                                                 onClick={nhayToi(p.id)}
                                                 className="inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-line bg-sheet pr-3 pl-2.5 text-label font-semibold whitespace-nowrap transition-colors duration-200 hover:border-line-strong"
                                             >
@@ -405,7 +407,7 @@ export function BaiNguPhap() {
                                 <ul className="mt-2 flex flex-wrap gap-2">
                                     {bai.topics.map((c) => (
                                         <li key={c.slug}>
-                                            <NutLink to={`/chu-de/${c.slug}`}>{c.name}</NutLink>
+                                            <NutLink to={`/chu-de/${c.slug}`} tu={duongNay}>{c.name}</NutLink>
                                         </li>
                                     ))}
                                 </ul>
@@ -414,7 +416,7 @@ export function BaiNguPhap() {
 
                         <nav aria-label={t('nguPhap.chuyenBai')} className="mt-7 flex justify-between gap-3 border-t border-line pt-4">
                             {bai.prev ? (
-                                <NutLink to={`/ngu-phap/${bai.prev.slug}`}>
+                                <NutLink to={kemVe(`/ngu-phap/${bai.prev.slug}`, ve)}>
                                     <ArrowLeft size={18} aria-hidden="true" />
                                     {t('nguPhap.baiTruoc')}
                                 </NutLink>
@@ -422,7 +424,7 @@ export function BaiNguPhap() {
                                 <span />
                             )}
                             {bai.next && (
-                                <NutLink to={`/ngu-phap/${bai.next.slug}`}>
+                                <NutLink to={kemVe(`/ngu-phap/${bai.next.slug}`, ve)}>
                                     {t('nguPhap.baiSau')}
                                     <ArrowRight size={18} aria-hidden="true" />
                                 </NutLink>
@@ -437,7 +439,8 @@ export function BaiNguPhap() {
 
 /** Việc chính sau khi đọc bài: khối tối cuối bài, một bộ thì một nút, nhiều bộ thì mỗi bộ một dòng. Bài chưa có bộ (trừ bài tra cứu) thì một dòng báo. */
 function LuyenBai({ bai }: { bai: BaiApi }) {
-    const den = (s: { slug: string }) => `/bai-tap/lam${truyVan({ bo: s.slug, n: 20, ve: `/ngu-phap/${bai.slug}` })}`;
+    const duongNay = useDuongNay();
+    const den = (s: { slug: string }) => `/bai-tap/lam${truyVan({ bo: s.slug, n: 20, ve: duongNay })}`;
     if (bai.sets.length === 0) {
         return bai.role !== undefined && bai.role !== 'reference' ? <p className="mt-9 rounded-[12px] bg-sunken px-4 py-3 text-ink-2">{t('nguPhap.chuaCoLuyen')}</p> : null;
     }

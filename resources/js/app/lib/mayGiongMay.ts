@@ -1,4 +1,5 @@
 import { canSpeak, germanVoices, speakWith } from "./speech";
+import type { TocDo } from "./tocDo";
 import type { MayPhat, TrangThaiPhat } from "./youtube";
 
 /** Khoảng ảo của một câu (ms), khớp BaiNghe::MOC_AO ở máy chủ. */
@@ -10,8 +11,14 @@ export type CauDoc = {
     text: string;
 };
 
-/** Tốc độ đọc của giọng máy: thường như speak() của speech.ts, chậm khi người học bật nghe chậm. */
-const TOC_DO = { 1: 0.95, 0.75: 0.7 } as const;
+/** Tốc độ đọc của giọng máy theo mốc người học chọn; mốc 1 như speak() của speech.ts. */
+const TOC_DO: Record<TocDo, number> = {
+    0.5: 0.5,
+    0.75: 0.7,
+    1: 0.95,
+    1.25: 1.15,
+    1.5: 1.35,
+};
 
 /**
  * Máy phát bài nghe giọng máy (Đức–Anh đợt 7b): đọc lần lượt từng câu bằng giọng tiếng Đức có sẵn của máy người học.
@@ -34,8 +41,9 @@ export function mayGiongMay(
 
     let luot = 0;
     let dang: number | null = null;
+    let denNay = cuoi;
     let dungTai = 0;
-    let tocDo: number = TOC_DO[1];
+    let tocDo = TOC_DO[1];
     let daHuy = false;
 
     const chiSo = (ms: number) => {
@@ -52,6 +60,7 @@ export function mayGiongMay(
 
     const chay = async (tu: number, den: number) => {
         const ma = ++luot;
+        denNay = den;
         if (!canSpeak() || cuoi < 0) {
             bao("loi");
             return;
@@ -104,7 +113,10 @@ export function mayGiongMay(
             bao("dung");
         },
         datTocDo(t) {
+            if (TOC_DO[t] === tocDo) return;
             tocDo = TOC_DO[t];
+            // Giọng máy không đổi tốc độ giữa câu: đọc lại câu đang đọc ở mốc mới, để bấm mốc nào nghe ngay mốc đó
+            if (dang !== null) void chay(dang, denNay);
         },
         viTriMs() {
             return dang === null ? null : batDau(dang) + 1;

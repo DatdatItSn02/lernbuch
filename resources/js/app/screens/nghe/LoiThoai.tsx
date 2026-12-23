@@ -1,17 +1,20 @@
-import { ChevronLeft, Pencil } from 'lucide-react';
+import { Pencil } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { CanhBai, NUT_TREN_CANH } from '../../components/CanhBai';
+import { CanhBai } from '../../components/CanhBai';
 import { CauBamDuoc } from '../../components/CauBamDuoc';
 import { BangPhimTat } from '../../components/nghe/BangPhimTat';
 import { LoiBaiHat } from '../../components/nghe/LoiBaiHat';
 import { MayPhatDay } from '../../components/nghe/MayPhatDay';
 import { TrinhPhat } from '../../components/nghe/TrinhPhat';
+import { NutVe } from '../../components/NutVe';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { useAnDieuHuong } from '../../lib/banPhim';
-import { useDoc } from '../../lib/docDong';
+import { useDoc, useMocVaoMay } from '../../lib/docDong';
+import { kemVe, useVe } from '../../lib/duongVe';
 import { cauDangPhat, type BaiNgheChiTiet } from '../../lib/nghe';
+import { useTocDo, type TocDo } from '../../lib/tocDo';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
 import { NGHE_MOI_MS, type MayPhat, type TrangThaiPhat } from '../../lib/youtube';
@@ -61,13 +64,16 @@ const trongDieuKhien = (el: EventTarget | null) =>
 function Xem({ bai }: { bai: BaiNgheChiTiet }) {
     const cau = bai.segments;
     const coMoc = bai.timed && cau.some((c) => c.start_ms !== null);
+    const ve = useVe();
 
     const may = useRef<MayPhat | null>(null);
     const [coMay, setCoMay] = useState(false);
     const [trangThai, setTrangThai] = useState<TrangThaiPhat>(bai.kind === 'youtube' ? 'dang-tai' : 'san-sang');
     const [chon, setChon] = useState(0);
     const [lap, setLap] = useState(false);
-    const [cham, setCham] = useState(false);
+    const [tocDo, datTocDo] = useTocDo();
+    // Phím S: qua lại giữa 0,75× và mốc trước đó
+    const truocCham = useRef<TocDo>(1);
     // Người học vừa bấm dừng (khi đó không lặp lại); đã phát ít nhất một lần (Phát thì phát tiếp thay vì phát câu)
     const nguoiDung = useRef(false);
     const daPhat = useRef(false);
@@ -76,7 +82,8 @@ function Xem({ bai }: { bai: BaiNgheChiTiet }) {
     const phatDuoc = coMay && trangThai !== 'loi' && trangThai !== 'dang-tai';
     const dangPhat = trangThai === 'dang-phat';
 
-    const { nay, onDoc } = useDoc({ cau, may, dangPhat, cham });
+    const { nay, onDoc } = useDoc({ cau, may, dangPhat, tocDo });
+    useMocVaoMay(may, trangThai, tocDo);
     useAnDieuHuong('thu');
 
     const phatCau = (i: number, lapCau = lap) => {
@@ -85,7 +92,6 @@ function Xem({ bai }: { bai: BaiNgheChiTiet }) {
         setChon(i);
         nguoiDung.current = false;
         daPhat.current = true;
-        may.current?.datTocDo(cham ? 0.75 : 1);
         may.current?.phat(c.start_ms, lapCau ? c.end_ms : null);
     };
 
@@ -110,9 +116,11 @@ function Xem({ bai }: { bai: BaiNgheChiTiet }) {
     };
 
     const doiCham = () => {
-        const moi = !cham;
-        setCham(moi);
-        may.current?.datTocDo(moi ? 0.75 : 1);
+        if (tocDo === 0.75) datTocDo(truocCham.current);
+        else {
+            truocCham.current = tocDo;
+            datTocDo(0.75);
+        }
     };
 
     // Câu đang chọn chạy theo chỗ đang phát (không lặp)
@@ -147,7 +155,7 @@ function Xem({ bai }: { bai: BaiNgheChiTiet }) {
                 e.preventDefault();
                 phatDung();
             } else if (k === 'ArrowLeft' || k === 'ArrowRight') {
-                if (e.target instanceof HTMLElement && e.target.closest('[role="group"]')) return;
+                if (e.target instanceof HTMLElement && e.target.closest('[role="group"], [role="radiogroup"]')) return;
                 e.preventDefault();
                 phatCau(Math.max(0, Math.min(cau.length - 1, chon + (k === 'ArrowLeft' ? -1 : 1))));
             } else if (k === 'r' || k === 'R') {
@@ -170,14 +178,10 @@ function Xem({ bai }: { bai: BaiNgheChiTiet }) {
             <CanhBai
                 ten="lt-nghe"
                 rong
-                dau={
-                    <Link to="/nghe" aria-label={t('nghe.veNghe')} className={NUT_TREN_CANH}>
-                        <ChevronLeft size={24} aria-hidden="true" />
-                    </Link>
-                }
+                dau={<NutVe tren="canh" macDinh="/nghe" nhan={t('nghe.veNghe')} />}
             >
                 <h1 className="text-headline font-bold break-words">{tGhep('nghe.loiThoaiTieuDe', { ten: <span lang="de">{bai.title}</span> })}</h1>
-                <Link to={`/nghe/${bai.id}`} className="mt-1 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4">
+                <Link to={kemVe(`/nghe/${bai.id}`, ve)} className="mt-1 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4">
                     <Pencil size={18} aria-hidden="true" />
                     {t('nghe.sangChepChinhTa')}
                 </Link>
@@ -238,7 +242,7 @@ function Xem({ bai }: { bai: BaiNgheChiTiet }) {
                                     [t('phim.space'), t('nghe.phimPhatDung')],
                                     [t('phim.muiTen'), t('nghe.phimCau')],
                                     ['R', t('nghe.phimLap')],
-                                    ['S', t('nghe.phimCham')],
+                                    ['S', t('nghe.phimTocDo')],
                                 ]}
                             />
                         </div>
@@ -252,11 +256,11 @@ function Xem({ bai }: { bai: BaiNgheChiTiet }) {
                     phan={kyTu / Math.max(1, cau[chon]?.text.length ?? 1)}
                     dang={dangPhat}
                     khoa={!phatDuoc}
-                    cham={cham}
+                    tocDo={tocDo}
                     lap={lap}
                     onChon={phatCau}
                     onPhatDung={phatDung}
-                    onCham={doiCham}
+                    onTocDo={datTocDo}
                     onLap={doiLap}
                 />
             )}

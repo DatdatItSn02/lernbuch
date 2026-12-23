@@ -8,6 +8,7 @@ import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { so, t, type Khoa } from '../../i18n';
 import { LoiApi } from '../../lib/api';
 import { duongVe, type Bo } from '../../lib/boThe';
+import { kemVe, useVe } from '../../lib/duongVe';
 import { apiNghe, type BaiNgheChiTiet, type DaLuuRut, type GoiYRut, type LoaiMucRut } from '../../lib/nghe';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
@@ -33,7 +34,7 @@ export default function TuVungBaiNghe() {
     return (
         <Sheet>
             <div className="px-5 pt-6 pb-4 md:px-8">
-                <Link to={`/nghe/${soBai}`} className="inline-flex min-h-11 items-center gap-1 text-label font-semibold text-ink-2 hover:text-ink">
+                <Link to={kemVe(`/nghe/${soBai}`, useVe())} className="inline-flex min-h-11 items-center gap-1 text-label font-semibold text-ink-2 hover:text-ink">
                     <ChevronLeft size={18} aria-hidden="true" />
                     {t('nghe.veBai')}
                 </Link>

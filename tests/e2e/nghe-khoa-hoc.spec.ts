@@ -78,7 +78,7 @@ test("khối Dialog có nút nghe lời thoại (giọng máy), chép chính t�
     await kiem(page, info, "phan");
 
     const href = (await chep.getAttribute("href")) ?? "";
-    const id = /\/nghe\/(\d+)$/.exec(href)?.[1];
+    const id = /\/nghe\/(\d+)\?/.exec(href)?.[1];
     expect(id).toBeTruthy();
     await chep.click();
     await expect(
@@ -88,9 +88,12 @@ test("khối Dialog có nút nghe lời thoại (giọng máy), chép chính t�
         }),
     ).toBeVisible();
 
-    await expect(
-        page.getByText("Đọc bằng giọng có sẵn của máy bạn.").first(),
-    ).toBeVisible();
+    // Đợt 27e: nút quay lại của bài nghe về đúng trang đang học
+    const ve = page.getByRole("link", { name: "Về bài đang học" });
+    await expect(ve).toBeVisible();
+    await kiem(page, info, "chep");
+    await ve.click();
+    await expect(page).toHaveURL(/\/app\/khoa-hoc\/K01\/S01$/);
 
     await page.goto(`/app/nghe/${id}/loi-thoai`);
     const cau = page

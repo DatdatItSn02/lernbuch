@@ -1,7 +1,9 @@
 // G5 tuần 8, mục tự kiểm 9, 12: màn Nghe hiểu (trình phát, câu hỏi chấm ở máy chủ, dải đề luyện); link ở danh sách bài nghe.
-import { fireEvent, screen, within } from '@testing-library/react';
+import { act, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { quenDaTai } from '../../lib/useApi';
 import type { Tuyen } from '../../../test/fakeApi';
+import { fakeSpeech } from '../../../test/fakeSpeech';
 import { giaNoiDung } from '../../../test/noiDungGia';
 import { renderApp } from '../../../test/render';
 import { chonO, kiemTheo, lamCau, lamCauThi } from '../../../test/tungCau';
@@ -74,6 +76,28 @@ describe('Nghe hiểu', () => {
         });
         expect(screen.getByText('Welche Tageszeit ist es?')).toBeTruthy();
         expect(screen.queryByRole('button', { name: 'Xem trong bài' })).toBeNull();
+    });
+
+    it('đợt 27e: năm mốc tốc độ cho bài file và bài giọng máy; không còn câu hướng dẫn dưới tên bài; mở từ bài đang học thì về được bài đó', async () => {
+        giaNoiDung({ 'GET /api/v1/nghe/5': tuyenBai() });
+        const { container, unmount } = renderApp('/nghe/5/cau-hoi?ve=%2Fkhoa-hoc%2FK05%2FS02%2Fhoc%3Fb%3D3');
+        expect((await screen.findByRole('link', { name: 'Về bài đang học' })).getAttribute('href')).toBe('/khoa-hoc/K05/S02/hoc?b=3');
+        expect(screen.queryByText(/Nghe lại bao nhiêu lần/)).toBeNull();
+        fireEvent.click(await screen.findByRole('radio', { name: '1,5×' }));
+        expect(container.querySelector('audio')?.playbackRate).toBe(1.5);
+        unmount();
+
+        const s = fakeSpeech();
+        quenDaTai();
+        giaNoiDung({ 'GET /api/v1/nghe/5': tuyenBai({ kind: 'tts', audio_url: null }) });
+        renderApp('/nghe/5/cau-hoi');
+        await screen.findByRole('button', { name: 'Phát' });
+        expect(screen.getByRole('radio', { name: '1,5×' }).getAttribute('aria-checked')).toBe('true');
+        await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Phát' })));
+        expect(s.spoken.map((u) => [u.text, u.rate])).toEqual([['Guten Morgen.', 1.35]]);
+        await act(async () => fireEvent.click(screen.getByRole('radio', { name: '0,5×' })));
+        expect(s.spoken.map((u) => u.rate)).toEqual([1.35, 0.5]);
+        vi.unstubAllGlobals();
     });
 
     it('bài không có câu hỏi: câu báo, không có trình phát', async () => {

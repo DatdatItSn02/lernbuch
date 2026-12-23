@@ -86,6 +86,7 @@ export function XongBai({
                     {t("hocBai.daVaoHangOn", { k: so(soVaoHangOn) })}{" "}
                     <Link
                         to="/hoc?on=1"
+                        state={{ tu: toiBuoc("xong") }}
                         className="inline-flex min-h-11 items-center font-semibold underline underline-offset-2"
                     >
                         {t("hocBai.onTheHomNay")}

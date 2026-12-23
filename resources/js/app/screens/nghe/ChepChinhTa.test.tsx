@@ -92,7 +92,7 @@ describe('Chép chính tả', () => {
         expect(screen.queryByRole('link', { name: 'Rút từ vựng bằng AI' })).toBeNull();
     });
 
-    it('Shift+Enter và nút nghe phát đúng đoạn; nghe chậm đặt tốc độ 0,75', async () => {
+    it('Shift+Enter và nút nghe phát đúng đoạn; đợt 27e: bấm mốc nào thì nghe ngay câu này ở mốc đó, các lần sau giữ mốc', async () => {
         giaNoiDung({ 'GET /api/v1/nghe/5': tuyenBai() });
         const { container } = renderApp('/nghe/5');
         await screen.findByRole('heading', { level: 1, name: 'Im Café' });
@@ -101,11 +101,20 @@ describe('Chép chính tả', () => {
         enter(true);
         expect(play).toHaveBeenCalledOnce();
         expect(audio.currentTime).toBe(0);
-        fireEvent.click(screen.getByRole('button', { name: 'Nghe chậm' }));
-        expect(audio.playbackRate).toBe(0.75);
-        fireEvent.click(screen.getByRole('button', { name: 'Nghe câu này' }));
         expect(audio.playbackRate).toBe(1);
+        fireEvent.click(screen.getByRole('radio', { name: '0,75×' }));
+        expect(audio.playbackRate).toBe(0.75);
+        expect(play).toHaveBeenCalledTimes(2);
+        fireEvent.click(screen.getByRole('button', { name: 'Nghe câu này' }));
+        expect(audio.playbackRate).toBe(0.75);
         expect(play).toHaveBeenCalledTimes(3);
+        // Bấm bằng chuột hay ngón tay không lấy tiêu điểm khỏi ô đang gõ
+        expect(fireEvent.mouseDown(screen.getByRole('radio', { name: '1×' }))).toBe(false);
+        expect(fireEvent.mouseDown(screen.getByRole('button', { name: 'Nghe câu này' }))).toBe(false);
+        // Đang ở 0,75 mà bấm phím nghe chậm thì chậm thêm một bậc, mốc đang chọn không đổi
+        fireEvent.keyDown(oGo(), { key: 'Enter', ctrlKey: true });
+        expect(audio.playbackRate).toBe(0.5);
+        expect(screen.getByRole('radio', { name: '0,75×' }).getAttribute('aria-checked')).toBe('true');
     });
 
     it('đúng cả câu (kèm nhắc chính tả); bỏ qua câu thì chưa đạt, điểm 0, hiện đáp án; hết bài: số câu đạt, câu chưa đạt, luyện lại câu chưa đạt', async () => {
@@ -275,7 +284,6 @@ describe('Chép chính tả', () => {
         expect(screen.getByText('Phím tắt')).toBeTruthy();
         expect(screen.getByText('Nghe chậm', { selector: 'dd' })).toBeTruthy();
         expect(screen.getByRole('link', { name: 'Vừa nghe vừa xem lời thoại' }).getAttribute('href')).toBe('/nghe/5/loi-thoai');
-        expect(screen.getByRole('button', { name: 'Nghe chậm' }).getAttribute('aria-keyshortcuts')).toBe('Control+Enter');
     });
 
     it('Esc sau khi kiểm thì gõ lại; Esc khi chưa kiểm không làm gì', async () => {
