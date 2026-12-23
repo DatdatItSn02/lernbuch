@@ -1,10 +1,12 @@
-import { Star, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from 'react';
 import { Link } from 'react-router';
 import { DongDang } from './Article';
 import { AudioButton } from './AudioButton';
+import { HinhSao } from './HinhSao';
 import { api } from '../lib/api';
 import type { SoTay, TheTomTat } from '../lib/noiDung';
+import { rung } from '../lib/rung';
 import { quenDaTai, useApi } from '../lib/useApi';
 import { useStore } from '../state/store';
 import { useTaiKhoan } from '../state/taiKhoan';
@@ -206,6 +208,7 @@ function TheTraChu({
     // G5 tuần 5: đánh sao ngay trong bảng tra (như batSao ở màn Tra từ); lỗi thì trả lại như cũ
     const batSao = async (the: TheTomTat) => {
         const sao = !the.starred;
+        rung(sao ? 'dung' : 'cham');
         const dat = (s: boolean) => sua((cu) => ({ ...cu, data: cu.data.map((x) => (x.id === the.id ? { ...x, starred: s } : x)) }));
         dat(sao);
         try {
@@ -277,7 +280,7 @@ function TheTraChu({
                                         onClick={() => void batSao(x)}
                                         className="inline-flex min-h-11 items-center gap-2 rounded-md bg-nhan px-3 text-label font-bold text-on-nhan transition-colors duration-200 hover:bg-nhan-strong"
                                     >
-                                        <Star size={18} aria-hidden="true" fill={x.starred ? 'currentColor' : 'none'} />
+                                        <HinhSao bat={x.starred} co={18} lop="fill-current" />
                                         {t(x.starred ? 'theTu.daLuuSoTay' : 'theTu.luuSoTay')}
                                         <span className="sr-only">: {x.front}</span>
                                     </button>

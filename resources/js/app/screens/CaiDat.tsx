@@ -15,6 +15,7 @@ import { useCaiApp } from '../lib/caiApp';
 import { taiDuLieu, xinXoa } from '../lib/taiKhoanDuLieu';
 import { batPush, dangCoPush, GIO_NHAC, guiLaiPush, tatPush, type KetQuaPush, type NhacHocApi } from '../lib/nhacHoc';
 import { cacMuiGio } from '../lib/muiGio';
+import { batRung, coRung, datRung } from '../lib/rung';
 import { tenThu } from '../lib/thu';
 import { cacGoi, donMay, KHO_API, taiNhieu, xoaChuDeTai, xoaHetTai, type GoiChuDe } from '../lib/offline';
 import { guiLaiKetQua, soKetQuaCho } from '../lib/baiTap';
@@ -161,6 +162,8 @@ export function CaiDat() {
 function TroNang() {
     const { settings, dispatch } = useStore();
     const uid = useId();
+    // Đợt 27k: rung khi chạm lưu trên từng máy, chỉ hiện khi máy rung được
+    const [dangRung, setDangRung] = useState(batRung);
     const o = [
         { khoa: 'highContrast', ten: t('caiDat.tuongPhanCao'), moTa: t('caiDat.tuongPhanCaoMoTa') },
         { khoa: 'reducedMotion', ten: t('caiDat.giamChuyenDong'), moTa: t('caiDat.giamChuyenDongMoTa') },
@@ -187,6 +190,26 @@ function TroNang() {
                         </span>
                     </label>
                 ))}
+                {coRung() && (
+                    <label className="flex min-h-11 cursor-pointer items-start gap-3">
+                        <input
+                            type="checkbox"
+                            checked={dangRung}
+                            aria-describedby={`${uid}-rung`}
+                            onChange={(e) => {
+                                datRung(e.target.checked);
+                                setDangRung(e.target.checked);
+                            }}
+                            className="mt-1 size-5 shrink-0 accent-tim"
+                        />
+                        <span>
+                            <span className="font-semibold">{t('caiDat.rungKhiCham')}</span>
+                            <span id={`${uid}-rung`} className="block text-label text-ink-2">
+                                {t('caiDat.rungKhiChamMoTa')}
+                            </span>
+                        </span>
+                    </label>
+                )}
             </div>
         </fieldset>
     );

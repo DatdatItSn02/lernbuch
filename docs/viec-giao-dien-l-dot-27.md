@@ -267,7 +267,12 @@ Làm ngay sau 27a vì các bước sau dùng lại. Chuẩn về số liệu là
   - Hai nút mũi tên của dải chương ở trang chủ chuyển xuống dưới dải, vì hàng đầu khối không còn chữ.
   - Huy hiệu ẩn thì dòng "Huy hiệu mới" ở Hôm nay và ở màn Xong phiên cũng ẩn theo (link của nó dẫn tới khối đang ẩn). Bật lại cả ba bằng một hằng số.
   - Tắt cả ba thứ tiếng của nghĩa: thẻ từ nhắc bật lại và dẫn tới Cài đặt (trước nhắc bấm nút ở trên, nay nút không còn).
-- [ ] 27k
+- [x] **27k** (23/12): `lib/rung.ts` (kèm nghe chung cho tab, ô chọn, công tắc), `lib/huongMan.ts`, `components/{Phieu,NutDinh,KhungXuong,HinhSao}.tsx`, khối CSS cuối `app.css` (`--ease-lo-xo`, `.lb-hang`, `.lb-nay`, `.lb-doi`, `.lb-bung`, `.lb-vao-*`, `.lb-vien`, `.lb-phieu`, `.lb-nut-dinh`), viên nền trượt ở thanh dưới, công tắc "Rung khi chạm" (lưu trên từng máy, khoá `lb-rung`).
+  - Trạng thái nhấn viết một lần cho mọi `button`, `summary`, link có bo góc hoặc có chiều cao, nhãn bọc ô chọn; không phải gắn lớp vào từng nút. Thứ không muốn lún: lớp `lb-yen`.
+  - Chuyển màn dùng lớp CSS theo `pathname` (không dùng `viewTransition` để thanh trên, thanh dưới chắc chắn đứng yên). Màn có phần cố định ở đáy (bài đọc, nghe, viết, nói, đề, hỏi AI) chỉ mờ dần.
+  - Rung nhẹ (`cham`, `chon`) tự nhường khi cùng lần chạm đã rung kiểu khác.
+  - `NutDinh`, `KhungXuong` mới có thành phần và test; gắn vào màn cùng bước viết lại màn đó (27b, 27c, 27d, 27g). Vuốt thẻ từ và menu ba chấm: 27f.
+  - Test e2e chạy với Giảm chuyển động (`playwright.config.ts`, một dòng) để không chờ chuyển động.
 - [ ] 27b
 - [ ] 27c
 - [ ] 27d

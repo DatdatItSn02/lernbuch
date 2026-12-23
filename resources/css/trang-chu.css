@@ -188,6 +188,11 @@
 .js .lb-tc-chang li.lb-tc-da-hien::after, .js .lb-tc-chang li:not([data-hien])::after { scale: 1; }
 @media (min-width: 768px) { .js .lb-tc-chang li::after { scale: 0 1; transform-origin: left; } .js .lb-tc-chang li.lb-tc-da-hien::after, .js .lb-tc-chang li:not([data-hien])::after { scale: 1; } }
 
+/* Đợt 27k: chạm là thấy, như trong app học */
+.lb-tc :is(button, .lb-tc-nut, .lb-tc-nut-chinh, .lb-tc-thanh a) { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.lb-tc :is(button, .lb-tc-nut, .lb-tc-nut-chinh, .lb-tc-thanh a):active { scale: 0.96; }
+@media (prefers-reduced-motion: reduce) { .lb-tc :is(button, .lb-tc-nut, .lb-tc-nut-chinh, .lb-tc-thanh a):active { scale: none; } }
+
 /* Rê chuột: chỉ máy có chuột */
 @media (hover: hover) {
     .lb-tc-thanh nav a:not(.lb-tc-vao):hover::after { scale: 1; }

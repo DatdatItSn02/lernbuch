@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import { giaApi, toiMau } from '../../test/fakeApi';
@@ -78,6 +78,29 @@ describe('khung giao diện L', () => {
     ])('%s: mục %s sáng ở cả hai thanh', (duong, muc) => {
         ve(duong);
         for (const nav of thanh()) expect(dangSang(nav)).toEqual([muc]);
+    });
+
+    // Đợt 27k: một viên nền trượt theo mục đang mở ở thanh dưới
+    it('viên nền của thanh dưới nằm ở đúng mục; màn không thuộc mục nào thì viên ẩn', () => {
+        ve('/chu-de/so-dem');
+        const vien = document.querySelector('[data-vien]') as HTMLElement;
+        expect(vien.style.getPropertyValue('--i')).toBe('2');
+        expect(vien.style.opacity).toBe('1');
+        expect(vien.getAttribute('aria-hidden')).toBe('true');
+        fireEvent.click(within(thanh()[1]).getByRole('link', { name: 'Tra từ' }));
+        expect(vien.style.getPropertyValue('--i')).toBe('4');
+        cleanup();
+        ve('/cai-dat');
+        expect((document.querySelector('[data-vien]') as HTMLElement).style.opacity).toBe('0');
+    });
+
+    it('bấm mục ở thanh dưới thì rung nhẹ', () => {
+        const rung = vi.fn();
+        Object.defineProperty(navigator, 'vibrate', { value: rung, configurable: true });
+        ve('/hom-nay');
+        fireEvent.click(within(thanh()[1]).getByRole('link', { name: 'Lộ trình' }));
+        expect(rung).toHaveBeenCalledWith(8);
+        Reflect.deleteProperty(navigator, 'vibrate');
     });
 
     it('ở /cai-dat không mục nào của thanh sáng; nút Tài khoản có nền mục đang chọn', () => {

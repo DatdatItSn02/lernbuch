@@ -1,7 +1,8 @@
-import { lazy, Suspense, type ReactNode } from 'react';
-import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router';
+import { lazy, Suspense, useState, type ReactNode } from 'react';
+import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation, useNavigationType } from 'react-router';
 import { RanhGioiLoi } from './components/RanhGioiLoi';
 import { Sheet, Shell } from './components/Shell';
+import { viTriMuc } from './components/ShellL';
 import { ThanhNhap } from './components/ThanhNhap';
 import { DangTai } from './components/TaiNoiDung';
 import { CaiDat } from './screens/CaiDat';
@@ -39,6 +40,7 @@ import { DeLuyen } from './screens/de/DeLuyen';
 import { DanhSachDoc } from './screens/doc/DanhSachDoc';
 import { DanhSachViet } from './screens/viet/DanhSachViet';
 import { DanhSachNoi } from './screens/noi/DanhSachNoi';
+import { lopVao, type LopVao } from './lib/huongMan';
 import { StoreProvider } from './state/store';
 import { TaiKhoanProvider } from './state/taiKhoan';
 
@@ -77,10 +79,16 @@ function Cho({ children }: { children: ReactNode }) {
 function ShellLayout() {
     // Chuyển trang là dựng ranh giới mới: lỗi của màn trước không giữ lại
     const { pathname } = useLocation();
+    // Đợt 27k: màn mới vào từ phía của nó (tính ngay lúc vẽ, lần mở đầu thì không có chuyển động)
+    const quayLai = useNavigationType() === 'POP';
+    const [man, setMan] = useState<{ duong: string; lop: LopVao }>({ duong: pathname, lop: '' });
+    if (man.duong !== pathname) setMan({ duong: pathname, lop: lopVao(man.duong, pathname, quayLai, viTriMuc) });
     return (
         <Shell>
             <RanhGioiLoi key={pathname}>
-                <Outlet />
+                <div className={man.lop || undefined}>
+                    <Outlet />
+                </div>
             </RanhGioiLoi>
         </Shell>
     );

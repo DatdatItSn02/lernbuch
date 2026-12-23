@@ -411,3 +411,173 @@ html[data-dang-go] [data-an-khi-go] {
         translate: 0 -4px;
     }
 }
+
+/* ===== Giao diện L, đợt 27k: cảm giác khi chạm (docs/viec-giao-dien-l-dot-27.md mục 14, bản thử design/mau/dot-27/) =====
+   Nhấn là lún ngay (60ms), nhả ra nảy nhẹ (lò xo 320ms). Áp cho mọi nút, link dạng nút hay dạng dòng, ô chọn, khối gập của app học;
+   link chữ trong câu (không bo góc, không đặt chiều cao) thì không. Thứ nhỏ (nút biểu tượng) lún nhiều hơn, thứ rộng lún ít hơn.
+   Phần tử không muốn lún: lớp lb-yen. */
+:is(button, summary, a[class*="rounded-"], a[class*="min-h-"], label:has(> input[type="radio"], > input[type="checkbox"])):not(.lb-yen, .lb-tc *) {
+    --lun: 0.96;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition:
+        scale 320ms var(--ease-lo-xo),
+        translate 250ms var(--ease-out),
+        rotate 300ms var(--ease-out),
+        box-shadow 250ms var(--ease-out),
+        background-color var(--dur-state),
+        border-color var(--dur-state),
+        color var(--dur-state),
+        text-decoration-color var(--dur-state),
+        opacity var(--dur-state);
+
+    &:is(.w-full, .flex-1, .h-full, .grid, .block, .lb-hang) {
+        --lun: 0.98;
+    }
+
+    &[class*="size-1"] {
+        --lun: 0.9;
+    }
+
+    &:active:not(:disabled, [aria-disabled="true"]) {
+        scale: var(--lun);
+        transition-duration: 60ms;
+    }
+}
+
+/* Dòng danh sách: nhấn thì nền đậm lên */
+.lb-hang:active {
+    background-color: var(--color-sunken);
+}
+
+/* Sao, dấu tích: nảy một nhịp khi bật */
+@keyframes lb-nay {
+    0% { scale: 0.6; }
+    60% { scale: 1.25; }
+    100% { scale: 1; }
+}
+
+.lb-nay {
+    animation: lb-nay 450ms var(--ease-lo-xo);
+}
+
+/* Đổi nội dung tại chỗ (đổi chương, đổi tab): mờ dần và nhích lên */
+@keyframes lb-doi {
+    from { opacity: 0; translate: 0 10px; }
+}
+
+.lb-doi {
+    animation: lb-doi 280ms var(--ease-out) backwards;
+}
+
+/* Ô nhỏ bung ra dưới nút đã bấm (ô Tài khoản, phiếu chuỗi) */
+@keyframes lb-bung {
+    from { opacity: 0; translate: 0 -6px; scale: 0.97; }
+}
+
+.lb-bung {
+    transform-origin: 100% 0;
+    animation: lb-bung 200ms var(--ease-out);
+}
+
+/* Chuyển màn có hướng: màn mới vào từ phía của nó. Màn có phần tử đứng yên ở đáy chỉ mờ dần (translate làm fixed neo sai chỗ). */
+@keyframes lb-vao-phai {
+    from { opacity: 0; translate: 26px 0; }
+}
+
+@keyframes lb-vao-trai {
+    from { opacity: 0; translate: -26px 0; }
+}
+
+.lb-vao-phai { animation: lb-vao-phai 340ms var(--ease-out); }
+.lb-vao-trai { animation: lb-vao-trai 340ms var(--ease-out); }
+.lb-vao-mo { animation: lb-fade 240ms linear; }
+
+/* Thanh dưới của điện thoại: một viên nền trượt tới mục đang mở (--i: thứ tự của mục) */
+.lb-vien {
+    left: calc(var(--i) * 20% + 10% - 1.75rem);
+    transition: left 500ms var(--ease-lo-xo), opacity var(--dur-state);
+}
+
+/* Phiếu (components/Phieu.tsx): điện thoại trượt từ dưới lên, từ md là hộp giữa màn */
+@keyframes lb-phieu-len {
+    from { translate: 0 105%; }
+}
+
+@keyframes lb-phieu-hop {
+    from { opacity: 0; translate: 0 12px; scale: 0.97; }
+}
+
+.lb-phieu {
+    animation: lb-phieu-len 450ms var(--ease-out);
+    transition: translate 260ms var(--ease-out), opacity 200ms, scale 200ms;
+}
+
+.lb-phieu[data-keo] {
+    transition: none;
+    user-select: none;
+}
+
+.lb-phieu[data-ra] {
+    translate: 0 105%;
+}
+
+.lb-phieu-nen {
+    animation: lb-fade 300ms linear;
+    transition: opacity 260ms;
+}
+
+.lb-phieu-nen[data-ra] {
+    opacity: 0;
+}
+
+@media (min-width: 48rem) {
+    .lb-phieu {
+        animation: lb-phieu-hop 260ms var(--ease-out);
+    }
+
+    .lb-phieu[data-ra] {
+        translate: 0 8px;
+        scale: 0.98;
+        opacity: 0;
+    }
+}
+
+/* Nút chính dính đáy khi bản thật đã trôi khỏi màn (components/NutDinh.tsx) */
+.lb-nut-dinh {
+    animation: lb-phieu-len 300ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :is(button, summary, a, label, .lb-vien, .lb-phieu, .lb-phieu-nen) {
+        transition: none !important;
+    }
+
+    :is(button, summary, a, label):active {
+        scale: none !important;
+    }
+
+    .lb-nay,
+    .lb-doi,
+    .lb-bung,
+    .lb-vao-phai,
+    .lb-vao-trai,
+    .lb-vao-mo,
+    .lb-phieu,
+    .lb-phieu-nen,
+    .lb-nut-dinh {
+        animation: none;
+    }
+}
+
+[data-motion="reduce"] :is(button, summary, a, label, .lb-vien, .lb-phieu, .lb-phieu-nen) {
+    transition: none !important;
+}
+
+[data-motion="reduce"] :is(button, summary, a, label):active {
+    scale: none !important;
+}
+
+[data-motion="reduce"] :is(.lb-nay, .lb-doi, .lb-bung, .lb-vao-phai, .lb-vao-trai, .lb-vao-mo, .lb-phieu, .lb-phieu-nen, .lb-nut-dinh) {
+    animation: none;
+}

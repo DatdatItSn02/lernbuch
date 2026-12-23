@@ -29,6 +29,7 @@ import {
 } from '../../lib/luyen';
 import type { NgonNguNghia } from '../../lib/noiDung';
 import { nghe as ngheChu } from '../../lib/amThanh';
+import { rung } from '../../lib/rung';
 import { levelName, stageName, type Grade } from '../../lib/srs';
 import { useStore } from '../../state/store';
 import { t, type Khoa } from '../../i18n';
@@ -94,6 +95,7 @@ export function PhienLuyen({ phien, chuDe, chiOn, onExit }: { phien: PhienHoc; c
             const the = byId.get(id);
             if (!the) return;
             const g = DIEM_SANG_CHAM[diem];
+            rung(diem === 2 ? 'dung' : diem === 1 ? 'cham' : 'sai');
             const d = ketQua(the, g, levels[id] ?? 0, ghi(the, g, hienLuc), muiGio);
             setLevels((l) => ({ ...l, [id]: d.after }));
             setDone((x) => [...x, d]);
@@ -654,7 +656,7 @@ function VongGhep({ muc, langs, onCham, onTiep }: { muc: MucGhep; langs: Langs; 
     const [noiPhai, setNoiPhai] = useState<number[]>([]);
     const [sai, setSai] = useState<Record<number, number>>({});
     const [bao, setBao] = useState<{ ok: boolean; chu: string } | null>(null);
-    const [rung, setRung] = useState<[number, number] | null>(null);
+    const [capSai, setCapSai] = useState<[number, number] | null>(null);
     // Từ tiếng Đức chọn gần nhất: P nghe, S nghe chậm (như Lernbuch)
     const [vuaChon, setVuaChon] = useState<number | null>(null);
     const hienVong = useLucHien();
@@ -676,10 +678,10 @@ function VongGhep({ muc, langs, onCham, onTiep }: { muc: MucGhep; langs: Langs; 
         return () => window.clearTimeout(hen);
     }, [xongVong, onTiep]);
     useEffect(() => {
-        if (!rung) return;
-        const hen = window.setTimeout(() => setRung(null), 520);
+        if (!capSai) return;
+        const hen = window.setTimeout(() => setCapSai(null), 520);
         return () => window.clearTimeout(hen);
-    }, [rung]);
+    }, [capSai]);
 
     const thu = (a: number, b: number) => {
         setTrai(null);
@@ -687,6 +689,7 @@ function VongGhep({ muc, langs, onCham, onTiep }: { muc: MucGhep; langs: Langs; 
         const ca = theo.get(a)!;
         const cb = theo.get(b)!;
         if (a === b || nghiaChinh(ca, langs) === nghiaChinh(cb, langs)) {
+            rung('dung');
             setNoiTrai((x) => [...x, a]);
             setNoiPhai((x) => [...x, b]);
             setBao({ ok: true, chu: t('luyen.daKhop', { tu: ca.front, nghia: nghiaChinh(cb, langs) }) });
@@ -695,18 +698,19 @@ function VongGhep({ muc, langs, onCham, onTiep }: { muc: MucGhep; langs: Langs; 
         } else {
             setSai((s) => ({ ...s, [a]: (s[a] ?? 0) + 1 }));
             setBao({ ok: false, chu: t('luyen.chuaKhop', { tu: ca.front, nghia: nghiaChinh(cb, langs) }) });
-            setRung([a, b]);
+            setCapSai([a, b]);
+            rung('sai');
         }
     };
     const chonTrai = (id: number) => {
-        if (rung) return;
+        if (capSai) return;
         const moi = trai === id ? null : id;
         setTrai(moi);
         if (moi !== null) setVuaChon(moi);
         if (moi !== null && phai !== null) thu(moi, phai);
     };
     const chonPhai = (id: number) => {
-        if (rung) return;
+        if (capSai) return;
         const moi = phai === id ? null : id;
         setPhai(moi);
         if (moi !== null && trai !== null) thu(trai, moi);
@@ -725,7 +729,7 @@ function VongGhep({ muc, langs, onCham, onTiep }: { muc: MucGhep; langs: Langs; 
                         const c = theo.get(id)!;
                         const daNoi = noiTrai.includes(id);
                         return (
-                            <button key={id} type="button" lang="de" disabled={daNoi} aria-pressed={trai === id} onClick={() => chonTrai(id)} className={nut(trai === id, daNoi, rung?.[0] === id)}>
+                            <button key={id} type="button" lang="de" disabled={daNoi} aria-pressed={trai === id} onClick={() => chonTrai(id)} className={nut(trai === id, daNoi, capSai?.[0] === id)}>
                                 <span className="min-w-0 flex-1 font-semibold break-words">
                                     <TuDuc the={c} />
                                 </span>
@@ -739,7 +743,7 @@ function VongGhep({ muc, langs, onCham, onTiep }: { muc: MucGhep; langs: Langs; 
                         const c = theo.get(id)!;
                         const daNoi = noiPhai.includes(id);
                         return (
-                            <button key={id} type="button" disabled={daNoi} aria-pressed={phai === id} onClick={() => chonPhai(id)} className={nut(phai === id, daNoi, rung?.[1] === id)}>
+                            <button key={id} type="button" disabled={daNoi} aria-pressed={phai === id} onClick={() => chonPhai(id)} className={nut(phai === id, daNoi, capSai?.[1] === id)}>
                                 <span className="min-w-0 flex-1 break-words">{nghiaChinh(c, langs)}</span>
                                 {daNoi && <Check size={18} aria-hidden="true" className="shrink-0 text-tim" />}
                             </button>

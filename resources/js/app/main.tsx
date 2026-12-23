@@ -8,6 +8,7 @@ import { batDauBaoLoiMay } from './lib/baoLoiMay';
 import { batDauGhiSau } from './lib/ghiSau';
 import { batDauHangCho } from './lib/hangCho';
 import { batDauOffline } from './lib/offline';
+import { batDauCamGiac } from './lib/rung';
 import { registerServiceWorker } from './registerServiceWorker';
 
 const root = document.getElementById('app');
@@ -27,6 +28,8 @@ void taiNgonNgu().then(() => {
 
 batDauBaoLoiMay();
 registerServiceWorker();
+// Đợt 27k: rung nhẹ khi chọn, trạng thái nhấn hiện ngay trên iPhone
+batDauCamGiac();
 // Lượt chấm, kết quả bài tập và thay đổi nhỏ còn nằm trên máy từ lần trước (mất mạng, đóng tab): gửi ngay; có mạng lại thì gửi tiếp
 batDauOffline();
 batDauHangCho();

@@ -34,6 +34,10 @@ const CANH = [
         { ten: `t${i}e-kq-${co}`, co, toi, d: '/de-luyen/4', caTrang: true, buoc: async (p) => { await p.getByRole('button', { name: /^Lượt 1/ }).click(); } },
     ]),
     { ten: 'k6-khong-ai', co: 'may-tinh', d: '/bai-tap', caTrang: true },
+    // Giao diện L, đợt 27: h = Hôm nay
+    ...[['hep'], ['dien-thoai'], ['may-tinh-bang'], ['may-tinh'], ['dien-thoai', true], ['may-tinh', true]].flatMap(([co, toi], i) => [
+        { ten: `h${i}-${co}`, co, toi, ai: true, d: '/hom-nay', caTrang: true },
+    ]),
 ];
 
 const RA = '/tmp/xem-thu';

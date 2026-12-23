@@ -1,4 +1,7 @@
 // API giả cho trang xem thử: đường dẫn → JSON (hoặc hàm). Sửa theo màn đang làm.
+import { anhMau } from '../../resources/js/test/anhNgayGia';
+import { homNayMau } from '../../resources/js/test/noiDungGia';
+
 type Muc = unknown | ((url: URL, body: unknown) => unknown);
 
 const bo = { slug: 'x', title: 'K01 · Zahlen · Telefonnummern', group: 'K01 · Hello!', note: null };
@@ -53,7 +56,14 @@ export const API: Record<string, Muc> = {
             settings: { new_per_session: 10, daily_goal: 20, font_size: 'md', season: 'auto', meaning_langs: ['vi', 'en', 'zh'] }, ai: { state: 'ready' },
         },
     },
-    '/api/v1/hom-nay': { data: { skill_tip: { skill: 'listen', reason: 'none', score: null, to: '/nghe' } } },
+    '/api/v1/hom-nay': {
+        data: {
+            ...homNayMau({ course: { next: { chapter: 'K03', section: 'S02', title_de: 'Meine Familie', title_en: 'My family' } } } as never),
+            skill_tip: { skill: 'listen', reason: 'none', score: null, to: '/nghe' },
+        },
+    },
+    '/api/v1/anh-hom-nay': { data: anhMau({ src: { '480': '/anh/bia/k04-600.jpg', '960': '/anh/bia/k04-1200.jpg', '1920': '/anh/bia/k04-1200.jpg' }, width: 1200, height: 800 }) },
+    '/api/v1/thanh-tich': { data: { coins: { balance: 0, total: 0 }, streak: { current: 5, longest: 12, freezes: 1, freeze_max: 2, freeze_price: 300 }, badges: [], coin_log: [] } },
     '/api/v1/bai-tap/phien': {
         data: [
             cau(1, { prompt: '0151 4455', answers: ['null eins fünf eins vier vier fünf fünf'], instr: 'Schreiben Sie die Nummern in Wörtern.' }),

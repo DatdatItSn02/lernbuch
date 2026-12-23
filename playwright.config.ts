@@ -23,6 +23,9 @@ export default defineConfig({
     use: {
         baseURL: `http://127.0.0.1:${port}`,
         trace: 'retain-on-failure',
+        // Đợt 27k: app có chuyển màn mờ dần; đo tương phản và vị trí giữa lúc đang chuyển thì sai. Test cần chuyển động tự bật lại
+        // bằng page.emulateMedia({ reducedMotion: 'no-preference' })
+        contextOptions: { reducedMotion: 'reduce' },
         // Service worker (PWA) chặn ở mọi test để page.route giả API được; chỉ pwa.spec.ts bật lại
         serviceWorkers: 'block',
         // Máy không tải được Chromium của Playwright thì dùng Chrome đã cài: PW_CHANNEL=chrome

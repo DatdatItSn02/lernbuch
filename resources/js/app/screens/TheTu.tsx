@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, PauseCircle, PlayCircle, Star } from 'lucide-react';
+import { ChevronLeft, ChevronRight, PauseCircle, PlayCircle } from 'lucide-react';
 import { lazy, Suspense, useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useParams } from 'react-router';
 import { Article, DangTungDong, DongDang, tenSacThai, TuDuc } from '../components/Article';
@@ -14,9 +14,11 @@ import { docMoRong, KhoiMoRong, NguonPhienAm, PhienAm } from '../components/MoRo
 import { coTabAi } from '../lib/ai';
 import { laGiaoDienL } from '../lib/giaoDien';
 import { AnhThe } from '../components/AnhTu';
+import { HinhSao } from '../components/HinhSao';
 import { tenLoaiTu, type MaoTu, type SoTay, type TheChiTiet } from '../lib/noiDung';
 import { tamNgungTrenMay } from '../lib/offline';
 import { suaHoacCho } from '../lib/ghiSau';
+import { rung } from '../lib/rung';
 import { quenDaTai, useApi } from '../lib/useApi';
 import { useStore } from '../state/store';
 import { useTaiKhoan } from '../state/taiKhoan';
@@ -85,6 +87,7 @@ function WordSheet({ id }: { id: string }) {
         sua((cu) => ({ data: { ...cu.data, bookmark: { ...cu.data.bookmark, ...moi }, starred: moi.starred ?? cu.data.starred } }));
     const batSao = async () => {
         const sao = !word.bookmark.starred;
+        rung(sao ? 'dung' : 'cham');
         setLoiSao(false);
         doiSoTay({ starred: sao });
         try {
@@ -132,11 +135,9 @@ function WordSheet({ id }: { id: string }) {
                             type="button"
                             aria-pressed={word.bookmark.starred}
                             onClick={batSao}
-                            className={`flex size-11 shrink-0 items-center justify-center ${l ? 'rounded-pill' : 'rounded-md'} border border-line transition-colors duration-200 hover:bg-sunken ${
-                                word.bookmark.starred ? 'text-warning-ink' : 'text-ink-2'
-                            }`}
+                            className="flex size-11 shrink-0 items-center justify-center rounded-md border border-line text-ink-2 transition-colors duration-200 hover:bg-sunken"
                         >
-                            <Star size={22} aria-hidden="true" fill={word.bookmark.starred ? 'currentColor' : 'none'} />
+                            <HinhSao bat={word.bookmark.starred} co={22} />
                             <span className="sr-only">{t('theTu.danhDauSao')}</span>
                         </button>
     );

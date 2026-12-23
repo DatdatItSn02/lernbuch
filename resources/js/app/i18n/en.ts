@@ -484,6 +484,8 @@ export const en: TuDien = {
         huy: 'Cancel',
         chiCoTiengViet: 'Available in Vietnamese only for now.',
         dichMay: 'Machine translation, not yet reviewed.',
+        // Đợt 27
+        dong: 'Close',
     },
     noiDung: {
         chuDe: 'Topics',
@@ -1088,6 +1090,9 @@ export const en: TuDien = {
         capMuonDat: 'Target level',
         soTuMoiGiaiThich: 'How many words you have not studied yet go into each session. Cards due for review are not counted.',
         denMuc: 'Jump to section',
+        // Đợt 27
+        rungKhiCham: 'Vibrate on touch',
+        rungKhiChamMoTa: 'A light buzz when you choose or answer. On this device only.',
     },
     mucTieu: {
         duHoc: 'Study abroad',

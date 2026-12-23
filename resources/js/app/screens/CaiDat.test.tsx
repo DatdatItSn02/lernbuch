@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AppRoutes } from '../App';
 import { trang } from '../i18n';
 import { cacLuot, datLaiChoTest, themLuot } from '../lib/hangCho';
+import { batRung } from '../lib/rung';
 import { KHO_API, cacGoi, datLaiOfflineChoTest, giuPhien, phamVi, phienDoCon, taiChuDe } from '../lib/offline';
 import { SETTINGS_KEY, StoreProvider } from '../state/store';
 import { giaApi, toiMau } from '../../test/fakeApi';
@@ -81,6 +82,30 @@ describe('Cài đặt', () => {
         expect(screen.getByRole('alert').textContent).toContain('Trình duyệt đang chặn lưu');
         fireEvent.click(screen.getByRole('radio', { name: 'Tối' }));
         expect(document.documentElement.dataset.theme).toBe('dark');
+    });
+});
+
+// Đợt 27k: công tắc "Rung khi chạm" lưu trên từng máy
+describe('Cài đặt: rung khi chạm', () => {
+    afterEach(() => void Reflect.deleteProperty(navigator, 'vibrate'));
+
+    it('máy rung được thì có công tắc, mặc định bật; tắt thì nhớ cho lần sau', () => {
+        Object.defineProperty(navigator, 'vibrate', { value: vi.fn(), configurable: true });
+        const { unmount } = renderApp('/cai-dat');
+        const o = screen.getByRole('checkbox', { name: /^Rung khi chạm/ }) as HTMLInputElement;
+        expect(o.checked).toBe(true);
+        fireEvent.click(o);
+        expect(o.checked).toBe(false);
+        expect(batRung()).toBe(false);
+        unmount();
+        renderApp('/cai-dat');
+        expect((screen.getByRole('checkbox', { name: /^Rung khi chạm/ }) as HTMLInputElement).checked).toBe(false);
+    });
+
+    it('máy không rung được (iPhone) thì không có công tắc', () => {
+        Object.defineProperty(navigator, 'vibrate', { value: undefined, configurable: true });
+        renderApp('/cai-dat');
+        expect(screen.queryByText('Rung khi chạm')).toBeNull();
     });
 });
 

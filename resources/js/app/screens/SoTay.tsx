@@ -1,21 +1,22 @@
-import { ChevronLeft, ChevronRight, Headphones, Layers, Search, Star } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Headphones, Layers, Search } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { DongDang, TuDuc } from '../components/Article';
 import { Sheet } from '../components/Shell';
 import { AnhNho } from '../components/AnhTu';
+import { HinhSao } from '../components/HinhSao';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
 import { api } from '../lib/api';
 import { nghiaChinh } from '../lib/luyen';
 import { truyVan, type DemSoTay, type PhanTrang, type SoTay as SoTayApi, type TheSoTay } from '../lib/noiDung';
 import { suaHoacCho } from '../lib/ghiSau';
+import { rung } from '../lib/rung';
 import { quenDaTai, useApi } from '../lib/useApi';
 import { useTitle } from '../lib/useTitle';
 import { so, t, type Khoa } from '../i18n';
 import { useStore } from '../state/store';
 import { useTaiKhoan } from '../state/taiKhoan';
 import { CauSai } from './soTay/CauSai';
-import { laGiaoDienL } from '../lib/giaoDien';
 
 type Loc = '' | 'sao' | 'ghi-chu' | 'tam-ngung' | 'cau-sai';
 const LOC: { id: Loc; khoa: Khoa; dem: keyof DemSoTay }[] = [
@@ -60,6 +61,7 @@ export function SoTay() {
 
     const boSao = async (the: TheSoTay) => {
         const sao = !the.bookmark.starred;
+        rung(sao ? 'dung' : 'cham');
         let kq: { data: SoTayApi } | 'cho' | null = null;
         try {
             kq = await suaHoacCho<{ data: SoTayApi }>(`/the/${the.id}/so-tay`, { starred: sao });
@@ -201,11 +203,9 @@ export function SoTay() {
                                     aria-pressed={the.bookmark.starred}
                                     aria-label={the.bookmark.starred ? t('soTay.boSao', { tu: the.front }) : t('soTay.danhSao', { tu: the.front })}
                                     onClick={() => void boSao(the)}
-                                    className={`flex size-11 shrink-0 items-center justify-center ${laGiaoDienL() ? 'rounded-pill' : 'rounded-md'} border border-line transition-colors duration-200 hover:bg-sunken ${
-                                        the.bookmark.starred ? 'text-warning-ink' : 'text-ink-2'
-                                    }`}
+                                    className="flex size-11 shrink-0 items-center justify-center rounded-md border border-line text-ink-2 transition-colors duration-200 hover:bg-sunken"
                                 >
-                                    <Star size={20} aria-hidden="true" fill={the.bookmark.starred ? 'currentColor' : 'none'} />
+                                    <HinhSao bat={the.bookmark.starred} />
                                 </button>
                             </li>
                         ))}

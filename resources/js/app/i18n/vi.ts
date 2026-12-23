@@ -481,6 +481,8 @@ export const vi = {
         huy: 'Huỷ',
         chiCoTiengViet: 'Hiện chỉ có tiếng Việt.',
         dichMay: 'Bản dịch máy, chưa duyệt.',
+        // Đợt 27
+        dong: 'Đóng',
     },
     noiDung: {
         chuDe: 'Chủ đề',
@@ -1086,6 +1088,9 @@ export const vi = {
         capMuonDat: 'Cấp muốn đạt',
         soTuMoiGiaiThich: 'Số từ chưa học đưa vào mỗi lượt học. Thẻ cần ôn không tính vào số này.',
         denMuc: 'Đến mục',
+        // Đợt 27
+        rungKhiCham: 'Rung khi chạm',
+        rungKhiChamMoTa: 'Rung nhẹ khi chọn, khi trả lời đúng hay sai. Chỉ trên máy này.',
     },
     mucTieu: {
         duHoc: 'Du học',

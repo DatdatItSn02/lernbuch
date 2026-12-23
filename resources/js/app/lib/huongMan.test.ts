@@ -1,0 +1,35 @@
+import { describe, expect, it } from 'vitest';
+import { lopVao } from './huongMan';
+
+// Đợt 27k: hướng của màn mới khi chuyển trang.
+const MUC = ['/hom-nay', '/khoa-hoc', '/chu-de', '/bai-tap', '/tra-tu'];
+const viTri = (d: string) => MUC.findIndex((m) => d === m || d.startsWith(`${m}/`));
+
+describe('lopVao', () => {
+    it('đổi mục ở thanh dưới: vào từ phía của mục đó', () => {
+        expect(lopVao('/hom-nay', '/chu-de', false, viTri)).toBe('lb-vao-phai');
+        expect(lopVao('/chu-de', '/hom-nay', false, viTri)).toBe('lb-vao-trai');
+    });
+
+    it('trong một mục: vào sâu từ phải, ra ngoài từ trái, cùng cấp thì mờ dần', () => {
+        expect(lopVao('/khoa-hoc', '/khoa-hoc/K01', false, viTri)).toBe('lb-vao-phai');
+        expect(lopVao('/khoa-hoc/K01/S01', '/khoa-hoc/K01', false, viTri)).toBe('lb-vao-trai');
+        expect(lopVao('/khoa-hoc/K01', '/khoa-hoc/K02', false, viTri)).toBe('lb-vao-mo');
+    });
+
+    it('nút quay lại của trình duyệt luôn vào từ trái, dù mục nằm bên phải', () => {
+        expect(lopVao('/hom-nay', '/chu-de', true, viTri)).toBe('lb-vao-trai');
+    });
+
+    it('màn ngoài thanh dưới (Cài đặt) so theo độ sâu; cùng đường thì không chuyển động', () => {
+        expect(lopVao('/hom-nay', '/cai-dat', false, viTri)).toBe('lb-vao-mo');
+        expect(lopVao('/cai-dat', '/cai-dat/hien-thi', false, viTri)).toBe('lb-vao-phai');
+        expect(lopVao('/hom-nay', '/hom-nay', false, viTri)).toBe('');
+    });
+
+    it('màn làm bài có khung đứng yên ở đáy chỉ mờ dần; danh sách của nó thì vẫn có hướng', () => {
+        for (const d of ['/doc/7', '/nghe/4', '/nghe/4/loi-thoai', '/viet/9', '/noi/bo-de', '/de-luyen/3']) expect(lopVao('/hom-nay', d, false, viTri)).toBe('lb-vao-mo');
+        expect(lopVao('/bai-tap', '/doc', false, viTri)).toBe('lb-vao-mo');
+        expect(lopVao('/bai-tap', '/nghe', true, viTri)).toBe('lb-vao-trai');
+    });
+});

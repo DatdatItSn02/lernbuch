@@ -6,6 +6,7 @@ import { AnhPhu, CHU_TREN_ANH, nenBia } from './OAnh';
 import type { Bia } from '../lib/bia';
 import { useDemLen } from '../lib/demLen';
 import type { NgayHoc } from '../lib/hoc';
+import { rung } from '../lib/rung';
 import { giamChuyenDong } from '../state/store';
 import { so as dinhSo, t } from '../i18n';
 
@@ -75,11 +76,7 @@ export function MungXong({
     // Rung nhẹ một lần (mỗi kiểu); giấy rơi gỡ khỏi DOM sau 3,5 giây
     useEffect(() => {
         if (giam) return;
-        try {
-            navigator.vibrate?.(kieu === 'lon' ? [18, 60, 28] : 18);
-        } catch {
-            /* trình duyệt chặn rung */
-        }
+        rung(kieu === 'lon' ? 'xongLon' : 'xong');
         const h = window.setTimeout(() => setConGiay(false), 3500);
         return () => window.clearTimeout(h);
     }, [kieu, giam]);

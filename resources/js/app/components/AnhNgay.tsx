@@ -1,13 +1,16 @@
-import { ChevronRight, Star, Volume2, X } from 'lucide-react';
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+import { ChevronRight, Volume2 } from 'lucide-react';
+import { useRef, useState, type RefObject } from 'react';
 import { Link } from 'react-router';
 import { nghe } from '../lib/amThanh';
 import { api } from '../lib/api';
 import { srcSetAnh, tuChinh, type AnhNgay, type TuAnh } from '../lib/anhNgay';
 import type { SoTay } from '../lib/noiDung';
+import { rung } from '../lib/rung';
 import { quenDaTai } from '../lib/useApi';
 import { useTaiKhoan } from '../state/taiKhoan';
 import { t } from '../i18n';
+import { HinhSao } from './HinhSao';
+import { Phieu } from './Phieu';
 
 // Giao diện L, đợt 4: ảnh của ngày kèm nhãn từ (Hôm nay, màn Ảnh hôm nay) và phiếu từ mở khi bấm nhãn.
 
@@ -19,31 +22,21 @@ const kep = (v: number) => Math.min(92, Math.max(8, v));
  */
 export function AnhCuaNgay({ anh, kieu }: { anh: AnhNgay; kieu: 'the' | 'lon' }) {
     const [mo, setMo] = useState<number | null>(null);
-    const nhan = useRef(new Map<string, HTMLButtonElement>());
+    // Nhãn vừa bấm: phiếu đóng thì tiêu điểm về đúng nhãn đó
+    const nhanBam = useRef<HTMLButtonElement | null>(null);
     const chinh = tuChinh(anh);
     const iChinh = chinh ? anh.words.indexOf(chinh) : -1;
     const n = anh.words.length;
 
-    const dong = () => {
-        const i = mo;
-        setMo(null);
-        if (i === null) return;
-        // Cùng một từ có thể có hai nhãn (nhãn theo toạ độ ở máy tính, nhãn góc ở điện thoại): trả tiêu điểm về nhãn đang hiện
-        const ung = [nhan.current.get(`${i}-p`), nhan.current.get(`${i}-c`)].filter((e): e is HTMLButtonElement => !!e);
-        requestAnimationFrame(() => (ung.find((e) => e.offsetParent !== null) ?? ung[0])?.focus());
-    };
-
     const nutNhan = (w: TuAnh, i: number, lop: string, viTri: boolean) => (
         <button
             key={`${i}-${viTri ? 'p' : 'c'}`}
-            ref={(el) => {
-                const khoa = `${i}-${viTri ? 'p' : 'c'}`;
-                if (el) nhan.current.set(khoa, el);
-                else nhan.current.delete(khoa);
-            }}
             type="button"
             aria-haspopup="dialog"
-            onClick={() => setMo(i)}
+            onClick={(e) => {
+                nhanBam.current = e.currentTarget;
+                setMo(i);
+            }}
             style={viTri ? { left: `${kep(w.x)}%`, top: `${kep(w.y)}%` } : undefined}
             className={`absolute min-h-11 max-w-[80%] items-center gap-1.5 rounded-pill bg-paper px-4 text-label text-ink shadow-raised transition-transform duration-200 hover:-translate-y-0.5 ${lop}`}
         >
@@ -90,7 +83,7 @@ export function AnhCuaNgay({ anh, kieu }: { anh: AnhNgay; kieu: 'the' | 'lon' })
                 </>
             )}
 
-            {mo !== null && anh.words[mo] && <PhieuTu tu={anh.words[mo]} onDong={dong} />}
+            {mo !== null && anh.words[mo] && <PhieuTu tu={anh.words[mo]} onDong={() => setMo(null)} nut={nhanBam} />}
         </div>
     );
 }
@@ -102,7 +95,7 @@ export function NutNghe({ tu }: { tu: TuAnh }) {
             type="button"
             aria-label={t('anhNgay.nghe', { tu: tu.front })}
             onClick={() => void nghe(tu.front, { url: tu.card?.audio ?? null })}
-            className="grid size-11 shrink-0 place-items-center rounded-pill text-ink hover:bg-sunken"
+            className="grid size-11 shrink-0 place-items-center rounded-md text-ink hover:bg-sunken"
         >
             <Volume2 size={22} aria-hidden="true" />
         </button>
@@ -122,6 +115,7 @@ export function NutSao({ tu }: { tu: TuAnh }) {
 
     const doi = async () => {
         const moi = !sao;
+        rung(moi ? 'dung' : 'cham');
         setSao(moi);
         setLoi(false);
         try {
@@ -142,9 +136,9 @@ export function NutSao({ tu }: { tu: TuAnh }) {
                 aria-label={t('anhNgay.luu', { tu: tu.front })}
                 aria-pressed={sao}
                 onClick={() => void doi()}
-                className="grid size-11 shrink-0 place-items-center rounded-pill text-ink hover:bg-sunken"
+                className="grid size-11 shrink-0 place-items-center rounded-md text-ink hover:bg-sunken"
             >
-                <Star size={22} aria-hidden="true" className={sao ? 'fill-current text-tim' : ''} />
+                <HinhSao bat={sao} co={22} />
             </button>
             {loi && (
                 <span role="alert" className="text-label font-semibold text-danger">
@@ -155,36 +149,11 @@ export function NutSao({ tu }: { tu: TuAnh }) {
     );
 }
 
-/** Phiếu từ: hộp thoại nhỏ ở đáy màn. Mở thì tiêu điểm vào nút Đóng; Esc đóng (nơi mở trả tiêu điểm về nhãn đã bấm). */
-export function PhieuTu({ tu, onDong }: { tu: TuAnh; onDong: () => void }) {
-    const id = useId();
-    const nutDong = useRef<HTMLButtonElement>(null);
-    useEffect(() => nutDong.current?.focus(), []);
-
-    const phim = (e: KeyboardEvent<HTMLDivElement>) => {
-        if (e.key === 'Escape') {
-            e.preventDefault();
-            onDong();
-        }
-    };
-
+/** Phiếu từ trên ảnh (đợt 27k: dùng Phieu chung, kéo xuống để đóng). nut: nhãn đã bấm, để trả tiêu điểm về. */
+export function PhieuTu({ tu, onDong, nut }: { tu: TuAnh; onDong: () => void; nut?: RefObject<HTMLElement | null> }) {
     return (
-        <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={id}
-            onKeyDown={phim}
-            className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-sm rounded-lg border border-line bg-sheet p-5 shadow-raised md:bottom-8"
-        >
-            <div className="flex items-start justify-between gap-3">
-                <p id={id} lang="de" className="text-title font-bold">
-                    {tu.front}
-                </p>
-                <button ref={nutDong} type="button" onClick={onDong} aria-label={t('anhNgay.dong')} className="-mt-2 -mr-2 grid size-11 shrink-0 place-items-center rounded-pill hover:bg-sunken">
-                    <X size={20} aria-hidden="true" />
-                </button>
-            </div>
-            <p className="mt-1 text-body text-ink-2">{tu.meaning}</p>
+        <Phieu tieuDe={tu.front} langTieuDe="de" onDong={onDong} nut={nut}>
+            <p className="text-body text-ink-2">{tu.meaning}</p>
             <div className="mt-3 flex flex-wrap items-center gap-2">
                 <NutNghe tu={tu} />
                 <NutSao tu={tu} />
@@ -194,6 +163,6 @@ export function PhieuTu({ tu, onDong }: { tu: TuAnh; onDong: () => void }) {
                     </Link>
                 )}
             </div>
-        </div>
+        </Phieu>
     );
 }

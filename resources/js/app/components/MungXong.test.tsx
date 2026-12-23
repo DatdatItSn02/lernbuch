@@ -24,7 +24,7 @@ describe('MungXong', () => {
         expect(giay.getAttribute('aria-hidden')).toBe('true');
         expect(giay.querySelectorAll('i')).toHaveLength(30);
         expect(rung).toHaveBeenCalledTimes(1);
-        expect(rung).toHaveBeenCalledWith(18);
+        expect(rung).toHaveBeenCalledWith([12, 60, 24]);
         expect(screen.getByText('Hallo!').getAttribute('lang')).toBe('de');
         expect(document.querySelector('[data-mung] img')?.getAttribute('loading')).toBe('eager');
         fireEvent.click(screen.getByRole('button', { name: 'Đóng' }));
@@ -32,7 +32,7 @@ describe('MungXong', () => {
         unmount();
         ve(<MungXong bia={bia('k01')} tua="Xong chủ đề!" kieu="lon" dong={{ to: '/chu-de' }} tenDong="Đóng" />);
         expect(document.querySelectorAll('[data-giay] i')).toHaveLength(64);
-        expect(rung).toHaveBeenLastCalledWith([18, 60, 28]);
+        expect(rung).toHaveBeenLastCalledWith([12, 60, 12, 60, 24]);
         expect(screen.getByRole('link', { name: 'Đóng' }).getAttribute('href')).toBe('/chu-de');
     });
 

@@ -14,6 +14,7 @@ import { DocLoiThoai } from '../../components/nghe/DocLoiThoai';
 import { Kbd } from '../../components/Kbd';
 import { chamCau, deTron, laTracNghiem, tachDe, type Diem, type LoaiCau } from '../../lib/baiTap';
 import { tron } from '../../lib/luyen';
+import { rung } from '../../lib/rung';
 import { GiaiThichViet } from '../../components/ChiCoTiengViet';
 import { so, t } from '../../i18n';
 import { DaiKetQua, NutDay, laGo, laNut, phimNghe, useTieuDiemTiep } from '../hoc/chung';
@@ -356,6 +357,7 @@ function MotCau({
                 setKq({ diem, traLoi, chon, cho: true });
                 return;
             }
+            rung(diem === 2 ? 'dung' : diem === 1 ? 'cham' : 'sai');
             setKq({ diem, traLoi, chon });
             onTraLoi(diem, traLoi);
         },

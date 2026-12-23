@@ -1,9 +1,10 @@
 import { ChartNoAxesColumn, CircleUserRound, CloudOff, Dumbbell, Library, MessageCircleQuestion, MessageSquareText, Route, Search, Settings, Star, Sunrise } from 'lucide-react';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { ChoGui } from './ChoGui';
 import { coTabAi } from '../lib/ai';
 import { useCoMang } from '../lib/mang';
+import { rung } from '../lib/rung';
 import { useTaiKhoan } from '../state/taiKhoan';
 import { t, type Khoa } from '../i18n';
 
@@ -31,6 +32,9 @@ const MUC_TAI_KHOAN: Muc[] = [
 ];
 
 const dangMo = (m: Muc, duong: string) => duong === m.to || duong.startsWith(`${m.to}/`) || (m.cung ?? []).some((p) => duong.startsWith(p));
+
+/** Thứ tự của mục chính chứa đường dẫn này (0–4), -1 khi không thuộc mục nào. Dùng cho hướng chuyển màn (lib/huongMan.ts). */
+export const viTriMuc = (duong: string): number => NAV_L.findIndex((m) => dangMo(m, duong));
 
 function OTaiKhoan({ coAi }: { coAi: boolean }) {
     const { pathname } = useLocation();
@@ -80,7 +84,7 @@ function OTaiKhoan({ coAi }: { coAi: boolean }) {
                 <span className="hidden md:inline">{t('khung.taiKhoan')}</span>
             </button>
             {mo && (
-                <nav id="o-tai-khoan" aria-label={t('khung.taiKhoan')} className="absolute top-full right-4 mt-2 w-64 rounded-lg border border-line bg-sheet p-2 shadow-raised md:right-0">
+                <nav id="o-tai-khoan" aria-label={t('khung.taiKhoan')} className="lb-bung absolute top-full right-4 mt-2 w-64 rounded-lg border border-line bg-sheet p-2 shadow-raised md:right-0">
                     <ul>
                         {muc.map((m) => {
                             const on = dangMo(m, pathname);
@@ -112,6 +116,7 @@ export function ShellL({ children }: { children: ReactNode }) {
     const firstPath = useRef(pathname);
     const coMang = useCoMang();
     const coAi = coTabAi(useTaiKhoan().toi?.ai);
+    const iMuc = viTriMuc(pathname);
 
     // Chuyển màn hình: lên đầu trang và đặt tiêu điểm vào nội dung mới (lần mở trang đầu thì để nguyên).
     useEffect(() => {
@@ -122,7 +127,8 @@ export function ShellL({ children }: { children: ReactNode }) {
     }, [pathname]);
 
     return (
-        <div className="min-h-dvh bg-paper text-ink">
+        // overflow-x-clip (không phải hidden: thanh trên đang sticky): màn mới trượt vào và ảnh phủ ngang không làm trang rộng ra
+        <div className="min-h-dvh overflow-x-clip bg-paper text-ink">
             <a href="#noi-dung" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-sheet focus:px-4 focus:py-2">
                 {t('khung.boQua')}
             </a>
@@ -173,7 +179,14 @@ export function ShellL({ children }: { children: ReactNode }) {
             </main>
 
             <nav data-an-khi-go aria-label={t('khung.dieuHuong')} className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-sheet pb-[env(safe-area-inset-bottom)] md:hidden print:hidden">
-                <ul className="grid grid-cols-5">
+                {/* Đợt 27k: một viên nền duy nhất, trượt tới mục đang mở */}
+                <span
+                    aria-hidden="true"
+                    data-vien
+                    className="lb-vien pointer-events-none absolute top-2 h-7 w-14 rounded-pill bg-tim-tint"
+                    style={{ '--i': Math.max(0, iMuc), opacity: iMuc < 0 ? 0 : 1 } as CSSProperties}
+                />
+                <ul className="relative grid grid-cols-5">
                     {NAV_L.map((m) => {
                         const on = dangMo(m, pathname);
                         const Icon = m.icon;
@@ -182,9 +195,10 @@ export function ShellL({ children }: { children: ReactNode }) {
                                 <Link
                                     to={m.to}
                                     aria-current={on ? 'page' : undefined}
-                                    className={`flex min-h-16 flex-col items-center justify-center gap-1 text-[calc(0.75rem*var(--type-scale))] leading-tight ${on ? 'font-semibold text-ink' : 'text-ink-2'}`}
+                                    onClick={() => rung('cham')}
+                                    className={`group flex min-h-16 flex-col items-center gap-1 pt-2 pb-1.5 text-center text-[calc(0.75rem*var(--type-scale))] leading-tight ${on ? 'font-semibold text-ink' : 'text-ink-2'}`}
                                 >
-                                    <span className={`flex h-7 w-14 items-center justify-center rounded-pill ${on ? 'bg-tim-tint' : ''}`}>
+                                    <span className="flex h-7 w-14 items-center justify-center transition-transform duration-200 group-active:scale-90 motion-reduce:transition-none">
                                         <Icon size={22} aria-hidden="true" />
                                     </span>
                                     {t(m.khoa)}

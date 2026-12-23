@@ -19,6 +19,7 @@ import { suaHoacCho } from '../lib/ghiSau';
 import { ghiCheDo } from '../lib/cheDoGanNhat';
 import { laGiaoDienL } from '../lib/giaoDien';
 import { giuPhien, phamVi, phienKhiMatMang, tamNgungTrenMay, tuTai } from '../lib/offline';
+import { rung } from '../lib/rung';
 import { quenDaTai } from '../lib/useApi';
 import { GRADES, formatInterval, levelName, stageName, xemTruoc, type Grade } from '../lib/srs';
 import { tuTaiChuDe, useStore } from '../state/store';
@@ -213,10 +214,16 @@ function Phien({ phien, chuDe, chiOn, onExit }: { phien: PhienHoc; chuDe: string
         setBaoNgung(tGhep('hoc.daTamNgung', { tu: <TuDuc the={the} /> }));
     }, [card, reviewing, pos]);
 
+    // Đợt 27k: lật thẻ thì rung nhẹ
+    useEffect(() => {
+        if (revealed) rung('cham');
+    }, [revealed]);
+
     const doGrade = useCallback(
         (g: Grade) => {
             if (!card || reviewing || !revealed) return;
             const before = levels[card.id] ?? 0;
+            rung('chon');
             const d = ketQua(card, g, before, ghi(card, g, shownAt.current), muiGio);
             setLevels((l) => ({ ...l, [card.id]: d.after }));
             setDone((x) => [...x, d]);

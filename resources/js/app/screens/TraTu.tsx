@@ -1,4 +1,4 @@
-import { History, Search, Star, X } from 'lucide-react';
+import { History, Search, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { DongDang, tenSacThai, TuDuc } from '../components/Article';
@@ -8,17 +8,18 @@ import { TraTuAi } from '../components/ai/TraTuAi';
 import { Kbd } from '../components/Kbd';
 import { Sheet } from '../components/Shell';
 import { AnhNho } from '../components/AnhTu';
+import { HinhSao } from '../components/HinhSao';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
 import { coTabAi, GIOI_HAN } from '../lib/ai';
 import { api } from '../lib/api';
 import { docTienDo, TEN_TIEN_DO, TIEN_DO, tenLoaiTu, type KetQuaTra, type MucLichSu, type SoTay, type TienDo } from '../lib/noiDung';
+import { rung } from '../lib/rung';
 import { quenDaTai, useApi, type KetQuaApi } from '../lib/useApi';
 import { useTitle } from '../lib/useTitle';
 import { useStore } from '../state/store';
 import { useTaiKhoan } from '../state/taiKhoan';
 import { so, t } from '../i18n';
 import { NutPhatAm } from '../components/ai/ChamPhatAm';
-import { laGiaoDienL } from '../lib/giaoDien';
 
 /** Ngừng gõ chừng này thì tra. */
 export const CHO_TRA_MS = 250;
@@ -68,6 +69,7 @@ export function TraTu() {
 
     const batSao = async (the: KetQuaTra) => {
         const sao = !the.starred;
+        rung(sao ? 'dung' : 'cham');
         const doi = (s: boolean) => kq.sua((cu) => ({ ...cu, data: cu.data.map((x) => (x.id === the.id ? { ...x, starred: s } : x)) }));
         doi(sao);
         try {
@@ -237,9 +239,9 @@ function KetQua({ the, onMo, onSao }: { the: KetQuaTra; onMo: () => void; onSao:
                 aria-pressed={the.starred}
                 aria-label={t('traTu.themSao', { tu: the.front })}
                 onClick={onSao}
-                className={`flex size-11 shrink-0 items-center justify-center ${laGiaoDienL() ? 'rounded-pill' : 'rounded-md'} border border-line transition-colors duration-200 hover:bg-sunken ${the.starred ? 'text-warning-ink' : 'text-ink-2'}`}
+                className="flex size-11 shrink-0 items-center justify-center rounded-md border border-line text-ink-2 transition-colors duration-200 hover:bg-sunken"
             >
-                <Star size={20} aria-hidden="true" fill={the.starred ? 'currentColor' : 'none'} />
+                <HinhSao bat={the.starred} />
             </button>
         </li>
     );
