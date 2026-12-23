@@ -67,6 +67,20 @@ dat	vitest	-	resources/js/app/App.test.tsx	App: điều hướng › đường d
 dat	vitest	-	resources/js/app/App.test.tsx	App: điều hướng › Bảng động từ thuộc mục Ngữ pháp, Số nhiều thuộc mục Bài tập
 dat	vitest	-	resources/js/app/App.test.tsx	App: điều hướng › bấm mục điều hướng thì đổi màn hình, đổi tiêu đề và đặt tiêu điểm vào nội dung
 dat	vitest	-	resources/js/app/App.test.tsx	App: điều hướng › trang học và lượt làm bài không có thanh điều hướng
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › tiếng Việt, thay tham số
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › thiếu tham số thì giữ chỗ trống {ten} để dễ thấy, không làm hỏng câu
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › ngôn ngữ chưa có bản dịch (tiếng Anh) thì hiện tiếng Việt, không hiện mã khoá
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › bản dịch thiếu một phần: khoá đã dịch hiện bản dịch, khoá thiếu hiện tiếng Việt; mã vùng dùng bản chung
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › mã ngôn ngữ rỗng hoặc lạ không làm vỡ: dùng tiếng Việt
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › số viết theo tiếng Việt
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › từ điển tiếng Việt: mọi chữ khác rỗng, không thừa khoảng trắng đầu cuối
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	cả màn hình khi tài khoản đặt tiếng Anh mà chưa có bản dịch › Cài đặt vẫn hiện đủ chữ tiếng Việt
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › cùng tập khoá với vi.ts và cùng tham số ở từng khoá (hai vế số nhiều cũng vậy)
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › không còn chữ có dấu tiếng Việt, trừ tên riêng "Tiếng Việt"; không rỗng
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › số nhiều đúng với 0, 1, 2, kể cả n đã qua so() (là chữ)
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › tiếng Việt không có "||" nên không bị cắt; khoá thiếu trong bản dịch thì lùi về tiếng Việt
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	chọn tiếng của trang và tải từ điển › maTrang: cookie hợp lệ thắng <html lang>; cookie lạ bị bỏ; lang có mã vùng; lạ hết thì vi
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	chọn tiếng của trang và tải từ điển › taiNgonNgu("en") nạp từ điển tiếng Anh và đặt <html lang>; "vi" không nạp gì
 dat	vitest	-	resources/js/app/components/AnhNgay.test.tsx	Ảnh của ngày: lớp hiển thị của nhãn › phủ ngang (Hôm nay): điện thoại chỉ hiện nhãn của từ chính, nhãn khác từ md; không nhãn nào vừa hidden vừa inline-flex
 dat	vitest	-	resources/js/app/components/AnhNgay.test.tsx	Ảnh của ngày: lớp hiển thị của nhãn › kiểu lớn (màn Ảnh hôm nay): mọi nhãn hiện, không có nhãn góc
 dat	vitest	-	resources/js/app/components/AnhNgay.test.tsx	Ảnh của ngày: nhãn và phiếu từ › ảnh lớn có đủ nhãn theo toạ độ, chữ Đức có lang="de"
@@ -243,545 +257,17 @@ dat	vitest	-	resources/js/app/components/ThuVienL.test.tsx	DongThuVien: ngon, th
 dat	vitest	-	resources/js/app/components/ThuVienL.test.tsx	DongThuVien: ngon, thanh (đợt 5e) › thanh: aria-hidden, làm tròn; quá 100 ra 100%, âm ra 0%; không truyền thì không có
 dat	vitest	-	resources/js/app/components/ThuVienL.test.tsx	SauNut › L: chưa bấm thì chưa có ô nhập; bấm thì ô đầu giữ tiêu điểm; đóng rồi mở lại vẫn còn chữ
 dat	vitest	-	resources/js/app/components/ThuVienL.test.tsx	SauNut › giao diện cũ: không có nút, ô nhập hiện sẵn
-dat	vitest	-	resources/js/app/components/VanBanMd.test.tsx	VanBanMd › ra đúng thẻ: bảng có thead và khung cuộn ngang, danh sách, trích dẫn, đậm, nghiêng
+dat	vitest	-	resources/js/app/components/VanBanMd.test.tsx	VanBanMd › ra đúng thẻ: bảng có thead và khung cuộn ngang, ô đầu hàng là nhãn, danh sách, khối trích, đậm, nghiêng
 dat	vitest	-	resources/js/app/components/VanBanMd.test.tsx	VanBanMd › chữ có thẻ HTML hiện thành chữ, không thành phần tử
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › tiếng Việt, thay tham số
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › thiếu tham số thì giữ chỗ trống {ten} để dễ thấy, không làm hỏng câu
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › ngôn ngữ chưa có bản dịch (tiếng Anh) thì hiện tiếng Việt, không hiện mã khoá
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › bản dịch thiếu một phần: khoá đã dịch hiện bản dịch, khoá thiếu hiện tiếng Việt; mã vùng dùng bản chung
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › mã ngôn ngữ rỗng hoặc lạ không làm vỡ: dùng tiếng Việt
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › số viết theo tiếng Việt
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › từ điển tiếng Việt: mọi chữ khác rỗng, không thừa khoảng trắng đầu cuối
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	cả màn hình khi tài khoản đặt tiếng Anh mà chưa có bản dịch › Cài đặt vẫn hiện đủ chữ tiếng Việt
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › cùng tập khoá với vi.ts và cùng tham số ở từng khoá (hai vế số nhiều cũng vậy)
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › không còn chữ có dấu tiếng Việt, trừ tên riêng "Tiếng Việt"; không rỗng
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › số nhiều đúng với 0, 1, 2, kể cả n đã qua so() (là chữ)
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › tiếng Việt không có "||" nên không bị cắt; khoá thiếu trong bản dịch thì lùi về tiếng Việt
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	chọn tiếng của trang và tải từ điển › maTrang: cookie hợp lệ thắng <html lang>; cookie lạ bị bỏ; lang có mã vùng; lạ hết thì vi
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	chọn tiếng của trang và tải từ điển › taiNgonNgu("en") nạp từ điển tiếng Anh và đặt <html lang>; "vi" không nạp gì
-dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 1. máy có giọng Đức, thẻ có file: đọc bằng giọng trình duyệt, không tạo Audio; nghe chậm ở 0,6
-dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 2. máy có giọng nam và nữ: từ và câu ví dụ cùng một giọng nữ
-dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 3. máy không có giọng Đức, có file: phát file; nghe chậm 0,65, giữ cao độ
-dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 4. trình duyệt không có speechSynthesis, có file: phát file ngay, không ném lỗi
-dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 5. giọng trình duyệt lỗi thật, có file: phát file
-dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 6. bấm nghe lần nữa khi đang đọc: lần trước interrupted, không rơi xuống file
-dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 7. không giọng Đức, file 404: trả no-voice (lời nhắc của giọng trình duyệt), không ném lỗi
-dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 8. không giọng Đức, không file: no-voice; trình duyệt chặn phát file cũng vậy
-dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 9. mất mạng với giọng qua mạng: phát file ngay; giọng cài trên máy thì vẫn đọc bằng giọng trình duyệt
-dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 9b. mất mạng, giọng qua mạng mà thẻ không có file: vẫn thử giọng trình duyệt
-dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 10. file dự phòng đang phát rồi bấm nghe lại: file dừng, lần trước interrupted
-dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nút nghe với file audio › file lỗi, máy không có giọng Đức: nút báo nhẹ cách thêm giọng, trang vẫn dùng được
-dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nút nghe với file audio › có file và có giọng Đức: bấm nghe chậm thì đọc bằng giọng trình duyệt ở 0,6, không phát file
-dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nút nghe với file audio › có file, máy không có giọng Đức: nút phát file, không báo gì
-dat	vitest	-	resources/js/app/lib/anhNgay.test.ts	diemTrongKhung › khung cùng tỉ lệ ảnh: đúng phần trăm
-dat	vitest	-	resources/js/app/lib/anhNgay.test.ts	diemTrongKhung › khung dẹt: ảnh cao hơn khung, cắt trên dưới theo điểm giữ; vật bị cắt mất có toạ độ ngoài khung
-dat	vitest	-	resources/js/app/lib/anhNgay.test.ts	diemTrongKhung › khung đứng: cắt hai bên
-dat	vitest	-	resources/js/app/lib/anhNgay.test.ts	xepNhan › nhãn đủ chỗ thì nằm đúng vật; sát mép thì đẩy vào cho đủ chữ
-dat	vitest	-	resources/js/app/lib/anhNgay.test.ts	xepNhan › vật nằm ngoài khung, nhãn không hiện (rộng 0) hay rộng hơn khung: ẩn
-dat	vitest	-	resources/js/app/lib/anhNgay.test.ts	xepNhan › hai nhãn chồng nhau: nhãn sau nhích xuống hoặc lên vừa đủ; hết chỗ thì ẩn
-dat	vitest	-	resources/js/app/lib/api.test.ts	api: gọi /api/v1 › gửi JSON kèm mã XSRF lấy từ cookie, trả về dữ liệu
-dat	vitest	-	resources/js/app/lib/api.test.ts	api: gọi /api/v1 › 401: chuyển về trang đăng nhập và báo lỗi
-dat	vitest	-	resources/js/app/lib/api.test.ts	api: gọi /api/v1 › 403 chưa xác minh email: chuyển tới trang gửi lại thư
-dat	vitest	-	resources/js/app/lib/api.test.ts	api: gọi /api/v1 › 403 tài khoản bị khoá: chuyển về trang đăng nhập (máy chủ đã đăng xuất phiên)
-dat	vitest	-	resources/js/app/lib/api.test.ts	api: gọi /api/v1 › 403 khác (không có quyền): không chuyển trang
-dat	vitest	-	resources/js/app/lib/api.test.ts	api: gọi /api/v1 › 422: lấy được lỗi của từng ô, không chuyển trang
-dat	vitest	-	resources/js/app/lib/api.test.ts	api: gọi /api/v1 › mất mạng: lỗi mat_mang, trạng thái 0
-dat	vitest	-	resources/js/app/lib/api.test.ts	api: gọi /api/v1 › máy chủ trả trang lỗi không phải JSON: vẫn báo lỗi đúng trạng thái
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: đúng chữ
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: thừa khoảng trắng hai đầu và ở giữa
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: bỏ dấu câu ở cuối
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: thêm dấu câu ở cuối
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: gõ ae thay ä
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: gõ ss thay ß
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: chữ có dấu viết tổ hợp (NFD)
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: sai hoa thường, câu không phân biệt
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: sai hoa thường, câu có phân biệt
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: gõ ae thay ä ở câu có phân biệt hoa thường
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: gạch nối thay khoảng trắng
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: khớp một trong các đáp án
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: sai
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: thiếu một chữ
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: để trống
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: chỉ có khoảng trắng
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: chỉ có dấu câu
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › sửa lỗi: để nguyên câu sai
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › sửa lỗi: đề có chữ đậm, để nguyên
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › sửa lỗi: sửa đúng cả câu
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › sửa lỗi: câu khác nhưng có đúng phần đã sửa
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › sửa lỗi: sửa sai chỗ
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › sửa lỗi: phần đã sửa phải là cả chữ
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › sửa lỗi: để trống
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › sắp xếp: đúng thứ tự
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › sắp xếp: không phân biệt hoa thường
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › sắp xếp: sai thứ tự
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › sắp xếp: để trống
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › trắc nghiệm: chọn đúng
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › trắc nghiệm: chọn sai
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › trắc nghiệm: phải đúng nguyên chữ của lựa chọn
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › trắc nghiệm một lựa chọn: chấm như câu điền
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › bỏ khoảng trắng thừa và dấu câu cuối, giữ hoa thường
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	đề bài › tách chữ đậm và chỗ trống
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	gửi kết quả › gửi được thì không giữ lại gì
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	gửi kết quả › mất mạng: giữ trên máy, lần sau gửi tiếp theo thứ tự; máy chủ lỗi tạm thì dừng chờ lần sau
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	gửi kết quả › máy chủ từ chối hẳn (422): báo lỗi, không giữ lại để gửi mãi
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	gửi kết quả › hàng chờ hỏng (chữ lạ trong bộ nhớ trình duyệt) thì coi như trống
-dat	vitest	-	resources/js/app/lib/baiTap.test.ts	gửi kết quả › nhớ cách chấm trên máy; giá trị lạ về chấm ngay từng câu
-dat	vitest	-	resources/js/app/lib/banPhim.test.ts	useBanPhim › bàn phím cao 300 thì biến CSS là 300px; gỡ thì xoá
-dat	vitest	-	resources/js/app/lib/banPhim.test.ts	useBanPhim › phóng to bằng hai ngón không phải bàn phím; trình duyệt không có visualViewport thì là 0
-dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › für: không
-dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › Tschüss: không
-dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › Straße: không
-dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › schön: không
-dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › ÄÖÜẞ: không
-dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › Café: không
-dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › null eins: không
-dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › : không
-dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › tê: có
-dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › đa: có
-dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › Đ: có
-dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › muốn: có
-dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › hâben: có
-dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › ư: có
-dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › ơ: có
-dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › kôme: có
-dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › ế: có
-dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › mà: có
-dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › tẹ: có
-dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › chữ tách dấu (NFD) cũng nhận ra
-dat	vitest	-	resources/js/app/lib/banPhim.test.ts	chenVaoO › chèn tại con trỏ, thay phần đang bôi đen, bắn sự kiện input
-dat	vitest	-	resources/js/app/lib/banPhim.test.ts	chenVaoO › ô khoá, ô đủ chữ, không có ô: không chèn
-dat	vitest	-	resources/js/app/lib/baoLoiMay.test.ts	baoLoiMay › lỗi thường: gửi đúng kind, message, stack và path không có chuỗi truy vấn
-dat	vitest	-	resources/js/app/lib/baoLoiMay.test.ts	baoLoiMay › không gửi: LoiApi, AbortError, lỗi mạng, lỗi tải chunk, lỗi từ tiện ích, lúc mất mạng
-dat	vitest	-	resources/js/app/lib/baoLoiMay.test.ts	baoLoiMay › mỗi thông điệp một lần, tối đa 5 lỗi mỗi lần tải trang; gửi hỏng thì bỏ qua
-dat	vitest	-	resources/js/app/lib/baoLoiMay.test.ts	baoLoiMay › nhận ra lỗi tải chunk
-dat	vitest	-	resources/js/app/lib/bia.test.ts	ảnh bìa › danh sách khớp public/anh/bia/bia.json (tên, điểm nhìn, màu nền)
-dat	vitest	-	resources/js/app/lib/bia.test.ts	ảnh bìa › mỗi ảnh có đủ hai cỡ trong public/
-dat	vitest	-	resources/js/app/lib/bia.test.ts	ảnh bìa › bia theo tên; chủ đề vừa theo slug
-dat	vitest	-	resources/js/app/lib/bia.test.ts	ảnh bìa › đợt 12: bìa theo chủ đề nhỏ và mã chương
-dat	vitest	-	resources/js/app/lib/boThe.test.ts	slug của bộ › slugBo, idBo cùng mẫu với máy chủ
-dat	vitest	-	resources/js/app/lib/boThe.test.ts	slug của bộ › duongVe: bộ, chủ đề, Hôm nay
-dat	vitest	-	resources/js/app/lib/boThe.test.ts	ô của thẻ tự viết › oTuThe: bỏ mạo từ ở mặt trước, nghĩa theo tiếng đang dùng, thiếu thì lấy nghĩa có
-dat	vitest	-	resources/js/app/lib/boThe.test.ts	ô của thẻ tự viết › oDaDoi: chỉ ô đã đổi; câu ví dụ và nghĩa của nó đi cùng nhau
-dat	vitest	-	resources/js/app/lib/chang.test.ts	chặng leo núi › sáu chặng, độ cao tăng dần
-dat	vitest	-	resources/js/app/lib/chang.test.ts	chặng leo núi › mocKe
-dat	vitest	-	resources/js/app/lib/chang.test.ts	chặng leo núi › stageName luôn là tên chặng, có hay không có data-skin (đợt 10)
-dat	vitest	-	resources/js/app/lib/chang.test.ts	chặng leo núi › giảm chuyển động theo Cài đặt
-dat	vitest	-	resources/js/app/lib/cheDoGanNhat.test.ts	chế độ gần nhất › mặc định Flashcard; ghi rồi đọc; giá trị lạ là Flashcard
-dat	vitest	-	resources/js/app/lib/cheDoGanNhat.test.ts	chế độ gần nhất › đường bắt đầu theo gói
-dat	vitest	-	resources/js/app/lib/cheDoGanNhat.test.ts	chế độ gần nhất › localStorage ném lỗi: đọc ra Flashcard, ghi không ném
-dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › giống hệt
-dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › sai chữ hoa danh từ
-dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › Strasse cho Straße
-dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › schoen cho schön
-dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › một lỗi gõ ở từ dài
-dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › lỗi gõ ở từ 3 chữ là sai
-dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › thiếu một từ giữa câu
-dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › thừa một từ
-dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › đổi chỗ hai từ
-dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › bài gõ rỗng
-dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › đáp án có dấu câu và số
-dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › geht's và E-Mail là một từ
-dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › mảnh giữ cả từ đáp án và từ đã gõ: sai có cả hai, thiếu không có chữ gõ, thừa không có đáp án
-dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › từ gõ "geht s" (tách lược) không khớp một từ geht's; đáp án không có từ nào thì điểm 100
-dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › chữ tổ hợp (NFD) tính như chữ dựng sẵn (NFC)
-dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › đếm lỗi cho dòng tóm tắt: saiGo tính chung với sai
-dat	vitest	-	resources/js/app/lib/chuoiNgay.test.ts	tuanNay › bảy ngày từ thứ Hai; học, đóng băng, nghỉ, bỏ lỡ, hôm nay chưa học, chưa tới
-dat	vitest	-	resources/js/app/lib/chuoiNgay.test.ts	tuanNay › hôm nay đã học thì ô hôm nay là có học; ngày nghỉ mà vẫn học cũng là có học
-dat	vitest	-	resources/js/app/lib/chuoiNgay.test.ts	tuanNay › Chủ nhật là ngày cuối tuần, không phải ngày đầu; tuần vắt qua hai năm
-dat	vitest	-	resources/js/app/lib/deLuyen.test.ts	diemTuCham › 10 điểm, 2/3 ý, mức 2: 7
-dat	vitest	-	resources/js/app/lib/deLuyen.test.ts	diemTuCham › 10 điểm, 2/3 ý, mức 1: 5
-dat	vitest	-	resources/js/app/lib/deLuyen.test.ts	diemTuCham › 10 điểm, 3/3 ý, mức 2: 10
-dat	vitest	-	resources/js/app/lib/deLuyen.test.ts	diemTuCham › 10 điểm, 3/3 ý, mức 1: 7
-dat	vitest	-	resources/js/app/lib/deLuyen.test.ts	diemTuCham › 10 điểm, 3/3 ý, mức 0: 4
-dat	vitest	-	resources/js/app/lib/deLuyen.test.ts	diemTuCham › 10 điểm, 0/3 ý, mức 2: 0
-dat	vitest	-	resources/js/app/lib/deLuyen.test.ts	diemTuCham › 10 điểm, 1/4 ý, mức 2: 3
-dat	vitest	-	resources/js/app/lib/deLuyen.test.ts	diemTuCham › 40 điểm, 2/3 ý, mức 1: 19
-dat	vitest	-	resources/js/app/lib/deLuyen.test.ts	diemTuCham › 6 điểm, 1/1 ý, mức 1: 4
-dat	vitest	-	resources/js/app/lib/deLuyen.test.ts	phanTiep › phần chưa nộp đứng sau trước, rồi quay lại đầu đề, không tính chính nó
-dat	vitest	-	resources/js/app/lib/demLen.test.ts	useDemLen › bắt đầu từ tu, tới đích sau thời gian chờ và thời gian chạy
-dat	vitest	-	resources/js/app/lib/demLen.test.ts	useDemLen › giảm chuyển động thì trả đích ngay
-dat	vitest	-	resources/js/app/lib/demLen.test.ts	useDemLen › gỡ component thì huỷ khung hình
-dat	vitest	-	resources/js/app/lib/demNguoc.test.ts	chuConLai › từ một giờ trở lên HH:MM:SS, dưới một giờ MM:SS
-dat	vitest	-	resources/js/app/lib/demNguoc.test.ts	chuConLai › lỗi: số âm là 00:00
-dat	vitest	-	resources/js/app/lib/demNguoc.test.ts	useConLai › giảm theo giây và dừng ở 0; gỡ thì dọn setInterval
-dat	vitest	-	resources/js/app/lib/demNguoc.test.ts	useConLai › lỗi: không có mốc thì null
-dat	vitest	-	resources/js/app/lib/docDong.test.ts	useDoc › có mốc thời gian: chia đều khoảng của câu; câu không có mốc cuối thì theo độ dài
-dat	vitest	-	resources/js/app/lib/docDong.test.ts	useDoc › không có onboundary: ước tính theo đồng hồ, chậm hơn khi nghe chậm, không quá độ dài câu
-dat	vitest	-	resources/js/app/lib/docDong.test.ts	useDoc › có onboundary: theo trình duyệt, đồng hồ không ghi đè
-dat	vitest	-	resources/js/app/lib/docDong.test.ts	useGiongMay › phát từ câu bất kỳ, dừng, phát tiếp đúng câu, đổi tốc độ
-dat	vitest	-	resources/js/app/lib/docDong.test.ts	chuTheoViTri: chữ đã đọc, đang đọc, chưa tới
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › hằng số khớp
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S, D của thẻ mới
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › nhớ sau 0 ngày với S = 1
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › nhớ sau 1 ngày với S = 1
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › nhớ sau 3 ngày với S = 3
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › nhớ sau 30 ngày với S = 30
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › nhớ sau 10 ngày với S = 2.31
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › nhớ sau 100 ngày với S = 30
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › nhớ sau 400 ngày với S = 9999.99
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › nhớ sau 5 ngày với S = 0.01
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S = 0.01: khoảng 1 ngày, mức 1
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S = 0.49: khoảng 1 ngày, mức 1
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S = 1: khoảng 1 ngày, mức 1
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S = 1.49: khoảng 1 ngày, mức 1
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S = 1.5: khoảng 2 ngày, mức 2
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S = 2.31: khoảng 2 ngày, mức 2
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S = 6.49: khoảng 6 ngày, mức 2
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S = 6.5: khoảng 7 ngày, mức 3
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S = 13.49: khoảng 13 ngày, mức 3
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S = 13.5: khoảng 14 ngày, mức 4
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S = 29.49: khoảng 29 ngày, mức 4
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S = 29.5: khoảng 30 ngày, mức 5
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S = 364.49: khoảng 364 ngày, mức 5
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S = 364.5: khoảng 365 ngày, mức 5
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S = 9999.99: khoảng 365 ngày, mức 5
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 1, quên 0 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 1, quên 1 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 1, quên 2 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 1, quên 3 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 1, quên 8 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 1, quên 9 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 1, quên 40 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 2, quên 0 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 2, quên 1 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 2, quên 2 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 2, quên 3 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 2, quên 8 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 2, quên 9 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 2, quên 40 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 3, quên 0 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 3, quên 1 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 3, quên 2 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 3, quên 3 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 3, quên 8 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 3, quên 9 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 3, quên 40 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 4, quên 0 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 4, quên 1 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 4, quên 2 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 4, quên 3 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 4, quên 8 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 4, quên 9 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 4, quên 40 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 5, quên 0 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 5, quên 1 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 5, quên 2 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 5, quên 3 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 5, quên 8 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 5, quên 9 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 5, quên 40 lần
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › đủ 365 bước công thức
-dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chấm hay mức ngoài khoảng thì báo lỗi
-dat	vitest	-	resources/js/app/lib/ghiSau.test.ts	ghiSau › có mạng: gọi thẳng, trả dữ liệu, không cất
-dat	vitest	-	resources/js/app/lib/ghiSau.test.ts	ghiSau › mất mạng: trả cho, có trong hàng; cùng đường thì gộp thân
-dat	vitest	-	resources/js/app/lib/ghiSau.test.ts	ghiSau › lỗi khác mạng (500) thì ném ra, không cất
-dat	vitest	-	resources/js/app/lib/ghiSau.test.ts	ghiSau › có mạng lại: gửi đúng thứ tự; 422, 404 bỏ và gửi tiếp
-dat	vitest	-	resources/js/app/lib/ghiSau.test.ts	ghiSau › 500, 401, mất mạng: dừng, giữ nguyên
-dat	vitest	-	resources/js/app/lib/ghiSau.test.ts	ghiSau › quá tối đa thì bỏ việc cũ nhất
-dat	vitest	-	resources/js/app/lib/ghiSau.test.ts	ghiSau › gửi lúc hàng rỗng xong thì lần gửi sau vẫn chạy (không kẹt dấu đang gửi)
-dat	vitest	-	resources/js/app/lib/ghiSau.test.ts	ghiSau › boGhiSau xoá sạch; localStorage hỏng không ném lỗi
-dat	vitest	-	resources/js/app/lib/giaGoi.test.ts	giaGoi › số tháng và giá mỗi tháng; trọn đời không có
-dat	vitest	-	resources/js/app/lib/giaGoi.test.ts	giaGoi › tiết kiệm so với kỳ ngắn nhất; dưới 5% hay kỳ ngắn nhất thì null
-dat	vitest	-	resources/js/app/lib/giaGoi.test.ts	giaGoi › kỳ chọn sẵn: ba kỳ thì kỳ giữa, hai kỳ thì kỳ rẻ hơn mỗi tháng, một kỳ thì kỳ đó; lỗi: không có kỳ nào thì null
-dat	vitest	-	resources/js/app/lib/giaGoi.test.ts	giaGoi › giá tháng thấp nhất; lỗi: chỉ có trọn đời thì null
-dat	vitest	-	resources/js/app/lib/giaGoi.test.ts	giaGoi › năm điều; mục hai gói bằng nhau thì bỏ
-dat	vitest	-	resources/js/app/lib/gioHoc.test.ts	giờ và ngày theo múi giờ người học › lời chào tiếng Đức theo giờ ở múi giờ người học, không theo giờ của máy
-dat	vitest	-	resources/js/app/lib/gioHoc.test.ts	giờ và ngày theo múi giờ người học › ngày đổi đúng nửa đêm ở múi giờ người học
-dat	vitest	-	resources/js/app/lib/gioHoc.test.ts	giờ và ngày theo múi giờ người học › múi giờ lạ thì dùng giờ của máy, không lỗi
-dat	vitest	-	resources/js/app/lib/hangCho.test.ts	hàng chờ lượt chấm › lượt nằm trong IndexedDB và đếm số chờ; máy chủ nhận xong thì xoá, gửi theo giờ chấm
-dat	vitest	-	resources/js/app/lib/hangCho.test.ts	hàng chờ lượt chấm › nhiều lượt thì chia lô 100, gửi lần lượt
-dat	vitest	-	resources/js/app/lib/hangCho.test.ts	hàng chờ lượt chấm › mất mạng thì giữ lượt, báo mất mạng; có mạng lại (sự kiện online) thì gửi
-dat	vitest	-	resources/js/app/lib/hangCho.test.ts	hàng chờ lượt chấm › máy chủ lỗi (500) thì giữ lượt để gửi lại; 422 (lô hỏng) thì bỏ lô đó, gửi tiếp lô sau
-dat	vitest	-	resources/js/app/lib/hangCho.test.ts	hàng chờ lượt chấm › gọi gửi nhiều lần cùng lúc thì chỉ gửi một lần
-dat	vitest	-	resources/js/app/lib/hangCho.test.ts	hàng chờ lượt chấm › tải lại trang (mở lại module): lượt chưa gửi vẫn còn trong IndexedDB
-dat	vitest	-	resources/js/app/lib/hangCho.test.ts	hàng chờ lượt chấm › IndexedDB bị chặn thì giữ lượt trong bộ nhớ, vẫn gửi được
-dat	vitest	-	resources/js/app/lib/hangCho.test.ts	mã lượt ULID › 26 chữ Crockford base32, phần đầu là thời gian nên xếp theo chữ là xếp theo giờ
-dat	vitest	-	resources/js/app/lib/hangCho.test.ts	mã lượt ULID › tạo nhiều mã trong cùng mili giây thì vẫn tăng dần theo thứ tự tạo
-dat	vitest	-	resources/js/app/lib/hangCho.test.ts	mã lượt ULID › thời gian âm, lẻ hay quá lớn thì báo lỗi
-dat	vitest	-	resources/js/app/lib/hocBai.test.ts	tachBang › bảng thường, ô có markdown, dòng gạch có dấu hai chấm, chữ trước và sau
-dat	vitest	-	resources/js/app/lib/hocBai.test.ts	tachBang › không có bảng thì null; dòng | mà không có dòng gạch không phải bảng
-dat	vitest	-	resources/js/app/lib/hocBai.test.ts	tachBang › hai bảng: chỉ lấy bảng đầu, bảng sau nằm trong phần sau
-dat	vitest	-	resources/js/app/lib/hocBai.test.ts	tachTuVung, tachHoiThoai › bảng từ: cột đầu Deutsch, cột ba là ghi chú, bỏ dòng rỗng
-dat	vitest	-	resources/js/app/lib/hocBai.test.ts	tachTuVung, tachHoiThoai › đầu khác hay không có body thì null
-dat	vitest	-	resources/js/app/lib/hocBai.test.ts	tachTuVung, tachHoiThoai › hội thoại: cảnh là chữ trước bảng, lượt không có bản dịch
-dat	vitest	-	resources/js/app/lib/hocBai.test.ts	tachTrang › không mốc hay một mốc: một trang
-dat	vitest	-	resources/js/app/lib/hocBai.test.ts	tachTrang › ba mốc: ba trang, chữ trước mốc đầu gộp vào trang 1
-dat	vitest	-	resources/js/app/lib/hocBai.test.ts	maoTu, chuDoc › mạo từ đứng đầu
-dat	vitest	-	resources/js/app/lib/hocBai.test.ts	maoTu, chuDoc › bỏ đuôi số nhiều, ngoặc, dấu *
-dat	vitest	-	resources/js/app/lib/hocBai.test.ts	cacBuoc, buocMacDinh, docBuoc › không intro: mỗi khối một bước, gộp nhóm, vị trí trong nhóm
-dat	vitest	-	resources/js/app/lib/hocBai.test.ts	cacBuoc, buocMacDinh, docBuoc › có intro: thêm bước mở đầu nhóm 0; intro trắng thì không
-dat	vitest	-	resources/js/app/lib/hocBai.test.ts	cacBuoc, buocMacDinh, docBuoc › bước mặc định
-dat	vitest	-	resources/js/app/lib/hocBai.test.ts	cacBuoc, buocMacDinh, docBuoc › đọc ?b=
-dat	vitest	-	resources/js/app/lib/hocBai.test.ts	duongOnSai, tongKetQua, trangThaiTuKiem › đường ôn câu sai: nhiều bộ, mã hoá
-dat	vitest	-	resources/js/app/lib/hocBai.test.ts	duongOnSai, tongKetQua, trangThaiTuKiem › tổng: bỏ bộ chưa làm, lọc theo mã, slug sai không trùng
-dat	vitest	-	resources/js/app/lib/hocBai.test.ts	duongOnSai, tongKetQua, trangThaiTuKiem › trạng thái tự kiểm bốn nhánh
-dat	vitest	-	resources/js/app/lib/huongMan.test.ts	lopVao › đổi mục ở thanh dưới: vào từ phía của mục đó
-dat	vitest	-	resources/js/app/lib/huongMan.test.ts	lopVao › trong một mục: vào sâu từ phải, ra ngoài từ trái, cùng cấp thì mờ dần
-dat	vitest	-	resources/js/app/lib/huongMan.test.ts	lopVao › nút quay lại của trình duyệt luôn vào từ trái, dù mục nằm bên phải
-dat	vitest	-	resources/js/app/lib/huongMan.test.ts	lopVao › màn ngoài thanh dưới (Cài đặt) so theo độ sâu; cùng đường thì không chuyển động
-dat	vitest	-	resources/js/app/lib/huongMan.test.ts	lopVao › màn làm bài có khung đứng yên ở đáy chỉ mờ dần; danh sách của nó thì vẫn có hướng
-dat	vitest	-	resources/js/app/lib/khoaHoc.test.ts	chiaGiaiDoan › gom theo nửa cấp, giữ thứ tự, cộng giờ bỏ null
-dat	vitest	-	resources/js/app/lib/khoaHoc.test.ts	chiaGiaiDoan › sublevel null gom chung một giai đoạn
-dat	vitest	-	resources/js/app/lib/khoaHoc.test.ts	trangThaiPhan › phần không khối trước phần đang học là xong, sau là chưa
-dat	vitest	-	resources/js/app/lib/khoaHoc.test.ts	trangThaiPhan › chưa học gì: phần có khối đầu tiên là đang học, phần không khối đứng trước chưa tính là xong
-dat	vitest	-	resources/js/app/lib/khoaHoc.test.ts	trangThaiPhan › học hết: mọi phần xong
-dat	vitest	-	resources/js/app/lib/khoaHoc.test.ts	gomBuoc › gộp các khối liền nhau cùng loại; bước đang học là bước đầu chưa xong
-dat	vitest	-	resources/js/app/lib/khoaHoc.test.ts	gomBuoc › mọi bước xong thì không còn bước đang học
-dat	vitest	-	resources/js/app/lib/khoaHoc.test.ts	NHOM_PHAN: bốn giai đoạn của chương; loại lạ vào luyện thêm
-dat	vitest	-	resources/js/app/lib/luyen.test.ts	chấm chữ gõ như Lernbuch › danh từ: đủ mạo từ được 2, thiếu mạo từ 1, sai mạo từ 0; gõ ae, oe, ue, ss thay ä, ö, ü, ß cũng đúng
-dat	vitest	-	resources/js/app/lib/luyen.test.ts	chấm chữ gõ như Lernbuch › gần đúng: từ 5 chữ cái sai 1 chữ, từ 9 chữ cái sai 2 chữ được 1; xa hơn hoặc từ ngắn thì 0
-dat	vitest	-	resources/js/app/lib/luyen.test.ts	chấm chữ gõ như Lernbuch › bỏ phần trong ngoặc và "sich" đứng đầu; nhiều cách viết thì khớp cách nào cũng được
-dat	vitest	-	resources/js/app/lib/luyen.test.ts	chấm chữ gõ như Lernbuch › câu bắt đầu bằng "Das" không phải mạo từ: phải gõ cả câu
-dat	vitest	-	resources/js/app/lib/luyen.test.ts	chấm chữ gõ như Lernbuch › fold và khoảng cách chữ
-dat	vitest	-	resources/js/app/lib/luyen.test.ts	chấm chữ gõ như Lernbuch › gợi ý: chữ cái đầu, chữ khác thành gạch dưới, giữ khoảng trắng; danh từ bỏ mạo từ
-dat	vitest	-	resources/js/app/lib/luyen.test.ts	dựng câu hỏi › Hỗn hợp chọn kiểu theo mức như Lernbuch; Đặt câu chỉ khi có câu ví dụ
-dat	vitest	-	resources/js/app/lib/luyen.test.ts	dựng câu hỏi › Quiz: 4 đáp án gồm nghĩa đúng và 3 nghĩa nhiễu khác nhau, bỏ nghĩa trùng với nghĩa đúng
-dat	vitest	-	resources/js/app/lib/luyen.test.ts	dựng câu hỏi › Ghép cặp: vòng đều nhau tối đa 6 cặp; vòng dưới 3 cặp thì thêm cặp nhiễu (không chấm) từ đáp án nhiễu
-dat	vitest	-	resources/js/app/lib/luyen.test.ts	dựng câu hỏi › Đặt câu: tách chữ theo khoảng trắng; thứ tự trộn khác thứ tự đúng (trừ câu một chữ)
-dat	vitest	-	resources/js/app/lib/luyen.test.ts	chế độ học và xu › 7 chế độ, xu mỗi chế độ khớp bảng dùng chung với máy chủ
-dat	vitest	-	resources/js/app/lib/luyen.test.ts	nghiaChinh theo tiếng giao diện › giao diện tiếng Anh: nghĩa tiếng Anh trước; tiếng Việt giữ thứ tự cũ
-dat	vitest	-	resources/js/app/lib/luyen.test.ts	nghiaChinh theo tiếng giao diện › tiếng giao diện bị tắt hoặc thẻ thiếu nghĩa đó: lấy tiếng bật kế theo thứ tự vi, en, zh
-dat	vitest	-	resources/js/app/lib/luyen.test.ts	nghiaChinh theo tiếng giao diện › tiếng giao diện lạ thì như cũ; không truyền thì theo ngôn ngữ đang đặt
-dat	vitest	-	resources/js/app/lib/mayGiongMay.test.ts	mayGiongMay › phát từ đầu đọc hết theo thứ tự; người nói thứ hai giọng thứ hai, người nói thứ ba quay lại giọng đầu
-dat	vitest	-	resources/js/app/lib/mayGiongMay.test.ts	mayGiongMay › phát một câu theo mốc ảo; nghe chậm đổi tốc độ câu kế
-dat	vitest	-	resources/js/app/lib/mayGiongMay.test.ts	mayGiongMay › dừng rồi đọc tiếp đúng câu đang dừng; bấm câu khác khi đang đọc thì huỷ lượt cũ
-dat	vitest	-	resources/js/app/lib/mayGiongMay.test.ts	mayGiongMay › máy không có giọng tiếng Đức: báo lỗi, không đọc; huỷ thì thôi báo
-dat	vitest	-	resources/js/app/lib/md.test.ts	tachMd › bảng có hàng tiêu đề, bỏ dòng kẻ; hàng tiêu đề toàn ô trống thì không có tiêu đề
-dat	vitest	-	resources/js/app/lib/md.test.ts	tachMd › danh sách thường và có số, đoạn nhiều dòng, trích dẫn có dòng > trống
-dat	vitest	-	resources/js/app/lib/md.test.ts	tachMd › chuỗi rỗng không có khối; ___ và chữ lạ để nguyên
-dat	vitest	-	resources/js/app/lib/md.test.ts	manhMd › đậm, nghiêng, đậm nghiêng; dấu * lẻ để nguyên
-dat	vitest	-	resources/js/app/lib/md.test.ts	manhMd › đậm chứa nghiêng, nghiêng chứa đậm ra đủ hai kiểu, không sót dấu sao
-dat	vitest	-	resources/js/app/lib/md.test.ts	manhMd › dấu sao không thành cặp thì để nguyên, không mất chữ
-dat	vitest	-	resources/js/app/lib/muiGio.test.ts	múi giờ › tên cũ của trình duyệt đổi sang tên chuẩn, không trùng
-dat	vitest	-	resources/js/app/lib/muiGio.test.ts	múi giờ › múi giờ đang dùng không có trong danh sách thì vẫn hiện ở đầu
-dat	vitest	-	resources/js/app/lib/nghe.test.ts	cauDangPhat › trước, giữa, đúng mốc, sau câu cuối; câu không mốc bỏ qua
-dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tachTieng 0
-dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tachTieng 1
-dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tachTieng 2
-dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tachTieng 3
-dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tachTieng 4
-dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tachTieng 5
-dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tachTieng 6
-dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tachTieng 7
-dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tachTieng 8
-dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tachTieng 9
-dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tieuDePhan 0
-dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tieuDePhan 1
-dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tieuDePhan 2
-dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tieuDePhan 3
-dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tieuDePhan 4
-dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tieuDePhan 5
-dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tieuDeNho 0
-dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tieuDeNho 1
-dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tieuDeNho 2
-dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tieuDeNho 3
-dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tieuDeNho 4
-dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tenBai 0
-dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tenBai 1
-dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tenBai 2
-dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tenBai 3
-dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tenBai 4
-dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tenBai 5
-dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › bảng có đủ ca
-dat	vitest	-	resources/js/app/lib/nguPhap.test.ts	chữ trong bài ngữ pháp › tô đậm thuật ngữ, chữ trong ngoặc kép, chữ viết hoa hết
-dat	vitest	-	resources/js/app/lib/nguPhap.test.ts	chữ trong bài ngữ pháp › tách đoạn dài thành câu; câu ngắn và chữ viết tắt (z.B.) thì giữ liền
-dat	vitest	-	resources/js/app/lib/nguPhap.test.ts	chữ trong bài ngữ pháp › đoạn dài có " · " thì tách thành từng ý; đoạn ngắn giữ nguyên
-dat	vitest	-	resources/js/app/lib/nguPhap.test.ts	chữ trong bài ngữ pháp › nhãn ngắn ở đầu dòng
-dat	vitest	-	resources/js/app/lib/nguPhap.test.ts	chữ trong bài ngữ pháp › tách dòng nhiều thứ tiếng: dòng có chữ Hán là 中, có dấu tiếng Việt là VI, còn lại là EN
-dat	vitest	-	resources/js/app/lib/nguPhap.test.ts	chữ trong bài ngữ pháp › tiêu đề, mục lục, mã neo, tên bài theo dàn ý
-dat	vitest	-	resources/js/app/lib/nhacHoc.test.ts	nhắc học: web push của máy này › khoá base64url sang byte; giờ chọn được 05:00 đến 23:30 cách 30 phút
-dat	vitest	-	resources/js/app/lib/nhacHoc.test.ts	nhắc học: web push của máy này › trình duyệt không có push, hoặc không có service worker: khong-ho-tro, không gọi máy chủ
-dat	vitest	-	resources/js/app/lib/nhacHoc.test.ts	nhắc học: web push của máy này › bị chặn quyền: bi-chan, không đăng ký
-dat	vitest	-	resources/js/app/lib/nhacHoc.test.ts	nhắc học: web push của máy này › bật: đăng ký với khoá của máy chủ rồi gửi lên; máy đã đăng ký đúng khoá thì không đăng ký lại
-dat	vitest	-	resources/js/app/lib/nhacHoc.test.ts	nhắc học: web push của máy này › khoá máy chủ đổi: bỏ đăng ký cũ rồi đăng ký lại
-dat	vitest	-	resources/js/app/lib/nhacHoc.test.ts	nhắc học: web push của máy này › máy chủ lỗi khi gửi đăng ký: loi
-dat	vitest	-	resources/js/app/lib/nhacHoc.test.ts	nhắc học: web push của máy này › tắt: bỏ đăng ký trên máy và báo máy chủ xoá đúng endpoint; chưa đăng ký thì không gọi gì
-dat	vitest	-	resources/js/app/lib/nhanGiongDai.test.ts	nhanGiongDai › máy tự ngắt thì mở phiên mới, cộng dồn chữ; bấm dừng thì trả chữ và số giây
-dat	vitest	-	resources/js/app/lib/nhanGiongDai.test.ts	nhanGiongDai › từ chối micro: dừng hẳn, báo tu-choi; không nghe gì: khong-nghe; huỷ: loi
-dat	vitest	-	resources/js/app/lib/nhanGiongDai.test.ts	nhanGiongDai › không có lớp nhận giọng thì lỗi ngay
-dat	vitest	-	resources/js/app/lib/noiDung.test.ts	noiDung: hàm phụ › docCap: đọc ?cap=1,2,0, bỏ giá trị lạ và trùng
-dat	vitest	-	resources/js/app/lib/noiDung.test.ts	noiDung: hàm phụ › truyVan: bỏ giá trị rỗng; không còn gì thì chuỗi rỗng
-dat	vitest	-	resources/js/app/lib/noiDung.test.ts	noiDung: hàm phụ › tên loại từ, cấp, đơn vị đếm, trang danh sách theo loại thẻ
-dat	vitest	-	resources/js/app/lib/noiDung.test.ts	noiDung: hàm phụ › tachChu: chữ có lược, dấu nối, số; dấu câu và khoảng trắng để riêng
-dat	vitest	-	resources/js/app/lib/noiDung.test.ts	useApi › đường dẫn null thì không tải; có đường dẫn thì tải, xong thì hết dangTai
-dat	vitest	-	resources/js/app/lib/noiDung.test.ts	useApi › đổi đường dẫn: giữ dữ liệu cũ tới khi có bản mới; kết quả về muộn của đường dẫn cũ bị bỏ
-dat	vitest	-	resources/js/app/lib/noiDung.test.ts	useApi › lỗi: có mã lỗi, mất mạng là mat_mang; Thử lại tải lại; sua đổi dữ liệu đang hiện
-dat	vitest	-	resources/js/app/lib/noiDung.test.ts	useApi › mở lại đường dẫn đã tải thì hiện ngay bản đã nhớ, rồi tải lại ở nền
-dat	vitest	-	resources/js/app/lib/noiDung.test.ts	tachTen › tách ở lần đầu gặp dấu có dấu cách hai bên
-dat	vitest	-	resources/js/app/lib/noiDung.test.ts	tachTen › không có dấu, dấu không có dấu cách, dấu ở đầu hay cuối thì không tách
-dat	vitest	-	resources/js/app/lib/offline.test.ts	lập phiên trên máy như máy chủ (PhienHoc.php) › thẻ đến hạn trước đầu ngày mai, hạn sớm trước; từ mới theo thứ tự trong chủ đề, đủ số mỗi phiên, xen kẽ
-dat	vitest	-	resources/js/app/lib/offline.test.ts	lập phiên trên máy như máy chủ (PhienHoc.php) › chỉ ôn thì không có từ mới; Đặt câu chỉ lấy thẻ có câu ví dụ chính
-dat	vitest	-	resources/js/app/lib/offline.test.ts	lập phiên trên máy như máy chủ (PhienHoc.php) › ôn tối đa 50 thẻ; "tất cả từ mới" lấy hết từ mới của một chủ đề rồi dừng (tối đa 200)
-dat	vitest	-	resources/js/app/lib/offline.test.ts	lập phiên trên máy như máy chủ (PhienHoc.php) › xen kẽ như máy chủ: cứ k thẻ ôn thì một từ mới, dư để cuối
-dat	vitest	-	resources/js/app/lib/offline.test.ts	chủ đề đã tải › tải chủ đề: lưu gói trên máy, chép audio của thẻ vào kho audio (file lỗi thì bỏ), báo tiến độ; tải lại thì thay gói
-dat	vitest	-	resources/js/app/lib/offline.test.ts	chủ đề đã tải › không tải được (mất mạng, máy chủ lỗi) thì báo lỗi, không lưu gì
-dat	vitest	-	resources/js/app/lib/offline.test.ts	chủ đề đã tải › xoá chủ đề: xoá gói và audio chỉ chủ đề đó dùng; audio chủ đề khác còn dùng thì giữ
-dat	vitest	-	resources/js/app/lib/offline.test.ts	chủ đề đã tải › chấm trên máy đổi mức và hạn ôn của thẻ trong gói như máy chủ; máy chủ nhận lượt thì lấy mức máy chủ tính
-dat	vitest	-	resources/js/app/lib/offline.test.ts	chủ đề đã tải › lịch FSRS (thẻ có fsrs): chấm trên máy tính S, D và hạn ôn theo FSRS-6; máy chủ gửi fsrs thì lấy, không gửi thì bỏ
-dat	vitest	-	resources/js/app/lib/offline.test.ts	chủ đề đã tải › mở app (batDauOffline): mỗi lô lượt chấm máy chủ nhận xong thì sửa mức thẻ trong gói
-dat	vitest	-	resources/js/app/lib/offline.test.ts	phiên đang dở và khi mất mạng › phiên máy chủ lập được giữ; mất mạng mở lại đúng phạm vi thì học tiếp phần chưa chấm, giữ mã phiên
-dat	vitest	-	resources/js/app/lib/offline.test.ts	phiên đang dở và khi mất mạng › phiên dở của hôm qua, đã chấm hết, hay đã xong (bỏ) thì không học tiếp
-dat	vitest	-	resources/js/app/lib/offline.test.ts	phiên đang dở và khi mất mạng › không có phiên dở: lập từ chủ đề đã tải; học riêng chủ đề chưa tải thì không có gì; ôn chung dùng mọi chủ đề đã tải
-dat	vitest	-	resources/js/app/lib/offline.test.ts	phiên đang dở và khi mất mạng › bộ tự tạo đã tải (G5): học riêng bộ thì có; ôn chung vẫn ôn thẻ đến hạn nhưng không lấy từ mới của bộ, như máy chủ
-dat	vitest	-	resources/js/app/lib/offline.test.ts	đăng xuất: dọn máy › gửi nốt lượt chờ rồi xoá gói, phiên dở, bản lưu API và audio
-dat	vitest	-	resources/js/app/lib/offline.test.ts	đăng xuất: dọn máy › gửi nốt kết quả bài tập và thay đổi nhỏ còn chờ, rồi xoá hai hàng chờ đó
-dat	vitest	-	resources/js/app/lib/offline.test.ts	đăng xuất: dọn máy › máy chủ không nhận lượt (lỗi) thì vẫn bỏ lượt chờ, để người dùng sau trên máy này không gửi nhầm
-dat	vitest	-	resources/js/app/lib/offline.test.ts	tự tải chủ đề sau khi lập phiên › tải các chủ đề khác nhau theo thứ tự xuất hiện, tối đa 3, bỏ chủ đề mới tải, tải lại chủ đề đã cũ
-dat	vitest	-	resources/js/app/lib/offline.test.ts	tự tải chủ đề sau khi lập phiên › không chạy khi tắt công tắc, khách xem thử, tiết kiệm dữ liệu hay máy gần hết chỗ
-dat	vitest	-	resources/js/app/lib/offline.test.ts	tự tải chủ đề sau khi lập phiên › lỗi thì im lặng, giữ chủ đề đã tải; một lượt đang chạy thì lượt sau không chạy
-dat	vitest	-	resources/js/app/lib/offline.test.ts	tải nhiều chủ đề › tải lần lượt, báo tiến độ theo số chủ đề
-dat	vitest	-	resources/js/app/lib/offline.test.ts	tải nhiều chủ đề › bấm Dừng thì dừng sau chủ đề đang tải, giữ cái đã xong
-dat	vitest	-	resources/js/app/lib/offline.test.ts	tải nhiều chủ đề › một chủ đề không còn (404) thì bỏ qua; mất mạng thì dừng, giữ cái đã xong
-dat	vitest	-	resources/js/app/lib/phim.test.ts	usePhimCtrl › Ctrl bấm rồi nhả thì gọi, mỗi lần một lần
-dat	vitest	-	resources/js/app/lib/phim.test.ts	usePhimCtrl › Ctrl+C, Ctrl+Enter, Ctrl rồi bấm chuột, giữ Ctrl, mất tiêu điểm: không gọi
-dat	vitest	-	resources/js/app/lib/phim.test.ts	usePhimCtrl › bat false: không gọi; đổi sang true thì gọi; gỡ thì thôi
-dat	vitest	-	resources/js/app/lib/rung.test.ts	rung › mỗi việc một mẫu rung
-dat	vitest	-	resources/js/app/lib/rung.test.ts	rung › cùng một lần chạm: kiểu nhẹ nhường kiểu đã rung trước, kiểu mạnh thì vẫn rung
-dat	vitest	-	resources/js/app/lib/rung.test.ts	rung › máy không có hàm rung (iPhone) thì không làm gì, không lỗi
-dat	vitest	-	resources/js/app/lib/rung.test.ts	rung › chưa có thao tác nào trên trang thì không gọi; trình duyệt không có userActivation thì vẫn rung
-dat	vitest	-	resources/js/app/lib/rung.test.ts	rung › tắt trong Cài đặt thì thôi rung, bật lại thì rung; hàm rung ném lỗi cũng không vỡ
-dat	vitest	-	resources/js/app/lib/rung.test.ts	rung › trình duyệt chặn lưu: coi như đang bật, đổi công tắc không ném lỗi
-dat	vitest	-	resources/js/app/lib/rung.test.ts	batDauCamGiac › bấm tab, ô chọn, công tắc, nút bật tắt thì rung; nút thường và link thì không; gỡ rồi thì thôi
-dat	vitest	-	resources/js/app/lib/soSanh.test.ts	soSanhTu › giống hệt: một mảnh giữ
-dat	vitest	-	resources/js/app/lib/soSanh.test.ts	soSanhTu › thêm ở cuối, bỏ ở đầu
-dat	vitest	-	resources/js/app/lib/soSanh.test.ts	soSanhTu › thay một từ giữa câu: một bo, một them
-dat	vitest	-	resources/js/app/lib/soSanh.test.ts	soSanhTu › chuỗi rỗng; quá 600 từ thì không so
-dat	vitest	-	resources/js/app/lib/speech.test.ts	speak: đọc tiếng Đức bằng giọng trình duyệt › đọc xong thì trả ok, dùng giọng Đức; nghe chậm thì đọc chậm hơn
-dat	vitest	-	resources/js/app/lib/speech.test.ts	speak: đọc tiếng Đức bằng giọng trình duyệt › bấm đọc lại khi câu trước chưa xong: câu trước trả interrupted, không phải lỗi; câu sau đọc từ đầu
-dat	vitest	-	resources/js/app/lib/speech.test.ts	speak: đọc tiếng Đức bằng giọng trình duyệt › câu bị bỏ khỏi hàng chờ (canceled) cũng không tính là lỗi
-dat	vitest	-	resources/js/app/lib/speech.test.ts	speak: đọc tiếng Đức bằng giọng trình duyệt › lỗi thật của trình duyệt thì trả error
-dat	vitest	-	resources/js/app/lib/speech.test.ts	speak: đọc tiếng Đức bằng giọng trình duyệt › máy không có giọng tiếng Đức thì trả no-voice, không đọc
-dat	vitest	-	resources/js/app/lib/speech.test.ts	speak: đọc tiếng Đức bằng giọng trình duyệt › ưu tiên giọng nữ: Windows có Stefan và Katja thì đọc bằng Katja
-dat	vitest	-	resources/js/app/lib/speech.test.ts	speak: đọc tiếng Đức bằng giọng trình duyệt › giọng nữ de-AT thắng giọng nam de-DE; hai giọng nữ thì de-DE trước
-dat	vitest	-	resources/js/app/lib/speech.test.ts	speak: đọc tiếng Đức bằng giọng trình duyệt › chữ "Female" không bị nhận nhầm là nam; giọng chưa rõ đứng trước giọng nam
-dat	vitest	-	resources/js/app/lib/speech.test.ts	speak: đọc tiếng Đức bằng giọng trình duyệt › máy chỉ có giọng nam thì vẫn đọc bằng giọng nam, không báo lỗi
-dat	vitest	-	resources/js/app/lib/speech.test.ts	speak: đọc tiếng Đức bằng giọng trình duyệt › trình duyệt không có giọng đọc thì trả unsupported
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 0, chấm Quên
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 0, chấm Khó
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 0, chấm Tốt
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 0, chấm Dễ
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 1, chấm Quên
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 1, chấm Khó
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 1, chấm Tốt
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 1, chấm Dễ
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 2, chấm Quên
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 2, chấm Khó
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 2, chấm Tốt
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 2, chấm Dễ
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 3, chấm Quên
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 3, chấm Khó
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 3, chấm Tốt
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 3, chấm Dễ
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 4, chấm Quên
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 4, chấm Khó
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 4, chấm Tốt
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 4, chấm Dễ
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 5, chấm Quên
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 5, chấm Khó
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 5, chấm Tốt
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 5, chấm Dễ
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › làm tròn: 11:59:59 vẫn về ngày của hạn
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › làm tròn: 12:00:00 sang ngày kế
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › làm tròn: chấm buổi tối
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › làm tròn: chấm lúc nửa đêm
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › Quên lúc 23:55: ôn lại sau 10 phút, sang ngày mới
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › Berlin, đêm trước khi sang giờ mùa hè
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › Berlin, 14 ngày qua ngày sang giờ mùa hè
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › Berlin, 1 giờ sáng ngày sang giờ mùa hè
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › Berlin, đêm trước khi về giờ mùa đông
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › Berlin, 7 ngày qua ngày về giờ mùa đông
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › Berlin, 30 ngày qua ngày về giờ mùa đông
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › New York, 3 ngày qua ngày sang giờ mùa hè
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › New York, 1 ngày qua ngày về giờ mùa đông
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › đổi múi giờ: cùng lúc 02:00 UTC ở Asia/Ho_Chi_Minh
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › đổi múi giờ: cùng lúc 02:00 UTC ở Europe/Berlin
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › đổi múi giờ: cùng lúc 02:00 UTC ở America/Los_Angeles
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › đổi múi giờ: cùng lúc 02:00 UTC ở Pacific/Auckland
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › lỗi: mức 6 không có
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › lỗi: mức âm
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › lỗi: chấm 4 không có
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › lỗi: chấm âm
-dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › bảng phủ đủ 6 mức × 4 cách chấm
-dat	vitest	-	resources/js/app/lib/srs.test.ts	đầu ngày theo múi giờ › ngày 23 giờ và 25 giờ ở Berlin
-dat	vitest	-	resources/js/app/lib/srs.test.ts	đầu ngày theo múi giờ › múi giờ lệch nửa giờ và cách xa UTC
-dat	vitest	-	resources/js/app/lib/srs.test.ts	nút chấm › ghi khoảng ôn theo mức mới; Quên ôn lại sau 10 phút
-dat	vitest	-	resources/js/app/lib/srs.test.ts	nút chấm › báo lỗi khi mức hoặc kiểu chấm sai
-dat	vitest	-	resources/js/app/lib/srs.test.ts	nút chấm › ghi hạn ôn ngắn gọn
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › thẻ mới, chấm Quên
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › thẻ mới, chấm Khó
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › thẻ mới, chấm Tốt
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › thẻ mới, chấm Dễ
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › thẻ mới, Tốt đúng hạn 7 lần liền
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › thẻ mới, Dễ đúng hạn tới khi chạm trần 365 ngày
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › thẻ mới: Quên, 10 phút sau Tốt (cùng ngày), hôm sau Tốt, rồi Khó, Dễ đúng hạn
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › cùng ngày chấm bốn lần: Tốt, Quên, Khó, Dễ
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › Quên lúc 23:55, ôn lại 00:10 hôm sau (đã qua 1 ngày lịch)
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chấm buổi tối: hạn vẫn là đúng ngày chấm + số ngày (không còn luật quá trưa)
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › trễ hạn 20 ngày rồi Tốt, trễ 60 ngày rồi Quên, rồi Tốt đúng hạn
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › ôn sớm 1 ngày sau khi vừa lên khoảng dài
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 1, chấm Quên đúng hạn
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 1, chấm Khó đúng hạn
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 1, chấm Tốt đúng hạn
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 1, chấm Dễ đúng hạn
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 2, chấm Quên đúng hạn
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 2, chấm Khó đúng hạn
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 2, chấm Tốt đúng hạn
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 2, chấm Dễ đúng hạn
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 3, chấm Quên đúng hạn
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 3, chấm Khó đúng hạn
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 3, chấm Tốt đúng hạn
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 3, chấm Dễ đúng hạn
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 4, chấm Quên đúng hạn
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 4, chấm Khó đúng hạn
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 4, chấm Tốt đúng hạn
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 4, chấm Dễ đúng hạn
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 5, chấm Quên đúng hạn
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 5, chấm Khó đúng hạn
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 5, chấm Tốt đúng hạn
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 5, chấm Dễ đúng hạn
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 3 đã quên 1 lần, Tốt rồi Tốt
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 2 đã quên 3 lần, Khó
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 5 đã quên 12 lần (chỉ tính 8), Quên rồi Tốt cùng ngày
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 4, ôn ngay trong ngày vừa học (0 ngày đã qua)
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › thẻ đã có S, D: giữ nguyên, không chuyển lại từ mức
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › thẻ mức 1 không có giờ ôn cuối (dữ liệu thiếu): coi như 0 ngày đã qua
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › Berlin, đêm trước khi sang giờ mùa hè
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › Berlin, 01:30 ngày sang giờ mùa hè
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › Berlin, khoảng ôn qua ngày về giờ mùa đông
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › Berlin, ngày 25 giờ: sáng và tối cùng ngày là 0 ngày đã qua
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › New York, qua ngày sang giờ mùa hè
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › New York, qua ngày về giờ mùa đông
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › múi giờ: 22:00 và 02:00 UTC ở Asia/Ho_Chi_Minh
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › múi giờ: 22:00 và 02:00 UTC ở Europe/Berlin
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › múi giờ: 22:00 và 02:00 UTC ở America/Los_Angeles
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › múi giờ: 22:00 và 02:00 UTC ở Pacific/Auckland
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › thẻ không có khoá fsrs: chamThe y như cham() của 6 mức
-dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › xemTruoc: chữ trên nút của thẻ mới là 10 phút, 1, 2, 8 ngày; thẻ không có fsrs như grade()
-dat	vitest	-	resources/js/app/lib/taiKhoanDuLieu.test.ts	tenFileTai › đọc tên file từ Content-Disposition, có hay không có nháy; thiếu thì tên mặc định
-dat	vitest	-	resources/js/app/lib/taiVe.test.ts	taiChuong › gọi đúng các URL, cất đúng khoá, tiến độ tăng dần, ghi mục lục có tiếng
-dat	vitest	-	resources/js/app/lib/taiVe.test.ts	taiChuong › một yêu cầu 500: báo lỗi, không ghi mục lục; lần sau tải tiếp được
-dat	vitest	-	resources/js/app/lib/taiVe.test.ts	taiChuong › mất mạng: lỗi trangThai 0
-dat	vitest	-	resources/js/app/lib/taiVe.test.ts	taiChuong › xoá một chương: giữ danh sách chung và bộ dùng chung khi còn chương khác; xoá hết thì xoá cả kho
-dat	vitest	-	resources/js/app/lib/taiVe.test.ts	phienBoDaTai › theo thứ tự: nối đủ theo thứ tự đã chọn
-dat	vitest	-	resources/js/app/lib/taiVe.test.ts	phienBoDaTai › không theo thứ tự: đúng n câu, không trùng
-dat	vitest	-	resources/js/app/lib/taiVe.test.ts	phienBoDaTai › thiếu một bộ: null
-dat	vitest	-	resources/js/app/lib/wav.test.ts	maHoaWav › đầu file đúng từng trường: 16.000 Hz, một kênh, 16 bit, độ dài
-dat	vitest	-	resources/js/app/lib/wav.test.ts	maHoaWav › mẫu ngoài khoảng −1 đến 1 bị kẹp; NaN thành 0
-dat	vitest	-	resources/js/app/lib/wav.test.ts	maHoaWav › mảng rỗng ra file 44 byte, dữ liệu dài 0
-dat	vitest	-	resources/js/app/lib/wav.test.ts	sangBase64 › đúng với 1, 2, 3 byte và với mảng lớn hơn một đoạn
-dat	vitest	-	resources/js/app/lib/xepTrinhDo.test.ts	trangThaiVong › đủ need thì đạt sớm
-dat	vitest	-	resources/js/app/lib/xepTrinhDo.test.ts	trangThaiVong › sai quá thì trượt sớm
-dat	vitest	-	resources/js/app/lib/xepTrinhDo.test.ts	trangThaiVong › hết câu, vòng không có câu
-dat	vitest	-	resources/js/app/lib/xepTrinhDo.test.ts	capGoiY, capKe › cấp gợi ý
-dat	vitest	-	resources/js/app/lib/xepTrinhDo.test.ts	capGoiY, capKe › cấp kế
-dat	vitest	-	resources/js/app/lib/youtube.test.ts	trình phát YouTube qua postMessage › đường dẫn nhúng: youtube-nocookie, enablejsapi, playsinline, origin của app
-dat	vitest	-	resources/js/app/lib/youtube.test.ts	trình phát YouTube qua postMessage › gửi listening mỗi 250 ms tới khi có tin đầu tiên; onReady thành san-sang; mọi tin gửi tới đúng tên miền
-dat	vitest	-	resources/js/app/lib/youtube.test.ts	trình phát YouTube qua postMessage › phat: seekTo đúng giây rồi playVideo; currentTime qua mốc cuối thì pauseVideo một lần; tốc độ 0,75; trạng thái theo playerState
-dat	vitest	-	resources/js/app/lib/youtube.test.ts	trình phát YouTube qua postMessage › bỏ qua tin sai origin, sai source, không phải JSON; 5 giây không có tin hợp lệ thì loi
-dat	vitest	-	resources/js/app/lib/youtube.test.ts	trình phát YouTube qua postMessage › onError (video riêng tư, không cho nhúng) thành loi; huỷ rồi thì không nghe tin nữa
-dat	vitest	-	resources/js/app/lib/youtube.test.ts	vị trí và phát tiếp (việc từ, nghe, đọc A2) › YouTube: chưa có tin thì null, nhớ currentTime gần nhất; tiepTuc gửi playVideo
-dat	vitest	-	resources/js/app/lib/youtube.test.ts	vị trí và phát tiếp (việc từ, nghe, đọc A2) › file: vị trí theo currentTime; tiepTuc gọi play mà không đổi currentTime
-dat	vitest	-	resources/js/app/lib/youtube.test.ts	trình phát file › đặt currentTime, phát, dừng ở mốc cuối, đổi playbackRate; lỗi tải thành loi
+dat	vitest	-	resources/js/app/components/VanBanMd.test.tsx	VanBanMd › mục tiêu bài học: nghĩa tiếng Anh xuống dòng nhỏ dưới câu tiếng Đức
+dat	vitest	-	resources/js/app/components/VanBanMd.test.tsx	VanBanMd: bài ngữ pháp có màu › điểm có số thành tiêu đề; câu ví dụ thành dòng riêng, chỗ đậm tô bút dạ quang; lời giảng giữ trong đoạn
+dat	vitest	-	resources/js/app/components/VanBanMd.test.tsx	VanBanMd: bài ngữ pháp có màu › boDiem: tên điểm đầu đã là tiêu đề của màn thì không hiện lại
+dat	vitest	-	resources/js/app/components/VanBanMd.test.tsx	VanBanMd: bài ngữ pháp có màu › bảng chia theo ngôi: cột động từ có màu, cột ví dụ thì không, chỗ đậm tô bút dạ quang, tiếng của ô
+dat	vitest	-	resources/js/app/components/VanBanMd.test.tsx	VanBanMd: bài ngữ pháp có màu › bảng vị trí có động từ in đậm: câu hỏi có động từ ở vị trí 1 thì ô vị trí 1 mang màu, "du" ở cột 2 thì không
+dat	vitest	-	resources/js/app/components/VanBanMd.test.tsx	VanBanMd: bài ngữ pháp có màu › bảng giống × hai cách: bản đổi hàng thành cột cho điện thoại, bản thường từ md; màu theo giống
+dat	vitest	-	resources/js/app/components/VanBanMd.test.tsx	VanBanMd: bài ngữ pháp có màu › khối trích: Tipp, Achtung, Merke thành ô có nhãn theo tiếng giao diện, bỏ chữ nhận dạng; không có nhãn thì ô thường
+dat	vitest	-	resources/js/app/components/VanBanMd.test.tsx	VanBanMd: bài ngữ pháp có màu › nút nghe đọc cả câu, không đọc dấu *; máy không có giọng Đức thì báo dưới câu
+dat	vitest	-	resources/js/app/components/VanBanMd.test.tsx	VanBanMd: bài ngữ pháp có màu › thuật ngữ và tóm tắt ở bài B2: bảng thuật ngữ có mạo từ màu, ô Tóm tắt
 dat	vitest	-	resources/js/app/screens/AnXu.test.tsx	Xu đang ẩn › công tắc đang tắt
 dat	vitest	-	resources/js/app/screens/AnXu.test.tsx	Xu đang ẩn › Thành tích: không có mục Xu, không có nút mua đóng băng, không có Huy hiệu; vẫn có số lượt đóng băng
 dat	vitest	-	resources/js/app/screens/AnXu.test.tsx	Xu đang ẩn › ô chọn chế độ học không ghi số xu
@@ -1131,6 +617,555 @@ dat	vitest	-	resources/js/app/screens/Tuan9.test.tsx	Cài đặt → Học khi m
 dat	vitest	-	resources/js/app/screens/Tuan9.test.tsx	Cài đặt → Học khi mất mạng (mục 14) › dòng chờ gửi chỉ hiện khi có việc chờ; Gửi ngay gửi cả kết quả bài tập và thay đổi
 dat	vitest	-	resources/js/app/screens/Tuan9.test.tsx	Cài đặt → Học khi mất mạng (mục 14) › không có việc chờ thì không có dòng chờ gửi
 dat	vitest	-	resources/js/app/screens/Tuan9.test.tsx	Cài đặt → Học khi mất mạng (mục 14) › khách xem thử không có phần này
+dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 1. máy có giọng Đức, thẻ có file: đọc bằng giọng trình duyệt, không tạo Audio; nghe chậm ở 0,6
+dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 2. máy có giọng nam và nữ: từ và câu ví dụ cùng một giọng nữ
+dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 3. máy không có giọng Đức, có file: phát file; nghe chậm 0,65, giữ cao độ
+dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 4. trình duyệt không có speechSynthesis, có file: phát file ngay, không ném lỗi
+dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 5. giọng trình duyệt lỗi thật, có file: phát file
+dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 6. bấm nghe lần nữa khi đang đọc: lần trước interrupted, không rơi xuống file
+dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 7. không giọng Đức, file 404: trả no-voice (lời nhắc của giọng trình duyệt), không ném lỗi
+dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 8. không giọng Đức, không file: no-voice; trình duyệt chặn phát file cũng vậy
+dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 9. mất mạng với giọng qua mạng: phát file ngay; giọng cài trên máy thì vẫn đọc bằng giọng trình duyệt
+dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 9b. mất mạng, giọng qua mạng mà thẻ không có file: vẫn thử giọng trình duyệt
+dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 10. file dự phòng đang phát rồi bấm nghe lại: file dừng, lần trước interrupted
+dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nút nghe với file audio › file lỗi, máy không có giọng Đức: nút báo nhẹ cách thêm giọng, trang vẫn dùng được
+dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nút nghe với file audio › có file và có giọng Đức: bấm nghe chậm thì đọc bằng giọng trình duyệt ở 0,6, không phát file
+dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nút nghe với file audio › có file, máy không có giọng Đức: nút phát file, không báo gì
+dat	vitest	-	resources/js/app/lib/anhNgay.test.ts	diemTrongKhung › khung cùng tỉ lệ ảnh: đúng phần trăm
+dat	vitest	-	resources/js/app/lib/anhNgay.test.ts	diemTrongKhung › khung dẹt: ảnh cao hơn khung, cắt trên dưới theo điểm giữ; vật bị cắt mất có toạ độ ngoài khung
+dat	vitest	-	resources/js/app/lib/anhNgay.test.ts	diemTrongKhung › khung đứng: cắt hai bên
+dat	vitest	-	resources/js/app/lib/anhNgay.test.ts	xepNhan › nhãn đủ chỗ thì nằm đúng vật; sát mép thì đẩy vào cho đủ chữ
+dat	vitest	-	resources/js/app/lib/anhNgay.test.ts	xepNhan › vật nằm ngoài khung, nhãn không hiện (rộng 0) hay rộng hơn khung: ẩn
+dat	vitest	-	resources/js/app/lib/anhNgay.test.ts	xepNhan › hai nhãn chồng nhau: nhãn sau nhích xuống hoặc lên vừa đủ; hết chỗ thì ẩn
+dat	vitest	-	resources/js/app/lib/api.test.ts	api: gọi /api/v1 › gửi JSON kèm mã XSRF lấy từ cookie, trả về dữ liệu
+dat	vitest	-	resources/js/app/lib/api.test.ts	api: gọi /api/v1 › 401: chuyển về trang đăng nhập và báo lỗi
+dat	vitest	-	resources/js/app/lib/api.test.ts	api: gọi /api/v1 › 403 chưa xác minh email: chuyển tới trang gửi lại thư
+dat	vitest	-	resources/js/app/lib/api.test.ts	api: gọi /api/v1 › 403 tài khoản bị khoá: chuyển về trang đăng nhập (máy chủ đã đăng xuất phiên)
+dat	vitest	-	resources/js/app/lib/api.test.ts	api: gọi /api/v1 › 403 khác (không có quyền): không chuyển trang
+dat	vitest	-	resources/js/app/lib/api.test.ts	api: gọi /api/v1 › 422: lấy được lỗi của từng ô, không chuyển trang
+dat	vitest	-	resources/js/app/lib/api.test.ts	api: gọi /api/v1 › mất mạng: lỗi mat_mang, trạng thái 0
+dat	vitest	-	resources/js/app/lib/api.test.ts	api: gọi /api/v1 › máy chủ trả trang lỗi không phải JSON: vẫn báo lỗi đúng trạng thái
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: đúng chữ
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: thừa khoảng trắng hai đầu và ở giữa
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: bỏ dấu câu ở cuối
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: thêm dấu câu ở cuối
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: gõ ae thay ä
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: gõ ss thay ß
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: chữ có dấu viết tổ hợp (NFD)
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: sai hoa thường, câu không phân biệt
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: sai hoa thường, câu có phân biệt
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: gõ ae thay ä ở câu có phân biệt hoa thường
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: gạch nối thay khoảng trắng
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: khớp một trong các đáp án
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: sai
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: thiếu một chữ
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: để trống
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: chỉ có khoảng trắng
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › điền: chỉ có dấu câu
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › sửa lỗi: để nguyên câu sai
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › sửa lỗi: đề có chữ đậm, để nguyên
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › sửa lỗi: sửa đúng cả câu
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › sửa lỗi: câu khác nhưng có đúng phần đã sửa
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › sửa lỗi: sửa sai chỗ
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › sửa lỗi: phần đã sửa phải là cả chữ
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › sửa lỗi: để trống
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › sắp xếp: đúng thứ tự
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › sắp xếp: không phân biệt hoa thường
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › sắp xếp: sai thứ tự
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › sắp xếp: để trống
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › trắc nghiệm: chọn đúng
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › trắc nghiệm: chọn sai
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › trắc nghiệm: phải đúng nguyên chữ của lựa chọn
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › trắc nghiệm một lựa chọn: chấm như câu điền
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	chấm câu bài tập (bảng ca thử chung với máy chủ) › bỏ khoảng trắng thừa và dấu câu cuối, giữ hoa thường
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	đề bài › tách chữ đậm và chỗ trống
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	gửi kết quả › gửi được thì không giữ lại gì
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	gửi kết quả › mất mạng: giữ trên máy, lần sau gửi tiếp theo thứ tự; máy chủ lỗi tạm thì dừng chờ lần sau
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	gửi kết quả › máy chủ từ chối hẳn (422): báo lỗi, không giữ lại để gửi mãi
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	gửi kết quả › hàng chờ hỏng (chữ lạ trong bộ nhớ trình duyệt) thì coi như trống
+dat	vitest	-	resources/js/app/lib/baiTap.test.ts	gửi kết quả › nhớ cách chấm trên máy; giá trị lạ về chấm ngay từng câu
+dat	vitest	-	resources/js/app/lib/banPhim.test.ts	useBanPhim › bàn phím cao 300 thì biến CSS là 300px; gỡ thì xoá
+dat	vitest	-	resources/js/app/lib/banPhim.test.ts	useBanPhim › phóng to bằng hai ngón không phải bàn phím; trình duyệt không có visualViewport thì là 0
+dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › für: không
+dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › Tschüss: không
+dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › Straße: không
+dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › schön: không
+dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › ÄÖÜẞ: không
+dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › Café: không
+dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › null eins: không
+dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › : không
+dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › tê: có
+dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › đa: có
+dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › Đ: có
+dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › muốn: có
+dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › hâben: có
+dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › ư: có
+dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › ơ: có
+dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › kôme: có
+dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › ế: có
+dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › mà: có
+dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › tẹ: có
+dat	vitest	-	resources/js/app/lib/banPhim.test.ts	coDauTiengViet › chữ tách dấu (NFD) cũng nhận ra
+dat	vitest	-	resources/js/app/lib/banPhim.test.ts	chenVaoO › chèn tại con trỏ, thay phần đang bôi đen, bắn sự kiện input
+dat	vitest	-	resources/js/app/lib/banPhim.test.ts	chenVaoO › ô khoá, ô đủ chữ, không có ô: không chèn
+dat	vitest	-	resources/js/app/lib/baoLoiMay.test.ts	baoLoiMay › lỗi thường: gửi đúng kind, message, stack và path không có chuỗi truy vấn
+dat	vitest	-	resources/js/app/lib/baoLoiMay.test.ts	baoLoiMay › không gửi: LoiApi, AbortError, lỗi mạng, lỗi tải chunk, lỗi từ tiện ích, lúc mất mạng
+dat	vitest	-	resources/js/app/lib/baoLoiMay.test.ts	baoLoiMay › mỗi thông điệp một lần, tối đa 5 lỗi mỗi lần tải trang; gửi hỏng thì bỏ qua
+dat	vitest	-	resources/js/app/lib/baoLoiMay.test.ts	baoLoiMay › nhận ra lỗi tải chunk
+dat	vitest	-	resources/js/app/lib/bia.test.ts	ảnh bìa › danh sách khớp public/anh/bia/bia.json (tên, điểm nhìn, màu nền)
+dat	vitest	-	resources/js/app/lib/bia.test.ts	ảnh bìa › mỗi ảnh có đủ hai cỡ trong public/
+dat	vitest	-	resources/js/app/lib/bia.test.ts	ảnh bìa › bia theo tên; chủ đề vừa theo slug
+dat	vitest	-	resources/js/app/lib/bia.test.ts	ảnh bìa › đợt 12: bìa theo chủ đề nhỏ và mã chương
+dat	vitest	-	resources/js/app/lib/boThe.test.ts	slug của bộ › slugBo, idBo cùng mẫu với máy chủ
+dat	vitest	-	resources/js/app/lib/boThe.test.ts	slug của bộ › duongVe: bộ, chủ đề, Hôm nay
+dat	vitest	-	resources/js/app/lib/boThe.test.ts	ô của thẻ tự viết › oTuThe: bỏ mạo từ ở mặt trước, nghĩa theo tiếng đang dùng, thiếu thì lấy nghĩa có
+dat	vitest	-	resources/js/app/lib/boThe.test.ts	ô của thẻ tự viết › oDaDoi: chỉ ô đã đổi; câu ví dụ và nghĩa của nó đi cùng nhau
+dat	vitest	-	resources/js/app/lib/chang.test.ts	chặng leo núi › sáu chặng, độ cao tăng dần
+dat	vitest	-	resources/js/app/lib/chang.test.ts	chặng leo núi › mocKe
+dat	vitest	-	resources/js/app/lib/chang.test.ts	chặng leo núi › stageName luôn là tên chặng, có hay không có data-skin (đợt 10)
+dat	vitest	-	resources/js/app/lib/chang.test.ts	chặng leo núi › giảm chuyển động theo Cài đặt
+dat	vitest	-	resources/js/app/lib/cheDoGanNhat.test.ts	chế độ gần nhất › mặc định Flashcard; ghi rồi đọc; giá trị lạ là Flashcard
+dat	vitest	-	resources/js/app/lib/cheDoGanNhat.test.ts	chế độ gần nhất › đường bắt đầu theo gói
+dat	vitest	-	resources/js/app/lib/cheDoGanNhat.test.ts	chế độ gần nhất › localStorage ném lỗi: đọc ra Flashcard, ghi không ném
+dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › giống hệt
+dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › sai chữ hoa danh từ
+dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › Strasse cho Straße
+dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › schoen cho schön
+dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › một lỗi gõ ở từ dài
+dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › lỗi gõ ở từ 3 chữ là sai
+dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › thiếu một từ giữa câu
+dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › thừa một từ
+dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › đổi chỗ hai từ
+dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › bài gõ rỗng
+dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › đáp án có dấu câu và số
+dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › geht's và E-Mail là một từ
+dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › mảnh giữ cả từ đáp án và từ đã gõ: sai có cả hai, thiếu không có chữ gõ, thừa không có đáp án
+dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › từ gõ "geht s" (tách lược) không khớp một từ geht's; đáp án không có từ nào thì điểm 100
+dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › chữ tổ hợp (NFD) tính như chữ dựng sẵn (NFC)
+dat	vitest	-	resources/js/app/lib/chepChinhTa.test.ts	chấm một câu chép chính tả (bảng ca 1.7) › đếm lỗi cho dòng tóm tắt: saiGo tính chung với sai
+dat	vitest	-	resources/js/app/lib/chuoiNgay.test.ts	tuanNay › bảy ngày từ thứ Hai; học, đóng băng, nghỉ, bỏ lỡ, hôm nay chưa học, chưa tới
+dat	vitest	-	resources/js/app/lib/chuoiNgay.test.ts	tuanNay › hôm nay đã học thì ô hôm nay là có học; ngày nghỉ mà vẫn học cũng là có học
+dat	vitest	-	resources/js/app/lib/chuoiNgay.test.ts	tuanNay › Chủ nhật là ngày cuối tuần, không phải ngày đầu; tuần vắt qua hai năm
+dat	vitest	-	resources/js/app/lib/deLuyen.test.ts	diemTuCham › 10 điểm, 2/3 ý, mức 2: 7
+dat	vitest	-	resources/js/app/lib/deLuyen.test.ts	diemTuCham › 10 điểm, 2/3 ý, mức 1: 5
+dat	vitest	-	resources/js/app/lib/deLuyen.test.ts	diemTuCham › 10 điểm, 3/3 ý, mức 2: 10
+dat	vitest	-	resources/js/app/lib/deLuyen.test.ts	diemTuCham › 10 điểm, 3/3 ý, mức 1: 7
+dat	vitest	-	resources/js/app/lib/deLuyen.test.ts	diemTuCham › 10 điểm, 3/3 ý, mức 0: 4
+dat	vitest	-	resources/js/app/lib/deLuyen.test.ts	diemTuCham › 10 điểm, 0/3 ý, mức 2: 0
+dat	vitest	-	resources/js/app/lib/deLuyen.test.ts	diemTuCham › 10 điểm, 1/4 ý, mức 2: 3
+dat	vitest	-	resources/js/app/lib/deLuyen.test.ts	diemTuCham › 40 điểm, 2/3 ý, mức 1: 19
+dat	vitest	-	resources/js/app/lib/deLuyen.test.ts	diemTuCham › 6 điểm, 1/1 ý, mức 1: 4
+dat	vitest	-	resources/js/app/lib/deLuyen.test.ts	phanTiep › phần chưa nộp đứng sau trước, rồi quay lại đầu đề, không tính chính nó
+dat	vitest	-	resources/js/app/lib/demLen.test.ts	useDemLen › bắt đầu từ tu, tới đích sau thời gian chờ và thời gian chạy
+dat	vitest	-	resources/js/app/lib/demLen.test.ts	useDemLen › giảm chuyển động thì trả đích ngay
+dat	vitest	-	resources/js/app/lib/demLen.test.ts	useDemLen › gỡ component thì huỷ khung hình
+dat	vitest	-	resources/js/app/lib/demNguoc.test.ts	chuConLai › từ một giờ trở lên HH:MM:SS, dưới một giờ MM:SS
+dat	vitest	-	resources/js/app/lib/demNguoc.test.ts	chuConLai › lỗi: số âm là 00:00
+dat	vitest	-	resources/js/app/lib/demNguoc.test.ts	useConLai › giảm theo giây và dừng ở 0; gỡ thì dọn setInterval
+dat	vitest	-	resources/js/app/lib/demNguoc.test.ts	useConLai › lỗi: không có mốc thì null
+dat	vitest	-	resources/js/app/lib/docDong.test.ts	useDoc › có mốc thời gian: chia đều khoảng của câu; câu không có mốc cuối thì theo độ dài
+dat	vitest	-	resources/js/app/lib/docDong.test.ts	useDoc › không có onboundary: ước tính theo đồng hồ, chậm hơn khi nghe chậm, không quá độ dài câu
+dat	vitest	-	resources/js/app/lib/docDong.test.ts	useDoc › có onboundary: theo trình duyệt, đồng hồ không ghi đè
+dat	vitest	-	resources/js/app/lib/docDong.test.ts	useGiongMay › phát từ câu bất kỳ, dừng, phát tiếp đúng câu, đổi tốc độ
+dat	vitest	-	resources/js/app/lib/docDong.test.ts	chuTheoViTri: chữ đã đọc, đang đọc, chưa tới
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › hằng số khớp
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S, D của thẻ mới
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › nhớ sau 0 ngày với S = 1
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › nhớ sau 1 ngày với S = 1
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › nhớ sau 3 ngày với S = 3
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › nhớ sau 30 ngày với S = 30
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › nhớ sau 10 ngày với S = 2.31
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › nhớ sau 100 ngày với S = 30
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › nhớ sau 400 ngày với S = 9999.99
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › nhớ sau 5 ngày với S = 0.01
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S = 0.01: khoảng 1 ngày, mức 1
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S = 0.49: khoảng 1 ngày, mức 1
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S = 1: khoảng 1 ngày, mức 1
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S = 1.49: khoảng 1 ngày, mức 1
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S = 1.5: khoảng 2 ngày, mức 2
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S = 2.31: khoảng 2 ngày, mức 2
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S = 6.49: khoảng 6 ngày, mức 2
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S = 6.5: khoảng 7 ngày, mức 3
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S = 13.49: khoảng 13 ngày, mức 3
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S = 13.5: khoảng 14 ngày, mức 4
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S = 29.49: khoảng 29 ngày, mức 4
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S = 29.5: khoảng 30 ngày, mức 5
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S = 364.49: khoảng 364 ngày, mức 5
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S = 364.5: khoảng 365 ngày, mức 5
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › S = 9999.99: khoảng 365 ngày, mức 5
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 1, quên 0 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 1, quên 1 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 1, quên 2 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 1, quên 3 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 1, quên 8 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 1, quên 9 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 1, quên 40 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 2, quên 0 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 2, quên 1 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 2, quên 2 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 2, quên 3 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 2, quên 8 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 2, quên 9 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 2, quên 40 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 3, quên 0 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 3, quên 1 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 3, quên 2 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 3, quên 3 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 3, quên 8 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 3, quên 9 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 3, quên 40 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 4, quên 0 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 4, quên 1 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 4, quên 2 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 4, quên 3 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 4, quên 8 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 4, quên 9 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 4, quên 40 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 5, quên 0 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 5, quên 1 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 5, quên 2 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 5, quên 3 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 5, quên 8 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 5, quên 9 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chuyển từ mức 5, quên 40 lần
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › đủ 365 bước công thức
+dat	vitest	-	resources/js/app/lib/fsrs.test.ts	bảng ca thử chung FSRS-6 › chấm hay mức ngoài khoảng thì báo lỗi
+dat	vitest	-	resources/js/app/lib/ghiSau.test.ts	ghiSau › có mạng: gọi thẳng, trả dữ liệu, không cất
+dat	vitest	-	resources/js/app/lib/ghiSau.test.ts	ghiSau › mất mạng: trả cho, có trong hàng; cùng đường thì gộp thân
+dat	vitest	-	resources/js/app/lib/ghiSau.test.ts	ghiSau › lỗi khác mạng (500) thì ném ra, không cất
+dat	vitest	-	resources/js/app/lib/ghiSau.test.ts	ghiSau › có mạng lại: gửi đúng thứ tự; 422, 404 bỏ và gửi tiếp
+dat	vitest	-	resources/js/app/lib/ghiSau.test.ts	ghiSau › 500, 401, mất mạng: dừng, giữ nguyên
+dat	vitest	-	resources/js/app/lib/ghiSau.test.ts	ghiSau › quá tối đa thì bỏ việc cũ nhất
+dat	vitest	-	resources/js/app/lib/ghiSau.test.ts	ghiSau › gửi lúc hàng rỗng xong thì lần gửi sau vẫn chạy (không kẹt dấu đang gửi)
+dat	vitest	-	resources/js/app/lib/ghiSau.test.ts	ghiSau › boGhiSau xoá sạch; localStorage hỏng không ném lỗi
+dat	vitest	-	resources/js/app/lib/giaGoi.test.ts	giaGoi › số tháng và giá mỗi tháng; trọn đời không có
+dat	vitest	-	resources/js/app/lib/giaGoi.test.ts	giaGoi › tiết kiệm so với kỳ ngắn nhất; dưới 5% hay kỳ ngắn nhất thì null
+dat	vitest	-	resources/js/app/lib/giaGoi.test.ts	giaGoi › kỳ chọn sẵn: ba kỳ thì kỳ giữa, hai kỳ thì kỳ rẻ hơn mỗi tháng, một kỳ thì kỳ đó; lỗi: không có kỳ nào thì null
+dat	vitest	-	resources/js/app/lib/giaGoi.test.ts	giaGoi › giá tháng thấp nhất; lỗi: chỉ có trọn đời thì null
+dat	vitest	-	resources/js/app/lib/giaGoi.test.ts	giaGoi › năm điều; mục hai gói bằng nhau thì bỏ
+dat	vitest	-	resources/js/app/lib/gioHoc.test.ts	giờ và ngày theo múi giờ người học › lời chào tiếng Đức theo giờ ở múi giờ người học, không theo giờ của máy
+dat	vitest	-	resources/js/app/lib/gioHoc.test.ts	giờ và ngày theo múi giờ người học › ngày đổi đúng nửa đêm ở múi giờ người học
+dat	vitest	-	resources/js/app/lib/gioHoc.test.ts	giờ và ngày theo múi giờ người học › múi giờ lạ thì dùng giờ của máy, không lỗi
+dat	vitest	-	resources/js/app/lib/hangCho.test.ts	hàng chờ lượt chấm › lượt nằm trong IndexedDB và đếm số chờ; máy chủ nhận xong thì xoá, gửi theo giờ chấm
+dat	vitest	-	resources/js/app/lib/hangCho.test.ts	hàng chờ lượt chấm › nhiều lượt thì chia lô 100, gửi lần lượt
+dat	vitest	-	resources/js/app/lib/hangCho.test.ts	hàng chờ lượt chấm › mất mạng thì giữ lượt, báo mất mạng; có mạng lại (sự kiện online) thì gửi
+dat	vitest	-	resources/js/app/lib/hangCho.test.ts	hàng chờ lượt chấm › máy chủ lỗi (500) thì giữ lượt để gửi lại; 422 (lô hỏng) thì bỏ lô đó, gửi tiếp lô sau
+dat	vitest	-	resources/js/app/lib/hangCho.test.ts	hàng chờ lượt chấm › gọi gửi nhiều lần cùng lúc thì chỉ gửi một lần
+dat	vitest	-	resources/js/app/lib/hangCho.test.ts	hàng chờ lượt chấm › tải lại trang (mở lại module): lượt chưa gửi vẫn còn trong IndexedDB
+dat	vitest	-	resources/js/app/lib/hangCho.test.ts	hàng chờ lượt chấm › IndexedDB bị chặn thì giữ lượt trong bộ nhớ, vẫn gửi được
+dat	vitest	-	resources/js/app/lib/hangCho.test.ts	mã lượt ULID › 26 chữ Crockford base32, phần đầu là thời gian nên xếp theo chữ là xếp theo giờ
+dat	vitest	-	resources/js/app/lib/hangCho.test.ts	mã lượt ULID › tạo nhiều mã trong cùng mili giây thì vẫn tăng dần theo thứ tự tạo
+dat	vitest	-	resources/js/app/lib/hangCho.test.ts	mã lượt ULID › thời gian âm, lẻ hay quá lớn thì báo lỗi
+dat	vitest	-	resources/js/app/lib/hocBai.test.ts	tachBang › bảng thường, ô có markdown, dòng gạch có dấu hai chấm, chữ trước và sau
+dat	vitest	-	resources/js/app/lib/hocBai.test.ts	tachBang › không có bảng thì null; dòng | mà không có dòng gạch không phải bảng
+dat	vitest	-	resources/js/app/lib/hocBai.test.ts	tachBang › hai bảng: chỉ lấy bảng đầu, bảng sau nằm trong phần sau
+dat	vitest	-	resources/js/app/lib/hocBai.test.ts	tachTuVung, tachHoiThoai › bảng từ: cột đầu Deutsch, cột ba là ghi chú, bỏ dòng rỗng
+dat	vitest	-	resources/js/app/lib/hocBai.test.ts	tachTuVung, tachHoiThoai › đầu khác hay không có body thì null
+dat	vitest	-	resources/js/app/lib/hocBai.test.ts	tachTuVung, tachHoiThoai › hội thoại: cảnh là chữ trước bảng, lượt không có bản dịch
+dat	vitest	-	resources/js/app/lib/hocBai.test.ts	tachTrang › không mốc hay một mốc: một trang
+dat	vitest	-	resources/js/app/lib/hocBai.test.ts	tachTrang › ba mốc: ba trang, chữ trước mốc đầu gộp vào trang 1
+dat	vitest	-	resources/js/app/lib/hocBai.test.ts	maoTu, chuDoc › mạo từ đứng đầu
+dat	vitest	-	resources/js/app/lib/hocBai.test.ts	maoTu, chuDoc › bỏ đuôi số nhiều, ngoặc, dấu *
+dat	vitest	-	resources/js/app/lib/hocBai.test.ts	cacBuoc, buocMacDinh, docBuoc › không intro: mỗi khối một bước, gộp nhóm, vị trí trong nhóm
+dat	vitest	-	resources/js/app/lib/hocBai.test.ts	cacBuoc, buocMacDinh, docBuoc › có intro: thêm bước mở đầu nhóm 0; intro trắng thì không
+dat	vitest	-	resources/js/app/lib/hocBai.test.ts	cacBuoc, buocMacDinh, docBuoc › bước mặc định
+dat	vitest	-	resources/js/app/lib/hocBai.test.ts	cacBuoc, buocMacDinh, docBuoc › đọc ?b=
+dat	vitest	-	resources/js/app/lib/hocBai.test.ts	duongOnSai, tongKetQua, trangThaiTuKiem › đường ôn câu sai: nhiều bộ, mã hoá
+dat	vitest	-	resources/js/app/lib/hocBai.test.ts	duongOnSai, tongKetQua, trangThaiTuKiem › tổng: bỏ bộ chưa làm, lọc theo mã, slug sai không trùng
+dat	vitest	-	resources/js/app/lib/hocBai.test.ts	duongOnSai, tongKetQua, trangThaiTuKiem › trạng thái tự kiểm bốn nhánh
+dat	vitest	-	resources/js/app/lib/huongMan.test.ts	lopVao › đổi mục ở thanh dưới: vào từ phía của mục đó
+dat	vitest	-	resources/js/app/lib/huongMan.test.ts	lopVao › trong một mục: vào sâu từ phải, ra ngoài từ trái, cùng cấp thì mờ dần
+dat	vitest	-	resources/js/app/lib/huongMan.test.ts	lopVao › nút quay lại của trình duyệt luôn vào từ trái, dù mục nằm bên phải
+dat	vitest	-	resources/js/app/lib/huongMan.test.ts	lopVao › màn ngoài thanh dưới (Cài đặt) so theo độ sâu; cùng đường thì không chuyển động
+dat	vitest	-	resources/js/app/lib/huongMan.test.ts	lopVao › màn làm bài có khung đứng yên ở đáy chỉ mờ dần; danh sách của nó thì vẫn có hướng
+dat	vitest	-	resources/js/app/lib/khoaHoc.test.ts	chiaGiaiDoan › gom theo nửa cấp, giữ thứ tự, cộng giờ bỏ null
+dat	vitest	-	resources/js/app/lib/khoaHoc.test.ts	chiaGiaiDoan › sublevel null gom chung một giai đoạn
+dat	vitest	-	resources/js/app/lib/khoaHoc.test.ts	trangThaiPhan › phần không khối trước phần đang học là xong, sau là chưa
+dat	vitest	-	resources/js/app/lib/khoaHoc.test.ts	trangThaiPhan › chưa học gì: phần có khối đầu tiên là đang học, phần không khối đứng trước chưa tính là xong
+dat	vitest	-	resources/js/app/lib/khoaHoc.test.ts	trangThaiPhan › học hết: mọi phần xong
+dat	vitest	-	resources/js/app/lib/khoaHoc.test.ts	gomBuoc › gộp các khối liền nhau cùng loại; bước đang học là bước đầu chưa xong
+dat	vitest	-	resources/js/app/lib/khoaHoc.test.ts	gomBuoc › mọi bước xong thì không còn bước đang học
+dat	vitest	-	resources/js/app/lib/khoaHoc.test.ts	NHOM_PHAN: bốn giai đoạn của chương; loại lạ vào luyện thêm
+dat	vitest	-	resources/js/app/lib/luyen.test.ts	chấm chữ gõ như Lernbuch › danh từ: đủ mạo từ được 2, thiếu mạo từ 1, sai mạo từ 0; gõ ae, oe, ue, ss thay ä, ö, ü, ß cũng đúng
+dat	vitest	-	resources/js/app/lib/luyen.test.ts	chấm chữ gõ như Lernbuch › gần đúng: từ 5 chữ cái sai 1 chữ, từ 9 chữ cái sai 2 chữ được 1; xa hơn hoặc từ ngắn thì 0
+dat	vitest	-	resources/js/app/lib/luyen.test.ts	chấm chữ gõ như Lernbuch › bỏ phần trong ngoặc và "sich" đứng đầu; nhiều cách viết thì khớp cách nào cũng được
+dat	vitest	-	resources/js/app/lib/luyen.test.ts	chấm chữ gõ như Lernbuch › câu bắt đầu bằng "Das" không phải mạo từ: phải gõ cả câu
+dat	vitest	-	resources/js/app/lib/luyen.test.ts	chấm chữ gõ như Lernbuch › fold và khoảng cách chữ
+dat	vitest	-	resources/js/app/lib/luyen.test.ts	chấm chữ gõ như Lernbuch › gợi ý: chữ cái đầu, chữ khác thành gạch dưới, giữ khoảng trắng; danh từ bỏ mạo từ
+dat	vitest	-	resources/js/app/lib/luyen.test.ts	dựng câu hỏi › Hỗn hợp chọn kiểu theo mức như Lernbuch; Đặt câu chỉ khi có câu ví dụ
+dat	vitest	-	resources/js/app/lib/luyen.test.ts	dựng câu hỏi › Quiz: 4 đáp án gồm nghĩa đúng và 3 nghĩa nhiễu khác nhau, bỏ nghĩa trùng với nghĩa đúng
+dat	vitest	-	resources/js/app/lib/luyen.test.ts	dựng câu hỏi › Ghép cặp: vòng đều nhau tối đa 6 cặp; vòng dưới 3 cặp thì thêm cặp nhiễu (không chấm) từ đáp án nhiễu
+dat	vitest	-	resources/js/app/lib/luyen.test.ts	dựng câu hỏi › Đặt câu: tách chữ theo khoảng trắng; thứ tự trộn khác thứ tự đúng (trừ câu một chữ)
+dat	vitest	-	resources/js/app/lib/luyen.test.ts	chế độ học và xu › 7 chế độ, xu mỗi chế độ khớp bảng dùng chung với máy chủ
+dat	vitest	-	resources/js/app/lib/luyen.test.ts	nghiaChinh theo tiếng giao diện › giao diện tiếng Anh: nghĩa tiếng Anh trước; tiếng Việt giữ thứ tự cũ
+dat	vitest	-	resources/js/app/lib/luyen.test.ts	nghiaChinh theo tiếng giao diện › tiếng giao diện bị tắt hoặc thẻ thiếu nghĩa đó: lấy tiếng bật kế theo thứ tự vi, en, zh
+dat	vitest	-	resources/js/app/lib/luyen.test.ts	nghiaChinh theo tiếng giao diện › tiếng giao diện lạ thì như cũ; không truyền thì theo ngôn ngữ đang đặt
+dat	vitest	-	resources/js/app/lib/mauNguPhap.test.ts	giống › nhãn giống ở ba thứ tiếng, viết tắt, có ngoặc; ô nhắc hai giống thì trung tính, giống kèm số nhiều theo giống đó
+dat	vitest	-	resources/js/app/lib/mauNguPhap.test.ts	giống › chỉ một giống trong cả dãy, danh từ có mạo từ, câu có der thì không phải nhãn giống
+dat	vitest	-	resources/js/app/lib/mauNguPhap.test.ts	cột động từ › chia theo ngôi: mọi cột dạng động từ, trừ cột ví dụ, đuôi
+dat	vitest	-	resources/js/app/lib/mauNguPhap.test.ts	cột động từ › đại từ theo ngôi (ich, mich) không phải động từ
+dat	vitest	-	resources/js/app/lib/mauNguPhap.test.ts	cột động từ › vị trí trong câu: vị trí 2 và cuối câu; "Verb position", "Verbalstil" không phải cột động từ
+dat	vitest	-	resources/js/app/lib/mauNguPhap.test.ts	cột động từ › mọi cột đều là động từ (ba dạng, câu dài) thì không tô vì không phân biệt được gì
+dat	vitest	-	resources/js/app/lib/mauNguPhap.test.ts	cột động từ › bảng vị trí có động từ in đậm: màu theo chữ đậm của từng ô, không tô bút dạ quang
+dat	vitest	-	resources/js/app/lib/mauNguPhap.test.ts	xếp lại bảng › hàng tiêu đề thật ra là dữ liệu: câu trọn vẹn, ngôi đi với động từ, số trên số; tiêu đề có chữ đậm vẫn là tiêu đề
+dat	vitest	-	resources/js/app/lib/mauNguPhap.test.ts	xếp lại bảng › nhóm cột lặp lại thì chồng xuống; bảng chữ cái 30 hàng thì để nguyên
+dat	vitest	-	resources/js/app/lib/mauNguPhap.test.ts	xếp lại bảng › nhiều cột mà chỉ một, hai hàng thì đổi hàng thành cột
+dat	vitest	-	resources/js/app/lib/mauNguPhap.test.ts	xếp lại bảng › bangDoc: bảng giống × hai, ba cách có bản đọc dọc; bảng vừa màn, bảng nhiều hàng, bảng vị trí thì không
+dat	vitest	-	resources/js/app/lib/mauNguPhap.test.ts	xếp lại bảng › bảng không có hàng tiêu đề, bảng rỗng không lỗi
+dat	vitest	-	resources/js/app/lib/mauNguPhap.test.ts	khối ghi chú › nhãn ở nhiều dạng: bỏ nhãn, viết hoa lại đầu câu, giữ chữ nghiêng tiếng Đức
+dat	vitest	-	resources/js/app/lib/mauNguPhap.test.ts	khối ghi chú › nhãn còn mang nội dung thì đổi loại nhưng giữ chữ; không có nhãn thì để nguyên
+dat	vitest	-	resources/js/app/lib/mayGiongMay.test.ts	mayGiongMay › phát từ đầu đọc hết theo thứ tự; người nói thứ hai giọng thứ hai, người nói thứ ba quay lại giọng đầu
+dat	vitest	-	resources/js/app/lib/mayGiongMay.test.ts	mayGiongMay › phát một câu theo mốc ảo; nghe chậm đổi tốc độ câu kế
+dat	vitest	-	resources/js/app/lib/mayGiongMay.test.ts	mayGiongMay › dừng rồi đọc tiếp đúng câu đang dừng; bấm câu khác khi đang đọc thì huỷ lượt cũ
+dat	vitest	-	resources/js/app/lib/mayGiongMay.test.ts	mayGiongMay › máy không có giọng tiếng Đức: báo lỗi, không đọc; huỷ thì thôi báo
+dat	vitest	-	resources/js/app/lib/md.test.ts	tachMd › bảng có hàng tiêu đề, bỏ dòng kẻ; hàng tiêu đề toàn ô trống thì không có tiêu đề
+dat	vitest	-	resources/js/app/lib/md.test.ts	tachMd › danh sách thường và có số, đoạn nhiều dòng, trích dẫn có dòng > trống
+dat	vitest	-	resources/js/app/lib/md.test.ts	tachMd › chuỗi rỗng không có khối; ___ và chữ lạ để nguyên
+dat	vitest	-	resources/js/app/lib/md.test.ts	manhMd › đậm, nghiêng, đậm nghiêng; dấu * lẻ để nguyên
+dat	vitest	-	resources/js/app/lib/md.test.ts	manhMd › đậm chứa nghiêng, nghiêng chứa đậm ra đủ hai kiểu, không sót dấu sao
+dat	vitest	-	resources/js/app/lib/md.test.ts	manhMd › dấu sao không thành cặp thì để nguyên, không mất chữ
+dat	vitest	-	resources/js/app/lib/muiGio.test.ts	múi giờ › tên cũ của trình duyệt đổi sang tên chuẩn, không trùng
+dat	vitest	-	resources/js/app/lib/muiGio.test.ts	múi giờ › múi giờ đang dùng không có trong danh sách thì vẫn hiện ở đầu
+dat	vitest	-	resources/js/app/lib/nghe.test.ts	cauDangPhat › trước, giữa, đúng mốc, sau câu cuối; câu không mốc bỏ qua
+dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tachTieng 0
+dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tachTieng 1
+dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tachTieng 2
+dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tachTieng 3
+dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tachTieng 4
+dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tachTieng 5
+dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tachTieng 6
+dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tachTieng 7
+dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tachTieng 8
+dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tachTieng 9
+dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tieuDePhan 0
+dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tieuDePhan 1
+dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tieuDePhan 2
+dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tieuDePhan 3
+dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tieuDePhan 4
+dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tieuDePhan 5
+dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tieuDeNho 0
+dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tieuDeNho 1
+dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tieuDeNho 2
+dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tieuDeNho 3
+dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tieuDeNho 4
+dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tenBai 0
+dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tenBai 1
+dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tenBai 2
+dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tenBai 3
+dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tenBai 4
+dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › tenBai 5
+dat	vitest	-	resources/js/app/lib/nguPhap.chung.test.ts	bảng ca chữ ngữ pháp dùng chung với PHP › bảng có đủ ca
+dat	vitest	-	resources/js/app/lib/nguPhap.test.ts	chữ trong bài ngữ pháp › tô đậm thuật ngữ, chữ trong ngoặc kép, chữ viết hoa hết
+dat	vitest	-	resources/js/app/lib/nguPhap.test.ts	chữ trong bài ngữ pháp › tách đoạn dài thành câu; câu ngắn và chữ viết tắt (z.B.) thì giữ liền
+dat	vitest	-	resources/js/app/lib/nguPhap.test.ts	chữ trong bài ngữ pháp › đoạn dài có " · " thì tách thành từng ý; đoạn ngắn giữ nguyên
+dat	vitest	-	resources/js/app/lib/nguPhap.test.ts	chữ trong bài ngữ pháp › nhãn ngắn ở đầu dòng
+dat	vitest	-	resources/js/app/lib/nguPhap.test.ts	chữ trong bài ngữ pháp › tách dòng nhiều thứ tiếng: dòng có chữ Hán là 中, có dấu tiếng Việt là VI, còn lại là EN
+dat	vitest	-	resources/js/app/lib/nguPhap.test.ts	chữ trong bài ngữ pháp › tiêu đề, mục lục, mã neo, tên bài theo dàn ý
+dat	vitest	-	resources/js/app/lib/nhacHoc.test.ts	nhắc học: web push của máy này › khoá base64url sang byte; giờ chọn được 05:00 đến 23:30 cách 30 phút
+dat	vitest	-	resources/js/app/lib/nhacHoc.test.ts	nhắc học: web push của máy này › trình duyệt không có push, hoặc không có service worker: khong-ho-tro, không gọi máy chủ
+dat	vitest	-	resources/js/app/lib/nhacHoc.test.ts	nhắc học: web push của máy này › bị chặn quyền: bi-chan, không đăng ký
+dat	vitest	-	resources/js/app/lib/nhacHoc.test.ts	nhắc học: web push của máy này › bật: đăng ký với khoá của máy chủ rồi gửi lên; máy đã đăng ký đúng khoá thì không đăng ký lại
+dat	vitest	-	resources/js/app/lib/nhacHoc.test.ts	nhắc học: web push của máy này › khoá máy chủ đổi: bỏ đăng ký cũ rồi đăng ký lại
+dat	vitest	-	resources/js/app/lib/nhacHoc.test.ts	nhắc học: web push của máy này › máy chủ lỗi khi gửi đăng ký: loi
+dat	vitest	-	resources/js/app/lib/nhacHoc.test.ts	nhắc học: web push của máy này › tắt: bỏ đăng ký trên máy và báo máy chủ xoá đúng endpoint; chưa đăng ký thì không gọi gì
+dat	vitest	-	resources/js/app/lib/nhanGiongDai.test.ts	nhanGiongDai › máy tự ngắt thì mở phiên mới, cộng dồn chữ; bấm dừng thì trả chữ và số giây
+dat	vitest	-	resources/js/app/lib/nhanGiongDai.test.ts	nhanGiongDai › từ chối micro: dừng hẳn, báo tu-choi; không nghe gì: khong-nghe; huỷ: loi
+dat	vitest	-	resources/js/app/lib/nhanGiongDai.test.ts	nhanGiongDai › không có lớp nhận giọng thì lỗi ngay
+dat	vitest	-	resources/js/app/lib/noiDung.test.ts	noiDung: hàm phụ › docCap: đọc ?cap=1,2,0, bỏ giá trị lạ và trùng
+dat	vitest	-	resources/js/app/lib/noiDung.test.ts	noiDung: hàm phụ › truyVan: bỏ giá trị rỗng; không còn gì thì chuỗi rỗng
+dat	vitest	-	resources/js/app/lib/noiDung.test.ts	noiDung: hàm phụ › tên loại từ, cấp, đơn vị đếm, trang danh sách theo loại thẻ
+dat	vitest	-	resources/js/app/lib/noiDung.test.ts	noiDung: hàm phụ › tachChu: chữ có lược, dấu nối, số; dấu câu và khoảng trắng để riêng
+dat	vitest	-	resources/js/app/lib/noiDung.test.ts	useApi › đường dẫn null thì không tải; có đường dẫn thì tải, xong thì hết dangTai
+dat	vitest	-	resources/js/app/lib/noiDung.test.ts	useApi › đổi đường dẫn: giữ dữ liệu cũ tới khi có bản mới; kết quả về muộn của đường dẫn cũ bị bỏ
+dat	vitest	-	resources/js/app/lib/noiDung.test.ts	useApi › lỗi: có mã lỗi, mất mạng là mat_mang; Thử lại tải lại; sua đổi dữ liệu đang hiện
+dat	vitest	-	resources/js/app/lib/noiDung.test.ts	useApi › mở lại đường dẫn đã tải thì hiện ngay bản đã nhớ, rồi tải lại ở nền
+dat	vitest	-	resources/js/app/lib/noiDung.test.ts	tachTen › tách ở lần đầu gặp dấu có dấu cách hai bên
+dat	vitest	-	resources/js/app/lib/noiDung.test.ts	tachTen › không có dấu, dấu không có dấu cách, dấu ở đầu hay cuối thì không tách
+dat	vitest	-	resources/js/app/lib/offline.test.ts	lập phiên trên máy như máy chủ (PhienHoc.php) › thẻ đến hạn trước đầu ngày mai, hạn sớm trước; từ mới theo thứ tự trong chủ đề, đủ số mỗi phiên, xen kẽ
+dat	vitest	-	resources/js/app/lib/offline.test.ts	lập phiên trên máy như máy chủ (PhienHoc.php) › chỉ ôn thì không có từ mới; Đặt câu chỉ lấy thẻ có câu ví dụ chính
+dat	vitest	-	resources/js/app/lib/offline.test.ts	lập phiên trên máy như máy chủ (PhienHoc.php) › ôn tối đa 50 thẻ; "tất cả từ mới" lấy hết từ mới của một chủ đề rồi dừng (tối đa 200)
+dat	vitest	-	resources/js/app/lib/offline.test.ts	lập phiên trên máy như máy chủ (PhienHoc.php) › xen kẽ như máy chủ: cứ k thẻ ôn thì một từ mới, dư để cuối
+dat	vitest	-	resources/js/app/lib/offline.test.ts	chủ đề đã tải › tải chủ đề: lưu gói trên máy, chép audio của thẻ vào kho audio (file lỗi thì bỏ), báo tiến độ; tải lại thì thay gói
+dat	vitest	-	resources/js/app/lib/offline.test.ts	chủ đề đã tải › không tải được (mất mạng, máy chủ lỗi) thì báo lỗi, không lưu gì
+dat	vitest	-	resources/js/app/lib/offline.test.ts	chủ đề đã tải › xoá chủ đề: xoá gói và audio chỉ chủ đề đó dùng; audio chủ đề khác còn dùng thì giữ
+dat	vitest	-	resources/js/app/lib/offline.test.ts	chủ đề đã tải › chấm trên máy đổi mức và hạn ôn của thẻ trong gói như máy chủ; máy chủ nhận lượt thì lấy mức máy chủ tính
+dat	vitest	-	resources/js/app/lib/offline.test.ts	chủ đề đã tải › lịch FSRS (thẻ có fsrs): chấm trên máy tính S, D và hạn ôn theo FSRS-6; máy chủ gửi fsrs thì lấy, không gửi thì bỏ
+dat	vitest	-	resources/js/app/lib/offline.test.ts	chủ đề đã tải › mở app (batDauOffline): mỗi lô lượt chấm máy chủ nhận xong thì sửa mức thẻ trong gói
+dat	vitest	-	resources/js/app/lib/offline.test.ts	phiên đang dở và khi mất mạng › phiên máy chủ lập được giữ; mất mạng mở lại đúng phạm vi thì học tiếp phần chưa chấm, giữ mã phiên
+dat	vitest	-	resources/js/app/lib/offline.test.ts	phiên đang dở và khi mất mạng › phiên dở của hôm qua, đã chấm hết, hay đã xong (bỏ) thì không học tiếp
+dat	vitest	-	resources/js/app/lib/offline.test.ts	phiên đang dở và khi mất mạng › không có phiên dở: lập từ chủ đề đã tải; học riêng chủ đề chưa tải thì không có gì; ôn chung dùng mọi chủ đề đã tải
+dat	vitest	-	resources/js/app/lib/offline.test.ts	phiên đang dở và khi mất mạng › bộ tự tạo đã tải (G5): học riêng bộ thì có; ôn chung vẫn ôn thẻ đến hạn nhưng không lấy từ mới của bộ, như máy chủ
+dat	vitest	-	resources/js/app/lib/offline.test.ts	đăng xuất: dọn máy › gửi nốt lượt chờ rồi xoá gói, phiên dở, bản lưu API và audio
+dat	vitest	-	resources/js/app/lib/offline.test.ts	đăng xuất: dọn máy › gửi nốt kết quả bài tập và thay đổi nhỏ còn chờ, rồi xoá hai hàng chờ đó
+dat	vitest	-	resources/js/app/lib/offline.test.ts	đăng xuất: dọn máy › máy chủ không nhận lượt (lỗi) thì vẫn bỏ lượt chờ, để người dùng sau trên máy này không gửi nhầm
+dat	vitest	-	resources/js/app/lib/offline.test.ts	tự tải chủ đề sau khi lập phiên › tải các chủ đề khác nhau theo thứ tự xuất hiện, tối đa 3, bỏ chủ đề mới tải, tải lại chủ đề đã cũ
+dat	vitest	-	resources/js/app/lib/offline.test.ts	tự tải chủ đề sau khi lập phiên › không chạy khi tắt công tắc, khách xem thử, tiết kiệm dữ liệu hay máy gần hết chỗ
+dat	vitest	-	resources/js/app/lib/offline.test.ts	tự tải chủ đề sau khi lập phiên › lỗi thì im lặng, giữ chủ đề đã tải; một lượt đang chạy thì lượt sau không chạy
+dat	vitest	-	resources/js/app/lib/offline.test.ts	tải nhiều chủ đề › tải lần lượt, báo tiến độ theo số chủ đề
+dat	vitest	-	resources/js/app/lib/offline.test.ts	tải nhiều chủ đề › bấm Dừng thì dừng sau chủ đề đang tải, giữ cái đã xong
+dat	vitest	-	resources/js/app/lib/offline.test.ts	tải nhiều chủ đề › một chủ đề không còn (404) thì bỏ qua; mất mạng thì dừng, giữ cái đã xong
+dat	vitest	-	resources/js/app/lib/phim.test.ts	usePhimCtrl › Ctrl bấm rồi nhả thì gọi, mỗi lần một lần
+dat	vitest	-	resources/js/app/lib/phim.test.ts	usePhimCtrl › Ctrl+C, Ctrl+Enter, Ctrl rồi bấm chuột, giữ Ctrl, mất tiêu điểm: không gọi
+dat	vitest	-	resources/js/app/lib/phim.test.ts	usePhimCtrl › bat false: không gọi; đổi sang true thì gọi; gỡ thì thôi
+dat	vitest	-	resources/js/app/lib/rung.test.ts	rung › mỗi việc một mẫu rung
+dat	vitest	-	resources/js/app/lib/rung.test.ts	rung › cùng một lần chạm: kiểu nhẹ nhường kiểu đã rung trước, kiểu mạnh thì vẫn rung
+dat	vitest	-	resources/js/app/lib/rung.test.ts	rung › máy không có hàm rung (iPhone) thì không làm gì, không lỗi
+dat	vitest	-	resources/js/app/lib/rung.test.ts	rung › chưa có thao tác nào trên trang thì không gọi; trình duyệt không có userActivation thì vẫn rung
+dat	vitest	-	resources/js/app/lib/rung.test.ts	rung › tắt trong Cài đặt thì thôi rung, bật lại thì rung; hàm rung ném lỗi cũng không vỡ
+dat	vitest	-	resources/js/app/lib/rung.test.ts	rung › trình duyệt chặn lưu: coi như đang bật, đổi công tắc không ném lỗi
+dat	vitest	-	resources/js/app/lib/rung.test.ts	batDauCamGiac › bấm tab, ô chọn, công tắc, nút bật tắt thì rung; nút thường và link thì không; gỡ rồi thì thôi
+dat	vitest	-	resources/js/app/lib/soSanh.test.ts	soSanhTu › giống hệt: một mảnh giữ
+dat	vitest	-	resources/js/app/lib/soSanh.test.ts	soSanhTu › thêm ở cuối, bỏ ở đầu
+dat	vitest	-	resources/js/app/lib/soSanh.test.ts	soSanhTu › thay một từ giữa câu: một bo, một them
+dat	vitest	-	resources/js/app/lib/soSanh.test.ts	soSanhTu › chuỗi rỗng; quá 600 từ thì không so
+dat	vitest	-	resources/js/app/lib/soanMd.test.ts	điểm có số › số, tên bỏ dấu chấm hay hai chấm cuối, phần nối viết hoa; dãy từ thì giữ chữ thường
+dat	vitest	-	resources/js/app/lib/soanMd.test.ts	chia dòng thành lời giảng và câu ví dụ › câu in nghiêng đứng riêng sau hai chấm, ngăn bằng gạch hay chấm giữa, mỗi câu một dòng
+dat	vitest	-	resources/js/app/lib/soanMd.test.ts	chia dòng thành lời giảng và câu ví dụ › nghĩa: trong ngoặc, sau gạch, hay câu tiếng Anh đi kèm; lời dẫn vào câu kế thì đứng riêng
+dat	vitest	-	resources/js/app/lib/soanMd.test.ts	chia dòng thành lời giảng và câu ví dụ › chữ nghiêng nằm trong lời giảng, từ lẻ, câu tiếng Anh, câu sai dẫn ra để tránh: để nguyên trong dòng
+dat	vitest	-	resources/js/app/lib/soanMd.test.ts	chia dòng thành lời giảng và câu ví dụ › mục danh sách: chỉ khi cả mục là câu ví dụ
+dat	vitest	-	resources/js/app/lib/soanMd.test.ts	soạn cả khối › đoạn, tiêu đề, ví dụ, danh sách, bảng, dãy ô chữ
+dat	vitest	-	resources/js/app/lib/soanMd.test.ts	soạn cả khối › khối trích: mỗi dòng có nhãn mở một ô mới; dòng không nhãn nối vào ô trước; bảng trong khối trích giữ nguyên chỗ
+dat	vitest	-	resources/js/app/lib/soanMd.test.ts	soạn cả khối › nội dung không phải ngữ pháp: không tách câu ví dụ, không thành tiêu đề
+dat	vitest	-	resources/js/app/lib/soanMd.test.ts	soạn cả khối › thuật ngữ và tóm tắt ở bài B2 trở lên
+dat	vitest	-	resources/js/app/lib/soanMd.test.ts	soạn cả khối › chuỗi rỗng không lỗi
+dat	vitest	-	resources/js/app/lib/soanMd.test.ts	màu có trong bài và tiếng của đoạn › chỉ liệt kê màu có dùng, theo thứ tự cố định
+dat	vitest	-	resources/js/app/lib/soanMd.test.ts	màu có trong bài và tiếng của đoạn › lời giảng tiếng Anh, câu tiếng Đức
+dat	vitest	-	resources/js/app/lib/speech.test.ts	speak: đọc tiếng Đức bằng giọng trình duyệt › đọc xong thì trả ok, dùng giọng Đức; nghe chậm thì đọc chậm hơn
+dat	vitest	-	resources/js/app/lib/speech.test.ts	speak: đọc tiếng Đức bằng giọng trình duyệt › bấm đọc lại khi câu trước chưa xong: câu trước trả interrupted, không phải lỗi; câu sau đọc từ đầu
+dat	vitest	-	resources/js/app/lib/speech.test.ts	speak: đọc tiếng Đức bằng giọng trình duyệt › câu bị bỏ khỏi hàng chờ (canceled) cũng không tính là lỗi
+dat	vitest	-	resources/js/app/lib/speech.test.ts	speak: đọc tiếng Đức bằng giọng trình duyệt › lỗi thật của trình duyệt thì trả error
+dat	vitest	-	resources/js/app/lib/speech.test.ts	speak: đọc tiếng Đức bằng giọng trình duyệt › máy không có giọng tiếng Đức thì trả no-voice, không đọc
+dat	vitest	-	resources/js/app/lib/speech.test.ts	speak: đọc tiếng Đức bằng giọng trình duyệt › ưu tiên giọng nữ: Windows có Stefan và Katja thì đọc bằng Katja
+dat	vitest	-	resources/js/app/lib/speech.test.ts	speak: đọc tiếng Đức bằng giọng trình duyệt › giọng nữ de-AT thắng giọng nam de-DE; hai giọng nữ thì de-DE trước
+dat	vitest	-	resources/js/app/lib/speech.test.ts	speak: đọc tiếng Đức bằng giọng trình duyệt › chữ "Female" không bị nhận nhầm là nam; giọng chưa rõ đứng trước giọng nam
+dat	vitest	-	resources/js/app/lib/speech.test.ts	speak: đọc tiếng Đức bằng giọng trình duyệt › máy chỉ có giọng nam thì vẫn đọc bằng giọng nam, không báo lỗi
+dat	vitest	-	resources/js/app/lib/speech.test.ts	speak: đọc tiếng Đức bằng giọng trình duyệt › trình duyệt không có giọng đọc thì trả unsupported
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 0, chấm Quên
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 0, chấm Khó
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 0, chấm Tốt
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 0, chấm Dễ
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 1, chấm Quên
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 1, chấm Khó
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 1, chấm Tốt
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 1, chấm Dễ
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 2, chấm Quên
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 2, chấm Khó
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 2, chấm Tốt
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 2, chấm Dễ
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 3, chấm Quên
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 3, chấm Khó
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 3, chấm Tốt
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 3, chấm Dễ
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 4, chấm Quên
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 4, chấm Khó
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 4, chấm Tốt
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 4, chấm Dễ
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 5, chấm Quên
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 5, chấm Khó
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 5, chấm Tốt
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › mức 5, chấm Dễ
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › làm tròn: 11:59:59 vẫn về ngày của hạn
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › làm tròn: 12:00:00 sang ngày kế
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › làm tròn: chấm buổi tối
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › làm tròn: chấm lúc nửa đêm
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › Quên lúc 23:55: ôn lại sau 10 phút, sang ngày mới
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › Berlin, đêm trước khi sang giờ mùa hè
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › Berlin, 14 ngày qua ngày sang giờ mùa hè
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › Berlin, 1 giờ sáng ngày sang giờ mùa hè
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › Berlin, đêm trước khi về giờ mùa đông
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › Berlin, 7 ngày qua ngày về giờ mùa đông
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › Berlin, 30 ngày qua ngày về giờ mùa đông
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › New York, 3 ngày qua ngày sang giờ mùa hè
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › New York, 1 ngày qua ngày về giờ mùa đông
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › đổi múi giờ: cùng lúc 02:00 UTC ở Asia/Ho_Chi_Minh
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › đổi múi giờ: cùng lúc 02:00 UTC ở Europe/Berlin
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › đổi múi giờ: cùng lúc 02:00 UTC ở America/Los_Angeles
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › đổi múi giờ: cùng lúc 02:00 UTC ở Pacific/Auckland
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › lỗi: mức 6 không có
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › lỗi: mức âm
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › lỗi: chấm 4 không có
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › lỗi: chấm âm
+dat	vitest	-	resources/js/app/lib/srs.test.ts	bảng ca thử chung với máy chủ › bảng phủ đủ 6 mức × 4 cách chấm
+dat	vitest	-	resources/js/app/lib/srs.test.ts	đầu ngày theo múi giờ › ngày 23 giờ và 25 giờ ở Berlin
+dat	vitest	-	resources/js/app/lib/srs.test.ts	đầu ngày theo múi giờ › múi giờ lệch nửa giờ và cách xa UTC
+dat	vitest	-	resources/js/app/lib/srs.test.ts	nút chấm › ghi khoảng ôn theo mức mới; Quên ôn lại sau 10 phút
+dat	vitest	-	resources/js/app/lib/srs.test.ts	nút chấm › báo lỗi khi mức hoặc kiểu chấm sai
+dat	vitest	-	resources/js/app/lib/srs.test.ts	nút chấm › ghi hạn ôn ngắn gọn
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › thẻ mới, chấm Quên
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › thẻ mới, chấm Khó
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › thẻ mới, chấm Tốt
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › thẻ mới, chấm Dễ
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › thẻ mới, Tốt đúng hạn 7 lần liền
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › thẻ mới, Dễ đúng hạn tới khi chạm trần 365 ngày
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › thẻ mới: Quên, 10 phút sau Tốt (cùng ngày), hôm sau Tốt, rồi Khó, Dễ đúng hạn
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › cùng ngày chấm bốn lần: Tốt, Quên, Khó, Dễ
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › Quên lúc 23:55, ôn lại 00:10 hôm sau (đã qua 1 ngày lịch)
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chấm buổi tối: hạn vẫn là đúng ngày chấm + số ngày (không còn luật quá trưa)
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › trễ hạn 20 ngày rồi Tốt, trễ 60 ngày rồi Quên, rồi Tốt đúng hạn
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › ôn sớm 1 ngày sau khi vừa lên khoảng dài
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 1, chấm Quên đúng hạn
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 1, chấm Khó đúng hạn
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 1, chấm Tốt đúng hạn
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 1, chấm Dễ đúng hạn
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 2, chấm Quên đúng hạn
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 2, chấm Khó đúng hạn
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 2, chấm Tốt đúng hạn
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 2, chấm Dễ đúng hạn
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 3, chấm Quên đúng hạn
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 3, chấm Khó đúng hạn
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 3, chấm Tốt đúng hạn
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 3, chấm Dễ đúng hạn
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 4, chấm Quên đúng hạn
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 4, chấm Khó đúng hạn
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 4, chấm Tốt đúng hạn
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 4, chấm Dễ đúng hạn
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 5, chấm Quên đúng hạn
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 5, chấm Khó đúng hạn
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 5, chấm Tốt đúng hạn
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 5, chấm Dễ đúng hạn
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 3 đã quên 1 lần, Tốt rồi Tốt
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 2 đã quên 3 lần, Khó
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 5 đã quên 12 lần (chỉ tính 8), Quên rồi Tốt cùng ngày
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › chuyển từ mức 4, ôn ngay trong ngày vừa học (0 ngày đã qua)
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › thẻ đã có S, D: giữ nguyên, không chuyển lại từ mức
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › thẻ mức 1 không có giờ ôn cuối (dữ liệu thiếu): coi như 0 ngày đã qua
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › Berlin, đêm trước khi sang giờ mùa hè
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › Berlin, 01:30 ngày sang giờ mùa hè
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › Berlin, khoảng ôn qua ngày về giờ mùa đông
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › Berlin, ngày 25 giờ: sáng và tối cùng ngày là 0 ngày đã qua
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › New York, qua ngày sang giờ mùa hè
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › New York, qua ngày về giờ mùa đông
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › múi giờ: 22:00 và 02:00 UTC ở Asia/Ho_Chi_Minh
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › múi giờ: 22:00 và 02:00 UTC ở Europe/Berlin
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › múi giờ: 22:00 và 02:00 UTC ở America/Los_Angeles
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › múi giờ: 22:00 và 02:00 UTC ở Pacific/Auckland
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › thẻ không có khoá fsrs: chamThe y như cham() của 6 mức
+dat	vitest	-	resources/js/app/lib/srs.test.ts	FSRS-6 theo ngày giờ: dòng thời gian của bảng chung (tests/chung/fsrs.json) › xemTruoc: chữ trên nút của thẻ mới là 10 phút, 1, 2, 8 ngày; thẻ không có fsrs như grade()
+dat	vitest	-	resources/js/app/lib/taiKhoanDuLieu.test.ts	tenFileTai › đọc tên file từ Content-Disposition, có hay không có nháy; thiếu thì tên mặc định
+dat	vitest	-	resources/js/app/lib/taiVe.test.ts	taiChuong › gọi đúng các URL, cất đúng khoá, tiến độ tăng dần, ghi mục lục có tiếng
+dat	vitest	-	resources/js/app/lib/taiVe.test.ts	taiChuong › một yêu cầu 500: báo lỗi, không ghi mục lục; lần sau tải tiếp được
+dat	vitest	-	resources/js/app/lib/taiVe.test.ts	taiChuong › mất mạng: lỗi trangThai 0
+dat	vitest	-	resources/js/app/lib/taiVe.test.ts	taiChuong › xoá một chương: giữ danh sách chung và bộ dùng chung khi còn chương khác; xoá hết thì xoá cả kho
+dat	vitest	-	resources/js/app/lib/taiVe.test.ts	phienBoDaTai › theo thứ tự: nối đủ theo thứ tự đã chọn
+dat	vitest	-	resources/js/app/lib/taiVe.test.ts	phienBoDaTai › không theo thứ tự: đúng n câu, không trùng
+dat	vitest	-	resources/js/app/lib/taiVe.test.ts	phienBoDaTai › thiếu một bộ: null
+dat	vitest	-	resources/js/app/lib/wav.test.ts	maHoaWav › đầu file đúng từng trường: 16.000 Hz, một kênh, 16 bit, độ dài
+dat	vitest	-	resources/js/app/lib/wav.test.ts	maHoaWav › mẫu ngoài khoảng −1 đến 1 bị kẹp; NaN thành 0
+dat	vitest	-	resources/js/app/lib/wav.test.ts	maHoaWav › mảng rỗng ra file 44 byte, dữ liệu dài 0
+dat	vitest	-	resources/js/app/lib/wav.test.ts	sangBase64 › đúng với 1, 2, 3 byte và với mảng lớn hơn một đoạn
+dat	vitest	-	resources/js/app/lib/xepTrinhDo.test.ts	trangThaiVong › đủ need thì đạt sớm
+dat	vitest	-	resources/js/app/lib/xepTrinhDo.test.ts	trangThaiVong › sai quá thì trượt sớm
+dat	vitest	-	resources/js/app/lib/xepTrinhDo.test.ts	trangThaiVong › hết câu, vòng không có câu
+dat	vitest	-	resources/js/app/lib/xepTrinhDo.test.ts	capGoiY, capKe › cấp gợi ý
+dat	vitest	-	resources/js/app/lib/xepTrinhDo.test.ts	capGoiY, capKe › cấp kế
+dat	vitest	-	resources/js/app/lib/youtube.test.ts	trình phát YouTube qua postMessage › đường dẫn nhúng: youtube-nocookie, enablejsapi, playsinline, origin của app
+dat	vitest	-	resources/js/app/lib/youtube.test.ts	trình phát YouTube qua postMessage › gửi listening mỗi 250 ms tới khi có tin đầu tiên; onReady thành san-sang; mọi tin gửi tới đúng tên miền
+dat	vitest	-	resources/js/app/lib/youtube.test.ts	trình phát YouTube qua postMessage › phat: seekTo đúng giây rồi playVideo; currentTime qua mốc cuối thì pauseVideo một lần; tốc độ 0,75; trạng thái theo playerState
+dat	vitest	-	resources/js/app/lib/youtube.test.ts	trình phát YouTube qua postMessage › bỏ qua tin sai origin, sai source, không phải JSON; 5 giây không có tin hợp lệ thì loi
+dat	vitest	-	resources/js/app/lib/youtube.test.ts	trình phát YouTube qua postMessage › onError (video riêng tư, không cho nhúng) thành loi; huỷ rồi thì không nghe tin nữa
+dat	vitest	-	resources/js/app/lib/youtube.test.ts	vị trí và phát tiếp (việc từ, nghe, đọc A2) › YouTube: chưa có tin thì null, nhớ currentTime gần nhất; tiepTuc gửi playVideo
+dat	vitest	-	resources/js/app/lib/youtube.test.ts	vị trí và phát tiếp (việc từ, nghe, đọc A2) › file: vị trí theo currentTime; tiepTuc gọi play mà không đổi currentTime
+dat	vitest	-	resources/js/app/lib/youtube.test.ts	trình phát file › đặt currentTime, phát, dừng ở mốc cuối, đổi playbackRate; lỗi tải thành loi
 dat	vitest	-	resources/js/app/state/store.test.ts	cài đặt lưu trên trình duyệt › chưa lưu gì thì dùng mặc định
 dat	vitest	-	resources/js/app/state/store.test.ts	cài đặt lưu trên trình duyệt › JSON hỏng thì dùng mặc định
 dat	vitest	-	resources/js/app/state/store.test.ts	cài đặt lưu trên trình duyệt › giữ giá trị đúng, bỏ giá trị lạ
@@ -1164,12 +1199,6 @@ dat	vitest	-	resources/js/app/state/taiKhoan.test.tsx	TaiKhoanProvider › rời
 dat	vitest	-	resources/js/app/state/taiKhoan.test.tsx	TaiKhoanProvider › không tải được tài khoản (mất mạng): app vẫn chạy, cài đặt lưu trên trình duyệt
 dat	vitest	-	resources/js/app/components/de/TuChamPhan.test.tsx	TuChamPhan › mỗi ý một ô; chưa chọn mức thì nút tắt; dòng điểm đổi theo lựa chọn; lỗi thì gửi lại được
 dat	vitest	-	resources/js/app/components/de/TuChamPhan.test.tsx	TuChamPhan › đề không có ý: một ô "Tôi đã làm bài này"; không tải được lượt thì không có dòng điểm, vẫn gửi được
-dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › bấm nghe đọc đủ các dòng, mỗi người một giọng; nút thành Dừng; đọc xong về như cũ
-dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › bấm Dừng thì ngắt giọng
-dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › máy không có giọng tiếng Đức: báo
-dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › YouTube: trước khi bấm tải không có iframe, chỉ có câu báo; bấm tải thì có iframe youtube-nocookie, không referrerpolicy
-dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › file có mốc: audio ẩn, không điều khiển; không có mốc: hiện điều khiển; gỡ thì báo null
-dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › đợt 7b: bài giọng máy có mốc: không có audio, có dòng giọng máy, đưa máy phát; không mốc (nghe hiểu): có nút nghe lời thoại
 dat	vitest	-	resources/js/app/components/ai/AiTrongApp.test.tsx	Tra từ AI › từ điển không có từ: khối "chưa có" và nút hỏi AI; kết quả có mạo từ, dạng, nghĩa
 dat	vitest	-	resources/js/app/components/ai/AiTrongApp.test.tsx	Tra từ AI › có kết quả thì không có khối AI; AI chưa mở thì cũng không có
 dat	vitest	-	resources/js/app/components/ai/AiTrongApp.test.tsx	Tra từ AI › AI chưa mở: từ không có chỉ báo không có kết quả
@@ -1215,6 +1244,12 @@ dat	vitest	-	resources/js/app/components/ai/OHoiAi.test.tsx	Ô hỏi AI › bộ
 dat	vitest	-	resources/js/app/components/ai/OHoiAi.test.tsx	Ô hỏi AI › dán quá dài: báo, nút gửi tắt, không gửi; không chặn dán
 dat	vitest	-	resources/js/app/components/ai/OHoiAi.test.tsx	Ô hỏi AI › ô trống, toàn số và ký hiệu: báo ngay, không gửi; gõ lại thì hết báo
 dat	vitest	-	resources/js/app/components/ai/OHoiAi.test.tsx	Ô hỏi AI › Ctrl+Enter gửi ở ô nhiều dòng; đúng giới hạn thì gửi được
+dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › bấm nghe đọc đủ các dòng, mỗi người một giọng; nút thành Dừng; đọc xong về như cũ
+dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › bấm Dừng thì ngắt giọng
+dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › máy không có giọng tiếng Đức: báo
+dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › YouTube: trước khi bấm tải không có iframe, chỉ có câu báo; bấm tải thì có iframe youtube-nocookie, không referrerpolicy
+dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › file có mốc: audio ẩn, không điều khiển; không có mốc: hiện điều khiển; gỡ thì báo null
+dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › đợt 7b: bài giọng máy có mốc: không có audio, có dòng giọng máy, đưa máy phát; không mốc (nghe hiểu): có nút nghe lời thoại
 dat	vitest	-	resources/js/app/components/noi/GhiNgheLai.test.tsx	GhiNgheLai › ghi, đồng hồ và dải sóng chạy, dừng thì nghe lại được; báo đã ghi xong; Nói lại thu hồi bản cũ
 dat	vitest	-	resources/js/app/components/noi/GhiNgheLai.test.tsx	GhiNgheLai › hết giờ thì tự dừng
 dat	vitest	-	resources/js/app/components/noi/GhiNgheLai.test.tsx	GhiNgheLai › bài mẫu: giọng của máy đọc từng câu; bấm ghi thì bài mẫu dừng
@@ -1375,6 +1410,24 @@ dat	vitest	-	resources/js/app/screens/khoaHoc/XepTrinhDo.test.tsx	Bài kiểm tr
 dat	vitest	-	resources/js/app/screens/khoaHoc/XepTrinhDo.test.tsx	Bài kiểm tra xếp trình độ › cấp kế không có câu: gợi ý cấp đó, dòng chưa có câu
 dat	vitest	-	resources/js/app/screens/khoaHoc/XepTrinhDo.test.tsx	Bài kiểm tra xếp trình độ › cấp đầu không có câu hay API 422: chưa có câu, link tự chọn; API 500: thử lại được
 dat	vitest	-	resources/js/app/screens/khoaHoc/XepTrinhDo.test.tsx	Bài kiểm tra xếp trình độ › Làm lại về màn mở đầu và gọi API lại
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › nhánh, tổng có thanh tiến độ, tiếp theo, các cấp, module xong, bảng kỹ năng; không nói đạt cấp
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › đổi nhánh gọi PUT và hiện dữ liệu mới; lỗi thì báo và giữ nhánh cũ
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › khách xem thử: hộp chọn bị khoá
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › mọi nhánh 0 module: câu "đang được soạn"; nhánh đang dùng 0 module: câu chọn nhánh khác
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › thanh điều hướng: không có mục riêng; đang ở Lộ trình thì Hôm nay sáng
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › ô bấm chỉ có nhánh có module; bấm nhánh khác gọi PUT; bấm lại nhánh đang chọn thì không
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › lỗi: PUT 500 thì báo và giữ nhánh cũ
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › khách xem thử: các nút bị khoá
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › chỉ một nhánh có module thì không có nhóm Nhánh
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › nhánh đang dùng 0 module: nút của nó có mặt và đang chọn; câu chọn nhánh khác
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › Tiếp theo: nút Học tiếp có mô tả là mục tiếp
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › lỗi: không có next thì không có nút Học tiếp
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › module là dòng bấm được: tiến độ, ô Xong, lang; trang chỉ còn thanh tổng
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › một module: mục là dòng bấm được; chưa làm thì không có ô và không có chữ "Chưa làm"
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện cũ › còn ô chọn Nhánh, không có nút Học tiếp
+dat	vitest	-	resources/js/app/screens/loTrinh/ModuleLoTrinh.test.tsx	Module của lộ trình › dòng tổng, thanh tiến độ, mô tả, mục đúng thứ tự, link, lang, trạng thái bốn dạng
+dat	vitest	-	resources/js/app/screens/loTrinh/ModuleLoTrinh.test.tsx	Module của lộ trình › module xong: câu báo xong; tên tiếng Anh có lang
+dat	vitest	-	resources/js/app/screens/loTrinh/ModuleLoTrinh.test.tsx	Module của lộ trình › 404 thì trang không thấy
 dat	vitest	-	resources/js/app/screens/luyenTap/CanhBaiTap.test.tsx	cảnh bài tập › không chữ nào của đề nằm trong dải ảnh
 dat	vitest	-	resources/js/app/screens/luyenTap/CanhBaiTap.test.tsx	cảnh bài tập › đề số: ô lật theo số từ đã gõ; sai thì chỉ đúng ô sai, sửa từng chữ và đếm số đúng
 dat	vitest	-	resources/js/app/screens/luyenTap/CanhBaiTap.test.tsx	cảnh bài tập › máy chạm: có phím ß và nút Kiểm tra trên thanh nhập; chấm đúng thì thanh nhường chỗ cho dải kết quả
@@ -1402,6 +1455,7 @@ dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Ngữ pháp ›
 dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Ngữ pháp › lọc một cấp (giữ trên đường dẫn); tìm theo tên bài không cần dấu; không khớp thì báo
 dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Ngữ pháp › không tải được thì báo và thử lại được
 dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Ngữ pháp › trang bài: tiêu đề tiếng Đức, mục lục khi có hơn 2 phần, luyện tập bài này, các khối nội dung, bài sau
+dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Ngữ pháp › bài của khoá học: tên bài học làm tiêu đề, nhãn cấp, chương, bài; một bộ thì một nút Làm bài tập
 dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Ngữ pháp › bài không có thì báo; bài không có bộ bài tập thì không có phần luyện tập
 dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Bài tập › Kỹ năng (đợt 19): ô kỹ năng, thi thử, Luyện nhanh; Ngữ pháp và Bài tập theo chương chỉ là liên kết cuối trang; không xu
 dat	vitest	-	resources/js/app/screens/luyenTap/LuyenTap.test.tsx	Bài tập › Kỹ năng: có AI thì đủ bốn ô và Viết câu; skill_tip của Hôm nay gắn nhãn Nên luyện đúng một ô
@@ -1475,24 +1529,6 @@ dat	vitest	-	resources/js/app/screens/nghe/NgheHieu.test.tsx	Nghe hiểu › dan
 dat	vitest	-	resources/js/app/screens/nghe/TuVungBaiNghe.test.tsx	Từ vựng của bài nghe (AI rút từ) › rút: danh sách có checkbox và nhãn, mục đã có không chọn sẵn, loại bằng chữ, câu báo cắt bớt; lưu vào bộ mới với tên mặc định
 dat	vitest	-	resources/js/app/screens/nghe/TuVungBaiNghe.test.tsx	Từ vựng của bài nghe (AI rút từ) › lưu vào bộ có sẵn; bỏ chọn hết thì nút lưu tắt; lỗi 409 hiện chữ và xoá danh sách
 dat	vitest	-	resources/js/app/screens/nghe/TuVungBaiNghe.test.tsx	Từ vựng của bài nghe (AI rút từ) › chưa đồng ý AI: cổng AI, không có nút rút
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › nhánh, tổng có thanh tiến độ, tiếp theo, các cấp, module xong, bảng kỹ năng; không nói đạt cấp
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › đổi nhánh gọi PUT và hiện dữ liệu mới; lỗi thì báo và giữ nhánh cũ
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › khách xem thử: hộp chọn bị khoá
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › mọi nhánh 0 module: câu "đang được soạn"; nhánh đang dùng 0 module: câu chọn nhánh khác
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › thanh điều hướng: không có mục riêng; đang ở Lộ trình thì Hôm nay sáng
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › ô bấm chỉ có nhánh có module; bấm nhánh khác gọi PUT; bấm lại nhánh đang chọn thì không
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › lỗi: PUT 500 thì báo và giữ nhánh cũ
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › khách xem thử: các nút bị khoá
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › chỉ một nhánh có module thì không có nhóm Nhánh
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › nhánh đang dùng 0 module: nút của nó có mặt và đang chọn; câu chọn nhánh khác
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › Tiếp theo: nút Học tiếp có mô tả là mục tiếp
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › lỗi: không có next thì không có nút Học tiếp
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › module là dòng bấm được: tiến độ, ô Xong, lang; trang chỉ còn thanh tổng
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › một module: mục là dòng bấm được; chưa làm thì không có ô và không có chữ "Chưa làm"
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện cũ › còn ô chọn Nhánh, không có nút Học tiếp
-dat	vitest	-	resources/js/app/screens/loTrinh/ModuleLoTrinh.test.tsx	Module của lộ trình › dòng tổng, thanh tiến độ, mô tả, mục đúng thứ tự, link, lang, trạng thái bốn dạng
-dat	vitest	-	resources/js/app/screens/loTrinh/ModuleLoTrinh.test.tsx	Module của lộ trình › module xong: câu báo xong; tên tiếng Anh có lang
-dat	vitest	-	resources/js/app/screens/loTrinh/ModuleLoTrinh.test.tsx	Module của lộ trình › 404 thì trang không thấy
 dat	vitest	-	resources/js/app/screens/noi/BaiNoi.test.tsx	Bài nói: một đề › ghi âm: Bắt đầu → Đang ghi → Dừng và nộp gửi audio; kết quả đủ phần, tiêu điểm tới tiêu đề kết quả
 dat	vitest	-	resources/js/app/screens/noi/BaiNoi.test.tsx	Bài nói: một đề › hết giây thì tự nộp; Huỷ không gọi máy chủ và tắt micro; rời trang tắt micro
 dat	vitest	-	resources/js/app/screens/noi/BaiNoi.test.tsx	Bài nói: một đề › bản dự phòng: gửi heard, điểm Azure hiện "chưa chấm" kèm câu giải thích; trình duyệt không nghe được thì báo, không gọi máy chủ
@@ -1557,8 +1593,8 @@ dat	vitest	-	resources/js/app/screens/viet/DanhSachViet.test.tsx	Bài viết: da
 dat	vitest	-	resources/js/app/screens/viet/DanhSachViet.test.tsx	Bài viết: danh sách › lọc theo cấp; không khớp thì có câu báo; một cấp thì không có ô lọc
 dat	vitest	-	resources/js/app/screens/viet/DanhSachViet.test.tsx	Bài viết: danh sách › chưa có đề thì có câu báo
 dat	vitest	-	resources/js/app/screens/viet/DanhSachViet.test.tsx	dòng phụ của đề (Đức–Anh đợt 5) › khoảng số từ, tên kiểu đề biểu mẫu và viết lại câu
-dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: khung › không có ?b: vào bước chưa xong đầu tiên; thanh trên, dòng ngữ cảnh, xem cả bài
-dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: khung › chưa xong khối nào: bước 1; bài tập có "· 1 trên 2"
+dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: khung › không có ?b: vào bước chưa xong đầu tiên; thanh trên (mã bài, số bước chỉ còn trong tên đọc), nút xem cả bài
+dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: khung › chưa xong khối nào: bước 1, tiêu đề theo tiếng giao diện, không có dòng dịch tên
 dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: khung › "Tiếp" gửi PUT đúng khối rồi sang bước kế, đưa focus vào tiêu đề; khối đã xong thì không gửi
 dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: khung › PUT lỗi: báo lỗi, ở lại bước
 dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: khung › ?b sai thì về bước mặc định; 404 và 403
@@ -1873,8 +1909,10 @@ dat	playwright	may-tinh	tests/e2e/hoi-ai.spec.ts	AI ở các màn đang có: Tra
 dat	playwright	dien-thoai	tests/e2e/hoi-ai.spec.ts	AI ở các màn đang có: Tra từ, bài ngữ pháp, Kiểm đáp án, Viết câu, Giải thích từ trong phiên học
 dat	playwright	may-tinh	tests/e2e/khoa-hoc.spec.ts	danh sách, đánh dấu khối, làm bộ thì khối xong, Học tiếp ở Hôm nay
 dat	playwright	dien-thoai	tests/e2e/khoa-hoc.spec.ts	danh sách, đánh dấu khối, làm bộ thì khối xong, Học tiếp ở Hôm nay
-hong	playwright	may-tinh	tests/e2e/lo-trinh-hoc.spec.ts	chọn trình độ, bản đồ, Học tiếp, đổi trình độ
-hong	playwright	dien-thoai	tests/e2e/lo-trinh-hoc.spec.ts	chọn trình độ, bản đồ, Học tiếp, đổi trình độ
+dat	playwright	may-tinh	tests/e2e/khoa-hoc.spec.ts	bài ngữ pháp của khoá học: tên bài, mục lục có số, bảng cột động từ, ô Mẹo; hai nền đạt WCAG, không tràn
+dat	playwright	dien-thoai	tests/e2e/khoa-hoc.spec.ts	bài ngữ pháp của khoá học: tên bài, mục lục có số, bảng cột động từ, ô Mẹo; hai nền đạt WCAG, không tràn
+dat	playwright	may-tinh	tests/e2e/lo-trinh-hoc.spec.ts	chọn trình độ, bản đồ, Học tiếp, đổi trình độ
+dat	playwright	dien-thoai	tests/e2e/lo-trinh-hoc.spec.ts	chọn trình độ, bản đồ, Học tiếp, đổi trình độ
 dat	playwright	may-tinh	tests/e2e/luyen-tap-ba-co.spec.ts	ô điền đang gõ: máy chạm có thanh nhập đủ phím và nút, máy có chuột có hàng phím dưới ô
 dat	playwright	dien-thoai	tests/e2e/luyen-tap-ba-co.spec.ts	ô điền đang gõ: máy chạm có thanh nhập đủ phím và nút, máy có chuột có hàng phím dưới ô
 dat	playwright	may-tinh-bang	tests/e2e/luyen-tap-ba-co.spec.ts	ô điền đang gõ: máy chạm có thanh nhập đủ phím và nút, máy có chuột có hàng phím dưới ô
@@ -1950,8 +1988,8 @@ dat	playwright	may-tinh	tests/e2e/tai-khoan.spec.ts	chưa đăng nhập mà mở
 dat	playwright	dien-thoai	tests/e2e/tai-khoan.spec.ts	chưa đăng nhập mà mở app học thì về trang đăng nhập
 dat	playwright	may-tinh	tests/e2e/tai-khoan.spec.ts	sai mật khẩu thì báo lỗi ngay dưới ô email, giữ email đã gõ
 dat	playwright	dien-thoai	tests/e2e/tai-khoan.spec.ts	sai mật khẩu thì báo lỗi ngay dưới ô email, giữ email đã gõ
-dat	playwright	may-tinh	tests/e2e/tieng-anh.spec.ts	tài khoản tiếng Anh: Hôm nay, Chủ đề, bài ngữ pháp, Bài tập, Cài đặt bằng tiếng Anh
-dat	playwright	dien-thoai	tests/e2e/tieng-anh.spec.ts	tài khoản tiếng Anh: Hôm nay, Chủ đề, bài ngữ pháp, Bài tập, Cài đặt bằng tiếng Anh
+hong	playwright	may-tinh	tests/e2e/tieng-anh.spec.ts	tài khoản tiếng Anh: Hôm nay, Chủ đề, bài ngữ pháp, Bài tập, Cài đặt bằng tiếng Anh
+hong	playwright	dien-thoai	tests/e2e/tieng-anh.spec.ts	tài khoản tiếng Anh: Hôm nay, Chủ đề, bài ngữ pháp, Bài tập, Cài đặt bằng tiếng Anh
 dat	playwright	may-tinh	tests/e2e/tieng-anh.spec.ts	trang đăng nhập: cookie ngon_ngu=en thì tiếng Anh; bấm "Tiếng Việt" thì đổi sang tiếng Việt và ghi cookie
 dat	playwright	dien-thoai	tests/e2e/tieng-anh.spec.ts	trang đăng nhập: cookie ngon_ngu=en thì tiếng Anh; bấm "Tiếng Việt" thì đổi sang tiếng Việt và ghi cookie
 dat	playwright	may-tinh	tests/e2e/trang-chu.spec.ts	trang chủ (vi)
@@ -1970,8 +2008,8 @@ dat	playwright	may-tinh	tests/e2e/tuan5.spec.ts	trợ năng, lịch học, tạm
 dat	playwright	dien-thoai	tests/e2e/tuan5.spec.ts	trợ năng, lịch học, tạm ngưng, sổ tay câu sai
 dat	playwright	may-tinh	tests/e2e/tuan6.spec.ts	tra từ và thẻ từ mở rộng: gợi ý, dạng động từ, sắc thái, lọc theo tiến độ
 dat	playwright	dien-thoai	tests/e2e/tuan6.spec.ts	tra từ và thẻ từ mở rộng: gợi ý, dạng động từ, sắc thái, lọc theo tiến độ
-hong	playwright	may-tinh	tests/e2e/tuan7.spec.ts	mục tiêu ngày, nhắc học, thành tích, chuỗi và huy hiệu
-hong	playwright	dien-thoai	tests/e2e/tuan7.spec.ts	mục tiêu ngày, nhắc học, thành tích, chuỗi và huy hiệu
+dat	playwright	may-tinh	tests/e2e/tuan7.spec.ts	mục tiêu ngày, nhắc học, thành tích, chuỗi và huy hiệu
+dat	playwright	dien-thoai	tests/e2e/tuan7.spec.ts	mục tiêu ngày, nhắc học, thành tích, chuỗi và huy hiệu
 dat	playwright	may-tinh	tests/e2e/tuan8.spec.ts	chưa đồng ý điều khoản: Hôm nay có dải mời, đồng ý xong thì mất, tải lại không hiện lại
 dat	playwright	dien-thoai	tests/e2e/tuan8.spec.ts	chưa đồng ý điều khoản: Hôm nay có dải mời, đồng ý xong thì mất, tải lại không hiện lại
 dat	playwright	may-tinh	tests/e2e/tuan8.spec.ts	tải dữ liệu của tôi rồi xin xoá tài khoản; đăng nhập lại thì báo đang chờ xoá
