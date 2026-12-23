@@ -1,6 +1,6 @@
 # Đề thi thử, đợt 21: màn làm đề (tự chấm, đi liền các phần, danh sách theo nhóm)
 
-**Kết quả (Opus, 23/12): xong cả ba bước trên nhánh.** Khác kế hoạch: (1) khi đang làm đề, nút quay lại trên cảnh đầu bài và link "Về danh sách" được bỏ hẳn, vì dải đầu màn đã có "Quay lại đề" ngay phía trên (hai link trùng tên); (2) khi tự chấm phần Nói, khối ghi âm vẫn còn để nghe lại mình cạnh bài mẫu; (3) từ cỡ máy tính bảng, dải dính dưới thanh menu thay vì đè lên; (4) tự chấm có throttle riêng `de-luyen-tu-cham`; (5) phần tự chấm không có link "Xem bài đã nộp" vì bài không lưu.
+**Kết quả (Opus, 23/12): xong cả ba bước, lên `main` và web thật 23/12 (bản `dcae9f4`); workflow `nhap-de-thi`: 5 đề A2 sửa, chạy lại 0 sửa.** Khác kế hoạch: (1) khi đang làm đề, nút quay lại trên cảnh đầu bài và link "Về danh sách" được bỏ hẳn, vì dải đầu màn đã có "Quay lại đề" ngay phía trên (hai link trùng tên); (2) khi tự chấm phần Nói, khối ghi âm vẫn còn để nghe lại mình cạnh bài mẫu; (3) từ cỡ máy tính bảng, dải dính dưới thanh menu thay vì đè lên; (4) tự chấm có throttle riêng `de-luyen-tu-cham`; (5) phần tự chấm không có link "Xem bài đã nộp" vì bài không lưu.
 
 Fable viết 22/12 (23:20). Người làm: Opus. Nhánh `work/giao-dien-l`. Lộ trình: `docs/lo-trinh-de-thi.md`. Bản mẫu: `design/mau/lam-de.html`.
 
