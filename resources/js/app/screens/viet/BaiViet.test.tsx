@@ -189,4 +189,65 @@ describe('Bài viết: một đề', () => {
         expect(await screen.findByText('Đã ghi kết quả phần này vào đề.')).toBeTruthy();
         expect(goi.find((g) => g.method === 'POST')?.body).toEqual({ text: 'Liebe Lena ich habe gegangen.', exam_attempt: 40, exam_part: 9 });
     });
+
+    describe('đợt 21: tự chấm trong đề', () => {
+        const LUOT = { id: 40, set_id: 3, no: 1, status: 'doing', started_at: 0, deadline_at: 4_000_000_000, finished_at: null, parts: [{ id: 9, skill: 'write', title: 'Schreiben, Teil 2', points: 10, content_id: 5, done: false, score: null, detail: null }], skills: [], score: null, max: null, percent: null, passed: null };
+        const moThi = (ai: TrangThaiAi, tuCham: Tuyen) => {
+            let daGhi = false;
+            const goi = giaApi({
+                'GET /api/v1/toi': () => ({ json: { data: toiMau({ ai }) } }),
+                'GET /api/v1/viet/5': () => ({ json: { data: DE } }),
+                'GET /api/v1/de-luyen/luot/40': () => ({ json: { data: daGhi ? { ...LUOT, parts: [{ ...LUOT.parts[0], done: true, score: 5, detail: { self: 1 } }] } : LUOT } }),
+                'POST /api/v1/de-luyen/luot/40/phan/9/tu-cham': (b, u) => {
+                    const r = tuCham(b, u);
+                    daGhi = !(r instanceof Promise) && !r.status;
+                    return r;
+                },
+            });
+            renderAppCoTaiKhoan('/viet/5?de=3&luot=40&phan=9');
+            return goi;
+        };
+        const DU_TU = 'Liebe Lena ich komme gern zu deiner Party am Samstag um acht';
+
+        it('không có AI: đủ 10 từ mới mở được, khoá ô viết, bài mẫu chỉ hiện lúc tự chấm, ghi xong dải đổi câu', async () => {
+            const goi = moThi({ state: 'hidden' }, () => ({ json: { data: { recorded: true, score: 5, points: 10 } } }));
+            const ta = await o();
+            expect(screen.queryByText(/chưa dùng được AI/)).toBeNull();
+            const nut = screen.getByRole('button', { name: 'Viết xong, xem bài mẫu và tự chấm' }) as HTMLButtonElement;
+            fireEvent.change(ta, { target: { value: 'Liebe Lena' } });
+            expect(nut.disabled).toBe(true);
+            fireEvent.change(ta, { target: { value: DU_TU } });
+            expect(nut.disabled).toBe(false);
+            expect(screen.queryByText(DE.sample)).toBeNull();
+            fireEvent.click(nut);
+
+            const khoi = await screen.findByRole('region', { name: 'Tự chấm' });
+            expect(ta.readOnly).toBe(true);
+            expect(within(khoi).getByText(DE.sample)).toBeTruthy();
+            fireEvent.click(within(khoi).getByRole('checkbox', { name: 'Warum?' }));
+            fireEvent.click(within(khoi).getByRole('radio', { name: /^Dễ hiểu/ }));
+            expect(await within(khoi).findByText('5/10')).toBeTruthy();
+            fireEvent.click(within(khoi).getByRole('button', { name: 'Ghi điểm vào đề' }));
+            expect(await screen.findByText('Đã ghi 5/10 điểm (tự chấm).')).toBeTruthy();
+            expect(goi.find((g) => g.method === 'POST')?.body).toEqual({ done: [true, false], language: 2 });
+            expect(screen.queryByRole('region', { name: 'Tự chấm' })).toBeNull();
+            expect(screen.getByRole('link', { name: 'Xem lại và nộp đề' }).getAttribute('href')).toBe('/de-luyen/3');
+        });
+
+        it('có AI: nút nộp cho AI vẫn còn, tự chấm là nút phụ; ngoài đề thì không có nút tự chấm', async () => {
+            moThi(SAN_SANG, () => ({ json: { data: { recorded: true, score: 5, points: 10 } } }));
+            const ta = await o();
+            fireEvent.change(ta, { target: { value: DU_TU } });
+            expect(await screen.findByRole('button', { name: 'Nộp cho AI chấm' })).toBeTruthy();
+            fireEvent.click(screen.getByRole('button', { name: 'Tự chấm (không dùng lượt AI)' }));
+            expect(await screen.findByRole('region', { name: 'Tự chấm' })).toBeTruthy();
+            expect(screen.queryByRole('button', { name: 'Nộp cho AI chấm' })).toBeNull();
+        });
+
+        it('ngoài đề: không có nút tự chấm', async () => {
+            mo({}, {}, { state: 'hidden' });
+            await o();
+            expect(screen.queryByRole('button', { name: /tự chấm/i })).toBeNull();
+        });
+    });
 });

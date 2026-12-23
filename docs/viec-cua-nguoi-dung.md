@@ -431,6 +431,13 @@ Máy của Claude chỉ giả được điện thoại, không có bàn phím �
 3. Trên iPad thử thêm bàn phím nổi và bàn phím tách.
 4. Sai chỗ nào thì chụp màn hình gửi Claude.
 
+## 68. Làm thử một đề không có AI trên điện thoại (sau khi đợt 21 đề thi thử lên web, 10 phút)
+
+1. Đăng nhập, vào Kỹ năng → Prüfung → Goethe-Format A1, mở một đề, bấm Bắt đầu làm: app vào thẳng phần đầu tiên, đồng hồ ở trên cùng.
+2. Nộp một phần rồi bấm "Phần tiếp".
+3. Ở phần Viết, Teil 2 và một phần Nói: làm bài, bấm nút tự chấm, đánh dấu các ý, chọn mức, ghi điểm.
+4. Nhắn Claude nếu câu nào khó hiểu, hoặc bạn thấy cách tính điểm tự chấm quá dễ hay quá khắt.
+
 ## Nhắc thêm
 
 - Giao diện đăng nhập trên web thật vẫn đang tắt tạm theo yêu cầu của bạn (khách vào thẳng bằng tài khoản xem thử); bật lại theo mục 10.

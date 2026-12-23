@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { CongAi } from "../../components/ai/CongAi";
 import { BangDiemL } from "../../components/BangDiemL";
 import { DaiDeLuyen } from "../../components/DaiDeLuyen";
+import { NutTuCham, TuChamPhan } from "../../components/de/TuChamPhan";
 import {
     DsLoi,
     NUT_AI,
@@ -117,10 +118,16 @@ export function NoiDai({ de }: { de: DeNoiChiTiet }) {
     };
 
     const soTu = tt.o === "xong" ? demTu(tt.chu) : 0;
+    // Đợt 21: đang làm đề và phần chưa có điểm thì tự chấm được; bài mẫu chỉ hiện từ lúc tự chấm
+    const [moTuCham, setMoTuCham] = useState(false);
+    const choTuCham = thamDe !== null && ghi === null;
+    const dangTuCham = choTuCham && moTuCham;
+    const mauHien = !choTuCham || dangTuCham ? (de.sample ?? null) : null;
+    const mayCham = chepDuoc && coAi;
     const ghiNghe = (
         <GhiNgheLai
             toiDaGiay={maxS + 30}
-            mau={de.sample ? { chu: de.sample } : null}
+            mau={mauHien ? { chu: mauHien } : null}
         />
     );
 
@@ -131,9 +138,11 @@ export function NoiDai({ de }: { de: DeNoiChiTiet }) {
                 ten="lt-noi"
                 rong
                 dau={
-                    <Link to="/noi" aria-label={t('baiNoi.veDanhSach')} className={NUT_TREN_CANH}>
-                        <ChevronLeft size={24} aria-hidden="true" />
-                    </Link>
+                    thamDe === null && (
+                        <Link to="/noi" aria-label={t('baiNoi.veDanhSach')} className={NUT_TREN_CANH}>
+                            <ChevronLeft size={24} aria-hidden="true" />
+                        </Link>
+                    )
                 }
             >
                 <h1 lang="de" className="text-headline font-bold break-words">
@@ -200,7 +209,7 @@ export function NoiDai({ de }: { de: DeNoiChiTiet }) {
                         </ul>
                     </details>
                 )}
-                {de.sample && (
+                {de.sample && !choTuCham && (
                     <details className="mt-1">
                         <summary className="lb-gap inline-flex min-h-11 cursor-pointer items-center font-semibold">
                             {t("baiNoi.baiMauDai")}
@@ -213,7 +222,7 @@ export function NoiDai({ de }: { de: DeNoiChiTiet }) {
                         </p>
                     </details>
                 )}
-                {de.set && (
+                {de.set && thamDe === null && (
                     <p className="mt-2">
                         <Link
                             to={`/noi/bo-de/${de.set.code}`}
@@ -232,12 +241,14 @@ export function NoiDai({ de }: { de: DeNoiChiTiet }) {
                 <h2 id={`${id}-noi`} className={TIEU_DE_2}>
                     {t("baiNoi.phanNoi")}
                 </h2>
-                {!chepDuoc || !coAi ? (
+                {!mayCham || dangTuCham ? (
                     <>
                         <p className="mt-2 max-w-prose text-ink-2">
                             {t(
-                                !chepDuoc
-                                    ? "baiNoi.khongChep"
+                                thamDe !== null
+                                    ? "deLuyen.noiTuCham"
+                                    : !chepDuoc
+                                      ? "baiNoi.khongChep"
                                     : "baiNoi.khongAiDai",
                             )}
                         </p>
@@ -246,7 +257,7 @@ export function NoiDai({ de }: { de: DeNoiChiTiet }) {
                         ) : (
                             <DongHoTay />
                         )}
-                        {!coAi && <CongAi>{null}</CongAi>}
+                        {!coAi && !dangTuCham && <CongAi>{null}</CongAi>}
                     </>
                 ) : (
                     <>
@@ -356,6 +367,25 @@ export function NoiDai({ de }: { de: DeNoiChiTiet }) {
                             </details>
                         )}
                     </>
+                )}
+                {dangTuCham ? (
+                    <TuChamPhan
+                        de={thamDe}
+                        cacY={de.points}
+                        mau={de.sample ?? null}
+                        noi
+                        onXong={setGhi}
+                    />
+                ) : (
+                    choTuCham &&
+                    tt.o !== "nghe" && (
+                        <NutTuCham
+                            chinh={!mayCham}
+                            noi
+                            disabled={dangHoi}
+                            onClick={() => setMoTuCham(true)}
+                        />
+                    )
                 )}
             </section>
 

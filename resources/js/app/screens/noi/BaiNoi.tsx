@@ -6,6 +6,7 @@ import { AudioButton } from '../../components/AudioButton';
 import { chuLoi, CongAi } from '../../components/ai/CongAi';
 import { BangDiemL } from '../../components/BangDiemL';
 import { DaiDeLuyen } from '../../components/DaiDeLuyen';
+import { NutTuCham, TuChamPhan } from '../../components/de/TuChamPhan';
 import { ConLuotAi, DsLoi, gioMoi, NUT_AI, NUT_PHU_AI } from '../../components/ai/KetQuaAi';
 import { CanhBai, NUT_TREN_CANH } from '../../components/CanhBai';
 import { GhiNgheLai, NutNgheLai } from '../../components/noi/GhiNgheLai';
@@ -239,13 +240,19 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
     const viTri = lan.findIndex((l) => l.id === xem);
     const luotXem = xem !== null ? daTai[xem] : undefined;
 
+    // Đợt 21: đang làm đề và phần chưa có điểm thì tự chấm được; bài mẫu chỉ hiện từ lúc tự chấm
+    const [moTuCham, setMoTuCham] = useState(false);
+    const choTuCham = thamDe !== null && ghi === null;
+    const dangTuCham = choTuCham && moTuCham;
+    const mayCham = coAi && de.mode !== 'off' && (de.mode === 'azure' ? coMicro() : coNhanGiong());
+
     // Đợt 18e: máy không chấm được thì vẫn nói, ghi và nghe lại
     const tuGhi = (cau: Khoa) => (
         <>
-            <p className="text-ink-2">{t(cau)}</p>
+            <p className="max-w-prose text-ink-2">{t(thamDe !== null ? 'deLuyen.noiTuCham' : cau)}</p>
             {coMicro() && (
                 <div className="mt-3">
-                    <GhiNgheLai toiDaGiay={de.max_seconds} mau={de.sample ? { chu: de.sample } : null} />
+                    <GhiNgheLai toiDaGiay={de.max_seconds} mau={de.sample && (!choTuCham || dangTuCham) ? { chu: de.sample } : null} />
                 </div>
             )}
         </>
@@ -309,9 +316,11 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
                 ten="lt-noi"
                 rong
                 dau={
-                    <Link to="/noi" aria-label={t('baiNoi.veDanhSach')} className={NUT_TREN_CANH}>
-                        <ChevronLeft size={24} aria-hidden="true" />
-                    </Link>
+                    thamDe === null && (
+                        <Link to="/noi" aria-label={t('baiNoi.veDanhSach')} className={NUT_TREN_CANH}>
+                            <ChevronLeft size={24} aria-hidden="true" />
+                        </Link>
+                    )
                 }
             >
                 <h1 lang="de" className="text-headline font-bold break-words">
@@ -348,7 +357,14 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
                         )}
                     </section>
 
-                    <section className={`border-t border-line ${LE} py-5`}>{!coAi ? tuGhi('baiNoi.khongAi') : <CongAi>{khoiNoi()}</CongAi>}</section>
+                    <section className={`border-t border-line ${LE} py-5`}>
+                        {!coAi || dangTuCham ? tuGhi('baiNoi.khongAi') : <CongAi>{khoiNoi()}</CongAi>}
+                        {dangTuCham ? (
+                            <TuChamPhan de={thamDe} cacY={de.points} mau={de.sample ?? null} noi onXong={setGhi} />
+                        ) : (
+                            choTuCham && tt.o === 'san' && <NutTuCham chinh={!mayCham} noi onClick={() => setMoTuCham(true)} />
+                        )}
+                    </section>
 
                     {xem !== null && (
                         <section aria-labelledby={`${id}-kq`} className={`border-t border-line ${LE} py-5`}>

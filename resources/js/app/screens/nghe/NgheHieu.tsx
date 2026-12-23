@@ -65,9 +65,11 @@ function Hieu({ bai }: { bai: BaiNgheChiTiet }) {
                     ten="lt-nghe"
                     rong
                     dau={
-                        <Link to="/nghe" aria-label={t('nghe.veNghe')} className={NUT_TREN_CANH}>
-                            <ChevronLeft size={24} aria-hidden="true" />
-                        </Link>
+                        de === null && (
+                            <Link to="/nghe" aria-label={t('nghe.veNghe')} className={NUT_TREN_CANH}>
+                                <ChevronLeft size={24} aria-hidden="true" />
+                            </Link>
+                        )
                     }
                 >
                     <h1 className="text-headline font-bold break-words">{tGhep('nghe.hieuTieuDe', { ten: <span lang="de">{bai.title}</span> })}</h1>

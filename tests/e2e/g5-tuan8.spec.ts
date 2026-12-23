@@ -46,6 +46,11 @@ async function chon(page: Page, cau: string, dap: string) {
     await page.getByRole('button', { name: /^(Câu tiếp|Nộp phần này)$/ }).click();
 }
 
+/** Đợt 21: đề tự ghép nằm trong khối gấp khi cấp đã có đề thi thử. */
+async function moDeKhac(page: Page) {
+    await page.locator('summary').filter({ hasText: 'Đề khác' }).click();
+}
+
 async function veDe(page: Page, diem: string, soPhanDaNop: number) {
     await expect(page.getByText('Đã ghi kết quả phần này vào đề.')).toBeVisible({ timeout: 15_000 });
     await page.getByRole('link', { name: 'Quay lại đề' }).click();
@@ -65,6 +70,7 @@ test('Bài tập → Đề luyện → làm bốn phần ở các màn đã có 
     await page.goto('/app/bai-tap');
     await page.getByRole('navigation', { name: 'Cách luyện' }).getByRole('link', { name: /^Prüfung/ }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Đề luyện' })).toBeVisible();
+    await moDeKhac(page);
     const deA1 = page.getByRole('link', { name: /^Übungstest A1/ });
     await expect(deA1).toHaveAttribute('title', 'A1 · 20 phút · 4 phần');
     await expect(deA1.locator('[data-ket-qua]')).toHaveCount(0);
@@ -72,12 +78,16 @@ test('Bài tập → Đề luyện → làm bốn phần ở các màn đã có 
 
     await page.getByRole('link', { name: 'Übungstest A1' }).click();
     await page.getByRole('button', { name: 'Bắt đầu làm' }).click();
-    await expect(page.getByRole('timer')).toContainText(/Còn (20:00|19:5\d)/);
+    // Đợt 21: vào thẳng phần đầu tiên, có đồng hồ ở dải đầu màn; quay lại đề rồi bấm Làm tiếp
+    await expect(page.getByText('Phần 1/4')).toBeVisible();
+    await expect(page.getByRole('timer')).toHaveText(/^(20:00|19:5\d)$/);
+    await page.getByRole('link', { name: 'Quay lại đề' }).click();
+    await expect(page.getByText('0/4 phần đã nộp')).toBeVisible();
     await kiem(page, info, 'dang-lam');
 
     // Đọc: hai câu đúng, một câu sai
-    await page.getByRole('link', { name: 'Làm phần này' }).first().click();
-    await expect(page.getByText(/Bạn đang làm một đề luyện/)).toBeVisible();
+    await page.getByRole('link', { name: /^Làm tiếp: / }).click();
+    await expect(page.getByText('Phần 1/4')).toBeVisible();
     await moCauHoi(page);
     await chon(page, 'Worum geht es im Text?', 'Anna kauft im Supermarkt ein.');
     await chon(page, 'Was findet Anna nicht?', 'die Milch');
@@ -90,10 +100,10 @@ test('Bài tập → Đề luyện → làm bốn phần ở các màn đã có 
     await kiem(page, info, 'nghe-hieu');
     await chon(page, 'Was möchte die Person?', 'einen Kaffee');
     await chon(page, 'Welche Tageszeit ist es?', 'Morgen');
-    await veDe(page, '25/25', 2);
+    await expect(page.getByText('Đã ghi kết quả phần này vào đề.')).toBeVisible({ timeout: 15_000 });
 
-    // Viết: bài không có "deshalb" (AI giả 16/20)
-    await page.getByRole('link', { name: 'Làm phần này' }).first().click();
+    // Viết, sang thẳng bằng nút Phần tiếp: bài không có "deshalb" (AI giả 16/20)
+    await page.getByRole('link', { name: /^Phần tiếp: / }).click();
     const o = page.getByLabel('Bài viết của bạn');
     await o.click();
     await page.keyboard.type(BAI_VIET);
@@ -120,6 +130,7 @@ test('Bài tập → Đề luyện → làm bốn phần ở các màn đã có 
     await kiem(page, info, 'ket-qua');
 
     await page.getByRole('link', { name: 'Về danh sách đề luyện' }).click();
+    await moDeKhac(page);
     await expect(page.getByRole('link', { name: /^Übungstest A1/ }).locator('[data-ket-qua="dat"]')).toHaveText('82%');
 
     // Dòng gợi ý kỹ năng (giao diện L: ở màn Tiến độ)

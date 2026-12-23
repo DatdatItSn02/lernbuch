@@ -21,6 +21,12 @@ export type DeTomTat = {
     best: { percent: number; passed: boolean | null } | null;
     doing: boolean;
     certificate?: string;
+    /** Đợt 21: đề thi thử tự soạn: họ đề ("Goethe-Format A2"), bộ, số đề; module khi đề chỉ có một mô-đun. */
+    mock?: true;
+    family?: string;
+    series?: string;
+    no?: number;
+    module?: KyNang | null;
 };
 
 export type PhanDe = { id: number; skill: KyNang; title: string; points: number; content_id: number };
@@ -43,7 +49,12 @@ export type LuotDe = {
     passed: boolean | null;
     /** Đức–Anh đợt 8: điểm quy đổi của đề theo chứng chỉ. */
     scaled?: { score: number; max: number; pass_points: number | null };
+    /** Đợt 21: ngưỡng riêng theo nhóm kỹ năng. */
+    groups?: { skills: KyNang[]; percent: number; min: number; passed: boolean }[];
 };
+
+/** Mức tiếng Đức khi tự chấm: 2 trọn điểm, 1 là 70%, 0 là 40% điểm của các ý đã có. */
+export type MucDuc = 0 | 1 | 2;
 
 export type LuotDaLam = { id: number; no: number; finished_at: number; percent: number; passed: boolean | null };
 
@@ -81,7 +92,21 @@ export const apiDe = {
     batDau: (id: number) => sauKhiGhi(api.gui<{ data: LuotDe }>(`/de-luyen/${id}/bat-dau`, {})),
     luot: (luot: number) => api.lay<{ data: LuotDe }>(`/de-luyen/luot/${luot}`),
     nop: (luot: number) => sauKhiGhi(api.gui<{ data: LuotDe }>(`/de-luyen/luot/${luot}/nop`, {})),
+    tuCham: (luot: number, phan: number, done: boolean[], language: MucDuc) =>
+        sauKhiGhi(api.gui<{ data: { recorded: boolean; score: number | null; points: number } }>(`/de-luyen/luot/${luot}/phan/${phan}/tu-cham`, { done, language })),
 };
+
+/** Điểm tự chấm: k trong n ý đã có, nhân mức tiếng Đức. Cùng công thức số nguyên với LamDe::diemTuCham ở máy chủ. */
+export function diemTuCham(points: number, k: number, n: number, muc: MucDuc): number {
+    return Math.floor((2 * points * k * (4 + 3 * muc) + 10 * n) / (20 * n));
+}
+
+/** Phần nên làm kế: phần chưa nộp đầu tiên đứng sau phần này, không có thì phần chưa nộp đầu tiên của đề; hết thì null. */
+export function phanTiep(parts: PhanLuot[], nay: number | null = null): PhanLuot | null {
+    const i = parts.findIndex((p) => p.id === nay);
+    const con = (p: PhanLuot) => !p.done && p.id !== nay;
+    return parts.slice(i + 1).find(con) ?? parts.find(con) ?? null;
+}
 
 const SO = /^[1-9]\d{0,17}$/;
 

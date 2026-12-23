@@ -239,4 +239,34 @@ describe('Bài nói: một đề', () => {
         expect(await screen.findByText(/Kết quả này không được ghi vào đề/)).toBeTruthy();
         expect(daGui(goi, '/noi/5/nop')[0].body).toMatchObject({ exam_attempt: 40, exam_part: 11 });
     });
+
+    it('đợt 21: trong đề, không có AI: ghi rồi tự chấm; bài mẫu chỉ hiện lúc tự chấm; có AI thì là nút phụ', async () => {
+        const mo1 = (ai: TrangThaiAi) => {
+            const goi = giaApi({
+                'GET /api/v1/toi': () => ({ json: { data: toiMau({ ai }) } }),
+                'GET /api/v1/noi/5': () => ({ json: { data: { ...DE, sample: 'Ich heiße Anna Lang.' } } }),
+                'POST /api/v1/de-luyen/luot/40/phan/11/tu-cham': () => ({ json: { data: { recorded: true, score: 3, points: 3 } } }),
+            });
+            return { goi, ...renderAppCoTaiKhoan('/noi/5?de=3&luot=40&phan=11') };
+        };
+        const { goi, unmount } = mo1({ state: 'hidden' });
+        const nut = await screen.findByRole('button', { name: 'Nói xong, xem bài mẫu và tự chấm' });
+        expect(screen.getByRole('button', { name: 'Bấm để nói' })).toBeTruthy();
+        expect(screen.queryByText('Ich heiße Anna Lang.')).toBeNull();
+        fireEvent.click(nut);
+        const khoi = await screen.findByRole('region', { name: 'Tự chấm' });
+        expect(within(khoi).getByText('Ich heiße Anna Lang.')).toBeTruthy();
+        fireEvent.click(within(khoi).getByRole('checkbox', { name: 'Wie heißen Sie?' }));
+        fireEvent.click(within(khoi).getByRole('radio', { name: /^Hiểu được/ }));
+        fireEvent.click(within(khoi).getByRole('button', { name: 'Ghi điểm vào đề' }));
+        expect(await screen.findByText('Đã ghi kết quả phần này vào đề.')).toBeTruthy();
+        expect(goi.find((g) => g.method === 'POST')?.body).toEqual({ done: [true, false], language: 1 });
+        unmount();
+
+        mo1(SAN_SANG);
+        expect(await screen.findByRole('button', { name: 'Bắt đầu nói' })).toBeTruthy();
+        fireEvent.click(screen.getByRole('button', { name: 'Tự chấm (không dùng lượt AI)' }));
+        expect(await screen.findByRole('region', { name: 'Tự chấm' })).toBeTruthy();
+        expect(screen.queryByRole('button', { name: 'Bắt đầu nói' })).toBeNull();
+    });
 });

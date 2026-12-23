@@ -1,11 +1,12 @@
-import { ChevronLeft } from 'lucide-react';
+import { ArrowRight, Check, ChevronLeft, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type RefObject } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 import { MoiNangCap } from '../../components/Goi';
+import { con5Phut, SoGio, useConLai } from '../../components/de/DongHoDe';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { LoiApi } from '../../lib/api';
-import { apiDe, dongHo, duongBaiNop, duongPhan, type DeChiTiet, type LuotDaLam, type LuotDe } from '../../lib/deLuyen';
+import { apiDe, duongBaiNop, duongPhan, phanTiep, type DeChiTiet, type LuotDaLam, type LuotDe } from '../../lib/deLuyen';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
 import { ngonNgu, so, t } from '../../i18n';
@@ -17,8 +18,8 @@ const NUT_VIEN =
     'inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong px-4 font-semibold transition-colors duration-200 hover:bg-sunken disabled:opacity-60';
 const NUT_CHINH =
     'inline-flex min-h-11 items-center rounded-md bg-tim px-4 font-semibold text-on-tim transition-colors duration-200 hover:bg-tim-strong disabled:opacity-60';
-const NUT_BAT_DAU =
-    'inline-flex min-h-12 w-full items-center justify-center rounded-md bg-nhan px-6 font-bold text-on-nhan transition-colors duration-200 hover:bg-nhan-strong disabled:opacity-60 md:w-auto';
+const NUT_NHAN = 'inline-flex min-h-12 w-full items-center rounded-md bg-nhan font-bold text-on-nhan transition-colors duration-200 hover:bg-nhan-strong disabled:opacity-60';
+const NUT_BAT_DAU = `${NUT_NHAN} justify-center px-6 md:w-auto`;
 
 /** Một đề luyện (G5 tuần 8): xem đề rồi bắt đầu; đang làm (đồng hồ, các phần, nộp đề); kết quả một lượt. */
 export function DeLuyen() {
@@ -59,6 +60,7 @@ function chuLoi(x: unknown): string {
 }
 
 function ManDe({ de }: { de: DeChiTiet }) {
+    const navigate = useNavigate();
     const khach = useTaiKhoan().toi?.guest === true;
     const [dang, setDang] = useState<LuotDe | null>(de.doing);
     const [xem, setXem] = useState<LuotDe | null>(null);
@@ -84,7 +86,7 @@ function ManDe({ de }: { de: DeChiTiet }) {
         setLanDua((n) => n + 1);
     };
 
-    const goi = async (viec: () => Promise<void>) => {
+    const goi = async (viec: () => Promise<unknown>) => {
         if (dangGui) return;
         setDangGui(true);
         setLoi(null);
@@ -102,6 +104,9 @@ function ManDe({ de }: { de: DeChiTiet }) {
     const batDau = () =>
         goi(async () => {
             const r = await apiDe.batDau(de.id);
+            const dau = phanTiep(r.data.parts);
+            // Đợt 21: vào thẳng phần đầu tiên chưa làm; các phần sau đi bằng nút ở dải đầu màn
+            if (dau) return navigate(duongPhan(de.id, r.data.id, dau));
             setXem(null);
             setHetGio(false);
             setDang(r.data);
@@ -204,38 +209,20 @@ function ChuaLam({ de }: { de: DeChiTiet }) {
     );
 }
 
-function DongHo({ hanChot, khiHet }: { hanChot: number; khiHet: () => void }) {
-    const [bay, setBay] = useState(() => Date.now() / 1000);
-    const daHet = useRef(false);
-    const goiHet = useRef(khiHet);
-    useEffect(() => {
-        goiHet.current = khiHet;
-    });
-    const con = hanChot - bay;
-
-    useEffect(() => {
-        const dem = window.setInterval(() => setBay(Date.now() / 1000), 1000);
-        return () => window.clearInterval(dem);
-    }, []);
-
-    useEffect(() => {
-        if (con <= 0 && !daHet.current) {
-            daHet.current = true;
-            goiHet.current();
-        }
-    }, [con]);
-
-    const nam = con <= 300 && con > 0;
-
+function DongHo({ hanChot, khiHet, daNop, tong }: { hanChot: number; khiHet: () => void; daNop: number; tong: number }) {
+    const con = useConLai(hanChot, khiHet);
     return (
-        <>
-            <p role="timer" className="text-title font-bold tabular-nums">
-                {t('deLuyen.con', { gio: dongHo(con) })}
+        <div className={`bg-box text-on-box ${LE} pt-4 pb-5`}>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-label text-on-box-2 tabular-nums">
+                <p>
+                    <SoGio con={con} className="text-[2.6rem] text-on-box" /> {t('deLuyen.conLai')}
+                </p>
+                <p>{t('deLuyen.daNopSo', { x: so(daNop), n: so(tong) })}</p>
+            </div>
+            <p role="status" className="mt-1 font-semibold text-nhan empty:hidden">
+                {con5Phut(con) ? t('deLuyen.con5Phut') : ''}
             </p>
-            <p role="status" className="text-danger-ink font-semibold empty:hidden">
-                {nam ? t('deLuyen.con5Phut') : ''}
-            </p>
-        </>
+        </div>
     );
 }
 
@@ -243,58 +230,86 @@ function DangLam({ de, luot, dangGui, nop, khiHet }: { de: DeChiTiet; luot: Luot
     const id = useId();
     const [hoi, setHoi] = useState(false);
     const conLai = luot.parts.filter((p) => !p.done).length;
-
-    return (
-        <section aria-labelledby={`${id}-p`} className={`border-t border-line ${LE} py-5`}>
-            <DongHo hanChot={luot.deadline_at} khiHet={khiHet} />
-            <h2 id={`${id}-p`} className="mt-6 text-title font-bold">
-                {t('deLuyen.cacPhan')}
-            </h2>
-            <ol className="mt-3 divide-y divide-line">
-                {luot.parts.map((p) => (
-                    <li key={p.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3">
-                        <span className="min-w-0">
-                            <span className="block text-label font-semibold text-ink-2">{t(`deLuyen.kyNang.${p.skill}`)}</span>
-                            <span lang="de" className="font-semibold break-words">
-                                {p.title}
-                            </span>
-                            <span className="block text-label text-ink-2 tabular-nums">
-                                {p.done ? t('deLuyen.phanDaNop', { x: so(p.score ?? 0), m: so(p.points) }) : t('deLuyen.phanChuaLam')}
-                            </span>
-                        </span>
-                        {!p.done && (
-                            <Link to={duongPhan(de.id, luot.id, p)} className={NUT_VIEN}>
-                                {t('deLuyen.lamPhan')}
-                            </Link>
-                        )}
-                    </li>
-                ))}
-            </ol>
-            {hoi ? (
-                <div role="group" aria-labelledby={`${id}-h`} className="mt-5 rounded-md border border-line-strong p-4">
-                    <p id={`${id}-h`} className="font-semibold">
-                        {conLai > 0 ? t('deLuyen.conPhan', { n: conLai }) : t('deLuyen.nopHoi')}
-                    </p>
-                    <div className="mt-3 flex flex-wrap gap-3">
-                        <button type="button" onClick={nop} disabled={dangGui} className={NUT_CHINH}>
-                            {t('deLuyen.nop')}
-                        </button>
-                        <button type="button" onClick={() => setHoi(false)} className={NUT_VIEN}>
-                            {t('deLuyen.lamTiep')}
-                        </button>
-                    </div>
-                </div>
-            ) : (
-                <button type="button" onClick={() => setHoi(true)} className={`${NUT_CHINH} mt-5`}>
+    const tiep = phanTiep(luot.parts);
+    const hopHoi = (
+        <div role="group" aria-labelledby={`${id}-h`} className="mt-5 rounded-md border border-line-strong p-4">
+            <p id={`${id}-h`} className="font-semibold">
+                {conLai > 0 ? t('deLuyen.conPhan', { n: conLai }) : t('deLuyen.nopHoi')}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-3">
+                <button type="button" onClick={nop} disabled={dangGui} className={NUT_CHINH}>
                     {t('deLuyen.nop')}
                 </button>
-            )}
-        </section>
+                <button type="button" onClick={() => setHoi(false)} className={NUT_VIEN}>
+                    {t('deLuyen.lamTiep')}
+                </button>
+            </div>
+        </div>
+    );
+
+    return (
+        <>
+            <DongHo hanChot={luot.deadline_at} khiHet={khiHet} daNop={luot.parts.length - conLai} tong={luot.parts.length} />
+            <section aria-labelledby={`${id}-p`} className={`${LE} py-5`}>
+                {tiep && (
+                    <Link to={duongPhan(de.id, luot.id, tiep)} className={`${NUT_NHAN} justify-between gap-3 px-4 py-2.5`}>
+                        <span className="min-w-0 font-semibold break-words">
+                            {t('deLuyen.lamTiepPhan')}{' '}
+                            <b lang="de" className="font-display font-extrabold">
+                                {tiep.title}
+                            </b>
+                        </span>
+                        <ArrowRight size={20} aria-hidden="true" className="shrink-0" />
+                    </Link>
+                )}
+                {!tiep && !hoi && (
+                    <button type="button" onClick={() => setHoi(true)} className={`${NUT_NHAN} justify-center px-6`}>
+                        {t('deLuyen.nop')}
+                    </button>
+                )}
+                {hoi && !tiep && hopHoi}
+                <h2 id={`${id}-p`} className="mt-6 text-title font-bold">
+                    {t('deLuyen.cacPhan')}
+                </h2>
+                <ol className="mt-3 divide-y divide-line">
+                    {luot.parts.map((p) => (
+                        <li key={p.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3">
+                            <span className="min-w-0">
+                                <span className="block text-label font-semibold text-ink-2">{t(`deLuyen.kyNang.${p.skill}`)}</span>
+                                <span lang="de" className={`break-words ${p.id === tiep?.id ? 'font-extrabold' : 'font-semibold'}`}>
+                                    {p.title}
+                                </span>
+                                <span className="block text-label text-ink-2 tabular-nums">
+                                    {p.done ? t('deLuyen.phanDaNop', { x: so(p.score ?? 0), m: so(p.points) }) : t('deLuyen.phanChuaLam')}
+                                </span>
+                            </span>
+                            {!p.done && (
+                                <Link to={duongPhan(de.id, luot.id, p)} className={NUT_VIEN}>
+                                    {t('deLuyen.lamPhan')}
+                                </Link>
+                            )}
+                        </li>
+                    ))}
+                </ol>
+                {tiep &&
+                    (hoi ? (
+                        hopHoi
+                    ) : (
+                        <>
+                            <button type="button" onClick={() => setHoi(true)} className={`${NUT_VIEN} mt-5 min-h-12 w-full justify-center md:w-auto`}>
+                                {t('deLuyen.nop')}
+                            </button>
+                            <p className="mt-2 text-label text-ink-2">{t('deLuyen.conPhanNho', { n: conLai })}</p>
+                        </>
+                    ))}
+            </section>
+        </>
     );
 }
 
 function KetQua({ de, luot, tieuDe }: { de: DeChiTiet; luot: LuotDe; tieuDe: RefObject<HTMLHeadingElement | null> }) {
     const phut = Math.max(1, Math.round(((luot.finished_at ?? luot.deadline_at) - luot.started_at) / 60));
+    const soTuCham = luot.parts.filter((p) => p.detail?.self).length;
     return (
         <section aria-labelledby="de-kq" className={`border-t border-line ${LE} py-5`}>
             <h2 id="de-kq" ref={tieuDe} tabIndex={-1} className="text-title font-bold outline-none">
@@ -322,6 +337,20 @@ function KetQua({ de, luot, tieuDe }: { de: DeChiTiet; luot: LuotDe; tieuDe: Ref
                     </span>
                 </p>
             )}
+            {luot.groups && (
+                <ul data-nhom className="mt-2 space-y-1">
+                    {luot.groups.map((g) => (
+                        <li key={g.skills.join()} className="flex items-center gap-2 tabular-nums">
+                            {g.passed ? <Check size={18} strokeWidth={2.6} aria-hidden="true" className="shrink-0 text-success-ink" /> : <X size={18} strokeWidth={2.6} aria-hidden="true" className="shrink-0 text-danger-ink" />}
+                            <span>
+                                {t('deLuyen.nhom', { ten: g.skills.map((k) => t(`deLuyen.kyNang.${k}`)).join(' + '), x: so(g.percent), m: so(g.min) })}
+                                <span className="sr-only">, {g.passed ? t('deLuyen.dat') : t('deLuyen.chuaDat')}</span>
+                            </span>
+                        </li>
+                    ))}
+                </ul>
+            )}
+            {soTuCham > 0 && <p className="mt-1 text-ink-2">{t('deLuyen.soTuCham', { n: soTuCham })}</p>}
             <p className="mt-1 text-ink-2 tabular-nums">{t('deLuyen.daDung', { n: phut })}</p>
 
             <h3 id="de-kq-kn" className="mt-8 font-bold">
@@ -359,7 +388,8 @@ function KetQua({ de, luot, tieuDe }: { de: DeChiTiet; luot: LuotDe; tieuDe: Ref
                 </thead>
                 <tbody className="divide-y divide-line border-t border-line">
                     {luot.parts.map((p) => {
-                        const bai = p.done ? duongBaiNop(p) : null;
+                        // Phần tự chấm không lưu bài nên không có bài để xem lại
+                        const bai = p.done && !p.detail?.self ? duongBaiNop(p) : null;
                         return (
                             <tr key={p.id}>
                                 <th scope="row" lang="de" className="py-2 pr-3 font-semibold break-words">
@@ -371,7 +401,10 @@ function KetQua({ de, luot, tieuDe }: { de: DeChiTiet; luot: LuotDe; tieuDe: Ref
                                     )}
                                 </th>
                                 <td className="py-2 pr-3">{t(`deLuyen.kyNang.${p.skill}`)}</td>
-                                <td className="py-2">{p.done ? `${so(p.score ?? 0)}/${so(p.points)}` : t('deLuyen.khongLam', { m: so(p.points) })}</td>
+                                <td className="py-2">
+                                    {p.done ? `${so(p.score ?? 0)}/${so(p.points)}` : t('deLuyen.khongLam', { m: so(p.points) })}
+                                    {p.detail?.self && <span className="block text-label text-ink-2">{t('deLuyen.tuCham')}</span>}
+                                </td>
                             </tr>
                         );
                     })}

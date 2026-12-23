@@ -74,6 +74,11 @@ test("đề luyện Viết A1 theo chứng chỉ: điểm thô, quy đổi, khô
     await dangNhap(page, emailHoc(info.project.name, 43));
 
     await page.goto("/app/de-luyen");
+    // Đợt 21: cấp có đề thi thử thì khối luyện viết gấp lại
+    await page
+        .locator("summary")
+        .filter({ hasText: "Luyện viết theo chứng chỉ" })
+        .click();
     await page
         .getByRole("link", { name: /^Goethe-Zertifikat A1 · Schreiben 01/ })
         .click();
@@ -86,8 +91,7 @@ test("đề luyện Viết A1 theo chứng chỉ: điểm thô, quy đổi, khô
     await page.getByRole("button", { name: "Bắt đầu làm" }).click();
     await expect(page.getByRole("timer")).toBeVisible();
 
-    // Phần 1: biểu mẫu, đúng cả năm ô
-    await page.getByRole("link", { name: "Làm phần này" }).first().click();
+    // Phần 1 mở ngay sau khi bắt đầu: biểu mẫu, đúng cả năm ô
     await page.getByRole("textbox", { name: "Vorname" }).fill("Peter");
     await page.getByRole("textbox", { name: "Familienname" }).fill("Lang");
     await page
@@ -101,10 +105,12 @@ test("đề luyện Viết A1 theo chứng chỉ: điểm thô, quy đổi, khô
     await expect(
         page.getByRole("heading", { name: "Tổng điểm: 5/5" }),
     ).toBeVisible();
-    await veDe(page, 1);
+    await expect(
+        page.getByText("Đã ghi kết quả phần này vào đề."),
+    ).toBeVisible({ timeout: 15_000 });
 
-    // Phần 2: bài có "deshalb" (AI giả đủ điểm)
-    await page.getByRole("link", { name: "Làm phần này" }).first().click();
+    // Phần 2, sang bằng nút Phần tiếp: bài có "deshalb" (AI giả đủ điểm)
+    await page.getByRole("link", { name: /^Phần tiếp: / }).click();
     await page
         .getByLabel("Bài viết của bạn")
         .fill(

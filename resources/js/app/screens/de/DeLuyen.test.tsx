@@ -89,7 +89,7 @@ describe('Đề luyện: một đề', () => {
         expect(goi.filter((g) => g.method === 'POST')).toHaveLength(1);
     });
 
-    it('đợt 20: đề có phần Nói mà AI chưa bật thì báo phần AI chấm được 0 điểm; AI sẵn sàng thì không báo', async () => {
+    it('đợt 20: đề có phần Nói mà AI chưa bật thì báo phần Viết, Nói tự chấm; AI sẵn sàng thì không báo', async () => {
         const mo = (state: string) => {
             giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau({ ai: { state } as never }) } }), 'GET /api/v1/de-luyen/3': tuyenDe() });
             return renderAppCoTaiKhoan('/de-luyen/3');
@@ -109,15 +109,29 @@ describe('Đề luyện: một đề', () => {
         await waitFor(() => expect(screen.queryByRole('button', { name: 'Bắt đầu làm' })).toBeNull());
     });
 
-    it('bắt đầu → đang làm: đồng hồ, link phần có đủ tham số, phần đã nộp không có link; còn 5 phút; nộp hỏi lại; kết quả', async () => {
-        const goi = giaNoiDung({
+    it('đợt 21: bấm Bắt đầu thì vào thẳng phần đầu tiên chưa làm', async () => {
+        giaNoiDung({
             'GET /api/v1/de-luyen/3': tuyenDe(),
             'POST /api/v1/de-luyen/3/bat-dau': () => ({ status: 201, json: { data: luot() } }),
-            'POST /api/v1/de-luyen/luot/40/nop': () => ({ json: { data: XONG } }),
+            'GET /api/v1/de-luyen/luot/40': () => ({ json: { data: luot() } }),
+            'GET /api/v1/nghe/6': () => ({ status: 404, json: { message: 'x' } }),
         });
         renderApp('/de-luyen/3');
         fireEvent.click(await screen.findByRole('button', { name: 'Bắt đầu làm' }));
-        expect((await screen.findByRole('timer')).textContent).toBe('Còn 10:00');
+        // Phần 1 đã nộp: sang phần 2 (nghe bài 6)
+        await waitFor(() => expect(screen.queryByRole('heading', { name: 'Übungstest A1' })).toBeNull());
+    });
+
+    it('đang làm: đồng hồ, nút Làm tiếp, link phần có đủ tham số, phần đã nộp không có link; còn 5 phút; nộp hỏi lại; kết quả', async () => {
+        const goi = giaNoiDung({
+            'GET /api/v1/de-luyen/3': tuyenDe({ doing: luot() }),
+            'POST /api/v1/de-luyen/luot/40/nop': () => ({ json: { data: XONG } }),
+        });
+        renderApp('/de-luyen/3');
+        expect((await screen.findByRole('timer')).textContent).toBe('10:00');
+        expect(screen.getByText('1/4 phần đã nộp')).toBeTruthy();
+        expect(screen.getByRole('link', { name: 'Làm tiếp: Im Café' }).getAttribute('href')).toBe('/nghe/6/cau-hoi?de=3&luot=40&phan=2');
+        expect(screen.getByText('Còn 3 phần chưa làm. Nộp bây giờ thì các phần đó tính 0 điểm.')).toBeTruthy();
         const links = screen.getAllByRole('link', { name: 'Làm phần này' }).map((a) => a.getAttribute('href'));
         expect(links).toEqual(['/nghe/6/cau-hoi?de=3&luot=40&phan=2', '/viet/7?de=3&luot=40&phan=3', '/noi/8?de=3&luot=40&phan=4']);
         expect(screen.getByText('Đã nộp · 17/25')).toBeTruthy();
@@ -126,7 +140,7 @@ describe('Đề luyện: một đề', () => {
         // Cho useEffect của đồng hồ chạy (đặt setInterval) trước khi tua giờ; thiếu bước này test hỏng khi máy CI bận
         await act(async () => {});
         await act(async () => vi.advanceTimersByTime(301_000));
-        expect(screen.getByRole('timer').textContent).toBe('Còn 04:59');
+        expect(screen.getByRole('timer').textContent).toBe('04:59');
         expect(screen.getByText('Còn 5 phút.').getAttribute('role')).toBe('status');
 
         fireEvent.click(screen.getByRole('button', { name: 'Nộp đề' }));
@@ -156,13 +170,54 @@ describe('Đề luyện: một đề', () => {
         expect(screen.getByRole('button', { name: /Lượt 1 · 57% · Chưa đạt/ }).getAttribute('aria-pressed')).toBe('true');
     });
 
+    it('đợt 21: mọi phần đã nộp thì nút chính là Nộp đề, không còn nút Làm tiếp', async () => {
+        const goi = giaNoiDung({
+            'GET /api/v1/de-luyen/3': tuyenDe({ doing: luot({ parts: PHAN.map((p) => ({ ...p, done: true, score: 20, detail: null })) }) }),
+            'POST /api/v1/de-luyen/luot/40/nop': () => ({ json: { data: XONG } }),
+        });
+        renderApp('/de-luyen/3');
+        await screen.findByText('4/4 phần đã nộp');
+        expect(screen.queryByRole('link', { name: /^Làm tiếp/ })).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: 'Nộp đề' }));
+        fireEvent.click(within(screen.getByRole('group', { name: 'Nộp đề bây giờ?' })).getByRole('button', { name: 'Nộp đề' }));
+        expect(await screen.findByRole('heading', { name: 'Kết quả lượt 1' })).toBeTruthy();
+        expect(goi.filter((g) => g.url.endsWith('/nop'))).toHaveLength(1);
+    });
+
+    it('đợt 21: kết quả có nhãn tự chấm, dòng đếm, không có link xem bài; ngưỡng theo nhóm', async () => {
+        const tu = { self: 1, done: 2, total: 3, language: 1 };
+        giaNoiDung({
+            'GET /api/v1/de-luyen/3': tuyenDe({ attempts: [{ id: 40, no: 1, finished_at: BAY, percent: 57, passed: false }] }),
+            'GET /api/v1/de-luyen/luot/40': () => ({
+                json: {
+                    data: {
+                        ...XONG,
+                        parts: XONG.parts.map((p) => (p.id >= 3 ? { ...p, detail: tu } : p)),
+                        groups: [
+                            { skills: ['read', 'listen', 'write'], percent: 49, min: 60, passed: false },
+                            { skills: ['speak'], percent: 80, min: 60, passed: true },
+                        ],
+                    },
+                },
+            }),
+        });
+        renderApp('/de-luyen/3');
+        fireEvent.click(await screen.findByRole('button', { name: /^Lượt 1/ }));
+        await screen.findByRole('heading', { name: 'Kết quả lượt 1' });
+        expect(within(screen.getByRole('table', { name: 'Điểm từng phần' })).getAllByText('tự chấm')).toHaveLength(2);
+        expect(screen.getByText('2 phần do bạn tự chấm.')).toBeTruthy();
+        expect(screen.queryByRole('link', { name: 'Xem bài đã nộp' })).toBeNull();
+        const nhom = [...document.querySelectorAll('[data-nhom] li')].map((x) => x.textContent);
+        expect(nhom).toEqual(['Đọc + Nghe + Viết: 49% (cần từ 60%), Chưa đạt', 'Nói: 80% (cần từ 60%), Đạt']);
+    });
+
     it('hết giờ: tải lại lượt, máy chủ đã chốt thì sang kết quả', async () => {
         const goi = giaNoiDung({
             'GET /api/v1/de-luyen/3': tuyenDe({ doing: luot({ deadline_at: BAY + 2 }) }),
             'GET /api/v1/de-luyen/luot/40': () => ({ json: { data: XONG } }),
         });
         renderApp('/de-luyen/3');
-        expect((await screen.findByRole('timer')).textContent).toBe('Còn 00:02');
+        expect((await screen.findByRole('timer')).textContent).toBe('00:02');
         await act(async () => vi.advanceTimersByTime(3000));
         // vi.waitFor tự đẩy đồng hồ giả mỗi lần thử (findBy của testing-library dựa vào setInterval đang bị giả)
         await vi.waitFor(() => expect(screen.getByRole('heading', { name: 'Kết quả lượt 1' })).toBeTruthy(), { timeout: 4000, interval: 50 });
@@ -181,7 +236,7 @@ describe('Đề luyện: một đề', () => {
         fireEvent.click(within(ds).getByRole('button', { name: /^Lượt 1 · 57% · Chưa đạt · / }));
         expect(await screen.findByRole('heading', { name: 'Kết quả lượt 1' })).toBeTruthy();
         fireEvent.click(screen.getByRole('button', { name: 'Làm lại đề' }));
-        expect(await screen.findByRole('timer')).toBeTruthy();
+        await waitFor(() => expect(screen.queryByRole('heading', { name: 'Kết quả lượt 1' })).toBeNull());
         expect(goi.filter((g) => g.method === 'POST' && g.url === '/api/v1/de-luyen/3/bat-dau')).toHaveLength(1);
         expect(screen.queryByRole('region', { name: 'Các lượt đã làm' })).toBeNull();
     });

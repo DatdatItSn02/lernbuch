@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router';
 import { CongAi } from '../../components/ai/CongAi';
 import { BangDiemL } from '../../components/BangDiemL';
 import { DaiDeLuyen } from '../../components/DaiDeLuyen';
+import { NutTuCham, TuChamPhan } from '../../components/de/TuChamPhan';
 import { ConLuotAi, DsLoi, NUT_AI, TrangThaiHoi, useHoiAi } from '../../components/ai/KetQuaAi';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
@@ -27,6 +28,8 @@ const LE = 'px-5 md:px-8';
 const NUT_VIEN =
     'inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong px-4 font-semibold transition-colors duration-200 hover:bg-sunken disabled:opacity-60';
 const TIEU_DE_2 = 'text-title font-bold';
+/** Đợt 21: viết ít hơn thì chưa cho xem bài mẫu để tự chấm. */
+const TU_CHAM_TOI_THIEU = 10;
 
 /** Bài viết theo đề (G5 tuần 6): đề, ô viết có nháp trong máy, AI chấm từng tiêu chí, so với lần trước, các lần nộp. */
 export default function BaiViet() {
@@ -109,9 +112,14 @@ function VietDe({ de }: { de: DeVietChiTiet }) {
     const chuaSua = moiNhat !== null && sach === moiNhat.text.trim();
     const loiO = loi?.loiCua('text') ?? null;
     const coAi = coTabAi(toi?.ai);
+    // Đợt 21: đang làm đề và phần chưa có điểm thì tự chấm được, có AI hay không
+    const [moTuCham, setMoTuCham] = useState(false);
+    const choTuCham = thamDe !== null && ghi === null;
+    const dangTuCham = choTuCham && moTuCham;
+    const itTu = demTu(chu) < TU_CHAM_TOI_THIEU;
 
     const nop = async () => {
-        if (dangHoi || sach === '' || quaDai || chuaSua) return;
+        if (dangHoi || dangTuCham || sach === '' || quaDai || chuaSua) return;
         const r = await hoi(() => apiViet.nop(de.id, sach, thanDe(thamDe)));
         if (!r) return;
         if (r.exam) setGhi(r.exam.recorded);
@@ -137,10 +145,12 @@ function VietDe({ de }: { de: DeVietChiTiet }) {
         <Sheet>
             <DaiDeLuyen d={thamDe} ghi={ghi} />
             <div className={`${LE} pt-6 pb-4`}>
-                <Link to="/viet" className="inline-flex min-h-11 items-center gap-1 text-label font-semibold text-ink-2 hover:text-ink">
-                    <ChevronLeft size={18} aria-hidden="true" />
-                    {t('baiViet.veDanhSach')}
-                </Link>
+                {thamDe === null && (
+                    <Link to="/viet" className="inline-flex min-h-11 items-center gap-1 text-label font-semibold text-ink-2 hover:text-ink">
+                        <ChevronLeft size={18} aria-hidden="true" />
+                        {t('baiViet.veDanhSach')}
+                    </Link>
+                )}
                 <h1 lang="de" className="text-headline font-bold break-words">
                     {de.title}
                 </h1>
@@ -205,23 +215,26 @@ function VietDe({ de }: { de: DeVietChiTiet }) {
                             {...O_GO_DUC}
                             rows={10}
                             value={chu}
+                            readOnly={dangTuCham}
                             onChange={(e) => setChu(e.target.value)}
                             onKeyDown={phim}
                             aria-invalid={quaDai || loiO ? true : undefined}
                             aria-describedby={`${id}-dem${quaDai || loiO ? ` ${id}-loi` : ''}`}
                             className="mt-2 block w-full rounded-md border border-line-strong bg-paper px-3 py-2"
                         />
-                        <DuoiO oRef={oViet} giaTri={chu} />
+                        {!dangTuCham && <DuoiO oRef={oViet} giaTri={chu} />}
                         <p id={`${id}-dem`} className="mt-1 text-label text-ink-2 tabular-nums">
-                            {t('baiViet.demTu', { n: demTu(chu) })} · {t('baiViet.nhapDaLuu')}
+                            {t('baiViet.demTu', { n: demTu(chu) })} · {t(dangTuCham ? 'tuChamDe.daKhoa' : 'baiViet.nhapDaLuu')}
                         </p>
                         {(quaDai || loiO) && (
                             <p id={`${id}-loi`} className="mt-1 text-label text-danger-ink">
                                 {quaDai ? t('baiViet.daiQua', { n: BAI_TOI_DA }) : loiO}
                             </p>
                         )}
-                        {!coAi ? (
-                            <p className="mt-3 text-ink-2">{t('baiViet.khongAi')}</p>
+                        {dangTuCham ? (
+                            <TuChamPhan de={thamDe} cacY={de.points} mau={de.sample ?? null} onXong={setGhi} />
+                        ) : !coAi ? (
+                            thamDe === null && <p className="mt-3 text-ink-2">{t('baiViet.khongAi')}</p>
                         ) : (
                             <CongAi>
                                 {chuaSua && <p className="mt-3 text-ink-2">{t('baiViet.chuaSua')}</p>}
@@ -233,6 +246,12 @@ function VietDe({ de }: { de: DeVietChiTiet }) {
                                 )}
                                 <TrangThaiHoi dangHoi={dangHoi} loi={loiO || la404(loi) ? null : loi} onThuLai={() => void thuLai()} />
                             </CongAi>
+                        )}
+                        {choTuCham && !dangTuCham && (
+                            <>
+                                <NutTuCham chinh={!coAi} disabled={itTu || dangHoi} onClick={() => setMoTuCham(true)} />
+                                {itTu && <p className="mt-2 text-label text-ink-2">{t('tuChamDe.itTu', { n: TU_CHAM_TOI_THIEU })}</p>}
+                            </>
                         )}
                     </section>
 

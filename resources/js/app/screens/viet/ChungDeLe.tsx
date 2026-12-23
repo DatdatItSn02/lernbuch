@@ -32,13 +32,15 @@ export function KhungDeLe({
         <Sheet>
             <DaiDeLuyen d={thamDe} ghi={ghi} />
             <div className={`${LE} pt-6 pb-4`}>
-                <Link
-                    to="/viet"
-                    className="inline-flex min-h-11 items-center gap-1 text-label font-semibold text-ink-2 hover:text-ink"
-                >
-                    <ChevronLeft size={18} aria-hidden="true" />
-                    {t("baiViet.veDanhSach")}
-                </Link>
+                {thamDe === null && (
+                    <Link
+                        to="/viet"
+                        className="inline-flex min-h-11 items-center gap-1 text-label font-semibold text-ink-2 hover:text-ink"
+                    >
+                        <ChevronLeft size={18} aria-hidden="true" />
+                        {t("baiViet.veDanhSach")}
+                    </Link>
+                )}
                 <h1 lang="de" className="text-headline font-bold break-words">
                     {de.title}
                 </h1>

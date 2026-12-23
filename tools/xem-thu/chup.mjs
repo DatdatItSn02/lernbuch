@@ -25,6 +25,14 @@ const CANH = [
     { ten: '9-toi-nghe', co: 'dien-thoai', d: '/nghe/5/loi-thoai', toi: true, buoc: async (p) => { await p.getByRole('button', { name: 'Nghe từ câu 2' }).click(); await p.waitForTimeout(800); } },
     // Đợt 19: màn Kỹ năng
     ...[['hep'], ['dien-thoai'], ['may-tinh-bang'], ['may-tinh'], ['dien-thoai', true]].map(([co, toi], i) => ({ ten: `k${i + 1}-ky-nang-${co}`, co, toi, ai: true, d: '/bai-tap', caTrang: true })),
+    // Đề thi thử đợt 21: danh sách, đang làm, tự chấm, vừa ghi, kết quả
+    ...[['hep'], ['dien-thoai'], ['may-tinh-bang'], ['may-tinh'], ['dien-thoai', true]].flatMap(([co, toi], i) => [
+        { ten: `t${i}a-ds-${co}`, co, toi, d: '/de-luyen', caTrang: true },
+        { ten: `t${i}b-lam-${co}`, co, toi, d: '/de-luyen/3', caTrang: true },
+        { ten: `t${i}c-cham-${co}`, co, toi, d: '/viet/90?de=3&luot=40&phan=2', caTrang: true, buoc: async (p) => { await p.getByRole('textbox').fill('Liebe Lena ich komme gern zu deiner Party am Samstag um acht'); await p.getByRole('button', { name: /tự chấm/ }).click(); await p.getByText('Wann?', { exact: true }).last().click(); await p.getByText('Hiểu được, còn nhiều lỗi').click(); } },
+        { ten: `t${i}d-doc-${co}`, co, toi, d: '/doc/7?de=3&luot=40&phan=1', buoc: async (p) => { await p.mouse.wheel(0, 250); } },
+        { ten: `t${i}e-kq-${co}`, co, toi, d: '/de-luyen/4', caTrang: true, buoc: async (p) => { await p.getByRole('button', { name: /^Lượt 1/ }).click(); } },
+    ]),
     { ten: 'k6-khong-ai', co: 'may-tinh', d: '/bai-tap', caTrang: true },
 ];
 
@@ -47,6 +55,7 @@ for (const c of CHON) {
     await p.locator('#root > *').first().waitFor({ timeout: 60000 });
     await p.waitForTimeout(1200);
     await c.buoc?.(p);
+    if (c.toi) await p.evaluate(() => (document.documentElement.dataset.theme = 'dark'));
     await p.waitForTimeout(700);
     // Như test e2e: axe WCAG 2.2 AA ở nền đang xem
     const { violations } = await new AxeBuilder({ page: p }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
@@ -60,7 +69,7 @@ await b.close();
 execFileSync('python3', ['-c', `
 from PIL import Image
 import glob
-im=[Image.open(f).convert('RGB') for f in sorted(glob.glob('${RA}/*[0-9]-*.png'))]
+im=[Image.open(f).convert('RGB') for f in sorted(glob.glob('${RA}/[a-z0-9]*-*.png'))]
 im=[x.resize((max(1,int(x.width*840/x.height)),840)) for x in im]
 c=Image.new('RGB',(sum(x.width+10 for x in im),840),'red');p=0
 for x in im:

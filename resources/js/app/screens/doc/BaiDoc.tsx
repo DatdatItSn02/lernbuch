@@ -104,9 +104,12 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
             ten="lt-doc"
             rong
             dau={
-                <Link to="/doc" aria-label={t('doc.veDanhSach')} className={NUT_TREN_CANH}>
-                    <ChevronLeft size={24} aria-hidden="true" />
-                </Link>
+                // Đang làm đề: đường về là "Quay lại đề" ở dải đầu màn
+                de === null && (
+                    <Link to="/doc" aria-label={t('doc.veDanhSach')} className={NUT_TREN_CANH}>
+                        <ChevronLeft size={24} aria-hidden="true" />
+                    </Link>
+                )
             }
         >
             <p className="text-label text-on-box/80 tabular-nums">
