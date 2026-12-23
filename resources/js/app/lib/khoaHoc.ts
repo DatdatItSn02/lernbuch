@@ -146,7 +146,7 @@ export function chiaGiaiDoan(chapters: ChuongTomTat[]): GiaiDoan[] {
     return ra;
 }
 
-/** Trạng thái từng phần: phần đang học là phần đầu còn khối chưa xong; phần không khối xong khi đứng trước phần đó. */
+/** Trạng thái từng phần: phần đang học là phần đầu còn khối chưa xong; phần không khối xong khi chương đã bắt đầu và nó đứng trước phần đó. */
 export function trangThaiPhan(sections: { code: string; blocks: { code: string }[] }[], done: Set<string>): Record<string, TrangThaiChuong> {
     const dang = phanDangHoc(sections, done);
     const viTriDang = dang === null ? sections.length : sections.findIndex((p) => p.code === dang);
@@ -154,7 +154,7 @@ export function trangThaiPhan(sections: { code: string; blocks: { code: string }
     sections.forEach((p, i) => {
         if (p.code === dang) ra[p.code] = 'dang';
         else if (p.blocks.length > 0) ra[p.code] = p.blocks.every((k) => done.has(k.code)) ? 'xong' : 'chua';
-        else ra[p.code] = i < viTriDang ? 'xong' : 'chua';
+        else ra[p.code] = done.size > 0 && i < viTriDang ? 'xong' : 'chua';
     });
     return ra;
 }

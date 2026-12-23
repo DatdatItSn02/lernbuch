@@ -36,28 +36,24 @@ async function kiem(page: Page, info: TestInfo, ten: string) {
     await chupDu(page, info, `khoa-hoc-${ten}`);
 }
 
-test('danh sách, lọc tuyến, đánh dấu khối, làm bộ thì khối xong, Học tiếp ở Hôm nay', async ({ page }, info) => {
+test('danh sách, đánh dấu khối, làm bộ thì khối xong, Học tiếp ở Hôm nay', async ({ page }, info) => {
     const loi = ghiLoi(page);
     await dangNhap(page, emailHoc(info.project.name, 39));
 
     await page.goto('/app/khoa-hoc');
-    await expect(page.getByRole('heading', { level: 1, name: 'Lộ trình học' })).toBeVisible();
     // Lộ trình học đợt 1: tài khoản chưa học gì được hỏi trình độ trước
     await page.getByRole('button', { name: 'Bắt đầu học' }).click();
-    // Lộ trình học đợt 1c: chương Học tiếp là thẻ "Bạn đang ở đây", các chương khác là dòng trên đường đi
-    await expect(page.getByText('Bạn đang ở đây · chương 1')).toBeVisible();
+    // Giao diện L đợt 27: mỗi chương một dòng, chỉ tên tiếng Đức; bỏ lọc theo chủ đề
+    await expect(page.getByRole('link', { name: 'Học tiếp', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: /Dinge um uns/ })).toBeVisible();
+    await expect(page.getByText('Lọc theo chủ đề')).toHaveCount(0);
     await kiem(page, info, 'danh-sach');
-
-    await page.getByText('Lọc theo chủ đề').click();
-    await page.getByRole('combobox', { name: 'Chủ đề' }).selectOption('R01');
-    await expect(page.getByRole('link', { name: /Dinge um uns/ })).toHaveCount(0);
-    await page.getByRole('link', { name: 'Xem chương' }).click();
+    await page.getByRole('link', { name: /^Chương 1: Hallo!/ }).click();
 
     await expect(page.getByRole('heading', { level: 1, name: 'Hallo!' })).toBeVisible();
-    await expect(page.getByRole('heading', { level: 2, name: /Học bài mới/ })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Ngữ pháp' }).getByRole('listitem').first()).toBeVisible();
     await kiem(page, info, 'chuong');
-    await page.getByRole('link', { name: /^Học tiếp: bước 1/ }).click();
+    await page.locator('[data-chuong]').getByRole('link', { name: 'Bắt đầu bài 1' }).first().click();
     // Lộ trình học đợt 2: Học tiếp vào trình học từng bước; trang cả bài qua link Xem cả bài
     await expect(page).toHaveURL(/\/hoc$/);
     await page.getByRole('link', { name: 'Xem cả bài' }).click();

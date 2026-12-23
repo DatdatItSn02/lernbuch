@@ -38,6 +38,19 @@ const CANH = [
     ...[['hep'], ['dien-thoai'], ['may-tinh-bang'], ['may-tinh'], ['dien-thoai', true], ['may-tinh', true]].flatMap(([co, toi], i) => [
         { ten: `h${i}-${co}`, co, toi, ai: true, d: '/hom-nay', caTrang: true },
     ]),
+    // l = Lộ trình, m = trang chương
+    ...[['hep'], ['dien-thoai'], ['may-tinh-bang'], ['may-tinh'], ['dien-thoai', true], ['may-tinh', true]].flatMap(([co, toi], i) => [
+        { ten: `l${i}-${co}`, co, toi, ai: true, d: '/khoa-hoc', caTrang: true },
+        { ten: `m${i}-${co}`, co, toi, ai: true, d: '/khoa-hoc/K13', caTrang: true },
+    ]),
+    { ten: 'l6-phieu', co: 'dien-thoai', ai: true, d: '/khoa-hoc', buoc: async (p) => { await p.getByRole('button', { name: 'Đổi chặng đang xem' }).click(); await p.waitForTimeout(500); } },
+    { ten: 'l7-xem-a2', co: 'dien-thoai', ai: true, d: '/khoa-hoc?cap=A2' },
+    { ten: 'l8-nguoi-moi', co: 'dien-thoai', ai: true, bt: 'nguoi-moi', d: '/khoa-hoc', caTrang: true },
+    { ten: 'l9-nguoi-moi', co: 'may-tinh', ai: true, bt: 'nguoi-moi', d: '/khoa-hoc' },
+    { ten: 'm6-dang', co: 'dien-thoai', ai: true, d: '/khoa-hoc/K03', caTrang: true },
+    { ten: 'm7-xong', co: 'dien-thoai', ai: true, bt: 'chuong-xong', d: '/khoa-hoc/K03' },
+    { ten: 'm9-nut-dinh', co: 'dien-thoai', ai: true, d: '/khoa-hoc/K03', buoc: async (p) => { await p.mouse.wheel(0, 520); await p.waitForTimeout(700); } },
+    { ten: 'm8-dang', co: 'may-tinh', ai: true, d: '/khoa-hoc/K03', caTrang: true },
     ...['chua-hoc', 'chuoi-0', 'het-the', 'khong-anh'].map((bt) => ({ ten: `i-${bt}`, co: 'dien-thoai', ai: true, bt, d: '/hom-nay' })),
     ...['het-the', 'khong-anh'].map((bt) => ({ ten: `j-${bt}`, co: 'may-tinh', ai: true, bt, d: '/hom-nay' })),
     { ten: 'k-lua-sang', co: 'dien-thoai', ai: true, d: '/hom-nay', buoc: async (p) => { await p.getByRole('button', { name: /^Chuỗi/ }).click(); await p.waitForTimeout(500); } },

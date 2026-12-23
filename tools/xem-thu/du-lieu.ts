@@ -134,11 +134,50 @@ export const API: Record<string, Muc> = {
     },
 };
 
+// Lộ trình (đợt 27)
+const TEN_CHUONG = ['Hallo!', 'Zahlen, Zeit und Kalender', 'Meine Familie', 'Essen und Trinken', 'Mein Tag', 'Freizeit und Hobbys', 'Meine Wohnung', 'In der Stadt', 'Einkaufen und Kleidung', 'Wetter und Jahreszeiten', 'Reisen und Verkehr', 'Beim Arzt'];
+const chuongGia = (i: number, level: number, khoa = false) => ({
+    code: `K${String(i).padStart(2, '0')}`, level, sublevel: `${['', 'A1', 'A2', 'B1'][level]}.${(i - 1) % 12 < 6 ? 1 : 2}`, title_de: level === 1 ? TEN_CHUONG[i - 1] : `Neu in der Nachbarschaft ${i}`,
+    title_en: 'Title', title_vi: null, hours: 9, theme: null, routes: [], blocks: 10, ...(khoa ? { locked: true } : {}),
+});
+API['/api/v1/khoa-hoc'] = {
+    data: { chapters: [...Array.from({ length: 12 }, (_, i) => chuongGia(i + 1, 1)), ...Array.from({ length: 12 }, (_, i) => chuongGia(i + 13, 2)), ...Array.from({ length: 12 }, (_, i) => chuongGia(i + 25, 3, true))], routes: [] },
+    meta: { done: { K01: 10, K02: 10, K03: 4, K05: 3 }, next: { chapter: 'K03', section: 'S03', title_de: 'Das ist meine Familie', title_en: null }, level: 1, levels: [1, 2, 3] },
+};
+const phanGia = (i: number, kind: string, title_de: string, khoi: string[], ma: string | null = null) => ({
+    code: `K03.S0${i}`, kind, lesson_code: ma, title_de, title_en: 'English title', blocks: khoi.map((k, j) => ({ code: `K03.S0${i}.B0${j}`, kind: k, title_de: k, title_en: null })),
+});
+const chuongMot = (code: string, them: object, done: string[]) => ({
+    data: {
+        ...chuongGia(3, 1), code, title_vi: null, title_en: 'My family', prev: 'K02', next: 'K04',
+        grammar: ['Possessivartikel: mein, dein', 'haben im Präsens', 'Akkusativ', 'Negation mit kein', 'Plural der Nomen', 'Ja-/Nein-Fragen'],
+        sections: [
+            phanGia(0, 'overview', 'Überblick', []),
+            phanGia(1, 'lesson', 'Das ist meine Familie', ['goals', 'vocab', 'dialog', 'grammar', 'exercises'], 'K03A'), phanGia(2, 'lesson', 'Hast du Geschwister?', ['goals', 'vocab', 'dialog', 'grammar', 'exercises'], 'K03B'),
+            phanGia(3, 'lesson', 'Familienfeste in Deutschland', ['goals', 'exercises'], 'K03C'), phanGia(4, 'pronunciation', 'Aussprache: r und l', ['exercises']), phanGia(5, 'culture', 'Landeskunde', ['text']),
+            phanGia(6, 'skills', 'Vier Fertigkeiten', ['reading', 'listening', 'writing', 'speaking']), phanGia(7, 'selftest', 'Selbsttest', ['exercises']),
+        ],
+        ...them,
+    },
+    meta: { done, position: { index: 3, total: 12, stage: 1, stages: 2 }, after: { code: 'K04', title_de: 'Essen und Trinken' }, sets: { 'K03.S07.B00': { slug: 'x', items: 10, scored: 10, answered: 0, correct: 0, wrong: 0, need: 7, passed: false } } },
+});
+API['/api/v1/khoa-hoc/K03'] = chuongMot('K03', {}, ['K03.S01.B00', 'K03.S01.B01', 'K03.S01.B02', 'K03.S01.B03', 'K03.S01.B04', 'K03.S02.B00', 'K03.S02.B01']);
+API['/api/v1/khoa-hoc/K13'] = chuongMot('K13', {
+    code: 'K13', level: 2, title_de: 'Neu in der Nachbarschaft', title_en: 'New in the neighbourhood', prev: 'K12', next: 'K14',
+    grammar: ['Perfekt mit haben und sein', 'Partizip II', 'Wechselpräpositionen', 'Verben mit Dativ', 'Possessivartikel im Dativ', 'weil und denn', 'Reflexive Verben', 'Komparativ'],
+}, []);
+
 type Obj = Record<string, unknown>;
 const thay = (duong: string, doi: Obj) => ({ [duong]: { data: { ...(API[duong] as { data: Obj }).data, ...doi } } });
 
 /** Biến thể dữ liệu của một màn: cảnh trong chup.mjs đặt bt: 'tên'. */
 export const BIEN_THE: Record<string, () => Record<string, Muc>> = {
+    // Lộ trình: người mới chưa chọn trình độ; chương đã học xong
+    'nguoi-moi': () => ({ '/api/v1/khoa-hoc': { ...(API['/api/v1/khoa-hoc'] as Obj), meta: { done: {}, next: null, level: null, levels: [1, 2, 3] } } }),
+    'chuong-xong': () => {
+        const c = API['/api/v1/khoa-hoc/K03'] as { data: { sections: { blocks: { code: string }[] }[] }; meta: Obj };
+        return { '/api/v1/khoa-hoc/K03': { ...c, meta: { ...c.meta, done: c.data.sections.flatMap((p) => p.blocks.map((k) => k.code)) } } };
+    },
     // Hôm nay: chưa học, chuỗi 0, ngày nghỉ, chưa chọn trình độ, không có khối bài mới, xong hết, không có ảnh
     'chua-hoc': () => ({ ...thay('/api/v1/toi', { streak_today: false }), ...thay('/api/v1/hom-nay', { reviewed_today: 0, days: ((API['/api/v1/hom-nay'] as { data: { days: { kind: string }[] } }).data.days).map((x) => (x.kind === 'today' ? { ...x, count: 0 } : x)) }) }),
     'chuoi-0': () => ({ ...thay('/api/v1/toi', { streak: 0, streak_today: false }), ...thay('/api/v1/hom-nay', { streak: 0, streak_longest: 0, freezes: 0, reviewed_today: 0, due: 0, days: ((API['/api/v1/hom-nay'] as { data: { days: { kind: string }[] } }).data.days).map((x) => ({ ...x, count: 0 })), course: { next: null, level: null } }) }),

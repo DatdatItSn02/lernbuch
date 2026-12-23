@@ -50,7 +50,7 @@ test('phiên học bằng bàn phím: Space lật, 1–4 chấm, ← xem lại, 
     await page.keyboard.press('Escape');
     await expect(page).toHaveURL(/\/app\/hom-nay$/);
     // Lượt vừa chấm tới máy chủ: Hôm nay ghi đã ôn 1 thẻ
-    await expect(page.getByText('1/20 thẻ')).toBeVisible();
+    await expect(page.getByText('1/20 mục tiêu ngày')).toBeVisible();
 });
 
 test('đi hết một phiên, xem tổng kết, Học tiếp mở phiên mới với từ mới kế tiếp', async ({ page }, info) => {

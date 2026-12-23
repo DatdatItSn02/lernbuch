@@ -14,7 +14,7 @@ import { capGoiY, capKe, trangThaiVong, type Vong } from '../../lib/xepTrinhDo';
 import { useTaiKhoan } from '../../state/taiKhoan';
 import { so, t, type Khoa } from '../../i18n';
 import { LOP_NUT_CHINH, LOP_NUT_PHU, NutLink } from '../luyenTap/chung';
-import { ThanhDoan } from './DuongDi';
+import { ThanhDoan } from '../../components/ThanhDoan';
 
 const KHUNG = 'mx-auto w-full max-w-xl px-5';
 const LINK = 'inline-flex min-h-11 items-center font-semibold underline underline-offset-2';
@@ -119,7 +119,8 @@ export function XepTrinhDo() {
     const thanh =
         dang && levels.length > 0 ? (
             <ThanhDoan
-                cac={levels.map((l) => (vong.some((v) => v.level === l && v.dat) ? 'bg-tim' : l === dang.level ? 'bg-nhan' : 'bg-line'))}
+                xong={levels.map((l) => vong.some((v) => v.level === l && v.dat))}
+                dang={levels.indexOf(dang.level)}
                 nhan={t('xepTrinhDo.thanh', { cap: tenCap(dang.level) })}
                 cao="h-2"
             />

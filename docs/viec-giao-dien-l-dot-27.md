@@ -281,7 +281,13 @@ Làm ngay sau 27a vì các bước sau dùng lại. Chuẩn về số liệu là
   - Nút Ôn và ô biểu tượng của nó dùng màu mực (nền tối là màu ngà), không dùng `tim`: ở nền tối `tim` trùng màu mơ của nút Vào bài học. Khối bài mới ở nền tối mang nền ấm `tim-tint`.
   - Khối Tiến độ: máy tính hai cột thẳng hàng với hai khối việc; bỏ câu "Dấu tích đỏ…" (giao diện L không có dấu tích), "đã thành quả" (hình cây cũ), rút ngắn mô tả Đường lên đỉnh.
   - Bật Giảm chuyển động: các hiệu ứng cũ (`lb-len`, `lb-bat`, `lb-reveal`…) cũng tắt hẳn thay vì mờ dần 200ms.
-- [ ] 27c
+- [x] **27c** (23/12): `components/{TranNgang,PhieuTrinhDo,AnhBia}.tsx`, viết lại `screens/khoaHoc/{KhoaHoc,ChuongKhoaHoc,ChonTrinhDo}.tsx`, xoá `DuongDi.tsx` (hết nơi dùng); `ThanhDoan` nhận `xong: boolean[]` và dùng chung cho Hôm nay, Lộ trình, trang chương, trình học, bài xếp trình độ (xong màu mơ, đang học đậm nhất).
+  - Nút "Học từ {trình độ}" nằm ngay ở khối tối khi đang xem chặng khác, không nằm trong phiếu: người dùng xem chặng rồi mới quyết, phiếu đã đóng. Khách và chặng bị khoá không có nút này.
+  - Số trên dòng là số của chương (chương 13 là 13, không đếm lại từ 1 ở mỗi chặng). Chặng chưa có ảnh bìa (A2 trở lên) thì ô bìa mang số, dòng không lặp lại số nữa.
+  - Điện thoại: nút "Học tiếp" xuống dòng riêng dưới tên chương để tên dài không bị ép.
+  - Chương xong hết: nút chính là "Sang chương n", nút phụ "Ôn lại chương". Trang chương trên máy tính: giai đoạn 1, 2 cột trái, 3, 4 cột phải.
+  - Phần không có khối nào (Überblick) chỉ tính là xong khi chương đã bắt đầu; trước đây chương chưa học đã có một bài xong.
+  - Ngắt từ tiếng Đức: từ dưới 12 chữ không bị ngắt (`hyphenate-limit-chars`), tránh "Nachbarscha-ft".
 - [ ] 27d
 - [ ] 27e
 - [ ] 27f

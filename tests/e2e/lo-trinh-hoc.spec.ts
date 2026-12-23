@@ -71,9 +71,6 @@ test("chọn trình độ, bản đồ, Học tiếp, đổi trình độ", asyn
         .first()
         .getByRole("link", { name: "Lộ trình" })
         .click();
-    await expect(
-        page.getByRole("heading", { level: 1, name: "Lộ trình học" }),
-    ).toBeVisible();
     const hoi = page.getByRole("group", { name: "Bạn đang ở trình độ nào?" });
     await expect(hoi).toBeVisible();
     await expect(page.getByRole("link", { name: /K01 · Hallo!/ })).toHaveCount(
@@ -83,12 +80,15 @@ test("chọn trình độ, bản đồ, Học tiếp, đổi trình độ", asyn
 
     await hoi.getByRole("radio", { name: /A1/ }).check();
     await page.getByRole("button", { name: "Bắt đầu học" }).click();
-    await expect(page.getByText("A1 · Người mới bắt đầu")).toBeVisible();
-    // Lộ trình học đợt 1c: thanh chặng, thẻ "Bạn đang ở đây" (360 px: sáu nút chặng không tràn)
+    // Giao diện L đợt 27: mở thẳng chặng đang học, chương đang học có nút Học tiếp ngay trên dòng của nó
+    const tenChang = page.getByRole("heading", {
+        level: 1,
+        name: "A1 · Người mới bắt đầu",
+    });
+    await expect(tenChang).toBeVisible();
     await expect(
-        page.getByRole("button", { name: "Chặng A1" }),
-    ).toHaveAttribute("aria-current", "true");
-    await expect(page.getByText("Bạn đang ở đây · chương 1")).toBeVisible();
+        page.getByRole("link", { name: "Chương 1: Hallo!, Đang học" }),
+    ).toBeVisible();
     await kiem(page, info, "ban-do");
     const coCu = page.viewportSize();
     await page.setViewportSize({ width: 360, height: 800 });
@@ -106,19 +106,27 @@ test("chọn trình độ, bản đồ, Học tiếp, đổi trình độ", asyn
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
     await page.goto("/app/khoa-hoc");
-    await page.getByRole("link", { name: "Xem chương" }).click();
+    await page.getByRole("link", { name: /^Chương 1: Hallo!/ }).click();
     await expect(
         page.getByRole("heading", { level: 2, name: /Khởi động/ }),
     ).toBeVisible();
+    await expect(page.getByRole("region", { name: "Ngữ pháp" })).toBeVisible();
     await kiem(page, info, "chuong");
 
     await page.goto("/app/khoa-hoc");
-    await page.getByRole("button", { name: "Đổi trình độ" }).click();
-    await page.getByRole("radio", { name: /A1/ }).check();
-    await page.getByRole("button", { name: "Lưu" }).click();
-    await expect(page.getByText("A1 · Người mới bắt đầu")).toBeVisible();
+    // Phiếu trình độ: menu ẩn sau nút Đổi (dữ liệu mẫu chỉ có A1)
+    const doi = page.getByRole("button", { name: "Đổi chặng đang xem" });
+    await doi.click();
+    const phieu = page.getByRole("dialog", { name: "Xem chặng" });
+    await expect(
+        phieu.getByRole("button", { name: /^A1/ }),
+    ).toHaveAttribute("aria-pressed", "true");
+    await kiem(page, info, "phieu-chang");
+    await phieu.getByRole("button", { name: /^A1/ }).click();
+    await expect(phieu).toHaveCount(0);
+    await expect(doi).toBeFocused();
     await page.reload();
-    await expect(page.getByText("A1 · Người mới bắt đầu")).toBeVisible();
+    await expect(tenChang).toBeVisible();
     await expect(
         page.getByRole("group", { name: "Bạn đang ở trình độ nào?" }),
     ).toHaveCount(0);

@@ -282,7 +282,7 @@ test('Quiz: phím 1–4 chọn, Enter và Space đi tiếp, P và S nghe; chọn
     await mayChuDaNhan(page, 10, [1, 9, 0, 0, 0]);
     await page.keyboard.press('Escape');
     await expect(page).toHaveURL(/\/app\/hom-nay$/);
-    await expect(page.getByText('10/20 thẻ')).toBeVisible();
+    await expect(page.getByText('10/20 mục tiêu ngày')).toBeVisible();
     expect(errors).toEqual([]);
 });
 

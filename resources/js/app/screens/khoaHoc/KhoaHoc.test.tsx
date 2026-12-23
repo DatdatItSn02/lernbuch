@@ -111,87 +111,131 @@ function moLoTrinh(ds: DanhSachKhoaHoc, them: Parameters<typeof giaApi>[0] = {})
     return mo({ 'GET /api/v1/khoa-hoc': () => ({ json: ds }), 'GET /api/v1/khoa-hoc/K01': () => ({ json: { ...chiTiet, meta: { ...chiTiet.meta, done: ['K01.S01.B00'] } } }), ...them });
 }
 
-describe('Lộ trình (chặng, giai đoạn)', () => {
-    it('khối đầu: thanh chặng, chặng đang xem có aria-current, chặng khoá có nhãn Premium, ba dòng tóm tắt', async () => {
-        moLoTrinh(haiGiaiDoan());
+describe('Lộ trình (đợt 27: chặng đang học, giai đoạn, chương)', () => {
+    const dong = async (ten: RegExp) => (await screen.findByRole('link', { name: ten })).closest('li') as HTMLElement;
+
+    it('mở thẳng chặng đang học: tên chặng, thanh các chương; không còn dãy A1 … C2, không chữ tả số chương số giờ, không lọc chủ đề', async () => {
+        moLoTrinh(haiGiaiDoan({ done: { K01: 4, K02: 1 }, next: { chapter: 'K02', section: 'S01', title_de: 'Familie', title_en: null } }));
         renderAppCoTaiKhoan('/khoa-hoc');
-        const dau = await screen.findByRole('region', { name: 'Các chặng' });
-        const a1 = within(dau).getByRole('button', { name: 'Chặng A1' });
-        expect(a1.getAttribute('aria-current')).toBe('true');
-        expect(within(dau).getByRole('button', { name: 'Chặng A2, cần gói Premium' }).getAttribute('aria-current')).toBeNull();
-        expect(within(dau).getByText('Chặng 1 trên 2')).toBeTruthy();
-        expect(within(dau).getByText('A1 · Người mới bắt đầu')).toBeTruthy();
-        // 8 + 0 (giờ null) + 11
-        expect(within(dau).getByText('2 giai đoạn · 3 chương · khoảng 19 giờ học')).toBeTruthy();
+        expect(await screen.findByRole('heading', { level: 1, name: 'A1 · Người mới bắt đầu' })).toBeTruthy();
+        const thanh = screen.getByRole('img', { name: 'Xong 1 trên 3 chương' });
+        expect([...thanh.querySelectorAll('[data-doan]')].map((e) => e.getAttribute('data-doan'))).toEqual(['xong', 'dang', 'cho']);
+        expect(screen.queryByRole('button', { name: /^A[12]/ })).toBeNull();
+        expect(screen.queryByText(/giờ|Chặng \d|giai đoạn · /)).toBeNull();
+        expect(screen.queryByText('Lọc theo chủ đề')).toBeNull();
+        expect(screen.queryByRole('combobox')).toBeNull();
     });
 
-    it('giai đoạn chứa Học tiếp mở sẵn, giai đoạn kia đóng; đường đi đánh số theo chặng; mốc cuối giai đoạn', async () => {
+    it('giai đoạn có Học tiếp luôn mở; giai đoạn khác gập, còn dãy ảnh nhỏ; giữa hai giai đoạn có mốc', async () => {
         moLoTrinh(haiGiaiDoan());
         renderAppCoTaiKhoan('/khoa-hoc');
-        const gd1 = (await screen.findByRole('heading', { level: 2, name: 'Giai đoạn 1 · A1.1' })).closest('details') as HTMLDetailsElement;
-        const gd2 = screen.getByRole('heading', { level: 2, name: 'Giai đoạn 2 · A1.2' }).closest('details') as HTMLDetailsElement;
-        expect(gd1.open).toBe(true);
+        const gd1 = (await screen.findByRole('heading', { level: 2, name: /^Giai đoạn 1/ })).closest('section') as HTMLElement;
+        expect(gd1.tagName).toBe('SECTION');
+        expect(within(gd1).getAllByRole('listitem')).toHaveLength(2);
+        const gd2 = screen.getByRole('heading', { level: 2, name: /^Giai đoạn 2/ }).closest('details') as HTMLDetailsElement;
         expect(gd2.open).toBe(false);
-        expect(within(gd2).getByText('Xem 1 chương K07 đến K07')).toBeTruthy();
-        expect(within(gd1).getByText('0/2 chương')).toBeTruthy();
-        expect(within(gd1).getByText('Mốc 1 · Xong giai đoạn A1.1')).toBeTruthy();
-        const k02 = within(gd1).getByRole('link', { name: /Familie/ });
-        expect(k02.getAttribute('href')).toBe('/khoa-hoc/K02');
-        // K07 là chương thứ 3 của chặng (không đếm lại ở giai đoạn 2)
-        expect(within(gd2).getByText('3')).toBeTruthy();
+        expect(within(gd2).getByText('A1.2')).toBeTruthy();
+        expect(gd2.querySelectorAll('summary img, summary [aria-hidden] > span')).not.toHaveLength(0);
+        expect(screen.getByText('Mốc A1.1')).toBeTruthy();
+        expect(screen.queryByText('Mốc A1.2')).toBeNull();
     });
 
-    it('thẻ Bạn đang ở đây: aria-current, thanh các bài, Học tiếp và Xem chương đúng link', async () => {
+    it('mỗi chương một dòng: chỉ tên tiếng Đức, số chương theo mã; chương đang học có nút Học tiếp vào thẳng bài', async () => {
+        moLoTrinh(haiGiaiDoan({ done: { K01: 2, K02: 1 } }));
+        renderAppCoTaiKhoan('/khoa-hoc');
+        const k1 = await dong(/^Chương 1: Hallo!, Đang học$/);
+        expect(k1.getAttribute('aria-current')).toBe('step');
+        expect(within(k1).getByRole('link', { name: 'Học tiếp' }).getAttribute('href')).toBe('/khoa-hoc/K01/S01/hoc');
+        expect(within(k1).getByRole('link', { name: /Hallo!/ }).getAttribute('href')).toBe('/khoa-hoc/K01');
+        expect(within(k1).getByText('Hallo!').getAttribute('lang')).toBe('de');
+        expect(screen.queryByText(/Title K01/)).toBeNull();
+        // Chương dở khác: có thanh nhỏ, không có nút
+        const k2 = await dong(/^Chương 2: Familie, Đang học$/);
+        expect(k2.getAttribute('aria-current')).toBeNull();
+        expect(within(k2).getAllByRole('link')).toHaveLength(1);
+        expect(await dong(/^Chương 7: Wohnen$/)).toBeTruthy();
+    });
+
+    it('chương xong và chương khoá: chữ trạng thái cho trình đọc màn hình', async () => {
+        moLoTrinh(haiGiaiDoan({ done: { K01: 4 }, next: null }));
+        renderAppCoTaiKhoan('/khoa-hoc?cap=A2');
+        expect(await dong(/^Chương 13: Titel K13, Thuộc gói Premium$/)).toBeTruthy();
+        fireEvent.click(screen.getByRole('button', { name: 'Bạn đang học A1' }));
+        expect(await dong(/^Chương 1: Hallo!, Đã xong$/)).toBeTruthy();
+    });
+
+    it('nút Đổi mở phiếu chặng: chặng của mình ghi Đang học, chặng khoá ghi Premium; chọn thì xem chặng đó mà không lưu', async () => {
+        const goi = moLoTrinh(haiGiaiDoan());
+        renderAppCoTaiKhoan('/khoa-hoc');
+        const nut = await screen.findByRole('button', { name: 'Đổi chặng đang xem' });
+        fireEvent.click(nut);
+        const phieu = screen.getByRole('dialog', { name: 'Xem chặng' });
+        expect(within(phieu).getAllByRole('listitem').map((x) => x.textContent)).toEqual(['A1Đang học', 'A2Premium']);
+        expect(within(phieu).getByRole('button', { name: /A1/ }).getAttribute('aria-pressed')).toBe('true');
+        expect(within(phieu).getByRole('link', { name: 'Làm bài xếp trình độ' }).getAttribute('href')).toBe('/khoa-hoc/xep-trinh-do');
+        fireEvent.click(within(phieu).getByRole('button', { name: /A2/ }));
+        expect(screen.queryByRole('dialog')).toBeNull();
+        expect(await screen.findByRole('heading', { level: 1, name: 'A2 · Sơ cấp' })).toBeTruthy();
+        expect(screen.getByTestId('duong-dan').textContent).toBe('/khoa-hoc?cap=A2');
+        // Chặng khoá: có đường về, không có nút Học từ A2
+        expect(screen.getByRole('button', { name: 'Bạn đang học A1' })).toBeTruthy();
+        expect(screen.queryByRole('button', { name: 'Học từ A2' })).toBeNull();
+        expect(goi.some((g) => g.method === 'PUT')).toBe(false);
+    });
+
+    it('đang xem chặng khác: Học từ chặng đó lưu trình độ rồi tải lại; lỗi thì báo, vẫn ở chặng đang xem', async () => {
+        let cap = 1;
+        let hong = true;
+        const ds = () => {
+            const d = haiGiaiDoan({ level: cap, next: cap === 1 ? haiGiaiDoan().meta.next : { chapter: 'K13', section: 'S01', title_de: 'Neu', title_en: null } });
+            d.data.chapters[3].locked = undefined;
+            return d;
+        };
+        const goi = mo({
+            'GET /api/v1/khoa-hoc': () => ({ json: ds() }),
+            'PUT /api/v1/khoa-hoc/trinh-do': (b) => {
+                if (hong) return { status: 500, json: { message: '' } };
+                cap = (b as { level: number }).level;
+                return { json: { data: { level: cap, next: null } } };
+            },
+        });
+        renderAppCoTaiKhoan('/khoa-hoc?cap=A2');
+        fireEvent.click(await screen.findByRole('button', { name: 'Học từ A2' }));
+        expect(await screen.findByRole('alert')).toBeTruthy();
+        expect(screen.getByRole('heading', { level: 1, name: 'A2 · Sơ cấp' })).toBeTruthy();
+        hong = false;
+        fireEvent.click(screen.getByRole('button', { name: 'Học từ A2' }));
+        expect(await screen.findByRole('link', { name: 'Học tiếp' })).toBeTruthy();
+        expect(goi.filter((g) => g.method === 'PUT').map((g) => g.body)).toEqual([{ level: 2 }, { level: 2 }]);
+        expect(screen.getByTestId('duong-dan').textContent).toBe('/khoa-hoc');
+        expect(screen.queryByRole('button', { name: 'Học từ A2' })).toBeNull();
+        expect(screen.queryByRole('alert')).toBeNull();
+    });
+
+    it('Về đích: cả dòng là link sang chặng kế; chặng kế khoá thì tới màn Gói; chặng cuối không có link', async () => {
+        const thang = haiGiaiDoan();
+        thang.data.chapters[3].locked = undefined;
+        moLoTrinh(thang);
+        window.scrollTo = () => {};
+        const { unmount } = renderAppCoTaiKhoan('/khoa-hoc');
+        const ve = await screen.findByRole('link', { name: 'Về đích A1, Sang chặng A2' });
+        expect(ve.getAttribute('href')).toBe('/khoa-hoc?cap=A2');
+        fireEvent.click(ve);
+        expect(await screen.findByRole('heading', { level: 1, name: 'A2 · Sơ cấp' })).toBeTruthy();
+        expect(screen.getByText('Về đích A2').closest('a')).toBeNull();
+        unmount();
+
         moLoTrinh(haiGiaiDoan());
         renderAppCoTaiKhoan('/khoa-hoc');
-        const the = (await screen.findByText('Bạn đang ở đây · chương 1')).closest('li') as HTMLElement;
-        expect(the.getAttribute('aria-current')).toBe('step');
-        expect(within(the).getByRole('link', { name: 'Học tiếp' }).getAttribute('href')).toBe('/khoa-hoc/K01/S01/hoc');
-        expect(within(the).getByRole('link', { name: 'Xem chương' }).getAttribute('href')).toBe('/khoa-hoc/K01');
-        // chiTiet có 2 phần: Überblick (không khối, trước phần đang học: xong), K01A đang học
-        expect(await within(the).findByRole('img', { name: 'Xong 1 trên 2 bài' })).toBeTruthy();
-        expect(within(the).getByText('Bài 2 trên 2 ·', { exact: false })).toBeTruthy();
+        expect((await screen.findByRole('link', { name: 'Về đích A1, Chặng A2, cần gói Premium' })).getAttribute('href')).toBe('/goi');
     });
 
-    it('chi tiết chương Học tiếp lỗi: thẻ vẫn hiện, không có thanh các bài', async () => {
-        moLoTrinh(haiGiaiDoan(), { 'GET /api/v1/khoa-hoc/K01': () => ({ status: 500, json: { message: '' } }) });
-        renderAppCoTaiKhoan('/khoa-hoc');
-        const the = (await screen.findByText('Bạn đang ở đây · chương 1')).closest('li') as HTMLElement;
-        expect(within(the).getByRole('link', { name: 'Học tiếp' })).toBeTruthy();
-        expect(within(the).queryByRole('img')).toBeNull();
-    });
-
-    it('bấm chặng A2 đổi chặng đang xem; ô về đích A1 có nút sang A2, chặng cuối không có', async () => {
-        moLoTrinh(haiGiaiDoan());
-        renderAppCoTaiKhoan('/khoa-hoc');
-        const veDich = await screen.findByRole('region', { name: 'Về đích A1' });
-        expect(within(veDich).getByText(/Bạn hiểu và dùng được/)).toBeTruthy();
-        // A2 khoá hết: có lời nhắc gói
-        expect(within(veDich).getByRole('link', { name: 'Xem quyền lợi của gói' })).toBeTruthy();
-        fireEvent.click(within(veDich).getByRole('button', { name: 'Sang chặng A2' }));
-        expect(await screen.findByText('A2 · Sơ cấp')).toBeTruthy();
-        expect(screen.getByRole('button', { name: 'Chặng A2, cần gói Premium' }).getAttribute('aria-current')).toBe('true');
-        expect(within(screen.getByRole('region', { name: 'Về đích A2' })).getByText('Đây là chặng cuối của lộ trình.')).toBeTruthy();
-        expect(screen.getByRole('link', { name: /K13/ })).toBeTruthy();
-    });
-
-    it('?cap=tat-ca của đợt 1 rơi về chặng của người học; lọc chủ đề', async () => {
+    it('?cap=tat-ca của đợt 1 và giá trị lạ rơi về chặng của người học; đang tải thì có khung xương', async () => {
         moLoTrinh(haiGiaiDoan());
         renderAppCoTaiKhoan('/khoa-hoc?cap=tat-ca');
-        expect(await screen.findByText('A1 · Người mới bắt đầu')).toBeTruthy();
-        fireEvent.click(screen.getByText('Lọc theo chủ đề'));
-        fireEvent.change(screen.getByRole('combobox', { name: 'Chủ đề' }), { target: { value: 'R02' } });
-        expect(screen.queryByRole('heading', { level: 2, name: 'Giai đoạn 1 · A1.1' })).toBeTruthy();
-        expect(screen.queryByText('Bạn đang ở đây · chương 1')).toBeNull();
-        expect(screen.getByRole('link', { name: /Familie/ })).toBeTruthy();
-    });
-
-    it('chương xong và chương đang dở có chữ trạng thái; xong cả giai đoạn thì Đã xong', async () => {
-        moLoTrinh(haiGiaiDoan({ done: { K01: 4, K02: 1 }, next: null }));
-        renderAppCoTaiKhoan('/khoa-hoc');
-        expect(within(await screen.findByRole('link', { name: /Hallo!/ })).getByText(/Đã xong/)).toBeTruthy();
-        expect(within(screen.getByRole('link', { name: /Familie/ })).getByText(/Đang học · 1\/4/)).toBeTruthy();
-        expect(screen.getByText('1/2 chương')).toBeTruthy();
+        expect(document.querySelector('[data-khung-xuong]')).toBeTruthy();
+        expect(await screen.findByRole('heading', { level: 1, name: 'A1 · Người mới bắt đầu' })).toBeTruthy();
+        expect(screen.queryByRole('button', { name: 'Bạn đang học A1' })).toBeNull();
     });
 
     it('chưa có chương', async () => {
@@ -200,7 +244,7 @@ describe('Lộ trình (chặng, giai đoạn)', () => {
         expect(await screen.findByText('Chưa có chương nào.')).toBeTruthy();
     });
 
-    it('người mới: chỉ hỏi trình độ; chọn B1 gửi PUT, tải lại thì thấy chặng B1 và thẻ Học tiếp', async () => {
+    it('người mới: chỉ hỏi trình độ; chọn B1 gửi PUT, tải lại thì thấy chặng B1 và nút Học tiếp', async () => {
         let daChon = false;
         const goi = mo({
             'GET /api/v1/khoa-hoc': () => {
@@ -213,7 +257,6 @@ describe('Lộ trình (chặng, giai đoạn)', () => {
                 d.data.chapters.push(chuong('K25', 3, { title_de: 'Arbeit' }));
                 return { json: d };
             },
-            'GET /api/v1/khoa-hoc/K25': () => ({ status: 500, json: { message: '' } }),
             'PUT /api/v1/khoa-hoc/trinh-do': () => {
                 daChon = true;
                 return { json: { data: { level: 3, next: { chapter: 'K25', section: 'S01', title_de: 'Arbeit', title_en: null } } } };
@@ -221,17 +264,16 @@ describe('Lộ trình (chặng, giai đoạn)', () => {
         });
         renderAppCoTaiKhoan('/khoa-hoc');
         const nhom = await screen.findByRole('group', { name: 'Bạn đang ở trình độ nào?' });
-        expect(screen.queryByRole('region', { name: 'Các chặng' })).toBeNull();
+        expect(screen.queryByRole('region', { name: 'Lộ trình học' })).toBeNull();
         expect(within(nhom).getAllByRole('radio')).toHaveLength(3);
         expect((within(nhom).getByRole('radio', { name: /A1/ }) as HTMLInputElement).checked).toBe(true);
         expect(within(within(nhom).getByRole('radio', { name: /A2/ }).closest('label') as HTMLElement).getByText('Cần gói Premium')).toBeTruthy();
 
         fireEvent.click(within(nhom).getByRole('radio', { name: /B1/ }));
         fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu học' }));
-        expect(await screen.findByText('B1 · Trung cấp')).toBeTruthy();
+        expect(await screen.findByRole('heading', { level: 1, name: 'B1 · Trung cấp' })).toBeTruthy();
         expect(goi.find((g) => g.method === 'PUT')?.body).toEqual({ level: 3 });
-        const the = screen.getByText('Bạn đang ở đây · chương 1').closest('li') as HTMLElement;
-        expect(within(the).getByRole('link', { name: 'Học tiếp' }).getAttribute('href')).toBe('/khoa-hoc/K25/S01/hoc');
+        expect(screen.getByRole('link', { name: 'Học tiếp' }).getAttribute('href')).toBe('/khoa-hoc/K25/S01/hoc');
     });
 
     it('chọn trình độ lỗi: báo lỗi, giữ lựa chọn, nút bật lại', async () => {
@@ -248,45 +290,25 @@ describe('Lộ trình (chặng, giai đoạn)', () => {
         expect((screen.getByRole('button', { name: 'Bắt đầu học' }) as HTMLButtonElement).disabled).toBe(false);
     });
 
-    it('khách xem thử: không hỏi trình độ, thấy chặng A1, không có nút đổi trình độ', async () => {
-        giaApi({
-            'GET /api/v1/toi': () => ({ json: { data: toiMau({ guest: true }) } }),
-            'GET /api/v1/khoa-hoc': () => ({ json: danhSach({ done: {} }) }),
-        });
+    it('khách xem thử: không hỏi trình độ, thấy chặng A1; xem chặng khác được nhưng không có nút lưu; vẫn làm được bài xếp trình độ', async () => {
+        const d = haiGiaiDoan({ done: {}, next: null, level: null });
+        d.data.chapters[3].locked = undefined;
+        giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau({ guest: true }) } }), 'GET /api/v1/khoa-hoc': () => ({ json: d }) });
         renderAppCoTaiKhoan('/khoa-hoc');
-        expect(await screen.findByText('A1 · Người mới bắt đầu')).toBeTruthy();
+        expect(await screen.findByRole('heading', { level: 1, name: 'A1 · Người mới bắt đầu' })).toBeTruthy();
         expect(screen.queryByRole('group', { name: 'Bạn đang ở trình độ nào?' })).toBeNull();
-        expect(screen.queryByRole('button', { name: 'Chọn trình độ' })).toBeNull();
-        // Lộ trình học đợt 4: khách vẫn làm được bài kiểm tra xếp trình độ
-        expect(screen.getByRole('link', { name: 'Kiểm tra trình độ' }).getAttribute('href')).toBe('/khoa-hoc/xep-trinh-do');
+        fireEvent.click(screen.getByRole('button', { name: 'Đổi chặng đang xem' }));
+        expect(screen.getByRole('link', { name: 'Làm bài xếp trình độ' })).toBeTruthy();
+        fireEvent.click(screen.getByRole('button', { name: /^A2/ }));
+        expect(await screen.findByRole('heading', { level: 1, name: 'A2 · Sơ cấp' })).toBeTruthy();
+        expect(screen.queryByRole('button', { name: 'Học từ A2' })).toBeNull();
     });
 
-    it('đã có tiến độ mà chưa chọn: không chặn, có nút Chọn trình độ; mở, huỷ thì focus về nút', async () => {
+    it('đã có tiến độ mà chưa chọn trình độ: không chặn, mở chặng thấp nhất', async () => {
         mo({ 'GET /api/v1/khoa-hoc': () => ({ json: danhSach() }) });
         renderAppCoTaiKhoan('/khoa-hoc');
-        const nut = await screen.findByRole('button', { name: 'Chọn trình độ' });
-        expect(screen.getByRole('link', { name: /Titel K01/ })).toBeTruthy();
-        fireEvent.click(nut);
-        expect(screen.getByRole('group', { name: 'Bạn đang ở trình độ nào?' })).toBeTruthy();
-        fireEvent.click(screen.getByRole('button', { name: 'Huỷ' }));
-        await waitFor(() => expect(document.activeElement?.textContent).toBe('Chọn trình độ'));
-    });
-
-    it('đổi trình độ: Lưu gửi PUT rồi tải lại, mở chặng mới', async () => {
-        let cap = 1;
-        const goi = mo({
-            'GET /api/v1/khoa-hoc': () => ({ json: danhSach({ level: cap }) }),
-            'PUT /api/v1/khoa-hoc/trinh-do': (b) => {
-                cap = (b as { level: number }).level;
-                return { json: { data: { level: cap, next: null } } };
-            },
-        });
-        renderAppCoTaiKhoan('/khoa-hoc');
-        fireEvent.click(await screen.findByRole('button', { name: 'Đổi trình độ' }));
-        fireEvent.click(screen.getByRole('radio', { name: /A2/ }));
-        fireEvent.click(screen.getByRole('button', { name: 'Lưu' }));
-        expect(await screen.findByText('A2 · Sơ cấp')).toBeTruthy();
-        expect(goi.filter((g) => g.method === 'GET' && g.url.includes('/khoa-hoc')).length).toBeGreaterThan(1);
+        expect(await screen.findByRole('link', { name: /Titel K01/ })).toBeTruthy();
+        expect(screen.queryByRole('group', { name: 'Bạn đang ở trình độ nào?' })).toBeNull();
     });
 
     it('người Free chọn A2, mọi chương từ A2 khoá: báo cấp thuộc Premium, link gói và link chương đang mở', async () => {
@@ -331,51 +353,70 @@ describe('Một chương (bốn giai đoạn)', () => {
         meta: { ...chiTiet.meta, done: ['K01.S01.B00', 'K01.S01.B01', 'K01.S02.B00'] },
     };
 
-    it('khối đầu: vị trí trong chặng, link về chặng, thanh các bài, ngữ pháp', async () => {
-        mo({ 'GET /api/v1/khoa-hoc/K01': () => ({ json: bonGiaiDoan }) });
+    it('đầu trang hai cột: tên chương, tên dịch, số bài; ngữ pháp mỗi điểm một dòng; không còn dòng chữ nhỏ số chương, số giờ', async () => {
+        mo({ 'GET /api/v1/khoa-hoc/K01': () => ({ json: { ...bonGiaiDoan, data: { ...bonGiaiDoan.data, grammar: ['sein im Präsens', 'W-Fragen'] } } }) });
         renderAppCoTaiKhoan('/khoa-hoc/K01');
-        expect(await screen.findByRole('heading', { level: 1, name: 'Hallo!' })).toBeTruthy();
-        expect(screen.getByText('Chương 1 trên 12 · K01 · 8 giờ')).toBeTruthy();
-        expect(screen.getByRole('link', { name: 'Chặng A1 · giai đoạn 1' }).getAttribute('href')).toBe('/khoa-hoc?cap=A1');
-        expect(screen.getByRole('img', { name: 'Xong 2 trên 5 bài' })).toBeTruthy();
-        expect(screen.getByText('sein')).toBeTruthy();
+        expect((await screen.findByRole('heading', { level: 1, name: 'Hallo!' })).getAttribute('lang')).toBe('de');
+        expect(screen.getByText('Hello!')).toBeTruthy();
+        expect(screen.getByRole('link', { name: 'Chặng A1' }).getAttribute('href')).toBe('/khoa-hoc?cap=A1');
+        // Überblick không có khối nào nên không tính là một bài
+        expect(screen.getByRole('img', { name: 'Xong 1 trên 4 bài' })).toBeTruthy();
+        expect(screen.getByText('1/4 bài')).toBeTruthy();
+        const np = screen.getByRole('region', { name: 'Ngữ pháp' });
+        expect(within(np).getAllByRole('listitem').map((x) => x.textContent)).toEqual(['sein im Präsens', 'W-Fragen']);
+        expect(within(np).getByRole('list').getAttribute('lang')).toBe('de');
+        expect(screen.queryByText(/Chương 1 trên 12|8 giờ|đang ở giai đoạn/)).toBeNull();
+        expect(screen.getByRole('link', { name: 'Học tiếp bài 2' }).getAttribute('href')).toBe('/khoa-hoc/K01/S02/hoc');
     });
 
-    it('bốn dòng đầu giai đoạn theo thứ tự; thẻ bài đang học có các bước gộp và nút Học tiếp bước', async () => {
+    it('chương không có ngữ pháp: không có ô Ngữ pháp; chưa học bài nào: nút Bắt đầu bài 1, phần Überblick chưa tính là xong', async () => {
+        mo({ 'GET /api/v1/khoa-hoc/K01': () => ({ json: { ...bonGiaiDoan, data: { ...bonGiaiDoan.data, grammar: [] }, meta: { ...bonGiaiDoan.meta, done: [] } } }) });
+        renderAppCoTaiKhoan('/khoa-hoc/K01');
+        expect((await screen.findByRole('link', { name: 'Bắt đầu bài 1' })).getAttribute('href')).toBe('/khoa-hoc/K01/S01/hoc');
+        expect(screen.queryByRole('region', { name: 'Ngữ pháp' })).toBeNull();
+        expect(screen.getByRole('link', { name: 'Überblick' })).toBeTruthy();
+    });
+
+    it('bốn chặng nhỏ theo thứ tự; bài đang học có dãy bước gộp; bài xong đọc được là đã xong', async () => {
         mo({ 'GET /api/v1/khoa-hoc/K01': () => ({ json: bonGiaiDoan }) });
         renderAppCoTaiKhoan('/khoa-hoc/K01');
         await screen.findByRole('heading', { level: 1, name: 'Hallo!' });
-        expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
-            'Giai đoạn 1 · Khởi động',
-            'Giai đoạn 2 · Học bài mới',
-            'Giai đoạn 3 · Luyện thêm',
-            'Giai đoạn 4 · Về đích',
+        expect(within(document.querySelector('[data-chuong]') as HTMLElement).getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
+            'Ngữ pháp',
+            'Khởi động, Đã xong',
+            '2Học',
+            '3Luyện',
+            '4Kiểm tra',
         ]);
-        expect(screen.getByText('2 bài, mỗi bài đi từ mục tiêu tới bài tập')).toBeTruthy();
-        const the = screen.getByText('Bạn đang ở đây · bài B').closest('li') as HTMLElement;
-        expect(the.getAttribute('aria-current')).toBe('step');
-        expect(within(the).getByRole('img', { name: 'Bước 2 trên 3: Từ vựng' }).textContent).toBe('Mục tiêuTừ vựngBài tập');
-        expect(within(the).getByRole('link', { name: 'Học tiếp: bước 2 · Từ vựng' }).getAttribute('href')).toBe('/khoa-hoc/K01/S02/hoc');
-        expect(within(screen.getByRole('link', { name: /Guten Tag/ })).getByText('Đã xong')).toBeTruthy();
-        expect(screen.getByRole('link', { name: /Selbsttest/ }).getAttribute('href')).toBe('/khoa-hoc/K01/S07/hoc');
+        const bai = screen.getByRole('link', { name: /^Woher\?/ });
+        expect(bai.closest('li')?.getAttribute('aria-current')).toBe('step');
+        expect(bai.getAttribute('href')).toBe('/khoa-hoc/K01/S02/hoc');
+        expect(within(bai).getByText('Bước 2 trên 3: Từ vựng')).toBeTruthy();
+        expect([...bai.querySelectorAll('[data-buoc]')].map((e) => [e.textContent, e.getAttribute('data-buoc')])).toEqual([
+            ['Mục tiêu', 'xong'],
+            ['Từ vựng', 'dang'],
+            ['Bài tập', 'chua'],
+        ]);
+        expect(screen.getByRole('link', { name: 'Guten Tag!, Đã xong' })).toBeTruthy();
+        expect(screen.getByRole('link', { name: 'Selbsttest' }).getAttribute('href')).toBe('/khoa-hoc/K01/S07/hoc');
+        expect(screen.queryByText(/Greeting|mỗi bài đi từ mục tiêu/)).toBeNull();
     });
 
-    it('ô Sau chương này; học hết thì câu báo và nút sang chương kế', async () => {
+    it('học hết chương: nút chính sang chương kế, nút phụ ôn lại; chỉ vẽ chặng nhỏ có bài; chương cuối chỉ còn ôn lại', async () => {
         mo({ 'GET /api/v1/khoa-hoc/K01': () => ({ json: chiTiet }) });
-        renderAppCoTaiKhoan('/khoa-hoc/K01');
-        const sau = await screen.findByRole('region', { name: 'Sau chương này' });
-        expect(within(sau).getByText('Bạn đã học xong chương này.')).toBeTruthy();
-        expect(within(sau).getByRole('link', { name: 'Chương sau · K02' }).getAttribute('href')).toBe('/khoa-hoc/K02');
-        expect(within(sau).getByRole('link', { name: 'K02 · Familie' })).toBeTruthy();
-        // Chỉ có hai giai đoạn có phần: không có dòng đầu cho nhóm trống
-        expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(2);
-    });
+        const { unmount } = renderAppCoTaiKhoan('/khoa-hoc/K01');
+        expect((await screen.findByRole('link', { name: 'Sang chương 2' })).getAttribute('href')).toBe('/khoa-hoc/K02');
+        expect(screen.getByRole('link', { name: 'Ôn lại chương' }).getAttribute('href')).toBe('/khoa-hoc/K01/S01/hoc');
+        expect(document.querySelectorAll('[data-nhom]')).toHaveLength(2);
+        const nav = screen.getByRole('navigation', { name: 'Khoá học' });
+        expect(within(nav).getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual([['Chương 2', '/khoa-hoc/K02']]);
+        unmount();
 
-    it('chương cuối không có ô Sau chương này', async () => {
-        mo({ 'GET /api/v1/khoa-hoc/K01': () => ({ json: { ...bonGiaiDoan, meta: { ...bonGiaiDoan.meta, after: null } } }) });
+        mo({ 'GET /api/v1/khoa-hoc/K01': () => ({ json: { ...chiTiet, data: { ...chiTiet.data, next: null }, meta: { ...chiTiet.meta, after: null } } }) });
         renderAppCoTaiKhoan('/khoa-hoc/K01');
-        await screen.findByRole('heading', { level: 1, name: 'Hallo!' });
-        expect(screen.queryByRole('region', { name: 'Sau chương này' })).toBeNull();
+        expect(await screen.findByRole('link', { name: 'Ôn lại chương' })).toBeTruthy();
+        expect(screen.queryByRole('link', { name: /^Sang chương/ })).toBeNull();
+        expect(screen.queryByRole('navigation', { name: 'Khoá học' })).toBeNull();
     });
 
     it('403 thì mời nâng cấp', async () => {

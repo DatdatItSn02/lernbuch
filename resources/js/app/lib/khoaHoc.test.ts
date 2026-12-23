@@ -62,8 +62,9 @@ describe("trangThaiPhan", () => {
             "K01.S03": "chua",
         });
     });
-    it("chưa học gì: phần có khối đầu tiên là đang học", () => {
+    it("chưa học gì: phần có khối đầu tiên là đang học, phần không khối đứng trước chưa tính là xong", () => {
         expect(trangThaiPhan(ds, new Set())["K01.S01"]).toBe("dang");
+        expect(trangThaiPhan(ds, new Set())["K01.S00"]).toBe("chua");
     });
     it("học hết: mọi phần xong", () => {
         expect(

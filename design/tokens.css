@@ -355,8 +355,8 @@
 :root { caret-color: var(--color-tim); accent-color: var(--color-tim); scrollbar-color: var(--color-line-strong) var(--color-paper); }
 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
-/* Chữ tiếng Đức: ngắt từ ghép dài (từ 14 chữ cái); từ ngắn hơn thì xuống dòng nguyên từ */
-[lang="de"] { hyphens: auto; hyphenate-limit-chars: 14 5 5; overflow-wrap: anywhere; }
+/* Chữ tiếng Đức: ngắt từ ghép dài (từ 12 chữ cái); từ ngắn hơn thì xuống dòng nguyên từ */
+[lang="de"] { hyphens: auto; hyphenate-limit-chars: 12 5 5; overflow-wrap: anywhere; }
 
 @media (prefers-reduced-motion: reduce) {
     :root { --dur-reveal: 120ms; --dur-state: 120ms; }

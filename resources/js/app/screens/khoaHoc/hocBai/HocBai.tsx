@@ -26,7 +26,7 @@ import { LOP_NUT_CHINH, LOP_NUT_PHU, NutLink } from "../../luyenTap/chung";
 import { KhongThay } from "../../KhongThay";
 import { MA_CHUONG } from "../ChuongKhoaHoc";
 import { NUT_TREN_CANH } from "../../../components/CanhBai";
-import { ThanhDoan } from "../DuongDi";
+import { ThanhDoan } from "../../../components/ThanhDoan";
 import { BuocBaiTap, type KetQuaNhung } from "./BuocBaiTap";
 import { BuocHoiThoai } from "./BuocHoiThoai";
 import { BuocNoiDung } from "./BuocNoiDung";
@@ -127,11 +127,7 @@ function TrinhHoc({
             .every((b) => b.khoi && xong.has(b.khoi.code));
     const b: BuocHoc | null = vi === "xong" ? null : buoc[vi];
     const nhomDang = b ? b.nhom : soNhom + 1;
-    const cacDoan = Array.from({ length: soNhom }, (_, i) => {
-        const g = i + 1;
-        if (vi === "xong" || nhomXong(g)) return "bg-tim";
-        return g === nhomDang ? "bg-nhan" : "bg-line";
-    });
+    const doanXong = Array.from({ length: soNhom }, (_, i) => vi === "xong" || nhomXong(i + 1));
 
     const sang = (i: number | "xong") => {
         datLoiGhi(false);
@@ -247,7 +243,8 @@ function TrinhHoc({
                     <div className="min-w-0 flex-1">
                         {soNhom > 0 && (
                             <ThanhDoan
-                                cac={cacDoan}
+                                xong={doanXong}
+                                dang={nhomDang - 1}
                                 nhan={nhanThanh}
                                 cao="h-2"
                             />
@@ -303,7 +300,9 @@ function TrinhHoc({
                             <div className="min-w-0 flex-1">
                                 {soNhom > 0 && (
                                     <ThanhDoan
-                                        cac={cacDoan.map((x) => (x === "bg-tim" ? "bg-on-box" : x === "bg-nhan" ? x : "bg-on-box/45"))}
+                                        xong={doanXong}
+                                        dang={nhomDang - 1}
+                                        nen="anh"
                                         nhan={nhanThanh}
                                         cao="h-2"
                                     />

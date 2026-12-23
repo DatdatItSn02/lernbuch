@@ -51,7 +51,7 @@ test('mục tiêu ngày, nhắc học, thành tích, chuỗi và huy hiệu', as
     await kiem(page, info, 'cai-dat');
 
     await page.goto('/app/hom-nay');
-    await expect(page.getByText('0/10 thẻ')).toBeVisible();
+    await expect(page.getByText('0/10 mục tiêu ngày')).toBeVisible();
 
     // (c) Thành tích: đợt 11 ẩn xu (lib/xu.ts): không có mục Xu, không có nút mua đóng băng; số lượt đóng băng vẫn hiện
     await page.goto('/app/thanh-tich');

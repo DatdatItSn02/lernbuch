@@ -94,7 +94,7 @@ test('từ màn chọn trình độ làm bài kiểm tra, được gợi ý A1, 
     await luu;
 
     await expect(page).toHaveURL(/\/app\/khoa-hoc$/);
-    await expect(page.getByRole('button', { name: 'Đổi trình độ' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'A1 · Người mới bắt đầu' })).toBeVisible();
     await expect(page.getByRole('group', { name: 'Bạn đang ở trình độ nào?' })).toHaveCount(0);
     expect(loi).toEqual([]);
 });

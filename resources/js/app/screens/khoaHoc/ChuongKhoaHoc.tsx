@@ -1,231 +1,288 @@
-import { ChevronLeft } from 'lucide-react';
-import { Fragment, useId } from 'react';
+import { ArrowRight, Check, ChevronLeft, ChevronRight, Table2 } from 'lucide-react';
+import { useId, useRef } from 'react';
 import { Link, useParams } from 'react-router';
-import { Sheet } from '../../components/Shell';
-import { DangTai, LoiTai } from '../../components/TaiNoiDung';
-import { gomBuoc, maCuoi, nhomPhan, phanDangHoc, trangThaiPhan, type ChuongChiTiet } from '../../lib/khoaHoc';
+import { KhungXuong, Xuong } from '../../components/KhungXuong';
+import { NutDinh } from '../../components/NutDinh';
+import { LoiTai } from '../../components/TaiNoiDung';
+import { ThanhDoan } from '../../components/ThanhDoan';
+import { TranNgang } from '../../components/TranNgang';
+import { gomBuoc, maCuoi, nhomPhan, phanDangHoc, soChuong, tenPhu, trangThaiPhan, type ChuongChiTiet } from '../../lib/khoaHoc';
 import { TEN_CAP } from '../../lib/noiDung';
 import { duongOnSai, tenBuoc, tongKetQua, trangThaiTuKiem } from '../../lib/hocBai';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
-import { so, t, type Khoa } from '../../i18n';
+import { ngonNgu, so, t, type Khoa } from '../../i18n';
 import { KhongThay } from '../KhongThay';
 import { LE } from './KhoaHoc';
-import { DauGiaiDoan, MucDuong, TheDangO, ThanhDoan } from './DuongDi';
 import { NutLink } from '../luyenTap/chung';
 
 export const MA_CHUONG = /^K\d{2,3}$/;
-const LINK = 'inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-2';
 
-/** Một chương của khoá học (lộ trình học đợt 1c): khối đầu, bốn giai đoạn trên đường đi dọc, thẻ bài đang học, chương kế. */
+type Phan = ChuongChiTiet['data']['sections'][number];
+
+const NUT_CHINH = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-nhan px-5 font-bold text-on-nhan hover:bg-nhan-strong';
+
+/**
+ * Một chương (đợt 27, người dùng 23/12): đầu trang hai cột, trái là tên chương và tiến độ, phải là các điểm ngữ pháp (mỗi điểm một
+ * dòng); một nút học tiếp; bên dưới bốn chặng nhỏ của chương, mỗi bài một dòng, bài đang học có dãy bước.
+ */
 export function ChuongKhoaHoc() {
     const { chuong = '' } = useParams();
     if (!MA_CHUONG.test(chuong)) return <KhongThay />;
     return <TaiChuong key={chuong} ma={chuong} />;
 }
 
-const DOAN_DAU = { xong: 'bg-nhan', dang: 'bg-on-box', chua: 'bg-on-box/30' } as const;
-const NHAN_BUOC = { xong: 'bg-tim text-on-tim', dang: 'bg-nhan text-on-nhan', chua: 'bg-sunken text-ink-2' } as const;
-
 function TaiChuong({ ma }: { ma: string }) {
     const uid = useId();
+    const nutTiep = useRef<HTMLAnchorElement>(null);
     const { duLieu, loi, taiLai } = useApi<ChuongChiTiet>(`/khoa-hoc/${ma}`);
     const c = duLieu?.data;
-    useTitle(c ? `${c.code} · ${c.title_de}` : t('khoaHoc.tieuDe'));
+    useTitle(c ? `${t('khoaHoc.chuongSo', { n: soChuong(c.code) })} · ${c.title_de}` : t('khoaHoc.tieuDe'));
 
     if (!c || !duLieu) {
         if (loi?.trangThai === 404) return <KhongThay />;
-        return <Sheet className={`${LE} py-6`}>{loi ? <LoiTai loi={loi} taiLai={taiLai} /> : <DangTai />}</Sheet>;
+        return loi ? (
+            <div className={`${LE} py-6`}>
+                <LoiTai loi={loi} taiLai={taiLai} />
+            </div>
+        ) : (
+            <DangTaiChuong />
+        );
     }
 
     const xong = new Set(duLieu.meta.done);
     const tt = trangThaiPhan(c.sections, xong);
     const dang = phanDangHoc(c.sections, xong);
-    const phanDang = c.sections.find((p) => p.code === dang);
-    const vt = duLieu.meta.position ?? { index: 1, total: 1, stage: 1, stages: 1 };
+    // Một "bài" là một phần có nội dung để làm (Überblick chỉ có lời dẫn thì không tính), như dòng "bài 3 trên 8" ở Hôm nay
+    const bai = c.sections.filter((p) => p.blocks.length > 0);
+    const baiXong = bai.map((p) => tt[p.code] === 'xong');
+    const iDang = bai.findIndex((p) => p.code === dang);
+    const phanDang = bai[iDang];
+    const hetChuong = bai.length > 0 && dang === null;
     const after = duLieu.meta.after ?? null;
-    const soXong = c.sections.filter((p) => tt[p.code] === 'xong').length;
-    const hetChuong = dang === null && c.sections.some((p) => p.blocks.length > 0);
-    const soBai = c.sections.filter((p) => p.kind === 'lesson').length;
     const cap = TEN_CAP[c.level] ?? String(c.level);
-    // Lộ trình học đợt 3: nhãn điểm đạt của bài tự kiểm, câu sai của cả chương
+    const phu = tenPhu(c, ngonNgu());
     const sets = duLieu.meta.sets;
     const kqChuong = tongKetQua(sets);
-    const nhanTuKiem = (p: (typeof c.sections)[number]) => {
-        if (p.kind !== 'selftest') return null;
-        const k = p.blocks.map((b) => sets?.[b.code]).find((x) => x?.need !== undefined);
-        const tt = trangThaiTuKiem(k);
-        if (!k || tt === 'khong') return null;
-        const so2 = { x: so(k.correct), n: so(k.scored), need: so(k.need ?? 0) };
-        return tt === 'dat' ? t('hocBai.datNgan', so2) : tt === 'chua-dat' ? t('hocBai.chuaDatNgan', so2) : t('hocBai.canDatNgan', so2);
-    };
-    // Nhãn chấm (chữ cái bài, không thì số thứ tự) và chỗ bắt đầu mỗi giai đoạn, tính trước khi vẽ
-    const nhanPhan: string[] = [];
-    const dauNhomPhan: boolean[] = [];
-    c.sections.reduce(
-        (acc, p) => {
-            const thu = p.kind !== 'overview' && p.kind !== 'selftest' ? acc.thu + 1 : acc.thu;
-            nhanPhan.push(p.lesson_code ? p.lesson_code.slice(-1) : so(thu + 1));
-            dauNhomPhan.push(nhomPhan(p.kind) !== acc.nhom);
-            return { thu, nhom: nhomPhan(p.kind) };
-        },
-        { thu: 0, nhom: 0 },
-    );
+    const nhom = ([1, 2, 3, 4] as const).map((n) => ({ n, ds: c.sections.filter((p) => nhomPhan(p.kind) === n) })).filter((g) => g.ds.length > 0);
+    const duongHoc = (p: Phan) => `/khoa-hoc/${c.code}/${maCuoi(p.code)}/hoc`;
+
+    const tiep = phanDang
+        ? { to: duongHoc(phanDang), chu: t(baiXong.some(Boolean) || xong.size > 0 ? 'khoaHoc.hocTiepBai' : 'khoaHoc.batDauBai', { n: so(iDang + 1) }) }
+        : hetChuong && after
+          ? { to: `/khoa-hoc/${after.code}`, chu: t('khoaHoc.sangChuong', { n: so(soChuong(after.code)) }) }
+          : null;
 
     return (
-        <Sheet>
-            <section className={`bg-box text-on-box ${LE} pt-3 pb-5`}>
-                <Link to={`/khoa-hoc?cap=${cap}`} className="inline-flex min-h-11 items-center gap-1 text-label font-semibold text-nhan">
-                    <ChevronLeft size={18} aria-hidden="true" />
-                    {t('khoaHoc.veChang', { cap, n: so(vt.stage) })}
+        <div data-chuong>
+            <TranNgang aria-label={t('khoaHoc.chuongSo', { n: so(soChuong(c.code)) })} className="bg-box pt-1.5 pb-5 text-on-box md:pt-3 md:pb-7">
+                <Link to={`/khoa-hoc?cap=${cap}`} className="-ml-1.5 inline-flex min-h-11 items-center gap-0.5 pr-2 text-label font-semibold text-nhan">
+                    <ChevronLeft size={20} aria-hidden="true" />
+                    {t('khoaHoc.veChangNgan', { cap })}
                 </Link>
-                <p className="text-label text-on-box/80">
-                    {[t('khoaHoc.chuongThu', { x: so(vt.index), n: so(vt.total) }), c.code, c.hours ? t('khoaHoc.soGio', { n: so(c.hours) }) : null]
-                        .filter(Boolean)
-                        .join(' · ')}
-                </p>
-                <h1 lang="de" className="mt-0.5 text-headline font-bold break-words">
-                    {c.title_de}
-                </h1>
-                {c.title_en && <p className="mt-1 text-on-box/80">{c.title_en}</p>}
-                {c.grammar.length > 0 && (
-                    <p className="mt-1 text-label text-on-box/80">
-                        {t('khoaHoc.nguPhap')} <span lang="de">{c.grammar.join(', ')}</span>
-                    </p>
-                )}
-                <div className="mt-3">
-                    <ThanhDoan
-                        cao="h-2"
-                        cac={c.sections.map((p) => DOAN_DAU[tt[p.code] ?? 'chua'])}
-                        nhan={t('khoaHoc.xongBai', { x: so(soXong), n: so(c.sections.length) })}
-                    />
-                </div>
-                <p className="mt-2 text-label text-on-box/80">
-                    {t('khoaHoc.xongBai', { x: so(soXong), n: so(c.sections.length) })} ·{' '}
-                    {phanDang ? t('khoaHoc.dangOGiaiDoan', { n: so(nhomPhan(phanDang.kind)) }) : t('khoaHoc.chuongXong')}
-                </p>
-            </section>
-
-            <ol className={`${LE} pt-4 pb-2`}>
-                {c.sections.map((p, i) => {
-                    const nhom = nhomPhan(p.kind);
-                    const dauNhom = dauNhomPhan[i];
-                    const trang = tt[p.code] ?? 'chua';
-                    const chu = p.lesson_code ? p.lesson_code.slice(-1) : null;
-                    const nhan = nhanPhan[i];
-                    const cuoi = i === c.sections.length - 1;
-                    const ten = p.lesson_code ? `${chu} · ${p.title_de}` : p.title_de;
-                    const toi = `/khoa-hoc/${c.code}/${maCuoi(p.code)}/hoc`;
-                    let muc;
-                    if (trang === 'dang') {
-                        const buoc = gomBuoc(p.blocks, xong);
-                        const b = buoc.findIndex((x) => x.tt === 'dang');
-                        muc = (
-                            <MucDuong loai="dang" nhan={nhan} cuoi={cuoi} dangO>
-                                <TheDangO nhan={chu ? t('khoaHoc.dangODayBaiChu', { chu }) : t('khoaHoc.dangODayBai')}>
-                                    <div>
-                                        <p lang="de" className="text-title font-bold">
-                                            {p.title_de}
-                                        </p>
-                                        {p.title_en && <p className="text-label text-ink-2">{p.title_en}</p>}
-                                        {nhanTuKiem(p) && <p className="text-label font-semibold">{nhanTuKiem(p)}</p>}
-                                    </div>
-                                    {buoc.length > 0 && (
-                                        <div
-                                            role="img"
-                                            aria-label={t('khoaHoc.buocThu', { x: so(b + 1), n: so(buoc.length), ten: tenBuoc(buoc[b]?.kind ?? '') })}
-                                            className="flex flex-wrap gap-1.5"
-                                        >
-                                            {buoc.map((x, k) => (
-                                                <span key={k} className={`rounded-pill px-2.5 py-1 text-label font-semibold whitespace-nowrap ${NHAN_BUOC[x.tt]}`}>
-                                                    {tenBuoc(x.kind)}
-                                                </span>
-                                            ))}
-                                        </div>
-                                    )}
-                                    <NutLink chinh to={toi}>
-                                        {b >= 0 ? t('khoaHoc.hocTiepBuoc', { x: so(b + 1), ten: tenBuoc(buoc[b]?.kind ?? '') }) : t('khoaHoc.hocTiep')}
-                                    </NutLink>
-                                </TheDangO>
-                            </MucDuong>
-                        );
-                    } else {
-                        muc = (
-                            <MucDuong
-                                loai={trang === 'xong' ? 'xong' : p.kind === 'selftest' ? 'moc' : 'chua'}
-                                nhan={nhan}
-                                noi={trang === 'xong' ? 'dam' : 'nhat'}
-                                cuoi={cuoi}
-                            >
-                                <Link to={toi} className="flex min-h-11 items-center gap-3 py-0.5">
-                                    <span className="min-w-0 flex-1">
-                                        <span lang="de" className="block font-bold">
-                                            {ten}
-                                        </span>
-                                        <span className="block text-label text-ink-2">
-                                            {[p.title_en, t(`khoaHoc.loaiPhan.${p.kind}`), nhanTuKiem(p)].filter(Boolean).join(' · ')}
-                                        </span>
-                                    </span>
-                                    {trang === 'xong' && <span className="shrink-0 text-label font-semibold">{t('khoaHoc.daXong')}</span>}
-                                </Link>
-                            </MucDuong>
-                        );
-                    }
-                    return (
-                        <Fragment key={p.code}>
-                            {dauNhom && (
-                                <DauGiaiDoan
-                                    id={`${uid}-n${nhom}`}
-                                    ten={t('khoaHoc.nhomPhanTen', { n: so(nhom), ten: t(`khoaHoc.nhomPhan.${nhom}` as Khoa) })}
-                                    phu={t(`khoaHoc.nhomPhanPhu.${nhom}` as Khoa, { n: so(soBai) })}
+                <div className={c.grammar.length > 0 ? 'mt-1 grid grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] gap-3 md:gap-8' : 'mt-1'}>
+                    <div className="flex flex-col items-start">
+                        <span aria-hidden="true" className="grid h-11 min-w-11 place-items-center rounded-[11px] bg-nhan px-2 font-display text-title font-bold text-on-nhan tabular-nums">
+                            {so(soChuong(c.code))}
+                        </span>
+                        <h1 lang="de" className="mt-3 text-[calc(1.32rem*var(--type-scale))] leading-tight font-bold md:text-[calc(2.1rem*var(--type-scale))]">
+                            {c.title_de}
+                        </h1>
+                        {phu && <p className="mt-1.5 text-[calc(0.9375rem*var(--type-scale))] leading-snug text-on-box-2 md:text-body">{phu}</p>}
+                        {bai.length > 0 && (
+                            <div className="mt-auto flex w-full max-w-105 items-center gap-2.5 pt-4 text-label font-bold text-on-box-2">
+                                <ThanhDoan
+                                    xong={baiXong}
+                                    dang={iDang}
+                                    nen="toi"
+                                    nhan={t('khoaHoc.xongBai', { x: so(baiXong.filter(Boolean).length), n: so(bai.length) })}
+                                    className="flex-1"
                                 />
-                            )}
-                            {muc}
-                        </Fragment>
-                    );
-                })}
-            </ol>
+                                <span aria-hidden="true" className="whitespace-nowrap tabular-nums">
+                                    {t('khoaHoc.baiXong', { x: so(baiXong.filter(Boolean).length), n: so(bai.length) })}
+                                </span>
+                            </div>
+                        )}
+                    </div>
+                    {c.grammar.length > 0 && <ONguPhap ds={c.grammar} />}
+                </div>
+                {(tiep || hetChuong) && (
+                    <div className="mt-4 flex flex-wrap gap-2.5 md:mt-6">
+                        {tiep && (
+                            <Link ref={nutTiep} to={tiep.to} className={`${NUT_CHINH} max-sm:w-full`}>
+                                {tiep.chu}
+                                <ArrowRight size={20} aria-hidden="true" />
+                            </Link>
+                        )}
+                        {hetChuong && (
+                            <Link to={duongHoc(bai[0])} className="inline-flex min-h-12 items-center justify-center rounded-md border-[1.5px] border-on-box/40 px-5 font-bold text-on-box hover:bg-box-2 max-sm:w-full">
+                                {t('khoaHoc.onChuong')}
+                            </Link>
+                        )}
+                    </div>
+                )}
+            </TranNgang>
+
+            {/* Máy tính: hai cột, đọc hết cột trái (khởi động, học) rồi sang cột phải (luyện, kiểm tra) */}
+            <div className={`${LE} grid items-start gap-6 pt-6 pb-10 lg:grid-cols-2`}>
+                {[nhom.filter((g) => g.n <= 2), nhom.filter((g) => g.n > 2)].map(
+                    (cot, k) =>
+                        cot.length > 0 && (
+                            <div key={k} className="grid gap-6">
+                                {cot.map((g) => {
+                                    const het = g.ds.every((p) => tt[p.code] === 'xong');
+                                    return (
+                                        <section key={g.n} aria-labelledby={`${uid}-n${g.n}`} data-nhom={g.n}>
+                                            <h2 id={`${uid}-n${g.n}`} className="flex items-center gap-2.5 text-title font-bold">
+                                                <span aria-hidden="true" className={`grid size-7 place-items-center rounded-[8px] text-label ${het ? 'bg-gp-meo-nen text-success-ink' : 'bg-ink text-paper'}`}>
+                                                    {het ? <Check size={17} strokeWidth={3} /> : g.n}
+                                                </span>
+                                                {t(`khoaHoc.nhomPhanNgan.${g.n}` as Khoa)}
+                                                {het && <span className="sr-only">, {t('khoaHoc.daXong')}</span>}
+                                            </h2>
+                                            <ul className="mt-2.5 grid gap-2.5">
+                                                {g.ds.map((p) => (
+                                                    <li key={p.code} aria-current={p.code === dang ? 'step' : undefined}>
+                                                        <DongBai p={p} to={duongHoc(p)} dang={p.code === dang} xong={tt[p.code] === 'xong'} da={xong} diem={nhanTuKiem(p, sets)} />
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </section>
+                                    );
+                                })}
+                            </div>
+                        ),
+                )}
+            </div>
 
             {kqChuong.wrong > 0 && (
-                <div className="mx-5 mb-4 md:mx-8">
+                <div className={`${LE} pb-8`}>
                     <NutLink to={duongOnSai(kqChuong.slugSai, `/khoa-hoc/${c.code}`)}>{t('hocBai.onSaiChuong', { k: so(kqChuong.wrong) })}</NutLink>
                 </div>
             )}
-            {(after || hetChuong) && (
-                <section aria-label={t('khoaHoc.sauChuong')} className="mx-5 mb-5 rounded-lg border border-dashed border-line-strong p-4 md:mx-8">
-                    {hetChuong && <p className="mb-2 font-semibold">{t('khoaHoc.chuongXong')}</p>}
-                    {hetChuong && after && (
-                        <NutLink chinh to={`/khoa-hoc/${after.code}`} className="mb-3">
-                            {t('khoaHoc.chuongSau')} · {after.code}
-                        </NutLink>
-                    )}
-                    {after && (
-                        <>
-                            <p className="text-label text-ink-2">{t('khoaHoc.sauChuong')}</p>
-                            <Link to={`/khoa-hoc/${after.code}`} className="inline-flex min-h-11 items-center font-bold underline underline-offset-2">
-                                {after.code} · <span lang="de">{after.title_de}</span>
-                            </Link>
-                        </>
-                    )}
-                </section>
-            )}
 
             {(c.prev || c.next) && (
-                <nav aria-label={t('khoaHoc.tieuDe')} className={`flex flex-wrap justify-between gap-3 border-t border-line ${LE} py-4`}>
-                    {c.prev ? (
-                        <Link to={`/khoa-hoc/${c.prev}`} className={LINK}>
-                            {t('khoaHoc.chuongTruoc')} · {c.prev}
-                        </Link>
-                    ) : (
-                        <span />
+                <nav aria-label={t('khoaHoc.tieuDe')} className={`${LE} flex justify-between gap-2.5 pb-10`}>
+                    {c.prev && (
+                        <NutLink to={`/khoa-hoc/${c.prev}`}>
+                            <ChevronLeft size={18} aria-hidden="true" />
+                            {t('khoaHoc.chuongSo', { n: so(soChuong(c.prev)) })}
+                        </NutLink>
                     )}
                     {c.next && (
-                        <Link to={`/khoa-hoc/${c.next}`} className={LINK}>
-                            {t('khoaHoc.chuongSau')} · {c.next}
-                        </Link>
+                        <NutLink to={`/khoa-hoc/${c.next}`} className="ml-auto">
+                            {t('khoaHoc.chuongSo', { n: so(soChuong(c.next)) })}
+                            <ChevronRight size={18} aria-hidden="true" />
+                        </NutLink>
                     )}
                 </nav>
             )}
-        </Sheet>
+
+            {tiep && (
+                <NutDinh goc={nutTiep}>
+                    <Link to={tiep.to} tabIndex={-1} className={`${NUT_CHINH} w-full`}>
+                        {tiep.chu}
+                        <ArrowRight size={20} aria-hidden="true" />
+                    </Link>
+                </NutDinh>
+            )}
+        </div>
+    );
+}
+
+/** Các điểm ngữ pháp của chương, mỗi điểm một dòng (trước là một câu dài nối bằng dấu phẩy). */
+function ONguPhap({ ds }: { ds: string[] }) {
+    return (
+        <section aria-labelledby="ch-np" className="self-start rounded-md bg-box-2 px-3 pt-3 pb-3.5 md:px-6 md:pt-5 md:pb-6">
+            <h2 id="ch-np" className="flex items-center gap-2 text-[calc(0.9375rem*var(--type-scale))] font-bold text-nhan md:text-title">
+                <Table2 size={18} aria-hidden="true" className="shrink-0" />
+                {t('khoaHoc.nguPhapO')}
+            </h2>
+            <ul lang="de" className="mt-2.5 grid gap-x-4 gap-y-2 md:mt-3.5 lg:grid-cols-2">
+                {ds.map((x) => (
+                    <li key={x} className="flex gap-2 text-[calc(0.8125rem*var(--type-scale))] leading-snug font-semibold md:text-body">
+                        <i aria-hidden="true" className="mt-[0.45em] size-1.5 shrink-0 rounded-[2px] bg-nhan" />
+                        <span className="min-w-0">{x}</span>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    );
+}
+
+/** Lộ trình học đợt 3: điểm của bài tự kiểm ("Đạt 8/10"), chỉ có khi bài có mức đạt. */
+function nhanTuKiem(p: Phan, sets: ChuongChiTiet['meta']['sets']): string | null {
+    if (p.kind !== 'selftest') return null;
+    const k = p.blocks.map((b) => sets?.[b.code]).find((x) => x?.need !== undefined);
+    const tt = trangThaiTuKiem(k);
+    if (!k || tt === 'khong') return null;
+    const so2 = { x: so(k.correct), n: so(k.scored), need: so(k.need ?? 0) };
+    return tt === 'dat' ? t('hocBai.datNgan', so2) : tt === 'chua-dat' ? t('hocBai.chuaDatNgan', so2) : t('hocBai.canDatNgan', so2);
+}
+
+const BUOC = { xong: 'bg-gp-meo-nen text-success-ink', dang: 'bg-ink text-paper', chua: 'bg-sunken text-ink-2' } as const;
+
+/** Một bài của chương: cả dòng là link vào trình học. Bài đang học có viền đậm và dãy bước. */
+function DongBai({ p, to, dang, xong, da, diem }: { p: Phan; to: string; dang: boolean; xong: boolean; da: Set<string>; diem: string | null }) {
+    const buoc = dang ? gomBuoc(p.blocks, da) : [];
+    const b = buoc.findIndex((x) => x.tt === 'dang');
+    return (
+        <Link
+            to={to}
+            className={`lb-hang block rounded-md border bg-sheet px-4 py-3 ${dang ? 'border-ink shadow-raised' : 'border-line hover:border-line-strong hover:bg-sunken'}`}
+        >
+            <span className="flex min-h-7 items-center gap-3">
+                <span className="min-w-0 flex-1">
+                    <span lang="de" className="block leading-snug font-bold">
+                        {p.title_de}
+                    </span>
+                    {diem && <span className="mt-0.5 block text-label font-semibold text-ink-2">{diem}</span>}
+                </span>
+                {xong && <span className="sr-only">, {t('khoaHoc.daXong')}</span>}
+                {xong ? (
+                    <Check size={20} strokeWidth={3} aria-hidden="true" className="shrink-0 text-success-ink" />
+                ) : dang ? (
+                    <ArrowRight size={20} aria-hidden="true" className="shrink-0" />
+                ) : (
+                    <ChevronRight size={20} aria-hidden="true" className="shrink-0 text-line-strong" />
+                )}
+            </span>
+            {buoc.length > 0 && (
+                <>
+                    <span className="sr-only">{t('khoaHoc.buocThu', { x: so(b + 1), n: so(buoc.length), ten: tenBuoc(buoc[b]?.kind ?? '') })}</span>
+                    <span aria-hidden="true" className="mt-2 flex flex-wrap gap-1.5">
+                        {buoc.map((x, k) => (
+                            <span key={k} data-buoc={x.tt} className={`inline-flex min-h-6.5 items-center gap-1 rounded-sm px-2 text-label font-semibold whitespace-nowrap ${BUOC[x.tt]}`}>
+                                {x.tt === 'xong' && <Check size={14} strokeWidth={3} />}
+                                {tenBuoc(x.kind)}
+                            </span>
+                        ))}
+                    </span>
+                </>
+            )}
+        </Link>
+    );
+}
+
+function DangTaiChuong() {
+    return (
+        <KhungXuong>
+            <TranNgang className="bg-box pt-14 pb-7">
+                <div className="grid grid-cols-2 gap-3 md:gap-8">
+                    <div>
+                        <Xuong className="size-11 bg-box-2" />
+                        <Xuong className="mt-3 h-7 w-40 max-w-full bg-box-2" />
+                        <Xuong className="mt-2 h-4 w-28 bg-box-2" />
+                    </div>
+                    <Xuong className="h-40 bg-box-2" />
+                </div>
+                <Xuong className="mt-6 h-12 w-52 max-w-full bg-box-2" />
+            </TranNgang>
+            <div className={`${LE} grid gap-3 pt-6 pb-10 lg:grid-cols-2`}>
+                {[0, 1, 2, 3].map((i) => (
+                    <Xuong key={i} className="h-14" />
+                ))}
+            </div>
+        </KhungXuong>
     );
 }
