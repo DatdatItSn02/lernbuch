@@ -119,20 +119,43 @@ describe('NutBaoLoi', () => {
 });
 
 describe('Báo lỗi trên thẻ từ', () => {
-    it('có nút cho thẻ và cho từng câu ví dụ; câu ví dụ gửi card_example với id của câu', async () => {
+    // Đợt 27f: một chỗ báo lỗi ở phiếu ba chấm, chọn lỗi nằm ở từ hay ở câu ví dụ nào (trước là một nút dưới mỗi câu)
+    it('mở từ phiếu ba chấm; chọn câu ví dụ thì gửi card_example với id của câu, xong có câu báo và nút Đóng', async () => {
         const goi = giaNoiDung({
             'GET /api/v1/toi': () => ({ json: { data: toiMau() } }),
             'POST /api/v1/bao-loi': DA_NHAN,
             ...tuyenThe(1, { examples: [{ id: 11, sentence: 'Ich möchte zwei Brötchen, bitte.', translations: { vi: 'Cho tôi hai cái bánh mì nhỏ.' } }] }),
         });
         renderAppCoTaiKhoan('/tu/1');
-        const nutCau = await screen.findByRole('button', { name: 'Báo lỗi câu: Ich möchte zwei Brötchen, bitte.' });
-        expect(screen.getAllByRole('button', { name: /^Báo lỗi/ })).toHaveLength(2);
-        fireEvent.click(nutCau);
-        const form = screen.getByRole('form', { name: 'Báo lỗi câu: Ich möchte zwei Brötchen, bitte.' });
+        const baCham = await screen.findByRole('button', { name: 'Thêm lựa chọn' });
+        expect(screen.queryByRole('button', { name: /^Báo lỗi/ })).toBeNull();
+        fireEvent.click(baCham);
+        fireEvent.click(screen.getByRole('button', { name: 'Báo lỗi' }));
+        const phieu = screen.getByRole('dialog', { name: 'Báo lỗi' });
+        const oDau = within(phieu).getByRole('group', { name: 'Lỗi nằm ở đâu?' });
+        expect((within(oDau).getByRole('radio', { name: 'Từ và nghĩa' }) as HTMLInputElement).checked).toBe(true);
+        fireEvent.click(within(oDau).getByRole('radio', { name: 'Ich möchte zwei Brötchen, bitte.' }));
+        const form = within(phieu).getByRole('form', { name: 'Báo lỗi' });
         fireEvent.click(within(form).getByRole('radio', { name: 'Ngữ pháp' }));
         fireEvent.click(within(form).getByRole('button', { name: 'Gửi báo lỗi' }));
         await waitFor(() => expect(guiDi(goi)).toHaveLength(1));
         expect(guiDi(goi)[0].body).toEqual({ target_type: 'card_example', target_id: 11, reason: 'grammar', message: null });
+        expect((await within(phieu).findByRole('status')).textContent).toBe('Đã gửi. Cảm ơn bạn.');
+        // Phiếu có dấu × "Đóng" ở đầu và nút Đóng dưới câu báo; tiêu điểm ở nút dưới câu báo
+        expect(document.activeElement?.textContent).toBe('Đóng');
+        fireEvent.click(document.activeElement as HTMLElement);
+        await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+        expect(document.activeElement).toBe(baCham);
+    });
+
+    it('báo lỗi ở từ: gửi card; thẻ không có câu ví dụ thì không hỏi lỗi nằm ở đâu', async () => {
+        const goi = giaNoiDung({ 'GET /api/v1/toi': () => ({ json: { data: toiMau() } }), 'POST /api/v1/bao-loi': DA_NHAN, ...tuyenThe(2) });
+        renderAppCoTaiKhoan('/tu/2');
+        fireEvent.click(await screen.findByRole('button', { name: 'Thêm lựa chọn' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Báo lỗi' }));
+        expect(screen.queryByRole('group', { name: 'Lỗi nằm ở đâu?' })).toBeNull();
+        fireEvent.click(screen.getByRole('radio', { name: 'Sai nghĩa' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Gửi báo lỗi' }));
+        await waitFor(() => expect(guiDi(goi)[0]?.body).toEqual({ target_type: 'card', target_id: 2, reason: 'wrong_meaning', message: null }));
     });
 });

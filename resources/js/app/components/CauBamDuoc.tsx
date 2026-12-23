@@ -1,9 +1,9 @@
 import { X } from 'lucide-react';
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from 'react';
-import { Link } from 'react-router';
 import { DongDang } from './Article';
 import { AudioButton } from './AudioButton';
 import { HinhSao } from './HinhSao';
+import { LinkThe } from './LinkThe';
 import { api } from '../lib/api';
 import type { SoTay, TheTomTat } from '../lib/noiDung';
 import { rung } from '../lib/rung';
@@ -115,7 +115,7 @@ export function CauBamDuoc({ cau, className = '', sauCau, sang, chuDauLon = fals
                                     onClick={(e) => bam(i, e.currentTarget)}
                                     data-sang={trongSang(i) || undefined}
                                     style={trongSang(i) ? tre(i) : undefined}
-                                    className={`rounded-sm transition-colors duration-200 ${
+                                    className={`rounded-sm text-left transition-colors duration-200 ${
                                         chon?.i === i ? 'bg-nhan text-on-nhan' : `hover:bg-tim-tint ${trongSang(i) ? 'lb-da-quang scroll-mt-24' : ''}`
                                     }`}
                                 >
@@ -251,7 +251,7 @@ function TheTraChu({
                 <ul className="divide-y divide-on-box/25">
                     {ds.map((x) => (
                         <li key={x.id} className="py-3 first:pt-0 last:pb-0">
-                            <Link to={`/tu/${x.id}`} lang="de" className="font-display text-[1.5rem] leading-tight font-bold break-words underline-offset-4 hover:underline">
+                            <LinkThe id={x.id} lang="de" className="font-display text-[1.5rem] leading-tight font-bold break-words underline-offset-4 hover:underline">
                                 {x.article ? (
                                     <>
                                         <span className="text-nhan">{x.article}</span> {x.word}
@@ -259,7 +259,7 @@ function TheTraChu({
                                 ) : (
                                     x.front
                                 )}
-                            </Link>
+                            </LinkThe>
                             <p className="text-label text-on-box/80 [&_*]:text-on-box/80!">
                                 <DongDang the={x} />
                             </p>

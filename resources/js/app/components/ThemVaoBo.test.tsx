@@ -15,7 +15,10 @@ const the = (id: number, doi: Partial<TheChiTiet> = {}): Record<string, Tuyen> =
 async function moThemVaoBo(tuyen: Record<string, Tuyen>) {
     const goi = giaApi({ ...toi(), ...the(2), ...tuyen });
     renderAppCoTaiKhoan('/tu/2');
-    fireEvent.click(await screen.findByRole('button', { name: 'Thêm vào bộ' }));
+    // Đợt 27f: Thêm vào bộ nằm trong phiếu của nút ba chấm
+    fireEvent.click(await screen.findByRole('button', { name: 'Thêm lựa chọn' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Thêm vào bộ' }));
+    expect(screen.getByRole('dialog', { name: 'Thêm vào bộ' })).toBeTruthy();
     return goi;
 }
 
@@ -68,19 +71,22 @@ describe('Thêm vào bộ', () => {
         giaApi({ ...toi({ guest: true }), ...the(2) });
         renderAppCoTaiKhoan('/tu/2');
         await screen.findByRole('heading', { level: 1 });
-        expect(screen.queryByRole('button', { name: 'Thêm vào bộ' })).toBeNull();
+        expect(screen.getByRole('button', { name: 'Đánh dấu sao' })).toBeTruthy();
+        expect(screen.queryByRole('button', { name: 'Thêm lựa chọn' })).toBeNull();
     });
 });
 
 describe('Trang của thẻ tự viết', () => {
-    it('có nhãn và nút sửa; không có Thêm vào bộ, báo lỗi, tab Hỏi AI', async () => {
+    it('có nhãn; phiếu ba chấm có Sửa thẻ, không có Thêm vào bộ và Báo lỗi; không có tab Hỏi AI', async () => {
         giaApi({ ...toi({ ai: { state: 'ready' } as never }), ...the(2, { own: true, topic: null, nav: null }) });
         renderAppCoTaiKhoan('/tu/2');
         const dau = (await screen.findByRole('heading', { level: 1 })).closest('header') as HTMLElement;
         expect(within(dau).getByText('Thẻ tự viết')).toBeTruthy();
-        expect(within(dau).getByRole('button', { name: 'Sửa thẻ' })).toBeTruthy();
-        expect(screen.queryByRole('button', { name: 'Thêm vào bộ' })).toBeNull();
-        expect(screen.queryByRole('button', { name: /Báo lỗi/ })).toBeNull();
         expect(screen.queryByRole('tab', { name: /Hỏi AI/ })).toBeNull();
+        fireEvent.click(within(dau).getByRole('button', { name: 'Thêm lựa chọn' }));
+        const phieu = screen.getByRole('dialog', { name: 'das Brot' });
+        expect(within(phieu).getByRole('button', { name: 'Sửa thẻ' })).toBeTruthy();
+        expect(within(phieu).queryByRole('button', { name: 'Thêm vào bộ' })).toBeNull();
+        expect(within(phieu).queryByRole('button', { name: /Báo lỗi/ })).toBeNull();
     });
 });

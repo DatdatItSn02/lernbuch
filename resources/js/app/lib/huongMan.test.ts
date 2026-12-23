@@ -21,6 +21,14 @@ describe('lopVao', () => {
         expect(lopVao('/hom-nay', '/chu-de', true, viTri)).toBe('lb-vao-trai');
     });
 
+    it('đợt 27f: link nói rõ phía (thẻ trước, thẻ sau) thì theo link; lùi bằng nút của máy thì vẫn từ trái', () => {
+        expect(lopVao('/tu/1', '/tu/2', false, viTri, 'phai')).toBe('lb-vao-phai');
+        expect(lopVao('/tu/2', '/tu/1', false, viTri, 'trai')).toBe('lb-vao-trai');
+        expect(lopVao('/tu/2', '/tu/1', true, viTri, 'phai')).toBe('lb-vao-trai');
+        expect(lopVao('/tu/1', '/tu/2', false, viTri)).toBe('lb-vao-mo');
+        expect(lopVao('/tu/1', '/tu/1', false, viTri, 'phai')).toBe('');
+    });
+
     it('màn ngoài thanh dưới (Cài đặt) so theo độ sâu; cùng đường thì không chuyển động', () => {
         expect(lopVao('/hom-nay', '/cai-dat', false, viTri)).toBe('lb-vao-mo');
         expect(lopVao('/cai-dat', '/cai-dat/hien-thi', false, viTri)).toBe('lb-vao-phai');

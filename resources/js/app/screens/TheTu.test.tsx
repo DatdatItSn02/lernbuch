@@ -15,14 +15,15 @@ async function mo(id: number, doi: Parameters<typeof giaNoiDung>[0] = {}, state 
 const tab = (name: string) => fireEvent.click(screen.getByRole('tab', { name }));
 
 describe('Thẻ từ (API)', () => {
-    it('đầu thẻ: mạo từ tô màu có chữ, số nhiều, loại thẻ, loại từ, cấp; đường về chủ đề; tiêu đề trang', async () => {
+    it('đầu thẻ: mạo từ tô màu có chữ, số nhiều, nhãn cấp và loại từ; đường về chủ đề; tiêu đề trang', async () => {
         await mo(1);
         const h1 = screen.getByRole('heading', { level: 1 });
         expect(h1.textContent).toBe('das Brötchen');
         expect(h1.querySelector('.text-das')?.textContent).toBe('das');
         expect(h1.querySelector('[lang="de"]')).toBeTruthy();
-        expect(h1.nextElementSibling?.textContent).toBe('die Brötchen');
-        expect(screen.getByText('Từ vựng · danh từ · cấp A1')).toBeTruthy();
+        // "Số nhiều:" chỉ cho trình đọc màn hình; mắt nhìn đã có màu của mạo từ số nhiều
+        expect(h1.nextElementSibling?.textContent).toBe('Số nhiều: die Brötchen');
+        expect(within(h1.closest('header') as HTMLElement).getAllByRole('listitem').map((x) => x.textContent)).toEqual(['A1', 'Danh từ']);
         const ve = within(screen.getByRole('navigation', { name: 'Vị trí' })).getByRole('link');
         expect(ve.textContent).toBe('Bánh mì · bánh ngọt');
         expect(ve.getAttribute('href')).toBe('/chu-de/banh-mi-tu-vung');
@@ -32,17 +33,21 @@ describe('Thẻ từ (API)', () => {
         await waitFor(() => expect(document.title).toBe('das Brötchen · Lernbuch'));
     });
 
-    it('tab Nghĩa và ví dụ: ba thứ tiếng, câu ví dụ kèm bản dịch, mẹo viết tay', async () => {
+    it('tab Nghĩa và ví dụ: nghĩa tiếng giao diện chữ lớn, hai tiếng kia nhỏ hơn; câu ví dụ kèm bản dịch; mẹo trong ô Mẹo', async () => {
         await mo(1);
         const panel = screen.getByRole('tabpanel');
-        expect(within(panel).getByText('bánh mì nhỏ (ổ tròn)')).toBeTruthy();
+        expect(panel.querySelector('[data-nghia-chinh]')?.textContent).toBe('bánh mì nhỏ (ổ tròn)');
+        expect(panel.querySelector('[data-nghia-chinh]')?.getAttribute('lang')).toBe('vi');
         expect(within(panel).getByText('bread roll').getAttribute('lang')).toBe('en');
         expect(within(panel).getByText('小面包').getAttribute('lang')).toBe('zh');
-        expect(within(panel).getByText('Bấm một chữ trong câu để tra nghĩa.')).toBeTruthy();
+        // Câu nhắc bấm chữ là tên của từng câu cho trình đọc màn hình, không còn hiện thành dòng chữ
+        expect(within(panel).queryByText('Bấm một chữ trong câu để tra nghĩa.')).toBeNull();
+        expect(within(panel).getAllByRole('group', { name: 'Bấm một chữ trong câu để tra nghĩa.' })).toHaveLength(2);
         expect(within(panel).getAllByRole('button', { name: 'Nghe câu ví dụ' })).toHaveLength(2);
         expect(within(panel).getByText('Cho tôi hai cái bánh mì nhỏ.')).toBeTruthy();
         expect(within(panel).getByText('Two bread rolls, please.')).toBeTruthy();
-        expect(within(panel).getByText('Số nhiều giống số ít: ein Brötchen, zwei Brötchen.').className).toContain('font-hand');
+        const meo = panel.querySelector('[data-ghi-chu="meo"]') as HTMLElement;
+        expect(meo.textContent).toBe('MẹoSố nhiều giống số ít: ein Brötchen, zwei Brötchen.');
     });
 
     it('việc từ, nghe, đọc C4: có lời giải thích thì hiện dưới nghĩa; không có thì không có dòng Giải thích', async () => {

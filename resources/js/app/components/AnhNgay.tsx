@@ -11,6 +11,7 @@ import { useTaiKhoan } from '../state/taiKhoan';
 import { t } from '../i18n';
 import { HinhSao } from './HinhSao';
 import { Phieu } from './Phieu';
+import { LinkThe } from './LinkThe';
 
 // Giao diện L, đợt 4: ảnh của ngày kèm nhãn từ (Hôm nay, màn Ảnh hôm nay) và phiếu từ mở khi bấm nhãn.
 
@@ -220,9 +221,9 @@ export function PhieuTu({ tu, onDong, nut }: { tu: TuAnh; onDong: () => void; nu
                 <NutNghe tu={tu} />
                 <NutSao tu={tu} />
                 {tu.card && (
-                    <Link to={`/tu/${tu.card.id}`} className="ml-auto inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-2">
+                    <LinkThe id={tu.card.id} className="ml-auto inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-2">
                         {t('anhNgay.moThe')}
-                    </Link>
+                    </LinkThe>
                 )}
             </div>
         </Phieu>

@@ -388,7 +388,7 @@ test('Thẻ từ, Cài đặt (mục lục), Chủ đề ở giao diện L: đ�
     await batL(page);
     await page.goto('/app/chu-de/banh-mi-tu-vung');
     await page.getByRole('link', { name: 'das Brötchen', exact: true }).click();
-    await expect(page.locator('[data-dau-the-l]')).toBeVisible();
+    await expect(page.locator('[data-dau-the]')).toBeVisible();
     await kiemMan(page, 'the-tu-l');
     await chupDu(page, info, 'l-the-tu-dau');
     await page.setViewportSize({ width: 320, height: 720 });

@@ -1,9 +1,9 @@
 // Nút đọc và chấm phát âm ở thẻ từ, câu ví dụ, kết quả tra từ. Azure chấm ở máy chủ (gửi WAV 16 kHz), hoặc bản dự phòng:
 // trình duyệt tự nhận giọng, máy chủ so chữ. Kết quả hiện ngay dưới nút. Micro luôn được tắt sau mỗi lượt và khi rời trang.
-import { Mic, Square } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { ChevronDown, Mic, Square } from 'lucide-react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { MoiNangCap } from '../Goi';
-import { t, type Khoa } from '../../i18n';
+import { ngonNgu, t, type Khoa } from '../../i18n';
 import { LoiApi } from '../../lib/api';
 import { batDauGhi, coMicro, LoiGhiAm, sangWav16k, type LoiMicro, type PhienGhi } from '../../lib/ghiAm';
 import { coNhanGiong, nhanGiong } from '../../lib/nhanGiong';
@@ -11,7 +11,7 @@ import { chamDuPhong, chamPhatAm, type KetQuaDat, type KetQuaDuPhong, type KetQu
 import { sangBase64 } from '../../lib/wav';
 import { useTaiKhoan } from '../../state/taiKhoan';
 import { AudioButton } from '../AudioButton';
-import { GhiNgheLai, NutNgheLai } from '../noi/GhiNgheLai';
+import { NutNgheLai } from '../noi/GhiNgheLai';
 import { chuLoi } from './CongAi';
 import { gioMoi, NUT_PHU_AI } from './KetQuaAi';
 
@@ -24,8 +24,8 @@ type Props = {
     chu: string;
     url?: string | null;
     nhan?: string;
-    /** Đợt 18e: máy không chấm được (đang tắt, trình duyệt không nhận giọng) thì vẫn có nút ghi âm rồi nghe lại. */
-    tuGhi?: boolean;
+    /** Đợt 27f: người học vừa bấm nút micro để mở khung này, nên mở ra là ghi luôn. */
+    batDauNgay?: boolean;
 };
 
 type TrangThai =
@@ -36,9 +36,11 @@ type TrangThai =
     | { o: 'duPhong'; kq: KetQuaDuPhong; nghe: string }
     | { o: 'loi'; chu: string; them?: string; api?: LoiApi };
 
+const NUT_DUNG = 'inline-flex min-h-11 items-center gap-2 rounded-md bg-pen px-4 font-bold text-paper transition-colors duration-200 hover:bg-pen/90';
+
 const CHU_MICRO: Record<LoiMicro, Khoa> = { 'tu-choi': 'phatAm.tuChoiMicro', 'khong-co': 'phatAm.khongCoMicro', loi: 'phatAm.loiGhi' };
 
-export function NutPhatAm({ cardId, exampleId, sentenceId, onKetQua, chu, url = null, nhan, tuGhi = false }: Props) {
+export function NutPhatAm({ cardId, exampleId, sentenceId, onKetQua, chu, url = null, nhan, batDauNgay = false }: Props) {
     const { toi, taiLaiToi } = useTaiKhoan();
     const ai = toi?.ai;
     const pron = ai?.state === 'ready' ? ai.pron : undefined;
@@ -145,9 +147,13 @@ export function NutPhatAm({ cardId, exampleId, sentenceId, onKetQua, chu, url = 
         }
     };
 
-    if (!muc || !pron || pron.mode === 'off') return tuGhi && coMicro() ? <TuGhi chu={chu} url={url} toiDa={toiDa} /> : null;
+    const dungDuoc = !!muc && !!pron && (pron.mode === 'azure' || (pron.mode === 'browser' && coNhanGiong()));
+    const trinhDuyet = pron?.mode === 'browser';
+    const batDau = () => void (trinhDuyet ? ngheTrinhDuyet() : ghiAzure());
+    const luotDau = useRef(batDauNgay && dungDuoc ? batDau : null);
+    useEffect(() => luotDau.current?.(), []);
 
-    const trinhDuyet = pron.mode === 'browser';
+    if (!muc || !pron || pron.mode === 'off') return null;
     if (trinhDuyet && !coNhanGiong()) {
         return (
             <div className="mt-2">
@@ -155,12 +161,10 @@ export function NutPhatAm({ cardId, exampleId, sentenceId, onKetQua, chu, url = 
                 <div className="mt-2">
                     <AudioButton text={chu} url={url} />
                 </div>
-                {coMicro() && <TuGhi chu={chu} url={url} toiDa={toiDa} />}
             </div>
         );
     }
 
-    const batDau = () => void (trinhDuyet ? ngheTrinhDuyet() : ghiAzure());
     const dung = () => {
         if (trinhDuyet) nghe.current?.dung();
         else void guiAzure();
@@ -171,11 +175,11 @@ export function NutPhatAm({ cardId, exampleId, sentenceId, onKetQua, chu, url = 
         <div className="mt-2">
             {tt.o === 'ghi' ? (
                 <div className="flex flex-wrap items-center gap-3">
-                    <button type="button" onClick={dung} className={NUT_PHU_AI}>
-                        <Square size={18} aria-hidden="true" fill="currentColor" />
+                    <button type="button" onClick={dung} className={NUT_DUNG}>
+                        <Square size={16} aria-hidden="true" fill="currentColor" className="motion-safe:animate-pulse" />
                         {t('phatAm.dung')}
                     </button>
-                    <span role="status" className="text-label text-ink-2 tabular-nums">
+                    <span role="status" className="text-label font-semibold tabular-nums">
                         {t(trinhDuyet ? 'phatAm.dangNghe' : 'phatAm.dangGhi', { n: tt.giay, toiDa })}
                     </span>
                 </div>
@@ -209,32 +213,15 @@ export function NutPhatAm({ cardId, exampleId, sentenceId, onKetQua, chu, url = 
             {(tt.o === 'azure' || tt.o === 'duPhong' || tt.o === 'loi') && (
                 <>
                     <div className="mt-3 flex flex-wrap gap-2">
-                        <AudioButton text={chu} url={url} />
-                        <button type="button" onClick={() => (setTt({ o: 'san' }), batDau())} className={NUT_PHU_AI}>
+                        <button type="button" onClick={() => (setTt({ o: 'san' }), batDau())} className={`${NUT_PHU_AI} bg-sheet`}>
                             <Mic size={18} aria-hidden="true" />
                             {t('phatAm.docLai')}
                         </button>
-                        {tt.o === 'azure' && <NutNgheLai blob={tt.blob} />}
+                        {tt.o === 'azure' && <NutNgheLai blob={tt.blob} gon />}
+                        <AudioButton text={chu} url={url} label={t('ghiNghe.mau')} />
                     </div>
                     {tt.o === 'azure' && tt.conLai >= 0 && <p className="mt-2 text-label text-ink-2">{t('phatAm.conLuot', { n: tt.conLai })}</p>}
                 </>
-            )}
-        </div>
-    );
-}
-
-/** Nút mở khối ghi âm và nghe lại (thẻ từ: đóng sẵn cho gọn). */
-function TuGhi({ chu, url, toiDa }: { chu: string; url: string | null; toiDa: number }) {
-    const [mo, setMo] = useState(false);
-    return (
-        <div className="mt-2">
-            {mo ? (
-                <GhiNgheLai toiDaGiay={toiDa} mau={{ chu, url }} />
-            ) : (
-                <button type="button" onClick={() => setMo(true)} className={NUT_PHU_AI}>
-                    <Mic size={18} aria-hidden="true" />
-                    {t('ghiNghe.khoi')}
-                </button>
             )}
         </div>
     );
@@ -264,74 +251,88 @@ function KetQuaAzure({ kq }: { kq: KetQuaPhatAm }) {
             </p>
         );
     }
+    return <BangDiem kq={kq} />;
+}
+
+/** Âm dưới ngần này điểm thì tô màu để người học biết đọc lại chỗ nào. */
+const AM_YEU = 60;
+
+/** Đợt 27f: điểm chung là số lớn trong một ô, ba điểm thành phần trên một dòng, từng từ là một nhãn (từ sai có màu và chữ nói sai gì); bấm một từ thì xem điểm từng âm ở hàng dưới. */
+function BangDiem({ kq }: { kq: KetQuaPhatAm }) {
+    const id = useId();
+    const [mo, setMo] = useState<number | null>(null);
     const dong = [
         ['phatAm.chinhXac', kq.accuracy],
         ['phatAm.troiChay', kq.fluency],
         ['phatAm.dayDu', kq.completeness],
     ] as const;
+    const am = mo === null ? null : kq.words[mo]?.phonemes;
     return (
-        <div role="status" className="mt-1">
-            <p>
-                <span className="text-label font-semibold text-ink-2">{t('phatAm.diem')}</span>{' '}
-                <span className="text-title font-bold tabular-nums">{kq.overall ?? '–'}</span>
-            </p>
-            <dl className="mt-1 grid grid-cols-[auto_1fr] gap-x-3 text-label">
-                {dong.map(([k, v]) => (
-                    <div key={k} className="contents">
-                        <dt className="text-ink-2">{t(k)}</dt>
-                        <dd className="tabular-nums">{v ?? '–'}</dd>
-                    </div>
-                ))}
-            </dl>
-            <p className="mt-3 text-label font-semibold text-ink-2">{t('phatAm.cauMau')}</p>
-            <ul lang="de" className="mt-1 flex flex-wrap gap-x-3 gap-y-2">
+        <div role="status">
+            <div className="flex items-center gap-3">
+                <p className="grid h-14 min-w-14 shrink-0 place-items-center rounded-md border border-line bg-sheet px-2 font-display text-headline leading-none font-extrabold tabular-nums">{kq.overall ?? '–'}</p>
+                <div className="min-w-0">
+                    <p className="font-bold">{t('phatAm.diem')}</p>
+                    <dl className="flex flex-wrap gap-x-3 text-label text-ink-2">
+                        {dong.map(([k, v]) => (
+                            <div key={k} className="flex gap-1">
+                                <dt>{t(k)}</dt>
+                                <dd className="font-semibold text-ink tabular-nums">{v ?? '–'}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                </div>
+            </div>
+            <ul lang="de" aria-label={t('phatAm.cauMau')} className="mt-2.5 flex flex-wrap gap-1.5">
                 {kq.words.map((w, i) => (
-                    <TuAzure key={`${i}-${w.word}`} w={w} />
+                    <TuAzure key={`${i}-${w.word}`} w={w} mo={mo === i} hang={`${id}-am`} onBam={() => setMo((cu) => (cu === i ? null : i))} />
                 ))}
             </ul>
+            {am && (
+                <ul id={`${id}-am`} lang="de-fonipa" className="lb-doi mt-2 flex flex-wrap gap-1 text-label tabular-nums">
+                    {am.map((p, i) => (
+                        <li key={i} className={`rounded-[6px] px-1.5 py-1 ${p.score < AM_YEU ? 'bg-danger-tint font-semibold text-danger-ink' : 'border border-line bg-sheet'}`}>
+                            {p.p} {p.score}
+                        </li>
+                    ))}
+                </ul>
+            )}
         </div>
     );
 }
 
-function TuAzure({ w }: { w: TuCham }) {
-    const [mo, setMo] = useState(false);
+const NHAN_TU = 'inline-flex min-h-9 flex-wrap items-center gap-x-1.5 rounded-[8px] border px-2.5 py-1';
+
+function TuAzure({ w, mo, hang, onBam }: { w: TuCham; mo: boolean; hang: string; onBam: () => void }) {
     const loi = w.error !== 'none' ? t(`phatAm.loi_${w.error}` as Khoa) : null;
+    const lop = `${NHAN_TU} ${loi ? 'border-transparent bg-danger-tint' : 'border-line bg-sheet'}`;
     const noiDung = (
         <>
-            <span className={loi ? 'font-semibold underline decoration-dotted underline-offset-4' : ''}>{w.word}</span>
-            {loi && <span className="ml-1 text-label text-danger"> ({loi})</span>}
+            <span className={loi ? 'font-bold' : ''}>{w.word}</span>
+            {loi && <span lang={ngonNgu()} className="text-label text-danger-ink">({loi})</span>}
         </>
     );
-    if (!w.phonemes?.length) return <li>{noiDung}</li>;
+    if (!w.phonemes?.length) return <li className={lop}>{noiDung}</li>;
     return (
         <li>
-            <button type="button" aria-expanded={mo} aria-label={t('phatAm.xemAm', { tu: w.word })} onClick={() => setMo(!mo)} className="rounded-sm text-left hover:bg-sunken">
+            <button type="button" aria-expanded={mo} aria-controls={mo ? hang : undefined} aria-label={t('phatAm.xemAm', { tu: w.word })} onClick={onBam} className={`${lop} min-h-11 text-left ${mo ? 'border-ink' : 'hover:border-line-strong'}`}>
                 {noiDung}
+                <ChevronDown size={16} aria-hidden="true" className={`shrink-0 transition-transform duration-200 ${mo ? 'rotate-180' : ''}`} />
             </button>
-            {mo && (
-                <span className="ml-1 text-label text-ink-2 tabular-nums">
-                    {w.phonemes.map((p, i) => (
-                        <span key={i} className="mr-2">
-                            {p.p} {p.score}
-                        </span>
-                    ))}
-                </span>
-            )}
         </li>
     );
 }
 
 function KetQuaTrinhDuyet({ kq, nghe }: { kq: KetQuaDuPhong; nghe: string }) {
     return (
-        <div role="status" className="mt-1">
+        <div role="status">
             <p className="text-label font-semibold text-ink-2">{t('phatAm.ngheDuoc')}</p>
             <p lang="de">{nghe}</p>
-            <p className="mt-3 text-label font-semibold text-ink-2">{t('phatAm.cauMau')}</p>
-            <ul lang="de" className="mt-1 flex flex-wrap gap-x-3 gap-y-2">
+            <ul lang="de" aria-label={t('phatAm.cauMau')} className="mt-2.5 flex flex-wrap gap-1.5">
                 {kq.words.map((w, i) => (
-                    <li key={`${i}-${w.word}`}>
-                        <span className={w.heard ? '' : 'font-semibold underline decoration-dotted underline-offset-4'}>{w.word}</span>
-                        {!w.heard && <span className="ml-1 text-label text-danger"> ({t('phatAm.chuaNgheRa')})</span>}
+                    <li key={`${i}-${w.word}`} className={`${NHAN_TU} ${w.heard ? 'border-line bg-sheet' : 'border-transparent bg-danger-tint'}`}>
+                        <span className={w.heard ? '' : 'font-bold'}>{w.word}</span>
+                        {!w.heard && <span lang={ngonNgu()} className="text-label text-danger-ink">({t('phatAm.chuaNgheRa')})</span>}
                     </li>
                 ))}
             </ul>

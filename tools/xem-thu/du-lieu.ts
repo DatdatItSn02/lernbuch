@@ -134,6 +134,33 @@ export const API: Record<string, Muc> = {
     },
 };
 
+// Thẻ từ (đợt 27f): 1 danh từ đủ cụm từ và hai ví dụ, 2 có ảnh, 3 động từ, 4 câu giao tiếp, 5 từ ghép dài chỉ có nghĩa Anh, 6 thẻ tự viết đang tạm ngưng
+const theGia = (id: number, d: object) => ({
+    id, collection: 'vocab', collection_name: 'Từ vựng', front: '', article: null, word: '', gender: null, pos: 'noun', forms: null, level: 'A2', image: null, audio: null, starred: false, meanings: {}, note: null, tip: null, lektion: null,
+    extra: null, examples: [], verb: null, topic: { slug: 'x', name: 'Wollen wir …? — Shall we …?' }, bookmark: { starred: false, note: null },
+    nav: { index: 11 + id, total: 42, prev: { id: id === 1 ? 6 : id - 1, front: 'die Idee' }, next: { id: id === 6 ? 1 : id + 1, front: 'die Einladung' } }, ...d,
+});
+const VORSCHLAG = {
+    front: 'der Vorschlag', article: 'der', word: 'Vorschlag', gender: 'm', forms: 'die Vorschläge', meanings: { vi: 'đề xuất, gợi ý', en: 'suggestion, proposal' },
+    extra: { ipa: 'ˈfoːɐ̯ʃlaːk', ipa_source: 'wiktionary', collocations: ['einen Vorschlag machen', 'einen Vorschlag annehmen', 'auf Vorschlag von'] },
+    examples: [
+        { id: 11, sentence: 'Hast du einen Vorschlag für das Wochenende?', translations: { vi: 'Bạn có gợi ý gì cho cuối tuần không?', en: 'Do you have a suggestion for the weekend?' } },
+        { id: 12, sentence: 'Ich finde deinen Vorschlag gut.', translations: { vi: 'Mình thấy đề xuất của bạn hay.' } },
+    ],
+};
+Object.assign(API, Object.fromEntries([
+    theGia(1, VORSCHLAG), theGia(2, { ...VORSCHLAG, image_url: '/anh/bia/lt-noi-600.jpg', bookmark: { starred: true, note: null } }),
+    theGia(3, {
+        front: 'warten', word: 'warten', pos: 'verb', forms: 'er wartet · hat gewartet', meanings: { vi: 'đợi, chờ', en: 'to wait' }, stems: { er: 'wartet', prat: 'wartete', perf: 'hat gewartet' },
+        extra: { ipa: 'ˈvaʁtn̩', patterns: [{ pattern: 'warten auf + Akkusativ', question: 'Worauf? Auf wen?', meaning: 'to wait for', example: 'Ich warte auf den Bus.' }] },
+        examples: [{ id: 13, sentence: 'Warte bitte einen Moment!', translations: { vi: 'Đợi chút nhé!' } }], tip: 'warten luôn đi với auf + Akkusativ, không phải für.',
+        verb: { infinitive: 'warten', auxiliary: 'haben', is_separable: false, prefix: null, form_du: 'wartest', form_er: 'wartet', preterite: 'wartete', perfect: 'hat gewartet', conjugation: { pres: ['warte', 'wartest', 'wartet', 'warten', 'wartet', 'warten'], prat: ['wartete', 'wartetest', 'wartete', 'warteten', 'wartetet', 'warteten'], perf: ['habe gewartet', 'hast gewartet', 'hat gewartet', 'haben gewartet', 'habt gewartet', 'haben gewartet'] } },
+    }),
+    theGia(4, { collection: 'comm', front: 'Ich hätte gern zwei Brötchen und ein Stück Apfelkuchen, bitte.', word: '', pos: 'sentence', level: 'A1', register: 'formal', meanings: { vi: 'Cho tôi hai cái bánh mì nhỏ và một miếng bánh táo.' }, topic: { slug: 'y', name: 'Ở tiệm bánh' } }),
+    theGia(5, { front: 'die Aufenthaltsgenehmigung', article: 'die', word: 'Aufenthaltsgenehmigung', forms: 'die Aufenthaltsgenehmigungen', level: 'B2', meanings: { en: 'residence permit' }, explain: 'Giấy phép cho người nước ngoài ở lại một nước trong một thời gian.', examples: [{ id: 14, sentence: 'Meine Aufenthaltsgenehmigung läuft im nächsten Frühjahr ab, deshalb muss ich rechtzeitig einen Termin bei der Ausländerbehörde vereinbaren.', translations: { en: 'My residence permit expires next spring, so I have to make an appointment in time.' } }] }),
+    theGia(6, { own: true, suspended: true, front: 'die Brezel', article: 'die', word: 'Brezel', forms: 'die Brezeln', level: null, meanings: { vi: 'bánh xoắn' }, topic: null, nav: null }),
+].map((x) => [`/api/v1/the/${x.id}`, { data: x }])));
+
 // Lộ trình (đợt 27)
 const TEN_CHUONG = ['Hallo!', 'Zahlen, Zeit und Kalender', 'Meine Familie', 'Essen und Trinken', 'Mein Tag', 'Freizeit und Hobbys', 'Meine Wohnung', 'In der Stadt', 'Einkaufen und Kleidung', 'Wetter und Jahreszeiten', 'Reisen und Verkehr', 'Beim Arzt'];
 const chuongGia = (i: number, level: number, khoa = false) => ({
@@ -175,6 +202,17 @@ const thay = (duong: string, doi: Obj) => ({ [duong]: { data: { ...(API[duong] a
 
 /** Biến thể dữ liệu của một màn: cảnh trong chup.mjs đặt bt: 'tên'. */
 export const BIEN_THE: Record<string, () => Record<string, Muc>> = {
+    // Thẻ từ khi máy chấm phát âm đang bật (đợt 27f)
+    'cham': () => ({
+        ...thay('/api/v1/toi', { ai: { state: 'ready', consent_version: '2026-11', limit: 50, used: 3, reset_at: 1764262800, pron: { mode: 'azure', limit: 20, used: 2, reset_at: 1764262800, max_seconds: 15 } } }),
+        '/api/v1/ai/phat-am': {
+            data: {
+                status: 'ok', reason: null, overall: 84, accuracy: 80, fluency: 92, completeness: 100, reference: 'der Vorschlag',
+                words: [{ word: 'der', score: 95, error: 'none' }, { word: 'Vorschlag', score: 48, error: 'mispronounced', phonemes: [{ p: 'f', score: 91 }, { p: 'oːɐ̯', score: 38 }, { p: 'ʃ', score: 88 }, { p: 'l', score: 90 }, { p: 'aː', score: 72 }, { p: 'k', score: 40 }] }],
+            },
+            meta: { limit: 20, used: 3, remaining: 17, reset_at: 1764262800, mode: 'azure' },
+        },
+    }),
     // Lộ trình: người mới chưa chọn trình độ; chương đã học xong
     'nguoi-moi': () => ({ '/api/v1/khoa-hoc': { ...(API['/api/v1/khoa-hoc'] as Obj), meta: { done: {}, next: null, level: null, levels: [1, 2, 3] } } }),
     'chuong-xong': () => {

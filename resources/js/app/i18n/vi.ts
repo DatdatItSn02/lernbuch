@@ -916,6 +916,13 @@ export const vi = {
         nguonPhienAm: 'Phiên âm: Wiktionary, CC BY-SA 4.0',
         // Đợt 27
         tatNghiaCaiDat: 'Bạn đang tắt cả ba thứ tiếng của nghĩa. Bật lại ở {caiDat}.',
+        // Đợt 27f
+        them: 'Thêm lựa chọn',
+        dangTamNgung: 'Đang tạm ngưng',
+        hocLai: 'Học lại',
+        loiODau: 'Lỗi nằm ở đâu?',
+        loiCaThe: 'Từ và nghĩa',
+        xemAnhLon: 'Xem ảnh lớn',
     },
     traTu: {
         oTim: 'Tra từ tiếng Đức, Việt, Anh hoặc Trung',
@@ -1476,6 +1483,9 @@ export const vi = {
         ngheLaiBai: 'Nghe lại bài vừa ghi',
         tuDat: 'Tôi đọc được câu này',
         tuDatLoi: 'Chưa lưu được, thử lại.',
+        // Giao diện L, đợt 27f: khung ghi âm gọn ở thẻ từ
+        ban: 'Bạn',
+        mau: 'Mẫu',
     },
     phatAm: {
         nut: 'Đọc và chấm phát âm',

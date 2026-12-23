@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
-import { chupDu, dangNhap, emailHoc } from './phien';
+import { chupDu, dangNhap, emailHoc, giaGiongDoc } from './phien';
 
 // Mục tự kiểm 13 trên trình duyệt thật, hai cỡ màn hình: micro giả của Chromium (tiếng bíp, playwright.config.ts), bộ chấm
 // giả ở máy chủ (PRON_DRIVER=fake). Tài khoản 16 của mỗi cỡ màn hình dùng được AI ngay (NguoiHocThuSeeder).
@@ -25,13 +25,15 @@ async function kiem(page: Page, info: TestInfo, ten: string) {
 test('thẻ từ: ghi 2 giây rồi Dừng thì thấy điểm và từng từ; đọc câu ví dụ; Đọc lại', async ({ page }, info) => {
     const loi: string[] = [];
     page.on('pageerror', (e) => loi.push(String(e)));
+    // Đợt 27f: nút micro chỉ có khi máy có bài mẫu để nghe (máy CI không có giọng tiếng Đức)
+    await giaGiongDoc(page);
     await dangNhap(page, emailHoc(info.project.name, 16));
 
     await page.goto('/app/chu-de/banh-mi-tu-vung');
     await page.getByRole('link', { name: 'das Brötchen', exact: true }).click();
     await expect(page.locator('h1')).toHaveText('das Brötchen');
 
-    // Từ của thẻ
+    // Từ của thẻ: bấm micro là ghi luôn
     await page.getByRole('button', { name: 'Đọc và chấm phát âm' }).click();
     await expect(page.getByRole('button', { name: 'Dừng' })).toBeVisible();
     await expect(page.getByText(/Đang ghi 2\/\d+ giây/)).toBeVisible({ timeout: 5000 });

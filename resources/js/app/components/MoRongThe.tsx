@@ -1,4 +1,5 @@
-import { AudioButton } from './AudioButton';
+import { Volume2 } from 'lucide-react';
+import { useNghe } from '../lib/useNghe';
 import { ngonNgu, t } from '../i18n';
 
 /**
@@ -41,12 +42,12 @@ export function PhienAm({ ipa, nho = false, className = '' }: { ipa: string | nu
     );
 }
 
-/** Dòng ghi công dưới IPA khi phiên âm lấy từ Wiktionary (CC BY-SA 4.0), dẫn tới trang nguồn. */
-export function NguonPhienAm({ m }: { m: MoRong }) {
+/** Dòng ghi công khi phiên âm lấy từ Wiktionary (CC BY-SA 4.0), dẫn tới trang nguồn; đợt 27f: nằm cuối tab Nghĩa. */
+export function NguonPhienAm({ m, className = '' }: { m: MoRong; className?: string }) {
     if (!m.ipaWiktionary) return null;
     const tieng = ngonNgu() === 'vi' ? 'vi' : 'en';
     return (
-        <p className="text-label text-ink-2">
+        <p className={`text-label text-ink-2 ${className}`}>
             <a href={`/${tieng}/quellen`} className="underline underline-offset-2 hover:text-ink">
                 {t('theTu.nguonPhienAm')}
             </a>
@@ -54,16 +55,18 @@ export function NguonPhienAm({ m }: { m: MoRong }) {
     );
 }
 
-/** Khối "Cụm từ thường gặp" và "Đi với giới từ" ở tab Nghĩa của Thẻ từ. */
+const TEN_PHAN = 'mt-4 mb-1.5 text-label font-bold text-ink-2';
+
+/** Khối "Cụm từ thường gặp" (nhãn) và "Đi với giới từ" (ô, câu mẫu có nút nghe) ở tab Nghĩa của Thẻ từ. */
 export function KhoiMoRong({ m }: { m: MoRong }) {
     return (
         <>
             {m.cumTu.length > 0 && (
-                <section className="mt-6" data-cum-tu>
-                    <h2 className="text-label font-semibold text-ink-2">{t('theTu.cumTu')}</h2>
-                    <ul className="mt-2 space-y-1">
+                <section data-cum-tu>
+                    <h2 className={TEN_PHAN}>{t('theTu.cumTu')}</h2>
+                    <ul className="flex flex-wrap gap-1.5">
                         {m.cumTu.map((c) => (
-                            <li key={c} lang="de" className="break-words">
+                            <li key={c} lang="de" className="max-w-full rounded-[8px] bg-sunken px-2.5 py-1.5 text-label leading-snug font-semibold break-words">
                                 {c}
                             </li>
                         ))}
@@ -71,37 +74,56 @@ export function KhoiMoRong({ m }: { m: MoRong }) {
                 </section>
             )}
             {m.mau.length > 0 && (
-                <section className="mt-6" data-mau-gioi-tu>
-                    <h2 className="text-label font-semibold text-ink-2">{t('theTu.mauGioiTu')}</h2>
-                    <ul className="mt-2 divide-y divide-line">
+                <section data-mau-gioi-tu>
+                    <h2 className={TEN_PHAN}>{t('theTu.mauGioiTu')}</h2>
+                    <ul className="space-y-1.5">
                         {m.mau.map((x) => (
-                            <li key={x.pattern} className="py-3">
-                                <p lang="de" className="font-bold break-words">
-                                    {x.pattern}
-                                </p>
-                                {x.question && (
-                                    <p lang="de" className="text-ink-2 break-words">
-                                        {x.question}
-                                    </p>
-                                )}
-                                {x.meaning && (
-                                    <p lang="en" className="text-ink-2 break-words">
-                                        {x.meaning}
-                                    </p>
-                                )}
-                                {x.example && (
-                                    <div className="mt-1 flex items-start gap-3">
-                                        <AudioButton text={x.example} label={t('nghe.viDu')} iconOnly />
-                                        <p lang="de" className="min-w-0 flex-1 pt-2 break-words">
-                                            {x.example}
-                                        </p>
-                                    </div>
-                                )}
-                            </li>
+                            <MotMau key={x.pattern} x={x} />
                         ))}
                     </ul>
                 </section>
             )}
         </>
+    );
+}
+
+/** Một mẫu giới từ: "warten auf + Akkusativ", câu hỏi, nghĩa, câu mẫu kèm nút nghe. */
+function MotMau({ x }: { x: MauGioiTu }) {
+    const { dang, phat, loi } = useNghe();
+    return (
+        <li className="flex items-center gap-0.5 rounded-md bg-sunken py-2 pr-1 pl-3.5">
+            <div className="min-w-0 flex-1">
+                <p lang="de" className="font-bold break-words">
+                    {x.pattern}
+                    {x.question && <span className="font-normal text-ink-2"> · {x.question}</span>}
+                </p>
+                {x.meaning && (
+                    <p lang="en" className="text-label text-ink-2 break-words">
+                        {x.meaning}
+                    </p>
+                )}
+                {x.example && (
+                    <p lang="de" className="mt-1 break-words">
+                        {x.example}
+                    </p>
+                )}
+                {loi && (
+                    <p role="status" className="mt-1 text-label text-danger-ink">
+                        {loi}
+                    </p>
+                )}
+            </div>
+            {x.example && (
+                <button
+                    type="button"
+                    onClick={() => void phat(x.example ?? '')}
+                    aria-busy={dang !== null}
+                    aria-label={t('nghe.viDu')}
+                    className="grid size-11 shrink-0 place-items-center rounded-md text-ink-2 transition-colors duration-200 hover:bg-sheet hover:text-ink"
+                >
+                    <Volume2 size={20} aria-hidden="true" className={dang !== null ? 'animate-pulse text-ink' : ''} />
+                </button>
+            )}
+        </li>
     );
 }

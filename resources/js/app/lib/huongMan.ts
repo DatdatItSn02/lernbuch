@@ -8,10 +8,12 @@ const doSau = (duong: string) => duong.split('/').filter(Boolean).length;
 
 /**
  * Màn mới vào từ phía nào: quay lại thì từ trái; đổi mục chính (viTri: thứ tự ở thanh dưới, -1 là không thuộc mục nào) thì từ
- * phía của mục đó; vào sâu hơn thì từ phải, ra ngoài thì từ trái; cùng cấp thì mờ dần.
+ * phía của mục đó; vào sâu hơn thì từ phải, ra ngoài thì từ trái; cùng cấp thì mờ dần. vao: link đã nói rõ phía (thẻ trước, thẻ sau
+ * trong một chủ đề, đợt 27f); lùi bằng nút của máy thì không tính.
  */
-export function lopVao(tu: string, den: string, quayLai: boolean, viTri: (duong: string) => number): LopVao {
+export function lopVao(tu: string, den: string, quayLai: boolean, viTri: (duong: string) => number, vao?: 'phai' | 'trai'): LopVao {
     if (tu === den) return '';
+    if (vao && !quayLai) return vao === 'phai' ? 'lb-vao-phai' : 'lb-vao-trai';
     if (DUNG_YEN.test(den)) return 'lb-vao-mo';
     if (quayLai) return 'lb-vao-trai';
     const a = viTri(tu);

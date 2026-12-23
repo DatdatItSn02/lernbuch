@@ -6,6 +6,7 @@ import { Sheet } from '../components/Shell';
 import { AnhNho } from '../components/AnhTu';
 import { HinhSao } from '../components/HinhSao';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
+import { LinkThe } from '../components/LinkThe';
 import { api } from '../lib/api';
 import { nghiaChinh } from '../lib/luyen';
 import { truyVan, type DemSoTay, type PhanTrang, type SoTay as SoTayApi, type TheSoTay } from '../lib/noiDung';
@@ -174,9 +175,9 @@ export function SoTay() {
                         {ds.map((the) => (
                             <li key={the.id} className="flex items-start gap-3 px-5 py-3 md:px-8">
                                 <div className="min-w-0 flex-1">
-                                    <Link to={`/tu/${the.id}`} className="font-bold break-words underline-offset-2 hover:underline">
+                                    <LinkThe id={the.id} className="font-bold break-words underline-offset-2 hover:underline">
                                         <TuDuc the={the} />
-                                    </Link>
+                                    </LinkThe>
                                     <span className="ml-2 text-label text-ink-2">
                                         <DongDang the={the} />
                                     </span>

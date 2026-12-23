@@ -108,13 +108,34 @@ describe('chấm bằng Azure', () => {
         expect(screen.getByText('(bỏ sót)')).toBeTruthy();
         expect(screen.getByText('(đọc thừa)')).toBeTruthy();
         expect(screen.getByText('Còn 17 lượt chấm phát âm hôm nay.')).toBeTruthy();
-        expect(screen.getByRole('button', { name: 'Nghe' })).toBeTruthy();
+        // Đợt 27f: nghe bản mình và bài mẫu bằng hai nút ngắn cạnh nhau
+        expect((await screen.findByRole('button', { name: 'Bạn: Nghe lại bài vừa ghi' })).textContent).toBe('Bạn');
+        expect(screen.getByRole('button', { name: 'Mẫu' })).toBeTruthy();
 
         const am = screen.getByRole('button', { name: 'Điểm từng âm của “möchte”' });
         expect(am.getAttribute('aria-expanded')).toBe('false');
         fireEvent.click(am);
         expect(am.getAttribute('aria-expanded')).toBe('true');
         expect(screen.getByText('ø 20')).toBeTruthy();
+    });
+
+    it('đợt 27f: mỗi lúc mở điểm từng âm của một từ; bấm lại thì đóng; âm yếu có màu', async () => {
+        const kq = { ...KQ, words: [{ word: 'Ich', score: 95, error: 'none' as const, phonemes: [{ p: 'ɪ', score: 97 }] }, KQ.words[1]] };
+        mo(san(), { 'POST /api/v1/ai/phat-am': () => ({ json: { data: kq, meta: META } }) });
+        fireEvent.click(await nut());
+        await waitFor(() => expect(batDauGhi).toHaveBeenCalled());
+        await act(async () => void fireEvent.click(screen.getByRole('button', { name: 'Dừng' })));
+        const ich = await screen.findByRole('button', { name: 'Điểm từng âm của “Ich”' });
+        const moechte = screen.getByRole('button', { name: 'Điểm từng âm của “möchte”' });
+        fireEvent.click(ich);
+        expect(screen.getByText('ɪ 97').className).not.toContain('danger');
+        fireEvent.click(moechte);
+        expect(ich.getAttribute('aria-expanded')).toBe('false');
+        expect(screen.queryByText('ɪ 97')).toBeNull();
+        expect(screen.getByText('ø 20').className).toContain('danger');
+        expect(screen.getByText('m 90').className).not.toContain('danger');
+        fireEvent.click(moechte);
+        expect(screen.queryByText('ø 20')).toBeNull();
     });
 
     it('câu ví dụ gửi example_id; tự dừng khi đủ giây thì gửi ngay; Đọc lại bắt đầu lượt mới', async () => {

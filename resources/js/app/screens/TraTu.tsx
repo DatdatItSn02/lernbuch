@@ -1,6 +1,6 @@
 import { History, Search, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { useSearchParams } from 'react-router';
 import { DongDang, tenSacThai, TuDuc } from '../components/Article';
 import { Choice } from '../components/Choice';
 import { LevelIcon } from '../components/LevelIcon';
@@ -10,6 +10,7 @@ import { Sheet } from '../components/Shell';
 import { AnhNho } from '../components/AnhTu';
 import { HinhSao } from '../components/HinhSao';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
+import { LinkThe } from '../components/LinkThe';
 import { coTabAi, GIOI_HAN } from '../lib/ai';
 import { api } from '../lib/api';
 import { docTienDo, TEN_TIEN_DO, TIEN_DO, tenLoaiTu, type KetQuaTra, type MucLichSu, type SoTay, type TienDo } from '../lib/noiDung';
@@ -212,9 +213,9 @@ function KetQua({ the, onMo, onSao }: { the: KetQuaTra; onMo: () => void; onSao:
     return (
         <li className="flex items-start gap-3 px-5 py-3 md:px-8">
             <div className="min-w-0 flex-1">
-                <Link to={`/tu/${the.id}`} onClick={onMo} className="text-title font-bold break-words underline-offset-2 hover:underline">
+                <LinkThe id={the.id} onClick={onMo} className="text-title font-bold break-words underline-offset-2 hover:underline">
                     <TuDuc the={the} />
-                </Link>
+                </LinkThe>
                 <span className="block text-label text-ink-2">
                     {the.box ? <LevelIcon level={the.box} size={16} className="mr-1 inline-block align-[-2px] text-tim" /> : null}
                     {[tenLoaiTu(the.pos), the.level].filter(Boolean).join(' · ')}
@@ -280,7 +281,7 @@ function LichSuTra({ lichSu, onChon }: { lichSu: KetQuaApi<{ data: MucLichSu[] }
                     {ds.map((m) => (
                         <li key={m.id} className="flex items-center gap-2 py-1">
                             {m.card ? (
-                                <Link to={`/tu/${m.card.id}`} className="min-h-11 min-w-0 flex-1 py-2.5 font-semibold underline-offset-2 hover:underline">
+                                <LinkThe id={m.card.id} className="min-h-11 min-w-0 flex-1 py-2.5 font-semibold underline-offset-2 hover:underline">
                                     <span lang="de">{m.card.front}</span>
                                     {m.term.toLowerCase() !== m.card.front.toLowerCase() && (
                                         <>
@@ -288,7 +289,7 @@ function LichSuTra({ lichSu, onChon }: { lichSu: KetQuaApi<{ data: MucLichSu[] }
                                             <span className="font-normal text-ink-2">{`· ${m.term}`}</span>
                                         </>
                                     )}
-                                </Link>
+                                </LinkThe>
                             ) : (
                                 <button type="button" onClick={() => onChon(m.term)} className="min-h-11 min-w-0 flex-1 py-2.5 text-left font-semibold underline-offset-2 hover:underline">
                                     {m.term}

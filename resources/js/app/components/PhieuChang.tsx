@@ -3,6 +3,7 @@ import { useEffect, useId, useRef, type KeyboardEvent } from 'react';
 import { Link } from 'react-router';
 import { TuDuc } from './Article';
 import { LoiTai } from './TaiNoiDung';
+import { LinkThe } from './LinkThe';
 import { anhChang, CHANG, moTaChang, tenChang } from '../lib/chang';
 import { nghiaChinh } from '../lib/luyen';
 import type { TheTomTat } from '../lib/noiDung';
@@ -95,9 +96,9 @@ export function PhieuChang({ muc, onDong }: { muc: number; onDong: () => void })
                                     <ul className="mt-3 divide-y divide-line">
                                         {d.cards.map((x) => (
                                             <li key={x.id} className="flex min-h-11 items-baseline justify-between gap-3 py-2">
-                                                <Link to={`/tu/${x.id}`} className="font-semibold text-ink hover:underline">
+                                                <LinkThe id={x.id} className="font-semibold text-ink hover:underline">
                                                     <TuDuc the={x} />
-                                                </Link>
+                                                </LinkThe>
                                                 <span className="min-w-0 truncate text-right text-label text-ink-2">{nghiaChinh(x, settings.langs)}</span>
                                             </li>
                                         ))}

@@ -47,7 +47,10 @@ test('báo lỗi một thẻ, nhân viên Nhận rồi Đã sửa', async ({ pag
     await page.getByRole('link', { name: 'das Brötchen', exact: true }).click();
     await expect(page.locator('h1')).toHaveText('das Brötchen');
 
-    await page.getByRole('button', { name: 'Báo lỗi', exact: true }).first().click();
+    // Đợt 27f: Báo lỗi nằm trong phiếu của nút ba chấm
+    await page.getByRole('button', { name: 'Thêm lựa chọn' }).click();
+    await page.getByRole('button', { name: 'Báo lỗi', exact: true }).click();
+    await expect(page.getByRole('dialog', { name: 'Báo lỗi' })).toBeVisible();
     await page.getByRole('radio', { name: 'Lỗi chính tả' }).check();
     await page.getByLabel('Mô tả thêm').fill(`Thử báo lỗi (${info.project.name})`);
     await kiem(page, info, 'bao-loi-form');

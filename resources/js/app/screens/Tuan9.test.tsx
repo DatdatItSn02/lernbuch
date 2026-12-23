@@ -104,8 +104,9 @@ describe('Ghi sau khi mất mạng (mục 13)', () => {
         await waitFor(() => expect(hang().map((v) => v.duong)).toEqual(['/the/1/so-tay']));
         expect(sao.getAttribute('aria-pressed')).toBe('true');
 
-        fireEvent.click(await screen.findByRole('button', { name: 'Tạm ngưng thẻ này' }));
-        expect((await screen.findByRole('button', { name: 'Học lại thẻ này' })).getAttribute('aria-pressed')).toBe('true');
+        fireEvent.click(await screen.findByRole('button', { name: 'Thêm lựa chọn' }));
+        fireEvent.click(screen.getByRole('button', { name: /^Tạm ngưng thẻ này/ }));
+        expect(await screen.findByText('Đang tạm ngưng')).toBeTruthy();
         expect(hang().map((v) => v.than)).toEqual([{ starred: true }, { suspended: true }]);
         expect(screen.queryByRole('alert')).toBeNull();
     });

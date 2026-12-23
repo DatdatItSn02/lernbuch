@@ -1,5 +1,4 @@
-import { ChevronDown, ChevronUp, Layers } from 'lucide-react';
-import { useId, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router';
 import { LoiApi } from '../lib/api';
 import { apiBo, type DanhSachBo } from '../lib/boThe';
@@ -8,40 +7,12 @@ import { useApi } from '../lib/useApi';
 import { FormTaoBo } from '../screens/BoThe';
 import { DangTai, LoiTai } from './TaiNoiDung';
 import { t } from '../i18n';
-import { useTaiKhoan } from '../state/taiKhoan';
 
 /**
- * Thêm vào bộ (G5 tuần 1), trên trang thẻ: mở ra ngay trong trang, mỗi bộ một ô tích (tích là thêm, bỏ tích là bỏ),
- * tạo bộ mới rồi thêm luôn. Không hiện với khách xem thử và với thẻ tự viết (thẻ đó sống trong bộ của nó).
+ * Các bộ thẻ của người học, mỗi bộ một ô tích (tích là thêm thẻ này vào, bỏ tích là bỏ ra), tạo bộ mới rồi thêm luôn (G5 tuần 1).
+ * Đợt 27f: nằm trong phiếu "Thêm lựa chọn" của thẻ từ.
  */
-export function ThemVaoBo({ theId, own }: { theId: number; own: boolean }) {
-    const { toi } = useTaiKhoan();
-    const [mo, setMo] = useState(false);
-    const vung = useId();
-    if (!toi || toi.guest || own) return null;
-    return (
-        <div className="mt-3">
-            <button
-                type="button"
-                aria-expanded={mo}
-                aria-controls={vung}
-                onClick={() => setMo((m) => !m)}
-                className="inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong px-3 text-label font-semibold transition-colors duration-200 hover:bg-sunken"
-            >
-                <Layers size={18} aria-hidden="true" />
-                {t('boThe.themVaoBo')}
-                {mo ? <ChevronUp size={16} aria-hidden="true" /> : <ChevronDown size={16} aria-hidden="true" />}
-            </button>
-            {mo && (
-                <div id={vung} className="mt-2 rounded-md border border-line p-3">
-                    <CacBo theId={theId} />
-                </div>
-            )}
-        </div>
-    );
-}
-
-function CacBo({ theId }: { theId: number }) {
+export function CacBo({ theId }: { theId: number }) {
     const { duLieu, loi, taiLai, sua } = useApi<DanhSachBo>(`/bo-cua-toi?the=${theId}`);
     const coMang = useCoMang();
     const [bao, setBao] = useState<string | null>(null);

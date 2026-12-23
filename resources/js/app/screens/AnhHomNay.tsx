@@ -2,6 +2,7 @@ import { ChevronLeft } from 'lucide-react';
 import { Link } from 'react-router';
 import { AnhCuaNgay, NutNghe, NutSao } from '../components/AnhNgay';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
+import { LinkThe } from '../components/LinkThe';
 import { duongHocCacTu, tuCoThe, useAnhHomNay } from '../lib/anhNgay';
 import { useTitle } from '../lib/useTitle';
 import { t } from '../i18n';
@@ -47,9 +48,9 @@ export function AnhHomNay() {
                                 </span>
                                 <span className="min-w-0 flex-1">
                                     {w.card ? (
-                                        <Link to={`/tu/${w.card.id}`} className="font-semibold text-ink hover:underline" lang="de">
+                                        <LinkThe id={w.card.id} className="font-semibold text-ink hover:underline" lang="de">
                                             {w.front}
-                                        </Link>
+                                        </LinkThe>
                                     ) : (
                                         <span className="font-semibold" lang="de">
                                             {w.front}

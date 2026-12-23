@@ -84,8 +84,13 @@ test('Học tiếp vào trình học, đi từng bước tới Xong bài; bướ
     await kiem(page, info, 'ngu-phap');
     await page.getByRole('button', { name: 'Trang kế' }).click();
     await expect(h1(page)).toContainText('Das Verb');
-    while (await page.getByRole('button', { name: 'Trang kế' }).isVisible()) await page.getByRole('button', { name: 'Trang kế' }).click();
-    await page.getByRole('button', { name: 'Tiếp: Bài tập' }).click();
+    // Trang nằm trên địa chỉ nên đổi trễ một nhịp sau khi bấm: nút "Trang kế" có thể vừa biến mất, bấm có hạn giờ rồi xem lại
+    const sangBaiTap = page.getByRole('button', { name: 'Tiếp: Bài tập' });
+    await expect(async () => {
+        if (!(await sangBaiTap.isVisible())) await page.getByRole('button', { name: 'Trang kế' }).click({ timeout: 1000 });
+        expect(await sangBaiTap.isVisible()).toBe(true);
+    }).toPass({ timeout: 30_000 });
+    await sangBaiTap.click();
 
     // Bài tập: bỏ qua (khoá mềm), các bước còn lại bấm Tiếp tới Xong bài
     await expect(page.getByRole('link', { name: /^Làm bài/ })).toBeVisible();

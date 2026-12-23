@@ -169,7 +169,8 @@ describe('Sổ tay: Câu sai và Tạm ngưng', () => {
 });
 
 describe('Tạm ngưng trên thẻ và trong phiên', () => {
-    it('trang thẻ: nút bật tắt, có mô tả khi đang ngưng; lỗi thì báo', async () => {
+    // Đợt 27f: nằm trong phiếu của nút ba chấm; đang ngưng thì thẻ có dòng "Đang tạm ngưng" kèm nút Học lại
+    it('trang thẻ: tạm ngưng rồi học lại, có mô tả; lỗi thì báo', async () => {
         let lan = 0;
         giaNoiDung({
             ...toi(),
@@ -177,14 +178,16 @@ describe('Tạm ngưng trên thẻ và trong phiên', () => {
             'PUT /api/v1/the/1/tam-ngung': (b) => (++lan === 3 ? { status: 500, json: {} } : { json: { data: b } }),
         });
         renderAppCoTaiKhoan('/tu/1');
-        const nut = await screen.findByRole('button', { name: 'Tạm ngưng thẻ này' });
-        expect(nut.getAttribute('aria-pressed')).toBe('false');
+        const moPhieu = async () => fireEvent.click(await screen.findByRole('button', { name: 'Thêm lựa chọn' }));
+        await moPhieu();
+        const nut = screen.getByRole('button', { name: /^Tạm ngưng thẻ này/ });
+        expect(nut.textContent).toContain('không vào phiên học');
         fireEvent.click(nut);
-        const lai = await screen.findByRole('button', { name: 'Học lại thẻ này' });
-        expect(lai.getAttribute('aria-pressed')).toBe('true');
-        expect(screen.getByText(/không vào phiên học/)).toBeTruthy();
-        fireEvent.click(lai);
-        fireEvent.click(await screen.findByRole('button', { name: 'Tạm ngưng thẻ này' }));
+        await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+        fireEvent.click(await screen.findByRole('button', { name: 'Học lại' }));
+        await waitFor(() => expect(screen.queryByText('Đang tạm ngưng')).toBeNull());
+        await moPhieu();
+        fireEvent.click(screen.getByRole('button', { name: /^Tạm ngưng thẻ này/ }));
         expect(await screen.findByRole('alert')).toBeTruthy();
     });
 
@@ -192,7 +195,7 @@ describe('Tạm ngưng trên thẻ và trong phiên', () => {
         giaNoiDung({ ...toi({ guest: true }), ...tuyenThe(1) });
         renderAppCoTaiKhoan('/tu/1');
         await screen.findByRole('heading', { level: 1 });
-        expect(screen.queryByRole('button', { name: /Tạm ngưng thẻ này/ })).toBeNull();
+        expect(screen.queryByRole('button', { name: 'Thêm lựa chọn' })).toBeNull();
     });
 
     const moPhien = (ngung: Tuyen): LanGoi[] => {

@@ -51,7 +51,8 @@ test('tra từ và thẻ từ mở rộng: gợi ý, dạng động từ, sắc 
     const cau = ketQua.getByRole('listitem').first();
     await expect(cau).toContainText('Trang trọng');
     await cau.getByRole('link').click();
-    await expect(page.getByText('Sắc thái: Trang trọng')).toBeVisible();
+    // Đợt 27f: sắc thái là một nhãn ở đầu thẻ, cạnh cấp và loại từ
+    await expect(dau.getByText('Trang trọng', { exact: true })).toBeVisible();
 
     // (d) Lọc theo tiến độ ở Tra từ
     await page.goto('/app/tra-tu?q=bro');

@@ -16,7 +16,8 @@ export class FakeUtterance {
 
 export function fakeSpeech(dsGiong: { lang: string; name: string; localService?: boolean }[] = [{ lang: 'de-DE', name: 'Anna' }]) {
     // Giọng thật có localService: true là giọng cài trên máy, false là giọng qua mạng (vd giọng Google của Chrome)
-    const voices = dsGiong.map((v) => ({ localService: true, ...v }));
+    let voices = dsGiong.map((v) => ({ localService: true, ...v }));
+    const nghe = new Set<() => void>();
     const spoken: FakeUtterance[] = [];
     let current: FakeUtterance | null = null;
     const end = (fn: (u: FakeUtterance) => void) => {
@@ -30,7 +31,13 @@ export function fakeSpeech(dsGiong: { lang: string; name: string; localService?:
             return current !== null;
         },
         getVoices: () => voices,
-        addEventListener: () => {},
+        addEventListener: (ten: string, f: () => void) => void (ten === 'voiceschanged' && nghe.add(f)),
+        removeEventListener: (_ten: string, f: () => void) => void nghe.delete(f),
+        /** Trình duyệt nạp xong (hay đổi) danh sách giọng: Chrome báo trễ một nhịp sau khi mở trang. */
+        doiGiong: (ds: { lang: string; name: string; localService?: boolean }[]) => {
+            voices = ds.map((v) => ({ localService: true, ...v }));
+            nghe.forEach((f) => f());
+        },
         speak: (u: FakeUtterance) => {
             spoken.push(u);
             current = u;

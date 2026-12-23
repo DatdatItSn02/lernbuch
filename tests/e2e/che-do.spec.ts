@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { dangNhap, emailHoc } from './phien';
+import { dangNhap, emailHoc, giaGiongDoc } from './phien';
 
 // 7 chế độ học trên trình duyệt thật với nội dung mẫu (NoiDungThuSeeder), cỡ máy tính và điện thoại, đủ phím (mục 13 phần tự kiểm G1):
 // - Flashcard: Space lật, 1–4 chấm, P, S, E nghe, ← → xem lại thẻ đã chấm, Esc thoát.
@@ -34,41 +34,6 @@ function ghiLoi(page: Page) {
         if (m.type() === 'error') errors.push(m.text());
     });
     return errors;
-}
-
-/** Giọng đọc giả: có một giọng de-DE; câu nào được đọc thì ghi chữ và tốc độ vào window.__daDoc, rồi báo đọc xong ngay. */
-async function giaGiongDoc(page: Page) {
-    await page.addInitScript(() => {
-        const daDoc: { text: string; rate: number }[] = [];
-        type Cau = { text: string; lang: string; voice: unknown; rate: number; onend: (() => void) | null; onerror: (() => void) | null };
-        // Hàm dựng thường, không dùng class: hàm này được chép nguyên văn vào trang nên không được cần hàm phụ nào bên ngoài
-        function CauDoc(this: Cau, text: string) {
-            this.text = text;
-            this.lang = '';
-            this.voice = null;
-            this.rate = 1;
-            this.onend = null;
-            this.onerror = null;
-        }
-        const giong = [{ lang: 'de-DE', name: 'Giọng thử', voiceURI: 'giong-thu', default: true, localService: true }];
-        Object.defineProperty(window, 'SpeechSynthesisUtterance', { value: CauDoc, configurable: true, writable: true });
-        Object.defineProperty(window, 'speechSynthesis', {
-            configurable: true,
-            value: {
-                getVoices: () => giong,
-                speak: (u: Cau) => {
-                    daDoc.push({ text: u.text, rate: u.rate });
-                    setTimeout(() => {
-                        if (u.onend) u.onend();
-                    }, 0);
-                },
-                cancel: () => {},
-                addEventListener: () => {},
-                removeEventListener: () => {},
-            },
-        });
-        Object.defineProperty(window, '__daDoc', { value: daDoc });
-    });
 }
 
 const daDoc = (page: Page) => page.evaluate(() => (window as unknown as { __daDoc: { text: string; rate: number }[] }).__daDoc.slice());

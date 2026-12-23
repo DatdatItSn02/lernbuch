@@ -140,23 +140,23 @@ describe('Trang chủ đề: lọc theo tiến độ', () => {
 });
 
 describe('Sắc thái ở trang thẻ và thẻ học', () => {
-    it('trang thẻ: theo tiếng giao diện; chữ máy chủ chưa nhận ra thì hiện nguyên', async () => {
+    it('trang thẻ: một nhãn ở đầu thẻ, theo tiếng giao diện; chữ máy chủ chưa nhận ra thì hiện nguyên', async () => {
         giaNoiDung(tuyenThe(7, { register: 'formal', extra: { register: 'Trang trọng' } }));
         const { unmount } = renderApp('/tu/7');
-        expect(await screen.findByText('Sắc thái: Trang trọng')).toBeTruthy();
+        expect((await screen.findByText('Trang trọng')).closest('header')).toBeTruthy();
         unmount();
 
         themBanDich('en', en);
         datNgonNgu('en');
         giaNoiDung(tuyenThe(7, { register: 'formal', extra: { register: 'Trang trọng' } }));
         const lan2 = renderApp('/tu/7');
-        expect(await screen.findByText('Register: Formal')).toBeTruthy();
+        expect(await screen.findByText('Formal')).toBeTruthy();
         lan2.unmount();
         datNgonNgu('vi');
 
         giaNoiDung(tuyenThe(7, { extra: { register: 'Khẩu ngữ' } }));
         renderApp('/tu/7');
-        expect(await screen.findByText('Sắc thái: Khẩu ngữ')).toBeTruthy();
+        expect(await screen.findByText('Khẩu ngữ')).toBeTruthy();
     });
 
     it('thẻ học: sắc thái ở dòng trên mặt trước', async () => {

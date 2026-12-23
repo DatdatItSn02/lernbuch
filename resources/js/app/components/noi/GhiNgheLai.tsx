@@ -1,33 +1,12 @@
 // Giao diện L, đợt 18e (docs/viec-giao-dien-l-dot-18.md mục 7, 2b.5): ghi âm bằng micro rồi nghe lại, cạnh bài mẫu đọc bằng giọng
 // của máy. Bản ghi chỉ ở trong bộ nhớ trình duyệt: không gửi đi, không lưu; gỡ màn thì tắt micro và thu hồi địa chỉ blob.
 import { Mic, Pause, Play, Square } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { nghe as ngheChu, dungPhat } from '../../lib/amThanh';
-import { useGiongMay } from '../../lib/docDong';
-import { batDauGhi, coMicro, LoiGhiAm, type LoiMicro, type PhienGhi } from '../../lib/ghiAm';
-import { t, type Khoa } from '../../i18n';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { coMicro } from '../../lib/ghiAm';
+import { t } from '../../i18n';
+import { CHU_MICRO, dongHo, gomSong, SO_COT, useGhiNghe, type BaiMau } from './useGhiNghe';
 
-export const SO_COT = 44;
-const CHU_MICRO: Record<LoiMicro, Khoa> = { 'tu-choi': 'phatAm.tuChoiMicro', 'khong-co': 'phatAm.khongCoMicro', loi: 'phatAm.loiGhi' };
-const dongHo = (giay: number) => `${Math.floor(giay / 60)}:${String(Math.floor(giay) % 60).padStart(2, '0')}`;
-
-type TrangThai = { o: 'san' } | { o: 'xin' } | { o: 'ghi'; giay: number } | { o: 'xong'; url: string; giay: number } | { o: 'loi'; loai: LoiMicro };
-
-/** Gom dãy mức âm về đúng SO_COT cột (lấy mức cao nhất của mỗi khoảng). */
-export function gomSong(muc: number[], cot = SO_COT): number[] {
-    if (muc.length === 0) return Array<number>(cot).fill(0);
-    return Array.from({ length: cot }, (_, i) => {
-        const a = Math.floor((i * muc.length) / cot);
-        return Math.max(...muc.slice(a, Math.max(a + 1, Math.floor(((i + 1) * muc.length) / cot))));
-    });
-}
-
-/** Chia bài mẫu thành câu: giọng của máy đọc từng câu (đoạn dài bị một số trình duyệt cắt giữa chừng). */
-export const tachCau = (chu: string) =>
-    chu
-        .split(/(?<=[.!?…])\s+|\n+/)
-        .map((x) => x.trim())
-        .filter(Boolean);
+export { gomSong, SO_COT, tachCau } from './useGhiNghe';
 
 function DaiSong({ muc, phan }: { muc: number[]; /** Phần đã nghe (0 đến 1); không có thì mọi cột cùng màu. */ phan?: number }) {
     return (
@@ -62,102 +41,8 @@ function DongNghe({ ten, nhan, dang, onBam, children }: { ten: string; nhan: str
     );
 }
 
-export function GhiNgheLai({ toiDaGiay, mau = null, onGhiXong }: { toiDaGiay: number; /** Bài mẫu; null: chưa cho xem hay không có. url: file âm thanh có sẵn. */ mau?: { chu: string; url?: string | null } | null; onGhiXong?: () => void }) {
-    const [tt, setTt] = useState<TrangThai>({ o: 'san' });
-    const [muc, setMuc] = useState<number[]>([]);
-    const [ngheMinh, setNgheMinh] = useState(false);
-    const [phan, setPhan] = useState(0);
-    const [ngheFile, setNgheFile] = useState(false);
-    const phien = useRef<PhienGhi | null>(null);
-    const luot = useRef(0);
-    const giay = useRef(0);
-    const url = useRef<string | null>(null);
-    const audio = useRef<HTMLAudioElement>(null);
-    const nutChinh = useRef<HTMLButtonElement>(null);
-    const mauChu = mau?.chu ?? '';
-    const cauMau = useMemo(() => tachCau(mauChu).map((text) => ({ text })), [mauChu]);
-    const may = useGiongMay(cauMau);
-
-    const boUrl = () => {
-        if (url.current) URL.revokeObjectURL(url.current);
-        url.current = null;
-    };
-    useEffect(
-        () => () => {
-            luot.current++;
-            phien.current?.huy();
-            phien.current = null;
-            boUrl();
-            dungPhat();
-        },
-        [],
-    );
-
-    const imHet = () => {
-        audio.current?.pause();
-        may.dung();
-        dungPhat();
-        setNgheFile(false);
-    };
-
-    const xong = async (ma: number) => {
-        const p = phien.current;
-        if (!p || ma !== luot.current) return;
-        phien.current = null;
-        try {
-            const blob = await p.dung();
-            if (ma !== luot.current) return;
-            boUrl();
-            url.current = URL.createObjectURL(blob);
-            setPhan(0);
-            setTt({ o: 'xong', url: url.current, giay: Math.max(1, giay.current) });
-            onGhiXong?.();
-        } catch {
-            if (ma === luot.current) setTt({ o: 'loi', loai: 'loi' });
-        }
-    };
-
-    const ghi = async () => {
-        imHet();
-        const ma = ++luot.current;
-        giay.current = 0;
-        setMuc([]);
-        setTt({ o: 'xin' });
-        try {
-            const p = await batDauGhi({
-                toiDaGiay,
-                onGiay: (g) => {
-                    giay.current = g;
-                    if (ma === luot.current) setTt((cu) => (cu.o === 'ghi' ? { o: 'ghi', giay: g } : cu));
-                },
-                onTuDung: () => void xong(ma),
-                onMuc: (m) => {
-                    if (ma === luot.current) setMuc((cu) => [...cu, m]);
-                },
-            });
-            if (ma !== luot.current) return p.huy();
-            phien.current = p;
-            setTt({ o: 'ghi', giay: 0 });
-        } catch (e) {
-            if (ma === luot.current) setTt({ o: 'loi', loai: e instanceof LoiGhiAm ? e.loai : 'loi' });
-        }
-    };
-
-    const bamMinh = () => {
-        const a = audio.current;
-        if (!a) return;
-        if (ngheMinh) return a.pause();
-        imHet();
-        void a.play().catch(() => setNgheMinh(false));
-    };
-    const bamMau = async () => {
-        if (may.dangPhat || ngheFile) return imHet();
-        imHet();
-        if (!mau?.url) return may.phatTu(0);
-        setNgheFile(true);
-        await ngheChu(mau.chu, { url: mau.url });
-        setNgheFile(false);
-    };
+export function GhiNgheLai({ toiDaGiay, mau = null, onGhiXong }: { toiDaGiay: number; mau?: BaiMau; onGhiXong?: () => void }) {
+    const { tt, muc, cauMau, may, ngheMinh, ngheMau, phan, ghi, dung, bamMinh, bamMau, audio } = useGhiNghe({ toiDaGiay, mau, onGhiXong });
 
     if (!coMicro()) return <p className="max-w-prose text-ink-2">{t('ghiNghe.khongHoTro')}</p>;
 
@@ -193,24 +78,11 @@ export function GhiNgheLai({ toiDaGiay, mau = null, onGhiXong }: { toiDaGiay: nu
                     {tt.o === 'xong' && (
                         <DongNghe ten={t('ghiNghe.cuaBan')} nhan={t('ghiNghe.ngheCuaBan')} dang={ngheMinh} onBam={bamMinh}>
                             <DaiSong muc={song} phan={phan} />
-                            <audio
-                                ref={audio}
-                                src={tt.url}
-                                preload="auto"
-                                onPlay={() => setNgheMinh(true)}
-                                onPause={() => setNgheMinh(false)}
-                                onEnded={() => {
-                                    setNgheMinh(false);
-                                    setPhan(1);
-                                }}
-                                // Bản ghi của Chrome không có độ dài trong file: tính theo số giây đã ghi
-                                onTimeUpdate={(e) => setPhan(Math.min(1, e.currentTarget.currentTime / tt.giay))}
-                                className="hidden"
-                            />
+                            <audio {...audio} src={tt.url} className="hidden" />
                         </DongNghe>
                     )}
                     {mau && cauMau.length > 0 && (
-                        <DongNghe ten={t('ghiNghe.baiMau')} nhan={t('ghiNghe.ngheMau')} dang={may.dangPhat || ngheFile} onBam={() => void bamMau()}>
+                        <DongNghe ten={t('ghiNghe.baiMau')} nhan={t('ghiNghe.ngheMau')} dang={ngheMau} onBam={bamMau}>
                             <span aria-hidden="true" className="flex min-w-0 flex-1 items-center gap-1">
                                 {cauMau.map((c, i) => (
                                     <span key={i} className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-sm bg-on-box/20">
@@ -235,10 +107,9 @@ export function GhiNgheLai({ toiDaGiay, mau = null, onGhiXong }: { toiDaGiay: nu
             )}
 
             <button
-                ref={nutChinh}
                 type="button"
                 disabled={tt.o === 'xin'}
-                onClick={() => void (dangGhi ? xong(luot.current) : ghi())}
+                onClick={dangGhi ? dung : ghi}
                 className={`mt-4 flex min-h-14 w-full items-center justify-center gap-2.5 rounded-md px-5 text-title font-bold transition-colors duration-200 disabled:opacity-60 ${
                     dangGhi ? 'bg-on-box text-box hover:bg-on-box/85' : 'bg-nhan text-on-nhan hover:bg-nhan-strong'
                 }`}
@@ -252,7 +123,7 @@ export function GhiNgheLai({ toiDaGiay, mau = null, onGhiXong }: { toiDaGiay: nu
 }
 
 /** Nghe lại bản vừa ghi ở luồng chấm phát âm (Azure): máy vẫn chấm như cũ, người học nghe lại giọng mình. */
-export function NutNgheLai({ blob }: { blob: Blob }) {
+export function NutNgheLai({ blob, gon = false }: { blob: Blob; /** Đợt 27f: chữ ngắn "Bạn" (đứng cạnh nút "Mẫu"), tên đọc vẫn đủ. */ gon?: boolean }) {
     const [url, setUrl] = useState<string | null>(null);
     const [dang, setDang] = useState(false);
     const audio = useRef<HTMLAudioElement>(null);
@@ -268,10 +139,15 @@ export function NutNgheLai({ blob }: { blob: Blob }) {
             <button
                 type="button"
                 onClick={() => (dang ? audio.current?.pause() : void audio.current?.play().catch(() => setDang(false)))}
-                className="inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong px-4 font-semibold transition-colors duration-200 hover:bg-sunken"
+                aria-label={gon ? `${t('ghiNghe.ban')}: ${t(dang ? 'ghiNghe.thoi' : 'ghiNghe.ngheLaiBai')}` : undefined}
+                className={
+                    gon
+                        ? 'inline-flex min-h-11 items-center gap-1.5 rounded-md border border-line bg-sheet px-3 text-label font-semibold transition-colors duration-200 hover:border-line-strong hover:bg-sunken'
+                        : 'inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong px-4 font-semibold transition-colors duration-200 hover:bg-sunken'
+                }
             >
                 {dang ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
-                {t(dang ? 'ghiNghe.thoi' : 'ghiNghe.ngheLaiBai')}
+                {t(gon ? 'ghiNghe.ban' : dang ? 'ghiNghe.thoi' : 'ghiNghe.ngheLaiBai')}
             </button>
             <audio ref={audio} src={url} onPlay={() => setDang(true)} onPause={() => setDang(false)} onEnded={() => setDang(false)} className="hidden" />
         </>

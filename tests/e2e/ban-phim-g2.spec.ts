@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { dangNhap, emailHoc } from './phien';
+import { dangNhap, emailHoc, giaGiongDoc } from './phien';
 
 // Mục tự kiểm 19 (G2): các màn của G2 dùng được chỉ bằng bàn phím. Trong file này không bấm chuột, không fill, không
 // check: chỉ page.keyboard (Tab, Shift+Tab, Enter, Space, mũi tên, gõ chữ). Đăng nhập (dangNhap) chỉ là bước chuẩn bị.
@@ -30,6 +30,8 @@ test('chỉ bàn phím: Dịch, đổi tab, Giải thích từ trên thẻ, ch�
     const loi: string[] = [];
     page.on('pageerror', (e) => loi.push(String(e)));
     const may = info.project.name;
+    // Đợt 27f: nút micro chỉ có khi máy có bài mẫu để nghe (máy CI không có giọng tiếng Đức)
+    await giaGiongDoc(page);
     await dangNhap(page, emailHoc(may, 18));
 
     // Dịch: tới ô, gõ, Ctrl+Enter gửi
@@ -59,7 +61,7 @@ test('chỉ bàn phím: Dịch, đổi tab, Giải thích từ trên thẻ, ch�
     await page.keyboard.press('Enter');
     await expect(page.getByText('Nghĩa của das Brötchen (AI giả).')).toBeVisible();
 
-    // Chấm phát âm: Enter để ghi, Enter ở nút Dừng
+    // Chấm phát âm: Enter ở nút micro là ghi luôn, Enter ở nút Dừng
     await moThe(page);
     await tabToi(page, page.getByRole('button', { name: 'Đọc và chấm phát âm' }), 60);
     await page.keyboard.press('Enter');
@@ -79,19 +81,26 @@ test('chỉ bàn phím: báo lỗi một thẻ, gửi yêu cầu Liên hệ', as
     const may = info.project.name;
     await dangNhap(page, emailHoc(may, 18));
 
-    // Báo lỗi: mở thì tiêu điểm ở lý do đầu tiên; mũi tên chọn lý do; Huỷ trả tiêu điểm về nút
+    // Báo lỗi (đợt 27f: trong phiếu của nút ba chấm): Tab không ra khỏi phiếu, mũi tên chọn lý do; Huỷ trả tiêu điểm về nút ba chấm
     await moThe(page);
-    const nut = page.getByRole('button', { name: 'Báo lỗi', exact: true }).first();
-    await tabToi(page, nut, 80);
+    const baCham = page.getByRole('button', { name: 'Thêm lựa chọn' });
+    const phieu = page.getByRole('dialog', { name: 'Báo lỗi' });
+    const moBaoLoi = async () => {
+        await page.keyboard.press('Enter');
+        await tabToi(page, page.getByRole('button', { name: 'Báo lỗi', exact: true }), 6);
+        await page.keyboard.press('Enter');
+        await expect(phieu).toBeVisible();
+    };
+    await tabToi(page, baCham, 80);
+    await moBaoLoi();
+    await tabToi(page, phieu.getByRole('button', { name: 'Huỷ' }), 15);
     await page.keyboard.press('Enter');
-    const lyDo = page.getByRole('radio');
-    await expect(lyDo.first()).toBeFocused();
-    await tabToi(page, page.getByRole('button', { name: 'Huỷ' }), 15);
-    await page.keyboard.press('Enter');
-    await expect(nut).toBeFocused();
+    await expect(phieu).toHaveCount(0);
+    await expect(baCham).toBeFocused();
 
-    await page.keyboard.press('Enter');
-    await expect(lyDo.first()).toBeFocused();
+    await moBaoLoi();
+    const lyDo = phieu.getByRole('group', { name: 'Lý do' }).getByRole('radio');
+    await tabToi(page, lyDo.first(), 8);
     await page.keyboard.press('ArrowRight');
     await expect(lyDo.nth(1)).toBeChecked();
     await page.keyboard.press('Tab');
@@ -100,7 +109,10 @@ test('chỉ bàn phím: báo lỗi một thẻ, gửi yêu cầu Liên hệ', as
     await tabToi(page, page.getByRole('button', { name: 'Gửi báo lỗi' }), 5);
     await page.keyboard.press('Enter');
     await expect(page.getByText('Đã gửi. Cảm ơn bạn.')).toBeVisible();
-    await expect(nut).toBeFocused();
+    // Tiêu điểm nằm ở nút Đóng dưới câu báo: Enter là đóng phiếu, về nút ba chấm
+    await page.keyboard.press('Enter');
+    await expect(phieu).toHaveCount(0);
+    await expect(baCham).toBeFocused();
 
     // Liên hệ: tới từng ô bằng Tab, gõ, gửi
     const chuDe = `Bàn phím ${may} ${Date.now()}`;

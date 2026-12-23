@@ -140,7 +140,7 @@ describe('thẻ từ: ghi chú, mẹo đã dịch hay còn tiếng Việt', () =
         renderApp('/tu/1');
         const ghiChu = await screen.findByText('Ghi chú chưa dịch.');
         expect(ghiChu.getAttribute('lang')).toBe('vi');
-        expect(screen.getByText('Same in the plural: ein Brötchen, zwei Brötchen.').closest('p')?.hasAttribute('lang')).toBe(false);
+        expect(screen.getByText('Same in the plural: ein Brötchen, zwei Brötchen.').hasAttribute('lang')).toBe(false);
         expect(screen.getByText('Machine translation, not yet reviewed.')).toBeTruthy();
     });
 

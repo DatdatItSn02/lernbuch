@@ -63,6 +63,20 @@ const CANH = [
             { ten: `n${i}d-hoi-thoai-${co}`, co, toi, ai: true, d: '/khoa-hoc/K05/S02/hoc?b=3', buoc: cau2 },
         ];
     }),
+    // w = thẻ từ (đợt 27f)
+    ...[['hep'], ['dien-thoai'], ['may-tinh-bang'], ['may-tinh'], ['dien-thoai', true], ['may-tinh', true]].flatMap(([co, toi], i) =>
+        [1, 2, 3, 4, 5, 6].map((id) => ({ ten: `w${i}-the${id}-${co}`, co, toi, ai: true, d: `/tu/${id}`, caTrang: true })),
+    ),
+    { ten: 'wx1-ghi', co: 'dien-thoai', ai: true, d: '/tu/2', buoc: async (p) => { await p.getByRole('button', { name: 'Ghi âm và nghe lại' }).click(); await p.waitForTimeout(1500); } },
+    { ten: 'wx2-ghi-xong', co: 'dien-thoai', ai: true, d: '/tu/2', buoc: async (p) => { await p.getByRole('button', { name: 'Ghi âm và nghe lại' }).click(); await p.waitForTimeout(1600); await p.getByRole('button', { name: 'Dừng', exact: true }).click(); await p.waitForTimeout(600); } },
+    ...[['dien-thoai'], ['may-tinh'], ['dien-thoai', true]].flatMap(([co, toi]) => [
+        { ten: `wx7-cham-ghi-${co}${toi ? '-toi' : ''}`, co, toi, ai: true, bt: 'cham', d: '/tu/2', buoc: async (p) => { await p.getByRole('button', { name: 'Đọc và chấm phát âm' }).click(); await p.waitForTimeout(1500); } },
+        { ten: `wx8-cham-xong-${co}${toi ? '-toi' : ''}`, co, toi, ai: true, bt: 'cham', d: '/tu/2', caTrang: true, buoc: async (p) => { await p.getByRole('button', { name: 'Đọc và chấm phát âm' }).click(); await p.waitForTimeout(1500); await p.getByRole('button', { name: 'Dừng', exact: true }).click(); await p.waitForTimeout(1200); await p.getByRole('button', { name: /^Điểm từng âm/ }).click(); await p.waitForTimeout(200); } },
+    ]),
+    { ten: 'wx3-them', co: 'dien-thoai', ai: true, d: '/tu/1', buoc: async (p) => { await p.getByRole('button', { name: 'Thêm lựa chọn' }).click(); await p.waitForTimeout(500); } },
+    { ten: 'wx4-bao-loi', co: 'dien-thoai', ai: true, d: '/tu/1', buoc: async (p) => { await p.getByRole('button', { name: 'Thêm lựa chọn' }).click(); await p.getByRole('button', { name: 'Báo lỗi' }).click(); await p.waitForTimeout(500); } },
+    { ten: 'wx5-ngu-phap', co: 'dien-thoai', ai: true, d: '/tu/3', caTrang: true, buoc: async (p) => { await p.getByRole('tab', { name: 'Ngữ pháp' }).click(); await p.waitForTimeout(400); } },
+    { ten: 'wx6-ghi-chu', co: 'dien-thoai', ai: true, d: '/tu/3', buoc: async (p) => { await p.getByRole('tab', { name: 'Ghi chú' }).click(); await p.waitForTimeout(400); } },
     { ten: 'v0-ca-bai', co: 'dien-thoai', ai: true, d: '/khoa-hoc/K01/S01', caTrang: true },
     { ten: 'v1-ca-bai', co: 'may-tinh', ai: true, d: '/khoa-hoc/K01/S01', caTrang: true },
     { ten: 'l6-phieu', co: 'dien-thoai', ai: true, d: '/khoa-hoc', buoc: async (p) => { await p.getByRole('button', { name: 'Đổi chặng đang xem' }).click(); await p.waitForTimeout(500); } },

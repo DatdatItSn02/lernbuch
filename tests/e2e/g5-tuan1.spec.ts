@@ -79,6 +79,8 @@ test('tạo bộ, thêm "das Brot", viết thẻ; tải bộ rồi mất mạng 
     await page.goto('/app/chu-de/banh-mi-tu-vung');
     await page.getByRole('link', { name: 'das Brot', exact: true }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('das Brot');
+    // Đợt 27f: Thêm vào bộ nằm trong phiếu của nút ba chấm
+    await page.getByRole('button', { name: 'Thêm lựa chọn' }).click();
     await page.getByRole('button', { name: 'Thêm vào bộ' }).click();
     // Ô tích đổi sau khi máy chủ nhận (không đổi ngay lúc bấm): bấm rồi chờ
     const o = page.getByRole('checkbox', { name: 'Bánh mì của tôi' });

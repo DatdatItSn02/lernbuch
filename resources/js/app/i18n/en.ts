@@ -918,6 +918,13 @@ export const en: TuDien = {
         nguonPhienAm: 'Pronunciation: Wiktionary, CC BY-SA 4.0',
         // Đợt 27
         tatNghiaCaiDat: 'All three meaning languages are off. Turn one back on in {caiDat}.',
+        // Đợt 27f
+        them: 'More options',
+        dangTamNgung: 'Paused',
+        hocLai: 'Resume',
+        loiODau: 'Where is the mistake?',
+        loiCaThe: 'Word and meaning',
+        xemAnhLon: 'View larger image',
     },
     traTu: {
         oTim: 'Look up a word in German, Vietnamese, English or Chinese',
@@ -1478,6 +1485,9 @@ export const en: TuDien = {
         ngheLaiBai: 'Play what you just recorded',
         tuDat: 'I can say this sentence',
         tuDatLoi: 'Could not save, try again.',
+        // Giao diện L, đợt 27f: khung ghi âm gọn ở thẻ từ
+        ban: 'You',
+        mau: 'Model',
     },
     phatAm: {
         nut: 'Read aloud and check pronunciation',

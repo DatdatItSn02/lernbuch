@@ -20,6 +20,7 @@ import { useStore } from '../state/store';
 import { so, t } from '../i18n';
 import { HocChuDe } from './ChuDe';
 import { KhongThay } from './KhongThay';
+import { LinkThe } from '../components/LinkThe';
 import { laGiaoDienL } from '../lib/giaoDien';
 
 const NUT_VIEN =
@@ -149,9 +150,9 @@ function TrangBo({ id }: { id: number }) {
                                 ) : (
                                     <div className="flex items-start gap-3">
                                         <div className="min-w-0 flex-1">
-                                            <Link to={`/tu/${the.id}`} className="font-bold break-words underline-offset-2 hover:underline">
+                                            <LinkThe id={the.id} className="font-bold break-words underline-offset-2 hover:underline">
                                                 <TuDuc the={the} />
-                                            </Link>
+                                            </LinkThe>
                                             <span className="ml-2 text-label text-ink-2">
                                                 <DongDang the={the} />
                                             </span>

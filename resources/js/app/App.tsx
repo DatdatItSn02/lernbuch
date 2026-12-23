@@ -78,11 +78,11 @@ function Cho({ children }: { children: ReactNode }) {
 
 function ShellLayout() {
     // Chuyển trang là dựng ranh giới mới: lỗi của màn trước không giữ lại
-    const { pathname } = useLocation();
+    const { pathname, state } = useLocation();
     // Đợt 27k: màn mới vào từ phía của nó (tính ngay lúc vẽ, lần mở đầu thì không có chuyển động)
     const quayLai = useNavigationType() === 'POP';
     const [man, setMan] = useState<{ duong: string; lop: LopVao }>({ duong: pathname, lop: '' });
-    if (man.duong !== pathname) setMan({ duong: pathname, lop: lopVao(man.duong, pathname, quayLai, viTriMuc) });
+    if (man.duong !== pathname) setMan({ duong: pathname, lop: lopVao(man.duong, pathname, quayLai, viTriMuc, (state as { vao?: 'phai' | 'trai' } | null)?.vao) });
     return (
         <Shell>
             <RanhGioiLoi key={pathname}>

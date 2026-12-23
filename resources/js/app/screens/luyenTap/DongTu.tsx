@@ -2,7 +2,7 @@
 // bấm động từ để mở bảng chia (Präsens, Präteritum, Perfekt theo 6 ngôi, Imperativ).
 import { ChevronDown, Search } from 'lucide-react';
 import { Fragment, useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { useSearchParams } from 'react-router';
 import { CacTieng } from '../../components/KhoiNguPhap';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
@@ -16,6 +16,7 @@ import { LOP_CHIP, LocCap, NutLink } from './chung';
 import { BannerTrang } from '../../components/OAnh';
 import { bia } from '../../lib/bia';
 import { NutBaoLoi } from '../../components/NutBaoLoi';
+import { LinkThe } from '../../components/LinkThe';
 
 const CHO_TIM_MS = 220;
 const NGOI = ['ich', 'du', 'er / sie / es', 'wir', 'ihr', 'sie / Sie'];
@@ -123,9 +124,9 @@ function BangChia({ v }: { v: DongTuApi }) {
             )}
             <ThemDongTu v={v} />
             {v.card_id !== null && (
-                <Link to={`/tu/${v.card_id}`} className="mt-2 inline-flex min-h-11 items-center font-semibold text-tim underline-offset-2 hover:underline">
+                <LinkThe id={v.card_id} className="mt-2 inline-flex min-h-11 items-center font-semibold text-tim underline-offset-2 hover:underline">
                     {t('dongTu.xemThe')}
-                </Link>
+                </LinkThe>
             )}
         </div>
     );

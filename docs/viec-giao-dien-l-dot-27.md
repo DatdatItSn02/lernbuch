@@ -306,7 +306,14 @@ Làm ngay sau 27a vì các bước sau dùng lại. Chuẩn về số liệu là
   - Đường về: `lib/duongVe.ts`, `components/NutVe.tsx`. Từ trình học và trang cả bài thì màn kế mang `?ve=`; giữa các màn khác thì mang trong trạng thái của lịch sử (`state.tu`, không hiện trên địa chỉ). Màn trước đứng ngay trước trong lịch sử thì nút quay lại lùi một bước, nên nút lùi của điện thoại không đưa ngược lại màn vừa rời.
   - Làm thêm so với mục 5.2: trang của bước Ngữ pháp nằm trên địa chỉ (`&t=2`) nên về đúng trang; phiên học mở từ chủ đề của bài thì xong phiên nút chính là "Về bài đang học"; trang cả bài mở từ một bước thì về đúng bước; `ShellL` không lên đầu trang khi lùi (trình duyệt trả lại chỗ đang cuộn), và luôn lên đầu trang khi vào từ trình học hay phiên học.
   - Để dành cho 27i: ba cách luyện của một bài nghe (Lời thoại, Chép chính tả, Câu hỏi) đang nối với nhau bằng link chữ ở đầu mỗi màn; nên thành một hàng tab chung.
-- [ ] 27f
+- [x] **27f** (23/12): thẻ từ viết lại trong `screens/TheTu.tsx` (một thiết kế, bỏ nhánh giao diện cũ), `components/theTu/{GhiGon,PhieuCuaThe}.tsx`, `lib/{coMau,vuot,useNghe}.ts`, `components/noi/useGhiNghe.ts` (phần ghi âm dùng chung với `GhiNgheLai`), `components/LinkThe.tsx`.
+  - Điện thoại 390 × 844: từ có hai câu ví dụ, một tiếng nghĩa thì lọt một màn; bật thêm tiếng thứ hai và câu dài thì câu ví dụ cuối thò xuống dưới thanh dưới khoảng 26px. Máy tính 1280 × 800: mọi thẻ thử đều lọt.
+  - Cỡ chữ của từ co theo bề ngang cột (`100cqi` chia cho chữ dài nhất) nên từ dài không bị ngắt giữa chừng khi có ảnh bên cạnh; quá dài mới ngắt theo vần.
+  - Nút micro chỉ có khi có bài mẫu (file của thẻ, hoặc máy có giọng tiếng Đức; giọng nạp trễ thì nút hiện sau). Bấm là ghi luôn. Áp dụng cho cả lúc máy chấm phát âm đang bật và cho nút đọc theo ở câu ví dụ. Bảng điểm phát âm vẽ lại: điểm chung là một ô số, từ sai là nhãn có màu, bấm thì xem điểm từng âm.
+  - Báo lỗi gom về một chỗ trong phiếu ba chấm, hỏi "Lỗi nằm ở đâu?" (từ, hay câu ví dụ nào); trước đây mỗi câu ví dụ có một nút riêng. Thẻ đang tạm ngưng có một dòng kèm nút Học lại ngay trên thẻ.
+  - Vuốt ngang (thẻ theo ngón tay), phím mũi tên và hai nút trên cùng đều sang từ trước, từ sau; hai thẻ bên cạnh tải sẵn. Tab Ngữ pháp không hiện khi thẻ không có gì để nói (câu, cụm từ).
+  - Mọi link mở thẻ từ dùng `LinkThe` nên nút quay lại ở thẻ về đúng nơi đã mở (Tra từ, Sổ tay, Bộ thẻ, câu đang đọc…), trước đây luôn về chủ đề.
+  - Mốc tốc độ nghe (27e) nới từ 40 lên 44px cho đủ chỗ chạm.
 - [ ] 27g
 - [ ] 27h
 - [ ] 27i

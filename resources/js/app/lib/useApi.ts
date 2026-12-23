@@ -11,6 +11,15 @@ function nho(duong: string, duLieu: unknown) {
     if (daTai.size > GIU_TOI_DA) daTai.delete(daTai.keys().next().value as string);
 }
 
+/** Tải sẵn một đường dẫn sắp mở (vd thẻ kế trong chủ đề) để mở là có ngay; đã có bản nhớ thì thôi, lỗi thì im lặng. */
+export function taiTruoc(duong: string): void {
+    if (daTai.has(duong)) return;
+    api.lay(duong).then(
+        (duLieu) => nho(duong, duLieu),
+        () => {},
+    );
+}
+
 /** Xoá bản nhớ (sau khi đổi dữ liệu, vd đánh dấu sao, để danh sách khác tải lại đúng). Test gọi để bắt đầu sạch. */
 export function quenDaTai(): void {
     daTai.clear();

@@ -36,6 +36,7 @@ import { useStore } from '../state/store';
 import { AnhNho } from '../components/AnhTu';
 import { useTaiKhoan } from '../state/taiKhoan';
 import { KhongThay } from './KhongThay';
+import { LinkThe } from '../components/LinkThe';
 import { so, t } from '../i18n';
 
 type Cover = 'none' | 'de' | 'vi';
@@ -390,7 +391,6 @@ function TopicPage({ slug }: { slug: string }) {
 /** Một dòng của bảng: tiếng Đức (link sang thẻ từ, biểu tượng mức đứng sau) và nghĩa chính; ô bị che thì chạm để xem. Đợt 10: bỏ dòng phụ. */
 function Dong({ the, cover, open, reveal }: { the: TheTomTat; cover: Cover; open: boolean; reveal: () => void }) {
     const { settings } = useStore();
-    const duongNay = useDuongNay();
     const nghia = nghiaChinh(the, settings.langs);
     return (
         <tr className="h-14">
@@ -399,9 +399,9 @@ function Dong({ the, cover, open, reveal }: { the: TheTomTat; cover: Cover; open
                     <Covered label={t('chuDe.xemTiengDuc', { nghia })} onClick={reveal} />
                 ) : (
                     <>
-                        <Link to={`/tu/${the.id}`} state={{ tu: duongNay }} className="font-semibold break-words underline-offset-2 hover:underline">
+                        <LinkThe id={the.id} className="font-semibold break-words underline-offset-2 hover:underline">
                             <TuDuc the={the} />
-                        </Link>
+                        </LinkThe>
                         {the.box ? <LevelIcon level={the.box} size={16} className="ml-1.5 inline-block align-[-2px] text-tim" /> : null}
                     </>
                 )}
