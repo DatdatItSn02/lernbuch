@@ -1434,6 +1434,7 @@ dat	pest	-	tests/Feature/KhoaHocApiTest.php	chương nháp không hiện; không
 dat	pest	-	tests/Feature/KhoaHocApiTest.php	gói Free: chương cấp A1 mở, chương cấp 2 khoá (locked, 403 can_goi kind chapter ở cả ba đường); Premium mở
 dat	pest	-	tests/Feature/KhoaHocApiTest.php	một chương: 7 phần đúng loại, khối đúng thứ tự, prev và next; mã lạ hay sai mẫu 404
 dat	pest	-	tests/Feature/KhoaHocApiTest.php	một phần: thân markdown, bài ngữ pháp, bộ có số câu, khối lời thoại ẩn, phần mở đầu, prev và next; phần lạ 404
+dat	pest	-	tests/Feature/KhoaHocApiTest.php	bài ngữ pháp trả bài học chứa nó; khối đã xoá, chương nháp hay bài ngoài khoá học thì null
 dat	pest	-	tests/Feature/KhoaHocApiTest.php	bộ của khối về nháp thì khối không còn set, nội dung vẫn trả
 dat	pest	-	tests/Feature/KhoaHocApiTest.php	đánh dấu một khối, lần hai giữ lúc cũ, bỏ đánh dấu; xong phần đánh mọi khối không có bộ; lỗi 422 và 404
 dat	pest	-	tests/Feature/KhoaHocApiTest.php	khách xem thử: đọc được, không ghi dòng nào, done rỗng, next null, Hôm nay không có course
