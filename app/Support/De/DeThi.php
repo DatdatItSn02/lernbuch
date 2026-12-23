@@ -24,8 +24,8 @@ final class DeThi
 
     public const NGUON = 'lernbuch-de-thi';
 
-    /** Chọn đáp án thường 3 lựa chọn; chọn quảng cáo hay việc trong tuần (A2) nhiều hơn. */
-    public const LUA_CHON_TOI_DA = 9;
+    /** Chọn đáp án thường 3 lựa chọn; chọn quảng cáo nhiều hơn (B1: mười quảng cáo và "Keine Anzeige passt."). */
+    public const LUA_CHON_TOI_DA = 11;
 
     private BaoCao $bc;
 
@@ -110,7 +110,14 @@ final class DeThi
 
             $sai(! $chu($p['de'] ?? null, 1000), "{$o}: de trống hoặc quá dài.");
 
-            if ($kn === 'speak') {
+            if ($kn === 'speak' && ($p['kieu'] ?? 'short') === 'long') {
+                // Nói dài (B1): trình duyệt chép lời, chấm theo bảng tiêu chí; thời lượng là gợi ý
+                $trong = fn (string $k, int $min, int $max): bool => is_int($p[$k] ?? null) && $p[$k] >= $min && $p[$k] <= $max;
+                $sai(! $trong('giay_min', 30, 600) || ! $trong('giay_max', (int) ($p['giay_min'] ?? 30), 900), "{$o}: giay_min 30 đến 600, giay_max từ giay_min đến 900.");
+                $sai(! $trong('so_tu', 20, 400), "{$o}: so_tu 20 đến 400.");
+                $sai(! $chu($p['bang'] ?? null, 24), "{$o}: thiếu bang (mã bảng tiêu chí).");
+            } elseif ($kn === 'speak') {
+                $sai(($p['kieu'] ?? 'short') !== 'short', "{$o}: kieu phải là short hoặc long.");
                 $sai(! is_int($p['giay'] ?? null) || $p['giay'] < 10 || $p['giay'] > 30, "{$o}: giay 10 đến 30.");
             }
 
@@ -210,8 +217,7 @@ final class DeThi
                 'read' => $this->ghiDoc($p, $chung, $xuatBan),
                 'listen' => $this->ghiNghe($p, $chung, $xuatBan),
                 'write' => $this->ghiViet($d, $p, $chung, $xuatBan),
-                default => $this->ghiMot('speaking_tasks', [...$chung, 'prompt' => $p['de'], 'prompt_note' => null,
-                    'points' => self::json($p['y']), 'max_seconds' => $p['giay'], 'kind' => 'short', 'sample' => $p['mau']], ['points'], 'de_noi', $xuatBan),
+                default => $this->ghiNoi($p, $chung, $xuatBan),
             };
             $phan[$i + 1] = ['skill' => $p['ky_nang'], 'content_id' => $id, 'points' => $p['diem'], 'title' => $p['ten']];
         }
@@ -330,7 +336,7 @@ final class DeThi
      */
     private function ghiViet(array $d, array $p, array $chung, bool $xuatBan): int
     {
-        $bang = isset($p['bang']) ? DB::table('rubrics')->where('code', $p['bang'])->whereNull('deleted_at')->first(['id']) : null;
+        $bang = isset($p['bang']) ? $this->bang((string) $p['bang'], 'write') : null;
 
         if (isset($p['bang']) && $bang === null) {
             $this->bc->canhBao[] = "{$chung['code']}: chưa có bảng tiêu chí {$p['bang']} (gói viet), dùng tiêu chí trong file.";
@@ -342,7 +348,35 @@ final class DeThi
             'points' => $form ? null : self::json($p['y']), 'min_words' => $form ? 10 : $p['so_tu'], 'max_words' => null,
             'criteria' => self::json($form ? [['code' => 'points', 'name' => 'Punkte', 'max' => $p['diem'], 'desc' => '']] : $p['tieu_chi']),
             'sample' => $form ? null : BaiDoc::chuanThan((string) $p['mau']), 'items' => $form ? self::json($p['o']) : null,
-            'rubric_id' => $bang?->id], ['points', 'criteria', 'items'], 'de_viet', $xuatBan);
+            'rubric_id' => $bang], ['points', 'criteria', 'items'], 'de_viet', $xuatBan);
+    }
+
+    /**
+     * Đề nói: ngắn (ghi âm tối đa 30 giây) hay dài (chép lời, chấm theo bảng tiêu chí; thiếu bảng thì chỉ tự chấm được).
+     *
+     * @param  array<string, mixed>  $p
+     * @param  array<string, mixed>  $chung
+     */
+    private function ghiNoi(array $p, array $chung, bool $xuatBan): int
+    {
+        $dai = ($p['kieu'] ?? 'short') === 'long';
+        $bang = $dai ? $this->bang((string) $p['bang'], 'speak') : null;
+
+        if ($dai && $bang === null) {
+            $this->bc->canhBao[] = "{$chung['code']}: chưa có bảng tiêu chí {$p['bang']} (gói noi), người học chỉ tự chấm được.";
+        }
+
+        return $this->ghiMot('speaking_tasks', [...$chung, 'prompt' => $p['de'], 'prompt_note' => null, 'points' => self::json($p['y']),
+            'max_seconds' => $dai ? 30 : $p['giay'], 'kind' => $dai ? 'long' : 'short', 'min_seconds' => $dai ? $p['giay_min'] : null,
+            'long_seconds' => $dai ? $p['giay_max'] : null, 'min_words' => $dai ? $p['so_tu'] : null, 'sample' => $p['mau'], 'rubric_id' => $bang],
+            ['points'], 'de_noi', $xuatBan);
+    }
+
+    private function bang(string $ma, string $kyNang): ?int
+    {
+        $id = DB::table('rubrics')->where('code', $ma)->where('skill', $kyNang)->whereNull('deleted_at')->value('id');
+
+        return $id === null ? null : (int) $id;
     }
 
     /**

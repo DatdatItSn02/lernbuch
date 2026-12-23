@@ -92,8 +92,8 @@ it('kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng �
         unset($d['phan'][0]['cau'][0]['ev']);
     }, 'phan/h1/cau/1: câu chứng minh'],
     'quá nhiều lựa chọn' => [function (array &$d) {
-        $d['phan'][0]['cau'][0]['sai'] = array_map('strval', range(1, 9));
-    }, 'phan/h1/cau/1: cần 2 đến 9 lựa chọn'],
+        $d['phan'][0]['cau'][0]['sai'] = array_map('strval', range(1, 11));
+    }, 'phan/h1/cau/1: cần 2 đến 11 lựa chọn'],
     'trùng' => [function (array &$d) {
         $d['phan'][3]['cau'][1]['sai'] = [$d['phan'][3]['cau'][1]['a']];
     }, 'phan/l1/cau/2: lựa chọn trùng'],
@@ -109,6 +109,15 @@ it('kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng �
     'kỹ năng' => [function (array &$d) {
         $d['phan'][0]['ky_nang'] = 'sing';
     }, 'phan/h1: ky_nang lạ'],
+    'nói dài sai giây' => [function (array &$d) {
+        $d['phan'][8] = [...$d['phan'][8], 'kieu' => 'long', 'giay_min' => 90, 'giay_max' => 60, 'so_tu' => 60, 'bang' => 'LW-LONG-TEXT-B1'];
+    }, 'phan/p1: giay_min'],
+    'nói dài thiếu bảng' => [function (array &$d) {
+        $d['phan'][8] = [...$d['phan'][8], 'kieu' => 'long', 'giay_min' => 60, 'giay_max' => 90, 'so_tu' => 10];
+    }, 'phan/p1: thiếu bang'],
+    'nói kiểu lạ' => [function (array &$d) {
+        $d['phan'][8]['kieu'] = 'medium';
+    }, 'phan/p1: kieu'],
     'nhóm rỗng' => [function (array &$d) {
         $d['thang']['nhom'] = [];
     }, 'thang.nhom/1'],
@@ -232,4 +241,33 @@ it('sửa file rồi nhập lại: cập nhật tại chỗ, câu bớt đi đư
         ->and(DB::table('reading_questions')->where('text_id', $l1)->where('status', 'published')->count())->toBe(4)
         ->and((int) $h2->segment_count)->toBe(DB::table('listening_segments')->where('clip_id', $h2->id)->count())
         ->and(DB::table('exam_parts')->where('set_id', DB::table('exam_sets')->where('code', MA_DE)->value('id'))->orderBy('sort')->pluck('id')->all())->toBe($phan);
+});
+
+it('đợt 22: đề nói dài ghi đủ cột, nối bảng tiêu chí khi có; thiếu bảng thì cảnh báo và để trống; 11 lựa chọn đạt', function () {
+    $this->seed();
+    batAi();
+    $this->actingAs(nguoiHocAi());
+    $d = deThiMau();
+    $d['phan'][0]['cau'][0]['sai'] = array_map('strval', range(1, 10));
+    expect(DeThi::kiem($d))->toBe([]);
+    $d['phan'][8] = [...$d['phan'][8], 'kieu' => 'long', 'giay_min' => 90, 'giay_max' => 180, 'so_tu' => 60, 'bang' => 'THU-LONG'];
+    $nhap = fn () => $this->artisan('app:nhap-de-thi', ['--thu-muc' => thuMucDe($d), '--ghi' => true, '--xuat-ban' => true]);
+    $dong = fn (string $ma) => DB::table('speaking_tasks')->where('code', MA_DE.$ma)->first();
+
+    $nhap()->expectsOutputToContain('chưa có bảng tiêu chí THU-LONG')->assertExitCode(0);
+    expect($dong('-p1')->rubric_id)->toBeNull();
+
+    // Bảng của phần Viết trùng mã thì không nhận
+    $bang = (int) DB::table('rubrics')->insertGetId(['code' => 'THU-LONG', 'skill' => 'write', 'certificate' => 'Thử', 'max_points' => 100,
+        'criteria' => json_encode([['code' => 'task', 'name' => 'Aufgabe', 'levels' => [['band' => 'A', 'points' => 100, 'desc' => 'Gut.']]]]), 'created_at' => time()]);
+    $nhap()->assertExitCode(0);
+    expect($dong('-p1')->rubric_id)->toBeNull();
+    DB::table('rubrics')->where('id', $bang)->update(['skill' => 'speak']);
+    $nhap()->assertExitCode(0);
+
+    $p1 = $dong('-p1');
+    expect([(int) $p1->rubric_id, $p1->kind, (int) $p1->min_seconds, (int) $p1->long_seconds, (int) $p1->min_words, (int) $p1->max_seconds])->toBe([$bang, 'long', 90, 180, 60, 30]);
+    $this->getJson("/api/v1/noi/{$p1->id}")->assertOk()->assertJsonPath('data.kind', 'long')->assertJsonPath('data.long_seconds', 180);
+    $p2 = $dong('-p2');
+    expect([$p2->kind, $p2->min_seconds, $p2->long_seconds, $p2->min_words])->toBe(['short', null, null, null]);
 });
