@@ -35,7 +35,8 @@ describe('Trang một bộ thẻ', () => {
         giaNoiDung({ 'GET /api/v1/bo-cua-toi/7': trang([brot, rieng]) });
         renderApp('/bo-the/7');
         expect(await screen.findByRole('heading', { name: 'Bánh mì' })).toBeTruthy();
-        expect(screen.getByRole('link', { name: /Học bộ này/ }).getAttribute('href')).toBe('/hoc?chu-de=bo-7');
+        expect(screen.getByRole('link', { name: 'Ôn 1 · học 1 từ mới' }).getAttribute('href')).toBe('/hoc?chu-de=bo-7');
+        expect(screen.getByRole('img', { name: '2 mục: 0 đã thuộc, 1 đang học, 1 chưa học, 1 đến hạn ôn' })).toBeTruthy();
         const ds = screen.getByRole('region', { name: 'Bộ thẻ của tôi' });
         expect(within(ds).getAllByText('Thẻ tự viết')).toHaveLength(1);
         expect(within(ds).getAllByRole('button', { name: 'Sửa thẻ' })).toHaveLength(1);
@@ -54,7 +55,7 @@ describe('Trang một bộ thẻ', () => {
         giaNoiDung({ 'GET /api/v1/bo-cua-toi/7': trang([]) });
         renderApp('/bo-the/7');
         expect(await screen.findByText(/Bộ này chưa có thẻ/)).toBeTruthy();
-        expect(screen.queryByRole('link', { name: /Học bộ này/ })).toBeNull();
+        expect(screen.queryByRole('link', { name: /^(Ôn|Học) \d/ })).toBeNull();
     });
 
     it('bỏ thẻ có sẵn thì gửi ngay; bỏ thẻ tự viết phải xác nhận', async () => {

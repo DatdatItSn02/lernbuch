@@ -80,23 +80,30 @@ for (const theme of ['light', 'dark'] as const) {
     }
 }
 
-test('trang chủ đề: phím / vào ô tìm, máy chủ lọc khi ngừng gõ (không dấu vẫn ra), che cột rồi chạm để xem, sang trang 2', async ({ page }) => {
+test('trang chủ đề: phím / vào ô tìm, máy chủ lọc khi ngừng gõ (không dấu vẫn ra), che rồi chạm cả ô để xem, sang trang 2', async ({ page }) => {
     await open(page, '/app/chu-de/so-dem-tu-vung');
-    await expect(page.locator('tbody tr')).toHaveCount(20);
+    const o = page.locator('[data-o-tu]');
+    await expect(o).toHaveCount(20);
     await page.keyboard.press('/');
     await expect(page.getByRole('searchbox', { name: 'Tìm trong chủ đề' })).toBeFocused();
     await page.keyboard.type('zwolf');
     await expect(page).toHaveURL(/tim=zwolf/);
-    await expect(page.locator('tbody tr')).toHaveCount(1);
+    await expect(o).toHaveCount(1);
     await expect(page.getByRole('link', { name: 'zwölf' })).toBeVisible();
     await page.keyboard.press('Escape');
-    await expect(page.locator('tbody tr')).toHaveCount(20);
-    await page.getByText('Tiếng Đức', { exact: true }).first().click();
+    await expect(o).toHaveCount(20);
+    // Đợt 27g: một chạm là che nghĩa; đổi sang che tiếng Đức ở hàng hiện ra dưới nút
+    await page.getByRole('button', { name: 'Che nghĩa để tự kiểm' }).click();
+    await expect(page.getByText('số hai', { exact: true })).toHaveCount(0);
+    await page.getByRole('radio', { name: 'Tiếng Đức', exact: true }).check();
+    const cao = (await o.nth(2).boundingBox())!.height;
     await page.getByRole('button', { name: 'Xem tiếng Đức của “số hai”' }).click();
     await expect(page.getByRole('link', { name: 'zwei', exact: true })).toBeVisible();
+    // Ô không đổi chiều cao lúc hiện ra, nên danh sách không nhảy
+    expect(Math.abs((await o.nth(2).boundingBox())!.height - cao)).toBeLessThanOrEqual(1);
     expect(await axe(page)).toEqual([]);
     await page.getByRole('link', { name: 'Trang sau' }).click();
-    await expect(page.locator('tbody tr')).toHaveCount(5);
+    await expect(o).toHaveCount(5);
     await expect(page).toHaveURL(/trang=2$/);
 });
 

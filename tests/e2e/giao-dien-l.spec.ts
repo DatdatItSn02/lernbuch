@@ -40,7 +40,7 @@ async function axe(page: Page) {
 
 async function choAnhDau(page: Page) {
     // Đợt 11: chờ ảnh bìa đầu tiên tải xong rồi mới kiểm hay chụp
-    const anh = page.locator('main img').first();
+    const anh = page.locator('main img:visible').first();
     await expect.poll(() => anh.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), { timeout: 15_000 }).toBe(true);
 }
 
@@ -112,32 +112,33 @@ for (const theme of ['light', 'dark'] as const) {
         await kiemMan(page, 'hom-nay');
         await chupDu(page, info, `l-hom-nay-${duoi}`);
 
+        // Đợt 27g: một chương mỗi lúc, chương đang học theo lộ trình (cây chủ đề giả, đủ loại chương); phiếu trình độ
+        await page.route(CAY_CHU_DE, (r) => r.fulfill({ json: { data: cayChuDeGia() } }));
         await page.goto('/app/chu-de');
-        await expect(page.getByRole('group', { name: 'Nhóm' })).toBeVisible();
-        // Đợt 11: thanh tiến độ của ô Học tiếp khác màu nền ô (bản tối từng trùng màu)
-        const oTiep = page.getByTestId('o-hoc-tiep');
-        if ((await oTiep.count()) > 0) {
-            const nen = await oTiep.evaluate((e) => getComputedStyle(e).backgroundColor);
-            const thanh = await oTiep.locator('.bg-nhan').first().evaluate((e) => getComputedStyle(e).backgroundColor);
-            expect(thanh, 'màu thanh khác màu nền ô Học tiếp').not.toBe(nen);
-        }
+        await expect(page.getByRole('heading', { level: 2, name: 'Im Büro' })).toBeVisible();
+        await choAnhDau(page);
         await kiemMan(page, 'chu-de');
         await chupDu(page, info, `l-chu-de-${duoi}`);
-        // Đợt 11: màn của một chủ đề vừa (?muc=)
-        await page.locator('main ul li a').first().click();
-        await expect(page).toHaveURL(/muc=/);
-        await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
-        await kiemMan(page, 'chu-de-muc');
-        await chupDu(page, info, `l-chu-de-muc-${duoi}`);
+        await page.getByRole('button', { name: /đổi trình độ hay nhóm chủ đề$/ }).click();
+        await expect(page.getByRole('dialog', { name: 'Trình độ' })).toBeVisible();
+        await kiemMan(page, 'chu-de-trinh-do');
+        await chupDu(page, info, `l-chu-de-trinh-do-${duoi}`, false);
+        await page.unroute(CAY_CHU_DE);
 
-        // Đợt 10: trang một chủ đề, khối Lọc đóng rồi mở
+        // Đợt 27g: trang một chủ đề; mở hàng tìm và lọc, rồi che nghĩa
         await page.goto('/app/chu-de/banh-mi-tu-vung');
-        await expect(page.locator('tbody tr').first()).toBeVisible();
+        await expect(page.locator('[data-o-tu]').first()).toBeVisible();
         await kiemMan(page, 'trang-chu-de');
-        await page.getByRole('button', { name: 'Lọc', exact: true }).click();
+        await chupDu(page, info, `l-trang-chu-de-${duoi}`);
+        await page.getByRole('button', { name: 'Tìm và lọc' }).click();
         await expect(page.getByRole('searchbox', { name: 'Tìm trong chủ đề' })).toBeVisible();
         await kiemMan(page, 'trang-chu-de-loc');
         await chupDu(page, info, `l-trang-chu-de-loc-${duoi}`);
+        await page.getByRole('button', { name: 'Đóng và bỏ lọc' }).click();
+        await page.getByRole('button', { name: 'Che nghĩa để tự kiểm' }).click();
+        await kiemMan(page, 'trang-chu-de-che');
+        await chupDu(page, info, `l-trang-chu-de-che-${duoi}`);
+        await page.getByRole('button', { name: 'Che nghĩa để tự kiểm' }).click();
 
         await page.getByRole('link', { name: 'das Brötchen', exact: true }).click();
         await expect(page.locator('h1')).toHaveText('das Brötchen');
@@ -402,15 +403,90 @@ test('Thẻ từ, Cài đặt (mục lục), Chủ đề ở giao diện L: đ�
     await kiemMan(page, 'cai-dat-l-320');
 
     await page.goto('/app/chu-de');
-    await expect(page.getByRole('group', { name: 'Nhóm' })).toBeVisible();
+    await expect(page.locator('[data-chu-de]').first()).toBeVisible();
     await kiemMan(page, 'chu-de-l-320');
-    await page.locator('main ul li a').first().click();
-    await expect(page).toHaveURL(/muc=/);
-    await kiemMan(page, 'chu-de-muc-l-320');
     await chupDu(page, info, 'l-chu-de-gon');
 });
 
-// Đợt 5b, 10: trang chủ đề có nút vuông đổi chế độ và nút Lọc; ô lọc và nút sao bo tròn ở Tra từ, Sổ tay. Chỉ đọc.
+// Đợt 27g (docs/viec-giao-dien-l-dot-27.md mục 7.1): cây chủ đề giả, A1 sáu chương (chương 3 đang học theo lộ trình, chương 6 chưa có
+// ảnh), A2 một chương, B1 thuộc gói Premium, một nhóm gom theo chủ đề.
+const CAY_CHU_DE = /\/api\/v1\/chu-de\?bo=vocab$/;
+function cayChuDeGia() {
+    const cd = (slug: string, name: string, hoc: number, n: number, locked = false) => ({ slug, name, icon: null, card_count: n, learned_count: hoc, ...(locked ? { locked: true } : {}) });
+    const nhom = (slug: string, name: string, parents: { slug: string; name: string; topics: ReturnType<typeof cd>[] }[]) => {
+        const cds = parents.flatMap((p) => p.topics);
+        return { slug, name, topic_count: cds.length, card_count: cds.reduce((a, c) => a + c.card_count, 0), learned_count: cds.reduce((a, c) => a + c.learned_count, 0), parents };
+    };
+    const a1 = ['Hallo! · Hello!', 'Ich und meine Familie · Me and my family', 'Im Büro · In the office', 'Einkaufen · Shopping', 'Essen und Trinken · Food and drink'];
+    return {
+        collection: { code: 'vocab', name: 'Từ vựng' },
+        topic_count: 20,
+        card_count: 700,
+        levels: [],
+        pos: [],
+        current: { group: 'lw-a1', parent: 'lw-k03-x' },
+        groups: [
+            nhom('lw-a1', 'A1', [
+                ...a1.map((name, i) => ({
+                    slug: `lw-k0${i + 1}-x`,
+                    name,
+                    topics: [cd(`x${i}a`, 'Am Arbeitsplatz — At the workplace', i < 2 ? 40 : 12, 40), cd(`x${i}b`, 'Berufe — Jobs', 42, 42), cd(`x${i}c`, 'Termine und Uhrzeiten — Appointments', i < 2 ? 30 : 0, 30)],
+                })),
+                { slug: 'lw-x-a1', name: 'Extra vocabulary A1', topics: [cd('x9', 'Extra vocabulary A1', 0, 60)] },
+            ]),
+            nhom('lw-a2', 'A2', [{ slug: 'lw-k13-x', name: 'Reisen · Travel', topics: [cd('y1', 'Am Bahnhof — At the station', 0, 35)] }]),
+            nhom('lw-b1', 'B1', [{ slug: 'lw-k25-x', name: 'Beziehungen · Relationships', topics: [cd('z1', 'Freunde — Friends', 0, 35, true)] }]),
+            nhom('lw-themen', 'Wortschatz nach Themen · Vocabulary by topic', [{ slug: 'lw-t05-x', name: 'Essen und Trinken', topics: [cd('t1', 'Obst — Fruit', 0, 35)] }]),
+        ],
+    };
+}
+
+test('Chủ đề (đợt 27g): vuốt dải bìa (điện thoại) hay chọn ở danh sách (máy tính) để đổi chương; đổi trình độ trong phiếu; 320px', async ({ page }, info) => {
+    await page.route(CAY_CHU_DE, (r) => r.fulfill({ json: { data: cayChuDeGia() } }));
+    await page.goto('/app/chu-de');
+    const ten = page.locator('main').getByRole('heading', { level: 2 });
+    await expect(ten).toHaveText('Im Büro');
+    await expect(page.getByRole('link', { name: 'Học tiếp: Am Arbeitsplatz' })).toBeVisible();
+    if (info.project.name === 'dien-thoai') {
+        // Bìa đang chọn nằm giữa màn; vuốt sang bìa kế thì tên và danh sách đổi theo
+        const dai = page.getByRole('group', { name: 'Các mục, vuốt ngang để đổi' });
+        const giua = await dai.locator('[aria-current]').evaluate((e) => {
+            const r = e.getBoundingClientRect();
+            return Math.abs(r.left + r.width / 2 - window.innerWidth / 2);
+        });
+        expect(giua, 'bìa đang chọn lệch giữa màn (px)').toBeLessThanOrEqual(2);
+        await dai.evaluate((e) => {
+            const o = e.children[3] as HTMLElement;
+            e.scrollTo({ left: o.offsetLeft + o.offsetWidth / 2 - e.clientWidth / 2, behavior: 'smooth' });
+        });
+        await expect(ten).toHaveText('Einkaufen');
+        await expect(page).toHaveURL(/nhom=lw-a1&muc=lw-k04-x$/);
+        await page.getByRole('button', { name: 'Tất cả chương' }).click();
+        const phieu = page.getByRole('dialog', { name: 'Tất cả chương' });
+        await expect(phieu.getByRole('button')).toHaveCount(7);
+        await kiemMan(page, 'chu-de-tat-ca-chuong');
+        await chupDu(page, info, 'l-chu-de-tat-ca-chuong', false);
+        await phieu.getByRole('button', { name: /^Extra vocabulary A1/ }).click();
+        await expect(phieu).toHaveCount(0);
+    } else {
+        const ds = page.getByRole('complementary', { name: 'Tất cả chương' });
+        await expect(ds.getByRole('button')).toHaveCount(6);
+        await ds.getByRole('button', { name: /^Extra vocabulary A1/ }).click();
+    }
+    await expect(ten).toHaveText('Extra vocabulary A1');
+    await expect(page).toHaveURL(/muc=lw-x-a1$/);
+    await page.getByRole('button', { name: /đổi trình độ hay nhóm chủ đề$/ }).click();
+    await page.getByRole('dialog', { name: 'Trình độ' }).getByRole('button', { name: /^A2/ }).click();
+    await expect(ten).toHaveText('Reisen');
+    await expect(page).toHaveURL(/nhom=lw-a2$/);
+    await page.setViewportSize({ width: 320, height: 720 });
+    await page.goto('/app/chu-de');
+    await expect(ten).toHaveText('Im Büro');
+    await kiemMan(page, 'chu-de-chuong-320');
+    await chupDu(page, info, 'l-chu-de-chuong-320');
+});
+
+// Đợt 27g: trang một chủ đề có nút vuông mở phiếu chế độ học, hàng tìm và lọc; ô lọc và nút sao bo tròn ở Tra từ, Sổ tay. Chỉ đọc.
 test('trang chủ đề, Tra từ, Sổ tay ở giao diện L: đạt WCAG, không tràn ở 320px', async ({ page }, info) => {
     await batL(page);
     await page.goto('/app/chu-de/banh-mi-tu-vung');
@@ -419,10 +495,12 @@ test('trang chủ đề, Tra từ, Sổ tay ở giao diện L: đạt WCAG, khô
     await doi.click();
     await expect(page.getByRole('navigation', { name: 'Chế độ học' }).getByRole('link')).toHaveCount(7);
     await kiemMan(page, 'trang-chu-de-l');
-    await chupDu(page, info, 'l-trang-chu-de');
+    await chupDu(page, info, 'l-trang-chu-de', false);
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
     await page.setViewportSize({ width: 320, height: 720 });
     await kiemMan(page, 'trang-chu-de-l-320');
-    await page.getByRole('button', { name: 'Lọc', exact: true }).click();
+    await page.getByRole('button', { name: 'Tìm và lọc' }).click();
     await expect(page.getByRole('searchbox', { name: 'Tìm trong chủ đề' })).toBeVisible();
     await kiemMan(page, 'trang-chu-de-loc-l-320');
     await chupDu(page, info, 'l-trang-chu-de-loc-320');

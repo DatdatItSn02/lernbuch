@@ -13,12 +13,12 @@ export function NutCap({ children, toi = false, className = '', ...thuoc }: Comp
             {...thuoc}
             type="button"
             aria-haspopup="dialog"
-            className={`inline-flex min-h-11 shrink-0 items-center gap-1 rounded-md border-[1.5px] pr-2.5 pl-3.5 font-bold whitespace-nowrap ${
+            className={`inline-flex min-h-11 items-center gap-1 rounded-md border-[1.5px] pr-2.5 pl-3.5 font-bold whitespace-nowrap ${
                 toi ? 'border-on-box/40 text-on-box hover:bg-box-2' : 'border-line-strong text-ink hover:bg-sunken'
             } ${className}`}
         >
             {children}
-            <ChevronDown size={18} aria-hidden="true" />
+            <ChevronDown size={18} aria-hidden="true" className="shrink-0" />
         </button>
     );
 }

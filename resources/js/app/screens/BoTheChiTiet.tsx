@@ -18,9 +18,9 @@ import { useApi } from '../lib/useApi';
 import { useTitle } from '../lib/useTitle';
 import { useStore } from '../state/store';
 import { so, t } from '../i18n';
-import { HocChuDe } from './ChuDe';
 import { KhongThay } from './KhongThay';
 import { LinkThe } from '../components/LinkThe';
+import { HocChuDe } from '../components/chuDe/NutHoc';
 import { laGiaoDienL } from '../lib/giaoDien';
 
 const NUT_VIEN =
@@ -116,7 +116,7 @@ function TrangBo({ id }: { id: number }) {
                 <p className="mt-2 text-label font-semibold tabular-nums">{t('boThe.soThe', { n: so(deck.count) })}</p>
                 {deck.count > 0 ? (
                     <>
-                        <HocChuDe slug={slugBo(id)} tienDo={progress} bo />
+                        <HocChuDe slug={slugBo(id)} tienDo={progress} het={t('boThe.daHocHet')} />
                         <TaiVeMay slug={slugBo(id)} bo="vocab" soThe={deck.count} />
                     </>
                 ) : (

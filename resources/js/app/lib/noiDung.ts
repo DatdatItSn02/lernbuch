@@ -59,6 +59,8 @@ export type CayChuDe = {
     levels: DemCap[];
     pos: DemLoaiTu[];
     groups: NhomChuDe[];
+    /** Giao diện L, đợt 27g: chương đang học theo lộ trình (slug nhóm và slug chủ đề vừa); không có thì null. */
+    current?: { group: string; parent: string } | null;
 };
 
 export type BoThe = { code: string; name: string; card_count: number };

@@ -134,6 +134,9 @@ test('thay câu trả lời, gói Free: dấu khoá ở Đọc → khối "thu�
     const cheDo = page.getByRole('navigation', { name: 'Chế độ học' });
     await expect(cheDo.getByRole('link', { name: /Listening/ })).toContainText(KHOA);
     await expect(cheDo.getByRole('link', { name: /Quiz/ })).not.toContainText(KHOA);
+    // Đợt 27g: các chế độ nằm trong phiếu; đóng phiếu rồi xem hàng nút của danh sách
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
     // Đợt 10: trang chủ đề chỉ có biểu tượng khoá, link tới màn Gói
     await expect(page.getByRole('link', { name: /^Tải về máy thuộc gói Premium\./ })).toBeVisible();
     await expect(page.getByRole('button', { name: /^Tải về máy:/ })).toHaveCount(0);

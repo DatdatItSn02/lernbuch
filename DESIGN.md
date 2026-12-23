@@ -257,7 +257,7 @@ Thiết kế phải đi vào từng chi tiết, chỉnh chu: người học khô
 
 Kèm theo, từ các góp ý trước của người dùng: không hình tròn; ảnh nhiều hơn chữ nhưng **chữ không đè lên ảnh** (tên nằm dưới hoặc cạnh ảnh; nhãn từ trên ảnh hôm nay có nền đặc riêng); màn nào làm lại thì vẽ bản mẫu trong `design/mau/` cho người dùng duyệt trước khi sửa code.
 
-- Đợt 27 (`docs/viec-giao-dien-l-dot-27.md`, bản mẫu `design/mau/dot-27/`): lửa chuỗi và số nằm trên thanh trên cạnh ô Tài khoản; ảnh hôm nay phủ hết bề ngang; lưới Chủ đề là ô ảnh 16:9 có tên dưới ảnh, bấm thì mở chủ đề con tại chỗ (thay cho lớp phủ tối có chữ của đợt 11); danh sách từ giữ quyết định đợt 14 (ảnh 48px cuối dòng, không có ô thay thế); Cài đặt chia sáu nhóm; bài ngữ pháp tô màu theo cấu trúc Markdown.
+- Đợt 27 (`docs/viec-giao-dien-l-dot-27.md`, bản mẫu `design/mau/dot-27/`): lửa chuỗi và số nằm trên thanh trên cạnh ô Tài khoản; ảnh hôm nay phủ hết bề ngang; Chủ đề mỗi lúc hiện một chương (điện thoại vuốt dải ảnh bìa 16:9, máy tính có danh sách chương bên trái), chữ không nằm trên ảnh (thay cho lưới ô ảnh có lớp phủ tối của đợt 11); danh sách từ là các ô bấm được cả ô, có năm vạch mức thuộc, giữ quyết định đợt 14 (ảnh 48px cuối ô, không có ô thay thế); Cài đặt chia sáu nhóm; bài ngữ pháp tô màu theo cấu trúc Markdown.
 
 ### Trình độ và cảm giác khi chạm (người dùng 23/12/2026, lần 2)
 

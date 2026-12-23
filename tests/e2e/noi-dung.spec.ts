@@ -60,14 +60,15 @@ test('thẻ từ: Tab tới dải tab, mũi tên đổi tab; bảng chia động
 
 test('bấm một chữ trong câu ví dụ thì hiện nghĩa, có link mở thẻ; đạt WCAG khi bảng tra đang mở', async ({ page }) => {
     await moThe(page, 'banh-mi-tu-vung', 'das Brot');
+    // Màn cao: bảng tra mở ra thì trang không phải cuộn, nên không có nút nào nằm dưới thanh trên (axe báo target-size giả)
+    await page.setViewportSize({ width: page.viewportSize()!.width, height: 1400 });
     // Câu ví dụ của das Brot: "Das Brot ist noch frisch."
     const cau = page.getByRole('group', { name: 'Bấm một chữ trong câu để tra nghĩa.' }).first();
     await cau.getByRole('button', { name: 'Brot', exact: true }).click();
     const bang = page.getByRole('region', { name: 'Nghĩa của “Brot”' });
     await expect(bang.getByRole('link', { name: 'das Brot' })).toBeVisible();
     await expect(bang).toContainText('bánh mì');
-    // Lên đầu trang: chữ nằm dưới thanh trên (sticky) thì axe báo target-size giả
-    await page.evaluate(() => window.scrollTo(0, 0));
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
     expect(await axe(page)).toEqual([]);
     // Bàn phím: mũi tên phải sang chữ kế, Enter để tra
     await page.keyboard.press('ArrowRight');
@@ -136,25 +137,31 @@ test('tra từ: "zahlen" và "zählen" ra đúng thẻ đứng đầu; gõ khôn
     expect(errors).toEqual([]);
 });
 
-test('Chủ đề (đợt 10, 11): /cap-do về /chu-de; chọn nhóm, mở ô chủ đề vừa rồi chủ đề nhỏ; lọc cấp trong chủ đề nằm sau nút Lọc', async ({ page }) => {
+test('Chủ đề (đợt 27g): /cap-do về /chu-de; đổi nhóm trong phiếu, mở chủ đề nhỏ, lọc cấp sau nút Tìm và lọc, rồi quay lại đúng mục', async ({ page }) => {
     await page.goto('/app/cap-do?cap=2');
     await expect(page).toHaveURL(/\/app\/chu-de$/);
-    await page.getByRole('group', { name: 'Nhóm' }).getByRole('button', { name: 'Ăn uống' }).click();
-    await expect(page).toHaveURL(/\/app\/chu-de\?nhom=an-uong$/);
-    await expect(page.getByRole('link', { name: /^Đếm số, đã học/ })).toHaveCount(0);
-    await page.getByRole('link', { name: /^Bánh và tiệm bánh, đã học/ }).click();
-    await expect(page).toHaveURL(/\/app\/chu-de\?nhom=an-uong&muc=banh-va-tiem-banh$/);
-    await expect(page.getByRole('heading', { level: 1, name: 'Bánh và tiệm bánh' })).toBeVisible();
+    await page.getByRole('button', { name: /đổi trình độ hay nhóm chủ đề$/ }).click();
+    await page.getByRole('dialog').getByRole('button', { name: /^Ăn uống/ }).click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    const muc = page.getByRole('heading', { level: 2, name: 'Bánh và tiệm bánh' });
+    await expect(muc).toBeVisible();
+    await expect(page.getByRole('link', { name: /^Số đếm/ })).toHaveCount(0);
     await page.getByRole('link', { name: /^Bánh mì · bánh ngọt/ }).click();
     await expect(page).toHaveURL(/\/app\/chu-de\/banh-mi-tu-vung$/);
-    await expect(page.getByRole('navigation', { name: 'Vị trí' }).getByRole('link')).toHaveAttribute('href', '/app/chu-de?nhom=an-uong&muc=banh-va-tiem-banh');
-    const loc = page.getByRole('button', { name: 'Lọc', exact: true });
+    const ve = page.getByRole('navigation', { name: 'Vị trí' }).getByRole('link');
+    await expect(ve).toHaveAttribute('href', '/app/chu-de?nhom=an-uong&muc=banh-va-tiem-banh');
+    const loc = page.getByRole('button', { name: 'Tìm và lọc' });
     await expect(loc).toHaveAttribute('aria-expanded', 'false');
     await loc.click();
+    await expect(page.getByRole('searchbox', { name: 'Tìm trong chủ đề' })).toBeFocused();
     await page.getByRole('group', { name: 'Cấp của thẻ' }).getByRole('button', { name: /^A2/ }).click();
     await expect(page).toHaveURL(/\/app\/chu-de\/banh-mi-tu-vung\?cap=2$/);
-    await expect(page.locator('tbody tr')).toHaveCount(2);
-    await expect(page.getByRole('button', { name: 'Lọc, đang có 1' })).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('[data-o-tu]')).toHaveCount(2);
+    await page.getByRole('button', { name: 'Đóng và bỏ lọc' }).click();
+    await expect(page).toHaveURL(/\/app\/chu-de\/banh-mi-tu-vung$/);
+    await expect(page.locator('[data-o-tu]')).toHaveCount(5);
+    await ve.click();
+    await expect(muc).toBeVisible();
 });
 
 test('điều hướng (giao diện L): Chủ đề sáng cả khi đang ở Giao tiếp; có Luyện tập, Tra từ; Sổ tay và Cài đặt ở ô Tài khoản', async ({ page }) => {

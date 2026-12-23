@@ -314,6 +314,15 @@ Làm ngay sau 27a vì các bước sau dùng lại. Chuẩn về số liệu là
   - Vuốt ngang (thẻ theo ngón tay), phím mũi tên và hai nút trên cùng đều sang từ trước, từ sau; hai thẻ bên cạnh tải sẵn. Tab Ngữ pháp không hiện khi thẻ không có gì để nói (câu, cụm từ).
   - Mọi link mở thẻ từ dùng `LinkThe` nên nút quay lại ở thẻ về đúng nơi đã mở (Tra từ, Sổ tay, Bộ thẻ, câu đang đọc…), trước đây luôn về chủ đề.
   - Mốc tốc độ nghe (27e) nới từ 40 lên 44px cho đủ chỗ chạm.
-- [ ] 27g
+- [x] **27g** (23/12): trang Chủ đề và Giao tiếp mỗi lúc một chương (`components/CayChuDe.tsx`, `components/chuDe/{BiaLon,DaiChuong,DanhSachChuong,DongChuDe}.tsx`, `lib/cayChuDe.ts`), trang một chủ đề mới (`screens/ChuDe.tsx`, `components/chuDe/{ThanhThuoc,NutHoc,OTu}.tsx`, `components/DayLoc.tsx`).
+  - Chương mở sẵn do máy chủ trả: `/chu-de?bo=vocab` thêm `current: {group, parent}` (`KhoaHocChuong::chuDeDangHoc`, chương lộ trình đề nghị học tiếp). Chưa học lộ trình thì theo chủ đề đang học dở như trước.
+  - Dải bìa trên điện thoại rộng 60% màn (bản mẫu ghi 76%): để cả màn, gồm nút Học tiếp, lọt trên 844px. Quán tính và chỗ dừng là của trình duyệt; bìa vào giữa thì chọn chương đó. Địa chỉ chỉ ghi sau khi ngừng đổi 250ms và thay tại chỗ, nên nút lùi của điện thoại ra khỏi trang chứ không lùi qua từng chương.
+  - Nhóm gom theo chủ đề ("Wortschatz nach Themen", "Wörter mit Präpositionen", Giao tiếp) mượn 23 ảnh đang có hợp nghĩa (`lib/bia.ts`, bảng `MUON`); mục không có ảnh hợp thì là ô sọc màu mơ với số. Số trên ô là số chương của lộ trình; mục từ thêm là dấu "+".
+  - Chủ đề cần gói: bấm thẳng tới màn Gói (trước đây vào trang chủ đề rồi mới báo).
+  - Trang một chủ đề: nút học ghi đúng việc sẽ làm ("Ôn 7 · học 10 từ mới"); bảy chế độ nằm trong phiếu. Thanh công cụ dính dưới thanh trên: kính lúp mở ô tìm và một hàng ô lọc vuốt ngang (chỉ bày mức, cấp, loại từ đang có từ), con mắt che nghĩa bằng một chạm.
+  - Đang che thì chạm cả ô để hiện (ô không đổi chiều cao, danh sách không nhảy), chạm nữa mới mở thẻ.
+  - Màu "đang học" ở nền tối là màu mơ nhạt nửa, vì ở nền tối `pen` và `nhan` gần giống nhau.
+  - Trang Bộ thẻ dùng chung thanh ba màu và nút học này; danh sách thẻ của Bộ thẻ còn là bảng cũ, sẽ xem ở 27i.
+  - CSDL của test e2e không có chương nào của lộ trình trong cây chủ đề, nên test vuốt dùng cây giả (`giao-dien-l.spec.ts`, `cayChuDeGia`).
 - [ ] 27h
 - [ ] 27i

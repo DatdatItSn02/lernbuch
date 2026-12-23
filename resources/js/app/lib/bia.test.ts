@@ -25,6 +25,18 @@ describe('ảnh bìa', () => {
         expect(biaChuDeVua('banh-va-tiem-banh')).toBeNull();
     });
 
+    it('đợt 27g: chủ đề ngoài lộ trình mượn ảnh hợp nghĩa đang có; chủ đề không có ảnh hợp thì để trống', () => {
+        expect(biaChuDeVua('lw-t05-essen-und-trinken')?.ten).toBe('k05');
+        expect(biaChuDeVua('lw-t05a-obst')).toBeNull();
+        expect(biaChuDeVua('lw-p2-meinung')?.ten).toBe('lt-noi');
+        expect(biaChuDeVua('lw-g-verben')?.ten).toBe('lt-ngu-phap');
+        expect(biaChuDeVua('lw-t04-x')).toBeNull();
+        expect(biaChuDeVua('lw-g-khong-co')).toBeNull();
+        // Mọi ảnh được mượn đều có thật
+        for (const s of ['t01', 't02', 't03', 't05', 't06', 't07', 't09', 't11', 't12', 't13', 't14', 't16', 't17', 't19', 't20', 't21', 't27', 'p1', 'p2', 'p3', 'g-verben', 'g-adjektive', 'g-nomen'])
+            expect([s, biaChuDeVua(`lw-${s}-x`)?.ten]).toEqual([s, expect.any(String)]);
+    });
+
     it('đợt 12: bìa theo chủ đề nhỏ và mã chương', () => {
         expect(biaTheoChuDe('lw-k01b-woher-kommst-du')?.ten).toBe('k01');
         expect(biaTheoChuDe('lw-k01-hallo')?.ten).toBe('k01');

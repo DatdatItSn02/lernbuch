@@ -568,6 +568,35 @@ final class KhoaHocChuong
     }
 
     /**
+     * Giao diện L đợt 27g: chủ đề từ vựng của chương đang học (chương lộ trình đề nghị học tiếp; hết bài mở được thì chương đầu của
+     * trình độ đã chọn) và nhóm chứa nó. Trang Chủ đề mở sẵn chỗ này. Khách, người chưa chọn trình độ, chương chưa có từ: null.
+     *
+     * @param  array<string, mixed>|null  $goi
+     * @return array{group: string, parent: string}|null
+     */
+    public static function chuDeDangHoc(User $u, ?array $goi): ?array
+    {
+        $ma = self::hocTiep($u, $goi)['chapter'] ?? null;
+        $cap = $ma === null ? self::trinhDo($u) : null;
+
+        if ($ma === null && $cap === null) {
+            return null;
+        }
+
+        $chuong = self::cacChuong()->whereNotNull('course_chapters.topic_id');
+        $id = ($ma !== null ? $chuong->where('course_chapters.code', $ma) : $chuong->where('course_chapters.level', $cap))->value('course_chapters.topic_id');
+        $vua = NoiDung::cacChuDe()->where('id', $id)->first(['slug', 'parent_id']);
+
+        if ($vua === null) {
+            return null;
+        }
+
+        $nhom = NoiDung::cacChuDe()->where('id', $vua->parent_id)->value('slug');
+
+        return $nhom === null ? null : ['group' => (string) $nhom, 'parent' => (string) $vua->slug];
+    }
+
+    /**
      * Giao diện L đợt 27: bài học tiếp nằm ở đâu trong chương (khối "Học bài mới" ở Hôm nay). lessons: từng phần có nội dung của
      * chương theo thứ tự, true là đã xong hết khối; no: thứ tự của phần đang nói tới, bắt đầu từ 1. Phần không có khối nào
      * (Überblick chỉ có lời dẫn) không tính là một bài.

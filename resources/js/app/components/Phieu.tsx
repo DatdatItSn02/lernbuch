@@ -145,7 +145,7 @@ export function Phieu({ tieuDe, langTieuDe, onDong, nut, children, className = '
                         </button>
                     </div>
                 </div>
-                <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-1 pb-[calc(1.375rem+env(safe-area-inset-bottom))]">
+                <div data-cuon className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-1 pb-[calc(1.375rem+env(safe-area-inset-bottom))]">
                     <NguCanhDong value={dong}>{children}</NguCanhDong>
                 </div>
             </div>

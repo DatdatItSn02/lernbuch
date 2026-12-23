@@ -22,6 +22,15 @@ describe('ThanhDoan', () => {
         rerender(<ThanhDoan xong={[]} nhan="Chưa có bài" />);
         expect(doan()).toEqual([]);
     });
+
+    it('đợt 27g: đoạn đang xem luôn đậm và dài hơn, kể cả khi đã xong', () => {
+        render(<ThanhDoan xong={[true, true, false]} chon={1} nhan="Chương 2 trên 3" />);
+        expect(doan()).toEqual(['xong', 'chon', 'cho']);
+        const o = [...document.querySelectorAll('[data-doan]')].map((x) => x.className);
+        expect(o[1]).toContain('bg-ink');
+        expect(o[1]).toContain('flex-[2.6]');
+        expect(o[0]).toContain('flex-1');
+    });
 });
 
 describe('AnhBia', () => {

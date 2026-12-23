@@ -544,6 +544,11 @@ html[data-dang-go] [data-an-khi-go] {
     }
 }
 
+/* Bìa của chương chưa có ảnh (đợt 27g): sọc chéo hai sắc của màu nhấn nhạt */
+.lb-soc {
+    background: repeating-linear-gradient(135deg, var(--color-tim-tint) 0 14px, color-mix(in oklab, var(--color-tim-tint) 55%, var(--color-sheet)) 14px 28px);
+}
+
 /* Nút chính dính đáy khi bản thật đã trôi khỏi màn (components/NutDinh.tsx) */
 .lb-nut-dinh {
     animation: lb-phieu-len 300ms var(--ease-out);

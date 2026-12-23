@@ -106,11 +106,11 @@ const tuyenTienDo = (): Record<string, Tuyen> => ({
 });
 
 describe('Trang chủ đề: lọc theo tiến độ', () => {
-    it('năm lựa chọn kèm số; chọn Đến hạn thì đường dẫn, câu hỏi máy chủ, dòng khớp bộ lọc đổi theo; Bỏ lọc xoá cả tien_do', async () => {
+    it('năm lựa chọn kèm số; chọn Đến hạn thì đường dẫn, câu hỏi máy chủ, dòng khớp bộ lọc đổi theo; bỏ lọc xoá cả tien_do', async () => {
         const goi = giaNoiDung(tuyenTienDo());
         renderApp('/chu-de/banh-mi-tu-vung');
         await screen.findByRole('heading', { level: 1 });
-        fireEvent.click(screen.getByRole('button', { name: 'Lọc' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Tìm và lọc' }));
         const loc = screen.getByRole('group', { name: 'Lọc theo tiến độ' });
         expect(within(loc).getAllByRole('radio').map((r) => r.closest('label')!.textContent)).toEqual([
             'Tất cả 5',
@@ -119,15 +119,15 @@ describe('Trang chủ đề: lọc theo tiến độ', () => {
             'Đã thuộc 1',
             'Đến hạn 1',
         ]);
-        // Dòng thẻ đã học có hình mức
-        expect(screen.getByRole('img', { name: 'Đỉnh núi: mức Thành thạo' })).toBeTruthy();
+        // Ô của thẻ đã học có vạch mức thuộc
+        expect(screen.getByRole('img', { name: 'Mức thuộc 5 trên 5' })).toBeTruthy();
         fireEvent.click(within(loc).getByRole('radio', { name: 'Đến hạn 1' }));
         await waitFor(() => expect(where()).toBe('/chu-de/banh-mi-tu-vung?tien_do=den-han'));
-        await waitFor(() => expect(screen.getByText('1/5 từ khớp bộ lọc')).toBeTruthy());
+        await waitFor(() => expect(screen.getByRole('heading', { level: 2, name: '1/5 từ khớp bộ lọc' })).toBeTruthy());
         expect(goi.map((g) => g.url)).toContain('/api/v1/chu-de/banh-mi-tu-vung?tien_do=den-han');
-        const bang = screen.getByRole('table');
-        expect(within(bang).getAllByRole('link').map((a) => a.textContent)).toEqual(['das Brot']);
-        fireEvent.click(screen.getByRole('button', { name: 'Bỏ lọc' }));
+        const ds = screen.getByRole('list', { name: 'Các từ của chủ đề' });
+        expect(within(ds).getAllByRole('link').map((a) => a.textContent)).toEqual(['das Brot']);
+        fireEvent.click(screen.getByRole('button', { name: 'Đóng và bỏ lọc' }));
         await waitFor(() => expect(where()).toBe('/chu-de/banh-mi-tu-vung'));
     });
 

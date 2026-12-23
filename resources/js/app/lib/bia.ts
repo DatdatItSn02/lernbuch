@@ -40,10 +40,23 @@ export function biaChuDeVua(slug: string): Bia | null {
     return biaTheoChuDe(slug);
 }
 
+/**
+ * Đợt 27g: chủ đề không thuộc chương nào mượn ảnh hợp nghĩa trong số ảnh đang có (t…: "Wortschatz nach Themen"; p…: Redemittel; g-…:
+ * "Wörter mit Präpositionen"). Chủ đề không có ảnh nào hợp thì để trống, không gượng.
+ */
+const MUON: Record<string, string> = {
+    t01: 'lt-noi', t02: 'k01', t03: 'k02', t05: 'k05', t06: 'k07', t07: 'k04', t09: 'k09', t11: 'k11', t12: 'k08', t13: 'lt-bai-tap',
+    t14: 'k03', t16: 'k06', t17: 'k10', t19: 'lt-nghe', t20: 'k12', t21: 'xong', t27: 'lt-doc',
+    p1: 'k01', p2: 'lt-noi', p3: 'lt-viet',
+    'g-verben': 'lt-ngu-phap', 'g-adjektive': 'lt-doc', 'g-nomen': 'lt-bai-tap',
+};
+
 /** Đợt 12: bìa theo slug chủ đề vừa (lw-k01-hallo) hay chủ đề nhỏ (lw-k01b-woher-kommst-du); bộ thẻ, null, chương chưa có ảnh thì null. */
 export function biaTheoChuDe(slug: string | null): Bia | null {
-    const m = slug ? /^lw-(k\d\d)[a-z]?-/.exec(slug) : null;
-    return m ? bia(m[1]) : null;
+    const chuong = slug ? /^lw-(k\d\d)[a-z]?-/.exec(slug) : null;
+    if (chuong) return bia(chuong[1]);
+    const khac = slug ? /^lw-(t\d\d|p\d|g-[a-z]+)(?:-|$)/.exec(slug) : null;
+    return khac && MUON[khac[1]] ? bia(MUON[khac[1]]) : null;
 }
 
 /** Đợt 12: bìa theo mã chương của Lộ trình (K01 → k01). */

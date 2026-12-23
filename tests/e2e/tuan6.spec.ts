@@ -71,20 +71,20 @@ test('tra từ và thẻ từ mở rộng: gợi ý, dạng động từ, sắc 
 
     // (e) Trang chủ đề: ô lọc có số, lọc Đến hạn, Đã thuộc, bỏ lọc
     await page.goto('/app/chu-de/banh-mi-tu-vung');
-    await page.getByRole('button', { name: 'Lọc', exact: true }).click();
+    await page.getByRole('button', { name: 'Tìm và lọc' }).click();
     const locCd = page.getByRole('group', { name: 'Lọc theo tiến độ' });
     for (const nhan of ['Tất cả 5', 'Chưa học 3', 'Đang học 1', 'Đã thuộc 1', 'Đến hạn 1']) {
         await expect(locCd.getByText(nhan, { exact: true })).toBeVisible();
     }
-    const bang = page.getByRole('table');
+    const bang = page.getByRole('list', { name: 'Các từ của chủ đề' });
     await locCd.getByText('Đến hạn 1', { exact: true }).click();
     await expect(page).toHaveURL(/tien_do=den-han/);
-    await expect(page.getByText('1/5 từ khớp bộ lọc')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: '1/5 từ khớp bộ lọc' })).toBeAttached();
     await expect(bang.getByRole('link')).toHaveText(['das Brot']);
     await kiem(page, info, 'chu-de-loc');
     await locCd.getByText('Đã thuộc 1', { exact: true }).click();
     await expect(bang.getByRole('link')).toHaveText(['das Mehl']);
-    await page.getByRole('button', { name: 'Bỏ lọc' }).click();
+    await page.getByRole('button', { name: 'Đóng và bỏ lọc' }).click();
     await expect(bang.getByRole('link')).toHaveCount(5);
 
     expect(loi).toEqual([]);

@@ -92,7 +92,7 @@ describe('Về bài đang học', () => {
         moApp('/khoa-hoc/K05/S02/hoc?b=1');
         await bam('Học từ của bài');
         expect(await screen.findByRole('link', { name: 'Về bài đang học' })).toBeTruthy();
-        fireEvent.click(screen.getByRole('button', { name: /^Lọc/ }));
+        fireEvent.click(screen.getByRole('button', { name: 'Tìm và lọc' }));
         fireEvent.click(await screen.findByRole('button', { name: /^A1/ }));
         await waitFor(() => expect(noi()).toContain('cap=1'));
         const chuDe = noi();
@@ -124,13 +124,13 @@ describe('Về bài đang học', () => {
         };
         moApp('/khoa-hoc/K05/S02/hoc?b=1', phien);
         await bam('Học từ của bài');
-        await bam(/^Bắt đầu học/);
+        await bam(/^Học \d+ từ mới/);
         await screen.findByRole('heading', { level: 1, name: 'das Brot' });
         expect(noi()).toBe('/hoc?chu-de=banh-mi-tu-vung');
         fireEvent.click(screen.getByRole('button', { name: /^Thoát/ }));
         await waitFor(() => expect(noi()).toBe('/chu-de/banh-mi-tu-vung?ve=%2Fkhoa-hoc%2FK05%2FS02%2Fhoc%3Fb%3D1'));
 
-        await bam(/^Bắt đầu học/);
+        await bam(/^Học \d+ từ mới/);
         await screen.findByRole('heading', { level: 1, name: 'das Brot' });
         fireEvent.keyDown(document.body, { key: ' ' });
         fireEvent.keyDown(document.body, { key: '3' });

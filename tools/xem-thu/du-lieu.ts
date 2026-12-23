@@ -201,6 +201,92 @@ type Obj = Record<string, unknown>;
 const thay = (duong: string, doi: Obj) => ({ [duong]: { data: { ...(API[duong] as { data: Obj }).data, ...doi } } });
 
 /** Biến thể dữ liệu của một màn: cảnh trong chup.mjs đặt bt: 'tên'. */
+// Trang Chủ đề (đợt 27g): A1 có bìa (đang học chương 3), A2 chưa có bìa, B1 trở lên cần gói, hai nhóm theo chủ đề, Giao tiếp
+const cdGia = (slug: string, name: string, hoc = 0, n = 42, khoa = false) => ({ slug, name, icon: null, card_count: n, learned_count: hoc, ...(khoa ? { locked: true } : {}) });
+type MucGia = { slug: string; name: string; topics: ReturnType<typeof cdGia>[] };
+const nhomGia = (slug: string, name: string, parents: MucGia[]) => {
+    const cd = parents.flatMap((p) => p.topics);
+    return { slug, name, topic_count: cd.length, card_count: cd.reduce((a, c) => a + c.card_count, 0), learned_count: cd.reduce((a, c) => a + c.learned_count, 0), parents };
+};
+const CHU_DE_A1: [string, string, [string, number, number][]][] = [
+    ['hallo', 'Hallo! · Hello!', [['Guten Tag! — Greeting', 40, 40], ['Woher kommst du? — Where are you from?', 38, 38], ['Sprachen — Languages', 40, 40]]],
+    ['ich-und-meine-familie', 'Meine Familie · My family', [['Familie — Family', 41, 41], ['Alter und Zahlen — Age and numbers', 36, 36], ['Berufe in der Familie — Jobs in the family', 19, 40]]],
+    ['im-buero', 'Im Büro · In the office', [['Berufe — Jobs', 16, 42], ['Am Arbeitsplatz — At the workplace', 12, 42], ['Termine und Zeiten — Appointments and times', 0, 42]]],
+    ['guten-appetit', 'Guten Appetit! · Enjoy your meal!', [['Lebensmittel — Food', 0, 46], ['Im Restaurant — At the restaurant', 0, 43], ['Einkaufen — Shopping', 0, 42]]],
+    ['wie-spaet-ist-es', 'Wie spät ist es? · What time is it?', [['Uhrzeiten — Times', 0, 34], ['Tagesablauf — Daily routine', 0, 36], ['Wochentage — Days of the week', 0, 34]]],
+    ['am-wochenende', 'Am Wochenende · At the weekend', [['Hobbys — Hobbies', 0, 42], ['Verabredungen — Dates', 0, 40], ['Ausflüge — Trips', 0, 40]]],
+    ['meine-wohnung', 'Meine Wohnung · My flat', [['Zimmer — Rooms', 0, 44], ['Möbel — Furniture', 0, 48], ['Wohnungssuche — Finding a flat', 0, 46]]],
+    ['in-der-stadt', 'In der Stadt · In the city', [['Orte in der Stadt — Places', 0, 43], ['Wegbeschreibung — Directions', 0, 42], ['Verkehrsmittel — Transport', 0, 42]]],
+    ['kleidung', 'Kleidung und Einkaufen · Clothes and shopping', [['Kleidung — Clothes', 0, 41], ['Farben — Colours', 0, 36], ['Im Geschäft — In the shop', 0, 42]]],
+    ['sport', 'Sport und Gesundheit · Sport and health', [['Sportarten — Sports', 0, 45], ['Der Körper — The body', 0, 44], ['Beim Arzt — At the doctor', 0, 44]]],
+    ['urlaub', 'Urlaub und Reisen · Holidays and travel', [['Reiseziele — Destinations', 0, 42], ['Am Bahnhof — At the station', 0, 42], ['Im Hotel — At the hotel', 0, 41]]],
+    ['arbeit', 'Arbeit und Zukunft · Work and future', [['Ausbildung — Training', 0, 39], ['Bewerbung — Application', 0, 39], ['Pläne — Plans', 0, 38]]],
+];
+const A2_GIA = ['Neu in der Nachbarschaft', 'Mein Tag, dein Tag', 'Unterwegs in Deutschland', 'Gesund bleiben', 'Feste und Feiern', 'Medien im Alltag', 'Schule früher und heute', 'Beim Einkaufen', 'Natur und Wetter', 'Ausbildung und Beruf', 'Zusammenleben', 'Pläne und Träume'];
+const THEMEN = [
+    'Kommunikation', 'Persönliche Angaben', 'Familie und Beziehungen', 'Alltag und Zeit', 'Wohnen und Haushalt', 'Essen und Trinken', 'Einkaufen und Konsum', 'Kleidung und Mode', 'Körper und Gesundheit', 'Reisen und Tourismus', 'Verkehr und Mobilität',
+    'Schule und Bildung', 'Arbeit und Beruf', 'Geld und Finanzen', 'Freizeit und Hobbys', 'Sport und Fitness', 'Kultur und Kunst', 'Medien und Nachrichten', 'Technik und Digitalisierung', 'Natur und Umwelt', 'Wissenschaft und Forschung', 'Staat und Gesellschaft', 'Zahlen und Maße', 'Öffentliche Dienste',
+];
+const SO_THEMEN = [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 29, 30];
+const slugHoa = (x: string) => x.toLowerCase().normalize('NFD').replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
+const hai = (n: number) => String(n).padStart(2, '0');
+const capGia = (cap: string, tu: number, khoa: boolean) =>
+    nhomGia(`lw-${cap.toLowerCase()}`, cap, A2_GIA.map((ten, i) => ({
+        slug: `lw-k${hai(tu + i)}-${slugHoa(ten)}`, name: `${ten} · In English`, topics: ['Erster Teil', 'Zweiter Teil', 'Dritter Teil'].map((x, j) => cdGia(`lw-k${hai(tu + i)}${'abc'[j]}-x`, `${x} — Part ${j + 1}`, 0, 38 + j, khoa)),
+    })));
+Object.assign(API, {
+    '/api/v1/bo-the': { data: [{ code: 'vocab', name: 'Từ vựng', card_count: 14983 }, { code: 'comm', name: 'Giao tiếp', card_count: 856 }] },
+    '/api/v1/chu-de': (url: URL) => {
+        const cau = url.searchParams.get('bo') === 'comm';
+        const groups = cau
+            ? [nhomGia('lw-redemittel', 'Redemittel · Phrases', [
+                { slug: 'lw-p1-alltag-und-themen', name: 'Alltag und Themen · Everyday topics', topics: ['Greetings', 'People & Family', 'Time & Numbers', 'Shopping & Money', 'Weather & Nature', 'Animals', 'Food & Drink', 'Clothes & Colours', 'Home & Furniture', 'City & Places', 'Transport & Travel', 'Jobs & Work', 'School & Learning', 'Body & Health', 'Hobbies & Sports', 'Media & Technology', 'Feelings & Character'].map((x, i) => cdGia(`lw-p-${i}`, x, i === 0 ? 8 : 0, 12 + i)) },
+                { slug: 'lw-p2-feste-wendungen', name: 'Feste Wendungen · Fixed expressions', topics: ['Fixed expressions', 'Greetings & letters', 'Verb phrases', 'Set sentences'].map((x, i) => cdGia(`lw-p-2${i}`, x, 0, 230 - i * 50)) },
+                { slug: 'lw-p3-diskutieren', name: 'Diskutieren und Schreiben · Discussion and writing', topics: ['Advice & suggestions', 'Opinions & agreeing', 'Formal messages & letters'].map((x, i) => cdGia(`lw-p-3${i}`, x, 0, 20)) },
+            ])]
+            : [
+                nhomGia('lw-a1', 'A1', [
+                    ...CHU_DE_A1.map(([s, name, ds], i) => ({ slug: `lw-k${hai(i + 1)}-${s}`, name, topics: ds.map(([ten, hoc, n], j) => cdGia(`lw-k${hai(i + 1)}${'abc'[j]}-x`, ten, hoc, n)) })),
+                    { slug: 'lw-x-a1', name: 'Extra vocabulary A1', topics: ['Haus und Stadt', 'Kleidung', 'Körper', 'Essen', 'Tiere', 'Wetter', 'Verben', 'Adjektive'].map((x, i) => cdGia(`lw-x-a1-${i}`, x, 0, 20 + i)) },
+                ]),
+                capGia('A2', 13, false), capGia('B1', 25, true), capGia('B2', 37, true), capGia('C1', 49, true), capGia('C2', 61, true),
+                nhomGia('lw-wortschatz-nach-themen', 'Wortschatz nach Themen · Vocabulary by topic', THEMEN.map((ten, i) => ({
+                    slug: `lw-t${hai(SO_THEMEN[i])}-${slugHoa(ten)}`, name: `${ten} · In English`, topics: ['Grundwörter', 'Verben', 'Im Gespräch', 'Eigenschaften', 'Redewendungen', 'Fachwörter', 'Orte', 'Personen'].slice(0, 3 + (i % 6)).map((x, j) => cdGia(`lw-t${i}-${j}`, x, 0, 20 + j * 7)),
+                }))),
+                nhomGia('lw-woerter-mit-praepositionen', 'Wörter mit Präpositionen · Words with prepositions', [['verben', 'Verben mit Präpositionen · Verbs'], ['adjektive', 'Adjektive mit Präpositionen · Adjectives'], ['nomen', 'Nomen mit Präpositionen · Nouns']].map(([s, name]) => ({ slug: `lw-g-${s}`, name, topics: ['A1', 'A2', 'B1', 'B2'].map((c, j) => cdGia(`lw-g-${s}-${j}`, c, 0, 14 + j)) }))),
+            ];
+        return { data: { collection: { code: cau ? 'comm' : 'vocab', name: '' }, topic_count: 0, card_count: 0, levels: [], pos: [], groups, current: cau ? null : { group: 'lw-a1', parent: 'lw-k03-im-buero' } } };
+    },
+});
+
+// Trang một chủ đề (đợt 27g): từ vựng có đủ mức thuộc và ảnh; Giao tiếp là câu; lọc bằng ?tien_do=, ?tim=
+const tuGia = (id: number, front: string, vi: string, d: object = {}) => {
+    const article = ['der', 'die', 'das'].find((a) => front.startsWith(`${a} `)) ?? null;
+    return { id, collection: 'vocab', front, article, word: article ? front.slice(4) : front, gender: null, pos: article ? 'noun' : 'verb', forms: null, level: 'A1', image: null, meanings: { vi, en: 'in English' }, audio: null, starred: false, box: 0, ...d };
+};
+const TU_BUERO = [
+    tuGia(1, 'der Schreibtisch', 'bàn làm việc', { box: 4, image_thumb: '/anh/bia/k03-600.jpg' }), tuGia(2, 'der Computer', 'máy tính', { box: 5, image_thumb: '/anh/bia/k12-600.jpg' }), tuGia(3, 'die Besprechung', 'cuộc họp', { box: 2 }),
+    tuGia(4, 'das Büro', 'văn phòng', { box: 3 }), tuGia(5, 'schreiben', 'viết', { box: 1, image_thumb: '/anh/bia/lt-viet-600.jpg' }), tuGia(6, 'der Kollege', 'đồng nghiệp (nam)'), tuGia(7, 'die Kollegin', 'đồng nghiệp (nữ)'), tuGia(8, 'anrufen', 'gọi điện'),
+    tuGia(9, 'der Termin', 'cuộc hẹn'), tuGia(10, 'die Geschäftsführungsbesprechung', 'cuộc họp ban giám đốc, có từ ghép dài để thử chỗ xuống dòng'), tuGia(11, 'das Papier', 'giấy'), tuGia(12, 'drucken', 'in ấn'),
+];
+const trangGia = (name: string, bo: string, cards: ReturnType<typeof tuGia>[], tong: number, levels: number[], due: number, nhom: object, cha: object) => (url: URL) => {
+    const tim = url.searchParams.get('tim') ?? '';
+    const loc = cards.filter((c) => c.front.toLowerCase().includes(tim.toLowerCase()));
+    return {
+        data: {
+            topic: { slug: 'x', name, name_en: null, icon: null, collection: { code: bo, name: '' }, card_count: tong }, parent: cha, group: nhom,
+            levels: [{ level: 1, count: 30 }, { level: 2, count: 12 }], pos: [{ pos: 'noun', count: 30 }, { pos: 'verb', count: 12 }], progress: { due, new: levels[0], levels }, cards: loc,
+            grammar: bo === 'vocab' ? [{ slug: 'x', title: 'Artikel im Akkusativ', title_de: 'Artikel im Akkusativ', title_local: null, level: 'A1' }] : [],
+        },
+        meta: { page: Number(url.searchParams.get('trang') ?? 1), per_page: 20, total: tim ? loc.length : tong, pages: tim ? 1 : Math.ceil(tong / 20) },
+    };
+};
+Object.assign(API, {
+    '/api/v1/chu-de/lw-k03b-x': trangGia('Am Arbeitsplatz — At the workplace', 'vocab', TU_BUERO, 42, [30, 2, 3, 3, 2, 2], 0, { slug: 'lw-a1', name: 'A1' }, { slug: 'lw-k03-im-buero', name: 'Im Büro · In the office' }),
+    '/api/v1/chu-de/lw-k03a-x': trangGia('Berufe — Jobs', 'vocab', TU_BUERO.slice(0, 5), 42, [26, 4, 6, 3, 2, 1], 7, { slug: 'lw-a1', name: 'A1' }, { slug: 'lw-k03-im-buero', name: 'Im Büro · In the office' }),
+    '/api/v1/chu-de/lw-p-0': trangGia('Greetings', 'comm', ['Guten Morgen, wie geht es Ihnen?', 'Schön, dich zu sehen!', 'Darf ich mich vorstellen? Ich bin Anna Weber.', 'Bis morgen!'].map((x, i) => tuGia(20 + i, x, ['Chào buổi sáng, ông bà có khoẻ không?', 'Rất vui được gặp bạn!', 'Cho phép tôi tự giới thiệu. Tôi là Anna Weber.', 'Hẹn mai gặp!'][i], { collection: 'comm', pos: 'phrase', box: i })), 24, [20, 1, 1, 1, 1, 0], 2, { slug: 'lw-redemittel', name: 'Redemittel · Phrases' }, { slug: 'lw-p1-alltag-und-themen', name: 'Alltag und Themen · Everyday topics' }),
+});
+
 export const BIEN_THE: Record<string, () => Record<string, Muc>> = {
     // Thẻ từ khi máy chấm phát âm đang bật (đợt 27f)
     'cham': () => ({

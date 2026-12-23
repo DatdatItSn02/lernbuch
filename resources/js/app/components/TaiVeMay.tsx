@@ -50,13 +50,7 @@ function TaiMotChuDe({ slug, bo, soThe, choTai, gon }: { slug: string; bo: strin
     if (typeof indexedDB === 'undefined' || tt.kieu === 'dang-xem') return null;
     if (!choTai && (tt.kieu === 'chua' || tt.kieu === 'loi')) {
         // Đợt 10: trang chủ đề chỉ có biểu tượng; bấm thì tới trang gói
-        return gon ? (
-            <Link to="/goi?vi=offline" aria-label={`${t('goi.offlineCanGoi')} ${t('goi.xemGoi')}`} title={t('goi.offlineCanGoi')} className={NUT_ICON}>
-                <Lock size={18} aria-hidden="true" />
-            </Link>
-        ) : (
-            <OfflineCanGoi className="mt-3" />
-        );
+        return gon ? <NutKhoaOffline /> : <OfflineCanGoi className="mt-3" />;
     }
 
     const tai = () => {
@@ -170,7 +164,14 @@ function TaiMotGon({ tt, bo, soThe, choTai, tai, xoa }: { tt: TrangThai; bo: str
     );
 }
 
-type TrangThaiMuc = { kieu: 'dang-xem' } | { kieu: 'yen'; coSan: number; loi?: boolean } | { kieu: 'dang-tai'; xong: number; tong: number; dangDung: boolean };
+/** Gói không có học offline: nút hình ổ khoá dẫn tới màn Gói. */
+const NutKhoaOffline = () => (
+    <Link to="/goi?vi=offline" aria-label={`${t('goi.offlineCanGoi')} ${t('goi.xemGoi')}`} title={t('goi.offlineCanGoi')} className={NUT_ICON}>
+        <Lock size={18} aria-hidden="true" />
+    </Link>
+);
+
+type TrangThaiMuc = { kieu: 'dang-xem' } | { kieu: 'yen'; coSan: number; loi?: boolean; vuaTai?: boolean } | { kieu: 'dang-tai'; xong: number; tong: number; dangDung: boolean };
 
 /**
  * Tải cả một mục (các chủ đề con) về máy: tải lần lượt, hiện "Đang tải chủ đề x/y…", Dừng thì dừng sau chủ đề đang tải
@@ -199,7 +200,7 @@ function TaiCaMuc({ slugs, choTai, gon }: { slugs: string[]; choTai: boolean; go
 
     if (typeof indexedDB === 'undefined' || tt.kieu === 'dang-xem' || slugs.length === 0) return null;
     const tong = slugs.length;
-    if (!choTai) return <OfflineCanGoi className="mt-1 mb-2" />;
+    if (!choTai) return gon ? <NutKhoaOffline /> : <OfflineCanGoi className="mt-1 mb-2" />;
 
     const tai = async () => {
         const co = new Set(await demCoSan());
@@ -211,7 +212,7 @@ function TaiCaMuc({ slugs, choTai, gon }: { slugs: string[]; choTai: boolean; go
             ({ xong }) => setTt((cu) => (cu.kieu === 'dang-tai' ? { ...cu, xong } : cu)),
             () => dung.current,
         );
-        setTt({ kieu: 'yen', coSan: (await demCoSan()).length, loi: kq.loi !== null });
+        setTt({ kieu: 'yen', coSan: (await demCoSan()).length, loi: kq.loi !== null, vuaTai: true });
     };
     const bamDung = () => {
         dung.current = true;
@@ -220,32 +221,36 @@ function TaiCaMuc({ slugs, choTai, gon }: { slugs: string[]; choTai: boolean; go
 
     const du = tt.kieu === 'yen' && tt.coSan === tong;
     if (gon) {
-        // Đợt 10: nút chữ nhỏ không viền ở cuối mục đang mở; số chủ đề đã có trên máy đứng sau
+        // Đợt 27g: một nút hình ở hàng nút của chương (đã có đủ trên máy thì là dấu tích); dòng chữ chỉ có khi đang tải hay vừa tải
+        // xong, chiếm trọn một hàng dưới các nút (khối cha là flex-wrap)
+        const dangTai = tt.kieu === 'dang-tai';
+        const ten = du ? t('taiVe.taiLai') : t('taiVe.nutGon');
         return (
-            <div className="flex flex-wrap items-center gap-x-2 py-1">
-                {tt.kieu === 'dang-tai' ? (
-                    <>
-                        <p role="status" className="text-label text-ink-2 tabular-nums">
+            <>
+                <button
+                    type="button"
+                    onClick={() => void tai()}
+                    disabled={dangTai}
+                    aria-label={ten}
+                    title={du ? `${t('taiVe.daTaiGon')}. ${ten}` : ten}
+                    className={`${NUT_ICON} ${du ? 'text-success-ink' : ''}`}
+                >
+                    {dangTai ? <LoaderCircle size={20} aria-hidden="true" className="animate-spin" /> : du ? <CircleCheck size={20} aria-hidden="true" /> : <Download size={20} aria-hidden="true" />}
+                </button>
+                <div role="status" className="order-last flex basis-full flex-wrap items-center justify-end gap-x-2 text-label text-ink-2 tabular-nums empty:hidden">
+                    {tt.kieu === 'dang-tai' && (
+                        <>
                             {t('taiVe.dangTaiMuc', { xong: tt.xong, tong: tt.tong })}
-                        </p>
-                        <button type="button" onClick={bamDung} disabled={tt.dangDung} className={`${NUT_NHO} disabled:opacity-60`}>
-                            <Square size={14} aria-hidden="true" />
-                            {t('taiVe.dung')}
-                        </button>
-                    </>
-                ) : (
-                    <>
-                        <button type="button" onClick={() => void tai()} className={NUT_NHO}>
-                            {du ? <RotateCw size={16} aria-hidden="true" /> : <Download size={16} aria-hidden="true" />}
-                            {du ? t('taiVe.taiLai') : t('taiVe.nutGon')}
-                        </button>
-                        <p role="status" className="text-label text-ink-2 tabular-nums">
-                            {tt.loi && <span className="mr-2 font-semibold text-danger">{t('taiVe.loi')}</span>}
-                            {tt.coSan > 0 && t('taiVe.daTaiMuc', { xong: tt.coSan, tong })}
-                        </p>
-                    </>
-                )}
-            </div>
+                            <button type="button" onClick={bamDung} disabled={tt.dangDung} className={`${NUT_NHO} disabled:opacity-60`}>
+                                <Square size={14} aria-hidden="true" />
+                                {t('taiVe.dung')}
+                            </button>
+                        </>
+                    )}
+                    {tt.kieu === 'yen' && tt.loi && <span className="font-semibold text-danger">{t('taiVe.loi')}</span>}
+                    {tt.kieu === 'yen' && tt.vuaTai && tt.coSan > 0 && <span>{t('taiVe.daTaiMuc', { xong: tt.coSan, tong })}</span>}
+                </div>
+            </>
         );
     }
     return (

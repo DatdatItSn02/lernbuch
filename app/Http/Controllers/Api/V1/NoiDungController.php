@@ -5,9 +5,11 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Support\DichMay\KhoBanDich;
+use App\Support\Goi\Goi;
 use App\Support\Goi\KhoaNoiDung;
 use App\Support\Hoc\PhienHoc;
 use App\Support\Hoc\TienDoThe;
+use App\Support\KhoaHocChuong;
 use App\Support\LuyenTap\DongTu;
 use App\Support\LuyenTap\NguPhap;
 use App\Support\NoiDung;
@@ -115,6 +117,8 @@ class NoiDungController extends Controller
             'levels' => NoiDung::demTheoCap($theoLoaiTu($goc())),
             'pos' => NoiDung::demTheoLoaiTu(NoiDung::locCap($goc(), $cap)),
             'groups' => $nhomRa,
+            // Giao diện L đợt 27g: chương đang học theo lộ trình, để trang Chủ đề mở sẵn (chỉ từ vựng gắn với chương)
+            'current' => $bo === 'vocab' ? KhoaHocChuong::chuDeDangHoc($user, Goi::khiKhoa($user)) : null,
         ]]);
     }
 
