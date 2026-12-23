@@ -67,20 +67,6 @@ dat	vitest	-	resources/js/app/App.test.tsx	App: điều hướng › đường d
 dat	vitest	-	resources/js/app/App.test.tsx	App: điều hướng › Bảng động từ thuộc mục Ngữ pháp, Số nhiều thuộc mục Bài tập
 dat	vitest	-	resources/js/app/App.test.tsx	App: điều hướng › bấm mục điều hướng thì đổi màn hình, đổi tiêu đề và đặt tiêu điểm vào nội dung
 dat	vitest	-	resources/js/app/App.test.tsx	App: điều hướng › trang học và lượt làm bài không có thanh điều hướng
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › tiếng Việt, thay tham số
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › thiếu tham số thì giữ chỗ trống {ten} để dễ thấy, không làm hỏng câu
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › ngôn ngữ chưa có bản dịch (tiếng Anh) thì hiện tiếng Việt, không hiện mã khoá
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › bản dịch thiếu một phần: khoá đã dịch hiện bản dịch, khoá thiếu hiện tiếng Việt; mã vùng dùng bản chung
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › mã ngôn ngữ rỗng hoặc lạ không làm vỡ: dùng tiếng Việt
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › số viết theo tiếng Việt
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › từ điển tiếng Việt: mọi chữ khác rỗng, không thừa khoảng trắng đầu cuối
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	cả màn hình khi tài khoản đặt tiếng Anh mà chưa có bản dịch › Cài đặt vẫn hiện đủ chữ tiếng Việt
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › cùng tập khoá với vi.ts và cùng tham số ở từng khoá (hai vế số nhiều cũng vậy)
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › không còn chữ có dấu tiếng Việt, trừ tên riêng "Tiếng Việt"; không rỗng
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › số nhiều đúng với 0, 1, 2, kể cả n đã qua so() (là chữ)
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › tiếng Việt không có "||" nên không bị cắt; khoá thiếu trong bản dịch thì lùi về tiếng Việt
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	chọn tiếng của trang và tải từ điển › maTrang: cookie hợp lệ thắng <html lang>; cookie lạ bị bỏ; lang có mã vùng; lạ hết thì vi
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	chọn tiếng của trang và tải từ điển › taiNgonNgu("en") nạp từ điển tiếng Anh và đặt <html lang>; "vi" không nạp gì
 dat	vitest	-	resources/js/app/components/AnhNgay.test.tsx	Ảnh của ngày: lớp hiển thị của nhãn › phủ ngang (Hôm nay): điện thoại chỉ hiện nhãn của từ chính, nhãn khác từ md; không nhãn nào vừa hidden vừa inline-flex
 dat	vitest	-	resources/js/app/components/AnhNgay.test.tsx	Ảnh của ngày: lớp hiển thị của nhãn › kiểu lớn (màn Ảnh hôm nay): mọi nhãn hiện, không có nhãn góc
 dat	vitest	-	resources/js/app/components/AnhNgay.test.tsx	Ảnh của ngày: nhãn và phiếu từ › ảnh lớn có đủ nhãn theo toạ độ, chữ Đức có lang="de"
@@ -275,6 +261,20 @@ dat	vitest	-	resources/js/app/components/VanBanMd.test.tsx	VanBanMd: bài ngữ 
 dat	vitest	-	resources/js/app/components/VanBanMd.test.tsx	VanBanMd: bài ngữ pháp có màu › khối trích: Tipp, Achtung, Merke thành ô có nhãn theo tiếng giao diện, bỏ chữ nhận dạng; không có nhãn thì ô thường
 dat	vitest	-	resources/js/app/components/VanBanMd.test.tsx	VanBanMd: bài ngữ pháp có màu › nút nghe đọc cả câu, không đọc dấu *; máy không có giọng Đức thì báo dưới câu
 dat	vitest	-	resources/js/app/components/VanBanMd.test.tsx	VanBanMd: bài ngữ pháp có màu › thuật ngữ và tóm tắt ở bài B2: bảng thuật ngữ có mạo từ màu, ô Tóm tắt
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › tiếng Việt, thay tham số
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › thiếu tham số thì giữ chỗ trống {ten} để dễ thấy, không làm hỏng câu
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › ngôn ngữ chưa có bản dịch (tiếng Anh) thì hiện tiếng Việt, không hiện mã khoá
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › bản dịch thiếu một phần: khoá đã dịch hiện bản dịch, khoá thiếu hiện tiếng Việt; mã vùng dùng bản chung
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › mã ngôn ngữ rỗng hoặc lạ không làm vỡ: dùng tiếng Việt
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › số viết theo tiếng Việt
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › từ điển tiếng Việt: mọi chữ khác rỗng, không thừa khoảng trắng đầu cuối
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	cả màn hình khi tài khoản đặt tiếng Anh mà chưa có bản dịch › Cài đặt vẫn hiện đủ chữ tiếng Việt
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › cùng tập khoá với vi.ts và cùng tham số ở từng khoá (hai vế số nhiều cũng vậy)
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › không còn chữ có dấu tiếng Việt, trừ tên riêng "Tiếng Việt"; không rỗng
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › số nhiều đúng với 0, 1, 2, kể cả n đã qua so() (là chữ)
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › tiếng Việt không có "||" nên không bị cắt; khoá thiếu trong bản dịch thì lùi về tiếng Việt
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	chọn tiếng của trang và tải từ điển › maTrang: cookie hợp lệ thắng <html lang>; cookie lạ bị bỏ; lang có mã vùng; lạ hết thì vi
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	chọn tiếng của trang và tải từ điển › taiNgonNgu("en") nạp từ điển tiếng Anh và đặt <html lang>; "vi" không nạp gì
 dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 1. máy có giọng Đức, thẻ có file: đọc bằng giọng trình duyệt, không tạo Audio; nghe chậm ở 0,6
 dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 2. máy có giọng nam và nữ: từ và câu ví dụ cùng một giọng nữ
 dat	vitest	-	resources/js/app/lib/amThanh.test.ts	nghe: giọng trình duyệt trước, file Piper dự phòng › 3. máy không có giọng Đức, có file: phát file; nghe chậm 0,65, giữ cao độ
@@ -868,6 +868,37 @@ dat	vitest	-	resources/js/app/lib/youtube.test.ts	trình phát YouTube qua postM
 dat	vitest	-	resources/js/app/lib/youtube.test.ts	vị trí và phát tiếp (việc từ, nghe, đọc A2) › YouTube: chưa có tin thì null, nhớ currentTime gần nhất; tiepTuc gửi playVideo
 dat	vitest	-	resources/js/app/lib/youtube.test.ts	vị trí và phát tiếp (việc từ, nghe, đọc A2) › file: vị trí theo currentTime; tiepTuc gọi play mà không đổi currentTime
 dat	vitest	-	resources/js/app/lib/youtube.test.ts	trình phát file › đặt currentTime, phát, dừng ở mốc cuối, đổi playbackRate; lỗi tải thành loi
+dat	vitest	-	resources/js/app/state/store.test.ts	cài đặt lưu trên trình duyệt › chưa lưu gì thì dùng mặc định
+dat	vitest	-	resources/js/app/state/store.test.ts	cài đặt lưu trên trình duyệt › JSON hỏng thì dùng mặc định
+dat	vitest	-	resources/js/app/state/store.test.ts	cài đặt lưu trên trình duyệt › giữ giá trị đúng, bỏ giá trị lạ
+dat	vitest	-	resources/js/app/state/store.test.ts	cài đặt lưu trên trình duyệt › không phải object (null, mảng chuỗi, số) thì về mặc định
+dat	vitest	-	resources/js/app/state/store.test.ts	cài đặt lưu trên trình duyệt › nhận đủ các số từ mới hợp lệ, kể cả "all"
+dat	vitest	-	resources/js/app/state/store.test.ts	cài đặt lưu trên trình duyệt › canPersist báo đúng khi localStorage ghi được
+dat	vitest	-	resources/js/app/state/store.test.ts	reducer › cài đặt gộp phần đổi, không sửa trạng thái cũ
+dat	vitest	-	resources/js/app/state/store.test.ts	reducer › việc lạ thì giữ nguyên trạng thái
+dat	vitest	-	resources/js/app/state/store.test.ts	mùa theo tháng › tháng 0 (đếm từ 0) là winter
+dat	vitest	-	resources/js/app/state/store.test.ts	mùa theo tháng › tháng 1 (đếm từ 0) là winter
+dat	vitest	-	resources/js/app/state/store.test.ts	mùa theo tháng › tháng 2 (đếm từ 0) là spring
+dat	vitest	-	resources/js/app/state/store.test.ts	mùa theo tháng › tháng 4 (đếm từ 0) là spring
+dat	vitest	-	resources/js/app/state/store.test.ts	mùa theo tháng › tháng 5 (đếm từ 0) là summer
+dat	vitest	-	resources/js/app/state/store.test.ts	mùa theo tháng › tháng 7 (đếm từ 0) là summer
+dat	vitest	-	resources/js/app/state/store.test.ts	mùa theo tháng › tháng 8 (đếm từ 0) là autumn
+dat	vitest	-	resources/js/app/state/store.test.ts	mùa theo tháng › tháng 10 (đếm từ 0) là autumn
+dat	vitest	-	resources/js/app/state/store.test.ts	mùa theo tháng › tháng 11 (đếm từ 0) là winter
+dat	vitest	-	resources/js/app/state/store.test.ts	useStore ngoài StoreProvider thì báo lỗi rõ ràng
+dat	vitest	-	resources/js/app/state/store.test.ts	mặc định theo tiếng giao diện › máy chưa lưu, giao diện tiếng Anh: chỉ bật nghĩa tiếng Anh; tiếng Việt giữ mặc định cũ
+dat	vitest	-	resources/js/app/state/store.test.ts	mặc định theo tiếng giao diện › cài đặt đã lưu không bị đổi, kể cả khi giao diện là tiếng Anh; dữ liệu hỏng thì về mặc định của tiếng
+dat	vitest	-	resources/js/app/state/taiKhoan.test.tsx	đổi cài đặt giữa app và API › 0 từ mới mỗi lượt là "tất cả", ngôn ngữ nghĩa là danh sách mã
+dat	vitest	-	resources/js/app/state/taiKhoan.test.tsx	đổi cài đặt giữa app và API › G3 tuần 5: ngày học, giới hạn ôn, trợ năng qua lại với API; giá trị lạ về mặc định; khacNhau thấy từng khoá
+dat	vitest	-	resources/js/app/state/taiKhoan.test.tsx	đổi cài đặt giữa app và API › giá trị lạ từ máy chủ về mặc định, không làm vỡ app
+dat	vitest	-	resources/js/app/state/taiKhoan.test.tsx	đổi cài đặt giữa app và API › chỉ gửi phần đã đổi; không đổi gì thì không gửi
+dat	vitest	-	resources/js/app/state/taiKhoan.test.tsx	TaiKhoanProvider › mở app: áp cài đặt của tài khoản (máy khác đã đổi sang giao diện tối)
+dat	vitest	-	resources/js/app/state/taiKhoan.test.tsx	TaiKhoanProvider › đổi cài đặt: chờ ngừng bấm rồi gửi một lần phần đã đổi, báo đã lưu
+dat	vitest	-	resources/js/app/state/taiKhoan.test.tsx	TaiKhoanProvider › lưu lên máy chủ hỏng: báo rõ, cài đặt trên máy vẫn đổi
+dat	vitest	-	resources/js/app/state/taiKhoan.test.tsx	TaiKhoanProvider › đổi cài đặt khi hồ sơ chưa tải xong (mạng chậm): giữ lựa chọn của người dùng, bản máy chủ không đè, rồi gửi lên
+dat	vitest	-	resources/js/app/state/taiKhoan.test.tsx	TaiKhoanProvider › đổi rồi tải lại trang ngay (chưa kịp gửi): lần mở sau, phần chờ trên máy thắng và được gửi tiếp
+dat	vitest	-	resources/js/app/state/taiKhoan.test.tsx	TaiKhoanProvider › rời trang ngay sau khi đổi: gửi luôn bằng keepalive, không chờ
+dat	vitest	-	resources/js/app/state/taiKhoan.test.tsx	TaiKhoanProvider › không tải được tài khoản (mất mạng): app vẫn chạy, cài đặt lưu trên trình duyệt
 dat	vitest	-	resources/js/app/screens/AnXu.test.tsx	Xu đang ẩn › công tắc đang tắt
 dat	vitest	-	resources/js/app/screens/AnXu.test.tsx	Xu đang ẩn › Thành tích: không có mục Xu, không có nút mua đóng băng, không có Huy hiệu; vẫn có số lượt đóng băng
 dat	vitest	-	resources/js/app/screens/AnXu.test.tsx	Xu đang ẩn › ô chọn chế độ học không ghi số xu
@@ -1211,39 +1242,18 @@ dat	vitest	-	resources/js/app/screens/Tuan9.test.tsx	Cài đặt → Học khi m
 dat	vitest	-	resources/js/app/screens/Tuan9.test.tsx	Cài đặt → Học khi mất mạng (mục 14) › dòng chờ gửi chỉ hiện khi có việc chờ; Gửi ngay gửi cả kết quả bài tập và thay đổi
 dat	vitest	-	resources/js/app/screens/Tuan9.test.tsx	Cài đặt → Học khi mất mạng (mục 14) › không có việc chờ thì không có dòng chờ gửi
 dat	vitest	-	resources/js/app/screens/Tuan9.test.tsx	Cài đặt → Học khi mất mạng (mục 14) › khách xem thử không có phần này
-dat	vitest	-	resources/js/app/state/store.test.ts	cài đặt lưu trên trình duyệt › chưa lưu gì thì dùng mặc định
-dat	vitest	-	resources/js/app/state/store.test.ts	cài đặt lưu trên trình duyệt › JSON hỏng thì dùng mặc định
-dat	vitest	-	resources/js/app/state/store.test.ts	cài đặt lưu trên trình duyệt › giữ giá trị đúng, bỏ giá trị lạ
-dat	vitest	-	resources/js/app/state/store.test.ts	cài đặt lưu trên trình duyệt › không phải object (null, mảng chuỗi, số) thì về mặc định
-dat	vitest	-	resources/js/app/state/store.test.ts	cài đặt lưu trên trình duyệt › nhận đủ các số từ mới hợp lệ, kể cả "all"
-dat	vitest	-	resources/js/app/state/store.test.ts	cài đặt lưu trên trình duyệt › canPersist báo đúng khi localStorage ghi được
-dat	vitest	-	resources/js/app/state/store.test.ts	reducer › cài đặt gộp phần đổi, không sửa trạng thái cũ
-dat	vitest	-	resources/js/app/state/store.test.ts	reducer › việc lạ thì giữ nguyên trạng thái
-dat	vitest	-	resources/js/app/state/store.test.ts	mùa theo tháng › tháng 0 (đếm từ 0) là winter
-dat	vitest	-	resources/js/app/state/store.test.ts	mùa theo tháng › tháng 1 (đếm từ 0) là winter
-dat	vitest	-	resources/js/app/state/store.test.ts	mùa theo tháng › tháng 2 (đếm từ 0) là spring
-dat	vitest	-	resources/js/app/state/store.test.ts	mùa theo tháng › tháng 4 (đếm từ 0) là spring
-dat	vitest	-	resources/js/app/state/store.test.ts	mùa theo tháng › tháng 5 (đếm từ 0) là summer
-dat	vitest	-	resources/js/app/state/store.test.ts	mùa theo tháng › tháng 7 (đếm từ 0) là summer
-dat	vitest	-	resources/js/app/state/store.test.ts	mùa theo tháng › tháng 8 (đếm từ 0) là autumn
-dat	vitest	-	resources/js/app/state/store.test.ts	mùa theo tháng › tháng 10 (đếm từ 0) là autumn
-dat	vitest	-	resources/js/app/state/store.test.ts	mùa theo tháng › tháng 11 (đếm từ 0) là winter
-dat	vitest	-	resources/js/app/state/store.test.ts	useStore ngoài StoreProvider thì báo lỗi rõ ràng
-dat	vitest	-	resources/js/app/state/store.test.ts	mặc định theo tiếng giao diện › máy chưa lưu, giao diện tiếng Anh: chỉ bật nghĩa tiếng Anh; tiếng Việt giữ mặc định cũ
-dat	vitest	-	resources/js/app/state/store.test.ts	mặc định theo tiếng giao diện › cài đặt đã lưu không bị đổi, kể cả khi giao diện là tiếng Anh; dữ liệu hỏng thì về mặc định của tiếng
-dat	vitest	-	resources/js/app/state/taiKhoan.test.tsx	đổi cài đặt giữa app và API › 0 từ mới mỗi lượt là "tất cả", ngôn ngữ nghĩa là danh sách mã
-dat	vitest	-	resources/js/app/state/taiKhoan.test.tsx	đổi cài đặt giữa app và API › G3 tuần 5: ngày học, giới hạn ôn, trợ năng qua lại với API; giá trị lạ về mặc định; khacNhau thấy từng khoá
-dat	vitest	-	resources/js/app/state/taiKhoan.test.tsx	đổi cài đặt giữa app và API › giá trị lạ từ máy chủ về mặc định, không làm vỡ app
-dat	vitest	-	resources/js/app/state/taiKhoan.test.tsx	đổi cài đặt giữa app và API › chỉ gửi phần đã đổi; không đổi gì thì không gửi
-dat	vitest	-	resources/js/app/state/taiKhoan.test.tsx	TaiKhoanProvider › mở app: áp cài đặt của tài khoản (máy khác đã đổi sang giao diện tối)
-dat	vitest	-	resources/js/app/state/taiKhoan.test.tsx	TaiKhoanProvider › đổi cài đặt: chờ ngừng bấm rồi gửi một lần phần đã đổi, báo đã lưu
-dat	vitest	-	resources/js/app/state/taiKhoan.test.tsx	TaiKhoanProvider › lưu lên máy chủ hỏng: báo rõ, cài đặt trên máy vẫn đổi
-dat	vitest	-	resources/js/app/state/taiKhoan.test.tsx	TaiKhoanProvider › đổi cài đặt khi hồ sơ chưa tải xong (mạng chậm): giữ lựa chọn của người dùng, bản máy chủ không đè, rồi gửi lên
-dat	vitest	-	resources/js/app/state/taiKhoan.test.tsx	TaiKhoanProvider › đổi rồi tải lại trang ngay (chưa kịp gửi): lần mở sau, phần chờ trên máy thắng và được gửi tiếp
-dat	vitest	-	resources/js/app/state/taiKhoan.test.tsx	TaiKhoanProvider › rời trang ngay sau khi đổi: gửi luôn bằng keepalive, không chờ
-dat	vitest	-	resources/js/app/state/taiKhoan.test.tsx	TaiKhoanProvider › không tải được tài khoản (mất mạng): app vẫn chạy, cài đặt lưu trên trình duyệt
 dat	vitest	-	resources/js/app/components/de/TuChamPhan.test.tsx	TuChamPhan › mỗi ý một ô; chưa chọn mức thì nút tắt; dòng điểm đổi theo lựa chọn; lỗi thì gửi lại được
 dat	vitest	-	resources/js/app/components/de/TuChamPhan.test.tsx	TuChamPhan › đề không có ý: một ô "Tôi đã làm bài này"; không tải được lượt thì không có dòng điểm, vẫn gửi được
+dat	vitest	-	resources/js/app/components/nghe/ChonTocDo.test.tsx	ChonTocDo › dãy có tên, một mốc được chọn, chỉ mốc đó nằm trong thứ tự Tab
+dat	vitest	-	resources/js/app/components/nghe/ChonTocDo.test.tsx	ChonTocDo › bấm và phím: mũi tên đổi mốc, tới cuối thì vòng lại, Home và End; phím khác không ăn; phím không lọt ra ngoài màn
+dat	vitest	-	resources/js/app/components/nghe/ChonTocDo.test.tsx	ChonTocDo › giuO: bấm không lấy tiêu điểm khỏi ô đang gõ
+dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › bấm nghe đọc đủ các dòng, mỗi người một giọng; nút thành Dừng; đọc xong về như cũ
+dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › đợt 27e: đang nghe mà đổi mốc thì đọc lại câu đó ở tốc độ mới; nút nghe khác trên màn dùng cùng mốc
+dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › bấm Dừng thì ngắt giọng
+dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › máy không có giọng tiếng Đức: báo
+dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › YouTube: trước khi bấm tải không có iframe, chỉ có câu báo; bấm tải thì có iframe youtube-nocookie, không referrerpolicy
+dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › file có mốc: audio ẩn, không điều khiển; không có mốc: hiện điều khiển; gỡ thì báo null
+dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › đợt 7b: bài giọng máy có mốc: không vẽ gì (màn chứa nó có nút phát), đưa máy phát; không mốc (nghe hiểu): có nút nghe lời thoại
 dat	vitest	-	resources/js/app/components/ai/AiTrongApp.test.tsx	Tra từ AI › từ điển không có từ: khối "chưa có" và nút hỏi AI; kết quả có mạo từ, dạng, nghĩa
 dat	vitest	-	resources/js/app/components/ai/AiTrongApp.test.tsx	Tra từ AI › có kết quả thì không có khối AI; AI chưa mở thì cũng không có
 dat	vitest	-	resources/js/app/components/ai/AiTrongApp.test.tsx	Tra từ AI › AI chưa mở: từ không có chỉ báo không có kết quả
@@ -1290,16 +1300,6 @@ dat	vitest	-	resources/js/app/components/ai/OHoiAi.test.tsx	Ô hỏi AI › bộ
 dat	vitest	-	resources/js/app/components/ai/OHoiAi.test.tsx	Ô hỏi AI › dán quá dài: báo, nút gửi tắt, không gửi; không chặn dán
 dat	vitest	-	resources/js/app/components/ai/OHoiAi.test.tsx	Ô hỏi AI › ô trống, toàn số và ký hiệu: báo ngay, không gửi; gõ lại thì hết báo
 dat	vitest	-	resources/js/app/components/ai/OHoiAi.test.tsx	Ô hỏi AI › Ctrl+Enter gửi ở ô nhiều dòng; đúng giới hạn thì gửi được
-dat	vitest	-	resources/js/app/components/nghe/ChonTocDo.test.tsx	ChonTocDo › dãy có tên, một mốc được chọn, chỉ mốc đó nằm trong thứ tự Tab
-dat	vitest	-	resources/js/app/components/nghe/ChonTocDo.test.tsx	ChonTocDo › bấm và phím: mũi tên đổi mốc, tới cuối thì vòng lại, Home và End; phím khác không ăn; phím không lọt ra ngoài màn
-dat	vitest	-	resources/js/app/components/nghe/ChonTocDo.test.tsx	ChonTocDo › giuO: bấm không lấy tiêu điểm khỏi ô đang gõ
-dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › bấm nghe đọc đủ các dòng, mỗi người một giọng; nút thành Dừng; đọc xong về như cũ
-dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › đợt 27e: đang nghe mà đổi mốc thì đọc lại câu đó ở tốc độ mới; nút nghe khác trên màn dùng cùng mốc
-dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › bấm Dừng thì ngắt giọng
-dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai › máy không có giọng tiếng Đức: báo
-dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › YouTube: trước khi bấm tải không có iframe, chỉ có câu báo; bấm tải thì có iframe youtube-nocookie, không referrerpolicy
-dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › file có mốc: audio ẩn, không điều khiển; không có mốc: hiện điều khiển; gỡ thì báo null
-dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › đợt 7b: bài giọng máy có mốc: không vẽ gì (màn chứa nó có nút phát), đưa máy phát; không mốc (nghe hiểu): có nút nghe lời thoại
 dat	vitest	-	resources/js/app/components/noi/GhiNgheLai.test.tsx	GhiNgheLai › ghi, đồng hồ và dải sóng chạy, dừng thì nghe lại được; báo đã ghi xong; Nói lại thu hồi bản cũ
 dat	vitest	-	resources/js/app/components/noi/GhiNgheLai.test.tsx	GhiNgheLai › hết giờ thì tự dừng
 dat	vitest	-	resources/js/app/components/noi/GhiNgheLai.test.tsx	GhiNgheLai › bài mẫu: giọng của máy đọc từng câu; bấm ghi thì bài mẫu dừng
@@ -1311,35 +1311,46 @@ dat	vitest	-	resources/js/app/components/theTu/GhiGon.test.tsx	GhiGon › mở r
 dat	vitest	-	resources/js/app/components/theTu/GhiGon.test.tsx	GhiGon › bấm lại nút micro thì ghi lượt mới
 dat	vitest	-	resources/js/app/components/theTu/GhiGon.test.tsx	GhiGon › trình duyệt chặn micro: báo và chỉ cách bật; vẫn nghe được bài mẫu, nút Bạn khoá
 dat	vitest	-	resources/js/app/components/theTu/GhiGon.test.tsx	GhiGon › đóng khung khi đang ghi thì tắt micro
-dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › tách từ theo dấu phẩy hay xuống dòng, bỏ ô trống
-dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › danh sách bài kèm điểm; nút gợi ý điền chủ đề; soạn bài gửi đúng thân rồi mở bài
-dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › quá 10 từ, từ có ký hiệu, chủ đề trống: báo ngay, không gọi API
-dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › làm bài: chọn đáp án, điền từ, chấm bài thì báo điểm và gửi điểm
-dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › bài không có (404): Không tìm thấy, có đường về danh sách bài
-dat	vitest	-	resources/js/app/screens/ai/DocLen.test.tsx	Hỏi AI đọc lên cho trình đọc màn hình › lúc chờ: dòng "AI đang trả lời…" có role="status"
-dat	vitest	-	resources/js/app/screens/ai/DocLen.test.tsx	Hỏi AI đọc lên cho trình đọc màn hình › kết quả về nằm trong vùng aria-live="polite"
-dat	vitest	-	resources/js/app/screens/ai/DocLen.test.tsx	Hỏi AI đọc lên cho trình đọc màn hình › máy chủ trả 503: câu lỗi nằm trong role="alert", không có kết quả
-dat	vitest	-	resources/js/app/screens/ai/HoiAi.test.tsx	Trang Hỏi AI › AI chưa mở cho tài khoản: không có mục Hỏi AI, mở thẳng đường dẫn thì Không tìm thấy
-dat	vitest	-	resources/js/app/screens/ai/HoiAi.test.tsx	Trang Hỏi AI › có mục Hỏi AI ở thanh trên và nút ở đầu trang điện thoại; chưa đồng ý thì thấy bước đồng ý
-dat	vitest	-	resources/js/app/screens/ai/HoiAi.test.tsx	Trang Hỏi AI › bốn tab; đổi tab ghi vào ?tab; mở bằng ?tab=sua thì vào thẳng tab đó
-dat	vitest	-	resources/js/app/screens/ai/HoiAi.test.tsx	Trang Hỏi AI › Dịch: gửi chữ và chiều dịch; hiện các phần có chữ, ẩn phần rỗng; thẻ HTML hiện nguyên văn; số lượt còn lại
-dat	vitest	-	resources/js/app/screens/ai/HoiAi.test.tsx	Trang Hỏi AI › Sửa ngữ pháp: không có lỗi thì nói rõ; hết lượt thì có giờ có lượt mới, không có nút Thử lại
-dat	vitest	-	resources/js/app/screens/ai/TabHoiAi.test.tsx	Tab Hỏi AI › bấm giải thích: đang trả lời rồi bốn phần; gửi đúng mã thẻ; số lượt còn lại từ máy chủ
-dat	vitest	-	resources/js/app/screens/ai/TabHoiAi.test.tsx	Tab Hỏi AI › phần rỗng bị ẩn; chữ có thẻ HTML hiện nguyên văn, không sinh phần tử
-dat	vitest	-	resources/js/app/screens/ai/TabHoiAi.test.tsx	Tab Hỏi AI › hết lượt: chữ của máy chủ và giờ có lượt mới theo múi giờ tài khoản; không có nút Thử lại
-dat	vitest	-	resources/js/app/screens/ai/TabHoiAi.test.tsx	Tab Hỏi AI › G5 việc lẻ 0: hết ngân sách tháng: chữ của máy chủ, không có giờ có lượt mới, không có nút Thử lại
-dat	vitest	-	resources/js/app/screens/ai/TabHoiAi.test.tsx	Tab Hỏi AI › quá tải hay lỗi tạm thời: chữ của máy chủ và nút Thử lại gọi lại
-dat	vitest	-	resources/js/app/screens/ai/TabHoiAi.test.tsx	Tab Hỏi AI › mất mạng: báo cần có mạng
-dat	vitest	-	resources/js/app/screens/ai/TabHoiAi.test.tsx	Tab Hỏi AI › máy chủ báo cần đồng ý lại: tải lại hồ sơ và hiện bước đồng ý
-dat	vitest	-	resources/js/app/screens/ai/TroChuyen.test.tsx	Trò chuyện › danh sách cuộc cũ; chọn tình huống rồi bắt đầu: tạo cuộc và mở cuộc đó
-dat	vitest	-	resources/js/app/screens/ai/TroChuyen.test.tsx	Trò chuyện › gửi tin: thêm hai tin, phần sửa câu dưới tin của bạn, nghĩa tiếng Việt bấm mới hiện, ô nhập trống lại
-dat	vitest	-	resources/js/app/screens/ai/TroChuyen.test.tsx	Trò chuyện › gửi hai tin liền nhau trong cùng cuộc: cả bốn tin hiện theo thứ tự
-dat	vitest	-	resources/js/app/screens/ai/TroChuyen.test.tsx	Trò chuyện › AI lỗi: chữ vẫn còn trong ô, có nút Thử lại
-dat	vitest	-	resources/js/app/screens/ai/TroChuyen.test.tsx	Trò chuyện › cuộc không có (404): Không tìm thấy, có đường về danh sách
-dat	vitest	-	resources/js/app/screens/ai/TroChuyen.test.tsx	Trò chuyện › xoá: hỏi lại; Huỷ thì thôi; Xoá hẳn thì gọi xoá rồi về danh sách
-dat	vitest	-	resources/js/app/screens/ai/VeLaiL.test.tsx	Đường quay lại ở Hỏi AI › L, cuộc trò chuyện: link có biểu tượng, tên không có mũi tên chữ
-dat	vitest	-	resources/js/app/screens/ai/VeLaiL.test.tsx	Đường quay lại ở Hỏi AI › L, bài học AI: link tới danh sách bài, có biểu tượng
-dat	vitest	-	resources/js/app/screens/ai/VeLaiL.test.tsx	Đường quay lại ở Hỏi AI › giao diện cũ: chữ bắt đầu bằng ←, không có biểu tượng
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt › đổi giao diện tối: gắn data-theme lên html và lưu lại
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt › cỡ chữ, số từ mới, thứ tiếng của nghĩa đều lưu; không còn mục Cành theo mùa (đợt 27), mùa đã lưu vẫn giữ
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt › mở lại app thì dùng cài đặt đã lưu
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt › dữ liệu lưu bị hỏng thì dùng mặc định, không vỡ trang
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt › giá trị lạ trong dữ liệu lưu bị bỏ, giá trị đúng giữ lại
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt › trình duyệt chặn lưu thì báo rõ, cài đặt vẫn đổi được trong lúc dùng
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: rung khi chạm › máy rung được thì có công tắc, mặc định bật; tắt thì nhớ cho lần sau
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: rung khi chạm › máy không rung được (iPhone) thì không có công tắc
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: phần tài khoản › chọn mục tiêu, cấp muốn đạt và trình độ cho AI: gửi lên tài khoản, báo đã lưu
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: phần tài khoản › lỗi: máy chủ từ chối mục tiêu thì báo lỗi của máy chủ thay cho Đã lưu
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: phần tài khoản › tên để trống thì báo ngay, không gửi; máy chủ từ chối thì hiện lỗi của máy chủ
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: phần tài khoản › xem thử (tài khoản khách chung): không có hồ sơ, máy đang đăng nhập, đăng xuất, nhắc học; mục tiêu vẫn chọn được
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: phần tài khoản › tài khoản thường: có hồ sơ ở nhóm Gói và tài khoản, nút đăng xuất ở cuối danh sách nhóm
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: phần tài khoản › danh sách máy đang đăng nhập: ghi rõ máy này; đăng xuất máy khác cần đúng mật khẩu
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: phần tài khoản › có nút đăng xuất gửi về trang đăng xuất của máy chủ
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: cài app và đăng xuất trên máy học offline › đăng xuất: gửi nốt lượt chấm, dọn chủ đề đã tải, phiên dở và bản lưu trên máy, rồi mới gửi form
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: cài app và đăng xuất trên máy học offline › không có mạng thì báo cần có mạng để đăng xuất, không gửi form
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: cài app và đăng xuất trên máy học offline › cài app: trình duyệt cho cài thì có nút mở hộp cài; chưa cho thì hướng dẫn cài từ menu trình duyệt
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: mục AI › AI chưa mở cho tài khoản: không có mục AI
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: mục AI › đã đồng ý: bấm Rút đồng ý thì gửi granted false rồi hiện câu chưa đồng ý
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: mục AI › G5 việc lẻ 0: rút đồng ý gửi đúng phiên bản máy chủ đưa (gồm bậc)
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: mục AI › chưa khai ngày sinh hay chưa đủ tuổi: một câu giải thích, không có nút
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: tiếng giao diện › nhóm đầu trang, tên tiếng viết bằng chính tiếng đó và có lang
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: tiếng giao diện › chọn English: lưu vào hồ sơ, ghi cookie, xoá bản API cũ (giữ âm thanh), rồi tải lại trang
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: tiếng giao diện › máy chủ lỗi hoặc mất mạng: báo lỗi, không tải lại, không ghi cookie, vẫn chọn tiếng cũ
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: tiếng giao diện › chưa đăng nhập: không gọi máy chủ, chỉ ghi cookie rồi tải lại; chọn lại tiếng đang dùng thì không làm gì
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: phần Gói (G4 tuần 2) › Free: tên gói và link xem quyền lợi; phần Học khi mất mạng có dòng "thuộc gói Premium"
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: phần Gói (G4 tuần 2) › công tắc bật: ghi "Miễn phí trong thời gian beta", không có dòng tải về máy thuộc Premium
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: phần Gói (G4 tuần 2) › lỗi: bản lưu cũ thiếu plan thì không có phần Gói, vẫn có hồ sơ
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: danh sách nhóm › mỗi dòng ghi giá trị đang đặt; bấm vào thì mở nhóm, nút quay lại về danh sách
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: danh sách nhóm › nhắc học: đang tắt, hay qua cả hai kênh
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: danh sách nhóm › lỗi: nhóm lạ trên địa chỉ thì về danh sách; mất mạng lúc mở thì chỉ còn nhóm nằm trên máy
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: danh sách nhóm › nhắc học không tải được: báo lỗi và có nút Thử lại
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: danh sách nhóm › máy tính › hai khung: /cai-dat mở sẵn Hiển thị; đổi nhóm thì danh sách, tiêu điểm giữ nguyên, khung phải lên đầu
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: danh sách nhóm › máy tính › đăng xuất nằm dưới danh sách ở mọi nhóm
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: giao diện theo máy › chọn Theo máy: theo bản sáng tối của máy, đổi ngay khi máy đổi, gửi lên tài khoản là auto
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: giao diện theo máy › đã chọn Sáng hay Tối thì không theo máy
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: trình độ của lộ trình › hiện trình độ đang học; đổi trong phiếu thì lưu cho lộ trình
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: trình độ của lộ trình › lỗi: máy chủ không lưu được thì báo, trình độ vẫn như cũ
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: trình độ của lộ trình › chưa có lộ trình thì không có ô này
 dat	vitest	-	resources/js/app/screens/de/DanhSachDe.test.tsx	Đề luyện: danh sách (đợt 27i) › mở sẵn trình độ đang học; đề đang làm dở được mời trước; kết quả ở cuối dòng, phần còn lại cho trình đọc
 dat	vitest	-	resources/js/app/screens/de/DanhSachDe.test.tsx	Đề luyện: danh sách (đợt 27i) › đề theo mô-đun gom mỗi bộ một khối; đề luyện viết và đề khác gấp lại; cấp không có đề thi thử thì mở sẵn
 dat	vitest	-	resources/js/app/screens/de/DanhSachDe.test.tsx	Đề luyện: danh sách (đợt 27i) › làm hết đề của cấp: mời sang cấp kế; đề còn lại bị khoá: mời xem gói
@@ -1404,46 +1415,6 @@ dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Trợ giúp › chưa
 dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Trợ giúp › Cài đặt có mục Trợ giúp với hai liên kết
 dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Đánh dấu bài ngữ pháp đã đọc › danh sách có dấu tích ở bài đã đọc và dòng Đã đọc n/tong ở chương
 dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Đánh dấu bài ngữ pháp đã đọc › bấm Đánh dấu đã đọc: nút đổi ngay, gửi PUT; lỗi mạng thì trả nút về như cũ và báo
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt › đổi giao diện tối: gắn data-theme lên html và lưu lại
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt › cỡ chữ, số từ mới, thứ tiếng của nghĩa đều lưu; không còn mục Cành theo mùa (đợt 27), mùa đã lưu vẫn giữ
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt › mở lại app thì dùng cài đặt đã lưu
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt › dữ liệu lưu bị hỏng thì dùng mặc định, không vỡ trang
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt › giá trị lạ trong dữ liệu lưu bị bỏ, giá trị đúng giữ lại
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt › trình duyệt chặn lưu thì báo rõ, cài đặt vẫn đổi được trong lúc dùng
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: rung khi chạm › máy rung được thì có công tắc, mặc định bật; tắt thì nhớ cho lần sau
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: rung khi chạm › máy không rung được (iPhone) thì không có công tắc
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: phần tài khoản › chọn mục tiêu, cấp muốn đạt và trình độ cho AI: gửi lên tài khoản, báo đã lưu
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: phần tài khoản › lỗi: máy chủ từ chối mục tiêu thì báo lỗi của máy chủ thay cho Đã lưu
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: phần tài khoản › tên để trống thì báo ngay, không gửi; máy chủ từ chối thì hiện lỗi của máy chủ
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: phần tài khoản › xem thử (tài khoản khách chung): không có hồ sơ, máy đang đăng nhập, đăng xuất, nhắc học; mục tiêu vẫn chọn được
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: phần tài khoản › tài khoản thường: có hồ sơ ở nhóm Gói và tài khoản, nút đăng xuất ở cuối danh sách nhóm
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: phần tài khoản › danh sách máy đang đăng nhập: ghi rõ máy này; đăng xuất máy khác cần đúng mật khẩu
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: phần tài khoản › có nút đăng xuất gửi về trang đăng xuất của máy chủ
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: cài app và đăng xuất trên máy học offline › đăng xuất: gửi nốt lượt chấm, dọn chủ đề đã tải, phiên dở và bản lưu trên máy, rồi mới gửi form
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: cài app và đăng xuất trên máy học offline › không có mạng thì báo cần có mạng để đăng xuất, không gửi form
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: cài app và đăng xuất trên máy học offline › cài app: trình duyệt cho cài thì có nút mở hộp cài; chưa cho thì hướng dẫn cài từ menu trình duyệt
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: mục AI › AI chưa mở cho tài khoản: không có mục AI
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: mục AI › đã đồng ý: bấm Rút đồng ý thì gửi granted false rồi hiện câu chưa đồng ý
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: mục AI › G5 việc lẻ 0: rút đồng ý gửi đúng phiên bản máy chủ đưa (gồm bậc)
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: mục AI › chưa khai ngày sinh hay chưa đủ tuổi: một câu giải thích, không có nút
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: tiếng giao diện › nhóm đầu trang, tên tiếng viết bằng chính tiếng đó và có lang
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: tiếng giao diện › chọn English: lưu vào hồ sơ, ghi cookie, xoá bản API cũ (giữ âm thanh), rồi tải lại trang
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: tiếng giao diện › máy chủ lỗi hoặc mất mạng: báo lỗi, không tải lại, không ghi cookie, vẫn chọn tiếng cũ
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: tiếng giao diện › chưa đăng nhập: không gọi máy chủ, chỉ ghi cookie rồi tải lại; chọn lại tiếng đang dùng thì không làm gì
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: phần Gói (G4 tuần 2) › Free: tên gói và link xem quyền lợi; phần Học khi mất mạng có dòng "thuộc gói Premium"
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: phần Gói (G4 tuần 2) › công tắc bật: ghi "Miễn phí trong thời gian beta", không có dòng tải về máy thuộc Premium
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: phần Gói (G4 tuần 2) › lỗi: bản lưu cũ thiếu plan thì không có phần Gói, vẫn có hồ sơ
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: danh sách nhóm › mỗi dòng ghi giá trị đang đặt; bấm vào thì mở nhóm, nút quay lại về danh sách
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: danh sách nhóm › nhắc học: đang tắt, hay qua cả hai kênh
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: danh sách nhóm › lỗi: nhóm lạ trên địa chỉ thì về danh sách; mất mạng lúc mở thì chỉ còn nhóm nằm trên máy
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: danh sách nhóm › nhắc học không tải được: báo lỗi và có nút Thử lại
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: danh sách nhóm › máy tính › hai khung: /cai-dat mở sẵn Hiển thị; đổi nhóm thì danh sách, tiêu điểm giữ nguyên, khung phải lên đầu
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: danh sách nhóm › máy tính › đăng xuất nằm dưới danh sách ở mọi nhóm
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: giao diện theo máy › chọn Theo máy: theo bản sáng tối của máy, đổi ngay khi máy đổi, gửi lên tài khoản là auto
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: giao diện theo máy › đã chọn Sáng hay Tối thì không theo máy
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: trình độ của lộ trình › hiện trình độ đang học; đổi trong phiếu thì lưu cho lộ trình
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: trình độ của lộ trình › lỗi: máy chủ không lưu được thì báo, trình độ vẫn như cũ
-dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: trình độ của lộ trình › chưa có lộ trình thì không có ô này
 dat	vitest	-	resources/js/app/screens/hoc/CardL.test.tsx	Flashcard ở giao diện L › thẻ phẳng: h1 là từ, nhãn mức không ghép giai đoạn, không có lề vở
 dat	vitest	-	resources/js/app/screens/hoc/CardL.test.tsx	Flashcard ở giao diện L › thẻ mới có nhãn Từ mới; Space lật: đáp án giữ tiêu điểm, câu hỏi và 4 nút chấm có phím 1–4
 dat	vitest	-	resources/js/app/screens/hoc/CardL.test.tsx	Flashcard ở giao diện L › chấm Tốt: gửi rating 2 (Tốt), sang thẻ kế; bấm chuột thì tiêu điểm vào nút Lật thẻ
@@ -1476,6 +1447,24 @@ dat	vitest	-	resources/js/app/screens/hoc/PhienLuyenL.test.tsx	Chế độ luy�
 dat	vitest	-	resources/js/app/screens/hoc/PhienLuyenL.test.tsx	Chế độ luyện ở giao diện L › Typing: h1 là câu hỏi, có ô nhập
 dat	vitest	-	resources/js/app/screens/hoc/PhienLuyenL.test.tsx	Chế độ luyện ở giao diện L › Typing: trả lời xong thì đáp án có nút nghe từ, không lặp lại nghĩa đã là đề bài; ô gõ và khối báo cùng nói đúng
 dat	vitest	-	resources/js/app/screens/hoc/PhienLuyenL.test.tsx	Chế độ luyện ở giao diện L › Đặt câu: đề là bản dịch của câu; câu chưa có bản dịch thì đề là nghĩa của từ
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › nhánh, tổng có thanh tiến độ, tiếp theo, các cấp, module xong, bảng kỹ năng; không nói đạt cấp
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › đổi nhánh gọi PUT và hiện dữ liệu mới; lỗi thì báo và giữ nhánh cũ
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › khách xem thử: hộp chọn bị khoá
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › mọi nhánh 0 module: câu "đang được soạn"; nhánh đang dùng 0 module: câu chọn nhánh khác
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › thanh điều hướng: không có mục riêng; đang ở Lộ trình thì Hôm nay sáng
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › ô bấm chỉ có nhánh có module; bấm nhánh khác gọi PUT; bấm lại nhánh đang chọn thì không
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › lỗi: PUT 500 thì báo và giữ nhánh cũ
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › khách xem thử: các nút bị khoá
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › chỉ một nhánh có module thì không có nhóm Nhánh
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › nhánh đang dùng 0 module: nút của nó có mặt và đang chọn; câu chọn nhánh khác
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › Tiếp theo: nút Học tiếp có mô tả là mục tiếp
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › lỗi: không có next thì không có nút Học tiếp
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › module là dòng bấm được: tiến độ, ô Xong, lang; trang chỉ còn thanh tổng
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › một module: mục là dòng bấm được; chưa làm thì không có ô và không có chữ "Chưa làm"
+dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện cũ › còn ô chọn Nhánh, không có nút Học tiếp
+dat	vitest	-	resources/js/app/screens/loTrinh/ModuleLoTrinh.test.tsx	Module của lộ trình › dòng tổng, thanh tiến độ, mô tả, mục đúng thứ tự, link, lang, trạng thái bốn dạng
+dat	vitest	-	resources/js/app/screens/loTrinh/ModuleLoTrinh.test.tsx	Module của lộ trình › module xong: câu báo xong; tên tiếng Anh có lang
+dat	vitest	-	resources/js/app/screens/loTrinh/ModuleLoTrinh.test.tsx	Module của lộ trình › 404 thì trang không thấy
 dat	vitest	-	resources/js/app/screens/khoaHoc/ChonTrinhDo.test.tsx	ChonTrinhDo › đủ các cấp kèm mô tả, cấp nhỏ nhất được chọn sẵn, nhãn Premium; gửi PUT rồi gọi onXong
 dat	vitest	-	resources/js/app/screens/khoaHoc/ChonTrinhDo.test.tsx	ChonTrinhDo › máy chủ lỗi: báo lỗi, không gọi onXong, nút bật lại
 dat	vitest	-	resources/js/app/screens/khoaHoc/ChonTrinhDo.test.tsx	ChonTrinhDo › có link tới bài kiểm tra xếp trình độ (lộ trình học đợt 4)
@@ -1521,24 +1510,6 @@ dat	vitest	-	resources/js/app/screens/khoaHoc/XepTrinhDo.test.tsx	Bài kiểm tr
 dat	vitest	-	resources/js/app/screens/khoaHoc/XepTrinhDo.test.tsx	Bài kiểm tra xếp trình độ › cấp kế không có câu: gợi ý cấp đó, dòng chưa có câu
 dat	vitest	-	resources/js/app/screens/khoaHoc/XepTrinhDo.test.tsx	Bài kiểm tra xếp trình độ › cấp đầu không có câu hay API 422: chưa có câu, link tự chọn; API 500: thử lại được
 dat	vitest	-	resources/js/app/screens/khoaHoc/XepTrinhDo.test.tsx	Bài kiểm tra xếp trình độ › Làm lại về màn mở đầu và gọi API lại
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › nhánh, tổng có thanh tiến độ, tiếp theo, các cấp, module xong, bảng kỹ năng; không nói đạt cấp
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › đổi nhánh gọi PUT và hiện dữ liệu mới; lỗi thì báo và giữ nhánh cũ
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › khách xem thử: hộp chọn bị khoá
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › mọi nhánh 0 module: câu "đang được soạn"; nhánh đang dùng 0 module: câu chọn nhánh khác
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinh.test.tsx	Lộ trình học › thanh điều hướng: không có mục riêng; đang ở Lộ trình thì Hôm nay sáng
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › ô bấm chỉ có nhánh có module; bấm nhánh khác gọi PUT; bấm lại nhánh đang chọn thì không
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › lỗi: PUT 500 thì báo và giữ nhánh cũ
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › khách xem thử: các nút bị khoá
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › chỉ một nhánh có module thì không có nhóm Nhánh
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › nhánh đang dùng 0 module: nút của nó có mặt và đang chọn; câu chọn nhánh khác
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › Tiếp theo: nút Học tiếp có mô tả là mục tiếp
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › lỗi: không có next thì không có nút Học tiếp
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › module là dòng bấm được: tiến độ, ô Xong, lang; trang chỉ còn thanh tổng
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện L › một module: mục là dòng bấm được; chưa làm thì không có ô và không có chữ "Chưa làm"
-dat	vitest	-	resources/js/app/screens/loTrinh/LoTrinhL.test.tsx	Lộ trình ở giao diện cũ › còn ô chọn Nhánh, không có nút Học tiếp
-dat	vitest	-	resources/js/app/screens/loTrinh/ModuleLoTrinh.test.tsx	Module của lộ trình › dòng tổng, thanh tiến độ, mô tả, mục đúng thứ tự, link, lang, trạng thái bốn dạng
-dat	vitest	-	resources/js/app/screens/loTrinh/ModuleLoTrinh.test.tsx	Module của lộ trình › module xong: câu báo xong; tên tiếng Anh có lang
-dat	vitest	-	resources/js/app/screens/loTrinh/ModuleLoTrinh.test.tsx	Module của lộ trình › 404 thì trang không thấy
 dat	vitest	-	resources/js/app/screens/luyenTap/CanhBaiTap.test.tsx	cảnh bài tập › không chữ nào của đề nằm trong dải ảnh
 dat	vitest	-	resources/js/app/screens/luyenTap/CanhBaiTap.test.tsx	cảnh bài tập › đề số: ô lật theo số từ đã gõ; sai thì chỉ đúng ô sai, sửa từng chữ và đếm số đúng
 dat	vitest	-	resources/js/app/screens/luyenTap/CanhBaiTap.test.tsx	cảnh bài tập › máy chạm: có phím ß và nút Kiểm tra trên thanh nhập; chấm đúng thì thanh nhường chỗ cho dải kết quả
@@ -1718,6 +1689,35 @@ dat	vitest	-	resources/js/app/screens/viet/DanhSachViet.test.tsx	Bài viết: da
 dat	vitest	-	resources/js/app/screens/viet/DanhSachViet.test.tsx	Bài viết: danh sách › mở sẵn trình độ đang học; đổi cấp trong phiếu
 dat	vitest	-	resources/js/app/screens/viet/DanhSachViet.test.tsx	Bài viết: danh sách › chưa có đề thì có câu báo
 dat	vitest	-	resources/js/app/screens/viet/DanhSachViet.test.tsx	kiểu của đề (Đức–Anh đợt 5) › đề tự do nói khoảng số từ; biểu mẫu và viết lại câu nói tên kiểu
+dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › tách từ theo dấu phẩy hay xuống dòng, bỏ ô trống
+dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › danh sách bài kèm điểm; nút gợi ý điền chủ đề; soạn bài gửi đúng thân rồi mở bài
+dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › quá 10 từ, từ có ký hiệu, chủ đề trống: báo ngay, không gọi API
+dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › làm bài: chọn đáp án, điền từ, chấm bài thì báo điểm và gửi điểm
+dat	vitest	-	resources/js/app/screens/ai/BaiHocAi.test.tsx	Bài học AI › bài không có (404): Không tìm thấy, có đường về danh sách bài
+dat	vitest	-	resources/js/app/screens/ai/DocLen.test.tsx	Hỏi AI đọc lên cho trình đọc màn hình › lúc chờ: dòng "AI đang trả lời…" có role="status"
+dat	vitest	-	resources/js/app/screens/ai/DocLen.test.tsx	Hỏi AI đọc lên cho trình đọc màn hình › kết quả về nằm trong vùng aria-live="polite"
+dat	vitest	-	resources/js/app/screens/ai/DocLen.test.tsx	Hỏi AI đọc lên cho trình đọc màn hình › máy chủ trả 503: câu lỗi nằm trong role="alert", không có kết quả
+dat	vitest	-	resources/js/app/screens/ai/HoiAi.test.tsx	Trang Hỏi AI › AI chưa mở cho tài khoản: không có mục Hỏi AI, mở thẳng đường dẫn thì Không tìm thấy
+dat	vitest	-	resources/js/app/screens/ai/HoiAi.test.tsx	Trang Hỏi AI › có mục Hỏi AI ở thanh trên và nút ở đầu trang điện thoại; chưa đồng ý thì thấy bước đồng ý
+dat	vitest	-	resources/js/app/screens/ai/HoiAi.test.tsx	Trang Hỏi AI › bốn tab; đổi tab ghi vào ?tab; mở bằng ?tab=sua thì vào thẳng tab đó
+dat	vitest	-	resources/js/app/screens/ai/HoiAi.test.tsx	Trang Hỏi AI › Dịch: gửi chữ và chiều dịch; hiện các phần có chữ, ẩn phần rỗng; thẻ HTML hiện nguyên văn; số lượt còn lại
+dat	vitest	-	resources/js/app/screens/ai/HoiAi.test.tsx	Trang Hỏi AI › Sửa ngữ pháp: không có lỗi thì nói rõ; hết lượt thì có giờ có lượt mới, không có nút Thử lại
+dat	vitest	-	resources/js/app/screens/ai/TabHoiAi.test.tsx	Tab Hỏi AI › bấm giải thích: đang trả lời rồi bốn phần; gửi đúng mã thẻ; số lượt còn lại từ máy chủ
+dat	vitest	-	resources/js/app/screens/ai/TabHoiAi.test.tsx	Tab Hỏi AI › phần rỗng bị ẩn; chữ có thẻ HTML hiện nguyên văn, không sinh phần tử
+dat	vitest	-	resources/js/app/screens/ai/TabHoiAi.test.tsx	Tab Hỏi AI › hết lượt: chữ của máy chủ và giờ có lượt mới theo múi giờ tài khoản; không có nút Thử lại
+dat	vitest	-	resources/js/app/screens/ai/TabHoiAi.test.tsx	Tab Hỏi AI › G5 việc lẻ 0: hết ngân sách tháng: chữ của máy chủ, không có giờ có lượt mới, không có nút Thử lại
+dat	vitest	-	resources/js/app/screens/ai/TabHoiAi.test.tsx	Tab Hỏi AI › quá tải hay lỗi tạm thời: chữ của máy chủ và nút Thử lại gọi lại
+dat	vitest	-	resources/js/app/screens/ai/TabHoiAi.test.tsx	Tab Hỏi AI › mất mạng: báo cần có mạng
+dat	vitest	-	resources/js/app/screens/ai/TabHoiAi.test.tsx	Tab Hỏi AI › máy chủ báo cần đồng ý lại: tải lại hồ sơ và hiện bước đồng ý
+dat	vitest	-	resources/js/app/screens/ai/TroChuyen.test.tsx	Trò chuyện › danh sách cuộc cũ; chọn tình huống rồi bắt đầu: tạo cuộc và mở cuộc đó
+dat	vitest	-	resources/js/app/screens/ai/TroChuyen.test.tsx	Trò chuyện › gửi tin: thêm hai tin, phần sửa câu dưới tin của bạn, nghĩa tiếng Việt bấm mới hiện, ô nhập trống lại
+dat	vitest	-	resources/js/app/screens/ai/TroChuyen.test.tsx	Trò chuyện › gửi hai tin liền nhau trong cùng cuộc: cả bốn tin hiện theo thứ tự
+dat	vitest	-	resources/js/app/screens/ai/TroChuyen.test.tsx	Trò chuyện › AI lỗi: chữ vẫn còn trong ô, có nút Thử lại
+dat	vitest	-	resources/js/app/screens/ai/TroChuyen.test.tsx	Trò chuyện › cuộc không có (404): Không tìm thấy, có đường về danh sách
+dat	vitest	-	resources/js/app/screens/ai/TroChuyen.test.tsx	Trò chuyện › xoá: hỏi lại; Huỷ thì thôi; Xoá hẳn thì gọi xoá rồi về danh sách
+dat	vitest	-	resources/js/app/screens/ai/VeLaiL.test.tsx	Đường quay lại ở Hỏi AI › L, cuộc trò chuyện: link có biểu tượng, tên không có mũi tên chữ
+dat	vitest	-	resources/js/app/screens/ai/VeLaiL.test.tsx	Đường quay lại ở Hỏi AI › L, bài học AI: link tới danh sách bài, có biểu tượng
+dat	vitest	-	resources/js/app/screens/ai/VeLaiL.test.tsx	Đường quay lại ở Hỏi AI › giao diện cũ: chữ bắt đầu bằng ←, không có biểu tượng
 dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: khung › không có ?b: vào bước chưa xong đầu tiên; thanh trên (mã bài, số bước chỉ còn trong tên đọc), nút xem cả bài
 dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: khung › chưa xong khối nào: bước 1, tiêu đề theo tiếng giao diện, không có dòng dịch tên
 dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: khung › "Tiếp" gửi PUT đúng khối rồi sang bước kế, đưa focus vào tiêu đề; khối đã xong thì không gửi
