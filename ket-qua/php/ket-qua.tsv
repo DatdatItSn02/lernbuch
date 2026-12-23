@@ -2363,7 +2363,7 @@ dat	pest	-	tests/Feature/TrangChuLTest.php	có ảnh của ngày: ảnh nền ba
 dat	pest	-	tests/Feature/TrangChuLTest.php	ảnh của ngày: tối đa bốn thẻ, từ chính đứng đầu, góc cận theo x, y của từ; một từ thì tiêu đề số ít
 dat	pest	-	tests/Feature/TrangChuLTest.php	lộ trình: có chương thì có dải ảnh theo thứ tự, số chương, cấp cao nhất, các chặng có chương; chương nháp không tính
 dat	pest	-	tests/Feature/TrangChuLTest.php	lộ trình: chỉ có chương A1 thì một chặng, câu không ghi cấp; không có chương thì không có khối, khối kết dự phòng
-bo_qua	pest	-	tests/Feature/TrangChuLTest.php	kỹ năng: chỉ ô có số lớn hơn 0, số viết theo tiếng; dưới ba ô thì ẩn cả khối
+bo_qua	pest	-	tests/Feature/TrangChuLTest.php	kỹ năng: chỉ ô có nội dung, mỗi ô chỉ có tên (đợt 27); dưới ba ô thì ẩn cả khối
 dat	pest	-	tests/Feature/TrangChuLTest.php	nhớ đệm số liệu dạng cũ (chỉ the, bai, cau) không làm trang chủ lỗi: khoá mới, thiếu khoá thì lấy 0
 dat	pest	-	tests/Feature/TrangChuTest.php	hai tiếng: câu chính, câu giới thiệu, dòng beta, link pháp lý và dòng "Bản …" with data set "dataset "vi""
 dat	pest	-	tests/Feature/TrangChuTest.php	hai tiếng: câu chính, câu giới thiệu, dòng beta, link pháp lý và dòng "Bản …" with data set "dataset "en""
