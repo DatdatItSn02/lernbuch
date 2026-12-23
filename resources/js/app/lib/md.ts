@@ -64,19 +64,21 @@ export function tachMd(chu: string): KhoiMd[] {
     return ra;
 }
 
-const MANH = /\*\*\*([^*\n]+?)\*\*\*|\*\*([^*\n]+?)\*\*|(?<![*\w])\*(?![\s*])([^*\n]+?)(?<![\s*])\*(?![*\w])/g;
+// Trong đậm được có đoạn *nghiêng*, trong nghiêng được có đoạn **đậm** (nội dung khoá học: "**3. *sein*.**").
+const MANH =
+    /\*\*\*([^*\n]+?)\*\*\*|\*\*((?:[^*\n]|\*(?!\*)[^*\n]+?\*(?=\*\*(?!\*)|[^*]))+?)\*\*|(?<![*\w])\*(?![\s*])((?:[^*\n]|\*\*[^*\n]+?\*\*)+?)(?<!\s)\*(?![*\w])/g;
 
-/** Chữ trong một dòng thành mảnh thường, đậm, nghiêng, đậm nghiêng. Dấu * lẻ để nguyên. */
-export function manhMd(chu: string): ManhMd[] {
+/** Chữ trong một dòng thành mảnh thường, đậm, nghiêng, đậm nghiêng; đậm lồng nghiêng (và ngược lại) ra đủ hai. Dấu * lẻ để nguyên. */
+export function manhMd(chu: string, dam = false, nghieng = false): ManhMd[] {
     const ra: ManhMd[] = [];
     let cuoi = 0;
     for (const m of chu.matchAll(MANH)) {
-        if (m.index > cuoi) ra.push({ chu: chu.slice(cuoi, m.index), dam: false, nghieng: false });
+        if (m.index > cuoi) ra.push({ chu: chu.slice(cuoi, m.index), dam, nghieng });
         if (m[1] !== undefined) ra.push({ chu: m[1], dam: true, nghieng: true });
-        else if (m[2] !== undefined) ra.push({ chu: m[2], dam: true, nghieng: false });
-        else ra.push({ chu: m[3], dam: false, nghieng: true });
+        else if (m[2] !== undefined) ra.push(...manhMd(m[2], true, nghieng));
+        else ra.push(...manhMd(m[3], dam, true));
         cuoi = m.index + m[0].length;
     }
-    if (cuoi < chu.length) ra.push({ chu: chu.slice(cuoi), dam: false, nghieng: false });
+    if (cuoi < chu.length) ra.push({ chu: chu.slice(cuoi), dam, nghieng });
     return ra;
 }

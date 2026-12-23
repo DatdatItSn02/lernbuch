@@ -54,7 +54,7 @@ export default function HoiAi() {
             </div>
             <div className="mt-4">
                 <CongAi>
-                    <div ref={tabsRef} role="tablist" aria-label={t('ai.trang.cacMuc')} onKeyDown={onKey} className="flex overflow-x-auto border-b border-line px-2 md:px-6">
+                    <div ref={tabsRef} role="tablist" aria-label={t('ai.trang.cacMuc')} onKeyDown={onKey} className="flex overflow-x-auto overflow-y-hidden border-b border-line px-2 md:px-6">
                         {TAB.map((tb) => {
                             const on = tb === tab;
                             return (

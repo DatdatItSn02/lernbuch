@@ -102,7 +102,7 @@ function HopGhiChu({ loai, lang, children }: { loai: keyof typeof HOP; lang?: st
 /** Bảng: ô [chữ, số cột gộp, kiểu]: kiểu 1 tiêu đề cột, 2 tiêu đề hàng, 0 ô thường. */
 function Bang({ rows, lang }: { rows: Extract<Khoi, { t: 'tbl' }>['rows']; lang?: string }) {
     return (
-        <div lang={lang} className="mt-4 overflow-x-auto">
+        <div lang={lang} className="mt-4 overflow-x-auto overflow-y-hidden">
             <table className="border-collapse text-left">
                 <tbody>
                     {rows.map((hang, i) => (

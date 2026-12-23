@@ -24,10 +24,9 @@ import { cacChuongTai, taiChuong, xoaChuongTai, type ChuongTai } from '../lib/ta
 import { laGiaoDienL } from '../lib/giaoDien';
 import { useApi } from '../lib/useApi';
 import { useTitle } from '../lib/useTitle';
-import { DAILY_GOALS, NEW_COUNTS, REVIEW_LIMITS, canPersist, useStore, useTuTaiChuDe, type FontSize, type Lang, type NewCount, type ReviewLimit, type Season, type Settings, type Theme } from '../state/store';
+import { DAILY_GOALS, NEW_COUNTS, REVIEW_LIMITS, canPersist, useStore, useTuTaiChuDe, type FontSize, type Lang, type NewCount, type ReviewLimit, type Settings, type Theme } from '../state/store';
 import { coMatKhau, MUC_TIEU, useTaiKhoan, type HoSoMoi, type MucTieu, type TrangThaiLuu } from '../state/taiKhoan';
 
-const SEASON_NAME = { spring: 'caiDat.muaXuan', summer: 'caiDat.muaHa', autumn: 'caiDat.muaThu', winter: 'caiDat.muaDong' } as const satisfies Record<Exclude<Season, 'auto'>, Khoa>;
 const LANGS = [
     { id: 'vi', khoa: 'ngonNgu.vi' },
     { id: 'en', khoa: 'ngonNgu.en' },
@@ -45,7 +44,7 @@ const TRINH_DO = { 1: 'trinhDo.a1', 2: 'trinhDo.a2', 3: 'trinhDo.b1', 4: 'trinhD
 const LUU = { 'dang-luu': 'caiDat.dangLuu', 'da-luu': 'caiDat.daLuu', loi: 'caiDat.luuLoi' } as const satisfies Record<Exclude<TrangThaiLuu, 'yen'>, Khoa>;
 
 export function CaiDat() {
-    const { settings, season, dispatch } = useStore();
+    const { settings, dispatch } = useStore();
     const { trangThai, toi, luu } = useTaiKhoan();
     useTitle(t('khung.caiDat'));
     const [saving] = useState(canPersist);
@@ -116,20 +115,6 @@ export function CaiDat() {
                         { value: 'lg', label: t('caiDat.lon') },
                     ]}
                 />
-                <Choice<Season>
-                    legend={t('caiDat.canhTheoMua')}
-                    name={`${uid}-mua`}
-                    value={settings.season}
-                    onChange={(s) => set({ season: s })}
-                    options={[
-                        { value: 'auto', label: t('caiDat.theoThang', { mua: t(SEASON_NAME[season]) }) },
-                        { value: 'spring', label: t('caiDat.xuan') },
-                        { value: 'summer', label: t('caiDat.ha') },
-                        { value: 'autumn', label: t('caiDat.thu') },
-                        { value: 'winter', label: t('caiDat.dong') },
-                    ]}
-                />
-
                 <TroNang />
 
                 <fieldset>

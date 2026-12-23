@@ -6,6 +6,7 @@ import { PenTick } from './Vo';
 import { ngayTat } from '../lib/goi';
 import type { HomNayData, NgayHoc } from '../lib/hoc';
 import { tenCap } from '../lib/noiDung';
+import { HIEN_HUY_HIEU } from '../lib/huyHieu';
 import { tenHuyHieu } from '../lib/thanhTich';
 import { dongYDieuKhoan } from '../lib/taiKhoanDuLieu';
 import { laGiaoDienL } from '../lib/giaoDien';
@@ -248,7 +249,7 @@ export function ThemHomNay({ d, coKhoaHoc = true }: { d: HomNayData; coKhoaHoc?:
         );
     if (d.target) dong.push(t('homNay.mucTieuCap', { cap: tenCap(d.target.level), da: so(d.target.learned), tong: so(d.target.total) }));
     // G3 tuần 7: huy hiệu mới hôm nay, hôm qua được giữ chuỗi bằng đóng băng
-    if (d.badges_today && d.badges_today.length > 0)
+    if (HIEN_HUY_HIEU && d.badges_today && d.badges_today.length > 0)
         dong.push(
             <Link to="/thanh-tich" className={link}>
                 {t('homNay.huyHieuMoi', { ten: d.badges_today.map(tenHuyHieu).join(', ') })}

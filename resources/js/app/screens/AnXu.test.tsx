@@ -8,6 +8,7 @@ import { renderApp } from '../../test/render';
 import { StoreProvider } from '../state/store';
 import { TaiKhoanProvider } from '../state/taiKhoan';
 import { HIEN_XU } from '../lib/xu';
+import { HIEN_HUY_HIEU } from '../lib/huyHieu';
 
 // Giao diện L, đợt 11 (docs/viec-giao-dien-l-dot-11.md mục 1.1): xu chưa có chỗ dùng nên ẩn khỏi giao diện.
 const DL = {
@@ -22,15 +23,18 @@ describe('Xu đang ẩn', () => {
         expect(HIEN_XU).toBe(false);
     });
 
-    it('Thành tích: không có mục Xu, không có nút mua đóng băng, không có thưởng xu ở huy hiệu; vẫn có số lượt đóng băng', async () => {
+    // Đợt 27 (người dùng 23/12): huy hiệu cũng tạm ẩn (lib/huyHieu.ts)
+    it('Thành tích: không có mục Xu, không có nút mua đóng băng, không có Huy hiệu; vẫn có số lượt đóng băng', async () => {
+        expect(HIEN_HUY_HIEU).toBe(false);
         giaApi({ 'GET /api/v1/thanh-tich': () => ({ json: { data: DL } }) });
         renderApp('/thanh-tich');
-        expect(await screen.findByText('Bước đầu tiên')).toBeTruthy();
+        expect(await screen.findByText('Đang có 1/2 lượt')).toBeTruthy();
+        expect(screen.queryByText('Bước đầu tiên')).toBeNull();
+        expect(screen.queryByRole('region', { name: 'Huy hiệu' })).toBeNull();
         expect(screen.queryByRole('region', { name: 'Xu' })).toBeNull();
         expect(screen.queryByRole('button', { name: /Mua 1 lượt/ })).toBeNull();
         expect(screen.queryByText(/\bxu\b/)).toBeNull();
         expect(screen.getByText('Đóng băng chuỗi')).toBeTruthy();
-        expect(screen.getByText('Đang có 1/2 lượt')).toBeTruthy();
     });
 
     it('ô chọn chế độ học không ghi số xu', () => {

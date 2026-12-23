@@ -37,7 +37,7 @@ export function MucLucTrang({ goc, nhan }: { goc: RefObject<HTMLElement | null>;
 
     return (
         <nav aria-label={nhan} data-muc-luc className="mt-4">
-            <ul className="flex gap-1.5 overflow-x-auto pb-1 md:flex-wrap">
+            <ul className="flex gap-1.5 overflow-x-auto overflow-y-hidden pb-1 md:flex-wrap">
                 {ds.map((m) => (
                     <li key={m.id} className="shrink-0">
                         <a

@@ -907,6 +907,8 @@ export const vi = {
         cumTu: 'Cụm từ thường gặp',
         mauGioiTu: 'Đi với giới từ',
         nguonPhienAm: 'Phiên âm: Wiktionary, CC BY-SA 4.0',
+        // Đợt 27
+        tatNghiaCaiDat: 'Bạn đang tắt cả ba thứ tiếng của nghĩa. Bật lại ở {caiDat}.',
     },
     traTu: {
         oTim: 'Tra từ tiếng Đức, Việt, Anh hoặc Trung',

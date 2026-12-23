@@ -49,7 +49,7 @@ function Khoi({ k }: { k: KhoiMd }) {
         }
         case 'bang':
             return (
-                <div className="mt-3 overflow-x-auto first:mt-0">
+                <div className="mt-3 overflow-x-auto overflow-y-hidden first:mt-0">
                     <table className="border-collapse text-left">
                         {k.dau && (
                             <thead>

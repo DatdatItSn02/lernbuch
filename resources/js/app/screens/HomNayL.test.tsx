@@ -162,7 +162,8 @@ describe('Hôm nay L', () => {
         expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
         expect(within(tien).getByRole('heading', { level: 2, name: 'Đường lên đỉnh' })).toBeTruthy();
         expect(await within(tien).findByText('Hiện tại: 4 ngày')).toBeTruthy();
-        expect(within(tien).getByRole('region', { name: 'Huy hiệu' })).toBeTruthy();
+        // Đợt 27: huy hiệu tạm ẩn
+        expect(within(tien).queryByRole('region', { name: 'Huy hiệu' })).toBeNull();
         expect(screen.getByRole('link', { name: 'Xem tiến độ' }).getAttribute('href')).toBe('/hom-nay#tien-do');
         expect(within(tien).queryByRole('link', { name: 'Khoá học theo chương A1–C2' })).toBeNull();
         expect(screen.getAllByRole('link', { name: 'Khoá học theo chương A1–C2' })).toHaveLength(1);

@@ -481,7 +481,7 @@ describe('Xong phiên (đợt 12)', () => {
         ],
     };
 
-    it('ảnh bìa theo chương, tên chủ đề ngắn, thẻ tiến độ chủ đề, chuỗi bảy ngày, huy hiệu mới; nút Đóng thoát', async () => {
+    it('ảnh bìa theo chương, tên chủ đề ngắn, thẻ tiến độ chủ đề, chuỗi bảy ngày; huy hiệu mới đang ẩn (đợt 27); nút Đóng thoát', async () => {
         moPhien('/hoc?chu-de=lw-k01b-woher-kommst-du', PHIEN_CD(), { review: 0, new: 3 }, {
             'GET /api/v1/chu-de/lw-k01b-woher-kommst-du': trangChuDe(4),
             'GET /api/v1/hom-nay': () => ({ json: { data: homNayMau({ streak: 6, badges_today: ['first_session'] }) } }),
@@ -499,7 +499,7 @@ describe('Xong phiên (đợt 12)', () => {
         expect(await screen.findByText('Chuỗi 6 ngày, Hôm nay đã học')).toBeTruthy();
         expect(document.querySelectorAll('[data-tuan-hoc] [data-ngay]')).toHaveLength(7);
         expect(document.querySelector('[data-tuan-hoc] [data-ngay="nay"]')).toBeTruthy();
-        expect(screen.getByRole('link', { name: 'Huy hiệu mới: Bước đầu tiên' }).getAttribute('href')).toBe('/thanh-tich');
+        expect(screen.queryByText(/Huy hiệu mới/)).toBeNull();
         fireEvent.click(screen.getByRole('button', { name: 'Đóng' }));
         await waitFor(() => expect(where()).toBe('/chu-de/lw-k01b-woher-kommst-du'));
     });

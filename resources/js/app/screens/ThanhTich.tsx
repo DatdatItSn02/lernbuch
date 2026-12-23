@@ -7,6 +7,7 @@ import { DangTai, LoiTai } from '../components/TaiNoiDung';
 import { TienDoHoc } from '../components/TienDoHoc';
 import { api, LoiApi } from '../lib/api';
 import { laGiaoDienL } from '../lib/giaoDien';
+import { HIEN_HUY_HIEU } from '../lib/huyHieu';
 import { HIEN_XU } from '../lib/xu';
 import { chuHuyHieu, mucHinh, tenLyDo, type ThanhTich as DuLieu } from '../lib/thanhTich';
 import { quenDaTai, useApi } from '../lib/useApi';
@@ -156,6 +157,8 @@ function NoiDungThanhTich({ l }: { l: boolean }) {
                 </section>
                 )}
 
+                {/* Đợt 27: huy hiệu tạm ẩn (lib/huyHieu.ts) */}
+                {HIEN_HUY_HIEU && (
                 <section aria-labelledby="tt-huy-hieu" className="mt-6 border-t border-line pt-6">
                     <h2 id="tt-huy-hieu" className="text-title font-bold">
                         {t('thanhTich.huyHieu')}
@@ -180,6 +183,7 @@ function NoiDungThanhTich({ l }: { l: boolean }) {
                         })}
                     </ul>
                 </section>
+                )}
         </>,
     );
 }

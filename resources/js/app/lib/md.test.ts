@@ -41,4 +41,21 @@ describe('manhMd', () => {
         expect(manhMd('')).toEqual([]);
         expect(manhMd('*(hide)*')).toEqual([{ chu: '(hide)', dam: false, nghieng: true }]);
     });
+
+    // Đợt 27: "**2. *haben* or *sein*?**" từng hiện nguyên dấu sao
+    const gon = (chu: string) => manhMd(chu).map((m) => `${m.dam ? 'đ' : ''}${m.nghieng ? 'n' : ''}:${m.chu}`);
+    it('đậm chứa nghiêng, nghiêng chứa đậm ra đủ hai kiểu, không sót dấu sao', () => {
+        expect(gon('**a *b* c**')).toEqual(['đ:a ', 'đn:b', 'đ: c']);
+        expect(gon('*a **b** c*')).toEqual(['n:a ', 'đn:b', 'n: c']);
+        expect(gon('**3. *sein*.**')).toEqual(['đ:3. ', 'đn:sein', 'đ:.']);
+        expect(gon('**2. *haben* or *sein*?** Most verbs take *haben*.')).toEqual(['đ:2. ', 'đn:haben', 'đ: or ', 'đn:sein', 'đ:?', ': Most verbs take ', 'n:haben', ':.']);
+        expect(gon('**Verbs of movement take *sein***')).toEqual(['đ:Verbs of movement take ', 'đn:sein']);
+        expect(gon('***a* b**')).toEqual(['đn:a', 'đ: b']);
+        expect(gon('*Er **hat***')).toEqual(['n:Er ', 'đn:hat']);
+    });
+
+    it('dấu sao không thành cặp thì để nguyên, không mất chữ', () => {
+        for (const chu of ['2 * 3 = 6', '**a', 'a*b', '**a*b**', '* *', '5 ** 2', '*', '****']) expect(manhMd(chu).map((m) => m.chu).join('')).toBe(chu);
+        expect(gon('**a** * **b**')).toEqual(['đ:a', ': * ', 'đ:b']);
+    });
 });

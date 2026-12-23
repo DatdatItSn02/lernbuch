@@ -17,6 +17,8 @@ import { HomNay } from './HomNay';
 
 // Đợt 11: xu đang ẩn (lib/xu.ts); file này kiểm nhánh bật để bật lại vẫn đúng
 vi.mock('../lib/xu', () => ({ HIEN_XU: true }));
+// Đợt 27: huy hiệu đang ẩn (lib/huyHieu.ts); cũng kiểm nhánh bật ở đây
+vi.mock('../lib/huyHieu', () => ({ HIEN_HUY_HIEU: true }));
 
 // G3 tuần 7, mục tự kiểm 12 đến 14: mục tiêu ngày, Hôm nay, trang Thành tích, nhắc học ở Cài đặt.
 

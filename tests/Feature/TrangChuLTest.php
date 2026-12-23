@@ -196,7 +196,10 @@ it('lộ trình: có chương thì có dải ảnh theo thứ tự, số chươn
         ->and(array_column($so['chuongDau'], 'anh'))->toBe([true, true, false]);
 
     $html = moTrangL($this, '/');
-    expect($html)->toContain('5 chương, từ <span lang="de">„Hallo!“</span> tới B2')
+    // Đợt 27: khối chương chỉ còn tiêu đề cho trình đọc màn hình, không còn câu đếm chương và đoạn mô tả
+    expect($html)->toContain('<h2 id="h-lo" class="sr-only">Các chương</h2>')
+        ->not->toContain('5 chương')
+        ->not->toContain('Mỗi chương là một chuyện đời thường')
         ->toContain('Lộ trình tiếng Đức từ A1 đến B2.')
         ->toContain('Chương đầu tiên: <span lang="de">„Hallo!“</span>')
         ->toContain('src="'.asset('anh/bia/k01-600.jpg').'"')
@@ -212,14 +215,14 @@ it('lộ trình: có chương thì có dải ảnh theo thứ tự, số chươn
     expect(strpos($html, '<small>K01</small>'))->toBeLessThan(strpos($html, '<small>K02</small>'));
 
     $en = moTrangL($this, '/', 'l', 'en');
-    expect($en)->toContain('5 chapters, from <span lang="de">„Hallo!“</span> to B2')->toContain('Start here');
+    expect($en)->toContain('<h2 id="h-lo" class="sr-only">Chapters</h2>')->not->toContain('5 chapters')->toContain('Start here');
 });
 
 it('lộ trình: chỉ có chương A1 thì một chặng, câu không ghi cấp; không có chương thì không có khối, khối kết dự phòng', function () {
     DB::table('course_chapters')->delete();
     chuongThu('K01', 1, 'Hallo!', sort: 1);
     $html = moTrangL($this, '/');
-    expect($html)->toContain('1 chương, bắt đầu với <span lang="de">„Hallo!“</span>')
+    expect($html)->toContain('id="h-lo"')->not->toContain('1 chương, bắt đầu với')
         ->toContain('Mỗi ngày một bài tiếng Đức ngắn')->toContain('--so-chang: 1');
 
     DB::table('course_chapters')->delete();
@@ -229,7 +232,7 @@ it('lộ trình: chỉ có chương A1 thì một chặng, câu không ghi cấp
         ->toContain('<h2 id="h-ket">')->toContain('Bắt đầu từ hôm nay');
 });
 
-it('kỹ năng: chỉ ô có số lớn hơn 0, số viết theo tiếng; dưới ba ô thì ẩn cả khối', function () {
+it('kỹ năng: chỉ ô có nội dung, mỗi ô chỉ có tên (đợt 27); dưới ba ô thì ẩn cả khối', function () {
     foreach (['listening_clips', 'reading_texts', 'writing_tasks', 'speaking_sentences', 'grammar_lessons', 'exercises'] as $bang) {
         DB::table($bang)->update(['status' => 'draft']);
     }
@@ -251,8 +254,9 @@ it('kỹ năng: chỉ ô có số lớn hơn 0, số viết theo tiếng; dướ
     $html = moTrangL($this, '/');
     expect($so['doc'])->toBe(1)
         ->and($html)->toContain('data-ky-nang')
-        ->toContain('<b>Ngữ pháp</b><span><span data-dem="'.$so['bai'].'">'.$so['bai'].'</span> bài</span>')
-        ->toContain('<b>Đọc</b><span><span data-dem="1">1</span> bài đọc</span>')
+        ->toContain('<span class="lb-tc-ten"><b>Ngữ pháp</b></span>')
+        ->toContain('<span class="lb-tc-ten"><b>Đọc</b></span>')
+        ->not->toContain('máy chấm ngay')
         ->not->toContain('<b>Nghe</b>')->not->toContain('<b>Nói</b>')
         ->toContain('--cot: 2')
         ->not->toContain('data-chan');

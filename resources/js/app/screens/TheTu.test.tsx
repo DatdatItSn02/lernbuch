@@ -56,14 +56,25 @@ describe('Thẻ từ (API)', () => {
         expect(screen.queryByText('Giải thích')).toBeNull();
     });
 
-    it('tắt EN thì ẩn nghĩa và bản dịch tiếng Anh; tắt cả ba thì nhắc bật lại', async () => {
-        await mo(1);
-        fireEvent.click(screen.getByRole('button', { name: 'EN (tiếng Anh)' }));
+    // Đợt 27: ba ô VI, EN, 中 đã bỏ, tiếng của nghĩa chỉ chọn ở Cài đặt
+    it('tắt tiếng Anh ở Cài đặt thì ẩn nghĩa và bản dịch tiếng Anh; thẻ không còn ô chọn tiếng', async () => {
+        const s = initialState();
+        s.settings.langs = { vi: true, en: false, zh: true };
+        await mo(1, {}, s);
+        expect(screen.getByText('bánh mì nhỏ (ổ tròn)')).toBeTruthy();
         expect(screen.queryByText('bread roll')).toBeNull();
         expect(screen.queryByText('Two bread rolls, please.')).toBeNull();
-        fireEvent.click(screen.getByRole('button', { name: 'VI (tiếng Việt)' }));
-        fireEvent.click(screen.getByRole('button', { name: '中 (tiếng Trung)' }));
-        expect(screen.getByText('Đang tắt cả ba thứ tiếng. Bật một nút ở trên để xem nghĩa.')).toBeTruthy();
+        expect(screen.queryByRole('group', { name: 'Hiện nghĩa' })).toBeNull();
+        expect(screen.queryByRole('button', { name: /^(VI|EN|中) \(/ })).toBeNull();
+    });
+
+    it('tắt cả ba thứ tiếng thì có câu nhắc kèm đường tới Cài đặt', async () => {
+        const s = initialState();
+        s.settings.langs = { vi: false, en: false, zh: false };
+        await mo(1, {}, s);
+        const nhac = within(screen.getByRole('tabpanel')).getByText(/Bạn đang tắt cả ba thứ tiếng của nghĩa/);
+        expect(within(nhac).getByRole('link', { name: 'Cài đặt' }).getAttribute('href')).toBe('/cai-dat');
+        expect(screen.queryByText('bánh mì nhỏ (ổ tròn)')).toBeNull();
     });
 
     it('bấm một chữ trong câu ví dụ: tra đúng chữ, hiện nghĩa và link mở thẻ; chữ chưa có thì báo; đóng được', async () => {

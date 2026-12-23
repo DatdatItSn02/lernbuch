@@ -909,6 +909,8 @@ export const en: TuDien = {
         cumTu: 'Common phrases',
         mauGioiTu: 'With prepositions',
         nguonPhienAm: 'Pronunciation: Wiktionary, CC BY-SA 4.0',
+        // Đợt 27
+        tatNghiaCaiDat: 'All three meaning languages are off. Turn one back on in {caiDat}.',
     },
     traTu: {
         oTim: 'Look up a word in German, Vietnamese, English or Chinese',

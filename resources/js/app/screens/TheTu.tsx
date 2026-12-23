@@ -18,11 +18,12 @@ import { tenLoaiTu, type MaoTu, type SoTay, type TheChiTiet } from '../lib/noiDu
 import { tamNgungTrenMay } from '../lib/offline';
 import { suaHoacCho } from '../lib/ghiSau';
 import { quenDaTai, useApi } from '../lib/useApi';
-import { useStore, type Lang } from '../state/store';
+import { useStore } from '../state/store';
 import { useTaiKhoan } from '../state/taiKhoan';
 import { KhongThay } from './KhongThay';
 import { useTitle } from '../lib/useTitle';
 import { t, type Khoa } from '../i18n';
+import { tGhep } from '../i18n/ghep';
 import { NutBaoLoi } from '../components/NutBaoLoi';
 import { SuaTheRieng } from '../components/FormTheRieng';
 import { ThemVaoBo } from '../components/ThemVaoBo';
@@ -39,12 +40,6 @@ const TAB_AI: Tab = { id: 'ai', get label() { return t('ai.tab'); } };
 const TabHoiAi = lazy(() => import('./ai/TabHoiAi'));
 
 // short: mã ngắn trên nút (giữ nguyên ở mọi ngôn ngữ giao diện)
-const LANGS: { id: Lang; short: string; readonly name: string }[] = [
-    { id: 'vi', short: 'VI', get name() { return t('theTu.tenVi'); } },
-    { id: 'en', short: 'EN', get name() { return t('theTu.tenEn'); } },
-    { id: 'zh', short: '中', get name() { return t('theTu.tenZh'); } },
-];
-
 const GENDER_NAME = { der: 'theTu.giongDuc', die: 'theTu.giongCai', das: 'theTu.giongTrung' } as const satisfies Record<MaoTu, Khoa>;
 const PRONOUNS = ['ich', 'du', 'er/sie/es', 'wir', 'ihr', 'sie/Sie'];
 const IMPERATIV = ['du', 'ihr', 'Sie'];
@@ -252,7 +247,7 @@ function WordSheet({ id }: { id: string }) {
                 </header>
                 )}
 
-                <div ref={tabsRef} role="tablist" aria-label={t('theTu.thongTin')} onKeyDown={onTabKey} className="flex overflow-x-auto border-b border-line px-2 md:px-6">
+                <div ref={tabsRef} role="tablist" aria-label={t('theTu.thongTin')} onKeyDown={onTabKey} className="flex overflow-x-auto overflow-y-hidden border-b border-line px-2 md:px-6">
                     {tabs.map((tb) => {
                         const on = tb.id === tab;
                         return (
@@ -318,34 +313,16 @@ function WordSheet({ id }: { id: string }) {
 }
 
 function MeaningTab({ word }: { word: TheChiTiet }) {
-    const { settings, dispatch } = useStore();
-    const langs = settings.langs;
+    // Đợt 27: tiếng của nghĩa chỉ chọn ở Cài đặt (ba ô VI, EN, 中 ở đây đã bỏ)
+    const { langs } = useStore().settings;
     const none = !langs.vi && !langs.en && !langs.zh;
     // Đức–Anh đợt 1: thẻ không có nghĩa ở tiếng nào đang bật (vd chỉ có nghĩa Anh, đang bật tiếng Việt) vẫn hiện nghĩa chính
     const coNghiaBat = (['vi', 'en', 'zh'] as const).some((x) => langs[x] && word.meanings[x]);
     const nghiaChinhThe = nghiaChinh(word, langs);
     const langNghiaChinh = (['vi', 'en', 'zh'] as const).find((x) => word.meanings[x] === nghiaChinhThe);
-    const toggle = (id: Lang) => dispatch({ type: 'settings', patch: { langs: { ...langs, [id]: !langs[id] } } });
     return (
         <>
-            <div role="group" aria-label={t('theTu.hienNghia')} className="flex gap-2">
-                {LANGS.map((l) => (
-                    <button
-                        key={l.id}
-                        type="button"
-                        aria-label={`${l.short} (${l.name})`}
-                        aria-pressed={langs[l.id]}
-                        onClick={() => toggle(l.id)}
-                        className={`min-h-11 min-w-11 rounded-md border px-4 text-label font-semibold transition-colors duration-200 ${
-                            langs[l.id] ? 'border-tim bg-tim-tint text-ink' : 'border-line text-ink-2 hover:border-line-strong'
-                        } ${l.id === 'zh' ? 'font-zh' : ''}`}
-                    >
-                        {l.short}
-                    </button>
-                ))}
-            </div>
-
-            <dl className="mt-4 space-y-2">
+            <dl className="space-y-2">
                 {langs.vi && word.meanings.vi && (
                     <div>
                         <dt className="sr-only">{t('ngonNgu.vi')}</dt>
@@ -370,11 +347,21 @@ function MeaningTab({ word }: { word: TheChiTiet }) {
                 )}
             </dl>
             {!none && !coNghiaBat && nghiaChinhThe && (
-                <p lang={langNghiaChinh} className="mt-4 text-title font-bold" data-nghia-chinh>
+                <p lang={langNghiaChinh} className="text-title font-bold" data-nghia-chinh>
                     {nghiaChinhThe}
                 </p>
             )}
-            {none && <p className="mt-4 text-ink-2">{t('theTu.tatNghia')}</p>}
+            {none && (
+                <p className="text-ink-2">
+                    {tGhep('theTu.tatNghiaCaiDat', {
+                        caiDat: (
+                            <Link to="/cai-dat" className="font-semibold text-ink underline underline-offset-2">
+                                {t('khung.caiDat')}
+                            </Link>
+                        ),
+                    })}
+                </p>
+            )}
             <GiaiThich chu={word.explain} className="mt-4" />
             <KhoiMoRong m={docMoRong(word.extra)} />
 

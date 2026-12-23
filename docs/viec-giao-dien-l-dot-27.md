@@ -1,6 +1,6 @@
 # Giao diện L, đợt 27: dọn chỗ thừa và làm lại Hôm nay, Lộ trình, Ngữ pháp, Thẻ từ, Chủ đề, Cài đặt
 
-**Trạng thái:** Fable soạn 23/12/2026 theo yêu cầu của người dùng (23/12, 11:36); **sửa lần 2 cùng ngày (12:46)** theo góp ý: màn Chủ đề gọn hơn (mục 7.1 viết lại), bỏ dãy A1 … C2 ở mọi nơi (mục 13), thêm "cảm giác" khi chạm (mục 14, bước 27k). **Chờ người dùng duyệt bản mẫu**, sau đó Opus làm theo file này. Chưa có dòng code nào của app bị sửa.
+**Trạng thái:** Fable soạn 23/12/2026 theo yêu cầu của người dùng (23/12, 11:36); **sửa lần 2 cùng ngày (12:46)** theo góp ý: màn Chủ đề gọn hơn (mục 7.1 viết lại), bỏ dãy A1 … C2 ở mọi nơi (mục 13), thêm "cảm giác" khi chạm (mục 14, bước 27k). **Người dùng duyệt 23/12, 14:04** (và chọn bỏ luôn chữ nhỏ ở màn Kỹ năng trong app). Opus đang làm; tiến độ từng bước ở mục 15.
 
 **Bản mẫu (chuẩn về bố cục, khoảng cách, màu):** `design/mau/dot-27/*.html`, dùng chung `chung.css`, `chung.js`, `icon.js`. Mở thẳng file bằng trình duyệt, hoặc chụp cả bộ ở 390px và 1280px: `node design/mau/dot-27/chup.mjs` (ảnh ra `/tmp/dot-27`, lệnh báo lỗi khi có phần tử tràn ngang). Chữ trong bản mẫu là chữ minh hoạ; chữ thật lấy từ dữ liệu và `i18n`.
 
@@ -227,7 +227,7 @@ Fable đã xem ảnh CI của các màn dưới đây ngày 23/12. Mỗi việc 
 | 8 | Tên việc trong cả app | "Học tiếp", "Bắt đầu học", "Vào bài học" dùng lẫn cho lộ trình và thẻ. | Lộ trình luôn là "Học bài" ("Vào bài học", "Học tiếp bài {n}"); thẻ luôn là "Ôn thẻ" ("Ôn {n} thẻ", "Học {n} từ mới"). Soát `vi.ts`, `en.ts`. |
 | 9 | Ngữ pháp, Bài đọc, Nghe, Viết, Nói (danh sách) | Dãy tab A1 … C2 (có nơi kèm "Mọi cấp") luôn hiện. | Theo mục 13: mặc định trình độ đang học, một nút `nut-cap` mở phiếu trình độ (phiếu có thêm "Mọi cấp" ở nơi đang có). |
 
-**Chờ người dùng trả lời (chưa làm):** màn Kỹ năng trong app cũng có chữ nhỏ dưới tên kỹ năng ("Nghe", "Đọc" dưới "Hören", "Lesen", câu mô tả dưới tiêu đề và trong ô Prüfung). Yêu cầu "bỏ chú thích ở dưới từng kỹ năng" đã được hiểu là lưới kỹ năng của trang chủ (27a việc 2); có bỏ cả ở màn này không thì hỏi.
+**Màn Kỹ năng trong app (người dùng 23/12, 14:04: "bỏ chữ nhỏ"):** bỏ tên theo ngôn ngữ giao diện dưới "Hören", "Lesen", "Schreiben", "Sprechen" (vẫn đọc được bằng trình đọc màn hình), câu mô tả dưới tiêu đề và câu mô tả trong ô Prüfung. Nhãn "Nên luyện" giữ lại vì đó là gợi ý, không phải chú thích. Làm cùng 27a.
 
 ## 12. Không làm ở đợt này
 
@@ -260,3 +260,19 @@ Làm ngay sau 27a vì các bước sau dùng lại. Chuẩn về số liệu là
 - Bật Giảm chuyển động thì mọi chuyển động ở trên tắt hẳn (đổi trạng thái tức thì), rung theo công tắc riêng.
 - Không thêm âm thanh. Không thêm gói npm.
 - Test: `rung` (máy không có API, chưa có thao tác, đã tắt trong Cài đặt, mẫu rung đúng theo tên); `Phieu` (mở, đóng bằng nền, Esc, nút; kéo 60px thì bật lại, kéo 150px thì đóng; trả tiêu điểm; không kéo được từ 900px); thanh dưới (chỉ số của viên nền theo đường dẫn); Giảm chuyển động.
+
+## 15. Tiến độ và ghi chú khi làm (Opus)
+
+- [x] **27a** (23/12): trang chủ, huy hiệu (`lib/huyHieu.ts`, `HIEN_HUY_HIEU`), ba ô chọn tiếng ở thẻ từ, cành theo mùa, thanh cuộn thừa, Markdown, chữ nhỏ ở màn Kỹ năng. Ba việc làm chung với bước sau vì cùng viết lại một màn: dòng tên chủ đề và link Xem tiến độ (việc 3, 4) cùng 27b; mục Chuỗi ngày (việc 5) cùng 27b; Lộ trình (việc 6) cùng 27c.
+  - Hai nút mũi tên của dải chương ở trang chủ chuyển xuống dưới dải, vì hàng đầu khối không còn chữ.
+  - Huy hiệu ẩn thì dòng "Huy hiệu mới" ở Hôm nay và ở màn Xong phiên cũng ẩn theo (link của nó dẫn tới khối đang ẩn). Bật lại cả ba bằng một hằng số.
+  - Tắt cả ba thứ tiếng của nghĩa: thẻ từ nhắc bật lại và dẫn tới Cài đặt (trước nhắc bấm nút ở trên, nay nút không còn).
+- [ ] 27k
+- [ ] 27b
+- [ ] 27c
+- [ ] 27d
+- [ ] 27e
+- [ ] 27f
+- [ ] 27g
+- [ ] 27h
+- [ ] 27i

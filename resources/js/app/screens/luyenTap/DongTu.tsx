@@ -78,7 +78,7 @@ function BangChia({ v }: { v: DongTuApi }) {
     const imp = (c.imp ?? []).filter(Boolean);
     return (
         <div className="py-2">
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto overflow-y-hidden">
                 <table className="border-collapse text-left" lang="de">
                     <caption className="sr-only">{t('dongTu.bangChia', { tu: v.infinitive })}</caption>
                     <thead>
@@ -238,7 +238,7 @@ export function DongTuBang() {
                 <p className="mt-6 text-ink-2">{loc ? t('dongTu.khongCo') : t('dongTu.chuaCo')}</p>
             ) : (
                 <>
-                    <div className="mt-4 -mx-5 overflow-x-auto md:mx-0">
+                    <div className="mt-4 -mx-5 overflow-x-auto overflow-y-hidden md:mx-0">
                         <table className="w-full min-w-[720px] border-collapse text-left">
                             <thead>
                                 <tr className="border-b-2 border-ink text-label text-ink-2">

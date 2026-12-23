@@ -288,7 +288,6 @@ export function BaiTap() {
     return (
         <Sheet className="px-5 py-5 md:px-8 md:py-7">
             <h1 className="font-display text-headline font-extrabold">{t('khung.luyenTap')}</h1>
-            <p className="mt-1 text-ink-2">{t('luyenTapL.phu')}</p>
             <nav aria-label={t('baiTap.cachLuyen')}>
                 <ul className={`mt-5 grid grid-cols-2 gap-x-3 gap-y-4 md:gap-4 ${o.length > 2 ? 'md:grid-cols-4' : ''}`}>
                     {o.map((x, i) => (

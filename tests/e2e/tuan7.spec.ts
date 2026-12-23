@@ -78,9 +78,9 @@ test('mục tiêu ngày, nhắc học, thành tích, chuỗi và huy hiệu', as
 
     // Giao diện L: chuỗi và huy hiệu nằm ở màn Tiến độ
     await page.goto('/app/thanh-tich');
-    const gieo = page.getByRole('region', { name: 'Huy hiệu' }).getByRole('listitem').filter({ hasText: 'Bước đầu tiên' });
-    await expect(gieo).toContainText('Đã nhận');
     await expect(page.getByText('Hiện tại: 1 ngày')).toBeVisible();
+    // Đợt 27: huy hiệu tạm ẩn khỏi giao diện
+    await expect(page.getByRole('region', { name: 'Huy hiệu' })).toHaveCount(0);
 
     expect(loi).toEqual([]);
 });

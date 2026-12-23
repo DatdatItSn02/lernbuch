@@ -103,14 +103,14 @@
 
 /* 3. Lộ trình: khối tối, dải ảnh chương, các chặng */
 .lb-tc-lo { background: var(--color-box); color: var(--color-on-box); }
-.lb-tc-lo .lb-tc-dan, .lb-tc-xep { color: var(--tc-on-box-2); }
-.lb-tc-lo-dau { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
-.lb-tc-mui { display: none; gap: 8px; }
+.lb-tc-xep { color: var(--tc-on-box-2); }
+/* Đợt 27: không còn tiêu đề và đoạn mô tả; hai nút mũi tên nằm dưới dải ảnh */
+.lb-tc-mui { display: none; justify-content: flex-end; gap: 8px; margin-top: 16px; }
 .js .lb-tc-mui { display: none; }
 .lb-tc-mui button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-md); border: 1px solid var(--tc-box-line); background: none; color: var(--color-on-box); cursor: pointer; transition: background-color 0.2s; }
 .lb-tc-mui button:focus-visible { outline: 2px solid var(--color-on-box); outline-offset: 2px; }
 .lb-tc-mui svg { width: 20px; height: 20px; }
-.lb-tc-dai { display: flex; gap: 12px; margin-top: 32px; padding: 0 var(--tc-le) 4px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--tc-le); scrollbar-width: none; list-style: none; }
+.lb-tc-dai { display: flex; gap: 12px; margin-top: 0; padding: 0 var(--tc-le) 4px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--tc-le); scrollbar-width: none; list-style: none; }
 .lb-tc-dai::-webkit-scrollbar { display: none; }
 .lb-tc-dai:focus-visible { outline: 2px solid var(--color-on-box); outline-offset: 4px; border-radius: var(--radius-sm); }
 .lb-tc-dai li { position: relative; flex: 0 0 clamp(150px, 42vw, 212px); aspect-ratio: 3 / 4; border-radius: var(--radius-lg); overflow: hidden; scroll-snap-align: start; background: var(--tc-box-line); transition: opacity 0.35s; }
@@ -138,7 +138,6 @@
 .lb-tc-luoi li::after { content: ''; position: absolute; inset: 30% 0 0; background: linear-gradient(to top, var(--tc-phu-anh), transparent); }
 .lb-tc-luoi .lb-tc-ten { left: 16px; right: 16px; bottom: 14px; }
 .lb-tc-luoi .lb-tc-ten b { font-size: 1.375rem; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; }
-.lb-tc-luoi .lb-tc-ten span { font-size: 0.875rem; opacity: 0.9; font-variant-numeric: tabular-nums; }
 .lb-tc-them { margin-top: 20px; color: var(--color-ink-2); }
 
 /* 5. Dải câu tiếng Đức: hai hàng trôi ngược chiều nhau theo độ cuộn (trang trí, aria-hidden) */

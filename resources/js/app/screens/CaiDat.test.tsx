@@ -35,10 +35,11 @@ describe('Cài đặt', () => {
         expect(saved().theme).toBe('dark');
     });
 
-    it('cỡ chữ, mùa, số từ mới, thứ tiếng của nghĩa đều lưu', () => {
-        renderApp('/cai-dat');
+    it('cỡ chữ, số từ mới, thứ tiếng của nghĩa đều lưu; không còn mục Cành theo mùa (đợt 27), mùa đã lưu vẫn giữ', () => {
+        window.localStorage.setItem(SETTINGS_KEY, JSON.stringify({ season: 'winter' }));
+        openReal('/cai-dat');
+        expect(screen.queryByText('Cành theo mùa ở Hôm nay')).toBeNull();
         fireEvent.click(screen.getByRole('radio', { name: 'Lớn' }));
-        fireEvent.click(screen.getByRole('radio', { name: 'Đông' }));
         fireEvent.click(screen.getByRole('radio', { name: '30' }));
         fireEvent.click(screen.getByRole('checkbox', { name: 'Tiếng Trung' }));
         expect(document.documentElement.dataset.fontSize).toBe('lg');
@@ -80,11 +81,6 @@ describe('Cài đặt', () => {
         expect(screen.getByRole('alert').textContent).toContain('Trình duyệt đang chặn lưu');
         fireEvent.click(screen.getByRole('radio', { name: 'Tối' }));
         expect(document.documentElement.dataset.theme).toBe('dark');
-    });
-
-    it('mùa "Theo tháng" ghi rõ mùa đang dùng', () => {
-        renderApp('/cai-dat');
-        expect(screen.getByRole('radio', { name: /^Theo tháng \(đang (xuân|hạ|thu|đông)\)$/ })).toBeTruthy();
     });
 });
 

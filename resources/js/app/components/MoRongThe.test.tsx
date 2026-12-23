@@ -79,16 +79,21 @@ describe('Thẻ từ: phát âm, cụm từ, mẫu giới từ', () => {
         expect(screen.queryByText('Cụm từ thường gặp')).toBeNull();
     });
 
-    it('thẻ chỉ có nghĩa Anh, chỉ bật tiếng Việt: vẫn hiện nghĩa Anh (lang en); tắt hết thì nhắc bật lại', async () => {
+    it('thẻ chỉ có nghĩa Anh, chỉ bật tiếng Việt: vẫn hiện nghĩa Anh (lang en)', async () => {
         const s = initialState();
         s.settings.langs = { vi: true, en: false, zh: false };
         await moThe({ meanings: { en: 'bread roll' } }, s);
         const n = screen.getByText('bread roll');
         expect(n.getAttribute('lang')).toBe('en');
         expect(n.hasAttribute('data-nghia-chinh')).toBe(true);
-        fireEvent.click(screen.getByRole('button', { name: 'VI (tiếng Việt)' }));
+    });
+
+    it('thẻ chỉ có nghĩa Anh, tắt cả ba thứ tiếng: không hiện nghĩa, nhắc bật lại ở Cài đặt', async () => {
+        const s = initialState();
+        s.settings.langs = { vi: false, en: false, zh: false };
+        await moThe({ meanings: { en: 'bread roll' } }, s);
         expect(screen.queryByText('bread roll')).toBeNull();
-        expect(screen.getByText('Đang tắt cả ba thứ tiếng. Bật một nút ở trên để xem nghĩa.')).toBeTruthy();
+        expect(screen.getByText(/Bạn đang tắt cả ba thứ tiếng của nghĩa/)).toBeTruthy();
     });
 
     it('có nghĩa ở tiếng đang bật thì không thêm dòng nghĩa chính', async () => {

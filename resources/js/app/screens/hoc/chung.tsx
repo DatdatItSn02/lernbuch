@@ -13,6 +13,7 @@ import type { CheDo, ConLai, HomNayData, TheHoc } from '../../lib/hoc';
 import { tachTen, truyVan, type CayChuDe, type TrangChuDe } from '../../lib/noiDung';
 import { MungXong, OSoLieu, TheTienDoXong, TuanHoc } from '../../components/MungXong';
 import { bia, biaTheoChuDe } from '../../lib/bia';
+import { HIEN_HUY_HIEU } from '../../lib/huyHieu';
 import { tenHuyHieu } from '../../lib/thanhTich';
 import { boPhienDo, chamTrenMay, danhDauDaCham } from '../../lib/offline';
 import { GRADES, SO_CHAM, levelName, muiGioMay, xemTruoc, type Grade } from '../../lib/srs';
@@ -262,7 +263,7 @@ export function Summary(props: {
     const back = chuDe ? { to: duongVe(chuDe), label: t(idBo(chuDe) !== null ? 'boThe.veBo' : 'chuDe.veChuDe') } : { to: '/hom-nay', label: t('chung.veHomNay') };
     const [tenNgan, phuTen] = tenChuDe ? tachTen(tenChuDe, '—') : ['', null];
     const langTen = phuTen ? 'de' : undefined;
-    const huyHieu = homNay?.badges_today ?? [];
+    const huyHieu = HIEN_HUY_HIEU ? (homNay?.badges_today ?? []) : [];
     const lopChinh = 'flex min-h-12 items-center justify-center gap-2 rounded-md bg-tim px-6 font-bold text-on-tim hover:bg-tim-strong';
     const lopPhu = 'flex min-h-12 items-center justify-center rounded-md border border-line-strong px-6 font-semibold hover:bg-sunken';
     const tenKe = ke ? tachTen(ke.name, '—')[0] : '';

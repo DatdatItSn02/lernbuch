@@ -71,12 +71,12 @@
 
     // Khối 4: ô kỹ năng có số lớn hơn 0; dưới ba ô thì ẩn cả khối
     $kyNang = array_values(array_filter([
-        ['lt-nghe', __('Nghe'), $so['nghe'], ':n bài, chép chính tả từng câu'],
-        ['lt-ngu-phap', __('Ngữ pháp'), $so['bai'], ':n bài'],
-        ['lt-bai-tap', __('Bài tập'), $so['cau'], ':n câu, máy chấm ngay'],
-        ['lt-doc', __('Đọc'), $so['doc'], ':n bài đọc'],
-        ['lt-viet', __('Viết'), $so['viet'], ':n đề'],
-        ['lt-noi', __('Nói'), $so['noi'], ':n câu đọc theo'],
+        ['lt-nghe', __('Nghe'), $so['nghe']],
+        ['lt-ngu-phap', __('Ngữ pháp'), $so['bai']],
+        ['lt-bai-tap', __('Bài tập'), $so['cau']],
+        ['lt-doc', __('Đọc'), $so['doc']],
+        ['lt-viet', __('Viết'), $so['viet']],
+        ['lt-noi', __('Nói'), $so['noi']],
     ], fn (array $o) => $o[2] > 0));
     $cotDuoi = count($kyNang) > 3 ? intdiv(6, count($kyNang) - 3) : 2;
 
@@ -225,22 +225,7 @@
         {{-- 3. Lộ trình --}}
         @if ($so['chuong'] > 0)
             <section class="lb-tc-khoi lb-tc-lo" aria-labelledby="h-lo">
-                <div class="lb-tc-khung lb-tc-lo-dau" data-hien>
-                    <div>
-                        <h2 id="h-lo">
-                            @if ($so['capCao'] > 1)
-                                {!! __(':n chương, từ :dau tới :cap', ['n' => $s($so['chuong']), 'dau' => $dauHtml, 'cap' => e($capCao)]) !!}
-                            @else
-                                {!! __(':n chương, bắt đầu với :dau', ['n' => $s($so['chuong']), 'dau' => $dauHtml]) !!}
-                            @endif
-                        </h2>
-                        <p class="lb-tc-dan">{{ __('Mỗi chương là một chuyện đời thường: chào hỏi, gia đình, bữa sáng, đi làm.') }}</p>
-                    </div>
-                    <div class="lb-tc-mui">
-                        <button type="button" aria-label="{{ __('Chương trước') }}" data-cuon-dai="-1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button>
-                        <button type="button" aria-label="{{ __('Chương sau') }}" data-cuon-dai="1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
-                    </div>
-                </div>
+                <h2 id="h-lo" class="sr-only">{{ __('Các chương') }}</h2>
                 <ul class="lb-tc-dai" data-chuong tabindex="0" aria-label="{{ __('Các chương của chặng :cap', ['cap' => TrangChu::tenCap($so['caps'][0] ?? 1)]) }}">
                     @foreach ($so['chuongDau'] as $i => $c)
                         @php($b = TrangChu::bia(strtolower($c['code'])))
@@ -255,6 +240,10 @@
                         </li>
                     @endforeach
                 </ul>
+                <div class="lb-tc-khung lb-tc-mui">
+                    <button type="button" aria-label="{{ __('Chương trước') }}" data-cuon-dai="-1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button>
+                    <button type="button" aria-label="{{ __('Chương sau') }}" data-cuon-dai="1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                </div>
                 <div class="lb-tc-khung">
                     <ol class="lb-tc-chang" aria-label="{{ __('Các chặng') }}" style="--so-chang: {{ max(1, count($so['caps'])) }}">
                         @foreach ($so['caps'] as $i => $cap)
@@ -271,11 +260,11 @@
             <section class="lb-tc-khung lb-tc-khoi" aria-labelledby="h-kn">
                 <h2 id="h-kn" data-hien>{{ __('Nghe, đọc, viết, nói ở cùng một chỗ') }}</h2>
                 <ul class="lb-tc-luoi" data-ky-nang @if (count($kyNang) % 2 === 0) data-chan @endif style="--cot: {{ $cotDuoi }}">
-                    @foreach ($kyNang as $i => [$ten, $nhan, $soO, $mau])
+                    @foreach ($kyNang as $i => [$ten, $nhan])
                         @php($b = TrangChu::bia($ten))
                         <li data-hien style="--i:{{ $i }}@if ($b); background-color: {{ $b['mau'] }}@endif">
                             <img src="{{ $bia($ten, $i === 0 ? 1200 : 600) }}" @if ($i === 0) srcset="{{ $bia($ten, 600) }} 600w, {{ $bia($ten, 1200) }} 1200w" sizes="(min-width: 768px) 50vw, 100vw" @endif alt="" loading="lazy" decoding="async" width="{{ $b['rong'] ?? 1200 }}" height="{{ $b['cao'] ?? 800 }}" @if ($b) style="object-position: {{ $b['focus'][0] }}% {{ $b['focus'][1] }}%" @endif>
-                            <span class="lb-tc-ten"><b>{{ $nhan }}</b><span>{!! __($mau, ['n' => $dem($soO)]) !!}</span></span>
+                            <span class="lb-tc-ten"><b>{{ $nhan }}</b></span>
                         </li>
                     @endforeach
                 </ul>
