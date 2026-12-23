@@ -1013,6 +1013,7 @@ dat	pest	-	tests/Feature/ChuoiTest.php	(h) cùng một lúc, hai múi giờ: ng�
 dat	pest	-	tests/Feature/ChuoiTest.php	(i) vắng quá 60 ngày thì đứt, kể cả khi mọi ngày học đều đã đóng băng
 dat	pest	-	tests/Feature/ChuoiTest.php	mua đóng băng: trừ 300 xu, cộng một lượt, sổ xu đúng; thiếu xu, đủ lượt thì 422; khách 403
 dat	pest	-	tests/Feature/ChuoiTest.php	mua liền hai lần chỉ với 400 xu: lần hai thiếu xu, số dư không âm
+dat	pest	-	tests/Feature/ChuoiTest.php	GET /toi: streak và streak_today; chấm một thẻ thì đổi, sang ngày mới thì chưa học, lỡ ngày thì về 0; khách không có
 dat	pest	-	tests/Feature/ChuongGoiFreeTest.php	mặc định (free_access null) không đổi gì: khoaTrong và loc như luật cũ, K03 cấp 1 và cấp 2
 dat	pest	-	tests/Feature/ChuongGoiFreeTest.php	K03 cấp 2 mặc định: chương khoá, bộ của K03 403; free_access 1: mở chương, phần, bộ, Học tiếp
 dat	pest	-	tests/Feature/ChuongGoiFreeTest.php	K01 cấp 1, free_access 0: chương, bộ, bài nghe, bài ngữ pháp của K01 khoá; Học tiếp bỏ qua K01
@@ -1553,6 +1554,8 @@ dat	pest	-	tests/Feature/LoTrinhHocApiTest.php	Học tiếp: chưa chọn trình
 dat	pest	-	tests/Feature/LoTrinhHocApiTest.php	xong hết hai chương thì không còn Học tiếp
 dat	pest	-	tests/Feature/LoTrinhHocApiTest.php	khách xem thử: chọn trình độ trả 200 nhưng không lưu gì
 dat	pest	-	tests/Feature/LoTrinhHocApiTest.php	Hôm nay: người chưa học gì đã chọn cấp 1 có Học tiếp K01
+dat	pest	-	tests/Feature/LoTrinhHocApiTest.php	Hôm nay: bài học tiếp kèm cấp, thứ tự và các bài đã xong của chương; chưa chọn trình độ thì level null
+dat	pest	-	tests/Feature/LoTrinhHocApiTest.php	Hôm nay: học hết lộ trình thì next null mà level vẫn có (không mời chọn trình độ lại)
 dat	pest	-	tests/Feature/LoTrinhHocApiTest.php	chương: vị trí trong chặng, giai đoạn và chương kế
 dat	pest	-	tests/Feature/LoTrinhHocApiTest.php	chương: chương kế ở cấp khác thì mỗi chặng chỉ có một chương; chương khoá vẫn 403
 dat	pest	-	tests/Feature/LoTrinhNhanhTest.php	chưa chọn nhánh thì theo mục tiêu with data set "dataset "chưa có mục tiêu""
