@@ -60,6 +60,22 @@
     --color-das: oklch(48% 0.1 165);
     --color-plural: oklch(50% 0.11 60);
 
+    /* Đợt 27: lửa chuỗi (nét, nền); nền theo giống của mạo từ; màu của trang ngữ pháp (động từ, Mẹo, Chú ý, Nhớ: chữ và nền); bút dạ quang */
+    --color-lua: oklch(58% 0.167 45);
+    --color-lua-nen: oklch(82% 0.14 75);
+    --color-der-nen: oklch(94.5% 0.026 255);
+    --color-die-nen: oklch(95% 0.029 350);
+    --color-das-nen: oklch(94.5% 0.035 165);
+    --color-gp-verb: oklch(48% 0.16 35);
+    --color-gp-verb-nen: oklch(94% 0.032 45);
+    --color-gp-meo: oklch(38% 0.08 165);
+    --color-gp-meo-nen: oklch(95% 0.035 165);
+    --color-gp-chu-y: oklch(43% 0.12 45);
+    --color-gp-chu-y-nen: oklch(94.5% 0.035 62);
+    --color-gp-nho: oklch(38% 0.128 255);
+    --color-gp-nho-nen: oklch(95% 0.024 255);
+    --color-but-da: oklch(91% 0.1 88);
+
     /* 6 mức thuộc (hạt, mầm, lá, nụ, hoa, quả): mực tím từ nhạt đến đậm */
     --color-level-0: oklch(93% 0.02 75);
     --color-level-1: oklch(88% 0.06 70);
@@ -183,6 +199,21 @@
     --color-on-level-3: oklch(17% 0.014 268);
     --color-on-level-4: oklch(17% 0.014 268);
     --color-on-level-5: oklch(17% 0.014 268);
+    /* Đợt 27 */
+    --color-lua: oklch(72% 0.16 45);
+    --color-lua-nen: oklch(80% 0.13 72);
+    --color-der-nen: oklch(28% 0.05 255);
+    --color-die-nen: oklch(29% 0.055 350);
+    --color-das-nen: oklch(28% 0.04 165);
+    --color-gp-verb: oklch(80% 0.11 45);
+    --color-gp-verb-nen: oklch(30% 0.055 40);
+    --color-gp-meo: oklch(82% 0.1 165);
+    --color-gp-meo-nen: oklch(28% 0.04 165);
+    --color-gp-chu-y: oklch(84% 0.1 68);
+    --color-gp-chu-y-nen: oklch(30% 0.05 60);
+    --color-gp-nho: oklch(82% 0.08 255);
+    --color-gp-nho-nen: oklch(28% 0.05 255);
+    --color-but-da: oklch(42% 0.08 85);
     --shadow-sheet: 0 1px 2px oklch(0% 0 0 / 0.40), 0 4px 12px oklch(0% 0 0 / 0.30);
     --shadow-raised: 0 2px 4px oklch(0% 0 0 / 0.45), 0 12px 28px oklch(0% 0 0 / 0.40);
     color-scheme: dark;
@@ -233,6 +264,21 @@
     --color-level-2: oklch(82% 0.1 65);
     --color-on-level-4: oklch(99.5% 0.003 75);
     --color-on-level-5: oklch(99.5% 0.003 75);
+    /* Đợt 27 */
+    --color-lua: oklch(47% 0.149 40);
+    --color-lua-nen: oklch(82% 0.14 75);
+    --color-der-nen: oklch(96% 0.019 255);
+    --color-die-nen: oklch(96.5% 0.02 350);
+    --color-das-nen: oklch(96% 0.025 165);
+    --color-gp-verb: oklch(36% 0.12 35);
+    --color-gp-verb-nen: oklch(96% 0.021 45);
+    --color-gp-meo: oklch(32% 0.065 165);
+    --color-gp-meo-nen: oklch(96.5% 0.025 165);
+    --color-gp-chu-y: oklch(36% 0.095 45);
+    --color-gp-chu-y-nen: oklch(96% 0.025 62);
+    --color-gp-nho: oklch(33% 0.112 255);
+    --color-gp-nho-nen: oklch(96.5% 0.016 255);
+    --color-but-da: oklch(92% 0.09 88);
 }
 
 [data-theme="dark"][data-contrast="high"] {
@@ -279,6 +325,21 @@
     --color-on-level-4: oklch(12% 0.012 268);
     --color-on-level-5: oklch(12% 0.012 268);
     --color-warning: oklch(80% 0.13 80);
+    /* Đợt 27 */
+    --color-lua: oklch(80% 0.13 55);
+    --color-lua-nen: oklch(86% 0.1 75);
+    --color-der-nen: oklch(21% 0.045 255);
+    --color-die-nen: oklch(22% 0.05 350);
+    --color-das-nen: oklch(21% 0.035 165);
+    --color-gp-verb: oklch(88% 0.068 45);
+    --color-gp-verb-nen: oklch(22% 0.045 40);
+    --color-gp-meo: oklch(89% 0.08 165);
+    --color-gp-meo-nen: oklch(21% 0.035 165);
+    --color-gp-chu-y: oklch(90% 0.07 70);
+    --color-gp-chu-y-nen: oklch(22% 0.04 60);
+    --color-gp-nho: oklch(89% 0.054 255);
+    --color-gp-nho-nen: oklch(21% 0.045 255);
+    --color-but-da: oklch(34% 0.065 85);
 }
 
 [data-season="spring"] { --season: oklch(82% 0.08 350); }
@@ -294,8 +355,8 @@
 :root { caret-color: var(--color-tim); accent-color: var(--color-tim); scrollbar-color: var(--color-line-strong) var(--color-paper); }
 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
-/* Chữ tiếng Đức: ngắt từ ghép dài */
-[lang="de"] { hyphens: auto; overflow-wrap: anywhere; }
+/* Chữ tiếng Đức: ngắt từ ghép dài (từ 14 chữ cái); từ ngắn hơn thì xuống dòng nguyên từ */
+[lang="de"] { hyphens: auto; hyphenate-limit-chars: 14 5 5; overflow-wrap: anywhere; }
 
 @media (prefers-reduced-motion: reduce) {
     :root { --dur-reveal: 120ms; --dur-state: 120ms; }

@@ -34,6 +34,20 @@
    "die": "#a4126c",
    "das": "#036f4f",
    "plural": "#905211",
+   "lua": "#c65100",
+   "lua-nen": "#f9b64f",
+   "der-nen": "#e2eeff",
+   "die-nen": "#ffe7f1",
+   "das-nen": "#d8f5e7",
+   "gp-verb": "#a42e0c",
+   "gp-verb-nen": "#ffe5da",
+   "gp-meo": "#004f38",
+   "gp-meo-nen": "#daf6e9",
+   "gp-chu-y": "#833404",
+   "gp-chu-y-nen": "#ffe8d6",
+   "gp-nho": "#004084",
+   "gp-nho-nen": "#e4f0ff",
+   "but-da": "#fdde93",
    "level-0": "#f0e6da",
    "level-1": "#f2d1ad",
    "level-2": "#f1b77e",
@@ -85,6 +99,20 @@
    "die": "oklch(48% 0.19 350)",
    "das": "oklch(48% 0.1 165)",
    "plural": "oklch(50% 0.11 60)",
+   "lua": "oklch(58% 0.167 45)",
+   "lua-nen": "oklch(82% 0.14 75)",
+   "der-nen": "oklch(94.5% 0.026 255)",
+   "die-nen": "oklch(95% 0.029 350)",
+   "das-nen": "oklch(94.5% 0.035 165)",
+   "gp-verb": "oklch(48% 0.16 35)",
+   "gp-verb-nen": "oklch(94% 0.032 45)",
+   "gp-meo": "oklch(38% 0.08 165)",
+   "gp-meo-nen": "oklch(95% 0.035 165)",
+   "gp-chu-y": "oklch(43% 0.12 45)",
+   "gp-chu-y-nen": "oklch(94.5% 0.035 62)",
+   "gp-nho": "oklch(38% 0.128 255)",
+   "gp-nho-nen": "oklch(95% 0.024 255)",
+   "but-da": "oklch(91% 0.1 88)",
    "level-0": "oklch(93% 0.02 75)",
    "level-1": "oklch(88% 0.06 70)",
    "level-2": "oklch(82% 0.1 65)",
@@ -495,6 +523,167 @@
     "ratio": 9.27,
     "need": 4.5,
     "ok": true
+   },
+   {
+    "fg": "lua",
+    "bg": "paper",
+    "ratio": 4.27,
+    "need": 3.0,
+    "ok": true
+   },
+   {
+    "fg": "lua",
+    "bg": "sheet",
+    "ratio": 4.52,
+    "need": 3.0,
+    "ok": true
+   },
+   {
+    "fg": "on-nhan",
+    "bg": "lua-nen",
+    "ratio": 9.75,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "der",
+    "bg": "der-nen",
+    "ratio": 5.89,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "die",
+    "bg": "die-nen",
+    "ratio": 6.23,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "das",
+    "bg": "das-nen",
+    "ratio": 5.35,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "gp-verb",
+    "bg": "gp-verb-nen",
+    "ratio": 5.88,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "gp-meo",
+    "bg": "gp-meo-nen",
+    "ratio": 8.41,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "gp-chu-y",
+    "bg": "gp-chu-y-nen",
+    "ratio": 7.22,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "gp-nho",
+    "bg": "gp-nho-nen",
+    "ratio": 8.75,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "der-nen",
+    "ratio": 14.78,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "die-nen",
+    "ratio": 14.81,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "das-nen",
+    "ratio": 14.95,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "gp-verb-nen",
+    "ratio": 14.42,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "gp-meo-nen",
+    "ratio": 15.17,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "gp-chu-y-nen",
+    "ratio": 14.68,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "gp-nho-nen",
+    "ratio": 15.0,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "gp-verb",
+    "bg": "sheet",
+    "ratio": 6.97,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "gp-verb",
+    "bg": "paper",
+    "ratio": 6.57,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "but-da",
+    "ratio": 13.25,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "pen",
+    "bg": "sunken",
+    "ratio": 5.39,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "nhan",
+    "bg": "box",
+    "ratio": 9.04,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "nhan",
+    "bg": "box-2",
+    "ratio": 7.63,
+    "need": 4.5,
+    "ok": true
    }
   ]
  },
@@ -533,6 +722,20 @@
    "die": "#f290c0",
    "das": "#75cca7",
    "plural": "#e7b375",
+   "lua": "#f47f46",
+   "lua-nen": "#f1af57",
+   "der-nen": "#172a41",
+   "die-nen": "#3f1f2f",
+   "das-nen": "#142f24",
+   "gp-verb": "#f9a782",
+   "gp-verb-nen": "#452318",
+   "gp-meo": "#82d9b4",
+   "gp-meo-nen": "#142f24",
+   "gp-chu-y": "#f6be82",
+   "gp-chu-y-nen": "#402712",
+   "gp-nho": "#a1c7f8",
+   "gp-nho-nen": "#172a41",
+   "but-da": "#61490c",
    "level-0": "#2a2e36",
    "level-1": "#523d2d",
    "level-2": "#7b5334",
@@ -580,6 +783,20 @@
    "die": "oklch(77% 0.13 350)",
    "das": "oklch(78% 0.1 165)",
    "plural": "oklch(80% 0.1 70)",
+   "lua": "oklch(72% 0.16 45)",
+   "lua-nen": "oklch(80% 0.13 72)",
+   "der-nen": "oklch(28% 0.05 255)",
+   "die-nen": "oklch(29% 0.055 350)",
+   "das-nen": "oklch(28% 0.04 165)",
+   "gp-verb": "oklch(80% 0.11 45)",
+   "gp-verb-nen": "oklch(30% 0.055 40)",
+   "gp-meo": "oklch(82% 0.1 165)",
+   "gp-meo-nen": "oklch(28% 0.04 165)",
+   "gp-chu-y": "oklch(84% 0.1 68)",
+   "gp-chu-y-nen": "oklch(30% 0.05 60)",
+   "gp-nho": "oklch(82% 0.08 255)",
+   "gp-nho-nen": "oklch(28% 0.05 255)",
+   "but-da": "oklch(42% 0.08 85)",
    "level-0": "oklch(30% 0.015 268)",
    "level-1": "oklch(38% 0.04 60)",
    "level-2": "oklch(48% 0.07 58)",
@@ -986,6 +1203,167 @@
     "ratio": 10.86,
     "need": 4.5,
     "ok": true
+   },
+   {
+    "fg": "lua",
+    "bg": "paper",
+    "ratio": 7.23,
+    "need": 3.0,
+    "ok": true
+   },
+   {
+    "fg": "lua",
+    "bg": "sheet",
+    "ratio": 6.68,
+    "need": 3.0,
+    "ok": true
+   },
+   {
+    "fg": "on-nhan",
+    "bg": "lua-nen",
+    "ratio": 9.31,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "der",
+    "bg": "der-nen",
+    "ratio": 7.05,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "die",
+    "bg": "die-nen",
+    "ratio": 6.57,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "das",
+    "bg": "das-nen",
+    "ratio": 7.49,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "gp-verb",
+    "bg": "gp-verb-nen",
+    "ratio": 7.19,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "gp-meo",
+    "bg": "gp-meo-nen",
+    "ratio": 8.57,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "gp-chu-y",
+    "bg": "gp-chu-y-nen",
+    "ratio": 8.31,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "gp-nho",
+    "bg": "gp-nho-nen",
+    "ratio": 8.38,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "der-nen",
+    "ratio": 12.61,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "die-nen",
+    "ratio": 12.49,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "das-nen",
+    "ratio": 12.4,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "gp-verb-nen",
+    "ratio": 12.0,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "gp-meo-nen",
+    "ratio": 12.4,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "gp-chu-y-nen",
+    "ratio": 11.92,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "gp-nho-nen",
+    "ratio": 12.61,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "gp-verb",
+    "bg": "sheet",
+    "ratio": 9.07,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "gp-verb",
+    "bg": "paper",
+    "ratio": 9.82,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "but-da",
+    "ratio": 7.36,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "pen",
+    "bg": "sunken",
+    "ratio": 8.87,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "nhan",
+    "bg": "box",
+    "ratio": 11.8,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "nhan",
+    "bg": "box-2",
+    "ratio": 8.5,
+    "need": 4.5,
+    "ok": true
    }
   ]
  },
@@ -1024,6 +1402,20 @@
    "die": "#75004b",
    "das": "#014933",
    "plural": "#5f3302",
+   "lua": "#9c3300",
+   "lua-nen": "#f9b64f",
+   "der-nen": "#eaf3ff",
+   "die-nen": "#ffeef5",
+   "das-nen": "#e3f8ee",
+   "gp-verb": "#6e1c05",
+   "gp-verb-nen": "#ffeee6",
+   "gp-meo": "#033d2a",
+   "gp-meo-nen": "#e5f9ef",
+   "gp-chu-y": "#642908",
+   "gp-chu-y-nen": "#ffefe1",
+   "gp-nho": "#00346d",
+   "gp-nho-nen": "#ecf4fe",
+   "but-da": "#fee29f",
    "level-0": "#f0e6da",
    "level-1": "#f2d1ad",
    "level-2": "#f1b77e",
@@ -1075,6 +1467,20 @@
    "die": "oklch(37% 0.155 350)",
    "das": "oklch(36% 0.075 165)",
    "plural": "oklch(37% 0.085 60)",
+   "lua": "oklch(47% 0.149 40)",
+   "lua-nen": "oklch(82% 0.14 75)",
+   "der-nen": "oklch(96% 0.019 255)",
+   "die-nen": "oklch(96.5% 0.02 350)",
+   "das-nen": "oklch(96% 0.025 165)",
+   "gp-verb": "oklch(36% 0.12 35)",
+   "gp-verb-nen": "oklch(96% 0.021 45)",
+   "gp-meo": "oklch(32% 0.065 165)",
+   "gp-meo-nen": "oklch(96.5% 0.025 165)",
+   "gp-chu-y": "oklch(36% 0.095 45)",
+   "gp-chu-y-nen": "oklch(96% 0.025 62)",
+   "gp-nho": "oklch(33% 0.112 255)",
+   "gp-nho-nen": "oklch(96.5% 0.016 255)",
+   "but-da": "oklch(92% 0.09 88)",
    "level-0": "oklch(93% 0.02 75)",
    "level-1": "oklch(88% 0.06 70)",
    "level-2": "oklch(82% 0.1 65)",
@@ -1485,6 +1891,167 @@
     "ratio": 10.39,
     "need": 7.0,
     "ok": true
+   },
+   {
+    "fg": "lua",
+    "bg": "paper",
+    "ratio": 7.31,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "lua",
+    "bg": "sheet",
+    "ratio": 7.31,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "on-nhan",
+    "bg": "lua-nen",
+    "ratio": 11.2,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "der",
+    "bg": "der-nen",
+    "ratio": 9.77,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "die",
+    "bg": "die-nen",
+    "ratio": 10.15,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "das",
+    "bg": "das-nen",
+    "ratio": 9.4,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "gp-verb",
+    "bg": "gp-verb-nen",
+    "ratio": 10.15,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "gp-meo",
+    "bg": "gp-meo-nen",
+    "ratio": 11.23,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "gp-chu-y",
+    "bg": "gp-chu-y-nen",
+    "ratio": 10.0,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "gp-nho",
+    "bg": "gp-nho-nen",
+    "ratio": 11.13,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "der-nen",
+    "ratio": 17.75,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "die-nen",
+    "ratio": 17.86,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "das-nen",
+    "ratio": 17.9,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "gp-verb-nen",
+    "ratio": 17.64,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "gp-meo-nen",
+    "ratio": 18.16,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "gp-chu-y-nen",
+    "ratio": 17.67,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "gp-nho-nen",
+    "ratio": 18.01,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "gp-verb",
+    "bg": "sheet",
+    "ratio": 11.46,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "gp-verb",
+    "bg": "paper",
+    "ratio": 11.46,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "but-da",
+    "ratio": 15.71,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "pen",
+    "bg": "sunken",
+    "ratio": 9.25,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "nhan",
+    "bg": "box",
+    "ratio": 10.13,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "nhan",
+    "bg": "box-2",
+    "ratio": 7.63,
+    "need": 7.0,
+    "ok": true
    }
   ]
  },
@@ -1523,6 +2090,20 @@
    "die": "#fabcd8",
    "das": "#a2e6c7",
    "plural": "#facf9e",
+   "lua": "#fea668",
+   "lua-nen": "#f8c885",
+   "der-nen": "#09192c",
+   "die-nen": "#2b101e",
+   "das-nen": "#061d14",
+   "gp-verb": "#ffcab3",
+   "gp-verb-nen": "#2c120a",
+   "gp-meo": "#a8ecce",
+   "gp-meo-nen": "#061d14",
+   "gp-chu-y": "#fdd7ac",
+   "gp-chu-y-nen": "#281606",
+   "gp-nho": "#c3ddff",
+   "gp-nho-nen": "#09192c",
+   "but-da": "#473506",
    "level-0": "#21242b",
    "level-1": "#453020",
    "level-2": "#603f26",
@@ -1570,6 +2151,20 @@
    "die": "oklch(86% 0.08 350)",
    "das": "oklch(87% 0.08 165)",
    "plural": "oklch(88% 0.08 70)",
+   "lua": "oklch(80% 0.13 55)",
+   "lua-nen": "oklch(86% 0.1 75)",
+   "der-nen": "oklch(21% 0.045 255)",
+   "die-nen": "oklch(22% 0.05 350)",
+   "das-nen": "oklch(21% 0.035 165)",
+   "gp-verb": "oklch(88% 0.068 45)",
+   "gp-verb-nen": "oklch(22% 0.045 40)",
+   "gp-meo": "oklch(89% 0.08 165)",
+   "gp-meo-nen": "oklch(21% 0.035 165)",
+   "gp-chu-y": "oklch(90% 0.07 70)",
+   "gp-chu-y-nen": "oklch(22% 0.04 60)",
+   "gp-nho": "oklch(89% 0.054 255)",
+   "gp-nho-nen": "oklch(21% 0.045 255)",
+   "but-da": "oklch(34% 0.065 85)",
    "level-0": "oklch(26% 0.015 268)",
    "level-1": "oklch(33% 0.04 60)",
    "level-2": "oklch(40% 0.06 58)",
@@ -1974,6 +2569,167 @@
     "fg": "on-box-2",
     "bg": "box",
     "ratio": 11.16,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "lua",
+    "bg": "paper",
+    "ratio": 10.59,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "lua",
+    "bg": "sheet",
+    "ratio": 10.18,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "on-nhan",
+    "bg": "lua-nen",
+    "ratio": 13.01,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "der",
+    "bg": "der-nen",
+    "ratio": 11.61,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "die",
+    "bg": "die-nen",
+    "ratio": 11.11,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "das",
+    "bg": "das-nen",
+    "ratio": 12.22,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "gp-verb",
+    "bg": "gp-verb-nen",
+    "ratio": 11.97,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "gp-meo",
+    "bg": "gp-meo-nen",
+    "ratio": 13.02,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "gp-chu-y",
+    "bg": "gp-chu-y-nen",
+    "ratio": 12.82,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "gp-nho",
+    "bg": "gp-nho-nen",
+    "ratio": 12.78,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "der-nen",
+    "ratio": 16.98,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "die-nen",
+    "ratio": 16.83,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "das-nen",
+    "ratio": 16.8,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "gp-verb-nen",
+    "ratio": 16.76,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "gp-meo-nen",
+    "ratio": 16.8,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "gp-chu-y-nen",
+    "ratio": 16.69,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "gp-nho-nen",
+    "ratio": 16.98,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "gp-verb",
+    "bg": "sheet",
+    "ratio": 13.46,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "gp-verb",
+    "bg": "paper",
+    "ratio": 13.99,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "but-da",
+    "ratio": 11.31,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "pen",
+    "bg": "sunken",
+    "ratio": 12.88,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "nhan",
+    "bg": "box",
+    "ratio": 15.35,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "nhan",
+    "bg": "box-2",
+    "ratio": 10.76,
     "need": 7.0,
     "ok": true
    }

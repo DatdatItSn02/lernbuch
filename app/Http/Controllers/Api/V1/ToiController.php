@@ -10,6 +10,7 @@ use App\Models\UserSetting;
 use App\Support\Ai\DongYAi;
 use App\Support\Ai\TrangThaiAi;
 use App\Support\Goi\Goi;
+use App\Support\Hoc\Chuoi;
 use App\Support\KhoaHoc;
 use App\Support\LoiApi;
 use App\Support\LoTrinh\LoTrinh;
@@ -217,8 +218,9 @@ class ToiController extends Controller
             'ai' => TrangThaiAi::choToi($user),
             // Có mật khẩu không (tài khoản chỉ đăng nhập Google thì không): app biết có hỏi mật khẩu khi xoá tài khoản
             'has_password' => $user->password !== null,
-            // Chỉ có khi đang là khách xem thử: app ẩn phần tài khoản, đăng xuất
-            ...(KhachXemThu::la($user) ? ['guest' => true] : []),
+            // Chỉ có khi đang là khách xem thử: app ẩn phần tài khoản, đăng xuất. Người thật thì có chuỗi ngày học cho lửa
+            // chuỗi ở thanh trên (giao diện L đợt 27); khách dùng chung một tài khoản nên không có
+            ...(KhachXemThu::la($user) ? ['guest' => true] : ['streak' => Chuoi::dongBo($user)['streak'], 'streak_today' => Chuoi::hocHomNay($user)]),
             // Chỉ có khi đã liên kết Google (G3 tuần 8)
             ...(SocialAccount::query()->where('user_id', $user->id)->where('provider', DangNhapGoogle::NHA_CUNG_CAP)->exists() ? ['google' => true] : []),
             // Chỉ có khi cần đồng ý Điều khoản và Quyền riêng tư phiên bản hiện tại (G3 tuần 8)

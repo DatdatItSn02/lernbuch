@@ -34,17 +34,15 @@ afterEach(async () => {
 });
 
 describe('Tiến độ', () => {
-    it('giao diện L: /thanh-tich mở Hôm nay; khối Tiến độ có 14 ngày, sáu mức thẻ, đến hạn theo chủ đề, dòng câu sai, và phần chuỗi cũ', async () => {
+    it('giao diện L: /thanh-tich mở Hôm nay; khối Tiến độ có 14 ngày, sáu mức thẻ, đến hạn theo chủ đề, dòng câu sai', async () => {
         document.documentElement.dataset.skin = 'l';
         mo();
         expect(await screen.findByRole('heading', { level: 2, name: 'Tiến độ' })).toBeTruthy();
-        expect(screen.getByRole('heading', { level: 1, name: /^Chào buổi/ })).toBeTruthy();
+        expect(screen.getByRole('heading', { level: 1, name: /^Guten / })).toBeTruthy();
         expect(await screen.findByRole('tablist', { name: 'Chọn ngày' })).toBeTruthy();
         expect(screen.getByRole('heading', { level: 2, name: 'Đường lên đỉnh' })).toBeTruthy();
         expect(screen.getByRole('heading', { level: 2, name: 'Đến hạn theo chủ đề' })).toBeTruthy();
         expect(screen.getByRole('link', { name: /3 câu sai/ }).getAttribute('href')).toBe('/so-tay?loc=cau-sai');
-        // Số chuỗi đến từ GET thanh-tich, có thể về sau GET hom-nay
-        expect(await screen.findByText(/5 ngày/)).toBeTruthy();
     });
 
     it('giao diện cũ: vẫn là Thành tích, không có 14 ngày', async () => {

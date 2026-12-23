@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { anhMau } from '../../test/anhNgayGia';
@@ -9,7 +9,7 @@ import { AnhCuaNgay } from './AnhNgay';
 
 // Giao diện L, đợt 4: nhãn từ trên ảnh và phiếu từ (docs/viec-giao-dien-l-dot-4.md 1.5).
 /** Chờ GET /toi về rồi mới vẽ ảnh (nút sao cần biết có phải khách không). */
-let kieuVe: 'lon' | 'the' = 'lon';
+let kieuVe: 'lon' | 'ngang' = 'lon';
 function SauKhiCoToi() {
     return useTaiKhoan().toi ? <AnhCuaNgay anh={anhMau()} kieu={kieuVe} /> : null;
 }
@@ -24,7 +24,7 @@ const mo = async (o: { khach?: boolean; tuyen?: Record<string, Tuyen> } = {}) =>
             </TaiKhoanProvider>
         </StoreProvider>,
     );
-    await screen.findAllByRole('button', { name: /^das Brot/ });
+    await waitFor(() => expect(document.querySelectorAll('[data-nhan-tu]').length).toBeGreaterThan(0));
     return goi;
 };
 const nhan = (tu: string) => screen.getAllByRole('button', { name: new RegExp(`^${tu}`) })[0];
@@ -46,13 +46,13 @@ afterEach(() => {
 describe('Ảnh của ngày: lớp hiển thị của nhãn', () => {
     const lop = () => screen.getAllByRole('button', { name: /^(das|die|der) / }).map((b) => b.className.split(/\s+/));
 
-    it('kiểu thẻ (Hôm nay): nhãn nào có hidden thì không có inline-flex trần; đúng một nhãn góc chỉ hiện ở điện thoại', async () => {
-        kieuVe = 'the';
+    it('phủ ngang (Hôm nay): điện thoại chỉ hiện nhãn của từ chính, nhãn khác từ md; không nhãn nào vừa hidden vừa inline-flex', async () => {
+        kieuVe = 'ngang';
         await mo();
         const ds = lop();
         for (const l of ds) if (l.includes('hidden')) expect(l).not.toContain('inline-flex');
-        expect(ds.filter((l) => l.includes('md:hidden'))).toHaveLength(1);
         expect(ds.filter((l) => l.includes('md:inline-flex'))).toHaveLength(ds.length - 1);
+        expect(nhan('das Brot').className.split(/\s+/)).toContain('inline-flex');
     });
 
     it('kiểu lớn (màn Ảnh hôm nay): mọi nhãn hiện, không có nhãn góc', async () => {
@@ -119,5 +119,43 @@ describe('Ảnh của ngày: nhãn và phiếu từ', () => {
         await mo({ khach: true });
         fireEvent.click(nhan('das Brötchen'));
         expect(screen.queryByRole('button', { name: /Sổ tay/ })).toBeNull();
+    });
+});
+
+describe('Ảnh phủ ngang: đặt nhãn theo khung đã đo', () => {
+    it('đo khung và nhãn rồi đặt đúng vật; vật bị cắt mất thì ẩn nhãn (bàn phím và trình đọc cũng bỏ qua)', async () => {
+        kieuVe = 'ngang';
+        let goi: () => void = () => {};
+        const thoi = vi.fn();
+        vi.stubGlobal(
+            'ResizeObserver',
+            class {
+                constructor(f: () => void) {
+                    goi = f;
+                }
+                observe() {}
+                disconnect = thoi;
+            },
+        );
+        const kt = (ten: 'clientWidth' | 'clientHeight' | 'offsetWidth' | 'offsetHeight', v: number) => vi.spyOn(HTMLElement.prototype, ten, 'get').mockReturnValue(v);
+        kt('clientWidth', 1200);
+        kt('clientHeight', 400);
+        kt('offsetWidth', 160);
+        kt('offsetHeight', 44);
+        await mo();
+        // Chưa đo: nhãn chưa hiện để không nhảy chỗ
+        expect(document.querySelectorAll<HTMLElement>('[data-nhan-tu]')[0].style.visibility).toBe('hidden');
+        act(() => goi());
+        const o = [...document.querySelectorAll<HTMLElement>('[data-nhan-tu]')];
+        // Ảnh 1920 × 1280 phủ khung 1200 × 400: cao 800, cắt 200 trên. das Brötchen 30/40, das Brot 60/50, der Ofen 80/20 (bị cắt)
+        expect(o.map((x) => [x.style.left, x.style.top, x.style.visibility])).toEqual([
+            ['360px', '120px', ''],
+            ['720px', '200px', ''],
+            [o[2].style.left, o[2].style.top, 'hidden'],
+        ]);
+        expect(screen.queryByRole('button', { name: /^der Ofen/ })).toBeNull();
+        cleanup();
+        expect(thoi).toHaveBeenCalled();
+        vi.restoreAllMocks();
     });
 });

@@ -57,6 +57,9 @@ export type NgayHoc = { date: string; count: number; kind: 'past' | 'today' | 'f
 
 export type ChuDeDenHan = TenGon & { collection: string; due: number; new: number; levels: number[] };
 
+/** Bài học tiếp của lộ trình. no (từ 1) và lessons (từng bài của chương đã xong chưa) có từ đợt 27. */
+export type BaiHocTiep = { chapter: string; section: string; title_de: string; title_en: string | null; level?: number; no?: number; lessons?: boolean[] };
+
 export type HomNayData = {
     /** Ngày hôm nay theo múi giờ của người học (YYYY-MM-DD). */
     date: string;
@@ -91,7 +94,8 @@ export type HomNayData = {
     /** G5 tuần 9: lộ trình học; chỉ có khi nhánh đang dùng có module. */
     path?: { percent: number; next: { module_id: number; title: string } | null };
     // Đức–Anh đợt 3: khoá học theo chương, chỉ có khi đã có chương
-    course?: { next: { chapter: string; section: string; title_de: string; title_en: string | null } | null };
+    // Đợt 27: level là trình độ đã chọn (null: chưa chọn); bản cũ trong bộ nhớ máy không có
+    course?: { next: BaiHocTiep | null; level?: number | null };
     skill_tip?: { skill: KyNang; reason: 'none' | 'low'; score: number | null; to: string };
 };
 

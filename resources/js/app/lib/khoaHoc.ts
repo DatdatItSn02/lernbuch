@@ -81,6 +81,9 @@ export type PhanChiTiet = {
 /** Số câu tối đa một lượt làm bài (BaiTap::N_TOI_DA). */
 export const CAU_MOT_LUOT = 60;
 
+/** Số của chương trong mã: K01 → 1, K12 → 12. */
+export const soChuong = (ma: string): number => Number(/\d+/.exec(ma)?.[0] ?? 0);
+
 /** Phần cuối của mã: K01.S01 → S01. */
 export const maCuoi = (code: string) => code.split('.').pop() ?? code;
 

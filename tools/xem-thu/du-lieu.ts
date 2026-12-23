@@ -53,16 +53,17 @@ export const API: Record<string, Muc> = {
         data: {
             id: '01JDTEST0000000000000000AA', name: 'Lan', email: 'lan@example.com', ui_locale: 'vi', timezone: 'Asia/Ho_Chi_Minh', created_at: 1764201600,
             course: { slug: 'tieng-duc', level_min: 1, level_max: 4, goal: null, level: null },
-            settings: { new_per_session: 10, daily_goal: 20, font_size: 'md', season: 'auto', meaning_langs: ['vi', 'en', 'zh'] }, ai: { state: 'ready' },
+            settings: { new_per_session: 10, daily_goal: 20, font_size: 'md', season: 'auto', meaning_langs: ['vi', 'en', 'zh'] }, ai: { state: 'ready' }, streak: 12, streak_today: true,
         },
     },
     '/api/v1/hom-nay': {
         data: {
-            ...homNayMau({ course: { next: { chapter: 'K03', section: 'S02', title_de: 'Meine Familie', title_en: 'My family' } } } as never),
+            ...homNayMau({ streak: 12, streak_longest: 21, freezes: 1, course: { next: { chapter: 'K03', section: 'S03', title_de: 'Das ist meine Familie', title_en: 'My family', level: 1, no: 3, lessons: [true, true, false, false, false, false, false, false] }, level: 1 } } as never),
             skill_tip: { skill: 'listen', reason: 'none', score: null, to: '/nghe' },
         },
     },
     '/api/v1/anh-hom-nay': { data: anhMau({ src: { '480': '/anh/bia/k04-600.jpg', '960': '/anh/bia/k04-1200.jpg', '1920': '/anh/bia/k04-1200.jpg' }, width: 1200, height: 800 }) },
+    '/api/v1/tien-do': { data: { moved_up_today: 3 } },
     '/api/v1/thanh-tich': { data: { coins: { balance: 0, total: 0 }, streak: { current: 5, longest: 12, freezes: 1, freeze_max: 2, freeze_price: 300 }, badges: [], coin_log: [] } },
     '/api/v1/bai-tap/phien': {
         data: [
@@ -131,4 +132,16 @@ export const API: Record<string, Muc> = {
         if (chu === 'hat') return { data: [the(3, 'haben', { pos: 'verb', meanings: { vi: 'có', en: 'to have' } })], meta: { kind: 'ok', lemma: 'haben', note: null } };
         return { data: [], meta: { kind: 'name', lemma: null, note: null } };
     },
+};
+
+type Obj = Record<string, unknown>;
+const thay = (duong: string, doi: Obj) => ({ [duong]: { data: { ...(API[duong] as { data: Obj }).data, ...doi } } });
+
+/** Biến thể dữ liệu của một màn: cảnh trong chup.mjs đặt bt: 'tên'. */
+export const BIEN_THE: Record<string, () => Record<string, Muc>> = {
+    // Hôm nay: chưa học, chuỗi 0, ngày nghỉ, chưa chọn trình độ, không có khối bài mới, xong hết, không có ảnh
+    'chua-hoc': () => ({ ...thay('/api/v1/toi', { streak_today: false }), ...thay('/api/v1/hom-nay', { reviewed_today: 0, days: ((API['/api/v1/hom-nay'] as { data: { days: { kind: string }[] } }).data.days).map((x) => (x.kind === 'today' ? { ...x, count: 0 } : x)) }) }),
+    'chuoi-0': () => ({ ...thay('/api/v1/toi', { streak: 0, streak_today: false }), ...thay('/api/v1/hom-nay', { streak: 0, streak_longest: 0, freezes: 0, reviewed_today: 0, due: 0, days: ((API['/api/v1/hom-nay'] as { data: { days: { kind: string }[] } }).data.days).map((x) => ({ ...x, count: 0 })), course: { next: null, level: null } }) }),
+    'het-the': () => thay('/api/v1/hom-nay', { due: 0, new_available: 0, reviewed_today: 22, course: { next: null, level: 6 } }),
+    'khong-anh': () => ({ '/api/v1/anh-hom-nay': { data: null }, ...thay('/api/v1/hom-nay', { course: { next: { chapter: 'K23', section: 'S01', title_de: 'Digitalisierung und Datenschutz im Alltag', title_en: null, level: 3, no: 1, lessons: Array(11).fill(false) }, level: 3 } }) }),
 };

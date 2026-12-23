@@ -18,7 +18,7 @@ import { tGhep } from '../i18n/ghep';
 
 // Tên thứ trong tuần theo getUTCDay() (0 = Chủ nhật)
 export const THU_NGAN = ['ngay.cnNgan', 'ngay.t2Ngan', 'ngay.t3Ngan', 'ngay.t4Ngan', 'ngay.t5Ngan', 'ngay.t6Ngan', 'ngay.t7Ngan'] as const;
-const THU_DAI = ['ngay.cn', 'ngay.t2', 'ngay.t3', 'ngay.t4', 'ngay.t5', 'ngay.t6', 'ngay.t7'] as const;
+export const THU_DAI = ['ngay.cn', 'ngay.t2', 'ngay.t3', 'ngay.t4', 'ngay.t5', 'ngay.t6', 'ngay.t7'] as const;
 
 /** Ngày "YYYY-MM-DD" (ngày theo múi giờ người học, máy chủ đã tính) thành thứ, ngày, tháng; không phụ thuộc giờ của máy. */
 export function phanNgay(ngay: string) {
@@ -40,7 +40,7 @@ function TodayRing() {
     );
 }
 
-export function MuoiBonNgay({ days }: { days: NgayHoc[] }) {
+export function MuoiBonNgay({ days, className = 'px-5 md:px-8' }: { days: NgayHoc[]; className?: string }) {
     const homNay = Math.max(0, days.findIndex((x) => x.kind === 'today'));
     const [selected, setSelected] = useState(homNay);
     const tabsRef = useRef<HTMLDivElement>(null);
@@ -61,7 +61,7 @@ export function MuoiBonNgay({ days }: { days: NgayHoc[] }) {
     };
 
     return (
-        <section aria-labelledby="chuoi-ngay" className="px-5 md:px-8">
+        <section aria-labelledby="chuoi-ngay" className={className}>
             <h2 id="chuoi-ngay" className="text-title font-bold">{t('homNay.muoiBonNgay')}</h2>
             <div
                 ref={tabsRef}
@@ -113,7 +113,7 @@ export function MuoiBonNgay({ days }: { days: NgayHoc[] }) {
                                     <span className={`text-[calc(0.6875rem*var(--type-scale))] leading-none ${x.kind === 'today' ? 'font-bold text-ink' : ''}`}>
                                         {x.kind === 'today' ? t('ngay.nayNgan') : t(THU_NGAN[p.thu])}
                                     </span>
-                                    <span className={`text-label leading-none font-semibold tabular-nums ${x.kind === 'today' ? 'text-ink' : x.kind === 'future' ? 'font-normal' : 'text-ink'}`}>
+                                    <span className={`text-label leading-none font-semibold tabular-nums max-[22.5rem]:text-[calc(0.6875rem*var(--type-scale))] ${x.kind === 'today' ? 'text-ink' : x.kind === 'future' ? 'font-normal' : 'text-ink'}`}>
                                         {p.ngay}
                                     </span>
                                 </>
@@ -141,7 +141,9 @@ export function MuoiBonNgay({ days }: { days: NgayHoc[] }) {
             <section id={panelId} role="tabpanel" aria-label={day.kind === 'today' ? t('khung.homNay') : dayLabel(day.date)} className="mt-3 text-label text-ink-2">
                 {day.kind === 'today' ? (
                     <p>
-                        {day.count === 0 ? t('homNay.chuaOn') : t('homNay.daOnN', { n: day.count })} {t('homNay.dauTich')}
+                        {day.count === 0 ? t('homNay.chuaOn') : t('homNay.daOnN', { n: day.count })}
+                        {/* Giao diện L vẽ cột, không có dấu tích để giải thích */}
+                        {!l && ` ${t('homNay.dauTich')}`}
                     </p>
                 ) : (
                     <p>
@@ -161,9 +163,10 @@ export function MuoiBonNgay({ days }: { days: NgayHoc[] }) {
 }
 
 /** Đến hạn theo chủ đề: mỗi chủ đề một thẻ mở phiên học của chủ đề đó. */
-export function DenHanTheoChuDe({ topics }: { topics: HomNayData['due_topics'] }) {
+export function DenHanTheoChuDe({ topics, className = 'mt-8 px-5 md:px-8' }: { topics: HomNayData['due_topics']; className?: string }) {
+    const l = laGiaoDienL();
     return (
-            <section aria-labelledby="den-han" className="mt-8 px-5 md:px-8">
+            <section aria-labelledby="den-han" className={className}>
                 <h2 id="den-han" className="text-title font-bold">{t('homNay.denHanTheoChuDe')}</h2>
                 {topics.length === 0 ? (
                     <p className="mt-2 text-label text-ink-2">{t('homNay.chuaCoDenHan')}</p>
@@ -171,14 +174,14 @@ export function DenHanTheoChuDe({ topics }: { topics: HomNayData['due_topics'] }
                     <ul className="mt-3 space-y-3">
                         {topics.map((cd) => (
                             <li key={cd.slug}>
-                                <Link to={`/hoc?chu-de=${cd.slug}`} className="group block rounded-md border border-line bg-sheet transition-colors duration-200 hover:border-line-strong">
-                                    <span className="flex items-center justify-between gap-3 border-b-2 border-pen/70 px-4 py-2.5">
+                                <Link to={`/hoc?chu-de=${cd.slug}`} className="lb-hang group block rounded-md border border-line bg-sheet transition-colors duration-200 hover:border-line-strong">
+                                    <span className={`flex items-center justify-between gap-3 px-4 ${l ? 'pt-3' : 'border-b-2 border-pen/70 py-2.5'}`}>
                                         <span className="min-w-0 font-semibold group-hover:underline">{cd.name}</span>
                                         <ChevronRight size={18} aria-hidden="true" className="shrink-0 text-ink-3" />
                                     </span>
-                                    <span className="block px-4 pt-2 pb-3">
+                                    <span className={`block px-4 pb-3 ${l ? 'pt-0.5' : 'pt-2'}`}>
                                         <span className="block text-label text-ink-2 tabular-nums">
-                                            {tGhep('homNay.chuDeDem', { denHan: <span className="font-semibold text-pen">{t('homNay.denHanN', { n: cd.due })}</span>, moi: cd.new, qua: cd.levels[5] })}
+                                            {tGhep(l ? 'homNayL.chuDeDem' : 'homNay.chuDeDem', { denHan: <span className="font-semibold text-pen">{t('homNay.denHanN', { n: cd.due })}</span>, moi: cd.new, qua: cd.levels[5] })}
                                         </span>
                                         <span className="mt-2 block">
                                             <LevelBar counts={cd.levels} compact />
@@ -195,7 +198,7 @@ export function DenHanTheoChuDe({ topics }: { topics: HomNayData['due_topics'] }
 
 /** Các dòng của tuần 5 dưới mục tiêu ngày; dòng nào không áp dụng thì không hiện (người chưa đổi gì: không có dòng nào). */
 /** coKhoaHoc: false khi đã có lối vào khoá học ở chỗ khác trên màn (khối Tiến độ trong Hôm nay, đợt 16). */
-export function ThemHomNay({ d, coKhoaHoc = true }: { d: HomNayData; coKhoaHoc?: boolean }) {
+export function ThemHomNay({ d, coKhoaHoc = true, className = 'mt-4' }: { d: HomNayData; coKhoaHoc?: boolean; className?: string }) {
     const dong: ReactNode[] = [];
     const link = 'font-semibold text-ink underline underline-offset-2';
 
@@ -260,7 +263,7 @@ export function ThemHomNay({ d, coKhoaHoc = true }: { d: HomNayData; coKhoaHoc?:
 
     if (dong.length === 0) return null;
     return (
-        <ul className="mt-4 space-y-1.5 text-label text-ink-2">
+        <ul className={`space-y-1.5 text-label text-ink-2 ${className}`}>
             {dong.map((x, i) => (
                 <li key={i}>{x}</li>
             ))}

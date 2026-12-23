@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto';
-import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { anhMau } from '../../test/anhNgayGia';
 import { giaApi, type Tuyen } from '../../test/fakeApi';
@@ -8,25 +8,25 @@ import { renderAppCoTaiKhoan } from '../../test/render';
 import { toiBeta, toiFree } from '../../test/goiGia';
 import { ghiCheDo } from '../lib/cheDoGanNhat';
 import { datLaiChoTest } from '../lib/hangCho';
-import type { HomNayData } from '../lib/hoc';
+import type { BaiHocTiep, HomNayData } from '../lib/hoc';
 import type { Toi } from '../state/taiKhoan';
-import { gioO, loiChao } from './HomNayL';
 
-// Giao diện L, đợt 4: Hôm nay mới (docs/viec-giao-dien-l-dot-4.md 1.4).
+// Giao diện L, đợt 4: Hôm nay mới (docs/viec-giao-dien-l-dot-4.md 1.4). Đợt 27: ảnh phủ ngang, hai khối việc khác hẳn nhau
+// (docs/viec-giao-dien-l-dot-27.md mục 2.2, 2.3).
+const BAI: BaiHocTiep = { chapter: 'K03', section: 'S02', title_de: 'Im Café', title_en: 'At the café', level: 1, no: 2, lessons: [true, false, false, false] };
+const khoa = (next: BaiHocTiep | null, level: number | null = 1): Partial<HomNayData> => ({ course: { next, level } });
+
 const mo = (o: { doi?: Partial<HomNayData>; anh?: Tuyen; toi?: Toi } = {}) => {
     const goi = giaApi({
         'GET /api/v1/toi': () => ({ json: { data: o.toi ?? toiBeta() } }),
         'GET /api/v1/hom-nay': () => ({ json: { data: homNayMau(o.doi) } }),
         'GET /api/v1/anh-hom-nay': o.anh ?? (() => ({ json: { data: anhMau() } })),
-        // Đợt 16: khối Tiến độ ở cuối màn gọi GET thanh-tich; thiếu thì khối báo lỗi (role alert) tuỳ lúc về
-        'GET /api/v1/thanh-tich': () => ({
-            json: { data: { coins: { balance: 0, total: 0 }, streak: { current: 5, longest: 12, freezes: 0, freeze_max: 2, freeze_price: 300 }, badges: [], coin_log: [] } },
-        }),
     });
     renderAppCoTaiKhoan('/hom-nay');
     return goi;
 };
-const nutHoc = () => screen.findByRole('link', { name: 'Bắt đầu học' });
+const khoiOn = () => screen.findByRole('region', { name: 'Ôn thẻ từ' });
+const nutOn = async () => within(await khoiOn()).getByRole('link', { name: 'Ôn 21 thẻ' });
 
 beforeEach(async () => {
     document.documentElement.dataset.skin = 'l';
@@ -40,150 +40,190 @@ afterEach(async () => {
     await datLaiChoTest();
 });
 
-describe('Hôm nay L', () => {
-    it('có ảnh ba cỡ, số thẻ bằng ôn cộng mới, chi tiết và chủ đề; không còn hộp thẻ, 14 ngày, 7 ô chế độ', async () => {
-        mo();
-        await nutHoc();
-        const anh = await screen.findByRole('img', { name: 'Quầy bánh mì trong một tiệm bánh' });
-        expect(anh.getAttribute('srcset')).toBe('/anh-ngay/p1-480.jpg 480w, /anh-ngay/p1-960.jpg 960w, /anh-ngay/p1-1920.jpg 1920w');
-        expect(screen.getByText('21 thẻ')).toBeTruthy();
-        expect(screen.getByText(/12 thẻ cần ôn và 9 từ mới, chủ đề/)).toBeTruthy();
-        expect(screen.getByRole('link', { name: 'Bánh mì · bánh ngọt' }).getAttribute('href')).toBe('/chu-de/banh-mi-tu-vung');
-        // Đợt 16: 14 ngày nằm ở khối Tiến độ cuối trang, sau thẻ chính; không còn hộp thẻ
-        const tien = document.getElementById('tien-do')!;
-        expect(within(tien).getByRole('tablist', { name: 'Chọn ngày' })).toBeTruthy();
-        expect(screen.getAllByRole('tablist')).toHaveLength(1);
-        expect(screen.getByRole('region', { name: 'Bắt đầu học' }).compareDocumentPosition(tien) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-        expect(screen.queryByRole('img', { name: /^Hộp thẻ theo mức thuộc/ })).toBeNull();
-        expect(screen.queryByRole('navigation', { name: 'Chế độ học' })).toBeNull();
-        expect(screen.getByRole('progressbar', { name: 'Mục tiêu ngày' }).getAttribute('aria-valuenow')).toBe('8');
-        expect(screen.getByRole('link', { name: 'Ảnh hôm nay có 3 từ' }).getAttribute('href')).toBe('/anh-hom-nay');
+describe('Hôm nay L: khối Ôn thẻ từ', () => {
+    it('số thẻ bằng ôn cộng mới, có số từng loại và mục tiêu ngày; không còn dòng tên chủ đề, link Xem tiến độ, dòng ngày', async () => {
+        const goi = mo();
+        const k = await khoiOn();
+        expect(within(k).getByRole('heading', { level: 2, name: 'Ôn thẻ từ' })).toBeTruthy();
+        expect(within(k).getByText('21 thẻ hôm nay')).toBeTruthy();
+        expect(within(k).getByText('9 từ mới · 12 thẻ ôn lại')).toBeTruthy();
+        const thanh = within(k).getByRole('progressbar', { name: 'Mục tiêu ngày' });
+        expect(thanh.getAttribute('aria-valuenow')).toBe('8');
+        expect(within(k).getByText('8/20 mục tiêu ngày')).toBeTruthy();
+        expect(within(k).queryByRole('link', { name: 'Bánh mì · bánh ngọt' })).toBeNull();
+        expect(screen.queryByRole('link', { name: 'Xem tiến độ' })).toBeNull();
+        expect(screen.queryByText('Thứ Sáu, 27/11')).toBeNull();
+        // Xu và huy hiệu đang ẩn: khối Tiến độ không gọi thanh-tich nữa
+        expect(goi.some((g) => g.url.includes('thanh-tich'))).toBe(false);
     });
 
-    it('Bắt đầu học mở chế độ gần nhất; chế độ ngoài gói thì Flashcard', async () => {
-        mo();
-        expect((await nutHoc()).getAttribute('href')).toBe('/hoc');
-        expect(screen.getByText(/Chế độ: Flashcard\./)).toBeTruthy();
+    it('đủ mục tiêu: ghi đã đạt; chỉ có từ mới: nút ghi Học, không ghi 0 thẻ ôn', async () => {
+        mo({ doi: { due: 0, reviewed_today: 23 } });
+        const k = await khoiOn();
+        expect(within(k).getByText('Đã đạt mục tiêu hôm nay')).toBeTruthy();
+        expect(within(k).getByText('9 từ mới')).toBeTruthy();
+        expect(within(k).getByRole('link', { name: 'Học 9 từ mới' }).getAttribute('href')).toBe('/hoc');
     });
 
-    it('đã ghi quiz: nút mở /hoc?che-do=quiz', async () => {
+    it('nút Ôn mở chế độ gần nhất; chế độ ngoài gói thì Flashcard', async () => {
         ghiCheDo('quiz');
         mo();
-        expect((await nutHoc()).getAttribute('href')).toBe('/hoc?che-do=quiz');
-    });
-
-    it('gói Free không có listening: chế độ gần nhất listening thì về Flashcard', async () => {
+        expect((await nutOn()).getAttribute('href')).toBe('/hoc?che-do=quiz');
+        expect(screen.getByRole('button', { name: 'Chế độ học: Quiz. Bấm để đổi' })).toBeTruthy();
+        cleanup();
         ghiCheDo('listening');
         mo({ toi: toiFree() });
-        await waitFor(() => expect(screen.getByText(/Chế độ: Flashcard\./)).toBeTruthy());
-        expect((await nutHoc()).getAttribute('href')).toBe('/hoc');
+        await waitFor(() => expect(screen.getByRole('button', { name: 'Chế độ học: Flashcard. Bấm để đổi' })).toBeTruthy());
+        expect((await nutOn()).getAttribute('href')).toBe('/hoc');
     });
 
-    it('Đổi chế độ mở 7 ô; Esc đóng và trả tiêu điểm về nút', async () => {
+    it('ô vuông mở phiếu 7 chế độ, chế độ đang dùng được đánh dấu; Esc đóng và trả tiêu điểm về nút', async () => {
+        ghiCheDo('typing');
         mo();
-        await nutHoc();
-        const nut = screen.getByRole('button', { name: 'Đổi chế độ' });
-        expect(nut.getAttribute('aria-expanded')).toBe('false');
+        await nutOn();
+        const nut = screen.getByRole('button', { name: 'Chế độ học: Typing. Bấm để đổi' });
         fireEvent.click(nut);
-        expect(nut.getAttribute('aria-expanded')).toBe('true');
-        const ds = screen.getByRole('navigation', { name: 'Chế độ học' });
-        expect(within(ds).getAllByRole('link')).toHaveLength(7);
-        fireEvent.keyDown(within(ds).getAllByRole('link')[0], { key: 'Escape' });
-        expect(nut.getAttribute('aria-expanded')).toBe('false');
+        const phieu = screen.getByRole('dialog', { name: 'Chế độ học' });
+        const ds = within(phieu).getAllByRole('link');
+        expect(ds).toHaveLength(7);
+        expect(ds.filter((a) => a.getAttribute('aria-current') === 'true').map((a) => a.getAttribute('href'))).toEqual(['/hoc?che-do=typing']);
+        expect(ds[0].getAttribute('href')).toBe('/hoc');
+        fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+        expect(screen.queryByRole('dialog')).toBeNull();
         expect(document.activeElement).toBe(nut);
     });
 
-    // Lộ trình học đợt 5: có bài để học tiếp thì lộ trình là thẻ chính, ôn thẻ nằm dưới (nút phụ)
-    it('có Học tiếp của lộ trình: thẻ Lộ trình học trước, nút Học tiếp vào trình học; thẻ ôn thẻ dưới, nút phụ', async () => {
-        mo({ doi: { course: { next: { chapter: 'K03', section: 'S02', title_de: 'Im Café', title_en: 'At the café' } } } });
-        const lt = await screen.findByRole('region', { name: 'Lộ trình học' });
-        expect(within(lt).getByText('Lộ trình học · Chương K03')).toBeTruthy();
-        expect(within(lt).getByText('Im Café').getAttribute('lang')).toBe('de');
-        expect(within(lt).getByText('At the café')).toBeTruthy();
-        expect(within(lt).getByRole('link', { name: 'Học tiếp' }).getAttribute('href')).toBe('/khoa-hoc/K03/S02/hoc');
-        expect(within(lt).getByRole('link', { name: 'Xem lộ trình' }).getAttribute('href')).toBe('/khoa-hoc');
-        const on = screen.getByRole('region', { name: 'Ôn thẻ hôm nay' });
-        expect(lt.compareDocumentPosition(on) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-        expect(within(on).getByText('21 thẻ').className).toContain('text-title');
-        const nut = within(on).getByRole('link', { name: 'Bắt đầu học' });
-        expect(nut.className).not.toContain('bg-tim');
-        expect(screen.queryByRole('link', { name: /^Khoá học: học tiếp/ })).toBeNull();
-    });
-
-    it('khoá học chưa có bài học tiếp: thẻ ôn thẻ là thẻ chính, link Khoá học như cũ', async () => {
-        mo({ doi: { course: { next: null } } });
-        expect((await nutHoc()).className).toContain('bg-tim');
-        expect(screen.queryByRole('region', { name: 'Lộ trình học' })).toBeNull();
-        expect(screen.getByRole('region', { name: 'Bắt đầu học' })).toBeTruthy();
-        expect(screen.getByRole('link', { name: 'Khoá học theo chương A1–C2' }).getAttribute('href')).toBe('/khoa-hoc');
-    });
-
-    it('lời chào theo giờ ở múi giờ người học', () => {
-        expect(loiChao(gioO('Asia/Ho_Chi_Minh', new Date('2026-11-27T01:00:00Z')))).toBe('Chào buổi sáng');
-        expect(loiChao(gioO('Asia/Ho_Chi_Minh', new Date('2026-11-27T07:00:00Z')))).toBe('Chào buổi chiều');
-        expect(loiChao(gioO('Asia/Ho_Chi_Minh', new Date('2026-11-27T14:00:00Z')))).toBe('Chào buổi tối');
-        expect(loiChao(gioO('Asia/Ho_Chi_Minh', new Date('2026-11-27T20:30:00Z')))).toBe('Chào buổi tối');
-        expect(gioO('Khong/Co', new Date('2026-11-27T01:00:00Z'))).toBe(new Date('2026-11-27T01:00:00Z').getHours());
-    });
-
-    it('chưa có ảnh hoặc ảnh lỗi: thẻ chính vẫn có, không có ảnh, không báo lỗi', async () => {
-        mo({ anh: () => ({ json: { data: null } }) });
-        await nutHoc();
-        expect(screen.queryByRole('img', { name: 'Quầy bánh mì trong một tiệm bánh' })).toBeNull();
-    });
-
-    it('ảnh lỗi 500: không có ảnh, không có role alert', async () => {
-        mo({ anh: () => ({ status: 500, json: { code: 'loi', message: '' } }) });
-        await nutHoc();
-        expect(screen.queryByRole('img', { name: 'Quầy bánh mì trong một tiệm bánh' })).toBeNull();
-        expect(screen.queryByRole('alert')).toBeNull();
-    });
-
-    it('không còn gì học: không có nút, có link Chủ đề', async () => {
+    it('không còn gì học: nói xong, có nút chọn chủ đề khác, không có nút Ôn và nút chế độ', async () => {
         mo({ doi: { due: 0, new_available: 0, new_topic: null } });
-        await screen.findByText('Hôm nay đã ôn hết thẻ đến hạn.');
+        const k = await khoiOn();
+        expect(within(k).getByText('Xong thẻ của hôm nay')).toBeTruthy();
+        expect(within(k).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/chu-de']);
+        expect(within(k).queryByRole('button')).toBeNull();
+    });
+});
+
+describe('Hôm nay L: khối Học bài mới', () => {
+    it('có bài học tiếp: đứng trước khối ôn, ghi chương và bài, thanh đoạn, Vào bài học tới trình học; nút Ôn không phải nút chính', async () => {
+        mo({ doi: khoa(BAI) });
+        const k = await screen.findByRole('region', { name: 'Học bài mới' });
+        expect(within(k).getByText('Im Café').getAttribute('lang')).toBe('de');
+        expect(within(k).getByText('Chương 3 · bài 2 trên 4')).toBeTruthy();
+        const doan = within(k).getByRole('img', { name: 'Đã xong 1 trên 4 bài của chương' });
+        expect([...doan.querySelectorAll('[data-doan]')].map((e) => e.getAttribute('data-doan'))).toEqual(['xong', 'dang', 'cho', 'cho']);
+        const nut = within(k).getByRole('link', { name: 'Vào bài học' });
+        expect(nut.getAttribute('href')).toBe('/khoa-hoc/K03/S02/hoc');
+        expect(nut.className).toContain('bg-nhan');
+        expect(within(k).getByRole('link', { name: 'Xem lộ trình' }).getAttribute('href')).toBe('/khoa-hoc');
+        expect(k.compareDocumentPosition(await khoiOn()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect((await nutOn()).className).not.toContain('bg-nhan');
+        // Tên việc ở hai khối và chữ trên hai nút khác hẳn nhau
+        expect(screen.queryByRole('link', { name: 'Học tiếp' })).toBeNull();
         expect(screen.queryByRole('link', { name: 'Bắt đầu học' })).toBeNull();
-        expect(screen.getAllByRole('link', { name: 'Chủ đề' }).some((a) => a.getAttribute('href') === '/chu-de')).toBe(true);
     });
 
-    it('đợt 16: kéo xuống là Tiến độ (tiêu đề h2, chuỗi, huy hiệu, đường lên đỉnh); link Xem tiến độ trỏ #tien-do; khối Tiến độ không lặp link khoá học', async () => {
+    it('chương chưa có ảnh bìa thì hiện số chương; dữ liệu cũ thiếu vị trí bài thì chỉ ghi số chương', async () => {
+        mo({ doi: khoa({ chapter: 'K23', section: 'S01', title_de: 'Digitalisierung', title_en: null }) });
+        const k = await screen.findByRole('region', { name: 'Học bài mới' });
+        expect(k.querySelector('img')).toBeNull();
+        expect(within(k).getByText('23')).toBeTruthy();
+        expect(within(k).getByText('Chương 23')).toBeTruthy();
+        expect(within(k).queryByRole('img')).toBeNull();
+    });
+
+    it('chưa chọn trình độ: lời mời chọn, tới Lộ trình', async () => {
+        mo({ doi: khoa(null, null) });
+        const k = await screen.findByRole('region', { name: 'Học bài mới' });
+        expect(within(k).getByText('Bạn bắt đầu từ trình độ nào?')).toBeTruthy();
+        expect(within(k).getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual([['Chọn trình độ', '/khoa-hoc']]);
+    });
+
+    it('học hết hay cấp đang khoá, và chưa có khoá học: không có khối bài mới, nút Ôn thành nút chính', async () => {
+        for (const doi of [khoa(null, 6), {}]) {
+            mo({ doi });
+            expect((await nutOn()).className).toContain('bg-nhan');
+            expect(screen.queryByRole('region', { name: 'Học bài mới' })).toBeNull();
+            cleanup();
+        }
+    });
+});
+
+describe('Hôm nay L: ảnh, lời chào, tiến độ', () => {
+    it('ảnh ba cỡ phủ hết bề ngang, tên ảnh và link tới các từ; chào bằng tiếng Đức kèm tên', async () => {
+        mo();
+        const anh = await screen.findByRole('img', { name: 'Quầy bánh mì trong một tiệm bánh' });
+        expect(anh.getAttribute('srcset')).toBe('/anh-ngay/p1-480.jpg 480w, /anh-ngay/p1-960.jpg 960w, /anh-ngay/p1-1920.jpg 1920w');
+        expect(anh.getAttribute('sizes')).toBe('100vw');
+        const vung = screen.getByRole('region', { name: 'Ảnh hôm nay' });
+        expect(within(vung).getByText('Tiệm bánh buổi sáng')).toBeTruthy();
+        expect(within(vung).getByRole('link', { name: '3 từ trong ảnh' }).getAttribute('href')).toBe('/anh-hom-nay');
+        const h1 = screen.getByRole('heading', { level: 1 });
+        expect(h1.textContent).toMatch(/^Guten (Morgen|Tag|Abend), Lan!$/);
+        expect(h1.getAttribute('lang')).toBe('de');
+    });
+
+    it('tên quá dài và khách xem thử: chào không kèm tên', async () => {
+        for (const toi of [toiBeta({ name: 'Nguyễn Hoàng Phương Uyên' }), toiBeta({ guest: true })]) {
+            mo({ toi });
+            await khoiOn();
+            await waitFor(() => expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/^Guten (Morgen|Tag|Abend)!$/));
+            cleanup();
+        }
+    });
+
+    it('chưa có ảnh hoặc ảnh lỗi: hai khối việc vẫn có, không có vùng ảnh, không báo lỗi', async () => {
+        for (const anh of [() => ({ json: { data: null } }), () => ({ status: 500, json: { code: 'loi', message: '' } })]) {
+            mo({ anh });
+            await nutOn();
+            await waitFor(() => expect(document.querySelector('[data-hom-nay-l] .animate-pulse')).toBeNull());
+            expect(screen.queryByRole('region', { name: 'Ảnh hôm nay' })).toBeNull();
+            expect(screen.queryByRole('alert')).toBeNull();
+            cleanup();
+        }
+    });
+
+    it('đang tải thì có khung xương; lỗi thì báo và Thử lại tải được', async () => {
+        let hong = true;
         giaApi({
             'GET /api/v1/toi': () => ({ json: { data: toiBeta() } }),
-            'GET /api/v1/hom-nay': () => ({ json: { data: homNayMau({ course: { next: null } } as Partial<HomNayData>) } }),
-            'GET /api/v1/anh-hom-nay': () => ({ json: { data: anhMau() } }),
-            'GET /api/v1/thanh-tich': () => ({
-                json: { data: { coins: { balance: 0, total: 0 }, streak: { current: 4, longest: 9, freezes: 1, freeze_max: 2, freeze_price: 300 }, badges: [], coin_log: [] } },
-            }),
+            'GET /api/v1/hom-nay': () => (hong ? { status: 500, json: { code: 'loi', message: '' } } : { json: { data: homNayMau() } }),
+            'GET /api/v1/anh-hom-nay': () => ({ json: { data: null } }),
         });
         renderAppCoTaiKhoan('/hom-nay');
-        await nutHoc();
-        const tien = document.getElementById('tien-do')!;
-        expect(within(tien).getByRole('heading', { level: 2, name: 'Tiến độ' })).toBeTruthy();
-        expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
-        expect(within(tien).getByRole('heading', { level: 2, name: 'Đường lên đỉnh' })).toBeTruthy();
-        expect(await within(tien).findByText('Hiện tại: 4 ngày')).toBeTruthy();
-        // Đợt 27: huy hiệu tạm ẩn
-        expect(within(tien).queryByRole('region', { name: 'Huy hiệu' })).toBeNull();
-        expect(screen.getByRole('link', { name: 'Xem tiến độ' }).getAttribute('href')).toBe('/hom-nay#tien-do');
-        expect(within(tien).queryByRole('link', { name: 'Khoá học theo chương A1–C2' })).toBeNull();
-        expect(screen.getAllByRole('link', { name: 'Khoá học theo chương A1–C2' })).toHaveLength(1);
+        expect(document.querySelector('[data-khung-xuong]')?.getAttribute('role')).toBe('status');
+        const lai = await screen.findByRole('button', { name: 'Thử lại' });
+        hong = false;
+        fireEvent.click(lai);
+        await nutOn();
     });
 
-    it('đợt 16: /thanh-tich chuyển về Hôm nay và cuộn tới khối Tiến độ; Tiến độ lỗi thì Hôm nay vẫn dùng được', async () => {
+    it('kéo xuống là Tiến độ (h2, 14 ngày, đường lên đỉnh, đến hạn); chuỗi ngày không còn ở đây; không lặp lối vào khoá học', async () => {
+        mo({ doi: khoa(BAI) });
+        await nutOn();
+        const tien = screen.getByRole('region', { name: 'Tiến độ' });
+        expect(tien.id).toBe('tien-do');
+        expect(within(tien).getByRole('tablist', { name: 'Chọn ngày' })).toBeTruthy();
+        expect(within(tien).getByRole('heading', { level: 2, name: 'Đường lên đỉnh' })).toBeTruthy();
+        expect(within(tien).getByRole('heading', { level: 2, name: 'Đến hạn theo chủ đề' })).toBeTruthy();
+        expect(within(tien).queryByText(/Dấu tích đỏ/)).toBeNull();
+        expect(within(tien).queryByText(/Hiện tại|Đóng băng/)).toBeNull();
+        expect(within(tien).queryByRole('region', { name: 'Huy hiệu' })).toBeNull();
+        expect(within(tien).queryByRole('link', { name: /khoá học/i })).toBeNull();
+        expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    });
+
+    it('đợt 16: /thanh-tich chuyển về Hôm nay và cuộn tới khối Tiến độ', async () => {
         const cuon = vi.fn();
         Element.prototype.scrollIntoView = cuon;
         giaApi({
             'GET /api/v1/toi': () => ({ json: { data: toiBeta() } }),
             'GET /api/v1/hom-nay': () => ({ json: { data: homNayMau() } }),
             'GET /api/v1/anh-hom-nay': () => ({ json: { data: anhMau() } }),
-            'GET /api/v1/thanh-tich': () => ({ status: 500, json: { message: 'Lỗi' } }),
         });
         renderAppCoTaiKhoan('/thanh-tich');
-        await nutHoc();
-        expect(screen.getByRole('heading', { level: 1, name: /^Chào buổi/ })).toBeTruthy();
+        await nutOn();
+        expect(screen.getByTestId('duong-dan').textContent).toBe('/hom-nay');
         await waitFor(() => expect(cuon).toHaveBeenCalled());
         expect(cuon.mock.contexts[0]).toBe(document.getElementById('tien-do'));
-        expect(await within(document.getElementById('tien-do')!).findByRole('alert')).toBeTruthy();
         // @ts-expect-error dọn hàm giả
         delete Element.prototype.scrollIntoView;
     });

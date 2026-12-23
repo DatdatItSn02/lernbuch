@@ -82,12 +82,14 @@ test('danh sách, lọc tuyến, đánh dấu khối, làm bộ thì khối xong
     await page.goto('/app/khoa-hoc/K01/S03');
     await expect(page.getByRole('region', { name: /Übungen/ }).getByRole('button', { name: 'Đã xong' })).toBeVisible();
 
-    // Lộ trình học đợt 5: Học tiếp của lộ trình là thẻ chính của Hôm nay
+    // Lộ trình học đợt 5, giao diện L đợt 27: bài học tiếp là khối việc thứ nhất của Hôm nay, ghi bài thứ mấy của chương
     await page.goto('/app/hom-nay');
-    const loTrinh = page.getByRole('region', { name: 'Lộ trình học' });
-    await expect(loTrinh.getByText(/^Lộ trình học · Chương K01$/)).toBeVisible();
-    await expect(loTrinh.getByRole('link', { name: 'Học tiếp' })).toHaveAttribute('href', /\/khoa-hoc\/K01\/S\d{2}\/hoc$/);
-    await expect(page.getByRole('region', { name: 'Ôn thẻ hôm nay' })).toBeVisible();
+    const baiMoi = page.getByRole('region', { name: 'Học bài mới' });
+    await expect(baiMoi.getByText(/^Chương 1 · bài \d+ trên \d+$/)).toBeVisible();
+    await expect(baiMoi.getByRole('img', { name: /^Đã xong \d+ trên \d+ bài của chương$/ })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Ôn thẻ từ' })).toBeVisible();
+    await baiMoi.getByRole('link', { name: 'Vào bài học' }).click();
+    await expect(page).toHaveURL(/\/app\/khoa-hoc\/K01\/S\d{2}\/hoc$/);
 
     expect(loi).toEqual([]);
 });

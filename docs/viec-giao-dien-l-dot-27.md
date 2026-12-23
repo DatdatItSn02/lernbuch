@@ -273,7 +273,14 @@ Làm ngay sau 27a vì các bước sau dùng lại. Chuẩn về số liệu là
   - Rung nhẹ (`cham`, `chon`) tự nhường khi cùng lần chạm đã rung kiểu khác.
   - `NutDinh`, `KhungXuong` mới có thành phần và test; gắn vào màn cùng bước viết lại màn đó (27b, 27c, 27d, 27g). Vuốt thẻ từ và menu ba chấm: 27f.
   - Test e2e chạy với Giảm chuyển động (`playwright.config.ts`, một dòng) để không chờ chuyển động.
-- [ ] 27b
+- [x] **27b** (23/12): `components/{LuaChuoi,MuaDongBang,ThanhDoan}.tsx`, `screens/homNay/{KhoiBaiMoi,KhoiOnThe,OBieuTuong}.tsx`, `lib/{gioHoc,chuoiNgay}.ts`, `lib/anhNgay.ts` (`diemTrongKhung`, `xepNhan`), `AnhCuaNgay kieu="ngang"`, `ChonCheDo hang`, màu mới ở `tokens.css` (cả các màu cho 27c, 27d).
+  - Máy chủ: `/toi` có `streak`, `streak_today` (`Chuoi::hocHomNay`); `/hom-nay` thêm `course.level` (trình độ đã chọn, null thì mời chọn) và `course.next.{level,no,lessons}` (`KhoaHocChuong::viTriBai`; phần không có khối nào, như Überblick, không tính là một bài). File việc ghi "chỉ đổi một chỗ" nhưng thanh đoạn và dòng "bài 3 trên 8" cần hai trường này.
+  - Phiếu chuỗi lấy tuần này từ `/hom-nay` (đã có dải ngày), không gọi `/thanh-tich`; nút mua đóng băng tách ra `MuaDongBang`, chỉ hiện khi bật xu. Không có lượt đóng băng thì không nhắc tới đóng băng. Khối Tiến độ khi xu và huy hiệu đều ẩn thì không gọi `/thanh-tich` nữa.
+  - App mở qua đêm: quay lại vào ngày mới thì tải lại `/toi` để lửa không còn sáng của hôm qua (`TaiKhoanProvider`).
+  - Nhãn trên ảnh: thay vì chỉ ẩn nhãn sát mép, nhãn được đẩy vào cho đủ chữ và tránh nhau; vật bị cắt mất thì ẩn.
+  - Nút Ôn và ô biểu tượng của nó dùng màu mực (nền tối là màu ngà), không dùng `tim`: ở nền tối `tim` trùng màu mơ của nút Vào bài học. Khối bài mới ở nền tối mang nền ấm `tim-tint`.
+  - Khối Tiến độ: máy tính hai cột thẳng hàng với hai khối việc; bỏ câu "Dấu tích đỏ…" (giao diện L không có dấu tích), "đã thành quả" (hình cây cũ), rút ngắn mô tả Đường lên đỉnh.
+  - Bật Giảm chuyển động: các hiệu ứng cũ (`lb-len`, `lb-bat`, `lb-reveal`…) cũng tắt hẳn thay vì mờ dần 200ms.
 - [ ] 27c
 - [ ] 27d
 - [ ] 27e

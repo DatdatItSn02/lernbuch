@@ -100,6 +100,45 @@ it('Hôm nay: người chưa học gì đã chọn cấp 1 có Học tiếp K01'
     expect($this->getJson('/api/v1/hom-nay')->json('data.course.next.chapter'))->toBe('K01');
 });
 
+// Giao diện L đợt 27: khối "Học bài mới" ghi bài thứ mấy trong chương và bài nào đã xong
+it('Hôm nay: bài học tiếp kèm cấp, thứ tự và các bài đã xong của chương; chưa chọn trình độ thì level null', function () {
+    $khoa = fn () => $this->getJson('/api/v1/hom-nay')->assertOk()->json('data.course');
+    expect($khoa())->toBe(['next' => null, 'level' => null]);
+
+    $this->putJson('/api/v1/khoa-hoc/trinh-do', ['level' => 1])->assertOk();
+    $c = DB::table('course_chapters')->where('code', 'K01')->first();
+    // Phần Überblick không có khối nào nên không tính là một bài
+    $phan = DB::table('course_sections as s')->where('s.chapter_id', $c->id)->whereNull('s.deleted_at')
+        ->whereExists(fn ($q) => $q->from('course_blocks as b')->whereColumn('b.section_id', 's.id')->whereNull('b.deleted_at'))
+        ->orderBy('s.sort')->orderBy('s.id')->get(['s.id', 's.code']);
+    expect($phan)->toHaveCount(6);
+    $dau = $khoa();
+    expect($dau['level'])->toBe(1)
+        ->and($dau['next'])->toMatchArray(['chapter' => 'K01', 'level' => 1, 'no' => 1, 'lessons' => array_fill(0, $phan->count(), false)]);
+
+    // Xong hết khối của bài 1: bài 1 thành xong, bài học tiếp là bài 2; xong một phần thì bài chưa tính là xong
+    $xong = fn (int $phanId, ?int $n = null) => DB::table('user_block_progress')->insertOrIgnore(DB::table('course_blocks')->where('section_id', $phanId)
+        ->whereNull('deleted_at')->orderBy('id')->when($n !== null, fn ($q) => $q->limit($n))->pluck('id')
+        ->map(fn ($id) => ['user_id' => $this->user->id, 'block_id' => (int) $id, 'chapter_id' => (int) $c->id, 'done_at' => time()])->all());
+    $xong((int) $phan[0]->id);
+    $sau = $khoa()['next'];
+    expect($sau['no'])->toBe(2)
+        ->and($sau['section'])->toBe(explode('.', $phan[1]->code)[1])
+        ->and($sau['lessons'])->toBe([true, ...array_fill(0, $phan->count() - 1, false)]);
+
+    // Tiến độ của người khác không lẫn vào
+    $khac = User::factory()->create();
+    $this->actingAs($khac)->putJson('/api/v1/khoa-hoc/trinh-do', ['level' => 1])->assertOk();
+    expect($khoa()['next']['no'])->toBe(1);
+});
+
+it('Hôm nay: học hết lộ trình thì next null mà level vẫn có (không mời chọn trình độ lại)', function () {
+    $this->putJson('/api/v1/khoa-hoc/trinh-do', ['level' => 1])->assertOk();
+    xongKhoiLt($this->user, 'K01');
+    xongKhoiLt($this->user, 'K03');
+    expect($this->getJson('/api/v1/hom-nay')->json('data.course'))->toBe(['next' => null, 'level' => 1]);
+});
+
 // Lộ trình học đợt 1c: vị trí của chương trong chặng và giai đoạn, chương kế
 it('chương: vị trí trong chặng, giai đoạn và chương kế', function () {
     $this->getJson('/api/v1/khoa-hoc/K01')->assertOk()

@@ -2,6 +2,7 @@ import { ChartNoAxesColumn, CircleUserRound, CloudOff, Dumbbell, Library, Messag
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { ChoGui } from './ChoGui';
+import { LuaChuoi } from './LuaChuoi';
 import { coTabAi } from '../lib/ai';
 import { useCoMang } from '../lib/mang';
 import { rung } from '../lib/rung';
@@ -81,7 +82,7 @@ function OTaiKhoan({ coAi }: { coAi: boolean }) {
                 className={`flex min-h-11 items-center gap-2 rounded-md border border-line px-3 text-label font-semibold text-ink transition-colors duration-200 hover:bg-sunken ${trongO ? 'bg-tim-tint' : 'bg-sheet'}`}
             >
                 <CircleUserRound size={20} aria-hidden="true" />
-                <span className="hidden md:inline">{t('khung.taiKhoan')}</span>
+                <span className="hidden whitespace-nowrap lg:inline">{t('khung.taiKhoan')}</span>
             </button>
             {mo && (
                 <nav id="o-tai-khoan" aria-label={t('khung.taiKhoan')} className="lb-bung absolute top-full right-4 mt-2 w-64 rounded-lg border border-line bg-sheet p-2 shadow-raised md:right-0">
@@ -133,12 +134,12 @@ export function ShellL({ children }: { children: ReactNode }) {
                 {t('khung.boQua')}
             </a>
             <header className="sticky top-0 z-20 border-b border-line bg-paper print:hidden">
-                <div className="relative mx-auto flex h-14 max-w-[var(--sheet-max)] items-center gap-6 px-4 md:h-16 md:px-6">
+                <div className="relative mx-auto flex h-14 max-w-[var(--sheet-max)] items-center gap-3 px-4 md:h-16 md:gap-6 md:px-6">
                     <span className="flex items-center gap-2">
                         <NavLink to="/hom-nay" className="lb-logo text-title text-ink">
                             {t('chung.tenApp')}
                         </NavLink>
-                        <span className="rounded-sm border border-line-strong px-1.5 text-[calc(0.75rem*var(--type-scale))] leading-5 font-semibold text-ink-2">{t('khung.beta')}</span>
+                        <span className="rounded-sm border border-line-strong px-1.5 text-[calc(0.75rem*var(--type-scale))] leading-5 font-semibold text-ink-2 max-[22.5rem]:hidden">{t('khung.beta')}</span>
                     </span>
                     <nav aria-label={t('khung.dieuHuong')} className="hidden items-center gap-1 md:flex">
                         {NAV_L.map((m) => {
@@ -161,6 +162,7 @@ export function ShellL({ children }: { children: ReactNode }) {
                     </nav>
                     <span className="ml-auto flex items-center gap-1">
                         <ChoGui />
+                        <LuaChuoi />
                         <OTaiKhoan coAi={coAi} />
                     </span>
                 </div>

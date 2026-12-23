@@ -131,6 +131,14 @@ final class Chuoi
         });
     }
 
+    /** Hôm nay (theo múi giờ người học) đã chấm ít nhất một thẻ chưa: lửa chuỗi ở thanh trên sáng hay chưa (giao diện L đợt 27). */
+    public static function hocHomNay(User $user): bool
+    {
+        return DB::table('user_daily_stats')->where('user_id', $user->id)
+            ->where('day_start', LapLich::dauNgay(now()->getTimestamp(), $user->timezone))
+            ->where(fn ($q) => $q->where('reviews', '>', 0)->orWhere('new_cards', '>', 0))->exists();
+    }
+
     /** Mua một lượt đóng băng bằng xu. Khách xem thử: 403; đủ lượt, thiếu xu: 422. */
     public static function mua(User $user): void
     {

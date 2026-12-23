@@ -547,6 +547,35 @@ final class KhoaHocChuong
         return ['chapter' => $ma[0], 'section' => $ma[1] ?? '', 'title_de' => (string) $dong->title_de, 'title_en' => $dong->title_en];
     }
 
+    /**
+     * Giao diện L đợt 27: bài học tiếp nằm ở đâu trong chương (khối "Học bài mới" ở Hôm nay). lessons: từng phần có nội dung của
+     * chương theo thứ tự, true là đã xong hết khối; no: thứ tự của phần đang nói tới, bắt đầu từ 1. Phần không có khối nào
+     * (Überblick chỉ có lời dẫn) không tính là một bài.
+     *
+     * @return array{level: int, no: int, lessons: list<bool>}|null
+     */
+    public static function viTriBai(User $u, string $chuong, string $phan): ?array
+    {
+        $c = self::timChuong($chuong);
+
+        if ($c === null) {
+            return null;
+        }
+
+        $dem = DB::table('course_blocks as b')
+            ->leftJoin('user_block_progress as p', fn ($j) => $j->on('p.block_id', '=', 'b.id')->where('p.user_id', '=', $u->id))
+            ->where('b.chapter_id', $c->id)->whereNull('b.deleted_at')
+            ->groupBy('b.section_id')->selectRaw('b.section_id AS id, COUNT(*) AS n, COUNT(p.block_id) AS xong')->get()->keyBy('id');
+        $ds = self::cacPhan((int) $c->id)->get(['id', 'code'])->filter(fn ($p) => $dem->has($p->id))->values();
+        $i = $ds->search(fn ($p) => $p->code === "{$c->code}.{$phan}");
+
+        return $i === false ? null : [
+            'level' => (int) $c->level,
+            'no' => $i + 1,
+            'lessons' => $ds->map(fn ($p) => (int) $dem[$p->id]->xong >= (int) $dem[$p->id]->n)->values()->all(),
+        ];
+    }
+
     /** Khoá có chương (khoá của lộ trình học); chưa có chương thì null. */
     public static function khoaLoTrinh(): ?stdClass
     {

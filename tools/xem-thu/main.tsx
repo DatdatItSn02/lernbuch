@@ -5,7 +5,10 @@ import { MemoryRouter } from 'react-router';
 import { AppRoutes } from '../../resources/js/app/App';
 import { StoreProvider, initialState } from '../../resources/js/app/state/store';
 import { TaiKhoanProvider } from '../../resources/js/app/state/taiKhoan';
-import { API } from './du-lieu';
+import { API, BIEN_THE } from './du-lieu';
+
+// ?bt=ten: thay vài đường dẫn bằng dữ liệu của biến thể (du-lieu.ts, BIEN_THE)
+Object.assign(API, BIEN_THE[new URLSearchParams(location.search).get('bt') ?? '']?.() ?? {});
 
 window.fetch = (async (u: string, init: RequestInit = {}) => {
     const url = new URL(u, 'http://x');

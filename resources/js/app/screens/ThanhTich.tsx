@@ -1,16 +1,16 @@
 import { Coins, Flame, Snowflake } from 'lucide-react';
-import { useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Navigate } from 'react-router';
 import { LevelIcon } from '../components/LevelIcon';
+import { MuaDongBang } from '../components/MuaDongBang';
 import { Sheet } from '../components/Shell';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
 import { TienDoHoc } from '../components/TienDoHoc';
-import { api, LoiApi } from '../lib/api';
 import { laGiaoDienL } from '../lib/giaoDien';
 import { HIEN_HUY_HIEU } from '../lib/huyHieu';
 import { HIEN_XU } from '../lib/xu';
 import { chuHuyHieu, mucHinh, tenLyDo, type ThanhTich as DuLieu } from '../lib/thanhTich';
-import { quenDaTai, useApi } from '../lib/useApi';
+import { useApi } from '../lib/useApi';
 import { useTitle } from '../lib/useTitle';
 import { useTaiKhoan } from '../state/taiKhoan';
 import { ngonNgu, so, t } from '../i18n';
@@ -34,31 +34,37 @@ function TrangThanhTich() {
     return <NoiDungThanhTich l={false} />;
 }
 
-/** Khối Tiến độ ở cuối màn Hôm nay (giao diện L, đợt 16): tiêu đề h2, phần tiến độ học, chuỗi, huy hiệu. */
+/** Khối Tiến độ ở cuối màn Hôm nay (giao diện L, đợt 16): tiêu đề h2, phần tiến độ học; xu, huy hiệu khi được bật lại. Chuỗi: đợt 27 lên thanh trên. */
 export function KhoiTienDo() {
     return <NoiDungThanhTich l />;
 }
 
 function NoiDungThanhTich({ l }: { l: boolean }) {
-    const { duLieu, loi, taiLai, sua } = useApi<{ data: DuLieu }>('/thanh-tich');
+    // Khối Tiến độ khi xu và huy hiệu đều ẩn thì không có gì lấy từ /thanh-tich
+    const can = !l || HIEN_XU || HIEN_HUY_HIEU;
+    const { duLieu, loi, taiLai, sua } = useApi<{ data: DuLieu }>(can ? '/thanh-tich' : null);
     const khach = useTaiKhoan().toi?.guest === true;
-    const [bao, setBao] = useState<{ chu: string; loi: boolean } | null>(null);
-    const [dangMua, setDangMua] = useState(false);
 
     // Giao diện L: khối nằm trong Hôm nay, có id để cuộn tới (#tien-do), tiêu đề h2; phần tiến độ học hiện ngay, không chờ /thanh-tich
-    const Tua = l ? 'h2' : 'h1';
-    const vo = (than: ReactNode) => (
-        <div id={l ? ID_TIEN_DO : undefined} data-khoi-tien-do={l ? '' : undefined} className={`mx-auto max-w-[720px] ${l ? 'scroll-mt-24 pb-10' : ''}`}>
-            <Sheet className="px-5 py-6 md:px-8">
-                <Tua id={l ? 'h-tien-do' : undefined} className="text-headline font-bold">
-                    {t(l ? 'khung.tienDo' : 'thanhTich.tieuDe')}
-                </Tua>
-                {l && <TienDoHoc />}
+    const vo = (than: ReactNode) =>
+        l ? (
+            <section id={ID_TIEN_DO} aria-labelledby="h-tien-do" data-khoi-tien-do="" className="mx-auto w-full max-w-6xl scroll-mt-20 px-5 pb-10 md:px-8">
+                <h2 id="h-tien-do" className="text-headline font-bold">
+                    {t('khung.tienDo')}
+                </h2>
+                <TienDoHoc />
                 {than}
-            </Sheet>
-        </div>
-    );
+            </section>
+        ) : (
+            <div className="mx-auto max-w-[720px]">
+                <Sheet className="px-5 py-6 md:px-8">
+                    <h1 className="text-headline font-bold">{t('thanhTich.tieuDe')}</h1>
+                    {than}
+                </Sheet>
+            </div>
+        );
 
+    if (!can) return vo(null);
     if (!duLieu) {
         // Trang Thành tích cũ: chưa có tiêu đề khi đang tải (như trước); khối Tiến độ: tiêu đề và phần tiến độ học hiện ngay
         if (!l) {
@@ -73,26 +79,11 @@ function NoiDungThanhTich({ l }: { l: boolean }) {
 
     const d = duLieu.data;
     const s = d.streak;
-    const day = s.freezes >= s.freeze_max;
-    const thieu = d.coins.balance < s.freeze_price;
-    const mua = async () => {
-        setDangMua(true);
-        setBao(null);
-        try {
-            const r = await api.gui<{ data: DuLieu }>('/thanh-tich/dong-bang', {});
-            sua(() => r);
-            quenDaTai();
-            setBao({ chu: t('thanhTich.daMua'), loi: false });
-        } catch (e) {
-            const ma = e instanceof LoiApi ? e.ma : null;
-            setBao({ chu: ma === 'khong_du_xu' ? t('thanhTich.khongDuXu') : ma === 'dong_bang_day' ? t('thanhTich.daDay') : e instanceof Error ? e.message : '', loi: true });
-        } finally {
-            setDangMua(false);
-        }
-    };
 
     return vo(
         <>
+                {/* Đợt 27: ở giao diện L chuỗi ngày nằm trong phiếu của lửa chuỗi (components/LuaChuoi.tsx) */}
+                {!l && (
                 <section aria-labelledby="tt-chuoi" className="mt-6 border-t border-line pt-6">
                     <h2 id="tt-chuoi" className="flex items-center gap-2 text-title font-bold">
                         <Flame size={20} aria-hidden="true" className="text-pen" />
@@ -106,30 +97,9 @@ function NoiDungThanhTich({ l }: { l: boolean }) {
                     </h3>
                     <p className="mt-1 text-label text-ink-2">{t('thanhTich.dongBangMoTa')}</p>
                     <p className="mt-2 tabular-nums">{t('thanhTich.dongBangCo', { n: so(s.freezes), toiDa: so(s.freeze_max) })}</p>
-                    {HIEN_XU && !khach && (
-                        <div className="mt-3">
-                            <button
-                                type="button"
-                                onClick={() => void mua()}
-                                disabled={day || thieu || dangMua}
-                                aria-describedby={day || thieu ? 'tt-ly-do' : undefined}
-                                className="min-h-11 rounded-md bg-tim px-4 font-semibold text-on-tim transition-colors duration-200 hover:bg-tim-strong disabled:cursor-not-allowed disabled:bg-sunken disabled:text-ink-2"
-                            >
-                                {t('thanhTich.mua', { gia: so(s.freeze_price) })}
-                            </button>
-                            {(day || thieu) && (
-                                <p id="tt-ly-do" className="mt-1 text-label text-ink-2">
-                                    {day ? t('thanhTich.daDay') : t('thanhTich.khongDuXu')}
-                                </p>
-                            )}
-                        </div>
-                    )}
-                    {HIEN_XU && (
-                        <p role="status" className={`mt-2 min-h-6 text-label ${bao?.loi ? 'font-semibold text-danger' : ''}`}>
-                            {bao?.chu ?? ''}
-                        </p>
-                    )}
+                    {HIEN_XU && !khach && <MuaDongBang d={d} onMua={(r) => sua(() => r)} />}
                 </section>
+                )}
 
                 {HIEN_XU && (
                 <section aria-labelledby="tt-xu" className="mt-6 border-t border-line pt-6">

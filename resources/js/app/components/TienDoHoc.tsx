@@ -28,8 +28,8 @@ export function TienDoHoc() {
     const truoc = [0, 10, 25, 50, 100, 250, 500, 1000].filter((m) => m < moc).pop() ?? 0;
 
     return (
-        <div data-tien-do className="-mx-5 md:-mx-8">
-            <div className="mt-4 space-y-2 px-5 md:px-8">
+        <div data-tien-do>
+            <div className="mt-2 space-y-2">
                 {(tongQuan?.moved_up_today ?? 0) > 0 && <p className="font-semibold">{t('tienDo.lenHomNay', { n: tongQuan!.moved_up_today })}</p>}
                 <p className="text-label text-ink-2">{t('tienDo.moc', { con: moc - dinh, moc })}</p>
                 <div
@@ -38,20 +38,21 @@ export function TienDoHoc() {
                     aria-valuemin={truoc}
                     aria-valuemax={moc}
                     aria-valuenow={dinh}
-                    className="h-1.5 max-w-sm overflow-hidden rounded-pill bg-sunken"
+                    className="h-1.5 max-w-sm overflow-hidden rounded-pill bg-line"
                 >
-                    <div className="h-full origin-left bg-tim transition-transform duration-500" style={{ transform: `scaleX(${(dinh - truoc) / Math.max(1, moc - truoc)})` }} />
+                    <div className="h-full origin-left bg-nhan-strong transition-transform duration-500" style={{ transform: `scaleX(${(dinh - truoc) / Math.max(1, moc - truoc)})` }} />
                 </div>
             </div>
-            <div className="mt-6">
-                <MuoiBonNgay days={d.days} />
+            {/* Đợt 27: máy tính hai cột thẳng hàng với hai khối việc ở trên; điện thoại giữ thứ tự 14 ngày, đường lên đỉnh, đến hạn */}
+            <div className="mt-5 grid gap-x-5 gap-y-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:grid-rows-[auto_1fr]">
+                <MuoiBonNgay days={d.days} className="rounded-lg border border-line bg-sheet px-3 py-4.5 min-[22.5rem]:px-4.5 md:p-6" />
+                <DuongLenNui levels={d.levels} due={d.due_by_level} fresh={newNext} className="lg:col-start-2 lg:row-span-2 lg:row-start-1" />
+                <div className="space-y-6 lg:col-start-1 lg:row-start-2">
+                    {/* Đợt 16: khối này nằm cuối Hôm nay, nơi đã có khối bài mới của lộ trình */}
+                    <ThemHomNay d={d} coKhoaHoc={false} className="" />
+                    <DenHanTheoChuDe topics={d.due_topics} className="" />
+                </div>
             </div>
-            <DuongLenNui levels={d.levels} due={d.due_by_level} fresh={newNext} />
-            <div className="px-5 md:px-8">
-                {/* Đợt 16: khối này nằm cuối Hôm nay, nơi đã có thẻ Lộ trình học và link khoá học */}
-                <ThemHomNay d={d} coKhoaHoc={false} />
-            </div>
-            <DenHanTheoChuDe topics={d.due_topics} />
         </div>
     );
 }

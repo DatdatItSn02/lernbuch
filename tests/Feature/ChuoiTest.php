@@ -145,3 +145,23 @@ it('mua liền hai lần chỉ với 400 xu: lần hai thiếu xu, số dư khô
     $this->postJson('/api/v1/thanh-tich/dong-bang')->assertStatus(422);
     expect(DB::table('user_stats')->where('user_id', $this->u->id)->value('coins_balance'))->toBe(100);
 });
+
+// Giao diện L đợt 27: lửa chuỗi ở thanh trên lấy số chuỗi và "hôm nay đã học chưa" từ /toi
+it('GET /toi: streak và streak_today; chấm một thẻ thì đổi, sang ngày mới thì chưa học, lỡ ngày thì về 0; khách không có', function () {
+    $toi = fn (string $luc) => collect(tap(test(), fn () => test()->travelTo(lucHoc($luc)))->actingAs($this->u->refresh())
+        ->getJson('/api/v1/toi')->assertOk()->json('data'))->only(['streak', 'streak_today'])->all();
+
+    expect($toi('2026-12-07 08:00:00'))->toBe(['streak' => 0, 'streak_today' => false]);
+    chamNgay($this->u, $this->the[0], '2026-12-07 23:50:00');
+    expect($toi('2026-12-07 23:55:00'))->toBe(['streak' => 1, 'streak_today' => true])
+        ->and($toi('2026-12-08 00:05:00'))->toBe(['streak' => 1, 'streak_today' => false])
+        ->and($toi('2026-12-09 08:00:00'))->toBe(['streak' => 0, 'streak_today' => false]);
+
+    // Ngày giữ bằng đóng băng không tính là đã học
+    datChuoi($v = User::factory()->create(), 6, '2026-12-07', luot: 1);
+    test()->travelTo(lucHoc('2026-12-09 08:00:00'));
+    $this->actingAs($v)->getJson('/api/v1/toi')->assertJsonPath('data.streak', 6)->assertJsonPath('data.streak_today', false);
+
+    $khach = $this->actingAs(KhachXemThu::khach())->getJson('/api/v1/toi')->assertOk()->json('data');
+    expect($khach)->not->toHaveKey('streak')->and($khach)->not->toHaveKey('streak_today');
+});

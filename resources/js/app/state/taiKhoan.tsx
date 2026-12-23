@@ -2,6 +2,8 @@ import type { Goi } from '../lib/goi';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { TrangThaiAi } from '../lib/ai';
 import { api } from '../lib/api';
+import { ngayO } from '../lib/gioHoc';
+import { khiNhanLo } from '../lib/hangCho';
 import { sanitizeSettings, useStore, type Season, type Settings } from './store';
 
 export type MucTieu = 'study_abroad' | 'vocational' | 'work' | 'exam' | 'travel' | 'other';
@@ -45,6 +47,9 @@ export type Toi = {
     path?: true;
     /** G4 tuần 1: gói, bậc, hạn, quyền lợi đã gộp. Bản cũ đã lưu có thể thiếu: coi như mở hết (lib/goi.ts). */
     plan?: Goi;
+    /** Đợt 27: chuỗi ngày học, và hôm nay đã chấm thẻ nào chưa (lửa chuỗi ở thanh trên). Khách không có. */
+    streak?: number;
+    streak_today?: boolean;
 };
 
 /** Có hỏi mật khẩu khi xoá tài khoản không. */
@@ -113,9 +118,11 @@ type TaiKhoan = {
     nhanToi: (toi: Toi) => void;
     /** Tải lại hồ sơ (vd AI vừa bị tắt hay cần đồng ý lại), lỗi thì giữ bản đang có. */
     taiLaiToi: () => Promise<void>;
+    /** Số chuỗi mới biết (sau lượt chấm, hoặc từ /hom-nay): lửa chuỗi đổi ngay mà không gọi lại /toi. */
+    datChuoi: (streak: number, homNay: boolean) => void;
 };
 
-const MAC_DINH: TaiKhoan = { trangThai: 'khong-co', toi: null, luu: 'yen', capNhatHoSo: async () => {}, nhanToi: () => {}, taiLaiToi: async () => {} };
+const MAC_DINH: TaiKhoan = { trangThai: 'khong-co', toi: null, luu: 'yen', capNhatHoSo: async () => {}, nhanToi: () => {}, taiLaiToi: async () => {}, datChuoi: () => {} };
 const TaiKhoanContext = createContext<TaiKhoan>(MAC_DINH);
 
 /** Chờ người dùng ngừng bấm một chút rồi mới gửi, để đổi liền mấy ô chỉ gửi một lần. */
@@ -227,7 +234,32 @@ export function TaiKhoanProvider({ children }: { children: ReactNode }) {
         }
     }, []);
 
-    const value = useMemo(() => ({ trangThai, toi, luu, capNhatHoSo, nhanToi, taiLaiToi }), [trangThai, toi, luu, capNhatHoSo, nhanToi, taiLaiToi]);
+    const datChuoi = useCallback(
+        (streak: number, homNay: boolean) =>
+            setToi((cu) => (cu === null || cu.guest || (cu.streak === streak && cu.streak_today === homNay) ? cu : { ...cu, streak, streak_today: homNay })),
+        [],
+    );
+    useEffect(() => khiNhanLo(({ today }) => datChuoi(today.streak, today.reviewed > 0)), [datChuoi]);
+
+    // App để mở qua đêm: sang ngày mới thì "hôm nay đã học" của hôm qua không còn đúng, tải lại hồ sơ khi người học quay lại
+    const muiGio = toi?.timezone;
+    const ngayCuaToi = useRef('');
+    useEffect(() => {
+        if (toi) ngayCuaToi.current = ngayO(toi.timezone);
+    }, [toi]);
+    useEffect(() => {
+        if (muiGio === undefined) return;
+        const xem = () => {
+            if (document.visibilityState === 'visible' && ngayO(muiGio) !== ngayCuaToi.current) void taiLaiToi();
+        };
+        document.addEventListener('visibilitychange', xem);
+        return () => document.removeEventListener('visibilitychange', xem);
+    }, [muiGio, taiLaiToi]);
+
+    const value = useMemo(
+        () => ({ trangThai, toi, luu, capNhatHoSo, nhanToi, taiLaiToi, datChuoi }),
+        [trangThai, toi, luu, capNhatHoSo, nhanToi, taiLaiToi, datChuoi],
+    );
     return <TaiKhoanContext.Provider value={value}>{children}</TaiKhoanContext.Provider>;
 }
 

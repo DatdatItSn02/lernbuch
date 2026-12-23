@@ -38,6 +38,13 @@ const CANH = [
     ...[['hep'], ['dien-thoai'], ['may-tinh-bang'], ['may-tinh'], ['dien-thoai', true], ['may-tinh', true]].flatMap(([co, toi], i) => [
         { ten: `h${i}-${co}`, co, toi, ai: true, d: '/hom-nay', caTrang: true },
     ]),
+    ...['chua-hoc', 'chuoi-0', 'het-the', 'khong-anh'].map((bt) => ({ ten: `i-${bt}`, co: 'dien-thoai', ai: true, bt, d: '/hom-nay' })),
+    ...['het-the', 'khong-anh'].map((bt) => ({ ten: `j-${bt}`, co: 'may-tinh', ai: true, bt, d: '/hom-nay' })),
+    { ten: 'k-lua-sang', co: 'dien-thoai', ai: true, d: '/hom-nay', buoc: async (p) => { await p.getByRole('button', { name: /^Chuỗi/ }).click(); await p.waitForTimeout(500); } },
+    { ten: 'k-lua-chua', co: 'dien-thoai', ai: true, bt: 'chua-hoc', d: '/chu-de', buoc: async (p) => { await p.getByRole('button', { name: /^Chuỗi/ }).click(); await p.waitForTimeout(500); } },
+    { ten: 'k-lua-0', co: 'dien-thoai', ai: true, bt: 'chuoi-0', toi: true, d: '/hom-nay', buoc: async (p) => { await p.getByRole('button', { name: /^Chuỗi/ }).click(); await p.waitForTimeout(500); } },
+    { ten: 'k-che-do', co: 'dien-thoai', ai: true, d: '/hom-nay', buoc: async (p) => { await p.getByRole('button', { name: /^Chế độ học/ }).click(); await p.waitForTimeout(500); } },
+    { ten: 'k-lua-may-tinh', co: 'may-tinh', ai: true, d: '/hom-nay', buoc: async (p) => { await p.getByRole('button', { name: /^Chuỗi/ }).click(); await p.waitForTimeout(500); } },
 ];
 
 const RA = '/tmp/xem-thu';
@@ -55,7 +62,7 @@ for (const c of CHON) {
         window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
     });
     p.on('pageerror', (e) => console.log(`LỖI ${c.ten}: ${e.message}`));
-    await p.goto(`http://127.0.0.1:5199/tools/xem-thu/index.html?d=${encodeURIComponent(c.d)}${c.toi ? '&toi=1' : ''}${c.ai ? '&ai=1' : ''}`);
+    await p.goto(`http://127.0.0.1:5199/tools/xem-thu/index.html?d=${encodeURIComponent(c.d)}${c.toi ? '&toi=1' : ''}${c.ai ? '&ai=1' : ''}${c.bt ? `&bt=${c.bt}` : ''}`);
     await p.locator('#root > *').first().waitFor({ timeout: 60000 });
     await p.waitForTimeout(1200);
     await c.buoc?.(p);

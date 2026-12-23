@@ -55,7 +55,7 @@ final class HomNay
         $meo = KhachXemThu::la($user) ? null : KyNangYeu::cua($user);
         $loTrinh = LoTrinh::homNay($user);
         // Đức–Anh đợt 3: lối vào khoá học theo chương, chỉ có khi đã có chương xuất bản
-        $khoaHoc = KhachXemThu::la($user) || ! KhoaHocChuong::coChuong() ? null : ['next' => KhoaHocChuong::hocTiep($user, Goi::khiKhoa($user))];
+        $khoaHoc = KhachXemThu::la($user) || ! KhoaHocChuong::coChuong() ? null : self::khoaHoc($user);
 
         return [
             'date' => self::ngay($homNay, $tz),
@@ -95,6 +95,21 @@ final class HomNay
             // G5 tuần 9: lộ trình học, chỉ có khi nhánh đang dùng có module
             ...($loTrinh !== null ? ['path' => $loTrinh] : []),
             ...($khoaHoc !== null ? ['course' => $khoaHoc] : []),
+        ];
+    }
+
+    /**
+     * Khối "Học bài mới" (giao diện L đợt 27): bài học tiếp kèm vị trí trong chương, và trình độ đã chọn (null: mời chọn).
+     *
+     * @return array{next: array<string, mixed>|null, level: int|null}
+     */
+    private static function khoaHoc(User $user): array
+    {
+        $tiep = KhoaHocChuong::hocTiep($user, Goi::khiKhoa($user));
+
+        return [
+            'next' => $tiep === null ? null : [...$tiep, ...(KhoaHocChuong::viTriBai($user, $tiep['chapter'], $tiep['section']) ?? [])],
+            'level' => KhoaHocChuong::trinhDo($user),
         ];
     }
 

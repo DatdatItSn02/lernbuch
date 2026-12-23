@@ -160,11 +160,12 @@
     animation: lb-anh 1400ms var(--ease-out) both;
 }
 
+/* Đợt 27k: Giảm chuyển động là tắt hẳn, nội dung hiện ngay (trước đây còn mờ dần 200ms sau độ trễ của từng phần) */
 @media (prefers-reduced-motion: reduce) {
     .lb-bat,
     .lb-len,
     .lb-anh {
-        animation: lb-fade 200ms linear both;
+        animation: none;
     }
 
     .lb-ve path {
@@ -185,7 +186,7 @@
 [data-motion="reduce"] .lb-bat,
 [data-motion="reduce"] .lb-len,
 [data-motion="reduce"] .lb-anh {
-    animation: lb-fade 200ms linear both;
+    animation: none;
 }
 
 [data-motion="reduce"] .lb-ve path {
@@ -223,7 +224,7 @@ details[open] > summary.lb-gap::before {
     .lb-grow,
     .lb-moc,
     .lb-reveal {
-        animation-name: lb-fade;
+        animation: none;
     }
 
     summary.lb-gap::before {
@@ -235,7 +236,7 @@ details[open] > summary.lb-gap::before {
 [data-motion="reduce"] .lb-grow,
 [data-motion="reduce"] .lb-moc,
 [data-motion="reduce"] .lb-reveal {
-    animation-name: lb-fade;
+    animation: none;
 }
 
 [data-motion="reduce"] summary.lb-gap::before {

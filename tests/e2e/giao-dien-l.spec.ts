@@ -286,7 +286,7 @@ test('trang chủ L: ảnh của ngày tải được, có danh sách từ tiế
 test('Hôm nay L: ảnh của ngày, phiếu từ, màn Ảnh hôm nay, học các từ, Tiến độ; đạt WCAG, không tràn ở 320px', async ({ page }, info) => {
     await batL(page);
     await page.goto('/app/hom-nay');
-    await expect(page.getByRole('link', { name: 'Bắt đầu học' }).or(page.getByRole('link', { name: 'Chủ đề' }).first())).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Ôn thẻ từ' })).toBeVisible();
     const anh = page.locator('[data-anh-ngay] img').first();
     await expect(anh).toBeVisible();
     await expect.poll(() => anh.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), { timeout: 15_000 }).toBe(true);
@@ -305,14 +305,24 @@ test('Hôm nay L: ảnh của ngày, phiếu từ, màn Ảnh hôm nay, học c�
         await expect(nhan).toBeFocused();
     }
 
-    // Đợt 10 (docs/viec-giao-dien-l-dot-10.md 1.1): điện thoại chỉ một nhãn (từ chính ở góc), máy tính đủ nhãn theo vị trí
-    const cacNhan = page.locator('[data-anh-ngay] > div button[aria-haspopup="dialog"]');
-    const tong = await cacNhan.count();
-    expect(tong).toBeGreaterThan(1);
+    // Đợt 27: ảnh phủ hết bề ngang, sát mép; điện thoại chỉ nhãn của từ chính, máy tính các nhãn còn trong khung; nhãn không bị cắt chữ
+    const nhanHien = page.locator('[data-khung-ngang] [data-nhan-tu]:visible');
+    const phuNgang = () =>
+        page.locator('[data-khung-ngang]').evaluate((k) => {
+            const r = k.getBoundingClientRect();
+            const tron = [...k.querySelectorAll<HTMLElement>('[data-nhan-tu]')].filter((x) => x.offsetWidth > 0 && getComputedStyle(x).visibility === 'visible');
+            const loi = tron.filter((x) => {
+                const n = x.getBoundingClientRect();
+                return n.left < r.left || n.right > r.right || n.top < r.top || n.bottom > r.bottom;
+            });
+            return { trai: Math.round(r.left), thieu: Math.round(document.documentElement.clientWidth - r.right), loi: loi.length };
+        });
     await page.setViewportSize({ width: 390, height: 844 });
-    await expect(page.locator('[data-anh-ngay] > div button[aria-haspopup="dialog"]:visible')).toHaveCount(1);
+    await expect(nhanHien).toHaveCount(1);
+    await expect.poll(phuNgang).toEqual({ trai: 0, thieu: 0, loi: 0 });
     await page.setViewportSize({ width: 1280, height: 800 });
-    await expect(page.locator('[data-anh-ngay] > div button[aria-haspopup="dialog"]:visible')).toHaveCount(tong - 1);
+    await expect.poll(() => nhanHien.count()).toBeGreaterThan(0);
+    await expect.poll(phuNgang).toEqual({ trai: 0, thieu: 0, loi: 0 });
 
     await page.setViewportSize({ width: 320, height: 720 });
     await kiemMan(page, 'hom-nay-l-320');

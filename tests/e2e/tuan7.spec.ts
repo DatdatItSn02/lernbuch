@@ -73,12 +73,22 @@ test('mục tiêu ngày, nhắc học, thành tích, chuỗi và huy hiệu', as
     }
     await page.keyboard.press('Escape');
     await expect(page).toHaveURL(/\/app\/hom-nay$/);
-    await expect(page.getByText('2/10 thẻ')).toBeVisible();
+    await expect(page.getByText('2/10 mục tiêu ngày')).toBeVisible();
     await kiem(page, info, 'hom-nay');
 
-    // Giao diện L: chuỗi và huy hiệu nằm ở màn Tiến độ
+    // Giao diện L đợt 27: chuỗi là lửa ở thanh trên, bấm mở phiếu tuần này
+    const lua = page.getByRole('button', { name: 'Chuỗi 1 ngày, hôm nay đã học' });
+    await expect(lua).toBeVisible();
+    await lua.click();
+    const phieu = page.getByRole('dialog', { name: '1 ngày liên tiếp' });
+    await expect(phieu.getByRole('list', { name: 'Tuần này' }).getByRole('listitem')).toHaveCount(7);
+    await expect(phieu.locator('[data-ngay="hoc"]')).toHaveCount(1);
+    await kiem(page, info, 'phieu-chuoi');
+    await page.keyboard.press('Escape');
+    await expect(phieu).toHaveCount(0);
+    await expect(lua).toBeFocused();
     await page.goto('/app/thanh-tich');
-    await expect(page.getByText('Hiện tại: 1 ngày')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Tiến độ' })).toBeVisible();
     // Đợt 27: huy hiệu tạm ẩn khỏi giao diện
     await expect(page.getByRole('region', { name: 'Huy hiệu' })).toHaveCount(0);
 
