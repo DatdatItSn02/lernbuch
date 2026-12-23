@@ -2,7 +2,7 @@ import { Check, Flag, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router';
 import { THU_NGAN, phanNgay } from './HomNayChung';
-import { AnhPhu, CHU_TREN_ANH, nenBia } from './OAnh';
+import { AnhPhu, nenBia } from './OAnh';
 import type { Bia } from '../lib/bia';
 import { useDemLen } from '../lib/demLen';
 import type { NgayHoc } from '../lib/hoc';
@@ -44,8 +44,9 @@ export function Giay({ n }: { n: number }) {
 }
 
 /**
- * Giao diện L, đợt 12: đầu màn khi học xong: ảnh có lớp phủ tối, giấy rơi (chỉ trong khung ảnh), ô dấu nảy lên, h1 và
- * dòng phụ trượt vào, nút đóng ở góc. Chạy một lần, dưới 2,5 giây; giảm chuyển động thì không giấy, không rung.
+ * Giao diện L, đợt 12: đầu màn khi học xong: dải ảnh, giấy rơi (chỉ trong khối này), ô dấu nảy lên, h1 và dòng phụ trượt vào, nút
+ * đóng ở góc. Chạy một lần, dưới 2,5 giây; giảm chuyển động thì không giấy, không rung. Đợt 27i: như CanhBai, ảnh tan vào nền box
+ * và chữ bắt đầu từ mép dưới của ảnh, không chữ nào nằm trên ảnh.
  */
 export function MungXong({
     bia,
@@ -84,13 +85,15 @@ export function MungXong({
     const lopDong =
         'absolute top-2.5 left-2.5 z-10 grid size-11 place-items-center rounded-md bg-[rgb(15_18_28/0.55)] text-[oklch(97.5%_0.008_75)] transition-colors duration-200 hover:bg-[rgb(15_18_28/0.75)]';
     return (
-        <div data-mung={kieu} style={coAnh ? nenBia(bia) : undefined} className="relative h-[248px] overflow-hidden bg-box md:h-[300px] md:rounded-b-lg">
-            {coAnh && (
-                <span className="lb-anh absolute inset-0 block">
-                    <AnhPhu b={bia} sizes="(min-width: 640px) 640px, 100vw" uuTien onLoi={() => setLoi(true)} />
-                </span>
-            )}
-            <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[rgb(15_18_28/0.9)] via-[rgb(15_18_28/0.35)] to-[rgb(15_18_28/0.1)]" />
+        <div data-mung={kieu} className="relative overflow-hidden bg-box text-on-box md:rounded-b-lg">
+            <div data-mung-anh style={coAnh ? nenBia(bia) : undefined} className="relative h-[168px] overflow-hidden md:h-[224px]">
+                {coAnh && (
+                    <span className="lb-anh absolute inset-0 block">
+                        <AnhPhu b={bia} sizes="(min-width: 640px) 640px, 100vw" uuTien onLoi={() => setLoi(true)} />
+                    </span>
+                )}
+                <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,transparent_50%,var(--color-box))]" />
+            </div>
             {!giam && conGiay && <Giay key={kieu} n={SO_GIAY[kieu]} />}
             {'to' in dong ? (
                 <Link to={dong.to} aria-label={tenDong} className={lopDong}>
@@ -101,20 +104,20 @@ export function MungXong({
                     <X size={22} aria-hidden="true" />
                 </button>
             )}
-            <div className="absolute inset-x-4 bottom-4 z-10">
+            <div data-mung-chu className="relative z-10 -mt-[23px] px-4 pb-4.5">
                 <span key={kieu} className="lb-bat lb-ve grid size-[46px] place-items-center rounded-md bg-nhan text-on-nhan" style={{ animationDelay: '120ms' }}>
                     {kieu === 'lon' ? <Flag size={26} strokeWidth={2.6} aria-hidden="true" /> : <Check size={26} strokeWidth={3} aria-hidden="true" />}
                 </span>
                 <h1
                     ref={h1}
                     tabIndex={-1}
-                    className={`lb-len mt-3 font-display text-[2rem] leading-tight font-extrabold break-words ${CHU_TREN_ANH}`}
+                    className="lb-len mt-2.5 font-display text-[2rem] leading-tight font-extrabold break-words"
                     style={{ animationDelay: '240ms' }}
                 >
                     {tua}
                 </h1>
                 {phu && (
-                    <p lang={langPhu} className={`lb-len mt-1 font-semibold break-words opacity-90 ${CHU_TREN_ANH}`} style={{ animationDelay: '320ms' }}>
+                    <p lang={langPhu} className="lb-len mt-1 font-semibold break-words text-on-box-2" style={{ animationDelay: '320ms' }}>
                         {phu}
                     </p>
                 )}

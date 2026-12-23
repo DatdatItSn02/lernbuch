@@ -320,17 +320,17 @@ describe('Chủ đề: các chủ đề nhỏ của chương', () => {
         expect(ten.getAttribute('href')).toBe('/chu-de/o3');
         expect(ten.getAttribute('title')).toBe('Greeting');
         expect(within(ten).getByText('Guten Tag!').getAttribute('lang')).toBe('de');
-        expect([nut.textContent, nut.getAttribute('aria-label'), nut.getAttribute('href')]).toEqual(['Học tiếp', 'Học tiếp: Guten Tag!', '/hoc?chu-de=o3']);
+        expect([nut.textContent, nut.getAttribute('aria-label'), nut.getAttribute('href')]).toEqual(['Học từ', 'Học từ: Guten Tag!', '/hoc?chu-de=o3']);
         // Số của cả chương đứng cạnh tên chương
         expect(screen.getByRole('heading', { level: 2 }).parentElement?.textContent).toBe('Hallo!15/34 từđã học 15/34 từ');
         // Cả trang chỉ một nút học
         expect(screen.getAllByRole('link', { name: /^Học/ })).toHaveLength(1);
     });
 
-    it('chưa học từ nào thì nút ghi Học; chương học hết thì không có nút học', async () => {
+    it('nút ghi Học từ, không ghi Học tiếp (tên đó của lộ trình); chương học hết thì không có nút học', async () => {
         moCay([{ slug: 'a', name: 'A1', parents: [muc('p1', [{ slug: 'q1', hoc: 10 }]), muc('p2', [{ slug: 'q2' }, { slug: 'q3' }])] }]);
         await moTrang();
-        expect(screen.getByRole('link', { name: 'Học: Chủ đề q2' }).textContent).toBe('Học');
+        expect(screen.getByRole('link', { name: 'Học từ: Chủ đề q2' }).textContent).toBe('Học từ');
         fireEvent.click(screen.getByRole('button', { name: 'Chương trước' }));
         expect(cacDong()).toEqual([['xong', 'Chủ đề q1, đã học 10/10 từ']]);
         expect(screen.queryByRole('link', { name: /^Học/ })).toBeNull();

@@ -53,11 +53,27 @@ describe('Chế độ luyện ở giao diện L', () => {
         expect(document.querySelector('[data-the-l]')).toBeTruthy();
     });
 
-    it('giao diện cũ: không có khung thẻ L', async () => {
-        delete document.documentElement.dataset.skin;
-        mo('/hoc?che-do=quiz', phienMau([coNhieu(theHoc(10))], { mode: 'quiz' }));
-        await screen.findByRole('group', { name: 'Các đáp án' });
-        expect(document.querySelector('[data-the-l]')).toBeNull();
-        expect(document.querySelector('[data-dang-tung-dong]')).toBeNull();
+    // Đợt 27i: đáp án không viết lại thứ đã có trong đề
+    it('Typing: trả lời xong thì đáp án có nút nghe từ, không lặp lại nghĩa đã là đề bài; ô gõ và khối báo cùng nói đúng', async () => {
+        mo('/hoc?che-do=typing', phienMau([theHoc(10)], { mode: 'typing' }));
+        const o = await screen.findByRole('textbox', { name: 'Câu trả lời' });
+        fireEvent.change(o, { target: { value: 'die Zahl' } });
+        fireEvent.keyDown(o, { key: 'Enter' });
+        expect(screen.getAllByRole('status').some((x) => x.textContent === 'Đúng')).toBe(true);
+        expect(screen.getAllByText('con số')).toHaveLength(1);
+        expect(screen.getAllByRole('button', { name: 'Nghe' })).toHaveLength(1);
+        expect(o.className).toContain('border-success-ink');
+    });
+
+    it('Đặt câu: đề là bản dịch của câu; câu chưa có bản dịch thì đề là nghĩa của từ', async () => {
+        const cau = (translations: object) => ({ sentence: 'Die Zahl ist groß.', translations });
+        mo('/hoc?che-do=sentence', phienMau([{ ...theHoc(10), example: cau({ vi: 'Con số này lớn.' }) }, { ...theHoc(8), example: cau({}) }], { mode: 'sentence' }));
+        expect(await screen.findByText('Con số này lớn.')).toBeTruthy();
+        expect(screen.queryByText('con số')).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: 'Xem đáp án' }));
+        // Bỏ cuộc: đáp án mới nói nghĩa của từ
+        expect(screen.getByText('con số')).toBeTruthy();
+        fireEvent.click(screen.getByRole('button', { name: /^Tiếp/ }));
+        expect(screen.getByText('trả tiền')).toBeTruthy();
     });
 });

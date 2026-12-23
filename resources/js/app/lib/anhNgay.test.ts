@@ -38,4 +38,13 @@ describe('xepNhan', () => {
         expect(xepNhan({ rong: 400, cao: 70 }, [n(200, 35), n(210, 35)])).toEqual([{ x: 200, y: 35 }, null]);
         expect(xepNhan(k, [n(100, 100), n(300, 100)])).toEqual([{ x: 100, y: 100 }, { x: 300, y: 100 }]);
     });
+    it('đợt 27i: chồng ít theo bề ngang thì nhích ngang vài px, không đẩy lên xuống', () => {
+        expect(xepNhan(k, [n(200, 100), n(300, 110)])).toEqual([{ x: 200, y: 100 }, { x: 306, y: 110 }]);
+    });
+    it('đợt 27i: chỗ trống xa vật quá 72px thì ẩn, không đặt nhãn cạnh vật khác', () => {
+        // Hai nhãn đã xếp chồng dọc, nhãn thứ ba ở giữa: lên hay xuống đều phải đi 92px
+        const cao = { rong: 130, cao: 400 };
+        expect(xepNhan(cao, [n(65, 177), n(65, 223), n(65, 200)])).toEqual([{ x: 65, y: 177 }, { x: 65, y: 223 }, { x: 65, y: 131 }]);
+        expect(xepNhan(cao, [n(65, 154), n(65, 200), n(65, 246), n(65, 200)])).toEqual([{ x: 65, y: 154 }, { x: 65, y: 200 }, { x: 65, y: 246 }, null]);
+    });
 });

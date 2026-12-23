@@ -53,6 +53,16 @@ function mo(ds: CauBaiTap[], path = '/bai-tap/lam?bo=lw-k01-s05-b01&thu-tu=1&n=2
 }
 
 describe('câu khoá học', () => {
+    it('lượt trộn nhiều bộ (Luyện nhanh, Ôn câu sai) thì mỗi câu có tên bộ của nó', async () => {
+        mo([cau(1, { prompt: 'Eins', answers: ['1'] }), cau(2, { prompt: 'Zwei', answers: ['2'], set: { ...bo, slug: 'khac', title: 'Perfekt' } })]);
+        expect(await screen.findByText(bo.title)).toBeTruthy();
+        const o = screen.getByRole('textbox', { name: 'Câu trả lời' });
+        fireEvent.change(o, { target: { value: '1' } });
+        fireEvent.keyDown(o, { key: 'Enter' });
+        key('Enter');
+        expect(await screen.findByText('Perfekt')).toBeTruthy();
+    });
+
     it('ngữ cảnh của bộ hiện sẵn, lời thoại đóng sẵn kèm dòng chưa có âm thanh; ngữ cảnh câu và lời dặn trên đề', async () => {
         const boNghe = { ...bo, context: '**Aushang:**\n\n| Tag | Zeit |\n|---|---|\n| Montag | 9 Uhr |', script: '| Wer | Deutsch |\n|---|---|\n| Frau | Maier. |' };
         mo([
@@ -67,7 +77,11 @@ describe('câu khoá học', () => {
         expect(loiThoai.textContent).toContain('Chưa có âm thanh cho bài nghe này.');
         expect(loiThoai.querySelector('tbody th')?.textContent).toBe('Frau');
         expect(loiThoai.querySelector('td')?.textContent).toBe('Maier.');
-        expect(screen.getByText('Hören Sie. — Listen.')).toBeTruthy();
+        // Đợt 27i: một dòng yêu cầu, tiếng Đức rồi tiếng Anh; một bộ thì không ghi tên bộ
+        const h1 = screen.getByRole('heading', { level: 1 });
+        expect(h1.textContent).toBe('Hören Sie. Listen.');
+        expect([...h1.children].map((x) => x.getAttribute('lang'))).toEqual(['de', 'en']);
+        expect(screen.queryByText(boNghe.title)).toBeNull();
         expect(screen.getByText('Situation:').tagName).toBe('STRONG');
 
         const o = screen.getByRole('textbox', { name: 'Câu trả lời' });

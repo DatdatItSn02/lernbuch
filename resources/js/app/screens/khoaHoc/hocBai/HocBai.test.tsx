@@ -377,7 +377,7 @@ describe("Trình học: bài tập", () => {
         renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=5");
         // Hai bộ liền nhau: số thứ tự nằm trong tiêu đề
         expect((await h1()).textContent).toBe("Bài tập 1/2");
-        expect(screen.getByText("73 câu · Chưa làm")).toBeTruthy();
+        expect(screen.getByText("73 câu")).toBeTruthy();
         // Lộ trình học đợt 5: Làm bài không rời trình học
         expect(
             screen
@@ -471,7 +471,7 @@ describe("Trình học: Xong bài", () => {
         expect(screen.queryByText(/chưa xong/)).toBeNull();
         expect(
             screen.getByRole("link", { name: "Về trang chương" }).className,
-        ).toContain("bg-tim");
+        ).toContain("bg-nhan");
         // Xong mọi bước: bản lớn
         expect(document.querySelector("[data-mung]")?.getAttribute("data-mung")).toBe("lon");
     });
@@ -500,7 +500,8 @@ describe("Trình học: kết quả bài tập (đợt 3)", () => {
         mo(voiSets(phan(), { "K01.S01.B04": kqBo("bo-73", { items: 73, scored: 70, answered: 20, correct: 10, wrong: 3 }) }));
         renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=5");
         await h1();
-        expect(screen.getByText("Đúng 10 trên 70 câu · đã làm 20 trên 73")).toBeTruthy();
+        expect(screen.getByText("Đúng 10 trên 70 câu")).toBeTruthy();
+        expect(screen.getByText("Đã làm 20 trên 73")).toBeTruthy();
         const u = new URL(screen.getByRole("link", { name: "Ôn 3 câu sai" }).getAttribute("href") ?? "", "http://x");
         expect(u.pathname).toBe("/bai-tap/lam");
         expect(u.searchParams.get("bo")).toBe("bo-73");
@@ -524,7 +525,7 @@ describe("Trình học: kết quả bài tập (đợt 3)", () => {
         renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=1");
         await h1();
         expect(screen.getByText("Chưa đạt: cần đúng 1 câu")).toBeTruthy();
-        expect(screen.getByRole("link", { name: "Làm lại" }).className).toContain("bg-tim");
+        expect(screen.getByRole("link", { name: "Làm lại" }).className).toContain("bg-nhan");
         expect(screen.getByRole("link", { name: "Ôn 1 câu sai" })).toBeTruthy();
         expect(screen.getByRole("button", { name: "Bỏ qua" })).toBeTruthy();
     });

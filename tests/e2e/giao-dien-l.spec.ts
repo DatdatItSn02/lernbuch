@@ -349,6 +349,16 @@ test('Hôm nay L: ảnh của ngày, phiếu từ, màn Ảnh hôm nay, học c�
 
     await page.goto('/app/anh-hom-nay');
     await expect(page.getByRole('heading', { level: 1, name: 'Ảnh hôm nay' })).toBeVisible();
+    // Đợt 27i: nhãn của mọi từ nằm trọn trong ảnh, không chồng lên nhau, kể cả ở 320px
+    const nhanLoi = () =>
+        page.locator('[data-khung-lon]').evaluate((k) => {
+            const r = k.getBoundingClientRect();
+            const o = [...k.querySelectorAll<HTMLElement>('[data-nhan-tu]')].filter((x) => getComputedStyle(x).visibility === 'visible').map((x) => x.getBoundingClientRect());
+            const ra = o.filter((n) => n.left < r.left || n.right > r.right || n.top < r.top || n.bottom > r.bottom).length;
+            const chong = o.filter((a, i) => o.slice(i + 1).some((b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom)).length;
+            return { co: o.length > 0, ra, chong };
+        });
+    await expect.poll(nhanLoi).toEqual({ co: true, ra: 0, chong: 0 });
     await kiemMan(page, 'anh-hom-nay-320');
     await page.setViewportSize({ width: 1280, height: 800 });
     await kiemMan(page, 'anh-hom-nay');
@@ -470,7 +480,7 @@ test('Chủ đề (đợt 27g): vuốt dải bìa (điện thoại) hay chọn �
     await page.goto('/app/chu-de');
     const ten = page.locator('main').getByRole('heading', { level: 2 });
     await expect(ten).toHaveText('Im Büro');
-    await expect(page.getByRole('link', { name: 'Học tiếp: Am Arbeitsplatz' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Học từ: Am Arbeitsplatz' })).toBeVisible();
     if (info.project.name === 'dien-thoai') {
         // Bìa đang chọn nằm giữa màn; vuốt sang bìa kế thì tên và danh sách đổi theo
         const dai = page.getByRole('group', { name: 'Các mục, vuốt ngang để đổi' });
@@ -612,7 +622,9 @@ test('Luyện tập L: lưới ô ảnh; thư viện Đọc, Viết, Nói, Đề
     for (const duong of ['/app/bai-tap', '/app/bai-tap/bo', '/app/ngu-phap']) {
         await page.goto(duong);
         await expect(page.locator('h1')).toHaveCount(1);
-        await choAnhDau(page);
+        // Đợt 27i: Bài tập theo chương và Ngữ pháp (chương mẫu chưa có bìa) không còn banner ảnh
+        if (duong === '/app/bai-tap') await choAnhDau(page);
+        else await page.waitForLoadState('networkidle');
         await kiemMan(page, `${duong.slice(5).replace('/', '-')}-l-320`);
     }
 

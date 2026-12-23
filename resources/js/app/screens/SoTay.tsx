@@ -1,21 +1,21 @@
-import { ChevronLeft, ChevronRight, Headphones, Layers, Search } from 'lucide-react';
+import { Headphones, Layers, NotebookPen, Star } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import { DongDang, TuDuc } from '../components/Article';
-import { Sheet } from '../components/Shell';
-import { AnhNho } from '../components/AnhTu';
-import { HinhSao } from '../components/HinhSao';
-import { DangTai, LoiTai } from '../components/TaiNoiDung';
-import { LinkThe } from '../components/LinkThe';
+import { DayLoc, LOP_O_LOC } from '../components/DayLoc';
+import { PhanTrang } from '../components/PhanTrang';
+import { LoiTai } from '../components/TaiNoiDung';
+import { DongThe, NutSaoThe, XuongDongThe } from '../components/theTu/DongThe';
+import { DauThuVien } from '../components/thuVien/DauThuVien';
+import { OTim } from '../components/thuVien/OTim';
+import { KHUNG_THU_VIEN } from '../components/thuVien/TrangThuVien';
 import { api } from '../lib/api';
-import { nghiaChinh } from '../lib/luyen';
-import { truyVan, type DemSoTay, type PhanTrang, type SoTay as SoTayApi, type TheSoTay } from '../lib/noiDung';
+import { useDuongNay } from '../lib/duongVe';
+import { truyVan, type DemSoTay, type PhanTrang as MetaTrang, type SoTay as SoTayApi, type TheSoTay } from '../lib/noiDung';
 import { suaHoacCho } from '../lib/ghiSau';
 import { rung } from '../lib/rung';
 import { quenDaTai, useApi } from '../lib/useApi';
 import { useTitle } from '../lib/useTitle';
 import { so, t, type Khoa } from '../i18n';
-import { useStore } from '../state/store';
 import { useTaiKhoan } from '../state/taiKhoan';
 import { CauSai } from './soTay/CauSai';
 
@@ -39,15 +39,15 @@ export function SoTay() {
     const cauSai = loc === 'cau-sai';
     const tamNgung = loc === 'tam-ngung';
     const { toi } = useTaiKhoan();
-    const { settings } = useStore();
     const khach = toi?.guest === true;
+    const tu = useDuongNay();
     const [baoHocLai, setBaoHocLai] = useState<string | null>(null);
     const tim = params.get('tim') ?? '';
     const trangHoi = Number(params.get('trang') ?? '1');
     const trang = Number.isInteger(trangHoi) && trangHoi > 1 ? trangHoi : 1;
     const [chu, setChu] = useState(tim);
 
-    const { duLieu, loi, taiLai, dangTai, sua } = useApi<{ data: TheSoTay[]; meta: PhanTrang & { counts: DemSoTay } }>(
+    const { duLieu, loi, taiLai, dangTai, sua } = useApi<{ data: TheSoTay[]; meta: MetaTrang & { counts: DemSoTay } }>(
         // Mục Câu sai tự tải danh sách của nó; ở đây chỉ cần số đếm của các mục
         cauSai ? '/so-tay' : `/so-tay${truyVan({ loc, tim: tim.trim(), trang: trang > 1 ? trang : null })}`,
     );
@@ -90,153 +90,127 @@ export function SoTay() {
     const ds = duLieu?.data;
     const meta = duLieu?.meta;
     const duong = (doi: { loc?: Loc; trang?: number }) => ({ search: truyVan({ loc: doi.loc ?? loc, tim: tim.trim(), trang: (doi.trang ?? 1) > 1 ? doi.trang : null }) });
+    const coGi = !!meta && (meta.counts.all > 0 || meta.counts.suspended > 0 || meta.counts.mistakes > 0);
+    // Mục không có gì thì không bày ra; mục đang mở thì luôn còn để biết mình đang ở đâu
+    const cacLoc = LOC.filter((l) => l.id === '' || l.id === loc || (meta?.counts[l.dem] ?? 0) > 0);
 
     return (
-        <Sheet>
-            <div className="px-5 pt-6 pb-4 md:px-8">
-                <h1 className="text-headline font-bold">{t('khung.soTay')}</h1>
-                <p className="mt-1 text-ink-2">{t('soTay.moTa')}</p>
-                <p className="mt-2 flex flex-wrap gap-x-5">
-                    <Link to="/bo-the" className="inline-flex min-h-11 items-center gap-1 font-semibold text-tim underline-offset-2 hover:underline">
-                        <Layers size={18} aria-hidden="true" />
-                        {t('soTay.boThe')}
-                    </Link>
-                    <Link to="/nghe" className="inline-flex min-h-11 items-center gap-1 font-semibold text-tim underline-offset-2 hover:underline">
-                        <Headphones size={18} aria-hidden="true" />
-                        {t('soTay.nghe')}
-                    </Link>
-                </p>
-                {meta && (meta.counts.all > 0 || meta.counts.suspended > 0 || meta.counts.mistakes > 0) && (
-                    <div className="mt-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-                        <nav aria-label={t('soTay.loc')}>
-                            <ul className="flex flex-wrap gap-1.5">
-                                {LOC.map((l) => {
-                                    const on = l.id === loc;
-                                    return (
-                                        <li key={l.id}>
-                                            <Link
-                                                to={duong({ loc: l.id })}
-                                                aria-current={on ? 'page' : undefined}
-                                                className={`flex min-h-11 items-center rounded-md border px-3.5 text-label font-semibold tabular-nums transition-colors duration-200 ${
-                                                    on ? 'border-tim bg-tim-tint text-ink' : 'border-line text-ink-2 hover:border-line-strong hover:text-ink'
-                                                }`}
-                                            >
-                                                {t(l.khoa, { n: so(meta.counts[l.dem]) })}
-                                            </Link>
-                                        </li>
-                                    );
-                                })}
-                            </ul>
-                        </nav>
-{!cauSai && (
-                        <div className={`relative md:w-72`}>
-                            <Search size={18} aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-ink-2" />
-                            <input
-                                type="search"
-                                value={chu}
-                                onChange={(e) => setChu(e.target.value)}
-                                aria-label={t('soTay.timTrong')}
-                                className="min-h-11 w-full rounded-md border border-line-strong bg-paper pr-3 pl-9"
-                            />
-                        </div>
-                        )}
-                    </div>
-                )}
-            </div>
+        <div className={KHUNG_THU_VIEN}>
+            <DauThuVien ten={t('khung.soTay')} ve="/tra-tu" tenVe={t('khung.traTu')}>
+                {coGi && !cauSai && <OTim nhan={t('soTay.timTrong')} value={chu} onChange={setChu} className="hidden w-72 min-[56rem]:block" />}
+            </DauThuVien>
+            {coGi && !cauSai && <OTim nhan={t('soTay.timTrong')} value={chu} onChange={setChu} className="mt-2 min-[56rem]:hidden" />}
+            {coGi && cacLoc.length > 1 && (
+                <nav aria-label={t('soTay.loc')} className="mt-3">
+                    <DayLoc className="-mx-5 px-5 md:mx-0 md:px-0">
+                        {cacLoc.map((l) => (
+                            <Link key={l.id} to={duong({ loc: l.id })} aria-current={l.id === loc ? 'page' : undefined} className={`${LOP_O_LOC(l.id === loc)} tabular-nums`}>
+                                {t(l.khoa, { n: so(meta.counts[l.dem]) })}
+                            </Link>
+                        ))}
+                    </DayLoc>
+                </nav>
+            )}
 
             {cauSai ? (
                 <CauSai trang={trang} khach={khach} doiTrang={(n) => `/so-tay${truyVan({ loc: 'cau-sai', trang: n > 1 ? n : null })}`} daDoi={taiLai} />
             ) : (
-            <>
-            {tamNgung && (
-                <p role="status" className="px-5 pb-2 text-label md:px-8">
-                    {baoHocLai}
-                </p>
-            )}
-            <section aria-label={t('soTay.danhSach')} aria-busy={dangTai} className="border-t border-line">
-                {!ds || !meta ? (
-                    loi ? <LoiTai loi={loi} taiLai={taiLai} className="px-5 md:px-8" /> : <DangTai className="px-5 md:px-8" />
-                ) : ds.length === 0 ? (
-                    <div className="px-5 py-8 md:px-8">
-                        <p className="text-ink-2">{tamNgung ? (tim.trim() ? t('soTay.khongKhop') : t('soTay.chuaTamNgung')) : meta.counts.all === 0 ? t('soTay.trong') : t('soTay.khongKhop')}</p>
-                        {meta.counts.all === 0 && !tamNgung && (
-                            <p className="mt-4 flex flex-wrap gap-2">
-                                <Link to="/chu-de" className="inline-flex min-h-11 items-center rounded-md border border-line-strong px-4 font-semibold transition-colors duration-200 hover:bg-sunken">
-                                    {t('khung.chuDe')}
-                                </Link>
-                                <Link to="/tra-tu" className="inline-flex min-h-11 items-center rounded-md border border-line-strong px-4 font-semibold transition-colors duration-200 hover:bg-sunken">
-                                    {t('khung.traTu')}
-                                </Link>
-                            </p>
-                        )}
-                    </div>
-                ) : (
-                    <ul className="divide-y divide-line">
-                        {ds.map((the) => (
-                            <li key={the.id} className="flex items-start gap-3 px-5 py-3 md:px-8">
-                                <div className="min-w-0 flex-1">
-                                    <LinkThe id={the.id} className="font-bold break-words underline-offset-2 hover:underline">
-                                        <TuDuc the={the} />
-                                    </LinkThe>
-                                    <span className="ml-2 text-label text-ink-2">
-                                        <DongDang the={the} />
-                                    </span>
-                                    {nghiaChinh(the, settings.langs) && <span className="block break-words">{nghiaChinh(the, settings.langs)}</span>}
-                                    {the.bookmark.note && (
-                                        <p className="mt-1 font-hand text-hand break-words whitespace-pre-line text-ink-2">
-                                            <span className="sr-only">{t('soTay.ghiChuRieng')} </span>
-                                            {the.bookmark.note}
-                                        </p>
-                                    )}
-                                </div>
-                                <AnhNho the={the} className="mt-0.5" />
-                                {tamNgung && !khach && (
-                                    <button
-                                        type="button"
-                                        onClick={() => void hocLai(the)}
-                                        className="inline-flex min-h-11 shrink-0 items-center rounded-md border border-line-strong px-3 font-semibold transition-colors duration-200 hover:bg-sunken"
+                <>
+                    {tamNgung && (
+                        <p role="status" className="mt-2 text-label empty:hidden">
+                            {baoHocLai}
+                        </p>
+                    )}
+                    <section aria-label={t('soTay.danhSach')} aria-busy={dangTai} className="mt-3">
+                        {!ds || !meta ? (
+                            loi ? (
+                                <LoiTai loi={loi} taiLai={taiLai} />
+                            ) : (
+                                <XuongDongThe />
+                            )
+                        ) : ds.length === 0 ? (
+                            <SoTayTrong chu={tamNgung ? (tim.trim() ? t('soTay.khongKhop') : t('soTay.chuaTamNgung')) : meta.counts.all === 0 ? t('soTay.trong') : t('soTay.khongKhop')} moi={meta.counts.all === 0 && !tamNgung} />
+                        ) : (
+                            <ul className={`grid gap-1.5 transition-opacity duration-200 md:grid-cols-2 ${dangTai ? 'opacity-60' : ''}`}>
+                                {ds.map((the) => (
+                                    <DongThe
+                                        key={the.id}
+                                        the={the}
+                                        sau={
+                                            // Mục Tạm ngưng: việc cần làm là học lại, sao nằm ở các mục khác
+                                            tamNgung && !khach ? (
+                                                <button
+                                                    type="button"
+                                                    onClick={() => void hocLai(the)}
+                                                    aria-describedby={`the-${the.id}`}
+                                                    className="relative z-[1] mr-1.5 min-h-11 shrink-0 rounded-md bg-nhan px-3.5 text-label font-bold text-on-nhan transition-colors duration-200 hover:bg-nhan-strong"
+                                                >
+                                                    {t('soTay.hocLai')}
+                                                </button>
+                                            ) : (
+                                                <NutSaoThe
+                                                    bat={the.bookmark.starred}
+                                                    nhan={the.bookmark.starred ? t('soTay.boSao', { tu: the.front }) : t('soTay.danhSao', { tu: the.front })}
+                                                    onBam={() => void boSao(the)}
+                                                />
+                                            )
+                                        }
                                     >
-                                        {t('soTay.hocLai')}
-                                    </button>
-                                )}
-                                <button
-                                    type="button"
-                                    aria-pressed={the.bookmark.starred}
-                                    aria-label={the.bookmark.starred ? t('soTay.boSao', { tu: the.front }) : t('soTay.danhSao', { tu: the.front })}
-                                    onClick={() => void boSao(the)}
-                                    className="flex size-11 shrink-0 items-center justify-center rounded-md border border-line text-ink-2 transition-colors duration-200 hover:bg-sunken"
-                                >
-                                    <HinhSao bat={the.bookmark.starred} />
-                                </button>
-                            </li>
-                        ))}
-                    </ul>
-                )}
-            </section>
+                                        {the.bookmark.note && (
+                                            <p className="mt-1.5 flex w-fit items-start gap-1.5 rounded-[8px] bg-gp-nho-nen px-2 py-1 text-label">
+                                                <NotebookPen size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
+                                                <span className="min-w-0 break-words whitespace-pre-line">
+                                                    <span className="sr-only">{t('soTay.ghiChuRieng')} </span>
+                                                    {the.bookmark.note}
+                                                </span>
+                                            </p>
+                                        )}
+                                    </DongThe>
+                                ))}
+                            </ul>
+                        )}
+                    </section>
+                    {meta && <PhanTrang trang={meta.page} tong={meta.pages} den={(n) => duong({ trang: n })} className="mt-4" />}
+                </>
+            )}
 
-            {meta && meta.pages > 1 && (
-                <nav aria-label={t('chuDe.phanTrang')} className="flex items-center justify-between gap-3 border-t border-line px-5 py-3 md:px-8">
-                    {meta.page > 1 ? (
-                        <Link to={duong({ trang: meta.page - 1 })} className="inline-flex min-h-11 items-center gap-1 font-semibold hover:underline">
-                            <ChevronLeft size={18} aria-hidden="true" />
-                            {t('chuDe.trangTruoc')}
+            <ul className="mt-7 grid gap-2 border-t border-line pt-5 sm:grid-cols-2">
+                {[
+                    { to: '/bo-the', Hinh: Layers, ten: t('soTay.boThe') },
+                    { to: '/nghe', Hinh: Headphones, ten: t('soTay.nghe') },
+                ].map((x) => (
+                    <li key={x.to}>
+                        <Link to={x.to} state={{ tu }} className="flex min-h-14 items-center gap-3 rounded-md border border-line bg-sheet px-3 leading-tight font-bold transition-colors duration-200 hover:border-line-strong">
+                            <span className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-tim-tint">
+                                <x.Hinh size={20} aria-hidden="true" />
+                            </span>
+                            {x.ten}
                         </Link>
-                    ) : (
-                        <span />
-                    )}
-                    <span className="text-label text-ink-2 tabular-nums">{t('chuDe.trang', { trang: meta.page, tong: meta.pages })}</span>
-                    {meta.page < meta.pages ? (
-                        <Link to={duong({ trang: meta.page + 1 })} className="inline-flex min-h-11 items-center gap-1 font-semibold hover:underline">
-                            {t('chuDe.trangSau')}
-                            <ChevronRight size={18} aria-hidden="true" />
-                        </Link>
-                    ) : (
-                        <span />
-                    )}
-                </nav>
-            )}
-            </>
-            )}
-        </Sheet>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    );
+}
+
+/** Chưa có thẻ nào: ngôi sao, một câu chỉ cách thêm, hai nơi để tìm từ. Tìm không ra thì chỉ có câu báo. */
+function SoTayTrong({ chu, moi }: { chu: string; moi: boolean }) {
+    if (!moi) return <p className="py-4 text-ink-2">{chu}</p>;
+    const nut = 'inline-flex min-h-12 items-center justify-center rounded-md px-5 font-bold transition-colors duration-200';
+    return (
+        <div className="grid justify-items-center rounded-lg border border-line bg-sheet px-6 py-10 text-center">
+            <span aria-hidden="true" className="grid size-16 place-items-center rounded-lg bg-tim-tint">
+                <Star size={32} className="fill-nhan text-pen" />
+            </span>
+            <p className="mt-4 max-w-[32ch]">{chu}</p>
+            <p className="mt-5 flex flex-wrap justify-center gap-2">
+                <Link to="/chu-de" className={`${nut} bg-nhan text-on-nhan hover:bg-nhan-strong`}>
+                    {t('khung.chuDe')}
+                </Link>
+                <Link to="/tra-tu" className={`${nut} border-[1.5px] border-line-strong hover:bg-sunken`}>
+                    {t('khung.traTu')}
+                </Link>
+            </p>
+        </div>
     );
 }

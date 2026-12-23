@@ -374,11 +374,6 @@ function TrinhHoc({
                                 {t("khoaHoc.khongLuuDuoc")}
                             </p>
                         )}
-                        {khoi?.set && xong.has(khoi.code) && (
-                            <p className="mb-2 font-semibold">
-                                {t("hocBai.daLam")}
-                            </p>
-                        )}
                         {vuaLam && vuaLam.code === khoi?.code && vuaLam.tong > 0 && (
                             <p role="status" className="mb-2">
                                 {t("hocBai.vuaLam", { x: so(vuaLam.dung), n: so(vuaLam.tong) })}

@@ -56,7 +56,9 @@ export function mucNghe(ds: BaiNgheTomTat[], chu: { chuong: (so: string) => stri
         muc.tong += b.segments;
         if (!b.locked) muc.khoa = false;
     }
-    return [...ra.values()];
+    // Trong một cấp: các chương trước, bài lẻ sau; giữa các cấp giữ thứ tự của máy chủ
+    const ds_ = [...ra.values()];
+    return [...new Set(ds_.map((m) => m.level))].flatMap((c) => [...ds_.filter((m) => m.level === c && m.chuong !== null), ...ds_.filter((m) => m.level === c && m.chuong === null)]);
 }
 
 /** Tên chương ngữ pháp: "K02 · Familie · Family" là chương 2 "Familie", bản dịch "Family"; chương khác giữ tên, số là số chương. */

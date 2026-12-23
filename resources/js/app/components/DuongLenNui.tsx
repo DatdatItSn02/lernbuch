@@ -11,14 +11,9 @@ import { so, t } from '../i18n';
  */
 export function DuongLenNui({ levels, due, fresh, className = '' }: { levels: number[]; due: number[]; fresh: number; className?: string }) {
     const [mo, setMo] = useState<number | null>(null);
-    const nut = useRef<(HTMLButtonElement | null)[]>([]);
+    // Nút vừa mở phiếu, để phiếu đóng thì trả tiêu điểm về
+    const nut = useRef<HTMLButtonElement | null>(null);
     const lonNhat = Math.max(1, ...levels);
-
-    const dong = () => {
-        const i = mo;
-        setMo(null);
-        if (i !== null) requestAnimationFrame(() => nut.current[i]?.focus());
-    };
 
     return (
         <section aria-labelledby="duong-len" className={className} data-duong-len-nui>
@@ -34,12 +29,12 @@ export function DuongLenNui({ levels, due, fresh, className = '' }: { levels: nu
                     return (
                         <li key={c.ma} className="relative">
                             <button
-                                ref={(el) => {
-                                    nut.current[i] = el;
-                                }}
                                 type="button"
                                 aria-haspopup="dialog"
-                                onClick={() => setMo(i)}
+                                onClick={(e) => {
+                                    nut.current = e.currentTarget;
+                                    setMo(i);
+                                }}
                                 className="lb-hang flex min-h-16 w-full items-center gap-3 rounded-md border border-line bg-sheet px-3 py-2 text-left shadow-sheet hover:border-line-strong"
                             >
                                 <span className="relative grid size-9 shrink-0 place-items-center rounded-[10px] bg-tim-tint text-ink">
@@ -52,9 +47,9 @@ export function DuongLenNui({ levels, due, fresh, className = '' }: { levels: nu
                                     <span className="block text-label text-ink-2">
                                         {levelName(i)} · {t('chang.doCao', { cao: so(c.cao) })}
                                     </span>
-                                    <span aria-hidden="true" className="mt-1.5 block h-1.5 overflow-hidden rounded-pill bg-sunken">
+                                    <span aria-hidden="true" className="mt-1.5 block h-1.5 overflow-hidden rounded-[3px] bg-line">
                                         <span
-                                            className="block h-full origin-left bg-tim transition-transform duration-500"
+                                            className="block h-full origin-left bg-nhan-strong transition-transform duration-500"
                                             style={{ transform: `scaleX(${(levels[i] ?? 0) / lonNhat})` }}
                                         />
                                     </span>
@@ -69,7 +64,7 @@ export function DuongLenNui({ levels, due, fresh, className = '' }: { levels: nu
                     );
                 })}
             </ol>
-            {mo !== null && <PhieuChang muc={mo} onDong={dong} />}
+            {mo !== null && <PhieuChang muc={mo} onDong={() => setMo(null)} nut={nut} />}
         </section>
     );
 }

@@ -63,7 +63,7 @@ describe('Đường lên đỉnh', () => {
         expect(on.getAttribute('href')).toBe('/hoc?the=1,2');
         expect(within(hop).getByText('và 3 từ khác')).toBeTruthy();
         fireEvent.keyDown(hop, { key: 'Escape' });
-        expect(screen.queryByRole('dialog')).toBeNull();
+        await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
         await waitFor(() => expect(document.activeElement).toBe(chang('Đồng cỏ')));
     });
 
@@ -73,6 +73,7 @@ describe('Đường lên đỉnh', () => {
         expect(await screen.findByText('Chưa có từ nào ở chặng này.')).toBeTruthy();
         expect(within(screen.getByRole('dialog')).queryByRole('link', { name: /từ này/ })).toBeNull();
         fireEvent.click(screen.getByRole('button', { name: 'Đóng' }));
+        await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
         fireEvent.click(chang('Sườn đá'));
         expect(await within(screen.getByRole('dialog')).findByRole('alert')).toBeTruthy();
     });

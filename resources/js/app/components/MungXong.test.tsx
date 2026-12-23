@@ -36,6 +36,15 @@ describe('MungXong', () => {
         expect(screen.getByRole('link', { name: 'Đóng' }).getAttribute('href')).toBe('/chu-de');
     });
 
+    it('đợt 27i: tên và dòng phụ nằm dưới dải ảnh, không đè lên ảnh', () => {
+        ve(<MungXong bia={bia('k01')} tua="Xong phiên" phu="Hallo!" langPhu="de" dong={{ onClick: () => {} }} tenDong="Đóng" />);
+        const anh = document.querySelector('[data-mung-anh]')!;
+        expect(anh.querySelector('img')).toBeTruthy();
+        expect(anh.textContent).toBe('');
+        expect(document.querySelector('[data-mung-chu]')?.textContent).toBe('Xong phiênHallo!');
+        expect(anh.nextElementSibling).not.toBeNull();
+    });
+
     it('giảm chuyển động: không giấy, không rung', () => {
         document.documentElement.dataset.motion = 'reduce';
         const rung = vi.fn();

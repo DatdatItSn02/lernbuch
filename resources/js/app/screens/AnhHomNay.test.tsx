@@ -34,7 +34,12 @@ describe('Màn Ảnh hôm nay', () => {
         expect(within(dong[2]).queryByRole('link')).toBeNull();
         expect(screen.getByRole('link', { name: 'Học 2 từ này' }).getAttribute('href')).toBe('/hoc?the=1,2');
         expect(screen.getByRole('heading', { level: 1, name: 'Ảnh hôm nay' })).toBeTruthy();
-        expect(screen.getByRole('link', { name: 'Quay lại Hôm nay' }).getAttribute('href')).toBe('/hom-nay');
+        expect(screen.getByRole('link', { name: 'Về Hôm nay' }).getAttribute('href')).toBe('/hom-nay');
+        // Đợt 27i: mạo từ tô màu theo giống như các danh sách từ khác, kể cả từ không có thẻ
+        expect(dong[0].querySelector('.text-das')?.textContent).toBe('das');
+        expect(dong[2].querySelector('.text-der')?.textContent).toBe('der');
+        expect(within(dong[0]).getByRole('button', { name: 'Lưu das Brötchen vào Sổ tay' })).toBeTruthy();
+        expect(within(dong[2]).queryByRole('button', { name: /Sổ tay/ })).toBeNull();
     });
 
     it('không từ nào có thẻ: không có nút học', async () => {
@@ -47,6 +52,7 @@ describe('Màn Ảnh hôm nay', () => {
     it('chưa có ảnh: câu báo và link về Hôm nay', async () => {
         mo(null);
         expect(await screen.findByText('Hôm nay chưa có ảnh.')).toBeTruthy();
-        expect(screen.getAllByRole('link', { name: 'Quay lại Hôm nay' }).length).toBeGreaterThan(1);
+        expect(screen.getByRole('link', { name: 'Về Hôm nay' })).toBeTruthy();
+        expect(screen.getByRole('link', { name: 'Quay lại Hôm nay' }).getAttribute('href')).toBe('/hom-nay');
     });
 });

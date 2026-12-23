@@ -644,6 +644,20 @@
     "ok": true
    },
    {
+    "fg": "success-ink",
+    "bg": "gp-meo-nen",
+    "ratio": 6.77,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "danger-tint",
+    "ratio": 15.1,
+    "need": 4.5,
+    "ok": true
+   },
+   {
     "fg": "gp-verb",
     "bg": "sheet",
     "ratio": 6.97,
@@ -1320,6 +1334,20 @@
     "fg": "ink",
     "bg": "gp-nho-nen",
     "ratio": 12.61,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "success-ink",
+    "bg": "gp-meo-nen",
+    "ratio": 7.01,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "danger-tint",
+    "ratio": 12.12,
     "need": 4.5,
     "ok": true
    },
@@ -2012,6 +2040,20 @@
     "ok": true
    },
    {
+    "fg": "success-ink",
+    "bg": "gp-meo-nen",
+    "ratio": 7.05,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "danger-tint",
+    "ratio": 17.36,
+    "need": 7.0,
+    "ok": true
+   },
+   {
     "fg": "gp-verb",
     "bg": "sheet",
     "ratio": 11.46,
@@ -2688,6 +2730,20 @@
     "fg": "ink",
     "bg": "gp-nho-nen",
     "ratio": 16.98,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "success-ink",
+    "bg": "gp-meo-nen",
+    "ratio": 11.88,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "ink",
+    "bg": "danger-tint",
+    "ratio": 16.0,
     "need": 7.0,
     "ok": true
    },

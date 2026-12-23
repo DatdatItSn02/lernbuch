@@ -16,9 +16,9 @@ export function NutGiaiThichTu({ cardId, sai = false }: { cardId: number; sai?: 
     const { toi } = useTaiKhoan();
     if (toi?.ai.state !== 'ready') return null;
     return (
-        <div className="mt-5 border-t border-line pt-4">
+        <div className="mt-3">
             <Suspense fallback={null}>
-                <GiaiThich cardId={cardId} tuDong={nenTuGiaiThich(toi, sai)} />
+                <GiaiThich cardId={cardId} tuDong={nenTuGiaiThich(toi, sai)} phu />
             </Suspense>
         </div>
     );

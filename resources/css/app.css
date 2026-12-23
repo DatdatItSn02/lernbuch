@@ -82,6 +82,53 @@
     animation: lb-reveal var(--dur-reveal) var(--ease-out) both;
 }
 
+/*
+ * Thẻ học Flashcard (đợt 27i): thẻ cao gần hết khoảng giữa thanh trên và nút Lật thẻ, từ đứng giữa. Lật thẻ thì khoảng trống trên từ
+ * thu lại, ảnh thấp xuống, đáp án mở ra; ba chuyển động cùng nhịp nên từ trượt lên chứ không nhảy.
+ */
+.lb-the-hoc {
+    min-height: min(38rem, calc(100dvh - 15rem));
+    transition: min-height var(--dur-reveal) var(--ease-out);
+}
+
+.lb-the-hoc[data-lat] {
+    min-height: min(38rem, calc(100dvh - 17rem));
+}
+
+.lb-gian {
+    flex: 1 1 0;
+    transition: flex-grow var(--dur-reveal) var(--ease-out);
+}
+
+.lb-gian[data-lat] {
+    flex-grow: 0;
+}
+
+.lb-anh-hoc {
+    height: min(75cqi, 38dvh);
+    transition: height var(--dur-reveal) var(--ease-out);
+}
+
+.lb-anh-hoc[data-lat] {
+    height: min(50cqi, 20dvh);
+}
+
+.lb-anh-hoc:empty {
+    display: none;
+}
+
+.lb-mo {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows var(--dur-reveal) var(--ease-out);
+}
+
+@starting-style {
+    .lb-mo {
+        grid-template-rows: 0fr;
+    }
+}
+
 /* Giao diện L, đợt 5c: cột của lịch 14 ngày mọc lên */
 @keyframes lb-moc {
     from { transform: scaleY(0); }
@@ -227,7 +274,11 @@ details[open] > summary.lb-gap::before {
         animation: none;
     }
 
-    summary.lb-gap::before {
+    summary.lb-gap::before,
+    .lb-the-hoc,
+    .lb-gian,
+    .lb-anh-hoc,
+    .lb-mo {
         transition: none;
     }
 }
@@ -239,7 +290,8 @@ details[open] > summary.lb-gap::before {
     animation: none;
 }
 
-[data-motion="reduce"] summary.lb-gap::before {
+[data-motion="reduce"] summary.lb-gap::before,
+[data-motion="reduce"] :is(.lb-the-hoc, .lb-gian, .lb-anh-hoc, .lb-mo) {
     transition: none;
 }
 

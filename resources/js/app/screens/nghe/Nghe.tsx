@@ -23,6 +23,9 @@ import { O } from './ChepChinhTa';
 
 const NUT_VIEN =
     'inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong px-4 font-semibold transition-colors duration-200 hover:bg-sunken disabled:opacity-60';
+const NUT_XOA =
+    'inline-flex min-h-11 items-center rounded-md border border-danger bg-sheet px-4 font-semibold text-danger-ink transition-colors duration-200 hover:bg-danger-tint disabled:opacity-60';
+/** Nền mực: khối này nằm dưới bài nên nghe, nút màu mơ của màn là của bài đó. */
 const NUT_CHINH =
     'inline-flex min-h-11 items-center rounded-md bg-tim px-4 font-semibold text-on-tim transition-colors duration-200 hover:bg-tim-strong disabled:opacity-60';
 
@@ -244,7 +247,7 @@ function CuaToi({ ds, meta, daXoa }: { ds: BaiNgheTomTat[]; meta: DanhSachNghe['
                                             </p>
                                         )}
                                         <p className="mt-2 flex flex-wrap gap-2">
-                                            <button type="button" className={NUT_CHINH} disabled={dangXoa} onClick={() => void xoa(b)}>
+                                            <button type="button" className={NUT_XOA} disabled={dangXoa} onClick={() => void xoa(b)}>
                                                 {t('nghe.xoa')}
                                             </button>
                                             <button

@@ -17,10 +17,14 @@ import { LinkThe } from './LinkThe';
 
 const kep = (v: number) => Math.min(92, Math.max(8, v));
 
+/** Nút nghe, nút sao: z-[1] để nằm trên phần bấm của cả ô (màn Ảnh hôm nay). */
+const NUT_NHO = 'relative z-[1] grid size-11 shrink-0 place-items-center rounded-md text-ink-2 transition-colors duration-200 hover:bg-sunken hover:text-ink';
+
 const NHAN = 'absolute max-w-[calc(100%-1.25rem)] -translate-x-1/2 -translate-y-1/2 items-center text-label';
 
 /**
- * Ảnh của ngày kèm nhãn từ; bấm nhãn mở phiếu của từ. kieu 'lon' (màn Ảnh hôm nay): ảnh không cắt, đủ mọi nhãn theo toạ độ.
+ * Ảnh của ngày kèm nhãn từ; bấm nhãn mở phiếu của từ. kieu 'lon' (màn Ảnh hôm nay): ảnh không cắt, nhãn của mọi từ; điện thoại chỉ
+ * ghi chữ Đức cho đỡ che ảnh (nghĩa nằm ở danh sách ngay dưới).
  * kieu 'ngang' (đầu màn Hôm nay, đợt 27): ảnh phủ hết bề ngang màn hình, cắt theo điểm giữ của ảnh; điện thoại chỉ hiện nhãn của
  * từ chính, máy tính hiện mọi nhãn còn nằm trong khung.
  */
@@ -35,57 +39,36 @@ export function AnhCuaNgay({ anh, kieu }: { anh: AnhNgay; kieu: 'ngang' | 'lon' 
 
     return (
         <div data-anh-ngay>
-            {kieu === 'ngang' ? (
-                <KhungNgang anh={anh} bam={bam} />
-            ) : (
-                <div className="relative overflow-hidden rounded-lg bg-sunken" style={{ aspectRatio: `${anh.width} / ${Math.max(1, anh.height)}` }}>
-                    <img
-                        src={anh.src['960']}
-                        srcSet={srcSetAnh(anh)}
-                        sizes="(min-width: 768px) 720px, 100vw"
-                        width={anh.width}
-                        height={anh.height}
-                        alt={anh.alt}
-                        loading="eager"
-                        decoding="async"
-                        className="absolute inset-0 size-full object-cover"
-                    />
-                    {anh.words.map((w, i) => (
-                        <NhanTu key={i} w={w} bam={bam(i)} className={`${NHAN} inline-flex`} style={{ left: `${kep(w.x)}%`, top: `${kep(w.y)}%` }} />
-                    ))}
-                </div>
-            )}
+            {kieu === 'ngang' ? <KhungNgang anh={anh} bam={bam} /> : <KhungLon anh={anh} bam={bam} />}
             {mo !== null && anh.words[mo] && <PhieuTu tu={anh.words[mo]} onDong={() => setMo(null)} nut={nhanBam} />}
         </div>
     );
 }
 
-/** Nhãn một từ trên ảnh: khối tối, ô vuông màu mơ đứng đầu (không phủ chữ thẳng lên ảnh). */
-function NhanTu({ w, bam, className, style }: { w: TuAnh; bam: (e: MouseEvent<HTMLButtonElement>) => void; className: string; style: CSSProperties }) {
+type Bam = (i: number) => (e: MouseEvent<HTMLButtonElement>) => void;
+
+/**
+ * Nhãn một từ trên ảnh: khối tối, ô vuông màu mơ đứng đầu (không phủ chữ thẳng lên ảnh). gon: điện thoại chỉ có chữ Đức trong khối
+ * thấp hơn, chỗ chạm vẫn 44px.
+ */
+function NhanTu({ w, bam, className, style, gon = false }: { w: TuAnh; bam: ReturnType<Bam>; className: string; style: CSSProperties; gon?: boolean }) {
     return (
-        <button
-            type="button"
-            data-nhan-tu
-            aria-haspopup="dialog"
-            onClick={bam}
-            style={style}
-            className={`${className} min-h-11 gap-2 rounded-md bg-box/92 pr-3 pl-2.5 text-on-box shadow-raised hover:bg-box`}
-        >
-            <i aria-hidden="true" className="size-2 shrink-0 rounded-[2px] bg-nhan" />
-            <b lang="de" className="truncate font-bold">
-                {w.front}
-            </b>
-            <span className="truncate text-on-box-2">{w.meaning}</span>
+        <button type="button" data-nhan-tu aria-haspopup="dialog" onClick={bam} style={style} className={`${className} group min-h-11`}>
+            <span className={`flex max-w-full min-w-0 items-center gap-2 rounded-md bg-box/92 pr-3 pl-2.5 text-on-box shadow-raised group-hover:bg-box ${gon ? 'min-h-8 md:min-h-11' : 'min-h-11'}`}>
+                <i aria-hidden="true" className="size-2 shrink-0 rounded-[2px] bg-nhan" />
+                <b lang="de" className="truncate font-bold">
+                    {w.front}
+                </b>
+                <span className={`truncate text-on-box-2 ${gon ? 'max-md:hidden' : ''}`}>{w.meaning}</span>
+            </span>
         </button>
     );
 }
 
-/** Ảnh phủ hết bề ngang: đo khung rồi đặt từng nhãn đúng vật của nó, không cắt chữ, không chồng nhau (lib/anhNgay.ts). */
-function KhungNgang({ anh, bam }: { anh: AnhNgay; bam: (i: number) => (e: MouseEvent<HTMLButtonElement>) => void }) {
-    const khung = useRef<HTMLDivElement>(null);
+/** Đo khung rồi đặt từng nhãn đúng vật của nó, không cắt chữ, không chồng nhau (lib/anhNgay.ts). */
+function useDatNhan(khung: RefObject<HTMLDivElement | null>, anh: AnhNgay): (w: TuAnh, i: number) => CSSProperties {
     const chinh = tuChinh(anh);
     const [cho, setCho] = useState<({ x: number; y: number } | null)[] | null>(null);
-    const n = anh.words.length;
 
     useEffect(() => {
         const el = khung.current;
@@ -107,14 +90,46 @@ function KhungNgang({ anh, bam }: { anh: AnhNgay; bam: (i: number) => (e: MouseE
         xem.observe(el);
         for (const x of nhan) xem.observe(x);
         return () => xem.disconnect();
-    }, [anh, chinh]);
+    }, [khung, anh, chinh]);
 
     // Chưa đo xong thì nhãn chưa hiện (trình duyệt cũ không đo được: đặt theo phần trăm)
-    const viTri = (w: TuAnh, i: number): CSSProperties => {
+    return (w, i) => {
         const p = cho?.[i];
         if (p) return { left: p.x, top: p.y };
         return { left: `${kep(w.x)}%`, top: `${kep(w.y)}%`, visibility: cho !== null || typeof ResizeObserver !== 'undefined' ? 'hidden' : undefined };
     };
+}
+
+/** Ảnh nguyên khung, không cắt. */
+function KhungLon({ anh, bam }: { anh: AnhNgay; bam: Bam }) {
+    const khung = useRef<HTMLDivElement>(null);
+    const viTri = useDatNhan(khung, anh);
+    return (
+        <div ref={khung} data-khung-lon className="relative overflow-hidden rounded-lg bg-sunken" style={{ aspectRatio: `${anh.width} / ${Math.max(1, anh.height)}` }}>
+            <img
+                src={anh.src['960']}
+                srcSet={srcSetAnh(anh)}
+                sizes="(min-width: 896px) 620px, 100vw"
+                width={anh.width}
+                height={anh.height}
+                alt={anh.alt}
+                loading="eager"
+                decoding="async"
+                className="absolute inset-0 size-full object-cover"
+            />
+            {anh.words.map((w, i) => (
+                <NhanTu key={i} w={w} bam={bam(i)} gon className={`${NHAN} inline-flex`} style={viTri(w, i)} />
+            ))}
+        </div>
+    );
+}
+
+/** Ảnh phủ hết bề ngang màn hình. */
+function KhungNgang({ anh, bam }: { anh: AnhNgay; bam: Bam }) {
+    const khung = useRef<HTMLDivElement>(null);
+    const chinh = tuChinh(anh);
+    const viTri = useDatNhan(khung, anh);
+    const n = anh.words.length;
 
     return (
         <>
@@ -158,9 +173,9 @@ export function NutNghe({ tu }: { tu: TuAnh }) {
             type="button"
             aria-label={t('anhNgay.nghe', { tu: tu.front })}
             onClick={() => void nghe(tu.front, { url: tu.card?.audio ?? null })}
-            className="grid size-11 shrink-0 place-items-center rounded-md text-ink hover:bg-sunken"
+            className={NUT_NHO}
         >
-            <Volume2 size={22} aria-hidden="true" />
+            <Volume2 size={20} aria-hidden="true" />
         </button>
     );
 }
@@ -199,7 +214,7 @@ export function NutSao({ tu }: { tu: TuAnh }) {
                 aria-label={t('anhNgay.luu', { tu: tu.front })}
                 aria-pressed={sao}
                 onClick={() => void doi()}
-                className="grid size-11 shrink-0 place-items-center rounded-md text-ink hover:bg-sunken"
+                className={NUT_NHO}
             >
                 <HinhSao bat={sao} co={22} />
             </button>

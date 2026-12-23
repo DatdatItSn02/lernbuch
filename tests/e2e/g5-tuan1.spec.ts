@@ -96,13 +96,20 @@ test('tạo bộ, thêm "das Brot", viết thẻ; tải bộ rồi mất mạng 
     await form.getByLabel('Mạo từ').selectOption('die');
     await form.getByLabel('Nghĩa', { exact: true }).fill('bánh xoắn');
     await form.getByRole('button', { name: 'Lưu' }).click();
-    await expect(page.getByText('Số thẻ: 2')).toBeVisible();
+    // Đợt 27i: form nằm trong phiếu, lưu xong vẫn mở để viết tiếp thẻ nữa
+    const phieu = page.getByRole('dialog', { name: 'Viết thẻ mới' });
+    await expect(phieu.getByText('Đã thêm “Brezel”. Viết tiếp thẻ nữa được.')).toBeVisible();
+    await expect(form.getByLabel('Từ hoặc câu tiếng Đức')).toHaveValue('');
+    await kiem(page, info, 'viet-the');
+    await phieu.getByRole('button', { name: 'Đóng' }).click();
+    await expect(phieu).toHaveCount(0);
+    await expect(page.getByRole('heading', { level: 2, name: '2 thẻ' })).toBeVisible();
     await expect(page.getByRole('link', { name: /Brezel/ })).toBeVisible();
     await kiem(page, info, 'trang-bo');
 
     // Tải bộ rồi mất mạng: phiên của bộ lập trên máy, đủ hai thẻ
-    await page.getByRole('button', { name: 'Tải để học khi không có mạng' }).click();
-    await expect(page.getByText(/^Đã tải về máy/)).toBeVisible({ timeout: 30_000 });
+    await page.getByRole('button', { name: /^Tải về máy:/ }).click();
+    await expect(page.getByRole('button', { name: /^Đã tải về máy 2 / })).toBeVisible({ timeout: 30_000 });
     await expect.poll(() => page.evaluate(async () => !!(await caches.match('/app'))), { timeout: 30_000 }).toBe(true);
     await matMang(context, true);
     await page.goto(`/app/hoc?chu-de=bo-${id}`);

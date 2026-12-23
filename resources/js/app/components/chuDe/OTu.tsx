@@ -11,10 +11,10 @@ import { LinkThe } from '../LinkThe';
 
 export type Che = 'none' | 'de' | 'vi';
 
-const LOP_TU = 'block font-display text-[calc(1.0625rem*var(--type-scale))] leading-tight font-bold break-words hyphens-auto';
-const LOP_NGHIA = 'mt-0.5 block text-label leading-snug break-words text-ink-2';
+export const LOP_TU = 'block font-display text-[calc(1.0625rem*var(--type-scale))] leading-tight font-bold break-words hyphens-auto';
+export const LOP_NGHIA = 'mt-0.5 block text-label leading-snug break-words text-ink-2';
 /** Phần bấm phủ hết ô, trừ nút nghe nằm trên. */
-const PHU_O = "after:absolute after:inset-0 after:content-['']";
+export const PHU_O = "after:absolute after:inset-0 after:content-['']";
 
 /** Mức thuộc của một từ (0 đến 5) thành năm vạch: một lần nhớ đúng là thêm một vạch. */
 export function VachThuoc({ muc }: { muc: number }) {

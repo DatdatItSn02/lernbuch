@@ -3,19 +3,19 @@
 import { KiemDapAn } from '../../components/ai/KiemDapAn';
 import { NutGiaiThichTu } from '../../components/ai/NutGiaiThichTu';
 import { Check, ChevronDown, X } from 'lucide-react';
-import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { DangTungDong, DongDang, TuDuc } from '../../components/Article';
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { DangTungDong, TuDuc } from '../../components/Article';
 import { AudioButton } from '../../components/AudioButton';
 import { GiaiThich } from '../../components/GiaiThich';
 import { Kbd } from '../../components/Kbd';
-import { LevelIcon } from '../../components/LevelIcon';
-import { laGiaoDienL } from '../../lib/giaoDien';
 import type { PhienHoc, TheHoc } from '../../lib/hoc';
 import {
+    cacNghiaHien,
     chamGo,
     chiaVong,
     chonKieu,
     dapAnQuiz,
+    dichCau,
     goiYChu,
     nghiaChinh,
     tachCau,
@@ -30,7 +30,7 @@ import {
 import type { NgonNguNghia } from '../../lib/noiDung';
 import { nghe as ngheChu } from '../../lib/amThanh';
 import { rung } from '../../lib/rung';
-import { levelName, stageName, type Grade } from '../../lib/srs';
+import type { Grade } from '../../lib/srs';
 import { useStore } from '../../state/store';
 import { t, type Khoa } from '../../i18n';
 import { BaoKetQua, Empty, Header, NutDay, Summary, ketQua, laGo, laNut, phimNghe, useGhiLuot, useLucHien, useMuiGio, useTieuDiemTiep, type Done } from './chung';
@@ -38,6 +38,7 @@ import { DuoiO } from '../../components/ThanhNhap';
 import { O_GO_DUC, useNutNhap } from '../../lib/banPhim';
 import { KhungTheL } from './KhungTheL';
 import { PhienAm } from '../../components/MoRongThe';
+import { TuLon } from '../../components/theTu/TuLon';
 
 /** Thẻ sai quay lại trong phiên tối đa chừng này lần (để luyện, không tính vào tiến độ). */
 const MAX_ON_LAI = 2;
@@ -134,7 +135,7 @@ export function PhienLuyen({ phien, chuDe, chiOn, onExit }: { phien: PhienHoc; c
             ) : muc.kieu === 'match' ? (
                 <VongGhep key={vt} muc={muc} langs={settings.langs} onCham={cham} onTiep={() => tiep(null)} />
             ) : (
-                <KhungThe key={vt} the={muc.the} level={level} onLai={muc.onLai} hoi={t(`luyen.hoi${HOI[muc.kieu]}`)}>
+                <KhungTheL key={vt} the={muc.the} level={level} onLai={muc.onLai} hoi={t(`luyen.hoi${HOI[muc.kieu]}`)}>
                     {muc.kieu === 'quiz' ? (
                         <CauQuiz muc={muc} langs={settings.langs} onCham={cham} onTiep={tiep} />
                     ) : muc.kieu === 'sentence' ? (
@@ -142,7 +143,7 @@ export function PhienLuyen({ phien, chuDe, chiOn, onExit }: { phien: PhienHoc; c
                     ) : (
                         <CauGo muc={muc} langs={settings.langs} onCham={cham} onTiep={tiep} />
                     )}
-                </KhungThe>
+                </KhungTheL>
             )}
         </div>
     );
@@ -152,48 +153,14 @@ const HOI = { quiz: 'Quiz', typing: 'Typing', listening: 'Listening', sentence: 
 
 type CauProps<M> = { muc: M; langs: Langs; onCham: (id: number, diem: Diem, hienLuc: number) => void; onTiep: (diem: Diem) => void };
 
-/** Khung thẻ: giao diện L (đợt 4b) dùng KhungTheL, giao diện cũ giữ KhungTheCu. */
-function KhungThe(props: { the: TheHoc; level: number; onLai: boolean; hoi: string; children: ReactNode }) {
-    return laGiaoDienL() ? <KhungTheL {...props} /> : <KhungTheCu {...props} />;
-}
-
-/** Thẻ rút từ hộp như Flashcard: tai thẻ ghi mức, dòng chủ đề và câu hỏi. */
-function KhungTheCu({ the, level, onLai, hoi, children }: { the: TheHoc; level: number; onLai: boolean; hoi: string; children: ReactNode }) {
-    return (
-        <main className="mx-auto flex w-full max-w-[640px] flex-1 flex-col px-4 pt-6 pb-48">
-            <div className="relative">
-                <span aria-hidden="true" className="absolute inset-x-4 -top-2 h-4 rounded-t-md border border-b-0 border-line bg-sheet" />
-                <span aria-hidden="true" className="absolute inset-x-2 -top-1 h-4 rounded-t-md border border-b-0 border-line bg-sheet" />
-                <article className="relative flex min-h-[min(56vh,30rem)] flex-col rounded-md border border-line bg-sheet shadow-sheet">
-                    <p
-                        className="absolute -top-6 right-4 flex h-6 items-center gap-1 rounded-t-md px-2.5 text-label font-semibold"
-                        style={{ background: `var(--color-level-${level})`, color: `var(--color-on-level-${level})` }}
-                    >
-                        <LevelIcon level={level} size={16} title="" className="text-tim" />
-                        {level === 0 ? t('hoc.tuMoi') : `${stageName(level)} · ${levelName(level)}`}
-                    </p>
-                    <div className="relative flex-1 py-6 pr-5 pl-14 md:pl-16">
-                        <span aria-hidden="true" className="absolute inset-y-0 left-10 w-[1.5px] bg-pen opacity-45 md:left-12" />
-                        <p className="mb-3 flex flex-wrap gap-x-3 text-label text-ink-2">
-                            {the.topic && <span>{the.topic.name}</span>}
-                            {onLai && <span className="font-semibold text-danger">{t('hoc.onLai')}</span>}
-                        </p>
-                        <h1 className="mb-2 text-label font-semibold tracking-wide text-ink-2 uppercase">{hoi}</h1>
-                        {children}
-                    </div>
-                </article>
-            </div>
-        </main>
-    );
-}
-
+/** Nghĩa ở các tiếng đang bật. lon: đề của câu hỏi, chữ lớn giữa thẻ. */
 function CacNghia({ the, langs, lon = false }: { the: Pick<TheHoc, 'meanings'>; langs: Langs; lon?: boolean }) {
     const ds = (['vi', 'en', 'zh'] as const).filter((l) => langs[l] && the.meanings[l]);
     const hien = ds.length > 0 ? ds : (['vi', 'en', 'zh'] as const).filter((l) => the.meanings[l]).slice(0, 1);
     return (
         <>
             {hien.map((l, i) => (
-                <p key={l} lang={l} className={i === 0 ? (lon ? 'text-title font-bold' : 'font-semibold') : `mt-0.5 text-ink-2 ${l === 'zh' ? 'font-zh' : ''}`}>
+                <p key={l} lang={l} className={i === 0 ? (lon ? 'text-headline leading-tight font-bold text-balance' : 'font-semibold') : `mt-0.5 text-ink-2 ${l === 'zh' ? 'font-zh' : ''}`}>
                     {the.meanings[l]}
                 </p>
             ))}
@@ -201,36 +168,47 @@ function CacNghia({ the, langs, lon = false }: { the: Pick<TheHoc, 'meanings'>; 
     );
 }
 
-/** Đáp án đủ thông tin sau khi trả lời: từ có mạo từ, dạng, nghĩa, câu ví dụ. */
-function DapAnThe({ the, langs, hienTu = true, sai = false, coGiaiThich = true }: { the: TheHoc; langs: Langs; hienTu?: boolean; sai?: boolean; coGiaiThich?: boolean }) {
-    const l = laGiaoDienL();
+/**
+ * Đáp án sau khi trả lời: từ có nút nghe, phiên âm, dạng, nghĩa, câu ví dụ. nghia: cái gì đã nằm trong đề hay trong ô đáp án thì không
+ * viết lại; het: mọi tiếng, phu: chỉ các tiếng khác (Quiz: ô đúng đã có nghĩa chính), khong: không cần (Typing: đề là nghĩa).
+ */
+function DapAnThe({ the, langs, hienTu = true, nghia = 'het', sai = false, coGiaiThich = true }: { the: TheHoc; langs: Langs; hienTu?: boolean; nghia?: 'het' | 'phu' | 'khong'; sai?: boolean; coGiaiThich?: boolean }) {
+    const dich = dichCau(the.example, langs);
+    const chinh = nghiaChinh(the, langs);
+    const cacNghia = cacNghiaHien(the, langs).filter((l) => nghia === 'het' || the.meanings[l] !== chinh);
     return (
-        <div className={`lb-reveal mt-6 border-t pt-5 ${l ? 'border-line' : 'border-dashed border-line-strong'}`}>
-            {hienTu && (
-                <p className="text-title font-extrabold break-words">
-                    <TuDuc the={the} />
-                </p>
-            )}
-            {hienTu && <PhienAm ipa={the.ipa ?? null} nho />}
-            {l ? (
-                <DangTungDong the={the} />
-            ) : (
-                <p className="text-ink-2">
-                    <DongDang the={the} />
-                </p>
-            )}
-            <div className="mt-2">
-                <CacNghia the={the} langs={langs} />
+        <div className="lb-reveal mt-4">
+            <div className="flex items-start gap-3">
+                {hienTu && <AudioButton text={the.front} url={the.audio} iconOnly />}
+                <div className="min-w-0 flex-1">
+                    {hienTu && (
+                        <p className="text-title leading-snug font-extrabold break-words">
+                            <TuDuc the={the} />
+                        </p>
+                    )}
+                    {hienTu && <PhienAm ipa={the.ipa ?? null} nho />}
+                    <DangTungDong the={the} />
+                    {nghia !== 'khong' &&
+                        cacNghia.map((l) => (
+                            <p key={l} lang={l} className={`mt-1 ${the.meanings[l] === chinh ? 'font-semibold' : 'text-ink-2'} ${l === 'zh' ? 'font-zh' : ''}`}>
+                                {the.meanings[l]}
+                            </p>
+                        ))}
+                </div>
             </div>
             {coGiaiThich && <GiaiThich chu={the.explain} />}
             {the.example && (
-                <div className="mt-4 flex items-start gap-3">
+                <div className="mt-4 flex items-center gap-3 rounded-md bg-sunken p-3">
                     <AudioButton text={the.example.sentence} label={t('nghe.viDu')} iconOnly />
-                    <p>
-                        <span lang="de" className="block font-semibold">
+                    <p className="min-w-0 leading-snug">
+                        <span lang="de" className="block font-semibold break-words">
                             {the.example.sentence}
                         </span>
-                        {langs.vi && the.example.translations.vi && <span className="block text-ink-2">{the.example.translations.vi}</span>}
+                        {dich && (
+                            <span lang={dich.tieng} className="mt-0.5 block text-ink-2">
+                                {dich.chu}
+                            </span>
+                        )}
                     </p>
                 </div>
             )}
@@ -291,10 +269,10 @@ function CauQuiz({ muc, langs, onCham, onTiep }: CauProps<Extract<MucMot, { kieu
 
     return (
         <>
-            <p className="max-w-full text-study-word font-extrabold break-words">
-                <TuDuc the={the} />
-            </p>
-            <div className="mt-3 flex gap-2">
+            <div className="@container text-center">
+                <TuLon the={the} co="hoc" the_="p" />
+            </div>
+            <div className="mt-3 flex justify-center gap-1.5">
                 <AudioButton text={the.front} url={the.audio} shortcut="P" iconOnly />
                 <AudioButton text={the.front} url={the.audio} slow shortcut="S" iconOnly />
             </div>
@@ -306,7 +284,7 @@ function CauQuiz({ muc, langs, onCham, onTiep }: CauProps<Extract<MucMot, { kieu
                               type="button"
                               onClick={() => pick(i)}
                               aria-keyshortcuts={String(i + 1)}
-                              className="flex min-h-12 items-center gap-3 rounded-md border-[1.5px] border-line bg-sheet px-3 py-2 text-left transition-colors duration-200 hover:border-line-strong hover:bg-sunken"
+                              className="flex min-h-14 items-center gap-3 rounded-md border-[1.5px] border-line bg-sheet px-4 py-2 text-left font-semibold transition-colors duration-200 hover:border-line-strong hover:bg-sunken"
                           >
                               <Kbd>{String(i + 1)}</Kbd>
                               <span className="min-w-0 flex-1 break-words">{chu}</span>
@@ -320,7 +298,7 @@ function CauQuiz({ muc, langs, onCham, onTiep }: CauProps<Extract<MucMot, { kieu
                           return (
                               <div
                                   key={chu}
-                                  className={`border-l-[3px] ${laDung ? 'border-tim bg-tim-tint' : laSai ? 'border-danger bg-danger-tint' : 'border-line bg-sheet'}`}
+                                  className={`rounded-md border-[1.5px] ${laDung ? 'border-success-ink bg-gp-meo-nen' : laSai ? 'border-danger bg-danger-tint' : 'border-line bg-sheet'}`}
                               >
                                   <button
                                       type="button"
@@ -328,16 +306,16 @@ function CauQuiz({ muc, langs, onCham, onTiep }: CauProps<Extract<MucMot, { kieu
                                       aria-expanded={dangMo}
                                       aria-controls={`${khungId}-${i}`}
                                       aria-keyshortcuts={String(i + 1)}
-                                      className="flex min-h-12 w-full items-center gap-3 px-3 py-2 text-left"
+                                      className="lb-yen flex min-h-14 w-full items-center gap-3 px-4 py-2 text-left"
                                   >
                                       <Kbd>{String(i + 1)}</Kbd>
                                       <span className={`min-w-0 flex-1 break-words ${laDung ? 'font-bold' : ''}`}>{chu}</span>
-                                      {laDung && <Check size={20} aria-hidden="true" className="text-tim" />}
-                                      {laSai && <X size={20} aria-hidden="true" className="text-danger" />}
+                                      {laDung && <Check size={22} strokeWidth={2.75} aria-hidden="true" className="shrink-0 text-success-ink" />}
+                                      {laSai && <X size={22} strokeWidth={2.75} aria-hidden="true" className="shrink-0 text-danger-ink" />}
                                       <ChevronDown size={18} aria-hidden="true" className={`shrink-0 transition-transform duration-200 ${dangMo ? 'rotate-180' : ''}`} />
                                   </button>
                                   {dangMo && (
-                                      <div id={`${khungId}-${i}`} className="px-3 pb-3">
+                                      <div id={`${khungId}-${i}`} className="px-4 pb-3">
                                           <p className="flex items-center gap-2">
                                               <span className="font-semibold break-words">
                                                   <TuDuc the={cua} />
@@ -353,8 +331,8 @@ function CauQuiz({ muc, langs, onCham, onTiep }: CauProps<Extract<MucMot, { kieu
             </div>
             {chon !== null && (
                 <>
-                    <BaoKetQua diem={dung ? 2 : 0} chu={dung ? t('luyen.dung') : t('luyen.chuaDung')} phu={dung ? undefined : t('luyen.banChon', { chu: dapAn.cacDapAn[chon] })} />
-                    <DapAnThe the={the} langs={langs} hienTu={false} sai={!dung} coGiaiThich={false} />
+                    <BaoKetQua diem={dung ? 2 : 0} chu={dung ? t('luyen.dung') : t('luyen.chuaDung')} phu={dung ? undefined : <span className="sr-only">{t('luyen.banChon', { chu: dapAn.cacDapAn[chon] })}</span>} />
+                    <DapAnThe the={the} langs={langs} hienTu={false} nghia="phu" sai={!dung} coGiaiThich={false} />
                     <NutDay nutRef={nutTiep} onClick={() => onTiep(dung ? 2 : 0)}>
                         {t('luyen.tiep')} <Kbd>{t('phim.enter')}</Kbd>
                     </NutDay>
@@ -363,6 +341,9 @@ function CauQuiz({ muc, langs, onCham, onTiep }: CauProps<Extract<MucMot, { kieu
         </>
     );
 }
+
+/** Ô gõ sau khi chấm: đúng viền xanh, gần đúng viền vàng, sai viền đỏ. */
+const MAU_O_XONG: Record<Diem, string> = { 2: 'border-success-ink bg-gp-meo-nen', 1: 'border-gp-chu-y bg-gp-chu-y-nen', 0: 'border-danger bg-danger-tint' };
 
 const CHU_LY_DO: Record<KetQuaGo['lyDo'], Khoa> = {
     dung: 'luyen.dung',
@@ -449,21 +430,23 @@ function CauGo({ muc, langs, onCham, onTiep }: CauProps<Extract<MucMot, { kieu: 
     return (
         <>
             {nghe ? (
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center justify-center gap-2">
                     <AudioButton text={the.front} url={the.audio} label={t('nghe.nghe')} shortcut="Alt+P" />
                     <AudioButton text={the.front} url={the.audio} slow label={t('nghe.cham')} shortcut="Alt+S" />
                 </div>
             ) : (
-                <CacNghia the={the} langs={langs} lon />
+                <div className="text-center">
+                    <CacNghia the={the} langs={langs} lon />
+                </div>
             )}
             {nghe && !kq && (
-                <div role="timer" aria-label={t('luyen.thoiGian')} className="mt-4 h-2 overflow-hidden rounded-sm bg-sunken">
-                    <div className={`h-full transition-[width] duration-100 ${conLai <= 5 ? 'bg-danger' : 'bg-tim'}`} style={{ width: `${(conLai / GIAY_NGHE) * 100}%` }} />
+                <div role="timer" aria-label={t('luyen.thoiGian')} className="mt-4 h-2.5 overflow-hidden rounded-[5px] bg-line">
+                    <div className={`h-full transition-[width] duration-100 ${conLai <= 5 ? 'bg-danger' : 'bg-nhan-strong'}`} style={{ width: `${(conLai / GIAY_NGHE) * 100}%` }} />
                     <span className="sr-only">{t('luyen.conLai', { n: Math.ceil(conLai) })}</span>
                 </div>
             )}
             {goiY && !kq && (
-                <div className="mt-4 text-ink-2">
+                <div className="mt-4 text-center text-ink-2">
                     {nghe ? <CacNghia the={the} langs={langs} /> : <p lang="de" className="font-mono text-title tracking-widest">{goiYChu(the)}</p>}
                 </div>
             )}
@@ -477,7 +460,7 @@ function CauGo({ muc, langs, onCham, onTiep }: CauProps<Extract<MucMot, { kieu: 
                     onChange={(e) => setGo(e.target.value)}
                     readOnly={kq !== null}
                     aria-label={t('luyen.traLoi')}
-                    className="min-h-12 w-full rounded-md border-[1.5px] border-line-strong bg-paper px-3 text-title outline-offset-2 read-only:bg-sunken"
+                    className={`min-h-14 w-full rounded-md border-[1.5px] px-4 text-title font-semibold outline-offset-2 ${kq === null ? 'border-line-strong bg-paper' : MAU_O_XONG[kq.diem]}`}
                 />
                 <DuoiO oRef={oGo} giaTri={go} khoa={kq !== null} />
                 {!kq && (
@@ -489,7 +472,7 @@ function CauGo({ muc, langs, onCham, onTiep }: CauProps<Extract<MucMot, { kieu: 
                                 oGo.current?.focus();
                             }}
                             disabled={goiY}
-                            className="ml-auto min-h-11 rounded-md border border-line px-3 text-label font-semibold hover:bg-sunken disabled:opacity-60"
+                            className="mx-auto min-h-11 rounded-md border border-line-strong px-4 font-semibold hover:bg-sunken disabled:opacity-60"
                         >
                             {nghe ? t('luyen.goiYNghia') : t('luyen.goiYChu')}
                         </button>
@@ -509,7 +492,7 @@ function CauGo({ muc, langs, onCham, onTiep }: CauProps<Extract<MucMot, { kieu: 
                         }
                     />
                     {go.trim() && kq.lyDo !== 'dung' && <KiemDapAn than={{ card_id: the.id }} traLoi={go} />}
-                    <DapAnThe the={the} langs={langs} sai={kq.diem === 0} />
+                    <DapAnThe the={the} langs={langs} nghia={nghe ? 'het' : 'khong'} sai={kq.diem === 0} />
                 </>
             )}
             {kq ? (
@@ -529,6 +512,7 @@ function CauGo({ muc, langs, onCham, onTiep }: CauProps<Extract<MucMot, { kieu: 
 function CauDatCau({ muc, langs, onCham, onTiep }: CauProps<Extract<MucMot, { kieu: 'sentence' }>>) {
     const { the, thuTu } = muc;
     const cau = the.example?.sentence ?? '';
+    const dich = dichCau(the.example, langs);
     const chu = useMemo(() => tachCau(cau), [cau]);
     const [da, setDa] = useState<number[]>([]);
     const [loi, setLoi] = useState(0);
@@ -579,15 +563,20 @@ function CauDatCau({ muc, langs, onCham, onTiep }: CauProps<Extract<MucMot, { ki
     const nutChu = 'min-h-11 rounded-md border-[1.5px] px-3 font-semibold transition-colors duration-200 disabled:cursor-default';
     return (
         <>
-            <div className="text-title">
-                <CacNghia the={the} langs={langs} />
-                {langs.vi && the.example?.translations.vi && <p className="mt-1 text-ink-2">{the.example.translations.vi}</p>}
+            <div className="text-center">
+                {dich ? (
+                    <p lang={dich.tieng} className="text-title leading-snug font-bold text-balance">
+                        {dich.chu}
+                    </p>
+                ) : (
+                    <CacNghia the={the} langs={langs} lon />
+                )}
             </div>
-            <div className="mt-3 flex gap-2">
+            <div className="mt-3 flex justify-center gap-1.5">
                 <AudioButton text={cau} label={t('luyen.ngheCau')} shortcut="P" iconOnly />
                 <AudioButton text={cau} slow shortcut="S" iconOnly />
             </div>
-            <div role="group" aria-label={t('luyen.cauCuaBan')} className={`mt-5 flex min-h-16 flex-wrap gap-2 rounded-md border-[1.5px] border-dashed p-2 ${kq === 2 ? 'border-tim' : 'border-line-strong'}`}>
+            <div role="group" aria-label={t('luyen.cauCuaBan')} className={`mt-5 flex min-h-16 flex-wrap gap-2 rounded-md border-[1.5px] p-2 ${kq === null ? 'border-dashed border-line-strong' : MAU_O_XONG[kq]}`}>
                 {da.map((i, k) => (
                     <button
                         key={`${i}-${k}`}
@@ -596,7 +585,7 @@ function CauDatCau({ muc, langs, onCham, onTiep }: CauProps<Extract<MucMot, { ki
                         disabled={kq !== null}
                         onClick={() => setDa((x) => x.filter((_, j) => j !== k))}
                         aria-label={kq === null ? t('luyen.boChu', { chu: chu[i] }) : undefined}
-                        className={`${nutChu} border-tim bg-tim-tint`}
+                        className={`${nutChu} ${kq === null ? 'border-ink bg-tim-tint' : 'border-line bg-sheet'}`}
                     >
                         {chu[i]}
                     </button>
@@ -622,8 +611,8 @@ function CauDatCau({ muc, langs, onCham, onTiep }: CauProps<Extract<MucMot, { ki
             )}
             {kq === null && loi > 0 && <BaoKetQua key={loi} diem={0} chu={t('luyen.thuLai')} />}
             {kq === null && (
-                <div className="mt-4">
-                    <button type="button" onClick={xemDapAn} className="min-h-11 rounded-md border border-line px-3 text-label font-semibold hover:bg-sunken">
+                <div className="mt-5 text-center">
+                    <button type="button" onClick={xemDapAn} className="min-h-11 rounded-md border border-line-strong px-4 font-semibold hover:bg-sunken">
                         {t('luyen.xemDapAn')}
                     </button>
                 </div>
@@ -718,7 +707,7 @@ function VongGhep({ muc, langs, onCham, onTiep }: { muc: MucGhep; langs: Langs; 
 
     const nut = (dangChon: boolean, daNoi: boolean, dangRung: boolean) =>
         `flex min-h-14 w-full items-center gap-2 rounded-md border-[1.5px] px-3 py-2 text-left transition-colors duration-200 disabled:cursor-default ${
-            daNoi ? 'border-tim bg-tim-tint text-ink-2' : dangRung ? 'border-danger bg-danger-tint' : dangChon ? 'border-tim bg-tim-tint font-bold' : 'border-line bg-sheet hover:border-line-strong hover:bg-sunken'
+            daNoi ? 'border-transparent bg-gp-meo-nen' : dangRung ? 'border-danger bg-danger-tint' : dangChon ? 'border-ink bg-tim-tint font-bold' : 'border-line bg-sheet hover:border-line-strong hover:bg-sunken'
         }`;
     return (
         <main className="mx-auto flex w-full max-w-[720px] flex-1 flex-col px-4 pt-6 pb-16">
@@ -733,7 +722,7 @@ function VongGhep({ muc, langs, onCham, onTiep }: { muc: MucGhep; langs: Langs; 
                                 <span className="min-w-0 flex-1 font-semibold break-words">
                                     <TuDuc the={c} />
                                 </span>
-                                {daNoi && <Check size={18} aria-hidden="true" className="shrink-0 text-tim" />}
+                                {daNoi && <Check size={20} strokeWidth={2.75} aria-hidden="true" className="shrink-0 text-success-ink" />}
                             </button>
                         );
                     })}
@@ -745,13 +734,13 @@ function VongGhep({ muc, langs, onCham, onTiep }: { muc: MucGhep; langs: Langs; 
                         return (
                             <button key={id} type="button" disabled={daNoi} aria-pressed={phai === id} onClick={() => chonPhai(id)} className={nut(phai === id, daNoi, capSai?.[1] === id)}>
                                 <span className="min-w-0 flex-1 break-words">{nghiaChinh(c, langs)}</span>
-                                {daNoi && <Check size={18} aria-hidden="true" className="shrink-0 text-tim" />}
+                                {daNoi && <Check size={20} strokeWidth={2.75} aria-hidden="true" className="shrink-0 text-success-ink" />}
                             </button>
                         );
                     })}
                 </div>
             </div>
-            <p role="status" className={`mt-4 min-h-6 font-semibold ${bao?.ok === false ? 'text-danger' : 'text-ink-2'}`}>
+            <p role="status" className={`mt-4 min-h-6 text-center font-semibold ${bao?.ok === false ? 'text-danger-ink' : 'text-success-ink'}`}>
                 {bao?.chu}
             </p>
         </main>

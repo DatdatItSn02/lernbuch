@@ -43,7 +43,7 @@ PAIRS = [
     ("lua", "paper", 3.0), ("lua", "sheet", 3.0), ("on-nhan", "lua-nen", 4.5),
     *[(g, f"{g}-nen", 4.5) for g in ("der", "die", "das", "gp-verb", "gp-meo", "gp-chu-y", "gp-nho")],
     *[("ink", f"{g}-nen", 4.5) for g in ("der", "die", "das", "gp-verb", "gp-meo", "gp-chu-y", "gp-nho")],
-    ("gp-verb", "sheet", 4.5), ("gp-verb", "paper", 4.5), ("ink", "but-da", 4.5), ("pen", "sunken", 4.5), ("nhan", "box", 4.5), ("nhan", "box-2", 4.5),
+    ("success-ink", "gp-meo-nen", 4.5), ("ink", "danger-tint", 4.5), ("gp-verb", "sheet", 4.5), ("gp-verb", "paper", 4.5), ("ink", "but-da", 4.5), ("pen", "sunken", 4.5), ("nhan", "box", 4.5), ("nhan", "box-2", 4.5),
 ]
 
 OKLCH = re.compile(r"--color-([\w-]+)\s*:\s*oklch\(\s*([\d.]+)%\s+([\d.]+)\s+([\d.]+)\s*\)")

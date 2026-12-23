@@ -117,11 +117,29 @@ describe('Flashcard ở giao diện L', () => {
         await waitFor(() => expect(where()).toBe('/hom-nay'));
     });
 
-    it('giao diện cũ: không có thẻ L', async () => {
-        delete document.documentElement.dataset.skin;
+    // Đợt 27i: thẻ chỉ có nhãn mức, từ và dạng; câu hỏi trên bốn nút chấm chỉ hiện ở thẻ đầu
+    it('thẻ gọn: không có tên chủ đề, không có câu dặn; câu hỏi chấm chỉ có ở thẻ đầu của phiên', async () => {
         mo();
         await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
-        expect(document.querySelector('[data-the-l]')).toBeNull();
+        expect(screen.queryByText('Số đếm')).toBeNull();
+        expect(screen.queryByText(/Tự nhớ nghĩa/)).toBeNull();
+        key(' ');
+        expect(screen.getByText('Bạn nhớ từ này thế nào?')).toBeTruthy();
+        key('3');
+        key(' ');
+        expect(screen.getByRole('group', { name: 'Tự chấm' })).toBeTruthy();
+        expect(screen.queryByText('Bạn nhớ từ này thế nào?')).toBeNull();
+    });
+
+    it('câu ví dụ chỉ có bản dịch tiếng Anh thì vẫn hiện bản dịch; chưa có bản dịch thì chỉ có câu', async () => {
+        const cau = (sentence: string, translations: object) => ({ sentence, translations });
+        mo(phienMau([{ ...theHoc(10), example: cau('Die Zahl ist groß.', { en: 'The number is big.' }) }, { ...theHoc(8), example: cau('Ich zahle bar.', {}) }]));
+        await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
+        key(' ');
+        expect(screen.getByText('The number is big.').getAttribute('lang')).toBe('en');
+        key('3');
+        key(' ');
+        expect(screen.getByText('Ich zahle bar.').closest('p')?.textContent).toBe('Ich zahle bar.');
     });
 });
 

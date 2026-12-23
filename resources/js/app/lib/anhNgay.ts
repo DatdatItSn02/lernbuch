@@ -45,9 +45,13 @@ export function diemTrongKhung(k: KhungAnh, tiLe: number, focus: Diem, diem: Die
 
 const kepGiua = (v: number, nho: number, lon: number) => Math.min(lon, Math.max(nho, v));
 
+/** Nhãn xa vật của nó hơn chừng này (px) thì người học tưởng là của vật khác: ẩn thay vì đặt xa. */
+const XA_NHAT = 72;
+
 /**
  * Chỗ đặt từng nhãn (tâm nhãn, px). Vật nằm ngoài khung thì ẩn nhãn (null); vật sát mép thì đẩy nhãn vào cho đủ chữ; hai nhãn chồng
- * nhau thì nhãn sau nhích lên hoặc xuống, hết chỗ thì ẩn. Nhãn đứng trước trong danh sách được ưu tiên. Nhãn rộng 0 là nhãn không hiện.
+ * nhau thì nhãn sau nhích sang chỗ trống gần nhất (lên, xuống, trái, phải), xa quá thì ẩn. Nhãn đứng trước trong danh sách được ưu
+ * tiên. Nhãn rộng 0 là nhãn không hiện.
  */
 export function xepNhan(k: KhungAnh, ds: (Diem & { w: number; h: number })[], le = 10, ho = 6): (Diem | null)[] {
     const daDat: (Diem & { w: number; h: number })[] = [];
@@ -56,15 +60,20 @@ export function xepNhan(k: KhungAnh, ds: (Diem & { w: number; h: number })[], le
         const tren = n.h / 2 + le;
         const duoi = k.cao - n.h / 2 - le;
         if (tren > duoi || n.w + 2 * le > k.rong + 0.5) return null;
-        const x = kepGiua(n.x, n.w / 2 + le, k.rong - n.w / 2 - le);
-        const y = kepGiua(n.y, tren, duoi);
-        const chong = (v: number) => daDat.some((o) => Math.abs(o.x - x) < (o.w + n.w) / 2 + ho - 0.5 && Math.abs(o.y - v) < (o.h + n.h) / 2 + ho - 0.5);
-        const cho = [y, ...daDat.flatMap((o) => [o.y - (o.h + n.h) / 2 - ho, o.y + (o.h + n.h) / 2 + ho])]
-            .filter((v) => v >= tren && v <= duoi && !chong(v))
-            .sort((a, b) => Math.abs(a - y) - Math.abs(b - y))[0];
-        if (cho === undefined) return null;
-        daDat.push({ x, y: cho, w: n.w, h: n.h });
-        return { x, y: cho };
+        const trai = n.w / 2 + le;
+        const phai = Math.max(trai, k.rong - n.w / 2 - le);
+        const x0 = kepGiua(n.x, trai, phai);
+        const y0 = kepGiua(n.y, tren, duoi);
+        const chong = (x: number, y: number) => daDat.some((o) => Math.abs(o.x - x) < (o.w + n.w) / 2 + ho - 0.5 && Math.abs(o.y - y) < (o.h + n.h) / 2 + ho - 0.5);
+        const xs = [x0, ...daDat.flatMap((o) => [o.x - (o.w + n.w) / 2 - ho, o.x + (o.w + n.w) / 2 + ho])].filter((x) => x >= trai && x <= phai);
+        const ys = [y0, ...daDat.flatMap((o) => [o.y - (o.h + n.h) / 2 - ho, o.y + (o.h + n.h) / 2 + ho])].filter((y) => y >= tren && y <= duoi);
+        const cho = xs
+            .flatMap((x) => ys.map((y) => ({ x, y, xa: Math.hypot(x - x0, y - y0) })))
+            .filter((c) => c.xa <= XA_NHAT && !chong(c.x, c.y))
+            .sort((a, b) => a.xa - b.xa)[0];
+        if (!cho) return null;
+        daDat.push({ x: cho.x, y: cho.y, w: n.w, h: n.h });
+        return { x: cho.x, y: cho.y };
     });
 }
 

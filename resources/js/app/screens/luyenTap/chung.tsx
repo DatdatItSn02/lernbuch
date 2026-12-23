@@ -4,7 +4,8 @@ import { Link } from 'react-router';
 import { kemVe } from '../../lib/duongVe';
 
 const NUT = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 py-2 text-center font-semibold transition-colors duration-200';
-export const LOP_NUT_CHINH = `${NUT} bg-tim font-bold text-on-tim hover:bg-tim-strong`;
+/** Việc chính của màn: màu mơ (DESIGN.md, luật 1 từ 23/12/2026). */
+export const LOP_NUT_CHINH = `${NUT} bg-nhan font-bold text-on-nhan hover:bg-nhan-strong`;
 export const LOP_NUT_PHU = `${NUT} border border-line-strong hover:bg-sunken`;
 /** Ô lọc (đợt 11: chữ nhật bo góc, không còn viên tròn). */
 export const LOP_CHIP = (on: boolean) =>
@@ -35,8 +36,8 @@ export function NutLink({ to, chinh = false, children, className = '', ve, tu = 
 export function ThanhNho({ done, n, nhan }: { done: number; n: number; nhan: string }) {
     const pct = n > 0 ? Math.round((done / n) * 100) : 0;
     return (
-        <span role="img" aria-label={nhan} className="inline-block h-1.5 w-16 shrink-0 overflow-hidden rounded-sm bg-sunken align-middle">
-            <span className="block h-full bg-tim" style={{ width: `${pct}%` }} />
+        <span role="img" aria-label={nhan} className="inline-block h-1.5 w-16 shrink-0 overflow-hidden rounded-sm bg-line align-middle">
+            <span className="block h-full bg-nhan-strong" style={{ width: `${pct}%` }} />
         </span>
     );
 }

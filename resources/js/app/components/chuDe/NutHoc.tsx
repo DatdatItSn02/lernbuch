@@ -10,7 +10,6 @@ import { t } from '../../i18n';
 import { ChonCheDo } from '../ChonCheDo';
 import { NutDinh } from '../NutDinh';
 import { Phieu } from '../Phieu';
-import { ThanhThuoc } from './ThanhThuoc';
 
 /** Phiên học lấy tối đa chừng này thẻ đến hạn (máy chủ: PhienHoc::ON_TOI_DA). */
 const ON_MOI_PHIEN = 50;
@@ -94,17 +93,5 @@ export function NutHocDinh({ goc, slug, tienDo, laCau = false }: Omit<Props, 'he
                 <ArrowRight size={20} aria-hidden="true" className="shrink-0" />
             </Link>
         </NutDinh>
-    );
-}
-
-/** Thanh ba màu và nút học xếp dọc: trang một bộ thẻ. */
-export function HocChuDe(p: Props) {
-    return (
-        <div className="mt-4 max-w-2xl">
-            <ThanhThuoc tienDo={p.tienDo} />
-            <div className="mt-4">
-                <NutHoc {...p} />
-            </div>
-        </div>
     );
 }

@@ -24,7 +24,7 @@ import { useStore } from '../../state/store';
 import { useTaiKhoan } from '../../state/taiKhoan';
 import { so, t } from '../../i18n';
 
-/** Props của thẻ Flashcard (CardCu ở Hoc.tsx, CardL ở hoc/CardL.tsx). */
+/** Props của thẻ Flashcard (hoc/CardL.tsx). */
 export type CardProps = {
     card: TheHoc;
     level: number;
@@ -153,11 +153,11 @@ export function Header(props: { onExit: () => void; pos: number; total: number; 
                     aria-valuemin={0}
                     aria-valuemax={total}
                     aria-valuenow={Math.min(pos, total)}
-                    className={`h-2 flex-1 overflow-hidden rounded-sm bg-sunken`}
+                    className="h-2.5 flex-1 overflow-hidden rounded-[5px] bg-line"
                 >
-                    <div className="h-full origin-left bg-tim transition-transform duration-200" style={{ transform: `scaleX(${pct / 100})` }} />
+                    <div className="h-full origin-left bg-nhan-strong transition-transform duration-300 ease-out" style={{ transform: `scaleX(${pct / 100})` }} />
                 </div>
-                <span className="min-w-12 text-right text-label font-semibold tabular-nums text-ink-2">
+                <span className="min-w-10 text-right font-bold tabular-nums">
                     {Math.min(pos + (finished || total === 0 ? 0 : 1), total)}/{total}
                 </span>
                 <ChoGui />
@@ -269,7 +269,7 @@ export function Summary(props: {
     const [tenNgan, phuTen] = tenChuDe ? tachTen(tenChuDe, '—') : ['', null];
     const langTen = phuTen ? 'de' : undefined;
     const huyHieu = HIEN_HUY_HIEU ? (homNay?.badges_today ?? []) : [];
-    const lopChinh = 'flex min-h-12 items-center justify-center gap-2 rounded-md bg-tim px-6 font-bold text-on-tim hover:bg-tim-strong';
+    const lopChinh = 'flex min-h-12 items-center justify-center gap-2 rounded-md bg-nhan px-6 font-bold text-on-nhan hover:bg-nhan-strong';
     const lopPhu = 'flex min-h-12 items-center justify-center rounded-md border border-line-strong px-6 font-semibold hover:bg-sunken';
     const tenKe = ke ? tachTen(ke.name, '—')[0] : '';
 
@@ -320,7 +320,7 @@ export function Summary(props: {
                     ) : (
                         more && (
                             <Link to={duongHoc(chuDe, chiOn, cheDo)} state={tuDau ? { tu: tuDau, qua: true } : undefined} className={bai ? lopPhu : lopChinh}>
-                                {conLai.new > 0 ? t('chuDe.hocTiep') : t('hoc.onTiep')}
+                                {conLai.new > 0 ? t('xongL.hocThem') : t('hoc.onTiep')}
                                 <span className="text-label font-semibold tabular-nums opacity-80">{t('chuDe.onVaMoi', { on: conLai.review, moi: Math.min(conLai.new, newLimit) })}</span>
                             </Link>
                         )
@@ -401,15 +401,15 @@ export function phimNghe(e: KeyboardEvent, chu: string, url: string | null = nul
 }
 
 
-/** Dòng báo đúng sai (vùng thông báo cho trình đọc màn hình). */
+/** Khối báo đúng sai (vùng thông báo cho trình đọc màn hình): đúng nền xanh, gần đúng nền vàng, sai nền đỏ. */
 export function BaoKetQua({ diem, chu, phu }: { diem: 0 | 1 | 2 | null; chu: string; phu?: ReactNode }) {
-    const mau = diem === 2 ? 'text-tim' : diem === 1 ? 'text-warning-ink' : 'text-danger';
+    const mau = diem === 2 ? 'bg-gp-meo-nen text-success-ink' : diem === 1 ? 'bg-gp-chu-y-nen text-gp-chu-y' : 'bg-danger-tint text-danger-ink';
     const Icon = diem === 0 || diem === null ? X : Check;
     return (
-        <p role="status" className={`mt-4 flex flex-wrap items-center gap-2 font-bold ${mau}`}>
-            <Icon size={20} aria-hidden="true" />
+        <p role="status" className={`mt-4 flex flex-wrap items-center gap-x-2 rounded-md px-3.5 py-2.5 font-bold ${mau}`}>
+            <Icon size={22} strokeWidth={2.75} aria-hidden="true" />
             {chu}
-            {phu && <span className="font-normal text-ink-2">{phu}</span>}
+            {phu && <span className="font-normal text-ink">{phu}</span>}
         </p>
     );
 }
@@ -424,7 +424,7 @@ export function NutDay({ onClick, children, nutRef, disabled = false }: { onClic
                     type="button"
                     onClick={onClick}
                     disabled={disabled}
-                    className="flex min-h-14 w-full items-center justify-center gap-3 rounded-md bg-tim text-title font-bold text-on-tim transition-colors duration-200 hover:bg-tim-strong disabled:opacity-60"
+                    className="flex min-h-14 w-full items-center justify-center gap-3 rounded-md bg-nhan text-title font-bold text-on-nhan transition-colors duration-200 hover:bg-nhan-strong disabled:opacity-60"
                 >
                     {children}
                 </button>

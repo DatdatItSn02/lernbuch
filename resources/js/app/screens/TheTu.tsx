@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight, Ellipsis, Mic, PauseCircle, Snail, Volume2 } from 'lucide-react';
-import { lazy, Suspense, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Article, coDang, DongDang, tenSacThai, TuDuc } from '../components/Article';
 import { NutPhatAm, useCoMayCham } from '../components/ai/ChamPhatAm';
@@ -13,6 +13,7 @@ import { NutVe } from '../components/NutVe';
 import { Phieu } from '../components/Phieu';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
 import { GhiGon } from '../components/theTu/GhiGon';
+import { TuLon } from '../components/theTu/TuLon';
 import { PhieuCuaThe } from '../components/theTu/PhieuCuaThe';
 import { useTamNgung } from '../components/theTu/tamNgung';
 import { coTabAi } from '../lib/ai';
@@ -69,7 +70,6 @@ const THE = `rounded-lg border border-line bg-sheet shadow-sheet ${HAI_COT}`;
 const O44 = 'grid size-11 shrink-0 place-items-center rounded-md transition-colors duration-200';
 const O_VIEN = `${O44} border border-line-strong hover:bg-sunken`;
 const O_TRON = `${O44} text-ink-2 hover:bg-sunken hover:text-ink`;
-const CO_TU = 'text-[clamp(1.375rem,100cqi/var(--n)/0.6,2rem*var(--type-scale))] min-[56rem]:text-[clamp(1.375rem,100cqi/var(--n)/0.6,2.5rem*var(--type-scale))]';
 
 function WordSheet({ id }: { id: string }) {
     const { duLieu, loi, taiLai, sua } = useApi<{ data: TheChiTiet }>(`/the/${id}`);
@@ -253,8 +253,6 @@ function DauThe({ word, doiSoTay, taiLai }: { word: TheChiTiet; doiSoTay: (s: Pa
     const reg = word.extra?.register;
     const sacThai = tenSacThai(word) ?? (typeof reg === 'string' ? reg : null);
     const { ipa } = docMoRong(word.extra);
-    const laCau = word.front.length > 30;
-    const chuDaiNhat = Math.max(...word.front.split(/[\s-]+/).map((x) => x.length));
     const loaiTu = tenLoaiTu(word.pos);
     const nhan = [word.level, loaiTu && loaiTu.charAt(0).toUpperCase() + loaiTu.slice(1), sacThai, word.own ? t('boThe.theTuViet') : null].filter((x): x is string => !!x);
     const coDangTu = coDang(word);
@@ -264,14 +262,7 @@ function DauThe({ word, doiSoTay, taiLai }: { word: TheChiTiet; doiSoTay: (s: Pa
         <header data-dau-the className="grid grid-cols-[minmax(0,1fr)_auto] content-start gap-x-3.5 p-4 pb-3.5 min-[56rem]:p-6">
             <AnhDau word={word} />
             <div className="@container col-start-1 row-start-1 min-w-0 min-[56rem]:col-span-2 min-[56rem]:row-start-auto">
-                {/* Cỡ chữ co theo bề ngang cột để chữ dài nhất của từ nằm trọn một dòng (khoảng 0,6 em mỗi chữ cái); quá dài mới ngắt */}
-                <h1
-                    lang="de"
-                    style={{ '--n': chuDaiNhat } as CSSProperties}
-                    className={`font-display leading-[1.12] font-extrabold tracking-[-0.025em] break-words hyphens-auto ${laCau ? 'text-headline' : CO_TU}`}
-                >
-                    <TuDuc the={word} />
-                </h1>
+                <TuLon the={word} co="the" />
                 {(coDangTu || ipa) && (
                     <p className="mt-1.5 text-ink-2">
                         {coDangTu && (

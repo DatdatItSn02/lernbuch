@@ -138,8 +138,8 @@ describe('Về bài đang học', () => {
         expect(ve.getAttribute('href')).toBe('/khoa-hoc/K05/S02/hoc?b=1');
         const nut = within(ve.parentElement as HTMLElement).getAllByRole('link').map((a) => a.textContent);
         expect(nut[0]).toBe('Về bài đang học');
-        // Học tiếp một lượt nữa vẫn nhớ bài đang học
-        fireEvent.click(await screen.findByRole('link', { name: /^Học tiếp/ }));
+        // Học thêm một lượt nữa vẫn nhớ bài đang học
+        fireEvent.click(await screen.findByRole('link', { name: /^Học thêm/ }));
         await screen.findByRole('heading', { level: 1, name: 'das Brot' });
         fireEvent.keyDown(document.body, { key: ' ' });
         fireEvent.keyDown(document.body, { key: '3' });

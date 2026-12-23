@@ -1,4 +1,4 @@
-import { BookOpen, ChevronLeft, ChevronRight, Eye, EyeOff, Search, X } from 'lucide-react';
+import { BookOpen, ChevronRight, Eye, EyeOff, Search, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Link, useLocation, useParams, useSearchParams } from 'react-router';
@@ -8,6 +8,7 @@ import { ThanhThuoc } from '../components/chuDe/ThanhThuoc';
 import { DayLoc, LOP_O_LOC, NhomLoc } from '../components/DayLoc';
 import { KhungXuong, Xuong } from '../components/KhungXuong';
 import { NutVe } from '../components/NutVe';
+import { PhanTrang } from '../components/PhanTrang';
 import { LoiTai } from '../components/TaiNoiDung';
 import { NUT_ICON, TaiVeMay } from '../components/TaiVeMay';
 import { useDuongNay, useVe } from '../lib/duongVe';
@@ -352,15 +353,7 @@ function TopicPage({ slug }: { slug: string }) {
                 )}
             </section>
 
-            {meta.pages > 1 && (
-                <nav aria-label={t('chuDe.phanTrang')} className="mt-4 flex items-center justify-center gap-1.5 font-bold tabular-nums">
-                    <NutTrang to={page > 1 ? pageLink(page - 1) : null} state={quaTrang} chu={t('chuDe.trangTruoc')} Hinh={ChevronLeft} />
-                    <span aria-current="page" className="min-w-14 text-center">
-                        {t('chuDe.trangTrenTong', { trang: page, tong: meta.pages })}
-                    </span>
-                    <NutTrang to={page < meta.pages ? pageLink(page + 1) : null} state={quaTrang} chu={t('chuDe.trangSau')} Hinh={ChevronRight} />
-                </nav>
-            )}
+            <PhanTrang trang={page} tong={meta.pages} den={pageLink} state={quaTrang} className="mt-4" />
 
             {dl.grammar && dl.grammar.length > 0 && (
                 <section aria-labelledby={`${uid}-ngu-phap`} className="mt-7">
@@ -392,23 +385,6 @@ function TopicPage({ slug }: { slug: string }) {
             )}
             <NutHocDinh goc={nutHoc} slug={dl.topic.slug} tienDo={dl.progress} laCau={laCau} />
         </div>
-    );
-}
-
-/** Nút sang trang: có trang để sang thì là link viền, hết trang thì mờ và không bấm được. */
-function NutTrang({ to, state, chu, Hinh }: { to: { search: string } | null; state: unknown; chu: string; Hinh: typeof ChevronLeft }) {
-    const lop = 'grid size-11 place-items-center rounded-md';
-    if (!to) {
-        return (
-            <span aria-hidden="true" className={`${lop} opacity-30`}>
-                <Hinh size={20} />
-            </span>
-        );
-    }
-    return (
-        <Link to={to} state={state} aria-label={chu} className={`${lop} border-[1.5px] border-line-strong bg-sheet hover:bg-sunken`}>
-            <Hinh size={20} aria-hidden="true" />
-        </Link>
     );
 }
 

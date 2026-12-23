@@ -1,26 +1,29 @@
-import { History, Search, X } from 'lucide-react';
-import { useEffect, useId, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router';
-import { DongDang, tenSacThai, TuDuc } from '../components/Article';
-import { Choice } from '../components/Choice';
-import { LevelIcon } from '../components/LevelIcon';
+import { History, Search, Star, X } from 'lucide-react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { Link, useSearchParams } from 'react-router';
+import { coDang, DongDang, tenSacThai, TuDuc } from '../components/Article';
 import { TraTuAi } from '../components/ai/TraTuAi';
+import { PHU_O, VachThuoc } from '../components/chuDe/OTu';
+import { DayLoc, NhomLoc } from '../components/DayLoc';
 import { Kbd } from '../components/Kbd';
-import { Sheet } from '../components/Shell';
-import { AnhNho } from '../components/AnhTu';
-import { HinhSao } from '../components/HinhSao';
-import { DangTai, LoiTai } from '../components/TaiNoiDung';
+import { KhungXuong, Xuong } from '../components/KhungXuong';
+import { AnhThe } from '../components/AnhTu';
+import { LoiTai } from '../components/TaiNoiDung';
 import { LinkThe } from '../components/LinkThe';
+import { DongThe, NUT_CUOI_DONG, NutNgheThe, NutSaoThe } from '../components/theTu/DongThe';
+import { KHUNG_THU_VIEN } from '../components/thuVien/TrangThuVien';
 import { coTabAi, GIOI_HAN } from '../lib/ai';
 import { api } from '../lib/api';
+import { useDuongNay } from '../lib/duongVe';
+import { cacNghiaHien } from '../lib/luyen';
 import { docTienDo, TEN_TIEN_DO, TIEN_DO, tenLoaiTu, type KetQuaTra, type MucLichSu, type SoTay, type TienDo } from '../lib/noiDung';
 import { rung } from '../lib/rung';
 import { quenDaTai, useApi, type KetQuaApi } from '../lib/useApi';
+import { useNghe } from '../lib/useNghe';
 import { useTitle } from '../lib/useTitle';
 import { useStore } from '../state/store';
 import { useTaiKhoan } from '../state/taiKhoan';
 import { so, t } from '../i18n';
-import { NutPhatAm } from '../components/ai/ChamPhatAm';
 
 /** Ngừng gõ chừng này thì tra. */
 export const CHO_TRA_MS = 250;
@@ -35,6 +38,7 @@ const quaNgan = (q: string) => q.length < 2 && !/\p{Script=Han}/u.test(q);
 export function TraTu() {
     useTitle(t('khung.traTu'));
     const uid = useId();
+    const tu = useDuongNay();
     const [params, setParams] = useSearchParams();
     const q = (params.get('q') ?? '').trim();
     const tienDo = docTienDo(params.get('tien_do'));
@@ -86,164 +90,175 @@ export function TraTu() {
     const tong = kq.duLieu?.meta.total ?? 0;
     const goiY = !tienDo && tong === 0 ? (kq.duLieu?.meta.suggestions ?? []) : [];
     const coKhoiAi = !tienDo && coAi && q.trim().length <= GIOI_HAN.traTu;
-    const chonGoiY = (tu: string) => {
-        setChu(tu);
-        datTra(tu, '');
+    const chonGoiY = (moi: string) => {
+        setChu(moi);
+        datTra(moi, '');
     };
+    // Câu báo cần hiện chữ: gõ ngắn quá, không có kết quả, nhiều hơn số đang hiện
+    const bao =
+        q === ''
+            ? null
+            : quaNgan(q)
+              ? t('traTu.goNgan')
+              : !ketQua
+                ? null
+                : tong === 0
+                  ? t(tienDo ? 'traTu.khongCoMuc' : 'traTu.khongCo')
+                  : tong > ketQua.length
+                    ? t('traTu.ketQuaNhieu', { n: so(tong), hien: so(ketQua.length) })
+                    : null;
 
+    const trong = q === '';
     return (
-        <Sheet>
-            <div className="px-5 pt-6 pb-4 md:px-8">
-                <h1 className="text-headline font-bold">{t('khung.traTu')}</h1>
-                <form
-                    role="search"
-                    className="relative mt-4 max-w-2xl"
-                    onSubmit={(e) => {
-                        e.preventDefault();
-                        if (chu.trim()) {
-                            datTra(chu.trim());
-                            ghiLichSu(chu.trim());
+        <div className={KHUNG_THU_VIEN}>
+            <header className="flex min-h-11 items-center justify-between gap-3">
+                <h1 className="font-display text-headline leading-tight font-bold">{t('khung.traTu')}</h1>
+                <Link to="/so-tay" state={{ tu }} className="inline-flex min-h-11 items-center gap-2 rounded-md border border-line bg-sheet px-3.5 font-bold transition-colors duration-200 hover:border-line-strong">
+                    <Star size={18} aria-hidden="true" className="fill-nhan text-pen" />
+                    {t('khung.soTay')}
+                </Link>
+            </header>
+            <form
+                role="search"
+                className="relative mt-2.5"
+                onSubmit={(e) => {
+                    e.preventDefault();
+                    if (chu.trim()) {
+                        datTra(chu.trim());
+                        ghiLichSu(chu.trim());
+                    }
+                }}
+            >
+                <Search size={22} aria-hidden="true" className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-ink-2" />
+                <input
+                    ref={oTim}
+                    type="search"
+                    value={chu}
+                    onChange={(e) => setChu(e.target.value)}
+                    onKeyDown={(e) => {
+                        if (e.key === 'Escape' && chu) {
+                            e.preventDefault();
+                            setChu('');
                         }
                     }}
-                >
-                    <label htmlFor={`${uid}-q`} className="text-label font-semibold">
-                        {t('traTu.oTim')}
-                    </label>
-                    <div className="relative mt-2">
-                        <Search size={20} aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-ink-2" />
-                        <input
-                            ref={oTim}
-                            id={`${uid}-q`}
-                            type="search"
-                            value={chu}
-                            onChange={(e) => setChu(e.target.value)}
-                            onKeyDown={(e) => {
-                                if (e.key === 'Escape' && chu) {
-                                    e.preventDefault();
-                                    setChu('');
-                                }
-                            }}
-                            aria-keyshortcuts="/"
-                            aria-describedby={`${uid}-kq`}
-                            placeholder={t('traTu.goiY')}
-                            autoComplete="off"
-                            spellCheck={false}
-                            className="min-h-12 w-full rounded-md border border-line-strong bg-paper pr-10 pl-10 text-body placeholder:text-ink-2"
-                        />
-                        <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-ink-2">
-                            <Kbd>/</Kbd>
-                        </span>
-                    </div>
-                </form>
-                <p id={`${uid}-kq`} role="status" className="mt-3 min-h-6 text-label text-ink-2 tabular-nums">
-                    {q === ''
-                        ? ''
-                        : quaNgan(q)
-                          ? t('traTu.goNgan')
-                          : ketQua
-                            ? tong === 0
-                                ? t(tienDo ? 'traTu.khongCoMuc' : 'traTu.khongCo')
-                                : tong > ketQua.length
-                                  ? t('traTu.ketQuaNhieu', { n: so(tong), hien: so(ketQua.length) })
-                                  : t('traTu.ketQua', { n: so(tong) })
-                            : ''}
-                </p>
-                {ketQua && (tong > 0 || tienDo !== '') && (
-                    <Choice
-                        legend={t('tienDoThe.loc')}
-                        hideLegend
+                    aria-label={t('traTu.oTim')}
+                    aria-keyshortcuts="/"
+                    aria-describedby={`${uid}-kq`}
+                    placeholder={t('traTu.goiY')}
+                    autoComplete="off"
+                    spellCheck={false}
+                    className="h-14 w-full rounded-md border-[1.5px] border-line-strong bg-sheet pr-4 pl-12 text-title font-semibold placeholder:text-body placeholder:font-normal placeholder:text-ink-2"
+                />
+                {chu === '' && (
+                    <span className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-ink-2 pointer-coarse:hidden">
+                        <Kbd>/</Kbd>
+                    </span>
+                )}
+            </form>
+            {/* Số kết quả chỉ để đọc lên; phần cần người học làm gì tiếp thì mới hiện chữ */}
+            <p id={`${uid}-kq`} role="status" className={`text-ink-2 tabular-nums ${bao ? 'mt-3' : 'sr-only'}`}>
+                {bao ?? (ketQua && !trong ? t('traTu.ketQua', { n: so(tong) }) : '')}
+            </p>
+            {ketQua && (tong > 1 || tienDo !== '') && (
+                <DayLoc className="-mx-5 mt-3 px-5 md:mx-0 md:px-0">
+                    <NhomLoc
+                        ten={t('tienDoThe.loc')}
                         name={`${uid}-tien-do`}
                         value={tienDo}
                         onChange={(v) => datTra(q, v)}
                         options={(['', ...TIEN_DO] as const).map((v) => ({ value: v, label: t(TEN_TIEN_DO[v]) }))}
-                        className="mt-2"
                     />
-                )}
-            </div>
+                </DayLoc>
+            )}
 
-            {q !== '' && !quaNgan(q) && (
-                <section aria-label={t('khung.traTu')} aria-busy={kq.dangTai} className="border-t border-line">
-                    {ketQua && tong === 0 && (goiY.length > 0 || coKhoiAi) ? (
-                        <div className="px-5 py-5 md:px-8">
+            {!trong && !quaNgan(q) && (
+                <section aria-label={t('khung.traTu')} aria-busy={kq.dangTai} className="mt-3">
+                    {ketQua && tong === 0 ? (
+                        <>
                             {goiY.length > 0 && (
-                                <p className="flex flex-wrap items-center gap-x-2">
-                                    <span className="text-ink-2">{t('traTu.coPhai')}</span>
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                    <p className="mr-1">{t('traTu.coPhai')}</p>
                                     {goiY.map((tu) => (
-                                        <button
-                                            key={tu}
-                                            type="button"
-                                            lang="de"
-                                            onClick={() => chonGoiY(tu)}
-                                            className="min-h-11 px-1 font-semibold text-tim underline-offset-2 hover:underline"
-                                        >
+                                        <button key={tu} type="button" lang="de" onClick={() => chonGoiY(tu)} className="min-h-11 rounded-md border border-line bg-sheet px-3.5 font-bold transition-colors duration-200 hover:border-line-strong">
                                             {tu}
                                         </button>
                                     ))}
-                                </p>
+                                </div>
                             )}
                             {coKhoiAi && (
                                 <div className={goiY.length > 0 ? 'mt-4' : ''}>
                                     <TraTuAi tu={q.trim()} />
                                 </div>
                             )}
-                        </div>
+                        </>
                     ) : ketQua ? (
-                        <ul className="divide-y divide-line">
-                            {ketQua.map((the) => (
-                                <KetQua key={the.id} the={the} onMo={() => ghiLichSu(q, the.id)} onSao={() => void batSao(the)} />
-                            ))}
+                        <ul className={`grid gap-1.5 transition-opacity duration-200 md:grid-cols-2 ${kq.dangTai ? 'opacity-60' : ''}`}>
+                            {ketQua.map((the, i) => {
+                                const mo = () => ghiLichSu(q, the.id);
+                                const sao = <NutSaoThe bat={the.starred} nhan={t('traTu.themSao', { tu: the.front })} onBam={() => void batSao(the)} />;
+                                return i === 0 && the.match === 'exact' ? <TheKhop key={the.id} the={the} onMo={mo} sao={sao} /> : <DongThe key={the.id} the={the} onMo={mo} sau={sao} />;
+                            })}
                         </ul>
                     ) : kq.loi ? (
-                        <LoiTai loi={kq.loi} taiLai={kq.taiLai} className="px-5 md:px-8" />
+                        <LoiTai loi={kq.loi} taiLai={kq.taiLai} />
                     ) : (
-                        <DangTai className="px-5 md:px-8" />
+                        <KhungXuong>
+                            <div className="grid gap-1.5 md:grid-cols-2">
+                                <Xuong className="h-32 md:col-span-2" />
+                                {[0, 1, 2, 3].map((i) => (
+                                    <Xuong key={i} className="h-[4.25rem]" />
+                                ))}
+                            </div>
+                        </KhungXuong>
                     )}
                 </section>
             )}
 
-            {q === '' && <LichSuTra lichSu={lichSu} onChon={(term) => setChu(term)} />}
-        </Sheet>
+            {trong && <LichSuTra lichSu={lichSu} onChon={(term) => setChu(term)} />}
+        </div>
     );
 }
 
-function KetQua({ the, onMo, onSao }: { the: KetQuaTra; onMo: () => void; onSao: () => void }) {
+/** Từ khớp đúng chữ đang tra: ô lớn hơn các ô còn lại, đủ loại từ, dạng, nghĩa ở mọi tiếng đang bật, nên thường không phải mở thẻ nữa. */
+function TheKhop({ the, onMo, sao }: { the: KetQuaTra; onMo: () => void; sao: ReactNode }) {
     const { settings } = useStore();
-    const langs = (['vi', 'en', 'zh'] as const).filter((l) => settings.langs[l] && the.meanings[l]);
+    const { dang, phat, loi } = useNghe();
+    const nghia = cacNghiaHien(the, settings.langs);
     const sacThai = tenSacThai(the);
+    const loai = [tenLoaiTu(the.pos), the.level].filter(Boolean).join(' · ');
     return (
-        <li className="flex items-start gap-3 px-5 py-3 md:px-8">
+        <li data-the-khop className="relative flex items-start gap-3 rounded-lg border border-line bg-sheet p-4 shadow-sheet transition-colors duration-200 has-[[data-phu]:active]:bg-sunken hover:border-line-strong not-last:mb-1.5 md:col-span-2 md:gap-5 md:p-5">
             <div className="min-w-0 flex-1">
-                <LinkThe id={the.id} onClick={onMo} className="text-title font-bold break-words underline-offset-2 hover:underline">
+                <LinkThe id={the.id} data-phu onClick={onMo} className="lb-yen block font-display text-headline leading-tight font-bold break-words hyphens-auto after:absolute after:inset-0 after:content-['']">
                     <TuDuc the={the} />
                 </LinkThe>
-                <span className="block text-label text-ink-2">
-                    {the.box ? <LevelIcon level={the.box} size={16} className="mr-1 inline-block align-[-2px] text-tim" /> : null}
-                    {[tenLoaiTu(the.pos), the.level].filter(Boolean).join(' · ')}
-                    {(the.stems || (the.forms && the.forms !== '–')) && (
-                        <>
-                            {the.pos || the.level ? ' · ' : ''}
-                            <DongDang the={the} />
-                        </>
-                    )}
-                    {sacThai && `${the.pos || the.level || the.stems || (the.forms && the.forms !== '–') ? ' · ' : ''}${sacThai}`}
-                </span>
-                {langs.map((l) => (
-                    <span key={l} lang={l} className={`block break-words ${l === 'vi' ? '' : 'text-label text-ink-2'} ${l === 'zh' ? 'font-zh' : ''}`}>
+                <p className="mt-1 text-label text-ink-2">
+                    {loai}
+                    {loai && coDang(the) && ' · '}
+                    <DongDang the={the} />
+                </p>
+                {nghia.map((l, i) => (
+                    <p key={l} lang={l} className={`break-words ${i === 0 ? 'mt-2 text-title leading-snug font-semibold' : 'text-ink-2'} ${l === 'zh' ? 'font-zh' : ''}`}>
                         {the.meanings[l]}
-                    </span>
+                    </p>
                 ))}
-                <NutPhatAm cardId={the.id} chu={the.front} url={the.audio} />
+                {sacThai && <span className="mt-1.5 inline-block rounded-[6px] bg-tim-tint px-1.5 text-label font-semibold">{sacThai}</span>}
+                {!!the.box && <VachThuoc muc={the.box} />}
+                {loi && (
+                    <p role="status" className="mt-1 text-label text-danger-ink">
+                        {loi}
+                    </p>
+                )}
             </div>
-            <AnhNho the={the} className="mt-1" />
-            <button
-                type="button"
-                aria-pressed={the.starred}
-                aria-label={t('traTu.themSao', { tu: the.front })}
-                onClick={onSao}
-                className="flex size-11 shrink-0 items-center justify-center rounded-md border border-line text-ink-2 transition-colors duration-200 hover:bg-sunken"
-            >
-                <HinhSao bat={the.starred} />
-            </button>
+            <div className="flex shrink-0 flex-col items-end gap-1 md:flex-row-reverse md:items-center md:gap-2">
+                <div className="w-24 empty:hidden min-[24rem]:w-28 md:w-44">
+                    <AnhThe the={the} />
+                </div>
+                <div className="-mr-1.5 flex">
+                    <NutNgheThe the={the} dang={dang !== null} onNghe={() => void phat(the.front, { url: the.audio })} />
+                    {sao}
+                </div>
+            </div>
         </li>
     );
 }
@@ -259,48 +274,56 @@ function LichSuTra({ lichSu, onChon }: { lichSu: KetQuaApi<{ data: MucLichSu[] }
             lichSu.taiLai();
         }
     };
+    const lopChu = `lb-yen block w-full py-3 text-left font-bold break-words ${PHU_O}`;
     return (
-        <section aria-labelledby="tra-gan-day" className="border-t border-line px-5 pt-4 pb-6 md:px-8">
+        <section aria-labelledby="tra-gan-day" className="mt-6">
             <div className="flex min-h-11 items-center justify-between gap-3">
-                <h2 id="tra-gan-day" className="flex items-center gap-2 text-title font-bold">
-                    <History size={20} aria-hidden="true" className="text-ink-2" />
+                <h2 id="tra-gan-day" className="text-title leading-tight font-bold">
                     {t('traTu.ganDay')}
                 </h2>
                 {ds && ds.length > 0 && (
-                    <button type="button" onClick={() => void xoa(null)} className="min-h-11 px-2 text-label font-semibold text-tim underline-offset-2 hover:underline">
+                    <button type="button" onClick={() => void xoa(null)} className="-mr-2.5 min-h-11 rounded-md px-2.5 text-label font-semibold text-ink-2 underline underline-offset-4 hover:bg-sunken hover:text-ink">
                         {t('traTu.xoaHet')}
                     </button>
                 )}
             </div>
             {!ds ? (
-                lichSu.loi ? <LoiTai loi={lichSu.loi} taiLai={lichSu.taiLai} /> : <DangTai />
+                lichSu.loi ? (
+                    <LoiTai loi={lichSu.loi} taiLai={lichSu.taiLai} />
+                ) : (
+                    <KhungXuong className="mt-1.5">
+                        <div className="grid gap-1.5 md:grid-cols-2">
+                            {[0, 1, 2, 3].map((i) => (
+                                <Xuong key={i} className="h-13" />
+                            ))}
+                        </div>
+                    </KhungXuong>
+                )
             ) : ds.length === 0 ? (
-                <p className="mt-2 text-ink-2">{t('traTu.chuaCoLichSu')}</p>
+                <p className="mt-1 text-ink-2">{t('traTu.chuaCoLichSu')}</p>
             ) : (
-                <ul className="mt-2 divide-y divide-line">
+                <ul className="mt-1.5 grid gap-1.5 md:grid-cols-2">
                     {ds.map((m) => (
-                        <li key={m.id} className="flex items-center gap-2 py-1">
-                            {m.card ? (
-                                <LinkThe id={m.card.id} className="min-h-11 min-w-0 flex-1 py-2.5 font-semibold underline-offset-2 hover:underline">
-                                    <span lang="de">{m.card.front}</span>
-                                    {m.term.toLowerCase() !== m.card.front.toLowerCase() && (
-                                        <>
-                                            {' '}
-                                            <span className="font-normal text-ink-2">{`· ${m.term}`}</span>
-                                        </>
-                                    )}
-                                </LinkThe>
-                            ) : (
-                                <button type="button" onClick={() => onChon(m.term)} className="min-h-11 min-w-0 flex-1 py-2.5 text-left font-semibold underline-offset-2 hover:underline">
-                                    {m.term}
-                                </button>
-                            )}
-                            <button
-                                type="button"
-                                onClick={() => void xoa(m.id)}
-                                aria-label={t('traTu.xoaMuc', { tu: m.card?.front ?? m.term })}
-                                className="flex size-11 shrink-0 items-center justify-center rounded-md text-ink-2 hover:bg-sunken hover:text-ink"
-                            >
+                        <li key={m.id} className="relative flex min-h-13 items-center gap-2.5 rounded-md border border-line bg-sheet pr-1 pl-3.5 transition-colors duration-200 hover:border-line-strong">
+                            <History size={18} aria-hidden="true" className="shrink-0 text-ink-2" />
+                            <div className="min-w-0 flex-1 leading-tight">
+                                {m.card ? (
+                                    <LinkThe id={m.card.id} className={lopChu}>
+                                        <span lang="de">{m.card.front}</span>
+                                        {m.term.toLowerCase() !== m.card.front.toLowerCase() && (
+                                            <>
+                                                {' '}
+                                                <span className="font-normal text-ink-2">{`· ${m.term}`}</span>
+                                            </>
+                                        )}
+                                    </LinkThe>
+                                ) : (
+                                    <button type="button" onClick={() => onChon(m.term)} className={lopChu}>
+                                        {m.term}
+                                    </button>
+                                )}
+                            </div>
+                            <button type="button" onClick={() => void xoa(m.id)} aria-label={t('traTu.xoaMuc', { tu: m.card?.front ?? m.term })} className={NUT_CUOI_DONG}>
                                 <X size={18} aria-hidden="true" />
                             </button>
                         </li>

@@ -328,7 +328,7 @@ describe('Ghép cặp và Hỗn hợp', () => {
         noi('die Zahl', 'con số');
 
         expect(await screen.findByRole('heading', { name: 'Xong phiên' }, { timeout: 2000 })).toBeTruthy();
-        const link = await screen.findByRole('link', { name: /Học tiếp/ });
+        const link = await screen.findByRole('link', { name: /^Học thêm/ });
         expect(link.getAttribute('href')).toBe('/hoc?che-do=match');
         expect(cham(goi)).toEqual([[9, 2, 'match'], [8, 1, 'match'], [10, 2, 'match']]);
     });

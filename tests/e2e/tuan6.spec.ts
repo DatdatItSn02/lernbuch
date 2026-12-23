@@ -62,7 +62,8 @@ test('tra từ và thẻ từ mở rộng: gợi ý, dạng động từ, sắc 
     await expect(page).toHaveURL(/tien_do=dang-hoc/);
     await expect(ketQua.getByRole('listitem')).toHaveCount(1);
     await expect(ketQua.getByRole('link', { name: 'das Brot', exact: true })).toBeVisible();
-    await expect(ketQua.getByRole('img', { name: /: mức Quen$/ })).toBeVisible();
+    // Đợt 27i: mức thuộc là năm vạch như ở trang chủ đề (das Brot ở mức Quen, vạch thứ hai)
+    await expect(ketQua.getByRole('img', { name: 'Mức thuộc 2 trên 5' })).toBeVisible();
     await kiem(page, info, 'tra-loc');
     await locTra.getByText('Chưa học').click();
     await expect(page).toHaveURL(/tien_do=chua-hoc/);

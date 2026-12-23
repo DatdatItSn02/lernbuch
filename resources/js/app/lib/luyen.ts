@@ -115,6 +115,17 @@ export function cacNghiaHien(the: { meanings: Partial<Record<NgonNguNghia, strin
 }
 
 /**
+ * Bản dịch của câu ví dụ trong phiên học: một tiếng, chọn như nghiaChinh (tiếng giao diện trước, chỉ lấy tiếng đang bật; chỉ có tiếng
+ * đang tắt thì vẫn lấy). Tắt hết các tiếng, hay câu chưa có bản dịch thì null.
+ */
+export function dichCau(cau: { translations: Partial<Record<NgonNguNghia, string>> } | null, langs: Record<NgonNguNghia, boolean>): { chu: string; tieng: NgonNguNghia } | null {
+    if (!cau || !Object.values(langs).some(Boolean)) return null;
+    const chu = nghiaChinh({ meanings: cau.translations }, langs);
+    const tieng = (['vi', 'en', 'zh'] as const).find((l) => cau.translations[l] === chu);
+    return chu && tieng ? { chu, tieng } : null;
+}
+
+/**
  * Quiz: nghĩa đúng và 3 nghĩa nhiễu khác nhau (bỏ nghĩa trùng), trộn thứ tự. cua song song với cacDapAn: đáp án nhiễu của ô đó,
  * null là đáp án đúng (chính thẻ đang hỏi).
  */

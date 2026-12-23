@@ -135,16 +135,38 @@ describe('Sổ tay: Câu sai và Tạm ngưng', () => {
         expect(within(vung).getByText('Der')).toBeTruthy();
         expect(within(vung).getByText('Tisch là giống đực.')).toBeTruthy();
         expect(within(vung).getByText('Sai 2 lần')).toBeTruthy();
-        expect(within(vung).getByRole('link', { name: 'Ôn các câu sai' }).getAttribute('href')).toBe('/bai-tap/lam?on=1&n=15');
+        // Đợt 27i: làm xong thì về lại đúng mục này
+        expect(within(vung).getByRole('link', { name: 'Ôn các câu sai' }).getAttribute('href')).toBe('/bai-tap/lam?on=1&n=15&ve=%2Fso-tay%3Floc%3Dcau-sai');
+        expect(within(vung).getByRole('link', { name: 'Làm lại bộ “Giống danh từ”' }).getAttribute('href')).toBe('/bai-tap/lam?bo=bt-LB3&ve=%2Fso-tay%3Floc%3Dcau-sai');
         expect(within(vung).getByRole('link', { name: 'Xem bài ngữ pháp' }).getAttribute('href')).toBe('/ngu-phap/g-A1-22');
         expect(screen.queryByRole('searchbox')).toBeNull();
 
         fireEvent.click(within(vung).getByRole('button', { name: 'Đã hiểu' }));
         await within(vung).findByText('Đã bỏ câu này khỏi sổ tay.');
         expect(within(vung).queryByText('____ Tisch ist neu.')).toBeNull();
-        fireEvent.click(within(vung).getByRole('button', { name: 'Hoàn tác' }));
+        // Nút Đã hiểu biến mất thì tiêu điểm sang nút thay chỗ nó, và ngược lại
+        const hoanTac = within(vung).getByRole('button', { name: 'Hoàn tác' });
+        await waitFor(() => expect(document.activeElement).toBe(hoanTac));
+        fireEvent.click(hoanTac);
         await waitFor(() => expect(goi.filter((g) => g.method === 'PUT').map((g) => g.body)).toEqual([{ dismissed: true }, { dismissed: false }]));
         await within(vung).findByText('____ Tisch ist neu.');
+        await waitFor(() => expect(document.activeElement).toBe(within(vung).getByRole('button', { name: 'Đã hiểu' })));
+    });
+
+    it('Đã hiểu mà máy chủ lỗi: câu còn nguyên, báo ngay trong ô của câu', async () => {
+        giaNoiDung({
+            ...toi(),
+            'GET /api/v1/so-tay': () => ({ json: { data: soTayMau(), meta: meta() } }),
+            'GET /api/v1/so-tay/cau-sai': () => ({ json: { data: [CAU, { ...CAU, id: 8, prompt: 'Zweite Frage', wrong_count: 1 }], meta: { page: 1, pages: 1, total: 2 } } }),
+            'PUT /api/v1/bai-tap/cau/7/da-hieu': () => ({ status: 500, json: {} }),
+        });
+        renderAppCoTaiKhoan('/so-tay?loc=cau-sai');
+        const o = (await screen.findByText('____ Tisch ist neu.')).closest('li')!;
+        // Sai một lần thì không ghi số lần
+        expect(screen.getByText('Zweite Frage').closest('li')?.textContent).not.toContain('Sai 1 lần');
+        fireEvent.click(within(o).getByRole('button', { name: 'Đã hiểu' }));
+        expect(await within(o).findByRole('alert')).toBeTruthy();
+        expect(within(o).getByText('____ Tisch ist neu.')).toBeTruthy();
     });
 
     it('Câu sai trống; khách xem thử không có nút Đã hiểu', async () => {

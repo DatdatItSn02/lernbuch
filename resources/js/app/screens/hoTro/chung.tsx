@@ -35,7 +35,8 @@ export function OChu({ nhan, giaTri, onDoi, toiDa, loi, nhieuDong = false, them 
                 {nhan}
             </label>
             {nhieuDong ? <textarea rows={5} {...chung} /> : <input {...chung} className={`${LOP_O} min-h-11`} />}
-            <p id={`${id}-dem`} className="mt-1 text-label text-ink-2 tabular-nums">
+            {/* Bộ đếm chỉ hiện khi sắp hết chỗ; trình đọc màn hình luôn đọc được */}
+            <p id={`${id}-dem`} className={dai < toiDa * 0.8 ? 'sr-only' : 'mt-1 text-label text-ink-2 tabular-nums'}>
                 {t('hoTro.dem', { n: dai, toiDa })}
             </p>
             {bao && (

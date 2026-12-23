@@ -1,6 +1,6 @@
 import { MessageCircleQuestion } from 'lucide-react';
 import { useId, useState, type ReactNode } from 'react';
-import { ConLuotAi, DoanAi, DsViDu, MucAiKq, NUT_AI, TrangThaiHoi, useHoiAi } from './KetQuaAi';
+import { ConLuotAi, DoanAi, DsViDu, MucAiKq, NUT_AI_CANH, TrangThaiHoi, useHoiAi } from './KetQuaAi';
 import { CongAi } from './CongAi';
 import { OHoiAi } from './OHoiAi';
 import { t } from '../../i18n';
@@ -55,7 +55,7 @@ function Khung({ slug, phan, cap }: { slug: string; phan: number; cap: 2 | 3 }) 
     const tl = hoi.kq?.data;
     return (
         <div>
-            <button type="button" onClick={() => void giai.hoi(() => giaiThichNguPhap(slug, phan))} disabled={giai.dangHoi} className={NUT_AI}>
+            <button type="button" onClick={() => void giai.hoi(() => giaiThichNguPhap(slug, phan))} disabled={giai.dangHoi} className={NUT_AI_CANH}>
                 {t('ai.nguPhap.giaiThich')}
             </button>
             <TrangThaiHoi dangHoi={giai.dangHoi} loi={giai.loi} onThuLai={() => void giai.thuLai()} />
@@ -83,6 +83,7 @@ function Khung({ slug, phan, cap }: { slug: string; phan: number; cap: 2 | 3 }) 
                     giaTri={cau}
                     onDoi={setCau}
                     rows={2}
+                    canh
                     nut={t('ai.nguPhap.hoi')}
                     dangGui={hoi.dangHoi}
                     onGui={(c) => void hoi.hoi(() => hoiNguPhap(slug, c))}

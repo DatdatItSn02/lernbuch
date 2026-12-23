@@ -17,7 +17,7 @@ import { t, type Khoa } from '../i18n';
 type Muc = { to: string; khoa: Khoa; icon: typeof Sunrise; cung?: string[]; ai?: boolean };
 
 const NAV_L: Muc[] = [
-    { to: '/hom-nay', khoa: 'khung.homNay', icon: Sunrise, cung: ['/lo-trinh'] },
+    { to: '/hom-nay', khoa: 'khung.homNay', icon: Sunrise, cung: ['/lo-trinh', '/anh-hom-nay'] },
     // Lộ trình học đợt 1: lộ trình là chức năng chủ đạo
     { to: '/khoa-hoc', khoa: 'khung.loTrinh', icon: Route },
     { to: '/chu-de', khoa: 'khung.chuDe', icon: Library, cung: ['/giao-tiep', '/tu/'] },

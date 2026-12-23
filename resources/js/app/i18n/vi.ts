@@ -616,6 +616,8 @@ export const vi = {
         huyHieuMoi: 'Huy hiệu mới: {ten}',
         theLenChang: '{n} thẻ lên chặng mới',
         dong: 'Đóng',
+        // Đợt 27i
+        hocThem: 'Học thêm',
     },
     luyenTapL: {
         nghe: 'Nghe',
@@ -686,6 +688,9 @@ export const vi = {
         dangChe: 'Đang che',
         cheNghia: 'Nghĩa',
         cacTu: 'Các từ của chủ đề',
+        // Đợt 27i: "Học tiếp" chỉ dành cho lộ trình; thẻ thì nói rõ học từ hay học câu
+        hocTu: 'Học từ',
+        hocCau: 'Học câu',
     },
     taiVe: {
         nut: 'Tải để học khi không có mạng',
@@ -1018,6 +1023,14 @@ export const vi = {
         daHocHet: 'Đã học hết bộ này',
         veBo: 'Về bộ thẻ',
         canMang: 'Cần có mạng để sửa bộ thẻ.',
+        // Đợt 27i
+        trongTheL: 'Bộ này chưa có thẻ. Viết thẻ mới, hoặc mở một từ rồi chọn “Thêm vào bộ”.',
+        daLuuThe: 'Đã thêm “{tu}”. Viết tiếp thẻ nữa được.',
+        docBo: '{n} thẻ, {denHan} đến hạn, {moi} chưa học',
+        themChiTiet: 'Thêm dạng từ, ví dụ, ghi chú',
+        dangNgan: 'Số nhiều hoặc dạng khác',
+        viDuNgan: 'Câu ví dụ',
+        ghiChuNgan: 'Ghi chú',
     },
     soTay: {
         boThe: 'Bộ thẻ của tôi',
@@ -1050,6 +1063,10 @@ export const vi = {
         chuaCauSai: 'Chưa có câu sai nào. Làm bài tập, câu nào sai sẽ được ghi lại ở đây.',
         xemBaiNguPhap: 'Xem bài ngữ pháp',
         danhSachCauSai: 'Câu sai trong sổ tay',
+        // Đợt 27i
+        nguPhapNgan: 'Ngữ pháp',
+        lamLaiBo: 'Làm lại',
+        lamLaiBoNhan: 'Làm lại bộ “{ten}”',
     },
     caiDat: {
         goi: 'Gói',
@@ -1709,7 +1726,7 @@ export const vi = {
         },
         trang: {
             tieuDe: 'Hỏi AI',
-            moTa: 'Dịch, sửa câu, trò chuyện và soạn bài với AI. Mỗi lần hỏi dùng một lượt AI.',
+            moTa: 'Mỗi lần hỏi dùng một lượt AI.',
             cacMuc: 'Các chức năng AI',
             dich: 'Dịch',
             sua: 'Sửa ngữ pháp',

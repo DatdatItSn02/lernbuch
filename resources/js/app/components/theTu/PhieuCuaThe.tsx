@@ -1,12 +1,13 @@
 // Giao diện L, đợt 27f: nút ba chấm của thẻ từ. Việc ít dùng (thêm vào bộ, tạm ngưng, báo lỗi, sửa thẻ tự viết) nằm trong một phiếu,
 // chọn việc nào thì phiếu đổi sang nội dung của việc đó.
-import { CircleCheck, FolderPlus, Flag, PauseCircle, PencilLine, PlayCircle, type LucideIcon } from 'lucide-react';
+import { CircleCheck, FolderPlus, Flag, PauseCircle, PencilLine, PlayCircle } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type RefObject } from 'react';
 import { t } from '../../i18n';
 import type { LoaiMuc } from '../../lib/hoTro';
 import type { TheChiTiet } from '../../lib/noiDung';
 import { rung } from '../../lib/rung';
 import { TuDuc } from '../Article';
+import { DongPhieu } from '../DongPhieu';
 import { SuaTheRieng } from '../FormTheRieng';
 import { FormBaoLoi } from '../NutBaoLoi';
 import { Phieu, useDongPhieu } from '../Phieu';
@@ -40,11 +41,11 @@ function NoiDung({ viec, setViec, the, tamNgung, onSua }: Omit<Props, 'onDong' |
             <>
                 <ul className="-mx-2">
                     {the.own ? (
-                        <Dong Hinh={PencilLine} chu={t('boThe.suaThe')} onClick={() => setViec('sua')} />
+                        <DongPhieu Hinh={PencilLine} chu={t('boThe.suaThe')} onClick={() => setViec('sua')} />
                     ) : (
-                        <Dong Hinh={FolderPlus} chu={t('boThe.themVaoBo')} onClick={() => setViec('bo')} />
+                        <DongPhieu Hinh={FolderPlus} chu={t('boThe.themVaoBo')} onClick={() => setViec('bo')} />
                     )}
-                    <Dong
+                    <DongPhieu
                         Hinh={ngung ? PlayCircle : PauseCircle}
                         chu={t(ngung ? 'theTu.hocLaiThe' : 'theTu.tamNgungThe')}
                         phu={ngung ? undefined : t('theTu.tamNgungMoTa')}
@@ -54,7 +55,7 @@ function NoiDung({ viec, setViec, the, tamNgung, onSua }: Omit<Props, 'onDong' |
                             void doi().then((xong) => xong && dong());
                         }}
                     />
-                    {!the.own && <Dong Hinh={Flag} chu={t('hoTro.baoLoi')} onClick={() => setViec('loi')} />}
+                    {!the.own && <DongPhieu Hinh={Flag} chu={t('hoTro.baoLoi')} onClick={() => setViec('loi')} />}
                 </ul>
                 {loi && (
                     <p role="alert" className="mt-2 text-label text-danger-ink">
@@ -79,22 +80,6 @@ function NoiDung({ viec, setViec, the, tamNgung, onSua }: Omit<Props, 'onDong' |
                 />
             )}
         </div>
-    );
-}
-
-function Dong({ Hinh, chu, phu, khoa = false, onClick }: { Hinh: LucideIcon; chu: string; phu?: string; khoa?: boolean; onClick: () => void }) {
-    return (
-        <li>
-            <button type="button" disabled={khoa} onClick={onClick} className="lb-hang flex min-h-14 w-full items-center gap-3 rounded-md px-2 py-2 text-left transition-colors duration-200 hover:bg-sunken disabled:opacity-60">
-                <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-md bg-sunken">
-                    <Hinh size={20} />
-                </span>
-                <span className="min-w-0">
-                    <span className="block leading-tight font-bold">{chu}</span>
-                    {phu && <span className="mt-0.5 block text-label text-ink-2">{phu}</span>}
-                </span>
-            </button>
-        </li>
     );
 }
 

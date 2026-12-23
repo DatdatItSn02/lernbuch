@@ -618,6 +618,8 @@ export const en: TuDien = {
         huyHieuMoi: 'New badge: {ten}',
         theLenChang: '{n} cards moved up',
         dong: 'Close',
+        // Đợt 27i
+        hocThem: 'Study more',
     },
     luyenTapL: {
         nghe: 'Listening',
@@ -688,6 +690,9 @@ export const en: TuDien = {
         dangChe: 'Hiding',
         cheNghia: 'Meaning',
         cacTu: 'Words in this topic',
+        // Đợt 27i: "Học tiếp" chỉ dành cho lộ trình; thẻ thì nói rõ học từ hay học câu
+        hocTu: 'Learn words',
+        hocCau: 'Learn phrases',
     },
     taiVe: {
         nut: 'Download to learn offline',
@@ -1020,6 +1025,14 @@ export const en: TuDien = {
         daHocHet: 'You have studied every card in this deck',
         veBo: 'Back to the deck',
         canMang: 'You need a connection to change decks.',
+        // Đợt 27i
+        trongTheL: 'This deck has no cards yet. Write a new card, or open a word and choose “Add to deck”.',
+        daLuuThe: 'Added “{tu}”. You can write another card.',
+        docBo: '{n} card, {denHan} due, {moi} not studied yet||{n} cards, {denHan} due, {moi} not studied yet',
+        themChiTiet: 'Add forms, an example, a note',
+        dangNgan: 'Plural or other forms',
+        viDuNgan: 'Example sentence',
+        ghiChuNgan: 'Note',
     },
     soTay: {
         boThe: 'My decks',
@@ -1052,6 +1065,10 @@ export const en: TuDien = {
         chuaCauSai: 'No mistakes yet. Do some exercises and wrong answers will be kept here.',
         xemBaiNguPhap: 'Open the grammar lesson',
         danhSachCauSai: 'Mistakes in your notebook',
+        // Đợt 27i
+        nguPhapNgan: 'Grammar',
+        lamLaiBo: 'Redo',
+        lamLaiBoNhan: 'Redo the set “{ten}”',
     },
     caiDat: {
         goi: 'Plan',
@@ -1711,7 +1728,7 @@ export const en: TuDien = {
         },
         trang: {
             tieuDe: 'Ask AI',
-            moTa: 'Translate, correct sentences, chat and create lessons with AI. Each question uses one AI request.',
+            moTa: 'Each question uses one AI request.',
             cacMuc: 'AI features',
             dich: 'Translate',
             sua: 'Grammar check',

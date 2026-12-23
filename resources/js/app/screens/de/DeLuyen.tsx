@@ -1,5 +1,5 @@
 import { ArrowRight, Check, X } from 'lucide-react';
-import { useEffect, useId, useRef, useState, type RefObject } from 'react';
+import { useId, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { MoiNangCap } from '../../components/Goi';
 import { con5Phut, SoGio, useConLai } from '../../components/de/DongHoDe';
@@ -73,7 +73,8 @@ function ManDe({ de }: { de: DeChiTiet }) {
     const tieuDeKq = useRef<HTMLHeadingElement>(null);
     const [lanDua, setLanDua] = useState(0);
 
-    useEffect(() => {
+    // Ngay trong lần vẽ có kết quả (layout), không chờ hiệu ứng chạy sau: trình đọc màn hình đọc kết quả liền
+    useLayoutEffect(() => {
         if (lanDua > 0) tieuDeKq.current?.focus();
     }, [lanDua]);
 

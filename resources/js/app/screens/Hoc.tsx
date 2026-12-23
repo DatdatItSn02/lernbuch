@@ -1,15 +1,9 @@
-import { CirclePause } from 'lucide-react';
 import { coOffline } from '../lib/goi';
-import { NutGiaiThichTu } from '../components/ai/NutGiaiThichTu';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
-import { DongDang, tenSacThai, TuDuc } from '../components/Article';
-import { AudioButton } from '../components/AudioButton';
-import { GiaiThich } from '../components/GiaiThich';
-import { Kbd } from '../components/Kbd';
+import { TuDuc } from '../components/Article';
 import { LevelIcon } from '../components/LevelIcon';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
-import { PenTick } from '../components/Vo';
 import { api, LoiApi } from '../lib/api';
 import { duongVe, idBo } from '../lib/boThe';
 import { useTuDau } from '../lib/duongVe';
@@ -18,33 +12,23 @@ import { laCheDo, type CheDo, type PhienHoc } from '../lib/hoc';
 import { nghe } from '../lib/amThanh';
 import { suaHoacCho } from '../lib/ghiSau';
 import { ghiCheDo } from '../lib/cheDoGanNhat';
-import { laGiaoDienL } from '../lib/giaoDien';
 import { giuPhien, phamVi, phienKhiMatMang, tamNgungTrenMay, tuTai } from '../lib/offline';
 import { rung } from '../lib/rung';
 import { quenDaTai } from '../lib/useApi';
-import { GRADES, formatInterval, levelName, stageName, xemTruoc, type Grade } from '../lib/srs';
+import { GRADES, levelName, type Grade } from '../lib/srs';
 import { tuTaiChuDe, useStore } from '../state/store';
 import { useTaiKhoan } from '../state/taiKhoan';
 import { useTitle } from '../lib/useTitle';
 import { t } from '../i18n';
 import { tGhep } from '../i18n/ghep';
 import { CardL } from './hoc/CardL';
-import { Empty, Header, Summary, ketQua, useGhiLuot, useMuiGio, useTieuDiemThe, type CardProps, type Done } from './hoc/chung';
+import { Empty, Header, Summary, ketQua, useGhiLuot, useMuiGio, type Done } from './hoc/chung';
 import { PhienLuyen } from './hoc/PhienLuyen';
-import { cacNghiaHien } from '../lib/luyen';
-import { PhienAm } from '../components/MoRongThe';
 
 export { sessionLine } from './hoc/chung';
 
 /** Thẻ Quên quay lại trong phiên tối đa chừng này lần (để luyện, không tính vào tiến độ). */
 const MAX_REQUEUE = 2;
-
-const GRADE_STYLE: Record<Grade, string> = {
-    quen: 'border-danger text-danger bg-sheet hover:bg-danger-tint',
-    kho: 'border-warning-ink text-warning-ink bg-sheet hover:bg-sunken',
-    tot: 'border-tim bg-tim text-on-tim hover:bg-tim-strong hover:border-tim-strong',
-    de: 'border-tim text-tim bg-sheet hover:bg-tim-tint',
-};
 
 const isTyping = (el: EventTarget | null) => el instanceof HTMLElement && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName));
 /** Space/Enter trên nút hay liên kết đang có tiêu điểm thì để trình duyệt bấm chính nút đó. */
@@ -279,12 +263,12 @@ function Phien({ phien, chuDe, chiOn, onExit }: { phien: PhienHoc; chuDe: string
         status = <>{t('hoc.dangXemLai', { cham: GRADES.find((g) => g.id === reviewing.grade)?.label ?? '' })}</>;
     } else if (!finished && lastCard && last && last.after > last.before) {
         status = (
-            <span className="inline-flex items-center gap-1">
-                {tGhep('hoc.lenMuc', { tu: <TuDuc the={lastCard} />, muc: levelName(last.after) })}
-                <span className="lb-grow inline-flex">
+            <>
+                {tGhep('hoc.lenMuc', { tu: <TuDuc the={lastCard} />, muc: levelName(last.after) })}{' '}
+                <span className="lb-grow inline-flex align-middle">
                     <LevelIcon level={last.after} size={20} className="text-tim" />
                 </span>
-            </span>
+            </>
         );
     } else if (!finished && lastCard && lastRequeued) {
         status = <>{tGhep('hoc.quayLai', { tu: <TuDuc the={lastCard} /> })}</>;
@@ -307,7 +291,7 @@ function Phien({ phien, chuDe, chiOn, onExit }: { phien: PhienHoc; chuDe: string
             ) : finished && !reviewing ? (
                 <Summary done={done} byId={byId} chuDe={chuDe} chiOn={chiOn} cheDo="flashcard" tenChuDe={phien.topic?.name} daGuiHet={daGuiHet} onExit={onExit} />
             ) : card ? (
-                <Card
+                <CardL
                     key={`${card.id}-${pos}-${lookBack}`}
                     card={card}
                     level={level}
@@ -324,140 +308,5 @@ function Phien({ phien, chuDe, chiOn, onExit }: { phien: PhienHoc; chuDe: string
                 />
             ) : null}
         </div>
-    );
-}
-
-/** Thẻ Flashcard: giao diện L (đợt 4b) dùng CardL, giao diện cũ giữ CardCu. */
-function Card(props: CardProps) {
-    return laGiaoDienL() ? <CardL {...props} /> : <CardCu {...props} />;
-}
-
-function CardCu(props: CardProps) {
-    const { card, level, revealed, reviewing, focusReveal, langs } = props;
-    // Giờ để tính hạn ôn ghi trên nút: lấy một lần khi thẻ hiện (mỗi thẻ dựng lại Card theo key)
-    const [bayGio] = useState(() => Math.floor(Date.now() / 1000));
-    const example = card.example;
-    const { revealRef, answerRef } = useTieuDiemThe(revealed, focusReveal, !!reviewing);
-    const nghia = cacNghiaHien(card, langs);
-
-    return (
-        <>
-            <main className="mx-auto flex w-full max-w-[640px] flex-1 flex-col px-4 pt-6 pb-48">
-                {/* Thẻ rút từ hộp: hai thẻ chờ phía sau, tai thẻ ghi mức thuộc */}
-                <div className="relative">
-                    <span aria-hidden="true" className="absolute inset-x-4 -top-2 h-4 rounded-t-md border border-b-0 border-line bg-sheet" />
-                    <span aria-hidden="true" className="absolute inset-x-2 -top-1 h-4 rounded-t-md border border-b-0 border-line bg-sheet" />
-                    <article className="relative flex min-h-[min(56vh,30rem)] flex-col rounded-md border border-line bg-sheet shadow-sheet">
-                        <p
-                            className="absolute -top-6 right-4 flex h-6 items-center gap-1 rounded-t-md px-2.5 text-label font-semibold"
-                            style={{ background: `var(--color-level-${level})`, color: `var(--color-on-level-${level})` }}
-                        >
-                            <LevelIcon level={level} size={16} title="" className="text-tim" />
-                            {level === 0 ? t('hoc.tuMoi') : `${stageName(level)} · ${levelName(level)}`}
-                        </p>
-                        <div className="relative flex-1 py-6 pr-5 pl-14 md:pl-16">
-                            <span aria-hidden="true" className="absolute inset-y-0 left-10 w-[1.5px] bg-pen opacity-45 md:left-12" />
-                            {reviewing && (reviewing.grade === 'tot' || reviewing.grade === 'de') && (
-                                <span className="absolute top-7 left-2.5 md:left-3.5">
-                                    <PenTick size={22} />
-                                </span>
-                            )}
-                            {(card.topic || props.onLai || card.register) && (
-                                <p className="mb-3 flex flex-wrap gap-x-3 text-label text-ink-2">
-                                    {card.topic && <span>{card.topic.name}</span>}
-                                    {card.register && <span>{tenSacThai(card)}</span>}
-                                    {props.onLai && <span className="font-semibold text-danger">{t('hoc.onLai')}</span>}
-                                </p>
-                            )}
-                            <h1 className="max-w-full text-study-word font-extrabold break-words">
-                                <TuDuc the={card} />
-                            </h1>
-                            <p className="mt-1 text-ink-2">
-                                <DongDang the={card} />
-                            </p>
-                            <div className="mt-4 flex gap-2">
-                                <AudioButton text={card.front} url={card.audio} shortcut="P" iconOnly />
-                                <AudioButton text={card.front} url={card.audio} slow shortcut="S" iconOnly />
-                            </div>
-
-                            {revealed && (
-                                <div ref={answerRef} tabIndex={-1} aria-label={t('hoc.dapAn')} className="lb-reveal mt-6 border-t border-dashed border-line-strong pt-5">
-                                    <PhienAm ipa={card.ipa ?? null} nho className="mb-2" />
-                                    {nghia.map((l, i) => (
-                                        <p key={l} lang={l} className={i === 0 ? 'text-title font-bold' : `mt-1 text-ink-2 ${l === 'zh' ? 'font-zh' : ''}`}>
-                                            {card.meanings[l]}
-                                        </p>
-                                    ))}
-                                    {nghia.length === 0 && <p className="text-ink-2">{t('hoc.tatNghia')}</p>}
-                                    <GiaiThich chu={card.explain} />
-                                    {example && (
-                                        <div className="mt-5 flex items-start gap-3">
-                                            <AudioButton text={example.sentence} label={t('nghe.viDu')} shortcut="E" iconOnly />
-                                            <p>
-                                                <span lang="de" className="block font-semibold">{example.sentence}</span>
-                                                {langs.vi && example.translations.vi && <span className="block text-ink-2">{example.translations.vi}</span>}
-                                            </p>
-                                        </div>
-                                    )}
-                                    <NutGiaiThichTu cardId={card.id} />
-                                </div>
-                            )}
-                        </div>
-                        {!revealed && (
-                            <p className="border-t border-dashed border-line-strong py-3 pr-5 pl-14 text-label text-ink-2 md:pl-16">{t('hoc.tuNho')}</p>
-                        )}
-                    </article>
-                    {props.onSuspend && (
-                        <p className="mt-3 text-center">
-                            <button
-                                type="button"
-                                onClick={props.onSuspend}
-                                className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-3 text-label font-semibold text-ink-2 underline-offset-2 hover:text-ink hover:underline"
-                            >
-                                <CirclePause size={16} aria-hidden="true" />
-                                {t('hoc.tamNgung')}
-                            </button>
-                        </p>
-                    )}
-                </div>
-            </main>
-
-            <footer className="fixed inset-x-0 bottom-0 border-t border-line bg-sheet pb-[env(safe-area-inset-bottom)]">
-                <div className="mx-auto max-w-[640px] px-4 py-3">
-                    {reviewing ? (
-                        <button type="button" onClick={props.onBack} className="flex min-h-14 w-full items-center justify-center gap-3 rounded-md border border-line-strong bg-sheet font-semibold hover:bg-sunken">
-                            {t('hoc.veTheDangHoc')} <Kbd>→</Kbd>
-                        </button>
-                    ) : !revealed ? (
-                        <button
-                            ref={revealRef}
-                            type="button"
-                            onClick={props.onReveal}
-                            className="flex min-h-14 w-full items-center justify-center gap-3 rounded-md bg-tim text-title font-bold text-on-tim transition-colors duration-200 hover:bg-tim-strong"
-                        >
-                            {t('hoc.latThe')} <Kbd>{t('phim.space')}</Kbd>
-                        </button>
-                    ) : (
-                        <div role="group" aria-label={t('hoc.tuCham')} className="grid grid-cols-4 gap-2">
-                            {GRADES.map((g) => (
-                                <button
-                                    key={g.id}
-                                    type="button"
-                                    onClick={() => props.onGrade(g.id)}
-                                    aria-keyshortcuts={g.key}
-                                    className={`flex min-h-14 flex-col items-center justify-center rounded-md border-[1.5px] px-1 transition-colors duration-200 ${GRADE_STYLE[g.id]}`}
-                                >
-                                    <span className="font-bold">{g.label}</span>
-                                    <span className="text-label tabular-nums">
-                                        {props.onLai ? (g.id === 'quen' ? t('hoc.latNua') : t('hoc.xong')) : formatInterval(xemTruoc({ ...card, box: level }, g.id, bayGio, props.muiGio).intervalDays)}{' '}
-                                        <Kbd>{g.key}</Kbd>
-                                    </span>
-                                </button>
-                            ))}
-                        </div>
-                    )}
-                </div>
-            </footer>
-        </>
     );
 }

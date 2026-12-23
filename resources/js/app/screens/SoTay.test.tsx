@@ -24,10 +24,11 @@ describe('Sổ tay', () => {
             ['zahlen', '/tu/8'],
             ['das Brot', '/tu/2'],
         ]);
-        expect(within(ds).getByText('không có số nhiều').className).toContain('font-hand');
+        expect(within(ds).getByText('không có số nhiều').textContent).toBe('Ghi chú riêng: không có số nhiều');
 
         const loc = screen.getByRole('navigation', { name: 'Lọc sổ tay' });
-        expect(within(loc).getAllByRole('link').map((a) => a.textContent)).toEqual(['Tất cả (3)', 'Có sao (2)', 'Có ghi chú (2)', 'Tạm ngưng (0)', 'Câu sai (0)']);
+        // Đợt 27i: mục chưa có gì (Tạm ngưng, Câu sai) không bày ra
+        expect(within(loc).getAllByRole('link').map((a) => a.textContent)).toEqual(['Tất cả (3)', 'Có sao (2)', 'Có ghi chú (2)']);
         fireEvent.click(within(loc).getByRole('link', { name: 'Có sao (2)' }));
         await waitFor(() => expect(within(ds).getAllByRole('listitem')).toHaveLength(2));
         expect(where()).toBe('/so-tay?loc=sao');
@@ -52,6 +53,13 @@ describe('Sổ tay', () => {
         expect(screen.queryByRole('link', { name: 'das Brot' })).toBeNull();
     });
 
+    it('mở thẳng một mục đang trống: mục đó vẫn có trong hàng lọc để biết mình ở đâu', async () => {
+        giaNoiDung({ 'GET /api/v1/so-tay': () => ({ json: { data: [], meta: { ...meta, total: 0 } } }) });
+        renderApp('/so-tay?loc=tam-ngung');
+        expect(await screen.findByText('Chưa có thẻ nào tạm ngưng.')).toBeTruthy();
+        expect(within(screen.getByRole('navigation', { name: 'Lọc sổ tay' })).getByRole('link', { name: 'Tạm ngưng (0)' }).getAttribute('aria-current')).toBe('page');
+    });
+
     it('sổ tay trống thì chỉ cách thêm thẻ; không có ô lọc', async () => {
         giaNoiDung({ 'GET /api/v1/so-tay': () => ({ json: { data: [], meta: { page: 1, per_page: 20, total: 0, pages: 1, counts: { all: 0, starred: 0, noted: 0, suspended: 0, mistakes: 0 } } } }) });
         renderApp('/so-tay');
@@ -70,7 +78,7 @@ describe('Sổ tay', () => {
             },
         });
         renderApp('/so-tay');
-        fireEvent.change(await screen.findByRole('searchbox', { name: 'Tìm trong sổ tay' }), { target: { value: 'xyz' } });
+        fireEvent.change((await screen.findAllByRole('searchbox', { name: 'Tìm trong sổ tay' }))[0], { target: { value: 'xyz' } });
         expect(await screen.findByText('Không có thẻ nào khớp.')).toBeTruthy();
         expect(where()).toBe('/so-tay?tim=xyz');
         expect(goi.at(-1)?.url).toBe('/api/v1/so-tay?tim=xyz');

@@ -1,6 +1,9 @@
+import { Check } from "lucide-react";
+import { AnhBia } from "../../../components/AnhBia";
 import { DocLoiThoai } from "../../../components/nghe/DocLoiThoai";
 import { NgheFile } from "../../../components/nghe/NgheFile";
 import { VanBanMd } from "../../../components/VanBanMd";
+import { bia } from "../../../lib/bia";
 import {
     CAU_MOT_LUOT,
     duongLamBo,
@@ -10,6 +13,8 @@ import {
 import { duongOnSai, trangThaiTuKiem } from "../../../lib/hocBai";
 import { so, t } from "../../../i18n";
 import { NutLink } from "../../luyenTap/chung";
+
+const hoaDau = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
 
 /** Bước nội dung chung: bước mở đầu, ngữ pháp (một trang mỗi lần), bài đọc, lời thoại, bài tập (thẻ giới thiệu). */
 export function BuocNoiDung({
@@ -61,59 +66,62 @@ export function BuocNoiDung({
                     <VanBanMd chu={body} lang="de" />
                 ))}
             {khoi.set && (
-                <div className="rounded-lg border border-line bg-sheet p-4">
-                    {!kq || kq.answered === 0 ? (
-                        <p className="text-ink-2">
-                            {t("hocBai.soCau", { n: so(khoi.set.items) })} ·{" "}
-                            {xong ? t("hocBai.daLam") : t("hocBai.chuaLam")}
+                // Đợt 27i: ảnh và một con số lớn thay cho khung chữ nhỏ
+                <div className="overflow-hidden rounded-lg border border-line bg-sheet shadow-sheet">
+                    <AnhBia b={bia("lt-bai-tap")} chu={null} className="aspect-[16/7] w-full" />
+                    <div className="p-4">
+                        <p className="font-display text-headline leading-tight font-bold tabular-nums">
+                            {kq && kq.answered > 0
+                                ? t("hocBai.dung", { x: so(kq.correct), n: so(kq.scored) })
+                                : t("hocBai.soCau", { n: so(khoi.set.items) })}
                         </p>
-                    ) : (
-                        <p className="text-ink-2">
-                            {t("hocBai.dung", {
-                                x: so(kq.correct),
-                                n: so(kq.scored),
-                            })}
-                            {kq.answered < kq.items &&
-                                ` · ${t("hocBai.daLamMotPhan", { a: so(kq.answered), m: so(kq.items) })}`}
-                        </p>
-                    )}
-                    {/* Lộ trình học đợt 3: bài tự kiểm có điểm đạt; nhãn bằng chữ, không chỉ màu */}
-                    {kq?.need !== undefined &&
-                        (trangThaiTuKiem(kq) === "chua-lam" ? (
-                            <p className="mt-1">
-                                {t("hocBai.canDat", {
-                                    need: so(kq.need),
-                                    n: so(kq.scored),
+                        {kq && kq.answered > 0 && kq.answered < kq.items && (
+                            <p className="mt-1 text-ink-2">{hoaDau(t("hocBai.daLamMotPhan", { a: so(kq.answered), m: so(kq.items) }))}</p>
+                        )}
+                        {xong && (
+                            <p className="mt-1 flex items-center gap-1.5 font-semibold text-success-ink">
+                                <Check size={18} strokeWidth={2.75} aria-hidden="true" />
+                                {t("hocBai.daLam")}
+                            </p>
+                        )}
+                        {/* Lộ trình học đợt 3: bài tự kiểm có điểm đạt; nhãn bằng chữ, không chỉ màu */}
+                        {kq?.need !== undefined &&
+                            (trangThaiTuKiem(kq) === "chua-lam" ? (
+                                <p className="mt-1">
+                                    {t("hocBai.canDat", {
+                                        need: so(kq.need),
+                                        n: so(kq.scored),
+                                    })}
+                                </p>
+                            ) : (
+                                <p className="mt-1 font-bold">
+                                    {kq.passed
+                                        ? t("hocBai.dat")
+                                        : t("hocBai.chuaDat", { need: so(kq.need) })}
+                                </p>
+                            ))}
+                        {kq && kq.wrong > 0 && (
+                            <NutLink to={duongOnSai([kq.slug], ve)} className="mt-3">
+                                {t("hocBai.onSai", { k: so(kq.wrong) })}
+                            </NutLink>
+                        )}
+                        {khoi.set.items > CAU_MOT_LUOT && (
+                            <NutLink
+                                to={duongLamBo(
+                                    khoi.set.slug,
+                                    khoi.set.items,
+                                    ve,
+                                    CAU_MOT_LUOT,
+                                )}
+                                className="mt-3"
+                            >
+                                {t("khoaHoc.cauTu", {
+                                    a: so(CAU_MOT_LUOT + 1),
+                                    b: so(khoi.set.items),
                                 })}
-                            </p>
-                        ) : (
-                            <p className="mt-1 font-bold">
-                                {kq.passed
-                                    ? t("hocBai.dat")
-                                    : t("hocBai.chuaDat", { need: so(kq.need) })}
-                            </p>
-                        ))}
-                    {kq && kq.wrong > 0 && (
-                        <NutLink to={duongOnSai([kq.slug], ve)} className="mt-3">
-                            {t("hocBai.onSai", { k: so(kq.wrong) })}
-                        </NutLink>
-                    )}
-                    {khoi.set.items > CAU_MOT_LUOT && (
-                        <NutLink
-                            to={duongLamBo(
-                                khoi.set.slug,
-                                khoi.set.items,
-                                ve,
-                                CAU_MOT_LUOT,
-                            )}
-                            className="mt-3"
-                        >
-                            {t("khoaHoc.cauTu", {
-                                a: so(CAU_MOT_LUOT + 1),
-                                b: so(khoi.set.items),
-                            })}
-                        </NutLink>
-                    )}
+                            </NutLink>
+                        )}
+                    </div>
                 </div>
             )}
             {(khoi.lesson || khoi.topic) && (

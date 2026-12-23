@@ -1,7 +1,7 @@
 import { useId, useState, type FormEvent, type ReactNode } from 'react';
 import { t } from '../../i18n';
 import { coChu } from '../../lib/ai';
-import { NUT_AI } from './KetQuaAi';
+import { NUT_AI, NUT_AI_CANH, NUT_PHU_AI } from './KetQuaAi';
 
 type Props = {
     nhan: string;
@@ -20,13 +20,17 @@ type Props = {
     them?: ReactNode;
     /** Lỗi của máy chủ cho ô này (422). */
     loiMayChu?: string | null;
+    /** Ô này nằm trong màn đã có nút chính khác. */
+    canh?: boolean;
+    /** Việc chính lúc này là một nút khác trên màn: nút gửi chỉ có viền. */
+    phu?: boolean;
 };
 
 /**
  * Ô nhập để hỏi AI: bộ đếm ký tự, không chặn dán (dán quá dài thì báo và tắt nút gửi), toàn số hay ký hiệu thì báo
  * ngay không gửi. Nhiều dòng: Ctrl+Enter để gửi.
  */
-export function OHoiAi({ nhan, toiDa, giaTri, onDoi, onGui, nut, dangGui = false, motDong = false, de = false, rows = 4, them, loiMayChu }: Props) {
+export function OHoiAi({ nhan, toiDa, giaTri, onDoi, onGui, nut, dangGui = false, motDong = false, de = false, rows = 4, them, loiMayChu, canh = false, phu = false }: Props) {
     const id = useId();
     const [loi, setLoi] = useState<string | null>(null);
     const chu = giaTri.trim();
@@ -80,7 +84,8 @@ export function OHoiAi({ nhan, toiDa, giaTri, onDoi, onGui, nut, dangGui = false
                     }}
                 />
             )}
-            <p id={`${id}-dem`} className={`mt-1 text-label tabular-nums ${quaDai ? 'font-semibold text-danger' : 'text-ink-2'}`}>
+            {/* Bộ đếm chỉ hiện khi sắp hết chỗ; trình đọc màn hình luôn đọc được */}
+            <p id={`${id}-dem`} className={dai < toiDa * 0.8 ? 'sr-only' : `mt-1 text-label tabular-nums ${quaDai ? 'font-semibold text-danger' : 'text-ink-2'}`}>
                 {t('ai.o.demKyTu', { n: dai, toiDa })}
             </p>
             {baoLoi && (
@@ -89,7 +94,7 @@ export function OHoiAi({ nhan, toiDa, giaTri, onDoi, onGui, nut, dangGui = false
                 </p>
             )}
             {them}
-            <button type="submit" disabled={dangGui || quaDai} className={`mt-3 ${NUT_AI}`}>
+            <button type="submit" disabled={dangGui || quaDai} className={`mt-3 ${phu ? `${NUT_PHU_AI} disabled:opacity-60` : canh ? NUT_AI_CANH : NUT_AI}`}>
                 {nut}
             </button>
         </form>

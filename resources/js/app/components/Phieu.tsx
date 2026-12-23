@@ -32,7 +32,8 @@ type Props = {
 
 /**
  * Phiếu (giao diện L, đợt 27k): hộp thoại cho mọi menu ẩn. Điện thoại: trượt từ dưới lên, kéo đầu phiếu xuống hoặc bấm nền mờ để
- * đóng. Từ md: hộp nhỏ giữa màn. Mở thì tiêu điểm vào nút Đóng, Tab quay vòng trong phiếu, Esc đóng, đóng thì trả tiêu điểm về nút mở.
+ * đóng. Từ md: hộp nhỏ giữa màn. Mở thì tiêu điểm vào nút Đóng (hoặc ô nhập mà nội dung tự chọn), Tab quay vòng trong phiếu, Esc
+ * đóng, đóng thì trả tiêu điểm về nút mở.
  */
 export function Phieu({ tieuDe, langTieuDe, onDong, nut, children, className = '' }: Props) {
     const id = useId();
@@ -55,9 +56,11 @@ export function Phieu({ tieuDe, langTieuDe, onDong, nut, children, className = '
     }, []);
 
     useEffect(() => {
-        const truoc = document.activeElement as HTMLElement | null;
+        const dangCo = document.activeElement as HTMLElement | null;
+        const truoc = hop.current?.contains(dangCo) ? null : dangCo;
         const nutMo = nut?.current ?? null;
-        nutDong.current?.focus({ preventScroll: true });
+        // Nội dung đã tự nhận tiêu điểm (form mở ra để gõ ngay) thì để yên
+        if (!hop.current?.contains(document.activeElement)) nutDong.current?.focus({ preventScroll: true });
         rung('mo');
         const phim = (e: globalThis.KeyboardEvent) => {
             if (e.key !== 'Escape') return;

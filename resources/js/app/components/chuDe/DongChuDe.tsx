@@ -13,7 +13,7 @@ export function DongChuDe({ cd, chu, tiep, thap, tu, laCau }: { cd: ChuDeNho; ch
     const { toi } = useTaiKhoan();
     const [ten, sau] = tachTen(cd.name, '—');
     const kieu = tiep ? 'tiep' : cd.locked ? 'khoa' : daHocHet(cd) ? 'xong' : 'thuong';
-    const hoc = t(cd.learned_count > 0 ? 'chuDe.hocTiep' : 'chuDeL.hoc');
+    const hoc = t(laCau ? 'chuDeL.hocCau' : 'chuDeL.hocTu');
     return (
         <DongMuc
             data-chu-de={kieu}

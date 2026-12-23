@@ -120,7 +120,7 @@ export function NutTuCham({ chinh, noi = false, disabled = false, onClick }: { c
             onClick={onClick}
             disabled={disabled}
             className={`mt-3 inline-flex min-h-11 items-center justify-center rounded-md px-4 py-2 font-semibold transition-colors duration-200 disabled:opacity-60 ${
-                chinh ? 'bg-tim text-on-tim hover:bg-tim-strong' : 'border border-line-strong hover:bg-sunken'
+                chinh ? 'bg-nhan font-bold text-on-nhan hover:bg-nhan-strong' : 'border border-line-strong hover:bg-sunken'
             }`}
         >
             {t(!chinh ? 'tuChamDe.moPhu' : noi ? 'tuChamDe.moNoi' : 'tuChamDe.moViet')}

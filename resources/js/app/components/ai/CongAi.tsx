@@ -4,7 +4,7 @@ import { guiDongY, khaiNgaySinh, ngayCoThat } from '../../lib/ai';
 import { LoiApi } from '../../lib/api';
 import { useTaiKhoan } from '../../state/taiKhoan';
 
-const NUT_CHINH = 'inline-flex min-h-12 items-center rounded-md bg-tim px-5 font-semibold text-on-tim transition-colors duration-200 hover:bg-tim-strong disabled:opacity-60';
+const NUT_CHINH = 'inline-flex min-h-12 items-center rounded-md bg-nhan px-5 font-bold text-on-nhan transition-colors duration-200 hover:bg-nhan-strong disabled:opacity-60';
 const CHON = 'mt-1.5 block min-h-11 rounded-md border border-line-strong bg-paper px-3 text-body';
 const THANG = Array.from({ length: 12 }, (_, i) => i + 1);
 const NGAY = Array.from({ length: 31 }, (_, i) => i + 1);

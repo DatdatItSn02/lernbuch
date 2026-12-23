@@ -103,7 +103,8 @@ function RutTu({ baiId, tenBai }: { baiId: number; tenBai: string }) {
     return (
         <div className="max-w-2xl">
             <p className="flex flex-wrap items-center gap-3">
-                <button type="button" className={NUT_AI} onClick={() => void rut()} disabled={dangHoi}>
+                {/* Đã có danh sách thì nút chính là Lưu, ở dưới danh sách */}
+                <button type="button" className={muc.length > 0 ? NUT_PHU_AI : NUT_AI} onClick={() => void rut()} disabled={dangHoi}>
                     {t('nghe.rutTuNut')}
                 </button>
             </p>

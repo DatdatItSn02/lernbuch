@@ -19,20 +19,42 @@ describe('Bộ thẻ của tôi', () => {
         expect(screen.getByRole('button', { name: 'Tạo bộ' })).toBeTruthy();
     });
 
-    it('có bộ: tên dẫn tới trang bộ, số thẻ và số đến hạn nói bằng câu', async () => {
-        giaNoiDung({ 'GET /api/v1/bo-cua-toi': danhSach([bo(4, 'Bánh mì', { description: 'Từ ở tiệm' }), bo(2, 'Số đếm')]) });
+    // Đợt 27i: mỗi bộ một dòng như một chủ đề; con số đủ ý nằm trong tên đọc của link, mô tả của bộ ở trang bộ
+    it('có bộ: cả dòng mở trang bộ; đã học trên tất cả, số đến hạn trong tên đọc; form tạo bộ nằm trong phiếu', async () => {
+        giaNoiDung({
+            'GET /api/v1/bo-cua-toi': danhSach([bo(4, 'Bánh mì', { description: 'Từ ở tiệm' }), bo(2, 'Số đếm', { due: 0, new: 0 }), bo(3, 'Rỗng', { count: 0, due: 0, new: 0 })]),
+        });
         renderApp('/bo-the');
         const ds = await screen.findByRole('region', { name: 'Bộ thẻ của tôi' });
+        const link = await within(ds).findByRole('link', { name: 'Bánh mì, 3 thẻ, 1 đến hạn, 2 chưa học' });
         expect(
             within(ds)
                 .getAllByRole('link')
-                .map((a) => [a.textContent, a.getAttribute('href')]),
-        ).toEqual([
-            ['Bánh mì', '/bo-the/4'],
-            ['Số đếm', '/bo-the/2'],
-        ]);
-        expect(within(ds).getByText('Từ ở tiệm')).toBeTruthy();
-        expect(within(ds).getAllByText('Số thẻ: 3 · 1 đến hạn, 2 chưa học')).toHaveLength(2);
+                .map((a) => a.getAttribute('href')),
+        ).toEqual(['/bo-the/4', '/bo-the/2', '/bo-the/3']);
+        expect(link.closest('li')?.textContent).toContain('1/3');
+        // Bộ đã học hết và không còn thẻ đến hạn thì có dấu tích thay cho con số
+        expect(within(ds).getByRole('link', { name: 'Số đếm, 3 thẻ, 0 đến hạn, 0 chưa học' }).closest('li')?.textContent).not.toContain('3/3');
+        expect(within(ds).getByRole('link', { name: /^Rỗng/ }).closest('li')?.textContent).toContain('0/0');
+
+        expect(screen.queryByLabelText('Tên bộ')).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: 'Tạo bộ' }));
+        const phieu = await screen.findByRole('dialog', { name: 'Tạo bộ' });
+        expect(within(phieu).getByLabelText('Tên bộ')).toBeTruthy();
+    });
+
+    it('tạo bộ trong phiếu: gói đã đủ số bộ thì báo dưới form, phiếu vẫn mở', async () => {
+        giaNoiDung({
+            'GET /api/v1/bo-cua-toi': danhSach([bo(4, 'Bánh mì')]),
+            'POST /api/v1/bo-cua-toi': () => ({ status: 403, json: { code: 'het_bo', message: 'Gói này đã đủ số bộ thẻ.' } }),
+        });
+        renderApp('/bo-the');
+        fireEvent.click(await screen.findByRole('button', { name: 'Tạo bộ' }));
+        const phieu = await screen.findByRole('dialog', { name: 'Tạo bộ' });
+        fireEvent.change(within(phieu).getByLabelText('Tên bộ'), { target: { value: 'Nữa' } });
+        fireEvent.click(within(phieu).getByRole('button', { name: 'Tạo bộ' }));
+        expect((await within(phieu).findByRole('alert')).textContent).toContain('Gói này đã đủ số bộ thẻ.');
+        expect(where()).toBe('/bo-the');
     });
 
     it('tạo bộ: gửi tên và mô tả, xong thì sang trang bộ; lỗi 422 hiện dưới ô tên', async () => {
@@ -62,7 +84,7 @@ describe('Bộ thẻ của tôi', () => {
         expect(goi.filter((g) => g.method === 'POST').at(-1)?.body).toEqual({ name: 'Mới', description: 'ghi' });
     });
 
-    it('đủ số bộ của gói: không có form, có câu báo số bộ', async () => {
+    it('đủ số bộ của gói: không có nút tạo, có câu báo số bộ', async () => {
         giaNoiDung({ 'GET /api/v1/bo-cua-toi': danhSach([bo(1, 'Một')], { limit: 1, can_create: false }) });
         renderApp('/bo-the');
         expect(await screen.findByText('Gói đang dùng cho 1 bộ thẻ.')).toBeTruthy();

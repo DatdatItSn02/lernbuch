@@ -45,6 +45,11 @@ describe('bài nghe theo chương', () => {
         ]);
     });
 
+    it('máy chủ trả bài lẻ trước thì mục bài lẻ vẫn đứng sau các chương của cấp đó', () => {
+        const lon = mucNghe([nghe(6, 'Am Bahnhof', { level: 'A2' }), nghe(5, 'Im Café'), nghe(1, 'K01A · Guten Tag! · Dialog'), nghe(7, 'K13A · Neue Nachbarn · Dialog', { level: 'A2' })], CHU);
+        expect(lon.map((m) => m.ma)).toEqual(['K13', 'A2-khac', 'K01', 'A1-khac']);
+    });
+
     it('mở sẵn: chương đang học, rồi chương làm dở, rồi chương chưa làm hết, rồi chương đầu', () => {
         expect(mucMoSan(ds, 'K02')).toBe(1);
         expect(mucMoSan(ds, null)).toBe(0);

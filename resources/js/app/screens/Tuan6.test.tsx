@@ -36,7 +36,7 @@ function moTra(duong: string): LanGoi[] {
             const q = u.searchParams.get('q');
             if (q === 'brotchn') return kq([], { suggestions: ['Brötchen'] });
             if (q === 'Brötchen') return kq([{ ...CAC_THE[0], match: 'exact' }]);
-            if (q === 'backen') return u.searchParams.get('tien_do') === 'da-thuoc' ? kq([]) : kq([BACKEN]);
+            if (q === 'backen') return u.searchParams.get('tien_do') === 'da-thuoc' ? kq([]) : kq([BACKEN, { ...CAC_THE[0], match: 'contains' }]);
             if (q === 'hätte gern') return kq([CAU]);
             return kq([]);
         },
@@ -66,10 +66,12 @@ describe('Tra từ mở rộng', () => {
         const link = await screen.findByRole('link', { name: 'backen' });
         const dong = link.closest('li')!;
         expect(dong.textContent).toContain('A2 · er backt · backte · hat gebacken');
-        expect(within(dong).getByRole('img', { name: 'Đồng cỏ: mức Quen' })).toBeTruthy();
+        expect(within(dong).getByRole('img', { name: 'Mức thuộc 2 trên 5' })).toBeTruthy();
         fireEvent.change(oTra(), { target: { value: 'hätte gern' } });
         const cau = await screen.findByRole('link', { name: 'Ich hätte gern zwei Brötchen.' });
-        expect(cau.closest('li')!.textContent).toContain('· Trang trọng');
+        expect(within(cau.closest('li')!).getByText('Trang trọng')).toBeTruthy();
+        // Đợt 27i: chỉ có một kết quả thì không bày hàng lọc
+        expect(screen.queryByRole('group', { name: 'Lọc theo tiến độ' })).toBeNull();
     });
 
     it('lọc theo tiến độ: đường dẫn và câu hỏi máy chủ có tien_do; rỗng thì báo riêng, không có Hỏi AI; xoá chữ thì bỏ lọc', async () => {

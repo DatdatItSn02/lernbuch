@@ -53,7 +53,7 @@ test('phiên học bằng bàn phím: Space lật, 1–4 chấm, ← xem lại, 
     await expect(page.getByText('1/20 mục tiêu ngày')).toBeVisible();
 });
 
-test('đi hết một phiên, xem tổng kết, Học tiếp mở phiên mới với từ mới kế tiếp', async ({ page }, info) => {
+test('đi hết một phiên, xem tổng kết, Học thêm mở phiên mới với từ mới kế tiếp', async ({ page }, info) => {
     await dangNhap(page, emailHoc(info.project.name, 2));
     await page.goto('/app/hoc');
     // Chờ phiên tải xong (đang tải thì chưa có thẻ để lật)
@@ -65,7 +65,7 @@ test('đi hết một phiên, xem tổng kết, Học tiếp mở phiên mới v
     await expect(page.locator('[data-giay]')).toHaveCount(0, { timeout: 6000 });
     await expect(page.locator('[data-len-chang] summary')).toHaveText('10 thẻ lên chặng mới');
     expect(await axe(page)).toEqual([]);
-    const tiep = page.getByRole('link', { name: /Học tiếp/ });
+    const tiep = page.getByRole('link', { name: /^Học thêm/ });
     await expect(tiep).toContainText('0 ôn · 10 mới');
     await tiep.click();
     await expect(page.getByText('1/10', { exact: true })).toBeVisible();

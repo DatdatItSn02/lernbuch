@@ -1,6 +1,7 @@
+import { Sparkles } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { CongAi } from '../../components/ai/CongAi';
-import { ConLuotAi, DsViDu, MucAiKq, NUT_AI, TrangThaiHoi, useHoiAi } from '../../components/ai/KetQuaAi';
+import { ConLuotAi, DsViDu, MucAiKq, NUT_AI, NUT_PHU_AI, TrangThaiHoi, useHoiAi } from '../../components/ai/KetQuaAi';
 import { t } from '../../i18n';
 import { giaiThichTu, type GiaiThichTu, type MetaAi } from '../../lib/ai';
 
@@ -13,8 +14,11 @@ export default function TabHoiAi({ cardId }: { cardId: number }) {
     );
 }
 
-/** Nút "Giải thích từ này" và phần giải thích; dùng ở tab Hỏi AI và ngay trong phiên học. tuDong: hỏi ngay khi hiện. */
-export function GiaiThich({ cardId, tuDong = false }: { cardId: number; tuDong?: boolean }) {
+/**
+ * Nút "Giải thích từ này" và phần giải thích; dùng ở tab Hỏi AI và ngay trong phiên học. tuDong: hỏi ngay khi hiện. phu (phiên học): nút
+ * phụ, không giành chỗ của nút chấm; số lượt còn lại và lời nhắc AI có thể sai chỉ hiện khi đã có câu trả lời.
+ */
+export function GiaiThich({ cardId, tuDong = false, phu = false }: { cardId: number; tuDong?: boolean; phu?: boolean }) {
     const { kq, dangHoi, loi, hoi, thuLai } = useHoiAi<{ data: GiaiThichTu; meta: MetaAi }>();
     const daGoi = useRef(false);
     useEffect(() => {
@@ -24,12 +28,15 @@ export function GiaiThich({ cardId, tuDong = false }: { cardId: number; tuDong?:
     }, [tuDong, hoi, cardId]);
     return (
         <div>
-            <button type="button" onClick={() => void hoi(() => giaiThichTu(cardId))} disabled={dangHoi} className={NUT_AI}>
+            <button type="button" onClick={() => void hoi(() => giaiThichTu(cardId))} disabled={dangHoi} className={phu ? `${NUT_PHU_AI} disabled:opacity-60` : NUT_AI}>
+                {phu && <Sparkles size={18} aria-hidden="true" />}
                 {t('ai.giaiThich')}
             </button>
             <TrangThaiHoi dangHoi={dangHoi} loi={loi} onThuLai={() => void thuLai()} />
-            {kq && <NoiDungGiaiThich d={kq.data} />}
-            <ConLuotAi meta={kq?.meta} />
+            <div className={phu ? 'text-left' : undefined}>
+                {kq && <NoiDungGiaiThich d={kq.data} />}
+                {(!phu || kq) && <ConLuotAi meta={kq?.meta} />}
+            </div>
         </div>
     );
 }

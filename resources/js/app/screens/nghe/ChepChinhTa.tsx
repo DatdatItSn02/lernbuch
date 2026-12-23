@@ -32,7 +32,7 @@ import { KhongThay } from '../KhongThay';
 const NUT_VIEN =
     'inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong px-4 font-semibold transition-colors duration-200 hover:bg-sunken disabled:opacity-60';
 const NUT_CHINH =
-    'inline-flex min-h-11 items-center rounded-md bg-tim px-4 font-semibold text-on-tim transition-colors duration-200 hover:bg-tim-strong disabled:opacity-60';
+    'inline-flex min-h-11 items-center rounded-md bg-nhan px-4 font-bold text-on-nhan transition-colors duration-200 hover:bg-nhan-strong disabled:bg-sunken disabled:text-ink-2';
 
 /** Một lượt làm: các câu sẽ đi qua (cả bài hoặc chỉ câu chưa đạt). */
 type Luot = { cau: CauNghe[]; chiChuaDat: boolean };
@@ -248,7 +248,7 @@ function LamBai({ bai, sauKhiSua }: { bai: BaiNgheChiTiet; sauKhiSua: (b: BaiNgh
                             )}
                             <p className="mt-4 flex flex-wrap gap-2">
                                 {chuaDatLuot.length > 0 && (
-                                    <button type="button" className={NUT_CHINH} onClick={() => batDauLuot(true, chuaDatLuot)}>
+                                    <button type="button" className={noiVe.tuBai ? NUT_VIEN : NUT_CHINH} onClick={() => batDauLuot(true, chuaDatLuot)}>
                                         {t('nghe.luyenChuaDat')}
                                     </button>
                                 )}
@@ -261,14 +261,15 @@ function LamBai({ bai, sauKhiSua }: { bai: BaiNgheChiTiet; sauKhiSua: (b: BaiNgh
                         cau && (
                             <div className="flex flex-col gap-3">
                                 <p className="text-label font-semibold text-ink-2 tabular-nums">{t('nghe.cauThu', { n: so(viTri + 1), tong: so(luot.cau.length) })}</p>
-                                <div aria-hidden="true" className="h-2 overflow-hidden rounded-sm bg-sunken">
-                                    <div className="h-full bg-tim" style={{ width: `${(100 * viTri) / luot.cau.length}%` }} />
+                                <div aria-hidden="true" className="h-2 overflow-hidden rounded-sm bg-line">
+                                    <div className="h-full bg-nhan-strong" style={{ width: `${(100 * viTri) / luot.cau.length}%` }} />
                                 </div>
                                 {bai.timed && cau.start_ms !== null && (
                                     <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5">
                                         <button
                                             type="button"
-                                            className={NUT_NGHE}
+                                            // Mỗi lúc một nút màu mơ: chưa gõ thì là Nghe, đã gõ thì là Kiểm tra (hay Câu tiếp)
+                                            className={go.trim() === '' && !daKiem ? `${NUT_NGHE} border border-transparent` : NUT_VIEN}
                                             disabled={!phatDuoc}
                                             onClick={() => nghe()}
                                             onPointerDown={(e) => e.preventDefault()}

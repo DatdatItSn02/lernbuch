@@ -93,7 +93,7 @@ export const API: Record<string, Muc> = {
     '/api/v1/thanh-tich': { data: { coins: { balance: 0, total: 0 }, streak: { current: 5, longest: 12, freezes: 1, freeze_max: 2, freeze_price: 300 }, badges: [], coin_log: [] } },
     '/api/v1/bai-tap/phien': {
         data: [
-            cau(1, { prompt: '0151 4455', answers: ['null eins fünf eins vier vier fünf fünf'], instr: 'Schreiben Sie die Nummern in Wörtern.' }),
+            cau(1, { prompt: '0151 4455', answers: ['null eins fünf eins vier vier fünf fünf'], instr: 'Schreiben Sie die Nummern *in Wörtern*. — Write the numbers in words.' }),
             cau(2, { prompt: 'Ich ___ aus München.', answers: ['komme'], hint: 'kommen', instr: 'Ergänzen Sie.' }),
             cau(3, { kind: 'mc', prompt: '___ Tisch ist groß.', answers: ['Der'], options: ['Der', 'Die', 'Das'] }),
             cau(4, { kind: 'open', mode: 'write', prompt: 'Schreiben Sie über sich.', answers: ['Ich heiße Sofia.'] }),
@@ -327,6 +327,81 @@ Object.assign(API, {
     '/api/v1/chu-de/lw-p-0': trangGia('Greetings', 'comm', ['Guten Morgen, wie geht es Ihnen?', 'Schön, dich zu sehen!', 'Darf ich mich vorstellen? Ich bin Anna Weber.', 'Bis morgen!'].map((x, i) => tuGia(20 + i, x, ['Chào buổi sáng, ông bà có khoẻ không?', 'Rất vui được gặp bạn!', 'Cho phép tôi tự giới thiệu. Tôi là Anna Weber.', 'Hẹn mai gặp!'][i], { collection: 'comm', pos: 'phrase', box: i })), 24, [20, 1, 1, 1, 1, 0], 2, { slug: 'lw-redemittel', name: 'Redemittel · Phrases' }, { slug: 'lw-p1-alltag-und-themen', name: 'Alltag und Themen · Everyday topics' }),
 });
 
+// Tra từ, Sổ tay, Câu sai, Bộ thẻ, phiên học thẻ (đợt 27i)
+const KHO_TRA = [
+    tuGia(1, 'der Tisch', 'cái bàn', { forms: 'die Tische', image_url: '/anh/bia/k07-600.jpg', image_thumb: '/anh/bia/k07-600.jpg', box: 3, starred: true, gender: 'm' }), tuGia(2, 'der Schreibtisch', 'bàn làm việc', { box: 4, image_thumb: '/anh/bia/k03-600.jpg' }),
+    tuGia(3, 'den Tisch decken', 'dọn bàn ăn', { pos: 'phrase', article: null, word: 'den Tisch decken' }), tuGia(4, 'der Nachttisch', 'tủ đầu giường'), tuGia(5, 'die Tischdecke', 'khăn trải bàn', { box: 1 }), tuGia(6, 'tischlern', 'làm nghề mộc'),
+    tuGia(7, 'Könnten wir bitte einen Tisch für vier Personen am Fenster bekommen?', 'Cho chúng tôi một bàn bốn người cạnh cửa sổ được không?', { pos: 'sentence', register: 'formal', article: null }), tuGia(8, 'die Tischreservierungsbestätigung', 'giấy xác nhận đặt bàn'),
+];
+const phienGia = (_u: URL, than: unknown) => ({
+    data: {
+        id: 77, mode: (than as { mode?: string } | undefined)?.mode ?? 'flashcard', started_at: 1766400000, topic: null, new_topic: { slug: 'lw-k03b-x', name: 'Am Arbeitsplatz — At the workplace' }, counts: { review: 2, new: 4 },
+        cards: [
+            { ...TU_BUERO[10], forms: 'die Papiere', gender: 'n', ipa: 'paˈpiːɐ̯', example: { sentence: 'Das Papier liegt auf dem Tisch.', translations: { vi: 'Giấy nằm trên bàn.' } }, topic: { slug: 'x', name: 'Am Arbeitsplatz — At the workplace' }, box: 0, due_at: null },
+            { ...TU_BUERO[0], forms: 'die Schreibtische', gender: 'm', image_url: '/anh/bia/lt-viet-600.jpg', example: { sentence: 'Mein Schreibtisch steht am Fenster.', translations: { vi: 'Bàn làm việc của tôi kê cạnh cửa sổ.' } }, topic: { slug: 'x', name: 'Am Arbeitsplatz — At the workplace' }, box: 3, due_at: 1766000000 },
+            { ...TU_BUERO[9], forms: 'die Geschäftsführungsbesprechungen', gender: 'f', example: null, topic: { slug: 'x', name: 'Am Arbeitsplatz — At the workplace' }, box: 0, due_at: null },
+            { ...tuGia(30, 'Könnten Sie das bitte noch einmal wiederholen? Ich habe Sie leider nicht verstanden.', 'Ông bà nhắc lại được không? Tôi chưa hiểu.', { pos: 'sentence', collection: 'comm', register: 'formal' }), example: null, topic: { slug: 'y', name: 'Nachfragen' }, box: 1, due_at: 1766000000 },
+        ].map((x) => ({ ...x, options: [TU_BUERO[2], TU_BUERO[5], TU_BUERO[8]] })),
+    },
+});
+const cauSaiGia = (id: number, prompt: string, last_answer: string, answer: string, wrong_count: number, them: object = {}) => ({ id, kind: 'fill', prompt, answer, last_answer, wrong_count, last_at: 1766400000, explanation: null, set: { slug: 'x', title: 'K03 · Artikel' }, lesson: { slug: 'x', title: 'Artikel' }, ...them });
+const boGia = (id: number, name: string, count: number, due: number, moi: number, description: string | null = null) => ({ id, slug: `bo-${id}`, name, description, count, due, new: moi, updated_at: 1766400000 });
+const DEM_SO = { all: 7, starred: 5, noted: 3, suspended: 1, mistakes: 4 };
+Object.assign(API, {
+    '/api/v1/tra-tu': (url: URL) => {
+        const q = (url.searchParams.get('q') ?? '').toLowerCase();
+        const tienDo = url.searchParams.get('tien_do');
+        const ds = KHO_TRA.filter((x) => x.front.toLowerCase().includes(q) && (!tienDo || (tienDo === 'chua-hoc' ? x.box === 0 : x.box > 0)));
+        return { data: ds.map((x) => ({ ...x, match: x.word.toLowerCase() === q ? 'exact' : 'contains' })), meta: { total: ds.length, limit: 30, ...(ds.length === 0 ? { suggestions: ['Tisch', 'Fisch', 'frisch'] } : {}) } };
+    },
+    '/api/v1/tra-tu/lich-su': { data: [{ id: 4, term: 'tisch', card: { id: 1, front: 'der Tisch' }, searched_at: 1 }, { id: 3, term: 'cà phê', card: { id: 2, front: 'der Kaffee' }, searched_at: 1 }, { id: 2, term: 'zahlen', card: null, searched_at: 1 }, { id: 1, term: 'aufenthaltsgenehmigung', card: { id: 5, front: 'die Aufenthaltsgenehmigung' }, searched_at: 1 }] },
+    '/api/v1/so-tay': (url: URL) => {
+        const loc = url.searchParams.get('loc') ?? '';
+        const ds = [0, 1, 2, 3, 6].map((i, n) => ({ ...KHO_TRA[i], starred: n !== 3, bookmark: { starred: n !== 3, note: n === 0 ? 'Akkusativ: den Tisch. Đừng nhầm với die Tasche.' : n === 3 ? 'cạnh giường' : null, updated_at: 1 } }));
+        return { data: loc === 'tam-ngung' ? [{ ...ds[1], suspended: true }] : ds, meta: { page: Number(url.searchParams.get('trang') ?? 1), per_page: 20, total: 7, pages: loc ? 1 : 3, counts: DEM_SO } };
+    },
+    '/api/v1/so-tay/cau-sai': {
+        data: [
+            cauSaiGia(1, '____ Tisch ist neu.', 'Die', 'Der', 3, { explanation: 'Tisch là giống đực: der Tisch.' }), cauSaiGia(2, 'Ich habe gestern ein Buch ____. (lesen)', 'gelest', 'gelesen', 1, { lesson: null, set: { slug: 'x', title: 'K09 · Perfekt mit haben und sein' } }),
+            cauSaiGia(3, 'Er gehen heute mit seiner kleinen Schwester ins Kino.', 'Er gehst heute mit seiner kleinen Schwester ins Kino.', 'Er geht heute mit seiner kleinen Schwester ins Kino.', 2), cauSaiGia(4, 'Wie heißt du?', '', 'Ich heiße …', 1),
+        ],
+        meta: { page: 1, pages: 1, total: 4 },
+    },
+    '/api/v1/bo-cua-toi': { data: [boGia(7, 'Ở tiệm bánh', 14, 3, 5, 'Từ nghe được ở tiệm'), boGia(8, 'Từ hay nhầm giống', 26, 0, 0), boGia(9, 'Phỏng vấn xin việc ngành nhà hàng khách sạn', 40, 0, 40)], meta: { limit: 50, can_create: true, own_cards: 3 } },
+    '/api/v1/bo-cua-toi/7': {
+        data: { deck: boGia(7, 'Ở tiệm bánh', 14, 3, 5, 'Từ nghe được ở tiệm'), progress: { due: 3, new: 5, levels: [5, 2, 3, 1, 2, 1] }, cards: [{ ...KHO_TRA[0], front: 'das Brot', article: 'das', word: 'Brot', meanings: { vi: 'bánh mì' } }, { ...tuGia(90, 'die Brezel', 'bánh xoắn', { box: 1 }), own: true }, { ...tuGia(91, 'der Pfannkuchen', 'bánh rán', {}), own: true, ai: true }, KHO_TRA[4], KHO_TRA[7]] },
+        meta: { page: 1, per_page: 20, total: 14, pages: 1 },
+    },
+    '/api/v1/hoc/phien': phienGia,
+    '/api/v1/noi/12': {
+        data: {
+            id: 12, title: 'Mein Tag', level: 'A1', prompt: 'Erzählen Sie von Ihrem Tag.', note: null, points: ['Wann stehen Sie auf?', 'Was machen Sie am Vormittag?', 'Was machen Sie am Abend?'], max_seconds: 60,
+            submissions: [], latest: null, quota: { limit: 3, used: 0, reset_at: 0 }, mode: 'browser',
+        },
+    },
+    '/api/v1/lien-he': { data: [{ id: 3, subject: 'Không nghe được bài K03', category: 'bug', status: 'answered', last_reply_at: 1766300000, created_at: 1766200000 }] },
+    '/api/v1/tro-giup/faq': {
+        data: {
+            title: 'Câu hỏi thường gặp', updated_at: null,
+            items: [
+                { q: 'Tôi nên bắt đầu từ đâu?', a: 'Mở Lộ trình, chọn trình độ rồi bấm nút Học bài ở Hôm nay.' },
+                { q: 'Gói Free có những gì?', a: 'Các chương đã mở và 20 thẻ mới mỗi ngày.' },
+                { q: 'Làm sao để học khi không có mạng?', a: 'Mở một chương rồi bấm tải về máy.' },
+            ],
+        },
+    },
+    '/api/v1/bai-tap/viet-cau': { data: TU_BUERO.slice(0, 5) },
+    '/api/v1/ai/tro-chuyen': { data: [{ id: '01JA', scenario: 'restaurant', level: 'A1', title: 'Im Restaurant', message_count: 8, last_message_at: 1766300000, created_at: 1766200000 }] },
+    '/api/v1/ai/bai-hoc': { data: [] },
+    '/api/v1/dong-tu/luyen': {
+        data: ['gehen', 'fahren', 'essen', 'sehen'].map((verb, i) => ({
+            sig: `v${i}`, kind: 'fill', prompt: `er/sie/es ____ (${verb}, Präsens)`, answers: [['geht'], ['fährt'], ['isst'], ['sieht']][i], explanation: '', meanings: { vi: ['đi', 'đi (xe)', 'ăn', 'nhìn'][i], en: ['to go', 'to drive', 'to eat', 'to see'][i] }, verb, audio: null,
+        })),
+    },
+    '/api/v1/tien-do/chang/1': { data: { level: 1, total: 20, due: 4, cards: [...TU_BUERO] } },
+    '/api/v1/bai-tap/cau/1/da-hieu': (_u: URL, b: unknown) => ({ data: b }),
+});
+
 // Cài đặt (đợt 27h): nhắc học, máy đang đăng nhập; lưu cài đặt thì trả lại đúng thứ vừa gửi
 Object.assign(API, {
     '/api/v1/nhac-hoc': { data: { time: '20:00', email: true, devices: 0, push_key: 'BAk', timezone: 'Asia/Ho_Chi_Minh' } },
@@ -359,6 +434,13 @@ export const BIEN_THE: Record<string, () => Record<string, Muc>> = {
             '/api/v1/tra-chu': { data: [{ id: 2, collection: 'vocab', pos: 'noun', image: null, audio: null, starred: false, ...brot }], meta: { kind: 'ok', lemma: null, note: null } },
         };
     },
+    // Bước Bài tập của trình học có bộ câu hỏi (dữ liệu của lay_that.py không có bộ)
+    'co-bo': () => {
+        const p = API['/api/v1/khoa-hoc/K05/S02'] as { data: { blocks: Obj[] } };
+        return { '/api/v1/khoa-hoc/K05/S02': { ...p, data: { ...p.data, blocks: p.data.blocks.map((k) => (k.kind === 'exercises' ? { ...k, set: { slug: 'x', title: 'K05B · Übungen', items: 4 } } : k)) } } };
+    },
+    // Bộ thẻ chưa có bộ nào; sổ tay trống
+    'trong': () => ({ '/api/v1/bo-cua-toi': { data: [], meta: { limit: 50, can_create: true, own_cards: 0 } }, '/api/v1/tra-tu/lich-su': { data: [] }, '/api/v1/so-tay': { data: [], meta: { page: 1, per_page: 20, total: 0, pages: 1, counts: { all: 0, starred: 0, noted: 0, suspended: 0, mistakes: 0 } } } }),
     // Cài đặt: AI dùng được, gói Premium thật; khách xem thử; lưu lên máy chủ hỏng
     'cd-ai': () => thay('/api/v1/toi', { ai: { state: 'ready', consent_version: '2026-11', limit: 50, used: 3, reset_at: 1764262800 }, google: true, plan: { ...toiBeta().plan, name: 'Premium', open_access: false } }),
     'cd-khach': () => thay('/api/v1/toi', { guest: true }),
@@ -383,5 +465,19 @@ export const BIEN_THE: Record<string, () => Record<string, Muc>> = {
     'chua-hoc': () => ({ ...thay('/api/v1/toi', { streak_today: false }), ...thay('/api/v1/hom-nay', { reviewed_today: 0, days: ((API['/api/v1/hom-nay'] as { data: { days: { kind: string }[] } }).data.days).map((x) => (x.kind === 'today' ? { ...x, count: 0 } : x)) }) }),
     'chuoi-0': () => ({ ...thay('/api/v1/toi', { streak: 0, streak_today: false }), ...thay('/api/v1/hom-nay', { streak: 0, streak_longest: 0, freezes: 0, reviewed_today: 0, due: 0, days: ((API['/api/v1/hom-nay'] as { data: { days: { kind: string }[] } }).data.days).map((x) => ({ ...x, count: 0 })), course: { next: null, level: null } }) }),
     'het-the': () => thay('/api/v1/hom-nay', { due: 0, new_available: 0, reviewed_today: 22, course: { next: null, level: 6 } }),
+    // Ảnh hôm nay nhiều từ, vật sát mép và nằm gần nhau
+    'anh-6-tu': () => ({
+        '/api/v1/anh-hom-nay': {
+            data: anhMau({
+                src: { '480': '/anh/bia/k04-600.jpg', '960': '/anh/bia/k04-1200.jpg', '1920': '/anh/bia/k04-1200.jpg' }, width: 1200, height: 800,
+                words: [
+                    ...anhMau().words,
+                    { front: 'die Zimtschnecke', meaning: 'bánh cuộn quế', x: 46, y: 62, main: false, card: null },
+                    { front: 'der Frühstückstisch', meaning: 'bàn ăn sáng', x: 97, y: 96, main: false, card: null },
+                    { front: 'das Fenster', meaning: 'cửa sổ', x: 2, y: 5, main: false, card: null },
+                ],
+            }),
+        },
+    }),
     'khong-anh': () => ({ '/api/v1/anh-hom-nay': { data: null }, ...thay('/api/v1/hom-nay', { course: { next: { chapter: 'K23', section: 'S01', title_de: 'Digitalisierung und Datenschutz im Alltag', title_en: null, level: 3, no: 1, lessons: Array(11).fill(false) }, level: 3 } }) }),
 };

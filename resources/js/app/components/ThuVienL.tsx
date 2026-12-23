@@ -50,8 +50,8 @@ export function DongThuVien({
                 </span>
                 {phu && <span className="sr-only">{`, ${phu}`}</span>}
                 {thanh !== undefined && (
-                    <span aria-hidden="true" data-thanh className="mt-1.5 block h-1 overflow-hidden rounded-sm bg-sunken">
-                        <span className="block h-full bg-tim" style={{ width: `${Math.max(0, Math.min(100, Math.round(thanh)))}%` }} />
+                    <span aria-hidden="true" data-thanh className="mt-1.5 block h-1 overflow-hidden rounded-sm bg-line">
+                        <span className="block h-full bg-nhan-strong" style={{ width: `${Math.max(0, Math.min(100, Math.round(thanh)))}%` }} />
                     </span>
                 )}
             </span>

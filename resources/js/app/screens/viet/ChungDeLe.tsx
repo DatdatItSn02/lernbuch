@@ -8,7 +8,7 @@ import { so, t } from "../../i18n";
 
 export const LE = "px-5 md:px-8";
 export const NUT_CHINH =
-    "inline-flex min-h-11 items-center justify-center rounded-md bg-tim px-5 font-semibold text-on-tim transition-colors duration-200 hover:bg-tim-strong disabled:opacity-60";
+    "inline-flex min-h-11 items-center justify-center rounded-md bg-nhan px-5 font-bold text-on-nhan transition-colors duration-200 hover:bg-nhan-strong disabled:opacity-60";
 export const NUT_VIEN =
     "inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong px-4 font-semibold transition-colors duration-200 hover:bg-sunken disabled:opacity-60";
 

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 
 /** Lớp của một ô lọc vuông bo (đợt 27g). */
 export const LOP_O_LOC = (on: boolean) =>
@@ -6,9 +6,25 @@ export const LOP_O_LOC = (on: boolean) =>
         on ? 'border-ink bg-tim-tint text-ink' : 'border-line bg-sheet text-ink-2 hover:border-line-strong hover:text-ink'
     }`;
 
-/** Hàng ô lọc một dòng, không đủ chỗ thì vuốt ngang; không bao giờ xuống hàng thứ hai (đợt 27g). */
+/**
+ * Hàng ô lọc một dòng, không đủ chỗ thì vuốt ngang; không bao giờ xuống hàng thứ hai (đợt 27g). Ô đang chọn nằm ngoài mép (mở thẳng một
+ * mục ở cuối hàng) thì hàng tự cuộn cho thấy ô đó.
+ */
 export function DayLoc({ children, className = '' }: { children: ReactNode; className?: string }) {
-    return <div className={`flex items-center gap-1.5 overflow-x-auto overflow-y-hidden overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${className}`}>{children}</div>;
+    const khung = useRef<HTMLDivElement>(null);
+    const daThay = useRef<Element | null>(null);
+    useEffect(() => {
+        const el = khung.current;
+        const chon = el?.querySelector('[aria-current="page"], :checked') ?? null;
+        // Chỉ cuộn khi ô được chọn vừa đổi, để không giật lại chỗ người dùng đang vuốt
+        if (!el || !chon || chon === daThay.current) return;
+        daThay.current = chon;
+        const o = (chon.closest('a, label') ?? chon).getBoundingClientRect();
+        const k = el.getBoundingClientRect();
+        if (o.right > k.right) el.scrollLeft += o.right - k.right + 20;
+        else if (o.left < k.left) el.scrollLeft -= k.left - o.left + 20;
+    });
+    return <div ref={khung} className={`flex items-center gap-1.5 overflow-x-auto overflow-y-hidden overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${className}`}>{children}</div>;
 }
 
 /** Một nhóm chọn một trong hàng ô lọc (radio thường: chuột, chạm, phím mũi tên). */

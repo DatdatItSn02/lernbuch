@@ -4,6 +4,7 @@ import { ConLuotAi, DoanAi, DsLoi, MucAiKq, NUT_AI, NUT_PHU_AI, TrangThaiHoi, us
 import { OHoiAi } from '../../components/ai/OHoiAi';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
+import { DauThuVien } from '../../components/thuVien/DauThuVien';
 import { t } from '../../i18n';
 import { coTabAi, GIOI_HAN, vietCau, type KetQuaCau } from '../../lib/ai';
 import { laGiaoDienL } from '../../lib/giaoDien';
@@ -31,9 +32,8 @@ export function VietCau() {
     if (!coTabAi(toi?.ai)) return <KhongThay back={{ to: '/bai-tap', label: t(laGiaoDienL() ? 'khung.luyenTap' : 'khung.baiTap') }} />;
     return (
         <Sheet className="mx-auto max-w-[720px] px-5 py-6 md:px-8">
-            <h1 className="text-headline font-bold">{t('ai.vietCau.tieuDe')}</h1>
-            <p className="mt-1 text-ink-2">{t('ai.vietCau.moTa')}</p>
-            <div className="mt-5">
+            <DauThuVien ten={t('ai.vietCau.tieuDe')} />
+            <div className="mt-3">
                 <CongAi>
                     <Luot />
                 </CongAi>
@@ -109,6 +109,8 @@ function MotTu({ the, tienDo, cuoi, onTiep }: { the: TheTomTat; tienDo: string; 
                     onDoi={setChu}
                     de
                     rows={2}
+                    // Có kết quả rồi thì nút chính là Từ tiếp theo ở dưới
+                    phu={!!d}
                     nut={t('ai.vietCau.nut')}
                     dangGui={dangHoi}
                     onGui={(c) => void hoi(() => vietCau(the.id, c))}
@@ -137,7 +139,7 @@ function MotTu({ the, tienDo, cuoi, onTiep }: { the: TheTomTat; tienDo: string; 
                 </div>
             )}
             <div className="mt-5 flex flex-wrap gap-2">
-                <button type="button" onClick={() => onTiep(d?.verdict ?? null)} className={NUT_PHU_AI}>
+                <button type="button" onClick={() => onTiep(d?.verdict ?? null)} className={d ? NUT_AI : NUT_PHU_AI}>
                     {cuoi ? t('ai.vietCau.xemKetQua') : t('ai.vietCau.tiep')}
                 </button>
             </div>

@@ -153,7 +153,8 @@ describe('Học: phiên flashcard từ máy chủ', () => {
         for (let i = 0; i < 3; i++) cham('3');
         expect(word()).toBe('die Zahl');
         // Lần gặp lại: mức sau khi Quên (Đang học)
-        expect(screen.getByText('Rừng thông · Đang học')).toBeTruthy();
+        expect(screen.getByText('Đang học')).toBeTruthy();
+        expect(screen.getByText('Ôn lại')).toBeTruthy();
     });
 
     it('P nghe từ, S nghe chậm, E nghe câu ví dụ (cả trước khi lật); thẻ không có câu ví dụ thì E không đọc', async () => {
@@ -187,7 +188,7 @@ describe('Học: phiên flashcard từ máy chủ', () => {
         expect(counter()).toBe('2/4');
     });
 
-    it('xong phiên: gửi hết lượt chấm, hỏi máy chủ còn gì, mời Học tiếp', async () => {
+    it('xong phiên: gửi hết lượt chấm, hỏi máy chủ còn gì, mời Học thêm', async () => {
         const goi = moPhien('/hoc', PHIEN(), { review: 1, new: 12 });
         await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
         for (let i = 0; i < 4; i++) cham('3');
@@ -205,7 +206,7 @@ describe('Học: phiên flashcard từ máy chủ', () => {
 
         await waitFor(() => expect(guiLuot(goi).map((l) => l.card_id)).toEqual([10, 8, 2, 9]));
         // Hỏi phiên tới sau khi máy chủ đã nhận hết; số từ mới không quá số mỗi lượt (10)
-        const next = await screen.findByRole('link', { name: /Học tiếp/ });
+        const next = await screen.findByRole('link', { name: /^Học thêm/ });
         expect(next.textContent).toContain('1 ôn · 10 mới');
         expect(next.getAttribute('href')).toBe('/hoc');
         expect(goi.find((g) => g.url.startsWith('/api/v1/hoc/con-lai'))?.url).toBe('/api/v1/hoc/con-lai');
@@ -217,7 +218,7 @@ describe('Học: phiên flashcard từ máy chủ', () => {
         await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
         for (let i = 0; i < 4; i++) cham('4');
         expect(await screen.findByText('Đã học hết thẻ đến hạn và từ mới ở đây.')).toBeTruthy();
-        expect(screen.queryByRole('link', { name: /Học tiếp|Ôn tiếp/ })).toBeNull();
+        expect(screen.queryByRole('link', { name: /Học thêm|Ôn tiếp/ })).toBeNull();
         expect(screen.getByRole('link', { name: 'Về chủ đề' }).getAttribute('href')).toBe('/chu-de/so-dem-tu-vung');
         expect(goi.find((g) => g.url.startsWith('/api/v1/hoc/con-lai'))?.url).toBe('/api/v1/hoc/con-lai?chu_de=so-dem-tu-vung');
     });
@@ -523,7 +524,7 @@ describe('Xong phiên (đợt 12)', () => {
         moPhien('/hoc', PHIEN(), { review: 0, new: 3 }, { 'GET /api/v1/hom-nay': () => ({ status: 500, json: null }) });
         await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
         for (let i = 0; i < 4; i++) cham('3');
-        await screen.findByRole('link', { name: /Học tiếp/ });
+        await screen.findByRole('link', { name: /^Học thêm/ });
         expect(document.querySelector('[data-mung] img')?.getAttribute('src')).toBe('/anh/bia/xong-600.jpg');
         expect(document.querySelector('[data-tien-do-xong]')).toBeNull();
         expect(document.querySelector('[data-tuan-hoc]')).toBeNull();
