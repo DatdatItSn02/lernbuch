@@ -37,7 +37,7 @@ Phiên Giao diện L sẽ sửa các file sau ở đợt 2 trở đi; trước l
 
 ## Yêu cầu
 
-- 23/12, phiên Giao diện L **đang giữ** (đợt 22, đề B1): `app/Support/De/DeThi.php`, `tests/Feature/NhapDeThiTest.php`, `database/data/de-thi/goethe-b1-*`, `tools/de-thi/**`.
+- 23/12, phiên Giao diện L: đợt 22 (đề B1) lên `main` 23/12, bản `aa4c77e`, **đã nhả file**; đã sửa: `app/Support/De/DeThi.php`, `tests/Feature/NhapDeThiTest.php`, `database/data/de-thi/goethe-b1-*`, `tools/de-thi/**`.
 
 - 23/12, phiên Giao diện L: đợt 21 đề thi thử lên `main` 23/12 (bản `dcae9f4`), **đã nhả file**; đã sửa: `app/Support/De/*`, `DeLuyenController.php`, `components/DaiDeLuyen.tsx`, `components/de/*`, `screens/de/*`, `screens/viet/BaiViet.tsx`, `screens/viet/ChungDeLe.tsx`, `screens/noi/BaiNoi.tsx`, `screens/noi/NoiDai.tsx`; tài khoản thử số 48; một dòng ở `web-checks.sh`.
 

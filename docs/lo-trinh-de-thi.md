@@ -19,7 +19,7 @@ Fable viết 22/12 (23:10). Người làm: Opus. Nhánh `work/giao-dien-l`. File
 | --- | --- | --- | --- |
 | 20 | A1 và A2 Goethe-Format, mỗi cấp 5 đề; lệnh `app:nhap-de-thi`; làm đề không lộ đáp án từng câu | `docs/viec-de-thi-a1.md` | xong, trên web thật |
 | 21 | Màn làm đề: (a) tự chấm phần Viết tự do và Nói; (b) đi liền các phần, đồng hồ ở mọi màn; (c) danh sách đề theo nhóm, ngưỡng theo nhóm kỹ năng | `docs/viec-de-thi-dot-21.md` | lên `main` và web thật 23/12 (bản `dcae9f4`), đã nhập lại 5 đề A2 |
-| 22 | B1 Goethe-Format: 5 bộ × 4 mô-đun (20 đề luyện) | `docs/viec-de-thi-dot-22.md` | chờ, làm sau 21 |
+| 22 | B1 Goethe-Format: 5 bộ × 4 mô-đun (20 đề luyện) | `docs/viec-de-thi-dot-22.md` | lên `main` và web thật 23/12 (bản `aa4c77e`), 20 đề đã xuất bản |
 | 23 | B2 Goethe-Format: 5 bộ × 4 mô-đun | viết theo mẫu đợt 22 và mục 3 | chưa viết |
 | 24 | C1 Goethe-Format: 3 bộ × 4 mô-đun | như trên | chưa viết |
 | 25 | telc: A2 (Start Deutsch 2), B1, B2, mỗi cấp 3 đề | như trên; B1, B2 có phần Sprachbausteine | chưa viết |

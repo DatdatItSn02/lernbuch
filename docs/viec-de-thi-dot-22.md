@@ -1,5 +1,7 @@
 # Đề thi thử, đợt 22: B1 Goethe-Format, 5 bộ × 4 mô-đun
 
+**Kết quả (Opus, 23/12): xong, lên web thật (bản `aa4c77e`).** 20 đề luyện, 75 phần, 300 câu; nhập lại 0 mới 0 sửa; không cảnh báo thiếu bảng tiêu chí; so trùng cụm 6 từ với ba file PDF B1 đọc được chữ: không trùng (hai cuốn sách nghe lớn chưa so). Bản duyệt gửi người dùng 23/12, chờ người giỏi tiếng Đức đọc.
+
 Fable viết 22/12 (23:30). Người làm: Opus. Nhánh `work/giao-dien-l`. Làm **sau đợt 21** (không có tự chấm thì mô-đun Schreiben, Sprechen chỉ dùng được với tài khoản có AI).
 
 ## 1. Kết quả cần có
