@@ -22,10 +22,13 @@ function ghiLoi(page: Page) {
     return errors;
 }
 
-/** Chữ của phần khung: điều hướng, tiêu đề h1–h2, tên nút; bỏ phần nội dung có lang="vi" hoặc lang="de". */
+/**
+ * Chữ của phần khung: điều hướng, tiêu đề h1–h2, tên nút; bỏ phần nội dung có lang="vi" hoặc lang="de" và nhãn từ trên ảnh hôm nay
+ * (ảnh của ngày bốc ngẫu nhiên trong hai ảnh mẫu, ảnh thứ hai cố ý chỉ có nghĩa tiếng Việt).
+ */
 const chuKhung = (page: Page) =>
     page.evaluate(() => {
-        const ngoaiNoiDung = (e: Element) => !e.closest('[lang="vi"], [lang="de"]');
+        const ngoaiNoiDung = (e: Element) => !e.closest('[lang="vi"], [lang="de"], [data-anh-ngay]');
         const ds = [...document.querySelectorAll('nav a, nav button, h1, h2, button')].filter(ngoaiNoiDung);
         return ds.map((e) => (e.getAttribute('aria-label') ?? e.textContent ?? '').trim()).filter(Boolean);
     });

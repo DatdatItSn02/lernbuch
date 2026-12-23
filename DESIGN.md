@@ -259,6 +259,9 @@ Kèm theo, từ các góp ý trước của người dùng: không hình tròn; 
 
 - Đợt 27 (`docs/viec-giao-dien-l-dot-27.md`, bản mẫu `design/mau/dot-27/`): lửa chuỗi và số nằm trên thanh trên cạnh ô Tài khoản; ảnh hôm nay phủ hết bề ngang; Chủ đề mỗi lúc hiện một chương (điện thoại vuốt dải ảnh bìa 16:9, máy tính có danh sách chương bên trái), chữ không nằm trên ảnh (thay cho lưới ô ảnh có lớp phủ tối của đợt 11); danh sách từ là các ô bấm được cả ô, có năm vạch mức thuộc, giữ quyết định đợt 14 (ảnh 48px cuối ô, không có ô thay thế); Cài đặt chia sáu nhóm; bài ngữ pháp tô màu theo cấu trúc Markdown.
 
+- Nghĩa của màu, chốt thêm ở đợt 27i: đúng là `success-ink` trên `gp-meo-nen`, sai là `danger-ink` trên `danger-tint`, gần đúng là `gp-chu-y` trên `gp-chu-y-nen`, giống nhau ở mọi chế độ luyện và bài tập, luôn kèm dấu tích hoặc dấu nhân. Bốn nút chấm thẻ: Quên đỏ, Khó cam, Tốt xanh lá nền đặc (nút hay bấm nhất), Dễ xanh dương. Thanh tiến độ luôn là `nhan-strong` trên `line`. Ghi chú riêng của người học nằm trên nền `gp-nho-nen`.
+- Nút chính đổi theo việc kế tiếp: ở Chép chính tả, chưa gõ gì thì nút màu mơ là Nghe, gõ rồi thì là Kiểm tra. Nút AI trong một màn đã có nút chính khác thì nền mực.
+
 ### Trình độ và cảm giác khi chạm (người dùng 23/12/2026, lần 2)
 
 - **Không có dãy A1 … C2 hiện sẵn.** Màn nào chia theo trình độ thì mặc định mở trình độ người dùng đang học theo lộ trình; đổi bằng một nút nhỏ ghi tên cấp (`nut-cap`) mở phiếu trình độ. Lựa chọn chỉ cho lần xem đó, không lưu.

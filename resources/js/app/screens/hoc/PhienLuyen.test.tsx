@@ -299,6 +299,9 @@ describe('Đặt câu', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Xem đáp án' }));
         expect(bao()).toContain('Đáp án');
         expect(within(screen.getByRole('group', { name: 'Câu của bạn' })).getAllByRole('button').map((b) => b.textContent)).toEqual(['Ich', 'möchte', 'zwei', 'Brötchen,', 'bitte.']);
+        // Câu vừa hiện là câu đúng: ô và dòng báo không tô đỏ
+        expect(screen.getByRole('group', { name: 'Câu của bạn' }).className).not.toContain('danger');
+        expect(document.querySelector('main [role="status"]')?.className).toContain('gp-nho');
         await waitFor(() => expect(cham(goi)).toEqual([[1, 0, 'sentence']]));
     });
 

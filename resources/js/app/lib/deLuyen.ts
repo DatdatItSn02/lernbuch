@@ -5,8 +5,6 @@ import { quenDaTai } from './useApi';
 
 export type KyNang = 'read' | 'listen' | 'write' | 'speak';
 
-export const CAC_KY_NANG: KyNang[] = ['read', 'listen', 'write', 'speak'];
-
 export type DeTomTat = {
     /** G4 tuần 2: thuộc gói Premium (chỉ có khi khoá). */
     locked?: true;

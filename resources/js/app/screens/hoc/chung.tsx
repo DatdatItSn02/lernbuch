@@ -1,5 +1,5 @@
 // Phần dùng chung của mọi chế độ học: thanh trên cùng, gửi lượt khi xong phiên, bảng tổng kết, phiên rỗng.
-import { ArrowRight, Check, CloudOff, X } from 'lucide-react';
+import { ArrowRight, Check, CloudOff, Eye, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode, type Ref, type RefObject } from 'react';
 import { Link } from 'react-router';
 import { TuDuc } from '../../components/Article';
@@ -401,10 +401,10 @@ export function phimNghe(e: KeyboardEvent, chu: string, url: string | null = nul
 }
 
 
-/** Khối báo đúng sai (vùng thông báo cho trình đọc màn hình): đúng nền xanh, gần đúng nền vàng, sai nền đỏ. */
+/** Khối báo đúng sai (vùng thông báo cho trình đọc màn hình): đúng nền xanh lá, gần đúng nền cam, sai nền đỏ; null (chỉ xem đáp án) nền xanh dương. */
 export function BaoKetQua({ diem, chu, phu }: { diem: 0 | 1 | 2 | null; chu: string; phu?: ReactNode }) {
-    const mau = diem === 2 ? 'bg-gp-meo-nen text-success-ink' : diem === 1 ? 'bg-gp-chu-y-nen text-gp-chu-y' : 'bg-danger-tint text-danger-ink';
-    const Icon = diem === 0 || diem === null ? X : Check;
+    const mau = diem === 2 ? 'bg-gp-meo-nen text-success-ink' : diem === 1 ? 'bg-gp-chu-y-nen text-gp-chu-y' : diem === 0 ? 'bg-danger-tint text-danger-ink' : 'bg-gp-nho-nen text-gp-nho';
+    const Icon = diem === null ? Eye : diem === 0 ? X : Check;
     return (
         <p role="status" className={`mt-4 flex flex-wrap items-center gap-x-2 rounded-md px-3.5 py-2.5 font-bold ${mau}`}>
             <Icon size={22} strokeWidth={2.75} aria-hidden="true" />

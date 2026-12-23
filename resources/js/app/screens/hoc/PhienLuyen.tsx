@@ -576,7 +576,7 @@ function CauDatCau({ muc, langs, onCham, onTiep }: CauProps<Extract<MucMot, { ki
                 <AudioButton text={cau} label={t('luyen.ngheCau')} shortcut="P" iconOnly />
                 <AudioButton text={cau} slow shortcut="S" iconOnly />
             </div>
-            <div role="group" aria-label={t('luyen.cauCuaBan')} className={`mt-5 flex min-h-16 flex-wrap gap-2 rounded-md border-[1.5px] p-2 ${kq === null ? 'border-dashed border-line-strong' : MAU_O_XONG[kq]}`}>
+            <div role="group" aria-label={t('luyen.cauCuaBan')} className={`mt-5 flex min-h-16 flex-wrap gap-2 rounded-md border-[1.5px] p-2 ${kq === null ? 'border-dashed border-line-strong' : MAU_O_XONG[boCuoc ? 2 : kq]}`}>
                 {da.map((i, k) => (
                     <button
                         key={`${i}-${k}`}
@@ -619,7 +619,8 @@ function CauDatCau({ muc, langs, onCham, onTiep }: CauProps<Extract<MucMot, { ki
             )}
             {kq !== null && (
                 <>
-                    <BaoKetQua diem={kq} chu={kq === 2 ? t('luyen.dung') : kq === 1 ? t('luyen.dungSauKhiSua') : boCuoc ? t('luyen.dapAn') : t('luyen.chuaDung')} />
+                    {/* Xem đáp án: câu đang hiện là câu đúng nên không tô đỏ */}
+                    <BaoKetQua diem={boCuoc ? null : kq} chu={kq === 2 ? t('luyen.dung') : kq === 1 ? t('luyen.dungSauKhiSua') : boCuoc ? t('luyen.dapAn') : t('luyen.chuaDung')} />
                     <DapAnThe the={the} langs={langs} />
                 </>
             )}
