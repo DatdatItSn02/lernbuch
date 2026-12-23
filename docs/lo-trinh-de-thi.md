@@ -23,7 +23,8 @@ Fable viết 22/12 (23:10). Người làm: Opus. Nhánh `work/giao-dien-l`. File
 | 23 | B2 Goethe-Format: 5 bộ × 4 mô-đun | viết theo mẫu đợt 22 và mục 3 | chưa viết |
 | 24 | C1 Goethe-Format: 3 bộ × 4 mô-đun | như trên | chưa viết |
 | 25 | telc: A2 (Start Deutsch 2), B1, B2, mỗi cấp 3 đề | như trên; B1, B2 có phần Sprachbausteine | chưa viết |
-| 26 | Tuỳ chọn "như thi thật": giới hạn số lần nghe; file âm thanh thay giọng máy | cần người dùng quyết (giọng đọc đang hoãn, `docs/viec-nghe-thu-giong.md`) | chưa viết |
+| 26 | **Chế độ thi** (người dùng 23/12: vào đề không làm được gì; muốn làm đề như thi thật): trình thi riêng, khách cũng làm được (chấm không lưu), đồng hồ từng phần thi, bài nghe tự phát đúng số lần, không trợ giúp, tự chấm Viết và Nói sau khi nộp, kết quả và xem lại | `docs/viec-de-thi-dot-26.md`, bản mẫu `design/mau/thi/` | **bản mẫu chờ người dùng duyệt (24/12)** |
+| 27 | File âm thanh thay giọng máy cho phần Nghe; AI chấm Viết, Nói trong đề; lưu từng lựa chọn để xem lại từ máy khác | cần người dùng quyết (giọng đọc đang hoãn, `docs/viec-nghe-thu-giong.md`) | chưa viết |
 
 ## 3. Khung từng kỳ thi
 
@@ -79,4 +80,4 @@ A1, A2: nội dung viết gọn không commit (file JSON là bản gốc). Từ 
 1. Nhờ người giỏi tiếng Đức đọc ba bản duyệt đã gửi 22/12 (A1 đề 1; A1 đề 2 đến 5; A2 đề 1 đến 5). Câu sai thì báo, sửa file rồi nhập lại (cập nhật tại chỗ, kết quả người học giữ nguyên).
 2. Làm thử một đề trên điện thoại: giọng máy ở phần Nghe có rõ không.
 3. Quyết định việc 18 (`docs/viec-cua-nguoi-dung.md`): AI vẫn chỉ cho danh sách thử hay mở rộng. Sau đợt 21a thì không có AI vẫn làm trọn đề được.
-4. Quyết định đợt 26 khi cần: phần Nghe có giới hạn số lần nghe như thi thật không; có làm file âm thanh thay giọng máy không.
+4. Duyệt bản mẫu chế độ thi của đợt 26 (trang bấm thử gửi 24/12). Đợt 27 khi cần: có làm file âm thanh thay giọng máy không; có cho AI chấm Viết, Nói trong đề không.
