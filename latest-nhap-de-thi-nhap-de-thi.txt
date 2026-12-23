@@ -1,5 +1,5 @@
 workflow: nhap-de-thi  job: nhap-de-thi  status: success
-commit: aa4c77e8c735125356bbdb683d9b56da815a335c  ref: main  run: 51237203721
+commit: aa4c77e8c735125356bbdb683d9b56da815a335c  ref: main  run: 51237320485
 
 
 ----- cuối log -----
@@ -7,12 +7,12 @@ commit: aa4c77e8c735125356bbdb683d9b56da815a335c  ref: main  run: 51237203721
 Đề: goethe-a1-01.json, goethe-a1-02.json, goethe-a1-03.json, goethe-a1-04.json, goethe-a1-05.json, goethe-a2-01.json, goethe-a2-02.json, goethe-a2-03.json, goethe-a2-04.json, goethe-a2-05.json, goethe-b1-01-h.json, goethe-b1-01-l.json, goethe-b1-01-p.json, goethe-b1-01-s.json, goethe-b1-02-h.json, goethe-b1-02-l.json, goethe-b1-02-p.json, goethe-b1-02-s.json, goethe-b1-03-h.json, goethe-b1-03-l.json, goethe-b1-03-p.json, goethe-b1-03-s.json, goethe-b1-04-h.json, goethe-b1-04-l.json, goethe-b1-04-p.json, goethe-b1-04-s.json, goethe-b1-05-h.json, goethe-b1-05-l.json, goethe-b1-05-p.json, goethe-b1-05-s.json
 Đọc được: de 30 · phan 195 · cau 650
 Đã ghi và xuất bản:
-  bai_nghe: mới 20, sửa 0, giữ nguyên 35
-  cau_nghe: mới 244, sửa 0, giữ nguyên 538
-  cau_hoi_nghe: mới 150, sửa 0, giữ nguyên 175
-  bai_doc: mới 25, sửa 0, giữ nguyên 35
-  cau_hoi_doc: mới 150, sửa 0, giữ nguyên 175
-  de_viet: mới 15, sửa 0, giữ nguyên 20
-  de_noi: mới 15, sửa 0, giữ nguyên 30
-  de_luyen: mới 20, sửa 0, giữ nguyên 10
-  phan_de_luyen: mới 75, sửa 0, giữ nguyên 120
+  bai_nghe: mới 0, sửa 0, giữ nguyên 55
+  cau_nghe: mới 0, sửa 0, giữ nguyên 782
+  cau_hoi_nghe: mới 0, sửa 0, giữ nguyên 325
+  bai_doc: mới 0, sửa 0, giữ nguyên 60
+  cau_hoi_doc: mới 0, sửa 0, giữ nguyên 325
+  de_viet: mới 0, sửa 0, giữ nguyên 35
+  de_noi: mới 0, sửa 0, giữ nguyên 45
+  de_luyen: mới 0, sửa 0, giữ nguyên 30
+  phan_de_luyen: mới 0, sửa 0, giữ nguyên 195
