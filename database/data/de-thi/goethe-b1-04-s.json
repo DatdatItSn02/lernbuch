@@ -1,0 +1,140 @@
+{
+ "ma": "goethe-b1-04-s",
+ "ten": "Goethe-Format B1 · Übungstest 4 · Schreiben",
+ "cap": 3,
+ "phut": 60,
+ "chung_chi": "Format Goethe-Zertifikat B1 · Schreiben",
+ "gioi_thieu": "Übungstest von Lernbuch mit eigenen Texten im Format der Prüfung Goethe-Zertifikat B1, Modul Schreiben. Das ist keine offizielle Prüfung.",
+ "thang": {
+  "raw_max": 100,
+  "scaled_max": 100,
+  "factor": 1,
+  "pass_points": 60
+ },
+ "phan": [
+  {
+   "ma": "s1",
+   "ky_nang": "write",
+   "ten": "Schreiben, Aufgabe 1: Eine E-Mail",
+   "diem": 40,
+   "kieu": "free",
+   "bang": "G-B1-P1",
+   "so_tu": 80,
+   "de": "Sie sind gerade aus dem Urlaub zurückgekommen. Dort ist etwas passiert, womit Sie nicht gerechnet haben. Schreiben Sie einem Freund davon.\n\nSchreiben Sie ungefähr 80 Wörter und gehen Sie auf alle drei Punkte ein. Denken Sie an Anrede und Gruß.",
+   "y": [
+    "Beschreiben Sie: Wo waren Sie, und wie war es dort?",
+    "Erzählen Sie: Was ist passiert, und wie haben Sie reagiert?",
+    "Schlagen Sie ein Treffen vor, bei dem Sie Fotos zeigen."
+   ],
+   "tieu_chi": [
+    {
+     "code": "task",
+     "name": "Erfüllung",
+     "max": 10,
+     "desc": "Alle Punkte sind bearbeitet, Textsorte und Register passen."
+    },
+    {
+     "code": "coherence",
+     "name": "Kohärenz",
+     "max": 10,
+     "desc": "Der Text ist logisch aufgebaut, die Sätze sind verbunden."
+    },
+    {
+     "code": "vocab",
+     "name": "Wortschatz",
+     "max": 10,
+     "desc": "Die Wörter passen zum Thema und zum Niveau B1."
+    },
+    {
+     "code": "grammar",
+     "name": "Strukturen",
+     "max": 10,
+     "desc": "Die Sätze sind verständlich, Fehler stören das Verstehen kaum."
+    }
+   ],
+   "mau": "Lieber Florian,\n\nseit gestern bin ich wieder zu Hause. Ich war eine Woche in Danzig, und die Stadt hat mir sehr gut gefallen. Das Wetter war warm, und ich war fast jeden Tag am Meer.\n\nAm dritten Tag ist aber etwas Verrücktes passiert: Ich habe mein Portemonnaie im Café vergessen! Zuerst war ich in Panik. Dann bin ich schnell zurückgelaufen, und der Kellner hatte es schon für mich aufgehoben.\n\nHast du am Sonntagnachmittag Zeit? Dann zeige ich dir meine Fotos, und wir trinken zusammen Tee.\n\nBis bald\nMinh"
+  },
+  {
+   "ma": "s2",
+   "ky_nang": "write",
+   "ten": "Schreiben, Aufgabe 2: Meinung im Forum",
+   "diem": 40,
+   "kieu": "free",
+   "bang": "G-B1-P2",
+   "so_tu": 80,
+   "de": "In einem Reiseforum lautet das Thema „Allein reisen oder in der Gruppe?“. Tamara hat geschrieben: „Allein verreisen ist langweilig und gefährlich. Man isst allein, man hat niemanden zum Reden, und wenn etwas passiert, hilft keiner. In einer Gruppe ist alles organisiert, und man muss sich um nichts kümmern. Das ist für mich echter Urlaub.“\n\nSchreiben Sie Ihre Meinung dazu, ungefähr 80 Wörter.",
+   "y": [
+    "Ihre Meinung",
+    "Begründung oder Beispiel"
+   ],
+   "tieu_chi": [
+    {
+     "code": "task",
+     "name": "Erfüllung",
+     "max": 10,
+     "desc": "Alle Punkte sind bearbeitet, Textsorte und Register passen."
+    },
+    {
+     "code": "coherence",
+     "name": "Kohärenz",
+     "max": 10,
+     "desc": "Der Text ist logisch aufgebaut, die Sätze sind verbunden."
+    },
+    {
+     "code": "vocab",
+     "name": "Wortschatz",
+     "max": 10,
+     "desc": "Die Wörter passen zum Thema und zum Niveau B1."
+    },
+    {
+     "code": "grammar",
+     "name": "Strukturen",
+     "max": 10,
+     "desc": "Die Sätze sind verständlich, Fehler stören das Verstehen kaum."
+    }
+   ],
+   "mau": "Hallo Tamara,\n\nich kann verstehen, dass du gern in einer Gruppe reist. Mir gefällt es aber besser, allein unterwegs zu sein. Dann kann ich selbst entscheiden, wann ich aufstehe und was ich ansehe.\n\nIm letzten Jahr war ich zehn Tage allein in Portugal. Langweilig war es nie, weil ich im Hostel jeden Abend neue Leute kennengelernt habe. In einer Gruppe spricht man oft nur mit den eigenen Freunden. Natürlich muss man vorsichtig sein und vorher gut planen. Aber ich denke, dass man allein viel mehr erlebt."
+  },
+  {
+   "ma": "s3",
+   "ky_nang": "write",
+   "ten": "Schreiben, Aufgabe 3: Eine formelle E-Mail",
+   "diem": 20,
+   "kieu": "free",
+   "bang": "G-B1-P3",
+   "so_tu": 40,
+   "de": "Sie haben für nächstes Wochenende ein Zimmer in einer kleinen Pension reserviert. Jetzt möchten Sie erst eine Woche später fahren. Die Besitzerin heißt Frau Moser. Schreiben Sie ihr, erklären Sie höflich, was sich geändert hat, und fragen Sie nach dem neuen Termin.\n\nSchreiben Sie ungefähr 40 Wörter. Denken Sie an Anrede und Gruß.",
+   "y": [
+    "Grund für die Änderung",
+    "Frage nach dem neuen Termin"
+   ],
+   "tieu_chi": [
+    {
+     "code": "task",
+     "name": "Erfüllung",
+     "max": 5,
+     "desc": "Alle Punkte sind bearbeitet, Textsorte und Register passen."
+    },
+    {
+     "code": "coherence",
+     "name": "Kohärenz",
+     "max": 5,
+     "desc": "Der Text ist logisch aufgebaut, die Sätze sind verbunden."
+    },
+    {
+     "code": "vocab",
+     "name": "Wortschatz",
+     "max": 5,
+     "desc": "Die Wörter passen zum Thema und zum Niveau B1."
+    },
+    {
+     "code": "grammar",
+     "name": "Strukturen",
+     "max": 5,
+     "desc": "Die Sätze sind verständlich, Fehler stören das Verstehen kaum."
+    }
+   ],
+   "mau": "Sehr geehrte Frau Moser,\n\nich habe für nächstes Wochenende ein Zimmer bei Ihnen reserviert. Leider muss ich an diesem Samstag arbeiten, weil ein Kollege krank ist. Wäre das Zimmer auch eine Woche später frei? Ich würde sehr gern zu Ihnen kommen.\n\nBitte entschuldigen Sie die späte Nachricht.\n\nMit freundlichen Grüßen\nMinh Tran"
+  }
+ ]
+}

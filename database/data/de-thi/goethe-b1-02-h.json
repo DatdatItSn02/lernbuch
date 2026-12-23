@@ -1,0 +1,506 @@
+{
+ "ma": "goethe-b1-02-h",
+ "ten": "Goethe-Format B1 · Übungstest 2 · Hören",
+ "cap": 3,
+ "phut": 40,
+ "chung_chi": "Format Goethe-Zertifikat B1 · Hören",
+ "gioi_thieu": "Übungstest von Lernbuch mit eigenen Texten im Format der Prüfung Goethe-Zertifikat B1, Modul Hören. Das ist keine offizielle Prüfung.",
+ "thang": {
+  "raw_max": 30,
+  "scaled_max": 100,
+  "factor": 3.33,
+  "pass_points": 60
+ },
+ "phan": [
+  {
+   "ma": "h1",
+   "ky_nang": "listen",
+   "ten": "Hören, Teil 1: Kurze Texte",
+   "diem": 10,
+   "loi_thoai": [
+    [
+     "Ansage",
+     "Nummer 1."
+    ],
+    [
+     "Herr Brinkmann",
+     "Guten Morgen, Herr Osei, hier spricht Brinkmann von der Firma Holzbau Brinkmann. Vielen Dank für Ihre Bewerbung, sie hat uns gut gefallen. Wir möchten Sie gern kennenlernen."
+    ],
+    [
+     "Herr Brinkmann",
+     "Passt es Ihnen am Montag um acht Uhr? Sie könnten dann gleich einen halben Tag in der Werkstatt mitarbeiten. Ziehen Sie bitte feste Schuhe an, die restliche Kleidung bekommen Sie von uns. Ihre Zeugnisse haben wir schon. Rufen Sie mich bitte bis Freitag zurück."
+    ],
+    [
+     "Ansage",
+     "Nummer 2."
+    ],
+    [
+     "Durchsage",
+     "Liebe Besucherinnen und Besucher der Berufsmesse, in zehn Minuten beginnt in Saal drei der Vortrag „Arbeiten im Ausland“. Der Vortrag in Saal eins über Berufe im Krankenhaus fällt leider aus, weil die Rednerin krank ist."
+    ],
+    [
+     "Durchsage",
+     "Er wird morgen zur gleichen Zeit nachgeholt. Noch ein Hinweis: Am Stand der Stadtverwaltung können Sie bis sechzehn Uhr kostenlos Fotos für Ihre Bewerbung machen lassen. Eine Anmeldung brauchen Sie dafür nicht."
+    ],
+    [
+     "Ansage",
+     "Nummer 3."
+    ],
+    [
+     "Sprecher",
+     "Und jetzt der Verkehr. Auf der A3 zwischen Köln und Frankfurt stehen Sie zurzeit sieben Kilometer im Stau. Der Grund ist ein Lastwagen, der Teile seiner Ladung verloren hat."
+    ],
+    [
+     "Sprecher",
+     "Die rechte Spur ist gesperrt, und das wird voraussichtlich noch bis zum Mittag dauern. Fahren Sie am besten über die A61. Und wer in die Innenstadt von Frankfurt möchte: Dort fahren heute wegen eines Streiks keine Straßenbahnen, die Busse aber schon."
+    ],
+    [
+     "Ansage",
+     "Nummer 4."
+    ],
+    [
+     "Milena",
+     "Hallo Aaron, Milena hier. Ich habe ein Problem. Ich soll morgen im Restaurant die Spätschicht machen, aber meine Tochter hat eine Aufführung in der Schule, und das hat mir niemand früher gesagt."
+    ],
+    [
+     "Milena",
+     "Könntest du vielleicht mit mir tauschen? Ich würde dafür am Samstag deine Frühschicht übernehmen. Der Chef weiß schon Bescheid und ist einverstanden. Schick mir einfach kurz eine Nachricht, ich bin jetzt nämlich gleich in einer Besprechung. Danke dir!"
+    ],
+    [
+     "Ansage",
+     "Nummer 5."
+    ],
+    [
+     "Moderatorin",
+     "Zum Schluss noch ein Tipp aus unserer Reihe „Arbeit und Gesundheit“. Wer den ganzen Tag sitzt, bekommt schnell Rückenschmerzen. Teure Stühle helfen dabei weniger, als viele denken."
+    ],
+    [
+     "Moderatorin",
+     "Wichtiger ist, dass Sie jede Stunde kurz aufstehen. Telefonieren Sie im Stehen, oder gehen Sie zu Ihrer Kollegin, statt ihr zu schreiben. Und trinken Sie viel, dann müssen Sie nämlich öfter gehen! Morgen geht es bei uns um das richtige Licht am Arbeitsplatz."
+    ]
+   ],
+   "cau": [
+    {
+     "q": "1. Herr Osei arbeitet schon länger bei der Firma Brinkmann.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Wir möchten Sie gern kennenlernen."
+    },
+    {
+     "q": "2. Was braucht Herr Osei am Montag?",
+     "a": "Passende Schuhe.",
+     "sai": [
+      "Seine Zeugnisse.",
+      "Eine Arbeitsjacke."
+     ],
+     "ev": "Ziehen Sie bitte feste Schuhe an"
+    },
+    {
+     "q": "3. Der Vortrag über Berufe im Krankenhaus findet einen Tag später statt.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Er wird morgen zur gleichen Zeit nachgeholt."
+    },
+    {
+     "q": "4. Was gibt es am Stand der Stadtverwaltung?",
+     "a": "Bewerbungsfotos.",
+     "sai": [
+      "Freie Stellen im Ausland.",
+      "Karten für den Vortrag."
+     ],
+     "ev": "Am Stand der Stadtverwaltung können Sie bis sechzehn Uhr kostenlos Fotos für Ihre Bewerbung machen lassen."
+    },
+    {
+     "q": "5. Auf der A3 gibt es einen Stau, weil dort gebaut wird.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Der Grund ist ein Lastwagen, der Teile seiner Ladung verloren hat."
+    },
+    {
+     "q": "6. Womit kommt man heute durch Frankfurt?",
+     "a": "Mit dem Bus.",
+     "sai": [
+      "Mit der Straßenbahn.",
+      "Mit dem Lastwagen."
+     ],
+     "ev": "Dort fahren heute wegen eines Streiks keine Straßenbahnen, die Busse aber schon."
+    },
+    {
+     "q": "7. Milena will morgen zu einer Veranstaltung in der Schule gehen.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "meine Tochter hat eine Aufführung in der Schule"
+    },
+    {
+     "q": "8. Wann will Milena für Aaron arbeiten?",
+     "a": "Am Samstagmorgen.",
+     "sai": [
+      "Morgen Abend.",
+      "Am Samstagabend."
+     ],
+     "ev": "Ich würde dafür am Samstag deine Frühschicht übernehmen."
+    },
+    {
+     "q": "9. Die Moderatorin sagt, dass man einen teuren Stuhl kaufen soll.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Teure Stühle helfen dabei weniger, als viele denken."
+    },
+    {
+     "q": "10. Was ist das Thema der nächsten Sendung?",
+     "a": "Das Licht im Büro.",
+     "sai": [
+      "Schmerzen im Rücken.",
+      "Getränke bei der Arbeit."
+     ],
+     "ev": "Morgen geht es bei uns um das richtige Licht am Arbeitsplatz."
+    }
+   ]
+  },
+  {
+   "ma": "h2",
+   "ky_nang": "listen",
+   "ten": "Hören, Teil 2: Eine Führung durch den Betrieb",
+   "diem": 5,
+   "loi_thoai": [
+    [
+     "Herr Adomeit",
+     "Guten Tag und herzlich willkommen in unserer Schokoladenfabrik! Ich heiße Jens Adomeit und bin hier Ausbilder, das heißt, ich kümmere mich um unsere zwölf Lehrlinge. Heute zeige ich Ihnen, wie aus Kakao eine Tafel Schokolade wird."
+    ],
+    [
+     "Herr Adomeit",
+     "Gegründet wurde die Firma von zwei Schwestern. Sie haben am Anfang in ihrer eigenen Küche Pralinen gemacht und sie auf dem Wochenmarkt verkauft. Erst zehn Jahre später zogen sie in dieses Gebäude, das vorher eine Schule war. Deshalb sehen Sie dort an der Wand noch eine alte Tafel."
+    ],
+    [
+     "Herr Adomeit",
+     "Bevor wir in die Produktion gehen, ziehen Sie bitte diese Mäntel und Hauben an. Schmuck und Uhren lassen Sie bitte hier im Schrank. Ihre Telefone dürfen Sie mitnehmen, aber fotografieren ist in der Halle leider nicht erlaubt, denn unsere Maschinen sind zum Teil selbst entwickelt."
+    ],
+    [
+     "Herr Adomeit",
+     "Der Kakao kommt seit fünfzehn Jahren von derselben Gruppe von Bauern in Ghana. Wir kaufen ihn direkt dort und nicht bei einem Händler. Das kostet uns etwas mehr, aber so wissen wir, dass das Geld wirklich bei den Familien ankommt. Einmal im Jahr fährt jemand von uns hin."
+    ],
+    [
+     "Herr Adomeit",
+     "Am meisten Arbeit haben wir übrigens nicht vor Weihnachten, wie alle glauben, sondern im Januar und Februar. Dann produzieren wir nämlich schon für Ostern. Im Sommer ist es dagegen ruhig, weil bei Hitze kaum jemand Schokolade isst. Im Juli schließen wir sogar für drei Wochen."
+    ],
+    [
+     "Herr Adomeit",
+     "Am Ende der Führung dürfen Sie in unserem Labor eine eigene Sorte mischen und mitnehmen. Letzte Woche hat ein Junge Schokolade mit Chips gemacht, die war gar nicht so schlecht! Im Laden am Ausgang bekommen Sie heute außerdem zehn Prozent Rabatt. Zeigen Sie dort einfach Ihre Eintrittskarte."
+    ]
+   ],
+   "cau": [
+    {
+     "q": "11. Herr Adomeit ist in der Firma zuständig für …",
+     "a": "junge Leute in der Ausbildung.",
+     "sai": [
+      "den Verkauf im Laden.",
+      "die Reparatur der Maschinen."
+     ],
+     "ev": "ich kümmere mich um unsere zwölf Lehrlinge"
+    },
+    {
+     "q": "12. Wo haben die Gründerinnen angefangen?",
+     "a": "Zu Hause.",
+     "sai": [
+      "In einer Schule.",
+      "In einem Marktgebäude."
+     ],
+     "ev": "Sie haben am Anfang in ihrer eigenen Küche Pralinen gemacht"
+    },
+    {
+     "q": "13. In der Halle darf man nicht …",
+     "a": "Fotos machen.",
+     "sai": [
+      "sein Telefon dabeihaben.",
+      "einen Mantel tragen."
+     ],
+     "ev": "fotografieren ist in der Halle leider nicht erlaubt"
+    },
+    {
+     "q": "14. Die Firma kauft den Kakao …",
+     "a": "bei den Bauern.",
+     "sai": [
+      "bei einem Händler.",
+      "jedes Jahr woanders."
+     ],
+     "ev": "Wir kaufen ihn direkt dort und nicht bei einem Händler."
+    },
+    {
+     "q": "15. Wann gibt es in der Fabrik besonders viel zu tun?",
+     "a": "Am Anfang des Jahres.",
+     "sai": [
+      "Vor Weihnachten.",
+      "In den Sommermonaten."
+     ],
+     "ev": "sondern im Januar und Februar"
+    }
+   ]
+  },
+  {
+   "ma": "h3",
+   "ky_nang": "listen",
+   "ten": "Hören, Teil 3: Ein Gespräch",
+   "diem": 7,
+   "loi_thoai": [
+    [
+     "Theo",
+     "Hallo Samira! Setz dich doch. Du siehst müde aus. Anstrengender Tag?"
+    ],
+    [
+     "Samira",
+     "Hallo Theo. Ja, ich hatte heute meinen letzten Tag im Hotel. Alle wollten sich verabschieden, und am Ende habe ich sogar geweint."
+    ],
+    [
+     "Theo",
+     "Deinen letzten Tag? Hast du gekündigt? Davon wusste ich gar nichts!"
+    ],
+    [
+     "Samira",
+     "Ja, schon vor zwei Monaten. Sechs Jahre an der Rezeption sind genug. Die Kollegen waren toll, aber ich habe fast jedes Wochenende gearbeitet. Meinen Bruder habe ich zuletzt an Ostern gesehen!"
+    ],
+    [
+     "Theo",
+     "Und was machst du jetzt? Hast du schon etwas Neues?"
+    ],
+    [
+     "Samira",
+     "Ab September arbeite ich im Büro einer Musikschule. Ich organisiere die Kurse und die Konzerte. Ich verdiene zwar etwas weniger, aber dafür habe ich abends frei."
+    ],
+    [
+     "Theo",
+     "Das passt doch perfekt zu dir. Du hast früher so schön Geige gespielt."
+    ],
+    [
+     "Samira",
+     "Lange her! Aber stell dir vor, die Mitarbeiter dürfen dort umsonst Unterricht nehmen. Vielleicht fange ich wieder an. Und bei dir? Bist du immer noch in der Werbeagentur?"
+    ],
+    [
+     "Theo",
+     "Ja, und es gefällt mir auch noch. Nur der neue Chef macht mir Sorgen. Er möchte, dass alle wieder jeden Tag ins Büro kommen. Dabei arbeite ich zu Hause viel konzentrierter."
+    ],
+    [
+     "Samira",
+     "Hast du mit ihm darüber geredet?"
+    ],
+    [
+     "Theo",
+     "Noch nicht. Nächste Woche haben wir ein Gespräch. Ich will ihm vorschlagen, dass ich an zwei Tagen zu Hause bleibe. Das wäre für mich in Ordnung."
+    ],
+    [
+     "Samira",
+     "Das klingt vernünftig. Sag mal, hast du im August Urlaub? Ich habe vier Wochen frei und möchte in die Berge fahren. Allein habe ich keine Lust."
+    ],
+    [
+     "Theo",
+     "Im August kann ich leider nur eine Woche. Da wollte ich eigentlich mein Bad renovieren. Aber wandern ist viel schöner! Ich komme mit."
+    ],
+    [
+     "Samira",
+     "Super! Dann schaue ich heute Abend gleich nach einer Hütte. Möchtest du noch einen Kaffee? Ich lade dich ein."
+    ]
+   ],
+   "cau": [
+    {
+     "q": "16. Theo hat schon gewusst, dass Samira nicht im Hotel bleibt.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Davon wusste ich gar nichts!"
+    },
+    {
+     "q": "17. Samira hat im Hotel oft am Wochenende gearbeitet.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "ich habe fast jedes Wochenende gearbeitet"
+    },
+    {
+     "q": "18. In der neuen Stelle bekommt Samira mehr Geld als vorher.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Ich verdiene zwar etwas weniger"
+    },
+    {
+     "q": "19. In der Musikschule kann Samira kostenlos Unterricht bekommen.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "die Mitarbeiter dürfen dort umsonst Unterricht nehmen"
+    },
+    {
+     "q": "20. Theo arbeitet am liebsten jeden Tag im Büro.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Dabei arbeite ich zu Hause viel konzentrierter."
+    },
+    {
+     "q": "21. Theo hat seinem Chef schon einen Vorschlag gemacht.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Noch nicht. Nächste Woche haben wir ein Gespräch."
+    },
+    {
+     "q": "22. Theo und Samira wollen im August zusammen verreisen.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Aber wandern ist viel schöner! Ich komme mit."
+    }
+   ]
+  },
+  {
+   "ma": "h4",
+   "ky_nang": "listen",
+   "ten": "Hören, Teil 4: Eine Diskussion",
+   "diem": 8,
+   "loi_thoai": [
+    [
+     "Moderator",
+     "Willkommen bei „Nachgefragt“. Heute sprechen wir über die Arbeit zu Hause. Meine Gäste sind Petra Lindner, Chefin einer Firma mit neunzig Angestellten, und Emre Kaya, der seit vier Jahren als Übersetzer nur noch von zu Hause arbeitet. Herr Kaya, vermissen Sie das Büro nicht?"
+    ],
+    [
+     "Herr Kaya",
+     "Ehrlich gesagt kaum. Früher saß ich jeden Tag zwei Stunden im Zug. Diese Zeit habe ich jetzt für meine Kinder. Ich bringe sie morgens zur Schule und bin da, wenn sie zurückkommen."
+    ],
+    [
+     "Moderator",
+     "Das kann ich gut verstehen. Als ich einmal vier Wochen zu Hause gearbeitet habe, bin ich allerdings nur noch im Schlafanzug herumgelaufen. Mir fehlte ein fester Plan."
+    ],
+    [
+     "Frau Lindner",
+     "Genau das erzählen mir auch einige Mitarbeiter. Deshalb zwinge ich niemanden dazu. Bei uns kann jeder selbst entscheiden, ob er drei Tage pro Woche zu Hause arbeitet oder gar nicht."
+    ],
+    [
+     "Herr Kaya",
+     "Man braucht Regeln für sich selbst, das stimmt. Ich ziehe mich morgens an, als würde ich ins Büro gehen. Und um siebzehn Uhr mache ich den Computer aus und schließe die Tür zu meinem Arbeitszimmer."
+    ],
+    [
+     "Frau Lindner",
+     "Nicht jeder hat ein Arbeitszimmer. Eine junge Kollegin von mir saß wochenlang auf ihrem Bett, weil sie nur ein Zimmer hat. Wir haben ihr dann einen Tisch und einen guten Stuhl bezahlt. Das sollte jede Firma tun."
+    ],
+    [
+     "Moderator",
+     "Frau Lindner, viele Chefs haben Angst, dass ihre Leute zu Hause weniger arbeiten. Sie auch?"
+    ],
+    [
+     "Frau Lindner",
+     "Am Anfang schon, das gebe ich zu. Aber die Zahlen zeigen etwas anderes: Wir schaffen mehr als früher. Mein Problem ist ein anderes. Neue Mitarbeiter lernen langsamer, wenn sie niemanden kurz etwas fragen können."
+    ],
+    [
+     "Herr Kaya",
+     "Ja, für Anfänger ist es schwierig. Ich war zum Glück schon lange im Beruf. Was mir manchmal fehlt, ist das Mittagessen mit anderen. Darum treffe ich mich jeden Donnerstag mit zwei Kollegen im Restaurant."
+    ],
+    [
+     "Moderator",
+     "Werden wir in zwanzig Jahren überhaupt noch Büros haben?"
+    ],
+    [
+     "Frau Lindner",
+     "Ganz sicher, aber sie werden kleiner sein und mehr wie ein Café aussehen. Gute Ideen entstehen oft zufällig, zum Beispiel an der Kaffeemaschine. Das kann kein Computer ersetzen."
+    ],
+    [
+     "Herr Kaya",
+     "Für die Umwelt wäre es gut, wenn weniger Menschen jeden Tag fahren müssten. Das wird in der ganzen Diskussion oft vergessen."
+    ],
+    [
+     "Moderator",
+     "Ein wichtiger Punkt. Ich fahre übrigens seit einem Monat mit dem Fahrrad ins Studio. Vielen Dank fürs Kommen!"
+    ]
+   ],
+   "cau": [
+    {
+     "q": "23. Wer sagt das? Ich habe jetzt mehr Zeit für meine Familie.",
+     "a": "Herr Kaya",
+     "sai": [
+      "Moderator",
+      "Frau Lindner"
+     ],
+     "ev": "Diese Zeit habe ich jetzt für meine Kinder."
+    },
+    {
+     "q": "24. Wer sagt das? Ich konnte mir zu Hause den Tag nicht gut einteilen.",
+     "a": "Moderator",
+     "sai": [
+      "Frau Lindner",
+      "Herr Kaya"
+     ],
+     "ev": "Mir fehlte ein fester Plan."
+    },
+    {
+     "q": "25. Wer sagt das? Die Mitarbeiter dürfen bei uns ihren Arbeitsort wählen.",
+     "a": "Frau Lindner",
+     "sai": [
+      "Moderator",
+      "Herr Kaya"
+     ],
+     "ev": "Bei uns kann jeder selbst entscheiden, ob er drei Tage pro Woche zu Hause arbeitet oder gar nicht."
+    },
+    {
+     "q": "26. Wer sagt das? Man soll Arbeit und Freizeit zu Hause klar trennen.",
+     "a": "Herr Kaya",
+     "sai": [
+      "Moderator",
+      "Frau Lindner"
+     ],
+     "ev": "um siebzehn Uhr mache ich den Computer aus und schließe die Tür zu meinem Arbeitszimmer"
+    },
+    {
+     "q": "27. Wer sagt das? Firmen sollen Möbel für die Arbeit zu Hause bezahlen.",
+     "a": "Frau Lindner",
+     "sai": [
+      "Moderator",
+      "Herr Kaya"
+     ],
+     "ev": "Wir haben ihr dann einen Tisch und einen guten Stuhl bezahlt. Das sollte jede Firma tun."
+    },
+    {
+     "q": "28. Wer sagt das? Beim Essen bin ich nicht gern immer allein.",
+     "a": "Herr Kaya",
+     "sai": [
+      "Moderator",
+      "Frau Lindner"
+     ],
+     "ev": "Was mir manchmal fehlt, ist das Mittagessen mit anderen."
+    },
+    {
+     "q": "29. Wer sagt das? Im persönlichen Gespräch bekommt man neue Einfälle.",
+     "a": "Frau Lindner",
+     "sai": [
+      "Moderator",
+      "Herr Kaya"
+     ],
+     "ev": "Gute Ideen entstehen oft zufällig, zum Beispiel an der Kaffeemaschine."
+    },
+    {
+     "q": "30. Wer sagt das? Ich komme seit Kurzem anders zur Arbeit.",
+     "a": "Moderator",
+     "sai": [
+      "Frau Lindner",
+      "Herr Kaya"
+     ],
+     "ev": "Ich fahre übrigens seit einem Monat mit dem Fahrrad ins Studio."
+    }
+   ]
+  }
+ ]
+}

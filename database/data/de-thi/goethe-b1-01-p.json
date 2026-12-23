@@ -1,0 +1,68 @@
+{
+ "ma": "goethe-b1-01-p",
+ "ten": "Goethe-Format B1 · Übungstest 1 · Sprechen",
+ "cap": 3,
+ "phut": 30,
+ "chung_chi": "Format Goethe-Zertifikat B1 · Sprechen",
+ "gioi_thieu": "Übungstest von Lernbuch mit eigenen Texten im Format der Prüfung Goethe-Zertifikat B1, Modul Sprechen. Das ist keine offizielle Prüfung. Die Zeit: etwa 15 Minuten Vorbereitung und 15 Minuten Sprechen. Sie sprechen hier allein.",
+ "thang": {
+  "raw_max": 100,
+  "scaled_max": 100,
+  "factor": 1,
+  "pass_points": 60
+ },
+ "phan": [
+  {
+   "ma": "p1",
+   "ky_nang": "speak",
+   "ten": "Sprechen, Teil 1: Etwas planen",
+   "diem": 33,
+   "kieu": "long",
+   "giay_min": 90,
+   "giay_max": 180,
+   "so_tu": 60,
+   "bang": "LW-LONG-TEXT-B1",
+   "de": "In Ihr Haus ist eine neue Familie mit zwei Kindern eingezogen. Sie möchten mit einem Nachbarn ein kleines Willkommensfest für die Familie organisieren.\n\nPlanen Sie laut: Machen Sie zu jedem Punkt einen Vorschlag und begründen Sie ihn. In der Prüfung planen Sie zusammen mit einer anderen Person.",
+   "y": [
+    "Wann und wo feiern?",
+    "Wen einladen und wie?",
+    "Was essen und trinken?",
+    "Was für die Kinder anbieten?"
+   ],
+   "mau": "Ich finde die Idee mit dem Fest sehr schön. Wollen wir am Samstagnachmittag feiern? Dann haben die meisten Leute Zeit. Ich schlage vor, dass wir im Hof feiern, weil dort genug Platz ist. Wenn es regnet, können wir in den Fahrradkeller gehen. Einladen möchte ich alle Nachbarn aus dem Haus. Am besten hängen wir einen Zettel ins Treppenhaus und klingeln bei der neuen Familie persönlich. Zum Essen bringt jeder etwas mit, zum Beispiel Salat oder Kuchen. Das ist billig und macht wenig Arbeit. Um die Getränke kümmere ich mich gern. Für die Kinder können wir einen Tisch mit Farben und Papier aufstellen. Vielleicht hat jemand auch einen Ball. Was meinst du dazu? Dann ist ja alles klar, und ich schreibe heute Abend die Einladung."
+  },
+  {
+   "ma": "p2",
+   "ky_nang": "speak",
+   "ten": "Sprechen, Teil 2: Ein Thema präsentieren",
+   "diem": 48,
+   "kieu": "long",
+   "giay_min": 120,
+   "giay_max": 210,
+   "so_tu": 120,
+   "bang": "LW-LONG-TEXT-B1",
+   "de": "Thema: Leben in der Stadt oder auf dem Land?\n\nHalten Sie eine kurze Präsentation und sprechen Sie zu jeder der fünf Folien.",
+   "y": [
+    "Thema und Aufbau vorstellen",
+    "Eigene Erfahrung erzählen",
+    "Die Situation in meinem Heimatland",
+    "Vorteile, Nachteile und meine Meinung",
+    "Schluss und Dank"
+   ],
+   "mau": "Guten Tag, mein Thema heute ist: Leben in der Stadt oder auf dem Land? Zuerst erzähle ich von meiner eigenen Erfahrung, dann spreche ich über mein Heimatland. Danach nenne ich Vorteile und Nachteile, und am Schluss sage ich meine Meinung.\n\nIch bin in einem Dorf aufgewachsen. Als Kind war ich den ganzen Tag draußen, und jeder kannte mich. Mit achtzehn bin ich in die Stadt gezogen, weil ich studieren wollte.\n\nIn meinem Heimatland Vietnam ziehen viele junge Leute in große Städte wie Hanoi, denn dort gibt es mehr Arbeit. Ihre Eltern bleiben oft im Dorf, und man sieht sich nur an Feiertagen.\n\nDas Leben in der Stadt hat viele Vorteile: Man findet leichter eine Stelle, es gibt Kinos, Ärzte und gute Schulen. Ein Nachteil ist, dass die Wohnungen teuer sind und es sehr laut ist. Auf dem Land ist die Luft besser, aber ohne Auto ist es schwierig. Ich persönlich möchte zurzeit in der Stadt leben. Wenn ich einmal Kinder habe, ziehe ich vielleicht wieder aufs Land.\n\nDas war meine Präsentation. Vielen Dank fürs Zuhören! Haben Sie noch Fragen?"
+  },
+  {
+   "ma": "p3",
+   "ky_nang": "speak",
+   "ten": "Sprechen, Teil 3: Über ein Thema sprechen",
+   "diem": 19,
+   "giay": 30,
+   "de": "Ihre Partnerin hat eine Präsentation gehalten. Das hat sie gesagt:\n\nThema: Möbel gebraucht kaufen. „Ich habe fast alle meine Möbel gebraucht gekauft, meinen Tisch zum Beispiel für zehn Euro. In meiner Heimat bekommt man alte Möbel meistens von der Familie. Ein Vorteil ist, dass man viel Geld spart und weniger wegwirft. Ein Nachteil ist, dass man lange suchen muss und die Möbel selbst abholen muss. Ich finde es trotzdem gut und werde es wieder so machen.“\n\nGeben Sie Ihrer Partnerin eine kurze Rückmeldung und fragen Sie sie etwas zum Thema.",
+   "y": [
+    "Rückmeldung geben",
+    "Eine Frage stellen"
+   ],
+   "mau": "Vielen Dank für deine Präsentation, sie hat mir sehr gut gefallen. Besonders interessant fand ich das Beispiel mit dem Tisch für zehn Euro. Ich habe noch eine Frage: Wo hast du deine Möbel gefunden, im Internet oder auf dem Flohmarkt?"
+  }
+ ]
+}

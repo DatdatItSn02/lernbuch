@@ -1,0 +1,68 @@
+{
+ "ma": "goethe-b1-02-p",
+ "ten": "Goethe-Format B1 · Übungstest 2 · Sprechen",
+ "cap": 3,
+ "phut": 30,
+ "chung_chi": "Format Goethe-Zertifikat B1 · Sprechen",
+ "gioi_thieu": "Übungstest von Lernbuch mit eigenen Texten im Format der Prüfung Goethe-Zertifikat B1, Modul Sprechen. Das ist keine offizielle Prüfung. Die Zeit: etwa 15 Minuten Vorbereitung und 15 Minuten Sprechen. Sie sprechen hier allein.",
+ "thang": {
+  "raw_max": 100,
+  "scaled_max": 100,
+  "factor": 1,
+  "pass_points": 60
+ },
+ "phan": [
+  {
+   "ma": "p1",
+   "ky_nang": "speak",
+   "ten": "Sprechen, Teil 1: Etwas planen",
+   "diem": 33,
+   "kieu": "long",
+   "giay_min": 90,
+   "giay_max": 180,
+   "so_tu": 60,
+   "bang": "LW-LONG-TEXT-B1",
+   "de": "Eine Kollegin, die viele Jahre mit Ihnen gearbeitet hat, geht in Rente. Sie möchten zusammen mit einem Kollegen eine Abschiedsfeier vorbereiten.\n\nPlanen Sie laut: Machen Sie zu jedem Punkt einen Vorschlag und begründen Sie ihn. In der Prüfung planen Sie zusammen mit einer anderen Person.",
+   "y": [
+    "Termin und Ort?",
+    "Welches Geschenk?",
+    "Essen und Getränke?",
+    "Programm: Rede, Musik, Fotos?"
+   ],
+   "mau": "Wir wollen ja für Frau Schubert eine Feier machen. Ich schlage ihren letzten Arbeitstag vor, das ist Freitag, der dreißigste. Am Nachmittag haben alle Zeit. Wir könnten in der Kantine feiern, denn dort ist genug Platz und es kostet nichts. Als Geschenk finde ich einen Gutschein für eine Reise gut, weil sie im Ruhestand viel reisen möchte. Wenn jeder zehn Euro gibt, haben wir genug Geld. Kannst du es einsammeln? Zum Essen können wir belegte Brötchen und Kuchen bestellen. Selbst kochen ist zu viel Arbeit, finde ich. Außerdem brauchen wir ein kleines Programm. Der Chef hält bestimmt eine kurze Rede. Ich sammle alte Fotos und zeige sie auf dem Bildschirm. Das ist lustig und persönlich. Bist du damit einverstanden? Gut, dann treffen wir uns morgen und verteilen die Aufgaben."
+  },
+  {
+   "ma": "p2",
+   "ky_nang": "speak",
+   "ten": "Sprechen, Teil 2: Ein Thema präsentieren",
+   "diem": 48,
+   "kieu": "long",
+   "giay_min": 120,
+   "giay_max": 210,
+   "so_tu": 120,
+   "bang": "LW-LONG-TEXT-B1",
+   "de": "Thema: Sollen junge Leute im Ausland arbeiten oder studieren?\n\nHalten Sie eine kurze Präsentation und sprechen Sie zu jeder der fünf Folien.",
+   "y": [
+    "Thema und Aufbau vorstellen",
+    "Eigene Erfahrung erzählen",
+    "Die Situation in meinem Heimatland",
+    "Vorteile, Nachteile und meine Meinung",
+    "Schluss und Dank"
+   ],
+   "mau": "Hallo zusammen, ich möchte heute über die Frage sprechen: Sollen junge Leute im Ausland arbeiten oder studieren? Meine Präsentation hat vier Teile: meine Erfahrung, die Situation in meiner Heimat, Vor- und Nachteile und zum Schluss meine Meinung.\n\nIch selbst bin vor zwei Jahren nach Deutschland gekommen, um eine Ausbildung zu machen. Am Anfang war ich oft allein und habe wenig verstanden. Nach einem halben Jahr wurde es besser, weil ich in einen Sportverein gegangen bin.\n\nIn meinem Heimatland möchten viele Jugendliche ins Ausland, zum Beispiel nach Japan oder Deutschland. Die Familie hilft mit Geld, und die Vorbereitung dauert oft mehr als ein Jahr.\n\nEin Vorteil ist, dass man eine neue Sprache lernt und selbstständig wird. Man hat später auch bessere Chancen im Beruf. Aber es gibt auch Nachteile: Man vermisst seine Familie, und das Leben ist teuer. Meiner Meinung nach ist es eine gute Idee, wenn man sich gut vorbereitet. Mindestens die Sprache sollte man schon vorher lernen.\n\nIch bin jetzt am Ende. Danke für eure Aufmerksamkeit. Wenn ihr Fragen habt, antworte ich gern."
+  },
+  {
+   "ma": "p3",
+   "ky_nang": "speak",
+   "ten": "Sprechen, Teil 3: Über ein Thema sprechen",
+   "diem": 19,
+   "giay": 30,
+   "de": "Ihre Partnerin hat eine Präsentation gehalten. Das hat sie gesagt:\n\nThema: Mit Freunden zusammen arbeiten. „Ich arbeite seit einem Jahr mit meiner besten Freundin in einem kleinen Laden. In meiner Heimat arbeiten viele Familien und Freunde zusammen. Gut ist, dass wir uns vertrauen und viel lachen. Schwierig wird es, wenn eine von uns einen Fehler macht, denn dann möchte man nichts sagen. Abends sprechen wir leider auch oft nur über die Arbeit.“\n\nGeben Sie Ihrer Partnerin eine kurze Rückmeldung und fragen Sie sie etwas zum Thema.",
+   "y": [
+    "Rückmeldung geben",
+    "Eine Frage stellen"
+   ],
+   "mau": "Danke für deine Präsentation. Ich fand sie sehr persönlich, und du hast gut erklärt, was manchmal schwierig ist. Das kenne ich auch von meinem Bruder. Mich interessiert noch etwas: Was macht ihr, wenn ihr einmal richtig Streit habt?"
+  }
+ ]
+}

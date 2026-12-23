@@ -1,0 +1,140 @@
+{
+ "ma": "goethe-b1-03-s",
+ "ten": "Goethe-Format B1 · Übungstest 3 · Schreiben",
+ "cap": 3,
+ "phut": 60,
+ "chung_chi": "Format Goethe-Zertifikat B1 · Schreiben",
+ "gioi_thieu": "Übungstest von Lernbuch mit eigenen Texten im Format der Prüfung Goethe-Zertifikat B1, Modul Schreiben. Das ist keine offizielle Prüfung.",
+ "thang": {
+  "raw_max": 100,
+  "scaled_max": 100,
+  "factor": 1,
+  "pass_points": 60
+ },
+ "phan": [
+  {
+   "ma": "s1",
+   "ky_nang": "write",
+   "ten": "Schreiben, Aufgabe 1: Eine E-Mail",
+   "diem": 40,
+   "kieu": "free",
+   "bang": "G-B1-P1",
+   "so_tu": 80,
+   "de": "Sie haben mit einem neuen Sport angefangen. Eine Freundin, die gerade sehr viel arbeitet, hat Ihnen geschrieben, dass sie sich oft müde fühlt.\n\nSchreiben Sie ungefähr 80 Wörter und gehen Sie auf alle drei Punkte ein. Denken Sie an Anrede und Gruß.",
+   "y": [
+    "Berichten Sie: Welchen Sport machen Sie, und wie oft?",
+    "Erklären Sie, was sich dadurch bei Ihnen verändert hat.",
+    "Schlagen Sie Ihrer Freundin vor, einmal mitzukommen."
+   ],
+   "tieu_chi": [
+    {
+     "code": "task",
+     "name": "Erfüllung",
+     "max": 10,
+     "desc": "Alle Punkte sind bearbeitet, Textsorte und Register passen."
+    },
+    {
+     "code": "coherence",
+     "name": "Kohärenz",
+     "max": 10,
+     "desc": "Der Text ist logisch aufgebaut, die Sätze sind verbunden."
+    },
+    {
+     "code": "vocab",
+     "name": "Wortschatz",
+     "max": 10,
+     "desc": "Die Wörter passen zum Thema und zum Niveau B1."
+    },
+    {
+     "code": "grammar",
+     "name": "Strukturen",
+     "max": 10,
+     "desc": "Die Sätze sind verständlich, Fehler stören das Verstehen kaum."
+    }
+   ],
+   "mau": "Liebe Carolin,\n\nes tut mir leid, dass du so müde bist. Vielleicht habe ich eine Idee für dich! Seit zwei Monaten gehe ich zweimal pro Woche schwimmen, immer dienstags und freitags nach der Arbeit.\n\nAm Anfang war es anstrengend, aber jetzt fühle ich mich viel besser. Ich schlafe tiefer und habe keine Kopfschmerzen mehr. Außerdem habe ich dort nette Leute kennengelernt.\n\nKomm doch am Freitag einfach mit! Wir können uns um sechs vor dem Schwimmbad treffen und danach zusammen eine Suppe essen. Was meinst du?\n\nHerzliche Grüße\nMinh"
+  },
+  {
+   "ma": "s2",
+   "ky_nang": "write",
+   "ten": "Schreiben, Aufgabe 2: Meinung im Forum",
+   "diem": 40,
+   "kieu": "free",
+   "bang": "G-B1-P2",
+   "so_tu": 80,
+   "de": "In einem Diskussionsforum lesen Sie Beiträge zum Thema „Selbst kochen oder Essen bestellen?“. Jannik schreibt dort: „Ich bestelle fast jeden Abend etwas. Das geht schnell, und ich muss nicht abwaschen. Kochen dauert viel zu lange, und für eine Person lohnt es sich nicht. In zehn Jahren kocht sowieso niemand mehr.“\n\nSchreiben Sie Ihre Meinung dazu, ungefähr 80 Wörter.",
+   "y": [
+    "Ihre Meinung",
+    "Begründung oder Beispiel"
+   ],
+   "tieu_chi": [
+    {
+     "code": "task",
+     "name": "Erfüllung",
+     "max": 10,
+     "desc": "Alle Punkte sind bearbeitet, Textsorte und Register passen."
+    },
+    {
+     "code": "coherence",
+     "name": "Kohärenz",
+     "max": 10,
+     "desc": "Der Text ist logisch aufgebaut, die Sätze sind verbunden."
+    },
+    {
+     "code": "vocab",
+     "name": "Wortschatz",
+     "max": 10,
+     "desc": "Die Wörter passen zum Thema und zum Niveau B1."
+    },
+    {
+     "code": "grammar",
+     "name": "Strukturen",
+     "max": 10,
+     "desc": "Die Sätze sind verständlich, Fehler stören das Verstehen kaum."
+    }
+   ],
+   "mau": "Hallo Jannik,\n\ndeine Meinung kann ich nicht teilen. Es stimmt, dass Bestellen bequem ist, und manchmal mache ich das auch. Aber jeden Abend ist das sehr teuer, und in dem Essen ist oft zu viel Fett und Salz.\n\nIch koche am Sonntag immer einen großen Topf Suppe oder Reis mit Gemüse. Davon esse ich zwei oder drei Tage. So brauche ich wenig Zeit und weiß genau, was ich esse. Außerdem macht Kochen mit Freunden viel Spaß. Deshalb glaube ich nicht, dass in zehn Jahren niemand mehr kocht."
+  },
+  {
+   "ma": "s3",
+   "ky_nang": "write",
+   "ten": "Schreiben, Aufgabe 3: Eine formelle E-Mail",
+   "diem": 20,
+   "kieu": "free",
+   "bang": "G-B1-P3",
+   "so_tu": 40,
+   "de": "Sie haben morgen einen Termin bei Ihrer Zahnärztin, Frau Doktor Reimann. Es ist Ihnen etwas dazwischengekommen. Schreiben Sie eine E-Mail an die Praxis. Sagen Sie den Termin höflich ab, erklären Sie den Grund und bitten Sie um einen neuen Termin.\n\nSchreiben Sie ungefähr 40 Wörter. Denken Sie an Anrede und Gruß.",
+   "y": [
+    "Absage und Grund",
+    "Bitte um einen neuen Termin"
+   ],
+   "tieu_chi": [
+    {
+     "code": "task",
+     "name": "Erfüllung",
+     "max": 5,
+     "desc": "Alle Punkte sind bearbeitet, Textsorte und Register passen."
+    },
+    {
+     "code": "coherence",
+     "name": "Kohärenz",
+     "max": 5,
+     "desc": "Der Text ist logisch aufgebaut, die Sätze sind verbunden."
+    },
+    {
+     "code": "vocab",
+     "name": "Wortschatz",
+     "max": 5,
+     "desc": "Die Wörter passen zum Thema und zum Niveau B1."
+    },
+    {
+     "code": "grammar",
+     "name": "Strukturen",
+     "max": 5,
+     "desc": "Die Sätze sind verständlich, Fehler stören das Verstehen kaum."
+    }
+   ],
+   "mau": "Sehr geehrte Frau Doktor Reimann,\n\nleider muss ich meinen Termin morgen um 14 Uhr absagen, denn mein Sohn ist krank und kann nicht allein bleiben. Ich bitte um Entschuldigung. Könnten Sie mir bitte einen neuen Termin geben? Nächste Woche habe ich jeden Tag ab 15 Uhr Zeit.\n\nVielen Dank!\n\nMit freundlichen Grüßen\nMinh Tran"
+  }
+ ]
+}

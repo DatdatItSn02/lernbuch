@@ -1,0 +1,68 @@
+{
+ "ma": "goethe-b1-03-p",
+ "ten": "Goethe-Format B1 · Übungstest 3 · Sprechen",
+ "cap": 3,
+ "phut": 30,
+ "chung_chi": "Format Goethe-Zertifikat B1 · Sprechen",
+ "gioi_thieu": "Übungstest von Lernbuch mit eigenen Texten im Format der Prüfung Goethe-Zertifikat B1, Modul Sprechen. Das ist keine offizielle Prüfung. Die Zeit: etwa 15 Minuten Vorbereitung und 15 Minuten Sprechen. Sie sprechen hier allein.",
+ "thang": {
+  "raw_max": 100,
+  "scaled_max": 100,
+  "factor": 1,
+  "pass_points": 60
+ },
+ "phan": [
+  {
+   "ma": "p1",
+   "ky_nang": "speak",
+   "ten": "Sprechen, Teil 1: Etwas planen",
+   "diem": 33,
+   "kieu": "long",
+   "giay_min": 90,
+   "giay_max": 180,
+   "so_tu": 60,
+   "bang": "LW-LONG-TEXT-B1",
+   "de": "Ihr Deutschkurs möchte sich an einem Tag gemeinsam bewegen. Sie sollen mit einem Mitschüler einen Sporttag für den Kurs planen.\n\nPlanen Sie laut: Machen Sie zu jedem Punkt einen Vorschlag und begründen Sie ihn. In der Prüfung planen Sie zusammen mit einer anderen Person.",
+   "y": [
+    "Welcher Tag und welcher Ort?",
+    "Welche Sportarten?",
+    "Was müssen alle mitbringen?",
+    "Was tun bei schlechtem Wetter?"
+   ],
+   "mau": "Unser Kurs will ja einen Sporttag machen. Ich würde sagen, wir machen das an einem Samstag, weil dann niemand arbeiten muss. Als Ort finde ich den Stadtpark am besten. Dort gibt es eine große Wiese, und man kommt gut mit dem Bus hin. Welche Sportarten wollen wir machen? Nicht alle spielen gern Fußball. Deshalb schlage ich vor, dass wir auch Federball und einen lustigen Wettlauf anbieten. So kann jeder mitmachen. Alle müssen bequeme Kleidung, Sportschuhe und genug Wasser mitbringen. Den Ball und die Schläger bringe ich mit. Danach können wir zusammen ein Picknick machen. Und wenn es regnet? Dann könnten wir in die Turnhalle der Schule gehen. Kannst du unsere Lehrerin fragen, ob das möglich ist? Super, dann schreibe ich die Nachricht für die Gruppe."
+  },
+  {
+   "ma": "p2",
+   "ky_nang": "speak",
+   "ten": "Sprechen, Teil 2: Ein Thema präsentieren",
+   "diem": 48,
+   "kieu": "long",
+   "giay_min": 120,
+   "giay_max": 210,
+   "so_tu": 120,
+   "bang": "LW-LONG-TEXT-B1",
+   "de": "Thema: Gesund essen: teuer und schwierig oder ganz einfach?\n\nHalten Sie eine kurze Präsentation und sprechen Sie zu jeder der fünf Folien.",
+   "y": [
+    "Thema und Aufbau vorstellen",
+    "Eigene Erfahrung erzählen",
+    "Die Situation in meinem Heimatland",
+    "Vorteile, Nachteile und meine Meinung",
+    "Schluss und Dank"
+   ],
+   "mau": "Liebe Zuhörerinnen und Zuhörer, das Thema meiner Präsentation ist: Gesund essen, teuer und schwierig oder ganz einfach? Ich beginne mit meiner eigenen Erfahrung. Danach spreche ich über mein Heimatland und über Vorteile und Nachteile. Am Ende sage ich, was ich selbst denke.\n\nAls ich allein nach Deutschland kam, habe ich fast nur Pizza und Nudeln gegessen. Nach ein paar Monaten war ich oft müde. Dann habe ich angefangen, selbst zu kochen, und es ging mir besser.\n\nIn Vietnam isst man viel Gemüse, Reis und Fisch. Man kauft jeden Morgen frisch auf dem Markt. Aber in den Städten essen Jugendliche heute immer öfter Fast Food.\n\nGesundes Essen hat große Vorteile: Man wird seltener krank und hat mehr Energie. Ein Nachteil ist, dass man mehr Zeit braucht. Bio-Produkte sind außerdem teuer. Ich denke aber, dass gesundes Essen einfach sein kann. Wenn man Obst und Gemüse nach der Jahreszeit kauft, bezahlt man nicht viel. Wichtig ist, dass man einen Plan für die Woche macht.\n\nDamit bin ich am Schluss. Ich danke Ihnen fürs Zuhören. Gibt es noch Fragen?"
+  },
+  {
+   "ma": "p3",
+   "ky_nang": "speak",
+   "ten": "Sprechen, Teil 3: Über ein Thema sprechen",
+   "diem": 19,
+   "giay": 30,
+   "de": "Ihre Partnerin hat eine Präsentation gehalten. Das hat sie gesagt:\n\nThema: Mit dem Fahrrad zur Arbeit. „Ich fahre seit zwei Jahren jeden Tag acht Kilometer mit dem Rad zur Arbeit. In meiner Heimat machen das nur wenige, weil es kaum Radwege gibt. Vorteile sind die Bewegung und das gesparte Geld. Nachteile sind der Regen und die vielen Autos. Ich würde es trotzdem jedem empfehlen, der nicht zu weit weg wohnt.“\n\nGeben Sie Ihrer Partnerin eine kurze Rückmeldung und fragen Sie sie etwas zum Thema.",
+   "y": [
+    "Rückmeldung geben",
+    "Eine Frage stellen"
+   ],
+   "mau": "Deine Präsentation hat mir gut gefallen, weil du viele Beispiele aus deinem Alltag genannt hast. Acht Kilometer jeden Tag, das finde ich wirklich toll! Ich möchte dich noch etwas fragen: Fährst du auch im Winter mit dem Rad, wenn es glatt ist?"
+  }
+ ]
+}

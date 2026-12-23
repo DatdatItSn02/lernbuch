@@ -37,8 +37,8 @@ it('mọi file đề trong kho đều đạt phép kiểm; A1 đủ 15 câu nghe
         ->and($phan->sum('diem'))->toBe(60);
 });
 
-it('mỗi cấp năm đề: cùng cấu trúc, mã khác nhau, câu đúng sai không dồn một phía, không câu nào lặp giữa các đề', function (string $cap, array $dungSai, int $soCau) {
-    $de = collect(glob(database_path("data/de-thi/goethe-{$cap}-*.json")))->map(fn (string $f) => [...json_decode((string) file_get_contents($f), true), 'tep' => basename($f, '.json')]);
+it('mỗi cấp năm đề: cùng cấu trúc, mã khác nhau, câu đúng sai không dồn một phía, không câu nào lặp giữa các đề', function (string $mau, array $dungSai, int $soCau) {
+    $de = collect(glob(database_path("data/de-thi/goethe-{$mau}.json")))->map(fn (string $f) => [...json_decode((string) file_get_contents($f), true), 'tep' => basename($f, '.json')]);
     $khung = fn (array $d) => array_map(fn (array $p) => [$p['ma'], $p['ky_nang'], $p['diem'], count($p['cau'] ?? $p['o'] ?? $p['y'])], $d['phan']);
     $cau = [];
 
@@ -46,8 +46,8 @@ it('mỗi cấp năm đề: cùng cấu trúc, mã khác nhau, câu đúng sai k
         expect($d['ma'])->toBe($d['tep'])->and($khung($d))->toBe($khung($de[0]))->and($d['thang'])->toBe($de[0]['thang']);
 
         foreach ($dungSai as $ma) {
-            $dung = collect(collect($d['phan'])->firstWhere('ma', $ma)['cau'])->whereIn('a', ['Richtig', 'Ja'])->count();
-            expect($dung)->toBeGreaterThanOrEqual(2)->toBeLessThanOrEqual(3);
+            $cua = collect(collect($d['phan'])->firstWhere('ma', $ma)['cau']);
+            expect($cua->whereIn('a', ['Richtig', 'Ja'])->count())->toBeGreaterThanOrEqual((int) ceil($cua->count() / 3))->toBeLessThanOrEqual(intdiv($cua->count() * 2, 3));
         }
 
         foreach ($d['phan'] as $p) {
@@ -58,7 +58,33 @@ it('mỗi cấp năm đề: cùng cấu trúc, mã khác nhau, câu đúng sai k
     }
 
     expect($de)->toHaveCount(5)->and($de->pluck('ten')->unique())->toHaveCount(5)->and(array_unique($cau))->toHaveCount($soCau);
-})->with([['a1', ['h2', 'l1', 'l3'], 150], ['a2', ['h4'], 200]]);
+})->with([
+    ['a1-*', ['h2', 'l1', 'l3'], 150], ['a2-*', ['h4'], 200],
+    ['b1-*-l', ['l1', 'l4'], 150], ['b1-*-h', ['h3'], 150], ['b1-*-s', [], 0], ['b1-*-p', [], 0],
+]);
+
+it('B1: một bộ là bốn đề theo mô-đun, mỗi đề 100 điểm quy đổi; danh sách gom được; mười quảng cáo xếp A đến J', function () {
+    $this->seed();
+    batAi();
+    $this->actingAs(nguoiHocAi());
+
+    foreach (['l', 'h', 's', 'p'] as $m) {
+        $this->artisan('app:nhap-de-thi', ['ma' => "goethe-b1-01-{$m}", '--ghi' => true, '--xuat-ban' => true])->assertExitCode(0);
+    }
+
+    $ds = collect($this->getJson('/api/v1/de-luyen')->assertOk()->json('data'))->where('series', 'goethe-b1-01')->keyBy('module');
+    expect($ds->keys()->sort()->values()->all())->toBe(['listen', 'read', 'speak', 'write'])
+        ->and($ds->map(fn ($d) => $d['minutes'])->all())->toEqual(['read' => 65, 'listen' => 40, 'write' => 60, 'speak' => 30])
+        ->and($ds->pluck('family')->unique()->all())->toBe(['Goethe-Format B1']);
+
+    foreach ($ds as $d) {
+        expect($this->getJson("/api/v1/de-luyen/{$d['id']}")->assertOk()->json('data.scoring'))->toMatchArray(['scaled_max' => 100, 'pass_points' => 60]);
+    }
+
+    $bai = (int) DB::table('reading_texts')->where('code', 'dt-goethe-b1-01-l-l3')->value('id');
+    expect($this->getJson("/api/v1/doc/{$bai}")->assertOk()->json('data.questions.0.options'))
+        ->toBe([...array_map(fn (string $c) => "Anzeige {$c}", range('A', 'J')), 'Keine Anzeige passt.']);
+});
 
 it('A2: 13 phần, 80 điểm quy đổi 100; chọn quảng cáo xếp A đến F rồi Keine, câu không khớp quảng cáo nào không có câu chứng minh', function () {
     $this->seed();

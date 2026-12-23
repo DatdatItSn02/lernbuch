@@ -1,0 +1,506 @@
+{
+ "ma": "goethe-b1-03-h",
+ "ten": "Goethe-Format B1 · Übungstest 3 · Hören",
+ "cap": 3,
+ "phut": 40,
+ "chung_chi": "Format Goethe-Zertifikat B1 · Hören",
+ "gioi_thieu": "Übungstest von Lernbuch mit eigenen Texten im Format der Prüfung Goethe-Zertifikat B1, Modul Hören. Das ist keine offizielle Prüfung.",
+ "thang": {
+  "raw_max": 30,
+  "scaled_max": 100,
+  "factor": 3.33,
+  "pass_points": 60
+ },
+ "phan": [
+  {
+   "ma": "h1",
+   "ky_nang": "listen",
+   "ten": "Hören, Teil 1: Kurze Texte",
+   "diem": 10,
+   "loi_thoai": [
+    [
+     "Ansage",
+     "Nummer 1."
+    ],
+    [
+     "Praxishilfe",
+     "Guten Tag, Herr Pohlmann, hier ist die Praxis Doktor Stein. Ihre Blutwerte sind da, und es ist alles in Ordnung, Sie müssen sich also keine Sorgen machen. Die Ärztin möchte aber noch einmal mit Ihnen über die Tabletten sprechen."
+    ],
+    [
+     "Praxishilfe",
+     "Bitte nehmen Sie ab heute nur noch eine am Abend und keine mehr am Morgen. Einen Termin haben wir am Donnerstag um neun Uhr fünfzehn für Sie frei. Wenn das nicht geht, rufen Sie uns bitte an."
+    ],
+    [
+     "Ansage",
+     "Nummer 2."
+    ],
+    [
+     "Durchsage",
+     "Sehr geehrte Fahrgäste, wegen des Stadtlaufs fährt die Straßenbahnlinie vier heute bis achtzehn Uhr nicht durch die Innenstadt. Bitte steigen Sie am Theater aus und gehen Sie zu Fuß weiter, oder nehmen Sie die U-Bahn bis zum Rathaus."
+    ],
+    [
+     "Durchsage",
+     "Ihre Fahrkarte ist dort ebenfalls gültig. Besucher des Laufs finden am Rathaus einen Informationsstand mit Stadtplänen und Getränken. Wir bitten um Ihr Verständnis und wünschen allen Läufern viel Erfolg!"
+    ],
+    [
+     "Ansage",
+     "Nummer 3."
+    ],
+    [
+     "Moderator",
+     "Und hier noch die Sportnachrichten. Die Handballerinnen aus Oldenburg haben gestern Abend überraschend gegen den Tabellenersten gewonnen. Das Spiel endete einunddreißig zu achtundzwanzig. Dabei lag die Mannschaft zur Pause noch deutlich zurück."
+    ],
+    [
+     "Moderator",
+     "Die Torhüterin Lea Brandner hat sich kurz vor Schluss an der Hand verletzt und kann am Samstag wahrscheinlich nicht spielen. Karten für dieses Heimspiel gibt es nur noch im Internet, an der Abendkasse sind keine mehr zu haben."
+    ],
+    [
+     "Ansage",
+     "Nummer 4."
+    ],
+    [
+     "Vera",
+     "Hallo Jakob, hier ist Vera. Wir wollten doch morgen Abend Tennis spielen. Ich habe gerade gesehen, dass die Halle wegen Wasser im Keller geschlossen ist. So ein Pech!"
+    ],
+    [
+     "Vera",
+     "Wie wäre es, wenn wir stattdessen klettern gehen? Das wollte ich schon lange einmal ausprobieren. Schuhe kann man dort leihen. Danach könnten wir noch bei mir etwas essen. Ich hole dich um sechs mit dem Auto ab, sag mir nur, ob du Lust hast."
+    ],
+    [
+     "Ansage",
+     "Nummer 5."
+    ],
+    [
+     "Moderatorin",
+     "Sie hören „Gesund durch den Tag“. Viele von Ihnen haben uns gefragt, ob man bei einer Erkältung Sport machen darf. Unsere Ärztin sagt: Wenn nur die Nase läuft, ist ein Spaziergang sogar gut."
+    ],
+    [
+     "Moderatorin",
+     "Mit Fieber oder Husten dagegen gehören Sie ins Bett, und zwar so lange, bis Sie zwei Tage lang gesund sind. Trinken Sie viel, am besten warmen Tee. Weitere Tipps schicken wir Ihnen gern zu, schreiben Sie uns einfach eine E-Mail."
+    ]
+   ],
+   "cau": [
+    {
+     "q": "1. Die Untersuchung hat gezeigt, dass Herr Pohlmann krank ist.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Ihre Blutwerte sind da, und es ist alles in Ordnung"
+    },
+    {
+     "q": "2. Wie soll Herr Pohlmann die Tabletten jetzt nehmen?",
+     "a": "Nur abends.",
+     "sai": [
+      "Nur morgens.",
+      "Morgens und abends."
+     ],
+     "ev": "Bitte nehmen Sie ab heute nur noch eine am Abend und keine mehr am Morgen."
+    },
+    {
+     "q": "3. Für die U-Bahn muss man eine neue Fahrkarte kaufen.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Ihre Fahrkarte ist dort ebenfalls gültig."
+    },
+    {
+     "q": "4. Was bekommt man am Rathaus?",
+     "a": "Pläne von der Stadt.",
+     "sai": [
+      "Karten für das Theater.",
+      "Eine Fahrkarte für die Linie vier."
+     ],
+     "ev": "Besucher des Laufs finden am Rathaus einen Informationsstand mit Stadtplänen und Getränken."
+    },
+    {
+     "q": "5. Zur Halbzeit war Oldenburg noch die schlechtere Mannschaft.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Dabei lag die Mannschaft zur Pause noch deutlich zurück."
+    },
+    {
+     "q": "6. Wo kann man Karten für Samstag kaufen?",
+     "a": "Im Internet.",
+     "sai": [
+      "An der Abendkasse.",
+      "Bei der Mannschaft."
+     ],
+     "ev": "Karten für dieses Heimspiel gibt es nur noch im Internet"
+    },
+    {
+     "q": "7. Vera geht regelmäßig zum Klettern.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Das wollte ich schon lange einmal ausprobieren."
+    },
+    {
+     "q": "8. Warum können Vera und Jakob nicht Tennis spielen?",
+     "a": "Die Halle ist zu.",
+     "sai": [
+      "Vera hat keine Schuhe.",
+      "Das Auto ist kaputt."
+     ],
+     "ev": "dass die Halle wegen Wasser im Keller geschlossen ist"
+    },
+    {
+     "q": "9. Mit einem leichten Schnupfen darf man spazieren gehen.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Wenn nur die Nase läuft, ist ein Spaziergang sogar gut."
+    },
+    {
+     "q": "10. Wie bekommt man mehr Ratschläge von der Sendung?",
+     "a": "Man schreibt eine E-Mail.",
+     "sai": [
+      "Man ruft die Ärztin an.",
+      "Man hört morgen wieder zu."
+     ],
+     "ev": "Weitere Tipps schicken wir Ihnen gern zu, schreiben Sie uns einfach eine E-Mail."
+    }
+   ]
+  },
+  {
+   "ma": "h2",
+   "ky_nang": "listen",
+   "ten": "Hören, Teil 2: Begrüßung im Kurhaus",
+   "diem": 5,
+   "loi_thoai": [
+    [
+     "Frau Thalmann",
+     "Guten Morgen, liebe Gäste, und willkommen im Kurhaus Bergblick! Ich bin Regina Thalmann und leite das Haus seit dem Frühjahr. Sie bleiben jetzt drei Wochen bei uns, und damit Sie sich schnell zurechtfinden, möchte ich Ihnen einiges erklären."
+    ],
+    [
+     "Frau Thalmann",
+     "Zuerst bekommt jeder von Ihnen heute einen Termin bei unserem Arzt. Er bespricht mit Ihnen, welche Übungen Ihnen guttun. Ihren persönlichen Plan finden Sie danach in dem Fach mit Ihrer Zimmernummer, gleich hier neben der Rezeption. Schauen Sie dort bitte jeden Abend nach, denn manchmal ändert sich etwas."
+    ],
+    [
+     "Frau Thalmann",
+     "Das Frühstück gibt es von sieben bis neun Uhr. Beim Mittagessen haben Sie einen festen Platz, damit Sie andere Gäste besser kennenlernen. Wer etwas nicht essen darf, sagt es bitte direkt in der Küche und nicht den Kellnern. So kommt die Information sicher an."
+    ],
+    [
+     "Frau Thalmann",
+     "Unser Schwimmbad ist das Herz des Hauses. Das Wasser kommt aus tausend Metern Tiefe und ist zweiunddreißig Grad warm. Bleiben Sie trotzdem nie länger als zwanzig Minuten darin, sonst wird der Körper zu müde. Vor dem Frühstück ist das Bad übrigens am schönsten, da sind Sie fast allein."
+    ],
+    [
+     "Frau Thalmann",
+     "Am Nachmittag haben Sie frei. Viele Gäste gehen in den Ort oder in den Wald. Wenn Sie wandern möchten, sagen Sie bitte an der Rezeption Bescheid, wohin Sie gehen. Letztes Jahr haben wir einen Gast bis Mitternacht gesucht. Er saß die ganze Zeit gemütlich in einem Gasthaus!"
+    ],
+    [
+     "Frau Thalmann",
+     "Besuch von Ihrer Familie ist immer am Wochenende möglich. Übernachten können Ihre Angehörigen bei uns leider nicht, aber wir haben eine Liste mit günstigen Pensionen. Heute Abend um acht spielt im Saal noch eine kleine Musikgruppe aus dem Dorf. Ich würde mich freuen, Sie dort alle zu sehen."
+    ]
+   ],
+   "cau": [
+    {
+     "q": "11. Wo erfahren die Gäste, was sie am nächsten Tag machen?",
+     "a": "In einem Fach.",
+     "sai": [
+      "Beim Arzt.",
+      "Beim Mittagessen."
+     ],
+     "ev": "Ihren persönlichen Plan finden Sie danach in dem Fach mit Ihrer Zimmernummer"
+    },
+    {
+     "q": "12. Wer bestimmte Speisen nicht verträgt, spricht mit …",
+     "a": "der Küche.",
+     "sai": [
+      "den Kellnern.",
+      "der Rezeption."
+     ],
+     "ev": "Wer etwas nicht essen darf, sagt es bitte direkt in der Küche und nicht den Kellnern."
+    },
+    {
+     "q": "13. Im Schwimmbad soll man …",
+     "a": "nicht zu lange bleiben.",
+     "sai": [
+      "nicht allein sein.",
+      "nicht vor dem Frühstück baden."
+     ],
+     "ev": "Bleiben Sie trotzdem nie länger als zwanzig Minuten darin"
+    },
+    {
+     "q": "14. Vor einer Wanderung soll man …",
+     "a": "sein Ziel nennen.",
+     "sai": [
+      "im Gasthaus anrufen.",
+      "eine Karte kaufen."
+     ],
+     "ev": "sagen Sie bitte an der Rezeption Bescheid, wohin Sie gehen"
+    },
+    {
+     "q": "15. Die Familie der Gäste …",
+     "a": "muss woanders schlafen.",
+     "sai": [
+      "darf nur abends kommen.",
+      "bekommt ein günstiges Zimmer im Kurhaus."
+     ],
+     "ev": "Übernachten können Ihre Angehörigen bei uns leider nicht"
+    }
+   ]
+  },
+  {
+   "ma": "h3",
+   "ky_nang": "listen",
+   "ten": "Hören, Teil 3: Ein Gespräch",
+   "diem": 7,
+   "loi_thoai": [
+    [
+     "Lars",
+     "Hallo Conny! Was ist denn mit deinem Arm passiert? Der ist ja ganz dick eingepackt!"
+    ],
+    [
+     "Conny",
+     "Hallo Lars. Gebrochen. Und jetzt rate mal, wo. Beim Skifahren? Beim Reiten? Nein, in meiner eigenen Küche! Ich bin auf einem Stück Gurke ausgerutscht."
+    ],
+    [
+     "Lars",
+     "Oje, du Arme! Tut es noch weh?"
+    ],
+    [
+     "Conny",
+     "Nur nachts. Schlimmer ist, dass es der rechte Arm ist. Ich kann nicht schreiben und nicht einmal eine Flasche öffnen. Im Büro bin ich deshalb noch vier Wochen krankgeschrieben."
+    ],
+    [
+     "Lars",
+     "Und wer hilft dir zu Hause? Dein Mann ist doch zurzeit in Portugal, oder?"
+    ],
+    [
+     "Conny",
+     "Ja, bis Ende des Monats, seine Firma baut dort ein Hotel. Zum Glück wohnt meine Schwester gleich um die Ecke. Sie kommt jeden Abend und kocht für mich. Dabei kann sie das eigentlich gar nicht so gut, aber das darfst du ihr nicht sagen!"
+    ],
+    [
+     "Lars",
+     "Keine Angst, ich sage nichts. Soll ich am Samstag für dich einkaufen? Ich fahre sowieso zum großen Markt."
+    ],
+    [
+     "Conny",
+     "Das wäre wirklich lieb. Ich schicke dir eine Liste, tippen geht ja auch mit links. Wie geht es dir denn? Spielst du noch Volleyball?"
+    ],
+    [
+     "Lars",
+     "Nein, damit habe ich im Sommer aufgehört, mein Rücken macht nicht mehr mit. Ich gehe jetzt zum Yoga."
+    ],
+    [
+     "Conny",
+     "Du beim Yoga? Früher hast du über mich gelacht, wenn ich davon erzählt habe!"
+    ],
+    [
+     "Lars",
+     "Ich weiß, das tut mir auch leid. Ich bin dort sogar der einzige Mann. Aber seit ich hingehe, schlafe ich viel besser, und die Schmerzen sind fast weg."
+    ],
+    [
+     "Conny",
+     "Das freut mich. Wenn mein Arm wieder gesund ist, komme ich mal mit. Wann ist denn dein Kurs?"
+    ],
+    [
+     "Lars",
+     "Immer mittwochs um sieben. Die erste Stunde ist umsonst. Aber werd erst mal gesund, und Finger weg von den Gurken!"
+    ],
+    [
+     "Conny",
+     "Versprochen. Ich esse jetzt nur noch Tomaten!"
+    ]
+   ],
+   "cau": [
+    {
+     "q": "16. Conny hat sich beim Sport verletzt.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "in meiner eigenen Küche"
+    },
+    {
+     "q": "17. Conny geht im Moment nicht zur Arbeit.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Im Büro bin ich deshalb noch vier Wochen krankgeschrieben."
+    },
+    {
+     "q": "18. Connys Mann arbeitet gerade im Ausland.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Ja, bis Ende des Monats, seine Firma baut dort ein Hotel."
+    },
+    {
+     "q": "19. Conny findet, dass ihre Schwester sehr gut kocht.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Dabei kann sie das eigentlich gar nicht so gut"
+    },
+    {
+     "q": "20. Lars will am Wochenende für Conny Lebensmittel besorgen.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Soll ich am Samstag für dich einkaufen?"
+    },
+    {
+     "q": "21. Lars hat sich schon früher für Yoga interessiert.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Früher hast du über mich gelacht, wenn ich davon erzählt habe!"
+    },
+    {
+     "q": "22. Conny möchte Lars später einmal zu seinem Kurs begleiten.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Wenn mein Arm wieder gesund ist, komme ich mal mit."
+    }
+   ]
+  },
+  {
+   "ma": "h4",
+   "ky_nang": "listen",
+   "ten": "Hören, Teil 4: Eine Diskussion",
+   "diem": 8,
+   "loi_thoai": [
+    [
+     "Moderatorin",
+     "Guten Tag, hier ist „Alltag heute“. Unser Thema: Brauchen Kinder mehr Sport? Im Studio sind Markus Fuchs, Trainer in einem Turnverein, und Irina Petrova, Kinderärztin und Mutter von drei Söhnen. Ich gebe zu, meine eigene Tochter würde am liebsten den ganzen Tag lesen. Frau Petrova, ist das schlimm?"
+    ],
+    [
+     "Frau Petrova",
+     "Lesen ist wunderbar! Aber ein Kind sollte sich jeden Tag eine Stunde bewegen. In meine Praxis kommen heute Sechsjährige mit Rückenschmerzen. Das habe ich vor zwanzig Jahren fast nie gesehen."
+    ],
+    [
+     "Herr Fuchs",
+     "Das merke ich auch beim Training. Manche Kinder können nicht auf einem Bein stehen oder rückwärts laufen. Früher haben sie das auf der Straße gelernt, ganz ohne Trainer."
+    ],
+    [
+     "Moderatorin",
+     "Müssen also alle Kinder in einen Verein?"
+    ],
+    [
+     "Frau Petrova",
+     "Nein, so meine ich das nicht. Mein mittlerer Sohn mochte keinen einzigen Verein. Er geht jetzt jeden Tag zu Fuß zur Schule und klettert auf Bäume. Das reicht völlig."
+    ],
+    [
+     "Herr Fuchs",
+     "Da bin ich nicht ganz Ihrer Meinung. Im Verein lernen Kinder nicht nur Bewegung. Sie lernen auch zu verlieren, zu warten und sich an Regeln zu halten. So etwas übt man allein auf dem Baum nicht."
+    ],
+    [
+     "Moderatorin",
+     "Viele Eltern sagen allerdings, dass Vereine zu teuer sind."
+    ],
+    [
+     "Herr Fuchs",
+     "Bei uns kostet es sechs Euro im Monat. Und wenn eine Familie das nicht bezahlen kann, finden wir immer eine Lösung. Niemand muss deswegen zu Hause bleiben. Mein größtes Problem ist, dass ich zu wenige Trainer habe."
+    ],
+    [
+     "Frau Petrova",
+     "Wichtig ist auch, was die Eltern selbst tun. Wer abends nur auf dem Sofa liegt, kann seinem Kind schlecht sagen, dass es rausgehen soll. Wir machen sonntags immer zusammen eine Radtour, bei jedem Wetter."
+    ],
+    [
+     "Moderatorin",
+     "Oh, da fühle ich mich angesprochen. Mein Fahrrad steht seit drei Jahren mit einem platten Reifen im Keller."
+    ],
+    [
+     "Herr Fuchs",
+     "Dann reparieren Sie es am besten zusammen mit Ihrer Tochter! Und noch etwas: Bitte schreien Sie nicht, wenn Ihr Kind beim Wettkampf einen Fehler macht. Manche Väter am Spielfeld sind wirklich schrecklich."
+    ],
+    [
+     "Frau Petrova",
+     "Das höre ich auch von Kindern in der Praxis. Einige bekommen vor jedem Spiel Bauchschmerzen. Sport muss Spaß machen, sonst hören sie mit vierzehn wieder auf."
+    ],
+    [
+     "Moderatorin",
+     "Vielen Dank für das Gespräch. Und ich gehe jetzt einen neuen Reifen kaufen!"
+    ]
+   ],
+   "cau": [
+    {
+     "q": "23. Wer sagt das? Kinder haben heute öfter gesundheitliche Probleme als früher.",
+     "a": "Frau Petrova",
+     "sai": [
+      "Moderatorin",
+      "Herr Fuchs"
+     ],
+     "ev": "In meine Praxis kommen heute Sechsjährige mit Rückenschmerzen. Das habe ich vor zwanzig Jahren fast nie gesehen."
+    },
+    {
+     "q": "24. Wer sagt das? Mein Kind sitzt am liebsten mit einem Buch zu Hause.",
+     "a": "Moderatorin",
+     "sai": [
+      "Herr Fuchs",
+      "Frau Petrova"
+     ],
+     "ev": "meine eigene Tochter würde am liebsten den ganzen Tag lesen"
+    },
+    {
+     "q": "25. Wer sagt das? Bewegung im Alltag ist genug, ein Verein ist nicht nötig.",
+     "a": "Frau Petrova",
+     "sai": [
+      "Moderatorin",
+      "Herr Fuchs"
+     ],
+     "ev": "Er geht jetzt jeden Tag zu Fuß zur Schule und klettert auf Bäume. Das reicht völlig."
+    },
+    {
+     "q": "26. Wer sagt das? In einer Gruppe lernt man auch, mit anderen umzugehen.",
+     "a": "Herr Fuchs",
+     "sai": [
+      "Moderatorin",
+      "Frau Petrova"
+     ],
+     "ev": "Sie lernen auch zu verlieren, zu warten und sich an Regeln zu halten."
+    },
+    {
+     "q": "27. Wer sagt das? Auch Kinder aus armen Familien können bei uns mitmachen.",
+     "a": "Herr Fuchs",
+     "sai": [
+      "Moderatorin",
+      "Frau Petrova"
+     ],
+     "ev": "Und wenn eine Familie das nicht bezahlen kann, finden wir immer eine Lösung."
+    },
+    {
+     "q": "28. Wer sagt das? Eltern sollen ein gutes Beispiel geben.",
+     "a": "Frau Petrova",
+     "sai": [
+      "Moderatorin",
+      "Herr Fuchs"
+     ],
+     "ev": "Wer abends nur auf dem Sofa liegt, kann seinem Kind schlecht sagen, dass es rausgehen soll."
+    },
+    {
+     "q": "29. Wer sagt das? Ich bin schon lange nicht mehr Rad gefahren.",
+     "a": "Moderatorin",
+     "sai": [
+      "Herr Fuchs",
+      "Frau Petrova"
+     ],
+     "ev": "Mein Fahrrad steht seit drei Jahren mit einem platten Reifen im Keller."
+    },
+    {
+     "q": "30. Wer sagt das? Eltern sollen ihre Kinder bei Wettkämpfen nicht unter Druck setzen.",
+     "a": "Herr Fuchs",
+     "sai": [
+      "Moderatorin",
+      "Frau Petrova"
+     ],
+     "ev": "Bitte schreien Sie nicht, wenn Ihr Kind beim Wettkampf einen Fehler macht."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,437 @@
+{
+ "ma": "goethe-b1-04-l",
+ "ten": "Goethe-Format B1 · Übungstest 4 · Lesen",
+ "cap": 3,
+ "phut": 65,
+ "chung_chi": "Format Goethe-Zertifikat B1 · Lesen",
+ "gioi_thieu": "Übungstest von Lernbuch mit eigenen Texten im Format der Prüfung Goethe-Zertifikat B1, Modul Lesen. Das ist keine offizielle Prüfung.",
+ "thang": {
+  "raw_max": 30,
+  "scaled_max": 100,
+  "factor": 3.33,
+  "pass_points": 60
+ },
+ "phan": [
+  {
+   "ma": "l1",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 1: Ein Blog",
+   "diem": 6,
+   "doan": [
+    "## Mit dem Nachtzug und ohne Koffer",
+    "Hallo aus Triest! Eigentlich sollte dieser Beitrag von Kroatien handeln, denn dort wollte ich meinen Urlaub verbringen. Aber von Anfang an lief alles anders als geplant, und inzwischen bin ich darüber sogar froh.",
+    "Angefangen hat es am Freitagabend in München. Ich hatte zum ersten Mal ein Bett in einem Nachtzug gebucht, weil ich nicht mehr fliegen möchte. In meinem Abteil waren schon zwei Studentinnen aus Polen und ein älterer Herr, der sofort Kekse verteilte. Wir haben uns bis nach Mitternacht unterhalten. Ich hatte befürchtet, dass ich kein Auge zumache, aber das Schaukeln des Zuges hat mich schnell müde gemacht, und ich habe wunderbar geschlafen.",
+    "Das böse Erwachen kam am Morgen: Mein Koffer war weg! Wahrscheinlich hat ihn jemand verwechselt, denn unter dem Bett stand ein fremder, der fast genauso aussah. Der Zugbegleiter war sehr hilfsbereit und hat gleich telefoniert. Trotzdem musste ich in Triest aussteigen, um im Büro der Bahn ein Formular auszufüllen. Mein Bus nach Kroatien war natürlich längst abgefahren.",
+    "So stand ich da, ohne Zahnbürste und ohne Plan. Eine Frau im Büro empfahl mir eine kleine Pension am Hafen, die von zwei Brüdern geführt wird. Als sie meine Geschichte hörten, liehen sie mir ein T-Shirt und gaben mir das Zimmer zum halben Preis. Am nächsten Tag zeigte mir einer von ihnen seine Lieblingsorte, die in keinem Reiseführer stehen. Da habe ich beschlossen, einfach hierzubleiben.",
+    "Heute, am fünften Tag, kam ein Anruf: Der Koffer ist gefunden. Er steht in Wien, und morgen soll er hier sein. Lustig, denn ich habe ihn kaum vermisst. Mein Tipp für euch: Nehmt weniger mit, dann könnt ihr auch weniger verlieren! Euer Kilian"
+   ],
+   "cau": [
+    {
+     "q": "1. Kilian wollte ursprünglich in ein anderes Land reisen.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Eigentlich sollte dieser Beitrag von Kroatien handeln, denn dort wollte ich meinen Urlaub verbringen."
+    },
+    {
+     "q": "2. Kilian fährt oft mit dem Nachtzug.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Ich hatte zum ersten Mal ein Bett in einem Nachtzug gebucht"
+    },
+    {
+     "q": "3. In der Nacht konnte Kilian nicht schlafen.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "ich habe wunderbar geschlafen"
+    },
+    {
+     "q": "4. Im Zug hat ihm niemand mit dem Problem geholfen.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Der Zugbegleiter war sehr hilfsbereit und hat gleich telefoniert."
+    },
+    {
+     "q": "5. Die Besitzer der Pension haben Kilian weniger bezahlen lassen.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "gaben mir das Zimmer zum halben Preis"
+    },
+    {
+     "q": "6. Als Kilian schreibt, hat er seinen Koffer noch nicht zurück.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Er steht in Wien, und morgen soll er hier sein."
+    }
+   ]
+  },
+  {
+   "ma": "l2",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 2: Zwei Zeitungstexte",
+   "diem": 6,
+   "doan": [
+    "## Text 1: Ein Dorf fährt selbst",
+    "Weil in Oberau der letzte Bus schon um 15 Uhr fuhr, haben die Bewohner die Sache selbst in die Hand genommen. Seit drei Jahren gibt es dort einen Bürgerbus. Am Steuer sitzen keine Angestellten, sondern Freiwillige, die in ihrer Freizeit fahren und dafür kein Geld bekommen.",
+    "Angefangen hat alles mit Rosa Weigl. Die 78-Jährige konnte nach einer Augenoperation nicht mehr Auto fahren und kam nicht mehr zum Arzt. Auf einer Versammlung im Gasthaus erzählte sie davon. Noch am selben Abend meldeten sich elf Leute, die helfen wollten. Die Gemeinde kaufte daraufhin einen Kleinbus mit acht Plätzen.",
+    "Heute verbindet der Bus Oberau sechsmal am Tag mit der nächsten Stadt. Eine Fahrt kostet zwei Euro, Schulkinder fahren umsonst. Für viele ältere Bewohner ist die Fahrt mehr als nur ein Weg von einem Ort zum anderen. „Manche steigen gar nicht aus“, erzählt der Fahrer Anton Huber. „Sie fahren eine Runde mit, weil es im Bus immer etwas zu lachen gibt.“ Nun sucht der Verein neue Fahrer, denn einige sind selbst schon über siebzig.",
+    "## Text 2: Urlaub mit der Schaufel",
+    "Andere liegen am Strand, Merle Janssen gräbt Löcher. Zwei Wochen lang hat die Zahnärztin aus Hannover in den Alpen Wanderwege repariert, die nach einem Unwetter kaputt waren. Bezahlt wurde sie dafür nicht. Unterkunft und Essen waren aber frei, nur die Anreise musste sie selbst übernehmen.",
+    "Organisiert werden solche Reisen von einem Verein, der jedes Jahr etwa neunzig Gruppen in die Berge schickt. Mitmachen kann jeder ab 18 Jahren, der gesund ist. Besondere Kenntnisse braucht man nicht. Gearbeitet wird sechs Stunden am Tag, der Mittwoch ist frei. „Am ersten Abend konnte ich meine Hände kaum bewegen“, erzählt Janssen. „Aber ich habe lange nicht mehr so gut geschlafen.“",
+    "Die Nachfrage ist groß, für den Sommer sind fast alle Plätze schon im Januar vergeben. Der Leiter des Vereins erklärt das so: Viele Menschen sitzen das ganze Jahr vor dem Computer und sehen am Abend nicht, was sie geschafft haben. Hier sei das anders. Merle Janssen hat sich für das nächste Jahr schon wieder angemeldet, und diesmal kommt ihr Mann mit."
+   ],
+   "cau": [
+    {
+     "q": "7. Der Text handelt davon, wie …",
+     "a": "Dorfbewohner ein Verkehrsproblem lösen.",
+     "sai": [
+      "ein Busunternehmen neue Kunden findet.",
+      "ältere Menschen das Autofahren lernen."
+     ],
+     "ev": "Weil in Oberau der letzte Bus schon um 15 Uhr fuhr, haben die Bewohner die Sache selbst in die Hand genommen."
+    },
+    {
+     "q": "8. Frau Weigl fuhr nicht mehr Auto, weil …",
+     "a": "sie nicht gut sah.",
+     "sai": [
+      "sie zu wenig Geld hatte.",
+      "der Arzt zu weit weg war."
+     ],
+     "ev": "Die 78-Jährige konnte nach einer Augenoperation nicht mehr Auto fahren"
+    },
+    {
+     "q": "9. Manche alten Leute fahren mit dem Bus, weil …",
+     "a": "sie Gesellschaft haben möchten.",
+     "sai": [
+      "die Fahrt für sie kostenlos ist.",
+      "sie als Fahrer arbeiten wollen."
+     ],
+     "ev": "Sie fahren eine Runde mit, weil es im Bus immer etwas zu lachen gibt."
+    },
+    {
+     "q": "10. Thema des Textes ist …",
+     "a": "eine freiwillige Arbeit im Urlaub.",
+     "sai": [
+      "ein Unwetter in den Bergen.",
+      "eine Ausbildung für Wanderführer."
+     ],
+     "ev": "Zwei Wochen lang hat die Zahnärztin aus Hannover in den Alpen Wanderwege repariert"
+    },
+    {
+     "q": "11. Die Teilnehmer bezahlen …",
+     "a": "nur die Fahrt.",
+     "sai": [
+      "das Essen.",
+      "einen Beitrag an den Verein."
+     ],
+     "ev": "nur die Anreise musste sie selbst übernehmen"
+    },
+    {
+     "q": "12. Der Leiter glaubt, dass die Teilnehmer …",
+     "a": "gern ein Ergebnis sehen.",
+     "sai": [
+      "am Computer zu wenig verdienen.",
+      "im Januar mehr Zeit haben."
+     ],
+     "ev": "Viele Menschen sitzen das ganze Jahr vor dem Computer und sehen am Abend nicht, was sie geschafft haben."
+    }
+   ]
+  },
+  {
+   "ma": "l3",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 3: Anzeigen",
+   "diem": 7,
+   "doan": [
+    "## Anzeige A: Städtereise Prag",
+    "Drei Tage Prag für 149 Euro! Abfahrt mit dem Reisebus jeden Freitag um 6 Uhr ab Dresden. Zwei Übernachtungen mit Frühstück im Zentrum, Stadtführung auf Deutsch inklusive. Mindestens 20 Teilnehmer.",
+    "## Anzeige B: Campingplatz Seerose",
+    "Direkt am Wasser, mit Spielplatz und kleinem Laden. Bei uns zelten Sie schon ab 12 Euro pro Nacht. Boote und Fahrräder können Sie leihen. Hunde sind an der Leine erlaubt. Geöffnet von April bis Oktober.",
+    "## Anzeige C: Fahrschule Tempo",
+    "Führerschein in den Ferien! In vier Wochen machen wir dich fit für die Prüfung. Theorie täglich von 9 bis 11 Uhr, auch auf Englisch, Türkisch und Arabisch. Informiere dich ohne Termin in unserem Büro.",
+    "## Anzeige D: Haustausch weltweit",
+    "Machen Sie Ferien in einer fremden Wohnung, während die Besitzer in Ihrer wohnen. So zahlen Sie nichts für die Unterkunft. Unsere Mitglieder kommen aus 40 Ländern. Jahresbeitrag 60 Euro.",
+    "## Anzeige E: Mitfahren statt allein fahren",
+    "In unserer App finden Sie Leute, die täglich die gleiche Strecke zur Arbeit fahren. Teilen Sie Auto und Benzinkosten. Alle Fahrer sind geprüft. Die Nutzung ist im ersten Monat kostenlos.",
+    "## Anzeige F: Reisen ohne Hindernisse",
+    "Wir organisieren Reisen für Menschen im Rollstuhl. Hotels, Busse und Ausflüge sind genau geprüft, und auf Wunsch begleitet Sie eine Pflegekraft. Fordern Sie unseren kostenlosen Katalog an.",
+    "## Anzeige G: Sprachferien auf Malta",
+    "Vormittags Englischunterricht, nachmittags Strand und Sport: zwei Wochen für Jugendliche von 13 bis 17 Jahren. Betreuung rund um die Uhr, Unterkunft in Gastfamilien. Flug ab Frankfurt im Preis enthalten.",
+    "## Anzeige H: Fundbüro der Verkehrsbetriebe",
+    "Schirm, Tasche oder Telefon im Bus vergessen? Gefundene Dinge heben wir vier Wochen auf. Geöffnet montags bis donnerstags von 10 bis 17 Uhr. Am Telefon geben wir leider keine Auskunft.",
+    "## Anzeige I: Wohnmobil mieten",
+    "Machen Sie Urlaub, wo es Ihnen gefällt! Unsere Wohnmobile haben zwei bis sechs Schlafplätze, Küche und Bad. Ab 85 Euro am Tag, Bettwäsche und Geschirr inklusive. Der normale Führerschein genügt.",
+    "## Anzeige J: Radtour mit Gepäckservice",
+    "In acht Tagen an der Elbe entlang bis nach Hamburg. Sie fahren in Ihrem Tempo, wir bringen Ihren Koffer jeden Tag in das nächste Hotel. Karten und Pannenhilfe inklusive. Leihräder gegen Aufpreis."
+   ],
+   "cau": [
+    {
+     "q": "13. Frau Sommer fährt jeden Tag allein mit dem Auto ins Büro. Das ist ihr zu teuer.",
+     "a": "Anzeige E",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J",
+      "Keine Anzeige passt."
+     ],
+     "ev": "Teilen Sie Auto und Benzinkosten."
+    },
+    {
+     "q": "14. Herr Neumann kann nicht laufen und möchte eine Reise nach Spanien machen.",
+     "a": "Anzeige F",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J",
+      "Keine Anzeige passt."
+     ],
+     "ev": "Wir organisieren Reisen für Menschen im Rollstuhl."
+    },
+    {
+     "q": "15. Die Familie Adeyemi möchte drei Wochen ins Ausland, hat aber kein Geld für ein Hotel. Sie würde ihre eigene Wohnung anbieten.",
+     "a": "Anzeige D",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J",
+      "Keine Anzeige passt."
+     ],
+     "ev": "Machen Sie Ferien in einer fremden Wohnung, während die Besitzer in Ihrer wohnen."
+    },
+    {
+     "q": "16. Bruno, 15, hat schlechte Noten in Englisch. Er soll in den Ferien lernen, möchte aber auch Spaß haben.",
+     "a": "Anzeige G",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J",
+      "Keine Anzeige passt."
+     ],
+     "ev": "Vormittags Englischunterricht, nachmittags Strand und Sport"
+    },
+    {
+     "q": "17. Lea und Max möchten eine lange Radreise machen, aber nichts tragen.",
+     "a": "Anzeige J",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Keine Anzeige passt."
+     ],
+     "ev": "wir bringen Ihren Koffer jeden Tag in das nächste Hotel"
+    },
+    {
+     "q": "18. Frau Kim sucht einen günstigen Flug nach Seoul für die Weihnachtszeit.",
+     "a": "Keine Anzeige passt.",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J"
+     ],
+     "ev": null
+    },
+    {
+     "q": "19. Amal hat gestern ihren Rucksack in der Straßenbahn liegen lassen.",
+     "a": "Anzeige H",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige I",
+      "Anzeige J",
+      "Keine Anzeige passt."
+     ],
+     "ev": "Gefundene Dinge heben wir vier Wochen auf."
+    }
+   ]
+  },
+  {
+   "ma": "l4",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 4: Meinungen",
+   "diem": 7,
+   "doan": [
+    "Auf der Internetseite einer Stadt wird über die Frage diskutiert: Sollen private Autos in der Innenstadt verboten werden?",
+    "## Ulrike, 44",
+    "Ich habe einen kleinen Buchladen in der Marktstraße. Viele Kollegen haben Angst, dass die Kunden wegbleiben. Als die Straße letzten Sommer wegen Bauarbeiten gesperrt war, habe ich aber mehr verkauft als sonst. Die Leute sind langsamer gegangen und haben in die Fenster geschaut. Meinetwegen kann die Straße für immer autofrei sein.",
+    "## Günther, 70",
+    "Meine Frau kann nur noch wenige Schritte gehen. Zum Arzt in der Rathausgasse müssen wir einmal pro Woche. Mit dem Bus ist das unmöglich. Wer so etwas fordert, ist jung und gesund und denkt nicht an uns. Da mache ich nicht mit.",
+    "## Dilara, 31",
+    "Jeden Morgen bringe ich meinen Sohn mit dem Fahrrad in den Kindergarten, und jeden Morgen habe ich Angst. Die Autos fahren so nah an uns vorbei! Natürlich brauchen Ärzte und Handwerker eine Ausnahme. Aber alle anderen haben mit ihrem Auto im Zentrum nichts zu suchen.",
+    "## Sven, 52",
+    "Ich fahre selbst meistens mit der Bahn und finde Staus schrecklich. Trotzdem löst man das Problem so nicht. Die Autos verschwinden ja nicht, sie stehen dann nur in den Straßen nebenan, nämlich bei mir. Erst müssen bessere Busse her, vorher unterschreibe ich nichts.",
+    "## Nele, 19",
+    "Meine Freunde und ich haben alle keinen Führerschein, und wir vermissen auch nichts. Wo heute Autos parken, könnten Bäume stehen und Bänke für alle. In anderen Städten geht das doch auch! Ich verstehe nicht, worauf wir noch warten.",
+    "## Radu, 39",
+    "Am Anfang habe ich über die Idee gelacht, denn ohne Auto könnte ich mir mein Leben nicht vorstellen. Dann war ich im Urlaub in einer Stadt, in der man im Zentrum nur Schritte und Stimmen hört. Das hat mich überzeugt. Mein Auto lasse ich gern am Stadtrand stehen, wenn alle es tun.",
+    "## Heike, 58",
+    "Ich arbeite als Krankenschwester in der Stadt, und mein Dienst endet oft um Mitternacht. Um diese Zeit fährt kein Bus mehr in mein Dorf. Soll ich zu Fuß nach Hause gehen? Schöne Bänke sind nett, aber an Menschen wie mich denkt bei diesem Plan keiner. Ich hoffe, dass er nie Wirklichkeit wird."
+   ],
+   "cau": [
+    {
+     "q": "20. Ist Ulrike für ein Verbot von privaten Autos in der Innenstadt?",
+     "a": "Ja",
+     "sai": [
+      "Nein"
+     ],
+     "ev": "Meinetwegen kann die Straße für immer autofrei sein."
+    },
+    {
+     "q": "21. Ist Günther für ein Verbot von privaten Autos in der Innenstadt?",
+     "a": "Nein",
+     "sai": [
+      "Ja"
+     ],
+     "ev": "Wer so etwas fordert, ist jung und gesund und denkt nicht an uns. Da mache ich nicht mit."
+    },
+    {
+     "q": "22. Ist Dilara für ein Verbot von privaten Autos in der Innenstadt?",
+     "a": "Ja",
+     "sai": [
+      "Nein"
+     ],
+     "ev": "Aber alle anderen haben mit ihrem Auto im Zentrum nichts zu suchen."
+    },
+    {
+     "q": "23. Ist Sven für ein Verbot von privaten Autos in der Innenstadt?",
+     "a": "Nein",
+     "sai": [
+      "Ja"
+     ],
+     "ev": "Trotzdem löst man das Problem so nicht."
+    },
+    {
+     "q": "24. Ist Nele für ein Verbot von privaten Autos in der Innenstadt?",
+     "a": "Ja",
+     "sai": [
+      "Nein"
+     ],
+     "ev": "Ich verstehe nicht, worauf wir noch warten."
+    },
+    {
+     "q": "25. Ist Radu für ein Verbot von privaten Autos in der Innenstadt?",
+     "a": "Ja",
+     "sai": [
+      "Nein"
+     ],
+     "ev": "Das hat mich überzeugt. Mein Auto lasse ich gern am Stadtrand stehen, wenn alle es tun."
+    },
+    {
+     "q": "26. Ist Heike für ein Verbot von privaten Autos in der Innenstadt?",
+     "a": "Nein",
+     "sai": [
+      "Ja"
+     ],
+     "ev": "Ich hoffe, dass er nie Wirklichkeit wird."
+    }
+   ]
+  },
+  {
+   "ma": "l5",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 5: Mietbedingungen",
+   "diem": 4,
+   "doan": [
+    "## Fahrräder mieten: Was Sie wissen müssen",
+    "## Anmeldung",
+    "Für die Miete brauchen Sie einen gültigen Ausweis und eine Telefonnummer, unter der wir Sie erreichen können. Kinder unter 14 Jahren dürfen nur zusammen mit Erwachsenen fahren. Als Sicherheit bezahlen Sie 50 Euro pro Rad. Dieses Geld erhalten Sie zurück, wenn Sie das Rad ohne Schäden abgeben.",
+    "## Unterwegs",
+    "Prüfen Sie vor der Abfahrt die Bremsen und das Licht. Einen Helm leihen wir Ihnen kostenlos. Schließen Sie das Rad immer an, auch wenn Sie es nur kurz stehen lassen. Wenn es trotzdem gestohlen wird, gehen Sie zuerst zur Polizei und rufen Sie uns danach an.",
+    "## Pannen",
+    "Bei einem platten Reifen helfen wir Ihnen im Umkreis von 20 Kilometern. Unser Mitarbeiter kommt zu Ihnen und bringt ein anderes Rad mit. Bitte lassen Sie das Rad nicht in einer fremden Werkstatt reparieren, denn diese Kosten übernehmen wir nicht.",
+    "## Rückgabe",
+    "Bringen Sie das Rad bis 18.30 Uhr zurück. Für jede Stunde Verspätung berechnen wir 5 Euro. Wenn Sie erst nach Ladenschluss kommen, stellen Sie das Rad in den Hof und werfen Sie den Schlüssel in den Briefkasten. Im Winter, von November bis Februar, ist unser Geschäft montags geschlossen."
+   ],
+   "cau": [
+    {
+     "q": "27. Die 50 Euro bekommt man zurück, wenn …",
+     "a": "das Rad in Ordnung ist.",
+     "sai": [
+      "man das Rad pünktlich bringt.",
+      "man einen Ausweis zeigt."
+     ],
+     "ev": "Dieses Geld erhalten Sie zurück, wenn Sie das Rad ohne Schäden abgeben."
+    },
+    {
+     "q": "28. Wenn das Rad gestohlen wurde, informiert man zuerst …",
+     "a": "die Polizei.",
+     "sai": [
+      "das Geschäft.",
+      "eine Werkstatt."
+     ],
+     "ev": "gehen Sie zuerst zur Polizei und rufen Sie uns danach an"
+    },
+    {
+     "q": "29. Bei einer Panne in der Nähe …",
+     "a": "bekommt man ein neues Rad gebracht.",
+     "sai": [
+      "repariert man das Rad selbst.",
+      "bezahlt das Geschäft jede Werkstatt."
+     ],
+     "ev": "Unser Mitarbeiter kommt zu Ihnen und bringt ein anderes Rad mit."
+    },
+    {
+     "q": "30. Wer das Rad am späten Abend zurückbringt, …",
+     "a": "lässt es im Hof stehen.",
+     "sai": [
+      "nimmt es mit nach Hause.",
+      "gibt es am Montag ab."
+     ],
+     "ev": "stellen Sie das Rad in den Hof und werfen Sie den Schlüssel in den Briefkasten"
+    }
+   ]
+  }
+ ]
+}

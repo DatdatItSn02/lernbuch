@@ -1,0 +1,140 @@
+{
+ "ma": "goethe-b1-02-s",
+ "ten": "Goethe-Format B1 · Übungstest 2 · Schreiben",
+ "cap": 3,
+ "phut": 60,
+ "chung_chi": "Format Goethe-Zertifikat B1 · Schreiben",
+ "gioi_thieu": "Übungstest von Lernbuch mit eigenen Texten im Format der Prüfung Goethe-Zertifikat B1, Modul Schreiben. Das ist keine offizielle Prüfung.",
+ "thang": {
+  "raw_max": 100,
+  "scaled_max": 100,
+  "factor": 1,
+  "pass_points": 60
+ },
+ "phan": [
+  {
+   "ma": "s1",
+   "ky_nang": "write",
+   "ten": "Schreiben, Aufgabe 1: Eine E-Mail",
+   "diem": 40,
+   "kieu": "free",
+   "bang": "G-B1-P1",
+   "so_tu": 80,
+   "de": "Sie haben vor zwei Wochen eine neue Arbeit angefangen. Ein Freund hat Ihnen beim Schreiben der Bewerbung geholfen und möchte wissen, wie es läuft.\n\nSchreiben Sie ungefähr 80 Wörter und gehen Sie auf alle drei Punkte ein. Denken Sie an Anrede und Gruß.",
+   "y": [
+    "Erzählen Sie: Wie war Ihr erster Arbeitstag?",
+    "Erklären Sie: Was finden Sie an der neuen Arbeit noch schwierig?",
+    "Laden Sie Ihren Freund als Dank zu etwas ein."
+   ],
+   "tieu_chi": [
+    {
+     "code": "task",
+     "name": "Erfüllung",
+     "max": 10,
+     "desc": "Alle Punkte sind bearbeitet, Textsorte und Register passen."
+    },
+    {
+     "code": "coherence",
+     "name": "Kohärenz",
+     "max": 10,
+     "desc": "Der Text ist logisch aufgebaut, die Sätze sind verbunden."
+    },
+    {
+     "code": "vocab",
+     "name": "Wortschatz",
+     "max": 10,
+     "desc": "Die Wörter passen zum Thema und zum Niveau B1."
+    },
+    {
+     "code": "grammar",
+     "name": "Strukturen",
+     "max": 10,
+     "desc": "Die Sätze sind verständlich, Fehler stören das Verstehen kaum."
+    }
+   ],
+   "mau": "Lieber Daniel,\n\nich habe die Stelle, und das verdanke ich auch dir! Mein erster Tag war aufregend. Die Chefin hat mir alle Kollegen vorgestellt, und mittags sind wir zusammen essen gegangen.\n\nSchwierig finde ich noch das Telefonieren, weil manche Kunden sehr schnell sprechen. Dann muss ich oft nachfragen. Aber jeden Tag geht es ein bisschen besser.\n\nWeil du mir so geholfen hast, möchte ich dich zum Essen einladen. Hast du am Freitagabend Zeit? Ich kenne ein gutes indisches Restaurant am Bahnhof.\n\nViele Grüße\nMinh"
+  },
+  {
+   "ma": "s2",
+   "ky_nang": "write",
+   "ten": "Schreiben, Aufgabe 2: Meinung im Forum",
+   "diem": 40,
+   "kieu": "free",
+   "bang": "G-B1-P2",
+   "so_tu": 80,
+   "de": "Auf einer Internetseite geht es um das Thema „Lieber viel Geld oder viel Freizeit?“. Sie lesen dort die Meinung von Katja: „Ich arbeite fünfzig Stunden in der Woche und finde das richtig. Wer jung ist, soll viel verdienen und sparen. Ausruhen kann man sich, wenn man alt ist. Hobbys kosten nur Zeit und Geld.“\n\nSchreiben Sie Ihre Meinung dazu, ungefähr 80 Wörter.",
+   "y": [
+    "Ihre Meinung",
+    "Begründung oder Beispiel"
+   ],
+   "tieu_chi": [
+    {
+     "code": "task",
+     "name": "Erfüllung",
+     "max": 10,
+     "desc": "Alle Punkte sind bearbeitet, Textsorte und Register passen."
+    },
+    {
+     "code": "coherence",
+     "name": "Kohärenz",
+     "max": 10,
+     "desc": "Der Text ist logisch aufgebaut, die Sätze sind verbunden."
+    },
+    {
+     "code": "vocab",
+     "name": "Wortschatz",
+     "max": 10,
+     "desc": "Die Wörter passen zum Thema und zum Niveau B1."
+    },
+    {
+     "code": "grammar",
+     "name": "Strukturen",
+     "max": 10,
+     "desc": "Die Sätze sind verständlich, Fehler stören das Verstehen kaum."
+    }
+   ],
+   "mau": "Hallo Katja,\n\nich finde es gut, dass du so fleißig bist. Trotzdem bin ich anderer Meinung. Natürlich braucht jeder Geld für die Miete und das Essen. Aber wer immer nur arbeitet, wird irgendwann krank.\n\nMein Onkel hat früher auch jeden Tag bis abends gearbeitet. Mit fünfzig hatte er Probleme mit dem Herzen. Jetzt arbeitet er weniger, und er sagt, dass er viel glücklicher ist. Außerdem ist die Familie wichtig, denn die Kinder sind nur einmal klein. Deshalb verdiene ich lieber etwas weniger und habe dafür Zeit für meine Freunde."
+  },
+  {
+   "ma": "s3",
+   "ky_nang": "write",
+   "ten": "Schreiben, Aufgabe 3: Eine formelle E-Mail",
+   "diem": 20,
+   "kieu": "free",
+   "bang": "G-B1-P3",
+   "so_tu": 40,
+   "de": "Sie besuchen abends einen Computerkurs. Am nächsten Dienstag können Sie nicht zum Unterricht kommen. Ihr Kursleiter heißt Herr Wolter. Schreiben Sie ihm eine E-Mail. Nennen Sie den Grund und bitten Sie freundlich um die Übungen von diesem Abend.\n\nSchreiben Sie ungefähr 40 Wörter. Denken Sie an Anrede und Gruß.",
+   "y": [
+    "Grund für Ihr Fehlen",
+    "Bitte um die Übungen"
+   ],
+   "tieu_chi": [
+    {
+     "code": "task",
+     "name": "Erfüllung",
+     "max": 5,
+     "desc": "Alle Punkte sind bearbeitet, Textsorte und Register passen."
+    },
+    {
+     "code": "coherence",
+     "name": "Kohärenz",
+     "max": 5,
+     "desc": "Der Text ist logisch aufgebaut, die Sätze sind verbunden."
+    },
+    {
+     "code": "vocab",
+     "name": "Wortschatz",
+     "max": 5,
+     "desc": "Die Wörter passen zum Thema und zum Niveau B1."
+    },
+    {
+     "code": "grammar",
+     "name": "Strukturen",
+     "max": 5,
+     "desc": "Die Sätze sind verständlich, Fehler stören das Verstehen kaum."
+    }
+   ],
+   "mau": "Sehr geehrter Herr Wolter,\n\nleider kann ich am nächsten Dienstag nicht am Kurs teilnehmen, weil ich beruflich nach Hamburg fahren muss. Könnten Sie mir bitte die Übungen per E-Mail schicken? Dann kann ich sie zu Hause machen und bin in der Woche danach wieder dabei.\n\nVielen Dank im Voraus!\n\nMit freundlichen Grüßen\nMinh Tran"
+  }
+ ]
+}

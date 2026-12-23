@@ -1,0 +1,436 @@
+{
+ "ma": "goethe-b1-02-l",
+ "ten": "Goethe-Format B1 · Übungstest 2 · Lesen",
+ "cap": 3,
+ "phut": 65,
+ "chung_chi": "Format Goethe-Zertifikat B1 · Lesen",
+ "gioi_thieu": "Übungstest von Lernbuch mit eigenen Texten im Format der Prüfung Goethe-Zertifikat B1, Modul Lesen. Das ist keine offizielle Prüfung.",
+ "thang": {
+  "raw_max": 30,
+  "scaled_max": 100,
+  "factor": 3.33,
+  "pass_points": 60
+ },
+ "phan": [
+  {
+   "ma": "l1",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 1: Ein Blog",
+   "diem": 6,
+   "doan": [
+    "## Mein erster Monat in der Backstube",
+    "Um halb drei klingelt mein Wecker. Ja, richtig gelesen, mitten in der Nacht! Seit vier Wochen mache ich eine Ausbildung als Bäcker, und an diese Uhrzeit habe ich mich noch immer nicht gewöhnt. Meine Freunde kommen gerade von einer Party, wenn ich zur Arbeit fahre. Das ist manchmal komisch, aber die leeren Straßen haben auch etwas Schönes.",
+    "Eigentlich hatte ich etwas ganz anderes vor. Nach der Schule habe ich zwei Jahre Informatik studiert, vor allem weil mein Vater sich das wünschte. Die Prüfungen habe ich bestanden, sogar mit guten Noten. Aber den ganzen Tag vor dem Bildschirm zu sitzen, hat mich unglücklich gemacht. Als ich meinen Eltern sagte, dass ich aufhöre, gab es erst einmal großen Ärger. Mein Vater hat eine Woche lang kaum mit mir gesprochen. Inzwischen fragt er jeden Sonntag, ob ich Brötchen mitbringe.",
+    "In der Bäckerei sind wir zu sechst. Meine Chefin, Frau Petersen, ist streng, aber fair. Am zweiten Tag habe ich Zucker und Salz verwechselt, und vierzig Kuchen waren nicht mehr zu retten. Ich dachte, jetzt schickt sie mich nach Hause. Sie hat aber nur gelacht und gesagt, dass ihr als Lehrling genau dasselbe passiert ist. Seitdem probiere ich lieber einmal zu viel.",
+    "Anstrengend ist der Beruf trotzdem. Die Mehlsäcke sind schwer, und im Sommer wird es am Ofen sicher unerträglich heiß. Zweimal pro Woche habe ich außerdem Unterricht in der Berufsschule. Dort bin ich mit dreiundzwanzig der Älteste, was mich überhaupt nicht stört. Dafür habe ich schon mittags frei und kann an den See fahren, wenn alle anderen noch arbeiten. Ob ich später eine eigene Bäckerei aufmache? Das fragen mich viele. Darüber denke ich nach, wenn ich die Ausbildung geschafft habe. Jetzt muss ich ins Bett, es ist schon sieben Uhr abends! Euer Emil"
+   ],
+   "cau": [
+    {
+     "q": "1. Emil fällt es noch schwer, so früh aufzustehen.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "an diese Uhrzeit habe ich mich noch immer nicht gewöhnt"
+    },
+    {
+     "q": "2. Emil hat sein Studium beendet, weil er die Prüfungen nicht geschafft hat.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Die Prüfungen habe ich bestanden, sogar mit guten Noten."
+    },
+    {
+     "q": "3. Sein Vater war am Anfang gegen die Entscheidung von Emil.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Mein Vater hat eine Woche lang kaum mit mir gesprochen."
+    },
+    {
+     "q": "4. Wegen seines Fehlers musste Emil nach Hause gehen.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Sie hat aber nur gelacht und gesagt, dass ihr als Lehrling genau dasselbe passiert ist."
+    },
+    {
+     "q": "5. Emil findet es gut, dass er am Nachmittag Zeit hat.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Dafür habe ich schon mittags frei und kann an den See fahren"
+    },
+    {
+     "q": "6. Emil plant schon genau, wann er eine eigene Bäckerei eröffnet.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Darüber denke ich nach, wenn ich die Ausbildung geschafft habe."
+    }
+   ]
+  },
+  {
+   "ma": "l2",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 2: Zwei Zeitungstexte",
+   "diem": 6,
+   "doan": [
+    "## Text 1: Vier Tage sind genug",
+    "Beim Heizungsbauer Rohde in Bielefeld ist freitags niemand im Büro. Seit einem Jahr arbeiten die 28 Angestellten nur noch von Montag bis Donnerstag. Sie bekommen dafür genauso viel Geld wie vorher, arbeiten aber jeden Tag eine Stunde länger. Insgesamt sind es also fünf Stunden weniger pro Woche.",
+    "Chefin Katrin Rohde hatte vor allem einen Grund: Sie fand keine neuen Mitarbeiter mehr. „Auf unsere Anzeigen hat sich monatelang kein Mensch gemeldet“, erzählt sie. Nachdem sie die kürzere Woche angekündigt hatte, kamen innerhalb von zwei Wochen dreißig Bewerbungen. Drei neue Leute hat sie eingestellt.",
+    "Manche Kunden waren zuerst nicht begeistert. Für Notfälle gibt es deshalb freitags eine Telefonnummer, bei der sich die Kollegen abwechseln. Angerufen wird dort aber selten. Und die Arbeit? Die Firma schafft heute sogar etwas mehr Aufträge als früher. Denn die Monteure fahren einmal weniger zu den Baustellen und sind auch seltener krank. Zurück zur alten Woche möchte bei Rohde deshalb keiner.",
+    "## Text 2: Mit 58 noch einmal Lehrling",
+    "Zwischen den Jugendlichen der Berufsschule in Rostock fällt Gudrun Harms sofort auf. Die 58-Jährige lernt den Beruf der Erzieherin, zusammen mit Klassenkameraden, die ihre Enkel sein könnten. „Am ersten Tag dachten alle, ich sei die neue Lehrerin“, sagt sie und lacht.",
+    "Mehr als dreißig Jahre lang hat Gudrun Harms in einem Reisebüro gearbeitet. Weil immer mehr Menschen ihre Reisen im Internet buchen, musste das Geschäft schließen. Einfach zu Hause bleiben wollte sie nicht. Eine Beraterin beim Arbeitsamt erzählte ihr, dass überall Erzieher fehlen. Nach einem Praktikum in einem Kindergarten war ihr klar: Das ist es.",
+    "Das Lernen fällt ihr nicht immer leicht. Für Mathematik hilft ihr ein Mitschüler, dafür liest sie seine Texte und verbessert sie. Finanziell muss sie zurzeit vorsichtig sein, denn sie bekommt nur wenig Unterstützung und fährt deshalb dieses Jahr nicht in den Urlaub. Im Kindergarten dagegen fühlt sie sich vom ersten Tag an wohl. „Die Kinder fragen nicht, wie alt ich bin. Sie fragen, ob ich mitspiele.“"
+   ],
+   "cau": [
+    {
+     "q": "7. Der Text handelt von einer Firma, die …",
+     "a": "ihre Arbeitszeit geändert hat.",
+     "sai": [
+      "freitags neue Kunden sucht.",
+      "wegen vieler Aufträge umziehen muss."
+     ],
+     "ev": "Seit einem Jahr arbeiten die 28 Angestellten nur noch von Montag bis Donnerstag."
+    },
+    {
+     "q": "8. Frau Rohde wollte mit der Änderung …",
+     "a": "Personal finden.",
+     "sai": [
+      "Geld sparen.",
+      "Kunden gewinnen."
+     ],
+     "ev": "Sie fand keine neuen Mitarbeiter mehr."
+    },
+    {
+     "q": "9. Seit der Änderung …",
+     "a": "fehlen die Mitarbeiter weniger oft.",
+     "sai": [
+      "verdienen die Mitarbeiter weniger.",
+      "beschweren sich viele Kunden am Telefon."
+     ],
+     "ev": "Denn die Monteure fahren einmal weniger zu den Baustellen und sind auch seltener krank."
+    },
+    {
+     "q": "10. Im Text geht es vor allem um …",
+     "a": "einen neuen Beruf im höheren Alter.",
+     "sai": [
+      "Probleme von Jugendlichen in der Schule.",
+      "die Arbeit in einem Reisebüro."
+     ],
+     "ev": "Die 58-Jährige lernt den Beruf der Erzieherin"
+    },
+    {
+     "q": "11. Frau Harms verlor ihre Stelle, weil …",
+     "a": "es ihre Firma nicht mehr gibt.",
+     "sai": [
+      "sie lange krank war.",
+      "sie zu alt für den Beruf war."
+     ],
+     "ev": "Weil immer mehr Menschen ihre Reisen im Internet buchen, musste das Geschäft schließen."
+    },
+    {
+     "q": "12. Ein Mitschüler …",
+     "a": "unterstützt sie in einem Fach.",
+     "sai": [
+      "korrigiert ihre Texte.",
+      "fährt mit ihr in den Urlaub."
+     ],
+     "ev": "Für Mathematik hilft ihr ein Mitschüler"
+    }
+   ]
+  },
+  {
+   "ma": "l3",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 3: Anzeigen",
+   "diem": 7,
+   "doan": [
+    "## Anzeige A: Café Morgenrot",
+    "Wir suchen freundliche Hilfe im Service, samstags und sonntags von 8 bis 14 Uhr. Erfahrung ist nicht nötig, wir zeigen Ihnen alles. 14 Euro pro Stunde plus Trinkgeld. Mindestalter 18 Jahre.",
+    "## Anzeige B: Bewerbung mit Erfolg",
+    "An einem Wochenende lernen Sie, wie man einen modernen Lebenslauf schreibt und im Gespräch überzeugt. Kleine Gruppen, persönliche Tipps. Kosten: 90 Euro, für Arbeitslose kostenlos. Nächster Kurs am 12. Mai.",
+    "## Anzeige C: Nachtwache gesucht",
+    "Unser Seniorenheim braucht eine Pflegekraft mit abgeschlossener Ausbildung für die Nacht, vier Nächte pro Woche. Wir bieten gutes Gehalt, sechs Wochen Urlaub und auf Wunsch ein Zimmer im Haus.",
+    "## Anzeige D: Ferienjob in der Gärtnerei",
+    "Schülerinnen und Schüler ab 16 aufgepasst! Von Juli bis August kannst du bei uns Pflanzen gießen, verkaufen und an der frischen Luft arbeiten. Fünf Stunden am Tag, 12 Euro pro Stunde.",
+    "## Anzeige E: Sprachschule Lingua Plus",
+    "Deutsch für den Beruf: Telefonieren, E-Mails schreiben, Besprechungen. Zweimal pro Woche abends ab 18.30 Uhr, auch online. Voraussetzung ist das Niveau A2. Der Einstufungstest ist kostenlos.",
+    "## Anzeige F: Fahrer für Bio-Lieferdienst",
+    "Sie fahren gern Auto und mögen Kontakt mit Menschen? Liefern Sie unsere Gemüsekisten aus, dienstags und donnerstags vormittags. Führerschein notwendig, das Auto stellen wir. Auch für Rentner geeignet.",
+    "## Anzeige G: Tag der offenen Tür",
+    "Das Berufszentrum West öffnet am 3. Juni seine Werkstätten. Probieren Sie zwanzig Berufe selbst aus, vom Tischler bis zur Köchin. Unsere Lehrlinge beantworten Ihre Fragen. Eintritt frei, von 10 bis 17 Uhr.",
+    "## Anzeige H: Büroplatz zu vermieten",
+    "Sie arbeiten selbstständig und möchten nicht mehr allein am Küchentisch sitzen? Mieten Sie einen Schreibtisch in unserem Gemeinschaftsbüro, tageweise oder für den ganzen Monat. Drucker, Internet und Kaffee inklusive.",
+    "## Anzeige I: Meisterschule am Abend",
+    "Sie haben Ihre Ausbildung beendet und wollen mehr Verantwortung? Bei uns machen Sie in zwei Jahren den Meister im Friseurhandwerk, neben dem Beruf, immer montags und mittwochs. Ratenzahlung möglich.",
+    "## Anzeige J: Babysitter-Schein",
+    "In acht Stunden lernst du alles über Spiele, Schlaf und Erste Hilfe bei kleinen Kindern. Am Ende bekommst du ein Zertifikat, und wir vermitteln dich an Familien in deiner Nähe. Ab 14 Jahren, 35 Euro."
+   ],
+   "cau": [
+    {
+     "q": "13. Lukas, 17, geht noch zur Schule. Er möchte im Sommer draußen arbeiten und etwas verdienen.",
+     "a": "Anzeige D",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J",
+      "Keine Anzeige passt."
+     ],
+     "ev": "Von Juli bis August kannst du bei uns Pflanzen gießen, verkaufen und an der frischen Luft arbeiten."
+    },
+    {
+     "q": "14. Frau Ivanova arbeitet tagsüber in einer Firma und möchte sicherer mit Kunden telefonieren.",
+     "a": "Anzeige E",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J",
+      "Keine Anzeige passt."
+     ],
+     "ev": "Deutsch für den Beruf: Telefonieren, E-Mails schreiben, Besprechungen."
+    },
+    {
+     "q": "15. Mariam weiß noch nicht, was sie werden will. Sie möchte verschiedene Berufe kennenlernen.",
+     "a": "Anzeige G",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J",
+      "Keine Anzeige passt."
+     ],
+     "ev": "Probieren Sie zwanzig Berufe selbst aus, vom Tischler bis zur Köchin."
+    },
+    {
+     "q": "16. Herr Engel ist seit Kurzem in Rente. Er sucht eine leichte Arbeit am Vormittag, bei der er Leute trifft.",
+     "a": "Anzeige F",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J",
+      "Keine Anzeige passt."
+     ],
+     "ev": "Auch für Rentner geeignet."
+    },
+    {
+     "q": "17. Selma ist Grafikerin und hat keine Kollegen. Sie möchte nicht mehr zu Hause arbeiten.",
+     "a": "Anzeige H",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige I",
+      "Anzeige J",
+      "Keine Anzeige passt."
+     ],
+     "ev": "Mieten Sie einen Schreibtisch in unserem Gemeinschaftsbüro, tageweise oder für den ganzen Monat."
+    },
+    {
+     "q": "18. Rafael sucht einen Computerkurs für Anfänger, weil er im Beruf Tabellen schreiben muss.",
+     "a": "Keine Anzeige passt.",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J"
+     ],
+     "ev": null
+    },
+    {
+     "q": "19. Yusuf, 22, studiert von Montag bis Freitag. Er braucht einen Job für das Wochenende.",
+     "a": "Anzeige A",
+     "sai": [
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J",
+      "Keine Anzeige passt."
+     ],
+     "ev": "samstags und sonntags von 8 bis 14 Uhr"
+    }
+   ]
+  },
+  {
+   "ma": "l4",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 4: Meinungen",
+   "diem": 7,
+   "doan": [
+    "In einem Online-Magazin schreiben Leserinnen und Leser zu der Frage: Sollen Schülerinnen und Schüler neben der Schule Geld verdienen?",
+    "## Olga, 42, Jena",
+    "Meine Tochter trägt seit einem Jahr Zeitungen aus. Früher hat sie ihr Taschengeld an einem Tag ausgegeben, heute überlegt sie genau, was sie wirklich braucht. So etwas lernt man in keiner Schulstunde. Ich kann anderen Eltern nur empfehlen, ihre Kinder dabei zu unterstützen.",
+    "## Henrik, 38, Lübeck",
+    "Ich bin Lehrer und sehe jeden Montag, wer am Wochenende gekellnert hat: Diese Schüler schlafen fast ein. Geld verdienen können sie noch vierzig Jahre lang. In diesem Alter sollten sie lernen, Sport machen und Freunde treffen. Alles andere kann warten.",
+    "## Aminata, 19, Bonn",
+    "Ohne meinen Job im Supermarkt hätte ich nie gelernt, mit unfreundlichen Leuten ruhig zu sprechen. Natürlich war ich manchmal müde, und meine Eltern machten sich Sorgen. Aber meine Noten blieben gleich. Ich würde es sofort wieder machen und wünsche jedem diese Erfahrung.",
+    "## Dieter, 66, Celle",
+    "Ich musste als Junge auf dem Hof meiner Eltern helfen, jeden Tag nach der Schule. Manche sagen, das hat noch keinem geschadet. Doch, mir schon! Für Hausaufgaben blieb keine Zeit, und einen Schulabschluss habe ich erst mit dreißig nachgeholt. Meinen Enkeln wünsche ich etwas anderes.",
+    "## Jana, 29, Graz",
+    "Viele sagen, Schule sei schon Arbeit genug. Das stimmt vielleicht für manche Wochen im Jahr. Aber wer nur Bücher kennt, weiß nach dem Abschluss nicht, was ihm Spaß macht. Ein paar Stunden pro Woche in einem Betrieb helfen dabei sehr. Deshalb: unbedingt ausprobieren!",
+    "## Piotr, 47, Hamm",
+    "In unserer Straße arbeiten fast alle Jugendlichen, damit sie sich das neueste Telefon kaufen können. Brauchen sie das? Nein. Stattdessen fehlt ihnen die Zeit für die Schule und die Familie. Ich habe meinem Sohn erklärt, warum ich das falsch finde, und er bekommt lieber etwas mehr Taschengeld.",
+    "## Leonie, 16, Bern",
+    "Bei uns in der Klasse sind die Meinungen geteilt. Einige finden Nebenjobs stressig. Ich gebe zweimal pro Woche Nachhilfe in Englisch und lerne dabei selbst viel. Außerdem muss ich meine Mutter nicht um Geld bitten, wenn ich ins Kino will. Für mich hat das nur Vorteile, solange die Schule wichtiger bleibt."
+   ],
+   "cau": [
+    {
+     "q": "20. Ist Olga dafür, dass Schüler neben der Schule arbeiten?",
+     "a": "Ja",
+     "sai": [
+      "Nein"
+     ],
+     "ev": "Ich kann anderen Eltern nur empfehlen, ihre Kinder dabei zu unterstützen."
+    },
+    {
+     "q": "21. Ist Henrik dafür, dass Schüler neben der Schule arbeiten?",
+     "a": "Nein",
+     "sai": [
+      "Ja"
+     ],
+     "ev": "Geld verdienen können sie noch vierzig Jahre lang."
+    },
+    {
+     "q": "22. Ist Aminata dafür, dass Schüler neben der Schule arbeiten?",
+     "a": "Ja",
+     "sai": [
+      "Nein"
+     ],
+     "ev": "Ich würde es sofort wieder machen und wünsche jedem diese Erfahrung."
+    },
+    {
+     "q": "23. Ist Dieter dafür, dass Schüler neben der Schule arbeiten?",
+     "a": "Nein",
+     "sai": [
+      "Ja"
+     ],
+     "ev": "Für Hausaufgaben blieb keine Zeit, und einen Schulabschluss habe ich erst mit dreißig nachgeholt."
+    },
+    {
+     "q": "24. Ist Jana dafür, dass Schüler neben der Schule arbeiten?",
+     "a": "Ja",
+     "sai": [
+      "Nein"
+     ],
+     "ev": "Ein paar Stunden pro Woche in einem Betrieb helfen dabei sehr."
+    },
+    {
+     "q": "25. Ist Piotr dafür, dass Schüler neben der Schule arbeiten?",
+     "a": "Nein",
+     "sai": [
+      "Ja"
+     ],
+     "ev": "Ich habe meinem Sohn erklärt, warum ich das falsch finde"
+    },
+    {
+     "q": "26. Ist Leonie dafür, dass Schüler neben der Schule arbeiten?",
+     "a": "Ja",
+     "sai": [
+      "Nein"
+     ],
+     "ev": "Für mich hat das nur Vorteile, solange die Schule wichtiger bleibt."
+    }
+   ]
+  },
+  {
+   "ma": "l5",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 5: Hinweise",
+   "diem": 4,
+   "doan": [
+    "## Hinweise für neue Mitarbeiterinnen und Mitarbeiter",
+    "## Arbeitszeit",
+    "Sie können zwischen 7 und 9.30 Uhr mit der Arbeit beginnen. Halten Sie am Morgen und am Abend Ihre Karte an das Gerät neben dem Eingang, damit Ihre Zeit gespeichert wird. Wenn Sie Ihre Karte vergessen haben, melden Sie sich bitte am Empfang. Nach spätestens sechs Stunden müssen Sie eine Pause von mindestens 30 Minuten machen.",
+    "## Krankheit",
+    "Rufen Sie am ersten Tag vor 9 Uhr Ihre Abteilung an, wenn Sie krank sind. Eine E-Mail genügt nicht. Ab dem dritten Tag benötigen wir außerdem eine Bescheinigung von Ihrem Arzt.",
+    "## Urlaub",
+    "Besprechen Sie Ihre Urlaubswünsche zuerst mit den Kollegen in Ihrem Team. Danach füllen Sie das Formular im Computer aus. Für die Sommerferien muss das bis Ende Februar geschehen. Mitarbeiter mit Schulkindern dürfen in dieser Zeit zuerst wählen.",
+    "## Küche und Kantine",
+    "Kaffee, Tee und Wasser sind für alle kostenlos. In der Kantine bezahlen Sie nur mit Ihrer Mitarbeiterkarte, die Sie am Automaten im Erdgeschoss mit Geld aufladen. Eigenes Essen können Sie in den Kühlschrank in der Küche stellen. Schreiben Sie bitte Ihren Namen darauf, denn jeden Freitag werfen wir alles ohne Namen weg."
+   ],
+   "cau": [
+    {
+     "q": "27. Ohne Karte muss man am Morgen …",
+     "a": "zum Empfang gehen.",
+     "sai": [
+      "wieder nach Hause fahren.",
+      "seine Abteilung anrufen."
+     ],
+     "ev": "Wenn Sie Ihre Karte vergessen haben, melden Sie sich bitte am Empfang."
+    },
+    {
+     "q": "28. Wer krank wird, muss zuerst …",
+     "a": "telefonieren.",
+     "sai": [
+      "eine E-Mail schicken.",
+      "zum Arzt gehen."
+     ],
+     "ev": "Rufen Sie am ersten Tag vor 9 Uhr Ihre Abteilung an, wenn Sie krank sind."
+    },
+    {
+     "q": "29. Im Sommer haben … bei der Urlaubsplanung Vorrang.",
+     "a": "Eltern",
+     "sai": [
+      "neue Mitarbeiter",
+      "ältere Kollegen"
+     ],
+     "ev": "Mitarbeiter mit Schulkindern dürfen in dieser Zeit zuerst wählen."
+    },
+    {
+     "q": "30. Essen im Kühlschrank …",
+     "a": "muss einen Namen haben.",
+     "sai": [
+      "bezahlt man mit der Karte.",
+      "ist für alle da."
+     ],
+     "ev": "Schreiben Sie bitte Ihren Namen darauf"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,514 @@
+{
+ "ma": "goethe-b1-05-h",
+ "ten": "Goethe-Format B1 · Übungstest 5 · Hören",
+ "cap": 3,
+ "phut": 40,
+ "chung_chi": "Format Goethe-Zertifikat B1 · Hören",
+ "gioi_thieu": "Übungstest von Lernbuch mit eigenen Texten im Format der Prüfung Goethe-Zertifikat B1, Modul Hören. Das ist keine offizielle Prüfung.",
+ "thang": {
+  "raw_max": 30,
+  "scaled_max": 100,
+  "factor": 3.33,
+  "pass_points": 60
+ },
+ "phan": [
+  {
+   "ma": "h1",
+   "ky_nang": "listen",
+   "ten": "Hören, Teil 1: Kurze Texte",
+   "diem": 10,
+   "loi_thoai": [
+    [
+     "Ansage",
+     "Nummer 1."
+    ],
+    [
+     "Frau Albers",
+     "Guten Tag, Herr Demir, hier ist Albers von der Volkshochschule. Sie haben sich für den Gitarrenkurs am Mittwoch angemeldet. Leider gibt es dafür nur drei Teilnehmer, deshalb findet er nicht statt."
+    ],
+    [
+     "Frau Albers",
+     "Wir haben aber noch einen Platz am Montag um achtzehn Uhr, der Lehrer ist derselbe. Wenn Sie wechseln möchten, füllen Sie bitte das Formular auf unserer Internetseite aus. Sonst überweisen wir Ihnen Ihr Geld natürlich zurück. Auf Wiederhören!"
+    ],
+    [
+     "Ansage",
+     "Nummer 2."
+    ],
+    [
+     "Durchsage",
+     "Liebe Gäste, herzlich willkommen im Naturkundemuseum. In fünfzehn Minuten beginnt unsere Kinderführung zum Thema Dinosaurier. Treffpunkt ist nicht wie sonst die Kasse, sondern der große Saal im zweiten Stock."
+    ],
+    [
+     "Durchsage",
+     "Eltern können in dieser Zeit gern die Sonderausstellung besuchen, sie ist heute zum letzten Mal geöffnet. Wir möchten Sie außerdem bitten, beim Fotografieren kein Blitzlicht zu benutzen. Unser Restaurant im Garten hat bis achtzehn Uhr für Sie geöffnet."
+    ],
+    [
+     "Ansage",
+     "Nummer 3."
+    ],
+    [
+     "Sprecherin",
+     "Und nun die Lokalnachrichten. In der vergangenen Nacht ist in mehreren Stadtteilen das Internet ausgefallen. Bei Bauarbeiten hatte ein Bagger ein Kabel zerstört. Etwa achttausend Haushalte waren betroffen."
+    ],
+    [
+     "Sprecherin",
+     "Nach Angaben der Techniker funktioniert seit heute Morgen wieder alles. Wer trotzdem noch Probleme hat, soll sein Gerät für zehn Minuten ausschalten. Die Baufirma hat sich bei den Bewohnern entschuldigt und will den Schaden bezahlen."
+    ],
+    [
+     "Ansage",
+     "Nummer 4."
+    ],
+    [
+     "Lina",
+     "Hallo Kofi, hier ist Lina. Du glaubst es nicht, ich habe im Radio zwei Karten für das Konzert am Samstag gewonnen! Eigentlich wollte ich mit meiner Schwester gehen, aber die muss arbeiten."
+    ],
+    [
+     "Lina",
+     "Hättest du Lust? Es beginnt um acht, aber wir sollten schon um halb sieben da sein, weil man die Plätze nicht reservieren kann. Du musst nichts bezahlen. Vielleicht kannst du fahren, mein Auto ist nämlich gerade in der Werkstatt. Melde dich schnell!"
+    ],
+    [
+     "Ansage",
+     "Nummer 5."
+    ],
+    [
+     "Moderator",
+     "Sie hören „Kultur am Morgen“. Unser Buch der Woche heißt „Der letzte Leuchtturm“ und ist der erste Roman der jungen Autorin Maja Holm. Sie erzählt darin von einem Mädchen, das bei seinem Großvater am Meer aufwächst."
+    ],
+    [
+     "Moderator",
+     "Das Buch ist spannend und an vielen Stellen sehr komisch, nur das Ende kam mir etwas zu schnell. Am Freitag liest die Autorin in der Buchhandlung am Dom. Die Karten kosten acht Euro, Schüler zahlen die Hälfte."
+    ]
+   ],
+   "cau": [
+    {
+     "q": "1. Für den Kurs am Mittwoch haben sich zu wenige Leute angemeldet.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Leider gibt es dafür nur drei Teilnehmer"
+    },
+    {
+     "q": "2. Was muss Herr Demir tun, wenn er am Montag kommen will?",
+     "a": "Im Internet etwas ausfüllen.",
+     "sai": [
+      "Den Lehrer anrufen.",
+      "Geld überweisen."
+     ],
+     "ev": "füllen Sie bitte das Formular auf unserer Internetseite aus"
+    },
+    {
+     "q": "3. Die Kinder treffen sich für die Führung an der Kasse.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Treffpunkt ist nicht wie sonst die Kasse, sondern der große Saal im zweiten Stock."
+    },
+    {
+     "q": "4. Die Sonderausstellung …",
+     "a": "endet heute.",
+     "sai": [
+      "beginnt in fünfzehn Minuten.",
+      "ist nur für Kinder."
+     ],
+     "ev": "sie ist heute zum letzten Mal geöffnet"
+    },
+    {
+     "q": "5. Das Internet funktioniert in der Stadt immer noch nicht.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Nach Angaben der Techniker funktioniert seit heute Morgen wieder alles."
+    },
+    {
+     "q": "6. Wer hat das Problem verursacht?",
+     "a": "Eine Baufirma.",
+     "sai": [
+      "Ein Techniker.",
+      "Die Bewohner."
+     ],
+     "ev": "Bei Bauarbeiten hatte ein Bagger ein Kabel zerstört."
+    },
+    {
+     "q": "7. Lina hat die Karten für das Konzert gekauft.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "ich habe im Radio zwei Karten für das Konzert am Samstag gewonnen"
+    },
+    {
+     "q": "8. Warum will Lina früh dort sein?",
+     "a": "Um gute Plätze zu bekommen.",
+     "sai": [
+      "Um Karten abzuholen.",
+      "Um ihre Schwester zu treffen."
+     ],
+     "ev": "weil man die Plätze nicht reservieren kann"
+    },
+    {
+     "q": "9. Vor diesem Buch hat Maja Holm noch keinen Roman veröffentlicht.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "ist der erste Roman der jungen Autorin Maja Holm"
+    },
+    {
+     "q": "10. Was gefällt dem Moderator an dem Buch nicht so gut?",
+     "a": "Der Schluss.",
+     "sai": [
+      "Der Humor.",
+      "Der Preis."
+     ],
+     "ev": "nur das Ende kam mir etwas zu schnell"
+    }
+   ]
+  },
+  {
+   "ma": "h2",
+   "ky_nang": "listen",
+   "ten": "Hören, Teil 2: Eine Führung durch das Radiostudio",
+   "diem": 5,
+   "loi_thoai": [
+    [
+     "Frau Ndiaye",
+     "Hallo und willkommen bei Radio Rheinwelle! Ich heiße Awa Ndiaye und moderiere seit acht Jahren die Morgensendung. Angefangen habe ich hier übrigens als Praktikantin, und eigentlich wollte ich nur sechs Wochen bleiben."
+    ],
+    [
+     "Frau Ndiaye",
+     "Viele Besucher sind überrascht, wie klein unser Studio ist. In den großen Raum da drüben passen hundert Leute, dort finden aber nur Konzerte statt. Gesendet wird aus diesem kleinen Zimmer. Die Wände sind mit Stoff bezogen, damit es nicht hallt. Klatschen Sie mal! Hören Sie? Ganz trocken."
+    ],
+    [
+     "Frau Ndiaye",
+     "Meine Arbeit beginnt um vier Uhr. Zuerst lese ich, was in der Nacht passiert ist, und spreche mit der Redaktion. Um sechs gehen wir auf Sendung. Das Schwierigste ist nicht das Sprechen, sondern die Zeit: Um sieben Uhr müssen die Nachrichten beginnen, auf die Sekunde genau."
+    ],
+    [
+     "Frau Ndiaye",
+     "Die Musik suche ich nicht selbst aus, das glauben immer alle. Das macht eine Kollegin mit Hilfe eines Computerprogramms, und zwar schon am Tag vorher. Ich darf aber einmal pro Woche ein Lied spielen, das ich mag. Meistens rufen dann ein paar Hörer an und beschweren sich!"
+    ],
+    [
+     "Frau Ndiaye",
+     "Einmal ist mir etwas Peinliches passiert. Ich dachte, das Mikrofon ist aus, und habe meinem Kollegen laut mein ganzes Rezept für Kartoffelsalat erklärt. Tausende haben zugehört. Am nächsten Tag kamen über zweihundert E-Mails, und alle wollten wissen, wie viel Senf man braucht."
+    ],
+    [
+     "Frau Ndiaye",
+     "Jetzt dürfen Sie selbst ans Mikrofon. Jeder liest eine kurze Nachricht vor, und wir nehmen das auf. Die Aufnahme schicken wir Ihnen heute noch zu, schreiben Sie dafür bitte Ihre E-Mail-Adresse auf diese Liste. Keine Angst, gesendet wird das nicht. Wer möchte anfangen?"
+    ]
+   ],
+   "cau": [
+    {
+     "q": "11. Frau Ndiaye kam zum Radio, um …",
+     "a": "ein Praktikum zu machen.",
+     "sai": [
+      "die Morgensendung zu leiten.",
+      "ein Konzert zu besuchen."
+     ],
+     "ev": "Angefangen habe ich hier übrigens als Praktikantin"
+    },
+    {
+     "q": "12. Der große Raum ist für …",
+     "a": "Musikveranstaltungen.",
+     "sai": [
+      "die Morgensendung.",
+      "die Redaktion."
+     ],
+     "ev": "dort finden aber nur Konzerte statt"
+    },
+    {
+     "q": "13. Was findet Frau Ndiaye bei ihrer Arbeit am schwersten?",
+     "a": "Pünktlich zu sein.",
+     "sai": [
+      "Früh aufzustehen.",
+      "Deutlich zu sprechen."
+     ],
+     "ev": "Das Schwierigste ist nicht das Sprechen, sondern die Zeit"
+    },
+    {
+     "q": "14. Die Musik für die Sendung wählt meistens …",
+     "a": "eine Kollegin.",
+     "sai": [
+      "Frau Ndiaye.",
+      "das Publikum."
+     ],
+     "ev": "Das macht eine Kollegin mit Hilfe eines Computerprogramms"
+    },
+    {
+     "q": "15. Die Besucher bekommen am Ende …",
+     "a": "eine Aufnahme von sich.",
+     "sai": [
+      "ein Rezept.",
+      "einen Platz in der Sendung."
+     ],
+     "ev": "Die Aufnahme schicken wir Ihnen heute noch zu"
+    }
+   ]
+  },
+  {
+   "ma": "h3",
+   "ky_nang": "listen",
+   "ten": "Hören, Teil 3: Ein Gespräch",
+   "diem": 7,
+   "loi_thoai": [
+    [
+     "Greta",
+     "Hallo Robin! Wartest du auch auf den Regen? Ich meine, dass er aufhört?"
+    ],
+    [
+     "Robin",
+     "Hallo Greta. Ja, ohne Schirm komme ich hier nicht weg. Was hast du denn da in der großen Kiste?"
+    ],
+    [
+     "Greta",
+     "Alte Schallplatten vom Flohmarkt! Vierzig Stück für zwanzig Euro. Ich sammle seit einem Jahr."
+    ],
+    [
+     "Robin",
+     "Schallplatten? Du hörst doch Musik immer auf dem Telefon. Hast du überhaupt ein Gerät dafür?"
+    ],
+    [
+     "Greta",
+     "Ja, von meinem Opa. Es stand jahrzehntelang auf dem Dachboden. Mein Onkel hat es repariert, und jetzt klingt es wunderbar. Weißt du, was ich daran mag? Man hört ein Album von Anfang bis Ende und springt nicht dauernd weiter."
+    ],
+    [
+     "Robin",
+     "Das könnte ich nicht, ich bin viel zu ungeduldig. Ich spiele abends lieber am Computer, mit ein paar Leuten aus Finnland und Brasilien."
+    ],
+    [
+     "Greta",
+     "Kennst du die denn persönlich?"
+    ],
+    [
+     "Robin",
+     "Einen davon, Jukka. Den habe ich letztes Jahr in Helsinki besucht. Die anderen kenne ich nur vom Spielen, aber wir reden über alles, sogar über Liebeskummer. Und mein Englisch ist dadurch viel besser geworden."
+    ],
+    [
+     "Greta",
+     "Das ist ja toll. Meine Mutter sagt immer, dass Computerspiele einsam machen."
+    ],
+    [
+     "Robin",
+     "Meine auch! Dabei sitzt sie selbst jeden Abend drei Stunden vor dem Fernseher."
+    ],
+    [
+     "Greta",
+     "Sag mal, machst du eigentlich noch Theater? Du warst in der Schule so gut."
+    ],
+    [
+     "Robin",
+     "Leider nicht, seit ich im Schichtdienst arbeite, schaffe ich die Proben nicht. Das fehlt mir wirklich."
+    ],
+    [
+     "Greta",
+     "Unsere Gruppe sucht gerade jemanden für eine ganz kleine Rolle. Du müsstest nur zweimal im Monat kommen, immer sonntags. Du spielst einen Briefträger und sagst genau vier Sätze."
+    ],
+    [
+     "Robin",
+     "Sonntags habe ich meistens frei. Vier Sätze kann ich mir gerade noch merken! Wann ist die nächste Probe?"
+    ],
+    [
+     "Greta",
+     "Diesen Sonntag um elf. Schau, der Regen hat aufgehört! Hilfst du mir mit der Kiste? Mein Bus kommt in drei Minuten."
+    ],
+    [
+     "Robin",
+     "Klar, gib her. Oh, ist die schwer!"
+    ]
+   ],
+   "cau": [
+    {
+     "q": "16. Greta hat die Schallplatten von ihrem Großvater bekommen.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Alte Schallplatten vom Flohmarkt! Vierzig Stück für zwanzig Euro."
+    },
+    {
+     "q": "17. Greta gefällt es, eine Platte ganz zu hören.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Man hört ein Album von Anfang bis Ende und springt nicht dauernd weiter."
+    },
+    {
+     "q": "18. Robin hat alle seine Spielpartner schon einmal getroffen.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Die anderen kenne ich nur vom Spielen"
+    },
+    {
+     "q": "19. Durch das Spielen am Computer hat Robin eine Sprache besser gelernt.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "mein Englisch ist dadurch viel besser geworden"
+    },
+    {
+     "q": "20. Die Mutter von Robin findet Computerspiele gut.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Dabei sitzt sie selbst jeden Abend drei Stunden vor dem Fernseher."
+    },
+    {
+     "q": "21. Robin spielt nicht mehr Theater, weil er keine Lust mehr hat.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "seit ich im Schichtdienst arbeite, schaffe ich die Proben nicht"
+    },
+    {
+     "q": "22. Robin interessiert sich für die Rolle in Gretas Gruppe.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Vier Sätze kann ich mir gerade noch merken! Wann ist die nächste Probe?"
+    }
+   ]
+  },
+  {
+   "ma": "h4",
+   "ky_nang": "listen",
+   "ten": "Hören, Teil 4: Eine Diskussion",
+   "diem": 8,
+   "loi_thoai": [
+    [
+     "Moderatorin",
+     "Guten Abend bei „Offen gesagt“. Wir fragen heute: Lesen wir bald nur noch am Bildschirm? Zu Gast sind Klaus Vogel, der in dritter Generation eine Buchhandlung führt, und Leila Amari, die Romane ausschließlich im Internet veröffentlicht. Herr Vogel, wie geht es Ihrem Laden?"
+    ],
+    [
+     "Herr Vogel",
+     "Besser, als viele denken. Vor zehn Jahren wollte ich fast aufgeben. Dann habe ich ein paar Regale weggeräumt und Sessel hingestellt. Heute kommen die Leute, bleiben eine Stunde und gehen mit zwei Büchern wieder."
+    ],
+    [
+     "Frau Amari",
+     "Das klingt schön, solche Läden mag ich auch. Aber meine Leserinnen sitzen im Bus oder in der U-Bahn. Sie lesen zehn Minuten auf dem Telefon, deshalb schreibe ich ganz kurze Kapitel."
+    ],
+    [
+     "Moderatorin",
+     "Bei mir liegt beides auf dem Nachttisch: ein Lesegerät und ein dicker alter Krimi. Meistens schlafe ich allerdings nach zwei Seiten ein, egal womit."
+    ],
+    [
+     "Herr Vogel",
+     "Das Problem mit dem Telefon ist doch: Kaum liest man einen Satz, kommt schon eine Nachricht. Ein Buch aus Papier unterbricht mich nie. So tief kann man am Bildschirm gar nicht in eine Geschichte eintauchen."
+    ],
+    [
+     "Frau Amari",
+     "Das sehe ich anders. Eine Leserin hat mir geschrieben, dass sie wegen meiner Geschichte dreimal ihre Haltestelle verpasst hat! Es kommt auf den Text an und nicht auf das Papier."
+    ],
+    [
+     "Moderatorin",
+     "Frau Amari, warum haben Sie sich keinen Verlag gesucht?"
+    ],
+    [
+     "Frau Amari",
+     "Ich habe es versucht. Mein erstes Buch haben vierzehn Verlage abgelehnt. Dann habe ich es einfach selbst ins Netz gestellt, und nach einem halben Jahr hatten es dreißigtausend Menschen gelesen. Außerdem bekomme ich sofort Antworten. Manchmal ändere ich sogar das Ende, wenn die Leser enttäuscht sind."
+    ],
+    [
+     "Herr Vogel",
+     "Das wäre für mich kein richtiger Roman mehr. Ein Autor muss selbst wissen, wie seine Geschichte ausgeht! Aber ich gebe zu, dass Verlage manchmal zu ängstlich sind."
+    ],
+    [
+     "Moderatorin",
+     "Und die Kinder? Lesen die noch?"
+    ],
+    [
+     "Herr Vogel",
+     "O ja. Jeden Samstag lese ich im Laden vor, und es kommen immer mehr. Wichtig ist, dass jemand anfängt. Ein Kind, dem nie vorgelesen wird, greift später selten zu einem Buch."
+    ],
+    [
+     "Frau Amari",
+     "Da stimme ich Ihnen völlig zu. Mir hat meine Großmutter jeden Abend Märchen erzählt, ganz ohne Buch. Ohne sie würde ich heute nicht schreiben."
+    ],
+    [
+     "Moderatorin",
+     "Das ist ein schönes Schlusswort. Ich werde heute Abend versuchen, wenigstens drei Seiten zu schaffen. Gute Nacht!"
+    ]
+   ],
+   "cau": [
+    {
+     "q": "23. Wer sagt das? Ich habe mein Geschäft gemütlicher gemacht.",
+     "a": "Herr Vogel",
+     "sai": [
+      "Moderatorin",
+      "Frau Amari"
+     ],
+     "ev": "Dann habe ich ein paar Regale weggeräumt und Sessel hingestellt."
+    },
+    {
+     "q": "24. Wer sagt das? Meine Texte passen zu Leuten, die unterwegs sind.",
+     "a": "Frau Amari",
+     "sai": [
+      "Moderatorin",
+      "Herr Vogel"
+     ],
+     "ev": "Sie lesen zehn Minuten auf dem Telefon, deshalb schreibe ich ganz kurze Kapitel."
+    },
+    {
+     "q": "25. Wer sagt das? Beim Lesen im Bett werde ich schnell müde.",
+     "a": "Moderatorin",
+     "sai": [
+      "Herr Vogel",
+      "Frau Amari"
+     ],
+     "ev": "Meistens schlafe ich allerdings nach zwei Seiten ein, egal womit."
+    },
+    {
+     "q": "26. Wer sagt das? Mit einem gedruckten Buch kann man sich besser konzentrieren.",
+     "a": "Herr Vogel",
+     "sai": [
+      "Moderatorin",
+      "Frau Amari"
+     ],
+     "ev": "Ein Buch aus Papier unterbricht mich nie."
+    },
+    {
+     "q": "27. Wer sagt das? Zuerst wollte niemand mein Buch drucken.",
+     "a": "Frau Amari",
+     "sai": [
+      "Moderatorin",
+      "Herr Vogel"
+     ],
+     "ev": "Mein erstes Buch haben vierzehn Verlage abgelehnt."
+    },
+    {
+     "q": "28. Wer sagt das? Die Meinung der Leser kann eine Geschichte verändern.",
+     "a": "Frau Amari",
+     "sai": [
+      "Moderatorin",
+      "Herr Vogel"
+     ],
+     "ev": "Manchmal ändere ich sogar das Ende, wenn die Leser enttäuscht sind."
+    },
+    {
+     "q": "29. Wer sagt das? Erwachsene müssen Kindern das Lesen näherbringen.",
+     "a": "Herr Vogel",
+     "sai": [
+      "Moderatorin",
+      "Frau Amari"
+     ],
+     "ev": "Ein Kind, dem nie vorgelesen wird, greift später selten zu einem Buch."
+    },
+    {
+     "q": "30. Wer sagt das? Ich nehme mir vor, heute etwas länger zu lesen.",
+     "a": "Moderatorin",
+     "sai": [
+      "Herr Vogel",
+      "Frau Amari"
+     ],
+     "ev": "Ich werde heute Abend versuchen, wenigstens drei Seiten zu schaffen."
+    }
+   ]
+  }
+ ]
+}

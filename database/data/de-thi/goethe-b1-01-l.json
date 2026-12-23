@@ -1,0 +1,436 @@
+{
+ "ma": "goethe-b1-01-l",
+ "ten": "Goethe-Format B1 · Übungstest 1 · Lesen",
+ "cap": 3,
+ "phut": 65,
+ "chung_chi": "Format Goethe-Zertifikat B1 · Lesen",
+ "gioi_thieu": "Übungstest von Lernbuch mit eigenen Texten im Format der Prüfung Goethe-Zertifikat B1, Modul Lesen. Das ist keine offizielle Prüfung.",
+ "thang": {
+  "raw_max": 30,
+  "scaled_max": 100,
+  "factor": 3.33,
+  "pass_points": 60
+ },
+ "phan": [
+  {
+   "ma": "l1",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 1: Ein Blog",
+   "diem": 6,
+   "doan": [
+    "## Endlich angekommen?",
+    "Hallo ihr Lieben, lange habe ich hier nichts geschrieben, aber jetzt weiß ich wieder, wo mein Computer steht. Seit drei Wochen wohne ich in Leipzig! Eigentlich wollte ich erst im Herbst umziehen. Dann hat mir meine neue Firma aber geschrieben, dass ich schon im Mai anfangen kann. Also musste alles sehr schnell gehen.",
+    "Der Umzug selbst war ein kleines Abenteuer. Meine Freunde Pavel und Ines wollten mir helfen, doch am Morgen rief Ines an: Sie lag mit Fieber im Bett. Pavel und ich haben dann zu zweit alles in den vierten Stock getragen, denn einen Aufzug gibt es im Haus nicht. Nur mein Klavier mussten Profis bringen. Das hat mich fast so viel gekostet wie der ganze Rest des Umzugs, aber ohne Klavier wollte ich nicht leben.",
+    "Vor den neuen Nachbarn hatte ich ein bisschen Angst, weil ich ja jeden Tag übe. In meiner alten Wohnung gab es deswegen oft Streit. Deshalb habe ich am zweiten Abend überall geklingelt, mich vorgestellt und gefragt, wann die Musik stört. Die Antworten haben mich überrascht. Die Familie unter mir findet es sogar schön, und Herr Albrecht von nebenan, ein älterer Herr, hat früher selbst in einem Orchester gespielt. Am Sonntag hat er mir alte Noten geschenkt, und nächste Woche wollen wir zum ersten Mal zusammen spielen.",
+    "Natürlich ist nicht alles perfekt. In der Küche fehlt noch der Herd, deshalb esse ich zurzeit meistens kalt oder gehe in das kleine Lokal an der Ecke. Und abends, wenn es still ist, vermisse ich meine Schwester, die ich früher fast jeden Tag gesehen habe. Aber zum Glück kommt sie schon am übernächsten Wochenende zu Besuch. Dann zeige ich ihr die Stadt, die ich bis dahin hoffentlich selbst besser kenne. Bis bald, eure Marta"
+   ],
+   "cau": [
+    {
+     "q": "1. Marta ist früher umgezogen, als sie geplant hatte.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Eigentlich wollte ich erst im Herbst umziehen."
+    },
+    {
+     "q": "2. Beim Tragen der Möbel haben zwei Freunde geholfen.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Pavel und ich haben dann zu zweit alles in den vierten Stock getragen"
+    },
+    {
+     "q": "3. Der Transport des Klaviers war teuer.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Das hat mich fast so viel gekostet wie der ganze Rest des Umzugs"
+    },
+    {
+     "q": "4. Marta hat mit den neuen Nachbarn über ihre Musik gesprochen.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Deshalb habe ich am zweiten Abend überall geklingelt, mich vorgestellt und gefragt, wann die Musik stört."
+    },
+    {
+     "q": "5. Die Nachbarn unter Marta fühlen sich durch das Klavier gestört.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Die Familie unter mir findet es sogar schön"
+    },
+    {
+     "q": "6. In ihrer neuen Küche kocht Marta jeden Tag warm.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "In der Küche fehlt noch der Herd, deshalb esse ich zurzeit meistens kalt"
+    }
+   ]
+  },
+  {
+   "ma": "l2",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 2: Zwei Zeitungstexte",
+   "diem": 6,
+   "doan": [
+    "## Text 1: Ein Schrank für alle",
+    "In vielen Kellern stehen Dinge, die man nur einmal im Jahr braucht: eine Bohrmaschine, ein Zelt, ein großer Topf für Feste. Das hat auch die Mieter eines Hochhauses in Bremen gestört. Vor zwei Jahren haben sie deshalb im Erdgeschoss einen gemeinsamen Schrank eingerichtet. Wer etwas hineinstellt, erlaubt allen anderen, es kostenlos auszuleihen.",
+    "Die Idee kam von der Studentin Aylin Demir. Sie wollte ein Regal aufbauen und hatte kein Werkzeug. „Ich habe an fünf Türen geklingelt, bis mir jemand helfen konnte. Dabei habe ich Leute kennengelernt, die seit Jahren neben mir wohnen“, erzählt sie. Heute stehen über achtzig Gegenstände im Schrank. In einem Heft notiert man, was man wann mitgenommen hat.",
+    "Probleme gibt es selten. Einmal kam eine Leiter kaputt zurück, da haben mehrere Mieter zusammen eine neue bezahlt. Die Hausverwaltung war am Anfang gegen das Projekt, weil sie Unordnung im Flur befürchtete. Inzwischen empfiehlt sie es auch in ihren anderen Häusern. Denn seit es den Schrank gibt, beschweren sich die Bewohner deutlich weniger übereinander.",
+    "## Text 2: Wohnen, wo andere arbeiteten",
+    "In der Innenstadt von Kassel standen jahrelang viele Büros leer, während Wohnungen immer teurer wurden. Nun hat eine Genossenschaft ein altes Bürohaus gekauft und umgebaut. Seit März leben dort 46 Personen zwischen 2 und 81 Jahren. Ein neues Haus zu bauen, wäre etwa ein Drittel teurer gewesen, sagt Architektin Lena Vogt.",
+    "Ganz einfach war die Arbeit aber nicht. In den früheren Büros gab es pro Etage nur zwei Toiletten und keine einzige Dusche. Deshalb mussten überall neue Wasserleitungen gebaut werden. Das dauerte länger als geplant, sodass die ersten Mieter ein halbes Jahr warten mussten. Dafür sind die Räume hell, und die breiten Flure nutzen die Kinder bei Regen zum Spielen.",
+    "Rentner Karl Brandt hat im selben Haus dreißig Jahre lang als Buchhalter gearbeitet. Jetzt wohnt er dort, wo früher die Kantine war. „Am Anfang bin ich morgens aufgewacht und dachte, ich komme zu spät ins Büro“, lacht er. Ausziehen möchte er nicht mehr, denn vom Fenster aus kennt er jeden Baum."
+   ],
+   "cau": [
+    {
+     "q": "7. Der Text erzählt davon, dass …",
+     "a": "Nachbarn Dinge miteinander teilen.",
+     "sai": [
+      "Studenten Möbel für Nachbarn bauen.",
+      "Mieter in ihrem Keller Platz schaffen müssen."
+     ],
+     "ev": "Wer etwas hineinstellt, erlaubt allen anderen, es kostenlos auszuleihen."
+    },
+    {
+     "q": "8. Aylin Demir hatte die Idee, als sie …",
+     "a": "Werkzeug brauchte.",
+     "sai": [
+      "in das Haus eingezogen ist.",
+      "eine Leiter kaputt gemacht hat."
+     ],
+     "ev": "Sie wollte ein Regal aufbauen und hatte kein Werkzeug."
+    },
+    {
+     "q": "9. Die Hausverwaltung …",
+     "a": "findet das Projekt jetzt gut.",
+     "sai": [
+      "hat eine neue Leiter gekauft.",
+      "möchte den Schrank in den Keller stellen."
+     ],
+     "ev": "Inzwischen empfiehlt sie es auch in ihren anderen Häusern."
+    },
+    {
+     "q": "10. Der Text berichtet über …",
+     "a": "ein Haus, das jetzt anders genutzt wird.",
+     "sai": [
+      "eine Firma, die in die Innenstadt zieht.",
+      "alte Menschen, die keine Wohnung finden."
+     ],
+     "ev": "Nun hat eine Genossenschaft ein altes Bürohaus gekauft und umgebaut."
+    },
+    {
+     "q": "11. Der Umbau dauerte länger, weil …",
+     "a": "Wasserleitungen fehlten.",
+     "sai": [
+      "die Flure zu schmal waren.",
+      "das Geld nicht reichte."
+     ],
+     "ev": "Deshalb mussten überall neue Wasserleitungen gebaut werden."
+    },
+    {
+     "q": "12. Karl Brandt …",
+     "a": "kennt das Haus von seiner Arbeit.",
+     "sai": [
+      "kommt oft zu spät ins Büro.",
+      "will bald wieder ausziehen."
+     ],
+     "ev": "Rentner Karl Brandt hat im selben Haus dreißig Jahre lang als Buchhalter gearbeitet."
+    }
+   ]
+  },
+  {
+   "ma": "l3",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 3: Anzeigen",
+   "diem": 7,
+   "doan": [
+    "## Anzeige A: Umzüge Falke",
+    "Wir packen, tragen und fahren für Sie, in der Stadt und in ganz Europa. Auf Wunsch bauen wir Ihre Möbel ab und wieder auf. Angebot kostenlos nach einem Besuch bei Ihnen zu Hause. Montag bis Freitag.",
+    "## Anzeige B: Transporter für Selbstfahrer",
+    "Kleine und große Transporter ab 19 Euro pro Stunde. Auch samstags und sonntags von 7 bis 22 Uhr. Sie brauchen nur einen normalen Führerschein. Decken und Gurte für Möbel sind im Preis enthalten.",
+    "## Anzeige C: Zimmer frei!",
+    "Unsere Wohngemeinschaft (zwei Frauen, ein Mann, alle berufstätig) sucht ab Juni eine nette Person. 16 Quadratmeter, möbliert, Balkon, 420 Euro warm. Haustiere leider nicht möglich, weil Tim eine Allergie hat.",
+    "## Anzeige D: Malermeister Okafor",
+    "Neue Farbe für Ihre Wände! Wir streichen Wohnungen und Treppenhäuser schnell und sauber. Beim Auszug renovieren wir so, dass Ihr Vermieter zufrieden ist. Auch kurze Termine innerhalb einer Woche möglich.",
+    "## Anzeige E: Möbelhalle Zweite Chance",
+    "Gebrauchte Schränke, Tische, Betten und Lampen zu kleinen Preisen. Sie möchten etwas abgeben? Gut erhaltene Möbel holen wir kostenlos bei Ihnen ab. Der Gewinn geht an ein Projekt für Jugendliche.",
+    "## Anzeige F: Lagerraum Nord",
+    "Zu wenig Platz? Mieten Sie bei uns einen trockenen, sicheren Raum ab 2 Quadratmetern, schon ab einem Monat. Sie haben Tag und Nacht mit eigenem Schlüssel Zugang. Ideal, wenn Sie eine Zeit lang im Ausland sind.",
+    "## Anzeige G: Mieterverein Rat und Recht",
+    "Die Heizung bleibt kalt, die Miete steigt, die Kaution kommt nicht zurück? Unsere Anwälte beraten Mitglieder persönlich und am Telefon. Beitrag 8 Euro im Monat. Offene Sprechstunde donnerstags ab 16 Uhr.",
+    "## Anzeige H: Haus am Park",
+    "Moderne Zweizimmerwohnungen für Menschen ab 65. Aufzug, breite Türen, Notruf in jedem Raum. Pflegedienst im Erdgeschoss. Jeden ersten Montag im Monat zeigen wir Ihnen um 14 Uhr das Haus.",
+    "## Anzeige I: Gartenhilfe Grünzeug",
+    "Wir mähen Ihren Rasen, schneiden Hecken und Bäume und bringen die Reste weg. Auch regelmäßig, während Sie im Urlaub sind. Studenten mit Erfahrung, 15 Euro pro Stunde, eigene Geräte vorhanden.",
+    "## Anzeige J: Wohnen auf Zeit",
+    "Sie arbeiten nur für einige Monate in der Stadt? Wir vermieten voll eingerichtete Einzimmerwohnungen, ab vier Wochen bis zu einem Jahr. Mit Internet, Küche und Waschmaschine. Hunde und Katzen sind willkommen."
+   ],
+   "cau": [
+    {
+     "q": "13. Sofia will am Sonntag mit Freunden umziehen. Sie braucht nur noch ein passendes Auto.",
+     "a": "Anzeige B",
+     "sai": [
+      "Anzeige A",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J",
+      "Keine Anzeige passt."
+     ],
+     "ev": "Auch samstags und sonntags von 7 bis 22 Uhr."
+    },
+    {
+     "q": "14. Herr Yilmaz hat ein Sofa zu viel. Es ist noch gut, und er möchte, dass es jemand abholt.",
+     "a": "Anzeige E",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J",
+      "Keine Anzeige passt."
+     ],
+     "ev": "Gut erhaltene Möbel holen wir kostenlos bei Ihnen ab."
+    },
+    {
+     "q": "15. Familie Berger geht für ein halbes Jahr nach Kanada und sucht einen Platz für ihre Möbel.",
+     "a": "Anzeige F",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J",
+      "Keine Anzeige passt."
+     ],
+     "ev": "Ideal, wenn Sie eine Zeit lang im Ausland sind."
+    },
+    {
+     "q": "16. Dmitri hat eine Stelle für drei Monate in der Stadt. Er sucht eine eigene Wohnung und bringt seinen Hund mit.",
+     "a": "Anzeige J",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Keine Anzeige passt."
+     ],
+     "ev": "Hunde und Katzen sind willkommen."
+    },
+    {
+     "q": "17. Frau Lange zieht aus. Der Vermieter verlangt, dass die Wände wieder weiß sind.",
+     "a": "Anzeige D",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J",
+      "Keine Anzeige passt."
+     ],
+     "ev": "Beim Auszug renovieren wir so, dass Ihr Vermieter zufrieden ist."
+    },
+    {
+     "q": "18. Jonas möchte lernen, wie man selbst Möbel aus Holz baut.",
+     "a": "Keine Anzeige passt.",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J"
+     ],
+     "ev": null
+    },
+    {
+     "q": "19. Die Vermieterin von Leyla gibt ihr das Geld vom Einzug nicht zurück. Leyla braucht Hilfe.",
+     "a": "Anzeige G",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J",
+      "Keine Anzeige passt."
+     ],
+     "ev": "Die Heizung bleibt kalt, die Miete steigt, die Kaution kommt nicht zurück?"
+    }
+   ]
+  },
+  {
+   "ma": "l4",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 4: Meinungen",
+   "diem": 7,
+   "doan": [
+    "In einer Zeitschrift diskutieren Leserinnen und Leser über die Frage: Sollen Haustiere in allen Mietwohnungen erlaubt sein?",
+    "## Hanna, 34, Kiel",
+    "Mein Sohn war sehr schüchtern, bis wir unsere Katze bekommen haben. Heute erzählt er ihr alles. Viele Vermieter sagen aber sofort Nein, ohne die Familie zu kennen. Das finde ich ungerecht. Wer seine Miete bezahlt, sollte selbst entscheiden können, mit wem er lebt, auch wenn es ein Tier ist.",
+    "## Bogdan, 51, Essen",
+    "Ich mag Hunde, wirklich. Aber der Hund über mir bellt, sobald seine Besitzer das Haus verlassen, und das jeden Tag acht Stunden lang. In einem Haus mit dünnen Wänden geht das einfach nicht. Ein Vermieter muss weiterhin die Möglichkeit haben, so etwas zu verbieten.",
+    "## Clara, 27, Ulm",
+    "Natürlich machen Tiere manchmal etwas kaputt. Aber das tun Kinder auch, und niemand würde Kinder verbieten. Für Schäden gibt es Versicherungen. Ich habe zwei Jahre gesucht, bis ich mit meinem alten Hund eine Wohnung gefunden habe. So ein Verbot gehört abgeschafft, und zwar überall.",
+    "## Mehmet, 45, Köln",
+    "Ich vermiete selbst zwei Wohnungen. Nach dem letzten Mieter musste ich den ganzen Boden erneuern, weil seine Katzen ihn ruiniert hatten. Das Geld habe ich nie gesehen. Seitdem frage ich vorher. Ein Gesetz, das mir diese Entscheidung nimmt, möchte ich auf keinen Fall.",
+    "## Ruth, 72, Trier",
+    "Seit mein Mann gestorben ist, geht der Hund mit mir spazieren, nicht ich mit ihm. Durch ihn spreche ich jeden Tag mit Leuten. Manche Nachbarn haben Angst vor Tieren, das verstehe ich, aber darüber kann man reden. Älteren Menschen darf man diese Freude nirgendwo wegnehmen, und jüngeren auch nicht.",
+    "## Tarek, 30, Berlin",
+    "Meine Freundin wünscht sich seit Jahren einen Hund. Ich sage immer: Wo soll der denn laufen? Wir leben im fünften Stock ohne Balkon. In solchen kleinen Wohnungen leiden die Tiere. Deshalb ist es richtig, wenn es nicht überall erlaubt ist, auch wenn meine Freundin das nicht gern hört.",
+    "## Ewa, 39, Mainz",
+    "Ich habe eine starke Allergie. In meinem Haus leben drei Katzen, und wenn sie durch den Flur laufen, bekomme ich kaum Luft. Trotzdem soll ich Rücksicht nehmen? Es muss Häuser geben, in denen Menschen wie ich ohne Tiere wohnen können. Ein Recht auf Haustiere für jeden wäre für mich eine Katastrophe."
+   ],
+   "cau": [
+    {
+     "q": "20. Ist Hanna dafür, dass Haustiere in allen Mietwohnungen erlaubt sind?",
+     "a": "Ja",
+     "sai": [
+      "Nein"
+     ],
+     "ev": "Wer seine Miete bezahlt, sollte selbst entscheiden können, mit wem er lebt, auch wenn es ein Tier ist."
+    },
+    {
+     "q": "21. Ist Bogdan dafür, dass Haustiere in allen Mietwohnungen erlaubt sind?",
+     "a": "Nein",
+     "sai": [
+      "Ja"
+     ],
+     "ev": "Ein Vermieter muss weiterhin die Möglichkeit haben, so etwas zu verbieten."
+    },
+    {
+     "q": "22. Ist Clara dafür, dass Haustiere in allen Mietwohnungen erlaubt sind?",
+     "a": "Ja",
+     "sai": [
+      "Nein"
+     ],
+     "ev": "So ein Verbot gehört abgeschafft, und zwar überall."
+    },
+    {
+     "q": "23. Ist Mehmet dafür, dass Haustiere in allen Mietwohnungen erlaubt sind?",
+     "a": "Nein",
+     "sai": [
+      "Ja"
+     ],
+     "ev": "Ein Gesetz, das mir diese Entscheidung nimmt, möchte ich auf keinen Fall."
+    },
+    {
+     "q": "24. Ist Ruth dafür, dass Haustiere in allen Mietwohnungen erlaubt sind?",
+     "a": "Ja",
+     "sai": [
+      "Nein"
+     ],
+     "ev": "Älteren Menschen darf man diese Freude nirgendwo wegnehmen, und jüngeren auch nicht."
+    },
+    {
+     "q": "25. Ist Tarek dafür, dass Haustiere in allen Mietwohnungen erlaubt sind?",
+     "a": "Nein",
+     "sai": [
+      "Ja"
+     ],
+     "ev": "Deshalb ist es richtig, wenn es nicht überall erlaubt ist, auch wenn meine Freundin das nicht gern hört."
+    },
+    {
+     "q": "26. Ist Ewa dafür, dass Haustiere in allen Mietwohnungen erlaubt sind?",
+     "a": "Nein",
+     "sai": [
+      "Ja"
+     ],
+     "ev": "Ein Recht auf Haustiere für jeden wäre für mich eine Katastrophe."
+    }
+   ]
+  },
+  {
+   "ma": "l5",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 5: Regeln",
+   "diem": 4,
+   "doan": [
+    "## Hausordnung Lindenhof",
+    "## Ruhezeiten",
+    "Bitte vermeiden Sie laute Geräusche zwischen 13 und 15 Uhr sowie zwischen 22 und 6 Uhr. An Sonn- und Feiertagen gilt die Ruhezeit den ganzen Tag. Wenn Sie ein Fest feiern möchten, informieren Sie die Nachbarn mindestens drei Tage vorher mit einem Zettel im Treppenhaus.",
+    "## Waschküche",
+    "Die Waschmaschinen im Keller stehen allen Mietern von 7 bis 21 Uhr zur Verfügung. Tragen Sie sich bitte in die Liste an der Tür ein. Pro Woche können Sie zwei Termine reservieren. Wenn Sie zehn Minuten nach Beginn nicht da sind, darf eine andere Person die Maschine benutzen.",
+    "## Treppenhaus und Hof",
+    "Aus Sicherheitsgründen dürfen im Treppenhaus keine Fahrräder, Schuhe oder Möbel stehen. Kinderwagen sind im Erdgeschoss erlaubt, wenn der Weg zur Tür frei bleibt. Für Fahrräder gibt es einen Raum neben der Garage, den Schlüssel bekommen Sie beim Hausmeister. Grillen ist nur im Hof erlaubt, nicht auf den Balkonen.",
+    "## Reparaturen",
+    "Melden Sie Schäden bitte sofort schriftlich der Hausverwaltung. Nur im Notfall, zum Beispiel wenn Wasser aus der Wand kommt, rufen Sie den Hausmeister direkt an. Kleine Reparaturen bis 75 Euro bezahlen die Mieter selbst."
+   ],
+   "cau": [
+    {
+     "q": "27. Wer eine Feier plant, muss …",
+     "a": "die Nachbarn vorher schriftlich informieren.",
+     "sai": [
+      "die Hausverwaltung um Erlaubnis bitten.",
+      "spätestens um 21 Uhr aufhören."
+     ],
+     "ev": "informieren Sie die Nachbarn mindestens drei Tage vorher mit einem Zettel im Treppenhaus."
+    },
+    {
+     "q": "28. Wer zu spät zu seinem Waschtermin kommt, …",
+     "a": "kann seinen Platz verlieren.",
+     "sai": [
+      "muss den Hausmeister anrufen.",
+      "darf die ganze Woche nicht mehr waschen."
+     ],
+     "ev": "Wenn Sie zehn Minuten nach Beginn nicht da sind, darf eine andere Person die Maschine benutzen."
+    },
+    {
+     "q": "29. Im Treppenhaus darf man … abstellen.",
+     "a": "Kinderwagen",
+     "sai": [
+      "Fahrräder",
+      "Schuhe"
+     ],
+     "ev": "Kinderwagen sind im Erdgeschoss erlaubt, wenn der Weg zur Tür frei bleibt."
+    },
+    {
+     "q": "30. Den Hausmeister ruft man an, wenn …",
+     "a": "es einen dringenden Schaden gibt.",
+     "sai": [
+      "eine Reparatur weniger als 75 Euro kostet.",
+      "man auf dem Balkon grillen möchte."
+     ],
+     "ev": "Nur im Notfall, zum Beispiel wenn Wasser aus der Wand kommt, rufen Sie den Hausmeister direkt an."
+    }
+   ]
+  }
+ ]
+}

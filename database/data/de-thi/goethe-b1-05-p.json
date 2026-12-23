@@ -1,0 +1,68 @@
+{
+ "ma": "goethe-b1-05-p",
+ "ten": "Goethe-Format B1 · Übungstest 5 · Sprechen",
+ "cap": 3,
+ "phut": 30,
+ "chung_chi": "Format Goethe-Zertifikat B1 · Sprechen",
+ "gioi_thieu": "Übungstest von Lernbuch mit eigenen Texten im Format der Prüfung Goethe-Zertifikat B1, Modul Sprechen. Das ist keine offizielle Prüfung. Die Zeit: etwa 15 Minuten Vorbereitung und 15 Minuten Sprechen. Sie sprechen hier allein.",
+ "thang": {
+  "raw_max": 100,
+  "scaled_max": 100,
+  "factor": 1,
+  "pass_points": 60
+ },
+ "phan": [
+  {
+   "ma": "p1",
+   "ky_nang": "speak",
+   "ten": "Sprechen, Teil 1: Etwas planen",
+   "diem": 33,
+   "kieu": "long",
+   "giay_min": 90,
+   "giay_max": 180,
+   "so_tu": 60,
+   "bang": "LW-LONG-TEXT-B1",
+   "de": "In Ihrem Stadtteil soll es einen Filmabend für Menschen aus verschiedenen Ländern geben. Sie organisieren ihn zusammen mit einem Bekannten.\n\nPlanen Sie laut: Machen Sie zu jedem Punkt einen Vorschlag und begründen Sie ihn. In der Prüfung planen Sie zusammen mit einer anderen Person.",
+   "y": [
+    "Welchen Film zeigen, in welcher Sprache?",
+    "Raum und Technik?",
+    "Wie Leute informieren?",
+    "Was nach dem Film machen?"
+   ],
+   "mau": "Wir sollen ja den Filmabend für unser Viertel organisieren. Lass uns zuerst über den Film sprechen. Ich bin für eine Komödie, weil alle gern lachen. Der Film sollte auf Deutsch sein, aber mit Untertiteln, dann verstehen ihn mehr Leute. Als Raum können wir vielleicht das Jugendzentrum benutzen. Dort gibt es schon einen Beamer und genug Stühle. Ich rufe morgen an und frage, ob am Freitag etwas frei ist. Wie informieren wir die Leute? Ich schlage vor, dass wir Plakate in den Geschäften aufhängen und auch etwas im Internet schreiben. Kannst du die Plakate gestalten? Du zeichnest viel besser als ich. Nach dem Film sollten nicht alle gleich nach Hause gehen. Jeder könnte eine Spezialität aus seinem Land mitbringen, und wir essen zusammen. So lernt man sich kennen. Wie findest du das?"
+  },
+  {
+   "ma": "p2",
+   "ky_nang": "speak",
+   "ten": "Sprechen, Teil 2: Ein Thema präsentieren",
+   "diem": 48,
+   "kieu": "long",
+   "giay_min": 120,
+   "giay_max": 210,
+   "so_tu": 120,
+   "bang": "LW-LONG-TEXT-B1",
+   "de": "Thema: Einkaufen im Internet oder im Geschäft?\n\nHalten Sie eine kurze Präsentation und sprechen Sie zu jeder der fünf Folien.",
+   "y": [
+    "Thema und Aufbau vorstellen",
+    "Eigene Erfahrung erzählen",
+    "Die Situation in meinem Heimatland",
+    "Vorteile, Nachteile und meine Meinung",
+    "Schluss und Dank"
+   ],
+   "mau": "Guten Tag zusammen. Das Thema meiner Präsentation lautet: Einkaufen im Internet oder im Geschäft? Ich erzähle zuerst, wie ich selbst einkaufe. Dann komme ich zu meinem Heimatland und nenne danach Vorteile und Nachteile. Zum Schluss hören Sie meine Meinung.\n\nFrüher habe ich fast alles im Internet bestellt, sogar Schuhe. Einmal waren sie drei Nummern zu klein, und ich musste sie zurückschicken. Seitdem kaufe ich Kleidung lieber im Geschäft.\n\nIn Vietnam bestellen besonders junge Leute sehr viel mit dem Telefon. Das Paket kommt oft schon am selben Tag. Lebensmittel kauft man aber noch auf dem Markt, weil man dort alles anfassen und über den Preis reden kann.\n\nIm Internet ist die Auswahl größer, und man spart Zeit. Man kann auch nachts einkaufen. Nachteile sind der viele Müll durch die Pakete und die Probleme für kleine Läden. Wenn alle nur online kaufen, schließen immer mehr Geschäfte. Deshalb bin ich für einen Mittelweg: Bücher und Kleidung kaufe ich in der Stadt, seltene Dinge bestelle ich.\n\nIch danke Ihnen für Ihr Interesse. Jetzt können Sie mir gern Fragen stellen."
+  },
+  {
+   "ma": "p3",
+   "ky_nang": "speak",
+   "ten": "Sprechen, Teil 3: Über ein Thema sprechen",
+   "diem": 19,
+   "giay": 30,
+   "de": "Ihre Partnerin hat eine Präsentation gehalten. Das hat sie gesagt:\n\nThema: Ein Hobby anfangen, wenn man schon erwachsen ist. „Mit vierunddreißig habe ich begonnen, Klavier zu spielen. In meiner Heimat lernen das nur Kinder, und viele haben über mich gelacht. Ein Nachteil ist, dass man langsamer lernt und wenig Zeit hat. Aber es macht mich ruhig, und ich bin stolz auf jedes neue Lied. Man ist nie zu alt für etwas Neues, finde ich.“\n\nGeben Sie Ihrer Partnerin eine kurze Rückmeldung und fragen Sie sie etwas zum Thema.",
+   "y": [
+    "Rückmeldung geben",
+    "Eine Frage stellen"
+   ],
+   "mau": "Danke, deine Präsentation war wirklich schön. Mir hat gefallen, dass du trotz der Leute, die gelacht haben, weitergemacht hast. Das macht mir Mut, auch etwas Neues zu probieren. Sag mal, wie oft übst du in der Woche, und lernst du mit einem Lehrer?"
+  }
+ ]
+}

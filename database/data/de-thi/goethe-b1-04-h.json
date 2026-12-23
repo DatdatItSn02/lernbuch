@@ -1,0 +1,518 @@
+{
+ "ma": "goethe-b1-04-h",
+ "ten": "Goethe-Format B1 · Übungstest 4 · Hören",
+ "cap": 3,
+ "phut": 40,
+ "chung_chi": "Format Goethe-Zertifikat B1 · Hören",
+ "gioi_thieu": "Übungstest von Lernbuch mit eigenen Texten im Format der Prüfung Goethe-Zertifikat B1, Modul Hören. Das ist keine offizielle Prüfung.",
+ "thang": {
+  "raw_max": 30,
+  "scaled_max": 100,
+  "factor": 3.33,
+  "pass_points": 60
+ },
+ "phan": [
+  {
+   "ma": "h1",
+   "ky_nang": "listen",
+   "ten": "Hören, Teil 1: Kurze Texte",
+   "diem": 10,
+   "loi_thoai": [
+    [
+     "Ansage",
+     "Nummer 1."
+    ],
+    [
+     "Durchsage",
+     "Meine Damen und Herren auf Gleis sieben, der Intercity nach Stuttgart, Abfahrt vierzehn Uhr zwölf, hat heute etwa fünfundvierzig Minuten Verspätung. Grund ist eine Störung an einem Signal. Reisende nach Ulm können den Regionalzug um vierzehn Uhr zwanzig nehmen."
+    ],
+    [
+     "Durchsage",
+     "Dieser fährt heute von Gleis zwei. Ihre Fahrkarten gelten auch dort. Kostenlose Getränke bekommen Sie an unserem Informationsschalter in der Halle. Wir bitten um Entschuldigung."
+    ],
+    [
+     "Ansage",
+     "Nummer 2."
+    ],
+    [
+     "Herr Marini",
+     "Guten Tag, Frau Scholz, hier ist Marini vom Reisebüro Sonnenklar. Sie haben bei uns die Reise nach Madeira gebucht. Leider wird Ihr Hotel im Mai umgebaut, deshalb können Sie dort nicht wohnen."
+    ],
+    [
+     "Herr Marini",
+     "Ich habe aber ein anderes gefunden, das sogar näher am Meer liegt. Der Preis bleibt gleich, nur das Schwimmbad ist etwas kleiner. Bitte sagen Sie mir bis morgen Mittag, ob Sie einverstanden sind, denn länger kann ich das Zimmer nicht reservieren."
+    ],
+    [
+     "Ansage",
+     "Nummer 3."
+    ],
+    [
+     "Moderatorin",
+     "Und nun unser Ausflugstipp fürs Wochenende: Fahren Sie doch einmal mit der alten Dampfbahn durch das Selketal! Die Fahrt dauert anderthalb Stunden, und unterwegs sehen Sie mit etwas Glück Hirsche und Rehe."
+    ],
+    [
+     "Moderatorin",
+     "Kinder bis sechs Jahre fahren kostenlos mit. Kaufen Sie die Karten am besten schon vorher im Internet, denn am Bahnhof gibt es oft lange Schlangen. Und nehmen Sie eine Jacke mit, die Wagen werden nämlich nicht geheizt."
+    ],
+    [
+     "Ansage",
+     "Nummer 4."
+    ],
+    [
+     "Paul",
+     "Hallo Mama, ich bin es, Paul. Ich bin gut in Lissabon angekommen, der Flug war ganz ruhig. Das Zimmer ist klein, aber sauber, und meine Mitbewohnerin kommt aus Brasilien und ist sehr nett."
+    ],
+    [
+     "Paul",
+     "Nur eins ist dumm: Ich habe meine Tabletten gegen die Allergie auf dem Küchentisch vergessen. Kannst du sie mir bitte schicken? Die Adresse steht auf dem Zettel am Kühlschrank. Ich rufe am Sonntag wieder an, dann erzähle ich dir von der Universität. Tschüs!"
+    ],
+    [
+     "Ansage",
+     "Nummer 5."
+    ],
+    [
+     "Kapitänin",
+     "Guten Morgen an Bord, hier spricht Ihre Kapitänin. Wir fliegen zurzeit über den Alpen, wer links sitzt, hat eine wunderbare Aussicht. In Neapel landen wir voraussichtlich zehn Minuten früher als geplant."
+    ],
+    [
+     "Kapitänin",
+     "Dort sind es angenehme vierundzwanzig Grad bei leichtem Wind. In etwa einer Viertelstunde wird es ein wenig unruhig, bleiben Sie dann bitte sitzen und angeschnallt. Bis dahin servieren wir Ihnen noch einen Kaffee. Genießen Sie den Flug!"
+    ]
+   ],
+   "cau": [
+    {
+     "q": "1. Der Intercity nach Stuttgart fällt heute aus.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "hat heute etwa fünfundvierzig Minuten Verspätung"
+    },
+    {
+     "q": "2. Von wo fährt der Regionalzug ab?",
+     "a": "Von Gleis zwei.",
+     "sai": [
+      "Von Gleis sieben.",
+      "Von Gleis vierzehn."
+     ],
+     "ev": "Dieser fährt heute von Gleis zwei."
+    },
+    {
+     "q": "3. Frau Scholz soll für das neue Hotel mehr bezahlen.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Der Preis bleibt gleich"
+    },
+    {
+     "q": "4. Warum ruft Herr Marini an?",
+     "a": "Er braucht eine Antwort.",
+     "sai": [
+      "Er möchte Geld zurückgeben.",
+      "Er will die Reise absagen."
+     ],
+     "ev": "Bitte sagen Sie mir bis morgen Mittag, ob Sie einverstanden sind"
+    },
+    {
+     "q": "5. Kleine Kinder brauchen für die Dampfbahn keine Fahrkarte zu bezahlen.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Kinder bis sechs Jahre fahren kostenlos mit."
+    },
+    {
+     "q": "6. Was rät die Moderatorin?",
+     "a": "Warme Kleidung mitzunehmen.",
+     "sai": [
+      "Früh am Bahnhof zu sein.",
+      "Essen für die Tiere mitzubringen."
+     ],
+     "ev": "Und nehmen Sie eine Jacke mit, die Wagen werden nämlich nicht geheizt."
+    },
+    {
+     "q": "7. Paul wohnt in Lissabon allein.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "meine Mitbewohnerin kommt aus Brasilien und ist sehr nett"
+    },
+    {
+     "q": "8. Was soll Pauls Mutter tun?",
+     "a": "Ein Medikament schicken.",
+     "sai": [
+      "Am Sonntag anrufen.",
+      "Die Universität informieren."
+     ],
+     "ev": "Ich habe meine Tabletten gegen die Allergie auf dem Küchentisch vergessen. Kannst du sie mir bitte schicken?"
+    },
+    {
+     "q": "9. Das Flugzeug kommt früher an, als im Plan steht.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "In Neapel landen wir voraussichtlich zehn Minuten früher als geplant."
+    },
+    {
+     "q": "10. Was sollen die Fluggäste in 15 Minuten tun?",
+     "a": "Auf ihrem Platz bleiben.",
+     "sai": [
+      "Auf die linke Seite gehen.",
+      "Einen Kaffee holen."
+     ],
+     "ev": "bleiben Sie dann bitte sitzen und angeschnallt"
+    }
+   ]
+  },
+  {
+   "ma": "h2",
+   "ky_nang": "listen",
+   "ten": "Hören, Teil 2: Eine Führung durch die Altstadt",
+   "diem": 5,
+   "loi_thoai": [
+    [
+     "Herr Reuss",
+     "Schönen guten Tag und willkommen in unserer Altstadt! Ich bin Armin Reuss. Früher habe ich hier Post ausgetragen, dreißig Jahre lang, deshalb kenne ich wirklich jede Tür. Heute zeige ich sie Ihnen, zum Glück ohne schwere Taschen."
+    ],
+    [
+     "Herr Reuss",
+     "Wir stehen hier vor dem ältesten Haus der Stadt. Schauen Sie bitte nach oben: Das Haus ist oben breiter als unten. Das hatte einen einfachen Grund. Früher musste man nur für die Fläche am Boden Steuern bezahlen. Also baute man unten klein und machte jeden Stock ein bisschen größer."
+    ],
+    [
+     "Herr Reuss",
+     "Diese Brücke dort heißt bei uns Butterbrücke. Butter wurde hier aber nie verkauft. Die Frauen aus den Dörfern haben sich auf der Brücke ausgeruht, bevor sie zum Markt gingen, und dabei ihre Brote gegessen. Heute hängen verliebte Paare hier Schlösser auf. Die Stadt nimmt sie einmal im Jahr wieder ab, weil sie zu schwer sind."
+    ],
+    [
+     "Herr Reuss",
+     "Jetzt kommen wir zur Kirche. Hinein können wir heute leider nicht, dort probt gerade ein Chor für das Konzert am Abend. Gehen Sie aber unbedingt später einmal hin, der Eintritt kostet nichts. Auf den Turm führen zweihundertelf Stufen, und die Aussicht lohnt sich."
+    ],
+    [
+     "Herr Reuss",
+     "Vor diesem Brunnen bleiben alle Touristen stehen. Man sagt: Wer mit der linken Hand das Wasser berührt, kommt zurück. Das hat sich übrigens ein Hotelbesitzer ausgedacht, vor gar nicht so langer Zeit. Im Reiseführer steht es trotzdem als alte Tradition!"
+    ],
+    [
+     "Herr Reuss",
+     "Unsere Führung endet am Marktplatz. Wenn Sie Hunger haben, essen Sie bitte nicht direkt am Platz, dort bezahlen Sie nur die schöne Aussicht. Gehen Sie lieber in die kleine Gasse dahinter, zu Frau Öztürk. Ihre Linsensuppe ist die beste der Stadt. Und wenn Ihnen die Führung gefallen hat, erzählen Sie es bitte weiter!"
+    ]
+   ],
+   "cau": [
+    {
+     "q": "11. Herr Reuss kennt die Stadt so gut, weil er früher …",
+     "a": "Briefe gebracht hat.",
+     "sai": [
+      "Häuser gebaut hat.",
+      "einen Marktstand hatte."
+     ],
+     "ev": "Früher habe ich hier Post ausgetragen, dreißig Jahre lang"
+    },
+    {
+     "q": "12. Warum ist das alte Haus unten schmaler?",
+     "a": "Man wollte Geld sparen.",
+     "sai": [
+      "Man hatte zu wenig Holz.",
+      "Man brauchte Platz für den Markt."
+     ],
+     "ev": "Früher musste man nur für die Fläche am Boden Steuern bezahlen."
+    },
+    {
+     "q": "13. Die Stadt entfernt die Schlösser von der Brücke, weil sie …",
+     "a": "zu viel wiegen.",
+     "sai": [
+      "nicht schön aussehen.",
+      "zu alt sind."
+     ],
+     "ev": "Die Stadt nimmt sie einmal im Jahr wieder ab, weil sie zu schwer sind."
+    },
+    {
+     "q": "14. Die Gruppe kann nicht in die Kirche, weil dort …",
+     "a": "gesungen wird.",
+     "sai": [
+      "gebaut wird.",
+      "Eintritt verlangt wird."
+     ],
+     "ev": "dort probt gerade ein Chor für das Konzert am Abend"
+    },
+    {
+     "q": "15. Herr Reuss empfiehlt, …",
+     "a": "in einer Seitenstraße zu essen.",
+     "sai": [
+      "direkt am Marktplatz zu essen.",
+      "im Hotel zu essen."
+     ],
+     "ev": "Gehen Sie lieber in die kleine Gasse dahinter, zu Frau Öztürk."
+    }
+   ]
+  },
+  {
+   "ma": "h3",
+   "ky_nang": "listen",
+   "ten": "Hören, Teil 3: Ein Gespräch",
+   "diem": 7,
+   "loi_thoai": [
+    [
+     "Bettina",
+     "Entschuldigung, ist der Platz hier noch frei? Moment mal, du bist doch Oskar! Oskar aus der 10b!"
+    ],
+    [
+     "Oskar",
+     "Bettina! Das gibt es doch nicht. Wie lange ist das her? Fünfzehn Jahre? Setz dich! Wohin fährst du?"
+    ],
+    [
+     "Bettina",
+     "Nach Zürich, zu einer Konferenz. Ich muss dort morgen einen Vortrag halten und bin schon ganz nervös. Und du?"
+    ],
+    [
+     "Oskar",
+     "Ich komme gerade aus Kopenhagen und bin seit gestern Mittag unterwegs. Ich fahre nämlich seit drei Jahren alles mit der Bahn. Geflogen bin ich genug in meinem Leben."
+    ],
+    [
+     "Bettina",
+     "Wegen der Umwelt?"
+    ],
+    [
+     "Oskar",
+     "Auch. Aber ehrlich gesagt, vor allem wegen mir. Ich war früher Steward und habe manchmal beim Aufwachen nicht gewusst, in welchem Land ich bin. Jetzt will ich beim Reisen etwas sehen."
+    ],
+    [
+     "Bettina",
+     "Steward! Du wolltest doch immer Tierarzt werden."
+    ],
+    [
+     "Oskar",
+     "Ja, aber dafür waren meine Noten zu schlecht. Heute schreibe ich Reiseführer. Der über Dänemark erscheint im Frühling. Davon kann ich gerade so leben, aber ich liebe es."
+    ],
+    [
+     "Bettina",
+     "Das klingt spannend. Ich reise fast nur beruflich. Von den Städten sehe ich meistens den Bahnhof, das Hotel und einen Konferenzraum."
+    ],
+    [
+     "Oskar",
+     "Wie schade! Bleib doch in Zürich einfach einen Tag länger."
+    ],
+    [
+     "Bettina",
+     "Das geht nicht, am Freitag hat mein Sohn Geburtstag. Er wird sechs und wünscht sich eine Schatzsuche. Mein Mann hat schon Angst, dass ich nicht rechtzeitig zurück bin."
+    ],
+    [
+     "Oskar",
+     "Dann musst du natürlich nach Hause. Aber ich kenne in Zürich ein kleines Café direkt am Fluss, da kannst du nach deinem Vortrag hingehen. Ich schreibe dir den Namen auf."
+    ],
+    [
+     "Bettina",
+     "Danke! Sag mal, hast du noch Kontakt zu den anderen aus unserer Klasse?"
+    ],
+    [
+     "Oskar",
+     "Nur zu Milan, wir sehen uns jeden Sommer. Er plant übrigens ein Klassentreffen im nächsten Jahr. Gib mir deine Nummer, dann bekommst du eine Einladung."
+    ],
+    [
+     "Bettina",
+     "Unbedingt! Darauf freue ich mich jetzt schon."
+    ]
+   ],
+   "cau": [
+    {
+     "q": "16. Bettina und Oskar waren früher in derselben Klasse.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "hast du noch Kontakt zu den anderen aus unserer Klasse"
+    },
+    {
+     "q": "17. Bettina fährt nach Zürich, um Urlaub zu machen.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Nach Zürich, zu einer Konferenz."
+    },
+    {
+     "q": "18. Oskar arbeitet noch als Steward.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Heute schreibe ich Reiseführer."
+    },
+    {
+     "q": "19. Oskar verdient mit seiner Arbeit sehr gut.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Davon kann ich gerade so leben, aber ich liebe es."
+    },
+    {
+     "q": "20. Bettina hat auf ihren Reisen wenig Zeit für die Städte.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Von den Städten sehe ich meistens den Bahnhof, das Hotel und einen Konferenzraum."
+    },
+    {
+     "q": "21. Bettina will nach ihrem Vortrag noch einen Tag in Zürich bleiben.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Das geht nicht, am Freitag hat mein Sohn Geburtstag."
+    },
+    {
+     "q": "22. Es soll ein Treffen mit den alten Mitschülern geben.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Er plant übrigens ein Klassentreffen im nächsten Jahr."
+    }
+   ]
+  },
+  {
+   "ma": "h4",
+   "ky_nang": "listen",
+   "ten": "Hören, Teil 4: Eine Diskussion",
+   "diem": 8,
+   "loi_thoai": [
+    [
+     "Moderator",
+     "Herzlich willkommen beim „Freitagsgespräch“. Heute geht es um beliebte Urlaubsorte, in denen es immer voller wird. Bei mir sind Antje Jansen, die auf einer kleinen Nordseeinsel ein Café führt, und Diego Castillo, der Reisen für junge Leute plant. Frau Jansen, freuen Sie sich noch über Touristen?"
+    ],
+    [
+     "Frau Jansen",
+     "Natürlich, ich lebe ja von ihnen! Aber an manchen Tagen kommen fünftausend Gäste auf eine Insel mit neunhundert Einwohnern. Dann kann ich selbst nicht einmal mehr Brot kaufen, weil alles weg ist."
+    ],
+    [
+     "Herr Castillo",
+     "Das Problem ist, dass alle zur gleichen Zeit an die gleichen Orte wollen. Dabei gibt es zwanzig Kilometer weiter oft einen Strand, an dem niemand liegt. Genau solche Orte suche ich für meine Gruppen."
+    ],
+    [
+     "Moderator",
+     "Ich habe im letzten Sommer zwei Stunden vor einem berühmten Schloss gestanden. Am Ende bin ich gegangen, ohne es zu sehen."
+    ],
+    [
+     "Frau Jansen",
+     "Viele kommen nur für ein paar Stunden, machen Fotos und fahren wieder. Davon haben wir auf der Insel fast nichts außer Müll. Wer eine Woche bleibt, der lernt uns kennen und kommt oft wieder."
+    ],
+    [
+     "Moderator",
+     "Sollte man also Eintritt für die Insel verlangen?"
+    ],
+    [
+     "Frau Jansen",
+     "Für Tagesgäste ja, warum nicht? Fünf Euro tun niemandem weh, und wir könnten damit die Strände sauber halten."
+    ],
+    [
+     "Herr Castillo",
+     "Da bin ich dagegen. Reisen darf nicht nur etwas für Menschen mit Geld sein. Besser wäre es, die Zahl der Schiffe pro Tag zu begrenzen. Wer zuerst bucht, fährt mit, egal wie viel er verdient."
+    ],
+    [
+     "Moderator",
+     "Herr Castillo, wie reisen denn junge Leute heute?"
+    ],
+    [
+     "Herr Castillo",
+     "Ganz unterschiedlich. Viele suchen Orte aus, die sie auf Bildern im Internet gesehen haben. Ich nehme meinen Gruppen am ersten Tag die Telefone ab. Erst schimpfen sie, aber am letzten Tag wollen einige sie gar nicht zurück."
+    ],
+    [
+     "Frau Jansen",
+     "Eine wunderbare Idee! In meinem Café fotografieren manche den Kuchen so lange, bis der Kaffee kalt ist. Ein bisschen mehr Ruhe würde allen guttun."
+    ],
+    [
+     "Moderator",
+     "Wo machen Sie selbst eigentlich Urlaub, Frau Jansen?"
+    ],
+    [
+     "Frau Jansen",
+     "Zu Hause, im November. Dann gehört der Strand wieder uns, und ich gehe jeden Morgen eine Stunde spazieren."
+    ],
+    [
+     "Herr Castillo",
+     "Das kann ich nur empfehlen. Außerhalb der Saison ist es überall billiger, und die Leute haben Zeit für ein Gespräch."
+    ],
+    [
+     "Moderator",
+     "Dann buche ich mein Schloss jetzt für den Winter. Danke, dass Sie da waren!"
+    ]
+   ],
+   "cau": [
+    {
+     "q": "23. Wer sagt das? Wenn viele Gäste da sind, haben die Bewohner Probleme beim Einkaufen.",
+     "a": "Frau Jansen",
+     "sai": [
+      "Moderator",
+      "Herr Castillo"
+     ],
+     "ev": "Dann kann ich selbst nicht einmal mehr Brot kaufen, weil alles weg ist."
+    },
+    {
+     "q": "24. Wer sagt das? Ich suche für meine Kunden Orte, die wenig bekannt sind.",
+     "a": "Herr Castillo",
+     "sai": [
+      "Moderator",
+      "Frau Jansen"
+     ],
+     "ev": "Genau solche Orte suche ich für meine Gruppen."
+    },
+    {
+     "q": "25. Wer sagt das? Ich habe lange umsonst gewartet.",
+     "a": "Moderator",
+     "sai": [
+      "Frau Jansen",
+      "Herr Castillo"
+     ],
+     "ev": "Am Ende bin ich gegangen, ohne es zu sehen."
+    },
+    {
+     "q": "26. Wer sagt das? Gäste sollen länger als einen Tag bleiben.",
+     "a": "Frau Jansen",
+     "sai": [
+      "Moderator",
+      "Herr Castillo"
+     ],
+     "ev": "Wer eine Woche bleibt, der lernt uns kennen und kommt oft wieder."
+    },
+    {
+     "q": "27. Wer sagt das? Auch Leute mit wenig Geld sollen reisen können.",
+     "a": "Herr Castillo",
+     "sai": [
+      "Moderator",
+      "Frau Jansen"
+     ],
+     "ev": "Reisen darf nicht nur etwas für Menschen mit Geld sein."
+    },
+    {
+     "q": "28. Wer sagt das? Ohne Telefon gefällt den Teilnehmern die Reise am Ende gut.",
+     "a": "Herr Castillo",
+     "sai": [
+      "Moderator",
+      "Frau Jansen"
+     ],
+     "ev": "Erst schimpfen sie, aber am letzten Tag wollen einige sie gar nicht zurück."
+    },
+    {
+     "q": "29. Wer sagt das? Ich verreise nicht, wenn ich freihabe.",
+     "a": "Frau Jansen",
+     "sai": [
+      "Moderator",
+      "Herr Castillo"
+     ],
+     "ev": "Zu Hause, im November."
+    },
+    {
+     "q": "30. Wer sagt das? Ich möchte meinen Besuch in einer anderen Jahreszeit nachholen.",
+     "a": "Moderator",
+     "sai": [
+      "Frau Jansen",
+      "Herr Castillo"
+     ],
+     "ev": "Dann buche ich mein Schloss jetzt für den Winter."
+    }
+   ]
+  }
+ ]
+}

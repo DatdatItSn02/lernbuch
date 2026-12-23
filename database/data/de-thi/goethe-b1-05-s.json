@@ -1,0 +1,140 @@
+{
+ "ma": "goethe-b1-05-s",
+ "ten": "Goethe-Format B1 · Übungstest 5 · Schreiben",
+ "cap": 3,
+ "phut": 60,
+ "chung_chi": "Format Goethe-Zertifikat B1 · Schreiben",
+ "gioi_thieu": "Übungstest von Lernbuch mit eigenen Texten im Format der Prüfung Goethe-Zertifikat B1, Modul Schreiben. Das ist keine offizielle Prüfung.",
+ "thang": {
+  "raw_max": 100,
+  "scaled_max": 100,
+  "factor": 1,
+  "pass_points": 60
+ },
+ "phan": [
+  {
+   "ma": "s1",
+   "ky_nang": "write",
+   "ten": "Schreiben, Aufgabe 1: Eine E-Mail",
+   "diem": 40,
+   "kieu": "free",
+   "bang": "G-B1-P1",
+   "so_tu": 80,
+   "de": "Am letzten Samstag waren Sie auf einem Konzert. Ihr Freund Leon wollte mitkommen, war aber krank.\n\nSchreiben Sie ungefähr 80 Wörter und gehen Sie auf alle drei Punkte ein. Denken Sie an Anrede und Gruß.",
+   "y": [
+    "Beschreiben Sie: Wie war das Konzert?",
+    "Begründen Sie: Welcher Moment hat Ihnen am besten gefallen und weshalb?",
+    "Machen Sie Leon einen Vorschlag, was Sie bald zusammen unternehmen können."
+   ],
+   "tieu_chi": [
+    {
+     "code": "task",
+     "name": "Erfüllung",
+     "max": 10,
+     "desc": "Alle Punkte sind bearbeitet, Textsorte und Register passen."
+    },
+    {
+     "code": "coherence",
+     "name": "Kohärenz",
+     "max": 10,
+     "desc": "Der Text ist logisch aufgebaut, die Sätze sind verbunden."
+    },
+    {
+     "code": "vocab",
+     "name": "Wortschatz",
+     "max": 10,
+     "desc": "Die Wörter passen zum Thema und zum Niveau B1."
+    },
+    {
+     "code": "grammar",
+     "name": "Strukturen",
+     "max": 10,
+     "desc": "Die Sätze sind verständlich, Fehler stören das Verstehen kaum."
+    }
+   ],
+   "mau": "Hallo Leon,\n\nwie geht es dir? Hoffentlich hast du kein Fieber mehr. Schade, dass du am Samstag nicht dabei warst! Das Konzert war super. Der Saal war voll, und die Band hat fast drei Stunden gespielt.\n\nAm besten hat mir das letzte Lied gefallen, weil alle Leute zusammen gesungen haben. Da hatte ich richtig Gänsehaut.\n\nWenn du wieder gesund bist, können wir etwas zusammen machen. Nächsten Monat gibt es ein Musikfestival im Stadtpark, und der Eintritt ist frei. Hast du Lust? Dann hole ich dich ab.\n\nGute Besserung!\nMinh"
+  },
+  {
+   "ma": "s2",
+   "ky_nang": "write",
+   "ten": "Schreiben, Aufgabe 2: Meinung im Forum",
+   "diem": 40,
+   "kieu": "free",
+   "bang": "G-B1-P2",
+   "so_tu": 80,
+   "de": "In einem Internetforum schreiben Leute über „Freunde im Internet“. Der Beitrag von Holger lautet: „Echte Freunde findet man nicht am Computer. Im Internet lügen viele, und man weiß nie, wer dort wirklich schreibt. Ein Freund ist für mich jemand, der mir beim Umzug hilft und mit mir ein Bier trinkt.“\n\nSchreiben Sie Ihre Meinung dazu, ungefähr 80 Wörter.",
+   "y": [
+    "Ihre Meinung",
+    "Begründung oder Beispiel"
+   ],
+   "tieu_chi": [
+    {
+     "code": "task",
+     "name": "Erfüllung",
+     "max": 10,
+     "desc": "Alle Punkte sind bearbeitet, Textsorte und Register passen."
+    },
+    {
+     "code": "coherence",
+     "name": "Kohärenz",
+     "max": 10,
+     "desc": "Der Text ist logisch aufgebaut, die Sätze sind verbunden."
+    },
+    {
+     "code": "vocab",
+     "name": "Wortschatz",
+     "max": 10,
+     "desc": "Die Wörter passen zum Thema und zum Niveau B1."
+    },
+    {
+     "code": "grammar",
+     "name": "Strukturen",
+     "max": 10,
+     "desc": "Die Sätze sind verständlich, Fehler stören das Verstehen kaum."
+    }
+   ],
+   "mau": "Hallo Holger,\n\nin einem Punkt hast du recht: Man muss im Internet vorsichtig sein, weil nicht alle ehrlich sind. Trotzdem glaube ich, dass man dort echte Freunde finden kann.\n\nAls ich nach Deutschland kam, kannte ich hier niemanden. In einer Sprachgruppe im Internet habe ich Sofia kennengelernt. Zuerst haben wir uns nur geschrieben, nach drei Monaten haben wir uns dann getroffen. Heute ist sie meine beste Freundin, und sie hat mir sogar beim Umzug geholfen. Meiner Meinung nach ist es egal, wo man sich kennenlernt. Wichtig ist, dass man sich später auch persönlich trifft."
+  },
+  {
+   "ma": "s3",
+   "ky_nang": "write",
+   "ten": "Schreiben, Aufgabe 3: Eine formelle E-Mail",
+   "diem": 20,
+   "kieu": "free",
+   "bang": "G-B1-P3",
+   "so_tu": 40,
+   "de": "Sie haben in der Stadtbücherei drei Bücher ausgeliehen und können sie nicht rechtzeitig zurückbringen. Die Leiterin heißt Frau Behrens. Schreiben Sie ihr. Erklären Sie, wie es dazu gekommen ist, und fragen Sie, ob Sie die Bücher länger behalten dürfen.\n\nSchreiben Sie ungefähr 40 Wörter. Denken Sie an Anrede und Gruß.",
+   "y": [
+    "Erklärung",
+    "Frage nach mehr Zeit"
+   ],
+   "tieu_chi": [
+    {
+     "code": "task",
+     "name": "Erfüllung",
+     "max": 5,
+     "desc": "Alle Punkte sind bearbeitet, Textsorte und Register passen."
+    },
+    {
+     "code": "coherence",
+     "name": "Kohärenz",
+     "max": 5,
+     "desc": "Der Text ist logisch aufgebaut, die Sätze sind verbunden."
+    },
+    {
+     "code": "vocab",
+     "name": "Wortschatz",
+     "max": 5,
+     "desc": "Die Wörter passen zum Thema und zum Niveau B1."
+    },
+    {
+     "code": "grammar",
+     "name": "Strukturen",
+     "max": 5,
+     "desc": "Die Sätze sind verständlich, Fehler stören das Verstehen kaum."
+    }
+   ],
+   "mau": "Sehr geehrte Frau Behrens,\n\nich habe drei Bücher ausgeliehen, die ich heute zurückgeben muss. Leider liege ich mit einer Grippe im Bett und kann nicht zu Ihnen kommen. Dürfte ich die Bücher bitte eine Woche länger behalten? Danach bringe ich sie sofort zurück.\n\nIch danke Ihnen für Ihre Hilfe.\n\nMit freundlichen Grüßen\nMinh Tran"
+  }
+ ]
+}

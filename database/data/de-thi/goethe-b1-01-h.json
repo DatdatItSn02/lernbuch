@@ -1,0 +1,502 @@
+{
+ "ma": "goethe-b1-01-h",
+ "ten": "Goethe-Format B1 · Übungstest 1 · Hören",
+ "cap": 3,
+ "phut": 40,
+ "chung_chi": "Format Goethe-Zertifikat B1 · Hören",
+ "gioi_thieu": "Übungstest von Lernbuch mit eigenen Texten im Format der Prüfung Goethe-Zertifikat B1, Modul Hören. Das ist keine offizielle Prüfung.",
+ "thang": {
+  "raw_max": 30,
+  "scaled_max": 100,
+  "factor": 3.33,
+  "pass_points": 60
+ },
+ "phan": [
+  {
+   "ma": "h1",
+   "ky_nang": "listen",
+   "ten": "Hören, Teil 1: Kurze Texte",
+   "diem": 10,
+   "loi_thoai": [
+    [
+     "Ansage",
+     "Nummer 1."
+    ],
+    [
+     "Frau Seidel",
+     "Guten Tag, Frau Novak, hier ist Seidel von der Hausverwaltung. Sie wollten sich am Mittwoch die Wohnung in der Gartenstraße ansehen. Leider ist der jetzige Mieter an diesem Tag nicht da."
+    ],
+    [
+     "Frau Seidel",
+     "Können Sie auch am Donnerstag um siebzehn Uhr dreißig kommen? Bitte bringen Sie Ihren Ausweis und die letzten drei Gehaltszettel mit. Wenn der Termin nicht passt, schreiben Sie mir bitte eine E-Mail, am Telefon bin ich heute nicht mehr zu erreichen. Vielen Dank!"
+    ],
+    [
+     "Ansage",
+     "Nummer 2."
+    ],
+    [
+     "Durchsage",
+     "Liebe Kundinnen und Kunden, in unserer Gartenabteilung im Untergeschoss erhalten Sie heute auf alle Pflanzen zwanzig Prozent Rabatt. Außerdem zeigt Ihnen unser Mitarbeiter um fünfzehn Uhr, wie Sie Ihren Balkon auch mit wenig Platz schön gestalten."
+    ],
+    [
+     "Durchsage",
+     "Die Teilnahme ist kostenlos, eine Anmeldung ist nicht nötig. Bitte beachten Sie: Wegen Bauarbeiten ist der Eingang an der Bahnhofstraße geschlossen. Benutzen Sie bitte den Eingang am Marktplatz."
+    ],
+    [
+     "Ansage",
+     "Nummer 3."
+    ],
+    [
+     "Moderator",
+     "Und nun zum Wetter. Heute bleibt es im Norden noch den ganzen Tag trocken, während es im Süden schon am Nachmittag Gewitter geben kann. Die Temperaturen liegen zwischen achtzehn Grad an der Küste und siebenundzwanzig Grad am Rhein."
+    ],
+    [
+     "Moderator",
+     "Morgen regnet es dann in ganz Deutschland, und es wird deutlich kühler. Erst am Wochenende kommt die Sonne zurück. Wer also Möbel transportieren oder im Garten feiern möchte, sollte bis Samstag warten."
+    ],
+    [
+     "Ansage",
+     "Nummer 4."
+    ],
+    [
+     "Ben",
+     "Hallo Kim, hier ist Ben. Du hast mich doch gefragt, ob ich dir beim Streichen helfen kann. Am Samstag klappt es, aber erst ab elf, weil ich vorher meine Oma zum Arzt fahre."
+    ],
+    [
+     "Ben",
+     "Farbe habe ich leider keine mehr, die musst du noch kaufen. Pinsel und eine Leiter bringe ich mit. Und noch etwas: Du musst nichts kochen, ich bestelle uns mittags einfach eine Pizza. Ruf mich kurz zurück, ob das so in Ordnung ist. Bis dann!"
+    ],
+    [
+     "Ansage",
+     "Nummer 5."
+    ],
+    [
+     "Sprecherin",
+     "Sie hören Radio Stadtwelle mit einem Tipp für heute Abend. Im Bürgerhaus trifft sich zum ersten Mal der Nachbarschaftstreff Süd. Dort können Sie Leute aus Ihrem Viertel kennenlernen, Hilfe anbieten oder selbst Hilfe finden, zum Beispiel beim Einkaufen oder mit dem Computer."
+    ],
+    [
+     "Sprecherin",
+     "Los geht es um neunzehn Uhr. Getränke gibt es vor Ort, etwas zu essen bringt bitte jeder selbst mit. Ab Januar findet der Treff dann immer am ersten Dienstag im Monat statt."
+    ]
+   ],
+   "cau": [
+    {
+     "q": "1. Frau Novak kann die Wohnung wie geplant am Mittwoch besichtigen.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Leider ist der jetzige Mieter an diesem Tag nicht da."
+    },
+    {
+     "q": "2. Was soll Frau Novak tun, wenn sie keine Zeit hat?",
+     "a": "Eine E-Mail schreiben.",
+     "sai": [
+      "Heute noch anrufen.",
+      "Den Mieter fragen."
+     ],
+     "ev": "Wenn der Termin nicht passt, schreiben Sie mir bitte eine E-Mail"
+    },
+    {
+     "q": "3. Für die Vorführung am Nachmittag muss man sich anmelden.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Die Teilnahme ist kostenlos, eine Anmeldung ist nicht nötig."
+    },
+    {
+     "q": "4. Was ist heute anders als sonst?",
+     "a": "Ein Eingang ist geschlossen.",
+     "sai": [
+      "Das Untergeschoss ist geschlossen.",
+      "Das Geschäft schließt um 15 Uhr."
+     ],
+     "ev": "Wegen Bauarbeiten ist der Eingang an der Bahnhofstraße geschlossen."
+    },
+    {
+     "q": "5. Im Norden Deutschlands regnet es heute nicht.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Heute bleibt es im Norden noch den ganzen Tag trocken"
+    },
+    {
+     "q": "6. Wie wird das Wetter am Wochenende?",
+     "a": "Wieder sonnig.",
+     "sai": [
+      "Kühl und nass.",
+      "Es gibt Gewitter."
+     ],
+     "ev": "Erst am Wochenende kommt die Sonne zurück."
+    },
+    {
+     "q": "7. Ben hat am Samstagmorgen schon etwas anderes vor.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Am Samstag klappt es, aber erst ab elf, weil ich vorher meine Oma zum Arzt fahre."
+    },
+    {
+     "q": "8. Was soll Kim besorgen?",
+     "a": "Die Farbe.",
+     "sai": [
+      "Eine Leiter.",
+      "Das Mittagessen."
+     ],
+     "ev": "Farbe habe ich leider keine mehr, die musst du noch kaufen."
+    },
+    {
+     "q": "9. Den Nachbarschaftstreff gibt es schon seit langer Zeit.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Im Bürgerhaus trifft sich zum ersten Mal der Nachbarschaftstreff Süd."
+    },
+    {
+     "q": "10. Was sollen die Gäste mitbringen?",
+     "a": "Essen.",
+     "sai": [
+      "Getränke.",
+      "Einen Computer."
+     ],
+     "ev": "Getränke gibt es vor Ort, etwas zu essen bringt bitte jeder selbst mit."
+    }
+   ]
+  },
+  {
+   "ma": "h2",
+   "ky_nang": "listen",
+   "ten": "Hören, Teil 2: Eine Führung durch die Siedlung",
+   "diem": 5,
+   "loi_thoai": [
+    [
+     "Frau Kessler",
+     "Herzlich willkommen in der Siedlung Sonnenhof! Mein Name ist Birgit Kessler, und ich wohne seit neunzehn Jahren hier. Früher war ich Lehrerin, und seit ich in Rente bin, zeige ich Gästen gern unser Viertel. Unser Rundgang dauert etwa eine Stunde."
+    ],
+    [
+     "Frau Kessler",
+     "Die Häuser, die Sie hier sehen, wurden vor rund hundert Jahren für die Arbeiter einer Schuhfabrik gebaut. Die Fabrik selbst gibt es nicht mehr. Sie wurde nach einem großen Brand abgerissen, und an ihrer Stelle liegt heute der kleine See, an dem wir gleich vorbeikommen."
+    ],
+    [
+     "Frau Kessler",
+     "Fällt Ihnen etwas auf? Genau, jede Haustür hat eine andere Farbe. Viele denken, das sei nur Dekoration. In Wahrheit konnten damals nicht alle Kinder lesen, und so fanden sie trotzdem den Weg nach Hause. Heute darf man die Farbe seiner Tür nicht ändern, das steht sogar im Mietvertrag."
+    ],
+    [
+     "Frau Kessler",
+     "Autos sehen Sie hier keine, denn die müssen draußen auf dem Parkplatz bleiben. Am Anfang haben sich viele Bewohner darüber geärgert, vor allem beim Einkaufen. Inzwischen haben wir aber kleine Wagen, mit denen man seine Taschen nach Hause bringt, und die Kinder spielen sicher auf der Straße."
+    ],
+    [
+     "Frau Kessler",
+     "Hier in der Mitte steht das alte Waschhaus. Gewaschen wird dort schon lange nicht mehr. Eine Zeit lang war es ein Lager, dann haben die Bewohner es selbst renoviert. Heute ist darin unser Café, das jeden Nachmittag geöffnet hat. Nur Kuchen backen wir, für die Getränke haben wir einen Automaten."
+    ],
+    [
+     "Frau Kessler",
+     "Am Ende unseres Rundgangs lade ich Sie genau dorthin ein. Wer möchte, kann danach noch die kleine Ausstellung mit alten Fotos im ersten Stock ansehen. Der Eintritt ist frei, wir freuen uns aber über eine Spende für neue Spielgeräte. So, und jetzt gehen wir los, bitte hier entlang!"
+    ]
+   ],
+   "cau": [
+    {
+     "q": "11. Frau Kessler …",
+     "a": "lebt selbst in der Siedlung.",
+     "sai": [
+      "arbeitet an einer Schule.",
+      "hat in der Fabrik gearbeitet."
+     ],
+     "ev": "ich wohne seit neunzehn Jahren hier"
+    },
+    {
+     "q": "12. Wo früher die Fabrik stand, …",
+     "a": "ist jetzt ein See.",
+     "sai": [
+      "ist jetzt ein Parkplatz.",
+      "stehen jetzt neue Häuser."
+     ],
+     "ev": "an ihrer Stelle liegt heute der kleine See"
+    },
+    {
+     "q": "13. Die Türen haben verschiedene Farben, damit früher …",
+     "a": "Kinder ihr Haus finden konnten.",
+     "sai": [
+      "die Straße schöner aussah.",
+      "jeder Mieter wählen konnte."
+     ],
+     "ev": "In Wahrheit konnten damals nicht alle Kinder lesen, und so fanden sie trotzdem den Weg nach Hause."
+    },
+    {
+     "q": "14. Im alten Waschhaus kann man heute …",
+     "a": "Kuchen essen.",
+     "sai": [
+      "Wäsche waschen.",
+      "Möbel lagern."
+     ],
+     "ev": "Heute ist darin unser Café, das jeden Nachmittag geöffnet hat."
+    },
+    {
+     "q": "15. Wofür sammelt die Siedlung Geld?",
+     "a": "Für einen besseren Spielplatz.",
+     "sai": [
+      "Für eine Ausstellung.",
+      "Für kleine Einkaufswagen."
+     ],
+     "ev": "wir freuen uns aber über eine Spende für neue Spielgeräte"
+    }
+   ]
+  },
+  {
+   "ma": "h3",
+   "ky_nang": "listen",
+   "ten": "Hören, Teil 3: Ein Gespräch",
+   "diem": 7,
+   "loi_thoai": [
+    [
+     "Nadja",
+     "Hallo Felix, das ist ja eine Überraschung! Ich habe dich im Bus gar nicht gesehen. Wohnst du nicht mehr in der Südstadt?"
+    ],
+    [
+     "Felix",
+     "Nein, Nadja, seit Februar wohne ich hier draußen, in einem Dorf bei Freising. Ich bin mit meiner Freundin in ein kleines Haus gezogen."
+    ],
+    [
+     "Nadja",
+     "Du auf dem Land? Du hast doch immer gesagt, dass du ohne Kinos und Cafés nicht leben kannst!"
+    ],
+    [
+     "Felix",
+     "Ja, das stimmt. Aber in der Stadt haben wir über ein Jahr lang gesucht und nichts gefunden, was wir bezahlen konnten. Das Haus gehört einem Onkel von Lisa. Wir zahlen jetzt weniger als vorher für zwei Zimmer."
+    ],
+    [
+     "Nadja",
+     "Das klingt gut. Und wie kommst du zur Arbeit? Du hast doch kein Auto, oder?"
+    ],
+    [
+     "Felix",
+     "Nein, immer noch nicht. Ich nehme den Bus und dann die Bahn. Das dauert fast eine Stunde. Am Anfang fand ich das schrecklich, aber jetzt lese ich unterwegs. In diesem Jahr waren es schon elf Bücher!"
+    ],
+    [
+     "Nadja",
+     "Toll! Und die Leute im Dorf, wie sind die? Man sagt ja, dort kennt jeder jeden."
+    ],
+    [
+     "Felix",
+     "So ist es auch. In der ersten Woche standen drei Nachbarn mit Brot und Salz vor der Tür. Manchmal ist es mir fast zu viel. Wenn ich Samstagmorgen den Müll rausbringe, weiß am Mittag das ganze Dorf, dass ich lange geschlafen habe."
+    ],
+    [
+     "Nadja",
+     "Das wäre nichts für mich. Fehlt dir denn gar nichts?"
+    ],
+    [
+     "Felix",
+     "Doch, meine Fußballmannschaft. Zum Training schaffe ich es unter der Woche nicht mehr. Dafür haben wir einen Garten, und Lisa will sogar Hühner kaufen. Ich bin da noch nicht so sicher."
+    ],
+    [
+     "Nadja",
+     "Hühner! Das muss ich sehen. Darf ich euch mal besuchen?"
+    ],
+    [
+     "Felix",
+     "Unbedingt! Am zwanzigsten machen wir ein Gartenfest. Wenn du willst, kannst du bei uns schlafen, denn nachts fährt kein Bus mehr."
+    ],
+    [
+     "Nadja",
+     "Sehr gern. Dann bringe ich einen Salat mit. Oh, hier muss ich aussteigen. Bis zum zwanzigsten!"
+    ]
+   ],
+   "cau": [
+    {
+     "q": "16. Nadja und Felix treffen sich zufällig.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "das ist ja eine Überraschung! Ich habe dich im Bus gar nicht gesehen"
+    },
+    {
+     "q": "17. Felix ist aufs Land gezogen, weil er dort eine Arbeit gefunden hat.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "in der Stadt haben wir über ein Jahr lang gesucht und nichts gefunden, was wir bezahlen konnten"
+    },
+    {
+     "q": "18. Felix nutzt die Zeit im Bus und in der Bahn zum Lesen.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "aber jetzt lese ich unterwegs"
+    },
+    {
+     "q": "19. Die Nachbarn im Dorf haben Felix freundlich empfangen.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "In der ersten Woche standen drei Nachbarn mit Brot und Salz vor der Tür."
+    },
+    {
+     "q": "20. Nadja würde auch gern in einem Dorf leben.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Das wäre nichts für mich."
+    },
+    {
+     "q": "21. Felix trainiert weiter jede Woche mit seiner Mannschaft.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Zum Training schaffe ich es unter der Woche nicht mehr."
+    },
+    {
+     "q": "22. Nadja kann nach dem Fest bei Felix übernachten.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Wenn du willst, kannst du bei uns schlafen"
+    }
+   ]
+  },
+  {
+   "ma": "h4",
+   "ky_nang": "listen",
+   "ten": "Hören, Teil 4: Eine Diskussion",
+   "diem": 8,
+   "loi_thoai": [
+    [
+     "Moderatorin",
+     "Guten Abend bei „Thema des Tages“. Immer mehr Menschen ziehen im Alter mit anderen zusammen, statt allein zu wohnen. Bei mir sind Georg Winter, neunundsechzig, der seit drei Jahren in einer Wohngemeinschaft lebt, und Carmen Sanchez, die ältere Menschen beim Thema Wohnen berät. Herr Winter, warum haben Sie sich dafür entschieden?"
+    ],
+    [
+     "Herr Winter",
+     "Nach dem Tod meiner Frau war das große Haus plötzlich leer. Meine Kinder wollten, dass ich zu ihnen ziehe. Aber ich möchte niemandem zur Last fallen. Dann habe ich in der Zeitung von einer Gruppe gelesen, die noch einen Mitbewohner suchte."
+    ],
+    [
+     "Frau Sanchez",
+     "So eine Geschichte höre ich oft. Viele kommen allerdings zu spät zu mir, nämlich erst, wenn sie schon krank sind. Ich rate jedem, sich mit sechzig Gedanken zu machen und nicht erst mit achtzig."
+    ],
+    [
+     "Moderatorin",
+     "Ich selbst habe als Studentin in einer Wohngemeinschaft gelebt und erinnere mich vor allem an schmutziges Geschirr. Ist das bei Ihnen anders, Herr Winter?"
+    ],
+    [
+     "Herr Winter",
+     "Ein bisschen Streit gibt es überall. Bei uns geht es meistens um die Heizung, weil einer friert und der andere schwitzt. Aber wir haben eine Regel: Jeden Montag setzen wir uns zusammen und sprechen über alles, was uns ärgert. Danach ist es auch wieder gut."
+    ],
+    [
+     "Frau Sanchez",
+     "Solche Regeln sind sehr wichtig, und man sollte sie aufschreiben, bevor man einzieht. Wer putzt? Dürfen Enkel übernachten? Was passiert, wenn jemand Pflege braucht? Gruppen, die darüber nicht reden, halten selten länger als ein Jahr."
+    ],
+    [
+     "Moderatorin",
+     "Was kostet das Ganze denn? Ist das nicht nur etwas für Leute mit viel Geld?"
+    ],
+    [
+     "Herr Winter",
+     "Ich bezahle weniger als früher. Wir teilen uns die Miete, das Internet und eine Putzhilfe. Nur auf eines wollte ich nicht verzichten, und das ist ein eigenes Bad. Das würde ich auch jedem anderen empfehlen."
+    ],
+    [
+     "Frau Sanchez",
+     "Das Problem sind weniger die Kosten als die Wohnungen. Es gibt zu wenige, die groß genug sind und keine Treppen haben. Da müssten die Städte viel mehr tun. In meiner Beratung warten zurzeit vierzig Personen."
+    ],
+    [
+     "Moderatorin",
+     "Herr Winter, würden Sie sich wieder so entscheiden?"
+    ],
+    [
+     "Herr Winter",
+     "Sofort. Letzten Winter hatte ich eine schwere Grippe. Früher hätte das niemand bemerkt, jetzt stand jeden Tag jemand mit Suppe an meinem Bett."
+    ],
+    [
+     "Frau Sanchez",
+     "Trotzdem passt dieses Leben nicht zu jedem. Wer seine Ruhe braucht, ist in einer kleinen eigenen Wohnung glücklicher. Deshalb sollte man vorher ein paar Wochen zur Probe wohnen."
+    ],
+    [
+     "Moderatorin",
+     "Ein guter Rat zum Schluss. Ich glaube, ich spreche heute Abend noch mit meinen Eltern darüber. Vielen Dank Ihnen beiden!"
+    ]
+   ],
+   "cau": [
+    {
+     "q": "23. Wer sagt das? Man soll früh planen, wie man im Alter wohnen will.",
+     "a": "Frau Sanchez",
+     "sai": [
+      "Moderatorin",
+      "Herr Winter"
+     ],
+     "ev": "Ich rate jedem, sich mit sechzig Gedanken zu machen und nicht erst mit achtzig."
+    },
+    {
+     "q": "24. Wer sagt das? Ich wollte nicht bei meinen Kindern einziehen.",
+     "a": "Herr Winter",
+     "sai": [
+      "Moderatorin",
+      "Frau Sanchez"
+     ],
+     "ev": "Aber ich möchte niemandem zur Last fallen."
+    },
+    {
+     "q": "25. Wer sagt das? Früher hat mich die Unordnung in meiner Wohngemeinschaft gestört.",
+     "a": "Moderatorin",
+     "sai": [
+      "Herr Winter",
+      "Frau Sanchez"
+     ],
+     "ev": "erinnere mich vor allem an schmutziges Geschirr"
+    },
+    {
+     "q": "26. Wer sagt das? Probleme besprechen wir regelmäßig in der Gruppe.",
+     "a": "Herr Winter",
+     "sai": [
+      "Moderatorin",
+      "Frau Sanchez"
+     ],
+     "ev": "Jeden Montag setzen wir uns zusammen und sprechen über alles, was uns ärgert."
+    },
+    {
+     "q": "27. Wer sagt das? Es fehlen passende Wohnungen für solche Gruppen.",
+     "a": "Frau Sanchez",
+     "sai": [
+      "Moderatorin",
+      "Herr Winter"
+     ],
+     "ev": "Es gibt zu wenige, die groß genug sind und keine Treppen haben."
+    },
+    {
+     "q": "28. Wer sagt das? Als ich krank war, haben sich die anderen um mich gekümmert.",
+     "a": "Herr Winter",
+     "sai": [
+      "Moderatorin",
+      "Frau Sanchez"
+     ],
+     "ev": "jetzt stand jeden Tag jemand mit Suppe an meinem Bett"
+    },
+    {
+     "q": "29. Wer sagt das? Diese Wohnform ist nicht für alle Menschen richtig.",
+     "a": "Frau Sanchez",
+     "sai": [
+      "Moderatorin",
+      "Herr Winter"
+     ],
+     "ev": "Trotzdem passt dieses Leben nicht zu jedem."
+    },
+    {
+     "q": "30. Wer sagt das? Ich möchte in meiner Familie über das Thema reden.",
+     "a": "Moderatorin",
+     "sai": [
+      "Herr Winter",
+      "Frau Sanchez"
+     ],
+     "ev": "Ich glaube, ich spreche heute Abend noch mit meinen Eltern darüber."
+    }
+   ]
+  }
+ ]
+}

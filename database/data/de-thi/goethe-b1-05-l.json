@@ -1,0 +1,437 @@
+{
+ "ma": "goethe-b1-05-l",
+ "ten": "Goethe-Format B1 · Übungstest 5 · Lesen",
+ "cap": 3,
+ "phut": 65,
+ "chung_chi": "Format Goethe-Zertifikat B1 · Lesen",
+ "gioi_thieu": "Übungstest von Lernbuch mit eigenen Texten im Format der Prüfung Goethe-Zertifikat B1, Modul Lesen. Das ist keine offizielle Prüfung.",
+ "thang": {
+  "raw_max": 30,
+  "scaled_max": 100,
+  "factor": 3.33,
+  "pass_points": 60
+ },
+ "phan": [
+  {
+   "ma": "l1",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 1: Ein Blog",
+   "diem": 6,
+   "doan": [
+    "## Dreißig Tage ohne",
+    "Heute darf ich wieder! Genau einen Monat lang habe ich mein Smartphone nicht benutzt, und nun sitze ich hier und weiß gar nicht, womit ich anfangen soll. Viele von euch haben gefragt, wie es war. Also, hier kommt die ehrliche Antwort.",
+    "Die Idee stammt nicht von mir, sondern von meinem Neffen Matteo. Er ist neun und hat beim Abendessen gesagt: „Tante Isa, du schaust dein Telefon öfter an als mich.“ Das hat gesessen. Noch in derselben Nacht habe ich das Gerät ausgeschaltet und meiner Nachbarin gegeben, damit ich nicht heimlich schummeln kann. Zum Telefonieren hatte ich in dieser Zeit nur ein ganz altes Handy, mit dem man nicht ins Internet kommt.",
+    "Die erste Woche war furchtbar. Ständig griff meine Hand in die leere Tasche. Einmal habe ich mich in Dortmund total verlaufen und musste fremde Leute nach dem Weg fragen, was ich seit Jahren nicht mehr getan hatte. Ein junger Mann hat mich dann bis vor die Haustür meiner Kollegin gebracht. Wir haben uns so gut unterhalten, dass wir uns am Samstag auf einen Kaffee treffen.",
+    "Ab der zweiten Woche wurde es leichter. Abends hatte ich plötzlich Zeit! Ich habe drei Romane gelesen und meinen alten Fotoapparat aus dem Keller geholt. Bei der Arbeit war es dagegen schwieriger, als ich dachte. Meine Kollegen schreiben alles in eine Gruppe, und so habe ich zweimal eine Besprechung verpasst. Mein Chef fand das nicht lustig.",
+    "Und jetzt? Ganz ohne Smartphone möchte ich nicht leben, dafür ist es einfach zu praktisch. Aber im Schlafzimmer und beim Essen bleibt es ab heute verboten. Matteo hat übrigens versprochen, das zu kontrollieren, und er ist sehr streng! Eure Isabel"
+   ],
+   "cau": [
+    {
+     "q": "1. Ein Kind hat Isabel auf den Gedanken gebracht, auf ihr Smartphone zu verzichten.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Die Idee stammt nicht von mir, sondern von meinem Neffen Matteo."
+    },
+    {
+     "q": "2. Isabel konnte einen Monat lang mit niemandem telefonieren.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Zum Telefonieren hatte ich in dieser Zeit nur ein ganz altes Handy"
+    },
+    {
+     "q": "3. Durch das Experiment hat Isabel jemanden kennengelernt.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Wir haben uns so gut unterhalten, dass wir uns am Samstag auf einen Kaffee treffen."
+    },
+    {
+     "q": "4. Die Kollegen haben Isabel über alle Besprechungen persönlich informiert.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "so habe ich zweimal eine Besprechung verpasst"
+    },
+    {
+     "q": "5. Isabel will ihr Smartphone in Zukunft gar nicht mehr benutzen.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Ganz ohne Smartphone möchte ich nicht leben"
+    },
+    {
+     "q": "6. Beim Essen benutzt Isabel ihr Smartphone jetzt nicht mehr.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Aber im Schlafzimmer und beim Essen bleibt es ab heute verboten."
+    }
+   ]
+  },
+  {
+   "ma": "l2",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 2: Zwei Zeitungstexte",
+   "diem": 6,
+   "doan": [
+    "## Text 1: Enkel gesucht, Technik erklärt",
+    "Dienstags um vier ist die Stadtbücherei in Pirna voll, aber kaum jemand liest. An zwölf Tischen sitzen Jugendliche neben alten Leuten und zeigen ihnen, wie man eine Nachricht verschickt, Fahrkarten bucht oder mit den Enkeln in Kanada telefoniert. „Digital-Café“ nennt sich das Projekt, das eine Schulklasse vor einem Jahr gestartet hat.",
+    "Der Schüler Jannis Kolbe erinnert sich gut an den Anfang. Seine Großmutter hatte aus Versehen dreimal die gleiche Waschmaschine bestellt. „Da habe ich gemerkt, dass ihr das nie jemand richtig erklärt hat“, sagt er. Heute wissen die Jugendlichen, worauf es ankommt: langsam sprechen, keine englischen Wörter benutzen und das Gerät nie selbst in die Hand nehmen.",
+    "Geld bekommen sie dafür nicht, auch keine besseren Noten. Trotzdem gibt es inzwischen mehr Helfer als Plätze. Viele bleiben nämlich nach der Technik noch sitzen und lassen sich etwas zurückgeben: Eine frühere Schneiderin repariert ihnen Jacken, ein pensionierter Lehrer hilft bei Mathematik. Und Jannis lernt von einem achtzigjährigen Herrn gerade Schach.",
+    "## Text 2: Das Kino, das allen gehört",
+    "Als der Besitzer des Kinos in Waldkirchen in Rente ging, wollte niemand das Haus übernehmen. Zu klein, zu alt, zu wenig Gäste, sagten die Fachleute. Fast wäre daraus ein Parkplatz geworden. Doch die Bewohner kauften ihr Kino einfach selbst. Mehr als 600 Menschen gaben jeweils mindestens hundert Euro.",
+    "Seitdem läuft vieles anders. Welche Filme gezeigt werden, entscheiden die Besitzer einmal im Monat gemeinsam bei einer Abstimmung. Am Eingang steht jede Woche ein anderer, mal der Bäcker, mal die Tierärztin. Nur die Technikerin Nora Feld ist fest angestellt, weil die Geräte kompliziert sind.",
+    "Besonders beliebt sind die Montage. Dann bringen die Gäste ihr Abendessen mit, und nach dem Film wird an langen Tischen darüber geredet. Reich wird das Kino damit nicht. Im letzten Jahr blieben am Ende nur 900 Euro übrig, die in neue Sitze gesteckt wurden. „Aber darum geht es ja nicht“, sagt Feld. „Früher saßen die Leute zu Hause vor dem Fernseher. Jetzt kennen sie sich wieder.“"
+   ],
+   "cau": [
+    {
+     "q": "7. Der Text beschreibt ein Projekt, bei dem …",
+     "a": "junge Leute älteren etwas beibringen.",
+     "sai": [
+      "Schüler in der Bücherei Bücher verkaufen.",
+      "alte Menschen für ihre Enkel lernen."
+     ],
+     "ev": "An zwölf Tischen sitzen Jugendliche neben alten Leuten und zeigen ihnen, wie man eine Nachricht verschickt"
+    },
+    {
+     "q": "8. Die Jugendlichen achten darauf, dass sie …",
+     "a": "einfache Wörter verwenden.",
+     "sai": [
+      "die Geräte selbst bedienen.",
+      "auch Englisch üben."
+     ],
+     "ev": "langsam sprechen, keine englischen Wörter benutzen und das Gerät nie selbst in die Hand nehmen"
+    },
+    {
+     "q": "9. Für ihre Hilfe bekommen die Jugendlichen …",
+     "a": "manchmal selbst Unterstützung.",
+     "sai": [
+      "etwas Geld.",
+      "gute Noten in der Schule."
+     ],
+     "ev": "ein pensionierter Lehrer hilft bei Mathematik"
+    },
+    {
+     "q": "10. Der Text erklärt, wie …",
+     "a": "Bürger ihr Kino gerettet haben.",
+     "sai": [
+      "ein Kino zum Parkplatz wurde.",
+      "man günstig ins Kino kommt."
+     ],
+     "ev": "Doch die Bewohner kauften ihr Kino einfach selbst."
+    },
+    {
+     "q": "11. Das Programm wird … ausgewählt.",
+     "a": "von den Besitzern zusammen",
+     "sai": [
+      "von Frau Feld allein",
+      "jede Woche von einer anderen Person"
+     ],
+     "ev": "Welche Filme gezeigt werden, entscheiden die Besitzer einmal im Monat gemeinsam bei einer Abstimmung."
+    },
+    {
+     "q": "12. Das Geld, das übrig blieb, …",
+     "a": "wurde für das Kino ausgegeben.",
+     "sai": [
+      "bekam die Technikerin.",
+      "wurde an die 600 Menschen verteilt."
+     ],
+     "ev": "nur 900 Euro übrig, die in neue Sitze gesteckt wurden"
+    }
+   ]
+  },
+  {
+   "ma": "l3",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 3: Anzeigen",
+   "diem": 7,
+   "doan": [
+    "## Anzeige A: Chor der Stimmen",
+    "Sie singen gern unter der Dusche? Dann kommen Sie zu uns! Noten lesen müssen Sie nicht können. Wir singen Lieder aus aller Welt, jeden Donnerstag um 20 Uhr im Gemeindehaus. Einfach vorbeikommen.",
+    "## Anzeige B: Handy-Doktor",
+    "Bildschirm kaputt, Akku leer? Wir reparieren Telefone aller Marken, meistens in einer Stunde. Während Sie warten, bekommen Sie einen Kaffee. Montag bis Samstag im Einkaufszentrum, Eingang Süd.",
+    "## Anzeige C: Spieleabend im Café Würfel",
+    "Mehr als 300 Brettspiele warten auf dich. Jeden Mittwoch ab 19 Uhr erklären wir neue Spiele und bringen Leute zusammen, die allein kommen. Eintritt 3 Euro, Getränke extra. Ab 16 Jahren.",
+    "## Anzeige D: Filmworkshop für Teenager",
+    "Drehe in den Herbstferien deinen eigenen Kurzfilm! Du lernst alles über Kamera, Ton und Schnitt. Fünf Tage, jeweils von 10 bis 16 Uhr, für Jugendliche von 12 bis 16. Am Ende zeigen wir die Filme im Kino.",
+    "## Anzeige E: Computerhilfe zu Hause",
+    "Der Drucker streikt, das Internet ist zu langsam? Unser Techniker kommt zu Ihnen, auch abends und am Wochenende. Die Anfahrt ist kostenlos, Sie zahlen nur die Arbeitszeit: 25 Euro je halbe Stunde.",
+    "## Anzeige F: Nähen für Anfänger",
+    "Aus alten Hosen werden Taschen, aus Hemden Kissen. In unserem Samstagskurs lernen Sie die wichtigsten Techniken. Maschinen und Stoffe sind da. Vier Termine, 80 Euro, höchstens acht Teilnehmer.",
+    "## Anzeige G: Bücherschrank am Brunnen",
+    "Nimm ein Buch, bring ein Buch! Unser offener Schrank steht Tag und Nacht für alle bereit und kostet nichts. Bitte stellen Sie nur gut erhaltene Bücher hinein, keine Zeitschriften und keine Schulbücher.",
+    "## Anzeige H: Fotowettbewerb „Meine Stadt“",
+    "Schicken Sie uns bis zum 30. September Ihr schönstes Bild aus Ihrem Viertel. Die zwölf besten Fotos kommen in unseren Kalender. Der erste Preis ist ein Wochenende in Berlin für zwei Personen.",
+    "## Anzeige I: Probenraum frei",
+    "Ihr habt eine Band, aber eure Nachbarn hassen euch? Wir vermieten zwei Räume in einer alten Fabrik, in denen es laut sein darf. Schlagzeug vorhanden. Stundenweise oder pro Monat, auch nachts.",
+    "## Anzeige J: Gaming-Laden Level 9",
+    "Wir kaufen und verkaufen gebrauchte Computerspiele und Konsolen. Alle Geräte sind geprüft, ein Jahr Garantie. Freitags könnt ihr bei uns neue Spiele kostenlos testen. Onlineshop mit schnellem Versand."
+   ],
+   "cau": [
+    {
+     "q": "13. Frau Richter kommt mit ihrem Laptop nicht ins Netz. Sie braucht jemanden, der sie besucht.",
+     "a": "Anzeige E",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J",
+      "Keine Anzeige passt."
+     ],
+     "ev": "Unser Techniker kommt zu Ihnen, auch abends und am Wochenende."
+    },
+    {
+     "q": "14. Ivan ist neu in der Stadt und kennt niemanden. Er spielt gern, aber nicht am Computer.",
+     "a": "Anzeige C",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J",
+      "Keine Anzeige passt."
+     ],
+     "ev": "bringen Leute zusammen, die allein kommen"
+    },
+    {
+     "q": "15. Fatima liest viel, möchte aber für Bücher kein Geld ausgeben.",
+     "a": "Anzeige G",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J",
+      "Keine Anzeige passt."
+     ],
+     "ev": "Unser offener Schrank steht Tag und Nacht für alle bereit und kostet nichts."
+    },
+    {
+     "q": "16. Herr Lohse möchte mit anderen Musik machen, hat aber nie ein Instrument oder Noten gelernt.",
+     "a": "Anzeige A",
+     "sai": [
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J",
+      "Keine Anzeige passt."
+     ],
+     "ev": "Noten lesen müssen Sie nicht können."
+    },
+    {
+     "q": "17. Vier Studenten machen laute Musik und dürfen zu Hause nicht üben.",
+     "a": "Anzeige I",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige J",
+      "Keine Anzeige passt."
+     ],
+     "ev": "Wir vermieten zwei Räume in einer alten Fabrik, in denen es laut sein darf."
+    },
+    {
+     "q": "18. Paula, 35, möchte lernen, wie man Filme am Computer schneidet.",
+     "a": "Keine Anzeige passt.",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J"
+     ],
+     "ev": null
+    },
+    {
+     "q": "19. Amir fotografiert in seiner Freizeit und möchte, dass andere Leute seine Bilder sehen.",
+     "a": "Anzeige H",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige I",
+      "Anzeige J",
+      "Keine Anzeige passt."
+     ],
+     "ev": "Die zwölf besten Fotos kommen in unseren Kalender."
+    }
+   ]
+  },
+  {
+   "ma": "l4",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 4: Meinungen",
+   "diem": 7,
+   "doan": [
+    "In einem Elternmagazin geht es diesmal um die Frage: Sollen Smartphones in der Schule ganz verboten sein, auch in den Pausen?",
+    "## Annika, 41, Rosenheim",
+    "An der Schule meiner Töchter gibt es diese Regel seit dem Herbst. Zuerst waren die beiden wütend. Dann haben sie erzählt, dass in der Pause wieder Karten gespielt und gelacht wird. Früher standen alle stumm nebeneinander. Von mir aus muss die Regel nie wieder geändert werden.",
+    "## Matthias, 49, Gießen",
+    "Ich unterrichte Physik, und wir benutzen die Geräte ständig, zum Messen, Filmen und Rechnen. Wer sie aus dem Gebäude verbannt, macht einen Schritt zurück. Kinder müssen lernen, vernünftig damit umzugehen. Und wo sollen sie das lernen, wenn nicht bei uns?",
+    "## Zeynep, 36, Duisburg",
+    "Mein Sohn wurde in der Pause heimlich fotografiert, und das Bild war mittags bei der ganzen Klasse. Er wollte wochenlang nicht mehr hingehen. Manche sagen, das könne auch auf der Straße passieren. Stimmt, aber in der Schule sollen Kinder sicher sein. Deshalb gehören die Dinger dort nicht hin.",
+    "## Kevin, 17, Halle",
+    "Lehrer beschweren sich über uns und schauen im Lehrerzimmer selbst dauernd auf ihr Telefon. Das sehen wir doch! Im Unterricht muss es natürlich in der Tasche bleiben, das ist klar. Aber was ich in meiner Pause mache, geht niemanden etwas an.",
+    "## Doris, 63, Passau",
+    "Meine Enkelin fährt anderthalb Stunden mit dem Bus. Wenn etwas passiert, muss sie uns erreichen können, das war auch mein erster Gedanke. Aber dafür reicht das Telefon im Sekretariat, so wie früher. In der Schule sollen Kinder miteinander reden, nicht mit einem Bildschirm. Ich hoffe, dass alle Schulen mitmachen.",
+    "## Lorenz, 15, Linz",
+    "Bei uns werden die Geräte morgens eingesammelt. Das Ergebnis: Viele haben einfach ein zweites dabei und benutzen es auf der Toilette. So lernt man nur, wie man Regeln umgeht. Unsere Klasse hat mit einer Lehrerin eigene Regeln gemacht, und an die halten sich alle. Das ist der bessere Weg.",
+    "## Swetlana, 38, Aachen",
+    "Ich habe Diabetes, und meine Tochter hat die Krankheit auch. Ihr Smartphone warnt sie, wenn die Werte schlecht sind. Mit einer strengen Regel müsste sie jedes Mal erklären, warum sie es braucht. Kinder wie sie werden dann zu Außenseitern. Darum bin ich froh, dass unsere Schule nicht mitmacht."
+   ],
+   "cau": [
+    {
+     "q": "20. Ist Annika dafür, dass Smartphones in der Schule ganz verboten sind?",
+     "a": "Ja",
+     "sai": [
+      "Nein"
+     ],
+     "ev": "Von mir aus muss die Regel nie wieder geändert werden."
+    },
+    {
+     "q": "21. Ist Matthias dafür, dass Smartphones in der Schule ganz verboten sind?",
+     "a": "Nein",
+     "sai": [
+      "Ja"
+     ],
+     "ev": "Wer sie aus dem Gebäude verbannt, macht einen Schritt zurück."
+    },
+    {
+     "q": "22. Ist Zeynep dafür, dass Smartphones in der Schule ganz verboten sind?",
+     "a": "Ja",
+     "sai": [
+      "Nein"
+     ],
+     "ev": "Deshalb gehören die Dinger dort nicht hin."
+    },
+    {
+     "q": "23. Ist Kevin dafür, dass Smartphones in der Schule ganz verboten sind?",
+     "a": "Nein",
+     "sai": [
+      "Ja"
+     ],
+     "ev": "Aber was ich in meiner Pause mache, geht niemanden etwas an."
+    },
+    {
+     "q": "24. Ist Doris dafür, dass Smartphones in der Schule ganz verboten sind?",
+     "a": "Ja",
+     "sai": [
+      "Nein"
+     ],
+     "ev": "Ich hoffe, dass alle Schulen mitmachen."
+    },
+    {
+     "q": "25. Ist Lorenz dafür, dass Smartphones in der Schule ganz verboten sind?",
+     "a": "Nein",
+     "sai": [
+      "Ja"
+     ],
+     "ev": "So lernt man nur, wie man Regeln umgeht."
+    },
+    {
+     "q": "26. Ist Swetlana dafür, dass Smartphones in der Schule ganz verboten sind?",
+     "a": "Nein",
+     "sai": [
+      "Ja"
+     ],
+     "ev": "Darum bin ich froh, dass unsere Schule nicht mitmacht."
+    }
+   ]
+  },
+  {
+   "ma": "l5",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 5: Benutzungsordnung",
+   "diem": 4,
+   "doan": [
+    "## Benutzungsordnung der Stadtbücherei",
+    "## Anmeldung",
+    "Für Ihren Büchereiausweis brauchen Sie einen Personalausweis und einen Brief, auf dem Ihre Adresse steht. Der Ausweis kostet 20 Euro im Jahr, für Kinder und Schüler ist er kostenlos. Wenn Sie ihn verlieren, bekommen Sie für 5 Euro einen neuen.",
+    "## Ausleihe",
+    "Bücher können Sie vier Wochen behalten, Filme und Spiele zwei Wochen. Wenn kein anderer Kunde wartet, können Sie die Zeit zweimal verlängern, am einfachsten über unsere Internetseite. Zwei Tage vor dem Ende erinnern wir Sie auf Wunsch per E-Mail.",
+    "## Rückgabe",
+    "Außerhalb der Öffnungszeiten benutzen Sie bitte die Klappe neben dem Eingang. Spiele geben Sie dagegen immer direkt bei uns ab, weil wir prüfen müssen, ob alle Teile da sind. Bei verspäteter Rückgabe zahlen Sie 50 Cent pro Tag. Beschädigte Bücher müssen Sie ersetzen. Bitte reparieren Sie nichts selbst.",
+    "## Im Lesesaal",
+    "Hier ist Ruhe wichtig. Telefonieren können Sie im Flur, Gruppen finden im ersten Stock eigene Arbeitsräume. Wasser dürfen Sie mitbringen, andere Getränke und Speisen nur ins Café. Die Computer stehen allen Besuchern eine Stunde am Tag zur Verfügung, auch ohne Ausweis. Taschen schließen Sie bitte in die Schränke am Eingang ein."
+   ],
+   "cau": [
+    {
+     "q": "27. Einen Film kann man länger behalten, wenn …",
+     "a": "ihn niemand sonst haben möchte.",
+     "sai": [
+      "man 5 Euro bezahlt.",
+      "man eine E-Mail bekommen hat."
+     ],
+     "ev": "Wenn kein anderer Kunde wartet, können Sie die Zeit zweimal verlängern"
+    },
+    {
+     "q": "28. Was darf man nicht in die Klappe legen?",
+     "a": "Spiele.",
+     "sai": [
+      "Bücher.",
+      "Filme."
+     ],
+     "ev": "Spiele geben Sie dagegen immer direkt bei uns ab"
+    },
+    {
+     "q": "29. Wer ein Buch kaputt macht, muss …",
+     "a": "dafür bezahlen.",
+     "sai": [
+      "es selbst reparieren.",
+      "50 Cent pro Tag zahlen."
+     ],
+     "ev": "Beschädigte Bücher müssen Sie ersetzen."
+    },
+    {
+     "q": "30. Die Computer darf man … benutzen.",
+     "a": "auch ohne Büchereiausweis",
+     "sai": [
+      "nur im ersten Stock",
+      "nur mit einer Gruppe"
+     ],
+     "ev": "Die Computer stehen allen Besuchern eine Stunde am Tag zur Verfügung, auch ohne Ausweis."
+    }
+   ]
+  }
+ ]
+}

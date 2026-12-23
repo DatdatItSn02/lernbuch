@@ -1,0 +1,140 @@
+{
+ "ma": "goethe-b1-01-s",
+ "ten": "Goethe-Format B1 · Übungstest 1 · Schreiben",
+ "cap": 3,
+ "phut": 60,
+ "chung_chi": "Format Goethe-Zertifikat B1 · Schreiben",
+ "gioi_thieu": "Übungstest von Lernbuch mit eigenen Texten im Format der Prüfung Goethe-Zertifikat B1, Modul Schreiben. Das ist keine offizielle Prüfung.",
+ "thang": {
+  "raw_max": 100,
+  "scaled_max": 100,
+  "factor": 1,
+  "pass_points": 60
+ },
+ "phan": [
+  {
+   "ma": "s1",
+   "ky_nang": "write",
+   "ten": "Schreiben, Aufgabe 1: Eine E-Mail",
+   "diem": 40,
+   "kieu": "free",
+   "bang": "G-B1-P1",
+   "so_tu": 80,
+   "de": "Sie sind vor einem Monat in eine neue Wohnung gezogen. Eine Freundin aus Ihrer alten Stadt möchte wissen, wie es Ihnen geht.\n\nSchreiben Sie ungefähr 80 Wörter und gehen Sie auf alle drei Punkte ein. Denken Sie an Anrede und Gruß.",
+   "y": [
+    "Beschreiben Sie: Wie ist die neue Wohnung?",
+    "Begründen Sie: Was gefällt Ihnen in der neuen Stadt besonders gut und weshalb?",
+    "Schlagen Sie einen Termin für einen Besuch vor."
+   ],
+   "tieu_chi": [
+    {
+     "code": "task",
+     "name": "Erfüllung",
+     "max": 10,
+     "desc": "Alle Punkte sind bearbeitet, Textsorte und Register passen."
+    },
+    {
+     "code": "coherence",
+     "name": "Kohärenz",
+     "max": 10,
+     "desc": "Der Text ist logisch aufgebaut, die Sätze sind verbunden."
+    },
+    {
+     "code": "vocab",
+     "name": "Wortschatz",
+     "max": 10,
+     "desc": "Die Wörter passen zum Thema und zum Niveau B1."
+    },
+    {
+     "code": "grammar",
+     "name": "Strukturen",
+     "max": 10,
+     "desc": "Die Sätze sind verständlich, Fehler stören das Verstehen kaum."
+    }
+   ],
+   "mau": "Liebe Jana,\n\nvielen Dank für deine Nachricht! Mir geht es gut, und in der neuen Wohnung fühle ich mich schon zu Hause. Sie hat zwei helle Zimmer und einen kleinen Balkon, nur die Küche ist etwas eng.\n\nAn der Stadt gefällt mir besonders der Fluss, weil ich dort jeden Abend joggen kann. Außerdem sind die Nachbarn sehr freundlich.\n\nMöchtest du mich am letzten Wochenende im Mai besuchen? Du kannst bei mir auf dem Sofa schlafen, und am Samstag zeige ich dir den Markt. Schreib mir bald!\n\nLiebe Grüße\nMinh"
+  },
+  {
+   "ma": "s2",
+   "ky_nang": "write",
+   "ten": "Schreiben, Aufgabe 2: Meinung im Forum",
+   "diem": 40,
+   "kieu": "free",
+   "bang": "G-B1-P2",
+   "so_tu": 80,
+   "de": "Im Internet diskutieren Leute über das Thema „Allein wohnen oder in einer Wohngemeinschaft?“. Dort lesen Sie diesen Kommentar von Oskar: „Ich verstehe nicht, warum erwachsene Menschen zusammen wohnen. Immer ist die Küche schmutzig, und man hat nie seine Ruhe. Wer genug Geld verdient, sollte allein wohnen. Nur so kann man wirklich machen, was man will.“\n\nSchreiben Sie Ihre Meinung dazu, ungefähr 80 Wörter.",
+   "y": [
+    "Ihre Meinung",
+    "Begründung oder Beispiel"
+   ],
+   "tieu_chi": [
+    {
+     "code": "task",
+     "name": "Erfüllung",
+     "max": 10,
+     "desc": "Alle Punkte sind bearbeitet, Textsorte und Register passen."
+    },
+    {
+     "code": "coherence",
+     "name": "Kohärenz",
+     "max": 10,
+     "desc": "Der Text ist logisch aufgebaut, die Sätze sind verbunden."
+    },
+    {
+     "code": "vocab",
+     "name": "Wortschatz",
+     "max": 10,
+     "desc": "Die Wörter passen zum Thema und zum Niveau B1."
+    },
+    {
+     "code": "grammar",
+     "name": "Strukturen",
+     "max": 10,
+     "desc": "Die Sätze sind verständlich, Fehler stören das Verstehen kaum."
+    }
+   ],
+   "mau": "Hallo Oskar,\n\nich verstehe deine Meinung, aber ich sehe das anders. Ich habe drei Jahre in einer Wohngemeinschaft gelebt, und das war eine sehr schöne Zeit. Natürlich gab es manchmal Streit über das Putzen. Deshalb hatten wir einen Plan, und dann hat es gut funktioniert.\n\nWenn man neu in einer Stadt ist, findet man so schnell Freunde. Außerdem ist es billiger, weil man die Miete teilt. Meiner Meinung nach hat Zusammenwohnen nichts mit dem Alter zu tun. Wichtig ist nur, dass man gut miteinander redet."
+  },
+  {
+   "ma": "s3",
+   "ky_nang": "write",
+   "ten": "Schreiben, Aufgabe 3: Eine formelle E-Mail",
+   "diem": 20,
+   "kieu": "free",
+   "bang": "G-B1-P3",
+   "so_tu": 40,
+   "de": "Ihre Vermieterin, Frau Hartwig, möchte morgen um 10 Uhr in Ihre Wohnung kommen, um die Heizung zu kontrollieren. Sie können zu dieser Zeit nicht zu Hause sein. Schreiben Sie an Frau Hartwig. Bitten Sie um Entschuldigung, nennen Sie den Grund und schlagen Sie einen anderen Termin vor.\n\nSchreiben Sie ungefähr 40 Wörter. Denken Sie an Anrede und Gruß.",
+   "y": [
+    "Entschuldigung und Grund",
+    "Vorschlag für einen neuen Termin"
+   ],
+   "tieu_chi": [
+    {
+     "code": "task",
+     "name": "Erfüllung",
+     "max": 5,
+     "desc": "Alle Punkte sind bearbeitet, Textsorte und Register passen."
+    },
+    {
+     "code": "coherence",
+     "name": "Kohärenz",
+     "max": 5,
+     "desc": "Der Text ist logisch aufgebaut, die Sätze sind verbunden."
+    },
+    {
+     "code": "vocab",
+     "name": "Wortschatz",
+     "max": 5,
+     "desc": "Die Wörter passen zum Thema und zum Niveau B1."
+    },
+    {
+     "code": "grammar",
+     "name": "Strukturen",
+     "max": 5,
+     "desc": "Die Sätze sind verständlich, Fehler stören das Verstehen kaum."
+    }
+   ],
+   "mau": "Sehr geehrte Frau Hartwig,\n\nleider kann ich morgen um 10 Uhr nicht zu Hause sein, weil ich einen wichtigen Termin bei der Arbeit habe. Das tut mir sehr leid. Könnten Sie vielleicht am Freitag ab 16 Uhr kommen? Dann bin ich sicher da.\n\nVielen Dank für Ihr Verständnis!\n\nMit freundlichen Grüßen\nMinh Tran"
+  }
+ ]
+}

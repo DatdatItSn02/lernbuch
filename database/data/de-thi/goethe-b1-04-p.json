@@ -1,0 +1,68 @@
+{
+ "ma": "goethe-b1-04-p",
+ "ten": "Goethe-Format B1 · Übungstest 4 · Sprechen",
+ "cap": 3,
+ "phut": 30,
+ "chung_chi": "Format Goethe-Zertifikat B1 · Sprechen",
+ "gioi_thieu": "Übungstest von Lernbuch mit eigenen Texten im Format der Prüfung Goethe-Zertifikat B1, Modul Sprechen. Das ist keine offizielle Prüfung. Die Zeit: etwa 15 Minuten Vorbereitung und 15 Minuten Sprechen. Sie sprechen hier allein.",
+ "thang": {
+  "raw_max": 100,
+  "scaled_max": 100,
+  "factor": 1,
+  "pass_points": 60
+ },
+ "phan": [
+  {
+   "ma": "p1",
+   "ky_nang": "speak",
+   "ten": "Sprechen, Teil 1: Etwas planen",
+   "diem": 33,
+   "kieu": "long",
+   "giay_min": 90,
+   "giay_max": 180,
+   "so_tu": 60,
+   "bang": "LW-LONG-TEXT-B1",
+   "de": "Freunde aus dem Ausland besuchen Sie für ein Wochenende. Sie wollen mit einer Freundin einen gemeinsamen Ausflug für alle planen.\n\nPlanen Sie laut: Machen Sie zu jedem Punkt einen Vorschlag und begründen Sie ihn. In der Prüfung planen Sie zusammen mit einer anderen Person.",
+   "y": [
+    "Wohin fahren?",
+    "Mit welchem Verkehrsmittel?",
+    "Was unterwegs machen?",
+    "Wer bereitet was vor?"
+   ],
+   "mau": "Am Wochenende kommen ja unsere Freunde aus Spanien. Ich möchte ihnen gern etwas Schönes zeigen. Was hältst du von einem Ausflug an den See? Dort kann man baden, und in der Nähe gibt es eine alte Burg. In der Stadt waren sie schon beim letzten Mal. Wir könnten mit dem Zug fahren, denn wir sind sechs Personen, und mit einem Gruppenticket ist das billiger als zwei Autos. Außerdem kann dann jeder ein Glas Wein trinken. Zuerst besichtigen wir die Burg, danach machen wir ein Picknick am Wasser. Wenn es regnet, gehen wir einfach in das Museum. Ich kaufe die Fahrkarten und suche die Zeiten heraus. Kannst du dich um das Essen kümmern? Vielleicht bringen die anderen Getränke mit. Einverstanden? Prima, dann treffen wir uns am Samstag um neun am Bahnhof."
+  },
+  {
+   "ma": "p2",
+   "ky_nang": "speak",
+   "ten": "Sprechen, Teil 2: Ein Thema präsentieren",
+   "diem": 48,
+   "kieu": "long",
+   "giay_min": 120,
+   "giay_max": 210,
+   "so_tu": 120,
+   "bang": "LW-LONG-TEXT-B1",
+   "de": "Thema: Brauchen wir im Urlaub weite Reisen?\n\nHalten Sie eine kurze Präsentation und sprechen Sie zu jeder der fünf Folien.",
+   "y": [
+    "Thema und Aufbau vorstellen",
+    "Eigene Erfahrung erzählen",
+    "Die Situation in meinem Heimatland",
+    "Vorteile, Nachteile und meine Meinung",
+    "Schluss und Dank"
+   ],
+   "mau": "Guten Tag, ich spreche heute über das Thema: Brauchen wir im Urlaub weite Reisen? Zuerst erzähle ich etwas von mir, dann von meiner Heimat. Danach komme ich zu den Vor- und Nachteilen und zu meiner Meinung.\n\nAls Kind war ich im Urlaub immer bei meinen Großeltern auf dem Land. Meine erste weite Reise habe ich mit zwanzig gemacht. Der Flug nach Europa war aufregend, aber auch sehr teuer.\n\nIn Vietnam machen die meisten Familien im eigenen Land Urlaub, zum Beispiel am Meer. Viele Menschen haben nur wenige freie Tage. Weite Reisen werden aber immer beliebter.\n\nWenn man weit reist, lernt man andere Kulturen kennen und übt Sprachen. Das ist ein großer Vorteil. Auf der anderen Seite kostet es viel Geld, und Flugzeuge sind schlecht für die Umwelt. Zu Hause gibt es auch schöne Orte, die man oft gar nicht kennt. Ich finde, man sollte seltener weit fliegen und dann länger bleiben. Für ein paar Tage reicht auch ein Ziel in der Nähe.\n\nDas war alles. Vielen Dank, dass Sie mir zugehört haben. Ich freue mich auf Ihre Fragen."
+  },
+  {
+   "ma": "p3",
+   "ky_nang": "speak",
+   "ten": "Sprechen, Teil 3: Über ein Thema sprechen",
+   "diem": 19,
+   "giay": 30,
+   "de": "Ihre Partnerin hat eine Präsentation gehalten. Das hat sie gesagt:\n\nThema: Öffentliche Verkehrsmittel umsonst. „In meiner Stadt sind Busse am Wochenende seit einem Jahr kostenlos. Seitdem fahre ich öfter ins Zentrum. In meiner Heimat gibt es das nicht, dort fahren fast alle mit dem Motorrad. Gut finde ich, dass es weniger Autos gibt. Ein Problem ist, dass die Busse sehr voll sind. Meiner Meinung nach sollten sie trotzdem jeden Tag nichts kosten.“\n\nGeben Sie Ihrer Partnerin eine kurze Rückmeldung und fragen Sie sie etwas zum Thema.",
+   "y": [
+    "Rückmeldung geben",
+    "Eine Frage stellen"
+   ],
+   "mau": "Vielen Dank, das war ein interessantes Thema, und du hast klar und deutlich gesprochen. Ich wusste nicht, dass es so etwas schon gibt. Eine Sache möchte ich noch wissen: Wer bezahlt denn die Busse, wenn die Leute keine Fahrkarten mehr kaufen?"
+  }
+ ]
+}

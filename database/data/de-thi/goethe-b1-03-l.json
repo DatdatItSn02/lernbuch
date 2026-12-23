@@ -1,0 +1,436 @@
+{
+ "ma": "goethe-b1-03-l",
+ "ten": "Goethe-Format B1 · Übungstest 3 · Lesen",
+ "cap": 3,
+ "phut": 65,
+ "chung_chi": "Format Goethe-Zertifikat B1 · Lesen",
+ "gioi_thieu": "Übungstest von Lernbuch mit eigenen Texten im Format der Prüfung Goethe-Zertifikat B1, Modul Lesen. Das ist keine offizielle Prüfung.",
+ "thang": {
+  "raw_max": 30,
+  "scaled_max": 100,
+  "factor": 3.33,
+  "pass_points": 60
+ },
+ "phan": [
+  {
+   "ma": "l1",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 1: Ein Blog",
+   "diem": 6,
+   "doan": [
+    "## Zehn Kilometer? Ich doch nicht!",
+    "Wer mich kennt, weiß: Sport und ich, das war nie eine Liebesgeschichte. In der Schule wurde ich immer als Letzte in die Mannschaft gewählt, und später fand ich hundert Gründe, um auf dem Sofa zu bleiben. Und jetzt haltet euch fest: Am vergangenen Sonntag bin ich beim Stadtlauf in Augsburg zehn Kilometer gelaufen!",
+    "Schuld daran ist meine Kollegin Yasemin. Im Winter hat sie mich in der Mittagspause gefragt, ob ich mit ihr laufen gehe. Ich habe nur Ja gesagt, weil mir so schnell keine Ausrede eingefallen ist. Nach fünf Minuten konnte ich nicht mehr. Ich war rot wie eine Tomate und wollte nie wieder kommen. Aber Yasemin stand am nächsten Donnerstag wieder vor meinem Schreibtisch, mit den Laufschuhen in der Hand.",
+    "So ging das Woche für Woche. Anfangs sind wir mehr gegangen als gelaufen. Im März habe ich zum ersten Mal drei Kilometer ohne Pause geschafft, und da hat sich etwas verändert: Ich habe mich auf den Donnerstag gefreut. Dann tat mir plötzlich das Knie weh. Meine Ärztin hat mir aber nicht verboten zu laufen, wie ich gedacht hatte. Sie hat mir nur andere Schuhe empfohlen, und tatsächlich waren die Schmerzen nach zwei Wochen weg.",
+    "Am Tag des Laufs war ich so nervös, dass ich nichts essen konnte. Es regnete auch noch in Strömen. Yasemin ist viel schneller als ich, aber sie ist die ganze Strecke neben mir geblieben. Bei Kilometer acht wollte ich aufhören. In diesem Moment sah ich meinen Vater am Straßenrand, mit einem Schild, auf dem mein Name stand. Da konnte ich natürlich nicht stehen bleiben. Meine Zeit? Die verrate ich euch nicht, sie ist wirklich nicht gut. Aber ich habe es geschafft, und das zählt. Im Herbst will ich wieder mitmachen. Wer kommt mit? Eure Lotte"
+   ],
+   "cau": [
+    {
+     "q": "1. Lotte war schon in der Schule eine gute Sportlerin.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "In der Schule wurde ich immer als Letzte in die Mannschaft gewählt"
+    },
+    {
+     "q": "2. Lotte ist beim ersten Mal nur mitgelaufen, weil sie keine Ausrede wusste.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Ich habe nur Ja gesagt, weil mir so schnell keine Ausrede eingefallen ist."
+    },
+    {
+     "q": "3. Die Ärztin hat Lotte geraten, eine Zeit lang nicht zu laufen.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "Meine Ärztin hat mir aber nicht verboten zu laufen"
+    },
+    {
+     "q": "4. Beim Stadtlauf war das Wetter schlecht.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Es regnete auch noch in Strömen."
+    },
+    {
+     "q": "5. Yasemin ist beim Stadtlauf vor Lotte ins Ziel gelaufen.",
+     "a": "Falsch",
+     "sai": [
+      "Richtig"
+     ],
+     "ev": "aber sie ist die ganze Strecke neben mir geblieben"
+    },
+    {
+     "q": "6. Lotte möchte noch einmal an einem Lauf teilnehmen.",
+     "a": "Richtig",
+     "sai": [
+      "Falsch"
+     ],
+     "ev": "Im Herbst will ich wieder mitmachen."
+    }
+   ]
+  },
+  {
+   "ma": "l2",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 2: Zwei Zeitungstexte",
+   "diem": 6,
+   "doan": [
+    "## Text 1: Schlafen macht Schule",
+    "Am Gymnasium in Bergfelde klingelt es für viele Jugendliche erst um kurz vor neun. Seit einigen Jahren dürfen die älteren Schüler dort selbst wählen, ob sie zur ersten oder erst zur zweiten Stunde kommen. Was sie am Morgen verpassen, holen sie später in freien Stunden nach.",
+    "Der Grund ist einfach: Jugendliche werden abends später müde als Erwachsene. Wenn sie um sechs Uhr aufstehen müssen, fehlt ihnen Schlaf. Eine Forscherin hat die Schüler neun Wochen lang begleitet. Das Ergebnis: An den Tagen mit spätem Beginn schliefen sie im Durchschnitt eine Stunde länger, und im Unterricht waren sie aufmerksamer.",
+    "Trotzdem kommen viele weiterhin früh. „Ich wohne auf dem Dorf, und mein Bus fährt nur einmal“, sagt der siebzehnjährige Finn. Andere möchten lieber am Nachmittag eher fertig sein. Auch einige Lehrer waren zuerst skeptisch, weil sie mehr Arbeit befürchteten. Heute will niemand mehr zurück. Schulleiter aus dem ganzen Land besuchen die Schule, um von ihr zu lernen.",
+    "## Text 2: Der Garten auf dem Krankenhausdach",
+    "Wo früher nur grauer Beton war, wachsen heute Tomaten, Kräuter und Rosen. Das Dach eines kleinen Krankenhauses in der Schweiz ist seit zwei Jahren ein Garten für Patienten. Die Idee hatte der Pfleger Luca Bianchi. Er bemerkte, dass viele Kranke tagelang nur an die Zimmerdecke schauten.",
+    "Jeden Vormittag fährt Bianchi nun mit einer kleinen Gruppe im Aufzug nach oben. Wer kann, gießt oder pflanzt. Die anderen sitzen in der Sonne und unterhalten sich. „Beim Arbeiten reden die Menschen über Dinge, die sie dem Arzt nie erzählen würden“, sagt er. Manche Patienten brauchen nach dem Besuch im Garten sogar weniger Schmerzmittel.",
+    "Bezahlt wurde das Projekt zum größten Teil von einem früheren Patienten, der anonym bleiben möchte. Das Krankenhaus selbst übernimmt nur die Kosten für das Wasser. Was im Garten geerntet wird, landet übrigens nicht in der Krankenhausküche, denn das erlauben die strengen Regeln nicht. Die Patienten nehmen es einfach mit nach Hause, wenn sie entlassen werden."
+   ],
+   "cau": [
+    {
+     "q": "7. Der Text berichtet von einer Schule, in der …",
+     "a": "Schüler später anfangen können.",
+     "sai": [
+      "alle Schüler weniger Unterricht haben.",
+      "Schüler morgens Sport machen."
+     ],
+     "ev": "ob sie zur ersten oder erst zur zweiten Stunde kommen"
+    },
+    {
+     "q": "8. Die Untersuchung zeigt, dass die Schüler …",
+     "a": "sich besser konzentrieren.",
+     "sai": [
+      "abends früher einschlafen.",
+      "bessere Noten schreiben."
+     ],
+     "ev": "im Unterricht waren sie aufmerksamer"
+    },
+    {
+     "q": "9. Finn kommt früh zur Schule, weil …",
+     "a": "er keinen anderen Bus hat.",
+     "sai": [
+      "er nachmittags arbeiten will.",
+      "seine Lehrer das möchten."
+     ],
+     "ev": "mein Bus fährt nur einmal"
+    },
+    {
+     "q": "10. Der Text informiert über ein Projekt, das …",
+     "a": "Kranken guttun soll.",
+     "sai": [
+      "Pflegern beim Ausruhen hilft.",
+      "die Krankenhausküche billiger macht."
+     ],
+     "ev": "Das Dach eines kleinen Krankenhauses in der Schweiz ist seit zwei Jahren ein Garten für Patienten."
+    },
+    {
+     "q": "11. Das meiste Geld für den Garten kam …",
+     "a": "von einer Privatperson.",
+     "sai": [
+      "vom Krankenhaus.",
+      "von Luca Bianchi."
+     ],
+     "ev": "Bezahlt wurde das Projekt zum größten Teil von einem früheren Patienten"
+    },
+    {
+     "q": "12. Das Gemüse aus dem Garten …",
+     "a": "dürfen die Patienten behalten.",
+     "sai": [
+      "wird im Krankenhaus gekocht.",
+      "wird an Besucher verkauft."
+     ],
+     "ev": "Die Patienten nehmen es einfach mit nach Hause, wenn sie entlassen werden."
+    }
+   ]
+  },
+  {
+   "ma": "l3",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 3: Anzeigen",
+   "diem": 7,
+   "doan": [
+    "## Anzeige A: Schwimmen lernen mit 30, 50 oder 70",
+    "Es ist nie zu spät! In unserem Kurs für Erwachsene üben Sie in ruhiger Atmosphäre im warmen Wasser. Höchstens sechs Personen pro Gruppe. Zehn Abende, jeweils montags um 19 Uhr, 110 Euro.",
+    "## Anzeige B: Praxis Dr. Moreau",
+    "Zahnarztpraxis am Rathaus. Termine auch am frühen Morgen und samstags. Bei starken Schmerzen können Sie ohne Termin kommen. Wir sprechen Deutsch, Französisch und Arabisch. Besonders geduldig mit ängstlichen Patienten.",
+    "## Anzeige C: Fitness für die ganze Familie",
+    "Während Sie trainieren, betreuen wir Ihre Kinder ab einem Jahr in unserem Spielzimmer. Täglich von 9 bis 20 Uhr. Probetraining gratis. Verträge ab drei Monaten, Familien zahlen nur einen Beitrag.",
+    "## Anzeige D: Gesund kochen, schnell gemacht",
+    "Sie haben wenig Zeit und essen oft Fertiggerichte? Unsere Köchin zeigt Ihnen Gerichte, die in 20 Minuten fertig sind. Vier Abende in der Volkshochschule, alle Lebensmittel im Preis inbegriffen.",
+    "## Anzeige E: Wandergruppe Silberschuh",
+    "Wir sind zwischen 60 und 80 und gehen jeden Mittwoch 8 bis 12 Kilometer, meistens mit einer Pause im Gasthaus. Neue Mitglieder sind willkommen, die Teilnahme kostet nichts. Treffpunkt: Bahnhof, 9.30 Uhr.",
+    "## Anzeige F: Rückenschule am Abend",
+    "Schmerzen vom vielen Sitzen? Unsere Physiotherapeuten zeigen Ihnen einfache Übungen für den Alltag. Acht Termine, dienstags um 18 Uhr. Die meisten Krankenkassen übernehmen die Kosten, wenn Sie regelmäßig teilnehmen.",
+    "## Anzeige G: Fußballerinnen gesucht!",
+    "Unsere Frauenmannschaft braucht Verstärkung für die neue Saison. Training dienstags und freitags, Spiele am Sonntag. Du solltest schon einmal in einem Verein gespielt haben und mindestens 18 sein.",
+    "## Anzeige H: Nichtraucher in sechs Wochen",
+    "Schluss mit den Zigaretten! In der Gruppe geht es leichter. Unser Arzt begleitet Sie einmal pro Woche, dazwischen helfen wir Ihnen am Telefon. Kostenloser Informationsabend am 4. Februar.",
+    "## Anzeige I: Fahrräder für den Rücken",
+    "Bei uns finden Sie bequeme Räder für jeden Körper, auch gebraucht und mit Motor. Unsere Experten messen Sie genau aus und stellen das Rad passend ein. Eine Woche lang kostenlos zur Probe fahren.",
+    "## Anzeige J: Stille Tage im Kloster",
+    "Kein Telefon, kein Internet, kein Stress. Verbringen Sie ein Wochenende in unserem Gästehaus im Wald. Einfache Zimmer, vegetarisches Essen, auf Wunsch Gespräche. Für Menschen jeder Religion offen."
+   ],
+   "cau": [
+    {
+     "q": "13. Frau Otieno sitzt den ganzen Tag im Büro und hat Probleme mit dem Rücken. Sie möchte Übungen lernen.",
+     "a": "Anzeige F",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J",
+      "Keine Anzeige passt."
+     ],
+     "ev": "Unsere Physiotherapeuten zeigen Ihnen einfache Übungen für den Alltag."
+    },
+    {
+     "q": "14. Herr Baumann, 68, ist neu in der Stadt. Er möchte sich bewegen und dabei Leute in seinem Alter treffen.",
+     "a": "Anzeige E",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J",
+      "Keine Anzeige passt."
+     ],
+     "ev": "Wir sind zwischen 60 und 80 und gehen jeden Mittwoch 8 bis 12 Kilometer"
+    },
+    {
+     "q": "15. Nina hat eine kleine Tochter und niemanden, der auf sie aufpasst. Sie will trotzdem trainieren.",
+     "a": "Anzeige C",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J",
+      "Keine Anzeige passt."
+     ],
+     "ev": "Während Sie trainieren, betreuen wir Ihre Kinder ab einem Jahr in unserem Spielzimmer."
+    },
+    {
+     "q": "16. Karim hat sehr viel Stress. Er möchte ein paar Tage lang nicht erreichbar sein.",
+     "a": "Anzeige J",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Keine Anzeige passt."
+     ],
+     "ev": "Kein Telefon, kein Internet, kein Stress."
+    },
+    {
+     "q": "17. Sabine, 45, hat Angst vor tiefem Wasser. Das möchte sie jetzt ändern.",
+     "a": "Anzeige A",
+     "sai": [
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J",
+      "Keine Anzeige passt."
+     ],
+     "ev": "In unserem Kurs für Erwachsene üben Sie in ruhiger Atmosphäre im warmen Wasser."
+    },
+    {
+     "q": "18. Tomasz spielt seit Jahren Fußball und sucht eine neue Mannschaft für Männer.",
+     "a": "Keine Anzeige passt.",
+     "sai": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J"
+     ],
+     "ev": null
+    },
+    {
+     "q": "19. Das Kind von Herrn Haddad hat plötzlich starke Zahnschmerzen, aber die Familie hat keinen Termin.",
+     "a": "Anzeige B",
+     "sai": [
+      "Anzeige A",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J",
+      "Keine Anzeige passt."
+     ],
+     "ev": "Bei starken Schmerzen können Sie ohne Termin kommen."
+    }
+   ]
+  },
+  {
+   "ma": "l4",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 4: Meinungen",
+   "diem": 7,
+   "doan": [
+    "Eine Zeitung hat ihre Leserinnen und Leser gefragt: Soll es in Kantinen und Schulen einen Tag pro Woche ganz ohne Fleisch geben?",
+    "## Friederike, 40, Oldenburg",
+    "In der Schule meiner Kinder gibt es das seit einem Jahr. Am Anfang haben sie geschimpft, inzwischen ist die Gemüselasagne am Dienstag ihr Lieblingsessen. Kinder probieren in der Gruppe Dinge, die sie zu Hause nie anfassen würden. Von mir aus könnten es auch zwei Tage sein.",
+    "## Rainer, 55, Zwickau",
+    "Ich arbeite auf dem Bau, da brauche ich mittags etwas Richtiges. Zu Hause koche ich oft vegetarisch, darum geht es nicht. Aber ein erwachsener Mensch sollte selbst wählen dürfen, was auf seinem Teller liegt. Solche Vorschriften machen mich nur ärgerlich.",
+    "## Shirin, 33, Wien",
+    "Viele sagen, man wolle ihnen etwas verbieten. Dabei geht es um einen einzigen Tag! An den anderen kann jeder sein Schnitzel essen. Für das Klima bringt das wirklich etwas, wenn Tausende mitmachen. In meiner Firma habe ich deshalb Unterschriften dafür gesammelt.",
+    "## Volker, 61, Fulda",
+    "Ich bin seit zwanzig Jahren Koch in einer großen Kantine. Als wir es versucht haben, sind die Leute einfach zum Imbiss gegangen, und wir mussten viel Essen wegwerfen. Besser ist es, jeden Tag ein gutes Gericht ohne Fleisch anzubieten. Einen festen Tag halte ich für den falschen Weg.",
+    "## Miriam, 24, Freiburg",
+    "Ich esse seit meiner Kindheit kein Fleisch. Man könnte denken, dass ich mich über so einen Tag freue. Aber wenn man Menschen zwingt, mögen sie Gemüse danach noch weniger. Meine Freunde habe ich überzeugt, indem ich für sie gekocht habe, nicht mit Regeln.",
+    "## Osman, 48, Mannheim",
+    "Mein Arzt hat mir gesagt, dass ich zu viel Wurst esse. Allein schaffe ich es aber nicht, etwas zu ändern. Wenn es in der Kantine an einem Tag gar kein Fleisch gäbe, müsste ich nicht mehr stark sein. Meine Kollegen lachen vielleicht, aber ich fände das prima.",
+    "## Greta, 17, Emden",
+    "Unsere Schülergruppe hat das Thema mit dem Direktor besprochen. Er hatte Sorge, dass die Eltern dagegen sind. Wir haben dann eine Umfrage gemacht, und siebzig Prozent fanden die Idee gut. Ab Herbst wird es bei uns so sein, und darauf bin ich ehrlich gesagt ein bisschen stolz."
+   ],
+   "cau": [
+    {
+     "q": "20. Ist Friederike für einen Tag ohne Fleisch in Kantinen und Schulen?",
+     "a": "Ja",
+     "sai": [
+      "Nein"
+     ],
+     "ev": "Von mir aus könnten es auch zwei Tage sein."
+    },
+    {
+     "q": "21. Ist Rainer für einen Tag ohne Fleisch in Kantinen und Schulen?",
+     "a": "Nein",
+     "sai": [
+      "Ja"
+     ],
+     "ev": "Solche Vorschriften machen mich nur ärgerlich."
+    },
+    {
+     "q": "22. Ist Shirin für einen Tag ohne Fleisch in Kantinen und Schulen?",
+     "a": "Ja",
+     "sai": [
+      "Nein"
+     ],
+     "ev": "In meiner Firma habe ich deshalb Unterschriften dafür gesammelt."
+    },
+    {
+     "q": "23. Ist Volker für einen Tag ohne Fleisch in Kantinen und Schulen?",
+     "a": "Nein",
+     "sai": [
+      "Ja"
+     ],
+     "ev": "Einen festen Tag halte ich für den falschen Weg."
+    },
+    {
+     "q": "24. Ist Miriam für einen Tag ohne Fleisch in Kantinen und Schulen?",
+     "a": "Nein",
+     "sai": [
+      "Ja"
+     ],
+     "ev": "Aber wenn man Menschen zwingt, mögen sie Gemüse danach noch weniger."
+    },
+    {
+     "q": "25. Ist Osman für einen Tag ohne Fleisch in Kantinen und Schulen?",
+     "a": "Ja",
+     "sai": [
+      "Nein"
+     ],
+     "ev": "Meine Kollegen lachen vielleicht, aber ich fände das prima."
+    },
+    {
+     "q": "26. Ist Greta für einen Tag ohne Fleisch in Kantinen und Schulen?",
+     "a": "Ja",
+     "sai": [
+      "Nein"
+     ],
+     "ev": "Ab Herbst wird es bei uns so sein, und darauf bin ich ehrlich gesagt ein bisschen stolz."
+    }
+   ]
+  },
+  {
+   "ma": "l5",
+   "ky_nang": "read",
+   "ten": "Lesen, Teil 5: Regeln",
+   "diem": 4,
+   "doan": [
+    "## Regeln im Hallenbad Nordsee",
+    "## Eintritt",
+    "Kinder unter zehn Jahren dürfen das Bad nur zusammen mit einem Erwachsenen besuchen. Die letzte Eintrittskarte verkaufen wir eine Stunde vor Schließung. Mit einer Tageskarte können Sie das Bad verlassen und am selben Tag wiederkommen. Dafür brauchen Sie einen Stempel von der Kasse.",
+    "## Kleidung und Wertsachen",
+    "Bitte tragen Sie in der Schwimmhalle nur Badekleidung und Badeschuhe. Straßenschuhe ziehen Sie vor den Umkleiden aus. Für Ihren Schrank benötigen Sie eine Münze zu zwei Euro, die Sie am Ende zurückbekommen. Geld und Telefone gehören in die kleinen Fächer an der Kasse, denn für Dinge in den Schränken übernehmen wir keine Verantwortung.",
+    "## Im Wasser",
+    "Duschen Sie, bevor Sie ins Wasser gehen. Die Bahnen eins und zwei sind für Personen reserviert, die schnell schwimmen möchten. Springen dürfen Sie nur am tiefen Ende des großen Beckens. Bälle sind ausschließlich samstags von 14 bis 16 Uhr erlaubt.",
+    "## Essen und Trinken",
+    "Am Becken dürfen Sie Wasser aus Plastikflaschen trinken. Glas ist wegen der Verletzungsgefahr in der ganzen Halle verboten. Essen können Sie in unserem Café oder auf der Wiese vor dem Gebäude, dort auch Ihre eigenen Speisen."
+   ],
+   "cau": [
+    {
+     "q": "27. Wer am selben Tag noch einmal ins Bad möchte, …",
+     "a": "braucht einen Stempel.",
+     "sai": [
+      "muss neu bezahlen.",
+      "darf nur eine Stunde weg sein."
+     ],
+     "ev": "Dafür brauchen Sie einen Stempel von der Kasse."
+    },
+    {
+     "q": "28. Sein Telefon soll man …",
+     "a": "an der Kasse einschließen.",
+     "sai": [
+      "im Schrank lassen.",
+      "zu Hause lassen."
+     ],
+     "ev": "Geld und Telefone gehören in die kleinen Fächer an der Kasse"
+    },
+    {
+     "q": "29. Mit einem Ball spielen darf man …",
+     "a": "nur an einem Tag in der Woche.",
+     "sai": [
+      "nur am tiefen Ende.",
+      "nur auf den Bahnen eins und zwei."
+     ],
+     "ev": "Bälle sind ausschließlich samstags von 14 bis 16 Uhr erlaubt."
+    },
+    {
+     "q": "30. Mitgebrachtes Essen isst man …",
+     "a": "draußen vor dem Bad.",
+     "sai": [
+      "am großen Becken.",
+      "in den Umkleiden."
+     ],
+     "ev": "auf der Wiese vor dem Gebäude, dort auch Ihre eigenen Speisen"
+    }
+   ]
+  }
+ ]
+}
