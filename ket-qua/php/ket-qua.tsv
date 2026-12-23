@@ -973,6 +973,9 @@ dat	pest	-	tests/Feature/ChiPhiAiTest.php	đơn giá từ file ai-thu: gói Free
 dat	pest	-	tests/Feature/ChiPhiAiTest.php	hạn mức -1 thì ghi không giới hạn và bỏ khỏi tổng; gói trọn đời (AI = 0) ra 0; file đơn giá hỏng thì bỏ qua
 dat	pest	-	tests/Feature/ChiPhiAiTest.php	dưới 5 người thì không in phân vị; từ 5 người thì có trung vị, p90, lớn nhất
 dat	pest	-	tests/Feature/ChiPhiAiTest.php	chỉ in số tổng: không email, không mã người, không đoạn trích; có giây Azure và lượt Supadata của tháng
+dat	pest	-	tests/Feature/ChuDeDangHocTest.php	theo chương đang học: chưa chọn trình độ thì null, chọn rồi là chương đầu, học xong chương thì sang chương kế
+dat	pest	-	tests/Feature/ChuDeDangHocTest.php	trình độ đã chọn bị khoá với gói Free: vẫn mở ở chương đầu của trình độ đó
+dat	pest	-	tests/Feature/ChuDeDangHocTest.php	không có gì để mở sẵn: Giao tiếp, chương chưa có từ vựng, chủ đề đã ẩn, khách xem thử
 dat	pest	-	tests/Feature/ChuNguPhapTest.php	tachTieng khớp bản TypeScript with data set "('Akkusativ dùng sau động từ.', ['Akkusativ dùng sau động từ.'])"
 dat	pest	-	tests/Feature/ChuNguPhapTest.php	tachTieng khớp bản TypeScript with data set "('Dativ is used after some prepositions.', ['Dativ is used after some prepositions.'])"
 dat	pest	-	tests/Feature/ChuNguPhapTest.php	tachTieng khớp bản TypeScript with data set "('Use the dative here与格用于此处… ở đây', ['Use the dative here', '与格用于此处', 'Dùng Dativ ở đây'])"
