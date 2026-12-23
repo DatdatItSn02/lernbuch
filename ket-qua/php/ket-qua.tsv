@@ -1069,6 +1069,18 @@ dat	pest	-	tests/Feature/CreateAdminCommandTest.php	tạo tài khoản quản tr
 dat	pest	-	tests/Feature/CreateAdminCommandTest.php	đã nạp seed.sql thì gán đúng vai trò có sẵn, không tạo vai trò trùng
 dat	pest	-	tests/Feature/CreateAdminCommandTest.php	từ chối email đã có, kể cả khác hoa thường
 dat	pest	-	tests/Feature/CreateAdminCommandTest.php	từ chối mật khẩu ngắn hơn 12 ký tự
+dat	pest	-	tests/Feature/DangHocDanhSachTest.php	trả chỗ đang học: chưa chọn trình độ thì null, chọn rồi là chương đầu, học xong chương thì chương kế with data set "('/api/v1/doc')"
+dat	pest	-	tests/Feature/DangHocDanhSachTest.php	trả chỗ đang học: chưa chọn trình độ thì null, chọn rồi là chương đầu, học xong chương thì chương kế with data set "('/api/v1/nghe')"
+dat	pest	-	tests/Feature/DangHocDanhSachTest.php	trả chỗ đang học: chưa chọn trình độ thì null, chọn rồi là chương đầu, học xong chương thì chương kế with data set "('/api/v1/viet')"
+dat	pest	-	tests/Feature/DangHocDanhSachTest.php	trả chỗ đang học: chưa chọn trình độ thì null, chọn rồi là chương đầu, học xong chương thì chương kế with data set "('/api/v1/noi')"
+dat	pest	-	tests/Feature/DangHocDanhSachTest.php	trả chỗ đang học: chưa chọn trình độ thì null, chọn rồi là chương đầu, học xong chương thì chương kế with data set "('/api/v1/ngu-phap')"
+dat	pest	-	tests/Feature/DangHocDanhSachTest.php	trả chỗ đang học: chưa chọn trình độ thì null, chọn rồi là chương đầu, học xong chương thì chương kế with data set "('/api/v1/noi/bo-de')"
+dat	pest	-	tests/Feature/DangHocDanhSachTest.php	trả chỗ đang học: chưa chọn trình độ thì null, chọn rồi là chương đầu, học xong chương thì chương kế with data set "('/api/v1/noi/doc-theo')"
+dat	pest	-	tests/Feature/DangHocDanhSachTest.php	trả chỗ đang học: chưa chọn trình độ thì null, chọn rồi là chương đầu, học xong chương thì chương kế with data set "('/api/v1/de-luyen')"
+dat	pest	-	tests/Feature/DangHocDanhSachTest.php	trả chỗ đang học: chưa chọn trình độ thì null, chọn rồi là chương đầu, học xong chương thì chương kế with data set "('/api/v1/bai-tap')"
+dat	pest	-	tests/Feature/DangHocDanhSachTest.php	trả chỗ đang học: chưa chọn trình độ thì null, chọn rồi là chương đầu, học xong chương thì chương kế with data set "('/api/v1/dong-tu')"
+dat	pest	-	tests/Feature/DangHocDanhSachTest.php	mọi chương của trình độ đã chọn bị khoá với gói Free: vẫn có trình độ, không có chương
+dat	pest	-	tests/Feature/DangHocDanhSachTest.php	khách xem thử: không có chỗ đang học
 dat	pest	-	tests/Feature/DangNhapWebsiteTest.php	chưa có dòng trong settings: theo XEM_THU, cả hai giá trị
 dat	pest	-	tests/Feature/DangNhapWebsiteTest.php	có dòng: dòng thắng cấu hình cả hai chiều
 dat	pest	-	tests/Feature/DangNhapWebsiteTest.php	giá trị lạ trong dòng thì theo cấu hình with data set "dataset "chuỗi""
@@ -1619,6 +1631,7 @@ dat	pest	-	tests/Feature/LuyenTapApiTest.php	Ôn câu sai: câu đã làm mà ch
 dat	pest	-	tests/Feature/LuyenTapApiTest.php	người khác không thấy và không đổi được tiến độ bài tập của mình
 dat	pest	-	tests/Feature/LuyenTapApiTest.php	kết quả sai dạng thì báo lỗi đúng ô; câu nháp, câu của bộ nháp, câu không có thì bỏ; không còn câu nào thì 422
 dat	pest	-	tests/Feature/LuyenTapApiTest.php	bảng động từ: theo chữ cái, tìm nguyên mẫu hoặc nghĩa không cần dấu, lọc cấp, động từ tách, chia trang
+dat	pest	-	tests/Feature/LuyenTapApiTest.php	cap=dang-hoc: cấp mở sẵn là trình độ đang học, cấp ít động từ quá thì cấp dưới gần nhất có đủ, chưa cấp nào đủ thì mọi cấp
 dat	pest	-	tests/Feature/LuyenTapApiTest.php	luyện chia động từ: mỗi động từ một câu, đáp án đúng dạng hỏi; máy chủ chấm lại theo mã câu, 10 xu mỗi câu đúng
 dat	pest	-	tests/Feature/LuyenTapApiTest.php	Điền câu: thẻ Từ vựng có câu trống; câu đầy đủ kèm bản dịch; danh từ phân biệt hoa thường; bỏ thẻ Giao tiếp và thẻ nháp
 dat	pest	-	tests/Feature/LuyenTapApiTest.php	Điền câu: thẻ đã gặp đứng trước thẻ chưa học; kết quả gửi như lượt chấm thẻ chế độ cloze, 10 xu khi đúng
