@@ -1092,10 +1092,12 @@ dat	pest	-	tests/Feature/DeLuyenApiTest.php	danh sách: xếp theo cấp (chưa 
 dat	pest	-	tests/Feature/DeLuyenApiTest.php	chi tiết: đủ khoá, tên phần lấy từ nội dung khi trống, max là tổng điểm, quota
 dat	pest	-	tests/Feature/DeLuyenApiTest.php	attempts, best, doing theo từng người; no theo thứ tự làm, mới nhất trước
 dat	pest	-	tests/Feature/DeLuyenApiTest.php	khách xem thử thấy đề, không có lượt, không có quota
+dat	pest	-	tests/Feature/DeLuyenApiTest.php	đợt 21: đề thi thử có mock, family, series, no, module; đề khác không có khoá mới
 dat	pest	-	tests/Feature/DeLuyenChungChiTest.php	B1: thô 20 quy đổi 100, đạt; lượt sau không làm phần nào: 0, chưa đạt; chi tiết có thang và ngưỡng
 dat	pest	-	tests/Feature/DeLuyenChungChiTest.php	A1 không có ngưỡng: passed null ở lượt, ở các lượt đã làm, ở danh sách; quy đổi theo hệ số 1,66
 dat	pest	-	tests/Feature/DeLuyenChungChiTest.php	đề cũ không có scoring: luật pass_percent, không có khoá mới
 dat	pest	-	tests/Feature/DeLuyenChungChiTest.php	danh sách: số truy vấn không tăng theo số đề
+dat	pest	-	tests/Feature/DeLuyenChungChiTest.php	đợt 21, ngưỡng theo nhóm kỹ năng: tổng đủ mà một nhóm thiếu thì chưa đạt; mọi nhóm đủ thì đạt; đề không có nhóm như cũ
 dat	pest	-	tests/Feature/DeLuyenQuanTriTest.php	tạo, sửa: chuẩn hoá; chưa có phần thì không xuất bản được, có phần thì được; published_at; nhật ký
 dat	pest	-	tests/Feature/DeLuyenQuanTriTest.php	phút, mức đạt sai báo đúng ô, không lưu with data set "dataset "phút 4""
 dat	pest	-	tests/Feature/DeLuyenQuanTriTest.php	phút, mức đạt sai báo đúng ô, không lưu with data set "dataset "phút 241""
@@ -1267,7 +1269,7 @@ dat	pest	-	tests/Feature/DonThuTest.php	múi giờ khác thì ngày theo múi gi
 dat	pest	-	tests/Feature/DonThuTest.php	tiếng Anh và gói trọn đời
 dat	pest	-	tests/Feature/DonThuTest.php	có giảm giá: dòng giá gốc, dòng mã giảm và số trừ, tổng đã trả là số sau giảm; không giảm thì không có dòng mã
 dat	pest	-	tests/Feature/DonThuTest.php	lỗi: người bán đã điền vẫn không xuất hiện trong thư (HTML, chữ thường, các dòng)
-dat	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	mọi route api có tham số đều có trong bảng, và bảng không có route đã bỏ
+hong	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	mọi route api có tham số đều có trong bảng, và bảng không có route đã bỏ
 dat	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	test được dẫn tên có thật, đúng tên
 dat	pest	-	tests/Feature/DuLieuNguoiKhacTest.php	thẻ riêng của người A: người B đọc, tạm ngưng đều 404, không ghi gì; chính A thì được
 dat	pest	-	tests/Feature/DungLuongTest.php	in dung lượng database và số bảng, rồi số nội dung đã xuất bản, theo dạng deploy ghi lại
@@ -1498,6 +1500,19 @@ dat	pest	-	tests/Feature/LamDeTest.php	lượt đã chốt, quá hạn hơn 60 g
 dat	pest	-	tests/Feature/LamDeTest.php	không có tham số thì không có khoá exam; tham số sai kiểu 422
 dat	pest	-	tests/Feature/LamDeTest.php	phần chưa làm tính 0; mức đạt 90 thì chưa đạt; phần bị gỡ nội dung không tính
 dat	pest	-	tests/Feature/LamDeTest.php	lượt làm đề của người khác, lượt của đề đã ẩn: 404 ở cả hai route có {luot}
+dat	pest	-	tests/Feature/LamDeTuChamTest.php	điểm theo số ý đã có và mức tiếng Đức with data set "(10, 2, 3, …) #1"
+dat	pest	-	tests/Feature/LamDeTuChamTest.php	điểm theo số ý đã có và mức tiếng Đức with data set "(10, 2, 3, …) #2"
+dat	pest	-	tests/Feature/LamDeTuChamTest.php	điểm theo số ý đã có và mức tiếng Đức with data set "(10, 3, 3, …) #1"
+dat	pest	-	tests/Feature/LamDeTuChamTest.php	điểm theo số ý đã có và mức tiếng Đức with data set "(10, 3, 3, …) #2"
+dat	pest	-	tests/Feature/LamDeTuChamTest.php	điểm theo số ý đã có và mức tiếng Đức with data set "(10, 3, 3, …) #3"
+dat	pest	-	tests/Feature/LamDeTuChamTest.php	điểm theo số ý đã có và mức tiếng Đức with data set "(10, 0, 3, …)"
+dat	pest	-	tests/Feature/LamDeTuChamTest.php	điểm theo số ý đã có và mức tiếng Đức with data set "(10, 1, 4, …)"
+dat	pest	-	tests/Feature/LamDeTuChamTest.php	điểm theo số ý đã có và mức tiếng Đức with data set "(40, 2, 3, …)"
+dat	pest	-	tests/Feature/LamDeTuChamTest.php	điểm theo số ý đã có và mức tiếng Đức with data set "(6, 1, 1, …)"
+dat	pest	-	tests/Feature/LamDeTuChamTest.php	ghi điểm viết và nói vào lượt, lần sau không đổi; không lưu bài, không gọi AI; kết quả có detail.self
+dat	pest	-	tests/Feature/LamDeTuChamTest.php	phần đã có điểm AI thì giữ; lượt đã nộp hay quá hạn thì không ghi
+dat	pest	-	tests/Feature/LamDeTuChamTest.php	thân sai, phần không tự chấm được: 422 và không ghi
+dat	pest	-	tests/Feature/LamDeTuChamTest.php	lượt của người khác, phần của đề khác, nội dung đã gỡ: 404; khách xem thử: 403
 dat	pest	-	tests/Feature/LichFsrsTest.php	tắt (mặc định): lượt chấm tính theo 6 mức, S và D là NULL, API không có khoá fsrs
 dat	pest	-	tests/Feature/LichFsrsTest.php	bật: thẻ mới chấm Tốt, Dễ, Quên ra đúng S, D, mức, hạn ôn; Quên rồi ôn lại cùng ngày; kết quả lô có fsrs
 dat	pest	-	tests/Feature/LichFsrsTest.php	bật: thẻ mức cũ (S NULL) tự đổi ở lượt đầu; quên thì cộng lapses; API gửi giá trị đổi từ mức
@@ -1770,6 +1785,9 @@ dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng m
 dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "người nói""
 dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "biểu mẫu""
 dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "kỹ năng""
+dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "nhóm rỗng""
+dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "nhóm kỹ năng lạ""
+dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "nhóm sai mức""
 dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "rỗng""
 dat	pest	-	tests/Feature/NhapDeThiTest.php	chạy thử không ghi gì; file hỏng hay mã lạ thì báo lỗi, không ghi
 dat	pest	-	tests/Feature/NhapDeThiTest.php	ghi nháp thì người học chưa thấy; xuất bản thì thấy đề, đủ 11 phần; chạy lại không đổi gì
