@@ -5,6 +5,7 @@ dat	pest	-	tests/Unit/AnhXaTiengGocTest.php	câu bài tập: giải thích theo 
 dat	pest	-	tests/Unit/AnhXaTiengGocTest.php	động từ: nghĩa của các tiếng có; chủ đề: name_vi nhận tiếng Anh khi không có tiếng Việt
 dat	pest	-	tests/Unit/ArchTest.php	không để lại hàm gỡ lỗi
 dat	pest	-	tests/Unit/ArchTest.php	model nằm trong App\Models hoặc module
+dat	pest	-	tests/Unit/ArchTest.php	app không đọc file ODS, XLSX bằng openspout
 dat	pest	-	tests/Unit/BangTieuChiTest.php	dòng gửi AI: mã, tên, tối đa N, mô tả từng bậc; bỏ dấu | và xuống dòng
 dat	pest	-	tests/Unit/BangTieuChiTest.php	đổi bậc ra mức và điểm lẻ; bậc ngoài khoảng kẹp lại
 dat	pest	-	tests/Unit/BangTieuChiTest.php	hệ số nhân vào từng tiêu chí và tổng; tổng không vượt tối đa
