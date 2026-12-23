@@ -258,3 +258,13 @@ Thiết kế phải đi vào từng chi tiết, chỉnh chu: người học khô
 Kèm theo, từ các góp ý trước của người dùng: không hình tròn; ảnh nhiều hơn chữ nhưng **chữ không đè lên ảnh** (tên nằm dưới hoặc cạnh ảnh; nhãn từ trên ảnh hôm nay có nền đặc riêng); màn nào làm lại thì vẽ bản mẫu trong `design/mau/` cho người dùng duyệt trước khi sửa code.
 
 - Đợt 27 (`docs/viec-giao-dien-l-dot-27.md`, bản mẫu `design/mau/dot-27/`): lửa chuỗi và số nằm trên thanh trên cạnh ô Tài khoản; ảnh hôm nay phủ hết bề ngang; lưới Chủ đề là ô ảnh 16:9 có tên dưới ảnh, bấm thì mở chủ đề con tại chỗ (thay cho lớp phủ tối có chữ của đợt 11); danh sách từ giữ quyết định đợt 14 (ảnh 48px cuối dòng, không có ô thay thế); Cài đặt chia sáu nhóm; bài ngữ pháp tô màu theo cấu trúc Markdown.
+
+### Trình độ và cảm giác khi chạm (người dùng 23/12/2026, lần 2)
+
+- **Không có dãy A1 … C2 hiện sẵn.** Màn nào chia theo trình độ thì mặc định mở trình độ người dùng đang học theo lộ trình; đổi bằng một nút nhỏ ghi tên cấp (`nut-cap`) mở phiếu trình độ. Lựa chọn chỉ cho lần xem đó, không lưu.
+- **Mỗi lúc một thứ.** Màn mục lục ưu tiên hiện thứ đang học (ví dụ Chủ đề: một chương, vuốt ngang sang chương khác), phần còn lại nằm sau một cử chỉ hoặc một phiếu, thay vì bày hết ra.
+- **Menu ẩn là phiếu trượt từ dưới lên** trên điện thoại (kéo xuống để đóng), hộp nhỏ giữa màn trên máy tính.
+- **Chạm là thấy:** nhấn thì thu nhỏ ngay (60ms; nút 0,95, dòng và thẻ 0,98), nhả thì nảy nhẹ (320ms, `cubic-bezier(.34, 1.56, .64, 1)`). Đổi mục ở thanh dưới: một viên nền trượt theo, màn mới vào từ phía đó. Nội dung đổi tại chỗ thì mờ dần và nhích lên 10px.
+- **Rung nhẹ** ở các mốc có nghĩa (chọn, mở phiếu, đúng, sai, xong), chỉ trên máy có `navigator.vibrate` (Android); iPhone chỉ có phản hồi bằng hình. Có công tắc trong Cài đặt.
+- Mọi chuyển động tắt khi bật Giảm chuyển động. Không âm thanh.
+- Chi tiết và số liệu: `docs/viec-giao-dien-l-dot-27.md` mục 13, 14; bản thử: `design/mau/dot-27/` (`dong_goi.py` gộp thành một trang để chạm thử trên điện thoại).

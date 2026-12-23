@@ -8,20 +8,12 @@
 </head>
 <body data-muc="lo-trinh">
 <main>
-    <!-- Đầu chặng: chỉ còn các ô trình độ, tên chặng và một thanh 12 đoạn. Bỏ "Chặng 1 trên 6" và "2 giai đoạn · 12 chương · khoảng 122 giờ học" -->
+    <!-- Đầu chặng (bản 2): mặc định là chặng đang học, không còn dãy ô A1 … C2. Tên chặng, một nút "Đổi" mở phiếu trình độ, một thanh 12 đoạn -->
     <section class="toi lt-dau">
         <div class="khung">
-            <div class="lt-cap" role="group" aria-label="Chọn chặng">
-                <button aria-current="true" aria-label="Chặng A1, đang xem">A1</button><i></i>
-                <button aria-label="Chặng A2">A2</button><i></i>
-                <button aria-label="Chặng B1">B1</button><i></i>
-                <button aria-label="Chặng B2, cần gói Premium">B2<i data-i="lock"></i></button><i></i>
-                <button aria-label="Chặng C1, cần gói Premium">C1<i data-i="lock"></i></button><i></i>
-                <button aria-label="Chặng C2, cần gói Premium">C2<i data-i="lock"></i></button>
-            </div>
             <div class="lt-ten">
                 <h1>A1 · Người mới bắt đầu</h1>
-                <button class="lien">Đổi trình độ</button>
+                <button class="nut-cap" data-phieu="#phieu-cap-lt" aria-haspopup="dialog" aria-expanded="false" aria-label="Đổi chặng đang xem">Đổi<i data-i="chevron-down"></i></button>
             </div>
             <div class="doan" role="img" aria-label="Xong 2 trên 12 chương"><i class="xong"></i><i class="xong"></i><i class="day"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </div>
@@ -63,6 +55,21 @@
             <b>Về đích A1</b>
             <span class="sang">A2 <i data-i="arrow-right"></i></span>
         </a>
+    </div>
+    <div class="phieu" id="phieu-cap-lt" role="dialog" aria-modal="true" aria-labelledby="pcl-ten">
+        <header class="phieu-dau"><h2 id="pcl-ten">Xem chặng</h2><button class="nut-o" data-dong aria-label="Đóng"><i data-i="x"></i></button></header>
+        <div class="phieu-than">
+            <div class="luoi-cap" role="radiogroup" aria-labelledby="pcl-ten">
+                <button role="radio" aria-checked="true" data-ten="A1"><b>A1</b><small>Đang học</small></button>
+                <button role="radio" aria-checked="false" data-ten="A2"><b>A2</b><small>12 chương</small></button>
+                <button role="radio" aria-checked="false" data-ten="B1"><b>B1</b><small>12 chương</small></button>
+                <button role="radio" aria-checked="false" data-ten="B2"><b>B2</b><small>Premium</small><i data-i="lock"></i></button>
+                <button role="radio" aria-checked="false" data-ten="C1"><b>C1</b><small>Premium</small><i data-i="lock"></i></button>
+                <button role="radio" aria-checked="false" data-ten="C2"><b>C2</b><small>Premium</small><i data-i="lock"></i></button>
+            </div>
+            <h3>Chưa chắc mình ở đâu?</h3>
+            <a class="hang-chon" href="#">Làm bài xếp trình độ<i data-i="arrow-right"></i></a>
+        </div>
     </div>
 </main>
 <script src="icon.js"></script>

@@ -8,52 +8,157 @@
 </head>
 <body data-muc="chu-de">
 <main>
+<!-- Chủ đề gọn (bản 2, người dùng góp ý 23/12): một chương mỗi lúc, mặc định là chương đang học của trình độ đang học.
+     Điện thoại: vuốt ngang dải ảnh để sang chương khác, cả màn lọt một màn hình. Máy tính: danh sách chương bên trái, chương đang chọn bên phải.
+     Không còn dãy A1 … C2: trình độ nằm trong một nút, bấm mới mở phiếu chọn. -->
 <div class="khung">
-    <div class="cd-dau">
-        <h1>Chủ đề</h1>
+    <h1 class="an">Chủ đề</h1>
+    <div class="cd2-dau">
         <div class="chon-doan" role="group" aria-label="Loại thẻ"><button aria-pressed="true">Từ vựng</button><button aria-pressed="false">Giao tiếp</button></div>
+        <button class="nut-cap" data-phieu="#phieu-cap" aria-haspopup="dialog" aria-expanded="false" aria-label="Đổi trình độ hoặc nhóm chủ đề"><span data-chu>A1</span><i data-i="chevron-down"></i></button>
     </div>
 
-    <div class="cd-cap" role="tablist" aria-label="Nhóm chủ đề">
-        <button role="tab" aria-selected="true">A1</button><button role="tab" aria-selected="false">A2</button><button role="tab" aria-selected="false">B1</button><button role="tab" aria-selected="false">B2</button><button role="tab" aria-selected="false">C1</button><button role="tab" aria-selected="false">C2</button>
-        <span class="tach"></span>
-        <button class="chu" role="tab" aria-selected="false" lang="de">Wortschatz nach Themen</button><button class="chu" role="tab" aria-selected="false" lang="de">Wörter mit Präpositionen</button>
+    <div class="cd2-than">
+        <!-- Tất cả chương: phiếu trên điện thoại, cột trái trên máy tính -->
+        <aside class="cd2-ds phieu" id="phieu-chuong" role="dialog" aria-labelledby="pch-ten">
+            <header class="phieu-dau"><h2 id="pch-ten">Tất cả chương</h2><button class="nut-o" data-dong aria-label="Đóng"><i data-i="x"></i></button></header>
+            <div class="phieu-than"><ol id="cd-ds"></ol></div>
+        </aside>
+
+        <section aria-live="polite">
+            <div class="cd2-cuon" id="cd-cuon" tabindex="0" role="group" aria-roledescription="dải chương" aria-label="Các chương, vuốt ngang để đổi"></div>
+            <img class="cd2-bia-lon" id="cd-bia" alt="">
+            <div class="doan cd2-vach" id="cd-vach" role="img"></div>
+            <div class="cd2-ten"><h2 id="cd-ten" lang="de"></h2><span class="so" id="cd-so"></span></div>
+            <ul class="cd2-cd" id="cd-cd"></ul>
+            <div class="cd2-chan">
+                <button class="tat-ca" data-phieu="#phieu-chuong" aria-haspopup="dialog" aria-expanded="false"><i data-i="list-checks"></i>Tất cả chương</button>
+                <button class="nut-o mui" id="cd-truoc" aria-label="Chương trước"><i data-i="chevron-left"></i></button>
+                <button class="nut-o mui" id="cd-sau" aria-label="Chương sau"><i data-i="chevron-right"></i></button>
+                <button class="nut-o" aria-label="Tải chương này về máy"><i data-i="download"></i></button>
+            </div>
+        </section>
     </div>
+</div>
 
-    <!-- Học tiếp: một dải gọn, ảnh nhỏ -->
-    <a class="cd-tiep" href="chu-de-bai.html" aria-label="Học tiếp chủ đề Am Arbeitsplatz">
-        <img src="../../../public/anh/bia/k03-600.jpg" alt="">
-        <span><b lang="de">Am Arbeitsplatz</b><span class="thanh" role="img" aria-label="Đã học 12 trên 42 từ"><i style="width:29%"></i></span><small class="so">12/42 từ</small></span>
-        <span class="nut chinh nho">Học tiếp</span>
-    </a>
-
-    <!-- Lưới ô chương: ảnh nhỏ 16:9, tên nằm dưới ảnh (không đè chữ lên ảnh), một thanh tiến độ. Bấm một ô thì các chủ đề của nó mở ngay bên dưới, không sang trang khác -->
-    <div class="cd-luoi">
-        <button class="cd-o xong" aria-expanded="false"><span class="hinh" style="background-image:url(../../../public/anh/bia/k01-600.jpg)"><b>1</b></span><span class="ten" lang="de">Hallo!</span><span class="tien"><span class="thanh"><i style="width:100%"></i></span>118/118</span></button>
-        <button class="cd-o" aria-expanded="false"><span class="hinh" style="background-image:url(../../../public/anh/bia/k02-600.jpg)"><b>2</b></span><span class="ten" lang="de">Meine Familie</span><span class="tien"><span class="thanh"><i style="width:82%"></i></span>96/117</span></button>
-        <button class="cd-o" aria-expanded="true" aria-controls="mo3"><span class="hinh" style="background-image:url(../../../public/anh/bia/k03-600.jpg)"><b>3</b></span><span class="ten" lang="de">Im Büro</span><span class="tien"><span class="thanh"><i style="width:22%"></i></span>28/126</span></button>
-        <div class="cd-mo" id="mo3">
-            <ul>
-                <li><a href="chu-de-bai.html"><b>A</b><span class="t" lang="de">Berufe<small><span class="thanh"><i style="width:38%"></i></span></small></span><span class="n">16/42</span><i data-i="chevron-right"></i></a></li>
-                <li class="day"><a href="chu-de-bai.html"><b>B</b><span class="t" lang="de">Am Arbeitsplatz<small><span class="thanh"><i style="width:29%"></i></span></small></span><span class="n">12/42</span><i data-i="chevron-right"></i></a></li>
-                <li><a href="chu-de-bai.html"><b>C</b><span class="t" lang="de">Termine und Zeiten<small><span class="thanh"><i style="width:0%"></i></span></small></span><span class="n">0/42</span><i data-i="chevron-right"></i></a></li>
-            </ul>
-            <div class="cd-mo-chan"><span class="phu">3 chủ đề · 126 từ</span><button class="nut-o" aria-label="Tải chương này về máy"><i data-i="download"></i></button></div>
+<!-- Menu ẩn: trình độ mặc định theo lộ trình đang học, chỉ mở khi cần đổi -->
+<div class="phieu" id="phieu-cap" role="dialog" aria-modal="true" aria-labelledby="pc-ten">
+    <header class="phieu-dau"><h2 id="pc-ten">Trình độ</h2><button class="nut-o" data-dong aria-label="Đóng"><i data-i="x"></i></button></header>
+    <div class="phieu-than">
+        <div class="luoi-cap" role="radiogroup" aria-labelledby="pc-ten">
+            <button role="radio" aria-checked="true" data-ten="A1"><b>A1</b><small>Đang học</small></button>
+            <button role="radio" aria-checked="false" data-ten="A2"><b>A2</b><small>1.420 từ</small></button>
+            <button role="radio" aria-checked="false" data-ten="B1"><b>B1</b><small>2.310 từ</small></button>
+            <button role="radio" aria-checked="false" data-ten="B2"><b>B2</b><small>Premium</small><i data-i="lock"></i></button>
+            <button role="radio" aria-checked="false" data-ten="C1"><b>C1</b><small>Premium</small><i data-i="lock"></i></button>
+            <button role="radio" aria-checked="false" data-ten="C2"><b>C2</b><small>Premium</small><i data-i="lock"></i></button>
         </div>
-        <button class="cd-o" aria-expanded="false"><span class="hinh" style="background-image:url(../../../public/anh/bia/k04-600.jpg)"><b>4</b></span><span class="ten" lang="de">Guten Appetit!</span><span class="tien"><span class="thanh"><i style="width:0%"></i></span>0/131</span></button>
-        <button class="cd-o" aria-expanded="false"><span class="hinh" style="background-image:url(../../../public/anh/bia/k05-600.jpg)"><b>5</b></span><span class="ten" lang="de">Wie spät ist es?</span><span class="tien"><span class="thanh"><i style="width:0%"></i></span>0/104</span></button>
-        <button class="cd-o" aria-expanded="false"><span class="hinh" style="background-image:url(../../../public/anh/bia/k06-600.jpg)"><b>6</b></span><span class="ten" lang="de">Am Wochenende</span><span class="tien"><span class="thanh"><i style="width:0%"></i></span>0/122</span></button>
-        <button class="cd-o" aria-expanded="false"><span class="hinh" style="background-image:url(../../../public/anh/bia/k07-600.jpg)"><b>7</b></span><span class="ten" lang="de">Meine Wohnung</span><span class="tien"><span class="thanh"><i style="width:0%"></i></span>0/138</span></button>
-        <button class="cd-o" aria-expanded="false"><span class="hinh" style="background-image:url(../../../public/anh/bia/k08-600.jpg)"><b>8</b></span><span class="ten" lang="de">In der Stadt</span><span class="tien"><span class="thanh"><i style="width:0%"></i></span>0/127</span></button>
-        <button class="cd-o" aria-expanded="false"><span class="hinh" style="background-image:url(../../../public/anh/bia/k09-600.jpg)"><b>9</b></span><span class="ten" lang="de">Kleidung und Einkaufen</span><span class="tien"><span class="thanh"><i style="width:0%"></i></span>0/119</span></button>
-        <button class="cd-o" aria-expanded="false"><span class="hinh" style="background-image:url(../../../public/anh/bia/k10-600.jpg)"><b>10</b></span><span class="ten" lang="de">Sport und Gesundheit</span><span class="tien"><span class="thanh"><i style="width:0%"></i></span>0/133</span></button>
-        <!-- Chương chưa có ảnh bìa: ô sọc màu mơ với số chương, không để ô trơn -->
-        <button class="cd-o" aria-expanded="false"><span class="hinh chu"><span>11</span></span><span class="ten" lang="de">Urlaub und Reisen</span><span class="tien"><span class="thanh"><i style="width:0%"></i></span>0/125</span></button>
-        <button class="cd-o" aria-expanded="false"><span class="hinh chu"><span>12</span></span><span class="ten" lang="de">Arbeit und Zukunft</span><span class="tien"><span class="thanh"><i style="width:0%"></i></span>0/116</span></button>
+        <h3>Theo chủ đề</h3>
+        <button class="hang-chon" role="radio" aria-checked="false" data-ten="Themen" lang="de">Wortschatz nach Themen<i data-i="check"></i></button>
+        <button class="hang-chon" role="radio" aria-checked="false" data-ten="Präp." lang="de">Wörter mit Präpositionen<i data-i="check"></i></button>
     </div>
 </div>
 </main>
 <script src="icon.js"></script>
 <script src="chung.js"></script>
+<script>
+// Dữ liệu minh hoạ: 12 chương của A1, mỗi chương ba chủ đề [tên, đã học, tổng]
+(() => {
+    const CH = [
+        ['Hallo!', [['Begrüßung', 40, 40], ['Sich vorstellen', 38, 38], ['Länder und Sprachen', 40, 40]]],
+        ['Meine Familie', [['Familienmitglieder', 41, 41], ['Alter und Zahlen', 36, 36], ['Berufe in der Familie', 19, 40]]],
+        ['Im Büro', [['Berufe', 16, 42], ['Am Arbeitsplatz', 12, 42], ['Termine und Zeiten', 0, 42]]],
+        ['Guten Appetit!', [['Lebensmittel', 0, 46], ['Im Restaurant', 0, 43], ['Einkaufen', 0, 42]]],
+        ['Wie spät ist es?', [['Uhrzeiten', 0, 34], ['Tagesablauf', 0, 36], ['Wochentage', 0, 34]]],
+        ['Am Wochenende', [['Hobbys', 0, 42], ['Verabredungen', 0, 40], ['Ausflüge', 0, 40]]],
+        ['Meine Wohnung', [['Zimmer', 0, 44], ['Möbel', 0, 48], ['Wohnungssuche', 0, 46]]],
+        ['In der Stadt', [['Orte in der Stadt', 0, 43], ['Wegbeschreibung', 0, 42], ['Verkehrsmittel', 0, 42]]],
+        ['Kleidung und Einkaufen', [['Kleidung', 0, 41], ['Farben', 0, 36], ['Im Geschäft', 0, 42]]],
+        ['Sport und Gesundheit', [['Sportarten', 0, 45], ['Der Körper', 0, 44], ['Beim Arzt', 0, 44]]],
+        ['Urlaub und Reisen', [['Reiseziele', 0, 42], ['Am Bahnhof', 0, 42], ['Im Hotel', 0, 41]]],
+        ['Arbeit und Zukunft', [['Ausbildung', 0, 39], ['Bewerbung', 0, 39], ['Pläne', 0, 38]]],
+    ].map(([ten, cd], k) => {
+        const hoc = cd.reduce((s, c) => s + c[1], 0);
+        const tong = cd.reduce((s, c) => s + c[2], 0);
+        return { so: k + 1, ten, cd, hoc, tong, bia: k < 10 ? `../../../public/anh/bia/k${String(k + 1).padStart(2, '0')}-600.jpg` : null };
+    });
+    const DANG = 2; // chương đang học: mặc định mở chương này
+    const $ = (id) => document.getElementById(id);
+    const cuon = $('cd-cuon');
+    const pt = (a, b) => `${Math.round((a / Math.max(1, b)) * 100)}%`;
+    let nay = -1;
+
+    cuon.innerHTML = CH.map((c) => `<button class="cd2-bia${c.hoc === c.tong ? ' xong' : ''}${c.bia ? '' : ' chu'}" data-k="${c.so - 1}" aria-label="Chương ${c.so}: ${c.ten}"${c.bia ? ` style="background-image:url(${c.bia})"` : ''}>${c.bia ? `<b>${c.so}</b>` : `<span>${c.so}</span>`}</button>`).join('');
+    $('cd-vach').innerHTML = CH.map((c) => `<i class="${c.hoc === c.tong ? 'xong' : ''}"></i>`).join('');
+    $('cd-ds').innerHTML = CH.map((c) => `<li><button data-k="${c.so - 1}">${c.bia ? `<img src="${c.bia}" alt="">` : `<span class="khong-anh">${c.so}</span>`}<b>${c.so}</b><span class="ten" lang="de">${c.ten}</span><span class="thanh"><i style="width:${pt(c.hoc, c.tong)}"></i></span></button></li>`).join('');
+
+    function chon(k, cuonToi = true) {
+        if (k < 0 || k >= CH.length || k === nay) return;
+        const c = CH[k];
+        const truoc = nay;
+        nay = k;
+        cuon.querySelectorAll('.cd2-bia').forEach((e, j) => e.classList.toggle('chon', j === k));
+        $('cd-vach').querySelectorAll('i').forEach((e, j) => e.classList.toggle('chon', j === k));
+        $('cd-vach').setAttribute('aria-label', `Chương ${c.so} trên ${CH.length}`);
+        $('cd-ds').querySelectorAll('button').forEach((e, j) => (j === k ? e.setAttribute('aria-current', 'true') : e.removeAttribute('aria-current')));
+        if (c.bia) $('cd-bia').src = c.bia.replace('-600', '-1200');
+        $('cd-bia').style.visibility = c.bia ? '' : 'hidden';
+        $('cd-ten').textContent = c.ten;
+        $('cd-so').textContent = `${c.hoc}/${c.tong} từ`;
+        const dangHoc = c.cd.findIndex((d) => d[1] < d[2]);
+        $('cd-cd').innerHTML = c.cd
+            .map(([ten, hoc, tong], j) => {
+                const xong = hoc === tong;
+                const day = k === DANG && j === dangHoc && hoc > 0;
+                const cuoi = day ? '<span class="nut chinh nho">Học tiếp</span>' : `<span class="n">${xong ? '' : `${hoc}/${tong}`}<i data-i="${xong ? 'check' : 'chevron-right'}"></i></span>`;
+                return `<li><a class="cd2-hang${day ? ' day' : xong ? ' xong' : ''}" href="chu-de-bai.html"><b>${'ABC'[j]}</b><span class="t" lang="de">${ten}<span class="thanh"><i style="width:${pt(hoc, tong)}"></i></span></span>${cuoi}</a></li>`;
+            })
+            .join('');
+        window.veIcon($('cd-cd'));
+        if (truoc >= 0) {
+            for (const e of [$('cd-ten').parentElement, $('cd-cd')]) {
+                e.classList.remove('cd2-doi');
+                void e.offsetWidth;
+                e.classList.add('cd2-doi');
+            }
+            window.rung('cham');
+        }
+        $('cd-truoc').disabled = k === 0;
+        $('cd-sau').disabled = k === CH.length - 1;
+        if (cuonToi) cuon.children[k].scrollIntoView({ behavior: truoc < 0 ? 'instant' : 'smooth', inline: 'center', block: 'nearest' });
+    }
+
+    // Vuốt dải ảnh: ảnh nào vào giữa thì chương đó được chọn
+    let cho = 0;
+    cuon.addEventListener('scroll', () => {
+        cancelAnimationFrame(cho);
+        cho = requestAnimationFrame(() => {
+            const giua = cuon.scrollLeft + cuon.clientWidth / 2;
+            let gan = 0;
+            [...cuon.children].forEach((e, j) => {
+                if (Math.abs(e.offsetLeft + e.offsetWidth / 2 - giua) < Math.abs(cuon.children[gan].offsetLeft + cuon.children[gan].offsetWidth / 2 - giua)) gan = j;
+            });
+            chon(gan, false);
+        });
+    });
+    cuon.addEventListener('click', (e) => e.target.closest('.cd2-bia') && chon(Number(e.target.closest('.cd2-bia').dataset.k)));
+    cuon.addEventListener('keydown', (e) => (e.key === 'ArrowRight' ? chon(nay + 1) : e.key === 'ArrowLeft' ? chon(nay - 1) : 0));
+    $('cd-truoc').addEventListener('click', () => chon(nay - 1));
+    $('cd-sau').addEventListener('click', () => chon(nay + 1));
+    $('cd-ds').addEventListener('click', (e) => {
+        const n = e.target.closest('button');
+        if (!n) return;
+        window.dongPhieu();
+        chon(Number(n.dataset.k));
+    });
+    const khoi = () => {
+        nay = -1;
+        chon(DANG);
+    };
+    khoi();
+    // Bản thử một trang: màn đang ẩn không cuộn được dải ảnh, nên đặt lại khi màn hiện ra
+    cuon.closest('[data-man]')?.addEventListener('hien-man', khoi);
+})();
+</script>
 </body>
 </html>

@@ -1,24 +1,26 @@
 # Giao diện L, đợt 27: dọn chỗ thừa và làm lại Hôm nay, Lộ trình, Ngữ pháp, Thẻ từ, Chủ đề, Cài đặt
 
-**Trạng thái:** Fable soạn 23/12/2026 theo yêu cầu của người dùng (23/12, 11:36). **Chờ người dùng duyệt bản mẫu**, sau đó Opus làm theo file này. Chưa có dòng code nào của app bị sửa.
+**Trạng thái:** Fable soạn 23/12/2026 theo yêu cầu của người dùng (23/12, 11:36); **sửa lần 2 cùng ngày (12:46)** theo góp ý: màn Chủ đề gọn hơn (mục 7.1 viết lại), bỏ dãy A1 … C2 ở mọi nơi (mục 13), thêm "cảm giác" khi chạm (mục 14, bước 27k). **Chờ người dùng duyệt bản mẫu**, sau đó Opus làm theo file này. Chưa có dòng code nào của app bị sửa.
 
 **Bản mẫu (chuẩn về bố cục, khoảng cách, màu):** `design/mau/dot-27/*.html`, dùng chung `chung.css`, `chung.js`, `icon.js`. Mở thẳng file bằng trình duyệt, hoặc chụp cả bộ ở 390px và 1280px: `node design/mau/dot-27/chup.mjs` (ảnh ra `/tmp/dot-27`, lệnh báo lỗi khi có phần tử tràn ngang). Chữ trong bản mẫu là chữ minh hoạ; chữ thật lấy từ dữ liệu và `i18n`.
 
 | Bản mẫu | Màn thật | Bước |
 | --- | --- | --- |
 | `hom-nay.html` (`?mo=chuoi`: phiếu chuỗi mở) | `/hom-nay`, thanh trên `ShellL` | 27b |
-| `lo-trinh.html` | `/khoa-hoc` | 27c |
+| `lo-trinh.html` (`?mo=phieu-cap-lt`: phiếu chọn chặng) | `/khoa-hoc` | 27c |
 | `chuong.html` | `/khoa-hoc/:chuong` | 27c |
 | `ngu-phap.html` | `/ngu-phap/:slug`, bước Ngữ pháp của trình học, trang cả bài | 27d |
 | `nghe.html` | `/nghe/:id/loi-thoai`, chép chính tả, nghe hiểu, bước Hội thoại | 27e |
 | `the-tu.html` (`?mo=ghi&anh=1`: có ảnh, khung ghi âm mở) | `/tu/:ma` | 27f |
-| `chu-de.html`, `chu-de-bai.html` | `/chu-de`, `/giao-tiep`, `/chu-de/:ma` | 27g |
+| `chu-de.html` (`?mo=phieu-cap`: phiếu trình độ; `?mo=phieu-chuong`: tất cả chương), `chu-de-bai.html` | `/chu-de`, `/giao-tiep`, `/chu-de/:ma` | 27g |
 | `cai-dat.html` (`?xem=muc`: màn một nhóm trên điện thoại) | `/cai-dat`, `/cai-dat/:nhom` | 27h |
+
+**Bản thử chạm trên điện thoại:** `python3 design/mau/dot-27/dong_goi.py <thư mục>` gộp ba màn Hôm nay, Lộ trình, Chủ đề thành một trang nhiều màn (đã gửi người dùng dưới dạng một trang xem được trên điện thoại). Lớp cảm giác nằm ở cuối `chung.css` (từ dòng "Bổ sung 23/12 chiều") và trong `chung.js`: đó là chuẩn về thời lượng, đường cong và khoảng kéo.
 
 ## 0. Luật của đợt
 
 1. **Luật thiết kế mới của người dùng (23/12), áp dụng từ đợt này cho mọi màn:** thiết kế đi vào từng chi tiết, chỉnh chu; người học không bị rối, dễ học, nhưng vẫn bắt mắt. Cụ thể hoá ở `DESIGN.md`, mục "Luật thiết kế từ 23/12". Trước khi giao một màn, tự soát đủ sáu câu hỏi của mục đó.
-2. Nhánh `work/giao-dien-l`. Mỗi bước (27a … 27i) một commit riêng, CI xanh rồi mới sang bước sau, báo người dùng một câu sau mỗi bước. **Đợt này đổi màn hình: đưa lên `main` phải hỏi người dùng** (ngoại lệ 22/12 chỉ cho các đợt thêm đề).
+2. Nhánh `work/giao-dien-l`. Thứ tự: 27a, **27k (lớp cảm giác, nền chung cho các bước sau)**, rồi 27b đến 27i. Mỗi bước một commit riêng, CI xanh rồi mới sang bước sau, báo người dùng một câu sau mỗi bước. **Đợt này đổi màn hình: đưa lên `main` phải hỏi người dùng** (ngoại lệ 22/12 chỉ cho các đợt thêm đề).
 3. Không có migration. Máy chủ chỉ đổi một chỗ: `/toi` thêm hai trường (27b).
 4. File của phiên khác: xem mục 10. Đầu lượt làm đọc lại `docs/phoi-hop.md`.
 5. `vi.ts`, `en.ts`: chỉ thêm khoá ở cuối nhóm; khoá cũ không còn dùng thì để nguyên. Không có chữ tiếng Việt trong code React.
@@ -82,7 +84,7 @@ Lý do rối hiện nay: hai thẻ cùng dáng, hai nút gần nghĩa ("Học ti
 
 ### 3.1 Bản đồ lộ trình (`screens/khoaHoc/KhoaHoc.tsx`)
 
-- Đầu chặng (khối tối): sáu ô trình độ hình vuông bo 10px nối nhau bằng vạch (bỏ hình tròn): chặng đang xem nền `nhan`, chặng cần gói có ổ khoá ở góc; tên chặng `h1`; link "Đổi trình độ"; một thanh đoạn, mỗi đoạn một chương (xong: `nhan`; đang học: `on-box`).
+- Đầu chặng (khối tối): **không còn dãy A1 … C2** (mục 13). Mặc định mở chặng đang học; tên chặng `h1`; một nút "Đổi" (`nut-cap`) mở phiếu "Xem chặng"; một thanh đoạn, mỗi đoạn một chương (xong: `nhan`; đang học: `on-box`). Phiếu: sáu ô trình độ (chặng đang học ghi "Đang học", chặng cần gói có ổ khoá), bấm một ô là **xem** chặng đó (`?cap=`, không lưu); cuối phiếu có "Làm bài xếp trình độ" và, khi đang xem chặng khác chặng của mình, nút "Học từ chặng này" (chính là việc "Đổi trình độ" đang có, lưu vào tài khoản). Đang xem chặng khác: dưới tên chặng có một dòng "Bạn đang học A1" kèm link về chặng của mình.
 - Giai đoạn đang học: mở. Đầu khối: "Giai đoạn {n}", nhãn `A1.1`, thanh đoạn nhỏ. Mỗi chương một dòng cao 72px: ảnh bìa 56px (không có bìa: ô số), số thứ tự, **chỉ tên tiếng Đức**, trạng thái ở cuối dòng: ô tích xanh (xong), nút "Học tiếp" màu `nhan` trên dòng nền `tim-tint` (đang học), mũi tên nhạt (chưa học), ổ khoá (cần gói). Tên cho trình đọc của dòng vẫn đủ: "Chương 3, Im Büro, đang học". Từ 900px: hai cột, xếp theo cột (1 đến 3 bên trái, 4 đến 6 bên phải).
 - Giai đoạn khác: gập, thay dòng chữ nhỏ bằng dãy ảnh bìa 30px của các chương (điện thoại 4 ảnh, máy tính đủ).
 - Mốc giữa hai giai đoạn: một vạch nét đứt có cờ và chữ "Mốc A1.1".
@@ -153,14 +155,20 @@ Lỗi: trong trình học (`/khoa-hoc/K13/S02/hoc?b=3`) bấm "Mở bài ngữ p
 
 ## 7. Bước 27g: Chủ đề
 
-### 7.1 Trang Chủ đề và Giao tiếp (`screens/ChuDeIndex.tsx`, `components/CayChuDe.tsx`)
+### 7.1 Trang Chủ đề và Giao tiếp (`screens/ChuDeIndex.tsx`, `components/CayChuDe.tsx`), bản 2
 
-- Đầu trang: `h1` "Chủ đề" hiện ra (không còn chỉ cho trình đọc) cùng hàng với dãy chọn "Từ vựng | Giao tiếp" dạng ô vuông bo (bỏ viên thuốc).
-- Nhóm: tab gạch chân A1 … C2; sau một vạch ngăn là các nhóm theo chủ đề (tên lấy từ dữ liệu).
-- "Học tiếp": một dải tối gọn (ảnh 72px, tên, thanh tiến độ, "{x}/{n} từ", nút `nhan`).
-- **Lưới ô chương:** điện thoại 2 cột, từ 900px 4 cột. Ô: ảnh 16:9 (nhỏ hơn hiện nay nhiều), số chương ở góc ảnh, **tên nằm dưới ảnh** (không đè chữ lên ảnh), thanh tiến độ và "{x}/{n}". Chương xong: số màu xanh. Không có ảnh bìa: ô sọc chéo màu mơ với số chương lớn (không để ô trơn).
-- **Bấm một ô thì các chủ đề con mở ngay dưới hàng của ô đó** (ô mở viền `ink`), không sang trang khác: lưới `grid-auto-flow: dense`, khung mở `grid-column: 1 / -1`. Mỗi chủ đề con một dòng: ô chữ A, B, C, tên, thanh tiến độ, "{x}/{n}", mũi tên; chủ đề đang học nền `sheet`, ô chữ màu `nhan`. Chân khung: "{n} chủ đề · {m} từ" và nút tải chương về máy (chỉ icon). Mỗi lúc mở một ô; mặc định mở ô đang học. `aria-expanded`, `aria-controls`; mở xong cuộn khung vào tầm nhìn.
-- Link cũ `?nhom=…&muc=…` vẫn chạy: mở đúng tab và đúng ô. Màn riêng của một chương (`ManMuc`: banner lớn và ba dòng trơ trọi) không còn.
+Người dùng (23/12, 12:46): màn chính phải gọn hơn, không có dãy A1 … C2. Ý của bản 2: **mỗi lúc chỉ hiện một chương**, mặc định là chương đang học của trình độ đang học; mọi thứ khác cách một cử chỉ.
+
+- Hàng đầu (một hàng duy nhất): dãy chọn "Từ vựng | Giao tiếp" (ô vuông bo, chỉ hiện khi cả hai có thẻ) và nút trình độ `nut-cap` ghi "A1" kèm mũi tên xuống. `h1` "Chủ đề" chỉ cho trình đọc màn hình.
+- Nút trình độ mở phiếu "Trình độ" (mục 13): sáu ô A1 … C2 và, dưới tiêu đề nhỏ "Theo chủ đề", các nhóm theo chủ đề lấy từ dữ liệu. Chọn xong phiếu đóng, nút ghi tên vừa chọn.
+- **Điện thoại:** một dải ảnh bìa vuốt ngang có khớp (`scroll-snap-type: x mandatory`, mỗi ảnh rộng 76% màn, tỉ lệ 16:9, bo 16px; ảnh hai bên ló ra, mờ 55% và nhỏ 94%). Ảnh nào vào giữa thì chương đó được chọn. Góc ảnh có ô số chương (chương xong: ô xanh). Chương chưa có bìa: ô sọc chéo màu mơ với số lớn. Dưới dải: một thanh đoạn, mỗi đoạn một chương (đoạn đang chọn dài gấp 2,6 lần, màu `ink`; chương xong màu `nhan`).
+- Dưới thanh đoạn là nội dung của chương đang chọn: tên chương `h2` và "{x}/{n} từ"; các chủ đề con, mỗi chủ đề một dòng (`cd2-hang`: ô chữ A, B, C; tên; thanh tiến độ; "{x}/{n}" và mũi tên, hoặc dấu tích khi xong). Chủ đề đang học: viền `ink`, ô chữ màu `nhan`, **nút "Học tiếp" màu `nhan`** (nút chính duy nhất của màn; dải "Học tiếp" riêng không còn). Đổi chương thì tên và các dòng đổi bằng chuyển động ngắn (mờ dần và nhích lên 10px, lệch nhau 40ms) kèm rung nhẹ.
+- Hàng cuối: nút "Tất cả chương" (mở phiếu danh sách chương: ảnh 44px, số, tên, thanh tiến độ; bấm một dòng thì đóng phiếu và dải ảnh cuộn tới chương đó), hai nút mũi tên chương trước, chương sau (cho người không vuốt được; phím mũi tên trái phải khi dải đang có tiêu điểm), nút tải chương về máy.
+- Cả màn lọt một màn hình điện thoại (bản mẫu: 844px kể cả hai thanh).
+- **Từ 900px:** hai cột. Trái: danh sách chương (chính là nội dung của phiếu "Tất cả chương", đứng yên, chương đang chọn nền `tim-tint`). Phải: ảnh bìa lớn 16:9 của chương đang chọn, thanh đoạn, tên, các chủ đề con. Không có dải vuốt.
+- Trạng thái: khoá theo gói (chủ đề con có ổ khoá, bấm tới `/goi`), nhóm chỉ có một tầng (không có chủ đề con thì dòng duy nhất là chính chương đó), nhóm rỗng, đang tải (khung xương đúng hình), mất mạng (chương đã tải vẫn mở được).
+- Link cũ `?nhom=…&muc=…` vẫn chạy: `nhom` chọn trình độ hoặc nhóm, `muc` chọn chương. Màn riêng của một chương (`ManMuc`: banner lớn và ba dòng trơ trọi) không còn.
+- Test: mặc định chọn đúng chương đang học; vuốt (đổi `scrollLeft`) đổi chương; nút trước, sau và phím mũi tên; chọn trong phiếu; link cũ; nhóm không có ảnh bìa.
 
 ### 7.2 Trang một chủ đề (`screens/ChuDe.tsx`, `TopicPage`)
 
@@ -217,9 +225,38 @@ Fable đã xem ảnh CI của các màn dưới đây ngày 23/12. Mỗi việc 
 | 6 | Bài đọc, Nghe (danh sách) | Banner ảnh có tên trang đè lên ảnh; ô lọc viên thuốc. | Tên trang xuống dưới ảnh hoặc ảnh nhỏ bên cạnh như trang Chủ đề mới; ô lọc vuông bo. |
 | 7 | Danh sách bài ngữ pháp | 220 link liền nhau. | Gom theo chương, mở ra tại chỗ như lưới Chủ đề (7.1); giữ ô tìm. |
 | 8 | Tên việc trong cả app | "Học tiếp", "Bắt đầu học", "Vào bài học" dùng lẫn cho lộ trình và thẻ. | Lộ trình luôn là "Học bài" ("Vào bài học", "Học tiếp bài {n}"); thẻ luôn là "Ôn thẻ" ("Ôn {n} thẻ", "Học {n} từ mới"). Soát `vi.ts`, `en.ts`. |
+| 9 | Ngữ pháp, Bài đọc, Nghe, Viết, Nói (danh sách) | Dãy tab A1 … C2 (có nơi kèm "Mọi cấp") luôn hiện. | Theo mục 13: mặc định trình độ đang học, một nút `nut-cap` mở phiếu trình độ (phiếu có thêm "Mọi cấp" ở nơi đang có). |
 
 **Chờ người dùng trả lời (chưa làm):** màn Kỹ năng trong app cũng có chữ nhỏ dưới tên kỹ năng ("Nghe", "Đọc" dưới "Hören", "Lesen", câu mô tả dưới tiêu đề và trong ô Prüfung). Yêu cầu "bỏ chú thích ở dưới từng kỹ năng" đã được hiểu là lưới kỹ năng của trang chủ (27a việc 2); có bỏ cả ở màn này không thì hỏi.
 
 ## 12. Không làm ở đợt này
 
 Không đổi API ngoài `/toi`; không đổi cách chấm, lịch ôn, dữ liệu; không tạo file giọng đọc; không thêm ảnh bìa A2 đến C2 (đợt 13); không đụng trang quản trị, trang Gói, đề thi thử.
+
+
+## 13. Trình độ: mặc định theo lộ trình, đổi bằng một menu ẩn (người dùng 23/12, 12:46)
+
+- Không màn nào còn dãy tab hay dãy ô A1 … C2 hiện sẵn. Mặc định là **trình độ đang học**: cấp của chương mà lộ trình đang đề nghị học tiếp (`course.next`); chưa có thì `toi.level`; khách xem thử thì cấp thấp nhất có nội dung.
+- Muốn xem cấp khác: bấm nút trình độ (`nut-cap`: tên cấp và mũi tên xuống) để mở phiếu trình độ. Thành phần dùng chung `components/PhieuTrinhDo.tsx`: lưới ba cột, mỗi ô cao 76px có tên cấp và một dòng nhỏ ("Đang học", số chương hoặc số từ, "Premium" kèm ổ khoá); ô đang chọn viền `ink`, nền `tim-tint`. Điện thoại là phiếu trượt từ dưới lên, từ 900px là hộp nhỏ.
+- Lựa chọn chỉ có hiệu lực cho lần xem đó (nằm trên địa chỉ: `?cap=`, `?nhom=`), **không lưu**: lần sau vào lại vẫn về trình độ đang học. Việc đổi hẳn trình độ của mình chỉ có ở Lộ trình ("Học từ chặng này") và trong Cài đặt, mục Việc học.
+- Áp dụng: Lộ trình (27c), Chủ đề (27g), các danh sách ở 27i việc 9. Danh sách đề thi thử xếp theo kỳ thi, không đổi.
+
+## 14. Bước 27k: "cảm giác" khi chạm, nhất là trên điện thoại (người dùng 23/12, 12:46)
+
+Làm ngay sau 27a vì các bước sau dùng lại. Chuẩn về số liệu là bản thử (`chung.css` phần cuối, `chung.js`).
+
+| # | Việc | Chi tiết |
+| --- | --- | --- |
+| 1 | Chạm là thấy | Mọi thứ bấm được có trạng thái nhấn hiện trong 60ms: nút, ô, nhãn thu còn 0,95; dòng danh sách và thẻ lớn thu còn 0,98 và nền đậm lên `sunken`. Nhả ra thì nảy nhẹ 320ms, đường cong `cubic-bezier(.34, 1.56, .64, 1)` (thêm biến `--ease-lo-xo`). Hai lớp dùng chung trong CSS của giao diện L (`lb-nhan`, `lb-nhan-lon`), gắn vào nút, `NutLink`, dòng danh sách, ô chọn. `-webkit-tap-highlight-color: transparent`, `touch-action: manipulation`. Hiệu ứng rê chuột chỉ trong `@media (hover: hover)` để không dính lại sau khi chạm. |
+| 2 | Rung nhẹ | `lib/rung.ts`: `rung('cham' \| 'chon' \| 'mo' \| 'dung' \| 'sai' \| 'xong')` gọi `navigator.vibrate` với 8ms; 12ms; 6-30-10; 10-40-12; 30; 12-60-12-60-24. Chỉ gọi sau khi người dùng đã chạm vào trang, bọc `try`. Dùng ở: đổi ô chọn, tab, mốc tốc độ, công tắc (`chon`); mở phiếu (`mo`); lật thẻ, vuốt sang chương hoặc từ khác, đổi mục ở thanh dưới (`cham`); chấm đúng, chấm sai ở phiên học và bài tập; đánh dấu sao (`dung`); xong phiên, xong bài (`xong`). Không rung ở link thường và khi cuộn. **Chỉ Android có**: Safari trên iPhone không có API rung (mẹo dùng ô công tắc đã bị chặn từ iOS 26.5), nên iPhone chỉ có phản hồi bằng hình; không cài thư viện vá. Cài đặt, nhóm Hiển thị: công tắc "Rung khi chạm", mặc định bật, chỉ hiện khi máy có `navigator.vibrate`. |
+| 3 | Phiếu trượt từ dưới lên | `components/Phieu.tsx` cho mọi menu ẩn trên điện thoại: trình độ, tất cả chương, chế độ học (`ChonCheDo`), từ trong ảnh (`PhieuTu`), menu ba chấm của thẻ từ, phiếu chuỗi. Bo 22px hai góc trên, có vạch nắm; trượt lên 450ms; **kéo đầu phiếu xuống quá 110px hoặc vuốt nhanh thì đóng**, kéo ít thì bật lại; nền mờ theo tay. Bấm nền, nút Đóng, Esc đều đóng; tiêu điểm vào phiếu khi mở và trả về nút khi đóng; `role="dialog"`, `aria-modal`, giữ tiêu điểm trong phiếu, nội dung dài cuộn trong phiếu (`overscroll-behavior: contain`). Từ 900px: hộp 420px giữa màn, không kéo. Dựng trên hộp thoại đang có của `PhieuTu`, không viết hai bộ. |
+| 4 | Thanh dưới | Một viên nền `tim-tint` duy nhất trượt tới mục đang mở (lò xo 500ms) thay cho nền riêng của từng mục; icon của mục đang nhấn thu còn 0,88. |
+| 5 | Chuyển màn có hướng | Đổi mục ở thanh dưới: màn mới vào từ phía của mục đó (lệch 26px, mờ dần, 340ms). Vào sâu (danh sách sang chi tiết) vào từ phải, quay lại vào từ trái. Dùng `viewTransition` của React Router nếu bản đang dùng có và trình duyệt hỗ trợ; không thì một lớp CSS khi `pathname` đổi. Thanh trên và thanh dưới đứng yên. |
+| 6 | Vuốt ngang có khớp | Dải chương ở Chủ đề (7.1). Thẻ từ: vuốt trái, phải để sang từ sau, từ trước, thẻ đi theo ngón tay; hai nút mũi tên vẫn còn. Dùng cuộn có khớp của trình duyệt, không tự tính quán tính. |
+| 7 | Số và thanh "sống" | Thanh tiến độ đổi độ dài trong 400ms; ngôi sao nảy khi bật (450ms); lửa chuỗi nảy khi số tăng; nội dung đổi tại chỗ (đổi chương, đổi tab) mờ dần và nhích lên 10px. |
+| 8 | Nút chính trong tầm ngón cái | Điện thoại, màn có một việc chính và dài hơn một màn (trang một chủ đề, trang chương, bài ngữ pháp): khi nút chính trôi khỏi màn thì một bản của nó dính ở đáy, ngay trên thanh dưới (`IntersectionObserver`), trượt lên 300ms. |
+| 9 | Đang tải | Khung xương đúng hình nội dung thay chữ "Đang tải…" ở Hôm nay, Lộ trình, Chủ đề, trang một chủ đề. |
+
+- Bật Giảm chuyển động thì mọi chuyển động ở trên tắt hẳn (đổi trạng thái tức thì), rung theo công tắc riêng.
+- Không thêm âm thanh. Không thêm gói npm.
+- Test: `rung` (máy không có API, chưa có thao tác, đã tắt trong Cài đặt, mẫu rung đúng theo tên); `Phieu` (mở, đóng bằng nền, Esc, nút; kéo 60px thì bật lại, kéo 150px thì đóng; trả tiêu điểm; không kéo được từ 900px); thanh dưới (chỉ số của viên nền theo đường dẫn); Giảm chuyển động.

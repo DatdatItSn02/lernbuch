@@ -13,7 +13,7 @@
         <div class="hn-anh-khung" style="--r:1.5;--fx:.5;--fy:.55">
             <div class="hn-anh-lop">
                 <img src="../../../public/anh/bia/k04-1200.jpg" alt="Đĩa bánh quế cuộn trên bàn gỗ">
-                <button class="tu-anh chinh" lang="de" style="--x:.5;--y:.42">die Zimtschnecke <span lang="vi">bánh quế cuộn</span></button>
+                <button class="tu-anh chinh" lang="de" style="--x:.5;--y:.42" data-phieu="#phieu-tu" aria-haspopup="dialog">die Zimtschnecke <span lang="vi">bánh quế cuộn</span></button>
                 <button class="tu-anh" lang="de" style="--x:.19;--y:.6">der Teller <span lang="vi">cái đĩa</span></button>
                 <button class="tu-anh" lang="de" style="--x:.85;--y:.72">der Tisch <span lang="vi">cái bàn</span></button>
             </div>
@@ -51,7 +51,7 @@
                 <div class="muc-tieu"><span class="thanh" role="img" aria-label="Mục tiêu ngày: 12 trên 30 thẻ"><i style="width:40%"></i></span><span class="so">12/30 mục tiêu ngày</span></div>
                 <div class="viec-nut">
                     <a class="nut muc" href="#" style="flex:1">Ôn 30 thẻ</a>
-                    <button class="nut-o vien" aria-label="Chế độ học: thẻ lật. Bấm để đổi"><i data-i="sliders-horizontal"></i></button>
+                    <button class="nut-o vien" data-phieu="#phieu-che-do" aria-haspopup="dialog" aria-expanded="false" aria-label="Chế độ học: thẻ lật. Bấm để đổi"><i data-i="sliders-horizontal"></i></button>
                 </div>
             </article>
         </div>
@@ -73,6 +73,20 @@
                 </div>
             </div>
         </section>
+    </div>
+    <!-- Phiếu trượt từ dưới lên (máy tính: hộp giữa màn): từ trong ảnh, chế độ học -->
+    <div class="phieu" id="phieu-tu" role="dialog" aria-modal="true" aria-labelledby="pt-ten">
+        <header class="phieu-dau"><h2 id="pt-ten">Từ trong ảnh</h2><button class="nut-o" data-dong aria-label="Đóng"><i data-i="x"></i></button></header>
+        <div class="phieu-than"><div class="phieu-tu"><b lang="de"><span class="die">die</span> Zimtschnecke</b><button class="nut-o vien" aria-label="Nghe"><i data-i="volume-2"></i></button><button class="nut-o vien" data-sao aria-pressed="false" aria-label="Đánh dấu sao"><i data-i="star"></i></button><p>bánh quế cuộn</p></div></div>
+    </div>
+    <div class="phieu" id="phieu-che-do" role="dialog" aria-modal="true" aria-labelledby="pcd-ten">
+        <header class="phieu-dau"><h2 id="pcd-ten">Chế độ học</h2><button class="nut-o" data-dong aria-label="Đóng"><i data-i="x"></i></button></header>
+        <div class="phieu-than">
+            <button class="hang-chon" role="radio" aria-checked="true" data-ten="Thẻ lật">Thẻ lật<i data-i="check"></i></button>
+            <button class="hang-chon" role="radio" aria-checked="false" data-ten="Trắc nghiệm">Trắc nghiệm<i data-i="check"></i></button>
+            <button class="hang-chon" role="radio" aria-checked="false" data-ten="Gõ từ">Gõ từ<i data-i="check"></i></button>
+            <button class="hang-chon" role="radio" aria-checked="false" data-ten="Nghe và chọn">Nghe và chọn<i data-i="check"></i></button>
+        </div>
     </div>
 </main>
 <script src="icon.js"></script>
