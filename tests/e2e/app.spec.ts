@@ -25,6 +25,12 @@ const SCREENS = [
     ['Tra từ, lịch sử', '/app/tra-tu', 'tra-tu-lich-su'],
     ['Sổ tay', '/app/so-tay', 'so-tay'],
     ['Cài đặt', '/app/cai-dat', 'cai-dat'],
+    ['Cài đặt, Hiển thị', '/app/cai-dat/hien-thi', 'cai-dat-hien-thi'],
+    ['Cài đặt, Việc học', '/app/cai-dat/viec-hoc', 'cai-dat-viec-hoc'],
+    ['Cài đặt, Nhắc học', '/app/cai-dat/nhac-hoc', 'cai-dat-nhac-hoc'],
+    ['Cài đặt, Gói và tài khoản', '/app/cai-dat/tai-khoan', 'cai-dat-tai-khoan'],
+    ['Cài đặt, App và dữ liệu', '/app/cai-dat/app', 'cai-dat-app'],
+    ['Cài đặt, Trợ giúp', '/app/cai-dat/tro-giup', 'cai-dat-tro-giup'],
     ['Ngữ pháp', '/app/ngu-phap', 'ngu-phap'],
     ['Bài ngữ pháp', '/app/ngu-phap/g-A1-22', 'bai-ngu-phap'],
     ['Bài tập', '/app/bai-tap', 'bai-tap'],
@@ -120,8 +126,26 @@ test('font của app học đã nạp: Wix Madefor Display cho tiêu đề, Wix 
     expect(fonts.body).toMatch(/^"?Wix Madefor Text/);
 });
 
+test('giao diện Theo máy (đợt 27h): theo bản sáng tối của máy ngay từ khung hình đầu, đổi khi máy đổi', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.addInitScript(() => {
+        window.localStorage.setItem('lernbuch.caidat.v1', JSON.stringify({ theme: 'auto' }));
+        window.localStorage.setItem('lernbuch.caidat.cho', JSON.stringify({ theme: 'auto' }));
+    });
+    // Chặn code của app: chỉ còn đoạn script trong trang đặt bản sáng tối trước khi vẽ
+    await page.route('**/build/assets/*.js', (r) => r.abort());
+    await page.goto('/app/cai-dat/hien-thi');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await page.unroute('**/build/assets/*.js');
+    await page.reload();
+    await expect(page.getByRole('radio', { name: 'Theo máy' })).toBeChecked();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await page.emulateMedia({ colorScheme: 'light' });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+});
+
 test('giao diện tối lưu lại sau khi tải lại trang', async ({ page }) => {
-    await page.goto('/app/cai-dat');
+    await page.goto('/app/cai-dat/hien-thi');
     await page.getByText('Tối', { exact: true }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     await page.reload();

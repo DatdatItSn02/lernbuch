@@ -78,7 +78,7 @@ describe('Thẻ từ (API)', () => {
         s.settings.langs = { vi: false, en: false, zh: false };
         await mo(1, {}, s);
         const nhac = within(screen.getByRole('tabpanel')).getByText(/Bạn đang tắt cả ba thứ tiếng của nghĩa/);
-        expect(within(nhac).getByRole('link', { name: 'Cài đặt' }).getAttribute('href')).toBe('/cai-dat');
+        expect(within(nhac).getByRole('link', { name: 'Cài đặt' }).getAttribute('href')).toBe('/cai-dat/viec-hoc');
         expect(screen.queryByText('bánh mì nhỏ (ổ tròn)')).toBeNull();
     });
 

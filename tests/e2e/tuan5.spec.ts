@@ -34,14 +34,15 @@ test('trợ năng, lịch học, tạm ngưng, sổ tay câu sai', async ({ page
     const html = page.locator('html');
 
     // (a) Tương phản cao, giảm chuyển động: thuộc tính trên html, tải lại vẫn còn
-    await page.goto('/app/cai-dat');
-    await page.getByRole('checkbox', { name: /Tương phản cao/ }).check();
-    await page.getByRole('checkbox', { name: /Giảm chuyển động/ }).check();
+    await page.goto('/app/cai-dat/hien-thi');
+    await page.getByRole('switch', { name: 'Tương phản cao' }).check();
+    await page.getByRole('switch', { name: 'Giảm chuyển động' }).check();
     await expect(html).toHaveAttribute('data-contrast', 'high');
     await expect(html).toHaveAttribute('data-motion', 'reduce');
     await expect(page.getByText('Đã lưu.')).toBeVisible();
 
     // (d) Lịch học: giới hạn 50, bỏ Chủ nhật
+    await page.goto('/app/cai-dat/viec-hoc');
     const lich = page.getByRole('region', { name: 'Lịch học' });
     await lich.getByRole('checkbox').nth(6).uncheck();
     await lich.getByRole('group', { name: 'Số thẻ ôn tối đa mỗi ngày' }).getByText('50', { exact: true }).click();

@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { giaApi, toiMau } from '../../test/fakeApi';
 import { renderAppCoTaiKhoan } from '../../test/render';
@@ -68,10 +68,12 @@ describe('đổi cài đặt giữa app và API', () => {
 describe('TaiKhoanProvider', () => {
     it('mở app: áp cài đặt của tài khoản (máy khác đã đổi sang giao diện tối)', async () => {
         giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau({ settings: { ...toiMau().settings, theme: 'dark', new_per_session: 30 } }) } }) });
-        renderAppCoTaiKhoan('/cai-dat');
+        renderAppCoTaiKhoan('/cai-dat/hien-thi');
         expect(await screen.findByText(/lưu theo tài khoản/)).toBeTruthy();
         expect(document.documentElement.dataset.theme).toBe('dark');
-        expect((within(screen.getByRole('group', { name: 'Từ mới mỗi lượt học' })).getByRole('radio', { name: '30' }) as HTMLInputElement).checked).toBe(true);
+        cleanup();
+        renderAppCoTaiKhoan('/cai-dat/viec-hoc');
+        await waitFor(() => expect((within(screen.getByRole('group', { name: 'Từ mới mỗi lượt học' })).getByRole('radio', { name: '30' }) as HTMLInputElement).checked).toBe(true));
     });
 
     it('đổi cài đặt: chờ ngừng bấm rồi gửi một lần phần đã đổi, báo đã lưu', async () => {
@@ -79,7 +81,7 @@ describe('TaiKhoanProvider', () => {
             'GET /api/v1/toi': () => ({ json: { data: toiMau() } }),
             'PUT /api/v1/toi/cai-dat': (b) => ({ json: { data: { ...toiMau().settings, ...(b as object) } } }),
         });
-        renderAppCoTaiKhoan('/cai-dat');
+        renderAppCoTaiKhoan('/cai-dat/hien-thi');
         await screen.findByText(/lưu theo tài khoản/);
         vi.useFakeTimers();
         fireEvent.click(screen.getByRole('radio', { name: 'Tối' }));
@@ -98,7 +100,7 @@ describe('TaiKhoanProvider', () => {
             'GET /api/v1/toi': () => ({ json: { data: toiMau() } }),
             'PUT /api/v1/toi/cai-dat': () => ({ status: 500, json: { message: 'Server Error' } }),
         });
-        renderAppCoTaiKhoan('/cai-dat');
+        renderAppCoTaiKhoan('/cai-dat/hien-thi');
         await screen.findByText(/lưu theo tài khoản/);
         fireEvent.click(screen.getByRole('radio', { name: 'Tối' }));
         expect(await screen.findByText(/Chưa lưu được lên tài khoản/, {}, { timeout: 2000 })).toBeTruthy();
@@ -120,7 +122,7 @@ describe('TaiKhoanProvider', () => {
                 return new Response(JSON.stringify({ data: toiMau() }), { status: 200, headers: { 'Content-Type': 'application/json' } });
             }),
         );
-        renderAppCoTaiKhoan('/cai-dat');
+        renderAppCoTaiKhoan('/cai-dat/hien-thi');
         fireEvent.click(screen.getByRole('radio', { name: 'Tối' }));
         expect(document.documentElement.dataset.theme).toBe('dark');
 
@@ -136,7 +138,7 @@ describe('TaiKhoanProvider', () => {
             'GET /api/v1/toi': () => ({ json: { data: toiMau() } }),
             'PUT /api/v1/toi/cai-dat': (b) => ({ json: { data: { ...toiMau().settings, ...(b as object) } } }),
         });
-        renderAppCoTaiKhoan('/cai-dat');
+        renderAppCoTaiKhoan('/cai-dat/hien-thi');
         await screen.findByText(/lưu theo tài khoản/);
         expect(document.documentElement.dataset.theme).toBe('dark');
         await vi.waitFor(() => expect(goi.filter((g) => g.method === 'PUT').map((g) => g.body)).toEqual([{ theme: 'dark' }]), { timeout: 2000 });
@@ -145,7 +147,7 @@ describe('TaiKhoanProvider', () => {
 
     it('rời trang ngay sau khi đổi: gửi luôn bằng keepalive, không chờ', async () => {
         const goi = giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau() } }) });
-        renderAppCoTaiKhoan('/cai-dat');
+        renderAppCoTaiKhoan('/cai-dat/hien-thi');
         await screen.findByText(/lưu theo tài khoản/);
         fireEvent.click(screen.getByRole('radio', { name: 'Tối' }));
         expect(JSON.parse(window.localStorage.getItem(CHO_KEY) ?? 'null')).toEqual({ theme: 'dark' });
@@ -159,7 +161,7 @@ describe('TaiKhoanProvider', () => {
     it('không tải được tài khoản (mất mạng): app vẫn chạy, cài đặt lưu trên trình duyệt', async () => {
         const fetchGia = vi.fn().mockRejectedValue(new TypeError('Failed to fetch'));
         vi.stubGlobal('fetch', fetchGia);
-        renderAppCoTaiKhoan('/cai-dat');
+        renderAppCoTaiKhoan('/cai-dat/hien-thi');
         await vi.waitFor(() => expect(fetchGia).toHaveBeenCalled());
         await act(async () => {});
         expect(screen.getByText('Cài đặt lưu trên trình duyệt này.')).toBeTruthy();

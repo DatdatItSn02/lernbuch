@@ -96,7 +96,7 @@ test('học một phiên lúc có mạng: chủ đề tự tải; mất mạng v
     await expect(page.getByText(/^1\/\d+$/)).toBeVisible();
     await matMang(context, false);
 
-    await page.goto('/app/cai-dat');
+    await page.goto('/app/cai-dat/app');
     const phan = page.getByRole('region', { name: 'Học khi mất mạng' });
     await expect(phan.getByText(/^Trên máy này: 1 chủ đề/)).toBeVisible();
     await phan.getByText('Xem danh sách').click();

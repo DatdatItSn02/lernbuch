@@ -587,3 +587,28 @@ html[data-dang-go] [data-an-khi-go] {
 [data-motion="reduce"] :is(.lb-nay, .lb-doi, .lb-bung, .lb-vao-phai, .lb-vao-trai, .lb-vao-mo, .lb-phieu, .lb-phieu-nen, .lb-nut-dinh) {
     animation: none;
 }
+
+/* Đợt 27h: hình xem trước bản sáng, bản tối ở Cài đặt. Màu ghi thẳng (chép từ design/tokens.css) vì ô nào cũng phải hiện đúng bản
+   của nó dù đang dùng bản nào. Theo máy: nửa sáng, nửa tối. */
+.lb-xem-nen {
+    --xem-giay: oklch(97.5% 0.008 75);
+    --xem-chu: oklch(22% 0.022 268);
+    --xem-toi: oklch(16.5% 0.016 268);
+    position: relative;
+    display: grid;
+    align-content: center;
+    gap: 5px;
+    width: 100%;
+    height: 3.625rem;
+    padding: 0 8px;
+    overflow: hidden;
+    border-radius: 9px;
+    border: 1px solid var(--color-line);
+    background: var(--xem-giay);
+}
+.lb-xem-nen > i { display: block; width: 55%; height: 9px; border-radius: 3px; background: var(--xem-chu); }
+.lb-xem-nen > b { display: block; height: 26px; border-radius: 5px; background: oklch(80% 0.12 62); }
+.lb-xem-nen[data-xem="dark"] { background: var(--xem-toi); }
+.lb-xem-nen[data-xem="dark"] > i { background: var(--xem-giay); }
+.lb-xem-nen[data-xem="auto"] { background: linear-gradient(112deg, var(--xem-giay) 0 55%, var(--xem-toi) 55%); }
+.lb-xem-nen[data-xem="auto"] > i { background: oklch(60% 0.02 265); }

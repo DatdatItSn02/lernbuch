@@ -493,7 +493,7 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Cần gì | Ở đâu | Ghi chú |
 | --- | --- | --- |
 | Đầu trang Thẻ từ, cây Chủ đề ở L | `screens/TheTu.tsx` (các khối của `<header>` là biến, L xếp lại thứ tự, `data-dau-the-l`), `components/CayChuDe.tsx` (nút tải cả mục sau danh sách) | Test `TheTuL.test.tsx`, `CayChuDeL.test.tsx` |
-| Mục lục trang dài | `components/MucLucTrang.tsx`: gom `h2[id]` dưới một `ref`, theo dõi DOM; Cài đặt dùng ở L | Test `MucLucTrang.test.tsx` |
+| Mục lục trang dài | Đã xoá ở đợt 27h: Cài đặt chia sáu nhóm ở `screens/caiDat/*`, các khối nhắc tới ở trên dưới tên `CaiDat.tsx` nay nằm trong đó | Test `screens/caiDat/CaiDat.test.tsx` |
 
 **Có thêm từ đợt 5b của giao diện L** (`docs/viec-giao-dien-l-dot-5b.md`)
 

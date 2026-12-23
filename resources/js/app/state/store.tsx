@@ -1,7 +1,9 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useReducer, useSyncExternalStore, type ReactNode } from 'react';
 import { ngonNgu } from '../i18n';
+import { MAY_TOI, useKhopMan } from '../lib/khopMan';
 
-export type Theme = 'light' | 'dark';
+/** auto (đợt 27h): theo cài đặt sáng tối của máy. */
+export type Theme = 'light' | 'dark' | 'auto';
 export type FontSize = 'sm' | 'md' | 'lg';
 export type Season = 'auto' | 'spring' | 'summer' | 'autumn' | 'winter';
 export type Lang = 'vi' | 'en' | 'zh';
@@ -46,7 +48,7 @@ export const defaultSettings: Settings = {
     dailyGoal: 20,
 };
 
-const THEMES: readonly Theme[] = ['light', 'dark'];
+const THEMES: readonly Theme[] = ['light', 'dark', 'auto'];
 const FONT_SIZES: readonly FontSize[] = ['sm', 'md', 'lg'];
 const SEASONS: readonly Season[] = ['auto', 'spring', 'summer', 'autumn', 'winter'];
 export const NEW_COUNTS: readonly NewCount[] = [10, 20, 30, 50, 100, 'all'];
@@ -187,11 +189,12 @@ const StoreContext = createContext<Store | null>(null);
 export function StoreProvider({ children, initial }: { children: ReactNode; initial?: State }) {
     const [state, dispatch] = useReducer(reducer, initial, (init) => init ?? initialState(loadSettings()));
     const season = state.settings.season === 'auto' ? seasonOf(new Date()) : state.settings.season;
+    const mayToi = useKhopMan(MAY_TOI);
 
     // Áp giao diện ngay lúc vẽ (không chờ sau khi vẽ), để không chớp một khung hình giao diện cũ
     useLayoutEffect(() => {
         const html = document.documentElement;
-        html.dataset.theme = state.settings.theme;
+        html.dataset.theme = state.settings.theme === 'auto' ? (mayToi ? 'dark' : 'light') : state.settings.theme;
         html.dataset.fontSize = state.settings.fontSize;
         html.dataset.season = season;
         // Tắt thì bỏ hẳn thuộc tính (CSS chỉ đọc khi có): tương phản cao, giảm chuyển động (G3 tuần 5)
@@ -199,7 +202,7 @@ export function StoreProvider({ children, initial }: { children: ReactNode; init
         else delete html.dataset.contrast;
         if (state.settings.reducedMotion) html.dataset.motion = 'reduce';
         else delete html.dataset.motion;
-    }, [state.settings, season]);
+    }, [state.settings, season, mayToi]);
 
     useEffect(() => {
         saveSettings(state.settings);

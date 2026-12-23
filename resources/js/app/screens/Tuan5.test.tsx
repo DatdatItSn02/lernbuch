@@ -51,7 +51,7 @@ describe('Trợ năng và lịch học (Cài đặt)', () => {
 
     it('Cài đặt: hai ô trợ năng; lịch học chọn ngày (không bỏ được ngày cuối) và giới hạn ôn, gửi lên tài khoản', async () => {
         const goi = giaApi(toi({ settings: { ...toiMau().settings, study_days: [1], review_limit: 0 } }));
-        renderAppCoTaiKhoan('/cai-dat');
+        const { unmount } = renderAppCoTaiKhoan('/cai-dat/viec-hoc');
         const lich = await screen.findByRole('region', { name: 'Lịch học' });
         const ngay = within(lich).getAllByRole('checkbox');
         expect(ngay).toHaveLength(7);
@@ -59,17 +59,24 @@ describe('Trợ năng và lịch học (Cài đặt)', () => {
         await waitFor(() => expect((ngay[0] as HTMLInputElement).disabled).toBe(true));
         fireEvent.click(ngay[5]);
         fireEvent.click(within(within(lich).getByRole('group', { name: 'Số thẻ ôn tối đa mỗi ngày' })).getByRole('radio', { name: '100' }));
-        fireEvent.click(screen.getByRole('checkbox', { name: /Tương phản cao/ }));
-        await waitFor(() =>
-            expect(goi.filter((g) => g.method === 'PUT').map((g) => g.body)).toContainEqual({ study_days: [1, 6], review_limit: 100, high_contrast: true }),
-        );
+        await waitFor(() => expect(goi.filter((g) => g.method === 'PUT').map((g) => g.body)).toContainEqual({ study_days: [1, 6], review_limit: 100 }));
+        // Đợt 27h: trợ năng ở nhóm Hiển thị, là công tắc
+        unmount();
+        renderAppCoTaiKhoan('/cai-dat/hien-thi');
+        await screen.findByText(/lưu theo tài khoản/);
+        fireEvent.click(screen.getByRole('switch', { name: 'Tương phản cao' }));
+        await waitFor(() => expect(goi.filter((g) => g.method === 'PUT').at(-1)?.body).toMatchObject({ high_contrast: true }));
         expect(document.documentElement.dataset.contrast).toBe('high');
     });
 
     it('khách xem thử: có trợ năng, không có lịch học', async () => {
         giaApi(toi({ guest: true }));
-        renderAppCoTaiKhoan('/cai-dat');
-        expect(await screen.findByRole('checkbox', { name: /Giảm chuyển động/ })).toBeTruthy();
+        const { unmount } = renderAppCoTaiKhoan('/cai-dat/hien-thi');
+        expect(await screen.findByRole('switch', { name: 'Giảm chuyển động' })).toBeTruthy();
+        unmount();
+        renderAppCoTaiKhoan('/cai-dat/viec-hoc');
+        await screen.findByRole('group', { name: 'Từ mới mỗi lượt học' });
+        await screen.findByRole('region', { name: 'Mục tiêu học' });
         expect(screen.queryByRole('region', { name: 'Lịch học' })).toBeNull();
     });
 });

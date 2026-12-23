@@ -49,7 +49,7 @@ function giaTai(status: number, dau: Record<string, string> = {}) {
 }
 
 async function moPhanDuLieu() {
-    renderAppCoTaiKhoan('/cai-dat');
+    renderAppCoTaiKhoan('/cai-dat/app');
     return screen.findByRole('region', { name: 'Dữ liệu của bạn' });
 }
 
@@ -80,9 +80,9 @@ describe('Cài đặt: tải dữ liệu của tôi', () => {
 
     it('khách xem thử không có phần dữ liệu', async () => {
         giaApi(tuyenToi({ guest: true }));
-        renderAppCoTaiKhoan('/cai-dat');
-        await screen.findByRole('heading', { level: 1, name: 'Cài đặt' });
-        await waitFor(() => expect(screen.getByText(/Chế độ xem thử|xem thử/)).toBeTruthy());
+        renderAppCoTaiKhoan('/cai-dat/app');
+        await screen.findByRole('heading', { level: 1, name: 'App và dữ liệu' });
+        await waitFor(() => expect(screen.queryByRole('region', { name: 'Học khi mất mạng' })).toBeNull());
         expect(screen.queryByRole('region', { name: 'Dữ liệu của bạn' })).toBeNull();
         expect(screen.queryByRole('button', { name: 'Xoá tài khoản' })).toBeNull();
     });
@@ -125,8 +125,10 @@ describe('Cài đặt: xoá tài khoản', () => {
 
     it('tài khoản chỉ có Google: không có ô mật khẩu, không gửi password; có dòng đã liên kết Google', async () => {
         const goi = giaApi(tuyenToi({ has_password: false, google: true }, { 'POST /api/v1/toi/xoa-tai-khoan': () => ({ status: 202, json: { data: { due_at: 1765497600 } } }) }));
+        const { unmount } = renderAppCoTaiKhoan('/cai-dat/tai-khoan');
+        expect(await screen.findByText('Đã liên kết với Google')).toBeTruthy();
+        unmount();
         const vung = await moPhanDuLieu();
-        expect(screen.getByText('Đã liên kết với Google')).toBeTruthy();
 
         fireEvent.click(within(vung).getByRole('button', { name: 'Xoá tài khoản' }));
         expect(within(vung).queryByLabelText('Mật khẩu')).toBeNull();

@@ -39,9 +39,21 @@ async function axe(page: Page) {
 }
 
 async function choAnhDau(page: Page) {
-    // Đợt 11: chờ ảnh bìa đầu tiên tải xong rồi mới kiểm hay chụp
-    const anh = page.locator('main img:visible').first();
-    await expect.poll(() => anh.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), { timeout: 15_000 }).toBe(true);
+    // Đợt 11: chờ ảnh bìa đầu tiên tải xong rồi mới kiểm hay chụp. Dải bìa trên điện thoại (đợt 27g) đứng ở chương đang học,
+    // các bìa trước đó nằm ngoài mép trái và tải lười: chỉ xét ảnh nằm trong bề ngang màn hình.
+    await expect
+        .poll(
+            () =>
+                page.evaluate(() => {
+                    const anh = [...document.querySelectorAll<HTMLImageElement>('main img')].find((i) => {
+                        const r = i.getBoundingClientRect();
+                        return r.width > 0 && r.right > 0 && r.left < window.innerWidth;
+                    });
+                    return !!anh && anh.complete && anh.naturalWidth > 0;
+                }),
+            { timeout: 15_000 },
+        )
+        .toBe(true);
 }
 
 async function kiemMan(page: Page, ten: string) {
@@ -149,6 +161,13 @@ for (const theme of ['light', 'dark'] as const) {
         await expect(page.locator('h1').first()).toBeVisible();
         await kiemMan(page, 'cai-dat');
         await chupDu(page, info, `l-cai-dat-${duoi}`);
+        // Đợt 27h: máy tính có hai khung, danh sách đứng yên; điện thoại thì nhóm là màn riêng
+        const nhom = page.getByRole('navigation', { name: 'Các nhóm cài đặt' });
+        await nhom.getByRole('link', { name: /^Việc học/ }).click();
+        await expect(page.getByRole('region', { name: 'Lịch học' })).toBeVisible();
+        await expect(nhom).toHaveCount(info.project.name === 'may-tinh' ? 1 : 0);
+        await kiemMan(page, 'cai-dat-viec-hoc');
+        await chupDu(page, info, `l-cai-dat-viec-hoc-${duoi}`);
     });
 }
 
@@ -384,8 +403,8 @@ for (const theme of ['light', 'dark'] as const) {
     });
 }
 
-// Đợt 5a (docs/viec-giao-dien-l-dot-5a.md B): đầu trang Thẻ từ, mục lục Cài đặt, cây Chủ đề. Chỉ đọc, không đổi cài đặt.
-test('Thẻ từ, Cài đặt (mục lục), Chủ đề ở giao diện L: đạt WCAG, không tràn ở 320px', async ({ page }, info) => {
+// Đợt 5a, 27h: đầu trang Thẻ từ, nhóm Cài đặt, cây Chủ đề. Chỉ đọc, không đổi cài đặt.
+test('Thẻ từ, Cài đặt (danh sách nhóm rồi tới nhóm), Chủ đề ở giao diện L: đạt WCAG, không tràn ở 320px', async ({ page }, info) => {
     await batL(page);
     await page.goto('/app/chu-de/banh-mi-tu-vung');
     await page.getByRole('link', { name: 'das Brötchen', exact: true }).click();
@@ -396,11 +415,16 @@ test('Thẻ từ, Cài đặt (mục lục), Chủ đề ở giao diện L: đ�
     await kiemMan(page, 'the-tu-l-320');
 
     await page.goto('/app/cai-dat');
-    const mucLuc = page.getByRole('navigation', { name: 'Đến mục' });
-    await expect(mucLuc).toBeVisible();
-    await mucLuc.getByRole('link', { name: 'Lịch học' }).click();
-    await expect(page.getByRole('heading', { level: 2, name: 'Lịch học' })).toBeFocused();
+    const nhom = page.getByRole('navigation', { name: 'Các nhóm cài đặt' });
+    await expect(nhom.getByRole('link')).toHaveCount(6);
     await kiemMan(page, 'cai-dat-l-320');
+    await nhom.getByRole('link', { name: /^Việc học/ }).click();
+    await expect(page).toHaveURL(/\/app\/cai-dat\/viec-hoc$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Việc học' })).toBeVisible();
+    await kiemMan(page, 'cai-dat-viec-hoc-320');
+    await chupDu(page, info, 'l-cai-dat-viec-hoc-320');
+    await page.getByRole('navigation', { name: 'Vị trí' }).getByRole('link', { name: 'Cài đặt' }).click();
+    await expect(nhom).toBeVisible();
 
     await page.goto('/app/chu-de');
     await expect(page.locator('[data-chu-de]').first()).toBeVisible();

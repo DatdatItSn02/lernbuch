@@ -47,7 +47,7 @@ describe('Mục tiêu ngày', () => {
 
     it('Cài đặt: chọn mục tiêu thì gửi daily_goal; giá trị lạ đang lưu vẫn có trong lựa chọn', async () => {
         const goi = giaApi({ ...toi({ settings: { ...toiMau().settings, daily_goal: 15 } }), 'GET /api/v1/nhac-hoc': () => ({ json: { data: NHAC } }) });
-        renderAppCoTaiKhoan('/cai-dat');
+        renderAppCoTaiKhoan('/cai-dat/viec-hoc');
         const nhom = await screen.findByRole('group', { name: 'Mục tiêu mỗi ngày' });
         await waitFor(() => expect((within(nhom).getByRole('radio', { name: '15' }) as HTMLInputElement).checked).toBe(true));
         expect(within(nhom).getAllByRole('radio').map((r) => r.closest('label')!.textContent)).toEqual(['10', '15', '20', '30', '50', '100']);
@@ -169,7 +169,7 @@ describe('Nhắc học ở Cài đặt', () => {
             'POST /api/v1/nhac-hoc/thiet-bi': () => ({ status: 201, json: { data: { ...nhac, devices: 1 } } }),
             'DELETE /api/v1/nhac-hoc/thiet-bi': () => ({ json: { data: nhac } }),
         });
-        renderAppCoTaiKhoan('/cai-dat');
+        renderAppCoTaiKhoan('/cai-dat/nhac-hoc');
         return goi;
     };
     const put = (goi: ReturnType<typeof giaApi>) => goi.filter((g) => g.method === 'PUT' && g.url === '/api/v1/nhac-hoc').map((g) => g.body);
@@ -178,55 +178,57 @@ describe('Nhắc học ở Cài đặt', () => {
         const goi = mo();
         const vung = await screen.findByRole('region', { name: 'Nhắc học' });
         expect(within(vung).queryByLabelText('Giờ nhắc')).toBeNull();
-        fireEvent.click(within(vung).getByRole('checkbox', { name: `Email tới ${toiMau().email}` }));
+        fireEvent.click(within(vung).getByRole('switch', { name: `Email tới ${toiMau().email}` }));
         const gio = (await within(vung).findByLabelText('Giờ nhắc')) as HTMLSelectElement;
         expect(gio.value).toBe('20:00');
         expect(within(vung).getByText('Theo múi giờ Asia/Ho_Chi_Minh.')).toBeTruthy();
         fireEvent.change(gio, { target: { value: '19:30' } });
-        fireEvent.click(within(vung).getByRole('checkbox', { name: `Email tới ${toiMau().email}` }));
+        fireEvent.click(within(vung).getByRole('switch', { name: `Email tới ${toiMau().email}` }));
         await waitFor(() => expect(put(goi)).toEqual([{ time: '20:00', email: true }, { time: '19:30', email: true }, { time: null, email: false }]));
     });
 
     it('bật thông báo trên máy này: đăng ký, gửi lên, đặt giờ; tắt thì gửi DELETE', async () => {
         caiPushGia();
         const goi = mo();
-        const nut = await screen.findByRole('button', { name: 'Thông báo trên máy này' });
-        expect(nut.getAttribute('aria-pressed')).toBe('false');
+        const nut = await screen.findByRole<HTMLInputElement>('switch', { name: 'Thông báo trên máy này' });
+        expect(nut.checked).toBe(false);
         fireEvent.click(nut);
-        await waitFor(() => expect(nut.getAttribute('aria-pressed')).toBe('true'));
+        await waitFor(() => expect(nut.checked).toBe(true));
         expect(goi.filter((g) => g.method === 'POST').map((g) => g.url)).toEqual(['/api/v1/nhac-hoc/thiet-bi']);
         await waitFor(() => expect(put(goi)).toEqual([{ time: '20:00', email: false }]));
         fireEvent.click(nut);
-        await waitFor(() => expect(nut.getAttribute('aria-pressed')).toBe('false'));
+        await waitFor(() => expect(nut.checked).toBe(false));
         expect(goi.filter((g) => g.method === 'DELETE')).toHaveLength(1);
     });
 
     it('bị chặn, không hỗ trợ: báo câu tương ứng, không đổi trạng thái', async () => {
         caiPushGia({ quyen: 'denied' });
         mo();
-        const nut = await screen.findByRole('button', { name: 'Thông báo trên máy này' });
+        const nut = await screen.findByRole<HTMLInputElement>('switch', { name: 'Thông báo trên máy này' });
         fireEvent.click(nut);
         expect(await screen.findByText(/Bạn đã chặn thông báo của trang này/)).toBeTruthy();
-        expect(nut.getAttribute('aria-pressed')).toBe('false');
+        expect(nut.checked).toBe(false);
     });
 
     it('trình duyệt không có push: báo cách dùng trên iPhone', async () => {
         mo();
-        fireEvent.click(await screen.findByRole('button', { name: 'Thông báo trên máy này' }));
+        fireEvent.click(await screen.findByRole('switch', { name: 'Thông báo trên máy này' }));
         expect(await screen.findByText(/thêm Lernbuch vào Màn hình chính/)).toBeTruthy();
     });
 
     it('máy đã đăng ký từ trước: nút đang bật, gửi lại đăng ký một lần', async () => {
         caiPushGia({ coDangKy: true });
         const goi = mo({ ...NHAC, time: '07:00', devices: 1 });
-        const nut = await screen.findByRole('button', { name: 'Thông báo trên máy này' });
-        await waitFor(() => expect(nut.getAttribute('aria-pressed')).toBe('true'));
+        const nut = await screen.findByRole<HTMLInputElement>('switch', { name: 'Thông báo trên máy này' });
+        await waitFor(() => expect(nut.checked).toBe(true));
         await waitFor(() => expect(goi.filter((g) => g.method === 'POST')).toHaveLength(1));
     });
 
     it('khách xem thử: không có khối Nhắc học', async () => {
         mo(NHAC, { guest: true });
-        expect(await screen.findByRole('checkbox', { name: /Giảm chuyển động/ })).toBeTruthy();
+        // Đợt 27h: nhóm Nhắc học không có với khách, mở thẳng địa chỉ thì về danh sách nhóm
+        expect(await screen.findByRole('heading', { level: 1, name: 'Cài đặt' })).toBeTruthy();
+        expect(screen.queryByRole('link', { name: /^Nhắc học/ })).toBeNull();
         expect(screen.queryByRole('region', { name: 'Nhắc học' })).toBeNull();
     });
 });

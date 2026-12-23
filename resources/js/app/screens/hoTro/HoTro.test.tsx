@@ -153,7 +153,7 @@ describe('Trợ giúp', () => {
     });
 
     it('Cài đặt có mục Trợ giúp với hai liên kết', async () => {
-        mo('/cai-dat');
+        mo('/cai-dat/tro-giup');
         const muc = await screen.findByRole('region', { name: 'Trợ giúp' });
         expect(within(muc).getByRole('link', { name: 'Câu hỏi thường gặp' }).getAttribute('href')).toBe('/tro-giup');
         expect(within(muc).getByRole('link', { name: 'Liên hệ' }).getAttribute('href')).toBe('/lien-he');

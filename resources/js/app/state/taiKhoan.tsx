@@ -12,7 +12,7 @@ export const MUC_TIEU: readonly MucTieu[] = ['study_abroad', 'vocational', 'work
 export type CaiDatApi = {
     new_per_session: number;
     daily_goal: number;
-    theme: 'light' | 'dark';
+    theme: Settings['theme'];
     font_size: 'sm' | 'md' | 'lg';
     season: Season;
     meaning_langs: string[];

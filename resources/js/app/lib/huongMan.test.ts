@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { lopVao } from './huongMan';
+import { cungMan, lopVao } from './huongMan';
 
 // Đợt 27k: hướng của màn mới khi chuyển trang.
 const MUC = ['/hom-nay', '/khoa-hoc', '/chu-de', '/bai-tap', '/tra-tu'];
@@ -39,5 +39,18 @@ describe('lopVao', () => {
         for (const d of ['/doc/7', '/nghe/4', '/nghe/4/loi-thoai', '/viet/9', '/noi/bo-de', '/de-luyen/3']) expect(lopVao('/hom-nay', d, false, viTri)).toBe('lb-vao-mo');
         expect(lopVao('/bai-tap', '/doc', false, viTri)).toBe('lb-vao-mo');
         expect(lopVao('/bai-tap', '/nghe', true, viTri)).toBe('lb-vao-trai');
+    });
+});
+
+// Đợt 27h: Cài đặt trên máy tính là một màn hai khung
+describe('cungMan', () => {
+    it('đổi nhóm Cài đặt trên màn rộng là cùng một màn; màn hẹp, hay ra khỏi Cài đặt thì không', () => {
+        expect(cungMan('/cai-dat', '/cai-dat/viec-hoc', true)).toBe(true);
+        expect(cungMan('/cai-dat/app', '/cai-dat/viec-hoc', true)).toBe(true);
+        expect(cungMan('/cai-dat/app', '/cai-dat', false)).toBe(false);
+        expect(cungMan('/cai-dat/app', '/goi', true)).toBe(false);
+        expect(cungMan('/cai-dat-khac', '/cai-dat', true)).toBe(false);
+        expect(cungMan('/tu/1', '/tu/2', true)).toBe(false);
+        expect(cungMan('/hom-nay', '/hom-nay', false)).toBe(true);
     });
 });

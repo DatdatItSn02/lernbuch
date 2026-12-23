@@ -6,9 +6,9 @@ import { NGUOI_HOC_THU } from './phien';
 const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 test('Cài đặt có phần tài khoản từ API: email, máy này; chọn mục tiêu thì gửi lên tài khoản', async ({ page }) => {
-    await page.goto('/app/cai-dat');
-    await expect(page.getByRole('heading', { level: 2, name: 'Tài khoản' })).toBeVisible();
-    await expect(page.getByText(`Email: ${NGUOI_HOC_THU.email}`)).toBeVisible();
+    await page.goto('/app/cai-dat/tai-khoan');
+    const hoSo = page.getByRole('region', { name: 'Tài khoản', exact: true });
+    await expect(hoSo.getByText(NGUOI_HOC_THU.email)).toBeVisible();
     // Danh sách máy đọc từ bảng sessions: phải có đúng phiên của trình duyệt này
     const phien = await page.evaluate(async () => (await fetch('/api/v1/toi/phien', { headers: { Accept: 'application/json' } })).json());
     expect(phien.supported).toBe(true);
@@ -17,6 +17,8 @@ test('Cài đặt có phần tài khoản từ API: email, máy này; chọn m�
 
     // Hai dự án (máy tính, điện thoại) chạy song song trên cùng tài khoản: chọn mục tiêu khác cái đang chọn,
     // rồi kiểm bằng phản hồi của máy chủ (lưu bền đã có test Pest)
+    await page.goto('/app/cai-dat/viec-hoc');
+    await expect(page.getByRole('region', { name: 'Mục tiêu học' })).toBeVisible();
     const muc = (await page.getByRole('radio', { name: 'Du lịch' }).isChecked()) ? 'Đi làm' : 'Du lịch';
     const [phanHoi] = await Promise.all([
         page.waitForResponse((r) => r.url().endsWith('/api/v1/toi/ho-so') && r.request().method() === 'PUT'),

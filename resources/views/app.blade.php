@@ -14,6 +14,7 @@
         try {
             var s = JSON.parse(localStorage.getItem('lernbuch.caidat.v1') || '{}'), h = document.documentElement;
             if (s.theme === 'light' || s.theme === 'dark') h.dataset.theme = s.theme;
+            else if (s.theme === 'auto') h.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
             if (s.fontSize === 'sm' || s.fontSize === 'md' || s.fontSize === 'lg') h.dataset.fontSize = s.fontSize;
             if (s.highContrast === true) h.dataset.contrast = 'high';
             if (s.reducedMotion === true) h.dataset.motion = 'reduce';

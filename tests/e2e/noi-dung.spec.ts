@@ -60,7 +60,7 @@ test('thẻ từ: Tab tới dải tab, mũi tên đổi tab; bảng chia động
 
 test('bấm một chữ trong câu ví dụ thì hiện nghĩa, có link mở thẻ; đạt WCAG khi bảng tra đang mở', async ({ page }) => {
     await moThe(page, 'banh-mi-tu-vung', 'das Brot');
-    // Màn cao: bảng tra mở ra thì trang không phải cuộn, nên không có nút nào nằm dưới thanh trên (axe báo target-size giả)
+    // Màn cao: bảng tra mở ra thì trang không phải cuộn, nên không có nút nào nằm dưới thanh trên
     await page.setViewportSize({ width: page.viewportSize()!.width, height: 1400 });
     // Câu ví dụ của das Brot: "Das Brot ist noch frisch."
     const cau = page.getByRole('group', { name: 'Bấm một chữ trong câu để tra nghĩa.' }).first();
@@ -69,6 +69,8 @@ test('bấm một chữ trong câu ví dụ thì hiện nghĩa, có link mở th
     await expect(bang.getByRole('link', { name: 'das Brot' })).toBeVisible();
     await expect(bang).toContainText('bánh mì');
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    // Thẻ không tự cuộn bên trong: hàng nút vẫn nằm trọn trên màn
+    await expect(page.locator('[data-dau-the]').getByRole('button', { name: 'Nghe', exact: true })).toBeInViewport({ ratio: 1 });
     expect(await axe(page)).toEqual([]);
     // Bàn phím: mũi tên phải sang chữ kế, Enter để tra
     await page.keyboard.press('ArrowRight');

@@ -19,7 +19,7 @@ describe('khối gập lb-gap', () => {
                 'resources/js/app/screens/viet/BaiViet.tsx',
                 'resources/js/app/components/nghe/BangPhimTat.tsx',
                 'resources/js/app/screens/nghe/Nghe.tsx',
-                'resources/js/app/screens/CaiDat.tsx',
+                'resources/js/app/screens/caiDat/AppDuLieu.tsx',
                 'resources/js/app/screens/hoTro/TroGiup.tsx',
             ].map((p) => dem(doc(p))),
         ).toEqual([2, 1, 1, 1, 1]);

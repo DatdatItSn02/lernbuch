@@ -168,7 +168,7 @@ describe('Cài đặt → Học khi mất mạng (mục 14)', () => {
         await taiChuDe('cd-a');
         window.localStorage.setItem(KHOA_CHUONG, JSON.stringify(chuong));
         const goi = giaApi(tuyenToi({}, { ...tuyenGoi(g), ...them }));
-        renderAppCoTaiKhoan('/cai-dat');
+        renderAppCoTaiKhoan('/cai-dat/app');
         const phan = await screen.findByRole('region', { name: 'Học khi mất mạng' });
         await within(phan).findByText(/Trên máy này/);
         return { phan, goi };
@@ -178,7 +178,7 @@ describe('Cài đặt → Học khi mất mạng (mục 14)', () => {
         const { phan } = await moPhan();
         expect(within(phan).getByText('Trên máy này: 1 chủ đề (2 thẻ), 1 chương ngữ pháp.')).toBeTruthy();
         expect(within(phan).queryByText(/Đang dùng khoảng/)).toBeNull();
-        const cong = within(phan).getByRole('checkbox', { name: /Tự tải chủ đề đang học/ }) as HTMLInputElement;
+        const cong = within(phan).getByRole('switch', { name: 'Tự tải chủ đề đang học' }) as HTMLInputElement;
         expect(cong.checked).toBe(true);
         fireEvent.click(cong);
         expect(window.localStorage.getItem(KHOA_TU_TAI)).toBe('0');
@@ -248,8 +248,8 @@ describe('Cài đặt → Học khi mất mạng (mục 14)', () => {
 
     it('khách xem thử không có phần này', async () => {
         giaApi(tuyenToi({ guest: true }));
-        renderAppCoTaiKhoan('/cai-dat');
-        expect(await screen.findByText(/Bạn đang xem thử, không cần đăng nhập/)).toBeTruthy();
+        renderAppCoTaiKhoan('/cai-dat/app');
+        expect(await screen.findByRole('region', { name: 'Cài app lên máy' })).toBeTruthy();
         expect(screen.queryByRole('region', { name: 'Học khi mất mạng' })).toBeNull();
         expect(bao()).not.toContain('Trên máy này');
     });

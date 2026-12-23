@@ -4,6 +4,12 @@ export type LopVao = '' | 'lb-vao-phai' | 'lb-vao-trai' | 'lb-vao-mo';
 /** Màn làm bài có khung đứng yên ở đáy (ngăn câu hỏi, thanh nhập): dịch cả màn sẽ kéo khung đó đi, nên chỉ mờ dần. */
 const DUNG_YEN = /^\/(doc|nghe|viet|noi|de-luyen|hoi-ai)\/./;
 
+/** Màn hai khung trên máy tính: Cài đặt có danh sách nhóm bên trái, nhóm đang chọn bên phải (đợt 27h). */
+const HAI_KHUNG = /^\/cai-dat(\/|$)/;
+
+/** Hai đường dẫn cùng một màn: đổi nhóm Cài đặt trên máy tính thì không chuyển động, không dựng lại, không dời tiêu điểm. */
+export const cungMan = (tu: string, den: string, rong: boolean): boolean => tu === den || (rong && HAI_KHUNG.test(tu) && HAI_KHUNG.test(den));
+
 const doSau = (duong: string) => duong.split('/').filter(Boolean).length;
 
 /**

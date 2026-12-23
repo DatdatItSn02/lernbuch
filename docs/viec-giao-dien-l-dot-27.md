@@ -324,5 +324,12 @@ Làm ngay sau 27a vì các bước sau dùng lại. Chuẩn về số liệu là
   - Màu "đang học" ở nền tối là màu mơ nhạt nửa, vì ở nền tối `pen` và `nhan` gần giống nhau.
   - Trang Bộ thẻ dùng chung thanh ba màu và nút học này; danh sách thẻ của Bộ thẻ còn là bảng cũ, sẽ xem ở 27i.
   - CSDL của test e2e không có chương nào của lộ trình trong cây chủ đề, nên test vuốt dùng cây giả (`giao-dien-l.spec.ts`, `cayChuDeGia`).
-- [ ] 27h
+- [x] **27h** (23/12): Cài đặt sáu nhóm trong `screens/caiDat/*` (`CaiDat.tsx` là khung và danh sách, `nhom.ts` là sáu nhóm và giá trị đang đặt), `components/{DayChon,CongTac}.tsx`, `lib/khopMan.ts`.
+  - Điện thoại và máy tính bảng dọc: `/cai-dat` là danh sách, `/cai-dat/:nhom` là một nhóm. Từ 56rem: hai cột, danh sách đứng yên, mặc định mở Hiển thị; đổi nhóm không chuyển màn, tiêu điểm bàn phím ở lại danh sách. Địa chỉ nhóm lạ, hay nhóm tài khoản này không có, thì về danh sách.
+  - "Theo máy" ở mục Giao diện: `theme = 'auto'` trong `prefs` của `user_settings` (không có migration), đổi theo máy ngay khi máy đổi sáng hay tối; đoạn mã đầu trang (`app.blade.php`) cũng hiểu `auto` nên không nháy màu.
+  - Nhóm hiện theo loại tài khoản: khách và lúc mất mạng không có Nhắc học, Gói và tài khoản. Các link cũ dạng `#` là mã tự sinh của trình duyệt nên không có gì để chuyển; link từ thẻ từ tới mục Nghĩa hiện trên thẻ nay dẫn tới `/cai-dat/viec-hoc`.
+  - Có hai "trình độ" trong dữ liệu: trình độ của lộ trình (nằm ở ô Trình độ, đổi bằng phiếu) và trình độ tự khai chỉ AI dùng; cái thứ hai chuyển vào khối AI, tên mới "AI giải thích theo trình độ".
+  - Lưu xong chỉ có một dòng nhỏ cuối nhóm; lưu hỏng thì có thanh đỏ dính trên đầu, kèm nút thử lại. Không tải được phần Nhắc học thì có câu báo và nút "Thử lại" (trước đây khối biến mất).
+  - Mục lục trang dài (`MucLucTrang`) hết nơi dùng nên xoá.
+  - Sửa thêm ở thẻ từ (27f): thẻ có `overflow-hidden` nên khi bảng tra chữ mở ra dưới mép thẻ, trình duyệt cuộn bên trong thẻ và đẩy mất tên từ, hàng nút. CI báo dưới dạng `target-size`; bỏ lớp đó là hết.
 - [ ] 27i

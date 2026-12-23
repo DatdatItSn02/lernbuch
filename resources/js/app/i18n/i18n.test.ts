@@ -61,8 +61,8 @@ describe('t(): chữ giao diện theo ngôn ngữ', () => {
 describe('cả màn hình khi tài khoản đặt tiếng Anh mà chưa có bản dịch', () => {
     it('Cài đặt vẫn hiện đủ chữ tiếng Việt', () => {
         datNgonNgu('en');
-        renderApp('/cai-dat');
-        expect(screen.getByRole('heading', { level: 1, name: 'Cài đặt' })).toBeTruthy();
+        renderApp('/cai-dat/hien-thi');
+        expect(screen.getByRole('heading', { level: 1, name: 'Hiển thị' })).toBeTruthy();
         expect(screen.getByRole('radio', { name: 'Tối' })).toBeTruthy();
         expect(document.body.textContent).not.toMatch(/\b(caiDat|khung|chung)\.[a-zA-Z]/);
     });

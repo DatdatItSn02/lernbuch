@@ -72,9 +72,10 @@ test('gửi yêu cầu Liên hệ, nhân viên trả lời, người học thấ
     const chuDe = `Hỏi thử ${info.project.name} ${Date.now()}`;
     await dangNhap(page, emailHoc(info.project.name, 17));
 
-    // Lối vào từ Cài đặt
+    // Lối vào từ Cài đặt, nhóm Trợ giúp
     await page.goto('/app/cai-dat');
-    await page.getByRole('link', { name: 'Liên hệ', exact: true }).click();
+    await page.getByRole('navigation', { name: 'Các nhóm cài đặt' }).getByRole('link', { name: /^Trợ giúp/ }).click();
+    await page.getByRole('region', { name: 'Trợ giúp' }).getByRole('link', { name: 'Liên hệ', exact: true }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Liên hệ' })).toBeVisible();
     await page.getByLabel('Chủ đề').fill(chuDe);
     await page.getByLabel('Loại').selectOption('content');

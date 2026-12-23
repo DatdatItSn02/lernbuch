@@ -30,7 +30,7 @@ test('mục tiêu ngày, nhắc học, thành tích, chuỗi và huy hiệu', as
     await dangNhap(page, emailHoc(info.project.name, 22));
 
     // (a) Mục tiêu ngày 10: tải lại vẫn giữ; Hôm nay ghi 0/10
-    await page.goto('/app/cai-dat');
+    await page.goto('/app/cai-dat/viec-hoc');
     const mucTieu = page.getByRole('group', { name: 'Mục tiêu mỗi ngày' });
     await mucTieu.getByText('10', { exact: true }).click();
     await expect(page.getByText('Đã lưu.')).toBeVisible();
@@ -39,15 +39,16 @@ test('mục tiêu ngày, nhắc học, thành tích, chuỗi và huy hiệu', as
     await expect(page.getByRole('group', { name: 'Mục tiêu mỗi ngày' }).getByRole('radio', { name: '10', exact: true })).toBeChecked();
 
     // (b) Nhắc học: email, 19:30; tải lại vẫn giữ; bấm thông báo trên máy thì có câu trạng thái (test không có service worker)
-    const nhac = page.getByRole('region', { name: 'Nhắc học' });
-    await nhac.getByRole('checkbox', { name: /^Email tới / }).check();
+    await page.goto('/app/cai-dat/nhac-hoc');
+    const nhac = page.getByRole('region', { name: 'Nhắc học' }).last();
+    await nhac.getByRole('switch', { name: /^Email tới / }).check();
     await nhac.getByLabel('Giờ nhắc').selectOption('19:30');
     await page.waitForTimeout(800);
     await page.reload();
-    await expect(page.getByRole('region', { name: 'Nhắc học' }).getByRole('checkbox', { name: /^Email tới / })).toBeChecked();
-    await expect(page.getByRole('region', { name: 'Nhắc học' }).getByLabel('Giờ nhắc')).toHaveValue('19:30');
-    await page.getByRole('button', { name: 'Thông báo trên máy này' }).click();
-    await expect(page.getByRole('region', { name: 'Nhắc học' }).getByRole('status')).toHaveText(/thông báo/);
+    await expect(nhac.getByRole('switch', { name: /^Email tới / })).toBeChecked();
+    await expect(nhac.getByLabel('Giờ nhắc')).toHaveValue('19:30');
+    await nhac.getByRole('switch', { name: 'Thông báo trên máy này' }).click();
+    await expect(nhac.getByRole('status')).toHaveText(/thông báo/);
     await kiem(page, info, 'cai-dat');
 
     await page.goto('/app/hom-nay');

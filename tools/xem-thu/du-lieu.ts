@@ -1,5 +1,6 @@
 // API giả cho trang xem thử: đường dẫn → JSON (hoặc hàm). Sửa theo màn đang làm.
 import { anhMau } from '../../resources/js/test/anhNgayGia';
+import { toiBeta } from '../../resources/js/test/goiGia';
 import { homNayMau } from '../../resources/js/test/noiDungGia';
 
 type Muc = unknown | ((url: URL, body: unknown) => unknown);
@@ -287,7 +288,35 @@ Object.assign(API, {
     '/api/v1/chu-de/lw-p-0': trangGia('Greetings', 'comm', ['Guten Morgen, wie geht es Ihnen?', 'Schön, dich zu sehen!', 'Darf ich mich vorstellen? Ich bin Anna Weber.', 'Bis morgen!'].map((x, i) => tuGia(20 + i, x, ['Chào buổi sáng, ông bà có khoẻ không?', 'Rất vui được gặp bạn!', 'Cho phép tôi tự giới thiệu. Tôi là Anna Weber.', 'Hẹn mai gặp!'][i], { collection: 'comm', pos: 'phrase', box: i })), 24, [20, 1, 1, 1, 1, 0], 2, { slug: 'lw-redemittel', name: 'Redemittel · Phrases' }, { slug: 'lw-p1-alltag-und-themen', name: 'Alltag und Themen · Everyday topics' }),
 });
 
+// Cài đặt (đợt 27h): nhắc học, máy đang đăng nhập; lưu cài đặt thì trả lại đúng thứ vừa gửi
+Object.assign(API, {
+    '/api/v1/nhac-hoc': { data: { time: '20:00', email: true, devices: 0, push_key: 'BAk', timezone: 'Asia/Ho_Chi_Minh' } },
+    '/api/v1/toi/phien': {
+        data: [
+            { browser: 'Chrome', os: 'Windows', device_type: 'desktop', ip: '203.0.113.5', last_active_at: 1764201600, is_current: true },
+            { browser: 'Safari', os: 'iOS', device_type: 'phone', ip: '198.51.100.7', last_active_at: 1764100000, is_current: false },
+        ],
+        supported: true,
+    },
+    '/api/v1/toi/cai-dat': (_u: URL, b: unknown) => ({ data: { ...(API['/api/v1/toi'] as { data: { settings: object } }).data.settings, ...(b as object) } }),
+    '/api/v1/toi/ho-so': (_u: URL, b: unknown) => {
+        const toi = (API['/api/v1/toi'] as { data: { course: object } }).data;
+        return { data: { ...toi, course: { ...toi.course, ...(b as object) } } };
+    },
+});
+
 export const BIEN_THE: Record<string, () => Record<string, Muc>> = {
+    // Thẻ das Brot như dữ liệu mẫu của test e2e: một câu ví dụ, bảng tra có thẻ
+    'brot': () => {
+        const brot = { front: 'das Brot', article: 'das', word: 'Brot', gender: 'n', forms: 'die Brote', level: 'A1', meanings: { vi: 'bánh mì', en: 'bread', zh: '面包' } };
+        return {
+            '/api/v1/the/2': { data: theGia(2, { ...brot, topic: { slug: 'banh-mi-tu-vung', name: 'Bánh mì · bánh ngọt' }, examples: [{ id: 21, sentence: 'Das Brot ist noch frisch.', translations: { vi: 'Bánh mì vẫn còn tươi.' } }] }) },
+            '/api/v1/tra-chu': { data: [{ id: 2, collection: 'vocab', pos: 'noun', image: null, audio: null, starred: false, ...brot }], meta: { kind: 'ok', lemma: null, note: null } },
+        };
+    },
+    // Cài đặt: AI dùng được, gói Premium thật; khách xem thử; lưu lên máy chủ hỏng
+    'cd-ai': () => thay('/api/v1/toi', { ai: { state: 'ready', consent_version: '2026-11', limit: 50, used: 3, reset_at: 1764262800 }, google: true, plan: { ...toiBeta().plan, name: 'Premium', open_access: false } }),
+    'cd-khach': () => thay('/api/v1/toi', { guest: true }),
     // Thẻ từ khi máy chấm phát âm đang bật (đợt 27f)
     'cham': () => ({
         ...thay('/api/v1/toi', { ai: { state: 'ready', consent_version: '2026-11', limit: 50, used: 3, reset_at: 1764262800, pron: { mode: 'azure', limit: 20, used: 2, reset_at: 1764262800, max_seconds: 15 } } }),

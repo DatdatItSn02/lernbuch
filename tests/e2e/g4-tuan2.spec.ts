@@ -77,7 +77,7 @@ test('thật, công tắc bật: Cài đặt có phần Gói ghi beta → màn G
     const loi = ghiLoi(page);
     await dangNhap(page, emailHoc(info.project.name, 34));
 
-    await page.goto('/app/cai-dat');
+    await page.goto('/app/cai-dat/tai-khoan');
     const phan = page.getByRole('region', { name: 'Gói', exact: true });
     await expect(phan.getByText('Miễn phí trong thời gian beta')).toBeVisible();
     await phan.getByRole('link', { name: 'Xem quyền lợi của gói' }).click();

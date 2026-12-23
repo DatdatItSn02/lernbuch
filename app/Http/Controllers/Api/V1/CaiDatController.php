@@ -25,7 +25,8 @@ class CaiDatController extends Controller
         $hopLe = $request->validate([
             'new_per_session' => ['sometimes', 'required', 'integer', Rule::in([0, 10, 20, 30, 50, 100])],
             'daily_goal' => ['sometimes', 'required', 'integer', 'between:5,500'],
-            'theme' => ['sometimes', 'required', Rule::in(['light', 'dark'])],
+            // auto: theo cài đặt sáng tối của máy (giao diện L đợt 27h)
+            'theme' => ['sometimes', 'required', Rule::in(['light', 'dark', 'auto'])],
             'font_size' => ['sometimes', 'required', Rule::in(['sm', 'md', 'lg'])],
             'season' => ['sometimes', 'required', Rule::in(['auto', 'spring', 'summer', 'autumn', 'winter'])],
             'meaning_langs' => ['sometimes', 'present', 'array', 'max:10'],

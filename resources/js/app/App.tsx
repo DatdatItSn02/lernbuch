@@ -5,7 +5,7 @@ import { Sheet, Shell } from './components/Shell';
 import { viTriMuc } from './components/ShellL';
 import { ThanhNhap } from './components/ThanhNhap';
 import { DangTai } from './components/TaiNoiDung';
-import { CaiDat } from './screens/CaiDat';
+import { CaiDat } from './screens/caiDat/CaiDat';
 import { Don } from './screens/Don';
 import { Goi } from './screens/Goi';
 import { ChuDe } from './screens/ChuDe';
@@ -40,7 +40,8 @@ import { DeLuyen } from './screens/de/DeLuyen';
 import { DanhSachDoc } from './screens/doc/DanhSachDoc';
 import { DanhSachViet } from './screens/viet/DanhSachViet';
 import { DanhSachNoi } from './screens/noi/DanhSachNoi';
-import { lopVao, type LopVao } from './lib/huongMan';
+import { cungMan, lopVao, type LopVao } from './lib/huongMan';
+import { khopMan, MAN_RONG } from './lib/khopMan';
 import { StoreProvider } from './state/store';
 import { TaiKhoanProvider } from './state/taiKhoan';
 
@@ -81,11 +82,14 @@ function ShellLayout() {
     const { pathname, state } = useLocation();
     // Đợt 27k: màn mới vào từ phía của nó (tính ngay lúc vẽ, lần mở đầu thì không có chuyển động)
     const quayLai = useNavigationType() === 'POP';
-    const [man, setMan] = useState<{ duong: string; lop: LopVao }>({ duong: pathname, lop: '' });
-    if (man.duong !== pathname) setMan({ duong: pathname, lop: lopVao(man.duong, pathname, quayLai, viTriMuc, (state as { vao?: 'phai' | 'trai' } | null)?.vao) });
+    const [man, setMan] = useState<{ duong: string; khoa: string; lop: LopVao }>({ duong: pathname, khoa: pathname, lop: '' });
+    if (man.duong !== pathname) {
+        const cung = cungMan(man.duong, pathname, khopMan(MAN_RONG));
+        setMan({ duong: pathname, khoa: cung ? man.khoa : pathname, lop: cung ? '' : lopVao(man.duong, pathname, quayLai, viTriMuc, (state as { vao?: 'phai' | 'trai' } | null)?.vao) });
+    }
     return (
         <Shell>
-            <RanhGioiLoi key={pathname}>
+            <RanhGioiLoi key={man.khoa}>
                 <div className={man.lop || undefined}>
                     <Outlet />
                 </div>
@@ -160,6 +164,7 @@ export function AppRoutes() {
                 <Route path="bo-the/:id" element={<BoTheChiTiet />} />
                 <Route path="thanh-tich" element={<ThanhTich />} />
                 <Route path="cai-dat" element={<CaiDat />} />
+                <Route path="cai-dat/:nhom" element={<CaiDat />} />
                 <Route path="goi" element={<Goi />} />
                 <Route path="don/:id" element={<Don />} />
                 <Route path="bai-tap/viet-cau" element={<KhoaTheoDuong>{(k) => <VietCau key={k} />}</KhoaTheoDuong>} />

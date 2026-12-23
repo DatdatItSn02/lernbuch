@@ -1,7 +1,8 @@
 import { Laptop, Smartphone, Tablet } from 'lucide-react';
 import { useCallback, useEffect, useId, useState } from 'react';
-import { ngonNgu, t } from '../i18n';
-import { api, LoiApi } from '../lib/api';
+import { ngonNgu, t } from '../../i18n';
+import { api, LoiApi } from '../../lib/api';
+import { LOP_NHAP, LOP_NUT, OMuc } from './khung';
 
 export type Phien = {
     browser: string | null;
@@ -85,81 +86,78 @@ export function MayDangNhap() {
     const coMayKhac = (ds ?? []).some((p) => !p.is_current);
 
     return (
-        <section aria-labelledby={`${uid}-tieu-de`} className="mt-10 border-t border-line pt-6">
-            <h2 id={`${uid}-tieu-de`} className="text-title font-bold">
-                {t('mayDangNhap.tieuDe')}
-            </h2>
+        <OMuc ten={t('mayDangNhap.tieuDe')}>
             {loiTai && <p className="mt-2 text-danger">{t('mayDangNhap.khongTaiDuoc')}</p>}
             {!coHoTro && <p className="mt-2 text-ink-2">{t('mayDangNhap.khongHoTro')}</p>}
             {ds === null && !loiTai && <p className="mt-2 text-ink-2">{t('chung.dangTai')}</p>}
             {ds !== null && ds.length > 0 && (
-                <ul className="mt-3 divide-y divide-line border-y border-line">
+                <ul className="mt-1.5 divide-y divide-line">
                     {ds.map((p, i) => {
                         const Hinh = HINH[p.device_type] ?? Laptop;
                         return (
-                            <li key={`${p.last_active_at}-${i}`} className="flex items-start gap-3 py-3">
-                                <Hinh size={22} aria-hidden="true" className="mt-0.5 shrink-0 text-ink-2" />
-                                <div className="min-w-0">
-                                    <p className="font-semibold">
-                                        {tenMay(p)}
-                                        {p.is_current && <span className="ml-2 rounded-sm bg-tim-tint px-1.5 text-label font-semibold">{t('mayDangNhap.mayNay')}</span>}
-                                    </p>
-                                    <p className="text-label text-ink-2">
+                            <li key={`${p.last_active_at}-${i}`} className="flex items-center gap-3 py-2.5">
+                                <span aria-hidden="true" className={`grid size-10 shrink-0 place-items-center rounded-[10px] ${p.is_current ? 'bg-tim-tint' : 'bg-sunken'}`}>
+                                    <Hinh size={20} />
+                                </span>
+                                <div className="min-w-0 flex-1">
+                                    <p className="leading-tight font-semibold break-words">{tenMay(p)}</p>
+                                    <p className="mt-0.5 text-label text-ink-2">
                                         {p.is_current ? t('mayDangNhap.dangDung') : t('mayDangNhap.lanCuoi', { luc: luc(p.last_active_at) })}
                                         {p.ip ? ` · ${p.ip}` : ''}
                                     </p>
                                 </div>
+                                {p.is_current && <span className="shrink-0 rounded-sm bg-tim-tint px-2 py-0.5 text-label font-semibold">{t('mayDangNhap.mayNay')}</span>}
                             </li>
                         );
                     })}
                 </ul>
             )}
 
-            <p role="status" className="mt-3 min-h-6 text-label text-ink-2">
+            <p role="status" className="mt-2 text-label font-semibold text-success-ink empty:hidden">
                 {tin}
             </p>
 
             {coMayKhac && !moForm && (
-                <button type="button" onClick={() => setMoForm(true)} className="min-h-11 rounded-md border border-line-strong px-4 font-semibold hover:bg-sunken">
+                <button type="button" onClick={() => setMoForm(true)} className={`${LOP_NUT} mt-2`}>
                     {t('mayDangNhap.dangXuatMayKhac')}
                 </button>
             )}
             {moForm && (
                 <form
-                    className="flex flex-wrap items-end gap-3"
+                    className="lb-doi mt-2 border-t border-line pt-3.5"
                     onSubmit={(e) => {
                         e.preventDefault();
                         void dangXuatMayKhac();
                     }}
                 >
-                    <div className="min-w-60 flex-1">
-                        <label htmlFor={`${uid}-mat-khau`} className="block text-label font-semibold">
-                            {t('mayDangNhap.nhapMatKhau')}
-                        </label>
-                        <input
-                            id={`${uid}-mat-khau`}
-                            type="password"
-                            autoComplete="current-password"
-                            value={matKhau}
-                            onChange={(e) => setMatKhau(e.target.value)}
-                            aria-invalid={loiMatKhau ? true : undefined}
-                            aria-describedby={loiMatKhau ? `${uid}-mat-khau-loi` : undefined}
-                            className="mt-1.5 block min-h-11 w-full rounded-md border border-line-strong bg-paper px-3 py-2 text-body"
-                        />
-                        {loiMatKhau && (
-                            <p id={`${uid}-mat-khau-loi`} className="mt-1.5 text-label text-danger">
-                                {loiMatKhau}
-                            </p>
-                        )}
+                    <label htmlFor={`${uid}-mat-khau`} className="block font-semibold">
+                        {t('mayDangNhap.nhapMatKhau')}
+                    </label>
+                    <input
+                        id={`${uid}-mat-khau`}
+                        type="password"
+                        autoComplete="current-password"
+                        value={matKhau}
+                        onChange={(e) => setMatKhau(e.target.value)}
+                        aria-invalid={loiMatKhau ? true : undefined}
+                        aria-describedby={loiMatKhau ? `${uid}-mat-khau-loi` : undefined}
+                        className={LOP_NHAP}
+                    />
+                    {loiMatKhau && (
+                        <p id={`${uid}-mat-khau-loi`} className="mt-1.5 text-label font-semibold text-danger">
+                            {loiMatKhau}
+                        </p>
+                    )}
+                    <div className="mt-3 flex flex-wrap gap-2">
+                        <button type="submit" disabled={dangGui} className="inline-flex min-h-11 items-center rounded-md bg-tim px-4 font-bold text-on-tim hover:bg-tim-strong disabled:opacity-60">
+                            {t('mayDangNhap.xacNhan')}
+                        </button>
+                        <button type="button" onClick={() => setMoForm(false)} className={LOP_NUT}>
+                            {t('chung.huy')}
+                        </button>
                     </div>
-                    <button type="submit" disabled={dangGui} className="min-h-11 rounded-md bg-tim px-4 font-bold text-on-tim hover:bg-tim-strong disabled:opacity-60">
-                        {t('mayDangNhap.xacNhan')}
-                    </button>
-                    <button type="button" onClick={() => setMoForm(false)} className="min-h-11 rounded-md px-3 font-semibold text-tim hover:underline">
-                        {t('chung.huy')}
-                    </button>
                 </form>
             )}
-        </section>
+        </OMuc>
     );
 }

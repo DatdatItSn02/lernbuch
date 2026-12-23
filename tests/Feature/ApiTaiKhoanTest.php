@@ -107,6 +107,9 @@ it('cài đặt sai thì 422 đúng ô, giá trị cũ giữ nguyên', function 
     $this->seed();
     $user = User::factory()->create();
     $this->actingAs($user)->putJson('/api/v1/toi/cai-dat', ['theme' => 'dark'])->assertOk();
+    // Giao diện L đợt 27h: auto là theo cài đặt sáng tối của máy
+    $this->putJson('/api/v1/toi/cai-dat', ['theme' => 'auto'])->assertOk()->assertJsonPath('data.theme', 'auto');
+    $this->putJson('/api/v1/toi/cai-dat', ['theme' => 'dark'])->assertOk();
 
     $this->putJson('/api/v1/toi/cai-dat', [
         'theme' => 'tim', 'font_size' => 'xl', 'season' => 'mua-mua', 'new_per_session' => 7, 'daily_goal' => 1000,

@@ -84,6 +84,8 @@ test('tài khoản tiếng Anh: Hôm nay, Chủ đề, bài ngữ pháp, Bài t�
 
     await page.goto('/app/cai-dat');
     await expect(page.getByRole('heading', { level: 1, name: 'Settings' })).toBeVisible();
+    await kiem(page, info, 'cai-dat-nhom');
+    await page.goto('/app/cai-dat/hien-thi');
     await expect(page.getByRole('group', { name: 'Interface language' })).toBeVisible();
     await expect(page.getByRole('radio', { name: 'English' })).toBeChecked();
     await kiem(page, info, 'cai-dat');

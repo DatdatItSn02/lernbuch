@@ -43,7 +43,7 @@ test('chưa đồng ý điều khoản: Hôm nay có dải mời, đồng ý xon
 test('tải dữ liệu của tôi rồi xin xoá tài khoản; đăng nhập lại thì báo đang chờ xoá', async ({ page }, info) => {
     const email = emailHoc(info.project.name, 23);
     await dangNhap(page, email);
-    await page.goto('/app/cai-dat');
+    await page.goto('/app/cai-dat/app');
     const vung = page.getByRole('region', { name: 'Dữ liệu của bạn' });
 
     const [tai] = await Promise.all([page.waitForEvent('download'), vung.getByRole('button', { name: 'Tải dữ liệu của tôi' }).click()]);

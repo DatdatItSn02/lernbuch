@@ -185,8 +185,8 @@ describe('Viết câu', () => {
 
 describe('Cài đặt: AI tự giải thích khi sai', () => {
     it('mặc định tắt; bấm thì lưu lên tài khoản rồi tải lại hồ sơ', async () => {
-        const goi = mo('/cai-dat', SAN_SANG, { 'PUT /api/v1/toi/cai-dat': (b) => ({ json: { data: { ...toiMau().settings, ...(b as object) } } }) });
-        const o = (await screen.findByRole('checkbox', { name: /AI tự giải thích khi trả lời sai/ })) as HTMLInputElement;
+        const goi = mo('/cai-dat/viec-hoc', SAN_SANG, { 'PUT /api/v1/toi/cai-dat': (b) => ({ json: { data: { ...toiMau().settings, ...(b as object) } } }) });
+        const o = (await screen.findByRole('switch', { name: 'AI tự giải thích khi trả lời sai' })) as HTMLInputElement;
         expect(o.checked).toBe(false);
         expect(within(o.closest('label')!).getByText('Mỗi lần sai tốn một lượt AI.')).toBeTruthy();
         fireEvent.click(o);

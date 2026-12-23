@@ -76,6 +76,14 @@ const CANH = [
     { ten: 'cx3-sau', co: 'dien-thoai', ai: true, d: '/chu-de', buoc: async (p) => { await p.getByRole('button', { name: 'Chương sau' }).click(); await p.waitForTimeout(1200); } },
     { ten: 'cx4-them', co: 'dien-thoai', ai: true, d: '/chu-de?muc=lw-x-a1' },
     { ten: 'cx5-trinh-do', co: 'may-tinh', ai: true, d: '/chu-de', buoc: async (p) => { await p.getByRole('button', { name: /đổi trình độ/ }).click(); await p.waitForTimeout(600); } },
+    // s = Cài đặt (đợt 27h): danh sách và sáu nhóm
+    ...[['hep'], ['dien-thoai'], ['may-tinh-bang'], ['may-tinh'], ['dien-thoai', true], ['may-tinh', true]].flatMap(([co, toi], i) =>
+        [['a-ds', ''], ['b-hien-thi', '/hien-thi'], ['c-viec-hoc', '/viec-hoc'], ['d-nhac-hoc', '/nhac-hoc'], ['e-tai-khoan', '/tai-khoan'], ['f-app', '/app'], ['g-tro-giup', '/tro-giup']].map(([ten, duong]) => ({
+            ten: `s${i}${ten}-${co}`, co, toi, ai: true, bt: 'cd-ai', d: `/cai-dat${duong}`, caTrang: true,
+        })),
+    ),
+    { ten: 'sx1-khach', co: 'dien-thoai', ai: true, bt: 'cd-khach', d: '/cai-dat' },
+    { ten: 'sx2-trinh-do', co: 'dien-thoai', ai: true, bt: 'cd-ai', d: '/cai-dat/viec-hoc', buoc: async (p) => { await p.getByRole('button', { name: 'Đổi trình độ' }).click(); await p.waitForTimeout(500); } },
     // d = trang một chủ đề (đợt 27g)
     ...[['hep'], ['dien-thoai'], ['may-tinh-bang'], ['may-tinh'], ['dien-thoai', true], ['may-tinh', true]].flatMap(([co, toi], i) => [
         { ten: `d${i}a-tu-${co}`, co, toi, ai: true, d: '/chu-de/lw-k03b-x', caTrang: true },

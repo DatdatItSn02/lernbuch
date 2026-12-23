@@ -4,6 +4,8 @@ import { Link, NavLink, useLocation, useNavigationType } from 'react-router';
 import { ChoGui } from './ChoGui';
 import { LuaChuoi } from './LuaChuoi';
 import { coTabAi } from '../lib/ai';
+import { cungMan } from '../lib/huongMan';
+import { khopMan, MAN_RONG } from '../lib/khopMan';
 import { useCoMang } from '../lib/mang';
 import { rung } from '../lib/rung';
 import { useTaiKhoan } from '../state/taiKhoan';
@@ -125,8 +127,9 @@ export function ShellL({ children }: { children: ReactNode }) {
     // thì khung này vừa dựng, vẫn phải lên đầu trang.
     useEffect(() => {
         const vuaDung = duongCu.current === null;
-        if (duongCu.current === pathname) return;
+        const cung = duongCu.current !== null && cungMan(duongCu.current, pathname, khopMan(MAN_RONG));
         duongCu.current = pathname;
+        if (cung) return;
         if (vuaDung && kieu !== 'PUSH') return;
         if (kieu !== 'POP') window.scrollTo(0, 0);
         mainRef.current?.focus({ preventScroll: true });

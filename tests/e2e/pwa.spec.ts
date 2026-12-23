@@ -140,7 +140,7 @@ test.describe('màn mới của PWA ở giao diện tối', () => {
         await chupDu(page, info, 'pwa-hoc-mat-mang-toi', false);
         await page.unroute('**/api/v1/hoc/phien');
 
-        await page.goto('/app/cai-dat');
+        await page.goto('/app/cai-dat/app');
         await expect(page.getByRole('heading', { name: 'Cài app lên máy' })).toBeVisible();
         await context.setOffline(true);
         await expect(page.getByText(BAO_MAT_MANG)).toBeVisible();

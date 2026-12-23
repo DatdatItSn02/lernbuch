@@ -64,7 +64,8 @@ export function TheTu() {
 /** Từ 56rem: thẻ hai cột (từ và các nút bên trái, nghĩa bên phải), cả thẻ lọt một màn máy tính. */
 const HAI_COT = 'min-[56rem]:grid min-[56rem]:grid-cols-[23.75rem_minmax(0,1fr)]';
 const KHUNG = 'mx-auto max-w-[61.25rem] px-4 pt-1.5 md:px-0 md:pt-0';
-const THE = `overflow-hidden rounded-lg border border-line bg-sheet shadow-sheet ${HAI_COT}`;
+/** Không cắt phần tràn: bảng tra chữ mở ra ngoài mép dưới thẻ; thẻ tự cắt thì trình duyệt cuộn bên trong thẻ và đẩy mất hàng nút. */
+const THE = `rounded-lg border border-line bg-sheet shadow-sheet ${HAI_COT}`;
 const O44 = 'grid size-11 shrink-0 place-items-center rounded-md transition-colors duration-200';
 const O_VIEN = `${O44} border border-line-strong hover:bg-sunken`;
 const O_TRON = `${O44} text-ink-2 hover:bg-sunken hover:text-ink`;
@@ -488,7 +489,7 @@ function MeaningTab({ word }: { word: TheChiTiet }) {
                 <p className="text-ink-2">
                     {tGhep('theTu.tatNghiaCaiDat', {
                         caiDat: (
-                            <Link to="/cai-dat" className="font-semibold text-ink underline underline-offset-2">
+                            <Link to="/cai-dat/viec-hoc" className="font-semibold text-ink underline underline-offset-2">
                                 {t('khung.caiDat')}
                             </Link>
                         ),
