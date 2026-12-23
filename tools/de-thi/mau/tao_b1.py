@@ -174,7 +174,7 @@ def sprechen(n, d):
     P.append({'ma': 'p2', 'ky_nang': 'speak', 'ten': 'Sprechen, Teil 2: Ein Thema präsentieren', 'diem': 48, 'kieu': 'long', 'giay_min': 120, 'giay_max': 210, 'so_tu': 120, 'bang': 'LW-LONG-TEXT-B1',
               'de': de2, 'y': y_ok(f'{c} p2', x.get('y', FOLIEN), 5, 5), 'mau': x['mau']})
     x = d['p3']; tam(f'{c} p3 tóm tắt', x['de'], 50, 95); tam(f'{c} p3 bài mẫu', x['mau'], 25, 60)
-    de3 = f"Ihre Partnerin hat eine Präsentation gehalten. Das hat sie gesagt:\n\n{x['de']}\n\nSagen Sie, wie Ihnen die Präsentation gefallen hat, und stellen Sie eine Frage dazu."
+    de3 = f"Ihre Partnerin hat eine Präsentation gehalten. Das hat sie gesagt:\n\n{x['de']}\n\nGeben Sie Ihrer Partnerin eine kurze Rückmeldung und fragen Sie sie etwas zum Thema."
     P.append({'ma': 'p3', 'ky_nang': 'speak', 'ten': 'Sprechen, Teil 3: Über ein Thema sprechen', 'diem': 19, 'giay': 30, 'de': de3,
               'y': y_ok(f'{c} p3', x.get('y', ['Rückmeldung geben', 'Eine Frage stellen']), 1, 3), 'mau': x['mau']})
     for p, t in zip(P, (de, de2, de3)):
