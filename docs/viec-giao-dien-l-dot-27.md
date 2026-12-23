@@ -1,6 +1,6 @@
 # Giao diện L, đợt 27: dọn chỗ thừa và làm lại Hôm nay, Lộ trình, Ngữ pháp, Thẻ từ, Chủ đề, Cài đặt
 
-**Trạng thái:** Fable soạn 23/12/2026 theo yêu cầu của người dùng (23/12, 11:36); **sửa lần 2 cùng ngày (12:46)** theo góp ý: màn Chủ đề gọn hơn (mục 7.1 viết lại), bỏ dãy A1 … C2 ở mọi nơi (mục 13), thêm "cảm giác" khi chạm (mục 14, bước 27k). **Người dùng duyệt 23/12, 14:04** (và chọn bỏ luôn chữ nhỏ ở màn Kỹ năng trong app). Opus làm xong mọi bước, **lên `main` 23/12** (người dùng đồng ý 23:10); ghi chú từng bước ở mục 15.
+**Trạng thái:** Fable soạn 23/12/2026 theo yêu cầu của người dùng (23/12, 11:36); **sửa lần 2 cùng ngày (12:46)** theo góp ý: màn Chủ đề gọn hơn (mục 7.1 viết lại), bỏ dãy A1 … C2 ở mọi nơi (mục 13), thêm "cảm giác" khi chạm (mục 14, bước 27k). **Người dùng duyệt 23/12, 14:04** (và chọn bỏ luôn chữ nhỏ ở màn Kỹ năng trong app). Opus làm xong mọi bước, **lên `main` và web thật 23/12**, bản `a7132c2` (người dùng đồng ý 23:10; `/up` trả 200; xem lại trên web thật bằng tài khoản xem thử: Hôm nay, Ảnh hôm nay, Tra từ, Lộ trình, chương 1, Chủ đề, Ngữ pháp, Nghe, Kỹ năng đều đúng); ghi chú từng bước ở mục 15.
 
 **Bản mẫu (chuẩn về bố cục, khoảng cách, màu):** `design/mau/dot-27/*.html`, dùng chung `chung.css`, `chung.js`, `icon.js`. Mở thẳng file bằng trình duyệt, hoặc chụp cả bộ ở 390px và 1280px: `node design/mau/dot-27/chup.mjs` (ảnh ra `/tmp/dot-27`, lệnh báo lỗi khi có phần tử tràn ngang). Chữ trong bản mẫu là chữ minh hoạ; chữ thật lấy từ dữ liệu và `i18n`.
 
